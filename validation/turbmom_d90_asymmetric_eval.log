@@ -1,0 +1,3 @@
+self-test on made-up inputs
+  symmetric k_s/h 0.02: re_b 159285 cf 0.007883; recovered k_s/h 0.02000 (k_s+ 100.0)
+  rough/smooth at Re* 5000: re_b 189485 cf 0.005570 tau ratio 1.7566; from re_b: cf 0.005570 ratio 1.7566; coarse grid cf 0.005570

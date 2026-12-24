@@ -1,0 +1,104 @@
+SSG/LRR-RSM-w2012, second code from the TMR text. Cross-diffusion max(.,0) as published, no floor on CD.
+
+Laminar (stresses zero) against the exact solution, n = 400; largest relative error, limit 1e-4
+  channel           Ub_plus 233.3381  Uc_plus 350  Cf 3.673319e-05  error 4.1e-05 ok
+  pipe              lambda 0.001066639  Ub_plus 86.60365  error 2.6e-05 ok
+  couette           Cf 0.0001333333  error 0.0e+00 ok
+  rotating_channel  Retau_unstable 244.9389  Retau_stable 244.9389  error 4.1e-05 ok
+  rotating_pipe     lambda 0.001279967  Ub_plus 79.05796  error 2.6e-05 ok
+  curved_channel    Cf_convex 0.0004292235  Cf_concave 0.000375542  error 8.9e-05 ok
+
+== channel: Re_tau 700
+n  200  Ub_plus 18.64328  Uc_plus 20.77758  Cf 0.005754203  | two starts differ 2.6e-08  max k/(om nu) 69.7  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  400  Ub_plus 18.64162  Uc_plus 20.77657  Cf 0.005755231  | two starts differ 2.4e-08  max k/(om nu) 69.6  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  800  Ub_plus 18.6412  Uc_plus 20.77632  Cf 0.005755487  | two starts differ 2.6e-08  max k/(om nu) 69.6  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+       400 -> 800 change 4.5e-05 (limit 2e-4): ok; order 2.00, 2.00, 2.00
+  extrapolated  Ub_plus 18.64106  Uc_plus 20.77624  Cf 0.005755573
+
+== pipe: Re_b 60000
+n  200  lambda 0.02080939  Ub_plus 19.60719  | two starts differ 8.7e-09  max k/(om nu) 143.1  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  400  lambda 0.02081337  Ub_plus 19.60531  | two starts differ 7.6e-09  max k/(om nu) 143.1  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  800  lambda 0.02081437  Ub_plus 19.60484  | two starts differ 6.7e-09  max k/(om nu) 143.1  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+       400 -> 800 change 4.8e-05 (limit 2e-4): ok; order 2.00, 2.00
+  extrapolated  lambda 0.0208147  Ub_plus 19.60469
+
+== couette: Re_c 15000
+n  200  Cf 0.004252007  | two starts differ 1.9e-08  max k/(om nu) 173.4  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  400  Cf 0.004252518  | two starts differ 2.1e-08  max k/(om nu) 173.4  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  800  Cf 0.004252646  | two starts differ 2.2e-08  max k/(om nu) 173.4  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+       400 -> 800 change 3.0e-05 (limit 2e-4): ok; order 2.00
+  extrapolated  Cf 0.004252688
+
+== rotating_channel: Re_b 20000 Ro 1.0
+n  200  Retau_unstable 398.8576  Retau_stable 305.8803  | two starts differ 2.1e-08  max k/(om nu) 147.0  min normal stress > 0: True  max correlation 0.539  Newton correction < 1e-6: True
+n  400  Retau_unstable 398.9662  Retau_stable 305.9474  | two starts differ 2.1e-08  max k/(om nu) 147.0  min normal stress > 0: True  max correlation 0.539  Newton correction < 1e-6: True
+n  800  Retau_unstable 398.9934  Retau_stable 305.9643  | two starts differ 2.2e-08  max k/(om nu) 147.0  min normal stress > 0: True  max correlation 0.540  Newton correction < 1e-6: True
+       400 -> 800 change 6.8e-05 (limit 2e-4): ok; order 2.00, 2.00
+  extrapolated  Retau_unstable 399.0025  Retau_stable 305.9699
+
+== rotating_pipe: Re_b 50000 N 0.7
+n  200  lambda 0.01315481  Ub_plus 24.66054  | two starts differ 1.7e-08  max k/(om nu) 141.3  min normal stress > 0: True  max correlation 0.485  Newton correction < 1e-6: True
+n  400  lambda 0.01315869  Ub_plus 24.65691  | two starts differ 1.9e-08  max k/(om nu) 141.3  min normal stress > 0: True  max correlation 0.485  Newton correction < 1e-6: True
+n  800  lambda 0.01315967  Ub_plus 24.656  | two starts differ 1.7e-08  max k/(om nu) 141.3  min normal stress > 0: True  max correlation 0.485  Newton correction < 1e-6: True
+       400 -> 800 change 7.4e-05 (limit 2e-4): ok; order 2.00, 2.00
+  extrapolated  lambda 0.01315999  Ub_plus 24.65569
+
+== curved_channel: Re_b 30000 R 5.0
+n  200  Cf_convex 0.003677271  Cf_concave 0.006419984  | two starts differ 9.3e-09  max k/(om nu) 155.7  min normal stress > 0: True  max correlation 0.557  Newton correction < 1e-6: True
+n  400  Cf_convex 0.003679767  Cf_concave 0.006424326  | two starts differ 1.0e-08  max k/(om nu) 155.7  min normal stress > 0: True  max correlation 0.557  Newton correction < 1e-6: True
+n  800  Cf_convex 0.003680391  Cf_concave 0.006425412  | two starts differ 1.3e-08  max k/(om nu) 155.7  min normal stress > 0: True  max correlation 0.557  Newton correction < 1e-6: True
+       400 -> 800 change 1.7e-04 (limit 2e-4): ok; order 2.00, 2.00
+  extrapolated  Cf_convex 0.003680599  Cf_concave 0.006425774
+
+== channel Re_tau 178.1: Re_tau 178.1
+n  200  Ub_plus 14.90575  Uc_plus 17.3894  Cf 0.009001659  | two starts differ 2.4e-09  max k/(om nu) 15.6  min normal stress > 0: True  max correlation 0.493  Newton correction < 1e-6: True
+n  400  Ub_plus 14.90434  Uc_plus 17.38838  Cf 0.009003354  | two starts differ 2.6e-09  max k/(om nu) 15.6  min normal stress > 0: True  max correlation 0.493  Newton correction < 1e-6: True
+n  800  Ub_plus 14.90399  Uc_plus 17.38812  Cf 0.00900378  | two starts differ 2.6e-09  max k/(om nu) 15.6  min normal stress > 0: True  max correlation 0.493  Newton correction < 1e-6: True
+       400 -> 800 change 4.7e-05 (limit 2e-4): ok; order 1.99, 2.01, 1.99
+  extrapolated  Ub_plus 14.90387  Uc_plus 17.38804  Cf 0.009003922
+
+== channel Re_tau 392.2: Re_tau 392.2
+n  200  Ub_plus 17.11549  Uc_plus 19.35825  Cf 0.006827337  | two starts differ 2.9e-08  max k/(om nu) 37.7  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  400  Ub_plus 17.11391  Uc_plus 19.35719  Cf 0.006828594  | two starts differ 3.0e-08  max k/(om nu) 37.7  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  800  Ub_plus 17.11352  Uc_plus 19.35692  Cf 0.006828907  | two starts differ 3.2e-08  max k/(om nu) 37.7  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+       400 -> 800 change 4.6e-05 (limit 2e-4): ok; order 2.00, 2.00, 2.00
+  extrapolated  Ub_plus 17.11339  Uc_plus 19.35684  Cf 0.006829012
+
+== channel Re_tau 587.2: Re_tau 587.2
+n  200  Ub_plus 18.18619  Uc_plus 20.34872  Cf 0.006047092  | two starts differ 3.1e-08  max k/(om nu) 57.9  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  400  Ub_plus 18.18455  Uc_plus 20.3477  Cf 0.00604818  | two starts differ 2.4e-08  max k/(om nu) 57.9  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+n  800  Ub_plus 18.18414  Uc_plus 20.34745  Cf 0.006048453  | two starts differ 2.8e-08  max k/(om nu) 57.9  min normal stress > 0: True  max correlation 0.492  Newton correction < 1e-6: True
+       400 -> 800 change 4.5e-05 (limit 2e-4): ok; order 2.00, 2.00, 2.00
+  extrapolated  Ub_plus 18.18401  Uc_plus 20.34736  Cf 0.006048543
+
+== curved_channel with the plain gap mean, int w dr / H = 1 (printed beside, never scored)
+n  800  Cf_convex 0.00368739  Cf_concave 0.006437857
+
+== iteration tolerance tenfold tighter, n = 400: largest relative change (limit 2e-5)
+  channel           9.9e-09
+  pipe              2.4e-09
+  couette           9.0e-09
+  rotating_channel  8.8e-09
+  rotating_pipe     9.4e-09
+  curved_channel    4.8e-09
+
+== F1 near the channel centre, n = 800 (CD = 0 on the symmetry plane, so zeta returns to its first branch)
+  y 0.3  F1 1.000
+  y 0.5  F1 1.000
+  y 0.6  F1 0.981
+  y 0.7  F1 0.785
+  y 0.8  F1 0.654
+  y 0.9  F1 0.969
+  y 1.0  F1 0.959
+
+== reductions of the cylindrical and rotating operators, n = 400
+  rotating pipe at N = 0 against pipe: lambda 0.02081337 and 0.02081337
+  rotating channel at Ro = 0: walls 1020 1020; plane channel at that Re_tau gives Re_b 19998.2 (20000)
+  curved channel at r_c/H = 2000, Re_b 20000 (H = 2 h): Cf 0.00613819 0.00615849
+  plane channel with the same H and bulk velocity (h = H/2, Re_b h = 10000): Cf 0.00614835
+
+== cylindrical tensor diffusion, all components and cross terms, against a Cartesian evaluation
+  n 100  largest relative difference 1.1e-03
+  n 200  largest relative difference 2.7e-04
+  n 400  largest relative difference 6.5e-05
+  rotating pipe, frame of the walls and inertial frame: lambda 0.01315869 0.01315869

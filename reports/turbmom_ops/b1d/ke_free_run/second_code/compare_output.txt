@@ -1,0 +1,11 @@
+Second k-epsilon code against the records (rows) [src/turbmom/b1d_ke_second_shear.py sha256:191ed7332bea5cab; src/turbmom/b1d_second.py sha256:3458d9c868e80f05; tools/b1d_ke_second_compare.py sha256:2487bffd71417f40]
+free_shear.S.plane_jet: relative difference +3.3e-05: agrees
+    sealed second_plane_jet.json sha256 e7aa64ae5420352a85812b23f6fd2ac12f0072082fbd1195d15e1cf2ae170083
+free_shear.S.round_jet: relative difference +4.3e-05: agrees
+    sealed second_round_jet.json sha256 c18ca6a27ea33c736809e88bd893a86767e4a49a032355d2a95755f092b9dca0
+free_shear.S.plane_wake: relative difference +7.8e-05: agrees
+    sealed second_plane_wake.json sha256 b0ed0bda4a4eb286de3d5b847c04aeda0a3f619493f668d358902faab5ce4c47
+free_shear.S.mixing_r0: not compared: the second code does not resolve the layer beside a stream at rest (validation/turbmom_b1d_ke_second_mixing_altered.log); the row goes with its flow
+    sealed second_mixing_r0.json sha256 182d360bf8c1b6ff3e42962dc109b41b1f177991e32b4c83859c3a0a96da5968
+free_shear.S.mixing_r06: relative difference +6.3e-05: agrees
+    sealed second_mixing_r06.json sha256 6b992d7c301d67d9cdf87dd11d03de7e77cd143699c08aaa80e49f87ddee14e6

@@ -1,0 +1,1 @@
+# launch 2026-12-22T18:35:02Z commit 7989db2b mode fresh: /usr/local/bin/python /home/user/rsm_run_other_checkout/tools/b1d_rsm_other.py shard --shard 1/1 --out /home/user/rsm_run_other_out --ledger /home/user/rsm_run_other_checkout/reports/turbmom_ops/b1d/rsm_other_runs.jsonl --run-rows

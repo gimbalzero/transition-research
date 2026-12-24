@@ -1,0 +1,57 @@
+Launder-Sharma, two codes on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:35d4c7e3be909a8e; src/turbmom/b1d_ke_second.py sha256:c4aec41db0ce1c6c; src/turbmom/b1d_second.py sha256:3458d9c868e80f05]
+channel                  Ub_plus         first 20.15441  second 20.15463  difference +0.0011 %  PASS
+pipe                     Ub_plus         first 20.609  second 20.60923  difference +0.0011 %  PASS
+pipe                     lambda          first 0.01883546  second 0.01883503  difference -0.0023 %  PASS
+pipe_high                Ub_plus         first 28.06411  second 28.06456  difference +0.0016 %  PASS
+pipe_high                lambda          first 0.01015752  second 0.01015719  difference -0.0032 %  PASS
+open_channel             Ub_plus         first 21.73935  second 21.73957  difference +0.0010 %  PASS
+couette                  Cf              first 0.004093886  second 0.004093809  difference -0.0019 %  PASS
+annulus                  Cf_inner        first 0.007216164  second 0.007215935  difference -0.0032 %  PASS
+annulus                  Cf_outer        first 0.006282704  second 0.006282495  difference -0.0033 %  PASS
+cp_kkh                   Retau_fixed     first 140.9505  second 140.9502  difference -0.0002 %  PASS
+cp_kkh                   Retau_moving    first 65.82513  second 65.82578  difference +0.0010 %  PASS
+cp_flowrate              Retau_fixed     first 164.8258  second 164.8233  difference -0.0015 %  PASS
+cp_flowrate              Retau_moving    first 77.11942  second 77.11863  difference -0.0010 %  PASS
+cp_cpqs                  Retau_fpg       first 667.0541  second 667.0484  difference -0.0009 %  PASS
+cp_cheng                 Retau_top       first 346.4999  second 346.4933  difference -0.0019 %  PASS
+rotating_channel         Retau_unstable  first 957.5365  second 957.527  difference -0.0010 %  PASS
+rotating_channel         Retau_stable    first 957.5365  second 957.527  difference -0.0010 %  PASS
+rotating_pipe            lambda          first 0.01956192  second 0.01956148  difference -0.0023 %  PASS
+curved_channel           Cf_convex       first 0.00439536  second 0.004395148  difference -0.0048 %  PASS
+curved_channel           Cf_concave      first 0.005396425  second 0.005396165  difference -0.0048 %  PASS
+injection                Cf_blown        first 0.004976356  second 0.004976264  difference -0.0018 %  PASS
+injection                Cf_suction      first 0.009431989  second 0.00943195  difference -0.0004 %  PASS
+compressible_channel     Cf              first 0.007581374  second 0.007581292  difference -0.0011 %  PASS
+compressible_pipe        Cf              first 0.009673766  second 0.009673671  difference -0.0010 %  PASS
+sink                     Re_theta        first 441.1955  second 441.1796  difference -0.0036 %  PASS
+sink                     H               first 1.559097  second 1.559115  difference +0.0012 %  PASS
+annulus_x                Cf_inner        first 0.01115817  second 0.01115798  difference -0.0017 %  PASS
+annulus_x                Cf_outer        first 0.006272005  second 0.006271792  difference -0.0034 %  PASS
+channel_lo               Ub_plus         first 17.17596  second 17.17609  difference +0.0007 %  PASS
+channel_x                Ub_plus         first 24.21372  second 24.21405  difference +0.0014 %  PASS
+compressible_channel_x   Cf              first 0.007174992  second 0.007174918  difference -0.0010 %  PASS
+compressible_pipe_x      Cf              first 0.009805642  second 0.009805561  difference -0.0008 %  PASS
+couette_x                Cf              first 0.005534036  second 0.005533955  difference -0.0015 %  PASS
+cp_cheng_x               Retau_top       first 934.6636  second 934.6401  difference -0.0025 %  PASS
+cp_cpqs_x                Retau_fpg       first 1342.113  second 1342.103  difference -0.0008 %  PASS
+cp_flowrate_x            Retau_fixed     first 137.314  second 137.3117  difference -0.0017 %  PASS
+cp_flowrate_x            Retau_moving    first 184.4626  second 184.4588  difference -0.0020 %  PASS
+cp_kkh_x                 Retau_fixed     first 464.309  second 464.3071  difference -0.0004 %  PASS
+cp_kkh_x                 Retau_moving    first 290.5462  second 290.5494  difference +0.0011 %  PASS
+curved_channel_x         Cf_convex       first 0.003115866  second 0.00311569  difference -0.0057 %  PASS
+curved_channel_x         Cf_concave      first 0.00623623  second 0.006235885  difference -0.0055 %  PASS
+injection_x              Cf_blown        NOT COMPARED  first None  second 0.0002843075843983246 
+injection_x              Cf_suction      NOT COMPARED  first None  second 0.02239590827505017 
+open_channel_x           Ub_plus         first 27.22908  second 27.22945  difference +0.0014 %  PASS
+pipe_lo                  Ub_plus         first 18.27633  second 18.2765  difference +0.0009 %  PASS
+pipe_lo                  lambda          first 0.02395035  second 0.02394991  difference -0.0018 %  PASS
+pipe_x                   Ub_plus         first 31.03927  second 31.03983  difference +0.0018 %  PASS
+pipe_x                   lambda          first 0.00830361  second 0.008303312  difference -0.0036 %  PASS
+rotating_channel_x       Retau_unstable  first 3360.075  second 3360.035  difference -0.0012 %  PASS
+rotating_channel_x       Retau_stable    first 3360.075  second 3360.035  difference -0.0012 %  PASS
+rotating_pipe_x          lambda          first 0.01700317  second 0.01700274  difference -0.0025 %  PASS
+sink_hi                  Re_theta        first 328.5446  second 328.5333  difference -0.0035 %  PASS
+sink_hi                  H               first 1.674667  second 1.674694  difference +0.0016 %  PASS
+sink_x                   Re_theta        first 548.4729  second 548.4521  difference -0.0038 %  PASS
+sink_x                   H               first 1.496945  second 1.49696  difference +0.0010 %  PASS
+not passed: 2

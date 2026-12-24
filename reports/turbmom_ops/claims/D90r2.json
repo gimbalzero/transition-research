@@ -1,0 +1,153 @@
+{
+ "id": "D90r2",
+ "source": "reports/turbmom_derivations.md#D90 revision 2",
+ "coverage": {
+  "status": "partial",
+  "missing": "D90s.2, s.5 and s.7 (tests and equations page); paper rows are for the judge only"
+ },
+ "claims": [
+  {
+   "id": "D90r2.A134",
+   "kind": "assumption",
+   "statement": "A134: away from the elements the rule is unchanged."
+  },
+  {
+   "id": "D90r2.AK",
+   "kind": "assumption",
+   "statement": "One kappa on smooth and rough walls."
+  },
+  {
+   "id": "D90r2.A135p",
+   "kind": "assumption",
+   "statement": "A135': the smooth length at the true distance from the zero plane; the fluid is held at the wall's speed up to y = delta and not above."
+  },
+  {
+   "id": "D90r2.ABS",
+   "kind": "assumption",
+   "statement": "Bs = 8.5, imported, one value for every wall; its source is among our rows."
+  },
+  {
+   "id": "D90r2.AP",
+   "kind": "assumption",
+   "statement": "Ap: the supplied zero plane is both the plane where the stress is tau_w and the origin of the log law."
+  },
+  {
+   "id": "D90r2.S1",
+   "kind": "conditional",
+   "statement": "E90s.1: by the definition of k_s, with its origin at the supplied zero plane, dU+ = ln(ks+)/kappa + B0 - Bs at every height of the log layer, measured from the zero plane.",
+   "proof": "paper",
+   "under": [
+    "D90r2.AK",
+    "D90r2.ABS",
+    "D90r2.AP"
+   ]
+  },
+  {
+   "id": "D90r2.1",
+   "kind": "conditional",
+   "statement": "D90s.1: constant stress, U_r+ = U0+(y+) - U0+(delta+) for y > delta.",
+   "proof": "paper",
+   "under": [
+    "D90r2.A135p"
+   ]
+  },
+  {
+   "id": "D90r2.3",
+   "kind": "conditional",
+   "statement": "D90s.3: at Re_tau 187, k_s+ 57 the channel returns 0.087 less than the input over 0.2-0.3 h (revision 1: 0.475).",
+   "proof": "numeric",
+   "under": [
+    "D90r2.A134",
+    "D90r2.AK",
+    "D90r2.A135p",
+    "D90r2.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_origin.log",
+     "match": "Re_tau\\s+187 k_s\\+\\s+57 revision 2: (?P<v>\\S+)",
+     "count": 1,
+     "equals": -0.087,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "D90r2.4",
+   "kind": "conditional",
+   "statement": "D90s.4: the elements take tau(delta) at y = delta and G delta below it; the sum is tau_w.",
+   "proof": "paper",
+   "under": [
+    "D90r2.A135p"
+   ]
+  },
+  {
+   "id": "D90r2.6",
+   "kind": "conditional",
+   "statement": "D90s.6: delta/h is 0.0095 at k_s/h 0.105, k_s+ 105.",
+   "proof": "numeric",
+   "under": [
+    "D90r2.A134",
+    "D90r2.AK",
+    "D90r2.A135p",
+    "D90r2.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_origin.log",
+     "match": "channel, k_s/h 0\\.105: .*delta/h (?P<v>\\S+)",
+     "count": 1,
+     "equals": 0.0095,
+     "tol": 0.0001
+    }
+   ]
+  },
+  {
+   "id": "D90r2.8",
+   "kind": "conditional",
+   "statement": "D90s.8: the two codes agree on revision 2, 27 outputs.",
+   "proof": "numeric",
+   "under": [
+    "D90r2.A134",
+    "D90r2.AK",
+    "D90r2.A135p",
+    "D90r2.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_two_codes.log",
+     "match": "revision 2 form: 15 cases, 27 outputs.*relative difference (?P<v>\\S+)",
+     "count": 1,
+     "min": 0,
+     "max": 2e-06
+    }
+   ]
+  },
+  {
+   "id": "D90r2.P90sa",
+   "kind": "prediction",
+   "statement": "One fully rough (k_s/h 0.02) and one smooth wall, h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Does not separate revision 2 from revision 1.",
+   "frozen_at": "b9b105f64907caae63b75c465e81fece6e534968",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "1.744, pass band 1.709 to 1.780",
+   "pass": {
+    "min": 1.709,
+    "max": 1.78
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D90r2.P90sb",
+   "kind": "prediction",
+   "statement": "One fully rough (k_s/h 0.04) and one smooth wall, h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Does not separate revision 2 from revision 1.",
+   "frozen_at": "b9b105f64907caae63b75c465e81fece6e534968",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "2.015, pass band 1.971 to 2.058",
+   "pass": {
+    "min": 1.971,
+    "max": 2.058
+   },
+   "outcome": "untested"
+  }
+ ]
+}

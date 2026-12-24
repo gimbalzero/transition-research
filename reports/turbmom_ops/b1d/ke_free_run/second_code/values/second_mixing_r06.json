@@ -1,0 +1,132 @@
+{
+ "record_sha256": "1c0d8c455d911d43233710cd2820b463d70b621672b384be6b0e3f8ef4e3bc50",
+ "row_id": "free_shear.S.mixing_r06",
+ "second": {
+  "S": 0.06952058739714913,
+  "S_coarser": 0.06952052607890852,
+  "converged": true,
+  "degree": 2,
+  "domain_change": 6.272022168296587e-08,
+  "elements": 534,
+  "eps_min_over_edge": 1.0008236140867108,
+  "guard_points": 0,
+  "half": 0.07476465012308225,
+  "k_min_over_edge": 0.9972439056697997,
+  "level": 1,
+  "level_change": 7.867538810879537e-06,
+  "non_positive_points": 0,
+  "nt_e": 4.406981752064669e-08,
+  "omega_e": 0.028768265158192446,
+  "refine_change": 8.820155712463418e-07,
+  "settled": true,
+  "start": 1.0,
+  "starts": {
+   "1.0": {
+    "S": 0.06952058739714913,
+    "S_coarser": 0.06952052607890852,
+    "converged": true,
+    "degree": 2,
+    "domain_change": 6.272022168296587e-08,
+    "elements": 534,
+    "eps_min_over_edge": 1.0008236140867108,
+    "guard_points": 0,
+    "half": 0.07476465012308225,
+    "k_min_over_edge": 0.9972439056697997,
+    "level": 1,
+    "level_change": 7.867538810879537e-06,
+    "non_positive_points": 0,
+    "nt_e": 4.406981752064669e-08,
+    "omega_e": 0.028768265158192446,
+    "refine_change": 8.820155712463418e-07,
+    "settled": true,
+    "start": 1.0,
+    "trail": [
+     [
+      0,
+      0.07476465012308225,
+      0.06952107303864882
+     ],
+     [
+      1,
+      0.07476465012308225,
+      0.06952052607890852
+     ],
+     [
+      1,
+      0.1495293002461645,
+      0.06952053043925133
+     ]
+    ]
+   },
+   "10.0": {
+    "S": 0.0695205873971492,
+    "S_coarser": 0.0695205260789086,
+    "converged": true,
+    "degree": 2,
+    "domain_change": 6.272022012865364e-08,
+    "elements": 534,
+    "eps_min_over_edge": 1.0008236140867064,
+    "guard_points": 0,
+    "half": 0.07476465012308421,
+    "k_min_over_edge": 0.9972439056698101,
+    "level": 1,
+    "level_change": 7.867538809658292e-06,
+    "non_positive_points": 0,
+    "nt_e": 4.4069817520646815e-08,
+    "omega_e": 0.02876826515819247,
+    "refine_change": 8.820155711353195e-07,
+    "settled": true,
+    "start": 10.0,
+    "trail": [
+     [
+      0,
+      0.07476465012308421,
+      0.06952107303864882
+     ],
+     [
+      1,
+      0.07476465012308421,
+      0.0695205260789086
+     ],
+     [
+      1,
+      0.14952930024616842,
+      0.0695205304392513
+     ]
+    ]
+   }
+  },
+  "trail": [
+   [
+    0,
+    0.07476465012308225,
+    0.06952107303864882
+   ],
+   [
+    1,
+    0.07476465012308225,
+    0.06952052607890852
+   ],
+   [
+    1,
+    0.1495293002461645,
+    0.06952053043925133
+   ]
+  ]
+ },
+ "sources": {
+  "src/turbmom/b1d_ke_second_shear.py": "191ed7332bea5cabd231b13a9c51a8de0406cda566a18ca4dfef3e4bc76c3dba",
+  "src/turbmom/b1d_second.py": "3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823",
+  "tools/b1d_ke_second_compare.py": "2487bffd71417f40ffc687ef12ad179ba6785b96fd352f9a09969dbe2ecb5959"
+ },
+ "value": 0.06952058739714913,
+ "verdict": {
+  "agrees": true,
+  "compared": true,
+  "difference": 6.299992224123585e-05,
+  "flow": "mixing_layer",
+  "follows_flow": true,
+  "record_sha256": "1c0d8c455d911d43233710cd2820b463d70b621672b384be6b0e3f8ef4e3bc50",
+  "why": ""
+ }
+}

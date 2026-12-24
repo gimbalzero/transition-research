@@ -1,0 +1,212 @@
+{
+ "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+ "format": "b1d-rsm-side-1",
+ "model": "ssglrr",
+ "provenance": {
+  "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+  "script": "tools/b1d_rsm_walls_add.py",
+  "source_sha256": {
+   "data/couette_poiseuille_corenflos/corenflos_cases.dat": "ed65bb1d99678286f3efeb9443564a95f01c6460220654299fce559d99dd7a4d",
+   "data/couette_poiseuille_cpqs/README_source.txt": "4887b3356c138197b088c86d26d381f0f590cb39df99beefc762ccfbc11ff003",
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2",
+   "src/turbmom/b1d_rsm.py": "680126cbea53d80b8ba462085c8d8789aae3f17b1f3665ffe288f14281606118",
+   "src/turbmom/b1d_ssglrr.py": "283b69c3a62b22ed2e0db0b9fdad68dd254b767023acd743a7ed62dfc1fdccaa",
+   "src/turbmom/b1d_ssglrr_graded.py": "a7f6e00d3d30ab49fc9abf7410ba0cb1220cdcabe38939b6d898fba7d9188615",
+   "src/turbmom/b1d_ssglrr_more.py": "7da46ff68bd30f7f41837b173caf8349b6adbce97752d258fa3931d16f58cdf6",
+   "src/turbmom/b1d_ssglrr_other.py": "0e79b703919cc2a2e0baf659fc2e2be4c66c861a7fdcd2f47ec47b71b3c48ff1",
+   "src/turbmom/b1d_ssglrr_rows.py": "cece9d0605f023be4aa402e38a779dc00bf729e44a9f43a870c34742ecbda71c",
+   "src/turbmom/b1d_ssglrr_walls.py": "16b9a6de92d0179472ad08be4dee6606a0a77fa16d2a73bdb27e11f89d84d07a"
+  },
+  "tool_sha256": {
+   "tools/b1d_adapter.py": "47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3",
+   "tools/b1d_rsm_other.py": "12c4076434a546ccd0d855263aa904fe261639a7cf6c86c0e59ad2ed50f744b3",
+   "tools/b1d_rsm_rows.py": "3c2ff8baf0f3a7d2a475ae18f2c0fcb01ed922ec68ecb1c65f7da43dcd040791",
+   "tools/b1d_rsm_walls.py": "f9040f1dca37ad6ce6b9b83d3fb3f5e6f407eb008819ee0caf2c526c9cd16fc6",
+   "tools/b1d_rsm_walls_add.py": "8598ea956c74df455fcea13a0942d511c08e3337f684571da5bc1f65ecdb7bf4",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c",
+   "tools/b1d_score.py": "64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d"
+  }
+ },
+ "rows": {
+  "cp_cpqs.Retau_fpg.C6000a": {
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "failed_checks": [],
+   "failed_solves": [
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.256697287868102
+     },
+     "grid": 100,
+     "k_max": 0.018049026697175882,
+     "last_residual": 392.87746530788496,
+     "ratio_k_omega": 53.18866775002243,
+     "ratio_shear": 65.89483242742668,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.16396995883117804
+     },
+     "grid": 200,
+     "k_max": 0.025210116361675687,
+     "last_residual": 28.163522871245707,
+     "ratio_k_omega": 35.79766224147155,
+     "ratio_shear": 278.95569611970603,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.29611111937318046
+     },
+     "grid": 400,
+     "k_max": 30.45729181912744,
+     "last_residual": 161697.9726541595,
+     "ratio_k_omega": 905.8062015518104,
+     "ratio_shear": 60.08535124954457,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.3083827344222614
+     },
+     "grid": 800,
+     "k_max": 0.10282655431285,
+     "last_residual": 193062.83417258915,
+     "ratio_k_omega": 316.45791439771915,
+     "ratio_shear": 150.8972312821326,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.15579314447687675
+     },
+     "grid": 1600,
+     "k_max": 0.014942451882894307,
+     "last_residual": 1471388976.3283477,
+     "ratio_k_omega": 42.94667360538232,
+     "ratio_shear": 121.03041827426956,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.5758965097238664
+     },
+     "grid": 3200,
+     "k_max": 0.049298939702392894,
+     "last_residual": 143340478985.19293,
+     "ratio_k_omega": 479.05878363831874,
+     "ratio_shear": 8323.011306691093,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.3920731093773284
+     },
+     "grid": 6400,
+     "k_max": 0.022834923147868606,
+     "last_residual": 12721.856088957422,
+     "ratio_k_omega": 43.543823005271626,
+     "ratio_shear": 1285.7639639028653,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.3287010752252095
+     },
+     "grid": 12800,
+     "k_max": 0.0377275899829599,
+     "last_residual": 1385.8139688450215,
+     "ratio_k_omega": 37.92477715928912,
+     "ratio_shear": 331.9480332554565,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "Retau_fpg": 0.16749370704791477
+     },
+     "grid": 25600,
+     "k_max": 2128.135150060471,
+     "last_residual": 694982.023900696,
+     "ratio_k_omega": 1048.4166807806512,
+     "ratio_shear": 3078.10405284321,
+     "stage": "grid",
+     "start": 2
+    }
+   ],
+   "inputs": {
+    "P": 0.003824,
+    "Re_Uw_h_over_nu": 6000.0
+   },
+   "newton_correction": {
+    "main": 1.6544563227365737e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "shear_ratio": [
+    102.10018338696331,
+    null
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 98.04681365935053,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 524.9049446451525,
+       "values": [
+        525.0598379329272,
+        524.9049446451452
+       ]
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08
+      }
+     ]
+    }
+   },
+   "value_centre": 525.6980558077041,
+   "w": 0.005
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-23T00:16:35+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "54e11f5530e1",
+  "start": "2026-12-22T22:25:02+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

@@ -1,0 +1,49 @@
+Exact checks on 2000 random modes (largest error)
+  X1 Coriolis plus its pressure turns the mode about n at 2 Omega n_z:           2.3e-15
+  X2 what is left in the u_theta u_z equation, formula of the page:             2.7e-15
+  X3 what is left in the u_r u_z equation, formula of the page:                 3.1e-15
+  X4 |rotation part of the u_r u_z equation| <= Omega |u|^2; largest excess:     +0.0e+00
+  X5 modes with no variation along the axis: total effect of rotation:          1.8e-15
+
+Pipe, Re_tau0 1140, medians over y/R 0.3 to 0.7. Rates times k/eps
+N     S     Omega  A     A/Omega | rr/k  tt/k  zz/k  rz/k | loss of rz, extra over N 0 | source of tz (2 Omega + A), per rz | share of the bound the extra loss needs | |rt/rz|
+0      4.1   -0.0  -0.0   0.00  | 0.43  0.54  1.03  0.26 |   6.9  +0.0 |  -0.0 | - | 0.000
+0.25   4.4    1.0   1.0   1.09  | 0.45  0.59  0.96  0.25 |   8.0  +1.1 |   2.9 | 0.15 | 0.005
+0.5    4.9    1.7   1.8   1.05  | 0.44  0.61  0.95  0.23 |   9.6  +2.8 |   5.1 | 0.19 | 0.011
+1      5.9    3.4   3.1   0.90  | 0.41  0.61  0.98  0.18 |  13.5  +6.6 |   9.9 | 0.18 | 0.026
+2      8.4    9.5   5.8   0.61  | 0.39  0.59  1.02  0.13 |  26.0 +19.1 |  24.7 | 0.13 | 0.056
+4      9.9   22.1   8.4   0.38  | 0.36  0.57  1.07  0.11 |  32.1 +25.2 |  52.6 | 0.06 | 0.095
+bound (X4 summed over modes): 2 Omega k; the share is extra loss times rz over that bound
+
+Exact local theory as already run in S-V2-1 (committed output; isotropic start, lifetime 0.38 k/eps): cancellation of the u_theta u_z source
+cancellation = 1 - |tz/rz| / [0.38 (2 Omega + A) k/eps]; steady balance, <u_r u_theta> = 0, so only the solved-shear rows are exact
+  N 0.5  A/Omega solved 1.68: 0.77
+  N 1    A/Omega solved 2.41: 0.58
+
+Eddies with no variation along the axis, azimuthal shear included. Exact: in-plane vorticity is conserved, k_r = k_r0 - A k_theta t, du_z/dt = -S u_r.
+Lives 0.38 k/eps, start isotropic in the plane. A diagnostic, not a model. Rotation Omega does not enter the motion at all
+  N 0.25: loss of rz over its value at A = 0: 1.06 (data 1.17); pressure over the whole tz source: 1.16
+  N 0.5 : loss of rz over its value at A = 0: 1.14 (data 1.40); pressure over the whole tz source: 1.14
+  N 1   : loss of rz over its value at A = 0: 1.31 (data 1.96); pressure over the whole tz source: 1.11
+  N 2   : loss of rz over its value at A = 0: 1.68 (data 3.78); pressure over the whole tz source: 1.06
+  N 4   : loss of rz over its value at A = 0: 2.03 (data 4.67); pressure over the whole tz source: 1.04
+
+How finely the u_r u_theta balance sets the swirl: 0 = 2 Omega tt - (2 Omega + A) rr + pressure and the rest
+  N 0.25: the rest must be +0.17 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.26
+  N 0.5 : the rest must be +0.11 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.27
+  N 1   : the rest must be -0.01 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.29
+  N 2   : the rest must be -0.13 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.30
+  N 4   : the rest must be -0.26 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.32
+
+Share of the tz source (2 Omega + A) rz that the published stress model's rapid term cancels (g4 = 1.25, g5 = 0.4): N 0.5: 0.21, N 1: 0.20
+
+Held simulation at Re_b 17000 (Re_tau0 500), r/R 0.5, beside the curves of Poroseva et al. 2000, figure 7 (Re 20000), read from the vector drawing
+            rz/q^2   q^2/U_b^2   rz/U_b^2   V/V_wall
+  sim N 0    0.140    0.0116      0.00162    0.00
+  sim N 0.5  0.113    0.0117      0.00132    0.24
+  sim N 1    0.077    0.0137      0.00105    0.27
+  model N 0  0.147    0.0106      0.00156    -
+  model N 1  0.056    0.0165      0.00092    0.35
+  exp.  N 0  0.126    0.0122      0.00154    -
+  exp.  N 1  0.048    0.0092      0.00044    0.19
+rz at N = 1 over N = 0 (by the momentum balance, the ratio of the wall stresses): simulation 0.65, model 0.59, experiment 0.29

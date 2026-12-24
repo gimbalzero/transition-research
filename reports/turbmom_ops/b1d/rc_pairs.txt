@@ -1,0 +1,57 @@
+sa_rc curved_channel.Cf_concave.R10.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_concave.R20.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_concave.R3.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_concave.R40.5.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_concave.R6.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_convex.R10.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_convex.R20.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_convex.R3.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_convex.R40.5.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc curved_channel.Cf_convex.R6.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb30000.Ro1.5 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb30000.Ro2.1 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb30000.Ro2.7 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb31600.Ro0.45 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb31600.Ro0.9 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_stable.Reb31600.Ro1.2 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb30000.Ro1.5 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb30000.Ro2.1 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb30000.Ro2.7 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb31600.Ro0.45 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb31600.Ro0.9 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_channel.Retau_unstable.Reb31600.Ro1.2 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_pipe.lambda.Re0_3020.16.N1.case33 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_pipe.lambda.Re0_3020.16.N2.case34 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sa_rc rotating_pipe.lambda.Re0_3020.16.N4.case35 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_concave.R10.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_concave.R20.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_concave.R3.Re87000 | starts with a pair 0 | held no | finer grids: no label | a label fits no
+sst_vrc curved_channel.Cf_concave.R40.5.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_concave.R6.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_convex.R10.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_convex.R20.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_convex.R3.Re87000 | starts with a pair 1 | held no | finer grids: moved, or no finer grid solved | a label fits yes
+sst_vrc curved_channel.Cf_convex.R40.5.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc curved_channel.Cf_convex.R6.Re87000 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb30000.Ro1.5 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb30000.Ro2.1 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb30000.Ro2.7 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb31600.Ro0.45 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb31600.Ro0.9 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_stable.Reb31600.Ro1.2 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb30000.Ro1.5 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb30000.Ro2.1 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb30000.Ro2.7 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb31600.Ro0.45 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb31600.Ro0.9 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_channel.Retau_unstable.Reb31600.Ro1.2 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_pipe.lambda.Re0_3020.16.N1.case33 | starts with a pair 0 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_pipe.lambda.Re0_3020.16.N2.case34 | starts with a pair 2 | held no | finer grids: no label | a label fits yes
+sst_vrc rotating_pipe.lambda.Re0_3020.16.N4.case35 | starts with a pair 2 | held yes | finer grids: held | a label fits yes
+record rows 54; misfits 1
+  sst_vrc curved_channel.Cf_concave.R3.Re87000 start 1: no pair: the iteration did not finish (last grid 25600); attempts: 200 intervals: iteration did not converge | 400 intervals: iteration did not converge | 3200 intervals: iteration did not converge | 6400 intervals: iteration did not converge | 12800 intervals: iteration did not converge | 25600 intervals: iteration did not converge
+  sst_vrc curved_channel.Cf_concave.R3.Re87000 start 2: no pair: the iteration did not finish (last grid 25600); attempts: 200 intervals: iteration did not converge | 400 intervals: iteration did not converge | 3200 intervals: iteration did not converge | 6400 intervals: iteration did not converge | 25600 intervals: iteration did not converge

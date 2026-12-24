@@ -1,0 +1,8 @@
+sets: 'trend 1/Re_lambda' {'g1': 3.53, 'g1s': 0.0, 'g3s': 0.36, 'g4': 0.97, 'g5': 0.69}; 'shear numbers below 10 only' {'g1': 2.85, 'g1s': 0.0, 'g3s': 0.0, 'g4': 1.42, 'g5': 1.03}
+difference (whole list less slow runs only) x 1000 in b11 b22 b12; T-ID's errors are 10 for a run, 26 25 10 between papers
+   S k/eps  1.5: S t 4   +3   +9  +20; S t 8   -7  +16  +15; S t 12   -8  +17  +14
+   S k/eps  3.0: S t 4  +33   -6  +13; S t 8  +23   +3  +10; S t 12  +20   +5   +8
+   S k/eps  5.0: S t 4  +51  -15   +9; S t 8  +46   -9  +11; S t 12  +41   -6   +8
+   S k/eps  7.0: S t 4  +61  -20   +7; S t 8  +60  -16  +12; S t 12  +55  -12  +10
+   S k/eps 10.0: S t 4  +69  -24   +6; S t 8  +72  -22  +14; S t 12  +68  -19  +13
+   S k/eps 15.0: S t 4  +75  -28   +5; S t 8  +83  -28  +16; S t 12  +80  -25  +17

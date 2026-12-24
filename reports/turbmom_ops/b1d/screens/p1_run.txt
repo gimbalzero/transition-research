@@ -1,0 +1,59 @@
+P1, screen-grade; not evidence for a law. Lines: reports/turbmom_ops/b1d/p1_carrier.md. IPRM of Kassinos & Reynolds. Fitted set: rho 2.8636, kap 14.0293, C0 3.6667, Cs 3.0035, Cw 0.0000
+
+== fitted set. Beside each line: linear theory, and the published elliptic stress model
+   L1: pass. b11, b22, b33, b12 +0.202 -0.149 -0.053 -0.157; distance from the mean in spreads -0.1 +0.2 -0.2 -0.2; halves differ 0.0026; S k/eps 5.17, P/eps 1.62; d [0.151 0.435 0.414]; directions, step: 0.0000, 0.0000
+       linear theory +0.546 -0.331 -0.215 -0.031; stress model +0.202 -0.147 -0.055 -0.158
+   L2: FAIL. R -1: k(14)/k(0) 2.43, k(13) 2.45; measured 4.40; linear theory 7.08; stress model 5.97; directions, step: 0.2%, 0.0%
+   L3: pass. R +0.5: k(8)/k(0) 0.82, measured 0.60, linear theory 0.99, stress model 0.88; R -1.5: k(8)/k(0) 0.51, measured 0.36, linear theory 0.70, stress model 0.73
+   L7: FAIL. HOM14 rms start 'strained' 0.0617, start 'even' 0.0506; linear theory 0.1127, 0.0808; stress model 0.0661
+   L8: FAIL. exit uu/q2, rotating minus not (with rotation switched off; linear theory; stress model): b-a 'strained' +0.2402 (-0.0227; +0.2062; -0.0116), measured +0.0370; b-a 'even' +0.2528 (-0.0133; +0.2229; -0.0116), measured +0.0370; d-c 'strained' +0.2583 (-0.0159; +0.1469; +0.0008), measured +0.0388; d-c 'even' +0.2681 (-0.0086; +0.1618; +0.0008), measured +0.0388
+   PASSED (L1, L2, L3, L7, L8 all): NO. Stop rule (L1 or L2 fails): FIRES
+   Reported, no verdict:
+      k/k0 at S t 14, eps equation on: R +0.0 10.23 (linear 13.54, stress model 22.49); R -0.5 143.04 (linear 9771.23, stress model 103.67); R -1.0 2.43 (linear 7.08, stress model 5.97); R -1.5 0.34 (linear 0.56, stress model 0.65); R +0.5 0.64 (linear 0.82, stress model 0.65)
+      R +0.0, last measured time 12: measured 10.30; with eps/k held at the measured value 8.34; eps equation on 7.19
+      R -0.5, last measured time 6: measured 10.56; with eps/k held at the measured value 10.68; eps equation on 8.51
+      R -1.0, last measured time 14: measured 4.40; with eps/k held at the measured value 2.58; eps equation on 2.43
+      R -1.5, last measured time 8: measured 0.36; with eps/k held at the measured value 0.40; eps equation on 0.51
+      R +0.5, last measured time 8: measured 0.60; with eps/k held at the measured value 0.71; eps equation on 0.82
+      R -1 beyond the data, ln k at S t 14, 20, 30, 40, 60: +0.90 +0.81 +0.60 +0.39 -0.02 | +0.89 +0.80 +0.59 +0.40 +0.07 (two direction sets)
+      HOM12 rms, starts strained/even: a 0.0408/0.0543 (stress model 0.0146), b 0.0819/0.0815 (stress model 0.0550), c 0.0737/0.0700 (stress model 0.0385), d 0.0554/0.0495 (stress model 0.0516)
+      Pipe. Transport is left out and its size in the pipe is not known. Source (2 Omega + A) u_r u_z; in brackets with S u_r u_theta added. Simulated u_theta u_z over u_r u_z: 0.07 to 0.35 at N 0.5 and 1, 0.67 and 1.65 at N 3, Re_b 5300 and 19000; none at N 0.25 and 2
+         Re_tau 1140 N 0.25: rapid 0.70 (0.73), slow +0.23 (+0.24), total 0.93 (0.97); tz/rz 0.38; rt/rz 0.02; d_zz 0.186; drift 0.001; finer: rapid 0.70, tz/rz 0.38; linear theory: rapid 1.23, tz/rz 14.80
+         Re_tau 1140 N 0.5: rapid 0.74 (0.83), slow +0.13 (+0.14), total 0.87 (0.98); tz/rz 0.36; rt/rz 0.11; d_zz 0.181; drift 0.010; finer: rapid 0.74, tz/rz 0.36; linear theory: rapid 1.09, tz/rz 15.77
+         Re_tau 1140 N 1: rapid 0.86 (0.89), slow +0.11 (+0.11), total 0.97 (1.01); tz/rz 0.46; rt/rz 0.06; d_zz 0.154; drift 0.014; finer: rapid 0.86, tz/rz 0.46; linear theory: rapid 1.02, tz/rz 15.56
+         Re_tau 1140 N 2: rapid 0.72 (0.78), slow +0.08 (+0.10), total 0.81 (0.88); tz/rz 0.29; rt/rz 0.25; d_zz 0.131; drift 0.057; finer: rapid 0.72, tz/rz 0.35; linear theory: rapid 0.99, tz/rz 14.52
+         Re_tau 1140 N 4: rapid 0.96 (1.03), slow -0.03 (-0.03), total 0.93 (0.99); tz/rz 0.87; rt/rz 0.34; d_zz 0.155; drift 0.032; finer: rapid 0.97, tz/rz 0.84; linear theory: rapid 0.97, tz/rz 13.43
+         Re_tau 2000 N 0.25: rapid 0.71 (0.73), slow +0.23 (+0.23), total 0.94 (0.96); tz/rz 0.36; rt/rz 0.02; d_zz 0.184; drift 0.002; finer: rapid 0.71, tz/rz 0.36; linear theory: rapid 1.25, tz/rz 14.75
+         Re_tau 2000 N 0.5: rapid 0.74 (0.83), slow +0.13 (+0.14), total 0.87 (0.97); tz/rz 0.35; rt/rz 0.10; d_zz 0.179; drift 0.010; finer: rapid 0.74, tz/rz 0.35; linear theory: rapid 1.10, tz/rz 15.65
+         Re_tau 2000 N 1: rapid 0.86 (0.89), slow +0.12 (+0.12), total 0.98 (1.01); tz/rz 0.46; rt/rz 0.05; d_zz 0.157; drift 0.016; finer: rapid 0.86, tz/rz 0.46; linear theory: rapid 1.02, tz/rz 15.98
+         Re_tau 2000 N 2: rapid 0.70 (0.75), slow +0.12 (+0.14), total 0.82 (0.89); tz/rz 0.66; rt/rz 0.23; d_zz 0.134; drift 0.058; finer: rapid 0.70, tz/rz 0.73; linear theory: rapid 1.00, tz/rz 15.15
+         Re_tau 2000 N 4: rapid 0.98 (1.04), slow -0.03 (-0.03), total 0.95 (1.01); tz/rz 0.79; rt/rz 0.32; d_zz 0.156; drift 0.037; finer: rapid 0.97, tz/rz 0.74; linear theory: rapid 0.96, tz/rz 14.16
+
+== published set (reported, no verdict). Beside each line: linear theory, and the published elliptic stress model
+   L1: pass. b11, b22, b33, b12 +0.253 -0.176 -0.078 -0.158; distance from the mean in spreads +1.9 -0.9 -2.7 -0.3; halves differ 0.0042; S k/eps 5.39, P/eps 1.70; d [0.12  0.443 0.436]; directions, step: 0.0001, 0.0000
+       linear theory +0.546 -0.331 -0.215 -0.031; stress model +0.202 -0.147 -0.055 -0.158
+   L2: FAIL. R -1: k(14)/k(0) 2.51, k(13) 2.52; measured 4.40; linear theory 7.08; stress model 5.97; directions, step: 0.2%, 0.0%
+   L3: pass. R +0.5: k(8)/k(0) 0.77, measured 0.60, linear theory 0.99, stress model 0.88; R -1.5: k(8)/k(0) 0.51, measured 0.36, linear theory 0.70, stress model 0.73
+   L7: FAIL. HOM14 rms start 'strained' 0.0690, start 'even' 0.0534; linear theory 0.1127, 0.0808; stress model 0.0661
+   L8: FAIL. exit uu/q2, rotating minus not (with rotation switched off; linear theory; stress model): b-a 'strained' +0.2389 (-0.0243; +0.2062; -0.0116), measured +0.0370; b-a 'even' +0.2515 (-0.0146; +0.2229; -0.0116), measured +0.0370; d-c 'strained' +0.2539 (-0.0149; +0.1469; +0.0008), measured +0.0388; d-c 'even' +0.2576 (-0.0082; +0.1618; +0.0008), measured +0.0388
+   PASSED (L1, L2, L3, L7, L8 all): NO. Stop rule (L1 or L2 fails): FIRES
+   Reported, no verdict:
+      k/k0 at S t 14, eps equation on: R +0.0 10.23 (linear 13.54, stress model 22.49); R -0.5 213.69 (linear 9771.23, stress model 103.67); R -1.0 2.51 (linear 7.08, stress model 5.97); R -1.5 0.34 (linear 0.56, stress model 0.65); R +0.5 0.56 (linear 0.82, stress model 0.65)
+      R +0.0, last measured time 12: measured 10.30; with eps/k held at the measured value 8.01; eps equation on 7.24
+      R -0.5, last measured time 6: measured 10.56; with eps/k held at the measured value 11.11; eps equation on 9.10
+      R -1.0, last measured time 14: measured 4.40; with eps/k held at the measured value 2.67; eps equation on 2.51
+      R -1.5, last measured time 8: measured 0.36; with eps/k held at the measured value 0.39; eps equation on 0.51
+      R +0.5, last measured time 8: measured 0.60; with eps/k held at the measured value 0.64; eps equation on 0.77
+      R -1 beyond the data, ln k at S t 14, 20, 30, 40, 60: +0.94 +0.87 +0.66 +0.43 -0.02 | +0.93 +0.85 +0.65 +0.45 +0.07 (two direction sets)
+      HOM12 rms, starts strained/even: a 0.0371/0.0502 (stress model 0.0146), b 0.0845/0.0838 (stress model 0.0550), c 0.0638/0.0688 (stress model 0.0385), d 0.0541/0.0431 (stress model 0.0516)
+      Pipe. Transport is left out and its size in the pipe is not known. Source (2 Omega + A) u_r u_z; in brackets with S u_r u_theta added. Simulated u_theta u_z over u_r u_z: 0.07 to 0.35 at N 0.5 and 1, 0.67 and 1.65 at N 3, Re_b 5300 and 19000; none at N 0.25 and 2
+         Re_tau 1140 N 0.25: rapid 0.74 (0.84), slow +0.11 (+0.12), total 0.85 (0.96); tz/rz 0.27; rt/rz 0.07; d_zz 0.164; drift 0.012; linear theory: rapid 1.23, tz/rz 14.80
+         Re_tau 1140 N 0.5: rapid 0.83 (0.96), slow +0.03 (+0.04), total 0.87 (0.99); tz/rz 0.15; rt/rz 0.13; d_zz 0.156; drift 0.011; linear theory: rapid 1.09, tz/rz 15.77
+         Re_tau 1140 N 1: rapid 0.77 (0.77), slow +0.16 (+0.16), total 0.93 (0.94); tz/rz 0.66; rt/rz 0.00; d_zz 0.134; drift 0.044; linear theory: rapid 1.02, tz/rz 15.56
+         Re_tau 1140 N 2: rapid 0.92 (0.98), slow -0.01 (-0.02), total 0.90 (0.97); tz/rz 0.93; rt/rz 0.19; d_zz 0.129; drift 0.024; linear theory: rapid 0.99, tz/rz 14.52
+         Re_tau 1140 N 4: rapid 1.01 (1.06), slow -0.03 (-0.03), total 0.97 (1.03); tz/rz 0.68; rt/rz 0.26; d_zz 0.135; drift 0.025; linear theory: rapid 0.97, tz/rz 13.43
+         Re_tau 2000 N 0.25: rapid 0.75 (0.84), slow +0.10 (+0.11), total 0.86 (0.96); tz/rz 0.25; rt/rz 0.06; d_zz 0.161; drift 0.011; linear theory: rapid 1.25, tz/rz 14.75
+         Re_tau 2000 N 0.5: rapid 0.83 (0.96), slow +0.03 (+0.03), total 0.85 (0.99); tz/rz 0.14; rt/rz 0.13; d_zz 0.154; drift 0.011; linear theory: rapid 1.10, tz/rz 15.65
+         Re_tau 2000 N 1: rapid 0.79 (0.77), slow +0.18 (+0.17), total 0.97 (0.94); tz/rz 0.71; rt/rz 0.04; d_zz 0.138; drift 0.038; linear theory: rapid 1.02, tz/rz 15.98
+         Re_tau 2000 N 2: rapid 0.89 (0.94), slow +0.01 (+0.01), total 0.90 (0.95); tz/rz 0.74; rt/rz 0.15; d_zz 0.130; drift 0.024; linear theory: rapid 1.00, tz/rz 15.15
+         Re_tau 2000 N 4: rapid 1.01 (1.06), slow -0.03 (-0.03), total 0.98 (1.03); tz/rz 0.47; rt/rz 0.22; d_zz 0.133; drift 0.026; linear theory: rapid 0.96, tz/rz 14.16

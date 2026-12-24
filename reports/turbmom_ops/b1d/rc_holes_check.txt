@@ -1,0 +1,61 @@
+sa_rc_000 rotating_channel.Retau_stable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | stands
+sa_rc_000 rotating_channel.Retau_unstable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | stands
+sa_rc_001 rotating_channel.Retau_stable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | stands
+sa_rc_001 rotating_channel.Retau_unstable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | stands
+sa_rc_002 rotating_channel.Retau_stable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | stands
+sa_rc_002 rotating_channel.Retau_unstable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | stands
+sa_rc_003 rotating_channel.Retau_stable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | stands
+sa_rc_003 rotating_channel.Retau_unstable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | stands
+sa_rc_004 rotating_channel.Retau_stable.Reb30000.Ro2.1 | a yes | b yes | pair to 3200 no | stands
+sa_rc_004 rotating_channel.Retau_unstable.Reb30000.Ro2.1 | a yes | b yes | pair to 3200 no | stands
+sa_rc_005 rotating_channel.Retau_stable.Reb30000.Ro2.7 | a yes | b yes | pair to 3200 no | stands
+sa_rc_005 rotating_channel.Retau_unstable.Reb30000.Ro2.7 | a yes | b yes | pair to 3200 no | stands
+sa_rc_006 rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | a yes | b yes | pair to 3200 no | stands
+sa_rc_007 rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | a yes | b yes | pair to 3200 no | stands
+sa_rc_008 rotating_pipe.lambda.Re0_3020.16.N1.case33 | a yes | b yes | pair to 3200 no | stands
+sa_rc_009 rotating_pipe.lambda.Re0_3020.16.N2.case34 | a yes | b yes | pair to 3200 no | stands
+sa_rc_010 rotating_pipe.lambda.Re0_3020.16.N4.case35 | a yes | b yes | pair to 3200 no | stands
+sa_rc_011 curved_channel.Cf_concave.R10.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_011 curved_channel.Cf_convex.R10.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_012 curved_channel.Cf_concave.R20.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_012 curved_channel.Cf_convex.R20.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_013 curved_channel.Cf_concave.R3.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_013 curved_channel.Cf_convex.R3.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_014 curved_channel.Cf_concave.R40.5.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_014 curved_channel.Cf_convex.R40.5.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_015 curved_channel.Cf_concave.R6.Re87000 | a yes | b yes | pair to 3200 no | stands
+sa_rc_015 curved_channel.Cf_convex.R6.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_000 rotating_channel.Retau_stable.Reb31600.Ro0.45 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_000 rotating_channel.Retau_unstable.Reb31600.Ro0.45 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_001 rotating_channel.Retau_stable.Reb31600.Ro0.9 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_001 rotating_channel.Retau_unstable.Reb31600.Ro0.9 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_002 rotating_channel.Retau_stable.Reb31600.Ro1.2 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_002 rotating_channel.Retau_unstable.Reb31600.Ro1.2 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_003 rotating_channel.Retau_stable.Reb30000.Ro1.5 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_003 rotating_channel.Retau_unstable.Reb30000.Ro1.5 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_004 rotating_channel.Retau_stable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_004 rotating_channel.Retau_unstable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_005 rotating_channel.Retau_stable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_005 rotating_channel.Retau_unstable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_006 rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_007 rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_008 rotating_pipe.lambda.Re0_3020.16.N1.case33 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_009 rotating_pipe.lambda.Re0_3020.16.N2.case34 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_010 rotating_pipe.lambda.Re0_3020.16.N4.case35 | a yes | b no | pair to 3200 no | to the judge
+sst_vrc_011 curved_channel.Cf_concave.R10.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_011 curved_channel.Cf_convex.R10.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_012 curved_channel.Cf_concave.R20.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_012 curved_channel.Cf_convex.R20.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_013 curved_channel.Cf_concave.R3.Re87000 | a no | b yes | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_013 curved_channel.Cf_convex.R3.Re87000 | a no | b no | pair to 3200 no | SPEC status applies (possibly a coarse-grid state)
+sst_vrc_014 curved_channel.Cf_concave.R40.5.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_014 curved_channel.Cf_convex.R40.5.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_015 curved_channel.Cf_concave.R6.Re87000 | a yes | b yes | pair to 3200 no | stands
+sst_vrc_015 curved_channel.Cf_convex.R6.Re87000 | a yes | b yes | pair to 3200 no | stands
+counts by column and category:
+  sa_rc: stands: 27
+  sst_vrc: SPEC status applies (possibly a coarse-grid state): 15
+  sst_vrc: stands: 11
+  sst_vrc: to the judge: 1
+rows for the judge: 1
+  sst_vrc_010 rotating_pipe.lambda.Re0_3020.16.N4.case35

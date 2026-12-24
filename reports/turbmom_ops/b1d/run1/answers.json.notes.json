@@ -1,0 +1,766 @@
+{
+ "wall_only": true,
+ "ruled_fails": [],
+ "run_id": "34559957053a",
+ "runs": [
+  "110057307d49",
+  "34559957053a"
+ ],
+ "models": [
+  "sa",
+  "kw"
+ ],
+ "left_out": {
+  "SST": "not finished"
+ },
+ "held": [],
+ "ruled": [],
+ "labels": [],
+ "repeats": [
+  {
+   "row": "channel.Ub.Re186",
+   "column": "k-omega 2006",
+   "used": "2c659cd2262649f03fcdac596be4b1890c209b1c76b761bdeb2ab91a6660618a",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:09+00:00",
+     "record_sha256": "23796402ad4a4fe39e76576f4cc29c3b755a0e473acdffee872eba5694e77dc5",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:01+00:00",
+     "record_sha256": "2c659cd2262649f03fcdac596be4b1890c209b1c76b761bdeb2ab91a6660618a",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re186",
+   "column": "S-A",
+   "used": "50e15648f2af8c3a163aa6fb0c1a0603f20a2d4d53daec17947d7d52624893fb",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:06+00:00",
+     "record_sha256": "db3df56c4a0df0b4a17ef1ce8fe026370357c0523843e4e4b8ace9334474717d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:12:59+00:00",
+     "record_sha256": "50e15648f2af8c3a163aa6fb0c1a0603f20a2d4d53daec17947d7d52624893fb",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re2004",
+   "column": "k-omega 2006",
+   "used": "ae4deff7eb69e93d5febab1689a68c83b89df8de5816c902a121657edf8be596",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:27+00:00",
+     "record_sha256": "ac25c1c0701a157c8a2049cf0e8451b308c29870f62856ad1111384fb84f4b3d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:14+00:00",
+     "record_sha256": "ae4deff7eb69e93d5febab1689a68c83b89df8de5816c902a121657edf8be596",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re2004",
+   "column": "S-A",
+   "used": "d9cc1a5a227fa54bd182abb9aac4d38f4fde8085f9c7e95ae2acedb24b74b642",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:21+00:00",
+     "record_sha256": "8876f3d3623e7ecf0127566c6d7aa2626e071129a86f706639e92045b2739020",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:11+00:00",
+     "record_sha256": "d9cc1a5a227fa54bd182abb9aac4d38f4fde8085f9c7e95ae2acedb24b74b642",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re4179",
+   "column": "k-omega 2006",
+   "used": "58f3b08ba5de27da68cd505460fbb5e7e3d48485b3af7b1cf5545b3097f26ec3",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:17+00:00",
+     "record_sha256": "45b357d28d863d9a64eb7428d20c62f3aff39bdaa35e81c8863e457476cd5d61",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:07+00:00",
+     "record_sha256": "58f3b08ba5de27da68cd505460fbb5e7e3d48485b3af7b1cf5545b3097f26ec3",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re4179",
+   "column": "S-A",
+   "used": "debb57f040e07ff9d32b8cc266c57f33db0f1333a1e15074e38c5bf127fc212c",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:34+00:00",
+     "record_sha256": "e0673d5bbc98b91b901549c6a22bf60f83cd17db1620974654238b4b1b8b5094",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:20+00:00",
+     "record_sha256": "debb57f040e07ff9d32b8cc266c57f33db0f1333a1e15074e38c5bf127fc212c",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re547",
+   "column": "k-omega 2006",
+   "used": "1122efff836e0e87f6c6ce719e661c9dbf627cd79d22b71575395cfccf8f83f7",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:22+00:00",
+     "record_sha256": "4cd9423adee3ad41ae21b692b6a2e2745fa331d094ace73566c26142b0fdd030",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:10+00:00",
+     "record_sha256": "1122efff836e0e87f6c6ce719e661c9dbf627cd79d22b71575395cfccf8f83f7",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re547",
+   "column": "S-A",
+   "used": "0d824f33dbe792ef69857899ea6cdcdfae59a8adb1641808f9f7c4eb529f4dc1",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:07+00:00",
+     "record_sha256": "8dd1da31e1b149d82d0de5e56493ab89d0882eb9bbf9d5ce5502f38e4f5bcd34",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:00+00:00",
+     "record_sha256": "0d824f33dbe792ef69857899ea6cdcdfae59a8adb1641808f9f7c4eb529f4dc1",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re934",
+   "column": "k-omega 2006",
+   "used": "51c2be502bd6b10149fec2417845eb0a94c9531744650c67b39968ecee1d4bec",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:13+00:00",
+     "record_sha256": "ac763f3e83f7185099d9dae5dab4396dc399d611143a255b10f6534f7e0fbfb1",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:04+00:00",
+     "record_sha256": "51c2be502bd6b10149fec2417845eb0a94c9531744650c67b39968ecee1d4bec",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re934",
+   "column": "S-A",
+   "used": "8ff2384f3b20108bcef2c5ee03137b56ff5a690871194e734404d4c22dadf2d9",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:21+00:00",
+     "record_sha256": "a013c960533bf031601fc3c1f9fe86f18862d242fbb52eb6c2c9a4c205bc61d7",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:10+00:00",
+     "record_sha256": "8ff2384f3b20108bcef2c5ee03137b56ff5a690871194e734404d4c22dadf2d9",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re1132",
+   "column": "k-omega 2006",
+   "used": "03fa9fc091165e6277629c05cd660ea0067649e4049af561fc7c9a18f18eb31a",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:42+00:00",
+     "record_sha256": "d24f984c20f5d41eb544ff7e840c4a63e974fd83a1c77529ff8e342fad1fbbc6",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:29+00:00",
+     "record_sha256": "03fa9fc091165e6277629c05cd660ea0067649e4049af561fc7c9a18f18eb31a",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re1132",
+   "column": "S-A",
+   "used": "ff49c20ca7ec3f9ae74f9dc8acd31402b3333f6c7936864020daa9810c392734",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:35+00:00",
+     "record_sha256": "9bceee76f4a92a3c141a4676a64653cab478c6fa4de883250a1dd18ecd977f40",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:21+00:00",
+     "record_sha256": "ff49c20ca7ec3f9ae74f9dc8acd31402b3333f6c7936864020daa9810c392734",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re12055",
+   "column": "k-omega 2006",
+   "used": "d16614858c088d1daa312c638be329dcb790621b0ec746e63c26a947860b6a2b",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:53+00:00",
+     "record_sha256": "ba585e0f30f69da0532df7512aa0f6c82ffe381eaa970057a61fb35988a397ee",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:38+00:00",
+     "record_sha256": "d16614858c088d1daa312c638be329dcb790621b0ec746e63c26a947860b6a2b",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re12055",
+   "column": "S-A",
+   "used": "bc83e6b654c78a7e99c32f2de768cc602fcfbe639bea8eb949fc5f11471ac8c5",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:47:04+00:00",
+     "record_sha256": "0f590a4e0686b47cbe6ca57d79589b93bd8f3b3ff5bc351be9dfd0c78f435d1c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:45+00:00",
+     "record_sha256": "bc83e6b654c78a7e99c32f2de768cc602fcfbe639bea8eb949fc5f11471ac8c5",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re1972",
+   "column": "S-A",
+   "used": "00c9f9e96dc5a283f677b9a41f9916c105865e0f0111b283f5ed48377ab21371",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:23+00:00",
+     "record_sha256": "487749088e2c82352c842fca634a01a0e3e3bd4e8a9582ce6b50bd88d72784cd",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:13+00:00",
+     "record_sha256": "00c9f9e96dc5a283f677b9a41f9916c105865e0f0111b283f5ed48377ab21371",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re3027",
+   "column": "k-omega 2006",
+   "used": "52a190e66afa84fce112e370c717b7559eeed38f1ea9aa5ae9b34bd6492e08ab",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:48+00:00",
+     "record_sha256": "753c8f89e13fc4b0ced2ca37b49dcc84c3d5d9d8971a02f729b4398afe8807c8",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:34+00:00",
+     "record_sha256": "52a190e66afa84fce112e370c717b7559eeed38f1ea9aa5ae9b34bd6492e08ab",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re3027",
+   "column": "S-A",
+   "used": "c111f4a8e71a99a6655273c3d4447563f9e8d21acc3c9ce74b895bf49eb2e715",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:36+00:00",
+     "record_sha256": "4af77058d420009594130e105a815e76877e2603a8bf2f4fbbd8349375f2ea3c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:22+00:00",
+     "record_sha256": "c111f4a8e71a99a6655273c3d4447563f9e8d21acc3c9ce74b895bf49eb2e715",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re496",
+   "column": "k-omega 2006",
+   "used": "f4ed03c17d0fea0713c5e368abac8c5dbc789625ac9d1415aed9d781d99ea25f",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:47:09+00:00",
+     "record_sha256": "13efabfff5340d70e55a21c84aecebc6509c088fde53e049f31886a8861e5ce2",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:46+00:00",
+     "record_sha256": "f4ed03c17d0fea0713c5e368abac8c5dbc789625ac9d1415aed9d781d99ea25f",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re496",
+   "column": "S-A",
+   "used": "95c92521bd74567c61173f5e9cf575ce310e628563633f1f9dbb4efb49987005",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:22+00:00",
+     "record_sha256": "bc822f103732d3b179c2cc6ee7eca4964a2403fecf32d31d5e10c3088d177d0a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:12+00:00",
+     "record_sha256": "95c92521bd74567c61173f5e9cf575ce310e628563633f1f9dbb4efb49987005",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re6008",
+   "column": "S-A",
+   "used": "0215fc73e18df5707ca2d468ee038fa4d3821c4fb2da493b726810d52c90d140",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:50+00:00",
+     "record_sha256": "22998d1497037f1ca24b88286c607ca452b73b9e5ba40bf8fbc4a1d6b203ec08",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:35+00:00",
+     "record_sha256": "0215fc73e18df5707ca2d468ee038fa4d3821c4fb2da493b726810d52c90d140",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.14f",
+   "column": "k-omega 2006",
+   "used": "5a0638696a096b1b58622d19a6cb432d825ef406ceda7298577cfc1fbc2fd3b1",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:47:00+00:00",
+     "record_sha256": "8260dd8b881484ec639b390f31b1163b0785a8cdcacb7061664c836462ec2ff9",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:43+00:00",
+     "record_sha256": "5a0638696a096b1b58622d19a6cb432d825ef406ceda7298577cfc1fbc2fd3b1",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.21f",
+   "column": "k-omega 2006",
+   "used": "5f2be7836c930a761b7a32d1c9d9ef2120efbf60bcb896ffb8e6e6da719154a7",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:47:04+00:00",
+     "record_sha256": "e3e56f6b7ec1e931f3fc0bf8723ae06e5567089099f17407d91d279d5909184a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:46+00:00",
+     "record_sha256": "5f2be7836c930a761b7a32d1c9d9ef2120efbf60bcb896ffb8e6e6da719154a7",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.4af",
+   "column": "S-A",
+   "used": "2a2c8770024aa9eb56b88b103c30dc8005f6d0871a4091c61f33e506092fbefb",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:51+00:00",
+     "record_sha256": "2cd441b86955ef61abc881351f1d00cc109beebed9ba3cb3628632250f91baf1",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:36+00:00",
+     "record_sha256": "2a2c8770024aa9eb56b88b103c30dc8005f6d0871a4091c61f33e506092fbefb",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.8f",
+   "column": "k-omega 2006",
+   "used": "f6af35e5c6965ea4e0f957c629cfbc9e94ce88c42c9db97c3618c66bfe9c702f",
+   "runs": [
+    {
+     "out": "110057307d49",
+     "time": "2026-12-22T11:46:55+00:00",
+     "record_sha256": "540248cd64f917c5d437f7971eeb4293ddececfcf36463644bf015acca75549c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "34559957053a",
+     "time": "2026-12-22T13:13:40+00:00",
+     "record_sha256": "f6af35e5c6965ea4e0f957c629cfbc9e94ce88c42c9db97c3618c66bfe9c702f",
+     "repeat_of": "110057307d49",
+     "reason": "solved by accident before the scored run"
+    }
+   ]
+  }
+ ],
+ "not_in_run_list": [],
+ "failed_checks": [],
+ "faults": [],
+ "repeated_after_fault": [
+  "open_channel.Ub.Re541 [k-omega 2006]",
+  "pipe.Ub.Re1972 [k-omega 2006]",
+  "superpipe.lambda.11f [S-A]",
+  "superpipe.lambda.8f [S-A]"
+ ],
+ "records": {
+  "annulus_axial.Cf_i.alpha0.0244 [k-omega 2006]": "d57dc39d742f0ddf11fcb04e73d035229f80c29ff74fb7c19272bc48909e53ba",
+  "annulus_axial.Cf_i.alpha0.0244 [S-A]": "6e556ed917b8db668143222589692ce035e5bb3a2ca7a8ac7818672a22ae719b",
+  "annulus_axial.Cf_i.alpha0.0476 [k-omega 2006]": "bda92c9209017c908489ed195b7edf22909de4732b4af1196a9903ebcae7e48f",
+  "annulus_axial.Cf_i.alpha0.0476 [S-A]": "727523b74c0f0b06dafaff5689138d67a4ec4132ce2e8bb394eff252f847042a",
+  "annulus_axial.Cf_i.alpha0.111 [k-omega 2006]": "0f8c888b64ad9d51ed225fef9563b788bf3be9c9780c55bab9631229147cbaa2",
+  "annulus_axial.Cf_i.alpha0.111 [S-A]": "872f25189e4a7bb4c6f3449c756b2ff1e1825c841a7601cfab9a86dcb8015595",
+  "annulus_axial.Cf_i.alpha0.2 [k-omega 2006]": "6717ff89baeffe39333c5c464aca0239813d8241d14966687bd25501546621f8",
+  "annulus_axial.Cf_i.alpha0.2 [S-A]": "8aa9c583a02462cedfdf748034a1d6b6453d9459b5b08e5c64f3316442da3716",
+  "annulus_axial.Cf_i.alpha0.5 [k-omega 2006]": "852dc76d13fb1ce8257e22aa6f2cf455867aae98d8e36334809a3dc5e0891bcd",
+  "annulus_axial.Cf_i.alpha0.5 [S-A]": "24a22bdb791ab12e0c1ac8fa4fd8a901b1d4cb889e92cf8e261873ff68805d45",
+  "annulus_axial.Cf_i.alpha0.99 [k-omega 2006]": "07648d45ef793cbeb45636adc15f6f260ce2a26c3991475d1387036e19f2d12d",
+  "annulus_axial.Cf_i.alpha0.99 [S-A]": "f0c194affb2787e75dbb5185074343f9d8369f74be8825b216176197161ac7b2",
+  "annulus_axial.Cf_o.alpha0.0244 [k-omega 2006]": "d57dc39d742f0ddf11fcb04e73d035229f80c29ff74fb7c19272bc48909e53ba",
+  "annulus_axial.Cf_o.alpha0.0244 [S-A]": "6e556ed917b8db668143222589692ce035e5bb3a2ca7a8ac7818672a22ae719b",
+  "annulus_axial.Cf_o.alpha0.0476 [k-omega 2006]": "bda92c9209017c908489ed195b7edf22909de4732b4af1196a9903ebcae7e48f",
+  "annulus_axial.Cf_o.alpha0.0476 [S-A]": "727523b74c0f0b06dafaff5689138d67a4ec4132ce2e8bb394eff252f847042a",
+  "annulus_axial.Cf_o.alpha0.111 [k-omega 2006]": "0f8c888b64ad9d51ed225fef9563b788bf3be9c9780c55bab9631229147cbaa2",
+  "annulus_axial.Cf_o.alpha0.111 [S-A]": "872f25189e4a7bb4c6f3449c756b2ff1e1825c841a7601cfab9a86dcb8015595",
+  "annulus_axial.Cf_o.alpha0.2 [k-omega 2006]": "6717ff89baeffe39333c5c464aca0239813d8241d14966687bd25501546621f8",
+  "annulus_axial.Cf_o.alpha0.2 [S-A]": "8aa9c583a02462cedfdf748034a1d6b6453d9459b5b08e5c64f3316442da3716",
+  "annulus_axial.Cf_o.alpha0.5 [k-omega 2006]": "852dc76d13fb1ce8257e22aa6f2cf455867aae98d8e36334809a3dc5e0891bcd",
+  "annulus_axial.Cf_o.alpha0.5 [S-A]": "24a22bdb791ab12e0c1ac8fa4fd8a901b1d4cb889e92cf8e261873ff68805d45",
+  "annulus_axial.Cf_o.alpha0.99 [k-omega 2006]": "07648d45ef793cbeb45636adc15f6f260ce2a26c3991475d1387036e19f2d12d",
+  "annulus_axial.Cf_o.alpha0.99 [S-A]": "f0c194affb2787e75dbb5185074343f9d8369f74be8825b216176197161ac7b2",
+  "channel.Ub.Re186 [k-omega 2006]": "2c659cd2262649f03fcdac596be4b1890c209b1c76b761bdeb2ab91a6660618a",
+  "channel.Ub.Re186 [S-A]": "50e15648f2af8c3a163aa6fb0c1a0603f20a2d4d53daec17947d7d52624893fb",
+  "channel.Ub.Re2004 [k-omega 2006]": "ae4deff7eb69e93d5febab1689a68c83b89df8de5816c902a121657edf8be596",
+  "channel.Ub.Re2004 [S-A]": "d9cc1a5a227fa54bd182abb9aac4d38f4fde8085f9c7e95ae2acedb24b74b642",
+  "channel.Ub.Re4179 [k-omega 2006]": "58f3b08ba5de27da68cd505460fbb5e7e3d48485b3af7b1cf5545b3097f26ec3",
+  "channel.Ub.Re4179 [S-A]": "debb57f040e07ff9d32b8cc266c57f33db0f1333a1e15074e38c5bf127fc212c",
+  "channel.Ub.Re547 [k-omega 2006]": "1122efff836e0e87f6c6ce719e661c9dbf627cd79d22b71575395cfccf8f83f7",
+  "channel.Ub.Re547 [S-A]": "0d824f33dbe792ef69857899ea6cdcdfae59a8adb1641808f9f7c4eb529f4dc1",
+  "channel.Ub.Re934 [k-omega 2006]": "51c2be502bd6b10149fec2417845eb0a94c9531744650c67b39968ecee1d4bec",
+  "channel.Ub.Re934 [S-A]": "8ff2384f3b20108bcef2c5ee03137b56ff5a690871194e734404d4c22dadf2d9",
+  "compressible_channel.Cf.CH15A [k-omega 2006]": "10d7e831767d4374ddbbe2dd71aec02b16e86cadf4ce87626f1893a9368a6870",
+  "compressible_channel.Cf.CH15A [S-A]": "413feb062813c0ce8e0e19f8515a22d1d102bc2f32cf80285ddf0f5e5d55bdae",
+  "compressible_channel.Cf.CH15B [k-omega 2006]": "8b80de2f7f2f8ec46ea124b59ab8366fb8ae554f437f28480cdd0b9f39b957d5",
+  "compressible_channel.Cf.CH15B [S-A]": "026fd4c8624480ff59b0592bf8d964a6da7afc2856595592b881d3503c819007",
+  "compressible_channel.Cf.CH15C [k-omega 2006]": "eb795cd0e7567497d91d89c9981543553e7bd72084e27a38c7fee7c4cbb44b35",
+  "compressible_channel.Cf.CH15C [S-A]": "efb0c86184e538d6a32da446bbe7deb2c1ee0cadabec4330461ee8d0516d1c2a",
+  "compressible_channel.Cf.CH3 [k-omega 2006]": "8b3105fcb8043fc6c850e436a67e1b6c8e0288d53ec7ba03027c27c83fdff3e5",
+  "compressible_channel.Cf.CH3 [S-A]": "4cf53521bd0952f4df16bd425d0d33359a64914de5cac3508d745a308b1e5455",
+  "compressible_pipe.Cf.P15A [k-omega 2006]": "b51cfbb0a762f5220a676e38fcd39bf196a64fc517c10cbddfdce51b6f2a0390",
+  "compressible_pipe.Cf.P15A [S-A]": "952018385f45d5cf04aea500580415217f9d4ac9e9f032d52bf86728d195fa05",
+  "compressible_pipe.Cf.P15B [k-omega 2006]": "0a4784e2e655e990cb786f47ca2cc1f989cc4225a899052c181ea0ab593dc1c7",
+  "compressible_pipe.Cf.P15B [S-A]": "98b392b13dfbb8bcc8e79e18edf6dbc6c490d36ab4900a5946f73e61ec6e7d21",
+  "compressible_pipe.Cf.P15C [k-omega 2006]": "0ad607ddebc0275bfb3bad58e700c8545a6e8d73d170c761fae0a098cb26cb2c",
+  "compressible_pipe.Cf.P15C [S-A]": "2c8c8f678709f216d7b8fb6f4b7121a3e01ee3cf5e97952c1a7a79889865fa65",
+  "couette.Cf.Re1033 [k-omega 2006]": "afe84c822df7b668c5eb85396a8c8f1cde87130670456ce9c36bb89a10793001",
+  "couette.Cf.Re1033 [S-A]": "7c6e06cfbdaf4fba269d8a6f3de8522f769cd8ee23b1337e427159dd228e5711",
+  "couette.Cf.Re170 [k-omega 2006]": "8e9623e0d5be544e7774ea506e5433a7ec1fa1ec2dba3b685fc5d3f8ef2f4b84",
+  "couette.Cf.Re170 [S-A]": "a266159030e0223d6b0c6605a253c9f55d17a9922512597fb6418c69c991dea3",
+  "couette.Cf.Re1975 [k-omega 2006]": "15ae2b77ae3a294572b3f5c96d1a71a98851cc0b891bc9478d6b846b3a0e2aab",
+  "couette.Cf.Re1975 [S-A]": "002e5be775b52a2d4b39c7636c9f308f54a974e4dcf8586aac743d9330f715c4",
+  "couette.Cf.Re258 [k-omega 2006]": "5dc237c957d57a4fcd7ff13bfcdc16dd9e233961d6b67e5bcb8d427cf092edcb",
+  "couette.Cf.Re258 [S-A]": "250101868bee41d0425caaea26c298120a4991501c59e6627598bcda02f5f297",
+  "couette.Cf.Re509 [k-omega 2006]": "6ea929ed794d610cfc91f39cdc2455e10502044275f3199e15abe825960aa650",
+  "couette.Cf.Re509 [S-A]": "549650a83bed2a8c6cb2059dded00227c75a2794e5ab87a5a97669039ae9b62b",
+  "couette.Cf.Re989 [k-omega 2006]": "2a480079d630b5250049df935cd5960b8f8d4ee73780d3ab7098fb6391856ebf",
+  "couette.Cf.Re989 [S-A]": "4b5fa846bb8aeb3e8d4440a8ce273cb6bc33120732e3db6353f74fa6a26cad05",
+  "cp_cheng.Retau_top.Re4000 [k-omega 2006]": "11e54eed06ea13b0ecd72fdaaafc68399b92f5bbec738aa66568eed2bb7cafed",
+  "cp_cheng.Retau_top.Re4000 [S-A]": "18d6475f63e97fa32496b7778a4dadd091a8ee19b53c85c7cb30f53ac1d8ac35",
+  "cp_cheng.Retau_top.Re6000 [k-omega 2006]": "4c8275df79c11db0a23b450d0da74e9907ad7b4f379c6b69bb7465003e408675",
+  "cp_cheng.Retau_top.Re6000 [S-A]": "3e25e00143626191d26256938c3d96eeeb1b78e315ee6d28f7d830678e3c54ba",
+  "cp_corenflos.Retau_fixed.couette_type.typcou4 [k-omega 2006]": "29b3e789f1725df2aa647097daa8a456ac6c411db97a904c36f99132d2d28a9f",
+  "cp_corenflos.Retau_fixed.couette_type.typcou4 [S-A]": "258d52172bb452a7b9be9bd8bb0ef9a4e3cd62af64b19dd28511afe9dbadf013",
+  "cp_corenflos.Retau_fixed.intermediate_type [k-omega 2006]": "a156d398edd94c22227c90e484af4821f69d1ac544a8045e7c7a37ddc85814b2",
+  "cp_corenflos.Retau_fixed.intermediate_type [S-A]": "768d050eb905a52663c9c1f253a531f7754887caf800d4e0406193bb0cad768b",
+  "cp_corenflos.Retau_fixed.poiseuille_type [k-omega 2006]": "f206b75ca012612d4666c91f481146109e54f57d314840e0dd57b284e610d407",
+  "cp_corenflos.Retau_fixed.poiseuille_type [S-A]": "f682e43e6370e98dc3be49e9f6cd2b0bf3ffe6573fc60a23f93ce1a83afcd8c0",
+  "cp_corenflos.Retau_moving.couette_type.typcou4 [k-omega 2006]": "29b3e789f1725df2aa647097daa8a456ac6c411db97a904c36f99132d2d28a9f",
+  "cp_corenflos.Retau_moving.couette_type.typcou4 [S-A]": "258d52172bb452a7b9be9bd8bb0ef9a4e3cd62af64b19dd28511afe9dbadf013",
+  "cp_corenflos.Retau_moving.poiseuille_type [k-omega 2006]": "f206b75ca012612d4666c91f481146109e54f57d314840e0dd57b284e610d407",
+  "cp_corenflos.Retau_moving.poiseuille_type [S-A]": "f682e43e6370e98dc3be49e9f6cd2b0bf3ffe6573fc60a23f93ce1a83afcd8c0",
+  "cp_cpqs.Retau_fpg.C12000a [k-omega 2006]": "fbdae3d0472f0b71a4e68032d4f4e49a12d5cea7a2fce178a2fe3684e29b87e7",
+  "cp_cpqs.Retau_fpg.C12000a [S-A]": "b9645c34a9514b4043aea273760c37b9e6a8f25d5433631193f5d6b12c006f0b",
+  "cp_cpqs.Retau_fpg.C12000b [k-omega 2006]": "7956a51d291ec9c12626573c243a9f7ec0ae939477bf3ff7f4ae07c1d90a2226",
+  "cp_cpqs.Retau_fpg.C12000b [S-A]": "18e22c437438957fe0832dd6c1b95042875e48090a77057b392dde30d4bad243",
+  "cp_cpqs.Retau_fpg.C3000a [k-omega 2006]": "42023999cb9fd0dcb6c9277326cc49bb48ccfd62d95870814cc281d42edc0fbb",
+  "cp_cpqs.Retau_fpg.C3000a [S-A]": "1db2532db89aed4bcf866f924fb7bdd77279691b3d6b77682279e96ea751af28",
+  "cp_cpqs.Retau_fpg.C6000a [k-omega 2006]": "c956d24290c038e3bb11934b85138ae05fac4cb3dedd687f5739079036ab7dc9",
+  "cp_cpqs.Retau_fpg.C6000a [S-A]": "fb277300a606a470bd4b61885698e7242fec52a5b49c43179bcf07e64e760a89",
+  "cp_cpqs.Retau_fpg.C6000b [k-omega 2006]": "9fa0ce4729f0f71d0e54255328a9a8fe711fee1ff08926995ec3c353c3f376e7",
+  "cp_cpqs.Retau_fpg.C6000b [S-A]": "d0f07aae986253f2db275a6b4aaf7d33bfa0b7813aca50e41f634aa290ea46a0",
+  "cp_kkh.Retau_fixed.CP1 [k-omega 2006]": "b56bd8c1af0b0774b5ce5fe2d672427489dacf848643944194d7d479bf446abe",
+  "cp_kkh.Retau_fixed.CP1 [S-A]": "19dc78378a30ebacf1ddf698f1585e3e429afff7139f9732e48d2d8c934a466a",
+  "cp_kkh.Retau_fixed.CP2 [k-omega 2006]": "cd62e4fd57c809a3617928709c3bd32fdf6aab46d849368fcee295a242d8ec87",
+  "cp_kkh.Retau_fixed.CP2 [S-A]": "e52adc1e646fd1ffd0c013e1cb6c4f8ebd8d36f8705fab4c49d1b2fa99d2f786",
+  "cp_kkh.Retau_fixed.CP3 [k-omega 2006]": "6efb7256f725889fc6545f98b7763974b5123c94d192b244fec37849b5a63077",
+  "cp_kkh.Retau_fixed.CP3 [S-A]": "caa4e6421f59c0df90996bee219e1664d504bcec5e566146604fe4f56f8dfa56",
+  "cp_kkh.Retau_moving.CP1 [k-omega 2006]": "b56bd8c1af0b0774b5ce5fe2d672427489dacf848643944194d7d479bf446abe",
+  "cp_kkh.Retau_moving.CP1 [S-A]": "19dc78378a30ebacf1ddf698f1585e3e429afff7139f9732e48d2d8c934a466a",
+  "cp_kkh.Retau_moving.CP2 [k-omega 2006]": "cd62e4fd57c809a3617928709c3bd32fdf6aab46d849368fcee295a242d8ec87",
+  "cp_kkh.Retau_moving.CP2 [S-A]": "e52adc1e646fd1ffd0c013e1cb6c4f8ebd8d36f8705fab4c49d1b2fa99d2f786",
+  "cp_kkh.Retau_moving.CP3 [k-omega 2006]": "6efb7256f725889fc6545f98b7763974b5123c94d192b244fec37849b5a63077",
+  "cp_kkh.Retau_moving.CP3 [S-A]": "caa4e6421f59c0df90996bee219e1664d504bcec5e566146604fe4f56f8dfa56",
+  "curved_channel.Cf_concave.R10.Re87000 [k-omega 2006]": "135d0aa9e1b6ff0b63065b40698d94a0f3e66d5866a96d28d935a2ad900b14e6",
+  "curved_channel.Cf_concave.R10.Re87000 [S-A]": "148e002bde163a6004ab67f8d87d36ce1bc4bb74f04e324a56c6178548260472",
+  "curved_channel.Cf_concave.R20.Re87000 [k-omega 2006]": "19332253c10769220c3c23ca456fcc344c0732af39dfd5d74441d6cc7c5521c4",
+  "curved_channel.Cf_concave.R20.Re87000 [S-A]": "9786277f7b4dfa92822dfc356ae24e7c17c33e6b859841799f71968fd98fd63c",
+  "curved_channel.Cf_concave.R3.Re87000 [k-omega 2006]": "7d1a263ef546fa6dbcc53484123cca8af73d9843c751b36bb4eeab3932992d01",
+  "curved_channel.Cf_concave.R3.Re87000 [S-A]": "f0bd64c75d3a540757cc3ca2a9e9ee7c13d616fc68805adca30c70ca575be4f0",
+  "curved_channel.Cf_concave.R40.5.Re87000 [k-omega 2006]": "d7592026cce3557be3924c1a193334fd6108e90debdcb8db92f7c42852d12c67",
+  "curved_channel.Cf_concave.R40.5.Re87000 [S-A]": "93f010e2ac29348b292b889677d7a7a5d78bdea669b1388acd49fbf6a0828081",
+  "curved_channel.Cf_concave.R6.Re87000 [k-omega 2006]": "1c168bbf42c10848479bc418f69f76202629f633c4cd280371251edaa08f41d5",
+  "curved_channel.Cf_concave.R6.Re87000 [S-A]": "ed0d66ceb99c674944723918516789d63224eea4d1e1bb7c7b37425be1866406",
+  "curved_channel.Cf_convex.R10.Re87000 [k-omega 2006]": "135d0aa9e1b6ff0b63065b40698d94a0f3e66d5866a96d28d935a2ad900b14e6",
+  "curved_channel.Cf_convex.R10.Re87000 [S-A]": "148e002bde163a6004ab67f8d87d36ce1bc4bb74f04e324a56c6178548260472",
+  "curved_channel.Cf_convex.R20.Re87000 [k-omega 2006]": "19332253c10769220c3c23ca456fcc344c0732af39dfd5d74441d6cc7c5521c4",
+  "curved_channel.Cf_convex.R20.Re87000 [S-A]": "9786277f7b4dfa92822dfc356ae24e7c17c33e6b859841799f71968fd98fd63c",
+  "curved_channel.Cf_convex.R3.Re87000 [k-omega 2006]": "7d1a263ef546fa6dbcc53484123cca8af73d9843c751b36bb4eeab3932992d01",
+  "curved_channel.Cf_convex.R3.Re87000 [S-A]": "f0bd64c75d3a540757cc3ca2a9e9ee7c13d616fc68805adca30c70ca575be4f0",
+  "curved_channel.Cf_convex.R40.5.Re87000 [k-omega 2006]": "d7592026cce3557be3924c1a193334fd6108e90debdcb8db92f7c42852d12c67",
+  "curved_channel.Cf_convex.R40.5.Re87000 [S-A]": "93f010e2ac29348b292b889677d7a7a5d78bdea669b1388acd49fbf6a0828081",
+  "curved_channel.Cf_convex.R6.Re87000 [k-omega 2006]": "1c168bbf42c10848479bc418f69f76202629f633c4cd280371251edaa08f41d5",
+  "curved_channel.Cf_convex.R6.Re87000 [S-A]": "ed0d66ceb99c674944723918516789d63224eea4d1e1bb7c7b37425be1866406",
+  "injection.Cf_blown [k-omega 2006]": "9be96690a4d210b1a1add529d3048acc9f9488b7d107fd8eb516839e2e770704",
+  "injection.Cf_blown [S-A]": "69bf37212f8ad9b168476730aab25dcbfdd330e94d7041d3b3552ca80b4b95b9",
+  "injection.Cf_suction [k-omega 2006]": "9be96690a4d210b1a1add529d3048acc9f9488b7d107fd8eb516839e2e770704",
+  "injection.Cf_suction [S-A]": "69bf37212f8ad9b168476730aab25dcbfdd330e94d7041d3b3552ca80b4b95b9",
+  "open_channel.Ub.Re181 [k-omega 2006]": "7e7f32269a738237bb3a4d00b2449eeaa35be45b37d91ef0a9c8e68ad6beb9ea",
+  "open_channel.Ub.Re181 [S-A]": "f564f9201f942d3526eef459ee5bd188da9cf0773e3d9e91e5182db577e9c815",
+  "open_channel.Ub.Re1996 [k-omega 2006]": "0e804475bd002e92561158991000a90c9f2233b6831cb323116a30774e9b537a",
+  "open_channel.Ub.Re1996 [S-A]": "0b17607f32a43adb9b6f1268bfea9c746df878c4cceeba2adc28e469d5636740",
+  "open_channel.Ub.Re3009 [k-omega 2006]": "22204fc4403b64584aea6b4c8120e1325cce4d8399ca3d4dcddbf69ee95f2ccf",
+  "open_channel.Ub.Re3009 [S-A]": "c2622e005870d3e87d043132c5af9fb0e8f3faa1a0e0844655cc5b3b45e77498",
+  "open_channel.Ub.Re541 [k-omega 2006]": "6e97a844295d7ecbc158de0b64b41e4a109445c7930521b3d824c5a120ebe38e",
+  "open_channel.Ub.Re541 [S-A]": "5a5df672bd1d574ac6c150bf6b400b9ce704080eed61441e2b69745340eb20c9",
+  "open_channel.Ub.Re6010 [k-omega 2006]": "34d4fc6b4c182c914b6849491e2550a9167361b691e2c967a5ff0d2a82813b5c",
+  "open_channel.Ub.Re6010 [S-A]": "6936562d8b280562ecb07223c49253e17bb5059ff3d215fec0749760c8192293",
+  "open_channel.Ub.Re994 [k-omega 2006]": "c9345b6bf4ce2662d8059aff4b280fb0aa4d01a770673a6dddb1aca5e766f125",
+  "open_channel.Ub.Re994 [S-A]": "4a7ea2a996d0fff5c664baf1abead9223f1104d498a8a79a04f3ef7da5cf24a1",
+  "pipe.Ub.Re1132 [k-omega 2006]": "03fa9fc091165e6277629c05cd660ea0067649e4049af561fc7c9a18f18eb31a",
+  "pipe.Ub.Re1132 [S-A]": "ff49c20ca7ec3f9ae74f9dc8acd31402b3333f6c7936864020daa9810c392734",
+  "pipe.Ub.Re12055 [k-omega 2006]": "d16614858c088d1daa312c638be329dcb790621b0ec746e63c26a947860b6a2b",
+  "pipe.Ub.Re12055 [S-A]": "bc83e6b654c78a7e99c32f2de768cc602fcfbe639bea8eb949fc5f11471ac8c5",
+  "pipe.Ub.Re1972 [k-omega 2006]": "df653267bd2c4d8cd5c53b2c33fc7d6f0da7b29818a845263b687a4bee8eb14f",
+  "pipe.Ub.Re1972 [S-A]": "00c9f9e96dc5a283f677b9a41f9916c105865e0f0111b283f5ed48377ab21371",
+  "pipe.Ub.Re3027 [k-omega 2006]": "52a190e66afa84fce112e370c717b7559eeed38f1ea9aa5ae9b34bd6492e08ab",
+  "pipe.Ub.Re3027 [S-A]": "c111f4a8e71a99a6655273c3d4447563f9e8d21acc3c9ce74b895bf49eb2e715",
+  "pipe.Ub.Re496 [k-omega 2006]": "f4ed03c17d0fea0713c5e368abac8c5dbc789625ac9d1415aed9d781d99ea25f",
+  "pipe.Ub.Re496 [S-A]": "95c92521bd74567c61173f5e9cf575ce310e628563633f1f9dbb4efb49987005",
+  "pipe.Ub.Re6008 [k-omega 2006]": "94b726e3bbcc49354c413c8599c0f41f838758f5dea8e3dfd8ea7e6f14e7d89c",
+  "pipe.Ub.Re6008 [S-A]": "0215fc73e18df5707ca2d468ee038fa4d3821c4fb2da493b726810d52c90d140",
+  "rotating_channel.Retau_stable.Reb30000.Ro1.5 [k-omega 2006]": "49b9868159c9a3e7db56d9b63ea3184b7a961fbf40aa6f930e2342e1e2c348b0",
+  "rotating_channel.Retau_stable.Reb30000.Ro1.5 [S-A]": "26dd73708a7e1911b8da913278d0c56ed53b8ce0270d63499aaebdf4af956d7d",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.1 [k-omega 2006]": "59db150445f83316be245c4d66db2a7e5bd31826a2f9d03d6b75694329b3b78b",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.1 [S-A]": "15e3f4af452228de46bb26c271b3e0a54070893305d431d821dc2a82350633e5",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.7 [k-omega 2006]": "83964026d70f4ff167368674b4dc17703c4f26f4361d5f7511e961223c721844",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.7 [S-A]": "af279fc0b2115e8ace63e6283e9e35e7dfcab931e9ebe44ead440168835fe623",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.45 [k-omega 2006]": "c84db2ffbcdbf1c17c6be7d3b05ce28e81e3e0ad4b3c9db81ae22b4391f87d95",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.45 [S-A]": "8abb2c9be24834703e47b5625f6a0cba90a7b0ebbdd55534b7e569f21e7181f1",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.9 [k-omega 2006]": "61819b22a91677801fe24f0223b85437e52490e222bac59ca80410879518736f",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.9 [S-A]": "2fdd80c70b2f4ce77016de403a2ac7e8a8b3e3b2faea6e5623ec8c0896d60b83",
+  "rotating_channel.Retau_stable.Reb31600.Ro1.2 [k-omega 2006]": "c1e8f3bf3c58603b2c003ca223f27d50205924cb30c745641d65737db521ada8",
+  "rotating_channel.Retau_stable.Reb31600.Ro1.2 [S-A]": "a022dcf8b46a363cd971df5c02d974d60fdec129807e862c81710da023c0750c",
+  "rotating_channel.Retau_unstable.Reb30000.Ro1.5 [k-omega 2006]": "49b9868159c9a3e7db56d9b63ea3184b7a961fbf40aa6f930e2342e1e2c348b0",
+  "rotating_channel.Retau_unstable.Reb30000.Ro1.5 [S-A]": "26dd73708a7e1911b8da913278d0c56ed53b8ce0270d63499aaebdf4af956d7d",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.1 [k-omega 2006]": "59db150445f83316be245c4d66db2a7e5bd31826a2f9d03d6b75694329b3b78b",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.1 [S-A]": "15e3f4af452228de46bb26c271b3e0a54070893305d431d821dc2a82350633e5",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.7 [k-omega 2006]": "83964026d70f4ff167368674b4dc17703c4f26f4361d5f7511e961223c721844",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.7 [S-A]": "af279fc0b2115e8ace63e6283e9e35e7dfcab931e9ebe44ead440168835fe623",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.45 [k-omega 2006]": "c84db2ffbcdbf1c17c6be7d3b05ce28e81e3e0ad4b3c9db81ae22b4391f87d95",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.45 [S-A]": "8abb2c9be24834703e47b5625f6a0cba90a7b0ebbdd55534b7e569f21e7181f1",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.9 [k-omega 2006]": "61819b22a91677801fe24f0223b85437e52490e222bac59ca80410879518736f",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.9 [S-A]": "2fdd80c70b2f4ce77016de403a2ac7e8a8b3e3b2faea6e5623ec8c0896d60b83",
+  "rotating_channel.Retau_unstable.Reb31600.Ro1.2 [k-omega 2006]": "c1e8f3bf3c58603b2c003ca223f27d50205924cb30c745641d65737db521ada8",
+  "rotating_channel.Retau_unstable.Reb31600.Ro1.2 [S-A]": "a022dcf8b46a363cd971df5c02d974d60fdec129807e862c81710da023c0750c",
+  "rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [k-omega 2006]": "c04d33c1144f9ba0248c10b1dec4b79e8f7e3ed2d730f3c90a0f7fecc228fc8e",
+  "rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [S-A]": "a7b4d88b0478b90e31e2d47c2954708105b59a764448bae5bb628f5762be90a0",
+  "rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [k-omega 2006]": "2f34441e5546dfbb0d4212c037e22f27d0d80e684609a16a78d3ebdc5abf3c16",
+  "rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [S-A]": "3dd15712ef033448da12b26ef8f4ccde87a343bff45dc02ce64fe417cc8ee790",
+  "rotating_pipe.lambda.Re0_3020.16.N1.case33 [k-omega 2006]": "b1001d04c36024dd1fc19249e1dc7c82868b226e0953e9f28185d48db81e2d1d",
+  "rotating_pipe.lambda.Re0_3020.16.N1.case33 [S-A]": "07c5f83698959836160ac14c26a0b68a197b128511a263a63b09e82be1898721",
+  "rotating_pipe.lambda.Re0_3020.16.N2.case34 [k-omega 2006]": "e0aa2187b50f2397141155bcbcb0cf9a4320f91684ddbe4c035872563dd18130",
+  "rotating_pipe.lambda.Re0_3020.16.N2.case34 [S-A]": "042c12c6cca3c0944a2f7b6cf81c33d057c175cf3ee060da9cefbce1eca5e21d",
+  "rotating_pipe.lambda.Re0_3020.16.N4.case35 [k-omega 2006]": "9e4f6c3c91542212ffccacd6da25a92d41036a1806eccd9fc2c2cc7f30b0ba79",
+  "rotating_pipe.lambda.Re0_3020.16.N4.case35 [S-A]": "ff70fd31893ee4ca323cf5be3152c765ef8e8cf324a15a28a3e67ea2ae9c76f9",
+  "rough_channel.dU.Retau1000.kplus100 [k-omega 2006]": "8ecb3ae96a65560522b306dd304605ecdc1ba0274cbe74b4300a3d5ed2e3b869",
+  "rough_channel.dU.Retau1000.kplus100 [S-A]": "95ba7bbef84437803fd9c366044ff7bdbc5a0ad0b5fdd9366e24c977ba72fec9",
+  "rough_channel.dU.Retau750.kplus75 [k-omega 2006]": "714ff0ff91c29f616c4425486490f017196d9cbc68f5da634d05b50d42000dfd",
+  "rough_channel.dU.Retau750.kplus75 [S-A]": "7fec937456f93c44514ce15ce9972ca77363f9a1364a949a7769f0dfb5225ad5",
+  "rough_channel.dU_trans.barros_p05.pt06 [k-omega 2006]": "9b1e31d72d622c3d98d3128cde0345243309c82687342a079c3bd9d7b05bd750",
+  "rough_channel.dU_trans.barros_p05.pt06 [S-A]": "a1b971535528f27e6610072034bad95726cea6920c518af22a2abc7c64ed1ab3",
+  "rough_channel.dU_trans.barros_p15.pt26 [k-omega 2006]": "e95147c86e7fb6642f50474d643717ff1374c5039eb57439f02f4f2b79d870a5",
+  "rough_channel.dU_trans.barros_p15.pt26 [S-A]": "4f7af8fd3081f2338bd37cdea1e7253a87df10fc983307c91dbeb12a770f66d2",
+  "rough_channel.dU_trans.graphite.Retau240.kplus40 [k-omega 2006]": "6f65c683162797f26d382541724260dcaa253809d904cb2655fac4586bf64f03",
+  "rough_channel.dU_trans.graphite.Retau240.kplus40 [S-A]": "25e0ba57d96b7c836646b8db03fb05b40fb212bdb8654cc3d773603ea9e4282b",
+  "rough_channel.dU_trans.graphite.Retau90.kplus15 [k-omega 2006]": "9a6c3204137edf1f8768541e812ade69679741a51c9ec9d1dd889ba2336d8b9e",
+  "rough_channel.dU_trans.graphite.Retau90.kplus15 [S-A]": "e74f391e496c0077e4f35d26d8a448945c5e07902e05d3e8d15c0593be557601",
+  "rough_channel.dU_trans.grit.Retau180.kplus15 [k-omega 2006]": "4f26504c1856358148ca3bb2e39911efd7da7f95bd4de4fe727966acb06bd42f",
+  "rough_channel.dU_trans.grit.Retau180.kplus15 [S-A]": "e807f2ecca66d002e0b36d3e75517fb1e00f54e07d776cc2752f63eba3e21609",
+  "rough_channel.dU_trans.grit.Retau240.kplus40 [k-omega 2006]": "cc99bcadd6288a9878946ad1fd6b4fb66f2435b51205bacc79af714adfd264eb",
+  "rough_channel.dU_trans.grit.Retau240.kplus40 [S-A]": "67ac60605ad85a8e65b47758d74bd9864572fd3b005d99ad0fa0fd9fa7818267",
+  "rough_pipe.lambda.rk126.logRe5.970 [k-omega 2006]": "ad3007396ec28c8ed92f205075cd6ace858683812a2c1f2d6ca66341c7e22f76",
+  "rough_pipe.lambda.rk126.logRe5.970 [S-A]": "872c8b9f3639b62c35c2fb3a3aa2e588776540ff788b50d5ec934c98628638ed",
+  "rough_pipe.lambda.rk15.logRe6.006 [k-omega 2006]": "511abffd202df4674259ca29667ed218712eb49a762b83cf8b5b021e796341c8",
+  "rough_pipe.lambda.rk15.logRe6.006 [S-A]": "7c5ea91da8ecc86f8e6089477869d2eecec7a8bb0aad227efa0b8c3267451b2c",
+  "rough_pipe.lambda.rk252.logRe5.991 [k-omega 2006]": "099049a7319e69251c5fda13e6cf8d5478be5dbd1a43252df6e2fe0a70c8b608",
+  "rough_pipe.lambda.rk252.logRe5.991 [S-A]": "5fc1b3c442cc60bf046fdb47cedb1c178f774e94bce244b9029f9805a9c48090",
+  "rough_pipe.lambda.rk30.6.logRe6.000 [k-omega 2006]": "30963d14231468c9a39c5b6add05d69bc13c487488e514e157e9a4a7646526e4",
+  "rough_pipe.lambda.rk30.6.logRe6.000 [S-A]": "80948af28e34bd631afea5b1977240980be6eeee9fd5dd6cf20aa86fc5f58597",
+  "rough_pipe.lambda.rk60.logRe5.962 [k-omega 2006]": "c5827c9ad29d3c7130fb6a8d285bd3134b7db4c6f0c78699e66201229183defb",
+  "rough_pipe.lambda.rk60.logRe5.962 [S-A]": "9767ef760dc2477e8bed71df3719ae3adc2d7632f942f5e95fb9edb7c36914bb",
+  "sink_flow.H.K1.5e-06 [k-omega 2006]": "093f1c8474a43171f3b90d200ad7c7074b0d1a1c0d782a16530b129537f1517c",
+  "sink_flow.H.K1.5e-06 [S-A]": "faa17ef481ed9368e88029cd73ad88b8ca73fe79a278cf5e9eedc9da971652af",
+  "sink_flow.H.K2.5e-06 [k-omega 2006]": "0c03f42b194a988d202321ab38581b1e3bea1d1117e48ba777a738c7147ce5f8",
+  "sink_flow.H.K2.5e-06 [S-A]": "c9e71ee7ac1b3a9e4eb659c949db110faaff1c8375c86c3d895fa87440afd0da",
+  "sink_flow.H.K2.75e-06 [k-omega 2006]": "5a25e5b7ebde752f4f90f526e24acabd63dd5072e443f03e4efc5ef54bed6a5d",
+  "sink_flow.H.K2.75e-06 [S-A]": "0f8731c1f4a553bf6ada7c01c67385360d1ba7affd5f768e2199c9bf98494752",
+  "sink_flow.Re_theta.K1.5e-06 [k-omega 2006]": "093f1c8474a43171f3b90d200ad7c7074b0d1a1c0d782a16530b129537f1517c",
+  "sink_flow.Re_theta.K1.5e-06 [S-A]": "faa17ef481ed9368e88029cd73ad88b8ca73fe79a278cf5e9eedc9da971652af",
+  "sink_flow.Re_theta.K2.5e-06 [k-omega 2006]": "0c03f42b194a988d202321ab38581b1e3bea1d1117e48ba777a738c7147ce5f8",
+  "sink_flow.Re_theta.K2.5e-06 [S-A]": "c9e71ee7ac1b3a9e4eb659c949db110faaff1c8375c86c3d895fa87440afd0da",
+  "sink_flow.Re_theta.K2.75e-06 [k-omega 2006]": "5a25e5b7ebde752f4f90f526e24acabd63dd5072e443f03e4efc5ef54bed6a5d",
+  "sink_flow.Re_theta.K2.75e-06 [S-A]": "0f8731c1f4a553bf6ada7c01c67385360d1ba7affd5f768e2199c9bf98494752",
+  "superpipe.lambda.11f [k-omega 2006]": "ad9c577a867b26fde3fca11fa2381b898b90d6e6b5ae35b74fb85bdec0521510",
+  "superpipe.lambda.11f [S-A]": "d0fd0c5a116d0d4fa5894ad3d18434aa3842de6ef4e0fa7217574413d9dcb4dc",
+  "superpipe.lambda.14f [k-omega 2006]": "5a0638696a096b1b58622d19a6cb432d825ef406ceda7298577cfc1fbc2fd3b1",
+  "superpipe.lambda.14f [S-A]": "3180692e82cc36f5eb6f87172d8f52ed92f66164857eab520b622623b906095e",
+  "superpipe.lambda.18f [k-omega 2006]": "e33980f2f6a025386e9b48fff103496f4f1eeb6fa3712552fb9047fd34872dfe",
+  "superpipe.lambda.18f [S-A]": "b0ed893409572497c64126c68c809a27f466e6b59929a0b2916b2a6a51346f78",
+  "superpipe.lambda.21f [k-omega 2006]": "5f2be7836c930a761b7a32d1c9d9ef2120efbf60bcb896ffb8e6e6da719154a7",
+  "superpipe.lambda.21f [S-A]": "f185ed976a722fdc1637a05f7d2364c217994a6a25e215a10bf4de197c039c09",
+  "superpipe.lambda.4af [k-omega 2006]": "cf63775918e2a022da8a287b9b7ee9e58963b22553b897a5c43d652d885aad6b",
+  "superpipe.lambda.4af [S-A]": "2a2c8770024aa9eb56b88b103c30dc8005f6d0871a4091c61f33e506092fbefb",
+  "superpipe.lambda.8f [k-omega 2006]": "f6af35e5c6965ea4e0f957c629cfbc9e94ce88c42c9db97c3618c66bfe9c702f",
+  "superpipe.lambda.8f [S-A]": "7113a277b66891726f2288270306b68507f8056b14a8a010130237f91f555a7d"
+ },
+ "answers_sha256": "34bb78581ed845b3b685489ecfca46fd59cf5ccd6e542893c70f98474c227e8c",
+ "labels_and_grids": "Grid values and labels (SPEC section 4):\n- annulus_axial.Cf_i.alpha0.0244 [kw] main start 1: 200 0.019930756, 400 0.019912325, 800 0.019907698, 1600 0.019906543, 3200 0.019906254\n- annulus_axial.Cf_i.alpha0.0244 [kw] main start 2: 200 0.019930756, 400 0.019912325, 800 0.019907698, 1600 0.019906543, 3200 0.019906254\n- annulus_axial.Cf_i.alpha0.0244 [sa] main start 1: 200 0.017460994, 400 0.0174452, 800 0.017441266, 1600 0.017440284, 3200 0.017440038\n- annulus_axial.Cf_i.alpha0.0244 [sa] main start 2: 200 0.017460994, 400 0.0174452, 800 0.017441266, 1600 0.017440284, 3200 0.017440038\n- annulus_axial.Cf_i.alpha0.0476 [kw] main start 1: 200 0.016002992, 400 0.015988586, 800 0.015984971, 1600 0.01598407, 3200 0.015983844\n- annulus_axial.Cf_i.alpha0.0476 [kw] main start 2: 200 0.016002992, 400 0.015988586, 800 0.015984971, 1600 0.01598407, 3200 0.015983844\n- annulus_axial.Cf_i.alpha0.0476 [sa] main start 1: 200 0.014099671, 400 0.014086332, 800 0.014083009, 1600 0.014082177, 3200 0.014081969\n- annulus_axial.Cf_i.alpha0.0476 [sa] main start 2: 200 0.014099671, 400 0.014086332, 800 0.014083009, 1600 0.014082177, 3200 0.014081969\n- annulus_axial.Cf_i.alpha0.111 [kw] main start 1: 200 0.012778361, 400 0.012767585, 800 0.012764895, 1600 0.01276422, 3200 0.012764051\n- annulus_axial.Cf_i.alpha0.111 [kw] main start 2: 200 0.012778361, 400 0.012767585, 800 0.012764895, 1600 0.01276422, 3200 0.012764051\n- annulus_axial.Cf_i.alpha0.111 [sa] main start 1: 200 0.011411883, 400 0.011401178, 800 0.011398466, 1600 0.01139779, 3200 0.011397621\n- annulus_axial.Cf_i.alpha0.111 [sa] main start 2: 200 0.011411883, 400 0.011401178, 800 0.011398466, 1600 0.01139779, 3200 0.011397621\n- annulus_axial.Cf_i.alpha0.2 [kw] main start 1: 200 0.011271554, 400 0.01126263, 800 0.0112604, 1600 0.011259841, 3200 0.011259701\n- annulus_axial.Cf_i.alpha0.2 [kw] main start 2: 200 0.011271554, 400 0.01126263, 800 0.0112604, 1600 0.011259841, 3200 0.011259701\n- annulus_axial.Cf_i.alpha0.2 [sa] main start 1: 200 0.010146371, 400 0.010136595, 800 0.010134243, 1600 0.010133656, 3200 0.01013351\n- annulus_axial.Cf_i.alpha0.2 [sa] main start 2: 200 0.010146371, 400 0.010136595, 800 0.010134243, 1600 0.010133656, 3200 0.01013351\n- annulus_axial.Cf_i.alpha0.5 [kw] main start 1: 200 0.0097309812, 400 0.0097239389, 800 0.0097221764, 1600 0.0097217357, 3200 0.0097216255\n- annulus_axial.Cf_i.alpha0.5 [kw] main start 2: 200 0.0097309812, 400 0.0097239389, 800 0.0097221764, 1600 0.0097217357, 3200 0.0097216255\n- annulus_axial.Cf_i.alpha0.5 [sa] main start 1: 200 0.0088281729, 400 0.0088200554, 800 0.0088180853, 1600 0.0088176007, 3200 0.0088174801\n- annulus_axial.Cf_i.alpha0.5 [sa] main start 2: 200 0.0088281729, 400 0.0088200554, 800 0.0088180853, 1600 0.0088176007, 3200 0.0088174801\n- annulus_axial.Cf_i.alpha0.99 [kw] main start 1: 200 0.0090335405, 400 0.0090273375, 800 0.0090257815, 1600 0.0090253926, 3200 0.0090252955\n- annulus_axial.Cf_i.alpha0.99 [kw] main start 2: 200 0.0090335405, 400 0.0090273375, 800 0.0090257815, 1600 0.0090253926, 3200 0.0090252955\n- annulus_axial.Cf_i.alpha0.99 [sa] main start 1: 200 0.0082291771, 400 0.0082225039, 800 0.0082207314, 1600 0.0082202944, 3200 0.0082201848\n- annulus_axial.Cf_i.alpha0.99 [sa] main start 2: 200 0.0082291771, 400 0.0082225039, 800 0.0082207314, 1600 0.0082202944, 3200 0.0082201848\n- annulus_axial.Cf_o.alpha0.0244 [kw] main start 1: 200 0.008021996, 400 0.0080174794, 800 0.008016349, 1600 0.0080160664, 3200 0.0080159958\n- annulus_axial.Cf_o.alpha0.0244 [kw] main start 2: 200 0.008021996, 400 0.0080174794, 800 0.008016349, 1600 0.0080160664, 3200 0.0080159958\n- annulus_axial.Cf_o.alpha0.0244 [sa] main start 1: 200 0.0074858782, 400 0.0074796911, 800 0.0074781449, 1600 0.0074777584, 3200 0.0074776618\n- annulus_axial.Cf_o.alpha0.0244 [sa] main start 2: 200 0.0074858782, 400 0.0074796911, 800 0.0074781449, 1600 0.0074777584, 3200 0.0074776618\n- annulus_axial.Cf_o.alpha0.0476 [kw] main start 1: 200 0.0080925572, 400 0.0080879143, 800 0.008086753, 1600 0.0080864625, 3200 0.00808639\n- annulus_axial.Cf_o.alpha0.0476 [kw] main start 2: 200 0.0080925572, 400 0.0080879143, 800 0.008086753, 1600 0.0080864625, 3200 0.00808639\n- annulus_axial.Cf_o.alpha0.0476 [sa] main start 1: 200 0.0075231307, 400 0.0075170195, 800 0.007515494, 1600 0.0075151127, 3200 0.0075150173\n- annulus_axial.Cf_o.alpha0.0476 [sa] main start 2: 200 0.0075231307, 400 0.0075170195, 800 0.007515494, 1600 0.0075151127, 3200 0.0075150173\n- annulus_axial.Cf_o.alpha0.111 [kw] main start 1: 200 0.0081909005, 400 0.0081859797, 800 0.0081847484, 1600 0.0081844405, 3200 0.0081843636\n- annulus_axial.Cf_o.alpha0.111 [kw] main start 2: 200 0.0081909005, 400 0.0081859797, 800 0.0081847484, 1600 0.0081844405, 3200 0.0081843636\n- annulus_axial.Cf_o.alpha0.111 [sa] main start 1: 200 0.0075684291, 400 0.0075623373, 800 0.0075608088, 1600 0.007560427, 3200 0.0075603316\n- annulus_axial.Cf_o.alpha0.111 [sa] main start 2: 200 0.0075684291, 400 0.0075623373, 800 0.0075608088, 1600 0.007560427, 3200 0.0075603316\n- annulus_axial.Cf_o.alpha0.2 [kw] main start 1: 200 0.0082929813, 400 0.0082878464, 800 0.0082865628, 1600 0.0082862412, 3200 0.0082861608\n- annulus_axial.Cf_o.alpha0.2 [kw] main start 2: 200 0.0082929813, 400 0.0082878464, 800 0.0082865628, 1600 0.0082862412, 3200 0.0082861608\n- annulus_axial.Cf_o.alpha0.2 [sa] main start 1: 200 0.0076267022, 400 0.0076204509, 800 0.0076189007, 1600 0.0076185144, 3200 0.0076184179\n- annulus_axial.Cf_o.alpha0.2 [sa] main start 2: 200 0.0076267022, 400 0.0076204509, 800 0.0076189007, 1600 0.0076185144, 3200 0.0076184179\n- annulus_axial.Cf_o.alpha0.5 [kw] main start 1: 200 0.0085966343, 400 0.0085910249, 800 0.0085896222, 1600 0.0085892707, 3200 0.0085891829\n- annulus_axial.Cf_o.alpha0.5 [kw] main start 2: 200 0.0085966343, 400 0.0085910249, 800 0.0085896222, 1600 0.0085892707, 3200 0.0085891829\n- annulus_axial.Cf_o.alpha0.5 [sa] main start 1: 200 0.0078562159, 400 0.0078494831, 800 0.0078478409, 1600 0.0078474346, 3200 0.0078473333\n- annulus_axial.Cf_o.alpha0.5 [sa] main start 2: 200 0.0078562159, 400 0.0078494831, 800 0.0078478409, 1600 0.0078474346, 3200 0.0078473333\n- annulus_axial.Cf_o.alpha0.99 [kw] main start 1: 200 0.0090175856, 400 0.0090114, 800 0.0090098503, 1600 0.0090094633, 3200 0.0090093663\n- annulus_axial.Cf_o.alpha0.99 [kw] main start 2: 200 0.0090175856, 400 0.0090114, 800 0.0090098503, 1600 0.0090094633, 3200 0.0090093663\n- annulus_axial.Cf_o.alpha0.99 [sa] main start 1: 200 0.0082153157, 400 0.0082087916, 800 0.0082070337, 1600 0.0082065975, 3200 0.0082064883\n- annulus_axial.Cf_o.alpha0.99 [sa] main start 2: 200 0.0082153157, 400 0.0082087916, 800 0.0082070337, 1600 0.0082065975, 3200 0.0082064883\n- channel.Ub.Re186 [kw] main start 1: 200 15.214644, 400 15.217378, 800 15.218062, 1600 15.218234, 3200 15.218276\n- channel.Ub.Re186 [kw] main start 2: 200 15.214644, 400 15.217378, 800 15.218062, 1600 15.218234, 3200 15.218276\n- channel.Ub.Re186 [sa] main start 1: 200 15.947907, 400 15.9509, 800 15.951653, 1600 15.951842, 3200 15.951889\n- channel.Ub.Re186 [sa] main start 2: 200 15.947907, 400 15.9509, 800 15.951653, 1600 15.951842, 3200 15.951889\n- channel.Ub.Re2004 [kw] main start 1: 200 21.766068, 400 21.771524, 800 21.772891, 1600 21.773233, 3200 21.773319\n- channel.Ub.Re2004 [kw] main start 2: 200 21.766068, 400 21.771524, 800 21.772891, 1600 21.773233, 3200 21.773319\n- channel.Ub.Re2004 [sa] main start 1: 200 21.517756, 400 21.526625, 800 21.528846, 1600 21.529398, 3200 21.529536\n- channel.Ub.Re2004 [sa] main start 2: 200 21.517756, 400 21.526625, 800 21.528846, 1600 21.529398, 3200 21.529536\n- channel.Ub.Re4179 [kw] main start 1: 200 23.657343, 400 23.663579, 800 23.665142, 1600 23.665533, 3200 23.665631\n- channel.Ub.Re4179 [kw] main start 2: 200 23.657343, 400 23.663579, 800 23.665142, 1600 23.665533, 3200 23.665631\n- channel.Ub.Re4179 [sa] main start 1: 200 23.302108, 400 23.313373, 800 23.316095, 1600 23.316779, 3200 23.31695\n- channel.Ub.Re4179 [sa] main start 2: 200 23.302108, 400 23.313373, 800 23.316095, 1600 23.316779, 3200 23.31695\n- channel.Ub.Re547 [kw] main start 1: 200 18.309441, 400 18.313482, 800 18.314494, 1600 18.314747, 3200 18.31481\n- channel.Ub.Re547 [kw] main start 2: 200 18.309441, 400 18.313482, 800 18.314494, 1600 18.314747, 3200 18.31481\n- channel.Ub.Re547 [sa] main start 1: 200 18.400925, 400 18.40651, 800 18.40789, 1600 18.408235, 3200 18.408321\n- channel.Ub.Re547 [sa] main start 2: 200 18.400925, 400 18.40651, 800 18.40789, 1600 18.408235, 3200 18.408321\n- channel.Ub.Re934 [kw] main start 1: 200 19.758485, 400 19.763123, 800 19.764284, 1600 19.764574, 3200 19.764647\n- channel.Ub.Re934 [kw] main start 2: 200 19.758485, 400 19.763123, 800 19.764284, 1600 19.764574, 3200 19.764647\n- channel.Ub.Re934 [sa] main start 1: 200 19.67426, 400 19.681038, 800 19.682752, 1600 19.683179, 3200 19.683286\n- channel.Ub.Re934 [sa] main start 2: 200 19.67426, 400 19.681038, 800 19.682752, 1600 19.683179, 3200 19.683286\n- compressible_channel.Cf.CH15A [kw] main start 1: 200 0.0094541145, 400 0.0094524214, 800 0.0094519981, 1600 0.0094518923, 3200 0.0094518658\n- compressible_channel.Cf.CH15A [kw] main start 2: 200 0.0094541145, 400 0.0094524214, 800 0.0094519981, 1600 0.0094518923, 3200 0.0094518658\n- compressible_channel.Cf.CH15A [sa] main start 1: 200 0.0079564585, 400 0.0079544209, 800 0.0079539167, 1600 0.0079537906, 3200 0.0079537591\n- compressible_channel.Cf.CH15A [sa] main start 2: 200 0.0079564585, 400 0.0079544209, 800 0.0079539167, 1600 0.0079537906, 3200 0.0079537591\n- compressible_channel.Cf.CH15B [kw] main start 1: 200 0.0071130914, 400 0.0071114233, 800 0.0071110059, 1600 0.0071109017, 3200 0.0071108755\n- compressible_channel.Cf.CH15B [kw] main start 2: 200 0.0071130914, 400 0.0071114233, 800 0.0071110059, 1600 0.0071109017, 3200 0.0071108755\n- compressible_channel.Cf.CH15B [sa] main start 1: 200 0.0064240211, 400 0.006421471, 800 0.0064208262, 1600 0.006420665, 3200 0.0064206248\n- compressible_channel.Cf.CH15B [sa] main start 2: 200 0.0064240211, 400 0.006421471, 800 0.0064208262, 1600 0.006420665, 3200 0.0064206248\n- compressible_channel.Cf.CH15C [kw] main start 1: 200 0.0057877252, 400 0.0057861351, 800 0.0057857368, 1600 0.0057856373, 3200 0.0057856124\n- compressible_channel.Cf.CH15C [kw] main start 2: 200 0.0057877252, 400 0.0057861351, 800 0.0057857368, 1600 0.0057856373, 3200 0.0057856124\n- compressible_channel.Cf.CH15C [sa] main start 1: 200 0.0054139461, 400 0.0054111248, 800 0.0054104163, 1600 0.0054102397, 3200 0.0054101956\n- compressible_channel.Cf.CH15C [sa] main start 2: 200 0.0054139461, 400 0.0054111248, 800 0.0054104163, 1600 0.0054102397, 3200 0.0054101956\n- compressible_channel.Cf.CH3 [kw] main start 1: 200 0.0097935324, 400 0.0097959893, 800 0.0097966152, 1600 0.0097967724, 3200 0.0097968117\n- compressible_channel.Cf.CH3 [kw] main start 2: 200 0.0097935324, 400 0.0097959893, 800 0.0097966152, 1600 0.0097967724, 3200 0.0097968117\n- compressible_channel.Cf.CH3 [sa] main start 1: 200 0.0073403465, 400 0.0073387272, 800 0.0073383312, 1600 0.0073382321, 3200 0.0073382074\n- compressible_channel.Cf.CH3 [sa] main start 2: 200 0.0073403465, 400 0.0073387272, 800 0.0073383312, 1600 0.0073382321, 3200 0.0073382074\n- compressible_pipe.Cf.P15A [kw] main start 1: 200 0.011083263, 400 0.011081191, 800 0.011080672, 1600 0.011080542, 3200 0.01108051\n- compressible_pipe.Cf.P15A [kw] main start 2: 200 0.011083263, 400 0.011081191, 800 0.011080672, 1600 0.011080542, 3200 0.01108051\n- compressible_pipe.Cf.P15A [sa] main start 1: 200 0.0093537396, 400 0.0093513084, 800 0.0093507014, 1600 0.0093505497, 3200 0.0093505118\n- compressible_pipe.Cf.P15A [sa] main start 2: 200 0.0093537396, 400 0.0093513084, 800 0.0093507014, 1600 0.0093505497, 3200 0.0093505118\n- compressible_pipe.Cf.P15B [kw] main start 1: 200 0.0081438582, 400 0.008141892, 800 0.0081413997, 1600 0.0081412767, 3200 0.0081412459\n- compressible_pipe.Cf.P15B [kw] main start 2: 200 0.0081438582, 400 0.008141892, 800 0.0081413997, 1600 0.0081412767, 3200 0.0081412459\n- compressible_pipe.Cf.P15B [sa] main start 1: 200 0.007315393, 400 0.0073124352, 800 0.0073116949, 1600 0.0073115099, 3200 0.0073114636\n- compressible_pipe.Cf.P15B [sa] main start 2: 200 0.007315393, 400 0.0073124352, 800 0.0073116949, 1600 0.0073115099, 3200 0.0073114636\n- compressible_pipe.Cf.P15C [kw] main start 1: 200 0.0065440826, 400 0.0065422342, 800 0.006541771, 1600 0.0065416552, 3200 0.0065416263\n- compressible_pipe.Cf.P15C [kw] main start 2: 200 0.0065440826, 400 0.0065422342, 800 0.006541771, 1600 0.0065416552, 3200 0.0065416263\n- compressible_pipe.Cf.P15C [sa] main start 1: 200 0.0061060828, 400 0.0061028599, 800 0.0061020564, 1600 0.0061018555, 3200 0.0061018053\n- compressible_pipe.Cf.P15C [sa] main start 2: 200 0.0061060828, 400 0.0061028599, 800 0.0061020564, 1600 0.0061018555, 3200 0.0061018053\n- couette.Cf.Re1033 [kw] main start 1: 200 0.0037797882, 400 0.00377857, 800 0.0037782649, 1600 0.0037781885, 3200 0.0037781694\n- couette.Cf.Re1033 [kw] main start 2: 200 0.0037797882, 400 0.00377857, 800 0.0037782649, 1600 0.0037781885, 3200 0.0037781694\n- couette.Cf.Re1033 [sa] main start 1: 200 0.0036765287, 400 0.0036745505, 800 0.0036740559, 1600 0.0036739322, 3200 0.0036739013\n- couette.Cf.Re1033 [sa] main start 2: 200 0.0036765287, 400 0.0036745505, 800 0.0036740559, 1600 0.0036739322, 3200 0.0036739013\n- couette.Cf.Re170 [kw] main start 1: 200 0.0059171141, 400 0.0059156557, 800 0.0059152907, 1600 0.0059151994, 3200 0.0059151766\n- couette.Cf.Re170 [kw] main start 2: 200 0.0059171141, 400 0.0059156557, 800 0.0059152907, 1600 0.0059151994, 3200 0.0059151766\n- couette.Cf.Re170 [sa] main start 1: 200 0.0054859891, 400 0.0054844214, 800 0.0054840295, 1600 0.0054839316, 3200 0.0054839071\n- couette.Cf.Re170 [sa] main start 2: 200 0.0054859891, 400 0.0054844214, 800 0.0054840295, 1600 0.0054839316, 3200 0.0054839071\n- couette.Cf.Re1975 [kw] main start 1: 200 0.0032848391, 400 0.0032836949, 800 0.0032834082, 1600 0.0032833365, 3200 0.0032833186\n- couette.Cf.Re1975 [kw] main start 2: 200 0.0032848391, 400 0.0032836949, 800 0.0032834082, 1600 0.0032833365, 3200 0.0032833186\n- couette.Cf.Re1975 [sa] main start 1: 200 0.0032161274, 400 0.0032140938, 800 0.0032135853, 1600 0.0032134582, 3200 0.0032134264\n- couette.Cf.Re1975 [sa] main start 2: 200 0.0032161274, 400 0.0032140938, 800 0.0032135853, 1600 0.0032134582, 3200 0.0032134264\n- couette.Cf.Re258 [kw] main start 1: 200 0.0052753818, 400 0.005273972, 800 0.0052736191, 1600 0.0052735308, 3200 0.0052735088\n- couette.Cf.Re258 [kw] main start 2: 200 0.0052753818, 400 0.005273972, 800 0.0052736191, 1600 0.0052735308, 3200 0.0052735088\n- couette.Cf.Re258 [sa] main start 1: 200 0.0049879103, 400 0.004986173, 800 0.0049857387, 1600 0.0049856301, 3200 0.0049856029\n- couette.Cf.Re258 [sa] main start 2: 200 0.0049879103, 400 0.004986173, 800 0.0049857387, 1600 0.0049856301, 3200 0.0049856029\n- couette.Cf.Re509 [kw] main start 1: 200 0.0044693138, 400 0.0044680018, 800 0.0044676733, 1600 0.0044675911, 3200 0.0044675706\n- couette.Cf.Re509 [kw] main start 2: 200 0.0044693138, 400 0.0044680018, 800 0.0044676733, 1600 0.0044675911, 3200 0.0044675706\n- couette.Cf.Re509 [sa] main start 1: 200 0.0043002401, 400 0.0042983547, 800 0.0042978834, 1600 0.0042977655, 3200 0.0042977361\n- couette.Cf.Re509 [sa] main start 2: 200 0.0043002401, 400 0.0042983547, 800 0.0042978834, 1600 0.0042977655, 3200 0.0042977361\n- couette.Cf.Re989 [kw] main start 1: 200 0.0038190206, 400 0.0038178, 800 0.0038174943, 1600 0.0038174178, 3200 0.0038173987\n- couette.Cf.Re989 [kw] main start 2: 200 0.0038190206, 400 0.0038178, 800 0.0038174943, 1600 0.0038174178, 3200 0.0038173987\n- couette.Cf.Re989 [sa] main start 1: 200 0.0037126348, 400 0.0037106644, 800 0.0037101717, 1600 0.0037100485, 3200 0.0037100177\n- couette.Cf.Re989 [sa] main start 2: 200 0.0037126348, 400 0.0037106644, 800 0.0037101717, 1600 0.0037100485, 3200 0.0037100177\n- cp_cheng.Retau_top.Re4000 [kw] main start 1: 200 295.97236, 400 295.86979, 800 295.84409, 1600 295.83765, 3200 295.83605\n- cp_cheng.Retau_top.Re4000 [kw] main start 2: 200 295.97236, 400 295.86979, 800 295.84409, 1600 295.83765, 3200 295.83605\n- cp_cheng.Retau_top.Re4000 [sa] main start 1: 200 285.07466, 400 284.91489, 800 284.87494, 1600 284.86495, 3200 284.86245\n- cp_cheng.Retau_top.Re4000 [sa] main start 2: 200 285.07466, 400 284.91489, 800 284.87494, 1600 284.86495, 3200 284.86245\n- cp_cheng.Retau_top.Re6000 [kw] main start 1: 200 423.85027, 400 423.68758, 800 423.64677, 1600 423.63657, 3200 423.63402\n- cp_cheng.Retau_top.Re6000 [kw] main start 2: 200 423.85027, 400 423.68758, 800 423.64677, 1600 423.63657, 3200 423.63402\n- cp_cheng.Retau_top.Re6000 [sa] main start 1: 200 411.20824, 400 410.93959, 800 410.87241, 1600 410.85562, 3200 410.85142\n- cp_cheng.Retau_top.Re6000 [sa] main start 2: 200 411.20824, 400 410.93959, 800 410.87241, 1600 410.85562, 3200 410.85142\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [kw] main start 1: 200 133.72031, 400 133.68253, 800 133.67306, 1600 133.6707, 3200 133.6701\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [kw] main start 2: 200 133.72031, 400 133.68253, 800 133.67306, 1600 133.6707, 3200 133.6701\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [sa] main start 1: 200 127.80693, 400 127.75785, 800 127.74559, 1600 127.74252, 3200 127.74175\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [sa] main start 2: 200 127.80693, 400 127.75785, 800 127.74559, 1600 127.74252, 3200 127.74175\n- cp_corenflos.Retau_fixed.intermediate_type [kw] main start 1: 200 149.09792, 400 149.05322, 800 149.04203, 1600 149.03923, 3200 149.03853\n- cp_corenflos.Retau_fixed.intermediate_type [kw] main start 2: 200 149.09792, 400 149.05322, 800 149.04203, 1600 149.03923, 3200 149.03853\n- cp_corenflos.Retau_fixed.intermediate_type [sa] main start 1: 200 141.94808, 400 141.89247, 800 141.87857, 1600 141.8751, 3200 141.87423\n- cp_corenflos.Retau_fixed.intermediate_type [sa] main start 2: 200 141.94808, 400 141.89247, 800 141.87857, 1600 141.8751, 3200 141.87423\n- cp_corenflos.Retau_fixed.poiseuille_type [kw] main start 1: 200 155.22313, 400 155.14792, 800 155.12906, 1600 155.12434, 3200 155.12316\n- cp_corenflos.Retau_fixed.poiseuille_type [kw] main start 2: 200 155.22313, 400 155.14792, 800 155.12906, 1600 155.12434, 3200 155.12316\n- cp_corenflos.Retau_fixed.poiseuille_type [sa] main start 1: 200 148.34371, 400 148.26766, 800 148.24866, 1600 148.24391, 3200 148.24272\n- cp_corenflos.Retau_fixed.poiseuille_type [sa] main start 2: 200 148.34371, 400 148.26766, 800 148.24866, 1600 148.24391, 3200 148.24272\n- cp_corenflos.Retau_moving.couette_type.typcou4 [kw] main start 1: 200 142.28409, 400 142.24017, 800 142.22916, 1600 142.22641, 3200 142.22572\n- cp_corenflos.Retau_moving.couette_type.typcou4 [kw] main start 2: 200 142.28409, 400 142.24017, 800 142.22916, 1600 142.22641, 3200 142.22572\n- cp_corenflos.Retau_moving.couette_type.typcou4 [sa] main start 1: 200 136.46734, 400 136.41122, 800 136.3972, 1600 136.39369, 3200 136.39281\n- cp_corenflos.Retau_moving.couette_type.typcou4 [sa] main start 2: 200 136.46734, 400 136.41122, 800 136.3972, 1600 136.39369, 3200 136.39281\n- cp_corenflos.Retau_moving.poiseuille_type [kw] main start 1: 200 80.671024, 400 80.639944, 800 80.632159, 1600 80.630212, 3200 80.629725\n- cp_corenflos.Retau_moving.poiseuille_type [kw] main start 2: 200 80.671024, 400 80.639944, 800 80.632159, 1600 80.630212, 3200 80.629725\n- cp_corenflos.Retau_moving.poiseuille_type [sa] main start 1: 200 76.850369, 400 76.824655, 800 76.81818, 1600 76.81656, 3200 76.816156\n- cp_corenflos.Retau_moving.poiseuille_type [sa] main start 2: 200 76.850369, 400 76.824655, 800 76.81818, 1600 76.81656, 3200 76.816156\n- cp_cpqs.Retau_fpg.C12000a [kw] main start 1: 200 970.00817, 400 969.92577, 800 969.90512, 1600 969.89993, 3200 969.89864\n- cp_cpqs.Retau_fpg.C12000a [kw] main start 2: 200 970.00817, 400 969.92577, 800 969.90512, 1600 969.89993, 3200 969.89864\n- cp_cpqs.Retau_fpg.C12000a [sa] main start 1: 200 961.18429, 400 961.05858, 800 961.02714, 1600 961.01928, 3200 961.01731\n- cp_cpqs.Retau_fpg.C12000a [sa] main start 2: 200 961.18429, 400 961.05858, 800 961.02714, 1600 961.01928, 3200 961.01731\n- cp_cpqs.Retau_fpg.C12000b [kw] main start 1: 200 988.41459, 400 988.33212, 800 988.31144, 1600 988.30626, 3200 988.30496\n- cp_cpqs.Retau_fpg.C12000b [kw] main start 2: 200 988.41459, 400 988.33212, 800 988.31144, 1600 988.30626, 3200 988.30496\n- cp_cpqs.Retau_fpg.C12000b [sa] main start 1: 200 980.96094, 400 980.83848, 800 980.80784, 1600 980.80018, 3200 980.79827\n- cp_cpqs.Retau_fpg.C12000b [sa] main start 2: 200 980.96094, 400 980.83848, 800 980.80784, 1600 980.80018, 3200 980.79827\n- cp_cpqs.Retau_fpg.C3000a [kw] main start 1: 200 278.50471, 400 278.48337, 800 278.47802, 1600 278.47669, 3200 278.47635\n- cp_cpqs.Retau_fpg.C3000a [kw] main start 2: 200 278.50471, 400 278.48337, 800 278.47802, 1600 278.47669, 3200 278.47635\n- cp_cpqs.Retau_fpg.C3000a [sa] main start 1: 200 274.58253, 400 274.55269, 800 274.54523, 1600 274.54336, 3200 274.5429\n- cp_cpqs.Retau_fpg.C3000a [sa] main start 2: 200 274.58253, 400 274.55269, 800 274.54523, 1600 274.54336, 3200 274.5429\n- cp_cpqs.Retau_fpg.C6000a [kw] main start 1: 200 520.77237, 400 520.72994, 800 520.7193, 1600 520.71664, 3200 520.71598\n- cp_cpqs.Retau_fpg.C6000a [kw] main start 2: 200 520.77237, 400 520.72994, 800 520.7193, 1600 520.71664, 3200 520.71598\n- cp_cpqs.Retau_fpg.C6000a [sa] main start 1: 200 515.25936, 400 515.19715, 800 515.1816, 1600 515.17771, 3200 515.17674\n- cp_cpqs.Retau_fpg.C6000a [sa] main start 2: 200 515.25936, 400 515.19715, 800 515.1816, 1600 515.17771, 3200 515.17674\n- cp_cpqs.Retau_fpg.C6000b [kw] main start 1: 200 526.97597, 400 526.93366, 800 526.92306, 1600 526.92041, 3200 526.91974\n- cp_cpqs.Retau_fpg.C6000b [kw] main start 2: 200 526.97597, 400 526.93366, 800 526.92306, 1600 526.92041, 3200 526.91974\n- cp_cpqs.Retau_fpg.C6000b [sa] main start 1: 200 521.89523, 400 521.83402, 800 521.81872, 1600 521.81489, 3200 521.81394\n- cp_cpqs.Retau_fpg.C6000b [sa] main start 2: 200 521.89523, 400 521.83402, 800 521.81872, 1600 521.81489, 3200 521.81394\n- cp_kkh.Retau_fixed.CP1 [kw] main start 1: 200 147.601, 400 147.59416, 800 147.59244, 1600 147.59201, 3200 147.5919\n- cp_kkh.Retau_fixed.CP1 [kw] main start 2: 200 147.601, 400 147.59416, 800 147.59244, 1600 147.59201, 3200 147.5919\n- cp_kkh.Retau_fixed.CP1 [sa] main start 1: 200 146.76917, 400 146.75853, 800 146.75588, 1600 146.75522, 3200 146.75505\n- cp_kkh.Retau_fixed.CP1 [sa] main start 2: 200 146.76917, 400 146.75853, 800 146.75588, 1600 146.75522, 3200 146.75505\n- cp_kkh.Retau_fixed.CP2 [kw] main start 1: 200 151.92885, 400 151.92048, 800 151.91839, 1600 151.91786, 3200 151.91773\n- cp_kkh.Retau_fixed.CP2 [kw] main start 2: 200 151.92885, 400 151.92048, 800 151.91839, 1600 151.91786, 3200 151.91773\n- cp_kkh.Retau_fixed.CP2 [sa] main start 1: 200 150.03552, 400 150.02469, 800 150.02198, 1600 150.0213, 3200 150.02114\n- cp_kkh.Retau_fixed.CP2 [sa] main start 2: 200 150.03552, 400 150.02469, 800 150.02198, 1600 150.0213, 3200 150.02114\n- cp_kkh.Retau_fixed.CP3 [kw] main start 1: 200 132.06093, 400 151.69855, 800 151.69598, 1600 151.69534, 3200 151.69518\n- cp_kkh.Retau_fixed.CP3 [kw] main start 2: 200 failed, 400 131.19359, 800 151.69598, 1600 151.69534, 3200 151.69518\n- cp_kkh.Retau_fixed.CP3 [sa] main start 1: 200 148.63182, 400 148.61881, 800 148.61555, 1600 148.61474, 3200 148.61453\n- cp_kkh.Retau_fixed.CP3 [sa] main start 2: 200 148.63182, 400 148.61881, 800 148.61555, 1600 148.61474, 3200 148.61453\n- cp_kkh.Retau_moving.CP1 [kw] main start 1: 200 79.606177, 400 79.618868, 800 79.622059, 1600 79.622855, 3200 79.623055\n- cp_kkh.Retau_moving.CP1 [kw] main start 2: 200 79.606177, 400 79.618868, 800 79.622059, 1600 79.622855, 3200 79.623055\n- cp_kkh.Retau_moving.CP1 [sa] main start 1: 200 81.129588, 400 81.148841, 800 81.153633, 1600 81.154833, 3200 81.155132\n- cp_kkh.Retau_moving.CP1 [sa] main start 2: 200 81.129588, 400 81.148841, 800 81.153633, 1600 81.154833, 3200 81.155132\n- cp_kkh.Retau_moving.CP2 [kw] main start 1: 200 53.334196, 400 53.358022, 800 53.363986, 1600 53.365479, 3200 53.365852\n- cp_kkh.Retau_moving.CP2 [kw] main start 2: 200 53.334196, 400 53.358022, 800 53.363986, 1600 53.365479, 3200 53.365852\n- cp_kkh.Retau_moving.CP2 [sa] main start 1: 200 58.448738, 400 58.476524, 800 58.483475, 1600 58.485213, 3200 58.485647\n- cp_kkh.Retau_moving.CP2 [sa] main start 2: 200 58.448738, 400 58.476524, 800 58.483475, 1600 58.485213, 3200 58.485647\n- cp_kkh.Retau_moving.CP3 [kw] main start 1: 200 80.622022, 400 30.455727, 800 30.46849, 1600 30.471684, 3200 30.472481\n- cp_kkh.Retau_moving.CP3 [kw] main start 2: 200 failed, 400 82.025867, 800 30.46849, 1600 30.471684, 3200 30.472481\n- cp_kkh.Retau_moving.CP3 [sa] main start 1: 200 42.995132, 400 43.040107, 800 43.051343, 1600 43.054152, 3200 43.054854\n- cp_kkh.Retau_moving.CP3 [sa] main start 2: 200 42.995132, 400 43.040107, 800 43.051343, 1600 43.054152, 3200 43.054854\n- curved_channel.Cf_concave.R10.Re87000 [kw] main start 1: 200 0.0044425178, 400 0.004436824, 800 0.0044353939, 1600 0.0044350361, 3200 0.0044349467\n- curved_channel.Cf_concave.R10.Re87000 [kw] main start 2: 200 0.0044425178, 400 0.004436824, 800 0.0044353939, 1600 0.0044350361, 3200 0.0044349467\n- curved_channel.Cf_concave.R10.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.00443796\n- curved_channel.Cf_concave.R10.Re87000 [sa] main start 1: 200 0.0042803129, 400 0.0042688724, 800 0.0042662926, 1600 0.0042656442, 3200 0.0042654845\n- curved_channel.Cf_concave.R10.Re87000 [sa] main start 2: 200 0.0042803129, 400 0.0042688724, 800 0.0042662926, 1600 0.0042656442, 3200 0.0042654845\n- curved_channel.Cf_concave.R10.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0042668333\n- curved_channel.Cf_concave.R20.Re87000 [kw] main start 1: 200 0.0043343402, 400 0.0043287762, 800 0.0043273808, 1600 0.0043270313, 3200 0.004326944\n- curved_channel.Cf_concave.R20.Re87000 [kw] main start 2: 200 0.0043343402, 400 0.0043287762, 800 0.0043273808, 1600 0.0043270313, 3200 0.004326944\n- curved_channel.Cf_concave.R20.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0043280031\n- curved_channel.Cf_concave.R20.Re87000 [sa] main start 1: 200 0.0042930281, 400 0.0042826671, 800 0.0042799539, 1600 0.0042792953, 3200 0.0042791333\n- curved_channel.Cf_concave.R20.Re87000 [sa] main start 2: 200 0.0042930281, 400 0.0042826671, 800 0.0042799539, 1600 0.0042792953, 3200 0.0042791333\n- curved_channel.Cf_concave.R20.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0042800488\n- curved_channel.Cf_concave.R3.Re87000 [kw] main start 1: 200 0.0049817892, 400 0.0049752821, 800 0.0049736484, 1600 0.0049732394, 3200 0.0049731371\n- curved_channel.Cf_concave.R3.Re87000 [kw] main start 2: 200 0.0049817892, 400 0.0049752821, 800 0.0049736484, 1600 0.0049732394, 3200 0.0049731371\n- curved_channel.Cf_concave.R3.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0050076763\n- curved_channel.Cf_concave.R3.Re87000 [sa] main start 1: 200 0.0046871242, 400 0.0046770039, 800 0.0046744811, 1600 0.0046738529, 3200 0.0046736974\n- curved_channel.Cf_concave.R3.Re87000 [sa] main start 2: 200 0.0046871242, 400 0.0046770039, 800 0.0046744811, 1600 0.0046738529, 3200 0.0046736974\n- curved_channel.Cf_concave.R3.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0047037917\n- curved_channel.Cf_concave.R40.5.Re87000 [kw] main start 1: 200 0.004280586, 400 0.004275109, 800 0.0042737354, 1600 0.0042733915, 3200 0.0042733055\n- curved_channel.Cf_concave.R40.5.Re87000 [kw] main start 2: 200 0.004280586, 400 0.004275109, 800 0.0042737354, 1600 0.0042733915, 3200 0.0042733055\n- curved_channel.Cf_concave.R40.5.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0042738851\n- curved_channel.Cf_concave.R40.5.Re87000 [sa] main start 1: 200 0.0043063589, 400 0.0042958626, 800 0.0042934224, 1600 0.0042927782, 3200 0.0042926151\n- curved_channel.Cf_concave.R40.5.Re87000 [sa] main start 2: 200 0.0043063589, 400 0.0042958626, 800 0.0042934224, 1600 0.0042927782, 3200 0.0042926151\n- curved_channel.Cf_concave.R40.5.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0042934433\n- curved_channel.Cf_concave.R6.Re87000 [kw] main start 1: 200 0.0045909498, 400 0.0045850714, 800 0.0045835961, 1600 0.0045832267, 3200 0.0045831344\n- curved_channel.Cf_concave.R6.Re87000 [kw] main start 2: 200 0.0045909498, 400 0.0045850714, 800 0.0045835961, 1600 0.0045832267, 3200 0.0045831344\n- curved_channel.Cf_concave.R6.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0045910533\n- curved_channel.Cf_concave.R6.Re87000 [sa] main start 1: 200 0.0043055447, 400 0.0042946151, 800 0.0042921965, 1600 0.00429157, 3200 0.0042914105\n- curved_channel.Cf_concave.R6.Re87000 [sa] main start 2: 200 0.0043055447, 400 0.0042946151, 800 0.0042921965, 1600 0.00429157, 3200 0.0042914105\n- curved_channel.Cf_concave.R6.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0042948273\n- curved_channel.Cf_convex.R10.Re87000 [kw] main start 1: 200 0.004026112, 400 0.0040206631, 800 0.0040192953, 1600 0.0040189532, 3200 0.0040188676\n- curved_channel.Cf_convex.R10.Re87000 [kw] main start 2: 200 0.004026112, 400 0.0040206631, 800 0.0040192953, 1600 0.0040189532, 3200 0.0040188676\n- curved_channel.Cf_convex.R10.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0040216103\n- curved_channel.Cf_convex.R10.Re87000 [sa] main start 1: 200 0.0043882154, 400 0.0043772224, 800 0.004374516, 1600 0.0043738396, 3200 0.0043736711\n- curved_channel.Cf_convex.R10.Re87000 [sa] main start 2: 200 0.0043882154, 400 0.0043772224, 800 0.004374516, 1600 0.0043738396, 3200 0.0043736711\n- curved_channel.Cf_convex.R10.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0043750687\n- curved_channel.Cf_convex.R20.Re87000 [kw] main start 1: 200 0.0041262196, 400 0.0041207718, 800 0.004119406, 1600 0.0041190639, 3200 0.0041189784\n- curved_channel.Cf_convex.R20.Re87000 [kw] main start 2: 200 0.0041262196, 400 0.0041207718, 800 0.004119406, 1600 0.0041190639, 3200 0.0041189784\n- curved_channel.Cf_convex.R20.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.004119997\n- curved_channel.Cf_convex.R20.Re87000 [sa] main start 1: 200 0.0043556953, 400 0.0043451496, 800 0.0043424576, 1600 0.0043417879, 3200 0.0043416222\n- curved_channel.Cf_convex.R20.Re87000 [sa] main start 2: 200 0.0043556953, 400 0.0043451496, 800 0.0043424576, 1600 0.0043417879, 3200 0.0043416222\n- curved_channel.Cf_convex.R20.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0043425538\n- curved_channel.Cf_convex.R3.Re87000 [kw] main start 1: 200 0.0035879489, 400 0.0035824585, 800 0.0035810823, 1600 0.0035807377, 3200 0.0035806516\n- curved_channel.Cf_convex.R3.Re87000 [kw] main start 2: 200 0.0035879489, 400 0.0035824585, 800 0.0035810823, 1600 0.0035807377, 3200 0.0035806516\n- curved_channel.Cf_convex.R3.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0036052117\n- curved_channel.Cf_convex.R3.Re87000 [sa] main start 1: 200 0.0043161027, 400 0.0043042408, 800 0.0043012777, 1600 0.0043005367, 3200 0.0043003514\n- curved_channel.Cf_convex.R3.Re87000 [sa] main start 2: 200 0.0043161027, 400 0.0043042408, 800 0.0043012777, 1600 0.0043005367, 3200 0.0043003514\n- curved_channel.Cf_convex.R3.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0043275288\n- curved_channel.Cf_convex.R40.5.Re87000 [kw] main start 1: 200 0.0041778228, 400 0.004172401, 800 0.0041710415, 1600 0.004170701, 3200 0.0041706159\n- curved_channel.Cf_convex.R40.5.Re87000 [kw] main start 2: 200 0.0041778228, 400 0.004172401, 800 0.0041710415, 1600 0.004170701, 3200 0.0041706159\n- curved_channel.Cf_convex.R40.5.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0041711874\n- curved_channel.Cf_convex.R40.5.Re87000 [sa] main start 1: 200 0.0043381183, 400 0.004327797, 800 0.0043252785, 1600 0.0043246257, 3200 0.0043244609\n- curved_channel.Cf_convex.R40.5.Re87000 [sa] main start 2: 200 0.0043381183, 400 0.004327797, 800 0.0043252785, 1600 0.0043246257, 3200 0.0043244609\n- curved_channel.Cf_convex.R40.5.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0043252995\n- curved_channel.Cf_convex.R6.Re87000 [kw] main start 1: 200 0.0038963455, 400 0.0038909018, 800 0.0038895355, 1600 0.0038891935, 3200 0.0038891081\n- curved_channel.Cf_convex.R6.Re87000 [kw] main start 2: 200 0.0038963455, 400 0.0038909018, 800 0.0038895355, 1600 0.0038891935, 3200 0.0038891081\n- curved_channel.Cf_convex.R6.Re87000 [kw] with the plain gap mean as u_b (not scored): 0.0038958162\n- curved_channel.Cf_convex.R6.Re87000 [sa] main start 1: 200 0.0044150445, 400 0.0044039072, 800 0.0044011418, 1600 0.0044004489, 3200 0.0044002757\n- curved_channel.Cf_convex.R6.Re87000 [sa] main start 2: 200 0.0044150445, 400 0.0044039072, 800 0.0044011418, 1600 0.0044004489, 3200 0.0044002757\n- curved_channel.Cf_convex.R6.Re87000 [sa] with the plain gap mean as u_b (not scored): 0.0044038194\n- injection.Cf_blown [kw] main start 1: 200 0.0057977823, 400 0.0057929428, 800 0.0057917318, 1600 0.0057914292, 3200 0.0057913535\n- injection.Cf_blown [kw] main start 2: 200 0.0057977823, 400 0.0057929428, 800 0.0057917318, 1600 0.0057914292, 3200 0.0057913535\n- injection.Cf_blown [sa] main start 1: 200 0.0054963207, 400 0.0054908172, 800 0.0054894461, 1600 0.0054891034, 3200 0.0054890177\n- injection.Cf_blown [sa] main start 2: 200 0.0054963207, 400 0.0054908172, 800 0.0054894461, 1600 0.0054891034, 3200 0.0054890177\n- injection.Cf_suction [kw] main start 1: 200 0.015016522, 400 0.015008624, 800 0.015006647, 1600 0.015006153, 3200 0.01500603\n- injection.Cf_suction [kw] main start 2: 200 0.015016522, 400 0.015008624, 800 0.015006647, 1600 0.015006153, 3200 0.01500603\n- injection.Cf_suction [sa] main start 1: 200 0.013506122, 400 0.013499558, 800 0.013497928, 1600 0.013497521, 3200 0.013497419\n- injection.Cf_suction [sa] main start 2: 200 0.013506122, 400 0.013499558, 800 0.013497928, 1600 0.013497521, 3200 0.013497419\n- open_channel.Ub.Re181 [kw] main start 1: 200 15.227952, 400 15.230329, 800 15.230923, 1600 15.231072, 3200 15.231109\n- open_channel.Ub.Re181 [kw] main start 2: 200 15.227952, 400 15.230329, 800 15.230923, 1600 15.231072, 3200 15.231109\n- open_channel.Ub.Re181 [sa] main start 1: 200 15.865601, 400 15.868151, 800 15.86879, 1600 15.86895, 3200 15.86899\n- open_channel.Ub.Re181 [sa] main start 2: 200 15.865601, 400 15.868151, 800 15.86879, 1600 15.86895, 3200 15.86899\n- open_channel.Ub.Re1996 [kw] main start 1: 200 21.767329, 400 21.772223, 800 21.773449, 1600 21.773755, 3200 21.773832\n- open_channel.Ub.Re1996 [kw] main start 2: 200 21.767329, 400 21.772223, 800 21.773449, 1600 21.773755, 3200 21.773832\n- open_channel.Ub.Re1996 [sa] main start 1: 200 21.543888, 400 21.551946, 800 21.553964, 1600 21.554466, 3200 21.554592\n- open_channel.Ub.Re1996 [sa] main start 2: 200 21.543888, 400 21.551946, 800 21.553964, 1600 21.554466, 3200 21.554592\n- open_channel.Ub.Re3009 [kw] main start 1: 200 22.813814, 400 22.819104, 800 22.820429, 1600 22.820761, 3200 22.820843\n- open_channel.Ub.Re3009 [kw] main start 2: 200 22.813814, 400 22.819104, 800 22.820429, 1600 22.820761, 3200 22.820843\n- open_channel.Ub.Re3009 [sa] main start 1: 200 22.532207, 400 22.541611, 800 22.543867, 1600 22.544435, 3200 22.544577\n- open_channel.Ub.Re3009 [sa] main start 2: 200 22.532207, 400 22.541611, 800 22.543867, 1600 22.544435, 3200 22.544577\n- open_channel.Ub.Re541 [kw] main start 1: 200 18.306904, 400 18.31045, 800 18.311338, 1600 18.311561, 3200 18.311616\n- open_channel.Ub.Re541 [kw] main start 2: 200 18.306904, 400 18.31045, 800 18.311338, 1600 18.311561, 3200 18.311616\n- open_channel.Ub.Re541 [sa] main start 1: 200 18.388341, 400 18.393295, 800 18.394521, 1600 18.394827, 3200 18.394904\n- open_channel.Ub.Re541 [sa] main start 2: 200 18.388341, 400 18.393295, 800 18.394521, 1600 18.394827, 3200 18.394904\n- open_channel.Ub.Re6010 [kw] main start 1: 200 24.587396, 400 24.593406, 800 24.594912, 1600 24.595289, 3200 24.595383\n- open_channel.Ub.Re6010 [kw] main start 2: 200 24.587396, 400 24.593406, 800 24.594912, 1600 24.595289, 3200 24.595383\n- open_channel.Ub.Re6010 [sa] main start 1: 200 24.225924, 400 24.236992, 800 24.239794, 1600 24.240487, 3200 24.24066\n- open_channel.Ub.Re6010 [sa] main start 2: 200 24.225924, 400 24.236992, 800 24.239794, 1600 24.240487, 3200 24.24066\n- open_channel.Ub.Re994 [kw] main start 1: 200 19.947407, 400 19.951596, 800 19.952644, 1600 19.952907, 3200 19.952972\n- open_channel.Ub.Re994 [kw] main start 2: 200 19.947407, 400 19.951596, 800 19.952644, 1600 19.952907, 3200 19.952972\n- open_channel.Ub.Re994 [sa] main start 1: 200 19.855586, 400 19.86181, 800 19.863392, 1600 19.863787, 3200 19.863885\n- open_channel.Ub.Re994 [sa] main start 2: 200 19.855586, 400 19.86181, 800 19.863392, 1600 19.863787, 3200 19.863885\n- pipe.Ub.Re1132 [kw] main start 1: 200 19.210845, 400 19.215157, 800 19.216237, 1600 19.216507, 3200 19.216574\n- pipe.Ub.Re1132 [kw] main start 2: 200 19.210845, 400 19.215157, 800 19.216237, 1600 19.216507, 3200 19.216574\n- pipe.Ub.Re1132 [sa] main start 1: 200 19.053242, 400 19.059742, 800 19.061367, 1600 19.061773, 3200 19.061875\n- pipe.Ub.Re1132 [sa] main start 2: 200 19.053242, 400 19.059742, 800 19.061367, 1600 19.061773, 3200 19.061875\n- pipe.Ub.Re12055 [kw] main start 1: 200 25.331068, 400 25.337861, 800 25.339564, 1600 25.33999, 3200 25.340096\n- pipe.Ub.Re12055 [kw] main start 2: 200 25.331068, 400 25.337861, 800 25.339564, 1600 25.33999, 3200 25.340096\n- pipe.Ub.Re12055 [sa] main start 1: 200 24.816367, 400 24.829527, 800 24.832829, 1600 24.833654, 3200 24.83386\n- pipe.Ub.Re12055 [sa] main start 2: 200 24.816367, 400 24.829527, 800 24.832829, 1600 24.833654, 3200 24.83386\n- pipe.Ub.Re1972 [kw] main start 1: 200 20.690547, 400 20.695459, 800 20.69669, 1600 20.696998, 3200 20.697074\n- pipe.Ub.Re1972 [kw] main start 2: 200 20.690547, 400 20.695459, 800 20.69669, 1600 20.696998, 3200 20.697074\n- pipe.Ub.Re1972 [sa] main start 1: 200 20.413017, 400 20.420901, 800 20.422878, 1600 20.423372, 3200 20.423496\n- pipe.Ub.Re1972 [sa] main start 2: 200 20.413017, 400 20.420901, 800 20.422878, 1600 20.423372, 3200 20.423496\n- pipe.Ub.Re3027 [kw] main start 1: 200 21.803598, 400 21.808951, 800 21.810291, 1600 21.810627, 3200 21.810711\n- pipe.Ub.Re3027 [kw] main start 2: 200 21.803598, 400 21.808951, 800 21.810291, 1600 21.810627, 3200 21.810711\n- pipe.Ub.Re3027 [sa] main start 1: 200 21.45427, 400 21.463304, 800 21.465564, 1600 21.466128, 3200 21.46627\n- pipe.Ub.Re3027 [sa] main start 2: 200 21.45427, 400 21.463304, 800 21.465564, 1600 21.466128, 3200 21.46627\n- pipe.Ub.Re496 [kw] main start 1: 200 16.921079, 400 16.924459, 800 16.925306, 1600 16.925517, 3200 16.92557\n- pipe.Ub.Re496 [kw] main start 2: 200 16.921079, 400 16.924459, 800 16.925306, 1600 16.925517, 3200 16.92557\n- pipe.Ub.Re496 [sa] main start 1: 200 17.031345, 400 17.03585, 800 17.036978, 1600 17.03726, 3200 17.03733\n- pipe.Ub.Re496 [sa] main start 2: 200 17.031345, 400 17.03585, 800 17.036978, 1600 17.03726, 3200 17.03733\n- pipe.Ub.Re6008 [kw] main start 1: 200 23.568284, 400 23.574358, 800 23.57588, 1600 23.576261, 3200 23.576356\n- pipe.Ub.Re6008 [kw] main start 2: 200 23.568284, 400 23.574358, 800 23.57588, 1600 23.576261, 3200 23.576356\n- pipe.Ub.Re6008 [sa] main start 1: 200 23.127231, 400 23.138265, 800 23.141014, 1600 23.141702, 3200 23.141874\n- pipe.Ub.Re6008 [sa] main start 2: 200 23.127231, 400 23.138265, 800 23.141014, 1600 23.141702, 3200 23.141874\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [kw] main start 1: 200 1437.3726, 400 1435.8174, 800 1435.4249, 1600 1435.3265, 3200 1435.3018\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [kw] main start 2: 200 1437.3726, 400 1435.8174, 800 1435.4249, 1600 1435.3265, 3200 1435.3018\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [sa] main start 1: 200 1448.9652, 400 1447.165, 800 1446.7143, 1600 1446.6016, 3200 1446.5734\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [sa] main start 2: 200 1448.9652, 400 1447.165, 800 1446.7143, 1600 1446.6016, 3200 1446.5734\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [kw] main start 1: 200 1438.6499, 400 1436.121, 800 1435.5012, 1600 1435.3456, 3200 1435.3066\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [kw] main start 2: 200 1438.6499, 400 1436.121, 800 1435.5012, 1600 1435.3456, 3200 1435.3066\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [sa] main start 1: 200 1450.1792, 400 1447.4669, 800 1446.7897, 1600 1446.6205, 3200 1446.5781\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [sa] main start 2: 200 1450.1792, 400 1447.4669, 800 1446.7897, 1600 1446.6205, 3200 1446.5781\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [kw] main start 1: 200 1439.0508, 400 1436.2079, 800 1435.5232, 1600 1435.3511, 3200 1435.308\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [kw] main start 2: 200 1439.0508, 400 1436.2079, 800 1435.5232, 1600 1435.3511, 3200 1435.308\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [sa] main start 1: 200 1450.5245, 400 1447.5528, 800 1446.8112, 1600 1446.6258, 3200 1446.5795\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [sa] main start 2: 200 1450.5245, 400 1447.5528, 800 1446.8112, 1600 1446.6258, 3200 1446.5795\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [kw] main start 1: 200 1503.6643, 400 1503.2663, 800 1503.1665, 1600 1503.1416, 3200 1503.1354\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [kw] main start 2: 200 1503.6643, 400 1503.2663, 800 1503.1665, 1600 1503.1416, 3200 1503.1354\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [sa] main start 1: 200 1516.2751, 400 1515.6808, 800 1515.5294, 1600 1515.4914, 3200 1515.4819\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [sa] main start 2: 200 1516.2751, 400 1515.6808, 800 1515.5294, 1600 1515.4914, 3200 1515.4819\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [kw] main start 1: 200 1503.9682, 400 1503.3426, 800 1503.1857, 1600 1503.1464, 3200 1503.1365\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [kw] main start 2: 200 1503.9682, 400 1503.3426, 800 1503.1857, 1600 1503.1464, 3200 1503.1365\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [sa] main start 1: 200 1516.6212, 400 1515.7636, 800 1515.5499, 1600 1515.4966, 3200 1515.4832\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [sa] main start 2: 200 1516.6212, 400 1515.7636, 800 1515.5499, 1600 1515.4966, 3200 1515.4832\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [kw] main start 1: 200 1504.5737, 400 1503.4956, 800 1503.224, 1600 1503.156, 3200 1503.1389\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [kw] main start 2: 200 1504.5737, 400 1503.4956, 800 1503.224, 1600 1503.156, 3200 1503.1389\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [sa] main start 1: 200 1517.2582, 400 1515.9225, 800 1515.5897, 1600 1515.5065, 3200 1515.4857\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [sa] main start 2: 200 1517.2582, 400 1515.9225, 800 1515.5897, 1600 1515.5065, 3200 1515.4857\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [kw] main start 1: 200 1437.3726, 400 1435.8174, 800 1435.4249, 1600 1435.3265, 3200 1435.3018\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [kw] main start 2: 200 1437.3726, 400 1435.8174, 800 1435.4249, 1600 1435.3265, 3200 1435.3018\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [sa] main start 1: 200 1448.9652, 400 1447.165, 800 1446.7143, 1600 1446.6016, 3200 1446.5734\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [sa] main start 2: 200 1448.9652, 400 1447.165, 800 1446.7143, 1600 1446.6016, 3200 1446.5734\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [kw] main start 1: 200 1438.6499, 400 1436.121, 800 1435.5012, 1600 1435.3456, 3200 1435.3066\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [kw] main start 2: 200 1438.6499, 400 1436.121, 800 1435.5012, 1600 1435.3456, 3200 1435.3066\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [sa] main start 1: 200 1450.1792, 400 1447.4669, 800 1446.7897, 1600 1446.6205, 3200 1446.5781\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [sa] main start 2: 200 1450.1792, 400 1447.4669, 800 1446.7897, 1600 1446.6205, 3200 1446.5781\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [kw] main start 1: 200 1439.0508, 400 1436.2079, 800 1435.5232, 1600 1435.3511, 3200 1435.308\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [kw] main start 2: 200 1439.0508, 400 1436.2079, 800 1435.5232, 1600 1435.3511, 3200 1435.308\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [sa] main start 1: 200 1450.5245, 400 1447.5528, 800 1446.8112, 1600 1446.6258, 3200 1446.5795\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [sa] main start 2: 200 1450.5245, 400 1447.5528, 800 1446.8112, 1600 1446.6258, 3200 1446.5795\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [kw] main start 1: 200 1503.6643, 400 1503.2663, 800 1503.1665, 1600 1503.1416, 3200 1503.1354\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [kw] main start 2: 200 1503.6643, 400 1503.2663, 800 1503.1665, 1600 1503.1416, 3200 1503.1354\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [sa] main start 1: 200 1516.2751, 400 1515.6808, 800 1515.5294, 1600 1515.4914, 3200 1515.4819\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [sa] main start 2: 200 1516.2751, 400 1515.6808, 800 1515.5294, 1600 1515.4914, 3200 1515.4819\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [kw] main start 1: 200 1503.9682, 400 1503.3426, 800 1503.1857, 1600 1503.1464, 3200 1503.1365\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [kw] main start 2: 200 1503.9682, 400 1503.3426, 800 1503.1857, 1600 1503.1464, 3200 1503.1365\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [sa] main start 1: 200 1516.6212, 400 1515.7636, 800 1515.5499, 1600 1515.4966, 3200 1515.4832\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [sa] main start 2: 200 1516.6212, 400 1515.7636, 800 1515.5499, 1600 1515.4966, 3200 1515.4832\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [kw] main start 1: 200 1504.5737, 400 1503.4956, 800 1503.224, 1600 1503.156, 3200 1503.1389\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [kw] main start 2: 200 1504.5737, 400 1503.4956, 800 1503.224, 1600 1503.156, 3200 1503.1389\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [sa] main start 1: 200 1517.2582, 400 1515.9225, 800 1515.5897, 1600 1515.5065, 3200 1515.4857\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [sa] main start 2: 200 1517.2582, 400 1515.9225, 800 1515.5897, 1600 1515.5065, 3200 1515.4857\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [kw] main start 1: 200 0.016828654, 400 0.016819925, 800 0.016817739, 1600 0.016817192, 3200 0.016817056\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [kw] main start 2: 200 0.016828654, 400 0.016819925, 800 0.016817739, 1600 0.016817192, 3200 0.016817056\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [sa] main start 1: 200 0.017381234, 400 0.017366052, 800 0.017362255, 1600 0.017361306, 3200 0.017361069\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [sa] main start 2: 200 0.017381234, 400 0.017366052, 800 0.017362255, 1600 0.017361306, 3200 0.017361069\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [kw] main start 1: 200 0.016829539, 400 0.016820147, 800 0.016817795, 1600 0.016817206, 3200 0.016817059\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [kw] main start 2: 200 0.016829539, 400 0.016820147, 800 0.016817795, 1600 0.016817206, 3200 0.016817059\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [sa] main start 1: 200 0.017382285, 400 0.017366316, 800 0.017362321, 1600 0.017361323, 3200 0.017361073\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [sa] main start 2: 200 0.017382285, 400 0.017366316, 800 0.017362321, 1600 0.017361323, 3200 0.017361073\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [kw] main start 1: 200 0.016831139, 400 0.016820552, 800 0.016817898, 1600 0.016817234, 3200 0.016817069\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [kw] main start 2: 200 0.016831139, 400 0.016820552, 800 0.016817898, 1600 0.016817234, 3200 0.016817069\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [sa] main start 1: 200 0.017384178, 400 0.017366794, 800 0.017362443, 1600 0.017361356, 3200 0.017361084\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [sa] main start 2: 200 0.017384178, 400 0.017366794, 800 0.017362443, 1600 0.017361356, 3200 0.017361084\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [kw] main start 1: 200 0.016834305, 400 0.016821346, 800 0.016818095, 1600 0.016817282, 3200 0.016817078\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [kw] main start 2: 200 0.016834305, 400 0.016821346, 800 0.016818095, 1600 0.016817282, 3200 0.016817078\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [sa] main start 1: 200 0.017387894, 400 0.017367721, 800 0.017362673, 1600 0.017361411, 3200 0.017361096\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [sa] main start 2: 200 0.017387894, 400 0.017367721, 800 0.017362673, 1600 0.017361411, 3200 0.017361096\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [kw] main start 1: 200 0.016836541, 400 0.016821908, 800 0.016818236, 1600 0.016817317, 3200 0.016817087\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [kw] main start 2: 200 0.016836541, 400 0.016821908, 800 0.016818236, 1600 0.016817317, 3200 0.016817087\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [sa] main start 1: 200 0.017390495, 400 0.01736837, 800 0.017362836, 1600 0.017361452, 3200 0.017361106\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [sa] main start 2: 200 0.017390495, 400 0.01736837, 800 0.017362836, 1600 0.017361452, 3200 0.017361106\n- rough_channel.dU.Retau1000.kplus100 [kw] dU start 1: 200 7.5441101, 400 7.5433986, 800 7.5432751, 1600 7.5432444, 3200 7.5432354\n- rough_channel.dU.Retau1000.kplus100 [kw] dU start 2: 200 7.5441101, 400 7.5433986, 800 7.5432751, 1600 7.5432444, 3200 7.5432354\n- rough_channel.dU.Retau1000.kplus100 [kw] rough start 1: 200 11.540993, 400 11.546488, 800 11.547811, 1600 11.548141, 3200 11.548225\n- rough_channel.dU.Retau1000.kplus100 [kw] rough start 2: 200 11.540993, 400 11.546488, 800 11.547811, 1600 11.548141, 3200 11.548225\n- rough_channel.dU.Retau1000.kplus100 [kw] smooth start 1: 200 19.085103, 400 19.089887, 800 19.091086, 1600 19.091386, 3200 19.09146\n- rough_channel.dU.Retau1000.kplus100 [kw] smooth start 2: 200 19.085103, 400 19.089887, 800 19.091086, 1600 19.091386, 3200 19.09146\n- rough_channel.dU.Retau1000.kplus100 [sa] dU start 1: 200 8.131585, 400 8.1371461, 800 8.1385368, 1600 8.1388844, 3200 8.1389713\n- rough_channel.dU.Retau1000.kplus100 [sa] dU start 2: 200 8.131585, 400 8.1371461, 800 8.1385368, 1600 8.1388844, 3200 8.1389713\n- rough_channel.dU.Retau1000.kplus100 [sa] rough start 1: 200 10.701314, 400 10.702758, 800 10.703131, 1600 10.703225, 3200 10.703248\n- rough_channel.dU.Retau1000.kplus100 [sa] rough start 2: 200 10.701314, 400 10.702758, 800 10.703131, 1600 10.703225, 3200 10.703248\n- rough_channel.dU.Retau1000.kplus100 [sa] smooth start 1: 200 18.832899, 400 18.839904, 800 18.841668, 1600 18.842109, 3200 18.842219\n- rough_channel.dU.Retau1000.kplus100 [sa] smooth start 2: 200 18.832899, 400 18.839904, 800 18.841668, 1600 18.842109, 3200 18.842219\n- rough_channel.dU.Retau750.kplus75 [kw] dU start 1: 200 6.9404207, 400 6.9399261, 800 6.9398699, 1600 6.939853, 3200 6.939847\n- rough_channel.dU.Retau750.kplus75 [kw] dU start 2: 200 6.9404207, 400 6.9399261, 800 6.9398699, 1600 6.939853, 3200 6.939847\n- rough_channel.dU.Retau750.kplus75 [kw] rough start 1: 200 11.379173, 400 11.384149, 800 11.385327, 1600 11.385625, 3200 11.385701\n- rough_channel.dU.Retau750.kplus75 [kw] rough start 2: 200 11.379173, 400 11.384149, 800 11.385327, 1600 11.385625, 3200 11.385701\n- rough_channel.dU.Retau750.kplus75 [kw] smooth start 1: 200 18.319594, 400 18.324075, 800 18.325197, 1600 18.325478, 3200 18.325548\n- rough_channel.dU.Retau750.kplus75 [kw] smooth start 2: 200 18.319594, 400 18.324075, 800 18.325197, 1600 18.325478, 3200 18.325548\n- rough_channel.dU.Retau750.kplus75 [sa] dU start 1: 200 7.3194891, 400 7.3243376, 800 7.325549, 1600 7.3258516, 3200 7.3259272\n- rough_channel.dU.Retau750.kplus75 [sa] dU start 2: 200 7.3194891, 400 7.3243376, 800 7.325549, 1600 7.3258516, 3200 7.3259272\n- rough_channel.dU.Retau750.kplus75 [sa] rough start 1: 200 10.843946, 400 10.845478, 800 10.845854, 1600 10.845948, 3200 10.845972\n- rough_channel.dU.Retau750.kplus75 [sa] rough start 2: 200 10.843946, 400 10.845478, 800 10.845854, 1600 10.845948, 3200 10.845972\n- rough_channel.dU.Retau750.kplus75 [sa] smooth start 1: 200 18.163436, 400 18.169816, 800 18.171403, 1600 18.1718, 3200 18.171899\n- rough_channel.dU.Retau750.kplus75 [sa] smooth start 2: 200 18.163436, 400 18.169816, 800 18.171403, 1600 18.1718, 3200 18.171899\n- rough_channel.dU_trans.barros_p05.pt06 [kw] dU start 1: 200 0.074164044, 400 0.18764856, 800 0.22358554, 1600 0.23371175, 3200 0.23635742, 6400 0.23702739\n- rough_channel.dU_trans.barros_p05.pt06 [kw] dU start 2: 200 0.074164044, 400 0.18764856, 800 0.22358554, 1600 0.23371175, 3200 0.23635742, 6400 0.23702739\n- rough_channel.dU_trans.barros_p05.pt06 [kw] rough start 1: 200 20.348482, 400 20.239905, 800 20.205197, 1600 20.195379, 3200 20.19281, 6400 20.192159\n- rough_channel.dU_trans.barros_p05.pt06 [kw] rough start 2: 200 20.348482, 400 20.239905, 800 20.205197, 1600 20.195379, 3200 20.19281, 6400 20.192159\n- rough_channel.dU_trans.barros_p05.pt06 [kw] smooth start 1: 200 20.422646, 400 20.427554, 800 20.428783, 1600 20.429091, 3200 20.429167, 6400 20.429187\n- rough_channel.dU_trans.barros_p05.pt06 [kw] smooth start 2: 200 20.422646, 400 20.427554, 800 20.428783, 1600 20.429091, 3200 20.429167, 6400 20.429187\n- rough_channel.dU_trans.barros_p05.pt06 [sa] dU start 1: 200 0.64790565, 400 0.6500709, 800 0.65057979, 1600 0.65070398, 3200 0.65073485\n- rough_channel.dU_trans.barros_p05.pt06 [sa] dU start 2: 200 0.64790565, 400 0.6500709, 800 0.65057979, 1600 0.65070398, 3200 0.65073485\n- rough_channel.dU_trans.barros_p05.pt06 [sa] rough start 1: 200 19.628383, 400 19.633488, 800 19.634843, 1600 19.635186, 3200 19.635272\n- rough_channel.dU_trans.barros_p05.pt06 [sa] rough start 2: 200 19.628383, 400 19.633488, 800 19.634843, 1600 19.635186, 3200 19.635272\n- rough_channel.dU_trans.barros_p05.pt06 [sa] smooth start 1: 200 20.276288, 400 20.283559, 800 20.285423, 1600 20.28589, 3200 20.286007\n- rough_channel.dU_trans.barros_p05.pt06 [sa] smooth start 2: 200 20.276288, 400 20.283559, 800 20.285423, 1600 20.28589, 3200 20.286007\n- rough_channel.dU_trans.barros_p15.pt26 [kw] dU start 1: 200 1.3753893, 400 1.4002899, 800 1.4066782, 1600 1.4082865, 3200 1.4086893\n- rough_channel.dU_trans.barros_p15.pt26 [kw] dU start 2: 200 1.3753893, 400 1.4002899, 800 1.4066782, 1600 1.4082865, 3200 1.4086893\n- rough_channel.dU_trans.barros_p15.pt26 [kw] rough start 1: 200 22.623016, 400 22.604494, 800 22.599704, 1600 22.598495, 3200 22.598193\n- rough_channel.dU_trans.barros_p15.pt26 [kw] rough start 2: 200 22.623016, 400 22.604494, 800 22.599704, 1600 22.598495, 3200 22.598193\n- rough_channel.dU_trans.barros_p15.pt26 [kw] smooth start 1: 200 23.998405, 400 24.004784, 800 24.006382, 1600 24.006782, 3200 24.006882\n- rough_channel.dU_trans.barros_p15.pt26 [kw] smooth start 2: 200 23.998405, 400 24.004784, 800 24.006382, 1600 24.006782, 3200 24.006882\n- rough_channel.dU_trans.barros_p15.pt26 [sa] dU start 1: 200 1.0889372, 400 1.0917114, 800 1.0923837, 1600 1.0925504, 3200 1.092592\n- rough_channel.dU_trans.barros_p15.pt26 [sa] dU start 2: 200 1.0889372, 400 1.0917114, 800 1.0923837, 1600 1.0925504, 3200 1.092592\n- rough_channel.dU_trans.barros_p15.pt26 [sa] rough start 1: 200 22.538148, 400 22.546945, 800 22.549115, 1600 22.549658, 3200 22.549794\n- rough_channel.dU_trans.barros_p15.pt26 [sa] rough start 2: 200 22.538148, 400 22.546945, 800 22.549115, 1600 22.549658, 3200 22.549794\n- rough_channel.dU_trans.barros_p15.pt26 [sa] smooth start 1: 200 23.627085, 400 23.638657, 800 23.641499, 1600 23.642208, 3200 23.642386\n- rough_channel.dU_trans.barros_p15.pt26 [sa] smooth start 2: 200 23.627085, 400 23.638657, 800 23.641499, 1600 23.642208, 3200 23.642386\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] dU start 1: 200 6.0391328, 400 6.0391212, 800 6.0391059, 1600 6.039098, 3200 6.0390957\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] dU start 2: 200 6.0391328, 400 6.0391212, 800 6.0391059, 1600 6.039098, 3200 6.0390957\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] rough start 1: 200 12.403615, 400 12.406647, 800 12.407418, 1600 12.407615, 3200 12.407665\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] rough start 2: 200 12.403615, 400 12.406647, 800 12.407418, 1600 12.407615, 3200 12.407665\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] smooth start 1: 200 18.442747, 400 18.445768, 800 18.446524, 1600 18.446713, 3200 18.44676\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [kw] smooth start 2: 200 18.442747, 400 18.445768, 800 18.446524, 1600 18.446713, 3200 18.44676\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] dU start 1: 200 6.1293608, 400 6.1322278, 800 6.1329388, 1600 6.1331162, 3200 6.1331605\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] dU start 2: 200 6.1293608, 400 6.1322278, 800 6.1329388, 1600 6.1331162, 3200 6.1331605\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] rough start 1: 200 12.849982, 400 12.850881, 800 12.8511, 1600 12.851155, 3200 12.851169\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] rough start 2: 200 12.849982, 400 12.850881, 800 12.8511, 1600 12.851155, 3200 12.851169\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] smooth start 1: 200 18.979343, 400 18.983109, 800 18.984039, 1600 18.984271, 3200 18.984329\n- rough_channel.dU_trans.graphite.Retau240.kplus40 [sa] smooth start 2: 200 18.979343, 400 18.983109, 800 18.984039, 1600 18.984271, 3200 18.984329\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] dU start 1: 200 3.6564918, 400 3.6600238, 800 3.6609126, 1600 3.6611351, 3200 3.6611906\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] dU start 2: 200 3.6564918, 400 3.6600238, 800 3.6609126, 1600 3.6611351, 3200 3.6611906\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] rough start 1: 200 12.083272, 400 12.081537, 800 12.081099, 1600 12.080989, 3200 12.080962\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] rough start 2: 200 12.083272, 400 12.081537, 800 12.081099, 1600 12.080989, 3200 12.080962\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] smooth start 1: 200 15.739763, 400 15.741561, 800 15.742011, 1600 15.742124, 3200 15.742152\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [kw] smooth start 2: 200 15.739763, 400 15.741561, 800 15.742011, 1600 15.742124, 3200 15.742152\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] dU start 1: 200 2.838731, 400 2.8402485, 800 2.8406209, 1600 2.8407134, 3200 2.8407365\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] dU start 2: 200 2.838731, 400 2.8402485, 800 2.8406209, 1600 2.8407134, 3200 2.8407365\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] rough start 1: 200 14.523338, 400 14.523501, 800 14.523546, 1600 14.523558, 3200 14.523561\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] rough start 2: 200 14.523338, 400 14.523501, 800 14.523546, 1600 14.523558, 3200 14.523561\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] smooth start 1: 200 17.362069, 400 17.36375, 800 17.364167, 1600 17.364272, 3200 17.364298\n- rough_channel.dU_trans.graphite.Retau90.kplus15 [sa] smooth start 2: 200 17.362069, 400 17.36375, 800 17.364167, 1600 17.364272, 3200 17.364298\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] dU start 1: 200 3.1038507, 400 3.1105455, 800 3.1122305, 1600 3.1126523, 3200 3.1127578\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] dU start 2: 200 3.1038507, 400 3.1105455, 800 3.1122305, 1600 3.1126523, 3200 3.1127578\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] rough start 1: 200 14.56718, 400 14.563167, 800 14.562153, 1600 14.561899, 3200 14.561835\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] rough start 2: 200 14.56718, 400 14.563167, 800 14.562153, 1600 14.561899, 3200 14.561835\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] smooth start 1: 200 17.671031, 400 17.673713, 800 17.674383, 1600 17.674551, 3200 17.674593\n- rough_channel.dU_trans.grit.Retau180.kplus15 [kw] smooth start 2: 200 17.671031, 400 17.673713, 800 17.674383, 1600 17.674551, 3200 17.674593\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] dU start 1: 200 1.8468377, 400 1.8486696, 800 1.8491194, 1600 1.8492311, 3200 1.849259\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] dU start 2: 200 1.8468377, 400 1.8486696, 800 1.8491194, 1600 1.8492311, 3200 1.849259\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] rough start 1: 200 16.614734, 400 16.615994, 800 16.616321, 1600 16.616404, 3200 16.616425\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] rough start 2: 200 16.614734, 400 16.615994, 800 16.616321, 1600 16.616404, 3200 16.616425\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] smooth start 1: 200 18.461572, 400 18.464664, 800 18.46544, 1600 18.465635, 3200 18.465684\n- rough_channel.dU_trans.grit.Retau180.kplus15 [sa] smooth start 2: 200 18.461572, 400 18.464664, 800 18.46544, 1600 18.465635, 3200 18.465684\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] dU start 1: 200 5.1011412, 400 5.1023638, 800 5.1026688, 1600 5.1027458, 3200 5.1027648\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] dU start 2: 200 5.1011412, 400 5.1023638, 800 5.1026688, 1600 5.1027458, 3200 5.1027648\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] rough start 1: 200 13.341606, 400 13.343405, 800 13.343855, 1600 13.343967, 3200 13.343996\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] rough start 2: 200 13.341606, 400 13.343405, 800 13.343855, 1600 13.343967, 3200 13.343996\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] smooth start 1: 200 18.442747, 400 18.445768, 800 18.446524, 1600 18.446713, 3200 18.44676\n- rough_channel.dU_trans.grit.Retau240.kplus40 [kw] smooth start 2: 200 18.442747, 400 18.445768, 800 18.446524, 1600 18.446713, 3200 18.44676\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] dU start 1: 200 4.6559609, 400 4.6586469, 800 4.6593128, 1600 4.6594788, 3200 4.6595202\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] dU start 2: 200 4.6559609, 400 4.6586469, 800 4.6593128, 1600 4.6594788, 3200 4.6595202\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] rough start 1: 200 14.323382, 400 14.324462, 800 14.324726, 1600 14.324793, 3200 14.324809\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] rough start 2: 200 14.323382, 400 14.324462, 800 14.324726, 1600 14.324793, 3200 14.324809\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] smooth start 1: 200 18.979343, 400 18.983109, 800 18.984039, 1600 18.984271, 3200 18.984329\n- rough_channel.dU_trans.grit.Retau240.kplus40 [sa] smooth start 2: 200 18.979343, 400 18.983109, 800 18.984039, 1600 18.984271, 3200 18.984329\n- rough_pipe.lambda.rk126.logRe5.970 [kw] main start 1: 200 0.023740081, 400 0.023714608, 800 0.023708216, 1600 0.0237066, 3200 0.023706205\n- rough_pipe.lambda.rk126.logRe5.970 [kw] main start 2: 200 0.023740081, 400 0.023714608, 800 0.023708216, 1600 0.0237066, 3200 0.023706205\n- rough_pipe.lambda.rk126.logRe5.970 [sa] main start 1: 200 0.028324289, 400 0.028309011, 800 0.028305143, 1600 0.02830417, 3200 0.028303927\n- rough_pipe.lambda.rk126.logRe5.970 [sa] main start 2: 200 0.028324289, 400 0.028309011, 800 0.028305143, 1600 0.02830417, 3200 0.028303927\n- rough_pipe.lambda.rk15.logRe6.006 [kw] main start 1: 200 0.027144748, 400 0.027110425, 800 0.027101048, 1600 0.027098398, 3200 0.027097695\n- rough_pipe.lambda.rk15.logRe6.006 [kw] main start 2: 200 0.027144748, 400 0.027110425, 800 0.027101048, 1600 0.027098398, 3200 0.027097695\n- rough_pipe.lambda.rk15.logRe6.006 [sa] main start 1: 200 0.055646242, 400 0.055621393, 800 0.05561504, 1600 0.055613452, 3200 0.055613056\n- rough_pipe.lambda.rk15.logRe6.006 [sa] main start 2: 200 0.055646242, 400 0.055621393, 800 0.05561504, 1600 0.055613452, 3200 0.055613056\n- rough_pipe.lambda.rk252.logRe5.991 [kw] main start 1: 200 0.02089008, 400 0.02086761, 800 0.020862147, 1600 0.020860777, 3200 0.020860427\n- rough_pipe.lambda.rk252.logRe5.991 [kw] main start 2: 200 0.02089008, 400 0.02086761, 800 0.020862147, 1600 0.020860777, 3200 0.020860427\n- rough_pipe.lambda.rk252.logRe5.991 [sa] main start 1: 200 0.023312835, 400 0.02329811, 800 0.02329439, 1600 0.023293455, 3200 0.023293222\n- rough_pipe.lambda.rk252.logRe5.991 [sa] main start 2: 200 0.023312835, 400 0.02329811, 800 0.02329439, 1600 0.023293455, 3200 0.023293222\n- rough_pipe.lambda.rk30.6.logRe6.000 [kw] main start 1: 200 0.027254156, 400 0.027223372, 800 0.027215665, 1600 0.02721373, 3200 0.027213259\n- rough_pipe.lambda.rk30.6.logRe6.000 [kw] main start 2: 200 0.027254156, 400 0.027223372, 800 0.027215665, 1600 0.02721373, 3200 0.027213259\n- rough_pipe.lambda.rk30.6.logRe6.000 [sa] main start 1: 200 0.043104731, 400 0.043084727, 800 0.043079634, 1600 0.043078356, 3200 0.043078036\n- rough_pipe.lambda.rk30.6.logRe6.000 [sa] main start 2: 200 0.043104731, 400 0.043084727, 800 0.043079634, 1600 0.043078356, 3200 0.043078036\n- rough_pipe.lambda.rk60.logRe5.962 [kw] main start 1: 200 0.026307259, 400 0.026279603, 800 0.026272674, 1600 0.026270951, 3200 0.026270525\n- rough_pipe.lambda.rk60.logRe5.962 [kw] main start 2: 200 0.026307259, 400 0.026279603, 800 0.026272674, 1600 0.026270951, 3200 0.026270525\n- rough_pipe.lambda.rk60.logRe5.962 [sa] main start 1: 200 0.034950322, 400 0.034933464, 800 0.034929185, 1600 0.034928108, 3200 0.034927839\n- rough_pipe.lambda.rk60.logRe5.962 [sa] main start 2: 200 0.034950322, 400 0.034933464, 800 0.034929185, 1600 0.034928108, 3200 0.034927839\n- sink_flow.H.K1.5e-06 [kw] main start 1: 200 1.3739242, 400 1.3739378, 800 1.3739412, 1600 1.373942, 3200 1.3739423\n- sink_flow.H.K1.5e-06 [kw] main start 2: 200 1.3739242, 400 1.3739378, 800 1.3739412, 1600 1.373942, 3200 1.3739423\n- sink_flow.H.K1.5e-06 [sa] main start 1: 200 1.3555602, 400 1.3558294, 800 1.3558968, 1600 1.3559137, 3200 1.3559179\n- sink_flow.H.K1.5e-06 [sa] main start 2: 200 1.3555602, 400 1.3558294, 800 1.3558968, 1600 1.3559137, 3200 1.3559179\n- sink_flow.H.K2.5e-06 [kw] main start 1: 200 1.4323409, 400 1.432403, 800 1.4324188, 1600 1.4324228, 3200 1.4324238\n- sink_flow.H.K2.5e-06 [kw] main start 2: 200 1.4323409, 400 1.432403, 800 1.4324188, 1600 1.4324228, 3200 1.4324238\n- sink_flow.H.K2.5e-06 [sa] main start 1: 200 1.4275801, 400 1.4279932, 800 1.4280966, 1600 1.4281224, 3200 1.4281289\n- sink_flow.H.K2.5e-06 [sa] main start 2: 200 1.4275801, 400 1.4279932, 800 1.4280966, 1600 1.4281224, 3200 1.4281289\n- sink_flow.H.K2.75e-06 [kw] main start 1: 200 1.4447867, 400 1.4448585, 800 1.4448768, 1600 1.4448814, 3200 1.4448826\n- sink_flow.H.K2.75e-06 [kw] main start 2: 200 1.4447867, 400 1.4448585, 800 1.4448768, 1600 1.4448814, 3200 1.4448826\n- sink_flow.H.K2.75e-06 [sa] main start 1: 200 1.444964, 400 1.4454089, 800 1.4455201, 1600 1.4455479, 3200 1.4455549\n- sink_flow.H.K2.75e-06 [sa] main start 2: 200 1.444964, 400 1.4454089, 800 1.4455201, 1600 1.4455479, 3200 1.4455549\n- sink_flow.Re_theta.K1.5e-06 [kw] main start 1: 200 766.55885, 400 765.76235, 800 765.5632, 1600 765.51341, 3200 765.50092\n- sink_flow.Re_theta.K1.5e-06 [kw] main start 2: 200 766.55885, 400 765.76235, 800 765.5632, 1600 765.51341, 3200 765.50092\n- sink_flow.Re_theta.K1.5e-06 [sa] main start 1: 200 758.30847, 400 757.04984, 800 756.73565, 1600 756.65711, 3200 756.63748\n- sink_flow.Re_theta.K1.5e-06 [sa] main start 2: 200 758.30847, 400 757.04984, 800 756.73565, 1600 756.65711, 3200 756.63748\n- sink_flow.Re_theta.K2.5e-06 [kw] main start 1: 200 505.97316, 400 505.49768, 800 505.3787, 1600 505.3489, 3200 505.34146\n- sink_flow.Re_theta.K2.5e-06 [kw] main start 2: 200 505.97316, 400 505.49768, 800 505.3787, 1600 505.3489, 3200 505.34146\n- sink_flow.Re_theta.K2.5e-06 [sa] main start 1: 200 485.35548, 400 484.64145, 800 484.46332, 1600 484.4188, 3200 484.40767\n- sink_flow.Re_theta.K2.5e-06 [sa] main start 2: 200 485.35548, 400 484.64145, 800 484.46332, 1600 484.4188, 3200 484.40767\n- sink_flow.Re_theta.K2.75e-06 [kw] main start 1: 200 468.44864, 400 468.01842, 800 467.91077, 1600 467.88385, 3200 467.87712\n- sink_flow.Re_theta.K2.75e-06 [kw] main start 2: 200 468.44864, 400 468.01842, 800 467.91077, 1600 467.88385, 3200 467.87712\n- sink_flow.Re_theta.K2.75e-06 [sa] main start 1: 200 446.00405, 400 445.36482, 800 445.20539, 1600 445.16553, 3200 445.15557\n- sink_flow.Re_theta.K2.75e-06 [sa] main start 2: 200 446.00405, 400 445.36482, 800 445.20539, 1600 445.16553, 3200 445.15557\n- superpipe.lambda.11f [kw] main start 1: 200 0.012769809, 400 0.012763095, 800 0.012761413, 1600 0.012760992, 3200 0.012760887\n- superpipe.lambda.11f [kw] main start 2: 200 0.012769809, 400 0.012763095, 800 0.012761413, 1600 0.012760992, 3200 0.012760887\n- superpipe.lambda.11f [sa] main start 1: 200 0.013298966, 400 0.013285231, 800 0.01328179, 1600 0.013280931, 3200 0.013280716\n- superpipe.lambda.11f [sa] main start 2: 200 0.013298966, 400 0.013285231, 800 0.01328179, 1600 0.013280931, 3200 0.013280716\n- superpipe.lambda.14f [kw] main start 1: 200 0.010854321, 400 0.010848352, 800 0.010846856, 1600 0.010846482, 3200 0.010846388\n- superpipe.lambda.14f [kw] main start 2: 200 0.010854321, 400 0.010848352, 800 0.010846856, 1600 0.010846482, 3200 0.010846388\n- superpipe.lambda.14f [sa] main start 1: 200 0.011332698, 400 0.011319444, 800 0.011316121, 1600 0.011315288, 3200 0.01131508\n- superpipe.lambda.14f [sa] main start 2: 200 0.011332698, 400 0.011319444, 800 0.011316121, 1600 0.011315288, 3200 0.01131508\n- superpipe.lambda.18f [kw] main start 1: 200 0.008938702, 400 0.0089335448, 800 0.0089322521, 1600 0.0089319287, 3200 0.0089318478\n- superpipe.lambda.18f [kw] main start 2: 200 0.008938702, 400 0.0089335448, 800 0.0089322521, 1600 0.0089319287, 3200 0.0089318478\n- superpipe.lambda.18f [sa] main start 1: 200 0.0093500093, 400 0.0093371558, 800 0.0093339372, 1600 0.0093331346, 3200 0.0093329339\n- superpipe.lambda.18f [sa] main start 2: 200 0.0093500093, 400 0.0093371558, 800 0.0093339372, 1600 0.0093331346, 3200 0.0093329339\n- superpipe.lambda.21f [kw] main start 1: 200 0.0078821978, 400 0.0078775056, 800 0.007876329, 1600 0.0078760346, 3200 0.007875961\n- superpipe.lambda.21f [kw] main start 2: 200 0.0078821978, 400 0.0078775056, 800 0.007876329, 1600 0.0078760346, 3200 0.007875961\n- superpipe.lambda.21f [sa] main start 1: 200 0.00825172, 400 0.0082390671, 800 0.0082359197, 1600 0.0082351324, 3200 0.0082349356\n- superpipe.lambda.21f [sa] main start 2: 200 0.00825172, 400 0.0082390671, 800 0.0082359197, 1600 0.0082351324, 3200 0.0082349356\n- superpipe.lambda.4af [kw] main start 1: 200 0.019135217, 400 0.019126317, 800 0.019124087, 1600 0.01912353, 3200 0.01912339\n- superpipe.lambda.4af [kw] main start 2: 200 0.019135217, 400 0.019126317, 800 0.019124087, 1600 0.01912353, 3200 0.01912339\n- superpipe.lambda.4af [sa] main start 1: 200 0.01963115, 400 0.019616412, 800 0.01961272, 1600 0.019611797, 3200 0.019611566\n- superpipe.lambda.4af [sa] main start 2: 200 0.01963115, 400 0.019616412, 800 0.01961272, 1600 0.019611797, 3200 0.019611566\n- superpipe.lambda.8f [kw] main start 1: 200 0.014976024, 400 0.014968484, 800 0.014966595, 1600 0.014966123, 3200 0.014966005\n- superpipe.lambda.8f [kw] main start 2: 200 0.014976024, 400 0.014968484, 800 0.014966595, 1600 0.014966123, 3200 0.014966005\n- superpipe.lambda.8f [sa] main start 1: 200 0.015534727, 400 0.015520458, 800 0.015516908, 1600 0.01551602, 3200 0.015515798\n- superpipe.lambda.8f [sa] main start 2: 200 0.015534727, 400 0.015520458, 800 0.015516908, 1600 0.01551602, 3200 0.015515798\n"
+}

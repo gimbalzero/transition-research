@@ -1,0 +1,51 @@
+{
+ "limit": 0.001,
+ "rows": {
+  "free_shear.S.mixing_r0": {
+   "agrees": false,
+   "compared": false,
+   "difference": null,
+   "flow": "mixing_layer",
+   "follows_flow": true,
+   "record_sha256": "8f1b091adf29267c6812732ba3707cd7d68a68b6705aec06d89c2b611d3040d0",
+   "why": "not compared: the second code does not resolve the layer beside a stream at rest (validation/turbmom_b1d_ke_second_mixing_altered.log); the row goes with its flow"
+  },
+  "free_shear.S.mixing_r06": {
+   "agrees": true,
+   "compared": true,
+   "difference": 6.299992224123585e-05,
+   "flow": "mixing_layer",
+   "follows_flow": true,
+   "record_sha256": "1c0d8c455d911d43233710cd2820b463d70b621672b384be6b0e3f8ef4e3bc50",
+   "why": ""
+  },
+  "free_shear.S.plane_jet": {
+   "agrees": true,
+   "compared": true,
+   "difference": 3.263902410877151e-05,
+   "flow": "plane_jet",
+   "follows_flow": true,
+   "record_sha256": "5ffc5b46b78e8bdc42f11867fd40f0c198345a077f976de61decadd9cc224b34",
+   "why": ""
+  },
+  "free_shear.S.plane_wake": {
+   "agrees": true,
+   "compared": true,
+   "difference": 7.800491430742795e-05,
+   "flow": "plane_wake",
+   "follows_flow": true,
+   "record_sha256": "285f7059210d50821557eb0229a809f287323d2c8fa7e19562fd0a02227b6796",
+   "why": ""
+  },
+  "free_shear.S.round_jet": {
+   "agrees": true,
+   "compared": true,
+   "difference": 4.3153212935909124e-05,
+   "flow": "round_jet",
+   "follows_flow": true,
+   "record_sha256": "44e6c9c16924df539d2b03fe6072df0f8a6528203504b89e1d11230a0c037509",
+   "why": ""
+  }
+ },
+ "trial": false
+}

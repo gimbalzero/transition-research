@@ -1,0 +1,19 @@
+1. Fully rough limit, published near-wall set (kappa 0.4195)
+  delta/k_s = exp(-kappa B_s) = 0.0283 = 1/35.4   (kappa 0.40: 1/30.0)
+  at y = delta: uu 2.967, vv 1.433, ww 2.147, uv -1 (times u_tau^2); omega delta/u_tau = 8.092 = 1/(C_mu k0 kappa) 8.092; no viscosity left
+  k_s+ where the shift is zero: exp(kappa (B_s - B0)) = 4.3 for B0 = 5.0, 3.5 for 5.5
+
+2. k_s is found from drag with kappa = 0.40 (5.75 log10: kappa 0.4004) and 8.5.  A law with another kappa and the same 8.5 misses that velocity by (1/kappa - 1/0.40) ln(y/k_s):
+  kappa   y/k_s = 1      y/k_s = 5      y/k_s = 20     y/k_s = 100  
+  0.38          +0.00        +0.21        +0.39        +0.61
+  0.39          +0.00        +0.10        +0.19        +0.30
+  0.40          +0.00        +0.00        +0.00        +0.00
+  0.41          +0.00        -0.10        -0.18        -0.28
+  0.42          +0.00        -0.19        -0.36        -0.55
+
+3. Shear-stress equation where the mean gradient is zero
+  with uv' = G (momentum; nu U''' left out):  G K' - C1 C_mu omega uv = 0  -> True
+  total stress there = -uv = G (y0 - y_max), so  y0 - y_max = -K'/(C1 C_mu omega),  K = (D/C_mu) vv/omega
+  Size with core numbers chosen only for the order: vv 0.8, omega h/u 15, C1 1.8, and K falling by half to twice itself over h
+    D 0.0675: (y0 - y_max)/h = 0.008 to 0.033
+    D 0.22: (y0 - y_max)/h = 0.027 to 0.107

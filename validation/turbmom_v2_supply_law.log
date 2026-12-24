@@ -1,0 +1,28 @@
+A1 zero of stress in the interior, tau = g z: exponent of the viscosity l q
+   version 1's length, local amplitude  p + 1/2 = 1.139
+   version 1's length, carried amplitude: w = q0^2 + O(z^(2-2p)) balances supply and loss, residual 0 ; viscosity exponent p = 0.639 ; needs p < 1
+   in the pipe p + q = 0.639 + 0.352 = 0.991 ; correction exponent 2 - 2(p + q) = 0.018
+   finite length, local amplitude  1/2 = 0.500 ; finite length, carried amplitude  0.000 (finite viscosity)
+A2 stress-free wall, tau = g y: exponent of the velocity (Stratford 0.5)
+   version 1's length, local amplitude  3/2 - p = 0.861
+   version 1's length, carried amplitude: constant flux to the wall, q = y^((1-p)/3), residual 0 ; loss exponent -0.278 > -1 so smaller; velocity 2 - p - (1-p)/3 = 1.241
+   l = kappa y, local amplitude  0.500, slope 2/kappa
+   l = kappa y, carried: q^2 = a^2 tau leaves 3*C*a**3*kappa**2/2 - a**3 + 1/a = 0, so a^-4 = 1 - 1.5 C kappa^2; velocity 0.500, slope (2/kappa)/a
+   exists for C below 1/(1.5 kappa^2) = 4.146
+A3 log layer
+   constant stress, any length: residual of w = tau: 0
+   linear stress tau = 1 + g y, first order: w = 1 + (1 + A) g y, A = C k^2/(2 - C k^2), residual 0
+   with l = kappa y (1 - B y): kappa y S = 1 + (epsilon + (B + epsilon)*(C*kappa**2 - 2))/(C*kappa**2 - 2) * y : with g < 0 fixed, C and B enter one sum only
+   C 1: share of that sum, A/2 = 0.044 (times |g|); zero-stress wall: slope lower than 2/kappa by 7%
+   C 3.99: share of that sum, A/2 = 0.236 (times |g|); zero-stress wall: slope lower than 2/kappa by 56%
+   C 4.74: share of that sum, A/2 = 0.308 (times |g|); zero-stress wall: no square-root layer; supply alone gives velocity power 1 - n = 0.532
+   C 5.49: share of that sum, A/2 = 0.395 (times |g|); zero-stress wall: no square-root layer; supply alone gives velocity power 1 - n = 0.565
+   a small departure delta in w at constant stress: source -2*delta over l: decays as y^-m, m = sqrt(2/C)/kappa
+   C 0.1: m = 11.15; C 1: m = 3.53; C 3.99: m = 1.77; C 4.74: m = 1.62; C 5.49: m = 1.51
+A4 shear-free layer, l = beta y, q = y^-n
+   residual: 6*C*beta**2*n**2 - 1 = 0, so C = 1/(6 n^2 beta^2)
+   n 1, beta 0.2: C = 4.17; n 1, beta 0.401: C = 1.04; n 1.5, beta 0.2: C = 1.85; n 1.5, beta 0.401: C = 0.46
+A5 constant stress with a mirror plane, any length l(y) > 0, any C > 0: C (l q w')' = (w^2 - tau^2)/(l q)
+   identity loss - production - (w^2 - tau^2)/(l q) = 0
+   production/loss - (tau/w)^2 = 0
+   w > tau at the plane with zero flux there: the flux grows away from it, w grows away from it, production/loss is largest at the plane

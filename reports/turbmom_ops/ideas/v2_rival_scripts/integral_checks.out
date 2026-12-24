@@ -1,0 +1,14 @@
+I1 log layer: any eddy shape enters through one number. tau = A int dh/h G(y/h) q_h^2, q_h = (h/C) <S>_h, <S>_h = int G S dy/h
+   box 0 to 1     m 1.000: kappa = m^1.5 sqrt(A)/C = 1.000; stress constant and equal to 1 at y 1 and 37
+   y exp(-y)      m 1.000: kappa = m^1.5 sqrt(A)/C = 1.000; stress constant and equal to 1 at y 1 and 37
+   y^3 exp(-y^2)  m 0.443: kappa = m^1.5 sqrt(A)/C = 0.295; stress constant and equal to 1 at y 1 and 37
+   two humps      m 1.375: kappa = m^1.5 sqrt(A)/C = 1.612; stress constant and equal to 1 at y 1 and 37
+   so a log slope fixes sqrt(A) m^1.5 / C and nothing else about G
+I2 every size carries only its own stress; rapid part linear in it with the same constants at each size; slow part any tensor F
+   uu-vv and uu+vv balances with g5 = 2 - F_D, g4 = 2 - 3 F_E: largest residual 6.7e-16 (1000 random states)
+   share of the pipe's source cancelled at N = 1: g5/4 + .31 g4/4 = .655 - .25 F_D - .2325 F_E
+   F = (slow part)/P + 2 (1 - eps/P) b; the second part is growth and is positive for D and E
+   slow part zero: share 0.54 to 0.62. A slow part that reduces uu-vv and uu+vv lowers it further
+   share .95 at the mean state needs .25 s_D + .2325 s_E = -0.37; if s is a rate times b that rate is -3.5 times P/k: negative, a slow part that builds anisotropy
+I3 mixture of lives: -uv/k of the sum is an energy-weighted mean of the parts
+   parts at most .281 each, 100000 random mixtures: largest 0.2697

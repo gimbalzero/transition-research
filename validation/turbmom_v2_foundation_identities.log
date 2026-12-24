@@ -1,0 +1,22 @@
+E0 rr: 0
+E0 tt: 0
+E0 rt: 0
+E0 rz: 0
+E0 tz: 0
+E1 pure rotation, du/dt + 2 Om (k_z/k^2) k x u: 0
+E2 k_z = 0, effect of Omega: 0
+E3 k_r = 0, u_r u_t + (k_z/k_t) u_r u_z: 0
+E3 k_r = 0, u_t u_z + (k_z/k_t) u_z^2: 0
+E4 k.u: 0
+E4 dk/dt: 0
+E4 trace: 0
+E4 frequency^2 minus 2 Om A (1 + 2 Om A/(S^2 + A^2)): 0
+E5 A = 0, growth^2 + 2 Om c (2 Om c - S sqrt(1-c^2)) (k_r = 0, turning of k left out): 0
+E5b growth^2 - 2 Om c (S s - (A + 2 Om) c) (turning of k left out): 0
+E5b dk_r/dt + A s + S c: 0
+E6 S = 0, rolls: growth^2 + 2 Om (A + 2 Om): 0
+E6 dk/dt: 0
+E8 dw/dt + 2 Om k_z e: 0
+E8 de/dt - ((A + 2 Om) k_z - S k_t) w/k^2: 0
+E9 k_r = 0: u_r''/u_r + Q + 2 T^2: 0
+E7 Hankel determinants of size 1..8 all positive: True

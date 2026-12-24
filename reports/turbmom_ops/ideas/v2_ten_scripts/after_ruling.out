@@ -1,0 +1,27 @@
+-b_12 over plain shear at R = -1, -1/2, +1/2; simulated (Brethouwer 2005, as printed in the inventor's page): 0.60, 2.21, -0.07
+   14, cross-plane share 0.406: 0.71, 1.11, 0.00
+   14, cross-plane share 0.455: 0.71, 1.05, 0.45
+   14, cross-plane share 0.504: 0.71, 1.00, 0.72
+   18, lives [1.48], shares [1.]: 1.00, 1.07, none
+   18, lives [1.62], shares [1.]: 1.00, 1.08, none
+   18, lives [1.28 5.87], shares [0.965 0.035]: 1.00, 1.20, none
+12, annulus: length over kappa y, inner wall r ln(r/a)/y and outer wall r ln(b/r)/y, at 1/4 and 1/2 of the gap; version 1's (r/r_w)^0.352 in brackets
+   r_i/r_o 0.001: y/gap 0.25: inner 5.55 (6.99), outer 0.863 (0.904); y/gap 0.5: inner 6.23 (8.92), outer 0.694 (0.784)
+   r_i/r_o 0.02: y/gap 0.25: inner 2.79 (2.48), outer 0.866 (0.906); y/gap 0.5: inner 3.37 (3.13), outer 0.701 (0.789)
+   r_i/r_o 0.1: y/gap 0.25: inner 1.70 (1.51), outer 0.878 (0.914); y/gap 0.5: inner 2.08 (1.82), outer 0.731 (0.810)
+   r_i/r_o 0.5: y/gap 0.25: inner 1.12 (1.08), outer 0.935 (0.954); y/gap 0.5: inner 1.22 (1.15), outer 0.863 (0.904)
+   r_i/r_o 0.9: y/gap 0.25: inner 1.01 (1.01), outer 0.987 (0.991); y/gap 0.5: inner 1.03 (1.02), outer 0.975 (0.982)
+   r_i/r_o 0.99: y/gap 0.25: inner 1.00 (1.00), outer 0.999 (0.999); y/gap 0.5: inner 1.00 (1.00), outer 0.997 (0.998)
+row guard on the data sets read for 11 and 12 (parameters only)
+row guard, read plane 1000: STOPPED before: plane Re_b 19929.6, Re_tau 1000.51: 0.35% from open_channel row 19
+   -> before the solve: plane Re_b 19929.6, Re_tau 1000.51: 0.35% from open_channel row 19
+row guard, read plane 5200: before plane Re_b 124862, Re_tau 5185.9: clear; nearest open_channel row 22, 15.6% off
+row guard, read plane 5200: after plane Re_b 124862, Re_tau 5185.9: clear; nearest open_channel row 22, 15.6% off
+row guard, read plane 547: STOPPED before: plane Re_tau 547: 0.05% from channel row 1
+   -> before the solve: plane Re_tau 547: 0.05% from channel row 1
+row guard, read pipe 360: before pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, read pipe 360: after pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, read pipe 550: before pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, read pipe 550: after pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, read pipe 1000: before pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
+row guard, read pipe 1000: after pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off

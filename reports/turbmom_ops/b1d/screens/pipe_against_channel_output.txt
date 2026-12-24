@@ -1,0 +1,20 @@
+case                      Re_tau | fall at y+ 5 10 20 30 40 | mean, reference channel 5200, layer 1272 | Re_tau x means
+pipe, El Khoury            181.1 |  0.257  0.248  0.237  0.219  0.228 |  0.233  0.241 |  42.3  43.7
+pipe, Xiao N 0             180.2 |  0.282  0.276  0.238  0.194  0.221 |  0.233  0.240 |  41.9  43.3
+channel, Lee & Moser       182.1 |  0.177  0.166  0.155  0.148  0.168 |  0.158  0.165 |  28.7  30.1
+channel, Bernardini        183.1 |  0.206  0.195  0.175  0.149  0.147 |  0.169  0.177 |  31.0  32.4
+pipe, El Khoury 550        550.1 |  0.069  0.058  0.046  0.038  0.039 |  0.047  0.054 |  25.7  30.0
+pipe, Xiao N 0 500         495.1 |  0.090  0.078  0.046  0.030  0.050 |  0.051  0.059 |  25.2  29.0
+channel, Lee & Moser 550   543.5 |  0.054  0.043  0.032  0.026  0.028 |  0.033  0.041 |  18.0  22.2
+pipe, El Khoury 1000       999.0 |  0.038  0.029  0.020  0.015  0.014 |  0.020  0.028 |  20.5  28.2
+channel, L & M 1000       1000.5 |  0.031  0.024  0.015  0.011  0.010 |  0.016  0.024 |  16.0  23.8
+
+1 - l pipe / l channel, %, at y+ 5 10 20 30 40 | mean
+pipe, El Khoury / channel, Lee & Moser:    7.7   7.9   7.9   6.9   5.8 |   7.3
+pipe, El Khoury / channel, Bernardini:    5.0   5.1   6.0   6.8   7.7 |   6.2
+pipe, Xiao N 0 / channel, Lee & Moser:   10.0  10.4   8.0   4.5   5.2 |   7.2
+pipe, Xiao N 0 / channel, Bernardini:    7.3   7.7   6.1   4.4   7.1 |   6.1
+pipe, El Khoury 550 / channel, Lee & Moser 550:    1.6   1.6   1.5   1.2   1.1 |   1.4
+pipe, El Khoury 1000 / channel, L & M 1000:    0.6   0.5   0.4   0.4   0.5 |   0.4
+same geometry, two codes, pipe, El Khoury / pipe, Xiao N 0:   -2.5  -2.8  -0.1   2.5   0.7 |   0.1
+same geometry, two codes, channel, Bernardini / channel, Lee & Moser:    2.9   2.9   2.0   0.1  -2.1 |   1.1

@@ -1,0 +1,80 @@
+1. If every part is constant, b33 and |b| are the same at R = 0 and -1 (states solved from the full budget)
+   SSG's linear part  R +0  b11 b22 b12 +0.178 -0.130 -0.152   b33 -0.0481  |b| 0.3117  b11 - b22 +0.308, -2/(g1+g1s) -0.385
+   SSG's linear part  R -1  b11 b22 b12 -0.168 +0.216 -0.099   b33 -0.0481  |b| 0.3117  b11 - b22 -0.385, -2/(g1+g1s) -0.385
+   LRR                R +0  b11 b22 b12 +0.120 -0.115 -0.153   b33 -0.0051  |b| 0.2723  b11 - b22 +0.234, -2/(g1+g1s) -0.556
+   LRR                R -1  no state
+   the middle         R +0  b11 b22 b12 +0.154 -0.124 -0.150   b33 -0.0305  |b| 0.2914  b11 - b22 +0.278, -2/(g1+g1s) -0.455
+   the middle         R -1  no state
+
+2. The mode uniform along x and y: v constant, u growing in proportion to S t at R = 0 (the two exchanged at R = -1), times exp(-4 pi^2 S t nu/(S Lz^2))
+   S Lz^2/nu 1000: decays at 0.039 S in the end, but first grows to 9.3 times the starting v at S t 25
+
+3. Rehearsal of all rules together, 300 sets per line, errors estimated from 37 blocks (75 where f is 0.7: records twice as long). f: errors over targets; box: true box error over the assumed one at R = 0 / -1
+   shares of the mode in % of k at R = 0 / -1; shift: of every number on the coarse grid. Outcomes in %: constant/varies/open
+   all constant  size 0.00 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  97/  0/  3  rapid:  96/  0/  4  L:  95/  0/  5  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1 shared shares  0/ 0 shift 0.000  1:  99/  0/  1  rapid:  99/  0/  1  L:  98/  0/  2  any part varies   0%
+   all constant  size 0.00 f 1.4 box 1/1        shares  0/ 0 shift 0.000  1:  70/  0/ 30  rapid:  98/  0/  2  L:   3/  0/ 97  any part varies   0%
+   all constant  size 0.00 f 1.0 box 2/2        shares  0/ 0 shift 0.000  1:  78/  0/ 22  rapid:  71/  0/ 29  L:  72/  0/ 28  any part varies   0%
+   all constant  size 0.00 f 1.0 box 2/2 shared shares  0/ 0 shift 0.000  1:  99/  0/  1  rapid:  95/  0/  5  L:  88/  0/ 12  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/2        shares  0/ 0 shift 0.000  1:  97/  0/  3  rapid:  88/  0/ 12  L:  91/  0/  9  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/3        shares  0/ 0 shift 0.000  1:  97/  0/  3  rapid:  75/  0/ 25  L:  81/  1/ 18  any part varies   1%
+   all constant  size 0.00 f 1.0 box 1/1        shares  0/ 0 shift 0.005  1:  96/  0/  4  rapid:  95/  0/  5  L:  95/  0/  5  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares  0/ 0 shift 0.010  1:  66/  0/ 34  rapid:  64/  0/ 36  L:  65/  0/ 35  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares  5/10 shift 0.000  1:  38/  0/ 62  rapid:  80/  0/ 20  L:  92/  0/  8  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares 10/ 5 shift 0.000  1:  90/  0/ 10  rapid:  94/  0/  6  L:  80/  0/ 20  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares  0/10 shift 0.000  1:   0/  0/100  rapid:  51/  0/ 49  L:  84/  0/ 16  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares 10/20 shift 0.000  1:   0/  0/100  rapid:  26/  0/ 74  L:  59/  0/ 41  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares 20/10 shift 0.000  1:   0/  0/100  rapid:  91/  0/  9  L:  25/  0/ 75  any part varies   0%
+   all constant  size 0.00 f 1.0 box 1/1        shares 20/20 shift 0.000  1:   0/  0/100  rapid:  79/  0/ 21  L:  25/  0/ 75  any part varies   0%
+   rapid         size 1.00 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  10/ 25/ 64  rapid:   1/ 62/ 36  L:  89/  0/ 11  any part varies  62%
+   rapid         size 0.50 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  35/ 47/ 18  rapid:  23/ 52/ 25  L:  94/  0/  6  any part varies  52%
+   rapid         size 0.25 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  49/ 13/ 38  rapid:  45/ 28/ 28  L:  95/  0/  5  any part varies  28%
+   L             size 1.00 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:   0/ 94/  6  rapid:  98/  0/  2  L:   0/ 79/ 21  any part varies  79%
+   L             size 0.50 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:   6/ 32/ 62  rapid:  98/  0/  2  L:  15/ 13/ 72  any part varies  13%
+   L             size 0.25 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  68/  0/ 32  rapid:  94/  0/  6  L:  73/  0/ 27  any part varies   0%
+   L not along b size 1.00 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  86/  0/ 14  rapid:  98/  0/  2  L:   4/ 42/ 54  any part varies  42%
+   L not along b size 0.50 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  94/  0/  6  rapid:  96/  0/  4  L:  51/  1/ 49  any part varies   1%
+   L not along b size 0.25 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  97/  0/  3  rapid:  96/  0/  4  L:  90/  0/ 10  any part varies   0%
+   both          size 1.00 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:   2/ 78/ 20  rapid:   2/ 74/ 23  L:   3/ 89/  8  any part varies  99%
+   both          size 0.50 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  15/ 49/ 36  rapid:  28/ 44/ 28  L:  20/ 19/ 61  any part varies  53%
+   both          size 0.25 f 1.0 box 1/1        shares  0/ 0 shift 0.000  1:  52/ 22/ 26  rapid:  43/ 29/ 28  L:  74/  0/ 25  any part varies  29%
+   rapid         size 1.00 f 1.0 box 2/2        shares  0/ 0 shift 0.000  1:  10/ 23/ 68  rapid:   3/ 55/ 42  L:  70/  0/ 30  any part varies  55%
+   rapid         size 1.00 f 1.0 box 1/1        shares 10/20 shift 0.000  1:   0/  0/100  rapid:   0/ 44/ 56  L:  28/  0/ 72  any part varies  44%
+   rapid         size 1.00 f 1.0 box 1/1        shares 20/10 shift 0.000  1:   0/  0/100  rapid:   5/ 47/ 48  L:  12/  0/ 88  any part varies  47%
+   L             size 1.00 f 1.0 box 2/2        shares  0/ 0 shift 0.000  1:   0/ 80/ 20  rapid:  78/  0/ 22  L:   0/ 67/ 33  any part varies  67%
+   L             size 1.00 f 1.0 box 1/1        shares 10/20 shift 0.000  1:   0/  0/100  rapid:   8/  0/ 92  L:   0/ 24/ 76  any part varies  24%
+   L             size 1.00 f 1.0 box 1/1        shares 20/10 shift 0.000  1:   0/  0/100  rapid:  95/  0/  5  L:   0/ 65/ 35  any part varies  65%
+   all constant  size 0.00 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  96/  0/  4  rapid:  98/  0/  2  L:  96/  0/  4  any part varies   0%
+   all constant  size 0.00 f 0.7 box 2/2        shares  0/ 0 shift 0.000  1:  70/  0/ 30  rapid:  68/  0/ 32  L:  62/  0/ 38  any part varies   0%
+   all constant  size 0.00 f 0.7 box 2/2 shared shares  0/ 0 shift 0.000  1:  99/  0/  1  rapid:  93/  0/  7  L:  73/  1/ 26  any part varies   1%
+   all constant  size 0.00 f 0.7 box 1/3        shares  0/ 0 shift 0.000  1:  96/  0/  4  rapid:  70/  0/ 29  L:  70/  0/ 30  any part varies   0%
+   all constant  size 0.00 f 0.7 box 1/1        shares  5/10 shift 0.000  1:  14/  0/ 86  rapid:  64/  0/ 36  L:  84/  0/ 16  any part varies   0%
+   all constant  size 0.00 f 0.7 box 1/1        shares 10/ 5 shift 0.000  1:  81/  0/ 19  rapid:  98/  0/  2  L:  55/  3/ 43  any part varies   3%
+   rapid         size 1.00 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:   1/ 52/ 47  rapid:   0/ 85/ 15  L:  96/  0/  4  any part varies  85%
+   rapid         size 0.50 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  27/ 49/ 23  rapid:  18/ 54/ 29  L:  97/  0/  3  any part varies  54%
+   rapid         size 0.25 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  48/ 24/ 28  rapid:  45/ 34/ 21  L:  95/  0/  5  any part varies  34%
+   L             size 1.00 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:   0/ 93/  7  rapid:  97/  0/  3  L:   0/ 91/  9  any part varies  91%
+   L             size 0.50 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:   2/ 52/ 47  rapid:  95/  0/  5  L:   3/ 54/ 43  any part varies  54%
+   L             size 0.25 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  53/  0/ 47  rapid:  97/  0/  3  L:  51/  0/ 49  any part varies   0%
+   L not along b size 1.00 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  73/  0/ 27  rapid:  99/  0/  1  L:   1/ 81/ 19  any part varies  81%
+   L not along b size 0.50 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  94/  0/  6  rapid:  98/  0/  2  L:  18/ 14/ 68  any part varies  14%
+   L not along b size 0.25 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  96/  0/  4  rapid:  98/  0/  2  L:  79/  0/ 21  any part varies   0%
+   both          size 1.00 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:   0/ 85/ 15  rapid:   0/ 86/ 14  L:   1/ 90/  9  any part varies  98%
+   both          size 0.50 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:   6/ 60/ 35  rapid:  20/ 49/ 31  L:   4/ 55/ 40  any part varies  74%
+   both          size 0.25 f 0.7 box 1/1        shares  0/ 0 shift 0.000  1:  37/ 24/ 39  rapid:  48/ 32/ 20  L:  50/  2/ 48  any part varies  33%
+
+4. Acceptance of a state: no difference between the halves, seven numbers together (Hotelling, blocks of 40 shear times, p > 0.01)
+   S t 1500, normal  drift of one number 0.0 of its fluctuation: accepted  97%
+   S t 1500, normal  drift of one number 0.5 of its fluctuation: accepted  92%
+   S t 1500, normal  drift of one number 1.0 of its fluctuation: accepted  69%
+   S t 1500, skewed  drift of one number 0.0 of its fluctuation: accepted  98%
+   S t 1500, skewed  drift of one number 0.5 of its fluctuation: accepted  94%
+   S t 1500, skewed  drift of one number 1.0 of its fluctuation: accepted  74%
+   S t 3000, normal  drift of one number 0.0 of its fluctuation: accepted  94%
+   S t 3000, normal  drift of one number 0.5 of its fluctuation: accepted  78%
+   S t 3000, normal  drift of one number 1.0 of its fluctuation: accepted  24%
+   S t 3000, skewed  drift of one number 0.0 of its fluctuation: accepted  95%
+   S t 3000, skewed  drift of one number 0.5 of its fluctuation: accepted  82%
+   S t 3000, skewed  drift of one number 1.0 of its fluctuation: accepted  33%
+
+5. Averaging time S t = 20 (fluctuation/target)^2 with fluctuations assumed from memory: b11 1389, b22 720, b12 889, a pressure number 720

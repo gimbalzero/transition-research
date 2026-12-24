@@ -1,0 +1,313 @@
+{
+ "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+ "format": "b1d-rsm-side-1",
+ "model": "ssglrr",
+ "provenance": {
+  "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+  "script": "tools/b1d_rsm_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2",
+   "src/turbmom/b1d_rsm.py": "680126cbea53d80b8ba462085c8d8789aae3f17b1f3665ffe288f14281606118",
+   "src/turbmom/b1d_ssglrr.py": "283b69c3a62b22ed2e0db0b9fdad68dd254b767023acd743a7ed62dfc1fdccaa",
+   "src/turbmom/b1d_ssglrr_rows.py": "cece9d0605f023be4aa402e38a779dc00bf729e44a9f43a870c34742ecbda71c"
+  },
+  "tool_sha256": {
+   "tools/b1d_adapter.py": "47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3",
+   "tools/b1d_rsm_rows.py": "3c2ff8baf0f3a7d2a475ae18f2c0fcb01ed922ec68ecb1c65f7da43dcd040791",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c",
+   "tools/b1d_score.py": "64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d"
+  }
+ },
+ "rows": {
+  "rotating_pipe.lambda.Re0_3020.16.N2.case34": {
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "failed_checks": [],
+   "failed_solves": [
+    {
+     "from_laminar": {
+      "lambda": 9.96343381132192e-08
+     },
+     "grid": 100,
+     "k_max": 4.910670152072712e-14,
+     "last_residual": 4.09618603230126,
+     "ratio_k_omega": 1.9972749669811264e-07,
+     "ratio_shear": 1.697863165567277e-11,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 2.5223396187490366e-05
+     },
+     "grid": 200,
+     "k_max": 9.187828977615195e-12,
+     "last_residual": 116314.81222416129,
+     "ratio_k_omega": 0.00021528480293658416,
+     "ratio_shear": 2.5998070401851956e-08,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.002439435763993636
+     },
+     "grid": 400,
+     "k_max": 2.523910029140218e-09,
+     "last_residual": 0.006933866071005807,
+     "ratio_k_omega": 0.056342565863245694,
+     "ratio_shear": 3.6114892443055163e-09,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.0102144394359025
+     },
+     "grid": 800,
+     "k_max": 1.5071313675881844e-08,
+     "last_residual": 0.06342334112124262,
+     "ratio_k_omega": 0.3121265755268386,
+     "ratio_shear": 1.778586084103918e-08,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.029412550185099695
+     },
+     "grid": 1600,
+     "k_max": 5.9267136827035016e-08,
+     "last_residual": 0.028741803667731165,
+     "ratio_k_omega": 1.0220848529701914,
+     "ratio_shear": 6.707801041532323e-08,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.09538751262910572
+     },
+     "grid": 3200,
+     "k_max": 3.541241556234757e-07,
+     "last_residual": 0.2075064880230072,
+     "ratio_k_omega": 3.6017231623561288,
+     "ratio_shear": 4.144565986303712e-06,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.14083818672320736
+     },
+     "grid": 6400,
+     "k_max": 7.454028340343211e-07,
+     "last_residual": 1.8066552276739944,
+     "ratio_k_omega": 5.419911974230087,
+     "ratio_shear": 7.364691098528185e-06,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.1907027876209817
+     },
+     "grid": 12800,
+     "k_max": 1.5230903162288877e-06,
+     "last_residual": 144.84288216788082,
+     "ratio_k_omega": 7.549404810200504,
+     "ratio_shear": 0.00013684985904374787,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 2.939984525316591
+     },
+     "grid": 25600,
+     "k_max": 0.015033344080177034,
+     "last_residual": 28850726.76804513,
+     "ratio_k_omega": 117.44642324995144,
+     "ratio_shear": 40.597007923983675,
+     "stage": "grid",
+     "start": 1
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.09510770595889895
+     },
+     "grid": 100,
+     "k_max": 1.2970617122121524e-06,
+     "last_residual": 0.10318122314918989,
+     "ratio_k_omega": 8.222249998983518,
+     "ratio_shear": 0.0004146209190172825,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.19121495664300459
+     },
+     "grid": 200,
+     "k_max": 0.10459452276675453,
+     "last_residual": 48357658.159565836,
+     "ratio_k_omega": 19.303459927327605,
+     "ratio_shear": 3.6486552126767737,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.07493604155912914
+     },
+     "grid": 400,
+     "k_max": 8.407238117704458e-05,
+     "last_residual": 574688079.3751894,
+     "ratio_k_omega": 11.319925541249495,
+     "ratio_shear": 0.4087740515344631,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.015139128142003688
+     },
+     "grid": 800,
+     "k_max": 0.11987952840932312,
+     "last_residual": 12138824.014195833,
+     "ratio_k_omega": 62.46161384983536,
+     "ratio_shear": 117.40370014334647,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.0001956763221213631
+     },
+     "grid": 1600,
+     "k_max": 4.455406007636244e-08,
+     "last_residual": 0.03973290701999792,
+     "ratio_k_omega": 0.8703595592907608,
+     "ratio_shear": 4.574813848711942e-08,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.04579000041947956
+     },
+     "grid": 3200,
+     "k_max": 4.050746794812074e-07,
+     "last_residual": 0.14018675725607588,
+     "ratio_k_omega": 4.217751805280108,
+     "ratio_shear": 4.947600038703487e-06,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.12354734358553099
+     },
+     "grid": 6400,
+     "k_max": 1.3333837893115927e-06,
+     "last_residual": 108.70917644709881,
+     "ratio_k_omega": 7.954373463804404,
+     "ratio_shear": 1.6151971574680634e-05,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.056502570970494714
+     },
+     "grid": 12800,
+     "k_max": 8.741160493568512e-05,
+     "last_residual": 632.8197201847232,
+     "ratio_k_omega": 2.6651090544266753,
+     "ratio_shear": 0.8329014476100538,
+     "stage": "grid",
+     "start": 2
+    },
+    {
+     "from_laminar": {
+      "lambda": 0.21017869015324564
+     },
+     "grid": 25600,
+     "k_max": 2.335013490681059e-06,
+     "last_residual": 57.92004263241391,
+     "ratio_k_omega": 6.372541908169122,
+     "ratio_shear": 0.0008597196510931328,
+     "stage": "grid",
+     "start": 2
+    }
+   ],
+   "inputs": {
+    "N": 2.0,
+    "Re_b": 133000.64
+   },
+   "newton_correction": {
+    "main": 0.0
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "shear_ratio": [
+    null,
+    null
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0064135,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 2,
+  "end": "2026-12-23T05:42:57+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "3b714d11952d",
+  "start": "2026-12-23T01:23:32+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

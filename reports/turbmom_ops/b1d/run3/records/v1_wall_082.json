@@ -1,0 +1,273 @@
+{
+ "format": "b1d-record-1",
+ "model": "v1",
+ "provenance": {
+  "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d_v1.py": "743708f953fcddcaa81045af22be5f8ff7ec4e97195058a883010b816ccf08e3",
+   "src/turbmom/sigma.py": "a71047f9ad9db997703691041d9eab6c791d169e76e8bae2ebb49f70cecfae38"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "sink_flow.H.K2.75e-06": {
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       1.6537344007515122,
+       1.6535307318280899,
+       1.6534798188490438,
+       1.65346709262465,
+       1.6534639109206892
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       1.6537344007515122,
+       1.6535307318280896,
+       1.6534798188490438,
+       1.65346709262465,
+       1.6534639109206892
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "newton_correction": {
+    "main": 1.400948494730217e-16
+   },
+   "newton_shift": {
+    "main": 2.6853720261745395e-13
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280899,
+         "Re_theta": 367.7618260918302
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470848,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6535307318280899,
+       "values": [
+        1.6537344007515122,
+        1.6535307318280899
+       ]
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280896,
+         "Re_theta": 367.7618260918301
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470849,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6535307318280896,
+       "values": [
+        1.6537344007515122,
+        1.6535307318280896
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 1.54,
+   "w": 0.01
+  },
+  "sink_flow.Re_theta.K2.75e-06": {
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       367.70083125260413,
+       367.7618260918302,
+       367.7770777264944,
+       367.78089034612606,
+       367.7818435599461
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       367.70083125260413,
+       367.7618260918301,
+       367.7770777264944,
+       367.78089034612606,
+       367.7818435599461
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "newton_correction": {
+    "main": 1.400948494730217e-16
+   },
+   "newton_shift": {
+    "main": 3.0913169789740073e-13
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280899,
+         "Re_theta": 367.7618260918302
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470848,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 367.7618260918302,
+       "values": [
+        367.70083125260413,
+        367.7618260918302
+       ]
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280896,
+         "Re_theta": 367.7618260918301
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470849,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 367.7618260918301,
+       "values": [
+        367.70083125260413,
+        367.7618260918301
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 385.0,
+   "w": 0.03
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:41:03+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "5330a693f545",
+  "start": "2026-12-22T18:39:56+00:00"
+ },
+ "solver": "wall"
+}

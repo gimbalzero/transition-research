@@ -1,0 +1,6 @@
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:196: RuntimeWarning: overflow encountered in multiply
+  chi = np.abs(0.25 * df**2 * v_r / (BSTAR * w) ** 3)
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:197: RuntimeWarning: invalid value encountered in divide
+  beta = beta * (1 + 85 * chi) / (1 + 100 * chi)
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:196: RuntimeWarning: overflow encountered in divide
+  chi = np.abs(0.25 * df**2 * v_r / (BSTAR * w) ** 3)

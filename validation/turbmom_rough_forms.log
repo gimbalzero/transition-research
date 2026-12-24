@@ -1,0 +1,60 @@
+S-ROUGH-A: forms at equal constant-stress Delta U+; models only, no data. Screen-grade.
+columns: smooth minus rough (M1-M3), then rough U+ at y+ 10, 20, 40; brackets: change from the coarser grid
+
+Re_tau 395, input Delta U+ 2.5
+  F0 size    2.505  M1 centre   2.471  M2 bulk   2.364  M3 band   2.417  y+10   7.040  y+20   9.653  y+40  11.836  (grid 0.0000)
+  R1 size    2.500  M1 centre   2.500  M2 bulk   2.500  M3 band   2.500  y+10   5.866  y+20   9.154  y+40  11.629  (grid 0.0000)
+  R2 size    1.210  M1 centre   2.476  M2 bulk   2.408  M3 band   2.451  y+10   6.584  y+20   9.407  y+40  11.734  (grid 0.0000)
+  R3 size    8.056  M1 centre   2.499  M2 bulk   2.417  M3 band   2.491  y+10   6.982  y+20   9.530  y+40  11.717  (grid 0.0000)
+  R4 size    9.901  M1 centre   2.471  M2 bulk   2.372  M3 band   2.422  y+10   6.858  y+20   9.270  y+40  11.482  (grid 0.0011)
+
+Re_tau 395, input Delta U+ 5.0
+  F0 size    5.133  M1 centre   4.957  M2 bulk   4.754  M3 band   4.849  y+10   5.471  y+20   7.583  y+40   9.521  (grid 0.0000)
+  R1 size    5.000  M1 centre   5.000  M2 bulk   5.000  M3 band   5.000  y+10   3.366  y+20   6.654  y+40   9.129  (grid 0.0000)
+  R2 size    2.760  M1 centre   4.967  M2 bulk   4.830  M3 band   4.910  y+10   4.787  y+20   7.180  y+40   9.341  (grid 0.0000)
+  R3 size   28.342  M1 centre   5.038  M2 bulk   4.871  M3 band   5.016  y+10   5.521  y+20   7.433  y+40   9.301  (grid 0.0000)
+  R4 size   31.535  M1 centre   4.957  M2 bulk   4.764  M3 band   4.853  y+10   5.238  y+20   7.192  y+40   9.175  (grid 0.0009)
+
+Re_tau 1000, input Delta U+ 5.0
+  F0 size    5.133  M1 centre   4.984  M2 bulk   4.893  M3 band   4.942  y+10   5.470  y+20   7.568  y+40   9.479  (grid 0.0000)
+  R1 size    5.000  M1 centre   5.000  M2 bulk   5.000  M3 band   5.000  y+10   3.395  y+20   6.669  y+40   9.109  (grid 0.0000)
+  R2 size    2.760  M1 centre   4.988  M2 bulk   4.927  M3 band   4.965  y+10   4.790  y+20   7.172  y+40   9.305  (grid 0.0000)
+  R3 size   28.342  M1 centre   5.011  M2 bulk   4.949  M3 band   5.011  y+10   5.525  y+20   7.428  y+40   9.278  (grid 0.0000)
+  R4 size   30.806  M1 centre   4.984  M2 bulk   4.896  M3 band   4.946  y+10   5.237  y+20   7.172  y+40   9.122  (grid 0.0011)
+
+Re_tau 1000, input Delta U+ 8.0
+  F0 size    9.247  M1 centre   7.984  M2 bulk   7.835  M3 band   7.909  y+10   3.524  y+20   5.104  y+40   6.727  (grid 0.0000)
+  R1 size    8.000  M1 centre   8.000  M2 bulk   8.000  M3 band   8.000  y+10   0.395  y+20   3.669  y+40   6.109  (grid 0.0000)
+  R2 size    6.232  M1 centre   7.988  M2 bulk   7.874  M3 band   7.937  y+10   2.891  y+20   4.670  y+40   6.516  (grid 0.0000)
+  R3: cannot reach this Delta U+
+  R4 size  127.567  M1 centre   7.984  M2 bulk   7.808  M3 band   7.892  y+10   3.762  y+20   5.052  y+40   6.578  (grid 0.0011)
+
+Difference rival minus F0; * marks more than 0.3
+  Re_tau   395 dU+ 2.5 R1: M1 centre +0.029   M2 bulk +0.136   M3 band +0.083   y+10 -1.174*  y+20 -0.499*  y+40 -0.207 
+  Re_tau   395 dU+ 2.5 R2: M1 centre +0.005   M2 bulk +0.044   M3 band +0.033   y+10 -0.456*  y+20 -0.246   y+40 -0.102 
+  Re_tau   395 dU+ 2.5 R3: M1 centre +0.028   M2 bulk +0.053   M3 band +0.073   y+10 -0.059   y+20 -0.123   y+40 -0.118 
+  Re_tau   395 dU+ 2.5 R4: M1 centre -0.000   M2 bulk +0.008   M3 band +0.004   y+10 -0.183   y+20 -0.383*  y+40 -0.353*
+  Re_tau   395 dU+ 5.0 R1: M1 centre +0.043   M2 bulk +0.246   M3 band +0.151   y+10 -2.105*  y+20 -0.928*  y+40 -0.392*
+  Re_tau   395 dU+ 5.0 R2: M1 centre +0.010   M2 bulk +0.076   M3 band +0.061   y+10 -0.684*  y+20 -0.403*  y+40 -0.180 
+  Re_tau   395 dU+ 5.0 R3: M1 centre +0.081   M2 bulk +0.117   M3 band +0.168   y+10 +0.051   y+20 -0.150   y+40 -0.220 
+  Re_tau   395 dU+ 5.0 R4: M1 centre -0.000   M2 bulk +0.010   M3 band +0.004   y+10 -0.233   y+20 -0.391*  y+40 -0.346*
+  Re_tau  1000 dU+ 5.0 R1: M1 centre +0.016   M2 bulk +0.107   M3 band +0.058   y+10 -2.075*  y+20 -0.899*  y+40 -0.370*
+  Re_tau  1000 dU+ 5.0 R2: M1 centre +0.004   M2 bulk +0.035   M3 band +0.023   y+10 -0.680*  y+20 -0.396*  y+40 -0.175 
+  Re_tau  1000 dU+ 5.0 R3: M1 centre +0.027   M2 bulk +0.056   M3 band +0.069   y+10 +0.054   y+20 -0.140   y+40 -0.202 
+  Re_tau  1000 dU+ 5.0 R4: M1 centre -0.000   M2 bulk +0.003   M3 band +0.004   y+10 -0.233   y+20 -0.396*  y+40 -0.357*
+  Re_tau  1000 dU+ 8.0 R1: M1 centre +0.016   M2 bulk +0.165   M3 band +0.091   y+10 -3.129*  y+20 -1.435*  y+40 -0.618*
+  Re_tau  1000 dU+ 8.0 R2: M1 centre +0.005   M2 bulk +0.039   M3 band +0.029   y+10 -0.633*  y+20 -0.434*  y+40 -0.211 
+  Re_tau  1000 dU+ 8.0 R4: M1 centre -0.000   M2 bulk -0.027   M3 band -0.017   y+10 +0.238   y+20 -0.053   y+40 -0.148 
+  M1 centre: cases separated none; usable False
+  M2 bulk: cases separated none; usable False
+  M3 band: cases separated none; usable False
+  y+10: cases separated {'R1': 4, 'R2': 4}; usable True
+  y+20: cases separated {'R1': 4, 'R4': 3, 'R2': 3}; usable True
+  y+40: cases separated {'R4': 3, 'R1': 3}; usable True
+
+Post hoc (not in the plan): smooth minus rough at y+ 10, 20, 40, rival minus F0. Each form's own smooth profile
+cancels, so for k-omega (R4) this is the roughness form alone; for R1-R3 it is the row above with the sign changed
+  Re_tau   395 dU+ 2.5 R4: +0.118  +0.048  +0.008
+  Re_tau   395 dU+ 5.0 R4: +0.169  +0.056  +0.001
+  Re_tau  1000 dU+ 5.0 R4: +0.152  +0.031  -0.019
+  Re_tau  1000 dU+ 8.0 R4: -0.319  -0.312  -0.228

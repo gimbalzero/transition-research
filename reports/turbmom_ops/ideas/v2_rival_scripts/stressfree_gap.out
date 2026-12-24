@@ -1,0 +1,27 @@
+gap H in nu/u_p; columns y/H = 0.001 0.01 0.1 0.2
+  S-A          H 1e+03 cells 400: local exponent 1.997 0.368 0.605 0.892   d ln U/d ln y 1.999 0.474 0.542 0.600   dU/d sqrt(y) 2.00 3.72 4.30 4.98   (41 steps)
+  S-A          H 1e+03 cells 800: local exponent 1.997 0.374 0.605 0.893   d ln U/d ln y 1.999 0.474 0.542 0.600   dU/d sqrt(y) 2.00 3.72 4.30 4.98   (42 steps)
+  S-A          H 1e+06 cells 400: local exponent 0.544 0.554 0.601 0.890   d ln U/d ln y 0.537 0.548 0.564 0.616   dU/d sqrt(y) 3.29 3.70 4.32 4.98   (45 steps)
+  S-A          H 1e+06 cells 800: local exponent 0.546 0.555 0.602 0.891   d ln U/d ln y 0.537 0.547 0.564 0.615   dU/d sqrt(y) 3.29 3.70 4.31 4.98   (47 steps)
+  k-omega 2006 H 1e+03 cells 400: local exponent 1.817 0.462 0.963 1.219   d ln U/d ln y 1.951 0.428 0.683 0.851   dU/d sqrt(y) 1.94 1.12 1.90 2.84   (27 steps)
+  k-omega 2006 H 1e+03 cells 800: local exponent 1.824 0.464 0.964 1.219   d ln U/d ln y 1.952 0.428 0.683 0.851   dU/d sqrt(y) 1.93 1.12 1.90 2.84   (28 steps)
+  k-omega 2006 H 1e+06 cells 400: local exponent 0.746 0.770 0.992 1.233   d ln U/d ln y 0.729 0.753 0.856 0.977   dU/d sqrt(y) 0.47 0.84 1.86 2.81   (41 steps)
+  k-omega 2006 H 1e+06 cells 800: local exponent 0.747 0.771 0.993 1.234   d ln U/d ln y 0.729 0.753 0.857 0.978   dU/d sqrt(y) 0.47 0.84 1.85 2.81   (41 steps)
+
+1/l: the layer exists only if 2 n^2 > 1 + n, that is n > 1 (n: shear-free decay)
+   n 0.950: 0/9 sets, 2n^2 - 1 - n = -0.1450
+   n 1.000: 0/9 sets, 2n^2 - 1 - n = +0.0000
+   n 1.001: 9/9 sets, 2n^2 - 1 - n = +0.0030
+   n 1.050: 9/9 sets, 2n^2 - 1 - n = +0.1550
+   n 1.200: 9/9 sets, 2n^2 - 1 - n = +0.6800
+Family: range of p with all 36 sets, step 0.01
+   q -0.5: p -0.66 to -0.26
+   q -1.0: p -0.83 to -0.51 and -0.21 to +0.01
+   q -2.0: p -1.16 to -1.01 and -0.42 to +0.27
+   1/l: c1 -0.10 to +0.21
+1/l layer approached (two growing, two decaying exponents): 36/36 sets; slowest exponent 0.05 to 0.55; largest imaginary part 0.0e+00
+1/l in the full gap without viscosity (m 1.2, P/eps 1.6, n 1.35), local exponent at y/H = 0.001 0.01 0.1 0.2
+  y0 1e-06 cells 400: 0.511 0.534 0.662 0.832   (19 steps)
+  y0 1e-06 cells 800: 0.512 0.535 0.663 0.832   (19 steps)
+  y0 1e-08 cells 400: 0.510 0.533 0.662 0.831   (19 steps)
+  y0 1e-08 cells 800: 0.512 0.535 0.663 0.832   (19 steps)

@@ -39,8 +39,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Maya** | leads ideas; idea round one | physics across fields: plasmas, granular flow, oceans | curious, generous with strange ideas, strict about fairness between them | working |
 | **Clara** | leads direction | wall turbulence and closure theory | asks what a result would change before asking for it; drops a favourite when the numbers say so | starting |
 | **Theo** | leads models, solvers and tools | computational fluid dynamics | keeps things small and finished; allergic to a fourth review of anything | starting |
-| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | repairing after the audit |
-| **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | final run going |
+| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | done: bench upheld with limits, merged |
+| **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | done: second code's log merged, six of seven conditions checked, the seventh is the CI replay |
 | **Simon** | our own turbulence simulation code | direct numerical simulation | steady; would rather report a miss than explain it away | run going |
 | **Walter** | benchmark row runner | benchmarking and reproducible computing | wants every result repeatable by a stranger | waiting for the full test run |
 | **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | working with Clara; since 2026-12-23 knows version 1's errors on some two-wall flows off the rows |
@@ -48,3 +48,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
 | **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |
+| **Miriam** | version 1's friction error split by height | judge | neutral | done: upheld in part |
+| **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
+| **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |

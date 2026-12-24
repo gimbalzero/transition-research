@@ -1108,7 +1108,8 @@ def build_doc():
                                               band_only_directories=FLOWS[r["flow"]]["band_only"], quantities={}))
         f["quantities"].setdefault(r["quantity_group"], []).append(r["row_id"])
     doc = dict(
-        version="B1D rows, 2026-12-22, bands as judged (judge/b1d_spec_draft4_gate.md), sink flow amended (SPEC section 12)",
+        version="B1D rows, 2026-12-22, bands as judged (judge/b1d_spec_draft4_gate.md), sink flow amended (SPEC section 12)"
+        + (", edition 2 (judge/b1d_target_amendment_gate_final.md)" if b1d_bands.EDITION == 2 else ""),
         design=DESIGN,
         scope_out=["F7 free shear: no rows (own gated plan)", "F5 transitional roughness: no rows (own gated plan)",
                    "F9 homogeneous shear etc.: reported, not rows"],
@@ -1139,6 +1140,13 @@ def same_doc(a, b, rtol=1e-9):
 
 
 def main(argv):
+    global OUT
+    if "--edition1" in argv:                       # rebuild the first edition, for --check only
+        import b1d_bands
+        if "--check" not in argv:
+            raise SystemExit("the first edition is frozen: --edition1 goes with --check")
+        b1d_bands.EDITION = 1
+        OUT = ROOT / "reports" / "turbmom_ops" / "b1d" / "edition1" / "rows.json"
     doc = build_doc()
     text = json.dumps(doc, indent=1, sort_keys=False)
     if "--check" in argv:

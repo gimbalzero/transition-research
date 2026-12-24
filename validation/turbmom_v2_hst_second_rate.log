@@ -1,0 +1,29 @@
+1. Constant coefficients at any rate: b_33 and |b| (SSG's linear part, full budget), and what the pair (0, R) determines
+   R +0.00: b11 b22 b12 +0.178 -0.130 -0.152, b33 -0.0481, |b| 0.3117, S k/eps 3.3; rank 3
+   R -0.25: b11 b22 b12 +0.091 -0.043 -0.206, b33 -0.0481, |b| 0.3117, S k/eps 2.4; rank 4, checks of the rapid part 2, smallest singular value 0.036
+   R -0.50: b11 b22 b12 +0.005 +0.043 -0.216, b33 -0.0481, |b| 0.3117, S k/eps 2.3; rank 4, checks of the rapid part 2, smallest singular value 0.087
+   R -0.75: b11 b22 b12 -0.082 +0.130 -0.189, b33 -0.0481, |b| 0.3117, S k/eps 2.6; rank 4, checks of the rapid part 2, smallest singular value 0.108
+   R -1.00: b11 b22 b12 -0.168 +0.216 -0.099, b33 -0.0481, |b| 0.3117, S k/eps 5.0; rank 4, checks of the rapid part 2, smallest singular value 0.082
+
+2. The mode uniform along x and y: growth rate / S = sqrt(-R (1+R)) - 4 pi^2 / (S Lz^2/nu)
+   R +0.00: 1000: -0.039, 2000: -0.020, 3000: -0.013; never grows for long
+   R -0.10: 1000: +0.261, 2000: +0.280, 3000: +0.287; grows above S Lz^2/nu = 132
+   R -0.25: 1000: +0.394, 2000: +0.413, 3000: +0.420; grows above S Lz^2/nu = 91
+   R -0.50: 1000: +0.461, 2000: +0.480, 3000: +0.487; grows above S Lz^2/nu = 79
+   R -0.75: 1000: +0.394, 2000: +0.413, 3000: +0.420; grows above S Lz^2/nu = 91
+   R -0.90: 1000: +0.261, 2000: +0.280, 3000: +0.287; grows above S Lz^2/nu = 132
+   R -1.00: 1000: -0.039, 2000: -0.020, 3000: -0.013; never grows for long
+
+3. Share of campaigns that name a real change, all rules, S t 3000, 150 per entry, errors 0.7 of the targets. Rapid part: change in LRR to SSG gaps; L: change of g1
+   R -1.00: rapid 0.25/0.5/1/1.5 gap: 35%/48%/78%/97%;  L 15/30/45/60%: 1%/41%/69%/81%;  reading 1 at the largest: 78%, 88%
+   R -0.75: rapid 0.25/0.5/1/1.5 gap: 31%/57%/92%/98%;  L 15/30/45/60%: 2%/61%/86%/95%;  reading 1 at the largest: 86%, 88%
+   R -0.50: rapid 0.25/0.5/1/1.5 gap: 37%/62%/90%/96%;  L 15/30/45/60%: 1%/70%/93%/96%;  reading 1 at the largest: 89%, 92%
+   R -0.25: rapid 0.25/0.5/1/1.5 gap: 36%/57%/70%/83%;  L 15/30/45/60%: 0%/67%/90%/95%;  reading 1 at the largest: 87%, 91%
+
+4. The same with the growing mode holding a share of k at the second rate (none at R = 0), rapid full gap / g1 60%; and false 'varies' with everything constant (rapid, L)
+   R -0.75, share 5%: named 85% / 92%; false 0%, 0%; reading 1 false 19%
+   R -0.75, share 20%: named 75% / 71%; false 0%, 0%; reading 1 false 0%
+   R -0.50, share 5%: named 78% / 93%; false 0%, 0%; reading 1 false 5%
+   R -0.50, share 20%: named 77% / 69%; false 0%, 0%; reading 1 false 0%
+   R -0.25, share 5%: named 60% / 93%; false 0%, 0%; reading 1 false 1%
+   R -0.25, share 20%: named 74% / 70%; false 0%, 0%; reading 1 false 0%

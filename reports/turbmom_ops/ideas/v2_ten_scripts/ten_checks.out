@@ -1,0 +1,25 @@
+1. circulation: mean force <xi x curl(xi x W)> along x, W = (0, 0, W(y))
+   eddies uniform along the stream: force + v2 W' + s (v2)' W with s = 1: 0
+   eddies uniform across the span: force + v2 W' + s (v2)' W with s = 0: 0
+   constant-stress layer, v2 ~ y, W ~ y^-s: residual 0 -> log law only for s = 1; then stress ~ U' - 2 Omega = S (1 + R), zero at R = -1
+2. impulse of a compact eddy: dp/dt = -G^T p + a p x W
+   volume part 2/3 (momentum in a sphere), surface part -1/6 -> a = 1/2
+   growth rate squared: -S**2*(R - 1)*(R + 1)/4 ; rate/S at R = -1, -1/2, 0, +1/2: [0.0, 0.433, 0.5, 0.433]
+5. available energy of a layer U = S y, share of its own energy that can be released
+   R -1.0: reordering only 0.000 (formula 0.000), mixing allowed 0.000
+   R -0.5: reordering only 1.000 (formula 1.000), mixing allowed 1.000
+   R +0.0: reordering only 0.000 (formula 0.000), mixing allowed 1.000
+   R +0.5: reordering only 0.000 (formula 0.000), mixing allowed 1.000
+6. vortex tubes without axial flow: R_ij = q2 (delta_ij - T_ij)/2, T = <t t>
+   largest b_11 = 1/6 at T_11 = 0; sources 0.212 +- 0.049
+   at b_11 = 0.163: T_11 = 0.0073, T_22 at most 0.717, so -b_12 at most 0.036; sources 0.146 to 0.166
+7. gain: life T ends when mean energy of streamwise-long eddies has grown by g; X = S T, B = R (1 + R)
+   check at X 1.6, R -1.2: formula 1.548155, equations 1.548155
+   check at X 1.6, R -0.5: formula 1.749981, equations 1.749981
+   check at X 1.6, R +0.0: formula 1.640000, equations 1.640000
+   check at X 1.6, R +0.3: formula 1.496914, equations 1.496914
+   plain shear (b_11, b_22, b_12 inside the sources) allows X0 from 1.482 to 1.617; one interval: True
+   there b_33 = b_22 = -0.128 to -0.122; sources -0.094 to -0.039
+   X0 1.482: g 1.549, lives for R from -1.44 to +0.44; length factor 1 - beta B with beta 0.412 (formula 3 X0^2/16 = 0.412); strongest mode instead of the mean: X0^2/4 = 0.549
+   X0 1.617: g 1.654, lives for R from -1.39 to +0.39; length factor 1 - beta B with beta 0.491 (formula 3 X0^2/16 = 0.491); strongest mode instead of the mean: X0^2/4 = 0.654
+   beta 3.5 needs X0 = 4.32: then b_11 = 0.471 and R up to +0.070

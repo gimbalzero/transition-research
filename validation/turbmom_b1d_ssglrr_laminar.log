@@ -1,0 +1,14 @@
+channel           U_b+                   computed 33.333369 exact 33.333333 error 1.1e-06
+pipe              lambda                 computed 0.031999942 exact 0.032 error 1.8e-06
+couette           C_f                    computed 0.002 exact 0.002 error 8.5e-14
+rotating_channel  Re_tau unstable side   computed 77.459543 exact 77.459667 error 1.6e-06
+rotating_channel  Re_tau stable side     computed 77.459543 exact 77.459667 error 1.6e-06
+rotating_pipe     lambda                 computed 0.031999942 exact 0.032 error 1.8e-06
+rotating_pipe     largest swirl          computed 0 exact 0 error 0.0e+00
+curved_channel    C_f convex             computed 0.0085852139 exact 0.0085852351 error 2.5e-06
+curved_channel    C_f concave            computed 0.00751138 exact 0.0075114065 error 3.5e-06
+annulus           C_f inner              computed 0.0080413751 exact 0.008041475 error 1.2e-05
+annulus           C_f outer              computed 0.0052123902 exact 0.0052124425 error 1.0e-05
+injection         C_f blown              computed 0.001328484 exact 0.001328565 error 6.1e-05
+injection         C_f suction            computed 0.0093291378 exact 0.009328565 error 6.1e-05
+failed: 0

@@ -1,0 +1,20 @@
+{
+ "record_sha256": "8f1b091adf29267c6812732ba3707cd7d68a68b6705aec06d89c2b611d3040d0",
+ "row_id": "free_shear.S.mixing_r0",
+ "second": null,
+ "sources": {
+  "src/turbmom/b1d_ke_second_shear.py": "191ed7332bea5cabd231b13a9c51a8de0406cda566a18ca4dfef3e4bc76c3dba",
+  "src/turbmom/b1d_second.py": "3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823",
+  "tools/b1d_ke_second_compare.py": "2487bffd71417f40ffc687ef12ad179ba6785b96fd352f9a09969dbe2ecb5959"
+ },
+ "value": null,
+ "verdict": {
+  "agrees": false,
+  "compared": false,
+  "difference": null,
+  "flow": "mixing_layer",
+  "follows_flow": true,
+  "record_sha256": "8f1b091adf29267c6812732ba3707cd7d68a68b6705aec06d89c2b611d3040d0",
+  "why": "not compared: the second code does not resolve the layer beside a stream at rest (validation/turbmom_b1d_ke_second_mixing_altered.log); the row goes with its flow"
+ }
+}

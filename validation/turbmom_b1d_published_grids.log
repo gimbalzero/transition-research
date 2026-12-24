@@ -1,0 +1,7 @@
+published wall columns, final-check family left out; largest changes in percent
+run      model  rows  starts  no pair  no finer  finest < 3200  labels  starts differ  finer moves   > 0.1 %
+run1     kw      112     240        0         0              0       0        1.0e-02        0.031   0
+run1     sa      112     240        0         0              0       0        1.4e-12        0.031   0
+run2     sst     112     240        0         0              0       0        1.6e-03        0.032   0
+run3     v1      112     240       46         0              0       0        1.5e-10        0.011   0
+ke_run1  ke       99     198        0         0              0       0        5.5e-09        0.030   0

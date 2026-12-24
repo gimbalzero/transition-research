@@ -1,0 +1,1442 @@
+[
+ {
+  "row_id": "channel.Ub.Re186",
+  "old": 0.008542266726053864,
+  "new": 0.008542266726053864,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.008542266726053864,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Bernardini, Pirozzoli & Orlandi 2014",
+    "difference": 0.008227735359291445,
+    "error": 0.00030369460826204113,
+    "counts": true
+   },
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.0023132195406303387,
+    "error": 0.00011899998392214363,
+    "counts": true
+   }
+  ],
+  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
+  "absolute": false
+ },
+ {
+  "row_id": "channel.Ub.Re547",
+  "old": 0.009483382662885972,
+  "new": 0.009483382662885972,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009483382662885972,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Bernardini, Pirozzoli & Orlandi 2014",
+    "difference": 0.009394999720842921,
+    "error": 8.6269193820019e-05,
+    "counts": true
+   },
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.0007543059172126947,
+    "error": 4.737506484772773e-05,
+    "counts": true
+   }
+  ],
+  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
+  "absolute": false
+ },
+ {
+  "row_id": "channel.Ub.Re934",
+  "old": 0.005,
+  "new": 0.009400512821377199,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009400512821377199,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Bernardini, Pirozzoli & Orlandi 2014",
+    "difference": 0.009400512821377199,
+    "error": 0.00044382890387780475,
+    "counts": true
+   },
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.0008497183175791412,
+    "error": 0.0004497649224069825,
+    "counts": true
+   }
+  ],
+  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
+  "absolute": false
+ },
+ {
+  "row_id": "channel.Ub.Re2004",
+  "old": 0.009986711883342384,
+  "new": 0.009986711883342384,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009986711883342384,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Bernardini, Pirozzoli & Orlandi 2014",
+    "difference": 0.009964705936289299,
+    "error": 3.2604066295113615e-07,
+    "counts": true
+   },
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.0027375004658995693,
+    "error": 2.573960190494162e-05,
+    "counts": true
+   }
+  ],
+  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
+  "absolute": false
+ },
+ {
+  "row_id": "channel.Ub.Re4179",
+  "old": 0.007922880523712929,
+  "new": 0.007922880523712929,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.007922880523712929,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.002505819459540357,
+    "error": 0.0008369946052537523,
+    "counts": true
+   }
+  ],
+  "largest": "Lee & Moser 2015",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re496",
+  "old": 0.005,
+  "new": 0.0073907723922603625,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.0073907723922603625,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "El Khoury et al. 2013",
+    "difference": 0.0073907723922603625,
+    "error": 0.00023434452481644995,
+    "counts": true
+   },
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.004622950035272671,
+    "error": 0.0008518881183410569,
+    "counts": true
+   }
+  ],
+  "largest": "El Khoury et al. 2013",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re1132",
+  "old": 0.00858143607705768,
+  "new": 0.009519854380270502,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009519854380270502,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.009519854380270502,
+    "error": 0.00022020114978283094,
+    "counts": true
+   }
+  ],
+  "largest": "Yao et al. 2023",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re1972",
+  "old": 0.008965011593513188,
+  "new": 0.01598887666821607,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.01598887666821607,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.008963852511905289,
+    "error": 5.016708323999782e-05,
+    "counts": true
+   },
+   {
+    "source": "McKeon et al. 2004 Superpipe",
+    "difference": 0.01598887666821607,
+    "error": 0.000989760620358174,
+    "counts": true
+   }
+  ],
+  "largest": "McKeon et al. 2004 Superpipe",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re3027",
+  "old": 0.005,
+  "new": 0.01873867981977998,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.01873867981977998,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.007831181765286214,
+    "error": 0.0012211689128219473,
+    "counts": true
+   },
+   {
+    "source": "McKeon et al. 2004 Superpipe",
+    "difference": 0.01873867981977998,
+    "error": 0.00078373195060201,
+    "counts": true
+   }
+  ],
+  "largest": "McKeon et al. 2004 Superpipe",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re6008",
+  "old": 0.005,
+  "new": 0.019809829530893924,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.019809829530893924,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "McKeon et al. 2004 Superpipe",
+    "difference": 0.019809829530893924,
+    "error": 0.0007340286206110185,
+    "counts": true
+   },
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.008330794952537829,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "McKeon et al. 2004 Superpipe",
+  "absolute": false
+ },
+ {
+  "row_id": "pipe.Ub.Re12055",
+  "old": 0.005,
+  "new": 0.01920205805515354,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.01920205805515354,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "McKeon et al. 2004 Superpipe",
+    "difference": 0.01920205805515354,
+    "error": 0.0005417253269662138,
+    "counts": true
+   },
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.0031743264705419937,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "McKeon et al. 2004 Superpipe",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.4af",
+  "old": 0.022,
+  "new": 0.028823263196737805,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.028823263196737805,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.011002651983758951,
+    "error": 0.0005217704192412043,
+    "counts": true
+   },
+   {
+    "source": "Pirozzoli 2024",
+    "difference": 0.028823263196737805,
+    "error": 0.0007811008799537785,
+    "counts": true
+   }
+  ],
+  "largest": "Pirozzoli 2024",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.8f",
+  "old": 0.022,
+  "new": 0.03113520087814463,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.03113520087814463,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao et al. 2023",
+    "difference": 0.013192787108959957,
+    "error": 0.0009886470556307357,
+    "counts": true
+   },
+   {
+    "source": "Pirozzoli 2024",
+    "difference": 0.03113520087814463,
+    "error": 0.007791777803172329,
+    "counts": true
+   },
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.014177182642168901,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "Pirozzoli 2024",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.11f",
+  "old": 0.03178377417803353,
+  "new": 0.03963176017107728,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.03963176017107728,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Pirozzoli 2024",
+    "difference": 0.03963176017107728,
+    "error": 0.0014592396173278635,
+    "counts": true
+   },
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.03178377417803353,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "Pirozzoli 2024",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.14f",
+  "old": 0.038848399237555065,
+  "new": 0.038848399237555065,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.038848399237555065,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.038848399237555065,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "Furuichi et al. 2015 fit",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.18f",
+  "old": 0.05491615417998148,
+  "new": 0.05491615417998148,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.05491615417998148,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.05491615417998148,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "Furuichi et al. 2015 fit",
+  "absolute": false
+ },
+ {
+  "row_id": "superpipe.lambda.21f",
+  "old": 0.054957332424817006,
+  "new": 0.054957332424817006,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.054957332424817006,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Furuichi et al. 2015 fit",
+    "difference": 0.054957332424817006,
+    "error": 0.0,
+    "counts": true
+   }
+  ],
+  "largest": "Furuichi et al. 2015 fit",
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re181",
+  "old": 0.005160884908882261,
+  "new": 0.005160884908882261,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.005160884908882261,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re541",
+  "old": 0.01174469007820794,
+  "new": 0.01174469007820794,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.01174469007820794,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao, Chen & Hussain 2022",
+    "difference": 0.011744631821907603,
+    "error": 4.691438341790386e-08,
+    "counts": true
+   }
+  ],
+  "largest": "Yao, Chen & Hussain 2022",
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re994",
+  "old": 0.009504794789932512,
+  "new": 0.009504841060766302,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009504841060766302,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Yao, Chen & Hussain 2022",
+    "difference": 0.009504841060766302,
+    "error": 8.843288032383554e-08,
+    "counts": true
+   }
+  ],
+  "largest": "Yao, Chen & Hussain 2022",
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re1996",
+  "old": 0.0086072789273593,
+  "new": 0.0086072789273593,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.0086072789273593,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re3009",
+  "old": 0.003,
+  "new": 0.003,
+  "set_by": "a",
+  "below_floor_if_allowed": 0.003,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "open_channel.Ub.Re6010",
+  "old": 0.003,
+  "new": 0.003,
+  "set_by": "a",
+  "below_floor_if_allowed": 0.003,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.0244",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.0476",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.111",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.09174754685016968,
+    "error": 0.04035009968793351,
+    "counts": false
+   }
+  ],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.2",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.16212361793405441,
+    "error": 0.11214427498919073,
+    "counts": false
+   }
+  ],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.5",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.04716843429331382,
+    "error": 0.029857468661198337,
+    "counts": false
+   }
+  ],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_i.alpha0.99",
+  "old": 0.016921767071163593,
+  "new": 0.016921767071163593,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.016921767071163593,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.0244",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.0476",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.111",
+  "old": 0.01,
+  "new": 0.04966143274541214,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.04966143274541214,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.04966143274541214,
+    "error": 0.002541507172280317,
+    "counts": true
+   }
+  ],
+  "largest": "Wang, Zhang & Zhao 2026",
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.2",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.028598029782418034,
+    "error": 0.014375040185173315,
+    "counts": false
+   }
+  ],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.5",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.009065178100703512,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Wang, Zhang & Zhao 2026",
+    "difference": 0.009065178100703512,
+    "error": 0.0047096240260390545,
+    "counts": true
+   }
+  ],
+  "largest": "Wang, Zhang & Zhao 2026",
+  "absolute": false
+ },
+ {
+  "row_id": "annulus_axial.Cf_o.alpha0.99",
+  "old": 0.014646223724635447,
+  "new": 0.014646223724635447,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.014646223724635447,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re170",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re258",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re509",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Pirozzoli et al. 2014",
+    "difference": 0.007957101986260115,
+    "error": 0.0003210487515774319,
+    "counts": true
+   }
+  ],
+  "largest": "Pirozzoli et al. 2014",
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re989",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re1033",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "couette.Cf.Re1975",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_fixed.CP1",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_fixed.CP2",
+  "old": 0.00908940465788155,
+  "new": 0.00908940465788155,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.00908940465788155,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_fixed.CP3",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_moving.CP1",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_moving.CP2",
+  "old": 0.08430782002303161,
+  "new": 0.08430782002303161,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.08430782002303161,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_kkh.Retau_moving.CP3",
+  "old": 0.15442770920362903,
+  "new": 0.15442770920362903,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.15442770920362903,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_corenflos.Retau_fixed.poiseuille_type",
+  "old": 0.01,
+  "new": 0.03917214232011945,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.03917214232011945,
+  "stress_route": 0.03917214232011945,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_corenflos.Retau_fixed.intermediate_type",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": 0.007472900072237332,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
+  "old": 0.01,
+  "new": null,
+  "set_by": "set aside",
+  "below_floor_if_allowed": null,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_corenflos.Retau_moving.poiseuille_type",
+  "old": 0.01,
+  "new": 0.05628069057817153,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.05628069057817153,
+  "stress_route": 0.05628069057817153,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
+  "old": 0.01,
+  "new": null,
+  "set_by": "set aside",
+  "below_floor_if_allowed": null,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cpqs.Retau_fpg.C3000a",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cpqs.Retau_fpg.C6000a",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cpqs.Retau_fpg.C6000b",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cpqs.Retau_fpg.C12000a",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cpqs.Retau_fpg.C12000b",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cheng.Retau_top.Re4000",
+  "old": 0.005,
+  "new": 0.008071959961591315,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.008071959961591315,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Coleman et al. 2017 at zero residual stress",
+    "difference": 0.008071959961591315,
+    "error": 0.00023847488506888973,
+    "counts": true
+   }
+  ],
+  "largest": "Coleman et al. 2017 at zero residual stress",
+  "absolute": false
+ },
+ {
+  "row_id": "cp_cheng.Retau_top.Re6000",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.00048154575427510255,
+  "stress_route": null,
+  "interpolated": [
+   {
+    "source": "Coleman et al. 2017 at zero residual stress",
+    "difference": 0.00048154575427510255,
+    "error": 0.000536658259668341,
+    "counts": true
+   }
+  ],
+  "largest": "Coleman et al. 2017 at zero residual stress",
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
+  "old": 0.005,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
+  "old": 0.0108,
+  "new": 0.0108,
+  "set_by": "a_partial",
+  "below_floor_if_allowed": 0.0108,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
+  "old": 0.0146,
+  "new": 0.0146,
+  "set_by": "a_partial",
+  "below_floor_if_allowed": 0.0146,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_convex.R10.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_convex.R20.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_convex.R3.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_convex.R40.5.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_convex.R6.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_concave.R10.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_concave.R20.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_concave.R3.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_concave.R40.5.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "curved_channel.Cf_concave.R6.Re87000",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_pipe.lambda.rk15.logRe6.006",
+  "old": 0.02,
+  "new": 0.02,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.02,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
+  "old": 0.02,
+  "new": 0.02,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.02,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_pipe.lambda.rk60.logRe5.962",
+  "old": 0.02,
+  "new": 0.02,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.02,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_pipe.lambda.rk126.logRe5.970",
+  "old": 0.02,
+  "new": 0.02,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.02,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_pipe.lambda.rk252.logRe5.991",
+  "old": 0.02,
+  "new": 0.02,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.02,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "rough_channel.dU.Retau750.kplus75",
+  "old": 0.7986059804231971,
+  "new": 0.7986059804231971,
+  "set_by": "a",
+  "below_floor_if_allowed": 0.7986059804231971,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": true
+ },
+ {
+  "row_id": "rough_channel.dU.Retau1000.kplus100",
+  "old": 0.889536264869766,
+  "new": 0.889536264869766,
+  "set_by": "a",
+  "below_floor_if_allowed": 0.889536264869766,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": true
+ },
+ {
+  "row_id": "compressible_channel.Cf.CH15A",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_channel.Cf.CH15B",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_channel.Cf.CH15C",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_channel.Cf.CH3",
+  "old": 0.023423478236667794,
+  "new": 0.023423478236667794,
+  "set_by": "c",
+  "below_floor_if_allowed": 0.023423478236667794,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_pipe.Cf.P15A",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_pipe.Cf.P15B",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "compressible_pipe.Cf.P15C",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.Re_theta.K1.5e-06",
+  "old": 0.03,
+  "new": 0.03,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.03,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.Re_theta.K2.5e-06",
+  "old": 0.17870000000000003,
+  "new": 0.17870000000000003,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.17870000000000003,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.Re_theta.K2.75e-06",
+  "old": 0.03,
+  "new": 0.03,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.03,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.H.K1.5e-06",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.H.K2.5e-06",
+  "old": 0.013200000000000068,
+  "new": 0.013200000000000068,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.013200000000000068,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ },
+ {
+  "row_id": "sink_flow.H.K2.75e-06",
+  "old": 0.01,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
+  "stress_route": null,
+  "interpolated": [],
+  "largest": null,
+  "absolute": false
+ }
+]

@@ -1,0 +1,155 @@
+# Launder-Sharma k-epsilon, second code; off-row verification cases, no targets
+rough_pipe, rough_channel: cannot run (no rough-wall condition in the model)
+channel: Ub_plus=20.15463 settled=True
+  converged=True refine_change=2.7e-08 elements=40 start=x1 max_mut_ratio=69.86
+  start x1: Ub_plus=20.15463 settled=True max_mut_ratio=69.86
+  start x10: Ub_plus=20.15463 settled=True max_mut_ratio=69.86
+pipe: Ub_plus=20.60923 lambda=0.01883503 settled=True
+  converged=True refine_change=3.4e-07 elements=40 start=x1 max_mut_ratio=161.6
+  start x1: Ub_plus=20.60923 lambda=0.01883503 settled=True max_mut_ratio=161.6
+  start x10: Ub_plus=20.60923 lambda=0.01883503 settled=True max_mut_ratio=161.6
+pipe_high: Ub_plus=28.06456 lambda=0.01015719 settled=True
+  converged=True refine_change=5.4e-06 elements=40 start=x1 max_mut_ratio=4056
+  start x1: Ub_plus=28.06456 lambda=0.01015719 settled=True max_mut_ratio=4056
+  start x10: Ub_plus=28.06456 lambda=0.01015719 settled=True max_mut_ratio=4056
+open_channel: Ub_plus=21.73957 settled=True
+  converged=True refine_change=1.3e-07 elements=40 start=x1 max_mut_ratio=142.6
+  start x1: Ub_plus=21.73957 settled=True max_mut_ratio=142.6
+  start x10: Ub_plus=21.73957 settled=True max_mut_ratio=142.6
+couette: Cf=0.004093809 settled=True
+  converged=True refine_change=2.6e-08 elements=40 start=x1 max_mut_ratio=183.6
+  start x1: Cf=0.004093809 settled=True max_mut_ratio=183.6
+  start x10: Cf=0.004093809 settled=True max_mut_ratio=183.6
+annulus: Cf_inner=0.007215935 Cf_outer=0.006282495 settled=True
+  converged=True refine_change=4.4e-07 elements=40 start=x1 max_mut_ratio=24.34
+  start x1: Cf_inner=0.007215935 Cf_outer=0.006282495 settled=True max_mut_ratio=24.34
+  start x10: Cf_inner=0.007215935 Cf_outer=0.006282495 settled=True max_mut_ratio=24.34
+cp_kkh: Retau_fixed=140.9502 Retau_moving=65.82578 settled=True
+  converged=True refine_change=5.2e-08 elements=40 start=x1 max_mut_ratio=17.46
+  start x1: Retau_fixed=140.9502 Retau_moving=65.82578 settled=True max_mut_ratio=17.46
+  start x10: Retau_fixed=140.9502 Retau_moving=65.82578 settled=True max_mut_ratio=17.46
+cp_flowrate: Retau_fixed=164.8233 Retau_moving=77.11863 settled=True
+  converged=True refine_change=2.0e-07 elements=40 start=x1 max_mut_ratio=20.93
+  start x1: Retau_fixed=164.8233 Retau_moving=77.11863 settled=True max_mut_ratio=20.93
+  start x10: Retau_fixed=164.8233 Retau_moving=77.11863 settled=True max_mut_ratio=20.93
+cp_cpqs: Retau_fpg=667.0484 settled=True
+  converged=True refine_change=6.3e-08 elements=40 start=x1 max_mut_ratio=109.5
+  start x1: Retau_fpg=667.0484 settled=True max_mut_ratio=109.5
+  start x10: Retau_fpg=667.0484 settled=True max_mut_ratio=109.5
+cp_cheng: Retau_top=346.4933 settled=True
+  converged=True refine_change=2.2e-07 elements=40 start=x1 max_mut_ratio=57.3
+  start x1: Retau_top=346.4933 settled=True max_mut_ratio=57.3
+  start x10: Retau_top=346.4933 settled=True max_mut_ratio=57.3
+rotating_channel: Retau_unstable=957.527 Retau_stable=957.527 settled=True
+  converged=True refine_change=1.6e-08 elements=40 start=x1 max_mut_ratio=97.42
+  start x1: Retau_unstable=957.527 Retau_stable=957.527 settled=True max_mut_ratio=97.42
+  start x10: Retau_unstable=957.527 Retau_stable=957.527 settled=True max_mut_ratio=97.42
+rotating_pipe: lambda=0.01956148 settled=True
+  converged=True refine_change=2.8e-07 elements=40 start=x1 max_mut_ratio=136.7
+  start x1: lambda=0.01956148 settled=True max_mut_ratio=136.7
+  start x10: lambda=0.01956148 settled=True max_mut_ratio=136.7
+curved_channel: Cf_convex=0.004395148 Cf_concave=0.005396165 settled=True
+  converged=True refine_change=1.6e-06 elements=40 start=x1 max_mut_ratio=91.29
+  start x1: Cf_convex=0.004395148 Cf_concave=0.005396165 settled=True max_mut_ratio=91.29
+  start x10: Cf_convex=0.004395148 Cf_concave=0.005396165 settled=True max_mut_ratio=91.29
+injection: Cf_blown=0.004976264 Cf_suction=0.00943195 settled=True
+  converged=True refine_change=1.3e-06 elements=40 start=x1 max_mut_ratio=21.51
+  start x1: Cf_blown=0.004976264 Cf_suction=0.00943195 settled=True max_mut_ratio=21.51
+  start x10: Cf_blown=0.004976264 Cf_suction=0.00943195 settled=True max_mut_ratio=21.51
+compressible_channel: Cf=0.007581292 settled=True
+  converged=True refine_change=9.8e-09 elements=40 start=x1 max_mut_ratio=17.29
+  start x1: Cf=0.007581292 settled=True max_mut_ratio=17.29
+  start x10: Cf=0.007581292 settled=True max_mut_ratio=17.29
+compressible_pipe: Cf=0.009673671 settled=True
+  converged=True refine_change=7.3e-10 elements=40 start=x1 max_mut_ratio=15.79
+  start x1: Cf=0.009673671 settled=True max_mut_ratio=15.79
+  start x10: Cf=0.009673671 settled=True max_mut_ratio=15.79
+sink: Re_theta=441.1796 H=1.559115 settled=True
+  converged=True refine_change=1.3e-06 elements=48 start=x1 max_mut_ratio=6.901
+  start x1: Re_theta=441.1796 H=1.559115 settled=True max_mut_ratio=6.901
+  start x10: Re_theta=441.1796 H=1.559115 settled=True max_mut_ratio=6.901
+  kap_inf=2.25e-08 kap_change=2.8e-11 domain_change=4.5e-08
+annulus_x: Cf_inner=0.01115798 Cf_outer=0.006271792 settled=True
+  converged=True refine_change=4.6e-07 elements=40 start=x1 max_mut_ratio=33.25
+  start x1: Cf_inner=0.01115798 Cf_outer=0.006271792 settled=True max_mut_ratio=33.25
+  start x10: Cf_inner=0.01115798 Cf_outer=0.006271792 settled=True max_mut_ratio=33.25
+channel_lo: Ub_plus=17.17609 settled=True
+  converged=True refine_change=9.1e-09 elements=40 start=x1 max_mut_ratio=15.97
+  start x1: Ub_plus=17.17609 settled=True max_mut_ratio=15.97
+  start x10: Ub_plus=17.17609 settled=True max_mut_ratio=15.97
+channel_x: Ub_plus=24.21405 settled=True
+  converged=True refine_change=6.5e-07 elements=40 start=x1 max_mut_ratio=423.5
+  start x1: Ub_plus=24.21405 settled=True max_mut_ratio=423.5
+  start x10: Ub_plus=24.21405 settled=True max_mut_ratio=423.5
+compressible_channel_x: Cf=0.007174918 settled=True
+  converged=True refine_change=7.6e-09 elements=40 start=x1 max_mut_ratio=36.94
+  start x1: Cf=0.007174918 settled=True max_mut_ratio=36.94
+  start x10: Cf=0.007174918 settled=True max_mut_ratio=36.94
+compressible_pipe_x: Cf=0.009805561 settled=True
+  converged=True refine_change=5.4e-10 elements=40 start=x1 max_mut_ratio=20.01
+  start x1: Cf=0.009805561 settled=True max_mut_ratio=20.01
+  start x10: Cf=0.009805561 settled=True max_mut_ratio=20.01
+couette_x: Cf=0.005533955 settled=True
+  converged=True refine_change=3.0e-09 elements=40 start=x1 max_mut_ratio=48.03
+  start x1: Cf=0.005533955 settled=True max_mut_ratio=48.03
+  start x10: Cf=0.005533955 settled=True max_mut_ratio=48.03
+cp_cheng_x: Retau_top=934.6401 settled=True
+  converged=True refine_change=8.2e-07 elements=40 start=x1 max_mut_ratio=158.6
+  start x1: Retau_top=934.6401 settled=True max_mut_ratio=158.6
+  start x10: Retau_top=934.6401 settled=True max_mut_ratio=158.6
+cp_cpqs_x: Retau_fpg=1342.103 settled=True
+  converged=True refine_change=4.5e-07 elements=40 start=x1 max_mut_ratio=254
+  start x1: Retau_fpg=1342.103 settled=True max_mut_ratio=254
+  start x10: Retau_fpg=1342.103 settled=True max_mut_ratio=254
+cp_flowrate_x: Retau_fixed=137.3117 Retau_moving=184.4588 settled=True
+  converged=True refine_change=1.3e-07 elements=40 start=x1 max_mut_ratio=41.8
+  start x1: Retau_fixed=137.3117 Retau_moving=184.4588 settled=True max_mut_ratio=41.8
+  start x10: Retau_fixed=137.3117 Retau_moving=184.4588 settled=True max_mut_ratio=41.8
+cp_kkh_x: Retau_fixed=464.3071 Retau_moving=290.5494 settled=True
+  converged=True refine_change=1.4e-07 elements=40 start=x1 max_mut_ratio=56.44
+  start x1: Retau_fixed=464.3071 Retau_moving=290.5494 settled=True max_mut_ratio=56.44
+  start x10: Retau_fixed=464.3071 Retau_moving=290.5494 settled=True max_mut_ratio=56.44
+curved_channel_x: Cf_convex=0.00311569 Cf_concave=0.006235885 settled=True
+  converged=True refine_change=8.1e-06 elements=40 start=x1 max_mut_ratio=265.9
+  start x1: Cf_convex=0.00311569 Cf_concave=0.006235885 settled=True max_mut_ratio=265.9
+  start x10: Cf_convex=0.00311569 Cf_concave=0.006235885 settled=True max_mut_ratio=265.9
+injection_x: Cf_blown=0.0002843076 Cf_suction=0.02239591 settled=False
+  converged=False refine_change=inf elements=40 start=x1 max_mut_ratio=60.66
+  start x1: Cf_blown=0.0002843076 Cf_suction=0.02239591 settled=False max_mut_ratio=60.66
+  start x10: Cf_blown=0.0002920881 Cf_suction=0.02309191 settled=False max_mut_ratio=55.59
+  start x0.1: Cf_blown=0.0004102564 Cf_suction=0.03241026 settled=False max_mut_ratio=3.087e-235
+open_channel_x: Ub_plus=27.22945 settled=True
+  converged=True refine_change=1.6e-07 elements=40 start=x1 max_mut_ratio=1571
+  start x1: Ub_plus=27.22945 settled=True max_mut_ratio=1571
+  start x10: Ub_plus=27.22945 settled=True max_mut_ratio=1571
+pipe_lo: Ub_plus=18.2765 lambda=0.02394991 settled=True
+  converged=True refine_change=2.6e-08 elements=40 start=x1 max_mut_ratio=58.46
+  start x1: Ub_plus=18.2765 lambda=0.02394991 settled=True max_mut_ratio=58.46
+  start x10: Ub_plus=18.2765 lambda=0.02394991 settled=True max_mut_ratio=58.46
+pipe_x: Ub_plus=31.03983 lambda=0.008303312 settled=True
+  converged=True refine_change=9.5e-07 elements=40 start=x1 max_mut_ratio=1.468e+04
+  start x1: Ub_plus=31.03983 lambda=0.008303312 settled=True max_mut_ratio=1.468e+04
+  start x10: Ub_plus=31.03983 lambda=0.008303312 settled=True max_mut_ratio=1.468e+04
+rotating_channel_x: Retau_unstable=3360.035 Retau_stable=3360.035 settled=True
+  converged=True refine_change=1.2e-07 elements=40 start=x1 max_mut_ratio=354.9
+  start x1: Retau_unstable=3360.035 Retau_stable=3360.035 settled=True max_mut_ratio=354.9
+  start x10: Retau_unstable=3360.035 Retau_stable=3360.035 settled=True max_mut_ratio=354.9
+rotating_pipe_x: lambda=0.01700274 settled=True
+  converged=True refine_change=7.2e-08 elements=40 start=x1 max_mut_ratio=258.2
+  start x1: lambda=0.01700274 settled=True max_mut_ratio=258.2
+  start x10: lambda=0.01700274 settled=True max_mut_ratio=258.2
+sink_hi: Re_theta=328.5333 H=1.674694 settled=True
+  converged=True refine_change=3.1e-06 elements=48 start=x1 max_mut_ratio=3.664
+  start x1: Re_theta=328.5333 H=1.674694 settled=True max_mut_ratio=3.664
+  start x10: Re_theta=328.5333 H=1.674694 settled=True max_mut_ratio=3.664
+  kap_inf=2.25e-08 kap_change=1.2e-09 domain_change=1.8e-07
+sink_x: Re_theta=548.4521 H=1.49696 settled=True
+  converged=True refine_change=2.0e-06 elements=48 start=x1 max_mut_ratio=9.924
+  start x1: Re_theta=548.4521 H=1.49696 settled=True max_mut_ratio=9.924
+  start x10: Re_theta=548.4521 H=1.49696 settled=True max_mut_ratio=9.924
+  kap_inf=2.25e-08 kap_change=1.4e-12 domain_change=5.8e-08
+channel_hps300: Ub_plus=18.15516 settled=True
+  converged=True refine_change=1.6e-08 elements=40 start=x1 max_mut_ratio=26.92
+  start x1: Ub_plus=18.15516 settled=True max_mut_ratio=26.92
+  start x10: Ub_plus=18.15516 settled=True max_mut_ratio=26.92
+  bulk Reynolds number 2 h U_b / nu = 10893.1 (Hunsaker et al., 401 nodes: 10889)

@@ -1,0 +1,72 @@
+
+flow          source              Re_tau   Q1    dip    at y+   Q2,%   15a,%   Q1 by spline  Q1 by total stress less -uv
+channel       Lee & Moser            543  2.369  2.324   65.3     nan    5.7        2.369         nan   (below 900, not used)
+channel       Lee & Moser           1001  2.327  2.305   68.7     nan    6.7        2.327       2.331
+channel       Lee & Moser           1995  2.318  2.300   70.8     nan    6.5        2.318         nan
+channel       Lee & Moser           5186  2.325  2.310   71.9    -9.9    5.8        2.325       2.402
+channel       Hoyas & Jimenez        547  2.376  2.330   65.4     nan    5.4        2.376       2.406   (below 900, not used)
+channel       Hoyas & Jimenez        934  2.328  2.300   68.2     nan    6.7        2.328       2.329
+channel       Hoyas & Jimenez       2004  2.323  2.305   71.0     nan    6.3        2.323       2.356
+channel       Lozano-Duran & J.     4179  2.327  2.310   71.5   -10.8    5.8        2.328       2.315
+channel       Bernardini et al.      550  2.337  2.302   68.1     nan    7.2          nan       3.112   (below 900, not used)
+channel       Bernardini et al.      999  2.300  2.278   70.4     nan    8.0          nan       3.359
+channel       Bernardini et al.     2022  2.304  2.290   75.0     nan    7.2          nan       3.238
+channel       Bernardini et al.     4107  2.318  2.304   75.7    -9.6    6.3          nan       3.236
+open channel  Pirozzoli 2023         541  2.447  2.405   64.0     nan    2.3          nan       2.425   (below 900, not used)
+open channel  Pirozzoli 2023         994  2.422  2.396   67.3     nan    2.4          nan       2.167
+open channel  Pirozzoli 2023        1996  2.423  2.402   68.4     nan    1.8          nan       2.428
+open channel  Pirozzoli 2023        3009  2.426  2.406   69.0    -9.9    1.5          nan       2.534
+open channel  Pirozzoli 2023        6010  2.432  2.414   70.1    -8.7    1.1          nan       2.346
+pipe          El Khoury et al.       550  2.448  2.377   62.5     nan    2.2        2.448       2.655   (below 900, not used)
+pipe          El Khoury et al.       999  2.372  2.331   65.9     nan    4.6        2.372       2.778
+pipe          Pirozzoli 2024         496  2.575  2.469   58.5     nan   -2.6          nan       2.600   (below 900, not used)
+pipe          Pirozzoli 2024        1132  2.462  2.419   64.7     nan    0.6          nan       2.479
+pipe          Pirozzoli 2024        1972  2.448  2.415   64.9     nan    0.8          nan       2.456
+pipe          Pirozzoli 2024        3027  2.448  2.419   65.7   -12.7    0.6          nan       2.449
+pipe          Pirozzoli 2024        6008  2.448  2.423   66.7   -10.6    0.4          nan       2.457
+pipe          Pirozzoli 2024       12055  2.452  2.428   67.0    -8.3    0.2          nan       2.453
+Couette       Pirozzoli 2014         509  2.327  2.306   70.1     nan    5.6          nan       2.300   (below 900, not used)
+Couette       Pirozzoli 2014         989  2.312  2.293   72.0     nan    6.3          nan       2.409
+Couette       Lee & Moser 2018       501  2.357  2.334   68.4     nan    4.2        2.357       2.367   (below 900, not used)
+Couette       Hoyas & Oberlack      1033  2.333  2.314   70.6     nan    5.3        2.333       2.251
+Couette       Hoyas & Oberlack      1975  2.322  2.306   72.1     nan    5.8        2.322       2.253
+layer         Schlatter & Orlu       671  2.389  2.320   62.9     nan    0.7        2.389         nan   (below 900, not used)
+layer         Schlatter & Orlu       974  2.318  2.285   67.7     nan    4.8        2.318         nan
+layer         Schlatter & Orlu      1272  2.291  2.272   72.9     nan    6.2        2.291         nan
+layer         Sillero et al.        1307  2.287  2.266   71.6     nan    6.4        2.287         nan
+layer         Sillero et al.        1571  2.290  2.273   71.6     nan    6.6        2.290         nan
+layer         Sillero et al.        1989  2.296  2.281   73.9     nan    6.9        2.296         nan
+
+BAND OF Q1 PER FLOW.  b: largest difference to an independent source, within 2% in Re_tau or interpolated in ln Re_tau inside its span; c: own second route
+channel         1001  centre 2.327  b  1.2%  c  0.2%   Bernardini et al. 2.300 (within 2%); Hoyas & Jimenez 2.328 (interpolated)
+channel         1995  centre 2.318  b  0.6%  c  0.0%   Bernardini et al. 2.304 (within 2%); Hoyas & Jimenez 2.323 (within 2%)
+channel         5186  centre 2.325  b  nan%  c  3.3%   
+pipe             999  centre 2.372  b  4.5%  c 17.1%   Pirozzoli 2024 2.479 (interpolated)
+Couette         1033  centre 2.333  b  nan%  c  3.5%   
+Couette         1975  centre 2.322  b  nan%  c  2.9%   
+layer           1307  centre 2.287  b  nan%  c  0.0%   
+layer           1571  centre 2.290  b  nan%  c  0.0%   
+layer           1989  centre 2.296  b  nan%  c  0.0%   
+open channel     994  centre 2.422  b  nan%  c 10.6%   
+open channel    1996  centre 2.423  b  nan%  c  0.2%   
+open channel    3009  centre 2.426  b  nan%  c  4.5%   
+open channel    6010  centre 2.432  b  nan%  c  3.5%   
+all flows, outliers in   n 27  Q1 2.287 to 2.462, mean 2.358, sd 0.062;  Q2 -12.7 to -8.3% (n 8)
+without the two sets     n 18  Q1 2.287 to 2.372, mean 2.316, sd 0.020;  Q2 -10.8 to -9.6% (n 3)
+the two sets alone       n  9  Q1 2.422 to 2.462, mean 2.440, sd 0.015;  Q2 -12.7 to -8.3% (n 5)
+
+PIPE AT Re_tau 1132, SAME GROUP: grid and length
+El Khoury Q1 2.448 at 550, 2.372 at 999; reference: the value at 999
+  base, 164 points   Q1 2.462  dip 2.419 at 65  by total stress less -uv 2.479  spacing at y+ 80: 5.1
+  328 points         Q1 2.494  dip 2.448 at 63  by total stress less -uv 2.508  spacing at y+ 80: 2.7
+  30R long           Q1 2.475  dip 2.429 at 63  by total stress less -uv 2.488  spacing at y+ 80: 5.1
+  45R long           Q1 2.483  dip 2.434 at 63  by total stress less -uv 2.498  spacing at y+ 80: 5.1
+  halving the spacing closes -35% of the distance to El Khoury (0.5 or more: grid effect; below 0.25: not the grid)
+  k budget of the base run: dissipation over production, whole section 0.937 (exact: 1)
+    y+    0 to   30: production less dissipation  +4.52% of the whole production;  dissipation/production 0.892
+    y+   30 to   60: production less dissipation  -0.59% of the whole production;  dissipation/production 1.051
+    y+   60 to  100: production less dissipation  -0.33% of the whole production;  dissipation/production 1.036
+    y+  100 to  300: production less dissipation  +2.24% of the whole production;  dissipation/production 0.891
+    y+  300 to 1132: production less dissipation  +0.37% of the whole production;  dissipation/production 0.966
+
+Plain log law, for scale: Q1 = 1/kappa = 2.604 (kappa 0.384), 2.564 (kappa 0.39), 2.494 (kappa 0.401), 2.439 (kappa 0.41)

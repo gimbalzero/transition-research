@@ -1,0 +1,7290 @@
+{
+ "format": "b1d-answers-1",
+ "columns": {
+  "SST": {
+   "cal_key": "SST",
+   "reference": "SST",
+   "wilcox_rough_condition": true,
+   "section8": {
+    "annulus_axial": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "compressible_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "compressible_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "couette": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "couette_poiseuille": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "curved_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "injection_suction": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "mixing_layer": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "open_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "plane_jet": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "rotating_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "rotating_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "rough_wall": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "rough_wall_transitional": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_f5t.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "round_wake": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "sink_flow": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_mms.log"
+     }
+    }
+   }
+  }
+ },
+ "answers": [
+  {
+   "row_id": "channel.Ub.Re186",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 186.33725
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.494825132376647,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.232696618086251,
+       "values": [
+        15.230239153150185,
+        15.23269661801387
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.49482513237667,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.232696618086248,
+       "values": [
+        15.230239153144316,
+        15.232696618013879
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:f3460a4faee93be5199d90dedc8e4a1598edfa0ac97e7a6943f32963ceb3a68e; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re547",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 546.73907
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 75.4319818287019,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.046633087238177,
+       "values": [
+        18.04307667481746,
+        18.04663308668091
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 75.43198182870213,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.04663308723815,
+       "values": [
+        18.04307667481698,
+        18.04663308668092
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:0c694d27daae9df500d8a7553110a41f35765ef91856f778546f8e8ce5d0d17c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re934",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 933.96381
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 132.57798568305412,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.40970329203251,
+       "values": [
+        19.405706749727667,
+        19.40970329181026
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 132.57798568305387,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.409703292032493,
+       "values": [
+        19.40570674813409,
+        19.40970329181025
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:7363e4e63880735ea4fffc5f285fb9615104f9cce3869fe0ee34b584102c9f31"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re2004",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 2004.3044
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 290.82836900858285,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.334814827970764,
+       "values": [
+        21.33000328617336,
+        21.334814827757278
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 290.8283690085827,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.334814827970764,
+       "values": [
+        21.33000328607433,
+        21.33481482775727
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:77b395ff08c3d4f91f09008fd73be6daaf5c672b80f8f5b2f8c5a5d9890f5a72"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re4179",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 4178.88
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 612.7404093562818,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.16259785425498,
+       "values": [
+        23.157013154832555,
+        23.16259785404915
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 612.7404093562828,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.162597854254972,
+       "values": [
+        23.157013154832544,
+        23.16259785404915
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8766901e3ba4c35a73285b9ed752d52d7c5cbbeb1fa1565ffac875aa7eadf800"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re496",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 17000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 62.71474855692442,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.737550363125862,
+       "values": [
+        16.73449104745599,
+        16.737550363124157
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 62.71474855692439,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.737550363125866,
+       "values": [
+        16.73449104746356,
+        16.737550363124157
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:e602d1b794bc14508c7b4df4c6c59ca7fba165de3a886ca0487f924ea09e063d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re1132",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 44000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 149.96996007849003,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.924247544265057,
+       "values": [
+        18.92020079853421,
+        18.924247544264183
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 149.96996007849012,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.92424754426506,
+       "values": [
+        18.9202007985409,
+        18.924247544264183
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:5e3d67fc863399925efea73627017445326f5f534c751b7ba8687051a44fd1d0"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re1972",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 82500.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 265.43021310222196,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.349697182971042,
+       "values": [
+        20.34548575609844,
+        20.349697182970157
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 265.4302131022216,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.349697182971045,
+       "values": [
+        20.345485756102473,
+        20.34969718297016
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:62866a908687c7e7452d95bf5d8cd833e31bab882e8c0cbbcc882724b302b324"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re3027",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.3331606231254,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.426247679789345,
+       "values": [
+        21.421253232939204,
+        21.42624767978837
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.33316062312537,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.42624767978934,
+       "values": [
+        21.421253232182455,
+        21.426247679788386
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:f9d700b24690e1fc44d7ccb4e2bfb3d40d0156853df733c3157594a02e0eea81"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re6008",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 285000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 817.909415656982,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.137958809059825,
+       "values": [
+        23.132771675603863,
+        23.137958802121076
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 817.9094156569828,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.137958809059825,
+       "values": [
+        23.132771675603763,
+        23.137958802121087
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:afb0ae39e9991de91f224cd8b4d604bd5d8e792e00daed1f167975df9d97e62b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re12055",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 612000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1641.2561452692694,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.852116993301895,
+       "values": [
+        24.84602070224991,
+        24.852116993300683
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1641.2561452692726,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.852116993301884,
+       "values": [
+        24.846020702338148,
+        24.852116993300672
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:db86cf1fae3fd6e11ba7e8e2fbfe1496705e2955fe6d03a9bcd871ca4ac60c09"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.4af",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 74345.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 241.51220118964181,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019772894971966947,
+       "values": [
+        0.019781117572059508,
+        0.019772894971968494
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 241.5122011896417,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019772894971966947,
+       "values": [
+        0.019781117572657936,
+        0.019772894971968484
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:eeafeede2dd1e62853ad619fb585d044ac36f56f7515edac0713839d06474e34"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.8f",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 233970.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 683.5972122325146,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015531573370921564,
+       "values": [
+        0.015538635936635351,
+        0.015531573370922796
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 683.597212232515,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015531573370921573,
+       "values": [
+        0.015538635936627842,
+        0.015531573370922792
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:a3cbe13ad65ce06d55d69778f1184321c8068f4f78cc31dcb2ec523543d15067"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.11f",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 536930.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1456.4455875495626,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01326419060848325,
+       "values": [
+        0.01327057519319234,
+        0.013264190608484425
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1456.4455875495603,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.013264190608483242,
+       "values": [
+        0.013270575193191698,
+        0.01326419060848443
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8668b2e8b4481fa42a412472d87537097e82230d0149b5e09834bf3ff4044171"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.14f",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 1346200.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3376.9408469757104,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011287922801923988,
+       "values": [
+        0.011293462052134823,
+        0.011287922801925128
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3376.9408469757095,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011287922801923988,
+       "values": [
+        0.01129346205213247,
+        0.011287922801925131
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8ef73893c893eb4c452722a6d8925a4db0e719f818beef7ebeb51b97aca65fa2"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.18f",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 4462200.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 10176.840947294391,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009305762737183452,
+       "values": [
+        0.0093105948902835,
+        0.009305762737184082
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 10176.840947294411,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009305762737183455,
+       "values": [
+        0.009310594890284102,
+        0.009305762737184082
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:a5481a900bfa49e91f87a06459d633472732b197bf177768fef3e03897364314"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.21f",
+   "column": "SST",
+   "inputs": {
+    "Re_D": 10314000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22103.85899041998,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008210501553728558,
+       "values": [
+        0.008215107862809682,
+        0.008210501553728046
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22103.858990419933,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008210501553728562,
+       "values": [
+        0.008215107862948923,
+        0.008210501553728053
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:a812d18d56abc424d19ae7d6bb87083aef5acee6519666a5eaf9d516949620f0"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00021
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re181",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 2850.1394
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.589694711019256,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.24231142045446,
+       "values": [
+        15.239919129080644,
+        15.242311420425827
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.589694711019245,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.242311420454456,
+       "values": [
+        15.239919129119608,
+        15.242311420425827
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:d60eb6b8d122953b6031bf102f49b1baace9657ba312c7ded0fb5e0418b36a3d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re541",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 10000.0557
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 76.38527253704883,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.076545552779173,
+       "values": [
+        18.073204876355142,
+        18.076545537423648
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 76.38527253704886,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.076545552779166,
+       "values": [
+        18.073204876401984,
+        18.076545537423645
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:31ed837907736ecc644c3360e79e2ef3c0677e530302a02de6e828189cac8817"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re994",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 19999.505868721935
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 145.10721329698663,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.63055934616246,
+       "values": [
+        19.626850731593688,
+        19.630559346161135
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 145.10721329698654,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.630559346162467,
+       "values": [
+        19.626850731599628,
+        19.63055934616114
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8d4a75ac734ec0636e5e2914bcec4f20d19fb49a0a269d65599605289d741df7"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re1996",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 43650.0156
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 296.3381144388733,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.38089245232575,
+       "values": [
+        21.376638693716583,
+        21.380892452324492
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 296.3381144388741,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.380892452325746,
+       "values": [
+        21.376638693711993,
+        21.380892452324478
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:b74e584461fe1ff4fe634fc83ca90812d17ebe75b2b417347170c02f072f0369"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re3009",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 68600.1094
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 447.59734324936807,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.392531467291683,
+       "values": [
+        22.387761664916354,
+        22.392531467290432
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 447.5973432493668,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.392531467291693,
+       "values": [
+        22.387761664908886,
+        22.39253146729044
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c8bb054a9744c914ad8ec9d390b66aeebf27a1ec54097334ac8f21bf1358279d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re6010",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 147999.844
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 902.879785035903,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.112392341449848,
+       "values": [
+        24.107179211936405,
+        24.11239234144836
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 902.8797850358993,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.11239234144984,
+       "values": [
+        24.10717921192234,
+        24.112392341448377
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:dc678868168b39895623ef22fd77a4fcbaaadf1ca3ec8f7d5621a871700ed6ed"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-05
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0244",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 27.63096611556567,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019457659179368782,
+       "values": [
+        0.019475294451891976,
+        0.01945765917936941
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 27.630966115565688,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019457659179368775,
+       "values": [
+        0.01947529445173474,
+        0.019457659179369403
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:54c15f67ed26bba5cfbf37048062af91c67878ad2813ceb6e1cee61cf29b6370"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0476",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.962684463323995,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015582016808840157,
+       "values": [
+        0.015596198287792011,
+        0.015582016808840606
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.962684463323964,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015582016808840153,
+       "values": [
+        0.015596198287606684,
+        0.015582016808840611
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:3cd3c3297dd8302fcc7037ddf94e48310111c5e4773205ece385dd74d7d39e41"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.111",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.821390789124887,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012476959785245347,
+       "values": [
+        0.01248651801085672,
+        0.012476959785245757
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.821390789124905,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012476959785245347,
+       "values": [
+        0.012486518010720375,
+        0.012476959785245762
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:2e682e7e9c4fe824ba4c4e9b26f93948a8582860d79a782ff61356e4ae434772"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.2",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.34472290862253,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011055181863483234,
+       "values": [
+        0.011063498911714693,
+        0.011055181863483888
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.344722908622558,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011055181863483232,
+       "values": [
+        0.011063498911607255,
+        0.011055181863483893
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:23c9bb030c117b5e4702ce0f50f7918539574a4937b1174c074215fef027b6a9"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.5",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.339952417702186,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009621673754720434,
+       "values": [
+        0.009628633494928698,
+        0.00962167375472105
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.339952417702193,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009621673754720433,
+       "values": [
+        0.009628633494783214,
+        0.00962167375472105
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:44788025fbcf2833e1b575b49187a43a2aa5c1eb0a0bbe1790f3d9328e20586f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.99",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.703461516757677,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008983151206773511,
+       "values": [
+        0.008988672973414887,
+        0.008983151206774299
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.703461516757677,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008983151206773511,
+       "values": [
+        0.008988672973381939,
+        0.008983151206774299
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:6b263375182710126d82dc33ca52ca966ab689f20eed875b86fd7ea82fa11f26"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0244",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 27.63096611556567,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00811899516614432,
+       "values": [
+        0.008123267182993235,
+        0.008118995166149652
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 27.630966115565688,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008118995166144316,
+       "values": [
+        0.008123267182984709,
+        0.008118995166149655
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:54c15f67ed26bba5cfbf37048062af91c67878ad2813ceb6e1cee61cf29b6370"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0476",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.962684463323995,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008178560167005074,
+       "values": [
+        0.00818310636561866,
+        0.008178560167005524
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.962684463323964,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008178560167005081,
+       "values": [
+        0.008183106365591193,
+        0.008178560167005517
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:3cd3c3297dd8302fcc7037ddf94e48310111c5e4773205ece385dd74d7d39e41"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.111",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.821390789124887,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008255630569994803,
+       "values": [
+        0.008260585192169916,
+        0.008255630569995362
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.821390789124905,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008255630569994808,
+       "values": [
+        0.008260585192142967,
+        0.008255630569995374
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:2e682e7e9c4fe824ba4c4e9b26f93948a8582860d79a782ff61356e4ae434772"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.2",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.34472290862253,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00833609546844034,
+       "values": [
+        0.008341069473008366,
+        0.008336095468441003
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.344722908622558,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008336095468440342,
+       "values": [
+        0.008341069472992606,
+        0.008336095468441008
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:23c9bb030c117b5e4702ce0f50f7918539574a4937b1174c074215fef027b6a9"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.5",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.339952417702186,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008593101120587395,
+       "values": [
+        0.008598617079999113,
+        0.0085931011205881
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.339952417702193,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008593101120587395,
+       "values": [
+        0.008598617079972157,
+        0.0085931011205881
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:44788025fbcf2833e1b575b49187a43a2aa5c1eb0a0bbe1790f3d9328e20586f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.99",
+   "column": "SST",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.703461516757677,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00896872225761872,
+       "values": [
+        0.008974193013708439,
+        0.00896872225761947
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.703461516757677,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008968722257618725,
+       "values": [
+        0.008974193013676121,
+        0.00896872225761947
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:6b263375182710126d82dc33ca52ca966ab689f20eed875b86fd7ea82fa11f26"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re170",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 3000.018409551063
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 38.73991465151719,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006100201209289295,
+       "values": [
+        0.006101557261146916,
+        0.006100201209293476
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 38.73991465151723,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006100201209289289,
+       "values": [
+        0.006101557261381467,
+        0.00610020120929348
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:e847d4ba89a2cf8acea420eb4baf5acb2db85e6343a08d8d3964f9192c642bb6"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re258",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 4800.046092788962
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 60.616519378132566,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005444884421216731,
+       "values": [
+        0.005446196643613936,
+        0.005444884421217624
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 60.6165193781326,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005444884421216725,
+       "values": [
+        0.0054461966438502235,
+        0.005444884421217629
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:3cb52e7a4adaef21ce844c170096a7d3d81c0d52f6cb7504e2668ef7836636bc"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re509",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 10000.04137003665
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 120.3025477588402,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004619295698319536,
+       "values": [
+        0.004620529463412472,
+        0.004619295698320257
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 120.30254775884016,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004619295698319533,
+       "values": [
+        0.004620529463396346,
+        0.0046192956983202565
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:2d109a1ef402f81b7317b8a2fd37e51761117c3da6d2f6deca48f97b86e52b77"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re989",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 21333.346802461325
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 241.98084089348154,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0039515988233291615,
+       "values": [
+        0.003952715493845784,
+        0.003951598823329906
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 241.98084089348126,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003951598823329157,
+       "values": [
+        0.00395271549378552,
+        0.00395159882332991
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:7eeeb9e734affc516d7d9d822dbf6b0d6f50c316b3ba8dc6a47a65806dbf8aa6"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re1033",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 22470.005415362106
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 253.80778196500108,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003911266462614208,
+       "values": [
+        0.0039123510727539675,
+        0.003911266462614795
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 253.8077819650019,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0039112664626142135,
+       "values": [
+        0.0039123510728161235,
+        0.003911266462614796
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ea7335e5dbfc9dd011c9af1ad9de7f26008b42481f748e193ff752b3ae8ac441"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re1975",
+   "column": "SST",
+   "inputs": {
+    "Re_c": 46737.603823639976
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 497.20952535361977,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0034021764113028605,
+       "values": [
+        0.0034031851734599864,
+        0.0034021764113038497
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 497.2095253536192,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0034021764113028657,
+       "values": [
+        0.003403185173522362,
+        0.0034021764113038497
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:10c1a5d7028279d86c7e1052e3dead692db0bbeb71b296b8ac17dc13d463a865"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00011
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP1",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.058316225165534,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 147.38820206075485,
+       "values": [
+        147.39249155358482,
+        147.38820205600416
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.058316225165502,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 147.38820206075488,
+       "values": [
+        147.3924915534832,
+        147.38820205600416
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:4070ba0618bbb1b5c1d1e3a7b515c3834158323ed6315ae53e24073c069c3da8"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP2",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.48832321783996,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.0493466066327,
+       "values": [
+        152.05721069950405,
+        152.0493465999516
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.488323217839955,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.0493466066327,
+       "values": [
+        152.05721069999754,
+        152.04934659995163
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:14e2604428744a54bd88318d36275d9ee60d215e2b9a233716094e64ed079a3d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP3",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.502877872312045,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.22530733889016,
+       "values": [
+        152.2354004094767,
+        152.22530733260987
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.50226053224595,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.2228353238485,
+       "values": [
+        152.2253073381022,
+        152.22283532341953
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8ac3a5548b30b6cab1693ee135cee2a674f7762baf0e9064d39241770195e309"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP1",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.058316225165534,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 79.999486830983,
+       "values": [
+        79.99158351551557,
+        79.99948682928928
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.058316225165502,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 79.999486830983,
+       "values": [
+        79.9915835154562,
+        79.99948682928928
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:4070ba0618bbb1b5c1d1e3a7b515c3834158323ed6315ae53e24073c069c3da8"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP2",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.48832321783996,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 52.989698964629405,
+       "values": [
+        52.967128232543644,
+        52.989698957977154
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.488323217839955,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 52.989698964629405,
+       "values": [
+        52.96712823306734,
+        52.989698957977154
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:14e2604428744a54bd88318d36275d9ee60d215e2b9a233716094e64ed079a3d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP3",
+   "column": "SST",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.50226053224593,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 27.716572766810998,
+       "values": [
+        27.702992700297077,
+        27.71657276555797
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.50226053224595,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 27.716572766810998,
+       "values": [
+        27.702992714138286,
+        27.71657276555797
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:8ac3a5548b30b6cab1693ee135cee2a674f7762baf0e9064d39241770195e309"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.poiseuille_type",
+   "column": "SST",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.697869186927772,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 155.41982675855363,
+       "values": [
+        155.4909420676485,
+        155.41982675879333
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.697869186927857,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 155.41982675855377,
+       "values": [
+        155.490942069856,
+        155.41982675879342
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:9f26738f401ad80158b43825ee7a75b1f6dd9ae4e1aa7018beda98a99c84bc62"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.intermediate_type",
+   "column": "SST",
+   "inputs": {
+    "Re_q": 5020.0,
+    "Re_w": 5940.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.055162027174024,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 149.62268780693375,
+       "values": [
+        149.66400229547978,
+        149.62268780695356
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.055162027174095,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 149.62268780693375,
+       "values": [
+        149.66400229701583,
+        149.62268780695365
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:14aa68e670e73bf5dc7416353442de13929752c840872eb03225063552e39033"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
+   "column": "SST",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.17917401042442,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 135.89672645506087,
+       "values": [
+        135.9300581983825,
+        135.8967264550625
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.17917401042441,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 135.8967264550609,
+       "values": [
+        135.9300582035823,
+        135.89672645506252
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:b820d35d5e00098ff89eceac4363c0a18a6fc239ee46453bec6974d3eb915b01"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.poiseuille_type",
+   "column": "SST",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.697869186927772,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 81.59709701516734,
+       "values": [
+        81.62827399756596,
+        81.59709701530687
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.697869186927857,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 81.59709701516734,
+       "values": [
+        81.62827399933882,
+        81.59709701530687
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:9f26738f401ad80158b43825ee7a75b1f6dd9ae4e1aa7018beda98a99c84bc62"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
+   "column": "SST",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.17917401042442,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 144.2288047685452,
+       "values": [
+        144.26611826291276,
+        144.22880476855926
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.17917401042441,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 144.2288047685452,
+       "values": [
+        144.2661182677572,
+        144.22880476855926
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:b820d35d5e00098ff89eceac4363c0a18a6fc239ee46453bec6974d3eb915b01"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C3000a",
+   "column": "SST",
+   "inputs": {
+    "Re_Uw_h_over_nu": 3000.0,
+    "P": 0.0044
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.97192899475126,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 279.9458391878026,
+       "values": [
+        279.9647891890859,
+        279.94583918778824
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.97192899475128,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 279.9458391878026,
+       "values": [
+        279.96478918959144,
+        279.94583918778824
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:9373c0696f0b4794684475d99297f3824c3eff2091bbbe62e80be8e0b454aa8d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000a",
+   "column": "SST",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003824
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 99.73296698336881,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 523.5200619048022,
+       "values": [
+        523.5591946838288,
+        523.520061904767
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 99.73296698336877,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 523.5200619048022,
+       "values": [
+        523.5591946830694,
+        523.520061904767
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:54dccfd0fc6887d756313050729688702fbd0e6424b2187e0990f06a041eb6aa"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000b",
+   "column": "SST",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003944
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 100.72744208441013,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 529.5808649224493,
+       "values": [
+        529.619966187979,
+        529.5808649224118
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 100.72744208441016,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 529.5808649224493,
+       "values": [
+        529.6199661876204,
+        529.5808649224118
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:d4f6326f01aea8feec815e15e206b04be4d1794a8732089de94778fcebfe6d6e"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000a",
+   "column": "SST",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0032894
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 190.82190878793307,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 975.1398761249114,
+       "values": [
+        975.2187399675679,
+        975.1398761248411
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 190.82190878793318,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 975.1398761249114,
+       "values": [
+        975.2187399668472,
+        975.1398761248411
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:aef660c23bcee3d60d96c2247411ed54a5339e51aa81400a1e57af89a87ffb40"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000b",
+   "column": "SST",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0034514
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 193.86776883949398,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 993.0979738321904,
+       "values": [
+        993.1770274790156,
+        993.0979738320365
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 193.867768839494,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 993.0979738321904,
+       "values": [
+        993.1770274791065,
+        993.0979738320365
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:382efdfb2d5d15baacd439e6401614702015ce4eb3772dd27698e70dd3355fa5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re4000",
+   "column": "SST",
+   "inputs": {
+    "Re": 4000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 55.12755102933092,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 300.0325627381612,
+       "values": [
+        300.12128273396456,
+        300.03256273816163
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 55.12755102933096,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 300.0325627381614,
+       "values": [
+        300.1212827332151,
+        300.0325627381615
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:4c623521317e0dda200b5aea19deeb85b0143589ec61b1193f7843655f78162b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re6000",
+   "column": "SST",
+   "inputs": {
+    "Re": 6000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 81.15424638002422,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 430.24953078218925,
+       "values": [
+        430.39663866238607,
+        430.24953078218755
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 81.15424638002426,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 430.2495307821893,
+       "values": [
+        430.39663866411604,
+        430.2495307821877
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:bed996ea2ac957f2d307c4c3ce1711e8867b1ac7220108142abc913e2beffefa"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00029
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.63159862867246,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.7515504112862,
+       "values": [
+        1530.1139519229873,
+        1529.751550411401
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.63159862867272,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.7515504112857,
+       "values": [
+        1530.1139519233336,
+        1529.7515504114015
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:6bb93b640d012a082013ea16a0a62cb9bc4ac2d4c184251630dfe4e5e7c0db1a"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 1715.7686944710795
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.64214244513397,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.826700434465,
+       "values": [
+        1530.4059952394512,
+        1529.8267004346774
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.64214244513352,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.8267004344652,
+       "values": [
+        1530.4059952380867,
+        1529.8267004346783
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cb1175f4cb8b43cf95e57252d26655cb151683171af49a3d00333bfcfe60607f"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2172.6518932125764
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.66125345584211,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.9620832611529,
+       "values": [
+        1531.0007679086905,
+        1529.962083261532
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.6612534558421,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.9620832611538,
+       "values": [
+        1531.0007679111088,
+        1529.9620832615324
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:50e210afe0a815c6c4508fcc8d4472d9d04e2f0693658db42ead666e51f6b774"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2447.91947521596
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.3963622024934,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.536192171791,
+       "values": [
+        1460.9089041304053,
+        1460.536192184663
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.39636220249352,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.5361921717886,
+       "values": [
+        1460.9089041304057,
+        1460.5361921846645
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c9e3a3fb0fce2b2fb203450953512d64781b157973fcd15871989a4ef8086e9c"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2574.2246812489757
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.4063870105965,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6063934135216,
+       "values": [
+        1461.1700180671955,
+        1460.6063934136293
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.40638701059643,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6063934135225,
+       "values": [
+        1461.1700180671965,
+        1460.6063934136293
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cfcf3550b29dedc1244d32b38b4bec05940a92e3236b29964572277dd5b85fc4"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2982.8936420158498
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.41047029903697,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.634504711031,
+       "values": [
+        1461.302486053142,
+        1460.6345047111647
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.41047029903717,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6345047110299,
+       "values": [
+        1461.3024860531423,
+        1460.6345047111654
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c2431fd79d2c6c20f0c926e3605bdebd304d932eb7e4dca6377ec01923e25fd6"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 3323.837497307865
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.63159862867246,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.7515504112862,
+       "values": [
+        1530.1139519229873,
+        1529.751550411401
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.63159862867272,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.7515504112857,
+       "values": [
+        1530.1139519233336,
+        1529.7515504114015
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:6bb93b640d012a082013ea16a0a62cb9bc4ac2d4c184251630dfe4e5e7c0db1a"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 1845.9611701382385
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.64214244513397,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.826700434465,
+       "values": [
+        1530.4059952394512,
+        1529.8267004346774
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.64214244513352,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.8267004344652,
+       "values": [
+        1530.4059952380867,
+        1529.8267004346783
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cb1175f4cb8b43cf95e57252d26655cb151683171af49a3d00333bfcfe60607f"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2267.452020279225
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.66125345584211,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.9620832611529,
+       "values": [
+        1531.0007679086905,
+        1529.962083261532
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 220.6612534558421,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1529.9620832611538,
+       "values": [
+        1531.0007679111088,
+        1529.9620832615324
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:50e210afe0a815c6c4508fcc8d4472d9d04e2f0693658db42ead666e51f6b774"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2528.0760082646625
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.3963622024934,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.536192171791,
+       "values": [
+        1460.9089041304053,
+        1460.536192184663
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.39636220249352,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.5361921717886,
+       "values": [
+        1460.9089041304057,
+        1460.5361921846645
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c9e3a3fb0fce2b2fb203450953512d64781b157973fcd15871989a4ef8086e9c"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 2639.857905032306
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.4063870105965,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6063934135216,
+       "values": [
+        1461.1700180671955,
+        1460.6063934136293
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.40638701059643,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6063934135225,
+       "values": [
+        1461.1700180671965,
+        1460.6063934136293
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cfcf3550b29dedc1244d32b38b4bec05940a92e3236b29964572277dd5b85fc4"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 3032.139936327618
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.41047029903697,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.634504711031,
+       "values": [
+        1461.302486053142,
+        1460.6345047111647
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 210.41047029903717,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1460.6345047110299,
+       "values": [
+        1461.3024860531423,
+        1460.6345047111654
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c2431fd79d2c6c20f0c926e3605bdebd304d932eb7e4dca6377ec01923e25fd6"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 3364.3612558530995
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 7.000000000000001e-05
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.65,
+    "N": 0.25
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.336591287219,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017426143321184875,
+       "values": [
+        0.017434669175593,
+        0.01742614332118644
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.33659128721916,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01742614332118486,
+       "values": [
+        0.017434669175588956,
+        0.01742614332118644
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:6cdf2210894c35bd1da4ab5acf2c42e15906831db1cfaef0830f5cc8575b775d"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 0.02025624546028354
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.66,
+    "N": 0.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.3398648131792,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0174264451177488,
+       "values": [
+        0.01743525603835465,
+        0.017426445117750496
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.3398648131791,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0174264451177488,
+       "values": [
+        0.01743525603921132,
+        0.017426445117750503
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:605e5475497e593d08d1a1af745e86a7bef1f7ff108dc1c8fd205ce7d2af6da1"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 0.027762920430534913
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.54,
+    "N": 1.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.341355025751,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017426649253214816,
+       "values": [
+        0.017436685306196298,
+        0.017426649253217026
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.3413550257518,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017426649253214816,
+       "values": [
+        0.017436685306196166,
+        0.017426649253217026
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:20aec43b8ad2f5954bec0e3756d084e51ddea8a6309f9d7c3c58f4578aa566b3"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 0.04601623818273015
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.64,
+    "N": 2.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.35241015633017,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0174276197398904,
+       "values": [
+        0.017439744913906846,
+        0.017427619739892885
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.35241015633085,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017427619739890394,
+       "values": [
+        0.01743974491391566,
+        0.017427619739892885
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:25a7b720e341a987c519882fa7c13009825df76c77a12181d310460ee8d27fb6"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 0.08270413568068662
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 133000.63,
+    "N": 4.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.3552420812566,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017427902382542867,
+       "values": [
+        0.017441434375245795,
+        0.01742790238254603
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 409.35524208125724,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.017427902382542878,
+       "values": [
+        0.01744143437523585,
+        0.01742790238254604
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:fd559993d23c47945557194cc5bc5bdf97eda10ed7c0a44dcb1f76a63b5cc7bd"
+   },
+   "status": "turbulent",
+   "side": {
+    "inertial_frame": 0.14771509557425538
+   },
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R10.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 351.25312076668416,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004429165718601961,
+       "values": [
+        0.004430526970245496,
+        0.004429165718600118
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 351.25312076668394,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004429165718601961,
+       "values": [
+        0.004430526970245497,
+        0.004429165718600117
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:78ad3b3b5d08681d87de90bd4ad8b8febab9e170af173e5e2cfb0fa81df482eb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R20.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 310.8850853194771,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004404403099602867,
+       "values": [
+        0.00440575740502054,
+        0.0044044030920369365
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 310.88508531947815,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004404403099602875,
+       "values": [
+        0.004405757405020542,
+        0.004404403092036959
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ae36028cb7948dd55d4d120ce2c7895847ac8b616a1fbcbd7c621fe67442b269"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R3.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 625.4126687762348,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004596085124351431,
+       "values": [
+        0.004597253909534615,
+        0.004596085124350909
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 625.4126687761617,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004596085124351428,
+       "values": [
+        0.004597253909534615,
+        0.004596085124350902
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ff1ced3625daec717b23037d4ffcaf4f0c1f33b4b321886be241870cb619e6fe"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R40.5.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 299.3582833087272,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00439045879517497,
+       "values": [
+        0.004391765125476564,
+        0.004390458795175186
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 299.35828330872755,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004390458795174979,
+       "values": [
+        0.004391765125476567,
+        0.004390458795175187
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:4fe1748b47b737e237888e2c276cf50f56f7735b573a9df29734c49d5a8e7987"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R6.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 428.3585113958042,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004456555285758383,
+       "values": [
+        0.004457900126826721,
+        0.0044565552857536665
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 428.3585113958048,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004456555285758377,
+       "values": [
+        0.004457900126826717,
+        0.004456555285753669
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:1209876ec3da568faf0b0de8fd11218f122ac69ff25011f4e323fd2b2dc9a157"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R10.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 351.25312076668416,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004388681685196475,
+       "values": [
+        0.004390037294566366,
+        0.004388681685198228
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 351.25312076668394,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004388681685196476,
+       "values": [
+        0.004390037294566369,
+        0.004388681685198228
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:78ad3b3b5d08681d87de90bd4ad8b8febab9e170af173e5e2cfb0fa81df482eb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R20.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 310.8850853194771,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004366569790750808,
+       "values": [
+        0.004367900018962682,
+        0.004366569790581508
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 310.88508531947815,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004366569790750811,
+       "values": [
+        0.004367900018962682,
+        0.004366569790581512
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ae36028cb7948dd55d4d120ce2c7895847ac8b616a1fbcbd7c621fe67442b269"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R3.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 625.2778805994302,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005245429269463839,
+       "values": [
+        0.005249789163296636,
+        0.005245429269465339
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 625.2778805994291,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005245429269463837,
+       "values": [
+        0.005249789163326739,
+        0.005245429269465337
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ff1ced3625daec717b23037d4ffcaf4f0c1f33b4b321886be241870cb619e6fe"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R40.5.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 299.3582833087272,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004369403506939073,
+       "values": [
+        0.004370726515964168,
+        0.004369403506939381
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 299.35828330872755,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004369403506939073,
+       "values": [
+        0.004370726515964172,
+        0.00436940350693938
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:4fe1748b47b737e237888e2c276cf50f56f7735b573a9df29734c49d5a8e7987"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R6.Re87000",
+   "column": "SST",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 428.3585113958042,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0044986482980632235,
+       "values": [
+        0.0044999012211868585,
+        0.004498648298067905
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 428.3585113958048,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004498648298063225,
+       "values": [
+        0.004499901221186856,
+        0.004498648298067913
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:1209876ec3da568faf0b0de8fd11218f122ac69ff25011f4e323fd2b2dc9a157"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0006
+   }
+  },
+  {
+   "row_id": "injection.Cf_blown",
+   "column": "SST",
+   "inputs": {
+    "Re_m": 4357.0,
+    "v0_over_Um": 0.003443
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.42464162038044,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005762114914069965,
+       "values": [
+        0.005766673189552968,
+        0.0057621149140711465
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.424641620380438,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005762114914069969,
+       "values": [
+        0.005766673189467626,
+        0.005762114914071146
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:46843009f0d139361a477b77ccd6b19cde409a487f41ae8e367514ef0ff2c89e"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "injection.Cf_suction",
+   "column": "SST",
+   "inputs": {
+    "Re_m": 4357.0,
+    "v0_over_Um": 0.003443
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.42464162038044,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.014873934875405437,
+       "values": [
+        0.014881289534812643,
+        0.014873934875404839
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.424641620380438,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.014873934875405441,
+       "values": [
+        0.014881289534359729,
+        0.014873934875404839
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:46843009f0d139361a477b77ccd6b19cde409a487f41ae8e367514ef0ff2c89e"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk15.logRe6.006",
+   "column": "SST",
+   "inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3607.896202545568,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.022675795487980287,
+       "values": [
+        0.022697328348432536,
+        0.022675795488119186
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3607.896202545571,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.022675795487980294,
+       "values": [
+        0.02269732834843244,
+        0.022675795488119203
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:86a0f54dd8bb5d1456912e46c90883c4d1525672da9c21df98589bb536a25d6b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "column": "SST",
+   "inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3534.051727313283,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.022369502790232604,
+       "values": [
+        0.02239148657931653,
+        0.022369502790375403
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3534.0517273132878,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.022369502790232615,
+       "values": [
+        0.022391486579315157,
+        0.02236950279037541
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:139ac5a891431297bbfff702ddb998d1298953cf3b3016f46f499b4e3d5c476d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk60.logRe5.962",
+   "column": "SST",
+   "inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3217.1864862809175,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.022090672108876195,
+       "values": [
+        0.022096358605986525,
+        0.022090672108932043
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3217.1864862809257,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.02209067210887624,
+       "values": [
+        0.022096358605986525,
+        0.02209067210893209
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:f3df570b82475ce1102f305735a1cbf471afdd97b9c7cf4b6bf0a22ae7c1f33a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk126.logRe5.970",
+   "column": "SST",
+   "inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3186.222959343516,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.02088933608388304,
+       "values": [
+        0.020894824292113374,
+        0.020889336083888526
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3186.2229593435195,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.020889336083883027,
+       "values": [
+        0.02089482429211339,
+        0.02088933608388856
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:7aa1ef4f18f22d6790c1b5c4b38c732f86476abaef080a912f65329b551309b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk252.logRe5.991",
+   "column": "SST",
+   "inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3219.2343868468165,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019363089092690813,
+       "values": [
+        0.019368068204543384,
+        0.019363089092694435
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3219.234386846812,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019363089092690803,
+       "values": [
+        0.019368068204543395,
+        0.01936308909269444
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:f8351f19aedfe150fd7d82cd061d5abdf70dc16aa9fcd2c3488911b345f175bc"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_channel.dU.Retau750.kplus75",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 105.41597827716424,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.10696172497242,
+       "values": [
+        18.10283920600239,
+        18.106961737196844
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 105.41597827716478,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.10696172497242,
+       "values": [
+        18.10283920213238,
+        18.106961737196777
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 107.06931870334157,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.340391576287631,
+       "values": [
+        12.335293830014335,
+        12.340391575916385
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 107.06931870334152,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.340391576287644,
+       "values": [
+        12.3352938294527,
+        12.340391575916398
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:67bdf7748a2eac42645ccc6d399b3b575ccc15eba54f0eecbd35f461cc63d56b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "rough_channel.dU.Retau1000.kplus100",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 142.33102134588393,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.83543587043172,
+       "values": [
+        18.831404289122727,
+        18.83543587025975
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 142.3310213458837,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.83543587043172,
+       "values": [
+        18.831404288690912,
+        18.83543587025975
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 144.17357964877843,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.684534259106503,
+       "values": [
+        12.678617775939422,
+        12.684534258834239
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 144.17357964877857,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.684534259106503,
+       "values": [
+        12.678617776049803,
+        12.68453425883424
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:5f808e305d1e295f280f51a57c422d5ae5fd6a60403c2124f44163c10a7047d6"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15A",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5958.434533922114
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 18.67217459272091,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009444127617143175,
+       "values": [
+        0.009445834829034126,
+        0.009444127617127002
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 18.672174592720914,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009444127617143179,
+       "values": [
+        0.009445834828913145,
+        0.00944412761712701
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:35054d96e1d1490a56363c2855a88e8851bc6f10d18f4e655397acba69775a30"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0001
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15B",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 15147.378671363678
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 47.583324655588186,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.007263679544303391,
+       "values": [
+        0.00726539462320193,
+        0.0072636795442881565
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 47.58332465558804,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.007263679544303397,
+       "values": [
+        0.0072653946231996365,
+        0.007263679544288145
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:9d3a34f7f2f9f5a773e75243d533aa135c2fdced79d453aa6aacb5c763098525"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0001
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15C",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 33532.25697795773
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 100.9399578435619,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0059883173315251875,
+       "values": [
+        0.00598999084040728,
+        0.005988317333389587
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 100.93995784356188,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0059883173315251875,
+       "values": [
+        0.005989990840361285,
+        0.005988317333389584
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:c57e7322c070e57dc457e7e26659b9337d7b90d7a15b11b3089b4db78ac6e331"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0001
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH3",
+   "column": "SST",
+   "inputs": {
+    "M_b": 3.0,
+    "Re_b": 9656.698717834559
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.62094887518514,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009875069444216676,
+       "values": [
+        0.00987268885564794,
+        0.009875069443624896
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.620948875185153,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00987506944421669,
+       "values": [
+        0.009872688855565855,
+        0.009875069443624911
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:511093c7a065305306c6dea3bdd560251497a5a3b6ec85957bfd2b86edf7210b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.0001
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15A",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5896.784038833863
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.725303615002577,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011141504935793106,
+       "values": [
+        0.011143474583603756,
+        0.011141504934082488
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.725303615002584,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011141504935793104,
+       "values": [
+        0.011143474583268247,
+        0.011141504934082487
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cdfd7f26e5f7e6424b325943bf288d6b46e4a36b2941cd10f13534356467144d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00012
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15B",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 14594.755195356718
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 43.614994582319504,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008331160631544635,
+       "values": [
+        0.008333039654405155,
+        0.008331160631542222
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 43.614994582319405,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00833116063154463,
+       "values": [
+        0.008333039655193194,
+        0.008331160631542213
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:68505aefac7fd27805c408e93696d4e2cc37ac0f3c25324582cbffce1f5dccda"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00012
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15C",
+   "column": "SST",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 31489.174644669474
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 89.80407724801347,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006757819126324403,
+       "values": [
+        0.006759600333002166,
+        0.006757819126321327
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 89.80407724801309,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006757819126324408,
+       "values": [
+        0.006759600333005167,
+        0.006757819126321318
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:39630d9420d19aab17f7abd04d808c5b74df60cc1c030f5e9540bb5459d17906"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00012
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K1.5e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.399048467554737,
+         "Re_theta": 734.2493500785546
+        },
+        {
+         "H": 1.3990484675546746,
+         "Re_theta": 734.2493500785694
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.399142599918251,
+         "Re_theta": 733.3201197810287
+        },
+        {
+         "H": 1.3991466830768584,
+         "Re_theta": 733.2767764945031
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.548935343515403,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 733.3201197810303,
+       "values": [
+        733.5006627235157,
+        733.3201197810287
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.3990484675547372,
+         "Re_theta": 734.249350078555
+        },
+        {
+         "H": 1.3990484675546742,
+         "Re_theta": 734.2493500785702
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3991425999182507,
+         "Re_theta": 733.320119781029
+        },
+        {
+         "H": 1.399146683076858,
+         "Re_theta": 733.2767764945031
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.54893534351516,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 733.3201197810299,
+       "values": [
+        733.500662723516,
+        733.320119781029
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ad3dd3af7981f4c63b3228ca99f6f28f6789ce2bd06bdaff201146242aca446f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.5e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4715467345361295,
+         "Re_theta": 476.345398559383
+        },
+        {
+         "H": 1.471546734534483,
+         "Re_theta": 476.3453985610727
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4716826351525785,
+         "Re_theta": 475.9061868274275
+        },
+        {
+         "H": 1.471707129875828,
+         "Re_theta": 475.8139050114075
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.870551442363215,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 475.90618682742354,
+       "values": [
+        476.3453985610727,
+        475.9061868274275
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4715467345361293,
+         "Re_theta": 476.34539855938294
+        },
+        {
+         "H": 1.4715467345344835,
+         "Re_theta": 476.3453985610724
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4716826351525785,
+         "Re_theta": 475.90618682742735
+        },
+        {
+         "H": 1.4717071298758304,
+         "Re_theta": 475.8139050114011
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.870551442360291,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 475.9061868274237,
+       "values": [
+        476.3453985610724,
+        475.90618682742735
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:b167a5752a8537bbdf87997879c1209bffae3d1d776d8996c8bcb859df07aaf4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.75e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4873562540332033,
+         "Re_theta": 439.50196822349574
+        },
+        {
+         "H": 1.4873562540304857,
+         "Re_theta": 439.50196822599315
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.487510653001311,
+         "Re_theta": 439.0955392139564
+        },
+        {
+         "H": 1.4875432025196553,
+         "Re_theta": 439.0031156280749
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.356276752609268,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 439.0955392139534,
+       "values": [
+        439.50196822599315,
+        439.0955392139564
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4873562540332033,
+         "Re_theta": 439.50196822349574
+        },
+        {
+         "H": 1.4873562540304852,
+         "Re_theta": 439.50196822599304
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4875106530013107,
+         "Re_theta": 439.09553921395656
+        },
+        {
+         "H": 1.487543202519657,
+         "Re_theta": 439.00311562807167
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.356276752607338,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 439.09553921395315,
+       "values": [
+        439.50196822599304,
+        439.09553921395656
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cf9b510c3df91ee7ca6137f834c008b0aae0b3d90a2345dfac17ac982e18999c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K1.5e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.399048467554737,
+         "Re_theta": 734.2493500785546
+        },
+        {
+         "H": 1.3990484675546746,
+         "Re_theta": 734.2493500785694
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3991252251231185,
+         "Re_theta": 733.5006627235157
+        },
+        {
+         "H": 1.3991383044817396,
+         "Re_theta": 733.3384369021129
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.422047155175385,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.3991252251231097,
+       "values": [
+        1.3990484675546746,
+        1.3991252251231185
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.3990484675547372,
+         "Re_theta": 734.249350078555
+        },
+        {
+         "H": 1.3990484675546742,
+         "Re_theta": 734.2493500785702
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.399125225123118,
+         "Re_theta": 733.500662723516
+        },
+        {
+         "H": 1.399138304481739,
+         "Re_theta": 733.3384369021131
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.42204715518423,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.3991252251231092,
+       "values": [
+        1.3990484675546742,
+        1.399125225123118
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:ad3dd3af7981f4c63b3228ca99f6f28f6789ce2bd06bdaff201146242aca446f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K2.5e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4715467345361295,
+         "Re_theta": 476.345398559383
+        },
+        {
+         "H": 1.471546734534483,
+         "Re_theta": 476.3453985610727
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4716826351525785,
+         "Re_theta": 475.9061868274275
+        },
+        {
+         "H": 1.471707129875828,
+         "Re_theta": 475.8139050114075
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.870551442363215,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4716826351525858,
+       "values": [
+        1.471546734534483,
+        1.4716826351525785
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4715467345361293,
+         "Re_theta": 476.34539855938294
+        },
+        {
+         "H": 1.4715467345344835,
+         "Re_theta": 476.3453985610724
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4716826351525785,
+         "Re_theta": 475.90618682742735
+        },
+        {
+         "H": 1.4717071298758304,
+         "Re_theta": 475.8139050114011
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.870551442360291,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4716826351525854,
+       "values": [
+        1.4715467345344835,
+        1.4716826351525785
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:b167a5752a8537bbdf87997879c1209bffae3d1d776d8996c8bcb859df07aaf4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K2.75e-06",
+   "column": "SST",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4873562540332033,
+         "Re_theta": 439.50196822349574
+        },
+        {
+         "H": 1.4873562540304857,
+         "Re_theta": 439.50196822599315
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.487510653001311,
+         "Re_theta": 439.0955392139564
+        },
+        {
+         "H": 1.4875432025196553,
+         "Re_theta": 439.0031156280749
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.356276752609268,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4875106530013165,
+       "values": [
+        1.4873562540304857,
+        1.487510653001311
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4873562540332033,
+         "Re_theta": 439.50196822349574
+        },
+        {
+         "H": 1.4873562540304852,
+         "Re_theta": 439.50196822599304
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4875106530013107,
+         "Re_theta": 439.09553921395656
+        },
+        {
+         "H": 1.487543202519657,
+         "Re_theta": 439.00311562807167
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.356276752607338,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4875106530013167,
+       "values": [
+        1.4873562540304852,
+        1.4875106530013107
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:cf9b510c3df91ee7ca6137f834c008b0aae0b3d90a2345dfac17ac982e18999c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00032
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p05.pt06",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        1600,
+        3200
+       ],
+       "iteration_converged": true,
+       "nut_max": 171.8121736939623,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.045620890369346,
+       "values": [
+        20.045552803882178,
+        20.045620890578785
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        1600,
+        3200
+       ],
+       "iteration_converged": true,
+       "nut_max": 171.81217369396214,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.045620890369356,
+       "values": [
+        20.04555280388219,
+        20.045620890578796
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        1600,
+        3200
+       ],
+       "iteration_converged": true,
+       "nut_max": 172.01387831127408,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.16097595395716,
+       "values": [
+        19.161575531724093,
+        19.16097595361821
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        1600,
+        3200
+       ],
+       "iteration_converged": true,
+       "nut_max": 172.01387831127326,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.16097595395713,
+       "values": [
+        19.161575531724075,
+        19.160975953618188
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:9735a03925b43524bf817a71c1431e02e9d1a7ce2c1ea62a1ced5ea90f7ed27a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p15.pt26",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.1955066223533,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.49482762046617,
+       "values": [
+        23.49448266532688,
+        23.494827620371584
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.1955066223514,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.494827620466175,
+       "values": [
+        23.494482665326895,
+        23.494827620371588
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.5145275019827,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.0709038039054,
+       "values": [
+        22.07206947836719,
+        22.070903803993293
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.5145275019828,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.070903803905363,
+       "values": [
+        22.072069478367176,
+        22.070903803993275
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:2f8698b7d7bb113bb1eb15c4dfcd01ce0d1da1908ee58f0cf8693959ce349978"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.572149944524224,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.60286005258089,
+       "values": [
+        17.602699058632208,
+        17.602860054611522
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.57214994452438,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.602860052580848,
+       "values": [
+        17.602699058632183,
+        17.602860054611448
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.087650191021126,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.413289966444216,
+       "values": [
+        15.413869549532263,
+        15.41328996630307
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.08765019102126,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.413289966444182,
+       "values": [
+        15.413869549532265,
+        15.413289966303038
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:eee7b011b2832a5df1072ec9209afde29b079bffcc713715d5588cb465eb61c2"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 8.529698924129713,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.940051524891604,
+       "values": [
+        15.939600221508355,
+        15.940051524948673
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 8.529698924129704,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.940051524891611,
+       "values": [
+        15.939600221508366,
+        15.940051524948684
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.384214165986092,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.78367214367769,
+       "values": [
+        12.784376208053416,
+        12.783672141951586
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.384214165986066,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 12.783672143677704,
+       "values": [
+        12.784376208053411,
+        12.783672141951607
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:af516c4e54318cd03be3de1cffdfdb921023f6174cdab8336a5cb08f4c5be31a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.328746020982173,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.270988476728437,
+       "values": [
+        18.268192454276758,
+        18.27098847663474
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.32874602098189,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.27098847672844,
+       "values": [
+        18.26819245428808,
+        18.270988476634773
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 31.49016969398614,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 13.680786173356656,
+       "values": [
+        13.679030118465636,
+        13.68078617326824
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 31.490169693986147,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 13.680786173356648,
+       "values": [
+        13.679030118462686,
+        13.680786173268247
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:11629ec8353b8a1b3b76a4bdeb99a1547f6bf2afe7b8a70ee5f54948cdf5b74a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "column": "SST",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.328746020982173,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.270988476728437,
+       "values": [
+        18.268192454276758,
+        18.27098847663474
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.32874602098189,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.27098847672844,
+       "values": [
+        18.26819245428808,
+        18.270988476634773
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 31.7193378293627,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 13.105486273820855,
+       "values": [
+        13.10228210452387,
+        13.105486273572964
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 31.7193378293626,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 13.105486273820862,
+       "values": [
+        13.102282104524459,
+        13.105486273572973
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+    "script": "tools/b1d_run_rows.py record sha256:1fb7ddf434325f7e6bde52c02f2c4bf90ad443a656a9df01ee4a209d597f11e1"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00033
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+commit be45a51; cmd: /home/user/transition-research/.venv/bin/python /tmp/claude-0/s/755704392552/scratchpad/wt_run2/tools/b1d_run_rows.py shard --shard 1/3 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run2/m1 --wall-root /tmp/claude-0/s/755704392552/scratchpad/b1d-wall --free-root /tmp/claude-0/s/755704392552/scratchpad/wt_run2 --machine 1/1 --ledger /tmp/claude-0/s/755704392552/scratchpad/wt_run2/reports/turbmom_ops/b1d/runs.jsonl --run-rows --model sst --wall-only; env: OMP_NUM_THREADS=1 
+sst wall 000: written
+sst wall 002: written
+sst wall 004: written
+sst wall 006: written
+sst wall 008: written
+sst wall 010: written
+sst wall 012: written
+sst wall 014: written
+sst wall 016: written
+sst wall 018: written
+sst wall 020: written
+sst wall 022: written
+sst wall 024: written
+sst wall 026: written
+sst wall 028: written
+sst wall 030: written
+sst wall 032: written
+sst wall 034: written
+sst wall 036: written
+sst wall 038: written
+sst wall 040: written
+sst wall 042: written
+sst wall 044: written
+sst wall 046: written
+sst wall 048: written
+sst wall 050: written
+sst wall 052: written
+sst wall 054: written
+sst wall 056: written
+sst wall 058: written
+sst wall 065: written
+sst wall 067: written
+sst wall 069: written
+sst wall 071: written
+sst wall 073: written
+sst wall 075: written
+sst wall 077: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:347: RuntimeWarning: overflow encountered in multiply
+  Rp = Rp + F["u"] * pr * (1 - SINK_OMEGA_FLOOR * pr**2)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+sst wall 079: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:347: RuntimeWarning: overflow encountered in multiply
+  Rp = Rp + F["u"] * pr * (1 - SINK_OMEGA_FLOOR * pr**2)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+sst wall 081: written
+sst wall 083: written
+sst wall 085: written
+sst wall 087: written
+DONE exit 0

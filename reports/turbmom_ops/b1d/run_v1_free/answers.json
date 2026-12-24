@@ -1,0 +1,7054 @@
+{
+ "format": "b1d-answers-1",
+ "columns": {
+  "principle-c1 (version 1)": {
+   "cal_key": "principle-c1",
+   "reference": null,
+   "wilcox_rough_condition": false,
+   "section8": {
+    "annulus_axial": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "compressible_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "compressible_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "couette": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "couette_poiseuille": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "curved_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "injection_suction": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "mixing_layer": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "open_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "plane_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "rotating_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "rotating_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "rough_wall": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "rough_wall_transitional": {
+     "laminar": {
+      "result": "not done",
+      "log": null
+     },
+     "manufactured": {
+      "result": "not done",
+      "log": null
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "round_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    },
+    "sink_flow": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1_check.log"
+     }
+    }
+   }
+  }
+ },
+ "answers": [
+  {
+   "row_id": "channel.Ub.Re186",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 186.33725
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.234211715652366,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 15.581910171334783,
+       "values": [
+        15.581552879437146,
+        15.581910171334783
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.234211715652366,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 15.581910171334783,
+       "values": [
+        15.581552879437146,
+        15.581910171334783
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:b3b03955a9a30138742bb66ef4592907f8c35531db506f3f411b42c8a04f7608; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-07
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re547",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 546.73907
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.473635530277384,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.43057592465006,
+       "values": [
+        18.43003521170017,
+        18.43057592465006
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.473635530277384,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.43057592465006,
+       "values": [
+        18.43003521170017,
+        18.43057592465006
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:58b446477d665578659b4f87c1c82e654a316339f8fcd892729c8175a20d9c21"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-07
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re934",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 933.96381
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 84.91547866554399,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.80147872418359,
+       "values": [
+        19.800865742870197,
+        19.80147872418359
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 84.91547866554399,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.80147872418359,
+       "values": [
+        19.800865742870197,
+        19.80147872418359
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:9f0d8d29f82a2cb564ec39a52ec3333fdcdd7442772b54f28aee1954f77e1051"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-07
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re2004",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 2004.3044
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 182.80157414712028,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.733257886900525,
+       "values": [
+        21.73255206691306,
+        21.733257886900525
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 182.80157414712028,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.733257886900525,
+       "values": [
+        21.73255206691306,
+        21.733257886900525
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:b1e1dee2321d6ea43e8bbd85ebeabcd5ccc463e84b9baba4364f2f21d961c6c1"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-07
+   }
+  },
+  {
+   "row_id": "channel.Ub.Re4179",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 4178.88
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 381.6749041944228,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 23.57822802540875,
+       "values": [
+        23.577439153885862,
+        23.57822802540875
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 381.6749041944228,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 23.57822802540875,
+       "values": [
+        23.577439153885862,
+        23.57822802540875
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:b5c47282fb736a5598de24c9e9778ff436c059011dfe14792d89c11db185703c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-07
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re496",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 17000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 36.59099378371097,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 17.126628008303605,
+       "values": [
+        17.126182393325067,
+        17.126628008303605
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 36.59099378371097,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 17.126628008303605,
+       "values": [
+        17.126182393325067,
+        17.126628008303605
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:9589ac36d2f15633ea25045693d0039b07da049f2b284730c923496ec7847f2f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re1132",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 44000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 84.80343532857329,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.314983790250114,
+       "values": [
+        19.31442270790265,
+        19.314983790250114
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 84.80343532857329,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.314983790250114,
+       "values": [
+        19.31442270790265,
+        19.314983790250114
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:6e8fde31999e7baf57a4c92b56f2240fa8e831e2014051452cd48258608c7ad5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re1972",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 82500.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 148.4301546189421,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 20.743057048505655,
+       "values": [
+        20.742427305694758,
+        20.743057048505655
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 148.4301546189421,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 20.743057048505655,
+       "values": [
+        20.742427305694758,
+        20.743057048505655
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:4255b6494be7a8f3717dc79fb5bfa6df8a6b59bc3da648bb07083520b6d6ca4f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re3027",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68526894955698,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.824988196551022,
+       "values": [
+        21.82431064177106,
+        21.824988196551022
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68526894955698,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.824988196551022,
+       "values": [
+        21.82431064177106,
+        21.824988196551022
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:085d60a918f16c560df107037f8d75d1382fe361f52fffdd57586fde7c8a8655"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re6008",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 285000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 452.6194383204344,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 23.552243936617522,
+       "values": [
+        23.55149070672811,
+        23.552243936617522
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 452.6194383204344,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 23.552243936617522,
+       "values": [
+        23.55149070672811,
+        23.552243936617522
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:2a94949f57b0eb0285d454a8df9cf2e7672b60d18143a60a865f1fab315ddb29"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "pipe.Ub.Re12055",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 612000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 905.6901458416856,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 25.28905322923117,
+       "values": [
+        25.28822866927213,
+        25.28905322923117
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 905.6901458416856,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 25.28905322923117,
+       "values": [
+        25.28822866927213,
+        25.28905322923117
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:5e4c5ae102efaabf471be6a5980a53ad9b1f7edd6c20b6032d1f417c79f9b40a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.4af",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 74345.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 135.25415957437983,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.019023193720083927,
+       "values": [
+        0.01902432775386755,
+        0.019023193720083927
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 135.25415957437983,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.019023193720083927,
+       "values": [
+        0.01902432775386755,
+        0.019023193720083927
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:33a0b0f20d9f105794d914f435e95ba3bad63755a0b4cd95099c440201dad91d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.8f",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 233970.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 378.67740711943077,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01498600634131738,
+       "values": [
+        0.014986945463935355,
+        0.01498600634131738
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 378.67740711943077,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01498600634131738,
+       "values": [
+        0.014986945463935355,
+        0.01498600634131738
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:ec388da4b1f84cccf85db4b876b6c282affd2d1f21145e9a8e11c342e7160fae"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.11f",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 536930.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 804.0054535272875,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.012809017337094181,
+       "values": [
+        0.012809835519652065,
+        0.012809017337094181
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 804.0054535272875,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.012809017337094181,
+       "values": [
+        0.012809835519652065,
+        0.012809017337094181
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:4e23dc727cd1cf5db468093b308a2c0b195bae9d5d70fe1cf9587ccd7482dcd7"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.14f",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 1346200.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1860.4606386813011,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01090286864515088,
+       "values": [
+        0.01090357927844596,
+        0.01090286864515088
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1860.4606386813011,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01090286864515088,
+       "values": [
+        0.01090357927844596,
+        0.01090286864515088
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:26e9629607ed088c12b6ec94ab6e6d227fdc74c3cbe47bc66358669757699329"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.18f",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 4462200.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 5599.447807158767,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.008985765048580223,
+       "values": [
+        0.008986360406883387,
+        0.008985765048580223
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 5599.447807158767,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.008985765048580223,
+       "values": [
+        0.008986360406883387,
+        0.008985765048580223
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:b296437d6ec47cfbb69aa2e701db0400a726e609f4a5e135346a0b953f237fdc"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "superpipe.lambda.21f",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_D": 10314000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 12155.081669810146,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007925329016471772,
+       "values": [
+        0.00792586131657071,
+        0.007925329016471772
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 12155.081669810146,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007925329016471772,
+       "values": [
+        0.00792586131657071,
+        0.007925329016471772
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:86c6950ee17bde0f7d66df508d3bcf157f3650427fd985779b5b016f661091bd"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re181",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 2850.1394
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.937317442683911,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 15.53816196082618,
+       "values": [
+        15.537859935024297,
+        15.53816196082618
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.937317442683911,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 15.53816196082618,
+       "values": [
+        15.537859935024297,
+        15.53816196082618
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c9c23c76842a65bd43e2a0f3433ed1c3683ad8c05f740189444d08a3017484ed"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re541",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 10000.0557
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.13820840761969,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.413303505439778,
+       "values": [
+        18.412828422267342,
+        18.413303505439778
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.13820840761969,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.413303505439778,
+       "values": [
+        18.412828422267342,
+        18.413303505439778
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e5b8b130c84a74459702d1f30980dad2c6f4ca38952d8c574ca96123c01e7d6c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re994",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 19999.505868721935
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 91.05277037549497,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.977958779381623,
+       "values": [
+        19.97740418227449,
+        19.977958779381623
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 91.05277037549497,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 19.977958779381623,
+       "values": [
+        19.97740418227449,
+        19.977958779381623
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:f75721747c1d40124457a84c8a5efc68bb69af26c5d831cfb2d4cb4e82a7bb9f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re1996",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 43650.0156
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 183.13942008956045,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.73791179066621,
+       "values": [
+        21.737275788143208,
+        21.73791179066621
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 183.13942008956045,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 21.73791179066621,
+       "values": [
+        21.737275788143208,
+        21.73791179066621
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d56d733774f6d187dcdc2736b219be9366a58198645d694466f9823fc8c3304e"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re3009",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 68600.1094
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 275.1551154065167,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 22.758957844244748,
+       "values": [
+        22.758279085184526,
+        22.758957844244748
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 275.1551154065167,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 22.758957844244748,
+       "values": [
+        22.758279085184526,
+        22.758957844244748
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:fa7438bc002c741ea6eb98b2724d51658ed15d712c7d74cf4a6fc362aea82c63"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "open_channel.Ub.Re6010",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 147999.844
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 551.9229729908243,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 24.500730658316154,
+       "values": [
+        24.499974976128918,
+        24.500730658316154
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 551.9229729908243,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 24.500730658316154,
+       "values": [
+        24.499974976128918,
+        24.500730658316154
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e62e88762a859908a0036892a86a1cada4bf3a768d3c46754be84ed7c192d80c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-07
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0244",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.317653960165085,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016703058295247302,
+       "values": [
+        0.01670436606008571,
+        0.016703058295247302
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.31765396016507,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016703058295247302,
+       "values": [
+        0.01670436606008344,
+        0.016703058295247302
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0476",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.115519277647827,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.013689440814601035,
+       "values": [
+        0.01369069398348101,
+        0.013689440814601035
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.115519277647845,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.013689440814601047,
+       "values": [
+        0.013690693983479382,
+        0.013689440814601047
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.111",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.303179099628945,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.011390877718288369,
+       "values": [
+        0.0113921200280303,
+        0.011390877718288369
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.303179099628927,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.011390877718288379,
+       "values": [
+        0.011392120028029917,
+        0.011390877718288379
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.79751863890128,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.010329202840211868,
+       "values": [
+        0.010330451606389094,
+        0.010329202840211868
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.79751863888561,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.010329202840211858,
+       "values": [
+        0.010330451606389013,
+        0.010329202840220335
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.5",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.116137016822622,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.009190505259640786,
+       "values": [
+        0.009191760380572905,
+        0.009190505259640817
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.116137016822686,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.009190505259640802,
+       "values": [
+        0.009191760380572914,
+        0.009190505259640802
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.99",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "grid": 400,
+       "attempts": [
+        "held solve ruled unconverged (reports/turbmom_ops/judge/b1d_v1_held_rows.md)"
+       ],
+       "status": "unconverged"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "grid": 400,
+       "attempts": [
+        "held solve ruled unconverged (reports/turbmom_ops/judge/b1d_v1_held_rows.md)"
+       ],
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d"
+   },
+   "status": "unconverged",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0244",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.317653960165085,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007792141920545261,
+       "values": [
+        0.007793650298378597,
+        0.007792141920545261
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.31765396016507,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007792141920545254,
+       "values": [
+        0.007793650298380078,
+        0.007792141920545254
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0476",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.115519277647827,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007856608288634154,
+       "values": [
+        0.007858119724768452,
+        0.007856608288634154
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.115519277647845,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007856608288634161,
+       "values": [
+        0.007858119724769512,
+        0.007856608288634161
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.111",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.303179099628945,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00794206767341547,
+       "values": [
+        0.007943526942376317,
+        0.00794206767341547
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.303179099628927,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00794206767341547,
+       "values": [
+        0.00794352694237655,
+        0.00794206767341547
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.79751863890128,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00802748518188191,
+       "values": [
+        0.008028882919495004,
+        0.00802748518188191
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.79751863888561,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.008027485181881917,
+       "values": [
+        0.008028882919495061,
+        0.008027485181876912
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.5",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.116137016822622,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.008279969819568456,
+       "values": [
+        0.008281279110917703,
+        0.00827996981956844
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.116137016822686,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.008279969819568463,
+       "values": [
+        0.008281279110917703,
+        0.008279969819568463
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.99",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "grid": 400,
+       "attempts": [
+        "held solve ruled unconverged (reports/turbmom_ops/judge/b1d_v1_held_rows.md)"
+       ],
+       "status": "unconverged"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "grid": 400,
+       "attempts": [
+        "held solve ruled unconverged (reports/turbmom_ops/judge/b1d_v1_held_rows.md)"
+       ],
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d"
+   },
+   "status": "unconverged",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.5e-06
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re170",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 3000.018409551063
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 66.79571239979136,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.006274065751446565,
+       "values": [
+        0.006274311711512335,
+        0.006274065751446565
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 66.79571239979136,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.006274065751446565,
+       "values": [
+        0.006274311711512335,
+        0.006274065751446565
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d8669a9d1e7253f3503c0a6d5a14e06f5bf1a232fb10b3277d9f064d484dd109"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re258",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 4800.046092788962
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 101.44183468363208,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.005610234028411779,
+       "values": [
+        0.005610474005192985,
+        0.005610234028411779
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 101.44183468363208,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.005610234028411779,
+       "values": [
+        0.005610474005192985,
+        0.005610234028411779
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:1864a64ec226268b51fc007109a47b8554d69502e5a78026fda43b0a81e4d746"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re509",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 10000.04137003665
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 195.10875319867665,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004758952748476898,
+       "values": [
+        0.004759174574770031,
+        0.004758952748476898
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 195.10875319867665,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004758952748476898,
+       "values": [
+        0.004759174574770031,
+        0.004758952748476898
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:2b1f0e70e86c8f9cc87cc59a17c18c22b81d8298f5d79a62eea03e24b10e3fdc"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re989",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 21333.346802461325
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 385.0342779477322,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004062080518199716,
+       "values": [
+        0.004062282600193149,
+        0.004062080518199716
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 385.0342779477322,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004062080518199716,
+       "values": [
+        0.004062282600193149,
+        0.004062080518199716
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:a397b7c1caed6dc8286a9006197b17235107bf1a4f099ab1bcf9785d50829061"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re1033",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 22470.005415362106
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 403.4591404280188,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004019843168611453,
+       "values": [
+        0.004020044471731145,
+        0.004019843168611453
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 403.4591404280188,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004019843168611453,
+       "values": [
+        0.004020044471731145,
+        0.004019843168611453
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:50201d7fe3cf112d9f660f4863b94e777dcc945450b0d4fd590cabbed5c2a1ad"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "couette.Cf.Re1975",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_c": 46737.603823639976
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 781.953480988528,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00348598281026247,
+       "values": [
+        0.003486167680685884,
+        0.00348598281026247
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 781.953480988528,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00348598281026247,
+       "values": [
+        0.003486167680685884,
+        0.00348598281026247
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d84185d6454c96d42c3843c6d8561e62e1600d32a50d40220d02659dcfe45369"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.8e-07
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP1",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.643245712927822,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 147.898163001487,
+       "values": [
+        147.901289273583,
+        147.898163001487
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.643245712927822,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 147.898163001487,
+       "values": [
+        147.901289273583,
+        147.898163001487
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.414841832893487,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 151.52151626165156,
+       "values": [
+        151.52443315877514,
+        151.52151626165156
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.414841832893487,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 151.52151626165156,
+       "values": [
+        151.52443315877514,
+        151.52151626165156
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP3",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.99029183765112,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 152.26831894000597,
+       "values": [
+        152.27436586781576,
+        152.26831893991323
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.99029183765112,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 152.26831894000597,
+       "values": [
+        152.27436586781576,
+        152.26831893991323
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP1",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.643245712927822,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 79.05272532168378,
+       "values": [
+        79.04687616352668,
+        79.05272532168378
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.643245712927822,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 79.05272532168378,
+       "values": [
+        79.04687616352668,
+        79.05272532168378
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.414841832893487,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 54.48065812533897,
+       "values": [
+        54.47254497370102,
+        54.48065812533897
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.414841832893487,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 54.48065812533897,
+       "values": [
+        54.47254497370102,
+        54.48065812533897
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP3",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.99120957374082,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 27.473970532066836,
+       "values": [
+        27.46559752149694,
+        27.47397053257409
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.99120957374082,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 27.473970532066836,
+       "values": [
+        27.46559752149694,
+        27.47397053257409
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.poiseuille_type",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.992110792310932,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 153.4887527065042,
+       "values": [
+        153.50139015994563,
+        153.4887527065794
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.992110792310932,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 153.4887527065042,
+       "values": [
+        153.50139015994563,
+        153.4887527065794
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.intermediate_type",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_q": 5020.0,
+    "Re_w": 5940.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "200 intervals: NoSolution: no root in the search range",
+        "400 intervals: NoSolution: no root in the search range",
+        "800 intervals: NoSolution: no root in the search range",
+        "1600 intervals: NoSolution: no root in the search range",
+        "3200 intervals: NoSolution: no root in the search range",
+        "6400 intervals: NoSolution: no root in the search range",
+        "12800 intervals: NoSolution: no root in the search range",
+        "25600 intervals: NoSolution: no root in the search range"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "200 intervals: NoSolution: no root in the search range",
+        "400 intervals: NoSolution: no root in the search range",
+        "800 intervals: NoSolution: no root in the search range",
+        "1600 intervals: NoSolution: no root in the search range",
+        "3200 intervals: NoSolution: no root in the search range",
+        "6400 intervals: NoSolution: no root in the search range",
+        "12800 intervals: NoSolution: no root in the search range",
+        "25600 intervals: NoSolution: no root in the search range"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:92e1626dcd5ecbc8a5e73999c25e9214f7642916b2d64772ce04001519aed524"
+   },
+   "status": "unconverged",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 56.09059481250771,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 137.13557322330345,
+       "values": [
+        137.14269329682836,
+        137.13557322330345
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 56.09059481250771,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 137.13557322330345,
+       "values": [
+        137.14269329682836,
+        137.13557322330345
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.poiseuille_type",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.992110792310932,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 78.23968437961616,
+       "values": [
+        78.24321576324196,
+        78.23968437968328
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.992110792310932,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 78.23968437961616,
+       "values": [
+        78.24321576324196,
+        78.23968437968328
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 56.09059481250771,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 145.98880526675745,
+       "values": [
+        145.99685745602136,
+        145.98880526675745
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 56.09059481250771,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 145.98880526675745,
+       "values": [
+        145.99685745602136,
+        145.98880526675745
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C3000a",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 3000.0,
+    "P": 0.0044
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.417897651534304,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 280.458799192107,
+       "values": [
+        280.4854267593292,
+        280.458799192107
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.417897651534304,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 280.458799192107,
+       "values": [
+        280.4854267593292,
+        280.458799192107
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:3fdac8f1d72af3579611a48250397808d33f5dcdb6c3f755715549cb5a0efd8a"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000a",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003824
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 94.51841224128697,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 522.9666160763762,
+       "values": [
+        523.0127205530965,
+        522.9666160765386
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 94.51841224128697,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 522.9666160763762,
+       "values": [
+        523.0127205530965,
+        522.9666160765386
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:4cf5019ccc79b1edbb5ba1dfc02883a7835487698b6974eca9720865e2bf52f4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000b",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003944
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 94.08234140218214,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 527.5711762447226,
+       "values": [
+        527.5995168388088,
+        527.5711762447226
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 94.08234140218214,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 527.5711762447226,
+       "values": [
+        527.5995168388088,
+        527.5711762447226
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:15994733517fc5c521ba1b1fab8248d2f4ccc01557057ea9a32b0eb9f71ab10b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000a",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0032894
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "200 intervals: NoSolution: the residual changes sign only at a jump",
+        "400 intervals: NoSolution: the residual changes sign only at a jump",
+        "800 intervals: NoSolution: the residual changes sign only at a jump",
+        "1600 intervals: NoSolution: the residual changes sign only at a jump",
+        "3200 intervals: NoSolution: the residual changes sign only at a jump",
+        "6400 intervals: NoSolution: the residual changes sign only at a jump",
+        "12800 intervals: NoSolution: the residual changes sign only at a jump",
+        "25600 intervals: NoSolution: the residual changes sign only at a jump"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "200 intervals: NoSolution: the residual changes sign only at a jump",
+        "400 intervals: NoSolution: the residual changes sign only at a jump",
+        "800 intervals: NoSolution: the residual changes sign only at a jump",
+        "1600 intervals: NoSolution: the residual changes sign only at a jump",
+        "3200 intervals: NoSolution: the residual changes sign only at a jump",
+        "6400 intervals: NoSolution: the residual changes sign only at a jump",
+        "12800 intervals: NoSolution: the residual changes sign only at a jump",
+        "25600 intervals: NoSolution: the residual changes sign only at a jump"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:8e2f46542fac0ec9d903ab17a4e28d412049f55949043070ab71c43a20e0d4b8"
+   },
+   "status": "unconverged",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000b",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0034514
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 177.37085433116565,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 988.7496790189903,
+       "values": [
+        988.7925574136851,
+        988.7496790189903
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 177.37085433116565,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 988.7496790189903,
+       "values": [
+        988.7925574136851,
+        988.7496790189903
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:9e962847c4a3e7568303091c292b88cbdf061e67db3c8e500a630949bacba6f6"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re4000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re": 4000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.252709503444486,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 299.42377143375745,
+       "values": [
+        299.4313500787523,
+        299.42377143375745
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.252709503444486,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 299.42377143375745,
+       "values": [
+        299.4313500787523,
+        299.42377143375745
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:0e5bc9b755dfb22fc4a66928d2785e4bf874cc72a758fb85b5386ed5a0ca358b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re6000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re": 6000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 77.89689652129448,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 428.6093052640033,
+       "values": [
+        428.62066976781296,
+        428.6093052640033
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 77.89689652129448,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 428.6093052640033,
+       "values": [
+        428.62066976781296,
+        428.6093052640033
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:826380243261a8a6e8320b8a2c452b90c0c6565d873e6f8913e708eb2e00267e"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-06
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0573412917601,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.101732243762,
+       "values": [
+        1504.1529074178738,
+        1504.101732243762
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0573412917601,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.101732243762,
+       "values": [
+        1504.1529074178738,
+        1504.101732243762
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0536708753723,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1079208111087,
+       "values": [
+        1504.1776652937685,
+        1504.1079208111087
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0536708753723,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1079208111087,
+       "values": [
+        1504.1776652937685,
+        1504.1079208111087
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0581882987777,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1157202053294,
+       "values": [
+        1504.208868560642,
+        1504.1157202053294
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0581882987777,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1157202053294,
+       "values": [
+        1504.208868560642,
+        1504.1157202053294
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82552776838892,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9710223303673,
+       "values": [
+        1436.0770028134305,
+        1435.9710223303673
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82552776838892,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9710223303673,
+       "values": [
+        1436.0770028134305,
+        1435.9710223303673
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82726553431837,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9778422554286,
+       "values": [
+        1436.1042884887804,
+        1435.9778422554286
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82726553431837,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9778422554286,
+       "values": [
+        1436.1042884887804,
+        1435.9778422554286
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82734408887347,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9793584733604,
+       "values": [
+        1436.110355373758,
+        1435.9793584733604
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82734408887347,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9793584733604,
+       "values": [
+        1436.110355373758,
+        1435.9793584733604
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0573412917601,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.101732243762,
+       "values": [
+        1504.1529074178738,
+        1504.101732243762
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0573412917601,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.101732243762,
+       "values": [
+        1504.1529074178738,
+        1504.101732243762
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0536708753723,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1079208111087,
+       "values": [
+        1504.1776652937685,
+        1504.1079208111087
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0536708753723,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1079208111087,
+       "values": [
+        1504.1776652937685,
+        1504.1079208111087
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0581882987777,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1157202053294,
+       "values": [
+        1504.208868560642,
+        1504.1157202053294
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 137.0581882987777,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1504.1157202053294,
+       "values": [
+        1504.208868560642,
+        1504.1157202053294
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82552776838892,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9710223303673,
+       "values": [
+        1436.0770028134305,
+        1435.9710223303673
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82552776838892,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9710223303673,
+       "values": [
+        1436.0770028134305,
+        1435.9710223303673
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82726553431837,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9778422554286,
+       "values": [
+        1436.1042884887804,
+        1435.9778422554286
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82726553431837,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9778422554286,
+       "values": [
+        1436.1042884887804,
+        1435.9778422554286
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82734408887347,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9793584733604,
+       "values": [
+        1436.110355373758,
+        1435.9793584733604
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 130.82734408887347,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1435.9793584733604,
+       "values": [
+        1436.110355373758,
+        1435.9793584733604
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.8e-07
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.65,
+    "N": 0.25
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.69349205029235,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795079597256624,
+       "values": [
+        0.016796186848344066,
+        0.016795079597256624
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.69349205029235,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795079597256624,
+       "values": [
+        0.016796186848344066,
+        0.016795079597256624
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e63de99880d46f957fe7dc005e5e93803a3f2846b0c2b7078e29721d01e3ab31"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.66,
+    "N": 0.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68814948401527,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01679510732130224,
+       "values": [
+        0.01679629854815641,
+        0.01679510732130224
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68814948401527,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01679510732130224,
+       "values": [
+        0.01679629854815641,
+        0.01679510732130224
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:01cb09c24bce9384ec2fbe871d30e8ed96fa3b68aa7ec0e4e33d002a3f23b196"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.54,
+    "N": 1.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.6918354225805,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795155543469047,
+       "values": [
+        0.016796482032202815,
+        0.016795155543469047
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.6918354225805,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795155543469047,
+       "values": [
+        0.016796482032202815,
+        0.016795155543469047
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:ad0caf5fb72cc2a2c3c2687d2fcf6a9f668dbbc9aedd0e5913b5a1b0d4ad6d7d"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.64,
+    "N": 2.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.69279790591037,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795228324970792,
+       "values": [
+        0.01679678107995017,
+        0.016795228324970792
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.69279790591037,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.016795228324970792,
+       "values": [
+        0.01679678107995017,
+        0.016795228324970792
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:8a9fd68c31fa8dd3c0ce043e03a0cd92da01e819883a33aa0b09e2d26495655f"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 133000.63,
+    "N": 4.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68622364449573,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01679527426261652,
+       "values": [
+        0.01679696408420446,
+        0.01679527426261652
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 227.68622364449573,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.01679527426261652,
+       "values": [
+        0.01679696408420446,
+        0.01679527426261652
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c258a0babc1fbb305236ef0223b0d26bc7700a2f1d94ee33b61d2b85430aed30"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R10.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 222.2836798050884,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.003997217225314917,
+       "values": [
+        0.003998055606442962,
+        0.003997217225314917
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 222.28367980508807,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0039972172253149064,
+       "values": [
+        0.003998055606442973,
+        0.0039972172253149064
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R20.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 201.71190320055072,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004115162738740002,
+       "values": [
+        0.004116069856534212,
+        0.004115162738740002
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 201.7119032005514,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0041151627387400235,
+       "values": [
+        0.00411606985653423,
+        0.0041151627387399905
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R3.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 338.2513238035762,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0034735727107537426,
+       "values": [
+        0.00347420511149054,
+        0.003473572710755057
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 338.2513238036718,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0034735727107537426,
+       "values": [
+        0.003474205111489315,
+        0.0034735727107537426
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R40.5.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.82937692163435,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004175856451429511,
+       "values": [
+        0.004176803637396328,
+        0.004175856451429511
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.82937692163418,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004175856451429511,
+       "values": [
+        0.004176803637396269,
+        0.004175856451429511
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R6.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.02902933025484,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.003843629976565467,
+       "values": [
+        0.0038443940131809014,
+        0.003843629976559814
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.02902932985054,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0038436299765654634,
+       "values": [
+        0.003844394013186112,
+        0.0038436299765654634
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R10.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 222.2836798050884,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004485544571618934,
+       "values": [
+        0.004486710209597391,
+        0.004485544571618934
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 222.28367980508807,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004485544571618922,
+       "values": [
+        0.004486710209597399,
+        0.004485544571618922
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R20.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 201.71190320055072,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004359163669102055,
+       "values": [
+        0.004360234156925469,
+        0.004359163669102055
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 201.7119032005514,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004359163669102078,
+       "values": [
+        0.004360234156925469,
+        0.004359163669102032
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R3.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 338.2513238035762,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00511420283188641,
+       "values": [
+        0.005115978972195745,
+        0.005114202831885483
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 338.2513238036718,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00511420283188641,
+       "values": [
+        0.005115978972196613,
+        0.00511420283188641
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R40.5.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.82937692163435,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00429633031405414,
+       "values": [
+        0.004297358320437573,
+        0.00429633031405414
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.82937692163418,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004296330314054147,
+       "values": [
+        0.004297358320437513,
+        0.004296330314054147
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R6.Re87000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.02902933025484,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.004658757873644306,
+       "values": [
+        0.004660072844791838,
+        0.004658757873649263
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.02902932985054,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00465875787364431,
+       "values": [
+        0.004660072844787223,
+        0.00465875787364431
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 5.7e-06
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk15.logRe6.006",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:71b7b3516e3f8dd9feb564ff458ee99365e38bd05a206e61511ee4432ef98066"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:51c4b868a886393b65ff8326e8c033333909f8c791674fd8ab3faeee0a715739"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk60.logRe5.962",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:1c844bb376e43d8fe0a5b9de11ed45483fd7e75d1a9ec6828213df42a0d3820e"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk126.logRe5.970",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:87035474cc1d3950d2418ca5b346ca10575a096bbd0076283ac4760e726c6a5c"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk252.logRe5.991",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:00930576536f1f75335475c0c50d8192bb6c6f793d88c8e89e35a26b20af4ae2"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU.Retau750.kplus75",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:778d9e8a7421fa0d939c01e13522f8b8f566e842c53278682bcf1aef73994818"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU.Retau1000.kplus100",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:55e4db0546edf49352417f71090cd6c9c0bd1e67a371e8a8ae7d36a34501b055"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15A",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5958.434533922114
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 11.42951633116846,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00840175154830485,
+       "values": [
+        0.008402036493630517,
+        0.008401751548198692
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 11.42951633116846,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00840175154830485,
+       "values": [
+        0.008402036493630517,
+        0.008401751548198692
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d0fed0cc28aecb83eacd9ea8400ff79e1466fa94a777573cf3d9512d7bcb8a1b"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.8e-07
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15B",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 15147.378671363678
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.050057085360685,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00648999588086232,
+       "values": [
+        0.00649023971585266,
+        0.006489995880767995
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 30.050057085360685,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.00648999588086232,
+       "values": [
+        0.00649023971585266,
+        0.006489995880767995
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:0467be900d17c034edb4c5a5924f444c7f58b0896e1982a8686c61ee0f5be8d4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.8e-07
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15C",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 33532.25697795773
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 61.91408126012413,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.005373273840542258,
+       "values": [
+        0.005373482548641032,
+        0.005373273840407051
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 61.91408126012413,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.005373273840542258,
+       "values": [
+        0.005373482548641032,
+        0.005373273840407051
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:dca41dca70f54520b063dacc2a8a249173eaa18376b3c9864a8ac485fdeee162"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.8e-07
+   }
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH3",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 3.0,
+    "Re_b": 9656.698717834559
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 11.54396204975049,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007754875677196535,
+       "values": [
+        0.00775502406097104,
+        0.0077548756771502626
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 11.54396204975049,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007754875677196535,
+       "values": [
+        0.00775502406097104,
+        0.0077548756771502626
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:28dbfa3914a7e66f6f684456ae571382f4f3f659c73659ac1abaf8ecabc07084"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.8e-07
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15A",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5896.784038833863
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.551833524555223,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.009821460418698597,
+       "values": [
+        0.009821836847744465,
+        0.009821460418592776
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.551833524555223,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.009821460418698597,
+       "values": [
+        0.009821836847744465,
+        0.009821460418592776
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:9d5cdd8d309696003660a974086324ec5ec19bfee0d9797a6a39b1d44127f767"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.7e-07
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15B",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 14594.755195356718
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.65666968833794,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007344000450555058,
+       "values": [
+        0.007344294275896738,
+        0.0073440004504513635
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.65666968833794,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.007344000450555058,
+       "values": [
+        0.007344294275896738,
+        0.0073440004504513635
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:a745631111158fa6217406281e0dc7cf13135b41a2d20465b6aa87141c961689"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.7e-07
+   }
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15C",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 31489.174644669474
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.74119257610565,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.006000628222494699,
+       "values": [
+        0.0060008702163298466,
+        0.006000628222389291
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 49.74119257610565,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.006000628222494699,
+       "values": [
+        0.0060008702163298466,
+        0.006000628222389291
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d57c1b7a9a4503ea2be2cc7709afd0ded00fcbde28786707293e3cf1cad8b9c5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.7e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K1.5e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.522680890217009,
+         "Re_theta": 626.1992878038183
+        },
+        {
+         "H": 1.5226449071655737,
+         "Re_theta": 626.2261160115553
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.337465816968663,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 626.1992878038183,
+       "values": [
+        626.0813933634494,
+        626.1992878038183
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.522680890217009,
+         "Re_theta": 626.1992878038183
+        },
+        {
+         "H": 1.5226449071655737,
+         "Re_theta": 626.2261160115553
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.337465816968665,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 626.1992878038183,
+       "values": [
+        626.0813933634494,
+        626.1992878038183
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.5e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6312052524574188,
+         "Re_theta": 399.2146316249548
+        },
+        {
+         "H": 1.6311602040757747,
+         "Re_theta": 399.2299620625508
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.702570745288677,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 399.2146316249548,
+       "values": [
+        399.1466353808512,
+        399.2146316249548
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6312052524574188,
+         "Re_theta": 399.2146316249548
+        },
+        {
+         "H": 1.6311602040757747,
+         "Re_theta": 399.2299620625508
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.702570745288674,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 399.2146316249548,
+       "values": [
+        399.1466353808512,
+        399.2146316249548
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.75e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280899,
+         "Re_theta": 367.7618260918302
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470848,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 367.7618260918302,
+       "values": [
+        367.70083125260413,
+        367.7618260918302
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280896,
+         "Re_theta": 367.7618260918301
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470849,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 367.7618260918301,
+       "values": [
+        367.70083125260413,
+        367.7618260918301
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K1.5e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.522680890217009,
+         "Re_theta": 626.1992878038183
+        },
+        {
+         "H": 1.5226449071655737,
+         "Re_theta": 626.2261160115553
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.337465816968663,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.522680890217009,
+       "values": [
+        1.5228375280838649,
+        1.522680890217009
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.522680890217009,
+         "Re_theta": 626.1992878038183
+        },
+        {
+         "H": 1.5226449071655737,
+         "Re_theta": 626.2261160115553
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 9.337465816968665,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.522680890217009,
+       "values": [
+        1.5228375280838649,
+        1.522680890217009
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K2.5e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6312052524574188,
+         "Re_theta": 399.2146316249548
+        },
+        {
+         "H": 1.6311602040757747,
+         "Re_theta": 399.2299620625508
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.702570745288677,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6312052524574188,
+       "values": [
+        1.6314027763034238,
+        1.6312052524574188
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6312052524574188,
+         "Re_theta": 399.2146316249548
+        },
+        {
+         "H": 1.6311602040757747,
+         "Re_theta": 399.2299620625508
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.702570745288674,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6312052524574188,
+       "values": [
+        1.6314027763034238,
+        1.6312052524574188
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "sink_flow.H.K2.75e-06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280899,
+         "Re_theta": 367.7618260918302
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470848,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6535307318280899,
+       "values": [
+        1.6537344007515122,
+        1.6535307318280899
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_null": {
+        "k": null,
+        "omega": null,
+        "reason": "version 1 carries no transported quantity"
+       },
+       "ambient_sequence": null,
+       "domain_sequence": [
+        {
+         "H": 1.6535307318280896,
+         "Re_theta": 367.7618260918301
+        },
+        {
+         "H": 1.6534843169180125,
+         "Re_theta": 367.77556458823034
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 4.109117939470849,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 1.6535307318280896,
+       "values": [
+        1.6537344007515122,
+        1.6535307318280896
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.4e-07
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p05.pt06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:0a3080ee61acc2d85eeb6d1d029b9ce8b8523e621926bcd3a7dd0d873430a50a"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p15.pt26",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:c39a6d9a644e866e7085ce32cb9f9e7c702242b4ecc20b9a587b2f37ff78c854"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:971399f2cecd00d1c2c60b2bddb1921cb47427f8221c09e0346ec118a64e5e0e"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:2e2b76897cfc7c6fdff31eea3948c5d320e229710c0e9db3aafc7d8ab93bf1ba"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:d53cbe7ff6e04f47c7f71b97063458efa889656ca515622a82005df6cf473260"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1,
+       "status": "cannot run"
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2,
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+    "script": "tools/b1d_run_rows.py record sha256:04a27ad5a1fa194c98644451a897049f87a1c217868e9f2d0be44152d102104f"
+   },
+   "status": "cannot run",
+   "single_code": true
+  },
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.18137151781086788,
+        0.18137151781086788
+       ],
+       "domain_sequence": [
+        0.18137151781086788,
+        0.18137151781086788
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.06459972403034991,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.18137150178934336,
+       "values": [
+        0.18137153581110046,
+        0.18137151781086788
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.18137151781086788,
+        0.18137151781086788
+       ],
+       "domain_sequence": [
+        0.18137151781086788,
+        0.18137151781086788
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.06459972403034991,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.18137150178934336,
+       "values": [
+        0.18137153581110046,
+        0.18137151781086788
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:c4e8a2c90eb6ed9cd3056b258fed091921850e3e6a55cd2cf3920a13c0151c36; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.2e-07
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.1238982945740504,
+        0.1238982945740504
+       ],
+       "domain_sequence": [
+        0.1238982945740504,
+        0.1238982945740504
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.043702254791304226,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.123898285778896,
+       "values": [
+        0.12389858859407167,
+        0.1238982945740504
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.1238982945740504,
+        0.1238982945740504
+       ],
+       "domain_sequence": [
+        0.1238982945740504,
+        0.1238982945740504
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.043702254791304226,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.123898285778896,
+       "values": [
+        0.12389858859407167,
+        0.1238982945740504
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:41ef427a44be54440050d742d8a9ee90414af767dac8b4914f34b63faefdc6c3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1.9e-07
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06945720379473701,
+        0.06945720379473701
+       ],
+       "domain_sequence": [
+        0.06945720379473701,
+        0.06945720379473701
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05587514390977738,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06945719733201446,
+       "values": [
+        0.06945720327280393,
+        0.06945720379473701
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06945720379473701,
+        0.06945720379473701
+       ],
+       "domain_sequence": [
+        0.06945720379473701,
+        0.06945720379473701
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05587514390977738,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06945719733201446,
+       "values": [
+        0.06945720327280393,
+        0.06945720379473701
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:23e434cb20f2eaf7c7209e65ec64b55ec9535638b066413a8b4814f3a9935326"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 9.1e-08
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_wake",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "small-deficit wake"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.038112000674329155,
+        0.038112000674329155
+       ],
+       "domain_sequence": [
+        0.038112000674329155,
+        0.038112000674329155
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.034432570546907224,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.03811199801957813,
+       "values": [
+        0.03811199540759165,
+        0.038112000674329155
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.038112000674329155,
+        0.038112000674329155
+       ],
+       "domain_sequence": [
+        0.038112000674329155,
+        0.038112000674329155
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.034432570546907224,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.03811199801957813,
+       "values": [
+        0.03811199540759165,
+        0.038112000674329155
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:9cbeac2028bccd01a6e9002f15913bc5f7abe0ed19290e3504e722ae24bb9a67"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.4e-08
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06394883138537932,
+        0.06394883138537932
+       ],
+       "domain_sequence": [
+        0.06394883138537932,
+        0.06394883138537932
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012873861658499835,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06394882802622581,
+       "values": [
+        0.06395824562133218,
+        0.06394883138537932
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06394883138537932,
+        0.06394883138537932
+       ],
+       "domain_sequence": [
+        0.06394883138537932,
+        0.06394883138537932
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012873861658499835,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06394882802622581,
+       "values": [
+        0.06395824562133218,
+        0.06394883138537932
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:b2b6f692f20688b21cd520de5b866a7a59fab2f8ca2719f35eba90c029340503"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.7e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.058390540757846596,
+        0.058390540757846596
+       ],
+       "domain_sequence": [
+        0.058390540757846596,
+        0.058390540757846596
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012907286253586989,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.05839053778072663,
+       "values": [
+        0.05841781179031483,
+        0.058390540757846596
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.058390540757846596,
+        0.058390540757846596
+       ],
+       "domain_sequence": [
+        0.058390540757846596,
+        0.058390540757846596
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012907286253586989,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.05839053778072663,
+       "values": [
+        0.05841781179031483,
+        0.058390540757846596
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:65fd261d68665e4dac0cda89e865cd2723ba0ad371cad668f00d7bb05d208c53"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.7e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r09",
+   "column": "principle-c1 (version 1)",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.9
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.05810188783940098,
+        0.05810188783940098
+       ],
+       "domain_sequence": [
+        0.05810188783940098,
+        0.05810188783940098
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012909284986578477,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.058101884691716066,
+       "values": [
+        0.05813000375169421,
+        0.05810188783940098
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.05810188783940098,
+        0.05810188783940098
+       ],
+       "domain_sequence": [
+        0.05810188783940098,
+        0.05810188783940098
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012909284986578477,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.058101884691716066,
+       "values": [
+        0.05813000375169421,
+        0.05810188783940098
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "02e32b43886211952883c2d4b63f585cc50b33d9",
+    "script": "tools/b1d_run_rows.py record sha256:b3e4722870cf994276736e7e41a3fe5750340b632396bec3bb9efb53163c9fa6"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 4.7e-05
+   }
+  }
+ ]
+}

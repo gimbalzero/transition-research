@@ -1,0 +1,15 @@
+  jet m=0: dV/dy - e2 = 0,  continuity e1 + e2 + e3 = 0
+  jet m=0: dU/dx - e1 = 0, dU/dy - f' = 0
+  jet m=0: convection components differing 0
+  jet m=0: production components differing 0
+  jet m=1: dV/dy - e2 = 0,  continuity e1 + e2 + e3 = 0
+  jet m=1: dU/dx - e1 = 0, dU/dy - f' = 0
+  jet m=1: convection components differing 0
+  jet m=1: production components differing 0
+  mixing: dU/dx + eta f' = 0, dV/dy - eta f' = 0
+  mixing: convection components differing 0
+  sink: du/ds - e = 0, du/dy - f' = 0, dv/dy + e = 0, dv/ds over U_e/x = -eta*(eta*Derivative(f(eta), eta) + 2*f(eta)) (order eta)
+  sink: convection differs from 2 f r in 0 components
+  sink: omega convection - 2 f w = 0
+  sink: production components differing 0  P difference 0
+  round layer: L(L(R)) rr, tt, xx, rx = -2*rr + 2*tt | 2*rr - 2*tt | 0 | -rx

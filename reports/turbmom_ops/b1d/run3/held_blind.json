@@ -1,0 +1,136 @@
+{
+ "held": [
+  {
+   "row": "annulus_axial.Cf_i.alpha0.99",
+   "flow": "annulus_axial",
+   "model": "v1",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "held_solves": [
+    "main"
+   ],
+   "solves": {
+    "main": [
+     {
+      "start": 1,
+      "iteration_converged": true,
+      "grids": [
+       200,
+       400
+      ],
+      "tol": 1e-08,
+      "tol_tight": 1e-09
+     },
+     {
+      "start": 2,
+      "iteration_converged": true,
+      "grids": [
+       200,
+       400
+      ],
+      "tol": 1e-08,
+      "tol_tight": 1e-09
+     }
+    ]
+   },
+   "newton_correction": {
+    "main": "inf"
+   },
+   "newton_shift": {
+    "main": "inf"
+   },
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "start": 1,
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": []
+     },
+     {
+      "start": 2,
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": []
+     }
+    ]
+   }
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.99",
+   "flow": "annulus_axial",
+   "model": "v1",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "held_solves": [
+    "main"
+   ],
+   "solves": {
+    "main": [
+     {
+      "start": 1,
+      "iteration_converged": true,
+      "grids": [
+       200,
+       400
+      ],
+      "tol": 1e-08,
+      "tol_tight": 1e-09
+     },
+     {
+      "start": 2,
+      "iteration_converged": true,
+      "grids": [
+       200,
+       400
+      ],
+      "tol": 1e-08,
+      "tol_tight": 1e-09
+     }
+    ]
+   },
+   "newton_correction": {
+    "main": "inf"
+   },
+   "newton_shift": {
+    "main": "inf"
+   },
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "start": 1,
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": []
+     },
+     {
+      "start": 2,
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": []
+     }
+    ]
+   }
+  }
+ ]
+}

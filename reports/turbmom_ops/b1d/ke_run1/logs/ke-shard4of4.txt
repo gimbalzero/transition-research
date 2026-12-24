@@ -1,0 +1,20 @@
+commit c75d57e3; cmd: /usr/local/bin/python /home/user/b1d-ke-run/tools/b1d_ke_rows.py shard --shard 4/4 --out /home/user/b1d-ke-out --ledger /home/user/b1d-ke-run/reports/turbmom_ops/b1d/ke_runs.jsonl --run-rows; env: OMP_NUM_THREADS=1 
+part 003: written
+part 007: written
+part 011: written
+part 015: written
+part 019: written
+part 023: written
+part 027: written
+part 031: written
+part 035: written
+part 039: written
+part 043: written
+part 047: written
+part 051: written
+part 055: written
+part 059: written
+part 063: written
+part 067: written
+part 071: written
+DONE exit 0

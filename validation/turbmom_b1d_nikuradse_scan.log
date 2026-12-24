@@ -1,0 +1,36 @@
+scan readings 151; v* k/nu recomputed from the other columns differs by more than 0.015 in 8:
+  r/k  15.0  log Re 4.722  log(100 lambda) 0.7770  printed 2.210  computed 2.182
+  r/k  30.6  log Re 5.776  log(100 lambda) 0.6590  printed 2.814  computed 2.867
+  r/k  60.0  log Re 5.230  log(100 lambda) 0.5680  printed 1.965  computed 1.983
+  r/k 126.0  log Re 5.525  log(100 lambda) 0.4470  printed 1.943  computed 1.896
+  r/k 126.0  log Re 5.560  log(100 lambda) 0.4500  printed 1.980  computed 1.932
+  r/k 126.0  log Re 5.987  log(100 lambda) 0.4470  printed 2.164  computed 2.358
+  r/k 252.0  log Re 5.787  log(100 lambda) 0.3661  printed 1.842  computed 1.816
+  r/k 252.0  log Re 5.991  log(100 lambda) 0.3716  printed 2.000  computed 2.023
+
+wrong recognised values in the quadratic range (old = text layer, new = scan):
+  r/k  15.0  log Re 4.366 -> 4.386   log(100 lambda) 0.7720 -> 0.7720   (+0.00% in lambda)
+  r/k  15.0  log Re 4.466 -> 4.466   log(100 lambda) 0.7650 -> 0.7850   (+4.71% in lambda)
+  r/k  15.0  log Re 4.540 -> 4.540   log(100 lambda) 0.7760 -> 0.7780   (+0.46% in lambda)
+  r/k  15.0  log Re 4.590 -> 4.590   log(100 lambda) 0.7610 -> 0.7810   (+4.71% in lambda)
+  r/k  15.0  log Re 4.685 -> 4.685   log(100 lambda) 0.7610 -> 0.7810   (+4.71% in lambda)
+  r/k  15.0  log Re 5.000 -> 5.000   log(100 lambda) 0.7610 -> 0.7810   (+4.71% in lambda)
+  r/k  15.0  log Re 5.155 -> 5.155   log(100 lambda) 0.7760 -> 0.7780   (+0.46% in lambda)
+  r/k  15.0  log Re 5.265 -> 5.285   log(100 lambda) 0.7790 -> 0.7790   (+0.00% in lambda)
+  r/k  15.0  log Re 5.515 -> 5.515   log(100 lambda) 0.7610 -> 0.7810   (+4.71% in lambda)
+  r/k  15.0  log Re 5.567 -> 5.567   log(100 lambda) 0.7760 -> 0.7780   (+0.46% in lambda)
+  r/k  15.0  log Re 5.930 -> 5.930   log(100 lambda) 0.7760 -> 0.7780   (+0.46% in lambda)
+  r/k  15.0  log Re 6.006 -> 6.008   log(100 lambda) 0.7800 -> 0.7800   (+0.00% in lambda)
+  12 of 133 recognised rows are wrong; 18 rows of the range were missing from the file
+
+farthest point and rms of each r/k from its row's centre, old file and scan:
+  rough_pipe.lambda.rk15.logRe6.006      old: n 40  farthest -4.28%  mean -0.79%  rms 1.59%
+                                         new: n 52  farthest -1.83%  mean -0.26%  rms 0.67%
+  rough_pipe.lambda.rk30.6.logRe6.000    old: n 34  farthest -2.73%  mean -0.81%  rms 1.18%
+                                         new: n 35  farthest -2.73%  mean -0.79%  rms 1.17%
+  rough_pipe.lambda.rk60.logRe5.962      old: n 33  farthest -4.06%  mean -0.91%  rms 1.58%
+                                         new: n 36  farthest -4.06%  mean -0.88%  rms 1.57%
+  rough_pipe.lambda.rk126.logRe5.970     old: n 20  farthest -1.14%  mean -0.09%  rms 0.60%
+                                         new: n 22  farthest -1.14%  mean -0.12%  rms 0.59%
+  rough_pipe.lambda.rk252.logRe5.991     old: n  6  farthest -1.26%  mean -0.51%  rms 0.76%
+                                         new: n  6  farthest -1.26%  mean -0.51%  rms 0.76%

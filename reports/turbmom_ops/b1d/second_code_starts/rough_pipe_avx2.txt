@@ -1,0 +1,36 @@
+rough_pipe 5 sa: 9 perturbed attempts and one unperturbed per start
+  start x1    as is      settled                                           against the first code 0.151  [20:ok/123 40:ok/2]
+  start x1    d +5e-14  settled                                           against the first code 0.151  [20:ok/555 40:ok/2]
+  start x1    d +9e-14  settled                                           against the first code 0.151  [20:ok/98 40:ok/2]
+  start x1    d +4e-14  settled                                           against the first code 0.151  [20:ok/109 40:ok/2]
+  start x1    d +3e-14  settled                                           against the first code 0.151  [20:ok/463 40:ok/2]
+  start x1    d +1e-14  settled                                           against the first code 0.151  [20:ok/132 40:ok/2]
+  start x1    d -3e-14  settled                                           against the first code 0.151  [20:ok/132 40:ok/2]
+  start x1    d -7e-14  settled                                           against the first code 0.151  [20:ok/118 40:ok/2]
+  start x1    d -2e-15  settled                                           against the first code 0.151  [20:ok/230 40:ok/2]
+  start x1    d +3e-14  settled                                           against the first code 0.151  [20:ok/113 40:ok/2]
+  start x10   as is      settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d -2e-15  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d -5e-15  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +2e-14  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +1e-15  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +1e-14  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +4e-14  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d -7e-15  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +1e-14  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x10   d +2e-15  settled                                           against the first code 0.151  [20:ok/25 40:ok/2]
+  start x0.1  as is      settled                                           against the first code 0.151  [20:ok/190 40:ok/2]
+  start x0.1  d +8e-15  settled                                           against the first code 0.151  [20:ok/98 40:ok/2]
+  start x0.1  d -7e-14  settled                                           against the first code 0.151  [20:ok/124 40:ok/2]
+  start x0.1  d -2e-15  settled                                           against the first code 0.151  [20:ok/198 40:ok/2]
+  start x0.1  d -5e-14  settled                                           against the first code 0.151  [20:ok/647 40:ok/2]
+  start x0.1  d +4e-15  settled                                           against the first code 0.151  [20:ok/739 40:ok/2]
+  start x0.1  d +2e-15  settled                                           against the first code 0.151  [20:ok/166 40:ok/2]
+  start x0.1  d -6e-15  settled                                           against the first code 0.151  [20:ok/538 40:ok/2]
+  start x0.1  d -5e-15  settled                                           against the first code 0.151  [20:ok/110 40:ok/2]
+  start x0.1  d +5e-15  settled                                           against the first code 0.151  [20:ok/109 40:ok/2]
+start x1    settled 10
+start x10   settled 10
+start x0.1  settled 10
+first of the list to settle: x1 10
+all settled attempts apart by at most 0.0000 (units of 0.1 %)

@@ -1,0 +1,20 @@
+(a) Yin's wall cell, 400 cells, y1+ = 0.12
+Re_tau  178.1 y1+ 0.120  Cf x1e3 8.8350 (8.80, +0.40%)  Uc+ 17.5436 (17.55, -0.04%)  R11max 2.132 (2.13)  R22max 1.009 (1.01)  PASS
+Re_tau  392.2 y1+ 0.120  Cf x1e3 6.7063 (6.69, +0.24%)  Uc+ 19.5198 (19.53, -0.05%)  R11max 2.434 (2.43)  R22max 1.160 (1.16)  PASS
+Re_tau  587.2 y1+ 0.120  Cf x1e3 5.9432 (5.93, +0.22%)  Uc+ 20.5128 (20.52, -0.04%)  R11max 2.541 (2.54)  R22max 1.214 (1.22)  PASS
+published channel points inside the pass line: 3 of 3
+(b) fine-grid wall limit (to be matched by the second code)
+Re_tau  178.1  Cf x1e3 9.00395  Uc+ 17.38801  800/1600 8.6e-06
+Re_tau  392.2  Cf x1e3 6.82904  Uc+ 19.35679  800/1600 1.3e-05
+Re_tau  587.2  Cf x1e3 6.04857  Uc+ 20.34731  800/1600 1.5e-05
+Re_b 31600, Ro 0, first_cell converged True  Re_tau 1520.7 1520.7 (Yin 1523)
+Re_b 31600, Ro 0, exact      converged True  Re_tau 1531.9 1531.9 (Yin 1523)
+y+    1  TMR flat plate u+   1.000  channel   1.000  +0.02%
+y+    2  TMR flat plate u+   1.998  channel   1.997  -0.04%
+y+    5  TMR flat plate u+   4.853  channel   4.843  -0.20%
+y+   10  TMR flat plate u+   8.272  channel   8.240  -0.39%
+y+   20  TMR flat plate u+  11.316  channel  11.271  -0.40%
+y+   30  TMR flat plate u+  12.750  channel  12.703  -0.37%
+y+   50  TMR flat plate u+  14.341  channel  14.296  -0.32%
+y+  100  TMR flat plate u+  16.287  channel  16.247  -0.25%
+y+  200  TMR flat plate u+  18.110  channel  18.075  -0.19%

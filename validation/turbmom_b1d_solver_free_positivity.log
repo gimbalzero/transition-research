@@ -1,0 +1,25 @@
+B1D free shear, positivity of accepted states before any clip [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+mixing_r03  sa  start x1 : 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 8.40e-02
+mixing_r03  sa  start x10: 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 8.12e-02
+mixing_r03  kw  start x1 : 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.21e-01, omega 1.00e+00, nu_t 8.36e-02
+mixing_r03  kw  start x10: 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.21e-01, omega 1.00e+00, nu_t 8.13e-02
+mixing_r03  sst start x1 : 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.02e-01, omega 1.00e+00, nu_t 7.38e-02
+mixing_r03  sst start x10: 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.03e-01, omega 1.00e+00, nu_t 7.26e-02
+plane_jet   sa  start x1 : 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+plane_jet   sa  start x10: 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+plane_jet   kw  start x1 : 11 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.19e-01, omega 9.35e-01, nu_t 9.82e-01
+plane_jet   kw  start x10: 11 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.19e-01, omega 9.35e-01, nu_t 9.82e-01
+plane_jet   sst start x1 : 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.53e-01, omega 9.53e-01, nu_t 2.35e-01
+plane_jet   sst start x10: 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 9.52e-01, omega 9.52e-01, nu_t 3.96e-01
+round_jet   sa  start x1 : 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+round_jet   sa  start x10: 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+round_jet   kw  start x1 : 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 6.07e-01, omega 6.74e-01, nu_t 8.99e-01
+round_jet   kw  start x10: 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 6.04e-01, omega 6.72e-01, nu_t 8.98e-01
+round_jet   sst start x1 : 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 8.81e-01, omega 8.81e-01, nu_t 2.35e-01
+round_jet   sst start x10: 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 8.81e-01, omega 8.81e-01, nu_t 2.35e-01
+plane_wake  sa  start x1 : 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+plane_wake  sa  start x10: 9 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: nu_t 1.00e+00
+plane_wake  kw  start x1 : 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 1.00e+00, omega 1.00e+00, nu_t 9.93e-01
+plane_wake  kw  start x10: 12 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 1.00e+00, omega 1.00e+00, nu_t 9.93e-01
+plane_wake  sst start x1 : 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 1.00e+00, omega 1.00e+00, nu_t 6.00e-01
+plane_wake  sst start x10: 10 accepted solves; non-positive node values 0; omega nodes under the 1e-30 floor 0; smallest/ambient: k 1.00e+00, omega 1.00e+00, nu_t 6.00e-01

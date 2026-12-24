@@ -1,0 +1,20 @@
+annulus                {"alpha": 0.3, "R_b": 8000}
+    Cf_inner 0.009056829  Cf_outer 0.007464072  800/1600 7.0e-05  two starts on 400 4.4e-16  failed grids []
+annulus_thin_core      {"alpha": 0.01, "R_b": 8000}
+    Cf_inner 0.02251873  Cf_outer 0.007301391  800/1600 1.5e-04  two starts on 400 2.2e-16  failed grids []
+open_channel           {"Re_b": 30000}
+    Ub_plus 20.51318  800/1600 8.8e-06  two starts on 400 4.4e-16  failed grids []
+open_channel_high_re   {"Re_b": 500000}
+    Ub_plus 26.72209  800/1600 1.7e-05  two starts on 400 4.4e-16  failed grids []
+cp_kkh                 {"Re_w": 2200, "P": 0.0025}
+    Retau_fixed 144.4506  Retau_moving 57.74092  800/1600 3.1e-05  two starts on 400 0.0e+00  failed grids []
+cp_kkh_near_zero       {"Re_w": 2200, "P": 0.0012}
+    Retau_fixed 109.0527  Retau_moving 16.62823  800/1600 2.4e-04  two starts on 400 1.1e-16  failed grids []
+cp_flowrate            {"Re_q": 6000, "Re_w": 5000}
+    Retau_fixed 181.2136  Retau_moving 81.05419  800/1600 3.1e-05  two starts on 400 1.1e-16  failed grids []
+cp_cpqs                {"Re": 8000, "P": 0.0036}
+    Retau_fpg 679.908  800/1600 6.4e-06  two starts on 400 5.6e-16  failed grids []
+cp_cheng               {"Re": 5000}
+    Retau_top 368.6394  800/1600 2.7e-05  two starts on 400 6.7e-16  failed grids []
+injection              {"Re_m": 6000, "v_over_Um": 0.002}
+    Cf_blown 0.006442533  Cf_suction 0.01143675  800/1600 6.3e-05  two starts on 400 4.4e-16  failed grids []

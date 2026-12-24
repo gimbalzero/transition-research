@@ -1,0 +1,139 @@
+{
+ "format": "b1d-record-1",
+ "model": "sst",
+ "provenance": {
+  "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_free.py": "f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "free_shear.S.round_jet": {
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.1262028724325983,
+       0.12621876487942407,
+       0.1262228947245454,
+       0.12622406647675702
+      ]
+     },
+     {
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.12620287243259828,
+       0.12621876487942413,
+       0.1262228947245455,
+       0.12622406647675688
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "residuals": {
+    "main": [
+     {
+      "residual": 5.383022916305436e-10,
+      "scaled_residual": 8.660833823387478e-17,
+      "start": 1
+     },
+     {
+      "residual": 5.144751291652483e-10,
+      "scaled_residual": 9.000590595905501e-17,
+      "start": 2
+     }
+    ]
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.12620344510444167,
+        0.1262028724325983
+       ],
+       "domain_sequence": [
+        0.1262028724325983,
+        0.12620287178182674
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.04071904050872561,
+       "solver_status": "turbulent",
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.12621876487942396,
+       "values": [
+        0.1262028724325983,
+        0.12621876487942407
+       ]
+      },
+      {
+       "ambient_sequence": [
+        0.12620344510444167,
+        0.12620287243259828
+       ],
+       "domain_sequence": [
+        0.12620287243259828,
+        0.12620287178182668
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.040719040508725615,
+       "solver_status": "turbulent",
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.12621876487942404,
+       "values": [
+        0.12620287243259828,
+        0.12621876487942413
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.091,
+   "w": 0.12945961115199633
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T21:36:09+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "e9b9dc3dd90f",
+  "start": "2026-12-22T21:33:44+00:00"
+ },
+ "solver": "free"
+}

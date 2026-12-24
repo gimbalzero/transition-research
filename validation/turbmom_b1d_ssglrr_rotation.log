@@ -1,0 +1,13 @@
+rotating_channel {'Re_b': 40000, 'Ro': 1.6}
+    400  first Retau_unstable 375.857 Retau_stable 359.416  second Retau_unstable 375.822 Retau_stable 359.393  k/(omega nu) 49.2  shear ratio 0.767
+    800  first Retau_unstable 375.859 Retau_stable 359.419  second Retau_unstable 375.85 Retau_stable 359.413  k/(omega nu) 49.2  shear ratio 0.691
+    largest difference 9.3e-05  PASS
+rotating_channel {'Re_b': 40000, 'Ro': 2.0}
+    400  first Retau_unstable 349.369 Retau_stable 347.794  second Retau_unstable 349.349 Retau_stable 347.776  k/(omega nu) 7.83  shear ratio 0.112
+    800  first Retau_unstable 349.371 Retau_stable 347.795  second Retau_unstable 349.366 Retau_stable 347.791  k/(omega nu) 7.83  shear ratio 0.112
+    largest difference 5.8e-05  PASS
+rotating_pipe    {'Re_b': 150000, 'N': 1.4}
+    400  first lambda 0.000492838  second lambda 0.00049279  k/(omega nu) 58.9  shear ratio 0.334
+    800  first lambda 0.000492843  second lambda 0.000492831  k/(omega nu) 58.9  shear ratio 0.334
+    largest difference 9.8e-05  PASS
+all three: PASS largest 9.8e-05

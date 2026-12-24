@@ -1,0 +1,1494 @@
+{
+ "version": "B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md; grit Re_tau 180 k_s/delta: judge/b1d_f5t_grit180_amendment_gate.md)",
+ "design": "reports/turbmom_ops/b1d/SPEC.md sections 2 to 6; rows_f7_f5t.md",
+ "rows": [
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "family": "F7",
+   "flow": "plane_jet",
+   "quantity": "S",
+   "quantity_group": "free_shear.plane_jet",
+   "quantity_label": "plane jet: S = d y_1/2 / dx (y_1/2 where U = U_axis/2)",
+   "value_centre": 0.105,
+   "row_source_value": 0.1,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid",
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/free_shear_agard/SHL31_planejet.dat",
+   "primary_reference": {
+    "ref": "GutmarkWygnanski1976",
+    "dataset": "data/free_shear_agard/SHL31_planejet.dat",
+    "value": 0.1
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "GutmarkWygnanski1976",
+      "group": "Wygnanski-Gutmark",
+      "value": 0.1,
+      "where": "AGARD SHL31 header; Stanley 2002 table 2 p.389"
+     },
+     {
+      "ref": "RamaprianChandrasekhara1985",
+      "group": "Ramaprian",
+      "value": 0.11,
+      "where": "Stanley 2002 table 2 p.389"
+     },
+     {
+      "ref": "Browne1983",
+      "group": "Antonia",
+      "value": 0.104,
+      "where": "Stanley 2002 table 2 p.389"
+     },
+     {
+      "ref": "ThomasChu1989",
+      "group": "Thomas",
+      "value": 0.11,
+      "where": "Stanley 2002 table 2 p.389"
+     },
+     {
+      "ref": "HussainClark1977",
+      "group": "HussainClark",
+      "value": 0.118,
+      "where": "Stanley 2002 table 2 p.389"
+     },
+     {
+      "ref": "Stanley2002",
+      "group": "Stanley",
+      "value": 0.092,
+      "where": "Stanley 2002 table 2 p.389 and section 7"
+     }
+    ],
+    "not_admitted": []
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.12380952380952379,
+   "w_iii": null,
+   "w_c": 0.2207118027112134,
+   "w": 0.2207118027112134,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "stresses and momentum equation with u2-v2",
+     "S": 0.08182526071532259,
+     "from_centre": 0.2207118027112134
+    },
+    {
+     "route": "stresses and thin-layer momentum equation",
+     "S": 0.09881905343199239,
+     "from_centre": 0.05886615779054863
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:plane_jet)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:plane_jet)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:plane_jet)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 6 admitted values from 6 groups (0.0920 to 0.1180)",
+    "the thin-layer route gives 0.099 (stated 0.100); the full momentum balance gives 0.082 and sets w_c"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "family": "F7",
+   "flow": "round_jet",
+   "quantity": "S",
+   "quantity_group": "free_shear.round_jet",
+   "quantity_label": "round jet: S = d r_1/2 / dx (r_1/2 where U = U_axis/2)",
+   "value_centre": 0.091,
+   "row_source_value": 0.094,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid",
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/round_jet_hcg1994/profiles_lda.csv",
+   "primary_reference": {
+    "ref": "HusseinCappGeorge1994",
+    "dataset": "data/round_jet_hcg1994/profiles_lda.csv",
+    "value": 0.094
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "HusseinCappGeorge1994",
+      "group": "George",
+      "value": 0.094,
+      "where": "JFM 258 p.44; AGARD SHL30 header"
+     },
+     {
+      "ref": "PanchapakesanLumley1993",
+      "group": "Lumley",
+      "value": 0.096,
+      "where": "quoted in HCG 1994 p.66-67"
+     },
+     {
+      "ref": "WygnanskiFiedler1969",
+      "group": "WygnanskiFiedler",
+      "value": 0.086,
+      "where": "quoted in HCG 1994 p.44"
+     }
+    ],
+    "not_admitted": [
+     {
+      "ref": "HCG_stationary_wire",
+      "value": 0.102,
+      "reason": "same group; the authors show it is biased (cross-flow and rectification errors)"
+     }
+    ]
+   },
+   "wi_source": "partial, not used: HCG 1994 p.38 'sampling error for the mean of approximately 3 % at the outermost radial location and 0.7% at the centreline'; p.53: momentum flux recovered to 3 % (LDA). Neither is an uncertainty of S.",
+   "w_i": 0.0,
+   "w_ii": 0.05494505494505499,
+   "w_iii": null,
+   "w_c": 0.12945961115199633,
+   "w": 0.12945961115199633,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "stresses and momentum equation with u2-v2",
+     "S": 0.09098871089167404,
+     "from_centre": 0.00012405613545007666
+    },
+    {
+     "route": "stresses and thin-layer momentum equation",
+     "S": 0.10278082461483166,
+     "from_centre": 0.12945961115199633
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:round_jet)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:round_jet)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:round_jet)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 3 admitted values from 3 groups (0.0860 to 0.0960)",
+    "the full momentum balance gives 0.091 (stated 0.094); the thin-layer form, which the scored equations use, gives 0.103 and sets w_c"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "family": "F7",
+   "flow": "plane_wake",
+   "quantity": "S",
+   "quantity_group": "free_shear.plane_wake",
+   "quantity_label": "plane wake (small deficit): S = (U_inf/u_s) d y_1/2 / dx, u_s the centre-line deficit, limit u_s/U_inf -> 0",
+   "value_centre": 0.08128205128205128,
+   "row_source_value": 0.06,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake",
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/plane_wake_moser1998/README.md",
+   "primary_reference": {
+    "ref": "MoserRogersEwing1998_unforced",
+    "dataset": "data/plane_wake_moser1998/README.md",
+    "value": 0.06
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "MoserRogersEwing1998_unforced",
+      "group": "Illinois",
+      "value": 0.06,
+      "where": "TAM829 section 3.2: beta=0.12, S=beta/2"
+     },
+     {
+      "ref": "WeygandtMehta1989",
+      "group": "Mehta",
+      "value": 0.08461,
+      "where": "JIAA TR-95 figs 3-4 (stations_mean.dat)"
+     },
+     {
+      "ref": "WCM1986_table2:cylinder_3_16in",
+      "group": "Wygnanski",
+      "value": 0.08257,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:screen_30pct",
+      "group": "Wygnanski",
+      "value": 0.07665,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:screen_45pct",
+      "group": "Wygnanski",
+      "value": 0.08006,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:screen_70pct",
+      "group": "Wygnanski",
+      "value": 0.09042,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:solid_strip",
+      "group": "Wygnanski",
+      "value": 0.07181,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:airfoil_symmetric",
+      "group": "Wygnanski",
+      "value": 0.10256,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:flat_plate",
+      "group": "Wygnanski",
+      "value": 0.08684,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:cylinder_1_4in_Chapman1982",
+      "group": "Wygnanski",
+      "value": 0.08276,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:cylinder_1_16in_21.4",
+      "group": "Wygnanski",
+      "value": 0.08051,
+      "where": "JFM 168 table 2 (table2.csv)"
+     },
+     {
+      "ref": "WCM1986_table2:cylinder_1_16in_14.5",
+      "group": "Wygnanski",
+      "value": 0.08247,
+      "where": "JFM 168 table 2 (table2.csv)"
+     }
+    ],
+    "not_admitted": [
+     {
+      "ref": "MoserRogersEwing1998_weak",
+      "value": 0.105,
+      "reason": "forced (added 2-D disturbances)"
+     }
+    ]
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.2618296529968454,
+   "w_iii": null,
+   "w_c": 0.30315950315457413,
+   "w": 0.30315950315457413,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "Moser et al. unforced: peak -uv = 0.029 over max(xi f)",
+     "S": 0.056640625,
+     "from_centre": 0.30315950315457413
+    },
+    {
+     "route": "Weygandt and Mehta: peak uv at x/theta 722-1064 over max(xi f)",
+     "S": 0.0885100348834352,
+     "from_centre": 0.08892471938611135
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:plane_wake)",
+    "k-omega-2006": "cal, data set named in the source (calibration/komega2006.json, S:plane_wake)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:plane_wake)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": true,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 12 admitted values from 3 groups (0.0600 to 0.1026)"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.round_wake",
+   "family": "F7",
+   "flow": "round_wake",
+   "quantity": "S",
+   "quantity_group": "free_shear.round_wake",
+   "quantity_label": "round wake (small deficit): S = (U_inf/u_s) d r_1/2 / dx, u_s the centre-line deficit, limit u_s/U_inf -> 0",
+   "value_centre": 0.47300000000000003,
+   "row_source_value": 0.679,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "small-deficit wake",
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/round_wake_johansson2003/README.md",
+   "primary_reference": {
+    "ref": "JohanssonGeorgeGourlay2003_disk",
+    "dataset": "data/round_wake_johansson2003/README.md",
+    "value": 0.679
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "JohanssonGeorgeGourlay2003_disk",
+      "group": "George",
+      "value": 0.679,
+      "where": "Phys. Fluids 15 (thesis paper 5); S=1.375a/(3b)"
+     },
+     {
+      "ref": "JohanssonGeorgeGourlay2003_DNS",
+      "group": "George",
+      "value": 0.267,
+      "where": "same paper"
+     }
+    ],
+    "not_admitted": []
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": null,
+   "w_c": 0.4355179704016913,
+   "w": 0.4355179704016913,
+   "w_set": "w_c",
+   "routes": [],
+   "not_routes": [],
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "principle-c1": "not a calibration row (calibration/principle-c1.json)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": true,
+   "scored": false,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 2 admitted values from 1 groups (0.2670 to 0.6790)",
+    "one author group (disk experiment and temporal DNS), so no w_ii; the 2.5-fold difference between its own two realisations sets w_c. REPORTED, NOT SCORED",
+    "proposal and judge's ruling depart from design 4.1, which keeps a flagged round wake in the score"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "family": "F7",
+   "flow": "mixing_layer",
+   "quantity": "S",
+   "quantity_group": "free_shear.mixing_r0",
+   "quantity_label": "plane mixing layer, U2/U1 = 0: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
+   "value_centre": 0.08390683333333335,
+   "row_source_value": 0.1006882,
+   "value_unit": "fraction of the centre",
+   "parameters": {
+    "r": 0.0
+   },
+   "case_inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0,
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/free_shear_spreading/sources.csv",
+   "primary_reference": {
+    "ref": "WygnanskiFiedler1970",
+    "dataset": "data/free_shear_spreading/sources.csv",
+    "value": 0.1006882
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "Tollmien1926",
+      "group": "Tollmien",
+      "value": 0.0768,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "Cordes1937",
+      "group": "Cordes",
+      "value": 0.07552,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "Reichardt1942",
+      "group": "Reichardt",
+      "value": 0.06713,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "LiepmannLaufer1947_a",
+      "group": "LiepmannLaufer",
+      "value": 0.08238,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "LiepmannLaufer1947_b",
+      "group": "LiepmannLaufer",
+      "value": 0.07552,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "Crane1957",
+      "group": "Crane",
+      "value": 0.07135,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "MaydewReed1963_a",
+      "group": "MaydewReed",
+      "value": 0.0863,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "MaydewReed1963_b",
+      "group": "MaydewReed",
+      "value": 0.08391,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "MaydewReed1963_c",
+      "group": "MaydewReed",
+      "value": 0.08238,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "WygnanskiFiedler1970",
+      "group": "Wygnanski",
+      "value": 0.10069,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "Spencer1970",
+      "group": "Spencer",
+      "value": 0.08238,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "BattKubotaLaufer1970_lam",
+      "group": "Batt",
+      "value": 0.07552,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "BattKubotaLaufer1970_trip",
+      "group": "Batt",
+      "value": 0.10069,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     }
+    ],
+    "not_admitted": [
+     {
+      "ref": "Mills1968",
+      "value": 0.09062,
+      "reason": "R_x below 4e5"
+     },
+     {
+      "ref": "Johnson1971",
+      "value": 0.10069,
+      "reason": "R_x 1.3e5 (below 4e5)"
+     }
+    ]
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.19999999999999996,
+   "w_iii": null,
+   "w_c": 0.19999999999999987,
+   "w": 0.19999999999999996,
+   "w_set": "w_ii",
+   "routes": [
+    {
+     "route": "Birch and Eggers: sigma = 9",
+     "S": 0.1006882,
+     "from_centre": 0.19999999999999987
+    }
+   ],
+   "not_routes": [
+    {
+     "reading": "unlabelled file c02, read as the mean profile",
+     "S": 0.1024569345804147,
+     "from_centre": 0.22107974416562837
+    },
+    {
+     "reading": "unlabelled file c61, read as theta(x), times w/theta of c02",
+     "S": 0.11233939281646985,
+     "from_centre": 0.3388586883047248
+    }
+   ],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 13 admitted values from 9 groups (0.0671 to 0.1007)",
+    "two unlabelled files of Wygnanski and Fiedler are no routes (judge/b1d_f7_f5t_gate.md, finding 1); counted, they would give bands of 22.1% (c02) and 33.9% (c61)"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "family": "F7",
+   "flow": "mixing_layer",
+   "quantity": "S",
+   "quantity_group": "free_shear.mixing_r06",
+   "quantity_label": "plane mixing layer, U2/U1 = 0.6: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
+   "value_centre": 0.08385120989966977,
+   "row_source_value": 0.07217097045714019,
+   "value_unit": "fraction of the centre",
+   "parameters": {
+    "r": 0.6
+   },
+   "case_inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6,
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/free_shear_r85/oster1982_shl03/c16.dat",
+   "primary_reference": {
+    "ref": "OsterWygnanski1982",
+    "dataset": "data/free_shear_r85/oster1982_shl03/c16.dat",
+    "value": 0.07217097045714019
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "SpencerJones1971_r0.61",
+      "group": "Spencer",
+      "value": 0.07423,
+      "where": "Birch & Eggers 1973 table 2 p.30"
+     },
+     {
+      "ref": "Yule1972_r0.6",
+      "group": "Yule",
+      "value": 0.10069,
+      "where": "Birch & Eggers 1973 table 2 p.30"
+     },
+     {
+      "ref": "OsterWygnanski1982",
+      "group": "Wygnanski",
+      "value": 0.07217,
+      "where": "AGARD SHL03 c16 (theta) and c29 (profile)"
+     },
+     {
+      "ref": "BellMehta1990_untripped",
+      "group": "Mehta",
+      "value": 0.08281,
+      "where": "AGARD SHL01 C05 dashed line; profile C01"
+     },
+     {
+      "ref": "BellMehta1990_tripped",
+      "group": "Mehta",
+      "value": 0.06701,
+      "where": "AGARD SHL01 C05 dashed line; profile C03"
+     },
+     {
+      "ref": "Mehta1991_r0.6",
+      "group": "Mehta",
+      "value": 0.08218,
+      "where": "AGARD SHL02 C06 dashed line; profile C02"
+     }
+    ],
+    "not_admitted": [
+     {
+      "ref": "Sabin1963",
+      "value": 0.07712,
+      "reason": "R_x 2.3e5"
+     },
+     {
+      "ref": "Mills1968_r0.6",
+      "value": 0.14215,
+      "reason": "R_x below 4e5"
+     },
+     {
+      "ref": "Johnson1971_r0.6",
+      "value": 0.14384,
+      "reason": "R_x 1.3e5"
+     },
+     {
+      "ref": "SebanBack1962_r0.6",
+      "value": 0.12992,
+      "reason": "R_x 9e4"
+     }
+    ]
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.20079603049826178,
+   "w_iii": null,
+   "w_c": 0.1392972081918114,
+   "w": 0.20079603049826178,
+   "w_set": "w_ii",
+   "routes": [
+    {
+     "route": "Oster and Wygnanski: theta growth, all stations",
+     "S": 0.07217097045714019,
+     "from_centre": 0.1392972081918114
+    },
+    {
+     "route": "Oster and Wygnanski: theta growth from station 3",
+     "S": 0.07705870957682433,
+     "from_centre": 0.08100658691714584
+    },
+    {
+     "route": "Oster and Wygnanski: theta/x of the profile",
+     "S": 0.07272829534359779,
+     "from_centre": 0.13265061493305635
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0.6)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0.6)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0.6)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 6 admitted values from 4 groups (0.0670 to 0.1007)"
+   ]
+  },
+  {
+   "row_id": "free_shear.S.mixing_r09",
+   "family": "F7",
+   "flow": "mixing_layer",
+   "quantity": "S",
+   "quantity_group": "free_shear.mixing_r09",
+   "quantity_label": "plane mixing layer, U2/U1 = 0.9: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
+   "value_centre": 0.12370184658203968,
+   "row_source_value": 0.12370184658203968,
+   "value_unit": "fraction of the centre",
+   "parameters": {
+    "r": 0.9
+   },
+   "case_inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.9,
+    "note": "similarity problem with no molecular viscosity and no ambient turbulence: rows_f7_f5t.md sections 2 and 3; no number is read from the reference data"
+   },
+   "source_file": "data/mixing_layer_mehta1991/SHL02_C06.dat",
+   "primary_reference": {
+    "ref": "Mehta1991_r0.9",
+    "dataset": "data/mixing_layer_mehta1991/SHL02_C06.dat",
+    "value": 0.12370184658203968
+   },
+   "other_references": {
+    "admitted": [
+     {
+      "ref": "Mehta1991_r0.9",
+      "group": "Mehta",
+      "value": 0.1237,
+      "where": "AGARD SHL02 C06 r=0.9; profile C05"
+     }
+    ],
+    "not_admitted": []
+   },
+   "wi_source": "none stated for S",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": null,
+   "w_c": 0.0,
+   "w": null,
+   "w_set": null,
+   "routes": [],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0.9)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0.9)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0.9)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
+   "flag_non_discriminating": false,
+   "scored": false,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
+   },
+   "notes": [
+    "centre = mid-range and w_ii = half-range of 1 admitted values from 1 groups (0.1237 to 0.1237)",
+    "one source, whose author states that r = 0.8 and 0.9 carry the splitter-plate wake and are not self-similar. REPORTED, NOT SCORED; no band"
+   ]
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "bulk",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "the band (0.15) equals our own digitisation error (0.15)",
+    "the half-height 12.5 mm behind Re_tau and k_s/delta is from the facility's description, not the paper"
+   ],
+   "row_id": "rough_channel.dU_trans.barros_p05.pt06",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 0.955,
+   "row_source_value": 0.955,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "barros_p05",
+    "Re_tau": 1199.5283018867926,
+    "k_s_plus": 5.086,
+    "k_s_over_delta": 0.00424
+   },
+   "case_inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/barros2018_digitized.dat",
+   "primary_reference": {
+    "ref": "Barros2018",
+    "type": "experiment",
+    "dataset": "data/rough_wall_transitional/barros2018_digitized.dat",
+    "value": 0.955
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "Barros, Schultz and Flack 2018 section 2.1 (author manuscript p.5): 'The overall uncertainty in U + is +-3.8% or +-0.15, whichever is greater', calculated at 95% confidence",
+   "w_i": 0.15,
+   "w_ii": 0.0,
+   "w_iii": null,
+   "w_c": 0.0,
+   "w": 0.15,
+   "w_set": "w_i",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": "our digitisation: about +-0.15",
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": [
+    "digitised by us from figure 3 by marker colour (about +-0.15 in Delta U+, +-3% in k_s+)"
+   ]
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "bulk",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "the band (0.15) equals our own digitisation error (0.15)",
+    "the half-height 12.5 mm behind Re_tau and k_s/delta is from the facility's description, not the paper"
+   ],
+   "row_id": "rough_channel.dU_trans.barros_p15.pt26",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 1.738,
+   "row_source_value": 1.738,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "barros_p15",
+    "Re_tau": 4776.190476190476,
+    "k_s_plus": 8.024,
+    "k_s_over_delta": 0.0016799999999999999
+   },
+   "case_inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/barros2018_digitized.dat",
+   "primary_reference": {
+    "ref": "Barros2018",
+    "type": "experiment",
+    "dataset": "data/rough_wall_transitional/barros2018_digitized.dat",
+    "value": 1.738
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "Barros, Schultz and Flack 2018 section 2.1 (author manuscript p.5): 'The overall uncertainty in U + is +-3.8% or +-0.15, whichever is greater', calculated at 95% confidence",
+   "w_i": 0.15,
+   "w_ii": 0.0,
+   "w_iii": null,
+   "w_c": 0.0,
+   "w": 0.15,
+   "w_set": "w_i",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": "our digitisation: about +-0.15",
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": [
+    "digitised by us from figure 3 by marker colour (about +-0.15 in Delta U+, +-3% in k_s+)"
+   ]
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only"
+   ],
+   "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 2.12,
+   "row_source_value": 2.12,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "grit",
+    "Re_tau": 180.0,
+    "k_s_plus": 13.05,
+    "k_s_over_delta": 0.0725
+   },
+   "case_inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/dns_points.dat",
+   "primary_reference": {
+    "ref": "Thakkar2018",
+    "type": "DNS",
+    "dataset": "data/rough_wall_transitional/dns_points.dat",
+    "value": 2.12
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "none stated for Delta U+ (source read)",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": 0.3,
+   "w_c": 0.0,
+   "w": 0.3,
+   "w_set": "w_iii",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": []
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "Re_tau 90: the row also tests the model's smooth channel near relaminarisation",
+    "k_s/delta = 0.22: outer-layer similarity doubtful"
+   ],
+   "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 3.43,
+   "row_source_value": 3.43,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "graphite",
+    "Re_tau": 90.0,
+    "k_s_plus": 20.0,
+    "k_s_over_delta": 0.2222222222222222
+   },
+   "case_inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/dns_points.dat",
+   "primary_reference": {
+    "ref": "Busse2017",
+    "type": "DNS",
+    "dataset": "data/rough_wall_transitional/dns_points.dat",
+    "value": 3.43
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "not read or none stated",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": 0.3,
+   "w_c": 0.0,
+   "w": 0.3,
+   "w_set": "w_iii",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": []
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "k_s/delta = 0.14: outer-layer similarity doubtful"
+   ],
+   "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 5.28,
+   "row_source_value": 5.28,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "grit",
+    "Re_tau": 240.0,
+    "k_s_plus": 34.8,
+    "k_s_over_delta": 0.145
+   },
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/dns_points.dat",
+   "primary_reference": {
+    "ref": "Thakkar2018",
+    "type": "DNS",
+    "dataset": "data/rough_wall_transitional/dns_points.dat",
+    "value": 5.28
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "none stated for Delta U+ (source read)",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": 0.3,
+   "w_c": 0.0,
+   "w": 0.3,
+   "w_set": "w_iii",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": []
+  },
+  {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "k_s/delta = 0.22: outer-layer similarity doubtful"
+   ],
+   "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "family": "F5",
+   "flow": "rough_wall_transitional",
+   "quantity": "dU+",
+   "quantity_group": "rough_channel.dU_trans",
+   "quantity_label": "Delta U+ (roughness function), transitionally rough channel",
+   "value_centre": 5.93,
+   "row_source_value": 5.93,
+   "value_unit": "absolute (U+)",
+   "parameters": {
+    "surface": "graphite",
+    "Re_tau": 240.0,
+    "k_s_plus": 53.33,
+    "k_s_over_delta": 0.2222222222222222
+   },
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   },
+   "source_file": "data/rough_wall_transitional/dns_points.dat",
+   "primary_reference": {
+    "ref": "Busse2017",
+    "type": "DNS",
+    "dataset": "data/rough_wall_transitional/dns_points.dat",
+    "value": 5.93
+   },
+   "other_references": {
+    "matched_independent": []
+   },
+   "wi_source": "not read or none stated",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": 0.3,
+   "w_c": 0.0,
+   "w": 0.3,
+   "w_set": "w_iii",
+   "flag_non_discriminating": false,
+   "scored": true,
+   "digitisation_flag": null,
+   "seen": {
+    "seen": true,
+    "note": "our code used this file before the benchmark existed (transitional roughness study)"
+   },
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "id": "yang_g24.Retau750.kplus75",
+   "reason": "k_s+ = 78.75 >= 70 (fully rough range)"
+  },
+  {
+   "id": "yang_g24.Retau1000.kplus100",
+   "reason": "k_s+ = 105.00 >= 70 (fully rough range)"
+  },
+  {
+   "id": "grit.Retau180.kplus3.75",
+   "reason": "k_s+ = 3.26 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "grit.Retau540.kplus90",
+   "reason": "k_s+ = 78.30 >= 70 (fully rough range)"
+  },
+  {
+   "id": "grit.Retau720.kplus120",
+   "reason": "k_s+ = 104.40 >= 70 (fully rough range)"
+  },
+  {
+   "id": "graphite.Retau360.kplus60",
+   "reason": "k_s+ = 80.00 >= 70 (fully rough range)"
+  },
+  {
+   "id": "graphite.Retau540.kplus90",
+   "reason": "k_s+ = 120.00 >= 70 (fully rough range)"
+  },
+  {
+   "id": "graphite.Retau720.kplus120",
+   "reason": "k_s+ = 160.00 >= 70 (fully rough range)"
+  },
+  {
+   "id": "barros_p05.pt01",
+   "reason": "k_s+ = 1.43 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p05.pt02",
+   "reason": "k_s+ = 1.98 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p05.pt03",
+   "reason": "k_s+ = 2.89 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p05.pt04",
+   "reason": "k_s+ = 3.68 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p05.pt05",
+   "reason": "k_s+ = 4.45 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p05.pt09",
+   "reason": "k_s+ = 19.46 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt10",
+   "reason": "k_s+ = 20.03 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt11",
+   "reason": "k_s+ = 20.56 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt12",
+   "reason": "k_s+ = 21.54 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt13",
+   "reason": "k_s+ = 22.32 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt14",
+   "reason": "k_s+ = 22.78 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt15",
+   "reason": "k_s+ = 23.39 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt16",
+   "reason": "k_s+ = 23.95 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt17",
+   "reason": "k_s+ = 25.39 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt18",
+   "reason": "k_s+ = 26.05 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt19",
+   "reason": "k_s+ = 26.95 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt20",
+   "reason": "k_s+ = 27.41 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt21",
+   "reason": "k_s+ = 28.20 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p05.pt22",
+   "reason": "k_s+ = 30.21 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt01",
+   "reason": "k_s+ = 0.89 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p10.pt02",
+   "reason": "k_s+ = 1.23 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p10.pt03",
+   "reason": "k_s+ = 1.80 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p10.pt04",
+   "reason": "k_s+ = 2.30 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p10.pt05",
+   "reason": "k_s+ = 2.77 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p10.pt06",
+   "reason": "k_s+ = 11.26 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt07",
+   "reason": "k_s+ = 11.60 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt08",
+   "reason": "k_s+ = 11.87 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt09",
+   "reason": "k_s+ = 12.58 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt10",
+   "reason": "k_s+ = 12.89 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt11",
+   "reason": "k_s+ = 13.24 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt12",
+   "reason": "k_s+ = 14.40 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt13",
+   "reason": "k_s+ = 15.16 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt14",
+   "reason": "k_s+ = 15.57 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt15",
+   "reason": "k_s+ = 16.00 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt16",
+   "reason": "k_s+ = 16.44 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt17",
+   "reason": "k_s+ = 17.34 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt18",
+   "reason": "k_s+ = 18.32 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p10.pt19",
+   "reason": "k_s+ = 18.32 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "barros_p15.pt01",
+   "reason": "k_s+ = 0.54 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt02",
+   "reason": "k_s+ = 0.72 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt03",
+   "reason": "k_s+ = 1.04 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt04",
+   "reason": "k_s+ = 1.36 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt05",
+   "reason": "k_s+ = 1.63 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt06",
+   "reason": "k_s+ = 1.88 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt07",
+   "reason": "k_s+ = 2.13 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt08",
+   "reason": "k_s+ = 2.37 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt09",
+   "reason": "k_s+ = 2.64 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt10",
+   "reason": "k_s+ = 2.89 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt11",
+   "reason": "k_s+ = 3.16 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt12",
+   "reason": "k_s+ = 3.34 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt13",
+   "reason": "k_s+ = 3.58 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt14",
+   "reason": "k_s+ = 3.82 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt15",
+   "reason": "k_s+ = 4.11 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt16",
+   "reason": "k_s+ = 4.33 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt17",
+   "reason": "k_s+ = 4.57 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt18",
+   "reason": "k_s+ = 4.75 < 5 (hydraulically smooth: no roughness to score)"
+  },
+  {
+   "id": "barros_p15.pt32",
+   "reason": "k_s+ = 10.87 is in the range the source used to fix k_s (circular)"
+  },
+  {
+   "id": "yang_g24.Retau250.kplus25",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "yang_g24.Retau500.kplus50",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "grit.Retau180.kplus7.5",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "grit.Retau180.kplus30",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "grit.Retau360.kplus60",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "graphite.Retau120.kplus20",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "graphite.Retau180.kplus30",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "sinus018.Retau181.kplus10",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p05.pt07",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p05.pt08",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt19",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt20",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt21",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt22",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt23",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt24",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt25",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt27",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt28",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt29",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt30",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  },
+  {
+   "id": "barros_p15.pt31",
+   "reason": "step 5: not the nearest unused candidate to any of the 6 targets"
+  }
+ ],
+ "counts": {
+  "rows": 13,
+  "scored": 11,
+  "by_family": {
+   "F7": 7,
+   "F5": 6
+  },
+  "flagged": [
+   "free_shear.S.plane_wake",
+   "free_shear.S.round_wake"
+  ]
+ }
+}

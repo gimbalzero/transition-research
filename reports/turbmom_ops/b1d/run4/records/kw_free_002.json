@@ -1,0 +1,145 @@
+{
+ "format": "b1d-record-1",
+ "model": "kw",
+ "provenance": {
+  "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_free.py": "f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "free_shear.S.plane_wake": {
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.11051185629107062,
+       0.11048812191907302,
+       0.11048096463790318,
+       0.11047868530356737
+      ]
+     },
+     {
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.11051185629106929,
+       0.11048812191907226,
+       0.11048096463790305,
+       0.1104786853035671
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "residuals": {
+    "main": [
+     {
+      "residual": 4.3837620427271087e-07,
+      "scaled_residual": 1.4741888382075743e-10,
+      "start": 1
+     },
+     {
+      "residual": 4.3837622292663514e-07,
+      "scaled_residual": 5.723789409039153e-11,
+      "start": 2
+     }
+    ]
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.0920353000316259,
+        0.10823008173484205,
+        0.11026577706608134,
+        0.11048813646142747,
+        0.11051185629107062
+       ],
+       "domain_sequence": [
+        0.11051185629107062,
+        0.11050380953888711
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08922520386407821,
+       "solver_status": "turbulent",
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11048812191911894,
+       "values": [
+        0.11051185629107062,
+        0.11048812191907302
+       ]
+      },
+      {
+       "ambient_sequence": [
+        0.09203535288955539,
+        0.10823008173525671,
+        0.1102657770660814,
+        0.1104881364614272,
+        0.11051185629106929
+       ],
+       "domain_sequence": [
+        0.11051185629106929,
+        0.11050380953888714
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08922520386407747,
+       "solver_status": "turbulent",
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11048812191911926,
+       "values": [
+        0.11051185629106929,
+        0.11048812191907226
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.08128205128205128,
+   "w": 0.30315950315457413
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:35:30+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "cff308ee9009",
+  "start": "2026-12-22T22:34:32+00:00"
+ },
+ "solver": "free"
+}

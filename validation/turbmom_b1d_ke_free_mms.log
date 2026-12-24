@@ -1,0 +1,22 @@
+Launder-Sharma free-shear manufactured solutions: errors in units of 1e-4 at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48]
+plane_jet   f       1.572     0.395     0.099     0.025  order  2.00 PASS
+plane_jet   F       1.792     0.447     0.111     0.028  order  2.00 PASS
+plane_jet   k      13.983     3.396     0.837     0.208  order  2.01 PASS
+plane_jet   w      29.773     7.714     1.957     0.492  order  1.99 PASS
+round_jet   f       5.877     1.491     0.375     0.094  order  2.00 PASS
+round_jet   F       4.740     1.191     0.299     0.075  order  2.00 PASS
+round_jet   k      25.213     6.313     1.583     0.397  order  2.00 PASS
+round_jet   w     294.945    73.791    18.492     4.632  order  2.00 PASS
+plane_wake  f       1.068     0.266     0.066     0.017  order  2.00 PASS
+plane_wake  k       8.629     2.160     0.539     0.134  order  2.00 PASS
+plane_wake  w       9.565     2.400     0.599     0.150  order  2.00 PASS
+plane_wake  S       0.442     0.118     0.030     0.008  order  1.99 PASS
+round_wake  f       0.763     0.191     0.048     0.012  order  2.00 PASS
+round_wake  k       8.671     2.149     0.533     0.133  order  2.01 PASS
+round_wake  w      11.967     2.948     0.730     0.182  order  2.01 PASS
+round_wake  S       0.786     0.199     0.050     0.012  order  2.00 PASS
+mixing_r03  f       3.806     0.952     0.238     0.059  order  2.00 PASS
+mixing_r03  F       2.068     0.523     0.131     0.033  order  2.00 PASS
+mixing_r03  k       4.026     1.025     0.258     0.065  order  2.00 PASS
+mixing_r03  w      12.742     3.066     0.748     0.185  order  2.02 PASS
+failed: 0

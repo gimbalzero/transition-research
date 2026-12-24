@@ -1,0 +1,15 @@
+pipes: e = share of k_s; dU_b+ = -(e/R)/kappa * 2 [ln(R/k_s) - 1] (area mean of 1/y from y = k_s);
+d lambda/lambda = -2 dU_b/U_b with U_b+ = ln(R/k_s)/kappa + Bs - 1.5/kappa (rough log law across the pipe)
+  R/k_s   15.0: e 0.10: dU_b+ -0.057 lambda +0.99%   e 0.25: dU_b+ -0.142 lambda +2.47%   e 0.50: dU_b+ -0.284 lambda +4.93%
+  R/k_s   30.6: e 0.10: dU_b+ -0.039 lambda +0.59%   e 0.25: dU_b+ -0.099 lambda +1.48%   e 0.50: dU_b+ -0.197 lambda +2.97%
+  R/k_s   60.0: e 0.10: dU_b+ -0.026 lambda +0.34%   e 0.25: dU_b+ -0.064 lambda +0.86%   e 0.50: dU_b+ -0.129 lambda +1.72%
+  R/k_s  126.0: e 0.10: dU_b+ -0.015 lambda +0.18%   e 0.25: dU_b+ -0.038 lambda +0.45%   e 0.50: dU_b+ -0.076 lambda +0.90%
+  R/k_s  252.0: e 0.10: dU_b+ -0.009 lambda +0.10%   e 0.25: dU_b+ -0.022 lambda +0.24%   e 0.50: dU_b+ -0.045 lambda +0.48%
+  diameter taken before instead of after coating, mean plane at 0.5 to 0.76 k: lambda (as D^5) R/k 15: 16.7 to 25.3%, R/k 60: 4.2 to 6.3%, R/k 252: 1.0 to 1.5%
+channel G24: log origin above the mean height by 0.031 H = 0.30 k_s
+  d uncertain by 5%: 0.0046 H = 0.044 k_s, Delta U+ 0.047
+  heights taken from the mean height instead of d: Delta U+ 0.31
+  stress at d over stress at the mean height 0.967; u_tau -1.7%; on a rough U+ of 10.7 (law, y = 0.25 H): 0.18
+diameter against grain size (TM 1292 table headings, text layer), mm: d and loss relative to the finest grain, as a share of 2 dk
+  nominal 25: k 0.1 d 24.74  k 0.2 d 24.34 (2.00)  k 0.4 d 24.34 (0.67)  k 0.8 d 24.12 (0.44)
+  nominal 50: k 0.1 d 49.4  k 0.8 d 48.7 (0.50)  k 1.6 d 46.2 (1.07)

@@ -1,0 +1,42 @@
+{
+ "rule": "IPRM, package P1 (homogeneous turbulence only)",
+ "status": "draft; screen-grade; not a rule of the scorecard",
+ "constants": [
+  {
+   "name": "C0",
+   "value": 3.666666666666667,
+   "class": "measured",
+   "source": "decay of isotropic turbulence, exponent 1.2 (published value, no data held): 2 (1.2 + 1)/1.2"
+  },
+  {
+   "name": "Cs",
+   "value": 3.003472013165553,
+   "class": "fitted",
+   "source": "P/eps 1.6609 in homogeneous shear without rotation, four papers (b1d/p1_carrier.md, section 3): 2 + (C0 - 2)/(P/eps)"
+  },
+  {
+   "name": "rho",
+   "value": 2.8636,
+   "class": "fitted",
+   "source": "homogeneous shear without rotation, four papers (b1d/p1_carrier.md, section 3)"
+  },
+  {
+   "name": "kap",
+   "value": 14.0293,
+   "class": "fitted",
+   "source": "homogeneous shear without rotation, four papers (b1d/p1_carrier.md, section 3)"
+  },
+  {
+   "name": "Cw",
+   "value": 0.0,
+   "class": "chosen",
+   "source": "published term deleted (C6)"
+  },
+  {
+   "name": "form of C1 to C3 and C5",
+   "value": null,
+   "class": "chosen",
+   "source": "Kassinos & Reynolds 1996, eqs. 32, 37, 40"
+  }
+ ]
+}

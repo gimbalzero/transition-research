@@ -27,6 +27,10 @@ nightly_drift.md). If `validation/<stem>.<class>.log` exists for the class of th
 e.g. `x86v3-haswell`), the replay is compared with it instead of `<stem>.log`, with the same tolerance; the result line
 names the reference. Such a file is committed only with the coordinator's approval and an entry in nightly_drift.md;
 it never replaces `<stem>.log`, which stays the reference everywhere else.
+
+`--save-diffs DIR` (off by default) writes the full fresh output of every script that differs to
+`DIR/<stem>.<class>.log`, so that the output of a machine that cannot be had here (a CI runner) can be read in full. It
+changes no comparison and no exit status.
 """
 import argparse
 import os
@@ -39,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NUM = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
 SKIP = re.compile(r"run time|elapsed|wall time|\(\d+(\.\d+)? ?s\)|seconds|_sec", re.I)
 RTOL, ATOL = 1e-2, 0.1 + 1e-9
+SAVE_DIFFS = None                       # --save-diffs: a directory, or None
 
 
 def norm(text):
@@ -150,6 +155,10 @@ def verify(script, timeout):
         print(f"DIFF {script}: {len(a)} vs {len(b)} lines, {len(bad)} differ beyond tolerance{tag}")
         for x, y in bad[:10]:
             print(f"  - {x}\n  + {y}")
+        if SAVE_DIFFS:
+            out = Path(SAVE_DIFFS)
+            out.mkdir(parents=True, exist_ok=True)
+            (out / f"{py.stem}.{machine_class() or 'unknown'}.log").write_text(new)
         return False
     print(f"OK   {script}{tag}")
     return True
@@ -274,7 +283,8 @@ def run_parallel(scripts, timeout, jobs):
     def one(s):
         w = free.get()
         try:
-            r = subprocess.run([sys.executable, str(w / "tools" / "verify_logs.py"), "--timeout", str(timeout), s],
+            save = ["--save-diffs", SAVE_DIFFS] if SAVE_DIFFS else []
+            r = subprocess.run([sys.executable, str(w / "tools" / "verify_logs.py"), "--timeout", str(timeout), *save, s],
                                cwd=w, capture_output=True, text=True)
             out = "\n".join(l for l in r.stdout.splitlines() if not l.startswith("ENV  "))
             print(out or f"FAIL {s}: no output\n{r.stderr[-2000:]}", flush=True)
@@ -355,7 +365,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=1,
                     help="run this many scripts at once, each in its own temporary git worktree (default 1). "
                          "Use 3 on a 4-CPU container; keep 1 for scripts that already use every CPU (scorecards).")
+    ap.add_argument("--save-diffs", metavar="DIR", help="write the fresh output of every script that differs here")
     a = ap.parse_args()
+    global SAVE_DIFFS
+    SAVE_DIFFS = str(Path(a.save_diffs).resolve()) if a.save_diffs else None     # absolute: workers run elsewhere
     selected = (changed_scripts(a.changed) if a.changed else []) + (all_scripts() if a.all else [])
     long, rec = long_jobs(), records()
     for s in sorted((set(selected) | set(a.scripts)) & rec):

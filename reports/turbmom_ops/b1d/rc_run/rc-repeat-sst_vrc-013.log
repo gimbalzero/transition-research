@@ -1,0 +1,86 @@
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in power
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in power
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:483: RuntimeWarning: invalid value encountered in subtract
+  col = (self.residual(F, g1) - R0).ravel() / hg
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in divide
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:228: RuntimeWarning: overflow encountered in divide
+  sk = np.sqrt(np.maximum(k, 0.0)) / (BSTAR * om * d)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:229: RuntimeWarning: overflow encountered in divide
+  vs = 500 * nu / (d**2 * om)
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in power
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in multiply
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in divide
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:226: RuntimeWarning: invalid value encountered in divide
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:227: RuntimeWarning: invalid value encountered in divide
+  CD = np.maximum(2 * rho * SW2 * kdw / om, 1e-20)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:228: RuntimeWarning: divide by zero encountered in divide
+  sk = np.sqrt(np.maximum(k, 0.0)) / (BSTAR * om * d)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:228: RuntimeWarning: overflow encountered in divide
+  sk = np.sqrt(np.maximum(k, 0.0)) / (BSTAR * om * d)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:229: RuntimeWarning: divide by zero encountered in divide
+  vs = 500 * nu / (d**2 * om)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:229: RuntimeWarning: overflow encountered in divide
+  vs = 500 * nu / (d**2 * om)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:335: RuntimeWarning: invalid value encountered in multiply
+  Xd = 2 * (1 - F1) * rho * SW2 * aux["kdw"] / om
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:152: RuntimeWarning: overflow encountered in multiply
+  F = self.af * 0.5 * (gam[1:] + gam[:-1]) * np.diff(f) / self.dx
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:152: RuntimeWarning: overflow encountered in divide
+  F = self.af * 0.5 * (gam[1:] + gam[:-1]) * np.diff(f) / self.dx
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:145: RuntimeWarning: overflow encountered in square
+  g = self.grad(f, sym) ** 2
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:147: RuntimeWarning: overflow encountered in square
+  g[1:-1] = (h2 * d[:-1] ** 2 + h1 * d[1:] ** 2) / (h1 + h2)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in power
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:483: RuntimeWarning: invalid value encountered in subtract
+  col = (self.residual(F, g1) - R0).ravel() / hg
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:471: RuntimeWarning: overflow encountered in divide
+  vals.append(dR[i, w] / hh[j])
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:227: RuntimeWarning: overflow encountered in multiply
+  CD = np.maximum(2 * rho * SW2 * kdw / om, 1e-20)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:335: RuntimeWarning: overflow encountered in multiply
+  Xd = 2 * (1 - F1) * rho * SW2 * aux["kdw"] / om
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:155: RuntimeWarning: invalid value encountered in subtract
+  out[1:] -= F
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:337: RuntimeWarning: overflow encountered in divide
+  R["k"] = self.diffuse(gk, k) / self.vol + Pk - BSTAR * rho * om * k - decay
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in divide
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d.py:344: RuntimeWarning: invalid value encountered in subtract
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+DONE exit 0

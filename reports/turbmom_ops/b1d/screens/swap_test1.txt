@@ -1,0 +1,11 @@
+Rapid part at S t 0 within 0.02 of (0, 0, 0.4) in all three runs
+HOM25             T-ID's set: e0 0.0798  eR 0.0143  eL 0.0930   eR/e0 0.18  eL/e0 1.16   name: rapid
+Brethouwer R = 0  T-ID's set: e0 0.0390  eR 0.0255  eL 0.0770   eR/e0 0.65  eL/e0 1.97   name: not decided
+clip at 0.7 active with T-ID's set: no
+common name: not decided
+   no vote: HOM25             SSG, linear part  e0 0.1369  eR 0.0134  eL 0.1543   rapid
+   no vote: HOM25             LRR               e0 0.1579  eR 0.0149  eL 0.1901   rapid
+   no vote: Brethouwer R = 0  SSG, linear part  e0 0.0742  eR 0.0274  eL 0.1075   rapid
+   no vote: Brethouwer R = 0  LRR               e0 0.0989  eR 0.0246  eL 0.1533   rapid
+clip at 0.7 ever active: no
+TEST 1 OUTCOME: not decided

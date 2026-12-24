@@ -1,0 +1,2518 @@
+{
+ "wall_only": true,
+ "ruled_fails": [],
+ "run_id": "5330a693f545",
+ "runs": [
+  "110057307d49",
+  "34559957053a",
+  "5330a693f545",
+  "bbc12f685bbb",
+  "fec9d1a02b96"
+ ],
+ "models": [
+  "v1"
+ ],
+ "left_out": {
+  "S-A": "not finished",
+  "k-omega 2006": "not finished",
+  "SST": "not finished"
+ },
+ "held": [],
+ "ruled": [
+  {
+   "row": "annulus_axial.Cf_i.alpha0.99",
+   "model": "v1",
+   "solve": "main",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "ruling": "unconverged",
+   "report": "reports/turbmom_ops/judge/b1d_v1_held_rows.md",
+   "correction": "inf",
+   "shift": "inf"
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.99",
+   "model": "v1",
+   "solve": "main",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "ruling": "unconverged",
+   "report": "reports/turbmom_ops/judge/b1d_v1_held_rows.md",
+   "correction": "inf",
+   "shift": "inf"
+  }
+ ],
+ "labels": [],
+ "repeats": [
+  {
+   "row": "annulus_axial.Cf_i.alpha0.0244",
+   "column": "principle-c1 (version 1)",
+   "used": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "4862c6cce04818b9946c8408c01ee86dc813b06d3d866dbbac785ecb1ddd9a53",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_i.alpha0.0476",
+   "column": "principle-c1 (version 1)",
+   "used": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "660ec980e1c67dfb810fc85a6cb4c13da67cb075b591b2ffcaf9983bba37258a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_i.alpha0.111",
+   "column": "principle-c1 (version 1)",
+   "used": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "3737dfc628debfa50acca7fb9e4734343f4186c08269a0b585bdbcbde01cd5ac",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_i.alpha0.2",
+   "column": "principle-c1 (version 1)",
+   "used": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "7268ca47c4751c3f1c11c9f0b3b7304b795407156d2f88ddea942173a5abd48e",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_i.alpha0.5",
+   "column": "principle-c1 (version 1)",
+   "used": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "1a780645dcfecd6bf72f398a570c4bdcd46ff785483f8c3ee6b67e1c778f69fe",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_i.alpha0.99",
+   "column": "principle-c1 (version 1)",
+   "used": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "af62484aedf92f5774eb0f63e36756ef4df03d080dc35bcf7a45e12b03543be8",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.0244",
+   "column": "principle-c1 (version 1)",
+   "used": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "4862c6cce04818b9946c8408c01ee86dc813b06d3d866dbbac785ecb1ddd9a53",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.0476",
+   "column": "principle-c1 (version 1)",
+   "used": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "660ec980e1c67dfb810fc85a6cb4c13da67cb075b591b2ffcaf9983bba37258a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.111",
+   "column": "principle-c1 (version 1)",
+   "used": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "3737dfc628debfa50acca7fb9e4734343f4186c08269a0b585bdbcbde01cd5ac",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.2",
+   "column": "principle-c1 (version 1)",
+   "used": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "7268ca47c4751c3f1c11c9f0b3b7304b795407156d2f88ddea942173a5abd48e",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.5",
+   "column": "principle-c1 (version 1)",
+   "used": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "1a780645dcfecd6bf72f398a570c4bdcd46ff785483f8c3ee6b67e1c778f69fe",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.99",
+   "column": "principle-c1 (version 1)",
+   "used": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "af62484aedf92f5774eb0f63e36756ef4df03d080dc35bcf7a45e12b03543be8",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re186",
+   "column": "principle-c1 (version 1)",
+   "used": "b3b03955a9a30138742bb66ef4592907f8c35531db506f3f411b42c8a04f7608",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "d2f0c72c7498139b52e941efd49a901204538e4e5fa42698b4137a3b5cd51d92",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "b3b03955a9a30138742bb66ef4592907f8c35531db506f3f411b42c8a04f7608",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re2004",
+   "column": "principle-c1 (version 1)",
+   "used": "b1e1dee2321d6ea43e8bbd85ebeabcd5ccc463e84b9baba4364f2f21d961c6c1",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "502a432004921232f3a47fff0ae50d242156e08516963fc558e83c29c9392e02",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "b1e1dee2321d6ea43e8bbd85ebeabcd5ccc463e84b9baba4364f2f21d961c6c1",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re4179",
+   "column": "principle-c1 (version 1)",
+   "used": "b5c47282fb736a5598de24c9e9778ff436c059011dfe14792d89c11db185703c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "c439fdbc2dc479df41094916c95e5a297134db502e87672b2ee97eda0520810f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "b5c47282fb736a5598de24c9e9778ff436c059011dfe14792d89c11db185703c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re547",
+   "column": "principle-c1 (version 1)",
+   "used": "58b446477d665578659b4f87c1c82e654a316339f8fcd892729c8175a20d9c21",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "4732327c10fe254fb30582749deaca60351dc83048f8643b6a015c3baca47d60",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "58b446477d665578659b4f87c1c82e654a316339f8fcd892729c8175a20d9c21",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "channel.Ub.Re934",
+   "column": "principle-c1 (version 1)",
+   "used": "9f0d8d29f82a2cb564ec39a52ec3333fdcdd7442772b54f28aee1954f77e1051",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "501489616f03e7f7205bfe23c6196bd1b5b00288374458d549f0b7f16d991b91",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "9f0d8d29f82a2cb564ec39a52ec3333fdcdd7442772b54f28aee1954f77e1051",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_channel.Cf.CH15A",
+   "column": "principle-c1 (version 1)",
+   "used": "d0fed0cc28aecb83eacd9ea8400ff79e1466fa94a777573cf3d9512d7bcb8a1b",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:04+00:00",
+     "record_sha256": "b820337c9f65d7f76d0b89da6eb4abd26b7711e0149a2b5ac68c3334464cb987",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:06+00:00",
+     "record_sha256": "d0fed0cc28aecb83eacd9ea8400ff79e1466fa94a777573cf3d9512d7bcb8a1b",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_channel.Cf.CH15B",
+   "column": "principle-c1 (version 1)",
+   "used": "0467be900d17c034edb4c5a5924f444c7f58b0896e1982a8686c61ee0f5be8d4",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:50+00:00",
+     "record_sha256": "7b12a2f7434d558ba5c79212f9940dbf6b728f18609beda44cbae75fbad59cb7",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:53+00:00",
+     "record_sha256": "0467be900d17c034edb4c5a5924f444c7f58b0896e1982a8686c61ee0f5be8d4",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_channel.Cf.CH15C",
+   "column": "principle-c1 (version 1)",
+   "used": "dca41dca70f54520b063dacc2a8a249173eaa18376b3c9864a8ac485fdeee162",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:03+00:00",
+     "record_sha256": "d31b491cf06c6ae56934982e757c3927dc12a6b8e0f2961d8ec7672227052af6",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:06+00:00",
+     "record_sha256": "dca41dca70f54520b063dacc2a8a249173eaa18376b3c9864a8ac485fdeee162",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_channel.Cf.CH3",
+   "column": "principle-c1 (version 1)",
+   "used": "28dbfa3914a7e66f6f684456ae571382f4f3f659c73659ac1abaf8ecabc07084",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:29+00:00",
+     "record_sha256": "f151a0edf34ca11ea4e77a50264b6472abc0371da6726140ec2ca1ba92ac64ea",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:33+00:00",
+     "record_sha256": "28dbfa3914a7e66f6f684456ae571382f4f3f659c73659ac1abaf8ecabc07084",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_pipe.Cf.P15A",
+   "column": "principle-c1 (version 1)",
+   "used": "9d5cdd8d309696003660a974086324ec5ec19bfee0d9797a6a39b1d44127f767",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:06+00:00",
+     "record_sha256": "007d6209c2b27d1ddd3eff91baf51f4e3516bcd94a8c4170959d94291f635f68",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:09+00:00",
+     "record_sha256": "9d5cdd8d309696003660a974086324ec5ec19bfee0d9797a6a39b1d44127f767",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_pipe.Cf.P15B",
+   "column": "principle-c1 (version 1)",
+   "used": "a745631111158fa6217406281e0dc7cf13135b41a2d20465b6aa87141c961689",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:54+00:00",
+     "record_sha256": "1ee1c4f77136655f84a069aa1429c4adf64e609beb97e9fbf402a84162ea7391",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:55+00:00",
+     "record_sha256": "a745631111158fa6217406281e0dc7cf13135b41a2d20465b6aa87141c961689",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "compressible_pipe.Cf.P15C",
+   "column": "principle-c1 (version 1)",
+   "used": "d57c1b7a9a4503ea2be2cc7709afd0ded00fcbde28786707293e3cf1cad8b9c5",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:06+00:00",
+     "record_sha256": "6e34e1dba36221635ab80b4e4af323601a3e90fc30457c0204c4f7b928190946",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:08+00:00",
+     "record_sha256": "d57c1b7a9a4503ea2be2cc7709afd0ded00fcbde28786707293e3cf1cad8b9c5",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re1033",
+   "column": "principle-c1 (version 1)",
+   "used": "50201d7fe3cf112d9f660f4863b94e777dcc945450b0d4fd590cabbed5c2a1ad",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "14ee6109dcaaef566c8da29620720561f33c1b1e1ff4a4269b480f01eb07b958",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:46+00:00",
+     "record_sha256": "50201d7fe3cf112d9f660f4863b94e777dcc945450b0d4fd590cabbed5c2a1ad",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re170",
+   "column": "principle-c1 (version 1)",
+   "used": "d8669a9d1e7253f3503c0a6d5a14e06f5bf1a232fb10b3277d9f064d484dd109",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "61ffa038891a858f7848b23bac94e574140023f29a4d055761a2c6b7ad0ab85f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "d8669a9d1e7253f3503c0a6d5a14e06f5bf1a232fb10b3277d9f064d484dd109",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re1975",
+   "column": "principle-c1 (version 1)",
+   "used": "d84185d6454c96d42c3843c6d8561e62e1600d32a50d40220d02659dcfe45369",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:43+00:00",
+     "record_sha256": "0682577ef8d5a61c4b68753a1c164beb3fb707a1a2673c678596c58e1a9ad245",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:46+00:00",
+     "record_sha256": "d84185d6454c96d42c3843c6d8561e62e1600d32a50d40220d02659dcfe45369",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re258",
+   "column": "principle-c1 (version 1)",
+   "used": "1864a64ec226268b51fc007109a47b8554d69502e5a78026fda43b0a81e4d746",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "68600f205602d290d7ba95c0b2d8a3f17929ef53a36a1add2b8d6dcfe3d5944b",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:45+00:00",
+     "record_sha256": "1864a64ec226268b51fc007109a47b8554d69502e5a78026fda43b0a81e4d746",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re509",
+   "column": "principle-c1 (version 1)",
+   "used": "2b1f0e70e86c8f9cc87cc59a17c18c22b81d8298f5d79a62eea03e24b10e3fdc",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "c9427020fb4acd4c957725c57e8880d54235d3fce075c99ceea5d02e2551c5e1",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:46+00:00",
+     "record_sha256": "2b1f0e70e86c8f9cc87cc59a17c18c22b81d8298f5d79a62eea03e24b10e3fdc",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "couette.Cf.Re989",
+   "column": "principle-c1 (version 1)",
+   "used": "a397b7c1caed6dc8286a9006197b17235107bf1a4f099ab1bcf9785d50829061",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:42+00:00",
+     "record_sha256": "22687e96aa7ac3b3e10a6462592aaae994ac03ff5b0b2374964c39ffe57de732",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:46+00:00",
+     "record_sha256": "a397b7c1caed6dc8286a9006197b17235107bf1a4f099ab1bcf9785d50829061",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cheng.Retau_top.Re4000",
+   "column": "principle-c1 (version 1)",
+   "used": "0e5bc9b755dfb22fc4a66928d2785e4bf874cc72a758fb85b5386ed5a0ca358b",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:59+00:00",
+     "record_sha256": "0ef1d55f2eb330fbc9a520a17aef186763ed176f23dd309088b0d72d03baaeb8",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "0e5bc9b755dfb22fc4a66928d2785e4bf874cc72a758fb85b5386ed5a0ca358b",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cheng.Retau_top.Re6000",
+   "column": "principle-c1 (version 1)",
+   "used": "826380243261a8a6e8320b8a2c452b90c0c6565d873e6f8913e708eb2e00267e",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:25+00:00",
+     "record_sha256": "b346c6a137eaf3efe2668dc97fb9148a49aca647069e262981998305ef325616",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:28+00:00",
+     "record_sha256": "826380243261a8a6e8320b8a2c452b90c0c6565d873e6f8913e708eb2e00267e",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_corenflos.Retau_fixed.couette_type.typcou4",
+   "column": "principle-c1 (version 1)",
+   "used": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:57+00:00",
+     "record_sha256": "4c52e8133aac87b42dd91bb489681008725754f62288d9ce2c83adc5238d04f6",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:59+00:00",
+     "record_sha256": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_corenflos.Retau_fixed.intermediate_type",
+   "column": "principle-c1 (version 1)",
+   "used": "92e1626dcd5ecbc8a5e73999c25e9214f7642916b2d64772ce04001519aed524",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:23+00:00",
+     "record_sha256": "074e16d572e324680724db41d2263ef397064975252ac9de83a875c3003a5edf",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:26+00:00",
+     "record_sha256": "92e1626dcd5ecbc8a5e73999c25e9214f7642916b2d64772ce04001519aed524",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_corenflos.Retau_fixed.poiseuille_type",
+   "column": "principle-c1 (version 1)",
+   "used": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:58+00:00",
+     "record_sha256": "209289c85459699e331c0bfd2426485218155c2f9f129b09f7e68dd05bfa2d55",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:00+00:00",
+     "record_sha256": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_corenflos.Retau_moving.couette_type.typcou4",
+   "column": "principle-c1 (version 1)",
+   "used": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:57+00:00",
+     "record_sha256": "4c52e8133aac87b42dd91bb489681008725754f62288d9ce2c83adc5238d04f6",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:59+00:00",
+     "record_sha256": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_corenflos.Retau_moving.poiseuille_type",
+   "column": "principle-c1 (version 1)",
+   "used": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:58+00:00",
+     "record_sha256": "209289c85459699e331c0bfd2426485218155c2f9f129b09f7e68dd05bfa2d55",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:00+00:00",
+     "record_sha256": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cpqs.Retau_fpg.C12000a",
+   "column": "principle-c1 (version 1)",
+   "used": "8e2f46542fac0ec9d903ab17a4e28d412049f55949043070ab71c43a20e0d4b8",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:59+00:00",
+     "record_sha256": "da1432c13a73e1a48d0670e4619194ab2644775d3d8ea8ad7809c76f8e2009ad",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:01+00:00",
+     "record_sha256": "8e2f46542fac0ec9d903ab17a4e28d412049f55949043070ab71c43a20e0d4b8",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cpqs.Retau_fpg.C12000b",
+   "column": "principle-c1 (version 1)",
+   "used": "9e962847c4a3e7568303091c292b88cbdf061e67db3c8e500a630949bacba6f6",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "b4c79737e4a2e0d254223002d28e2edb1448189da764ce263969c090365848c6",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:48+00:00",
+     "record_sha256": "9e962847c4a3e7568303091c292b88cbdf061e67db3c8e500a630949bacba6f6",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cpqs.Retau_fpg.C3000a",
+   "column": "principle-c1 (version 1)",
+   "used": "3fdac8f1d72af3579611a48250397808d33f5dcdb6c3f755715549cb5a0efd8a",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:45+00:00",
+     "record_sha256": "8fe277d8a375337b321ac0b4827cc8824bd9df58c465e7e987970a7e4bce24bf",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "3fdac8f1d72af3579611a48250397808d33f5dcdb6c3f755715549cb5a0efd8a",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cpqs.Retau_fpg.C6000a",
+   "column": "principle-c1 (version 1)",
+   "used": "4cf5019ccc79b1edbb5ba1dfc02883a7835487698b6974eca9720865e2bf52f4",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:59+00:00",
+     "record_sha256": "6e72b647230caff72af3ad670a339f2c4f531a99a45714b3055ac140f96000a2",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:01+00:00",
+     "record_sha256": "4cf5019ccc79b1edbb5ba1dfc02883a7835487698b6974eca9720865e2bf52f4",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_cpqs.Retau_fpg.C6000b",
+   "column": "principle-c1 (version 1)",
+   "used": "15994733517fc5c521ba1b1fab8248d2f4ccc01557057ea9a32b0eb9f71ab10b",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:24+00:00",
+     "record_sha256": "ccc6242ee6645b2f6199f9a85e428900bdba6b8c1d5447960d9b4f5578dc3e9c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:28+00:00",
+     "record_sha256": "15994733517fc5c521ba1b1fab8248d2f4ccc01557057ea9a32b0eb9f71ab10b",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_fixed.CP1",
+   "column": "principle-c1 (version 1)",
+   "used": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:43+00:00",
+     "record_sha256": "11fe57ca88bf26588ce68bb8fed3c63c5e4b05fda65360ea85bb888056a64562",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_fixed.CP2",
+   "column": "principle-c1 (version 1)",
+   "used": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:43+00:00",
+     "record_sha256": "8f1ed3b40cb530236544bb72b4954b6a5972052e748317ad7f1448b3d95daf8b",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_fixed.CP3",
+   "column": "principle-c1 (version 1)",
+   "used": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:44+00:00",
+     "record_sha256": "07763ba3c4604e7c4247208f1f560cbaec66be21b09b80324dead9693ffb71e2",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_moving.CP1",
+   "column": "principle-c1 (version 1)",
+   "used": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:43+00:00",
+     "record_sha256": "11fe57ca88bf26588ce68bb8fed3c63c5e4b05fda65360ea85bb888056a64562",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_moving.CP2",
+   "column": "principle-c1 (version 1)",
+   "used": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:43+00:00",
+     "record_sha256": "8f1ed3b40cb530236544bb72b4954b6a5972052e748317ad7f1448b3d95daf8b",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "cp_kkh.Retau_moving.CP3",
+   "column": "principle-c1 (version 1)",
+   "used": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:44+00:00",
+     "record_sha256": "07763ba3c4604e7c4247208f1f560cbaec66be21b09b80324dead9693ffb71e2",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:47+00:00",
+     "record_sha256": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_concave.R10.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:26+00:00",
+     "record_sha256": "e987f14228b257ad10b65a63b263cac94d9ff101ddc3ac87b457a4c9ecae1a22",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:30+00:00",
+     "record_sha256": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_concave.R20.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:01+00:00",
+     "record_sha256": "3e5f5e7f45b2829dbb6d56b2eae50a4813a5b768a726642e89468bc1f4ea3a6f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:03+00:00",
+     "record_sha256": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_concave.R3.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:47+00:00",
+     "record_sha256": "c6977e3a0d14d0e92bd49f1c64aea16d04c2b05397c3409abd51cf5f225724ce",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:51+00:00",
+     "record_sha256": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_concave.R40.5.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:01+00:00",
+     "record_sha256": "1debaf94f4e94f809cda2c72e54a356d79301d8699307a60983a862eedbcc93d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:04+00:00",
+     "record_sha256": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_concave.R6.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:26+00:00",
+     "record_sha256": "68535ab0ff1ea87d02489d73aea44f4887554e643454f0211114d266e052402f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:30+00:00",
+     "record_sha256": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_convex.R10.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:26+00:00",
+     "record_sha256": "e987f14228b257ad10b65a63b263cac94d9ff101ddc3ac87b457a4c9ecae1a22",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:30+00:00",
+     "record_sha256": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_convex.R20.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:01+00:00",
+     "record_sha256": "3e5f5e7f45b2829dbb6d56b2eae50a4813a5b768a726642e89468bc1f4ea3a6f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:03+00:00",
+     "record_sha256": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_convex.R3.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:47+00:00",
+     "record_sha256": "c6977e3a0d14d0e92bd49f1c64aea16d04c2b05397c3409abd51cf5f225724ce",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:51+00:00",
+     "record_sha256": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_convex.R40.5.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:01+00:00",
+     "record_sha256": "1debaf94f4e94f809cda2c72e54a356d79301d8699307a60983a862eedbcc93d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:04+00:00",
+     "record_sha256": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "curved_channel.Cf_convex.R6.Re87000",
+   "column": "principle-c1 (version 1)",
+   "used": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:26+00:00",
+     "record_sha256": "68535ab0ff1ea87d02489d73aea44f4887554e643454f0211114d266e052402f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:30+00:00",
+     "record_sha256": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re181",
+   "column": "principle-c1 (version 1)",
+   "used": "c9c23c76842a65bd43e2a0f3433ed1c3683ad8c05f740189444d08a3017484ed",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "d3efed17137ee125aaaee6558f884fb587278e7176a468caa3679a1276bddcfc",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "c9c23c76842a65bd43e2a0f3433ed1c3683ad8c05f740189444d08a3017484ed",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re1996",
+   "column": "principle-c1 (version 1)",
+   "used": "d56d733774f6d187dcdc2736b219be9366a58198645d694466f9823fc8c3304e",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "c2cc6f49cbe75413f7b3bc9e7b2d63ce3074a635386600d12608cb77fee0216d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "d56d733774f6d187dcdc2736b219be9366a58198645d694466f9823fc8c3304e",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re3009",
+   "column": "principle-c1 (version 1)",
+   "used": "fa7438bc002c741ea6eb98b2724d51658ed15d712c7d74cf4a6fc362aea82c63",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "544ed61f3f676c90c8ef3f88a65480a55a2ebd55e8aa09b16c56351090f57c5b",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "fa7438bc002c741ea6eb98b2724d51658ed15d712c7d74cf4a6fc362aea82c63",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re541",
+   "column": "principle-c1 (version 1)",
+   "used": "e5b8b130c84a74459702d1f30980dad2c6f4ca38952d8c574ca96123c01e7d6c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "2d374e566a790fc9acf74d982577b69db04cd7422f125f617442c61f645f0498",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "e5b8b130c84a74459702d1f30980dad2c6f4ca38952d8c574ca96123c01e7d6c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re6010",
+   "column": "principle-c1 (version 1)",
+   "used": "e62e88762a859908a0036892a86a1cada4bf3a768d3c46754be84ed7c192d80c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:41+00:00",
+     "record_sha256": "dd63734c2d591bd88503248bede0bc3f6b13619eb21dca2868a45b918f6b6514",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "e62e88762a859908a0036892a86a1cada4bf3a768d3c46754be84ed7c192d80c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "open_channel.Ub.Re994",
+   "column": "principle-c1 (version 1)",
+   "used": "f75721747c1d40124457a84c8a5efc68bb69af26c5d831cfb2d4cb4e82a7bb9f",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "ffa0f58a4c584c7df27dde30bc2bdce8029b21acdd9d29ffd2abb96be3dd0d76",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:44+00:00",
+     "record_sha256": "f75721747c1d40124457a84c8a5efc68bb69af26c5d831cfb2d4cb4e82a7bb9f",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re1132",
+   "column": "principle-c1 (version 1)",
+   "used": "6e8fde31999e7baf57a4c92b56f2240fa8e831e2014051452cd48258608c7ad5",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "61a92e63f8282ad468ca0a6aea6a630a28c077eb954da66cfbf8cb384a34092d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "6e8fde31999e7baf57a4c92b56f2240fa8e831e2014051452cd48258608c7ad5",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re12055",
+   "column": "principle-c1 (version 1)",
+   "used": "5e4c5ae102efaabf471be6a5980a53ad9b1f7edd6c20b6032d1f417c79f9b40a",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "d972524929bf83d30c5cf57261b63aab7fc75ac9bb9e68619726b507c96cf370",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "5e4c5ae102efaabf471be6a5980a53ad9b1f7edd6c20b6032d1f417c79f9b40a",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re1972",
+   "column": "principle-c1 (version 1)",
+   "used": "4255b6494be7a8f3717dc79fb5bfa6df8a6b59bc3da648bb07083520b6d6ca4f",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "d3b4d3bc9c33b2526ea6bb66ea43ce030909471fdd0e1653a8398954eb89ccd5",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "4255b6494be7a8f3717dc79fb5bfa6df8a6b59bc3da648bb07083520b6d6ca4f",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re3027",
+   "column": "principle-c1 (version 1)",
+   "used": "085d60a918f16c560df107037f8d75d1382fe361f52fffdd57586fde7c8a8655",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "7000af9e660d8b89e8590b7d8e8d9b612f9d991047d1a504dd8fd869b5708c5b",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "085d60a918f16c560df107037f8d75d1382fe361f52fffdd57586fde7c8a8655",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re496",
+   "column": "principle-c1 (version 1)",
+   "used": "9589ac36d2f15633ea25045693d0039b07da049f2b284730c923496ec7847f2f",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:38+00:00",
+     "record_sha256": "57bdaa5d82e7d45c993e12e432d85a3daf51890487b74c206a10c787e2209f4c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "9589ac36d2f15633ea25045693d0039b07da049f2b284730c923496ec7847f2f",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "pipe.Ub.Re6008",
+   "column": "principle-c1 (version 1)",
+   "used": "2a94949f57b0eb0285d454a8df9cf2e7672b60d18143a60a865f1fab315ddb29",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "b51763cfcd489304435a4d28b4b84316bd1070331eb0d4a07e442772a7cfd71f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:42+00:00",
+     "record_sha256": "2a94949f57b0eb0285d454a8df9cf2e7672b60d18143a60a865f1fab315ddb29",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
+   "column": "principle-c1 (version 1)",
+   "used": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:46+00:00",
+     "record_sha256": "a8eacb1d95f2476da10465debd339e8f787b4392017270b6fdb3f5ed19070267",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:49+00:00",
+     "record_sha256": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
+   "column": "principle-c1 (version 1)",
+   "used": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "a0778a2001b0ffeaf8385b445614841446a42a8b2c8e31ec08e42d3fde721b16",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:02+00:00",
+     "record_sha256": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
+   "column": "principle-c1 (version 1)",
+   "used": "e63de99880d46f957fe7dc005e5e93803a3f2846b0c2b7078e29721d01e3ab31",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "3eca420af06e96c31ffa8cf124d7b90d84eeb47b677905c9b6abe42f2d167202",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:03+00:00",
+     "record_sha256": "e63de99880d46f957fe7dc005e5e93803a3f2846b0c2b7078e29721d01e3ab31",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
+   "column": "principle-c1 (version 1)",
+   "used": "01cb09c24bce9384ec2fbe871d30e8ed96fa3b68aa7ec0e4e33d002a3f23b196",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:25+00:00",
+     "record_sha256": "750c1c2a67c160a4b315449ced8121d087c6e583b5b7ea94eac1f34552385ebe",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:29+00:00",
+     "record_sha256": "01cb09c24bce9384ec2fbe871d30e8ed96fa3b68aa7ec0e4e33d002a3f23b196",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
+   "column": "principle-c1 (version 1)",
+   "used": "ad0caf5fb72cc2a2c3c2687d2fcf6a9f668dbbc9aedd0e5913b5a1b0d4ad6d7d",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:00+00:00",
+     "record_sha256": "ec8c4b6b5fdf2baf4e1df09878da198282e5649362ab7997b89a61e9c1461ce0",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:03+00:00",
+     "record_sha256": "ad0caf5fb72cc2a2c3c2687d2fcf6a9f668dbbc9aedd0e5913b5a1b0d4ad6d7d",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
+   "column": "principle-c1 (version 1)",
+   "used": "8a9fd68c31fa8dd3c0ce043e03a0cd92da01e819883a33aa0b09e2d26495655f",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:47+00:00",
+     "record_sha256": "7d208eb2c9c6bad7a4f7a705382c60890a75f8e10fac7e9a0c617a1d44727bca",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:50+00:00",
+     "record_sha256": "8a9fd68c31fa8dd3c0ce043e03a0cd92da01e819883a33aa0b09e2d26495655f",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
+   "column": "principle-c1 (version 1)",
+   "used": "c258a0babc1fbb305236ef0223b0d26bc7700a2f1d94ee33b61d2b85430aed30",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:30:01+00:00",
+     "record_sha256": "736362f551222acfa8d906fc59aed233c939ff23bcdf8543ab19e3d0f8afa910",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:40:03+00:00",
+     "record_sha256": "c258a0babc1fbb305236ef0223b0d26bc7700a2f1d94ee33b61d2b85430aed30",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU.Retau1000.kplus100",
+   "column": "principle-c1 (version 1)",
+   "used": "55e4db0546edf49352417f71090cd6c9c0bd1e67a371e8a8ae7d36a34501b055",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "2656a4626f0a5e0958ff57d09074206f6f2559d92d0aa89e74ce1869eb835998",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "55e4db0546edf49352417f71090cd6c9c0bd1e67a371e8a8ae7d36a34501b055",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU.Retau750.kplus75",
+   "column": "principle-c1 (version 1)",
+   "used": "778d9e8a7421fa0d939c01e13522f8b8f566e842c53278682bcf1aef73994818",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "79a5818e3e4462d849cc0a0023057aa5133fd36dbb19e7ac8dc6e3353ff71721",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "778d9e8a7421fa0d939c01e13522f8b8f566e842c53278682bcf1aef73994818",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.barros_p05.pt06",
+   "column": "principle-c1 (version 1)",
+   "used": "0a3080ee61acc2d85eeb6d1d029b9ce8b8523e621926bcd3a7dd0d873430a50a",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "c003e855bd9a6bbd2e77579a243d4d6c464cec9d740c8196e674a941e6f8ab69",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "0a3080ee61acc2d85eeb6d1d029b9ce8b8523e621926bcd3a7dd0d873430a50a",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.barros_p15.pt26",
+   "column": "principle-c1 (version 1)",
+   "used": "c39a6d9a644e866e7085ce32cb9f9e7c702242b4ecc20b9a587b2f37ff78c854",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "88557807450987db61dc3adf840ef3b12f2d3d91cc1039ca728f732d7220f43c",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "c39a6d9a644e866e7085ce32cb9f9e7c702242b4ecc20b9a587b2f37ff78c854",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "column": "principle-c1 (version 1)",
+   "used": "04a27ad5a1fa194c98644451a897049f87a1c217868e9f2d0be44152d102104f",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "3f109806ac482b622b8d8fcc6111948c0757d299522bf3bc622de4f8a0005f6e",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "04a27ad5a1fa194c98644451a897049f87a1c217868e9f2d0be44152d102104f",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "column": "principle-c1 (version 1)",
+   "used": "2e2b76897cfc7c6fdff31eea3948c5d320e229710c0e9db3aafc7d8ab93bf1ba",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "ba40c9ce505e8184512d0e9c72807b993d0babb0c6992fa2ff45d2b732f50111",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "2e2b76897cfc7c6fdff31eea3948c5d320e229710c0e9db3aafc7d8ab93bf1ba",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "column": "principle-c1 (version 1)",
+   "used": "971399f2cecd00d1c2c60b2bddb1921cb47427f8221c09e0346ec118a64e5e0e",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "f932fec4ce05507df955f3224a9dfec5d385e26ca7e1a42a5295cb842e9e4648",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "971399f2cecd00d1c2c60b2bddb1921cb47427f8221c09e0346ec118a64e5e0e",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "column": "principle-c1 (version 1)",
+   "used": "d53cbe7ff6e04f47c7f71b97063458efa889656ca515622a82005df6cf473260",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:37+00:00",
+     "record_sha256": "d1bb11def0b5fca13ccb9b166e00416c6ed5734a24bdfdcfba20405c0c92737f",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:41+00:00",
+     "record_sha256": "d53cbe7ff6e04f47c7f71b97063458efa889656ca515622a82005df6cf473260",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_pipe.lambda.rk126.logRe5.970",
+   "column": "principle-c1 (version 1)",
+   "used": "87035474cc1d3950d2418ca5b346ca10575a096bbd0076283ac4760e726c6a5c",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "6afec0cb904d17656db5d946643a4195b1fb2dbdee3a3a0ad154b9454e89b825",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "87035474cc1d3950d2418ca5b346ca10575a096bbd0076283ac4760e726c6a5c",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_pipe.lambda.rk15.logRe6.006",
+   "column": "principle-c1 (version 1)",
+   "used": "71b7b3516e3f8dd9feb564ff458ee99365e38bd05a206e61511ee4432ef98066",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "2dea0e88025261aedc1768dbe5c248b8bae28d43b1d23ccfe7849a0de73449da",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "71b7b3516e3f8dd9feb564ff458ee99365e38bd05a206e61511ee4432ef98066",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_pipe.lambda.rk252.logRe5.991",
+   "column": "principle-c1 (version 1)",
+   "used": "00930576536f1f75335475c0c50d8192bb6c6f793d88c8e89e35a26b20af4ae2",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "14b1eae6533450963ed683ac1ffdf51d25efe0a8a4afd7e288f468acaca8a204",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "00930576536f1f75335475c0c50d8192bb6c6f793d88c8e89e35a26b20af4ae2",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "column": "principle-c1 (version 1)",
+   "used": "51c4b868a886393b65ff8326e8c033333909f8c791674fd8ab3faeee0a715739",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "80b05a37997283fb3ae22ff2c3c404f8a0269a1786e1aa74b3f0db37e98d7db7",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "51c4b868a886393b65ff8326e8c033333909f8c791674fd8ab3faeee0a715739",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "rough_pipe.lambda.rk60.logRe5.962",
+   "column": "principle-c1 (version 1)",
+   "used": "1c844bb376e43d8fe0a5b9de11ed45483fd7e75d1a9ec6828213df42a0d3820e",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:36+00:00",
+     "record_sha256": "2536f0813c1cc45142ea03751122bbd98e1005afa60b98eada857ba078f1faa8",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:40+00:00",
+     "record_sha256": "1c844bb376e43d8fe0a5b9de11ed45483fd7e75d1a9ec6828213df42a0d3820e",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.H.K1.5e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:32:01+00:00",
+     "record_sha256": "c5e9376567a85ff10e27f482240ece91784916682abaa8562198cee2bffb398d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:58+00:00",
+     "record_sha256": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.H.K2.5e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:31:35+00:00",
+     "record_sha256": "5131ca4e35d9199072c0b10bf24723a06625c287cd9b953c520613fc2e59f38a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:33+00:00",
+     "record_sha256": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.H.K2.75e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:31:13+00:00",
+     "record_sha256": "c76351b5b597a1cda0184db01f5d6294f993ba0a0d109055b1e09f4549cc2b60",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:03+00:00",
+     "record_sha256": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.Re_theta.K1.5e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:32:01+00:00",
+     "record_sha256": "c5e9376567a85ff10e27f482240ece91784916682abaa8562198cee2bffb398d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:58+00:00",
+     "record_sha256": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.Re_theta.K2.5e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:31:35+00:00",
+     "record_sha256": "5131ca4e35d9199072c0b10bf24723a06625c287cd9b953c520613fc2e59f38a",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:33+00:00",
+     "record_sha256": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "sink_flow.Re_theta.K2.75e-06",
+   "column": "principle-c1 (version 1)",
+   "used": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:31:13+00:00",
+     "record_sha256": "c76351b5b597a1cda0184db01f5d6294f993ba0a0d109055b1e09f4549cc2b60",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:41:03+00:00",
+     "record_sha256": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.11f",
+   "column": "principle-c1 (version 1)",
+   "used": "4e23dc727cd1cf5db468093b308a2c0b195bae9d5d70fe1cf9587ccd7482dcd7",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "d729899297d7701fe09c273035d06c8354c2ef26db0057deada41a3e08079e30",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "4e23dc727cd1cf5db468093b308a2c0b195bae9d5d70fe1cf9587ccd7482dcd7",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.14f",
+   "column": "principle-c1 (version 1)",
+   "used": "26e9629607ed088c12b6ec94ab6e6d227fdc74c3cbe47bc66358669757699329",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "0f6c882e23d93cdb314297cc8c36cdb8d6bf8201c43a708dfcc1ed896ef0b8e3",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "26e9629607ed088c12b6ec94ab6e6d227fdc74c3cbe47bc66358669757699329",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.18f",
+   "column": "principle-c1 (version 1)",
+   "used": "b296437d6ec47cfbb69aa2e701db0400a726e609f4a5e135346a0b953f237fdc",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:40+00:00",
+     "record_sha256": "1f04f708274acdd8239743766343325d3986c94cc46605571268a3f2dbd5ac28",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "b296437d6ec47cfbb69aa2e701db0400a726e609f4a5e135346a0b953f237fdc",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.21f",
+   "column": "principle-c1 (version 1)",
+   "used": "86c6950ee17bde0f7d66df508d3bcf157f3650427fd985779b5b016f661091bd",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "289065d17e7de37c05a01380c2e0222d0705a152bb05c8b059ff261d0f1c1c54",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "86c6950ee17bde0f7d66df508d3bcf157f3650427fd985779b5b016f661091bd",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.4af",
+   "column": "principle-c1 (version 1)",
+   "used": "33a0b0f20d9f105794d914f435e95ba3bad63755a0b4cd95099c440201dad91d",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "5079a99a491861aa484b85d7afb9dc6d53e61c9d471af1229d5c42150c50c91d",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "33a0b0f20d9f105794d914f435e95ba3bad63755a0b4cd95099c440201dad91d",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  },
+  {
+   "row": "superpipe.lambda.8f",
+   "column": "principle-c1 (version 1)",
+   "used": "ec388da4b1f84cccf85db4b876b6c282affd2d1f21145e9a8e11c342e7160fae",
+   "runs": [
+    {
+     "out": "fec9d1a02b96",
+     "time": "2026-12-22T18:29:39+00:00",
+     "record_sha256": "143adf7664164bf5c30ccd7569bed8c64b07ba2028a363f8b2d928708e5bbcd7",
+     "repeat_of": null,
+     "reason": null
+    },
+    {
+     "out": "5330a693f545",
+     "time": "2026-12-22T18:39:43+00:00",
+     "record_sha256": "ec388da4b1f84cccf85db4b876b6c282affd2d1f21145e9a8e11c342e7160fae",
+     "repeat_of": "fec9d1a02b96",
+     "reason": "first attempt left eight rotating-channel rows without a record (tool fault, launch3.md)"
+    }
+   ]
+  }
+ ],
+ "not_in_run_list": [],
+ "failed_checks": [],
+ "faults": [],
+ "repeated_after_fault": [],
+ "records": {
+  "annulus_axial.Cf_i.alpha0.0244 [principle-c1 (version 1)]": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+  "annulus_axial.Cf_i.alpha0.0476 [principle-c1 (version 1)]": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+  "annulus_axial.Cf_i.alpha0.111 [principle-c1 (version 1)]": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+  "annulus_axial.Cf_i.alpha0.2 [principle-c1 (version 1)]": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+  "annulus_axial.Cf_i.alpha0.5 [principle-c1 (version 1)]": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+  "annulus_axial.Cf_i.alpha0.99 [principle-c1 (version 1)]": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+  "annulus_axial.Cf_o.alpha0.0244 [principle-c1 (version 1)]": "933492ecdd1fd5333e6dee8e3e5f4a482aa96d32f0ff636f390be01ab00cfce3",
+  "annulus_axial.Cf_o.alpha0.0476 [principle-c1 (version 1)]": "e84c3d17e35ac0e3d5720007f8ab0125b71f32b3af5e442608f2a6a591c63135",
+  "annulus_axial.Cf_o.alpha0.111 [principle-c1 (version 1)]": "67bd07f7fde2a5d6e4c5bf260f1bc4c39316c56d409ebc7ccba8db5801ec9a63",
+  "annulus_axial.Cf_o.alpha0.2 [principle-c1 (version 1)]": "8a57f5ef793397ab3e1c2ad6fd773f00969c2eadecc3f0b5ce4961a651fb5cdf",
+  "annulus_axial.Cf_o.alpha0.5 [principle-c1 (version 1)]": "16091f54f88c2076e72e95b1e9eaa0754d2174866eaf97f60dd588a3bb7f3d91",
+  "annulus_axial.Cf_o.alpha0.99 [principle-c1 (version 1)]": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+  "channel.Ub.Re186 [principle-c1 (version 1)]": "b3b03955a9a30138742bb66ef4592907f8c35531db506f3f411b42c8a04f7608",
+  "channel.Ub.Re2004 [principle-c1 (version 1)]": "b1e1dee2321d6ea43e8bbd85ebeabcd5ccc463e84b9baba4364f2f21d961c6c1",
+  "channel.Ub.Re4179 [principle-c1 (version 1)]": "b5c47282fb736a5598de24c9e9778ff436c059011dfe14792d89c11db185703c",
+  "channel.Ub.Re547 [principle-c1 (version 1)]": "58b446477d665578659b4f87c1c82e654a316339f8fcd892729c8175a20d9c21",
+  "channel.Ub.Re934 [principle-c1 (version 1)]": "9f0d8d29f82a2cb564ec39a52ec3333fdcdd7442772b54f28aee1954f77e1051",
+  "compressible_channel.Cf.CH15A [principle-c1 (version 1)]": "d0fed0cc28aecb83eacd9ea8400ff79e1466fa94a777573cf3d9512d7bcb8a1b",
+  "compressible_channel.Cf.CH15B [principle-c1 (version 1)]": "0467be900d17c034edb4c5a5924f444c7f58b0896e1982a8686c61ee0f5be8d4",
+  "compressible_channel.Cf.CH15C [principle-c1 (version 1)]": "dca41dca70f54520b063dacc2a8a249173eaa18376b3c9864a8ac485fdeee162",
+  "compressible_channel.Cf.CH3 [principle-c1 (version 1)]": "28dbfa3914a7e66f6f684456ae571382f4f3f659c73659ac1abaf8ecabc07084",
+  "compressible_pipe.Cf.P15A [principle-c1 (version 1)]": "9d5cdd8d309696003660a974086324ec5ec19bfee0d9797a6a39b1d44127f767",
+  "compressible_pipe.Cf.P15B [principle-c1 (version 1)]": "a745631111158fa6217406281e0dc7cf13135b41a2d20465b6aa87141c961689",
+  "compressible_pipe.Cf.P15C [principle-c1 (version 1)]": "d57c1b7a9a4503ea2be2cc7709afd0ded00fcbde28786707293e3cf1cad8b9c5",
+  "couette.Cf.Re1033 [principle-c1 (version 1)]": "50201d7fe3cf112d9f660f4863b94e777dcc945450b0d4fd590cabbed5c2a1ad",
+  "couette.Cf.Re170 [principle-c1 (version 1)]": "d8669a9d1e7253f3503c0a6d5a14e06f5bf1a232fb10b3277d9f064d484dd109",
+  "couette.Cf.Re1975 [principle-c1 (version 1)]": "d84185d6454c96d42c3843c6d8561e62e1600d32a50d40220d02659dcfe45369",
+  "couette.Cf.Re258 [principle-c1 (version 1)]": "1864a64ec226268b51fc007109a47b8554d69502e5a78026fda43b0a81e4d746",
+  "couette.Cf.Re509 [principle-c1 (version 1)]": "2b1f0e70e86c8f9cc87cc59a17c18c22b81d8298f5d79a62eea03e24b10e3fdc",
+  "couette.Cf.Re989 [principle-c1 (version 1)]": "a397b7c1caed6dc8286a9006197b17235107bf1a4f099ab1bcf9785d50829061",
+  "cp_cheng.Retau_top.Re4000 [principle-c1 (version 1)]": "0e5bc9b755dfb22fc4a66928d2785e4bf874cc72a758fb85b5386ed5a0ca358b",
+  "cp_cheng.Retau_top.Re6000 [principle-c1 (version 1)]": "826380243261a8a6e8320b8a2c452b90c0c6565d873e6f8913e708eb2e00267e",
+  "cp_corenflos.Retau_fixed.couette_type.typcou4 [principle-c1 (version 1)]": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+  "cp_corenflos.Retau_fixed.intermediate_type [principle-c1 (version 1)]": "92e1626dcd5ecbc8a5e73999c25e9214f7642916b2d64772ce04001519aed524",
+  "cp_corenflos.Retau_fixed.poiseuille_type [principle-c1 (version 1)]": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+  "cp_corenflos.Retau_moving.couette_type.typcou4 [principle-c1 (version 1)]": "2e4eca793f123f893faac9ed25dfbe365fd63ea06f093db7fee655b1d542ee09",
+  "cp_corenflos.Retau_moving.poiseuille_type [principle-c1 (version 1)]": "cf85c18c4b92c1f672bbdd9c39b8747d818ea7ae68933d5f5ca9d7d1046e38e3",
+  "cp_cpqs.Retau_fpg.C12000a [principle-c1 (version 1)]": "8e2f46542fac0ec9d903ab17a4e28d412049f55949043070ab71c43a20e0d4b8",
+  "cp_cpqs.Retau_fpg.C12000b [principle-c1 (version 1)]": "9e962847c4a3e7568303091c292b88cbdf061e67db3c8e500a630949bacba6f6",
+  "cp_cpqs.Retau_fpg.C3000a [principle-c1 (version 1)]": "3fdac8f1d72af3579611a48250397808d33f5dcdb6c3f755715549cb5a0efd8a",
+  "cp_cpqs.Retau_fpg.C6000a [principle-c1 (version 1)]": "4cf5019ccc79b1edbb5ba1dfc02883a7835487698b6974eca9720865e2bf52f4",
+  "cp_cpqs.Retau_fpg.C6000b [principle-c1 (version 1)]": "15994733517fc5c521ba1b1fab8248d2f4ccc01557057ea9a32b0eb9f71ab10b",
+  "cp_kkh.Retau_fixed.CP1 [principle-c1 (version 1)]": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+  "cp_kkh.Retau_fixed.CP2 [principle-c1 (version 1)]": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+  "cp_kkh.Retau_fixed.CP3 [principle-c1 (version 1)]": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+  "cp_kkh.Retau_moving.CP1 [principle-c1 (version 1)]": "ab0e88e3bee7534790ad8a38294db3b6ebe453e2af1db740860bab5dfe9221b2",
+  "cp_kkh.Retau_moving.CP2 [principle-c1 (version 1)]": "35f0454191072f95124b540ab3bc220eb5027dba89059431a41b8f1f905c97b5",
+  "cp_kkh.Retau_moving.CP3 [principle-c1 (version 1)]": "c82ba83a058921ded51652f9d1c9d7257d567d9cd5ad17b26b1c1308573e1519",
+  "curved_channel.Cf_concave.R10.Re87000 [principle-c1 (version 1)]": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+  "curved_channel.Cf_concave.R20.Re87000 [principle-c1 (version 1)]": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+  "curved_channel.Cf_concave.R3.Re87000 [principle-c1 (version 1)]": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+  "curved_channel.Cf_concave.R40.5.Re87000 [principle-c1 (version 1)]": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+  "curved_channel.Cf_concave.R6.Re87000 [principle-c1 (version 1)]": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+  "curved_channel.Cf_convex.R10.Re87000 [principle-c1 (version 1)]": "31f0c46579265a3e04214a07111b5eb10b1f8e4e3125161c274fb88100153798",
+  "curved_channel.Cf_convex.R20.Re87000 [principle-c1 (version 1)]": "6aa29b336d9fea4ae3e74da1a28c21844b7eadbb0c191b8db3abe74bc30870b9",
+  "curved_channel.Cf_convex.R3.Re87000 [principle-c1 (version 1)]": "99a856278ed5520c341387026a5dd8b0a89c47a24528db3f0421315e05833e00",
+  "curved_channel.Cf_convex.R40.5.Re87000 [principle-c1 (version 1)]": "60604a95593746354b80c4262836f34380fe3c6c7be1879131b4d92e8dee4e21",
+  "curved_channel.Cf_convex.R6.Re87000 [principle-c1 (version 1)]": "7d589fa70073c6c5fc094896369275bcc61a0ad41e47b511a778b5b112239bd8",
+  "open_channel.Ub.Re181 [principle-c1 (version 1)]": "c9c23c76842a65bd43e2a0f3433ed1c3683ad8c05f740189444d08a3017484ed",
+  "open_channel.Ub.Re1996 [principle-c1 (version 1)]": "d56d733774f6d187dcdc2736b219be9366a58198645d694466f9823fc8c3304e",
+  "open_channel.Ub.Re3009 [principle-c1 (version 1)]": "fa7438bc002c741ea6eb98b2724d51658ed15d712c7d74cf4a6fc362aea82c63",
+  "open_channel.Ub.Re541 [principle-c1 (version 1)]": "e5b8b130c84a74459702d1f30980dad2c6f4ca38952d8c574ca96123c01e7d6c",
+  "open_channel.Ub.Re6010 [principle-c1 (version 1)]": "e62e88762a859908a0036892a86a1cada4bf3a768d3c46754be84ed7c192d80c",
+  "open_channel.Ub.Re994 [principle-c1 (version 1)]": "f75721747c1d40124457a84c8a5efc68bb69af26c5d831cfb2d4cb4e82a7bb9f",
+  "pipe.Ub.Re1132 [principle-c1 (version 1)]": "6e8fde31999e7baf57a4c92b56f2240fa8e831e2014051452cd48258608c7ad5",
+  "pipe.Ub.Re12055 [principle-c1 (version 1)]": "5e4c5ae102efaabf471be6a5980a53ad9b1f7edd6c20b6032d1f417c79f9b40a",
+  "pipe.Ub.Re1972 [principle-c1 (version 1)]": "4255b6494be7a8f3717dc79fb5bfa6df8a6b59bc3da648bb07083520b6d6ca4f",
+  "pipe.Ub.Re3027 [principle-c1 (version 1)]": "085d60a918f16c560df107037f8d75d1382fe361f52fffdd57586fde7c8a8655",
+  "pipe.Ub.Re496 [principle-c1 (version 1)]": "9589ac36d2f15633ea25045693d0039b07da049f2b284730c923496ec7847f2f",
+  "pipe.Ub.Re6008 [principle-c1 (version 1)]": "2a94949f57b0eb0285d454a8df9cf2e7672b60d18143a60a865f1fab315ddb29",
+  "rotating_channel.Retau_stable.Reb30000.Ro1.5 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.1 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_stable.Reb30000.Ro2.7 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.45 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_channel.Retau_stable.Reb31600.Ro0.9 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_channel.Retau_stable.Reb31600.Ro1.2 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_channel.Retau_unstable.Reb30000.Ro1.5 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.1 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_unstable.Reb30000.Ro2.7 [principle-c1 (version 1)]": "c2d43d41502c5fa1f1f18629ebe6d88e05826014e526a03b084d717c45fa0b9c",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.45 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_channel.Retau_unstable.Reb31600.Ro0.9 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_channel.Retau_unstable.Reb31600.Ro1.2 [principle-c1 (version 1)]": "e35a29f28d7ce74d0bddee2df1a6d8ea6b15a08366d666c16991c8b0b41aceeb",
+  "rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [principle-c1 (version 1)]": "e63de99880d46f957fe7dc005e5e93803a3f2846b0c2b7078e29721d01e3ab31",
+  "rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [principle-c1 (version 1)]": "01cb09c24bce9384ec2fbe871d30e8ed96fa3b68aa7ec0e4e33d002a3f23b196",
+  "rotating_pipe.lambda.Re0_3020.16.N1.case33 [principle-c1 (version 1)]": "ad0caf5fb72cc2a2c3c2687d2fcf6a9f668dbbc9aedd0e5913b5a1b0d4ad6d7d",
+  "rotating_pipe.lambda.Re0_3020.16.N2.case34 [principle-c1 (version 1)]": "8a9fd68c31fa8dd3c0ce043e03a0cd92da01e819883a33aa0b09e2d26495655f",
+  "rotating_pipe.lambda.Re0_3020.16.N4.case35 [principle-c1 (version 1)]": "c258a0babc1fbb305236ef0223b0d26bc7700a2f1d94ee33b61d2b85430aed30",
+  "rough_channel.dU.Retau1000.kplus100 [principle-c1 (version 1)]": "55e4db0546edf49352417f71090cd6c9c0bd1e67a371e8a8ae7d36a34501b055",
+  "rough_channel.dU.Retau750.kplus75 [principle-c1 (version 1)]": "778d9e8a7421fa0d939c01e13522f8b8f566e842c53278682bcf1aef73994818",
+  "rough_channel.dU_trans.barros_p05.pt06 [principle-c1 (version 1)]": "0a3080ee61acc2d85eeb6d1d029b9ce8b8523e621926bcd3a7dd0d873430a50a",
+  "rough_channel.dU_trans.barros_p15.pt26 [principle-c1 (version 1)]": "c39a6d9a644e866e7085ce32cb9f9e7c702242b4ecc20b9a587b2f37ff78c854",
+  "rough_channel.dU_trans.graphite.Retau240.kplus40 [principle-c1 (version 1)]": "04a27ad5a1fa194c98644451a897049f87a1c217868e9f2d0be44152d102104f",
+  "rough_channel.dU_trans.graphite.Retau90.kplus15 [principle-c1 (version 1)]": "2e2b76897cfc7c6fdff31eea3948c5d320e229710c0e9db3aafc7d8ab93bf1ba",
+  "rough_channel.dU_trans.grit.Retau180.kplus15 [principle-c1 (version 1)]": "971399f2cecd00d1c2c60b2bddb1921cb47427f8221c09e0346ec118a64e5e0e",
+  "rough_channel.dU_trans.grit.Retau240.kplus40 [principle-c1 (version 1)]": "d53cbe7ff6e04f47c7f71b97063458efa889656ca515622a82005df6cf473260",
+  "rough_pipe.lambda.rk126.logRe5.970 [principle-c1 (version 1)]": "87035474cc1d3950d2418ca5b346ca10575a096bbd0076283ac4760e726c6a5c",
+  "rough_pipe.lambda.rk15.logRe6.006 [principle-c1 (version 1)]": "71b7b3516e3f8dd9feb564ff458ee99365e38bd05a206e61511ee4432ef98066",
+  "rough_pipe.lambda.rk252.logRe5.991 [principle-c1 (version 1)]": "00930576536f1f75335475c0c50d8192bb6c6f793d88c8e89e35a26b20af4ae2",
+  "rough_pipe.lambda.rk30.6.logRe6.000 [principle-c1 (version 1)]": "51c4b868a886393b65ff8326e8c033333909f8c791674fd8ab3faeee0a715739",
+  "rough_pipe.lambda.rk60.logRe5.962 [principle-c1 (version 1)]": "1c844bb376e43d8fe0a5b9de11ed45483fd7e75d1a9ec6828213df42a0d3820e",
+  "sink_flow.H.K1.5e-06 [principle-c1 (version 1)]": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+  "sink_flow.H.K2.5e-06 [principle-c1 (version 1)]": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+  "sink_flow.H.K2.75e-06 [principle-c1 (version 1)]": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+  "sink_flow.Re_theta.K1.5e-06 [principle-c1 (version 1)]": "70e6f5bae96c5ddefaabac70438b7721682b1f0dfb6b3b7b302327dc4413ea52",
+  "sink_flow.Re_theta.K2.5e-06 [principle-c1 (version 1)]": "0457d13908160a7f8b4e0980ce6bf67f7a20a8683a9201d0d3df46f982b22694",
+  "sink_flow.Re_theta.K2.75e-06 [principle-c1 (version 1)]": "e8959f2b0c56d831032404ebc3e9ab89851bd5bda3aebd0a777b2306464b3851",
+  "superpipe.lambda.11f [principle-c1 (version 1)]": "4e23dc727cd1cf5db468093b308a2c0b195bae9d5d70fe1cf9587ccd7482dcd7",
+  "superpipe.lambda.14f [principle-c1 (version 1)]": "26e9629607ed088c12b6ec94ab6e6d227fdc74c3cbe47bc66358669757699329",
+  "superpipe.lambda.18f [principle-c1 (version 1)]": "b296437d6ec47cfbb69aa2e701db0400a726e609f4a5e135346a0b953f237fdc",
+  "superpipe.lambda.21f [principle-c1 (version 1)]": "86c6950ee17bde0f7d66df508d3bcf157f3650427fd985779b5b016f661091bd",
+  "superpipe.lambda.4af [principle-c1 (version 1)]": "33a0b0f20d9f105794d914f435e95ba3bad63755a0b4cd95099c440201dad91d",
+  "superpipe.lambda.8f [principle-c1 (version 1)]": "ec388da4b1f84cccf85db4b876b6c282affd2d1f21145e9a8e11c342e7160fae"
+ },
+ "answers_sha256": "1b3588b4dff81c6c0ee14e4fe675b2aa0bfe8cf6224dc18c8c1d4c7681cdf712",
+ "labels_and_grids": "Grid values and labels (SPEC section 4):\n- annulus_axial.Cf_i.alpha0.0244 [v1] main start 1: 200 0.016704366, 400 0.016703058, 800 0.016702731, 1600 0.01670265, 3200 0.016702629\n- annulus_axial.Cf_i.alpha0.0244 [v1] main start 2: 200 0.016704366, 400 0.016703058, 800 0.016702731, 1600 0.01670265, 3200 0.016702629\n- annulus_axial.Cf_i.alpha0.0476 [v1] main start 1: 200 0.013690694, 400 0.013689441, 800 0.013689128, 1600 0.013689049, 3200 0.01368903\n- annulus_axial.Cf_i.alpha0.0476 [v1] main start 2: 200 0.013690694, 400 0.013689441, 800 0.013689128, 1600 0.013689049, 3200 0.01368903\n- annulus_axial.Cf_i.alpha0.111 [v1] main start 1: 200 0.01139212, 400 0.011390878, 800 0.011390567, 1600 0.01139049, 3200 0.01139047\n- annulus_axial.Cf_i.alpha0.111 [v1] main start 2: 200 0.01139212, 400 0.011390878, 800 0.011390567, 1600 0.01139049, 3200 0.01139047\n- annulus_axial.Cf_i.alpha0.2 [v1] main start 1: 200 0.010330452, 400 0.010329203, 800 0.010328891, 1600 0.010328813, 3200 0.010328793\n- annulus_axial.Cf_i.alpha0.2 [v1] main start 2: 200 0.010330452, 400 0.010329203, 800 0.010328891, 1600 0.010328813, 3200 0.010328793\n- annulus_axial.Cf_i.alpha0.5 [v1] main start 1: 200 0.0091917604, 400 0.0091905053, 800 0.0091901915, 1600 0.0091901131, 3200 0.0091900935\n- annulus_axial.Cf_i.alpha0.5 [v1] main start 2: 200 0.0091917604, 400 0.0091905053, 800 0.0091901915, 1600 0.0091901131, 3200 0.0091900935\n- annulus_axial.Cf_i.alpha0.99 [v1] main start 1: 200 0.0086398249, 400 0.0086385568, 800 0.0086382398, 1600 0.0086381606, 3200 0.0086381408\n- annulus_axial.Cf_i.alpha0.99 [v1] main start 2: 200 0.0086398249, 400 0.0086385568, 800 0.0086382398, 1600 0.0086381606, 3200 0.0086381408\n- annulus_axial.Cf_o.alpha0.0244 [v1] main start 1: 200 0.0077936503, 400 0.0077921419, 800 0.0077917649, 1600 0.0077916707, 3200 0.0077916471\n- annulus_axial.Cf_o.alpha0.0244 [v1] main start 2: 200 0.0077936503, 400 0.0077921419, 800 0.0077917649, 1600 0.0077916707, 3200 0.0077916471\n- annulus_axial.Cf_o.alpha0.0476 [v1] main start 1: 200 0.0078581197, 400 0.0078566083, 800 0.0078562305, 1600 0.0078561361, 3200 0.0078561125\n- annulus_axial.Cf_o.alpha0.0476 [v1] main start 2: 200 0.0078581197, 400 0.0078566083, 800 0.0078562305, 1600 0.0078561361, 3200 0.0078561125\n- annulus_axial.Cf_o.alpha0.111 [v1] main start 1: 200 0.0079435269, 400 0.0079420677, 800 0.007941703, 1600 0.0079416118, 3200 0.007941589\n- annulus_axial.Cf_o.alpha0.111 [v1] main start 2: 200 0.0079435269, 400 0.0079420677, 800 0.007941703, 1600 0.0079416118, 3200 0.007941589\n- annulus_axial.Cf_o.alpha0.2 [v1] main start 1: 200 0.0080288829, 400 0.0080274852, 800 0.0080271358, 1600 0.0080270485, 3200 0.0080270267\n- annulus_axial.Cf_o.alpha0.2 [v1] main start 2: 200 0.0080288829, 400 0.0080274852, 800 0.0080271358, 1600 0.0080270485, 3200 0.0080270267\n- annulus_axial.Cf_o.alpha0.5 [v1] main start 1: 200 0.0082812791, 400 0.0082799698, 800 0.0082796426, 1600 0.0082795608, 3200 0.0082795403\n- annulus_axial.Cf_o.alpha0.5 [v1] main start 2: 200 0.0082812791, 400 0.0082799698, 800 0.0082796426, 1600 0.0082795608, 3200 0.0082795403\n- annulus_axial.Cf_o.alpha0.99 [v1] main start 1: 200 0.0086268842, 400 0.0086256153, 800 0.0086252981, 1600 0.0086252189, 3200 0.008625199\n- annulus_axial.Cf_o.alpha0.99 [v1] main start 2: 200 0.0086268842, 400 0.0086256153, 800 0.0086252981, 1600 0.0086252189, 3200 0.008625199\n- channel.Ub.Re186 [v1] main start 1: 200 15.581553, 400 15.58191, 800 15.581999, 1600 15.582022, 3200 15.582027\n- channel.Ub.Re186 [v1] main start 2: 200 15.581553, 400 15.58191, 800 15.581999, 1600 15.582022, 3200 15.582027\n- channel.Ub.Re2004 [v1] main start 1: 200 21.732552, 400 21.733258, 800 21.733434, 1600 21.733478, 3200 21.733489\n- channel.Ub.Re2004 [v1] main start 2: 200 21.732552, 400 21.733258, 800 21.733434, 1600 21.733478, 3200 21.733489\n- channel.Ub.Re4179 [v1] main start 1: 200 23.577439, 400 23.578228, 800 23.578425, 1600 23.578475, 3200 23.578487\n- channel.Ub.Re4179 [v1] main start 2: 200 23.577439, 400 23.578228, 800 23.578425, 1600 23.578475, 3200 23.578487\n- channel.Ub.Re547 [v1] main start 1: 200 18.430035, 400 18.430576, 800 18.430711, 1600 18.430745, 3200 18.430753\n- channel.Ub.Re547 [v1] main start 2: 200 18.430035, 400 18.430576, 800 18.430711, 1600 18.430745, 3200 18.430753\n- channel.Ub.Re934 [v1] main start 1: 200 19.800866, 400 19.801479, 800 19.801632, 1600 19.80167, 3200 19.80168\n- channel.Ub.Re934 [v1] main start 2: 200 19.800866, 400 19.801479, 800 19.801632, 1600 19.80167, 3200 19.80168\n- compressible_channel.Cf.CH15A [v1] main start 1: 200 0.0084020365, 400 0.0084017515, 800 0.0084016803, 1600 0.0084016625, 3200 0.0084016581\n- compressible_channel.Cf.CH15A [v1] main start 2: 200 0.0084020365, 400 0.0084017515, 800 0.0084016803, 1600 0.0084016625, 3200 0.0084016581\n- compressible_channel.Cf.CH15B [v1] main start 1: 200 0.0064902397, 400 0.0064899959, 800 0.0064899349, 1600 0.0064899197, 3200 0.0064899159\n- compressible_channel.Cf.CH15B [v1] main start 2: 200 0.0064902397, 400 0.0064899959, 800 0.0064899349, 1600 0.0064899197, 3200 0.0064899159\n- compressible_channel.Cf.CH15C [v1] main start 1: 200 0.0053734825, 400 0.0053732738, 800 0.0053732217, 1600 0.0053732086, 3200 0.0053732054\n- compressible_channel.Cf.CH15C [v1] main start 2: 200 0.0053734825, 400 0.0053732738, 800 0.0053732217, 1600 0.0053732086, 3200 0.0053732054\n- compressible_channel.Cf.CH3 [v1] main start 1: 200 0.0077550241, 400 0.0077548757, 800 0.0077548386, 1600 0.0077548293, 3200 0.007754827\n- compressible_channel.Cf.CH3 [v1] main start 2: 200 0.0077550241, 400 0.0077548757, 800 0.0077548386, 1600 0.0077548293, 3200 0.007754827\n- compressible_pipe.Cf.P15A [v1] main start 1: 200 0.0098218368, 400 0.0098214604, 800 0.0098213663, 1600 0.0098213428, 3200 0.0098213369\n- compressible_pipe.Cf.P15A [v1] main start 2: 200 0.0098218368, 400 0.0098214604, 800 0.0098213663, 1600 0.0098213428, 3200 0.0098213369\n- compressible_pipe.Cf.P15B [v1] main start 1: 200 0.0073442943, 400 0.0073440005, 800 0.007343927, 1600 0.0073439086, 3200 0.007343904\n- compressible_pipe.Cf.P15B [v1] main start 2: 200 0.0073442943, 400 0.0073440005, 800 0.007343927, 1600 0.0073439086, 3200 0.007343904\n- compressible_pipe.Cf.P15C [v1] main start 1: 200 0.0060008702, 400 0.0060006282, 800 0.0060005677, 1600 0.0060005526, 3200 0.0060005488\n- compressible_pipe.Cf.P15C [v1] main start 2: 200 0.0060008702, 400 0.0060006282, 800 0.0060005677, 1600 0.0060005526, 3200 0.0060005488\n- couette.Cf.Re1033 [v1] main start 1: 200 0.0040200445, 400 0.0040198432, 800 0.0040197928, 1600 0.0040197803, 3200 0.0040197771\n- couette.Cf.Re1033 [v1] main start 2: 200 0.0040200445, 400 0.0040198432, 800 0.0040197928, 1600 0.0040197803, 3200 0.0040197771\n- couette.Cf.Re170 [v1] main start 1: 200 0.0062743117, 400 0.0062740658, 800 0.0062740043, 1600 0.0062739889, 3200 0.0062739851\n- couette.Cf.Re170 [v1] main start 2: 200 0.0062743117, 400 0.0062740658, 800 0.0062740043, 1600 0.0062739889, 3200 0.0062739851\n- couette.Cf.Re1975 [v1] main start 1: 200 0.0034861677, 400 0.0034859828, 800 0.0034859366, 1600 0.003485925, 3200 0.0034859222\n- couette.Cf.Re1975 [v1] main start 2: 200 0.0034861677, 400 0.0034859828, 800 0.0034859366, 1600 0.003485925, 3200 0.0034859222\n- couette.Cf.Re258 [v1] main start 1: 200 0.005610474, 400 0.005610234, 800 0.005610174, 1600 0.005610159, 3200 0.0056101553\n- couette.Cf.Re258 [v1] main start 2: 200 0.005610474, 400 0.005610234, 800 0.005610174, 1600 0.005610159, 3200 0.0056101553\n- couette.Cf.Re509 [v1] main start 1: 200 0.0047591746, 400 0.0047589527, 800 0.0047588973, 1600 0.0047588834, 3200 0.00475888\n- couette.Cf.Re509 [v1] main start 2: 200 0.0047591746, 400 0.0047589527, 800 0.0047588973, 1600 0.0047588834, 3200 0.00475888\n- couette.Cf.Re989 [v1] main start 1: 200 0.0040622826, 400 0.0040620805, 800 0.00406203, 1600 0.0040620174, 3200 0.0040620142\n- couette.Cf.Re989 [v1] main start 2: 200 0.0040622826, 400 0.0040620805, 800 0.00406203, 1600 0.0040620174, 3200 0.0040620142\n- cp_cheng.Retau_top.Re4000 [v1] main start 1: 200 299.43135, 400 299.42377, 800 299.42188, 1600 299.4214, 3200 299.42128\n- cp_cheng.Retau_top.Re4000 [v1] main start 2: 200 299.43135, 400 299.42377, 800 299.42188, 1600 299.4214, 3200 299.42128\n- cp_cheng.Retau_top.Re6000 [v1] main start 1: 200 428.62067, 400 428.60931, 800 428.60646, 1600 428.60575, 3200 428.60558\n- cp_cheng.Retau_top.Re6000 [v1] main start 2: 200 428.62067, 400 428.60931, 800 428.60646, 1600 428.60575, 3200 428.60558\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [v1] main start 1: 200 137.14269, 400 137.13557, 800 137.13379, 1600 137.13335, 3200 137.13324\n- cp_corenflos.Retau_fixed.couette_type.typcou4 [v1] main start 2: 200 137.14269, 400 137.13557, 800 137.13379, 1600 137.13335, 3200 137.13324\n- cp_corenflos.Retau_fixed.intermediate_type [v1] main start 1: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed\n  - failed: 200 intervals: NoSolution: no root in the search range\n  - failed: 400 intervals: NoSolution: no root in the search range\n  - failed: 800 intervals: NoSolution: no root in the search range\n  - failed: 1600 intervals: NoSolution: no root in the search range\n  - failed: 3200 intervals: NoSolution: no root in the search range\n  - failed: 6400 intervals: NoSolution: no root in the search range\n  - failed: 12800 intervals: NoSolution: no root in the search range\n  - failed: 25600 intervals: NoSolution: no root in the search range\n- cp_corenflos.Retau_fixed.intermediate_type [v1] main start 2: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed\n  - failed: 200 intervals: NoSolution: no root in the search range\n  - failed: 400 intervals: NoSolution: no root in the search range\n  - failed: 800 intervals: NoSolution: no root in the search range\n  - failed: 1600 intervals: NoSolution: no root in the search range\n  - failed: 3200 intervals: NoSolution: no root in the search range\n  - failed: 6400 intervals: NoSolution: no root in the search range\n  - failed: 12800 intervals: NoSolution: no root in the search range\n  - failed: 25600 intervals: NoSolution: no root in the search range\n- cp_corenflos.Retau_fixed.poiseuille_type [v1] main start 1: 200 153.50139, 400 153.48875, 800 153.48559, 1600 153.4848, 3200 153.48461\n- cp_corenflos.Retau_fixed.poiseuille_type [v1] main start 2: 200 153.50139, 400 153.48875, 800 153.48559, 1600 153.4848, 3200 153.48461\n- cp_corenflos.Retau_moving.couette_type.typcou4 [v1] main start 1: 200 145.99686, 400 145.98881, 800 145.98679, 1600 145.98629, 3200 145.98616\n- cp_corenflos.Retau_moving.couette_type.typcou4 [v1] main start 2: 200 145.99686, 400 145.98881, 800 145.98679, 1600 145.98629, 3200 145.98616\n- cp_corenflos.Retau_moving.poiseuille_type [v1] main start 1: 200 78.243216, 400 78.239684, 800 78.238802, 1600 78.238581, 3200 78.238526\n- cp_corenflos.Retau_moving.poiseuille_type [v1] main start 2: 200 78.243216, 400 78.239684, 800 78.238802, 1600 78.238581, 3200 78.238526\n- cp_cpqs.Retau_fpg.C12000a [v1] main start 1: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed\n  - failed: 200 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 400 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 800 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 1600 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 3200 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 6400 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 12800 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 25600 intervals: NoSolution: the residual changes sign only at a jump\n- cp_cpqs.Retau_fpg.C12000a [v1] main start 2: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed\n  - failed: 200 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 400 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 800 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 1600 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 3200 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 6400 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 12800 intervals: NoSolution: the residual changes sign only at a jump\n  - failed: 25600 intervals: NoSolution: the residual changes sign only at a jump\n- cp_cpqs.Retau_fpg.C12000b [v1] main start 1: 200 988.79256, 400 988.74968, 800 988.73898, 1600 988.73631, 3200 988.73564\n- cp_cpqs.Retau_fpg.C12000b [v1] main start 2: 200 988.79256, 400 988.74968, 800 988.73898, 1600 988.73631, 3200 988.73564\n- cp_cpqs.Retau_fpg.C3000a [v1] main start 1: 200 280.48543, 400 280.4588, 800 280.45217, 1600 280.45051, 3200 280.4501\n- cp_cpqs.Retau_fpg.C3000a [v1] main start 2: 200 280.48543, 400 280.4588, 800 280.45217, 1600 280.45051, 3200 280.4501\n- cp_cpqs.Retau_fpg.C6000a [v1] main start 1: 200 523.01272, 400 522.96662, 800 522.95515, 1600 522.95229, 3200 522.95158\n- cp_cpqs.Retau_fpg.C6000a [v1] main start 2: 200 523.01272, 400 522.96662, 800 522.95515, 1600 522.95229, 3200 522.95158\n- cp_cpqs.Retau_fpg.C6000b [v1] main start 1: 200 527.59952, 400 527.57118, 800 527.56411, 1600 527.56234, 3200 527.5619\n- cp_cpqs.Retau_fpg.C6000b [v1] main start 2: 200 527.59952, 400 527.57118, 800 527.56411, 1600 527.56234, 3200 527.5619\n- cp_kkh.Retau_fixed.CP1 [v1] main start 1: 200 147.90129, 400 147.89816, 800 147.89738, 1600 147.89719, 3200 147.89714\n- cp_kkh.Retau_fixed.CP1 [v1] main start 2: 200 147.90129, 400 147.89816, 800 147.89738, 1600 147.89719, 3200 147.89714\n- cp_kkh.Retau_fixed.CP2 [v1] main start 1: 200 151.52443, 400 151.52152, 800 151.52079, 1600 151.5206, 3200 151.52056\n- cp_kkh.Retau_fixed.CP2 [v1] main start 2: 200 151.52443, 400 151.52152, 800 151.52079, 1600 151.5206, 3200 151.52056\n- cp_kkh.Retau_fixed.CP3 [v1] main start 1: 200 152.27437, 400 152.26832, 800 152.26681, 1600 152.26643, 3200 152.26634\n- cp_kkh.Retau_fixed.CP3 [v1] main start 2: 200 152.27437, 400 152.26832, 800 152.26681, 1600 152.26643, 3200 152.26634\n- cp_kkh.Retau_moving.CP1 [v1] main start 1: 200 79.046876, 400 79.052725, 800 79.054187, 1600 79.054553, 3200 79.054644\n- cp_kkh.Retau_moving.CP1 [v1] main start 2: 200 79.046876, 400 79.052725, 800 79.054187, 1600 79.054553, 3200 79.054644\n- cp_kkh.Retau_moving.CP2 [v1] main start 1: 200 54.472545, 400 54.480658, 800 54.482686, 1600 54.483193, 3200 54.483319\n- cp_kkh.Retau_moving.CP2 [v1] main start 2: 200 54.472545, 400 54.480658, 800 54.482686, 1600 54.483193, 3200 54.483319\n- cp_kkh.Retau_moving.CP3 [v1] main start 1: 200 27.432052, 400 27.465598, 800 27.473971, 1600 27.476063, 3200 27.476586\n- cp_kkh.Retau_moving.CP3 [v1] main start 2: 200 27.432052, 400 27.465598, 800 27.473971, 1600 27.476063, 3200 27.476586\n- curved_channel.Cf_concave.R10.Re87000 [v1] main start 1: 200 0.0044867102, 400 0.0044855446, 800 0.0044852533, 1600 0.0044851804, 3200 0.0044851622\n- curved_channel.Cf_concave.R10.Re87000 [v1] main start 2: 200 0.0044867102, 400 0.0044855446, 800 0.0044852533, 1600 0.0044851804, 3200 0.0044851622\n- curved_channel.Cf_concave.R10.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0044883568\n- curved_channel.Cf_concave.R20.Re87000 [v1] main start 1: 200 0.0043602342, 400 0.0043591637, 800 0.0043588961, 1600 0.0043588292, 3200 0.0043588125\n- curved_channel.Cf_concave.R20.Re87000 [v1] main start 2: 200 0.0043602342, 400 0.0043591637, 800 0.0043588961, 1600 0.0043588292, 3200 0.0043588125\n- curved_channel.Cf_concave.R20.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0043598423\n- curved_channel.Cf_concave.R3.Re87000 [v1] main start 1: 200 0.005115979, 400 0.0051142028, 800 0.005113759, 1600 0.0051136481, 3200 0.0051136203\n- curved_channel.Cf_concave.R3.Re87000 [v1] main start 2: 200 0.005115979, 400 0.0051142028, 800 0.005113759, 1600 0.0051136481, 3200 0.0051136203\n- curved_channel.Cf_concave.R3.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.005152627\n- curved_channel.Cf_concave.R40.5.Re87000 [v1] main start 1: 200 0.0042973583, 400 0.0042963303, 800 0.0042960734, 1600 0.0042960092, 3200 0.0042959931\n- curved_channel.Cf_concave.R40.5.Re87000 [v1] main start 2: 200 0.0042973583, 400 0.0042963303, 800 0.0042960734, 1600 0.0042960092, 3200 0.0042959931\n- curved_channel.Cf_concave.R40.5.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0042964931\n- curved_channel.Cf_concave.R6.Re87000 [v1] main start 1: 200 0.0046600728, 400 0.0046587579, 800 0.0046584292, 1600 0.0046583471, 3200 0.0046583266\n- curved_channel.Cf_concave.R6.Re87000 [v1] main start 2: 200 0.0046600728, 400 0.0046587579, 800 0.0046584292, 1600 0.0046583471, 3200 0.0046583266\n- curved_channel.Cf_concave.R6.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0046669925\n- curved_channel.Cf_convex.R10.Re87000 [v1] main start 1: 200 0.0039980556, 400 0.0039972172, 800 0.0039970077, 1600 0.0039969553, 3200 0.0039969422\n- curved_channel.Cf_convex.R10.Re87000 [v1] main start 2: 200 0.0039980556, 400 0.0039972172, 800 0.0039970077, 1600 0.0039969553, 3200 0.0039969422\n- curved_channel.Cf_convex.R10.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0039997145\n- curved_channel.Cf_convex.R20.Re87000 [v1] main start 1: 200 0.0041160699, 400 0.0041151627, 800 0.004114936, 1600 0.0041148793, 3200 0.0041148652\n- curved_channel.Cf_convex.R20.Re87000 [v1] main start 2: 200 0.0041160699, 400 0.0041151627, 800 0.004114936, 1600 0.0041148793, 3200 0.0041148652\n- curved_channel.Cf_convex.R20.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0041158023\n- curved_channel.Cf_convex.R3.Re87000 [v1] main start 1: 200 0.0034742051, 400 0.0034735727, 800 0.0034734146, 1600 0.0034733751, 3200 0.0034733652\n- curved_channel.Cf_convex.R3.Re87000 [v1] main start 2: 200 0.0034742051, 400 0.0034735727, 800 0.0034734146, 1600 0.0034733751, 3200 0.0034733652\n- curved_channel.Cf_convex.R3.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0034993642\n- curved_channel.Cf_convex.R40.5.Re87000 [v1] main start 1: 200 0.0041768036, 400 0.0041758565, 800 0.0041756197, 1600 0.0041755605, 3200 0.0041755457\n- curved_channel.Cf_convex.R40.5.Re87000 [v1] main start 2: 200 0.0041768036, 400 0.0041758565, 800 0.0041756197, 1600 0.0041755605, 3200 0.0041755457\n- curved_channel.Cf_convex.R40.5.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0041760145\n- curved_channel.Cf_convex.R6.Re87000 [v1] main start 1: 200 0.003844394, 400 0.00384363, 800 0.003843439, 1600 0.0038433913, 3200 0.0038433793\n- curved_channel.Cf_convex.R6.Re87000 [v1] main start 2: 200 0.003844394, 400 0.00384363, 800 0.003843439, 1600 0.0038433913, 3200 0.0038433793\n- curved_channel.Cf_convex.R6.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0038503842\n- open_channel.Ub.Re181 [v1] main start 1: 200 15.53786, 400 15.538162, 800 15.538237, 1600 15.538256, 3200 15.538261\n- open_channel.Ub.Re181 [v1] main start 2: 200 15.53786, 400 15.538162, 800 15.538237, 1600 15.538256, 3200 15.538261\n- open_channel.Ub.Re1996 [v1] main start 1: 200 21.737276, 400 21.737912, 800 21.738071, 1600 21.738111, 3200 21.73812\n- open_channel.Ub.Re1996 [v1] main start 2: 200 21.737276, 400 21.737912, 800 21.738071, 1600 21.738111, 3200 21.73812\n- open_channel.Ub.Re3009 [v1] main start 1: 200 22.758279, 400 22.758958, 800 22.759128, 1600 22.75917, 3200 22.759181\n- open_channel.Ub.Re3009 [v1] main start 2: 200 22.758279, 400 22.758958, 800 22.759128, 1600 22.75917, 3200 22.759181\n- open_channel.Ub.Re541 [v1] main start 1: 200 18.412828, 400 18.413304, 800 18.413422, 1600 18.413452, 3200 18.413459\n- open_channel.Ub.Re541 [v1] main start 2: 200 18.412828, 400 18.413304, 800 18.413422, 1600 18.413452, 3200 18.413459\n- open_channel.Ub.Re6010 [v1] main start 1: 200 24.499975, 400 24.500731, 800 24.50092, 1600 24.500967, 3200 24.500979\n- open_channel.Ub.Re6010 [v1] main start 2: 200 24.499975, 400 24.500731, 800 24.50092, 1600 24.500967, 3200 24.500979\n- open_channel.Ub.Re994 [v1] main start 1: 200 19.977404, 400 19.977959, 800 19.978097, 1600 19.978132, 3200 19.978141\n- open_channel.Ub.Re994 [v1] main start 2: 200 19.977404, 400 19.977959, 800 19.978097, 1600 19.978132, 3200 19.978141\n- pipe.Ub.Re1132 [v1] main start 1: 200 19.314423, 400 19.314984, 800 19.315124, 1600 19.315159, 3200 19.315168\n- pipe.Ub.Re1132 [v1] main start 2: 200 19.314423, 400 19.314984, 800 19.315124, 1600 19.315159, 3200 19.315168\n- pipe.Ub.Re12055 [v1] main start 1: 200 25.288229, 400 25.289053, 800 25.289259, 1600 25.289311, 3200 25.289324\n- pipe.Ub.Re12055 [v1] main start 2: 200 25.288229, 400 25.289053, 800 25.289259, 1600 25.289311, 3200 25.289324\n- pipe.Ub.Re1972 [v1] main start 1: 200 20.742427, 400 20.743057, 800 20.743214, 1600 20.743254, 3200 20.743264\n- pipe.Ub.Re1972 [v1] main start 2: 200 20.742427, 400 20.743057, 800 20.743214, 1600 20.743254, 3200 20.743264\n- pipe.Ub.Re3027 [v1] main start 1: 200 21.824311, 400 21.824988, 800 21.825158, 1600 21.8252, 3200 21.825211\n- pipe.Ub.Re3027 [v1] main start 2: 200 21.824311, 400 21.824988, 800 21.825158, 1600 21.8252, 3200 21.825211\n- pipe.Ub.Re496 [v1] main start 1: 200 17.126182, 400 17.126628, 800 17.126739, 1600 17.126767, 3200 17.126774\n- pipe.Ub.Re496 [v1] main start 2: 200 17.126182, 400 17.126628, 800 17.126739, 1600 17.126767, 3200 17.126774\n- pipe.Ub.Re6008 [v1] main start 1: 200 23.551491, 400 23.552244, 800 23.552432, 1600 23.552479, 3200 23.552491\n- pipe.Ub.Re6008 [v1] main start 2: 200 23.551491, 400 23.552244, 800 23.552432, 1600 23.552479, 3200 23.552491\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [v1] main start 1: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363\n- rotating_channel.Retau_stable.Reb30000.Ro1.5 [v1] main start 2: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [v1] main start 1: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364\n- rotating_channel.Retau_stable.Reb30000.Ro2.1 [v1] main start 2: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [v1] main start 1: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364\n- rotating_channel.Retau_stable.Reb30000.Ro2.7 [v1] main start 2: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [v1] main start 1: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849\n- rotating_channel.Retau_stable.Reb31600.Ro0.45 [v1] main start 2: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [v1] main start 1: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085\n- rotating_channel.Retau_stable.Reb31600.Ro0.9 [v1] main start 2: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [v1] main start 1: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852\n- rotating_channel.Retau_stable.Reb31600.Ro1.2 [v1] main start 2: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [v1] main start 1: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363\n- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [v1] main start 2: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [v1] main start 1: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364\n- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [v1] main start 2: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [v1] main start 1: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364\n- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [v1] main start 2: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [v1] main start 1: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849\n- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [v1] main start 2: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [v1] main start 1: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085\n- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [v1] main start 2: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [v1] main start 1: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852\n- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [v1] main start 2: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [v1] main start 1: 200 0.016796187, 400 0.01679508, 800 0.016794803, 1600 0.016794734, 3200 0.016794716\n- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [v1] main start 2: 200 0.016796187, 400 0.01679508, 800 0.016794803, 1600 0.016794734, 3200 0.016794716\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [v1] main start 1: 200 0.016796299, 400 0.016795107, 800 0.01679481, 1600 0.016794735, 3200 0.016794716\n- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [v1] main start 2: 200 0.016796299, 400 0.016795107, 800 0.01679481, 1600 0.016794735, 3200 0.016794716\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [v1] main start 1: 200 0.016796482, 400 0.016795156, 800 0.016794824, 1600 0.016794741, 3200 0.01679472\n- rotating_pipe.lambda.Re0_3020.16.N1.case33 [v1] main start 2: 200 0.016796482, 400 0.016795156, 800 0.016794824, 1600 0.016794741, 3200 0.01679472\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [v1] main start 1: 200 0.016796781, 400 0.016795228, 800 0.01679484, 1600 0.016794743, 3200 0.016794719\n- rotating_pipe.lambda.Re0_3020.16.N2.case34 [v1] main start 2: 200 0.016796781, 400 0.016795228, 800 0.01679484, 1600 0.016794743, 3200 0.016794719\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [v1] main start 1: 200 0.016796964, 400 0.016795274, 800 0.016794852, 1600 0.016794746, 3200 0.01679472\n- rotating_pipe.lambda.Re0_3020.16.N4.case35 [v1] main start 2: 200 0.016796964, 400 0.016795274, 800 0.016794852, 1600 0.016794746, 3200 0.01679472\n- sink_flow.H.K1.5e-06 [v1] main start 1: 200 1.5228375, 400 1.5226809, 800 1.5226417, 1600 1.5226319, 3200 1.5226295\n- sink_flow.H.K1.5e-06 [v1] main start 2: 200 1.5228375, 400 1.5226809, 800 1.5226417, 1600 1.5226319, 3200 1.5226295\n- sink_flow.H.K2.5e-06 [v1] main start 1: 200 1.6314028, 400 1.6312053, 800 1.6311559, 1600 1.6311435, 3200 1.6311405\n- sink_flow.H.K2.5e-06 [v1] main start 2: 200 1.6314028, 400 1.6312053, 800 1.6311559, 1600 1.6311435, 3200 1.6311405\n- sink_flow.H.K2.75e-06 [v1] main start 1: 200 1.6537344, 400 1.6535307, 800 1.6534798, 1600 1.6534671, 3200 1.6534639\n- sink_flow.H.K2.75e-06 [v1] main start 2: 200 1.6537344, 400 1.6535307, 800 1.6534798, 1600 1.6534671, 3200 1.6534639\n- sink_flow.Re_theta.K1.5e-06 [v1] main start 1: 200 626.08139, 400 626.19929, 800 626.22877, 1600 626.23614, 3200 626.23798\n- sink_flow.Re_theta.K1.5e-06 [v1] main start 2: 200 626.08139, 400 626.19929, 800 626.22877, 1600 626.23614, 3200 626.23798\n- sink_flow.Re_theta.K2.5e-06 [v1] main start 1: 200 399.14664, 400 399.21463, 800 399.23163, 1600 399.23588, 3200 399.23694\n- sink_flow.Re_theta.K2.5e-06 [v1] main start 2: 200 399.14664, 400 399.21463, 800 399.23163, 1600 399.23588, 3200 399.23694\n- sink_flow.Re_theta.K2.75e-06 [v1] main start 1: 200 367.70083, 400 367.76183, 800 367.77708, 1600 367.78089, 3200 367.78184\n- sink_flow.Re_theta.K2.75e-06 [v1] main start 2: 200 367.70083, 400 367.76183, 800 367.77708, 1600 367.78089, 3200 367.78184\n- superpipe.lambda.11f [v1] main start 1: 200 0.012809836, 400 0.012809017, 800 0.012808813, 1600 0.012808762, 3200 0.012808749\n- superpipe.lambda.11f [v1] main start 2: 200 0.012809836, 400 0.012809017, 800 0.012808813, 1600 0.012808762, 3200 0.012808749\n- superpipe.lambda.14f [v1] main start 1: 200 0.010903579, 400 0.010902869, 800 0.010902691, 1600 0.010902647, 3200 0.010902635\n- superpipe.lambda.14f [v1] main start 2: 200 0.010903579, 400 0.010902869, 800 0.010902691, 1600 0.010902647, 3200 0.010902635\n- superpipe.lambda.18f [v1] main start 1: 200 0.0089863604, 400 0.008985765, 800 0.0089856162, 1600 0.008985579, 3200 0.0089855697\n- superpipe.lambda.18f [v1] main start 2: 200 0.0089863604, 400 0.008985765, 800 0.0089856162, 1600 0.008985579, 3200 0.0089855697\n- superpipe.lambda.21f [v1] main start 1: 200 0.0079258613, 400 0.007925329, 800 0.0079251959, 1600 0.0079251627, 3200 0.0079251544\n- superpipe.lambda.21f [v1] main start 2: 200 0.0079258613, 400 0.007925329, 800 0.0079251959, 1600 0.0079251627, 3200 0.0079251544\n- superpipe.lambda.4af [v1] main start 1: 200 0.019024328, 400 0.019023194, 800 0.01902291, 1600 0.019022839, 3200 0.019022822\n- superpipe.lambda.4af [v1] main start 2: 200 0.019024328, 400 0.019023194, 800 0.01902291, 1600 0.019022839, 3200 0.019022822\n- superpipe.lambda.8f [v1] main start 1: 200 0.014986945, 400 0.014986006, 800 0.014985772, 1600 0.014985713, 3200 0.014985698\n- superpipe.lambda.8f [v1] main start 2: 200 0.014986945, 400 0.014986006, 800 0.014985772, 1600 0.014985713, 3200 0.014985698\n"
+}

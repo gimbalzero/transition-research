@@ -1,0 +1,12 @@
+annulus       Cf_inner      computed 0.0080414682 exact 0.008041475 error 8.5e-07
+annulus       Cf_outer      computed 0.0052124277 exact 0.0052124425 error 2.8e-06
+open_channel  Ub_plus       computed 25.819903 exact 25.819889 error 5.4e-07
+cp_kkh        Retau_fixed   computed 67.082039 exact 67.082039 error 4.9e-14
+cp_kkh        Retau_moving  computed 59.160798 exact 59.160798 error 7.5e-14
+cp_flowrate   Retau_fixed   computed 41.832945 exact 41.833001 error 1.3e-06
+cp_flowrate   Retau_moving  computed 35.355273 exact 35.355339 error 1.9e-06
+cp_cpqs       Retau_fpg     computed 63.245553 exact 63.245553 error 6.9e-14
+cp_cheng      Retau_top     computed 43.558785 exact 43.558772 error 3.1e-07
+injection     Cf_blown      computed 0.0013285422 exact 0.001328565 error 1.7e-05
+injection     Cf_suction    computed 0.0093289044 exact 0.009328565 error 3.6e-05
+failed: 0

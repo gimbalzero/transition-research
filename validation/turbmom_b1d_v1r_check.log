@@ -1,0 +1,37 @@
+A rough_pipe     bulk velocity from the exact profile 1.00000000  PASS
+A rough_channel  U_b+ 193.331291 exact 193.331292  PASS
+A rough_channel  U_c+ 293.293671 exact 293.293672  PASS
+A rough_channel  U_band+ 124.293672 exact 124.293672  PASS
+B rough_pipe       errors 4.28e-08 1.07e-08 2.67e-09 6.69e-10  order 2.00 2.00 2.00  PASS
+B rough_channel    errors 2.54e-06 6.35e-07 1.59e-07 3.97e-08  order 2.00 2.00 2.00  PASS
+B rough_channel    errors 4.84e-05 1.21e-05 3.02e-06 7.56e-07  order 2.00 2.00 2.00  PASS
+D rough_channel  Uband_plus first 13.926752  second 13.926755  diff 1.9e-07  PASS
+D rough_channel  Uband_plus first 16.615912  second 16.615915  diff 1.7e-07  PASS
+D rough_channel  Uband_plus first 7.510125  second 7.5101253  diff 4.8e-08  PASS
+D rough_pipe     lambda     first 0.028606882  second 0.028606873  diff 3.2e-07  PASS
+D rough_pipe     lambda     first 0.049029536  second 0.049029533  diff 6.3e-08  PASS
+D rough_pipe     lambda     first 0.035299186  second 0.035299185  diff 4.9e-08  PASS
+E channel              1 values and nu_t equal version 1 bit for bit  PASS
+E pipe                 2 values and nu_t equal version 1 bit for bit  PASS
+E pipe_high            2 values and nu_t equal version 1 bit for bit  PASS
+E open_channel         1 values and nu_t equal version 1 bit for bit  PASS
+E couette              1 values and nu_t equal version 1 bit for bit  PASS
+E annulus              2 values and nu_t equal version 1 bit for bit  PASS
+E cp_kkh               2 values and nu_t equal version 1 bit for bit  PASS
+E cp_flowrate          2 values and nu_t equal version 1 bit for bit  PASS
+E cp_cpqs              1 values and nu_t equal version 1 bit for bit  PASS
+E cp_cheng             1 values and nu_t equal version 1 bit for bit  PASS
+E rotating_channel     2 values and nu_t equal version 1 bit for bit  PASS
+E rotating_pipe        1 values and nu_t equal version 1 bit for bit  PASS
+E curved_channel       2 values and nu_t equal version 1 bit for bit  PASS
+E compressible_channel 2 values and nu_t equal version 1 bit for bit  PASS
+E compressible_pipe    2 values and nu_t equal version 1 bit for bit  PASS
+E sink                 2 values and nu_t equal version 1 bit for bit  PASS
+E plane_jet_src        1 values and nu_t equal version 1 bit for bit  PASS
+E round_jet_src        1 values and nu_t equal version 1 bit for bit  PASS
+E plane_wake_src       1 values and nu_t equal version 1 bit for bit  PASS
+E mixing_r03           1 values and nu_t equal version 1 bit for bit  PASS
+E round_wake_src       1 values and nu_t equal version 1 bit for bit  PASS
+E the smooth path is version 1's own function, called with the case unchanged  PASS
+rough solves compared with every row: at least 2% away
+failed: 0

@@ -1,0 +1,3 @@
+/home/user/b1d_rc_launch/checkout2/src/turbmom/b1d_rc.py:29: RuntimeWarning: overflow encountered in multiply
+  return np.abs(a), np.abs(Q), Om * Q * a**2
+DONE exit 0

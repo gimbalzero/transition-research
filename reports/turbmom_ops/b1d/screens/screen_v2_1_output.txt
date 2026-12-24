@@ -1,0 +1,18 @@
+N 0.25 signs of <u_r u_theta>, A/Omega -1 to 3: ++++++++++-------   A = 0: F 0.990 |tz/rz| 0.288
+   root 0 base: p 2.472 (sim 2.02)  F 0.720 (data 0.86, ratio 0.84)  |tz/rz| 0.250  horizon 18
+   root 0 fine: p 2.471 (sim 2.02)  F 0.720 (data 0.86, ratio 0.84)  |tz/rz| 0.250  horizon 18
+   root 0 long: p 2.473 (sim 2.02)  F 0.720 (data 0.86, ratio 0.84)  |tz/rz| 0.251  horizon 36
+N 0.5  signs of <u_r u_theta>, A/Omega -1 to 3: ---++++++++------   A = 0: F 1.040 |tz/rz| 0.620
+   root 1 base: p 2.676 (sim 2.02)  F 0.479 (data 0.71, ratio 0.67)  |tz/rz| 0.553  horizon 18
+   root 1 fine: p 2.675 (sim 2.02)  F 0.479 (data 0.71, ratio 0.67)  |tz/rz| 0.552  horizon 18
+   root 1 long: p 2.676 (sim 2.02)  F 0.478 (data 0.71, ratio 0.67)  |tz/rz| 0.554  horizon 36
+N 1    signs of <u_r u_theta>, A/Omega -1 to 3: ----++++++++++---   A = 0: F 1.538 |tz/rz| 1.346
+   root 2 base: p 3.412 (sim 1.87)  F 0.182 (data 0.51, ratio 0.36)  |tz/rz| 2.390  horizon 12
+   root 2 fine: p 3.402 (sim 1.87)  F 0.183 (data 0.51, ratio 0.36)  |tz/rz| 2.367  horizon 12
+   root 2 long: p 3.413 (sim 1.87)  F 0.182 (data 0.51, ratio 0.36)  |tz/rz| 2.391  horizon 24
+N 2    signs of <u_r u_theta>, A/Omega -1 to 3: ---++++++++++++++   A = 0: F 3.799 |tz/rz| 2.197
+N 4    signs of <u_r u_theta>, A/Omega -1 to 3: ----+++++++++++++   A = 0: F 4.427 |tz/rz| 2.389
+L1 (N 0.5, 1, 2): ['fails', 'fails', 'fails'] fails 
+L2 (all N): ['holds', 'fails', 'fails', 'fails', 'fails'] fails 
+L3 (N 0.5, 1): ['fails', 'fails'] fails
+L3 separates from A = 0: True

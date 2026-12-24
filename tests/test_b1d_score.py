@@ -421,7 +421,7 @@ def test_family_withheld_when_one_row_is_missing_for_one_column():
     assert out["families"]["F4"]["made-up B"]["score"] is None
     assert out["flows"]["F4"]["injection_suction"]["made-up B"]["score"] is None
     assert out["headline"]["without F7"]["families"] == []                        # no family run by both
-    assert out["rows_passed"]["all"]["made-up B"] == dict(rows=119, run=1, passed_half_w=1, passed_w=1, passed_2w=1)
+    assert out["rows_passed"]["all"]["made-up B"] == dict(rows=117, run=1, passed_half_w=1, passed_w=1, passed_2w=1)
 
 
 def test_headline_with_and_without_f7():
@@ -437,7 +437,7 @@ def test_headline_with_and_without_f7():
     assert without["label"] == "wall-bounded 1-D" and out["label"] == "wall-bounded 1-D"
     # at w: F4[0], plane jet, wake, mixing r0 = 4 (round jet 20% against 12.9%, r = 0.6 25% against 20.1%).
     # at w/2 the same 4 (jet 10% <= 11.0%, wake 10% <= 15.2%).  at 2w: all but F4[1] (5% against 2%) = 6.
-    assert out["rows_passed"]["all"]["made-up A"] == dict(rows=119, run=7, passed_half_w=4, passed_w=4,
+    assert out["rows_passed"]["all"]["made-up A"] == dict(rows=117, run=7, passed_half_w=4, passed_w=4,
                                                           passed_2w=6)
 
 
@@ -457,7 +457,8 @@ def test_dean_cell_caveat_is_on_the_curved_channel_rows():
 def test_reported_rows_are_listed_and_never_counted():
     rid = "free_shear.S.round_wake"
     out = S.build(doc([answer(rid, at(rid, 5.0))]), ROWS)
-    assert out["rows"]["made-up A"]["reported"][0]["status"] == "reported"
+    # second edition: the list also holds the two set-aside rows, so the round wake is found by name
+    assert next(r for r in out["rows"]["made-up A"]["reported"] if r["row_id"] == rid)["status"] == "reported"
     assert out["rows_passed"]["all"]["made-up A"]["run"] == 0
 
 
@@ -484,7 +485,18 @@ def test_tables_and_notes(tmp_path):
     assert S.sha256(p.read_bytes()) in text
     assert all(S.sha256(f.read_bytes()) in text for f in S.ROW_FILES + (Path(S.__file__),))
     assert text.count("SHA-256:") == sum(l.startswith("## ") and "not available" not in l for l in text.splitlines())
-    assert "106 of the 108" in text and "78 of the 108" in text and "25 centres have no second route and 13" in text
+    assert "106 of the 108" in text and "69 of the 108" in text and "25 centres have no second route and 13" in text
     assert json.loads(js.read_text())["label"] == "wall-bounded 1-D"
     p.write_text('{"format": "other"}')
     assert S.main([str(p)]) == 2
+
+
+def test_the_first_edition_is_kept_byte_for_byte_and_still_loads():
+    first = S.B1D / "edition1"
+    for line in (first / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split()
+        assert S.sha256((first / name).read_bytes()) == digest
+    old = S.load_rows((first / "rows.json", first / "rows_f7_f5t.json"))
+    assert sum(r["scored"] for r in old.values()) == 119 and sum(r["scored"] for r in ROWS.values()) == 117
+    assert list(old) == list(ROWS)
+    assert all(old[k]["value_centre"] == ROWS[k]["value_centre"] for k in old)

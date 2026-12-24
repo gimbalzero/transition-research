@@ -1,0 +1,10 @@
+commit 214ddad; cmd: python tools/b1d_rc_rows.py part --model sst_vrc --index 0 --out /home/user/b1d_rc_launch/run --run-rows; env: OMP_NUM_THREADS=1 
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rc.py:29: RuntimeWarning: overflow encountered in multiply
+  return np.abs(a), np.abs(Q), Om * Q * a**2
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:483: RuntimeWarning: invalid value encountered in subtract
+  col = (self.residual(F, g1) - R0).ravel() / hg
+DONE exit 0

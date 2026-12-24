@@ -1,0 +1,76 @@
+# F3 side columns: S-A-RC and SST-VRC
+
+Side columns, never scored and not ranked. They show what two published rotation and curvature corrections do in this solver. Not blind: these rows' data were known. No equation residual has been read on these records. 'Stands' means only that the grid and start checks agree; it does not mean turbulent or correct. Finer grids were not checked for signs. A false state shared by both starts on every grid to 3200 is not excluded.
+
+Held rows (SPEC section 4): none open. Held and accepted by the judge: rotating_pipe.lambda.Re0_3020.16.N4.case35 [SST-VRC].
+
+`limit` is the row's w. `error` is (value - centre) / centre. `starts` are the two starts' values on the finer grid of the accepted pair. The parent's columns are copied from its published score file.
+
+## S-A-RC, with S-A beside
+
+S-A-RC, from NASA's page; primary paper not read; compared with one published low-Reynolds-number rotating channel, read off a reprinted figure; no published comparison for the pipe or the curved channel.
+
+| row | limit | S-A-RC value | error | status | starts | S-A value | S-A error | S-A published status | labels |
+|---|---|---|---|---|---|---|---|---|---|
+| rotating_channel.Retau_unstable.Reb31600.Ro0.45 | 0.50% | 1319.45 | -8.69% | outside the limit | 1319.45 / 1319.45 | 1515.68 | +4.89% | fail | solved without the guard. |
+| rotating_channel.Retau_unstable.Reb31600.Ro0.9 | 0.50% | 826.03 | -16.39% | outside the limit | 826.03 / 826.03 | 1515.76 | +53.42% | fail | solved without the guard. |
+| rotating_channel.Retau_unstable.Reb31600.Ro1.2 | 0.50% | 572.93 | -14.49% | outside the limit | 572.93 / 572.93 | 1515.92 | +126.26% | fail | solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro1.5 | 0.50% | 421.403 | -8.79% | outside the limit | 421.403 / 421.403 | 1446.71 | +213.14% | fail | solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro2.1 | 0.50% |  |  | laminar |  | 1446.79 | +354.97% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro2.7 | 0.50% |  |  | laminar |  | 1446.81 | +379.08% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_channel.Retau_stable.Reb31600.Ro0.45 | 0.50% | 580.085 | -37.29% | outside the limit | 580.085 / 580.085 | 1515.68 | +63.86% | fail | solved without the guard. |
+| rotating_channel.Retau_stable.Reb31600.Ro0.9 | 0.50% | 462.293 | -24.59% | outside the limit | 462.293 / 462.293 | 1515.76 | +147.27% | fail | solved without the guard. |
+| rotating_channel.Retau_stable.Reb31600.Ro1.2 | 0.50% | 399.252 | -6.72% | outside the limit | 399.252 / 399.252 | 1515.92 | +254.19% | fail | solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro1.5 | 0.50% | 346.706 | -4.49% | outside the limit | 346.706 / 346.706 | 1446.71 | +298.54% | fail | solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro2.1 | 0.50% |  |  | laminar |  | 1446.79 | +353.54% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro2.7 | 0.50% |  |  | laminar |  | 1446.81 | +382.27% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | 1.00% | 0.0134346 | -6.64% | outside the limit | 0.0134346 / 0.0134346 | 0.0173661 | +20.68% | fail | solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | 1.00% | 0.0080929 | -33.12% | outside the limit | 0.0080929 / 0.0080929 | 0.0173663 | +43.52% | fail | solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N1.case33 | 1.08% |  |  | laminar |  | 0.0173624 | +85.41% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N2.case34 | 1.00% |  |  | laminar |  | 0.0173627 | +170.72% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N4.case35 | 1.46% |  |  | laminar |  | 0.0173628 | +232.35% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| curved_channel.Cf_convex.R10.Re87000 | 1.00% | 0.00300299 | -2.83% | outside the limit | 0.00300299 / 0.00300299 | 0.00437452 | +41.55% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R20.Re87000 | 1.00% | 0.00361436 | +10.27% | outside the limit | 0.00361436 / 0.00361436 | 0.00434246 | +32.48% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R3.Re87000 | 1.00% | 0.0013533 | -45.06% | outside the limit | 0.0013533 / 0.0013533 | 0.00430128 | +74.61% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R40.5.Re87000 | 1.00% | 0.00394962 | +13.64% | outside the limit | 0.00394962 / 0.00394962 | 0.00432528 | +24.45% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R6.Re87000 | 1.00% | 0.00233907 | -19.84% | outside the limit | 0.00233907 / 0.00233907 | 0.00440114 | +50.83% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R10.Re87000 | 1.00% | 0.00465517 | -13.90% | outside the limit | 0.00465517 / 0.00465517 | 0.00426629 | -21.09% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R20.Re87000 | 1.00% | 0.00465489 | -11.02% | outside the limit | 0.00465489 / 0.00465489 | 0.00427995 | -18.19% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R3.Re87000 | 1.00% | 0.00419638 | -21.19% | outside the limit | 0.00419638 / 0.00419638 | 0.00467448 | -12.21% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R40.5.Re87000 | 1.00% | 0.00458226 | -8.23% | outside the limit | 0.00458226 / 0.00458226 | 0.00429342 | -14.01% | fail | solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R6.Re87000 | 1.00% | 0.00456086 | -15.88% | outside the limit | 0.00456086 / 0.00456086 | 0.0042922 | -20.84% | fail | solved without the guard. no Dean cells. |
+
+## SST-VRC, with SST beside
+
+SST-VRC, from NASA's page; no published result reproduced; primary paper not read.
+
+| row | limit | SST-VRC value | error | status | starts | SST value | SST error | SST published status | labels |
+|---|---|---|---|---|---|---|---|---|---|
+| rotating_channel.Retau_unstable.Reb31600.Ro0.45 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.75 | +5.87% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb31600.Ro0.9 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.83 | +54.84% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb31600.Ro1.2 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.96 | +128.35% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro1.5 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.54 | +216.13% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro2.1 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.61 | +359.31% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_unstable.Reb30000.Ro2.7 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.63 | +383.65% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved with the matrix guard. repeat; first attempt broke off. |
+| rotating_channel.Retau_stable.Reb31600.Ro0.45 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.75 | +65.38% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_stable.Reb31600.Ro0.9 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.83 | +149.56% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_stable.Reb31600.Ro1.2 | 0.50% |  |  | not converged to 3200 intervals |  | 1529.96 | +257.47% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro1.5 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.54 | +302.35% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro2.1 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.61 | +357.87% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved without the guard. |
+| rotating_channel.Retau_stable.Reb30000.Ro2.7 | 0.50% |  |  | not converged to 3200 intervals |  | 1460.63 | +386.88% | fail | Not converged to 3200 intervals; SPEC's 25600 not tried. Off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction. solved with the matrix guard. repeat; first attempt broke off. |
+| rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | 1.00% | 0.0144868 | +0.67% | inside the limit | 0.0144868 / 0.0144868 | 0.0174261 | +21.10% | fail | solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | 1.00% | 0.0102914 | -14.95% | outside the limit | 0.0102914 / 0.0102914 | 0.0174264 | +44.02% | fail | solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N1.case33 | 1.08% |  |  | unconverged |  | 0.0174266 | +86.09% | fail | Unconverged: no accepted pair in either start up to 25600 intervals. solved with the matrix guard. repeat; first attempt broke off. |
+| rotating_pipe.lambda.Re0_3020.16.N2.case34 | 1.00% |  |  | laminar |  | 0.0174276 | +171.73% | fail | Laminar: the correction removes the turbulence here; no turbulent answer to compare. solved without the guard. |
+| rotating_pipe.lambda.Re0_3020.16.N4.case35 | 1.46% |  |  | laminar |  | 0.0174279 | +233.59% | fail | Held by SPEC's correction test, then accepted by the judge without seeing the value: in at least one solve the Newton correction is above 1e-5, but adding it moves lambda by less than a tenth of the grid limit. This does not show that every unknown is solved. Laminar: the correction removes the turbulence here; no turbulent answer to compare. Off the rows, at N 3.5, the same flag came from the vanished k alone; the velocity was solved. finer grids: finer grid failed. solved without the guard. |
+| curved_channel.Cf_convex.R10.Re87000 | 1.00% | 0.00304179 | -1.58% | outside the limit | 0.00304179 / 0.00304179 | 0.00442917 | +43.31% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R20.Re87000 | 1.00% | 0.0036841 | +12.39% | outside the limit | 0.0036841 / 0.0036841 | 0.0044044 | +34.37% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R3.Re87000 | 1.00% |  |  | unconverged |  | 0.00459609 | +86.58% | fail | Unconverged: only one start has an accepted pair; possibly a coarse-grid state. No value is given. vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. finer grids: finer grid failed. finer grids: finer grid moved more than the limit. solved with the matrix guard. no Dean cells. repeat; first attempt broke off. |
+| curved_channel.Cf_convex.R40.5.Re87000 | 1.00% | 0.00409002 | +17.68% | outside the limit | 0.00409002 / 0.00409002 | 0.00439046 | +26.33% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_convex.R6.Re87000 | 1.00% | 0.00254324 | -12.84% | outside the limit | 0.00254324 / 0.00254324 | 0.00445656 | +52.73% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R10.Re87000 | 1.00% | 0.00452611 | -16.29% | outside the limit | 0.00452611 / 0.00452611 | 0.00438868 | -18.83% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R20.Re87000 | 1.00% | 0.00451173 | -13.76% | outside the limit | 0.00451173 / 0.00451173 | 0.00436657 | -16.53% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R3.Re87000 | 1.00% |  |  | unconverged |  | 0.00524543 | -1.49% | fail | Unconverged: no accepted pair in either start up to 25600 intervals. The iteration converged on some grids, but no two successive grids agreed. vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved with the matrix guard. no Dean cells. repeat; first attempt broke off. |
+| curved_channel.Cf_concave.R40.5.Re87000 | 1.00% | 0.00445884 | -10.70% | outside the limit | 0.00445884 / 0.00445884 | 0.0043694 | -12.49% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+| curved_channel.Cf_concave.R6.Re87000 | 1.00% | 0.00443732 | -18.16% | outside the limit | 0.00443732 / 0.00443732 | 0.00449865 | -17.03% | fail | vorticity production (SST-V base): in the curved channel it differs from production by the strain rate. solved without the guard. no Dean cells. |
+

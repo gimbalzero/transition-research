@@ -1,0 +1,95 @@
+trend 1/Re_lambda: MISFIT  open: -  of these count: -
+   chi2/dof 1.54 (207 numbers); penalty on the slow runs 24.65 (limit 7.81); widths narrowed by 1.00; four starts within 7.4e-08
+   fitted trend of b11, b22, b12: -0.018 -0.038 -0.007 per (32/Re_lambda)^1
+   g1     3.53   95%   3.12 to   3.99   narrowed width  0.88   LRR to SSG 0.20   no verdict    moves the lower end by 0.08, the b12 ratio by 0.01
+   g1s    0.00   95%   0.00 to   0.16   narrowed width  0.16   LRR to SSG 1.80   ratio  0.09   moves the lower end by 0.03, the b12 ratio by 0.03
+   g3s    0.36   95%   0.08 to   0.64   narrowed width  0.56   LRR to SSG 1.30   ratio  0.43   moves the lower end by 0.07, the b12 ratio by 0.01
+   g4     0.97   95%   0.69 to   1.25   narrowed width  0.56   LRR to SSG 0.69   ratio  0.80   moves the lower end by 0.02, the b12 ratio by 0.09
+   g5     0.69   95%   0.55 to   0.82   narrowed width  0.27   LRR to SSG 0.76   ratio  0.35   moves the lower end by 0.10, the b12 ratio by 0.15
+      window, lower end  -0.86   over the sets kept -0.91 to -0.81
+      window, upper end  +0.07   over the sets kept +0.07 to +0.08
+      pipe share         +0.25   over the sets kept +0.21 to +0.29
+      l at P/eps 1       +3.53   over the sets kept +3.12 to +3.99
+      l at P/eps 1.66    +2.92   over the sets kept +2.67 to +3.20
+trend 1/Re_lambda^2: MISFIT  open: -  of these count: -
+   chi2/dof 1.61 (207 numbers); penalty on the slow runs 20.56 (limit 7.81); widths narrowed by 1.00; four starts within 4.6e-08
+   fitted trend of b11, b22, b12: -0.004 -0.009 -0.005 per (32/Re_lambda)^2
+   g1     3.69   95%   3.25 to   4.19   narrowed width  0.94   LRR to SSG 0.20   no verdict    moves the lower end by 0.09, the b12 ratio by 0.04
+   g1s    0.00   95%   0.00 to   0.18   narrowed width  0.18   LRR to SSG 1.80   ratio  0.10   moves the lower end by 0.03, the b12 ratio by 0.02
+   g3s    0.55   95%   0.29 to   0.81   narrowed width  0.53   LRR to SSG 1.30   ratio  0.41   moves the lower end by 0.08, the b12 ratio by 0.00
+   g4     1.14   95%   0.87 to   1.41   narrowed width  0.54   LRR to SSG 0.69   ratio  0.79   moves the lower end by 0.02, the b12 ratio by 0.06
+   g5     0.66   95%   0.52 to   0.78   narrowed width  0.26   LRR to SSG 0.76   ratio  0.35   moves the lower end by 0.10, the b12 ratio by 0.10
+      window, lower end  -0.88   over the sets kept -0.93 to -0.83
+      window, upper end  +0.08   over the sets kept +0.07 to +0.08
+      pipe share         +0.25   over the sets kept +0.21 to +0.29
+      l at P/eps 1       +3.69   over the sets kept +3.25 to +4.19
+      l at P/eps 1.66    +3.02   over the sets kept +2.75 to +3.32
+
+Beside, no verdict
+papers differ by a fixed offset only: MISFIT  open: -  of these count: -
+   chi2/dof 3.11 (207 numbers); penalty on the slow runs 19.14 (limit 7.81); widths narrowed by 1.00; four starts within 1.1e-06
+   fitted trend of b11, b22, b12: -0.024 -0.036 +0.001 per (32/Re_lambda)^1
+   g1     2.98   95%   2.58 to   3.42   narrowed width  0.84   LRR to SSG 0.20   no verdict    moves the lower end by 0.08, the b12 ratio by 0.03
+   g1s    0.00   95%   0.00 to   0.17   narrowed width  0.17   LRR to SSG 1.80   ratio  0.09   moves the lower end by 0.03, the b12 ratio by 0.04
+   g3s    0.15   95%   0.00 to   0.49   narrowed width  0.49   LRR to SSG 1.30   ratio  0.38   moves the lower end by 0.06, the b12 ratio by 0.01
+   g4     0.99   95%   0.66 to   1.34   narrowed width  0.68   LRR to SSG 0.69   ratio  0.99   moves the lower end by 0.02, the b12 ratio by 0.14
+   g5     0.83   95%   0.68 to   0.96   narrowed width  0.28   LRR to SSG 0.76   ratio  0.37   moves the lower end by 0.10, the b12 ratio by 0.28
+      window, lower end  -0.80   over the sets kept -0.86 to -0.75
+      window, upper end  +0.07   over the sets kept +0.06 to +0.07
+      pipe share         +0.28   over the sets kept +0.24 to +0.33
+      l at P/eps 1       +2.98   over the sets kept +2.58 to +3.42
+      l at P/eps 1.66    +2.59   over the sets kept +2.35 to +2.86
+shear numbers below 10 only: FIXED  open: -  of these count: -
+   chi2/dof 1.05 (153 numbers); penalty on the slow runs 0.00 (limit 7.81); widths narrowed by 1.00; four starts within 2.8e-09
+   fitted trend of b11, b22, b12: -0.002 -0.020 -0.006 per (32/Re_lambda)^1
+   g1     2.85   95%   2.52 to   3.30   narrowed width  0.78   LRR to SSG 0.20   no verdict    moves the lower end by 0.07, the b12 ratio by 0.15
+   g1s    0.00   95%   0.00 to   0.17   narrowed width  0.17   LRR to SSG 1.80   ratio  0.09   moves the lower end by 0.02, the b12 ratio by 0.01
+   g3s    0.00   95%   0.00 to   0.24   narrowed width  0.24   LRR to SSG 1.30   ratio  0.18   moves the lower end by 0.05, the b12 ratio by 0.08
+   g4     1.42   95%   1.18 to   1.67   narrowed width  0.49   LRR to SSG 0.69   ratio  0.71   moves the lower end by 0.05, the b12 ratio by 0.12
+   g5     1.03   95%   0.90 to   1.11   narrowed width  0.21   LRR to SSG 0.76   ratio  0.28   moves the lower end by 0.08, the b12 ratio by 0.26
+      window, lower end  -0.73   over the sets kept -0.79 to -0.71
+      window, upper end  +0.08   over the sets kept +0.08 to +0.09
+      pipe share         +0.37   over the sets kept +0.33 to +0.40
+      l at P/eps 1       +2.85   over the sets kept +2.52 to +3.30
+      l at P/eps 1.66    +2.52   over the sets kept +2.31 to +2.78
+without the log layer: MISFIT  open: -  of these count: -
+   chi2/dof 1.54 (204 numbers); penalty on the slow runs 28.12 (limit 7.81); widths narrowed by 1.00; four starts within 3.5e-08
+   fitted trend of b11, b22, b12: -0.017 -0.039 -0.008 per (32/Re_lambda)^1
+   g1     3.58   95%   3.17 to   4.06   narrowed width  0.89   LRR to SSG 0.20   no verdict    moves the lower end by 0.08, the b12 ratio by 0.01
+   g1s    0.00   95%   0.00 to   0.15   narrowed width  0.15   LRR to SSG 1.80   ratio  0.08   moves the lower end by 0.03, the b12 ratio by 0.03
+   g3s    0.37   95%   0.09 to   0.65   narrowed width  0.56   LRR to SSG 1.30   ratio  0.43   moves the lower end by 0.07, the b12 ratio by 0.01
+   g4     0.98   95%   0.70 to   1.27   narrowed width  0.57   LRR to SSG 0.69   ratio  0.83   moves the lower end by 0.02, the b12 ratio by 0.09
+   g5     0.70   95%   0.56 to   0.82   narrowed width  0.26   LRR to SSG 0.76   ratio  0.35   moves the lower end by 0.09, the b12 ratio by 0.16
+      window, lower end  -0.86   over the sets kept -0.91 to -0.82
+      window, upper end  +0.07   over the sets kept +0.07 to +0.08
+      pipe share         +0.25   over the sets kept +0.21 to +0.29
+      l at P/eps 1       +3.58   over the sets kept +3.17 to +4.06
+      l at P/eps 1.66    +2.95   over the sets kept +2.70 to +3.24
+time step halved: MISFIT  open: -  of these count: -
+   chi2/dof 1.54 (207 numbers); penalty on the slow runs 24.65 (limit 7.81); widths narrowed by 1.00; four starts within 7.5e-08
+   fitted trend of b11, b22, b12: -0.018 -0.038 -0.007 per (32/Re_lambda)^1
+   g1     3.53   95%   3.12 to   3.99   narrowed width  0.88   LRR to SSG 0.20   no verdict    moves the lower end by 0.08, the b12 ratio by 0.01
+   g1s    0.00   95%   0.00 to   0.16   narrowed width  0.16   LRR to SSG 1.80   ratio  0.09   moves the lower end by 0.03, the b12 ratio by 0.03
+   g3s    0.36   95%   0.08 to   0.64   narrowed width  0.56   LRR to SSG 1.30   ratio  0.43   moves the lower end by 0.07, the b12 ratio by 0.01
+   g4     0.97   95%   0.69 to   1.25   narrowed width  0.56   LRR to SSG 0.69   ratio  0.80   moves the lower end by 0.02, the b12 ratio by 0.09
+   g5     0.69   95%   0.55 to   0.82   narrowed width  0.27   LRR to SSG 0.76   ratio  0.35   moves the lower end by 0.10, the b12 ratio by 0.15
+      window, lower end  -0.86   over the sets kept -0.91 to -0.81
+      window, upper end  +0.07   over the sets kept +0.07 to +0.08
+      pipe share         +0.25   over the sets kept +0.21 to +0.29
+      l at P/eps 1       +3.53   over the sets kept +3.12 to +3.99
+      l at P/eps 1.66    +2.92   over the sets kept +2.67 to +3.20
+quadratic slow term free: MISFIT  open: g4  of these count: g4
+   chi2/dof 1.54 (207 numbers); penalty on the slow runs 38.36 (limit 7.81); widths narrowed by 1.00; four starts within 9.6e-07
+   fitted trend of b11, b22, b12: -0.013 -0.040 -0.007 per (32/Re_lambda)^1
+   g1     3.68   95%   3.18 to   4.25   narrowed width  1.07   LRR to SSG 0.20   no verdict    moves the lower end by 0.06, the b12 ratio by 0.10
+   g1s    0.00   95%   0.00 to   0.29   narrowed width  0.29   LRR to SSG 1.80   ratio  0.16   moves the lower end by 0.05, the b12 ratio by 0.02
+   g3s    0.39   95%   0.11 to   0.72   narrowed width  0.62   LRR to SSG 1.30   ratio  0.48   moves the lower end by 0.08, the b12 ratio by 0.02
+   g4     1.14   95%   0.72 to   1.62   narrowed width  0.90   LRR to SSG 0.69   ratio  1.31   moves the lower end by 0.02, the b12 ratio by 0.20
+   g5     0.72   95%   0.55 to   0.85   narrowed width  0.30   LRR to SSG 0.76   ratio  0.39   moves the lower end by 0.11, the b12 ratio by 0.19
+      window, lower end  -0.86   over the sets kept -0.92 to -0.81
+      window, upper end  +0.07   over the sets kept +0.07 to +0.08
+      pipe share         +0.27   over the sets kept +0.22 to +0.31
+      l at P/eps 1       +3.68   over the sets kept +3.18 to +4.27
+      l at P/eps 1.66    +3.01   over the sets kept +2.71 to +3.40
+
+T-ID OUTCOME: MISFIT

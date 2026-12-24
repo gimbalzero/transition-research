@@ -1,0 +1,113 @@
+ln(length) differences at y+ 5, 10, 15, 25, 40. Known: channel shorter by 0.2 to 0.35 at Re_tau 109 to 150, y+ 5 to 15, Couette flow not; pipe less channel -0.04 to -0.08 near 181
+exact, constant stress: width^2 = A0^2 + y^2/(1 - 6 C kappa^2), so a log layer exists only for C below 1/(6 kappa^2) = 1.036; the channel's energy budget asks for 4.0 to 5.5
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1634.77, Re_tau 109: clear; nearest annulus_axial row 28, 34.5% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 1897.38: clear; nearest couette row 29, 36.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 2803.43: clear; nearest pipe row 5, 83.5% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5789.84: clear; nearest pipe row 5, 65.9% off
+C 0.5 n 2000 local strength   Re_tau 109: channel-Couette -0.058 -0.120 -0.182 -0.311 -0.521 | pipe-channel, width -0.014 -0.021 -0.020 -0.006 +0.012 | angle -1.133 -2.023 -2.489 -2.951 -3.224
+row guard, ideas-b 20 repair: before plane Re_tau 138: clear; nearest channel row 0, 25.9% off
+row guard, ideas-b 20 repair: after plane Re_b 2170.37, Re_tau 138: clear; nearest annulus_axial row 28, 13.0% off
+row guard, ideas-b 20 repair: before couette Re_c 2385.66: clear; nearest couette row 29, 20.5% off
+row guard, ideas-b 20 repair: after couette Re_c 2507.62: clear; nearest couette row 29, 16.4% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3798.47: clear; nearest pipe row 5, 77.7% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 8959.37: clear; nearest pipe row 5, 47.3% off
+C 0.5 n 2000 local strength   Re_tau 138: channel-Couette -0.045 -0.091 -0.135 -0.221 -0.356 | pipe-channel, width -0.012 -0.018 -0.020 -0.016 -0.010 | angle -0.838 -1.698 -2.173 -2.665 -2.989
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1590.7, Re_tau 109: clear; nearest annulus_axial row 28, 36.2% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 1897.38: clear; nearest couette row 29, 36.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 2804.18: clear; nearest pipe row 5, 83.5% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3805.37: clear; nearest pipe row 5, 77.6% off
+C 0.5 n 2000 strength carried Re_tau 109: channel-Couette -0.063 -0.123 -0.176 -0.271 -0.410 | pipe-channel, width -0.015 -0.026 -0.034 -0.050 -0.088 | angle -0.086 -0.336 -0.603 -0.976 -1.266
+row guard, ideas-b 20 repair: before plane Re_tau 138: clear; nearest channel row 0, 25.9% off
+row guard, ideas-b 20 repair: after plane Re_b 2129.67, Re_tau 138: clear; nearest annulus_axial row 28, 14.6% off
+row guard, ideas-b 20 repair: before couette Re_c 2385.66: clear; nearest couette row 29, 20.5% off
+row guard, ideas-b 20 repair: after couette Re_c 2507.62: clear; nearest couette row 29, 16.4% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3801.72: clear; nearest pipe row 5, 77.6% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5303.34: clear; nearest pipe row 5, 68.8% off
+C 0.5 n 2000 strength carried Re_tau 138: channel-Couette -0.049 -0.095 -0.135 -0.204 -0.301 | pipe-channel, width -0.012 -0.020 -0.026 -0.038 -0.063 | angle -0.066 -0.273 -0.517 -0.880 -1.181
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1644.29, Re_tau 109: clear; nearest annulus_axial row 28, 34.1% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 1897.42: clear; nearest couette row 29, 36.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 2803.43: clear; nearest pipe row 5, 83.5% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5900.15: clear; nearest pipe row 5, 65.3% off
+C 0.5 n 8000 local strength   Re_tau 109: channel-Couette -0.059 -0.121 -0.186 -0.322 -0.542 | pipe-channel, width -0.014 -0.020 -0.016 +0.004 +0.033 | angle -1.779 -2.703 -3.171 -3.628 -3.891
+row guard, ideas-b 20 repair: before plane Re_tau 138: clear; nearest channel row 0, 25.9% off
+row guard, ideas-b 20 repair: after plane Re_b 2179.88, Re_tau 138: clear; nearest annulus_axial row 28, 12.6% off
+row guard, ideas-b 20 repair: before couette Re_c 2385.66: clear; nearest couette row 29, 20.5% off
+row guard, ideas-b 20 repair: after couette Re_c 2507.67: clear; nearest couette row 29, 16.4% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3798.48: clear; nearest pipe row 5, 77.7% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 9360.48: clear; nearest pipe row 5, 44.9% off
+C 0.5 n 8000 local strength   Re_tau 138: channel-Couette -0.046 -0.091 -0.136 -0.226 -0.367 | pipe-channel, width -0.011 -0.017 -0.018 -0.010 +0.002 | angle -1.445 -2.370 -2.852 -3.344 -3.663
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1591.07, Re_tau 109: clear; nearest annulus_axial row 28, 36.2% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 1897.42: clear; nearest couette row 29, 36.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 2804.18: clear; nearest pipe row 5, 83.5% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3892.45: clear; nearest pipe row 5, 77.1% off
+C 0.5 n 8000 strength carried Re_tau 109: channel-Couette -0.063 -0.123 -0.176 -0.271 -0.410 | pipe-channel, width -0.015 -0.026 -0.034 -0.050 -0.088 | angle -0.094 -0.369 -0.654 -1.040 -1.337
+row guard, ideas-b 20 repair: before plane Re_tau 138: clear; nearest channel row 0, 25.9% off
+row guard, ideas-b 20 repair: after plane Re_b 2130.16, Re_tau 138: clear; nearest annulus_axial row 28, 14.6% off
+row guard, ideas-b 20 repair: before couette Re_c 2385.66: clear; nearest couette row 29, 20.5% off
+row guard, ideas-b 20 repair: after couette Re_c 2507.67: clear; nearest couette row 29, 16.4% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3801.72: clear; nearest pipe row 5, 77.6% off
+row guard, ideas-b 20 repair: before pipe Re_b 4057.2: clear; nearest pipe row 5, 76.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5441.79: clear; nearest pipe row 5, 68.0% off
+C 0.5 n 8000 strength carried Re_tau 138: channel-Couette -0.049 -0.095 -0.135 -0.204 -0.301 | pipe-channel, width -0.012 -0.020 -0.026 -0.038 -0.063 | angle -0.072 -0.302 -0.563 -0.941 -1.250
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 2047.28, Re_tau 109: clear; nearest annulus_axial row 28, 17.9% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 2167.48: clear; nearest couette row 29, 27.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3071.05: clear; nearest pipe row 5, 81.9% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5902.52: clear; nearest pipe row 5, 65.3% off
+C 4.74 n 2000 local strength   Re_tau 109: channel-Couette -0.319 -0.401 -0.460 -0.562 -0.716 | pipe-channel, width +0.298 +0.341 +0.354 +0.349 +0.310 | angle -3.483 -3.520 -3.521 -3.492 -3.415
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1820.94, Re_tau 109: clear; nearest annulus_axial row 28, 27.0% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 2167.48: clear; nearest couette row 29, 27.8% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3034.88: clear; nearest pipe row 5, 82.1% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 4953.33: clear; nearest pipe row 5, 70.9% off
+C 4.74 n 2000 strength carried Re_tau 109: channel-Couette -0.133 -0.170 -0.203 -0.271 -0.390 | pipe-channel, width +0.112 +0.123 +0.120 +0.097 +0.038 | angle -1.522 -1.599 -1.625 -1.627 -1.581
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 2081.52, Re_tau 109: clear; nearest annulus_axial row 28, 16.6% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 2167.52: clear; nearest couette row 29, 27.7% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3071.05: clear; nearest pipe row 5, 81.9% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5930.59: clear; nearest pipe row 5, 65.1% off
+C 4.74 n 8000 local strength   Re_tau 109: channel-Couette -0.351 -0.438 -0.499 -0.603 -0.759 | pipe-channel, width +0.330 +0.377 +0.392 +0.390 +0.353 | angle -4.140 -4.173 -4.172 -4.141 -4.060
+row guard, ideas-b 20 repair: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20 repair: after plane Re_b 1821.37, Re_tau 109: clear; nearest annulus_axial row 28, 27.0% off
+row guard, ideas-b 20 repair: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20 repair: after couette Re_c 2167.52: clear; nearest couette row 29, 27.7% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 3034.88: clear; nearest pipe row 5, 82.1% off
+row guard, ideas-b 20 repair: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20 repair: after pipe Re_b 5025.64: clear; nearest pipe row 5, 70.4% off
+C 4.74 n 8000 strength carried Re_tau 109: channel-Couette -0.133 -0.170 -0.203 -0.271 -0.390 | pipe-channel, width +0.112 +0.123 +0.120 +0.097 +0.038 | angle -1.598 -1.676 -1.701 -1.704 -1.659
+row guard, ideas-b 20 repair: 48 solves compared, 0 of them without a result; declared twins met: none
+second way (collocation, Re_tau 138, C 0.5, strength carried), width over A0 at the probes
+   collocation 0 [1.05431 1.1574  1.29515 1.62882 2.17817]  finite volumes [1.05431 1.1574  1.29515 1.62882 2.17817]

@@ -1,0 +1,21 @@
+flow          friction %: version 1, form | edge 0.8, 1.25 | share y+ 5-30, above 30, core (form)
+channel 109    +8.29   -0.17 |  +3.90  -8.11 |  -2.69  +2.57  +5.78 | C1 held, C2 MISSED
+channel 150    +2.95   -2.03 |  +0.36  -5.96 |  -1.80  +2.74  +4.35 | C1 MISSED, C2 held
+pipe 181       +4.64   -0.55 |  +1.86  -4.33 |  -2.63  +2.77  +8.53 | C1 held, C2 MISSED
+pipe 361       -0.65   -2.52 |  -1.53  -4.00 |  -1.51  +2.77  +7.06 | C1 MISSED, C2 held, H1 MISSED
+pipe 550       -1.32   -2.25 |  -1.65  -3.14 |  -1.49  +2.56  +6.37 | H1 MISSED
+pipe 1000      -0.99   -1.21 |  -0.90  -1.65 |  -1.44  +1.90  +6.53 | H1 held
+H2 channel Re_tau 10000: +0.396% from version 1, held
+H2 pipe Re_tau 10000: +0.393% from version 1, held
+H3 layer Re_tau 252: simulation +0.4, form +2.3, held
+H3 layer Re_tau 359: simulation -0.9, form +1.0, held
+blind flows, friction error %: version 1, form | edge 0.8, 1.25
+annulus 0.5 2450 inner                 +3.29   -2.66 |  +0.21  -7.78 | held
+annulus 0.5 2450 outer                 +4.15   +0.22 |  +2.11  -2.70 | held
+annulus 0.1 2450 inner                 -5.50  -32.73 | -13.88 -33.13 | MISSED
+annulus 0.1 2450 outer                 +3.30   +0.16 |  +1.65  -1.86 | held
+annulus 0.1 3062 inner                 -5.76  -18.50 | -11.96 -36.44 | MISSED
+annulus 0.1 3062 outer                 +3.20   +0.79 |  +2.01  -0.86 | held
+channel Re_f 2450                      +5.70   +1.02 |  +3.27  -2.65 | held
+channel Re_tau 100, half Re_b          +8.70   -1.26 |  +3.60 -12.20 | held
+B3 mean |error|: version 1 4.95, form 7.17, MISSED

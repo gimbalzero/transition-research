@@ -1,0 +1,18 @@
+runs: 96; by box class: acceptable 7, short 21, flat 45, long 22, tall_and_long 1
+trace b = 0: largest |trace| 1.9e-16 (by construction: the diagonal is divided by the sum of the three squares)
+P/eps = 2 |b12| S k/eps from the means: largest relative difference 2.2e-16 (an identity)
+the same with the file's own S* and P/eps columns: median 1.7e-05, over 1 % in 3 runs, largest 1.2e-01
+q_column against the file's other columns: over 1 % in 4 runs [96, 97, 106, 142]
+S*_column against the file's other columns: over 1 % in 6 runs [42, 96, 97, 106, 142, 149]
+P/eps_column against the file's other columns: over 1 % in 1 runs [168]
+Cuv_column against the file's other columns: over 1 % in 1 runs [168]
+Re_lambda_column against the file's other columns: over 1 % in 12 runs [42, 90, 96, 97, 106, 111, 131, 142, 143, 145, 154, 170]
+Table III, P/eps = |b12| S*: relative differences L11 4.4e-03, run2 8.0e-04, M11 9.3e-03, run10 1.1e-03 (S* is printed to two digits)
+Table II against the database runs of the same box and Rez (relative difference; xi, zeta from the file's b):
+  L32 = icase 98: Re_lambda 8.9e-03, S* 6.2e-03, zeta 1.7e-03, xi 4.9e-03; ST_stat 450 in the file, 1706 in the paper
+  L34 = icase 101: Re_lambda 8.5e-03, S* 3.0e-03, zeta 4.7e-03, xi 6.1e-03; ST_stat 432 in the file, 1581 in the paper
+  L38 = icase 102: Re_lambda 6.9e-03, S* 4.7e-03, zeta 6.6e-04, xi 6.5e-03; ST_stat 230 in the file, 3177 in the paper
+  L44: no run of this box and Rez in the file
+  M32 = icase 161: Re_lambda 9.5e-03, S* 9.7e-05, zeta 5.1e-03, xi 1.4e-02; ST_stat 554 in the file, 1029 in the paper
+  M34 = icase 169: Re_lambda 2.4e-02, S* 8.6e-03, zeta 2.2e-02, xi 2.8e-02; ST_stat 423 in the file, 1953 in the paper
+  H32 = icase 168: Re_lambda 1.2e-02, S* 3.1e-03, zeta 6.7e-03, xi 4.0e-03; ST_stat 258 in the file, 334 in the paper

@@ -1,0 +1,29 @@
+first mesh (20 elements), start x1: converged state against the unperturbed one, largest output difference
+  d +0e+00  converged True  iterations  608  apart 0.0e+00
+  d +5e-14  converged True  iterations  645  apart 6.8e-03
+  d +9e-14  converged True  iterations  366  apart 1.8e-15
+  d +4e-14  converged True  iterations 1094  apart 1.9e-02
+  d +3e-14  converged True  iterations  470  apart 2.6e-02
+  d +1e-14  converged True  iterations  912  apart 3.1e-03
+  d -3e-14  converged False  iterations 1500  apart 3.5e-01
+  d -7e-14  converged True  iterations   97  apart 2.6e-02
+  d -2e-15  converged True  iterations  236  apart 1.8e-15
+  d +3e-14  converged True  iterations  301  apart 1.9e-15
+start x1 d +0e+00: settled  [20:ok/608 40:ok/3 80:ok/2]
+    nodes  201  iterations  609  update norm: last 3.2e-15, last 200 from 2.3e-15 to 4.4e+03; interior nodes with k<0: most 2, at the end 0
+    nodes  401  iterations    4  update norm: last 5.9e-15, last 200 from 5.9e-15 to 5.3e-05; interior nodes with k<0: most 0, at the end 0
+    nodes  801  iterations    3  update norm: last 1.7e-10, last 200 from 1.7e-10 to 1.6e-05; interior nodes with k<0: most 0, at the end 0
+start x1 d +5e-14: iteration cap on the last mesh  [20:ok/645 40:CAP/600 80:CAP/600 160:CAP/600  last change 5.9e-02 mut/mu 584]
+    nodes  201  iterations  646  update norm: last 3.3e-15, last 200 from 2.1e-15 to 7.4e+02; interior nodes with k<0: most 1, at the end 0
+    nodes  401  iterations  600  update norm: last 1.5e+01, last 200 from 1.5e-01 to 3.6e+03; interior nodes with k<0: most 0, at the end 0
+    nodes  801  iterations  600  update norm: last 2.1e+00, last 200 from 1.6e-01 to 3.6e+03; interior nodes with k<0: most 0, at the end 0
+    nodes 1601  iterations  600  update norm: last 1.8e+01, last 200 from 2.1e-01 to 1.1e+03; interior nodes with k<0: most 0, at the end 0
+start x0.1 d +0e+00: settled  [20:ok/575 40:ok/14 80:ok/2]
+    nodes  201  iterations  576  update norm: last 5.0e-15, last 200 from 2.2e-15 to 1.2e+03; interior nodes with k<0: most 3, at the end 0
+    nodes  401  iterations   15  update norm: last 4.5e-15, last 200 from 4.5e-15 to 4.3e-02; interior nodes with k<0: most 0, at the end 0
+    nodes  801  iterations    3  update norm: last 1.7e-10, last 200 from 1.7e-10 to 1.6e-05; interior nodes with k<0: most 0, at the end 0
+start x0.1 d +8e-15: iteration cap on the last mesh  [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 2.9e-02 mut/mu 497]
+    nodes  201  iterations 1500  update norm: last 2.6e+00, last 200 from 2.2e-01 to 2.6e+02; interior nodes with k<0: most 4, at the end 0
+    nodes  401  iterations  600  update norm: last 3.0e+00, last 200 from 1.2e-01 to 1.0e+03; interior nodes with k<0: most 3, at the end 0
+    nodes  801  iterations  600  update norm: last 6.1e+00, last 200 from 1.4e-01 to 1.9e+03; interior nodes with k<0: most 0, at the end 0
+    nodes 1601  iterations  600  update norm: last 4.2e+00, last 200 from 1.2e-01 to 2.5e+03; interior nodes with k<0: most 0, at the end 0

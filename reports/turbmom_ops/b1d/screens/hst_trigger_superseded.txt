@@ -1,0 +1,16 @@
+SUPERSEDED: trigger rule of d72aa4c3, script at 65ccbcc4; stopped by the coordinator at 12:52 UTC, 2026-12-23, before it was complete.
+Totals with a mode of 20%: largest budget residual over S k 2e-16, largest |P/eps - 1| 3e-16
+
+Trigger 5 points. Everything constant, 4000 campaigns per line (seeds 1 to 4 together). False 'varies' among those read: share, upper end of the 95% interval
+   shares 10/ 5: read 3500; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 4.7% (5.4%); L by seed, %: 5.3 4.1 4.3 4.9
+   shares  5/ 5: read 3500; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 0.1% (0.3%); L by seed, %: 0.0 0.1 0.1 0.1
+   shares 20/10: read 3510; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 0.0% (0.1%); L by seed, %: 0.0 0.0 0.0 0.0
+   a bound exceeds 5%
+
+Trigger 3 points. Everything constant, 4000 campaigns per line (seeds 1 to 4 together). False 'varies' among those read: share, upper end of the 95% interval
+   shares 10/ 5: read 3500; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 0.0% (0.1%); L by seed, %: 0.0 0.0 0.0 0.0
+   shares  5/ 5: read 3500; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 0.1% (0.3%); L by seed, %: 0.0 0.1 0.1 0.1
+   shares 20/10: read 3510; reading 1 0.0% (0.1%), rapid 0.0% (0.1%), L 0.0% (0.1%); L by seed, %: 0.0 0.0 0.0 0.0
+   every bound is at most 5%: this trigger stands
+
+Power at 3 points, full-size change, 1000 campaigns per line: share named among those read

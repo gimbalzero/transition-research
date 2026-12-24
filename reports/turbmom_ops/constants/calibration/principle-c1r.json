@@ -1,0 +1,47 @@
+{
+ "frozen_set": "principle-c1r",
+ "values": {
+  "kappa": 0.401,
+  "A": 25.2,
+  "p": 0.639,
+  "q": 0.352,
+  "c": 1.118,
+  "s": 0.5,
+  "B_s": 8.5
+ },
+ "built_on": "principle-c1 (principle-c1.json): its six fitted numbers, unchanged, with their calibration rows",
+ "form": "src/turbmom/b1d_rough.py, form 'origin', law fully_rough (D90 revision 2, judged SOUND WITH LIMITS at 87bbeda0: judge/D90r1_derivation.md); solved by src/turbmom/b1d_v1r.py",
+ "constants_added": [
+  {
+   "name": "B_s",
+   "value": 8.5,
+   "label": "imported",
+   "source": "the fully rough log-law intercept of Nikuradse's sand pipes, which defines k_s; not fitted by us; its source is 5 of the rows; allowed by SPEC section 9 (2026-12-22), one value for every wall",
+   "calibration_row_ids": [
+    "rough_pipe.lambda.rk15.logRe6.006",
+    "rough_pipe.lambda.rk30.6.logRe6.000",
+    "rough_pipe.lambda.rk60.logRe5.962",
+    "rough_pipe.lambda.rk126.logRe5.970",
+    "rough_pipe.lambda.rk252.logRe5.991",
+    "rough_channel.dU.Retau750.kplus75",
+    "rough_channel.dU.Retau1000.kplus100",
+    "rough_channel.dU_trans.barros_p05.pt06",
+    "rough_channel.dU_trans.barros_p15.pt26",
+    "rough_channel.dU_trans.grit.Retau180.kplus15",
+    "rough_channel.dU_trans.graphite.Retau90.kplus15",
+    "rough_channel.dU_trans.grit.Retau240.kplus40",
+    "rough_channel.dU_trans.graphite.Retau240.kplus40"
+   ]
+  }
+ ],
+ "computed_not_constants": [
+  "B0 = 5.0579, the intercept of the rule's own smooth constant-stress layer",
+  "delta, from U0+(delta+) = ln(k_s+)/kappa + B0 - B_s"
+ ],
+ "choices_added": [
+  "the supplied zero plane is both the plane of tau_w and the origin of the log law (Ap; false for the two channel rows' source: ideas/rough_zero_planes.md)",
+  "the length is not changed by roughness (A135')",
+  "fully rough is declared by the row class rough_wall: a validity window"
+ ],
+ "calibration_rows": "those of principle-c1 and all 13 roughness rows"
+}

@@ -349,3 +349,177 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   differs: Result 54's similarity cells and shape line, all starred "stop test not met" on both classes (1.2063* to 0.1651* and so on), last digits of
   the starred Result 53 and S-A cells, and k-ω's iteration count (174 to 182, same values). The verdict table is identical: Result 54, k-ω and S-A are
   judged by the march, whose numbers agree. Class reference added (coordinator).
+
+### B1D wall sweeps, cp_cheng and rough_pipe (class references, coordinator approval, 2026-12-22)
+Removed 2026-12-23: the sweep logs no longer print which start settled (`b1d/second_code_starts.md`), and both pass on the
+emulated AVX2 class against the committed log. What follows is the record of why they were added.
+
+`turbmom_b1d_sweep_cp_cheng.x86v3-haswell.log` and `turbmom_b1d_sweep_rough_pipe.x86v3-haswell.log` are the output of full
+replays on the AVX2 class (emulated: numpy AVX-512 kernels off, OpenBLAS Haswell). What differs is the `@f` mark, which
+start of the second code's list settled first, and one last printed digit of a code difference (rough_pipe case 10, S-A,
+both starts: diff 0.19 -> 0.20, limit 1). Every status, value and verdict is the same. The lines (AVX-512, then AVX2):
+
+```
+- cp_cheng             11 sst  main   start 1: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 1: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- cp_cheng             11 sst  main   start 2: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 2: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- rough_pipe            5 sa   main   start 1: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe            5 sa   main   start 2: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.20 PASS
+- rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.20 PASS
+```
+
+### B1D false-convergence check, part A (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_residual_a.x86v3-haswell.log` is the output of a full replay on the AVX2 class (emulated: numpy AVX-512 kernels
+off, OpenBLAS Haswell, on an Intel Xeon). CI's AMD EPYC 7763 runner reported 45 differing lines and printed 10 of them; the
+replay has the same count and contains all 10. In all 45 lines the case, grid, status, Re_tau, stress ratio and grid change
+are identical, the constraint residual is 0, and no verdict changes (scaled residual against 1e-4, newton_correction
+against 1e-5). What differs is rounding: residuals of at most 1.4e-11, newton_correction of at most 6e-9, and which unknown
+and node carry the largest of them.
+
+### B1D k-omega sink flow K = 2.75e-06 (one log per class, 2026-12-23)
+`turbmom_b1d_sink_kw_free_stream.py` records solves that differ by machine class on purpose
+(`b1d/sink_kw_free_stream.md`): on AVX2 some states of one start have a non-positive omega variable and do not
+satisfy the k equation; on AVX-512 none does. Its
+`.x86v3-haswell.log` is a full replay on the emulated AVX2 class (Intel Xeon), for the judge's finding, not as drift.
+
+### B1D k-epsilon sink floors (class reference from the runner, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_sinkfloor.x86v3-haswell.log` is the output of GitHub's own AVX2 runner (CI run 51222857799, artifact
+`replay-diffs-pool1`), not of a replay here. Against the committed log two lines differ. One is rounding (floor 1e-12,
+start x10: two differences of 1e-11 % and less). The other is a status: floor 1e-14, start x1, reads "no converged
+solution" on AVX-512 and converges on this runner (`b1d/baseline_ke.md`, "One floor-log line depends on the processor";
+no claim rests on it).
+
+### B1D false-convergence check, part B (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_residual_b.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not yet
+compared with a log from GitHub's own runner. No part is reproduced bit for bit there: the records were made on AVX-512.
+Scored values differ by at most 2.0 % of the step-2 limit and no step-2, -3, -4 or held verdict changes. The counts above
+the criterion differ: accepted 11 of 1229 against 8 of 1231 and check 1 of 593 against 0, all four in the k-omega sink part
+`kw 81` (a finding, `b1d/sink_kw_free_stream.md`, ruled on by the judge); finer solves 112 of 1577 against 112 of 1575, and
+in part `sst 1` the largest is a finer solve below the criterion (2.4e-5) where AVX-512 has one above it (4.4e-4). The
+earlier 2487-line output on the runner held the differing paths, which the script now prints to stderr.
+
+### B1D k-epsilon old states (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_old_states.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not
+yet compared in full with a log from GitHub's own runner; it contains the 10 lines that runner (AMD EPYC 7763, CI run
+51194479957) printed. 19 of 38 lines differ. Every "over limit" count is the same, and so are the two rows at order one
+(`cp_cpqs_x`, `injection_x`); all other largest residuals are at most 1.7e-7. Differences: last digits of residuals near
+1e-8, which start gives the maximum, and one state count: `sink_hi` has 10 converged states against 9. The old code's
+Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
+state is within the limit (the row's largest is 2.4e-10).
+
+### B1D SSG/LRR-omega coarse-grid and failed solves (class references, coordinator approval, 2026-12-23)
+`turbmom_b1d_ssglrr_{cpqs_starts,graded,residual,walls_near_zero,node_residual}.x86v3-haswell.log` are the outputs of full replays on the emulated AVX2
+class (Intel Xeon, OpenBLAS Haswell), not yet compared with logs from GitHub's own runner. What differs is **whether a
+solve converges**, and on coarse grids which state it reaches: from the same start and grid a solve converges on one class
+and not the other (`cpqs_starts` 5 of 39 lines; `graded` 8 of 73, among them a converged coarse-grid state at Re_tau 351.7
+on AVX2 where AVX-512 converges to 406.6; `residual` 6 of 37, one of them a status). Where both classes converge from the
+same start to the common solution they agree. No benchmark row's claim rests on these off-row logs, but they show that
+this model's solve status on a grid can depend on the processor; the row records were made on AVX-512. In `walls_near_zero` (near-zero stress on one wall) the tenfold start converges on 200 and 400 cells to another state than on AVX-512 (Re_tau of the near-zero wall 55 against 16.7) and returns to the common one from 800 cells; its 200 and 400 values differ by more than the pair limit. `node_residual`: on AVX2 one converged (not accepted) solve of the pipe stand-in, tenfold start on 100 cells, is a false coarse-grid state (lambda 0.00926 against 0.02082). Its node residual of 3.7e-1 is in symmetry-zero components and does not show the fault (1.4e-6 in the other equations). AVX-512 has false coarse states too, with residuals at round-off (annulus stand-in, 100 cells). The replay comparison ignores differences below 0.1, so agreement of these logs is not evidence that residuals agree.
+
+### B1D free-shear offrow: SuperLU aborts on a runner and not on the container (2026-12-23; guard ruled go with conditions)
+`turbmom_b1d_solver_free_offrow.py` exits 1 on Xeon 6975P-C (run 51263130921) and EPYC 9V45 (run 51265402635), both class
+`x86v4-skylakex`: "failed to factorize matrix". Not a rounding difference in a printed number: a matrix with a column that
+has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and the guard:
+`b1d/splu_breakdown.md`. A class log cannot help, and a rerun is not a repair.
+
+### B1D curved channels, SST on grids of 800 and finer (class reference from the runner, coordinator approval, 2026-12-23)
+`turbmom_b1d_solver_curved.x86v3-haswell.log` is the output of GitHub's own AVX2 runner (AMD EPYC 7763, CI run
+51263130921, artifact `replay-diffs-pool6`); a replay on the emulated AVX2 class (Intel Xeon) agrees with it line for
+line, 234 of 234. Against the committed log three lines differ, all SST, start 1: at Re_b 26798.8, R 3.5 (two walls) the
+1600 and 3200 solves fail on AVX-512 and settle here; at Re_b 30000, R 5 the 800 value is 0.00573456 against 0.00573155
+and the line gains "finer grid moved more than the limit". The accepted pairs (200, 400) are the same on both.
+
+### B1D: three logs on the runner's AVX2 class (CI run 51300672876, EPYC 7763; 2026-12-23)
+Replayed with `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell` on an Intel Xeon
+(class `x86v3-haswell`). No tolerance changed and no script changed.
+
+**`turbmom_b1d_ke_status`: class reference allowed by the judge**
+([ruling](judge/b1d_class_logs_ke_residual_d.md), conditions A1 to A4). `turbmom_b1d_ke_status.x86v3-haswell.log` is the
+runner's output (artifact `replay-diffs-pool0`); a complete replay of the 36 cases in a fresh tree on the emulated class
+equals it line for line, and the same replay on AVX-512 equals the unchanged `.log`. First the checkpoint was fixed
+(`out/b1d_ke_status` now serves its own processor class only and is ignored under `UNIFY_FRESH=1`). All 53 result lines
+have the same status, value, grid pair, finer value and label. The held-row corrections differ by up to 3.8e-8 (6.4e-8
+against 2.6e-8, `sink_hi`). The one other difference: on AVX-512 `sink_hi`, start 1, lists "ambient step 0 failed to
+iterate at 200 intervals" (under each of its two quantities). Cause: on both classes Newton with the residual condition
+gives up after 48 steps and the coupled march is tried. On AVX2 it converges in 78 steps (raw residual 3.9e-13). On
+AVX-512 it hits its cap of 1500 steps at a scaled residual of 3.6e-5, inside the 1e-4 limit, with Re_theta and H equal to
+the AVX2 state; only its change test is never met, because it measures `eps` relative to its local value and `eps` in the
+free stream is about 1e-21 against a maximum of 0.17. The split march, tried only then, fails (it also fails when forced
+on AVX2). The state is the same; AVX-512 rejects it on free-stream rounding. No status moves here: the accepted pairs
+are at 400/800 and 800/1600. In general one could: a failed solve removes the pairs that use its grid. What this means
+for the published run is on `b1d/baseline_ke.md`.
+
+**`turbmom_b1d_residual_d`: the record of a ruled finding, not drift**
+([ruling](judge/b1d_class_logs_ke_residual_d.md), conditions B1 to B6). The script now counts, on every converged solve
+it replays, interior nodes with k <= 0 or the omega variable <= 0, and prints "INVALID STATE" with the old word beside it;
+side solves with a w equation print max|w|/max|u|. Added after the ruling; the criterion, the two limits and every old
+number are unchanged. The AVX-512 `.log` was remade: its old lines are identical, 0 invalid of 723 converged solves.
+`turbmom_b1d_residual_d.x86v3-haswell.log` is a full replay on the emulated class whose old lines equal the runner's
+artifact: 5 invalid solves (200 intervals 2, 400: 2, 800: 1), 3 of them among those the measures call harmless. The
+verdicts and counts differ from AVX-512 for three causes:
+
+1. **The solved state differs.** On AVX2, start 1 of the k-omega sink part `kw 81` has those five states with
+   omega^(-1/2) <= 0 ([finding](judge/b1d_kw_sink_omega_sign.md), ruled before). This gives 11 against 8 accepted, 1
+   against 0 check, 32 against 30 NOT HARMLESS.
+2. **A finer residual sits near the 1e-4 line.** Three SST solves at 1600 intervals cross it (`channel.Ub.Re547` and
+   `rough_channel.dU.Retau750.kplus75` start 2 on AVX-512 only; the latter's start 1 on AVX2 only). `kw 81` also gains one
+   1600 solve on AVX2 with rel 0.25 and correction 1.2e290, which is not near the criterion (the sink page calls it an
+   outer-edge step that no record rests on; the judge did not confirm that).
+3. **The statistic is 0/0.** All 28 side-solve NOT HARMLESS lines, on both classes, are the w equation of a rotating pipe
+   in the inertial-frame solve, where w is zero to rounding: rel is 1 by construction and node, sign and glob are noise.
+   The old word and count stay; the line now says the measure is undefined.
+
+**`turbmom_b1d_solver_residual`: rounding only; class reference from the runner (coordinator instruction, 2026-12-23).**
+`turbmom_b1d_solver_residual.x86v3-haswell.log` is the output of GitHub's runner (artifact `replay-diffs-pool1`); the
+emulated replay above equals it byte for byte, 742 lines. The same 740 states, none flagged on either class, and the
+largest value of each measure over all states is the committed one. What differs is where a rounding residual is largest
+(position on 271 lines, equation too on 24) and its size: up to a factor of 3000 between values of 1e-10 and below; no
+value above 1e-6 differs by more than a factor of 3. The largest `newton` value is 4.2e-7 on both, 0 of 740 flagged.
+
+The replay comparison ignores differences below 0.1, so an OK on any of these logs is no evidence that small residuals
+agree. The tolerance is unchanged.
+
+### B1D SSG/LRR-omega acceptance test (class references, on the gate's condition 3, 2026-12-23)
+`turbmom_b1d_ssglrr_accept_set.x86v3-haswell.log` and `turbmom_b1d_ssglrr_accept_cases.x86v3-haswell.log` are full replays on
+the emulated AVX2 class (Intel Xeon), not yet compared with GitHub's own runner. Which coarse-grid solves converge, and to
+which state, depends on the class: the returned values agree within SPEC's step-2 limit, the values on 3200 cells to 2e-4
+(`turbmom_b1d_ssglrr_accept_classes.log`); what differs is the list of converged solves that are not the accepted value,
+which coarse pair is accepted, and on the stored cases which false states are met.
+
+**`turbmom_b1d_v1_check`: class reference from the runner (coordinator, 2026-12-23).** `turbmom_b1d_v1_check.x86v3-haswell.log`
+is the output of GitHub's runner (artifact `replay-diffs-pool7`, run 51300672876). The script compares with stored records of
+the other class, for equality on that class and within 0.1 of the step-2 limit elsewhere, and says which; so 20 of its lines
+are worded differently by design. No line fails on either class, all statuses are equal, and the largest difference from the
+stored records is 3.0e-11 of the step-2 limit. The other differences are rounding (Newton corrections and start differences of about 1e-13).
+
+### B1D side columns, residual check off the rows (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_rc_residual.x86v3-haswell.log` is the output of a full run on the emulated AVX2 class (Intel Xeon). Since the
+fixed text for lines whose swirl is zero to rounding ([judge](judge/b1d_rc_residual.md), C1 to C5), no line of it differs
+from the reference log beyond the tolerance. The raw `rel` and `glob` of those 15 measures, which are round-off and do
+differ, are in `turbmom_b1d_rc_residual_raw.<class>.txt`, one file per class. The old word of such a line still comes
+from that round-off `glob` against a 1e-4 threshold: if it flips on another processor, that difference must show; it is
+recorded here and never exempted. `verify_logs` doesn't compare differences below 0.1, so it can't guard the small
+numbers of this log. The AVX2 log comes from the emulation and hasn't been checked against CI's own runner yet.
+
+### B1D saved-progress proof missed its own kill (CI run 51355438366, pool0; script repaired, 2026-12-23)
+`turbmom_b1d_ssglrr_saved.py` printed "exit 0" where the log has "exit -9", and "passed 5 of 6": not rounding, and no fault in
+the saved progress (the case still equals the uninterrupted run). The timed kill waited half of the wall time of a first,
+unwrapped run. With three jobs on one runner that first run was slow, the second finished before the kill came. A rerun would
+probably have passed and shown nothing. Now the clock starts as a chosen solve begins, half way through the case, and waits a
+tenth of what the uninterrupted wrapped run needed from there on. The pass condition is unchanged: the kill must land and the
+resumed result must equal the uninterrupted one, byte for byte. The log was remade; its three timed lines have a new label.
+
+### B1D k-epsilon second code, altered mixing layer r = 0 (CI run 51355438366, pool6; script repaired, 2026-12-23)
+`turbmom_b1d_ke_second_mixing_altered.py` differed on an Intel Xeon 8573C, class `x86v4-skylakex`, the class of the committed log: both
+starts of the second code failed at level 0 where the log had an unsettled solve 4.1e-4 from the first code. So a class reference
+cannot cover it. r = 0.6 agreed as before. The page had r = 0 as "does not settle" and compares nothing there; what the log printed
+for it was the end point of a solve without a result. As for the floors log before, such a solve now prints no value (it goes to
+stderr), and the page says that the 4e-4 was one run's. Nothing is hidden by it: "settled False; agrees False" is still compared.
+Repeats here: three runs on AVX-512, each 4.1e-4 away, and one on emulated AVX2, 2.9e-2 away; settled False every time. The new log is the same on both. A second GitHub run (51386566135, AMD EPYC 9V45,
+class `x86v4-skylakex`) failed on the old log in the same place.

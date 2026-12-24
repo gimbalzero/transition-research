@@ -1,0 +1,34 @@
+B1D free shear, k-omega off the rows; limit 0.001 relative [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+mixing_r03  limiter 0.875 start x1: turbulent
+    worst scaled residual 1e-09, worst step 6e-07, refused solves 0; n=800: 6.3e-04
+    march again: |dS/S| 1.9e-13; finer grids: no label
+mixing_r03  limiter 0.875 start x10: turbulent
+    worst scaled residual 1e-09, worst step 6e-07, refused solves 0; n=800: 6.3e-04
+    march again: |dS/S| 1.9e-13; finer grids: no label
+mixing_0.05 limiter 0.875 start x1: turbulent
+    worst scaled residual 7e-10, worst step 5e-07, refused solves 0; n=800: 1.5e-03, n=1600: 4.2e-04
+    march again: |dS/S| 6.5e-12; finer grids: no label
+mixing_0.55 limiter 0.875 start x1: turbulent
+    worst scaled residual 1e-10, worst step 2e-07, refused solves 1; n=800: 4.7e-04
+    march again: |dS/S| 2.4e-12; finer grids: finer grid failed
+mixing_0.65 limiter 0.875 start x1: turbulent
+    worst scaled residual 6e-10, worst step 5e-07, refused solves 0; n=800: 4.0e-04
+    march again: |dS/S| 2.6e-11; finer grids: no label
+plane_jet   limiter 0.92 start x1: turbulent
+    worst scaled residual 4e-13, worst step 3e-10, refused solves 0; n=800: 7.1e-05
+    march again: |dS/S| 2.7e-15; finer grids: no label
+plane_jet   limiter 0.8 start x1: turbulent
+    worst scaled residual 2e-14, worst step 8e-12, refused solves 0; n=800: 1.1e-04
+    march again: |dS/S| 2.2e-16; finer grids: no label
+round_jet   limiter 0.92 start x1: turbulent
+    worst scaled residual 2e-15, worst step 5e-12, refused solves 0; n=800: 3.1e-04
+    march again: |dS/S| 3.3e-16; finer grids: no label
+round_jet   limiter 0.8 start x1: turbulent
+    worst scaled residual 2e-14, worst step 3e-11, refused solves 0; n=800: 7.8e-04
+    march again: |dS/S| 1.8e-15; finer grids: no label
+plane_wake  limiter 0.92 start x1: turbulent
+    worst scaled residual 8e-11, worst step 9e-07, refused solves 0; n=800: 2.3e-04
+    march again: |dS/S| 6.5e-13; finer grids: no label
+plane_wake  limiter 0.8 start x1: turbulent
+    worst scaled residual 6e-09, worst step 1e-06, refused solves 0; n=800: 2.0e-04
+    march again: |dS/S| 5.3e-13; finer grids: no label

@@ -1,0 +1,73 @@
+0.09/0.003 one-wall grid, start x10 n  100 converged  Retau_fpg 406.792612  residual 9.9e-13  correction 7.3e-14
+0.09/0.003 one-wall grid, start x10 n  200 converged  Retau_fpg 406.667308  residual 3.8e-12  correction 1.4e-12
+0.09/0.003 one-wall grid, start x10 n  400 converged  Retau_fpg 406.630140  residual 1.3e-11  correction 3.4e-13
+0.09/0.003 one-wall grid, start x10 n  800 converged  Retau_fpg 406.620638  residual 1.0e-10  correction 7.8e-13
+0.09/0.003 one-wall grid, start x10 n 1600 converged  Retau_fpg 406.618249  residual 1.5e-09  correction 5.7e-10
+0.09/0.003 one-wall grid, start x10 n 3200 converged  Retau_fpg 406.617652  residual 5.6e-09  correction 1.2e-08
+0.09/0.003 one-wall grid, start x1  n  100 no solution
+0.09/0.003 one-wall grid, start x1  n  200 no solution
+0.09/0.003 one-wall grid, start x1  n  400 no solution
+0.09/0.003 one-wall grid, start x1  n  800 no solution
+0.09/0.003 one-wall grid, start x1  n 1600 no solution
+0.09/0.003 one-wall grid, start x1  n 3200 converged  Retau_fpg 406.617652  residual 3.1e-09  correction 1.0e-08
+0.09/0.003 rms grid, start x1  n  100 no solution
+0.09/0.003 rms grid, start x1  n  200 converged  Retau_fpg 406.688388  residual 2.8e-12  correction 5.0e-15
+0.09/0.003 rms grid, start x1  n  400 converged  Retau_fpg 406.636243  residual 1.1e-11  correction 2.9e-13
+0.09/0.003 rms grid, start x1  n  800 converged  Retau_fpg 406.622203  residual 6.1e-10  correction 1.7e-10
+0.09/0.003 rms grid, start x1  n 1600 converged  Retau_fpg 406.618643  residual 1.6e-09  correction 5.8e-10
+0.09/0.003 rms grid, start x1  n 3200 converged  Retau_fpg 406.617750  residual 7.3e-09  correction 3.3e-09
+0.09/0.003 rms grid, start x10 n  100 converged  Retau_fpg 406.802891  residual 5.3e-13  correction 4.7e-14
+0.09/0.003 rms grid, start x10 n  200 converged  Retau_fpg 406.688388  residual 2.7e-12  correction 8.3e-13
+0.09/0.003 rms grid, start x10 n  400 converged  Retau_fpg 406.636243  residual 1.1e-11  correction 2.8e-13
+0.09/0.003 rms grid, start x10 n  800 converged  Retau_fpg 406.622203  residual 6.1e-10  correction 1.7e-10
+0.09/0.003 rms grid, start x10 n 1600 converged  Retau_fpg 406.618643  residual 1.6e-09  correction 5.8e-10
+0.09/0.003 rms grid, start x10 n 3200 converged  Retau_fpg 406.617750  residual 7.4e-09  correction 3.3e-09
+0.09/0.003 two-wall grid, start x1  n  100 converged  Retau_fpg 406.774736  residual 9.0e-14  correction 3.9e-15
+0.09/0.003 two-wall grid, start x1  n  200 converged  Retau_fpg 406.662359  residual 1.4e-12  correction 2.7e-13
+0.09/0.003 two-wall grid, start x1  n  400 converged  Retau_fpg 406.628893  residual 3.4e-12  correction 2.1e-13
+0.09/0.003 two-wall grid, start x1  n  800 converged  Retau_fpg 406.620327  residual 3.2e-10  correction 2.8e-10
+0.09/0.003 two-wall grid, start x1  n 1600 converged  Retau_fpg 406.618172  residual 6.9e-10  correction 5.7e-10
+0.09/0.003 two-wall grid, start x1  n 3200 converged  Retau_fpg 406.617632  residual 2.9e-09  correction 1.4e-09
+0.09/0.003 two-wall grid, start x10 n  100 no solution
+0.09/0.003 two-wall grid, start x10 n  200 no solution
+0.09/0.003 two-wall grid, start x10 n  400 converged  Retau_fpg 406.628893  residual 9.9e-12  correction 2.8e-12
+0.09/0.003 two-wall grid, start x10 n  800 converged  Retau_fpg 406.620327  residual 3.1e-10  correction 2.8e-10
+0.09/0.003 two-wall grid, start x10 n 1600 converged  Retau_fpg 406.618172  residual 6.9e-10  correction 5.7e-10
+0.09/0.003 two-wall grid, start x10 n 3200 converged  Retau_fpg 406.617632  residual 2.9e-09  correction 1.4e-09
+0.09/0.007 one-wall grid, start x10 n  100 converged  Retau_fpg 406.792612  residual 1.1e-12  correction 5.1e-15
+0.09/0.007 one-wall grid, start x10 n  200 converged  Retau_fpg 406.667308  residual 3.8e-12  correction 1.4e-12
+0.09/0.007 one-wall grid, start x10 n  400 converged  Retau_fpg 406.630140  residual 1.3e-11  correction 3.4e-13
+0.09/0.007 one-wall grid, start x10 n  800 converged  Retau_fpg 406.620638  residual 5.5e-11  correction 7.8e-13
+0.09/0.007 one-wall grid, start x10 n 1600 converged  Retau_fpg 406.618249  residual 1.5e-09  correction 5.7e-10
+0.09/0.007 one-wall grid, start x10 n 3200 converged  Retau_fpg 406.617652  residual 5.6e-09  correction 1.2e-08
+0.09/0.007 one-wall grid, start x1  n  100 no solution
+0.09/0.007 one-wall grid, start x1  n  200 no solution
+0.09/0.007 one-wall grid, start x1  n  400 converged  Retau_fpg 351.715952  residual 2.1e-11  correction 2.5e-13
+0.09/0.007 one-wall grid, start x1  n  800 converged  Retau_fpg 406.620638  residual 8.7e-11  correction 7.5e-15
+0.09/0.007 one-wall grid, start x1  n 1600 converged  Retau_fpg 406.618249  residual 1.5e-09  correction 5.7e-10
+0.09/0.007 one-wall grid, start x1  n 3200 converged  Retau_fpg 406.617652  residual 5.6e-09  correction 1.2e-08
+0.09/0.007 rms grid, start x1  n  100 converged  Retau_fpg 406.802955  residual 1.4e-12  correction 6.2e-13
+0.09/0.007 rms grid, start x1  n  200 converged  Retau_fpg 406.688200  residual 2.8e-12  correction 8.4e-13
+0.09/0.007 rms grid, start x1  n  400 converged  Retau_fpg 406.636183  residual 7.4e-12  correction 2.9e-13
+0.09/0.007 rms grid, start x1  n  800 converged  Retau_fpg 406.622188  residual 6.1e-10  correction 1.7e-10
+0.09/0.007 rms grid, start x1  n 1600 converged  Retau_fpg 406.618639  residual 1.6e-09  correction 5.8e-10
+0.09/0.007 rms grid, start x1  n 3200 converged  Retau_fpg 406.617749  residual 7.3e-09  correction 3.3e-09
+0.09/0.007 rms grid, start x10 n  100 converged  Retau_fpg 400.729037  residual 4.1e-06  correction 7.6e-07
+0.09/0.007 rms grid, start x10 n  200 converged  Retau_fpg 406.688200  residual 1.6e-12  correction 5.3e-15
+0.09/0.007 rms grid, start x10 n  400 converged  Retau_fpg 406.636183  residual 1.1e-11  correction 2.8e-13
+0.09/0.007 rms grid, start x10 n  800 converged  Retau_fpg 406.622188  residual 6.1e-10  correction 1.7e-10
+0.09/0.007 rms grid, start x10 n 1600 converged  Retau_fpg 406.618639  residual 1.6e-09  correction 5.8e-10
+0.09/0.007 rms grid, start x10 n 3200 converged  Retau_fpg 406.617749  residual 7.3e-09  correction 3.3e-09
+0.09/0.007 two-wall grid, start x1  n  100 converged  Retau_fpg 406.774736  residual 1.3e-12  correction 2.8e-12
+0.09/0.007 two-wall grid, start x1  n  200 converged  Retau_fpg 406.662359  residual 1.4e-12  correction 2.7e-13
+0.09/0.007 two-wall grid, start x1  n  400 converged  Retau_fpg 406.628893  residual 4.0e-12  correction 2.1e-13
+0.09/0.007 two-wall grid, start x1  n  800 converged  Retau_fpg 406.620327  residual 3.2e-10  correction 2.8e-10
+0.09/0.007 two-wall grid, start x1  n 1600 converged  Retau_fpg 406.618172  residual 6.9e-10  correction 5.7e-10
+0.09/0.007 two-wall grid, start x1  n 3200 converged  Retau_fpg 406.617632  residual 2.9e-09  correction 1.4e-09
+0.09/0.007 two-wall grid, start x10 n  100 converged  Retau_fpg 406.774736  residual 1.2e-13  correction 8.8e-16
+0.09/0.007 two-wall grid, start x10 n  200 converged  Retau_fpg 406.662359  residual 2.2e-12  correction 2.7e-13
+0.09/0.007 two-wall grid, start x10 n  400 converged  Retau_fpg 406.628893  residual 3.4e-12  correction 2.1e-13
+0.09/0.007 two-wall grid, start x10 n  800 converged  Retau_fpg 406.620327  residual 3.2e-10  correction 2.8e-10
+0.09/0.007 two-wall grid, start x10 n 1600 converged  Retau_fpg 406.618172  residual 6.9e-10  correction 5.7e-10
+0.09/0.007 two-wall grid, start x10 n 3200 converged  Retau_fpg 406.617632  residual 2.8e-09  correction 1.4e-09
+largest difference between the two grids, 800 cells and up: 7.7e-07

@@ -1,0 +1,11 @@
+y      mean over n   arctan(4y)/(4y)   n=0      1/sqrt(1+12y^2)   n=1      1/(1+4y^2)   (n=0)/mean
+0.1      0.95127        0.95127      0.94491      0.94491      0.96154     0.96154        0.993
+0.5      0.55357        0.55357      0.50000      0.50000      0.50000     0.50000        0.903
+2.0      0.18081        0.18081      0.14286      0.14286      0.05882     0.05882        0.790
+20.0     0.01948        0.01948      0.01443      0.01443      0.00062     0.00062        0.741
+loss rate over h0: damping tied to the loss (m = 3h/2) | damping left at 3 h0/2
+   Om/h0 0.05  0.9970 | 0.9941    coherence time x loss rate, over its value at rest: 1 | 0.9941
+   Om/h0 0.2   0.9550 | 0.9187    coherence time x loss rate, over its value at rest: 1 | 0.9187
+   Om/h0 1.0   0.5172 | 0.4545    coherence time x loss rate, over its value at rest: 1 | 0.4545
+   Om/h0 5.0   0.1172 | 0.1122    coherence time x loss rate, over its value at rest: 1 | 0.1122
+   Om/h0 20.0  0.0294 | 0.0291    coherence time x loss rate, over its value at rest: 1 | 0.0291

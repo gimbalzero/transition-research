@@ -1,0 +1,20 @@
+E1 pure rotation leaves an isotropic state isotropic
+   max |R - I/3 tr| 5.4e-10
+E2 energy identity: k - k0 = T P
+   0.11420 0.11420
+E3 one rate for eddies aligned with the total shear: 2 On (2 On + St), On = om s/St
+   -lambda^2 -1.710095  formula -1.710095  vortex form -1.710095  trace 0.0e+00
+   -lambda^2 +0.267432  formula +0.267432  vortex form +0.267432  trace 0.0e+00
+   -lambda^2 +0.440304  formula +0.440304  vortex form +0.440304  trace 0.0e+00
+E4 axis-aligned eddies (kz = 0): Coriolis drops out; closed forms at age t, a = s t
+   s 1.0 om 0.0: rr/rr0 1.00000 (1)  rtheta/rr0 +3.5e-15 (0)  -rz/(rr0 U') 1.34948 (1.34948)  tz/rz +0.36658 (+0.36658)
+   s 1.0 om 5.0: rr/rr0 1.00000 (1)  rtheta/rr0 +2.7e-13 (0)  -rz/(rr0 U') 1.34948 (1.34948)  tz/rz +0.36658 (+0.36658)
+   s 2.5 om 1.7: rr/rr0 1.00000 (1)  rtheta/rr0 +9.8e-14 (0)  -rz/(rr0 U') 0.88572 (0.88572)  tz/rz +0.72684 (+0.72684)
+E5 grid: plane shear, S T = 2, stress over k (12, 23 components) on two grids
+   (48, 64): -rz/k 0.226956 rr/k 0.285056 1-k0/k 0.453898
+   (96, 128): -rz/k 0.226952 rr/k 0.285062 1-k0/k 0.453889
+E6 plane shear without rotation, equal lives: S T, S k/eps, -rz/k, rr/k, zz/k, tt/k
+   1  5.087 0.1966 0.4791 0.8286 0.6923
+   2  4.406 0.2270 0.2851 1.0798 0.6352
+   3  4.868 0.2054 0.1792 1.2635 0.5573
+   4  5.602 0.1785 0.1215 1.3875 0.4910

@@ -1,0 +1,53 @@
+plane_jet   start x1  n  100 ok           stage domain x2  level 1
+plane_jet   start x1  n  200 ok  relative difference to coarser 4.8e-03  smallest omega or normal stress 3.3e-09
+plane_jet   start x1  n  400 ok  relative difference to coarser 1.1e-03  smallest omega or normal stress 3.3e-09
+plane_jet   start x1  n  800 ok  relative difference to coarser 1.4e-04  smallest omega or normal stress 3.3e-09
+plane_jet   start x1  n 1600 ok  relative difference to coarser 4.3e-05  smallest omega or normal stress 3.3e-09
+plane_jet   start x1  n 3200 ok  relative difference to coarser 6.3e-05  smallest omega or normal stress 3.3e-09
+plane_jet   start x1  largest node residual on 3200 cells 1e-10
+plane_jet   start x10 n  100 ok           stage domain x2  level 1
+plane_jet   start x10 n  200 ok  relative difference to coarser 4.8e-03  smallest omega or normal stress 3.3e-09
+plane_jet   start x10 n  400 ok  relative difference to coarser 1.1e-03  smallest omega or normal stress 3.3e-09
+plane_jet   start x10 n  800 ok  relative difference to coarser 1.4e-04  smallest omega or normal stress 3.3e-09
+plane_jet   start x10 n 1600 ok  relative difference to coarser 4.3e-05  smallest omega or normal stress 3.3e-09
+plane_jet   start x10 n 3200 ok  relative difference to coarser 6.3e-05  smallest omega or normal stress 3.3e-09
+plane_jet   start x10 largest node residual on 3200 cells 1e-10
+plane_jet   two starts on 3200 cells: relative difference 8.9e-16
+round_jet   start x1  n  100 failed       stage level 0    level None
+round_jet   start x10 n  100 ok           stage domain x2  level 1
+round_jet   start x10 n  200 ok  relative difference to coarser 5.7e-03  smallest omega or normal stress 2.5e-09
+round_jet   start x10 n  400 ok  relative difference to coarser 2.2e-03  smallest omega or normal stress 2.5e-09
+round_jet   start x10 n  800 ok  relative difference to coarser 6.7e-04  smallest omega or normal stress 2.5e-09
+round_jet   start x10 n 1600 ok  relative difference to coarser 1.6e-04  smallest omega or normal stress 2.5e-09
+round_jet   start x10 n 3200 ok  relative difference to coarser 6.7e-06  smallest omega or normal stress 2.5e-09
+round_jet   start x10 largest node residual on 3200 cells 2e-10
+plane_wake  start x1  n  100 ok           stage domain x2  level 1
+plane_wake  start x1  n  200 ok  relative difference to coarser 1.4e-02  smallest omega or normal stress 5.5e-09
+plane_wake  start x1  n  400 ok  relative difference to coarser 1.0e-02  smallest omega or normal stress 5.5e-09
+plane_wake  start x1  n  800 ok  relative difference to coarser 7.3e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x1  n 1600 ok  relative difference to coarser 5.2e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x1  n 3200 ok  relative difference to coarser 3.7e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x1  largest node residual on 3200 cells 2e-11
+plane_wake  start x10 n  100 ok           stage domain x2  level 1
+plane_wake  start x10 n  200 ok  relative difference to coarser 1.4e-02  smallest omega or normal stress 5.5e-09
+plane_wake  start x10 n  400 ok  relative difference to coarser 1.0e-02  smallest omega or normal stress 5.5e-09
+plane_wake  start x10 n  800 ok  relative difference to coarser 7.3e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x10 n 1600 ok  relative difference to coarser 5.2e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x10 n 3200 ok  relative difference to coarser 3.7e-03  smallest omega or normal stress 5.5e-09
+plane_wake  start x10 largest node residual on 3200 cells 3e-11
+plane_wake  two starts on 3200 cells: relative difference 4.3e-15
+round_wake  start x1  n  100 ok           stage domain x2  level 2
+round_wake  start x1  n  200 ok  relative difference to coarser 6.5e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x1  n  400 ok  relative difference to coarser 4.1e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x1  n  800 ok  relative difference to coarser 2.8e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x1  n 1600 ok  relative difference to coarser 2.0e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x1  n 3200 ok  relative difference to coarser 1.5e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x1  largest node residual on 3200 cells 6e-11
+round_wake  start x10 n  100 ok           stage domain x2  level 2
+round_wake  start x10 n  200 ok  relative difference to coarser 6.5e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x10 n  400 ok  relative difference to coarser 4.1e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x10 n  800 ok  relative difference to coarser 2.8e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x10 n 1600 ok  relative difference to coarser 2.0e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x10 n 3200 ok  relative difference to coarser 1.5e-02  smallest omega or normal stress 6.3e-11
+round_wake  start x10 largest node residual on 3200 cells 6e-11
+round_wake  two starts on 3200 cells: relative difference 8.9e-16

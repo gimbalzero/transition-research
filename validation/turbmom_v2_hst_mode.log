@@ -1,0 +1,20 @@
+Totals with a mode of 20%: largest budget residual over S k 2e-16, largest |P/eps - 1| 3e-16
+
+1. Everything constant, 1000 campaigns per line (seeds 1 to 4 together); f: true errors over the targets. False 'varies' among those read: share (upper end of the 95% interval)
+   f 0.7, shares 10/ 5: read 864; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 97%, L 18%
+   f 0.7, shares 10/ 7: read 864; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 97%, L 19%
+   f 0.7, shares 10/10: read 865; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 90%, L 20%
+   f 0.7, shares  5/10: read 865; reading 1 1.3% (2.3%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 64%, L 53%
+   f 0.7, shares 20/10: read 865; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 92%, L 1%
+   f 0.4, shares 10/ 5: read 864; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 99%, L 11%
+   f 0.4, shares 10/ 7: read 864; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 99%, L 13%
+   f 0.4, shares 10/10: read 865; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 91%, L 14%
+   f 0.4, shares  5/10: read 865; reading 1 1.2% (2.1%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 54%, L 47%
+   f 0.4, shares 20/10: read 865; reading 1 0.0% (0.4%), rapid 0.0% (0.4%), L 0.0% (0.4%); read 'constant': rapid 94%, L 0%
+   largest upper bound 2.3%: T3 met
+
+2. Full-size change, 400 campaigns per line: share named 'varies' among those read, rapid part / L
+   f 0.7, rapid varies, shares 0/0: 76% / 0%;  5/5: 73% / 0%;  10/5: 61% / 0%;  10/10: 69% / 0%;  20/10: 56% / 0%
+   f 0.7, L varies, shares 0/0: 0% / 84%;  5/5: 0% / 86%;  10/5: 0% / 86%;  10/10: 0% / 87%;  20/10: 0% / 87%
+   f 0.4, rapid varies, shares 0/0: 81% / 0%;  5/5: 78% / 0%;  10/5: 64% / 0%;  10/10: 73% / 0%;  20/10: 57% / 0%
+   f 0.4, L varies, shares 0/0: 0% / 92%;  5/5: 0% / 91%;  10/5: 0% / 91%;  10/10: 0% / 92%;  20/10: 0% / 92%

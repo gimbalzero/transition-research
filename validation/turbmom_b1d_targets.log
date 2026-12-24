@@ -1,13 +1,13 @@
 == pipe, Superpipe, open channel: bulk velocity from the profile ==
-  pipe.Ub.Re496                                    centre 17.151     second 17.15      diff   -0.01% band  0.5% ok  [profile integral]
-  pipe.Ub.Re1132                                   centre 19.431     second 19.444     diff   +0.07% band  0.9% ok  [profile integral]
-  pipe.Ub.Re1972                                   centre 20.918     second 20.917     diff   -0.00% band  0.9% ok  [profile integral]
-  pipe.Ub.Re3027                                   centre 21.967     second 21.966     diff   -0.00% band  0.5% ok  [profile integral]
-  pipe.Ub.Re6008                                   centre 23.719     second 23.699     diff   -0.08% band  0.5% ok  [profile integral]
-  pipe.Ub.Re12055                                  centre 25.385     second 25.384     diff   -0.00% band  0.5% ok  [profile integral]
-  superpipe.lambda.4af                             centre 0.019277   second 0.0193     diff   +0.12% band  2.2% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.8f                              centre 0.015255   second 0.015306   diff   +0.33% band  2.2% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.11f                             centre 0.013223   second 0.013247   diff   +0.18% band  3.2% ok  [profile integral, log fill below the first point]
+  pipe.Ub.Re496                                    centre 17.151     second 17.15      diff   -0.01% band  0.7% ok  [profile integral]
+  pipe.Ub.Re1132                                   centre 19.431     second 19.444     diff   +0.07% band  1.0% ok  [profile integral]
+  pipe.Ub.Re1972                                   centre 20.918     second 20.917     diff   -0.00% band  1.6% ok  [profile integral]
+  pipe.Ub.Re3027                                   centre 21.967     second 21.966     diff   -0.00% band  1.9% ok  [profile integral]
+  pipe.Ub.Re6008                                   centre 23.719     second 23.699     diff   -0.08% band  2.0% ok  [profile integral]
+  pipe.Ub.Re12055                                  centre 25.385     second 25.384     diff   -0.00% band  1.9% ok  [profile integral]
+  superpipe.lambda.4af                             centre 0.019277   second 0.0193     diff   +0.12% band  2.9% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.8f                              centre 0.015255   second 0.015306   diff   +0.33% band  3.1% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.11f                             centre 0.013223   second 0.013247   diff   +0.18% band  4.0% ok  [profile integral, log fill below the first point]
   superpipe.lambda.14f                             centre 0.011283   second 0.011304   diff   +0.19% band  3.9% ok  [profile integral, log fill below the first point]
   superpipe.lambda.18f                             centre 0.0093998  second 0.0093999  diff   +0.00% band  5.5% ok  [profile integral, log fill below the first point]
   superpipe.lambda.21f                             centre 0.0082588  second 0.0082602  diff   +0.02% band  5.5% ok  [profile integral, log fill below the first point]
@@ -110,6 +110,11 @@
   compressible_pipe.Cf.P15C                        centre 0.0062127  second 0.0062118  diff   -0.02% band  1.0% ok  [wall stress from the total stress of the profile]
       Re_b from the profile 31490, row input 31489
 
+== Couette-Poiseuille, Corenflos: the wall stress from the total stress of the source's own profile (edition 2) ==
+  cp_corenflos.Retau_fixed.poiseuille_type         centre 143.55     second 149.17     diff   +3.92% band  3.9% ok  [stress balance, 0.1 <= y/h <= 0.9]
+  cp_corenflos.Retau_fixed.intermediate_type       centre 139.59     second 138.55     diff   -0.75% band  1.0% ok  [stress balance, 0.1 <= y/h <= 0.9]
+  cp_corenflos.Retau_moving.poiseuille_type        centre 82.17      second 77.545     diff   -5.63% band  5.6% ok  [stress balance, 0.1 <= y/h <= 0.9]
+
 == fully rough pipe: Nikuradse's own law 1/sqrt(lambda) = 2 log10(r/k) + 1.74 ==
   rough_pipe.lambda.rk15.logRe6.006                centre 0.060256   second 0.059716   diff   -0.90% band  2.0% ok  [the paper's fitted law]
   rough_pipe.lambda.rk30.6.logRe6.000              centre 0.045604   second 0.04505    diff   -1.21% band  2.0% ok  [the paper's fitted law]
@@ -128,10 +133,8 @@
 == no second route in the committed data ==
   annulus_axial: 12 rows
   cp_cheng.Retau_top: 2 rows
-  cp_corenflos.Retau_fixed: 3 rows
   cp_corenflos.Retau_fixed.couette_type: 1 rows
-  cp_corenflos.Retau_moving: 2 rows
   cp_corenflos.Retau_moving.couette_type: 1 rows
   sink_flow: 6 rows
 
-rows 108; second route or slope check 83; none 25; flagged 0
+rows 108; second route or slope check 86; none 22; flagged 0

@@ -1,0 +1,6691 @@
+{
+ "format": "b1d-answers-1",
+ "columns": {
+  "SSG/LRR-omega (SSGLRR-RSM-w2012)": {
+   "cal_key": null,
+   "reference": null,
+   "section8": {
+    "channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "couette": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "rotating_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "rotating_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "curved_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "annulus_axial": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_other.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "open_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_other.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "couette_poiseuille": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_other.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "injection_suction": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_other.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_mms.log"
+     }
+    },
+    "sink_flow": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_layers.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_layers_mms.log"
+     }
+    },
+    "compressible_channel": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_layers.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_layers_mms.log"
+     }
+    },
+    "compressible_pipe": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_laminar_layers.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ssglrr_layers_mms.log"
+     }
+    }
+   }
+  }
+ },
+ "answers": [
+  {
+   "row_id": "channel.Ub.Re186",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 186.33725
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.40949883861593,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.03427286624893,
+       "values": [
+        15.030032831912301,
+        15.034272866248877
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.40949883861593,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.03427286624893,
+       "values": [
+        15.030032831912536,
+        15.03427286624888
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "channel.Ub.Re547",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 546.73907
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 53.689713395988214,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.994113355118316,
+       "values": [
+        17.985920239849566,
+        17.99411335511786
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 53.689713395988214,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.994113355118316,
+       "values": [
+        17.985920239849534,
+        17.99411335511786
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "channel.Ub.Re934",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 933.96381
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 93.98577340624219,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.377836629900024,
+       "values": [
+        19.367221562437273,
+        19.377836629897665
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 93.98577340624219,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.37783662990001,
+       "values": [
+        19.36722156243704,
+        19.37783662989765
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "channel.Ub.Re2004",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 2004.3044
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 205.66418455025234,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.292761274055813,
+       "values": [
+        21.27806857305575,
+        21.29276127404504
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 205.66418455025237,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.292761274055817,
+       "values": [
+        21.278068573055755,
+        21.292761274045027
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "channel.Ub.Re4179",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 4178.88
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 432.79568951910295,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.095120582733326,
+       "values": [
+        23.075738878796027,
+        23.09512058271539
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 432.795689519103,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.095120582733323,
+       "values": [
+        23.07573887879622,
+        23.095120582715406
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re496",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 17000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 45.70532899859646,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.69751883533103,
+       "values": [
+        16.691059149858937,
+        16.697518835331028
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 45.70532899859643,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.69751883533103,
+       "values": [
+        16.69105914985894,
+        16.69751883533103
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re1132",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 44000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 108.16722848918916,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.898337646806752,
+       "values": [
+        18.88837786569881,
+        18.898337646806755
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 108.16722848918914,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.898337646806752,
+       "values": [
+        18.888377865698835,
+        18.898337646806755
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re1972",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 82500.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 190.9104929961875,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.316768254280777,
+       "values": [
+        20.30401438290698,
+        20.31676825428077
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 190.91049299618746,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 20.316768254280774,
+       "values": [
+        20.30401438290698,
+        20.31676825428076
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re3027",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 294.1103984525745,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.382213132876434,
+       "values": [
+        21.36704623180657,
+        21.38221313287644
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 294.11039845257443,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.382213132876434,
+       "values": [
+        21.367046231806576,
+        21.382213132876437
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re6008",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 285000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 587.4489677094546,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.069477591116677,
+       "values": [
+        23.04988286683161,
+        23.06947759111668
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 587.4489677094546,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.069477591116677,
+       "values": [
+        23.04988286683161,
+        23.069477591116673
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "pipe.Ub.Re12055",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 612000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1178.9465990134647,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.759440670606846,
+       "values": [
+        24.753215888835232,
+        24.75944067060684
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1178.9465990134652,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.759440670606836,
+       "values": [
+        24.75321588883523,
+        24.759440670606836
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.4af",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 74345.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 173.74526323058313,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019828273269761762,
+       "values": [
+        0.019834331207255137,
+        0.019828273269761748
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 173.74526323058296,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01982827326976178,
+       "values": [
+        0.01983433120725515,
+        0.01982827326976171
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.8f",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 233970.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 490.91111689834474,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015609851351951573,
+       "values": [
+        0.015616198291625624,
+        0.015609851351951554
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 490.91111689834474,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01560985135195156,
+       "values": [
+        0.015616198291625612,
+        0.015609851351951554
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.11f",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 536930.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1046.124436002595,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.013359199971410347,
+       "values": [
+        0.013365734929429558,
+        0.013359199971410378
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1046.1244360025946,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.013359199971410362,
+       "values": [
+        0.013365734929429622,
+        0.01335919997141037
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.14f",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 1346200.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2427.2998324501905,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011395770704948007,
+       "values": [
+        0.011402498245778636,
+        0.011395770704947999
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2427.2998324501923,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011395770704947983,
+       "values": [
+        0.011402498245778636,
+        0.011395770704948014
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.18f",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 4462200.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 7323.4744305615595,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009421954255287154,
+       "values": [
+        0.009428912299689238,
+        0.009421954255287145
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 7323.474430561557,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009421954255287154,
+       "values": [
+        0.009428912299689231,
+        0.009421954255287138
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "superpipe.lambda.21f",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_D": 10314000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15920.50696176013,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008328337675053206,
+       "values": [
+        0.008335441941548106,
+        0.008328337675053218
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 15920.506961760144,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008328337675053215,
+       "values": [
+        0.0083354419415481,
+        0.00832833767505323
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 6.4e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re170",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 3000.018409551063
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 38.56150592193907,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00607818272773702,
+       "values": [
+        0.006080620476958978,
+        0.006078182727736901
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 38.56150592193907,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006078182727737024,
+       "values": [
+        0.006080620476982361,
+        0.0060781827277369025
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re258",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 4800.046092788962
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 60.18944151134118,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0054350239236320335,
+       "values": [
+        0.005437733105656789,
+        0.00543502392363197
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 60.18944151134114,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005435023923632029,
+       "values": [
+        0.005437733105671268,
+        0.005435023923631966
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re509",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 10000.04137003665
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 119.23475843331255,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004624356225301655,
+       "values": [
+        0.004627453646436914,
+        0.0046243562253016285
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 119.23475843331255,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0046243562253016545,
+       "values": [
+        0.004627453646444964,
+        0.004624356225301629
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re989",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 21333.346802461325
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 239.72124218955844,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003967277566592729,
+       "values": [
+        0.003970735626653147,
+        0.003967277566592718
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 239.72124218955832,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00396727756659273,
+       "values": [
+        0.003970735626656257,
+        0.0039672775665927145
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re1033",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 22470.005415362106
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 251.43806951007195,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00392752684471469,
+       "values": [
+        0.003931009179017571,
+        0.003927526844714682
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 251.43806951007195,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003927526844714687,
+       "values": [
+        0.003931009179020384,
+        0.003927526844714681
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "couette.Cf.Re1975",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_c": 46737.603823639976
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 492.7020449401148,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00342398012017065,
+       "values": [
+        0.0034249293699499662,
+        0.0034239801201706
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 492.7020449401152,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0034239801201706526,
+       "values": [
+        0.003424929369949962,
+        0.0034239801201706075
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 4.1e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.65,
+    "N": 0.25
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.7256532122277,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01607249166611607,
+       "values": [
+        0.016078248251061137,
+        0.016072491666116302
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.7256532122276,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01607249166611607,
+       "values": [
+        0.01607824825106128,
+        0.0160724916661163
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.66,
+    "N": 0.5
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 334.0800704372622,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012992758594710037,
+       "values": [
+        0.012997402078796363,
+        0.012992758594711563
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 334.08007043726207,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012992758594710052,
+       "values": [
+        0.012997402078796363,
+        0.012992758594711554
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.54,
+    "N": 1.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 328.26914263372413,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0056907795641742,
+       "values": [
+        0.005692729670848354,
+        0.005690779564181769
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 328.2691426337244,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0056907795641742125,
+       "values": [
+        0.00569272967084835,
+        0.005690779564181782
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.64,
+    "N": 2.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.8e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 133000.63,
+    "N": 4.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.8e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "open_channel.Ub.Re181",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 2850.1394
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.686806763356707,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.076197132631588,
+       "values": [
+        15.072531462481937,
+        15.07619713263158
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.68680676335671,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 15.076197132631584,
+       "values": [
+        15.072531462482,
+        15.076197132631576
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "open_channel.Ub.Re541",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 10000.0557
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.50691306486733,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.03151297019266,
+       "values": [
+        18.024266313521014,
+        18.03151297019264
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.506913064867334,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.03151297019267,
+       "values": [
+        18.024266313520858,
+        18.031512970192647
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "open_channel.Ub.Re994",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 19999.505868721935
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 102.98653945653207,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.60243319750323,
+       "values": [
+        19.592611610804738,
+        19.602433197503238
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 102.98653945653207,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 19.602433197503238,
+       "values": [
+        19.592611610804695,
+        19.602433197503238
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "open_channel.Ub.Re1996",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 43650.0156
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 209.93422630448708,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.34272036498805,
+       "values": [
+        21.329415792266882,
+        21.342720364988054
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 209.93422630448694,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 21.342720364988054,
+       "values": [
+        21.32941579226698,
+        21.342720364988065
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "open_channel.Ub.Re3009",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 68600.1094
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 316.97949144812446,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.346436443438993,
+       "values": [
+        22.34252151054701,
+        22.34643644343901
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 316.9794914481247,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.346436443439,
+       "values": [
+        22.342521510547023,
+        22.346436443438993
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "open_channel.Ub.Re6010",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 147999.844
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 639.5895683652777,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.041058135441993,
+       "values": [
+        24.035997547009913,
+        24.041058135441993
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 639.5895683652772,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 24.041058135441993,
+       "values": [
+        24.035997547009906,
+        24.041058135442007
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re4000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re": 4000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.49794623651802,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 302.4094465940469,
+       "values": [
+        302.5229223863873,
+        302.4094465940304
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.49794623651801,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 302.4094465940471,
+       "values": [
+        302.52292238638717,
+        302.4094465940304
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cheng.Retau_top.Re6000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re": 6000.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+    "script": "tools/b1d_rsm_other.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 80.15164955506954,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 433.687772320837,
+       "values": [
+        433.86891272342774,
+        433.68777232079185
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 80.15164955506948,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 433.6877723208371,
+       "values": [
+        433.86891272342797,
+        433.6877723207916
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0244",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.211640969004787,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019364995346110605,
+       "values": [
+        0.01937098866356932,
+        0.019364995346113495
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.211640969004797,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.019364995346110612,
+       "values": [
+        0.019370988663569323,
+        0.019364995346113512
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0244",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.212309509418358,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008233924454485805,
+       "values": [
+        0.008238662809754793,
+        0.008233924454485581
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.212309509418343,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008233924454485798,
+       "values": [
+        0.008238662809754771,
+        0.00823392445448557
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.0476",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.602241455339797,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015698747124904277,
+       "values": [
+        0.015703502675230265,
+        0.015698747124906556
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.60224145533982,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.015698747124904308,
+       "values": [
+        0.01570350267523028,
+        0.01569874712490656
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.0476",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.60264464752908,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00830666577727232,
+       "values": [
+        0.00831193725368644,
+        0.008306665777272144
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 23.602644647529065,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008306665777272315,
+       "values": [
+        0.00831193725368676,
+        0.008306665777272144
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.111",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.302792458727087,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012705677897218865,
+       "values": [
+        0.012709240698984138,
+        0.012705677897220767
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.302792458727094,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.01270567789721887,
+       "values": [
+        0.012709240698984157,
+        0.012705677897220756
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.111",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.303314943452914,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00840312422247586,
+       "values": [
+        0.008409030664088777,
+        0.00840312422247577
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.303314943452882,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008403124222475859,
+       "values": [
+        0.008409030664089457,
+        0.00840312422247576
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.528071168476256,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011304079810586383,
+       "values": [
+        0.011315331102639473,
+        0.011304079810586676
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.527400632173652,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011301166592388182,
+       "values": [
+        0.011304079810585784,
+        0.011301166592389377
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.528071168476256,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008498511825886122,
+       "values": [
+        0.008504751306579052,
+        0.008498511825886203
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 19.527400632173652,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008496906375953165,
+       "values": [
+        0.008498511825888636,
+        0.008496906375951876
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.5",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.722844736576594,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00985819923614075,
+       "values": [
+        0.009866890363805744,
+        0.009858199236141023
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.722844736576587,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009858199236140758,
+       "values": [
+        0.009866890363808856,
+        0.009858199236141025
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.5",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.722844736576594,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008785678223029633,
+       "values": [
+        0.008792520446002698,
+        0.008785678223029897
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 16.722844736576587,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008785678223029628,
+       "values": [
+        0.008792520446003538,
+        0.008785678223029893
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_i.alpha0.99",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.67997098136709,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009200162685504259,
+       "values": [
+        0.009207691062375806,
+        0.009200162685504523
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.6799709813671,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009200162685504254,
+       "values": [
+        0.009207691062375803,
+        0.009200162685504531
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "annulus_axial.Cf_o.alpha0.99",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.67997098136709,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009185067028752662,
+       "values": [
+        0.009192582616147915,
+        0.00918506702875291
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.6799709813671,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009185067028752663,
+       "values": [
+        0.009192582616147919,
+        0.009185067028752911
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 5.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP1",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.10859507891584,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 149.44025668016803,
+       "values": [
+        149.47061535411981,
+        149.440256680167
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.10859507891583,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 149.440256680168,
+       "values": [
+        149.47061535411981,
+        149.440256680167
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP1",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.10859507891584,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 76.09736975326761,
+       "values": [
+        76.03772186001366,
+        76.09736975325812
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.10859507891583,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 76.09736975326761,
+       "values": [
+        76.03772186001366,
+        76.09736975325812
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.757087247511983,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 153.5168778443652,
+       "values": [
+        153.54848181619653,
+        153.51687784436453
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.755517794721325,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 153.49541161277583,
+       "values": [
+        153.50001773946704,
+        153.49541161370374
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.755517794721307,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 48.642271881819305,
+       "values": [
+        48.62773441137363,
+        48.64227187771997
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.755517794721325,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 48.642271881819305,
+       "values": [
+        48.627734411372465,
+        48.642271877713796
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_fixed.CP3",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.437224044283774,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.95499192010334,
+       "values": [
+        152.96016178318467,
+        152.95499191999576
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.43767990437324,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 152.9790098678702,
+       "values": [
+        153.01373223062075,
+        152.97900986787008
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_kkh.Retau_moving.CP3",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.437156983277333,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.34893791234018,
+       "values": [
+        23.340318049553165,
+        23.348937912803954
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.437156983277358,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.34893791234018,
+       "values": [
+        23.34031804952394,
+        23.348937912803954
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.poiseuille_type",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.83500623062105,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 158.01741072333158,
+       "values": [
+        158.09688923976296,
+        158.01741072332894
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.83500623062104,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 158.01741072333166,
+       "values": [
+        158.09688923976606,
+        158.0174107233289
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.poiseuille_type",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.84438526194395,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 77.74183828582836,
+       "values": [
+        77.81231364649159,
+        77.74183828583581
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.83500623062104,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 77.7162706910367,
+       "values": [
+        77.74183828582836,
+        77.71627069103971
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.07683724151486,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 135.3996384649084,
+       "values": [
+        135.45483850530908,
+        135.39963846490355
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.07683724151486,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 135.39963846490846,
+       "values": [
+        135.45483850530903,
+        135.39963846490352
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.07683724151486,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 144.12365351336913,
+       "values": [
+        144.18934830138267,
+        144.12365351336203
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.07683724151486,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 144.12365351336913,
+       "values": [
+        144.18934830138267,
+        144.12365351336203
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 342.099252082399,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1315.3523123305251,
+       "values": [
+        1316.3918350159518,
+        1315.352312330364
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 342.07332732722097,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1315.0877836662905,
+       "values": [
+        1315.3523123304208,
+        1315.087783666151
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 342.099252082399,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 867.361327819787,
+       "values": [
+        868.0026510344923,
+        867.3613278201328
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 342.07332732722097,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 867.1985191347834,
+       "values": [
+        867.3613278198744,
+        867.1985191348505
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.90854081672933,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 615.9476917176584,
+       "values": [
+        616.1744626790893,
+        615.9476917176589
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.90854081672944,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 615.9476917176581,
+       "values": [
+        616.1744626790893,
+        615.9476917176593
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.91063444462588,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 430.75866603919576,
+       "values": [
+        431.0659930770965,
+        430.75866603920434
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 252.91063444462577,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 430.75866603919565,
+       "values": [
+        431.06599307709666,
+        430.75866603920423
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 138.82602763758186,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 418.40317638081666,
+       "values": [
+        418.6676926908764,
+        418.4031763806231
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 138.8260276373831,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 418.4031763808168,
+       "values": [
+        418.63204773537956,
+        418.4031763808037
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 138.82602763758186,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 353.5424986215008,
+       "values": [
+        353.62626125771953,
+        353.5424986215974
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 138.8260276373831,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 353.5424986215008,
+       "values": [
+        353.60280182337345,
+        353.5424986215068
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.83646018817292,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 336.76819143308427,
+       "values": [
+        336.8301632073663,
+        336.76819143306625
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.83646018817298,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 336.7681914330842,
+       "values": [
+        336.8301632073664,
+        336.76819143306625
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.83646018817292,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 315.937410907087,
+       "values": [
+        315.95505860901017,
+        315.9374109071017
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 54.83646018817298,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 315.9374109070869,
+       "values": [
+        315.9550586090103,
+        315.9374109071017
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 9.3e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R10.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.3755760679025,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0032651479553404378,
+       "values": [
+        0.0032663798213242766,
+        0.0032651479553402305
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.3755760679023,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003265147955340438,
+       "values": [
+        0.003266379821324291,
+        0.0032651479553402283
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R10.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.3755760679025,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005121105031846215,
+       "values": [
+        0.005123236985981802,
+        0.0051211050318463285
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 311.3755760679023,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005121105031846219,
+       "values": [
+        0.00512323698598181,
+        0.00512110503184632
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R20.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 245.55202907014484,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00368493839050277,
+       "values": [
+        0.003686332931716764,
+        0.003684938390502695
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 245.5520290701447,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003684938390502771,
+       "values": [
+        0.003686332931716763,
+        0.003684938390502695
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R20.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 245.55202907014484,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004960100296986303,
+       "values": [
+        0.0049621329921172115,
+        0.004960100296986371
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 245.5520290701447,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004960100296986308,
+       "values": [
+        0.004962132992117211,
+        0.004960100296986366
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R3.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 543.7985186639833,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0025021182512002717,
+       "values": [
+        0.0025030929413439014,
+        0.0025021182512000614
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 543.7985186639836,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.002502118251200273,
+       "values": [
+        0.0025030929413439045,
+        0.0025021182512000644
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R3.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 543.7985186639833,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00468300724417983,
+       "values": [
+        0.004685003222501289,
+        0.004683007244179829
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 543.7985186639836,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004683007244179833,
+       "values": [
+        0.004685003222501292,
+        0.004683007244179833
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R40.5.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 218.08267697347844,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004006599496389417,
+       "values": [
+        0.004008144851127058,
+        0.004006599496389414
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 218.08267697347816,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004006599496389418,
+       "values": [
+        0.004008144851127053,
+        0.004006599496389411
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R40.5.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 218.08267697347844,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004740849249905236,
+       "values": [
+        0.004742758816105251,
+        0.004740849249905334
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 218.08267697347816,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004740849249905236,
+       "values": [
+        0.0047427588161052525,
+        0.004740849249905327
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_convex.R6.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 392.3339692382034,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0029296297530875845,
+       "values": [
+        0.002930758469740529,
+        0.0029296297530872774
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 392.33396923820345,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0029296297530875858,
+       "values": [
+        0.0029307584697405285,
+        0.0029296297530872766
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "curved_channel.Cf_concave.R6.Re87000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 392.3339692382034,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005096602352863013,
+       "values": [
+        0.005098745935030296,
+        0.005096602352863147
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 392.33396923820345,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005096602352863013,
+       "values": [
+        0.005098745935030297,
+        0.005096602352863147
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.8e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "injection.Cf_blown",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_m": 4357.0,
+    "v0_over_Um": 0.003443
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.62039268843625,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006042266152589392,
+       "values": [
+        0.00604723483380441,
+        0.006042266152588303
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.62039268843628,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006042266152589396,
+       "values": [
+        0.006047234833804406,
+        0.006042266152588313
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "injection.Cf_suction",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_m": 4357.0,
+    "v0_over_Um": 0.003443
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "c4559a0f63ff3fdd525944a39072df1fa686ff04",
+    "script": "tools/b1d_rsm_walls.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.62039268843625,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.014786351572337934,
+       "values": [
+        0.014798650754216285,
+        0.014786351572338345
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 20.62039268843628,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.014786351572337934,
+       "values": [
+        0.014798650754216288,
+        0.014786351572338331
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 2.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_corenflos.Retau_fixed.intermediate_type",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_q": 5020.0,
+    "Re_w": 5940.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.16058517325457,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 151.4977074394407,
+       "values": [
+        151.5520789777888,
+        151.49770743943427
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 25.160585173254564,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 151.4977074394407,
+       "values": [
+        151.55207897778874,
+        151.49770743943424
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C3000a",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 3000.0,
+    "P": 0.0044
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        3200,
+        6400
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.231422463510874,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 280.69487947750366,
+       "values": [
+        280.69497172908774,
+        280.6948794232514
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 50.23121524976492,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 280.6968139123241,
+       "values": [
+        280.70266846876916,
+        280.6968139125689
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000a",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003824
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 98.04681365935053,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 524.9049446451525,
+       "values": [
+        525.0598379329272,
+        524.9049446451452
+       ],
+       "status": "turbulent"
+      },
+      {
+       "attempts": [
+        "100 intervals: iteration did not converge",
+        "200 intervals: iteration did not converge",
+        "400 intervals: iteration did not converge",
+        "800 intervals: iteration did not converge",
+        "1600 intervals: iteration did not converge",
+        "3200 intervals: iteration did not converge",
+        "6400 intervals: iteration did not converge",
+        "12800 intervals: iteration did not converge",
+        "25600 intervals: iteration did not converge"
+       ],
+       "grid": 25600,
+       "iteration_converged": false,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "status": "unconverged"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "unconverged"
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C6000b",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003944
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 99.28035065371739,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 531.430156612366,
+       "values": [
+        531.5786874155282,
+        531.4301566123554
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 99.2803506537174,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 531.430156612366,
+       "values": [
+        531.5786874155289,
+        531.4301566123568
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000a",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0032894
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 187.27691317434753,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 977.1193569893239,
+       "values": [
+        977.2195861453603,
+        977.1193569893329
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 187.2383792026321,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 977.2195861453603,
+       "values": [
+        977.5475619372725,
+        977.2195861453459
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "cp_cpqs.Retau_fpg.C12000b",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0034514
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "3aac98e374b88bf8aee453a0ce70cb48693b2cd7",
+    "script": "tools/b1d_rsm_walls_add.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.13447334108082,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 996.5875349505678,
+       "values": [
+        996.6789008074658,
+        996.5875349505746
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 191.08815157819225,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 996.6789008074716,
+       "values": [
+        997.02533272777,
+        996.6789008074427
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 8.1e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15A",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5958.434533922114
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.024456903934874,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009638067869468777,
+       "values": [
+        0.009640754562014266,
+        0.009638067869468778
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 14.02445690393487,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.009638067869468777,
+       "values": [
+        0.009640754562014353,
+        0.009638067869468784
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15B",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 15147.378671363678
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 34.42635906626873,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00731155966617744,
+       "values": [
+        0.007315527358701935,
+        0.007311559666177771
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 34.426359066268766,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.007311559666177439,
+       "values": [
+        0.007315527358701829,
+        0.007311559666177774
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH15C",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 33532.25697795773
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 71.99402082694694,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.005983805574364319,
+       "values": [
+        0.0059885435847771675,
+        0.005983805574365281
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 71.994020826947,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0059838055743643166,
+       "values": [
+        0.005988543584777354,
+        0.005983805574365283
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_channel.Cf.CH3",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 3.0,
+    "Re_b": 9656.698717834559
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.557270179145481,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.010011608567871989,
+       "values": [
+        0.01000726640877589,
+        0.010011608567872136
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.557270179145483,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.010011608567872,
+       "values": [
+        0.010007266408775976,
+        0.010011608567872149
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15A",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5896.784038833863
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.547213198332312,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011266160743431612,
+       "values": [
+        0.0112690012092229,
+        0.011266160743442827
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.547213198332278,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.011266160743431597,
+       "values": [
+        0.011269001209222999,
+        0.011266160743442775
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.1e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15B",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 14594.755195356718
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.082805780246396,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008342861778806221,
+       "values": [
+        0.008347291281218638,
+        0.008342861778845191
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 32.08280578024628,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008342861778806224,
+       "values": [
+        0.008347291281218538,
+        0.008342861778845266
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.1e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "compressible_pipe.Cf.P15C",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 31489.174644669474
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 65.11154634047372,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006742032912701261,
+       "values": [
+        0.006747301518618007,
+        0.006742032912701282
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 65.11154634047371,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.006742032912701265,
+       "values": [
+        0.006747301518618072,
+        0.006742032912701278
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.1e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K1.5e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.394610065361875,
+         "Re_theta": 754.185266324356
+        },
+        {
+         "H": 1.3946100333878853,
+         "Re_theta": 754.1853253589784
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3948938530159138,
+         "Re_theta": 752.8473921837701
+        },
+        {
+         "H": 1.3948972359378258,
+         "Re_theta": 752.8023139239581
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.019878601047722,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 752.8473921837691,
+       "values": [
+        753.1142237732215,
+        752.8473921837701
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.3946028067818947,
+         "Re_theta": 754.1997243016332
+        },
+        {
+         "H": 1.394602804420386,
+         "Re_theta": 754.1997294872239
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3948938517758156,
+         "Re_theta": 752.8473946068203
+        },
+        {
+         "H": 1.3948972358906861,
+         "Re_theta": 752.8023140500014
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.019878203414848,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 752.8473946068201,
+       "values": [
+        753.1142277197616,
+        752.8473946068203
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.5e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4569725105901266,
+         "Re_theta": 494.88043557792514
+        },
+        {
+         "H": 1.4569724476200467,
+         "Re_theta": 494.8805034092541
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.457288092843847,
+         "Re_theta": 494.10718644983405
+        },
+        {
+         "H": 1.457292812460651,
+         "Re_theta": 494.0810568698052
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.619376214734945,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 494.10718644983405,
+       "values": [
+        494.26191251190784,
+        494.10718644983405
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4569727254249376,
+         "Re_theta": 494.880148907984
+        },
+        {
+         "H": 1.4569726623140224,
+         "Re_theta": 494.88021688643653
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4572880107900241,
+         "Re_theta": 494.1072770013382
+        },
+        {
+         "H": 1.457292808860421,
+         "Re_theta": 494.08106203080627
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.619417483889304,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 494.10727700133793,
+       "values": [
+        494.2618020198217,
+        494.1072770013382
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.Re_theta.K2.75e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4703297087476206,
+         "Re_theta": 457.64041407738415
+        },
+        {
+         "H": 1.4703296931868408,
+         "Re_theta": 457.64042871385175
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4706564818898546,
+         "Re_theta": 456.939365503993
+        },
+        {
+         "H": 1.4706614752416671,
+         "Re_theta": 456.915839783497
+        }
+       ],
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 12.41682595999475,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 456.9393655039926,
+       "values": [
+        457.07872246983953,
+        456.939365503993
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.470656617783215,
+         "Re_theta": 456.9392323022805
+        },
+        {
+         "H": 1.4706565297246672,
+         "Re_theta": 456.93931805334245
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4706726944176822,
+         "Re_theta": 456.90447782792364
+        },
+        {
+         "H": 1.4706679405582348,
+         "Re_theta": 456.9040801387485
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 12.415930397781558,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 456.90447782792205,
+       "values": [
+        456.93931805334245,
+        456.90447782792364
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.H.K1.5e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 1.5e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.394610065361875,
+         "Re_theta": 754.185266324356
+        },
+        {
+         "H": 1.3946100333878853,
+         "Re_theta": 754.1853253589784
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3948373352826198,
+         "Re_theta": 753.1142237732215
+        },
+        {
+         "H": 1.394875095188118,
+         "Re_theta": 752.8903556258568
+        }
+       ],
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.024774359972582,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.3948373352826202,
+       "values": [
+        1.3946100333878853,
+        1.3948373352826198
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.3946028067818947,
+         "Re_theta": 754.1997243016332
+        },
+        {
+         "H": 1.394602804420386,
+         "Re_theta": 754.1997294872239
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.3948373334606932,
+         "Re_theta": 753.1142277197616
+        },
+        {
+         "H": 1.394875095000767,
+         "Re_theta": 752.8903561287833
+        }
+       ],
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 22.02477245312211,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.3948373334606923,
+       "values": [
+        1.394602804420386,
+        1.3948373334606932
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.H.K2.5e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 2.5e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4569725105901266,
+         "Re_theta": 494.88043557792514
+        },
+        {
+         "H": 1.4569724476200467,
+         "Re_theta": 494.8805034092541
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4572248092454583,
+         "Re_theta": 494.26191251190784
+        },
+        {
+         "H": 1.4572676357634775,
+         "Re_theta": 494.1330118995248
+        }
+       ],
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.622040959446215,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4572248092454585,
+       "values": [
+        1.4569724476200467,
+        1.4572248092454583
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4569727254249376,
+         "Re_theta": 494.880148907984
+        },
+        {
+         "H": 1.4569726623140224,
+         "Re_theta": 494.88021688643653
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4572249004232267,
+         "Re_theta": 494.2618020198217
+        },
+        {
+         "H": 1.4572676465173244,
+         "Re_theta": 494.13299668333303
+        }
+       ],
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 13.62197459409577,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4572249004232276,
+       "values": [
+        1.4569726623140224,
+        1.4572249004232267
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "sink_flow.H.K2.75e-06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "84acbddce8d0730c4856e5007c93fd706dd4d878",
+    "script": "tools/b1d_rsm_layers.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.4703297087476206,
+         "Re_theta": 457.64041407738415
+        },
+        {
+         "H": 1.4703296931868408,
+         "Re_theta": 457.64042871385175
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.470591850531181,
+         "Re_theta": 457.07872246983953
+        },
+        {
+         "H": 1.4706356180005649,
+         "Re_theta": 456.9628763363639
+        }
+       ],
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 12.419975291634108,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4705918505311815,
+       "values": [
+        1.4703296931868408,
+        1.470591850531181
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.470656617783215,
+         "Re_theta": 456.9392323022805
+        },
+        {
+         "H": 1.4706565297246672,
+         "Re_theta": 456.93931805334245
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.4706726944176822,
+         "Re_theta": 456.90447782792364
+        },
+        {
+         "H": 1.4706679405582348,
+         "Re_theta": 456.9040801387485
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 12.415930397781558,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.4706726944176851,
+       "values": [
+        1.4706565297246672,
+        1.4706726944176822
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 1.6e-06
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk15.logRe6.006",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk60.logRe5.962",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk126.logRe5.970",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk252.logRe5.991",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU.Retau750.kplus75",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU.Retau1000.kplus100",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p05.pt06",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p15.pt26",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "status": "cannot run",
+   "single_code": false,
+   "provenance": {
+    "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+    "script": "tools/b1d_rsm_join.py"
+   },
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      },
+      {
+       "start": 2,
+       "status": "cannot run",
+       "iteration_converged": false,
+       "cannot_run": "no defined form"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -131,22 +131,22 @@ sink_flow.H
 channel.Ub  [U_b+ (bulk velocity in wall units)]  5 rows
   channel.Ub.Re186                                             15.711 w=0.008542 (w_ii)  wall log skip outer 32  cal snr/nn/snr  w_i none  seen True
   channel.Ub.Re547                                             18.401 w=0.009483 (w_ii)  wall log 18 outer 83  cal snr/nn/snr  w_i none  seen True
-  channel.Ub.Re934                                             19.827 w=0.005 (w_iii)  wall log 36 outer 125  cal snr/nn/snr  w_i none  seen True
+  channel.Ub.Re934                                             19.827 w=0.009401 (w_ii)  wall log 36 outer 125  cal snr/nn/snr  w_i none  seen True
   channel.Ub.Re2004                                            21.748 w=0.009987 (w_ii)  wall log 68 outer 227  cal snr/nn/snr  w_i none  seen True
   channel.Ub.Re4179                                            23.523 w=0.007923 (w_ii)  wall log 124 outer 395  cal snr/nn/snr  w_i none  seen True
 
 pipe.Ub  [U_b+ (bulk velocity in wall units)]  6 rows
-  pipe.Ub.Re496                                                17.151 w=0.005 (w_iii)  wall log 11 outer 58  cal snr/nn/snr  w_i none  seen True
-  pipe.Ub.Re1132                                               19.431 w=0.008581 (w_ii)  wall log 27 outer 110  cal snr/nn/snr  w_i none  seen True
-  pipe.Ub.Re1972                                               20.918 w=0.008965 (w_ii)  wall log 45 outer 171  cal snr/nn/snr  w_i none  seen True
-  pipe.Ub.Re3027                                               21.967 w=0.005 (w_iii)  wall log 64 outer 237  cal snr/nn/snr  w_i none  seen True
-  pipe.Ub.Re6008                                               23.719 w=0.005 (w_iii)  wall log 114 outer 406  cal snr/nn/snr  w_i none  seen True
-  pipe.Ub.Re12055                                              25.385 w=0.005 (w_iii)  wall log 224 outer 772  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re496                                                17.151 w=0.007391 (w_ii)  wall log 11 outer 58  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re1132                                               19.431 w=0.00952 (w_ii)  wall log 27 outer 110  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re1972                                               20.918 w=0.01599 (w_ii)  wall log 45 outer 171  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re3027                                               21.967 w=0.01874 (w_ii)  wall log 64 outer 237  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re6008                                               23.719 w=0.01981 (w_ii)  wall log 114 outer 406  cal snr/nn/snr  w_i none  seen True
+  pipe.Ub.Re12055                                              25.385 w=0.0192 (w_ii)  wall log 224 outer 772  cal snr/nn/snr  w_i none  seen True
 
 pipe.lambda_superpipe  [lambda (Darcy friction factor, Superpipe)]  6 rows
-  superpipe.lambda.4af                                       0.019277 w=0.022 (w_i)  wall log 21 outer 17  cal snr/nn/snr  w_i full  seen True
-  superpipe.lambda.8f                                        0.015255 w=0.022 (w_i)  wall log 31 outer 17  cal snr/nn/snr  w_i full  seen True
-  superpipe.lambda.11f                                       0.013223 w=0.03178 (w_ii)  wall log 38 outer 17  cal snr/nn/snr  w_i full  seen True
+  superpipe.lambda.4af                                       0.019277 w=0.02882 (w_ii)  wall log 21 outer 17  cal snr/nn/snr  w_i full  seen True
+  superpipe.lambda.8f                                        0.015255 w=0.03114 (w_ii)  wall log 31 outer 17  cal snr/nn/snr  w_i full  seen True
+  superpipe.lambda.11f                                       0.013223 w=0.03963 (w_ii)  wall log 38 outer 17  cal snr/nn/snr  w_i full  seen True
   superpipe.lambda.14f                                       0.011283 w=0.03885 (w_ii)  wall log 38 outer 17  cal snr/nn/snr  w_i full  seen True
   superpipe.lambda.18f                                      0.0093998 w=0.05492 (w_ii)  wall log 38 outer 17  cal snr/nn/snr  w_i full  seen True
   superpipe.lambda.21f                                      0.0082588 w=0.05496 (w_ii)  wall log 38 outer 17  cal snr/nn/snr  w_i full  seen True
@@ -170,7 +170,7 @@ annulus_axial.Cf_inner  [C_f inner wall]  6 rows
 annulus_axial.Cf_outer  [C_f outer wall]  6 rows
   annulus_axial.Cf_o.alpha0.0244                               0.0069 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
   annulus_axial.Cf_o.alpha0.0476                              0.00708 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  annulus_axial.Cf_o.alpha0.111                               0.00733 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  annulus_axial.Cf_o.alpha0.111                               0.00733 w=0.04966 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
   annulus_axial.Cf_o.alpha0.2                                 0.00755 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
   annulus_axial.Cf_o.alpha0.5                                 0.00788 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
   annulus_axial.Cf_o.alpha0.99                                0.00829 w=0.01465 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
@@ -195,12 +195,12 @@ cp_kkh.Retau_moving  [KKH Re_tau, moving wall]  3 rows
   cp_kkh.Retau_moving.CP3                                        17.7 w=0.1544 (w_c)  moving log skip outer 4  cal snr/nn/snr  w_i not   seen True
 
 cp_corenflos.Retau_fixed  [Corenflos Re_tau (u_tau), fixed wall]  3 rows
-  cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.01 (w_iii)  fixed log skip outer 14  cal snr/nn/snr  w_i not   seen True
+  cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.03917 (w_c)  fixed log skip outer 14  cal snr/nn/snr  w_i not   seen True
   cp_corenflos.Retau_fixed.intermediate_type                   139.59 w=0.01 (w_iii)  fixed log skip outer 16  cal snr/nn/snr  w_i not   seen True
   cp_corenflos.Retau_fixed.couette_type.typcou4                114.84 w=0.01 (w_iii)  fixed log skip outer 11  cal snr/nn/snr  w_i not   seen True
 
 cp_corenflos.Retau_moving  [Corenflos Re_tau (u_tau), moving wall]  2 rows
-  cp_corenflos.Retau_moving.poiseuille_type                     82.17 w=0.01 (w_iii)  moving log skip outer 8  cal snr/nn/snr  w_i not   seen True
+  cp_corenflos.Retau_moving.poiseuille_type                     82.17 w=0.05628 (w_c)  moving log skip outer 8  cal snr/nn/snr  w_i not   seen True
   cp_corenflos.Retau_moving.couette_type.typcou4               114.84 w=0.01 (w_iii)  moving log skip outer 12  cal snr/nn/snr  w_i not   seen True
 
 cp_cpqs.Retau_fpg  [CPQS Re_tau on the FPG wall]  5 rows
@@ -211,7 +211,7 @@ cp_cpqs.Retau_fpg  [CPQS Re_tau on the FPG wall]  5 rows
   cp_cpqs.Retau_fpg.C12000b                                    997.61 w=0.005 (w_iii)  FPG wall log 44 outer 192  cal snr/nn/snr  w_i none  seen True
 
 cp_cheng.Retau_top  [Cheng Re_tau on the friction (top) wall]  2 rows
-  cp_cheng.Retau_top.Re4000                                       304 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  cp_cheng.Retau_top.Re4000                                       304 w=0.008072 (w_ii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
   cp_cheng.Retau_top.Re6000                                       433 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 rotating_channel.Retau_unstable  [Re_tau on the unstable wall]  6 rows
@@ -290,9 +290,9 @@ sink_flow.H  [shape factor H]  3 rows
   sink_flow.H.K2.75e-06                                          1.54 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
 
 == 5. Band summary ==
-w set: {'w_ii': 18, 'w_iii': 78, 'w_i': 6, 'w_c': 4, 'w_i_partial': 2}
+w set: {'w_ii': 27, 'w_i': 4, 'w_iii': 69, 'w_c': 6, 'w_i_partial': 2}
 non-discriminating rows (w > 25% of centre): none
-rows with w_ii > 0: [('channel.Ub.Re186', 0.00854), ('channel.Ub.Re547', 0.00948), ('channel.Ub.Re2004', 0.00999), ('channel.Ub.Re4179', 0.00792), ('pipe.Ub.Re1132', 0.00858), ('pipe.Ub.Re1972', 0.00897), ('superpipe.lambda.8f', 0.01418), ('superpipe.lambda.11f', 0.03178), ('superpipe.lambda.14f', 0.03885), ('superpipe.lambda.18f', 0.05492), ('superpipe.lambda.21f', 0.05496), ('open_channel.Ub.Re181', 0.00516), ('open_channel.Ub.Re541', 0.01174), ('open_channel.Ub.Re994', 0.0095), ('open_channel.Ub.Re1996', 0.00861), ('annulus_axial.Cf_i.alpha0.99', 0.01692), ('annulus_axial.Cf_o.alpha0.99', 0.01465), ('couette.Cf.Re509', 0.00836), ('sink_flow.Re_theta.K1.5e-06', 0.0146), ('sink_flow.Re_theta.K2.5e-06', 0.1787), ('sink_flow.H.K1.5e-06', 0.0068), ('sink_flow.H.K2.5e-06', 0.0132)]
+rows with w_ii > 0: [('channel.Ub.Re186', 0.00854), ('channel.Ub.Re547', 0.00948), ('channel.Ub.Re934', 0.0094), ('channel.Ub.Re2004', 0.00999), ('channel.Ub.Re4179', 0.00792), ('pipe.Ub.Re496', 0.00739), ('pipe.Ub.Re1132', 0.00952), ('pipe.Ub.Re1972', 0.01599), ('pipe.Ub.Re3027', 0.01874), ('pipe.Ub.Re6008', 0.01981), ('pipe.Ub.Re12055', 0.0192), ('superpipe.lambda.4af', 0.02882), ('superpipe.lambda.8f', 0.03114), ('superpipe.lambda.11f', 0.03963), ('superpipe.lambda.14f', 0.03885), ('superpipe.lambda.18f', 0.05492), ('superpipe.lambda.21f', 0.05496), ('open_channel.Ub.Re181', 0.00516), ('open_channel.Ub.Re541', 0.01174), ('open_channel.Ub.Re994', 0.0095), ('open_channel.Ub.Re1996', 0.00861), ('annulus_axial.Cf_i.alpha0.99', 0.01692), ('annulus_axial.Cf_o.alpha0.111', 0.04966), ('annulus_axial.Cf_o.alpha0.5', 0.00907), ('annulus_axial.Cf_o.alpha0.99', 0.01465), ('couette.Cf.Re509', 0.00836), ('cp_cheng.Retau_top.Re4000', 0.00807), ('cp_cheng.Retau_top.Re6000', 0.00048), ('sink_flow.Re_theta.K1.5e-06', 0.0146), ('sink_flow.Re_theta.K2.5e-06', 0.1787), ('sink_flow.H.K1.5e-06', 0.0068), ('sink_flow.H.K2.5e-06', 0.0132)]
 rows with w_i > 0: [('superpipe.lambda.4af', 0.022), ('superpipe.lambda.8f', 0.022), ('superpipe.lambda.11f', 0.022), ('superpipe.lambda.14f', 0.022), ('superpipe.lambda.18f', 0.022), ('superpipe.lambda.21f', 0.022), ('open_channel.Ub.Re181', 0.003), ('open_channel.Ub.Re541', 0.003), ('open_channel.Ub.Re994', 0.003), ('open_channel.Ub.Re1996', 0.003), ('open_channel.Ub.Re3009', 0.003), ('open_channel.Ub.Re6010', 0.003), ('couette.Cf.Re509', 0.00903), ('couette.Cf.Re1033', 0.004), ('couette.Cf.Re1975', 0.004), ('rotating_pipe.lambda.Re0_3020.16.N0.25.case31', 0.0074), ('rotating_pipe.lambda.Re0_3020.16.N0.5.case32', 0.0054), ('rotating_pipe.lambda.Re0_3020.16.N1.case33', 0.0108), ('rotating_pipe.lambda.Re0_3020.16.N2.case34', 0.006), ('rotating_pipe.lambda.Re0_3020.16.N4.case35', 0.0146), ('rough_channel.dU.Retau750.kplus75', 0.79861), ('rough_channel.dU.Retau1000.kplus100', 0.88954)]
 near-miss matches (independent reference within 2.5% of the row parameter but not within 2%):
    annulus_axial.Cf_i.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away

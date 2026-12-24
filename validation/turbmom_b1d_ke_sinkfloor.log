@@ -1,0 +1,14 @@
+Launder-Sharma sink flow: floors [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:35d4c7e3be909a8e]
+k floor 1e-12  omega floor 1e-07  start 1: Re_theta 442.48812 (+0.0e+00 %)  H 1.5575801 (+0.0e+00 %)
+k floor 1e-12  omega floor 1e-07  start 10: Re_theta 442.48812 (-5.6e-14 %)  H 1.5575801 (+0.0e+00 %)
+k floor 1e-14  omega floor 1e-07  start 1: no converged solution
+k floor 1e-14  omega floor 1e-07  start 10: Re_theta 442.48811 (-2.6e-06 %)  H 1.5575801 (+1.8e-06 %)
+k floor 1e-10  omega floor 1e-07  start 1: Re_theta 442.48817 (+1.1e-05 %)  H 1.55758 (-7.4e-06 %)
+k floor 1e-10  omega floor 1e-07  start 10: Re_theta 442.48817 (+1.1e-05 %)  H 1.55758 (-7.4e-06 %)
+k floor 1e-12  omega floor 1e-08  start 1: Re_theta 442.48812 (+9.2e-09 %)  H 1.5575801 (-5.8e-09 %)
+k floor 1e-12  omega floor 1e-08  start 10: Re_theta 442.48812 (+9.2e-09 %)  H 1.5575801 (-5.8e-09 %)
+k floor 1e-12  omega floor 1e-06  start 1: Re_theta 442.48812 (-9.2e-08 %)  H 1.5575801 (+5.8e-08 %)
+k floor 1e-12  omega floor 1e-06  start 10: Re_theta 442.48812 (-9.2e-08 %)  H 1.5575801 (+5.8e-08 %)
+sink: accepted ambient level (start 1, start 2): [1, 1]
+sink_x: accepted ambient level (start 1, start 2): [1, 1]
+sink_hi: accepted ambient level (start 1, start 2): [1, 1]

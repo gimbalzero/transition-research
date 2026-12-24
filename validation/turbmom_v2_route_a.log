@@ -1,0 +1,26 @@
+1. unknowns 5, left free by the exact conditions: 1; conditions met to 2.7e-15
+   g3 = 0.8000 and 0.8000 (exact 0.8); g4 = 3.4286 -1.2857 g5
+   the published one-number form (LRR) lies on this line: C2 0.4: g4 1.745 g5 1.309 (line 1.745), C2 0.52: g4 1.942 g5 1.156 (line 1.942)
+   the published SSG and elliptic-blending pair g4 1.25, g5 0.40 does not: the line asks for g4 2.91
+
+2. Rapid limit of rotating shear. Exact, stream-invariant eddies: grow for -1 < R < 0, fastest at -0.50, energy at rate 1.00 S
+   elliptic blending, SSG pair  g4 1.250 g5 0.400: grows for -0.75 < R < -0.13, middle -0.44, fastest at -0.44, rate 0.56 S
+   LRR C2 0.40                  g4 1.745 g5 1.309: grows for -0.64 < R < +0.13, middle -0.26, fastest at -0.26, rate 0.52 S
+   LRR C2 0.52                  g4 1.942 g5 1.156: grows for -0.66 < R < +0.07, middle -0.30, fastest at -0.30, rate 0.52 S
+   along the exact line, middle of the growing range for g5 = 0.2: -0.47, 0.6: -0.41, 1.0: -0.33, 1.4: -0.23, 1.8: -0.09
+   no point of the line is symmetric about -1/2 for g5 between 0 and 2.6
+
+   Omega part of the u_theta u_z source that the pressure cancels in the pipe is g5/4: SSG pair 0.10, LRR 0.33 and 0.29; long eddies need 1
+   the whole source, azimuthal shear A in it, at N = 1 where A is 0.31 of 2 Omega + A: g5/4 + 0.31 g4/4 = SSG pair 0.20, LRR C2 0.40 0.46, LRR C2 0.52 0.44; measured about 0.95 to 1.05
+
+   With the slow term: rotations at which homogeneous shear keeps a turbulent equilibrium, P/eps = (Ce2 - 1)/(Ce1 - 1) = 1.886 (Ce1 1.44, Ce2 1.83)
+   sign: R > 0 is the stabilised side, R = -1 zero absolute vorticity. Exact linear instability: -1 < R < 0
+   elliptic blending / SSG (record: -1.04 to +0.15)  : -1.02 to +0.12, width 1.14
+   LRR C1 1.5, C2 0.40                               : -0.68 to +0.16, width 0.84
+   LRR C1 1.8, C2 0.52                               : -0.72 to +0.12, width 0.84
+   along the exact line, g1 3.4: g5 0.0: -0.86 to -0.14; g5 0.4: -0.80 to -0.08; g5 0.8: -0.74 to +0.00; g5 1.2: -0.70 to +0.14; g5 1.6: -0.68 to +0.34
+
+3. Can the listed flows tell the constants apart? Columns g1, g1*, g3*, g4, g5 in the 11, 22, 12 balances (g3 = 0.8 held), measured states
+   shear alone         : 3 equations, 5 constants, rank 3, smallest over largest singular value 0.0000
+   shear and log layer : 6 equations, 5 constants, rank 5, smallest over largest singular value 0.0170
+   on the exact line with one return constant (g1, g5): 6 equations, 2 constants, smallest over largest 0.83

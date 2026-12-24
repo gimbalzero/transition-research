@@ -1,0 +1,20 @@
+series A, start as printed: spectrum peak at k 8.7, 94073 waves
+   S t    2: b11 b22 b12 +0.138 -0.165 -0.169;  standard deviation between random starts x 1000: 2.9 2.0 1.8
+   S t    4: b11 b22 b12 +0.305 -0.265 -0.153;  standard deviation between random starts x 1000: 3.7 1.8 1.5
+   S t    8: b11 b22 b12 +0.463 -0.312 -0.094;  standard deviation between random starts x 1000: 4.8 1.6 1.5
+   S t   12: b11 b22 b12 +0.522 -0.322 -0.065;  standard deviation between random starts x 1000: 5.5 1.7 1.8
+series A, eddies twice as large (a stand-in for their growth, or half the box): spectrum peak at k 4.4, 11938 waves
+   S t    2: b11 b22 b12 +0.137 -0.165 -0.169;  standard deviation between random starts x 1000: 8.3 5.7 5.1
+   S t    4: b11 b22 b12 +0.305 -0.264 -0.153;  standard deviation between random starts x 1000: 10.6 5.6 4.3
+   S t    8: b11 b22 b12 +0.463 -0.308 -0.094;  standard deviation between random starts x 1000: 13.5 6.6 4.8
+   S t   12: b11 b22 b12 +0.521 -0.324 -0.059;  standard deviation between random starts x 1000: 14.9 2.4 2.9
+series B, start as printed: spectrum peak at k 12.9, 304011 waves
+   S t    2: b11 b22 b12 +0.138 -0.165 -0.169;  standard deviation between random starts x 1000: 1.7 1.1 1.0
+   S t    4: b11 b22 b12 +0.305 -0.265 -0.153;  standard deviation between random starts x 1000: 2.1 1.0 0.9
+   S t    8: b11 b22 b12 +0.463 -0.312 -0.094;  standard deviation between random starts x 1000: 2.7 0.8 0.9
+   S t   12: b11 b22 b12 +0.522 -0.323 -0.065;  standard deviation between random starts x 1000: 3.2 0.8 0.9
+series B, eddies twice as large (a stand-in for their growth, or half the box): spectrum peak at k 6.5, 38079 waves
+   S t    2: b11 b22 b12 +0.138 -0.165 -0.169;  standard deviation between random starts x 1000: 4.7 3.2 2.9
+   S t    4: b11 b22 b12 +0.305 -0.265 -0.153;  standard deviation between random starts x 1000: 5.9 2.9 2.4
+   S t    8: b11 b22 b12 +0.464 -0.311 -0.094;  standard deviation between random starts x 1000: 7.5 2.9 2.6
+   S t   12: b11 b22 b12 +0.522 -0.321 -0.066;  standard deviation between random starts x 1000: 9.0 3.2 2.9

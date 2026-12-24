@@ -1,0 +1,5 @@
+40 sets each, errors as on the page. Penalty limit 7.81, chi2/dof limit 1.3. MISFIT with 1/Re, with 1/Re^2
+   one law, SSG   penalty (1/Re)  0.6 to  6.5, median  1.7;  (1/Re^2)  0.4 to  8.5;  MISFIT in both 1, in one 0, in neither 39
+   one law, LRR   penalty (1/Re)  0.2 to  6.8, median  1.5;  (1/Re^2)  0.2 to  7.3;  MISFIT in both 1, in one 0, in neither 39
+   LRR, fast SSG  penalty (1/Re)  4.3 to 25.5, median 12.1;  (1/Re^2)  5.3 to 29.5;  MISFIT in both 35, in one 1, in neither 4
+   SSG, fast LRR  penalty (1/Re)  4.3 to 25.5, median 13.6;  (1/Re^2)  4.7 to 30.0;  MISFIT in both 36, in one 2, in neither 2

@@ -1,0 +1,235 @@
+{
+ "format": "b1d-record-1",
+ "model": "sa",
+ "provenance": {
+  "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "rough_channel.dU_trans.grit.Retau180.kplus15": {
+   "failed_checks": [],
+   "finer_grids": {
+    "dU": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       1.8468377316384803,
+       1.8486695941205475,
+       1.8491194152799189,
+       1.8492311346960832,
+       1.8492589535906454
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       1.8468377316387965,
+       1.8486695941205227,
+       1.8491194152799295,
+       1.8492311346960655,
+       1.8492589535904855
+      ]
+     }
+    ],
+    "rough": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       16.61473427293048,
+       16.61599431053594,
+       16.616320926800167,
+       16.616404129061632,
+       16.616424806072935
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       16.614734272930328,
+       16.615994310535957,
+       16.616320926800185,
+       16.616404129061614,
+       16.616424806073155
+      ]
+     }
+    ],
+    "smooth": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       18.46157200456896,
+       18.464663904656486,
+       18.465440342080086,
+       18.465635263757715,
+       18.46568375966358
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       18.461572004569124,
+       18.46466390465648,
+       18.465440342080115,
+       18.46563526375768,
+       18.46568375966364
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "newton_correction": {
+    "rough": 5.0471666826316885e-09,
+    "smooth": 1.1404415744862079e-08
+   },
+   "newton_shift": {
+    "rough": 0.0,
+    "smooth": 0.0
+   },
+   "solves": {
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.98457605986449,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.61632092509052,
+       "values": [
+        16.61599431053594,
+        16.616320926800167
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.984576059864482,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 16.6163209250905,
+       "values": [
+        16.615994310535957,
+        16.616320926800185
+       ]
+      }
+     ]
+    },
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.920844439681103,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.465440342207888,
+       "values": [
+        18.464663904656486,
+        18.465440342080086
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 15.92084443968095,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 18.46544034220789,
+       "values": [
+        18.46466390465648,
+        18.465440342080115
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 2.12,
+   "w": 0.3
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T13:19:40+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "34559957053a",
+  "start": "2026-12-22T13:19:38+00:00"
+ },
+ "solver": "wall"
+}

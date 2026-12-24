@@ -1,0 +1,12 @@
+base    uniform        growth -2.202  coefficient over simulated 0.919 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 3.50 (max 1.5)  FAILS
+base    local k-eps    growth -2.202  coefficient over simulated 0.911 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 1.40 (max 1.5)  holds
+base    wall distance  growth -2.202  coefficient over simulated 0.882 (0.67 to 1.5)  its spread over the band 1.03 (max 1.35)  spread of u_r u_z / r 1.53 (max 1.5)  FAILS
+waves   uniform        growth -2.202  coefficient over simulated 0.918 (0.67 to 1.5)  its spread over the band 1.08 (max 1.35)  spread of u_r u_z / r 3.51 (max 1.5)  FAILS
+waves   local k-eps    growth -2.202  coefficient over simulated 0.912 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 1.40 (max 1.5)  holds
+waves   wall distance  growth -2.202  coefficient over simulated 0.888 (0.67 to 1.5)  its spread over the band 1.04 (max 1.35)  spread of u_r u_z / r 1.54 (max 1.5)  FAILS
+small   uniform        growth -2.208  coefficient over simulated 0.890 (0.67 to 1.5)  its spread over the band 1.08 (max 1.35)  spread of u_r u_z / r 3.31 (max 1.5)  FAILS
+small   local k-eps    growth -2.208  coefficient over simulated 0.892 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 1.28 (max 1.5)  holds
+small   wall distance  growth -2.208  coefficient over simulated 0.881 (0.67 to 1.5)  its spread over the band 1.05 (max 1.35)  spread of u_r u_z / r 1.39 (max 1.5)  holds
+radial  uniform        growth -2.202  coefficient over simulated 0.918 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 3.68 (max 1.5)  FAILS
+radial  local k-eps    growth -2.202  coefficient over simulated 0.911 (0.67 to 1.5)  its spread over the band 1.09 (max 1.35)  spread of u_r u_z / r 1.42 (max 1.5)  holds
+radial  wall distance  growth -2.202  coefficient over simulated 0.881 (0.67 to 1.5)  its spread over the band 1.04 (max 1.35)  spread of u_r u_z / r 1.56 (max 1.5)  FAILS

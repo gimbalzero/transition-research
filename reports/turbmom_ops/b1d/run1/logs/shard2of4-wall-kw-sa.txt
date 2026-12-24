@@ -1,0 +1,50 @@
+commit f093d80; cmd: /home/user/transition-research/.venv/bin/python3 /tmp/claude-0/s/755704392552/scratchpad/wt_launch/tools/b1d_run_rows.py shard --shard 2/4 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run/m1 --wall-root /tmp/claude-0/s/755704392552/scratchpad/b1d-wall --free-root /tmp/claude-0/s/755704392552/scratchpad/wt_launch --machine 1/1 --ledger /tmp/claude-0/s/755704392552/scratchpad/wt_launch/reports/turbmom_ops/b1d/runs.jsonl --run-rows --model sa kw --wall-only --repeat-of 110057307d49 --reason solved by accident before the scored run; env: OMP_NUM_THREADS=1 
+kw wall 000: written
+kw wall 002: written
+kw wall 004: written
+kw wall 006: written
+kw wall 008: written
+kw wall 010: written
+kw wall 012: written
+kw wall 014: written
+kw wall 016: written
+kw wall 018: written
+kw wall 020: written
+kw wall 022: written
+kw wall 024: written
+kw wall 026: written
+kw wall 028: written
+kw wall 030: written
+kw wall 032: written
+kw wall 034: written
+kw wall 036: written
+kw wall 038: written
+kw wall 040: written
+kw wall 042: written
+kw wall 044: written
+kw wall 046: written
+kw wall 048: written
+kw wall 050: written
+kw wall 052: written
+kw wall 054: written
+kw wall 056: written
+kw wall 058: written
+kw wall 060: written
+kw wall 062: written
+kw wall 064: written
+kw wall 066: written
+kw wall 068: written
+kw wall 070: written
+kw wall 072: written
+kw wall 074: written
+kw wall 076: written
+kw wall 078: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:327: RuntimeWarning: overflow encountered in divide
+  Xd = 0.125 * rho / om * np.maximum(dk * dp if su.ks else -2 * dk * dp / p**3, 0.0)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+kw wall 080: written
+kw wall 082: written
+kw wall 084: written
+kw wall 086: written
+DONE exit 0

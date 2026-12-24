@@ -1,0 +1,434 @@
+B1D replay of the wall parts of scored runs 1 and 2: bit-for-bit match and scaled residual (criterion 1e-04) [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2]
+sa    0 bit for bit  solves  12 largest 1.6e-05 (finer, n 3200)  channel.Ub.Re186
+sa    1 bit for bit  solves  12 largest 9.7e-06 (finer, n 3200)  channel.Ub.Re547
+sa    2 bit for bit  solves  12 largest 7.9e-06 (finer, n 1600)  channel.Ub.Re934
+sa    3 bit for bit  solves  12 largest 7.3e-06 (finer, n 1600)  channel.Ub.Re2004
+sa    4 bit for bit  solves  12 largest 6.5e-06 (finer, n 1600)  channel.Ub.Re4179
+sa    5 bit for bit  solves  12 largest 3.6e-07 (finer, n 800)  pipe.Ub.Re496
+sa    6 bit for bit  solves  12 largest 1.2e-06 (finer, n 3200)  pipe.Ub.Re1132
+sa    7 bit for bit  solves  12 largest 1.3e-06 (finer, n 3200)  pipe.Ub.Re1972
+sa    8 bit for bit  solves  12 largest 1.2e-06 (finer, n 3200)  pipe.Ub.Re3027
+sa    9 bit for bit  solves  12 largest 9.7e-07 (finer, n 3200)  pipe.Ub.Re6008
+sa   10 bit for bit  solves  12 largest 7.1e-07 (finer, n 3200)  pipe.Ub.Re12055
+sa   11 bit for bit  solves  12 largest 1.2e-06 (finer, n 3200)  superpipe.lambda.4af
+sa   12 bit for bit  solves  12 largest 1.0e-06 (finer, n 3200)  superpipe.lambda.8f
+sa   13 bit for bit  solves  10 largest 7.2e-07 (finer, n 3200)  superpipe.lambda.11f
+sa   14 bit for bit  solves  10 largest 1.6e-07 (finer, n 3200)  superpipe.lambda.14f
+sa   15 bit for bit  solves  10 largest 2.0e-07 (finer, n 3200)  superpipe.lambda.18f
+sa   16 bit for bit  solves  10 largest 2.1e-07 (finer, n 3200)  superpipe.lambda.21f
+sa   17 bit for bit  solves  12 largest 4.7e-06 (finer, n 3200)  open_channel.Ub.Re181
+sa   18 bit for bit  solves  12 largest 1.8e-06 (finer, n 3200)  open_channel.Ub.Re541
+sa   19 bit for bit  solves  12 largest 1.0e-06 (finer, n 3200)  open_channel.Ub.Re994
+sa   20 bit for bit  solves  12 largest 4.7e-07 (finer, n 3200)  open_channel.Ub.Re1996
+sa   21 bit for bit  solves  12 largest 2.0e-07 (finer, n 3200)  open_channel.Ub.Re3009
+sa   22 bit for bit  solves  12 largest 9.2e-08 (finer, n 3200)  open_channel.Ub.Re6010
+sa   23 bit for bit  solves  12 largest 5.1e-07 (finer, n 3200)  annulus_axial.Cf_i.alpha0.0244 annulus_axial.Cf_o.alpha0.0244
+sa   24 bit for bit  solves  12 largest 4.7e-08 (finer, n 1600)  annulus_axial.Cf_i.alpha0.0476 annulus_axial.Cf_o.alpha0.0476
+sa   25 bit for bit  solves  12 largest 6.4e-08 (finer, n 1600)  annulus_axial.Cf_i.alpha0.111 annulus_axial.Cf_o.alpha0.111
+sa   26 bit for bit  solves  12 largest 1.3e-06 (finer, n 3200)  annulus_axial.Cf_i.alpha0.2 annulus_axial.Cf_o.alpha0.2
+sa   27 bit for bit  solves  12 largest 2.9e-06 (finer, n 3200)  annulus_axial.Cf_i.alpha0.5 annulus_axial.Cf_o.alpha0.5
+sa   28 bit for bit  solves  12 largest 3.4e-06 (finer, n 3200)  annulus_axial.Cf_i.alpha0.99 annulus_axial.Cf_o.alpha0.99
+sa   29 bit for bit  solves  12 largest 4.0e-11 (accepted, n 200)  couette.Cf.Re170
+sa   30 bit for bit  solves  12 largest 1.9e-08 (finer, n 3200)  couette.Cf.Re258
+sa   31 bit for bit  solves  12 largest 1.9e-10 (accepted, n 400)  couette.Cf.Re509
+sa   32 bit for bit  solves  12 largest 1.5e-09 (finer, n 1600)  couette.Cf.Re989
+sa   33 bit for bit  solves  12 largest 1.6e-09 (finer, n 1600)  couette.Cf.Re1033
+sa   34 bit for bit  solves  12 largest 3.3e-09 (finer, n 1600)  couette.Cf.Re1975
+sa   35 bit for bit  solves  12 largest 1.2e-06 (finer, n 3200)  cp_kkh.Retau_fixed.CP1 cp_kkh.Retau_moving.CP1
+sa   36 bit for bit  solves  12 largest 4.2e-08 (finer, n 3200)  cp_kkh.Retau_fixed.CP2 cp_kkh.Retau_moving.CP2
+sa   37 bit for bit  solves  14 largest 4.6e-08 (finer, n 3200)  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+sa   38 bit for bit  solves  12 largest 2.4e-08 (finer, n 800)  cp_corenflos.Retau_fixed.poiseuille_type cp_corenflos.Retau_moving.poiseuille_type
+sa   39 bit for bit  solves  12 largest 8.3e-08 (finer, n 1600)  cp_corenflos.Retau_fixed.intermediate_type
+sa   40 bit for bit  solves  12 largest 5.0e-09 (finer, n 1600)  cp_corenflos.Retau_fixed.couette_type.typcou4 cp_corenflos.Retau_moving.couette_type.typcou4
+sa   41 bit for bit  solves  12 largest 1.3e-08 (finer, n 800)  cp_cpqs.Retau_fpg.C3000a
+sa   42 bit for bit  solves  12 largest 1.8e-08 (finer, n 3200)  cp_cpqs.Retau_fpg.C6000a
+sa   43 bit for bit  solves  12 largest 5.7e-09 (finer, n 1600)  cp_cpqs.Retau_fpg.C6000b
+sa   44 bit for bit  solves  12 largest 1.2e-08 (finer, n 1600)  cp_cpqs.Retau_fpg.C12000a
+sa   45 bit for bit  solves  12 largest 8.9e-09 (finer, n 1600)  cp_cpqs.Retau_fpg.C12000b
+sa   46 bit for bit  solves  12 largest 2.8e-08 (finer, n 3200)  cp_cheng.Retau_top.Re4000
+sa   47 bit for bit  solves  12 largest 1.1e-07 (finer, n 3200)  cp_cheng.Retau_top.Re6000
+sa   48 bit for bit  solves  16 largest 1.1e-06 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.45 rotating_channel.Retau_stable.Reb31600.Ro0.45
+sa   49 bit for bit  solves  16 largest 2.8e-06 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.9 rotating_channel.Retau_stable.Reb31600.Ro0.9
+sa   50 bit for bit  solves  16 largest 2.2e-07 (finer, n 1600)  rotating_channel.Retau_unstable.Reb31600.Ro1.2 rotating_channel.Retau_stable.Reb31600.Ro1.2
+sa   51 bit for bit  solves  14 largest 4.7e-07 (finer, n 1600)  rotating_channel.Retau_unstable.Reb30000.Ro1.5 rotating_channel.Retau_stable.Reb30000.Ro1.5
+sa   52 bit for bit  solves  16 largest 1.2e-06 (finer, n 3200)  rotating_channel.Retau_unstable.Reb30000.Ro2.1 rotating_channel.Retau_stable.Reb30000.Ro2.1
+sa   53 bit for bit  solves  15 largest 1.5e-06 (finer, n 3200)  rotating_channel.Retau_unstable.Reb30000.Ro2.7 rotating_channel.Retau_stable.Reb30000.Ro2.7
+sa   54 bit for bit  solves  15 largest 1.4e-06 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+sa   55 bit for bit  solves  16 largest 1.6e-06 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
+sa   56 bit for bit  solves  14 largest 1.0e+00 (side, n 800)  rotating_pipe.lambda.Re0_3020.16.N1.case33
+sa   57 bit for bit  solves  14 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N2.case34
+sa   58 bit for bit  solves  14 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N4.case35
+sa   59 bit for bit  solves  10 largest 6.4e-08 (finer, n 1600)  curved_channel.Cf_convex.R10.Re87000 curved_channel.Cf_concave.R10.Re87000
+sa   60 bit for bit  solves  10 largest 5.8e-08 (finer, n 1600)  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
+sa   61 bit for bit  solves  10 largest 1.4e-08 (accepted, n 800)  curved_channel.Cf_convex.R3.Re87000 curved_channel.Cf_concave.R3.Re87000
+sa   62 bit for bit  solves  10 largest 6.5e-08 (finer, n 1600)  curved_channel.Cf_convex.R40.5.Re87000 curved_channel.Cf_concave.R40.5.Re87000
+sa   63 bit for bit  solves  10 largest 4.1e-07 (finer, n 3200)  curved_channel.Cf_convex.R6.Re87000 curved_channel.Cf_concave.R6.Re87000
+sa   64 bit for bit  solves  14 largest 1.3e-07 (finer, n 1600)  injection.Cf_blown injection.Cf_suction
+sa   65 bit for bit  solves  12 largest 1.3e-08 (finer, n 1600)  rough_pipe.lambda.rk15.logRe6.006
+sa   66 bit for bit  solves  12 largest 6.8e-07 (finer, n 3200)  rough_pipe.lambda.rk30.6.logRe6.000
+sa   67 bit for bit  solves  12 largest 3.7e-07 (finer, n 3200)  rough_pipe.lambda.rk60.logRe5.962
+sa   68 bit for bit  solves  12 largest 1.2e-07 (finer, n 1600)  rough_pipe.lambda.rk126.logRe5.970
+sa   69 bit for bit  solves  12 largest 4.3e-07 (finer, n 1600)  rough_pipe.lambda.rk252.logRe5.991
+sa   70 bit for bit  solves  24 largest 8.6e-06 (finer, n 3200)  rough_channel.dU.Retau750.kplus75
+sa   71 bit for bit  solves  24 largest 8.0e-06 (finer, n 1600)  rough_channel.dU.Retau1000.kplus100
+sa   72 bit for bit  solves  12 largest 3.9e-06 (finer, n 3200)  compressible_channel.Cf.CH15A
+sa   73 bit for bit  solves  12 largest 1.1e-06 (finer, n 3200)  compressible_channel.Cf.CH15B
+sa   74 bit for bit  solves  12 largest 9.4e-07 (finer, n 3200)  compressible_channel.Cf.CH15C
+sa   75 bit for bit  solves  12 largest 1.2e-05 (finer, n 3200)  compressible_channel.Cf.CH3
+sa   76 bit for bit  solves  12 largest 1.6e-05 (finer, n 3200)  compressible_pipe.Cf.P15A
+sa   77 bit for bit  solves  12 largest 3.3e-06 (finer, n 3200)  compressible_pipe.Cf.P15B
+sa   78 bit for bit  solves  12 largest 1.3e-06 (finer, n 3200)  compressible_pipe.Cf.P15C
+sa   79 bit for bit  solves  24 largest 1.5e-07 (finer, n 3200)  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+sa   80 bit for bit  solves  24 largest 1.5e-07 (finer, n 3200)  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+sa   81 bit for bit  solves  24 largest 1.4e-07 (finer, n 3200)  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+sa   82 bit for bit  solves  16 largest 7.7e-06 (accepted, n 1600)  rough_channel.dU_trans.barros_p05.pt06
+sa   83 bit for bit  solves  16 largest 6.4e-06 (accepted, n 1600)  rough_channel.dU_trans.barros_p15.pt26
+sa   84 bit for bit  solves  20 largest 3.7e-05 (finer, n 3200)  rough_channel.dU_trans.grit.Retau180.kplus15
+sa   85 bit for bit  solves  24 largest 6.6e-05 (finer, n 3200)  rough_channel.dU_trans.graphite.Retau90.kplus15
+sa   86 bit for bit  solves  24 largest 2.6e-05 (finer, n 3200)  rough_channel.dU_trans.grit.Retau240.kplus40
+sa   87 bit for bit  solves  24 largest 2.6e-05 (finer, n 3200)  rough_channel.dU_trans.graphite.Retau240.kplus40
+kw    0 bit for bit  solves  12 largest 2.9e-10 (accepted, n 200)  channel.Ub.Re186
+kw    1 bit for bit  solves  12 largest 9.8e-11 (accepted, n 400)  channel.Ub.Re547
+kw    2 bit for bit  solves  12 largest 1.1e-08 (finer, n 3200)  channel.Ub.Re934
+kw    3 bit for bit  solves  12 largest 9.5e-11 (accepted, n 400)  channel.Ub.Re2004
+kw    4 bit for bit  solves  12 largest 8.9e-11 (accepted, n 400)  channel.Ub.Re4179
+kw    5 bit for bit  solves  12 largest 1.2e-08 (finer, n 3200)  pipe.Ub.Re496
+kw    6 bit for bit  solves  12 largest 1.6e-08 (finer, n 3200)  pipe.Ub.Re1132
+kw    7 bit for bit  solves  12 largest 1.8e-08 (finer, n 3200)  pipe.Ub.Re1972
+kw    8 bit for bit  solves  12 largest 3.8e-07 (finer, n 3200)  pipe.Ub.Re3027
+kw    9 bit for bit  solves  12 largest 2.1e-08 (finer, n 3200)  pipe.Ub.Re6008
+kw   10 bit for bit  solves  12 largest 2.2e-08 (finer, n 3200)  pipe.Ub.Re12055
+kw   11 bit for bit  solves  12 largest 1.8e-08 (finer, n 3200)  superpipe.lambda.4af
+kw   12 bit for bit  solves  12 largest 4.5e-07 (finer, n 3200)  superpipe.lambda.8f
+kw   13 bit for bit  solves  12 largest 9.2e-07 (finer, n 3200)  superpipe.lambda.11f
+kw   14 bit for bit  solves  12 largest 2.6e-07 (finer, n 1600)  superpipe.lambda.14f
+kw   15 bit for bit  solves  12 largest 2.4e-09 (finer, n 1600)  superpipe.lambda.18f
+kw   16 bit for bit  solves  12 largest 3.2e-09 (finer, n 3200)  superpipe.lambda.21f
+kw   17 bit for bit  solves  12 largest 9.6e-09 (finer, n 3200)  open_channel.Ub.Re181
+kw   18 bit for bit  solves  12 largest 9.3e-09 (finer, n 1600)  open_channel.Ub.Re541
+kw   19 bit for bit  solves  12 largest 5.1e-13 (finer, n 1600)  open_channel.Ub.Re994
+kw   20 bit for bit  solves  12 largest 2.6e-08 (finer, n 3200)  open_channel.Ub.Re1996
+kw   21 bit for bit  solves  12 largest 2.7e-08 (finer, n 3200)  open_channel.Ub.Re3009
+kw   22 bit for bit  solves  12 largest 1.4e-09 (finer, n 1600)  open_channel.Ub.Re6010
+kw   23 bit for bit  solves  12 largest 6.5e-11 (finer, n 3200)  annulus_axial.Cf_i.alpha0.0244 annulus_axial.Cf_o.alpha0.0244
+kw   24 bit for bit  solves  12 largest 1.1e-12 (finer, n 1600)  annulus_axial.Cf_i.alpha0.0476 annulus_axial.Cf_o.alpha0.0476
+kw   25 bit for bit  solves  12 largest 1.0e-11 (finer, n 3200)  annulus_axial.Cf_i.alpha0.111 annulus_axial.Cf_o.alpha0.111
+kw   26 bit for bit  solves  12 largest 1.1e-11 (finer, n 3200)  annulus_axial.Cf_i.alpha0.2 annulus_axial.Cf_o.alpha0.2
+kw   27 bit for bit  solves  12 largest 4.4e-12 (finer, n 3200)  annulus_axial.Cf_i.alpha0.5 annulus_axial.Cf_o.alpha0.5
+kw   28 bit for bit  solves  12 largest 1.2e-11 (finer, n 3200)  annulus_axial.Cf_i.alpha0.99 annulus_axial.Cf_o.alpha0.99
+kw   29 bit for bit  solves  12 largest 2.5e-13 (finer, n 3200)  couette.Cf.Re170
+kw   30 bit for bit  solves  12 largest 5.0e-11 (accepted, n 200)  couette.Cf.Re258
+kw   31 bit for bit  solves  12 largest 7.2e-13 (finer, n 3200)  couette.Cf.Re509
+kw   32 bit for bit  solves  12 largest 6.5e-12 (finer, n 3200)  couette.Cf.Re989
+kw   33 bit for bit  solves  12 largest 6.9e-12 (finer, n 3200)  couette.Cf.Re1033
+kw   34 bit for bit  solves  12 largest 2.1e-12 (finer, n 1600)  couette.Cf.Re1975
+kw   35 bit for bit  solves  12 largest 2.8e-09 (finer, n 3200)  cp_kkh.Retau_fixed.CP1 cp_kkh.Retau_moving.CP1
+kw   36 bit for bit  solves  12 largest 4.5e-09 (finer, n 800)  cp_kkh.Retau_fixed.CP2 cp_kkh.Retau_moving.CP2
+kw   37 bit for bit  solves   9 largest 1.3e-10 (accepted, n 800)  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+kw   38 bit for bit  solves  12 largest 3.8e-11 (accepted, n 200)  cp_corenflos.Retau_fixed.poiseuille_type cp_corenflos.Retau_moving.poiseuille_type
+kw   39 bit for bit  solves  12 largest 4.9e-11 (accepted, n 200)  cp_corenflos.Retau_fixed.intermediate_type
+kw   40 bit for bit  solves  12 largest 6.5e-11 (accepted, n 200)  cp_corenflos.Retau_fixed.couette_type.typcou4 cp_corenflos.Retau_moving.couette_type.typcou4
+kw   41 bit for bit  solves  12 largest 6.5e-11 (accepted, n 200)  cp_cpqs.Retau_fpg.C3000a
+kw   42 bit for bit  solves  12 largest 2.0e-10 (finer, n 800)  cp_cpqs.Retau_fpg.C6000a
+kw   43 bit for bit  solves  12 largest 1.1e-07 (finer, n 3200)  cp_cpqs.Retau_fpg.C6000b
+kw   44 bit for bit  solves  12 largest 4.1e-10 (finer, n 800)  cp_cpqs.Retau_fpg.C12000a
+kw   45 bit for bit  solves  12 largest 5.3e-10 (finer, n 800)  cp_cpqs.Retau_fpg.C12000b
+kw   46 bit for bit  solves  12 largest 3.7e-08 (finer, n 3200)  cp_cheng.Retau_top.Re4000
+kw   47 bit for bit  solves  12 largest 1.1e-09 (finer, n 3200)  cp_cheng.Retau_top.Re6000
+kw   48 bit for bit  solves  15 largest 3.9e-12 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.45 rotating_channel.Retau_stable.Reb31600.Ro0.45
+kw   49 bit for bit  solves  15 largest 6.5e-08 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.9 rotating_channel.Retau_stable.Reb31600.Ro0.9
+kw   50 bit for bit  solves  16 largest 2.2e-16 (accepted, n 400)  rotating_channel.Retau_unstable.Reb31600.Ro1.2 rotating_channel.Retau_stable.Reb31600.Ro1.2
+kw   51 bit for bit  solves  14 largest 2.2e-16 (accepted, n 800)  rotating_channel.Retau_unstable.Reb30000.Ro1.5 rotating_channel.Retau_stable.Reb30000.Ro1.5
+kw   52 bit for bit  solves  14 largest 6.0e-11 (side, n 200)  rotating_channel.Retau_unstable.Reb30000.Ro2.1 rotating_channel.Retau_stable.Reb30000.Ro2.1
+kw   53 bit for bit  solves  14 largest 3.1e-09 (finer, n 3200)  rotating_channel.Retau_unstable.Reb30000.Ro2.7 rotating_channel.Retau_stable.Reb30000.Ro2.7
+kw   54 bit for bit  solves  15 largest 2.2e-08 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+kw   55 bit for bit  solves  15 largest 7.4e-08 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
+kw   56 bit for bit  solves  15 largest 2.5e-08 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N1.case33
+kw   57 bit for bit  solves  15 largest 2.9e-09 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N2.case34
+kw   58 bit for bit  solves  15 largest 4.4e-09 (finer, n 3200)  rotating_pipe.lambda.Re0_3020.16.N4.case35
+kw   59 bit for bit  solves  10 largest 5.2e-10 (finer, n 3200)  curved_channel.Cf_convex.R10.Re87000 curved_channel.Cf_concave.R10.Re87000
+kw   60 bit for bit  solves  10 largest 4.6e-11 (finer, n 3200)  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
+kw   61 bit for bit  solves  10 largest 2.0e-11 (finer, n 3200)  curved_channel.Cf_convex.R3.Re87000 curved_channel.Cf_concave.R3.Re87000
+kw   62 bit for bit  solves  10 largest 8.2e-11 (finer, n 3200)  curved_channel.Cf_convex.R40.5.Re87000 curved_channel.Cf_concave.R40.5.Re87000
+kw   63 bit for bit  solves  10 largest 1.9e-09 (finer, n 3200)  curved_channel.Cf_convex.R6.Re87000 curved_channel.Cf_concave.R6.Re87000
+kw   64 bit for bit  solves  12 largest 2.5e-09 (finer, n 3200)  injection.Cf_blown injection.Cf_suction
+kw   65 bit for bit  solves  10 largest 1.3e-10 (accepted, n 800)  rough_pipe.lambda.rk15.logRe6.006
+kw   66 bit for bit  solves  10 largest 2.6e-09 (finer, n 3200)  rough_pipe.lambda.rk30.6.logRe6.000
+kw   67 bit for bit  solves  10 largest 1.0e-06 (finer, n 3200)  rough_pipe.lambda.rk60.logRe5.962
+kw   68 bit for bit  solves  10 largest 3.4e-10 (finer, n 1600)  rough_pipe.lambda.rk126.logRe5.970
+kw   69 bit for bit  solves  10 largest 1.1e-09 (finer, n 1600)  rough_pipe.lambda.rk252.logRe5.991
+kw   70 bit for bit  solves  24 largest 1.2e-08 (finer, n 3200)  rough_channel.dU.Retau750.kplus75
+kw   71 bit for bit  solves  24 largest 1.1e-08 (finer, n 3200)  rough_channel.dU.Retau1000.kplus100
+kw   72 bit for bit  solves  12 largest 2.3e-08 (finer, n 3200)  compressible_channel.Cf.CH15A
+kw   73 bit for bit  solves  12 largest 3.9e-08 (finer, n 3200)  compressible_channel.Cf.CH15B
+kw   74 bit for bit  solves  12 largest 2.6e-12 (finer, n 3200)  compressible_channel.Cf.CH15C
+kw   75 bit for bit  solves  12 largest 1.1e-12 (accepted, n 200)  compressible_channel.Cf.CH3
+kw   76 bit for bit  solves  12 largest 1.7e-08 (finer, n 3200)  compressible_pipe.Cf.P15A
+kw   77 bit for bit  solves  12 largest 3.5e-08 (finer, n 3200)  compressible_pipe.Cf.P15B
+kw   78 bit for bit  solves  12 largest 6.9e-12 (finer, n 3200)  compressible_pipe.Cf.P15C
+kw   79 bit for bit  solves  22 largest 1.2e+00 (accepted, n 800)  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+kw   80 bit for bit  solves  24 largest 1.1e+00 (finer, n 800)  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+kw   81 bit for bit  solves  22 largest 6.3e-02 (finer, n 800)  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+kw   82 bit for bit  solves  12 largest 2.3e-08 (accepted, n 6400)  rough_channel.dU_trans.barros_p05.pt06
+kw   83 bit for bit  solves  16 largest 8.4e-10 (accepted, n 1600)  rough_channel.dU_trans.barros_p15.pt26
+kw   84 bit for bit  solves  20 largest 1.0e-09 (accepted, n 400)  rough_channel.dU_trans.grit.Retau180.kplus15
+kw   85 bit for bit  solves  20 largest 2.4e-11 (accepted, n 400)  rough_channel.dU_trans.graphite.Retau90.kplus15
+kw   86 bit for bit  solves  24 largest 6.5e-11 (accepted, n 400)  rough_channel.dU_trans.grit.Retau240.kplus40
+kw   87 bit for bit  solves  24 largest 6.5e-11 (accepted, n 400)  rough_channel.dU_trans.graphite.Retau240.kplus40
+sst   0 bit for bit  solves  12 largest 5.5e-03 (finer, n 3200)  channel.Ub.Re186
+sst   1 bit for bit  solves  12 largest 4.4e-04 (finer, n 1600)  channel.Ub.Re547
+sst   2 bit for bit  solves  12 largest 3.6e-05 (finer, n 3200)  channel.Ub.Re934
+sst   3 bit for bit  solves  12 largest 1.0e-05 (finer, n 3200)  channel.Ub.Re2004
+sst   4 bit for bit  solves  12 largest 2.5e-04 (finer, n 3200)  channel.Ub.Re4179
+sst   5 bit for bit  solves  12 largest 4.1e-04 (finer, n 3200)  pipe.Ub.Re496
+sst   6 bit for bit  solves  12 largest 8.1e-06 (finer, n 3200)  pipe.Ub.Re1132
+sst   7 bit for bit  solves  12 largest 3.3e-06 (finer, n 3200)  pipe.Ub.Re1972
+sst   8 bit for bit  solves  12 largest 4.3e-06 (finer, n 3200)  pipe.Ub.Re3027
+sst   9 bit for bit  solves  12 largest 6.5e-06 (finer, n 3200)  pipe.Ub.Re6008
+sst  10 bit for bit  solves  12 largest 1.4e-08 (finer, n 3200)  pipe.Ub.Re12055
+sst  11 bit for bit  solves  12 largest 5.2e-05 (finer, n 3200)  superpipe.lambda.4af
+sst  12 bit for bit  solves  12 largest 1.5e-08 (finer, n 3200)  superpipe.lambda.8f
+sst  13 bit for bit  solves  12 largest 8.0e-07 (finer, n 3200)  superpipe.lambda.11f
+sst  14 bit for bit  solves  12 largest 1.3e-05 (finer, n 3200)  superpipe.lambda.14f
+sst  15 bit for bit  solves  12 largest 1.3e-09 (finer, n 1600)  superpipe.lambda.18f
+sst  16 bit for bit  solves  12 largest 7.2e-09 (finer, n 3200)  superpipe.lambda.21f
+sst  17 bit for bit  solves  12 largest 2.6e-03 (finer, n 3200)  open_channel.Ub.Re181
+sst  18 bit for bit  solves  12 largest 1.3e-03 (finer, n 3200)  open_channel.Ub.Re541
+sst  19 bit for bit  solves  12 largest 2.8e-05 (finer, n 3200)  open_channel.Ub.Re994
+sst  20 bit for bit  solves  12 largest 2.1e-05 (finer, n 3200)  open_channel.Ub.Re1996
+sst  21 bit for bit  solves  12 largest 1.1e-06 (finer, n 3200)  open_channel.Ub.Re3009
+sst  22 bit for bit  solves  12 largest 5.5e-07 (finer, n 1600)  open_channel.Ub.Re6010
+sst  23 bit for bit  solves  12 largest 4.0e-04 (finer, n 3200)  annulus_axial.Cf_i.alpha0.0244 annulus_axial.Cf_o.alpha0.0244
+sst  24 bit for bit  solves  12 largest 1.5e-04 (finer, n 3200)  annulus_axial.Cf_i.alpha0.0476 annulus_axial.Cf_o.alpha0.0476
+sst  25 bit for bit  solves  12 largest 2.2e-04 (finer, n 3200)  annulus_axial.Cf_i.alpha0.111 annulus_axial.Cf_o.alpha0.111
+sst  26 bit for bit  solves  12 largest 8.5e-05 (finer, n 3200)  annulus_axial.Cf_i.alpha0.2 annulus_axial.Cf_o.alpha0.2
+sst  27 bit for bit  solves  12 largest 1.7e-07 (finer, n 3200)  annulus_axial.Cf_i.alpha0.5 annulus_axial.Cf_o.alpha0.5
+sst  28 bit for bit  solves  12 largest 6.0e-10 (finer, n 1600)  annulus_axial.Cf_i.alpha0.99 annulus_axial.Cf_o.alpha0.99
+sst  29 bit for bit  solves  12 largest 9.9e-05 (finer, n 3200)  couette.Cf.Re170
+sst  30 bit for bit  solves  12 largest 6.3e-05 (finer, n 3200)  couette.Cf.Re258
+sst  31 bit for bit  solves  12 largest 1.2e-05 (finer, n 3200)  couette.Cf.Re509
+sst  32 bit for bit  solves  12 largest 2.5e-05 (finer, n 3200)  couette.Cf.Re989
+sst  33 bit for bit  solves  12 largest 1.6e-05 (finer, n 3200)  couette.Cf.Re1033
+sst  34 bit for bit  solves  12 largest 3.2e-05 (finer, n 3200)  couette.Cf.Re1975
+sst  35 bit for bit  solves  12 largest 4.0e-04 (finer, n 3200)  cp_kkh.Retau_fixed.CP1 cp_kkh.Retau_moving.CP1
+sst  36 bit for bit  solves  12 largest 4.5e-04 (finer, n 3200)  cp_kkh.Retau_fixed.CP2 cp_kkh.Retau_moving.CP2
+sst  37 bit for bit  solves  12 largest 3.7e-04 (finer, n 3200)  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+sst  38 bit for bit  solves  12 largest 1.8e-04 (finer, n 3200)  cp_corenflos.Retau_fixed.poiseuille_type cp_corenflos.Retau_moving.poiseuille_type
+sst  39 bit for bit  solves  12 largest 8.0e-04 (finer, n 3200)  cp_corenflos.Retau_fixed.intermediate_type
+sst  40 bit for bit  solves  12 largest 7.5e-05 (finer, n 3200)  cp_corenflos.Retau_fixed.couette_type.typcou4 cp_corenflos.Retau_moving.couette_type.typcou4
+sst  41 bit for bit  solves  12 largest 8.4e-11 (accepted, n 200)  cp_cpqs.Retau_fpg.C3000a
+sst  42 bit for bit  solves  12 largest 3.7e-11 (finer, n 800)  cp_cpqs.Retau_fpg.C6000a
+sst  43 bit for bit  solves  12 largest 6.3e-11 (finer, n 800)  cp_cpqs.Retau_fpg.C6000b
+sst  44 bit for bit  solves  12 largest 1.3e-10 (finer, n 800)  cp_cpqs.Retau_fpg.C12000a
+sst  45 bit for bit  solves  12 largest 2.1e-10 (finer, n 800)  cp_cpqs.Retau_fpg.C12000b
+sst  46 bit for bit  solves  12 largest 1.6e-04 (finer, n 3200)  cp_cheng.Retau_top.Re4000
+sst  47 bit for bit  solves  12 largest 2.2e-05 (finer, n 3200)  cp_cheng.Retau_top.Re6000
+sst  48 bit for bit  solves  15 largest 7.5e-06 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.45 rotating_channel.Retau_stable.Reb31600.Ro0.45
+sst  49 bit for bit  solves  15 largest 3.6e-07 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro0.9 rotating_channel.Retau_stable.Reb31600.Ro0.9
+sst  50 bit for bit  solves  16 largest 4.2e-05 (finer, n 3200)  rotating_channel.Retau_unstable.Reb31600.Ro1.2 rotating_channel.Retau_stable.Reb31600.Ro1.2
+sst  51 bit for bit  solves  15 largest 1.6e-09 (finer, n 3200)  rotating_channel.Retau_unstable.Reb30000.Ro1.5 rotating_channel.Retau_stable.Reb30000.Ro1.5
+sst  52 bit for bit  solves  17 largest 8.1e-09 (side, n 3200)  rotating_channel.Retau_unstable.Reb30000.Ro2.1 rotating_channel.Retau_stable.Reb30000.Ro2.1
+sst  53 bit for bit  solves  16 largest 2.2e-16 (side, n 400)  rotating_channel.Retau_unstable.Reb30000.Ro2.7 rotating_channel.Retau_stable.Reb30000.Ro2.7
+sst  54 bit for bit  solves  15 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+sst  55 bit for bit  solves  15 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
+sst  56 bit for bit  solves  16 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N1.case33
+sst  57 bit for bit  solves  17 largest 1.0e+00 (side, n 400)  rotating_pipe.lambda.Re0_3020.16.N2.case34
+sst  58 bit for bit  solves  18 largest 1.0e+00 (side, n 3200)  rotating_pipe.lambda.Re0_3020.16.N4.case35
+sst  59 bit for bit  solves  10 largest 3.8e-05 (finer, n 3200)  curved_channel.Cf_convex.R10.Re87000 curved_channel.Cf_concave.R10.Re87000
+sst  60 bit for bit  solves  10 largest 2.3e-04 (finer, n 3200)  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
+sst  61 bit for bit  solves  14 largest 1.0e-09 (finer, n 3200)  curved_channel.Cf_convex.R3.Re87000 curved_channel.Cf_concave.R3.Re87000
+sst  62 bit for bit  solves  10 largest 1.1e-06 (finer, n 3200)  curved_channel.Cf_convex.R40.5.Re87000 curved_channel.Cf_concave.R40.5.Re87000
+sst  63 bit for bit  solves  10 largest 1.5e-05 (finer, n 3200)  curved_channel.Cf_convex.R6.Re87000 curved_channel.Cf_concave.R6.Re87000
+sst  64 bit for bit  solves  12 largest 4.8e-04 (finer, n 3200)  injection.Cf_blown injection.Cf_suction
+sst  65 bit for bit  solves  12 largest 3.6e-16 (finer, n 800)  rough_pipe.lambda.rk15.logRe6.006
+sst  66 bit for bit  solves  12 largest 5.2e-12 (accepted, n 400)  rough_pipe.lambda.rk30.6.logRe6.000
+sst  67 bit for bit  solves  10 largest 4.8e-16 (finer, n 1600)  rough_pipe.lambda.rk60.logRe5.962
+sst  68 bit for bit  solves  10 largest 6.0e-07 (finer, n 3200)  rough_pipe.lambda.rk126.logRe5.970
+sst  69 bit for bit  solves  10 largest 2.7e-06 (finer, n 3200)  rough_pipe.lambda.rk252.logRe5.991
+sst  70 bit for bit  solves  24 largest 1.0e-03 (finer, n 1600)  rough_channel.dU.Retau750.kplus75
+sst  71 bit for bit  solves  24 largest 1.8e-04 (finer, n 3200)  rough_channel.dU.Retau1000.kplus100
+sst  72 bit for bit  solves  12 largest 3.1e-04 (finer, n 3200)  compressible_channel.Cf.CH15A
+sst  73 bit for bit  solves  12 largest 1.2e-03 (finer, n 3200)  compressible_channel.Cf.CH15B
+sst  74 bit for bit  solves  12 largest 2.3e-03 (finer, n 3200)  compressible_channel.Cf.CH15C
+sst  75 bit for bit  solves  12 largest 3.1e-04 (finer, n 3200)  compressible_channel.Cf.CH3
+sst  76 bit for bit  solves  12 largest 9.7e-04 (finer, n 3200)  compressible_pipe.Cf.P15A
+sst  77 bit for bit  solves  12 largest 1.3e-03 (finer, n 3200)  compressible_pipe.Cf.P15B
+sst  78 bit for bit  solves  12 largest 2.5e-04 (finer, n 3200)  compressible_pipe.Cf.P15C
+sst  79 bit for bit  solves  26 largest 1.9e+00 (finer, n 1600)  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+sst  80 bit for bit  solves  18 largest 2.4e-01 (finer, n 800)  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+sst  81 bit for bit  solves  20 largest 5.1e-02 (finer, n 800)  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+sst  82 bit for bit  solves  12 largest 5.8e-05 (accepted, n 1600)  rough_channel.dU_trans.barros_p05.pt06
+sst  83 bit for bit  solves  16 largest 1.4e-05 (finer, n 3200)  rough_channel.dU_trans.barros_p15.pt26
+sst  84 bit for bit  solves  16 largest 1.9e-03 (finer, n 3200)  rough_channel.dU_trans.grit.Retau180.kplus15
+sst  85 bit for bit  solves  20 largest 1.9e-03 (finer, n 3200)  rough_channel.dU_trans.graphite.Retau90.kplus15
+sst  86 bit for bit  solves  24 largest 2.5e-03 (finer, n 3200)  rough_channel.dU_trans.grit.Retau240.kplus40
+sst  87 bit for bit  solves  24 largest 2.5e-03 (finer, n 3200)  rough_channel.dU_trans.graphite.Retau240.kplus40
+parts 264; reproduced bit for bit 264; not reproduced 0
+accepted solves  1231  above criterion    8
+check    solves   593  above criterion    0
+finer    solves  1575  above criterion  112
+side     solves   132  above criterion   28
+coarse   solves   163  above criterion    3
+ten worst of the accepted, check, finer and side solves:
+   1.9e+00 sst finer    n  1600 start 1 k  node   959 d 6.78e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.5e+00 sst accepted n   800 start 2 k  node   474 d 6.65e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.4e+00 sst finer    n  1600 start 2 k  node   955 d 6.73e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.2e+00 kw  accepted n   800 start 2 u  node   520 d 8.20e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.2e+00 kw  finer    n  1600 start 1 u  node  1003 d 7.86e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 kw  accepted n   800 start 1 u  node   489 d 7.58e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 kw  finer    n  1600 start 2 u  node  1009 d 7.92e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 kw  finer    n   800 start 1 u  node   496 d 8.06e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.1e+00 kw  finer    n   800 start 2 u  node   496 d 8.06e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+every solve above the criterion, coarse grids included:
+   1.9e+00 sst finer    n  1600 start 1 k  node   959 d 6.78e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.5e+00 sst accepted n   800 start 2 k  node   474 d 6.65e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.4e+00 sst finer    n  1600 start 2 k  node   955 d 6.73e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.2e+00 kw  accepted n   800 start 2 u  node   520 d 8.20e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.2e+00 kw  finer    n  1600 start 1 u  node  1003 d 7.86e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 kw  accepted n   800 start 1 u  node   489 d 7.58e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 sst coarse   n   200 start 2 k  node   195 d 1.06e-02  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   1.1e+00 kw  finer    n  1600 start 2 u  node  1009 d 7.92e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.1e+00 kw  finer    n   800 start 1 u  node   496 d 8.06e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.1e+00 kw  finer    n   800 start 2 u  node   496 d 8.06e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+   1.0e+00 sst side     n  3200 start 1 w  node     1 d 9.99e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.93e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sst side     n   200 start 1 w  node    37 d 5.07e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+   1.0e+00 sst side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sst side     n  1600 start 1 w  node     1 d 9.98e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sst side     n  1600 start 1 w  node     1 d 9.98e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sa  side     n   400 start 1 w  node     6 d 9.55e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sa  side     n   800 start 1 w  node     8 d 9.69e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sst side     n  3200 start 1 w  node     1 d 9.99e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sst side     n   200 start 1 w  node    31 d 5.40e-01  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
+   1.0e+00 sst side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sst side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
+   1.0e+00 sst side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sst side     n  1600 start 1 w  node     1 d 9.98e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.93e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sa  side     n   400 start 1 w  node     2 d 9.85e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sa  side     n   800 start 1 w  node     4 d 9.85e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sst side     n   200 start 1 w  node     1 d 9.85e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sst side     n   200 start 1 w  node     1 d 9.85e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sst side     n   400 start 1 w  node     1 d 9.92e-01  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
+   1.0e+00 sa  side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N1.case33
+   1.0e+00 sa  side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N2.case34
+   1.0e+00 sa  side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   1.0e+00 sa  side     n   800 start 1 w  node     1 d 9.96e-01  rotating_pipe.lambda.Re0_3020.16.N4.case35
+   6.6e-01 kw  coarse   n   400 start 2 k  node   199 d 9.90e-01  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   4.9e-01 sst accepted n   800 start 2 k  node   474 d 6.65e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   4.6e-01 kw  coarse   n   200 start 1 k  node   100 d 1.00e+00  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   4.5e-01 sst accepted n   800 start 1 k  node   449 d 5.96e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   4.3e-01 kw  finer    n   800 start 2 u  node   490 d 7.93e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   4.3e-01 kw  finer    n   800 start 1 u  node   490 d 7.93e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   2.4e-01 sst finer    n   800 start 1 k  node   463 d 6.42e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   2.2e-01 sst finer    n   800 start 2 k  node   470 d 6.60e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.8e-01 sst accepted n   800 start 1 k  node   456 d 6.17e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   6.3e-02 kw  finer    n   800 start 2 u  node   487 d 7.91e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   6.3e-02 kw  finer    n   800 start 1 u  node   487 d 7.91e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   5.1e-02 sst finer    n   800 start 2 k  node   471 d 6.63e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   1.5e-02 sst finer    n   800 start 1 k  node   445 d 5.92e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   5.5e-03 sst finer    n  3200 start 1 p  node  1824 d 3.83e-01  channel.Ub.Re186
+   5.5e-03 sst finer    n  3200 start 2 p  node  1824 d 3.83e-01  channel.Ub.Re186
+   2.6e-03 sst finer    n  3200 start 2 p  node  1811 d 3.83e-01  open_channel.Ub.Re181
+   2.6e-03 sst finer    n  3200 start 1 p  node  1811 d 3.83e-01  open_channel.Ub.Re181
+   2.5e-03 sst finer    n  3200 start 1 p  node  1858 d 3.58e-01  rough_channel.dU_trans.grit.Retau240.kplus40
+   2.5e-03 sst finer    n  3200 start 1 p  node  1858 d 3.58e-01  rough_channel.dU_trans.graphite.Retau240.kplus40
+   2.5e-03 sst finer    n  3200 start 2 p  node  1858 d 3.58e-01  rough_channel.dU_trans.grit.Retau240.kplus40
+   2.5e-03 sst finer    n  3200 start 2 p  node  1858 d 3.58e-01  rough_channel.dU_trans.graphite.Retau240.kplus40
+   2.3e-03 sst finer    n  3200 start 1 p  node  1802 d 1.94e-01  compressible_channel.Cf.CH15C
+   2.3e-03 sst finer    n  3200 start 2 p  node  1802 d 1.94e-01  compressible_channel.Cf.CH15C
+   2.1e-03 kw  finer    n   800 start 1 u  node   496 d 3.90e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   2.1e-03 kw  finer    n   800 start 2 u  node   496 d 3.90e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   1.9e-03 sst finer    n  3200 start 1 p  node  1820 d 3.87e-01  rough_channel.dU_trans.grit.Retau180.kplus15
+   1.9e-03 sst finer    n  3200 start 2 p  node  1820 d 3.87e-01  rough_channel.dU_trans.grit.Retau180.kplus15
+   1.9e-03 sst finer    n  3200 start 1 p  node  1758 d 4.78e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   1.9e-03 sst finer    n  3200 start 2 p  node  1758 d 4.78e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   1.5e-03 kw  accepted n   800 start 1 u  node   492 d 3.69e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.5e-03 kw  accepted n   800 start 2 u  node   492 d 3.69e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.5e-03 kw  finer    n  1600 start 1 u  node   988 d 3.88e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   1.5e-03 kw  finer    n  1600 start 2 u  node   988 d 3.88e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   1.4e-03 kw  finer    n   800 start 1 u  node   493 d 3.85e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.4e-03 kw  finer    n   800 start 2 u  node   493 d 3.85e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   1.4e-03 kw  finer    n  1600 start 2 u  node   981 d 3.67e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.4e-03 kw  finer    n  1600 start 1 u  node   981 d 3.67e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.3e-03 sst finer    n  3200 start 2 p  node  1649 d 1.95e-01  open_channel.Ub.Re541
+   1.3e-03 sst finer    n  3200 start 1 p  node  1649 d 1.95e-01  open_channel.Ub.Re541
+   1.3e-03 sst finer    n  3200 start 1 p  node  2046 d 1.06e-01  compressible_pipe.Cf.P15B
+   1.3e-03 sst finer    n  3200 start 2 p  node  2046 d 1.06e-01  compressible_pipe.Cf.P15B
+   1.2e-03 sst finer    n  3200 start 2 p  node  2006 d 3.38e-01  compressible_channel.Cf.CH15B
+   1.2e-03 sst finer    n  3200 start 1 p  node  2006 d 3.38e-01  compressible_channel.Cf.CH15B
+   1.1e-03 sst finer    n  3200 start 2 p  node  1791 d 3.77e-01  rough_channel.dU_trans.grit.Retau180.kplus15
+   1.1e-03 sst finer    n  3200 start 1 p  node  1791 d 3.77e-01  rough_channel.dU_trans.grit.Retau180.kplus15
+   1.0e-03 sst finer    n  1600 start 2 p  node  1005 d 2.77e-01  rough_channel.dU.Retau750.kplus75
+   1.0e-03 kw  finer    n  3200 start 1 u  node  1960 d 3.67e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   1.0e-03 kw  finer    n  3200 start 2 u  node  1960 d 3.67e-02  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
+   9.7e-04 sst finer    n  3200 start 2 p  node  1802 d 2.43e-01  compressible_pipe.Cf.P15A
+   9.7e-04 sst finer    n  3200 start 1 p  node  1802 d 2.43e-01  compressible_pipe.Cf.P15A
+   8.0e-04 sst finer    n  3200 start 2 p  node  1966 d 2.99e-01  cp_corenflos.Retau_fixed.intermediate_type
+   8.0e-04 sst finer    n  3200 start 1 p  node  1966 d 2.99e-01  cp_corenflos.Retau_fixed.intermediate_type
+   7.3e-04 kw  finer    n  3200 start 2 u  node  1975 d 3.88e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   7.3e-04 kw  finer    n  3200 start 1 u  node  1975 d 3.88e-02  sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
+   6.7e-04 sst finer    n  3200 start 2 p  node  1799 d 3.38e-01  rough_channel.dU_trans.graphite.Retau240.kplus40
+   6.7e-04 sst finer    n  3200 start 1 p  node  1799 d 3.38e-01  rough_channel.dU_trans.graphite.Retau240.kplus40
+   6.4e-04 kw  finer    n  1600 start 2 u  node   984 d 3.83e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   6.4e-04 kw  finer    n  1600 start 1 u  node   984 d 3.83e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   6.3e-04 sst finer    n  1600 start 1 p  node  1024 d 1.06e-01  compressible_pipe.Cf.P15B
+   6.3e-04 sst finer    n  1600 start 2 p  node  1024 d 1.06e-01  compressible_pipe.Cf.P15B
+   6.3e-04 sst finer    n  3200 start 1 p  node  1809 d 3.41e-01  rough_channel.dU_trans.grit.Retau240.kplus40
+   6.3e-04 sst finer    n  3200 start 2 p  node  1809 d 3.41e-01  rough_channel.dU_trans.grit.Retau240.kplus40
+   6.1e-04 sst finer    n  1600 start 1 p  node   830 d 1.98e-01  open_channel.Ub.Re541
+   6.1e-04 sst finer    n  1600 start 2 p  node   830 d 1.98e-01  open_channel.Ub.Re541
+   6.1e-04 sst finer    n  1600 start 2 p  node   902 d 1.94e-01  compressible_channel.Cf.CH15C
+   6.1e-04 sst finer    n  1600 start 1 p  node   902 d 1.94e-01  compressible_channel.Cf.CH15C
+   5.5e-04 sst finer    n  3200 start 2 p  node  1665 d 4.47e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   5.5e-04 sst finer    n  3200 start 1 p  node  1665 d 4.47e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   4.8e-04 sst finer    n  3200 start 1 p  node  1180 d 5.62e-01  injection.Cf_blown injection.Cf_suction
+   4.8e-04 sst finer    n  3200 start 2 p  node  1180 d 5.62e-01  injection.Cf_blown injection.Cf_suction
+   4.5e-04 sst finer    n  3200 start 1 p  node  1254 d 6.09e-01  cp_kkh.Retau_fixed.CP2 cp_kkh.Retau_moving.CP2
+   4.5e-04 sst finer    n  3200 start 2 p  node  1254 d 6.09e-01  cp_kkh.Retau_fixed.CP2 cp_kkh.Retau_moving.CP2
+   4.4e-04 sst finer    n  1600 start 2 p  node   829 d 1.96e-01  channel.Ub.Re547
+   4.1e-04 sst finer    n  3200 start 1 p  node  2364 d 5.64e-02  pipe.Ub.Re496
+   4.1e-04 sst finer    n  3200 start 2 p  node  2364 d 5.64e-02  pipe.Ub.Re496
+   4.0e-04 sst finer    n  3200 start 2 p  node  2275 d 1.27e-01  annulus_axial.Cf_i.alpha0.0244 annulus_axial.Cf_o.alpha0.0244
+   4.0e-04 sst finer    n  3200 start 1 p  node  2275 d 1.27e-01  annulus_axial.Cf_i.alpha0.0244 annulus_axial.Cf_o.alpha0.0244
+   4.0e-04 sst finer    n  3200 start 2 p  node  1221 d 5.78e-01  cp_kkh.Retau_fixed.CP1 cp_kkh.Retau_moving.CP1
+   4.0e-04 sst finer    n  3200 start 1 p  node  1221 d 5.78e-01  cp_kkh.Retau_fixed.CP1 cp_kkh.Retau_moving.CP1
+   3.7e-04 sst finer    n  3200 start 1 p  node  1244 d 5.97e-01  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   3.7e-04 sst finer    n  3200 start 2 p  node  1244 d 5.97e-01  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   3.5e-04 kw  finer    n   800 start 1 u  node   494 d 3.85e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   3.5e-04 kw  finer    n   800 start 2 u  node   494 d 3.85e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   3.1e-04 kw  finer    n  3200 start 2 u  node  1973 d 3.84e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   3.1e-04 kw  finer    n  3200 start 1 u  node  1973 d 3.84e-02  sink_flow.Re_theta.K2.5e-06 sink_flow.H.K2.5e-06
+   3.1e-04 sst finer    n  3200 start 2 p  node  2037 d 4.02e-01  compressible_channel.Cf.CH3
+   3.1e-04 sst finer    n  3200 start 1 p  node  2037 d 4.02e-01  compressible_channel.Cf.CH3
+   3.1e-04 sst finer    n  3200 start 2 p  node  1881 d 4.03e-01  compressible_channel.Cf.CH15A
+   3.1e-04 sst finer    n  3200 start 1 p  node  1881 d 4.03e-01  compressible_channel.Cf.CH15A
+   2.5e-04 sst finer    n  3200 start 1 p  node   557 d 4.80e-03  channel.Ub.Re4179
+   2.5e-04 sst finer    n  3200 start 2 p  node   557 d 4.80e-03  channel.Ub.Re4179
+   2.5e-04 sst finer    n  3200 start 1 p  node  2455 d 2.96e-02  compressible_pipe.Cf.P15C
+   2.5e-04 sst finer    n  3200 start 2 p  node  2455 d 2.96e-02  compressible_pipe.Cf.P15C
+   2.4e-04 sst finer    n  1600 start 1 p  node   914 d 3.84e-01  channel.Ub.Re186
+   2.4e-04 sst finer    n  1600 start 2 p  node   914 d 3.84e-01  channel.Ub.Re186
+   2.3e-04 sst finer    n  3200 start 2 p  node  1265 d 1.98e-01  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
+   2.3e-04 sst finer    n  3200 start 1 p  node  1265 d 1.98e-01  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
+   2.2e-04 sst finer    n  3200 start 1 p  node  2192 d 1.77e-01  annulus_axial.Cf_i.alpha0.111 annulus_axial.Cf_o.alpha0.111
+   2.2e-04 sst finer    n  3200 start 2 p  node  2192 d 1.77e-01  annulus_axial.Cf_i.alpha0.111 annulus_axial.Cf_o.alpha0.111
+   1.8e-04 sst finer    n  3200 start 1 p  node   583 d 1.80e-02  rough_channel.dU.Retau1000.kplus100
+   1.8e-04 sst finer    n  3200 start 2 p  node   583 d 1.80e-02  rough_channel.dU.Retau1000.kplus100
+   1.8e-04 sst finer    n  3200 start 2 p  node  2065 d 2.87e-01  cp_corenflos.Retau_fixed.poiseuille_type cp_corenflos.Retau_moving.poiseuille_type
+   1.8e-04 sst finer    n  3200 start 1 p  node  2065 d 2.87e-01  cp_corenflos.Retau_fixed.poiseuille_type cp_corenflos.Retau_moving.poiseuille_type
+   1.6e-04 sst finer    n  3200 start 1 p  node   595 d 9.11e-02  cp_cheng.Retau_top.Re4000
+   1.6e-04 sst finer    n  3200 start 2 p  node   595 d 9.11e-02  cp_cheng.Retau_top.Re4000
+   1.6e-04 sst finer    n  1600 start 2 p  node   983 d 2.99e-01  cp_corenflos.Retau_fixed.intermediate_type
+   1.6e-04 sst finer    n  1600 start 1 p  node   983 d 2.99e-01  cp_corenflos.Retau_fixed.intermediate_type
+   1.5e-04 sst finer    n  3200 start 1 p  node  2251 d 1.45e-01  annulus_axial.Cf_i.alpha0.0476 annulus_axial.Cf_o.alpha0.0476
+   1.5e-04 sst finer    n  3200 start 2 p  node  2251 d 1.45e-01  annulus_axial.Cf_i.alpha0.0476 annulus_axial.Cf_o.alpha0.0476
+   1.5e-04 sst finer    n  1600 start 2 p  node   834 d 4.48e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   1.5e-04 sst finer    n  1600 start 1 p  node   834 d 4.48e-01  rough_channel.dU_trans.graphite.Retau90.kplus15
+   1.3e-04 sst finer    n  1600 start 2 p  node   622 d 5.97e-01  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
+   1.3e-04 sst finer    n  1600 start 1 p  node   622 d 5.97e-01  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3

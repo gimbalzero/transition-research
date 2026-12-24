@@ -1,7 +1,7 @@
 {
  "rule": "reports/turbmom_ops/b1d/SPEC.md section 5",
  "generated_by": "tools/b1d_bands.py",
- "status": "judged: judge/b1d_spec_draft4_gate.md",
+ "status": "edition 2: judge/b1d_target_amendment_gate_final.md, judge/b1d_limits_rulings.md",
  "quotes": {
   "HJ2006": {
    "source": "Hoyas & Jimenez 2006, Phys. Fluids 18, 011702",
@@ -153,7 +153,22 @@
    "band": 0.008542266726053864,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Bernardini, Pirozzoli & Orlandi 2014",
+     "difference": 0.008227735359291445,
+     "error": 0.00030369460826204113,
+     "counts": true
+    },
+    {
+     "source": "Lee & Moser 2015",
+     "difference": 0.0023132195406303387,
+     "error": 0.00011899998392214363,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "channel.Ub.Re547",
@@ -195,7 +210,22 @@
    "band": 0.009483382662885972,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Bernardini, Pirozzoli & Orlandi 2014",
+     "difference": 0.009394999720842921,
+     "error": 8.6269193820019e-05,
+     "counts": true
+    },
+    {
+     "source": "Lee & Moser 2015",
+     "difference": 0.0007543059172126947,
+     "error": 4.737506484772773e-05,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "channel.Ub.Re934",
@@ -210,15 +240,30 @@
    "w_i_wording": "[budgets only] the statistical uncertainty ranges from 4%-5% for B11 and BK, to 1%-2% for the other three budgets. Nothing is stated for the mean velocity.",
    "w_i_conversion": "",
    "w_i_note": "",
-   "w_ii": null,
+   "w_ii": 0.009400512821377199,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.009400512821377199,
+   "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Bernardini, Pirozzoli & Orlandi 2014",
+     "difference": 0.009400512821377199,
+     "error": 0.00044382890387780475,
+     "counts": true
+    },
+    {
+     "source": "Lee & Moser 2015",
+     "difference": 0.0008497183175791412,
+     "error": 0.0004497649224069825,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "channel.Ub.Re2004",
@@ -268,7 +313,22 @@
      "band": 0.02,
      "set_by": "a_partial"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Bernardini, Pirozzoli & Orlandi 2014",
+     "difference": 0.009964705936289299,
+     "error": 3.2604066295113615e-07,
+     "counts": true
+    },
+    {
+     "source": "Lee & Moser 2015",
+     "difference": 0.0027375004658995693,
+     "error": 2.573960190494162e-05,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "channel.Ub.Re4179",
@@ -301,7 +361,16 @@
    "band": 0.007922880523712929,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Lee & Moser 2015",
+     "difference": 0.002505819459540357,
+     "error": 0.0008369946052537523,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re496",
@@ -316,13 +385,13 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": null,
+   "w_ii": 0.0073907723922603625,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.0073907723922603625,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "P2024_bound_1pct_is_w_i": {
@@ -336,10 +405,25 @@
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.0015,
-     "set_by": "a"
+     "band": 0.0073907723922603625,
+     "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "El Khoury et al. 2013",
+     "difference": 0.0073907723922603625,
+     "error": 0.00023434452481644995,
+     "counts": true
+    },
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.004622950035272671,
+     "error": 0.0008518881183410569,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re1132",
@@ -354,7 +438,7 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": 0.00858143607705768,
+   "w_ii": 0.009519854380270502,
    "w_ii_half_range": 0.00429071803852884,
    "w_ii_sources": [
     {
@@ -369,7 +453,7 @@
    ],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.00858143607705768,
+   "band": 0.009519854380270502,
    "set_by": "b",
    "flags": [],
    "alternative_readings": {
@@ -384,10 +468,19 @@
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.00858143607705768,
+     "band": 0.009519854380270502,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.009519854380270502,
+     "error": 0.00022020114978283094,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re1972",
@@ -402,7 +495,7 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": 0.008965011593513188,
+   "w_ii": 0.01598887666821607,
    "w_ii_half_range": 0.004482505796756594,
    "w_ii_sources": [
     {
@@ -417,7 +510,7 @@
    ],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.008965011593513188,
+   "band": 0.01598887666821607,
    "set_by": "b",
    "flags": [],
    "alternative_readings": {
@@ -425,17 +518,32 @@
      "w_i": 0.01,
      "kind": "full",
      "factor": "bound as stated",
-     "band": 0.01,
-     "set_by": "a"
+     "band": 0.01598887666821607,
+     "set_by": "b"
     },
     "P2021_same_code_transferred": {
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.008965011593513188,
+     "band": 0.01598887666821607,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.008963852511905289,
+     "error": 5.016708323999782e-05,
+     "counts": true
+    },
+    {
+     "source": "McKeon et al. 2004 Superpipe",
+     "difference": 0.01598887666821607,
+     "error": 0.000989760620358174,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re3027",
@@ -450,35 +558,50 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": null,
+   "w_ii": 0.01873867981977998,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.01873867981977998,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "P2024_bound_1pct_is_w_i": {
      "w_i": 0.01,
      "kind": "full",
      "factor": "bound as stated",
-     "band": 0.01,
-     "set_by": "a"
+     "band": 0.01873867981977998,
+     "set_by": "b"
     },
     "P2021_same_code_transferred": {
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.0015,
-     "set_by": "a"
+     "band": 0.01873867981977998,
+     "set_by": "b"
     },
     "Ahn2015_from_a_search_summary_not_read": {
      "w_ii": 0.006416223404255295,
      "band": 0.006416223404255295,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.007831181765286214,
+     "error": 0.0012211689128219473,
+     "counts": true
+    },
+    {
+     "source": "McKeon et al. 2004 Superpipe",
+     "difference": 0.01873867981977998,
+     "error": 0.00078373195060201,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re6008",
@@ -493,30 +616,45 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": null,
+   "w_ii": 0.019809829530893924,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.019809829530893924,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "P2024_bound_1pct_is_w_i": {
      "w_i": 0.01,
      "kind": "full",
      "factor": "bound as stated",
-     "band": 0.01,
-     "set_by": "a"
+     "band": 0.019809829530893924,
+     "set_by": "b"
     },
     "P2021_same_code_transferred": {
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.0015,
-     "set_by": "a"
+     "band": 0.019809829530893924,
+     "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "McKeon et al. 2004 Superpipe",
+     "difference": 0.019809829530893924,
+     "error": 0.0007340286206110185,
+     "counts": true
+    },
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.008330794952537829,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "pipe.Ub.Re12055",
@@ -531,30 +669,45 @@
    "w_i_wording": "[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%",
    "w_i_conversion": "",
    "w_i_note": "a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
-   "w_ii": null,
+   "w_ii": 0.01920205805515354,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.01920205805515354,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "P2024_bound_1pct_is_w_i": {
      "w_i": 0.01,
      "kind": "full",
      "factor": "bound as stated",
-     "band": 0.01,
-     "set_by": "a"
+     "band": 0.01920205805515354,
+     "set_by": "b"
     },
     "P2021_same_code_transferred": {
      "w_i": 0.0015,
      "kind": "full",
      "factor": "C_f 0.3% -> U_b+ 0.15%",
-     "band": 0.0015,
-     "set_by": "a"
+     "band": 0.01920205805515354,
+     "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "McKeon et al. 2004 Superpipe",
+     "difference": 0.01920205805515354,
+     "error": 0.0005417253269662138,
+     "counts": true
+    },
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.0031743264705419937,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.4af",
@@ -569,28 +722,43 @@
    "w_i_wording": "compared with the experimental accuracy in lambda of +-1.1 %.",
    "w_i_conversion": "1.1% x 2 (+- with no level)",
    "w_i_note": "",
-   "w_ii": null,
+   "w_ii": 0.028823263196737805,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.02,
-   "band": 0.022,
-   "set_by": "a",
+   "band": 0.028823263196737805,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "McK_1p1_taken_as_95": {
      "w_i": 0.011,
      "kind": "full",
      "factor": "as stated",
-     "band": 0.011,
-     "set_by": "a"
+     "band": 0.028823263196737805,
+     "set_by": "b"
     },
     "Furuichi_fit_used_below_its_stated_range": {
      "w_ii": 0.007104142198549268,
      "band": 0.022,
      "set_by": "a"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.011002651983758951,
+     "error": 0.0005217704192412043,
+     "counts": true
+    },
+    {
+     "source": "Pirozzoli 2024",
+     "difference": 0.028823263196737805,
+     "error": 0.0007811008799537785,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.8f",
@@ -605,7 +773,7 @@
    "w_i_wording": "compared with the experimental accuracy in lambda of +-1.1 %.",
    "w_i_conversion": "1.1% x 2 (+- with no level)",
    "w_i_note": "",
-   "w_ii": 0.014177182642168901,
+   "w_ii": 0.03113520087814463,
    "w_ii_half_range": 0.007088591321084451,
    "w_ii_sources": [
     {
@@ -620,18 +788,39 @@
    ],
    "w_c": 0.0,
    "floor": 0.02,
-   "band": 0.022,
-   "set_by": "a",
+   "band": 0.03113520087814463,
+   "set_by": "b",
    "flags": [],
    "alternative_readings": {
     "McK_1p1_taken_as_95": {
      "w_i": 0.011,
      "kind": "full",
      "factor": "as stated",
-     "band": 0.014177182642168901,
+     "band": 0.03113520087814463,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao et al. 2023",
+     "difference": 0.013192787108959957,
+     "error": 0.0009886470556307357,
+     "counts": true
+    },
+    {
+     "source": "Pirozzoli 2024",
+     "difference": 0.03113520087814463,
+     "error": 0.007791777803172329,
+     "counts": true
+    },
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.014177182642168901,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.11f",
@@ -646,7 +835,7 @@
    "w_i_wording": "compared with the experimental accuracy in lambda of +-1.1 %.",
    "w_i_conversion": "1.1% x 2 (+- with no level)",
    "w_i_note": "",
-   "w_ii": 0.03178377417803353,
+   "w_ii": 0.03963176017107728,
    "w_ii_half_range": 0.015891887089016767,
    "w_ii_sources": [
     {
@@ -661,7 +850,7 @@
    ],
    "w_c": 0.0,
    "floor": 0.02,
-   "band": 0.03178377417803353,
+   "band": 0.03963176017107728,
    "set_by": "b",
    "flags": [],
    "alternative_readings": {
@@ -669,10 +858,25 @@
      "w_i": 0.011,
      "kind": "full",
      "factor": "as stated",
-     "band": 0.03178377417803353,
+     "band": 0.03963176017107728,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Pirozzoli 2024",
+     "difference": 0.03963176017107728,
+     "error": 0.0014592396173278635,
+     "counts": true
+    },
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.03178377417803353,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.14f",
@@ -713,7 +917,16 @@
      "band": 0.038848399237555065,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.038848399237555065,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.18f",
@@ -754,7 +967,16 @@
      "band": 0.05491615417998148,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.05491615417998148,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "superpipe.lambda.21f",
@@ -795,7 +1017,16 @@
      "band": 0.054957332424817006,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Furuichi et al. 2015 fit",
+     "difference": 0.054957332424817006,
+     "error": 0.0,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "open_channel.Ub.Re181",
@@ -836,7 +1067,9 @@
      "band": 0.005160884908882261,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "open_channel.Ub.Re541",
@@ -877,7 +1110,16 @@
      "band": 0.01174469007820794,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao, Chen & Hussain 2022",
+     "difference": 0.011744631821907603,
+     "error": 4.691438341790386e-08,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "open_channel.Ub.Re994",
@@ -892,7 +1134,7 @@
    "w_i_wording": "we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.",
    "w_i_conversion": "C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "w_i_note": "",
-   "w_ii": 0.009504794789932512,
+   "w_ii": 0.009504841060766302,
    "w_ii_half_range": 0.004752397394966256,
    "w_ii_sources": [
     {
@@ -907,7 +1149,7 @@
    ],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.009504794789932512,
+   "band": 0.009504841060766302,
    "set_by": "b",
    "flags": [],
    "alternative_readings": {
@@ -915,10 +1157,19 @@
      "w_i": 0.0015,
      "kind": "full",
      "factor": "as stated",
-     "band": 0.009504794789932512,
+     "band": 0.009504841060766302,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Yao, Chen & Hussain 2022",
+     "difference": 0.009504841060766302,
+     "error": 8.843288032383554e-08,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "open_channel.Ub.Re1996",
@@ -959,7 +1210,9 @@
      "band": 0.0086072789273593,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "open_channel.Ub.Re3009",
@@ -990,7 +1243,9 @@
      "band": 0.0015,
      "set_by": "a"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "open_channel.Ub.Re6010",
@@ -1021,7 +1276,9 @@
      "band": 0.0015,
      "set_by": "a"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.0244",
@@ -1044,7 +1301,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.0476",
@@ -1067,7 +1326,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.111",
@@ -1090,7 +1351,16 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.09174754685016968,
+     "error": 0.04035009968793351,
+     "counts": false
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.2",
@@ -1113,7 +1383,16 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.16212361793405441,
+     "error": 0.11214427498919073,
+     "counts": false
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.5",
@@ -1140,7 +1419,16 @@
     "annulus_alpha0.5_Wang_case2_at_nominal_Rb_5000": {
      "note": "Wang case 2 is at R_b 4900, 2.2% below this row's 5010: excluded by 0.2 points; see the .md"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.04716843429331382,
+     "error": 0.029857468661198337,
+     "counts": false
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.99",
@@ -1173,7 +1461,9 @@
    "band": 0.016921767071163593,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.0244",
@@ -1196,7 +1486,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.0476",
@@ -1219,7 +1511,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.111",
@@ -1234,15 +1528,24 @@
    "w_i_wording": "No uncertainty of C_f is stated (text searched).",
    "w_i_conversion": "",
    "w_i_note": "",
-   "w_ii": null,
+   "w_ii": 0.04966143274541214,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.01,
-   "band": 0.01,
-   "set_by": "floor",
+   "band": 0.04966143274541214,
+   "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.04966143274541214,
+     "error": 0.002541507172280317,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.2",
@@ -1265,7 +1568,16 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.028598029782418034,
+     "error": 0.014375040185173315,
+     "counts": false
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.5",
@@ -1280,7 +1592,7 @@
    "w_i_wording": "No uncertainty of C_f is stated (text searched).",
    "w_i_conversion": "",
    "w_i_note": "",
-   "w_ii": null,
+   "w_ii": 0.009065178100703512,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
@@ -1292,7 +1604,16 @@
     "annulus_alpha0.5_Wang_case2_at_nominal_Rb_5000": {
      "note": "Wang case 2 is at R_b 4900, 2.2% below this row's 5010: excluded by 0.2 points; see the .md"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Wang, Zhang & Zhao 2026",
+     "difference": 0.009065178100703512,
+     "error": 0.0047096240260390545,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.99",
@@ -1325,7 +1646,9 @@
    "band": 0.014646223724635447,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "couette.Cf.Re170",
@@ -1348,7 +1671,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "couette.Cf.Re258",
@@ -1371,7 +1696,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "couette.Cf.Re509",
@@ -1415,7 +1742,16 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Pirozzoli et al. 2014",
+     "difference": 0.007957101986260115,
+     "error": 0.0003210487515774319,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "couette.Cf.Re989",
@@ -1438,7 +1774,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "couette.Cf.Re1033",
@@ -1471,7 +1809,9 @@
      "band": 0.016,
      "set_by": "a_partial"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "couette.Cf.Re1975",
@@ -1504,7 +1844,9 @@
      "band": 0.016,
      "set_by": "a_partial"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_fixed.CP1",
@@ -1529,7 +1871,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_fixed.CP2",
@@ -1554,7 +1898,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_fixed.CP3",
@@ -1579,7 +1925,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_moving.CP1",
@@ -1604,7 +1952,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_moving.CP2",
@@ -1629,7 +1979,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_kkh.Retau_moving.CP3",
@@ -1654,7 +2006,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_corenflos.Retau_fixed.poiseuille_type",
@@ -1672,14 +2026,16 @@
    "w_ii": null,
    "w_ii_half_range": null,
    "w_ii_sources": [],
-   "w_c": 0.0,
+   "w_c": 0.03917214232011945,
    "floor": 0.01,
-   "band": 0.01,
-   "set_by": "floor",
+   "band": 0.03917214232011945,
+   "set_by": "c",
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_corenflos.Retau_fixed.intermediate_type",
@@ -1697,14 +2053,16 @@
    "w_ii": null,
    "w_ii_half_range": null,
    "w_ii_sources": [],
-   "w_c": 0.0,
+   "w_c": 0.007472900072237332,
    "floor": 0.01,
    "band": 0.01,
    "set_by": "floor",
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
@@ -1729,7 +2087,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": true,
+   "interpolated": []
   },
   {
    "row_id": "cp_corenflos.Retau_moving.poiseuille_type",
@@ -1747,14 +2107,16 @@
    "w_ii": null,
    "w_ii_half_range": null,
    "w_ii_sources": [],
-   "w_c": 0.0,
+   "w_c": 0.05628069057817153,
    "floor": 0.01,
-   "band": 0.01,
-   "set_by": "floor",
+   "band": 0.05628069057817153,
+   "set_by": "c",
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
@@ -1779,7 +2141,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": true,
+   "interpolated": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C3000a",
@@ -1808,7 +2172,9 @@
      "band": 0.0004601703067088625,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C6000a",
@@ -1837,7 +2203,9 @@
      "band": 0.0016985574512924373,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C6000b",
@@ -1866,7 +2234,9 @@
      "band": 0.0,
      "set_by": "b"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C12000a",
@@ -1889,7 +2259,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C12000b",
@@ -1912,7 +2284,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "cp_cheng.Retau_top.Re4000",
@@ -1927,17 +2301,26 @@
    "w_i_wording": "",
    "w_i_conversion": "",
    "w_i_note": "Cheng et al. 2023, JFM 955 A4 (paywalled; metadata-only at CaltechAUTHORS)",
-   "w_ii": null,
+   "w_ii": 0.008071959961591315,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
    "floor": 0.005,
-   "band": 0.005,
-   "set_by": "floor",
+   "band": 0.008071959961591315,
+   "set_by": "b",
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Coleman et al. 2017 at zero residual stress",
+     "difference": 0.008071959961591315,
+     "error": 0.00023847488506888973,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "cp_cheng.Retau_top.Re6000",
@@ -1952,7 +2335,7 @@
    "w_i_wording": "",
    "w_i_conversion": "",
    "w_i_note": "Cheng et al. 2023, JFM 955 A4 (paywalled; metadata-only at CaltechAUTHORS)",
-   "w_ii": null,
+   "w_ii": 0.00048154575427510255,
    "w_ii_half_range": null,
    "w_ii_sources": [],
    "w_c": 0.0,
@@ -1962,7 +2345,16 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": [
+    {
+     "source": "Coleman et al. 2017 at zero residual stress",
+     "difference": 0.00048154575427510255,
+     "error": 0.000536658259668341,
+     "counts": true
+    }
+   ]
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
@@ -1985,7 +2377,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
@@ -2008,7 +2402,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
@@ -2031,7 +2427,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
@@ -2054,7 +2452,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
@@ -2077,7 +2477,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
@@ -2100,7 +2502,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
@@ -2123,7 +2527,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
@@ -2146,7 +2552,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
@@ -2169,7 +2577,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
@@ -2192,7 +2602,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
@@ -2215,7 +2627,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
@@ -2238,7 +2652,9 @@
    "band": 0.005,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
@@ -2263,7 +2679,9 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.5.case32",
@@ -2288,7 +2706,9 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N1.case33",
@@ -2313,7 +2733,9 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N2.case34",
@@ -2338,7 +2760,9 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N4.case35",
@@ -2363,7 +2787,9 @@
    "flags": [
     "source states a partial (sampling-only) uncertainty"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_convex.R10.Re87000",
@@ -2388,7 +2814,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_convex.R20.Re87000",
@@ -2413,7 +2841,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_convex.R3.Re87000",
@@ -2438,7 +2868,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_convex.R40.5.Re87000",
@@ -2463,7 +2895,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_convex.R6.Re87000",
@@ -2488,7 +2922,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_concave.R10.Re87000",
@@ -2513,7 +2949,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_concave.R20.Re87000",
@@ -2538,7 +2976,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_concave.R3.Re87000",
@@ -2563,7 +3003,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_concave.R40.5.Re87000",
@@ -2588,7 +3030,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "curved_channel.Cf_concave.R6.Re87000",
@@ -2613,7 +3057,9 @@
    "flags": [
     "primary paper not obtained"
    ],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "injection.Cf_blown",
@@ -2686,7 +3132,9 @@
    "band": 0.02,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
@@ -2709,7 +3157,9 @@
    "band": 0.02,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_pipe.lambda.rk60.logRe5.962",
@@ -2732,7 +3182,9 @@
    "band": 0.02,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_pipe.lambda.rk126.logRe5.970",
@@ -2755,7 +3207,9 @@
    "band": 0.02,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_pipe.lambda.rk252.logRe5.991",
@@ -2778,7 +3232,9 @@
    "band": 0.02,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_channel.dU.Retau750.kplus75",
@@ -2823,7 +3279,9 @@
      "band": 0.3,
      "set_by": "floor"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "rough_channel.dU.Retau1000.kplus100",
@@ -2868,7 +3326,9 @@
      "band": 0.3,
      "set_by": "floor"
     }
-   }
+   },
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15A",
@@ -2891,7 +3351,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15B",
@@ -2914,7 +3376,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15C",
@@ -2937,7 +3401,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_channel.Cf.CH3",
@@ -2960,7 +3426,9 @@
    "band": 0.023423478236667794,
    "set_by": "c",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15A",
@@ -2983,7 +3451,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15B",
@@ -3006,7 +3476,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15C",
@@ -3029,7 +3501,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.Re_theta.K1.5e-06",
@@ -3063,7 +3537,9 @@
    "band": 0.03,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.Re_theta.K2.5e-06",
@@ -3097,7 +3573,9 @@
    "band": 0.17870000000000003,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.Re_theta.K2.75e-06",
@@ -3120,7 +3598,9 @@
    "band": 0.03,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.H.K1.5e-06",
@@ -3154,7 +3634,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.H.K2.5e-06",
@@ -3188,7 +3670,9 @@
    "band": 0.013200000000000068,
    "set_by": "b",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   },
   {
    "row_id": "sink_flow.H.K2.75e-06",
@@ -3211,7 +3695,9 @@
    "band": 0.01,
    "set_by": "floor",
    "flags": [],
-   "alternative_readings": {}
+   "alternative_readings": {},
+   "set_aside": false,
+   "interpolated": []
   }
  ]
 }

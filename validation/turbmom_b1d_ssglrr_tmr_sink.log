@@ -1,0 +1,16 @@
+SSG/LRR-RSM-w2012 second code, sink flow K = 2e-6. Cross-diffusion max(.,0), no floor on CD.
+Laminar against the exact profile, n = 800: largest relative error of Re_theta, H 2.0e-06 ok
+
+== exact production (the values to compare)
+n  200  Re_theta 593.6101  H 1.428194  | ok; ambient reductions 1; doubled domain moves 1.8e-05; second start ok, differs 2.2e-16
+n  400  Re_theta 593.6032  H 1.428214  | ok; ambient reductions 1; doubled domain moves 1.6e-05; second start ok, differs 8.9e-16
+n  800  Re_theta 593.6007  H 1.42822  | ok; ambient reductions 1; doubled domain moves 1.7e-05; second start ok, differs 6.7e-16
+       400 -> 800 change 4.2e-06 (limit 2e-4): ok
+  extrapolated  Re_theta 593.5999  H 1.428222
+
+== shear-only production, printed beside (SPEC section 4 states it for the sink flow)
+n  200  Re_theta 590.9849  H 1.433183  | ok; ambient reductions 1; doubled domain moves 8.9e-08; second start ok, differs 2.2e-16
+n  400  Re_theta 590.9737  H 1.433206  | ok; ambient reductions 1; doubled domain moves 5.5e-09; second start ok, differs 2.2e-16
+n  800  Re_theta 590.9709  H 1.433212  | ok; ambient reductions 1; doubled domain moves 1.7e-09; second start ok, differs 4.4e-16
+       400 -> 800 change 4.7e-06 (limit 2e-4): ok
+  extrapolated  Re_theta 590.97  H 1.433214

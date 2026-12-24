@@ -1,0 +1,6 @@
+lattice: 2108 wavevectors
+Omega/S  0.00: two sphere grids agree within 5e-14; lattice against continuum: b 3.3e-04, rapid pressure / k 1.9e-03
+   against the committed no-rotation log: largest difference 4.8e-04 (printed there to 3 decimals)
+Omega/S  0.25: two sphere grids agree within 3e-14; lattice against continuum: b 2.8e-04, rapid pressure / k 1.6e-03
+Omega/S  0.50: two sphere grids agree within 2e-14; lattice against continuum: b 2.1e-04, rapid pressure / k 1.2e-03
+Omega/S -0.25: two sphere grids agree within 6e-14; lattice against continuum: b 2.6e-04, rapid pressure / k 2.2e-03

@@ -1,0 +1,325 @@
+{
+ "column": "Launder-Sharma k-epsilon",
+ "format": "b1d-ke-1",
+ "model": "ke",
+ "provenance": {
+  "commit": "c75d57e371b7b2033e6b0a42253b1a25d4d8a5b4",
+  "script": "tools/b1d_ke_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_ke.py": "35d4c7e3be909a8ea3ab8bc4f080a6178e2eebbddaeba9f6116a0d1b390de142",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_ke_rows.py": "505f682e1d5fc1ff80fba83036877bbe01a2411bb9713c663fde2af247d1eacd",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "sink_flow.H.K2.75e-06": {
+   "ambient_level": [
+    1,
+    1
+   ],
+   "column": "Launder-Sharma k-epsilon",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       1.6894965893471647,
+       1.694760470684479,
+       1.696109300484706,
+       1.6964487482589075,
+       1.6965338227626237
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       1.6894965893471423,
+       1.6947604706844803,
+       1.6961093004847034,
+       1.6964487482589117,
+       1.696533822762624
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "newton_correction": {
+    "main": 2.2622382997647966e-10
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 3.4328609753229594e-08,
+     "200": 5.503300926867149e-09,
+     "3200": 9.773010528440093e-08,
+     "400": 6.450644546559546e-09,
+     "800": 1.8220913883706615e-08
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.6894965884209638,
+         "Re_theta": 317.4760139765378
+        },
+        {
+         "H": 1.6894965893471647,
+         "Re_theta": 317.4760137207968
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.696109300484706,
+         "Re_theta": 314.8660615601717
+        },
+        {
+         "H": 1.6964052372928957,
+         "Re_theta": 314.7506851461966
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3.2651727364904812,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.6961093004847017,
+       "values": [
+        1.694760470684479,
+        1.696109300484706
+       ]
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.6894965884195556,
+         "Re_theta": 317.47601397710054
+        },
+        {
+         "H": 1.6894965893471423,
+         "Re_theta": 317.4760137208061
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.6961093004847034,
+         "Re_theta": 314.8660615601725
+        },
+        {
+         "H": 1.6964052372929002,
+         "Re_theta": 314.75068514619505
+        }
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 3.265172736490527,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 1.6961093004847045,
+       "values": [
+        1.6947604706844803,
+        1.6961093004847034
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 1.54,
+   "w": 0.01
+  },
+  "sink_flow.Re_theta.K2.75e-06": {
+   "ambient_level": [
+    1,
+    1
+   ],
+   "column": "Launder-Sharma k-epsilon",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       317.4760137207968,
+       315.3917862091909,
+       314.8660615601717,
+       314.7342835135484,
+       314.70129003630564
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       317.4760137208061,
+       315.39178620919046,
+       314.8660615601725,
+       314.734283513547,
+       314.70129003630495
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "K": 2.75e-06
+   },
+   "newton_correction": {
+    "main": 1.7062375372992157e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 3.4328609753229594e-08,
+     "200": 5.503300926867149e-09,
+     "3200": 9.773010528440093e-08,
+     "400": 6.450644546559546e-09,
+     "800": 1.8220913883706615e-08
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.6894965884209638,
+         "Re_theta": 317.4760139765378
+        },
+        {
+         "H": 1.6894965893471647,
+         "Re_theta": 317.4760137207968
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.6964487482589075,
+         "Re_theta": 314.7342835135484
+        },
+        {
+         "H": 1.6965229265240709,
+         "Re_theta": 314.70539624941006
+        }
+       ],
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 3.259447230221715,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 314.73428351358996,
+       "values": [
+        314.8660615601717,
+        314.7342835135484
+       ]
+      },
+      {
+       "ambient_sequence": [
+        {
+         "H": 1.6894965884195556,
+         "Re_theta": 317.47601397710054
+        },
+        {
+         "H": 1.6894965893471423,
+         "Re_theta": 317.4760137208061
+        }
+       ],
+       "domain_sequence": [
+        {
+         "H": 1.6964487482589117,
+         "Re_theta": 314.734283513547
+        },
+        {
+         "H": 1.6965229265240698,
+         "Re_theta": 314.70539624941074
+        }
+       ],
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 3.2594472302216313,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 314.7342835135453,
+       "values": [
+        314.8660615601725,
+        314.734283513547
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 385.0,
+   "w": 0.03
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:45:03+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "d8ae3b63de5f",
+  "start": "2026-12-22T22:44:52+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

@@ -1,0 +1,52 @@
+== lives: along
+pipe 500: S k/eps at N 0 4.019, T/(k/eps) 0.22633721576510063
+   efficiency at N 0: model 0.122 data 0.158
+   N 0.25: data 0.870, age 60 | L1 model/data 0.970 0.970 0.969 0.969 holds | L2 0.279 0.279 0.277 0.277 holds | L3 0.092 0.092 0.093 0.093 holds
+   N 0.5: data 0.682, age 60 | L1 model/data 0.971 0.971 0.971 0.971 holds | L2 0.321 0.321 0.317 0.317 holds | L3 0.035 0.035 0.037 0.037 holds
+   N 1: data 0.357, age 60 | L1 model/data 1.289 1.289 1.267 1.267 holds | L2 0.272 0.272 0.242 0.242 NO VERDICT (grids or ages differ) | L3 0.295 0.295 0.296 0.296 fails
+   N 2: data 0.240, age 90 | L1 model/data 1.060 1.060 0.899 0.899 NO VERDICT (grids or ages differ) | L2 1.023 1.023 0.770 0.770 NO VERDICT (grids or ages differ) | L3 0.734 0.734 0.823 0.823 NO VERDICT (grids or ages differ)
+   N 4: data 0.211, age 90 | L1 model/data 0.634 0.634 0.327 0.327 NO VERDICT (grids or ages differ) | L2 1.672 1.672 1.047 1.047 NO VERDICT (grids or ages differ) | L3 1.396 1.396 2.335 2.335 NO VERDICT (grids or ages differ)
+pipe 1140: S k/eps at N 0 4.078, T/(k/eps) 0.21801429439031123
+   efficiency at N 0: model 0.117 data 0.146
+   N 0.25: data 0.857, age 60 | L1 model/data 1.009 1.009 1.009 1.009 holds | L2 0.282 0.282 0.280 0.280 holds | L3 0.107 0.107 0.107 0.107 holds
+   N 0.5: data 0.714, age 60 | L1 model/data 0.982 0.982 0.982 0.982 holds | L2 0.356 0.356 0.352 0.352 holds | L3 0.075 0.075 0.077 0.077 holds
+   N 1: data 0.509, age 60 | L1 model/data 0.898 0.898 0.897 0.897 holds | L2 0.289 0.289 0.283 0.283 holds | L3 0.126 0.126 0.127 0.127 holds
+   N 2: data 0.264, age 90 | L1 model/data 0.941 0.941 0.820 0.820 NO VERDICT (grids or ages differ) | L2 0.769 0.769 0.552 0.552 NO VERDICT (grids or ages differ) | L3 0.682 0.682 0.768 0.768 NO VERDICT (grids or ages differ)
+   N 4: data 0.214, age 90 | L1 model/data 0.438 0.438 0.274 0.274 NO VERDICT (grids or ages differ) | L2 1.186 1.186 0.522 0.522 NO VERDICT (grids or ages differ) | L3 1.757 1.757 2.699 2.699 NO VERDICT (grids or ages differ)
+pipe 2000: S k/eps at N 0 4.008, T/(k/eps) 0.2279112269712078
+   efficiency at N 0: model 0.123 data 0.148
+   N 0.25: data 0.800, age 60 | L1 model/data 1.092 1.092 1.092 1.092 holds | L2 0.241 0.241 0.238 0.238 holds | L3 0.085 0.085 0.086 0.086 holds
+   N 0.5: data 0.652, age 60 | L1 model/data 1.094 1.094 1.094 1.094 holds | L2 0.264 0.264 0.259 0.259 holds | L3 0.039 0.039 0.041 0.041 holds
+   N 1: data 0.511, age 60 | L1 model/data 0.920 0.920 0.917 0.917 holds | L2 0.257 0.257 0.253 0.253 holds | L3 0.108 0.108 0.106 0.106 holds
+   N 2: data 0.290, age 60 | L1 model/data 0.793 0.793 0.712 0.712 NO VERDICT (grids or ages differ) | L2 0.532 0.532 0.378 0.378 NO VERDICT (grids or ages differ) | L3 0.674 0.674 0.757 0.757 NO VERDICT (grids or ages differ)
+   N 4: data 0.202, age 90 | L1 model/data 0.273 0.273 0.266 0.266 NO VERDICT (grids or ages differ) | L2 0.619 0.619 0.678 0.678 NO VERDICT (grids or ages differ) | L3 2.699 2.699 2.880 2.880 NO VERDICT (grids or ages differ)
+plane: S k/eps 3.623, T/(k/eps) 0.30333683663931316
+   efficiency: model 0.174 data 0.196
+   convex 40.5: data 0.799, age 60 | L4 model/data 1.142 1.142 1.141 1.141 holds
+   convex 20.0: data 0.707, age 60 | L4 model/data 1.141 1.141 1.136 1.136 holds
+== lives: equal
+pipe 500: S k/eps at N 0 4.019, T/(k/eps) 0.38
+   efficiency at N 0: model 0.154 data 0.158
+   N 0.25: data 0.870, age 21 | L1 model/data 0.888 0.888 0.889 0.889 holds | L2 0.102 0.102 0.098 0.098 holds | L3 0.093 0.093 0.092 0.092 holds
+   N 0.5: data 0.682, age 21 | L1 model/data 0.809 0.809 0.811 0.811 holds | L2 0.115 0.115 0.109 0.109 holds | L3 0.196 0.196 0.194 0.194 fails
+   N 1: data 0.357, age 21 | L1 model/data 0.905 0.905 0.896 0.896 holds | L2 0.237 0.237 0.212 0.212 NO VERDICT (grids or ages differ) | L3 0.472 0.472 0.480 0.480 fails
+   N 2: data 0.240, age 21 | L1 model/data 0.580 0.580 0.512 0.512 NO VERDICT (grids or ages differ) | L2 0.481 0.481 0.315 0.315 NO VERDICT (grids or ages differ) | L3 0.996 0.996 1.119 1.119 NO VERDICT (grids or ages differ)
+   N 4: data 0.211, age 21 | L1 model/data 0.316 0.316 0.136 0.136 NO VERDICT (grids or ages differ) | L2 1.290 1.290 0.355 0.355 NO VERDICT (grids or ages differ) | L3 1.947 1.947 4.090 4.090 NO VERDICT (grids or ages differ)
+pipe 1140: S k/eps at N 0 4.078, T/(k/eps) 0.38
+   efficiency at N 0: model 0.154 data 0.146
+   N 0.25: data 0.857, age 21 | L1 model/data 0.916 0.916 0.916 0.916 holds | L2 0.103 0.103 0.099 0.099 holds | L3 0.076 0.076 0.075 0.075 holds
+   N 0.5: data 0.714, age 21 | L1 model/data 0.816 0.816 0.818 0.818 holds | L2 0.127 0.127 0.121 0.121 holds | L3 0.164 0.164 0.162 0.162 fails
+   N 1: data 0.509, age 21 | L1 model/data 0.656 0.656 0.655 0.655 fails | L2 0.125 0.125 0.123 0.123 holds | L3 0.385 0.385 0.389 0.389 fails
+   N 2: data 0.264, age 21 | L1 model/data 0.509 0.509 0.456 0.456 NO VERDICT (grids or ages differ) | L2 0.342 0.342 0.163 0.163 NO VERDICT (grids or ages differ) | L3 0.967 0.967 1.093 1.093 NO VERDICT (grids or ages differ)
+   N 4: data 0.214, age 21 | L1 model/data 0.173 0.173 0.098 0.098 NO VERDICT (grids or ages differ) | L2 0.388 0.388 0.862 0.862 NO VERDICT (grids or ages differ) | L3 3.052 3.052 5.489 5.489 NO VERDICT (grids or ages differ)
+pipe 2000: S k/eps at N 0 4.008, T/(k/eps) 0.38
+   efficiency at N 0: model 0.154 data 0.148
+   N 0.25: data 0.800, age 21 | L1 model/data 0.996 0.996 0.997 0.997 holds | L2 0.090 0.090 0.086 0.086 holds | L3 0.071 0.071 0.070 0.070 holds
+   N 0.5: data 0.652, age 21 | L1 model/data 0.920 0.920 0.922 0.922 holds | L2 0.086 0.086 0.079 0.079 holds | L3 0.163 0.163 0.161 0.161 fails
+   N 1: data 0.511, age 21 | L1 model/data 0.681 0.681 0.681 0.681 fails | L2 0.188 0.188 0.181 0.181 holds | L3 0.341 0.341 0.343 0.343 fails
+   N 2: data 0.290, age 21 | L1 model/data 0.428 0.428 0.401 0.401 NO VERDICT (grids or ages differ) | L2 0.042 0.042 0.159 0.159 NO VERDICT (grids or ages differ) | L3 1.018 1.018 1.116 1.116 NO VERDICT (grids or ages differ)
+   N 4: data 0.202, age 21 | L1 model/data 0.057 0.057 0.078 0.078 NO VERDICT (grids or ages differ) | L2 3.414 3.414 1.811 1.811 NO VERDICT (grids or ages differ) | L3 9.310 9.310 7.295 7.295 NO VERDICT (grids or ages differ)
+plane: S k/eps 3.623, T/(k/eps) 0.38
+   efficiency: model 0.155 data 0.196
+   convex 40.5: data 0.799, age 21 | L4 model/data 1.101 1.101 1.100 1.100 holds
+   convex 20.0: data 0.707, age 21 | L4 model/data 1.089 1.089 1.088 1.088 holds

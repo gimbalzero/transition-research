@@ -1,0 +1,132 @@
+{
+ "record_sha256": "44e6c9c16924df539d2b03fe6072df0f8a6528203504b89e1d11230a0c037509",
+ "row_id": "free_shear.S.round_jet",
+ "second": {
+  "S": 0.1198745783898077,
+  "S_coarser": 0.11987381121181775,
+  "converged": true,
+  "degree": 2,
+  "domain_change": 2.0234572017940877e-07,
+  "elements": 387,
+  "eps_min_over_edge": 0.9585769571508648,
+  "guard_points": 0,
+  "half": 0.8330168414626986,
+  "k_min_over_edge": 0.9782079555159289,
+  "level": 1,
+  "level_change": 1.031509436755229e-06,
+  "non_positive_points": 0,
+  "nt_e": 4.5115874341405916e-07,
+  "omega_e": 0.00834208743906203,
+  "refine_change": 6.39983890038387e-06,
+  "settled": true,
+  "start": 1.0,
+  "starts": {
+   "1.0": {
+    "S": 0.1198745783898077,
+    "S_coarser": 0.11987381121181775,
+    "converged": true,
+    "degree": 2,
+    "domain_change": 2.0234572017940877e-07,
+    "elements": 387,
+    "eps_min_over_edge": 0.9585769571508648,
+    "guard_points": 0,
+    "half": 0.8330168414626986,
+    "k_min_over_edge": 0.9782079555159289,
+    "level": 1,
+    "level_change": 1.031509436755229e-06,
+    "non_positive_points": 0,
+    "nt_e": 4.5115874341405916e-07,
+    "omega_e": 0.00834208743906203,
+    "refine_change": 6.39983890038387e-06,
+    "settled": true,
+    "start": 1.0,
+    "trail": [
+     [
+      0,
+      0.8330168414626986,
+      0.11987393486291278
+     ],
+     [
+      1,
+      0.8330168414626986,
+      0.11987381121181775
+     ],
+     [
+      1,
+      1.6660336829253972,
+      0.11987378695586509
+     ]
+    ]
+   },
+   "10.0": {
+    "S": 0.11987457838980753,
+    "S_coarser": 0.11987381121181795,
+    "converged": true,
+    "degree": 2,
+    "domain_change": 2.0234572295496633e-07,
+    "elements": 387,
+    "eps_min_over_edge": 0.9585769571508576,
+    "guard_points": 0,
+    "half": 0.8330168414626983,
+    "k_min_over_edge": 0.9782079555159426,
+    "level": 1,
+    "level_change": 1.0315094346458054e-06,
+    "non_positive_points": 0,
+    "nt_e": 4.5115874341405916e-07,
+    "omega_e": 0.008342087439062031,
+    "refine_change": 6.399838897275245e-06,
+    "settled": true,
+    "start": 10.0,
+    "trail": [
+     [
+      0,
+      0.8330168414626983,
+      0.11987393486291273
+     ],
+     [
+      1,
+      0.8330168414626983,
+      0.11987381121181795
+     ],
+     [
+      1,
+      1.6660336829253966,
+      0.11987378695586495
+     ]
+    ]
+   }
+  },
+  "trail": [
+   [
+    0,
+    0.8330168414626986,
+    0.11987393486291278
+   ],
+   [
+    1,
+    0.8330168414626986,
+    0.11987381121181775
+   ],
+   [
+    1,
+    1.6660336829253972,
+    0.11987378695586509
+   ]
+  ]
+ },
+ "sources": {
+  "src/turbmom/b1d_ke_second_shear.py": "191ed7332bea5cabd231b13a9c51a8de0406cda566a18ca4dfef3e4bc76c3dba",
+  "src/turbmom/b1d_second.py": "3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823",
+  "tools/b1d_ke_second_compare.py": "2487bffd71417f40ffc687ef12ad179ba6785b96fd352f9a09969dbe2ecb5959"
+ },
+ "value": 0.1198745783898077,
+ "verdict": {
+  "agrees": true,
+  "compared": true,
+  "difference": 4.3153212935909124e-05,
+  "flow": "round_jet",
+  "follows_flow": true,
+  "record_sha256": "44e6c9c16924df539d2b03fe6072df0f8a6528203504b89e1d11230a0c037509",
+  "why": ""
+ }
+}

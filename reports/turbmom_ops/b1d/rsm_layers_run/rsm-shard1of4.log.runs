@@ -1,0 +1,1 @@
+# launch 2026-12-22T20:25:00Z commit 84acbdd mode fresh: /usr/local/bin/python3 /home/user/b1d_layers_checkout/tools/b1d_rsm_layers.py shard --shard 1/4 --out /home/user/b1d_layers_out --ledger /home/user/b1d_layers_checkout/reports/turbmom_ops/b1d/rsm_layers_runs.jsonl --run-rows

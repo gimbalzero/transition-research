@@ -1,0 +1,1 @@
+# launch 2026-12-22T18:12:44Z commit 52dfa9cf mode fresh: /usr/local/bin/python /home/user/rsm_run_checkout/tools/b1d_rsm_rows.py shard --shard 4/4 --out /home/user/rsm_run_out --ledger /home/user/rsm_run_checkout/reports/turbmom_ops/b1d/rsm_runs.jsonl --run-rows

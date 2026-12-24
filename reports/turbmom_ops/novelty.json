@@ -1359,6 +1359,22 @@
    "read_in_full": 3,
    "report": "reports/turbmom_ops/prior_art_reports/stress_closure_1d.md",
    "second_check": null
+  },
+  {
+   "item": "v2-rapid-entropy-closure",
+   "title": "Maximum-entropy closure of the rapid pressure term for given stress, dimensionality and stropholysis",
+   "rating": "N2",
+   "confidence": "medium",
+   "nearest": "Kassinos & Reynolds structure-tensor linear model (1994/1995), and Kommalapati et al. 2026, which learns the same undetermined remainder from rapid-distortion data",
+   "difference": "the remainder is chosen by maximum entropy of the eddy distribution given R, D, Q*, with no fitted constant (Bingham-type closure, published for liquid crystals, not found for rapid pressure)",
+   "kind": "idea",
+   "stage": "after",
+   "date": "2026-12-23",
+   "commit": "b6967a1",
+   "depth": "standard",
+   "read_in_full": 3,
+   "report": "reports/turbmom_ops/prior_art_reports/rapid_entropy_closure_after.md",
+   "second_check": null
   }
  ],
  "owed": [

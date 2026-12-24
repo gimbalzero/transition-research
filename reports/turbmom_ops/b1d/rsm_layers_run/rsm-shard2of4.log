@@ -1,0 +1,41 @@
+commit 84acbdd; cmd: /usr/local/bin/python3 /home/user/b1d_layers_checkout/tools/b1d_rsm_layers.py shard --shard 2/4 --out /home/user/b1d_layers_out --ledger /home/user/b1d_layers_checkout/reports/turbmom_ops/b1d/rsm_layers_runs.jsonl --run-rows; env: OMP_NUM_THREADS=1 
+  ssglrr 001 start 1 n   100 ok
+  ssglrr 001 start 1 n   200 ok
+  ssglrr 001 start 1 n   400 ok
+  ssglrr 001 start 1 n   800 ok
+  ssglrr 001 start 1 n  1600 ok
+  ssglrr 001 start 1 n  3200 ok
+  ssglrr 001 start 2 n   100 ok
+  ssglrr 001 start 2 n   200 ok
+  ssglrr 001 start 2 n   400 ok
+  ssglrr 001 start 2 n   800 ok
+  ssglrr 001 start 2 n  1600 ok
+  ssglrr 001 start 2 n  3200 ok
+ssglrr 001: written
+  ssglrr 005 start 1 n   100 ok
+  ssglrr 005 start 1 n   200 ok
+  ssglrr 005 start 1 n   400 ok
+  ssglrr 005 start 1 n   800 ok
+  ssglrr 005 start 1 n  1600 ok
+  ssglrr 005 start 1 n  3200 ok
+  ssglrr 005 start 2 n   100 ok
+  ssglrr 005 start 2 n   200 ok
+  ssglrr 005 start 2 n   400 ok
+  ssglrr 005 start 2 n   800 ok
+  ssglrr 005 start 2 n  1600 ok
+  ssglrr 005 start 2 n  3200 ok
+ssglrr 005: written
+  ssglrr 009 start 1 n   100 ok
+  ssglrr 009 start 1 n   200 ok
+  ssglrr 009 start 1 n   400 ok
+  ssglrr 009 start 1 n   800 ok
+  ssglrr 009 start 1 n  1600 ok
+  ssglrr 009 start 1 n  3200 ok
+  ssglrr 009 start 2 n   100 ok
+  ssglrr 009 start 2 n   200 ok
+  ssglrr 009 start 2 n   400 ok
+  ssglrr 009 start 2 n   800 ok
+  ssglrr 009 start 2 n  1600 ok
+  ssglrr 009 start 2 n  3200 ok
+ssglrr 009: written
+DONE exit 0

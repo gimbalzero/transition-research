@@ -1,0 +1,106 @@
+commit f093d80; cmd: /home/user/transition-research/.venv/bin/python3 /tmp/claude-0/s/755704392552/scratchpad/wt_launch/tools/b1d_run_rows.py shard --shard 3/4 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run/m1 --wall-root /tmp/claude-0/s/755704392552/scratchpad/b1d-wall --free-root /tmp/claude-0/s/755704392552/scratchpad/wt_launch --machine 1/1 --ledger /tmp/claude-0/s/755704392552/scratchpad/wt_launch/reports/turbmom_ops/b1d/runs.jsonl --run-rows --model sa kw --wall-only --repeat-of 110057307d49 --reason solved by accident before the scored run; env: OMP_NUM_THREADS=1 
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 001: written
+sa wall 003: written
+sa wall 005: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 007: written
+sa wall 009: written
+sa wall 011: written
+sa wall 013: written
+sa wall 015: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 017: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 019: written
+sa wall 021: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 023: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 025: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 027: written
+sa wall 029: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 031: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 033: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 035: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 037: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 039: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 041: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 043: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 045: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 047: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 049: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 051: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 053: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 055: written
+sa wall 057: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 059: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 061: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 063: written
+sa wall 065: written
+sa wall 067: written
+sa wall 069: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 071: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 073: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 075: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 077: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 079: written
+sa wall 081: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 083: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa wall 085: written
+sa wall 087: written
+DONE exit 0

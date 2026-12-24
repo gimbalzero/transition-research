@@ -1,0 +1,21 @@
+production + Coriolis - convection, six components differing: 0
+P = tr/2, difference: 0
+strain, components differing: 0
+absolute rotation tensor, components differing: 0
+W of fluid at rest seen from a rotating frame (nonzero components): 0
+generalised gradient diffusion of the stresses, components differing: 0
+omega diffusion, difference: 0
+grad k . grad omega, difference: 0
+trace of L(X), symmetric X (no curvature term in k): 0
+theta momentum (1/r^2)(r^2 tau)', difference: 0
+z momentum (1/r)(r tau)', difference: 0
+s equation, m = 0, difference: 0
+s equation, m = 1, difference: 0
+wall balance -3 nu s'^2/s + beta/(2 s) = 0 gives s' = sqrt(6)*sqrt(beta)/(6*sqrt(nu))
+plane pressure-strain, components differing: 0
+its trace: -C1*a11*eps - C1*a22*eps - C1*a33*eps - C1s*P*a11 - C1s*P*a22 - C1s*P*a33
+plane P+F uu = 4*Omega*R01 - 2*R01*S
+plane P+F vv = -4*Omega*R01
+plane P+F ww = 0
+plane P+F uv = -2*Omega*R00 + 2*Omega*R11 - R11*S
+swirl-free strain and rotation: [[0, 0, Derivative(U(r), r)/2], [0, 0, 0], [Derivative(U(r), r)/2, 0, 0]]

@@ -1,0 +1,17 @@
+size of delta at the largest relative roughness of the row class (k_s+ from the row inputs; nothing solved)
+  channel, k_s/h 0.105: delta/k_s 0.0908  delta/h 0.0095
+  pipe, k_s/R 1/15: delta/k_s 0.0328  delta/h 0.0022
+Delta U+ of a channel minus its input: band 0.2-0.3 h, centre line, bulk
+  Re_tau   187 k_s+   57 revision 2: -0.087  -0.087  -0.206   = smooth channel at delta minus input -0.087; bulk also -0.119 from the layer at rest
+  Re_tau   187 k_s+   57 revision 1: -0.475  -0.097  -0.604
+  Re_tau   600 k_s+   57 revision 2: -0.027  -0.027  -0.064   = smooth channel at delta minus input -0.027; bulk also -0.038 from the layer at rest
+  Re_tau   600 k_s+   57 revision 1: -0.126  -0.030  -0.216
+  Re_tau  1000 k_s+  100 revision 2: -0.018  -0.018  -0.052   = smooth channel at delta minus input -0.018; bulk also -0.034 from the layer at rest
+  Re_tau  1000 k_s+  100 revision 1: -0.092  -0.016  -0.165
+  Re_tau  3000 k_s+  300 revision 2: -0.005  -0.005  -0.027   = smooth channel at delta minus input -0.005; bulk also -0.023 from the layer at rest
+  Re_tau  3000 k_s+  300 revision 1: -0.048  -0.003  -0.092
+prediction, tau_rough/tau_smooth at Re_* 5000
+  k_s/h 0.02 revision 2: 1.7443 (two-wall solver 1.7443)  Bs +-0.2: 0.0283  smooth side +-0.2 u_tau: 0.0213  band 1.709 to 1.780;  smooth side +-0.5: 0.0534
+  k_s/h 0.02 revision 1: 1.7445 (two-wall solver 1.7445)  Bs +-0.2: 0.0283  smooth side +-0.2 u_tau: 0.0213  band 1.709 to 1.780;  smooth side +-0.5: 0.0534
+  k_s/h 0.04 revision 2: 2.0146 (two-wall solver 2.0147)  Bs +-0.2: 0.0354  smooth side +-0.2 u_tau: 0.0247  band 1.971 to 2.058;  smooth side +-0.5: 0.0620
+  k_s/h 0.04 revision 1: 2.0149 (two-wall solver 2.0149)  Bs +-0.2: 0.0354  smooth side +-0.2 u_tau: 0.0247  band 1.972 to 2.058;  smooth side +-0.5: 0.0620

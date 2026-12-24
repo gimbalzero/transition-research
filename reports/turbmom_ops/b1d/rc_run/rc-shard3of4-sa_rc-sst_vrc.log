@@ -1,0 +1,25 @@
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 001: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 003: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 005: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 007: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 009: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 011: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 013: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:312: RuntimeWarning: overflow encountered in power
+  fw = gg * ((1 + CW3**6) / (gg**6 + CW3**6)) ** (1.0 / 6.0)
+sa_rc 015: written
+DONE exit 0

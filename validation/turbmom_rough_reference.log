@@ -1,0 +1,4 @@
+sa Re_tau 400 k_s+ 6.4: Delta U+ 0.839  (from 800 intervals -0.0001)
+sa Re_tau 600 k_s+ 9.6: Delta U+ 1.324  (from 800 intervals -0.0001)
+kw Re_tau 400 k_s+ 6.4: Delta U+ 0.543  (from 800 intervals -0.0042)
+kw Re_tau 600 k_s+ 9.6: Delta U+ 2.304  (from 800 intervals -0.0008)

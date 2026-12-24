@@ -1,0 +1,8 @@
+k-omega 2006 (sk .6, sw .5, sd 1/8, beta .0708, beta* .09): n [1.342]
+SST away from walls (1, .856, 2 x .856, .0828, .09): n [15.75]
+standard k-eps (1, 1.3, 1.92): n [2.487] (the repository's search summary gives models a range up to 2.5)
+   residual k-omega: k 8.3e-08, omega 7.0e-08
+   residual SST: k 5.9e-06, omega 2.5e-06
+law L: n 1 needs sigma/beta^2 = 6.00
+law L: n 1.35 needs sigma/beta^2 = 10.94
+law L: n 1.5 needs sigma/beta^2 = 13.50

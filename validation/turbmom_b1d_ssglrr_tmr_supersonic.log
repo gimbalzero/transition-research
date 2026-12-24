@@ -1,0 +1,23 @@
+SSG/LRR-RSM-w2012 second code, supersonic off-row cases. Cross-diffusion max(.,0), no floor on CD.
+
+Laminar (stresses zero), C_f at n = 800 against scipy solve_bvp; limit 1e-4
+  channel  0.001758138  reference 0.00175813  error 4.2e-06 ok
+  pipe     0.003486737  reference 0.003486697  error 1.1e-05 ok
+
+== compressible channel: M 2.0 Re_b 10000 Pr 0.72
+n  200  Cf 0.00873037  | two starts differ 6.9e-10  max mu_t/mu 20.6  theta max 1.68142  Newton correction < 1e-6: True
+n  400  Cf 0.008731035  | two starts differ 3.6e-11  max mu_t/mu 20.6  theta max 1.68153  Newton correction < 1e-6: True
+n  800  Cf 0.008731202  | two starts differ 3.6e-11  max mu_t/mu 20.6  theta max 1.68156  Newton correction < 1e-6: True
+       400 -> 800 change 1.9e-05 (limit 2e-4): ok; order 1.99
+  extrapolated  Cf 0.008731258
+
+== compressible pipe: M 2.2 Re_b 8000 Pr 0.71
+n  200  Cf 0.01114286  | two starts differ 2.3e-10  max mu_t/mu 15.1  theta max 1.90042  Newton correction < 1e-6: True
+n  400  Cf 0.01114337  | two starts differ 2.3e-10  max mu_t/mu 15.1  theta max 1.90050  Newton correction < 1e-6: True
+n  800  Cf 0.0111435  | two starts differ 2.4e-10  max mu_t/mu 15.1  theta max 1.90052  Newton correction < 1e-6: True
+       400 -> 800 change 1.2e-05 (limit 2e-4): ok; order 2.00
+  extrapolated  Cf 0.01114354
+
+M = 0.001 against the incompressible code at the same Re_b (n = 400), C_f
+  channel  0.007414495  0.007414345  difference 2.0e-05
+  pipe     0.009028552  0.009028244  difference 3.4e-05
