@@ -21,8 +21,11 @@
 The linearised equations with an even random stirring missed the shape of the stress carriers (`first_principles/NOTES.md`, FAIL). No published route from the equations to the log-law constant without a further assumption is on file. So: the exact equations never close by themselves, one physical assumption is unavoidable,
 and version 2 has to state it in words, without a number in it.
 
-**Order of work, changed 01:15 UTC on Clara's argument** (`version2_one_equation.md` at b22533b0 on `claude/lead-direction`; its points 4a and 4b are with a judge): the one assumption is written for the fluctuations, with shear, rotation, viscosity and the walls in it,
+**Order of work, changed 01:15 UTC on Clara's argument** (`version2_one_equation.md` at b22533b0 on `claude/lead-direction`; [judged](../judge/version2_one_equation_derivation.md) unsound as written, its core upheld with limits): the one assumption is written for the fluctuations, with shear, rotation, viscosity and the walls in it,
 and has to pass that page's exact demands on paper, rotation first, *before* the layer y⁺ 5 to 20 is worked out. A wall layer without rotation can't show whether an assumption survives rotation. Redoing the streak length with the sliding energy removed is dropped: it still carries the measured 0.3.
+
+**What the judge lets us use:** "A closed law in which rotation appears in no equation, coefficient or boundary condition keeps its non-rotating solution at every rotation rate. If that solution is unique, the law can't give the measured difference in channel or pipe."
+Not allowed as exact demands: that total stress, wall units or separate curvature terms are forbidden; that the converging wall is the proved cause. Clara's section 1 is corrected before anything is tested against it.
 
 **After that, on paper, no data:** the layer y⁺ 5 to 20 from the full viscous equations: which part of the motion slides and which works. Entry conditions: none of the measured numbers above; the one assumption stated before anything is computed; checked against why LRA-T and the linearised route failed.
 Then a line written by somebody else, and pipes and flat plates before the four channels, which have been looked at too often.
