@@ -3,8 +3,9 @@
 `CLAUDE.md` is a symlink to this file. Two research projects live here; work on the one your task names.
 
 - **turbmom (active).** Find one physical rule for how eddies carry momentum, from geometry, fluid properties and
-  driving forces alone: one small set of constants, fitted once on declared calibration flows and then frozen, one code
+  driving forces alone: one governing equation with no fitted or tuned number (owner, 2026-12-24), one code
   path, no per-flow switch, no validity window. A failing row is evidence of missing physics.
+  **Success (owner, 2026-12-24):** nothing fitted or tuned, and every benchmark row right; the first milestone is more rows than version 1.
   Goal and tiers: [goal.md](reports/turbmom_ops/goal.md).
 - **hyptran (paused).** Hypersonic transition. See `README.md` and `reports/Hypersonic resume notes.md`.
 
@@ -23,6 +24,9 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
 - 2-D and 3-D work is parked in [parked_2d_3d](reports/turbmom_ops/parked_2d_3d/README.md). From the 2-D stage on, SU2 is
   the solver of record, CFL3D the second checker, and one tensor form of the rule must reproduce its 1-D answers (R11).
 - The README bar is the older in-house reading (benchmark v7) until rows are re-scored, and says so.
+
+**The equation comes first (owner, 2026-12-24).** No new simulation, scored run or other long job starts before version 2's governing equation stands on paper from
+first principles. Paper checks of about a minute go on; what was already running may finish.
 
 Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 
@@ -50,7 +54,7 @@ These keep the results believable. They bind every session, and speed is never a
 2. **Freeze before solving.** The rule, constants, pass criteria, grids and tolerances are committed before a held-out
    case is solved. Nothing frozen is changed to get a run through: report the evidence, carry on with the rows it does
    not touch, and mark affected numbers pending until the amendment is judged.
-3. **Fit once.** Calibration flows, fitting script and objective are committed before the fit. The set gets a version
+3. **Nothing is fitted** in version 2 and later, to a flow or to any experiment: a number comes out of the equations, or it isn't used, "universal" constants (Kolmogorov, von Kármán) included; the one physical assumption is stated in words. A derived number that disagrees with experiment is a miss; it is never swapped for the measured one (owner, 2026-12-24). *Version 1 and the comparison models keep the older rule:* fit once. Calibration flows, fitting script and objective are committed before the fit. The set gets a version
    name, is used on every row, and calibration rows are reported apart from rows the constants never saw. Every number
    in a rule is labelled in its registry (`constants/<rule>.json`, `tools/constants.py`).
 4. **Nobody marks their own work.** The judge rules on derivations, reservations and results; the referee checks the
@@ -119,6 +123,14 @@ These keep the results believable. They bind every session, and speed is never a
   that introduction from [roster.md](reports/turbmom_ops/roster.md), adds the new colleague there, and briefs it as one: why the work matters, what is known, what is open,
   and that disagreement is wanted. The name goes in the session title, or first in the Agent tool's `description` and prompt. Character shapes how
   someone thinks and what they notice. It never changes evidence, limits, closed files or a verdict. Judges, referees and examiners get a name and a neutral role only.
+- **Few messages between sessions.** Each one wakes a session that reads its whole history again. The owner measured messages at about half of our context use
+  (2026-12-23), and it counts against the 5-hour and weekly limits. A message has at most about 120 words and the path of a pushed page for the rest; list sessions and events with small limits. Write **at once** when something
+  succeeds, fails, stalls or turns out differently than expected, also in the middle of a job, and when a decision is needed (owner, 2026-12-23); sealed runs report their state, never values.
+  Routine progress ("still running", as planned) goes into the pushed branch, not into a message. **On a long job the coordinator or lead may ask for progress at any time** (owner,
+  2026-12-23), after a look at the branch: how far, expected end, anything odd. A long job therefore keeps those three in one status line, pushed with its saved progress. All points in one message; no thanks, no "received", no question the committed files answer. One background wait per run. A session whose job is done is archived; a new job goes to a fresh session.
+- **Safety stops are respected** (owner, 2026-12-23). Nobody asks a colleague to search, copy or quote its session transcript, its thinking or its context, and nobody
+  does so with its own. Ask what was done, and read committed scripts, logs and pages. After a stop: drop the request, don't reword it, tell the parent; the parent
+  tells the coordinator, who tells the owner. If later work is still needed, a fresh session gets it, briefed from committed files only.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
