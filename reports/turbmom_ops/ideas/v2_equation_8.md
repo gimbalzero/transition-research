@@ -1,0 +1,36 @@
+# Version 2, eighth form: exact linear motion in the exchange, positivity checked (2026-12-24, paper, unjudged)
+
+**The test below was pushed before it was computed.** Nothing fitted to a flow or an experiment. It follows [Marta's report](v2_marta_report.md) and the [demands](v2_order_of_work.md).
+
+**In words.** *Three swirls build up a joint correlation. While it lasts, it moves exactly as the main flow, rotation and wall pressure move the swirls. It fades as pressure and viscosity change the velocity of the fluid
+that carries them.*
+
+## The equation, between smooth plane walls (notation of the [seventh form](v2_equation_7.md))
+1. **Mean flow, exact:** as before.
+2. **Swirls, exact but for T:** dR_k/dt = L_k R_k + R_k L_k^H + sum over triads (b_k T + h.c.), b the exact nonlinear coefficients, T the three-swirl correlation.
+3. **Closure:** T = ∫_0^inf ds (G_s,k (x) G_s,p (x) G_s,q) σ(R), σ the exact Gaussian source (all three members).
+4. **Memory:** dG_s/ds = (L - P h_s P) G_s, G_0 = 1. L holds mean flow, rotation, pressure at the walls and viscosity.
+5. **Fading:** h_s from the seventh form, unchanged (its A_s from pressure and viscosity alone).
+
+## What it has, what it gives up
+| Demand | State |
+|---|---|
+| Energy, triad by triad | exact, b_k + b_p + b_q = 0 |
+| Shear, rotation, wall operators, any state | exact linear motion over the memory, at every order |
+| Uniform carrying | drops out: the three phases cancel in T, and h_s sees gradients only |
+| Round steady turbulence | Kaneda's theory, Ko 1.72 |
+| Averages never negative | **given up as a guarantee.** Checked in every state |
+
+**Choices:** the seventh form's main one; the state taken as steady over the memory; the stirrers' own linear motion left out of h_s; fourth-order part only through h_s.
+**Close relatives:** the classical eddy-damped closures with linear terms kept in the triad time (Cambon & Jacquin 1989), and our benched wall version of Kaneda's theory (DERIV_LRA_T, a8). a8 was stopped because its *two-time*
+averages went negative. Here only R has to be an average; T's memory is not claimed to be one. In a8's first iterations R itself also went negative (-4e-3 to -7e-3), so the risk is real.
+
+## The test, fixed now
+All waves of a small box (|k| <= 3), exact Navier-Stokes coefficients, all triads, energy held constant by a uniform drag, loss of grip k^(2/3) times a constant. Main-flow stretching of the amplitudes at 0.3, 1, 3 and
+turning at 1, 3, 10 times the loss at k = 1, alone and together. (The turning of the wave vectors by the mean flow is left out: a limit of this test.) Followed for 20 loss times. The lowest eigenvalue of any R_k over the mean energy per wave:
+- **A. Start round: must stay above -1e-6 in every case. If not, the form is unusable as written.**
+- B. Start nearly one-component (second component 1e-3): reported, no mark. Near walls states are of this kind, so a failure here is a warning.
+- C. Energy of the exchange zero within 1e-12. Two time steps agree within 2%.
+Cases where the joint correlation would grow without end are counted and reported.
+
+---

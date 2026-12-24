@@ -46,3 +46,6 @@ Navier-Stokes coefficients). So whether timing repairs weak shear of round turbu
 **Reading.** The one-time family conserves, stays positive and handles uniform carrying, but doesn't follow weak shear or turning triad by triad. The random-coupling model, which keeps both times, has the classical
 first-order response by construction; its fault is the short memory found in our archive. The open question is now one sentence: *how can a swirl's memory be long, as pressure and viscosity say, in a model that keeps both
 times and never gives negative averages?* Marta works on it.
+
+**Correction (Marta, [report](v2_marta_report.md); unjudged).** The "shear" matrix in checks 2 and 4 is a general one, so it includes turning. Marta finds: for round states and symmetric stretching of the amplitudes the timed family
+equals the classical closure after averaging over orientations (short proof, 2e-16). With the mean flow also moving the wave vectors it misses, typically 53% per triad shape. So the family still fails, for a better reason.
