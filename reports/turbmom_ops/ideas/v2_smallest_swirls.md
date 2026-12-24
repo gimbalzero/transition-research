@@ -20,3 +20,31 @@ S = <(du/dx)^3> / <(du/dx)^2>^(3/2). In a steady state it follows from the energ
 - The form's Ko is 2.03 against a measured 1.5 to 1.7. That miss stands whatever comes out here.
 - A pass supports the rate at which energy is handed down. It says nothing about momentum, shear, rotation or walls.
 - A miss counts against the fifth form in the flow it was built from, after a judge's check.
+
+---
+## Result (after the run; not judged yet)
+
+Script and log: `validation/turbmom_v2_smallest_swirls.py`.
+
+| Demand | Result |
+|---|---|
+| 1. Balance and grids | holds: 0.2% or better; two grids agree within 0.1% in S |
+| 2. -S between 0.48 and 0.63 | **0.682 at R_lambda 263: FAILS**, 8% above the top, 15% above the highest of the three fits |
+| 3. Stirring size | holds: 0.683, 0.682, 0.682 at R_lambda 438, 263, 154 |
+
+As said beforehand, -S doesn't grow with R_lambda, where the measured value does.
+
+**Mistakes on the way.** The first program had left k^2 out of the fading rate; its answer (0.11) was thrown away. It was found because the spectrum looked wrong, before the
+demands were compared, and a power law with a known answer is now a check (0). The stirring size was moved from 0.005 to 0.008 because the first landed at R_lambda 370, outside the
+range asked for; by then a rough -S of 0.68 had been seen. Demand 3 shows that this choice doesn't matter.
+
+**What it points to** (trial, not in the committed log, 40 sizes, one grid). With the whole fading law multiplied by a number:
+
+| Factor | -S (asked 0.48 to 0.63) | Ko (measured 1.5 to 1.7) |
+|---|---|---|
+| 0.5 | 0.75 | 1.61 |
+| 1 (the form) | 0.68 | 2.03 |
+| 2 | 0.60 | 2.56 |
+
+The two misses pull in opposite directions: in the middle of the range swirls forget each other too fast, at the viscous end too slowly. **No one strength mends both**, among those tried.
+The factor is a probe, not a proposal: nothing is tuned.

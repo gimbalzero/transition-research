@@ -1,0 +1,8 @@
+(0) power law: flux 0.991, fading rate 0.982 of the known values, ends of the range cut off: holds
+coarse                     steady True  R_lambda 263  -S 0.682  dissipation/stirring 1.0018  sum of transfer 0.0018  peak of k^2 E at k = 0.28  lowest k^(5/3) E in the middle nan
+fine                       steady True  R_lambda 263  -S 0.682  dissipation/stirring 1.0001  sum of transfer 0.0001  peak of k^2 E at k = 0.28  lowest k^(5/3) E in the middle nan
+stirred at twice the size  steady True  R_lambda 438  -S 0.683  dissipation/stirring 1.0019  sum of transfer 0.0019  peak of k^2 E at k = 0.27  lowest k^(5/3) E in the middle 1.71
+stirred at half the size   steady True  R_lambda 154  -S 0.682  dissipation/stirring 1.0010  sum of transfer 0.0010  peak of k^2 E at k = 0.28  lowest k^(5/3) E in the middle nan
+(1) balance and grids: holds
+(2) -S = 0.682 at R_lambda 263, asked 0.48 to 0.63 between 240 and 300: FAILS
+(3) other stirring sizes within 5%: 0.683 0.682: holds

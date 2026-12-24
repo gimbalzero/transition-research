@@ -64,5 +64,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Oona** | version 2's third to fifth form | judge | neutral | done: third and fourth unsound, fifth sound with limits |
 | **Edvard** | plan and code of version 2's first channel | judge | neutral | done: first version not allowed, second allowed with conditions |
 | **Solveig** | weak-shear test of the fifth form | judge | neutral | done: arithmetic sound, conclusion unsound |
+| **Torben** | test of the smallest swirls | judge | neutral | working |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
