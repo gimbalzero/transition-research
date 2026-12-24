@@ -217,9 +217,13 @@ class Plane:
             return force * (self.phi.T @ self.w) + self.dphi.T @ (self.w * self.uv(R))
 
         def ev(R):
-            D, Q, new = self.exchange(R)
-            self.lag = np.linalg.norm(new - self.h) / max(np.linalg.norm(new), 1e-300)
-            self.h = (self.h + new) / 2 if np.any(self.h) else new
+            """repeats the evaluation until the h used fits its own equation to 1%, at most 8 times; steady phases need one"""
+            for _ in range(8):
+                D, Q, new = self.exchange(R)
+                self.lag = np.linalg.norm(new - self.h) / max(np.linalg.norm(new), 1e-300)
+                self.h = (self.h + new) / 2 if np.any(self.h) else new
+                if self.lag < 0.01:
+                    break
             return D, Q
 
         v = self.nu * self.mu

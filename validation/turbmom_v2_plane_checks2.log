@@ -3,5 +3,5 @@
     control, weight times 2.0: 103 standard errors rejected
 (b) same in a moving frame: holds
 (c) turning by 90 degrees about the wall-normal axis: holds
-(d) energy budget, error for dt = 2.5e-4, 1.25e-4, 6.25e-5: 3.7e-03 1.8e-03 9.2e-04: holds
-(e) time step, difference to the finest: 2.3e-02 1.0e-02 4.3e-03: holds
+(d) energy budget, error for dt = 2.5e-4, 1.25e-4, 6.25e-5: 1.2e-03 5.8e-04 2.9e-04: holds
+(e) time step, difference to the finest: 6.4e-03 2.9e-03 1.2e-03: holds

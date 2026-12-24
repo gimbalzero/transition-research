@@ -104,9 +104,9 @@ def go(o, path, limit, quiet):
         # stress share: 1 if the turbulent stress carries all of the total stress -y, 0 in laminar flow
         share = float(p.w @ (p.uv(R) * p.y)) * 1.5
         miss = (total(R, U) - e0) - o.dt * (g0 + gain(R, U)) / 2
-        hist.append([n * o.dt, ub, e, share, p.lag, miss, low])
+        hist.append([n * o.dt, ub, e, share, p.lag, miss, low, o.dt * 2 * ub])
         if not quiet:
-            print("t %.3f  bulk %.4f  energy %.5g  stress share %.4f  h off %.1e  budget miss %.1e  lowest %.1e" % tuple(hist[-1]), flush=True)
+            print("t %.3f  bulk %.4f  energy %.5g  stress share %.4f  h off %.1e  budget miss %.1e  lowest %.1e" % tuple(hist[-1][:7]), flush=True)
         H = np.array(hist)
         back = H[H[:, 0] >= n * o.dt - 3 - 1e-9]
         if not np.isfinite(e) or e > 1e4:
@@ -122,6 +122,9 @@ def go(o, path, limit, quiet):
         if n * o.dt > 6 and np.ptp(back[:, 1]) < 2e-3 * ub and np.ptp(back[:, 2]) < 5e-3 * e:
             why = "steady"
             break
+        if o.continue_from and n * o.dt >= 3 - 1e-9:
+            why = "continued"
+            break
         if limit and n - first >= limit:
             why = "stopped on request"
             break
@@ -131,6 +134,13 @@ def go(o, path, limit, quiet):
     save()
     if not quiet:
         print("END:", why)
+        H = np.array(hist)
+        for name, part in (("last 3 units", H[H[:, 0] > n * o.dt - 3 - 1e-9]), ("whole run", H)):
+            lag, miss = part[:, 4].max(), abs(part[:, 5].sum()) / part[:, 7].sum()
+            print("%s: largest distance of h from its equation %.2e; |sum of budget misses| / work of the driving %.2e; largest miss in one step %.2e of that step's work"
+                  % (name, lag, miss, np.abs(part[:, 5] / part[:, 7]).max()))
+            if name == "last 3 units":
+                print("COUNTS:", "yes" if lag < 0.01 and miss < 0.01 else "no")
     return R, U, p.h, np.array(hist), hist[-1][1], why
 
 
