@@ -19,3 +19,15 @@ Script and log `validation/turbmom_v2_pressure_transfer.*`; the derivation and t
   so a law for it at y⁺ 5 to 12 has to be about supply and carriage, not about pressure at the point.
 
 Known relatives: return to isotropy (Rotta), wall relaxation (Durbin). No novelty claimed; not searched further. Count: 3 forms on 4 channels, 12.
+
+## Paper checks of form A (asked by the owner after the comparison above; no simulation data; `validation/turbmom_v2_pressure_transfer_paper.*`)
+
+| Exact demand | Result |
+|---|---|
+| Wall, v: Π = −4 <vv>/y², and b ~ y⁴ | met, but the 2 was chosen to meet it |
+| Small eddies far from the wall: no wall effect, b → 1 | met. In a log layer eddies grow with y, so b stays at 0.65 |
+| The three transfers sum to zero (the part without pressure diffusion) | can be met, with targets b, (3 − b)/2, (3 − b)/2 times 2k/3 |
+| **Wall, w: Π_ww = −2<w ∂p/∂z> → 0, since w = 0** | **not met: 2(<u_y²> − <w_y²>), a finite value** |
+
+**Fails as a full rule.** More generally: with one rate 2ε/k ~ 4/y² for all directions, v needs the full rate at the wall while u and w need none. No single rate, evenly shared between u and w, can do both unless <uu> = <ww> there.
+A rate that differs by direction is needed; that is a new assumption, not a repair by a constant.

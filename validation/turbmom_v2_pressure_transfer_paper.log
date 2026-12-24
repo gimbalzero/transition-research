@@ -1,0 +1,14 @@
+1. exact PI_vv at the wall: -4*A2*y**2
+   form, b k gone: -2*A2*C*y**2 -> C = [2]
+   b at y=0.2: local power 3.85
+   b at y=0.1: local power 3.92
+   b at y=0.05: local power 3.96
+   b at y=0.025: local power 3.98
+2. y/L=1: b=0.9332
+2. y/L=10: b=1.0004
+2. y/L=100: b=1.0000
+2. y/L=1000: b=1.0000
+   log layer, k=3.8, y=10000: b=0.650
+   log layer, k=3.8, y=1e+06: b=0.655
+3. sum of the three transfers: 0
+   PI_ww of the form at the wall: 2*(B1 - B3) ; exact: -2<w dp/dz> -> 0, since w = 0
