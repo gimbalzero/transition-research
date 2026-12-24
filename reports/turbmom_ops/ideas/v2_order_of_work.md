@@ -17,5 +17,5 @@ Each step stands on paper and is judged before the next one leans on it. No new 
 4. Energy, averages never negative, closure in R alone.
 
 **What broke (rule 6):** squeezing two times into one. Each attempt replaced the exact motion between two times by one operator at one time, and the state R stood in the wrong place between its two halves.
-**Lead, not tested:** keep both times. A random-coupling motion in time carries the exact linear motion and any state by itself, stays non-negative and conserves energy (Kraichnan's model). Its known fault is that
-carrying by large swirls makes it forget; the pressure memory would have to replace exactly that part.
+**The lead written here first (Kraichnan's random coupling) was partly tried before** and forgot too fast; see [one or two times](v2_one_or_two_times.md), which also shows that the one-time family doesn't follow weak
+shear or turning triad by triad. Open: a long memory in a model that keeps both times and stays non-negative (Marta).

@@ -27,3 +27,22 @@ If 4 comes out as expected, no choice of f helps, because at first order only th
 That would be a statement about this family, not about every one-time rule.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_one_or_two_times.py`.
+
+| Check | Result |
+|---|---|
+| 1. Zero order equal; energy zero | holds, 1e-14 |
+| 2. Round states, weak shear, f timed | **FAILS**: typically 55% off |
+| 3. Round states, weak turning: both zero | **FAILS**: neither is zero in one triad |
+| 4. General states not equal | as expected: typically 69% off with shear, 108% with turning |
+
+**Why 2 and 3 fail as written.** One triad with round members still pushes its members out of round. Only the sum over all triads around a wave is round, and the script doesn't do that sum (nor use the
+Navier-Stokes coefficients). So whether timing repairs weak shear of round turbulence is **open**, not shown; the sentence "matching gives half the mean memory time" above is withdrawn as a result.
+
+**Added after the first run, not a fixed check.** With the best timing picked afresh for each triad the family is still typically 53 to 94% off, and never better than 15%. Within these made-up triads, timing is no way out.
+
+**Reading.** The one-time family conserves, stays positive and handles uniform carrying, but doesn't follow weak shear or turning triad by triad. The random-coupling model, which keeps both times, has the classical
+first-order response by construction; its fault is the short memory found in our archive. The open question is now one sentence: *how can a swirl's memory be long, as pressure and viscosity say, in a model that keeps both
+times and never gives negative averages?* Marta works on it.

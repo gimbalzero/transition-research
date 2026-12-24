@@ -1,0 +1,8 @@
+round   states, weak shear  : zero order 6e-15  energy 7e-15  largest first-order change 2e+00  off, f timed 1e+00  (typically 55%)  off, f at twice that time 2e+00
+                               best timing chosen triad by triad: typically 53% off, at least 15%
+round   states, weak turning: zero order 6e-15  energy 1e-14  largest first-order change 2e+00  off, f timed 2e+00  (typically 159%)  off, f at twice that time 3e+00
+                               best timing chosen triad by triad: typically 69% off, at least 29%
+general states, weak shear  : zero order 2e-15  energy 3e-15  largest first-order change 3e+00  off, f timed 3e+00  (typically 69%)  off, f at twice that time 5e+00
+                               best timing chosen triad by triad: typically 66% off, at least 19%
+general states, weak turning: zero order 2e-15  energy 2e-15  largest first-order change 3e+00  off, f timed 3e+00  (typically 108%)  off, f at twice that time 6e+00
+                               best timing chosen triad by triad: typically 94% off, at least 52%
