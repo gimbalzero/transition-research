@@ -2,3 +2,4 @@
 (2) smoothing givers and receiver differently: sum over largest part 0.10, so the check can fail
 (3) 16 terms give 1/m within 0.1% for m over a factor 100, so any flux inside that range: holds
 (4) spin identity to 1e-6: holds
+(5) viscosity counted with the fading: exact strength and conservation: holds

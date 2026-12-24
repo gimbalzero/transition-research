@@ -1,0 +1,4 @@
+(1) squeezing part orthogonal to solenoidal no-flow fields: True
+(2) uniform carrying makes no squeezing: True
+(3) fading of the wall-normal vorticity relative to itself, at y = 0.003, 0.01, 0.03 of the half width, in units of its value at 0.03: 2.79 2.25 1.00
+    slope -0.44: the claim is WRONG: the rate doesn't vanish at the wall

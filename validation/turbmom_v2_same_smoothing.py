@@ -8,7 +8,9 @@ Spin: A_s = exp(-s(H+L)), all s of one triad driven together, with the weight th
 Demands written before the run:  (1) channel, three waves k+p+q = 0, no slip, uneven e(y), H = cube root form restricted to solenoidal no-slip fields: summed power of a triad below 1e-10 of its
 parts, for A = exp(-sH), for A = exp(-s(H+L)) and for a random A;  (2) the same with DIFFERENT operators on the three legs is NOT zero (the check can fail);
 (3) the flux without walls, with the integral over s done by 16 terms, is within 1% of the flux with 1/m;  (4) the spin identity holds to 1e-6.
-First run: (1) and (2) as now; (3) missed with 12 terms (2.0%) and (4) missed because waves turning up to 100s of times per memory were not resolved; both are numerics of this check: now 16 terms, w/m up to 5."""
+First run: (1) and (2) as now; (3) missed with 12 terms (2.0%) and (4) missed because waves turning up to 100s of times per memory were not resolved; both are numerics of this check: now 16 terms, w/m up to 5.
+Added after the judge's ruling (judge/version2_equation_2_derivation.md): (5) viscosity.  With A = exp(-s(H+L)) viscous decay entered with the wrong sign.  Repair: A = exp(s(W - H')), H' = H + V, V the viscous
+decay (positive), W the rest of L.  Demand: the strength of a triad with viscous decay a and drift w is the exact Re 1/(m+a+iw), to 1e-6; and a triad between walls still conserves (1e-10)."""
 import os
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")
@@ -98,3 +100,14 @@ I = (30 * gw[:, None] * np.exp(-(t[:, None] / mm) * (mm + 1j * om)) / mm).sum(0)
 K = 1 - 1j * om * I
 theta = 2 * np.abs(K) ** 2 / (2 * mm)
 print("(4) spin identity to 1e-6:", "holds" if np.abs(theta / (mm / (mm ** 2 + om ** 2)) - 1).max() < 1e-6 else "FAILS")
+a = rng.uniform(0, 5, 200) * mm
+M = mm + a
+I = (30 * gw[:, None] * np.exp(-(t[:, None] / M) * (M + 1j * om)) / M).sum(0)
+theta = np.abs(1 - 1j * om * I) ** 2 / M
+good = np.abs(theta / (1 / (M + 1j * om)).real - 1).max() < 1e-6
+for W in waves:
+    G = np.einsum("iaq,ibq,q->ab", W.D.conj(), W.D, w) + (W.kx ** 2 + W.kz ** 2) * np.eye(2 * NB)
+    W.V = 0.01 * (G + G.conj().T) / 2
+p = parts(waves, [sl.expm(0.2 * (W.L - W.H - W.V)) @ v for W, v in zip(waves, amps)])
+good &= abs(p.sum()) < 1e-10 * np.abs(p).max()
+print("(5) viscosity counted with the fading: exact strength and conservation:", "holds" if good else "FAILS")

@@ -1,5 +1,24 @@
 # Version 2, second form of the equation (2026-12-24, screen-grade, not solved)
 
+> **Status 2026-12-24, about 02:15 UTC. Judge: UNSOUND as a derivation** ([report](../judge/version2_equation_2_derivation.md)); an unsolved candidate family. Parts have different fates:
+> - **Stands (judge: sound with conditions):** the same smoothing on all three swirls conserves energy and keeps it positive, walls included, *for any fading operator H*. Conditions the page left out: noise in the Stratonovich sense, the same noise on all three members of a triad, infinitely many copies, integrals that converge.
+> - **Wrong and repaired:** the memory with L had the wrong sign, so viscosity strengthened it. Repair: viscous decay V counts as fading, A = exp(s(W − H − V)), W the rest of L. The strength is then the exact Re 1/(m + a + iw) (`turbmom_v2_same_smoothing`, demand 5). Not judged. The plain form also needs twice the strength stated below; without it Ko would be 2.13.
+> - **Closed by geometry (not judged):** squeezing motions at the wall need no choice; Q gives gradients with no flow through the wall (`turbmom_v2_wall_squeezing`).
+> - **Withdrawn:** "H vanishes at the wall" (it stays finite, same script); "exact linear motion in the memory"; "every choice, counted".
+> - **Broken: the fading rate of step 4.** Rigid turning of a small swirl by a large one counts as tearing (5/8 of the rate when sizes are far apart, judge's number), and turning tears nothing. *The obvious cure fails on paper:* subtracting the turning, M u = Q[(a·grad)u − ½(curl a)×u], leaves pure straining for large a-swirls, but for small ones the conversion grows like p a, and the rate integral, p² · p^(−11/3) · p² · p^(−2/3), diverges as p^(2/3). H also lets fluid slip at the wall.
+> - **Ko = 1.343** is correct arithmetic, free of data, and is Kraichnan's known model with g = 1. It tests nothing about walls or shear.
+>
+> **So one object is missing: the fading operator H.** The rest is exact or safe for any H. What H has to satisfy, all at once:
+> 1. positive, and acting inside no-slip solenoidal fields;
+> 2. zero when a swirl is carried whole;
+> 3. zero when it's turned rigidly;
+> 4. finite: neither the largest nor the smallest swirls make it diverge;
+> 5. without walls, proportional to e^(1/3)k^(2/3), with the factor an output;
+> 6. compatible with the y² law for the source of wall-normal vorticity;
+> 7. no number from data, no choice made by looking at data.
+>
+> The test-field rate meets 2, 4, 5 and 7. The cube root of the first form meets 1, 2, 3 and 4, misses 6, and its number is borrowed.
+
 Replaces [the first form](v2_equation.md) (judged UNSOUND, closed). Target: one equation for 1-D flows, nothing fitted to a flow or an experiment. **No velocity profile has been computed.** Built from known parts (Kraichnan's random-coupling and test-field models, 1961 and 1971, from memory, not re-read). What may be new is only the combination next to a wall; not searched.
 
 ## The equation
