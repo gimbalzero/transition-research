@@ -6,7 +6,13 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Latest (2026-12-23, 20:50 UTC): read this first, it overrides what follows
+## Newest (2026-12-24, 01:10 UTC)
+
+- **Version 2 now means: no fitted number, one equation for all flows** (owner; [direction](b1d/version2_direction.md)).
+- Five paper forms for the wall layer tried tonight, all failed their lines: [blocking](ideas/v2_wall_blocking.md), [pressure](ideas/v2_pressure_transfer.md), [supply and carriage](ideas/v2_supply_carriage.md), [streak length](ideas/v2_streak_length.md),
+  [working energy](ideas/v2_working_energy.md). No sixth patch on the same four channels.
+
+## Latest (2026-12-23, 20:50 UTC)
 
 - **The account's usage limit stopped every session from 17:58 to 20:40 UTC.** The weekly allowance read 87% used at 17:58 and resets 2026-12-27
   11:00 UTC. Until then: few sessions, no repeated looks, one background wait per run. The heartbeat fires every three hours.

@@ -1,5 +1,32 @@
 # Version 2: direction (step 3 of the loop)
 
+**CURRENT DECISION, 2026-12-24, 01:10 UTC (the owner's words; replaces every earlier direction of version 2 below, which stay as the record).**
+
+1. **Version 2 has no fitted and no tuned number.** A number may come out of the governing equations; it may not come from data, directly or through a published constant that was measured. What counts as derived: [goal.md](../goal.md), rulings of 2026-12-16 to 12-18, unchanged.
+2. **One governing equation, not one answer per flow.** The wall layer without rotation is worked out first because it is the simplest case. Shear flows, jets and wakes, rotation and curved pipes must then follow from the *same* equation through their own geometry and forces. If one needs its own term, the equation is wrong.
+3. **Version 1 and 1r stay as they are**, frozen and scored, with their fitted constants shown: the yardstick version 2 has to beat. Order of work (1-D first), benchmark, final check and judging don't change.
+4. Point 1 of the second decision (published ω frame, constants from simple flows), its conditional calibration addition and the test versions T1 to T3 don't belong to version 2 any more.
+
+**What tonight's forms look like under point 1.** None qualifies:
+
+| Number | Where from | Allowed |
+|---|---|---|
+| 12, 8, 4 at the wall; y⁴; 2/3 for equal shares | exact | yes |
+| 0.4 (log law), 0.3 (stress over energy), 1.55 (<vv> over stress), constants of the energy spectrum | published, but measured | **no** |
+| factor 1 in the streak length and in the carriage | chosen | no, until derived |
+| ε, k, stress, read from the simulation | input of a test | not in a rule |
+
+**What the record says about this road.** It was walked before: 14 to 16 December, a statistical theory without a fitted number (LRA-T). Its valid run gave a log-law constant of 1.47, measured about 0.4 (the memory assumption made the energy transfer about five times too small), and the line was benched when its last derivation was judged unsound.
+The linearised equations with an even random stirring missed the shape of the stress carriers (`first_principles/NOTES.md`, FAIL). No published route from the equations to the log-law constant without a further assumption is on file. So: the exact equations never close by themselves, one physical assumption is unavoidable,
+and version 2 has to state it in words, without a number in it.
+
+**Next step, on paper, no data:** the layer y⁺ 5 to 20 from the full viscous equations: which part of the motion slides and which works. Entry conditions: none of the measured numbers above; the one assumption stated before anything is computed; checked against why LRA-T and the linearised route failed.
+Then a line written by somebody else, and pipes and flat plates before the four channels, which have been looked at too often.
+
+---
+
+**Earlier decisions (record only)**
+
 **SECOND DECISION, 2026-12-23, 08:00 UTC (coordinator; replaces the direction below, which has no surviving carrier; kept as the record).**
 Read: the [option page](version2_options.md), its [gate](../judge/v2_options_gate.md) and the audits of P2 and D. P1's audit was still running; no point here depends on it. (It came in at 08:05 UTC: [UPHELD WITH LIMITS](../judge/v2_p1_audit.md). The failure stands and reproduces in an independent code; the author's reading of which term broke, and the lesson that scrambling by
    mean rotation is needed, are refuted: that term makes the contraction worse. Direction-carrying models as a class stay open.)
