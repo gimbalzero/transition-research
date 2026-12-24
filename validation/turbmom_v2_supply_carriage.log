@@ -1,0 +1,25 @@
+PAPER (no data)
+  power at the wall, supply only at y = 40: 4.00 (exact 4)
+  arriving at y = 10 over the exact (s/7)(y/s)^4 without an outer wall: 0.99
+  log layer, V/tau at y/R 0.0001, 0.001, 0.01 (wanted 1.55): [1.358 1.524 1.539]
+  no production gives V = 0; all sinks and M have one sign, so V >= 0; M <= production: b/b_log at most 1.40, times 2/3
+DATA;  b_log = 0.715
+form over simulation;  y+                2       5       8      10      15      20      30      50      80
+Re_tau 182
+   equation                           1.52    2.54    2.82    2.76    2.29    1.82    1.29    1.01    1.00
+   carriage only                      0.54    0.69    0.73    0.75    0.80    0.84    0.86    0.84    0.79
+   made, equation over simulation     0.93    3.20    4.67    5.58    5.03    3.18    1.52    0.99    1.28
+Re_tau 547
+   equation                           1.30    1.87    2.04    1.99    1.65    1.34    1.00    0.82    0.84
+   carriage only                      0.65    0.71    0.75    0.77    0.84    0.88    0.90    0.87    0.85
+   made, equation over simulation     0.77    2.33    3.44    4.02    3.43    2.16    1.12    0.78    0.92
+Re_tau 934
+   equation                           1.20    1.69    1.86    1.81    1.50    1.22    0.92    0.77    0.78
+   carriage only                      0.65    0.71    0.75    0.78    0.84    0.89    0.91    0.87    0.86
+   made, equation over simulation     0.74    2.14    3.14    3.65    3.07    1.94    1.01    0.72    0.84
+Re_tau 2004
+   equation                           1.10    1.52    1.66    1.62    1.35    1.10    0.83    0.70    0.70
+   carriage only                      0.65    0.70    0.75    0.78    0.85    0.90    0.91    0.88    0.87
+   made, equation over simulation     0.71    2.01    2.85    3.25    2.68    1.71    0.91    0.65    0.75
+largest miss, y+ 5 to 30: {'equation': '182%', 'carriage only': '31%'}
+speed effect at y+ 10, ln(182/2004): {'sim': -0.5, 'equation': 0.04, 'carriage only': -0.54}
