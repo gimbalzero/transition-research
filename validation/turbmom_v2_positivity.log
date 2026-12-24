@@ -1,0 +1,22 @@
+122 waves, 6642 triads
+round          stretch  0.3 turn  0.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 1.68   two steps differ by 0.1%
+round          stretch  1.0 turn  0.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 2.56   two steps differ by 0.1%
+round          stretch  3.0 turn  0.0: joint correlation grows without end
+round          stretch  0.0 turn  1.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 0.42   two steps differ by 0.0%
+round          stretch  0.0 turn  3.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 0.34   two steps differ by 0.0%
+round          stretch  0.0 turn 10.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 0.19   two steps differ by 0.0%
+round          stretch  1.0 turn  3.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 4.46   two steps differ by 0.1%
+round          stretch  3.0 turn  3.0: lowest eigenvalue  -1.6e-07 and  -1.6e-07   state moved by 4.73   two steps differ by 0.1%
+round          stretch  3.0 turn 10.0: lowest eigenvalue  -1.4e-11 and  -7.5e-12   state moved by 3.68   two steps differ by 3.8%
+one-component  stretch  0.3 turn  0.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 1.34   two steps differ by 0.1%
+one-component  stretch  1.0 turn  0.0: lowest eigenvalue   0.0e+00 and   0.0e+00   state moved by 1.77   two steps differ by 0.1%
+one-component  stretch  3.0 turn  0.0: joint correlation grows without end
+one-component  stretch  0.0 turn  1.0: lowest eigenvalue  -2.1e-02 and  -2.1e-02   state moved by 0.71   two steps differ by 0.0%
+one-component  stretch  0.0 turn  3.0: lowest eigenvalue  -5.8e-01 and  -5.8e-01   state moved by 0.89   two steps differ by 0.0%
+one-component  stretch  0.0 turn 10.0: lowest eigenvalue  -1.1e+00 and  -1.1e+00   state moved by 0.79   two steps differ by 0.0%
+one-component  stretch  1.0 turn  3.0: lowest eigenvalue  -1.6e-01 and  -1.6e-01   state moved by 3.18   two steps differ by 0.2%
+one-component  stretch  3.0 turn  3.0: lowest eigenvalue  -1.0e-01 and  -9.7e-02   state moved by 3.36   two steps differ by 0.1%
+one-component  stretch  3.0 turn 10.0: lowest eigenvalue  -5.3e-02 and  -5.5e-02   state moved by 2.53   two steps differ by 5.0%
+(A) start round, lowest -1.6e-07, asked above -1e-6: holds
+(B) start nearly one-component, lowest -1.1e+00: reported
+(C) energy of the exchange 1e-16: holds

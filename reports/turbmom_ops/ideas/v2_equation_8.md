@@ -34,3 +34,21 @@ turning at 1, 3, 10 times the loss at k = 1, alone and together. (The turning of
 Cases where the joint correlation would grow without end are counted and reported.
 
 ---
+## Result of the test
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_positivity.py`.
+
+| Part | Result |
+|---|---|
+| A. Start round | **holds**: seven of eight cases essentially zero or above; stretching 3 with turning 3 dips to -1.6e-7, the same at both steps, so a real but tiny violation |
+| B. Start nearly one-component | stretching alone (0.3 and 1): never negative. **With turning: badly negative**, -0.02 to -1.1 times the mean energy per wave |
+| C. Energy | holds, 1e-16. Two steps agree within 2% **except** stretching 3 with turning 10 (3.8% and 5.0%): fails there |
+| Endless growth | stretching 3 without turning, both starts: no finite exchange |
+
+**Reading.** From round states the form is usable. From a sudden, very lopsided state with rotation it isn't. One suspect: the closure takes the state as unchanged over the memory. A lopsided state that rotation has just
+started to turn isn't unchanged. In a steady flow, the case of our benchmark, it is.
+
+## Second test, fixed now, pushed before it is computed
+Keep the three-swirl correlation as a quantity of its own: dT/dt = -M T + σ(R), T = 0 at the start. **Its steady states are exactly those of the eighth form** (with one loss rate), but nothing is taken as unchanged.
+- **D. Same nearly one-component starts, same cases: lowest eigenvalue above -1e-3 in every case with a decaying correlation.** If yes, B was the shortcut's fault. If no, the closure itself is at fault, and near walls it is in danger.
+- E. Where it settles (followed for 40 loss times): is the steady state non-negative? Reported.
