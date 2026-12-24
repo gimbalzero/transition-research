@@ -5,6 +5,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import pytest  # noqa: E402
 import verify_logs as V  # noqa: E402
 
 HEAD = "  grid (cells)  iters  C_f(0.97) err vs inc       C_D err vs CFL3D nut/nu max final dvel final dturb"
@@ -172,3 +173,21 @@ def test_source_hash_is_provenance_and_the_rest_of_its_line_is_compared():
     # other hash lines (one solver file's hash, for example) stay strict
     a, b, note = V.source_hash_note(["solver sha256 c7dcb07c60988bb7"], ["solver sha256 4f57153339bb0129"])
     assert note is None and V.differing(a, b)
+
+
+def test_a_timed_out_script_takes_its_workers_with_it(tmp_path):
+    import os
+    import subprocess
+    import time
+    script = tmp_path / "s.py"
+    script.write_text("import subprocess, sys, time\np = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+                      f"open({str(tmp_path / 'pid')!r}, 'w').write(str(p.pid))\ntime.sleep(60)\n")
+    with pytest.raises(subprocess.TimeoutExpired):
+        V._run([sys.executable, str(script)], 5, dict(os.environ))
+    pid = int((tmp_path / "pid").read_text())
+    for _ in range(50):
+        state = Path(f"/proc/{pid}/stat")
+        if not state.exists() or state.read_text().rsplit(")", 1)[1].split()[0] == "Z":
+            return
+        time.sleep(0.1)
+    raise AssertionError("the worker is still running")

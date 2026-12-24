@@ -256,6 +256,9 @@ def main(argv):
         for b in bad:
             print("   ", b)
         failures += len(bad)
+    if "--no-derived" not in argv:             # for whoever merges; never a failure
+        r = subprocess.run([sys.executable, "tools/affected_scripts.py"], cwd=ROOT, capture_output=True, text=True)
+        print("[note] affected scripts: " + (r.stdout.strip().replace("\n", "\n       ") if r.returncode == 0 else "not listed (no origin/main here)"))
     return 1 if failures else 0
 
 
