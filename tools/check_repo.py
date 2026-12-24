@@ -9,6 +9,7 @@ Checks (each prints its own failures):
   citations  every directory under data/ has a README (the citation and the conversions)
   model-ids  no model identifier appears in tracked text files
   emails     no personal e-mail address appears in tracked text files
+  conflicts  no conflict marks of an unfinished merge are left in tracked text files (with the two above, printed as "text")
   ledger     every log named in reports/turbmom_ops/verification.md exists
   inputs     a validation log is committed with, or after, every other validation log or json its script reads
              (a log that reads another as "published" is stale once that input changes: scorecard_unified after the
@@ -34,6 +35,7 @@ HELPERS = re.compile(r"_common\.py$|_jobs\.py$|^turbmom_figures\.py$|^turbmom_ba
                      r"^turbmom_reliability_map\.py$")
 MODEL_ID = re.compile(r"\bclaude-(?:opus|sonnet|haiku|fable)-\d|\b(?:Opus|Sonnet|Haiku|Fable) \d(?:\.\d)?\b|"
                       r"\bgpt-\d|\bo\d-(?:mini|preview)\b")
+CONFLICT = re.compile(r"^(?:<{7}|>{7}) ", re.M)   # left by an unfinished git merge
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail|live|icloud|proton|protonmail)"
                    r"\.(?:com|me|net)\b", re.I)
 TEXT_SUFFIX = {".md", ".py", ".txt", ".json", ".toml", ".yml", ".yaml", ".log", ".mmd", ".csv", ".cfg", ".ini", ""}
@@ -90,6 +92,8 @@ def check_text(files):
         m = EMAIL.search(text)
         if m and f not in MODEL_ID_OK:
             bad.append(f"{f}: personal e-mail address")
+        if CONFLICT.search(text):
+            bad.append(f"{f}: conflict marks of an unfinished merge")
     return bad
 
 

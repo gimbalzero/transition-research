@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 ARGS = ["--grid", "48", "48", "48", "--box", "6", "4", "2", "--re-z", "300", "--energy", "0.1", "--k-peak", "5", "--R",
-        "0", "--every", "0.25", "--t-end", "30", "--save-minutes", "0.1", "--workers", "1"]
+        "0", "--every", "0.25", "--t-end", "30", "--save-minutes", "0.03", "--workers", "1"]
 
 
 def start(ckpt):
@@ -32,7 +32,7 @@ def main():
             before = cut.stat().st_mtime_ns if cut.exists() else 0
             while p.poll() is None and (not cut.exists() or cut.stat().st_mtime_ns == before):
                 time.sleep(0.2)
-            time.sleep(3.0)                                  # past the save: the steps since it are lost by the kill
+            time.sleep(1.0)                                  # past the save: the steps since it are lost by the kill
             if p.poll() is not None:
                 raise SystemExit("the run ended before it could be killed: make it longer")
             p.send_signal(signal.SIGKILL)

@@ -530,3 +530,11 @@ Cause, reproduced with the emulation: on AVX2 the downward sweep on 400 cells st
 Ro 0 (at Ro 0.35 u 0.0242 instead of 0.0484). At Ro 0 that state gives different friction on two equal walls (0.0277 and 0.0514), so it isn't the wanted answer. On AVX2 both sweeps on 800 cells give the
 normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 to 0.45); all printed table values come from 800 cells and agree on both classes. No time limit or load is involved.
 `turbmom_screen_rot.x86v3-haswell.log` is the emulated run; it equals GitHub's own output (artifact `replay-diffs-pool6`) byte for byte. The tolerance is unchanged.
+
+### Three repairs after main's run 51504277234 and the nightly 51563015536 (2026-12-24)
+- `turbmom_b1d_ke_old_states.py` reads source files from an older commit; the nightly replay checked out without history. It now fetches it, as the main CI does.
+- `turbmom_midlayer_budget_trends.py` took every Hoyas-Jimenez budget file in the folder; the Re_tau 180 set added on 2026-12-22 changed its output. It now names the three
+  cases its page reports (550, 950, 2000). The log is unchanged.
+- `turbmom_hst_dns_resume.py` ended before its second kill on a fast runner. It now saves every 1.8 s and kills 1 s after a save (6 s and 3 s before). The run compared, and the
+  bit-identical demand, are the same.
+- Main's pool 4 was cancelled at the 340-minute limit; splitting `turbmom_b1d_solver_sinkfloor.py` is under way.

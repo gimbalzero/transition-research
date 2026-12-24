@@ -14,7 +14,7 @@ LENGTH_LABELS = ("1.5*dln(k+)", "-dln(eps_outer)", "dln(Lambda/ell)")
 
 def hoyas_jimenez_cases():
     folder = DATA / "channel_dns"
-    for path in sorted(folder.glob("hoyas_jimenez_*.bal.kbal")):
+    for path in sorted(folder / f"hoyas_jimenez_{case}.bal.kbal" for case in ("Re550", "Re950", "Re2000")):  # the reported set
         name = path.name.removesuffix(".bal.kbal")
         profile = np.loadtxt(folder / f"{name}.prof", comments="%")
         budget = np.loadtxt(path, comments="%")
