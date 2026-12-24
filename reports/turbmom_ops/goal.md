@@ -169,11 +169,7 @@ Before any of it is submitted: the prior-art pass over the negatives ([prior_art
 
 - **2026-12-24, about 01:15 UTC (owner, change of goal).** The goal of the whole project is again no fitted or tuned number, now with one governing equation for all flows. Version 1 is kept as the comparison only.
 - **2026-12-24, about 01:05 UTC (owner).** Version 2 of the 1-D rule carries no fitted and no tuned number, and is one governing equation for all flows, not one answer per flow
-<<<<<<< HEAD
   ([direction](b1d/version2_direction.md)). Version 1 keeps its fitted set, disclosed, as the yardstick. Tiers and benchmark unchanged.
-=======
-  (direction page: `b1d/version2_direction.md`, on the coordinator's branch until the next merge). Version 1 keeps its fitted set, disclosed, as the yardstick. Tiers and benchmark unchanged.
->>>>>>> 203b48935314305684a3571c65983b301e5402f5
 - **2026-12-16 (owner).** The goal is now zero fitted constants (section "The claim being pursued"). Tiers 1-3
   require a constant-free rule; the earlier limit of "at most 7 calibrated constants" is withdrawn. Rules with fitted
   constants, ours included, become labelled references. First work under the new goal: D77, a paper-only derivation of
