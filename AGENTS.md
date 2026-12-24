@@ -3,7 +3,7 @@
 `CLAUDE.md` is a symlink to this file. Two research projects live here; work on the one your task names.
 
 - **turbmom (active).** Find one physical rule for how eddies carry momentum, from geometry, fluid properties and
-  driving forces alone: one small set of constants, fitted once on declared calibration flows and then frozen, one code
+  driving forces alone: one governing equation with no fitted or tuned number (owner, 2026-12-24), one code
   path, no per-flow switch, no validity window. A failing row is evidence of missing physics.
   Goal and tiers: [goal.md](reports/turbmom_ops/goal.md).
 - **hyptran (paused).** Hypersonic transition. See `README.md` and `reports/Hypersonic resume notes.md`.
@@ -49,7 +49,7 @@ These keep the results believable. They bind every session, and speed is never a
 2. **Freeze before solving.** The rule, constants, pass criteria, grids and tolerances are committed before a held-out
    case is solved. Nothing frozen is changed to get a run through: report the evidence, carry on with the rows it does
    not touch, and mark affected numbers pending until the amendment is judged.
-3. **Fit once.** Calibration flows, fitting script and objective are committed before the fit. The set gets a version
+3. **Nothing is fitted** in version 2 and later: a number comes out of the equations, or it isn't used; the one physical assumption is stated in words. *Version 1 and the comparison models keep the older rule:* fit once. Calibration flows, fitting script and objective are committed before the fit. The set gets a version
    name, is used on every row, and calibration rows are reported apart from rows the constants never saw. Every number
    in a rule is labelled in its registry (`constants/<rule>.json`, `tools/constants.py`).
 4. **Nobody marks their own work.** The judge rules on derivations, reservations and results; the referee checks the

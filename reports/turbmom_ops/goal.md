@@ -6,10 +6,21 @@ owner's agreement and a dated note here.
 
 ## The claim being pursued
 
-One statement of how turbulent eddies carry mean momentum, with **one small set of universal constants, fitted once and
-then frozen, and one code path**, that predicts the benchmark quantities of every flow family in
-[coverage.md](coverage.md) from geometry, fluid properties and the driving force, with no per-flow switch and no
-validity window.
+One governing equation for how turbulent eddies carry mean momentum, with **no fitted and no tuned number, and one code path**, that
+predicts the benchmark quantities of every flow family in [coverage.md](coverage.md) from geometry, fluid properties and the driving force,
+with no per-flow switch, no term that belongs to one flow, and no validity window.
+
+**No fitted or tuned number (owner decision, 2026-12-24 about 01:15 UTC; replaces "fitted once, then frozen" of 2026-12-18).** Numbers may come out of the
+governing equations. They may not come from data, directly or through a published constant that was measured. The rulings below ("What counts as
+derived", "Computed from the governing equations", "Taken from published theory") decide which is which. The equations don't close by themselves,
+so a rule has to make a physical assumption: it is stated in words, listed, and carries no number.
+
+- **Version 1 and 1r** (`principle-c1`, `principle-c1r`: fitted once, frozen, disclosed) and the standard models stay as references to beat. Their scores stay as published.
+- **Rows that need a measured number as input** (13 rough-wall rows, through the 8.5 that defines the sand roughness; 7 supersonic rows, until a heat flux is derived)
+  stay in the benchmark and count as not passed for a rule of this goal until that input is derived.
+- Tiers 0a to 3 keep their conditions. For a rule of this goal, read "one frozen constant set" as "no fitted, tuned or measured number".
+
+**For version 1 only: the 2026-12-18 conditions.**
 
 **Fitted once, then frozen (owner decision, 2026-12-18 about 21:40 UTC; replaces the zero-fitted-constants goal of
 2026-12-16).** What makes a law universal is not that it has no numbers but that the same few numbers, set once,
@@ -45,8 +56,8 @@ frozen set:
   version, and the history of versions stays in the registry. A refit that gains calibration rows but loses held-out
   rows is rejected.
 
-**The earlier zero-constant rulings (kept for derived numbers).** The paragraphs below were written for the
-zero-fitted-constants goal of 2026-12-16. They still decide when a number may be called derived rather than fitted.
+**The zero-constant rulings (in force again).** The paragraphs below were written for the
+zero-fitted-constants goal of 2026-12-16. They decide when a number may be called derived rather than fitted.
 
 **What counts as derived (2026-12-16).** A number, a threshold level or a structural choice counts as derived only
 when (a) the condition that fixes it was committed before its value was known (the registry records both commits and
@@ -154,6 +165,9 @@ Before any of it is submitted: the prior-art pass over the negatives ([prior_art
 
 ## Dated changes
 
+- **2026-12-24, about 01:15 UTC (owner, change of goal).** The goal of the whole project is again no fitted or tuned number, now with one governing equation for all flows. Version 1 is kept as the comparison only.
+- **2026-12-24, about 01:05 UTC (owner).** Version 2 of the 1-D rule carries no fitted and no tuned number, and is one governing equation for all flows, not one answer per flow
+  (direction page: `b1d/version2_direction.md`, on the coordinator's branch until the next merge). Version 1 keeps its fitted set, disclosed, as the yardstick. Tiers and benchmark unchanged.
 - **2026-12-16 (owner).** The goal is now zero fitted constants (section "The claim being pursued"). Tiers 1-3
   require a constant-free rule; the earlier limit of "at most 7 calibrated constants" is withdrawn. Rules with fitted
   constants, ours included, become labelled references. First work under the new goal: D77, a paper-only derivation of

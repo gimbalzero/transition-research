@@ -2,7 +2,7 @@
 
 Kept under 60 lines by the coordinator. Details: [RESTART.md](RESTART.md). Updated 2026-12-23.
 
-**Goal.** One rule for how eddies carry momentum, from geometry, fluid and driving forces; one small set of constants, fitted once. 1-D first: 115 rows, then a final
+**Goal.** One rule for how eddies carry momentum, from geometry, fluid and driving forces; one governing equation, no fitted or tuned number. 1-D first: 115 rows, then a final
 check of two more. **Now: 32 of 115 (version 1r); 11 of 52 outside our calibration flows.** Best standard model: 29, and 14 of 52. No model passes 51 of the rows. This page
 gives totals only: passes and errors by family are in `b1d/distance.md`, which nobody opens whose task needs them unexposed.
 
