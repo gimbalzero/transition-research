@@ -506,3 +506,27 @@ differ, are in `turbmom_b1d_rc_residual_raw.<class>.txt`, one file per class. Th
 from that round-off `glob` against a 1e-4 threshold: if it flips on another processor, that difference must show; it is
 recorded here and never exempted. `verify_logs` doesn't compare differences below 0.1, so it can't guard the small
 numbers of this log. The AVX2 log comes from the emulation and hasn't been checked against CI's own runner yet.
+
+### B1D saved-progress proof missed its own kill (CI run 51355438366, pool0; script repaired, 2026-12-23)
+`turbmom_b1d_ssglrr_saved.py` printed "exit 0" where the log has "exit -9", and "passed 5 of 6": not rounding, and no fault in
+the saved progress (the case still equals the uninterrupted run). The timed kill waited half of the wall time of a first,
+unwrapped run. With three jobs on one runner that first run was slow, the second finished before the kill came. A rerun would
+probably have passed and shown nothing. Now the clock starts as a chosen solve begins, half way through the case, and waits a
+tenth of what the uninterrupted wrapped run needed from there on. The pass condition is unchanged: the kill must land and the
+resumed result must equal the uninterrupted one, byte for byte. The log was remade; its three timed lines have a new label.
+
+### B1D k-epsilon second code, altered mixing layer r = 0 (CI run 51355438366, pool6; script repaired, 2026-12-23)
+`turbmom_b1d_ke_second_mixing_altered.py` differed on an Intel Xeon 8573C, class `x86v4-skylakex`, the class of the committed log: both
+starts of the second code failed at level 0 where the log had an unsettled solve 4.1e-4 from the first code. So a class reference
+cannot cover it. r = 0.6 agreed as before. The page had r = 0 as "does not settle" and compares nothing there; what the log printed
+for it was the end point of a solve without a result. As for the floors log before, such a solve now prints no value (it goes to
+stderr), and the page says that the 4e-4 was one run's. Nothing is hidden by it: "settled False; agrees False" is still compared.
+Repeats here: three runs on AVX-512, each 4.1e-4 away, and one on emulated AVX2, 2.9e-2 away; settled False every time. The new log is the same on both. A second GitHub run (51386566135, AMD EPYC 9V45,
+class `x86v4-skylakex`) failed on the old log in the same place.
+
+### Screen S-ROT, rotation sweep (class reference, coordinator approval, 2026-12-24)
+Main's run 51500470338 (pool6, AVX2) failed on one line of `turbmom_screen_rot.log`: the largest 400/800 difference at Re_b 20000 is 0.499 (Ro 0.35) instead of 1.8e-4.
+Cause, reproduced with the emulation: on AVX2 the downward sweep on 400 cells starts at Ro 1.5 on a second, low-friction state of the published SSG/LRR-omega and stays on it down to
+Ro 0 (at Ro 0.35 u 0.0242 instead of 0.0484). At Ro 0 that state gives different friction on two equal walls (0.0277 and 0.0514), so it isn't the wanted answer. On AVX2 both sweeps on 800 cells give the
+normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 to 0.45); all printed table values come from 800 cells and agree on both classes. No time limit or load is involved.
+`turbmom_screen_rot.x86v3-haswell.log` is the emulated run; it equals GitHub's own output (artifact `replay-diffs-pool6`) byte for byte. The tolerance is unchanged.

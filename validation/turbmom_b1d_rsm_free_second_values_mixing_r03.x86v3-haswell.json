@@ -1,0 +1,139 @@
+{
+ "case": "mixing_r03",
+ "constants": "published",
+ "starts": {
+  "1": {
+   "status": "unconverged",
+   "level": 4,
+   "laminar": false,
+   "tight_change": 2.220446049250313e-16,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200,
+    6400,
+    12800,
+    25600
+   ],
+   "S": [
+    0.06479495295036385,
+    0.06469236742770643,
+    0.06461506108089331,
+    0.06454031059905035,
+    0.06449780648383915,
+    0.06445196474769994,
+    0.06442506386666476
+   ],
+   "S_final": 0.06442506386666476,
+   "cells_final": 25600,
+   "domain_half": 0.15882324119467886,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 6400,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 12800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 25600,
+     "first_attempt_failed": true,
+     "seed": 1,
+     "converged": true
+    }
+   ]
+  },
+  "2": {
+   "status": "unconverged",
+   "level": 4,
+   "laminar": false,
+   "tight_change": 2.220446049250313e-16,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200,
+    6400,
+    12800,
+    25600
+   ],
+   "S": [
+    0.06479495295036385,
+    0.0646923674277064,
+    0.0646150610808933,
+    0.06454031059905034,
+    0.06449780648383917,
+    0.06445196474769996,
+    0.06442506386666474
+   ],
+   "S_final": 0.06442506386666474,
+   "cells_final": 25600,
+   "domain_half": 0.15882324119467883,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 6400,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 12800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 25600,
+     "first_attempt_failed": true,
+     "seed": 1,
+     "converged": true
+    }
+   ]
+  }
+ },
+ "starts_max_node_difference": 7.906209020802635e-11,
+ "starts_S_difference": 0.0,
+ "starts_final_S_difference": 2.220446049250313e-16
+}

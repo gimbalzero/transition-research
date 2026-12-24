@@ -41,6 +41,7 @@ Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 | Derivations; results | `reports/turbmom_derivations.md`; `reports/turbmom_results/RNN.md` |
 | Which results are verified | `verification.md` |
 | CI | `ci.md` |
+| Hooks: why a call or push was refused, and how to turn them off | `.claude/hooks/README.md` |
 | Papers used | `papers.md` |
 | Code; validation scripts and logs; cited data | `src/turbmom/`; `validation/`; `data/` |
 

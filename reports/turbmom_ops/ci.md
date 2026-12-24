@@ -69,6 +69,11 @@ The R27 duct script now regenerates its centre values and the historical referen
 notes that were previously only appended to the archived log.
 
 ## Rules for sessions
+- **Each finished piece goes to main the day it is done** (coordinator, 2026-12-23), so a push replays only the scripts whose own `.py` or `.log` changed; the
+  nightly replays a seventh of all 654 and so each one once a week. A merge of 430 commits had to replay about 220 scripts, and any one of them held up the rest.
+- **What this catches late or not at all.** The push replay doesn't follow imports or data: a change in `src/`, `tools/` or `data/` that alters the output of an
+  untouched script is seen by the nightly, up to seven days later. Whoever makes such a change replays the scripts that use it before the merge and names
+  them in the merge message. Scripts in `long_jobs.txt` and `records.txt` are replayed by neither.
 - **A red gate on main stops the line.** The parent fixes it before merging anything else. A failure is fixed,
   never skipped, disabled or quarantined.
 - **Frozen floating-point references.** Compare across machines with a relative tolerance of 1e-12. Use exact `==`
@@ -83,6 +88,9 @@ notes that were previously only appended to the archived log.
   cause, and see `nightly_drift.md` for the fixes used (never loosen the tolerance). The replay `ENV` line names the
   CPU, numpy's SIMD targets and the OpenBLAS kernel; an approved `validation/<stem>.<class>.log` is the reference on
   that machine class only.
+
+- **One green run checks each script on one processor class only,** the one GitHub happens to give its lane. In run 51355438366 pool0 ran on AVX2 and pool7 on
+  AVX-512. A new or remade log is therefore replayed on the other class (emulated, line above) before the merge, not left to the run.
 
 ## Deliberately not automated
 - **Merging research branches to main.** The judge audit and the verification verdict are judgements; the parent

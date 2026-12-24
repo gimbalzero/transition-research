@@ -1,7 +1,7 @@
 rotating_pipe         killed as solve 5 of 10 began                    exit   -9;   4 solves kept; resumed: 4 from disk, 6 solved; EQUAL to the uninterrupted run
-rotating_pipe         killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
+rotating_pipe         killed by the clock after solve 5 began          exit   -9; EQUAL to the uninterrupted run
 channel               killed as solve 4 of 8 began                     exit   -9;   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run
-channel               killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
+channel               killed by the clock after solve 4 began          exit   -9; EQUAL to the uninterrupted run
 compressible_channel  killed as solve 4 of 8 began                     exit   -9;   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run
-compressible_channel  killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
+compressible_channel  killed by the clock after solve 4 began          exit   -9; EQUAL to the uninterrupted run
 passed 6 of 6

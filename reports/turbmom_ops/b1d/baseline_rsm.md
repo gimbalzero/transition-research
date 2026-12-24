@@ -526,7 +526,9 @@ On the emulated AVX2 class one **converged solve** of the pipe stand-in (tenfold
 driving value go to disk, and a restarted `part` takes them up again. The record names the file and its hash
 (`provenance.saved_progress`). Log `validation/turbmom_b1d_ssglrr_saved.log`, off the rows (rotating pipe, channel,
 compressible channel): killed with SIGKILL, inside or between solves, and resumed equals uninterrupted, byte for byte,
-6 of 6. One stand-in part also ran through the wrapper in the checkout of 52dfa9cf. **Nothing is saved inside a solve**:
+6 of 6. (2026-12-23: the proof missed its timed kill once on a busy CI runner. The repair changes only when that kill comes,
+now as a chosen solve is under way; what is compared and what must hold are the same, and `tools/b1d_rsm_saved.py` is
+untouched. Old and new log are both in the git history: 3e88b45a and 56a15df1.) One stand-in part also ran through the wrapper in the checkout of 52dfa9cf. **Nothing is saved inside a solve**:
 one Newton step on 25600 cells takes about 3 s, so a solve of the row procedure (200 steps, or 600 of the march) costs
 at most about half an hour of repeated work. It is used only if part 032 is lost again.
 

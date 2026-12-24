@@ -66,7 +66,7 @@ def guarded(guard, case, classes):
             before.append((cls, name, real))
 
             def wrapped(self, *args, _real=real, **kwargs):
-                with guard.solve(problem, **numbers) as entry:
+                with guard.solve(problem, own_term=True, **numbers) as entry:     # the model has pipe, rotation and curvature terms
                     q, info = _real(self, *args, **kwargs)
                     if info["converged"]:
                         entry.result(**outcomes(case, self, q))
