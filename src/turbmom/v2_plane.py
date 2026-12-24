@@ -183,13 +183,51 @@ class Plane:
         F = self.F.reshape(self.nw, 3, len(self.y), self.M)
         return np.einsum("w,wya,wab,wyb->y", self.mult, F[:, 0], R, F[:, 1].conj(), optimize=True).real
 
-    def step(self, R, Um, dt, force=1.0):
-        """one step of fluctuations and mean flow (scalar coefficients Um), pressure force per volume `force`; returns R, Um.
-        R -> E R E^H + dt/2 (E Q E^H + Q), E = exp(dt (L + D)): never makes a negative energy, steady state right to second order in dt"""
+    def settle(self, R, tol=1e-3, most=30):
+        """solves h = F(h; R) by h <- (h + F(h)) / 2 (F falls about as 1/h, so plain repetition swings; the average converges like a square root); returns the last change"""
+        for n in range(most):
+            new = self.exchange(R)[2]
+            d = np.linalg.norm(new - self.h) / max(np.linalg.norm(new), 1e-300)
+            self.h = (self.h + new) / 2 if np.any(self.h) else new
+            if d < tol:
+                break
+        self.lag = d
+        return d
+
+    def march(self, R, L, D, Q, dt):
+        """exact solution over dt of dR/dt = (L + D) R + h.c. + Q with D, Q held fixed: never negative, and a steady state doesn't depend on dt"""
         import scipy.linalg as sl
-        D, Q, self.h = self.exchange(R)
-        E = np.stack([sl.expm(dt * a) for a in self.linear(Um) + D])
-        push = force * (self.phi.T @ self.w) + self.dphi.T @ (self.w * self.uv(R))
-        Um = (Um + dt * push) / (1 + dt * self.nu * self.mu)
-        R = E @ (R + dt / 2 * Q) @ herm(E) + dt / 2 * Q
-        return (R + herm(R)) / 2, Um
+        out, M = np.empty_like(R), self.M
+        for m in range(self.nw):
+            K = L[m] + D[m]
+            B = np.block([[-K, Q[m]], [np.zeros((M, M)), herm(K)]])
+            n = max(0, int(np.ceil(np.log2(max(1e-9, np.linalg.norm(K, 1) * dt)))))         # short step by the block formula, then doubling
+            X = sl.expm(B * dt / 2 ** n)
+            E = herm(X[M:, M:])
+            G = E @ X[:M, M:]
+            for _ in range(n):
+                G, E = G + E @ G @ herm(E), E @ E
+            out[m] = E @ R[m] @ herm(E) + G
+        return (out + herm(out)) / 2
+
+    def step(self, R, Um, dt, force=1.0, second=False):
+        """one step of fluctuations and mean flow (scalar coefficients Um), pressure force per volume `force`; returns R, Um.
+        second: predictor and corrector (two evaluations), second order in dt.  self.lag: relative distance of h from its own equation"""
+        def push(R):
+            return force * (self.phi.T @ self.w) + self.dphi.T @ (self.w * self.uv(R))
+
+        def ev(R):
+            D, Q, new = self.exchange(R)
+            self.lag = np.linalg.norm(new - self.h) / max(np.linalg.norm(new), 1e-300)
+            self.h = (self.h + new) / 2 if np.any(self.h) else new
+            return D, Q
+
+        v = self.nu * self.mu
+        D, Q = ev(R)
+        f = push(R)
+        R1, U1 = self.march(R, self.linear(Um), D, Q, dt), (Um + dt * f) / (1 + dt * v)
+        if not second:
+            return R1, U1
+        D1, Q1 = ev(R1)
+        U2 = (Um * (1 - dt * v / 2) + dt * (f + push(R1)) / 2) / (1 + dt * v / 2)
+        return self.march(R, self.linear((Um + U2) / 2), (D + D1) / 2, (Q + Q1) / 2, dt), U2

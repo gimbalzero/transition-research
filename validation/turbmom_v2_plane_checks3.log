@@ -1,0 +1,10 @@
+(a) h settles to one answer in 10 repeats: FAILS  last change 1e-03 5e-03, distance 4e-04 2e-03
+(b) Re_tau 100, step 0.020: energy left 0.9835, never rises: holds
+(b) Re_tau 100, step 0.010: energy left 0.9844, never rises: holds
+(b) Re_tau 100, step 0.005: energy left 0.9847, never rises: holds
+(c) step 0.02 against 0.005: 0.0012: holds
+(b) Re_tau 300, step 0.020: energy left 0.9927, never rises: holds
+(b) Re_tau 300, step 0.010: energy left 0.9939, never rises: holds
+(b) Re_tau 300, step 0.005: energy left 0.9943, never rises: holds
+(c) step 0.02 against 0.005: 0.0016: holds
+(d) error falls by 4.0 and 4.1 per halving: holds

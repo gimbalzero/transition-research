@@ -1,35 +1,44 @@
-# Plan: does the fifth form keep a channel turbulent? (2026-12-24, for the judge, nothing solved)
+# Plan: does the fifth form keep a channel turbulent? (2026-12-24, second version after the gate ruling, nothing solved)
+
+> **Judge, first version: DON'T ALLOW** ([report](../judge/version2_first_channel_gate.md)). The terms are coded right; the marching, "died", two planned runs and the friction line were not good enough. This version answers that. **No run is allowed yet:** it needs a new ruling, and the owner's rule "equation first, from first principles" is not met as worded, so a run of many hours is the owner's decision.
 
 Equation: [fifth form](v2_equation_5.md), judged sound with limits as a stated, unsolved equation. Every 1-D row depends on this question, so it comes before pipes, spin or cost.
 
 **Flow.** Plane channel, smooth walls, Re_tau 150. Not a benchmark row (row guard: nearest channel row 19.5% off). Its answer is published and known here: it can refute, it is not blind and never evidence of success.
 
 **Order. Each step has to pass before the next.**
-1. *Code against exact facts, about a minute each:* the exchange conserves energy between walls to round-off; no negative energy after 100 steps from random states; h Hermitian and non-negative; streaks, carrying and turning as on the page; linear part alone against known decay of Stokes modes; two waves against direct sampling of the random equation.
-2. *Coarse run:* 32 heights, 24 x 24 waves, box 2 pi x pi half heights, 16 values of s.
-3. *Finer run:* 48 heights, 32 x 32 waves, 24 values of s, same box. Then a box twice as large at the coarse spacing.
+1. Code against exact facts (below).
+2. *Coarse:* 24 x 24 waves (up to +-11), 28 wall-normal modes on 48 points, 16 values of s, box 2 pi x pi half gaps, step 0.02. Starts strong-1, developed, strong-2, weak-1.
+3. *Step:* the coarse end state continued with 0.01 for 3 units.  *Finer:* 32 x 32, 40 modes, 24 values of s.  *Wider:* size `wide`, box twice as long and wide, same spacing.
 
 **Start.** Units: half gap and friction velocity. Laminar profile plus random smooth solenoidal motion of kinetic energy 0.1 (weak-1) or 10 (strong-1, strong-2: two shapes); and a made-up blunt profile, 16(1 − y^8), with energy 4 (developed). All fixed in `tools/v2_plane_run.py`. Order: strong-1, developed, strong-2, weak-1. weak-1 may die without counting as a failure: a channel at this Re_tau is stable to weak disturbances.
 
-**Steady** = over the last 3 time units (h/u_tau), bulk velocity and energy each vary by less than 0.5%, after t = 6. Longest run t = 30. **Died** = energy below 1e-6. Step 0.02; the final state is continued with 0.01 for 3 units and must move by less than 1%.
+**End of a run,** decided by the runner: *steady*: over the last 3 units (h/u_tau) bulk velocity varies by less than 0.2% and energy by less than 0.5%, after t = 6. *Died*: for 5 units the turbulent stress carries less than 1% of the total stress and the energy falls all the time, after t = 6. *Negative energy*: below -1e-8 of the largest. *Grew*: energy above 1e4. *Time over*: t = 30.
 
-**Outcomes, fixed now**
+**A run counts only if** h is within 1% of its own equation and the energy budget closes within 1% of the driving over its last 3 units (both printed every step).
+
+**Outcomes, fixed now, read from the top; the first that fits counts**
 | Outcome | Meaning |
 |---|---|
-| Turbulence dies from strong-1, strong-2 and developed | the fifth form fails. The core (fading = change of size) goes to someone else for judgement |
-| It grows without limit, or energies go negative | code or form at fault; steps in 1 decide which |
-| End state depends on the start by more than 2% in bulk velocity | no answer yet; reported as such |
-| Two resolutions differ by more than 2% | unconverged; no number quoted |
-| Friction off by more than version 1's 2.9% at this Re_tau | alive, but worse than version 1 here; the fading rate is not adjusted |
-| Within that | alive; next is a flow nobody here has compared, chosen by the judge |
+| Any run ends by negative energy or growth, or doesn't count | nothing about the equation; numerics first |
+| Any of strong-1, strong-2, developed ends by time over | no answer |
+| All three die at the coarse size | nothing about the equation yet; strong-1 is run finer, wider and with step 0.01 |
+| They die there too | the fifth form, with its listed choices, doesn't sustain a channel at Re_tau 150 from these starts. "Fading = change of size" goes to someone else for judgement |
+| Coarse, finer, wider or the smaller step disagree on life or death | no answer |
+| Some starts die, others live | more than one state; reported, no friction quoted |
+| All live, but bulk velocities differ by more than 1% between starts, sizes, boxes or steps | unconverged, no number quoted |
+| All live and agree | alive at one Re_tau. Friction is reported beside the published value and its spread. No ranking against version 1: its 2.9% is at equal bulk velocity and within the spread of sources |
+
+weak-1 may die without counting: laminar flow is stable to weak disturbances here.
 
 Nothing in the equation, the choices or this table changes after the first solution is seen. No constant is touched in any outcome.
 
 **Step 1, state.** Code `src/turbmom/v2_plane.py`; checks `validation/turbmom_v2_plane_checks` and `_checks2`, demands written first. Hold: decay of Stokes modes; exchange, damping and fading rate against plain sums over all triads; weight of the exchange against the true Navier-Stokes term on sampled Gaussian fields (14 waves within 1 standard error; half and double weight rejected); energy conserved; h Hermitian, non-negative; streaks passive, with a control that fails as it must; carrying; turning by 90 degrees; no negative energy after 100 steps; energy budget and time step at first order or better; mirror symmetry and single precision change nothing that matters.
- Missed once: the energy budget with steps of 0.001 to 0.004 (1 to 2%); the state was too fast for them; it holds with finer steps, same demand. 12 values of s were too few, so 16 and 24.
+ Missed once: the energy budget with steps of 0.001 to 0.004 (1 to 2%); it holds with finer steps, same demand. 12 values of s were too few, so 16 and 24.
+ **New marching after the ruling** (`_checks3`): D and Q held over a step and solved exactly, predictor and corrector, h averaged with its last value. Without driving, energy never rises with step 0.02 at Re_tau 100 and 300, and is within 0.2% of step 0.005; second order. **Missed:** h to 0.1% in 10 repeats from 0 or 30 times the answer (0.1% and 0.5%); it does reach the same answer within 0.2%, and runs begin with up to 30 repeats.
  Replaced: "two waves against direct sampling of the random equation" by the sampling test above, which checks the weight but not the averaging over infinitely many copies.
 **Left out:** stirring into the plane-average wave (0, 0) in h, and fluctuations of the plane average. R is taken mirror symmetric in y, as a plain channel's averages are.
 
-**Cost, measured:** 2.2 s per value of s at the coarse size, 35 s per step, so about 6 hours for 12 time units; the finer run is estimated at 3 to 5 times more per step (not timed). Saves every 20 minutes, resume bit-identical (`--resume-test`).
+**Cost.** Two evaluations of 35 s per step of 0.02, so about an hour per time unit at the coarse size: half a day or more per start, longer for a dying one, several days for the whole table on one machine; finer and wider several times more. Estimate from the timed exchange; full steps not timed at this size.
 
 **Before step 2:** a judge rules on this plan and the code. The runner refuses to start without the coordinator's permission file, written after that ruling.

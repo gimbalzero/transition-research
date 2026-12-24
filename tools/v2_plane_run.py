@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "src"), HERE]
 from turbmom.v2_plane import Plane, herm  # noqa: E402
 
-SIZES = {"tiny": (6, 6, 7, 6), "coarse": (24, 24, 28, 16), "fine": (32, 32, 40, 24)}        # Nx, Nz, wall-normal modes, values of s
+SIZES = {"tiny": (6, 6, 7, 6), "coarse": (24, 24, 28, 16), "wide": (48, 48, 28, 16), "fine": (32, 32, 40, 24)}        # Nx, Nz, wall-normal modes, values of s
 STARTS = {"weak-1": (0.1, 1), "strong-1": (10.0, 1), "strong-2": (10.0, 2), "developed": (4.0, 3)}  # fluctuation energy / u_tau^2, seed
 
 
@@ -46,6 +46,7 @@ def main():
     a.add_argument("--dt", type=float, default=0.02)
     a.add_argument("--t-end", type=float, default=30.0)
     a.add_argument("--box", type=float, default=1.0, help="box length and width in units of 2 pi x pi")
+    a.add_argument("--continue-from", default="", help="state.npz of a finished run of the same size, box and Re_tau, continued with this --dt")
     a.add_argument("--save-min", type=float, default=20.0)
     a.add_argument("--stop-after", type=int, default=0, help="steps in this start; 0: no limit")
     a.add_argument("--resume-test", action="store_true")
@@ -76,6 +77,11 @@ def go(o, path, limit, quiet):
         R, U, p.h, n, hist = z["R"], z["U"], z["h"], int(z["n"]), z["hist"].tolist()
     else:
         (R, U), n, hist = begin(p, o.start, o.re_tau), 0, []
+        if o.continue_from:
+            z = np.load(o.continue_from)
+            assert str(z["tag"]).split()[:2] + str(z["tag"]).split()[4:] == tag.split()[:2] + tag.split()[4:], "not the same case"
+            R, U, p.h = z["R"], z["U"], z["h"]
+        p.settle(R)
 
     def save():
         np.savez(path + ".tmp.npz", R=R, U=U, h=p.h, n=n, hist=np.array(hist), tag=tag)
@@ -83,21 +89,37 @@ def go(o, path, limit, quiet):
 
     first, last, why = n, time.time(), "time over"
     while n * o.dt < o.t_end - 1e-9:
-        R, U = p.step(R, U, o.dt)
+        def total(R, U):
+            return float(p.energy(R) + U @ U / 2)
+
+        def gain(R, U):
+            """driving minus dissipation"""
+            return float(p.w @ (p.phi @ U) - p.nu * (p.mu * U ** 2).sum() - p.energy(p.stokes @ R + R @ p.stokes))
+
+        e0, g0 = total(R, U), gain(R, U)
+        R, U = p.step(R, U, o.dt, second=True)
         n += 1
         ub, e = float(p.w @ (p.phi @ U)) / 2, float(p.energy(R))
-        hist.append([n * o.dt, ub, e])
+        low = np.linalg.eigvalsh(R).min() / np.abs(R).max()
+        # stress share: 1 if the turbulent stress carries all of the total stress -y, 0 in laminar flow
+        share = float(p.w @ (p.uv(R) * p.y)) * 1.5
+        miss = (total(R, U) - e0) - o.dt * (g0 + gain(R, U)) / 2
+        hist.append([n * o.dt, ub, e, share, p.lag, miss, low])
         if not quiet:
-            print("t %.3f  bulk %.4f  energy %.5g" % tuple(hist[-1]), flush=True)
+            print("t %.3f  bulk %.4f  energy %.5g  stress share %.4f  h off %.1e  budget miss %.1e  lowest %.1e" % tuple(hist[-1]), flush=True)
         H = np.array(hist)
         back = H[H[:, 0] >= n * o.dt - 3 - 1e-9]
         if not np.isfinite(e) or e > 1e4:
             why = "grew without limit"
             break
-        if e < 1e-6:
+        if low < -1e-8:
+            why = "negative energy"
+            break
+        five = H[H[:, 0] >= n * o.dt - 5 - 1e-9]
+        if n * o.dt > 6 and np.abs(five[:, 3]).max() < 0.01 and (np.diff(five[:, 2]) < 0).all():
             why = "turbulence died"
             break
-        if n * o.dt > 6 and np.ptp(back[:, 1]) < 5e-3 * ub and np.ptp(back[:, 2]) < 5e-3 * e:
+        if n * o.dt > 6 and np.ptp(back[:, 1]) < 2e-3 * ub and np.ptp(back[:, 2]) < 5e-3 * e:
             why = "steady"
             break
         if limit and n - first >= limit:
