@@ -1,5 +1,14 @@
 # Version 2, eighth form: exact linear motion in the exchange, positivity checked (2026-12-24, paper, unjudged)
 
+> **Judge: items 1 to 5 SOUND WITH LIMITS as a steady closure; the closing restatement and both tests UNSOUND** ([report](../judge/version2_equation_8_derivation.md)).
+> - The tests used a hand-set fading about **five times stronger** than the form's own. With its own, averages go clearly negative, also from round starts (-1.8 as written, -0.17 with memory kept). **Marks A and D fail for the form.**
+> - dT/dt = -M T + σ is a different equation: the form's fading grows with lag, so T must be kept for every age. The source in the program was half the exact one (the listed cases hold with it corrected).
+> - A steady state with a negative average exists for a constant fading, so "steady" is no protection.
+>
+> **May be said:** "Items 1-5 are one closed, unsolved steady-state closure between smooth plane walls. It conserves energy triad by triad, carries the exact linear motion in the three-swirl correlation, ignores uniform carrying, and
+> is Kaneda's theory in round steady turbulence." and "With a hand-set loss of 1·k^(2/3), eight small-box cases stayed non-negative when the correlation was kept."
+> **Withdrawn:** every "Reading" below; that the shortcut was at fault; that the form is usable from round states. Not ready for a wall version.
+
 **The test below was pushed before it was computed.** Nothing fitted to a flow or an experiment. It follows [Marta's report](v2_marta_report.md) and the [demands](v2_order_of_work.md).
 
 **In words.** *Three swirls build up a joint correlation. While it lasts, it moves exactly as the main flow, rotation and wall pressure move the swirls. It fades as pressure and viscosity change the velocity of the fluid
