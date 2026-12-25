@@ -7,11 +7,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom.v2_alive import Box, Kept, Noise, Off, net, proj, step
 
-def run(job, save=None, stop=None, states=None):
+def run(job, save=None, stop=None, states=None, every=False):
     """save: file for the progress, written after every S t = 2 and read at the start if it is there; stop: end after so many of these (for the resume check);
     states: list that gets the averages at every S t = 2, on the unsheared net"""
     name, K, nu, dt, age, E0, cycles = job
-    k, tri, m = net(K); b = Box(k, tri, nu, 1.0)
+    k, tri, m = net(K); b = Box(k, tri, nu, 1.0); b.every = every
     on = (k * k).sum(1) <= 4 + 1e-9
     R = proj(k) * on[:, None, None] + 0j; R *= 2 * E0 / np.trace(R, axis1=1, axis2=2).real.sum()                     # kinetic energy E0
     f = {"none": Off, "seventh": lambda: Noise(np.r_[0, np.geomspace(.05, 6 / nu, 24)]), "eighth": lambda: Kept(int(round(age / dt)))}[name]()
@@ -20,7 +20,7 @@ def run(job, save=None, stop=None, states=None):
     first = 0
     if save and Path(save).exists():
         z = np.load(save)
-        assert z["job"] == repr(job), "saved progress belongs to another case"
+        assert z["job"] == repr(job) + every * "every", "saved progress belongs to another case"
         R, t, dropped, low, start, first = z["R"], float(z["t"]), float(z["dropped"]), float(z["low"]), float(z["start"]), int(z["cycle"])
         out = [tuple(x) for x in z["out"]]
         if name == "eighth": f.T, f.first = z["T"], bool(z["fresh"])
@@ -40,7 +40,7 @@ def run(job, save=None, stop=None, states=None):
         f.remap(m)
         if save:
             part = str(save) + ".part.npz"
-            np.savez(part, job=repr(job), R=R, t=t, dropped=dropped, low=low, start=start, cycle=cyc + 1, out=np.array(out), T=getattr(f, "T", 0), fresh=getattr(f, "first", False))
+            np.savez(part, job=repr(job) + every * "every", R=R, t=t, dropped=dropped, low=low, start=start, cycle=cyc + 1, out=np.array(out), T=getattr(f, "T", 0), fresh=getattr(f, "first", False))
             Path(part).replace(save)
     o = np.array(out); return job, o, start, low, ""
 

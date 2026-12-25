@@ -1,0 +1,3 @@
+viscosity 1/20, start 1.0, fading over every stirrer: k 2.57, -uv/k 0.313, shares 0.51 0.25 0.24, cross-flow S t 30-40 over 20-30 0.99, put-back 0.13 of the loss, lowest eigenvalue -7e-16  | judge 2.5, 0.32: holds
+viscosity 1/100, start 0.1, fading over every stirrer: k 3.29, -uv/k 0.233, shares 0.41 0.27 0.32, cross-flow S t 30-40 over 20-30 1.52, put-back 0.59 of the loss, lowest eigenvalue -8e-16  | judge 3.43, 0.234: holds
+viscosity 1/20, start 1.0, fading over pairs in the net only: k 2.14, -uv/k 0.315, shares 0.51 0.25 0.24, cross-flow S t 30-40 over 20-30 0.94, put-back 0.13 of the loss, lowest eigenvalue -6e-16

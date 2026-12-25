@@ -1,0 +1,10 @@
+
+six stirrers: 56 waves, 36 triads;  g at a t = 3 / 6 for fading times 0, 0.5, 1, 2, 10
+  seventh: 14.496/29.046  1.887/3.764  1.272/2.534  0.811/1.613  0.155/0.305   |  1/2 against 2: 84.6% / 84.9%;  finer step or lags at 1: 1.256/2.502
+  eighth: 1.178/3.011  0.893/2.108  0.728/1.678  0.534/1.204  0.104/0.241   |  1/2 against 2: 49.2% / 53.9%;  finer step or lags at 1: 0.728/1.677
+  Q1: at least 25% at a t = 6 for both forms: holds
+
+lone streak, k_x = 0.6: 20 waves, 8 triads;  g at a t = 3 / 6 for fading times 0, 0.5, 1, 2, 10
+  seventh: 20.357/42.419  0.686/2.262  0.288/1.229  0.019/0.516  -0.335/-0.388   |  1/2 against 2: 231.6% / 142.1%;  finer step or lags at 1: 0.278/1.204
+  eighth: -0.143/0.720  -0.180/0.442  -0.209/0.273  -0.252/0.064  -0.385/-0.420   |  1/2 against 2: 34.7% / 138.4%;  finer step or lags at 1: -0.209/0.272
+  same line, reported: at least 25% at a t = 6 for both forms: holds

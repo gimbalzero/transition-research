@@ -8,3 +8,5 @@ Program: `src/turbmom/v2_alive.py`. Marks and results so far: [alive_test.md](al
 5. Write your prediction and push it before you run. Use your own copies of the two scripts, so that the logs here still replay.
 
 R[k]^{ab} = <u^a u^b*>; a mirror wave holds the conjugate; triads are stored once with k + p + q = 0.
+
+**Since the ruling:** set `box.every = True` (or `run(job, every=True)`) so that fading runs over all stirrers, as the forms are written. Run viscosity 1/20 from start energy 1 beside 1/100. For telling memories apart use [which_memory.md](which_memory.md), not this test.
