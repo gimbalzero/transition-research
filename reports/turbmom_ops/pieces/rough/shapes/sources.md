@@ -1,0 +1,48 @@
+# What the sources say about the shapes, and nothing else
+
+Cut out by Flora, 2026-12-25, for whoever writes the shape files. **No friction, velocity, roughness function, k_s or displacement is on this page.** The papers mix both, so the writer of the shape files uses this page and not the papers. If a fact is missing, ask; I look it up.
+Lengths of the channels in half heights unless stated. Short quotes in quotation marks; the rest is paraphrase.
+
+## 1. Sand in pipes: Nikuradse 1933, NACA TM 1292 (English translation, public)
+| What | Where | Words |
+|---|---|---|
+| Pipe | p. 6 | "drawn brass pipes of circular section"; diameters "determined from the weight of the water which could be contained in the pipe with closed ends and from the length of the pipe" |
+| Sieving | p. 6 | "Ordinary building sand was sifted"; for 0.8 mm, sieves with 0.82 and 0.78 mm openings |
+| Size | p. 6 | "actual measurements of the diameter of several hundred grains", spread on a flat plate and measured with a Zeiss thickness gauge, accuracy 0.001 mm; "the arithmetical average was found to be 0.8 millimeter" |
+| Coating | pp. 6-7 | pipe filled with "a very thin Japanese lacquer and then emptied"; after about 30 minutes filled with sand, which "was then allowed to flow out at the bottom"; dried two to three weeks; "refilled with lacquer and again emptied"; dried three to four weeks |
+| Then | p. 7 | about 10 cm cut off at each end; **"After the treatment just described the pipes were ready to be measured."** Whether the water weighing of p. 6 is meant isn't said |
+| Voids | p. 7 | "Figure 4 shows that voids exist between the grains." Figure 4 (p. 47) is a photograph of 0.8 mm grains |
+| Projection | p. 7 | "The hydrodynamically effective amount of projection k is equal to the grain size." On a flat plate treated the same way "for a definite degree of thinness of the lacquer, this average projection agreed with the original measurements of the grains" |
+| Lacquer | section I.4 | "a direct coating on the wall and also a covering on the grains no thicker than the penetration of these grains into the lacquer coating of the wall. The original form and size of the grains remained unchanged"; "the distribution of the sand grains on the wall surfaces" had to stay unchanged in the tests |
+
+**Not stated anywhere found:** grains per area, grain shape in numbers, depth of embedding, lacquer thickness, to which plane r is counted.
+
+## 2. G24: Yang, Stroh, Chung & Forooghi 2022, JFM 941 A47, arXiv:2106.08160
+- H is "the distance between the deepest trough in the roughness and the centre-plane". Mean height above the deepest trough k_md = 0.061 H. The wall stress is counted at the mean height: tau_w = -P_x (H - k_md), Re_tau = u_tau (H - k_md)/nu.
+- Gaussian height distribution, skewness 0; k = k99 = 0.1 H (99% interval of the distribution); k_rms = 0.0200 H; mean absolute height 0.016 H; heights beyond 1.2 times the 99% interval are left out; effective slope 0.43.
+- Spectrum: E_k(q) = C0 (|q|/q0)^p, q = (q_x, q_z) the wave vector, p = -2, isotropic; longest wavelength 0.8 H, shortest 0.08 H. Nothing outside.
+- Made by the method of Perez-Rafols & Almqvist (2019): start with the right distribution, set the Fourier amplitudes to the spectrum keeping the phases, restore the distribution by rank order, repeat until both hold "within a predetermined error". Grid about 8 points per shortest wavelength.
+- Both walls rough. Plan size 8 H x 4 H in the largest runs; 4 H x 2 H at Re_tau 750. Map and seed not published.
+
+## 3. Barros, Schultz & Flack 2018, IJHFF 71, open manuscript (OIST)
+- "a circular Fast Fourier Transform (FFT) with a random set of independent phase angles, distributed between 0 and 2 pi, with a power-law slope transfer function, H = kappa^P". Also: "obeys the imposed power-law slope power spectrum (E(kappa) ~ kappa^P)". **The two differ by a factor 2 in the exponent if the filter acts on amplitudes.**
+- Gaussian heights, amplitude held constant between surfaces.
+
+| Row | P | k_a (µm) | k_rms (µm) | peak to trough k_t (µm) | Sk | Ku | ES |
+|---|---|---|---|---|---|---|---|
+| p05 | -0.5 | 21.0 | 25.9 | 73.3 | 0.11 | 2.9 | 0.14 |
+| p15 | -1.5 | 24.3 | 40.4 | 104.2 | -0.03 | 2.9 | 0.09 |
+
+- Statistics from ten line scans per surface, on scans of 50 x 15 mm, 3.4 µm lateral.
+- Printed tiles of about 108 x 108 mm "with a spatial resolution of 40 µm"; printer 34 µm lateral, 16 µm vertical; four tiles with different phases in a 2 x 2 panel; moulded in silicone, cast in epoxy; 20 casts per surface.
+- Test section 25 mm high, 200 mm wide, 3.1 m long; the rough plates form the top and the bottom wall over the last 1.5 m or so. Cut-offs, grid and seeds not stated.
+
+## 4. Graphite and grit: Busse, Thakkar & Sandham 2017, JFM 810; Thakkar et al. 2018, JFM 837 R1
+- **Maps:** `data/rough_surfaces_busse2017/` (see its README; don't open the deposit). Scans, low-pass filtered with a circular cut-off k_c = 24/l_x, periodic.
+- Datum: the mean height of each rough wall is set to zero, "giving a mean channel half-height of delta". Both walls rough.
+- 2017 table 1, both surfaces: mean peak-to-valley height S_z,5x5 = 0.167 (1/6). Effective slopes 0.28/0.28 (graphite), 0.23/0.22 (grit).
+- 2018: the grit surface is a scan of a standard comparator sample, called s8. For k+ of 30 and more k/delta = 1/6 and the plan size is 5.63 along the flow. Below, the k+ = 30 surface is shrunk: **k+ = 15 is half size in all directions with 2 x 2 tiles at Re_tau 180, so k/delta = 1/12.** The datum is the mean height again.
+- Whether the 2017 and the 2018 grit maps are the same is not stated in what I read; name, k/delta and plan size agree.
+
+## 5. For the record
+While cutting this out I saw further results of these flows: a G24 roughness function at another Reynolds number, Barros's k_s, and lines on the k_s of graphite and grit. I had seen the five pipe values and the two G24 centres before. So I fix no choice in the shape files.
