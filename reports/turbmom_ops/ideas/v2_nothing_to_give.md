@@ -36,3 +36,23 @@ Same program, **20 time units**, steps 0.2 and 0.1. Marks 1, 3 and 4 as before; 
 - New mark 5: without the rule at least one case must go below -1e-3, else the test is empty again. The run without the rule is printed beside it.
 
 ---
+## Result of the second test
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_nothing_to_give_long.py`. Lowest eigenvalue at step 0.1; share removed at steps 0.2 and 0.1.
+
+| Start, stretching/turning | Without the rule | Share removed | Largest at one moment |
+|---|---|---|---|
+| round 1/3 | -0.14 | 6.4%, 3.8% | 5% |
+| one-component 1/3 | -0.14 | 5.5%, 3.2% | 5% |
+| nearly all in the largest waves 0/0 | -2.1 | 0.0%, 0.0% | 29% |
+| nearly all in the largest waves 1/3 | -0.29 | 9.4%, 5.8% | 32% |
+| round 2/2 | -0.003 | 1.9%, 1.7% | 6% |
+| round 2/0 | 0 | 0%, 0% | 0% |
+| round 3/3 | -4e-5 | 3.5%, 3.8% | 13% |
+
+- Mark 1 (never negative, energy kept): **holds**, lowest -1e-11. Mark 5 (not empty): holds.
+- Mark 4 (below 10% everywhere): **holds**, with 9.4% close to the line at the coarse step.
+- Mark 3 (share settles with the step): **FAILS.** In three cases it falls by about 40% when the step is halved.
+
+What mark 3 means isn't known yet. The share could settle at a lower value, or go to zero because the rule then acts only at the very edge. A third step (0.05) is running:
+`validation/turbmom_v2_nothing_to_give_step.py`. The mark stays failed whatever that shows.

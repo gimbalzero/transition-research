@@ -84,21 +84,25 @@ def start(kind):
     if kind == "largest":
         R = np.array([np.eye(2, dtype=complex) * ((k @ k) <= 1.5) for k in K])
         return R / np.einsum("naa->", R).real
+    if kind == "nearly largest":                                         # the judge's start: one-component, energy outside |k| = 1 smaller by 1e6
+        R = P.start("one-component")
+        R = R / np.einsum("naa->n", R).real[:, None, None] * np.where((K * K).sum(1) <= 1, 1, 1e-6)[:, None, None]
+        return R / np.einsum("naa->", R).real
     return P.start(kind)
 
 
 def run(job):
-    kind, stretch, turn, ds = job
+    kind, stretch, turn, ds, time, on = (*job, 5, True)[:6]
     n, L = int(round(10 / ds)), P.linear(stretch, turn)
     E = np.array([expm(l * ds / 2) for l in L])
     R, T = start(kind), np.zeros((n + 1, len(ti), 2, 2, 2), complex)
     low, energy, share, free = 0.0, 0.0, [], 0.0
     T[0] = source(R)
-    for _ in range(int(round(5 / ds))):
+    for _ in range(int(round(time / ds))):
         x = parts(ds * (T.sum(0) - T[0] / 2 - T[-1] / 2))                # exchange now: all ages
         R = E @ R @ E.transpose(0, 2, 1)
         free = min(free, np.linalg.eigvalsh(R + ds * total(x)).min() * N)
-        y, cut = allowed(R, x, ds)
+        y, cut = allowed(R, x, ds) if on else (x, 0.0)
         energy = max(energy, abs(np.einsum("naa->", y).sum()) / max(np.linalg.norm(y, axis=(1, 2)).sum(), 1e-300))
         share.append(cut)
         G = exp2(ds * (L - fading(R, n, ds)))
