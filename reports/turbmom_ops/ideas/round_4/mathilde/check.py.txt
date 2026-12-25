@@ -1,0 +1,152 @@
+"""Algebra checks for Mathilde's card. Random fields only, no stepping in time, no flow solved."""
+import numpy as np, itertools
+from collections import defaultdict
+rng=np.random.default_rng(7)
+# ---------- 1. weighted triads: laws kept / circulation (Jacobi) lost
+def P(k,v):
+    k2=k@k
+    return v-k*(k@v)/k2 if k2>1e-24 else v
+def key(k): return tuple(np.round(k,9))
+def field(n,scale=1.,h=None):
+    d={}
+    for _ in range(n):
+        k=rng.normal(size=3)*scale
+        a=P(k,rng.normal(size=3)+1j*rng.normal(size=3)); d[key(k)]=a; d[key(-k)]=a.conj()
+    return d
+def w(k,p,q,on):     # triad weight: 1 for very oblong triads, symmetric in the three sides
+    if not on: return 1.
+    a,b,c=(np.linalg.norm(x) for x in (k,p,q)); return 1+0.8*27*(a*b*c)**2/((a+b+c)**6)*27
+def bracket(A,B,on):   # curl(a x b): commutator of two flows; weight per triad
+    o=defaultdict(lambda:np.zeros(3,complex))
+    for kp,a in A.items():
+        for kq,b in B.items():
+            p,q=np.array(kp),np.array(kq);k=p+q
+            if k@k<1e-16: continue
+            o[key(k)]+=w(k,p,q,on)*1j*np.cross(k,np.cross(a,b))
+    return o
+def N(A,on):           # P(u x vorticity), weighted
+    o=defaultdict(lambda:np.zeros(3,complex))
+    for kp,a in A.items():
+        for kq,b in A.items():
+            p,q=np.array(kp),np.array(kq);k=p+q
+            if k@k<1e-16: continue
+            o[key(k)]+=w(k,p,q,on)*P(k,np.cross(a,1j*np.cross(q,b)))
+    return o
+def dot(A,B): return sum((A[k]@np.conj(B[k])).real for k in A if k in B)
+def nrm(A): return np.sqrt(sum(np.vdot(v,v).real for v in A.values()))
+def closed(n=3):       # few waves that do form triads
+    base=[rng.normal(size=3) for _ in range(3)]
+    d={}
+    for c in itertools.product((-1,0,1),repeat=3):
+        k=sum(x*y for x,y in zip(c,base))
+        if any(c) and key(k) not in d:
+            a=P(k,rng.normal(size=3)+1j*rng.normal(size=3)); d[key(k)]=a; d[key(-k)]=a.conj()
+    return d
+u=closed(); cu={k:1j*np.cross(np.array(k),v) for k,v in u.items()}
+print("1. Weighted triads (weight 1 = exact equations, other = same laws, other motion)")
+for on in (False,True):
+    n=N(u,on); s=nrm(n)
+    e=dot(n,u)/s/nrm(u); h=dot(n,cu)/s/nrm(cu)
+    A,B,C=field(2),field(2),field(2)
+    j=defaultdict(lambda:np.zeros(3,complex)); size=0
+    for X,Y,Z in ((A,B,C),(B,C,A),(C,A,B)):
+        t=bracket(bracket(X,Y,on),Z,on); size=max(size,nrm(t))
+        for k,v in t.items(): j[k]=j[k]+v
+    print(f"   {'weighted' if on else 'exact   '}: energy {e:9.1e}  helicity {h:9.1e}  sum of three brackets / largest {nrm(j)/size:9.1e}")
+# ---------- 2. su(3): change signs of couplings: laws and every squared coupling kept
+s3=np.sqrt(3)/2
+F={(0,1,2):1,(0,3,6):.5,(0,4,5):-.5,(1,3,5):.5,(1,4,6):.5,(2,3,4):.5,(2,5,6):-.5,(3,4,7):s3,(5,6,7):s3}
+def tensor(sg):
+    f=np.zeros((8,8,8))
+    for s,((a,b,c),v) in zip(sg,F.items()):
+        for p,e in (((a,b,c),1),((b,c,a),1),((c,a,b),1),((b,a,c),-1),((a,c,b),-1),((c,b,a),-1)): f[p]=s*e*v
+    return f
+mu=np.array([1.,1.4,2.1,.7,1.7,.4,2.3,1.2])   # inertias (rigid-body picture)
+def coup(sg):
+    f=tensor(sg)/np.sqrt(np.einsum('a,b,c->abc',mu,mu,mu)); A=np.zeros((8,8,8))
+    for a in range(8):
+        for b in range(8):
+            for c in range(8): A[a,b,c]=.5*f[a,b,c]*(mu[c]-mu[b])
+    return f,A
+def deriv(poly,A):
+    o=defaultdict(float)
+    for m,c in poly.items():
+        for i,n in enumerate(m):
+            if not n: continue
+            for b,d in zip(*np.nonzero(A[i])):
+                l=list(m); l[i]-=1; l[b]+=1; l[d]+=1; o[tuple(l)]+=c*n*A[i,b,d]
+    return o
+E=np.array([1.,.6,1.5,.8,1.2,.5,.9,1.1])
+def gauss(poly):
+    t=0.
+    for m,c in poly.items():
+        if any(x%2 for x in m): continue
+        for i,x in enumerate(m):
+            for z in range(x-1,0,-2): c*=z*E[i] if z>0 else 1
+        t+=c
+    return t
+def loopval(a,sg):
+    f,A=coup(sg)
+    p={tuple(2 if i==a else 0 for i in range(8)):1.}; r=[]
+    for _ in range(4): p=deriv(p,A); r.append(gauss(p))
+    en=abs(sum(A[a,b,c]+A[b,c,a]+A[c,a,b] for a in range(8) for b in range(8) for c in range(8)))
+    J=np.einsum('abm,mcd,m->abcd',f,f,mu); J=J+J.transpose(1,2,0,3)+J.transpose(2,0,1,3)
+    return r,np.abs(J).max(),en
+print("2. Eight unknowns, same pair averages, same squared couplings, one coupling's sign changed")
+one=[1]*9
+for name,sg in (("true commutators",one),("sign of coupling 1 changed",[-1]+one[1:]),("sign of coupling 4 changed",one[:3]+[-1]+one[4:])):
+    r,J,en=loopval(0,sg)
+    print(f"   {name:28s}: Jacobi miss {J:8.1e}, energy {en:7.1e}, change of <u1^2>, 2nd derivative {r[1]:9.4f}, 4th {r[3]:10.4f}")
+import itertools as it
+v=[loopval(0,[1]+list(s))[0][3] for s in it.product((1,-1),repeat=8)]
+print(f"   4th derivative over all sign choices: lowest {min(v):.4f}, highest {max(v):.4f}, mean {np.mean(v):.4f} (mean = strangers: circuits cancel)")
+# ---------- 3. a fourth, long swirl acting on a threesome: each member its own stranger vs one common stirrer
+def L(q,v,X,i):   # action of wave (q,v) on slot i; X: function (k1,k2,k3)->tensor
+    def Y(ks):
+        k=ks[i]; kk=list(ks); kk[i]=k-q; T=np.moveaxis(X(kk),i,0)
+        t=-1j*((v@kk[i])*T + np.multiply.outer(v,np.tensordot(q,T,1)))
+        pk=np.eye(3)-np.outer(k,k)/(k@k); return np.moveaxis(np.tensordot(pk,t,1),0,i)
+    return Y
+def X0(ks):       # smooth joint correlation built from the exact couplings, isotropic, div-free
+    k,p,q=ks; a=[np.linalg.norm(x) for x in ks]
+    P3=[np.eye(3)-np.outer(x,x)/(x@x) for x in ks]
+    T=np.zeros((3,3,3),complex)
+    d=np.eye(3)
+    for i,(e) in enumerate(a):
+        j,l=[m for m in range(3) if m!=i]
+        t=1j*(np.einsum('b,ac->abc',ks[i],d)+np.einsum('c,ab->abc',ks[i],d))*np.exp(-a[j]**2-a[l]**2)
+        T+=np.moveaxis(t,0,i)
+    return np.einsum('ai,bj,cl,ijl->abc',*P3,T)
+def act(ks,q,v,mode):
+    tot=0
+    for (qq,vv,qc,vc) in ((q,v,-q,v.conj()),(-q,v.conj(),q,v)):
+        for i in range(3):
+            for j in range(3):
+                if mode=='strangers' and i!=j: continue
+                tot=tot+L(qc,vc,L(qq,vv,X0,j),i)(ks)
+    return tot
+print("3. Fixed energy in a stirrer R times longer than the threesome: size of its effect on the threesome")
+k=np.array([.8,.1,-.3]);p=np.array([-.2,.7,.4]); ks=[k,p,-k-p]
+out={}
+for R in (30,300):
+    for mode in ('strangers','common'):
+        g=np.random.default_rng(3); s=0; 
+        for _ in range(40):
+            n=g.normal(size=3); q=n/np.linalg.norm(n)/R; v=P(q,g.normal(size=3)+1j*g.normal(size=3)); v/=np.linalg.norm(v)
+            s=s+act(ks,q,v,mode)
+        out[mode,R]=np.linalg.norm(s)/40/np.linalg.norm(X0(ks))
+for m in ('strangers','common'): print(f"   {m:9s}: R=30 {out[m,30]:.3e}  R=300 {out[m,300]:.3e}  falls {out[m,30]/out[m,300]:.1f} times")
+# ---------- 4. weighted form, uniform carrying: extra part of long swirl's action on a small wave
+print("4. Weighted family of check 1: false part of a long swirl's action, fixed energy")
+k=np.array([1.,.3,-.2]); a=P(k,np.array([.3+1j,-.5,1j]))
+for R in (30,300):
+    q=np.array([.2,-.5,.8]);q=q/np.linalg.norm(q)/R; v=P(q,np.array([1.,.4,.2]))
+    kk=k+q; ex=P(kk,(v@k)*a+(a@q)*v); print(f"   R={R}: exact {np.linalg.norm(ex):.3e}, false part {abs(w(kk,k,q,True)-1)*np.linalg.norm(ex):.3e}")
+
+# ---------- 5. circuits collapse onto squares when all members are alike (true commutators only)
+print("5. Ring of three couplings / single coupling, all inertias equal (commutator rule says 3/2)")
+for name,sg in (("true",one),("sign 1 changed",[-1]+one[1:]),("sign 4 changed",one[:3]+[-1]+one[4:])):
+    f=tensor(sg); t=np.einsum('dae,ebg,gcd->abc',f,f,f); z=np.abs(f)>1e-12
+    r=t[z]/f[z]; print(f"   {name:15s}: ratio from {r.min():.3f} to {r.max():.3f}; squares sum {np.einsum('abc,abc->a',f,f).round(3)}")
+# ---------- 6. same mean, same pair averages, other share of fast fluid (level law)
+print("6. Same mean 0 and variance 1: share of fluid faster than 1.2 spreads: Gauss",round(0.5*(1-__import__('math').erf(1.2/2**.5)),4)," two-valued (+-1) 0.0")

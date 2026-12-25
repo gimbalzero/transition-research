@@ -1,0 +1,19 @@
+1. Weighted triads (weight 1 = exact equations, other = same laws, other motion)
+   exact   : energy   2.3e-11  helicity  -8.4e-18  sum of three brackets / largest   1.3e-10
+   weighted: energy   2.4e-11  helicity   6.3e-18  sum of three brackets / largest   1.7e-01
+2. Eight unknowns, same pair averages, same squared couplings, one coupling's sign changed
+   true commutators            : Jacobi miss  2.2e-16, energy 5.6e-17, change of <u1^2>, 2nd derivative   -0.8437, 4th    10.3319
+   sign of coupling 1 changed  : Jacobi miss  1.3e+00, energy 2.8e-16, change of <u1^2>, 2nd derivative   -0.8437, 4th    10.5652
+   sign of coupling 4 changed  : Jacobi miss  1.3e+00, energy 1.1e-16, change of <u1^2>, 2nd derivative   -0.8437, 4th    10.9615
+   4th derivative over all sign choices: lowest 7.2395, highest 11.1947, mean 9.2502 (mean = strangers: circuits cancel)
+3. Fixed energy in a stirrer R times longer than the threesome: size of its effect on the threesome
+   strangers: R=30 1.648e+00  R=300 1.650e+00  falls 1.0 times
+   common   : R=30 3.428e-03  R=300 3.436e-05  falls 99.8 times
+4. Weighted family of check 1: false part of a long swirl's action, fixed energy
+   R=30: exact 1.460e+00, false part 1.195e-02
+   R=300: exact 1.456e+00, false part 1.293e-04
+5. Ring of three couplings / single coupling, all inertias equal (commutator rule says 3/2)
+   true           : ratio from -1.500 to -1.500; squares sum [3. 3. 3. 3. 3. 3. 3. 3.]
+   sign 1 changed : ratio from -1.500 to 0.500; squares sum [3. 3. 3. 3. 3. 3. 3. 3.]
+   sign 4 changed : ratio from -1.000 to 1.000; squares sum [3. 3. 3. 3. 3. 3. 3. 3.]
+6. Same mean 0 and variance 1: share of fluid faster than 1.2 spreads: Gauss 0.1151  two-valued (+-1) 0.0

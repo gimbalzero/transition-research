@@ -1,0 +1,61 @@
+"""Algebra checks on made-up fields; nothing stepped in time, no flow solved."""
+import numpy as np
+rng=np.random.default_rng(1)
+# --- A. half-space identity, triply periodic, symmetric about z=0, disturbance u plus smooth mean U(y)
+n=48; x=np.arange(n)*2*np.pi/n; k=np.fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,k,indexing='ij'))
+K2=(K**2).sum(0); K2[0,0,0]=1
+d=lambda f,i: np.real(np.fft.ifftn(1j*K[i]*np.fft.fftn(f)))
+R=lambda f: np.roll(f[:,:,::-1],1,axis=2)          # z -> -z
+def field():
+    f=np.fft.fftn(rng.normal(size=(3,n,n,n)),axes=(1,2,3))*np.exp(-K2/8)*(np.abs(K).max(0)<8)
+    f=f-K*(K*f).sum(0)/K2; f[:,0,0,0]=0; u=np.real(np.fft.ifftn(f,axes=(1,2,3)))
+    u=np.array([u[0]+R(u[0]),u[1]+R(u[1]),u[2]-R(u[2])])/2
+    return u/np.sqrt((u**2).sum(0).mean())
+Y=x[None,:,None]
+def rate(u,S,part):
+    """d/dt of the integral of omega_x over 0<z<pi, inviscid, from the vorticity flux -(om_z u - w om_x)"""
+    U=S*np.sin(Y)*np.ones((n,n,n)); t=[u[0]+U,u[1],u[2]]
+    omz=d(t[1],0)-d(t[0],1); da=(2*np.pi/n)**2
+    if part=='flux': return -(omz*t[0])[:,:,0].sum()*da+(omz*t[0])[:,:,n//2].sum()*da
+    g=u[1]*d(u[2],2); return -g[:,:,0].sum()*da+g[:,:,n//2].sum()*da
+def tilt(u,S):
+    U=S*np.sin(Y)*np.ones((n,n,n)); t=[u[0]+U,u[1],u[2]]; dV=(2*np.pi/n)**3
+    om=[d(t[2],1)-d(t[1],2), d(t[0],2)-d(t[2],0), d(t[1],0)-d(t[0],1)]
+    s=sum(om[i]*d(t[0],i) for i in range(3))   # stretching+tilting; carrying gives -div(u om_x), w=0 on both planes
+    w=np.ones(n); w[0]=w[n//2]=0.5; w[n//2+1:]=0
+    return s,(s*w).sum()*dV, sum(abs(om[i]*d(t[0],i)) for i in range(3)).mean()*dV*n**3/2
+print("A. rate of half-space streamwise vorticity, inviscid; mean shear S should drop out")
+for j in range(3):
+    u=field()
+    for S in (0,1,30): print(f" field {j} S={S:3d}  flux form {rate(u,S,'flux'):+.10f}   -int v dw/dz {rate(u,S,'vw'):+.10f}")
+    print(f"   reversed disturbance (same pair averages): {rate(-u,5,'flux'):+.10f}; half-space om_x itself changes sign")
+# --- B. x-uniform control: rate must vanish
+u=field(); u=np.array([np.repeat(c.mean(0)[None],n,0) for c in u]); print("B. x-uniform control:",f"{rate(u,30,'flux'):+.1e} {rate(u,30,'vw'):+.1e}")
+# --- C. round vortex against scrambled phases, same spectrum (2-D)
+m=128; X=np.arange(m)*2*np.pi/m; A,B=np.meshgrid(X-np.pi,X-np.pi,indexing='ij'); q=np.fft.fftfreq(m,1/m); P,Q=np.meshgrid(q,q,indexing='ij'); q2=P**2+Q**2; q2[0,0]=1
+def J(omh):
+    omh=omh.copy(); omh[0,0]=0; psi=omh/q2; g=lambda h,a: np.real(np.fft.ifft2(1j*a*h))
+    j=g(psi,Q)*g(omh,P)-g(psi,P)*g(omh,Q); return np.sqrt((j**2).mean())/np.sqrt((g(psi,Q)**2+g(psi,P)**2).mean()*(g(omh,P)**2+g(omh,Q)**2).mean())
+g=np.fft.fft2(np.exp(-(A**2+B**2)/0.08)); ph=np.fft.fft2(rng.normal(size=(m,m))); ph/=abs(ph)
+print(f"C. self-action over its rms scale: round vortex {J(g):.4f}, same spectrum scrambled {J(abs(g)*ph):.4f}")
+# --- D. loop family: the two sums and their ratio, for three arbitrary outlines B(eta), arbitrary N0, gam, c
+trap=lambda f,x: ((f[1:]+f[:-1])/2*np.diff(x)).sum()
+print("D. slope constant from the sums against c*A/B0 (units of friction velocity; made-up inputs, no meaning)")
+for name,Bf in (("arch",lambda e:np.sqrt(np.clip(1-e**2,0,None))),("triangle",lambda e:np.clip(1-e,0,None)),("bulge",lambda e:np.clip((1-e)*(1+3*e),0,None))):
+    N0,gam,c=rng.uniform(.5,2,3); e=np.linspace(0,1,20001); Ar=trap(Bf(e),e)
+    c=1/(N0*gam*Ar)                                   # stress = 1
+    U=lambda y: trap(N0*gam*hh**-1*(Bf(0.)-Bf(np.minimum(y/hh,1))),hh) # N G (b(0)-b(y)), N=N0 h^-3, G=gam h, b=h B
+    hh=np.geomspace(1e-3,1e4,400001); y1,y2=1.,10.
+    print(f"  {name:9s} from profile {np.log(y2/y1)/(U(y2)-U(y1)):.5f}   c A/B0 {c*Ar/Bf(0.):.5f}")
+
+# --- E. leg pair with wall images: y' and z' from summing the three other vortices; invariant and far rise
+def vel(y,z,G=1.):
+    v=w=0
+    for (yy,zz,g) in ((y,-z,-G),(-y,z,-G),(-y,-z,G)):
+        r2=(y-yy)**2+(z-zz)**2; v+=-g*(z-zz)/(2*np.pi*r2)*-1*-1; w+=g*(y-yy)/(2*np.pi*r2)
+    return v,w
+print("E. rate of 1/y^2+1/z^2 along the path; circulation x width x rise far from the wall over G^2/2pi, both signs")
+for y,z in ((.3,1.),(1.,.4)):
+    v,w=vel(y,z); print("  v,w",round(v,5),round(w,5)," invariant rate",f"{-2*v/y**3-2*w/z**3:+.1e}")
+for G in (1.,-1.):
+    v,w=vel(1e4,.5,G); print("  sign",G," ratio",round(G*1.0*abs(v)*np.sign(G)/(1/(2*np.pi)),6)," direction of motion",np.sign(v)*np.sign(vel(1e4,.5,1.)[0]))

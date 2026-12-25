@@ -1,0 +1,1 @@
+First core (written before reading round files): mean shear is held up by finite vortex loops whose legs become opposite-signed pairs; a leg dies only by viscous annihilation; momentum carried = circulation x swept area; steady balance in height and loop size.

@@ -1,0 +1,1 @@
+First core, written before reading the project's idea pages: to a small wall eddy the larger ones are only a change of frame and of local friction speed (scaling symmetry applied locally); constant momentum flux forces the flux-weighted step operator from height to height to have eigenvalue exactly one; unknown = density of local state over height.
