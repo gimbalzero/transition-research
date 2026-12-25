@@ -97,3 +97,24 @@ Not blind to the above. Same box and program; **start energy 0.1 and 1** (veloci
 - B2. The same word on both nets. B3. U3 and U4 as before.
 - A form counts as able to live if it is alive from at least one start on both nets. If the averages blow up or go below -1e-3, no word is given.
 - **Prediction:** seventh alive from both starts, -uv/k 0.2 to 0.4. Eighth: averages below -1e-3 from the start with energy 1; no word.
+
+## Result of test 2b: the seventh form lives in this box
+Script and log `validation/turbmom_v2_alive_shear_strong.*`. Unjudged, screen-grade. Averages over S t 30 to 40; k in units (S/k_z)².
+
+| Form, net | Start energy | Word | Cross-flow energy over that without exchange | k | -uv/k | uu, vv, ww | Lowest eigenvalue |
+|---|---|---|---|---|---|---|---|
+| Seventh, 3 | 0.1; 1 | **alive; alive** | 530; 49 | 2.47; 2.28 | 0.239; 0.241 | 0.42, 0.27, 0.31 | 0 |
+| Seventh, 2.5 | 0.1; 1 | **alive; alive** | 540; 51 | 2.46; 2.34 | 0.230; 0.231 | 0.41, 0.27, 0.32 | 0 |
+| Eighth, 3 and 2.5 | 0.1; 1 | **no word**, four times | - | - | - | - | **-0.6 to -1.4** |
+| No exchange | 0.1; 1 | dead | 1 | - | 0.057 | 1.00, 0, 0 | 0 |
+
+- B1, B2 and B3 hold for the seventh form. **By the rule fixed above, it can live.** The same exchange lets a weak start (energy 0.01, viscosity 1/50) fade: a finite strength is needed, as G4 says. Speed and start differ between those two runs, so this isn't shown cleanly.
+- From starts ten times apart in energy it ends at nearly the same k (8% and 5% apart, averages over 10 time units, not shown steady).
+- **The eighth form fails U3 by far,** energies more negative than the mean per wave. That agrees with the earlier ruling on its averages. No statement on life follows.
+- My predictions held this time, all of them; -uv/k was known from open sources when the band was set.
+
+**What this doesn't show**
+- **The box is far too coarse for its viscosity.** Waves stop at 3, where viscosity is still weak; the largest swirls are held back by the box. The state may owe its life or its level to that. The two nets differ little, but both are coarse. A finer net costs about 5 times more per doubling of the waves and wasn't run.
+- **The energy is spread too evenly:** 0.42, 0.27, 0.31 against 0.52, 0.19, 0.29 measured in uniform shear (R5). Waves near the edge of a cut-off set tend to even out, so this may be the box or the form; not separated.
+- Step 0.05 only; for the strong starts the half step wasn't run. The run took about 27 minutes in all without saving its progress, longer than our rule allows; its log hasn't been replayed.
+- Nothing about walls, friction or a benchmark row. It takes away one reason why the seventh form could have been hopeless. Its known faults stay: shear is outside its memory, and its vorticity source at a wall is wrong (W6).

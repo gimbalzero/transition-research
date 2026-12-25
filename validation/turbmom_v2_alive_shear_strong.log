@@ -1,0 +1,13 @@
+cross-flow energy <vv>+<ww>, S t 20-30 and 30-40; over that without exchange, 30-40
+seventh  net 3.0  start energy 0.1  | 2.293e+00 2.866e+00    531.5 | alive | k 2.47e+00, -uv/k 0.239, shares 0.42 0.27 0.31 | lowest eigenvalue -1.4e-15 | budget miss -6.7e-03
+seventh  net 3.0  start energy 1.0  | 2.637e+00 2.644e+00     49.0 | alive | k 2.28e+00, -uv/k 0.241, shares 0.42 0.27 0.31 | lowest eigenvalue -6.8e-16 | budget miss -7.5e-03
+eighth   net 3.0  start energy 0.1  | 1.956e+00 4.431e+00    821.8 | no word (it would read alive) | k 3.92e+00, -uv/k 0.235, shares 0.43 0.27 0.30 | lowest eigenvalue -1.4e+00 | budget miss -6.7e-03
+eighth   net 3.0  start energy 1.0  | 3.941e+00 3.785e+00     70.2 | no word (it would read alive) | k 3.34e+00, -uv/k 0.237, shares 0.43 0.26 0.31 | lowest eigenvalue -8.3e-01 | budget miss -8.1e-03
+none     net 3.0  start energy 0.1  | 7.452e-03 5.391e-03      1.0 | dead | k 1.64e+00, -uv/k 0.057, shares 1.00 0.00 0.00 | lowest eigenvalue -1.3e-15 | budget miss -1.7e-04
+none     net 3.0  start energy 1.0  | 7.452e-02 5.391e-02      1.0 | dead | k 1.64e+01, -uv/k 0.057, shares 1.00 0.00 0.00 | lowest eigenvalue -1.4e-15 | budget miss -1.7e-04
+seventh  net 2.5  start energy 0.1  | 2.209e+00 2.910e+00    539.8 | alive | k 2.46e+00, -uv/k 0.230, shares 0.41 0.27 0.32 | lowest eigenvalue -6.5e-16 | budget miss -5.8e-03
+seventh  net 2.5  start energy 1.0  | 2.738e+00 2.767e+00     51.3 | alive | k 2.34e+00, -uv/k 0.231, shares 0.41 0.27 0.32 | lowest eigenvalue -4.2e-16 | budget miss -6.5e-03
+eighth   net 2.5  start energy 0.1  | 9.403e-01 4.106e+00    761.6 | no word (it would read alive) | k 3.76e+00, -uv/k 0.247, shares 0.45 0.26 0.29 | lowest eigenvalue -9.9e-01 | budget miss -5.4e-03
+eighth   net 2.5  start energy 1.0  | 4.279e+00 4.173e+00     77.4 | no word (it would read alive) | k 3.60e+00, -uv/k 0.227, shares 0.42 0.27 0.31 | lowest eigenvalue -6.0e-01 | budget miss -7.1e-03
+none     net 2.5  start energy 0.1  | 7.452e-03 5.391e-03      1.0 | dead | k 1.64e+00, -uv/k 0.057, shares 1.00 0.00 0.00 | lowest eigenvalue -8.7e-16 | budget miss -1.7e-04
+none     net 2.5  start energy 1.0  | 7.452e-02 5.391e-02      1.0 | dead | k 1.64e+01, -uv/k 0.057, shares 1.00 0.00 0.00 | lowest eigenvalue -9.2e-16 | budget miss -1.7e-04

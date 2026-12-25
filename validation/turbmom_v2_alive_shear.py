@@ -8,14 +8,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom.v2_alive import Box, Kept, Noise, Off, net, proj, step
 
 def run(job):
-    name, K, nu, dt, age = job
+    name, K, nu, dt, age, E0, cycles = job
     k, tri, m = net(K); b = Box(k, tri, nu, 1.0)
     on = (k * k).sum(1) <= 4 + 1e-9
-    R = proj(k) * on[:, None, None] + 0j; R *= .02 / np.trace(R, axis1=1, axis2=2).real.sum()                     # kinetic energy 0.01
+    R = proj(k) * on[:, None, None] + 0j; R *= 2 * E0 / np.trace(R, axis1=1, axis2=2).real.sum()                     # kinetic energy E0
     f = {"none": Off, "seventh": lambda: Noise(np.r_[0, np.geomspace(.05, 6 / nu, 24)]), "eighth": lambda: Kept(int(round(age / dt)))}[name]()
     f.begin(b, dt); n = int(round(2 / dt)); out = []; dropped = 0.0; low = 0.0; t = 0.0
     start = None; work = 0.0
-    for cyc in range(15):
+    for cyc in range(cycles):
         for i in range(n):
             q = np.einsum("waa->a", R).real; uv = R[:, 0, 1].sum().real; k2 = (b.at(i * dt)**2).sum(1)
             loss = nu * (k2 * np.einsum("waa->w", R).real).sum()
@@ -36,9 +36,9 @@ def word(o, start):
 JOBS = [("none", 2.5, .02, .1, 0), ("none", 3.0, .02, .1, 0), ("seventh", 3.0, .02, .1, 0), ("eighth", 3.0, .02, .1, 15), ("seventh", 2.5, .02, .1, 0), ("eighth", 2.5, .02, .1, 15),
         ("seventh", 2.5, .02, .05, 0), ("eighth", 2.5, .02, .05, 15), ("eighth", 2.5, .02, .1, 10), ("seventh", 2.5, .01, .1, 0), ("eighth", 2.5, .01, .1, 15)]
 if __name__ == "__main__":
-    with ProcessPoolExecutor(4) as pool: res = list(pool.map(run, JOBS, chunksize=1))
+    with ProcessPoolExecutor(4) as pool: res = list(pool.map(run, [j + (.01, 15) for j in JOBS], chunksize=1))
     print("form     net  1/visc  step  memory | cross-flow energy over its start, S t 10-20, 20-30 | word       | -uv/k  uu vv ww shares, 20-30 | lowest eigenvalue | budget miss")
-    for (name, K, nu, dt, age), o, start, low, err in res:
+    for (name, K, nu, dt, age, *_), o, start, low, err in res:
         head = f"{name:8s} {K:.1f}  {1/nu:4.0f}   {dt:.2f}  {age or '-':>4}  | "
         if o is None: print(head + err + f" | lowest eigenvalue {low:.1e}"); continue
         w, a, z = word(o, start); s = o[o[:, 0] >= 20]; q = s[:, 1:4].sum(1)
@@ -46,5 +46,5 @@ if __name__ == "__main__":
         sh = s[:, 1:4].mean(0) / q.mean()
         print(head + f"{a:10.3f} {z:10.3f} | {w:10s} | {-2 * s[:, 4].mean() / q.mean():.3f}  {sh[0]:.2f} {sh[1]:.2f} {sh[2]:.2f} | {low:9.1e} | {miss:8.1e}")
     print("\ncross-flow energy over its start at S t = 0, 2, ... 28, net 2.5, viscosity 1/50")
-    for (name, K, nu, dt, age), o, start, low, err in res:
+    for (name, K, nu, dt, age, *_), o, start, low, err in res:
         if o is not None and K == 2.5 and nu == .02 and dt == .1 and age in (0, 15): print(f"  {name:8s}" + " ".join(f"{x:.2f}" for x in ((o[:, 2] + o[:, 3]) / start)[::20]))
