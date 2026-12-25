@@ -13,3 +13,6 @@ Next stages as in the skill: a fresh agent chooses, each idea gets its own growe
 Known limit: the seeders run inside this repository's session, so they see the project instructions.
 
 Added the same day at the owner's request: four sessions that each build a principle of their own, [own_principle.md](own_principle.md). They don't see the seeds, and the seeders don't see them.
+
+**State:** twelve seeds stored word for word in `seeds/` (web sources read by the seeders through a summariser, not checked by us). Fact, not a ranking: two seeders with different sources arrived at the same core, the eddy's age is its tilt
+(Tomas 4, Yara 1). Choosing and growing wait for the cards of the four sessions, so both sets are looked at together and the weekly limit is spared.

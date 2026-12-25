@@ -71,9 +71,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Marta** | version 2: long memory that keeps averages non-negative | stochastic processes | wants a guarantee, not a hope | done: report stored |
 | **Halvard** | version 2: eighth form | judge | neutral | done: sound with limits as a steady closure, tests unsound |
 | **Sunniva** | version 2: no swirl gives away motion it lacks | judge | neutral | done: rule unsound, timed-family check sound with limits |
-| **Ingrid** | round three: seeds from a drawn field | the drawn field | looks for the mechanism, not the metaphor | at work |
-| **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | at work |
-| **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | at work |
+| **Ingrid** | round three: seeds from a drawn field | the drawn field | looks for the mechanism, not the metaphor | done |
+| **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | done |
+| **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | done |
 | **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | at work |
 | **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | at work |
 | **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | at work |
