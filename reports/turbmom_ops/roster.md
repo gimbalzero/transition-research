@@ -103,7 +103,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
 | **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | at work |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
-| **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | at work |
+| **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
