@@ -61,7 +61,7 @@ Marks 1, 3 and 6 test the program; **2, 4 and 5 could fail as physics.**
 
 **What it says about roughness.** In wall units R = 1/(k+)². At R = 1 (about 6 viscous lengths) M is 6% above slow flow for waves across, at R = 10 (about 20) already 38%. There the wave also needs about as long to adjust as a swirl near the wall lasts, so "slow" is in doubt together with "inertia-free" (judge). Longer waves act more strongly per height and slope, but soon reach out of the straight part of the mean profile, where this kernel no longer holds.
 
-**What it doesn't say.** M is a depth, not a roughness function. By section 1 a deeper wall alone raises no drag if the cross-flow feels the same depth. One part that might, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
+**What it doesn't say.** M is a depth, not a roughness function. In the limit of section 1 a *difference* between mean and cross-flow depth is ruled out as a cause of extra drag; that turbulence feels nothing else is not shown. One part that might, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
 is where the route needs the exchange next to a smooth wall (piece 3).** Not solved here.
 
 **Independent check of the first-order flow, after the run.** Charru, Andreotti & Claudin (2013) print the wall shear over a wavy bed: 2 + iR/2 at small R, 1.06 e^(i pi/6) R^(1/3) at large R. The program gives 2.000 and 0.4999 at R = 0.01; at R = 10^7 a size of 1.068 and a phase of 29.9 degrees,
