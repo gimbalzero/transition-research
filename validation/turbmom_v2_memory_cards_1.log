@@ -1,0 +1,191 @@
+integral of a power law off by 1e-15; lambda 0.45 gives Ko 1.614, the bench's own classical closure 1.614
+averages behind the change of A1 under shear, off by 4e-16
+B1: largest eigenvalue, mean 0.414, rms 0.498 (card 0.414, 0.498)
+Birgit A, direct drain: not a triad time; closed form, endless Reynolds number
+  rms strain, 9/16      Ko 1.328 FAILS  -S 0.280 FAILS  C1 0.567 holds  C2 0.453 FAILS
+  rms strain, 0.503     Ko 1.431 FAILS  -S 0.251 FAILS  C1 0.652 holds  C2 0.522 FAILS
+  mean strain, 9/16     Ko 1.439 FAILS  -S 0.248 FAILS  C1 0.660 holds  C2 0.528 FAILS
+  mean strain, 0.503    Ko 1.551 holds  -S 0.222 FAILS  C1 0.758 holds  C2 0.606 FAILS
+Birgit B, sigma, 9/16
+  A1  viscosity alone: triad time off by 1e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0005 and 0.0004 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.095 (coarse 1.095), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.634 (coarse 0.634) at R_lambda 240, asked 0.52 to 0.62                                  wrong R_lambda
+  B3  time to a half 3.04 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.428 (coarse 0.430), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: -0.136 (coarse -0.137), asked 0.12 to 0.28             FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.34 -0.09  0.34 -0.09  0.23 -0.03              reported
+  D   lumped stress time                                                                           no answer
+Birgit B, sigma, 0.503
+  A1  viscosity alone: triad time off by 1e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0005 and 0.0004 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.017 (coarse 1.016), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.654 (coarse 0.654) at R_lambda 224, asked 0.52 to 0.62                                  wrong R_lambda
+  B3  time to a half 3.53 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.449 (coarse 0.451), asked 0.44 to 0.76                      holds
+  C2  by direction -Eii12/2xi, memory held: -0.167 (coarse -0.168), asked 0.12 to 0.28             FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.36 -0.12  0.36 -0.12  0.24 -0.06              reported
+  D   lumped stress time                                                                           no answer
+Birgit B, 2 sigma, 9/16
+  A1  viscosity alone: triad time off by 3e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to 0.0003 and 0.0000 of the stirring                                           holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.739 (coarse 1.738), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              holds
+  B2  -S 0.483 (coarse 0.483) at R_lambda 285, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.21 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.452 (coarse 0.453), asked 0.44 to 0.76                      holds
+  C2  by direction -Eii12/2xi, memory held: 0.086 (coarse 0.086), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.38 0.14  0.38 0.14  0.32 0.15                 reported
+  D   lumped stress time                                                                           no answer
+Birgit B, 2 sigma, 0.503
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0001 and 0.0001 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.614 (coarse 1.613), asked 1.45 to 1.79; old house mark 1.5 to 1.7: inside               holds
+  B2  -S 0.510 (coarse 0.510) at R_lambda 285, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.40 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.422 (coarse 0.423), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.046 (coarse 0.046), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.35 0.10  0.35 0.10  0.29 0.12                 reported
+  D   lumped stress time                                                                           no answer
+Dragan A1, as written
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0007 and 0.0003 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.404 (coarse 1.404), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.558 (coarse 0.558) at R_lambda 284, asked 0.52 to 0.62                                  holds
+  B3  time to a half 1.85 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.394 (coarse 0.395), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: -0.022 (coarse -0.022), asked 0.12 to 0.28             FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.31 0.03  0.31 0.03  0.25 0.06                 reported
+  C1  momentum -E12/xi, memory changed: 0.404 (coarse 0.405), asked 0.44 to 0.76                   FAILS
+  C2  by direction -Eii12/2xi, memory changed: -0.035 (coarse -0.035), asked 0.12 to 0.28          FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.32 0.02  0.32 0.02  0.25 0.05                 reported
+  D   lumped stress time                                                                           no answer
+Dragan A1, mean modulus
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0005 and 0.0004 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.208 (coarse 1.207), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.606 (coarse 0.606) at R_lambda 263, asked 0.52 to 0.62                                  wrong R_lambda
+  B3  time to a half 2.50 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.405 (coarse 0.407), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: -0.093 (coarse -0.094), asked 0.12 to 0.28             FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.32 -0.04  0.32 -0.04  0.23 0.00               reported
+  C1  momentum -E12/xi, memory changed: 0.407 (coarse 0.408), asked 0.44 to 0.76                   FAILS
+  C2  by direction -Eii12/2xi, memory changed: -0.098 (coarse -0.098), asked 0.12 to 0.28          FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.32 -0.05  0.32 -0.05  0.23 -0.00              reported
+  D   lumped stress time                                                                           no answer
+Dragan A1, doubling
+  A1  viscosity alone: triad time off by 3e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to 0.0005 and -0.0000 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.793 (coarse 1.792), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.472 (coarse 0.472) at R_lambda 285, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.13 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.467 (coarse 0.469), asked 0.44 to 0.76                      holds
+  C2  by direction -Eii12/2xi, memory held: 0.104 (coarse 0.103), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.39 0.16  0.39 0.16  0.34 0.17                 reported
+  C1  momentum -E12/xi, memory changed: 0.487 (coarse 0.489), asked 0.44 to 0.76                   holds
+  C2  by direction -Eii12/2xi, memory changed: 0.079 (coarse 0.079), asked 0.12 to 0.28            FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.41 0.14  0.41 0.14  0.34 0.16                 reported
+  D   lumped stress time                                                                           no answer
+Dragan A1, cut at k/2
+  A1  viscosity alone: triad time off by 1e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to 0.0024 and 0.0003 of the stirring                                           holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.032 (coarse 1.031), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.649 (coarse 0.649) at R_lambda 183, asked 0.52 to 0.62                                  wrong R_lambda
+  B3  time to a half 3.43 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.902 (coarse 0.930), asked 0.44 to 0.76                      not converged
+  C2  by direction -Eii12/2xi, memory held: -0.368 (coarse -0.381), asked 0.12 to 0.28             not converged
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.81 -0.32  0.81 -0.32  0.51 -0.18              reported
+  C1  momentum -E12/xi, memory changed: 0.814 (coarse 0.837), asked 0.44 to 0.76                   not converged
+  C2  by direction -Eii12/2xi, memory changed: -0.322 (coarse -0.332), asked 0.12 to 0.28          not converged
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.73 -0.28  0.73 -0.28  0.47 -0.15              reported
+  D   lumped stress time                                                                           no answer
+Dragan A1, cut at 2k
+  A1  viscosity alone: triad time off by 3e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to 0.0009 and -0.0000 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.911 (coarse 1.910), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.498 (coarse 0.499) at R_lambda 284, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.00 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.435 (coarse 0.436), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.171 (coarse 0.170), asked 0.12 to 0.28               holds
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.39 0.22  0.39 0.22  0.35 0.21                 reported
+  C1  momentum -E12/xi, memory changed: 0.455 (coarse 0.456), asked 0.44 to 0.76                   holds
+  C2  by direction -Eii12/2xi, memory changed: 0.149 (coarse 0.148), asked 0.12 to 0.28            holds
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.40 0.20  0.40 0.20  0.35 0.20                 reported
+  D   lumped stress time                                                                           no answer
+Dragan A2, neighbours fade
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0005 and 0.0004 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.311 (coarse 1.310), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.581 (coarse 0.581) at R_lambda 283, asked 0.52 to 0.62                                  holds
+  B3  time to a half 2.12 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.390 (coarse 0.392), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: -0.053 (coarse -0.054), asked 0.12 to 0.28             FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.30 -0.00  0.30 -0.00  0.23 0.03               reported
+  D   lumped stress time                                                                           no answer
+Dragan B1, mean
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0004 and 0.0002 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.527 (coarse 1.526), asked 1.45 to 1.79; old house mark 1.5 to 1.7: inside               holds
+  B2  -S 0.530 (coarse 0.530) at R_lambda 284, asked 0.52 to 0.62                                  holds
+  B3  time to a half 1.56 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.407 (coarse 0.408), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.018 (coarse 0.018), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.33 0.07  0.33 0.07  0.27 0.09                 reported
+  D   lumped stress time                                                                           no answer
+Dragan B1, rms
+  A1  viscosity alone: triad time off by 3e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to 0.0003 and 0.0000 of the stirring                                           holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.726 (coarse 1.726), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              holds
+  B2  -S 0.486 (coarse 0.486) at R_lambda 285, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.22 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.448 (coarse 0.450), asked 0.44 to 0.76                      holds
+  C2  by direction -Eii12/2xi, memory held: 0.082 (coarse 0.082), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.37 0.13  0.37 0.13  0.32 0.15                 reported
+  D   lumped stress time                                                                           no answer

@@ -34,3 +34,8 @@ No threshold for "apart" is chosen: the average of the exponential decides.
 
 ## Order
 Route 1 first: it takes away the assumption that all earlier tries share, and it is the one whose words may be wrong in an interesting way. Search of the literature first, then the kernel by hand, then a program, with the numbers sent to an independent tester.
+
+---
+## Literature, added after the outlines (they stay as pushed)
+[Search report](../../prior_art_reports/memory_routes_before.md): all three N2, low confidence. No route was found as outlined, but key older papers weren't read. **Route 3 has a close relative** (Bos & Bertoglio 2006, 2013: Ko about 1.7 from particle displacements, one time per wave, no constant), so its order stays last.
+For Route 1 the operator is known for passive fields; the self-consistent use on the third moment wasn't found.

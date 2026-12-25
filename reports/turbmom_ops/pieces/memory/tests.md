@@ -89,8 +89,8 @@ If one of these doesn't come out, the program is wrong until shown otherwise, an
 C is with the memory held as it was without shear; none of the three has its change under shear in the program. For Kaneda's theory that change is known and left out, so its C line isn't a verdict on the full theory. Its authors' own estimate for a short
 range (A about -0.1, B about -0.3) corresponds to C1 0.34 and C2 0.17: also low in momentum.
 
-**What this shows, and no more.** With the memory held, these three give too little momentum in small swirls. A longer memory gives more momentum but less difference by direction: from the fifth form to the classical one C1 rises and C2 falls. So in these three
-one longer or shorter time doesn't mend both. That is a remark on three rules, not a proof.
+**What this shows, and no more.** With the memory held, these three give too little momentum in small swirls.
+*Withdrawn, 2026-12-25:* a remark here said that a longer memory gives more momentum and less difference by direction. The [first cards](cards_1.md) contradict its first half: within the classical closure a shorter memory gives more of both, at rates near its fitted one.
 
 **Repairs on the way, none to a mark.** (1) The fifth form's Ko first came out 2.14, then 1.99: its loss has a slow tail towards small swirls, and the range was cut 70 times below the one watched. The endless range now reaches 1000 times to both sides and rates are held to k^(2/3)
 in it. (2) The check of the summed exchange first compared a cut range with an endless one (9.6% off); with the same sizes on both sides it is 0.1% off. (3) The check of the older programs at zero order first used equal energies, where everything cancels; unequal now.
