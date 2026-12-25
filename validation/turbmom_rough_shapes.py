@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Build the six rough surfaces of data/rough_shapes/ and print their height statistics beside the sources'.
+
+Geometry only: no flow is computed. The pass marks were pushed in data/rough_shapes/README.md before the first run.
+"""
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from scipy.special import ndtr, ndtri
+
+ROOT = Path(__file__).resolve().parents[1]
+SHAPES = ROOT / "data" / "rough_shapes"
+TALLY = {"PASS": 0, "MISS": 0}
+
+
+def load(name):
+    return json.loads((SHAPES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def line(name, got, src=None, rel=None, absolute=None, digit=0.0, note=""):
+    """One statistic. rel: relative mark (or half the source's last digit, `digit`/2, if larger)."""
+    text = f"  {name:<34s} {got:10.5g}"
+    if src is not None:
+        text += f"   source {src:8.4g}"
+    if rel is not None or absolute is not None:
+        lim = absolute if absolute is not None else max(rel * abs(src), 0.5 * digit)
+        verdict = "PASS" if abs(got - src) <= lim else "MISS"
+        TALLY[verdict] += 1
+        text += f"   diff {got - src:+9.3g}   limit {lim:8.3g}   {verdict}"
+    if note:
+        text += f"   {note}"
+    print(text)
+
+
+def moments(z):
+    d = z - z.mean()
+    rms = math.sqrt(float(np.mean(d * d)))
+    return float(np.mean(np.abs(d))), rms, float(np.mean(d**3)) / rms**3, float(np.mean(d**4)) / rms**4
+
+
+def slope_fd(z, dx, axis):
+    return float(np.mean(np.abs(np.roll(z, -1, axis) - z))) / dx
+
+
+# ---------------------------------------------------------------- maps (graphite, grit)
+def maps(name):
+    f = load(name)
+    d = np.load(ROOT / f["map"]["file"])
+    x, y, z = d["x"], d["y"], d["z"].astype(float)
+    dx, dy = float(x[1] - x[0]), float(y[1] - y[0])
+    s = f["source_statistics"]
+    sa, sq, sk, ku = moments(z)
+    print(f"\n{name}: map {z.shape[0]} x {z.shape[1]}, plan {dx * z.shape[0]:.4f} x {dy * z.shape[1]:.4f}, mean {z.mean():.2e}")
+    line("S_a", sa, s["S_a"], rel=0.02, digit=0.001)
+    line("S_q", sq, s["S_q"], rel=0.02, digit=0.001)
+    line("skewness", sk, s["Sk"], absolute=0.02)
+    line("flatness", ku)
+    line("effective slope x", slope_fd(z, dx, 0), s["ES_x"], rel=0.05, digit=0.01)
+    line("effective slope y", slope_fd(z, dy, 1), s["ES_y"], rel=0.05, digit=0.01)
+    blocks = [b for col in np.split(z, 5, axis=0) for b in np.split(col, 5, axis=1)]
+    sz = float(np.mean([b.max() - b.min() for b in blocks]))
+    line("S_z,5x5", sz, s["S_z5x5"], rel=0.05)
+    line("highest crest", float(z.max()))
+    line("deepest trough", float(z.min()))
+    for r in f["map"]["rows"]:
+        a, n = r["scale"], r["tiles"]
+        zz = np.tile(a * z, (n, n))
+        _, q, _, _ = moments(zz)
+        print(f"  row Re_tau {r['Re_tau']}: scale {a}, {n} x {n} tiles, plan {a * n * dx * z.shape[0]:.4f} x "
+              f"{a * n * dy * z.shape[1]:.4f}, S_q {q:.5f}, k = {a * sz:.5f}, k Re_tau = {a * sz * r['Re_tau']:.2f} "
+              f"(row says {r['kplus']}), slope x {slope_fd(zz, a * dx, 0):.4f}")
+
+
+# ---------------------------------------------------------------- G24
+def g24_surface(m, seed, spectrum=None, clip=None, clip_sigma=None, last="heights"):
+    spectrum, clip = spectrum or m["spectrum"], clip or m["clip"]
+    c = clip_sigma or m["clip_sigma"]
+    nx, ny = round(m["Lx"] / m["dx"]), round(m["Ly"] / m["dx"])
+    qx = 2 * np.pi * np.fft.fftfreq(nx, m["dx"])[:, None]
+    qy = 2 * np.pi * np.fft.rfftfreq(ny, m["dx"])[None, :]
+    q = np.sqrt(qx**2 + qy**2)
+    band = (q >= 2 * np.pi / m["lambda_max"] * (1 - 1e-9)) & (q <= 2 * np.pi / m["lambda_min"] * (1 + 1e-9))
+    power = m["power"] - (1.0 if spectrum == "ring" else 0.0)
+    amp = np.where(band, np.where(band, q, 1.0) ** (power / 2), 0.0)
+    u = (np.arange(nx * ny) + 0.5) / (nx * ny)
+    if clip == "truncate":
+        target = ndtri(ndtr(-c) + u * (ndtr(c) - ndtr(-c)))
+    else:
+        target = np.clip(ndtri(u), -c, c)
+    target *= m["k_rms"]
+    # amplitudes scaled to the variance of the height distribution
+    probe = np.fft.irfft2(amp * np.exp(1j * np.angle(np.fft.rfft2(np.random.default_rng(0).standard_normal((nx, ny))))),
+                          s=(nx, ny))
+    amp *= target.std() / probe.std()
+    z = np.random.default_rng(seed).permutation(target).reshape(nx, ny)
+
+    def spectral(z):
+        return np.fft.irfft2(amp * np.exp(1j * np.angle(np.fft.rfft2(z))), s=(nx, ny))
+
+    def heights(w):
+        out = np.empty(nx * ny)
+        out[np.argsort(w, axis=None, kind="stable")] = target
+        return out.reshape(nx, ny)
+
+    for _ in range(m["iterations"]):
+        z = heights(spectral(z))
+    have = np.abs(np.fft.rfft2(z))
+    err = math.sqrt(float(np.sum((have - amp) ** 2) / np.sum(amp**2)))
+    if last == "spectrum":
+        z = spectral(z)
+    return z - z.mean(), err
+
+
+def g24_stats(z, m):
+    ka, rms, sk, ku = moments(z)
+    k99 = float(np.quantile(z, 0.995) - np.quantile(z, 0.005))
+    return {"k_rms": rms, "k_a": ka, "k99": k99, "Sk": sk, "Ku": ku, "k_md": float(z.mean() - z.min()),
+            "ES": slope_fd(z, m["dx"], 0), "ES_z": slope_fd(z, m["dx"], 1)}
+
+
+def g24():
+    f = load("g24")
+    m, s = f["map"], f["source_statistics"]
+    print(f"\ng24: random twins, {m['Lx']} H x {m['Ly']} H, dx {m['dx']} H; slope by forward differences on this grid")
+    for seed in m["seeds"]:
+        z, err = g24_surface(m, seed)
+        g = g24_stats(z, m)
+        print(f" seed {seed} (nominal): relative amplitude error left {err:.3f}")
+        line("k_rms / H", g["k_rms"], s["k_rms"], rel=0.02, digit=0.0001)
+        line("mean |height| / H", g["k_a"], s["k_a"], rel=0.02, digit=0.001)
+        line("k99 / H", g["k99"], s["k99"], note="built in")
+        line("skewness", g["Sk"], s["Sk"], absolute=0.05, note="built in")
+        line("k_md / H (mean above deepest)", g["k_md"], s["k_md"], rel=0.05, digit=0.001)
+        line("effective slope x", g["ES"], s["ES"], rel=0.05, digit=0.01)
+        line("effective slope z", g["ES_z"])
+    print(" alternatives, seed 1: k_rms, k_a, k_md, slope x (no verdict)")
+    for label, kw in [("spectrum per ring", {"spectrum": "ring"}), ("truncated at 3.09 sigma", {"clip_sigma": 3.09}),
+                      ("clamped at 3 sigma", {"clip": "clamp"}), ("spectrum step last", {"last": "spectrum"})]:
+        g = g24_stats(g24_surface(m, 1, **kw)[0], m)
+        print(f"  {label:<34s} {g['k_rms']:.5f}  {g['k_a']:.5f}  {g['k_md']:.5f}  {g['ES']:.3f}")
+    print(" what H is: k+ = 0.1 H u_tau / nu in the two rows")
+    for ret in (750.0, 1000.0):
+        print(f"  Re_tau {ret:6.0f}: H from deepest trough {0.1 * ret / (1 - s['k_md']):7.2f}; "
+              f"H from mean height {0.1 * ret:7.2f}")
+
+
+# ---------------------------------------------------------------- Barros
+def barros():
+    for name in ("barros_p05", "barros_p15"):
+        f = load(name)
+        m, s = f["map"], f["source_statistics"]
+        n, L, P = m["n"], m["tile_um"], m["P"]
+        dx = L / n
+        qx = 2 * np.pi * np.fft.fftfreq(n, dx)[:, None]
+        qy = 2 * np.pi * np.fft.rfftfreq(n, dx)[None, :]
+        q = np.sqrt(qx**2 + qy**2)
+        weight = np.full(q.shape, 2.0)
+        weight[:, 0] = weight[:, -1] = 1.0
+        q1, qmax = 2 * np.pi / L, np.pi / dx
+        inside = (q >= q1 * (1 - 1e-9)) & (q <= qmax)
+        order = np.argsort(q[inside], kind="stable")
+        qs, wq, qx2 = q[inside][order], weight[inside][order], np.broadcast_to(qx**2, q.shape)[inside][order]
+        exps = {"ring": P - 1, "vector": P, "filter": 2 * P}
+        solved = {}
+        print(f"\n{name}: P {P}, tile {L / 1000:.0f} mm, {n} x {n}; slope with a Gaussian field, lowest wave = the tile")
+        for reading, e in exps.items():
+            w = wq * qs**e
+            es = math.sqrt(2 / math.pi) * s["k_rms"] * np.sqrt(np.cumsum(w * qx2) / np.cumsum(w))
+            top = float(es[-1])
+            if top < s["ES"]:
+                print(f"  reading '{reading}': no cut-off; the largest slope up to the 40 um limit is {top:.4f} < {s['ES']}")
+                continue
+            q2 = float(qs[int(np.searchsorted(es, s["ES"]))])
+            solved[reading] = q2
+            print(f"  reading '{reading}': highest wavenumber {q2 * 1000:7.2f} rad/mm, shortest wave {2 * np.pi / q2:7.1f} um")
+        for reading, q2 in solved.items():
+            nominal = reading == m["reading"]
+            amp = np.where((q >= q1 * (1 - 1e-9)) & (q <= q2 * (1 + 1e-12)), np.where(q > 0, q, 1.0) ** (exps[reading] / 2), 0.0)
+            stats = []
+            for seed in (m["tiles_seeds"] if nominal else m["tiles_seeds"][:1]):
+                ph = np.angle(np.fft.rfft2(np.random.default_rng(seed).standard_normal((n, n))))
+                spec = amp * np.exp(1j * ph)
+                z = np.fft.irfft2(spec, s=(n, n))
+                scale = s["k_rms"] / z.std()
+                z *= scale
+                zx = np.fft.irfft2(1j * qx * spec, s=(n, n)) * scale
+                ka, rms, sk, ku = moments(z)
+                npt = round(50000 / dx)
+                lines = z[:npt, (np.arange(10) * n) // 10]
+                kt = float(np.mean(lines.max(axis=0) - lines.min(axis=0)))
+                stats.append((ka, rms, kt, sk, ku, float(np.mean(np.abs(zx))), float(z.max() - z.min())))
+            ka, rms, kt, sk, ku, es, full = np.mean(stats, axis=0)
+            if nominal:
+                print(f" nominal reading '{reading}', mean of the four tiles")
+                line("k_rms (um)", rms, s["k_rms"], note="built in")
+                line("k_a (um)", ka, s["k_a"], rel=0.02, digit=0.1)
+                line("effective slope x", es, s["ES"], note="built in (sets the cut-off)")
+                line("skewness", sk, s["Sk"], absolute=0.05)
+                line("flatness", ku, s["Ku"])
+                line("k_t, mean of 10 lines 50 mm (um)", kt, s["k_t"], rel=0.10, digit=0.1)
+                line("k_t over the whole tile (um)", full)
+            else:
+                print(f" alternative '{reading}', one tile: k_a {ka:.2f}  k_t lines {kt:.1f}  Sk {sk:+.3f}  Ku {ku:.2f}  slope {es:.4f}")
+        if m["reading"] not in solved:
+            print("  MISS: the nominal reading has no solution")
+            TALLY["MISS"] += 1
+        print(f"  source's own k_a / k_rms = {s['k_a'] / s['k_rms']:.3f} (Gaussian heights: {math.sqrt(2 / math.pi):.3f})")
+
+
+# ---------------------------------------------------------------- sand
+def rsa(L, coverage, seed, cell=0.1, max_batches=400):
+    """Disks of diameter 1 dropped one at a time in a periodic square; each stays where it first fits."""
+    rng = np.random.default_rng(seed)
+    nc = round(L / cell)
+    h = L / nc
+    nb = int(L)
+    bw = L / nb
+    buckets = [[] for _ in range(nb * nb)]
+    open_cells = np.ones((nc, nc), bool)
+    off = np.arange(-int(1 / h) - 2, int(1 / h) + 3)
+    pts = []
+    want = round(coverage * L * L / (np.pi / 4))
+    for _ in range(max_batches):
+        free = np.flatnonzero(open_cells)
+        if len(pts) >= want or free.size == 0:
+            break
+        pick = rng.choice(free, size=4000)
+        xs = (pick // nc + rng.random(pick.size)) * h
+        ys = (pick % nc + rng.random(pick.size)) * h
+        for x, y in zip(xs.tolist(), ys.tolist()):
+            i, j = int(x / bw) % nb, int(y / bw) % nb
+            clash = False
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    for u, v in buckets[((i + di) % nb) * nb + (j + dj) % nb]:
+                        a = abs(x - u)
+                        b = abs(y - v)
+                        a = min(a, L - a)
+                        b = min(b, L - b)
+                        if a * a + b * b < 1.0:
+                            clash = True
+                            break
+                    if clash:
+                        break
+                if clash:
+                    break
+            if clash:
+                continue
+            buckets[i * nb + j].append((x, y))
+            pts.append((x, y))
+            ii = int(x / h) + off
+            jj = int(y / h) + off
+            fx = np.maximum(np.abs(ii * h - x), np.abs((ii + 1) * h - x))
+            fy = np.maximum(np.abs(jj * h - y), np.abs((jj + 1) * h - y))
+            covered = fx[:, None] ** 2 + fy[None, :] ** 2 < 1.0
+            open_cells[np.ix_(ii % nc, jj % nc)] &= ~covered
+            if len(pts) >= want:
+                break
+    return np.array(pts)
+
+
+def shaken(L, coverage, seed, sweeps):
+    """Denser layers: thin a hexagonal lattice to the coverage, then random hard-disk moves."""
+    rng = np.random.default_rng(seed)
+    ny = 2 * round(L / math.sqrt(3))
+    while L / ny * 2 / math.sqrt(3) < 1.0:
+        ny -= 2
+    nx = int(L)
+    ax, ay = L / nx, L / ny
+    pts = np.array([((i + 0.5 * (j % 2)) * ax, j * ay) for j in range(ny) for i in range(nx)])
+    want = round(coverage * L * L / (np.pi / 4))
+    if want > len(pts):
+        raise ValueError("coverage above the lattice")
+    pts = pts[rng.choice(len(pts), want, replace=False)].tolist()
+    nb = int(L)
+    bw = L / nb
+    buckets = [set() for _ in range(nb * nb)]
+    home = []
+    for k, (x, y) in enumerate(pts):
+        c = (int(x / bw) % nb) * nb + int(y / bw) % nb
+        buckets[c].add(k)
+        home.append(c)
+    n = len(pts)
+    for _ in range(sweeps):
+        who = rng.integers(0, n, n).tolist()
+        step = ((rng.random((n, 2)) - 0.5) * 0.5).tolist()
+        for k, (sx, sy) in zip(who, step):
+            x, y = (pts[k][0] + sx) % L, (pts[k][1] + sy) % L
+            i, j = int(x / bw) % nb, int(y / bw) % nb
+            ok = True
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    for o in buckets[((i + di) % nb) * nb + (j + dj) % nb]:
+                        if o != k:
+                            a = abs(x - pts[o][0])
+                            b = abs(y - pts[o][1])
+                            a = min(a, L - a)
+                            b = min(b, L - b)
+                            if a * a + b * b < 1.0:
+                                ok = False
+                                break
+                    if not ok:
+                        break
+                if not ok:
+                    break
+            if ok:
+                c = i * nb + j
+                buckets[home[k]].discard(k)
+                buckets[c].add(k)
+                home[k] = c
+                pts[k] = [x, y]
+    return np.array(pts)
+
+
+def min_gap(pts, L):
+    best = np.inf
+    for k in range(0, len(pts), 500):
+        d = np.abs(pts[k:k + 500, None, :] - pts[None, :, :])
+        d = np.minimum(d, L - d)
+        r = np.sqrt((d**2).sum(-1))
+        r[r == 0] = np.inf
+        best = min(best, float(r.min()))
+    return best
+
+
+def sphere_map(pts, L, dx=0.05):
+    """Upper envelope of spheres of diameter 1 resting on the wall (no overhang): for statistics only."""
+    n = round(L / dx)
+    h = L / n
+    z = np.zeros((n, n))
+    off = np.arange(-int(0.5 / h) - 1, int(0.5 / h) + 3)
+    for x, y in pts:
+        ii, jj = int(x / h) + off, int(y / h) + off
+        r2 = (ii * h - x)[:, None] ** 2 + (jj * h - y)[None, :] ** 2
+        top = np.where(r2 < 0.25, 0.5 + np.sqrt(np.maximum(0.25 - r2, 0.0)), 0.0)
+        ix = np.ix_(ii % n, jj % n)
+        z[ix] = np.maximum(z[ix], top)
+    return z
+
+
+def sand():
+    f = load("sand")
+    m = f["layer"]
+    L = m["tile_k"]
+    print(f"\nsand: one layer of spheres of diameter k on a periodic tile {L:.0f} k x {L:.0f} k (no source statistics but k)")
+    cases = [(f"nominal (rsa), seed {sd}", "rsa", m["coverage"], sd) for sd in m["seeds"]]
+    cases.append(("alternative dense 0.82, seed 1", "shaken", 0.82, 1))
+    for label, how, cov, seed in cases:
+        pts = rsa(L, cov, seed) if how == "rsa" else shaken(L, cov, seed, m["mc_sweeps"])
+        got = len(pts) * np.pi / 4 / L**2
+        z = sphere_map(pts, L)
+        ka, rms, sk, ku = moments(z)
+        print(f" {label}: {len(pts)} grains")
+        line("coverage", got, cov, absolute=0.01)
+        line("smallest centre distance / k", min_gap(pts, L), note="must be >= 1")
+        line("grain tops above wall / k", float(z.max()), 1.0, note="built in")
+        line("solid volume per wall area / k", len(pts) * np.pi / 6 / L**2, note="shift of the wall if r was weighed after coating")
+        line("envelope mean height / k", float(z.mean()))
+        line("envelope S_a / k", ka)
+        line("envelope S_q / k", rms)
+        line("envelope skewness", sk)
+        line("envelope slope x", slope_fd(z, L / z.shape[0], 0))
+    print(" pipes: wall radius r/k, grains around one circumference at the nominal coverage, shift of r if weighed after coating")
+    h = m["coverage"] * 2 / 3
+    for rk in (15.0, 30.6, 60.0, 126.0, 252.0):
+        print(f"  r/k {rk:6.1f}: circumference {2 * np.pi * rk:8.1f} k = {2 * np.pi * rk / L:6.2f} tiles; "
+              f"wall at {rk + h:7.3f} k instead of {rk:.1f} ({100 * h / rk:.2f} %)")
+
+
+def main():
+    for name in ("graphite", "grit"):
+        maps(name)
+    g24()
+    barros()
+    sand()
+    print(f"\nmarks: {TALLY['PASS']} PASS, {TALLY['MISS']} MISS")
+
+
+if __name__ == "__main__":
+    main()

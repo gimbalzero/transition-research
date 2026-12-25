@@ -26,6 +26,23 @@ Known to the writer when the marks were set: the two maps' S_a, S_q, skewness (p
 of 0.41 for G24's slope with a spectrum per wave vector, 0.28 per ring (source 0.43); and that Barros p15's table has
 k_a / k_rms = 0.60, which near-Gaussian heights (0.80) cannot meet.
 
+## Result of the first run (marks unchanged, no choice changed)
+29 pass, 8 miss. Graphite and grit: every mark passes, at full size; the half-size tiled grit keeps the slopes and k Re_tau = 15.
+
+| Surface | Miss | What it means |
+|---|---|---|
+| G24, three seeds | slope 0.400 against 0.43 (7%; 0.404 by spectral derivative) | with the nominal reading; a ring spectrum gives 0.27, so it is worse. Cause not found |
+| Barros p05 | skewness -0.01 against 0.11 | the nominal field is Gaussian; the alternative "rank-mapped to Sk and Ku" was not built |
+| Barros p05, p15 | k_t along 50 mm lines 151 and 164 um against 73 and 104 | every reading misses. The source's k_t/k_rms (2.8, 2.6) is far below a Gaussian line's: its definition of k_t is unknown |
+| Barros p15 | k_a 32.1 against 24.3 um | the source's k_a/k_rms = 0.60 cannot be met by near-Gaussian heights; the table needs rechecking |
+| Barros p15 | skewness 0.20 against -0.03 | four Gaussian tiles with few long waves |
+
+Also open: the two Barros surfaces need different cut-offs under every reading, though they were made one way. The amplitude-filter
+reading has no solution for p15 with the lowest wave set by the tile. G24's row names (k+ = 75, 100) match H counted from the mean
+height; the source's words give 79.9 and 106.5.
+
+**Not built:** spheroid grains, size spread, lacquer fillet, rank-mapped Barros heights, printer steps, other plate datums.
+
 ## Table of gaps
 | Surface | Gap | Nominal | Alternatives | Basis |
 |---|---|---|---|---|
