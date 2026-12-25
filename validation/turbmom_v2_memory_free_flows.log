@@ -1,0 +1,9 @@
+wake unf                     T S 0.65   S k/eps 2.9   T eps/k 0.222   inside
+wake wf                      T S 0.33   S k/eps 3.0   T eps/k 0.109   OUTSIDE
+wake wm                      T S 0.51   S k/eps 2.7   T eps/k 0.187   inside
+mixing layer TBL             T S 0.67   S k/eps 5.2   T eps/k 0.128   OUTSIDE
+mixing layer FTBL            T S 0.65   S k/eps 5.2   T eps/k 0.125   OUTSIDE
+mixing layer GTBL            T S 0.36   S k/eps 7.8   T eps/k 0.046   OUTSIDE
+jet, centre loss, S 0.06     T S 0.47   S k/eps 2.9   T eps/k 0.164   inside
+jet, centre loss, S 0.09     T S 0.45   S k/eps 2.9   T eps/k 0.157   inside
+range 0.046 to 0.222; asked 0.15 to 0.26: FAILS

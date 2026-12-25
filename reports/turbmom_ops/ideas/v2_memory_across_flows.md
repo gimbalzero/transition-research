@@ -39,3 +39,20 @@ Temporal plane jet, plane wake, mixing layer (simulations on file), where the sh
 These flows are scored rows (their spreading rate). They may refute the idea. They may not choose, adjust or support a number in it.
 
 ---
+## Result of the prediction: FAILS
+
+Script and log: `validation/turbmom_v2_memory_free_flows.py`. The loss isn't on file for the wake and mixing layer. It was taken from the energy balance of the whole layer and used at the peak: a weak point of this test, on both sides.
+
+| Flow | T x eps/k, asked 0.15 to 0.26 |
+|---|---|
+| wake: unforced; experiment; weakly forced | 0.22; 0.19; **0.11** |
+| plane jet | 0.16 |
+| mixing layer: unforced; weakly forced; strongly forced | **0.13; 0.13; 0.05** |
+
+**Reading.** "A fifth of the energy's life" isn't a law for every flow. It fits walls, uniform shear, the jet and two wakes; free layers keep their momentum-carrying motion for a shorter time. Noticed only afterwards: the two worst
+cases are flows forced with big two-dimensional rolls, which hold energy but may carry little lasting stress. That is a remark, not a finding, and by the rule above it may not shape the idea.
+
+## A first principle of our own, tried by hand
+*A swirl keeps its grip as long as its energy lasts:* rate of loss = energy handed down per time over the energy in swirls of that size and smaller. No walls or sweeping problem: only energy that really leaves counts.
+In an endless range, round turbulence, triad time 1/(sum of three rates), it gives a number without fitting. The rate must be the amplitude's, half the energy's, because it has to become nu k² when viscosity alone acts:
+Ko³ = 1/(3 x 0.190), **Ko = 1.21. Measured 1.5 to 1.7: a miss.** Without the half it would be 1.52, and with the energy at that size alone 1.74. Picking one of these by its result would be a fit in disguise, so none is picked.
