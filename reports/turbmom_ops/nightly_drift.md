@@ -543,3 +543,10 @@ normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 
 `turbmom_b1d_solver_residual_rt8.py` takes five more Newton steps from an accepted state to see when rounding takes over. At 3200 intervals, smooth start, those steps amplify rounding on
 every machine, and the last one gives 19.140 on AVX-512 and 19.286 on AVX2 (run 51495927399, pool 2; emulation gives the same digits). The accepted state (19.31671919), every status and the
 grids to 1600 agree. The judge had named this script as likely to differ ([report](judge/b1d_class_logs_ke_residual_d.md)). `turbmom_b1d_solver_residual_rt8.x86v3-haswell.log` is the emulated run.
+
+### Result 106, configuration R5, two S-A solves that never settle (class reference, coordinator approval, 2026-12-25)
+The nightly 51769717408 (lane R5, AMD EPYC 9V74, AVX2) failed on three lines of `turbmom_r106_R5.log`: S-A plane wake 0.2704 instead of 0.1561, and the last spread of the S-A
+plane wake (0.311 instead of 0.598) and of the round jet (0.170 instead of 0.0578). Both solves end at the cap of 40000 iterations without meeting the stop test, so where they stop depends on rounding.
+Shown by running the two alone: AVX-512 gives the committed digits, the AVX2 emulation gives GitHub's. The log already marks both rows "[stop test not met]"; neither number is a result.
+`turbmom_r106_R5.x86v3-haswell.log` is the full emulated run. It differs beyond the tolerance from the committed log in those three lines only, and there it equals GitHub's printed lines. The run
+was resumed once after a container restart, from finished jobs saved whole; no job was continued half way. The tolerance, the committed log and the JSON are unchanged.
