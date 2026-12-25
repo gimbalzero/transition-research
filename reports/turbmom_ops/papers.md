@@ -194,7 +194,8 @@ Columns:
 | Everitt1978 | Everitt, K. W. & Robins, A. G. (1978). J. Fluid Mech. 88 (plane jet in co-flow). details? | 10.1017/S0022112078002281 | wanted (data/plane_jet_coflow; R83; D19; codex_queue item 6b) | ? |
 | Ewing1995a | Ewing, D. W., George, W. K., Moser, R. D. & Rogers, M. M. (1995). A similarity hypothesis for the two-point correlation tensor in a temporally evolving plane wake. CTR Annual Research Briefs 1995, 163– | doi? | R72, R78 | ? |
 | Ewing1995b | Ewing, D. (1995). PhD thesis, SUNY Buffalo. details? | doi? | wanted (R72) | ? |
-| Ewing2007 | Ewing, George, Rogers & Moser (2007). J. Fluid Mech. 577 (two-point similarity of the MRE wakes). details? | doi? | wanted (R72) | ? |
+| Ewing2007 | Ewing, D., Frohnapfel, B., George, W. K., Pedersen, J. M. & Westerweel, J. (2007). Two-point similarity in the round jet. J. Fluid Mech. 577 (earlier listed here as a wake paper) | doi? | wanted (R72); pieces/shapes (search summary only, paper not read) | ? |
+| Hodzic2020 | Hodzic et al. (2020). Two-point similarity in the round jet revisited. arXiv:2006.00325 | https://arxiv.org/abs/2006.00325 | pieces/shapes (search summary only, paper not read) | open |
 | Fabris1981 | Fabris, G., Harsha, P. T. & Edelman, R. B. (1981). Multiple-scale turbulence modeling of boundary layer flows for scramjet applications. NASA CR-3433 | https://ntrs.nasa.gov/citations/19810014878 | prior_art (I19): HLS equations and constants; round jet | open NTRS (upload) |
 | FangWang2024 | Fang, X. & Wang, Z. (2024). On the low-frequency flapping motion in flow separation. J. Fluid Mech. 984, A76 | 10.1017/jfm.2024.280 | prior_art (nonlocal-uv-over-v2): abstract only | ? |
 | FaresSchroder2002 | Fares, E. & Schröder, W. (2002). A differential equation for approximate wall distance. Int. J. Numer. Methods Fluids 39, 743-762 | none found | prior_art (elliptic blocking field): geometry-only wall distance; not read | wanted |

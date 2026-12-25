@@ -73,9 +73,46 @@ scaling argument, known in kind for decaying turbulence (Saffman) and mixing fro
 5. The exponents of part 5, by algebra.
 
 ## 7. Earlier tries and what broke
-No two-point form was ever written for these shapes; "by argument only". One-point laws failed on free layers because one length had to be named by a wall or fitted (D44, Results 54 to 68). Loose end: papers.md lists Ewing et al. 2007 as a wake paper; it is the round jet.
+No two-point form was ever written for these shapes; "by argument only". One-point laws failed on free layers because one length had to be named by a wall or fitted (D44, Results 54 to 68). (papers.md listed Ewing et al. 2007 as a wake paper; corrected.)
 
 ## 8. Solved, or proved impossible
 - **Solved:** the joined equation obeys E1 to E3, conserves energy, keeps averages possible, reduces to each row of part 3, and a self-similar state exists with one S per flow, found with nothing chosen.
 - **Impossible:** a proof that E3, energy and possible averages exclude each other for equations in R alone.
 - **Refuted:** S that converges to a value outside its limit, in a judged, frozen solve. Not my call.
+
+---
+## 9. Results of the checks
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_shapes.py`.
+
+| Check | Result |
+|---|---|
+| 1. Draws from R = triad labels; energy | holds, below 1e-12, with a non-symmetric memory operator |
+| 2. Bend: 1/r terms, streaks, wall condition; pipe streaks | hold exactly |
+| 3. **Edge** | **the objection stands, far beyond the 1% line:** in a region without vorticity the seventh form's loss has vorticity of 0.57 to 0.91 times (wave number x its own size) at y = 2, three waves, 24 and 36 points alike. Control: B(a,v) below 1e-6 at 36 points; at 24 it was not |
+| 4. Uniform motion | **prediction half wrong:** abs(h v) falls as k² only for mirror-symmetric stirring, as **k** for lopsided stirring (a sheared layer is lopsided). The work <v, h v> falls as k² in both |
+| 5. Exponents | as in part 5 (width growing as x, x^(1/2), x^(1/3)) |
+
+Check 3 uses made-up swirls: it shows that the effect is there and not small as a ratio. Its effect on S is unknown. Check 4 doesn't change part 5: the exchange is a divergence, so memory = 1 + O(k) on uniform motion still leaves the impulse at k = 0 alone.
+
+## 10. What check 3 leads to: a "can't be", by hand (unjudged, my own, so somebody else has to attack it)
+**Claim.** Suppose the exchange is A^H B(Au, Au), with one bounded memory operator A per lag, and A^H is to keep *every* region without vorticity free of it. Then A is one number, the same for swirls of all sizes and places.
+1. Fields without vorticity in a region are exactly those orthogonal to all solenoidal fields that live only inside it.
+2. So "A^H keeps the first set" is the same as "A sends fields that live inside the region to fields that live inside it".
+3. If that holds for every region, A acts point by point: (Av)(x) = M(x) v(x).
+4. Av must be solenoidal for every solenoidal v. So M is a multiple of the identity, and the multiple is the same everywhere.
+
+One number for all sizes can't be right: small swirls must forget faster than large ones.
+**Loopholes.**
+- Ask it only for the region that is still in the flow at hand. Then the memory must know where vorticity is exactly zero: it jumps when a trace of vorticity appears. Close to a switch.
+- **Get energy conservation another way.** In the eighth form it comes from b_k + b_p + b_q = 0 and no A^H stands outside. Then only the memory itself must keep still fluid free of vorticity. Exact linear motion does, wherever the mean flow has no
+  vorticity. Its fading h = C^H C does not, so the fading has to be built differently.
+- Accept vorticity made from nothing at the edge, and show that it is small in a solved layer. Not shown.
+
+**For the other pieces.** The construction that *guarantees* possible averages (A with its partner A^H) is the one that fails at an edge. The one without that guarantee can pass. This is a second reason, besides shear, why pieces 1 and 2 pull against each other.
+For piece 1: a demand on any memory principle: *still fluid stays still; what has no vorticity gets none by forgetting.*
+
+## 11. Next, three routes that differ in their claim
+- **a. Forgetting acts on vorticity.** Vorticity is carried and stretched by the others; the velocity follows from it. E3 holds by itself. To be shown: energy, and no fading by uniform carrying.
+- **b. The triple correlation is the thing that fades** (eighth-form family), with a fading that keeps still fluid still.
+- **c. Two populations:** the fluid that has vorticity and the fluid that hasn't, with the share g as an extra unknown (E4). All pieces would have to carry it, so only if a and b fail.

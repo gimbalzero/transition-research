@@ -1,0 +1,17 @@
+1. draws against labels: largest difference below 1e-12; energy below 1e-12
+2. bend: four 1/r terms True, streak formula True, wall formula True; pipe: streaks give exactly zero True
+3. vorticity outside over |k| x size of the motion there (largest anywhere outside; at y = 2)
+   24 points, spanwise wave   : loss h v 1.230; 0.913.  below 1e-6: the swirl itself True, pair motion B(a,v) False
+   24 points, streamwise wave : loss h v 1.249; 0.873.  below 1e-6: the swirl itself True, pair motion B(a,v) False
+   24 points, oblique wave    : loss h v 0.876; 0.574.  below 1e-6: the swirl itself True, pair motion B(a,v) False
+   36 points, spanwise wave   : loss h v 1.230; 0.913.  below 1e-6: the swirl itself True, pair motion B(a,v) True
+   36 points, streamwise wave : loss h v 1.249; 0.873.  below 1e-6: the swirl itself True, pair motion B(a,v) True
+   36 points, oblique wave    : loss h v 0.876; 0.574.  below 1e-6: the swirl itself True, pair motion B(a,v) True
+4. uniform motion, lopsided stirrers: slope of |h v| 1.01 1.00; of <v, h v> 2.00 2.00
+4. uniform motion, mirror-symmetric stirrers: slope of |h v| 2.00 2.00; of <v, h v> 2.00 2.00
+5. effect of the start on S, power of delta and of x
+   mixing layer in time, random   -4  -4
+   mixing layer in time, rolls    -3  -3
+   plane wake, random             -2  -1
+   plane wake, rolls              -1  -1/2
+   round wake, random             -1  -1/3
