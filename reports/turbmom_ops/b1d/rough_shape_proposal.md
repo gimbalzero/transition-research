@@ -1,5 +1,7 @@
 # Proposal: the shape of a rough wall as input (for the judge, 2026-12-25)
 
+> **Ruled 2026-12-25: not testable as written; allowed with the judge's wording** ([ruling](../judge/rough_shape_proposal_gate.md)), now in SPEC section 12. The text below is the first version.
+
 From Flora's page `pieces/rough/page.md` (branch `claude/piece-rough`, 342d8b64), sections 1, 2 and 6. Proposed by the coordinator; nothing is changed until a judge has ruled. No target, limit or row changes.
 
 1. **Input.** For the 13 roughness rows a rule may take as input either k_s, as now, or the published shape of the surface (grain size with the stated kind of grain layer; height map; or height distribution and spectrum). Which one is declared before scoring, for all 13
