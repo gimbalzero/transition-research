@@ -38,3 +38,46 @@ If a piece can't be solved under one of these, that is a finding: say which, pro
 
 ## Order of joining
 1 and 2 first, since they are two halves of one term; then 3; then 4, 5 and 6. Pieces 3 to 6 don't wait: they work out what is exact, and what they need from 1 and 2 whatever that turns out to be. A joined equation goes to a fresh judge before anything is solved with it.
+
+## Decisions of the coordinator
+**2026-12-25, mark for the Kolmogorov constant: 1.45 to 1.79** (Astrid's question). The older "1.5 to 1.7" on our pages had no source; a judge had said so too. Rule 8 asks for the source's own spread: C1 = 0.53 with a standard deviation of about 0.055 over many experiments
+(Sreenivasan 1995, Phys. Fluids 7, 2778; value confirmed by a search, the paper itself not opened), times 55/18: 1.62 ± 0.17. It holds for every test from now on.
+*What it changes, said openly because the results were known first:* Kaneda's theory (1.72, the seventh form without walls) moves from just outside to inside; so do single variants of the cards of Birgit (1.77) and Dragan (1.73), which stay choices among several and no
+support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2.26, 3.08. Earlier rulings and their wording stay as they are.
+
+## Needs from one piece to another (unjudged, 2026-12-25)
+- **From piece 3 (Emeka, `pieces/wall/page.md`), as [ruled](judge/version2_wall_first_page_derivation.md) 2026-12-25; the first wording here was too broad:**
+  - Only a memory applied **to the force itself** breaks the exact wall behaviour (v growing as y²). A memory on the *other leg* of the pair, as in Kraichnan's and Kaneda's theories, keeps it and stays allowed.
+  - Weak swirls must follow the exact **linear motion**, shear and pressure included, not viscosity alone. For laminar flow to be stable at low speed the exchange must vanish faster than R; a memory growing like 1/R breaks that.
+  - Energy only has to balance in total across the layer; triad by triad is our choice. A steady form without a time step is practical, not a demand.
+  - Swirls that don't vary along the stream can't live alone: exact **without rotation or curvature only**. With rotation they can grow by themselves.
+  - Growth in uniform shear is a measured fact an equation must meet for *that* flow. It is neither necessary nor sufficient for lasting turbulence between walls; use it as a cheap warning.
+- **From piece 3 to 1 and 2, added 02:20 UTC:** our mean flow is a plane average, so streaks sit in R and only the exchange can let them act. Triads of one streak and two waves that vary along the stream must be able to **feed** the waves, not only scatter them: in a published reduced model
+  (Thomas et al. 2014) that is what keeps Couette flow turbulent (an inference from that model, not a proof). Emeka's route A (one driving swirl) waits for the exchange: its energy balance alone picks no size.
+- **From piece 6 (Henrike, `pieces/shapes/page.md`), as [ruled](judge/version2_shapes_first_page_derivation.md) 2026-12-25; the first wording here was too strong:**
+  - Exact, for constant density and no viscosity: two swirls make no vorticity where neither has any (with turning or mean flow: where the mean absolute vorticity is zero). It binds the **rate**, not a memory over a finite lag.
+  - The seventh form breaks it, as a rate: under 1% of the inside value at the edge, falling off fast. Its effect on any flow is unknown, so this is a mark against it, not a kill.
+  - A memory with its partner **can** keep the edge clean, if it depends on the stirrers. So possible averages and a clean edge don't exclude each other. The stretching fading does **not** have the right zeros; that line is withdrawn.
+- **From piece 2 (Celeste, `pieces/exact_motion/page.md` on `claude/piece-exact-motion`):** *no correlation between now and then can exceed one.* Both failed forms break it. A route that holds every correlation at one or below is written down; its tests are fixed, not run.
+- **From piece 4 to 3 (Flora, `pieces/rough/spectrum_inertia.md` on `claude/piece-rough`):** [ruled](judge/rough_symmetry_statement_derivation.md): over a wall even in all directions, mean shear and slow uniform cross-flow feel the same depth, inertia included; slow changes of the streamwise shear feel another. That it then acts as a smooth wall moved down, or when drag starts to rise, is **not** shown.
+  Question to piece 3, once there is a first exchange near a wall: how does it answer when streamwise and cross-flow swirls feel walls at different depths?
+- **Pieces 1 and 2, the same claim found twice, separately** (Astrid's route 1, `pieces/memory/routes.md` on `claude/piece-memory`; Celeste's route 3): *what three swirls share can't end their grip on each other.* Exact for a uniform velocity and a uniform gradient. Older theories give each swirl
+  its own loss and add three, and leave out the terms where one stirrer acts on two of them. Unjudged; the open point is whether averaging over many large swirls is itself a loss. Astrid works it out first; Celeste goes on with the inequality.
+- **From piece 5 (Gideon, `pieces/heat/`), as [ruled](judge/version2_heat_first_page_derivation.md) 2026-12-25; the first wording here was wrong:**
+  - Right: with velocity and heat times the square root of density, carrying keeps both squares in the full gas equations, sound included.
+  - **Wrong: that the exchange of pieces 1 and 2 takes over unchanged.** The new variables aren't quadratic. The forms need the mean density in place of the true one, which drops density fluctuations of about 10% (Mach 1.5) to 30% (Mach 3), and then carrying keeps either energy or blindness to uniform motion, not both. Open.
+  - In round turbulence one memory for heat and momentum gives the measured temperature constant (0.76, mark 0.6 to 0.9) but too high a heat-flux spectrum; no rule tried passes both marks (unjudged).
+  - Sound lowers a swirl's stress by about 1 to 4% at the rows' own Mach numbers (linear estimate; Gideon's 5.5% used too wide a range). It can't be argued away against limits of 1 and 2.3%; a declared omission, and so are the density fluctuations.
+- **From Cosima's card** (parked): swirls get out of step more than ten times sooner than they become unpredictable. So most of the forgetting is orderly: known neighbours strain the three at different rates. That points the same way as the shared claim above.
+- **First two memory cards tested** (`pieces/memory/cards_1.md` on `claude/piece-memory`, unjudged, being repeated by Signe): of 16 variants none is inside all four marks. Several end up as the classical closure with its one number derived; within that family size and direction of weak shear don't come out together.
+  - **First computed relative fails** (Henrike, `pieces/shapes/page.md` part 13, unjudged): one frozen stirrer shared by the three isn't blind to carrying, because the stirrer stays behind while the three are carried past it; and it grows late instead of settling. So *stirrer and stirred must be carried together.*
+  - **Three demands no fading has met together so far:** still fluid stays still; blind to carrying; settles. The seventh form's pressure fading misses the first, vorticity acting on the swirl the second, the shared frozen stirrer the last two.
+- **State results as operators on fields, not per wave** (Henrike, part 14, unjudged): in round jets and spatial mixing layers, 4 of the 5 free-shear rows, waves with energy-conserving triads don't exist. Wakes fit the wave form.
+- **The memory test program is ready** (`validation/turbmom_v2_memory_bench.py`, same branch): it gives back the three known theories. Cards are tested by somebody other than their maker.
+- **Coordinator, corrected 2026-12-25:** I wrote that pieces 2, 3 and 6 all reject a memory on the receiving side. That was wrong. Piece 3 rejects it on the force only, piece 6's argument against it didn't hold, and piece 2 doesn't reject it. A three-swirl correlation that itself moves, fades and is limited stays the first shape to try, not the only one allowed.
+- **From piece 4 to 1 and 2 (Flora, `pieces/rough/no_waves.md` on `claude/piece-rough`; unjudged): a common frame.** Mean flow and pairs exact; the three-swirl correlation T moves with the exact linear motion and is fed by its exact Gaussian source; **only its fading is not exact.** Then:
+  - the exchange makes no energy for *any* fading, on any wall, as long as T is symmetric in its three members;
+  - pipe, ring and smooth channel follow by symmetry. Not given by the frame: averages that stay possible.
+  - Demands on the fading: written with operators (linear motion, pressure, R), never with "size of wave k" or "distance to the wall"; it respects every symmetry of the fluid region; it reads the shape only through these; T stays symmetric.
+  - *Withdrawn by Flora:* that forms 7 and 8 give two answers for one steady flow. Averaged over time over one surface, the counting is unique. It is no proven defect.
+- **Sand grains:** 8.5 is not an input for the five sand rows; it would be an output. The brief said otherwise and was wrong.

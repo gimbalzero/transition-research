@@ -76,15 +76,21 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | done |
 | **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | done |
 | **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | at work |
-| **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | at work |
-| **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | at work |
-| **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | at work |
+| **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | card in, archived |
+| **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | card in, archived |
+| **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | card in, archived |
 | **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | at work |
 | **Celeste** | leads piece 2, main flow, rotation and possible averages | operator theory, stochastic processes | looks for the proof of impossibility first, then for its loophole | at work |
 | **Emeka** | leads piece 3, the smooth wall | wall turbulence, asymptotics | works from the wall outwards, limit by limit | at work |
 | **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
 | **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | at work |
 | **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | at work |
+| **Alma** | judge: first page of piece 3 | judge | neutral | done |
+| **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
+| **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | done |
+| **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | done |
+| **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | at work |
+| **Torvald** | judge: the variable-density equations of piece 5 | judge | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
