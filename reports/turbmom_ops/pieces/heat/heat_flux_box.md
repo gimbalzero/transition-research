@@ -16,3 +16,22 @@ H1 and H2 are not run: H1 belongs to the 5th form, whose Ko misses; H2 missed ma
 - A form that misses 1 or 2 is out as a heat rule in round turbulence.
 - 15% in mark 1 is for the simulation's scatter and because its lowest shells hold few waves; the program has a continuum. 25% in mark 2 is for the reading and the short average of G4.
 - **Said beforehand:** the total flux sits in the largest swirls, which are stirred by hand, so a pass says little about the memory at small sizes. Expected: H4 above H0, both nearer the simulation than their endless-range values.
+
+---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_heat_flux_box.py`.
+
+| | Mark | H0 conduction only | H4 the fluid's own memory |
+|---|---|---|---|
+| 1. Total flux at R_lambda 176 | 0.60 to 0.80 (measured 0.70) | 0.50 **FAILS** | **0.69 holds** |
+| 2. Compensated spectrum at R_lambda 585, k eta 0.005 to 0.02 | 1.2 to 1.9 (read as 1.5) | 1.59 holds | 2.12 **FAILS** |
+| 3. Similar state; grids | 10%; 2% | hold | hold |
+
+**Neither form passes both**, so by the rule above neither stands as a heat rule.
+- H4 has the temperature constant (0.76) and the total flux; its flux spectrum is 40% above the reading, 12% above the upper mark. H0 has the plateau and misses the other two (0.337, 0.50).
+- The flux at R_lambda 585 is 0.72 (H4); the simulation's G4, whose spectrum gives mark 2, has 0.45 where its three other runs have 0.68 to 0.71, and was averaged over 2.3 turnovers. Mark 2 may lean on a poor average. That was known when it was set, so it doesn't lift the failure; a better source is being looked for.
+- As the forms said, there is no plateau: the compensated spectrum rises from 1.7 to 2.9 between k eta 0.005 and 0.05.
+- First version of check 3a failed through a wrong power of k in the comparison itself; corrected by dimensions, the results didn't move.
+
+**May be said:** in round turbulence at Schmidt number 1, one memory for momentum and heat, nothing put in, gives the measured temperature constant and the measured total heat flux, and a flux spectrum in the middle sizes that is too high against one simulation. **Not said:** anything about walls, shear or Pr_t.

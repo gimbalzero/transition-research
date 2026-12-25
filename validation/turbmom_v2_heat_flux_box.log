@@ -1,0 +1,12 @@
+(3a) exchange at the similar state -2.797 -1.679, known -2.766 -1.651: holds
+R_lambda  176 grid 48 steady True eps L/u'^3 0.440  H0  q/(u' L) 0.508   compensated flux spectrum, mean over 0.005 to 0.02: 0.828; at k eta 0.005 0.01 0.02 0.05: 0.82 0.73 1.09 1.60
+R_lambda  176 grid 48 steady True eps L/u'^3 0.440  H4  q/(u' L) 0.701   compensated flux spectrum, mean over 0.005 to 0.02: 1.201; at k eta 0.005 0.01 0.02 0.05: 1.20 1.08 1.48 2.06
+R_lambda  176 grid 64 steady True eps L/u'^3 0.442  H0  q/(u' L) 0.502   compensated flux spectrum, mean over 0.005 to 0.02: 0.802; at k eta 0.005 0.01 0.02 0.05: 0.77 0.69 1.09 1.59
+R_lambda  176 grid 64 steady True eps L/u'^3 0.442  H4  q/(u' L) 0.693   compensated flux spectrum, mean over 0.005 to 0.02: 1.165; at k eta 0.005 0.01 0.02 0.05: 1.13 1.02 1.47 2.05
+R_lambda  584 grid 48 steady True eps L/u'^3 0.391  H0  q/(u' L) 0.509   compensated flux spectrum, mean over 0.005 to 0.02: 1.582; at k eta 0.005 0.01 0.02 0.05: 1.26 1.59 1.87 2.23
+R_lambda  584 grid 48 steady True eps L/u'^3 0.391  H4  q/(u' L) 0.719   compensated flux spectrum, mean over 0.005 to 0.02: 2.109; at k eta 0.005 0.01 0.02 0.05: 1.71 2.12 2.47 2.90
+R_lambda  585 grid 64 steady True eps L/u'^3 0.389  H0  q/(u' L) 0.509   compensated flux spectrum, mean over 0.005 to 0.02: 1.588; at k eta 0.005 0.01 0.02 0.05: 1.27 1.60 1.88 2.24
+R_lambda  585 grid 64 steady True eps L/u'^3 0.389  H4  q/(u' L) 0.719   compensated flux spectrum, mean over 0.005 to 0.02: 2.117; at k eta 0.005 0.01 0.02 0.05: 1.72 2.13 2.48 2.91
+(3b) two grids: worst 1.1%: holds
+H0  (1) total flux 0.502 in 0.60 to 0.80: FAILS   (2) plateau 1.59 in 1.2 to 1.9: holds
+H4  (1) total flux 0.693 in 0.60 to 0.80: holds   (2) plateau 2.12 in 1.2 to 1.9: FAILS
