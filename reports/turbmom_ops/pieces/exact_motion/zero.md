@@ -29,6 +29,18 @@ Form 1c, largest waves 1/3 (the case that dips) and round 1/3 (which doesn't), s
 - **Z1.** In the case that dips the coefficient at the nearly empty motion is above one before or when it goes negative. **Z2.** In round 1/3 it stays below one there.
 - *Prediction:* Z1 no: I expect about 0.3 to 0.9, so the dips are overshoot. If above one, the form itself loses the state there. The largest coefficient anywhere may pass one in both.
 
+**Result** (unjudged, screen-grade; `validation/turbmom_v2_exact_motion_zero.py`; steps 0.05 and 0.025).
+| | Largest waves 1/3 | Round 1/3 |
+|---|---|---|
+| The motion that dips, at the first step below zero | **0.93; 0.96** | never below zero |
+| Other nearly empty motions, largest | **2.0; 1.7** | none was that thin: Z2 is empty |
+| Any motion, largest | not usable: far above 1000 at the start, where the weak waves have almost no energy | **1.4; 1.4** |
+| Waves with a coefficient above one, at most | 15% | 7%, 8% |
+
+- **Z1 holds: at the dip the coefficient is below one,** so that dip is overshoot of the step, as the judge's step series says. But only just: lift-off is slow, 4 to 7% of what the push alone would give.
+- **The second inequality is broken elsewhere, also in the harmless case:** squared coefficients of 1.4 to 2. With Gaussian partners in F, as this equation has them, such a state can't be the average of any real motion of a swirl and its push. No energy went negative through it here, because those motions weren't empty at that moment.
+- **So form 1c has no guarantee, and now the reason has a name.** Whether capping this coefficient too would help, or is one cap too many, I leave open: nothing is repaired here. *For real, non-Gaussian motion <|φ|²> is larger than Gaussian, so part of the excess may belong to choice 1, not to the memory.*
+
 ## 3. A test with a known answer in which the cap matters
 **Decaying round turbulence: a weak test.** In a round state all maps are numbers: g <= sqrt(R(t)/R(t')), the same for 1b and 1c, so it can't tell choices apart. How much does the cap do? It acts while twice the fading is below the drain a = -X/R. With h = κτ that ends at τ1 = a/(2κ), and the loss it adds up to is a²/(8κ). For the large
 swirls, wave number k and velocity u, take κ about (k u)² and a about 0.3 k u: the loss is **about 1%** of the amplitude. Nothing measured would show that. It would matter only for spectra with steep edges, for which there is no exact answer without a simulation. It also needs the fading at large sizes, where choices 7 and 8 are weakest.
