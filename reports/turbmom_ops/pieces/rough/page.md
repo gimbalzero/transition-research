@@ -66,7 +66,7 @@ its true walls is the problem.
 ## 4. What a rough wall asks of the common equation (touches all pieces)
 - **The object grows.** Averaged in time over one surface, the mean flow is U(x,y,z), three-dimensional, and R links waves that differ by a wave of the surface. "One R per wave" is gone. **The exchange has to be written without waves along the wall.** Forms 7 and 8 use the
   operators P, Q and V, which exist for any Omega, but count their triads in waves.
-- **Forms 7 and 8 have no unique meaning on a rough wall.** The steady flow around the elements can be counted in the mean flow (average over time) or in R (average over many random surfaces too). It is one physical flow. In forms 7 and 8 the
+- *(Corrected in [no_waves.md](no_waves.md), section 5: too strong. The counting is unique if the average is over time over one surface.)* **Forms 7 and 8 have no unique meaning on a rough wall.** The steady flow around the elements can be counted in the mean flow (average over time) or in R (average over many random surfaces too). It is one physical flow. In forms 7 and 8 the
   mean flow is left out of the fading and R is in it, so the two countings give two exchanges. Besides, a steady motion never forgets, while their memory makes everything in R forget.
   **Demand, proposed for all pieces: moving a steady flow between U and R must not change the answer.** It belongs to pieces 1 and 2. By reading of the two forms, not computed.
 
@@ -117,3 +117,4 @@ Literature: [prior-art report](../../prior_art_reports/rough_height_spectrum_bef
 ## 10. Before any solve on a rough wall, off the rows included
 Shape files, one per surface, with source, page and height datum, pass a judge's gate. One grain layer serves all five pipes: moving the packing moves all five together, exactly as 8.5 does. **I have seen the pipe values, so somebody who hasn't must fix the sand's nominal packing and its alternatives.**
 Open for the files: Nikuradse's radius (which plane), the G24 datum from the shape and not from the source's flow, number and seeds of random twins, and whether the grit map is the simulated one.
+**Also done:** [inertia in the kernel](spectrum_inertia.md) and [the equation without waves](no_waves.md).

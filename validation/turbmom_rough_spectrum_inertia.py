@@ -22,7 +22,7 @@ def cheb(n):
     return D, x, w
 
 
-def M(R, deg, n=120, L=25.0):
+def M(R, deg, n=120, L=25.0, shear=False):
     c, s = np.cos(np.radians(deg)), np.sin(np.radians(deg))
     c = 0.0 if deg == 90 else c
     D, x, w = cheb(n)
@@ -52,6 +52,8 @@ def M(R, deg, n=120, L=25.0):
     q[top], q[wall] = 0, -R * s
     ut = np.linalg.solve(B, q)
     ux = c * 1j * (D @ v) + s * ut
+    if shear:
+        return (D @ ux)[wall] / R
     return ((D @ ux)[wall].real - w @ (ux * v.conj()).real) / R
 
 
@@ -83,6 +85,14 @@ def main():
     q = [M(R, 0, 180) for R in (1e4, 1e5, 1e6, 1e7)]
     for R, a, b, d in zip((1e4, 1e5, 1e6), q, q[1:], (M(R, 0, 240) for R in (1e5, 1e6, 1e7))):
         print(f"R {R:.0e} to {10 * R:.0e}: {np.log10(b / a):.4f}   M at the upper end {b:.4f}, change with a finer grid {abs(d / b - 1):.1e}")
+
+    print("\nagainst published first-order wall shear, waves across (Charru, Andreotti & Claudin 2013: 2 + iR/2 at small R; 1.06 e^(i pi/6) R^(1/3) at large R)")
+    for R in (0.01, 0.1):
+        q = M(R, 0, shear=True)
+        print(f"R {R:.0e}: real part {q.real:.5f} (2), imaginary part over R {q.imag / R:.4f} (0.5)")
+    for R in (1e4, 1e6, 1e7):
+        q = M(R, 0, 240, shear=True)
+        print(f"R {R:.0e}: size over R^(1/3) {abs(q) / R ** (1 / 3):.4f} (1.06), phase {np.degrees(np.angle(q)):.2f} degrees (30)")
 
 
 if __name__ == "__main__":

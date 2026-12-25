@@ -55,4 +55,11 @@ Marks 1, 3 and 6 test the program; **2, 4 and 5 could fail as physics.**
 **What it doesn't say.** M is a depth, not a roughness function. By section 1 a deeper wall alone raises no drag if the cross-flow feels the same depth. The part that can raise it, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
 is where the route needs the exchange next to a smooth wall (piece 3).** Not solved here.
 
-**Not checked:** section 1 has had no independent reader, and its prior art isn't searched. A judge should see it before anyone builds on it; I don't rule on my own idea.
+**Independent check of the first-order flow, after the run.** Charru, Andreotti & Claudin (2013) print the wall shear over a wavy bed: 2 + iR/2 at small R, 1.06 e^(i pi/6) R^(1/3) at large R. The program gives 2.000 and 0.4999 at R = 0.01; at R = 10^7 a size of 1.068 and a phase of 29.9 degrees,
+still closing in. So the one-third power is known, not a finding. The mean depth M also contains the stress integral, which this doesn't test. Tuck & Kouzoubov (1995) have an apparent wall shift with inertia for ridges; only the abstract was seen, and M should be compared with it.
+
+**Prior art for section 1** (shallow; [report](../../prior_art_reports/rough_isotropic_origin_before.md)): N1, low confidence. The nearest is Chernyshenko's quasi-steady theory for smooth walls, where the wall flow turns with the large swirls. For cubes on a lattice, Abderrahaman-Elena et al. (2019) find turbulence only displaced while the cubes are small, and an origin of the turbulent
+stress already deeper than the mean's at k+ about 6; that origin includes flow through the crest plane, so it doesn't decide section 1. Khorasani et al. find that this flow matters more than slip, already without inertia and without a threshold in size. **That speaks against my claim that the onset is a ratio of sizes;** and near a smooth wall swirl sizes are fixed in wall
+units, so the two can't be told apart there.
+
+**Not checked:** section 1 has had no independent reader. A judge should see it before anyone builds on it; I don't rule on my own idea.
