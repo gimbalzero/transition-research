@@ -76,3 +76,5 @@ So the fault sits at the cut upper edge, which the flux doesn't use. The mark st
 
 **Not shown:** anything about swirls of the triad's own size; later times; that spreading may be replaced by a loss rate (it moves correlation, and an equation should keep that); walls. ρ weighs T = θσ, a choice.
 **State of the route:** the claim in its first words is withdrawn by its maker as too broad; whether what is left is worth form (a) is for Ada and someone other than me.
+
+**Continued on fields:** [route_1_operators.md](route_1_operators.md): a carried stirrer, settling, temperature. Statement 1 above holds to second order only; form (a) isn't ready to compute.
