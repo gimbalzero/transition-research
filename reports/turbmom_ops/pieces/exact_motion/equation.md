@@ -65,8 +65,10 @@ Energy: b_k + b_p + b_q = 0 on motions across their wave vectors, and T is one t
 | 12 | The cap is sharp: nothing below one, no more than one | a smooth approach |
 | 13 | Only pairs of times are secured | possible averages for all times jointly |
 | 14 | The cap doesn't enter h | |
+| 15 | *(added after the ruling)* Where the survivors are singular the least change leaves M open; tr(S M) + tr(R M^-1) picks one | |
+| 16 | *(added)* Correlation and response get the same M, each age and wave alone | |
 
-**Fourteen choices, no number.** 1 to 9 are Kaneda's theory and the eighth form's; 10 to 14 are this piece's. *Of 11 it was said "one choice instead of two": that is against form 1b, not the whole count.*
+**Sixteen choices, no number.** 1 to 9 are Kaneda's theory and the eighth form's; 10 to 16 are this piece's. *Of 11 it was said "one choice instead of two": that is against form 1b, not the whole count.*
 
 ## 6. Limits
 **Round and steady, no main flow.** R and G are numbers times P, G <= 1, so S = G² R <= R: the cap never acts. It is Kaneda's theory: Ko 1.72 (mark 1.45 to 1.79), -S 0.61 by our program (mark 0.52 to 0.62 in Henrike's test). *Decaying or draining:* where the exchange takes energy from a swirl at the rate a = -X/R, h starts at zero, so right after
@@ -83,7 +85,7 @@ goes through triads with w near zero. Choice 8 bites here: stirrers that turn fa
 **No nonlinear part.** S = R for every age, m = 0: exact linear motion of any strength. (S = R is contact everywhere; D = Ṙ, so y = 0.)
 
 **An empty direction, R f = 0.** The exact demand is M f = 0: a motion that isn't there has no correlation with anything. For survivors with motion in all directions the least change gives that. When they lie nearly in one direction it gives |M f| of about 2 sqrt(r) for energy r along f, by numbers, not by proof. T along f then goes like sqrt(r), and so does the
-exchange: **the energy along f can reach zero in finite time.** It can't be driven below by correlations from before; what is born after is fed by a source that is >= 0 along f. That isn't a proof (this law has no unique solution), and with a finite step one hard case in the box dips to -3e-4, -1.3e-4, -1.3e-5 at steps 0.05, 0.025, 0.0125.
+exchange: **the energy along f can reach zero in finite time.** It can't be driven below by correlations from before; what is born after is fed by a source that is >= 0 along f. **That last sentence is not enough: see [zero.md](zero.md), a second inequality can fail there.** With a finite step one hard case in the box dips to -3e-4, -1.3e-4, -1.3e-5 at steps 0.05, 0.025, 0.0125.
 
 ## 7. Open, in the order it can kill
 1. **The first-order response in weak shear: too little momentum,** 0.245 against at least 0.44 (section 6). The -uv/k of the shear box (0.26 to 0.29) doesn't contradict it: strong shear, few sizes, another quantity.

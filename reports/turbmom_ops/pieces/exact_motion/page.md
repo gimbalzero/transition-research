@@ -2,10 +2,18 @@
 
 **Status.** Route 1 as first fixed FAILED (test 2); its "never negative" argument below is wrong.
 
-> **Form 1b, judge: derivation and box test each SOUND WITH LIMITS** (form 1c below is unjudged) (`judge/exact_motion_form_1b_derivation.md` on the coordinator's branch).
+> **Form 1b, judge: derivation and box test each SOUND WITH LIMITS** (`judge/exact_motion_form_1b_derivation.md` on the coordinator's branch).
 > - *May be said:* "Form 1b holds every pair correlation at or below one with a map that never amplifies, conserves energy exactly, ignores uniform carrying and leaves steady round turbulence unchanged." / "In a small box with fixed wave vectors, no viscosity and 20 time units (one case 60), averages
 > stayed non-negative in all 21 cases at step 0.05; three went negative at step 0.1, and not at 0.025 over 5 units." / "It rests on two choices: which survivors are allowed, and the least-moving map to them. The share, 15 to 30% with stretching and turning together, belongs to these choices."
 > - *May not be said:* that averages are guaranteed; that "least moved in energy" is its one assumption or defines it; that linear motion stays exact where the cap acts; that all marks held (energy and size failed); that it is derived, a mere safeguard, or ready to join.
+
+> **Form 1c, judge (own program written first): derivation, box test and shear numbers SOUND WITH LIMITS; UNSOUND as support for 1c through the energy parts** (`judge/exact_motion_form_1c_derivation.md`, coordinator's branch).
+> - *May be said:* "Form 1c is the least change, in energy, that keeps survivors within present averages. For full-range survivors the map is unique and never raises total energy. It is a known Wasserstein projection." / "In one small sheared box averages stay non-negative to rounding, where the form without cap reaches -0.9. The
+> energy parts are those of the form without cap." / "Form 1b's choice of survivors slows the hand-over from streaks; 1c's hardly does." / "In the box, dips below zero shrink with the step, irregularly."
+> - *May not be said:* that averages are guaranteed; that 1c has one choice, or only removes; that linear motion stays exact where it acts; that 0.50/0.47 supports 1c or agrees with experiment; that 1b ends at 0.88; "a guard" without the definition of share; M1 as a clean pass; that the stirrers support the cap; anything on walls or rows.
+> - *Corrected by the judge's runs:* the gap in uu between 1b and 1c was mostly timing (to S t 120: 0.55 and 0.53 at 1/20, 0.43 both at 1/100), and with 1c the state is steady late in the run.
+> - *Left out by me though it stood in my log:* the cap **adds** to surviving vv: of what it takes, uu is 158 and 202%, vv -60 and -105%. M S M <= S doesn't hold direction by direction, only in total energy.
+> - *One definition of share, from now on:* per wave, the sum over waves of |X with cap - X without| over that of |X without|. The numbers on this page are per triad slot and come out lower: 6 to 8% here is 9 to 14% per wave (judge, 1/20). The lines at 10 and 50% were fixed for the old one.
 
 Tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
 
@@ -267,14 +275,14 @@ The judge found that form 1b first fixes which survivors are allowed and only th
  M = (1 + Λ)^-1, Λ (R - M S M) = 0, or as one problem **M minimises tr(S M) + tr(R M^-1) over 0 < M <= 1.** It is convex, so there is one least value; for full-range R or S there is one M.
 - **M <= 1 and M = M^H >= 0 come out,** they aren't put in. No amplification, and what is cut is cut on both sides.
 - **Any matrix size.** Let F be an orthonormal basis of the directions that are cut, S_F = F^H S F, R_F = F^H R F. Then
- **M = 1 - F (1 - T) F^H, T S_F T = R_F, T = S_F^-1/2 (S_F^1/2 R_F S_F^1/2)^1/2 S_F^-1/2.**
+ **M = 1 - F (1 - T) F^H, T S_F T = R_F, T <= 1, T = S_F^-1/2 (S_F^1/2 R_F S_F^1/2)^1/2 S_F^-1/2.**
  For *one* direction f: M = 1 - (1 - t) f f^H, t² = (f.R f)/(f.S f): the amplitude along f is brought down to the one that is there. Which directions: the ones where this moves the most energy. For 2 x 2 that is one root for t; for larger matrices F has no closed form that I know, and the convex problem has to be solved. *So
  between walls there is a definition and a formula given F, not yet a fast program.* For comparison, form 1b for any size, without an inverse of S: with S_c = B B^H, M = B (B^H S B)^-1/2 B^H.
 - **An empty direction, R f = 0.** Then M f = 0, whatever S is. If S f isn't zero the problem gives that by itself. If S f = 0 too, the problem leaves M f open; then the exact statement decides: every three-swirl correlation with a motion that isn't there is zero, so M f = 0. *Nothing survived along f but there is motion now* (S f = 0, R f not):
- M f = f. When f runs empty, |M f| falls as the root of the energy left. What isn't settled: S and R along f going to zero together with S <= R. Then M f = f up to the end and jumps.
+ I wrote M f = f; **that is wrong in general** (judge's counterexample): it holds only if f isn't tied to a cut direction. When f runs empty, |M f| falls as the root of the energy left. What isn't settled: S and R along f going to zero together with S <= R. Then M f = f up to the end and jumps.
 - **Without a step.** One contact, S f = R f, f a unit vector, y = f.(D - dR/dt) f/(f.R f): m = (y/2) f f^H, in place of form 1b's m S + S m. At birth S = R and all directions are in contact: m is the least positive one, tr(m R m) smallest, with m R + R m >= D - dR/dt.
 - *Kept from 1b, same proofs:* energy (one M per wave on every leg, conjugate for the mirror wave), uniform carrying, linear motion alone untouched, steady round turbulence untouched. *Kept limits:* pairs of times only; linear motion isn't exact where it acts; it acts from birth on.
-- **Choices left:** energy as the measure of change; and, as before, that the inequality is used with Kaneda's G.
+- **Choices left** (corrected after the ruling: also what M does off the survivors when S is singular, where the least change leaves it open and tr(S M) + tr(R M^-1) picks one; that each age and wave is capped alone; that correlation and response get the same M)**:** energy as the measure of change; and, as before, that the inequality is used with Kaneda's G.
 
 **Test 4a, the map** (`validation/turbmom_v2_exact_motion_joint.py`, class in `src/turbmom/v2_joint.py`): a1 the conditions above, 1e-8, on states with energies spread over 10 and 10^6; a2 never more energy moved than in form 1b; a3 the any-size formula against a general solver, sizes 2, 3, 6, 1e-5; a4 the root law near empty;
 a5 the equation without a step, the miss halves with the step.
@@ -393,7 +401,7 @@ Unjudged, screen-grade, one code, one coarse net (|k| <= 2.5). Script and log: `
 | D3. Large streaks: part of what the cap takes; of the energy | 81%; 30% | 98%; 37% | 86%; 36% | 99%; 63% |
 
 - **All of K1, K2 and K4 hold, D2, D3 and D4 too.** By D1's own words the split of the energy is now that of the eighth form's exchange, not of the cap.
-- **So the brake on the streaks was form 1b's choice of survivors, not the inequality.** Both forms hold the same inequality; the one that changes the survivors least hardly slows the hand-over.
+- *(Judge: the energy parts are the same without any cap, .48 .26 .26, so they don't support 1c.)* **The brake on the streaks was form 1b's choice of survivors, not the inequality.** Both forms hold the same inequality; the one that changes the survivors least hardly slows the hand-over.
 - By K3 the memory is mostly that of the eighth form: the cap is close to a guard after S t = 20 (6 to 12%), and does 12 to 17% before, S t 5 to 20 in the first case.
 - *What this isn't.* The measured parts were known before; they were no mark, and vv is above the measured one. Energy isn't steady: k goes 4.9 to 2.9 over the last stretch at 1/20 and still grows at 1/100, where putting the net back takes 56% of the loss (15% at 1/20). "Alive" doesn't tell memories apart. One net, one speed of shear, no walls.
 - **Where 1c is worse than 1b:** the hard box case above, and no fast program between walls yet.

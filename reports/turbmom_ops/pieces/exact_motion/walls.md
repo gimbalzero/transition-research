@@ -20,7 +20,7 @@ T has three heights, T_kpq(y1, y2, y3). It never has to be stored: with C = G R(
 **The same problem, word for word:** M_k is the least of tr(S M) + tr(R M^-1) over 0 < M <= 1, S = G R(t') G^H, R = R(t), all kernels in y, tr with ∫ dy. It is convex and doesn't depend on the basis, as long as the basis keeps energy: with fields u = sum of c_n e_n(y), ∫ e_m^H e_n dy = 1 for m = n and else 0, each solenoidal and without slip,
 S and R become N x N matrices and nothing else changes. Its value is finite (M = 1 gives the energy of S plus that of R).
 
-**The solution, given the cut motions F** (from [page.md](page.md)): M = 1 - F (1 - T) F^H, T S_F T = R_F. Here T is a small matrix, one row per cut motion, not the triple correlation. The least-value conditions also give R F = S F T - F (1 - T) S_F T, that is
+**The solution, given the cut motions F** (from [page.md](page.md)): M = 1 - F (1 - T) F^H, T S_F T = R_F, T <= 1. Here T is a small matrix, one row per cut motion, not the triple correlation. The least-value conditions also give R F = S F T - F (1 - T) S_F T, that is
  **F = (S F T - R F) [(1 - T) S_F T]^-1.**
 Checked on made-up matrices of size 3 to 8, 0 to 5 motions cut (a6 in `validation/turbmom_v2_exact_motion_joint.py`; added after the other marks, line 1e-4 written before the run).
 
