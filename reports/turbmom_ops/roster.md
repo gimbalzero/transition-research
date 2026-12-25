@@ -115,7 +115,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ulrike** | reads figure 2 of the 2002 weak-shear letter, frozen test D0 | careful with published figures | neutral | done |
 | **Tilda** | prior art: a joint memory for two swirls moved by the same stirrers | prior art | neutral | done |
 | **Leocadia** | examiner: programs and tests the trio form with given stirrers | examiner | neutral | done |
-| **Ottoline** | examiner: can one length of memory serve box and weak shear? | examiner | neutral | at work |
+| **Ottoline** | examiner: can one length of memory serve box and weak shear? | examiner | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
