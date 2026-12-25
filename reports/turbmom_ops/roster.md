@@ -79,7 +79,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | card in, archived |
 | **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | card in, archived |
 | **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | card in, archived |
-| **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | at work |
+| **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | pages corrected (5e045c1a), no open job, archived until piece 1 has a form for like sizes |
 | **Celeste** | leads piece 2, main flow, rotation and possible averages | operator theory, stochastic processes | looks for the proof of impossibility first, then for its loophole | at work |
 | **Emeka** | leads piece 3, the smooth wall | wall turbulence, asymptotics | works from the wall outwards, limit by limit | at work |
 | **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
