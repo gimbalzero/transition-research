@@ -1,0 +1,6 @@
+a one-leaves-one: growth of <E^q> at q=0,.5,1,1.5,2: [0.0, -0.1771, 0.0, 0.2081, 0.4244]  mean d lnE/dt -2.0
+  with a source, shear 0.95 of that: <E> rate -0.120, <E^2> rate 0.181, tail power q* 1.41
+  with a source, shear 0.9 of that: <E> rate -0.239, <E^2> rate -0.063, tail power q* 2.33
+b non-commuting labels: spectrum of the mean operator <0 (-0.3); <energy> neutral at label strength 0.0123; there mean d lnE/dt = -0.125 +- 0.001
+c trio gains x,p,q: [-0.4378   0.34466  0.09313]  sum -7.4e-17 ; label part alone sums -3.4e-16 ; kick part alone 2.6e-16
+d eaten by its own patch: mean d lnE/dt 1.1e-16 ; energy balance 0.0e+00

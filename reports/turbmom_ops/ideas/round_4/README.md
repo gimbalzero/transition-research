@@ -59,3 +59,5 @@ which still carry the piece that pair averages lose. The cost line binds from th
 1. Konrad and Evander get the one reply the examiner left open, each on the named faults only, on paper. Reason: Konrad's form is the only one whose cost hardly grows with speed and whose fault is a missing rule; Evander's lacks a largest motion, which is what Konrad's pattern is.
 2. Konrad's steady solve of one tile (about 4 core hours, up to 23) is **not** run: the form must first stand on paper for every flow, and its outcome turns into a slope constant by one formula, so it is a test of a finished form and not a way to build one.
 3. Ignatius' and Sibylla's cards stay parked until the piece named by the examiner is derived.
+
+**The two replies.** [Konrad](konrad/reply.md): the ladder can't be mended inside its core; the one-tile solve is dropped. [Evander](evander/reply.md): withdraws 1W as a candidate equation. Each leaves one general exclusion (steady repeating small patterns; swirls growing linearly on shears set by averages, without a source). Both go to a judge and a prior-art check before anybody uses them.
