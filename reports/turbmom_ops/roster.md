@@ -117,6 +117,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leocadia** | examiner: programs and tests the trio form with given stirrers | examiner | neutral | done |
 | **Ottoline** | examiner: can one length of memory serve box and weak shear? | examiner | neutral | done |
 | **Augustin** | rules on the plan for the small simulation of the exact equations, before any yes | judge | neutral | done |
+| **Perpetua** | writes the program of the exact equations for the small box; runs only the checks that need no stepping in time | careful with symmetries and factors of two | neutral | at work |
+| **Leopold the reader** (not the Leopold of the hooks trial; the name was given twice by mistake) | second opinion on the four options after "stuck on this route", on paper | neutral reader | has made none of the forms | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
