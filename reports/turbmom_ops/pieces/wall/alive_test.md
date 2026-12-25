@@ -1,0 +1,54 @@
+# Does it stay alive? A test without walls for any exchange (Emeka, 2026-12-25)
+
+**Pushed before the program is written.** Paper level, screen-grade, no simulation of the Navier-Stokes equations, no benchmark flow, no fitted number. Asked for by Ada; for Astrid and Celeste. `data/homogeneous_shear_stationary` stays shut: test 2 ends in a flow of that kind.
+
+**What a form has to bring:** the three-swirl correlation T for given averages R, through the memory of each swirl (its own motion and its fading). The program brings waves, triads, exact coefficients, exact shear and viscosity. A form that is not of this kind may bring its own exchange dR/dt.
+
+## Test 1. One streak and its waves
+- **Streak** A sin(βz) along x, held fixed; units A = β = 1; viscosity 1/50 (1/200 reported). **Waves** (k_x, k_y, γ + nβ), n = -4 to 4, weak. k_x = 0.2, 0.4, 0.6, 0.8, 1.2, 1.5; k_y = 0, 0.5; γ = 0 and 0.5: 24 cases.
+- **Exact:** the waves obey a linear equation on this streak. Growth rate of their energy: twice the largest real part of its eigenvalues.
+- **Form:** the same waves and triads, streak's average held fixed; growth rate of the waves' energy once it has settled.
+- *Known difference:* the exact answer is for one streak of this strength with any phase, an average over streaks of different strength would grow faster. And a closure can't know which phases a growing wave has picked.
+
+| Mark | Demand |
+|---|---|
+| S1 | In every case where the exact growth is above 0.1 of the largest exact one, the waves' energy grows in the form too |
+| S2 | Largest growth over the net within a factor 2 of the exact one, either side |
+| S3 | Where the exact waves don't grow, the form's growth stays below a quarter of the largest exact growth |
+
+S1 is what need 8 asks for. A form that fails S3 feeds waves which the streak doesn't feed.
+
+## Test 2. Weak turbulence in uniform shear
+- Shear S = 1, box waves in steps of 0.5 (x), 1 (y), 1 (z), |k| <= 2.5 and 3; every wave vector moves with the shear and the net is put back at every S t = 2 (waves then outside are dropped, their energy booked). Viscosity 1/50; 1/100 reported.
+- Start: round, energy evenly over all waves with |k| <= 2, total kinetic energy 0.01 (velocity about a tenth of S/k). To S t = 30.
+- *Why cross-flow energy v² + w²:* shear alone raises u² without any exchange. For swirls that don't vary along the stream nothing but the exchange feeds v and w.
+
+| Mark | Demand |
+|---|---|
+| U1 | **Alive:** cross-flow energy averaged over S t 20 to 30 is at least 0.9 of that over 10 to 20, and above its start. **Dead:** below half of that over 10 to 20 and below its start. Else undecided |
+| U2 | The same word at both sizes of the net |
+| U3 | Lowest eigenvalue of any R_k above -1e-3 of the mean energy per wave |
+| U4 | If alive, -uv/k over S t 20 to 30 between 0.20 and 0.40. Open sources give 0.28 to 0.33 (R4 of the requirements: HOM21, 22, 24, Rogers & Moin); widened because the box is tiny. A choice |
+
+**Limits said beforehand:** the box holds the largest swirls back, so growth ends; few waves, one speed. Whether real turbulence lives at this viscosity in this box isn't known to me, so **"dead" here is a warning, not a refutation; "alive" shows only that the exchange can do it.**
+
+## Checks of the program itself, each must hold before any form is looked at
+- P1. Energy of the exchange zero, relative 1e-12, in both forms. P2. Without exchange: shear motion of one wave against the exact solution, 1e-3. P3. At short times the energy the waves gain on the streak agrees with the exact equation averaged over phases, 2%, both forms.
+- P4. The fading rate of round turbulence agrees with the program behind the sixth form, 2%. P5. Half the time step changes growth rates by less than 5% of the largest exact one, and the cross-flow energy of test 2 by less than 10%.
+- P6. Controls: no exchange must be called dead in test 2 or undecided, never alive, and gives no growth in test 1.
+
+## The two forms, as they are run
+- **Seventh:** as written, present state, memory without shear. **Eighth:** exact linear motion in the memory, fading of the seventh form. Its page says "state steady over the memory"; the judge's ruling asks for the correlation kept at every age, and with moving wave vectors only that is defined. So it is kept, with the averages of its own past.
+
+## My predictions (nobody knows the answers)
+| | Seventh | Eighth |
+|---|---|---|
+| S1 waves fed | yes | yes |
+| S2 size | too large by up to 2, uncertain: passes | smaller than the seventh, passes |
+| S3 no false feeding | **fails:** random phases feed waves at every k_x | **fails**, less |
+| U1 | alive | alive |
+| U3 | holds by construction | **fails** |
+| U4 | above 0.2, no view on the upper end | the same |
+
+*Reason for S1:* for waves pushed by a streak with random phase the energy gain is, to second order, twice the square of the stretching plus a part without fixed sign; so some mix of waves always gains.
+*Danger seen now:* the fading in both forms leaves velocity parts across the streak's gradient untouched, so on a lone streak only viscosity ends their memory. The answer may then depend strongly on viscosity.
