@@ -101,3 +101,24 @@ Not claimed as new: search still to do for all three (A: Townsend's attached edd
 ## 10. How it could be solved cheaply later (paper only, nothing planned)
 The old plan costs about an hour per time unit at Re_τ 150 (24 x 24 waves, 28 modes, 16 values of s). Three savings that change no equation: waves spaced by ratio and not evenly, since averages are smooth in k (cost then grows with the logarithm of Re_τ);
 R per wave held by its few strongest swirls; the steady state sought directly instead of marched. Sizes not computed.
+
+---
+## 11. Result of the checks (after the push of sections 1 to 10)
+Script and log `validation/turbmom_v2_wall_exact.py`. Unjudged.
+
+| Check | Result |
+|---|---|
+| C1 wall series | holds, all of W1, W2, W3, W6. W4 and W5 follow by averaging and weren't run |
+| C2 energy limits | holds: 49.604 and 20.663, Re_τ 9.960 and 4.546, two resolutions equal to 1e-4 |
+| C3 vorticity source | **missed as fixed:** before the memory the powers are 1.93 to 2.00 (asked 1.95 to 2.05), after it 1.000. The heights I fitted over, 1e-4 to 1e-3, were too far out for these swirls: at 1e-5 to 1e-4 it is 1.993 to 2.000. That second range was added after the miss |
+| C4 friction ceiling | holds: 1.5396 - 2/Re_τ. The bracket never falls below 0.86 of the loss, so the true ceiling of this method is lower than mine |
+
+C1 gives the order y² exactly, so W6 stands on algebra; C3 only illustrates it.
+**What these checks don't cover:** G1 to G3 as statements about closures rest on the argument in section 2, not on a program. The program confirms only the numbers. G4, G5 and section 7 were argued, not checked.
+
+## 12. Route B in its plainest form fails on data already seen
+Script and log `validation/turbmom_v2_wall_fold.py`; made after seeing the data, so it can refute and not support. If the fall of the length were one square-root fold, each pair of speeds would name the same end of turbulence.
+- Pipe pairs name Re_τ 160, 146 and 263: not one number, and above speeds at which pipes are turbulent (from memory, down to about Re_τ 85). The channel pair names 99.
+- The fall does steepen towards low speed (power 1.1 at 361 to 1000, 1.4 to 1.6 below), the direction B asks for. The small falls at 550 and 1000 carry the largest relative error; it wasn't estimated.
+
+**The plain fold is dropped as a form.** The claim that the layer weakens because its turbulence is near its end is not settled by this; as its author I don't rule on it.

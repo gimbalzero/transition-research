@@ -1,0 +1,19 @@
+C1 W1: coefficients of y^1 to y^3 satisfy continuity and momentum along the wall                     holds
+C1 W2: main-flow and swirl-swirl terms along the wall vanish at order y^0 and y^1                    holds
+C1 W2: and don't at order y^2                                                                        holds
+C1 W3: -uv at y^3 is a(a_x + c_z)/2, and a a_x is an x-derivative                                    holds
+C1 W6: swirl-swirl source of wall-normal vorticity starts at y^2                                     holds
+
+   channel: Re 49.6036, 49.6036 (two resolutions) at kx 0.00, kz 2.044;  Re_tau 9.960
+C2 channel: energy limit 49.6 within 0.5%, resolutions agree                                         holds
+   Couette: Re 20.6625, 20.6625 (two resolutions) at kx 0.00, kz 1.558;  Re_tau 4.546
+C2 Couette: energy limit 20.66 within 0.5%, resolutions agree                                        holds
+
+   heights 0.0001 to 0.001 (as first run), powers before / after: ['1.931/1.000', '1.972/1.000', '1.993/1.000', '2.001/1.000', '1.985/1.000']
+C3 source of vorticity goes as y^2; with a memory on the receiving side as y^1                       FAILS
+   heights 1e-05 to 0.0001 (ten times nearer the wall, added after the miss, to see its cause), powers before / after: ['1.993/1.000', '1.997/1.000', '1.999/1.000', '2.000/1.000', '1.998/1.000']
+C3 source of vorticity goes as y^2; with a memory on the receiving side as y^1                       holds
+
+   best Phi^2 = 4/3, U_b+ >= 1.5396 - 2/Re_tau, that is C_f <= 0.84 at high Re_tau
+   lowest value of [nu loss + 2<uv>phi'] over nu loss, two resolutions: {50: (0.8633, 0.8632), 100: (0.8634, 0.8632), 1000: (0.8639, 0.8634)}
+C4 bracket never negative; Phi^2 = 4/3 and 1.54 reproduced                                           holds

@@ -1,0 +1,4 @@
+channel: Re_tau 109 to 150: falls as Re_tau^-1.60; a plain fold would then end turbulence at Re_tau 99
+pipe: Re_tau 181 to 361: falls as Re_tau^-1.39; a plain fold would then end turbulence at Re_tau 160
+pipe: Re_tau 361 to 550: falls as Re_tau^-1.11; a plain fold would then end turbulence at Re_tau 146
+pipe: Re_tau 550 to 1000: falls as Re_tau^-1.13; a plain fold would then end turbulence at Re_tau 263
