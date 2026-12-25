@@ -122,3 +122,23 @@ Script and log `validation/turbmom_v2_wall_fold.py`; made after seeing the data,
 - The fall does steepen towards low speed (power 1.1 at 361 to 1000, 1.4 to 1.6 below), the direction B asks for. The small falls at 550 and 1000 carry the largest relative error; it wasn't estimated.
 
 **The plain fold is dropped as a form.** The claim that the layer weakens because its turbulence is near its end is not settled by this; as its author I don't rule on it.
+
+## 13. What the literature search changes ([report](../../prior_art_reports/wall_piece_before.md), shallow: two sources read in full)
+- **G1, G2 (N1):** known bounds, restated for a closure. Sharper published constants should carry over too; 1.54 is a weak member. G5 is known.
+- **Section 7 gains its key point.** A reduced model that keeps only the streamwise average as its mean flow sustains Couette turbulence at Re_τ 65; there *the unsteady streak acting on the swirls that vary along the stream* decides it (Thomas et al. 2014).
+  Our mean flow is a plane average, so streaks are part of R and nothing but the exchange can carry that action. Without exchange a steady R could only sit on neutral waves of the mean flow. **New need, number 8 for pieces 1 and 2: triads of one streak and two waves (k_x, -k_x) must be able to feed the waves,
+  not only scatter them.** No published solve of such a closure in a channel was found, alive or dead.
+- **Route A (N2, low confidence):** the fixed shape is Stuart's idea of 1958. **Route B (N2, low):** published evidence, quoted from memory, says that turbulence in these flows ends in patches, not at a fold of a plane average. That counts against B.
+- **"The stress gradient sets the wall layer" (N1)** is Cebeci's and Kays's damping with the pressure gradient. The report advises testing that as published. Kays's form was read here on 22 December: too strong everywhere, most in the pipe ([section 13](../../ideas/v2_low_re_damping.md)). Cebeci's wasn't.
+- A published review says the opposite of our data: one inner profile at all speeds. It rests on older measurements.
+
+## 14. Route A by hand: energy alone doesn't fix the swirl's height
+Take constant stress, one wall, wall units: only one swirl, -<uv> = A φ, S = 1 - A φ, and the swirl neutral in energy, ∫(-<uv>)S = loss.
+- The equations hold no length but the viscous one. For each spanwise wave number below a largest one there is one strength A and one shape. **So a whole family of states exists, one for each size, and the energy balance chooses none.**
+- By the sum rule of section 8 the answer to a falling stress grows in proportion to the height. So without a choice of size route A predicts nothing; taking the size from data would be a fit.
+- The usual choice, greatest transport, is the published bound problem. It is an extra principle, not a consequence, and it was judged negative here in a related form (D78).
+
+**Unproven:** existence of one state per size was argued from the energy limit, not computed. **What broke:** that the energy balance of one swirl is enough. What is missing is what the other swirls do to it: energy passed on to them sets how large a swirl can be before it breaks. That is the exchange again, so
+**route A waits for pieces 1 and 2**. As its author I don't call it dead.
+
+**Where this leaves (c):** no mechanism stands. Route C is not worked out.
