@@ -78,3 +78,5 @@ So the fault sits at the cut upper edge, which the flux doesn't use. The mark st
 **State of the route:** the claim in its first words is withdrawn by its maker as too broad; whether what is left is worth form (a) is for Ada and someone other than me.
 
 **Continued on fields:** [route_1_operators.md](route_1_operators.md): a carried stirrer, settling, temperature. Statement 1 above holds to second order only; form (a) isn't ready to compute.
+
+**Gap found later by the maker, 2026-12-25:** the large gradient acts on T here, but the source keeps the round average R. A lasting gradient also makes the small swirls lopsided, which counts at the same order. So 1.05 and 2.39 aren't the full effect of large lasting swirls; its sign is open ([page](large_as_main_flow.md)).
