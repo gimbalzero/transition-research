@@ -70,6 +70,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Greger** | version 2: rotation and shear inside the exchange | judge | neutral | done: one sound with limits, two unsound |
 | **Marta** | version 2: long memory that keeps averages non-negative | stochastic processes | wants a guarantee, not a hope | done: report stored |
 | **Halvard** | version 2: eighth form | judge | neutral | done: sound with limits as a steady closure, tests unsound |
+| **Sunniva** | version 2: no swirl gives away motion it lacks | judge | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

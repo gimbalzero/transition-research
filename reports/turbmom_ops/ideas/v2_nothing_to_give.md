@@ -56,3 +56,17 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_nothing_to_give_l
 
 What mark 3 means isn't known yet. The share could settle at a lower value, or go to zero because the rule then acts only at the very edge. A third step (0.05) is running:
 `validation/turbmom_v2_nothing_to_give_step.py`. The mark stays failed whatever that shows.
+
+## Third step (added after the failed mark; four of the seven cases)
+
+| Case | Share at 0.2 | 0.1 | 0.05 |
+|---|---|---|---|
+| round 1/3 | 6.4% | 3.8% | 4.0% |
+| one-component 1/3 | 5.5% | 3.2% | 3.3% |
+| nearly all in the largest waves 1/3 | 9.4% | 5.8% | 6.5% |
+| round 3/3 | 3.5% | 3.8% | 3.6% |
+
+Between the two finer steps the average shares differ by 11% or less; the coarse step 0.2 was too coarse. So the rule seems to have a limit as the step shrinks and doesn't fade to nothing there: it takes away about 3 to 7% in these cases.
+**Mark 3 stays failed as it was fixed** (0.2 against 0.1). The largest share at one moment hasn't settled in one case (32%, then 15%). Script and log: `validation/turbmom_v2_nothing_to_give_step.py`.
+
+**Known weak points, for the judge:** the rule isn't derived; how the takers share the cut is a choice; it acts at a sharp edge; a benchmark row needs the steady state, where the rule must be written without a time step; no walls.
