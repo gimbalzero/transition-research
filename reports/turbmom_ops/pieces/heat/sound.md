@@ -44,3 +44,6 @@ Script and log: `validation/turbmom_v2_sound_error.py`. Unjudged, screen-grade. 
 **May be said:** in linear, inviscid, uniform shear, a finite sound speed lowers the shear stress of a given swirl by 1.5 to 5.5% at the Mach numbers of the rows. **So leaving out sound can't be justified by this argument at limits of 1 and 2.3%.**
 **Not said:** that C_f changes by as much. In a channel the total stress is fixed by the force; a weaker stress per swirl is made up by stronger swirls or a steeper profile. How much of it reaches C_f needs the solved equation.
 **Decision:** sound is left out in the first form, listed as a declared omission with this size. The exact square-conserving form in w and chi doesn't need it left out, so it can be put back: one more unknown, the pressure.
+
+**Corrected after the [ruling](../../judge/version2_heat_first_page_derivation.md):** the Mach range above was too wide. The channel rows' own friction Mach numbers are 0.065 to 0.079 and 0.11, so m is 0.08 to 0.20 and 0.14 to 0.28, and the largest changes are 1.0 to 3.7% and 2.4 to 3.9%. The 5.5% lies outside. The conclusion stands.
+"Heat is kept" is not true of a form that uses the mean density: that drops the larger density fluctuations as well.

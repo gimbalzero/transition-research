@@ -3,10 +3,11 @@
 Paper, screen-grade, unjudged. No benchmark flow solved, no number from a supersonic flow used.
 
 > **Where it stands (2026-12-25).**
-> 1. **Density:** exact and simple. With rho^(1/2) times the fluctuations as unknowns, energy, positivity and uniform carrying hold as before; one more component, no further unknown.
+> 1. **Density.** [Judge](../../judge/version2_heat_first_page_derivation.md): the identities of the gas are right, **my step into the forms was UNSOUND**. With rho^(1/2) times the fluctuations, carrying keeps both squares in the full gas equations. But those equations aren't quadratic in these
+>    variables, so the 7th and 8th forms don't take them over. This conflict is now the core question: [both_demands.md](both_demands.md).
 > 2. **Memory of heat** ([test](memory_of_heat.md), [finite box](heat_flux_box.md)): the 7th form's words taken literally (only conduction changes a temperature) give half the measured temperature constant, 0.337 against 0.68. One memory for momentum and heat gives 0.76 and the right total flux, but 40% too
 >    much flux at middle sizes. **No form passes all marks.**
-> 3. **Sound** ([test](sound.md)): lowers a swirl's stress by 1.5 to 5.5% in a linear estimate. Can't be argued away at the rows' limits.
+> 3. **Sound** ([test](sound.md)): lowers a swirl's stress by 1 to 4% at the channel rows' own friction Mach numbers, in a linear estimate. Can't be argued away at the rows' limits.
 >
 > **For pieces 1 and 2:** any rule for the memory can be tested on temperature in round turbulence, two numbers it wasn't made for. A rule that says only what pressure does to velocity says nothing about heat and fails there.
 > **Open:** heat against momentum in shear (the turbulent Prandtl number as an output), walls, the row equations written out.
@@ -18,7 +19,7 @@ in for how well it does so (no turbulent Prandtl number).
 Output: C_f.
 
 ## Unknowns, for the other pieces
-**One more component, nothing else.** The swirl is z = (w, chi), four numbers in place of three, and R = <z z^H>:
+**Corrected after the ruling: this counts the gas's own unknowns at uniform pressure, not what a form needs.** The swirl is z = (w, chi), four numbers in place of three, and R = <z z^H>:
 - **w = rho^(1/2) u''**, u'' measured from the density-weighted mean velocity U;
 - **chi = rho^(1/2) h''**, h'' the enthalpy measured from its density-weighted mean H.
 
@@ -35,7 +36,7 @@ Full equations of a gas, before sound is dropped, unless said.
    - w_t + u.grad w + (1/2) w div u = - w_y dU/dy + rho^(-1/2) (-grad p + div sigma + f)
    - chi_t + u.grad chi + (1/2) chi div u = - w_y dH/dy + rho^(-1/2) (Dp/Dt + heating by friction + div k grad T)
    
-   **Momentum and heat differ by pressure, conduction against viscosity, friction heating, and nothing else.**
+   Momentum and heat differ by pressure, conduction against viscosity, friction heating and the driving force, which acts on momentum only (the last added after the ruling).
 5. **Means:** mu dU/dy (averaged) - <w_x w_y> = total stress, linear in y; <w_y chi> - k dT/dy - U (total stress) + (triple and pressure carriage) = energy flux, whose slope is f <u>.
 6. **Heat into the wall, without any closure:** q_w = tau_w x (plain, not density-weighted, mean of u over the section). Any solution must return it; a check for whoever solves the rows.
 7. **At uniform pressure the heat flux is a volume flux:** <rho v h> = (rho h) <v>, so <w_y chi> = c_p P/(gas constant) x <v>, with <v> = -<rho' v''>/rho_mean.
@@ -43,7 +44,13 @@ Full equations of a gas, before sound is dropped, unless said.
    heating only.
 9. **Pressure stays a projection.** With div u = 0 and rho = rho_mean(y), pressure acts on w as rho^(-1/2) grad p, and the solenoidal condition is div(rho^(-1/2) w) = 0: the two are adjoint, so pressure is an orthogonal projection in the plain square of w and does no work.
 
-So the [seventh](../../ideas/v2_equation_7.md) and [eighth](../../ideas/v2_equation_8.md) forms take variable density by three replacements: u -> w, plain projection -> the one of item 9, local mu(y), rho(y) in the viscous operator. What they need new is **the memory of chi**.
+**Withdrawn after the ruling:** "the seventh and eighth forms take variable density by three replacements". What was wrong:
+- the carrying velocity is U + rho^(-1/2) w, and rho^(-1/2) depends on chi, so all powers of chi appear. A form with a product of two needs the mean density in its place, which drops the density fluctuations (about 0.1 at Mach 1.5, 0.3 at Mach 3);
+- with the mean density, carrying keeps either the energy or blindness to uniform motion, not both; and a uniform velocity would fade swirls;
+- terms linear in chi were lost: viscosity and conductivity changing with temperature, friction heating by the mean shear, the mean force on light and heavy fluid.
+
+**Limits of the items above** (same ruling): 7 and 9 can't both be exact. With div u = 0 and solid walls <v> = 0 and there would be no turbulent heat flux: the small divergence made by conduction and friction may be left out for the fluctuations, never in the mean. 9 holds for any *given* density, but rho = rho_mean(y) is no
+state of the gas, since particles keep their density. 8 needs constant heat capacities and steady, uniform pressure. 5: the averages of mu dU/dy and k dT/dy and the triple carriage aren't in R. <w> and <chi> aren't zero. 6 is returned only by a mean energy equation that is conservative and uses the plain <u>.
 
 ## Which assumption broke before
 Not much was tried ([librarian's search](archive.md)). Version 1 and its relatives put Pr_t = 0.9 in by hand and moved the length to semi-local units: no claim about heat at all. A Mach-dependent damping (Result 42) was fitted to one supersonic case and is off. No version 2 page contains
