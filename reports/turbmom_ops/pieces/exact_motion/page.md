@@ -1,6 +1,13 @@
 # Piece 2: exact motion, and averages that stay possible (Celeste)
 
-**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong. Form 1b (corrected run, at the end): averages stay non-negative in all 21 cases; energy mark failed through rounding, size mark failed as predicted. Not solved, not judged.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
+**Status.** Route 1 as first fixed FAILED (test 2); its "never negative" argument below is wrong.
+
+> **Form 1b, judge: derivation and box test each SOUND WITH LIMITS** (`judge/exact_motion_form_1b_derivation.md` on the coordinator's branch).
+> - *May be said:* "Form 1b holds every pair correlation at or below one with a map that never amplifies, conserves energy exactly, ignores uniform carrying and leaves steady round turbulence unchanged." / "In a small box with fixed wave vectors, no viscosity and 20 time units (one case 60), averages
+> stayed non-negative in all 21 cases at step 0.05; three went negative at step 0.1, and not at 0.025 over 5 units." / "It rests on two choices: which survivors are allowed, and the least-moving map to them. The share, 15 to 30% with stretching and turning together, belongs to these choices."
+> - *May not be said:* that averages are guaranteed; that "least moved in energy" is its one assumption or defines it; that linear motion stays exact where the cap acts; that all marks held (energy and size failed); that it is derived, a mere safeguard, or ready to join.
+
+Tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
 
 ## The problem in one sentence
 Find an exchange X(R) that conserves energy triad by triad, moves the three-swirl correlation T exactly as main flow, turning, pressure and viscosity move swirls, lets it last as long as piece 1 says, and never makes an energy v^H R_k v negative.
@@ -187,9 +194,9 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_leas
  (3/0 both starts, 3/3, 0/10): error below 1e-15, lowest values and shares as in the table. The mark stays failed for this run.
 - M3 holds. **M4 FAILS, as predicted:** 15 to 30% wherever stretching and turning act together, up to 11% for stretching 3 alone, below 10% elsewhere. The two steps agree except in the three cases above.
 
-**What this says.** In this box, limiting the correlation and the response together was enough; limiting the correlation alone was not. Exact linear motion, energy and non-negative averages went together here.
-**What it costs.** Under strong main flow the rule sets a good part of the memory. It is then no guard on piece 1's memory, but a claim about it: *a swirl that is being emptied forgets faster than pressure and viscosity say.* By this page's own words that isn't "solved".
-**What isn't shown.** A guarantee: the argument covers pairs of times only. Moving wave vectors, viscosity, a steady state, walls, many sizes. That "least moved in energy" is what fluid does: it is a choice. Seven of the hard cases had been seen before this form was written.
+**What this says.** In this box, limiting the correlation and the response together was enough at step 0.05; limiting the correlation alone was not. *Corrected after the ruling:* linear motion is exact only where the cap doesn't act; where it acts it removes growth that the main flow gives. And the cap acts from birth on, along every direction from which the exchange takes energy.
+**What it costs.** Under strong main flow the rule sets a good part of the memory. It is then no guard on piece 1's memory, but a claim about it: *a swirl from which the exchange takes energy forgets faster than pressure and viscosity say.* (Corrected: in a steady sheared flow that is every direction that lives on production, not only one that is being emptied.) By this page's own words that isn't "solved".
+**What isn't shown.** A guarantee: the argument covers pairs of times only. Moving wave vectors, viscosity, a steady state, walls, many sizes. That "least moved in energy" is what fluid does: it is a choice. None of the cases was blind: test 2 had failed in eight, in a ninth at the coarse step, and relatives of all had been run.
 
 **Next, test 3:** uniform shear with moving wave vectors and viscosity. Does the equation grow, and does the share stay finite as the box gets larger? To be fixed here before it is computed.
 
@@ -202,7 +209,7 @@ Fix a birth time s and write S(t) = G(t,s) R(s) G(t,s)^H. Without the cap, dG/dt
  For full-range S this has exactly one Hermitian solution, m >= 0. With several contacts at once, max(y, 0) becomes the positive part of the matrix f_i^H (D - dR/dt) f_j. At birth S = R, every direction is in contact, and the same formula holds.
 - *So how often M is applied doesn't enter.* Two half steps and one full step differ by O(dt²), a whole run by O(dt), as long as no direction runs empty. The equation has no step in it: **the memory loses extra grip at just the rate that keeps the survivors within what is there.**
 - *In words for a steady flow:* dR/dt = 0, and the cap acts only while a coefficient sits at one and main flow would lift the survivors faster than the fading lowers them.
-- **Where this argument stops.** (i) Where a direction empties, m grows like y/(2 S_vv) without bound. The equation is then singular, and I have no proof that its solution exists beyond that moment or is the only one. (ii) The right side jumps at contact; that solutions exist for such equations is a known theory
+- **Where this argument stops.** (i) Where a direction empties, y, and with it m = y/2 along that direction, grows without bound (corrected after the ruling). The equation is then singular, and I have no proof that its solution exists beyond that moment or is the only one. (ii) The right side jumps at contact; that solutions exist for such equations is a known theory
  (motion held inside a moving set), not checked here for the coupled system. (iii) dR/dt contains the exchange made by the same memories, but at a given moment it follows from R and G alone, so nothing has to be solved in a loop.
 
 *The three cases where step 0.1 went negative* are 0/10, 3/10 and largest waves 1/3. My guess: with turning 10 a step of 0.1 is one full radian, so the step doesn't follow the turning. A guess has to be tested:
@@ -242,3 +249,11 @@ Class and run: `src/turbmom/v2_capped.py`. Checks: `validation/turbmom_v2_exact_
  and with moving wave vectors the base program lets a small part along the wave vector into T, at second order in the step, which makes energy. The cap now also keeps each leg across its wave vector. So with moving waves it isn't the eighth form to the last digit even where nothing is held.
 - **Time:** 0.37 s per step (net 2.5: 150 waves, 856 triads, 200 ages), 800 steps: **about 5 minutes** for the first case, on four cores, share included. Saved after every S t = 2.
 - Nothing of the test's outcome has been computed or looked at; the timing printed times only.
+
+## Before test 3 is run (pushed before any number)
+- **Program:** Emeka's version cc55f47f, with the fading summed over every stirrer in the box (`every`), as the form is written. The first case is otherwise as fixed above.
+- **From the ruling on that program:** at viscosity 1/100 most of the energy is lost when the net is put back, so the level of k and the shares there belong to the box; and "alive" doesn't tell memories apart. So test 3 can stop form 1b, not confirm it.
+- **Second case, fixed now:** viscosity 1/20, start energy 1, all else as the first. *Marks:* K1 to K4 as they stand, the same word rule B1, -uv/k between 0.20 and 0.40 if alive. How much of the loss is put-back is printed; above a third, the level of k isn't quoted.
+  *Prediction:* K1 holds; alive 50%; share again 15 to 40%.
+- The run without exchange, which B1 needs, goes with each.
+- Script: `validation/turbmom_v2_exact_motion_alive.py`. Progress is saved by default.

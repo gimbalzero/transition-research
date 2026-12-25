@@ -30,6 +30,9 @@ class Box:
         d = np.abs(self.k0[:, None] + self.k0[None]).sum(-1)
         self.mirror = d.argmin(1)
         assert d.min(1).max() < 1e-12
+        self.every = False       # True: a swirl is faded by every stirrer in the box, as the forms are written; False: only where the third wave is in the box too
+        self.fade = 1.0          # factor on the pressure fading, for asking whether a test feels the memory at all; never chosen by an answer
+        self.still = []          # waves held steady from outside: they neither fade nor decay
         # which pairs (k, p) have their third wave in the box, through a stored triad
         self.pair = np.zeros((self.W, self.W), bool)
         for a, b, c in [(0, 1, 2), (1, 2, 0), (2, 0, 1)]:
@@ -46,9 +49,9 @@ class Box:
     def linear(self, k):
         k2 = (k * k).sum(1)
         L = -self.nu * k2[:, None, None] * I3
-        L = L + 0.0
         L[:, 0, 1] -= self.S
         L[:, :, 1] += 2 * self.S * (k[:, 0] / k2)[:, None] * k
+        L[self.still] = 0
         return L
 
     def coef(self, k):
@@ -88,14 +91,17 @@ class Box:
     def curve(self, R, k, s):
         """memory A at the lags s (s[0] = 0) and the fading F between them: dA/ds = -(1/2) P(F+V)P A, F from the averages R as they are now"""
         q2 = ((k[:, None] + k[None]) ** 2).sum(-1)
-        self.iq2 = np.where(self.pair, 1 / np.where(self.pair, q2, 1), 0.0)
+        on = q2 > 1e-9 if self.every else self.pair
+        self.iq2 = self.fade * np.where(on, 1 / np.where(on, q2, 1), 0.0)
         P, V = proj(k), self.nu * (k * k).sum(1)[:, None, None] * I3
+        V[self.still] = 0
         A = [P.astype(complex)]
         F, S = [], np.zeros_like(A[0])
         for j in range(len(s) - 1):
             d = s[j + 1] - s[j]
             now = A[-1] @ R @ dag(A[-1])
             f0 = self.fading(k, S + d / 2 * now)                             # at the middle of the step
+            f0[self.still] = 0
             mid = expm3(-d / 4 * (P @ (f0 + V) @ P)) @ A[-1]
             S1 = S + d * (mid @ R @ dag(mid))
             A.append(expm3(-d / 2 * (P @ (f0 + V) @ P)) @ A[-1])

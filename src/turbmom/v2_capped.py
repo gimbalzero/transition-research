@@ -156,12 +156,21 @@ class Capped(Kept):
         raise NotImplementedError("S goes with c^(2/3) of T; not needed in this test")
 
 
-def run(save, K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, stop=None, form=None):
+def progress_file(**case):
+    """where a run keeps its progress when nothing else is said"""
+    d = os.path.join(tempfile.gettempdir(), "turbmom_progress")
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, "capped_" + "_".join("%s%s" % x for x in sorted(case.items())) + ".npz")
+
+
+def run(save="default", K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, stop=None, form=None, every=True):
     """test 2b's flow (validation/turbmom_v2_alive_shear.py, claude/piece-wall): round start, shear S = 1, net put back every S t = 2.
-    Everything is saved to `save` after each S t = 2 and taken up again from there; stop: leave after that many cycles.
+    Everything is saved after each S t = 2 and taken up again from there, unless save=None; stop: leave after that many cycles.
+    every: a swirl is faded by every stirrer in the box, as the form is written, not only where the third wave is in the box too.
     Returns rows (S t, uu, vv, ww, uv, viscous loss, energy dropped), lowest eigenvalue over the mean energy per wave, share per step, largest M before it is held, a note"""
     k, tri, m = net(K)
     b = Box(k, tri, nu, 1.0)
+    b.every = every
     f = form or Capped(int(round(memory / dt)), twin=True)
     f.begin(b, dt)
     names = [n for n in ("T", "S", "free") if hasattr(f, n)]
@@ -169,7 +178,9 @@ def run(save, K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, stop=None, 
     R = proj(k) * ((k * k).sum(1) <= 4 + 1e-9)[:, None, None] + 0j
     R *= 2 * E0 / np.trace(R, axis1=1, axis2=2).real.sum()
     rows, low, dropped, at, note = [], 0.0, 0.0, 0, ""
-    key = np.array([K, nu, dt, memory, E0])
+    key = np.array([K, nu, dt, memory, E0, every], float)
+    if save == "default":
+        save = progress_file(form=type(f).__name__, K=K, nu=nu, dt=dt, memory=memory, E0=E0, every=every)
     if save and os.path.exists(save):
         with np.load(save) as z:
             assert np.array_equal(z["key"], key), "saved progress belongs to another case"
