@@ -75,7 +75,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ingrid** | round three: seeds from a drawn field | the drawn field | looks for the mechanism, not the metaphor | done |
 | **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | done |
 | **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | done |
-| **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | at work |
+| **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | card in, archived |
 | **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | card in, archived |
 | **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | card in, archived |
 | **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | card in, archived |
@@ -89,8 +89,16 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
 | **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | done |
 | **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | done |
-| **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | at work |
+| **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | done |
 | **Torvald** | judge: the variable-density equations of piece 5 | judge | neutral | done |
+| **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | done |
+| **Solvei** | examiner: Henrike's fading form W in the memory tests; then the change of memory in weak shear | examiner | neutral | at work |
+| **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | done |
+| **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | at work |
+| **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | done |
+| **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | done |
+| **Milo** | examiner: the least-thrown-away time (form F3) in box turbulence | examiner | neutral | at work |
+| **Runa** | grower: each size a gentle wind on the sizes below | composites and effective-medium theories | builds from the solvable end; distrusts any step that needs a gap in sizes | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
