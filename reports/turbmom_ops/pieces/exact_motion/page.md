@@ -328,3 +328,9 @@ kept no such record, only its last saved state (S t = 40).
 
 **So by D1 it is the cap, as argued:** it sits on the large streaks, in their streamwise motion, and slows the hand-over to v and w by a third or more. *Not shown:* that a flow without this brake would settle at measured parts; the uncapped exchange has no possible averages of its own.
 This is a mark against the rule as physics: in real shear flow streaks do hand their energy on.
+
+## Test 5: form 1c on given steady stirrers. Prediction pushed before the number
+Emeka's setting ([which_memory.md](../wall/which_memory.md), cc55f47f): six steady stirrers, weak waves around them, no shear. Exact gains, known to me: 0.7445 at a t = 3 and 1.907 at 6 (Eleonora's examination, coordinator's branch). The eighth form without the cap, also known: 0.728 and 1.677, a thin pass.
+- **Mark, unchanged: within 15% of exact at both times.** Between 15 and 25% undecided, above that it fails, as for the other forms if their page says no other; the numbers are printed either way. Nothing in form 1c is changed because of the outcome.
+- **By hand:** the weak waves start round with equal energy and the stirrers' gradients feed them. Viscosity lowers survivors and averages alike, fading lowers the survivors alone, and the feeding raises the averages. So S <= R holds by itself nearly everywhere.
+- **Prediction:** the cap hardly acts, share below 1%, and the gains equal the eighth form's within 0.01: 0.73 and 1.68, a pass at both times. **If so, the pass is the eighth form's and says nothing for or against the cap.**
