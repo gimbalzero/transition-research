@@ -1,0 +1,8 @@
+variation 0.25 wave (1.0, 1.0) start 0.0001: draws that would grow for ever 1/16; swirl energy after 1,10,30,60 passes 9.46e-01 2.72e+00 1.70e+00 1.70e+00; largest in one draw 2.61e+00; never removed 0
+variation 0.25 wave (1.0, 1.0) start 0.1: draws that would grow for ever 1/16; swirl energy after 1,10,30,60 passes 4.66e-01 1.79e+00 1.70e+00 1.70e+00; largest in one draw 2.61e+00; never removed 0
+variation 0.25 wave (0.5, 1.5) start 0.0001: draws that would grow for ever 6/16; swirl energy after 1,10,30,60 passes 4.61e-01 3.87e+00 4.55e+00 4.47e+00; largest in one draw 4.61e+00; never removed 1
+variation 0.25 wave (0.5, 1.5) start 0.1: draws that would grow for ever 6/16; swirl energy after 1,10,30,60 passes 5.52e-01 4.33e+00 4.73e+00 4.47e+00; largest in one draw 4.61e+00; never removed 1
+variation 0.5 wave (1.0, 1.0) start 0.0001: draws that would grow for ever 7/16; swirl energy after 1,10,30,60 passes 1.02e+00 1.06e+01 2.05e+01 2.32e+01; largest in one draw 2.35e+01; never removed 0
+variation 0.5 wave (1.0, 1.0) start 0.1: draws that would grow for ever 7/16; swirl energy after 1,10,30,60 passes 9.66e-01 1.03e+01 2.04e+01 2.32e+01; largest in one draw 2.35e+01; never removed 0
+variation 0.5 wave (0.5, 1.5) start 0.0001: draws that would grow for ever 10/16; swirl energy after 1,10,30,60 passes 1.29e+00 1.86e+01 5.42e+01 9.66e+01; largest in one draw 1.14e+02; never removed 3
+variation 0.5 wave (0.5, 1.5) start 0.1: draws that would grow for ever 10/16; swirl energy after 1,10,30,60 passes 1.26e+00 1.83e+01 5.35e+01 9.56e+01; largest in one draw 1.13e+02; never removed 3

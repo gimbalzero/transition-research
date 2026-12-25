@@ -130,9 +130,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Severin** | round four: tests the three cards on paper and cost | tests | neutral | done |
 | **Ignatius** | round four, second set: what the exact equations force | exact identities | trusts nothing but algebra | done |
 | **Mathilde** | round four, second set: symmetry and invariants | group theory | looks for what stays the same | done |
-| **Evander** | round four, second set: statistical physics of what isn't followed | non-equilibrium statistics | asks what an average forgets | at work |
+| **Evander** | round four, second set: statistical physics of what isn't followed | non-equilibrium statistics | asks what an average forgets | done |
 | **Sibylla** | round four, second set: vortex dynamics | vortices | thinks in shapes, then checks by hand | done |
 | **Konrad** | round four, second set: exact and repeating solutions | dynamical systems | wants a theorem or a counterexample | done |
+| **Ambrose** | judge: the four claimed proofs of round four's second set | - | neutral | at work |
+| **Hortense** | round four: tests the forms of the second set on paper and cost | tests | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

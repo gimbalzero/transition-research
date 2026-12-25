@@ -1,0 +1,8 @@
+"""Variants of eaten.py: strong viscosity, no variation, twice the draws, other draws, clock without viscosity."""
+src=open('eaten.py').read().split("for sig in (.25,.5):")[0]; exec(src)
+def show(t,o): h,mx,un,rs=o; print(f"{t}: energy after 10,40 passes {h[9]:.2e} {h[39]:.2e}; grow for ever {un}/{len(rs)}; never removed {sum(r==0 for r in rs)}",flush=True)
+b=dict(kx=1.,kz=1.,sig=.25,nu=1e-3,a0=1e-1,it=40)
+show("as before      ",run(**b)); show("32 draws       ",run(**{**b,'M':32})); show("other draws    ",run(**{**b,'seed':6}))
+show("variation .01  ",run(**{**b,'sig':.01})); show("viscosity x100 ",run(**{**b,'nu':.1}))
+s2=src.replace("vis=nu*","vis=0*nu*"); exec(s2)
+show("clock: hand-over only, seed 5",run(**b)); show("clock: hand-over only, seed 6",run(**{**b,'seed':6}))

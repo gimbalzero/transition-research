@@ -1,0 +1,39 @@
+"""Does 'a shear that feeds swirls too well is eaten by them' keep every draw finite?  Made-up shear, made-up draws of the varying part,
+one wave, one level of label.  Shear profile is GIVEN, nothing is stepped in time, no flow constant is formed."""
+import io,contextlib,numpy as np,scipy.linalg as sl
+src=open('checks.py').read().split("kap,nu=1.3,1e-3")[0]; exec(src)
+trsyl=sl.get_lapack_funcs('trsyl',(np.eye(2)+0j,))
+def run(kx,kz,sig,nu,M=16,a0=1e-3,it=60,seed=5):
+    g=np.random.default_rng(seed); kap=np.hypot(kx,kz); U0=np.array([y,np.ones(Nq),np.zeros(Nq)]); D=[]
+    for m in range(M//2):
+        a=g.normal(size=(2,4))*np.array([1,.7,.5,.35])*sig/np.sqrt(1.735/2)
+        for s in (1,-1):
+            gx,gz=s*prof(a[0]),s*prof(a[1]); Vx,Vz=U0+gx,gz
+            A,Li=linop(kap,(kx*Vx+kz*Vz)/kap,(kz*Vx-kx*Vz)/kap,nu); T,Z=sl.schur(A,output='complex')
+            ga,gb=(kx*gx+kz*gz)/kap,(kz*gx-kx*gz)/kap; E=np.sum(wq*(gx[0]**2+gz[0]**2)); vis=nu*np.sum(wq*(gx[1]**2+gz[1]**2))
+            Wa=ip(1j*ph[:,1]/kap,ph[:,0],ga[1]); Wb=ip(ch[:,0],ph[:,0],gb[1])
+            W=np.zeros((2*n,2*n),complex); W[:n,:n]=Wa; W[n:,:n]=Wb; W=Li@W@Li.T         # work = -Re sum W_ij R_ij
+            D.append((T,Z,W,E,vis,2*np.linalg.eigvals(A).real.max()))
+    R=a0*np.eye(2*n)/(2*n)+0j; hist=[]
+    I=np.eye(2*n)
+    for i in range(it):
+        num=0; den=0; rs=[]; mx=0
+        for T,Z,W,E,vis,l2 in D:
+            Q=Z.conj().T@R@Z; Wt=Z.T@W@Z.conj()
+            def f(r):
+                X,sc,_=trsyl(T-r/2*I,T-r/2*I,-r*Q,tranb='C'); X=X/sc; return X,(-(Wt*X).sum().real+vis)/E
+            lo=max(l2,0)*(1+1e-9)+1e-7; hi=max(1.,2*lo)
+            while f(hi)[1]>hi: hi*=2
+            if f(lo)[1]<=lo: r=0;              # nothing removes this draw
+            else:
+                for _ in range(26):
+                    mid=np.sqrt(lo*hi); lo,hi=(mid,hi) if f(mid)[1]>mid else (lo,mid)
+                r=np.sqrt(lo*hi); X,_w=f(r); num=num+r*(Z@X@Z.conj().T); den+=r; mx=max(mx,np.trace(X).real)
+            rs.append(r)
+        R=num/den; hist.append(np.trace(R).real)
+    un=sum(d[5]>0 for d in D); return hist,mx,un,rs
+for sig in (.25,.5):
+  for k in ((1.,1.),(.5,1.5)):
+    for a0 in (1e-4,1e-1):
+      h,mx,un,rs=run(*k,sig,1e-3,a0=a0)
+      print(f"variation {sig} wave {k} start {a0}: draws that would grow for ever {un}/16; swirl energy after 1,10,30,60 passes "+" ".join(f"{h[i]:.2e}" for i in (0,9,29,59))+f"; largest in one draw {mx:.2e}; never removed {sum(r==0 for r in rs)}",flush=True)

@@ -1,0 +1,7 @@
+as before      : energy after 10,40 passes 1.79e+00 1.70e+00; grow for ever 1/16; never removed 0
+32 draws       : energy after 10,40 passes 1.10e+00 1.05e+00; grow for ever 1/32; never removed 0
+other draws    : energy after 10,40 passes 3.13e-10 1.88e-56; grow for ever 0/16; never removed 0
+variation .01  : energy after 10,40 passes 2.39e-01 9.15e-32; grow for ever 0/16; never removed 0
+viscosity x100 : energy after 10,40 passes 2.33e-08 9.83e-26; grow for ever 0/16; never removed 0
+clock: hand-over only, seed 5: energy after 10,40 passes 1.79e+00 1.70e+00; grow for ever 1/16; never removed 0
+clock: hand-over only, seed 6: energy after 10,40 passes 3.13e-10 1.88e-56; grow for ever 0/16; never removed 0
