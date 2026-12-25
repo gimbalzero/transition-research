@@ -1375,6 +1375,22 @@
    "read_in_full": 3,
    "report": "reports/turbmom_ops/prior_art_reports/rapid_entropy_closure_after.md",
    "second_check": null
+  },
+  {
+   "item": "v2-least-change-survivors",
+   "title": "Survivors in the three-swirl memory limited to present averages by the least change in energy (form 1c), with exact shear and rotation in the memory",
+   "rating": "N2",
+   "confidence": "medium",
+   "nearest": "Bowman, Krommes & Ottaviani 1993, realizable Markovian closure; the map itself is published (Alfonsi & Jourdain 2025)",
+   "difference": "exact shear propagator with survivors bounded by a Wasserstein projection instead of clipped damping; the map is not new, its use in a closure was not found",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-25",
+   "commit": "f5dc9c0",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "report": "reports/turbmom_ops/prior_art_reports/exact_motion_1c_before.md",
+   "second_check": null
   }
  ],
  "owed": [
