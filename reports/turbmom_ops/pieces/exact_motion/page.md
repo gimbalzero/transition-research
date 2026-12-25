@@ -18,8 +18,9 @@ It is first order in L, so L or -L makes it negative. No loss of grip g helps, u
 R_1 goes negative as soon as exp(-πh/2ω) > 1/(N-1). So h must be of the order of the rate of pushing, or larger. This is a scalar picture of the judge's case "energy in the largest waves, no main flow" (-1.7). **So the
 trouble isn't shear. It is a correlation that lasts longer than the motion it is made of.**
 
-**C. Independent random copies (random coupling): safe and exact in L, but short.** There G is the true response of the model, so the drain by *all* swirls, the big ones that only carry included, ends the memory. Known (Kraichnan); our archive has 2.6 to
-5.6 times too fast. I give no proof that every model with random copies must do so.
+**C. Independent random copies: safe and exact in L, but the memory isn't ours to choose.** *Class: each swirl obeys du_k/dt = L u_k - ∫η_k(t,s) u_k(s) ds + f_k, f Gaussian and independent of u's start, one common T for the three members.* Reading the drain off T
+gives η_k(t,s) = Σ b b G_p C_q, and G_k must be the response to exactly this η_k. That is Kraichnan's direct-interaction theory, with nothing left to choose except couplings that change in time, and these can only shorten T. The drain counts all swirls, the big ones that only carry
+included, so the memory is short. More hidden variables don't help as long as the model stays in this class. A structural argument, not a theorem; our archive has 2.6 to 5.6 times too fast.
 
 **What A and B have in common.** The best guess of the motion now from the motion then can't have more energy than there is now. For any pair of times, exactly:
  **C_k(t,s) R_k(s)^-1 C_k(t,s)^H <= R_k(t), that is G_k(t,s) R_k(s) G_k(t,s)^H <= R_k(t).**
@@ -38,10 +39,17 @@ In words: *no correlation coefficient between now and then exceeds one.* Both fo
 
 ## Known from outside (abstracts and search results only, no paper read yet)
 Bowman, Krommes & Ottaviani (1993): the classical closure with waves can go negative, and the cause is the relation between C, G and R. Their cure ties damping to the drain. Bowman & Krommes (1997): the test-field model can fail with waves too. A later review says no
-version is both guaranteed and inhomogeneous. So diagnosis A is **not new**. The clipping rule below: novelty unchecked.
+version is both guaranteed and inhomogeneous. So diagnosis A is **not new**. The clipping rule below: novelty being checked.
+
+## Known from our own archive (found after the first push; the first version of this page missed it)
+- [DERIV_LRA_T](../../first_principles/DERIV_LRA_T.md) 9.21.2 already states the conflict as a trilemma: energy per triad, guaranteed averages, Kaneda's memory; pick two. It gives an argument, not a theorem. New here: A and B as explicit counterexamples, B without any main flow, and
+ the common cause.
+- **9.12 step 3 is a close relative of route 1**: a clip of the growing part of the memory's rate, measured with R. The judge called it unsound for its purpose (measuring another assumption): *it can delete transient growth, which is what the main flow does.* Route 1 limits the
+ accumulated coefficient, not the rate, and lets R's own history in, so exact linear motion alone is never clipped. In a **steady** state the difference shrinks: every growth of G R G^H beyond R is removed there too. The objection therefore stands against route 1 in steady wall
+ flow, until shown harmless.
 
 ## Routes (different physical claims)
-1. **No coefficient above one** (made here). G follows exact motion and piece 1's fading. Where a correlation coefficient between now and then would pass one, it is held at one; nothing else changes. *A correlation can't outlive the motion it is made of.*
+1. **No coefficient above one** (this form made here; relative in the archive, see above). G follows exact motion and piece 1's fading. Where a correlation coefficient between now and then would pass one, it is held at one; nothing else changes. *A correlation can't outlive the motion it is made of.*
 2. **The published cure,** with matrices: C = R^1/2 K R^1/2, K's damping = the full drain. Expected: guaranteed, but forgets by carrying.
 3. **Carried together:** the same big swirl carries all three partners, so its effect on T cancels. Needs T on all triads as an unknown; expensive for all pieces.
 
@@ -75,3 +83,16 @@ Cases: round and one-component starts, each with stretching/turning 0.3/0, 1/0, 
 - *Prediction:* M1 to M3 hold; **M4 fails** with main flow, because the box's own fading is weak and big waves are emptied fast. If so, the rule isn't a guard that rarely acts. It is then a claim about memory itself, belongs to piece 1 as much as to this one, and is not called solved.
 
 **Left out of test 2, openly:** moving wave vectors, viscosity, a steady state, walls, a wide range of sizes. They are test 3, if route 1 survives M1 and M2.
+
+---
+## Result of test 1
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_conflict.py`.
+
+| Mark | Result |
+|---|---|
+| 1a. Present state alone goes negative at first order in L | holds. First tried at turning 0.002, where the two signs differ by 5%; the log is at 1e-4 (0.3%) |
+| 1b. N waves alike: formula right, negative without main flow | holds: -0.80 for N = 10 without fading, -0.67 with h = 0.1 ω |
+| 1c. Route 1 in that model | **FAILS as fixed.** N = 3 and 10 are clean; for N = 100 the lowest value goes -1e-3, -2e-4, -6e-5, -4e-6 (h = 0) and -7e-4, -2e-4, -3e-5, -1e-5 with the step: towards zero, but not threefold each time |
+
+The fourth step was added after three were seen. Reading: the negative rest is an error of the time step, not of the rule, but the order of convergence is uneven, as the square-root law would suggest.

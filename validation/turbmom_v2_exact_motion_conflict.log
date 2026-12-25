@@ -1,0 +1,13 @@
+(1a) energy balance of k: sum of b's = 1.1e-16
+     exchange along the empty direction, turning 0: 4.6e-17
+     turning +-1e-4: 2.0414e-06 -2.0465e-06   +-2e-4: 4.0776e-06 -4.0982e-06
+(1b, 1c) all energy in one of N waves that exchange alike, no main flow
+     N   3, h/omega 0.0: without the rule lowest -0.3333 (formula -0.3333, largest gap 3.3e-05); route 1 lowest at four steps  0.0e+00  0.0e+00  0.0e+00  0.0e+00
+     N   3, h/omega 0.1: without the rule lowest -0.2364 (formula -0.2364, largest gap 1.4e-05); route 1 lowest at four steps  0.0e+00  0.0e+00  0.0e+00  0.0e+00
+     N  10, h/omega 0.0: without the rule lowest -0.8000 (formula -0.8000, largest gap 4.5e-05); route 1 lowest at four steps -3.8e-05  0.0e+00  0.0e+00  0.0e+00
+     N  10, h/omega 0.1: without the rule lowest -0.6692 (formula -0.6692, largest gap 1.9e-05); route 1 lowest at four steps  0.0e+00  0.0e+00  0.0e+00  0.0e+00
+     N 100, h/omega 0.0: without the rule lowest -0.9800 (formula -0.9800, largest gap 5.0e-05); route 1 lowest at four steps -1.0e-03 -1.8e-04 -6.0e-05 -4.0e-06
+     N 100, h/omega 0.1: without the rule lowest -0.8361 (formula -0.8361, largest gap 2.1e-05); route 1 lowest at four steps -6.6e-04 -2.0e-04 -3.2e-05 -1.3e-05
+(1a) present state alone: first-order exchange out of an empty direction, sign follows the turning: holds
+(1b) correlation kept: time stepping agrees with the formula, negative for N = 10: holds
+(1c) route 1: never negative, or shrinking threefold per halving: FAILS
