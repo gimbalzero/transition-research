@@ -26,6 +26,15 @@ Checked on made-up matrices of size 3 to 8, 0 to 5 motions cut (a6 in `validatio
 
 *So every cut motion is a combination of motions that S and R already contain.* That decides the wall behaviour below. **Its limit:** for finitely many cuts with T away from 0 and 1. For endlessly many the inverse has no bound, and smoothness could be lost in the sum.
 
+**The map is published mathematics, not ours.** Alfonsi & Jourdain 2025 ([arXiv 2506.23981](https://arxiv.org/abs/2506.23981), proposition 4.7; read in part) project one Gaussian onto those dominated by another, least mean square change: for covariances A and B the result is O D O* A O D O*, O orthogonal,
+D = diag(min(1, sqrt((O*BO)_ii/(O*AO)_ii))), **if** that is <= B; the energy moved is the sum of (sqrt((O*AO)_ii) - sqrt((O*BO)_ii))² over the cut ones. That is the rule here with A = S, B = R. *That it is the same, and its use here, are ours; whether its use in a closure is new isn't settled* (`prior_art_reports/exact_motion_1c_before.md`, coordinator's branch).
+- *The same map:* diagonalise T by turning F within the cut motions; with the uncut motions beside it that is O, and M = O D O*. T S_F T = R_F gives t_i² = (O*RO)_ii/(O*SO)_ii. For an uncut unit motion u, M u = u, so u.S u <= u.R u and the smaller number is 1.
+- *Hermitian matrices, any size, proved here in two lines.* Write s_i, r_i for the diagonals of O*SO and O*RO, d_i = min(1, sqrt(r_i/s_i)), Λ = O (D^-1 - 1) O* >= 0. For any M' with M' S M'^H <= R the energy moved is at least its least over all M' of [energy moved + tr Λ (M' S M'^H - R)], which is reached at (1 + Λ)^-1 = O D O* and equals
+ the sum of s_i (1 - d_i) - r_i (1/d_i - 1), that is of (sqrt(s_i) - sqrt(r_i))² over the cut ones. O D O* moves just that much, so if it is allowed, none moves less. Nothing in this needs real numbers. (For d_i > 0; r_i = 0 as a limit. That such an O exists is their result for real matrices, and for Hermitian ones follows by writing n complex
+ numbers as 2n real ones, since the projected covariance is unique.)
+- Checked: 16 Hermitian pairs of size 2 to 8, a7 in the same script (added now, line 1e-4).
+- *What it brings between walls:* a **certificate**: any O can be tested by one matrix inequality, however it was found. Their paper names a projected gradient program for the projection; that part I haven't read. *What it doesn't:* a closed form for O, or endlessly many motions; their results are for finite size.
+
 **How to find F.** One motion: a root in t, as now. Several: no closed form known. A way, not tried: start with F = 0; add the motions where S - R is positive on what M leaves; solve the small problem; drop what isn't needed; repeat. Each round costs p N² for p cut motions, if S and R are applied and not factorised. Whether p stays small between walls
 isn't known, and everything in section 4 hangs on it.
 

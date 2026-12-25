@@ -263,7 +263,7 @@ The judge found that form 1b first fixes which survivors are allowed and only th
 
 **In one sentence.** *What survives of a swirl's earlier motion is changed as little as possible in energy, so that no more of it is left than there is motion now.*
 
-**The map.** S = survivors, R = averages now. Moving S by M costs the energy tr (1 - M) S (1 - M)^H. Least cost with M S M^H <= R. With a multiplier Λ >= 0 for the demand:
+**The map** (*known mathematics, found after this was written:* Alfonsi & Jourdain 2025, arXiv 2506.23981; comparison in [walls.md](walls.md), section 2)**.** S = survivors, R = averages now. Moving S by M costs the energy tr (1 - M) S (1 - M)^H. Least cost with M S M^H <= R. With a multiplier Λ >= 0 for the demand:
  M = (1 + Λ)^-1, Λ (R - M S M) = 0, or as one problem **M minimises tr(S M) + tr(R M^-1) over 0 < M <= 1.** It is convex, so there is one least value; for full-range R or S there is one M.
 - **M <= 1 and M = M^H >= 0 come out,** they aren't put in. No amplification, and what is cut is cut on both sides.
 - **Any matrix size.** Let F be an orthonormal basis of the directions that are cut, S_F = F^H S F, R_F = F^H R F. Then

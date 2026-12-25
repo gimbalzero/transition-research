@@ -34,7 +34,7 @@ Between walls: [walls.md](walls.md).
 **(6) The cap.** At every t, for every k and t': **S_k(t, t') <= R_k(t)**, held with the least change in energy. With F an orthonormal basis of the motions f for which S f = R f, D = the rate of change of S without m, and Ṙ = dR_k/dt from (1):
  m = F λ F^H, λ >= 0, λ S_F + S_F λ - F^H (D - Ṙ) F >= 0, and λ times that is zero (S_F = F^H S F). One direction: m = (y/2) f f^H, y = max(0, f.(D - Ṙ) f)/(f.S f). No such motion: m = 0.
  At birth S = R, so F is all motions.
- *The same over a finite step:* G -> M G with M the least of tr(S M) + tr(R M^-1) over 0 < M <= 1.
+ *The same over a finite step:* G -> M G with M the least of tr(S M) + tr(R M^-1) over 0 < M <= 1. This map is known: the projection of Alfonsi & Jourdain 2025 (arXiv 2506.23981), see [walls.md](walls.md), section 2.
 
 In a flow whose shape doesn't change k moves for ever; "steady" then means steady in the frame of the net, or growth with fixed shape.
 

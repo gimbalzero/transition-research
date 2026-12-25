@@ -16,4 +16,6 @@ a4. a direction that runs empty: M f falls as the root of what is left          
 a5. the equation without a step: dG/dt = (L - h - m) G, m = (y/2) f f^H, miss halves                         holds
 cut directions in 12 states of size 3, 6, 8: 2 1 1 0 2 0 3 4 4 3 3 5
 a6. F = (S F T - R F) [(1 - T) S_F T]^-1, 1e-4                                                               holds
+published formula in the eigenvectors of M, 16 Hermitian pairs: map 1e-15, room missed 9e-16, energy moved 8e-16
+a7. form 1c's map is the published one, Hermitian case included, 1e-4                                        holds
 all hold

@@ -89,4 +89,15 @@ for n in (3, 6, 8):                                                       # adde
         worst = max(worst, abs((S @ F @ T - R @ F) @ np.linalg.inv((one - T) @ SF @ T) - F).max())
 print("cut directions in 12 states of size 3, 6, 8:", *cuts)
 say("a6. F = (S F T - R F) [(1 - T) S_F T]^-1, 1e-4", worst < 1e-4)
+worst = [0.0, 0.0, 0.0]
+for n in (2, 3, 6, 8):                                                    # the published map (Alfonsi & Jourdain 2025, arXiv 2506.23981, proposition 4.7), here for complex Hermitian matrices
+    for R, S in zip(state(n, 0.1, 4), state(n, 0.1, 4)):
+        M, it = joint_any(R, S)
+        O = np.linalg.eigh(M)[1]
+        r, q = (np.diag(dag(O) @ x @ O).real for x in (R, S))
+        Mp = (O * np.minimum(1, np.sqrt(r / q))) @ dag(O)
+        cost = (np.maximum(np.sqrt(q) - np.sqrt(r), 0) ** 2).sum()
+        worst = [max(a, b) for a, b in zip(worst, (abs(Mp - M).max(), -np.linalg.eigvalsh(R - Mp @ S @ Mp)[0], abs(cost - moved(M, S))))]
+print("published formula in the eigenvectors of M, 16 Hermitian pairs: map %.0e, room missed %.0e, energy moved %.0e" % tuple(worst))
+say("a7. form 1c's map is the published one, Hermitian case included, 1e-4", max(worst) < 1e-4)
 print("all hold" if all(good) else "NOT all hold")
