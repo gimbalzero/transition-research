@@ -281,3 +281,22 @@ a5 the equation without a step, the miss halves with the step.
 **Test 4b, the box:** all 21 cases of test 2b at steps 0.1 and 0.05, marks M1 (lowest eigenvalue), M2 (energy, 1e-12) and M3 as they stand, one map per mirror pair, M1 read at step 0.05 where test 2c showed the coarse step to be at fault (one-component 0/10 and 3/10, largest waves 1/3). The share is reported beside form 1b's; **it is no mark and no reason.**
 **Test 4c, the alive test:** the two cases of test 3, marks K1 to K4 as they stand.
 *Prediction:* 4a holds; M1, M2 and M3 hold, shares below form 1b's with strong turning; in 4c K1 holds and the word is the same as form 1b's.
+
+## Result of test 3: form 1b in uniform shear
+Unjudged, screen-grade, one code, one coarse net (|k| <= 2.5), one step (0.05). Script and log: `validation/turbmom_v2_exact_motion_alive.py`. Averages over S t 30 to 40.
+
+| | Viscosity 1/100, start 0.1 | Viscosity 1/20, start 1 |
+|---|---|---|
+| K1. Lowest eigenvalue over mean energy | **holds**, -1e-15 | **holds**, -6e-16 |
+| K2. Word by B1 | **alive** | **alive** |
+| -uv/k (0.20 to 0.40) | 0.257 | 0.241 |
+| uu, vv, ww (0.52, 0.19, 0.29 measured) | 0.67, 0.16, 0.17 | **0.88, 0.07, 0.05** |
+| K3. Share of the cap, windows of 5 in S t | 9, 36, 50, 54, 41, 34, 34, 28% | 11, 36, 53, 59, 61, 57, 51, 42% |
+| k, S t 0 to 36 | 0.10 to 4.1, **still growing** | 1 to 7.5, **still growing** |
+| Loss by put-back after S t = 20 | 51%: level of k not to be quoted | 6% |
+| K4. Energy error of the exchange | 3e-16 | 4e-16; half step **not run** |
+
+- **The averages stay possible with moving wave vectors and viscosity,** where the eighth form without the cap went to -0.6 to -1.4 (Emeka, viscosity 1/100, fading summed over fewer stirrers). That is what this test could decide.
+- **My prediction of the share was wrong:** I said 15 to 40% over S t 20 to 40. The first case has 28 to 41%, the second 42 to 61%. By K3's own words the first is a result of cap and pressure fading together; **the second, above 50% in three of the four windows from S t 20 on, may be told only as a result of the cap.**
+- **Too much of the energy is in the streaks,** far too much at 1/20. The energy mark of the band was only for -uv/k, so nothing fails by it, but a flow with uu 0.88 isn't sheared turbulence as measured. Whether the form, the cap or the small net does it isn't separated.
+- "Alive" doesn't tell memories apart (ruling on that program). Nothing is steady; nothing about walls.
