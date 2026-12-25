@@ -1,0 +1,47 @@
+check: wear of the source, this program 2.75382539, first program 2.75382539
+check: wear of the source, this program 4.52655872, first program 4.52655872
+kicks carry; degree 4, 2^14 points, draw 1, 98 shapes, smallest l 0.001
+   form C norm 0: equation missed by 6.3%; relation along its source 0.263 to 1.390 (0 <= 0); flux 0.2912;  Ko: W1 1.530, W2 2.207, W3 1.390
+   form C norm 1: equation missed by 3.6%; relation along its source 0.263 to 1.395 (0 <= 0); flux 0.2928;  Ko: W1 1.525, W2 2.199, W3 1.385
+   form A: equation missed by 13.0%; theta 0.254 to 0.831 (0 <= 0), theta(1,1,1) 0.238; flux 0.1976;  Ko: V1 1.827, V2 2.635, V3 2.115
+kicks carry; degree 4, 2^14 points, draw 2, 98 shapes, smallest l 0.001
+   form C norm 0: equation missed by 5.4%; relation along its source 0.259 to 1.393 (0 <= 0); flux 0.2924;  Ko: W1 1.527, W2 2.203, W3 1.388
+   form C norm 1: equation missed by 3.8%; relation along its source 0.258 to 1.384 (0 <= 0); flux 0.2934;  Ko: W1 1.522, W2 2.195, W3 1.383
+   form A: equation missed by 13.7%; theta 0.247 to 0.824 (0 <= 0), theta(1,1,1) 0.231; flux 0.1978;  Ko: V1 1.808, V2 2.607, V3 2.112
+kicks carry; degree 3, 2^14 points, draw 1, 98 shapes, smallest l 0.001
+   form C norm 0: equation missed by 9.2%; relation along its source 0.263 to 1.390 (0 <= 0); flux 0.2879;  Ko: W1 1.538, W2 2.218, W3 1.397
+   form C norm 1: equation missed by 7.3%; relation along its source 0.267 to 1.298 (0 <= 0); flux 0.2920;  Ko: W1 1.521, W2 2.194, W3 1.382
+   form A: equation missed by 17.8%; theta 0.266 to 0.731 (0 <= 0), theta(1,1,1) 0.246; flux 0.1958;  Ko: V1 1.857, V2 2.679, V3 2.124
+kicks carry; degree 5, 2^13 points, draw 3, 162 shapes, smallest l 0.001
+   form C norm 0: equation missed by 4.5%; relation along its source 0.255 to 1.398 (0 <= 0); flux 0.2843;  Ko: W1 1.552, W2 2.238, W3 1.410
+   form C norm 1: equation missed by 2.3%; relation along its source 0.255 to 1.373 (0 <= 0); flux 0.2853;  Ko: W1 1.564, W2 2.255, W3 1.421
+   form A: equation missed by 12.7%; theta 0.252 to 0.855 (0 <= 0), theta(1,1,1) 0.240; flux 0.1942;  Ko: V1 1.853, V2 2.672, V3 2.125
+kicks carry; degree 4, 2^14 points, draw 1, 98 shapes, smallest l 0.0001
+   form C norm 0: equation missed by 6.5%; relation along its source 0.262 to 1.373 (0 <= 0); flux 0.2860;  Ko: W1 1.546, W2 2.230, W3 1.405
+   form C norm 1: equation missed by 3.5%; relation along its source 0.261 to 1.385 (0 <= 0); flux 0.2873;  Ko: W1 1.543, W2 2.225, W3 1.401
+   form A: equation missed by 12.3%; theta 0.250 to 0.829 (0 <= 0), theta(1,1,1) 0.234; flux 0.1949;  Ko: V1 1.833, V2 2.644, V3 2.127
+kicks carry; degree 5, 2^15 points, draw 3, 162 shapes, smallest l 0.001
+   form C norm 0: equation missed by 5.4%; relation along its source 0.253 to 1.516 (0 <= 0); flux 0.2906;  Ko: W1 1.534, W2 2.213, W3 1.394
+   form C norm 1: equation missed by 2.3%; relation along its source 0.255 to 1.493 (0 <= 0); flux 0.2923;  Ko: W1 1.543, W2 2.225, W3 1.402
+   form C, relation over source by shape (p, q: value): 1.00, 0.005: 0.59; 0.99, 0.006: 0.58; 0.99, 0.009: 0.57; 0.99, 0.012: 0.56; 0.98, 0.016: 0.55; 0.98, 0.021: 0.55; 0.97, 0.029: 0.56; 0.96, 0.040: 0.56; 0.95, 0.054: 0.57; 0.93, 0.073: 0.59; 0.90, 0.099: 0.60; 0.87, 0.135: 0.62; 0.82, 0.183: 0.65; 0.75, 0.249: 0.70; 0.67, 0.338: 0.75; 0.55, 0.460: 0.79; 0.63, 0.625: 0.36; 0.85, 0.849: 0.26
+   form A: equation missed by 12.2%; theta 0.252 to 0.822 (0 <= 0), theta(1,1,1) 0.239; flux 0.1970;  Ko: V1 1.834, V2 2.645, V3 2.121
+kicks carry and stretch; degree 4, 2^14 points, draw 1, 98 shapes, smallest l 0.001
+   form D norm 0: equation missed by 60.8%; relation along its source -0.008 to 0.953 (7 <= 0); flux 0.0621;  Ko: W1 4.447, W2 6.414, W3 4.040
+   form D norm 1: equation missed by 36.9%; relation along its source -0.019 to 0.896 (2 <= 0); flux 0.1050;  Ko: W1 3.205, W2 4.622, W3 2.912
+   form B: equation missed by 90.8%; theta -0.009 to 0.325 (34 <= 0), theta(1,1,1) 0.084; flux 0.0194;  Ko: V1 6.071, V2 8.756, V3 5.702
+kicks carry and stretch; degree 4, 2^14 points, draw 2, 98 shapes, smallest l 0.001
+   form D norm 0: equation missed by 60.2%; relation along its source -0.018 to 0.669 (8 <= 0); flux 0.0808;  Ko: W1 3.398, W2 4.901, W3 3.087
+   form D norm 1: equation missed by 33.7%; relation along its source -0.039 to 1.165 (4 <= 0); flux 0.0873;  Ko: W1 3.826, W2 5.517, W3 3.476
+   form B: equation missed by 81.9%; theta -0.005 to 0.124 (18 <= 0), theta(1,1,1) 0.115; flux 0.0261;  Ko: V1 5.519, V2 7.959, V3 4.621
+kicks carry and stretch; degree 3, 2^14 points, draw 1, 98 shapes, smallest l 0.001
+   form D norm 0: equation missed by 61.4%; relation along its source -0.008 to 0.931 (3 <= 0); flux 0.0616;  Ko: W1 4.431, W2 6.391, W3 4.026
+   form D norm 1: equation missed by 37.5%; relation along its source -0.018 to 0.957 (2 <= 0); flux 0.1066;  Ko: W1 3.131, W2 4.516, W3 2.845
+   form B: equation missed by 97.0%; theta -0.016 to 0.077 (69 <= 0), theta(1,1,1) 0.078; flux 0.0068;  Ko: V1 11.868, V2 17.117, V3 7.802
+kicks carry and stretch; degree 5, 2^13 points, draw 3, 162 shapes, smallest l 0.001
+   form D norm 0: equation missed by 66.9%; relation along its source -0.048 to 1.057 (36 <= 0); flux 0.0254;  Ko: W1 8.221, W2 11.857, W3 7.469
+   form D norm 1: equation missed by 49.7%; relation along its source -0.014 to 0.562 (11 <= 0); flux 0.0753;  Ko: W1 3.454, W2 4.982, W3 3.139
+   form B: equation missed by 74.3%; theta -0.017 to 0.674 (27 <= 0), theta(1,1,1) 0.144; flux 0.0233;  Ko: V1 6.427, V2 9.269, V3 9.509
+kicks carry and stretch; degree 4, 2^14 points, draw 1, 98 shapes, smallest l 0.0001
+   form D norm 0: equation missed by 35.6%; relation along its source 0.095 to 1.012 (0 <= 0); flux 0.0828;  Ko: W1 4.052, W2 5.844, W3 3.681
+   form D norm 1: equation missed by 16.1%; relation along its source 0.111 to 1.148 (0 <= 0); flux 0.1015;  Ko: W1 3.667, W2 5.289, W3 3.332
+   form B: equation missed by 43.3%; theta 0.055 to 0.543 (0 <= 0), theta(1,1,1) 0.110; flux 0.0645;  Ko: V1 2.984, V2 4.304, V3 3.911

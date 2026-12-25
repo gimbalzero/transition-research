@@ -52,6 +52,9 @@ Checks of the program: (a) theta = 1/(mu_k+mu_p+mu_q), mu = lambda [∫_0^k p^2 
 
 ---
 ## Results of the first computation (unjudged, screen-grade)
+> **Corrected after the second computation.** The table below used straight-line interpolation between shapes. At its kinks the shared part of a kick doesn't cancel, which adds false wear. **Its Ko values and its verdict on form B are
+> numerically unsound**; read the second computation instead. The equal-triad remark stands in this form: relation and source both vanish there by symmetry, so their ratio is a limit, not a value.
+
 Script and log `validation/turbmom_v2_shared_kick.py`, 2^14 points per shape. A longer run before it (2^16 and 2^17 points, no log kept) gave V1 1.94 to 1.98, V2 2.79 to 2.86, V3 1.95 to 2.07. A first program had a wrong energy formula; check (a) caught it (0.352 for 0.218) before any result was used.
 
 | Mark | Form A, carrying | Form B, carrying and stretching |
@@ -74,3 +77,19 @@ The life of a kick can no longer be read from a ratio at one triad. Listed befor
 **What I have already seen, so that nobody takes this for blind:** V3 = 1.95 to 2.07. W3 was thought of after that, and it lowers Ko by 0.909. I expect W1 near 2.0, W2 near 2.8, W3 near 1.8: **three misses.** The use of the run is to show whether the miss
 belongs to C1 or to the claim.
 Marks: (c) two draws and two shape grids agree within 2%, else no number is reported. (d) M has no direction in which a relation would grow. (e) Ko 1.5 to 1.7.
+
+## Results of the second computation (unjudged, screen-grade)
+Script and log `validation/turbmom_v2_shared_kick_whole.py`. The form is as fixed above. The numerics were changed three times after I had seen numbers: table; table with another coordinate; then no table, but the exact tensor form with smooth
+functions. The reason each time was drift with the grid. The tables gave W1 1.8 to 2.4 and still falling; the smooth form gives 1.53. Both programs agree to nine digits on the same points.
+
+| Mark | Form C, carrying | Form D, carrying and stretching |
+|---|---|---|
+| (c) within 2% | **holds at 2^14 points and more**: W1 1.521 to 1.546 over draws, degrees, shape sets, cutoffs and norms. One run at 2^13 points gives up to 1.564, a spread of 2.8% with it | **FAILS**: equation missed by 16 to 67%, W1 3.1 to 8.2. No number |
+| (d) no growth | relation along its source positive at every shape tried. The spectrum of M wasn't computed in the final numerics; M >= 0 is exact for carrying kicks | negative at some shapes in most runs |
+| (e) Ko 1.5 to 1.7 | **W1 1.52 to 1.55 holds. W2 2.19 to 2.23 and W3 1.38 to 1.41 fail** | none |
+
+Form A redone the same way (one time per triad): V1 1.81 to 1.86, V2 2.61 to 2.68, V3 2.11 to 2.13. **All miss.** The time is positive at every shape. The one-time equation is missed by 12 to 18% (root mean square), so these three are not converged to 2%.
+Form B: negative at many shapes in most runs, not converged.
+
+**My expectation of three misses was wrong**, because it rested on the faulty tables.
+**W1 is not chosen because it lies inside.** By argument it is the weakest of the three: under viscosity alone it gives a lone swirl a third of its true life. W3 has the best argument, and misses.
