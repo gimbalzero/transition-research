@@ -1,6 +1,6 @@
 # Piece 2: exact motion, and averages that stay possible (Celeste)
 
-**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
+**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong. Form 1b: first run failed through its arithmetic, corrected run at the end.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
 
 ## The problem in one sentence
 Find an exchange X(R) that conserves energy triad by triad, moves the three-swirl correlation T exactly as main flow, turning, pressure and viscosity move swirls, lets it last as long as piece 1 says, and never makes an energy v^H R_k v negative.
@@ -148,3 +148,17 @@ Same inequality, another way of meeting it. Allowed survivors S_c = R^1/2 min(1,
 **Test 2b** (`validation/turbmom_v2_exact_motion_least.py`): same program, cases, steps and marks M1 to M4. The cases are no longer blind: seven are known to be hard. The energy error is printed per case. M2 is read where the run stays finite.
 *Prediction:* M <= 1 cures the amplification; I put 60% on M1 holding. M4 fails again with stretching and turning together.
 **If M1 fails again, limiting pairs of times is not enough,** and I stop repairing this rule: the next route must secure all times jointly, or use more unknowns.
+
+## Result of test 2b, first run: FAILS as fixed, and the program was at fault
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_least.py`.
+- Round and one-component 1/3, where route 1 went to -3.7 and -0.02: **positive, 5e-6 and 4e-6, the same at both steps.** Share 20%.
+- **Both steps invalid (-inf):** 3/0, 3/3 and 3/10, round and one-component, and round 1/3 to 60 units. At step 0.1 only: one-component 0/10, largest waves 1/3. So M1, M2 and M4 FAIL.
+- **Cause, checked in 3/0 and 3/3:** the program computed M with S^-1/2. With energies in one wave apart by 1e4 to 1e6, M came out as large as 5e5, although M <= 1 is proven. So these runs didn't test the form.
+
+## Test 2b again, arithmetic corrected (fixed before the full run; round 3/0 and 3/3 at step 0.1 already seen: lowest 4e-14 and -1.5e-18)
+**The same map without any inverse.** For 2 x 2 matrices the solution of M S M = S_c is
+ M = (det S_c/det S)^(1/4) Z/(det Z)^(1/2), Z = adj(S)/(det S)^(1/2) + S_c/(det S_c)^(1/2).
+If rounding still makes M larger than one, it is divided by its size; how large it was is printed. Script `validation/turbmom_v2_exact_motion_least2.py`. Same cases, steps and marks. The energy error is also printed relative to the size of the
+three-swirl correlation, since large parts of it can cancel in the exchange; mark M2 itself stays as it was.
+The sentence "if M1 fails again, limiting pairs of times is not enough" now applies to this run.
