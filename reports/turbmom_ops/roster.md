@@ -122,7 +122,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Valentin** | paper test of option 2: which numbers would a rule need, and can our own simulations give them? | error budgets | neutral | done |
 | **Griselda** | collects the exact demands on any rule that a judge has upheld | exact statements and their conditions | neutral | done |
 | **Hedvig** | judge: audit of the small box run | - | neutral | done |
-| **Philippa** | round four: what is published on closures that carry real motion | literature | patient, distrusts abstracts | at work |
+| **Philippa the reader** | round four: what is published on closures that carry real motion | literature | patient, distrusts abstracts | done |
 | **Casimir** | round four: the marks, before any idea is computed | tests | neutral | at work |
 | **Rosalind** | round four: keep the streaks, derive the missing part | shear-flow dynamics | builds from what is known to live | at work |
 | **Tancred** | round four: carry a few real swirls | statistical physics | asks what is thrown away | at work |
