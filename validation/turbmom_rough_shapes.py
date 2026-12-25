@@ -147,66 +147,151 @@ def g24():
 
 
 # ---------------------------------------------------------------- Barros
-def barros():
-    for name in ("barros_p05", "barros_p15"):
-        f = load(name)
-        m, s = f["map"], f["source_statistics"]
-        n, L, P = m["n"], m["tile_um"], m["P"]
-        dx = L / n
-        qx = 2 * np.pi * np.fft.fftfreq(n, dx)[:, None]
-        qy = 2 * np.pi * np.fft.rfftfreq(n, dx)[None, :]
-        q = np.sqrt(qx**2 + qy**2)
-        weight = np.full(q.shape, 2.0)
-        weight[:, 0] = weight[:, -1] = 1.0
-        q1, qmax = 2 * np.pi / L, np.pi / dx
-        inside = (q >= q1 * (1 - 1e-9)) & (q <= qmax)
-        order = np.argsort(q[inside], kind="stable")
-        qs, wq, qx2 = q[inside][order], weight[inside][order], np.broadcast_to(qx**2, q.shape)[inside][order]
-        exps = {"ring": P - 1, "vector": P, "filter": 2 * P}
-        solved = {}
-        print(f"\n{name}: P {P}, tile {L / 1000:.0f} mm, {n} x {n}; slope with a Gaussian field, lowest wave = the tile")
-        for reading, e in exps.items():
-            w = wq * qs**e
-            es = math.sqrt(2 / math.pi) * s["k_rms"] * np.sqrt(np.cumsum(w * qx2) / np.cumsum(w))
-            top = float(es[-1])
-            if top < s["ES"]:
-                print(f"  reading '{reading}': no cut-off; the largest slope up to the 40 um limit is {top:.4f} < {s['ES']}")
+def barros_grid(f):
+    n, L = f["map"]["n"], f["map"]["tile_um"]
+    dx = L / n
+    qx = 2 * np.pi * np.fft.fftfreq(n, dx)[:, None]
+    q = np.sqrt(qx**2 + (2 * np.pi * np.fft.rfftfreq(n, dx)[None, :]) ** 2)
+    return n, L, dx, qx, q
+
+
+def exponents(P):
+    """Power per wave vector ~ q**e for each reading of the source's P."""
+    return {"ring": P - 1, "vector": P, "filter": 2 * P}
+
+
+def barros_cuts(name):
+    """Both cut-offs of each reading, from the total slope and the height that lies below 1 mm."""
+    f = load(name)
+    s, hp = f["source_statistics"], f["source_statistics_highpass_1mm"]
+    n, L, dx, qx, q = barros_grid(f)
+    q1, qmax = 2 * np.pi / L, np.pi / dx
+    weight = np.full(q.shape, 2.0)
+    weight[:, 0] = weight[:, -1] = 1.0
+    inside = (q >= q1 * (1 - 1e-9)) & (q <= qmax)
+    order = np.argsort(q[inside], kind="stable")
+    qs, wq = q[inside][order], weight[inside][order]
+    qx2 = np.broadcast_to(qx**2, q.shape)[inside][order]
+    short = np.broadcast_to(np.abs(qx) >= 2 * np.pi / f["highpass_um"] * (1 - 1e-9), q.shape)[inside][order]
+    variants = [s["k_rms"]] + ([f["k_rms_alternative"]] if "k_rms_alternative" in f else [])
+    print(f"\n{name}: P {f['map']['P']}, tile {L / 1000:.0f} mm, {n} x {n}; Gaussian field")
+    print(f"  source's own k_a / k_rms = {s['k_a'] / s['k_rms']:.3f}, high-passed {hp['k_a'] / hp['k_rms']:.3f} "
+          f"(Gaussian heights: {math.sqrt(2 / math.pi):.3f})")
+    out, fallback = {}, {}
+    for reading, e in exponents(f["map"]["P"]).items():
+        w = wq * qs**e
+        c0, c2, h0, h2 = (np.concatenate([[0.0], np.cumsum(v)]) for v in (w, w * qx2, w * short, w * qx2 * short))
+        for krms in variants:
+            label = f"reading '{reading}', k_rms {krms}"
+            want = (hp["k_rms"] / krms) ** 2
+            found = None
+            for waves in range(1, 200):
+                i0 = int(np.searchsorted(qs, waves * q1 * (1 - 1e-9)))
+                es = math.sqrt(2 / math.pi) * krms * np.sqrt((c2[i0 + 1:] - c2[i0]) / (c0[i0 + 1:] - c0[i0]))
+                k = int(np.searchsorted(es, s["ES"]))
+                if k == es.size:
+                    continue
+                i1 = i0 + 1 + k
+                frac = (h0[i1] - h0[i0]) / (c0[i1] - c0[i0])
+                if frac >= want * 0.98**2:
+                    if frac <= want * 1.02**2:
+                        found = (waves, float(qs[i1 - 1]), i0, i1)
+                    break
+            if not found:
+                # what the longest wave = the tile gives, with the shortest set by the total slope
+                es = math.sqrt(2 / math.pi) * krms * np.sqrt(c2[1:] / c0[1:])
+                k = int(np.searchsorted(es, s["ES"]))
+                print(f"  {label}: no pair of cut-offs gives slope {s['ES']} and {hp['k_rms']} um below 1 mm")
+                if k < es.size:
+                    got = krms * math.sqrt(h0[k + 1] / c0[k + 1])
+                    es_hp = math.sqrt(2 / math.pi) * krms * math.sqrt(h2[k + 1] / c0[k + 1])
+                    print(f"    longest wave = tile: high-passed k_rms {got:.2f}, slope {es_hp:.4f}")
+                    fallback[(reading, krms)] = (q1, float(qs[k]), got, es_hp)
                 continue
-            q2 = float(qs[int(np.searchsorted(es, s["ES"]))])
-            solved[reading] = q2
-            print(f"  reading '{reading}': highest wavenumber {q2 * 1000:7.2f} rad/mm, shortest wave {2 * np.pi / q2:7.1f} um")
-        for reading, q2 in solved.items():
-            nominal = reading == m["reading"]
-            amp = np.where((q >= q1 * (1 - 1e-9)) & (q <= q2 * (1 + 1e-12)), np.where(q > 0, q, 1.0) ** (exps[reading] / 2), 0.0)
-            stats = []
-            for seed in (m["tiles_seeds"] if nominal else m["tiles_seeds"][:1]):
-                ph = np.angle(np.fft.rfft2(np.random.default_rng(seed).standard_normal((n, n))))
-                spec = amp * np.exp(1j * ph)
-                z = np.fft.irfft2(spec, s=(n, n))
-                scale = s["k_rms"] / z.std()
-                z *= scale
-                zx = np.fft.irfft2(1j * qx * spec, s=(n, n)) * scale
-                ka, rms, sk, ku = moments(z)
-                npt = round(50000 / dx)
-                lines = z[:npt, (np.arange(10) * n) // 10]
-                kt = float(np.mean(lines.max(axis=0) - lines.min(axis=0)))
-                stats.append((ka, rms, kt, sk, ku, float(np.mean(np.abs(zx))), float(z.max() - z.min())))
-            ka, rms, kt, sk, ku, es, full = np.mean(stats, axis=0)
-            if nominal:
-                print(f" nominal reading '{reading}', mean of the four tiles")
-                line("k_rms (um)", rms, s["k_rms"], note="built in")
-                line("k_a (um)", ka, s["k_a"], rel=0.02, digit=0.1)
-                line("effective slope x", es, s["ES"], note="built in (sets the cut-off)")
-                line("skewness", sk, s["Sk"], absolute=0.05)
-                line("flatness", ku, s["Ku"])
-                line("k_t, mean of 10 lines 50 mm (um)", kt, s["k_t"], rel=0.10, digit=0.1)
-                line("k_t over the whole tile (um)", full)
-            else:
-                print(f" alternative '{reading}', one tile: k_a {ka:.2f}  k_t lines {kt:.1f}  Sk {sk:+.3f}  Ku {ku:.2f}  slope {es:.4f}")
-        if m["reading"] not in solved:
-            print("  MISS: the nominal reading has no solution")
-            TALLY["MISS"] += 1
-        print(f"  source's own k_a / k_rms = {s['k_a'] / s['k_rms']:.3f} (Gaussian heights: {math.sqrt(2 / math.pi):.3f})")
+            waves, q2, i0, i1 = found
+            total = c0[i1] - c0[i0]
+            es_hp = math.sqrt(2 / math.pi) * krms * math.sqrt((h2[i1] - h2[i0]) / total)
+            got = krms * math.sqrt((h0[i1] - h0[i0]) / total)
+            print(f"  {label}: longest wave {L / 1000 / waves:6.1f} mm, shortest {2 * np.pi / q2:6.1f} um; "
+                  f"high-passed k_rms {got:.2f} (table {hp['k_rms']})")
+            line(f"  high-passed slope, {reading}", es_hp, hp["ES"], rel=0.05, digit=0.01)
+            ok = abs(es_hp - hp["ES"]) <= max(0.05 * hp["ES"], 0.005)
+            out[(reading, krms)] = (waves * q1, q2, ok)
+    return out, fallback
+
+
+def barros_build(name, nominal, cuts, fallback):
+    f = load(name)
+    m, s = f["map"], f["source_statistics"]
+    n, L, dx, qx, q = barros_grid(f)
+    exps = exponents(m["P"])
+    print(f"\n{name}: surfaces built (k_rms {s['k_rms']}, cut-offs as below)")
+    if (nominal, s["k_rms"]) not in cuts and (nominal, s["k_rms"]) in fallback:
+        q1, q2, got, es_hp = fallback[(nominal, s["k_rms"])]
+        hp = f["source_statistics_highpass_1mm"]
+        print(f"  the nominal reading '{nominal}' cannot meet the 1 mm data: built with longest wave = the tile (first run's way)")
+        line("high-passed k_rms (um)", got, hp["k_rms"], rel=0.02, digit=0.1)
+        line("high-passed slope", es_hp, hp["ES"], rel=0.05, digit=0.01)
+        cuts = dict(cuts)
+        cuts[(nominal, s["k_rms"])] = (q1, q2, False)
+    for reading in exps:
+        if (reading, s["k_rms"]) not in cuts:
+            continue
+        q1, q2, _ = cuts[(reading, s["k_rms"])]
+        is_nom = reading == nominal
+        band = (q >= q1 * (1 - 1e-9)) & (q <= q2 * (1 + 1e-12))
+        amp = np.where(band, np.where(q > 0, q, 1.0) ** (exps[reading] / 2), 0.0)
+        stats = []
+        for seed in (m["tiles_seeds"] if is_nom else m["tiles_seeds"][:1]):
+            ph = np.angle(np.fft.rfft2(np.random.default_rng(seed).standard_normal((n, n))))
+            spec = amp * np.exp(1j * ph)
+            z = np.fft.irfft2(spec, s=(n, n))
+            scale = s["k_rms"] / z.std()
+            z *= scale
+            zx = np.fft.irfft2(1j * qx * spec, s=(n, n)) * scale
+            ka, rms, sk, ku = moments(z)
+            lines = z[: round(50000 / dx), (np.arange(10) * n) // 10]
+            kt = float(np.mean(lines.max(axis=0) - lines.min(axis=0)))
+            stats.append((ka, rms, kt, sk, ku, float(np.mean(np.abs(zx))), float(z.max() - z.min())))
+        ka, rms, kt, sk, ku, es, full = np.mean(stats, axis=0)
+        if is_nom:
+            print(f" nominal reading '{reading}', mean of the four tiles")
+            line("k_rms (um)", rms, s["k_rms"], note="built in")
+            line("k_a (um)", ka, s["k_a"], rel=0.02, digit=0.1)
+            line("effective slope x", es, s["ES"], note="built in (sets a cut-off)")
+            line("skewness", sk, s["Sk"], absolute=0.05)
+            line("flatness", ku, s["Ku"])
+            line("k_t, mean of 10 lines 50 mm (um)", kt, s["k_t"], rel=0.10, digit=0.1)
+            line("k_t over the whole tile (um)", full)
+        else:
+            print(f" alternative '{reading}', one tile: k_a {ka:.2f}  k_t lines {kt:.1f}  Sk {sk:+.3f}  Ku {ku:.2f}  slope {es:.4f}")
+
+
+def barros():
+    names = ("barros_p05", "barros_p15")
+    both = {n: barros_cuts(n) for n in names}
+    cuts = {n: both[n][0] for n in names}
+    main5 = {n: load(n)["source_statistics"]["k_rms"] for n in names}
+    passes = {r: sum(cuts[n][(r, main5[n])][2] for n in names if (r, main5[n]) in cuts[n]) for r in exponents(-1.0)}
+    print("\nBarros: do p05 and p15 share their cut-offs (within 10%)?  longest wave mm, shortest um")
+    for reading in exponents(-1.0):
+        for k15 in (40.4, 30.4):
+            a = cuts["barros_p05"].get((reading, main5["barros_p05"]))
+            b = cuts["barros_p15"].get((reading, k15))
+            if not (a and b):
+                print(f"  {reading:<7s} p15 k_rms {k15}: not solvable for both")
+                continue
+            same = abs(b[0] / a[0] - 1) <= 0.1 and abs(b[1] / a[1] - 1) <= 0.1
+            verdict = "PASS" if same else "MISS"
+            TALLY[verdict] += 1
+            passes[reading] += same and k15 == main5["barros_p15"]
+            print(f"  {reading:<7s} p15 k_rms {k15}: p05 {2 * np.pi / a[0] / 1000:6.1f} {2 * np.pi / a[1]:6.1f}   "
+                  f"p15 {2 * np.pi / b[0] / 1000:6.1f} {2 * np.pi / b[1]:6.1f}   {verdict}")
+    nominal = max(passes, key=lambda r: (passes[r], r == "ring"))
+    print(f"  nominal reading by the pre-set rule: '{nominal}' (tests passed: "
+          + ", ".join(f"{r} {int(v)}" for r, v in passes.items()) + ")")
+    for n in names:
+        barros_build(n, nominal, cuts[n], both[n][1])
 
 
 # ---------------------------------------------------------------- sand
@@ -340,12 +425,38 @@ def sphere_map(pts, L, dx=0.05):
     return z
 
 
+def figure4(g):
+    """Area fraction and axis ratio of the hand-traced grain outlines."""
+    out = {}
+    for frame in ("frame_px", "inner_frame_px"):
+        x0, y0, x1, y1 = g[frame]
+        xx, yy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5)
+        covered = np.zeros(xx.shape, bool)
+        for cls in ("clear", "dim"):
+            for cx, cy, a, b, t in g[cls]:
+                t = math.radians(t)
+                u = (xx - cx) * math.cos(t) + (yy - cy) * math.sin(t)
+                v = -(xx - cx) * math.sin(t) + (yy - cy) * math.cos(t)
+                covered |= (u / a) ** 2 + (v / b) ** 2 <= 1.0
+            out[(frame, cls)] = float(covered.mean())
+    ratio = float(np.median([max(a, b) / min(a, b) for _, _, a, b, _ in g["clear"]]))
+    return out, ratio
+
+
 def sand():
     f = load("sand")
     m = f["layer"]
+    areas, ratio = figure4(f["figure4"])
+    cov = areas[("frame_px", "dim")]
+    print(f"\nsand, Figure 4: {len(f['figure4']['clear'])} clear and {len(f['figure4']['dim'])} dim outlines, "
+          f"median axis ratio a/b of the clear ones {ratio:.3f}")
+    for (frame, cls), v in areas.items():
+        print(f"  coverage, {'whole photograph' if frame == 'frame_px' else 'inner frame':<17s} "
+              f"{'clear only' if cls == 'clear' else 'clear and dim':<14s} {v:.3f}")
     L = m["tile_k"]
     print(f"\nsand: one layer of spheres of diameter k on a periodic tile {L:.0f} k x {L:.0f} k (no source statistics but k)")
-    cases = [(f"nominal (rsa), seed {sd}", "rsa", m["coverage"], sd) for sd in m["seeds"]]
+    cases = [(f"nominal (rsa), seed {sd}", "rsa", cov, sd) for sd in m["seeds"]]
+    cases.append(("alternative 0.547, seed 1", "rsa", 0.547, 1))
     cases.append(("alternative dense 0.82, seed 1", "shaken", 0.82, 1))
     for label, how, cov, seed in cases:
         pts = rsa(L, cov, seed) if how == "rsa" else shaken(L, cov, seed, m["mc_sweeps"])
@@ -363,7 +474,7 @@ def sand():
         line("envelope skewness", sk)
         line("envelope slope x", slope_fd(z, L / z.shape[0], 0))
     print(" pipes: wall radius r/k, grains around one circumference at the nominal coverage, shift of r if weighed after coating")
-    h = m["coverage"] * 2 / 3
+    h = cov * 2 / 3
     for rk in (15.0, 30.6, 60.0, 126.0, 252.0):
         print(f"  r/k {rk:6.1f}: circumference {2 * np.pi * rk:8.1f} k = {2 * np.pi * rk / L:6.2f} tiles; "
               f"wall at {rk + h:7.3f} k instead of {rk:.1f} ({100 * h / rk:.2f} %)")

@@ -26,7 +26,7 @@
    "gap": "grain shape",
    "nominal": "sphere of diameter k",
    "alternatives": [
-    "prolate spheroid lying flat, b = c = k, a/b from the median axis ratio of the clear outlines in Figure 4 (the script prints it)",
+    "prolate spheroid lying flat, b = c = k, a/b = 1.30 (median of the clear outlines in Figure 4)",
     "the same with a/b = 1.43 and 1.56 (projected silica sand, arXiv:2101.11837, another sand)"
    ],
    "basis": "sieve openings 0.82 and 0.78 mm (intermediate axis) and the thickness gauge on grains resting on a plate (short axis) both give 0.8 mm, so b and c are about equal (our inference). b/a: projected axial ratio of silica sand, 0.64 (smaller) and 0.70 (larger), arXiv:2101.11837 (another sand, not Nikuradse's). Angular grains: no measurement used."
@@ -41,12 +41,11 @@
   },
   {
    "gap": "coverage (fraction of wall covered by projected grain area)",
-   "nominal": "counted in Figure 4: union area of all outlines, clear and dim, over the whole photograph (the script computes it)",
+   "nominal": "0.392, counted in Figure 4: union area of all outlines, clear and dim, over the whole photograph",
    "alternatives": [
-    "clear outlines only",
-    "the same two counts on the inner frame (edges are darker)",
-    "0.547: grains stick where they first touch wet lacquer (random sequential adsorption; jamming value 0.547069 for disks)",
-    "0.82: dense random packing of disks (2D random close packing 0.82 to 0.85)"
+    "0.319 clear outlines only; 0.407 and 0.473, the same two on the inner frame (edges are darker)",
+    "0.547: grains stick where they first touch wet lacquer (random sequential adsorption)",
+    "0.82: dense random packing of disks"
    ],
    "basis": "Figure 4, p. 47 (hand-traced outlines, about 25 grains; area fraction needs no scale). Caveat: the caption does not say the grains lie on a wall; p. 7 cites it for voids between grains"
   },
@@ -76,7 +75,7 @@
    "gap": "the plane r is counted to",
    "nominal": "the bare brass wall (diameter weighed before coating)",
    "alternatives": [
-    "diameter weighed after coating: r is the volume-equivalent radius, so the wall sits at r + coverage*(2/3)*k (spheres, t = 0) from the axis"
+    "diameter weighed after coating: r is the volume-equivalent radius, so the wall sits at r + coverage*(2/3)*k = r + 0.261 k (spheres, t = 0) from the axis"
    ],
    "basis": "p. 6 gives the water weighing for the 'drawn brass pipes'; p. 7 'After the treatment just described the pipes were ready to be measured' does not say whether the weighing is meant"
   },

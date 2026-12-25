@@ -11,13 +11,15 @@
   "tile_um": 108000.0,
   "n": 2700,
   "P": -0.5,
-  "reading": "ring",
+  "reading": "filter",
   "tiles_seeds": [
    101,
    102,
    103,
    104
-  ]
+  ],
+  "longest_wave_mm": 108.0,
+  "shortest_wave_um": 379.0
  },
  "source_statistics": {
   "k_a": 21.0,
@@ -30,24 +32,22 @@
  "gaps": [
   {
    "gap": "what P is the slope of",
-   "nominal": "ring spectrum E(k) ~ k^P (amplitude per wave vector ~ k^((P-1)/2))",
+   "nominal": "amplitude filter H = k^P, the source's recipe (power per wave vector ~ k^(2P))",
    "alternatives": [
-    "power per wave vector ~ k^P (amplitude ~ k^(P/2))",
-    "amplitude filter H = k^P, the source's recipe (power per wave vector ~ k^(2P))"
+    "ring spectrum E(k) ~ k^P",
+    "power per wave vector ~ k^P"
    ],
-   "basis": "the source says both 'transfer function, H = kappa^P' and 'obeys the imposed power-law slope power spectrum (E(kappa) ~ kappa^P)'; nominal reads E(kappa) as a ring (equally: line-scan) spectrum, the usual meaning of E(k)"
+   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): only this reading passes the 1 mm test for p15. No reading passes it for p05"
   },
   {
    "gap": "lowest wavenumber",
-   "nominal": "one wave per 108 mm tile",
-   "alternatives": [
-    "a higher cut, unknown: needed for the amplitude-filter reading of p15"
-   ],
-   "basis": "tiles of 108 mm, printed with different phases"
+   "nominal": "longest wave 108.0 mm",
+   "alternatives": [],
+   "basis": "the 1 mm data can't be met by any reading; so the tile, and the highest from the total slope"
   },
   {
    "gap": "highest wavenumber",
-   "nominal": "solved from the measured ES and k_rms (sharp circular cut)",
+   "nominal": "shortest wave 379.0 um (sharp circular cut), from the total slope and k_rms",
    "alternatives": [],
    "basis": "no cut-off stated; both numbers are measurements of the surface without flow. ES is then not a test"
   },
