@@ -105,7 +105,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
 | **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
 | **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | done |
-| **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | at work |
+| **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
 | **Cornelia** | second code for the alive test, then a ruling on it (stronger model: independent derivation of the whole program) | judge | neutral | at work |
 | **Dorothea** | rules on form 1b, the map that keeps averages possible | judge | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
