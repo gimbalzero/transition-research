@@ -1,0 +1,10 @@
+1. lap(a.grad v + v.grad a) = sum of the six terms, for general solenoidal fields: True
+2. term alone is zero when:       a uniform | a even | v uniform | streaks on streak and cross-flow | a without vorticity, any v
+   a carries source of v       False | False | True | True | False
+   v carries source of a       True | True | False | False | True
+   a deforms source of v       True | False | True | False | False
+   v deforms source of a (W)   True | True | True | True | True
+   both gradients, a.grad v    True | False | True | True | False
+   both gradients, v.grad a    True | True | True | False | False
+   same with vorticity as source True | False | True | False | True
+3. unevenness by Taylor expansion about the source, times a.k: 4*C**2 - 2*C*r - r   against W: r

@@ -263,5 +263,42 @@ So the question of part 15 has an answer: **such a memory exists.** The zeros an
 1. **W1 to W3 were built in.** The form was made from these demands, so passing them tests the algebra and nothing else. The first real test is a number it wasn't built for: the constant of box turbulence and the answer to weak shear, in Astrid's program, run by somebody else. I haven't computed or estimated either.
 2. **It may remember too long.** Large stirrers count only by what they do unevenly, so their share falls as p⁴ E(p). If shared stretching does end the grip, W is wrong.
 3. **Main flow and rotation still aren't in the exchange.** W replaces the seventh form's fading and nothing else, so its old gap (exact linear motion together with guaranteed averages, piece 2) stays.
-4. "The form" means the lowest order. Terms with more factors p²/q² have the same zeros. Nothing here picks the first one but simplicity: **a choice, to be counted.**
+4. "The form" means the lowest order. **Corrected after the examiner's report:** I wrote that terms with more factors p²/q² are equally
+   possible. One more factor has the same zeros, but its loss is infinite for stirrers of the swirl's own size. So that choice is not free.
 5. Walls: the condition for the inverse Laplacian on each component isn't settled. A memory with partner acts on the force itself, which breaks the wall behaviour piece 3 found exact (y² becomes y). The variant with G on the other leg avoids that, but has no guarantee of possible averages yet.
+
+## 16. Is there a physical derivation of W? (by hand and algebra, unjudged)
+**Known when this was written:** the examiner's results for W (`judge/memory_form_w_examine.md`, coordinator's branch): Ko 1.56, inside the mark; skewness 0.668, a miss; weak shear with the memory held 0.23 and 0.09, both misses. So part 16 can't be called blind. Script and log: `validation/turbmom_v2_even_stirring_origin.py`.
+
+**Answer.** *Partly. W's term is an exact term of the equations, with its coefficient and a plain meaning. That this term, and only this one, ends the grip is still assumed.*
+
+**What is exact.** A solenoidal velocity is made by its sources, j = ∇²u = -curl(vorticity), through u = ∇^-2 j. Take ∇² of the momentum equation for stirrer a and swirl v together. Apart from pressure and viscosity the change of the sources is minus the sum of six cross terms (checked for general fields):
+
+| Term | Meaning | Even a: zero | Uniform v: zero | Streaks: zero | Still edge, any v |
+|---|---|---|---|---|---|
+| a·∇ ∇²v | a carries the swirl's source | no | yes | yes | no |
+| v·∇ ∇²a | the swirl carries a's source | yes | **no** | **no** | yes |
+| ∇²v·∇ a | a deforms the swirl's source | no | yes | no | no |
+| **∇²a·∇ v** | **the swirl deforms a's source** | **yes** | **yes** | **yes** | **yes** |
+| 2 ∂_j a·∇ ∂_j v | both gradients | no | yes | yes | no |
+| 2 ∂_j v·∇ ∂_j a | both gradients | yes | yes | no | no |
+
+∇^-2 of the fourth term is C[a]v of form W. No number was put in: the coefficient is one.
+**In words:** *a swirl turns and stretches the sources of the others, and so makes new motion that isn't its own. The more of it, the sooner it loses its grip.* Uniform motion deforms nothing. An even stirrer has no source to deform.
+
+**No mixture of the six does it either** (one wave p of a, one wave k of v, weights 1 to 6 in the order of the table). Along v stand (a·k)[w1 k² + w4 p² + 2 w5 k·p], along a stand (v·p)[w2 p² + w3 k² + 2 w6 k·p]. A stirrer without vorticity has p² = 0 (complex p). The still edge for every k then asks w1 = w5 = 0 and w3 = w6 = 0; uniform v asks w2 = 0. **Only w4 is left.**
+
+**Why sources and not vorticity, or something still higher?**
+- One curl lower, the same term is (curl a)·∇ v. Streaks then fade streaks: excluded.
+- Two more derivatives give one more factor p²/q²: infinite loss at equal sizes (examiner): excluded.
+- One curl higher has the first fault again, since a curl of a streak's source lies across the streak. **So within this ladder the level is fixed, but by the demands.**
+
+**What is still assumed, to be counted:**
+1. The other five terms are real changes of the swirl, and W ignores them. That carrying and even stirring cost no grip is exact for all three swirls together; that the *rest* of the five costs nothing is not shown. The demands select, they don't derive.
+2. Grip is measured by the mean square of the motion made, C^H C, and its pressure is left out. Both come from the seventh form.
+3. The still edge is an exact demand on what the exchange makes; its use on the memory is sufficient, not necessary (judge).
+
+**A second route, tried, gives something else.** Say outright that only unevenness counts: carry each source with a's velocity and gradient *at that source*, and take the rest of a·∇v. With r = p²/q² and c = p·q/q² the rest is (a·k)(4c² - r - 2cr); W has (a·k) r. Both start with the second derivative of a, but they are different forms.
+So **"only what a stirrer does unevenly" doesn't lead to W by itself.** My wording in part 15 said more than the algebra holds; the sentence about sources above is the one that fits. I didn't look at what numbers the other form gives, and it has no clean edge.
+
+**What a judge should attack first:** assumption 1. The missed skewness may be its trace: something that ends the grip is left out, or something is in that shouldn't be. I don't change the form because of it.
