@@ -121,7 +121,12 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leopold the reader** (not the Leopold of the hooks trial; the name was given twice by mistake) | second opinion on the four options after "stuck on this route", on paper | neutral reader | has made none of the forms | done |
 | **Valentin** | paper test of option 2: which numbers would a rule need, and can our own simulations give them? | error budgets | neutral | done |
 | **Griselda** | collects the exact demands on any rule that a judge has upheld | exact statements and their conditions | neutral | done |
-| **Hedvig** | judge: audit of the small box run | - | neutral | at work |
+| **Hedvig** | judge: audit of the small box run | - | neutral | done |
+| **Philippa** | round four: what is published on closures that carry real motion | literature | patient, distrusts abstracts | at work |
+| **Casimir** | round four: the marks, before any idea is computed | tests | neutral | at work |
+| **Rosalind** | round four: keep the streaks, derive the missing part | shear-flow dynamics | builds from what is known to live | at work |
+| **Tancred** | round four: carry a few real swirls | statistical physics | asks what is thrown away | at work |
+| **Leontine** | round four: motions that repeat with size, from the wall out | scaling and symmetry | wants one idea to do all the work | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

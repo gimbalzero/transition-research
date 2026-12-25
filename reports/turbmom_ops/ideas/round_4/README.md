@@ -1,0 +1,21 @@
+# Round four: another kind of equation (2026-12-25, paper only)
+
+**Why.** Version 2 so far carries averages of pairs of swirls. In our given-stirrer tests the same averages went with different exact answers (5.19 against 2.26), its joined form carries more momentum than the exact equations in the small box
+([mark: between](../v2_small_box_result.md)), and a wall solve costs days. None of this refutes it. The coordinator stops patching it and asks for a different kind of equation. The owner asked on 2026-12-25 how to go on with nothing fitted or tuned; this is the answer given.
+
+**Wanted.** One governing equation with no fitted or tuned number that carries **some real motion** (whole swirls, streaks, draws), not only averages, and gives the mean flow in 1-D from geometry, fluid and driving forces.
+Every number comes out of the exact equations, a symmetry, or the solution itself. A number that is chosen (a cut, a spacing, a count of waves, a box width) is named as a choice, with what the answer does when it moves by 1.5 either way.
+
+**Known neighbour.** The restricted nonlinear model keeps what doesn't vary along the flow exactly, and drops how the varying waves act on each other. It has nothing fitted, keeps turbulence alive, and gives a log slope constant of 0.77 against about 0.40
+(one retained wave: 0.53; hand-picked waves: 0.41, but the picking is a fit). Sources: `prior_art_reports/forced_linear_response_I10.md`, `wall_offset_before.md`, `stability.md`.
+
+| Who | Job |
+|---|---|
+| **Philippa** | prior art: what has been tried to put the dropped part back, or to carry draws, without a fitted number |
+| **Casimir** | writes the marks before any idea is computed, knowing the class only |
+| **Rosalind** | starts from the neighbour: keep the streaks, derive the missing part |
+| **Tancred** | starts from draws: carry a few real swirls, exact among themselves, and derive what stands for the rest |
+| **Leontine** | starts from the wall and the scales: a family of motions that repeats with size, each fed by the next, closed by the sameness itself |
+
+**Order.** Cards hold derivation, choices, cost, predictions in words. No card computes a mark's number before the marks are committed. Someone who grew none of the ideas tests them; an idea that fails a mark is dropped, not patched, unless the marks page says the mark
+tests only the form. No simulation, no solve of a benchmark flow, no long job. Anything above about a minute goes to the coordinator, and any simulation to the owner.
