@@ -1,0 +1,13 @@
+modes 169 of 2401 in the full box; triads 7560
+triads whose two lowest levels differ: 0  reaching beyond 2M of their level: 0
+energy made by the projected term, relative: 1.5e-17
+uniform carrying, relative error: 5.3e-16
+largest swirl on small ones: kept part / whole = 5.7e-17
+sum over levels against direct: 1.5e-16
+box with |i|,|j|<=M wholly inside K: True
+M 8 Re_tau 180: levels 5, points 8.36e+05, core hours 63; all waves 7.07e+06 points, 7.1e+01 core hours
+M 8 Re_tau 5200: levels 10, points 1.99e+07, core hours 43131; all waves 2.11e+11 points, 6.1e+07 core hours
+M 12 Re_tau 180: levels 4, points 1.50e+06, core hours 113; all waves 7.07e+06 points, 7.1e+01 core hours
+M 12 Re_tau 5200: levels 10, points 4.48e+07, core hours 97044; all waves 2.11e+11 points, 6.1e+07 core hours
+M 16 Re_tau 180: levels 4, points 2.67e+06, core hours 201; all waves 7.07e+06 points, 7.1e+01 core hours
+M 16 Re_tau 5200: levels 9, points 7.17e+07, core hours 155271; all waves 2.11e+11 points, 6.1e+07 core hours

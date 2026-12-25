@@ -1,0 +1,54 @@
+"""Algebra checks for Rosalind's card. Random fields in a periodic box; no time stepping, no flow solved."""
+import numpy as np
+rng=np.random.default_rng(1); n=12; kc=3
+f=np.fft.fftfreq(n,1/n); k=np.array(np.meshgrid(f,f,f,indexing='ij')); k2=(k**2).sum(0); k2i=np.where(k2>0,1/np.where(k2>0,k2,1),0)
+cut=(np.abs(k)<=kc).all(0)&(k2>0)
+F=lambda u:np.fft.fftn(u,axes=(-3,-2,-1))/n**3
+I=lambda u:np.fft.ifftn(u,axes=(-3,-2,-1)).real*n**3
+def P(h): return (h-k*(k*h).sum(0)*k2i)*cut
+def rnd(mask): return P(F(rng.normal(size=(3,n,n,n))))*mask
+def adv(a,b): # -P (a.grad) b
+    A=I(a); g=np.array([[I(1j*k[j]*b[i]) for j in range(3)] for i in range(3)])
+    return -P(F(np.einsum('jxyz,ijxyz->ixyz',A,g)))
+B=lambda a,b:.5*(adv(a,b)+adv(b,a))
+dot=lambda a,b:(a.conj()*b).sum().real
+curl=lambda a:1j*np.cross(k,a,axis=0)
+K_=(k[0]==0); W_=~K_
+def phi(M):
+    p=rng.choice([-1.,1.],size=(M,M,M)); q=np.empty_like(p)
+    for i in np.ndindex(M,M,M): q[i]=p[tuple(sorted(i))]
+    return q
+M=4; K=rnd(K_); u=[rnd(W_) for _ in range(M)]; ph=phi(M)
+def rhs(ph):
+    dK=(B(K,K)+sum(B(x,x) for x in u)/M)*K_
+    S=[[B(a,b) for b in u] for a in u]
+    N=[sum(ph[m,a,b]*S[a][b] for a in range(M) for b in range(M))/M*W_ for m in range(M)]
+    return dK,[2*B(K,u[m])*W_+N[m] for m in range(M)],N
+def rates(ph):
+    dK,du,N=rhs(ph)
+    e=dot(K,dK)+sum(dot(a,b) for a,b in zip(u,du))/M; h=2*(dot(curl(K),dK)+sum(dot(curl(a),b) for a,b in zip(u,du))/M)
+    s=sum(abs(dot(a,b)) for a,b in zip(u,N))/M; return e/s,h/s,N
+e,h,N=rates(ph); print(f"1  strangers: energy {e:.1e}, helicity {h:.1e} (over exchanged energy)")
+e,h,_=rates(rng.choice([-1.,1.],size=(M,M,M))); print(f"1c control, unsymmetric signs: energy {e:.1e}, helicity {h:.1e}")
+# M=1 with sign +1 is Navier-Stokes
+w=u[0]; full=B(K+w,K+w); mod=(B(K,K)+B(w,w))*K_+(2*B(K,w)+B(w,w))*W_; print(f"1b one copy minus Navier-Stokes: {np.abs(full-mod).max()/np.abs(full).max():.1e}")
+NN=B(w,w)*W_; T=[2*sum(dot(w*(k[0]==s*q),NN*(k[0]==s*q)) for s in(1,-1)) for q in range(1,kc+1)]
+print("2  dropped action, energy given to |kx|=1,2,3 over sum|.|:",np.round(np.array(T)/np.abs(T).sum(),3)," total %.1e"%(sum(T)/np.abs(T).sum()))
+L=2*B(K,w); print(f"2b restricted model, wave of |kx|=1 forced by others: {np.abs((2*B(K,w*(np.abs(k[0])!=1)))*(np.abs(k[0])==1)).max():.1e}")
+# source size: strangers against Navier-Stokes, Gaussian draws, own shape
+sh=np.where(W_,k2i,0); s1=s2=0
+for _ in range(60):
+    v=[rnd(W_)*sh for _ in range(3)]; p=phi(3)
+    s1+=np.mean([dot(B(x,x)*W_,B(x,x)*W_) for x in v]); q=sum(p[0,a,b]*B(v[a],v[b]) for a in range(3) for b in range(3))/3*W_; s2+=dot(q,q)
+print(f"3  size of first kick, strangers over Navier-Stokes, 60 draws: {s2/s1:.3f} (expected 1)")
+# stand-in carrier
+a,b=u[0],u[1]; g=adv(a,b)*W_; r=P(F(np.cross(I(curl(a)),I(b),axis=0)))*W_*-1
+nr=lambda x,y:abs(dot(x,y))/np.sqrt(dot(x,x)*dot(y,y))
+print(f"4  stand-in, carrying: energy {nr(b,g):.1e}, helicity {nr(curl(b),g):.1e};  turning: energy {nr(b,r):.1e}, helicity {nr(curl(b),r):.1e}")
+print(f"4b carrying and turning agree for own carrier: {np.abs(adv(b,b)+P(F(np.cross(I(curl(b)),I(b),axis=0)))).max()/np.abs(adv(b,b)).max():.1e}; for a stranger differ by {np.sqrt(dot(g-r,g-r)/dot(g,g)):.2f}")
+# drop triads with all three legs in an arbitrary set (mirror-symmetric)
+z=rng.random((n,n,n))<.5; z=z&np.roll(z[::-1,::-1,::-1],1,(0,1,2)); x=rnd(np.ones((n,)*3)); d=B(x,x)-B(x*z,x*z)*z
+print(f"5  drop triads inside an arbitrary set: energy {nr(x,d):.1e}, helicity {nr(curl(x),d):.1e}")
+# cost
+pts=96*65*96; steps=20000; sub=3; c=1.5e-6; H=pts*steps*sub*c/3600; Mc=16; prod=Mc**2*18/1e10
+print(f"6  one copy, all waves: {H:.0f} core h; strangers M=16: {Mc*H*(c+prod)/c:.0f}, M=8: {8*H*(c+64*18/1e10)/c:.0f}; stand-ins M=16, steps 40x shorter: {16*H*40:.0f}; history draws 200x2: {400*H:.0f}")

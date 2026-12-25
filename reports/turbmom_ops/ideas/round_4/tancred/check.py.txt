@@ -1,0 +1,71 @@
+"""Algebra checks for card.md. Random states only: no time stepping, no flow, no constant of any form."""
+import numpy as np, itertools as it
+rng=np.random.default_rng(1)
+cr=lambda *s: rng.normal(size=s)+1j*rng.normal(size=s)
+perp=lambda k,a: a-k*(k@a)/(k@k)
+def iso(a,b):
+    # rotation taking direction a to direction b: length-keeping map of the plane across a to that across b
+    a=a/np.linalg.norm(a); b=b/np.linalg.norm(b); v=np.cross(a,b); c=a@b
+    V=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]); return np.eye(3)+V+V@V/(1+c)
+# ---- Form A: graded wave net, own triads in one draw, missing triads across draws, weights n
+S=[np.array(k) for k in it.product(range(-1,2),repeat=3) if any(k)]
+S+=[2*k for k in S]
+key={tuple(k):i for i,k in enumerate(S)}; neg=[key[tuple(-k)] for k in S]
+lev=np.array([1 if max(abs(k))==1 else 2 for k in S]); n=np.where(lev==1,1.,8.)
+M=6; N=len(S)
+def state():
+    u=np.zeros((M,N,3),complex)
+    for m in range(M):
+        for i,k in enumerate(S):
+            if i<neg[i]: u[m,i]=perp(k,cr(3)); u[m,neg[i]]=u[m,i].conj()
+    return u
+trip=[]
+for i,j,l in it.combinations(range(N),3):
+    d=S[i]+S[j]+S[l]
+    if max(abs(d))<=1:
+        t=[neg[i],neg[j],neg[l]]
+        if (i,j,l)<tuple(sorted(t)): trip.append((i,j,l,d))
+own=sum(not t[3].any() for t in trip)
+cp=[(rng.permutation(M),rng.permutation(M),np.exp(2j*np.pi*rng.random(M))) for _ in trip]
+def rate(u,X=None,mask=True):
+    r=np.zeros_like(u)
+    for (i,j,l,d),(pb,pc,ph) in zip(trip,cp):
+        ks=[S[i]-d/3,S[j]-d/3,S[l]-d/3]; R=[iso(S[a].astype(float),k) for a,k in zip((i,j,l),ks)]
+        W=np.sqrt(n[[i,j,l]].max())
+        for m in range(M):
+            dr=(m,m,m) if not d.any() else (m,pb[m],pc[m])
+            f=1. if not d.any() else ph[m]
+            if X is not None: f=f*np.exp(1j*d@X)
+            a=[R[s]@u[dr[s],(i,j,l)[s]] for s in range(3)]
+            for s in range(3):
+                b,c=(s+1)%3,(s+2)%3; k=ks[s]
+                g=R[s].T@perp(k,1j*f*W*((k@a[b])*a[c]+(k@a[c])*a[b]))/n[(i,j,l)[s]]
+                r[dr[s],neg[(i,j,l)[s]]]+=g; r[dr[s],(i,j,l)[s]]+=g.conj()
+    return r
+u=state(); r=rate(u); w=n[None,:,None]
+print("A triads own/missing",own,len(trip)-own)
+print("A energy rate / gross exchange %.1e"%(abs((w*(u.conj()*r).real).sum())/(w*abs(u.conj()*r)).sum()))
+print("A largest single-draw energy rate / gross %.1e (exchange between draws, not zero)"%(max(abs((w*(u.conj()*r).real).sum((1,2))))/(w*abs(u.conj()*r)).sum()))
+print("A incompressible %.1e"%max(abs(np.einsum('mkc,kc->mk',r,np.array(S))).ravel()))
+X=np.array([.3,.7,-.4]); phs=np.exp(-1j*np.array(S)@X)[None,:,None]
+for nm,x in (("with counter-phase",X),("without",None)):
+    q=rate(u*phs,x); print("A uniform shift, %s: rel. mismatch %.1e"%(nm,np.linalg.norm(q-r*phs)/np.linalg.norm(r)))
+# ---- Form B: a child in a parent's gradient; wave vectors turn with the gradient
+A=rng.normal(size=(3,3)); A-=np.eye(3)*np.trace(A)/3      # A_ij = d_j U_i
+Om=rng.normal(size=3); v=state()[0]; dv=np.zeros_like(v)
+for i,k in enumerate(S):
+    k=k.astype(float); kd=-A.T@k
+    f=-(A@v[i])-2*np.cross(Om,v[i])
+    # keep k.v=0 while k turns: pressure removes the rest
+    dv[i]=f-k*(k@f+kd@v[i])/(k@k)
+dE=(v.conj()*dv).real.sum(); tau=np.einsum('ka,kb->ab',v,v.conj()).real
+print("B child gain + parent loss %.1e of %.2f (rotation on)"%(dE+(tau*A).sum(),abs(dE)))
+# ---- Form B: stand-in = same-time least squares + borrowed remainder
+ns=4000; a=rng.normal(size=(ns,8))@rng.normal(size=(8,8)); t=np.tanh(a@rng.normal(size=(8,8)))+rng.normal(size=(ns,8))*(1+a[:,:1]**2)
+C=np.linalg.lstsq(a,t,rcond=None)[0]; e=t-a@C
+print("B mean drain, law vs children: rel. diff %.1e"%abs(((a@C)*a).sum()/(t*a).sum()-1))
+print("B second moments, law+remainder vs children: %.1e"%(np.linalg.norm((a@C).T@(a@C)+e.T@e-t.T@t)/np.linalg.norm(t.T@t)))
+# ---- Form C: least-residual motion with u itself among the allowed directions
+D=200; u=rng.normal(size=D); Z=rng.normal(size=(D,D)); F=(Z-Z.T)@u   # any energy-keeping force
+T=np.c_[u,rng.normal(size=(D,30))]; ud=T@np.linalg.lstsq(T,F,rcond=None)[0]
+print("C energy rate / (|u||F|) %.1e ; |F|^2-|du|^2-|r|^2 rel %.1e"%(abs(u@ud)/np.linalg.norm(u)/np.linalg.norm(F),abs(F@F-ud@ud-(F-ud)@(F-ud))/(F@F)))

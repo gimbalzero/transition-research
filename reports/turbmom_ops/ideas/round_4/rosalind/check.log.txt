@@ -1,0 +1,10 @@
+1  strangers: energy -3.9e-16, helicity 1.3e-15 (over exchanged energy)
+1c control, unsymmetric signs: energy 2.6e-01, helicity -2.6e+00
+1b one copy minus Navier-Stokes: 3.5e-16
+2  dropped action, energy given to |kx|=1,2,3 over sum|.|: [ 0.5   -0.486 -0.014]  total -2.6e-16
+2b restricted model, wave of |kx|=1 forced by others: 3.1e-18
+3  size of first kick, strangers over Navier-Stokes, 60 draws: 1.007 (expected 1)
+4  stand-in, carrying: energy 1.6e-17, helicity 2.2e-02;  turning: energy 3.9e-18, helicity 3.2e-02
+4b carrying and turning agree for own carrier: 6.1e-16; for a stranger differ by 1.85
+5  drop triads inside an arbitrary set: energy 1.2e-17, helicity 0.0e+00
+6  one copy, all waves: 15 core h; strangers M=16: 313, M=8: 129; stand-ins M=16, steps 40x shorter: 9585; history draws 200x2: 5990

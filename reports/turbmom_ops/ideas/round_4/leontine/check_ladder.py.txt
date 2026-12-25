@@ -1,0 +1,67 @@
+"""Algebra checks of the wave ladder. No flow is solved, no turbulence number computed.
+K = {2^a (i,j): |i|<=M, |j|<=M, a>=0}; horizontal wave numbers only."""
+import numpy as np, itertools
+def inK(i,j,M,A):
+    for a in range(A+1):
+        s=2**a
+        if i%s or j%s: return False
+        if abs(i)<=M*s and abs(j)<=M*s: return True
+    return False
+def val(k):
+    g=np.gcd(abs(k[0]),abs(k[1]))
+    if g==0: return 99
+    a=0
+    while g%2==0: g//=2; a+=1
+    return a
+M,A=3,3; R=M*2**A
+K=[(i,j) for i in range(-R,R+1) for j in range(-R,R+1) if inK(i,j,M,A)]; S=set(K)
+bad=big=tri=0; far=0
+for k in K:
+    for p in K:
+        q=(-k[0]-p[0],-k[1]-p[1])
+        if q not in S or (0,0) in (k,p,q): continue
+        tri+=1; v=sorted(map(val,(k,p,q)))
+        if v[0]!=v[1]: bad+=1
+        L=2**v[0]
+        if max(map(abs,k+p+q))>2*M*L: big+=1
+print("modes",len(K),"of",(2*R+1)**2,"in the full box; triads",tri)
+print("triads whose two lowest levels differ:",bad," reaching beyond 2M of their level:",big)
+# exact projected nonlinear term, 2-D horizontal divergence-free random field, on K
+rng=np.random.default_rng(1); N=4*R+2
+kx=np.fft.fftfreq(N,1/N).astype(int); KX,KZ=np.meshgrid(kx,kx,indexing='ij')
+mask=np.array([[(int(a),int(b)) in S for b in kx] for a in kx])
+def rnd(m):
+    psi=np.fft.fft2(rng.normal(size=(N,N)))*m; psi[0,0]=0
+    return np.array([1j*KZ*psi,-1j*KX*psi])
+def adv(a,b):
+    A_=np.fft.ifft2(a,axes=(1,2)).real; o=[]
+    for c in b: o.append(np.fft.fft2(A_[0]*np.fft.ifft2(1j*KX*c).real+A_[1]*np.fft.ifft2(1j*KZ*c).real))
+    return np.array(o)
+def dot(a,b): return (a.conj()*b).sum().real
+u=rnd(mask); n=adv(u,u)*mask
+print("energy made by the projected term, relative: %.1e"%(dot(u,n)/np.sqrt(dot(u,u)*dot(n,n))))
+c=np.zeros_like(u); c[0,0,0]=3*N*N; c[1,0,0]=-2*N*N
+n2=adv(u+c,u+c)*mask; want=n+1j*(3*KX-2*KZ)*u
+print("uniform carrying, relative error: %.1e"%(np.abs(n2-want).max()/np.abs(want).max()))
+# a large odd swirl acts on small ones? small = modes beyond 2M of level 0
+small=mask&(np.maximum(abs(KX),abs(KZ))>2*M); one=np.zeros((N,N),bool)
+for s in(1,-1): one[s,0]=one[0,s]=True
+b=rnd(one); w=rnd(small); x=(adv(b,w)+adv(w,b))
+print("largest swirl on small ones: kept part / whole = %.1e"%(np.sqrt(dot(x*mask,x*mask)/dot(x,x))))
+# level by level evaluation equals the direct one
+V=np.array([[val((int(a),int(b))) for b in kx] for a in kx]); tot=np.zeros_like(u); mx=0
+for a in range(A+4):
+    L=2**a; odd=mask&(V==a); even=mask&(V>a)&(V<99)&(np.maximum(abs(KX),abs(KZ))<=2*M*L)
+    o,e=u*odd,u*even
+    tot+=adv(o,o)*(even|odd)+(adv(o,e)+adv(e,o))*odd
+print("sum over levels against direct: %.1e"%(np.abs(tot-n).max()/np.abs(n).max()))
+# in a box with at most M waves each way nothing is dropped
+print("box with |i|,|j|<=M wholly inside K:",all((i,j) in S for i in range(-M,M+1) for j in range(-M,M+1)))
+# cost counts
+for M_ in(8,12,16):
+  for Re,Lx,Lz,Ny in((180,4*np.pi,2*np.pi,129),(5200,8*np.pi,3*np.pi,1536)):
+    lev=max(int(np.ceil(np.log2(Lx*Re/M_/35))),int(np.ceil(np.log2(Lz*Re/M_/12))))+1
+    g=int(4.5*M_)**2; pts=lev*g*Ny; steps=30*Re/0.1
+    h=lambda P:P*steps*2e-6/3600
+    full=(3*Lx*Re/35)*(3*Lz*Re/12)*Ny
+    print("M %d Re_tau %d: levels %d, points %.2e, core hours %.0f; all waves %.2e points, %.1e core hours"%(M_,Re,lev,pts,h(pts*2.5),full,h(full)/3))
