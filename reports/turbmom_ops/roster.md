@@ -109,6 +109,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Cornelia** | second code for the alive test, then a ruling on it (stronger model: independent derivation of the whole program) | judge | neutral | done |
 | **Dorothea** | rules on form 1b, the map that keeps averages possible | judge | neutral | done |
 | **Eleonora** | examiner: exact answer to the test of given stirrers | examiner | neutral | done |
+| **Ottmar** | rules on form 1c, with an own program | judge | neutral | at work |
+| **Henrietta** | prior art near form 1c | prior art | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
