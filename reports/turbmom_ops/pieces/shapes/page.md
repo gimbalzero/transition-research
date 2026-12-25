@@ -104,7 +104,8 @@ Check 3 uses made-up swirls: it shows that the effect is there and not small as 
 
 One number for all sizes can't be right: small swirls must forget faster than large ones.
 **Loopholes.**
-- Ask it only for the region that is still in the flow at hand. Then the memory must know where vorticity is exactly zero: it jumps when a trace of vorticity appears. Close to a switch.
+- Ask it only for the region that is still in the flow at hand. (The first version called this "close to a switch". Wrong: a fading that is proportional
+  to the stirrers' vorticity vanishes there smoothly, see part 12.)
 - **Get energy conservation another way.** In the eighth form it comes from b_k + b_p + b_q = 0 and no A^H stands outside. Then only the memory itself must keep still fluid free of vorticity. Exact linear motion does, wherever the mean flow has no
   vorticity. Its fading h = C^H C does not, so the fading has to be built differently.
 - Accept vorticity made from nothing at the edge, and show that it is small in a solved layer. Not shown.
@@ -116,3 +117,20 @@ For piece 1: a demand on any memory principle: *still fluid stays still; what ha
 - **a. Forgetting acts on vorticity.** Vorticity is carried and stretched by the others; the velocity follows from it. E3 holds by itself. To be shown: energy, and no fading by uniform carrying.
 - **b. The triple correlation is the thing that fades** (eighth-form family), with a fading that keeps still fluid still.
 - **c. Two populations:** the fluid that has vorticity and the fluid that hasn't, with the share g as an extra unknown (E4). All pieces would have to carry it, so only if a and b fail.
+
+## 12. Route a, first try by hand (unjudged; written after check 3; zeros checked by algebra in the same program)
+Two fadings that see the stirrer a only through vorticity (w_a = curl a):
+- **V: C[a]v = P(w_a x v).** Following the fluid and deforming with it, this is all that changes a velocity: an exact statement (Weber, Kuz'min).
+- **S: w_a·∇v + w_v·∇a, turned back into a velocity.** What stretching and tilting do to the vorticity, being carried left out. Also exact as a rate.
+
+| Demand (no fading where the exact motion has none) | seventh form | V | S |
+|---|---|---|---|
+| Still fluid stays free of vorticity, for A **and** its partner | **no** | **yes:** w_a x v is zero where w_a is, and C is antisymmetric, so h = C^H C keeps both sets | the rate yes; its return to a velocity reaches everywhere, so h = C^H C **no** |
+| Streaks don't fade streaks | yes | **no** | yes |
+| Uniform motion isn't faded by eddies | yes | **no**: it counts small eddies being carried as forgetting | yes |
+| Uniform motion fades no eddy | yes | yes | yes |
+| Turning a plane eddy in its own plane | **no** | yes | yes |
+
+- V shows that the claim of part 10 has a real way out: energy, possible averages and a still edge can go together. But V as written fails two exact demands. Its loss also grows without end with the smallest swirls: about p^(2/3) at wave p in an endless range, by estimate.
+- S has the right zeros, also the plane turning that the seventh form and Kaneda's theory miss. It fails only through the square C^H C.
+- **Next:** S in a form where the triple correlation fades (route b), so that no partner is needed. Then the open question is the guarantee of possible averages, which is Celeste's. Not tried: whether S keeps the right constant in a box; that is a test for Astrid.

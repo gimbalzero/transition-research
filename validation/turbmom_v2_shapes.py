@@ -188,6 +188,22 @@ def exponents():
             (("mixing layer in time, random", 4, 0), ("mixing layer in time, rolls", 3, 0), ("plane wake, random", 4, 1), ("plane wake, rolls", 3, 1), ("round wake, random", 5, 2))]
 
 
+def other_fadings():
+    """what two fadings built on vorticity do to streaks, uniform motion and plane turning: zero or not"""
+    x, y, z, W, c = sp.symbols("x y z W c")
+    X = (x, y, z)
+    grad = lambda v: sp.Matrix(3, 3, lambda i, j: sp.diff(v[j], X[i]))
+    curl = lambda v: sp.Matrix([v[2].diff(y) - v[1].diff(z), v[0].diff(z) - v[2].diff(x), v[1].diff(x) - v[0].diff(y)])
+    cross = lambda a, v: curl(curl(a).cross(v))                                  # curl removes the gradient part: zero means no fading
+    stretch = lambda a, v: grad(v).T * curl(a) + grad(a).T * curl(v)
+    f, g, s = [sp.Function(n) for n in "fgs"]
+    streak = lambda h: sp.Matrix([h(y, z), 0, 0])
+    plane = sp.Matrix([s(x, y).diff(y), -s(x, y).diff(x), 0])
+    cases = {"streak on streak": (streak(f), streak(g)), "eddy on uniform motion": (plane, sp.Matrix([c, 0, 0])),
+             "uniform motion on eddy": (sp.Matrix([c, 0, 0]), plane), "turning on plane eddy": (sp.Matrix([-W * y, W * x, 0]), plane)}
+    return [(n, *(sp.simplify(F(a, v)) == sp.zeros(3, 1) for F in (cross, stretch))) for n, (a, v) in cases.items()]
+
+
 if __name__ == "__main__":
     a, b = draws_against_labels()
     print(f"1. draws against labels: largest difference {'below' if a < 1e-12 else 'ABOVE'} 1e-12; energy {'below' if b < 1e-12 else 'ABOVE'} 1e-12")
@@ -202,3 +218,6 @@ if __name__ == "__main__":
     print("5. effect of the start on S, power of delta and of x")
     for name, u, v in exponents():
         print(f"   {name:30s} {u}  {v}")
+    print("6. no fading? (page, part 12)          vorticity x swirl   change of vorticity by stretching")
+    for name, c, t in other_fadings():
+        print(f"   {name:34s} {str(c):18s}  {t}")

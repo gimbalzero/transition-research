@@ -15,3 +15,8 @@
    plane wake, random             -2  -1
    plane wake, rolls              -1  -1/2
    round wake, random             -1  -1/3
+6. no fading? (page, part 12)          vorticity x swirl   change of vorticity by stretching
+   streak on streak                   False               True
+   eddy on uniform motion             False               True
+   uniform motion on eddy             True                True
+   turning on plane eddy              True                True
