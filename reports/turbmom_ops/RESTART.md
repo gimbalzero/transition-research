@@ -11,6 +11,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Version 2 is split into six pieces with a team lead each: [pieces.md](pieces.md).** It replaces the one-at-a-time order of [order of work](ideas/v2_order_of_work.md). Four sessions build a memory principle each ([round three](ideas/round_3/README.md)).
 The owner can restart the weekly usage limit at once when it ends, so it no longer holds work back. Messages between sessions stay few. Still no simulation or long job before the equation stands.
 
+## State (2026-12-25, 06:45 UTC)
+
+- **Main line:** the eighth form with form 1c ([equation](judge/exact_motion_form_1c_derivation.md): judged sound with limits; written out on `claude/piece-exact-motion`, `pieces/exact_motion/equation.md`). Nothing fitted; 14 choices listed. Not solved near any wall; a wall solve would take 5 to 25 days as the program stands.
+- **First problem:** it misses weak shear (C1 0.245, asked 0.44 to 0.76). Shown so far: neither the stirring nor the large swirls of the test explain it; chance isn't excluded. Next: R3 ([second design](judge/weak_shear_miss_design_2.md)), run by Eleonora; its order and readings are in [pieces.md](pieces.md).
+- **On hold:** more work on the cap, the channel run, pieces 5 and 6, and a small simulation of the exact equations in the tiny box (the owner was asked on 12-25, no answer yet).
+- **Open sessions:** Ada, Celeste, Emeka (idle), Clara (idle). Main 444ed18, CI green; the nightly of about 10:12 UTC has to confirm the repair.
+- Every ruling and decision since 12-25, 02:00 UTC is in [pieces.md](pieces.md). Where the paragraphs below differ, this one holds.
+
 ## Newest (2026-12-24, 01:10 UTC)
 
 - **Version 2 now means: no fitted number, one equation for all flows** (owner; [direction](b1d/version2_direction.md)).
