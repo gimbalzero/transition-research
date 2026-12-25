@@ -1,5 +1,8 @@
 # Large swirls as main flow (2026-12-25, by hand, unjudged, no program)
 
+> **Examiner (Ebba): the demand STANDS WITH LIMITS** (`judge/counting_demand_examine.md`, coordinator's branch). Exact in both solvable cases. **May be said:** "For a Gaussian slice with negligible back-reaction, a closure's total rate of change of R must equal, to first order in Q, the average over histories of a of its total rate with
+> main flow U + a. The histories have the two-time statistics the closure itself gives the slice; R_a comes from the closure's own equation with that history." Unfair to like-sized slices in the momentum equation. Corrected below.
+
 Asked by Ada: take the kept point of [route 1](route_1_operators.md) seriously and write it as an equation. **In words:** *a small swirl can't tell the gradient of a much larger one from that of the main flow. So it moves exactly as it would in that main flow, and what we see is the average over all of them.*
 
 ## The equation
@@ -32,15 +35,16 @@ lasting straining swirls. For turning there is no gap, a round R stays round (ru
 ## What I think this is worth: a demand on every closure
 **In words.** *It must make no difference whether a large swirl is counted as main flow or as turbulence.*
 Exact for the flow itself: sort all flows by their large part a, average each group with U + a as its main flow, then average over the groups. A closure that gives another answer than when a is left inside R contradicts itself. For a thin slice of Gaussian large swirls taken out of R, to first order in the slice Q:
- **X[U, R] - X[U, R - Q] = E_a[ X[U + a, R_a] ] - X[U, R - Q],** and with a small this ties the closure's answer to more large swirls (left) to its own second-order answer to a weak main flow (right).
+ ~~X[U, R] - X[U, R - Q] = E_a[ X[U + a, R_a] ] - X[U, R - Q]~~ *Wrong as printed: the direct work of the given swirls was missing (examiner). Correct, with l_a = L_(U+a) - L_U, outside the slice:*
+ **X[U, R] = E_a[ l_a R_a + R_a l_a^H ] + E_a[ X[U + a, R_a] ].**
+ The groups are flows with the same **history** of a, not the same value now; R_a comes from the closure's own equation with that history.
 - No number, no data, no border: Q may sit at any size far above the watched one. It judges how a memory rule treats large swirls and main flow **together**, which pieces 1 and 2 have to solve anyway.
 - It fixes a rule only in that limit. How swirls of like size end each other's grip stays open.
 - Exact only for swirls so large that they outlast the small ones; the closures assume Gaussian sources, the groups aren't exactly Gaussian. Known relative, from memory and unchecked: Germano's identity between two filter widths in large-eddy simulation. Literature not searched.
 
-**Said beforehand, for whoever tests it**
-1. Kaneda's theory and our seventh and eighth forms fail: their loss counts the pressure of large swirls only, while the eighth form's main flow acts with everything, turning included.
-2. A closure whose loss is a rate that doesn't depend on direction fails too: its answer to a main flow has directions in it.
-3. For turning, the right side weakens the hand-down (known for rotating flow), so any rule that lets large swirls turn small ones for free fails.
+**~~Said beforehand, for whoever tests it~~** Three predictions stood here (Kaneda and our forms fail because they count pressure only; a rate without direction fails; free turning fails). **Withdrawn, none follows** (examiner): the seventh form does fail for turning, but because the main flow is absent from its memory; directions can average out;
+a closure blind to turning on both sides passes. *The demand tests consistency, not truth.* At lowest order it doesn't separate closures; at order slice times rest it does.
+
 **It would count against the demand itself** if the two sides differ for an exactly solvable case, for instance a carried scalar stirred white in time, where both can be written down. That case should be done first, by somebody else.
 
 ## Not done, not checked
