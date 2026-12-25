@@ -36,3 +36,23 @@ Pressure drag is inside. No turbulence, no closure. It holds where the mean prof
 5. Large R: the disturbance lives in a layer (R c)^(-1/3), so M grows as R^(1/3): local exponent 0.31 to 0.35 between R = 3000 and 10000 at 0 degrees.
 6. Numerical: two grids and two heights of the box agree within 0.1%.
 Marks 1, 3 and 6 test the program; **2, 4 and 5 could fail as physics.**
+
+---
+## 4. Outcome (after e432982c): five marks met, **mark 5 missed**
+[Script](../../../../validation/turbmom_rough_spectrum_inertia.py), `.log` beside it.
+
+| R = S/(nu k²) | 1 | 10 | 100 | 1000 | 10000 |
+|---|---|---|---|---|---|
+| M, waves across the flow (slow limit 2) | 2.11 | 2.75 | 4.47 | 8.35 | 16.8 |
+| M, 45 degrees (slow limit 1.5) | 1.54 | 1.85 | 2.83 | 5.11 | 10.1 |
+
+- Met: slow limit; start as R² (factors 95 and 98 for 100); no effect at 90 degrees; inertia always raises M; numerics.
+- **Missed: the exponent between R = 3000 and 10000 is 0.308, the mark asked 0.31 to 0.35.** What broke: I took the law for large R to have set in there. Looked at afterwards, so no evidence for a pass: the exponent goes on to 0.319, 0.327 and 0.330 per decade up to R = 10^7,
+  towards 1/3. The mark stays missed.
+
+**What it says about roughness.** In wall units R = 1/(k+)². Waves shorter than about 20 viscous lengths (R below 10) are close to slow flow; longer ones act more strongly per height and slope, but soon reach out of the straight part of the mean profile, where this kernel no longer holds.
+
+**What it doesn't say.** M is a depth, not a roughness function. By section 1 a deeper wall alone raises no drag if the cross-flow feels the same depth. The part that can raise it, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
+is where the route needs the exchange next to a smooth wall (piece 3).** Not solved here.
+
+**Not checked:** section 1 has had no independent reader, and its prior art isn't searched. A judge should see it before anyone builds on it; I don't rule on my own idea.

@@ -1,0 +1,24 @@
+M(R, theta); R = S/(nu k^2)
+       R           0         30         45         60         90
+     0.01    2.00003    1.75002    1.50001    1.25000    1.00000
+     0.10    2.00298    1.75170    1.50076    1.25019    1.00000
+     1.00    2.11189    1.82250    1.53887    1.26294    1.00000
+    10.00    2.75373    2.29818    1.85451    1.42500    1.00000
+   100.00    4.47321    3.64032    2.82728    2.03070    1.00000
+  1000.00    8.34790    6.71120    5.11251    3.53778    1.00000
+  3000.00   11.57270    9.27611    7.03309    4.82152    1.00000
+ 10000.00   16.77691   13.41975   10.14150    6.90760    1.00000
+
+marks
+1 slow limit, largest error 1.6e-05 (below 1e-3): True
+2 start as R^2, 0 deg: factor 95.4 (90 to 110): True
+2 start as R^2, 45 deg: factor 97.8 (90 to 110): True
+3 along the crests, largest error 1.5e-10 (below 1e-4): True
+4 smallest M/(1+c^2) - 1: 1.56e-06 (above 0): True
+5 exponent 0.308 (0.31 to 0.35): False
+6 grids and box heights, largest change 7.0e-07 (below 1e-3): True
+
+after the fact, no mark: exponent at 0 deg further up
+R 1e+04 to 1e+05: 0.3190   M at the upper end 34.9749, change with a finer grid 2.3e-07
+R 1e+05 to 1e+06: 0.3267   M at the upper end 74.2045, change with a finer grid 7.8e-05
+R 1e+06 to 1e+07: 0.3301   M at the upper end 158.6856, change with a finer grid 1.6e-04
