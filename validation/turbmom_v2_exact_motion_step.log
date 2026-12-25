@@ -1,0 +1,7 @@
+one memory, smaller energy falls to 1e-01: cap at work in 100% of the steps; error at steps 0.04, 0.02, 0.01, 0.005: 2.0e-03 9.8e-04 4.8e-04 2.3e-04; ratios 2.00 2.03 2.06
+one memory, smaller energy falls to 1e-04: cap at work in 57% of the steps; error at steps 0.04, 0.02, 0.01, 0.005: 1.0e-02 5.2e-03 2.5e-03 1.2e-03; ratios 1.96 2.03 2.04
+one-component  0/10 to 5: lowest  1.7e-04  1.6e-04   share   3.0%   3.1%   energy error 1e-16 2e-16
+one-component  3/10 to 5: lowest  7.7e-09  7.4e-09   share  12.7%  12.8%   energy error 9e-16 7e-16
+nearly largest 1/3  to 5: lowest  1.6e-08  1.6e-08   share  22.3%  22.1%   energy error 5e-16 5e-16
+(c1) error halves with the step: holds
+(c2) the three coarse-step cases stay non-negative, shares agree: holds

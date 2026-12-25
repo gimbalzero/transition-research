@@ -223,3 +223,22 @@ Emeka's program (`src/turbmom/v2_alive.py`, 408b2530), under a judge's check now
 - **Prediction:** K1 holds. Alive, 60%. -uv/k 0.2 to 0.3. Share 15 to 40% over S t 20 to 40, since production works against the fading there all the time.
 - *Checks before that run* (`validation/turbmom_v2_exact_motion_capped.py`): with the cap never reached the class gives the eighth form's numbers exactly; energy zero 1e-12; M <= 1 and M S M^H <= R within 1e-9; mirror waves get conjugate maps, exactly; net put back moves S with its wave; Emeka's P3 (energy gained from a streak at short time, 2%).
 - Progress is saved after every S t = 2 and a restart is shown bit-identical.
+
+## Result of test 2c: the cap has no step in it, where I could test it
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_step.py`.
+
+| Mark | Result |
+|---|---|
+| c1. Error halves with the step | **holds**: ratios 1.96 to 2.06, for an R that stays full and for one whose smaller energy dips to 1e-4 of the larger |
+| c2. The three coarse-step cases, to 5 time units | **holds**: non-negative at 0.05 and 0.025; shares 3.0 and 3.1% (0/10), 12.7 and 12.8% (3/10), 22.3 and 22.1% (largest waves 1/3) |
+
+- With one map per mirror pair the energy error is below 1e-15 in all three. That repairs the cause of the failed mark M2; the full list of test 2b was not run again with it.
+- So the negative values at step 0.1 came from the step. That turning by a full radian per step is the reason fits 0/10 and 3/10; it doesn't explain largest waves 1/3.
+- Not covered: a direction that empties completely, and the coupled system beyond 5 time units at the finest step.
+
+## Ready for test 3, not run
+Class and run: `src/turbmom/v2_capped.py`. Checks: `validation/turbmom_v2_exact_motion_capped.py`, **all hold.**
+- *Three faults found by these checks, all mine, corrected before the log:* a product of two tiny numbers underflowed when a swirl has motion in one direction only, and cost a third of the gain from a streak; my energy check let shear act while the wave vectors stood still;
+ and with moving wave vectors the base program lets a small part along the wave vector into T, at second order in the step, which makes energy. The cap now also keeps each leg across its wave vector. So with moving waves it isn't the eighth form to the last digit even where nothing is held.
+- **Time:** 0.37 s per step (net 2.5: 150 waves, 856 triads, 200 ages), 800 steps: **about 5 minutes** for the first case, on four cores, share included. Saved after every S t = 2.
+- Nothing of the test's outcome has been computed or looked at; the timing printed times only.
