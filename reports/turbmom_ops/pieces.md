@@ -48,6 +48,8 @@ support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2
 ## Needs from one piece to another (unjudged, 2026-12-25)
 - **From piece 3 (Emeka, `pieces/wall/page.md`, section 5) to 1 and 2:** close the three-swirl correlation, not the force: a memory on the receiving side breaks the exact wall behaviour. Swirls that don't vary along the stream give nothing to v and w. With weak swirls the memory becomes
   the viscous one. A steady form without a time step. **Cheapest test for a lasting state: with uniform shear and no walls the equation must grow** (R4 of the requirements).
+- **From piece 3 to 1 and 2, added 02:20 UTC:** our mean flow is a plane average, so streaks sit in R and only the exchange can let them act. Triads of one streak and two waves that vary along the stream must be able to **feed** the waves, not only scatter them: in a published reduced model
+  (Thomas et al. 2014) that is what keeps Couette flow turbulent. Emeka's route A (one driving swirl) waits for the exchange: its energy balance alone picks no size.
 - **From piece 4 (Flora, `pieces/rough/page.md`, section 4) to 1 and 2, as a question, not yet a rule:** a steady flow can be counted in the mean flow or in R. Must the answer be the same? Then a closure that knows only R at one moment may be too poor, since R can't tell a motion that never
   changes from one that forgets. Compare point 8 of Astrid's first page. The exchange also has to be written without waves along the wall.
 - **Sand grains:** 8.5 is not an input for the five sand rows; it would be an output. The brief said otherwise and was wrong.
