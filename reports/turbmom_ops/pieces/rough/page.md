@@ -1,5 +1,8 @@
 # Piece 4, rough walls: first page
 
+> **Ruled on in part, 2026-12-25** ([report](../../judge/rough_shape_proposal_gate.md)): a shape is an admissible, drag-free input, with gated shape files. Proof A holds with limits, proof B only as a statement about *all* surfaces. **Corrected after it:** the table of section 1,
+> two sentences of section 2, and the claim that four rows are "the best posed of all". Not ruled on: sections 3 to 5 and 7.
+
 Flora, 2026-12-25. Paper only, unjudged. No flow solved, no score opened, nothing compared with a target. **Seen, so declared:** the two rough-channel centres, which `b1d/SPEC.md` section 12 prints, and
 the five pipe friction values, which follow from two listed parameters (section 6). They are used nowhere below.
 
@@ -11,8 +14,8 @@ smooth wall at the same wall stress.*
 |---|---|---|---|
 | 5 pipes (sand) | grain size over radius, Re, "uniform sand grains" | **a geometry, not complete:** size yes, spacing and shape no | **yes, once the grain layer is stated.** 8.5 is not an input here; it would be an *output* |
 | 2 channels (G24) | Re_tau, k/H, k_s = 1.05 k | k_s is the source's fit to the drag of **this same surface**, in the same series of runs | **not as given:** the answer goes in with k_s. Yes, from the shape |
-| 2 grit, 2 graphite | Re_tau, k_s | k_s from the drag of the same surface at higher k+ | **no**, not even with k_s (proof B) |
-| 2 Barros | Re_tau, k_s | the same | **no**, same reason |
+| 2 grit, 2 graphite | Re_tau, k_s | k_s from the drag of the same surface at higher k+ | **not shown.** k_s is measured drag of the same surface, so a pass with it doesn't count under our goal; whether k_s could decide these rows is open. From the shape: yes, once the grit map is confirmed |
+| 2 Barros | Re_tau, k_s | the same; Re_tau also rests on a half-height taken from the facility's description | **not shown**, as above; the published shape has gaps |
 
 **Is the shape published?** Looked up for this page by a source finder; "opened" means the file or paper was read, geometry only.
 | Rows | Shape | Missing |
@@ -22,7 +25,7 @@ smooth wall at the same wall stress.*
 | 2 Barros | **in part:** Gaussian, spectrum slope, k_rms, mean slope | both cut-offs, and whether the slope is that of the filter or of the spectrum (a factor 2 in the exponent). The mean slope can replace one cut-off; one stays free |
 | 5 pipes (sand) | **in words:** sieved building sand, mean size from several hundred grains, held in lacquer, mean projection equal to the grain size on a test plate, voids between grains ([TM 1292](https://ntrs.nasa.gov/citations/19930093938), sections I.2 and I.4) | grain shape, packing density, depth of embedding |
 
-So **four of the six rows that k_s can't decide are the best posed of all, once the shape is the input.**
+So the **graphite** rows have a complete published shape, and the **grit** rows too if the deposited map is the one that was simulated.
 
 **Where I disagree with the brief and with goal.md.** They say 13 rows need the measured 8.5. For the five sand rows k is a sieve size, so nothing measured in a flow goes in. For the other eight, 8.5 is only the
 unit in which k_s is quoted. The measured thing is **k_s itself, one number per surface**. Deriving 8.5 would not free those eight rows. Only their shapes would.
@@ -30,19 +33,19 @@ unit in which k_s is quoted. The measured thing is **k_s itself, one number per 
 ## 2. Two proofs
 **A. A rule whose only roughness input is the number k_s must contain a measured constant or compute one reference wall from its shape.**
 k_s is defined by "log law with intercept B, B = 8.5, kappa = 0.4". Quote the same walls with another B and every k_s changes by the factor exp(0.4 (B - 8.5)), while no flow changes. A rule that sees only the number k_s
-gives another answer unless it knows B. It knows B by importing it, or by computing the wall that B was read from, sand, from its grains. There is no third way.
+gives another answer unless it knows B. It knows B by importing it, or by computing the wall that B was read from, sand, from its grains. (Judge: a theory could also supply B; and one computed sand wall replaces 8.5 only if it returns the line the sources used, and their lines differ.)
 
 *What this opens:* "k_s" can be read as "the size of sand with the same drag". One calculation of one sand layer then replaces 8.5 for every fully rough row quoted in k_s. R9 (no measured turbulence quantity as input)
 is still broken by k_s.
 
-**B. In the transition, k_s does not fix the answer, for any rule.**
+**B. No single function of k_s+ is right for all surfaces in the transition.**
 When k+ goes to 0 the flow around the elements is Stokes flow. The turbulence above feels only two lengths: the depth at which the mean shear seems to vanish, l_x, and the same for cross-flow, l_z. If they are equal, the
 wall is a smooth wall moved down, and the roughness function is zero. So it is c (l_z - l_x)+ to first order, c a number of the smooth wall. Take one blunt, elongated element, once laid along the flow and once across. l_z - l_x has opposite
 signs. Scale the two walls to the same k_s. Same k_s, same small k_s+, opposite roughness functions. **So no function of k_s+ is right for all surfaces.**
 *Rests on:* c is not zero (known: about 0.66 to 1, [prior art](../../prior_art_reports/rough_height_spectrum_before.md)), and both walls have a fully rough limit, so the elements must be blunt and of finite length: long ridges along the flow have none. The archive has the same thing measured: sand's fit and one cube surface about 1.0 apart at k_s+ 14.
 
-**What follows.** The six transitional rows can be passed by a k_s-only rule by luck, never by being right. The eight rows with k_s break R9 as the benchmark words them. This is a matter of wording, not of physics: with the shape as input, neither
-proof applies.
+**What B doesn't reach (judge).** The six transitional rows. Their surfaces have no strong preferred direction, so l_x = l_z and the leading term vanishes ([same result here](spectrum_viscous.md)); they sit at k_s+ 5 to 53, not near zero; and no two of them share an input. My first version said a k_s rule could pass them
+"by luck, never by being right". That was not proved and is withdrawn. What keeps k_s out is the goal: it is measured drag of the same surface. B also needs k/H to go to 0 and spacing that shrinks with height.
 
 ## 3. What is exactly known
 Omega is the fluid region, G the driving force per volume, brackets the time average, all walls at rest.
@@ -76,9 +79,12 @@ its true walls is the problem.
 | Colebrook's and four other transitions in k_s+ | that k_s+ is enough. Proof B says it can't be |
 | Drag balance at one height | that the smooth profile, shifted, holds among the elements |
 | Balance through the element layer | that the two ends fix the path; mixing among the elements stayed open |
+(The remark on proof B in this table holds for all surfaces together, not for the six rows.)
+
 All replaced the flow around the elements by a guess. None started from the shape.
 
 ## 6. The benchmark's wording: for Ada, and only the judge changes it
+**Ruled 2026-12-25; the wording in force is in `b1d/SPEC.md` section 12.** Inputs are read from `b1d/rough_inputs.json`. The leak of item 3 is approximate, and other fields of `rows.json` leak more.
 1. **Give the shape as input** where it is published: grain layer, height map, or height distribution and spectrum. Keep k_s for the standard models, which are defined with it.
 2. **The two G24 rows** with k_s as input test only whether a rule undoes the source's fit. Say so beside them.
 3. **A leak.** In `b1d/rows.json` the five pipe rows list both Re_D and k_s+ under `parameters`. With r/k these two give lambda by algebra. `case_inputs` is clean. Whoever may not see targets should be pointed to that field only.
@@ -106,4 +112,8 @@ Archive: a librarian's search found no earlier attempt here to compute drag or k
 Literature: [prior-art report](../../prior_art_reports/rough_height_spectrum_before.md), shallow. The conclusion of proof B is known from data; the argument was not found. The demand of section 4 was not found for wall closures.
 
 **Done since:** [height spectrum in the viscous limit](spectrum_viscous.md).
-**Now ruled elsewhere (Ada, 25 December):** no import of 8.5; the shape as input is with a judge.
+**Now ruled elsewhere (Ada, 25 December):** no import of 8.5; the shape as input is allowed with conditions.
+
+## 10. Before any solve on a rough wall, off the rows included
+Shape files, one per surface, with source, page and height datum, pass a judge's gate. One grain layer serves all five pipes: moving the packing moves all five together, exactly as 8.5 does. **I have seen the pipe values, so somebody who hasn't must fix the sand's nominal packing and its alternatives.**
+Open for the files: Nikuradse's radius (which plane), the G24 datum from the shape and not from the source's flow, number and seeds of random twins, and whether the grit map is the simulated one.
