@@ -108,10 +108,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
 | **Cornelia** | second code for the alive test, then a ruling on it (stronger model: independent derivation of the whole program) | judge | neutral | done |
 | **Dorothea** | rules on form 1b, the map that keeps averages possible | judge | neutral | done |
-| **Eleonora** | examiner: exact answer to the test of given stirrers; then the test of the emptied wave | examiner | neutral | done |
+| **Eleonora** | examiner: exact answer to the test of given stirrers; then the test of the emptied wave; then R3, given stirrers in weak shear | examiner | neutral | at work |
 | **Ottmar** | rules on form 1c, with an own program | judge | neutral | done |
 | **Henrietta** | prior art near form 1c | prior art | neutral | done |
-| **Ingeborg** | discriminator: why every form carries too little momentum in weak shear, or is it the test?; then which of choices 1 to 6 breaks | discriminator | neutral | at work |
+| **Ingeborg** | discriminator: why every form carries too little momentum in weak shear, or is it the test?; then which of choices 1 to 6 breaks | discriminator | neutral | done |
 | **Ulrike** | reads figure 2 of the 2002 weak-shear letter, frozen test D0 | careful with published figures | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
