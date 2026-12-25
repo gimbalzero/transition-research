@@ -300,3 +300,18 @@ Unjudged, screen-grade, one code, one coarse net (|k| <= 2.5), one step (0.05). 
 - **My prediction of the share was wrong:** I said 15 to 40% over S t 20 to 40. The first case has 28 to 41%, the second 42 to 61%. By K3's own words the first is a result of cap and pressure fading together; **the second, above 50% in three of the four windows from S t 20 on, may be told only as a result of the cap.**
 - **Too much of the energy is in the streaks,** far too much at 1/20. The mark was only on -uv/k, so no mark fails by it, but a flow with uu 0.88 isn't sheared turbulence as measured. Whether the form, the cap or the small net does it isn't separated.
 - "Alive" doesn't tell memories apart (ruling on that program). Nothing is steady; nothing about walls.
+
+## Who keeps the energy in uu, the cap or the eighth form? By hand first, pushed before any number
+**Argument.** The cap acts along the direction f where main flow lifts the survivors faster than the average there grows, y = f.(D - dR/dt) f > 0. In shear that is, mostly, the streamwise one: production feeds uu alone. There it shortens the memory by m = (y/2) f f^H, on every leg of T that lies along f.
+What the exchange takes *out of* uu is a product of T with just such a leg. So at given averages **the cap weakens the hand-over from uu to v and w.** Less is drained, uu rises, and that goes on until production is balanced again, or not at all in 40 units. So I expect *the cap*, not the eighth form's exact motion, to hold the energy in uu.
+*Where this can be wrong:* the source into v and w has streamwise legs too, and loses with them; the exchange without cap may itself be poor at handing over; and "without cap" can only be read at the averages of the capped flow, since the eighth form alone has none worth reading.
+
+**Reading, fixed now.** At the same averages, the exchange into uu, vv, ww with the cap and from the twin memory that was never capped; and what the cap takes from the survivors, tr of (S - M S M) over the ages. Each for streaks (no variation along the stream) and other waves, and for |k| up to 1.5 and above. Averages over S t 20 to 40; for form 1b, whose run
+kept no such record, only its last saved state (S t = 40).
+- **D1.** The capped exchange takes less out of uu than the uncapped, by more than 10%: *the cap*. Within 10%: *the eighth form*. More: my argument is wrong.
+- **D2.** More than half of what the cap takes is uu.
+- **D3.** Streaks lose a larger part of what the cap takes than their part of the energy.
+- **D4.** Form 1c, which moves less, ends with a smaller part of uu than form 1b in both cases.
+*Prediction:* D1 the cap, D2 yes, D3 yes with less confidence, D4 yes with less confidence.
+
+**Test 4c, completed:** marks K1 to K3 as fixed. K4, half step: from the state saved at S t = 20, on to S t = 24 at steps 0.05 and 0.025, stored ages filled in between by straight lines; energy, -uv and share, averaged over the stretch, within 10% of each other.
