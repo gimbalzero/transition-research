@@ -1,0 +1,153 @@
+"""Examiner's card for Form W (part 15 of pieces/shapes/page.md at 189744ac), round turbulence, run through turbmom_v2_memory_bench.py (8023430).
+h_s,k = int dp E(p) [int_0^s G_p dr] k^2 W(p/k),   W(x) = (x^4/4) int_-1^1 (1-mu^2) / (1 + x^2 + 2 x mu)^2 dmu;   G_k = A_k^2 = exp(-int (h + nu k^2)).
+modes:  check (factors: Monte Carlo, FFT, quadrature) | run (bench) | next (one more p^2/q^2 in C) | sens (grids in time)"""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.integrate import quad
+from scipy.interpolate import CubicSpline
+
+import turbmom_v2_memory_bench as mb
+from turbmom_v2_lra_box import J, gauss
+
+
+def W(x):
+    x = np.asarray(x, float)
+    A = (1 + x * x) / (2 * x)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        direct = A * np.log1p(2 / (A - 1)) - 2                               # A ln((A+1)/(A-1)) - 2
+    series = sum(2 / (2 * n + 1) * A ** (-2.0 * n) for n in range(1, 7))     # same thing where it cancels
+    return x * x / 8 * np.where(A > 10, series, direct)
+
+
+def K7(x):
+    """seventh form's kernel, same steps: (x^2/2) int (1-mu^2)^2/(1+x^2+2 x mu) dmu = x J(x)"""
+    m, w = np.polynomial.legendre.leggauss(400)
+    return x * x / 2 * (w * (1 - m * m) ** 2 / (1 + x * x + 2 * x * m)).sum()
+
+
+def matrix(k, halvings):
+    """mu = M @ (E int G): spline in ln p, panels broken at p = k and refined towards it (W has a logarithm there)"""
+    n, L = len(k), np.log(k)
+    M, sp = np.empty((n, n)), CubicSpline(L, np.eye(n))
+    for i, a in enumerate(k):
+        near = np.concatenate([L[i] + s * 0.3 * 0.3 ** np.arange(halvings) for s in (-1, 1)])
+        cuts = np.unique(np.concatenate([np.linspace(L[0], L[-1], 25), [L[i]], near[(near > L[0]) & (near < L[-1])]]))
+        t, w = gauss(cuts[:-1], cuts[1:], 6)
+        p, w = np.exp(t).ravel(), w.ravel()
+        x = p / a
+        x = np.where(np.abs(x - 1) < 1e-12, 1 + 1e-12, x)
+        M[i] = (w * p * a * a * W(x)) @ sp(np.log(p))
+    return M
+
+
+class FormW(mb.Kaneda):
+    name = "Form W"
+    halvings, more_times = 6, 1
+
+    def memory(self, box, E):
+        if not hasattr(box, "JW"):
+            box.JW = matrix(box.k, self.halvings)
+            box.J, box.nt = box.JW, box.nt * self.more_times
+        super().memory(box, E)
+
+    @staticmethod
+    def loss_matrix(K, R):
+        """(1/2) sum_p p^4 (k.R_p k) / |k+p|^4, times the projection (C acts on each component alike)"""
+        q2 = ((K[:, None] + K[None]) ** 2).sum(-1)
+        w = np.where(q2 > 0, 0.5 / np.maximum(q2, 1e-9) ** 2, 0) * np.einsum("ki,pij,kj->kp", K, R, K) * (K * K).sum(1)[None] ** 2
+        return mb.ws.proj(K) * w.sum(1)[:, None, None]
+
+
+def check():
+    rng = np.random.default_rng(11)
+    N = 2_000_000
+    unit = lambda v: v / np.linalg.norm(v, axis=1)[:, None]
+    k = np.array([0, 0, 1.0])
+    print("Monte Carlo, random waves, shell of unit energy at p = x k: (1/2)<|C v|^2>/<|v|^2> against the integral")
+    for x in (0.3, 0.7, 1.8, 4.0):
+        n = unit(rng.normal(size=(N, 3))); p = x * n
+        a = rng.normal(size=(N, 3)) + 1j * rng.normal(size=(N, 3))
+        a = (a - n * (a * n).sum(1)[:, None]) / np.sqrt(2)                     # <a a^H> = P_p, so sum_p tr = 2 = <|u|^2> at energy 1
+        v = rng.normal(size=(N, 3)) + 0j; v[:, 2] = 0; v = unit(v)
+        q = k + p; q2 = (q * q).sum(1)
+        ak, pv = a @ k, (p * v).sum(1)
+        lap = -(x * x)
+        cw = (lap * (a @ (1j * k)))[:, None] * v / (-q2)[:, None]              # inv lap of (lap a . grad) v
+        c7 = 1j * q * (2 * (1j * pv) * (1j * ak) / (-q2))[:, None]             # grad Q(2 d_i a_j d_j v_i)
+        for name, c, val in (("W", cw, float(W(x))), ("seventh", c7, K7(x))):
+            h = 0.5 * (np.abs(c) ** 2).sum(1)
+            print("   x %.1f %-8s MC %.5f +- %.5f   integral %.5f" % (x, name, h.mean(), h.std() / np.sqrt(N), val))
+        print("        seventh integral / (x J(x)) = %.6f" % (K7(x) / (x * J(np.array(x)))))
+    # operator on fields by FFT against the multiplier used above
+    n = 16
+    X = np.stack(np.meshgrid(*[2 * np.pi * np.arange(n) / n] * 3, indexing="ij"))
+    K = np.stack(np.meshgrid(*[np.fft.fftfreq(n, 1 / n)] * 3, indexing="ij"))
+    K2 = (K ** 2).sum(0); inv = np.where(K2 > 0, -1 / np.maximum(K2, 1), 0)
+    d = lambda f, i: np.fft.ifftn(1j * K[i] * np.fft.fftn(f))
+    lp = lambda f: np.fft.ifftn(-K2 * np.fft.fftn(f))
+    pw, kw = np.array([2, -1, 1]), np.array([1, 1, -2])
+    a = np.cross(pw, [0.3, -1, 0.7]); v = np.cross(kw, [1.0, 0.2, -0.4])
+    A = np.array([c * np.exp(1j * np.tensordot(pw, X, 1)) for c in a]); V = np.array([c * np.exp(1j * np.tensordot(kw, X, 1)) for c in v])
+    Cv = np.array([np.fft.ifftn(inv * np.fft.fftn(sum(lp(A[i]) * d(V[j], i) for i in range(3)))) for j in range(3)])
+    q = pw + kw
+    pred = (pw @ pw) / (q @ q) * 1j * (a @ kw) * v
+    print("FFT of the definition against p^2 i(a.k) v/q^2:", np.abs(Cv - pred[:, None, None, None] * np.exp(1j * np.tensordot(q, X, 1))).max() / np.abs(pred).max())
+    for x in (0.01, 0.05, 1.3, 30.0):
+        m, w = np.polynomial.legendre.leggauss(400)
+        print("closed form / quadrature at x = %g: %.8f" % (x, W(x) / (x ** 4 / 4 * (w * (1 - m * m) / (1 + x * x + 2 * x * m) ** 2).sum())))
+    print("limits: W/x^4 at 1e-3 %.5f (1/3); W at 1e3 %.5f (1/3)" % (W(1e-3) / 1e-12, W(1e3)))
+    # kernel matrix on a power law against adaptive quadrature
+    k = np.geomspace(0.01, 100, 60)
+    E = k ** (-5 / 3) * k ** (-2 / 3)
+    i = 30
+    f = lambda t: np.exp(t) * np.exp(-7 * t / 3) * k[i] ** 2 * float(W(np.exp(t) / k[i]))
+    exact = sum(quad(f, a, b, limit=400)[0] for a, b in ((np.log(k[0]), np.log(k[i])), (np.log(k[i]), np.log(k[-1]))))
+    for h in (0, 3, 6, 9):
+        print("matrix row, %d refinements: relative error %.1e" % (h, matrix(k, h)[i] @ E / exact - 1))
+
+
+def run():
+    rule = FormW()
+    jobs = [(rule, w, g) for w, g in (("box", "fine"), ("box", "coarse"), ("endless", "fine"), ("endless", "coarse"), ("demands", "coarse"))]
+    with ProcessPoolExecutor(2) as ex:
+        out = list(ex.map(mb.job, jobs, chunksize=1))
+    res = {(w, g): o for (_, w, g), o in zip(jobs, out)}
+    mb.show(rule, res)
+    for key in (("box", "coarse"), ("box", "fine")):
+        o = res[key][0]
+        print(key, {a: o[a] for a in o if a not in ("held",)})
+    print("demands raw", res["demands", "coarse"][0])
+
+
+def sens():
+    class More(FormW):
+        halvings, more_times = 9, 2
+    r = More()
+    print("endless Ko, fine grid, twice the times, more refinement: %.4f" % mb.constant(r, "fine")[0])
+    out = mb.job((r, "box", "coarse"))[0]
+    print("box coarse, same: -S %.4f R %.0f steady %s C %.4f %.4f" % (out["S"], out["R"], out["steady"], *out["held"][0]))
+    for g in ("coarse", "fine"):
+        r = FormW()
+        b = mb.Endless(r, g); Ko = mb.constant(r, g)[0]
+        r.memory(b, Ko * b.k ** (-5 / 3)); i = len(b.k) // 2
+        print(g, "G left at the last time, wave in the middle and worst of the middle third: %.1e %.1e" % (np.exp(-b.Phi[i, -1]), np.exp(-b.Phi[len(b.k) // 3: 2 * len(b.k) // 3, -1]).max()), "settled", b.settled)
+
+
+def nxt():
+    """one more p^2/q^2 in C: |C v|^2 gains p^4/q^4"""
+    def W2(x):
+        A, y = (1 + x * x) / (2 * x), x ** 4 / 64
+        f = lambda m: (1 - m * m) / (A + m) ** 4
+        return y * quad(f, -1, 1, points=[-1 + min(1.0, A - 1), -1 + min(1.9, 30 * (A - 1))], limit=500)[0]
+    print("W2 (x - 1)^4 near x = 1:", ["%.4f" % (W2(1 + d) * d ** 4) for d in (0.1, 0.03, 0.01, 0.003)], "(tends to 1/48 = 0.0208)")
+    print("loss of wave k = 1 per unit memory, E = p^(-5/3), leaving out |p/k - 1| < d")
+    for d in (0.1, 0.03, 0.01, 0.003):
+        for name, f in (("lowest order", lambda p: p ** (-5 / 3) * float(W(p))), ("next order", lambda p: p ** (-5 / 3) * W2(p))):
+            v = quad(f, 0.01, 1 - d, limit=500)[0] + quad(f, 1 + d, 100, limit=500)[0]
+            print("   d = %-6g %-13s %.5g" % (d, name, v))
+
+
+if __name__ == "__main__":
+    {"check": check, "run": run, "sens": sens, "next": nxt}[sys.argv[1]]()
