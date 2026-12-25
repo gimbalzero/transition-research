@@ -1,0 +1,77 @@
+# Piece 2: exact motion, and averages that stay possible (Celeste)
+
+**Status: paper, unjudged. Written and pushed before anything on this page was computed**; results go at the end. Piece: [pieces.md](../../pieces.md).
+
+## The problem in one sentence
+Find an exchange X(R) that conserves energy triad by triad, moves the three-swirl correlation T exactly as main flow, turning, pressure and viscosity move swirls, lets it last as long as piece 1 says, and never makes an energy v^H R_k v negative.
+
+## Is the conflict real? For the forms tried, yes; as a law, not shown
+Notation: G_k(t,s) = what is left at t of the motion swirl k had at s; C_k(t,s) = G_k(t,s) R_k(s) its correlation with then; σ the Gaussian source; T(t) = ∫ds (G⊗G⊗G)(t,s) σ(R(s)).
+
+**A. Present state only: impossible.** *Variables: R(t) alone, R(t) also put where R(s) belongs (item 3 of the [eighth form](../../ideas/v2_equation_8.md)).* Take swirl k with motion along a only, v across it, and partners whose push
+points along a. Then source and drain along v vanish without main flow, and with linear motion L
+ v^H X v = 2 (∫ s g(s) ds) (v·L a) D + O(L²), D = the drain's coefficient between v and a, g the common loss.
+It is first order in L, so L or -L makes it negative. No loss of grip g helps, unless its first moment is zero. So exact motion to first order, positivity and R alone don't go together **in this class**.
+
+**B. Correlation kept, fading blind to the emptying: impossible for a long memory, even without main flow.** N waves that exchange alike: dR_i/dt = Σ_j T_ij, dT_ij/dt = -h T_ij + a²(R_j - R_i). All energy in wave 1 at the start gives
+ R_1 = 1/N + (1 - 1/N) q, q'' + h q' + N a² q = 0, lowest q = -exp(-π h/(2ω)), ω² = N a² - h²/4.
+R_1 goes negative as soon as exp(-πh/2ω) > 1/(N-1). So h must be of the order of the rate of pushing, or larger. This is a scalar picture of the judge's case "energy in the largest waves, no main flow" (-1.7). **So the
+trouble isn't shear. It is a correlation that lasts longer than the motion it is made of.**
+
+**C. Independent random copies (random coupling): safe and exact in L, but short.** There G is the true response of the model, so the drain by *all* swirls, the big ones that only carry included, ends the memory. Known (Kraichnan); our archive has 2.6 to
+5.6 times too fast. I give no proof that every model with random copies must do so.
+
+**What A and B have in common.** The best guess of the motion now from the motion then can't have more energy than there is now. For any pair of times, exactly:
+ **C_k(t,s) R_k(s)^-1 C_k(t,s)^H <= R_k(t), that is G_k(t,s) R_k(s) G_k(t,s)^H <= R_k(t).**
+In words: *no correlation coefficient between now and then exceeds one.* Both forms break it. The assumption to drop is therefore: **"the loss of grip is set by pressure and viscosity alone, whatever the exchange takes from the swirl meanwhile".**
+
+*Limit of "exactly":* it is exact for correlations at fixed places. Kaneda's G follows fluid particles; using the inequality for it with R at fixed places is an assumption.
+
+## What broke in each earlier try
+| Try | Assumption that broke |
+|---|---|
+| Eighth form, item 3 | the state then equals the state now (A) |
+| Eighth form, correlation kept | fading doesn't know that the swirl is being emptied (B) |
+| One moment in time | exact motion between two times can be squeezed into one operator |
+| Random copies | a carried swirl forgets |
+| "Nothing to give" | limited what is delivered, not the correlation |
+
+## Known from outside (abstracts and search results only, no paper read yet)
+Bowman, Krommes & Ottaviani (1993): the classical closure with waves can go negative, and the cause is the relation between C, G and R. Their cure ties damping to the drain. Bowman & Krommes (1997): the test-field model can fail with waves too. A later review says no
+version is both guaranteed and inhomogeneous. So diagnosis A is **not new**. The clipping rule below: novelty unchecked.
+
+## Routes (different physical claims)
+1. **No coefficient above one** (made here). G follows exact motion and piece 1's fading. Where a correlation coefficient between now and then would pass one, it is held at one; nothing else changes. *A correlation can't outlive the motion it is made of.*
+2. **The published cure,** with matrices: C = R^1/2 K R^1/2, K's damping = the full drain. Expected: guaranteed, but forgets by carrying.
+3. **Carried together:** the same big swirl carries all three partners, so its effect on T cancels. Needs T on all triads as an unknown; expensive for all pieces.
+
+### Route 1, all choices stated
+- "Correlation coefficients" are the canonical ones: the singular values c_i of R(t)^-1/2 G R(s)^1/2. They don't depend on units or on the choice of components. Each c_i > 1 is replaced by 1. In formulas G -> M G,
+ M = R^1/2 min(1, Y^-1/2) R^-1/2, Y = R^-1/2 G R(s) G^H R^-1/2, R = R(t).
+- It acts for each swirl and each age separately, and stays done: what is lost isn't regained.
+- All three slots of T, in source and drain alike, carry the same G. So **energy is conserved** triad by triad.
+- **Unknowns:** R, and the memory G_k(t,s) over the ages. In a steady state: R and one memory curve per swirl, as piece 1 needs anyway. There the rule reads G(s) R G(s)^H <= R.
+- **Counted choices:** (i) the inequality is used with piece 1's G; (ii) clipping, the smallest change, is taken instead of a smooth approach to one; (iii) only pairs of times are secured, not all times jointly. No number.
+
+**On paper:**
+- *No nonlinear part, or viscosity alone:* the coefficients are exactly one, nothing is clipped; exact linear motion for any L.
+- *Uniform carrying:* a phase; the coefficients don't see it.
+- *Round steady turbulence:* R constant and G <= 1, so never clipped. Piece 1's constant is untouched, and so is first-order response where the loss is ahead of the emptying.
+- *Never negative, argument, not a proof:* as v^H R v -> 0, the inequality forces v^H G(t,s) -> 0 for every s at which R(s) had motion in all directions. Then every part of T along v vanishes, source and drain, and X_vv goes to zero like the
+ square root of R_vv. The energy can touch zero, not cross; new correlation then starts from the source, which is >= 0 there. Gap: this square-root law allows no simple uniqueness argument.
+
+## What counts as solved, what as proof that it can't be
+**Solved (paper level):** a rule with the demands of pieces.md, guaranteed non-negative, tested to a steady state with moving wave vectors and viscosity, and passed by a judge. **Can't be:** a counterexample or proof for *every* closure in R and G, not only the classes above.
+
+## Tests, fixed now
+**Test 1, the conflict** (`validation/turbmom_v2_exact_motion_conflict.py`). (1a) Three waves of the box, exact coefficients, R alone: v^H X v changes sign with L and is proportional to it within 2% at small L. (1b) The N-wave model by
+time stepping agrees with the formula within 1e-3; negative for N = 10, h = 0.1 ω. (1c) The same model with route 1: lowest R_1 above -1e-6 for N = 3, 10, 100, h = 0 and 0.1 ω, or shrinking at least threefold with each halving of the step.
+
+**Test 2, route 1 in the box** (`validation/turbmom_v2_exact_motion_box.py`): program of [nothing to give](../../ideas/v2_nothing_to_give.md) with its own fading, exact source, all ages, unit energy; steps 0.1 and 0.05.
+Cases: round and one-component starts, each with stretching/turning 0.3/0, 1/0, 3/0, 0/1, 0/3, 0/10, 1/3, 3/3, 3/10; nearly all energy in the largest waves 0/0 and 1/3. 20 time units; round 1/3 also to 60.
+- M1. Lowest eigenvalue over the mean energy per wave above -1e-3 at the finer step, and at least three times smaller than at the coarser one (or both above -1e-9). M2. Exchange energy zero within 1e-12.
+- M3. Not empty: without the rule at least three cases go below -1e-2.
+- M4. Share = size of the change the rule makes in the exchange, against a second memory with the same history of R but never clipped; averages over windows of 5 units. **Line: the largest window in every case below 10%**, and the two steps within 20%.
+- *Prediction:* M1 to M3 hold; **M4 fails** with main flow, because the box's own fading is weak and big waves are emptied fast. If so, the rule isn't a guard that rarely acts. It is then a claim about memory itself, belongs to piece 1 as much as to this one, and is not called solved.
+
+**Left out of test 2, openly:** moving wave vectors, viscosity, a steady state, walls, a wide range of sizes. They are test 3, if route 1 survives M1 and M2.
