@@ -5,7 +5,8 @@ Paper, screen-grade, unjudged. No benchmark flow solved, no number from a supers
 > **Where it stands (2026-12-25).**
 > 1. **Density.** [Judge](../../judge/version2_heat_first_page_derivation.md): the identities of the gas are right, **my step into the forms was UNSOUND**. With rho^(1/2) times the fluctuations, carrying keeps both squares in the full gas equations. But those equations aren't quadratic in these
 >    variables, so the 7th and 8th forms don't take them over. My first
->    answer, plain velocity and enthalpy, was ruled [unsound](both_demands.md): its energy isn't bounded. The form left standing for comparison uses the mean density throughout: [mean_density_form.md](mean_density_form.md).
+>    answer, plain velocity and enthalpy, was ruled [unsound](both_demands.md): its energy isn't bounded. The form that obeys all demands by hand
+>    uses the mean density throughout ([page](mean_density_form.md), unjudged): energy, uniform motion, total stress and wall heat are exact. Its price is a wrong divergence, free of cost in uniform shear for averages that don't lean, unknown at walls. **The piece waits for a joined form at constant density.**
 > 2. **Memory of heat** ([test](memory_of_heat.md), [finite box](heat_flux_box.md)): the 7th form's words taken literally (only conduction changes a temperature) give half the measured temperature constant, 0.337 against 0.68. One memory for momentum and heat gives 0.76 and the right total flux, but 40% too
 >    much flux at middle sizes. **No form passes all marks.**
 > 3. **Sound** ([test](sound.md)): lowers a swirl's stress by 1 to 4% at the channel rows' own friction Mach numbers, in a linear estimate. Can't be argued away at the rows' limits.

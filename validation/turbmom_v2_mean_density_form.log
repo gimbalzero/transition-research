@@ -1,0 +1,16 @@
+(1) relative size of what should vanish: energy 1e-17, heat 3e-17, momentum 2e-17, pressure 0e+00, uniform 3e-15, fading 9e-14: holds
+    s/k 0.1 St 2: stress gas 0.496570 form 0.496570 (constant density 0.500018), energy gas 1.516459 form 1.516459   single waves: mean |difference| of stress over mean stress 0e+00
+    s/k 0.1 St 4: stress gas 0.810293 form 0.810293 (constant density 0.821789), energy gas 2.845560 form 2.845560   single waves: mean |difference| of stress over mean stress 0e+00
+    s/k 0.3 St 2: stress gas 0.471256 form 0.471256 (constant density 0.500018), energy gas 1.493476 form 1.493476   single waves: mean |difference| of stress over mean stress 0e+00
+    s/k 0.3 St 4: stress gas 0.737675 form 0.737675 (constant density 0.821789), energy gas 2.731607 form 2.731607   single waves: mean |difference| of stress over mean stress 0e+00
+    s/k 0.6 St 2: stress gas 0.406711 form 0.406711 (constant density 0.500018), energy gas 1.430555 form 1.430555   single waves: mean |difference| of stress over mean stress 0e+00
+    s/k 0.6 St 4: stress gas 0.603796 form 0.603796 (constant density 0.821789), energy gas 2.472157 form 2.472157   single waves: mean |difference| of stress over mean stress 0e+00
+(2) stress and energy of form and gas equal for a round start, condition kept, worst 4e-14: holds
+(3) Mach 1.5 Re_tau  180: largest swelling y |(ln rho)'| 0.15 at y+ 6;   <u h>/H averaged over the gap / bulk velocity 0.16%
+(3) Mach 1.5 Re_tau  550: largest swelling y |(ln rho)'| 0.14 at y+ 6;   <u h>/H averaged over the gap / bulk velocity 0.09%
+(3) Mach 1.5 Re_tau  950: largest swelling y |(ln rho)'| 0.13 at y+ 6;   <u h>/H averaged over the gap / bulk velocity 0.08%
+(3) Mach 1.5 Re_tau 2000: largest swelling y |(ln rho)'| 0.13 at y+ 7;   <u h>/H averaged over the gap / bulk velocity 0.06%
+(3) Mach 3.0 Re_tau  180: largest swelling y |(ln rho)'| 0.38 at y+ 5;   <u h>/H averaged over the gap / bulk velocity 0.63%
+(3) Mach 3.0 Re_tau  550: largest swelling y |(ln rho)'| 0.35 at y+ 5;   <u h>/H averaged over the gap / bulk velocity 0.37%
+(3) Mach 3.0 Re_tau  950: largest swelling y |(ln rho)'| 0.34 at y+ 5;   <u h>/H averaged over the gap / bulk velocity 0.30%
+(3) Mach 3.0 Re_tau 2000: largest swelling y |(ln rho)'| 0.33 at y+ 6;   <u h>/H averaged over the gap / bulk velocity 0.24%

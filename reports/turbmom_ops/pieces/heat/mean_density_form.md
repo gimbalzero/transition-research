@@ -39,3 +39,40 @@ First-order density effects therefore can't be read off a round start; walls, cu
    the largest difference of a single wave's stress from the gas, over the mean stress; (c) <uh>/H over the bulk velocity, what q_w would lose without F h/H, with heat and momentum taken as carried alike.
 
 **Dropped, named, not sized:** rho' in the inertia of swirls (products of three with the true density), h' times pressure, the small divergence from conduction and friction. Effect on C_f: unknown.
+
+---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_mean_density_form.py`.
+
+| Mark | Result |
+|---|---|
+| 1. Energy, heat square, momentum, pressure work, uniform motion, its fading | **holds**, 1e-13 or better |
+| 2. Linear motion, form against gas | **holds**, 4e-14. The density gradient itself lowers the stress by 1% to 27% in these cases, and the form carries that |
+| 3a. Swelling y \|(ln r)'\|, largest | 0.13 to 0.15 at Mach 1.5, 0.33 to 0.38 at Mach 3, near y+ 5 to 7 |
+| 3b. Wave by wave | **no difference** (rounding) |
+| 3c. <uh>/H over bulk velocity | 0.06 to 0.16% and 0.24 to 0.63%: what q_w would miss without F h/H |
+
+**3b says more than the derivation did.** Taking the complex conjugate of the gas's equations for one wave gives the form's equations for the same wave. So each wave has the same energy and stress in both, if the starts are conjugate, as real averages are. What is reversed is the phase, that is how a swirl leans in height. In uniform shear the wrong divergence
+costs nothing for averages without such a lean, and turns the lean round where there is one. This was seen after the run; the marks didn't ask for it.
+
+## Comparison
+| | Plain u and h, div u = 0 ([page](both_demands.md)) | Mean density throughout |
+|---|---|---|
+| Exchange makes no energy | no, and it can run away | **exact** |
+| Uniform motion along the walls | exact | **exact** |
+| Total stress linear | not guaranteed | **exact** |
+| q_w | not guaranteed | **exact**, with F h/H |
+| Averages stay possible | proof lost | **7th form's proof holds**; 8th: none |
+| Divergence of the swirls | right | wrong by up to 0.15 and 0.38 of v/y |
+| Density fluctuations | first order kept | only where the mean force acts on them |
+
+**So of the two, the mean-density form is the one that obeys the rules of the pieces, and demand 3 stays as it is.**
+
+**What it costs, as far as known**
+- In uniform shear without viscosity: nothing for energy and stress, for averages without lean. Not known: near a wall, where swirls do lean, r(y) is curved, and the swelling is largest; and in the exchange, where the argument doesn't reach.
+- Not sized: rho' in the inertia and pressure of swirls, the small divergence from conduction and friction, sound (its own page). **Effect on C_f: unknown for all of these.** Meeting every demand isn't being right.
+- Choices, counted: mean density in the inertia, in the pressure and in the condition (one); a memory for h of its own that doesn't mix with u, the rule itself still open (one). No number.
+- Sizes 3a and 3c use heat and momentum carried alike, for the estimate only, and constant-density profiles.
+
+**The piece waits here** for a first joined form at constant density. Then: this form with that exchange; products of three; heat in shear.
