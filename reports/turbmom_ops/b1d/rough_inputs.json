@@ -1,0 +1,248 @@
+{
+ "made_from": "the frozen row files: row id and case_inputs only, no target",
+ "with_k_s": [
+  {
+   "id": "rough_pipe.lambda.rk15.logRe6.006",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799,
+    "note": "uniform sand grains, k = k_s (Nikuradse's definition); fully rough: lambda does not depend on Re"
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0,
+    "note": "uniform sand grains, k = k_s (Nikuradse's definition); fully rough: lambda does not depend on Re"
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk60.logRe5.962",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992,
+    "note": "uniform sand grains, k = k_s (Nikuradse's definition); fully rough: lambda does not depend on Re"
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk126.logRe5.970",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905,
+    "note": "uniform sand grains, k = k_s (Nikuradse's definition); fully rough: lambda does not depend on Re"
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk252.logRe5.991",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981,
+    "note": "uniform sand grains, k = k_s (Nikuradse's definition); fully rough: lambda does not depend on Re"
+   }
+  },
+  {
+   "id": "rough_channel.dU.Retau750.kplus75",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05,
+    "note": "irregular Gaussian-PDF roughness G24; k_s = 1.05 k (authors' fit)"
+   }
+  },
+  {
+   "id": "rough_channel.dU.Retau1000.kplus100",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05,
+    "note": "irregular Gaussian-PDF roughness G24; k_s = 1.05 k (authors' fit)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.barros_p05.pt06",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.barros_p15.pt26",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",
+    "note": "channel with both walls rough at the model's zero plane; smooth and rough both solved by the model"
+   }
+  }
+ ],
+ "shape_mode": [
+  {
+   "id": "rough_pipe.lambda.rk15.logRe6.006",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk60.logRe5.962",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk126.logRe5.970",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   }
+  },
+  {
+   "id": "rough_pipe.lambda.rk252.logRe5.991",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   }
+  },
+  {
+   "id": "rough_channel.dU.Retau750.kplus75",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1
+   }
+  },
+  {
+   "id": "rough_channel.dU.Retau1000.kplus100",
+   "flow": "rough_wall",
+   "case_inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.barros_p05.pt06",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 1199.5283018867926,
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.barros_p15.pt26",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 4776.190476190476,
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 180.0,
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 90.0,
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   }
+  },
+  {
+   "id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "flow": "rough_wall_transitional",
+   "case_inputs": {
+    "Re_tau": 240.0,
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   }
+  }
+ ]
+}

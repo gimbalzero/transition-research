@@ -54,3 +54,7 @@ was computed.
 - Two-point slopes over coarse k⁺ steps; the graphite row at k_s⁺ 20 is one-sided.
 - A spread in k_s is not a 95% interval. How it would combine with the parts of SPEC section 5 is not proposed here.
 - The paper's own uncertainty on ΔU⁺ already sets the Barros rows' band; adding k_s would count part of it twice.
+
+## Open question on the two G24 rows (2026-12-25; reported by Flora and Linnea while reading the shape, not checked by anybody else)
+The source's Re_tau uses H - k_md = 0.939 H. Its k⁺ (75 and 100) equals 0.1 Re_tau, as if it used H; by its own definitions it would be 79.9 and 106.5. Harmless in shape mode. In k_s mode, k_s/H = 0.105 on a model half height that stands for 0.939 H
+could be 6.5% low, about 0.16 in the roughness function, depending on which k⁺ the source used for its k_s. **Nothing was changed.** Before the next scored run in k_s mode somebody checks it against the source, and a change goes through the judge.

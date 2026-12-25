@@ -75,16 +75,38 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ingrid** | round three: seeds from a drawn field | the drawn field | looks for the mechanism, not the metaphor | done |
 | **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | done |
 | **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | done |
-| **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | at work |
-| **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | at work |
-| **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | at work |
-| **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | at work |
-| **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | at work |
+| **Anselm** | own principle of memory (session) | statistical mechanics | asks first what can never happen | card in, archived |
+| **Birgit** | own principle of memory (session) | vortex dynamics | draws the vortices before writing an equation | card in, archived |
+| **Cosima** | own principle of memory (session) | information and prediction | asks what the past still tells | card in, archived |
+| **Dragan** | own principle of memory (session) | symmetry and geometry | distrusts whatever depends on the observer | card in, archived |
+| **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | pages corrected (5e045c1a), no open job, archived until piece 1 has a form for like sizes |
 | **Celeste** | leads piece 2, main flow, rotation and possible averages | operator theory, stochastic processes | looks for the proof of impossibility first, then for its loophole | at work |
 | **Emeka** | leads piece 3, the smooth wall | wall turbulence, asymptotics | works from the wall outwards, limit by limit | at work |
-| **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
-| **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | at work |
-| **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | at work |
+| **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | piece 4 rests, archived |
+| **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | paused, archived |
+| **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | page complete (5b9b49c1), archived until something is joined |
+| **Alma** | judge: first page of piece 3 | judge | neutral | done |
+| **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
+| **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | done |
+| **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | done |
+| **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | done |
+| **Torvald** | judge: the variable-density equations of piece 5 | judge | neutral | done |
+| **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | done |
+| **Solvei** | examiner: Henrike's fading form W in the memory tests; then the change of memory in weak shear | examiner | neutral | done |
+| **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | done |
+| **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | done |
+| **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | done |
+| **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | done |
+| **Milo** | examiner: the least-thrown-away time (form F3) in box turbulence | examiner | neutral | done |
+| **Runa** | grower: each size a gentle wind on the sizes below | composites and effective-medium theories | builds from the solvable end; distrusts any step that needs a gap in sizes | done |
+| **Sigrid** | judge: building with the counting demand; the lopsided part for uniform strain | judge | neutral | done |
+| **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
+| **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | done, idea parked |
+| **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
+| **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
+| **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | done |
+| **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | at work |
+| **Cornelia** | second code for the alive test, then a ruling on it (stronger model: independent derivation of the whole program) | judge | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

@@ -28,3 +28,13 @@ The start is a start, not a fence. Anselm and Cosima run on the larger of the tw
   anything sealed. Jets, plane wakes, mixing layers, Couette, rotating, curved and rough flows may not choose or adjust anything: say what your form predicts there, don't open their data.
 - Push at least every 30 minutes, to your own branch only, `[skip ci]` in the title. Start no sessions of your own. At most one helper agent at a time.
 - Messages: only success, failure, a surprise or a needed decision. Progress goes into the branch.
+
+## Cards in (unjudged; for testing by somebody who grew none of them)
+| Card | Core | Box turbulence, measured 1.5 to 1.7 | Stops at |
+|---|---|---|---|
+| Birgit, `claude/memory-principle-birgit` e5ea2e9 | the strain of larger swirls grows a wave inside a swirl, which breaks it | 1.03 to 1.77 over eight variants | how large the wave is at the start |
+| Dragan, `claude/memory-principle-dragan` 6ee24be | memory lasts as long as the swirl's size does; rival: only lasting stretch erases | 1.32 to 1.41 (first), 1.53 to 1.73 (rival); up to 1.04 to 1.92 with the cut moved | what counts as "larger than itself" |
+| Cosima, `claude/memory-principle-cosima` 2185f4f7 | a swirl forgets only through what couldn't be predicted | 0.68 and 0.73; the one-rate form has no finite value | a trio gets out of step more than ten times sooner than its members become unpredictable; parked by its author |
+| Anselm, `claude/memory-principle-anselm` 7f0adda4 | memory belongs to the relation of three; a kick they share doesn't wear it | 1.39, 1.53, 2.21 for three ways of closing; no number claimed | the life of a kick belongs to a relation of four, that of four to one of five; and kicks that stretch give no answer. Independence of the core unproven (hook blocked the first push) |
+
+**Seen in both, by reading only:** the clock is the strain of the swirls larger than itself, and the answer hangs on where "larger" begins. No number inside the measured range is support for either: other choices of the same idea fall outside.
