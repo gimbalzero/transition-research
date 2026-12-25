@@ -133,7 +133,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Evander** | round four, second set: statistical physics of what isn't followed | non-equilibrium statistics | asks what an average forgets | done |
 | **Sibylla** | round four, second set: vortex dynamics | vortices | thinks in shapes, then checks by hand | done |
 | **Konrad** | round four, second set: exact and repeating solutions | dynamical systems | wants a theorem or a counterexample | done |
-| **Ambrose** | judge: the four claimed proofs of round four's second set | - | neutral | at work |
+| **Ambrose** | judge: the four claimed proofs of round four's second set | - | neutral | done |
 | **Hortense** | round four: tests the forms of the second set on paper and cost | tests | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

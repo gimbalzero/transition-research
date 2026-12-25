@@ -1,0 +1,29 @@
+A1. form 1A as triad weights: 1 if a member has kx=kz=0 (mean), else c; integer waves
+   c=1.0: energy  3.7e-17 helicity  1.1e-17 renaming identity miss  2.2e-16
+   c=1.7: energy  4.7e-17 helicity  8.1e-18 renaming identity miss  9.3e-02
+A2. renaming identity alone does not single out weight 1: two dimensions, weight sin(e A)/(e A), A = k x p (same for all three sides)
+   exact 1.6e-15  sine weight 2.5e-15  cubic weight (control) 6.1e-01
+   energy and enstrophy of one trio with it: 8.9e-16 1.7e-16
+B. level law on a made-up 3-D field (smooth step): carrying, and diffusion against loss
+   carrying -6.5e-08;  sum H lap M -2.122279  -loss -2.122277
+C1. 'visits of at least T, n labels: disorder <= ln n/T' : 2 labels, visit = T + random extra steps, T=4
+   stop chance 1.0: rate 0.173, stated bound 0.173
+   stop chance 0.5: rate 0.416, stated bound 0.173
+   stop chance 0.2: rate 0.399, stated bound 0.173
+C2. ONE unstable repeating orbit of the card's map (a=.3) as stand-in for the full average (exact <x>=1/2, <x^2>=1/3)
+   length     20: 0.4479 0.2403
+   length    200: 0.4964 0.3267
+   length  20000: 0.4997 0.3325
+D. kick on a Gaussian wave: average change of ln|a|^2 per F dt/E
+   F dt/E=0.01: exact ln(1+e)/e = 0.9950, sampled 0.98
+   F dt/E=0.001: exact ln(1+e)/e = 0.9995, sampled 0.96
+   two lasting states (E=1,U=c) and (E=5,U=c), any shares: growth per strength 0 in both, so 0 in every mixture; <E> anything from 1 to 5
+E. half-width streamwise vorticity between walls y=0,1, mirror planes z=0,pi; symbolic
+   no slip : rate -0.022439948  card's updraft term -0.022439948  slip-wall term 0  shear S in rate: False
+   slip wall: rate 1.3613568  card's updraft term -0.73303829  slip-wall term 2.0943951  shear S in rate: False
+F1. one kept variable: V f = const = 0, so V=0 for every f; two different f, same V, drift D f'/f differs. (no number needed)
+F2. two homogeneous states, same tensor per size, one polar angle kept, azimuth differs: rate of uv in unit shear
+   all six averages [0.323 0.    0.    0.354 0.    0.323]  d uv/dt -0.4008
+   all six averages [ 0.323 -0.    -0.     0.354  0.     0.323]  d uv/dt -0.0126
+F3. but for ONE fixed steady mean: keep s(tau)= stress the state will have after tau. Shift law ds/dt=ds/dtau, any state
+   s(t=.3,tau=.5) - s(0,.8) relative 3.1e-15

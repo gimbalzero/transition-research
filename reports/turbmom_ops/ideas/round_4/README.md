@@ -47,3 +47,5 @@ which still carry the piece that pair averages lose. The cost line binds from th
 | **Evander** | statistical physics of the motions not followed |
 | **Sibylla** | vortex dynamics |
 | **Konrad** | mathematics of exact and repeating solutions |
+
+**Claimed proofs of the second set, judged** (Ambrose, [report](../../judge/round_4_proofs_derivation.md)): the wordings that may and may not be used stand there, and its last section lists what an equation with nothing fitted must bring. Evander's general limit on height plus two variables is unsound; a short steady equation is neither excluded nor shown to exist.

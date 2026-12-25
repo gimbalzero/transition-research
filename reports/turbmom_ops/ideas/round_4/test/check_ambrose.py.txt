@@ -1,0 +1,106 @@
+"""Ambrose's own checks. Algebra on made-up fields; no flow solved or stepped, no constant of any form."""
+import numpy as np, itertools, math
+from collections import defaultdict
+import sympy as sp
+rng=np.random.default_rng(11)
+Pk=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+print("A1. form 1A as triad weights: 1 if a member has kx=kz=0 (mean), else c; integer waves")
+def fld(ks,amp=1):
+    d={}
+    for k in ks:
+        k=np.array(k); a=Pk(k)@(rng.normal(size=3)+1j*rng.normal(size=3)); d[tuple(k)]=a; d[tuple(-k)]=a.conj()
+    return d
+ismean=lambda k:k[0]==0 and k[2]==0
+def w1A(k,p,q,c): return 1. if (ismean(k) or ismean(p) or ismean(q)) else c
+def nl(A,c):
+    o=defaultdict(lambda:np.zeros(3,complex))
+    for p,a in A.items():
+        for q,b in A.items():
+            k=tuple(np.add(p,q))
+            if any(k): o[k]=o[k]+w1A(k,p,q,c)*(Pk(np.array(k))@np.cross(a,1j*np.cross(q,b)))
+    return o
+def br(A,B,c,W=w1A):
+    o=defaultdict(lambda:np.zeros(3,complex))
+    for p,a in A.items():
+        for q,b in B.items():
+            k=tuple(np.add(p,q))
+            if any(k): o[k]=o[k]+W(k,p,q,c)*1j*np.cross(k,np.cross(a,b))
+    return o
+n_=lambda A:math.sqrt(sum(np.vdot(v,v).real for v in A.values()))
+u=fld([k for k in itertools.product((-1,0,1),repeat=3) if any(k)]); cu={k:1j*np.cross(k,v) for k,v in u.items()}
+for c in (1.,1.7):
+    N=nl(u,c); d=lambda B:sum((N[k]@np.conj(B[k])).real for k in B)/n_(N)/n_(B)
+    J=defaultdict(lambda:np.zeros(3,complex)); big=0
+    X=[fld([(0,1,0),(1,0,0)]),fld([(1,1,0),(0,0,1)]),fld([(-1,0,1),(0,1,1)])]
+    for a,b,e in ((0,1,2),(1,2,0),(2,0,1)):
+        t=br(br(X[a],X[b],c),X[e],c); big=max(big,n_(t))
+        for k,v in t.items(): J[k]=J[k]+v
+    print(f"   c={c}: energy {d(u):8.1e} helicity {d(cu):8.1e} renaming identity miss {n_(J)/big:8.1e}")
+print("A2. renaming identity alone does not single out weight 1: two dimensions, weight sin(e A)/(e A), A = k x p (same for all three sides)")
+cr=lambda p,q:p[0]*q[1]-p[1]*q[0]
+def j2(g):
+    m=0
+    for _ in range(200):
+        p,q,r=rng.normal(size=(3,2)); t=[g(cr(p,q))*g(cr(p+q,r)),g(cr(q,r))*g(cr(q+r,p)),g(cr(r,p))*g(cr(r+p,q))]; m=max(m,abs(sum(t))/max(map(abs,t)))
+    return m
+print(f"   exact {j2(lambda x:x):.1e}  sine weight {j2(lambda x:math.sin(.7*x)/.7):.1e}  cubic weight (control) {j2(lambda x:x+.3*x**3):.1e}")
+p,q=rng.normal(size=(2,2)); k=-p-q; g=lambda x:math.sin(.7*x)/.7; w=lambda a,b:g(cr(a,b))*(1/(b@b)-1/(a@a))
+print(f"   energy and enstrophy of one trio with it: {w(p,q)/(k@k)+w(q,k)/(p@p)+w(k,p)/(q@q):.1e} {w(p,q)+w(q,k)+w(k,p):.1e}")
+print("B. level law on a made-up 3-D field (smooth step): carrying, and diffusion against loss")
+n=48;x=np.arange(n)*2*np.pi/n;K=np.array(np.meshgrid(*[np.fft.fftfreq(n,1/n)]*3,indexing='ij'));D=lambda f,i:np.fft.ifftn(1j*K[i]*np.fft.fftn(f)).real
+s=lambda:np.fft.ifftn(np.fft.fftn(rng.normal(size=(n,)*3))*(abs(K).max(0)<3)).real
+A=[s() for _ in range(3)];v=[D(A[2],1)-D(A[1],2),D(A[0],2)-D(A[2],0),D(A[1],0)-D(A[0],1)];M=s();M/=M.std()
+H=(1+np.tanh((M-.4)/.7))/2;dH=(1-np.tanh((M-.4)/.7)**2)/1.4
+adv=sum(v[i]*D(M,i) for i in range(3)); print(f"   carrying {(H*adv).mean()/abs(H*adv).mean():.1e};  sum H lap M {(H*sum(D(D(M,i),i) for i in range(3))).mean():.6f}  -loss {-(dH*sum(D(M,i)**2 for i in range(3))).mean():.6f}")
+print("C1. 'visits of at least T, n labels: disorder <= ln n/T' : 2 labels, visit = T + random extra steps, T=4")
+for pr in (1.,.5,.2):
+    Hg=0 if pr==1 else -(pr*math.log(pr)+(1-pr)*math.log(1-pr))/pr; mean=4+(1-pr)/pr
+    print(f"   stop chance {pr}: rate {(math.log(2)+Hg)/mean:.3f}, stated bound {math.log(2)/4:.3f}")
+print("C2. ONE unstable repeating orbit of the card's map (a=.3) as stand-in for the full average (exact <x>=1/2, <x^2>=1/3)")
+a=.3; r=np.random.default_rng(0)
+for L in (20,200,20000):
+    s_=(np.arange(L)<round(.3*L)).astype(int); r.shuffle(s_)  # 1 = left branch, share a
+    y=.5; X_=[]
+    for t in range(2):
+        X_=[]
+        for b in s_[::-1]: y=a*y if b else a+(1-a)*y; X_.append(y)
+    X_=np.array(X_); print(f"   length {L:6d}: {X_.mean():.4f} {(X_**2).mean():.4f}")
+print("D. kick on a Gaussian wave: average change of ln|a|^2 per F dt/E")
+for e in (1e-2,1e-3):
+    z=(rng.normal(size=4000000)+1j*rng.normal(size=4000000))/2**.5; k_=(rng.normal(size=z.size)+1j*rng.normal(size=z.size))/2**.5
+    print(f"   F dt/E={e}: exact ln(1+e)/e = {math.log(1+e)/e:.4f}, sampled {(np.log(abs(z+e**.5*k_)**2)-np.log(abs(z)**2)).mean()/e:.2f}")
+print("   two lasting states (E=1,U=c) and (E=5,U=c), any shares: growth per strength 0 in both, so 0 in every mixture; <E> anything from 1 to 5")
+print("E. half-width streamwise vorticity between walls y=0,1, mirror planes z=0,pi; symbolic")
+x_,y_,z_,S=sp.symbols('x y z S'); I=lambda f,*l:sp.integrate(sp.expand(f),*l)
+def case(noslip):
+    m=2 if noslip else 1; g1=(y_*(1-y_))**m*(1+y_); g2=(y_*(1-y_))**m*(2-3*y_)
+    # streamwise/vertical/span velocity from potentials; v even, w odd in z
+    v_=g1*sp.cos(x_)*sp.cos(z_)+g2*(1+sp.sin(x_))*sp.cos(2*z_)
+    w_=-sp.diff(g1,y_)*sp.cos(x_)*sp.sin(z_)*sp.Rational(1,3)-sp.diff(g2,y_)*(1+sp.sin(x_))*sp.sin(2*z_)/2+ (y_*(1-y_) if noslip else 1+2*y_)*sp.sin(x_)*sp.sin(z_)
+    ux=-(sp.diff(v_,y_)+sp.diff(w_,z_)); u_=sp.integrate(sp.expand(ux),x_)
+    assert sp.expand(sp.diff(u_,x_)-ux)==0
+    V=[S*y_**2+S*y_+u_,v_,w_]; X=[x_,y_,z_]; assert sp.simplify(sum(sp.diff(V[i],X[i]) for i in range(3)))==0
+    om=[sp.diff(V[2],y_)-sp.diff(V[1],z_),sp.diff(V[0],z_)-sp.diff(V[2],x_),sp.diff(V[1],x_)-sp.diff(V[0],y_)]
+    ty=V[2]*om[0]-V[0]*om[2]; tz=V[0]*om[1]-V[1]*om[0]
+    rate=I(sp.diff(tz,y_)-sp.diff(ty,z_),(x_,0,2*sp.pi),(y_,0,1),(z_,0,sp.pi))
+    pl=lambda z0:I((v_*sp.diff(w_,z_)).subs(z_,z0),(x_,0,2*sp.pi),(y_,0,1)); wl=lambda y0:I((w_*sp.diff(v_,y_)).subs(y_,y0),(x_,0,2*sp.pi),(z_,0,sp.pi))
+    return sp.simplify(rate),sp.simplify(-pl(0)+pl(sp.pi)),sp.simplify(wl(0)-wl(1))
+for ns in (True,False):
+    r_,p_,q_=case(ns); print(f"   {'no slip ' if ns else 'slip wall'}: rate {sp.N(r_,8)}  card's updraft term {sp.N(p_,8)}  slip-wall term {sp.N(q_,8)}  shear S in rate: {S in r_.free_symbols}")
+print("F1. one kept variable: V f = const = 0, so V=0 for every f; two different f, same V, drift D f'/f differs. (no number needed)")
+print("F2. two homogeneous states, same tensor per size, one polar angle kept, azimuth differs: rate of uv in unit shear")
+# kernel: d<uv>/dt=-<vv>+rapid pressure, du_i/dt=-u_i,j part + 2 k_i kx v/k^2
+from scipy.optimize import linprog
+rows=[]
+for ph in np.arange(24)*math.pi/12:
+    th=1.0; k=np.array([math.sin(th)*math.cos(ph),math.cos(th),math.sin(th)*math.sin(ph)]); e1=np.cross(k,[0,1,0]); e1/=np.linalg.norm(e1); e2=np.cross(k,e1)
+    G=np.zeros((3,3));G[0,1]=-1; G+=2*np.outer(k,[0,1,0])*k[0]
+    for pol in np.arange(6)*math.pi/6:
+        a_=e1*math.cos(pol)+e2*math.sin(pol); E=np.outer(a_,a_); dE=G@E+E@G.T; rows.append(list(E[np.triu_indices(3)])+[dE[0,1]])
+rows=np.array(rows); T0=rows[:,:6].mean(0)
+r=[linprog(s_*rows[:,6],A_eq=rows[:,:6].T,b_eq=T0) for s_ in (1,-1)]
+for o in r: print("   all six averages",(rows[:,:6].T@o.x).round(4)," d uv/dt",round(float(rows[:,6]@o.x),4))
+print("F3. but for ONE fixed steady mean: keep s(tau)= stress the state will have after tau. Shift law ds/dt=ds/dtau, any state")
+from scipy.linalg import expm
+A_=rng.normal(size=(7,7)); Q=rng.normal(size=(7,7)); R=rng.normal(size=(7,7)); R=R@R.T; f=lambda R,t:np.trace(Q@expm(A_*t)@R@expm(A_*t).T)
+R1=expm(A_*.3)@R@expm(A_*.3).T; print(f"   s(t=.3,tau=.5) - s(0,.8) relative {abs(f(R1,.5)/f(R,.8)-1):.1e}")
