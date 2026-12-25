@@ -1,0 +1,102 @@
+program b2c70e244f7698079b9fffaa526abcacc42d1c19f082472ea49e76225124b6a6  checks 398a4968502c973936aa02bb0a685a56315aa2a2f363c8ebdcf3309498cdf8b7  form 85b91be06842c02d932ce2ef5d254a190c99c6110f991ece720363387ddfe150
+--- net 2.5: 150 waves, 856 stored triads, grid (16, 7, 7)
+0  stored triads that aren't the form's, or missing: 0.0e+00 pass (limit 1)
+a  triads alone, energy given over |u||N|: 4.1e-17 pass (limit 1e-10)
+b  right-hand side: d(k.u)/dt, over |k||du/dt|: 1.0e-16 pass (limit 1e-12)
+b  right-hand side of the mirror wave, computed without using mirrors: 3.8e-16 pass (limit 1e-12)
+d  without triads against the form's linear matrix: 9.7e-17 pass (limit 1e-12)
+d  slope of the closed solution against the right-hand side without triads: 4.1e-13 pass (limit 1e-09)
+d  closed solution at t = 0 against the start: 3.3e-17 pass (limit 1e-12)
+e  grid product against the stored triads one by one: 4.1e-16 pass (limit 1e-12)
+e  grid product against all pairs p + q = k, no triad list: 4.5e-16 pass (limit 1e-12)
+e  grid product against the form's own coefficients: 4.1e-16 pass (limit 1e-12)
+c  waves whose exact exchange is zero (0), largest value over the largest gain: 0.0e+00 pass (limit 1e-12)
+c  worst wave of 75, in standard errors, 20000 draws (2 above 2, rms 0.96): 2.2e+00 pass (limit 3)
+c  overall factor 0.9992 +- 0.0021, off 1 by: 8.2e-04 pass (limit 0.02)
+   (one standard error of the factor with 256 draws: 0.019; largest standard error of a wave over the largest gain: 8.3e-03)
+c  start energy off 1: 4.4e-04 pass (limit 0.02)
+c  a draw's divergence: 8.1e-17 pass (limit 1e-12)
+f  put-back: numbers that differ from the form's map: 0.0e+00 pass (limit 1)
+f  put-back: divergence on the net as it was: 1.2e-16 pass (limit 1e-12)
+f  put-back: a wave vector that isn't the old one: 0.0e+00 pass (limit 1e-12)
+f  put-back: energy left out: 3.7e-16 pass (limit 1e-12)
+f  -uv over the kept half against all waves: 1.1e-16 pass (limit 1e-12)
+f  energy rate of the right-hand side against work less loss: 1.6e-15 pass (limit 1e-12)
+--- net 3.0: 232 waves, 2032 stored triads, grid (20, 10, 10)
+0  stored triads that aren't the form's, or missing: 0.0e+00 pass (limit 1)
+a  triads alone, energy given over |u||N|: 3.8e-17 pass (limit 1e-10)
+b  right-hand side: d(k.u)/dt, over |k||du/dt|: 1.0e-16 pass (limit 1e-12)
+b  right-hand side of the mirror wave, computed without using mirrors: 4.5e-16 pass (limit 1e-12)
+d  without triads against the form's linear matrix: 9.3e-17 pass (limit 1e-12)
+d  slope of the closed solution against the right-hand side without triads: 3.5e-13 pass (limit 1e-09)
+d  closed solution at t = 0 against the start: 5.1e-17 pass (limit 1e-12)
+e  grid product against the stored triads one by one: 4.3e-16 pass (limit 1e-12)
+e  grid product against all pairs p + q = k, no triad list: 4.9e-16 pass (limit 1e-12)
+e  grid product against the form's own coefficients: 4.3e-16 pass (limit 1e-12)
+c  waves whose exact exchange is zero (2), largest value over the largest gain: 4.9e-31 pass (limit 1e-12)
+c  worst wave of 116, in standard errors, 20000 draws (6 above 2, rms 0.98): 2.4e+00 pass (limit 3)
+c  overall factor 0.9981 +- 0.0022, off 1 by: 1.9e-03 pass (limit 0.02)
+   (one standard error of the factor with 256 draws: 0.019; largest standard error of a wave over the largest gain: 7.4e-03)
+c  start energy off 1: 4.4e-04 pass (limit 0.02)
+c  a draw's divergence: 8.1e-17 pass (limit 1e-12)
+f  put-back: numbers that differ from the form's map: 0.0e+00 pass (limit 1)
+f  put-back: divergence on the net as it was: 1.4e-16 pass (limit 1e-12)
+f  put-back: a wave vector that isn't the old one: 0.0e+00 pass (limit 1e-12)
+f  put-back: energy left out: 1.7e-16 pass (limit 1e-12)
+f  -uv over the kept half against all waves: 1.1e-16 pass (limit 1e-12)
+f  energy rate of the right-hand side against work less loss: 1.2e-15 pass (limit 1e-12)
+--- both nets: start of the same seed differs: 0.0e+00 pass (limit 1e-300)
+f  fourth-order conditions of the table: pass
+f  window S t = 60, 62 ... 120, 31 values: pass
+f  death mark at S t = 120, and at 60: pass
+f  a draw with streaks only is dead: pass
+f  bootstrap: 95% interval holds the truth in 0.950 of 400 made-up sets (0.92 to 0.98): pass
+f  bootstrap: width against 3.92 standard errors within 10%: pass
+f  ratio: form over exact, low from the high average; the same twice: pass
+f  ratio: average at or below zero is endless, no draw is none: pass
+f  words: pass, stop on both sides, between: pass
+f  words: nets that disagree, one net only, edges: pass
+f  words: 60% living, all draws far out, living ratio fine or on the other side or on one net only: between, not stop: pass
+f  words: fewer than half living on either net: the one word only, whatever the ratios: pass
+f  late step check: per draw, 99% interval of the difference holds zero: pass
+f  budget: pass
+f  seeds: 1 to 256 on each net once, first 32 again halved: pass
+f  sealed progress comes back in every bit, closed to others, hash beside it: pass
+f  sealed file of another job refused: pass
+f  no permission file: refused: pass
+f  stepping without a permission: refused: pass
+f  the three hashes are those of the files: pass
+f  progress taken up again gives the same bits (made-up shuffle, nothing stepped): pass
+f  score without records refused: pass
+f  score of made-up records equal to the form: pass: pass
+f  score with a failed late check: ratios shown, no mark: pass
+f  record changed after sealing: refused: pass
+ALL CHECKS WITHOUT STEPPING: pass
+net 2.5: without triads against the closed solution, S t = 2, worst of 4 draws: 5.0e-10 pass (limit 1e-06)
+net 2.5: step halved, S t = 2, worst of 32 draws: 6.3e-07 pass (limit 0.0001)
+net 2.5: taken up again, numbers that differ in any bit: 0.0e+00 pass (limit 1)
+net 3.0: without triads against the closed solution, S t = 2, worst of 4 draws: 5.0e-10 pass (limit 1e-06)
+net 3.0: step halved, S t = 2, worst of 32 draws: 1.4e-06 pass (limit 0.0001)
+net 3.0: taken up again, numbers that differ in any bit: 0.0e+00 pass (limit 1)
+time of the whole over 3 hours, 4 processes: 1.1e-01 pass (limit 1)
+net2.5_seeds001.sealed: finished, sha256 a11ad7cb52335630ce15a84d5ef5ac05139d1c0f3fcd86529a6eb6cf476cb7b3
+net2.5_seeds065.sealed: finished, sha256 a541214e5ae3400ef7e91c2452d3baae5ee21ec6a5aa5b8a83a0ea7f6a0bd00f
+net2.5_seeds129.sealed: finished, sha256 af209d0b3bfb931ce7c5ec2fe3b7688312a63562fd4ad4c23b19dfe831063480
+net2.5_seeds193.sealed: finished, sha256 ed1efed10d388a9c6820645473319a19fb3c2b1e49079cc408bf003524e79add
+net3.0_seeds001.sealed: finished, sha256 7d5a21480f44a191ac156e7b4ab1853cb34fe39c3fd32d5041c492412d7e0f32
+net3.0_seeds065.sealed: finished, sha256 d872646ec365408a1f9dfaf0685818539f2828313eb93deb2e5d0d0aaf92c64d
+net3.0_seeds129.sealed: finished, sha256 f921165615b5bbc708bd6701c2ce41c16b0f426742b274206382fa96861c937e
+net3.0_seeds193.sealed: finished, sha256 7d65a563907e7aeed2a510653f59ac3f2a8c85899e0cb4a3344951db6a2f4bc3
+net2.5_halved.sealed: finished, sha256 0e6916b371f3dc9be03f0f1f9e67e034cab8fdf0b436ded631d6daa4135d8c0c
+net3.0_halved.sealed: finished, sha256 7bfb7ec6999e4c14fd0449eed8d7cbaf93de7fc5ef97aab2fb128a6ad10c9185
+net 2.5: form 1c over exact, all 256 draws   2.490  (2.255 to 2.826)
+         living draws alone                 1.515  (1.427 to 1.612)
+         kept-triad fading, no verdict      2.271  (2.056 to 2.578)
+         living at S t = 60: 0.762   at S t = 120: 0.582
+         energy budget, miss over work: 5.4e-08 pass (1%)   step halved, late: pass
+net 3.0: form 1c over exact, all 256 draws   1.989  (1.839 to 2.184)
+         living draws alone                 1.400  (1.348 to 1.453)
+         kept-triad fading, no verdict      1.865  (1.724 to 2.048)
+         living at S t = 60: 0.770   at S t = 120: 0.691
+         energy budget, miss over work: 8.8e-08 pass (1%)   step halved, late: pass
+MARK: between
