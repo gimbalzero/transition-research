@@ -134,3 +134,27 @@ Two fadings that see the stirrer a only through vorticity (w_a = curl a):
 - V shows that the claim of part 10 has a real way out: energy, possible averages and a still edge can go together. But V as written fails two exact demands. Its loss also grows without end with the smallest swirls: about p^(2/3) at wave p in an endless range, by estimate.
 - S has the right zeros, also the plane turning that the seventh form and Kaneda's theory miss. It fails only through the square C^H C.
 - **Next:** S in a form where the triple correlation fades (route b), so that no partner is needed. Then the open question is the guarantee of possible averages, which is Celeste's. Not tried: whether S keeps the right constant in a box; that is a test for Astrid.
+
+## 13. Without a partner: what is left (2026-12-25; tests fixed and pushed before their program)
+**Correction to part 12.** S doesn't keep still fluid still, partner or not. Its rate of change of vorticity is zero there, but it isn't divergence-free by itself: only together with being carried is it. Making it so adds a gradient that reaches everywhere.
+
+**One swirl at a time can't work (by hand, for one class).** Take any fading C[a]v = P(a combination of a·∇v, v·∇a and a_j∇v_j), x, y, z their weights (v_j∇a_j is minus the third, up to a gradient).
+- Still fluid stays still: for a and v without vorticity the third equals the first, so x + z = y. What is left is x (curl v) x a + y (curl a) x v.
+- Uniform a fades nothing: x = 0. Uniform v isn't faded: y = 0. **Nothing is left.**
+
+The seventh form's pressure fading lies outside this class (it isn't local before P); it passes both uniform demands and fails the still one. Whether something else outside passes all three is open. **What broke:** *each swirl has a loss of its own, and three are added.* Astrid suspects the same from her side.
+
+**Celeste's cap passes.** Her rule replaces G by R^1/2 (...) R^-1/2 G. Its result lies in the range of R, and every motion there has no vorticity in still fluid. So the cap may be used in a free layer.
+
+**Form J: the three are stirred together.** T(s) = E_a[ e^(sK_a) (x) e^(sK_a) (x) e^(sK_a) ] σ, K_a v = 2B(a,v) + L v, the exact motion of a weak swirl in a frozen field a drawn from R, **the same a for all three.** In words: *three swirls forget each other only by what the rest of the flow does differently to each.*
+- Uniform a: a shift of all three, T unchanged. Still fluid: exact, since K_a keeps it. Streaks: exact. Energy: b_k + b_p + b_q = 0. No number.
+- Choices: a frozen, Gaussian, independent of the three; its own ageing left out.
+- **The danger:** a weak swirl in a frozen field can grow. An average of growing things may never settle, and then there is no steady exchange.
+- Relatives, from memory: Kraichnan's white-in-time carrying model, where the same cancellation holds for scalars. Prior art not searched.
+
+**Tests** (`validation/turbmom_v2_joint_fading.py`). Small box, all waves with |k|² <= 3 and <= 5, r ~ k^(-11/3), exact coefficients, no L. Time in units of 1/(rms gradient). c(s) = overlap of T(s) with T(0).
+- J1. Adding a uniform a of 5 times the rms speed changes c by less than 1e-10; the product of three separately averaged memories falls.
+- J2. **Can kill: c falls below 0.1 and |c| stays below 0.1 up to s = 12, and ∫c ds to 12 is within 10% of that to 6.** I expect a failure through growth.
+- J3. The same with only the energy-conserving half of K_a (K - K^H)/2, which can't grow but breaks the still-fluid demand: does it settle? Reported.
+- J4. For S without partner in the layer of check 3: vorticity left outside after making it divergence-free, against the largest inside. I expect more than 1%.
+No Kolmogorov constant is computed: that is Astrid's.
