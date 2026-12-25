@@ -1,0 +1,40 @@
+# Version 2 in pieces (owner, 2026-12-25)
+
+Still 1-D, still one governing equation with nothing fitted or tuned. What we got stuck on is split into pieces, each with a team lead who tries to **solve** it, from scratch where the known tools fail: new methods are wanted, not only new uses of old ones.
+The pieces then have to join into one equation. This page says what each piece is and what all of them must obey.
+
+## The pieces
+| # | Piece | Lead, branch | The question | Where we got stuck |
+|---|---|---|---|---|
+| 1 | **Memory** | Astrid, `claude/piece-memory` | What sets how long a swirl keeps the motion it was given, in every flow? | borrowed theories give Ko 1.72 to 2.26 or forget too fast; a fifth of k/eps fits walls and uniform shear and fails in mixing layers |
+| 2 | **Main flow, rotation, and averages that stay possible** | Celeste, `claude/piece-exact-motion` | How can the exchange between swirls feel shear and rotation exactly and never make an energy negative? | three families, each fails one of the two or forgets too fast |
+| 3 | **Next to a smooth wall** | Emeka, `claude/piece-wall` | What do a wall and viscosity do to the exchange, does a lasting turbulent state exist in the equation, and why is the shear near the wall higher in small channels? | no form has been solved between walls; several paper forms for the wall layer failed |
+| 4 | **Rough walls** | Flora, `claude/piece-rough` | What does a rough wall do, from its geometry alone? | not started; 13 rows |
+| 5 | **Supersonic flow with heat** | Gideon, `claude/piece-heat` | What changes when density and viscosity vary with height, and does the same exchange carry the heat? | not started; 7 rows |
+| 6 | **Other shapes** | Henrike, `claude/piece-shapes` | Pipe, annulus, curved channel, open surface, jets, wakes, mixing layers: does one tensor equation give them with no extra term? | by argument only |
+| - | **Joining** | Ada, `claude/upbeat-ptolemy-prz23u` | Do the pieces fit in one equation? | - |
+
+Four sessions build a memory principle each ([own_principle.md](ideas/round_3/own_principle.md)); their cards go to Astrid for testing. Clara keeps the walls with unequal stress; that work is asleep.
+
+## What every piece must obey, so that they join
+1. **One object.** The unknowns are the mean flow U and the two-point average R of the velocity fluctuations (with density and temperature in piece 5). A piece may need more unknowns; it says so on its first page, because all others have to carry them.
+2. **One form.** Change of R = exact linear motion (main flow, pressure, viscosity, rotation, walls) + exchange between swirls. A piece changes the exchange or its memory. It never adds a term for one flow.
+3. **Energy.** The exchange moves energy and makes none.
+4. **Averages stay possible.** No energy of any motion becomes negative.
+5. **Every observer agrees.** Uniform carrying changes nothing; turning enters only as the exact Coriolis motion.
+6. **Limits.** Viscosity alone gives the exact decay; no main flow gives box turbulence.
+7. **No fitted or tuned number, no flow switch, no validity window.** Choices are listed and counted.
+If a piece can't be solved under one of these, that is a finding: say which, prove it if you can, and tell Ada. The list can be changed, by Ada, for everybody at once. It isn't bent in one piece.
+
+## How a lead works
+1. **First page, before trying anything:** `pieces/<piece>/page.md`: the problem in one exact sentence; what is exactly known; which assumption broke in each earlier try; what would count as solved and what as proof that it can't be. Push it.
+2. **Then try, several ways.** At least three routes that differ in their physical claim, at least one invented here. Search our archive and the literature before calling anything new. Predictions and pass marks are pushed before a program runs.
+3. **Paper level:** checks of about a minute. No simulation, no long job, no solve of a benchmark flow, no scores.
+4. **People.** You may start up to two sessions (layer 3, on the current Sonnet; one job, one branch each) or use the project's agents. You may call a fresh judge on your people's work with a neutral brief, never on your own idea: for that, ask Ada.
+5. **Nobody rules on their own idea,** and a failed test kills the equation, not the physical claim.
+6. **Report** when the first page stands, and then only for a success, a failure with its reason, a surprise, or something that touches another piece: at most 120 words and a path. Push at least every 30 minutes.
+7. **Closed to all:** scores files, `run*/`, `b1d/distance.md`, `data/homogeneous_shear_stationary`, `data/channel_injection_suction`, anything sealed. **No scored flow may choose or adjust anything** (`b1d/SPEC.md` section 9 lists the open ones). Piece 4 also keeps shut the
+   sources held for its later test: Ma, Alame & Mahesh; Flack et al. 2019; Flack, Schultz & Barros 2020; comparison figures of Meneveau et al. 2024; the KfK 2885 results.
+
+## Order of joining
+1 and 2 first, since they are two halves of one term; then 3; then 4, 5 and 6. Pieces 3 to 6 don't wait: they work out what is exact, and what they need from 1 and 2 whatever that turns out to be. A joined equation goes to a fresh judge before anything is solved with it.

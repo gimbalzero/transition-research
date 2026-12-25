@@ -1,5 +1,7 @@
 # Version 2: what goes in, one at a time (owner, 2026-12-24)
 
+> **Since 2026-12-25 the work runs in parallel pieces, see [pieces.md](../pieces.md).** This page stays as the record of step 1.
+
 Each step stands on paper and is judged before the next one leans on it. No new number at any step. Channel run on hold.
 
 | Step | What | Rows that hang on it | State |

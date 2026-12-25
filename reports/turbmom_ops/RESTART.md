@@ -6,6 +6,11 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
+## Current plan (owner, 2026-12-25, 02:00 UTC)
+
+**Version 2 is split into six pieces with a team lead each: [pieces.md](pieces.md).** It replaces the one-at-a-time order of [order of work](ideas/v2_order_of_work.md). Four sessions build a memory principle each ([round three](ideas/round_3/README.md)).
+The owner can restart the weekly usage limit at once when it ends, so it no longer holds work back. Messages between sessions stay few. Still no simulation or long job before the equation stands.
+
 ## Newest (2026-12-24, 01:10 UTC)
 
 - **Version 2 now means: no fitted number, one equation for all flows** (owner; [direction](b1d/version2_direction.md)).
