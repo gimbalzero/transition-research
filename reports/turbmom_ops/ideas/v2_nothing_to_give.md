@@ -24,3 +24,15 @@ Share removed = sum of (1 - λ_t)|X_t| over sum of |X_t|, averaged over the seco
 Not covered whatever comes out: walls, moving wave vectors, a wide range of sizes.
 
 ---
+## Result of the first test: it passes, and it is empty
+
+All four marks hold (script and log `validation/turbmom_v2_nothing_to_give.py`), but the rule **never acted**: in 5 time units nothing went negative in these cases, also without the rule. The run was fixed too short. With step 0.2 and 20
+time units (a probe, no log), without the rule the averages go to -0.12 and -0.19, first at about 8.6 (round 1/3) and 2.2 (one-component 1/3), as the judge found. So the first test says nothing for the rule.
+
+## Second test, fixed now, pushed before it is computed
+Same program, **20 time units**, steps 0.2 and 0.1. Marks 1, 3 and 4 as before; share averaged over the second half.
+- Seen in the probe at step 0.2: round 1/3 (7.0%), one-component 1/3 (about 6%).
+- **Not seen:** the judge's start with nearly all energy in the largest waves, 0/0 and 1/3; stronger main flow, round 2/2, 2/0 and 3/3. Main flow outweighs the loss of grip near walls, so these count most.
+- New mark 5: without the rule at least one case must go below -1e-3, else the test is empty again. The run without the rule is printed beside it.
+
+---

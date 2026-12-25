@@ -1,0 +1,10 @@
+round         0/0: lowest  0.0e+00  0.0e+00   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+round         0/3: lowest  0.0e+00  0.0e+00   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+round         1/3: lowest  0.0e+00  0.0e+00   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+one-component 0/3: lowest  0.0e+00  0.0e+00   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+one-component 1/3: lowest  0.0e+00  0.0e+00   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+largest       0/0: lowest -3.3e-18 -1.7e-18   share removed   0.0%   0.0%  (largest at one moment   0.0%)
+(1) never negative, energy kept: holds
+(2) round without main flow untouched: holds
+(3) share settles with the step: holds
+(4) share removed below 10% in every case: holds
