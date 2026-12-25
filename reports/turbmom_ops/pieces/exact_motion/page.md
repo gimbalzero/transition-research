@@ -2,7 +2,7 @@
 
 **Status.** Route 1 as first fixed FAILED (test 2); its "never negative" argument below is wrong.
 
-> **Form 1b, judge: derivation and box test each SOUND WITH LIMITS** (`judge/exact_motion_form_1b_derivation.md` on the coordinator's branch).
+> **Form 1b, judge: derivation and box test each SOUND WITH LIMITS** (form 1c below is unjudged) (`judge/exact_motion_form_1b_derivation.md` on the coordinator's branch).
 > - *May be said:* "Form 1b holds every pair correlation at or below one with a map that never amplifies, conserves energy exactly, ignores uniform carrying and leaves steady round turbulence unchanged." / "In a small box with fixed wave vectors, no viscosity and 20 time units (one case 60), averages
 > stayed non-negative in all 21 cases at step 0.05; three went negative at step 0.1, and not at 0.025 over 5 units." / "It rests on two choices: which survivors are allowed, and the least-moving map to them. The share, 15 to 30% with stretching and turning together, belongs to these choices."
 > - *May not be said:* that averages are guaranteed; that "least moved in energy" is its one assumption or defines it; that linear motion stays exact where the cap acts; that all marks held (energy and size failed); that it is derived, a mere safeguard, or ready to join.
@@ -375,3 +375,25 @@ Test 4a holds in all five marks (`validation/turbmom_v2_exact_motion_joint.py`).
 - *My first guess at the reason was wrong.* I thought form 1c leaves a response along the empty direction when the survivors lie in one direction. It is the other way round (`validation/turbmom_v2_exact_motion_empty.py`): form 1c leaves about 2 sqrt(r) there, form 1b up to 0.7. So **form 1b doesn't empty both sides when the survivors
  are nearly one-component**, and my sentence "it empties both sides" holds for it only when they aren't.
 - *What is left:* the energy along a direction really reaches zero, and a finite step overshoots it by an amount that goes as the step squared at most and depends on where the step falls. **Test, said before it is run:** at step 0.0125 to 1.5 units the lowest value is above -4e-5. If it is near -1e-4, the form lets averages go negative and this is no error of the step.
+
+**The finest step, run:** lowest -1.3e-5 at step 0.0125 to 1.5 units, above the -4e-5 said beforehand; so -3.0e-4, -1.3e-4, -1.3e-5 with the step. That fits an energy that touches zero and is overshot by the step. The mark that failed stays failed, and the energy does touch zero there: with form 1c the guarantee
+is as thin as the argument for it. Form 1b stays at +2e-8 at all three steps.
+
+## Result of test 4c: form 1c in uniform shear
+Unjudged, screen-grade, one code, one coarse net (|k| <= 2.5). Script and log: `validation/turbmom_v2_exact_motion_joint_alive.py`. Averages over S t 30 to 40 unless said.
+
+| | 1/100, start 0.1: 1c | 1b | 1/20, start 1: 1c | 1b |
+|---|---|---|---|---|
+| K1. Lowest eigenvalue | **holds**, -1e-15 | -1e-15 | **holds**, -7e-16 | -6e-16 |
+| K2. Word; -uv/k | **alive**; 0.256 | alive; 0.257 | **alive**; 0.288 | alive; 0.241 |
+| uu, vv, ww (0.52, 0.19, 0.29 measured) | **0.50, 0.24, 0.26** | 0.67, 0.16, 0.17 | **0.47, 0.26, 0.26** | 0.88, 0.07, 0.05 |
+| K3. Share of the cap, S t 20 to 40 | **6 to 12%** | 28 to 41% | **6 to 8%** | 42 to 61% |
+| K4. Energy error; half step over S t 20 to 24 | 2e-16; 0.3% | 3e-16; not run | 4e-16; 0.2% | 4e-16; not run |
+| D1. What the exchange takes out of uu, change by the cap | **-3%** | -33% (one instant) | **-4%** | -39% (one instant) |
+| D3. Large streaks: part of what the cap takes; of the energy | 81%; 30% | 98%; 37% | 86%; 36% | 99%; 63% |
+
+- **All of K1, K2 and K4 hold, D2, D3 and D4 too.** By D1's own words the split of the energy is now that of the eighth form's exchange, not of the cap.
+- **So the brake on the streaks was form 1b's choice of survivors, not the inequality.** Both forms hold the same inequality; the one that changes the survivors least hardly slows the hand-over.
+- By K3 the memory is mostly that of the eighth form: the cap is close to a guard after S t = 20 (6 to 12%), and does 12 to 17% before, S t 5 to 20 in the first case.
+- *What this isn't.* The measured parts were known before; they were no mark, and vv is above the measured one. Energy isn't steady: k goes 4.9 to 2.9 over the last stretch at 1/20 and still grows at 1/100, where putting the net back takes 56% of the loss (15% at 1/20). "Alive" doesn't tell memories apart. One net, one speed of shear, no walls.
+- **Where 1c is worse than 1b:** the hard box case above, and no fast program between walls yet.

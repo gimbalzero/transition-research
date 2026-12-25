@@ -1,0 +1,40 @@
+viscosity 1/100, start energy 0.1
+  lowest eigenvalue over the mean energy per wave -9.8e-16   
+  word alive: cross-flow energy S t 20-30 6.776e-01, 30-40 3.694e+00, without exchange 5.4e-03
+  k 3.688, -uv/k 0.256, shares 0.50 0.24 0.26; put-back takes 56% of the loss after S t = 20
+  budget miss over the production -4.6e-03
+  share of the cap in windows of 5: 4% 12% 17% 17% 12% 9% 8% 6%
+  k at S t = 0, 4, ...: 0.10 0.15 0.23 0.45 0.75 1.02 1.21 1.60 2.50 3.52
+  largest map before it is held at one, less one: 4e-10; largest energy error of the exchange 2e-16
+  averages S t 20 to 40; order uu vv ww
+  energy shares 0.58 0.20 0.22
+  exchange with the cap       -0.563   0.431   0.132
+  exchange never capped       -0.579   0.437   0.142
+  the cap takes from uu, vv, ww: 158% -60% 2%
+    large streaks   30% of the energy,  81% of what the cap takes; into uu  -0.729 capped,  -0.814 never capped
+    small streaks   11% of the energy,  10% of what the cap takes; into uu  -0.128 capped,  -0.126 never capped
+    large others    24% of the energy,   6% of what the cap takes; into uu  -0.127 capped,  -0.117 never capped
+    small others    35% of the energy,   3% of what the cap takes; into uu   0.421 capped,   0.479 never capped
+  D1 out of uu: the cap changes it by -3%
+  D2 more than half of what it takes is uu: True;  D3 streaks lose more than their part of the energy: True
+  half step over S t 20 to 24: energy 1.1749 1.1762, -uv 0.1640 0.1641, share 0.127 0.126; largest change 0.3%
+viscosity 1/20, start energy 1
+  lowest eigenvalue over the mean energy per wave -6.6e-16   
+  word alive: cross-flow energy S t 20-30 3.317e+00, 30-40 3.650e+00, without exchange 2.2e-03
+  k 3.476, -uv/k 0.288, shares 0.47 0.26 0.26; put-back takes 15% of the loss after S t = 20
+  budget miss over the production -5.1e-03
+  share of the cap in windows of 5: 7% 13% 10% 8% 8% 7% 6% 7%
+  k at S t = 0, 4, ...: 1.00 0.76 0.80 1.09 1.68 2.68 4.09 4.85 3.83 2.88
+  largest map before it is held at one, less one: 7e-10; largest energy error of the exchange 4e-16
+  averages S t 20 to 40; order uu vv ww
+  energy shares 0.56 0.23 0.21
+  exchange with the cap       -0.943   0.694   0.249
+  exchange never capped       -0.982   0.707   0.275
+  the cap takes from uu, vv, ww: 202% -105% 3%
+    large streaks   36% of the energy,  86% of what the cap takes; into uu  -1.557 capped,  -1.713 never capped
+    small streaks    6% of the energy,   0% of what the cap takes; into uu   0.055 capped,   0.062 never capped
+    large others    31% of the energy,  11% of what the cap takes; into uu  -0.215 capped,  -0.183 never capped
+    small others    27% of the energy,   3% of what the cap takes; into uu   0.774 capped,   0.853 never capped
+  D1 out of uu: the cap changes it by -4%
+  D2 more than half of what it takes is uu: True;  D3 streaks lose more than their part of the energy: True
+  half step over S t 20 to 24: energy 3.4971 3.5035, -uv 1.1770 1.1787, share 0.075 0.075; largest change 0.2%
