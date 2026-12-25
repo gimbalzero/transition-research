@@ -176,7 +176,7 @@ def run(save="default", K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, s
     b.every = every
     f = form or Capped(int(round(memory / dt)), twin=True)
     f.begin(b, dt)
-    names = [n for n in ("T", "S", "free") if hasattr(f, n)]
+    names = [n for n in ("T", "S", "free", "watch") if hasattr(f, n)]
     for x in ("share", "top", "size", "leak"):
         if not hasattr(f, x):
             setattr(f, x, [] if x == "share" else 0.0)                    # a form without a cap

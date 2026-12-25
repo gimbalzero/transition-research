@@ -4,7 +4,7 @@ Research code, screen-grade.  One convex problem fixes the map, for matrices of 
 With F an orthonormal basis of the directions that are cut, S_F = F^H S F, R_F = F^H R F:  M = 1 - F (1 - T) F^H,  T S_F T = R_F."""
 import numpy as np
 
-from .v2_alive import dag
+from .v2_alive import dag, proj
 from .v2_capped import Capped, across
 
 I2 = np.eye(2)
@@ -107,3 +107,32 @@ class Joint(Capped):
         M[:, i] = e @ m @ Et
         M[:, j] = M[:, self.box.mirror[j]].conj()
         return M
+
+
+def classes(box, k):
+    """streaks with |k| <= 1.5, streaks above, other waves with |k| <= 1.5, others above: [4, wave]"""
+    streak, large = box.k0[:, 0] == 0, (k * k).sum(1) <= 2.25 + 1e-9
+    return np.array([streak & large, streak & ~large, ~streak & large, ~streak & ~large])
+
+
+def look(form, R, k):
+    """at the averages R: [energy, exchange with the cap, without it, survivors the cap takes (sum over ages times step)] by class and uu, vv, ww: [4, 4, 3]"""
+    b, B, M = form.box, form.box.coef(k), form.cap(R, k)
+    new = 0.5 * b.source(B, R)
+    X = [b.receive(B, form.dt * (new + T.sum(0))) for T in (form.legs(M, form.T), form.legs(proj(k)[None] + 0j, form.free.sum(0)[None]))]
+    P = proj(k)
+    took = form.dt * (P @ form.S @ P - M @ form.S @ dag(M)).sum(0)
+    c = classes(b, k)
+    return np.array([[np.einsum("waa->wa", x).real[q].sum(0) for q in c] for x in (R, *X, took)])
+
+
+class Watched(Joint):
+    """form 1c with a record of what the cap does, one entry per step"""
+    def begin(self, box, dt):
+        super().begin(box, dt)
+        self.watch = np.zeros((0, 4, 4, 3))
+
+    def advance(self, R, k, kmid, dt):
+        if not self.first:
+            self.watch = np.concatenate([self.watch, look(self, R, k)[None]])
+        super().advance(R, k, kmid, dt)

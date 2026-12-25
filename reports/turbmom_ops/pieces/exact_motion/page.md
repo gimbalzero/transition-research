@@ -315,3 +315,16 @@ kept no such record, only its last saved state (S t = 40).
 *Prediction:* D1 the cap, D2 yes, D3 yes with less confidence, D4 yes with less confidence.
 
 **Test 4c, completed:** marks K1 to K3 as fixed. K4, half step: from the state saved at S t = 20, on to S t = 24 at steps 0.05 and 0.025, stored ages filled in between by straight lines; energy, -uv and share, averaged over the stretch, within 10% of each other.
+
+**First reading, form 1b at its last saved state, S t = 40** (one instant, computed by hand from the saved state with `look` in `src/turbmom/v2_joint.py`; no log yet; form 1c's run will carry the full record):
+
+| | Viscosity 1/100 | Viscosity 1/20 |
+|---|---|---|
+| Exchange into uu, vv, ww with the cap | -1.18, 0.76, 0.42 | -2.41, 1.70, 0.71 |
+| The same averages, memory never capped | -1.76, 1.02, 0.74 | -3.98, 2.78, 1.19 |
+| D1. Taken out of uu, change by the cap | **-33%** | **-39%** |
+| D2. Part of what the cap takes that is uu | 88% | 93% |
+| D3. Large streaks: part of what the cap takes; part of the energy | 98%; 37% | 99%; 63% |
+
+**So by D1 it is the cap, as argued:** it sits on the large streaks, in their streamwise motion, and slows the hand-over to v and w by a third or more. *Not shown:* that a flow without this brake would settle at measured parts; the uncapped exchange has no possible averages of its own.
+This is a mark against the rule as physics: in real shear flow streaks do hand their energy on.
