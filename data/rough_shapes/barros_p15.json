@@ -34,7 +34,7 @@
    "gap": "k_a 24.3 with k_rms 40.4 (ratio 0.60)",
    "nominal": "k_rms = 40.4, as printed",
    "alternatives": [
-    "k_rms about 30.4, from k_a and Gaussian heights"
+    "k_rms about 30.4, from k_a and Gaussian heights; to be solved: reading 'filter', longest wave 9.8 mm, shortest 144.7 um, the same four tile seeds"
    ],
    "basis": "the source prints both (sources.md 6.1). 40.4 fits k_t/k_rms 2.6 (p05: 2.8); 30.4 fits k_a/k_rms 0.80 (p05: 0.81) but gives k_t/k_rms 3.4"
   },
@@ -42,16 +42,16 @@
    "gap": "what P is the slope of",
    "nominal": "amplitude filter H = k^P, the source's recipe (power per wave vector ~ k^(2P))",
    "alternatives": [
-    "ring spectrum E(k) ~ k^P",
+    "ring spectrum E(k) ~ k^P, four tiles for both surfaces (longest wave = the tile)",
     "power per wave vector ~ k^P"
    ],
-   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): only this reading passes the 1 mm test for p15. No reading passes it for p05; alternatives are built with the tile as longest wave"
+   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): with a sharp filter, only this reading passes the 1 mm test for p15, and no reading passes it for p05; alternatives are built with the tile as longest wave"
   },
   {
    "gap": "lowest wavenumber",
    "nominal": "longest wave 15.4 mm",
    "alternatives": [],
-   "basis": "solved with the highest from the total slope and the height below 1 mm (Barros table 2); one wave per tile is dropped for the nominal reading: no solution"
+   "basis": "solved with the highest from the total slope and the height below 1 mm (Barros table 2); one wave per tile is dropped for the nominal reading: no solution; the source chose 1 mm by a comparison with drag (see highpass_statement)"
   },
   {
    "gap": "highest wavenumber",
@@ -110,5 +110,11 @@
  },
  "highpass_um": 1000.0,
  "k_rms_alternative": 30.4,
- "highpass_shape": "unknown in the source; taken sharp, along the scan line"
+ "highpass_shape": "unknown in the source; taken sharp, along the scan line",
+ "highpass_statement": "the source chose its 1 mm length by a comparison with drag; only height statistics are used here, but they select the reading of the spectrum and p15's longest wave",
+ "k_rms_alternative_cuts": {
+  "reading": "filter",
+  "longest_wave_mm": 9.8,
+  "shortest_wave_um": 144.7
+ }
 }

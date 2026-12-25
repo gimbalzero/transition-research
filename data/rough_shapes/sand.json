@@ -4,7 +4,7 @@
  "limit": "Nobody is truly blind to the published drag of this sand: each packing choice rests on the quotation or geometry measurement given, only.",
  "recalled_flow_results": "yes (the pipe friction measurements are textbook knowledge); no value is used",
  "units": "lengths in k, the mean grain diameter of the pipe",
- "datum": "y = 0 on the wall that carries the grains (lacquer surface on the brass), y positive into the fluid; grain tops at y = k; the wall is a cylinder of radius r + (2/3)(coverage) k",
+ "datum": "y = 0 on the wall that carries the grains (lacquer surface on the brass), y positive into the fluid; grain tops at y = k; the wall is a cylinder of radius r_w about the pipe axis, nominal r_w = r + (2/3)(coverage) k = r + 0.261 k",
  "r": "pipe radius from the water weighing of the coated pipe (volume-equivalent); r/k as printed, as in rough_inputs.json: 15, 30.6, 60, 126, 252",
  "Re_tau": "u_tau r / nu with u_tau^2 = (-dp/dx) r / (2 rho)",
  "bulk": "U_b = Q / (pi r^2); Re_D = 2 r U_b / nu; lambda = (-dp/dx) 2r / (rho U_b^2 / 2)",
@@ -20,7 +20,7 @@
   ],
   "mc_sweeps": 400
  },
- "cylinder": "the flat periodic tile is wrapped on the wall of radius r keeping arc length on the wall; cut where the circumference ends; one seam",
+ "cylinder": "the flat periodic tile is wrapped on the wall of radius r_w (see datum) keeping arc length on the wall; cut where the circumference 2 pi r_w ends; one seam",
  "gaps": [
   {
    "gap": "grain shape",
@@ -41,7 +41,7 @@
   },
   {
    "gap": "coverage (fraction of wall covered by projected grain area)",
-   "nominal": "0.392, counted in Figure 4: union area of all outlines, clear and dim, over the whole photograph",
+   "nominal": "0.392, assumed, from a photograph not shown to be a wall (Figure 4: union area of all outlines, clear and dim, over the whole photograph)",
    "alternatives": [
     "0.319 clear outlines only; 0.407 and 0.473, the same two on the inner frame (edges are darker)",
     "0.547: grains stick where they first touch wet lacquer (random sequential adsorption)",
@@ -73,15 +73,16 @@
    "gap": "the plane r is counted to",
    "nominal": "diameter weighed after coating: r is the volume-equivalent radius; the wall sits at r + (2/3)(coverage) k = r + 0.261 k from the axis",
    "alternatives": [
-    "diameter weighed before coating: the bare brass wall is at r"
+    "diameter weighed before coating: the bare brass wall is at r (r_w = r)",
+    "r counted to the grain tops: r_w = r + k"
    ],
-   "basis": "Table 1 diameters shrink as k grows at each tube size (sources.md 7.1; inference); p. 6 and p. 7 do not say"
+   "basis": "Table 1 diameters shrink as k grows at each tube size (sources.md 7.1; inference); p. 6 and p. 7 do not say. Grain tops: the diameters lose 1.04, 1.08 and 0.35 k of radius per k, against 0.26 (coverage 0.39) to 0.55 (0.82) for one layer's volume; a loss near 1 k is what r at the grain tops gives. The trend is weak (0.36, 0.50, 0.57 without each tube's largest grain)"
   },
   {
    "gap": "mapping the flat layer on the pipe",
    "nominal": "wrap on the wall, arc length kept there",
    "alternatives": [
-    "arc length kept at the grain centres (radius r - k/2)"
+    "arc length kept at the grain centres (radius r_w - k/2)"
    ],
    "basis": "not stated; a 3 per cent difference in the spacing around the pipe at r/k = 15"
   },
@@ -350,5 +351,8 @@
     15.0
    ]
   ]
- }
+ },
+ "coverage_label": "assumed, from a photograph not shown to be a wall",
+ "range_to_carry": "coverage 0.32 to 0.82; wall radius r_w from r to r + k",
+ "rule_for_solving": "every alternative is solved with the same choice in all five pipes; coverages 0.32 and 0.82 are each solved with every radius reading: r_w = r, r + (2/3)(coverage) k, and r + k"
 }

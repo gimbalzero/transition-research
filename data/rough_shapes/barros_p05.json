@@ -34,16 +34,16 @@
    "gap": "what P is the slope of",
    "nominal": "amplitude filter H = k^P, the source's recipe (power per wave vector ~ k^(2P))",
    "alternatives": [
-    "ring spectrum E(k) ~ k^P",
+    "ring spectrum E(k) ~ k^P, four tiles for both surfaces (longest wave = the tile)",
     "power per wave vector ~ k^P"
    ],
-   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): only this reading passes the 1 mm test for p15. No reading passes it for p05; alternatives are built with the tile as longest wave"
+   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): with a sharp filter, only this reading passes the 1 mm test for p15, and no reading passes it for p05; alternatives are built with the tile as longest wave"
   },
   {
    "gap": "lowest wavenumber",
    "nominal": "longest wave 108.0 mm",
    "alternatives": [],
-   "basis": "the 1 mm data can't be met by any reading; so the tile, and the highest from the total slope"
+   "basis": "with a sharp filter the 1 mm data can't be met by any reading; so the tile, and the highest from the total slope; the source chose 1 mm by a comparison with drag (see highpass_statement)"
   },
   {
    "gap": "highest wavenumber",
@@ -101,5 +101,6 @@
   "ES": 0.13
  },
  "highpass_um": 1000.0,
- "highpass_shape": "unknown in the source; taken sharp, along the scan line"
+ "highpass_shape": "unknown in the source; taken sharp, along the scan line",
+ "highpass_statement": "the source chose its 1 mm length by a comparison with drag; only height statistics are used here, but they select the reading of the spectrum and p15's longest wave"
 }

@@ -14,13 +14,15 @@
     "Re_tau": 180,
     "kplus": 15,
     "scale": 0.5,
-    "tiles": 2
+    "tiles": 2,
+    "label": "2017 map, assumed the same"
    },
    {
     "Re_tau": 240,
     "kplus": 40,
     "scale": 1.0,
-    "tiles": 1
+    "tiles": 1,
+    "label": "2017 map, assumed the same"
    }
   ]
  },

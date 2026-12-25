@@ -22,7 +22,9 @@ grit: map 1000 x 500, plan 5.6300 x 2.8150, mean 2.40e-10
   S_z,5x5                               0.16667   source   0.1667   diff +9.32e-08   limit  0.00833   PASS
   highest crest                         0.10308
   deepest trough                       -0.15899
+  row Re_tau 180: 2017 map, assumed the same
   row Re_tau 180: scale 0.5, 2 x 2 tiles, plan 5.6300 x 2.8150, S_q 0.01788, k = 0.08333, k Re_tau = 15.00 (row says 15), slope x 0.2342
+  row Re_tau 240: 2017 map, assumed the same
   row Re_tau 240: scale 1.0, 1 x 1 tiles, plan 5.6300 x 2.8150, S_q 0.03576, k = 0.16667, k Re_tau = 40.00 (row says 40), slope x 0.2342
 
 g24, Re_tau 750: random twins, 4.0 H x 2.0 H, 640 x 320 points; slope by forward differences on this grid
@@ -50,6 +52,14 @@ g24, Re_tau 750: random twins, 4.0 H x 2.0 H, 640 x 320 points; slope by forward
   k_md / H (mean above deepest)        0.059989   source    0.061   diff  -0.00101   limit  0.00305   PASS
   effective slope x                     0.40316   source     0.43   diff   -0.0268   limit   0.0215   MISS
   effective slope z                     0.40257
+ 3 twins: mean, and spread (largest minus smallest)
+  k_rms    0.019732  spread        0
+  k_a      0.015823  spread        0
+  k99      0.099708  spread        0
+  Sk              0  spread        0
+  k_md     0.059989  spread        0
+  ES        0.40151  spread   0.0026
+  ES_z      0.40228  spread  0.00048
 
 g24, Re_tau 1000: random twins, 3.0 H x 1.0 H, 720 x 240 points; slope by forward differences on this grid
  seed 1 (nominal): relative amplitude error left 0.001
@@ -76,6 +86,16 @@ g24, Re_tau 1000: random twins, 3.0 H x 1.0 H, 720 x 240 points; slope by forwar
   k_md / H (mean above deepest)        0.059987   source    0.061   diff  -0.00101   limit  0.00305   PASS
   effective slope x                     0.41297   source     0.43   diff    -0.017   limit   0.0215   PASS
   effective slope z                     0.41073
+ 3 twins: mean, and spread (largest minus smallest)
+  k_rms    0.019732  spread        0
+  k_a      0.015823  spread        0
+  k99      0.099707  spread        0
+  Sk              0  spread        0
+  k_md     0.059987  spread        0
+  ES        0.41111  spread   0.0047
+  ES_z      0.41119  spread   0.0046
+
+g24 effective slope, all twins on both grids: 0.40-0.41 against 0.43
  alternatives on the Re_tau 750 grid, seed 1: k_rms, k_a, k_md, slope x (no verdict)
   spectrum per ring                  0.01973  0.01582  0.05999  0.272
   truncated at 3.09 sigma            0.01979  0.01585  0.06179  0.402
@@ -88,26 +108,26 @@ g24, Re_tau 1000: random twins, 3.0 H x 1.0 H, 720 x 240 points; slope by forwar
 
 barros_p05: P -0.5, tile 108 mm, 2700 x 2700; Gaussian field
   source's own k_a / k_rms = 0.811, high-passed 0.793 (Gaussian heights: 0.798)
-  reading 'ring', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm
+  reading 'ring', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 13.97, slope 0.1324
-  reading 'vector', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm
+  reading 'vector', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 16.49, slope 0.1291
-  reading 'filter', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm
+  reading 'filter', k_rms 25.9: no pair of cut-offs gives slope 0.14 and 12.1 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 15.60, slope 0.1302
 
 barros_p15: P -1.5, tile 108 mm, 2700 x 2700; Gaussian field
   source's own k_a / k_rms = 0.601, high-passed 0.786 (Gaussian heights: 0.798)
-  reading 'ring', k_rms 40.4: longest wave  108.0 mm, shortest  168.6 um; high-passed k_rms 7.02 (table 7.0)
+  reading 'ring', k_rms 40.4: longest wave  108.0 mm, shortest  168.6 um; high-passed k_rms 7.02 (table 7.0), sharp filter
     high-passed slope, ring            0.085247   source     0.08   diff  +0.00525   limit    0.005   MISS
-  reading 'ring', k_rms 30.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm
+  reading 'ring', k_rms 30.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 5.72, slope 0.0873
-  reading 'vector', k_rms 40.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm
+  reading 'vector', k_rms 40.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 9.09, slope 0.0519
-  reading 'vector', k_rms 30.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm
+  reading 'vector', k_rms 30.4: no pair of cut-offs gives slope 0.09 and 7.0 um below 1 mm with a sharp filter
     longest wave = tile: high-passed k_rms 10.69, slope 0.0704
-  reading 'filter', k_rms 40.4: longest wave   15.4 mm, shortest  159.4 um; high-passed k_rms 7.12 (table 7.0)
+  reading 'filter', k_rms 40.4: longest wave   15.4 mm, shortest  159.4 um; high-passed k_rms 7.12 (table 7.0), sharp filter
     high-passed slope, filter          0.080846   source     0.08   diff +0.000846   limit    0.005   PASS
-  reading 'filter', k_rms 30.4: longest wave    9.8 mm, shortest  144.7 um; high-passed k_rms 6.89 (table 7.0)
+  reading 'filter', k_rms 30.4: longest wave    9.8 mm, shortest  144.7 um; high-passed k_rms 6.89 (table 7.0), sharp filter
     high-passed slope, filter          0.081964   source     0.08   diff  +0.00196   limit    0.005   PASS
 
 Barros: do p05 and p15 share their cut-offs (within 10%)?  longest wave mm, shortest um
@@ -120,10 +140,10 @@ Barros: do p05 and p15 share their cut-offs (within 10%)?  longest wave mm, shor
   nominal reading by the pre-set rule: 'filter' (tests passed: ring 0, vector 0, filter 1)
 
 barros_p05: surfaces built (k_rms 25.9, cut-offs as below)
-  the nominal reading 'filter' cannot meet the 1 mm data: built with longest wave = the tile (first run's way)
+  the nominal reading 'filter' cannot meet the 1 mm data with a sharp filter: built with longest wave = the tile (first run's way)
   high-passed k_rms (um)                 15.604   source     12.1   diff      +3.5   limit    0.242   MISS
   high-passed slope                     0.13018   source     0.13   diff +0.000184   limit   0.0065   PASS
- alternative 'ring', one tile: k_a 20.66  k_t lines 158.2  Sk -0.013  Ku 3.00  slope 0.1400
+ alternative 'ring', mean of the four tiles: k_a 20.65  k_t lines 151.4  Sk -0.008  Ku 3.01  slope 0.1400
  alternative 'vector', one tile: k_a 20.67  k_t lines 158.2  Sk -0.006  Ku 2.99  slope 0.1400
  nominal reading 'filter', mean of the four tiles
   k_rms (um)                               25.9   source     25.9   built in
@@ -138,7 +158,7 @@ barros_p05: surfaces built (k_rms 25.9, cut-offs as below)
   plate datum, offset of the mean plane from 12.5 mm on this tile: crests flush 120 um, troughs flush 122 um
 
 barros_p15: surfaces built (k_rms 40.4, cut-offs as below)
- alternative 'ring', one tile: k_a 32.72  k_t lines 169.4  Sk +0.128  Ku 2.71  slope 0.0900
+ alternative 'ring', mean of the four tiles: k_a 32.14  k_t lines 164.1  Sk +0.198  Ku 3.04  slope 0.0900
  alternative 'vector', one tile: k_a 32.21  k_t lines 218.1  Sk -0.017  Ku 3.01  slope 0.0900
  nominal reading 'filter', mean of the four tiles
   k_rms (um)                               40.4   source     40.4   built in
@@ -151,7 +171,10 @@ barros_p15: surfaces built (k_rms 40.4, cut-offs as below)
   alternative rank-mapped to Sk, Ku: Sk -0.016  Ku 2.78  k_a 32.57 um
   alternative printed in 16 um steps: k_a 32.24  k_rms 40.67  Sk +0.011 (40 um grid is the printer's)
   plate datum, offset of the mean plane from 12.5 mm on this tile: crests flush 154 um, troughs flush 181 um
-  alternative k_rms 30.4 ('filter', one tile): k_a 24.25 um (table 24.3)
+  alternative k_rms 30.4: cut-offs in the file 9.8 mm, 144.7 um; solved 9.8 mm, 144.7 um
+  alternative k_rms 30.4 ('filter', mean of the four tiles): k_a 24.24 um (table 24.3)  Sk -0.000
+
+sand coverage is assumed, from a photograph not shown to be a wall; carry coverage 0.32 to 0.82; wall radius r_w from r to r + k
 
 sand, Figure 4: 18 clear and 7 dim outlines, median axis ratio a/b of the clear ones 1.301
   coverage, whole photograph  clear only     0.319
@@ -210,12 +233,16 @@ sand: one layer of spheres of diameter k on a periodic tile 64 k x 64 k (no sour
   envelope S_q / k                       0.3427
   envelope skewness                     -1.2723
   envelope slope x                       1.8357
- pipes: r/k, circumference, and the radius of the wall under the grains (nominal: r weighed after coating)
-  r/k   15.0: circumference     94.2 k =   1.47 tiles; wall at  15.261 k (weighed before coating: 15.0 k)
-  r/k   30.6: circumference    192.3 k =   3.00 tiles; wall at  30.861 k (weighed before coating: 30.6 k)
-  r/k   60.0: circumference    377.0 k =   5.89 tiles; wall at  60.261 k (weighed before coating: 60.0 k)
-  r/k  126.0: circumference    791.7 k =  12.37 tiles; wall at 126.261 k (weighed before coating: 126.0 k)
-  r/k  252.0: circumference   1583.4 k =  24.74 tiles; wall at 252.261 k (weighed before coating: 252.0 k)
+ pipes: r/k, wall radius r_w (nominal, r weighed after coating), circumference 2 pi r_w
+  r/k   15.0: r_w  15.261 k, circumference     95.9 k =   1.50 tiles
+  r/k   30.6: r_w  30.861 k, circumference    193.9 k =   3.03 tiles
+  r/k   60.0: r_w  60.261 k, circumference    378.6 k =   5.92 tiles
+  r/k  126.0: r_w 126.261 k, circumference    793.3 k =  12.40 tiles
+  r/k  252.0: r_w 252.261 k, circumference   1585.0 k =  24.77 tiles
+ r_w - r in k, to be solved at both ends of the coverage, the same in all five pipes
+  coverage 0.319: r_w = r: 0.000   after coating: 0.213   r at the grain tops: 1.000
+  coverage 0.392: r_w = r: 0.000   after coating: 0.261   r at the grain tops: 1.000
+  coverage 0.820: r_w = r: 0.000   after coating: 0.547   r at the grain tops: 1.000
  alternatives, seed 1: coverage, envelope mean, S_q, skewness, slope (no verdict)
   Figure 4, clear only               0.319  0.266  0.394  +0.861  0.724
   Figure 4, inner, clear only        0.407  0.339  0.416  +0.471  0.921
@@ -226,7 +253,7 @@ sand: one layer of spheres of diameter k on a periodic tile 64 k x 64 k (no sour
   size 0.975 to 1.025 k              0.392  0.327  0.414  +0.534  0.888
   lacquer or capillary fillet: the envelope map (no overhang) used for the statistics above IS this surface
   lacquer film of thickness t: dropped, no value of t exists
-  wrapping at the grain centres: spacing around the pipe differs by 0.5 k / r, 3.33%, 1.63%, 0.83%, 0.40%, 0.20%
+  wrapping at the grain centres: spacing around the pipe differs by 0.5 k / r, 3.28%, 1.62%, 0.83%, 0.40%, 0.20%
  Table 1 pipes (k mm, d mm, printed r/k): d / 2k, and the trend of d with k at each tube size
   100 mm tube: 0.1/99.4: 497.0 (507)  0.2/99.4: 248.5 (252)  0.4/99.2: 124.0 (126)  0.8/98.0: 61.2 (60.3)
     radius lost per unit of k: 1.04; solid grain volume alone gives 0.26 at coverage 0.392

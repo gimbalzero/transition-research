@@ -107,5 +107,12 @@
    "nx": 720,
    "ny": 240
   }
- ]
+ ],
+ "comparison": {
+  "origin": "y' = 0 at the mean height of the rough surface, 0.939 H below the centre plane (the map's mean is placed there)",
+  "window": "the roughness function is the smooth minus rough U+ averaged over 0.2 H <= y' <= 0.3 H",
+  "smooth_half_height": "H - k_md = 0.939 H, at the same Re_tau",
+  "reason": "the source's own lengths: it counts the wall stress at the mean height and forms Re_tau with H - k_md, so the smooth channel of the same Re_tau and half height has its wall at the mean height. The deepest trough only serves to define H; no second origin is taken as defensible. No displacement height is used"
+ },
+ "slope_built": "0.40 to 0.41 against the source's 0.43"
 }
