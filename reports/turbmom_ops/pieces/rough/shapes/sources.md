@@ -63,3 +63,25 @@ While cutting this out I saw further results of these flows: a G24 roughness fun
 
    *The 1 mm was chosen in the paper by a comparison with drag; the statistics at 1 mm are not. Use them only as a measurement of how much height lies below 1 mm, never as a reason to filter the surface.* Scans had tilt and curvature removed; the ten lines run along the flow, 1 mm apart. Printed and designed k_rms differ by up to 10 to 15 µm.
 5. **Upper wall.** Busse et al. 2017: the same surface, shifted by half the domain length and half the width. Thakkar et al. 2017 (which describes the method of 2018): a mirror image of the lower wall, shifted the same way. Yang et al.: both walls rough; how the two relate isn't stated in what I read.
+
+## 7. Further facts, after reading Linnea's first files (81d51f55)
+1. **Sand, the listed diameters.** Table 1 of TM 1292, "dimensions of test pipes", gives inside diameters 25, 50 and 100 mm. The headings of the later tables give k, d and log r/k for each pipe. Headings only, from the scan's text layer:
+
+   | k (mm) | d (mm) | log r/k as printed | r/k as printed | d / 2k |
+   |---|---|---|---|---|
+   | 0.1 | 99.4 | 2.705 | 507 | 497 |
+   | 0.1 | 49.4 | 2.401 | 252 | 247 |
+   | 0.2 | 99.4 | 2.401 | 252 | 248.5 |
+   | 0.1 | 24.74 | 2.10 | 126 | 123.7 |
+   | 0.4 | 99.2 | 2.10 | 126 | 124 |
+   | 0.2 | 24.34 | 1.78 | 60.3 | 60.9 |
+   | 0.8 | 98 | 1.78 | 60.3 | 61.3 |
+   | 0.4 | 24.34 | 1.486 | 30.6 | 30.4 |
+   | 0.8 | 48.7 | 1.486 | 30.6 | 30.4 |
+   | 0.8 | 24.12 | 1.176 | 15.0 | 15.1 |
+   | 1.6 | 46.2 | 1.176 | 15.0 | 14.4 |
+
+   The 49.4 is printed 4.94 cm. What the paper says about why d varies: nothing found. How this bears on "weighed before or after coating" is for you to judge; the first nominal ("bare brass wall") was chosen without it.
+2. **G24 at Re_tau 1000:** plan 3.0 H x 1.0 H, 720 x 240 points; at 750: 4.0 H x 2.0 H, 640 x 320 points. So their grids are 0.0042 H and 0.0063 H, finer than 0.01 H.
+   Their definitions: ES = mean |dk/dx| over the surface; k_a, k_rms and Sk about the mean height; k_md from the deepest trough. The spectrum's cut is drawn as high-pass at q0 and low-pass at q1 of the size |q|; a square cut isn't mentioned.
+3. **Barros, k_t:** the paper only calls it "peak-to-trough height"; statistics come from ten line scans per surface.
