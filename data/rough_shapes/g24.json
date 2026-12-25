@@ -65,7 +65,7 @@
    "alternatives": [
     "mean height to centre plane (k = 0.1 of that)"
    ],
-   "basis": "nominal is the source's words. CONFLICT: with them k+ = 0.1 H u_tau/nu = 79.9 at Re_tau 750 and 106.5 at 1000, the benchmark rows are named kplus75 and kplus100; asked"
+   "basis": "nominal is the source's words. The source's printed k+ = 25 to 100 is 0.1 Re_tau, a nominal label: with its own definitions k+ = 79.9 at Re_tau 750. k/H = 0.1 and Re_tau fix the row (sources.md 6.3)"
   },
   {
    "gap": "plan size",
@@ -94,7 +94,7 @@
     "the same map shifted by half a period in x and y",
     "for random twins: an independent realisation (next seed)"
    ],
-   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+   "basis": "both walls rough; how the two relate is not stated (sources.md section 6.5)"
   }
  ]
 }

@@ -29,6 +29,14 @@
  },
  "gaps": [
   {
+   "gap": "k_a 24.3 with k_rms 40.4 (ratio 0.60)",
+   "nominal": "k_rms = 40.4, as printed",
+   "alternatives": [
+    "k_rms about 30.4, from k_a and Gaussian heights"
+   ],
+   "basis": "the source prints both (sources.md 6.1). 40.4 fits k_t/k_rms 2.6 (p05: 2.8); 30.4 fits k_a/k_rms 0.80 (p05: 0.81) but gives k_t/k_rms 3.4"
+  },
+  {
    "gap": "what P is the slope of",
    "nominal": "ring spectrum E(k) ~ k^P (amplitude per wave vector ~ k^((P-1)/2))",
    "alternatives": [
@@ -91,7 +99,17 @@
     "the same map shifted by half a period in x and y",
     "for random twins: an independent realisation (next seed)"
    ],
-   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+   "basis": "both walls rough; how the two relate is not stated (sources.md section 6.5)"
   }
- ]
+ ],
+ "source_statistics_highpass_1mm": {
+  "k_a": 5.5,
+  "k_rms": 7.0,
+  "k_t": 23.9,
+  "Sk": 0.04,
+  "Ku": 3.2,
+  "ES": 0.08
+ },
+ "highpass_um": 1000.0,
+ "k_rms_alternative": 30.4
 }

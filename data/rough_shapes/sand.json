@@ -12,7 +12,7 @@
  "layer": {
   "tile_k": 64.0,
   "arrangement": "rsa",
-  "coverage": 0.547,
+  "coverage": "figure4",
   "seeds": [
    1,
    2,
@@ -26,8 +26,8 @@
    "gap": "grain shape",
    "nominal": "sphere of diameter k",
    "alternatives": [
-    "prolate spheroid lying flat, short axes b = c = k, a/b = 1.43 (b/a = 0.70), random azimuth",
-    "the same with a/b = 1.56 (b/a = 0.64)"
+    "prolate spheroid lying flat, b = c = k, a/b from the median axis ratio of the clear outlines in Figure 4 (the script prints it)",
+    "the same with a/b = 1.43 and 1.56 (projected silica sand, arXiv:2101.11837, another sand)"
    ],
    "basis": "sieve openings 0.82 and 0.78 mm (intermediate axis) and the thickness gauge on grains resting on a plate (short axis) both give 0.8 mm, so b and c are about equal (our inference). b/a: projected axial ratio of silica sand, 0.64 (smaller) and 0.70 (larger), arXiv:2101.11837 (another sand, not Nikuradse's). Angular grains: no measurement used."
   },
@@ -41,13 +41,14 @@
   },
   {
    "gap": "coverage (fraction of wall covered by projected grain area)",
-   "nominal": "PENDING a count in Figure 4 (p. 47); until then 0.547, random sequential adsorption",
+   "nominal": "counted in Figure 4: union area of all outlines, clear and dim, over the whole photograph (the script computes it)",
    "alternatives": [
-    "0.547: grains stick where they first touch wet lacquer and do not move (random sequential adsorption; jamming value 0.547069 for disks)",
-    "0.82: dense random packing of disks, if the column of sand pushes grains together (2D random close packing 0.82 to 0.85)",
-    "0.907 hexagonal is an upper bound, not an alternative: p. 7 'voids exist between the grains'"
+    "clear outlines only",
+    "the same two counts on the inner frame (edges are darker)",
+    "0.547: grains stick where they first touch wet lacquer (random sequential adsorption; jamming value 0.547069 for disks)",
+    "0.82: dense random packing of disks (2D random close packing 0.82 to 0.85)"
    ],
-   "basis": "p. 6 'filled with sand, which was then allowed to flow out'; p. 7 'voids exist between the grains'; values are pure geometry"
+   "basis": "Figure 4, p. 47 (hand-traced outlines, about 25 grains; area fraction needs no scale). Caveat: the caption does not say the grains lie on a wall; p. 7 cites it for voids between grains"
   },
   {
    "gap": "layers",
@@ -87,5 +88,199 @@
    ],
    "basis": "not stated; a 3 per cent difference in the spacing around the pipe at r/k = 15"
   }
- ]
+ ],
+ "figure4": {
+  "file": "reports/turbmom_ops/pieces/rough/shapes/tm1292_figure4.jpg",
+  "frame_px": [
+   5,
+   15,
+   1005,
+   770
+  ],
+  "inner_frame_px": [
+   60,
+   40,
+   950,
+   700
+  ],
+  "clear": [
+   [
+    250.0,
+    152.5,
+    82.5,
+    100.0,
+    -20
+   ],
+   [
+    155.0,
+    277.5,
+    85.0,
+    55.0,
+    10
+   ],
+   [
+    295.0,
+    310.0,
+    72.5,
+    62.5,
+    -30
+   ],
+   [
+    462.5,
+    225.0,
+    97.5,
+    82.5,
+    -10
+   ],
+   [
+    625.0,
+    145.0,
+    77.5,
+    110.0,
+    -25
+   ],
+   [
+    767.5,
+    295.0,
+    85.0,
+    55.0,
+    30
+   ],
+   [
+    695.0,
+    395.0,
+    50.0,
+    80.0,
+    40
+   ],
+   [
+    872.5,
+    440.0,
+    75.0,
+    60.0,
+    -15
+   ],
+   [
+    200.0,
+    390.0,
+    62.5,
+    40.0,
+    10
+   ],
+   [
+    87.5,
+    402.5,
+    42.5,
+    37.5,
+    0
+   ],
+   [
+    570.0,
+    425.0,
+    60.0,
+    75.0,
+    -25
+   ],
+   [
+    477.5,
+    530.0,
+    55.0,
+    97.5,
+    -20
+   ],
+   [
+    737.5,
+    520.0,
+    42.5,
+    82.5,
+    10
+   ],
+   [
+    612.5,
+    635.0,
+    72.5,
+    70.0,
+    0
+   ],
+   [
+    170.0,
+    512.5,
+    62.5,
+    47.5,
+    15
+   ],
+   [
+    305.0,
+    620.0,
+    47.5,
+    35.0,
+    0
+   ],
+   [
+    357.5,
+    60.0,
+    35.0,
+    45.0,
+    0
+   ],
+   [
+    262.5,
+    495.0,
+    27.5,
+    35.0,
+    0
+   ]
+  ],
+  "dim": [
+   [
+    430.0,
+    125.0,
+    40.0,
+    45.0,
+    0
+   ],
+   [
+    545.0,
+    320.0,
+    50.0,
+    45.0,
+    0
+   ],
+   [
+    330.0,
+    505.0,
+    65.0,
+    65.0,
+    0
+   ],
+   [
+    195.0,
+    675.0,
+    100.0,
+    40.0,
+    35
+   ],
+   [
+    495.0,
+    735.0,
+    65.0,
+    50.0,
+    0
+   ],
+   [
+    715.0,
+    720.0,
+    45.0,
+    40.0,
+    0
+   ],
+   [
+    845.0,
+    620.0,
+    45.0,
+    30.0,
+    20
+   ]
+  ]
+ }
 }

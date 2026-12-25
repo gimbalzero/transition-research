@@ -91,7 +91,16 @@
     "the same map shifted by half a period in x and y",
     "for random twins: an independent realisation (next seed)"
    ],
-   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+   "basis": "both walls rough; how the two relate is not stated (sources.md section 6.5)"
   }
- ]
+ ],
+ "source_statistics_highpass_1mm": {
+  "k_a": 9.6,
+  "k_rms": 12.1,
+  "k_t": 37.5,
+  "Sk": 0.16,
+  "Ku": 3.1,
+  "ES": 0.13
+ },
+ "highpass_um": 1000.0
 }

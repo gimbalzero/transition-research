@@ -49,12 +49,9 @@
   },
   {
    "gap": "the second wall",
-   "nominal": "the same map mirrored in the centre plane (no shift)",
-   "alternatives": [
-    "the same map shifted by half a period in x and y",
-    "for random twins: an independent realisation (next seed)"
-   ],
-   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+   "nominal": "mirror image of the lower wall, shifted by half the domain in x and y",
+   "alternatives": [],
+   "basis": "Thakkar et al. 2017 (the method of 2018), sources.md section 6.5; as a wall the same as Busse's"
   }
  ]
 }

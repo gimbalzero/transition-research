@@ -26,6 +26,16 @@ Known to the writer when the marks were set: the two maps' S_a, S_q, skewness (p
 of 0.41 for G24's slope with a spectrum per wave vector, 0.28 per ring (source 0.43); and that Barros p15's table has
 k_a / k_rms = 0.60, which near-Gaussian heights (0.80) cannot meet.
 
+## Second run: what was fixed before it (after Flora's answers, sources.md section 6)
+The first run's result stays below. New since then: Figure 4, and Barros table 2 (statistics after a 1 mm high-pass).
+- **Sand coverage:** nominal = union area of all traced outlines over the whole photograph, whatever it comes to.
+- **Barros:** the 1 mm statistics are used only as a measure of how much height lies below 1 mm; the surface is never filtered.
+  The filter is taken along the scan line (|k_x| < 2 pi / 1 mm), with a sharp edge; detrending of the scans is ignored.
+  For each reading of the spectrum, both cut-offs are solved from the total slope and the high-passed k_rms (within 2%).
+  Tests: high-passed slope within 5% (or half the last digit), and p05 and p15 cut-offs within 10% of each other.
+  Nominal = the reading that passes most tests with p15 at its printed 40.4; a tie goes to the ring spectrum.
+  All other marks are unchanged.
+
 ## Result of the first run (marks unchanged, no choice changed)
 29 pass, 8 miss. Graphite and grit: every mark passes, at full size; the half-size tiled grit keeps the slopes and k Re_tau = 15.
 
