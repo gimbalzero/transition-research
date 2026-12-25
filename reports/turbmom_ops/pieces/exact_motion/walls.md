@@ -33,7 +33,7 @@ D = diag(min(1, sqrt((O*BO)_ii/(O*AO)_ii))), **if** that is <= B; the energy mov
  the sum of s_i (1 - d_i) - r_i (1/d_i - 1), that is of (sqrt(s_i) - sqrt(r_i))² over the cut ones. O D O* moves just that much, so if it is allowed, none moves less. Nothing in this needs real numbers. (For d_i > 0; r_i = 0 as a limit. That such an O exists is their result for real matrices, and for Hermitian ones follows by writing n complex
  numbers as 2n real ones, since the projected covariance is unique.)
 - Checked: 16 Hermitian pairs of size 2 to 8, a7 in the same script (added now, line 1e-4).
-- *What it brings between walls:* a **certificate**: any O can be tested by one matrix inequality, however it was found. Their paper names a projected gradient program for the projection; that part I haven't read. *What it doesn't:* a closed form for O, or endlessly many motions; their results are for finite size.
+- *What it brings between walls:* a **certificate**: any O can be tested by one matrix inequality, however it was found. Their section 4.4 gives a projected gradient program (raise R until S fits below it, at least cost, then turn back); its step has to be of the size of the smallest energy, so I expect it to crawl on nearly empty motions. *What it doesn't:* a closed form for O, or endlessly many motions; their results are for finite size.
 
 **How to find F.** One motion: a root in t, as now. Several: no closed form known. A way, not tried: start with F = 0; add the motions where S - R is positive on what M leaves; solve the small problem; drop what isn't needed; repeat. Each round costs p N² for p cut motions, if S and R are applied and not factorised. Whether p stays small between walls
 isn't known, and everything in section 4 hangs on it.
@@ -88,3 +88,24 @@ Sizes assumed, not shown to be enough: 64 heights, so N = 128 unknowns per wave 
 1. The ruling on form 1c, and the weak-shear number of equation.md, section 6: a miss there goes with the equation to every wall.
 2. How many motions are cut, and whether the answer moves with the border of the arithmetic. Both can be seen in seconds on **one** wave with made-up smooth R(y, y') and exact L: no flow is solved.
 3. Whether F stays without slip when many motions are cut, on the same made-up case.
+
+---
+# One wave with made-up averages: how many motions are cut? (setting, marks and predictions pushed before the numbers)
+Points 2 and 3 of section 5. **No flow is solved:** one wave, exact L for a made-up mean profile, made-up smooth averages. Asked by Ada, because the count decides the cost.
+
+**Setting.** Half gap 1, viscosity 1/230, mean profile U = 23 (1 - cosh(10 y)/cosh 10), a formula, not a solution; passed through the row guard as a plane channel with Re_tau 230, Re_b 4761: clear. Exact L and basis (solenoidal, no slip, orthonormal in energy) from `src/turbmom/v2_plane.py`, N = 98 and 130 unknowns.
+Waves (k_x, k_z) = (2.4, 14.5) and (1, 4). No symmetry about the middle used.
+- **State C, consistent:** the exchange gives a smooth source Q and takes at a rate d = 5: (L - d) R + R (L - d)^H + Q = 0. So R is steady and the exchange is X = Q - 2 d R. **State A, arbitrary:** R itself a smooth random matrix, and the exchange is whatever keeps it steady.
+- Smooth: random matrices weighted by (1 + λ/λ0)^-p, λ the Stokes eigenvalues, λ0 their tenth, p = 2 and 4.
+- Memory: L less a fading h = d² τ (a number, made up), from birth to age 1/d in 10 steps, the cap after each.
+- **Border:** motions of R with less than ε of its largest energy are left out of R, S and the memory; ε = 1e-4, 1e-6, 1e-8.
+- The map from the convex problem by Newton steps with a barrier; checked by the conditions of the least value.
+
+**Marks**
+- **E0.** Conditions met: S capped <= R and the price times the room, both within 1e-3 of ε times the largest energy. Else the numbers don't count.
+- **E1. How many motions are cut in a step** (M below one by more than 1e-4). *Few:* at most 10 at every age after the first step, and no more at ε = 1e-8 than at 1e-6 by over 3. *Many:* otherwise. Reported beside it: how many motions lie above the border, n; the map costs n³, not N³.
+- **E2. Border:** energy and uv of the capped survivors, and the energy of a smooth probe carried by the capped memory, at age 1/d: 1e-6 against 1e-8 within 2%.
+- **E3. No slip:** that carried probe near the wall: u goes as y^(1 +- 0.1) and v as y^(2 +- 0.1) between y+ 0.3 and 1, and its wall slope of u changes by less than 5% from N = 98 to 130.
+- State C counts for the decision, being the kind the equation makes; A is a warning.
+
+**Predictions.** n between 15 and 50. C: few, 3 to 10, border and no slip hold. A: many, up to a third of n, and the border matters. If C is "many", a wall solve costs weeks as things stand, and I say so.
