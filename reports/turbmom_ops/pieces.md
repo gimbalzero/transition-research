@@ -65,6 +65,9 @@ support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2
   its own loss and add three, and leave out the terms where one stirrer acts on two of them. Unjudged; the open point is whether averaging over many large swirls is itself a loss. Astrid works it out first; Celeste goes on with the inequality.
 - **The memory test program is ready** (`validation/turbmom_v2_memory_bench.py`, same branch): it gives back the three known theories. Cards are tested by somebody other than their maker.
 - **Coordinator, corrected 2026-12-25:** I wrote that pieces 2, 3 and 6 all reject a memory on the receiving side. That was wrong. Piece 3 rejects it on the force only, piece 6's argument against it didn't hold, and piece 2 doesn't reject it. A three-swirl correlation that itself moves, fades and is limited stays the first shape to try, not the only one allowed.
-- **From piece 4 (Flora, `pieces/rough/page.md`, section 4) to 1 and 2, as a question, not yet a rule:** a steady flow can be counted in the mean flow or in R. Must the answer be the same? Then a closure that knows only R at one moment may be too poor, since R can't tell a motion that never
-  changes from one that forgets. Compare point 8 of Astrid's first page. The exchange also has to be written without waves along the wall.
+- **From piece 4 to 1 and 2 (Flora, `pieces/rough/no_waves.md` on `claude/piece-rough`; unjudged): a common frame.** Mean flow and pairs exact; the three-swirl correlation T moves with the exact linear motion and is fed by its exact Gaussian source; **only its fading is not exact.** Then:
+  - the exchange makes no energy for *any* fading, on any wall, as long as T is symmetric in its three members;
+  - pipe, ring and smooth channel follow by symmetry. Not given by the frame: averages that stay possible.
+  - Demands on the fading: written with operators (linear motion, pressure, R), never with "size of wave k" or "distance to the wall"; it respects every symmetry of the fluid region; it reads the shape only through these; T stays symmetric.
+  - *Withdrawn by Flora:* that forms 7 and 8 give two answers for one steady flow. Averaged over time over one surface, the counting is unique. It is no proven defect.
 - **Sand grains:** 8.5 is not an input for the five sand rows; it would be an output. The brief said otherwise and was wrong.
