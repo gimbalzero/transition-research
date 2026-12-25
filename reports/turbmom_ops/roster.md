@@ -84,7 +84,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Emeka** | leads piece 3, the smooth wall | wall turbulence, asymptotics | works from the wall outwards, limit by limit | at work |
 | **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
 | **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | paused, archived |
-| **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | at work |
+| **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | page complete (5b9b49c1), archived until something is joined |
 | **Alma** | judge: first page of piece 3 | judge | neutral | done |
 | **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
 | **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | done |
@@ -101,7 +101,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Runa** | grower: each size a gentle wind on the sizes below | composites and effective-medium theories | builds from the solvable end; distrusts any step that needs a gap in sizes | done |
 | **Sigrid** | judge: building with the counting demand; the lopsided part for uniform strain | judge | neutral | done |
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
-| **Noemi** | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | at work |
+| **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | at work |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
