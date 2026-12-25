@@ -1,0 +1,31 @@
+# Route 1, first step: the height spectrum in the viscous limit
+
+Flora, 2026-12-25. Paper, unjudged. **Sections 1 to 3 were pushed before any program was written.** No turbulent flow, no benchmark row, no measured value. I have seen the five pipe values and the two G24 centres
+([page](page.md)); nothing here uses them. The perturbation for slow flow is surely known in some form; the prior-art check is running, so nothing is called new.
+
+## 1. Derivation
+Slow shear flow, U = y far away (stress/viscosity = 1), over y = h(x,z), mean of h zero, u = 0 on the surface. Expand in h.
+- **First order.** On y = 0: u1 = -h along x. For one wave k the decaying Stokes flow in y > 0 with tangential wall velocity a has d_y u = -2|k| a for the part of a along k and -|k| a for the part across k (from (1 - |k|y) e^(-|k|y) and e^(-|k|y)).
+  With theta the angle between k and x this gives <h d_y u1_x> = ∫ E(k) |k| (1 + cos² theta) d²k, where ∫ E d²k = <h²>.
+- **Second order, mean.** u2_x(0) = -<h d_y u1_x>, and the mean flow without extra stress is y plus a constant.
+
+So the wall seen by a shear along x lies above the mean height by **H_x = ∫ E |k| (1 + cos² theta) d²k**, and by a shear along z by **H_z = ∫ E |k| (1 + sin² theta) d²k**.
+
+## 2. What it says
+- With one coefficient c of the smooth wall, the roughness function at small k+ is **c (H_x - H_z)+ = c ∫ E |k| cos(2 theta) d²k**, in wall units. The kernel K of the first page is |k| cos(2 theta) here.
+- **For a surface that is the same in all directions this is zero.** Its first effect must come from inertia. So for such surfaces, sand, grit and Barros probably among them, the viscous limit gives no onset. That is a limit of this step, stated before the test.
+- Ridges across the flow slow it, ridges along it speed it up. This is proof B of the first page, with numbers.
+
+## 3. Test, fixed now
+Direct solutions of the full slow-flow problem with no-slip on the true surface: decaying wave solutions, coefficients by least squares on the surface. Steepness s = amplitude x wave number. **Predicted H / (amplitude² x wave number):**
+| Case | Surface | Predicted |
+|---|---|---|
+| 1 | a cos x, shear across the ridges | 1 |
+| 2 | a cos x, shear along the ridges | 1/2 |
+| 3 | a cos x cos z (3-D) | (1/4)(sqrt 2)(3/2) = 0.5303 |
+| 4 | a (cos x + cos 2x) and a (cos x - cos 2x), across | mean of the two: 1 + 2 = 3 |
+
+**Pass, all needed:** (i) within 2% at s = 0.05 in cases 1 to 3 and for the mean in case 4; (ii) the error falls by a factor of 3 to 5 when s goes from 0.1 to 0.05; (iii) in case 4 the two surfaces, which have one spectrum, differ by an amount that falls by about 8 (6 to 10) when s is halved, that is,
+third order, relative to amplitude cubed. (iv) Numerical: residual on the surface below 1e-8 of the amplitude, and more waves change H by less than 1e-6 of itself.
+**Also reported, no mark:** the error at s = 0.2 and 0.3, to see how steep a surface may be.
+**If it fails:** the expansion or my algebra is wrong, and route 1 stops until it is known which.
