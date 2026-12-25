@@ -1,6 +1,9 @@
 # Piece 3: next to a smooth wall (Emeka, first page, 2026-12-25)
 
-**Paper, unjudged. Nothing solved, no scored value used, no number fitted.** Derivations marked *exact* are mine and need a judge before anybody leans on them. The checks in section 6 were written and pushed before their program ran.
+> **Judge (sections 2, 3, 5, 7, 14): bounds SOUND; W2's last clause, G4, G5, section 5 and section 7 not as first worded** ([report](../../judge/version2_wall_first_page_derivation.md)). Corrected in place below, marked *(corrected)*. Everything here holds between plane
+> parallel walls, at constant density, with averages that don't change along the wall. Sections 11 to 15 are otherwise as written then.
+
+**Paper. Nothing solved, no scored value used, no number fitted.** The checks in section 6 were written and pushed before their program ran.
 
 ## 1. The problem in one sentence
 *Given an exchange that keeps energy, keeps averages possible and moves swirls by the exact linear motion, find what no slip and viscosity make of it, so that U and R between smooth walls (a) have a lasting state with R not zero,
@@ -15,32 +18,32 @@
 | # | Statement | From |
 |---|---|---|
 | W1 | u = a y + (p_x/2ν) y² + ..., w = c y + (p_z/2ν) y² + ..., v = −(a_x + c_z) y²/2 − (p_xx + p_zz) y³/6ν + ... | no slip, continuity, momentum at the wall |
-| W2 | Main flow and swirl-swirl terms enter the momentum equation along the wall first at order y², so u and w first at order y⁴. **Up to y³ a swirl at the wall obeys linear viscous motion; it hears of all others only through the wall pressure** | W1 |
+| W2 | Main flow and swirl-swirl terms enter the momentum equation along the wall first at order y², so u and w first at order y⁴. **Up to y³ a swirl at the wall obeys linear viscous motion** *(corrected: I added that it hears of the others only through the wall pressure. Wrong: a and c are set from above by diffusion too)* | W1 |
 | W3 | −<uv> = ½ <a c_z> y³ + ... The term <a a_x> is zero, since averages don't change along the wall. **So the first stress is made only by wall streaks sitting on converging or diverging cross-flow** | W1 |
 | W4 | For the two-point average: ν ∂²R_uu/∂y² at y = 0 equals <p_x(wall) u(y')>, for every y' | W1 |
 | W5 | Each leg of the three-swirl correlation T(y₁,y₂,y₃) goes as y for u and w and as y² for v, in each height by itself, the legs being solenoidal and without slip | W1 |
 | W6 | The swirl-swirl source of wall-normal vorticity goes as y² | W2 |
 
-**For the whole layer, for every equation that obeys our common rules** (exact mean flow, exact linear motion, exchange that makes no energy, R a possible average). None needs to know the exchange.
+**For the whole layer, for every equation that obeys our common rules** (exact mean flow, exact linear motion, exchange that makes no energy, R a possible average). G1 to G3 don't need to know the exchange; G4 does.
 
 | # | Statement | Why |
 |---|---|---|
 | G1 | **No lasting turbulence below the energy limit:** Re_τ = 9.96 in a plane channel, 4.55 in plane Couette flow (half gap) | Let û = U − laminar flow. Then d/dt(½∫û² + ½ tr R) = −∫<uv>U_lam' − ν(∫û'² + loss). The exchange has dropped out. Below the classical energy limit the right side is negative for every possible R |
 | G2 | **Friction has a ceiling:** U_b⁺ ≥ 1.54 − 2/Re_τ in a plane channel, at every Re_τ | Section 3 |
 | G3 | **Energy can't grow without limit**, from any start | the same estimate with a rest of the loss kept |
-| G4 | **Laminar flow is stable to weak disturbances where the exact equations say so** (channel below 5772, pipe and Couette always) | the exchange is smaller than linear in R. So turbulence, if there, is a separate state that starts at a finite strength. That R = 0 always solves the equation is right, not a fault |
-| G5 | Swirls that don't vary along the stream (k_x = 0) can't live alone: their v and w feel neither main flow nor streaks and only lose energy | exact equations. An exchange must repeat it, and **must feed their v and w from swirls with k_x ≠ 0** |
+| G4 | **Laminar flow is stable to weak disturbances where the exact equations say so** (channel below 5772, pipe and Couette always) | *(corrected)* holds only **if the exchange vanishes faster than R**; the common rules alone don't give that. Then turbulence, if there, is a separate state that starts at a finite strength. That R = 0 always solves the equation is right, not a fault |
+| G5 | *(corrected)* **Without rotation or streamwise curvature only:** swirls that don't vary along the stream (k_x = 0) can't live alone: their v and w feel neither main flow nor streaks and only lose energy | exact equations. With spanwise rotation or curved walls they can grow alone, which matters for the rotating and curved rows. That an exchange **must feed their v and w from swirls with k_x ≠ 0** is a property of the exact triads, not of energy |
 | G6 | 1/Re_τ enters only through the mean momentum balance, S = 1 − y/Re_τ + <uv>, and through the far wall. **Swirls never feel the driving pressure gradient, only the shear it leaves** | exact equations |
 
 G1 to G3 use positive averages. A form whose averages can go negative (eighth form) has none of the three.
 
 **What the open data say** (seen before; [page](../../ideas/buffer_layer_uniform_fall.md)): at Re_τ 109 to 181 the mixing length is lower by nearly the same factor from y⁺ 5 to 40, about 28/Re_τ in ln; more in a pipe; not at all in the
-boundary layer at 252 and above. With G6 this says: *what the wall layer answers to is the fall of the stress at heights 20 to 50, and it answers as a whole.*
+boundary layer at 252 and above. *(corrected)* I read this as an answer of the whole layer to the fall of the stress at heights 20 to 50. That doesn't follow from G6: the far wall and the outer swirls remain.
 
 ## 3. Proof of G2
 Units h = u_τ = 1, ν = 1/Re_τ, one half channel. Take any profile φ(y) with φ(0) = 0. Mean flow times U, and minus twice mean flow times φ, with the swirls' own balance −∫<uv>U' = ν·loss, give in a steady state
  ∫U = 2∫φ − ν∫φ'² + ν∫(U' − φ')² + [ν·loss + 2∫<uv>φ'].
-If the bracket is never negative, U_b ≥ 2φ_b − ν∫φ'². Take φ = Φ y/δ up to δ, constant beyond. Since u and v vanish at the wall, |∫₀^δ uv| ≤ (δ²/4)(∫u_y² + ∫v_y²), so Φδ = 2ν is enough. Then U_b ≥ 2Φ − Φ³/2 − 2ν, best at Φ² = 4/3: **1.54 − 2/Re_τ**.
+If the bracket is never negative, U_b ≥ 2φ_b − ν∫φ'². Take φ = Φ y/δ up to δ, constant beyond. Since u and v vanish at the wall, |∫₀^δ uv| ≤ (δ²/4)(∫u_y² + ∫v_y²), so Φδ = 2ν is enough. Then U_b ≥ 2Φ − Φ³/2 − 2ν, best at Φ² = 4/3: **1.539 − 2/Re_τ** (1.5396 rounded down; needs Re_τ of at least 1.73).
 Far from real (about 15), but it holds for every joined equation. The method is Doering and Constantin's (from memory, to be cited after a search); that it passes over to a closure is what is used here.
 
 ## 4. Which assumption broke in each earlier try
@@ -60,13 +63,15 @@ Far from real (about 15), but it holds for every joined equation. The method is 
 **Common to the five of 23 and 24 December:** each wrote a one-point law and read S, ε, k and the stress from the simulation. G6 and the data say the layer answers as a whole, so none of them could hold the effect that was asked for. I take that road no further.
 
 ## 5. What I need from pieces 1 and 2, whatever they turn out to be
-1. **Close T, not the force.** State the exchange as "exact triad coefficients times T", T's three legs each solenoidal and without slip. Then W5 and W6 hold by themselves. Forms that put a memory on the *receiving* side of the nonlinear term break W6.
+1. **Close T, not the force.** State the exchange as "exact triad coefficients times T", T's three legs each solenoidal and without slip. Then W5 and W6 hold by themselves. *(corrected)* Only a memory applied **to the force itself** breaks W6, as in the fifth and seventh forms; one on the other leg of the pair, as in Kraichnan's and Kaneda's theories, doesn't.
 2. **Energy zero triad by triad, and averages that stay possible.** Without the second, G1 to G3 are gone and a death or a blow-up in a run says nothing.
-3. **With weak swirls the memory becomes the viscous one, without slip at the wall.** It must not grow without limit as R goes to zero, or G4 fails.
-4. **Streaks alone give nothing to v and w** (G5), exactly and not to 2%.
+3. *(corrected)* **Weak swirls follow the exact linear motion**, shear and pressure included. For G4 the exchange has to vanish faster than R.
+4. **Streaks alone give nothing to v and w** (G5), without rotation or streamwise curvature.
 5. **Operators in y.** A rate per point can't answer as a whole.
 6. **A steady form without a time step.** Benchmark rows are steady states.
-7. **Uniform shear without walls has to grow.** See section 7: this is the cheap test for (a), and it belongs to pieces 1 and 2.
+7. *(corrected)* **Growth in uniform shear** is a measured fact for that flow. For walls it is a cheap warning, neither necessary nor sufficient.
+
+*Of these only 1 and, for the bounds, a total energy of zero and possible averages are demands; 5 and 6 are practical.*
 
 ## 6. Checks, fixed now, before the program is written
 `validation/turbmom_v2_wall_exact.py`, about a minute, no turbulent flow solved.
@@ -78,6 +83,7 @@ Far from real (about 15), but it holds for every joined equation. The method is 
 If one fails, the statement it belongs to is withdrawn here, not repaired in silence.
 
 ## 7. Does a lasting state exist? The argument so far
+*(Corrected: the judge finds neither direction of this argument valid. Growth early on doesn't exclude decay later, and death in uniform shear doesn't exclude a cycle bound to the wall. Kept as a heuristic.)*
 - Not decided by any theorem known to me. G1 to G3 fence it in: never below Re_τ about 10, never without limit.
 - **At high speed the wall is not what decides.** A patch of swirls much smaller than y and much larger than ν/u_τ sees uniform shear. If the exchange lets such a patch grow, its energy and size rise until it feels the wall or lowers the shear, so the flow can't
   fall back to laminar from such a start. If the exchange lets every patch in uniform shear die, there is nothing to feed a wall layer at high speed. *This is an argument, not a proof:* the patch is not uniform and may be carried away.
@@ -113,7 +119,7 @@ Script and log `validation/turbmom_v2_wall_exact.py`. Unjudged.
 | C3 vorticity source | **missed as fixed:** before the memory the powers are 1.93 to 2.00 (asked 1.95 to 2.05), after it 1.000. The heights I fitted over, 1e-4 to 1e-3, were too far out for these swirls: at 1e-5 to 1e-4 it is 1.993 to 2.000. That second range was added after the miss |
 | C4 friction ceiling | holds: 1.5396 - 2/Re_τ. The bracket never falls below 0.86 of the loss, so the true ceiling of this method is lower than mine |
 
-C1 gives the order y² exactly, so W6 stands on algebra; C3 only illustrates it.
+C1 gives the order y² exactly, so W6 stands on algebra; C3 only illustrates it. Section 6 had promised to withdraw a statement whose check fails; keeping W6 on C1 departs from that.
 **What these checks don't cover:** G1 to G3 as statements about closures rest on the argument in section 2, not on a program. The program confirms only the numbers. G4, G5 and section 7 were argued, not checked.
 
 ## 12. Route B in its plainest form fails on data already seen
@@ -134,7 +140,7 @@ Script and log `validation/turbmom_v2_wall_fold.py`; made after seeing the data,
 
 ## 14. Route A by hand: energy alone doesn't fix the swirl's height
 Take constant stress, one wall, wall units: only one swirl, -<uv> = A φ, S = 1 - A φ, and the swirl neutral in energy, ∫(-<uv>)S = loss.
-- The equations hold no length but the viscous one. For each spanwise wave number below a largest one there is one strength A and one shape. **So a whole family of states exists, one for each size, and the energy balance chooses none.**
+- The equations hold no length but the viscous one. *(Corrected by the judge: not one shape. Each assumed shape has its own strength, so even more is open than I wrote.)* For each spanwise wave number below a largest one there is one strength A and one shape. **So a whole family of states exists, one for each size, and the energy balance chooses none.**
 - By the sum rule of section 8 the answer to a falling stress grows in proportion to the height. So without a choice of size route A predicts nothing; taking the size from data would be a fit.
 - The usual choice, greatest transport, is the published bound problem. It is an extra principle, not a consequence, and it was judged negative here in a related form (D78).
 
