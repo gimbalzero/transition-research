@@ -1391,6 +1391,38 @@
    "read_in_full": 0,
    "report": "reports/turbmom_ops/prior_art_reports/exact_motion_1c_before.md",
    "second_check": null
+  },
+  {
+   "item": "v2-product-of-memories-fails",
+   "title": "With given stirrers in weak shear, the product of two swirls' memories fails and their exact joint memory keeps the momentum",
+   "nearest": "Kraichnan 1987, section 5, with his 1964 random-advection argument",
+   "difference": "non-uniform stirrers, carrying already undone, weak-shear momentum flux measured against exact (that part alone N2)",
+   "kind": "observation",
+   "rating": "N1",
+   "confidence": "medium",
+   "stage": "before",
+   "date": "2026-12-25",
+   "commit": "0c38aa6",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "report": "reports/turbmom_ops/prior_art_reports/pair_memory_before.md",
+   "second_check": null
+  },
+  {
+   "item": "v2-pair-memory",
+   "title": "A closure in which two swirls moved by the same stirrers share one memory",
+   "nearest": "Bethe-Salpeter form and vertex renormalization (Kraichnan 1961; Martin, Siggia & Rose 1973; Krommes 2002)",
+   "difference": "a computable pair memory for shear momentum flux was not found (that construction alone N2)",
+   "kind": "idea",
+   "rating": "N1",
+   "confidence": "medium",
+   "stage": "before",
+   "date": "2026-12-25",
+   "commit": "0c38aa6",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "report": "reports/turbmom_ops/prior_art_reports/pair_memory_before.md",
+   "second_check": null
   }
  ],
  "owed": [
