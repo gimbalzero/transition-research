@@ -1,0 +1,28 @@
+"""Hortense: Evander 1W. Algebra only."""
+import numpy as np
+from scipy.interpolate import CubicSpline as CS
+from numpy.polynomial import hermite_e as He
+print("1. his hand example (loss g, stretching +s or -s, redrawn at rate r), at his neutral point s^2=g(r+2g)/2")
+for g,r in((1,.2),(1,1),(1,5)):
+    s=np.sqrt(g*(r+2*g)/2)
+    M=lambda n:np.array([[2*n*(-g+s)-r/2,r/2],[r/2,2*n*(-g-s)-r/2]])  # moment n of energy
+    ev=[np.linalg.eigvals(M(n)).real.max() for n in(1,2)]
+    eps=1e-5;lg=np.linalg.eigvals(M(eps)).real.max()/eps
+    print("  r=%.1f: growth of average energy %+.1e; of average energy squared %+.3f; average of d ln E/dt %+.3f (direct %+.3f)"%(r,ev[0],ev[1],lg,-2*g))
+print("2. top living size: 0=(A)R+R(A)^H with A stable has only R=0. smallest singular value of the operator, 5 random stable A, then one shifted to neutral")
+rng=np.random.default_rng(3)
+for t in range(5):
+    A=rng.normal(size=(8,8))+1j*rng.normal(size=(8,8));A-=(np.linalg.eigvals(A).real.max()+(.3 if t<4 else 0))*np.eye(8)
+    O=np.kron(np.eye(8),A)+np.kron(A.conj(),np.eye(8));print("   growth %+.2f smallest singular value %.1e"%(np.linalg.eigvals(A).real.max(),np.linalg.svd(O,compute_uv=False)[-1]))
+print("3. energy between levels, my own tower: step size depends on the label, J levels of a shear s, stress t(s) nonlinear")
+x,w=He.hermegauss(24);w=w/w.sum();sg=np.linspace(-14,16,3001)
+t=lambda s:s**3/(1+s*s)+.3*s*s/(1+s*s);h=lambda s:.6/(1+.2*s*s)+.2
+for J in(5,10,20,40):
+    # F=E[t(sJ)|s], Q=E[t(sJ)(sJ-s)|s] backward
+    F=t(sg);G=t(sg)*sg;drag=np.zeros_like(sg)
+    # backward recursion; drag_j uses d/ds of conditional stress at the label, as eq (4)
+    for j in range(J):
+        H=h(sg)/J;st=np.sqrt(H)
+        E=lambda f:sum(wi*CS(sg,f)(np.clip(sg+st*xi,sg[0],sg[-1])) for xi,wi in zip(x,w))
+        F2=E(F);drag=E(drag)+H*CS(sg,F2)(sg,1);F=F2;G=E(G)
+    i=np.argmin(abs(sg-1));gain=G[i]-F[i]*sg[i];print("   J=%2d gain %.5f drag %.5f mismatch %.2e"%(J,gain,drag[i],gain/drag[i]-1))

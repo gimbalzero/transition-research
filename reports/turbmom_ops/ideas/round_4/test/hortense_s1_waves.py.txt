@@ -1,0 +1,72 @@
+"""Hortense: Ignatius 1A/1C on random 3-D waves. Algebra and eigenvalues only; nothing stepped, no flow solved."""
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sla
+rng=np.random.default_rng(11)
+def P(k): return np.eye(3)-np.outer(k,k)/(k@k)
+def B(p,a,q,b): return -1j*P(p+q)@((a@q)*b+(b@p)*a)
+def rnd(k): a=P(k)@(rng.normal(size=3)+1j*rng.normal(size=3)); return a
+# 1. 1A: energy of waves+beats over all triads, and the sign test (sign s per triad, same sign both ways)
+def oneA(sgn,ks,ph,E,w,Ls):
+    n=len(ks);T=np.zeros(n);Tb=0;Lb=0
+    for t,(i,j,s) in enumerate(sgn['t']):
+        S=sgn['s'][t];kj=s*ks[j];ai=np.sqrt(E[i])*ph[i];aj=np.sqrt(E[j])*(ph[j] if s>0 else ph[j].conj());kr=ks[i]+kj
+        f=S*B(ks[i],ai,kj,aj);r=np.linalg.solve(-1j*(w[i]+s*w[j])*np.eye(3)-Ls[t],f)
+        T[i]+=2*(ai.conj()@(S*B(kr,r,-kj,aj.conj()))).real;T[j]+=2*(aj.conj()@(S*B(kr,r,-ks[i],ai.conj()))).real
+        Tb+=2*(r.conj()@f).real;Lb+=2*(r.conj()@Ls[t]@r).real
+    return T,Tb,Lb
+for rep in range(3):
+    n=6;ks=[rng.normal(size=3)*1.5**i for i in range(n)];ph=[rnd(k) for k in ks];ph=[a/np.linalg.norm(a) for a in ph]
+    tr=[(i,j,s) for i,j in itertools.combinations(range(n),2) for s in(1,-1)]
+    G=rng.normal(size=(3,3))*.3;Ls=[]
+    for i,j,s in tr: k=ks[i]+s*ks[j];Ls.append(P(k)@(G-.05*(k@k)*np.eye(3))@P(k)-1.0*(np.eye(3)-P(k)))
+    E=rng.uniform(.5,2,n);w=rng.normal(size=n)
+    T,Tb,Lb=oneA(dict(t=tr,s=np.ones(len(tr))),ks,ph,E,w,Ls);T2,_,_=oneA(dict(t=tr,s=rng.choice([-1,1],len(tr))),ks,ph,E,w,Ls)
+    z=abs(T).sum()+abs(Tb);print('  gains',np.round(T,3),'beats',round(Tb,3),round(Lb,3));print("1A energy sum %.1e  beat balance %.1e | sign test: change of every wave's gain when signs of triads are redrawn %.1e"%(abs(T.sum()+Tb)/z,abs(Tb+Lb)/z,abs(T-T2).max()/abs(T).max()))
+# 2. 1C: a random filled label set conserves energy
+for N,m in((2,3),(3,3)):
+    lab=[l for l in itertools.product(range(-N,N+1),repeat=m) if 0<sum(map(abs,l))<=N];K0=rng.normal(size=(m,3));k={l:np.array(l)@K0 for l in lab};a={}
+    for l in lab:
+        o=tuple(-x for x in l)
+        a[l]=a[o].conj() if o in a else rnd(k[l])
+    T=0;Z=0;sg={}
+    for l in lab:
+        for q in lab:
+            r=tuple(x-y for x,y in zip(l,q))
+            if r in a: e=.5*(a[l].conj()@B(k[r],a[r],k[q],a[q])).real;T+=e;Z+=abs(e)
+    print("1C N=%d, %d labels: energy sum over size %.1e"%(N,len(lab),abs(T)/Z))
+# 3. mark 1.3 on a real 3-D problem: wave k lives on a feeder wave p (given steady shear wave); long carrier q added at fixed energy
+def growth(rule,R,V,N,nu=.02,Up=2.0,Nq=0,Np=4,sig=None):
+    p=np.array([0,1.,0]);ep=np.array([1.,0,0]);k=np.array([KX,0,0.]);qd=np.array([.3,.8,.52]);qd/=np.linalg.norm(qd);q=qd/R if R else qd
+    eq=np.cross(qd,[0.2,.1,1.]);eq/=np.linalg.norm(eq)
+    if rule=='order': L=[(i,j) for i in range(-N,N+1) for j in range(-N,N+1) if 1+abs(i)+abs(j)<=N]
+    else: L=[(i,j) for i in range(-Np,Np+1) for j in range(-Nq,Nq+1)]
+    if not V: L=[l for l in L if l[1]==0]
+    ix={l:n for n,l in enumerate(L)};I=[];J=[];W=[]
+    kk={l:k+l[0]*p+l[1]*q for l in L};bas={}
+    for l in L:
+        u,s,vt=np.linalg.svd(kk[l][None,:]);bas[l]=vt[1:].T
+    def add(l,mm,M):
+        for x in range(2):
+            for y in range(2): I.append(2*ix[l]+x);J.append(2*ix[mm]+y);W.append(M[x,y])
+    for l in L:
+        K=kk[l];add(l,l,-nu*(K@K)*np.eye(2)+0j)
+        for d,amp,e,wv in(((1,0),Up/2,ep,p),((-1,0),Up/2,ep,-p),((0,1),V/2,eq,q),((0,-1),V/2,eq,-q)):
+            o=(l[0]-d[0],l[1]-d[1])
+            if o in ix and amp:
+                C=-1j*P(K)@(amp*(e@kk[o])*np.eye(3)+amp*np.outer(e,wv));add(l,o,bas[l].T@C@bas[o])
+    A=sp.csc_matrix((W,(I,J)),shape=(2*len(L),)*2)
+    if A.shape[0]<4000: return np.linalg.eigvals(A.toarray()).real.max()
+    return sla.eigs(A,k=4,sigma=sig,which='LM',return_eigenvectors=False).real.max()
+
+best=(0,0)
+for KX in np.arange(.3,.9,.01): best=max(best,(growth('box',0,0,0,Np=4),KX))
+KX=best[1]
+print("feeder's best wave kx=%.2f growth %.4f (taken so that the long carrier cannot simply move the wave to a better length)"%(KX,best[0]))
+for V in(.1,):
+  print("carrier speed V=%.1f; effect must fall 10 times from 30 to 300"%V)
+  for N in(2,3,4,6,9):
+    s0=growth('order',0,0,N);a=growth('order',30,V,N)-s0;b=growth('order',300,V,N)-s0
+    print("  order cut N=%2d: growth without %.4f  change at 30 %.5f at 300 %.5f  falls %.2f times"%(N,s0,a,b,a/b))
+  s0=growth('box',0,0,0,Np=2)
+  for n1,n2 in((12,50),(18,75)):
+    a=growth('box',30,V,0,Nq=n1,Np=2)-s0;b=growth('box',300,V,0,Nq=n2,Np=2)-s0
+    print("  control, every carrier beat kept (%d,%d), 5 feeder beats: change at 30 %.6f at 300 %.6f falls %.2f times"%(n1,n2,a,b,a/b),flush=True)

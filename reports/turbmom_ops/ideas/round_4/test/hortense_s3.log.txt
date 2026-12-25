@@ -1,0 +1,15 @@
+Konrad, heights included: sizes with random strain D_n(y) and random stress profile, each pattern's own balance int e S^2 = int v D imposed
+  worst supply/heat-1 6.7e-16
+  channel, one size, S=|U'| as eq 3 writes it: speed difference between the two walls in the 'S-flow' 2.00; in the real flow 0.00
+  strain of a larger swirl at fixed energy, 30 to 300 times longer: S^2 share falls 100
+Sibylla: items 1 to 3 solved for any strength g at a given growth speed c, B arch
+  c=0.5 g= 0.3: n=8.489 stress 1.000, velocity slope per e-fold 2.5467
+  c=0.5 g= 1.0: n=2.547 stress 1.000, velocity slope per e-fold 2.5467
+  c=0.5 g= 3.0: n=0.849 stress 1.000, velocity slope per e-fold 2.5467
+  c=0.5 g=10.0: n=0.255 stress 1.000, velocity slope per e-fold 2.5467
+  c=1.0 g= 0.3: n=4.245 stress 1.000, velocity slope per e-fold 1.2734
+  c=1.0 g= 1.0: n=1.273 stress 1.000, velocity slope per e-fold 1.2734
+  c=1.0 g= 3.0: n=0.424 stress 1.000, velocity slope per e-fold 1.2734
+  c=1.0 g=10.0: n=0.127 stress 1.000, velocity slope per e-fold 1.2734
+  so stress 1 holds for every g, slope depends on c only; c itself goes with g through item 4
+  image check, leg pair at height y: slip w at the wall below a leg / G: 1.038 (not 0)

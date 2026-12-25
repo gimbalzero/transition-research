@@ -49,3 +49,13 @@ which still carry the piece that pair averages lose. The cost line binds from th
 | **Konrad** | mathematics of exact and repeating solutions |
 
 **Claimed proofs of the second set, judged** (Ambrose, [report](../../judge/round_4_proofs_derivation.md)): the wordings that may and may not be used stand there, and its last section lists what an equation with nothing fitted must bring. Evander's general limit on height plus two variables is unsound; a short steady equation is neither excluded nor shown to exist.
+
+**Test of the second set** (Hortense, [report](test/hortense.md), an examiner's report, not judged). All four ideas parked, none dead; no form serves every flow.
+- Dead as written: Konrad L1 and L2 (shear without sign or direction; without walls the spacing is free), Ignatius 1A and 1C (a large slow swirl still disturbs small ones), Sibylla 1a (loop strength missing).
+- Evander 1W: no demand killed, but too dear as written, no answer in a box, and its largest swirls need a mean flow exactly neutral to small waves, which is the closed condition.
+- The neutrality rules aren't one rule: Ignatius and Evander average the same growth differently; Konrad's is one more equation per size.
+
+**Decisions (coordinator, 2026-12-25).**
+1. Konrad and Evander get the one reply the examiner left open, each on the named faults only, on paper. Reason: Konrad's form is the only one whose cost hardly grows with speed and whose fault is a missing rule; Evander's lacks a largest motion, which is what Konrad's pattern is.
+2. Konrad's steady solve of one tile (about 4 core hours, up to 23) is **not** run: the form must first stand on paper for every flow, and its outcome turns into a slope constant by one formula, so it is a test of a finished form and not a way to build one.
+3. Ignatius' and Sibylla's cards stay parked until the piece named by the examiner is derived.

@@ -1,0 +1,17 @@
+  gains [  10.621  -10.74    -5.788  -46.203  -78.836 -342.483] beats 473.429 -473.429
+1A energy sum 0.0e+00  beat balance 0.0e+00 | sign test: change of every wave's gain when signs of triads are redrawn 0.0e+00
+  gains [  -3.997   -0.339  -14.264  -24.941  -88.708 -163.15 ] beats 295.399 -295.399
+1A energy sum 0.0e+00  beat balance 0.0e+00 | sign test: change of every wave's gain when signs of triads are redrawn 0.0e+00
+  gains [  -8.028  -33.069  -24.412  -37.244 -317.311 -254.862] beats 674.926 -674.926
+1A energy sum 0.0e+00  beat balance 0.0e+00 | sign test: change of every wave's gain when signs of triads are redrawn 0.0e+00
+1C N=2, 24 labels: energy sum over size 6.3e-17
+1C N=3, 62 labels: energy sum over size 5.5e-17
+feeder's best wave kx=0.59 growth 0.5242 (taken so that the long carrier cannot simply move the wave to a better length)
+carrier speed V=0.1; effect must fall 10 times from 30 to 300
+  order cut N= 2: growth without 0.5633  change at 30 -0.00141 at 300 -0.00141  falls 1.00 times
+  order cut N= 3: growth without 0.5092  change at 30 0.05137 at 300 0.05343  falls 0.96 times
+  order cut N= 4: growth without 0.5287  change at 30 0.01966 at 300 0.02581  falls 0.76 times
+  order cut N= 6: growth without 0.5252  change at 30 0.00317 at 300 0.02458  falls 0.13 times
+  order cut N= 9: growth without 0.5251  change at 30 -0.00629 at 300 0.02416  falls -0.26 times
+  control, every carrier beat kept (12,50), 5 feeder beats: change at 30 -0.006031 at 300 -0.000290 falls 20.77 times
+  control, every carrier beat kept (18,75), 5 feeder beats: change at 30 -0.006031 at 300 -0.000290 falls 20.77 times

@@ -1,0 +1,15 @@
+1. his hand example (loss g, stretching +s or -s, redrawn at rate r), at his neutral point s^2=g(r+2g)/2
+  r=0.2: growth of average energy +8.9e-16; of average energy squared +0.096; average of d ln E/dt -2.000 (direct -2.000)
+  r=1.0: growth of average energy -8.9e-16; of average energy squared +0.424; average of d ln E/dt -2.000 (direct -2.000)
+  r=5.0: growth of average energy +0.0e+00; of average energy squared +1.390; average of d ln E/dt -2.000 (direct -2.000)
+2. top living size: 0=(A)R+R(A)^H with A stable has only R=0. smallest singular value of the operator, 5 random stable A, then one shifted to neutral
+   growth -0.30 smallest singular value 2.5e-01
+   growth -0.30 smallest singular value 3.1e-01
+   growth -0.30 smallest singular value 2.0e-01
+   growth -0.30 smallest singular value 3.6e-01
+   growth +0.00 smallest singular value 2.5e-15
+3. energy between levels, my own tower: step size depends on the label, J levels of a shear s, stress t(s) nonlinear
+   J= 5 gain 0.60586 drag 0.60216 mismatch 6.14e-03
+   J=10 gain 0.60305 drag 0.60121 mismatch 3.07e-03
+   J=20 gain 0.60164 drag 0.60071 mismatch 1.53e-03
+   J=40 gain 0.60092 drag 0.60046 mismatch 7.67e-04

@@ -1,0 +1,3 @@
+draws 16 strength after 30 passes, by seed: ['dies', 'dies', 'dies', 'dies', '1.70', 'dies', '0.04', 'dies'] 24 s
+draws 64 strength after 30 passes, by seed: ['0.41', '0.74', 'dies', '0.00'] 80 s
+draws 200 strength after 30 passes, by seed: ['0.99', '0.38'] 163 s

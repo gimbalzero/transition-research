@@ -1,0 +1,22 @@
+"""Hortense: Konrad's energy with heights; Sibylla's free strength. Made-up profiles."""
+import numpy as np
+rng=np.random.default_rng(5);ny=60
+print("Konrad, heights included: sizes with random strain D_n(y) and random stress profile, each pattern's own balance int e S^2 = int v D imposed")
+worst=0
+for t in range(200):
+    M=rng.integers(1,6);U2=rng.uniform(.1,3,ny);D=rng.uniform(0,3,(M,ny));v=np.ones(ny);heat=U2.sum();sup=U2.sum()
+    S2=np.array([U2+D[n+1:].sum(0) for n in range(M)]);tote=np.zeros(ny)
+    for n in range(M):
+        sh=rng.uniform(-.2,1,ny);e=sh*(v*D[n]).sum()/(sh*S2[n]).sum();tote+=e;v=v+e
+    heat=(U2+D.sum(0)).sum();sup=((1+tote)*U2).sum();worst=max(worst,abs(sup/heat-1))
+print("  worst supply/heat-1 %.1e"%worst)
+y=np.linspace(-1,1,2001);Up=-2*y;d=y[1]-y[0]
+print("  channel, one size, S=|U'| as eq 3 writes it: speed difference between the two walls in the 'S-flow' %.2f; in the real flow %.2f"%(abs(Up).sum()*d,Up.sum()*d))
+print("  strain of a larger swirl at fixed energy, 30 to 300 times longer: S^2 share falls",round(1/(30/300)**2))
+print("Sibylla: items 1 to 3 solved for any strength g at a given growth speed c, B arch")
+e=np.linspace(0,1,4001);Bf=np.sqrt(1-e*e);A=Bf.mean()
+for c in(.5,1.):
+  for g in(.3,1,3,10):
+    n=1/(c*g*A);print("  c=%.1f g=%4.1f: n=%.3f stress %.3f, velocity slope per e-fold %.4f"%(c,g,n,c*n*g*A,n*g*1))
+print("  so stress 1 holds for every g, slope depends on c only; c itself goes with g through item 4")
+print("  image check, leg pair at height y: slip w at the wall below a leg / G:",round(2*(1/(2*np.pi*.3))-2*.3/(2*np.pi*(.3**2+2**2)),3),"(not 0)")

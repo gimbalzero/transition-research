@@ -1,0 +1,10 @@
+"""Hortense: Evander's own made-up test (eaten.py), more draws and other seeds. Shear given, one wave, no flow solved."""
+import time
+src=open('eaten.py').read().split("for sig in (.25,.5):")[0]; exec(src)
+t0=time.time()
+for M in (16,64,200):
+    o=[]
+    for sd in ((1,2,3,4,5,6,7,8) if M==16 else (1,2,3,4) if M==64 else (1,2)):
+        if time.time()-t0>200: break
+        h,mx,un,rs=run(1.,1.,.25,1e-3,M=M,seed=sd,a0=1e-1,it=30); o.append("%.2f"%h[-1] if h[-1]>1e-4 else "dies")
+    print("draws",M,"strength after 30 passes, by seed:",o,"%.0f s"%(time.time()-t0),flush=True)

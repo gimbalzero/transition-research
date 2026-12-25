@@ -1,0 +1,22 @@
+Konrad L1: 50 heights, block rows 32 x 3 fields x (1+2K) reals, block solve 7 b^3 per height, 30 steps x 10 rounds, 3 sizes
+  K=1 waves, block 288, one step 8 s                            2.09 core h  (/3     0.70, x3       6.3)  p 0 to 0.3
+  K=2 waves, block 480, one step 39 s                           9.68 core h  (/3     3.23, x3      29.0)  p 0 to 0.3
+  K=4 waves, block 864, one step 226 s                         56.44 core h  (/3    18.81, x3     169.3)  p 0 to 0.3
+  one tile only (the proposed first check), fold curve of 60 solves, 6 steps each:
+  K=1                                                           0.84 core h  (/3     0.28, x3       2.5)  p -
+  K=2                                                           3.87 core h  (/3     1.29, x3      11.6)  p -
+  K=4                                                          22.57 core h  (/3     7.52, x3      67.7)  p -
+L2 one attached pattern, 3 times the heights, K=2               9.68 core h  (/3     3.23, x3      29.0)  p 0
+Ignatius: 100 heights, 60 operations per triad and height (3 fields), 1e5 residuals; absent waves 900 x 50 x 30 passes, 1e5 per beat solve
+  1C m=10 N=2: 221 labels, 4320 triads; pattern 0.7 + absent waves 1.6      2.29 core h  (/3     0.77, x3       6.9)  p 1 to 1.5
+  1C m=30 N=2: 1861 labels, 110760 triads; pattern 18.5 + absent waves 4.6     23.04 core h  (/3     7.68, x3      69.1)  p 1 to 1.5
+  1C m=10 N=3: 1561 labels, 110070 triads; pattern 18.3 + absent waves 16.6     34.92 core h  (/3    11.64, x3     104.8)  p 1 to 1.5
+  1A m=10                                                       1.50 core h  (/3     0.50, x3       4.5)  p 1 to 1.5
+Sibylla 1a
+  200 points, 60 sizes, 10 rounds, 20 steps                     0.33 core h  (/3     0.11, x3       1.0)  p 0 (unfinished form)
+Evander 1W: 12 directions, 60 passes, 29 clock tries, 3.5e-4 s per solve
+  card: 200 single paths x 10 sizes, drag factor 2.5           10.15 core h  (/3     3.38, x3      30.5)  p 0.6
+  eq 5 needs siblings under one label: 16 at each level, one goes on    162.40 core h  (/3    54.13, x3     487.2)  p 0.6
+  same, every sibling with its own smaller ones, 2 per label, 5 levels      0.31 core h  (/3     0.10, x3       0.9)  p more: exponent grows with sizes
+  same, every sibling with its own smaller ones, 4 per label, 5 levels      6.92 core h  (/3     2.31, x3      20.8)  p more: exponent grows with sizes
+  same, every sibling with its own smaller ones, 16 per label, 5 levels   5676.29 core h  (/3  1892.10, x3   17028.9)  p more: exponent grows with sizes
