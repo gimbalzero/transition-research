@@ -1,0 +1,17 @@
+Form 2, one rate per swirl. Flux constant with theta = 1/(sum k^(2/3)): known 0.1904
+  smallest partner 1e-04, 6 x 8 points: flux 0.1904  energy sum -7e-07  news integral 5.082   2a Ko 4.12 rate 6.47   2b Ko 5.20 rate 5.14
+  smallest partner 1e-04, 8 x 16 points: flux 0.1904  energy sum -8e-07  news integral 5.082   2a Ko 4.12 rate 6.47   2b Ko 5.20 rate 5.14
+  smallest partner 1e-06, 6 x 8 points: flux 0.1904  energy sum 7e-07  news integral 8.149   2a Ko 4.83 rate 8.87   2b Ko 6.08 rate 7.04
+  smallest partner 1e-02, 6 x 8 points: flux 0.1882  energy sum -7e-04  news integral 2.077   2a Ko 3.08 rate 3.58   2b Ko 3.88 rate 2.84
+Form 1, whole curve
+  1a,  56 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.684  life of R 4.658  of its root 5.964  growth G 0.254  R = 0.9, 0.5, 0.1 at 2.65 4.46 6.94  settled True  least and largest R -2e-04 1.000000  slowest mode -0.92 (-1)
+  1a,  56 sizes, 5 x 8 points, seed 0.01, smallest partner 1e-04: Ko 0.684  life of R 4.658  of its root 5.964  growth G 0.254  R = 0.9, 0.5, 0.1 at 2.65 4.46 6.94  settled True  least and largest R -2e-04 1.000000  slowest mode -0.92 (-1)
+  1a, 111 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.679  life of R 4.724  of its root 6.075  growth G 0.248  R = 0.9, 0.5, 0.1 at 2.70 4.53 7.00  settled True  least and largest R -4e-07 1.000000  slowest mode -0.98 (-1)
+  1a, 111 sizes, 8 x 12 points, seed 1.00, smallest partner 1e-04: Ko 0.679  life of R 4.725  of its root 6.076  growth G 0.248  R = 0.9, 0.5, 0.1 at 2.70 4.53 7.01  settled True  least and largest R -4e-07 1.000000  slowest mode -0.98 (-1)
+  1a,  56 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-06: Ko 0.684  life of R 4.661  of its root 5.967  growth G 0.254  R = 0.9, 0.5, 0.1 at 2.65 4.46 6.95  settled True  least and largest R -2e-04 1.000000  slowest mode -0.92 (-1)
+  1a,  56 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-02: Ko 0.690  life of R 4.622  of its root 5.921  growth G 0.258  R = 0.9, 0.5, 0.1 at 2.62 4.42 6.87  settled True  least and largest R -1e-04 1.000000  slowest mode -0.93 (-1)
+  1b,  56 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.739  life of R 4.980  of its root 6.377  growth G 0.257  R = 0.9, 0.5, 0.1 at 2.83 4.76 7.43  settled True  least and largest R -2e-04 1.000000  slowest mode -0.92 (-1)
+  1b, 111 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.733  life of R 5.047  of its root 6.489  growth G 0.250  R = 0.9, 0.5, 0.1 at 2.89 4.84 7.48  settled True  least and largest R -4e-07 1.000000  slowest mode -0.98 (-1)
+Not a form: trio time 1/(m sum k^(2/3)) with m set by flux 1 at a given Ko
+   56 sizes: growth G 0.241 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 10.8  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.4
+  111 sizes: growth G 0.235 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 11.0  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.6
