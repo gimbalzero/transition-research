@@ -34,6 +34,7 @@ Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 
 | Need | File (in `reports/turbmom_ops/` unless a path is given) |
 |---|---|
+| **What we believe about the equation and why; the reasoning behind each attempt** | `theory_book/README.md` (blackboard), `theory_book/lab_book.md` |
 | What a rule must satisfy, and what is already ruled out | `requirements.md`, `discriminator/assumptions.md` |
 | How a claim is made, judged, merged and replayed | `orchestration.md` |
 | Roles, the two lanes, test ladder, turnover | `lines.md` |
@@ -84,6 +85,8 @@ These keep the results believable. They bind every session, and speed is never a
   anyone outside in the owner's name, spending money, deleting work nobody else holds, or changing access.
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
+- **The theory book is the one place for our reasoning** (owner, 2026-12-25). Read its blackboard before any work on the equation. Work on the equation ends with a lab book entry: question, reasoning with
+  its equations, outcome and label, what broke, what it taught. Entries are only added. Helpers put the entry in their report; the coordinator enters it and keeps the blackboard true. It holds no scores and no pasted session transcripts.
 - **Push at least every 30 minutes while you work** (owner, 2026-12-23), unfinished work included, to your own branch, with `[skip ci]` in the title
   while it is unfinished; the last push before a merge or a gate goes without it and gets the full CI run. Main still takes only work that passed.
 - Runs over about 15 minutes save their progress at least every 30 minutes or after every finished solve, whichever comes first, through

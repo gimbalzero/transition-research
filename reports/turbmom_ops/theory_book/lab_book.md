@@ -1,0 +1,80 @@
+# Theory book: the lab book
+
+Dated entries, oldest first, only added to. Labels as on the [blackboard](README.md). Times are UTC. **How to write an entry:** copy the shape below, at most about 40 lines, and put the equations in, not only the words.
+
+    ## date, short title (author)
+    Question.   What we wanted to know, and why it mattered then.
+    Reasoning.  The argument with its equations, in the order it goes. Say where you guess.
+    Outcome.    What came out, with its label and the file that proves it.
+    Broke on.   The assumption that failed, if any.
+    Taught.     What somebody should do differently because of it.
+    Unsure.     What you would check if you had another day.
+
+Write your reasons as you would explain them to a colleague. Don't paste session transcripts. No scores, no sealed or final-check data.
+
+---
+
+## 12-24 to 12-25, from the first form to form 1c, looking back (Ada)
+*Written afterwards from the judges' reports, so it is tidier than it was.*
+
+**Question.** Can swirls acting on swirls, N, be written with pair averages only and no fitted number?
+
+**Reasoning.** Two swirls p, q meet and push a third, k = p + q. The push lasts until the three forget each other:
+
+    N_k ~ sum over p+q=k of  (coupling)² x memory x ( E_p E_q - what k gives back )
+
+Couplings are known exactly. Only the memory is open, so each form is a different answer to "how do three swirls forget?".
+
+| Form | Memory | Outcome without walls | Judge |
+|---|---|---|---|
+| 5th | loss by size change, shortened by viscosity | box constant 2.03, skewness 0.68: misses both | refuted as written for box turbulence |
+| 6th | one rate set to the late pressure fading | 3.08 and 0.32: fails | fails in the box |
+| 7th | full memory in time, fading through pressure | 1.72 and 0.61: Kaneda's published theory | sound with limits, unsolved between walls |
+| 8th | the 7th, with exact linear motion of the three swirls | same in round steady turbulence; averages can go negative in shear | steady closure sound with limits |
+| 1c | the 8th plus the least change in energy that keeps averages possible | same; averages stay possible in the box tested | sound with limits |
+
+**Outcome.** One closed equation with nothing fitted (1c), 14 choices listed. It misses the weak-shear mark and is dear.
+**Broke on.** In weak shear with given stirrers the step that fails is "the memories multiply": the memory of a trio taken as the product of single memories.
+**Taught.** Getting the box right says little about shear: two forms with the same box answer act differently in shear. Test in shear early.
+**Unsure.** Whether chance explains part of the weak-shear miss. Why our skewness is 0.61 and the published one 0.66.
+
+## 12-25, 22:20, form 1c against the exact equations in a small box (Ada)
+**Question.** Is 1c's momentum transport right where the exact answer can be computed?
+**Reasoning.** Run both on the same few waves, so differences come from the form and not from the waves left out. Line fixed beforehand.
+**Outcome.** `JUDGED` (`judge/small_box_run_audit.md`): 2.49 (2.26 to 2.83) and 1.99 (1.84 to 2.18) times the exact one, on two coarse nets; among draws still alive at the end 1.52 and 1.40. Verdict by the line: between.
+**Taught.** Part of any such gap can be draws of the exact flow that died. How much, can't be read from this run. I first wrote on the page as if it could; the audit struck it.
+**Unsure.** Everything about real shear flow and walls. The nets are too coarse to say.
+
+## 12-25, evening, round four: carry some real motion (Ada, from the cards of eight inventors)
+**Question.** If pair averages lose something, can an equation keep a little real motion instead?
+**First three cards** (Rosalind, Tancred, Leontine; `ideas/round_4/test/severin.md`, `TESTED`). All follow some motion in time. All broke a basic demand as written. Following motion over the whole depth costs about the square of the speed or more.
+**Taught.** So we asked five others for a *steady* equation in few variables.
+
+**What the five found that outlives their equations:**
+1. *The rescaling (Mathilde), `JUDGED`.* Put c in front of swirl-on-swirl in the swirl equation only, and set w = c u'. Then w obeys the real equation, and the mean becomes
+
+       -<w_x w_y> + c² nu U' = c² (total stress)     ->     U' = c u_tau/(kappa y),    kappa(c) = kappa/c
+
+   Energy, momentum, no slip, laminar limit and linear response all hold for every c. So they can't fix the slope.
+   *Limit:* slow carrying does fix c = 1, so an argument that uses it is untouched.
+2. *Identities don't choose (Konrad, Ignatius), `JUDGED`.* Every steady averaged identity is <L A> = 0, linear in the probability. Laminar flow satisfies it, and so does every mixture.
+3. *Growth per strength (Ignatius), `JUDGED`.* If a motion lasts, ln E stays bounded, so the average of d ln E/dt is zero. This differs from the energy balance only if growth and strength are correlated. It can't tell one lasting motion from another.
+4. *The reversed twin (Sibylla), `JUDGED`.* A disturbance and its reverse have equal pair averages, but the inviscid gain of net streamwise vorticity, -∫ v dw/dz at the symmetry plane, is the same for both while their vorticities are opposite. One is fed, the other drained.
+   *Limit:* this doesn't show which one lives; both take the same energy from the mean.
+5. *Steady repeating patterns (Konrad), `HINT`.* A steady pattern in the flow G x, repeating after a step p: subtract its equation at x from the one at x + p. Only carrying is left, (G p).grad u = 0. If it varies in every direction, G p = 0 for each repeat, and two repeats leave simple shear only.
+6. *Convex growth (Evander), `HINT`, mathematics textbook.* L(q) = growth rate of <E^q> is convex with L(0) = 0. If L(1) = 0 (level average energy) and strengths wander, then L'(0) < 0: single swirls die. If L'(0) = 0, then L(1) > 0: the average grows without end. Ways out: a source, or swirls that act back on their own shear.
+
+**Outcome.** No equation. The four proposed ones were parked by a tester (`ideas/round_4/test/hortense.md`); Konrad and Evander then gave theirs up in their replies.
+**A mistake of mine.** I told the owner that three inventors had found nearly the same rule ("one swirl leaves one like it"). The tester showed they are different conditions: Ignatius averages d ln E/dt, Evander the growth of average E, Konrad asks for a turning point in strength. I had matched words, not equations.
+**Taught.** Compare ideas by their equations. And ask each author for one reply before moving on: both replies went deeper than the test.
+**Unsure.** Points 5 and 6 are with a judge as I write.
+
+## 12-25, about 23:55, the two exclusions judged (Ada, from Balthasar's report)
+**Question.** Do points 5 and 6 of the entry above hold, and how far? They would let us drop whole families of ideas at once.
+**Outcome.** `JUDGED` (`judge/round_4_exclusions_derivation.md`), both narrower than their authors said.
+- *Point 5.* The step (G p).grad u = 0 is right. The heading "lives only in simple shear" is not: a wave a cos(kz) across plane strain is steady and repeats. It holds for a pattern that repeats in a plan **and** varies in all three directions, in a uniform gradient. For a mean U(y) the statement is empty, so steady waves in a channel are untouched.
+- *Spacing in height.* That no equation chooses it, and that this reaches walls, is not proved.
+- *Point 6.* Right when shears are independent and swirls share nothing. There is a third way out besides a source and self-action: swirls that share energy. It says nothing about the exact equations, nor about average closures that carry a source, such as form 1c.
+
+**Taught.** An exclusion is worth as much as its conditions. Both authors, giving up their own idea, drew the closed area too wide; test a "no" as hard as a "yes".
+**Unsure.** Whether lone steady states of finite height exist at all.

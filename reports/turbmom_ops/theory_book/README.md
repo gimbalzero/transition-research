@@ -1,0 +1,63 @@
+# Theory book: the blackboard
+
+**What this is.** The one place that says what we believe about the version 2 equation, why, and what we are trying next. Written for somebody who arrives months from now and knows nothing of our talks.
+- **This page is the blackboard:** only what holds today. It is rewritten when that changes, and stays under about 150 lines.
+- **[lab_book.md](lab_book.md) is the lab book:** dated entries with the reasoning, the equations, what broke and what it taught. Entries are only added. A mistake is corrected by a new entry that names the old one.
+
+**Labels.** `JUDGED` a judge allowed this wording. `TESTED` somebody other than the author tested it, no judge yet. `HINT` the author's own word, or the coordinator's thinking. Nothing moves up a label by being repeated.
+**No scores here.** Whoever builds a rule reads this page, so benchmark scores, sealed data and the final-check flow never appear. Paths are given from `reports/turbmom_ops/`; many of these files are still only on the coordinator's branch.
+
+Last rewritten: 2026-12-25.
+
+## 1. The problem in four lines
+Flow between plane walls, U(y) the mean, u the swirls, R(y,y') = <u u^H> the pair average for each wave along the wall:
+
+    mean:     0 = G + nu U'' - d<uv>/dy                                   exact
+    swirls:   dR/dt = L[U] R + R L[U]^H + N                               exact; L holds shear, rotation, viscosity, pressure, no slip
+    N = swirls acting on swirls = averages of three swirls                <- the unknown
+
+Everything hard is in N. If N is dropped, swirls die on every mean flow whose L is stable. If it is guessed, a number comes in. The goal is an N that follows from the equations, with the one physical assumption said in words.
+
+## 2. What any answer must do
+| Demand | Label |
+|---|---|
+| Swirls acting on swirls create no energy in total; averages stay possible (never negative) | JUDGED |
+| A uniform speed changes nothing. A very large slow swirl acts on a small one almost like a uniform speed, so its effect must fade with size | exact demand; the test line for it is ours (`ideas/round_4/marks.md`) |
+| Rotation has to appear somewhere in the equation, or the law keeps its non-rotating solution | JUDGED |
+| Near a smooth wall -<uv> falls as y³ at leading order | JUDGED |
+| Motion that doesn't vary along the stream can't keep itself alive (no rotation, no curvature) | JUDGED |
+| Multiply swirl-on-swirl by c in the swirl equation: the wall slope constant must become kappa/c (if the log slope doesn't depend on the viscous and outer layers) | JUDGED |
+| It must say in words why the turbulent state is the one that lasts; exact averages can't, because laminar flow obeys them too | JUDGED |
+
+Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_derivation.md` and `exact_demands_draft.md` (a draft, not judged as a collection).
+
+## 3. Roads that are closed, and by what
+| Road | What closes it | Label |
+|---|---|---|
+| Deriving the slope from conservation, symmetry, no slip and linear response alone | a family of motions keeps them all and has slope kappa/c for any c. The family breaks slow carrying, so an argument that uses slow carrying isn't hit | JUDGED |
+| Choosing turbulence by adding more steady averaged identities | laminar flow and mixtures satisfy every one of them | JUDGED |
+| Following real motion in time through the whole depth | cost grows at least about as the square of the speed | TESTED |
+| Small swirls as steady patterns that repeat in a plan **and vary in all three directions**, in a uniform gradient G | (G p).grad u = 0: only simple shear allows them; larger swirls also stretch. Waves on a real mean U(y) are untouched, and so are patterns uniform in one direction | JUDGED |
+| Swirls that grow linearly on shears set by averages, with no source | growth of <E^q> is convex in q: level average energy means single swirls die. Holds for independent shears and swirls that share nothing | JUDGED; the mathematics is textbook |
+| The mean flow sits at the edge of stability | the neutral mean is nearly laminar, or far off; measured means are stable (D78, D83) | closed line |
+
+**Closed means these roads, not the physical ideas behind them.** Reopen one by breaking the condition in the middle column.
+
+## 4. The equation we have, and why it is set aside
+**Form 1c** (`judge/exact_motion_form_1c_derivation.md`): N from pairs of swirls that meet, move by exact linear motion, and are forgotten through pressure; a cap keeps averages possible. No fitted number.
+- Without mean flow and in round, steady turbulence it is Kaneda's published theory: box constant 1.72, skewness 0.61.
+- In weak shear it hands over too little momentum (0.245, asked 0.44 to 0.76).
+- In two coarse small boxes its momentum transport was 2.49 and 1.99 times the exact one on the same waves. By the line fixed before: between, neither passed nor stopped (`judge/small_box_run_audit.md`).
+- One wall solve would take 5 to 25 days. **Not refuted; no more patches on it.**
+
+## 5. What we think now (HINT, the coordinator's reasoning)
+1. *What is lost in pair averages* seems to be how three-swirl exchanges hang together. The strength of an exchange enters pair theories squared, so its sign is gone. Two motions with the same pair averages can then have different futures (JUDGED for the instant rate of streamwise vorticity, `judge/round_4_proofs_derivation.md` E).
+2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
+3. *Roads still open:*
+   - **(a) Rings.** The renaming rule of fluid particles (Kelvin's theorem) ties the couplings of any four waves together with no free number. If it lets the rings of couplings be summed, pair averages gain the lost piece. Known weak point: the rule alone doesn't single out the fluid equations (JUDGED).
+   - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known.
+   - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
+4. *Leaning:* (a), because it is the only place where a symmetry fixed a number for us, though so far only in an eight-unknown example, not in a fluid.
+
+## 6. Next step
+One paper question for road (a): does the renaming rule fix the ring sum with real wave numbers? Nothing is simulated before an equation stands on paper.
