@@ -1,0 +1,52 @@
+first-order exchange against the older programs: linear part 3e-13, exact motion 7e-08; pure turning 2e-09: holds
+the same with all triads summed: linear part off by 0.1%, exact motion by 0.0%, asked 2%: holds
+Kaneda's theory
+  A1  viscosity alone: triad time off by 6e-12                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 577                  holds
+  A3  transfer sums to 0.0006 and -0.0000 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.70 of its value in step                    holds
+  A5  bed of streaks on motion uniform along it, over a round bed: 0e+00                           holds
+  A6  lowest loss over largest, three states: -4e-16                                               holds
+  B1  Ko 1.724 (coarse 1.723), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              holds
+  B2  -S 0.609 (coarse 0.609) at R_lambda 285, asked 0.52 to 0.62                                  holds
+  B3  time to a half 1.04 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.285 (coarse 0.286), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.128 (coarse 0.128), asked 0.12 to 0.28               holds
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.25 0.16  0.25 0.16  0.24 0.16                 reported
+  D   lumped stress time                                                                           no answer
+fifth form
+  A1  viscosity alone: triad time off by 3e-12                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 83.7                 holds
+  A3  transfer sums to 0.0008 and 0.0001 of the stirring                                           holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 2.028 (coarse 2.027), asked 1.45 to 1.79; old house mark 1.5 to 1.7: outside              FAILS
+  B2  -S 0.682 (coarse 0.683) at R_lambda 283, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 0.89 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.250 (coarse 0.249), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.155 (coarse 0.154), asked 0.12 to 0.28               holds
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.22 0.19  0.22 0.19  0.22 0.18                 reported
+  D   lumped stress time                                                                           no answer
+classical, number fitted   [has a fitted number: control only]
+  A1  viscosity alone: triad time off by 2e-06                                                     holds
+  A2  extra loss from swirls 30 times larger over that from 300 times larger: 103                  holds
+  A3  transfer sums to -0.0001 and 0.0001 of the stirring                                          holds
+  A4  triad time of waves out of step at w = 1/theta: 0.50 of its value in step                    holds
+  A5  loss not given as a matrix                                                                   no answer
+  A6  loss not given as a matrix                                                                   no answer
+  B1  Ko 1.614 (coarse 1.613), asked 1.45 to 1.79; old house mark 1.5 to 1.7: inside               holds
+  B2  -S 0.510 (coarse 0.510) at R_lambda 285, asked 0.52 to 0.62                                  FAILS
+  B3  time to a half 1.40 e^(-1/3) k^(-2/3); simulation 1.1 (response), 0.90 (correlation), by eye reported
+  C1  momentum -E12/xi, memory held: 0.422 (coarse 0.423), asked 0.44 to 0.76                      FAILS
+  C2  by direction -Eii12/2xi, memory held: 0.046 (coarse 0.046), asked 0.12 to 0.28               FAILS
+  C3  same at (S t, S) = (1, 0.5), (2, 1), (1, 1): 0.35 0.10  0.35 0.10  0.29 0.12                 reported
+  D   lumped stress time                                                                           no answer
+a fifth of k/e   [fitted: control for part D only]
+  D1  lumped stress time, worst miss +21% (channel 2000, wall), asked within 10%                   FAILS
+  D2  lumped stress time, worst miss -26% (Tavoularis-Karnik D, late), asked within 15%            FAILS
+the program against known answers
+  Kaneda's theory            Ko 1.724 (known 1.72)  -S 0.609 (known 0.61): holds
+  fifth form                 Ko 2.028 (known 2.03)  -S 0.682 (known 0.68): holds
+  classical, number fitted   Ko 1.614 (known 1.62)  -S 0.510 (known 0.51): holds
+  loss by plain carrying must fail A2: ratio 1.00, asked above 10: holds

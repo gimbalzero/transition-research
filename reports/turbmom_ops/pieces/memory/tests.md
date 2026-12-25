@@ -73,3 +73,29 @@ One line per demand: holds, FAILS, no answer, not run. No total score. A failed 
 | First-order exchange | equal to the older weak-shear program on a power law, within 1e-6; exact-motion part equal to `turbmom_v2_timed_family_shear.py` within 1% |
 
 If one of these doesn't come out, the program is wrong until shown otherwise, and no card is tested with it.
+
+---
+# The program, and what it gives for known theories (written after the tests above were pushed)
+
+`validation/turbmom_v2_memory_bench.py`, log beside it; about a minute for three rules. Unjudged, screen-grade. **It reproduces every known answer in the table above**, so cards can be tested with it.
+
+| Rule | Ko | -S | momentum C1 | direction C2 |
+|---|---|---|---|---|
+| asked | 1.45 to 1.79 | 0.52 to 0.62 | 0.44 to 0.76 | 0.12 to 0.28 |
+| Kaneda's theory | 1.72 | 0.61 | **0.29** | 0.13 |
+| fifth form | **2.03** | **0.68** | **0.25** | 0.16 |
+| classical closure, number fitted | 1.61 | **0.51** | **0.42** | **0.05** |
+
+C is with the memory held as it was without shear; none of the three has its change under shear in the program. For Kaneda's theory that change is known and left out, so its C line isn't a verdict on the full theory. Its authors' own estimate for a short
+range (A about -0.1, B about -0.3) corresponds to C1 0.34 and C2 0.17: also low in momentum.
+
+**What this shows, and no more.** With the memory held, these three give too little momentum in small swirls. A longer memory gives more momentum but less difference by direction: from the fifth form to the classical one C1 rises and C2 falls. So in these three
+one longer or shorter time doesn't mend both. That is a remark on three rules, not a proof.
+
+**Repairs on the way, none to a mark.** (1) The fifth form's Ko first came out 2.14, then 1.99: its loss has a slow tail towards small swirls, and the range was cut 70 times below the one watched. The endless range now reaches 1000 times to both sides and rates are held to k^(2/3)
+in it. (2) The check of the summed exchange first compared a cut range with an endless one (9.6% off); with the same sizes on both sides it is 0.1% off. (3) The check of the older programs at zero order first used equal energies, where everything cancels; unequal now.
+
+**Limits.** One shape of stirring. C: first order, and the round state is held steady while the shear acts. A5 and A6 only on a small box of waves. Part D uses medians over regions. Part F and the wall questions are done by hand.
+
+**To test a card:** subclass `Rate` (one loss per wave) or `Rule` (any memory curve), then `run(MyRule())`. A rule that solves for its own rate calls `box.tidy` inside its loop. The change of memory by the shear goes into `tilt`, the matrix loss into `loss_matrix`, the lumped time into `lumped`.
+The tester writes the class from the card's equations; the maker's own program is not used.
