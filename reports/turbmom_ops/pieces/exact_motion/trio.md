@@ -25,7 +25,7 @@ The product form is this with the six shared terms and the payment dropped, and 
 | Out | In |
 |---|---|
 | 2, memories multiply; 3, grip lost by pressure alone, *for the trio*; 4, equal shares; 8, stirrers without their own shear and turning | **T1.** Five swirls average as R times T |
-| 10 to 16, the cap as it stands | **T2.** One push and its answer act on the T of *now*, Λ(τ) T(t), not on the T of time t - r. Exact to second order in the stirring, and for all orders only if pushes commute and are Gaussian |
+| 10 to 16, the cap as it stands | **T2.** One push and its answer act on the T of *now*, Λ(τ) T(t), not on the T of time t - r. Exact to second order in the stirring; to all orders if the stirring has no memory in time, or if pushes commute and are Gaussian |
 | | **T3.** The stirrer's own memory stays A_s, by pressure: choices 3 to 5 live on there |
 
 Kept: Gaussian source, present R in Λ. **No number.** This isn't derived: it is the next order of the exact chain, cut by T1 and T2. A trio's stirrer has a memory of its own, whose stirrers have one: T3 cuts that ladder (Folke), by choice.
@@ -64,3 +64,21 @@ Ko ~ (time)^(-2/3): 1.72 would go to about 2.2 if all stirrers were large. Like-
 **What would kill it:** T growing without end with age in a steady round state, with the payment in; or momentum still more than 25% off with given stirrers. **What it can't be hoped to do:** serve the walls as it is, or keep averages possible alone.
 
 **My own view.** It mends the step that was named, for the reason that was named. It pays with possible averages, with the box constant (probably) and with the walls. If a cheaper form is wanted, the question is whether the six shared terms can be kept *without* moving T to other trios. For turning they can (the action stays at each trio, by the ruling), for straining they can't.
+
+## 7. Known theory, and its three traps
+**The joint memory isn't ours.** It is textbook: the Bethe-Salpeter equation for the joint two-body function, in turbulence since Kraichnan 1961 and Martin, Siggia & Rose 1973; the product of memories is its lowest step (Krommes 2002, pp. 85-87, 162-164, through Tilda's [report](../../prior_art_reports/pair_memory_before.md), coordinator's branch; I have read none of them).
+That a product of averages fails when the stirrer is shared is known since Kraichnan 1964 and 1987. In that language Λ keeps one shared stirrer at a time and lets it act on the T of now. This particular cut, with payment and exact shear, for a shear stress: not found there, search shallow. Rated N1.
+
+**Trap 1, short cuts bring uniform carrying back.** *Not this one, by hand.* A uniform random velocity a, with any memory A(r) in time, enters Λ only as ∫_0^τ dr A(r) <((k + p + q).a)²> = 0, in the nine given terms together. Between the pushes the four carried wave vectors add up to zero as well, so E(r) doesn't see it. The payment has no uniform part. The known
+short cuts fail because they give each leg, or each step in between, a memory that carrying has already shortened. Here nothing in between fades but the stirrer, and that by pressure, which is blind to uniform carrying. *Drop one of the nine terms, or give them different A, and it comes back.*
+
+**Trap 2, possible averages.** Not guaranteed; section 3 stands. The one safe limit is the next check.
+
+**Trap 3, cost.** Section 5 stands: walls are out of reach.
+
+**Check: stirring without memory in time,** the case where the average equations close exactly (Kraichnan 1968). Given Gaussian stirrers, A_s(r) = 2 θ_s δ(r). Then ∫_0^τ takes half the peak, E(0) = 1, and Λ is constant:
+- *Three weak swirls on given stirrers:* dT/dt = [L + L + L] T + (1/2) <𝓑𝓑> T, 𝓑 = the sum of the three legs' pushes. That is the exact equation for a triple average under such stirring: own loss and shared terms, right at every time and strength, so T2 costs nothing there. **The product keeps only the own loss and is wrong at first order in time.** *This is where the two forms part.*
+- *The averages R of weak swirls:* the exchange has memory zero, so the memory form drops out. Trio and product both give the exact pair equation, and R stays possible, as it is the average of a real motion. **So this limit can't tell the forms apart through R, only through T.** It agrees with the chain report, where the gap closes as stirrers are renewed faster.
+- *The opposite limit,* one frozen random frequency σ: Λ = σ² τ gives exp(-σ² τ²/2), exact, time integral 1.2533/σ; the direct-interaction form gives 1.0, the first published correction 1.27. Frozen stirring that doesn't commute, as straining, isn't covered by either limit. That is where section 3 fears growth.
+
+*Proposed as the first check of any program of this:* the triple average under stirring without memory, against the exact equation, to rounding.
