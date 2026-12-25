@@ -45,3 +45,13 @@ Gideon's test: K_theta, mark 0.6 to 0.9. Known to me: conduction only 0.337; the
 ## Where the route stands
 **Form (a) isn't ready for a program.** It lacks a reason for the cut of the ladder, and without the cap a reason to settle. Two things are kept: the loss belongs to the three together with their stirrer; turning by large swirls and by the main flow enter in the same way.
 **What would decide next, cheaply and on paper:** is there a physical reason for the cap on each draw, from the energy the stirrer loses? If the exact exchange between a stirrer and a weak swirl gives a bound of this form, pieces 1 and 2 have one origin. If it gives another bound, that one replaces the cap.
+
+## 5. Does the energy the stirrer loses give the cap? (added 2026-12-25, by hand, unjudged)
+**No, not in the form of section 3.**
+- *Energy.* Stirrer and swirls together keep |a + v|². That bounds the total a swirl can gain, summed over all directions and places. It says nothing about one direction, and the cap is a statement for every direction. So the bill is real, but it isn't this bound.
+- *What does give a bound for every direction* is Schwarz's inequality, taken inside the group of flows that share the draw a: with R_a the average of v v^H in that group and C_a its correlation between now and then,
+ C_a R_a(s)^-1 C_a^H <= **R_a(t)**, and averaged over the draws E_a[R_a] <= R. The bound for one draw holds R_a and **not R**: a strong stirrer may well hold more in one direction than the average flow does.
+- So "V_a R V_a^H <= R for each draw" isn't exact. It would cut off just the draws in which swirls are strongly strained. Exact is Celeste's inequality for the average, and the one above for each group.
+- And V_a, the exact answer to a small kick, isn't a correlation. Nothing exact bounds it; it does grow in real turbulence. The cap applies to correlations. To use it on V_a is an assumption of its own.
+
+**What follows.** The proposal of section 3 loses its hoped-for reason. If the draws are kept, R_a must be an unknown for each of them, as on [the page with large swirls as main flow](large_as_main_flow.md). If only averages are kept, Celeste's inequality stands as it is and doesn't need my route.
