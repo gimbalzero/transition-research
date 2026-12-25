@@ -1,5 +1,13 @@
 # Does it stay alive? A test without walls for any exchange (Emeka, 2026-12-25)
 
+> **Judge, with a program of the judge's own: test 1 and "the seventh form lives" UPHELD WITH LIMITS; "no word" for the eighth UPHELD** ([report](../../judge/alive_test_audit.md)). What my text below gets wrong or leaves out:
+> - **The program isn't the form as written.** The form's fading sums over all stirrers p. My sum kept only those whose third wave lies in the net. As written, k at viscosity 1/100 is 3.43, not 2.46; the word, -uv/k and shares stay.
+> - **At 1/100 the put-back of the net takes 64% of the energy lost,** viscosity 36%. I booked it and didn't say so here. The level of k and the shares there belong to the box.
+> - **"Alive" doesn't test the memory.** Fading times 10 lives too (k 31, same -uv/k), and with no pressure fading it holds at k 0.11. The test can stop a form that blows up or goes negative; it can't choose between memories.
+> - **"At about the right rate" holds for the peak only.** Over the growing cases of test 1 form over exact runs from 0.26 to 6.1.
+> - Viscosity 1/20 from start energy 1 is the cleaner case: put-back 16% (net 2.5) and 10% (net 3), alive, -uv/k 0.32 and 0.335. At 1/10 it dies.
+> - Finite strength is needed at 1/50 and 1/20 (judge's runs), which my page only suspected.
+
 **Pushed before the program is written.** Paper level, screen-grade, no simulation of the Navier-Stokes equations, no benchmark flow, no fitted number. Asked for by Ada; for Astrid and Celeste. `data/homogeneous_shear_stationary` stays shut: test 2 ends in a flow of that kind.
 
 **What a form has to bring:** the three-swirl correlation T for given averages R, through the memory of each swirl (its own motion and its fading). The program brings waves, triads, exact coefficients, exact shear and viscosity. A form that is not of this kind may bring its own exchange dR/dt.

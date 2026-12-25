@@ -18,6 +18,8 @@ By hand, unjudged. Asked by Ada. **Predictions for the cheap checks are pushed b
 
 **The check that would truly separate them** is the exact equations on the same few waves, averaged over many starts: same edge, exact exchange. It takes minutes, but it is a simulation, and those are on hold. Not run; Ada's decision.
 
+*(Added after the ruling: the judge's 1/20 runs on two nets give shares 0.52, 0.24, 0.23 and 0.54, 0.24, 0.22. So most of the evenness at 1/100 is the poorly resolved box. vv stays above the measured 0.19 there too.)*
+
 ## 2. Does the exchange's strength depend on the box spacing?
 **By hand: no, as long as the energy is spread smoothly over many waves.** With cells of size δ³ each average is R = δ³Φ. The fading sums over one wave: Σ δ³ gives an integral. The exchange of one wave sums over one wave too, with two averages: δ³ Σ δ³, so dΦ/dt is an integral as well. No δ is left over.
 - *Exceptions.* A streak that holds finite energy in a single wave (test 1) isn't smooth; there the same formula gives a finite rate too, but the assumption of many independent partners is then used where there is one. In test 2 the plane k_x = 0 holds a finite share of all waves; in open space it has no volume. **So the
