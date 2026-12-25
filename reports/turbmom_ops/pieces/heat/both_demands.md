@@ -1,5 +1,13 @@
 # Density that varies: can one form keep the energy and stay blind to uniform motion? (Gideon, 2026-12-25)
 
+> **Judge: UNSOUND as a whole; demand 3 stays unchanged** ([report](../../judge/version2_density_demands_derivation.md)). Right: section 1 for rho^n u with the true density, and D for carrying of swirls by swirls alone. Wrong or missing:
+> - **D isn't all the energy the form makes.** The kept term "h' times the mean-flow pressure" does work that is in no account. So does the mean drift <v> that carries the heat: 0.5 to 0.6% of production net at Mach 3, 2% uncancelled.
+> - **Nothing bounds the energy.** The exchange alone, without viscosity, ran away in the judge's box (10^4 times).
+> - **The total stress isn't guaranteed:** carrying makes momentum too, 0.08 to 0.13 tau_w at Mach 1.5, 0.17 to 0.29 at Mach 3.
+> - Lists: h' times fluctuating friction is a product of two; viscosity and conductivity changing with h' were in neither list; G/H with a plain mean H isn't the mean density.
+> - **Withdrawn:** "gives up exact energy by a known amount", "keeps positivity", "better bargain", the proposal to change demand 3, and any smallness for C_f. D compared like with like is 3 to 8% locally.
+> - Section 1 left out an escape: the mean density in the condition. That is [mean_density_form.md](mean_density_form.md).
+
 Paper, unjudged. **The argument, the proposed form and the marks are pushed before the program is written.** Asked by the coordinator after the [ruling](../../judge/version2_heat_first_page_derivation.md).
 
 **What a form with products of two needs:** (a) an energy that is a positive square of the unknown; (b) a solenoidal condition linear in the unknown, so that pressure is a fixed projection; (c) a uniform velocity a0 that shifts the unknown without changing the exchange.
