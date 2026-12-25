@@ -1,0 +1,13 @@
+"""Small checks: energy of ring and square parts; triple volume of three carried vorticity vectors for one flow."""
+import numpy as np, sympy as sp, pickle
+P,S=[sp.sympify(z) for z in pickle.load(open('w.pkl','rb'))]
+h=sp.symbols('h0:6')
+print("6. weight with h=1 (total energy): rings",sp.expand(P.subs({x:1 for x in h})),", squares",sp.expand(S.subs({x:1 for x in h})))
+r=np.random.default_rng(1); w=0
+for _ in range(200):
+    q,k1,k2=r.normal(size=(3,3)); k3=-q-k1-k2          # trio + stirrer close
+    tr=lambda k:(lambda a:a-k*(k@a)/(k@k))(r.normal(size=3)+1j*r.normal(size=3))
+    v=tr(q);W=[tr(k) for k in (k1,k2,k3)]
+    t=[np.dot(1j*np.cross(k+q,np.cross(v,W[i])),np.cross(W[(i+1)%3],W[(i+2)%3])) for i,k in enumerate((k1,k2,k3))]
+    w=max(w,abs(sum(t))/max(map(abs,t)))
+print(f"7. change of the triple volume when one flow carries all three: {w:.1e} of the largest single change")

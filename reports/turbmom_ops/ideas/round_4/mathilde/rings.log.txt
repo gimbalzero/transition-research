@@ -1,0 +1,7 @@
+1. Four-wave identity, two spins summed on the inner wave
+   largest miss over 200 random quartets 1.5e-13
+   ring + partner ring + square = 0: largest miss 1.4e-15
+2. Weight of one ring in the 4th derivative: 1920 terms; at equal energies 0
+   partner sign +1, checked on true commutators: miss 2.2e-16 of 2.20
+   true ring weight, any spectrum: 1920 terms after relabelling, 1692 of allowed shape, rank of removable set 74, part not removable (norm) 0.751
+   control built from the identity: 48 terms after relabelling, 48 of allowed shape, rank of removable set 3, part not removable (norm) 0.000

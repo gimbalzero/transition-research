@@ -78,3 +78,31 @@ Couplings are known exactly. Only the memory is open, so each form is a differen
 
 **Taught.** An exclusion is worth as much as its conditions. Both authors, giving up their own idea, drew the closed area too wide; test a "no" as hard as a "yes".
 **Unsure.** Whether lone steady states of finite height exist at all.
+
+## 12-25, late, does the renaming rule fix the ring sum? (Mathilde)
+**Question.** Pair averages lose the rings: products of couplings that close round four waves. In an eight-unknown example with equal inertias the renaming rule (Kelvin's theorem) fixed a ring at 3/2 of a coupling. Does it do so in a fluid, with real wave numbers?
+
+**Reasoning.** Use waves of definite spin, m = signed wave number, f_abc = H_a.(H_b x H_c):
+
+    du_a/dt = (1/2) sum f_abc (m_c - m_b) u_b u_c
+    rule, for four waves:   sum over inner n of  m_n [ f_abn f_ncd + f_bcn f_nad + f_can f_nbd ] = 0
+
+Multiply by a third coupling f_cdg and a weight W(d,g), and sum. Two of the three terms are rings, the third is a square:
+
+    Ring[m_e W(d,g)] + Ring[m_e W(g,d)] + Square[m_c W(d,g)] = 0
+
+If W is even in d and g, then Ring = -(1/2) Square, exactly. If W is odd, the line reads 0 = 0. If the weight holds m_e in another power, or the energy of e, the rule doesn't apply.
+The exact equations choose the weight, not we. At the order where rings first enter, d⁴/dt⁴ of sum h_i E_i, I expanded it for one ring: 1920 terms. By linear algebra it isn't in the set the rule can remove.
+
+Why it fails, in one picture: let one flow carry three vorticity-like fields. The volume w1.(w2 x w3) they span stays with the fluid. That is the rule. The energy hand-down is this volume times a weight that depends on the three wave numbers. Stirring changes the wave numbers, so the hand-down fades by the change of the weight. The rule knows nothing of it.
+
+**Outcome.** `HINT` (`ideas/round_4/mathilde/rings.md`, four scripts; unjudged).
+- Fixed: rings with the weight above, and the cancelling of rings against own losses for a long stirrer (-0.91, -1.07, -1.03 at 10, 30, 100 times longer; -1 is exact carrying).
+- Left over: it grows as (stirrer wave number / trio wave number)². 0.01 to 0.03 at a ratio of 0.1; between 0.2 and 4 times the own losses at a ratio of 1. Not small where it matters.
+- Rings over squares isn't one number: +0.58 ± 0.10 and +0.07 ± 0.06 in the same made-up field at two sizes.
+- Energy is kept in any case. Possible averages are not guaranteed: one stops by dropping the fifth-order part.
+
+**Broke on.** The step from the example to the fluid. Equal inertias had removed the weight, and with it the physics.
+**Taught.** The rule ties couplings to couplings. It holds no energy and no time, so it can't set how long swirls remember, and that is the unknown in pair closures. Before building on a neat number from a small example, ask what the example set equal.
+**Closed.** Getting a number, or the ring sum, from the renaming rule. **Not closed:** computing rings (the trio form does part of it), the whole ring series at once, special spectra. A form that carries rings can use the long-stirrer cancelling as a free check.
+**Unsure.** The non-removal rests on one program with one built control; somebody else should redo it. The ratios are a fourth derivative at a Gaussian start, not a settled flow. The wide-band case was too noisy to use.

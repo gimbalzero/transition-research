@@ -1,0 +1,20 @@
+3. Rings against squares, handed past size 1/c (h = 1/(1+(k/c)^4))
+   one hump k^2 exp(-k^2), c=0.5                  rings/squares +0.582 +- 0.097
+   one hump k^2 exp(-k^2), c=1                    rings/squares +0.124 +- 0.076
+   one hump k^2 exp(-k^2), c=2                    rings/squares +0.073 +- 0.063
+   narrow band about k=1, c=0.7                   rings/squares +0.655 +- 0.275
+   narrow band about k=1, c=1                     rings/squares +0.596 +- 0.243
+   narrow band about k=1, c=1.5                   rings/squares +0.169 +- 0.103
+   wide band over a decade, c=0.3                 rings/squares -0.017 +- 0.443
+   wide band over a decade, c=1                   rings/squares -2.978 +- 25.582
+   wide band over a decade, c=3                   rings/squares -1.060 +- 0.487
+4. One long stirrer (wave length R times longer), part proportional to its energy; exact carrying asks -1
+   R=   10: rings/squares -0.911  (scatter 0.068, 0.064)
+   R=   30: rings/squares -1.073  (scatter 0.066, 0.056)
+   R=  100: rings/squares -1.031  (scatter 0.044, 0.047)
+
+real	3m23.181s
+user	3m23.223s
+sys	0m0.059s
+
+[exited with code 0]

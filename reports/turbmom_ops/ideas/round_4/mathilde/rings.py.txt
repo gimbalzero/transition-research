@@ -1,0 +1,149 @@
+"""Rings and the renaming identity with real wave numbers. Made-up fields only; no flow solved or stepped."""
+import numpy as np, itertools as it, sympy as sp
+from collections import defaultdict
+rng=np.random.default_rng(11)
+# ---- helical waves: curl h = s|k| h, h(-k)=conj h(k)
+def hel(k,s):
+    z=np.array([.3713,.5571,.7429]); n=np.linalg.norm(k); e=np.cross(z,k)
+    e/=np.linalg.norm(e); g=np.cross(k,e)/n
+    if (k@np.array([.123,.456,.881]))<0: g=np.cross(-k,-e)/n
+    return (g*np.sign(1)+1j*s*e*1.)/2**.5 if (k@np.array([.123,.456,.881]))>=0 else np.conj(hel(-k,s))
+k=rng.normal(size=3)
+for s in (1,-1):
+    h=hel(k,s); q=1j*np.cross(k,h)/np.linalg.norm(k); SG=(q@h.conj()).real; assert abs(abs(SG)-1)<1e-12
+H=lambda k,s: hel(k,int(s*np.sign(SG)*-1))      # now curl H = s|k| H
+assert abs((1j*np.cross(k,H(k,1))/np.linalg.norm(k))@H(k,1).conj()-1)<1e-12
+assert abs((1j*np.cross(-k,H(-k,1))/np.linalg.norm(k))@H(-k,1).conj()-1)<1e-12
+f=lambda a,b,c:np.dot(a,np.cross(b,c))
+nn=np.linalg.norm
+# ---------- 1. identity with wave numbers and spins, and its ring
+print("1. Four-wave identity, two spins summed on the inner wave")
+def chan(A,B,C,D,wt=1):   # (k,h) ; inner m carries A+B away, C+D in
+    kk=A[0]+B[0]; r=0
+    for s in (1,-1): r+=s*nn(kk)*f(A[1],B[1],H(-kk,s))*f(H(kk,s),C[1],D[1])
+    return r
+w=0;big=0
+for _ in range(200):
+    a,b,c=rng.normal(size=(3,3))*np.array([[1],[3],[.4]]); d=-a-b-c; sp4=rng.choice([1,-1],4)
+    A,B,C,D=[(x,H(x,s)) for x,s in zip((a,b,c,d),sp4)]
+    t=[chan(A,B,C,D),chan(B,C,A,D),chan(C,A,B,D)]; w=max(w,abs(sum(t))/max(map(abs,t)))
+print(f"   largest miss over 200 random quartets {w:.1e}")
+# ring lemma: weight m_e W(d,g), W symmetric: ring(d)+ring(partner)=square, pointwise
+w=0
+for _ in range(200):
+    a,b,d=rng.normal(size=(3,3)); c=-a-b; g=-a-b-d; ss=rng.choice([1,-1],3)
+    A,B,C=[(x,H(x,s)) for x,s in zip((a,b,c),ss)]
+    r1=r2=sq=0
+    for s1,s2 in it.product((1,-1),repeat=2):
+        D=(d,H(d,s1));G=(g,H(g,s2)); cl=f(C[1],H(-d,s1),H(-g,s2))
+        r1+=chan(B,D,A,G)*cl; r2+=chan(D,A,B,G)*cl; sq+=chan(A,B,D,G)*cl
+    w=max(w,abs(r1+r2+sq)/max(abs(r1),abs(r2),abs(sq)))
+print(f"   ring + partner ring + square = 0: largest miss {w:.1e}")
+# ---------- 2. true weight of rings in the 4th derivative of sum h_i E_i, one tetrahedron (6 waves, 4 trios)
+p,q,r,s,x,y=range(6); TR=[(p,q,x),(x,r,s),(p,r,y),(q,s,y)]
+m=sp.symbols('m0:6');Es=sp.symbols('E0:6');hs=sp.symbols('h0:6')
+def step(pol,T):
+    o=defaultdict(lambda:0)
+    for mon,c in pol.items():
+        for i in range(3):
+            a,b,cc=T[i],T[(i+1)%3],T[(i+2)%3]
+            if mon[a]:
+                l=list(mon);n=l[a];l[a]-=1;l[b]+=1;l[cc]+=1;o[tuple(l)]+=c*n*(m[cc]-m[b])
+    return o
+def gauss(pol):
+    t=0
+    for mon,c in pol.items():
+        if any(z%2 for z in mon): continue
+        for i,z in enumerate(mon): c=c*Es[i]**(z//2)*(3 if z==4 else 15 if z==6 else 1)
+        t+=c
+    return sp.expand(t)
+def weight(seqs,ed):
+    tot=0
+    for i in ed:
+        st={tuple(2 if j==i else 0 for j in range(6)):hs[i]}
+        for sq_ in seqs:
+            pl=st
+            for T in sq_: pl=step(pl,T)
+            tot+=gauss(pl)
+    return sp.expand(tot)
+P=weight(list(it.permutations(TR)),range(6))
+T1,T2=(p,q,x),(r,s,x)
+S=weight(sorted(set(it.permutations([T1,T1,T2,T2]))),(p,q,r,s,x))
+print(f"2. Weight of one ring in the 4th derivative: {len(P.args)} terms; at equal energies {sp.simplify(P.subs({e:1 for e in Es}).subs({h:1 for h in hs}))}")
+# membership: can the identity remove it?  N = span m_x W + (q<->s), W free of wave x; all modulo tetrahedron relabelling
+def pol2vec(P):
+    pp=sp.Poly(P,*m,*Es,*hs); return {k:float(v) for k,v in pp.terms()}
+verts=TR
+def syms():
+    out=[]
+    for pi in it.permutations(range(4)):
+        mp=[None]*6; sg=1
+        for e in range(6):
+            vs=[i for i in range(4) if e in TR[i]]; w=[pi[v] for v in vs]
+            mp[e]=[j for j in range(6) if all(j in TR[z] for z in w)][0]
+        for i,T in enumerate(TR):
+            im=[mp[e] for e in T]; U=TR[pi[i]]; idx=[U.index(z) for z in im]
+            sg*=int(np.linalg.det(np.eye(3)[idx]).round())
+        out.append((mp,sg))
+    return out
+SY=syms()
+def app(mp,key):
+    k2=[0]*18
+    for e in range(6):
+        for z in range(3): k2[6*z+mp[e]]=key[6*z+e]
+    return tuple(k2)
+def symm(v):
+    o=defaultdict(float)
+    for k_,c in v.items():
+        for mp,sg in SY: o[app(mp,k_)]+=sg*c/24
+    return {k_:c for k_,c in o.items() if abs(c)>1e-12}
+def member(P,label):
+    v=symm(pol2vec(P)); 
+    # closure of monomials reached by the swap at each wave x (swap one pair of opposite waves)
+    swaps=[]
+    sw=[0,3,2,1,4,5]   # q<->s, x stays
+    # sign of the swap: tetra(orig orient) -> partner; from identity ring+partner+square=0 with same orientation convention
+    gens=[]; frontier=set(v); seen=set()
+    while frontier and len(seen)<60000:
+        key=frontier.pop()
+        if key in seen: continue
+        seen.add(key)
+        for e in range(6):
+            if key[e]==1 and key[6+e]==0 and key[12+e]==0:
+                mp=[z for z in SY if z[0][e]==4][0]
+                k1=app(mp[0],key); k2=app(sw,k1)
+                g={}
+                for kk in (k1,k2):
+                    for a_,c_ in symm({kk:1.}).items(): g[a_]=g.get(a_,0)+SW*c_*(1 if kk is k2 else SW)
+                g={a_:c_ for a_,c_ in g.items() if abs(c_)>1e-12}
+                if g:
+                    gens.append(g)
+                    for a_ in g:
+                        if a_ not in seen: frontier.add(a_)
+    idx={k_:i for i,k_ in enumerate(sorted(set(v)|{a for g in gens for a in g}))}
+    if not gens: print(f"   {label}: no term can be touched"); return
+    M=np.zeros((len(idx),len(gens)));b=np.zeros(len(idx))
+    for j,g in enumerate(gens):
+        for a_,c_ in g.items(): M[idx[a_],j]=c_
+    for a_,c_ in v.items(): b[idx[a_]]=c_
+    U,sv,_=np.linalg.svd(M,full_matrices=False); U=U[:,sv>1e-9*sv[0]]; res=b-U@(U.T@b)
+    touch=sum(1 for k_ in v if any(k_[e]==1 and k_[6+e]==0 and k_[12+e]==0 for e in range(6)))
+    print(f"   {label}: {len(v)} terms after relabelling, {touch} of allowed shape, rank of removable set {U.shape[1]}, part not removable (norm) {np.linalg.norm(res)/np.linalg.norm(b):.3f}")
+# sign SW of partner in fixed orientation: test on su(3)-type true algebra
+s3=3**.5/2;F={(0,1,2):1,(0,3,6):.5,(0,4,5):-.5,(1,3,5):.5,(1,4,6):.5,(2,3,4):.5,(2,5,6):-.5,(3,4,7):s3,(5,6,7):s3}
+ff=np.zeros((8,8,8))
+for (a,b,c),v in F.items():
+    for t_,e_ in (((a,b,c),1),((b,c,a),1),((c,a,b),1),((b,a,c),-1),((a,c,b),-1),((c,b,a),-1)): ff[t_]=e_*v
+al=rng.normal(size=(5,8))
+W=lambda *o:np.einsum('pqx,xrs,pry,qsy,%s->'%','.join(o),ff,ff,ff,ff,*al[:len(o)])
+o1=W('p','q','r','s','y');o2=W('p','s','r','q','y')
+sqv=np.einsum('prx,xqs,pry,qsy,p,q,r,s,y->',ff,ff,ff,ff,*al)
+cand=[(z,o1+z*o2-c*sqv) for z in (1,-1) for c in (1,-1)]
+best=min(cand,key=lambda t:abs(t[1])); SW=best[0]
+print(f"   partner sign {SW:+d}, checked on true commutators: miss {abs(best[1]):.1e} of {abs(o1):.2f}")
+member(P,"true ring weight, any spectrum")
+# control: a weight built to be removable
+ctl=m[4]*m[0]*m[1]*m[2]*Es[0]*Es[1]*Es[3]*hs[5]
+c2=ctl.subs({m[1]:sp.Symbol('t'),Es[1]:sp.Symbol('u')},simultaneous=True).subs({m[3]:m[1],Es[3]:Es[1]},simultaneous=True).subs({sp.Symbol('t'):m[3],sp.Symbol('u'):Es[3]},simultaneous=True)
+member(ctl+SW*c2,"control built from the identity")
+import pickle; pickle.dump((sp.srepr(P),sp.srepr(S)),open('w.pkl','wb'))

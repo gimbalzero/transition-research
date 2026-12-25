@@ -1,0 +1,51 @@
+"""What stays of a trio's fading when all three members share the stirrer. Round made-up trio correlation; stirrer of fixed energy, size ratio r=|q|/|k|.
+own = each member pushed twice; ring = two members pushed once each. The constant-weight case is in rings4.py."""
+import numpy as np, itertools as it
+rng=np.random.default_rng(3); I3=np.eye(3); cr=np.cross
+Pj=lambda k:I3-np.outer(k,k)/(k@k)
+vel=lambda k,w:1j*cr(k,w)/(k@k)
+def Xw(ks):   # made-up round correlation of three vorticities: energies exp(-k^2), Gaussian source
+    a=[np.linalg.norm(k) for k in ks]; T=np.zeros((3,3,3),complex); PP=[Pj(k) for k in ks]
+    for i in range(3):
+        j,l=[z for z in range(3) if z!=i]
+        t=1j*(np.einsum('b,ac->abc',ks[i],I3)+np.einsum('c,ab->abc',ks[i],I3))*np.exp(-a[j]**2-a[l]**2); T+=np.moveaxis(t,0,i)
+    C=[np.array([1j*cr(-k,e) for e in I3]).T for k in ks]
+    return np.einsum('ax,by,cz,xi,yj,zl,ijl->abc',*C,*PP,T)
+vol=lambda ks,w:np.dot(w[0],cr(w[1],w[2]))
+h=lambda k:1/(1+(k@k)**2)
+def hand(ks,w):
+    u=[vel(k,x) for k,x in zip(ks,w)]; o=0
+    for i in range(3):
+        j,l=(i+1)%3,(i+2)%3; o=o+h(ks[i])*np.dot(u[i],cr(u[j],w[l])+cr(u[l],w[j]))
+    return o
+def push(G,i,q,v,full):
+    def Y(ks,w):
+        ks=list(ks);w=list(w);k=ks[i]+q; z=cr(v,w[i])
+        if full: z=z+cr(vel(ks[i],w[i]),1j*cr(q,v))
+        ks[i]=k; w[i]=1j*cr(k,z); return G(ks,w)
+    return Y
+def rate(G,ks,T,qs,full):
+    own=ring=0
+    for q,v in qs:
+        for (a,b),(c,d) in (((q,v),(-q,v.conj())),((-q,v.conj()),(q,v))):
+            for i in range(3):
+                for j in range(3):
+                    Y=push(push(G,i,a,b,full),j,c,d,full)
+                    val=sum(T[e]*Y(ks,[I3[e[0]]+0j,I3[e[1]]+0j,I3[e[2]]+0j]) for e in np.ndindex(3,3,3))
+                    if i==j: own+=val
+                    else: ring+=val
+    return own.real,ring.real
+trios=[]
+for A in ((1,1,1.15),(1,.8,1.3),(1,.6,.7)):
+    c=(A[2]**2-A[0]**2-A[1]**2)/(2*A[0]*A[1]); k=np.array([A[0],0,0.]);p=A[1]*np.array([c,(1-c*c)**.5,0]); trios.append([k,p,-k-p])
+print("5. (own + ring)/|own|, three trio shapes")
+print("   size ratio r      hand-down, carried only               hand-down, full action")
+for r in (.01,.1,.3,1,3):
+    qs=[]
+    for _ in range(12):
+        n=rng.normal(size=3);n/=np.linalg.norm(n);v=Pj(n)@(rng.normal(size=3)+1j*rng.normal(size=3));qs.append((r*n,v))
+    row=[]
+    for G,full in ((hand,False),(hand,True)):
+        for ks in trios:
+            o,g=rate(G,ks,Xw(ks),qs,full); row.append((o+g)/abs(o))
+    print(f"   {r:5.2f}   "+"  ".join(" ".join(f"{z:+9.1e}" for z in row[i:i+3]) for i in (0,3)),flush=True)

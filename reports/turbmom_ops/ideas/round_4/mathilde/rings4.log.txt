@@ -1,0 +1,2 @@
+6. weight with h=1 (total energy): rings 0 , squares 0
+7. change of the triple volume when one flow carries all three: 3.9e-15 of the largest single change

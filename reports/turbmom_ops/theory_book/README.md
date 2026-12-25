@@ -54,10 +54,10 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 1. *What is lost in pair averages* seems to be how three-swirl exchanges hang together. The strength of an exchange enters pair theories squared, so its sign is gone. Two motions with the same pair averages can then have different futures (JUDGED for the instant rate of streamwise vorticity, `judge/round_4_proofs_derivation.md` E).
 2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
 3. *Roads still open:*
-   - **(a) Rings.** The renaming rule of fluid particles (Kelvin's theorem) ties the couplings of any four waves together with no free number. If it lets the rings of couplings be summed, pair averages gain the lost piece. Known weak point: the rule alone doesn't single out the fluid equations (JUDGED).
+   - **(a) Rings, computed.** We hoped the renaming rule of fluid particles (Kelvin's theorem) would hand us the ring sum without a number. Its author now says no: the rule ties couplings to couplings and holds no energy and no time (`ideas/round_4/mathilde/rings.md`, with a judge now). Rings may still matter, but they would have to be computed.
    - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known.
    - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
-4. *Leaning:* (a), because it is the only place where a symmetry fixed a number for us, though so far only in an eight-unknown example, not in a fluid.
+4. *Leaning:* open. (a) was the lean until its shortcut fell. Whatever comes next has to say how long swirls remember each other, since that is the unknown no identity has supplied.
 
 ## 6. Next step
-One paper question for road (a): does the renaming rule fix the ring sum with real wave numbers? Nothing is simulated before an equation stands on paper.
+A judge redoes Mathilde's negative by another route. At the same time somebody who has built none of our forms reads this book and names the one next paper question, or says plainly that there is none. Nothing is simulated before an equation stands on paper.
