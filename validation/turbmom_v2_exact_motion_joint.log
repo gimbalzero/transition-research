@@ -14,4 +14,6 @@ a3. the formula for any size, 1e-5                                              
 a4. a direction that runs empty: M f falls as the root of what is left                                       holds
    short step at one contact: miss against m = (y/2) f f^H 5.8e-03, 2.9e-03 at half the step
 a5. the equation without a step: dG/dt = (L - h - m) G, m = (y/2) f f^H, miss halves                         holds
+cut directions in 12 states of size 3, 6, 8: 2 1 1 0 2 0 3 4 4 3 3 5
+a6. F = (S F T - R F) [(1 - T) S_F T]^-1, 1e-4                                                               holds
 all hold

@@ -76,4 +76,17 @@ for dt in (1e-3, 5e-4):
     ok.append(abs((np.eye(2) - M) / dt - y / 2 * np.outer(f, f.conj())).max() / (y / 2))
 print("   short step at one contact: miss against m = (y/2) f f^H %.1e, %.1e at half the step" % tuple(ok))
 say("a5. the equation without a step: dG/dt = (L - h - m) G, m = (y/2) f f^H, miss halves", 1.7 < ok[0] / ok[1] < 2.3)
+worst, cuts = 0.0, []
+for n in (3, 6, 8):                                                       # added for the page on walls: the cut directions are made of what S and R contain
+    for R, S in zip(state(n, 0.1, 4), state(n, 0.1, 4)):
+        M, it = joint_any(R, S)
+        w, v = np.linalg.eigh(M)
+        F, T = v[:, w < 1 - 1e-5], np.diag(w[w < 1 - 1e-5])
+        SF, one = dag(F) @ S @ F, np.eye(len(T))
+        cuts.append(len(T))
+        if not len(T):
+            continue
+        worst = max(worst, abs((S @ F @ T - R @ F) @ np.linalg.inv((one - T) @ SF @ T) - F).max())
+print("cut directions in 12 states of size 3, 6, 8:", *cuts)
+say("a6. F = (S F T - R F) [(1 - T) S_F T]^-1, 1e-4", worst < 1e-4)
 print("all hold" if all(good) else "NOT all hold")
