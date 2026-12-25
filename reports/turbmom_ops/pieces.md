@@ -46,16 +46,20 @@ If a piece can't be solved under one of these, that is a finding: say which, pro
 support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2.26, 3.08. Earlier rulings and their wording stay as they are.
 
 ## Needs from one piece to another (unjudged, 2026-12-25)
-- **From piece 3 (Emeka, `pieces/wall/page.md`, section 5) to 1 and 2:** close the three-swirl correlation, not the force: a memory on the receiving side breaks the exact wall behaviour. Swirls that don't vary along the stream give nothing to v and w. With weak swirls the memory becomes
-  the viscous one. A steady form without a time step. **Cheapest test for a lasting state: with uniform shear and no walls the equation must grow** (R4 of the requirements).
+- **From piece 3 (Emeka, `pieces/wall/page.md`), as [ruled](judge/version2_wall_first_page_derivation.md) 2026-12-25; the first wording here was too broad:**
+  - Only a memory applied **to the force itself** breaks the exact wall behaviour (v growing as y²). A memory on the *other leg* of the pair, as in Kraichnan's and Kaneda's theories, keeps it and stays allowed.
+  - Weak swirls must follow the exact **linear motion**, shear and pressure included, not viscosity alone. For laminar flow to be stable at low speed the exchange must vanish faster than R; a memory growing like 1/R breaks that.
+  - Energy only has to balance in total across the layer; triad by triad is our choice. A steady form without a time step is practical, not a demand.
+  - Swirls that don't vary along the stream can't live alone: exact **without rotation or curvature only**. With rotation they can grow by themselves.
+  - Growth in uniform shear is a measured fact an equation must meet for *that* flow. It is neither necessary nor sufficient for lasting turbulence between walls; use it as a cheap warning.
 - **From piece 3 to 1 and 2, added 02:20 UTC:** our mean flow is a plane average, so streaks sit in R and only the exchange can let them act. Triads of one streak and two waves that vary along the stream must be able to **feed** the waves, not only scatter them: in a published reduced model
-  (Thomas et al. 2014) that is what keeps Couette flow turbulent. Emeka's route A (one driving swirl) waits for the exchange: its energy balance alone picks no size.
+  (Thomas et al. 2014) that is what keeps Couette flow turbulent (an inference from that model, not a proof). Emeka's route A (one driving swirl) waits for the exchange: its energy balance alone picks no size.
 - **From piece 6 (Henrike, `pieces/shapes/page.md` on `claude/piece-shapes`, parts 5, 10, 12) to 1 and 2:** *what has no vorticity gets none by forgetting.* Still fluid beside a jet stays free of vorticity, exactly, without viscosity. The seventh form breaks this, through the memory put on
   the receiving side as well. The eighth form's family can meet it, if its fading is built differently; a fading made from stretching and tilting of vorticity has the right zeros.
 - **From piece 2 (Celeste, `pieces/exact_motion/page.md` on `claude/piece-exact-motion`):** *no correlation between now and then can exceed one.* Both failed forms break it. A route that holds every correlation at one or below is written down; its tests are fixed, not run.
 - **From piece 4 to 3 (Flora, `pieces/rough/spectrum_inertia.md` on `claude/piece-rough`; with a judge):** an even rough wall may act, for large slow swirls, only as a smooth wall moved down, with the same shift for mean and cross-flow, but another one for *changes* of the streamwise shear.
   Question to piece 3, once there is a first exchange near a wall: how does it answer when streamwise and cross-flow swirls feel walls at different depths?
-- **Seen by the coordinator, by reading only:** pieces 2, 3 and 6 reject the same thing for three different reasons, a memory that also acts on the receiving side. What is left is a three-swirl correlation that itself moves, fades and is limited. That is the common shape to try first for joining 1 and 2.
+- **Coordinator, corrected 2026-12-25:** I wrote that pieces 2, 3 and 6 all reject a memory on the receiving side. That was wrong. Piece 3 rejects it on the force only, piece 6's argument is with a judge, and piece 2 doesn't reject it. A three-swirl correlation that itself moves, fades and is limited stays the first shape to try, not the only one allowed.
 - **From piece 4 (Flora, `pieces/rough/page.md`, section 4) to 1 and 2, as a question, not yet a rule:** a steady flow can be counted in the mean flow or in R. Must the answer be the same? Then a closure that knows only R at one moment may be too poor, since R can't tell a motion that never
   changes from one that forgets. Compare point 8 of Astrid's first page. The exchange also has to be written without waves along the wall.
 - **Sand grains:** 8.5 is not an input for the five sand rows; it would be an output. The brief said otherwise and was wrong.

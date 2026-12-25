@@ -85,7 +85,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
 | **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | at work |
 | **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | at work |
-| **Alma** | judge: first page of piece 3 | judge | neutral | at work |
+| **Alma** | judge: first page of piece 3 | judge | neutral | done |
 | **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
 | **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | at work |
 | **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | at work |
