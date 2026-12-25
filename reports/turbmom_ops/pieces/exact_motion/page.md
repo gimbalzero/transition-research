@@ -1,6 +1,6 @@
 # Piece 2: exact motion, and averages that stay possible (Celeste)
 
-**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong. Form 1b: first run failed through its arithmetic, corrected run at the end.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
+**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong. Form 1b (corrected run, at the end): averages stay non-negative in all 21 cases; energy mark failed through rounding, size mark failed as predicted. Not solved, not judged.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
 
 ## The problem in one sentence
 Find an exchange X(R) that conserves energy triad by triad, moves the three-swirl correlation T exactly as main flow, turning, pressure and viscosity move swirls, lets it last as long as piece 1 says, and never makes an energy v^H R_k v negative.
@@ -162,3 +162,33 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_leas
 If rounding still makes M larger than one, it is divided by its size; how large it was is printed. Script `validation/turbmom_v2_exact_motion_least2.py`. Same cases, steps and marks. The energy error is also printed relative to the size of the
 three-swirl correlation, since large parts of it can cancel in the exchange; mark M2 itself stays as it was.
 The sentence "if M1 fails again, limiting pairs of times is not enough" now applies to this run.
+
+## Result of test 2b, corrected run
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_least2.py`. Lowest eigenvalue over the mean energy per wave; the last two columns at step 0.05.
+
+| Case (stretching/turning) | Without the rule | Form 1b, steps 0.1; 0.05 | Share, largest window |
+|---|---|---|---|
+| round 1/3 | -0.16 | 5e-6; 5e-6 | 20% |
+| round 1/3 to 60 units | blows up | 4e-9; 3e-9 | 25% |
+| round 3/3 | -7e-4 | -1e-18; -1e-18 | 16% |
+| round 3/10 | -0.024 | 2e-18; 2e-18 | 30% |
+| one-component 1/3 | -0.16 | 5e-6; 4e-6 | 21% |
+| one-component 3/3 | -0.014 | -8e-19; -7e-19 | 16% |
+| one-component 3/10 | -0.029 | **-0.005**; 2e-19 | 30% |
+| largest waves 1/3 | -0.17 | **-8e-4**; 2e-8 | 22% |
+| largest waves 0/0 | -1.7 | 2e-8; 2e-8 | 9% |
+| one-component 0/10 | 2e-4 | **-0.28**; 2e-4 | 3% (28% at step 0.1) |
+| round and one-component 3/0 | 1e-14 to 2e-14 | positive | 10%, 11% |
+| the other nine, stretching or turning alone | positive | positive | 0.3 to 6% |
+
+- **M1 holds** as fixed, in all 21 cases. Three cases still go negative at step 0.1 and not at 0.05: there the coarse step is too coarse, and only one step says so. It is no proof.
+- **M2 FAILS**: errors up to 1e-3 at step 0.05 (3/0) and 6e-3 at 0.1 (0/10). Cause: M was computed separately for a wave and its mirror image, which must be exact partners, and near an empty state rounding tears them apart. Four cases rerun by hand at step 0.1 with one M per pair
+ (3/0 both starts, 3/3, 0/10): error below 1e-15, lowest values and shares as in the table. The mark stays failed for this run.
+- M3 holds. **M4 FAILS, as predicted:** 15 to 30% wherever stretching and turning act together, up to 11% for stretching 3 alone, below 10% elsewhere. The two steps agree except in the three cases above.
+
+**What this says.** In this box, limiting the correlation and the response together was enough; limiting the correlation alone was not. Exact linear motion, energy and non-negative averages went together here.
+**What it costs.** Under strong main flow the rule sets a good part of the memory. It is then no guard on piece 1's memory, but a claim about it: *a swirl that is being emptied forgets faster than pressure and viscosity say.* By this page's own words that isn't "solved".
+**What isn't shown.** A guarantee: the argument covers pairs of times only. Moving wave vectors, viscosity, a steady state, walls, many sizes. That "least moved in energy" is what fluid does: it is a choice. Seven of the hard cases had been seen before this form was written.
+
+**Next, test 3:** uniform shear with moving wave vectors and viscosity. Does the equation grow, and does the share stay finite as the box gets larger? To be fixed here before it is computed.
