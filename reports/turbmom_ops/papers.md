@@ -1363,3 +1363,20 @@ each is quoted from a compilation that was read.
 | Kommalapati2026 | Kommalapati, S., Miller, A., Koumoutsakos, P. & Moser, R. (2026). Nonlinear structure tensor closure modeling for RANS in rapidly distorted turbulence | arXiv:2612.27604 | b1d/v2_rapid_law.md, through the prior-art report | open |
 | IsazaThesis | Isaza Betancourt, J. (Cornell University dissertation). Influence of the shear parameter on large- and small-scale statistics in homogeneous turbulent shear flow; with Isaza, J. C. & Collins, L. R. (2009), J. Fluid Mech. 637, 213-239 | https://hdl.handle.net/1813/13581 | b1d/v2_fast_shear_plan.md: candidate source; not read, download asks for a human visitor | wanted |
 | YuGirimaji2006 | Yu, D. & Girimaji, S. S. (2006). Direct numerical simulations of homogeneous turbulence subject to periodic shear. J. Fluid Mech. 566, 117-151 | https://doi.org/10.1017/S0022112006001832 | same: search excerpt only; shear not constant | closed |
+
+## Rough walls from their shape (added 2026-12-25, branch claude/piece-rough)
+
+Read in part only, by the prior-art checker and the source finder; see `prior_art_reports/rough_height_spectrum_before.md`.
+
+| Key | Full citation | DOI or URL | Used for | PDF |
+|---|---|---|---|---|
+| Kamrin2010 | Kamrin, K., Bazant, M. Z. & Stone, H. A. (2010). Effective slip boundary conditions for arbitrary periodic surfaces: the surface mobility tensor. J. Fluid Mech. | arXiv:0911.1328 | pieces/rough/spectrum_viscous.md: the same formula, published first; sections read | open |
+| Ponomarev2002 | Ponomarev, I. V. & Meyerovich, A. E. (2002). Surface roughness and effective stick-slip motion | arXiv:cond-mat/0205363 | same report; sections read | open |
+| Beljaars2004 | Beljaars, A. C. M., Brown, A. R. & Wood, N. (2004). A new parametrization of turbulent orographic form drag. Q. J. R. Meteorol. Soc. 130, 1327 | ECMWF Technical Memorandum 427 | same report; sections read | open |
+| Chung2021 | Chung, D., Hutchins, N., Schultz, M. P. & Flack, K. A. (2021). Predicting the drag of rough surfaces. Annu. Rev. Fluid Mech. 53, 439 | doi:10.1146/annurev-fluid-062520-115127 | same report; sections read | open |
+| Sbragaglia2007 | Sbragaglia, M. & Sugiyama, K. (2007). Physica D 228, 140, details? | arXiv:cond-mat/0603500 | flow-rate identity, page.md section 3; sections read | open |
+| Modesti2018 | Modesti, D., Pirozzoli, S., Orlandi, P. & Grasso, F. (2018). On the role of secondary motions in turbulent square duct flow. J. Fluid Mech. | arXiv:1803.07699 | same; tool summary only | open |
+| Ibrahim2021 | Ibrahim, J. I. et al. (2021). J. Fluid Mech., details? | arXiv:2006.16118 | the coefficient c of proof B; sections read | open |
+| Kerswell2016 | Kerswell, R. R. (2016). Energy dissipation rate limits for flow through rough channels, manuscript, details? | http://www.damtp.cam.ac.uk/user/rrk26/Papers/EnergyDiss.pdf | route 3 of page.md; sections read | open |
+| Belcher1993 | Belcher, S. E., Newley, T. M. J. & Hunt, J. C. R. (1993). The drag on an undulating surface induced by the flow of a turbulent boundary layer. J. Fluid Mech. 249, 557 | doi? | same report; abstract only | wanted |
+| BusseData356 | Busse, A., Thakkar, M. & Sandham, N. D. Dataset: height maps of the graphite and grit-blasted surfaces, University of Glasgow, CC BY 4.0 | doi:10.5525/gla.researchdata.356 | page.md section 1: shapes of four rows; opened, not committed | open |

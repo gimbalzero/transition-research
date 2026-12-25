@@ -39,7 +39,7 @@ is still broken by k_s.
 When k+ goes to 0 the flow around the elements is Stokes flow. The turbulence above feels only two lengths: the depth at which the mean shear seems to vanish, l_x, and the same for cross-flow, l_z. If they are equal, the
 wall is a smooth wall moved down, and the roughness function is zero. So it is c (l_z - l_x)+ to first order, c a number of the smooth wall. Take one blunt, elongated element, once laid along the flow and once across. l_z - l_x has opposite
 signs. Scale the two walls to the same k_s. Same k_s, same small k_s+, opposite roughness functions. **So no function of k_s+ is right for all surfaces.**
-*Rests on:* c is not zero, and both walls have a fully rough limit. The archive has the same thing measured: sand's fit and one cube surface about 1.0 apart at k_s+ 14.
+*Rests on:* c is not zero (known: about 0.66 to 1, [prior art](../../prior_art_reports/rough_height_spectrum_before.md)), and both walls have a fully rough limit, so the elements must be blunt and of finite length: long ridges along the flow have none. The archive has the same thing measured: sand's fit and one cube surface about 1.0 apart at k_s+ 14.
 
 **What follows.** The six transitional rows can be passed by a k_s-only rule by luck, never by being right. The eight rows with k_s break R9 as the benchmark words them. This is a matter of wording, not of physics: with the shape as input, neither
 proof applies.
@@ -52,7 +52,7 @@ Omega is the fluid region, G the driving force per volume, brackets the time ave
 
        ∫ U_x  =  G ∫ w_x  +  ∫ <u_i u_j> d_j w_i ,     u the whole velocity, steady part included.
 
-   Pressure on the elements has dropped out. w is pure geometry. Over a smooth wall this is the known identity that weights -<uv> with the distance to the centre. Probably known in this general form too; not searched yet.
+   Pressure on the elements has dropped out. w is pure geometry. Over a smooth wall this is the known identity that weights -<uv> with the distance to the centre. Published for flat walls with slip patterns (Sbragaglia & Sugiyama 2007) and for smooth ducts of any cross-section (Modesti et al. 2018); not found for 3-D rough walls.
 4. **Power:** G ∫ U_x = nu ∫ <|grad u|²>, over Omega.
 5. **Low roughness.** If the roughness function can be expanded in the height h (assumed), then for a surface that is statistically the same everywhere the first order is only the mean height, and the second is
    **∫ E(k) K(k) d²k: the height spectrum times one kernel K, the same for all surfaces.** Reason: a quadratic form that doesn't care where the surface starts is diagonal in waves. Skewness enters at third order. K comes from the smooth-wall flow alone.
@@ -90,9 +90,9 @@ row's limit.
 Each gets its prediction and pass mark pushed before a program runs.
 | Route | Physical claim | Paper test |
 |---|---|---|
-| **1. The wall's height spectrum** (invented here; prior art not searched) | low roughness is a stirrer that never forgets: each wave of the surface drives a steady flow, and the losses of all waves add | the kernel K in the viscous limit, which is exact, against a direct Stokes solution; then additivity on published low-slope surfaces off the rows |
+| **1. The wall's height spectrum** (idea known in meteorology with fitted constants; a kernel without them was not found) | low roughness is a stirrer that never forgets: each wave of the surface drives a steady flow, and the losses of all waves add | the kernel K in the viscous limit, which is exact, against a direct Stokes solution; then additivity on published low-slope surfaces off the rows |
 | **2. The true shape** | roughness is nothing but the domain; the joined equation in Omega gives everything, sand's 8.5 included | write the exchange without waves; show it returns the smooth-wall form when the wall is flat |
-| **3. Two balances** | force and power (items 2 to 4) with the best possible flow bracket the drag, with no closure at all | the bound for one simple element; useful only if the bracket is narrow |
+| **3. Two balances** | force and power (items 2 to 4) with the best possible flow bracket the drag, with no closure at all | the bound for one simple element. Published general bounds lie far above measured drag, so this route is last |
 
 Route 1 may reach the Barros rows (slopes 0.09 and 0.14). It can't reach sand. Whether it is allowed at a crest height of tens of viscous lengths is its first question.
 
@@ -103,4 +103,7 @@ Route 1 may reach the Barros rows (slopes 0.09 and 0.14). It can't reach sand. W
 ## 9. Sources of this page
 Archive: a librarian's search found no earlier attempt here to compute drag or k_s from a shape, and no earlier proof of what k_s can or can't decide. She points out that SPEC section 9 (22 December) lets version 2 import 8.5 while the owner's rule of
 24 December forbids measured constants: **the two pages contradict each other, for Ada.**
-Prior art in the literature: not searched yet for item 3.3, item 3.5 or route 1. Until then none of them is called new.
+Literature: [prior-art report](../../prior_art_reports/rough_height_spectrum_before.md), shallow. The conclusion of proof B is known from data; the argument was not found. The demand of section 4 was not found for wall closures.
+
+**Done since:** [height spectrum in the viscous limit](spectrum_viscous.md).
+**Now ruled elsewhere (Ada, 25 December):** no import of 8.5; the shape as input is with a judge.
