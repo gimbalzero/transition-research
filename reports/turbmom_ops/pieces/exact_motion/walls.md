@@ -78,7 +78,7 @@ Sizes assumed, not shown to be enough: 64 heights, so N = 128 unknowns per wave 
 | Fading, the same way | the same | 1e13 | 3 to 5 min |
 | Test S <= R (one factorisation) | 5e4 | 2e11 | seconds |
 | **The map, solved in full** | 5e4 convex problems, 20 to 100 rounds of 2e8 each | **2e14 to 1e15** | **1 to 6 h** (a quarter with the symmetry) |
-| The map, if only p of about 5 motions are cut | 5e4 x 20 rounds x a few p N² | about 1e12 | under 1 min |
+| The map, if only p of about 5 motions are cut *(measured since, at the end of this page: much dearer than this line)* | 5e4 x 20 rounds x a few p N² | about 1e12 | under 1 min |
 
 - **One steady solve** needs some 100 evaluations if it settles at all: **about half a day** with a cheap map, **4 to 25 days** with the full one (1 to 6 with the symmetry). A finer net in y by 2 costs 4 times the exchange and 8 times the full map.
 - *So the map decides.* Everything else costs about what the fifth form's channel program was estimated at (half a day or more per start).
@@ -109,3 +109,32 @@ Waves (k_x, k_z) = (2.4, 14.5) and (1, 4). No symmetry about the middle used.
 - State C counts for the decision, being the kind the equation makes; A is a warning.
 
 **Predictions.** n between 15 and 50. C: few, 3 to 10, border and no slip hold. A: many, up to a third of n, and the border matters. If C is "many", a wall solve costs weeks as things stand, and I say so.
+
+## Result of the one-wave check
+Unjudged, screen-grade. Scripts and logs: `validation/turbmom_v2_exact_motion_one_wave.py` and `..._one_wave_slope.py`. "Cut" = number of motions cut in a step.
+
+| State C (the kind the equation makes) | Motions above the border 1e-4; 1e-6 | Cut at the first age | At the tenth |
+|---|---|---|---|
+| p = 2, wave (2.4, 14.5) | 78; 90 | 10; 10 | 0 |
+| p = 2, wave (1, 4) | 70; 87 | 8; 10 | 0 |
+| p = 4, wave (2.4, 14.5) | 59; 80 | 10; 12 | 2 |
+| p = 4, wave (1, 4) | 36; 63 | 10; 13 | 2 |
+
+- **E1: few, in all four,** at borders 1e-4 and 1e-6; 130 unknowns instead of 98 change the count by 2 at most. State A, arbitrary averages: 10 to 21 at first, *many*, in three of the four; the fourth wasn't finished at 1e-6.
+- **E0** holds for all these but one (p = 4, first wave, 130 unknowns: 7% of the border, not 0.1%; its count doesn't count).
+- **E2 can't be read as I fixed it.** At the border 1e-8 no case had finished after 12 minutes, and I stopped them: my program isn't good enough there. *In its place, and weaker:* from 1e-4 to 1e-6 survivors' energy and the carried probe change by at most 0.15% in state C, uv by at most 1.3% (where it is nearly zero). What is known
+ at 1e-8 is a lower bound for the first step: 9 to 12 with 98 unknowns.
+- **E3 holds at the border 1e-6** where it was fixed: powers 1.00 to 1.02 and 1.95 to 2.02, wall slope within 3%. *After a repair of the test:* in the first run the random fields hung on the basis, so the two resolutions held different averages and their slopes couldn't be compared; the second script sets the phases by the fields themselves. At the coarser border 1e-4 it
+ **fails** in one case (13%, power 2.55): too coarse a border does spoil the wall.
+- **A cheap bound, found on the way:** at least as many motions are cut as there are directions in which S exceeds R (a count of signs, one factorisation, any border). Here it falls short of the true number by 3 at most in state C. It tells beforehand whether a map is needed and how large it will be.
+- **My predictions:** few cuts and no slip in C, right. "15 to 50 motions above the border": wrong, 36 to 115. "The border matters in A": wrong as far as 1e-6 goes.
+
+**What it says about cost.** The number of cuts is small, but the maps aren't cheap yet: **1.4 to 2 s each on one core** at the border 1e-6, averaged over the ten ages, up to 9 s at birth and nothing where no motion is cut. With 50 000 maps per evaluation and 100 evaluations on four cores:
+
+| | Time for one steady solve |
+|---|---|
+| Every age as dear as these ten | about 25 days |
+| Only the first fifth of the ages needs a map | about 5 days |
+| Then also: the channel's symmetry about its middle (half the size and half the cuts, so each map 10 to 30 times cheaper), and a start from the last evaluation's cuts | **under a day; neither tried** |
+
+So "half a day" isn't shown, "weeks" isn't needed either: it hangs on those two savings. *Everything here rests on made-up averages of one wave, a made-up fading and drain, ten steps up to one drain time.* Real averages near a wall may be emptier.

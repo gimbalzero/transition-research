@@ -1,0 +1,12 @@
+border 1e-04
+  state C, p = 2, wave (2.4, 14.5): total energy at 48 and 64 differs by 0.0%; capped: powers 0.99 2.55 and 1.00 2.02, wall slope differs by 13.4%; never capped: by 0.1%
+  state C, p = 2, wave (1.0, 4.0): total energy at 48 and 64 differs by 0.0%; capped: powers 1.02 1.96 and 1.02 1.96, wall slope differs by 3.1%; never capped: by 0.0%
+  state C, p = 4, wave (2.4, 14.5): total energy at 48 and 64 differs by 0.0%; capped: powers 1.00 1.98 and 1.00 2.00, wall slope differs by 2.5%; never capped: by 0.1%
+  state C, p = 4, wave (1.0, 4.0): total energy at 48 and 64 differs by 0.0%; capped: powers 1.02 1.97 and 1.02 1.97, wall slope differs by 0.2%; never capped: by 0.0%
+  E3: powers within 0.1 of 1 and 2, wall slope within 5%: FAILS
+border 1e-06
+  state C, p = 2, wave (2.4, 14.5): total energy at 48 and 64 differs by 0.0%; capped: powers 1.00 2.02 and 1.00 1.95, wall slope differs by 2.9%; never capped: by 0.1%
+  state C, p = 2, wave (1.0, 4.0): total energy at 48 and 64 differs by 0.0%; capped: powers 1.02 1.96 and 1.02 1.97, wall slope differs by 0.6%; never capped: by 0.0%
+  state C, p = 4, wave (2.4, 14.5): total energy at 48 and 64 differs by 0.0%; capped: powers 1.00 1.98 and 1.00 1.97, wall slope differs by 1.0%; never capped: by 0.1%
+  state C, p = 4, wave (1.0, 4.0): total energy at 48 and 64 differs by 0.0%; capped: powers 1.02 1.97 and 1.02 1.97, wall slope differs by 0.1%; never capped: by 0.0%
+  E3: powers within 0.1 of 1 and 2, wall slope within 5%: holds
