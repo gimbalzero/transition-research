@@ -1,0 +1,10 @@
+A1 whole equation, difference over one repeat minus ((G-W)p).grad u: 1.4e-14 (W=0), 1.8e-14 (steadily turning frame)
+A2 M e1=M e3=0: [[0, m1, 0], [0, m4, 0], [0, m7, 0]]  zero trace -> M^2 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+A3 k=0.3 residual 2e-17  Y at 0,3,10,100: ['1.0', '0.0568', '0.0139', '0.0017']
+A3 k=0.6 residual 1e-17  Y at 0,3,10,100: ['1.0', '0.236', '0.0993', '0.0226']
+A3 k=0.9 residual 1e-18  Y at 0,3,10,100: ['1.0', '0.714', '0.559', '0.36']
+A4 rotating shear: growth of the wave 0.0e+00, amplitude (u,v,w) [ 0.707 -0.632  0.316], k.a 0.0e+00, -uv/S>0: True
+   without rotation, both growth rates: [-0.447 -0.447]
+A6 full Navier-Stokes residual, plane strain + wave repeating in z: [0, 0, 0]
+A7 det G 0.35: p from Gp,G2p,G3p, error 2e-14
+A5 work of: constant stress -1.4e-16; stress depending on height only -6.0e-16; copies of one shape mirrored by the local sign of shear 2.98

@@ -1,0 +1,41 @@
+"""Balthasar, own checks for B. Hand examples, small matrices, random numbers; no flow."""
+import numpy as np, scipy.linalg as sl
+r=np.random.default_rng(5)
+# B1 (A R + R A^H = 0, R>=0): null space of the Lyapunov map
+def null(A): n=len(A); I=np.eye(n); return np.linalg.svd(np.kron(I,A)+np.kron(A.conj(),I),compute_uv=False)[-1]
+n=5; Z=r.normal(size=(n,n))+1j*r.normal(size=(n,n)); m=np.linalg.eigvals(Z).real.max()
+print("B1 smallest singular value: all fading %.2f; one neutral %.0e"%(null(Z-(m+.5)*np.eye(n)),null(Z-m*np.eye(n))))
+D=np.diag([.5+0j,-.5]); print("   one growing + one equally fading mode: map singular (%.0e) but its null matrix is off-diagonal, never >=0; so growth cancels only on paper"%null(D))
+# B2 unbounded labels: any small Gaussian spread sig, held for an exponential time at rate rr: average energy infinite
+from scipy.stats import norm
+for sig in (.05,.2): print("B2 stable at zero spread (loss 1), Gaussian shear spread %.2f, redraw 1: chance of a draw with infinite average gain %.1e (>0)"%(sig,norm.sf(1.5/sig)))
+# B3 two-shear example, own direct sampling: ln E over long time and L(q) by lives (renewal root)
+s=np.sqrt(1.5); from scipy.optimize import brentq
+# one life: factor exp(2q(+-s-1)t), t~exp(1): solve <exp(2q(x)t - L t)>=1
+def L(q,s=s): return brentq(lambda l:.5/(1+l-2*q*(s-1))+.5/(1+l-2*q*(-s-1))-1,max(2*q*(s-1)-1,-50)+1e-9,50) if q else 0
+print("B3 L(q) from lives:",[round(L(q),4) for q in (.5,1,1.5,2)]); t=r.exponential(size=4000000); e=r.choice([-1,1],size=t.size); x=2*(e*s-1)*t; print("   mean d ln E/dt sampled %.3f"%(x.sum()/t.sum()))
+print("   with source: tail power at 0.95, 0.9 of the shear: %.2f %.2f"%tuple(brentq(lambda q:L(q,f*s),.6,20) for f in (.95,.9)))
+# finite number of swirls, level average: when does it die
+M=20000; T=0.; y=np.zeros(M); lab=r.choice([-1,1],size=M); out=[]
+for i in range(1,61):
+    left=np.ones(M)
+    while (left>0).any():
+        h=r.exponential(size=M); end=h<left; h=np.minimum(h,left); y+=2*(lab*s-1)*h; left=np.where(end,left-h,0); lab=np.where(end,r.choice([-1,1],size=M),lab)
+    if i in (1,2,5,10,20,40,60): out.append((i,float("%.2g"%np.exp(y).mean())))
+v=np.linalg.eigh(np.array([[2*(s-1)-.5,.5],[.5,2*(-s-1)-.5]]))[1][:,-1]; print("   20000 swirls started at 1: exact average settles at %.2f; sample average at time"%(v.sum()**2/2),out)
+# B4 bounded wandering: ln E=f(label), strengths wander, L=0 for all q: no death
+a=.8; lab=r.choice([0,1],size=10**6); E=np.exp(a*lab); print("B4 energy a bounded function of the label: spread of E %.2f, average level, mean d ln E/dt 0: neither half of (ii) bites"%E.std())
+# B5 exchange between swirls: E'=mean over m partners of g E, <g>=1, no source, no self-action
+def pool(m,sg,N=400000,T=60):
+    E=np.ones(N)
+    for _ in range(T): E=np.mean([np.exp(sg*r.normal(size=N)-sg**2/2)*E[r.integers(N,size=N)] for _ in range(m)],axis=0)
+    return E
+sg=.6; g2=np.exp(sg**2)
+for m in (1,2,4):
+    E=pool(m,sg); print("B5 partners %d: average %.3g, median %.3g, variance %.3g"%(m,E.mean(),np.median(E),E.var())," theory variance",round((g2-1)/(m-g2),3) if m>g2 else "none (dies)")
+# B6 own strength in its own shear, Ito check by gamma moments done by hand; B7 trio at second order by brute average
+b=np.array([.9,-.3,-.6]); s2=np.array([.7,1.1,.4]); Q=r.normal(size=(6,4000000)); amp=(Q[:3]+1j*Q[3:])*np.sqrt(s2/2)[:,None]
+h=.05; X,P_,Qq=amp; f=lambda A:np.array([b[0]*np.conj(A[1]*A[2]),b[1]*np.conj(A[0]*A[2]),b[2]*np.conj(A[0]*A[1])])
+k1=f(amp);k2=f(amp+h/2*k1);k3=f(amp+h/2*k2);k4=f(amp+h*k3);B=amp+h/6*(k1+2*k2+2*k3+k4)
+Sx=b[0]*s2[1]*s2[2]+b[1]*s2[0]*s2[2]+b[2]*s2[0]*s2[1]
+print("B7 trio energies after h, change/h^2:",np.round(((abs(B)**2-abs(amp)**2).mean(1))/h**2,3)," formula b_i*S:",np.round(b*Sx,3))

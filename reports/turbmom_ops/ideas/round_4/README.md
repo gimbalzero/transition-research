@@ -61,3 +61,5 @@ which still carry the piece that pair averages lose. The cost line binds from th
 3. Ignatius' and Sibylla's cards stay parked until the piece named by the examiner is derived.
 
 **The two replies.** [Konrad](konrad/reply.md): the ladder can't be mended inside its core; the one-tile solve is dropped. [Evander](evander/reply.md): withdraws 1W as a candidate equation. Each leaves one general exclusion (steady repeating small patterns; swirls growing linearly on shears set by averages, without a source). Both go to a judge and a prior-art check before anybody uses them.
+
+**The two exclusions, judged** (Balthasar, [report](../../judge/round_4_exclusions_derivation.md)): both hold, narrower than their authors wrote. **Round four ends without a form.** What it taught is in the [theory book](../../theory_book/README.md).

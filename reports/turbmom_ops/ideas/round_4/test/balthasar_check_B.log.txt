@@ -1,0 +1,13 @@
+B1 smallest singular value: all fading 0.80; one neutral 5e-16
+   one growing + one equally fading mode: map singular (0e+00) but its null matrix is off-diagonal, never >=0; so growth cancels only on paper
+B2 stable at zero spread (loss 1), Gaussian shear spread 0.05, redraw 1: chance of a draw with infinite average gain 4.9e-198 (>0)
+B2 stable at zero spread (loss 1), Gaussian shear spread 0.20, redraw 1: chance of a draw with infinite average gain 3.2e-14 (>0)
+B3 L(q) from lives: [-0.1771, 0.0, 0.2081, 0.4244]
+   mean d ln E/dt sampled -2.000
+   with source: tail power at 0.95, 0.9 of the shear: 1.41 2.33
+   20000 swirls started at 1: exact average settles at 0.60; sample average at time [(1, 0.61), (2, 0.62), (5, 0.61), (10, 0.64), (20, 0.86), (40, 1.2e-07), (60, 2.4e-16)]
+B4 energy a bounded function of the label: spread of E 0.61, average level, mean d ln E/dt 0: neither half of (ii) bites
+B5 partners 1: average 2.41, median 2.12e-05, variance 3.52e+05  theory variance none (dies)
+B5 partners 2: average 0.996, median 0.763, variance 0.77  theory variance 0.765
+B5 partners 4: average 0.994, median 0.917, variance 0.167  theory variance 0.169
+B7 trio energies after h, change/h^2: [-0.13   0.043  0.087]  formula b_i*S: [-0.135  0.045  0.09 ]

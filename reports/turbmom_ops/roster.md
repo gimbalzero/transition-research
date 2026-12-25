@@ -135,7 +135,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Konrad** | round four, second set: exact and repeating solutions | dynamical systems | wants a theorem or a counterexample | done |
 | **Ambrose** | judge: the four claimed proofs of round four's second set | - | neutral | done |
 | **Hortense** | round four: tests the forms of the second set on paper and cost | tests | neutral | done |
-| **Balthasar** | judge: the two exclusions from round four's replies | - | neutral | at work |
+| **Balthasar** | judge: the two exclusions from round four's replies | - | neutral | done |
 | **Eudora** | prior art: are the two exclusions already published? | reading | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

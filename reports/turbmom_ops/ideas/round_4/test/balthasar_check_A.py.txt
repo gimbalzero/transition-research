@@ -1,0 +1,36 @@
+"""Balthasar, own checks for A. Algebra and one linear ODE; no flow solved or stepped in time."""
+import numpy as np, mpmath as mp, sympy as sp
+r=np.random.default_rng(11)
+# A1 full subtraction, with pressure from its own Poisson equation NOT needed: check curl form, incl. frame speed, rotation of frame, G u, u.grad u, viscosity
+k=r.integers(-2,3,(14,3)).astype(float); k=k[(k**2).sum(1)>0]; a=r.normal(size=k.shape); a-=k*((a*k).sum(1)/(k**2).sum(1))[:,None]; ph=r.uniform(0,6.28,len(k))
+def u(x): return a.T@np.cos(k@x+ph)
+def A(x): return -(a.T*np.sin(k@x+ph))@k
+def lap(x): return -(a.T*(k**2).sum(1))@np.cos(k@x+ph)
+G=r.normal(size=(3,3)); G-=np.eye(3)*np.trace(G)/3; c=r.normal(size=3); W=np.array([[0,-.7,.2],[.7,0,-.4],[-.2,.4,0]])
+def N(x,W): return A(x)@((G-W)@x-c)+(G+W)@u(x)+A(x)@u(x)-.3*lap(x)
+p=np.array([0,2*np.pi,0]); x=r.normal(size=3)
+print("A1 whole equation, difference over one repeat minus ((G-W)p).grad u: %.1e (W=0), %.1e (steadily turning frame)"%tuple(abs(N(x+p,w)-N(x,w)-A(x)@((G-w)@p)).max() for w in (0*W,W)))
+# A2 two repeats with M p=0 -> rank one; with zero trace nilpotent: M^2=0 = simple shear; growing coordinates trace -3g
+s=sp.symbols('m:9'); M=sp.Matrix(3,3,s); M=M.subs({s[0]:0,s[3]:0,s[6]:0,s[2]:0,s[5]:0,s[8]:0}); print("A2 M e1=M e3=0:",M.tolist()," zero trace -> M^2 =",(M.subs(s[4],0)**2).tolist())
+# A3 row of rolls in plane strain (x stretched, y squeezed, z neutral), no change along x: linear part, nu=A=1
+mp.mp.dps=30
+for q in (.3,.6,.9):
+    Y=lambda y:mp.hyp1f1((1-q*q)/2,.5,-y*y/2)
+    print("A3 k=%.1f residual %.0e"%(q,max(abs(mp.diff(Y,y,2)+y*mp.diff(Y,y)+(1-q*q)*Y(y)) for y in (.4,1.7,5)))," Y at 0,3,10,100:",[mp.nstr(Y(y),3) for y in (0,3,10,100)])
+# A4 dense stack that is steady: spanwise rotation, one plane wave with kx=0, ky and kz nonzero (exact: single wave has no self-term)
+S,Om,ky,kz=1.,.25,1.,2.; K2=ky**2+kz**2; g=np.sqrt(2*Om*(S-2*Om)*kz**2/K2); nu=g/K2
+kk=np.array([0,ky,kz]); P=np.eye(3)-np.outer(kk,kk)/K2
+e1=np.array([1.,0,0]); e2=np.array([0,kz,-ky])/np.sqrt(K2); Q=np.array([e1,e2]).T   # the two directions without divergence
+Lin=Q.T@(P@np.array([[0,-S+2*Om,0],[-2*Om,0,0],[0,0,0]]))@Q-nu*K2*np.eye(2)
+w,v=np.linalg.eig(Lin); i=np.argmin(abs(w)); vv=Q@v[:,i].real
+print("A4 rotating shear: growth of the wave %.1e, amplitude (u,v,w) %s, k.a %.1e, -uv/S>0: %s"%(abs(w[i]),np.round(vv,3),abs(kk@vv),-vv[0]*vv[1]>0))
+Lin0=Q.T@(P@np.array([[0,-S,0],[0,0,0],[0,0,0]]))@Q-nu*K2*np.eye(2); print("   without rotation, both growth rates:",np.round(np.linalg.eigvals(Lin0).real,3))
+# A6 exact nonlinear steady repeating wave in plane strain diag(g,-g,0): u = a cos(k z) e_y with g = nu k^2
+xx,yy,zz,gg,nn,aa=sp.symbols('x y z g nu a',positive=True); kq=sp.sqrt(gg/nn); X=[xx,yy,zz]; U=[gg*xx,-gg*yy+aa*sp.cos(kq*zz),0]; pr=-(gg**2)*(xx**2+yy**2)/2
+print("A6 full Navier-Stokes residual, plane strain + wave repeating in z:",[sp.simplify(sum(U[j]*sp.diff(U[i],X[j]) for j in range(3))+sp.diff(pr,X[i])-nn*sum(sp.diff(U[i],q,2) for q in X)) for i in range(3)])
+# A7 if det G is not 0, p lies in the span of Gp, G^2 p, G^3 p
+G3=np.array([G@q for q in [p,G@p,G@G@p]]).T; print("A7 det G %.2f: p from Gp,G2p,G3p, error %.0e"%(np.linalg.det(G),abs(G3@np.linalg.lstsq(G3,p,rcond=None)[0]-p).max()))
+# A5 constant (or height-only) stress does no work on a pattern without plan mean; mirrored copies do
+g=np.linspace(0,2*np.pi,10,endpoint=False); X=np.stack(np.meshgrid(g,g,g,indexing='ij'),-1).reshape(-1,3); kp=k[(k[:,0]!=0)|(k[:,2]!=0)]; ap=a[(k[:,0]!=0)|(k[:,2]!=0)]; pp=ph[(k[:,0]!=0)|(k[:,2]!=0)]
+AA=np.einsum('pn,ni,nj->pij',-np.sin(X@kp.T+pp),ap,kp); sg=r.normal(size=(3,3)); f=1+np.sin(X[:,1]); 
+print("A5 work of: constant stress %.1e; stress depending on height only %.1e; copies of one shape mirrored by the local sign of shear %.2f"%(np.einsum('ij,pij->p',sg,AA).mean(),np.einsum('p,ij,pij->p',f,sg,AA).mean(),(np.sign(AA[:,0,1])*AA[:,0,1]).mean()))
