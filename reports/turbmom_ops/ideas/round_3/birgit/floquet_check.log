@@ -1,0 +1,5 @@
+e/g 0.02  R  1.00  sigma/e 0.3906 at 75.39 deg
+e/g 0.02  R  0.50  sigma/e 0.4444 at 70.35 deg
+e/g 0.02  R -0.50  wave along the axis: computed 1.0000  exact sqrt(e^2-(g+2 Om)^2)/e 1.0000
+e/g 0.63  R -0.50  wave along the axis: computed 1.0000  exact sqrt(e^2-(g+2 Om)^2)/e 1.0000
+e/g 0.63  R -0.75  wave along the axis: computed 0.6084  exact sqrt(e^2-(g+2 Om)^2)/e 0.6084
