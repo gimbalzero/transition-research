@@ -1,0 +1,141 @@
+
+graphite: map 1000 x 500, plan 5.2500 x 2.6250, mean -1.63e-10
+  S_a                                   0.02939   source    0.029   diff  +0.00039   limit  0.00058   PASS
+  S_q                                  0.037279   source    0.037   diff +0.000279   limit  0.00074   PASS
+  skewness                              0.27969   source     0.28   diff -0.000314   limit     0.02   PASS
+  flatness                               2.9741
+  effective slope x                     0.28013   source     0.28   diff +0.000131   limit    0.014   PASS
+  effective slope y                      0.2799   source     0.28   diff -0.000104   limit    0.014   PASS
+  S_z,5x5                               0.16674   source   0.1667   diff +7.59e-05   limit  0.00833   PASS
+  highest crest                         0.11394
+  deepest trough                       -0.11502
+  row Re_tau 90: scale 1.0, 1 x 1 tiles, plan 5.2500 x 2.6250, S_q 0.03728, k = 0.16674, k Re_tau = 15.01 (row says 15), slope x 0.2801
+  row Re_tau 240: scale 1.0, 1 x 1 tiles, plan 5.2500 x 2.6250, S_q 0.03728, k = 0.16674, k Re_tau = 40.02 (row says 40), slope x 0.2801
+
+grit: map 1000 x 500, plan 5.6300 x 2.8150, mean 2.40e-10
+  S_a                                  0.027494   source    0.027   diff +0.000494   limit  0.00054   PASS
+  S_q                                  0.035757   source    0.036   diff -0.000243   limit  0.00072   PASS
+  skewness                             -0.51897   source    -0.52   diff  +0.00103   limit     0.02   PASS
+  flatness                               3.8438
+  effective slope x                     0.23424   source     0.23   diff  +0.00424   limit   0.0115   PASS
+  effective slope y                      0.2244   source     0.22   diff   +0.0044   limit    0.011   PASS
+  S_z,5x5                               0.16667   source   0.1667   diff +9.32e-08   limit  0.00833   PASS
+  highest crest                         0.10308
+  deepest trough                       -0.15899
+  row Re_tau 180: scale 0.5, 2 x 2 tiles, plan 5.6300 x 2.8150, S_q 0.01788, k = 0.08333, k Re_tau = 15.00 (row says 15), slope x 0.2342
+  row Re_tau 240: scale 1.0, 1 x 1 tiles, plan 5.6300 x 2.8150, S_q 0.03576, k = 0.16667, k Re_tau = 40.00 (row says 40), slope x 0.2342
+
+g24: random twins, 4.0 H x 2.0 H, dx 0.01 H; slope by forward differences on this grid
+ seed 1 (nominal): relative amplitude error left 0.000
+  k_rms / H                            0.019732   source     0.02   diff -0.000268   limit   0.0004   PASS
+  mean |height| / H                    0.015823   source    0.016   diff -0.000177   limit   0.0005   PASS
+  k99 / H                                0.0997   source      0.1   built in
+  skewness                           -2.5968e-16   source        0   diff  -2.6e-16   limit     0.05   PASS   built in
+  k_md / H (mean above deepest)        0.059972   source    0.061   diff  -0.00103   limit  0.00305   PASS
+  effective slope x                     0.40039   source     0.43   diff   -0.0296   limit   0.0215   MISS
+  effective slope z                     0.39985
+ seed 2 (nominal): relative amplitude error left 0.000
+  k_rms / H                            0.019732   source     0.02   diff -0.000268   limit   0.0004   PASS
+  mean |height| / H                    0.015823   source    0.016   diff -0.000177   limit   0.0005   PASS
+  k99 / H                                0.0997   source      0.1   built in
+  skewness                           -2.7097e-16   source        0   diff -2.71e-16   limit     0.05   PASS   built in
+  k_md / H (mean above deepest)        0.059972   source    0.061   diff  -0.00103   limit  0.00305   PASS
+  effective slope x                     0.39959   source     0.43   diff   -0.0304   limit   0.0215   MISS
+  effective slope z                     0.39864
+ seed 3 (nominal): relative amplitude error left 0.000
+  k_rms / H                            0.019732   source     0.02   diff -0.000268   limit   0.0004   PASS
+  mean |height| / H                    0.015823   source    0.016   diff -0.000177   limit   0.0005   PASS
+  k99 / H                                0.0997   source      0.1   built in
+  skewness                           -2.7097e-16   source        0   diff -2.71e-16   limit     0.05   PASS   built in
+  k_md / H (mean above deepest)        0.059972   source    0.061   diff  -0.00103   limit  0.00305   PASS
+  effective slope x                     0.39964   source     0.43   diff   -0.0304   limit   0.0215   MISS
+  effective slope z                     0.40027
+ alternatives, seed 1: k_rms, k_a, k_md, slope x (no verdict)
+  spectrum per ring                  0.01973  0.01582  0.05997  0.272
+  truncated at 3.09 sigma            0.01979  0.01585  0.06176  0.401
+  clamped at 3 sigma                 0.01995  0.01594  0.06000  0.404
+  spectrum step last                 0.01973  0.01582  0.06047  0.400
+ what H is: k+ = 0.1 H u_tau / nu in the two rows
+  Re_tau    750: H from deepest trough   79.87; H from mean height   75.00
+  Re_tau   1000: H from deepest trough  106.50; H from mean height  100.00
+
+barros_p05: P -0.5, tile 108 mm, 2700 x 2700; slope with a Gaussian field, lowest wave = the tile
+  reading 'ring': highest wavenumber   20.97 rad/mm, shortest wave   299.7 um
+  reading 'vector': highest wavenumber   14.63 rad/mm, shortest wave   429.3 um
+  reading 'filter': highest wavenumber   16.58 rad/mm, shortest wave   379.0 um
+ nominal reading 'ring', mean of the four tiles
+  k_rms (um)                               25.9   source     25.9   built in
+  k_a (um)                               20.652   source       21   diff    -0.348   limit     0.42   PASS
+  effective slope x                     0.13997   source     0.14   built in (sets the cut-off)
+  skewness                           -0.0078759   source     0.11   diff    -0.118   limit     0.05   MISS
+  flatness                               3.0115   source      2.9
+  k_t, mean of 10 lines 50 mm (um)       151.38   source     73.3   diff     +78.1   limit     7.33   MISS
+  k_t over the whole tile (um)           254.01
+ alternative 'vector', one tile: k_a 20.67  k_t lines 158.2  Sk -0.006  Ku 2.99  slope 0.1400
+ alternative 'filter', one tile: k_a 20.67  k_t lines 157.4  Sk -0.008  Ku 2.99  slope 0.1400
+  source's own k_a / k_rms = 0.811 (Gaussian heights: 0.798)
+
+barros_p15: P -1.5, tile 108 mm, 2700 x 2700; slope with a Gaussian field, lowest wave = the tile
+  reading 'ring': highest wavenumber   37.27 rad/mm, shortest wave   168.6 um
+  reading 'vector': highest wavenumber    8.53 rad/mm, shortest wave   736.3 um
+  reading 'filter': no cut-off; the largest slope up to the 40 um limit is 0.0406 < 0.09
+ nominal reading 'ring', mean of the four tiles
+  k_rms (um)                               40.4   source     40.4   built in
+  k_a (um)                               32.139   source     24.3   diff     +7.84   limit    0.486   MISS
+  effective slope x                    0.089996   source     0.09   built in (sets the cut-off)
+  skewness                              0.19778   source    -0.03   diff    +0.228   limit     0.05   MISS
+  flatness                               3.0385   source      2.9
+  k_t, mean of 10 lines 50 mm (um)       164.12   source    104.2   diff     +59.9   limit     10.4   MISS
+  k_t over the whole tile (um)           318.51
+ alternative 'vector', one tile: k_a 32.21  k_t lines 218.1  Sk -0.017  Ku 3.01  slope 0.0900
+  source's own k_a / k_rms = 0.601 (Gaussian heights: 0.798)
+
+sand: one layer of spheres of diameter k on a periodic tile 64 k x 64 k (no source statistics but k)
+ nominal (rsa), seed 1: 2837 grains
+  coverage                              0.54399   source    0.547   diff  -0.00301   limit     0.01   PASS
+  smallest centre distance / k                1   must be >= 1
+  grain tops above wall / k                   1   source        1   built in
+  solid volume per wall area / k        0.36266   shift of the wall if r was weighed after coating
+  envelope mean height / k              0.45334
+  envelope S_a / k                      0.41343
+  envelope S_q / k                      0.42405
+  envelope skewness                   -0.059346
+  envelope slope x                       1.2177
+ nominal (rsa), seed 2: 2834 grains
+  coverage                              0.54341   source    0.547   diff  -0.00359   limit     0.01   PASS
+  smallest centre distance / k                1   must be >= 1
+  grain tops above wall / k                   1   source        1   built in
+  solid volume per wall area / k        0.36228   shift of the wall if r was weighed after coating
+  envelope mean height / k              0.45285
+  envelope S_a / k                      0.41353
+  envelope S_q / k                      0.42409
+  envelope skewness                   -0.057123
+  envelope slope x                       1.2168
+ nominal (rsa), seed 3: 2843 grains
+  coverage                              0.54514   source    0.547   diff  -0.00186   limit     0.01   PASS
+  smallest centre distance / k                1   must be >= 1
+  grain tops above wall / k                   1   source        1   built in
+  solid volume per wall area / k        0.36343   shift of the wall if r was weighed after coating
+  envelope mean height / k              0.45425
+  envelope S_a / k                      0.41329
+  envelope S_q / k                        0.424
+  envelope skewness                   -0.063476
+  envelope slope x                       1.2217
+ alternative dense 0.82, seed 1: 4276 grains
+  coverage                              0.81991   source     0.82   diff -8.73e-05   limit     0.01   PASS
+  smallest centre distance / k                1   must be >= 1
+  grain tops above wall / k                   1   source        1   built in
+  solid volume per wall area / k        0.54661   shift of the wall if r was weighed after coating
+  envelope mean height / k              0.67882
+  envelope S_a / k                      0.26588
+  envelope S_q / k                       0.3427
+  envelope skewness                     -1.2723
+  envelope slope x                       1.8357
+ pipes: wall radius r/k, grains around one circumference at the nominal coverage, shift of r if weighed after coating
+  r/k   15.0: circumference     94.2 k =   1.47 tiles; wall at  15.365 k instead of 15.0 (2.43 %)
+  r/k   30.6: circumference    192.3 k =   3.00 tiles; wall at  30.965 k instead of 30.6 (1.19 %)
+  r/k   60.0: circumference    377.0 k =   5.89 tiles; wall at  60.365 k instead of 60.0 (0.61 %)
+  r/k  126.0: circumference    791.7 k =  12.37 tiles; wall at 126.365 k instead of 126.0 (0.29 %)
+  r/k  252.0: circumference   1583.4 k =  24.74 tiles; wall at 252.365 k instead of 252.0 (0.14 %)
+
+marks: 29 PASS, 8 MISS

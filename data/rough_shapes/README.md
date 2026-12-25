@@ -36,6 +36,16 @@ The first run's result stays below. New since then: Figure 4, and Barros table 2
   Nominal = the reading that passes most tests with p15 at its printed 40.4; a tie goes to the ring spectrum.
   All other marks are unchanged.
 
+## Third run: what was fixed before it (sources.md section 7)
+Pass marks unchanged. The first run's full log is kept as `first_run.log`.
+- **Sand coverage** stays the Figure 4 count (the rule set before the second run); no new choice.
+- **Plane of r:** nominal becomes "diameter weighed after coating" (r = volume-equivalent radius). Reason: Table 1's
+  diameters shrink as the grain grows, in all three tube sizes; a bare drawn tube would not. The script prints the trend.
+  It can't give the coverage: lacquer and tube-to-tube differences are in it.
+- **G24:** plan and grid as the source gives them for each Re_tau (4 x 2 H, 640 x 320; 3 x 1 H, 720 x 240).
+- **Barros:** unchanged. The shape of the source's 1 mm filter is unknown; we use a sharp one along the line.
+- **Every listed alternative is built, or dropped with its reason.** Alternatives get no pass mark.
+
 ## Result of the second run
 33 marks pass, 10 miss (log beside the script). The first run's graphite, grit and G24 results are unchanged.
 
