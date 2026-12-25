@@ -186,3 +186,25 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_joint_fading.py`.
 
 **What this piece asks of pieces 1 and 2 now:** a fading that has all three. For the shapes themselves nothing more is needed: with such a fading, part 3 stands as it is. **Next here:** the part that doesn't wait for them: the self-similar equations of the wake in
 time and the round jet for any T, written out, with the exact balances a solution has to meet.
+
+## 14. The self-similar equations, for any three-swirl correlation T (by hand, unjudged)
+X = the exchange made from T, L^ = exact linear motion in the layer's units (width δ, speed u_s). m = 0 plane, 1 round. No viscosity, except where said.
+
+**Small-deficit wakes.** U = U_inf - u_s f(η), u_s δ^(m+1) constant, dδ/dt = S u_s. Swirl labels in units of 1/δ: κ (plane: κx, κz; round: κx and the whole number n).
+- Mean flow, exact: **<uv>-stress = S η f.**
+- Plane, R = u_s² δ² Φ: **S (κ·∂_κ - η ∂_η - η' ∂_η') Φ = L^ Φ + Φ L^^H + X.** Viscosity may be kept: the Reynolds number doesn't change with time.
+- Round, R = u_s² δ Φ: **S (-3 + κ ∂_κ - η ∂_η - η' ∂_η') Φ = L^ Φ + Φ L^^H + X.** Viscosity can't be kept: the Reynolds number falls.
+
+Two exact demands on every solution. They need only that the exchange makes no energy and is a divergence:
+- **W-1. Energy.** Production = (m+1) S F, loss = (m+1) S (F + K), F = ½∫f² η^m dη, K = ∫(turbulent energy) η^m dη. So **K/F = loss/production - 1**, whatever S and the exchange are.
+- **W-2. Impulse.** Let I(κ) be the spectrum of the impulse summed across the layer. In the plane wake S (κ ∂_κ + 2) I = O(κ²), in the round one S (κ ∂_κ + 1) I = O(κ²). The free solutions κ^-2 and κ^-1 are the remembered starts of part 5. A state that has forgotten has none: **I ~ κ², fed only by the
+  exchange.** In the plane case its size is the feeding divided by 4S, in the round one by 3S. A program that finds anything else has kept its start.
+
+**Round jet, steady.** U along x = (1/x) f(η), V = (1/x) h(η), η = r/x, l = ln x. Write u = û/x. Then
+- R = Φ_n(l - l', η, η')/(x x'); carrying by the mean flow is x^-3 [ f (∂_l - 1 - η ∂_η) + h ∂_η ] û plus the turning of vectors; products of swirls also go as x^-3. So the equation has no x in it: waves in l are allowed.
+- **But energy isn't conserved triad by triad for these waves.** u·B dV goes as x^-1 dl, not as dl: three waves in l whose numbers add to zero exchange energy with the flux along the jet. This fits the published objection to plain Fourier waves there. The form with draws from R (part 2) is right; the
+  triad form b_k + b_p + b_q = 0 may not be copied to jets.
+- The memory's lag is counted in units of x² here: a swirl at 2x remembers four times as long. A memory curve "per wave" doesn't exist in a jet; it is per place, G(s/x²).
+- Energy, thin layer: production = ½∫f³ η dη, loss = production + ∫f (turbulent energy) η dη.
+
+**What this means for joining.** Only the wakes fit the form "one memory curve and conserving triads per wave". Jets and spatial mixing layers (4 of the 5 rows) need the exchange written with draws or in space. Pieces 1 and 2 should state their result as operators on fields, not as a table of waves.
