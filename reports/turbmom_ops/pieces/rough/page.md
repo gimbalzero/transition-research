@@ -118,3 +118,11 @@ Literature: [prior-art report](../../prior_art_reports/rough_height_spectrum_bef
 Shape files, one per surface, with source, page and height datum, pass a judge's gate. One grain layer serves all five pipes: moving the packing moves all five together, exactly as 8.5 does. **I have seen the pipe values, so somebody who hasn't must fix the sand's nominal packing and its alternatives.**
 Open for the files: Nikuradse's radius (which plane), the G24 datum from the shape and not from the source's flow, number and seeds of random twins, and whether the grit map is the simulated one.
 **Also done:** [inertia in the kernel](spectrum_inertia.md) and [the equation without waves](no_waves.md).
+
+## 11. Shape files, ready for the gate (2026-12-25)
+Written by Linnea from an extract without results: [data/rough_shapes](../../../../data/rough_shapes/README.md); 47 marks pass, 11 miss, log replayed by me. I made no choice in them. **Points for the judge, without a recommendation:**
+1. Sand coverage 0.39 is a count of about 25 grains in one photograph that may not show a wall. The listed diameters lean to a denser layer. All five pipes hang on it.
+2. The plane of the pipe radius was changed from "before" to "after coating" between runs, on the listed diameters.
+3. Barros p05 fits no reading of its source below 1 mm and is built by a fallback the pre-set rule didn't foresee; p15's printed k_a and k_rms contradict each other.
+4. G24's slope is 4 to 7% below the source's; four of six twins miss the 5% mark.
+5. Is a surface whose marks miss admissible as "the published shape"?
