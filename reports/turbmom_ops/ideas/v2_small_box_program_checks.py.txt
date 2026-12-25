@@ -1,0 +1,281 @@
+"""Checks of box.py that step nothing in time.  Letters as in the task.  form/v2_alive.py is the forms' own file (origin/claude/piece-wall), used only to compare."""
+import json, sys, tempfile, time
+from fractions import Fraction as Fr
+from pathlib import Path
+import box as B
+import numpy as np
+from form import v2_alive as A
+
+TIMES = (0.0, 0.7, 1.3, 2.0)                                             # since put-back: the net is evaluated moved, never stepped
+DRAWS_C, SEED_C = 20000, 1_000_000                                       # fixed before the first look; none of the production seeds
+dag = lambda a: np.conj(np.swapaxes(a, -1, -2))
+
+
+def state(net, t, rng, n=8):
+    """any solenoidal state on all waves"""
+    k = net.at(t)
+    u = rng.standard_normal((n, net.H, 3, 2)) @ np.array([1, 1j])
+    return u - ((u * k).sum(-1) / (k * k).sum(1))[..., None] * k
+
+
+full = lambda u: np.concatenate([u, u.conj()], 1)
+
+
+def by_triads(net, u, t):
+    """the definition: the stored triads one by one, k + p + q = 0: du_k*/dt gets i P_k [(k.u_p) u_q + (k.u_q) u_p]; mirrors by hand, all waves"""
+    k = np.concatenate([net.at(t), -net.at(t)])
+    v, H = full(u), net.H
+    N = np.zeros_like(v)
+    for sign in (1, -1):
+        T = net.tri if sign == 1 else (net.tri + H) % (2 * H)
+        for a in range(3):
+            l, p, q = (T[:, (a + i) % 3] for i in range(3))
+            K = k[l]
+            w = (K * v[:, p]).sum(-1)[..., None] * v[:, q] + (K * v[:, q]).sum(-1)[..., None] * v[:, p]
+            w = 1j * (w - ((K * w).sum(-1) / (K * K).sum(1))[..., None] * K)
+            np.add.at(N, (slice(None), l), w.conj())
+    return N
+
+
+def by_pairs(net, u, t):
+    """every ordered pair p + q = k of the net, no triad list, no mirror used: P_k (-i)(k.u_q) u_p"""
+    k, v = np.concatenate([net.at(t), -net.at(t)]), full(u)
+    at = {l: i for i, l in enumerate(net.full)}
+    N = np.zeros_like(v)
+    for i, p in enumerate(net.full):
+        q, o = zip(*[(j, at[s]) for j, l in enumerate(net.full) if (s := tuple(a + b for a, b in zip(p, l))) in at])
+        q, o = list(q), list(o)
+        N[:, o] += -1j * (k[o] * v[:, q]).sum(-1)[..., None] * v[:, i][:, None]
+    return N - ((N * k).sum(-1) / (k * k).sum(1))[..., None] * k
+
+
+def form_box(net, shear, nu):
+    """the form's net and program, with the place of each of my waves in its list"""
+    k, tri, m = A.net(net.K)
+    b = A.Box(k, tri, nu, shear)
+    mine = np.concatenate([net.k0, -net.k0])
+    d = abs(mine[:, None] - k[None]).sum(-1)
+    assert len(k) == len(mine) and d.min(1).max() < 1e-12
+    return b, d.argmin(1), m
+
+
+def second_derivative(net, u):
+    """d2/dt2 of |u_k|^2/2 without shear and viscosity: |N|^2 + Re u*.dN/dt, dN/dt from the same quadratic term"""
+    N = B.triads(net, u, 0.0)
+    dN = B.triads(net, u + N, 0.0) - B.triads(net, u, 0.0) - B.triads(net, N, 0.0)
+    return (abs(N) ** 2 + (u.conj() * dN).real).sum(-1)
+
+
+def main(show=print):
+    ok = True
+
+    def tell(what, value, limit):
+        nonlocal ok
+        good = bool(value < limit)
+        ok &= good
+        show(f"{what}: {value:.1e} {'pass' if good else 'FAIL'} (limit {limit:g})")
+    size = lambda a: np.sqrt((abs(a) ** 2).sum())
+    miss = lambda a, b: size(a - b) / size(b)
+    rng = np.random.default_rng(7)
+
+    for K in B.NETS:
+        net = B.Net(K)
+        b, place, m = form_box(net, B.SHEAR, B.NU)
+        show(f"--- net {K}: {2 * net.H} waves, {len(net.tri)} stored triads, grid {net.shape}")
+        back = np.empty(b.W, int); back[place] = np.arange(b.W)
+        name = lambda T: {min(tuple(sorted(x)), tuple(sorted((x + net.H) % (2 * net.H)))) for x in T}
+        tell("0  stored triads that aren't the form's, or missing", len(name(net.tri) ^ name(back[b.tri])), 1)
+        en = di = de = mi = li = lf = cu = gr = pa = 0
+        for t in TIMES:
+            u = state(net, t, rng)
+            k, k2 = net.at(t), (net.at(t) ** 2).sum(1)
+            N, R, L = B.triads(net, u, t), B.rhs(net, u, t), B.linear(net, u, t)
+            en = max(en, (abs((u.conj() * N).real.sum((1, 2))) / np.sqrt(B.energy(u) * B.energy(N))).max())
+            kdot = np.stack([0 * k2, -B.SHEAR * k[:, 0], 0 * k2], 1)
+            di = max(di, size((R * k).sum(-1) + (u * kdot).sum(-1)) / size(R * np.sqrt(k2)[:, None]))
+            pairs, tri = by_pairs(net, u, t), by_triads(net, u, t)
+            mi = max(mi, miss(pairs[:, net.H:], pairs[:, :net.H].conj()))
+            Lb = b.linear(b.at(t))[place[:net.H]]
+            li = max(li, miss(L, np.einsum("wij,dwj->dwi", Lb, u)))
+            de = max(de, miss(N, tri[:, :net.H])); pa = max(pa, miss(N, pairs[:, :net.H]))
+            c, v, n = b.coef(b.at(t)), full(u)[:, back], np.zeros((len(u), b.W, 3), complex)
+            for a in range(3):
+                l, p, q = (b.tri[:, (a + i) % 3] for i in range(3))
+                np.add.at(n, (slice(None), l), np.einsum("tdij,xti,xtj->xtd", c[a], v[:, p], v[:, q]).conj())
+            n = n + n[:, b.mirror].conj()
+            cu = max(cu, miss(N, n[:, place[:net.H]]))
+            u0, h = state(net, 0.0, rng, 1)[0], 1e-3                      # the closed solution solves the linear equation: its slope, eighth order
+            if 0 < t < 2:
+                s = lambda j: B.linear_solution(net, u0, t + j * h)
+                slope = sum(w * (s(j) - s(-j)) for j, w in ((1, 4 / 5), (2, -1 / 5), (3, 4 / 105), (4, -1 / 280))) / h
+                lf = max(lf, miss(slope, B.linear(net, s(0)[None], t)[0]))
+        tell("a  triads alone, energy given over |u||N|", en, 1e-10)
+        tell("b  right-hand side: d(k.u)/dt, over |k||du/dt|", di, 1e-12)
+        tell("b  right-hand side of the mirror wave, computed without using mirrors", mi, 1e-12)
+        tell("d  without triads against the form's linear matrix", li, 1e-12)
+        tell("d  slope of the closed solution against the right-hand side without triads", lf, 1e-9)
+        tell("d  closed solution at t = 0 against the start", miss(B.linear_solution(net, u0, 0.0), u0), 1e-12)
+        tell("e  grid product against the stored triads one by one", de, 1e-12)
+        tell("e  grid product against all pairs p + q = k, no triad list", pa, 1e-12)
+        tell("e  grid product against the form's own coefficients", cu, 1e-12)
+
+        # c: the early gain, against the form's exchange of its exact source (T grows as sigma t, so the second derivative of R is receive(sigma))
+        b0, place, _ = form_box(net, 0.0, 0.0)
+        on = (b0.k0 ** 2).sum(1) <= 4 + 1e-9
+        R = A.proj(b0.k0) * on[:, None, None] / on.sum() + 0j
+        coef = b0.coef(b0.k0)
+        gain = np.einsum("waa->w", b0.receive(coef, b0.source(coef, R))).real[place[:net.H]] / 2
+        x, start = [], []
+        for s in range(0, DRAWS_C, 200):
+            u = np.array([B.draw(net, SEED_C + s + i) for i in range(200)])
+            x.append(second_derivative(net, u)); start.append(B.energy(u))
+        x, start = np.concatenate(x), np.concatenate(start)
+        se = x.std(0, ddof=1) / np.sqrt(len(x))
+        none = abs(gain) < 1e-12 * abs(gain).max()                       # exchange exactly zero (only triads along one line reach the wave): rounding has no standard error
+        z = np.where(none, 0, (x.mean(0) - gain) / np.where(none, 1, se))
+        tell(f"c  waves whose exact exchange is zero ({int(none.sum())}), largest value over the largest gain", abs(x[:, none]).max(initial=0) / abs(gain).max(), 1e-12)
+        f = x @ gain / (gain @ gain)                                     # one factor per draw: least squares over the waves
+        fe = f.std(ddof=1) / np.sqrt(len(f))
+        tell(f"c  worst wave of {net.H}, in standard errors, {len(x)} draws ({int((abs(z) > 2).sum())} above 2, rms {np.sqrt((z ** 2).mean()):.2f})", abs(z).max(), 3)
+        tell(f"c  overall factor {f.mean():.4f} +- {fe:.4f}, off 1 by", abs(f.mean() - 1), 0.02)
+        show(f"   (one standard error of the factor with 256 draws: {f.std(ddof=1) / 16:.3f}; largest standard error of a wave over the largest gain: {se.max() / abs(gain).max():.1e})")
+        tell("c  start energy off 1", abs(start.mean() - 1), 0.02)
+        u = np.array([B.draw(net, s) for s in range(1, 5)])
+        tell("c  a draw's divergence", size((u * net.k0).sum(-1)) / size(u), 1e-12)
+
+        # f: put-back against the form's map, on made-up states
+        u = state(net, B.CYCLE, rng)
+        new, gone = B.put_back(net, u)
+        fm = np.where(m["wave"][None, :, None] >= 0, full(u)[:, back][:, m["wave"]], 0)[:, place[:net.H]]
+        tell("f  put-back: numbers that differ from the form's map", int((new != fm).sum()), 1)
+        tell("f  put-back: divergence on the net as it was", size((new * net.k0).sum(-1)) / size(new), 1e-12)
+        tell("f  put-back: a wave vector that isn't the old one", abs(net.k0 - net.at(B.CYCLE)[net.old])[net.old >= 0].max(), 1e-12)
+        tell("f  put-back: energy left out", abs(gone - B.energy(u[:, ~np.isin(np.arange(net.H), net.old)])).max() / B.energy(u).max(), 1e-12)
+        v = full(u)
+        uv = -(v[..., 0] * v[..., 1].conj()).sum(1)
+        tell("f  -uv over the kept half against all waves", abs(B.minus_uv(u) - uv).max() / abs(uv).max(), 1e-12)
+        # budget: what the right-hand side does to the energy is work minus loss
+        r = B.rates(net, u, 2.0)
+        tell("f  energy rate of the right-hand side against work less loss", abs(2 * (u.conj() * B.rhs(net, u, 2.0)).real.sum((1, 2)) - r[0] + r[1]).max() / r[1].max(), 1e-12)
+    a, c = B.Net(2.5), B.Net(3.0)
+    same = max(abs(B.draw(a, s)[a.half.index(l)] - B.draw(c, s)[c.half.index(l)]).max() if l in a.half else abs(B.draw(c, s)[c.half.index(l)]).max() for s in (1, 77, 256) for l in c.half)
+    tell("--- both nets: start of the same seed differs", same, 1e-300)
+    ok &= units(show)
+    show("ALL CHECKS WITHOUT STEPPING: " + ("pass" if ok else "FAIL"))
+    return ok
+
+
+def units(show):
+    """made-up series only"""
+    done = []
+
+    def want(what, good):
+        done.append(bool(good)); show(f"f  {what}: {'pass' if good else 'FAIL'}")
+    inf = np.inf
+    # Runge-Kutta: the eight conditions of fourth order on the table itself, in fractions; the scheme isn't tried
+    a, b = [Fr(x) for x in B.RK_A], [Fr(x).limit_denominator(6) for x in B.RK_B]
+    M = [[a[i] if j == i - 1 else Fr(0) for j in range(4)] for i in range(4)]
+    s = lambda f: sum(b[i] * f(i) for i in range(4))
+    up = lambda x: [sum(M[i][j] * x[j] for j in range(4)) for i in range(4)]
+    one = [Fr(1)] * 4; c = up(one); c2 = [x * x for x in c]; ac = up(c)
+    want("fourth-order conditions of the table", [s(lambda i: 1), s(lambda i: c[i]), s(lambda i: c2[i]), s(lambda i: ac[i]), s(lambda i: c[i] ** 3), s(lambda i: c[i] * ac[i]), s(lambda i: up(c2)[i]), s(lambda i: up(ac)[i])]
+         == [1, Fr(1, 2), Fr(1, 3), Fr(1, 6), Fr(1, 4), Fr(1, 8), Fr(1, 12), Fr(1, 24)] and tuple(B.RK_C) == tuple(float(x) for x in c))
+    # window
+    t = np.arange(B.CYCLES + 1) * B.CYCLE
+    want("window S t = 60, 62 ... 120, 31 values", B.late_average(t[:, None])[0] == 90 and len(t[B.LATE:]) == 31 and t[B.LATE] == 60 and t[-1] == 120)
+    # death
+    ex = np.ones((B.CYCLES + 1, 4)); ex[-1] = 0.00099, 0.001, 0, 5; ex[B.LATE] = 1, 0, 1, 1
+    want("death mark at S t = 120, and at 60", (B.living(ex) == [False, True, False, True]).all() and (B.living(ex, B.LATE) == [True, False, True, True]).all())
+    net = B.Net(2.5); u = np.zeros((1, net.H, 3), complex); u[0, ~net.moving] = 9
+    want("a draw with streaks only is dead", B.energy(u[:, net.moving])[0] == 0 and (net.k0[~net.moving, 0] == 0).all())
+    # bootstrap
+    rng = np.random.default_rng(3); hits = 0
+    for i in range(400):
+        lo, hi = B.bootstrap(1 + rng.standard_normal(256), np.random.default_rng(i)); hits += lo <= 1 <= hi
+    want(f"bootstrap: 95% interval holds the truth in {hits / 400:.3f} of 400 made-up sets (0.92 to 0.98)", 0.92 < hits / 400 < 0.98)
+    x = 1 + rng.standard_normal(256); lo, hi = B.bootstrap(x, np.random.default_rng(0))
+    want("bootstrap: width against 3.92 standard errors within 10%", abs((hi - lo) / (3.92 * x.std() / 16) - 1) < 0.1)
+    r = B.ratio(0.92, x)
+    want("ratio: form over exact, low from the high average; the same twice", r == (0.92 / x.mean(), 0.92 / hi, 0.92 / lo) and r == B.ratio(0.92, x))
+    want("ratio: average at or below zero is endless, no draw is none", B.ratio(0.9, np.zeros(5)) == (inf,) * 3 and B.ratio(0.9, np.zeros(0)) is None)
+    # words
+    P, H, L, M_, X = (1, .9, 1.1), (3, 2.1, 4), (.3, .2, .45), (1.4, 1.1, 1.9), (inf, 5, inf)
+    V, W = B.verdict, B.WORD
+    want("words: pass, stop on both sides, between", V([P, P], [P, P], [1, .5]) == "pass" and V([H, X], [P, P], [1, 1]) == "stop" and V([L, L], [P, P], [1, 1]) == "stop")
+    want("words: nets that disagree, one net only, edges", all(V(q, q, [1, 1]) == "between" for q in ([H, L], [P, H], [M_, M_], [P, M_], [(3, 2, 4), H], [(1, .79, 1.1), P], [(1, .9, 1.26), P]))
+         and V([(1, .8, 1.25)] * 2, [P, P], [1, 1]) == "pass")
+    want("words: fewer than half living on one net", V([P, P], [P, P], [1, .49]) == W + "; between" and V([H, H], [H, H], [.4, 1]) == W + "; stop" and V([H, H], [P, H], [.4, 1]) == W + "; between"
+         and V([H, H], [L, L], [.4, .4]) == W + "; between" and V([H, H], [None, H], [0, 1]) == W + "; between")
+    want("late step check", B.step_late(np.arange(32.), np.arange(32.) + 1) and not B.step_late(np.arange(32.), np.arange(32.) + 9))
+    e = np.array([[1., 1], [2, 1]]); bal = np.array([[4., 2], [2, 1], [1, 1]])
+    want("budget", B.budget_miss(e, bal) == 0 and abs(B.budget_miss(e, bal + [[0], [.3], [0]]) - .1) < 1e-12)
+    want("seeds: 1 to 256 on each net once, first 32 again halved", all(sorted(s for K, dt, q, _ in B.jobs() if K == N and dt == B.DT for s in q) == list(range(1, 257)) for N in B.NETS)
+         and [j[1:3] for j in B.jobs()[-2:]] == [(0.01, tuple(range(1, 33)))] * 2)
+    # sealed files and refusals; a made-up directory, no permission file is ever made
+
+    def refused(f):
+        try: f()
+        except SystemExit as e: return str(e).startswith(("refused", "not finished"))
+        return False
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as d:
+        d = Path(d)
+        u = rng.standard_normal((4, 9, 3)) + 1j
+        h = B.seal(d / "a.sealed", program=B.PROGRAM, job="j", u=u)
+        z = B.unseal(d / "a.sealed", "j")
+        want("sealed progress comes back in every bit, closed to others, hash beside it", (z["u"] == u).all() and (d / "a.sealed").stat().st_mode & 0o77 == 0 and h == B.sha(d / "a.sealed") == (d / "a.sealed.sha256").read_text().split()[0])
+        want("sealed file of another job refused", refused(lambda: B.unseal(d / "a.sealed", "k")))
+        none = str(d / "no_such_file")
+        want("no permission file: refused", refused(lambda: B.Permission(none, d)))
+        want("stepping without a permission: refused", refused(lambda: B.cycle(net, u, B.DT, None)) and refused(lambda: B.batch(2.5, B.DT, [1], none)))
+        # saved progress of a batch, with a made-up shuffle in the place of the stepping: no equation, no time
+        true, net, order = B.cycle, B.Net(2.5), rng.permutation(B.Net(2.5).H)
+        B.cycle = lambda n, u, dt, permission, exchange=True: (0.9 * u[:, order] + 0.01, np.ones((2, len(u))))
+        try:
+            a = B.batch(2.5, B.DT, [1, 2], None, cycles=4)
+            B.batch(2.5, B.DT, [1, 2], None, d / "b.sealed", cycles=4, stop=2)
+            b = B.batch(2.5, B.DT, [1, 2], None, d / "b.sealed", cycles=4)
+            want("progress taken up again gives the same bits (made-up shuffle, nothing stepped)", all((a[q] == b[q]).all() for q in a) and (a["bal"][:2] == 4).all() and (a["uv"][-1] == B.minus_uv(a["u"])).all())
+        finally:
+            B.cycle = true
+        # whole score on made-up records, thrown away
+        made = d / "made"; made.mkdir()
+        want("score without records refused", refused(lambda: B.score(made)))
+        for K, dt, seeds, name in B.jobs():
+            g = np.random.default_rng([int(2 * K), seeds[0]])
+            n = len(seeds); uv = np.ones((61, n)) * B.FORM[K] * (1 + 0.1 * g.standard_normal(256)[:n])
+            B.seal(made / name, program=B.PROGRAM, job=repr((K, dt, seeds, B.CYCLES)), done=60, u=0, uv=uv, e=np.ones((61, n)), ex=np.ones((61, n)), bal=np.array([[2.] * n, [1.] * n, [1.] * n]))
+        out = []; B.score(made, out.append)
+        want("score of made-up records equal to the form: pass", out[-1] == "MARK: pass" and len(out) == 11)
+        with open(made / B.jobs()[0][3], "ab") as f: f.write(b"x")
+        want("record changed after sealing: refused", refused(lambda: B.score(made)))
+    return all(done)
+
+
+def timing(n, seconds=8.0):
+    """g: one process; the right-hand side and the arithmetic of a stage on a made-up state at fixed times"""
+    out = {}
+    for K, D in ((2.5, B.BATCH), (3.0, B.BATCH), (2.5, B.HALVED), (3.0, B.HALVED), (2.5, 4), (3.0, 4)):
+        net = B.Net(K); u = state(net, 0.5, np.random.default_rng(n), D)
+        B.rhs(net, u, 0.5); c, s = 0, time.perf_counter()
+        while time.perf_counter() - s < seconds:
+            d = B.rhs(net, u, 0.1 * (c % 20)); B.rates(net, u, 0.5); u + 0.1 * d; 0.1 * d + 0.1 * d; c += 1
+        out[K, D] = (time.perf_counter() - s) / c
+    return out
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["time"]:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(4) as pool:
+            r = list(pool.map(timing, range(4)))
+        w = {q: np.mean([x[q] for x in r]) for q in r[0]}
+        for (K, D), s in w.items():
+            print(f"net {K}, {D:3d} draws at once, 4 processes: {1e3 * s:.2f} ms per call, {1e6 * s / D:.0f} us per draw")
+        calls = int(B.CYCLES * B.CYCLE / B.DT) * 4
+        cpu = {K: 4 * calls * w[K, B.BATCH] + 2 * calls * w[K, B.HALVED] for K in B.NETS}
+        for K in B.NETS:
+            print(f"net {K}: 256 draws {4 * calls * w[K, 64] / 60:.0f} min of one core, 32 draws at half step {2 * calls * w[K, 32] / 60:.0f} min")
+        print(f"whole: {sum(cpu.values()) / 3600:.2f} core hours, about {sum(cpu.values()) / 3600 / 4:.2f} hours on 4 processes (10 jobs on 4: up to {sum(sorted([calls * w[K, 64] for K in B.NETS for _ in range(4)] + [2 * calls * w[K, 32] for K in B.NETS])[-3:]) / 3600:.2f} if they fall badly)")
+        print(f"as the trial of 4 draws would estimate it: {sum(calls * w[K, 4] / 4 * (B.DRAWS + 2 * B.HALVED) for K in B.NETS) / 3600 / 4:.2f} hours")
+    else:
+        raise SystemExit(0 if main() else 1)

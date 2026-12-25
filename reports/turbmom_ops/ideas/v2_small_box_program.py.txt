@@ -1,0 +1,404 @@
+"""The exact equations on the waves and triads of form 1c's small box (reports/turbmom_ops/ideas/v2_small_box_plan.md, part 2).
+Written new; nothing is taken from hst_dns or from the forms' programs (checks.py only compares with the forms).
+
+  du_k/dt = [-S u_y x + 2 S k_x u_y k/k^2 - nu k^2 u] + P_k (-i) sum_{p+q=k} (k.u_q) u_p,     k_y falls at the rate S k_x,
+  the sum over the stored triads (all of the net) and their mirrors; every S t = 2 the net is put back, entering waves zero.
+Only one wave of each pair k, -k is kept; u_{-k} = conj u_k.  Averages count both.
+
+  python box.py run   --permission FILE --out DIR [--procs 4]     every check that needs stepping, the time trial, all draws, the score
+  python box.py score --out DIR                                   the score again, from finished sealed records; steps nothing
+
+NOTHING IS STEPPED WITHOUT THE PERMISSION FILE.  It is JSON: {"models": ["exact_small_box"], "program": sha256 of this file, "out": DIR}.
+It is made by whoever launches, never by this program.  DIR must lie outside every git checkout.  Printed: pass, fail and relative
+numbers, the ratio, its interval, the share of living draws.  Never k, b, -uv or -uv/k; these are only in the sealed files."""
+import argparse, hashlib, json, os, sys, time
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
+from pathlib import Path
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import numpy as np
+from scipy import fft
+
+SHEAR, NU, CYCLE = 1.0, 1 / 20, 2.0
+UNIT = np.array([0.5, 1.0, 1.0])
+NETS = (2.5, 3.0)
+DT, CYCLES, LATE = 0.02, 60, 30                                          # put-backs at S t = 2, 4 ... 120; late: S t = 60, 62 ... 120
+DRAWS, BATCH, HALVED = 256, 64, 32
+DEAD = 1e-3                                                             # of the average start energy, which is 1
+FORM = {2.5: 0.920, 3.0: 0.980}                                         # part 1, fading over all stirrers: the scored one
+FORM_KEPT = {2.5: 0.839, 3.0: 0.919}                                    # kept triads only: reported, no verdict
+RESAMPLES, BOOT_SEED, HOURS = 2000, 0, 3.0
+WORD = "the form lives where the exact equations mostly don't, in this box"
+sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+PROGRAM = sha(__file__)
+
+
+# ---------------------------------------------------------------------------------------------------------------- the net
+class Net:
+    def __init__(self, K):
+        self.K, n = K, [int(K / u + 1e-9) for u in UNIT]
+        full = [l for l in product(*[range(-m, m + 1) for m in n]) if any(l) and ((np.array(l) * UNIT) ** 2).sum() <= K * K + 1e-9]
+        self.half = [l for l in full if l > (0, 0, 0)]                   # first number that isn't zero is positive
+        self.full = self.half + [tuple(-x for x in l) for l in self.half]
+        self.H = H = len(self.half)
+        at = {l: i for i, l in enumerate(self.full)}
+        self.lab = np.array(self.half)
+        self.k0 = self.lab * UNIT
+        self.moving = self.lab[:, 0] != 0                                # k_x not 0
+        # triads k + p + q = 0, one of each mirror pair, those along one line left out (their exchange is zero)
+        tri = set()
+        for i, p in enumerate(self.full):
+            for q in self.full[i + 1:]:
+                r = tuple(-a - b for a, b in zip(p, q))
+                if r in at and np.cross(p, q).any():
+                    x = tuple(sorted((p, q, r)))
+                    tri.add(max(x, tuple(sorted(tuple(-a for a in l) for l in x))))
+        self.triads = sorted(tri)
+        self.tri = np.array([[at[l] for l in x] for x in self.triads])
+        # put-back: the wave now called (a, b, c) was called (a, b + a, c) before
+        shift = int(round(SHEAR * CYCLE * UNIT[0] / UNIT[1]))
+        self.old = np.array([at.get((a, b + shift * a, c), -1) for a, b, c in self.half])
+        assert (self.old < H).all()                                      # a kept wave stays a kept wave: its a doesn't change
+        # grid without folding for the product: more than 3 n points along each direction
+        self.shape = tuple(fft.next_fast_len(3 * m + 1, real=(j == 0)) for j, m in enumerate(n))
+        fill = [(l, at[l]) for l in self.full if l[0] >= 0]
+        nx, ny, nz = self.shape
+        self.nc = nx // 2 + 1
+        flat = lambda l: ((l[1] % ny) * nz + l[2] % nz) * self.nc + l[0]
+        self.fill_to = np.array([flat(l) for l, _ in fill])
+        self.fill_from = np.array([i % H for _, i in fill])
+        self.fill_conj = np.array([i >= H for _, i in fill])
+        self.take = np.array([flat(l) for l in self.half])
+
+    def at(self, t):
+        """wave vectors of the kept half, t since the last put-back"""
+        k = self.k0.copy()
+        k[:, 1] -= SHEAR * t * k[:, 0]
+        return k
+
+
+# ------------------------------------------------------------------------------------------------------------ the equation
+def linear(net, u, t):
+    k = net.at(t)
+    k2 = (k * k).sum(1)
+    uy = u[..., 1]
+    d = (2 * SHEAR * k[:, 0] / k2 * uy)[..., None] * k - (NU * k2)[:, None] * u
+    d[..., 0] -= SHEAR * uy
+    return d
+
+
+PAIRS = ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
+
+
+def triads(net, u, t):
+    """P_k (-i) sum (k.u_q) u_p by a product on a grid, exact for the net.  u [draw, half wave, 3]"""
+    nx, ny, nz = net.shape
+    D, k = len(u), net.at(t)
+    s = np.zeros((D, 3, ny * nz * net.nc), complex)
+    v = np.swapaxes(u, 1, 2)[:, :, net.fill_from]
+    s[:, :, net.fill_to] = np.where(net.fill_conj, v.conj(), v)
+    x = fft.irfftn(s.reshape(D, 3, ny, nz, net.nc), s=(ny, nz, nx), axes=(2, 3, 4), norm="forward", overwrite_x=True)
+    y = np.empty((D, 6, ny, nz, nx))
+    for m, (i, j) in enumerate(PAIRS):
+        np.multiply(x[:, i], x[:, j], out=y[:, m])
+    F = fft.rfftn(y, axes=(2, 3, 4), norm="forward", overwrite_x=True).reshape(D, 6, -1)[:, :, net.take]
+    N = np.zeros((D, 3, net.H), complex)
+    for m, (i, j) in enumerate(PAIRS):
+        N[:, i] += k[:, j] * F[:, m]
+        if i != j:
+            N[:, j] += k[:, i] * F[:, m]
+    N -= ((N * k.T).sum(1) / (k * k).sum(1))[:, None] * k.T
+    return -1j * np.swapaxes(N, 1, 2)
+
+
+def rhs(net, u, t, exchange=True):
+    d = linear(net, u, t)
+    return d + triads(net, u, t) if exchange else d
+
+
+# --------------------------------------------------------------------------------------- averages over the box, per draw
+energy = lambda u: (abs(u) ** 2).sum((-1, -2))                           # half the square, both waves of a pair
+minus_uv = lambda u: -2 * (u[..., 0] * u[..., 1].conj()).real.sum(-1)
+
+
+def rates(net, u, t):
+    """work of the main flow and viscous loss, [2, draw]"""
+    k = net.at(t)
+    return np.stack([SHEAR * minus_uv(u), 2 * NU * ((k * k).sum(1) * (abs(u) ** 2).sum(-1)).sum(-1)])
+
+
+def draw(net, seed):
+    """round, solenoidal, Gaussian, even over |k| <= 2, energy 1 on average.  The waves with |k| <= 2 are the same on both nets and come in the same order"""
+    u = np.zeros((net.H, 3), complex)
+    on = (net.k0 ** 2).sum(1) <= 4 + 1e-9
+    k = net.k0[on]
+    g = np.random.default_rng(seed).standard_normal((on.sum(), 3, 2)) @ np.array([1, 1j]) / np.sqrt(2)
+    g -= ((g * k).sum(1) / (k * k).sum(1))[:, None] * k
+    u[on] = g / np.sqrt(2 * on.sum())                                    # <u u^H> = P/(number of waves, mirrors counted): trace 2 in all
+    return u
+
+
+def put_back(net, u):
+    """returns the state on the net as it was, and the energy that left"""
+    new = np.where((net.old >= 0)[:, None], u[..., net.old, :], 0)
+    return new, energy(u) - energy(new)
+
+
+# ------------------------------------------------------------------------------------------- the only place that steps
+class Permission:
+    """exists only while the file does and names this program and this directory"""
+    def __init__(self, path, out):
+        self.path, self.out = path, out
+        self.check()
+
+    def check(self):
+        try:
+            given = json.loads(Path(self.path).read_text())
+            ok = given["program"] == PROGRAM and "exact_small_box" in given["models"] and Path(given["out"]).resolve() == Path(self.out).resolve()
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            raise SystemExit(f"refused: nothing is stepped without the permission file ({type(e).__name__})") from None
+        if not ok:
+            raise SystemExit("refused: the permission file names another program, model or directory")
+
+
+RK_A, RK_B, RK_C = (0, 1 / 2, 1 / 2, 1), (1 / 6, 1 / 3, 1 / 3, 1 / 6), (0, 1 / 2, 1 / 2, 1)
+
+
+def cycle(net, u, dt, permission, exchange=True):
+    """one S t = 2, fourth-order Runge-Kutta; returns the state before put-back and [work, loss] over it, by the same rule"""
+    if not isinstance(permission, Permission):
+        raise SystemExit("refused: nothing is stepped without the permission file")
+    permission.check()
+    n = int(round(CYCLE / dt))
+    assert abs(n * dt - CYCLE) < 1e-12
+    w = np.zeros((2, len(u)))
+    for i in range(n):
+        d, du, dw = 0, 0, 0
+        for a, b, c in zip(RK_A, RK_B, RK_C):
+            v = u + dt * a * d if a else u
+            t = (i + c) * dt
+            d = rhs(net, v, t, exchange)
+            du, dw = du + b * d, dw + b * rates(net, v, t)
+        u, w = u + dt * du, w + dt * dw
+    return u, w
+
+
+# ------------------------------------------------------------------------------------------------ sealed files, one batch
+def seal(path, **data):
+    """written whole or not at all, readable by the owner of the process only, its hash beside it"""
+    path = Path(path)
+    part = path.with_name(path.name + ".part")
+    with open(os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
+        np.savez(f, **data)
+        f.flush(); os.fsync(f.fileno())
+    h = sha(part)
+    part.replace(path)
+    note = path.with_name(path.name + ".sha256.part")
+    note.write_text(f"{h}  {path.name}  {path.stat().st_size}\n")
+    note.replace(path.with_name(path.name + ".sha256"))
+    return h
+
+
+def unseal(path, job=None):
+    with np.load(path, allow_pickle=False) as z:
+        z = dict(z)
+    if str(z["program"]) != PROGRAM or (job is not None and str(z["job"]) != job):
+        raise SystemExit(f"refused: {Path(path).name} belongs to another program or job")
+    return z
+
+
+def batch(K, dt, seeds, permission, file=None, cycles=CYCLES, stop=None):
+    """all of one batch; progress after every S t = 2 in the sealed file, taken up again if it is there.  Series: value after each put-back, [cycle + 1, draw]"""
+    net, job, first = Net(K), repr((K, dt, tuple(seeds), cycles)), 0
+    if file and Path(file).exists():
+        z = unseal(file, job)
+        u, first, uv, e, ex, bal = z["u"], int(z["done"]), z["uv"], z["e"], z["ex"], z["bal"]
+    else:
+        u = np.array([draw(net, s) for s in seeds])
+        uv, e, ex = (np.zeros((cycles + 1, len(seeds))) for _ in range(3))
+        bal = np.zeros((3, len(seeds)))                                  # work, loss, dropped at put-back
+        uv[0], e[0], ex[0] = minus_uv(u), energy(u), energy(u[:, net.moving])
+    for c in range(first, cycles if stop is None else min(stop, cycles)):
+        u, w = cycle(net, u, dt, permission)
+        if not np.isfinite(u).all():
+            raise SystemExit(f"stopped: net {K}, step {dt}: a draw isn't finite any more")
+        u, gone = put_back(net, u)
+        bal[:2] += w; bal[2] += gone
+        uv[c + 1], e[c + 1], ex[c + 1] = minus_uv(u), energy(u), energy(u[:, net.moving])
+        if file:
+            seal(file, program=PROGRAM, job=job, done=c + 1, u=u, uv=uv, e=e, ex=ex, bal=bal)
+    return dict(u=u, uv=uv, e=e, ex=ex, bal=bal)
+
+
+# --------------------------------------------------------------------------------------------- averages, marks and words
+late_average = lambda uv: uv[LATE:CYCLES + 1].mean(0)                    # S t = 60, 62 ... 120: 31 values
+living = lambda ex, c=CYCLES: ex[c] >= DEAD
+budget_miss = lambda e, bal: abs((e[-1] - e[0] - bal[0] + bal[1] + bal[2]).sum() / bal[0].sum())
+
+
+def bootstrap(x, rng):
+    """95% interval of the average of x, whole draws resampled"""
+    return np.percentile(x[rng.integers(0, len(x), (RESAMPLES, len(x)))].mean(1), (2.5, 97.5))
+
+
+def ratio(form, x):
+    """form over exact: value, low, high.  An exact average at or below zero counts as an endless ratio.  None without draws"""
+    if len(x) == 0:
+        return None
+    lo, hi = bootstrap(x, np.random.default_rng(BOOT_SEED))
+    over = lambda m: form / m if m > 0 else np.inf
+    return over(x.mean()), over(hi), over(lo)
+
+
+def side(r):
+    """+1: whole interval above 2; -1: below 0.5; 0 else"""
+    return 0 if r is None else int(r[1] > 2) - int(r[2] < 0.5)
+
+
+def verdict(all_draws, alive_draws, shares):
+    """ratios (value, low, high) over all and over living draws, share of living draws at S t = 120; one entry per net"""
+    same = lambda rs: abs(sum(map(side, rs))) == len(rs)
+    if min(shares) < 0.5:
+        return WORD + "; " + ("stop" if same([*all_draws, *alive_draws]) else "between")   # both ratios, both nets, one side
+    if all(r[1] >= 0.8 and r[2] <= 1.25 for r in all_draws):
+        return "pass"
+    return "stop" if same(all_draws) else "between"
+
+
+def step_late(x, half):
+    """the average of the same draws at half the step lies in the 95% interval of the average at the full step"""
+    lo, hi = bootstrap(x, np.random.default_rng(BOOT_SEED))
+    return bool(lo <= half.mean() <= hi)
+
+
+def jobs():
+    """(net, step, seeds, file name), equal in computing"""
+    out = [(K, DT, tuple(range(a + 1, a + BATCH + 1)), f"net{K}_seeds{a + 1:03d}.sealed") for K in NETS for a in range(0, DRAWS, BATCH)]
+    return out + [(K, DT / 2, tuple(range(1, HALVED + 1)), f"net{K}_halved.sealed") for K in NETS]
+
+
+def score(out, show=print):
+    """from the finished records only"""
+    z, good = {}, True
+    for K, dt, seeds, name in jobs():
+        f = Path(out) / name
+        if not f.exists():
+            raise SystemExit(f"not finished: {name}")
+        if sha(f) != f.with_name(name + ".sha256").read_text().split()[0]:
+            raise SystemExit(f"refused: {name} isn't the file that was sealed")
+        z[name] = r = unseal(f, repr((K, dt, seeds, CYCLES)))
+        if int(r["done"]) != CYCLES:
+            raise SystemExit(f"not finished: {name}")
+    allr, alive, shares, lines = [], [], [], []
+    for K in NETS:
+        rec = [z[n] for k, dt, _, n in jobs() if k == K and dt == DT]
+        uv, e, ex, bal = (np.concatenate([r[q] for r in rec], 1) for q in ("uv", "e", "ex", "bal"))
+        half = z[f"net{K}_halved.sealed"]
+        x, live = late_average(uv), living(ex)
+        allr.append(ratio(FORM[K], x)); alive.append(ratio(FORM[K], x[live])); shares.append(live.mean())
+        miss = max(budget_miss(e, bal), budget_miss(half["e"], half["bal"]))
+        a, b = miss < 0.01, step_late(x[:HALVED], late_average(half["uv"]))
+        good &= a and b
+        say = lambda r: "no draw" if r is None else "%.3f  (%.3f to %.3f)" % r
+        lines += [f"net {K}: form 1c over exact, all {x.size} draws   {say(allr[-1])}", f"         living draws alone                 {say(alive[-1])}",
+                  f"         kept-triad fading, no verdict      {say(ratio(FORM_KEPT[K], x))}",
+                  f"         living at S t = 60: {living(ex, LATE).mean():.3f}   at S t = 120: {live.mean():.3f}",
+                  f"         energy budget, miss over work: {miss:.1e} {'pass' if a else 'FAIL'} (1%)   step halved, late: {'pass' if b else 'FAIL'}"]
+    for l in lines:
+        show(l)
+    show("MARK: " + (verdict(allr, alive, shares) if good else "none, a check failed"))
+
+
+# ---------------------------------------------------------------------------------------- closed solution without triads
+def linear_solution(net, u0, t):
+    """the known exact answer for one swirl in uniform shear, by hand; no stepping"""
+    k, q = net.k0, net.at(t)
+    kx, kz, y0, y1 = k[:, 0], k[:, 2], k[:, 1], q[:, 1]
+    m = net.moving
+    sk, a = SHEAR * np.where(m, kx, 1), np.sqrt(np.where(m, kx ** 2 + kz ** 2, 1))
+    k02, k2 = (k * k).sum(1), (q * q).sum(1)
+    F = lambda y: y / (2 * a * a * (y * y + a * a)) + np.arctan(y / a) / (2 * a ** 3)
+    i2 = np.where(m, (np.arctan(y0 / a) - np.arctan(y1 / a)) / (sk * a), t / k02)     # integral of 1/k^2, then 1/k^4, then k^2
+    i4 = np.where(m, (F(y0) - F(y1)) / sk, t / k02 ** 2)
+    ik = np.where(m, (kx ** 2 + kz ** 2) * t + (y0 ** 3 - y1 ** 3) / (3 * sk), k02 * t)
+    v0 = u0[..., 1]
+    u = np.stack([u0[..., 0] + SHEAR * k02 * v0 * (2 * kx ** 2 * i4 - i2), v0 * k02 / k2, u0[..., 2] + 2 * SHEAR * kx * kz * k02 * v0 * i4], -1)
+    return u * np.exp(-NU * ik)[:, None]
+
+
+# ------------------------------------------------------------------------------------------------------------------ the run
+def worker(job):
+    K, dt, seeds, name, path, out = job
+    np.seterr(all="ignore")
+    try:
+        batch(K, dt, seeds, Permission(path, out), Path(out) / name)
+        return name, ""
+    except SystemExit as e:
+        return name, str(e)
+    except Exception as e:                                               # never the text: it could carry a value
+        return name, type(e).__name__
+
+
+def before(permission, out, procs):
+    """the plan's checks that need stepping, and the time trial.  Relative numbers only"""
+    ok = True
+
+    def tell(what, value, limit):
+        nonlocal ok
+        good = bool(value < limit)
+        ok &= good
+        print(f"{what}: {value:.1e} {'pass' if good else 'FAIL'} (limit {limit:g})", flush=True)
+    apart = lambda a, b: np.sqrt(energy(a - b) / energy(b)).max()
+    seconds = 0.0
+    for K in NETS:
+        net = Net(K)
+        four = np.array([draw(net, s) for s in range(1, 5)])
+        start = time.perf_counter()
+        batch(K, DT, range(1, 5), permission, cycles=1)
+        seconds += (time.perf_counter() - start) / 4 * CYCLES * (DRAWS + 2 * HALVED)
+        tell(f"net {K}: without triads against the closed solution, S t = 2, worst of 4 draws", apart(cycle(net, four, DT, permission, False)[0], linear_solution(net, four, CYCLE)), 1e-6)
+        u = np.array([draw(net, s) for s in range(1, HALVED + 1)])
+        tell(f"net {K}: step halved, S t = 2, worst of 32 draws", apart(cycle(net, u, DT, permission)[0], cycle(net, u, DT / 2, permission)[0]), 1e-4)
+        f = Path(out) / f"resume_net{K}.sealed"
+        a = batch(K, DT, range(1, 5), permission, cycles=2)
+        if not f.exists():
+            batch(K, DT, range(1, 5), permission, f, cycles=2, stop=1)
+        b = batch(K, DT, range(1, 5), permission, f, cycles=2)
+        tell(f"net {K}: taken up again, numbers that differ in any bit", sum(int((a[q] != b[q]).sum()) for q in a), 1)
+    tell(f"time of the whole over {HOURS:g} hours, {procs} processes", seconds / procs / 3600 / HOURS, 1)
+    return ok
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("what", choices=["run", "score"])
+    p.add_argument("--permission"); p.add_argument("--out", required=True); p.add_argument("--procs", type=int, default=4)
+    a = p.parse_args()
+    out = Path(a.out).resolve()
+    if any((d / ".git").exists() for d in (out, *out.parents)):
+        raise SystemExit("refused: sealed files don't go into a git checkout")
+    if a.what == "score":
+        return score(out)
+    if not a.permission:
+        raise SystemExit("refused: nothing is stepped without the permission file")
+    permission = Permission(a.permission, out)
+    out.mkdir(mode=0o700, parents=True, exist_ok=True)
+    print(f"program {PROGRAM}", flush=True)
+    import checks                                                       # the checks that step nothing come first, in the same log
+    if not checks.main():
+        raise SystemExit("stopped: a check failed before the draws")
+    if not before(permission, out, a.procs):
+        raise SystemExit("stopped: a check failed, or the whole would take over three hours")
+    failed = False
+    with ProcessPoolExecutor(a.procs) as pool:
+        for name, err in pool.map(worker, [(*j, a.permission, str(out)) for j in jobs()]):
+            f = out / (name + ".sha256")
+            print(f"{name}: " + (err or "finished, sha256 " + f.read_text().split()[0]), flush=True)
+            failed |= bool(err)
+    if failed:
+        raise SystemExit("not finished; the same command goes on from the saved progress")
+    score(out)
+
+
+if __name__ == "__main__":
+    main()
