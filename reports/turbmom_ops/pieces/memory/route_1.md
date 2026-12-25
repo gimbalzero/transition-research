@@ -40,3 +40,17 @@ what is shared *moves* the correlation without ending it in one single flow, but
 2. Energy: form (a) gives T, and any T of a real triad conserves. That the averages stay possible isn't shown.
 3. Four functions of the triad's shape (mirror symmetry, round state), solved together. Size of the job: about a minute, by estimate only.
 Predictions of [routes.md](routes.md) for Ko, C1 and C2 stand and will be tested on form (a), not on a repair of (b).
+
+---
+# The weakest point: does an average over many large swirls act as a loss? (written before the number below was computed)
+
+**By hand.** Let a very large swirl have the gradient g, constant over the time in question. In one flow the joint correlation is moved: T becomes exp(t Λ_g) T, Λ_g the exact linear action on waves and amplitudes. Nothing is lost there.
+Averaged over Gaussian g with zero mean: dT/dt grows from the start as t <Λ_g²> T. So everything hangs on the sign of <Λ²> on T.
+- *A scalar on one wave, only moved about* (no pressure, no stretching of amplitudes): Λ = k.g.d/dk, and <Λ²> is spreading in k, proportional to k^-2 d/dk (k^4 d/dk). On a power law k^n it gives n(n+3) times a positive number.
+ **So the average is a loss for -3 < n < 0, a gain for n < -3, and nothing at n = 0 and n = -3.** The sign isn't fixed by averaging. It depends on how T falls off with size.
+- *It isn't forgetting.* Spreading moves correlation to other sizes and shapes; the scalar's total is kept. An additive loss destroys it. The words of the claim survive for one flow, and for the average they must read: *what large swirls do to T is spreading, not ending.*
+- *For three real swirls* both parts, wave vectors and amplitudes, act, and the sign isn't readable by hand.
+
+**Number to compute, fixed now.** T = θσ in the k^(-5/3) range, θ = 1/(sum of k^(2/3)). Effect on the energy handed down: ρ = -F[<Λ²> T] / (F[T] <S:S>), F = flux to small sizes through one size, for straining and for turning gradients apart, each with <S:S> or <W:W> = 1.
+ρ > 0: many large swirls weaken the hand-down, as a loss would. ρ < 0: they strengthen it. **My guess: ρ positive for straining and for turning, turning smaller.** Two grids within 5%, and the total transfer over all sizes must cancel.
+If ρ comes out negative, the older theories have the wrong sign for the largest swirls' part, and a positive loss rate can't stand for them at all.
