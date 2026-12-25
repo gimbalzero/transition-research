@@ -24,3 +24,6 @@ tests only the form. No simulation, no solve of a benchmark flow, no long job. A
 
 **Fields (owner, 2026-12-25): physics and mathematics only.** No seeds from ecology, traffic, earthquakes and the like in this round. If more inventors are added, after the first three cards are tested, they start from: what the exact equations force; symmetry;
 statistical physics of the motions not followed; vortex dynamics; the mathematics of exact and repeating solutions.
+
+**Marks committed before any card was in** (Casimir, [page](marks.md); prior art, Philippa the reader, [page](../../prior_art_reports/round_4_real_motion_before.md)). Decisions of the coordinator: the cost budget of section 4 (30 days, 8 machines) is confirmed. The exact partner runs of 2.4 and 2.5 and every
+wall solve of section 3 are simulations: none starts without the owner's yes, and only for a form that has passed the paper and cost lines. The rotation line 1.7 stays without a mark until its source is judged.
