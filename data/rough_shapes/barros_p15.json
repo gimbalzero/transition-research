@@ -45,15 +45,13 @@
     "ring spectrum E(k) ~ k^P",
     "power per wave vector ~ k^P"
    ],
-   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): only this reading passes the 1 mm test for p15. No reading passes it for p05"
+   "basis": "the source says both 'H = kappa^P' and 'E(kappa) ~ kappa^P'. Chosen by the rule set before the second run (README): only this reading passes the 1 mm test for p15. No reading passes it for p05; alternatives are built with the tile as longest wave"
   },
   {
    "gap": "lowest wavenumber",
    "nominal": "longest wave 15.4 mm",
-   "alternatives": [
-    "one wave per 108 mm tile"
-   ],
-   "basis": "solved with the highest from the total slope and the height below 1 mm (Barros table 2)"
+   "alternatives": [],
+   "basis": "solved with the highest from the total slope and the height below 1 mm (Barros table 2); one wave per tile is dropped for the nominal reading: no solution"
   },
   {
    "gap": "highest wavenumber",
@@ -89,10 +87,8 @@
   {
    "gap": "2 x 2 panel",
    "nominal": "four tiles with their own seeds, then repeated",
-   "alternatives": [
-    "casts repeated along the duct in another order"
-   ],
-   "basis": "four tiles with different phases; 20 casts"
+   "alternatives": [],
+   "basis": "four tiles with different phases; 20 casts; casts in another order are dropped: the same four tiles, the same statistics"
   },
   {
    "gap": "the second wall",
@@ -113,5 +109,6 @@
   "ES": 0.08
  },
  "highpass_um": 1000.0,
- "k_rms_alternative": 30.4
+ "k_rms_alternative": 30.4,
+ "highpass_shape": "unknown in the source; taken sharp, along the scan line"
 }

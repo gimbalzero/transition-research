@@ -36,10 +36,8 @@
   {
    "gap": "is the 2018 map the 2017 map",
    "nominal": "the same map",
-   "alternatives": [
-    "a different filtering of the same scan (not available)"
-   ],
-   "basis": "name, k/delta and plan size agree; not stated in the extract"
+   "alternatives": [],
+   "basis": "name, k/delta and plan size agree; not stated in the extract; another filtering of the scan is dropped: no such map is available"
   },
   {
    "gap": "how S_z,5x5 is cut",

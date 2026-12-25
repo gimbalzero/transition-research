@@ -123,7 +123,27 @@ def g24_stats(z, m):
 def g24():
     f = load("g24")
     m, s = f["map"], f["source_statistics"]
-    print(f"\ng24: random twins, {m['Lx']} H x {m['Ly']} H, dx {m['dx']} H; slope by forward differences on this grid")
+    for grid in f["grids"]:
+        g24_maps(dict(m, Lx=grid["Lx"], Ly=grid["Ly"], dx=grid["Lx"] / grid["nx"]), s, grid)
+    m = dict(m, **{k: f["grids"][0][k] for k in ("Lx", "Ly")}, dx=f["grids"][0]["Lx"] / f["grids"][0]["nx"])
+    print(" alternatives on the Re_tau 750 grid, seed 1: k_rms, k_a, k_md, slope x (no verdict)")
+    for label, kw in [("spectrum per ring", {"spectrum": "ring"}), ("truncated at 3.09 sigma", {"clip_sigma": 3.09}),
+                      ("clamped at 3 sigma", {"clip": "clamp"}), ("spectrum step last", {"last": "spectrum"})]:
+        g = g24_stats(g24_surface(m, 1, **kw)[0], m)
+        print(f"  {label:<34s} {g['k_rms']:.5f}  {g['k_a']:.5f}  {g['k_md']:.5f}  {g['ES']:.3f}")
+    a, b = g24_surface(m, 1)[0], g24_surface(m, 2)[0]
+    shift = np.roll(a, (a.shape[0] // 2, a.shape[1] // 2), (0, 1))
+    print(f"  upper wall shifted by half the plan: built, correlation with the lower {np.corrcoef(a.ravel(), shift.ravel())[0, 1]:+.3f}; "
+          f"independent twin: built, {np.corrcoef(a.ravel(), b.ravel())[0, 1]:+.3f}")
+    print(" what H is: k+ = 0.1 H u_tau / nu in the two rows")
+    for ret in (750.0, 1000.0):
+        print(f"  Re_tau {ret:6.0f}: H from deepest trough {0.1 * ret / (1 - s['k_md']):7.2f}; "
+              f"H from mean height {0.1 * ret:7.2f}")
+
+
+def g24_maps(m, s, grid):
+    print(f"\ng24, Re_tau {grid['Re_tau']}: random twins, {grid['Lx']} H x {grid['Ly']} H, {grid['nx']} x {grid['ny']} points; "
+          "slope by forward differences on this grid")
     for seed in m["seeds"]:
         z, err = g24_surface(m, seed)
         g = g24_stats(z, m)
@@ -135,15 +155,6 @@ def g24():
         line("k_md / H (mean above deepest)", g["k_md"], s["k_md"], rel=0.05, digit=0.001)
         line("effective slope x", g["ES"], s["ES"], rel=0.05, digit=0.01)
         line("effective slope z", g["ES_z"])
-    print(" alternatives, seed 1: k_rms, k_a, k_md, slope x (no verdict)")
-    for label, kw in [("spectrum per ring", {"spectrum": "ring"}), ("truncated at 3.09 sigma", {"clip_sigma": 3.09}),
-                      ("clamped at 3 sigma", {"clip": "clamp"}), ("spectrum step last", {"last": "spectrum"})]:
-        g = g24_stats(g24_surface(m, 1, **kw)[0], m)
-        print(f"  {label:<34s} {g['k_rms']:.5f}  {g['k_a']:.5f}  {g['k_md']:.5f}  {g['ES']:.3f}")
-    print(" what H is: k+ = 0.1 H u_tau / nu in the two rows")
-    for ret in (750.0, 1000.0):
-        print(f"  Re_tau {ret:6.0f}: H from deepest trough {0.1 * ret / (1 - s['k_md']):7.2f}; "
-              f"H from mean height {0.1 * ret:7.2f}")
 
 
 # ---------------------------------------------------------------- Barros
@@ -236,7 +247,11 @@ def barros_build(name, nominal, cuts, fallback):
         cuts[(nominal, s["k_rms"])] = (q1, q2, False)
     for reading in exps:
         if (reading, s["k_rms"]) not in cuts:
-            continue
+            if (reading, s["k_rms"]) not in fallback:
+                print(f"  alternative '{reading}': no solution, dropped")
+                continue
+            cuts = dict(cuts)
+            cuts[(reading, s["k_rms"])] = (*fallback[(reading, s["k_rms"])][:2], False)
         q1, q2, _ = cuts[(reading, s["k_rms"])]
         is_nom = reading == nominal
         band = (q >= q1 * (1 - 1e-9)) & (q <= q2 * (1 + 1e-12))
@@ -263,8 +278,42 @@ def barros_build(name, nominal, cuts, fallback):
             line("flatness", ku, s["Ku"])
             line("k_t, mean of 10 lines 50 mm (um)", kt, s["k_t"], rel=0.10, digit=0.1)
             line("k_t over the whole tile (um)", full)
+            barros_variants(z, s)
         else:
             print(f" alternative '{reading}', one tile: k_a {ka:.2f}  k_t lines {kt:.1f}  Sk {sk:+.3f}  Ku {ku:.2f}  slope {es:.4f}")
+
+
+def barros_variants(z, s):
+    """Alternatives that change the last tile built (seed 4), not the spectrum."""
+    u = z / z.std()
+    h = u + s["Sk"] / 6 * (u**2 - 1) + (s["Ku"] - 3) / 24 * (u**3 - 3 * u)
+    mapped = np.empty(z.size)
+    mapped[np.argsort(z, axis=None)] = np.sort(h, axis=None)
+    mapped = (mapped - mapped.mean()) * s["k_rms"] / mapped.std()
+    ka, _, sk, ku = moments(mapped)
+    print(f"  alternative rank-mapped to Sk, Ku: Sk {sk:+.3f}  Ku {ku:.2f}  k_a {ka:.2f} um")
+    steps = 16.0 * np.round(z / 16.0)
+    ka, rms, sk, ku = moments(steps)
+    print(f"  alternative printed in 16 um steps: k_a {ka:.2f}  k_rms {rms:.2f}  Sk {sk:+.3f} (40 um grid is the printer's)")
+    print(f"  plate datum, offset of the mean plane from 12.5 mm on this tile: crests flush {z.max():.0f} um, "
+          f"troughs flush {-z.min():.0f} um")
+
+
+def barros_other_krms(name, cuts):
+    f = load(name)
+    if "k_rms_alternative" not in f:
+        return
+    krms = f["k_rms_alternative"]
+    n, L, dx, qx, q = barros_grid(f)
+    for reading, e in exponents(f["map"]["P"]).items():
+        if (reading, krms) not in cuts:
+            continue
+        q1, q2, _ = cuts[(reading, krms)]
+        amp = np.where((q >= q1 * (1 - 1e-9)) & (q <= q2 * (1 + 1e-12)), np.where(q > 0, q, 1.0) ** (e / 2), 0.0)
+        ph = np.angle(np.fft.rfft2(np.random.default_rng(f["map"]["tiles_seeds"][0]).standard_normal((n, n))))
+        z = np.fft.irfft2(amp * np.exp(1j * ph), s=(n, n))
+        z *= krms / z.std()
+        print(f"  alternative k_rms {krms} ('{reading}', one tile): k_a {moments(z)[0]:.2f} um (table 24.3)")
 
 
 def barros():
@@ -292,6 +341,7 @@ def barros():
           + ", ".join(f"{r} {int(v)}" for r, v in passes.items()) + ")")
     for n in names:
         barros_build(n, nominal, cuts[n], both[n][1])
+        barros_other_krms(n, cuts[n])
 
 
 # ---------------------------------------------------------------- sand
@@ -443,6 +493,113 @@ def figure4(g):
     return out, ratio
 
 
+def overlap(dx, dy, p, o):
+    """Perram-Wertheim test for two ellipses (semi-axes a, b, angle t)."""
+    (a1, b1, t1), (a2, b2, t2) = p, o
+    d2 = dx * dx + dy * dy
+    if d2 >= (a1 + a2) ** 2:
+        return False
+    if d2 < (b1 + b2) ** 2:
+        return True
+
+    def mat(a, b, t):
+        c, s = math.cos(t), math.sin(t)
+        return a * a * c * c + b * b * s * s, (a * a - b * b) * c * s, a * a * s * s + b * b * c * c
+
+    m1, m2 = mat(*p), mat(*o)
+
+    def val(lam):
+        xx, xy, yy = (lam * v + (1 - lam) * u for u, v in zip(m1, m2))
+        return lam * (1 - lam) * (yy * dx * dx - 2 * xy * dx * dy + xx * dy * dy) / (xx * yy - xy * xy)
+
+    lo, hi = 0.0, 1.0
+    for _ in range(30):
+        l, r = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        vl, vr = val(l), val(r)
+        if max(vl, vr) >= 1.0:
+            return False
+        lo, hi = (l, hi) if vl < vr else (lo, r)
+    return True
+
+
+def rsa_shapes(L, coverage, seed, draw):
+    """Random sequential adsorption of unlike or elongated grains; draw(rng) gives (a, b, angle)."""
+    rng = np.random.default_rng(seed)
+    nb = int(L / 1.7)
+    bw = L / nb
+    buckets = [[] for _ in range(nb * nb)]
+    grains, area = [], 0.0
+    shape = draw(rng)
+    for _ in range(3_000_000):
+        if area >= coverage * L * L:
+            break
+        x, y = rng.random(2) * L
+        i, j = int(x / bw) % nb, int(y / bw) % nb
+        clash = any(overlap((u - x + L / 2) % L - L / 2, (v - y + L / 2) % L - L / 2, shape, o)
+                    for di in (-1, 0, 1) for dj in (-1, 0, 1)
+                    for u, v, o in buckets[((i + di) % nb) * nb + (j + dj) % nb])
+        if not clash:
+            buckets[i * nb + j].append((x, y, shape))
+            grains.append((x, y, shape))
+            area += math.pi * shape[0] * shape[1]
+            shape = draw(rng)
+    return grains, area / L**2
+
+
+def shapes_map(grains, L, dx=0.05):
+    """Envelope of ellipsoids of height 2b resting on the wall."""
+    n = round(L / dx)
+    h = L / n
+    z = np.zeros((n, n))
+    for x, y, (a, b, t) in grains:
+        off = np.arange(-int(a / h) - 1, int(a / h) + 3)
+        ii, jj = int(x / h) + off, int(y / h) + off
+        du, dv = (ii * h - x)[:, None], (jj * h - y)[None, :]
+        u = du * math.cos(t) + dv * math.sin(t)
+        v = -du * math.sin(t) + dv * math.cos(t)
+        r2 = (u / a) ** 2 + (v / b) ** 2
+        top = np.where(r2 < 1, b + b * np.sqrt(np.maximum(1 - r2, 0.0)), 0.0)
+        ix = np.ix_(ii % n, jj % n)
+        z[ix] = np.maximum(z[ix], top)
+    return z
+
+
+def sand_alternatives(f, areas, ratio, cov):
+    L = f["layer"]["tile_k"]
+    print(" alternatives, seed 1: coverage, envelope mean, S_q, skewness, slope (no verdict)")
+
+    def show(label, got, z):
+        _, rms, sk, _ = moments(z)
+        print(f"  {label:<34s} {got:.3f}  {z.mean():.3f}  {rms:.3f}  {sk:+.3f}  {slope_fd(z, L / z.shape[0], 0):.3f}")
+
+    for label, v in [("Figure 4, clear only", areas[("frame_px", "clear")]),
+                     ("Figure 4, inner, clear only", areas[("inner_frame_px", "clear")]),
+                     ("Figure 4, inner, clear and dim", areas[("inner_frame_px", "dim")])]:
+        pts = rsa(L, v, 1)
+        show(label, len(pts) * np.pi / 4 / L**2, sphere_map(pts, L))
+    for label, r in [(f"spheroid a/b {ratio:.2f} (Figure 4)", ratio), ("spheroid a/b 1.43", 1.43), ("spheroid a/b 1.56", 1.56)]:
+        grains, got = rsa_shapes(L, cov, 1, lambda rng: (0.5 * r, 0.5, rng.random() * math.pi))
+        show(label, got, shapes_map(grains, L))
+
+    def sphere(rng):
+        d = rng.uniform(0.975, 1.025)
+        return d / 2, d / 2, 0.0
+
+    grains, got = rsa_shapes(L, cov, 1, sphere)
+    show("size 0.975 to 1.025 k", got, shapes_map(grains, L))
+    print("  lacquer or capillary fillet: the envelope map (no overhang) used for the statistics above IS this surface")
+    print("  lacquer film of thickness t: dropped, no value of t exists")
+    print("  wrapping at the grain centres: spacing around the pipe differs by 0.5 k / r, "
+          + ", ".join(f"{50 / rk:.2f}%" for rk in (15.0, 30.6, 60.0, 126.0, 252.0)))
+    print(" Table 1 pipes (k mm, d mm, printed r/k): d / 2k, and the trend of d with k at each tube size")
+    for tube, rows in f["table1"].items():
+        k = np.array([r[0] for r in rows])
+        d = np.array([r[1] for r in rows])
+        slope = float(np.polyfit(k, d, 1)[0])
+        print(f"  {tube} mm tube: " + "  ".join(f"{a}/{b}: {b / (2 * a):.1f} ({c})" for a, b, c in rows))
+        print(f"    radius lost per unit of k: {-slope / 2:.2f}; solid grain volume alone gives {2 / 3 * cov:.2f} at coverage {cov:.3f}")
+
+
 def sand():
     f = load("sand")
     m = f["layer"]
@@ -458,13 +615,13 @@ def sand():
     cases = [(f"nominal (rsa), seed {sd}", "rsa", cov, sd) for sd in m["seeds"]]
     cases.append(("alternative 0.547, seed 1", "rsa", 0.547, 1))
     cases.append(("alternative dense 0.82, seed 1", "shaken", 0.82, 1))
-    for label, how, cov, seed in cases:
-        pts = rsa(L, cov, seed) if how == "rsa" else shaken(L, cov, seed, m["mc_sweeps"])
+    for label, how, target, seed in cases:
+        pts = rsa(L, target, seed) if how == "rsa" else shaken(L, target, seed, m["mc_sweeps"])
         got = len(pts) * np.pi / 4 / L**2
         z = sphere_map(pts, L)
         ka, rms, sk, ku = moments(z)
         print(f" {label}: {len(pts)} grains")
-        line("coverage", got, cov, absolute=0.01)
+        line("coverage", got, target, absolute=0.01, note="target")
         line("smallest centre distance / k", min_gap(pts, L), note="must be >= 1")
         line("grain tops above wall / k", float(z.max()), 1.0, note="built in")
         line("solid volume per wall area / k", len(pts) * np.pi / 6 / L**2, note="shift of the wall if r was weighed after coating")
@@ -473,11 +630,12 @@ def sand():
         line("envelope S_q / k", rms)
         line("envelope skewness", sk)
         line("envelope slope x", slope_fd(z, L / z.shape[0], 0))
-    print(" pipes: wall radius r/k, grains around one circumference at the nominal coverage, shift of r if weighed after coating")
+    print(" pipes: r/k, circumference, and the radius of the wall under the grains (nominal: r weighed after coating)")
     h = cov * 2 / 3
     for rk in (15.0, 30.6, 60.0, 126.0, 252.0):
         print(f"  r/k {rk:6.1f}: circumference {2 * np.pi * rk:8.1f} k = {2 * np.pi * rk / L:6.2f} tiles; "
-              f"wall at {rk + h:7.3f} k instead of {rk:.1f} ({100 * h / rk:.2f} %)")
+              f"wall at {rk + h:7.3f} k (weighed before coating: {rk:.1f} k)")
+    sand_alternatives(f, areas, ratio, cov)
 
 
 def main():

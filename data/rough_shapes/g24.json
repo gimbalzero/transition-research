@@ -8,9 +8,6 @@
  "bulk": "U_b = Q per unit width and half channel / (H - k_md)",
  "height": "k = k99 = 0.1 H",
  "map": {
-  "Lx": 4.0,
-  "Ly": 2.0,
-  "dx": 0.01,
   "k_rms": 0.02,
   "lambda_max": 0.8,
   "lambda_min": 0.08,
@@ -69,11 +66,9 @@
   },
   {
    "gap": "plan size",
-   "nominal": "4 H x 2 H",
-   "alternatives": [
-    "8 H x 4 H (the source's largest runs)"
-   ],
-   "basis": "source: 4 H x 2 H at Re_tau 750; size at 1000 not in the extract"
+   "nominal": "4 x 2 H at Re_tau 750, 3 x 1 H at 1000",
+   "alternatives": [],
+   "basis": "the source (sources.md 7.2)"
   },
   {
    "gap": "map and seed",
@@ -83,9 +78,9 @@
   },
   {
    "gap": "grid",
-   "nominal": "dx = 0.01 H",
+   "nominal": "640 x 320 and 720 x 240 points",
    "alternatives": [],
-   "basis": "about 8 points per shortest wavelength"
+   "basis": "the source (sources.md 7.2)"
   },
   {
    "gap": "the second wall",
@@ -95,6 +90,22 @@
     "for random twins: an independent realisation (next seed)"
    ],
    "basis": "both walls rough; how the two relate is not stated (sources.md section 6.5)"
+  }
+ ],
+ "grids": [
+  {
+   "Re_tau": 750,
+   "Lx": 4.0,
+   "Ly": 2.0,
+   "nx": 640,
+   "ny": 320
+  },
+  {
+   "Re_tau": 1000,
+   "Lx": 3.0,
+   "Ly": 1.0,
+   "nx": 720,
+   "ny": 240
   }
  ]
 }
