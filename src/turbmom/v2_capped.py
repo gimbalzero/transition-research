@@ -76,7 +76,7 @@ class Capped(Kept):
     """twin=True also carries a correlation with the same averages but never capped, for the share"""
     def __init__(self, ages, twin=False):
         super().__init__(ages)
-        self.twin, self.share, self.top, self.size = twin, [], 0.0, 0.0
+        self.twin, self.share, self.top, self.size, self.leak = twin, [], 0.0, 0.0, 0.0
 
     def begin(self, box, dt):
         super().begin(box, dt)
@@ -126,7 +126,10 @@ class Capped(Kept):
             size = lambda x: np.linalg.norm(x, axis=(1, 2)).sum()
             x, y = part(I), part(self.dt * (new + self.legs(proj(k)[None] + 0j, self.free.sum(0)[None])[0]))
             self.last_share = size(x - y) / max(size(y), 1e-300)
-        return self.box.receive(B, I)
+        N = self.box.receive(B, I)
+        e = np.einsum("waa->w", N).real
+        self.leak = max(self.leak, abs(e.sum()) / max(abs(e).sum(), 1e-300))  # energy the exchange makes
+        return N
 
     def advance(self, R, k, kmid, dt):
         """called after exchange(R, k) with the same R: the cap found there is kept, then everything ages by one step"""
@@ -167,13 +170,16 @@ def run(save="default", K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, s
     """test 2b's flow (validation/turbmom_v2_alive_shear.py, claude/piece-wall): round start, shear S = 1, net put back every S t = 2.
     Everything is saved after each S t = 2 and taken up again from there, unless save=None; stop: leave after that many cycles.
     every: a swirl is faded by every stirrer in the box, as the form is written, not only where the third wave is in the box too.
-    Returns rows (S t, uu, vv, ww, uv, viscous loss, energy dropped), lowest eigenvalue over the mean energy per wave, share per step, largest M before it is held, a note"""
+    Returns rows (S t, uu, vv, ww, uv, viscous loss, energy dropped), lowest eigenvalue over the mean energy per wave, share per step, (largest M before it is held, largest energy error of the exchange), a note"""
     k, tri, m = net(K)
     b = Box(k, tri, nu, 1.0)
     b.every = every
     f = form or Capped(int(round(memory / dt)), twin=True)
     f.begin(b, dt)
     names = [n for n in ("T", "S", "free") if hasattr(f, n)]
+    for x in ("share", "top", "size", "leak"):
+        if not hasattr(f, x):
+            setattr(f, x, [] if x == "share" else 0.0)                    # a form without a cap
     n = int(round(2 / dt))
     R = proj(k) * ((k * k).sum(1) <= 4 + 1e-9)[:, None, None] + 0j
     R *= 2 * E0 / np.trace(R, axis1=1, axis2=2).real.sum()
@@ -185,7 +191,7 @@ def run(save="default", K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, s
         with np.load(save) as z:
             assert np.array_equal(z["key"], key), "saved progress belongs to another case"
             R, rows, low, dropped, at = z["R"], [tuple(x) for x in z["rows"]], float(z["low"]), float(z["dropped"]), int(z["at"])
-            f.first, f.share, f.top, f.size = False, list(z["share"]), float(z["top"]), float(z["size"])
+            f.first, f.share, f.top, f.size, f.leak = False, list(z["share"]), float(z["top"]), float(z["size"]), float(z["leak"])
             for x in names:
                 setattr(f, x, z[x])
     while at < (cycles if stop is None else min(stop, cycles)):
@@ -195,13 +201,13 @@ def run(save="default", K=2.5, nu=0.01, dt=0.05, memory=10, E0=0.1, cycles=20, s
             rows.append((at * 2 + i * dt, *q, R[:, 0, 1].sum().real, nu * (k2 * np.einsum("waa->w", R).real).sum(), dropped))
             R, _ = step(b, f, R, i * dt, dt)
             if not np.isfinite(R).all() or abs(R).max() > 1e4:
-                return np.array(rows), low, np.array(f.share), f.size, "blew up at S t = %.2f" % (at * 2 + i * dt)
+                return np.array(rows), low, np.array(f.share), (f.size, f.leak), "blew up at S t = %.2f" % (at * 2 + i * dt)
         e = np.einsum("waa->", R).real / 2
         R = np.where(m["wave"][:, None, None] >= 0, R[m["wave"]], 0)
         dropped += e - np.einsum("waa->", R).real / 2
         f.remap(m)
         at += 1
         if save:
-            np.savez(save + ".new.npz", key=key, R=R, rows=np.array(rows), low=low, dropped=dropped, at=at, share=np.array(f.share), top=f.top, size=f.size, **{x: getattr(f, x) for x in names})
+            np.savez(save + ".new.npz", key=key, R=R, rows=np.array(rows), low=low, dropped=dropped, at=at, share=np.array(f.share), top=f.top, size=f.size, leak=f.leak, **{x: getattr(f, x) for x in names})
             os.replace(save + ".new.npz", save)
-    return np.array(rows), low, np.array(f.share), f.size, note
+    return np.array(rows), low, np.array(f.share), (f.size, f.leak), note

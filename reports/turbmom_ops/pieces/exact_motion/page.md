@@ -257,3 +257,27 @@ Class and run: `src/turbmom/v2_capped.py`. Checks: `validation/turbmom_v2_exact_
   *Prediction:* K1 holds; alive 50%; share again 15 to 40%.
 - The run without exchange, which B1 needs, goes with each.
 - Script: `validation/turbmom_v2_exact_motion_alive.py`. Progress is saved by default.
+
+## Form 1c: one choice instead of two (by hand, unjudged; pushed before any number)
+The judge found that form 1b first fixes which survivors are allowed and only then takes the least-moving map to them. The other reading was built by the judge as a check, with shares seen for four cases (2.9, 9, 18 and 9%). **I take it up because it needs one choice fewer, not for its share.**
+
+**In one sentence.** *What survives of a swirl's earlier motion is changed as little as possible in energy, so that no more of it is left than there is motion now.*
+
+**The map.** S = survivors, R = averages now. Moving S by M costs the energy tr (1 - M) S (1 - M)^H. Least cost with M S M^H <= R. With a multiplier Λ >= 0 for the demand:
+ M = (1 + Λ)^-1, Λ (R - M S M) = 0, or as one problem **M minimises tr(S M) + tr(R M^-1) over 0 < M <= 1.** It is convex, so there is one least value; for full-range R or S there is one M.
+- **M <= 1 and M = M^H >= 0 come out,** they aren't put in. No amplification, and what is cut is cut on both sides.
+- **Any matrix size.** Let F be an orthonormal basis of the directions that are cut, S_F = F^H S F, R_F = F^H R F. Then
+ **M = 1 - F (1 - T) F^H, T S_F T = R_F, T = S_F^-1/2 (S_F^1/2 R_F S_F^1/2)^1/2 S_F^-1/2.**
+ For *one* direction f: M = 1 - (1 - t) f f^H, t² = (f.R f)/(f.S f): the amplitude along f is brought down to the one that is there. Which directions: the ones where this moves the most energy. For 2 x 2 that is one root for t; for larger matrices F has no closed form that I know, and the convex problem has to be solved. *So
+ between walls there is a definition and a formula given F, not yet a fast program.* For comparison, form 1b for any size, without an inverse of S: with S_c = B B^H, M = B (B^H S B)^-1/2 B^H.
+- **An empty direction, R f = 0.** Then M f = 0, whatever S is. If S f isn't zero the problem gives that by itself. If S f = 0 too, the problem leaves M f open; then the exact statement decides: every three-swirl correlation with a motion that isn't there is zero, so M f = 0. *Nothing survived along f but there is motion now* (S f = 0, R f not):
+ M f = f. When f runs empty, |M f| falls as the root of the energy left. What isn't settled: S and R along f going to zero together with S <= R. Then M f = f up to the end and jumps.
+- **Without a step.** One contact, S f = R f, f a unit vector, y = f.(D - dR/dt) f/(f.R f): m = (y/2) f f^H, in place of form 1b's m S + S m. At birth S = R and all directions are in contact: m is the least positive one, tr(m R m) smallest, with m R + R m >= D - dR/dt.
+- *Kept from 1b, same proofs:* energy (one M per wave on every leg, conjugate for the mirror wave), uniform carrying, linear motion alone untouched, steady round turbulence untouched. *Kept limits:* pairs of times only; linear motion isn't exact where it acts; it acts from birth on.
+- **Choices left:** energy as the measure of change; and, as before, that the inequality is used with Kaneda's G.
+
+**Test 4a, the map** (`validation/turbmom_v2_exact_motion_joint.py`, class in `src/turbmom/v2_joint.py`): a1 the conditions above, 1e-8, on states with energies spread over 10 and 10^6; a2 never more energy moved than in form 1b; a3 the any-size formula against a general solver, sizes 2, 3, 6, 1e-5; a4 the root law near empty;
+a5 the equation without a step, the miss halves with the step.
+**Test 4b, the box:** all 21 cases of test 2b at steps 0.1 and 0.05, marks M1 (lowest eigenvalue), M2 (energy, 1e-12) and M3 as they stand, one map per mirror pair, M1 read at step 0.05 where test 2c showed the coarse step to be at fault (one-component 0/10 and 3/10, largest waves 1/3). The share is reported beside form 1b's; **it is no mark and no reason.**
+**Test 4c, the alive test:** the two cases of test 3, marks K1 to K4 as they stand.
+*Prediction:* 4a holds; M1, M2 and M3 hold, shares below form 1b's with strong turning; in 4c K1 holds and the word is the same as form 1b's.
