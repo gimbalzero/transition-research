@@ -1,0 +1,11 @@
+stirring wave 0.04: loss without shared terms 0.6607, with them 1.11e-03
+stirring wave 0.02: loss without shared terms 0.6609, with them 2.79e-04
+stirring wave 0.01: loss without shared terms 0.6610, with them 6.98e-05
+(1) carrying: with shared terms it falls as m^2.00, asked at least 1.9: holds
+(2) turning by a large swirl, over straining: 2e-01: FAILS
+    added afterwards: turned by an observer instead, over straining: 3e-11
+(3) straining moves the source, rate over gradient 1.48: holds
+source over the sum of its parts, one side   0% longer: 1.3e-16
+source over the sum of its parts, one side   1% longer: 1.1e-02
+source over the sum of its parts, one side  10% longer: 9.9e-02
+(4) source zero for three equal sizes: holds
