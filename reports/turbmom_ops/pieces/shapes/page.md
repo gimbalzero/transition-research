@@ -3,6 +3,16 @@
 Paper, unjudged. **The predictions in part 6 were pushed before their program was written.** Nothing is fitted; no flow is solved.
 **What I have seen:** SPEC section 9 prints old errors of standard models and of version 1 on the free-shear rows, and I read it. Nothing below uses them. Target values: not opened.
 
+> **Judge on 1269d039** (`judge/version2_shapes_first_page_derivation.md`, coordinator's branch): **part 2, E1 to E4, the theorem of part 10, V and the seventh form in part 12: SOUND WITH LIMITS. The "Answer" on S in part 5, the use of the theorem against A with A^H, and S in part 12: UNSOUND.** Corrected below.
+> Parts 13 and later aren't judged. **May be said:**
+> - "At constant density and without viscosity, two swirls make no vorticity where neither has any. The seventh form does, as a rate; its effect on any flow is unknown."
+> - "A bounded memory, acting with its adjoint, that keeps every region vorticity-free regardless of the state is one number. A memory that depends on the stirrers escapes; V does, and fails two other demands."
+> - "Any exchange built from these operators can be written for every listed shape without a shape-specific term. Whether it is right is open."
+> - "If an isolated, attracting self-similar state exists, a random start fades from S at the tabulated powers, under the stated scaling."
+>
+> **Limits:** E3 binds the *rate*, not a memory over a finite lag. With turning or mean flow the *absolute* mean vorticity must be zero there. E2 needs averages that don't vary along the stream; distance^-4 is for a plane layer. The seventh form's outside vorticity is large against the local
+> motion but only 0.4 to 0.8% of the inside value at y = 2. Jets and layers rest on stretching, which is not a rigid motion.
+
 ## 1. The problem in one sentence
 Find one equation for the mean flow U and the two-point average R, written without coordinates, whose solutions with the symmetry of a pipe, ring, bend, open surface, jet, wake or mixing layer are those flows, with no term added for any of them.
 
@@ -51,7 +61,7 @@ Two consequences I didn't expect:
 - E4. R doesn't say in how much of the time the fluid is turbulent. Patches filling a share g of the space with the same R have a true loss g^(-1/2) times that of an even fill. No equation in R alone can know this. Its size in the bulk of a layer is unknown; at the edge it is not small.
 
 **The spreading rate: fixed or remembered?** Two exact facts and one argument.
-- The impulse of the large, slow variations of the layer is conserved (all exchange is a divergence). It is conserved in the seventh form too if the memory leaves uniform motion alone, h ~ k².
+- The impulse of the large, slow variations of the layer is conserved (all exchange is a divergence). It is conserved in the seventh form too, since its memory leaves uniform motion alone up to order k (see check 4).
 - Let u_s ~ δ^-p (δ width, u_s speed). A random start leaves impulse J² per area (plane) or length (round), or spanwise-coherent rolls J² per length. Its share compared with the layer's own swirls falls as
 
 | | p | random start, amplitude | effect on S (square) | spanwise rolls: effect on S |
@@ -62,8 +72,8 @@ Two consequences I didn't expect:
 
 - Disturbances from outside whose speed at size l falls as l^-q: forgotten if q > p, **kept for ever at q = p**, growing if q < p. A background with q = 3/2 (Saffman) dies out in the plane wake and wins in the round one.
 
-**Answer.** *The equation fixes S up to a separate set of values, except on the line q = p, where S depends on the start without end.* Whether that set has one member is open: only a solution can say. The argument assumes that the self-similar state attracts. It is a
-scaling argument, known in kind for decaying turbulence (Saffman) and mixing fronts. **Consequence for scoring:** one number per free flow is what an equation of this family gives, and scatter between experiments that comes from long-lived rolls can't be predicted without their start.
+**Answer (reworded after the ruling).** *Whether the equation fixes S is open.* If an isolated, attracting self-similar state exists, a random start uncorrelated with the layer fades from S at the powers above. At q = p the start stays; at q < p the background wins and the flow has no lasting S of its own. Withdrawn: "fixed up to a
+separate set of values". It is a scaling argument, known in kind for decaying turbulence (Saffman) and mixing fronts. **If such a state exists,** scatter between experiments that comes from long-lived rolls can't be predicted without their start.
 
 ## 6. Checks, fixed now (program afterwards; `validation/turbmom_v2_shapes.py`)
 1. Exchange from draws = exchange from triad labels, on a small made-up system with a symmetry: within 1e-12. Energy zero within 1e-12.
@@ -90,7 +100,7 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_shapes.py`.
 | 1. Draws from R = triad labels; energy | holds, below 1e-12, with a non-symmetric memory operator |
 | 2. Bend: 1/r terms, streaks, wall condition; pipe streaks | hold exactly |
 | 3. **Edge** | **the objection stands, far beyond the 1% line:** in a region without vorticity the seventh form's loss has vorticity of 0.57 to 0.91 times (wave number x its own size) at y = 2, three waves, 24 and 36 points alike. Control: B(a,v) below 1e-6 at 36 points; at 24 it was not |
-| 4. Uniform motion | **prediction half wrong:** abs(h v) falls as k² only for mirror-symmetric stirring, as **k** for lopsided stirring (a sheared layer is lopsided). The work <v, h v> falls as k² in both |
+| 4. Uniform motion | **FAILED** (frozen: k² without condition): abs(h v) falls as k² only for mirror-symmetric stirring, as **k** for lopsided stirring (a sheared layer is lopsided). The work <v, h v> falls as k² in both |
 | 5. Exponents | as in part 5 (width growing as x, x^(1/2), x^(1/3)) |
 
 Check 3 uses made-up swirls: it shows that the effect is there and not small as a ratio. Its effect on S is unknown. Check 4 doesn't change part 5: the exchange is a divergence, so memory = 1 + O(k) on uniform motion still leaves the impulse at k = 0 alone.
@@ -110,7 +120,7 @@ One number for all sizes can't be right: small swirls must forget faster than la
   vorticity. Its fading h = C^H C does not, so the fading has to be built differently.
 - Accept vorticity made from nothing at the edge, and show that it is small in a solved layer. Not shown.
 
-**For the other pieces.** The construction that *guarantees* possible averages (A with its partner A^H) is the one that fails at an edge. The one without that guarantee can pass. This is a second reason, besides shear, why pieces 1 and 2 pull against each other.
+**Withdrawn after the ruling:** that the guarantee of possible averages and a still edge exclude each other. V in part 12 has both. The theorem binds only a memory that ignores the stirrers.
 For piece 1: a demand on any memory principle: *still fluid stays still; what has no vorticity gets none by forgetting.*
 
 ## 11. Next, three routes that differ in their claim
@@ -125,15 +135,14 @@ Two fadings that see the stirrer a only through vorticity (w_a = curl a):
 
 | Demand (no fading where the exact motion has none) | seventh form | V | S |
 |---|---|---|---|
-| Still fluid stays free of vorticity, for A **and** its partner | **no** | **yes:** w_a x v is zero where w_a is, and C is antisymmetric, so h = C^H C keeps both sets | the rate yes; its return to a velocity reaches everywhere, so h = C^H C **no** |
+| Still fluid stays free of vorticity, for A **and** its partner | **no** | **yes:** w_a x v is zero where w_a is, and C is antisymmetric, so h = C^H C keeps both sets | **no**, not even before the square (judge; part 13) |
 | Streaks don't fade streaks | yes | **no** | yes |
 | Uniform motion isn't faded by eddies | yes | **no**: it counts small eddies being carried as forgetting | yes |
 | Uniform motion fades no eddy | yes | yes | yes |
 | Turning a plane eddy in its own plane | **no** | yes | yes |
 
 - V shows that the claim of part 10 has a real way out: energy, possible averages and a still edge can go together. But V as written fails two exact demands. Its loss also grows without end with the smallest swirls: about p^(2/3) at wave p in an endless range, by estimate.
-- S has the right zeros, also the plane turning that the seventh form and Kaneda's theory miss. It fails only through the square C^H C.
-- **Next:** S in a form where the triple correlation fades (route b), so that no partner is needed. Then the open question is the guarantee of possible averages, which is Celeste's. Not tried: whether S keeps the right constant in a box; that is a test for Astrid.
+- S is dropped as a form: it makes vorticity in still fluid. Withdrawn: "has the right zeros" and "fails only through the square".
 
 ## 13. Without a partner: what is left (2026-12-25; tests fixed and pushed before their program)
 **Correction to part 12.** S doesn't keep still fluid still, partner or not. Its rate of change of vorticity is zero there, but it isn't divergence-free by itself: only together with being carried is it. Making it so adds a gradient that reaches everywhere.
@@ -208,3 +217,32 @@ Two exact demands on every solution. They need only that the exchange makes no e
 - Energy, thin layer: production = ½∫f³ η dη, loss = production + ∫f (turbulent energy) η dη.
 
 **What this means for joining.** Only the wakes fit the form "one memory curve and conserving triads per wave". Jets and spatial mixing layers (4 of the 5 rows) need the exchange written with draws or in space. Pieces 1 and 2 should state their result as operators on fields, not as a table of waves.
+
+## 15. A memory that depends on the stirrers: which one has all the zeros? (tests fixed and pushed before their program; unjudged)
+**The question** (from the ruling): keep V's clean edge without fading streaks or uniform motion, or show that nothing can.
+
+**Step 1: where the clean edge comes from.** Let C[a]v = N X_a v, where X_a is a local expression with a factor curl a (or its derivatives), and N any operator, local or not. Then h v = P X_a^H N^H N X_a v. The last thing that acts before P is X_a^H, and it is zero wherever curl a is. So **h v has no
+vorticity there, whatever N and v are.** N is free. Neither V nor part 13 used that freedom.
+
+**Step 2: what the zeros demand of X.** One wave p of the stirrer, one wave k of the swirl.
+- *Streaks fade no motion that doesn't vary along them:* a parallel to the streaks, p and k across. So X must vanish whenever a·k = 0.
+- *Built from curl a = i p x a:* a·k alone isn't. But curl curl a = p² a is. **The lowest term with both is p² (a·k), that is (∇²a·∇) v.**
+- *Uniform a:* zero, p² = 0. *Uniform v:* zero, k = 0. *Rigid turning and any uniform gradient of a:* zero, since ∇²a = 0.
+- *Units:* a rate needs two inverse lengths. Taken from k they spoil uniform v; taken from p they spoil the edge. **Only the result, q = k + p, is left: N = (-∇²)^-1.**
+
+**Form W:** C[a]v = ∇^-2 [ (∇²a·∇) v ], h_s = (1/2) ∫_0^s dr E[ C[A_r a]^H C[A_r a] ], put where the seventh form has its pressure fading. In words: *a swirl loses its grip through what a stirrer does unevenly across it. What the stirrer does evenly, carrying, turning or stretching all alike, costs nothing.*
+- Kept from the seventh form: energy, possible averages, closure in R, no number.
+- Orders of size: stirrers much larger than the swirl count as (their gradient) x (size ratio); much smaller ones as a·k. Both sums converge in an endless range.
+- **Choices:** the lowest order (factors of p²/q² could follow); N on each Cartesian component, not after P; its wall condition is open. The form follows from the zeros, not from a derivation of what memory is. That is its weak side.
+- "What is shared costs nothing" is Astrid's and Celeste's claim for a uniform gradient. Here it comes out of the edge and the streaks.
+- Relative: the fifth form's size change is the commutator of size with a·∇; (∇²a·∇) v is one of the two parts of the commutator with ∇². Prior art not searched.
+
+**Memory on the other leg** (Ada's question). Terms like <N(t) N(s)^H> G(t,s)^H, as in Kraichnan's and Kaneda's theories: one leg is the product itself, the other is moved by G. No adjoint of G falls on the product. So only G itself must keep still fluid still. In Kraichnan's theory it does: its loss is made of B, G and R only. With the
+seventh form's h inside G it doesn't. With W it does.
+
+**Tests** (`validation/turbmom_v2_even_stirring.py`; the layer of check 3, same swirls, 36 and 48 points):
+- W1. Edge: vorticity of h v outside over |k| |h v| there **below 1e-6**, against 0.57 to 0.91 for the seventh form. Also for the whole exchange to first order in the fading, against its size outside.
+- W2. By algebra: zero for streak on streak, streak on cross-flow, uniform a, uniform v, turning, uniform strain. Not zero for a general pair.
+- W3. Uniform motion with lopsided stirrers: |h v| falls at least as k (slope above 0.95).
+- W4. In an endless range (E ~ p^(-5/3), stirrers frozen): the sum over p converges at both ends, two cut-offs within 1%.
+If W1 or W2 fails, the form is dropped. **No Kolmogorov constant is computed here;** that is for Astrid's program and somebody other than me.
