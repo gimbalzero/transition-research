@@ -1,0 +1,78 @@
+"""Severin: Tancred B and C. Linear caricature solved by covariance algebra (no stepping), random fields, symbols."""
+import numpy as np, sympy as sp
+from scipy.linalg import solve_continuous_lyapunov as lyap, expm
+rng=np.random.default_rng(5)
+print("== B 1.4: does a stand-in place lose what a real child gains?")
+# place: dU=-g0 U - g x + noise D ; child: dx=-a x + g U + noise d. The exchange g x U is energy-exact.
+def one(g0,g,a,D,d):
+    A=np.array([[-g0,-g],[g,-a]]); C2=lyap(A,-np.diag([2*D,2*d])); C=C2[0,1]/C2[0,0]
+    # stand-in: tau=C U+e', e'=x'-C U' from an unrelated stretch of the record
+    T=np.zeros((3,3)); T[0]=[-g0-g*C,g*C,-g]; T[1:,1:]=A
+    P=lyap(T,-np.diag([2*D,2*D,2*d])); e_U=P[0,2]-C*P[0,1]
+    child=g*C2[0,1]; stand=g*(C*P[0,0]+e_U)
+    return child,stand,g*e_U,P[0,0]/C2[0,0],C2,C,A
+r=[];wk=[]
+for _ in range(3000):
+    p=10**rng.uniform(-.7,.7,5); c,s,w,en,*_=one(*p); r.append((s-c)/p[3]); wk.append((w/p[3],en))
+r=np.array(r);wk=np.array(wk)
+print("3000 random settings: (stand-in drain - child gain)/forcing: median %.2f, 5-95%% %.2f..%.2f"%(np.median(r),*np.percentile(r,[5,95])))
+print("remainder's own work on the parent <e.A>: positive input in %.1f%% of cases, median %.2f of forcing; parent energy at a stand-in place / true: median %.2f, 95%% %.2f"%(100*np.mean(wk[:,0]<0),-np.median(wk[:,0]),np.median(wk[:,1]),np.percentile(wk[:,1],95)))
+c,s,w,en,C2,C,A=one(1,1,1,1,.1); 
+# second way: injection = g^2 int R(t) rho_e(t) dt, by quadrature
+t=np.linspace(0,40,40001); lam,V=np.linalg.eig(A); Vi=np.linalg.inv(V); v=np.array([-C,1.]); row=v@V; col=Vi@C2@v
+rho=(np.exp(np.outer(t,lam))*row*col).sum(1).real; print("control, average law without the remainder, same case: drain %.4f"%(C*1/(1+C)));print("case all rates 1, child forcing 0.1: child gain %.4f, stand-in drain %.4f; <e.A>g %.4f, by quadrature %.4f"%(c,s,w,-np.trapezoid(np.exp(-(1+C)*t)*rho,t)))
+# 16 places coupled to each other by an energy-exact exchange J; 3 children, 13 stand-ins
+def many(J0,S=16,c=3):
+    J=rng.normal(size=(S,S));J=J0*(J-J.T)/np.sqrt(2*S); I=np.eye(S)
+    F=np.block([[-I+J,-I],[I,-I]]); P=lyap(F,-2*np.diag([1.]*S+[.1]*S)); Cc=np.trace(P[:S,S:])/np.trace(P[:S,:S])
+    m=S+c; G=np.zeros((m,m)); G[:S,:S]=-I+J; G[:c,S:]=-np.eye(c); G[S:,:c]=np.eye(c); G[S:,S:]=-np.eye(c)
+    for s in range(c,S): G[s,s]-=Cc
+    nb=S-c; Z=np.zeros((m+2*S*nb,)*2); Z[:m,:m]=G
+    for i in range(nb):
+        o=m+2*S*i; Z[o:o+2*S,o:o+2*S]=F; ch=i%c; Z[c+i,o+ch]=Cc; Z[c+i,o+S+ch]=-1
+    nz=np.ones(len(Z));nz[S:m]=.1
+    for i in range(nb): nz[m+2*S*i+S:m+2*S*i+2*S]=.1
+    Q=lyap(Z,-2*np.diag(nz)); st=np.mean([Cc*Q[s,s]+Q[s,m+2*S*i+S+i%c]-Cc*Q[s,m+2*S*i+i%c] for i,s in enumerate(range(c,S))]); kid=np.mean([Q[s,S+s] for s in range(c)])
+    return np.trace(P[:S,S:])/S,kid,st
+for J0 in(0,1,4): a=many(J0); print("16 places, mutual exchange %d: true loss per place %.3f, at child places %.3f, at stand-in places %.3f"%((J0,)+a))
+print("== B 1.5: instants with negative energy in the stand-in (true child energies all >0)")
+ns=20000;a=rng.normal(size=(ns,8)); w=rng.normal(size=(ns,3))*np.exp(.5*a[:,:3]); t2=w**2; C=np.linalg.lstsq(a,t2,rcond=None)[0]; e=t2-a@C; s=rng.normal(size=(ns,8))@C+e[rng.permutation(ns)]
+print("share of instants with a negative normal stress: %.2f ; mean stand-in/true %.3f"%((s<0).any(1).mean(),s.mean()/t2.mean()))
+print("== B: share of the parent-child term that 'feels only the window mean gradient' drops (random fields, all places carried)")
+n=48;ny=16;x=np.arange(n)*2*np.pi/n;yy=np.arange(ny)*2*np.pi/ny;X=np.stack(np.meshgrid(x,yy,x,indexing='ij'))
+def field(ms,slope):
+    u=np.zeros((3,n,ny,n));g=np.zeros((3,3,n,ny,n))
+    for m in ms:
+        kk=np.array(m,float);k1=np.linalg.norm(kk);v=np.cross(kk,rng.normal(size=3) if k1>.4 else [0,1,0])/k1*k1**(-slope);ph=np.tensordot(kk,X,1)+rng.uniform(0,6.28)
+        u+=v[:,None,None,None]*np.cos(ph);g-=np.einsum('i,j,xyz->ijxyz',v,kk,np.sin(ph))
+    return u,g
+for lo,name in((1,"parent waves 1..3"),(3,"parent waves at 3 only"),(0,"control: parent waves 20 times longer, uniform in height, no vertical speed")):
+  o=[]
+  for rep in range(4):
+    P=[(i,j,l) for i in range(-3,4) for j in range(-2,3) for l in range(-3,4) if lo<=max(abs(i),abs(l))]
+    if lo==0: P=[(i/20,0,l/20) for i in range(-3,4) for l in range(-3,4) if i or l]
+    H=[(4*i,j,4*l) for i in range(-3,4) for j in range(-4,5) for l in range(-3,4) if (i or l)]
+    H=[H[i] for i in rng.permutation(len(H))[:120]]
+    U,G=field(P,11/6);w,gw=field(H,11/6); b=n//4
+    wa=lambda q:np.repeat(np.repeat(q.reshape(q.shape[:-3]+(4,b,ny,4,b)).mean((-1,-4)),b,-3),b,-1)
+    ex=np.einsum('jxyz,ijxyz->ixyz',U-wa(U),gw)+np.einsum('jxyz,ijxyz->ixyz',w,G)
+    Am=wa(G); loc=X-wa(X); Ap=Am.mean(-2,keepdims=True)
+    fo=np.einsum('jxyz,ijxyz->ixyz',w,Am)
+    for i in(0,2):
+        for j in(0,2): fo+=Ap[i,j]*loc[j]*gw[:,i]
+    o.append(np.linalg.norm(ex-fo)/np.linalg.norm(ex))
+  print(" ",name,": dropped / whole (after removing plain carrying) %.2f +- %.2f"%(np.mean(o),np.std(o)))
+print("== B: window plan under a random plan gradient (zero trace): growth of the long side")
+o=[]
+for rep in range(200):
+    F=np.eye(2);dt=.05;a=np.zeros(3);h=[]
+    for i in range(400):
+        a+=-a*dt+np.sqrt(2*dt)*rng.normal(size=3);F=expm(dt*np.array([[a[0],a[1]],[a[2],-a[0]]]))@F
+        s=np.linalg.svd(F,compute_uv=False);h.append(s[0]/s[1])
+    o.append(np.argmax(np.array(h)>4)*dt)
+print("time until the window is 4 times more oblong, in 1/(rms gradient), memory 1: median %.1f; reached in %.0f%% of 200"%(np.median(o),100*np.mean(np.array(o)>0)))
+print("== C 1.8: velocity at the wall of curl curl [y^2(2h-y)^2 a g]")
+x_,y_,z_,h=sp.symbols('x y z h');a=sp.symbols('a1:4');g=sp.Function('g')(x_,y_,z_);q=(x_,y_,z_)
+A=[y_**2*(2*h-y_)**2*ai*g for ai in a]
+cu=lambda V:[sp.diff(V[2],y_)-sp.diff(V[1],z_),sp.diff(V[0],z_)-sp.diff(V[2],x_),sp.diff(V[1],x_)-sp.diff(V[0],y_)]
+print([sp.simplify(v.doit().subs(y_,0)) for v in cu(cu(A))])

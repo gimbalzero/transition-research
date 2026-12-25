@@ -29,3 +29,21 @@ statistical physics of the motions not followed; vortex dynamics; the mathematic
 wall solve of section 3 are simulations: none starts without the owner's yes, and only for a form that has passed the paper and cost lines. The rotation line 1.7 stays without a mark until its source is judged.
 
 **Cards in, unjudged** (stored unchanged): [Rosalind](rosalind/card.md), [Tancred](tancred/card.md), [Leontine](leontine/card.md). Severin tests sections 1 and 4 of the marks. No step in time, no solve.
+
+## First three cards: tested, all parked (Severin, [report](test/severin.md))
+Every form fails at least one paper demand as written and none passes the cost line; none of the claims behind them is dead. Coordinator: no reply round is asked for, because no reply can lift the cost line; whoever wants to reopen one starts from its "worth another look if".
+**What it taught** (Severin's reading, unjudged): (1) absent motion must be carried, take and give back as present motion does; (2) thinning small swirls more than large ones is wrong at second order, whatever the exchange; (3) anything that follows unsteady motion over the whole depth costs about as Re_tau squared or more, and can't serve our rows.
+
+## Second set: a short, steady equation that knows more than averages of pairs
+**The gap.** Pair averages with memory were too dear between walls, and in one test didn't fix the answer. Real motion followed in time is too dear as well. **Wanted:** equations for the steady mean flow whose unknowns depend on few variables (height, and at most one or two more), solved without following motion in time,
+which still carry the piece that pair averages lose. The cost line binds from the first page: a card that can't show a solve far below 30 core hours at Re_tau 180, growing slowly with speed, isn't finished.
+**To avoid** (section (d) of the report): partners swapped without regard to size; carrying some small waves and not others; a push whose energy comes from no named place; uneven thinning in one trio; a clock from a global average, or one that can become infinite; a kept set that jumps when the mean turns slightly;
+"it converges to the full equations" as the only reason to trust it. A number that can't be derived is said to be missing, never filled in.
+
+| Who | Starts from |
+|---|---|
+| **Ignatius** | what the exact equations force: identities beyond energy and momentum |
+| **Mathilde** | symmetry and invariants, the hidden ones too |
+| **Evander** | statistical physics of the motions not followed |
+| **Sibylla** | vortex dynamics |
+| **Konrad** | mathematics of exact and repeating solutions |

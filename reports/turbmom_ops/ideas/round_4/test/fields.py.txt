@@ -1,0 +1,73 @@
+"""Severin: own code. Exact demands 1.3, 1.4 on random fields. No time stepping."""
+import numpy as np
+rng=np.random.default_rng(77)
+n=16;c=4;f=np.fft.fftfreq(n,1/n);k=np.stack(np.meshgrid(f,f,f,indexing='ij'));k2=(k**2).sum(0);k2[0,0,0]=1
+# reach c=4 on n=16: products alias only beyond 16-8=8>4, so clean
+cut=(abs(k)<=c).all(0); cut[0,0,0]=False
+ft=lambda a:np.fft.fftn(a,axes=(1,2,3)); it=lambda a:np.fft.ifftn(a,axes=(1,2,3)).real
+proj=lambda h:(h-k*(k*h).sum(0)/k2)*cut
+def flux(a,b): # -P div(b a) i.e. -(a.grad)b, flux form
+    A,Bb=it(a),it(b); out=np.zeros_like(a)
+    for i in range(3): out[i]=-(1j*k*ft(A*Bb[i])).sum(0)
+    return proj(out)
+B=lambda a,b:.5*(flux(a,b)+flux(b,a)); dot=lambda a,b:(a.conj()*b).sum().real
+def rnd(m=1.): return proj(ft(rng.normal(size=(3,n,n,n))))*m
+S=k[0]==0;W=~S
+nrm=lambda *p:sum(np.sqrt(dot(a,a)*dot(b,b)) for a,b in p)
+print("== 1.4 energy, own code (energy rate / product of norms)")
+M=5;K=rnd(S);u=[rnd(W) for _ in range(M)]
+def strangers(sym):
+    s=np.zeros((M,)*3)
+    for i in np.ndindex(M,M,M):
+        if sym: s[i]=0 if s[i] else 0
+    raw=rng.choice([-1.,1.],size=(M,)*3)
+    if sym:
+        s=np.array([[[raw[tuple(sorted((a,b,d)))] for d in range(M)] for b in range(M)] for a in range(M)])
+    else: s=raw
+    BB=[[B(a,b) for b in u] for a in u]
+    dK=(B(K,K)+sum(B(x,x) for x in u)/M)*S
+    du=[2*B(K,u[m])*W+sum(s[m,a,b]*BB[a][b] for a in range(M) for b in range(M))*W/M for m in range(M)]
+    return (dot(K,dK)+sum(dot(a,b) for a,b in zip(u,du))/M)/nrm((K,dK),*[(a,b/M) for a,b in zip(u,du)])
+print("R1 strangers %.1e   control (signs not swap-proof) %.1e"%(strangers(1),strangers(0)))
+q=flux(u[1],u[0])*W; print("R2 foreign carrier %.1e   control (stranger's full exchange B) %.1e"%(dot(u[0],q)/nrm((u[0],q)),dot(u[0],B(u[1],u[1])*W)/nrm((u[0],B(u[1],u[1])*W))))
+x=rnd(); z=rng.random((n,)*3)<.5; mir=lambda z:np.roll(z[::-1,::-1,::-1],1,(0,1,2)); z=z&mir(z)
+d=B(x,x)-B(x*z,x*z)*z; e=B(x,x)-B(x*z,x*z)
+print("R4 drop trios inside a random set %.1e   control (drop without the outer projection) %.1e"%(dot(x,d)/nrm((x,d)),dot(x,e)/nrm((x,e))))
+def ladder(M_,A):
+    a=np.zeros((n,n),bool)
+    for l in range(A+1):
+        s=2**l; ok=lambda f:(f%s==0)&(abs(f)<=M_*s); a|=np.outer(ok(f),ok(f))
+    return np.repeat(a[:,None,:],n,1)
+L=ladder(1,2); y=rnd()*L; d=B(y,y)*L; big=L&(k2<3); e=B(y,y)*L-B(y*big,y)*L*(~big)
+print("L1 ladder, y direction included %.1e   control (one-way loss of the big ones) %.1e  kept %d of %d"%(dot(y,d)/nrm((y,d)),dot(y,e)/nrm((y,e)),(L&cut).sum(),cut.sum()))
+print("== 1.3 long carriers R times larger, fixed energy. What is left on small waves after the best common carrying, over |c.k||u|")
+def perp(k,a): return a-k*(k@a)/(k@k)
+cr=lambda:rng.normal(size=3)+1j*rng.normal(size=3)
+def exact(k_,q,a,u_): kk=k_+q; return -1j*perp(kk,(a@k_)*u_+(u_@q)*a)
+def test(R,seed,N=400,Mc=8):
+    rng=np.random.default_rng(seed); cr=lambda:rng.normal(size=3)+1j*rng.normal(size=3)
+    qd=rng.normal(size=3);qd/=np.linalg.norm(qd);q=qd/R
+    ks=rng.normal(size=(N,3)); ks/=np.linalg.norm(ks,axis=1)[:,None]
+    a=[perp(q,cr()) for _ in range(Mc)]; a=[v/np.linalg.norm(v) for v in a]
+    U=[[perp(kk,cr()) for kk in ks] for _ in range(Mc)]
+    tr=np.array([-1j*(a[0]@kk)*U[0][i] for i,kk in enumerate(ks)]); own=np.array([exact(kk,q,a[0],U[0][i]) for i,kk in enumerate(ks)])
+    left=lambda v:np.linalg.norm(v-tr*(np.vdot(tr,v)/np.vdot(tr,tr)))/np.linalg.norm(tr)
+    s=rng.choice([-1,1],size=(Mc,Mc)); str_=sum(s[i,j]*np.array([exact(kk,q,a[i],U[j][l]) for l,kk in enumerate(ks)]) for i in range(Mc) for j in range(Mc))/Mc
+    r=[left(own),left(str_)]
+    for th in(.25,.5,.75):
+        Q=abs(ks[:,0])>th; v=own.copy(); v[Q]=0; r.append(left(v))
+    g=(abs(tr)**2).sum(1); fr=[g[abs(ks[:,0])>th].sum()/g.sum() for th in(.25,.5,.75)]
+    return r,[np.sqrt(f*(1-f)) for f in fr]
+print("     R   exact  strangers  R4 cut .25  .5  .75   | R4 by formula sqrt(f(1-f))")
+T={}
+for R in(30,300):
+    v=[test(R,s) for s in range(6)]; T[R]=np.mean([a for a,_ in v],0); print("%6d "%R,np.round(T[R][:5],4)," |",np.round(np.mean([b for _,b in v],0),3))
+print("fall from 30 to 300 (needs >=10): exact, strangers, R4x3:",np.round(T[30][:5]/T[300][:5],2))
+# strangers with a = long wave of a stranger, by pair counting: expected residual^2/|tr|^2 = 1 (independent of R)
+print("strangers by counting: 1 for any R (each wave gets M^2 terms of weight 1/M^2, none its own shift)")
+# R2: small waves on a small streak. relative sliding speed streak-wave
+c1,c2=rng.normal(size=(2,4000)); print("R2: waves ride a stranger's long carrier, the streak rides its own: rms sliding / rms carrying = %.2f, does not contain R; exact equations 0"%(np.std(c1-c2)/np.std(c1)))
+print("== R3 possible averages: one trio, energy of k just used up (C_k(t)=0, C_k(t-q)=q/T earlier)")
+q=np.linspace(0,1,2001); b=np.array([1.,-.6,-.4]); th=np.exp(-q); Ck=q; Cp=np.full_like(q,.1); Cq=np.ones_like(q)
+g=b[0]**2*Cp*Cq+b[0]*b[1]*Ck*Cq+b[0]*b[2]*Ck*Cp
+print("dC_k/dt at C_k=0: %.3f (must be >=0)"%(2*np.trapezoid(th*g,q)))

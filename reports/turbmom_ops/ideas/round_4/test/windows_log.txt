@@ -1,0 +1,18 @@
+== B 1.4: does a stand-in place lose what a real child gains?
+3000 random settings: (stand-in drain - child gain)/forcing: median -0.31, 5-95% -5.52..-0.00
+remainder's own work on the parent <e.A>: positive input in 100.0% of cases, median 0.37 of forcing; parent energy at a stand-in place / true: median 1.37, 95% 2.88
+control, average law without the remainder, same case: drain 0.2250
+case all rates 1, child forcing 0.1: child gain 0.2250, stand-in drain 0.1418; <e.A>g -0.1073, by quadrature -0.1073
+16 places, mutual exchange 0: true loss per place 0.225, at child places 0.225, at stand-in places 0.142
+16 places, mutual exchange 1: true loss per place 0.203, at child places 0.218, at stand-in places 0.126
+16 places, mutual exchange 4: true loss per place 0.117, at child places 0.146, at stand-in places 0.079
+== B 1.5: instants with negative energy in the stand-in (true child energies all >0)
+share of instants with a negative normal stress: 0.66 ; mean stand-in/true 1.004
+== B: share of the parent-child term that 'feels only the window mean gradient' drops (random fields, all places carried)
+  parent waves 1..3 : dropped / whole (after removing plain carrying) 0.86 +- 0.04
+  parent waves at 3 only : dropped / whole (after removing plain carrying) 0.96 +- 0.02
+  control: parent waves 20 times longer, uniform in height, no vertical speed : dropped / whole (after removing plain carrying) 0.03 +- 0.01
+== B: window plan under a random plan gradient (zero trace): growth of the long side
+time until the window is 4 times more oblong, in 1/(rms gradient), memory 1: median 1.2; reached in 100% of 200
+== C 1.8: velocity at the wall of curl curl [y^2(2h-y)^2 a g]
+[-8*a1*h**2*g(x, 0, z), 0, -8*a3*h**2*g(x, 0, z)]

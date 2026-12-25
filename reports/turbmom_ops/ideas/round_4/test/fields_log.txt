@@ -1,0 +1,14 @@
+== 1.4 energy, own code (energy rate / product of norms)
+R1 strangers -3.6e-18   control (signs not swap-proof) -4.0e-03
+R2 foreign carrier -1.2e-17   control (stranger's full exchange B) 2.2e-03
+R4 drop trios inside a random set 2.7e-18   control (drop without the outer projection) 8.6e-04
+L1 ladder, y direction included 0.0e+00   control (one-way loss of the big ones) 2.7e-03  kept 224 of 728
+== 1.3 long carriers R times larger, fixed energy. What is left on small waves after the best common carrying, over |c.k||u|
+     R   exact  strangers  R4 cut .25  .5  .75   | R4 by formula sqrt(f(1-f))
+    30  [0.0333 0.9537 0.4024 0.4803 0.4373]  | [0.402 0.48  0.437]
+   300  [0.0033 0.954  0.4025 0.4801 0.4368]  | [0.402 0.48  0.437]
+fall from 30 to 300 (needs >=10): exact, strangers, R4x3: [10.  1.  1.  1.  1.]
+strangers by counting: 1 for any R (each wave gets M^2 terms of weight 1/M^2, none its own shift)
+R2: waves ride a stranger's long carrier, the streak rides its own: rms sliding / rms carrying = 1.40, does not contain R; exact equations 0
+== R3 possible averages: one trio, energy of k just used up (C_k(t)=0, C_k(t-q)=q/T earlier)
+dC_k/dt at C_k=0: -0.212 (must be >=0)

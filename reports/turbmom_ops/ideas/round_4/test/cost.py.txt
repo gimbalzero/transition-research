@@ -1,0 +1,30 @@
+"""Severin: one common count. Plane 2pi h x pi h, Re_tau 180, 50 h/u_tau (10 settling + 40), step 0.25 wall units, 3 stages, 1e9 operations/s."""
+import numpy as np
+Re=180;Lx,Lz=2*np.pi*Re,np.pi*Re;Ny=97;steps=50*Re/.25;st=3
+ops=lambda pts:9*2.5*np.log2(pts)+20+100/2.25    # nine real transforms, products, implicit solves
+def h(total): return total/1e9/3600
+def dns(dx,dz): p=1.5*Lx/dx*1.5*Lz/dz*Ny; return p,h(p*ops(p)*steps*st)
+for nm,dx,dz in(("fine 12x6",12,6),("coarse 17.7x8.8",17.7,8.8)): print("full equations,",nm,"wall units: %.2e points, %.0f ops/pt/stage, %.0f core h"%(dns(dx,dz)[0],ops(dns(dx,dz)[0]),dns(dx,dz)[1]))
+F=dns(12,6)[1];c=dns(17.7,8.8)[1];G=np.sqrt(F*c);print("central",round(G,1))
+print("-- the three cards' own counts brought to the common one (own points per area, own step -> common time, step, ops)")
+for nm,pts,area,T,dt,us,claim in(("Rosalind",6.0e5,1,20000*.25/180,.25,4.5,15),("Tancred",1.6e6,1200*600/(Lx*Lz),50,.25,3,55),("Leontine",7.07e6,4,10,.1,2,71)):
+    s=T*180/dt; own=pts*s*us*1e-6/3600; p=pts/area; print("%-9s own %.0f h (claimed %d); on the common count %.0f h"%(nm,own,claim,h(p*ops(p)*steps*st)))
+o=ops(1.5e6)
+def show(nm,x,p): print("%-34s %8.0f core h   /3 %7.1f   x3 %7.0f   p~%s"%(nm,x,x/3,3*x,p))
+print("-- forms, central grid")
+show("full equations",G,"3.5-4")
+for M in(8,12,16): show("R1 strangers M=%d"%M,G*M*(o+6*M*M+12*M)/o,"3.5-4")
+show("R1 M=8 and 12, averaging cut to 0",sum(G*M*(o+6*M*M+12*M)/o for M in(8,12))/5,"3.5-4")
+show("R2 stand-in M=8, no smaller step",G*8*(o+12*8)/o,"3.5-4"); show("R2 M=16, step 40x smaller",G*16*(o+12*16)/o*40,"3.5-4")
+show("R3 200 draws x 2",400*G,"3.5-4")
+show("R4 one run, two products",2*G,"3.5-4"); show("R4 Q found three times",6*G,"3.5-4")
+ta=5.8e4*96*60; show("T-A 16 draws, same averaging",h(ta*16*steps*st),"2"); show("T-A averaging shared by draws",h(ta*16*steps*st)*12.5/50,"2")
+p1=dns(12,6)[0];p2=dns(17.7,8.8)[0];pc=np.sqrt(p1*p2)
+pts=3*pc/16+2.5e4; show("T-B r=4, c=3",h(pts*ops(pts/4)*steps*st),"2+log")
+show("T-B c=8",h((8*pc/16+2.5e4)*ops(pts/4)*steps*st),"2+log")
+show("T-C 2.5e10 per step, one stage",h(2.5e10*steps),"2 or more")
+for M in(8,12,16):
+    lev=int(max(np.ceil(np.log2(Lx/M/30)),np.ceil(np.log2(Lz/M/14)),0))+1; g=(5*M)**2*Ny*lev
+    show("L1 ladder M=%d, %d tiles"%(M,lev),h(g*1.25*ops(g/lev)*steps*st),"2+log")
+print("-- what p=2 allows: 0.01 core h = %.1e operations = %.0f per height and stage, i.e. about %.0f waves at 60 x 10 operations"%(3.6e10,3.6e10/(steps*st*Ny),3.6e10/(steps*st*Ny)/600))
+print("   p=1 allows 2.4 core h; p=1.5 (by the marks' neighbours, log scale) %.2f"%np.sqrt(2.4*.01))

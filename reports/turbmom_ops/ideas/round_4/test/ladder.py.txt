@@ -1,0 +1,45 @@
+"""Severin: Tancred's limit, and what the ladder does at the seam between two tile sizes. Gaussian fields; first kick only."""
+import numpy as np
+rng=np.random.default_rng(9)
+print("== limit: g_k=W/n_k. kick on k over true = W^2/(T n_k); loss of k through p over true = W^2/(T n_p)")
+for n in((1,1,1),(4,4,4),(1,1,4),(1,4,4),(1,8,8)):
+    n=np.array(n,float); W2=np.exp(np.mean([np.log(n.max()),np.log(n.min())])); e=W2/n; print(n,"best W^2/T %.2f -> kick errors"%W2,np.round(e,2),"spread %.0f"%(e.max()/e.min()))
+# without asking for energy: g_k^2=T/n_k and g_k g_p=T/n_k  => g_p=g_k for all legs => equal n. 
+print("dropping the energy demand: kick needs g_k^2=T/n_k, loss through p needs g_k g_p=T/n_k, so g_p=g_k for every pair, so n equal again")
+print("== ladder seam: tile waves |i|,|j|<=M (spacing 1) feed the ring M<max<=2M (only even waves kept, each standing for 4)")
+def kick(M,sl,ny=3,rep=12):
+    N=6*M+2; Ny=4*ny+2; f=np.rint(np.fft.fftfreq(N,1/N)); fy=np.rint(np.fft.fftfreq(Ny,1/Ny)); k=np.stack(np.meshgrid(f,fy*M/ny,f,indexing='ij')); k2=(k**2).sum(0);k2[0,0,0]=1
+    mx=np.maximum(abs(k[0]),abs(k[2])); yo=abs(k[1])<=M; low=(mx<=M)&yo&(mx>0); ring=(mx>M)&(mx<=2*M)&yo; ev=(k[0]%2==0)&(k[2]%2==0)
+    P=lambda h:h-k*(k*h).sum(0)/k2
+    ft=lambda a:np.fft.fftn(a,axes=(1,2,3)); it=lambda a:np.fft.ifftn(a,axes=(1,2,3)).real
+    F=[];B=[];Fr=[]
+    amp=k2**(-sl/2)
+    def N_(u):
+        U=it(u); o=np.zeros_like(u)
+        for i in range(3): o[i]=-(1j*k*ft(U*U[i])).sum(0)
+        return P(o)
+    for _ in range(rep):
+        g=lambda:P(ft(rng.normal(size=(3,N,Ny,N))))*amp
+        u=g()*low; n=N_(u); F.append([(abs(n*(ring&ev))**2).sum(),(abs(n*ring)**2).sum()])
+        # back: trios (tile, ring, -> tile): full ring at density 1 against even ring with 4x energy
+        v=g(); full=v*(low|ring); lad=v*low+2*v*(ring&ev)
+        def cross(w): a=w*low;b=w*ring; return N_(a+b)-N_(a)-N_(b)
+        B.append([(abs(cross(lad)*low)**2).sum(),(abs(cross(full)*low)**2).sum()])
+    F=np.array(F).sum(0);B=np.array(B).sum(0); return F[0]/F[1],B[0]/B[1]
+for sl in(0,11/6):
+  for M in(4,8,16): a=kick(M,sl,rep=12 if M<16 else 4); print("amplitude k^-%.2f, M %2d: kick big->small, ladder/true %.3f ; kick small->big, ladder/true %.3f"%((sl,M)+a))
+for M in(4,8,16,32,64):
+    r=np.arange(-2*M,2*M+1);I,J=np.meshgrid(r,r); m=np.maximum(abs(I),abs(J))>M; w=np.maximum(0,2*M+1-abs(I))*np.maximum(0,2*M+1-abs(J)); print("  by counting pairs, M %2d: %.3f"%(M,w[m&(I%2==0)&(J%2==0)].sum()/w[m].sum()))
+print("== ladder and turning: share of kept waves that are still kept waves after turning the flow by 90 degrees; tile L/B=2")
+for M in(8,16):
+    A=4;S=set()
+    for a in range(A+1):
+        for i in range(-M,M+1):
+            for j in range(-M,M+1): S.add((i*2**a,2*j*2**a))  # physical (kx,kz) in units 2pi/L0
+    print("M",M,"%.2f"%np.mean([(q,p) in S for p,q in S]),"; square tile: 1.00, but turned by 45 degrees (length kept):",0.0)
+    th=np.radians([0,45]); 
+    for R in(2*M,8*M):
+        c=[sum(1 for p,q in S if .7*R<np.hypot(p,q)<1.4*R and abs(np.degrees(np.arctan2(q,p))-t)<15) for t in(0,30,60,90)]; print("   kept waves near |k|=%d, in 30-degree sectors at 0,30,60,90 degrees:"%R,c)
+
+full=[(p,2*q) for p in range(-200,201) for q in range(-100,101)]
+print("control, all waves of the same oblong box near |k|=64:",[sum(1 for p,q in full if .7*64<np.hypot(p,q)<1.4*64 and abs(np.degrees(np.arctan2(q,p))-t)<15) for t in(0,30,60,90)])

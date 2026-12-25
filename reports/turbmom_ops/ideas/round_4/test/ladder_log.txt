@@ -1,0 +1,27 @@
+== limit: g_k=W/n_k. kick on k over true = W^2/(T n_k); loss of k through p over true = W^2/(T n_p)
+[1. 1. 1.] best W^2/T 1.00 -> kick errors [1. 1. 1.] spread 1
+[4. 4. 4.] best W^2/T 4.00 -> kick errors [1. 1. 1.] spread 1
+[1. 1. 4.] best W^2/T 2.00 -> kick errors [2.  2.  0.5] spread 4
+[1. 4. 4.] best W^2/T 2.00 -> kick errors [2.  0.5 0.5] spread 4
+[1. 8. 8.] best W^2/T 2.83 -> kick errors [2.83 0.35 0.35] spread 8
+dropping the energy demand: kick needs g_k^2=T/n_k, loss through p needs g_k g_p=T/n_k, so g_p=g_k for every pair, so n equal again
+== ladder seam: tile waves |i|,|j|<=M (spacing 1) feed the ring M<max<=2M (only even waves kept, each standing for 4)
+amplitude k^-0.00, M  4: kick big->small, ladder/true 0.217 ; kick small->big, ladder/true 0.851
+amplitude k^-0.00, M  8: kick big->small, ladder/true 0.228 ; kick small->big, ladder/true 0.956
+amplitude k^-0.00, M 16: kick big->small, ladder/true 0.236 ; kick small->big, ladder/true 0.967
+amplitude k^-1.83, M  4: kick big->small, ladder/true 0.096 ; kick small->big, ladder/true 0.284
+amplitude k^-1.83, M  8: kick big->small, ladder/true 0.131 ; kick small->big, ladder/true 0.421
+amplitude k^-1.83, M 16: kick big->small, ladder/true 0.144 ; kick small->big, ladder/true 0.476
+  by counting pairs, M  4: 0.208
+  by counting pairs, M  8: 0.227
+  by counting pairs, M 16: 0.238
+  by counting pairs, M 32: 0.244
+  by counting pairs, M 64: 0.247
+== ladder and turning: share of kept waves that are still kept waves after turning the flow by 90 degrees; tile L/B=2
+M 8 0.41 ; square tile: 1.00, but turned by 45 degrees (length kept): 0.0
+   kept waves near |k|=16, in 30-degree sectors at 0,30,60,90 degrees: [6, 9, 24, 28]
+   kept waves near |k|=64, in 30-degree sectors at 0,30,60,90 degrees: [6, 9, 24, 28]
+M 16 0.40 ; square tile: 1.00, but turned by 45 degrees (length kept): 0.0
+   kept waves near |k|=32, in 30-degree sectors at 0,30,60,90 degrees: [28, 34, 95, 106]
+   kept waves near |k|=128, in 30-degree sectors at 0,30,60,90 degrees: [28, 34, 95, 106]
+control, all waves of the same oblong box near |k|=64: [789, 780, 781, 782]

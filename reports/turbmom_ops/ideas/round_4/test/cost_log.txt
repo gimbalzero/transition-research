@@ -1,0 +1,28 @@
+full equations, fine 12x6 wall units: 1.94e+06 points, 534 ops/pt/stage, 31 core h
+full equations, coarse 17.7x8.8 wall units: 8.96e+05 points, 509 ops/pt/stage, 14 core h
+central 20.6
+-- the three cards' own counts brought to the common one (own points per area, own step -> common time, step, ops)
+Rosalind  own 15 h (claimed 15); on the common count 9 h
+Tancred   own 48 h (claimed 55); on the common count 22 h
+Leontine  own 71 h (claimed 71); on the common count 28 h
+-- forms, central grid
+full equations                           21 core h   /3     6.9   x3      62   p~3.5-4
+R1 strangers M=8                        316 core h   /3   105.2   x3     947   p~3.5-4
+R1 strangers M=12                       722 core h   /3   240.6   x3    2166   p~3.5-4
+R1 strangers M=16                      1414 core h   /3   471.4   x3    4243   p~3.5-4
+R1 M=8 and 12, averaging cut to 0       208 core h   /3    69.2   x3     623   p~3.5-4
+R2 stand-in M=8, no smaller step        195 core h   /3    65.1   x3     585   p~3.5-4
+R2 M=16, step 40x smaller             18022 core h   /3  6007.2   x3   54065   p~3.5-4
+R3 200 draws x 2                       8252 core h   /3  2750.6   x3   24756   p~3.5-4
+R4 one run, two products                 41 core h   /3    13.8   x3     124   p~3.5-4
+R4 Q found three times                  124 core h   /3    41.3   x3     371   p~3.5-4
+T-A 16 draws, same averaging            160 core h   /3    53.5   x3     481   p~2
+T-A averaging shared by draws            40 core h   /3    13.4   x3     120   p~2
+T-B r=4, c=3                              3 core h   /3     1.2   x3      10   p~2+log
+T-B c=8                                   9 core h   /3     2.9   x3      26   p~2+log
+T-C 2.5e10 per step, one stage          250 core h   /3    83.3   x3     750   p~2 or more
+L1 ladder M=8, 4 tiles                   11 core h   /3     3.5   x3      32   p~2+log
+L1 ladder M=12, 3 tiles                  19 core h   /3     6.3   x3      56   p~2+log
+L1 ladder M=16, 3 tiles                  35 core h   /3    11.6   x3     104   p~2+log
+-- what p=2 allows: 0.01 core h = 3.6e+10 operations = 3436 per height and stage, i.e. about 6 waves at 60 x 10 operations
+   p=1 allows 2.4 core h; p=1.5 (by the marks' neighbours, log scale) 0.15
