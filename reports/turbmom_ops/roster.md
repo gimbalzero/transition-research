@@ -93,7 +93,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torvald** | judge: the variable-density equations of piece 5 | judge | neutral | done |
 | **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | done |
 | **Solvei** | examiner: Henrike's fading form W in the memory tests; then the change of memory in weak shear | examiner | neutral | at work |
-| **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | at work |
+| **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | done |
 | **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | at work |
 | **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | at work |
 | **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | at work |
