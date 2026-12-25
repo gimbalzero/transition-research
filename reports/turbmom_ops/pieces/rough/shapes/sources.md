@@ -46,3 +46,20 @@ Lengths of the channels in half heights unless stated. Short quotes in quotation
 
 ## 5. For the record
 While cutting this out I saw further results of these flows: a G24 roughness function at another Reynolds number, Barros's k_s, and lines on the k_s of graphite and grit. I had seen the five pipe values and the two G24 centres before. So I fix no choice in the shape files.
+
+## 6. Answers to Linnea's questions (2026-12-25)
+1. **Barros p15, k_a 24.3 with k_rms 40.4:** the open manuscript prints exactly these, checked on the page image. The ratio 0.60 can't belong to a near-Gaussian surface (0.80), so one of the numbers is wrong *in the source*, or they weren't taken from the same data. k_t / k_rms = 2.6 there and 2.8 for p05. The journal's
+   version wasn't seen. Don't correct it: list both readings (k_rms 40.4, or about 30.4 from k_a) and say which other printed numbers each one fits.
+2. **Sand, figure 4:** [tm1292_figure4.jpg](tm1292_figure4.jpg), crop of p. 47, public NACA report. Caption: "Microphotograph of sand grains which produce uniform roughness. (Magnified about 20 times.)" Our scan's scale isn't the print's, so use the grain size (0.8 mm, p. 6) for scale. **The caption doesn't say that the grains lie on a wall**, though p. 7
+   uses the figure to say that voids exist. Some grains seem to lie on others or out of focus.
+3. **G24, k+:** you are right. The paper writes "at fixed k/H = 0.1, leading to k+ = 25, 50, 75, and 100" for Re_tau = 250, 500, 750, 1000, that is k+ = 0.1 Re_tau, while its own Re_tau uses H - k_md = 0.939 H. With its definitions k+ is 79.9 at 750. I take the printed k+ as nominal labels; the paper doesn't comment on it. The shape is fixed by k/H = 0.1,
+   and the row by Re_tau. I tell the coordinator; no row is changed.
+4. **Barros, spectrum:** no measured spectrum, correlation length or cut-off found. Whether E(kappa) is per ring, wave vector or line isn't stated. But the paper's table 2 gives the statistics **after a high-pass filter of 1 mm** (filter shape not stated in what I read), geometry only:
+
+   | Row | k_a (µm) | k_rms (µm) | k_t (µm) | Sk | Ku | ES |
+   |---|---|---|---|---|---|---|
+   | p05 | 9.6 | 12.1 | 37.5 | 0.16 | 3.1 | 0.13 |
+   | p15 | 5.5 | 7.0 | 23.9 | 0.04 | 3.2 | 0.08 |
+
+   *The 1 mm was chosen in the paper by a comparison with drag; the statistics at 1 mm are not. Use them only as a measurement of how much height lies below 1 mm, never as a reason to filter the surface.* Scans had tilt and curvature removed; the ten lines run along the flow, 1 mm apart. Printed and designed k_rms differ by up to 10 to 15 µm.
+5. **Upper wall.** Busse et al. 2017: the same surface, shifted by half the domain length and half the width. Thakkar et al. 2017 (which describes the method of 2018): a mirror image of the lower wall, shifted the same way. Yang et al.: both walls rough; how the two relate isn't stated in what I read.

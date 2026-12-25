@@ -1,4 +1,10 @@
-# Route 1, second step: inertia, and why an even rough wall starts late
+# Route 1, second step: inertia, and what a wall even in all directions does to slow swirls
+
+> **Judge: section 1 and the conclusions of section 4 SOUND WITH LIMITS** ([report](../../judge/rough_symmetry_statement_derivation.md)). The turning argument is right; what I drew from it was too much. His own solution agrees with M to four decimals for R = 0.1 to 10000.
+> **Withdrawn:** the old title ("why an even rough wall starts late"); "a smooth wall moved down"; that exactly three things are left; that they raise the drag; the onset as a ratio of sizes; "R below 10 is close to slow flow". Struck through below.
+>
+> **May be said:** "For a surface statistically the same in all directions, under an unbounded uniform shear with a unique mean state, a slow, uniform cross-flow shear feels the same depth as the mean shear, F/S, at any height and with inertia. A small, slow change of the streamwise shear feels F'(S)."
+> "In that limit, a difference between mean and cross-flow depth is ruled out as a cause of extra drag. Regular arrays are not covered." "For low isotropic surfaces F' - F/S = ∫ E |k| R dM/dR d²k, positive in the computed range."
 
 Flora, 2026-12-25. Paper, unjudged; prior art not searched for sections 1 and 2. **Sections 1 to 3 were pushed before any program was written.** Nothing measured is used. It follows [the viscous limit](spectrum_viscous.md).
 
@@ -10,8 +16,11 @@ Now let the shear turn slowly by a small angle e: S (1, e). V turns with it: F(S
 - depth felt by the **mean shear:** F/S. Depth felt by a **cross-flow shear:** e F / (e S) = F/S, **the same, inertia included.**
 - depth felt by a **change of the streamwise shear:** F'(S), which differs from F/S as soon as inertia counts.
 
-**So to swirls that are large and slow against the elements, such a wall is a smooth wall moved down, as far as mean and cross-flow go.** What is left to raise the drag is three things: the streamwise difference F' - F/S; swirls too small or too quick for this argument; and
-flow through the plane of the crests that the swirls drive. The last two set in when elements and swirls near the wall are of similar size, so the *onset is a ratio of sizes, not a Reynolds number of the elements alone*. That is a claim to be tested, not a result.
+~~So to swirls that are large and slow against the elements, such a wall is a smooth wall moved down, as far as mean and cross-flow go. What is left to raise the drag is three things: the streamwise difference F' - F/S; swirls too small or too quick for this argument; and~~
+~~flow through the plane of the crests that the swirls drive. The last two set in when elements and swirls near the wall are of similar size, so the *onset is a ratio of sizes, not a Reynolds number of the elements alone*. That is a claim to be tested, not a result.~~
+
+*Why struck:* two equal depths don't make a smooth wall. That also needs the same depth for streamwise changes and no flow through the shifted plane. And near a smooth wall swirls have fixed sizes in wall units, so for one shape a ratio of sizes *is* a Reynolds number: my contrast was empty.
+**Regular arrays fail with inertia** (judge): two equal waves at right angles give 1.877 for the mean and 1.571 for cross-flow at R = 10. An evenly spread random surface is needed, and a swirl must cover many of its elements. For sand and grit that is an assumption.
 
 *Limits:* the steady state is assumed to exist and be unique (no shedding); sand and grit are taken as even in all directions; "slow and large" is an idealisation near a wall.
 
@@ -50,9 +59,9 @@ Marks 1, 3 and 6 test the program; **2, 4 and 5 could fail as physics.**
 - **Missed: the exponent between R = 3000 and 10000 is 0.308, the mark asked 0.31 to 0.35.** What broke: I took the law for large R to have set in there. Looked at afterwards, so no evidence for a pass: the exponent goes on to 0.319, 0.327 and 0.330 per decade up to R = 10^7,
   towards 1/3. The mark stays missed.
 
-**What it says about roughness.** In wall units R = 1/(k+)². Waves shorter than about 20 viscous lengths (R below 10) are close to slow flow; longer ones act more strongly per height and slope, but soon reach out of the straight part of the mean profile, where this kernel no longer holds.
+**What it says about roughness.** In wall units R = 1/(k+)². At R = 1 (about 6 viscous lengths) M is 6% above slow flow for waves across, at R = 10 (about 20) already 38%. There the wave also needs about as long to adjust as a swirl near the wall lasts, so "slow" is in doubt together with "inertia-free" (judge). Longer waves act more strongly per height and slope, but soon reach out of the straight part of the mean profile, where this kernel no longer holds.
 
-**What it doesn't say.** M is a depth, not a roughness function. By section 1 a deeper wall alone raises no drag if the cross-flow feels the same depth. The part that can raise it, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
+**What it doesn't say.** M is a depth, not a roughness function. In the limit of section 1 a *difference* between mean and cross-flow depth is ruled out as a cause of extra drag; that turbulence feels nothing else is not shown. One part that might, F' - F/S, is ∫ E |k| R dM/dR d²k, and it needs the swirls: how strongly do changes of the streamwise shear act, and when are swirls no longer "large and slow"? **That
 is where the route needs the exchange next to a smooth wall (piece 3).** Not solved here.
 
 **Independent check of the first-order flow, after the run.** Charru, Andreotti & Claudin (2013) print the wall shear over a wavy bed: 2 + iR/2 at small R, 1.06 e^(i pi/6) R^(1/3) at large R. The program gives 2.000 and 0.4999 at R = 0.01; at R = 10^7 a size of 1.068 and a phase of 29.9 degrees,
