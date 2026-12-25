@@ -359,7 +359,7 @@ Test 4a holds in all five marks (`validation/turbmom_v2_exact_motion_joint.py`).
 | largest waves 1/3 | -0.17 | **blows up; -3e-4** | 13% | 22% |
 | largest waves 0/0 | -1.7 | 2e-8; 2e-8 | 9% | 9% |
 | one-component 0/10 | 2e-4 | **-0.22**; 2e-4 | 2% | 3% |
-| the other ten | positive | positive | up to 6% | up to 6% |
+| the other nine | positive | positive | up to 6% | up to 6% |
 | 3/0, round and one-component | 1e-14 to 2e-14 | positive | 4%, 5% | 10%, 11% |
 
 - **M2 holds in all 21 cases** (2e-15 at most), for the first time in the full list. M3 holds.
@@ -367,3 +367,11 @@ Test 4a holds in all five marks (`validation/turbmom_v2_exact_motion_joint.py`).
 - Shares are smaller with stretching and turning at 3 and above, nearly the same at 1/3. That is no reason for the form, as said.
 
 **Finer step, fixed now, before it is computed:** those two cases to 5 time units at steps 0.05 and 0.025. *An error of the step* if the lowest value at 0.025 is above -1e-9 or at least three times smaller than at 0.05; else the form itself lets averages go negative there, and it falls behind form 1b. Prediction: the step.
+
+**Outcome of the finer step** (`validation/turbmom_v2_exact_motion_joint_step.py`; the other runs named here were done by hand, no log):
+- **Largest waves 1/3: "not the step", by the reading fixed above.** Lowest -3.0e-4 at step 0.05, -1.3e-4 at 0.025: 2.3 times smaller, not three. **So by my own words form 1c falls behind form 1b here,** which stays at +2e-8 at 0.05 and 0.025 (and at 0.0125 to 0.5 time units).
+- *One-component 3/10:* never below zero within these 5 units at either step. The dip of -9e-9 came later in the 20-unit run, so this check says nothing about it; the words "an error of the step" in the log are empty.
+- At step 0.0125 the first dip comes earlier, before 0.5 time units, and is smaller (-1.3e-5). The map isn't at fault: an independent, slower program of the same map gives the same -3.0e-4.
+- *My first guess at the reason was wrong.* I thought form 1c leaves a response along the empty direction when the survivors lie in one direction. It is the other way round (`validation/turbmom_v2_exact_motion_empty.py`): form 1c leaves about 2 sqrt(r) there, form 1b up to 0.7. So **form 1b doesn't empty both sides when the survivors
+ are nearly one-component**, and my sentence "it empties both sides" holds for it only when they aren't.
+- *What is left:* the energy along a direction really reaches zero, and a finite step overshoots it by an amount that goes as the step squared at most and depends on where the step falls. **Test, said before it is run:** at step 0.0125 to 1.5 units the lowest value is above -4e-5. If it is near -1e-4, the form lets averages go negative and this is no error of the step.
