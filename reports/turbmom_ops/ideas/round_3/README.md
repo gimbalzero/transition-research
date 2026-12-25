@@ -11,3 +11,5 @@ Owner's question: look at the memory across flows and, if the known tools don't 
 
 Next stages as in the skill: a fresh agent chooses, each idea gets its own grower, an examiner who grew none of them tests. The coordinator (who made the failed forms) neither ranks nor kills.
 Known limit: the seeders run inside this repository's session, so they see the project instructions.
+
+Added the same day at the owner's request: four sessions that each build a principle of their own, [own_principle.md](own_principle.md). They don't see the seeds, and the seeders don't see them.
