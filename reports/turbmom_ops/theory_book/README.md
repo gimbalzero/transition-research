@@ -18,6 +18,8 @@ Flow between plane walls, U(y) the mean, u the swirls, R(y,y') = <u u^H> the pai
 
 Everything hard is in N. If N is dropped, swirls die on every mean flow whose L is stable. If it is guessed, a number comes in. The goal is an N that follows from the equations, with the one physical assumption said in words.
 
+**Words.** *Trio:* three swirls whose waves close a triangle; all exchange goes through trios. *Memory:* how long three swirls stay in step before they forget each other. *Ring:* trios that share swirls so that a push comes back to where it started. *Cap:* the least change that keeps averages possible.
+
 ## 2. What any answer must do
 | Demand | Label |
 |---|---|
@@ -26,7 +28,8 @@ Everything hard is in N. If N is dropped, swirls die on every mean flow whose L 
 | Rotation has to appear somewhere in the equation, or the law keeps its non-rotating solution | JUDGED |
 | Near a smooth wall -<uv> falls as y³ at leading order | JUDGED |
 | Motion that doesn't vary along the stream can't keep itself alive (no rotation, no curvature) | JUDGED |
-| Multiply swirl-on-swirl by c in the swirl equation: the wall slope constant must become kappa/c (if the log slope doesn't depend on the viscous and outer layers) | JUDGED |
+| Multiply swirl-on-swirl by c in the swirl equation: the wall slope constant must become kappa/c (if the log slope doesn't depend on the viscous and outer layers). This catches sizes put in by hand and little else | JUDGED |
+| It can be solved: at most 30 core hours for a channel at Re_tau 180, 2.4 if the cost grows as the speed. This line has stopped more forms than physics has | our line (`ideas/round_4/marks.md`) |
 | It must say in words why the turbulent state is the one that lasts; exact averages can't, because laminar flow obeys them too | JUDGED |
 
 Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_derivation.md` and `exact_demands_draft.md` (a draft, not judged as a collection).
@@ -51,7 +54,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 - One wall solve would take 5 to 25 days. **Not refuted; no more patches on it.**
 
 ## 5. What we think now (HINT, the coordinator's reasoning)
-1. *What is lost in pair averages* seems to be how three-swirl exchanges hang together. The strength of an exchange enters pair theories squared, so its sign is gone. Two motions with the same pair averages can then have different futures (JUDGED for the instant rate of streamwise vorticity, `judge/round_4_proofs_derivation.md` E).
+1. *What is lost in pair averages* seems to be how trios hang together. Pair theories hold each coupling squared, so its sign is gone. Best evidence: two sets of given stirrers with the same averages gave 5.19 and 2.26 for the same quantity (`pieces.md`, screen-grade). No closure on those averages can meet both.
 2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
 3. *Roads still open:*
    - **(a) Rings, computed.** We hoped the renaming rule of fluid particles (Kelvin's theorem) would hand us the ring sum without a number. Its author now says no: the rule ties couplings to couplings and holds no energy and no time (`ideas/round_4/mathilde/rings.md`, with a judge now). Rings may still matter, but they would have to be computed.
@@ -59,5 +62,10 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
    - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
 4. *Leaning:* open. (a) was the lean until its shortcut fell. Whatever comes next has to say how long swirls remember each other, since that is the unknown no identity has supplied.
 
+5. *Outside view (Ansgar, `ideas/round_4/ansgar/card.md`):* a short equation, nothing fitted, right to a few per cent on every flow, is unlikely but not excluded. The reason: if shear is left out of the memory, kappa = kappa_1/theta, so 1% in the memory is 1% in the slope, and swirls of like size offer nothing small to control that error.
+
 ## 6. Next step
-A judge redoes Mathilde's negative by another route. At the same time somebody who has built none of our forms reads this book and names the one next paper question, or says plainly that there is none. Nothing is simulated before an equation stands on paper.
+**Are a swirl's partners strangers?** Take two motions that share everything a pair equation sees and differ only in the signs of whole trios. Do they *settle* to the same exchange? The test is six made-up swirls, solved as a steady linear problem; lines fixed before any size was known (card, section 4).
+- *Settle alike:* rings don't matter, and the memory is the one thing left to find.
+- *Settle far apart:* no new pair equation until somebody shows that rings cancel in a fluid.
+- Either way cost near a wall stays unsolved. A judge is also redoing Mathilde's negative. No flow is simulated before an equation stands on paper.

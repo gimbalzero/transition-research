@@ -106,3 +106,48 @@ Why it fails, in one picture: let one flow carry three vorticity-like fields. Th
 **Taught.** The rule ties couplings to couplings. It holds no energy and no time, so it can't set how long swirls remember, and that is the unknown in pair closures. Before building on a neat number from a small example, ask what the example set equal.
 **Closed.** Getting a number, or the ring sum, from the renaming rule. **Not closed:** computing rings (the trio form does part of it), the whole ring series at once, special spectra. A form that carries rings can use the long-stirrer cancelling as a free check.
 **Unsure.** The non-removal rests on one program with one built control; somebody else should redo it. The ratios are a fourth derivative at a Gaussian start, not a settled flow. The wide-band case was too noisy to use.
+
+## 12-25, corrections and round three, which was missing here (Ada, after Ansgar's reading)
+**Corrections to "from the first form to form 1c".**
+- I wrote that the step that fails in weak shear "is" the product of memories. The report (`judge/weak_shear_chain_report.md`) names that step in one setting, given stirrers in weak shear, and says it isn't shown to be the cause of 1c's miss.
+- I gave box numbers without what was asked. The marks then were a box constant of 1.5 to 1.7 and a skewness near 0.5 to 0.57.
+
+**Round three (12-25, night to noon), all by their makers' or testers' word, `HINT`.** Question: how does a swirl's memory end, if no number may be put in?
+| Idea | Where it stopped |
+|---|---|
+| Summed ladder (Folke): the memory of a memory of a memory, summed to the end | an exact expansion already known (Mori, Lanczos). Cut at a finite depth without outside loss it gives a time of zero or infinity |
+| Outside wind (Runa): each size is stirred by the slightly larger ones | paused; swirls of like size have no bound |
+| Like-size group (Noemi): a band that feeds itself its own surroundings | parked; its loops ran away in the made-up tests |
+| Trio form (Celeste): one memory for the three together, shared pushes included | keeps energy and exact linear motion; possible averages not met; about 10 TB for each age between walls, so it can't be run |
+
+**Taught.** *A test with given stirrers can't pick a form.* Stirrers with the same averages, once round and once in linear polarisation, gave 5.19 and 2.26 for one pair. The averages don't fix the answer, so agreement in such a test means little.
+**Files.** `ideas/round_3/`, `pieces.md`.
+
+## 12-25, late, are a swirl's partners strangers? (Ansgar, outside reader)
+**Question.** Pair closures see couplings only as squares. If two motions share all squares, energy law and losses, do they settle to the same exchange? If not, no memory can repair forms like 1c.
+
+**Reasoning.** Take strengths x_a in trios, with loss n_a and random feeding that alone would hold energy F_a:
+
+    dx_a/dt = c sum_t A^t_a x_b x_c - n_a x_a + noise(2 n_a F_a),    A^t_a + A^t_b + A^t_c = 0
+
+*Twin:* flip the sign of one whole trio. Every square stays. On six swirls (edges of a tetrahedron) with four trios (faces), renaming x -> -x flips two faces at a time, so only sigma, the product of the four signs, has meaning. Two classes, one ring.
+With T_t = <x_a x_b x_c>, E_a = <x_a²>, n_t = n_a + n_b + n_c, and s = {i,l,m} the other trio on edge i of t = {i,j,k}:
+
+    n_t T_t = c sum_i [ A^t_i <x_j² x_k²> + A^s_i Q_i ],     Q_i = <x_j x_k x_l x_m>
+    (n_j+n_k+n_l+n_m) Q_i = c { (A^t_j E_k + A^t_k E_j) T_s + (A^s_l E_m + A^s_m E_l) T_t        squares
+                              + (A^u_j E_l + A^u_l E_j) T_v + (A^v_k E_m + A^v_m E_k) T_u }      ring, u and v the other two trios
+
+The first line is exact, the second holds to the order where rings enter. Define the memory by T_t = c theta_t B_t, B_t = A^t_a E_b E_c + A^t_b E_a E_c + A^t_c E_a E_b. Then
+
+    theta_t = 1/n_t + c² [squares] + sigma c² [ring] + ...
+
+So how long three swirls remember each other depends on sigma, which pair averages don't hold.
+*Half-spread rule:* a squares-only closure gives one answer h for both twins, so it misses one of them by at least |ln(h+/h-)|/2.
+*Why per cents matter:* for N = theta N1(R), N1 of power 3/2, shear left out of the memory, R = R_w/theta² gives kappa = kappa_1/theta and Ko = Ko_1 theta^(-2/3).
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/ansgar/card.md`). Exact fractions on five made-up nets: twins agree up to c³, differ at c⁴, and only sigma matters. The size at turbulent strength is **not known**; the program doesn't print it.
+Line fixed before any size: 40 nets, D = |ln(h+/h-)| where the busiest trio's memory is half its weak value. At most 0.05 in 36 nets: partners may be treated as strangers, and ring work stops. At least 0.20 in 20 nets: no new squares-only form until somebody shows that rings cancel in a fluid. Otherwise no decision.
+
+**Broke on.** Nothing yet. The assumption at risk is "partners are strangers".
+**Taught.** Ask whether the missing quantity is a function of what we carry before looking for its formula.
+**Unsure.** A fluid has many rings of both signs, and they may cancel. A large D closes "derived", not "right". A small D still leaves 1c far over the cost line. My view of a short equation with nothing fitted, right on every row: unlikely, not excluded.

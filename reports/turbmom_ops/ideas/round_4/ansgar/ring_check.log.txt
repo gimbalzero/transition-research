@@ -1,0 +1,8 @@
+nets 5
+E equal for all 16 sign choices up to c^3        : 5
+at c^4 only the product of the four signs matters: 5
+at c^4 the two classes differ                    : 5
+losses balance feeding at c^2 and c^4            : 5
+hand equation for T at c^3 equals exact          : 5
+same without ring terms (should be 0)            : 0
+equal feeding: nothing changes (control)         : 5

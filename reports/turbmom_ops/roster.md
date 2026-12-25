@@ -138,7 +138,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Balthasar** | judge: the two exclusions from round four's replies | - | neutral | done |
 | **Eudora** | prior art: are the two exclusions already published? | reading | neutral | done |
 | **Clemence** | judge: does the renaming rule fix the ring sum? | - | neutral | at work |
-| **Ansgar** | step back from the theory book: the one next question | mathematical physics of turbulence closures | slow, blunt, asks what would change their mind first | at work |
+| **Ansgar** | step back from the theory book: the one next question | mathematical physics of turbulence closures | slow, blunt, asks what would change their mind first | done |
+| **Isidora** | examiner: runs the settled-twins check by its fixed lines | tests | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
