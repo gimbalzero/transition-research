@@ -1,0 +1,1 @@
+First core, before reading the files (2026-12-25): the inhomogeneous exact statements - probability normalised to 1, equal-time response = identity - are what zero does not satisfy; use an exact steady one-point distribution equation with them.

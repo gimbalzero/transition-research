@@ -1,0 +1,54 @@
+"""Algebra checks for Ignatius' card. Random waves, no walls, nothing stepped in time."""
+import numpy as np, itertools
+rng=np.random.default_rng(7)
+P=lambda k: np.eye(3)-np.outer(k,k)/(k@k)
+def B(p,a,q,b):                      # force on wave p+q from waves p,q
+    k=p+q; return -1j*P(k)@((a@q)*b+(b@p)*a)
+def system(n=4,nu=.05,skip=False):
+    M=rng.normal(size=(3,3))*.3; Om=rng.normal(size=3)
+    C=np.array([[0,-Om[2],Om[1]],[Om[2],0,-Om[0]],[-Om[1],Om[0],0]])
+    ks=[rng.normal(size=3)*2**(i/2) for i in range(n)]
+    L=lambda k:-nu*(k@k)*np.eye(3)-P(k)@(M+2*C)@P(k)      # strain, rotation, viscosity
+    phi=[]
+    for k in ks:
+        a=P(k)@(rng.normal(size=3)+1j*rng.normal(size=3)); phi.append(a/np.linalg.norm(a))
+    w=rng.normal(size=n)*2
+    def rates(E):
+        a=[np.sqrt(e)*f for e,f in zip(E,phi)]
+        T=np.zeros(n); Tb=0; Lb=0
+        for i,j in itertools.combinations(range(n),2):
+            for s in (1,-1):
+                kj=s*ks[j]; aj=a[j] if s==1 else a[j].conj(); kr=ks[i]+kj; wr=w[i]+s*w[j]
+                r=np.linalg.solve(-1j*wr*np.eye(3)-L(kr),B(ks[i],a[i],kj,aj))
+                T[i]+=2*np.real(a[i].conj()@B(kr,r,-kj,aj.conj()))
+                x=B(kr,r,-ks[i],a[i].conj())                # acts on wave kj
+                if not skip: T[j]+=2*np.real(aj.conj()@x)
+                Tb+=2*np.real(r.conj()@B(ks[i],a[i],kj,aj)); Lb+=2*np.real(r.conj()@L(kr)@r)
+        return T,Tb,Lb
+    return rates,n
+print("1. energy, waves plus beats, over the exchange; control = one partner does not answer")
+for t in range(3):
+    st=rng.bit_generator.state; f,n=system(); E=rng.uniform(.5,2,n); T,Tb,Lb=f(E); s=abs(T).sum()+abs(Tb)
+    rng.bit_generator.state=st; g,n=system(skip=True); U,Ub,_=g(E)
+    print(f"   sum {abs(T.sum()+Tb)/s:.1e}  beat balance {abs(Tb+Lb)/s:.1e}  control {abs(U.sum()+Ub)/s:.1e}")
+print("2. growth per unit strength is linear in the strengths, and free of the wave's own")
+f,n=system(); E1=rng.uniform(.5,2,n);E2=rng.uniform(.5,2,n); g=lambda E:f(E)[0]/E
+print(f"   nonlinearity {abs(g(E1+E2)-g(E1)-g(E2)).max()/abs(g(E1)).max():.1e}")
+G=np.array([g(np.eye(n)[j]+1e-9) for j in range(n)]).T
+print(f"   own share {abs(np.diag(G)).max()/abs(G).max():.1e}")
+print("3. long carrier on a neutral wave: growth change, carrier 30 and 300 times longer, same speed 1")
+nu,q,V,gam=.02,1.,1.,.5
+def A(k,damp): # one beat each side
+    return -(q*V/2)**2*sum(np.real(1/(damp+nu*((q+s*k)**2-q*q)-1j*0)) for s in(1,-1))
+def Fl(k,N):   # all beats: carrier cos(kx), steady
+    m=np.arange(-N,N+1); H=np.diag(-nu*((q+m*k)**2-q*q)).astype(complex)-1j*q*V/2*(np.eye(2*N+1,k=1)+np.eye(2*N+1,k=-1))
+    # shifted wave numbers: remove the drift by recentring on zero (same operator, other labels)
+    H=np.diag(-nu*(m*k)**2).astype(complex)-1j*q*V/2*(np.eye(2*N+1,k=1)+np.eye(2*N+1,k=-1)); return np.linalg.eigvals(H).real.max()
+a,b=[A(q/R,gam) for R in(30,300)]; print(f"   form A, bare beats:       {a:.4f} {b:.4f}  ratio {a/b:.2f}")
+for N1,N2 in((200,700),(300,1000)):
+    a,b=Fl(q/30,N1),Fl(q/300,N2); print(f"   form C, all beats kept:   {a:.5f} {b:.5f}  ratio {a/b:.2f}  (beats {N1},{N2})")
+print("4. mixtures: mean U, strength E, U'=F-nu U-E, E'=2(U-c)E ; F=2 nu=1 c=.5")
+F,n_,c=2.,1.,.5
+for p in(0,.3,.7,1):
+    U=(1-p)*F/n_+p*c;E=p*(F-n_*c);UE=p*c*(F-n_*c)
+    print(f"   turbulent share {p:.1f}: mean eq {F-n_*U-E:+.1e} energy eq {2*(UE-c*E):+.1e}  growth per strength {2*(U-c):+.2f}  transport {E:.2f}")

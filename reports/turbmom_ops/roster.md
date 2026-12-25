@@ -128,11 +128,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tancred** | round four: carry a few real swirls | statistical physics | asks what is thrown away | done |
 | **Leontine** | round four: motions that repeat with size, from the wall out | scaling and symmetry | wants one idea to do all the work | done |
 | **Severin** | round four: tests the three cards on paper and cost | tests | neutral | done |
-| **Ignatius** | round four, second set: what the exact equations force | exact identities | trusts nothing but algebra | at work |
+| **Ignatius** | round four, second set: what the exact equations force | exact identities | trusts nothing but algebra | done |
 | **Mathilde** | round four, second set: symmetry and invariants | group theory | looks for what stays the same | at work |
 | **Evander** | round four, second set: statistical physics of what isn't followed | non-equilibrium statistics | asks what an average forgets | at work |
 | **Sibylla** | round four, second set: vortex dynamics | vortices | thinks in shapes, then checks by hand | at work |
-| **Konrad** | round four, second set: exact and repeating solutions | dynamical systems | wants a theorem or a counterexample | at work |
+| **Konrad** | round four, second set: exact and repeating solutions | dynamical systems | wants a theorem or a counterexample | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

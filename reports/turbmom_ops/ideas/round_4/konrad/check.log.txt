@@ -1,0 +1,22 @@
+A. Ladder energy: what the mean loses equals what goes to heat, any factors, any shares
+   worst relative error of supply=heat and of equal flux at every level: 6.7e-16
+   control, sizes fed by the mean only: supply 8.00, heat 4.00 (must differ)
+B. Trio by hand: a1'=g a1+b1 a2a3, a2'=-n2 a2+b2 a1a3, a3'=-n3 a3+b3 a1a2
+   steady state residual 1.1e-16; triple product 0.2852 (formula 0.2852)
+   same pair averages, first sign flipped: residual 0.868, triple product -0.2852
+C. Chaotic map x->x/a (x<a), (x-a)/(1-a): exact mean of x is 1/2
+   single exact solutions give means 0, 1 and 0.247
+   weighted sum, orbits up to length 1: 0.700000
+   weighted sum, orbits up to length 2: 0.593671
+   weighted sum, orbits up to length 3: 0.547851
+   weighted sum, orbits up to length 4: 0.525697
+   weighted sum, orbits up to length 5: 0.514215
+   weighted sum, orbits up to length 6: 0.508006
+   weighted sum, orbits up to length 7: 0.504558
+   weighted sum, orbits up to length 8: 0.502613
+   equal weights, length 8: 0.3008
+   entropy rate = expansion rate = 0.6109 per step; needed solutions for M independent copies, visit of 4 steps:
+     M= 1: at least 1.2e+01
+     M= 3: at least 1.5e+03
+     M=10: at least 4.1e+10
+     M=30: at least 6.8e+31

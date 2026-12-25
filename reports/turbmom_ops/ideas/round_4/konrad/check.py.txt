@@ -1,0 +1,61 @@
+"""Algebra checks for Konrad's card. No flow is solved or stepped; under a second."""
+import itertools, math, random
+random.seed(1)
+print("A. Ladder energy: what the mean loses equals what goes to heat, any factors, any shares")
+worst=0
+for t in range(1000):
+    M=random.randint(1,7); nu=[1.0]; S=[0]*M; D=[0]*M
+    for m in range(M): nu.append(nu[-1]*(1+random.random()*3))
+    # largest size first: level M-1 feels the mean only
+    U2=random.random()+.1; tot=U2
+    for m in reversed(range(M)):
+        S[m]=tot                        # S_m^2 = mean + all larger sizes
+        D[m]=(nu[m+1]-nu[m])*S[m]/nu[m] # steady: gain (nu_{m+1}-nu_m)S_m^2 = loss nu_m D_m
+        tot+=D[m]
+    supply=nu[M]*U2; heat=nu[0]*tot
+    flux=[nu[m+1]*S[m] for m in range(M)]
+    worst=max(worst,abs(supply/heat-1),max(abs(f/supply-1) for f in flux))
+print("   worst relative error of supply=heat and of equal flux at every level: %.1e"%worst)
+# control: smaller sizes solved in the MEAN shear only (S_m^2=U2)
+U2=1.;nu=[1,2,4,8];s=nu[3]*U2;h=nu[0]*(U2+sum((nu[m+1]-nu[m])*U2/nu[m] for m in range(3)))
+print("   control, sizes fed by the mean only: supply %.2f, heat %.2f (must differ)"%(s,h))
+print("B. Trio by hand: a1'=g a1+b1 a2a3, a2'=-n2 a2+b2 a1a3, a3'=-n3 a3+b3 a1a2")
+g,n2,n3,b1,b2,b3=.3,.7,1.1,-1.5,.9,.6
+P=g*n2*n3/(-b1*b2*b3)
+a=[math.sqrt(-b1*P/g),math.sqrt(b2*P/n2),math.sqrt(b3*P/n3)]
+res=lambda a:[g*a[0]+b1*a[1]*a[2],-n2*a[1]+b2*a[0]*a[2],-n3*a[2]+b3*a[0]*a[1]]
+print("   steady state residual %.1e; triple product %.4f (formula %.4f)"%(max(map(abs,res(a))),a[0]*a[1]*a[2],P))
+am=[-a[0],a[1],a[2]]
+print("   same pair averages, first sign flipped: residual %.3f, triple product %.4f"%(max(map(abs,res(am))),am[0]*am[1]*am[2]))
+print("C. Chaotic map x->x/a (x<a), (x-a)/(1-a): exact mean of x is 1/2")
+def fix(word,a):
+    # composed branch is affine: f(x)=L x+c
+    L,c=1.,0.
+    for w in word:
+        s,o=(1/a,0.) if w==0 else (1/(1-a),-a/(1-a))
+        L,c=L*s,c*s+o
+    return c/(1-L),L
+def orbit_sum(word,a):
+    x,_=fix(word,a); s=0
+    for w in word:
+        s+=x; x=x/a if w==0 else (x-a)/(1-a)
+    return s
+def mean(a,N):
+    # traces and their derivative in beta; det = exp(-sum tr_n/n), keep n<=N
+    c=[1.]+[0]*N; d=[0.]*(N+1); tr=[0]*(N+1); dt=[0]*(N+1)
+    for n in range(1,N+1):
+        for w in itertools.product((0,1),repeat=n):
+            L=fix(w,a)[1]; tr[n]+=1/L; dt[n]+=orbit_sum(w,a)/L
+    for n in range(1,N+1):
+        c[n]=-sum(c[n-j]*tr[j] for j in range(1,n+1))/n
+        d[n]=-sum(d[n-j]*tr[j]+c[n-j]*dt[j] for j in range(1,n+1))/n
+    return sum(d)/sum(n*c[n] for n in range(N+1))
+a=.3
+print("   single exact solutions give means 0, 1 and %.3f"%(orbit_sum((0,1),a)/2))
+for N in range(1,9): print("   weighted sum, orbits up to length %d: %.6f"%(N,abs(mean(a,N))))
+def equal(a,N):
+    v=[orbit_sum(w,a)/N for w in itertools.product((0,1),repeat=N)]; return sum(v)/len(v)
+print("   equal weights, length 8: %.4f"%equal(a,8))
+h=-a*math.log(a)-(1-a)*math.log(1-a)
+print("   entropy rate = expansion rate = %.4f per step; needed solutions for M independent copies, visit of 4 steps:"%h)
+for M in (1,3,10,30): print("     M=%2d: at least %.1e"%(M,math.exp(4*M*h)))

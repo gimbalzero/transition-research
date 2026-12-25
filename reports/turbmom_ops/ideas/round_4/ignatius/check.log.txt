@@ -1,0 +1,16 @@
+1. energy, waves plus beats, over the exchange; control = one partner does not answer
+   sum 0.0e+00  beat balance 1.1e-16  control 4.1e-01
+   sum 6.8e-17  beat balance 6.8e-17  control 4.6e-01
+   sum 6.9e-17  beat balance 0.0e+00  control 3.1e-01
+2. growth per unit strength is linear in the strengths, and free of the wave's own
+   nonlinearity 7.8e-16
+   own share 2.6e-09
+3. long carrier on a neutral wave: growth change, carrier 30 and 300 times longer, same speed 1
+   form A, bare beats:       -1.0000 -1.0000  ratio 1.00
+   form C, all beats kept:   -0.00236 -0.00024  ratio 9.99  (beats 200,700)
+   form C, all beats kept:   -0.00236 -0.00024  ratio 9.99  (beats 300,1000)
+4. mixtures: mean U, strength E, U'=F-nu U-E, E'=2(U-c)E ; F=2 nu=1 c=.5
+   turbulent share 0.0: mean eq +0.0e+00 energy eq +0.0e+00  growth per strength +3.00  transport 0.00
+   turbulent share 0.3: mean eq +2.2e-16 energy eq +0.0e+00  growth per strength +2.10  transport 0.45
+   turbulent share 0.7: mean eq +0.0e+00 energy eq +0.0e+00  growth per strength +0.90  transport 1.05
+   turbulent share 1.0: mean eq +0.0e+00 energy eq +0.0e+00  growth per strength +0.00  transport 1.50
