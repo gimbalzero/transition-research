@@ -49,3 +49,28 @@ Checks of the program: (a) theta = 1/(mu_k+mu_p+mu_q), mu = lambda [∫_0^k p^2 
 2. Form A: theta > 0 for every triad. If not, form A loses its positivity even in round states.
 3. **Ko within 1.5 to 1.7** is asked of every form and version. Outside: a miss, reported as such. I expect at most one of V1 and V2 to lie inside, and that will **not** be a reason to prefer it.
 4. Form B wears more than form A, since stretching is added: a guess, no mark.
+
+---
+## Results of the first computation (unjudged, screen-grade)
+Script `validation/turbmom_v2_shared_kick.py`. Log of the full run: to follow with the card. A first program had a wrong energy formula; check (a) caught it (0.352 for 0.218) before any result was used.
+
+| Mark | Form A, carrying | Form B, carrying and stretching |
+|---|---|---|
+| Checks | (a) 0.2198 against 0.218: holds. (b) **fails as fixed**: draws and cutoffs differ by up to 5% at 2^15 points, 8% or more for the slender shape in form B | the same |
+| 1. Wear finite | holds: own wear 14,424 and growing without end as the cutoff falls; shared part taken off, 7.8 | holds at three shapes; slender shapes large and noisy |
+| 2. theta > 0 for every shape | holds, 45 of 45 | **FAILS**: negative at 7 to 40 shapes, changes with every draw |
+| 3. Ko in 1.5 to 1.7 | **FAILS: V1 1.94 to 1.98, V2 2.79 to 2.86, V3 1.95 to 2.07** | no converged number |
+
+Draws agree within 0.4%, but a finer grid of shapes moves V3 by 6%. **Reason:** three swirls of equal size hold equal energy, and then the source sigma is exactly zero. "Time = relation over source" (C1) has no meaning there, and V1 and V2 read
+their number at exactly that triad. So C1 is a bad choice, not only an approximate one, and V1 and V2 fall with it.
+
+## Second computation, fixed now, pushed before it is run
+**Form C: form A without C1.** The relation is kept whole: four numbers per shape (what mirror symmetry leaves of 2 x 2 x 2), and M T = sigma is solved for all of them at once. One choice fewer. The same with the kicks of form B, as **form D**.
+The life of a kick can no longer be read from a ratio at one triad. Listed before any number:
+- W1: tau_l = (energy that l exchanges, gains and losses each counted) / (rate at which that exchange is being built): ∫|t_l(T)| / ∫|t_l(sigma)|.
+- W2: 3 x W1, wear shared equally by three members, as V2.
+- W3: 3/4 x W1. While a kick l acts, the thing that must hold together is a relation of **four**, the three members and the kick. Wear shared equally makes its life 3/4 of a relation of three. For equal swirls under viscosity this is exact (3 nu k^2 against 4 nu k^2).
+
+**What I have already seen, so that nobody takes this for blind:** V3 = 1.95 to 2.07. W3 was thought of after that, and it lowers Ko by 0.909. I expect W1 near 2.0, W2 near 2.8, W3 near 1.8: **three misses.** The use of the run is to show whether the miss
+belongs to C1 or to the claim.
+Marks: (c) two draws and two shape grids agree within 2%, else no number is reported. (d) M has no direction in which a relation would grow. (e) Ko 1.5 to 1.7.
