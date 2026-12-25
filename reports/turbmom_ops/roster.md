@@ -94,6 +94,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | at work |
 | **Solvei** | examiner: Henrike's fading form W in the memory tests | examiner | neutral | at work |
 | **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | at work |
+| **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | at work |
+| **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | at work |
+| **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
