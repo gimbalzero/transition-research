@@ -1,0 +1,14 @@
+"""Author's rings3 functions (imported, not independent), asked for the sign of the own part and for the scatter over stirrer draws."""
+import numpy as np,io,contextlib,re
+src=open('rings3.py').read().split('print("5.')[0]; exec(src)
+for full in(False,True):
+  for r in(.1,1,3):
+    for ti,ks in enumerate(trios):
+        T=Xw(ks);v=[];sg=[]
+        for seed in range(6):
+            g=np.random.default_rng(100+seed);qs=[]
+            for _ in range(4):
+                n=g.normal(size=3);n/=np.linalg.norm(n);qs.append((r*n,Pj(n)@(g.normal(size=3)+1j*g.normal(size=3))))
+            base=sum(T[e]*hand(ks,[I3[i]+0j for i in e]) for e in np.ndindex(3,3,3)).real
+            o,k=rate(hand,ks,T,qs,full); v.append((o+k)/abs(o)); sg.append(np.sign(o/base))
+        print("full" if full else "carried",f"r={r} trio {ti}: own/hand-down sign {sg.count(-1.)} fading, {sg.count(1.)} growing; (own+ring)/|own| over 6 draws of 4 waves: "+" ".join(f"{x:+.2f}" for x in v),flush=True)

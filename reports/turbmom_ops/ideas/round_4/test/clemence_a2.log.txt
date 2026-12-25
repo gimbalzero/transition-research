@@ -1,0 +1,2 @@
+ring with weight m_x m_y A(E_x,E_y) = squares with a shape-dependent weight: largest miss 1.9e-13
+volume change, one flow carries all three: max 4.4e-15 ; when the three also bend the stirrer: median 0.79

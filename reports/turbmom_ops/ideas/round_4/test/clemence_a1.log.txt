@@ -1,0 +1,22 @@
+identity, odd in inner spin: miss 1.2e-13 ; same with even spin weight: miss 2.27 (not an identity)
+curl H = s|k|H: [0.0, 0.0]
+ring weight terms 1920  max power of one m 2  max E power 1
+S4 invariant with sign +: True
+  weight: Taylor+quadrature -15.3792634888  polynomial -15.3792634888
+  weight: Taylor+quadrature -28.8839261971  polynomial -28.8839261971
+  weight: Taylor+quadrature -57.9334345016  polynomial -57.9334345016
+  h=1 (energy) -1.8e-14, h=m (helicity) -3.1e-14, equal E any h -1.2e-14
+terms with an odd, otherwise free wave: 1692 ; without any: 228 ; odd in two opposite waves: 1056 ; neither: 168
+  example out of reach: [((0, 0, 2, 1, 0, 1), (0, 0, 1, 1, 0, 1), 0), ((0, 0, 2, 2, 0, 0), (0, 0, 1, 1, 1, 0), 0)] [-12, -8]
+planar partner relation miss 3.1e-15 signs [(-1, 1)]
+partner sign in planar orientation 1
+degree of geometry uses is 4 in m with W of degree 1: 4
+  P, all plain uses: classes in target 84, uses 1400, rank 193, left over 35 classes -> NOT IN the set
+  P, plus uses with the third channel's size through geometry: classes in target 84, uses 1564, rank 210, left over 47 classes -> NOT IN the set
+  P, also dropping every term odd in two opposite waves: classes in target 37, uses 936, rank 122, left over 24 classes -> NOT IN the set
+  control: 200 random uses mixed: classes in target 199, uses 1400, rank 193, left over 0 classes -> IN the set
+  control spoiled by one out-of-reach term: classes in target 200, uses 1400, rank 193, left over 1 classes -> NOT IN the set
+  plain uses: length left 0.751 (rank 193)
+  plus geometry uses: length left 0.716 (rank 210)
+  plus removing all terms odd in two opposite waves: length left 0.594 (rank 221)
+  length held by the 228 out-of-reach terms: 0.350; by the 168: 0.303

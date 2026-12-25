@@ -1,0 +1,146 @@
+from common import *
+rng=np.random.default_rng(77)
+# --- fluid identity by my own basis, plus ring lemma, sign of partner in planar orientation
+nn=np.linalg.norm; w=0;w2=0
+def ch(A,B,C,D,p=1):
+    k=A[0]+B[0]; return sum(s**p*nn(k)*f(A[1],B[1],H(-k,s))*f(H(k,s),C[1],D[1]) for s in(1,-1))
+for _ in range(300):
+    a,b,c=rng.normal(size=(3,3))*np.exp(rng.normal(size=(3,1))); W=[(k,H(k,rng.choice([1,-1]))) for k in(a,b,c,-a-b-c)]
+    t=[ch(W[0],W[1],W[2],W[3]),ch(W[1],W[2],W[0],W[3]),ch(W[2],W[0],W[1],W[3])]; w=max(w,abs(sum(t))/max(map(abs,t)))
+    t=[ch(W[0],W[1],W[2],W[3],0),ch(W[1],W[2],W[0],W[3],0),ch(W[2],W[0],W[1],W[3],0)]; w2=max(w2,abs(sum(t))/max(map(abs,t)))
+print("identity, odd in inner spin: miss %.1e ; same with even spin weight: miss %.2f (not an identity)"%(w,w2))
+# curl check
+k=rng.normal(size=3); print("curl H = s|k|H:",[float(abs(1j*np.cross(k,H(k,s))-s*nn(k)*H(k,s)).max().round(15)) for s in(1,-1)])
+P=ring_weight(); print("ring weight terms",len(P)," max power of one m",max(max(k[0]) for k in P)," max E power",max(max(k[1]) for k in P))
+print("S4 invariant with sign +:",all(P.get(rel(k,g))==v for g in S4 for k,v in P.items()))
+# second method: Taylor recursion on numbers + Gauss-Hermite, extract coefficient c1c2c3c4 by signs
+x,wt=np.polynomial.hermite_e.hermegauss(4); wt=wt/wt.sum()
+G=np.array(list(it.product(x,repeat=6)));Wt=np.prod(np.array(list(it.product(wt,repeat=6))),1)
+for t in range(3):
+    m=rng.normal(size=6);E=rng.uniform(.2,2,6);h=rng.normal(size=6); val=0
+    for sg in it.product((1,-1),repeat=4):
+        u=[G*E**.5]
+        for n in range(4):
+            d=np.zeros_like(G)
+            for T,s in zip(TR,sg):
+                for i in range(3):
+                    a,b,c=T[i],T[(i+1)%3],T[(i+2)%3]
+                    d[:,a]+=s*(m[c]-m[b])*sum(u[j][:,b]*u[n-j][:,c] for j in range(n+1))
+            u.append(d/(n+1))
+        c4=24*sum(u[j]*u[4-j] for j in range(5)); val+=np.prod(sg)*(Wt@(c4@h))/16
+    pv=sum(v*np.prod(m**np.array(k[0]))*np.prod(E**np.array(k[1]))*h[k[2]] for k,v in P.items())
+    print("  weight: Taylor+quadrature %.10f  polynomial %.10f"%(val,pv))
+ev=lambda m,E,h:sum(v*np.prod(m**np.array(k[0]))*np.prod(E**np.array(k[1]))*h[k[2]] for k,v in P.items())
+m=rng.normal(size=6);E=rng.uniform(.2,2,6);print("  h=1 (energy) %.1e, h=m (helicity) %.1e, equal E any h %.1e"%(ev(m,E,np.ones(6)),ev(m,E,m),ev(m,np.ones(6),rng.normal(size=6))))
+# --- membership
+par=lambda k:[k[0][e]%2 for e in range(6)]
+free=lambda k,e:k[1][e]==0 and k[2]!=e
+A=[k for k in P if not any(par(k)[e] and free(k,e) for e in range(6))]
+A1=[k for k in P if any(k[0][e]==1 and free(k,e) for e in range(6))]
+OO=[k for k in P if any(par(k)[e] and par(k)[5-e] for e in range(3))]
+B=[k for k in A if k not in set(OO)]
+print("terms with an odd, otherwise free wave:",len(A1),"; without any:",len(A),"; odd in two opposite waves:",len(OO),"; neither:",len(B))
+print("  example out of reach:",B[:2],[P[b] for b in B[:2]])
+# partner sign in planar orientation, on fluid couplings, and the swap 2<->4 (03<->13) for inner edge 0
+def tet(kv,hh,trs): return np.prod([f(*[hh[(e,i)] for e in T]) for i,T in enumerate(trs)])
+w=0
+def tetra(p,q,r,sp,odd=(0,)):
+    # quartet waves 1,2,3,4 (edges 02,03,12,13) with trio2 (1,3,5), trio3 (2,5,4); returns ring, partner, square with inner spin sums
+    k1,k2,k3=p,q,r;k4=-(k1+k2+k3)   # edges1,2 leave v0 ; 3,4 leave v1
+    h={1:H(k1,sp[0]),2:H(k2,sp[1]),3:H(k3,sp[2]),4:H(k4,sp[3])}; hc={e:np.conj(v) for e,v in h.items()}
+    y=-(k1+k3); cl=f(hc[1],hc[3],H(-y,sp[4]))*f(hc[2],H(y,sp[4]),hc[4])
+    def inner(a,b,c,d,ka): return sum(s*nn(ka)*f(H(-ka,s),h[a],h[b])*f(H(ka,s),h[c],h[d]) for s in(1,-1))
+    return inner(1,2,4,3,k1+k2)*cl, inner(1,4,2,3,k1+k4)*cl, inner(1,3,2,4,k1+k3)*cl
+for _ in range(200):
+    r=tetra(*rng.normal(size=(3,3)),rng.choice([1,-1],5)); w=max(w,min(abs(r[0]+z*r[1]+zz*r[2]) for z,zz in[(ZA,ZB) for ZA in(1,-1) for ZB in(1,-1)])/max(map(abs,r)))
+sg=[ (z,zz) for z in(1,-1) for zz in(1,-1) if abs(r[0]+z*r[1]+zz*r[2])<1e-10]
+print("planar partner relation miss %.1e signs"%w,sg)
+SW=-sg[0][0]   # planar partner has trio (4,5,2) = minus (2,5,4)
+print('partner sign in planar orientation',SW); swap=[0,1,4,3,2,5]
+# Full set of uses. Relabelling classes by canonical form
+canon={}
+def can(k):
+    if k not in canon: canon[k]=min(rel(k,g) for g in S4)
+    return canon[k]
+def vec(P): 
+    o=defaultdict(int)
+    for k,v in P.items(): o[can(k)]+=v
+    return {k:v for k,v in o.items() if v}
+v=vec(P)
+Epat={(k[1],k[2]) for k in P}
+# generators: every m-monomial of degree 3 in the 5 other waves with every E,h pattern free of wave 0 (all, not only those reached)
+mono=[c for c in it.product(range(4),repeat=6) if sum(c)==3]
+gens=[]
+def gen(dic,z=1):
+    o=defaultdict(int)
+    for k,c in dic.items(): o[can(k)]+=c;o[can(rel(k,swap))]+=z*SW*c
+    return {a:b for a,b in o.items() if b}
+pats=[p for p in {(rel(((0,)*6,)+p,g)[1:]) for p in Epat for g in S4+[swap]} if p[0][0]==0 and p[1]!=0]
+extra=[]
+for E_,h_ in pats:
+    for c in mono:
+        if c[0]==0: gens.append(gen({((1,)+c[1:],E_,h_):1}))
+    # geometry use: common weight d(outer)(x^2-z^2), z the third channel's wave, z^2 = sum outer^2 - x^2 - y^2
+    for j in range(1,6):
+        d={}
+        def add(k,cf): d[k]=d.get(k,0)+cf
+        for q,cf in((0,2),(1,-1),(2,-1),(3,-1),(4,-1),(5,1)):
+            mm=[0]*6;mm[0]=1;mm[j]+=1;mm[q]+=2; add((tuple(mm),E_,h_),cf)
+        extra.append(gen(d,-1))   # x^2-z^2 changes sign when the rings swap
+print("degree of geometry uses is 4 in m with W of degree 1:",sum(next(iter(extra[0]))[0]) if extra[0] else None)
+gens=[g for g in gens if g]; extra=[g for g in extra if g]
+def solve(target,gs,label,drop=lambda k:False):
+    gs=[{a:b for a,b in g.items() if not drop(a)} for g in gs]; target={a:b for a,b in target.items() if not drop(a)}
+    keys=sorted({k for g in gs for k in g}|set(target)); id={k:i for i,k in enumerate(keys)}
+    pr=2147483629; rows=[{id[k]:c%pr for k,c in g.items()} for g in gs if g]
+    piv={}
+    def red(r):
+        while r:
+            l=min(r)
+            if l not in piv: return r
+            c=r[l]
+            for a,b in piv[l].items():
+                z=(r.get(a,0)-c*b)%pr
+                if z: r[a]=z
+                else: r.pop(a,None)
+        return r
+    for r in rows:
+        r=red(dict(r))
+        if r:
+            l=min(r);inv=pow(r[l],-1,pr);piv[l]={a:b*inv%pr for a,b in r.items()}
+    # full reduction of the target
+    t={id[k]:c%pr for k,c in target.items()}; res={}
+    while t:
+        l=min(t)
+        if l in piv:
+            c=t[l]
+            for a,b in piv[l].items():
+                z=(t.get(a,0)-c*b)%pr
+                if z:t[a]=z
+                else:t.pop(a,None)
+        else: res[l]=t.pop(l)
+    print(f"  {label}: classes in target {len(target)}, uses {len(rows)}, rank {len(piv)}, left over {len(res)} classes -> {'IN' if not res else 'NOT IN'} the set")
+solve(v,gens,"P, all plain uses")
+solve(v,gens+extra,"P, plus uses with the third channel's size through geometry")
+opp=lambda k:any(k[0][e]%2 and k[0][5-e]%2 for e in range(3))
+solve(v,gens+extra,"P, also dropping every term odd in two opposite waves",opp)
+r2=np.random.default_rng(5); ctl=defaultdict(int)
+for g in r2.choice(len(gens),200,replace=False):
+    c=int(r2.integers(-9,10))
+    for a,b in gens[g].items(): ctl[a]+=b*c
+ctl={a:b for a,b in ctl.items() if b}
+solve(ctl,gens,"control: 200 random uses mixed")
+k0=can(A[0]); ctl[k0]=ctl.get(k0,0)+1; solve(ctl,gens,"control spoiled by one out-of-reach term")
+
+orb=lambda k:len({rel(k,g) for g in S4})
+def share(gs,label):
+    keys=sorted({k for g in gs for k in g}|set(v)); id={k:i for i,k in enumerate(keys)}; sc=np.array([orb(k)**-.5 for k in keys])
+    M=np.zeros((len(keys),len(gs)));b=np.zeros(len(keys))
+    for j,g in enumerate(gs):
+        for k,c in g.items(): M[id[k],j]=c
+    for k,c in v.items(): b[id[k]]=c
+    M*=sc[:,None];b*=sc;U,s_,_=np.linalg.svd(M,full_matrices=False);U=U[:,s_>1e-9*s_[0]];r=b-U@(U.T@b)
+    print(f"  {label}: length left {np.linalg.norm(r)/np.linalg.norm(b):.3f} (rank {U.shape[1]})")
+share(gens,"plain uses"); share(gens+extra,"plus geometry uses")
+share(gens+extra+[{can(k):1} for k in OO],"plus removing all terms odd in two opposite waves")
+z=set(A);print("  length held by the 228 out-of-reach terms: %.3f; by the 168: %.3f"%tuple((sum(P[k]**2 for k in q)/sum(x*x for x in P.values()))**.5 for q in(A,B)))

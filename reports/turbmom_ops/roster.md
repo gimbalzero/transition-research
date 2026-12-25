@@ -137,7 +137,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hortense** | round four: tests the forms of the second set on paper and cost | tests | neutral | done |
 | **Balthasar** | judge: the two exclusions from round four's replies | - | neutral | done |
 | **Eudora** | prior art: are the two exclusions already published? | reading | neutral | done |
-| **Clemence** | judge: does the renaming rule fix the ring sum? | - | neutral | at work |
+| **Clemence** | judge: does the renaming rule fix the ring sum? | - | neutral | done |
 | **Ansgar** | step back from the theory book: the one next question | mathematical physics of turbulence closures | slow, blunt, asks what would change their mind first | done |
 | **Isidora** | examiner: runs the settled-twins check by its fixed lines | tests | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |

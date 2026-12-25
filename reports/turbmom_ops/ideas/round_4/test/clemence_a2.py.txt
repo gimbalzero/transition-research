@@ -1,0 +1,19 @@
+"""Odd in two opposite waves: ring turned exactly into squares, for ANY dependence on those waves' energies. Also the three-carried-fields volume."""
+from common import *
+rng=np.random.default_rng(3); nn=np.linalg.norm; E=lambda k:np.exp(-1.3*nn(k)**1.7)*(1+nn(k)); w=0
+for _ in range(300):
+    a,b,c=rng.normal(size=(3,3));d=-a-b-c; h=[H(k,rng.choice([1,-1])) for k in(a,b,c,d)]
+    F=lambda i,j,k,l,ka:sum(s*nn(ka)*f(H(-ka,s),h[i],h[j])*f(H(ka,s),h[k],h[l]) for s in(1,-1))
+    X,Y,Z=F(0,1,2,3,a+b),F(1,2,0,3,b+c),F(2,0,1,3,c+a); A=E(a+b)*E(b+c)**2   # weight with energies of both inner waves
+    w=max(w,abs(A*X*Y-A*(Z*Z-X*X-Y*Y)/2)/abs(A*X*Y))
+print("ring with weight m_x m_y A(E_x,E_y) = squares with a shape-dependent weight: largest miss %.1e"%w)
+# volume: carried by one flow; and under full action of a member back on the stirrer
+P=lambda k:np.eye(3)-np.outer(k,k)/(k@k); w1=[];w2=[]
+for _ in range(300):
+    q,k1,k2=rng.normal(size=(3,3)); K=[k1,k2,-q-k1-k2]; r=lambda k:P(k)@(rng.normal(size=3)+1j*rng.normal(size=3))
+    v=r(q); W=[r(k) for k in K]; full=[];car=[]
+    for i,k in enumerate(K):
+        o=np.cross(W[(i+1)%3],W[(i+2)%3]); u=1j*np.cross(k,W[i])/(k@k); ov=1j*np.cross(q,v)
+        c=np.dot(1j*np.cross(k+q,np.cross(v,W[i])),o); car.append(c); full.append(c+np.dot(1j*np.cross(k+q,np.cross(u,ov)),o))
+    w1.append(abs(sum(car))/max(map(abs,car)));w2.append(abs(sum(full))/max(map(abs,full)))
+print("volume change, one flow carries all three: max %.1e ; when the three also bend the stirrer: median %.2f"%(max(w1),np.median(w2)))

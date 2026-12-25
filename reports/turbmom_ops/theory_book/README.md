@@ -39,6 +39,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 |---|---|---|
 | Deriving the slope from conservation, symmetry, no slip and linear response alone | a family of motions keeps them all and has slope kappa/c for any c. The family breaks slow carrying, so an argument that uses slow carrying isn't hit | JUDGED |
 | Choosing turbulence by adding more steady averaged identities | laminar flow and mixtures satisfy every one of them | JUDGED |
+| Getting the ring sum, or a number, from the renaming rule (Kelvin's theorem) by itself | at the order where rings first enter, from a Gaussian start in a round field, the rule doesn't reduce rings to squares, and it supplies no lifetime. Open: the whole series, settled spectra, walls, the rule together with the dynamics | JUDGED |
 | Following real motion in time through the whole depth | cost grows at least about as the square of the speed | TESTED |
 | Small swirls as steady patterns that repeat in a plan **and vary in all three directions**, in a uniform gradient G | (G p).grad u = 0: only simple shear allows them; larger swirls also stretch. Waves on a real mean U(y) are untouched, and so are patterns uniform in one direction | JUDGED |
 | Swirls that grow linearly on shears set by averages, with no source | growth of <E^q> is convex in q: level average energy means single swirls die. Holds for independent shears and swirls that share nothing | JUDGED; the mathematics is textbook |
@@ -57,7 +58,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 1. *What is lost in pair averages* seems to be how trios hang together. Pair theories hold each coupling squared, so its sign is gone. Best evidence: two sets of given stirrers with the same averages gave 5.19 and 2.26 for the same quantity (`pieces.md`, screen-grade). No closure on those averages can meet both.
 2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
 3. *Roads still open:*
-   - **(a) Rings, computed.** We hoped the renaming rule of fluid particles (Kelvin's theorem) would hand us the ring sum without a number. Its author now says no: the rule ties couplings to couplings and holds no energy and no time (`ideas/round_4/mathilde/rings.md`, with a judge now). Rings may still matter, but they would have to be computed.
+   - **(a) Rings, computed.** They aren't small: for swirls of like size, in made-up round fields, rings oppose a trio's own losses and exceed them (JUDGED, `judge/round_4_rings_derivation.md`). They would have to be computed, not deduced.
    - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known.
    - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
 4. *Leaning:* open. (a) was the lean until its shortcut fell. Whatever comes next has to say how long swirls remember each other, since that is the unknown no identity has supplied.
@@ -68,4 +69,4 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 **Are a swirl's partners strangers?** Take two motions that share everything a pair equation sees and differ only in the signs of whole trios. Do they *settle* to the same exchange? The test is six made-up swirls, solved as a steady linear problem; lines fixed before any size was known (card, section 4).
 - *Settle alike:* rings don't matter, and the memory is the one thing left to find.
 - *Settle far apart:* no new pair equation until somebody shows that rings cancel in a fluid.
-- Either way cost near a wall stays unsolved. A judge is also redoing Mathilde's negative. No flow is simulated before an equation stands on paper.
+- Either way cost near a wall stays unsolved. No flow is simulated before an equation stands on paper.

@@ -1,0 +1,17 @@
+energy patterns: ring 16 , square 8 , any square of an energy: False
+  one hump     c=0.5  rings/squares +0.675 +- 0.052   rings +3.263e-02 squares +4.835e-02
+  one hump     c=1    rings/squares +0.251 +- 0.006   rings +2.133e-01 squares +8.503e-01
+  one hump     c=2    rings/squares +0.042 +- 0.003   rings +1.711e-01 squares +4.062e+00
+  narrow band  c=0.7  rings/squares +0.464 +- 0.008   rings +1.152e-01 squares +2.481e-01
+  narrow band  c=1    rings/squares +0.294 +- 0.005   rings +2.314e-01 squares +7.863e-01
+  narrow band  c=1.5  rings/squares +0.197 +- 0.004   rings +2.292e-01 squares +1.166e+00
+  wide band    c=0.3  rings/squares -0.354 +- 2.356   rings -1.068e-02 squares +3.021e-02
+  wide band    c=1    rings/squares -0.371 +- 0.136   rings -2.507e-01 squares +6.758e-01
+  wide band    c=3    rings/squares -0.525 +- 0.077   rings -2.219e+00 squares +4.224e+00
+  stirrer 10 times longer: rings/squares -0.961 (scatter 0.007, 0.011)
+  stirrer 30 times longer: rings/squares -0.991 (scatter 0.007, 0.011)
+seconds 26
+
+real	0m25.703s
+user	0m25.021s
+sys	0m0.774s

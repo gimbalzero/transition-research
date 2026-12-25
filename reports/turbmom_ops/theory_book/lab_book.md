@@ -151,3 +151,14 @@ Line fixed before any size: 40 nets, D = |ln(h+/h-)| where the busiest trio's me
 **Broke on.** Nothing yet. The assumption at risk is "partners are strangers".
 **Taught.** Ask whether the missing quantity is a function of what we carry before looking for its formula.
 **Unsure.** A fluid has many rings of both signs, and they may cancel. A large D closes "derived", not "right". A small D still leaves 1c far over the cost line. My view of a short equation with nothing fitted, right on every row: unlikely, not excluded.
+
+## 12-25, a correction to the correction (Ada)
+The mark for the box constant is **1.45 to 1.79**, not 1.5 to 1.7. The older pair had no source; a judge had said so, and `pieces.md` replaced it on the same day. I copied it from memory. Take marks from the marks file, never from memory.
+
+## 12-26, 00:10, the ring negative judged (Ada, from Clemence's report)
+**Question.** Mathilde gave up their own idea. Is the "no" right, and how wide is it?
+**Outcome.** `JUDGED` sound with limits (`judge/round_4_rings_derivation.md`), confirmed by a second method and a larger exact rank test. Short proof: of the 1920 terms with which rings enter, 228 have no wave the rule can act on.
+Allowed wording: "At the order where rings first enter, from a Gaussian start in a round field with free spectra, the renaming rule doesn't reduce the ring sum to squares, and by itself it supplies no number and no lifetime."
+**Corrects the entry above.** (1) For like sizes rings do *not* add to own losses; they oppose and exceed them (a wrong sign in Mathilde's table). (2) "Can never set a lifetime" is too wide: the rule used together with the dynamics is open. (3) Ring over square, sharper: +0.675 +- 0.052, +0.251 +- 0.006, +0.042 +- 0.003 for one field at three sizes, so clearly not one number.
+**Taught.** Rings are as large as what pair equations keep, and of the other sign, at least at the start of motion. That makes the settled question (are partners strangers?) the right one to ask next.
+**Unsure.** All of this is at a Gaussian start. Nothing here is about a settled flow.
