@@ -192,3 +192,34 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_leas
 **What isn't shown.** A guarantee: the argument covers pairs of times only. Moving wave vectors, viscosity, a steady state, walls, many sizes. That "least moved in energy" is what fluid does: it is a choice. Seven of the hard cases had been seen before this form was written.
 
 **Next, test 3:** uniform shear with moving wave vectors and viscosity. Does the equation grow, and does the share stay finite as the box gets larger? To be fixed here before it is computed.
+
+---
+## What the equation is as the step goes to zero (by hand, unjudged; asked for by Ada)
+Fix a birth time s and write S(t) = G(t,s) R(s) G(t,s)^H. Without the cap, dG/dt = (L - h) G and dS/dt = D, D = (L - h) S + S (L - h)^H. The demand is S <= R at every t.
+- *Contact.* A coefficient is one where S f = R f for some f, with f^H R f = 1. Nearby, the largest eigenvalue of R^-1/2 S R^-1/2 changes at the rate **y = f^H (D - dR/dt) f**: how much faster the survivors grow than the average they belong to.
+- *One short step dt.* Off contact, or with y <= 0, the map does nothing. With y > 0 it takes off S - S_c = dt y g g^H + O(dt²), g = R f. Put M = 1 - dt m into M S M = S_c. This gives, at first order,
+ **m S + S m = max(y, 0) g g^H,  dG/dt = (L - h - m) G,  only while a coefficient is one.**
+ For full-range S this has exactly one Hermitian solution, m >= 0. With several contacts at once, max(y, 0) becomes the positive part of the matrix f_i^H (D - dR/dt) f_j. At birth S = R, every direction is in contact, and the same formula holds.
+- *So how often M is applied doesn't enter.* Two half steps and one full step differ by O(dt²), a whole run by O(dt), as long as no direction runs empty. The equation has no step in it: **the memory loses extra grip at just the rate that keeps the survivors within what is there.**
+- *In words for a steady flow:* dR/dt = 0, and the cap acts only while a coefficient sits at one and main flow would lift the survivors faster than the fading lowers them.
+- **Where this argument stops.** (i) Where a direction empties, m grows like y/(2 S_vv) without bound. The equation is then singular, and I have no proof that its solution exists beyond that moment or is the only one. (ii) The right side jumps at contact; that solutions exist for such equations is a known theory
+ (motion held inside a moving set), not checked here for the coupled system. (iii) dR/dt contains the exchange made by the same memories, but at a given moment it follows from R and G alone, so nothing has to be solved in a loop.
+
+*The three cases where step 0.1 went negative* are 0/10, 3/10 and largest waves 1/3. My guess: with turning 10 a step of 0.1 is one full radian, so the step doesn't follow the turning. A guess has to be tested:
+
+**Test 2c, fixed now** (`validation/turbmom_v2_exact_motion_step.py`; one M per mirror pair):
+- *c1.* One memory with a given smooth R(t) and L, the motion between caps exact, the cap applied at steps 0.04, 0.02, ... The error against a much finer one halves with the step (ratio 1.7 to 2.3), for an R that stays full and for one whose smaller energy dips to 1e-4 of the larger.
+- *c2.* The three cases to 5 time units at steps 0.05 and 0.025: lowest eigenvalue above -1e-9 at both, share within 20% of each other. If one goes negative at 0.025, "three coarse-step cases" was wrong and I say so.
+- *Prediction:* c1 holds, less surely near empty. c2 holds.
+
+## Test 3: form 1b in the alive test. Marks fixed now; NOT to be run before Ada's word
+Emeka's program (`src/turbmom/v2_alive.py`, 408b2530), under a judge's check now. My class: `src/turbmom/v2_capped.py`, the eighth form (`Kept`) with the cap, one map per mirror pair, on the two directions across each wave. Emeka's marks B1 to B3, U3 and U4 of [alive_test.md](../wall/alive_test.md) (on `claude/piece-wall`) apply unchanged.
+- **First run, one case:** net 2.5, start energy 0.1, viscosity 1/100, step 0.05, memory 10, to S t = 40.
+- **K1. Lowest eigenvalue above -1e-3 of the mean energy per wave** (Emeka's U3). The eighth form went to -0.6 to -1.4. If it fails, form 1b has no guarantee worth the name with moving wave vectors, and the page says so at the top.
+- **K2. The word** (alive, dead, undecided) by B1, and -uv/k between 0.20 and 0.40 if alive.
+- **K3. The share** (as in test 2, windows of 5 in S t) **may be anything; it is reported, not a mark on life.** But: *below 10%* the memory is that of the eighth form and the cap is a guard. *10 to 50%*: the result is one of both together. *Above 50%*: whatever comes out is a result of the cap, not of pressure fading, and may be told
+ only so.
+- K4. Energy of the exchange zero within 1e-12; half the step changes the averages over S t 30 to 40 by less than 10% (run only after the first case is in).
+- **Prediction:** K1 holds. Alive, 60%. -uv/k 0.2 to 0.3. Share 15 to 40% over S t 20 to 40, since production works against the fading there all the time.
+- *Checks before that run* (`validation/turbmom_v2_exact_motion_capped.py`): with the cap never reached the class gives the eighth form's numbers exactly; energy zero 1e-12; M <= 1 and M S M^H <= R within 1e-9; mirror waves get conjugate maps, exactly; net put back moves S with its wave; Emeka's P3 (energy gained from a streak at short time, 2%).
+- Progress is saved after every S t = 2 and a restart is shown bit-identical.
