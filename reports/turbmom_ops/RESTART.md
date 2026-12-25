@@ -14,7 +14,7 @@ The owner can restart the weekly usage limit at once when it ends, so it no long
 ## State (2026-12-25, 06:45 UTC)
 
 - **Main line:** the eighth form with form 1c ([equation](judge/exact_motion_form_1c_derivation.md): judged sound with limits; written out on `claude/piece-exact-motion`, `pieces/exact_motion/equation.md`). Nothing fitted; 14 choices listed. Not solved near any wall; a wall solve would take 5 to 25 days as the program stands.
-- **First problem:** it misses weak shear (C1 0.245, asked 0.44 to 0.76). Shown so far: neither the stirring nor the large swirls of the test explain it; chance isn't excluded. Next: R3 ([second design](judge/weak_shear_miss_design_2.md)), run by Eleonora; its order and readings are in [pieces.md](pieces.md).
+- **First problem:** it misses weak shear (C1 0.245, asked 0.44 to 0.76). Shown so far: neither the stirring nor the large swirls of the test explain it; chance isn't excluded. With given stirrers in weak shear the step that fails is "the memories multiply" ([report](judge/weak_shear_chain_report.md)). Next: Celeste proposes a memory for the pair, by hand.
 - **On hold:** more work on the cap, the channel run, pieces 5 and 6, and a small simulation of the exact equations in the tiny box (the owner was asked on 12-25, no answer yet).
 - **Open sessions:** Ada, Celeste, Emeka (idle), Clara (idle). Main 444ed18, CI green; the nightly of about 10:12 UTC has to confirm the repair.
 - Every ruling and decision since 12-25, 02:00 UTC is in [pieces.md](pieces.md). Where the paragraphs below differ, this one holds.
