@@ -218,7 +218,21 @@ Two exact demands on every solution. They need only that the exchange makes no e
 
 **What this means for joining.** Only the wakes fit the form "one memory curve and conserving triads per wave". Jets and spatial mixing layers (4 of the 5 rows) need the exchange written with draws or in space. Pieces 1 and 2 should state their result as operators on fields, not as a table of waves.
 
-## 15. A memory that depends on the stirrers: which one has all the zeros? (tests fixed and pushed before their program; unjudged)
+## 15. A memory that depends on the stirrers: which one has all the zeros? (tests fixed and pushed before their program)
+
+> **Judge on d23838f8, parts 15 and 16: SOUND WITH LIMITS once corrected** (`judge/version2_form_w_derivation.md`, coordinator's branch). UNSOUND: that even stirring is exactly free for the three together. Corrected in place. **May be said:**
+> - "Without viscosity, a fading X^H N^H N X, with X local and proportional to the stirrer's curl or its derivatives, makes no vorticity where the stirrers have none, whatever N is."
+> - "Among forms local before N, (∇²a·∇)v is the lowest that vanishes at a still edge and for streaks acting on any motion that doesn't vary along them. Its strength, its pressure part and the square are chosen."
+> - "It is one of six terms in the product-rule expansion of ∇²(a·∇v + v·∇a), and with constant weights the only one with these zeros. That it measures loss of grip is assumed."
+> - "With nothing adjusted, W gives a box constant of 1.56, inside the mark, and misses skewness and, with the memory held, both weak-shear marks (screen-grade)."
+>
+> **Not shown or not true:**
+> - *W has a zero the exact motion lacks.* Only uniform carrying is free. A steady even gradient already weakens what three swirls hand down; under steady turning their phases run apart.
+> - The clean edge isn't shown with viscosity or at a wall without slip, and it needs every stirrer free of vorticity there, not a wandering edge.
+> - W1 to W3 are no evidence, and 1.56 is no support for W: I pushed no prediction, the frame was chosen with box data in view, and other rules land in the mark too. The misses count against this form in this frame; they don't refute its claim.
+>
+> **Choices, the full count:** strength α = 1 (Ko goes as α^(2/3), so the mark allows 0.90 to 1.23); no pressure part, β = 0 (P after N would lower the loss by about 40% for stirrers of equal and smaller size); a mirror-odd part left out; the square; the 1/2 in h; Gaussian stirrers; main flow left out; "streaks cost cross-flow no
+> grip", though they do make new streaks from it. Without that last one and the turning demand a lower form, (curl a)_j ∇v_j, passes the rest.
 **The question** (from the ruling): keep V's clean edge without fading streaks or uniform motion, or show that nothing can.
 
 **Step 1: where the clean edge comes from.** Let C[a]v = N X_a v, where X_a is a local expression with a factor curl a (or its derivatives), and N any operator, local or not. Then h v = P X_a^H N^H N X_a v. The last thing that acts before P is X_a^H, and it is zero wherever curl a is. So **h v has no
@@ -230,11 +244,11 @@ vorticity there, whatever N and v are.** N is free. Neither V nor part 13 used t
 - *Uniform a:* zero, p² = 0. *Uniform v:* zero, k = 0. *Rigid turning and any uniform gradient of a:* zero, since ∇²a = 0.
 - *Units:* a rate needs two inverse lengths. Taken from k they spoil uniform v; taken from p they spoil the edge. **Only the result, q = k + p, is left: N = (-∇²)^-1.**
 
-**Form W:** C[a]v = ∇^-2 [ (∇²a·∇) v ], h_s = (1/2) ∫_0^s dr E[ C[A_r a]^H C[A_r a] ], put where the seventh form has its pressure fading. In words: *a swirl loses its grip through what a stirrer does unevenly across it. What the stirrer does evenly, carrying, turning or stretching all alike, costs nothing.*
+**Form W:** C[a]v = ∇^-2 [ (∇²a·∇) v ], h_s = (1/2) ∫_0^s dr E[ C[A_r a]^H C[A_r a] ], put where the seventh form has its pressure fading. In words: *a swirl loses its grip through what a stirrer does unevenly across it. What the stirrer does evenly, carrying, turning or stretching all alike, costs nothing.* (Reading withdrawn in part 16; and in the exact motion only carrying is free.)
 - Kept from the seventh form: energy, possible averages, closure in R, no number.
 - Orders of size: stirrers much larger than the swirl count as (their gradient) x (size ratio); much smaller ones as a·k. Both sums converge in an endless range.
 - **Choices:** the lowest order (factors of p²/q² could follow); N on each Cartesian component, not after P; its wall condition is open. The form follows from the zeros, not from a derivation of what memory is. That is its weak side.
-- "What is shared costs nothing" is Astrid's and Celeste's claim for a uniform gradient. Here it comes out of the edge and the streaks.
+- "What is shared costs nothing" was Astrid's and Celeste's claim for a uniform gradient. Here it comes out of the edge and the streaks. It has since been ruled wrong for a gradient: only uniform carrying is free.
 - Relative: the fifth form's size change is the commutator of size with a·∇; (∇²a·∇) v is one of the two parts of the commutator with ∇². Prior art not searched.
 
 **Memory on the other leg** (Ada's question). Terms like <N(t) N(s)^H> G(t,s)^H, as in Kraichnan's and Kaneda's theories: one leg is the product itself, the other is moved by G. No adjoint of G falls on the product. So only G itself must keep still fluid still. In Kraichnan's theory it does: its loss is made of B, G and R only. With the
@@ -267,10 +281,10 @@ So the question of part 15 has an answer: **such a memory exists.** The zeros an
    possible. One more factor has the same zeros, but its loss is infinite for stirrers of the swirl's own size. So that choice is not free.
 5. Walls: the condition for the inverse Laplacian on each component isn't settled. A memory with partner acts on the force itself, which breaks the wall behaviour piece 3 found exact (y² becomes y). The variant with G on the other leg avoids that, but has no guarantee of possible averages yet.
 
-## 16. Is there a physical derivation of W? (by hand and algebra, unjudged)
+## 16. Is there a physical derivation of W? (by hand and algebra; ruling at the top of part 15)
 **Known when this was written:** the examiner's results for W (`judge/memory_form_w_examine.md`, coordinator's branch): Ko 1.56, inside the mark; skewness 0.668, a miss; weak shear with the memory held 0.23 and 0.09, both misses. So part 16 can't be called blind. Script and log: `validation/turbmom_v2_even_stirring_origin.py`.
 
-**Answer.** *Partly. W's term is an exact term of the equations, with its coefficient and a plain meaning. That this term, and only this one, ends the grip is still assumed.*
+**Answer.** *Partly. W's term is one of the terms of an exact identity. That this term, and only this one, ends the grip is assumed, and so is its strength.*
 
 **What is exact.** A solenoidal velocity is made by its sources, j = ∇²u = -curl(vorticity), through u = ∇^-2 j. Take ∇² of the momentum equation for stirrer a and swirl v together. Apart from pressure and viscosity the change of the sources is minus the sum of six cross terms (checked for general fields):
 
@@ -283,10 +297,10 @@ So the question of part 15 has an answer: **such a memory exists.** The zeros an
 | 2 ∂_j a·∇ ∂_j v | both gradients | no | yes | yes | no |
 | 2 ∂_j v·∇ ∂_j a | both gradients | yes | yes | no | no |
 
-∇^-2 of the fourth term is C[a]v of form W. No number was put in: the coefficient is one.
-**In words:** *a swirl turns and stretches the sources of the others, and so makes new motion that isn't its own. The more of it, the sooner it loses its grip.* Uniform motion deforms nothing. An even stirrer has no source to deform.
+∇^-2 of the fourth term is C[a]v of form W. The coefficient is one *in this way of splitting*. The split is a convention: with 2p·k written as q² - p² - k² the same term gets coefficient zero (judge). So the equations don't fix the strength.
+**In words:** *a swirl turns and stretches the sources of the others, and so makes new motion that isn't its own. The more of it, the sooner it loses its grip.* (This describes the term's shape only: it comes from a·∇v, the stirrer carrying the swirl, and has the sign opposite to stretching.) Uniform motion deforms nothing. An even stirrer has no source to deform.
 
-**No mixture of the six does it either** (one wave p of a, one wave k of v, weights 1 to 6 in the order of the table). Along v stand (a·k)[w1 k² + w4 p² + 2 w5 k·p], along a stand (v·p)[w2 p² + w3 k² + 2 w6 k·p]. A stirrer without vorticity has p² = 0 (complex p). The still edge for every k then asks w1 = w5 = 0 and w3 = w6 = 0; uniform v asks w2 = 0. **Only w4 is left.**
+**No mixture of the six does it either** (one wave p of a, one wave k of v, weights 1 to 6 in the order of the table). Along v stand (a·k)[w1 k² + w4 p² + 2 w5 k·p], along a stand (v·p)[w2 p² + w3 k² + 2 w6 k·p]. A stirrer without vorticity has p² = 0 (complex p). The still edge for every k then asks w1 = w5 = 0 and w3 = w6 = 0; uniform v asks w2 = 0. **Only w4 is left,** for constant weights. With weights that depend on sizes it isn't: the first term times p²/q² has all the zeros too, and only its infinite loss at equal sizes removes it. A pure pressure form, ∇∇^-4 tr(∇∇²a ∇v), has them as well.
 
 **Why sources and not vorticity, or something still higher?**
 - One curl lower, the same term is (curl a)·∇ v. Streaks then fade streaks: excluded.
@@ -294,7 +308,7 @@ So the question of part 15 has an answer: **such a memory exists.** The zeros an
 - One curl higher has the first fault again, since a curl of a streak's source lies across the streak. **So within this ladder the level is fixed, but by the demands.**
 
 **What is still assumed, to be counted:**
-1. The other five terms are real changes of the swirl, and W ignores them. That carrying and even stirring cost no grip is exact for all three swirls together; that the *rest* of the five costs nothing is not shown. The demands select, they don't derive.
+1. The other five terms are real changes of the swirl, and W ignores them. That *uniform carrying* costs the three together no grip is exact. That even stirring costs none was claimed here and is wrong; that the rest of the five costs nothing is not shown. The demands select, they don't derive.
 2. Grip is measured by the mean square of the motion made, C^H C, and its pressure is left out. Both come from the seventh form.
 3. The still edge is an exact demand on what the exchange makes; its use on the memory is sufficient, not necessary (judge).
 
@@ -302,3 +316,5 @@ So the question of part 15 has an answer: **such a memory exists.** The zeros an
 So **"only what a stirrer does unevenly" doesn't lead to W by itself.** My wording in part 15 said more than the algebra holds; the sentence about sources above is the one that fits. I didn't look at what numbers the other form gives, and it has no clean edge.
 
 **What a judge should attack first:** assumption 1. The missed skewness may be its trace: something that ends the grip is left out, or something is in that shouldn't be. I don't change the form because of it.
+
+**State, 2026-12-25:** corrected after the ruling. No new form is being built here until the pieces are joined next; then this piece asks its demands of what is joined: the still edge (as a rate, without viscosity), uniform carrying, streaks, the shapes of part 3, and the balances W-1 and W-2 of part 14.
