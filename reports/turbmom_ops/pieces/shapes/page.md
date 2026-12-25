@@ -1,0 +1,81 @@
+# Piece 6, other shapes: first page (Henrike, 2026-12-25)
+
+Paper, unjudged. **The predictions in part 6 were pushed before their program was written.** Nothing is fitted; no flow is solved.
+**What I have seen:** SPEC section 9 prints old errors of standard models and of version 1 on the free-shear rows, and I read it. Nothing below uses them. Target values: not opened.
+
+## 1. The problem in one sentence
+Find one equation for the mean flow U and the two-point average R, written without coordinates, whose solutions with the symmetry of a pipe, ring, bend, open surface, jet, wake or mixing layer are those flows, with no term added for any of them.
+
+## 2. The equation without coordinates
+Space is flat; D is the fluid's region. All that is used: the ordinary derivative ∇, the wall, and the average over random fields a, b drawn independently with covariance R.
+- **Exact motion:** L u = P[ -∇_U u - ∇_u U - 2 Omega x u ] + nu P ∇² u. P removes the gradient part and the flow through walls. ∇² acts on the vector, not on its components along curved axes.
+- **Exact pair motion:** 2B(a,b) = -P div(a b + b a).
+- **Mean flow:** ∂U/∂t + ∇_U U = -∇p + nu ∇² U - div <u u> + force.
+- **Exchange of the [seventh form](../../ideas/v2_equation_7.md):** gain = 2 ∫ds A_s^H E[ B(A_s a, A_s b) (x) B(A_s a, A_s b) ] A_s, up to its fixed prefactor; loss = its partner that conserves energy. Memory: dA_s/ds = -(1/2) P(h_s + V)P A_s, h_s = (1/2) ∫_0^s dr E[ C[A_r a]^H C[A_r a] ], C[a]v = ∇Q(2 tr(∇a ∇v)).
+
+**Waves and triads do no work.** "One random number per triad" is scaffolding. The averaged equation asks only for independent draws from R. A wave is a label of the flow's symmetry; the same equation holds where there is none.
+
+**Why no extra term can be needed.** Every operator above commutes with each rigid motion that maps D onto itself. So a state with the symmetry keeps it, and the equation reduces by itself. This holds for *any* exchange built from ∇, P, R and U. It says the forms exist. It doesn't say that they are right.
+
+## 3. What each shape becomes
+| Flow | Symmetry | Labels of a swirl | What the curved axes bring, all of it from ∇ |
+|---|---|---|---|
+| channel, Couette | shifts x, z | kx, kz | nothing |
+| pipe, ring | shift x, turn | kx, whole number m | 1/r terms in ∇², ∇, P. Nothing in U |
+| curved channel | turn, shift z | m, kz | (2U/r) u_θ outwards, -(U' + U/r) u_r along: centrifugal force and mean vorticity |
+| open surface, flat | shifts | kx, kz | none; slip at the top. It is the **mirror-symmetric half of the channel equation** |
+| plane wake, small deficit | shifts x, z; stretching with time | kx, kz | none; wake in time and in space are the same problem |
+| round wake, small deficit | shift x, turn; stretching with time | kx, m | as pipe, no wall |
+| round jet | turn; stretching about the origin | m, and a wave in ln x (Ewing et al. 2007; disputed in part, arXiv:2006.00325) | as pipe |
+| **plane jet, spatial mixing layer** | shift z; stretching | **none in common** | shift and stretching don't commute: kz becomes kz x as one goes along. No independent waves exist |
+
+Two consequences I didn't expect:
+- **Open channel is not half a channel here.** For a one-point law without a surface term it is. Here a channel also has swirls that cross its centre (odd part of R), an open channel has none. Leaving them out is exact, no added term. So the two flows must differ in the core.
+- **The round jet is an easier two-point problem than the plane jet.** The five free rows are not one kind of job: wake exact in time, round jet one label pair, plane jet and mixing layers two streamwise places that don't separate.
+
+## 4. Where the present forms secretly use a flat wall, a plane wave or one direction
+| Place | Hidden assumption | Cure |
+|---|---|---|
+| Q with zero normal gradient (seventh form, item 4) | flat wall, **or** no slip. For a motion that slides along a curved wall the normal gradient is 2 x (wall curvature) x (product of the sliding speeds) | with C[a]v = ∇φ the exact condition is n·∇φ = 2 n·(∇_a v), same everywhere; for flat or no-slip walls it is zero |
+| "One component at a time" (fifth form) | Cartesian components | ∇² on the vector; in r, θ the components mix |
+| "Streaks fade nothing" | streaks along a straight line. True in channel, pipe, ring | in a bend tr(∇a ∇v) = -(1/r) ∂(f v_θ)/∂r for streaks f along θ: not zero. This is centrifugal pressure; the exact zero doesn't exist there |
+| "Uniform carrying fades nothing" | carrying along the wall is uniform. True along x and z | along θ it is a rigid turning, gradient not zero; the memory loses by it, as U/r |
+| One number per triad of waves | a symmetry with commuting waves | draws from R, part 2 |
+| Steady state | R fixed in time | wakes: fixed after stretching |
+
+## 5. What is demanded beyond "it can be written down"
+**The edge.** Outside a free layer the fluid is still or uniform and has no vorticity. Exact, without viscosity:
+- E1. Vorticity is only carried and stretched. Where a and b have none in a region, neither has B(a,b): curl 2B(a,b) = curl(a x curl b + b x curl a).
+- E2. There the shear stress is zero, though fluctuations are not: they fall as distance^-4 in <vv> (Phillips 1955).
+- E3. So **the memory must keep a vorticity-free region vorticity-free.** In forms that conserve energy by using A and its partner A^H (fifth to seventh), both must do it. A keeps the set W of fields without vorticity in the region, and A^H keeps W, only if A commutes with the projection on W.
+- E4. R doesn't say in how much of the time the fluid is turbulent. Patches filling a share g of the space with the same R have a true loss g^(-1/2) times that of an even fill. No equation in R alone can know this. Its size in the bulk of a layer is unknown; at the edge it is not small.
+
+**The spreading rate: fixed or remembered?** Two exact facts and one argument.
+- The impulse of the large, slow variations of the layer is conserved (all exchange is a divergence). It is conserved in the seventh form too if the memory leaves uniform motion alone, h ~ k².
+- Let u_s ~ δ^-p (δ width, u_s speed). A random start leaves impulse J² per area (plane) or length (round), or spanwise-coherent rolls J² per length. Its share compared with the layer's own swirls falls as
+
+| | p | random start, amplitude | effect on S (square) | spanwise rolls: effect on S |
+|---|---|---|---|---|
+| mixing layer in time | 0 | δ^-2 | δ^-4 | δ^-3 |
+| plane wake | 1 | δ^-1 | **1/x** | **x^(-1/2)** |
+| round wake | 2 | δ^(-1/2) | **x^(-1/3)** | - |
+
+- Disturbances from outside whose speed at size l falls as l^-q: forgotten if q > p, **kept for ever at q = p**, growing if q < p. A background with q = 3/2 (Saffman) dies out in the plane wake and wins in the round one.
+
+**Answer.** *The equation fixes S up to a separate set of values, except on the line q = p, where S depends on the start without end.* Whether that set has one member is open: only a solution can say. The argument assumes that the self-similar state attracts. It is a
+scaling argument, known in kind for decaying turbulence (Saffman) and mixing fronts. **Consequence for scoring:** one number per free flow is what an equation of this family gives, and scatter between experiments that comes from long-lived rolls can't be predicted without their start.
+
+## 6. Checks, fixed now (program afterwards; `validation/turbmom_v2_shapes.py`)
+1. Exchange from draws = exchange from triad labels, on a small made-up system with a symmetry: within 1e-12. Energy zero within 1e-12.
+2. Bend: the four 1/r terms, the wall condition and the streak formula of parts 3 and 4, by algebra: exactly.
+3. **Edge, the one that can hurt.** a and v without vorticity for |y| > 1. I predict that the seventh form's loss h v **has** vorticity there, more than 1% of |k| |h v|. If it is below 1e-6, E3 is no objection to it. Control: B(a,v) has none, below 1e-6.
+4. Uniform motion: |h v|/|v| falls as k² when k goes to 0 (slope 1.9 to 2.1).
+5. The exponents of part 5, by algebra.
+
+## 7. Earlier tries and what broke
+No two-point form was ever written for these shapes; "by argument only". One-point laws failed on free layers because one length had to be named by a wall or fitted (D44, Results 54 to 68). Loose end: papers.md lists Ewing et al. 2007 as a wake paper; it is the round jet.
+
+## 8. Solved, or proved impossible
+- **Solved:** the joined equation obeys E1 to E3, conserves energy, keeps averages possible, reduces to each row of part 3, and a self-similar state exists with one S per flow, found with nothing chosen.
+- **Impossible:** a proof that E3, energy and possible averages exclude each other for equations in R alone.
+- **Refuted:** S that converges to a value outside its limit, in a judged, frozen solve. Not my call.
