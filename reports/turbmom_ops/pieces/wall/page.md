@@ -1,0 +1,103 @@
+# Piece 3: next to a smooth wall (Emeka, first page, 2026-12-25)
+
+**Paper, unjudged. Nothing solved, no scored value used, no number fitted.** Derivations marked *exact* are mine and need a judge before anybody leans on them. The checks in section 6 were written and pushed before their program ran.
+
+## 1. The problem in one sentence
+*Given an exchange that keeps energy, keeps averages possible and moves swirls by the exact linear motion, find what no slip and viscosity make of it, so that U and R between smooth walls (a) have a lasting state with R not zero,
+(b) lose it at a low enough speed, and (c) have a higher shear near the wall when the total stress falls away from the wall, with no number put in.*
+
+(a), (b) and (c) are treated as one question here, because the same balance decides them: what the wall layer's swirls take from the main flow against what they lose. That they are one question is a guess (route B).
+
+## 2. What is exactly known
+
+**At the wall** (y from the wall; a, c = wall values of du/dy, dw/dy; p = pressure at the wall)
+
+| # | Statement | From |
+|---|---|---|
+| W1 | u = a y + (p_x/2ν) y² + ..., w = c y + (p_z/2ν) y² + ..., v = −(a_x + c_z) y²/2 − (p_xx + p_zz) y³/6ν + ... | no slip, continuity, momentum at the wall |
+| W2 | Main flow and swirl-swirl terms enter the momentum equation along the wall first at order y², so u and w first at order y⁴. **Up to y³ a swirl at the wall obeys linear viscous motion; it hears of all others only through the wall pressure** | W1 |
+| W3 | −<uv> = ½ <a c_z> y³ + ... The term <a a_x> is zero, since averages don't change along the wall. **So the first stress is made only by wall streaks sitting on converging or diverging cross-flow** | W1 |
+| W4 | For the two-point average: ν ∂²R_uu/∂y² at y = 0 equals <p_x(wall) u(y')>, for every y' | W1 |
+| W5 | Each leg of the three-swirl correlation T(y₁,y₂,y₃) goes as y for u and w and as y² for v, in each height by itself, the legs being solenoidal and without slip | W1 |
+| W6 | The swirl-swirl source of wall-normal vorticity goes as y² | W2 |
+
+**For the whole layer, for every equation that obeys our common rules** (exact mean flow, exact linear motion, exchange that makes no energy, R a possible average). None needs to know the exchange.
+
+| # | Statement | Why |
+|---|---|---|
+| G1 | **No lasting turbulence below the energy limit:** Re_τ = 9.96 in a plane channel, 4.55 in plane Couette flow (half gap) | Let û = U − laminar flow. Then d/dt(½∫û² + ½ tr R) = −∫<uv>U_lam' − ν(∫û'² + loss). The exchange has dropped out. Below the classical energy limit the right side is negative for every possible R |
+| G2 | **Friction has a ceiling:** U_b⁺ ≥ 1.54 − 2/Re_τ in a plane channel, at every Re_τ | Section 3 |
+| G3 | **Energy can't grow without limit**, from any start | the same estimate with a rest of the loss kept |
+| G4 | **Laminar flow is stable to weak disturbances where the exact equations say so** (channel below 5772, pipe and Couette always) | the exchange is smaller than linear in R. So turbulence, if there, is a separate state that starts at a finite strength. That R = 0 always solves the equation is right, not a fault |
+| G5 | Swirls that don't vary along the stream (k_x = 0) can't live alone: their v and w feel neither main flow nor streaks and only lose energy | exact equations. An exchange must repeat it, and **must feed their v and w from swirls with k_x ≠ 0** |
+| G6 | 1/Re_τ enters only through the mean momentum balance, S = 1 − y/Re_τ + <uv>, and through the far wall. **Swirls never feel the driving pressure gradient, only the shear it leaves** | exact equations |
+
+G1 to G3 use positive averages. A form whose averages can go negative (eighth form) has none of the three.
+
+**What the open data say** (seen before; [page](../../ideas/buffer_layer_uniform_fall.md)): at Re_τ 109 to 181 the mixing length is lower by nearly the same factor from y⁺ 5 to 40, about 28/Re_τ in ln; more in a pipe; not at all in the
+boundary layer at 252 and above. With G6 this says: *what the wall layer answers to is the fall of the stress at heights 20 to 50, and it answers as a whole.*
+
+## 3. Proof of G2
+Units h = u_τ = 1, ν = 1/Re_τ, one half channel. Take any profile φ(y) with φ(0) = 0. Mean flow times U, and minus twice mean flow times φ, with the swirls' own balance −∫<uv>U' = ν·loss, give in a steady state
+ ∫U = 2∫φ − ν∫φ'² + ν∫(U' − φ')² + [ν·loss + 2∫<uv>φ'].
+If the bracket is never negative, U_b ≥ 2φ_b − ν∫φ'². Take φ = Φ y/δ up to δ, constant beyond. Since u and v vanish at the wall, |∫₀^δ uv| ≤ (δ²/4)(∫u_y² + ∫v_y²), so Φδ = 2ν is enough. Then U_b ≥ 2Φ − Φ³/2 − 2ν, best at Φ² = 4/3: **1.54 − 2/Re_τ**.
+Far from real (about 15), but it holds for every joined equation. The method is Doering and Constantin's (from memory, to be cited after a search); that it passes over to a closure is what is used here.
+
+## 4. Which assumption broke in each earlier try
+
+| Try | What broke |
+|---|---|
+| Damping by local eddy Reynolds number; one driving height ([page](../../ideas/v2_low_re_damping.md)) | locality; then: that the stress at *one* height measures what feeds the layer (thin cylinder) |
+| Wall-layer shape ([page](../../ideas/v2_wall_layer_shape.md)) | that viscosity only weakens log-layer eddies: the measured length passes κy |
+| Blocking of arriving waves | that the energy at a point feeds the waves that carry v there |
+| Pressure transfer | that all of k at a point can be shared out by pressure; one rate for three directions (wall limit of w) |
+| Supply and carriage | the supply: 3 to 6 times too large at y⁺ 10. The carriage was within 10 to 30% |
+| Streak length | that all of k takes part |
+| Working energy | Kolmogorov's range at y⁺ 10 |
+| LRA-T at a wall | a particle's own frame under strong shear (A1); positivity |
+| Fifth and seventh form | receiver keeps the adjoint memory: breaks W6 (source as y). No state known |
+
+**Common to the five of 23 and 24 December:** each wrote a one-point law and read S, ε, k and the stress from the simulation. G6 and the data say the layer answers as a whole, so none of them could hold the effect that was asked for. I take that road no further.
+
+## 5. What I need from pieces 1 and 2, whatever they turn out to be
+1. **Close T, not the force.** State the exchange as "exact triad coefficients times T", T's three legs each solenoidal and without slip. Then W5 and W6 hold by themselves. Forms that put a memory on the *receiving* side of the nonlinear term break W6.
+2. **Energy zero triad by triad, and averages that stay possible.** Without the second, G1 to G3 are gone and a death or a blow-up in a run says nothing.
+3. **With weak swirls the memory becomes the viscous one, without slip at the wall.** It must not grow without limit as R goes to zero, or G4 fails.
+4. **Streaks alone give nothing to v and w** (G5), exactly and not to 2%.
+5. **Operators in y.** A rate per point can't answer as a whole.
+6. **A steady form without a time step.** Benchmark rows are steady states.
+7. **Uniform shear without walls has to grow.** See section 7: this is the cheap test for (a), and it belongs to pieces 1 and 2.
+
+## 6. Checks, fixed now, before the program is written
+`validation/turbmom_v2_wall_exact.py`, about a minute, no turbulent flow solved.
+- C1. Series of W1 to W3 and W6 by computer algebra from the full equations, main flow included: every stated coefficient exact.
+- C2. Energy limits by an own eigenvalue solve, two resolutions: 49.60 (channel, half gap and centre velocity) and 20.66 (Couette, half gap and half the velocity difference) within 0.5%; from these Re_τ 9.96 and 4.55.
+- C3. A product of two random no-slip solenoidal swirls: its vorticity source goes as y^2.00 ± 0.05; after the viscous memory acts on the receiving side as y^1.00 ± 0.05.
+- C4. The bracket in section 3 is not negative for Re_τ 50, 100, 1000 over a net of waves, with Φδ = 2ν; and the best Φ and 1.54 are reproduced.
+
+If one fails, the statement it belongs to is withdrawn here, not repaired in silence.
+
+## 7. Does a lasting state exist? The argument so far
+- Not decided by any theorem known to me. G1 to G3 fence it in: never below Re_τ about 10, never without limit.
+- **At high speed the wall is not what decides.** A patch of swirls much smaller than y and much larger than ν/u_τ sees uniform shear. If the exchange lets such a patch grow, its energy and size rise until it feels the wall or lowers the shear, so the flow can't
+  fall back to laminar from such a start. If the exchange lets every patch in uniform shear die, there is nothing to feed a wall layer at high speed. *This is an argument, not a proof:* the patch is not uniform and may be carried away.
+- So the first half of (a) is a test of about a minute without walls, for pieces 1 and 2 (R4 of the [requirements](../../ideas/v2_requirements.md): growth, -uv/k near 0.3). The wall piece keeps the second half: **how slow may the flow get.**
+
+## 8. Three routes, different in their physical claim
+- **A. The driving swirl** (built here). *Near the wall there is one kind of swirl of fixed shape; only its strength answers.* Its strength follows from its whole energy balance with the exact feedback of G6. To derive: the shape and size, from the exact
+  linear motion and not from data. First sum rule, by hand: with -<uv> = A φ and loss ~ A^n, d ln A = -(1/Re_τ) ∫φ y / [∫φ² + (n - 1)∫φS] (φ at A = 1), over the swirl's own height. **Weak point:** the result scales with that height, which isn't derived.
+- **B. Near its end** (built here). *Slow channels have higher shear because the turbulent state is close to the speed at which it ceases.* By G4 the state ends at a fold, so near it the answer is large, has one shape at all heights, and rises faster than 1/Re_τ,
+  with a square-root edge. The equal factor from y⁺ 5 to 40 is what a single soft direction gives. **Weak point:** the boundary layer at 252; and real turbulence ends in patches, which a plane average doesn't hold.
+- **C. Carried pressure** (from W2 to W4). *Below y⁺ 5 to 10 the layer is driven by the pressure of swirls further out.* Linear viscous motion under a given wall pressure is exact up to y³. Then the wall stress coefficient is a property of the pressure's waves alone. **Weak point:** needs
+  the exchange to give the pressure.
+
+Not claimed as new: search still to do for all three (A: Townsend's attached eddies, Landahl, Malkus; B: Waleffe, Kawahara, minimal flow units; C: Chapman & Kuhn 1986).
+
+## 9. What counts
+- **Solved:** with the exchange of pieces 1 and 2, (a) by a proof or by one converged solve from several starts; (b) an end between Re_τ 10 and 100 as output; (c) the fall in slow channels, more in a pipe, none in the boundary layer, as output, on flows not used to
+  build it, and no number put in.
+- **Can't be done:** a proof that no exchange that keeps energy and possible averages, and carries exact linear motion, has a state with R not zero; or that every such state answers point by point; or that the plane average alone can't tell (c), because patches decide it.
+
+## 10. How it could be solved cheaply later (paper only, nothing planned)
+The old plan costs about an hour per time unit at Re_τ 150 (24 x 24 waves, 28 modes, 16 values of s). Three savings that change no equation: waves spaced by ratio and not evenly, since averages are smooth in k (cost then grows with the logarithm of Re_τ);
+R per wave held by its few strongest swirls; the steady state sought directly instead of marched. Sizes not computed.
