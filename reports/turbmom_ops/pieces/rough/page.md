@@ -126,3 +126,11 @@ Written by Linnea from an extract without results: [data/rough_shapes](../../../
 3. Barros p05 fits no reading of its source below 1 mm and is built by a fallback the pre-set rule didn't foresee; p15's printed k_a and k_rms contradict each other.
 4. G24's slope is 4 to 7% below the source's; four of six twins miss the 5% mark.
 5. Is a surface whose marks miss admissible as "the published shape"?
+
+## 12. After the gate (2026-12-25)
+[Ruling](../../judge/rough_shape_files_gate.md): graphite passed; the other five passed with conditions. All conditions are in the files (7b5eb460); I checked them one by one against the report, no nominal changed, log replayed. The shape files are frozen with limits.
+**Whoever solves on them:** graphite "from the published map"; grit the same with its label; G24 and Barros "from random twins with the published statistics, except those listed"; sand "from an assumed sand layer". All listed alternatives are solved, for sand with one choice in all five pipes, coverage 0.32 and 0.82 each with every radius reading.
+A pass counts only if no alternative misses. A miss on sand or p15 refutes a rule only if all alternatives miss.
+
+**State of piece 4: resting.** It needs an exchange that works next to a smooth wall (pieces 1 to 3). Then, in this order: low roughness by the second-order route (sections 3.5 and 7, [no_waves.md](no_waves.md) section 6), with F' - F/S as the first thing to put in; then a blind test on surfaces off the rows; the 13 rows last.
+**Not done:** no roughness function from any shape; the comparison of M with Tuck & Kouzoubov (1995); how a height map enters a 1-D solver.
