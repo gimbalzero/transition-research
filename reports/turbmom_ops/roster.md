@@ -96,7 +96,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | done |
 | **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | done |
 | **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | done |
-| **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | at work (the summed ladder) |
+| **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | done |
 | **Milo** | examiner: the least-thrown-away time (form F3) in box turbulence | examiner | neutral | done |
 | **Runa** | grower: each size a gentle wind on the sizes below | composites and effective-medium theories | builds from the solvable end; distrusts any step that needs a gap in sizes | done |
 | **Sigrid** | judge: building with the counting demand; the lopsided part for uniform strain | judge | neutral | done |
