@@ -1,6 +1,8 @@
-# Round four: another kind of equation (2026-12-25, paper only)
+# Round four: another kind of equation for version 2 (2026-12-25, paper only)
 
-**Why.** Version 2 so far carries averages of pairs of swirls. In our given-stirrer tests the same averages went with different exact answers (5.19 against 2.26), its joined form carries more momentum than the exact equations in the small box
+**The goal is version 2 and stays so** (owner, 2026-12-25): one governing equation, nothing fitted or tuned, for every flow. This round looks for that equation; form 1c was one attempt at it.
+
+**Why.** Our latest attempt, form 1c, carries averages of pairs of swirls. In our given-stirrer tests the same averages went with different exact answers (5.19 against 2.26), its joined form carries more momentum than the exact equations in the small box
 ([mark: between](../v2_small_box_result.md)), and a wall solve costs days. None of this refutes it. The coordinator stops patching it and asks for a different kind of equation. The owner asked on 2026-12-25 how to go on with nothing fitted or tuned; this is the answer given.
 
 **Wanted.** One governing equation with no fitted or tuned number that carries **some real motion** (whole swirls, streaks, draws), not only averages, and gives the mean flow in 1-D from geometry, fluid and driving forces.
@@ -19,3 +21,6 @@ Every number comes out of the exact equations, a symmetry, or the solution itsel
 
 **Order.** Cards hold derivation, choices, cost, predictions in words. No card computes a mark's number before the marks are committed. Someone who grew none of the ideas tests them; an idea that fails a mark is dropped, not patched, unless the marks page says the mark
 tests only the form. No simulation, no solve of a benchmark flow, no long job. Anything above about a minute goes to the coordinator, and any simulation to the owner.
+
+**Fields (owner, 2026-12-25): physics and mathematics only.** No seeds from ecology, traffic, earthquakes and the like in this round. If more inventors are added, after the first three cards are tested, they start from: what the exact equations force; symmetry;
+statistical physics of the motions not followed; vortex dynamics; the mathematics of exact and repeating solutions.
