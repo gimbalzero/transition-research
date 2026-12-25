@@ -82,7 +82,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Astrid** | leads piece 1, memory | time correlations in turbulence | wants the test before the idea | pages corrected (5e045c1a), no open job, archived until piece 1 has a form for like sizes |
 | **Celeste** | leads piece 2, main flow, rotation and possible averages | operator theory, stochastic processes | looks for the proof of impossibility first, then for its loophole | at work |
 | **Emeka** | leads piece 3, the smooth wall | wall turbulence, asymptotics | works from the wall outwards, limit by limit | at work |
-| **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | at work |
+| **Flora** | leads piece 4, rough walls | flow over complex surfaces, homogenisation | starts from the shape of the surface, never from a chart | piece 4 rests, archived |
 | **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | paused, archived |
 | **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | page complete (5b9b49c1), archived until something is joined |
 | **Alma** | judge: first page of piece 3 | judge | neutral | done |
@@ -94,7 +94,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | done |
 | **Solvei** | examiner: Henrike's fading form W in the memory tests; then the change of memory in weak shear | examiner | neutral | at work |
 | **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | done |
-| **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | at work |
+| **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | done |
 | **Vesna** | judge: energy against uniform motion when density varies | judge | neutral | done |
 | **Folke** | inventor: a physical reason to cut, or sum, the ladder of three, four, five swirls | closures of endless hierarchies in other fields | asks what is conserved by the cut before asking what is lost | done |
 | **Milo** | examiner: the least-thrown-away time (form F3) in box turbulence | examiner | neutral | done |
