@@ -52,16 +52,16 @@ Checks of the program: (a) theta = 1/(mu_k+mu_p+mu_q), mu = lambda [∫_0^k p^2 
 
 ---
 ## Results of the first computation (unjudged, screen-grade)
-Script `validation/turbmom_v2_shared_kick.py`. Log of the full run: to follow with the card. A first program had a wrong energy formula; check (a) caught it (0.352 for 0.218) before any result was used.
+Script and log `validation/turbmom_v2_shared_kick.py`, 2^14 points per shape. A longer run before it (2^16 and 2^17 points, no log kept) gave V1 1.94 to 1.98, V2 2.79 to 2.86, V3 1.95 to 2.07. A first program had a wrong energy formula; check (a) caught it (0.352 for 0.218) before any result was used.
 
 | Mark | Form A, carrying | Form B, carrying and stretching |
 |---|---|---|
-| Checks | (a) 0.2198 against 0.218: holds. (b) **fails as fixed**: draws and cutoffs differ by up to 5% at 2^15 points, 8% or more for the slender shape in form B | the same |
-| 1. Wear finite | holds: own wear 14,424 and growing without end as the cutoff falls; shared part taken off, 7.8 | holds at three shapes; slender shapes large and noisy |
-| 2. theta > 0 for every shape | holds, 45 of 45 | **FAILS**: negative at 7 to 40 shapes, changes with every draw |
-| 3. Ko in 1.5 to 1.7 | **FAILS: V1 1.94 to 1.98, V2 2.79 to 2.86, V3 1.95 to 2.07** | no converged number |
+| Checks | (a) 0.2198 against 0.218: holds. (b) **fails as fixed**: draws and cutoffs differ by up to 5% in form A and 26% for the slender shape in form B | the same |
+| 1. Wear finite | holds: own wear 14,551, and 313,787 with a ten times smaller cutoff; shared part taken off, 7.7 and 8.0 | holds at three shapes; slender shapes large and noisy |
+| 2. theta > 0 for every shape | holds, all shapes | **FAILS**: negative at 12 to 81 shapes, changes with every draw |
+| 3. Ko in 1.5 to 1.7 | **FAILS: V1 1.93 to 1.98, V2 2.78 to 2.86, V3 1.93 to 2.05** | no converged number |
 
-Draws agree within 0.4%, but a finer grid of shapes moves V3 by 6%. **Reason:** three swirls of equal size hold equal energy, and then the source sigma is exactly zero. "Time = relation over source" (C1) has no meaning there, and V1 and V2 read
+In the longer run draws agree within 0.4%; in both, a finer grid of shapes moves V3 by 6 to 7%. **Reason:** three swirls of equal size hold equal energy, and then the source sigma is exactly zero. "Time = relation over source" (C1) has no meaning there, and V1 and V2 read
 their number at exactly that triad. So C1 is a bad choice, not only an approximate one, and V1 and V2 fall with it.
 
 ## Second computation, fixed now, pushed before it is run

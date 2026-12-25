@@ -1,0 +1,17 @@
+energy of one triad, sum over members / largest: 2e-16
+check a: published triad time, lambda / Ko^(3/2) = 0.2198  (published 0.218)
+check b: smallest l 0.001, draw 3: own wear    14551     9492     9829    14549     9491     9828 | shared part taken off   7.744   3.490   1.874  11.303   5.723   3.311
+check b: smallest l 0.001, draw 4: own wear    14441     9469     9838    14439     9467     9837 | shared part taken off   7.578   3.502   1.913  10.842   5.768   3.037
+check b: smallest l 0.0001, draw 3: own wear   313787   204626   211963   313785   204625   211962 | shared part taken off   7.986   3.467   1.930  10.872   5.770   3.835
+form A, carrying, 2^14 points, draw 1, shapes (9, 5): wear with equal theta -0.778 to 10.469 (1 of 45 shapes <= 0); theta 0.4259 to 0.6493 (0 <= 0)
+   theta(1,1,1) 0.4298, flux 0.2445, exchange-weighted mean 0.4265;  Ko: V1 1.930, V2 2.784, V3 1.925
+form A, carrying, 2^14 points, draw 2, shapes (9, 5): wear with equal theta -0.683 to 11.910 (2 of 45 shapes <= 0); theta 0.3856 to 0.6266 (0 <= 0)
+   theta(1,1,1) 0.3896, flux 0.2333, exchange-weighted mean 0.4113;  Ko: V1 1.927, V2 2.779, V3 1.962
+form A, carrying, 2^14 points, draw 1, shapes (13, 7): wear with equal theta -0.575 to 10.469 (1 of 91 shapes <= 0); theta 0.3482 to 0.6349 (0 <= 0)
+   theta(1,1,1) 0.3503, flux 0.2121, exchange-weighted mean 0.3900;  Ko: V1 1.982, V2 2.859, V3 2.054
+form B, carrying and stretching, 2^14 points, draw 1, shapes (9, 5): wear with equal theta -1728.154 to 353.213 (7 of 45 shapes <= 0); theta -8.3871 to 0.1166 (30 <= 0)
+   theta(1,1,1) 0.0956, flux -0.0468, exchange-weighted mean -3.4784;  Ko: V1 3.519, V2 5.075, V3 -11.660
+form B, carrying and stretching, 2^14 points, draw 2, shapes (9, 5): wear with equal theta -8409.474 to 966.889 (6 of 45 shapes <= 0); theta -3.2251 to 2.9526 (12 <= 0)
+   theta(1,1,1) 0.1766, flux 0.0882, exchange-weighted mean 0.2941;  Ko: V1 2.832, V2 4.084, V3 3.356
+form B, carrying and stretching, 2^14 points, draw 1, shapes (13, 7): wear with equal theta -1728.154 to 1492.491 (13 of 91 shapes <= 0); theta -94.9724 to 107.7730 (81 <= 0)
+   theta(1,1,1) -0.0133, flux -0.6630, exchange-weighted mean -5.1412;  Ko: V1 -0.311, V2 -0.449, V3 -2.270

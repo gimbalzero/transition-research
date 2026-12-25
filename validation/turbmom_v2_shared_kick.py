@@ -156,10 +156,10 @@ if __name__ == "__main__":
     print(f"check a: published triad time, lambda / Ko^(3/2) = {f:.4f}  (published 0.218)")
     with Pool(4) as pool:
         for lo, sd in ((1e-3, 3), (1e-3, 4), (1e-4, 3)):
-            r = pool.map(wear, [(p, q, a, 15, lo, sd, (QS, SS)) for a in (0, 1) for p, q in ((0.99, 0.95), (0.8, 0.5), (0.98, 0.05))])
+            r = pool.map(wear, [(p, q, a, 14, lo, sd, (QS, SS)) for a in (0, 1) for p, q in ((0.99, 0.95), (0.8, 0.5), (0.98, 0.05))])
             print(f"check b: smallest l {lo:g}, draw {sd}: own wear " + " ".join(f"{x[1]:8.0f}" for x in r) + " | shared part taken off " + " ".join(f"{x[0].sum():7.3f}" for x in r))
         for full, name in ((0, "A, carrying"), (1, "B, carrying and stretching")):
-            for m, sd, g in (((16, 1, (9, 5)), (16, 2, (9, 5)), (17, 3, (9, 5)), (16, 1, (13, 7)), (16, 1, (11, 5, 6e-4))) if full_run else ((12, 1, (9, 5)), (12, 2, (9, 5)))):
+            for m, sd, g in (((14, 1, (9, 5)), (14, 2, (9, 5)), (14, 1, (13, 7))) if full_run else ((12, 1, (9, 5)), (12, 2, (9, 5)))):
                 QS, SS = grid(*g)
                 table, W = solve(full, pool, m, seed=sd)
                 print(f"form {name}, 2^{m} points, draw {sd}, shapes {g}: wear with equal theta {W.min():.3f} to {W.max():.3f} ({int((W <= 0).sum())} of {W.size} shapes <= 0); "
