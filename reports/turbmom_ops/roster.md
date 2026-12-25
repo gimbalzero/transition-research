@@ -91,7 +91,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | done |
 | **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | done |
 | **Torvald** | judge: the variable-density equations of piece 5 | judge | neutral | done |
-| **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | at work |
+| **Vilhelm** | judge: the shared-stirring calculation of piece 1 | judge | neutral | done |
 | **Solvei** | examiner: Henrike's fading form W in the memory tests | examiner | neutral | at work |
 | **Ebba** | examiner: the counting demand on an exactly solvable case (stronger model, because the derivation decides whether a demand on every closure stands) | exactly solvable carried scalars | neutral | at work |
 | **Linnea** | shape files of the rough walls (session, started by Flora) | surfaces and metrology | works from extracts without results | at work |
