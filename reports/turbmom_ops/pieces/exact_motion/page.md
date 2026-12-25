@@ -73,6 +73,16 @@ In words: *no correlation coefficient between now and then exceeds one.* Both fo
 - *Never negative, argument, not a proof:* as v^H R v -> 0, the inequality forces v^H G(t,s) -> 0 for every s at which R(s) had motion in all directions. Then every part of T along v vanishes, source and drain, and X_vv goes to zero like the
  square root of R_vv. The energy can touch zero, not cross; new correlation then starts from the source, which is >= 0 there. Gap: this square-root law allows no simple uniqueness argument.
 
+## Weighed: two questions from other pieces (paper, unjudged)
+**Flora: is "closure in R at one moment" the assumption that makes the conflict look real?** Half.
+- For A, yes: there the present R stands where the earlier one belongs, and nothing in R says which it was.
+- For B, no: the whole history of R is known there, and the averages still go negative. What breaks B is a fading that ignores the emptying.
+- Flora's steady flow has an exact place in the inequality: it is the motion whose correlation with the past **is** one, for every age. A swirl that forgets lies below one. R and its history can't tell the two apart; the two-time correlation C(t,s) can. A closure that computes C from R and a common
+ fading, route 1 included, makes a steady flow forget. To give the same answer in both ways of counting, C (or its lasting part) must be an unknown of its own. **Cost for the others:** one more function of age per swirl, also in steady states. Not taken up yet.
+
+**Emeka: close the three-swirl correlation, not the force.** Route 1 does: the exchange is the exact coefficients times T. The clip M = R^1/2 (...) R^-1/2 acts on T's legs and returns only motions that R already holds, so it keeps no slip and no divergence at the wall (by hand, for R with full range;
+between walls R^-1/2 is delicate and untested). Growth in uniform shear needs moving wave vectors: it joins test 3.
+
 ## What counts as solved, what as proof that it can't be
 **Solved (paper level):** a rule with the demands of pieces.md, guaranteed non-negative, tested to a steady state with moving wave vectors and viscosity, and passed by a judge. **Can't be:** a counterexample or proof for *every* closure in R and G, not only the classes above.
 
