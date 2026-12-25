@@ -1,0 +1,8 @@
+1. same stress everywhere: work taken from the larger pattern 2.1e-15; stress following the place (2s): 345.68
+2. carrying term, one period on, minus here = (G p).grad u: error 5.7e-13, size 44.60
+3. gradients a smaller pattern meets (random divergence-free waves)
+   control, mean shear alone          simple shear within 10%: 1.0000; within 1%: 1.00000; median fastest stretching / shear strength: 0.00
+   larger pattern alone               simple shear within 10%: 0.0019; within 1%: 0.00000; median fastest stretching / shear strength: 0.27
+   plus mean shear, 1 times as strong simple shear within 10%: 0.0047; within 1%: 0.00000; median fastest stretching / shear strength: 0.25
+   plus mean shear, 3 times as strong simple shear within 10%: 0.0990; within 1%: 0.00002; median fastest stretching / shear strength: 0.15
+4. isolated layer at fixed stress, speed deficit 1 (units of its own height): N = D/(D-1): ['D=2: 2.00', 'D=3: 1.50', 'D=5: 1.25', 'D=20: 1.05']
