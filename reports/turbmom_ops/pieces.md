@@ -38,3 +38,9 @@ If a piece can't be solved under one of these, that is a finding: say which, pro
 
 ## Order of joining
 1 and 2 first, since they are two halves of one term; then 3; then 4, 5 and 6. Pieces 3 to 6 don't wait: they work out what is exact, and what they need from 1 and 2 whatever that turns out to be. A joined equation goes to a fresh judge before anything is solved with it.
+
+## Decisions of the coordinator
+**2026-12-25, mark for the Kolmogorov constant: 1.45 to 1.79** (Astrid's question). The older "1.5 to 1.7" on our pages had no source; a judge had said so too. Rule 8 asks for the source's own spread: C1 = 0.53 with a standard deviation of about 0.055 over many experiments
+(Sreenivasan 1995, Phys. Fluids 7, 2778; value confirmed by a search, the paper itself not opened), times 55/18: 1.62 ± 0.17. It holds for every test from now on.
+*What it changes, said openly because the results were known first:* Kaneda's theory (1.72, the seventh form without walls) moves from just outside to inside; so do single variants of the cards of Birgit (1.77) and Dragan (1.73), which stay choices among several and no
+support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2.26, 3.08. Earlier rulings and their wording stay as they are.
