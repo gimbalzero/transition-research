@@ -201,12 +201,16 @@ def units(show):
     # words
     P, H, L, M_, X = (1, .9, 1.1), (3, 2.1, 4), (.3, .2, .45), (1.4, 1.1, 1.9), (inf, 5, inf)
     V, W = B.verdict, B.WORD
-    want("words: pass, stop on both sides, between", V([P, P], [P, P], [1, .5]) == "pass" and V([H, X], [P, P], [1, 1]) == "stop" and V([L, L], [P, P], [1, 1]) == "stop")
+    want("words: pass, stop on both sides, between", V([P, P], [P, P], [1, .5]) == "pass" and V([H, X], [H, H], [1, 1]) == "stop" and V([L, L], [L, L], [.5, 1]) == "stop")
     want("words: nets that disagree, one net only, edges", all(V(q, q, [1, 1]) == "between" for q in ([H, L], [P, H], [M_, M_], [P, M_], [(3, 2, 4), H], [(1, .79, 1.1), P], [(1, .9, 1.26), P]))
          and V([(1, .8, 1.25)] * 2, [P, P], [1, 1]) == "pass")
-    want("words: fewer than half living on one net", V([P, P], [P, P], [1, .49]) == W + "; between" and V([H, H], [H, H], [.4, 1]) == W + "; stop" and V([H, H], [P, H], [.4, 1]) == W + "; between"
-         and V([H, H], [L, L], [.4, .4]) == W + "; between" and V([H, H], [None, H], [0, 1]) == W + "; between")
-    want("late step check", B.step_late(np.arange(32.), np.arange(32.) + 1) and not B.step_late(np.arange(32.), np.arange(32.) + 9))
+    want("words: 60% living, all draws far out, living ratio fine or on the other side or on one net only: between, not stop",
+         all(V([H, H], q, [.6, .6]) == "between" for q in ([P, P], [L, L], [P, H], [M_, H])) and V([P, P], [H, H], [.6, .6]) == "pass")
+    want("words: fewer than half living on either net: the one word only, whatever the ratios",
+         all(V(q, r, n) == W for q in ([H, H], [L, L], [P, P], [H, L]) for r in ([H, H], [L, L], [P, P], [None, H]) for n in ([.4, .4], [1, .49], [0, 1])))
+    x = 1 + rng.standard_normal(32); y = rng.standard_normal(32); y -= y.mean(); w = 2.576 * y.std() / 32 ** .5
+    want("late step check: per draw, 99% interval of the difference holds zero",
+         B.step_late(x, x + y) and B.step_late(x, x + y + 0.8 * w) and not B.step_late(x, x + y + 1.3 * w) and not B.step_late(x, x + y - 1.3 * w) and not B.step_late(x, x + 1e-3))
     e = np.array([[1., 1], [2, 1]]); bal = np.array([[4., 2], [2, 1], [1, 1]])
     want("budget", B.budget_miss(e, bal) == 0 and abs(B.budget_miss(e, bal + [[0], [.3], [0]]) - .1) < 1e-12)
     want("seeds: 1 to 256 on each net once, first 32 again halved", all(sorted(s for K, dt, q, _ in B.jobs() if K == N and dt == B.DT for s in q) == list(range(1, 257)) for N in B.NETS)
@@ -227,6 +231,8 @@ def units(show):
         none = str(d / "no_such_file")
         want("no permission file: refused", refused(lambda: B.Permission(none, d)))
         want("stepping without a permission: refused", refused(lambda: B.cycle(net, u, B.DT, None)) and refused(lambda: B.batch(2.5, B.DT, [1], none)))
+        h = B.hashes()
+        want("the three hashes are those of the files", list(h) == ["program", "checks", "form"] and h["checks"] == B.sha(__file__) and h["form"] == B.sha(A.__file__) and h["program"] == B.sha(B.__file__))
         # saved progress of a batch, with a made-up shuffle in the place of the stepping: no equation, no time
         true, net, order = B.cycle, B.Net(2.5), rng.permutation(B.Net(2.5).H)
         B.cycle = lambda n, u, dt, permission, exchange=True: (0.9 * u[:, order] + 0.01, np.ones((2, len(u))))
@@ -246,6 +252,9 @@ def units(show):
             B.seal(made / name, program=B.PROGRAM, job=repr((K, dt, seeds, B.CYCLES)), done=60, u=0, uv=uv, e=np.ones((61, n)), ex=np.ones((61, n)), bal=np.array([[2.] * n, [1.] * n, [1.] * n]))
         out = []; B.score(made, out.append)
         want("score of made-up records equal to the form: pass", out[-1] == "MARK: pass" and len(out) == 11)
+        K, dt, seeds, name = B.jobs()[-1]; z = B.unseal(made / name); z["uv"] = z["uv"] * 1.5; B.seal(made / name, **z)
+        out = []; B.score(made, out.append)
+        want("score with a failed late check: ratios shown, no mark", len(out) == 11 and out[-1].startswith("MARK: none") and "FAIL" in out[-2] and "form 1c over exact" in out[5])
         with open(made / B.jobs()[0][3], "ab") as f: f.write(b"x")
         want("record changed after sealing: refused", refused(lambda: B.score(made)))
     return all(done)

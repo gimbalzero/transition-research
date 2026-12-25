@@ -1,6 +1,12 @@
 # Small box, exact side: program written, nothing stepped (Perpetua)
 
-`box.py` (program), `checks.py`, `checks.log`, `time.log`; `form/` only for comparison. Permission: JSON `{"models": ["exact_small_box"], "program": <sha256 of box.py>, "out": DIR}`; without it both `run` and the stepping routine refuse.
+`box.py`, `checks.py`, `checks.log`, `time.log`; `form/` only for comparison. Without a permission file `run` and the stepping routine refuse. It is JSON: `models: ["exact_small_box"]`, `out`, and the hashes:
+- `program` b2c70e244f7698079b9fffaa526abcacc42d1c19f082472ea49e76225124b6a6
+- `checks` 398a4968502c973936aa02bb0a685a56315aa2a2f363c8ebdcf3309498cdf8b7
+- `form` 85b91be06842c02d932ce2ef5d254a190c99c6110f991ece720363387ddfe150
+
+**Changed after the judge:** below half living only the one word; otherwise Stop needs both ratios, one side, both nets.
+Late step check by the 99% interval of per-draw differences; failed: ratios, no mark, no rerun. Three hashes checked.
 
 ## Checks (nets 2.5; 3), all hold
 | | |
@@ -14,18 +20,16 @@
 | (e) Grid product against single triads, all pairs, the form's coefficients | 5e-16 |
 | (f) Put-back, death, bootstrap, words, sealing, resume | pass |
 
-First pass: two failures. My verdict gave "stop" with all and living draws on opposite sides: corrected. Two waves of net 3 have exactly zero exchange: now held to 1e-12 absolute.
+Two waves of net 3 have exactly zero exchange: held to 1e-12 absolute, not to 3 errors (changed after seeing it fail).
 
-**Never executed:** the Runge-Kutta loop (only its table is checked), linear motion to 1e-6, step halving, the resume with real stepping, the budget. `run` does these first and stops on a failure.
+**Never executed:** the Runge-Kutta loop (only its table is checked), linear motion to 1e-6, step halving, resuming real steps: `run` does these first and stops on a failure. Nor the budget, nor refusing wrong hashes.
 
 ## Time
 2.1 core hours; 0.5 to 0.9 hours on 4 processes.
 
 ## Open in the plan, with my choice
-1. **Below half living:** the word "replaces Stop", yet "Stop also needs" the living ratio. I print the word, then "stop" (both ratios, both nets, one side) or "between".
-2. **Check C** names no number of draws. With 256 the factor's standard error is 1.9%, too wide for 2%; I use 20000 with other seeds. At 3 errors over 191 waves, chance alone can fail it.
-3. **Late step check, "own sampling error":** half-step average inside the 95% interval of the same 32 draws.
-4. Failed late check: no mark.
+2. **Check C** names no number of draws. With 256 the factor's standard error is 1.9%, too wide for 2%; I use 20000 with other seeds.
+4. Failed budget: no mark either.
 5. Exact average at or below zero: ratio endless, counts as above 2.
 6. Living interval: living draws resampled alone.
 7. Start energy: the nominal 1.
