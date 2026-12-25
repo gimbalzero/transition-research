@@ -51,3 +51,7 @@ Put `W_k = exp(-r_k a) C_k` in item 2, integrate over all a, use item 1 in a ste
 **P4. Checks:** form 2 with fine and coarse grids within 1% in Ko; the largest partners' contribution converges as they are included; energy sum zero.
 **P5. Weak uniform shear, form 2, endless range:** A and B of the small-size lopsidedness, compared with Kaneda's theory in the *same* endless range (-0.120, 0.009) only; the judge ruled that measured short ranges can't be compared. Must hold: carried momentum has the right sign. My guess: A between -0.1 and -0.3; since memory is longer, more momentum than Kaneda's. A wrong sign counts against the form.
 **If P1 misses low,** the reading fixed now is: the memory a trio needs is shorter than what can be predicted; being predictable isn't the same as staying in step (doubt 4 of core.md). No factor will be put in to mend it.
+
+---
+**Correction, marked, after the numbers (2026-12-25).** "Uniform carrying drops out" holds for form 2 only for a truly uniform carrier. Exponential fading lets very large swirls be forgotten a little at once (as k^(2/3)), and that ignorance of the carrier counts as news.
+Summed over ever larger swirls it grows without end, as the logarithm of their size. P4 fails for form 2, and P5 as written can't be computed. Text above unchanged.

@@ -149,7 +149,7 @@ def given_trio_time(n):
     c.matrix(th)
     R = np.clip(c.curve(1 - 1 / (1 + np.exp(-(c.z - 2.0) / 0.4))), 0, 1)
     y = np.log(c.x)
-    return J, np.trapezoid(np.concatenate([[1], R]), np.concatenate([[0], c.x])) * J, 1.5 * (np.trapezoid((1 - R) / c.x, y) + 1 / c.x[-1]) / J
+    return J, np.trapezoid(np.concatenate([[1], R]), np.concatenate([[0], c.x])) * J, 1.5 * (np.trapezoid((1 - R) / c.x, y) + 1 / c.x[-1]) / J, np.interp(-0.5, -R, c.x) * J
 
 
 def job(a):
@@ -175,5 +175,5 @@ if __name__ == "__main__":
               % ("a" if a[4] == 0.5 else "b", *a[1:4], a[5], a[6].get("small", 1e-4), *r[:4], *r[4], r[5] < 1e-3 and r[7] and r[6] < -0.5, *r[8:], r[6]))
     print("Not a form: trio time 1/(m sum k^(2/3)) with m set by flux 1 at a given Ko")
     for n in (56, 111):
-        J, life, G = given_trio_time(n)
-        print("  %3d sizes: growth G %.3f at any Ko;" % (n, G), "  ".join("Ko %.2f: like-sized trio lasts %.2f, one swirl's motion can be predicted for %.1f" % (Ko, 1 / (3 * J * Ko ** 2), life * Ko) for Ko in (1.5, 1.72)))
+        J, life, G, half = given_trio_time(n)
+        print("  %3d sizes: growth G %.3f at any Ko;" % (n, G), "  ".join("Ko %.2f: like-sized trio lasts %.2f, one swirl's motion can be predicted for %.1f, half of it lost at %.1f" % (Ko, 1 / (3 * J * Ko ** 2), life * Ko, half * Ko) for Ko in (1.5, 1.72)))

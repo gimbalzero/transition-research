@@ -13,5 +13,5 @@ Form 1, whole curve
   1b,  56 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.739  life of R 4.980  of its root 6.377  growth G 0.257  R = 0.9, 0.5, 0.1 at 2.83 4.76 7.43  settled True  least and largest R -2e-04 1.000000  slowest mode -0.92 (-1)
   1b, 111 sizes, 5 x 8 points, seed 1.00, smallest partner 1e-04: Ko 0.733  life of R 5.047  of its root 6.489  growth G 0.250  R = 0.9, 0.5, 0.1 at 2.89 4.84 7.48  settled True  least and largest R -4e-07 1.000000  slowest mode -0.98 (-1)
 Not a form: trio time 1/(m sum k^(2/3)) with m set by flux 1 at a given Ko
-   56 sizes: growth G 0.241 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 10.8  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.4
-  111 sizes: growth G 0.235 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 11.0  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.6
+   56 sizes: growth G 0.241 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 10.8, half of it lost at 10.3  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.4, half of it lost at 11.8
+  111 sizes: growth G 0.235 at any Ko; Ko 1.50: like-sized trio lasts 0.78, one swirl's motion can be predicted for 11.0, half of it lost at 10.6  Ko 1.72: like-sized trio lasts 0.59, one swirl's motion can be predicted for 12.6, half of it lost at 12.1
