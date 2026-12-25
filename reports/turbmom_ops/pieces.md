@@ -38,3 +38,22 @@ If a piece can't be solved under one of these, that is a finding: say which, pro
 
 ## Order of joining
 1 and 2 first, since they are two halves of one term; then 3; then 4, 5 and 6. Pieces 3 to 6 don't wait: they work out what is exact, and what they need from 1 and 2 whatever that turns out to be. A joined equation goes to a fresh judge before anything is solved with it.
+
+## Decisions of the coordinator
+**2026-12-25, mark for the Kolmogorov constant: 1.45 to 1.79** (Astrid's question). The older "1.5 to 1.7" on our pages had no source; a judge had said so too. Rule 8 asks for the source's own spread: C1 = 0.53 with a standard deviation of about 0.055 over many experiments
+(Sreenivasan 1995, Phys. Fluids 7, 2778; value confirmed by a search, the paper itself not opened), times 55/18: 1.62 ± 0.17. It holds for every test from now on.
+*What it changes, said openly because the results were known first:* Kaneda's theory (1.72, the seventh form without walls) moves from just outside to inside; so do single variants of the cards of Birgit (1.77) and Dragan (1.73), which stay choices among several and no
+support. All forms that failed still fail: 1.21, 1.32, 1.41, 1.82, 2.03, 2.07, 2.26, 3.08. Earlier rulings and their wording stay as they are.
+
+## Needs from one piece to another (unjudged, 2026-12-25)
+- **From piece 3 (Emeka, `pieces/wall/page.md`, section 5) to 1 and 2:** close the three-swirl correlation, not the force: a memory on the receiving side breaks the exact wall behaviour. Swirls that don't vary along the stream give nothing to v and w. With weak swirls the memory becomes
+  the viscous one. A steady form without a time step. **Cheapest test for a lasting state: with uniform shear and no walls the equation must grow** (R4 of the requirements).
+- **From piece 3 to 1 and 2, added 02:20 UTC:** our mean flow is a plane average, so streaks sit in R and only the exchange can let them act. Triads of one streak and two waves that vary along the stream must be able to **feed** the waves, not only scatter them: in a published reduced model
+  (Thomas et al. 2014) that is what keeps Couette flow turbulent. Emeka's route A (one driving swirl) waits for the exchange: its energy balance alone picks no size.
+- **From piece 6 (Henrike, `pieces/shapes/page.md` on `claude/piece-shapes`, parts 5, 10, 12) to 1 and 2:** *what has no vorticity gets none by forgetting.* Still fluid beside a jet stays free of vorticity, exactly, without viscosity. The seventh form breaks this, through the memory put on
+  the receiving side as well. The eighth form's family can meet it, if its fading is built differently; a fading made from stretching and tilting of vorticity has the right zeros.
+- **From piece 2 (Celeste, `pieces/exact_motion/page.md` on `claude/piece-exact-motion`):** *no correlation between now and then can exceed one.* Both failed forms break it. A route that holds every correlation at one or below is written down; its tests are fixed, not run.
+- **Seen by the coordinator, by reading only:** pieces 2, 3 and 6 reject the same thing for three different reasons, a memory that also acts on the receiving side. What is left is a three-swirl correlation that itself moves, fades and is limited. That is the common shape to try first for joining 1 and 2.
+- **From piece 4 (Flora, `pieces/rough/page.md`, section 4) to 1 and 2, as a question, not yet a rule:** a steady flow can be counted in the mean flow or in R. Must the answer be the same? Then a closure that knows only R at one moment may be too poor, since R can't tell a motion that never
+  changes from one that forgets. Compare point 8 of Astrid's first page. The exchange also has to be written without waves along the wall.
+- **Sand grains:** 8.5 is not an input for the five sand rows; it would be an output. The brief said otherwise and was wrong.
