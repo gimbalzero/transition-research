@@ -19,9 +19,39 @@ def geometric(R, S):
     return (np.sqrt(dr / ds) / np.sqrt(z))[..., None, None] * Z
 
 
-def lowest(A):
-    """unit eigenvector of the lower eigenvalue, 2 x 2"""
-    return np.linalg.eigh(A)[1][..., 0]
+def parts(A):
+    """2 x 2: A = (a0 + a . sigma), as real numbers"""
+    return (A[..., 0, 0].real + A[..., 1, 1].real) / 2, np.stack([A[..., 1, 0].real, A[..., 1, 0].imag, (A[..., 0, 0].real - A[..., 1, 1].real) / 2], -1)
+
+
+def one_cut(r, s):
+    """the direction f and factor t with f the lowest direction of r - t s and f.r f = t^2 f.s f.  Root in log t: false position, halving when it stalls.
+    Returns t, f f^H, and whether r - s leaves room across f"""
+    (r0, rv), (s0, sv) = parts(r), parts(s)
+
+    def at(x):
+        t = np.exp(x)
+        a = rv - t[:, None] * sv
+        n = -a / np.maximum(np.sqrt((a * a).sum(1)), 1e-300)[:, None]     # f f^H = (1 + n . sigma)/2
+        fr, fs = r0 + (rv * n).sum(1), s0 + (sv * n).sum(1)
+        return np.log(np.maximum(fr, 1e-300) / np.maximum(fs, 1e-300)) / 2 - x, n
+    lo, hi = np.full(len(r), -40.0), np.zeros(len(r))
+    flo, fhi = at(lo)[0], at(hi)[0]
+    x = hi
+    for i in range(80):
+        x = (lo * fhi - hi * flo) / np.where(fhi != flo, fhi - flo, 1)
+        x = np.where((x > lo) & (x < hi) & (i % 3 < 2), x, (lo + hi) / 2)
+        f, n = at(x)
+        up = f > 0
+        lo, flo, hi, fhi = np.where(up, x, lo), np.where(up, f, flo), np.where(up, hi, x), np.where(up, fhi, f)
+        if (np.minimum(abs(f), hi - lo) < 1e-14).all():
+            break
+    P = np.empty(r.shape, complex)
+    P[:, 0, 0], P[:, 1, 1] = (1 + n[:, 2]) / 2, (1 - n[:, 2]) / 2
+    P[:, 1, 0] = (n[:, 0] + 1j * n[:, 1]) / 2
+    P[:, 0, 1] = P[:, 1, 0].conj()
+    room = r0 - (rv * n).sum(1) >= s0 - (sv * n).sum(1)
+    return np.exp(x), P, room
 
 
 def joint_map(R, S, floor):
@@ -35,19 +65,8 @@ def joint_map(R, S, floor):
     i = top > 1
     if i.any():
         r, s = R[i], S[i]
-        val = lambda A, f: np.einsum("na,nab,nb->n", f.conj(), A, f).real
-        lo, hi = np.full(len(r), -40.0), np.zeros(len(r))                 # log of t; F(t) = f.R f - t^2 f.S f with f the lowest direction of R - t S
-        for _ in range(60):
-            mid = (lo + hi) / 2
-            t = np.exp(mid)
-            f = lowest(r - t[:, None, None] * s)
-            up = val(r, f) > t * t * val(s, f)
-            lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
-        t = np.exp((lo + hi) / 2)
-        f = lowest(r - t[:, None, None] * s)
-        g = np.stack([-f[:, 1].conj(), f[:, 0].conj()], 1)                # across f
-        one = I2 - (1 - t)[:, None, None] * f[:, :, None] * f[:, None, :].conj()
-        M[i] = np.where((val(r, g) >= val(s, g))[:, None, None], one, geometric(r, s))
+        t, P, room = one_cut(r, s)
+        M[i] = np.where(room[:, None, None], I2 - (1 - t)[:, None, None] * P, geometric(r, s))
     f = (abs(M) ** 2).sum((-1, -2))
     size = np.sqrt(f / 2 + np.sqrt(np.maximum(f ** 2 / 4 - abs(np.linalg.det(M)) ** 2, 0)))
     return M / np.maximum(size, 1)[..., None, None], top.max(), size.max()

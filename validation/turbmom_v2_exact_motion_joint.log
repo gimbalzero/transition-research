@@ -1,0 +1,17 @@
+energies over 1e-01: nothing, one, two directions cut in 878, 2267, 855 of 4000; energy moved against form 1b's: median 0.998, largest 1.000000
+   lowest M 3.4e-01, largest M - 1 7e-16, lowest R - M S M -1e-15, price times room 7e-14
+a1. 0 < M <= 1, M S M <= R, and the conditions of the least value met, 1e-8                                  holds
+a2. never moves more energy than form 1b                                                                     holds
+energies over 1e-06: nothing, one, two directions cut in 744, 2227, 1029 of 4000; energy moved against form 1b's: median 0.951, largest 1.000000
+   lowest M 1.3e-03, largest M - 1 9e-16, lowest R - M S M -6e-16, price times room 8e-15
+a1. 0 < M <= 1, M S M <= R, and the conditions of the least value met, 1e-8                                  holds
+a2. never moves more energy than form 1b                                                                     holds
+sizes 2, 3, 6: T S_F T = R_F on the cut directions, and the 2 x 2 map against the general one: largest miss 3e-15
+a3. the formula for any size, 1e-5                                                                           holds
+   energy left along f 1e-04: |M f| = 1.1e-02
+   energy left along f 1e-08: |M f| = 1.1e-04
+   energy left along f 1e-12: |M f| = 1.1e-06
+a4. a direction that runs empty: M f falls as the root of what is left                                       holds
+   short step at one contact: miss against m = (y/2) f f^H 5.8e-03, 2.9e-03 at half the step
+a5. the equation without a step: dG/dt = (L - h - m) G, m = (y/2) f f^H, miss halves                         holds
+all hold
