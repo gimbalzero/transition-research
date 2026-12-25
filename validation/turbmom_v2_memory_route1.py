@@ -90,3 +90,20 @@ if __name__ == "__main__":
         if off == 0:
             zero = z
     print("(4) source zero for three equal sizes:", "holds" if zero < 1e-12 else "FAILS")
+
+    # added 2026-12-25 with form_b.md: the nine terms split into three groups by the member hit last; each group has one and the same set of four waves in between
+    def group(i, m, a):
+        out = 0
+        for s in (1, -1):
+            for j in range(3):
+                w = [x.copy() for x in waves]
+                if i == j:
+                    X = act(sigma(waves), i, waves[i] - s * m, -s * m, a)
+                else:
+                    w[i] = w[i] - s * m; w[j] = w[j] + s * m
+                    X = act(sigma(w), j, waves[j], -s * m, a)
+                out = out - act(X, i, waves[i], s * m, a)
+        return out
+    parts = [max(np.median(size(group(i, d * e, a)) / base) for i in range(3)) for d in (0.02, 0.01)]
+    whole = np.max(size(sum(group(i, 0.3 * e, a) for i in range(3)) - second(waves, 0.3 * e, a, True)) / base)
+    print("(5) each group of three cancels for carrying by itself: %.1e, then as m^%.2f; the groups add up to the whole within %.0e:" % (parts[1], np.log2(parts[0] / parts[1]), whole), "holds" if np.log2(parts[0] / parts[1]) > 1.9 and whole < 1e-10 else "FAILS")

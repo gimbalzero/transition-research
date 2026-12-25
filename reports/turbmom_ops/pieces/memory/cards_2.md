@@ -10,10 +10,10 @@ Card: `claude/memory-principle-anselm`, `7f0adda4`. **I may not be its tester: i
 | B, D, with stretching | none | - |
 
 **Agrees with my pages**
-- The source is zero for three equal swirls, so one time per triad has no value there. Found by both.
+- The source is zero for three equal swirls. *Corrected after a ruling:* one time per triad still has a value there, as a limit. My "no value" was wrong; the card's later note, "a limit, not a value", is right.
 - The three choices of a kick's life must differ in Ko by the cube root of their ratio: 3^(1/3) = 1.442 and (3/4)^(1/3) = 0.909. The card's values give 1.44 and 0.91.
 - The open point is the same ladder: three need four, four need five. Anselm's W3 is one cut of it (four together wear at 4/3 of the rate of three). Three cuts give 1.39 to 2.21, so **the ladder isn't a detail. It is the number.**
-- Form D goes negative and doesn't converge. That fits section 2 of [the page on fields](route_1_operators.md): with stretching nothing makes it settle. It isn't proof of it.
+- Form D goes negative and doesn't converge. I had read that as a sign that it can't settle; that reading is withdrawn with the ruling on section 2 of [the page on fields](route_1_operators.md).
 
 **Against form C, by hand**
 - Carrying without stretching breaks Henrike's still-fluid demand: curl(a.grad v) isn't zero for a and v without vorticity. Leaving stretching out isn't only without a reason, it breaks something exact.

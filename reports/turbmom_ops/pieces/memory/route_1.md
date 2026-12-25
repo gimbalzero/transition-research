@@ -1,5 +1,9 @@
 # Route 1 by hand: what three swirls share (2026-12-25, paper, unjudged)
 
+> **Judge (Vilhelm): UNSOUND as written; the two numbers stand, recomputed independently (1.063 and 2.390), two inferences fall** (`judge/version2_shared_stirring_derivation.md` on the coordinator's branch). Corrected below, old wording struck through.
+> **May be said:** "To second order in a uniform, constant gradient acting on T = θσ(R) with round R and a k^(-5/3) range, the direction-summed hand-down falls by (t²/2)(1.06 S:S + 2.39 W:W), in each single flow and on average, R being held round. The corresponding
+> coefficient in Kaneda's theory is 1.6 against 3.4 for S:S = W:W = 1. Plain carrying cancels at this order when all nine terms share one w_m." Nothing about real turbulence, Ko, later times or swirls of like size.
+
 Claim and outline: [routes.md](routes.md). **Statements 1 to 4 were written before the check was run.** Results go below the line.
 
 ## The operator
@@ -33,7 +37,7 @@ Screen-grade, unjudged, by the maker. Script and log: `validation/turbmom_v2_mem
 exact motion, not an illusion. Their round two-point average doesn't notice at first order; their joint correlation does. The sentence "turning by a large swirl costs nothing" in [routes.md](routes.md) is withdrawn. The claim of the route changes with it:
 what is shared *moves* the correlation without ending it in one single flow, but only plain carrying drops out altogether.
 
-**Form (b) is out as written**, by statement 4. Left is form (a): T over all triad shapes, with equal triads fed by their neighbours. So on this route no triad has a time of its own. That matters for piece 2 and for cost between walls.
+~~Form (b) is out as written, and equal triads are fed by their neighbours.~~ **Wrong, withdrawn after the ruling.** At the equal triad T itself is zero by symmetry, always, and neighbours never feed it. The rate is 0/0 with one finite limit, about 2.6 for large swirls (judge). Form (b) is open again: [form_b.md](form_b.md).
 
 **Open before form (a) can be computed**
 1. The time w_m for which a stirring wave lasts, *as felt by the triad*. In fixed axes the stirring wave is itself swept along by larger ones, together with the triad. Counting that as loss would bring the old error back by the side door. It needs the shared terms of four swirls, or a stated choice.
@@ -70,13 +74,13 @@ So the fault sits at the cut upper edge, which the flux doesn't use. The mark st
 **What it means**
 1. In round turbulence <S:S> = <W:W>, so large lasting swirls bend the hand-down by **3.4 <S:S>** in all. By hand, Kaneda's theory has 3 x 8/15 = **1.6** for the same swirls. **The exact shared motion, averaged, weakens the hand-down about twice as fast as his theory, not more slowly.** (Same start, first bend only, stirring constant in time.)
 2. **My prediction "longer memory, so a lower Ko" has lost its ground for this part of the stirring.** The shared terms remove carrying, and only that. The three swirls stay together in each single flow, but each flow moves them differently, and the hand-down is an average.
-3. **What may still be said:** *what three swirls share doesn't end their correlation in one flow; averaged over many large swirls it weakens what they hand down.* The short form "can't end their grip" is wrong for averages and shouldn't be used, here or in other pieces.
+3. ~~What may still be said: *what three swirls share doesn't end their correlation in one flow; averaged over many large swirls it weakens what they hand down.* The short form is wrong for averages.~~ **Withdrawn after the ruling:** one fixed gradient weakens the hand-down just as much as the average over many. The sum over directions does it, not the averaging. For turning it is loss of step at each triad, not spreading.
 4. **Turning counts, and most.** Kaneda's loss counts pressure only; here the Coriolis part of large swirls does more than their straining. It is the same effect by which rotation of the whole flow slows the hand-down, so main-flow turning and the turning of large swirls would enter in one and the same way.
-   That sameness is what I would keep of the route.
+   *Corrected after the ruling:* Kaneda's 1.6 is itself 0.6 straining and 1.0 turning, so turning is the larger part there too. And the sameness was the route's premise, not a finding; later in time a main flow, with one lasting axis, acts differently.
 
 **Not shown:** anything about swirls of the triad's own size; later times; that spreading may be replaced by a loss rate (it moves correlation, and an equation should keep that); walls. ρ weighs T = θσ, a choice.
 **State of the route:** the claim in its first words is withdrawn by its maker as too broad; whether what is left is worth form (a) is for Ada and someone other than me.
 
 **Continued on fields:** [route_1_operators.md](route_1_operators.md): a carried stirrer, settling, temperature. Statement 1 above holds to second order only; form (a) isn't ready to compute.
 
-**Gap found later by the maker, 2026-12-25:** the large gradient acts on T here, but the source keeps the round average R. A lasting gradient also makes the small swirls lopsided, which counts at the same order. So 1.05 and 2.39 aren't the full effect of large lasting swirls; its sign is open ([page](large_as_main_flow.md)).
+**Gap found later by the maker, 2026-12-25:** the large gradient acts on T here, but the source keeps the round average R. A lasting gradient also makes the small swirls lopsided, which counts at the same order. So 1.05 isn't the full effect of large lasting straining swirls; in the judge's illustration the weakening grows to 2.29. *Corrected after the ruling:* for turning there is no gap, a round R stays round ([page](large_as_main_flow.md)).

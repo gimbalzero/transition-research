@@ -1,5 +1,7 @@
 # Route 1 on fields: a stirrer that is itself carried, and does it settle? (2026-12-25, by hand, unjudged)
 
+> **Judge (Vilhelm), sections 1 and 2:** the inequality is SOUND WITH LIMITS, the conclusions drawn from it UNSOUND; corrected below (`judge/version2_shared_stirring_derivation.md` on the coordinator's branch). Sections 3 to 5 not judged.
+
 Asked by Ada after Henrike's form J failed (`pieces/shapes/page.md`, part 13, on `claude/piece-shapes`). No program was run for this page. What went before: [route_1.md](route_1.md).
 
 ## The equation on fields, no waves
@@ -11,14 +13,15 @@ Energy: the sum over T of (u, B(u,u)) is zero for every T symmetric in its membe
 **What exactly must hold.** A uniform velocity c shifts any field v by D(s) v = v(x - cs). For the three to be unchanged up to that shift, V must obey V_(a,c)(s) = D(s) V_a(s). With stirring that varies in time this holds **if and only if the stirrer in the moving case is D(s) a(s)**: carried along. For a
 frozen a it can't. So Henrike's finding is exact, and my statement 1 (carrying cancels) is true only to second order with one stirring wave.
 **Where it enters my equation.** Second order has w_m, the time for which one stirring wave lasts. To the triad, wave m isn't one swirl but the fourth: between its two actions there are four waves, k - m, p, q and m, and they add to zero. Carrying cancels if w_m is the time of **these four together**, stirred by one and the same
-field; it doesn't if w_m belongs to m alone. That settles the open point 1 of route_1.md.
+field; a time taken along the fluid's path is blind to carrying as well (ruling). That settles the open point 1 of route_1.md.
 **The price.** The time of three then needs the time of four, that of four the time of five, and so on. Every rung is blind to carrying, and the ladder has no end. Cutting it anywhere is an assumption, for instance "four last as long as three". It needs no number, but I have no physical reason for one cut over another. *Open.*
 
 ## 2. Does it settle?
-**No reason to expect it, and a proof that its members don't.** Take N fields of equal energy, no viscosity, no main flow, any stirrer with Re tr K_a = 0, which holds on the average since a and -a are equally likely. Let λ_i be the eigenvalues of K_a. For **every s**, by Schur's and the mean inequality,
+**Not shown either way.** ~~A proof that its members don't.~~ Take N fields of equal energy, no viscosity, no main flow, any stirrer with Re tr K_a = 0, which holds on the average since a and -a are equally likely. Let λ_i be the eigenvalues of K_a. For **every s**, by Schur's and the mean inequality,
  tr[ V_a(s) V_a(s)^H ] >= Σ |exp(s λ_i)|² >= N exp(2 s Re tr K_a / N).
 Averaged over a and -a this is >= N. **The total size of the weak swirls never falls below its start, however long one waits.** At small s it rises as (s²/2) tr (K_a + K_a^H)², so it grows whenever the stirrer strains. Viscosity adds the factor exp(-2 s ν <k²>) and no more.
-- T can then settle only because different stirrers send it different ways and the average cancels. In Henrike's box it did so up to 6 gradient times and then grew. Nothing here says it must cancel. **I can't show that it settles, and I don't expect it to.**
+- ~~T can then settle only because different stirrers send it different ways.~~ *Withdrawn after the ruling:* the bound is on a sum over all starts, not on one source; one start can shrink to almost nothing. With unequal energies the floor is lower, and with viscosity it vanishes as smaller sizes are kept. T can also leave the size
+  being read. In Henrike's box it faded up to 6 gradient times and then grew. **I can't show that it settles.** That sentence stands, and no more.
 - The first bend found in [route_1.md](route_1.md) (3.4 <S:S>) is right for the start and says nothing about later times.
 - A temperature doesn't have this trouble: K_a is then only carrying, K_a^H = -K_a, and its size is kept exactly.
 
@@ -34,7 +37,7 @@ Celeste's rule says: *no correlation between now and then exceeds one.* Put on *
 | Energy | the capped T is still symmetric in its members |
 | Carrying | the cap doesn't see a shift that leaves R unchanged. The stirrer has to be carried too: section 1, **open** |
 | Averages stay possible | by Celeste's argument, which is not a proof |
-**The weak side, said now.** By section 2 growth is the rule, not the exception. So the cap would act all the time and not rarely. Then it isn't a guard but half of the physics, and "clipping, the smallest change" becomes a choice that needs a reason. Celeste foresaw this for their own test (M4).
+**The weak side, said now.** How often the cap acts isn't known ("growth is the rule" was not shown, ruling). If it acts often, it isn't a guard but half of the physics, and "clipping, the smallest change" becomes a choice that needs a reason. Celeste foresaw this for their own test (M4).
 
 ## 4. A passive temperature, said beforehand
 Gideon's test: K_theta, mark 0.6 to 0.9. Known to me: conduction only 0.337; the fluid's own memory 0.76; longer memory lowers it.

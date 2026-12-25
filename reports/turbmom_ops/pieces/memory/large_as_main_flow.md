@@ -26,8 +26,8 @@ No loss is put in. The large swirls are themselves small ones in still larger on
 All three hang on the border as soon as numbers are wanted.
 
 ## A gap in route_1.md that I see only now
-There the large gradient acts on T, while the source σ(R) keeps the **average, round** R. But a gradient that lasts makes the small swirls themselves lopsided, R_a not R. This changes the hand-down at the **same order**, <g²>. So ρ = 1.05 and 2.39 are right for what they define, and they are **not** the full effect of large
-lasting swirls. The comparison with Kaneda's 1.6 is of like with like (both leave this out), and says no more than that. The sign of the full effect is open.
+There the large gradient acts on T, while the source σ(R) keeps the **average, round** R. But a gradient that lasts makes the small swirls themselves lopsided, R_a not R. This changes the hand-down at the **same order**, <g²>. So ρ = 1.05 is right for what it defines and is **not** the full effect of large
+lasting straining swirls. For turning there is no gap, a round R stays round (ruling). The comparison with Kaneda's 1.6 is of like with like (both leave this out), and says no more than that. In the judge's illustration the full straining effect is a stronger weakening, 2.29.
 
 ## What I think this is worth: a demand on every closure
 **In words.** *It must make no difference whether a large swirl is counted as main flow or as turbulence.*

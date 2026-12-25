@@ -9,3 +9,4 @@ source over the sum of its parts, one side   0% longer: 1.3e-16
 source over the sum of its parts, one side   1% longer: 1.1e-02
 source over the sum of its parts, one side  10% longer: 9.9e-02
 (4) source zero for three equal sizes: holds
+(5) each group of three cancels for carrying by itself: 5.3e-05, then as m^2.00; the groups add up to the whole within 3e-16: holds
