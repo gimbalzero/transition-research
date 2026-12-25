@@ -30,3 +30,12 @@ shear or turning triad by triad. Open: a long memory in a model that keeps both 
 **Choice of the coordinator for the next try:** start from the first family, because it has the physics right, and ask for the missing guarantee in words: *no swirl can give away motion it doesn't have.* Where the exact exchange respects
 that, nothing changes. Where it doesn't, the nearest exchange that does and still conserves energy takes its place. No number enters, but "nearest" is a choice that has to be argued, not picked by result. To be fixed before it is
 tried: what nearest means, that it isn't active in round turbulence, and how often it acts. If it acts most of the time near walls, it is a crutch and is dropped.
+
+**Outcome (2026-12-25): that rule was tried and [dropped](v2_nothing_to_give.md).** It limited what is *delivered*. The judge's finding 5 says what the sentence really demands: if a swirl has no motion along a direction, **every
+three-swirl correlation with that component is exactly zero**. That is exact, not an assumption.
+
+**Next, not yet tried:** put the condition where it belongs, on the correlation itself: *a correlation can't outlive the motion it is made of.* When a swirl gives motion away, what is given away stops being correlated too. The judge's
+quick variant of this ("correlation cut too") removed 0 to 6% over the same 60 units; that number has now been seen and is no evidence for a form chosen because of it.
+Before any test: the equation with every choice stated; the full case list of the eighth form, 3/10 included; run to a steady state, moving wave vectors and viscosity included; the drop line on the largest share in any window, not on
+an average over the second half.
+**If that fails too, step 1 is stuck on this route** and the owner gets the options: accept averages that are checked and not guaranteed, or give up exact motion in the exchange.

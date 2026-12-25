@@ -1,5 +1,8 @@
 # Version 2: does the guaranteed family follow weak shear, once all triads are added up? (2026-12-24, paper, unjudged)
 
+> **Judge: SOUND WITH LIMITS** ([report](../judge/version2_nothing_to_give_derivation.md)); rebuilt independently, same numbers. May be said: "With half-memory timing, the one-time family misses the exact-motion closure's first-order response to weak stretching by +131%
+> and -69%, memory and state changes left out." Withdrawn: "no change of timing mends both"; that holds for one common factor only, a factor that depends on triad shape can match both.
+
 **Pushed before the check is computed.** Results go below the line.
 
 Two families are left, and each breaks one thing ([eighth form](v2_equation_8.md), [one or two times](v2_one_or_two_times.md)):

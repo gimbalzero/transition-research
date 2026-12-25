@@ -1,5 +1,13 @@
 # Version 2: no swirl gives away motion it doesn't have (2026-12-25, paper, unjudged)
 
+> **Judge: UNSOUND as the missing guarantee; DROPPED as written, by this page's own line** ([report](../judge/version2_nothing_to_give_derivation.md)). Program and numbers are right.
+> - The test stopped too early. Round 1/3 followed to 60 time units: the share removed is 10 to 46% per 5 units. It isn't steady.
+> - Round 3/10 gives 72 to 74%. **That case was on the eighth form's list and I left it out here without saying so.** That was a fault: the hardest listed case must not go missing from the next test.
+> - Unstated: whether the three-swirl correlation is cut too, a triad limited at two members, a wholly empty swirl.
+>
+> **May be said:** "In a small box with fixed wave vectors, cutting whole triads keeps energy and non-negative averages; over 20 time units it removed 2 to 7% of the exchange in five of seven cases (finer steps), about none in two."
+> and "Followed to 60 units, one of these cases exceeds the 10% drop line." Not: that it is physics, rarely active or safe, nor that its sentence in words is refuted.
+
 **Pushed before the test is computed.** Results go below the line. It adds one condition to the [eighth form](v2_equation_8.md), whose averages can go negative.
 
 **In words.** *Three swirls exchange motion as the exact linear motion says. If that would take from one of them motion it doesn't have, this group of three acts more weakly, all three members alike.*
