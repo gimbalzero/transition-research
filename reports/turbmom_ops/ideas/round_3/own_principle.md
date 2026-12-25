@@ -28,3 +28,11 @@ The start is a start, not a fence. Anselm and Cosima run on the larger of the tw
   anything sealed. Jets, plane wakes, mixing layers, Couette, rotating, curved and rough flows may not choose or adjust anything: say what your form predicts there, don't open their data.
 - Push at least every 30 minutes, to your own branch only, `[skip ci]` in the title. Start no sessions of your own. At most one helper agent at a time.
 - Messages: only success, failure, a surprise or a needed decision. Progress goes into the branch.
+
+## Cards in (unjudged; for testing by somebody who grew none of them)
+| Card | Core | Box turbulence, measured 1.5 to 1.7 | Stops at |
+|---|---|---|---|
+| Birgit, `claude/memory-principle-birgit` e5ea2e9 | the strain of larger swirls grows a wave inside a swirl, which breaks it | 1.03 to 1.77 over eight variants | how large the wave is at the start |
+| Dragan, `claude/memory-principle-dragan` 6ee24be | memory lasts as long as the swirl's size does; rival: only lasting stretch erases | 1.32 to 1.41 (first), 1.53 to 1.73 (rival); up to 1.04 to 1.92 with the cut moved | what counts as "larger than itself" |
+
+**Seen in both, by reading only:** the clock is the strain of the swirls larger than itself, and the answer hangs on where "larger" begins. No number inside the measured range is support for either: other choices of the same idea fall outside.
