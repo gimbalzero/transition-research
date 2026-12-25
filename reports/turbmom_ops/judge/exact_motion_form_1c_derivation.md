@@ -74,3 +74,6 @@ Their program, largest waves 1/3, lowest value by step:
 - M1 as a clean pass; that the stirrers support the cap; anything on walls or rows.
 
 NOT CHECKED: 21-case replay (three replayed); their shear run itself; 1/100 at half step; the paper beyond its abstract; sources of the measured parts. verify_logs.py not used (no clone); logs of joint, stirrers and empty reproduced identically from copies. Repository unchanged.
+
+---
+*Correction by the author, 2026-12-25 (small_box_part1.md): in section 3, at viscosity 1/100 put-back takes 64% of the loss, not 78%; the program booked half the viscous loss when printing that share. No verdict changes.*
