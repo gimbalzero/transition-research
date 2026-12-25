@@ -1,0 +1,18 @@
+check: K(0.36) = 1.397 (fp28.log: 1.397)
+A: lambda = mu / (int_0^k p^2 E)^0.5
+  A1 root mean square, e-fold (as written)             lambda 0.3651   K 1.41
+  A1 mean modulus instead of root mean square          lambda 0.2913   K 1.21
+  A1 doubling instead of e-fold                        lambda 0.5268   K 1.80
+  A2 neighbours fade at their own rate                 lambda 0.3294   K 1.32
+  direct flux integral at A1's lambda: K 1.410
+  A1 with the cut at 0.5 k                             lambda 0.2300   K 1.04
+  A1 with the cut at 2.0 k                             lambda 0.5796   K 1.92
+sample check: <S:S> 0.999 (1), <S11^2> 0.1334 (0.1333), largest trace 8.9e-16
+B1: lambda = largest real eigenvalue of the neighbours' gradient
+  B1 mean (as written)                                 lambda 0.4141   K 1.53
+  B1 root mean square                                  lambda 0.4980   K 1.73
+B1 with a mean flow added, in units of the neighbours' (S:S)^0.5; rate over the rate without
+  0.5: plain shear dU/dy 1.057   turning rate 0.890
+  1.0: plain shear dU/dy 1.188   turning rate 0.710
+  2.0: plain shear dU/dy 1.467   turning rate 0.570
+  4.0: plain shear dU/dy 1.902   turning rate 0.537
