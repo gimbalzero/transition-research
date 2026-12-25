@@ -42,3 +42,4 @@ For Route 1 the operator is known for passive fields; the self-consistent use on
 
 ## Route 1, first check by hand
 [route_1.md](route_1.md): carrying cancels as claimed; **"turning by a large swirl costs nothing" is wrong and withdrawn**; form (b) has no value for three equal swirls and is out as written. Form (a) is open.
+**Second check:** averaged over many large swirls, shared motion does weaken what three swirls hand down, about twice as fast at first as in Kaneda's theory. So "what they share can't end their grip" holds for one flow, not for averages, and the prediction of a lower Ko has lost its ground for large swirls.

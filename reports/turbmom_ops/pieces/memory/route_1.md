@@ -54,3 +54,25 @@ Averaged over Gaussian g with zero mean: dT/dt grows from the start as t <Λ_g²
 **Number to compute, fixed now.** T = θσ in the k^(-5/3) range, θ = 1/(sum of k^(2/3)). Effect on the energy handed down: ρ = -F[<Λ²> T] / (F[T] <S:S>), F = flux to small sizes through one size, for straining and for turning gradients apart, each with <S:S> or <W:W> = 1.
 ρ > 0: many large swirls weaken the hand-down, as a loss would. ρ < 0: they strengthen it. **My guess: ρ positive for straining and for turning, turning smaller.** Two grids within 5%, and the total transfer over all sizes must cancel.
 If ρ comes out negative, the older theories have the wrong sign for the largest swirls' part, and a positive loss rate can't stand for them at all.
+
+## Result: yes, on the average it acts as a loss, and a strong one
+
+Unjudged, screen-grade, by the maker. Script and log: `validation/turbmom_v2_memory_large_swirls.py`. Step sizes 0.04 and 0.01 were tried by hand, not in the log.
+
+| Gradient of the large swirls | ρ | Guess |
+|---|---|---|
+| straining, <S:S> = 1 | **1.05** (1.03 to 1.09 over grids and steps) | positive: holds |
+| turning, <W:W> = 1 | **2.39** (2.38 to 2.39) | positive: holds; **"turning smaller": wrong**, it is more than twice as large |
+
+**One fixed check FAILS as written:** the whole transfer should cancel within 2%, it is off by 3 to 29%, for the plain case too. Added afterwards: each triad cancels to rounding; the flux is the same through sizes 100 times apart (1.2% at worst); the bench's own balance gives the same plain flux to four digits.
+So the fault sits at the cut upper edge, which the flux doesn't use. The mark stays failed.
+
+**What it means**
+1. In round turbulence <S:S> = <W:W>, so large lasting swirls bend the hand-down by **3.4 <S:S>** in all. By hand, Kaneda's theory has 3 x 8/15 = **1.6** for the same swirls. **The exact shared motion, averaged, weakens the hand-down about twice as fast as his theory, not more slowly.** (Same start, first bend only, stirring constant in time.)
+2. **My prediction "longer memory, so a lower Ko" has lost its ground for this part of the stirring.** The shared terms remove carrying, and only that. The three swirls stay together in each single flow, but each flow moves them differently, and the hand-down is an average.
+3. **What may still be said:** *what three swirls share doesn't end their correlation in one flow; averaged over many large swirls it weakens what they hand down.* The short form "can't end their grip" is wrong for averages and shouldn't be used, here or in other pieces.
+4. **Turning counts, and most.** Kaneda's loss counts pressure only; here the Coriolis part of large swirls does more than their straining. It is the same effect by which rotation of the whole flow slows the hand-down, so main-flow turning and the turning of large swirls would enter in one and the same way.
+   That sameness is what I would keep of the route.
+
+**Not shown:** anything about swirls of the triad's own size; later times; that spreading may be replaced by a loss rate (it moves correlation, and an equation should keep that); walls. ρ weighs T = θσ, a choice.
+**State of the route:** the claim in its first words is withdrawn by its maker as too broad; whether what is left is worth form (a) is for Ada and someone other than me.
