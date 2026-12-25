@@ -52,3 +52,48 @@ S1 is what need 8 asks for. A form that fails S3 feeds waves which the streak do
 
 *Reason for S1:* for waves pushed by a streak with random phase the energy gain is, to second order, twice the square of the stretching plus a part without fixed sign; so some mix of waves always gains.
 *Danger seen now:* the fading in both forms leaves velocity parts across the streak's gradient untouched, so on a lone streak only viscosity ends their memory. The answer may then depend strongly on viscosity.
+
+---
+## Result of test 1 (after the push of everything above)
+Unjudged, screen-grade. Program `src/turbmom/v2_alive.py`; scripts and logs `validation/turbmom_v2_alive_checks.*`, `validation/turbmom_v2_alive_streak.*`.
+
+**Three faults of my own program came first, all corrected before the table below:**
+- P3 failed for the eighth form by exactly 4/3: the lag integral counted its oldest point fully at the start.
+- The first program for test 1 marched the averages in time. For the seventh form that was unstable (growth 24 to 52 times the exact one, averages negative that can't be); P5 showed it. Replaced by an eigenvalue solve.
+- Its exact matrix kept a motion along k that doesn't exist, so S3 had no case at all and "held". Now 9 cases of 24 have no exact growth.
+
+**Checks:** P1 to P4 hold. **P5 fails in part:** half the step or more lags change nothing (0.5% at most), but the eighth form's *decaying* cases still change by 0.15 of the largest growth when its memory is kept longer. In the cases that grow: 0.000.
+
+| Viscosity 1/50 (1/200) | Seventh | Eighth |
+|---|---|---|
+| S1 waves fed where the exact ones grow | **holds**, 14 of 14 (15 of 15) | **holds**, 14 of 14 (15 of 15) |
+| S2 largest growth over the exact one | **holds**, 0.83 (0.94) | **holds**, 0.59 (0.61) |
+| S3 no feeding where the exact ones don't grow | **holds**, all decay | **holds**, largest 0.01 of the exact peak |
+| Averages | never negative | **negative energy wherever the exact waves decay**, 8 of 9 (9 of 9) cases |
+
+**My prediction on S3 was wrong for both forms.** The reason I gave shows only that some mix gains at first; here the settled mix loses.
+**Weak spot:** for waves half a spacing off the streak (γ = 0.5) at k_x = 0.2 both feed far too much, 6 and 3 times the exact rate, at viscosity 1/50. S2 asks only for the peak and doesn't see it.
+
+**In words.** *Both forms can do what keeps wall turbulence going: a streak feeds the waves that vary along the stream, at about the right rate and at the right lengths.* That holds for one steady, lone streak. In real turbulence other swirls also end the memory; then less is fed.
+
+## Result of test 2: undecided, and badly posed by me
+Script and log `validation/turbmom_v2_alive_shear.*`.
+
+| Viscosity 1/50, both nets | No exchange | Seventh | Eighth |
+|---|---|---|---|
+| U1, U2 | undecided | **undecided** | **undecided** |
+| Cross-flow energy at S t 20 to 30, over its start | 0.026 | 0.031 | 0.027 |
+| U3, lowest eigenvalue over mean energy | 0 | 0 | -7e-5 and **-1.0e-3 (at the line)** |
+| Budget miss; half the step | 0.1% | 0.1%; 5% change | 0.1%; under 1% change |
+
+- P5 and P6 hold (the control is never called alive). U4 doesn't apply.
+- With this start the exchange hardly acts: all three columns are nearly the same. **I predicted "alive" for both: wrong for this start.** I should have seen it: G4 on my own first page says that weak disturbances die and that turbulence begins at a finite strength.
+- At viscosity 1/100 (reported only, one net): the seventh form's cross-flow energy *rises*, 0.14 to 0.22 of its start (the case without exchange wasn't run there); the eighth's falls, 0.08 to 0.06, and its lowest eigenvalue is -1.2e-3.
+
+## Test 2b: a stronger start (marks pushed before it is computed)
+Not blind to the above. Same box and program; **start energy 0.1 and 1** (velocity about 0.3 and 0.8 of S/k), viscosity 1/100, step 0.05, nets 2.5 and 3, to S t = 40.
+- **B1. Alive:** cross-flow energy averaged over S t 30 to 40 at least 0.9 of that over 20 to 30, and at least 10 times that without exchange over the same time. **Dead:** below half of that over 20 to 30, or less than 3 times that without exchange. Else undecided. The new comparison replaces "above its start",
+  which punishes a strong start.
+- B2. The same word on both nets. B3. U3 and U4 as before.
+- A form counts as able to live if it is alive from at least one start on both nets. If the averages blow up or go below -1e-3, no word is given.
+- **Prediction:** seventh alive from both starts, -uv/k 0.2 to 0.4. Eighth: averages below -1e-3 from the start with energy 1; no word.

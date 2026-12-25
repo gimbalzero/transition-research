@@ -1,0 +1,63 @@
+
+viscosity 1/50: growth rate of the waves' energy, streak sin z   (- : total energy of the waves turns negative on the way)
+  kx   ky  gam    exact   seventh    eighth
+  0.2  0.0  0.0   0.2497    0.2436    0.1550
+  0.4  0.0  0.0   0.4445    0.4189    0.2735
+  0.6  0.0  0.0   0.5101    0.4224    0.2987
+  0.8  0.0  0.0   0.3936    0.2486    0.2012
+  1.2  0.0  0.0  -0.1819   -0.1952   -0.0705 -
+  1.5  0.0  0.0  -0.2166   -0.2707   -0.1009 -
+  0.2  0.5  0.0   0.1714    0.1355    0.0958
+  0.4  0.5  0.0   0.3036    0.2329    0.1697
+  0.6  0.5  0.0   0.3116    0.1982    0.1582
+  0.8  0.5  0.0   0.1047    0.0308    0.0287
+  1.2  0.5  0.0  -0.1919   -0.2172   -0.0819 -
+  1.5  0.5  0.0  -0.2266   -0.2830   -0.1144 -
+  0.2  0.0  0.5   0.0569    0.3478    0.1560
+  0.4  0.0  0.5   0.1806    0.3478    0.2158
+  0.6  0.0  0.5   0.1998    0.1993    0.1552
+  0.8  0.0  0.5   0.0562    0.0150    0.0140
+  1.2  0.0  0.5  -0.1822   -0.1968   -0.0644 -
+  1.5  0.0  0.5  -0.2196   -0.2652   -0.0970 -
+  0.2  0.5  0.5   0.0553    0.0551    0.0423
+  0.4  0.5  0.5   0.1016    0.0816    0.0667
+  0.6  0.5  0.5   0.0497    0.0145    0.0134
+  0.8  0.5  0.5  -0.1482   -0.0861   -0.0826
+  1.2  0.5  0.5  -0.1922   -0.2150   -0.0776 -
+  1.5  0.5  0.5  -0.2296   -0.2773   -0.1103 -
+  lowest eigenvalue over the size of all averages: seventh -7.2e-16, eighth -8.5e-01, eighth where the exact waves grow fast -1.3e-05
+  seventh: S1 holds (14 of 14);  S2 holds (largest growth 0.83 of the exact one);  S3 holds (9 cases without exact growth, largest there -0.17 of the largest exact)
+  eighth: S1 holds (14 of 14);  S2 holds (largest growth 0.59 of the exact one);  S3 holds (9 cases without exact growth, largest there -0.13 of the largest exact)
+  P5 seventh, 150 lags for 90: largest change 0.001 of the largest exact growth: holds;  over the cases with exact growth 0.001
+  P5 eighth, half step: largest change 0.005 of the largest exact growth: holds;  over the cases with exact growth 0.000
+  P5 eighth, memory to 120 instead of 60: largest change 0.147 of the largest exact growth: FAILS;  over the cases with exact growth 0.000
+
+viscosity 1/200: growth rate of the waves' energy, streak sin z   (- : total energy of the waves turns negative on the way)
+  kx   ky  gam    exact   seventh    eighth
+  0.2  0.0  0.0   0.2648    0.2762    0.1696
+  0.4  0.0  0.0   0.4621    0.4539    0.2914
+  0.6  0.0  0.0   0.5302    0.4581    0.3208
+  0.8  0.0  0.0   0.4071    0.2835    0.2283
+  1.2  0.0  0.0  -0.0469   -0.0736    0.0037 -
+  1.5  0.0  0.0  -0.0551   -0.0847   -0.0043 -
+  0.2  0.5  0.0   0.1913    0.1696    0.1157
+  0.4  0.5  0.0   0.3249    0.2682    0.1925
+  0.6  0.5  0.0   0.3302    0.2329    0.1846
+  0.8  0.5  0.0   0.0797    0.0628    0.0584
+  1.2  0.5  0.0  -0.0494   -0.0770   -0.0046 -
+  1.5  0.5  0.0  -0.0576   -0.0874   -0.0133 -
+  0.2  0.0  0.5   0.0728    0.4997    0.1925
+  0.4  0.0  0.5   0.2057    0.4089    0.2507
+  0.6  0.0  0.5   0.2278    0.2433    0.1891
+  0.8  0.0  0.5   0.0798    0.0490    0.0458
+  1.2  0.0  0.5  -0.0492   -0.0717    0.0006 -
+  1.5  0.0  0.5  -0.0574   -0.0842   -0.0075 -
+  0.2  0.5  0.5   0.0821    0.1014    0.0738
+  0.4  0.5  0.5   0.1296    0.1226    0.0990
+  0.6  0.5  0.5   0.0763    0.0486    0.0446
+  0.8  0.5  0.5  -0.0427   -0.0455   -0.0213 -
+  1.2  0.5  0.5  -0.0517   -0.0755   -0.0086 -
+  1.5  0.5  0.5  -0.0599   -0.0870   -0.0150 -
+  lowest eigenvalue over the size of all averages: seventh -3.6e-15, eighth -8.9e-01, eighth where the exact waves grow fast -2.1e-05
+  seventh: S1 holds (15 of 15);  S2 holds (largest growth 0.94 of the exact one);  S3 holds (9 cases without exact growth, largest there -0.09 of the largest exact)
+  eighth: S1 holds (15 of 15);  S2 holds (largest growth 0.61 of the exact one);  S3 holds (9 cases without exact growth, largest there 0.01 of the largest exact)

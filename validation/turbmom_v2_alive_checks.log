@@ -1,0 +1,14 @@
+net |k| <= 2: 60 waves, 130 triads
+   seventh: sum of energy received over sum of its size 6.2e-17
+P1 energy of the exchange is zero, seventh                                                   holds
+   eighth: sum of energy received over sum of its size 1.1e-16
+P1 energy of the exchange is zero, eighth                                                    holds
+   S t = 4: <vv> 2.249989 exact 2.250000;  k_x = 0: <uu> 16.0000 exact 16
+P2 shear motion of single waves, 1e-3                                                        holds
+   waves (0.4, 0, 0): exact 14.13637, eighth 14.13636, seventh per unit of lag at lag zero 14.13636
+   waves (0.8, 0.5, 0.5): exact 23.83890, eighth 23.83890, seventh per unit of lag at lag zero 23.83890
+P3 energy gained from the streak at short time, 2%                                           holds
+   stirrer size ratio 0.3: 0.0462 against 0.0462
+   stirrer size ratio 1.7: 0.4604 against 0.4574
+P4 fading rate against the sixth form's, 2%                                                  holds
+   putting the net back moves every correlation to its own triad                             holds
