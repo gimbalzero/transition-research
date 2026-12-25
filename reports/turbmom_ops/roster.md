@@ -101,9 +101,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Runa** | grower: each size a gentle wind on the sizes below | composites and effective-medium theories | builds from the solvable end; distrusts any step that needs a gap in sizes | done |
 | **Sigrid** | judge: building with the counting demand; the lopsided part for uniform strain | judge | neutral | done |
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
-| **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | at work |
+| **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | done, idea parked |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
 | **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
+| **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
