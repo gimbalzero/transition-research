@@ -34,5 +34,6 @@ The start is a start, not a fence. Anselm and Cosima run on the larger of the tw
 |---|---|---|---|
 | Birgit, `claude/memory-principle-birgit` e5ea2e9 | the strain of larger swirls grows a wave inside a swirl, which breaks it | 1.03 to 1.77 over eight variants | how large the wave is at the start |
 | Dragan, `claude/memory-principle-dragan` 6ee24be | memory lasts as long as the swirl's size does; rival: only lasting stretch erases | 1.32 to 1.41 (first), 1.53 to 1.73 (rival); up to 1.04 to 1.92 with the cut moved | what counts as "larger than itself" |
+| Cosima, `claude/memory-principle-cosima` 2185f4f7 | a swirl forgets only through what couldn't be predicted | 0.68 and 0.73; the one-rate form has no finite value | a trio gets out of step more than ten times sooner than its members become unpredictable; parked by its author |
 
 **Seen in both, by reading only:** the clock is the strain of the swirls larger than itself, and the answer hangs on where "larger" begins. No number inside the measured range is support for either: other choices of the same idea fall outside.
