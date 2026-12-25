@@ -1,0 +1,91 @@
+{
+ "surface": "sand",
+ "source": "Nikuradse 1933, NACA TM 1292, pp. 6-7 and section I.4, through reports/turbmom_ops/pieces/rough/shapes/sources.md section 1",
+ "limit": "Nobody is truly blind to the published drag of this sand: each packing choice rests on the quotation or geometry measurement given, only.",
+ "recalled_flow_results": "yes (the pipe friction measurements are textbook knowledge); no value is used",
+ "units": "lengths in k, the mean grain diameter of the pipe",
+ "datum": "y = 0 on the wall that carries the grains (lacquer surface on the brass), y positive into the fluid; grain tops at y = k",
+ "r": "pipe radius, to the datum (nominal); r/k as in rough_inputs.json: 15, 30.6, 60, 126, 252",
+ "Re_tau": "u_tau r / nu with u_tau^2 = (-dp/dx) r / (2 rho)",
+ "bulk": "U_b = Q / (pi r^2); Re_D = 2 r U_b / nu; lambda = (-dp/dx) 2r / (rho U_b^2 / 2)",
+ "height": "k",
+ "layer": {
+  "tile_k": 64.0,
+  "arrangement": "rsa",
+  "coverage": 0.547,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "mc_sweeps": 400
+ },
+ "cylinder": "the flat periodic tile is wrapped on the wall of radius r keeping arc length on the wall; cut where the circumference ends; one seam",
+ "gaps": [
+  {
+   "gap": "grain shape",
+   "nominal": "sphere of diameter k",
+   "alternatives": [
+    "prolate spheroid lying flat, short axes b = c = k, a/b = 1.43 (b/a = 0.70), random azimuth",
+    "the same with a/b = 1.56 (b/a = 0.64)"
+   ],
+   "basis": "sieve openings 0.82 and 0.78 mm (intermediate axis) and the thickness gauge on grains resting on a plate (short axis) both give 0.8 mm, so b and c are about equal (our inference). b/a: projected axial ratio of silica sand, 0.64 (smaller) and 0.70 (larger), arXiv:2101.11837 (another sand, not Nikuradse's). Angular grains: no measurement used."
+  },
+  {
+   "gap": "size spread",
+   "nominal": "one size, k",
+   "alternatives": [
+    "uniform from 0.975 k to 1.025 k (the 0.78 to 0.82 sieves)"
+   ],
+   "basis": "p. 6 sieves and mean; sieve widths of the other grain sizes are not in the extract"
+  },
+  {
+   "gap": "coverage (fraction of wall covered by projected grain area)",
+   "nominal": "PENDING a count in Figure 4 (p. 47); until then 0.547, random sequential adsorption",
+   "alternatives": [
+    "0.547: grains stick where they first touch wet lacquer and do not move (random sequential adsorption; jamming value 0.547069 for disks)",
+    "0.82: dense random packing of disks, if the column of sand pushes grains together (2D random close packing 0.82 to 0.85)",
+    "0.907 hexagonal is an upper bound, not an alternative: p. 7 'voids exist between the grains'"
+   ],
+   "basis": "p. 6 'filled with sand, which was then allowed to flow out'; p. 7 'voids exist between the grains'; values are pure geometry"
+  },
+  {
+   "gap": "layers",
+   "nominal": "one",
+   "alternatives": [],
+   "basis": "the sand not stuck flows out; the second lacquer is applied to an emptied pipe"
+  },
+  {
+   "gap": "embedding depth and lacquer",
+   "nominal": "grain rests on the wall, not sunk: top at y = k",
+   "alternatives": [
+    "a lacquer film of unmeasured thickness t above the contact point: projection k - t (no value, none measured)"
+   ],
+   "basis": "p. 7 'projection k is equal to the grain size'; on a flat plate 'this average projection agreed with the original measurements of the grains'; section I.4 'no thicker than the penetration of these grains into the lacquer coating'"
+  },
+  {
+   "gap": "under the grains",
+   "nominal": "the solid sphere with its overhang (grain list, not a height map)",
+   "alternatives": [
+    "lacquer or capillary fillet fills the wedge under each grain: height map with no overhang"
+   ],
+   "basis": "p. 7 lacquer poured again and emptied after the sand"
+  },
+  {
+   "gap": "the plane r is counted to",
+   "nominal": "the bare brass wall (diameter weighed before coating)",
+   "alternatives": [
+    "diameter weighed after coating: r is the volume-equivalent radius, so the wall sits at r + coverage*(2/3)*k (spheres, t = 0) from the axis"
+   ],
+   "basis": "p. 6 gives the water weighing for the 'drawn brass pipes'; p. 7 'After the treatment just described the pipes were ready to be measured' does not say whether the weighing is meant"
+  },
+  {
+   "gap": "mapping the flat layer on the pipe",
+   "nominal": "wrap on the wall, arc length kept there",
+   "alternatives": [
+    "arc length kept at the grain centres (radius r - k/2)"
+   ],
+   "basis": "not stated; a 3 per cent difference in the spacing around the pipe at r/k = 15"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "surface": "grit",
+ "source": "shapes/sources.md section 4: Busse, Thakkar & Sandham 2017, JFM 810; Thakkar, Busse & Sandham 2018, JFM 837 R1; maps data/rough_surfaces_busse2017 (CC BY 4.0)",
+ "recalled_flow_results": "no",
+ "units": "lengths in delta, the mean channel half-height",
+ "datum": "y = 0 at the mean height of each wall; centre plane y = delta",
+ "Re_tau": "u_tau delta / nu",
+ "bulk": "U_b = Q per unit width / (2 delta); the rows compare centre-line U+",
+ "height": "k = mean 5x5 peak-to-valley height = delta/6 times the scale",
+ "map": {
+  "file": "data/rough_surfaces_busse2017/gritblasted.npz",
+  "rows": [
+   {
+    "Re_tau": 180,
+    "kplus": 15,
+    "scale": 0.5,
+    "tiles": 2
+   },
+   {
+    "Re_tau": 240,
+    "kplus": 40,
+    "scale": 1.0,
+    "tiles": 1
+   }
+  ]
+ },
+ "source_statistics": {
+  "S_a": 0.027,
+  "S_q": 0.036,
+  "Sk": -0.52,
+  "ES_x": 0.23,
+  "ES_y": 0.22,
+  "S_z5x5": 0.16666666666666666
+ },
+ "gaps": [
+  {
+   "gap": "is the 2018 map the 2017 map",
+   "nominal": "the same map",
+   "alternatives": [
+    "a different filtering of the same scan (not available)"
+   ],
+   "basis": "name, k/delta and plan size agree; not stated in the extract"
+  },
+  {
+   "gap": "how S_z,5x5 is cut",
+   "nominal": "the map cut in 5 x 5 equal rectangles, mean of max - min",
+   "alternatives": [],
+   "basis": "2017 table 1 names it; definition not in the extract"
+  },
+  {
+   "gap": "the second wall",
+   "nominal": "the same map mirrored in the centre plane (no shift)",
+   "alternatives": [
+    "the same map shifted by half a period in x and y",
+    "for random twins: an independent realisation (next seed)"
+   ],
+   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+  }
+ ]
+}

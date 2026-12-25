@@ -1,0 +1,97 @@
+{
+ "surface": "barros_p15",
+ "source": "Barros, Schultz & Flack 2018, Int. J. Heat Fluid Flow 71, open manuscript, through shapes/sources.md section 3",
+ "recalled_flow_results": "no value for this surface (general roughness correlations are known to the writer and not used)",
+ "units": "micrometres",
+ "datum": "y = 0 at the mean height of the rough surface, at y = +-12.5 mm from the centre plane",
+ "Re_tau": "u_tau h / nu, h = 12.5 mm, 4776.190476190476",
+ "bulk": "U_b = Q per unit width / (2 h)",
+ "height": "k_rms, k_a, k_t as below",
+ "map": {
+  "tile_um": 108000.0,
+  "n": 2700,
+  "P": -1.5,
+  "reading": "ring",
+  "tiles_seeds": [
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ "source_statistics": {
+  "k_a": 24.3,
+  "k_rms": 40.4,
+  "k_t": 104.2,
+  "Sk": -0.03,
+  "Ku": 2.9,
+  "ES": 0.09
+ },
+ "gaps": [
+  {
+   "gap": "what P is the slope of",
+   "nominal": "ring spectrum E(k) ~ k^P (amplitude per wave vector ~ k^((P-1)/2))",
+   "alternatives": [
+    "power per wave vector ~ k^P (amplitude ~ k^(P/2))",
+    "amplitude filter H = k^P, the source's recipe (power per wave vector ~ k^(2P))"
+   ],
+   "basis": "the source says both 'transfer function, H = kappa^P' and 'obeys the imposed power-law slope power spectrum (E(kappa) ~ kappa^P)'; nominal reads E(kappa) as a ring (equally: line-scan) spectrum, the usual meaning of E(k)"
+  },
+  {
+   "gap": "lowest wavenumber",
+   "nominal": "one wave per 108 mm tile",
+   "alternatives": [
+    "a higher cut, unknown: needed for the amplitude-filter reading of p15"
+   ],
+   "basis": "tiles of 108 mm, printed with different phases"
+  },
+  {
+   "gap": "highest wavenumber",
+   "nominal": "solved from the measured ES and k_rms (sharp circular cut)",
+   "alternatives": [],
+   "basis": "no cut-off stated; both numbers are measurements of the surface without flow. ES is then not a test"
+  },
+  {
+   "gap": "height distribution",
+   "nominal": "Gaussian (random phases)",
+   "alternatives": [
+    "rank-mapped to the measured Sk and Ku"
+   ],
+   "basis": "'Gaussian heights'; table Sk, Ku"
+  },
+  {
+   "gap": "printer and casting",
+   "nominal": "not applied",
+   "alternatives": [
+    "heights in steps of 16 um, lateral resolution 40 um"
+   ],
+   "basis": "printer 34 um lateral, 16 um vertical"
+  },
+  {
+   "gap": "where the plates sit",
+   "nominal": "mean height at y = +-12.5 mm",
+   "alternatives": [
+    "crests at +-12.5 mm (plate proud of the duct wall removed)",
+    "troughs at +-12.5 mm"
+   ],
+   "basis": "test section 25 mm high; the plates form top and bottom wall; no datum stated"
+  },
+  {
+   "gap": "2 x 2 panel",
+   "nominal": "four tiles with their own seeds, then repeated",
+   "alternatives": [
+    "casts repeated along the duct in another order"
+   ],
+   "basis": "four tiles with different phases; 20 casts"
+  },
+  {
+   "gap": "the second wall",
+   "nominal": "the same map mirrored in the centre plane (no shift)",
+   "alternatives": [
+    "the same map shifted by half a period in x and y",
+    "for random twins: an independent realisation (next seed)"
+   ],
+   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+  }
+ ]
+}

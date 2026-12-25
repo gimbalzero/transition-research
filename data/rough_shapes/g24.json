@@ -1,0 +1,100 @@
+{
+ "surface": "g24",
+ "source": "Yang, Stroh, Chung & Forooghi 2022, JFM 941 A47, arXiv:2106.08160, through shapes/sources.md section 2",
+ "recalled_flow_results": "no",
+ "units": "lengths in H, the distance from the deepest trough to the centre plane",
+ "datum": "y = 0 at the deepest trough; centre plane y = H; mean height y = k_md = 0.061 H (source)",
+ "Re_tau": "u_tau (H - k_md) / nu with u_tau^2 = (-dP/dx) (H - k_md) / rho; 750 and 1000",
+ "bulk": "U_b = Q per unit width and half channel / (H - k_md)",
+ "height": "k = k99 = 0.1 H",
+ "map": {
+  "Lx": 4.0,
+  "Ly": 2.0,
+  "dx": 0.01,
+  "k_rms": 0.02,
+  "lambda_max": 0.8,
+  "lambda_min": 0.08,
+  "power": -2.0,
+  "spectrum": "vector",
+  "clip_sigma": 3.0,
+  "clip": "truncate",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "iterations": 200
+ },
+ "source_statistics": {
+  "k_rms": 0.02,
+  "k_a": 0.016,
+  "k99": 0.1,
+  "Sk": 0.0,
+  "k_md": 0.061,
+  "ES": 0.43
+ },
+ "gaps": [
+  {
+   "gap": "E_k(q) = C0 (|q|/q0)^-2",
+   "nominal": "power per wave vector",
+   "alternatives": [
+    "power per ring of |q| (ring spectrum q^-2)"
+   ],
+   "basis": "the source writes q = (q_x, q_z), the wave vector"
+  },
+  {
+   "gap": "'heights beyond 1.2 times the 99% interval are left out'",
+   "nominal": "Gaussian truncated at +-3.0 sigma (1.2 x k99/2 = 0.06 H), imposed by rank order",
+   "alternatives": [
+    "truncated at +-3.09 sigma (1.2 x 2.576 sigma)",
+    "values beyond the limit set to the limit (clamped)"
+   ],
+   "basis": "source's words; k99 = 0.1 H"
+  },
+  {
+   "gap": "last step of the iteration",
+   "nominal": "heights (distribution exact, spectrum approximate)",
+   "alternatives": [
+    "spectrum last"
+   ],
+   "basis": "Perez-Rafols & Almqvist 2019 as described: repeat until both hold within an unstated error"
+  },
+  {
+   "gap": "what H is",
+   "nominal": "deepest trough to centre plane",
+   "alternatives": [
+    "mean height to centre plane (k = 0.1 of that)"
+   ],
+   "basis": "nominal is the source's words. CONFLICT: with them k+ = 0.1 H u_tau/nu = 79.9 at Re_tau 750 and 106.5 at 1000, the benchmark rows are named kplus75 and kplus100; asked"
+  },
+  {
+   "gap": "plan size",
+   "nominal": "4 H x 2 H",
+   "alternatives": [
+    "8 H x 4 H (the source's largest runs)"
+   ],
+   "basis": "source: 4 H x 2 H at Re_tau 750; size at 1000 not in the extract"
+  },
+  {
+   "gap": "map and seed",
+   "nominal": "random twins, seeds 1 to 3",
+   "alternatives": [],
+   "basis": "not published"
+  },
+  {
+   "gap": "grid",
+   "nominal": "dx = 0.01 H",
+   "alternatives": [],
+   "basis": "about 8 points per shortest wavelength"
+  },
+  {
+   "gap": "the second wall",
+   "nominal": "the same map mirrored in the centre plane (no shift)",
+   "alternatives": [
+    "the same map shifted by half a period in x and y",
+    "for random twins: an independent realisation (next seed)"
+   ],
+   "basis": "the extract says both walls are rough and does not say how the upper one is made; asked"
+  }
+ ]
+}
