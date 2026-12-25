@@ -13,3 +13,29 @@ The best clock is the one whose ratio varies least between flows (spread = stand
 Regions in channel and pipe: wall layer y+ 15 to 30, middle y+ > 100 with y/h < 0.3, core y/h 0.4 to 0.7.
 
 ---
+## Numbers
+
+Script and log: `validation/turbmom_v2_memory_across_flows.py`. Two reading errors were corrected after the first run (Sarkar's b_ij doubled wrongly; only one of the three Rogers & Moin runs read).
+
+| Flow | T x S | **T x eps/k** | T x eps/vv |
+|---|---|---|---|
+| channel, wall layer (Re 550, 950, 2000) | 1.43 to 1.46 | **0.16 to 0.19** | 1.5 to 1.6 |
+| channel, middle | 0.73 to 0.75 | **0.17 to 0.22** | 0.50 to 0.57 |
+| channel, core | 0.62 to 0.67 | **0.18 to 0.20** | 0.43 to 0.48 |
+| uniform shear, experiments (4) | 0.57 to 0.87 | **0.16 to 0.26** | 0.33 to 0.53 |
+| uniform shear, simulations (4) | 1.07 to 1.21 | **0.17 to 0.21** | 0.56 to 0.63 |
+
+Pipe: the loss isn't on file; T x S is as in the channel. Spread of ln over the flows with a known loss: **k/eps 0.13**, 1/S and vv/eps larger, both with and without the wall layer.
+
+**In words.** Near a wall or far from any, *the flow keeps its momentum-carrying motion for about a fifth of the time it would take to lose all its energy.* The main flow's own clock doesn't do it.
+
+**Not new.** -<uv> = C <vv> (k/eps) S with C about 0.22 is Durbin's v2-f law (from memory; to be checked). There C is fitted. Here 0.2 is measured and may **not** go into version 2; it has to come out.
+
+**Can it come out? A rough estimate, made after seeing the number.** Kaneda's theory with weak shear in an endless range (Yoshida et al. 2003: A1 = -0.120, A2 = 0.009; Ko 1.72), spectrum k^(-5/3) cut sharply at the largest swirls:
+-<uv> = 0.53 against k/eps = 2.58 and k = 2.58 in the same units gives -<uv> eps/(k² S) = 0.080, with no fitted number. Measured in the channel's middle: about 0.07. The sharp cut and the round state are assumptions, not results.
+
+## Prediction for flows not used, fixed before their files are opened for this
+Temporal plane jet, plane wake, mixing layer (simulations on file), where the shear stress is largest: **T x eps/k between 0.15 and 0.26.** Growth and transport are left in T, so it can fail for that reason too; no excuse will be made from it.
+These flows are scored rows (their spreading rate). They may refute the idea. They may not choose, adjust or support a number in it.
+
+---
