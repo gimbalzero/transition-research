@@ -2,6 +2,15 @@
 
 Paper, screen-grade, unjudged. No benchmark flow solved, no number from a supersonic flow used.
 
+> **Where it stands (2026-12-25).**
+> 1. **Density:** exact and simple. With rho^(1/2) times the fluctuations as unknowns, energy, positivity and uniform carrying hold as before; one more component, no further unknown.
+> 2. **Memory of heat** ([test](memory_of_heat.md), [finite box](heat_flux_box.md)): the 7th form's words taken literally (only conduction changes a temperature) give half the measured temperature constant, 0.337 against 0.68. One memory for momentum and heat gives 0.76 and the right total flux, but 40% too
+>    much flux at middle sizes. **No form passes all marks.**
+> 3. **Sound** ([test](sound.md)): lowers a swirl's stress by 1.5 to 5.5% in a linear estimate. Can't be argued away at the rows' limits.
+>
+> **For pieces 1 and 2:** any rule for the memory can be tested on temperature in round turbulence, two numbers it wasn't made for. A rule that says only what pressure does to velocity says nothing about heat and fails there.
+> **Open:** heat against momentum in shear (the turbulent Prandtl number as an output), walls, the row equations written out.
+
 **The problem in one sentence.** Find the change of the joint two-point average of velocity and temperature fluctuations when density and viscosity vary with height, with the exchange that carries momentum also carrying heat, and no number put
 in for how well it does so (no turbulent Prandtl number).
 

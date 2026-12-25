@@ -35,3 +35,6 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_heat_flux_box.py`
 - First version of check 3a failed through a wrong power of k in the comparison itself; corrected by dimensions, the results didn't move.
 
 **May be said:** in round turbulence at Schmidt number 1, one memory for momentum and heat, nothing put in, gives the measured temperature constant and the measured total heat flux, and a flux spectrum in the middle sizes that is too high against one simulation. **Not said:** anything about walls, shear or Pr_t.
+
+**Source found afterwards.** Watanabe & Gotoh 2007 print the constant: 1.50 +- 0.08 (spread over k eta 0.0085 to 0.023), R_lambda 585, so the reading was right and H4's miss stands. The same run was averaged over 1.2 turnovers only, and the authors say that the constant still rises with R_lambda, about as
+R_lambda^0.22, and isn't universal yet. That fits the slow approach the forms predict; it doesn't show which form is right. Total flux elsewhere: 0.68 to 0.79 at R_lambda 28 to 84 and 0.54 at 185 (Overholt & Pope 1996, Pr 0.7, arithmetic by our source finder).
