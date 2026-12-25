@@ -71,6 +71,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Marta** | version 2: long memory that keeps averages non-negative | stochastic processes | wants a guarantee, not a hope | done: report stored |
 | **Halvard** | version 2: eighth form | judge | neutral | done: sound with limits as a steady closure, tests unsound |
 | **Sunniva** | version 2: no swirl gives away motion it lacks | judge | neutral | done: rule unsound, timed-family check sound with limits |
+| **Ingrid** | round three: seeds from a drawn field | the drawn field | looks for the mechanism, not the metaphor | at work |
+| **Tomas** | round three: breaking a common assumption | foundations of physics | asks what everybody forgot to say | at work |
+| **Yara** | round three: what is measured about memory | Lagrangian experiments | trusts tracks of particles more than averages | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
