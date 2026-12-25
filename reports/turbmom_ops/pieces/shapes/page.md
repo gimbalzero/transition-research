@@ -246,3 +246,22 @@ seventh form's h inside G it doesn't. With W it does.
 - W3. Uniform motion with lopsided stirrers: |h v| falls at least as k (slope above 0.95).
 - W4. In an endless range (E ~ p^(-5/3), stirrers frozen): the sum over p converges at both ends, two cut-offs within 1%.
 If W1 or W2 fails, the form is dropped. **No Kolmogorov constant is computed here;** that is for Astrid's program and somebody other than me.
+
+### Result of part 15
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_even_stirring.py`.
+
+| Test | Result |
+|---|---|
+| W1. Clean edge | holds: vorticity outside below 1e-6, in the loss and in the whole exchange (first order in the fading), 36 and 48 points alike. Control in the same program, seventh form: 0.88 to 1.25 and 0.31 to 0.46 of the local size; 4 to 16% of the inside value, largest anywhere outside |
+| W2. Zeros | hold exactly for streak on streak, streak on cross-flow, uniform motion both ways, turning, even stretching. Not zero for an eddy or cross-flow acting on a streak |
+| W3. Uniform motion, lopsided stirrers | holds: slope 1.04, 1.01 |
+| W4. Endless range | converges: the two cut-offs differ by 0.1% |
+
+So the question of part 15 has an answer: **such a memory exists.** The zeros and the still edge don't exclude each other, and the partner can stay, with its guarantee of possible averages.
+
+**What this doesn't show, and where it can fail:**
+1. **W1 to W3 were built in.** The form was made from these demands, so passing them tests the algebra and nothing else. The first real test is a number it wasn't built for: the constant of box turbulence and the answer to weak shear, in Astrid's program, run by somebody else. I haven't computed or estimated either.
+2. **It may remember too long.** Large stirrers count only by what they do unevenly, so their share falls as p⁴ E(p). If shared stretching does end the grip, W is wrong.
+3. **Main flow and rotation still aren't in the exchange.** W replaces the seventh form's fading and nothing else, so its old gap (exact linear motion together with guaranteed averages, piece 2) stays.
+4. "The form" means the lowest order. Terms with more factors p²/q² have the same zeros. Nothing here picks the first one but simplicity: **a choice, to be counted.**
+5. Walls: the condition for the inverse Laplacian on each component isn't settled. A memory with partner acts on the force itself, which breaks the wall behaviour piece 3 found exact (y² becomes y). The variant with G on the other leg avoids that, but has no guarantee of possible averages yet.

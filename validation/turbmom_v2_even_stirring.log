@@ -1,0 +1,24 @@
+W1. vorticity outside: over (wave number x local size) | over the largest inside.   for the loss h v;  for the whole exchange, first order
+   36 points, even-stirring form W  k = (0.0, 1.0):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   36 points, even-stirring form W  k = (1.0, 0.0):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   36 points, even-stirring form W  k = (0.7, 1.1):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   36 points, seventh form          k = (0.0, 1.0):  1.2304 | 0.0955;   0.4621 | 0.0472
+   36 points, seventh form          k = (1.0, 0.0):  1.2492 | 0.1187;   0.4004 | 0.0622
+   36 points, seventh form          k = (0.7, 1.1):  0.8759 | 0.1597;   0.3106 | 0.0375
+   48 points, even-stirring form W  k = (0.0, 1.0):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   48 points, even-stirring form W  k = (1.0, 0.0):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   48 points, even-stirring form W  k = (0.7, 1.1):  below 1e-6 | below 1e-6;   below 1e-6 | below 1e-6
+   48 points, seventh form          k = (0.0, 1.0):  1.2304 | 0.0951;   0.4621 | 0.0473
+   48 points, seventh form          k = (1.0, 0.0):  1.2492 | 0.1187;   0.4004 | 0.0625
+   48 points, seventh form          k = (0.7, 1.1):  0.8759 | 0.1598;   0.3106 | 0.0375
+W2. fades nothing?
+   streak on streak           True
+   streak on cross-flow       True
+   uniform motion on eddy     True
+   eddy on uniform motion     True
+   turning on eddy            True
+   even stretching on eddy    True
+   cross-flow on streak       False
+   eddy on streak             False
+W3. uniform motion, lopsided stirrers, slope of |h v|: 1.04 1.01
+W4. endless range, two cut-offs: ratio 1.0011
