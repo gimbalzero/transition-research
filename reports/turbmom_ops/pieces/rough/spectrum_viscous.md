@@ -13,7 +13,7 @@ So the wall seen by a shear along x lies above the mean height by **H_x = ∫ E 
 
 ## 2. What it says
 - With one coefficient c of the smooth wall, the roughness function at small k+ is **c (H_x - H_z)+ = c ∫ E |k| cos(2 theta) d²k**, in wall units. The kernel K of the first page is |k| cos(2 theta) here.
-- **For a surface that is the same in all directions this is zero.** Its first effect must come from inertia. So for such surfaces, sand, grit and Barros probably among them, the viscous limit gives no onset. That is a limit of this step, stated before the test.
+- **For a surface that is the same in all directions this is zero.** Its first effect must come from something this step leaves out: inertia, unsteadiness, or flow through the shifted plane. So for such surfaces, sand, grit and Barros probably among them, the viscous limit gives no onset. That is a limit of this step, stated before the test.
 - Ridges across the flow slow it, ridges along it speed it up. This is proof B of the first page, with numbers.
 
 ## 3. Test, fixed now
@@ -48,7 +48,7 @@ The two surfaces of case 4 have one spectrum. Their difference falls by 7.65 whe
 |k| E(k) weighs small scales, and the shape beyond the spectrum already counts for some percent at slopes of 0.05 to 0.1.
 
 **A stronger statement than section 2, by symmetry alone.** In slow flow the depth is a symmetric tensor of the surface. If the surface is statistically the same in all directions, that tensor is a multiple of the unit tensor at **any** height and steepness, so H_x = H_z.
-**An isotropic rough wall has no effect linear in k+, whatever its shape.** Its onset is due to inertia, which is not in this step. The archive has this for the linear term ([rough_wall.md](../../ideas/rough_wall.md), section 3); here it only gets its reason.
+**An isotropic rough wall has no effect linear in k+, whatever its shape.** What starts its effect is not in this step. The archive has this for the linear term ([rough_wall.md](../../ideas/rough_wall.md), section 3); here it only gets its reason.
 
 **Not new.** The prior-art report came after the run: Kamrin, Bazant & Stone (2010) give the same matrix, sum of (2kx² + kz²)/|k| |h_k|², which is |k| (1 + cos² theta) here. That is an independent check of the algebra.
 
