@@ -1,0 +1,26 @@
+# Version 2: no swirl gives away motion it doesn't have (2026-12-25, paper, unjudged)
+
+**Pushed before the test is computed.** Results go below the line. It adds one condition to the [eighth form](v2_equation_8.md), whose averages can go negative.
+
+**In words.** *Three swirls exchange motion as the exact linear motion says. If that would take from one of them motion it doesn't have, this group of three acts more weakly, all three members alike.*
+
+## The rule
+Each triad t gets a factor 0 <= λ_t <= 1 on its whole exchange. All λ = 1 unless some R_k has lost all motion in a direction v and the sum of its triads would take more: then the triads that take along v are turned down by one
+common factor, just enough that nothing is taken.
+- **Energy:** a triad's three parts add to zero, so any factor on the whole triad keeps that.
+- **Never negative:** by construction. Uniform carrying and exact linear motion untouched where λ = 1.
+- **No "nearest" to choose, no number.** The choice made: the takers share the cut in equal proportion. In numerics this is a known positivity limiter; as physics it is an assumption, and it is not derived from the exact equations.
+- With finite time steps "has lost all" means: would go below zero within the step. The rule is only defined if the share it removes settles as the step shrinks.
+
+## The test, fixed now
+The box of the eighth form (|k| <= 3), with the form's **own** fading h_s (method of the judge's program, `judge/version2_equation_8_derivation.md`, finding 3), the exact source, memory kept for every age. Followed for 5 time units at
+unit energy. Cases (stretching/turning): round 0/0, round 0/3, round 1/3, one-component 0/3, one-component 1/3, and all energy in the largest waves 0/0. Steps 0.1 and 0.05.
+Share removed = sum of (1 - λ_t)|X_t| over sum of |X_t|, averaged over the second half of the run.
+1. Lowest eigenvalue above -1e-9 in all; exchange energy zero within 1e-12.
+2. Round 0/0: share removed exactly zero.
+3. Shares at the two steps agree within 20% of each other (or both below 1%).
+4. **Share removed below 10% in every case. Above that the rule is a crutch and is dropped.**
+
+Not covered whatever comes out: walls, moving wave vectors, a wide range of sizes.
+
+---
