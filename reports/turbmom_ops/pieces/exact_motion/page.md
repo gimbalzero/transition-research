@@ -344,3 +344,26 @@ Emeka's setting ([which_memory.md](../wall/which_memory.md), cc55f47f): six stea
 | Form 1c | 0.728 (-2.2%) | 1.677 (-12.1%) | share 0.14% at most |
 
 **Form 1c passes, and the prediction holds: the pass is the eighth form's.** The cap changes the gains by 0.0004. So it does no harm where swirls are fed by others, and this test can't say anything about it where it does act, on streaks in shear. The limits of the pass are those of the eighth form: two other choices of the test would have made it undecided.
+
+## Result of test 4b: form 1c in the box
+Test 4a holds in all five marks (`validation/turbmom_v2_exact_motion_joint.py`). The box, unjudged, screen-grade: `validation/turbmom_v2_exact_motion_joint_box.py`; steps 0.1 and 0.05.
+
+| Case | Without | Form 1c, 0.1; 0.05 | Share at 0.05: 1c | 1b |
+|---|---|---|---|---|
+| round 1/3 (to 60 units) | -0.16 (blows up) | 6e-6; 6e-6 (7e-8; 5e-8) | 19% (21%) | 20% (25%) |
+| round 3/3 | -7e-4 | -1e-16; -1e-16 | 3% | 16% |
+| round 3/10 | -0.024 | 2e-18; 2e-18 | 8% | 30% |
+| one-component 1/3 | -0.16 | 5e-6; 5e-6 | 21% | 21% |
+| one-component 3/3 | -0.014 | -1e-16; -1e-16 | 4% | 16% |
+| one-component 3/10 | -0.029 | **-0.023; -9e-9** | 8% | 30% |
+| largest waves 1/3 | -0.17 | **blows up; -3e-4** | 13% | 22% |
+| largest waves 0/0 | -1.7 | 2e-8; 2e-8 | 9% | 9% |
+| one-component 0/10 | 2e-4 | **-0.22**; 2e-4 | 2% | 3% |
+| the other ten | positive | positive | up to 6% | up to 6% |
+| 3/0, round and one-component | 1e-14 to 2e-14 | positive | 4%, 5% | 10%, 11% |
+
+- **M2 holds in all 21 cases** (2e-15 at most), for the first time in the full list. M3 holds.
+- **M1: two readings, and I don't choose.** As written on this page (above -1e-3 at the finer step and at least three times smaller than at the coarser) it **holds**. By the line in my program, -1e-9 at step 0.05, it **FAILS** in two cases. Form 1b stayed above that line in all 21. So with form 1c the same step is not fine enough in two hard cases, or something remains.
+- Shares are smaller with stretching and turning at 3 and above, nearly the same at 1/3. That is no reason for the form, as said.
+
+**Finer step, fixed now, before it is computed:** those two cases to 5 time units at steps 0.05 and 0.025. *An error of the step* if the lowest value at 0.025 is above -1e-9 or at least three times smaller than at 0.05; else the form itself lets averages go negative there, and it falls behind form 1b. Prediction: the step.
