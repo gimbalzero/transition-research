@@ -1,0 +1,4 @@
+heat flux                                               worst shell 2.2 standard errors, summed difference 1.4% (noise 1.7%): holds
+energy                                                  worst shell 1.7 standard errors, summed difference 1.7% (noise 1.7%): holds
+temperature variance                                    worst shell 1.0 standard errors, summed difference 0.8% (noise 1.5%): holds
+heat flux, part made by the gradient during the memory  worst shell 2.0 standard errors, summed difference 2.8% (noise 2.1%): holds

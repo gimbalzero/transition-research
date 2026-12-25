@@ -1,0 +1,17 @@
+grid (10, 12, 300) Kaneda's curve settled True
+   Ko: 7th form 1.722, 5th form 2.029; transfer at the similar state over flux 1e-06 2e-06
+   H0  K_theta 0.337   C_F 3.672 (without the gradient inside the memory 3.029; that part / supply +0.212)   transfer at the similar state 5e-05
+   H1  K_theta 0.893   C_F 8.719 (without the gradient inside the memory 7.696; that part / supply +0.133)   transfer at the similar state 5e-06
+   H2  K_theta 0.978   C_F 7.672 (without the gradient inside the memory 6.780; that part / supply +0.132)   transfer at the similar state 5e-06
+   H4  K_theta 0.761   C_F 5.827 (without the gradient inside the memory 5.075; that part / supply +0.148)   transfer at the similar state 4e-06
+grid (16, 20, 500) Kaneda's curve settled True
+   Ko: 7th form 1.722, 5th form 2.029; transfer at the similar state over flux 2e-06 2e-06
+   H0  K_theta 0.337   C_F 3.672 (without the gradient inside the memory 3.029; that part / supply +0.212)   transfer at the similar state 3e-05
+   H1  K_theta 0.893   C_F 8.719 (without the gradient inside the memory 7.696; that part / supply +0.133)   transfer at the similar state 5e-06
+   H2  K_theta 0.974   C_F 7.639 (without the gradient inside the memory 6.749; that part / supply +0.132)   transfer at the similar state 5e-06
+   H4  K_theta 0.761   C_F 5.827 (without the gradient inside the memory 5.074; that part / supply +0.148)   transfer at the similar state 5e-06
+(0) program against known answers: holds
+H0  (1) K_theta 0.337 in 0.6 to 0.9: FAILS   (2) C_F 3.672 in 1.35 to 1.65: FAILS   (3) grids 0.00%: holds
+H1  (1) K_theta 0.893 in 0.6 to 0.9: holds   (2) C_F 8.719 in 1.35 to 1.65: FAILS   (3) grids 0.00%: holds
+H2  (1) K_theta 0.974 in 0.6 to 0.9: FAILS   (2) C_F 7.639 in 1.35 to 1.65: FAILS   (3) grids 0.44%: holds
+H4  (1) K_theta 0.761 in 0.6 to 0.9: holds   (2) C_F 5.827 in 1.35 to 1.65: FAILS   (3) grids 0.01%: holds

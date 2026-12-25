@@ -33,3 +33,31 @@ The three-swirl correlation <u u theta> is kept with the exact motion under the 
 
 A form that misses 1 or 2 is out as it stands; no factor is put on it. If more than one passes, the choice between them is not made by which is nearest.
 **Limits said beforehand.** Two numbers can't prove a form. Round turbulence says nothing about walls or shear. Targets seen beforehand, so a pass is agreement, not a blind prediction.
+
+---
+## Result
+
+Unjudged, screen-grade. Scripts and logs: `validation/turbmom_v2_heat_memory.py`, brute-force check `validation/turbmom_v2_heat_memory_check.py`, and `validation/turbmom_v2_heat_memory_scan.py`, written after the numbers were seen.
+
+| Form | K_theta (0.6 to 0.9) | C_F (1.35 to 1.65) | Grids 1% |
+|---|---|---|---|
+| H0 conduction only | 0.337 **FAILS** | 3.67 **FAILS** | holds |
+| H1 size, one rate, as the 5th form | 0.893 holds | 8.72 **FAILS** | holds |
+| H2 size for heat, pressure for velocity | 0.974 **FAILS** | 7.64 **FAILS** | holds |
+| H4 the fluid's own memory | 0.761 holds | 5.83 **FAILS** | holds |
+
+Mark 0 holds: Ko 1.722 and 2.029, H0 0.337.
+**No form passes both marks.** By the rule above all four are out as they stand.
+
+**First run: a slip of mine.** It gave every K_theta twice too large (1/(4 pi) for 1/(2 pi) in the temperature spectrum), so H0 showed 0.674, right on the DNS value. Mark 0 caught it; the factor follows from the definition of E_theta and was corrected there. After that H1 and H4 moved inside mark 1.
+**Check of the exchange.** For random Gaussian fields in a small box the second time derivatives of heat flux, energy and temperature variance, and the third derivative of the flux made by the gradient, agree with the program's terms within the noise (1.5 to 2%). This tests the
+coefficients, not the memory rules. The first version of its variance line failed because I had left out products of two heat fluxes in the check; the program has none of these in the round state.
+
+**What the scan shows (afterwards, no form chosen from it)**
+1. **No single rate of forgetting temperature repairs both.** Longer memory lowers both constants; the lowest C_F is H0's 3.67, where K_theta is half the measured one.
+2. **Mark 2 was a poor test.** Without any supply the exchange carries a flux spectrum k^(-n), n = 4.45 to 4.52 for the three-dimensional density, against 4.33 for the supplied one. So the similar range is approached only as k^(-0.12) to k^(-0.19): a decade of sizes removes a quarter to a third of what the
+   largest swirls put in. The forms themselves say that a simulation at R_lambda 586 isn't in the similar range, and what it should show there depends on its large swirls. C_F for an endless range can't be compared with a plateau read off that simulation.
+   The mark stays failed; it doesn't count as evidence against the physical claims.
+
+**What may be said:** the 7th form's words, taken literally for heat, give half the measured temperature constant, as Kaneda's theory is known to. If a swirl's grip belongs to the fluid and not to what it carries, the constant is 0.76, inside the measured range, with nothing put in. Heat flux: undecided.
+**Next:** the same forms in a box of the simulation's own range of sizes, against its tabulated flux ([page](heat_flux_box.md)).
