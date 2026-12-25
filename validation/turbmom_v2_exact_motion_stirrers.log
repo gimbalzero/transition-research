@@ -1,0 +1,5 @@
+eighth step 0.10: g at a t = 3 and 6: 0.7284 1.6776, against exact -2.2% -12.0%; largest share of the cap 0.0e+00, largest change by it on a weak wave's leg 0.0e+00
+eighth step 0.05: g at a t = 3 and 6: 0.7284 1.6771, against exact -2.2% -12.1%; largest share of the cap 0.0e+00, largest change by it on a weak wave's leg 0.0e+00
+1c     step 0.10: g at a t = 3 and 6: 0.7280 1.6772, against exact -2.2% -12.1%; largest share of the cap 1.3e-03, largest change by it on a weak wave's leg 6.3e-03
+1c     step 0.05: g at a t = 3 and 6: 0.7280 1.6767, against exact -2.2% -12.1%; largest share of the cap 1.4e-03, largest change by it on a weak wave's leg 4.0e-03
+form 1c within 15% of exact at both times: holds

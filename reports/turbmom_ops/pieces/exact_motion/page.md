@@ -334,3 +334,13 @@ Emeka's setting ([which_memory.md](../wall/which_memory.md), cc55f47f): six stea
 - **Mark, unchanged: within 15% of exact at both times.** Between 15 and 25% undecided, above that it fails, as for the other forms if their page says no other; the numbers are printed either way. Nothing in form 1c is changed because of the outcome.
 - **By hand:** the weak waves start round with equal energy and the stirrers' gradients feed them. Viscosity lowers survivors and averages alike, fading lowers the survivors alone, and the feeding raises the averages. So S <= R holds by itself nearly everywhere.
 - **Prediction:** the cap hardly acts, share below 1%, and the gains equal the eighth form's within 0.01: 0.73 and 1.68, a pass at both times. **If so, the pass is the eighth form's and says nothing for or against the cap.**
+
+**Result** (unjudged, screen-grade; `validation/turbmom_v2_exact_motion_stirrers.py`, seconds). The coordinator's marks are the ones above: 15%, and fail beyond 25%.
+
+| | a t = 3 | a t = 6 | Cap |
+|---|---|---|---|
+| Exact | 0.7445 | 1.907 | |
+| Eighth form, my run | 0.728 (-2.2%) | 1.677 (-12.1%) | none |
+| Form 1c | 0.728 (-2.2%) | 1.677 (-12.1%) | share 0.14% at most |
+
+**Form 1c passes, and the prediction holds: the pass is the eighth form's.** The cap changes the gains by 0.0004. So it does no harm where swirls are fed by others, and this test can't say anything about it where it does act, on streaks in shear. The limits of the pass are those of the eighth form: two other choices of the test would have made it undecided.
