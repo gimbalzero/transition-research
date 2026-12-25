@@ -40,6 +40,16 @@ If a piece can't be solved under one of these, that is a finding: say which, pro
 1 and 2 first, since they are two halves of one term; then 3; then 4, 5 and 6. Pieces 3 to 6 don't wait: they work out what is exact, and what they need from 1 and 2 whatever that turns out to be. A joined equation goes to a fresh judge before anything is solved with it.
 
 ## Decisions of the coordinator
+**2026-12-25, about 03:25 UTC, change of course** after a [neutral reading](ideas/round_3/what_next_isolde.md) of everything tried (paper, unjudged):
+- *Withdrawn:* my sentence that every route ends at swirls of like size. Two did; the others stopped for other reasons.
+- *First question from now on, before any box constant:* **can the form hold up a sheared flow?** A good box constant didn't buy a wall before: the older wall version of Kaneda's theory gave a log slope constant of 1.43 to 1.93 against 0.4 (unconverged, derivation unsound).
+- *Tested next:* **the streak belongs to the main flow** (average along the stream only; close only wave on wave). It would change common rule 1 and SPEC section 2 (each row a cross-plane problem), so nothing is changed until the test below is in and a judge has ruled.
+  Test and marks, fixed here before any program: uniform shear S plus one steady streak a cos(beta z), Gaussian strength, random position; round weak waves; energy fed to the waves by the streak by St = 2, averaged over strength; k_x/beta = 0.2, 0.4, 0.6, 0.8 and a beta/S = 0.5, 1, 2 (12 cases). Against it the eighth form with Kaneda's memory, and the seventh form.
+  *Pass:* the exact gain is positive in at least 9 cases, and each closure misses it by more than 25% or in sign in at least 6. *Kill:* a closure is within 25% in at least 10. Anything else: undecided, said so.
+  Known against it beforehand: published models of this kind give a slope constant of 0.71 to 0.77, not 0.4.
+- *Worked on:* the summed ladder, with a counting rule that must return 1, 2, 4, 6.5 by itself in the solvable case; no box constant before its three checks hold.
+- *Stopped:* new derivations of the classical closure's one number, tests of the box constant alone, the like-size group, bounds and marginal stability as routes to friction. *Paused:* outside wind, F3, repairs of form W.
+
 **2026-12-25, mark for the Kolmogorov constant: 1.45 to 1.79** (Astrid's question). The older "1.5 to 1.7" on our pages had no source; a judge had said so too. Rule 8 asks for the source's own spread: C1 = 0.53 with a standard deviation of about 0.055 over many experiments
 (Sreenivasan 1995, Phys. Fluids 7, 2778; value confirmed by a search, the paper itself not opened), times 55/18: 1.62 ± 0.17. It holds for every test from now on.
 *What it changes, said openly because the results were known first:* Kaneda's theory (1.72, the seventh form without walls) moves from just outside to inside; so do single variants of the cards of Birgit (1.77) and Dragan (1.73), which stay choices among several and no
