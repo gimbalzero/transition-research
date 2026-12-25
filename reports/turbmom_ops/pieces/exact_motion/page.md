@@ -1,6 +1,6 @@
 # Piece 2: exact motion, and averages that stay possible (Celeste)
 
-**Status: paper, unjudged. Written and pushed before anything on this page was computed**; results go at the end. Piece: [pieces.md](../../pieces.md).
+**Status: paper, unjudged. Route 1 as first fixed FAILED (test 2, at the end); its "never negative" argument below is wrong.** The tests were pushed before they were computed; results are at the end. Piece: [pieces.md](../../pieces.md).
 
 ## The problem in one sentence
 Find an exchange X(R) that conserves energy triad by triad, moves the three-swirl correlation T exactly as main flow, turning, pressure and viscosity move swirls, lets it last as long as piece 1 says, and never makes an energy v^H R_k v negative.
@@ -111,3 +111,40 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_conf
 | 1c. Route 1 in that model | **FAILS as fixed.** N = 3 and 10 are clean; for N = 100 the lowest value goes -1e-3, -2e-4, -6e-5, -4e-6 (h = 0) and -7e-4, -2e-4, -3e-5, -1e-5 with the step: towards zero, but not threefold each time |
 
 The fourth step was added after three were seen. Reading: the negative rest is an error of the time step, not of the rule, but the order of convergence is uneven, as the square-root law would suggest.
+
+## Result of test 2: route 1 as fixed fails
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_exact_motion_box.py`. Lowest eigenvalue over the mean energy per wave, with the rule, at steps 0.1 and 0.05; share = largest 5-unit window at step 0.05.
+
+| Cases | Without the rule (0.05) | With it (0.1; 0.05) | Share |
+|---|---|---|---|
+| all 12 with stretching alone or turning alone, round and one-component | positive | positive, **except** one-component 0/10 at step 0.1: -0.22 | 0.3 to 6.6% (0/10 at step 0.1: 37%) |
+| largest waves 0/0 | -1.7 | positive | 9.2% |
+| round 1/3 | -0.16 | -0.003; **-3.7** | 105% |
+| round 3/3 | -7e-4 | -5e-4; -0.002 | 31% |
+| round 3/10 | -0.024 | -0.003; -0.13 | 36% |
+| one-component 1/3 | -0.16 | -0.011; -0.023 | 35% |
+| one-component 3/3 | -0.014 | -2e-4; -0.005 | 76% |
+| one-component 3/10 | -0.029 | -0.27; blows up | - |
+| largest waves 1/3 | -0.17 | blows up; -0.58 | 48% |
+| round 1/3 to 60 units | blows up | blows up at both steps | - |
+
+- **M1 FAILS**, and mostly worse at the finer step, so it isn't a step error. In five cases the rule makes things worse than no rule at step 0.05. **M4 FAILS** as predicted. M3 holds. **M2 FAILS**: rerun by hand at step 0.1, the error is 1e-11 and 3e-11 for stretching 3 alone, 5e-12 for round 1/3, and 9e-4 in one-component 3/10, which later blows up. The triad sums are exact; I read this as rounding, where large parts of the memory cancel, but haven't shown it.
+- It cures the case without main flow (B), and does little where nothing was wrong. It fails with stretching and turning together.
+
+**What broke (rule 6).** The assumption that *limiting the correlation also limits the response*. G does two jobs: it carries what a swirl had (C = G R(s)), and it carries what the source gives. The inequality bounds only the first. Along a direction that is nearly
+empty, M = R^1/2 (...) R^-1/2 is not a loss at all: its size reached 23 just when the first negative value appeared (round and one-component 1/3, step 0.1). So the clip itself amplified pushes. My sentence "clipping is the smallest change" was wrong in energy, and
+"every part of T along v vanishes" holds for the output side of M, not for its input side.
+This kills the form, not the inequality, which stays exact.
+
+## Form 1b, fixed now, before it is computed
+Same inequality, another way of meeting it. Allowed survivors S_c = R^1/2 min(1, Y) R^1/2, as before; S = G R(s) G^H the survivors. Among all maps with M S M^H = S_c take the one that **moves the swirls least in energy**. It is known and unique for full-range S:
+ M = S^-1/2 (S^1/2 S_c S^1/2)^1/2 S^-1/2, Hermitian and >= 0.
+- **It never amplifies.** S_c <= S gives S^1/2 S_c S^1/2 <= S², the square root keeps the order, so S^1/2 M S^1/2 <= S and M <= 1.
+- **It empties both sides.** If S_c v = 0 then M v = 0, and M is Hermitian: nothing along v comes out of M and nothing along v goes in.
+- No clipping means M = 1 exactly. Energy, uniform carrying, exact linear motion alone: as route 1. The energy inner product replaces the freedom from a choice of components; that is a choice, but the physical one.
+- *Still open:* only pairs of times are secured. The response to pushes given *after* s is limited only through later ages.
+
+**Test 2b** (`validation/turbmom_v2_exact_motion_least.py`): same program, cases, steps and marks M1 to M4. The cases are no longer blind: seven are known to be hard. The energy error is printed per case. M2 is read where the run stays finite.
+*Prediction:* M <= 1 cures the amplification; I put 60% on M1 holding. M4 fails again with stretching and turning together.
+**If M1 fails again, limiting pairs of times is not enough,** and I stop repairing this rule: the next route must secure all times jointly, or use more unknowns.
