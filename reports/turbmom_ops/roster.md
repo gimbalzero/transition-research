@@ -86,9 +86,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Linnea** | shape files of the rough surfaces, piece 4 (session under Flora) | surface metrology, random surfaces | trusts a ruler more than a reputation; writes down what isn't known before what is | at work |
 | **Gideon** | leads piece 5, supersonic flow with heat | compressible turbulence, thermodynamics | keeps the budgets of mass, momentum and energy side by side | at work |
 | **Henrike** | leads piece 6, other shapes | geometry, tensor calculus, free shear flows | asks whether the coordinates are doing the work | at work |
-| **Alma** | judge: first page of piece 3 | judge | neutral | at work |
+| **Alma** | judge: first page of piece 3 | judge | neutral | done |
 | **Viggo** | judge: shape of a rough wall as input | judge | neutral | done |
-| **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | at work |
+| **Saskia** | judge: parts 5, 10 and 12 of piece 6 | judge | neutral | done |
+| **Ragna** | judge: the symmetry statement of piece 4 | judge | neutral | done |
+| **Signe** | examiner: repeats the test of Birgit's and Dragan's cards | examiner | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
