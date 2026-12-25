@@ -1,0 +1,40 @@
+import numpy as np
+from scipy.optimize import brentq
+# made-up channel, total stress 1-y/h; nu_t=l^2 S; l=min-blend(k*y*(1-exp(-y+/A)), lam*h)
+def Ub(Re,k,A,lam,N=6000):
+    s=np.linspace(0,1,N+1); y=Re*(np.expm1(6*s)/np.expm1(6)); 
+    l=k*y*(1-np.exp(-y/A)); c=lam*Re; l=l/(1+(l/c)**4)**.25
+    t=1-y/Re; S=2*t/(1+np.sqrt(1+4*l*l*t))
+    U=np.concatenate([[0],np.cumsum(.5*(S[1:]+S[:-1])*np.diff(y))])
+    return np.trapezoid(U,y)/Re, U, y
+def Cf(Reb,**p):
+    r=brentq(lambda L:np.exp(L)*Ub(np.exp(L),**p)[0]-Reb,np.log(50),np.log(3e6))
+    return 2/Ub(np.exp(r),**p)[0]**2,np.exp(r)
+p0=dict(k=.39,A=26.,lam=.12)
+for Reb in (1e4,1.25e5,3e6):
+    c0,re=Cf(Reb,**p0); out=[]
+    for q in p0:
+        a=dict(p0);b=dict(p0);a[q]*=1.02;b[q]/=1.02
+        out.append((np.log(Cf(Reb,**a)[0])-np.log(Cf(Reb,**b)[0]))/(2*np.log(1.02)))
+    # kappa with inner curve pinned below y+=200: A adjusted so U+(200) is unchanged
+    def fixA(k):
+        t=np.interp(200,*Ub(re,**p0)[:0:-1]); 
+        return brentq(lambda A:np.interp(200,*Ub(re,k,A,.12)[:0:-1])-t,15,45)
+    v=[np.log(Cf(Reb,k=k,A=fixA(k),lam=.12)[0]) for k in (.39*1.01,.39/1.01)]
+    n=Ub(re,**p0)[0]; print(f"Re_b(half) {Reb:.3g} Re_tau {re:.0f} Ub+ {n:.2f} Cf {c0:.5f} dlnCf/dln: kappa {out[0]:.2f} A {out[1]:.2f} lam {out[2]:.2f}; kappa, U+(200) held {(v[0]-v[1])/(2*np.log(1.01)):.2f}; dlnCf per unit B {-2/(n+1/.39):.3f}")
+    c12,_=Cf(Reb,**p0); c24,_=Cf(Reb,**p0)
+# k-eps: kappa^2=sqrt(Cm) se (C2-C1); logarithmic sensitivities
+for nm,C1,C2 in (("standard",1.44,1.92),("decay 6/5",1.44,1+5/6),("decay 10/7",1.44,1.7)):
+    d=C2-C1; print(nm,"kappa(se=1.3)=%.3f"%np.sqrt(.3*1.3*d),"dlnk/dln: Cmu .25 se .5 C2 %.2f C1 %.2f"%(C2/2/d,-C1/2/d))
+# stationary shear: u_tau/(S Lz)=(omega'/S)/sqrt(Re_z)  (exact: u_tau^2 S = nu omega'^2), Sekimoto table II
+for n,Rz,w in (("L32",2000,5.36),("L34",2000,5.30),("L38",2000,5.34),("L44",2000,5.28),("M32",12500,10.9),("M34",12500,11.2),("H32",48000,24.8)):
+    q=w/np.sqrt(Rz); print(n,"l/Lz=%.4f"%q,"kappa if y=Lz/3: %.3f, .25: %.3f, .4: %.3f"%(3*q,4*q,q/.4))
+# cost, stress-driven layer: LM5200 sampling scaled as sqrt(y^3/(Lx Lz T u_tau))
+Nlm=(24*np.pi**2*5186**2)*(7.80*5186)/830**3
+for ytop in (400,830,1600):
+  for e in (.01,.005):
+    Lz=3*ytop;Lx=3*Lz;H=Lz
+    N=Nlm*(.002/e)**2; T=N*ytop**3/(Lx*Lz)
+    pts=(Lx/10)*(Lz/5)*(H/8); st=T/.2; rate=4e6
+    print(f"ytop+ {ytop} err {e}: pts {pts:.2g} T+ {T:.2g} steps {st:.2g} machine-h {pts*st/rate/3600:.3g}")
+for g,t in ((144*96*48,.18),(240*160*80,.69),(384*192*96,2.1)): print("pts/s %.2g"%(g/t))
