@@ -108,7 +108,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
 | **Cornelia** | second code for the alive test, then a ruling on it (stronger model: independent derivation of the whole program) | judge | neutral | done |
 | **Dorothea** | rules on form 1b, the map that keeps averages possible | judge | neutral | done |
-| **Eleonora** | examiner: exact answer to the test of given stirrers | examiner | neutral | done |
+| **Eleonora** | examiner: exact answer to the test of given stirrers; then the test of the emptied wave | examiner | neutral | at work |
 | **Ottmar** | rules on form 1c, with an own program | judge | neutral | done |
 | **Henrietta** | prior art near form 1c | prior art | neutral | done |
 | **Ingeborg** | discriminator: why every form carries too little momentum in weak shear, or is it the test? | discriminator | neutral | done |
