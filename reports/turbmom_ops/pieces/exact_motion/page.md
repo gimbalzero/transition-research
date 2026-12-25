@@ -37,9 +37,14 @@ In words: *no correlation coefficient between now and then exceeds one.* Both fo
 | Random copies | a carried swirl forgets |
 | "Nothing to give" | limited what is delivered, not the correlation |
 
-## Known from outside (abstracts and search results only, no paper read yet)
-Bowman, Krommes & Ottaviani (1993): the classical closure with waves can go negative, and the cause is the relation between C, G and R. Their cure ties damping to the drain. Bowman & Krommes (1997): the test-field model can fail with waves too. A later review says no
-version is both guaranteed and inhomogeneous. So diagnosis A is **not new**. The clipping rule below: novelty being checked.
+## Known from outside (literature check by Ines; pages of the papers read in part, none in full)
+- **The diagnosis is published in substance (N1).** [Bowman, Krommes & Ottaviani 1993](https://www.math.ualberta.ca/~bowman/publications/rmc1.pdf) trace negative energies in the classical closure with waves to the relation between C, G and R, and say that C = G R(s) gives no guarantee
+ either. Not seen written there: the inequality above as the cause, or B (negative without waves or main flow).
+- **Route 1 has a close published relative (N2, low confidence).** Their matrix form removes the growing part of the normalised damping, on the partners' correlations only. That, too, keeps the coefficients at or below one. So routes 1 and 2 are closer than first written here: they clip the
+ *rate*, with the full drain as damping; route 1 clips the *finished coefficient*, in all three slots, only above one, with piece 1's fading.
+- **What the literature doesn't give route 1.** Their guarantee needs all times jointly. Three times can have every pair allowed and still be impossible together. So "never negative" for route 1 rests only on the argument below and on the tests, not on anything published.
+- Bowman & Krommes 1997: the test-field model can fail with waves too. What Kraichnan's 1972 version for mean shear and walls guarantees is not known here (abstract only). Repairing an impossible map by the nearest possible one is known for quantum systems
+ ([D'Abbruzzo et al. 2023](https://arxiv.org/abs/2309.16320), abstract only).
 
 ## Known from our own archive (found after the first push; the first version of this page missed it)
 - [DERIV_LRA_T](../../first_principles/DERIV_LRA_T.md) 9.21.2 already states the conflict as a trilemma: energy per triad, guaranteed averages, Kaneda's memory; pick two. It gives an argument, not a theorem. New here: A and B as explicit counterexamples, B without any main flow, and
