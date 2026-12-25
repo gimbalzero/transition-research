@@ -158,3 +158,31 @@ The seventh form's pressure fading lies outside this class (it isn't local befor
 - J3. The same with only the energy-conserving half of K_a (K - K^H)/2, which can't grow but breaks the still-fluid demand: does it settle? Reported.
 - J4. For S without partner in the layer of check 3: vorticity left outside after making it divergence-free, against the largest inside. I expect more than 1%.
 No Kolmogorov constant is computed: that is Astrid's.
+
+### Result of part 13
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_joint_fading.py`.
+
+| Test | Result |
+|---|---|
+| J1. Uniform motion changes nothing | **FAILS:** the overlap at s = 3 changes by up to 0.72. Cause shown: uniform motion carries the three swirls through a stirrer that stays in place. Carry the stirrer along too and the value is back (0.1326). My "a shift of all three" was wrong as soon as anything else stirs |
+| J2. Settles | **FAILS,** as expected: small up to s = 6 (0.02, -0.01), then growing: 1.56 and 0.35 at s = 12 in the two boxes. Area to 12 is 37% and 15% above that to 6, where 10% was allowed |
+| J3. Energy-conserving half | settles: gone by s = 6, area the same within 1%. It breaks the still-fluid demand, and has J1's fault too |
+| J4. S made divergence-free | makes vorticity outside: 0.5 to 12% of that inside, six pairs. **More than 1% was predicted for all; the smallest is below** |
+
+*Changed after a first run was cut off by its own time limit, before anything of the larger box was seen:* that box has 80 draws, not 240, and single precision. The cause line under J1 was added after J1 failed.
+
+**What broke:** *the stirrer stands still while the swirls it stirs are carried.* Sharing the stirrer among the three isn't enough: stirrer and stirred have to be carried together. The stirrer's own large swirls do this to its small ones, so it isn't only a matter of a uniform wind.
+**What stays,** as claims, not ruled on: the loss belongs to the three together; and for about three gradient times the exact weak motion does make T fade without any added loss.
+
+**A pattern, over all forms tried here.** Not a theorem.
+| Form | Still fluid stays still | Blind to carrying | Settles |
+|---|---|---|---|
+| pressure fading (seventh form) | no | yes | yes |
+| V = vorticity x swirl | yes | no | yes |
+| exact weak motion, shared stirrer (J) | yes | no | no |
+| its energy-conserving half | no | no | yes |
+
+"Settles" for the first two follows from h = C^H C >= 0.
+
+**What this piece asks of pieces 1 and 2 now:** a fading that has all three. For the shapes themselves nothing more is needed: with such a fading, part 3 stands as it is. **Next here:** the part that doesn't wait for them: the self-similar equations of the wake in
+time and the round jet for any T, written out, with the exact balances a solution has to meet.
