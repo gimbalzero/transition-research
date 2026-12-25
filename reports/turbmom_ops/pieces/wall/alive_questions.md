@@ -39,3 +39,24 @@ Agree: ask for a held-up sheared flow first, and that streaks have to feed the w
    The seventh has no build-up time and should give too much early. I would add the same gain at S t = 4 and 8, reported and unmarked.
 3. **The price of A is larger than stated.** An average along the stream alone isn't steady: streaks come and go. Each row would need a run in time with averaging, which is a simulation of a reduced flow.
 4. Her odds of one in ten have no derivation; nor do I have a better number.
+
+---
+## Results of E1 to E5 (after the push of everything above)
+Script and log `validation/turbmom_v2_alive_why.*`, about 6 minutes on four cores. Unjudged, screen-grade. Seventh form, net 2.5, start energy 1, averages over S t 20 to 30.
+
+| Viscosity | uu, vv, ww | -uv/k | Out by viscosity / by dropped waves, share of what shear puts in | Energy per wave, around 1 over the edge | Cross-flow energy, S t 20-30 over 10-20 |
+|---|---|---|---|---|---|
+| 1/100 | 0.41, 0.27, 0.32 | 0.234 | 0.35 / 0.50 | 6.2 | 1.23 |
+| 1/50 | 0.45, 0.26, 0.29 | 0.263 | 0.55 / 0.34 | 8.7 | 1.37 |
+| 1/25 | 0.51, 0.25, 0.24 | 0.307 | 0.76 / 0.17 | 16 | 1.96 |
+| *measured in uniform shear (R4, R5)* | *0.52, 0.19, 0.29* | *0.28 to 0.33* | | *about 23 to 29 for k^(-5/3)* | |
+
+- **E1 holds** (1e-17). **E3 holds** (0.50 at 1/100). **E5 holds:** spacing 1 against 0.5 changes the fading by 3.5% and the energy received by 2%. One smooth round spectrum only.
+- **E2 fails: 6.2, not below 3.** The energy doesn't lie flat up to the edge. "The box edge is enough to explain it" was too strong: the state is far from the rest state in size, though near it in direction.
+- **E4 is mixed.** uu rises as predicted, to 0.51, and -uv/k goes into the measured range. **vv hardly falls: 0.25 at best, against 0.19.** At 1/25 vv and ww are nearly equal, which the measurements are not.
+- **"No box this small can be both resolved and alive" is wrong as I wrote it.** At 1/25 the form is still alive there, and viscosity takes three quarters of the energy. So the drain by dropped waves isn't what keeps it alive.
+- At 1/25 the energy is still rising (1.96): no settled state, and its shares may still move.
+
+**Answer to question 1, as far as it goes:** the edge accounts for a good part of the evenness in uu. The high vv isn't explained by it and may belong to the form. With changed viscosity the speed changes too, so this doesn't separate them. The exact equations on the same waves would; that is a simulation and wasn't run.
+
+**Saved progress:** `run(job, save=file)` stores its state every S t = 2; stopped and picked up again it gives identical numbers for both forms. The strong-start script uses it when `ALIVE_SAVE` names a directory. That run's log still hasn't been replayed: it is longer than a few minutes.

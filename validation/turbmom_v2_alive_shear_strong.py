@@ -1,5 +1,6 @@
 """Test 2b of 'does it stay alive': as turbmom_v2_alive_shear, from stronger starts (kinetic energy 0.1 and 1), viscosity 1/100, to S t = 40.
 Marks B1 to B3, pushed before this was computed: reports/turbmom_ops/pieces/wall/alive_test.md.  Screen-grade; averages only, no data read."""
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -7,9 +8,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from turbmom_v2_alive_shear import run
 
+SAVE = os.environ.get("ALIVE_SAVE")                                          # a directory: progress of every case is kept there and picked up again
+def case(j): return run(j, save=os.path.join(SAVE, "_".join(map(str, j)) + ".npz") if SAVE else None)
+
 if __name__ == "__main__":
     J = [(n, K, .01, .05, 10 if n == "eighth" else 0, E, 20) for K in (3.0, 2.5) for n in ("seventh", "eighth", "none") for E in (.1, 1.0)]
-    with ProcessPoolExecutor(4) as pool: res = {j: r for j, r in zip(J, pool.map(run, J, chunksize=1))}
+    with ProcessPoolExecutor(4) as pool: res = {j: r for j, r in zip(J, pool.map(case, J, chunksize=1))}
     mean = lambda o, a, z, f: f(o[(o[:, 0] >= a) & (o[:, 0] < z)]).mean()
     cross = lambda o: o[:, 2] + o[:, 3]
     print("cross-flow energy <vv>+<ww>, S t 20-30 and 30-40; over that without exchange, 30-40")
