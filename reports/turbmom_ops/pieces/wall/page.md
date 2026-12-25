@@ -142,3 +142,20 @@ Take constant stress, one wall, wall units: only one swirl, -<uv> = A φ, S = 1 
 **route A waits for pieces 1 and 2**. As its author I don't call it dead.
 
 **Where this leaves (c):** no mechanism stands. Route C is not worked out.
+
+## 15. Route C by hand: as I stated it in section 8, it is wrong (unjudged, nothing computed)
+**Claim made there:** the first stress at the wall is a property of the wall pressure's waves alone. **It isn't.** Write d = d²v/dy² and w = d(vorticity)/dy at the wall, vorticity taken along y, for one wave k = (k_x, k_z).
+- From W1, a = i(k_x d - k_z w)/k² and c = i(k_z d + k_x w)/k². The pressure is a third, separate quantity at the wall and appears in neither.
+- In W3 the part with |d|² averages out. What stays is the sum over waves of (k_z/k²) times the out-of-phase average of w and d. **So the first stress is the link between upwelling and wall-normal vorticity; pressure enters only at the next order.**
+
+**What replaces it, exact in one limit.** For swirls that don't vary along the stream, held steady, with no exchange acting on u: ν(d²/dy² - k²)u = S v. Solved for one wall,
+
+ -<uv>(y) = (1/ν) ∫ g(y,s) S(s) <v(y) v(s)> ds,  g = e^(-k s) sinh(k y)/k for y < s, and with y and s exchanged for y > s.
+
+- The stress at y answers to the shear at all heights up to about the swirl's width: an operator in y, as need 5 asks. It vanishes as y³, as W3 demands.
+- It is known lift-up, not a new law. Unsteadiness, variation along the stream and the exchange all shorten its reach; how much isn't known.
+- It doesn't give the low-speed effect. It moves the question to <v(y) v(s)>, which only pressure and exchange feed (G5). This agrees with the reading that ν_t follows v' ([page](../../ideas/v2_takeover_budget.md)).
+
+**All three routes now stop at the same place: what feeds v near the wall.** That is triads of a streak and two waves, need 8. The wall piece can't settle (c) alone; what it can give is this list of needs and the exact limits.
+
+**On the size of the driving swirl (route A), asked for before any comparison:** none is derived. An estimate such as "breaks after one turnover" holds a factor of order one that isn't known, and the effect is proportional to it. So no prediction is written down.
