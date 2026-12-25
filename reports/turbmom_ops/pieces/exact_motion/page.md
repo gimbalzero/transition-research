@@ -298,5 +298,5 @@ Unjudged, screen-grade, one code, one coarse net (|k| <= 2.5), one step (0.05). 
 
 - **The averages stay possible with moving wave vectors and viscosity,** where the eighth form without the cap went to -0.6 to -1.4 (Emeka, viscosity 1/100, fading summed over fewer stirrers). That is what this test could decide.
 - **My prediction of the share was wrong:** I said 15 to 40% over S t 20 to 40. The first case has 28 to 41%, the second 42 to 61%. By K3's own words the first is a result of cap and pressure fading together; **the second, above 50% in three of the four windows from S t 20 on, may be told only as a result of the cap.**
-- **Too much of the energy is in the streaks,** far too much at 1/20. The energy mark of the band was only for -uv/k, so nothing fails by it, but a flow with uu 0.88 isn't sheared turbulence as measured. Whether the form, the cap or the small net does it isn't separated.
+- **Too much of the energy is in the streaks,** far too much at 1/20. The mark was only on -uv/k, so no mark fails by it, but a flow with uu 0.88 isn't sheared turbulence as measured. Whether the form, the cap or the small net does it isn't separated.
 - "Alive" doesn't tell memories apart (ruling on that program). Nothing is steady; nothing about walls.
