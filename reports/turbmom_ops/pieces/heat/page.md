@@ -4,7 +4,8 @@ Paper, screen-grade, unjudged. No benchmark flow solved, no number from a supers
 
 > **Where it stands (2026-12-25).**
 > 1. **Density.** [Judge](../../judge/version2_heat_first_page_derivation.md): the identities of the gas are right, **my step into the forms was UNSOUND**. With rho^(1/2) times the fluctuations, carrying keeps both squares in the full gas equations. But those equations aren't quadratic in these
->    variables, so the 7th and 8th forms don't take them over. This conflict is now the core question: [both_demands.md](both_demands.md).
+>    variables, so the 7th and 8th forms don't take them over. Answer so far ([page](both_demands.md), unjudged): no variable rho^n u keeps both energy and
+>    blindness to uniform motion in a form with products of two; plain velocity and enthalpy keep the second and lose energy by an estimated 0.1 to 0.3% of the production. Products of three with the density fluctuation stay unsized.
 > 2. **Memory of heat** ([test](memory_of_heat.md), [finite box](heat_flux_box.md)): the 7th form's words taken literally (only conduction changes a temperature) give half the measured temperature constant, 0.337 against 0.68. One memory for momentum and heat gives 0.76 and the right total flux, but 40% too
 >    much flux at middle sizes. **No form passes all marks.**
 > 3. **Sound** ([test](sound.md)): lowers a swirl's stress by 1 to 4% at the channel rows' own friction Mach numbers, in a linear estimate. Can't be argued away at the rows' limits.

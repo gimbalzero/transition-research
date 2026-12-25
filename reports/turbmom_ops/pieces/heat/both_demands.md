@@ -34,3 +34,28 @@ h/h_w = 1 + 0.4 M_b² x integral of (U_m(y) - U) dU / U_b², U_m the mean of U b
 3. Reported, no mark: (1/2) y (ln rho_m)', the relative push of a uniform velocity on a swirl of size y in the n = 1/2 form.
 
 Said beforehand: this sizes the energy loss, not its effect on C_f, and not the dropped pressure term, of relative size h'/H in the triple products.
+
+---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_density_demands.py`. The budget file lists <v|u|²>/2 itself, so nothing had to be integrated for T.
+
+| Mark | Result |
+|---|---|
+| 1. Identities, 1e-10 | hold: D is the energy made, the third-order part loses exactly that much, uniform motion drops out; the n = 1/2 form pushes as stated |
+| 2. Mach 1.5: \|D\| over production below 1% | **holds: 0.08 to 0.14%** (0.5 to 0.7% if layers may not cancel; at worst 3% of the local production outside y+ 5) |
+| 2. Mach 3: below 2.3% | **holds: 0.11 to 0.26%** (1.2 to 1.4%; at worst 8% locally) |
+| 3. Push of a uniform velocity in the n = 1/2 form, reported | up to 0.07 (Mach 1.5) and 0.18 (Mach 3) of the carrying of a swirl of size y, near y+ 6 |
+
+Four Reynolds numbers, Re_tau 180 to 2000. The estimated centre is 1.5 and 2.9 to 3.0 times as warm as the wall: rough, since heat and momentum were taken as carried alike.
+
+**Answer to the question.** No variable rho^n u keeps both demands in a form with products of two. **Plain velocity and enthalpy keep uniform motion, positivity, the solenoidal condition and the first-order density fluctuations, and give up exact energy by a known amount D**, estimated at a few tenths of a percent of the production. That is the better
+bargain: the other choice loses uniform motion near the wall by up to 7 to 18% and has no density fluctuations.
+
+**Proposal for the joined equation:** unknowns u and h, plain averages, R four by four; weight rho_m(y) in the energy; demand 3 read as "the exchange makes no energy except D = (1/2) integral of rho_m' <v|u|²>, which the gas takes from (rho - rho_m)|u|²/2". It is a change of demand 3 for varying density, so it is the coordinator's to grant.
+
+**Not covered, and could be larger than D**
+- The dropped products of three: h' times the pressure two swirls make, h' times fluctuating friction, and <rho' u v> in the stress. Their relative size is at most about h'/H (0.1 to 0.3) times how strongly the three go together, which is unknown here.
+- The effect of any of this on C_f.
+- D is computed from the triple correlation of constant-density flow. The forms' own triple correlation isn't known.
+- The proof that averages stay possible was checked for neither form with h in it: the 7th form's needs a memory that doesn't mix u and h, the 8th has no such proof at constant density either.
