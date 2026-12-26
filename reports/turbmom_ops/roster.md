@@ -154,7 +154,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | at work |
 | **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | at work |
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
-| **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | at work |
+| **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | done |
 | **Marcellus** | idea team: memory derived | turbulence closure theory | distrusts elegant answers | at work |
 | **Odette** | idea team: a proof against pair equations | mathematical physics | looks for the missing premise | done |
 | **Lorcan** | judge: gate, form 1c on a channel | - | neutral | done |
@@ -165,6 +165,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
 | **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
 | **Florian**, **Gideona**, **Hyacinth** | bursts team: inventor; examiner; judge | - | - | done |
+| **Lucasta**, **Oriane**, **Cyprian**, **Wendeline** | large-motion team: inventor; examiner; prior art; judge | - | - | done |
+| **Fabrice** | judge: audit, twin-box result | - | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

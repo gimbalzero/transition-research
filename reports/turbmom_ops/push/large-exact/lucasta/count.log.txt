@@ -1,0 +1,24 @@
+height where the restricted line crosses 2.5 ln y+ + 5.1:
+   all waves ln y+ = 7.41, y+ = 1650
+   one wave ln y+ = 2.45, y+ = 12
+   Bretheim kx 7 length in wall units 162
+   Bretheim kx 10.5 length in wall units 156
+   Bretheim kx 14 length in wall units 153
+   Farrell kx 12 length in wall units 508
+   Farrell longest kx 2 length in wall units 2772
+payment share, Couette R 600 (Nikolaidis): 0.37 of all losses; take 0.0985, losses 0.1032
+border bound at Re_tau 700, sizes h to 10 wall units: steps of 1.5 = 10.5, times 0.019 = 0.20
+Form 2, core hours: 1c without cap (middle 15 at 180, 90 of which 70 no cap at 1000, 560 at 5000) + memory step x 24 levels
+   Re   180: 20 (no cap) .. 26 (cap)
+   Re  1000: 92 (no cap) .. 112 (cap)
+   Re  5000: 706 (no cap) .. 756 (cap)
+Form 3: tile 48^3, 530 ops x 3 stages, 100 steps a turnover, 500 turnovers, 3 rounds; tiles = L(L+1)/2, sizes h/2^n down to 25 wall units
+   Re    180 levels 3 tiles 6  44 core hours (one tile, one round 2.4)
+   Re    700 levels 5 tiles 15  110 core hours (one tile, one round 2.4) local growth 0.67
+   Re   1000 levels 6 tiles 21  154 core hours (one tile, one round 2.4) local growth 0.94
+   Re   5000 levels 8 tiles 36  264 core hours (one tile, one round 2.4) local growth 0.33
+   Re  50000 levels 11 tiles 66  484 core hours (one tile, one round 2.4) local growth 0.26
+
+real	0m0.013s
+user	0m0.009s
+sys	0m0.004s
