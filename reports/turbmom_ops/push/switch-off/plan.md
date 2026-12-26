@@ -1,11 +1,11 @@
 # Which swirl interactions shape the mean flow near a wall? Plan (Calliope, 2026-12-26; not judged, nothing run for its result)
-**Runs:** an exact small channel at Re_tau 180, fixed force. One class of trios at a time gets the weight 0.7, 1.3 or 0. **How long:** grid A about 5 h, grid B about 14 h, 4 cores. **Decides:** a ranking of seven classes by what they do to the mean shear between y+ = 5 and 100, with intervals, or "can't tell". **It sets no number and chooses no form.** What is published already: [prior_art.md](prior_art.md).
+**Runs:** an exact small channel at Re_tau 150, fixed force. One class of trios at a time gets the weight 0.7, 1.3 or 0. **How long:** grid A about 5 h, grid B about 14 h, 4 cores. **Decides:** a ranking of seven classes by what they do to the mean shear between y+ = 5 and 100, with intervals, or "can't tell". **It sets no number and chooses no form.** No closure is solved and no benchmark row is near (nearest by Re_tau 19.5% off; 150 is also Bertrand's speed). What is published already: [prior_art.md](prior_art.md).
 
 ## 1. The switch
     du_k/dt = (all terms with the mean, viscosity, pressure: exact) + P_k sum_{p+q=k} e(p; q,k) (-)(u_p . grad) u_q ,     p carries, q is carried, k is pushed
 
 - **Energy stays exact.** For one carrier p, div u_p = 0 and no slip give an exchange between q and k only: what one gains the other loses. So any e with e(p;q,k) = e(p;k,q) keeps energy, *for each carrier separately*. Pressure does no work. The mean equation always holds the full -uv.
-- **This splits carrying from exchange.** In a trio of a long wave L and two short ones, "L carries" moves energy between the short ones only: slow carrying lives here. "A short one carries" is what passes energy between L and the short ones. A uniform speed has no gradient, so taking out the second part leaves carrying by large slow swirls whole. The split goes by the form (u.grad)u; another form would share it out differently: a choice.
+- **This splits carrying from exchange.** In a trio of a long wave L and two short ones, "L carries" moves energy between the short ones only: slow carrying lives here. "A short one carries" is what passes energy between L and the short ones. A uniform speed has no gradient, so taking out the second part leaves carrying by large slow swirls whole. The split goes by the form (u.grad)u; another form would share it out differently: a choice. Bertrand's program (u x omega) can't make it, hence my own.
 - **Groups of waves:** 0, streaks and rolls (kx = 0); 1 to 4, waves with kx not 0, by wavelength along the wall 2 pi/|k|: over 140, 140 to 70, 70 to 35, under 35 wall units. Streak spacing (100) lies inside a band.
 
 | Class | Trio | Carrier |
@@ -39,10 +39,10 @@ At fixed force -uv + U' = 1 - y exactly, so the stress is nearly pinned and all 
 
 Two classes are ranked only if their difference excludes 0 on both grids, same sign. 0.15 is about one seventh, the share each of seven equal classes would have: my choice, before any number.
 **No mark at all if:** S isn't above 0.1 in rms, or its rms isn't at least five times its error; the base mean U+ differs by over 2% between grids at 5 < y+ < 100; the stress balance of a run is off by more than 0.03 (that run only). **If the sum check's R is wholly above 0.3,** responses aren't additive: words stand for these weights only and no shares are quoted.
-**Told beside it, no mark:** base U+ against the published profile (`data/channel_dns`, a much larger box), expected within 3% for y+ < 60; a larger miss is reported and the words then hold "in this small box".
+**Told beside it, no mark:** base U+ against Bertrand's large-box average at the same speed (another program), expected within 3% for y+ < 60. A larger miss is reported; the words then hold "in this small box", and I look for its cause before the report. If theirs isn't ready: "not checked".
 
 ## 3. Runs
-Box pi x 2 x 0.6 pi (565 x 339 wall units; healthy to about y+ 100 by the 0.3-width rule, from memory).
+Box 1.2 pi x 2 x 0.72 pi (565 x 339 wall units; healthy to about y+ 100 by the 0.3-width rule, from memory).
 | | waves kx, kz | heights | step | thrown away | averaged | start |
 |---|---|---|---|---|---|---|
 | A | 0..15, -17..17 | 73 | 0.003 | 15 | 80 (base 160) | seed 1, 40 units |
@@ -72,4 +72,4 @@ Averages are fixed; nothing is extended after a look. "Died" (swirl energy under
 - **like_long small, SWx large:** near this wall like-sized waves aren't the hard part, against our present leaning. Not so for higher speeds.
 - **Several share it, or can't tell:** no class may be left out by appeal to this test.
 
-**May not be said, whatever comes:** anything on the log slope (there is no log layer at 180); that a form is right or wrong; that a class is "the cause" of the shape (a response is not a cause); a value for any equation; higher speeds.
+**May not be said, whatever comes:** anything on the log slope (there is no log layer at 150); that a form is right or wrong; that a class is "the cause" of the shape (a response is not a cause); a value for any equation; higher speeds.

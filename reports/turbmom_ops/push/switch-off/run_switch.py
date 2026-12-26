@@ -6,7 +6,7 @@ import numpy as np
 from switch_channel import *
 sys.path.insert(0, str(HERE.parents[3] / "tools"))
 
-RE, LX, LZ = 180.0, np.pi, 0.6 * np.pi
+RE, LX, LZ = 150.0, 1.2 * np.pi, 0.72 * np.pi
 GRID = dict(A=dict(Kx=15, Kz=17, N=73, dt=0.003, skip=15, T=80, seed=1), B=dict(Kx=23, Kz=23, N=97, dt=0.002, skip=12, T=50, seed=2))
 WW = ["like_long", "like_fine", "far_x", "far_c"]
 
@@ -73,7 +73,7 @@ def work(grid, out, k, n):
 if __name__ == "__main__":
     grid, out, n = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); out.mkdir(parents=True, exist_ok=True); g = GRID[grid]
     from b1d_row_guard import RowGuard
-    gd = RowGuard("switch-off"); print("row guard, plane channel at 180:", gd.check("plane", Re_tau=180.0)); gd.close()
+    gd = RowGuard("switch-off"); print("row guard, plane channel at 150:", gd.check("plane", Re_tau=150.0), "(None: it can only tell with a bulk speed; nearest row by Re_tau is 19.5% off)"); gd.close()
     for l in out.glob("*.lock"): l.unlink()                            # only one launcher at a time (tools/run_resumable.sh sees to it)
     lib("float")
     if one(grid, out, "spin", {}, (), {}, 0, 40, None) != "done": sys.exit("start-up run failed")

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import numpy as np
 from switch_channel import CLASSES, cheb
-RE = 180.0; NBOOT = 2000; LEN = 5; YP = np.exp(np.linspace(np.log(5), np.log(100), 25))          # wall distances read, even in log
+RE = 150.0; NBOOT = 2000; LEN = 5; YP = np.exp(np.linspace(np.log(5), np.log(100), 25))          # wall distances read, even in log
 LN = np.log(1.3 / 0.7)
 
 
