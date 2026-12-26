@@ -606,3 +606,12 @@ Positive energies (F1, F4) come from dividing the balance by E: sum n (1 - F/E) 
 - A test that two cut-offs agree can be fooled. Random runs caught it.
 
 **Closed.** Only these four forms. **Unsure.** Whether a loss for four-swirl states and their rule in time come out of one derivation. Whether rings matter at all at strong pushing: there ring forms were no better than squares-only ones (16 nets, no line set).
+
+## 12-26, correction to "rings computed" (audit of round 2 by Corisande)
+The entry above stands with these changes (`judge/push_rings_round_2_audit.md`, upheld with limits):
+- **Helicity.** With spins, strong pushing doesn't lead to equal energies, since helicity is conserved too. F4 goes to E = 1/(p + q m). The exact net needn't: on one net it is up to 30% away at 1000 scales.
+- **Positive energies** are proved for F1 and F4 only if every swirl is fed and has a loss.
+- **"Smallest", and "it takes four-swirl states",** aren't shown: they rest on one failed smaller form. Read "a closed equation that carries their sign" and "in the forms tried".
+- **F4 with many rings** is 5 to 6% too high, on six swirls 9 to 10%. It falls there by the narrowest count that kills, 3 of 6 nets, none a near tie; its impossible averages in time come in passing.
+- **Strong pushing:** no clear gain over seeing only squares, not "no better". On the 13 of 16 nets where the bar has an answer F3 is better on 6; single nets miss by up to 0.6 to 0.7 in ln.
+- **Large slow swirls** do no harm in F1 and F3; for F4 the test gave no decision.
