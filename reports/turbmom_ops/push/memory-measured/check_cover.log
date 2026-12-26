@@ -1,0 +1,17 @@
+$ python check_cover.py 400
+trio L without noise: f 0.6000, true 0.6
+    24 windows,  8 groups: mean f 0.6003, scatter 0.0117; true value inside the 95% interval 88.5%, the 99% interval 93.5% of 400
+    60 windows, 20 groups: mean f 0.5995, scatter 0.0070; true value inside the 95% interval 94.0%, the 99% interval 97.5% of 400
+   120 windows, 40 groups: mean f 0.6003, scatter 0.0049; true value inside the 95% interval 95.8%, the 99% interval 99.5% of 400
+trio M without noise: f 0.6000, true 0.6
+    24 windows,  8 groups: mean f 0.5994, scatter 0.0113; true value inside the 95% interval 87.2%, the 99% interval 92.5% of 400
+    60 windows, 20 groups: mean f 0.5999, scatter 0.0074; true value inside the 95% interval 93.0%, the 99% interval 97.5% of 400
+   120 windows, 40 groups: mean f 0.6000, scatter 0.0050; true value inside the 95% interval 94.8%, the 99% interval 97.8% of 400
+trio E without noise: f 0.6000, true 0.6
+    24 windows,  8 groups: mean f 0.6001, scatter 0.0123; true value inside the 95% interval 91.0%, the 99% interval 95.0% of 400
+    60 windows, 20 groups: mean f 0.6005, scatter 0.0078; true value inside the 95% interval 94.0%, the 99% interval 98.5% of 400
+   120 windows, 40 groups: mean f 0.6000, scatter 0.0055; true value inside the 95% interval 91.5%, the 99% interval 98.2% of 400
+trio S without noise: f 0.6000, true 0.6
+    24 windows,  8 groups: mean f 0.5974, scatter 0.0444; true value inside the 95% interval 88.2%, the 99% interval 93.0% of 400
+    60 windows, 20 groups: mean f 0.6008, scatter 0.0277; true value inside the 95% interval 93.8%, the 99% interval 97.8% of 400
+   120 windows, 40 groups: mean f 0.6020, scatter 0.0204; true value inside the 95% interval 91.8%, the 99% interval 97.2% of 400
