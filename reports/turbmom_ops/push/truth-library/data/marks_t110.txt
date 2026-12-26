@@ -1,0 +1,55 @@
+# python tools/chdns_marks.py A B --published CH12__PG.WL7   (26 December 14:43 UTC; A and B from t 10 to 110; B's averages and the published file are not in git)
+A: t 10.00 to 110.00, 401 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.041 +- 0.144: none seen
+B: t 10.00 to 110.00, 401 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.033 +- 0.163: none seen
+M1 total stress against the straight line, largest miss 0.28% of the wall stress (1%): PASS
+M2 work against losses -0.32%, uu 0.11%, vv 0.23%, ww 0.25%, uv 0.13% (1%): PASS
+
+Difference from A in %, with the joint 95% half-width; rms about the momentary plane average
+quantity@y+        A      +-                       B
+bulk speed    15.2759  0.0270     -1.11 +- 0.29   
+U@5            4.7973  0.0334     -0.11 +- 0.96   
+U@15          10.9000  0.0428     -1.04 +- 0.65   
+U@30          13.9927  0.0264     -1.37 +- 0.37   
+U@60          15.9542  0.0278     -1.22 +- 0.27   
+U@100         17.2572  0.0331     -1.04 +- 0.30   
+U@150         17.9160  0.0336     -0.99 +- 0.32   
+rms u@5        1.6469  0.0184     +0.06 +- 1.34   
+rms u@15       2.6302  0.0162     -1.65 +- 1.04   
+rms u@30       2.1914  0.0107     -1.71 +- 0.89   
+rms u@60       1.5238  0.0116     -0.80 +- 0.93   
+rms u@100      1.1048  0.0076     -0.16 +- 1.12   
+rms u@150      0.8092  0.0114     +0.92 +- 2.08   
+rms v@5        0.1119  0.0018     +6.29 +- 2.42   
+rms v@15       0.4269  0.0051     +3.07 +- 1.82   
+rms v@30       0.6996  0.0070     +1.04 +- 1.25   
+rms v@60       0.7846  0.0060     -0.30 +- 0.90   
+rms v@100      0.6804  0.0052     -0.70 +- 1.02   
+rms v@150      0.6095  0.0049     -1.24 +- 1.24   
+rms w@5        0.5595  0.0068     +3.38 +- 1.67   
+rms w@15       0.9063  0.0098     +1.96 +- 1.52   
+rms w@30       1.0205  0.0081     +0.82 +- 1.23   
+rms w@60       0.9638  0.0068     +0.16 +- 0.96   
+rms w@100      0.7655  0.0050     +0.23 +- 0.91   
+rms w@150      0.6177  0.0071     +0.05 +- 1.42   
+-uv@5          0.0793  0.0021     +7.29 +- 3.63   
+-uv@15         0.5296  0.0083     +2.07 +- 2.10   
+-uv@30         0.6843  0.0084     +0.27 +- 1.59   
+-uv@60         0.5551  0.0061     +0.10 +- 1.34   
+-uv@100        0.3077  0.0049     +0.01 +- 1.97   
+
+M3 two resolutions, A and B, 2%: FAIL; largest 7.29%; not passed: rms v@5 FAIL, rms v@15 undecided, rms w@5 undecided, -uv@5 FAIL, -uv@15 undecided
+   so A is NOT CONVERGED
+M6 95% half-widths in A, 2%: not settled; largest 2.62% (-uv@5)
+M6 95% half-widths in B, 2%: not settled; largest 2.34% (-uv@5)
+M4 published case, 2%, rms about the average over plane and time: undecided; median 0.5, largest 3.0
+   size of each difference in % rounded up to 0.5 (no sign), +- its interval, by height:
+   bulk speed  0.5 +- 0.18 PASS     
+   U           0.5 +- 0.70 PASS      0.5 +- 0.39 PASS      0.5 +- 0.19 PASS      0.5 +- 0.17 PASS      0.5 +- 0.19 PASS      0.5 +- 0.19 PASS     
+   rms u       0.5 +- 1.10 PASS      0.5 +- 0.63 PASS      0.5 +- 0.50 PASS      0.5 +- 0.77 PASS      0.5 +- 0.74 PASS      0.5 +- 1.44 PASS     
+   rms v       3.0 +- 1.59 undecided 2.0 +- 1.20 PASS      1.0 +- 0.99 PASS      0.5 +- 0.77 PASS      0.5 +- 0.77 PASS      1.0 +- 0.80 PASS     
+   rms w       1.5 +- 1.20 PASS      1.5 +- 1.07 PASS      1.0 +- 0.79 PASS      0.5 +- 0.72 PASS      0.5 +- 0.66 PASS      0.5 +- 1.26 PASS     
+   -uv         2.5 +- 2.62 undecided 1.5 +- 1.57 PASS      1.0 +- 1.23 PASS      1.0 +- 1.09 PASS      1.5 +- 1.59 PASS     
+M5 production of energy, 5%: PASS; median 1.0, largest 2.5
+M5 dissipation of energy, 5%: PASS; median 1.5, largest 4.0
+
+In one line: M1 PASS, M2 PASS, M3 FAIL, M6 A not settled, M6 B not settled, M4 undecided, M5 production PASS, M5 dissipation PASS
