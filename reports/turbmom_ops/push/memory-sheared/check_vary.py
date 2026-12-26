@@ -2,7 +2,7 @@
 python check_vary.py compare THEORY.npz DIR : largest change of each first-order reading against base, in units of the gap between the two theories. Prints differences only."""
 import glob, sys
 import numpy as np
-NU, S, T, NL, DT = 0.0169, 0.5, 0.48, 10, 0.006
+NU, S, T, NL, DT = 0.0169, 0.5, 0.48, 10, 0.008
 
 
 def pad(a, n, m, ct):
@@ -11,7 +11,7 @@ def pad(a, n, m, ct):
 
 if sys.argv[1] == "run":
     from sbox import SBox
-    from box import CLASSES
+    CLASSES = ("L", "M", "E")
     from srun import window
     kind, seed = sys.argv[2], int(sys.argv[4]); b = SBox(96, NU); u = np.load(sys.argv[3])["u"]; r = np.random.default_rng([seed, 5]); iw = np.rint(b.k20).astype(int); cnt = np.maximum(np.bincount(iw.ravel(), (b.w * b.keep).ravel()), 1)
     z = b.random(r, lambda k: k**2) * b.rt(96**1.5); d = (z * np.sqrt(np.bincount(iw.ravel(), (b.w * b.keep * 0.5 * (np.abs(u)**2).sum(0)).ravel()) / cnt)[iw]).astype(b.ct); sg = [b.signs(r) for _ in CLASSES]; tg = [b.signed(c, u, sg[j]) for j, c in enumerate(CLASSES)] + [d]; dt, s = DT, S
@@ -19,7 +19,7 @@ if sys.argv[1] == "run":
     if kind == "shear": s = S / 2
     if kind == "grid": q = SBox(128, NU); u, tg, sg = pad(u, 96, 128, q.ct), [pad(x, 96, 128, q.ct) for x in tg], [pad(x, 96, 128, np.float32) for x in sg]; b = q; b.band = {n: v & (b.k20 <= 1024) for n, v in b.band.items()}
     o = {}
-    for nm, x in (("p", s), ("m", -s)): o.update({k + nm: v for k, v in window(b, u, tg, sg, x, ((0, 1), (1, 2), (2, 0))[seed % 3], None, NL, int(round(T / NL / dt)), dt)[0].items()})
+    for nm, x in (("p", s), ("m", -s)): o.update({k + nm: v for k, v in window(b, CLASSES, u, tg, sg, x, ((0, 1), (1, 2), (2, 0))[seed % 3], None, NL, int(round(T / NL / dt)), dt)[0].items()})
     np.savez(sys.argv[5], S=s, **o); print(kind, seed, "done")
 else:
     from sanalyse import NAME, COL, weights

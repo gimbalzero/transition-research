@@ -16,8 +16,8 @@ def predict(th, U, S, T, nlag, ways, sub=1, clock=1.0, top=None, npast=None, ndi
     if "1cX" in ways: from partners import Partners; part = Partners(th, V, S, T, nlag * sub + 1, npast or nlag * sub, ndir); part.run(say=False); print("partners done", flush=True)
     for w in ways:
         o = {}
-        for s in (S, -S, 0.0):
-            G = th.answers(V, s, t, w if s or w != "1cX" else "1c", H, part)[::sub]; tt = t[::sub]
+        for i, s in enumerate((S, -S, 0.0)):
+            G = (part.answers()[i] if w == "1cX" and s else th.answers(V, s, t, "size" if w == "1cX" else w, H))[::sub]; tt = t[::sub]
             o[s] = np.stack([np.pad(th.trio(c, G, s, tt, U), ((0, 0), (0, 1))) for c in "LMES"] + [th.singles(G, U, a, top if (a == 16.0 and top) else b) for a, b in SH])
         st = o[0.0][:, :1, :1]; out[w] = {"odd": (o[S] - o[-S])[..., 1:] / (2 * S) / st, "even": (o[S] + o[-S] - 2 * o[0.0])[..., 0] / (2 * S * S) / st[..., 0], "base": o[0.0][..., 0] / st[..., 0]}; print(w, "done", flush=True)
     return t[::sub], out

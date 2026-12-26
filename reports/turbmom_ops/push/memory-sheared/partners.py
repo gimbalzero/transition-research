@@ -4,7 +4,7 @@ The exchange of the state with shear minus that of the state without is read at 
 python partners.py N nu T nt SPECTRUM_GLOB OUT.npz [S npast ndir]   -> al, be at the nodes, for sheory.answers(..., way '1cX')"""
 import glob, sys, time
 import numpy as np
-from sheory import Sheory, expm, P_
+from sheory import MIR, Sheory, expm, P_
 
 
 class Partners:
@@ -42,6 +42,10 @@ class Partners:
         if t > 0: A, B = self.shape(th.kr); al, be = self.spread(a); r = r + self.S * P @ (al[:, None, None] * A + be[:, None, None] * B) @ P
         return r
 
+    def answers(self):
+        """answers to a nudge given at t = 0, at +S and, by the mirror, at -S"""
+        th = self.th; G = np.array(self.G0); return G, MIR * G[:, th.mir] * th.mflip
+
     def ladder(self, k, kall, k2, P, R, n):
         """h at ages 0..n dt, all taken at the present moment"""
         th = self.th; dr = self.dt; A = P.copy(); I = 0 * P; f = A @ R @ A.transpose(0, 2, 1); h = hp = 0 * P; o = [h]
@@ -54,7 +58,7 @@ class Partners:
         th.lib.exch(th.n, P_(th.l), th.M, P_(th.id), len(self.pick), P_(self.pick), n, P_(w), P_(kn), P_(kb), P_(g), P_(r), P_(o)); return o
 
     def run(self, exchange=True, say=True):
-        th, S, dt, m, U = self.th, self.S, self.dt, self.np_, self.U; nt = len(self.t); un = np.exp(np.interp(np.log(self.x), np.log(np.maximum(np.arange(len(U)), .5)) / 2, np.log(np.maximum(U, 1e-30)))); a = np.zeros((nt, 2, len(self.x))); k, P, r0 = self.R(0, None); lab = th.l.astype(float); hist = []; lad = None; NN = []
+        th, S, dt, m, U = self.th, self.S, self.dt, self.np_, self.U; nt = len(self.t); un = np.exp(np.interp(np.log(self.x), np.log(np.maximum(np.arange(len(U)), .5)) / 2, np.log(np.maximum(U, 1e-30)))); a = np.zeros((nt, 2, len(self.x))); k, P, r0 = self.R(0, None); lab = th.l.astype(float); NN = []; self.G0 = []
         src = lambda t: np.array([un / 2 + 2 * th.nu * self.x**2 * t * un, -un])
         for j in range(nt):
             if exchange:
@@ -65,6 +69,7 @@ class Partners:
                     old = [linS - hs[i] - th.nu * k2 * np.eye(3) for i in range(m + 1)][::-1]
                 else:
                     new = [rate(m + j - i) for i in range(m + j)]; G = [P @ expm(dt / 2 * (x + y)) @ g for x, y, g in zip(old, new, G)] + [P]; old = new + [rate(0)]; Rs.append(R); ks.append(kall)
+                self.G0.append(G[m])
                 X = self.exchange(kall, G, Rs, ks)
                 if j == 0:
                     tr = lambda q: np.array([np.trace(q[self.node == i].mean(0)) for i in range(len(self.x))]) / 2; self.gain, self.loss = tr(X[:, 0]), tr(X[:, 1]); eta = np.maximum(-self.loss / un, 0); N = 0 * a[0]

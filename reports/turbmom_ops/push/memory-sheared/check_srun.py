@@ -17,7 +17,7 @@ if mode == "twin":
         return p.vel
     h = 1e-4; D = go(u, d)[1]; fd = (go(u + h * d, 0 * d)[0] - go(u - h * d, 0 * d)[0]) / (2 * h); e = np.sqrt(((D - fd)**2).mean() / (fd**2).mean()); print("particle answer in shear against twins, relative error %.1e, limit 2e-2: %s" % (e, "pass" if e < 2e-2 else "FAIL"))
 elif mode == "resume":
-    D = sys.argv[2]; a = lambda n, o: subprocess.check_call([sys.executable, "srun.py", "48", "0.03", "0.5", "7", str(n), "0.08", "0.01", "4", D + "/" + o, "0.3"], stdout=subprocess.DEVNULL); a(1, "x"); a(2, "x"); a(2, "y"); x, y = (np.load(D + "/%s/w_7_0001.npz" % o) for o in "xy")
+    D = sys.argv[2]; a = lambda n, o: subprocess.check_call([sys.executable, "srun.py", "48", "0.03", "0.5", "7", str(n), "0.08", "0.01", "4", D + "/" + o, "A", "0.3"], stdout=subprocess.DEVNULL); a(1, "x"); a(2, "x"); a(2, "y"); x, y = (np.load(D + "/%s/w_7_0001.npz" % o) for o in "xy")
     print("resume bit for bit:", "pass" if all(np.array_equal(x[k], y[k]) for k in x.files) else "FAIL")
 else:
     from sheory import Sheory
@@ -27,7 +27,7 @@ else:
     srun.Path.advance = lambda self, u, d, h: free(self, 0 * u, d, 0)                    # no swirl carries a particle here, as linear motion wants
     for i in range(nd):
         plane = ((0, 1), (1, 2), (2, 0))[i % 3]; b.setup(0.0, *plane); u, d = b.random(r, E), b.random(r, E); sg = [b.signs(r) for _ in CLASSES]; b.nonlinear = True; tg = [b.signed(c, u, sg[j]) for j, c in enumerate(CLASSES)] + [d]; b.nonlinear = False
-        x, y = (srun.window(b, u, tg, sg, s, plane, None, nlag, every, dt)[0] for s in (S, -S)); got.append([(x["F"] + y["F"]) / 2, (x["F"] - y["F"]) / 2]); g1.append([(x["G"] + y["G"]) / 2, (x["G"] - y["G"]) / 2])
+        x, y = (srun.window(b, CLASSES, u, tg, sg, s, plane, None, nlag, every, dt)[0] for s in (S, -S)); got.append([(x["F"] + y["F"]) / 2, (x["F"] - y["F"]) / 2]); g1.append([(x["G"] + y["G"]) / 2, (x["G"] - y["G"]) / 2])
     got, g1 = np.array(got), np.array(g1); bad = tot = 0; lab = ("energy", "direction", "tensor", "turning")
     for j, c in enumerate(CLASSES):
         R = [(ref[S][j] + ref[-S][j]) / 2, (ref[S][j] - ref[-S][j]) / 2]

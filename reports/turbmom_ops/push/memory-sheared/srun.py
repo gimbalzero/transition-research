@@ -1,12 +1,13 @@
-"""One chain of windows. python srun.py N nu S seed nwin T dt nlag outdir [spin]
-Every window: one field of the steady unsheared box, one set of nudges, three runs from it: shear +S, 0 and -S, switched on at the moment of the nudge, same kicks of the stirring.
+"""One chain of windows. python srun.py N nu S seed nwin T dt nlag outdir SET [spin]
+SET names the nudges: classes of trios, a class as often as it gets independent signs, and d for the random nudge of single swirls; a final 0 adds the run without shear with all nudges (else the base alone is carried on).
+   A = L,M,E,d,0    B = E,E,E,M,M,L    C = d
+Every window: one field of the steady unsheared box, one set of nudges, runs from it with shear +S and -S (and 0), switched on at the moment of the nudge, same kicks of the stirring.
 The run at S = 0 carries the chain on. The plane of the shear goes round xy, yz, zx from window to window. State saved after each window; a resume is bit for bit the same.
 Kept of the sheared runs: answers to nudges, and two-time averages freed of the tensor part. Never formed: energy or uv of the sheared flow. Prints progress only."""
 import os, sys, time
 import numpy as np
 from scipy import fft as sfft
 from sbox import SBox
-from box import CLASSES
 from sheory import lib, P_
 LIB = lib()
 ED = [0.5, 2.5, 5.0, 8.0, 12.7, 16.0, 32.0, 1e9]
@@ -39,14 +40,14 @@ def low(u, n):
     i = np.r_[0:n // 2, -(n // 2):0]; return u[:, i][:, :, i][:, :, :, :n // 2 + 1].astype(np.complex128)
 
 
-def window(b, u0, tang0, sg, S, plane, kicks, nlag, every, dt):
-    """one run of one window; returns the records and the last base field"""
-    b.setup(S, *plane); pt = Path(b); n = pt.n; u, tang = u0, list(tang0); ul, dl = low(u0, n), low(tang0[-1], n); a, c = plane; k = pt.kk; k2 = (k**2).sum(0); pk = np.sqrt(k2); N = b.N
+def window(b, cl, u0, tang0, sg, S, plane, kicks, nlag, every, dt):
+    """one run of one window; cl = classes of the first nudges, a further nudge is the random one of single swirls; returns the records and the last base field"""
+    b.setup(S, *plane); one = len(tang0) > len(cl); pt = Path(b); n = pt.n; u, tang = u0, list(tang0); ul, dl = low(u0, n), low(tang0[-1], n); a, c = plane; k = pt.kk; k2 = (k**2).sum(0); pk = np.sqrt(k2); N = b.N
     ps = np.where((pk > 0.5) & (pk < n // 2 - 0.5) & (pk <= N / 3), np.digitize(pk, ED) - 1, 7).ravel(); pw = np.where(k[0] == 0, 1.0, 2.0); w2 = 2 * k[a] * k[c] / np.maximum(k2, 1)
     sh = lambda q: np.bincount(ps, (pw * q).ravel(), 8)[:7]; re = lambda x, y: (np.conj(x) * y).real; rec = {"F": [], "G": [], "Q": []}
     for i in range(nlag * every + 1):
-        if i % every == 0: rec["F"].append([b.reading3(q, sg[j] * u, sg[j] * tang[j]) for j, q in enumerate(CLASSES)])
-        if i % 2 == 0:
+        if i % every == 0: rec["F"].append([b.reading3(q, sg[j] * u, sg[j] * tang[j]) for j, q in enumerate(cl)])
+        if one and i % 2 == 0:
             pt.advance(u, tang[-1], 0 if i == nlag * every else 2 * dt)
             if i % every == 0:
                 V, D = (pt.spec(x) for x in pt.vel); g, q = re(dl, D).sum(0), re(ul, V).sum(0); x, y = re(dl[a], D[c]), re(dl[c], D[a])
@@ -57,7 +58,8 @@ def window(b, u0, tang0, sg, S, plane, kicks, nlag, every, dt):
 
 def main():
     N, nu, S, seed, nwin, T, dt, nlag, out = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7]), int(sys.argv[8]), sys.argv[9]
-    spin = float(sys.argv[10]) if len(sys.argv) > 10 else 12.0; os.makedirs(out, exist_ok=True); b = SBox(N, nu); every = int(round(T / nlag / dt)); assert abs(every * nlag * dt / T - 1) < 1e-6 and every % 2 == 0
+    spin = float(sys.argv[11]) if len(sys.argv) > 11 else 12.0; os.makedirs(out, exist_ok=True); b = SBox(N, nu); every = int(round(T / nlag / dt)); assert abs(every * nlag * dt / T - 1) < 1e-6 and every % 2 == 0
+    cl = {"A": "L,M,E,d,0", "B": "E,E,E,M,M,L", "C": "d"}[sys.argv[10]].split(","); zero, one = "0" in cl, "d" in cl; cl = [c for c in cl if c in "LMES"]
     st = "%s/state_%d.npz" % (out, seed); w0 = 0
     if os.path.exists(st): z = np.load(st); u, w0 = z["u"], int(z["w"]); print("resumed at window", w0, flush=True)
     else:
@@ -68,11 +70,14 @@ def main():
     for w in range(w0, nwin):
         a = time.time(); r = np.random.default_rng([seed, w]); plane = ((0, 1), (1, 2), (2, 0))[w % 3]; b.setup(0.0, *plane)
         e2 = lambda x: np.bincount(iw.ravel(), (b.w * b.keep * 0.5 * (np.abs(x)**2).sum(0)).ravel()); sp = e2(u); z = b.random(r, lambda k: k**2) * b.rt(N**1.5); d = (z * np.sqrt(sp / cnt)[iw]).astype(b.ct)
-        sg = [b.signs(r) for _ in CLASSES]; tang = [b.signed(c, u, sg[j]) for j, c in enumerate(CLASSES)] + [d]; kicks = None if os.environ.get("STIR") == "0" else [b.draw(r).astype(np.float32) for _ in range(nlag * every)]
+        sg = [b.signs(r) for _ in cl]; tang = [b.signed(c, u, sg[j]) for j, c in enumerate(cl)] + ([d] if one else []); kicks = None if os.environ.get("STIR") == "0" else [b.draw(r).astype(np.float32) for _ in range(nlag * every)]
         rec = {}; fin = True
-        for nm, s in (("p", S), ("m", -S), ("0", 0.0)):
-            o, end = window(b, u, tang, sg, s, plane, kicks, nlag, every, dt); rec.update({x + nm: y for x, y in o.items()}); fin &= bool(np.isfinite(o["F"]).all())
-        eps = b.eps(u); u = end; f = "%s/w_%d_%04d" % (out, seed, w); np.savez(f + ".tmp.npz", spec=sp[:K2 + 1], specd=e2(d)[:K2 + 1], eps=eps, **rec); os.replace(f + ".tmp.npz", f + ".npz")
+        for nm, s in (("p", S), ("m", -S)) + ((("0", 0.0),) if zero else ()):
+            o, end = window(b, cl, u, tang, sg, s, plane, kicks, nlag, every, dt); rec.update({x + nm: y for x, y in o.items()}); fin &= all(bool(np.isfinite(y).all()) for y in o.values())
+        if not zero:
+            b.setup(0.0, *plane); end = u
+            for i in range(nlag * every): end, _x = b.step(end, [], dt, None if kicks is None else kicks[i])
+        b.setup(0.0, *plane); eps = b.eps(u); u = end; f = "%s/w_%d_%04d" % (out, seed, w); np.savez(f + ".tmp.npz", spec=sp[:K2 + 1], specd=e2(d)[:K2 + 1], eps=eps, cl=np.array(cl), **rec); os.replace(f + ".tmp.npz", f + ".npz")
         np.savez(st + ".tmp.npz", u=u, w=w + 1); os.replace(st + ".tmp.npz", st); print("window %d done, %.0f s, finite %s" % (w, time.time() - a, fin), flush=True)
 
 

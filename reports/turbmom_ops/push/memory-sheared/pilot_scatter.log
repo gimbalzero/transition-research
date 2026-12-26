@@ -1,0 +1,9 @@
+4 windows
+trio L        sd of one window: tensor 0.0948  direction 0.0847  mean 0.0972  unsheared 0.174  in units of the gap: tensor 8.9, mean 40.5
+trio M        sd of one window: tensor 0.0179  direction 0.0052  mean 0.0212  unsheared 0.113  in units of the gap: tensor 2.5, mean 10.1
+trio E        sd of one window: tensor 0.0230  direction 0.0103  mean 0.0293  unsheared 0.066  in units of the gap: tensor 4.7, mean 15.4
+trio S        sd of one window: tensor 0.0414  direction 0.0494  mean 0.0434  unsheared 0.094 
+single 2.5-5  sd of one window: tensor 0.0098  direction 0.0038  mean 0.0016  unsheared 0.055  in units of the gap: tensor 1.0, mean 0.7
+single 5-8    sd of one window: tensor 0.0050  direction 0.0023  mean 0.0016  unsheared 0.050  in units of the gap: tensor 0.4, mean 0.6
+single 8-12.7 sd of one window: tensor 0.0034  direction 0.0042  mean 0.0037  unsheared 0.005  in units of the gap: tensor 0.3, mean 1.7
+single 16-    sd of one window: tensor 0.0032  direction 0.0076  mean 0.0169  unsheared 0.033 
