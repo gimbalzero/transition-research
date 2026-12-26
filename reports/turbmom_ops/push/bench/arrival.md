@@ -13,3 +13,6 @@ Both words are reported side by side; this one doesn't replace the first. The ne
 **What it doesn't test:** both ways of renewing share the evaluation (memory, cap, sums), so a fault there would be missed.
 
 **Added 2026-12-26 after the ruling (Aldous, `judge/push_bench_ratio_gate.md`, condition 9), before any arrival run:** A1's word stays in the table. Every sentence of plan.md that needs 'A1 settled' needs 'arrived' as well; 'not arrived' and 'no answer' make A1 screen-grade. Comparisons between runs use the carried-on states of both. After 'died' it isn't run. A second attempt that ends 'converged' is screen-grade.
+
+**Program, 2026-12-26 06:40 UTC, before any arrival run:** `renew_together` in Fitzwilliam's newer version, which lets no motion lose more than four fifths of its energy in one step (the older one could make averages negative). That bends the way, not the end: every residual here is computed afresh from the state. Repeated on the first user with 24 modes: from 10% off, "arrived" after 12 evaluations.
+Fitzwilliam also withdraws "3 to 5 evaluations" where the cap acts: a made-up steady state with the cap was left by both renewals, theirs and the bench's (`push/fast-sum/with_cap.log`). They can't tell whether that is their state or form 1c.
