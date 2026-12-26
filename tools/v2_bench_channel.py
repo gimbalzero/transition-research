@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 RT2 RT3 (real_time.md) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -74,6 +74,90 @@ def real(name, folder, Re=150.0):
             was, now, base = abs(o[0] - kept[0]), abs(o[-1] - kept[-1]), end["end"]["energy"]
             near = max(abs(o[-1] / base - 1), abs(kept[-1] / base - 1)) < 0.05
             print("WORD W: %s  (the two energies differ by %.2f%% at the start, %.2f%% at the end)" % ("lasts for 3 units" if now < was and near else "doesn't last" if now > was else "no answer", 100 * was / base, 100 * now / base))
+
+
+REAL = {"RT1": (6.0, 0.02, 20.0), "RT2": (6.0, 0.01, 3.0), "RT3": (1.0, 0.02, 10.0)}     # start energy, step, end
+
+
+def real_word(q, end, leaks, bad):
+    """real_time.md, section 3, first line that fits.  q: the track; returns None while the run should go on"""
+    t = q[:, 0]
+    if bad:
+        return "didn't count (a map without certificate)"
+    if any(abs(x) > (0.02 if j == 0 else 0.01) for j, x in enumerate(leaks)):
+        return "didn't count (energy budget)"
+    last = lambda a: q[t >= t[-1] - a - 1e-9]
+    if t[-1] >= 6 - 1e-9:
+        k = np.interp(t[-1] - np.arange(5, -1, -1), t, q[:, 2])
+        if last(5)[:, 3].max() < 0.01 and (np.diff(k) < 0).all():
+            return "died"
+    if t[-1] < end - 1e-9:
+        return None
+    low = (q[:, 4] < -1e-4) | (q[:, 5] < -1e-2)
+    run = most = 0.0
+    for j in range(1, len(q)):
+        run = run + t[j] - t[j - 1] if low[j] and t[j] > 1 else 0.0
+        most = max(most, run)
+    if most > 0.2:
+        return "averages went negative (for %.2f units at a stretch)" % most
+    if end < 20:
+        return "ran to its end"
+    a, b = last(5), q[(t >= end - 10 - 1e-9) & (t <= end - 5 + 1e-9)]
+    band = [x.max() / x.min() - 1 for x in (a[:, 1], a[:, 2], a[:, 3])]
+    if max(band) < 0.005:
+        return "came to rest"
+    if last(10)[:, 3].min() > 0.1 and abs(a[:, 2].mean() / b[:, 2].mean() - 1) < 0.2:
+        return "lives for 20 units"
+    return "no answer"
+
+
+def real_time(name, folder, Re=150.0):
+    """form 1c's own motion from a start without a past"""
+    from turbmom import v2_bench_cap
+    from turbmom.pair_sum_bench import cap_one
+    v2_bench_cap.one = cap_one
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    energy, dt, end = REAL[name]
+    pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
+    list(pool.map(abs, range(8)))
+    closed, path, ch = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", channel("A", Re)
+    st = None
+    if path.exists():
+        with open(path, "rb") as f:
+            st = pickle.load(f)
+        print("resumed at t = %.2f" % st["t"], flush=True)
+    r = Go.RealTime(ch, *Go.start(ch, energy), dt, 1.5, pool=pool, st=st)
+    one = int(round(1 / dt))
+    guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
+    with guard.solve("plane", Re_tau=Re) as s:
+        while True:
+            n = len(r.track) - 1
+            leaks = [r.leak(j * one, (j + 1) * one) for j in range(n // one)]
+            word = real_word(np.array(r.track, float), end, leaks, r.bad)
+            if word:
+                break
+            x = r.step()
+            if n % 5 == 4:
+                print("%s t %.2f  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  budget miss of the last full unit %s" % (name, x[0], x[2], x[3], x[4], x[5], "%.1e" % leaks[-1] if leaks else "-"), flush=True)
+            with open(path.with_suffix(".new"), "wb") as f:
+                pickle.dump(r.state(), f)
+            os.replace(path.with_suffix(".new"), path)
+        try:
+            s.result(Re_tau=Re, Re_b=Re * r.track[-1][1])
+        except Exception as x:
+            print("guard ended with", type(x).__name__, file=closed, flush=True)
+            print("row guard: refused or stopped")                       # no further output: the coordinator decides
+            return
+    guard.close()
+    q = np.array(r.track, float)
+    print("row guard: clear\nWORD %s: %s  at t = %.2f; lowest average %.1e, of its own wave %.1e; budget miss by unit, per cent: %s" % (name, word, q[-1, 0], q[:, 4].min(), q[:, 5].min(), " ".join("%.2f" % (100 * x) for x in leaks)))
+    np.save(folder / f"{name}_track.npy", q)
+    if name == "RT2" and (folder / "RT1_track.npy").exists():
+        p = np.load(folder / "RT1_track.npy")
+        for t in (1, 2, 3):
+            a, b = p[int(round(t / 0.02))], q[int(round(t / dt))]
+            print("half step against full at t = %d, per cent: energy %.2f, largest <uv> %.2f" % (t, 100 * (b[2] / a[2] - 1), 100 * (b[3] / a[3] - 1)))
 
 
 def arrival(name, folder, Re=150.0):
@@ -183,4 +267,4 @@ def main(name, folder, Re=150.0):
 
 
 if __name__ == "__main__":
-    (real if sys.argv[1] in ("W+", "W-") else arrival if sys.argv[1].startswith("V-") else main)(sys.argv[1], sys.argv[2])
+    (real if sys.argv[1] in ("W+", "W-") else real_time if sys.argv[1] in REAL else arrival if sys.argv[1].startswith("V-") else main)(sys.argv[1], sys.argv[2])

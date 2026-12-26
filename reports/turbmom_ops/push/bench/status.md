@@ -1,3 +1,3 @@
-How far: C1 to C9 hold. A1: didn't settle. V-A1 (other renewal, from A1's end): **no answer on arrival**, averages negative at the end. **No answer about form 1c.** A2 runs again, then N. A renewal in which every state stays possible is written for a judge (`possible_steps.md`), untried.
-Expected end: A2 about 08:30 UTC, N about 09:30; what follows hangs on the ruling.
+How far: C1 to C9 hold. Searches for a steady state: A1 didn't settle, V-A1 no answer, A2 runs. The possible-steps renewal is withdrawn (it makes energy). **No answer about form 1c.** Real-time runs of form 1c are written for a judge (`real_time.md`), program committed and checked on the first user.
+Expected end: A2 about 09:30 UTC; the real-time runs take about 12 hours once allowed, so they fit before the clock.
 Anything odd: **a slip of mine at the row guard.** It refused the stirred test at Re_tau 20; I then passed it the two numbers apart, for seven solves, and about fifteen tuning solves of the same flow before that (stirring 1 to 30) never went through it. All count for nothing and their output is deleted. The test now follows the rule in `first_user.md`, pushed before it is used.

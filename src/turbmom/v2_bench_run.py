@@ -290,3 +290,55 @@ class Possible(Run):
         st["U"], st["R"] = U1, R1
         self.save()
         return m
+
+
+class RealTime:
+    """real_time.md: form 1c's own motion from a start without a past (T = 0), no search: exact linear motion, exchange by the trapezoid, the cap on every age after every step.
+    Nothing is held, mixed or clipped.  All that decides the next step is in state(), saved after every step"""
+    def __init__(self, ch, Um, R, dt, window, border=1e-6, pool=None, Q=0, st=None):
+        from .v2_bench_cap import Cap
+        self.J = int(round(window / dt))
+        self.m = B.March(ch, Um, R, dt, self.J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=self.capped(Cap, border, pool), Q=Q)
+        self.ch, self.bad, self.track, self.due = ch, 0, [], None
+        if st:
+            m = self.m
+            m.U, m.R, m.G, m.old, m.t, self.track, self.bad = (st[k] for k in ("U", "R", "G", "old", "t", "track", "bad"))
+        else:
+            self.look()
+
+    def capped(self, Cap, border, pool):
+        def make(R):
+            c, inside = Cap(R, border, pool), Cap.__call__
+
+            def go(G):
+                was = c.bad
+                G = inside(c, G)
+                self.bad += c.bad - was
+                return G
+            go.start = c.start
+            return go
+        return make
+
+    def state(self):
+        m = self.m
+        return dict(U=m.U, R=m.R, G=m.G, old=m.old, t=m.t, track=self.track, bad=self.bad)
+
+    def look(self):
+        """t, bulk velocity, energy of the swirls, largest <uv>, lowest average over all, lowest over its own wave (waves with over 1e-4 of the energy), total energy, supply - loss"""
+        ch, m = self.ch, self.m
+        e, t = np.linalg.eigvalsh(m.R), ch.mult * np.einsum("swaa->w", m.R).real
+        own = np.where(e[..., -1] > 0, e[..., 0] / np.where(e[..., -1] > 0, e[..., -1], 1), 0)[:, t > 1e-4 * t.sum()]
+        mean = ch.phi.T @ ch.w
+        net = mean @ m.U + ch.total(np.broadcast_to(m.Q, m.R.shape)) - ch.nu * (ch.mu * m.U ** 2).sum() - 2 * ch.total(ch.visc @ m.R)
+        self.track.append([m.t, mean @ m.U / 2, ch.total(m.R), np.abs(ch.stress(m.R)).max(), min(e.min() / e.max(), 0), min(own.min(), 0), (m.U ** 2).sum() / 2 + ch.total(m.R), net, mean @ m.U])
+        return self.track[-1]
+
+    def step(self):
+        self.m.step()
+        return self.look()
+
+    def leak(self, a, b):
+        """miss of the energy budget between two entries of the track, over the work of the driving"""
+        q = np.array(self.track[a:b + 1], float)
+        trap = lambda y: ((y[1:] + y[:-1]) / 2 * np.diff(q[:, 0])).sum()
+        return float((q[-1, 6] - q[0, 6] - trap(q[:, 7])) / trap(q[:, 8]))
