@@ -172,7 +172,7 @@ def word(p):
     cmp = partial(ec.compare, low=p.low)
     files, n = blocks(p.out, Nv)
     nb, G = len(files), groups(len(files))
-    _, ch, _ = setup((p.out / "run.txt").read_text(), Nv)
+    _, ch, _ = setup((p.out / "run.txt").read_text(), Nv, pressure=False)
     everything = set(range(nb))
     keys = ["R", "N", "M", "O"]
     full = mean_of(files, n, everything, keys)
@@ -217,7 +217,7 @@ def word(p):
         ran += 1
         if int(z["Nv"]) != Nv:                                           # other modes: both sides on the finer basis
             f2, n2 = blocks(p.out, int(z["Nv"]))
-            ch2 = setup((p.out / "run.txt").read_text(), int(z["Nv"]))[1]
+            ch2 = setup((p.out / "run.txt").read_text(), int(z["Nv"]), pressure=False)[1]
             c = cmp(ch2, z["N"].astype(complex), mean_of(f2, n2, set(range(len(f2))), ["N"])["N"])
         else:
             c = cmp(ch, z["N"].astype(complex), full["N"])
@@ -248,7 +248,7 @@ def word(p):
     if p.low:
         print("whole gap, open near the wall, no word:", show(ec.compare(ch, main["N"].astype(complex), full["N"])))
     # share of the momentary plane average, and Q3 against the production of -uv
-    L = lambda z: ec.exact(ch, ec.Sampler(*setup((p.out / 'run.txt').read_text(), Nv)[:2]).mean(z["U"]), z["R"])  # noqa: E731
+    L = lambda z: ec.exact(ch, ec.Sampler(*setup((p.out / 'run.txt').read_text(), Nv, pressure=False)[:2]).mean(z["U"]), z["R"])  # noqa: E731
     U = mean_of(files, n, everything, ["R", "U"])
     c = cmp(ch, L(U), full["N"])
     print("the wobble of the plane average, left out of both sides, would change:", show(c))
