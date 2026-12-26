@@ -55,7 +55,7 @@ def sample(p):
     edges = np.linspace(p.t0, p.t1, p.blocks + 1)
     when = np.array([float(np.load(f)["t"]) for f in snaps])
     off = streaks_off(sim)
-    for b in range(p.blocks):
+    for b in range(p.share[0], p.blocks, p.share[1]):
         path = p.out / f"block{p.Nv}_{b:02d}.npz"
         if path.exists():
             continue
@@ -244,6 +244,7 @@ def main():
     a.add_argument("--t0", type=float, default=10)
     a.add_argument("--t1", type=float, default=310)
     a.add_argument("--blocks", type=int, default=20)
+    a.add_argument("--share", type=int, nargs=2, default=(0, 1), help="I N: every Nth block from I on, for N processes at once")
     b = sub.add_parser("form")
     b.add_argument("out", type=Path)
     b.add_argument("--name", required=True)
