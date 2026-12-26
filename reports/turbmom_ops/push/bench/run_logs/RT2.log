@@ -1,0 +1,2 @@
+commit c2c689e; cmd: python tools/v2_bench_channel.py RT2 /root/bench_states; env: OMP_NUM_THREADS=1 
+RT2 t 0.05  energy 4.9067  share of <uv> 1.227  lowest -8.4e-05 own -2.4e-04  budget miss of the last full unit -
