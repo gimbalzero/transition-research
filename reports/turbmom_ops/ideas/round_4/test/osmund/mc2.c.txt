@@ -1,0 +1,41 @@
+// Copy of the examiner's mc.c with one column block added: trio products from the identity <L(x x x)>=0.
+// Long random run of any net: dx_a = c sum A x x - n x + noise(2 n F).  Drusilla, own program.
+// Exact loss+feeding steps, RK4 for the trios, symmetric splitting. Prints batch means of x^2, trio products and x^4.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#define W 64
+#define V restrict
+static int m,nt,T[400][3]; static double A[400][3],n[64],F[64],c;
+static uint64_t s0[W],s1[W];
+static uint64_t sm(uint64_t*z){uint64_t x=(*z+=0x9e3779b97f4a7c15ULL);x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+static void uni(double*V u){ for(int i=0;i<W;i++){uint64_t a=s0[i],b=s1[i],r=a+b;s0[i]=b;a^=a<<23;s1[i]=a^b^(a>>18)^(b>>5);
+   union{uint64_t q;double d;}z;z.q=(r>>12)|0x3ff0000000000000ULL;u[i]=z.d-1.0;} }
+static void gau(double*V g,double*V h){ double u[W],v[W]; uni(u);uni(v); for(int i=0;i<W;i++){double r=sqrt(-2*log(1.0-u[i])),p=6.283185307179586*v[i];g[i]=r*cos(p);h[i]=r*sin(p);} }
+typedef double X[64][W];
+static void rhs(X x,X d){ for(int a=0;a<m;a++)for(int i=0;i<W;i++)d[a][i]=0;
+  for(int t=0;t<nt;t++){double*V p=x[T[t][0]],*V q=x[T[t][1]],*V r=x[T[t][2]],*V P=d[T[t][0]],*V Q=d[T[t][1]],*V R=d[T[t][2]];double a=c*A[t][0],b=c*A[t][1],g=c*A[t][2];
+   for(int i=0;i<W;i++){P[i]+=a*q[i]*r[i];Q[i]+=b*p[i]*r[i];R[i]+=g*p[i]*q[i];}}}
+static void ou(X x,double dt){ double g[2][W]; for(int a=0;a<m;a++){ if(!(a&1))gau(g[0],g[1]); double e=exp(-n[a]*dt),s=sqrt(F[a]*(1-e*e));double*V y=x[a],*V z=g[a&1];for(int i=0;i<W;i++)y[i]=e*y[i]+s*z[i];}}
+int main(int ac,char**av){ // stdin: m nt c ; n F ; trios.   args: dt time nbatch seed
+  double dt=atof(av[1]),time=atof(av[2]);int nb=atoi(av[3]);uint64_t z=atoll(av[4]);
+  if(scanf("%d %d %lf",&m,&nt,&c)!=3)return 1; for(int a=0;a<m;a++)if(scanf("%lf %lf",n+a,F+a)!=2)return 1;
+  for(int t=0;t<nt;t++)if(scanf("%d %d %d %lf %lf %lf",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;
+  for(int i=0;i<W;i++){s0[i]=sm(&z);s1[i]=sm(&z);}
+  static X x,k1,k2,k3,k4,y; double g[2][W];
+  for(int a=0;a<m;a++){gau(g[0],g[1]);for(int i=0;i<W;i++)x[a][i]=sqrt(F[a])*g[0][i];}
+  int M=4; long nm=(long)(time/(M*dt*W*nb)); double nmin=1e9; for(int a=0;a<m;a++)if(n[a]<nmin)nmin=n[a]; long warm=(long)(12/nmin/(M*dt));
+  for(int b=-1;b<nb;b++){ double s2[64]={0},s4[64]={0},s3[400]={0},si[400]={0}; long N=b<0?warm:nm;
+   for(long j=0;j<N;j++){ for(int q=0;q<M;q++){ ou(x,q?dt:dt/2);
+      rhs(x,k1);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt/2*k1[a][i];
+      rhs(y,k2);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt/2*k2[a][i];
+      rhs(y,k3);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt*k3[a][i];
+      rhs(y,k4);for(int a=0;a<m;a++)for(int i=0;i<W;i++)x[a][i]+=dt/6*(k1[a][i]+2*k2[a][i]+2*k3[a][i]+k4[a][i]); }
+     ou(x,dt/2); if(b<0)continue;
+     for(int a=0;a<m;a++){double u=0,v=0;for(int i=0;i<W;i++){double q=x[a][i]*x[a][i];u+=q;v+=q*q;}s2[a]+=u;s4[a]+=v;}
+     for(int t=0;t<nt;t++){double u=0;double*V p=x[T[t][0]],*V q=x[T[t][1]],*V r=x[T[t][2]];for(int i=0;i<W;i++)u+=p[i]*q[i]*r[i];s3[t]+=u;}
+     rhs(x,k1);for(int t=0;t<nt;t++){double u=0;int a=T[t][0],b=T[t][1],g=T[t][2];for(int i=0;i<W;i++)u+=k1[a][i]*x[b][i]*x[g][i]+k1[b][i]*x[a][i]*x[g][i]+k1[g][i]*x[a][i]*x[b][i];si[t]+=u/(n[a]+n[b]+n[g]);} }
+   if(b<0)continue; double q=1.0/((double)N*W); for(int a=0;a<m;a++)printf("%.10g ",s2[a]*q);for(int t=0;t<nt;t++)printf("%.10g ",s3[t]*q);for(int a=0;a<m;a++)printf("%.10g ",s4[a]*q);for(int t=0;t<nt;t++)printf("%.10g ",si[t]*q);printf("\n"); }
+  return 0;}

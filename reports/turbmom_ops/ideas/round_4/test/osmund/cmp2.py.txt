@@ -1,0 +1,10 @@
+import re,json
+log={}
+for l in open('../isidora/base2.log.txt'):
+    m=re.match(r"(\d+)\s+\{'0.500': \('(\w+)', (-?[\d.]+), (-?[\d.]+)",l); log[int(m[1])]=(m[2],float(m[3]),float(m[4]),float(re.search(r'c/c0 ([\d.]+)',l)[1]))
+bad=[];md=0
+for s in range(1,41):
+    r=json.load(open('out_table/base_%02d.json'%s))['res']['0.500']; a=log[s]
+    md=max(md,abs(r['D']-a[1]),abs(r['D14']-a[2]))
+    if abs(r['D']-a[1])>5.1e-5 or abs(r['D14']-a[2])>5.1e-5 or r['status']!=a[0] or abs(r['cr']-a[3])>.0051: bad.append((s,a,r['status'],r['D'],r['D14'],r['cr']))
+print(len(log),'max diff',md,'not reproduced',bad)

@@ -529,3 +529,10 @@ exact in any single field, and linear in R: round and lopsided parts share one f
 
 **Closed.** Nothing but the wordings above. **Unsure.** The step from one swirl's response to the trio average; whether the free three-swirl part exists in turbulence stirred by Gaussian noise.
 **Files.** `push/lopsided-memory/` (report, card, reply, lines, two tests, prior art, archive).
+
+## 12-26, does the six-swirl table stand? (Osmund, recount of Isidora's 40 nets by random runs; entered by Ada)
+**Question.** Isidora's word on twins in nets of six swirls came from a linear program for the settled averages. Gwendolyn's examiner found that its test for "settled" can be fooled. Does the word survive another method?
+**Reasoning.** The averages of a stirred net can also be had by simply running it, du/dt = trios(u) - loss u + noise, and averaging over a long time. That has a sampling error one can see, and no truncation that can hide. D is the relative difference in the energy handed over between a net and its twin, which has the same pair averages of the stirring and other trio signs.
+**Outcome (TESTED).** The counts don't move: D at most 0.05 in 23 of 40 nets, at least 0.20 in 2. The word stays "no decision". Single entries were wrong, one badly: net 16 had 0.211 and has 0.074 (it was marked unsettled). For the energy itself ten nets are off by more than 1%, the largest by 14%. D hides much of that, because both twins shift alike.
+**What broke.** "Settled" meant that a larger truncation gave the same answer. The answer also hangs on the solver's limit of steps, which that test doesn't see.
+**What it teaches.** A truncated answer needs a check by a method without truncation, not only a larger truncation. A difference between twins can look right while both are wrong.

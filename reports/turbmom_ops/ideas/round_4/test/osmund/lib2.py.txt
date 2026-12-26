@@ -1,0 +1,31 @@
+import numpy as np, subprocess, os
+from net import net,TR,Bt,flip
+HERE=os.path.dirname(os.path.abspath(__file__))
+def mc(A,n,F,c,dt,time,nb,seed):
+    s='%d %d %.17g\n'%(6,4,c)+''.join('%.17g %.17g\n'%q for q in zip(n,F))+''.join('%d %d %d %.17g %.17g %.17g\n'%(*T,*a) for T,a in zip(TR,A))
+    o=subprocess.run([HERE+'/mc2',repr(dt),repr(time),str(nb),str(seed)],input=s,capture_output=True,text=True,check=True).stdout
+    d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]); assert d.shape==(nb,20) and np.isfinite(d).all()
+    return d[:,:6],d[:,6:10],d[:,16:20]          # E, direct trio products, identity trio products
+def routes(E,T,Ti,A,n,F,c,w):
+    """w: the weak swirls (the four fed F<Fmax in the table). Returns main series H and zero-mean controls Z, per batch"""
+    r=n*(E-F)
+    def G(T):
+        g=np.zeros_like(E)
+        for t,q in enumerate(TR):
+            for i in range(3): g[:,q[i]]+=c*A[t,i]*T[:,t]
+        return g
+    H=r[:,w].sum(1); Z=[H+r[:,~w].sum(1), H-G(T)[:,w].sum(1)]
+    k=np.array([c*sum(A[t,i] for i in range(3) if w[TR[t][i]]) for t in range(4)])
+    Z+= [k[t]*(T[:,t]-Ti[:,t]) for t in range(4)]
+    return H,np.array(Z)
+def reduce(H,Z):
+    """regression on the zero-mean controls; batch series whose mean is the estimate"""
+    Zc=Z-Z.mean(1,keepdims=True); s=Zc.std(1)+1e-300; Y=Zc/s[:,None]
+    b=np.linalg.lstsq(Y.T,H-H.mean(),rcond=1e-10)[0]/s
+    return H-b@Z
+def run(A,n,F,c,dt,time,nb,seed,w):
+    E,T,Ti=mc(A,n,F,c,dt,time,nb,seed); H,Z=routes(E,T,Ti,A,n,F,c,w); h=reduce(H,Z)
+    zs=Z.mean(1)/(Z.std(1)/nb**.5+1e-300)
+    return dict(h=float(h.mean()),se=float(h.std(ddof=1)/nb**.5),series=h,H=float(H.mean()),seH=float(H.std(ddof=1)/nb**.5),E=E.mean(0),seE=E.std(0,ddof=1)/nb**.5,T=T.mean(0),seT=T.std(0,ddof=1)/nb**.5,zs=zs)
+def Dof(a,b):
+    D=np.log(a['h']/b['h']); d=a['series']/a['h']-b['series']/b['h']; return float(D),float(d.std(ddof=1)/len(d)**.5)

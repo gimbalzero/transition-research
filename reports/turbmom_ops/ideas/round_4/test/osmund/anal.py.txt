@@ -1,0 +1,30 @@
+import json,os,numpy as np,csv
+rng=np.random.default_rng(0); rows=[]
+for s in range(1,41):
+    m=json.load(open('mcout/main_%02d.json'%s)); src='main'
+    o=m
+    if os.path.exists('mcout/long_%02d.json'%s): o=json.load(open('mcout/long_%02d.json'%s)); src='long'
+    r=json.load(open('out_table/base_%02d.json'%s))['res']['0.500']
+    h=os.path.exists('mcout/half_%02d.json'%s) and json.load(open('mcout/half_%02d.json'%s))
+    zD=(r['D']-o['D'])/o['seD']; zp=(r['h'][0]-o['hp'])/o['sep']; zm=(r['h'][1]-o['hm'])/o['sem']
+    rows.append(dict(net=s,table_status=r['status'],table_D=r['D'],run_D=o['D'],run_se=o['seD'],diff=r['D']-o['D'],z=zD,table_hp=r['h'][0],run_hp=o['hp'],se_hp=o['sep'],z_hp=zp,table_hm=r['h'][1],run_hm=o['hm'],se_hm=o['sem'],z_hm=zm,theta_run=o['th'],c=r['c'],D_half_step=h['D'] if h else '',se_half=h['seD'] if h else '',source=src))
+with open('../table.csv','w') as f:
+    w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader()
+    for x in rows: w.writerow({k:('%.6g'%v if isinstance(v,float) else v) for k,v in x.items()})
+def stats(D):
+    a=np.abs(D); return [(a<=.05).sum(),(a>=.2).sum(),np.median(a),np.quantile(a,.9),a.max()]
+ok=[x for x in rows if x['table_status']=='ok']
+for nm,R in (('38 settled',ok),('all 40',rows)):
+    D=np.array([x['run_D'] for x in R]); se=np.array([x['run_se'] for x in R]); S=np.array([stats(D+se*rng.standard_normal(len(D))) for _ in range(20000)])
+    print(nm,'table',stats(np.array([x['table_D'] for x in R])),'\n  run',stats(D),'\n  mc mean',S.mean(0).round(5),'sd',S.std(0).round(5))
+bad=[x for x in rows if abs(x['z'])>3]; print('D differs >3se:',len(bad),'(settled %d)'%sum(x['table_status']=='ok' for x in bad))
+for x in sorted(rows,key=lambda x:-abs(x['diff'])):
+    if abs(x['z'])>3: print(x['net'],x['table_status'],'table %.5f run %.5f se %.5f diff %+.5f z %.1f th %.4f'%(x['table_D'],x['run_D'],x['run_se'],x['diff'],x['z'],x['theta_run']))
+for t in (.001,.002,.005,.01): print('|diff|>',t,[x['net'] for x in rows if abs(x['diff'])>t and abs(x['z'])>3])
+print('crossings of 0.05 / 0.2:',[(x['net'],x['table_D'],x['run_D'],x['run_se']) for x in rows if (abs(x['table_D'])<=.05)!=(abs(x['run_D'])<=.05) or (abs(x['table_D'])>=.2)!=(abs(x['run_D'])>=.2)])
+print('near lines',[(x['net'],round(x['run_D'],4),round(x['run_se'],4)) for x in rows if min(abs(abs(x['run_D'])-.05),abs(abs(x['run_D'])-.2))<3*x['run_se']])
+hz=[x for x in rows if abs(x['z_hp'])>3 or abs(x['z_hm'])>3]; print('h differs >3se:',len(hz),'nets; entries',sum(abs(x[k])>3 for x in rows for k in ('z_hp','z_hm')))
+rel=[(x['net'],tag,round(float(x['table_h'+tag]/x['run_h'+tag]-1),4)) for x in rows for tag in 'pm' if abs(x['z_h'+tag])>3]
+print(' |rel|>0.5%:',[r for r in rel if abs(r[2])>.005]); print(' count >1%',sum(abs(r[2])>.01 for r in rel))
+print('theta range',min(x['theta_run'] for x in rows),max(x['theta_run'] for x in rows),'theta off >0.005:',[(x['net'],round(x['theta_run'],4)) for x in rows if abs(x['theta_run']-.5)>.005])
+print('largest se',sorted([(round(x['run_se'],5),x['net']) for x in rows])[-6:])

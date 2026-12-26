@@ -180,7 +180,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gawain** | judge: the route by following | - | - | done |
 | **Theodric** | judge: the larger box on its own machine | - | - | done |
 | **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | at work |
-| **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | at work |
+| **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | done |
 | **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | at work |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | at work |
