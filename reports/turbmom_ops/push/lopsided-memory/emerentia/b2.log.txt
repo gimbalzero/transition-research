@@ -1,0 +1,64 @@
+===== A 16^3, 24 dirs
+round 0.60 age 0.841 base (1,1) int U1 -0.01168 U2 0.00157 pointwise -0.0334 0.0043
+     (5, 0) int U1 -0.01309 U2 0.00248 pointwise U1 -0.0406 U2 0.0088 D5: |int diff| 0.126, int|diff| 0.126, at that age 0.205
+     (-6, 2.75) int U1 -0.00923 U2 -0.00003 pointwise U1 -0.0208 U2 -0.0036 D5: |int diff| 0.249, int|diff| 0.249, at that age 0.442
+     (-25, 7.5) int U1 -0.00256 U2 -0.00438 pointwise U1 0.0134 U2 -0.0251 D5: |int diff| 0.924, int|diff| 0.924, at that age 1.641
+round 0.45 age 1.161 base (1,1) int U1 -0.02418 U2 0.00304 pointwise -0.0434 0.0046
+     (5, 0) int U1 -0.02951 U2 0.00630 pointwise U1 -0.0615 U2 0.0151 D5: |int diff| 0.207, int|diff| 0.207, at that age 0.330
+     (-6, 2.75) int U1 -0.01486 U2 -0.00268 pointwise U1 -0.0118 U2 -0.0136 D5: |int diff| 0.449, int|diff| 0.449, at that age 0.837
+     (-25, 7.5) int U1 0.01045 U2 -0.01820 pointwise U1 0.0741 U2 -0.0633 D5: |int diff| 1.667, int|diff| 1.555, at that age 1.393
+round 0.43 age 1.208 base (1,1) int U1 -0.02624 U2 0.00325 pointwise -0.0442 0.0046
+     (5, 0) int U1 -0.03246 U2 0.00704 pointwise U1 -0.0642 U2 0.0160 D5: |int diff| 0.219, int|diff| 0.219, at that age 0.348
+     (-6, 2.75) int U1 -0.01535 U2 -0.00336 pointwise U1 -0.0092 U2 -0.0154 D5: |int diff| 0.482, int|diff| 0.482, at that age 0.907
+     (-25, 7.5) int U1 0.01420 U2 -0.02133 pointwise U1 0.0859 U2 -0.0697 D5: |int diff| 1.790, int|diff| 1.526, at that age 1.354
+round 0.30 age 1.546 base (1,1) int U1 -0.04153 U2 0.00465 pointwise -0.0449 0.0036
+     (5, 0) int U1 -0.05706 U2 0.01345 pointwise U1 -0.0802 U2 0.0217 D5: |int diff| 0.304, int|diff| 0.304, at that age 0.478
+     (-6, 2.75) int U1 -0.01435 U2 -0.01075 pointwise U1 0.0170 U2 -0.0281 D5: |int diff| 0.747, int|diff| 0.748, at that age 1.545
+     (-25, 7.5) int U1 0.05943 U2 -0.05253 pointwise U1 0.1850 U2 -0.1141 D5: |int diff| 1.463, int|diff| 1.350, at that age 1.188
+ b3: U/age^2 at .1,.2 per lam^2, extrapolated: {'0.5': (np.float64(-0.14444), np.float64(0.01579)), '0.75': (np.float64(-0.14443), np.float64(0.01578)), '1.0': (np.float64(-0.14441), np.float64(0.01576))}
+ P1 in I: one class alone, U/s at equal round memory of that class (lam*age):
+   round 0.6 [('0.5', (np.float64(0.502), -0.0207, 0.0048)), ('0.75', (np.float64(0.64), -0.0334, 0.0055)), ('1.0', (np.float64(0.736), -0.0439, 0.0049))]
+   round 0.45 [('0.5', (np.float64(0.711), -0.0301, 0.0079)), ('0.75', (np.float64(0.878), -0.0456, 0.0071)), ('1.0', (np.float64(0.991), -0.0578, 0.0046))]
+   round 0.3 [('0.5', None), ('0.75', (np.float64(1.156), -0.0513, 0.0068)), ('1.0', (np.float64(1.282), -0.0629, 0.0019))]
+ g2: free direction with M2 and M4 held (s for .5,.75,1): [-1.          0.76190476 -0.17857143]
+  round 0.60: |int z|/|int base| 0.00179 ; distance for largest |s-1| of 5, 7, 26: 0.0089 0.0125 0.0465 ; needed for 0.25: 140 Z [ 1.42191382e-05 -1.53959928e-05]
+  round 0.45: |int z|/|int base| 0.00516 ; distance for largest |s-1| of 5, 7, 26: 0.0258 0.0361 0.1342 ; needed for 0.25: 48 Z [ 8.79913325e-05 -9.03167369e-05]
+  round 0.30: |int z|/|int base| 0.01205 ; distance for largest |s-1| of 5, 7, 26: 0.0603 0.0844 0.3134 ; needed for 0.25: 21 Z [ 0.00035923 -0.00035924]
+===== B 20^3, 30 dirs
+round 0.60 age 0.841 base (1,1) int U1 -0.01169 U2 0.00160 pointwise -0.0334 0.0044
+     (5, 0) int U1 -0.01310 U2 0.00252 pointwise U1 -0.0406 U2 0.0089 D5: |int diff| 0.126, int|diff| 0.126, at that age 0.204
+     (-6, 2.75) int U1 -0.00924 U2 -0.00000 pointwise U1 -0.0209 U2 -0.0036 D5: |int diff| 0.248, int|diff| 0.248, at that age 0.441
+     (-25, 7.5) int U1 -0.00258 U2 -0.00435 pointwise U1 0.0133 U2 -0.0251 D5: |int diff| 0.922, int|diff| 0.922, at that age 1.638
+round 0.45 age 1.161 base (1,1) int U1 -0.02420 U2 0.00311 pointwise -0.0434 0.0048
+     (5, 0) int U1 -0.02952 U2 0.00638 pointwise U1 -0.0615 U2 0.0153 D5: |int diff| 0.207, int|diff| 0.207, at that age 0.330
+     (-6, 2.75) int U1 -0.01488 U2 -0.00262 pointwise U1 -0.0118 U2 -0.0135 D5: |int diff| 0.448, int|diff| 0.448, at that age 0.837
+     (-25, 7.5) int U1 0.01042 U2 -0.01816 pointwise U1 0.0742 U2 -0.0633 D5: |int diff| 1.665, int|diff| 1.556, at that age 1.394
+round 0.43 age 1.208 base (1,1) int U1 -0.02626 U2 0.00333 pointwise -0.0442 0.0047
+     (5, 0) int U1 -0.03248 U2 0.00712 pointwise U1 -0.0643 U2 0.0162 D5: |int diff| 0.219, int|diff| 0.219, at that age 0.348
+     (-6, 2.75) int U1 -0.01537 U2 -0.00330 pointwise U1 -0.0091 U2 -0.0153 D5: |int diff| 0.482, int|diff| 0.482, at that age 0.908
+     (-25, 7.5) int U1 0.01418 U2 -0.02129 pointwise U1 0.0861 U2 -0.0697 D5: |int diff| 1.789, int|diff| 1.528, at that age 1.355
+round 0.30 age 1.547 base (1,1) int U1 -0.04159 U2 0.00480 pointwise -0.0447 0.0038
+     (5, 0) int U1 -0.05719 U2 0.01364 pointwise U1 -0.0803 U2 0.0220 D5: |int diff| 0.305, int|diff| 0.305, at that age 0.480
+     (-6, 2.75) int U1 -0.01430 U2 -0.01067 pointwise U1 0.0175 U2 -0.0279 D5: |int diff| 0.749, int|diff| 0.750, at that age 1.556
+     (-25, 7.5) int U1 0.05979 U2 -0.05266 pointwise U1 0.1865 U2 -0.1141 D5: |int diff| 1.463, int|diff| 1.349, at that age 1.187
+ b3: U/age^2 at .1,.2 per lam^2, extrapolated: {'0.5': (np.float64(-0.14449), np.float64(0.0161)), '0.75': (np.float64(-0.14448), np.float64(0.01609)), '1.0': (np.float64(-0.14446), np.float64(0.01607))}
+ P1 in I: one class alone, U/s at equal round memory of that class (lam*age):
+   round 0.6 [('0.5', (np.float64(0.502), -0.0207, 0.0049)), ('0.75', (np.float64(0.64), -0.0334, 0.0056)), ('1.0', (np.float64(0.736), -0.044, 0.005))]
+   round 0.45 [('0.5', (np.float64(0.711), -0.0301, 0.008)), ('0.75', (np.float64(0.878), -0.0456, 0.0073)), ('1.0', (np.float64(0.991), -0.0578, 0.0048))]
+   round 0.3 [('0.5', None), ('0.75', (np.float64(1.156), -0.0513, 0.007)), ('1.0', (np.float64(1.282), -0.0629, 0.0021))]
+ g2: free direction with M2 and M4 held (s for .5,.75,1): [-1.          0.76190476 -0.17857143]
+  round 0.60: |int z|/|int base| 0.00178 ; distance for largest |s-1| of 5, 7, 26: 0.0089 0.0124 0.0462 ; needed for 0.25: 141 Z [ 1.41329182e-05 -1.53273189e-05]
+  round 0.45: |int z|/|int base| 0.00513 ; distance for largest |s-1| of 5, 7, 26: 0.0256 0.0359 0.1333 ; needed for 0.25: 49 Z [ 8.73284941e-05 -8.99388239e-05]
+  round 0.30: |int z|/|int base| 0.01201 ; distance for largest |s-1| of 5, 7, 26: 0.0601 0.0841 0.3123 ; needed for 0.25: 21 Z [ 0.00035785 -0.00035944]
+(0.6, (5, 0)) grids: int differ by 2.4e-03 of larger, D5 0.126 0.126
+(0.6, (-6, 2.75)) grids: int differ by 3.5e-03 of larger, D5 0.249 0.248
+(0.6, (-25, 7.5)) grids: int differ by 7.0e-03 of larger, D5 0.924 0.922
+(0.45, (5, 0)) grids: int differ by 2.6e-03 of larger, D5 0.207 0.207
+(0.45, (-6, 2.75)) grids: int differ by 4.4e-03 of larger, D5 0.449 0.448
+(0.45, (-25, 7.5)) grids: int differ by 2.3e-03 of larger, D5 1.667 1.665
+(0.43, (5, 0)) grids: int differ by 2.7e-03 of larger, D5 0.219 0.219
+(0.43, (-6, 2.75)) grids: int differ by 4.5e-03 of larger, D5 0.482 0.482
+(0.43, (-25, 7.5)) grids: int differ by 1.6e-03 of larger, D5 1.790 1.789
+(0.3, (5, 0)) grids: int differ by 3.9e-03 of larger, D5 0.304 0.305
+(0.3, (-6, 2.75)) grids: int differ by 5.1e-03 of larger, D5 0.747 0.749
+(0.3, (-25, 7.5)) grids: int differ by 4.8e-03 of larger, D5 1.463 1.463

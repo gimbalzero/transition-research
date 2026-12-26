@@ -1,0 +1,7 @@
+beta -1 energy per trio 3.2e-16 turning 6.9e-16 inflow into the empty direction 2.5157 theta range 0.5 1.52 sum X/size 3.5e-15
+beta 0 energy per trio 3.9e-16 turning 6.0e-16 inflow into the empty direction 2.0384 theta range 1.0 1.0 sum X/size 5.0e-15
+beta 0.5 energy per trio 3.6e-16 turning 6.7e-16 inflow into the empty direction 1.7998 theta range 0.74 1.25 sum X/size 5.2e-15
+beta 1 energy per trio 4.1e-16 turning 7.5e-16 inflow into the empty direction 1.5611 theta range 0.48 1.5 sum X/size 5.2e-15
+memory part prop. to beta: [1.2290338563425258e-15, 6.145169281712629e-16]  size against X 0.2726464357123886
+C8 equal energy: |X| 7.8e-16
+control, one wave of the trio given its own theta: energy per trio off by 0.23

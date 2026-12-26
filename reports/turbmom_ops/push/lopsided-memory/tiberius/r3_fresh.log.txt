@@ -1,0 +1,2 @@
+waves 16 ordered trios 24
+largest relative difference 5.6e-14; control, half the source: 0.50

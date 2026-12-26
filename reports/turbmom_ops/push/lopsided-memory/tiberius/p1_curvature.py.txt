@@ -1,0 +1,50 @@
+"""Check 1. Exact age^2 coefficient of the path response, field by field (no average over draws, no Gaussian step).
+Fields are finite sums of waves, held as {integer wave: complex 3-vector}; all products are exact (nothing cut).
+v(x,t)=u(X(t),t), dv/dt=-grad p (Euler). Kick du=a exp(ik.x) at t=0. Space mean of exp(-ik.x) d2(dv)/dt2 at t=0, across k,
+is compared with -2 sum_p (k.u_p)(k.u_p)^* (P p)(p.a)/|k+p|^2 (sum over all p, -p included)."""
+import numpy as np
+rng=np.random.default_rng(1)
+def add(*F):
+    o={}
+    for c,f in F:
+        for k,v in f.items(): o[k]=o.get(k,0)+c*v
+    return o
+def adv(a,b):            # (a.grad) b
+    o={}
+    for k,v in a.items():
+        for q,w in b.items():
+            K=tuple(np.add(k,q)); o[K]=o.get(K,0)+1j*(v@np.array(q))*w
+    return o
+def gradpart(F):         # part of F along its wave = gradient part
+    return {k:(np.array(k)*(np.array(k)@v)/(np.array(k)@np.array(k)) if any(k) else 0*v) for k,v in F.items()}
+def minus_gradp(a,b):    # -grad p of the bilinear pressure of a,b:  -grad p = gradient part of (a.grad)b
+    return gradpart(adv(a,b))
+def dudt(a,b): return add((-1,adv(a,b)),(1,minus_gradp(a,b)))
+def net(ks):
+    u={}
+    for k in ks:
+        kk=np.array(k,float); z=rng.normal(size=3)+1j*rng.normal(size=3); z*=np.exp(rng.normal())   # any size, any law
+        z=z-kk*(kk@z)/(kk@kk); u[tuple(k)]=z; u[tuple(-np.array(k))]=z.conj()
+    return u
+def carried(u):
+    w=dict(u); w[(0,0,0)]=1e2*rng.normal(size=3).astype(complex); return w
+def accel2(u,k,a):
+    d={k:a.astype(complex)}
+    ut=dudt(u,u); dt=add((1,dudt(u,d)),(1,dudt(d,u)))
+    g =add((1,minus_gradp(u,d)),(1,minus_gradp(d,u)))                    # -grad dp
+    gt=add((1,minus_gradp(ut,d)),(1,minus_gradp(d,ut)),(1,minus_gradp(u,dt)),(1,minus_gradp(dt,u)))
+    tot=add((1,gt),(1,adv(u,g)),(1,adv(d,minus_gradp(u,u))))             # d/dt along the path + dX.grad(-grad p), dX'=du
+    return tot[k]
+for name,ks in (("3 waves (one trio)",[(1,2,0),(-2,1,1),(1,-3,-1)]),
+                ("6 waves",[(1,2,0),(-2,1,1),(1,-3,-1),(0,1,2),(3,0,-1),(1,1,1)])):
+    worst=0;alt=0;carry=0
+    for draw in range(5):
+        u=net(ks)
+        for k in ((2,1,3),(1,2,0),(4,-1,1)):
+            kk=np.array(k,float);P=np.eye(3)-np.outer(kk,kk)/(kk@kk);a=P@(rng.normal(size=3)+1j*rng.normal(size=3))
+            ex=P@accel2(u,k,a); f=np.zeros(3,complex)
+            for p,v in u.items():
+                p=np.array(p,float);K=kk+p
+                if K@K>0: f-=2*abs(kk@v)**2*(P@p)*(p@a)/(K@K)
+            n=np.abs(ex).max();carry=max(carry,np.abs(P@accel2(carried(u),k,a)-ex).max()/n);worst=max(worst,np.abs(ex-f).max()/n);alt=max(alt,np.abs(ex-f/2).max()/n)
+    print(f"{name}: largest relative difference {worst:.1e};  control, formula at half size: {alt:.2f};  uniform velocity of size 100 added changes it by {carry:.1e}")

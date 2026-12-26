@@ -1,0 +1,15 @@
+"""One strength, two laws. Flow: one plane wave u = A e cos(n.x), e across n, random direction; exact steady flow, force nu u.
+P: all amplitudes equal, directions drawn with weight 1+s w.  Q: directions uniform, amplitude^2 (1+s w).  w = alpha e.S.e + beta n.S.n.
+R0,R1,<ff>,<fu>, all fixed-place two-time pairs and the round memory are equal. B shape: (0,1); A shape: (4,1) (R1 = 2A PSP + B sP)."""
+from rcore import *
+import sys
+def flow(A): return {(1,):np.array([A/2,0,0],complex),(-1,):np.array([A/2,0,0],complex)}
+for N,nt,nmu,nph in ((8,40,12,16),(12,60,16,20)):
+    e,W=sphere(nmu,nph); T=4.0; t=np.linspace(0,T,nt+1); h=.02; A2=6.
+    g=[Kick([(0,0,1)],flow(np.sqrt(A2*f)),e,N).run(T,nt) for f in (1,1+h,1-h)]; dG=(g[1]-g[2])/(2*h)
+    G0=np.einsum('d,tdii->t',W,g[0]).real/2; print("grid",N,nt,nmu,nph,"round memory",G0[::nt//8].round(3))
+    c=[Kick([(0,0,1)],flow(np.sqrt(A2*f)),e,N).coef(4) for f in (1,1+h,1-h)]; dc=(c[1]-c[2])/(2*h)
+    for nm,(al,be) in (("B shape",(0,1)),("A shape",(4,1))):
+        m=np.diag([al,0,be]).astype(float); P,Q=U(g[0],m,e,W),U(dG,m,e,W)
+        print(" ",nm,"age^2 P",U(c[0],m,e,W)[:,2].round(5),"Q",U(dc,m,e,W)[:,2].round(5)," age^4 P",U(c[0],m,e,W)[:,4].round(5),"Q",U(dc,m,e,W)[:,4].round(5))
+        for r in readings(t,G0,P,Q): print("    G0=%s age %s  P %s  Q %s  distance %s"%r if r[1] else "    not reached",r[0] if not r[1] else "")

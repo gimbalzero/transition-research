@@ -1,0 +1,35 @@
+"""Exchange at first order in age. Add to any flow u (one field, trios present) a weak field w independent of u, pair average dR on wave +-c.
+Exact change of dT_kpq/dt at order dR against sigma'(R)[dR], R = u u^H of the same field. (1),(3) of the equation page; viscosity off."""
+import numpy as np, itertools
+rng=np.random.default_rng(5)
+half=[(1,2,0),(-2,1,1),(1,-3,-1),(0,1,2),(3,0,-1),(1,1,1),(-1,-3,0),(-2,-3,-1)]; W=half+[tuple(-np.array(k)) for k in half]
+def b(k):
+    k=np.array(k,float);P=np.eye(3)-np.outer(k,k)/(k@k); return .5j*(np.einsum('b,dc->dbc',k,P)+np.einsum('c,db->dbc',k,P))
+B={k:b(k) for k in W}; tri=[(k,p,tuple(-np.add(k,p))) for k in W for p in W if tuple(-np.add(k,p)) in B]
+def rnd(ks):
+    u={}
+    for k in ks:
+        kk=np.array(k,float);z=rng.normal(size=3)+1j*rng.normal(size=3);z=z*np.exp(rng.normal());z-=kk*(kk@z)/(kk@kk);u[k]=z;u[tuple(-np.array(k))]=z.conj()
+    return u
+def ddt(u):
+    d={k:0 for k in W}
+    for k,p,q in tri: d[k]=d[k]+np.einsum('dbc,b,c->d',B[k],u[p],u[q]).conj()
+    return {k:v+np.zeros(3) for k,v in d.items()}
+def dT(u,t):
+    d=ddt(u);k,p,q=t;e=lambda x,y,z:np.einsum('a,b,c->abc',x,y,z); return e(d[k],u[p],u[q])+e(u[k],d[p],u[q])+e(u[k],u[p],d[q])
+def sig(t,R):
+    k,p,q=t;c=np.conj
+    return 2*(np.einsum('ade,bd,ce->abc',c(B[k]),R[p],R[q])+np.einsum('bde,cd,ae->abc',c(B[p]),R[q],R[k])+np.einsum('cde,ad,be->abc',c(B[q]),R[k],R[p]))
+print("waves",len(W),"ordered trios",len(tri)); worst=0;worstT=0;half_=0
+for draw in range(5):
+    u=rnd(half); R={k:np.outer(v,v.conj()) for k,v in u.items()}
+    for c in half:
+        z=rnd([c]); dR={k:0*R[k] for k in W}
+        for k in z: dR[k]=np.outer(z[k],z[k].conj())
+        for t in tri:
+            if not any(x in z for x in t): continue
+            def mean(h): return sum(dT({k:u[k]+h*(ph if k==c else np.conj(ph))*z[k] if k in z else u[k] for k in W},t) for ph in (1,1j,-1,-1j))/4-dT(u,t)
+            ex=(16*mean(1)-mean(2))/12
+            law=sig(t,{k:R[k]+dR[k] for k in W})-sig(t,R)-sig(t,dR); n=np.abs(ex).max()+1e-300
+            worst=max(worst,np.abs(ex-law).max()/n); half_=max(half_,np.abs(ex-law/2).max()/n)
+print(f"largest relative difference {worst:.1e}; control, half the source: {half_:.2f}")

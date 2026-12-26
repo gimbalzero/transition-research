@@ -1,0 +1,24 @@
+# is the age^3 term, direction by direction (full tensor), a function of the exchanges X (hence of pairs in a steady state)?
+import numpy as np, warnings; warnings.filterwarnings('ignore')
+exec(open('g1.py').read().split('# one field')[0])
+exec("def funcs"+open('g1.py').read().split('def funcs')[1].split('def c3avg')[0])
+combos=[(a,b,c,f) for a in(0,1) for b in(0,1) for c in(0,1) for f in(1,1j)]
+for shape,(p_,q_) in {'plane trio 1':((1,0,0),(0,1,1)),'trio 2':((1,1,0),(0,-1,1)),'trio 3 (unequal)':((2,1,0),(-1,0,1))}.items():
+    p=np.array(p_,float);q=np.array(q_,float);r=-(p+q);W=[p,q,r];B=[basis(v) for v in W]
+    XF=np.array([funcs([B[0][a]*f,B[1][b]+0j,B[2][c]+0j]) for a,b,c,f in combos]); U,sv,Vt=np.linalg.svd(XF.T); rank=(sv>1e-10*sv[0]).sum(); Nl=Vt[rank:]
+    for t in range(3):
+        k=rng.normal(size=3)*1.4
+        def c3(k):
+            S=Net(18,k); return np.array([(lambda c: np.r_[c.real.ravel(),c.imag.ravel()])(taylor(S,field(S,W,[B[0][a]*f,B[1][b]+0j,B[2][c]+0j]),0,3)[3]) for a,b,c,f in combos])
+        c=c3(k); 
+        # predicted from the exchange alone: G3 = -(1/6) C[dR/dt] * m ; find m
+        print(shape,'rank',rank,'k',k.round(2),'real part: size %.4f, free of exchange %.1e | imaginary part: size %.4f, free of exchange %.1e'%(np.linalg.norm(c[:,:9]),np.linalg.norm(Nl@c[:,:9]),np.linalg.norm(c[:,9:]),np.linalg.norm(Nl@c[:,9:])),flush=True)
+        # regress on C[X]: X_p tensors
+        S=Net(18,k)
+        def CX(am):
+            u=field(S,W,am); uh=F(u.astype(complex)); d,_,_=dflow(S,uh,0,None); n=k/np.linalg.norm(k); P=np.eye(3)-np.outer(n,n); o=np.zeros((3,3))
+            for v in W:
+                i=tuple(int(z) for z in v); X=np.outer(d[(slice(None),)+i],uh[(slice(None),)+i].conj())/18**6; X=X+X.conj().T
+                for s in(1,-1): o+=2*(k@X@k).real*np.outer(P@v,P@v)/((k+s*v)@(k+s*v))
+            return o
+        cx=np.array([CX([B[0][a]*f,B[1][b]+0j,B[2][c]+0j]).ravel() for a,b,c,f in combos]); m=(cx*c[:,:9]).sum()/(cx**2).sum(); print('    G3 = m*C[X], m=%.5f, residual %.1e'%(m,np.linalg.norm(c[:,:9]-m*cx)/np.linalg.norm(c[:,:9])))
