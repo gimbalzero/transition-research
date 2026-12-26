@@ -39,3 +39,8 @@ That difference doesn't exist for r and d: neither A nor B can be put into the b
 **May not be said:** "a channel at Re_tau 150"; "near the wall of a channel"; "converged"; "confirmed by C"; that C against D measures an error; which part of the form is guilty; that pair equations fail; that the form's own solution is near or far; anything on friction, slopes, other speeds, rows or other forms.
 
 **Prediction, as in the plan:** misses on Q3, r above 1.25; Q1 about even odds.
+
+## F6. Waiting for the owner (26 December, 15:25 UTC)
+**Refused:** the session's permission check (auto mode, reason given: "Sensitive Information Leakage") stopped one command that would have committed three changed program files and a status line and pushed them to this public branch, `claude/push-exact-check`, from a second checkout. Nothing was committed or pushed.
+**What the option changes:** in `src/turbmom/exact_check.py` and `tools/exact_check.py`, with a test in `tests/test_exact_check.py`, form 1c's pressure table can be kept in temporary files on disk instead of in memory; h comes out with the same bits. It is needed for box C at 64 modes (estimated at 16 GB or more, the machine has 16). I know of nothing private in it.
+Box D doesn't use it. Without an answer by 26 December, 22:00 UTC, box C isn't run (Ada).
