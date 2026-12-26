@@ -1,10 +1,10 @@
 # The sum over partner swirls, and the rounds of a steady solve (Fitzwilliam, 2026-12-26)
-Screen-grade; tested by me, independent check in section 6. No flow was solved, no number was chosen from a flow. All averages are made up. Lines fixed first: [lines.md](lines.md).
+Screen-grade; independent check in section 6, no judge. No flow was solved, no number was chosen from a flow. All averages are made up. Lines fixed first: [lines.md](lines.md).
 
 ## Answer in five lines
 1. **The sum is right to 1% (worst 0.8%, mostly 0.1 to 0.4%) with 14 waves and 28 points a direction, at 0.30 ms per pair of heights and age on one core:** 60 times faster than the old transform (24 and 100: 18.6 ms), at better accuracy.
 2. **It is in the bench** ([how](for_the_bench.md)), with the pressure fading of form 1c on the same net (0.1%).
-3. **A steady solve needs 3 to 5 evaluations from 10% off, 3 to 15 from bad starts, if only the memory is held** and gain and loss are solved for together. The usual ways need over 100 from at least one start.
+3. **A steady solve needs 3 to 5 evaluations from 10% off, 3 to 15 from bad starts, if only the memory is held** and gain and loss are solved for together. The old renewal, also with the usual accelerators, needs over 100 from at least one start.
 4. **Counted cost of form 1c at Re_tau 180: 0.6 to 15 core hours, middle 2.7** (before: 6 to 82, middle 21). The cap is the largest part again. No full solve was timed.
 5. **Not reached: Re_tau 5000,** and at 1000 one extreme average of nine stays at 1.4 to 2.8%.
 
@@ -71,8 +71,12 @@ Low, middle, high: 5, 10, 22 evaluations; light to heavy cutting. Growth between
 ## 5. What I would do next
 Time ten evaluations of form 1c in the bench on this net. Then the cap, which is the largest part again; then the fading, whose program handles one field at a time and isn't tuned.
 
-## 6. Independent check
-*(Barnaby, pending)*
+## 6. Independent check (Barnaby; own averages, own brute force, scripts in `check_barnaby/`)
+- **Sum: holds.** Seven new averages, worst third 0.02 to 0.64% (28 points), 0.71% (36). Single precision the same. The drift must be taken out: left in, 9 to 23%.
+- **Found a weak spot:** very long streaks, finer in k_x than the first wave (0.36), miss by up to 33%. Cured in k_x with 16 waves on half the scale and 32 points: 25% became 0.09% (`long_streaks.py`, my run). **The bench should use that net;** it takes 3% longer for the sum and 20% for the fading, and is right to 0.46% on my nine averages in both precisions (`advised_net.log`).
+- Narrow rings, oblique peaks and very sharp cut-offs miss by 1 to 14%. More waves are the cure there. At single late ages the miss can be larger than in the sum over ages.
+- Replays agree with the logs, but for wall times and one energy figure in single precision (0.045 for 0.044%).
+- **Rounds: the numbers are right, the comparison needs care.** Anderson and Newton were run on the old renewal. So it shows that the new renewal beats the old one and its usual accelerators, not that no other method could do it. The one-step variant is the one to quote; solving to the end failed from one start of 15.
 
 **Not checked:** real averages from a solved state; averages narrower than about a factor of two in wave number (the 24-point miss was such a case); other flows; Emmeline's program with this renewal in a real solve.
 **Files:** `src/turbmom/pair_sum.py`, `_pair_products.cpp`, `pair_sum_bench.py`, `tests/test_pair_sum.py`; here one script and log per test.

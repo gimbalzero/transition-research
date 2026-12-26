@@ -1,0 +1,7 @@
+import numpy as np
+from fast import err
+from common import *
+a,b=np.load('ref_lo.npy'),np.load('ref.npy'); k=np.sinh(np.linspace(0,np.arcsinh(50),14))
+names=[n for n in E if n!='A4 drift']
+for i,n in enumerate(names):
+    print('brute check %-14s sum %.4f%%  worst single age %.4f%%'%(n,100*max(err(a[i].sum(0),b[i].sum(0),k)),100*max(max(err(a[i,j],b[i,j],k)) for j in range(6))))

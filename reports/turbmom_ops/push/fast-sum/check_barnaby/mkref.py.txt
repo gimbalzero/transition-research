@@ -1,0 +1,11 @@
+import numpy as np, sys, time
+from common import *
+from brute import brute
+from fast import err
+from turbmom.pair_sum import Axis
+T=np.arcsinh(50.0); k=np.sinh(np.linspace(0,T,14))
+names=[n for n in E if n!='A4 drift']
+import brute as B
+npan=int(sys.argv[2]); t0=time.time()
+J=brute(names,E,AGES,npan,k)
+np.save(sys.argv[3],J); print('npan',npan,'done',time.time()-t0)

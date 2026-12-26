@@ -1,3 +1,3 @@
-How far: sum, fading, drop-in for the bench, count of rounds and cost table done; report written. An independent check is running.
-Expected end: 26 December, once that check is in; after that only help for the bench.
-Anything odd: holding F and S in a renewal crawls (1 to 7% a round), between walls as well; `renew_together` is ready for the bench.
+How far: done. Sum, fading, renewal, count of rounds, cost table, independent check.
+Expected end: reached on 26 December. What is left is help for the bench, if asked.
+Anything odd: very long streaks need the finer k_x net in `for_the_bench.md`; Re_tau 5000 isn't reached.

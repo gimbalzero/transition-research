@@ -10,7 +10,7 @@
     rounds:   gain held, loss b implicit:   error shrinks by  1 - net/gross   a round, 0.93 to 0.99
               memory held, X(r) solved:     error shrinks by  0.14 to 0.17    a round, at every speed tried
 
-**Outcome.** `HINT` until an independent check is in (`push/fast-sum/report.md`). 1% with 14 waves and 28 points, 60 times faster than before. 3 to 15 evaluations instead of over 100, on form 1c in a round field; the same gain between walls on a made-up state.
+**Outcome.** The sum: `TESTED`, no judge (`push/fast-sum/report.md`). The rounds: `HINT`; replayed in part, not repeated by a second program. 1% with 14 waves and 28 points, 60 times faster than before. 3 to 15 evaluations instead of over 100 with the old renewal, on form 1c in a round field; the same gain between walls on a made-up state.
 
 **Broke on.** Three wrong turns of mine. A net of ages too short, found only because Kaneda's constant came out wrong. A shift guessed from the averages, which read noise at early ages. Weights from normal equations, which lose half the digits exactly where gain and loss cancel.
 **Taught.**
@@ -18,5 +18,6 @@
 - Check a solver against a published constant before counting anything with it.
 - A small residual isn't a near answer when gain and loss are both large.
 - After a change to the numerics, rerun the reference too. Mine broke, and made the method look 100% wrong.
+- Ask somebody else to break it: very long streaks slipped between my waves, and no average of mine had them.
 
 **Closed.** "A sum on waves spaced by ratio needs 24 waves and 100 points." **Unsure.** The cap's kinks and a moving mean flow in the solve; Re_tau 5000.

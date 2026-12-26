@@ -1,0 +1,14 @@
+strain: sum 5979, 743; fading 8444, 4690
+S1's own      double 0.03%, single 0.03%
+slope 5/3     double 0.03%, single 0.03%
+slope 4       double 0.04%, single 0.04%
+streaks only  double 0.46%, single 0.46%
+early cut     double 0.03%, single 0.03%
+late cut      double 0.13%, single 0.13%
+peak at 3     double 0.02%, single 0.02%
+with phases   double 0.03%, single 0.03%
+wobbly        double 0.13%, single 0.13%
+worst: double 0.46%, single 0.46%
+fading net, one product, single against double, largest relative to the largest value: 2.5e-06; at each wave 1.2e-03
+{'n': 14, 'r': 28} sum 0.34 s, fading 0.69 s an age, 15 half heights
+{'n': 16, 'r': 32, 'scale': 0.5, 'n_z': 14, 'scale_z': 1.0} sum 0.35 s, fading 0.83 s an age, 15 half heights
