@@ -1,5 +1,6 @@
 # Can the scale-free wall problem be proved impossible? (Auberon, 2026-12-26)
 Unjudged. No closure solved, no slope constant computed or used. `start.md` and `derivation.md` not opened. Novelty not checked.
+**Corrected after the check** ([check.md](check.md)): in section 6, "cross-flow parts can't grow (EXACT)" is wrong, since the fading joins streaks to rolls; whether ages converge is open. F isn't guaranteed for 1c. The 1/ln term of the slope is possible, not shown. Test (9) reports a mismatch and is no demand on a closure.
 
 ## Answer
 1. **The impossibility proof does not go through.** No sign, budget or symmetry argument I found forbids a scale-free solution, for form 1c or for the class below.

@@ -1,6 +1,8 @@
 # Can the closure be solved once, far from the wall? (Theobald, 26 December)
 On paper, unjudged. No closure was solved and no kappa was printed. Labels: EXACT (follows from E1 to E3 and what is named), ASSUMPTION, ESTIMATE (power counting).
 
+**Corrected after the check** ([check.md](check.md), Philippine; its lists "may be used" and "may not be used" bind). (1) The operator of 3.1 and 3.2 is int S dtau on one leg, not int S G. The pair 1, ln y holds to first order in b, after the integral over ages. (2) b = 0 is what convergence of all partner sums demands, not a proof that no other state exists. (3) kappa *may* approach its limit as 1/ln; C1 and C2 could be zero. (4) c'(0) > 0 isn't a property of 1c: positive made-up states break it, so it is computed on each solution. (5) Whether the integral over ages converges is open. (6) "No steady state with a bare cut" means none with stress, on a table finite in y.
+
 **Answer in five lines**
 1. Yes on paper for form 1c: the scale-free problem is closed, every sum over partners converges, and kappa² = I, a pure number. Existence, uniqueness and stability are **not** shown.
 2. One thing is left open by scale-freeness alone: how hard the wall holds swirls much larger than their height (a number b per direction). Convergence forces b = 0: a wall that stops v and has no drag.

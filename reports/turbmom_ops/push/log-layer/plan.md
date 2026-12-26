@@ -29,11 +29,12 @@ B = 100, 200, 400 (V y/nu). Each with the cap; without it as a by-product, never
 - **Two starts** at B = 100: energy 3 times and 0.3 times a made-up state.
 - **Two resolutions** at each B: heights, directions and ages each finer by 1.4; I within 2%. Partner cut and bottom of the net halved, once, at B = 100 and 200: I within 1% each.
 - **Settled:** rate of change of the energy at every height below 0.5% of production, in the largest net change of any wave below 1%, two rounds running.
+- **Ages:** the net of ages 1.5 times longer, once at each B: I within 1%. If the memory of any direction doesn't fade (G R G^H at the last age above 1e-3 of its start), the solve stops: "memory doesn't end". Open on paper.
 - **Limit:** straight line in B^-0.91 and in B^-1 through B = 200 and 400; both are quoted and their mean is the number. B = 100 must lie within 5% of that line, else "no limit reached".
-- **Printed:** I, kappa, slope of <uu>, <vv>, production and loss, lowest value of R over the largest, share taken by the cap, resistance c'(0) of small swirls to a slow shear, flux of energy through heights, share of the stress by ky.
+- **Printed:** I, kappa, slope of <uu>, <vv>, production and loss, lowest value of R over the largest, share taken by the cap, resistance c'(0) of small swirls to a slow shear for u and w (if one is negative the wall condition is unstable and no word below is given), flux of energy through heights, share of the stress by ky.
 
 ## Then, only if a limit is reached: how far a real wall is from it
-A no-slip wall holds a wave with b = 1/ln(1/(p y_v)). Solve again with b = e for every wave and partners down to py = exp(-1/e), for e = 1/12 and 1/6. That gives the first term of kappa(y) = kappa [1 + C/ln(y/y_v)]. No number enters: e is the place in the layer.
+A no-slip wall holds a wave with b = 1/ln(1/(p y_v)). Solve again with b = e for every wave and partners down to py = exp(-1/e), for e = 1/12 and 1/6. That gives the first term, possibly zero, of kappa(y) = kappa [1 + C/ln(y/y_v)]. No number enters: e is the place in the layer.
 
 ## Marks (marks.md 3.1, not moved): pass 0.358 to 0.432, kill outside 0.321 to 0.469
 They were made for a channel at Re_tau 700, not for the limit. So:
@@ -42,6 +43,7 @@ They were made for a channel at Re_tau 700, not for the limit. So:
 | A check misses and stays so | "program not right" | nothing about 1c |
 | No settled state from either start in 60 evaluations | "not found" | nothing about existence |
 | Energy falls to under 1% of the start from both starts at B = 100, 200 and 400 | "dies on this mean flow" | 1c has no such state that this search finds; a reason to look for a proof |
+| "Memory doesn't end", or c'(0) < 0 | "no scale-free answer found" | where 1c stops, to be proved on paper |
 | Settled, R below -1e-3 of its largest | "settled, not possible" | 1c as programmed fails its own demand here |
 | Limit and value at e = 1/6 both in the pass line | "passes 3.1 in the limit" | an entry ticket: worth a wall solve. Not "right" |
 | Both outside the kill line, on the same side | "form 1c as written dead by 3.1" after a judge | the form, not pair averages |
