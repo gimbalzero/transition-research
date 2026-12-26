@@ -10,7 +10,7 @@
 
 A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order. So kappa may reach its limit as slowly as that.
 
-**Outcome.** The problem is closed on paper: `HINT` for the whole (two routes, one check). Memory pages: `JUDGED`, sound with limits. Report: `JUDGED`, upheld with limits (`judge/log_layer_report_audit.md`; its wordings bind). **1c was not solved, no kappa was computed:** four of the seven checks set before the solve miss. On one made-up, pushed case the rounds find a state without the cap (and return to it from 30% off) and not with it in 60 rounds; whether the cap or the dropping of negative motions does it is open.
+**Outcome.** The problem is closed on paper: `HINT` for the whole (two routes, one check). Memory pages: `JUDGED`, sound with limits. Report: `JUDGED`, upheld with limits twice, the first version and the corrected one (`judge/log_layer_report_audit.md`, `..._2.md`; their wordings bind). **1c was not solved, no kappa was computed:** four of the seven checks set before the solve miss. On one made-up, pushed case the rounds find a state without the cap and return to it from 30% off, but it holds negative averages, so it isn't a possible one; with the cap they find none in 60 rounds. Whether the cap or the dropping of negative motions does it is open.
 
 **Broke on.** My rounds held gain and loss too, against the plan I had frozen. My known state needed a push that takes energy out. My cut of slow partners pushed on uniform slips. I scored the energy check on another line than the frozen one, and blamed the cap for what our handling of negative motions may do. The judge found the last two. And a push computed while another was still switched on came out as zero: ten minutes of a forbidden solve.
 **Taught.**
@@ -19,7 +19,7 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 - Test a cut on what must cost nothing, not only on energy.
 - Before saying "it is A", check that nothing else was switched on together with A.
 - Reread the frozen plan before writing the solver, and its lines before writing the table.
-- Follow a swing as long as the plan allows before giving it a word: ours shrank for 15 rounds and then stayed.
+- Follow a swing as long as the plan allows before giving it a word: ours shrank for 15 rounds, then grew and shrank by turns to the end.
 - Let a script refuse what the plan forbids. Ours printed the zero push and ran on.
 - When two programs differ, give one step's input as a formula and compare that step alone. It took an hour and cleared three steps; the gap itself stayed.
 - Two programs that agree after slips were found by comparing them are no blind agreement. Say so.
