@@ -1,0 +1,15 @@
+commit 460297a; cmd: python tools/exact_control_run.py ON-E3 /root/exact/prod; env: OMP_NUM_THREADS=1 
+goes on from the saved state at t = 20.000
+14:15:22 ON-E3 t 21.0
+14:18:49 ON-E3 t 22.0
+14:22:08 ON-E3 t 23.0
+14:25:19 ON-E3 t 24.0
+14:28:15 ON-E3 t 25.0
+14:31:19 ON-E3 t 26.0
+14:34:16 ON-E3 t 27.0
+14:37:10 ON-E3 t 28.0
+14:40:37 ON-E3 t 29.0
+14:43:58 ON-E3 t 30.0
+row guard: clear
+end state sha256 fb63aaf6400a0e4bc9932f36ae3c6debe897732dce954208c880414952835c19
+DONE exit 0

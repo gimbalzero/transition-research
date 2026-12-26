@@ -10,6 +10,6 @@
 | E2 | lives for 20 units | 0.559 +- 0.012 | -0.0014 +- 0.0036 | -0.0023 | 3.7e-06 | 128 of 128 |
 | E3 | lives for 20 units | 0.559 +- 0.013 | -0.0003 +- 0.0024 | +0.0003 | 1.3e-04 | 128 of 128 |
 
-- **Now:** ON-E1 and ON-E2 have reached t = 30; ON-E3 was at t = 26 at 14:31 UTC. No new word, two yes/no answers.
-- **Expected end:** about 14:45 UTC on 26 December, then the final `report.md` and `book_entry.md` (drafts are up, t = 30 left open).
+- **To t = 30** ([comparison](run_logs/COMPARE30.log)): on average over the draws <uv> stayed above 10% of the wall stress to 30 units in all three runs; 128 of 128 alive in each. The lines between the runs hold. All of condition 5 is met. No new word.
+- **Done:** all runs have ended; [report](report.md) and [book entry](book_entry.md) are final. Nothing is running.
 - **Odd:** nothing.

@@ -3,9 +3,9 @@
 The exact equations on the same waves keep swirls alive for 20 units, on average over the draws; 128 of 128 alive; from this start, in this box, on this net,
 without plane-average swirl, one mean flow for 128 draws. The control hadn't died by 20 units.
 What this allows about form 1c is fixed in wording E of [the ruling](../../judge/push_bench_real_time_gate.md), and nothing is added to it here.
-To t = 30: PENDING-30
+To t = 30, no new word: on average over the draws <uv> stayed above 10% of the wall stress to 30 units in all three runs; 128 of 128 alive in each, and the runs still agree within the lines.
 
-Screen-grade. [Plan, frozen with six conditions](plan.md); [comparison](run_logs/COMPARE.log); [checks](../../../../validation/turbmom_exact_control_checks.log); [words tried](../../../../validation/turbmom_exact_control_words.log).
+Screen-grade. [Plan, frozen with six conditions](plan.md); [comparison to 20](run_logs/COMPARE.log) and [to 30](run_logs/COMPARE30.log); [checks](../../../../validation/turbmom_exact_control_checks.log); [words tried](../../../../validation/turbmom_exact_control_words.log).
 
 ## What ran
 Each draw follows the exact equations for its swirls, projected on the bench's own waves and modes (Re_tau 150, box pi x pi/2 half gaps, waves up to (7, 7), 28 and 30 fields across).
@@ -22,6 +22,13 @@ All 128 draws share one mean flow, driven by a constant force and by the stress 
 - **Other draws (E1, E3):** never above 3.6% in energy, 2.4% in the largest <uv>.
 - **Control:** E0 ends below half of the lowest of the others, as condition 3 asks. It hadn't died, so it doesn't show that swirls must die without acting on each other.
 - The slopes lie well inside the line of 0.01, but it is only about three standard errors away: E2 with two standard errors allows a fall of about 0.9% a unit.
+
+## On to t = 30 (no new word; the word at 20 stands)
+1. Largest <uv> above 10% of the wall stress from t = 10 to 30: **yes**, in all three.
+2. Lines between the runs hold at t = 20, 21, ... 30: **yes**. Energy differs by at most 2.7% (lines 7 to 13%), the largest <uv> by at most 4.1%.
+
+All three ended at t = 30, finite and within the budget line, with 128 of 128 draws alive (largest share 1.4 to 1.6%). So all of condition 5 is met: a "died" of form 1c between 20 and 30 units may be read against C-exact.
+"Lives for 30 units" may not be said. No slope was printed past 20, and E0 wasn't continued.
 
 ## What it doesn't show
 - That the state is steady, or lasts for good: the slowest viscous time is about 60 units.
@@ -43,3 +50,4 @@ All 128 draws share one mean flow, driven by a constant force and by the stress 
 ## What wasn't checked
 - No second program ran the whole job: K4 covers one draw to t = 0.1, not the average over draws or the long run.
 - No finer net, larger box or other start. The report itself hasn't been judged.
+- The code checks and the made-up words were rerun after the last run, with logs identical to the committed ones.
