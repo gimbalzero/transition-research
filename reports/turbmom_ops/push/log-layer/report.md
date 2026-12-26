@@ -24,9 +24,9 @@ Plan frozen by a judge (Octavian) with conditions C1 to C8. The program is Rosal
 | K1 | toy closure with a known answer | **holds**, two programs | 1e-5 (1%) |
 | K2a | exchange and h at chosen points | **holds on one net of 14** (y0 = 0.004, dp = 0.07), misses 3 of 30 on the nets meant for the run. Not blind: two slips were found by comparing | all 30 under 1% of the net |
 | K2b | rounds return to a known state | **MISSES with the cap** | section 3 |
-| K3 | a uniform slip does nothing | not settled: at the line | 0.08 to 0.9% by partner step (0.1%) |
+| K3 | a uniform slip does nothing | **misses with the cut** (11 to 23% left over); without it at the line | 0.08 to 0.9% by partner step (0.1%) |
 | K4 | round field far from the wall | **missed** with the net's top at 40 (loss 1.5%); with 60 gain, loss and h hold | 0.21% (1%) |
-| K5 | energy | holds with the cut (0.5%); **misses without it** (12%) | 1% of the transfer |
+| K5 | energy | holds with the cut (0.4 to 0.6%); **misses without it** (12%). So K3 and K5 were never met with one setting | 1% of the transfer |
 | K6 | must fail | fails as it must | I 28% low with u = 0; 57% and 200% left over with unequal partners |
 | K7 | memory marched with the cap | **not met yet**: two programs apart by 0 to 2.3% at age 0.5, up to 5.4% at age 1 | 1% |
 
@@ -40,7 +40,7 @@ In order, all logs in `checks/k2b_*`, all on a rough net (45 to 49 heights, 3 di
 On the channel Fitzwilliam and Barnaby do arrive with the cap at a stirred state with well-filled motions. So this is not "the cap has no steady state".
 
 ## 4. Found on the way
-- **A cut of slow partners can't keep both energy and slip** if it depends on height: on all three legs it pushes on a uniform slip (up to 0.28 of the rate 1/y at ky = 0.08, in the direction that feeds it); left out, 12% of the transfer is lost. A cut by the triangle's shape could keep both, but not with these transforms (Rosalba, reasoning).
+- **A cut of slow partners can't keep both energy and slip** if it depends on height: on all three legs it pushes on a uniform slip (up to 0.28 of the rate 1/y at ky = 0.08, in the direction that feeds it) and spoils K3; left out, 12% of the transfer is lost. A cut by the triangle's shape could keep both, but not with these transforms (Rosalba, reasoning).
 - **h can't be marched in age,** since a larger partner wave is older on its own shell. It is repeated to a fixed point: 12 times from nothing, a factor 3 each time.
 - **Cost,** coarse net for B = 100: h 81 s a repetition, cap 81 s, exchange 48 s, 7.1 GB, 4 cores. Our count in the plan had left the repetitions out.
 
