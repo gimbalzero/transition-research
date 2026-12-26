@@ -9,3 +9,4 @@
 2026-12-26T12:34:02Z t=4 of 10; running; expected end about 00:00 UTC (range 23:00 to 03:00); disk 57G free, memory 12903 MB available; nothing odd
 2026-12-26T12:48:25Z t=4.2 of 10; running; expected end about 00:00 UTC (range 23:00 to 03:00); disk 57G free, memory 12800 MB available; nothing odd
 2026-12-26T13:18:21Z machine restarted about 13:17 UTC; same command given again, resumed from the saved step at t=4.60 (commit d8bc42d, program unchanged since bde046e6); expected end about 00:15 UTC (range 23:00 to 03:00); disk 57G free, memory 14311 MB available
+2026-12-26T13:48:19Z t=4.9 of 10; running; disk 57G free, memory 12180 MB available; nothing odd since the restart
