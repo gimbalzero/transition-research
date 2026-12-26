@@ -18,7 +18,7 @@ Sizes 4, 8, 16; three ages one after the other; five seeds each, 15 cases a kind
 
 **Word:** "holds" if all five do.
 
-# Result (16:50 UTC): K1, K3 and K4 hold; K2 and K5 miss. Word: doesn't hold
+# Result (16:41 UTC): K1, K3 and K4 hold; K2 and K5 miss. Word: doesn't hold
 [Log](solver3.log), [why K2](solver3_why.log).
 
 | Kind | Found | |

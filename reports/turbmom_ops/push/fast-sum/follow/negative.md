@@ -4,7 +4,7 @@ Read from kept states on a copy, one evaluation each, no solve ([program](negati
 | Kept states | Blocks below zero, of 126 | Lowest, over the block's own largest | All negative parts, over the whole energy |
 |---|---|---|---|
 | 1 to 7 | 3 to 6 | -1e-19: **round-off** | 1e-22 |
-| 8 to 14 | 1 to 40 | down to -6e-8 | 1e-11 or less |
+| 8 to 14 | 1 to 40 | down to -4e-7; in 10 and 11 round-off only | about 1e-11 or less |
 | 15 | 24, of which 4 below -1e-6 | -0.54, wave (4, 0) | 1e-5 |
 | 16 | 19, of which 4 | **-1.7**, wave (4, 0) | 6e-6 |
 | 17 | 16, of which 4 | **-2.0**, wave (4, 0) | 7e-6 |
