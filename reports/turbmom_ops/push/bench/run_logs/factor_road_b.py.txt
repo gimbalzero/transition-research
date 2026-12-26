@@ -6,5 +6,12 @@ from concurrent.futures import ProcessPoolExecutor
 V.wall=form.channel
 if __name__=='__main__':
     p=ProcessPoolExecutor(4); f=Path('/tmp/claude-0/s/087268847700/scratchpad/smoke'); 
-    for x in list(f.glob('W*'))+list(f.glob('near_*')): x.unlink()
+    for x in list(f.glob('W*'))+list(f.glob('near_*'))+list(f.glob('T_start*')): x.unlink()
+    L=(f/'T.log').read_text()
+    (f/'T.log').write_text(L.replace('DONE exit 0\n','')) 
+    for a,b in ((5.0,.1),(2.0,.1)):
+        V.REACHED,V.SWIRLS=a,b
+        try: V.near('T',f,p)
+        except SystemExit: pass
+    V.REACHED,V.SWIRLS=2.0,.05; print('-- limits lowered to this short run: t 2, <uv> 5%')
     V.near('T',f,p); V.wall_search('T',f,p); print('-- near forced to not over'); (f/'near_T.ok').write_bytes(pickle.dumps(True)); V.wall_search('T',f,p); V.wall_search('T',f,p,second=True) if (f/'W1_T.found').exists() else print('no state kept')
