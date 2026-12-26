@@ -59,7 +59,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
 3. *Roads still open:*
    - **(a) Rings, computed.** They aren't small: for swirls of like size, in made-up round fields, rings oppose a trio's own losses and exceed them (JUDGED, `judge/round_4_rings_derivation.md`). They would have to be computed, not deduced.
-   - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known.
+   - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known. Osric is working on it, on paper.
    - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
 4. *Leaning:* open. (a) was the lean until its shortcut fell. Whatever comes next has to say how long swirls remember each other, since that is the unknown no identity has supplied.
 
