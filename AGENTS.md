@@ -25,8 +25,8 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
   the solver of record, CFL3D the second checker, and one tensor form of the rule must reproduce its 1-D answers (R11).
 - The README bar is the older in-house reading (benchmark v7) until rows are re-scored, and says so.
 
-**The equation comes first (owner, 2026-12-24).** No new simulation, scored run or other long job starts before version 2's governing equation stands on paper from
-first principles. Paper checks of about a minute go on; what was already running may finish.
+**Simulations are allowed again (owner, 2026-12-26)**, where they help to find version 2's equation: the coordinator decides which. Each has a judged plan before its production run, and none
+ever sets, chooses or adjusts a number or a form. Scored runs still wait until the equation stands on paper from first principles. Who works on what now: [push_12_26.md](reports/turbmom_ops/push_12_26.md).
 
 Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 
