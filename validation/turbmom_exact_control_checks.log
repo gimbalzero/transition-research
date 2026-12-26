@@ -10,5 +10,5 @@ K7   ok    a draw and its image turned over in y and z, 25 steps: distance below
 K8   ok    4000 draws, averages against R in units of the expected scatter: mean over waves 1.00, largest 1.05; energy of R off by below 1e-11; <uv> of the draws against the bench's stress: 1.2%
 K9   ok    stopped after 9 of 20 steps and resumed: end state and track bit-identical: True
 K10  ok    energy budget over the work of the driving, two time units: -1.8e-06 -4.8e-07
-K11  ok    words on 10 made-up tracks: all as they should be
+K11  ok    words on 11 made-up tracks: all as they should be
 ALL CHECKS PASS

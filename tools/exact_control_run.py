@@ -72,8 +72,7 @@ def word(q, bulk, miss, end=END):
     if uv[t >= t[-1] - 10 - 1e-9].min() > 0.1:
         if max(map(abs, sl)) < 0.01:
             return "lives for 20 units", sl
-        out = [x for x in sl if abs(x) >= 0.01]
-        return "still fading" if max(out, key=abs) < 0 else "still growing", sl
+        return "still fading" if min(sl) <= -0.01 else "still growing", sl
     return "no answer", sl
 
 

@@ -219,7 +219,8 @@ cases = [("level with swings", made(3 * wave, 0.6 * wave), flat, "lives for 20 u
          ("grows 3.5% a unit", made(3 * np.exp(0.035 * t), 0.4 * np.exp(0.035 * t)), flat, "still growing"), ("dies", made(6 * np.exp(-0.8 * t), np.exp(-0.8 * t)), flat, "died"),
          ("weak stress", made(3 * wave, 0.05 * wave), flat, "no answer"), ("budget", made(3 * wave, 0.6 * wave), np.r_[0.0, 0.011, np.zeros(18)], "didn't count"),
          ("not a number", made(np.where(t > 12, np.nan, 3.0), 0.6 * wave), flat, "didn't count"), ("at rest", made(3 + 0 * t, 0.6 + 0 * t), flat, "came to rest"),
-         ("blows up", made(np.where(t > 12, 2e4, 3.0), 0.6 * wave), flat, "blew up"), ("energy level, stress falls", made(3 * wave, 0.9 * np.exp(-0.05 * t)), flat, "still fading")]
+         ("blows up", made(np.where(t > 12, 2e4, 3.0), 0.6 * wave), flat, "blew up"), ("energy level, stress falls", made(3 * wave, 0.9 * np.exp(-0.05 * t)), flat, "still fading"),
+         ("one falls slower than the other grows", made(3 * np.exp(0.05 * t), 0.6 * np.exp(-0.02 * t)), flat, "still fading")]
 got = [(n, word(q, 1.0 + 0 * t, b)[0], w) for n, q, b, w in cases]
 line("K11", "words on %d made-up tracks: %s" % (len(got), "all as they should be" if all(a == w for _, a, w in got) else [g for g in got if g[1] != g[2]]), all(a == w for _, a, w in got))
 print("ALL CHECKS PASS" if not BAD else "MISSED: " + " ".join(BAD))
