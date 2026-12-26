@@ -1,1 +1,1 @@
-2026-12-26T10:08:14Z running, started 10:06 UTC; near t 0.2 of 5; expected end about 11:40 UTC (page estimate); nothing odd
+2026-12-26T10:36:42Z running; t 1.78 of 5 at 10:36 UTC; expected end about 11:45 UTC; nothing odd
