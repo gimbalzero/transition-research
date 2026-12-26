@@ -709,3 +709,10 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 
 **Closed.** Nothing about 1c. The cut q(py) q(py') on all three legs as harmless. **Unsure.** Whether a scale-free state of 1c exists; whether its memory ends; the 1/ln term; whether the cap or the dropping of negative motions makes the search hard; what leaks when there is no cut.
 **Files.** `push/log-layer/` (report, notes, plan, derivation, nogo, check, ages, drain, program, settings, checks/, second_hand/).
+
+## 12-26, form 1c's exchange on the true averages of a small wall-bounded flow (Aurelio; second program Benedetta; judges Alaric, Thibault)
+**Question.** Before anybody pays for a wall solve: does form 1c hand energy between swirls as the exact equations do, when it is given a flow's true averages?
+**Reasoning.** In a steady flow N = -(L R + R L^H). An exact simulation gives R, U and, from its triple products, N itself. Put R and U into the form's N and compare: r = sum(N_f N_x)/sum(N_x^2), d = sum|N_f - N_x|/sum|N_x|, by wave (Q1), by wave and height (Q2), and for what feeds -uv (Q3). Lines fixed beforehand: r in 0.8 to 1.25, d at most 0.25.
+**Outcome.** `JUDGED`, with limits, provisional, about the flow in box D only: Q1 misses (d), Q2 misses (r and d), Q3 not shown wrong, on its line. The written prediction was the other way round: Q3 was expected to miss with r above 1.25.
+**What broke.** Not known which part. The cap is active there, but no run without it exists; fading, births and the closing of trios aren't separated either.
+**Taught.** A form can be near on what feeds the momentum and off on how energy is shared between sizes, so a test on momentum alone would have said too little. The exact side must be taken with and without the wobble of the plane average: it moves d by 0.06 to 0.09, as much as the interval. Without a second form on the same flow there is no scale for "how bad". Print the numbers with their words, and say when your own prediction failed.

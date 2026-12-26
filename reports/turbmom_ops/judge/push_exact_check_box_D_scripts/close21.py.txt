@@ -1,0 +1,15 @@
+import sys,os; os.environ['OPENBLAS_NUM_THREADS']='1'; sys.path.insert(0,sys.argv[1]+'/t/src')
+import numpy as np
+from turbmom import exact_check as ec
+from turbmom.chdns import Channel as Sim
+P=lambda y:15*(1-y**4)
+rng=np.random.default_rng(1); x=rng.uniform(-.05,.05,(200000,20)).sum(1); print('rounding of 20 cells: sd %.3f, share beyond 0.5: %.5f'%(x.std(),(abs(x)>=.45).mean()))
+for p in (1.,):
+  sim=Sim(150.,np.pi,np.pi/2,21,21,80); sim.set_mean(P)
+  for Nv in (48,):
+    r=np.random.default_rng(3); c2=ec.bench_for(sim,Nv,3,single=False,pressure=False); s2=ec.Sampler(sim,c2); tot={}
+    for i in range(2):
+        for c in (sim.a,sim.b):
+            z=r.standard_normal((*c.shape,2))@np.array([1,1j]); c[:]=5*z/(1+np.arange(len(c)))[:,None,None]**p/(1+sim.k2); c[:,0,0]=0; K=sim.Kz; c[:,-K:,0]=np.conj(c[:,1:K+1,0][:,::-1])
+        s2.add(tot)
+    t=ec.tables(c2,tot['N'])[0]; b=ec.banded(c2,t); print("K 21 fall",p,'modes',Nv,'sum/sizes %.5f'%(t.sum()/abs(b).sum()))
