@@ -1,3 +1,3 @@
-**How far:** 26 December, 05:30 UTC: reply in (`florian/reply.md`): all forms withdrawn, no repair handed in. Thirteen exact or tested statements go to a judge now (`for_the_judge.md`).
-**Expected end:** judge about 07:00; report and lab book entry before 08:00 UTC on 26 December.
-**Odd:** nothing new.
+**How far:** done, 26 December. Answer, ruling and lab book entry are in: `report.md`, `book_entry.md`, `judge/neighbouring_bursts_derivation.md`.
+**Expected end:** ended. No equation; the idea is parked, with the one thing named that would reopen it.
+**Odd:** four of the thirteen statements needed another wording than the item had; use the judge's.
