@@ -1,0 +1,10 @@
+First run of the test (07:24 to 07:34 UTC), before the energy of held motions was printed. Being repeated; the repeat goes to validation/ with its script.
+one loss rate, start energy 6: 800 rounds, rate 2e-06, mean flow's own residual 1e-04; rounds in which a motion was held 1, held in the last 0
+T1  bulk velocity, energy, largest <uv> against the bench: within the line 1e-03  (7.73e-05, 1.75e-06, 8.67e-05)
+one loss rate, start energy 60: 800 rounds, rate 2e-06, mean flow's own residual 1e-04; rounds in which a motion was held 0, held in the last 0
+T1  bulk velocity, energy, largest <uv> against the bench: within the line 1e-03  (7.04e-05, 1.59e-06, 7.89e-05)
+form 1c, start energy 6: 800 rounds, rate 6e-06, mean flow's own residual 1e-04; rounds in which a motion was held 800, held in the last 3
+T2  bulk velocity, energy, largest <uv> against the bench: within the line 1e-03  (7.41e-05, 2.28e-07, 8.87e-05)
+form 1c, start energy 60: 800 rounds, rate 6e-06, mean flow's own residual 1e-04; rounds in which a motion was held 800, held in the last 3
+T2  bulk velocity, energy, largest <uv> against the bench: within the line 1e-03  (6.76e-05, 1.54e-07, 8.27e-05)
+T3  lowest average in any round, below zero over the largest: within the line 1e-12

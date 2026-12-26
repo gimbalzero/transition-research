@@ -29,7 +29,7 @@ def walk(job):
         held += m["held"] > 0
         if m["rate"] < 1e-6 and m["own_momentum"] < 1e-6:
             break
-    return dict(n=run.st["n"], rate=m["rate"], own=m["own_momentum"], held=held, last=m["held"], low=run.st["floor_of_all"], at=run.st["track"][-1])
+    return dict(n=run.st["n"], rate=m["rate"], own=m["own_momentum"], held=held, last=m["held"], added=m["held_energy"] / m["energy"], low=run.st["floor_of_all"], at=run.st["track"][-1])
 
 
 if __name__ == "__main__":
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     for (name, energy), o in zip(jobs, got):
         with guard.solve("plane", Re_tau=20) as s:
             s.result(Re_tau=20, Re_b=20 * o["at"][0])
-        print("%s, start energy %g: %d rounds, rate %.0e, mean flow's own residual %.0e; rounds in which a motion was held %d, held in the last %d" % (name, energy, o["n"], o["rate"], o["own"], o["held"], o["last"]))
+        print("%s, start energy %g: %d rounds, rate %.0e, mean flow's own residual %.0e; rounds in which a motion was held %d, held in the last %d, their energy over the total %.0e" % (name, energy, o["n"], o["rate"], o["own"], o["held"], o["last"], o["added"]))
         line("T1" if name == "one loss rate" else "T2", "bulk velocity, energy, largest <uv> against the bench", [abs(x / ref[name][k] - 1) for x, k in zip(o["at"], ("bulk", "energy", "uv"))], 1e-3, True)
     line("T3", "lowest average in any round, below zero over the largest", [max(0.0, -o["low"]) for o in got], 1e-12)
     guard.close()
