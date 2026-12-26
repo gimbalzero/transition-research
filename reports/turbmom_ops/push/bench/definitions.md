@@ -21,3 +21,5 @@ Words and formulas only; no number from a run. Below, K is the largest wave inde
 1. "A loss of 5" was read as 5 in the energy; it is 5 in the amplitude, 10 in the energy.
 2. "7 x 7 waves" was read as 7 indices; they are 0 to 7.
 3. Energy was read without the factor 1/2.
+
+**How independent this leaves the second program.** The pages were silent on these points, so the answers of 26 December (Q0 to Q10, and the stirring) say what my program does, in words; I had checked them against it. On net, span, start, border and stirring the two programs therefore agree by agreement, not by two derivations. The equations themselves (exchange, fading, cap, time weights) Anatole takes from the pages. From 10:12 UTC on I answer from the pages only (Ada) and mend the page where it was unclear.
