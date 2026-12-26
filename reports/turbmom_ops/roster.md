@@ -212,7 +212,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thibault** | judge: the exact check's words on box D | neutral | | done |
 | **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | at work |
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
-| **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | at work |
+| **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
