@@ -730,3 +730,10 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 **Outcome.** D made again from nothing on another machine: bit for bit the same. C: `JUDGED`, with limits, provisional: Q1 and Q2 miss, Q3 not shown wrong, d inside its line also with the wobble counted. The written prediction (Q3 misses) failed here too. In both flows, each against its own exact exchange, the form takes more from the streaks and gives more to the longest swirls at y+ 10 to 30.
 **What broke.** Not known which part of the form. The run without the cap, on D, is under way.
 **Taught.** The fault that shows in two flows is in how energy is shared between sizes near the wall, not in what feeds the momentum. A possible misreading of form 1c shared by both programs is still open: a second program written from the first author's page doesn't exclude it.
+
+## 12-26, is the programmed equation the derived one? (judge Kunigunde)
+**Question.** All programs of form 1c agree, but each was written from pages by the people who programmed it first. Did all share one misreading?
+**Reasoning.** Write the equation from the derivation alone, with a time stamp, build a small program from that sheet, and only then open pages and programs. Compare term by term on made-up averages; see how far rival readings (h doubled, halved, partners fading in full, no cap) lie.
+**Outcome.** `JUDGED`: the same equation with declared choices. Linear motion, exchange and h agree to rounding, the cap's survivors to 1e-8, the whole N to a step error that falls as the square. Rival readings lie at least ten times further off. One misprint (k+p for k-p) stood on two pages and never reached a program.
+**What broke.** Nothing.
+**Taught.** Agreement between programs is worth as much as the distance between their sources. With the cap busy, doubling the fading changes N by only 1%, on that small made-up case, while leaving the cap out changes it by 41 to 48%: where the cap is busy it can hide a wrong fading, so test the fading where the cap is idle.

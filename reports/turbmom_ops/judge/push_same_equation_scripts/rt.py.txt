@@ -1,0 +1,33 @@
+import sys; sys.argv=['x','038a5f57','6','40','8','3']
+exec(open('/tmp/claude-0/s/755704392552/scratchpad/kunigunde.FaNEJU/test.py').read().split("if __name__")[0])
+from turbmom import v2_bench_run as Go, v2_bench_cap as VC
+print('--- real time pieces, made-up averages now (R) and at birth (Rold), nothing advanced')
+Rn=R; births=[Rold,.5*(Rold+R),1.4*Rold]; n=3; dt=.02
+hs=Go.fades(ch,Rn,dt*np.arange(n+1))
+A={q:np.eye(len(Rm[q]))+0j for q in Rm}; J={q:0*A[q] for q in Rm}; hh=o.h(J); sub=16; miss=0
+for j in range(n):
+    for i in range(sub):
+        d=dt/sub; f=lambda A,h:{q:-.5*(h[q]+o.V[q])@A[q] for q in A}; pw=lambda A:{q:A[q]@Rm[q]@H(A[q]) for q in A}
+        k1=f(A,hh);a0=pw(A);h1=o.h({q:J[q]+d*a0[q] for q in A});k2=f({q:A[q]+d*k1[q] for q in A},h1)
+        A={q:A[q]+d/2*(k1[q]+k2[q]) for q in A};a1=pw(A);J={q:J[q]+d/2*(a0[q]+a1[q]) for q in A};hh=o.h(J)
+        if i==sub//2-1: print('fading h at age %.2f, real-time program against own: %.1e'%(dt*(j+.5),rel(mine(hs[j]),hh)))
+for tight in (False,True):
+    if tight: VC.one=Go.cap_tight
+    for border in (1e-6,1e-3):
+        c=VC.Cap(Rn,border); G2=[c(expm_g,b) for expm_g,b in [(np.array([[expm(dt*(j+1)*(L[s,i]-hs[0][s,i])) if i else 0*L[0,0] for i in range(ch.nw)] for s in (0,1)]),b) for j,b in enumerate(births)]]
+        for j,b in enumerate(births):
+            bm=mine(b); g0=mine(np.array([[expm(dt*(j+1)*(L[s,i]-hs[0][s,i])) if i else 0*L[0,0] for i in range(ch.nw)] for s in (0,1)])); gp=mine(G2[j]); out={}; lo=0; top=0; kept=99
+            for q in Rm:
+                if q>(0,0):
+                    M,a,p,t=capb(g0[q]@bm[q]@H(g0[q]),Rm[q],border,q); out[q]=M@g0[q]; lo=min(lo,a,-p); top=max(top,t)
+            print('cap with R at birth, border %.0e, %s solver, age %d: M G %.1e (own miss %.0e, S/R before %.2f)'%(border,'real-time' if tight else 'steady',j+1,max(np.abs(out[q]-gp[q]).max() for q in out),lo,top),flush=True)
+        if tight:
+            m=B.March(ch,Um,Rn,dt,3,fading=0,cap=lambda R:VC.Cap(R,border),G=G2,old=births)
+            X=mine(m.exchange(Rn,m.G,m.old)); acc={q:0 for q in Rm}; g=[{q:birth(Rm[q],border) for q in Rm}]+[mine(a) for a in G2]
+            for wt,a,b in zip((.5,1,1,.5),g,[Rn]+births):
+                y=o.Y(a,mine(b)); acc={q:acc[q]+dt*wt*(y[q]+H(y[q])) for q in acc}
+            print('exchange X of the real-time program from these births, border %.0e: %.1e'%(border,rel(X,acc)))
+            g[0]={q:np.eye(len(Rm[q]))+0j for q in Rm}; ac={q:0 for q in Rm}
+            for wt,a,b in zip((.5,1,1,.5),g,[Rn]+births):
+                y=o.Y(a,mine(b)); ac={q:ac[q]+dt*wt*(y[q]+H(y[q])) for q in ac}
+            print('  same with the birth whole (source G=1) instead of projector: X differs by %.1e'%rel(ac,acc))

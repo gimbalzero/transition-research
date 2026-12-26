@@ -1,0 +1,31 @@
+Sat Dec 26 22:01:11 UTC 2026
+FORM 1c BETWEEN TWO WALLS, worked out from equation.md, walls.md, page.md (1c), judge page only.
+Nothing under (a) or (b) opened yet.
+N  u = sum_k u_k(y) e^{i(kx x+kz z)}, sum over ALL waves, <uu> = sum_k R_k. Inner product <a,c>=int a^H c dy.
+   R_k(y,y')=<u_k(y)u_k(y')^H>. R_-k = conj R_k; same conj for G,S,M,h,C. (Reflections in z or y: not in source
+   except that a plain channel is even about its middle.)
+1  dR_k/dt = L_k R_k + R_k L_k^H + Y_k + Y_k^H. L full: -U ikx u - U' v e_x, nu Lap (FULL nu), pressure, projection.
+2  B(a,c) = -(1/2)P[(a.grad)c+(c.grad)a]. Force on k: sum over ordered (p,q), p+q=k, of B(u_p,u_q).
+   With C(t,t')=G R(t'):
+   Y_k(t) = int dt' { GAIN: 2 sum_{ordered p+q=k} <B(a_p,c_q) B(a'_p,c'_q)^H>, legs C_p(t,t'), C_q(t,t'), then G_k^H
+                      LOSS: 4 sum_{ordered}  B(a_p , G_q B(a'_-p , .)) with C_p; acting on C_k(t,t')^H ...}
+   Check of factors: T source 2 conj b_k R_p R_q (one per ordered pair is counted twice, already in the 2).
+   Gain in Y: sum_ordered b * 2 b* R R; Y+Y^H gives 4 sum_ordered |b_sym|^2 R R int GGG. b has the 1/2 inside.
+   Energy: sum_k tr(Y+Y^H)=0 at each age separately, ANY G, R(t').
+   G acts on all three legs; the same G (with M) everywhere. Births: with R at t' ; T=0 at the start.
+3  dG/dt=[L - h(tau) - m]G, G(birth)=P(=1 on basis). FULL h on amplitude, projected both sides, shear IS in L here.
+4  <v,h_k(tau)v> = (1/2) sum_{all p} int_0^tau dr < || grad Q(2 d_i a_j d_j v_i) ||^2 >, a = A_p(r)a_p, cov R_p(t) present.
+   Pressure wave k+p; Q inverse Laplacian, zero normal gradient; all three gradient components; energy norm.
+   Reduces without walls to 2 sum k.[int A R A^H]k pp^T/|k+p|^2 : 2 i q (k.a)(p.v)/q^2 squared =4, times 1/2 = 2. OK.
+   dA_p/dr = -(1/2)[h_p(r) + nu(-Lap, no slip, projected)]A_p : HALF h and HALF viscosity, so A R A^H decays at h+nu p^2.
+   No shear, no pressure of the shear, no cap in A. r-ages same grid as tau. Loop: h(tau) needs A to tau, A needs h below r.
+   p=-k included ("sum over p"), pressure wave 0 then only d/dy.
+5  Cap: S=G R(t')G^H <= R(t) for all t,t'. M least of tr(SM)+tr(R M^-1), 0<M<=1, energy norm; G->MG, S->MSM, C->MC;
+   at every moment, stays done; each wave and age alone, no sum over ages; conj for -k; not in h, not in A. M=1 if S<=R.
+   Order: cap with R(t), then X with it, h from present R, then step. T leg k,p,q: all three.
+6  Empty: exact R f=0 => M f=0. In a program motions below border left out of R, S and T alike; answer must not move with
+   the border. Leaving out = projector on every leg, response legs too. Source silent on re-entry of a motion filled later,
+   and whether h must be cut on empties.
+7  Mean flow: nu U' - <uv> = total stress, U unknown. Fluctuating plane average (wave 0,0) : NOT SAID. Finite wave net: not said.
+Places a misreading would change fading: half/full on nu in A; h or h/2 in G; k+p; Q Neumann; factor 1/2 & 2; A with/without shear.
+Sat Dec 26 22:01:11 UTC 2026
