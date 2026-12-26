@@ -1,0 +1,6 @@
+from tab import *; R=load('squares','dia','mc'); show(R,['mc','Edw','DIA','fixed','cut3','cut4'])
+# A0 control: ring term with its sign turned gives ratio -1 on every net; second program (linear, 0.01 scale) on all 60
+B=Basis(10); q=[]
+for s in range(2001,2061):
+    As,n,F,o=six(s); c=.01*o['c0']; h=[(n*(B.solve(x,n,F,c,F,tol=1e-14)[0]-F))[F<1].sum() for x in As]; q.append(np.log(h[0]/h[1])/c/c/X['weak'][str(s)]['d_over_c2'])
+q=np.array(q); print('A0 hold: linear program at 0.01 over algebra, 60 nets: %.4f to %.4f; within 5%%: %d. A0 fail: turned sign gives -1 on all 60 by construction'%(q.min(),q.max(),(abs(q-1)<.05).sum()))

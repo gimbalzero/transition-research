@@ -1,0 +1,31 @@
+# F1's impossible four-swirl averages in the steady state, by the author's script: Q² against <x_j²x_k²><x_l²x_m²>. extra argument: also the marked nets
+import cordula_forms as cf; from b1 import *; from setup import six,TR as TR6,X
+import sys
+def margin(form,A,trs,n,F,c):
+    nt=cf.Net(A,trs); f=dict(F1=cf.solve_F1,F3=cf.solve_F3)[form]; E,T,i=f(A,trs,n,F,c,nt)
+    if not i['ok']: return None
+    P,al,be,W,b,N4=nt.WbN(E,n); r=T/np.sqrt(P); lam=np.zeros(nt.nk)
+    if form=='F3':
+        N=Net(A,trs,n,F); N.T(E,c,'F3'); d={k:l for k,l in zip(N.K,N.lam)}; lam=np.array([d[tuple(k)] for k in nt.states])
+    z=c*((-W+b/2)@r)/(N4+lam); d={tuple(k):v for k,v in zip(nt.states,z)}; q=lambda j,k:1+2*d.get(tuple(sorted((j,j,k,k))),0.); m=[1.,1.,1.]
+    for k,v in d.items():
+        s=sorted(set(k))
+        if len(s)==2: m[0]=min(m[0],1+2*v)
+        if len(s)==4:
+            for a,b_ in (((0,1),(2,3)),((0,2),(1,3)),((0,3),(1,2))): m[2]=min(m[2],q(s[a[0]],s[a[1]])*q(s[b_[0]],s[b_[1]])-v*v)
+    for t,S in enumerate(trs):
+        for a,b_ in ((0,1),(0,2),(1,2)): m[1]=min(m[1],q(S[a],S[b_])-r[t]**2)
+    return np.round(m,4)
+if __name__=='__main__':
+    form=sys.argv[1]; R=json.load(open('res/b1_%s.json'%form)); q=sorted([(o['fourth_end'][2],i,lg) for i,lg,o in R if o['steady'] and o.get('fourth_end')])[:6]
+    for v,i,lg in q:
+        a=case(i,lg)
+        if (a[3]>0).all(): print(form,'case',i,lg,'mine at the end of the run %.4f'%v,'author script, steady, three margins',margin(form,*a[:5]),flush=True)
+    w=[]
+    for s in range(2001,2061):
+        As,n,F,o=six(s)
+        for g in ('0.500','0.333'):
+            c=o['res'][g].get('c')
+            if c:
+                for A in As: w.append(margin(form,A,TR6,n,F,c))
+    w=[x for x in w if x is not None]; print(form,'marked nets, theta 1/2 and 1/3:',len(w),'answers; impossible:',(np.array(w)<-1e-8).sum(0),'lowest margins',np.min(w,0))

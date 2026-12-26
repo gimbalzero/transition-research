@@ -1,0 +1,2 @@
+fixed tries 2200 steady 1484 smallest E/total 0.0e+00 smallest E over its floor or start 4.48e-01 worst floor -2.2387228597257973e-08 not finished (40000 calls) 197 violations {}
+  walks 20 violations [] lowest ratio 1.65e-01

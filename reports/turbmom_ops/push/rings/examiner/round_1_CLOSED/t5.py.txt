@@ -1,0 +1,13 @@
+import signal,time; from b1 import *
+class TO(Exception): pass
+def h(*a): raise TO()
+signal.signal(signal.SIGALRM,h)
+for form in ('fixed','F1','F2','F3'):
+    tt=[]
+    for i in range(14):
+        a=case(i); t=time.time(); signal.alarm(4)
+        try: o=go(form,*a); st=''
+        except TO: st='SLOW c=%.0f n=%s F=%s E0=%s'%(a[4],np.round(a[2],3),a[3],np.round(a[5],3))
+        signal.alarm(0); tt.append(time.time()-t)
+        if st: print(form,i,st)
+    print(form,np.round(tt,2),flush=True)
