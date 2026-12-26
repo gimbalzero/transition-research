@@ -1,1 +1,1 @@
-2026-12-26 08:12 UTC. Cdead ended (see Cdead.log, WORD line). RT1 not started yet; starts after this push, expected end about 6 h later. PYTHONUNBUFFERED=1 set for live logs; otherwise the commands of real_time.md section 6.
+2026-12-26 08:13 UTC. RT1 running, reached t = 0.3 of 20; expected end about 14:15 UTC (rough, step cost grows with ages). Nothing odd seen. Code is commit c2c689e; the log header names 9cfa4c5, which only adds Cdead's run_logs. PYTHONUNBUFFERED=1 set for live logs.
