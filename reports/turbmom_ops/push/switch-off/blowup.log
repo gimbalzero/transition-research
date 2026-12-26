@@ -18,3 +18,6 @@ commit 924d9dd; cmd: python blowup.py all /root/switch_second; env: OMP_NUM_THRE
 15:53 SWx_0 both (step 0.0015, heights 97): lived, unit 24, energy not accounted for: total -0.03%, worst unit +0.16%: holds
 15:53 SWx_0: lived 24 units only with both a smaller step and more heights; long run with: both
 15:53 == long runs, 95 units (B3) ==
+17:32 SWx_0 both: lived, unit 95, energy not accounted for: total -0.03%, worst unit +0.16%: may be shown
+17:32 ended
+DONE exit 0
