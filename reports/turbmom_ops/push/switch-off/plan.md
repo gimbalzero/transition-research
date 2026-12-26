@@ -82,3 +82,14 @@ Averages are fixed; nothing is extended after a look. "Died" (swirl energy under
 **E5** (added to section 3): "Friction, bulk speed and U+ may be printed for the base run, after the row guard has been asked with the bulk number that came out. For weighted runs they are printed only as a ratio to the base, labelled 'not a true flow'. No number from these runs, true or weighted, enters, sets, checks or chooses an equation."
 
 **Blow-ups and energy of the removal runs, and controls that fail:** ruled on 26 December by a second judge (Eluned), B1 to B5 in [blowup.md](blowup.md), in force with the plan. E1 to E5 are unchanged.
+
+# Wording limits taken over from another ruling (Calliope, 26 December, about 17:35 UTC, before any run of grid B was read; grid A had been read)
+**Why.** Bertrand's smallest box D (471 x 236 wall units) differs from the large box more than its plan said: rms v and w at y+ 5 are 17% and 14% too weak. Alaric's R5 (`judge/push_truth_library_CD_release.md`, 96d8a48) rules how a switch-off
+experiment made *in D* may be worded. **These runs use neither D nor C:** the box is 565 x 339, between D and C (942 x 471), on other grids and with another program. So R5 isn't in force here word for word, and D's 17% says nothing
+measured about this flow. Its reasons hold for any small box, so I take over its limits. No run, mark, line, order or E and B condition changes; these limits only take words away. My own reading, not a judge's.
+- **L1, beside every result:** "In the flow in this box (565 x 339 wall units, Re_tau 150). Long motions are held by the box, and swirls near its wall may be weaker or stronger than in a larger box; how much isn't measured. Whether the response is the same in a larger box isn't known."
+- **L2, not allowed:** "in wall turbulence", "near a wall", "in a channel"; a ranking of classes beyond this box; any distance between boxes used as an error bar, or as a reason to drop or keep a result. The mark "shapes the flow near the wall"
+  is therefore printed in the report as "shapes U' between y+ 5 and 100 in this box". Its test is unchanged.
+- **L3, ratios:** a weighted or removal run is told only as a ratio to this box's own base on the same grid (or, for G, the x 1.3 run to the x 0.7 run), with the error bars of both runs in the ratio. A removal curve without such a bar isn't quoted.
+- **L4:** the longer-box control (SS and SWx only) is a second flow set beside the first. Agreement isn't proof for a larger box.
+- The base check against the large box ([log](base_check.log)) covers the mean velocity from y+ 30 to 60 only. It says nothing on swirl strength at the wall and doesn't lift L1.
