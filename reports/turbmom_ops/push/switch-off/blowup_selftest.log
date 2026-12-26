@@ -1,6 +1,20 @@
-base       frozen   step 0.003 heights 73: lived, 2.01 units; energy from nowhere 0.13% of the force's work
-base       half     step 0.0015 heights 73: lived, 2.01 units; energy from nowhere 0.01% of the force's work
-base       quarter  step 0.00075 heights 73: lived, 2.01 units; energy from nowhere 0.03% of the force's work
-base       heights  step 0.003 heights 97: lived, 2.01 units; energy from nowhere 0.16% of the force's work
-base       both     step 0.0015 heights 97: lived, 2.01 units; energy from nowhere 0.02% of the force's work
-1.6 min
+X---- planned 12: no setting held; no answer; long None ok
+XLL-L planned 12: lived 24 units with a smaller step; long half ok
+X-L-- planned 12: lived 24 units with a smaller step; long quarter ok
+X--LL planned 12: lived 24 units with more heights; long heights ok
+XLLLL planned 12: lived 24 units with either a smaller step or more heights; long heights ok
+X---L planned 12: lived 24 units only with both a smaller step and more heights; long both ok
+XL--L planned 12: no clear pattern; no answer; long None ok
+X--L- planned 12: no clear pattern; no answer; long None ok
+XLL-- planned 12: no clear pattern; no answer; long None ok
+LLLLL planned 12: not repeated by the same settings; no answer; long None ok
+XLLLL planned 11: not repeated by the same settings; no answer; long None ok
+BLLLL planned None: lived 24 units with either a smaller step or more heights; long heights ok
+BB--- planned None: no setting held; no answer; long None ok
+a burst shows in one unit, not in the total; no figure before one unit: ok
+true flow, 2 units, frozen: lived, energy not accounted for: total -0.13%, worst unit -0.15% ok
+true flow, 2 units, half: lived, energy not accounted for: total +0.01%, worst unit +0.01% ok
+true flow, 2 units, quarter: lived, energy not accounted for: total +0.03%, worst unit +0.03% ok
+true flow, 2 units, heights: lived, energy not accounted for: total -0.16%, worst unit -0.17% ok
+true flow, 2 units, both: lived, energy not accounted for: total -0.02%, worst unit -0.03% ok
+ALL PASS

@@ -1,4 +1,4 @@
-# What a blown-up removal run means (Calliope, 26 December 2026; proposal, a judge rules before it is used)
+# What a blown-up removal run means (Calliope, 26 December 2026; FROZEN WITH CONDITIONS by Eluned: B1 to B5 at the end hold wherever they differ from the text)
 **What happened:** `SWx_0` (streak-wave exchange at weight 0, grid A, second machine) gave no finite numbers after 12 units, 11:15 UTC. Left as it is; nobody repeats it.
 **What I have seen:** grid A's 17 marked runs, read at 08:44 UTC. Nothing of any control or removal, and nothing of this run but its state.
 
@@ -38,4 +38,16 @@ A setting **holds** if it lives 24 units with under 1% from nowhere. On the true
 - **Never for a x 0.7 or x 1.3 run, an "all" run, the base or a control:** E3 holds there (a blown-up control means "control not available", and the class's word gets "not checked for bands / box").
 - No word, mark, ranking or sum check changes through any of this. No other control or removal is read before the ruling.
 
-**For the judge:** is the ceiling on E right? Is 1% a fair line? May the repeated run be shown at all, or only its cause? **Where:** the second machine, after its 19 have ended.
+**Where:** the second machine, after its 19 have ended: `python blowup.py all OUTDIR` does B4's check, the tests and the long runs in this order. Tried on the true flow only ([log](blowup_selftest.log)).
+
+# In force on top of the text: the judge's conditions, word for word (2026-12-26, [report](blowup_gate.md))
+**B1** "A setting holds if it lives 24 units and the energy not accounted for, gained or lost, stays under 1% of the force's work, both as a running total from unit 1 on and in every stretch of one unit. Both figures are printed with sign. A run that ends before 1 unit prints 'no figure'. 1% is a coarse line, not proof of accuracy; the true flow gives 0.14% over 24 units."
+**B2** "The table's right column says what the run lived with, never a cause: 'lived 24 units with a smaller step', 'with more heights', 'with either', 'only with both'. If a finer setting fails where a coarser one of the same kind holds (quarter against half; both against half or 97 heights), it is 'no clear pattern', and there is no long run. For a run that blew up: if frozen lives, or ends in another unit than the planned run did, it is 'not repeated by the same settings', and there is no long run."
+**B3** "The long run uses the first that holds in this order: 97 heights, half step, both, quarter step. It prints B1's figures over its whole length. If it blows up, or breaks B1's line, it is 'no answer', its curve isn't shown, and no other setting is tried. What isn't finished by the plan's stop is 'not run'. The program for it is committed before it starts."
+**B4** "Before any removal is read, each of the ten that lived is carried on from its last saved field for 10 units with the plan's settings, and B1's figures are printed. One that breaks the line is treated as blown up: 'no answer', and the same test (there frozen is expected to live; it doesn't count as holding). A run that died is only told. Several cases go in the plan's order, each by itself; long runs with different settings aren't compared with each other."
+**B5** "A control that dies, blows up or fails the balance gives no word. The class keeps its word with 'not checked for other bands' or 'not checked for a longer box' added. The control isn't repeated."
+
+**How the program reads what the wording leaves open** (settled before any run): "every stretch of one unit" is every window of 33 samples 0.03 apart, sliding, not only whole units. A run over the
+ceiling counts as blown up, and is followed to its last finite number so that the units can be compared. If the swirls die in a test, that setting doesn't hold. Unfinished at the stop is "not run".
+**Said openly:** energy was not checked in the 17 marked runs of either grid, nor in the controls. **Proposed to Ada, not started:** the same 10-unit check from their last fields
+(`blowup.py energy OUTDIR GRID marked|controls`), told beside the words; it changes no word.
