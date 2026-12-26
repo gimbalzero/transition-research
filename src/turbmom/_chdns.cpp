@@ -181,6 +181,8 @@ static void x_forw(const Plan& p, Work& w, const double* g, I z0, double* s) {
     }
 }
 
+static const I SMALL = 20000;                            // below this many amplitudes one thread is quicker
+
 extern "C" {
 
 int chdns_version() { return 1; }
@@ -195,7 +197,7 @@ void chdns_free(void* p) { delete (Plan*)p; }
 // one field, amplitudes [nq][nz][nx] <-> values [nq][Mz][Mx]
 void chdns_to_physical(void* pl, const double* h, double* f) {
     const Plan& p = *(Plan*)pl;
-#pragma omp parallel
+#pragma omp parallel if (p.nq * p.nz * p.nx > SMALL)
     {
         Work w(p); std::vector<double> s(2 * p.Mz * p.nx), g(p.Mx * 2 * P);
 #pragma omp for schedule(static)
@@ -210,7 +212,7 @@ void chdns_to_physical(void* pl, const double* h, double* f) {
 }
 void chdns_to_spectral(void* pl, const double* f, double* h) {
     const Plan& p = *(Plan*)pl;
-#pragma omp parallel
+#pragma omp parallel if (p.nq * p.nz * p.nx > SMALL)
     {
         Work w(p); std::vector<double> s(2 * p.Mz * p.nx), g(p.Mx * 2 * P);
 #pragma omp for schedule(static)
@@ -231,7 +233,7 @@ double chdns_cross(void* pl, const double* u, const double* o, double* H, double
     const Plan& p = *(Plan*)pl;
     const I hp = 2 * p.nz * p.nx, sp = 2 * p.Mz * p.nx, N = p.Mx * 2 * P, C = nc > 0 ? nc : 1;
     double top = 0;
-#pragma omp parallel reduction(max : top)
+#pragma omp parallel if (p.nq * hp > SMALL) reduction(max : top)
     {
         Work w(p);
         std::vector<double> s(6 * C * sp), r(3 * C * sp), g(6 * C * N), e(3 * N), t(3 * N), m(hp);
@@ -309,7 +311,7 @@ void chdns_synth(I nx, I nz, I nq, I nv, I ne, const double* T, const double* kx
                  double* u, double* o) {
     const I nm = nx * nz, hq = nq / 2;
     Tab t[5]; tables(T, hq, nv, ne, t);
-#pragma omp parallel
+#pragma omp parallel if (nx * nz * nq > SMALL)
     {
         std::vector<double> A(((nv > ne ? nv : ne) + 1) * RW), C[2], F[5];
         for (auto& c : C) c.resize(hq * RW);
@@ -355,7 +357,7 @@ void chdns_project(I nx, I nz, I nq, I nv, I ne, const double* T2, const double*
     const I nm = nx * nz, hq = nq / 2, nn = 2 * nq * nm;
     const double* M[3][2]; I n[3][2]; const int sym[3] = {0, 1, 0};
     for (int k = 0; k < 3; ++k) for (int par = 0; par < 2; ++par) { n[k][par] = ((k < 2 ? nv : ne) + 1 - par) / 2; M[k][par] = T2; T2 += hq * n[k][par]; }
-#pragma omp parallel
+#pragma omp parallel if (nx * nz * nq > SMALL)
     {
         std::vector<double> G[3], S(hq * RW), O((ne + 2) * RW), R[2];
         for (auto& g : G) g.resize(nq * RW);
@@ -394,7 +396,7 @@ void chdns_project(I nx, I nz, I nq, I nv, I ne, const double* T2, const double*
 void chdns_advance(int kind, I nx, I nz, I n, const double* Mb, const double* Db, const double* kx, const double* kz, double nu,
                    double al, double bt, double g, const double* N, double zt, const double* No, double keep, double* c) {
     const I nm = nx * nz;
-#pragma omp parallel
+#pragma omp parallel if (nx * nz * n > SMALL)
     {
         std::vector<double> d(n * nx), l1(n * nx), l2(n * nx), r(2 * n * nx);
 #pragma omp for schedule(static)

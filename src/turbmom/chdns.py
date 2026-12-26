@@ -50,6 +50,7 @@ def library():
             os.unlink(tmp)
             raise RuntimeError(f"building {SRC.name} failed:\n{r.stderr}")
         os.replace(tmp, out)
+    os.environ.setdefault("OMP_WAIT_POLICY", "passive")                       # waiting threads sleep: two jobs on one machine don't stall
     lib = ctypes.CDLL(str(out))
     lib.chdns_plan.restype, lib.chdns_plan.argtypes = _P, [_I] * 5
     lib.chdns_free.restype, lib.chdns_free.argtypes = None, [_P]
