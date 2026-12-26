@@ -17,3 +17,10 @@ Slopes over the last 10 units: ln energy -0.099, ln largest <uv> -0.18 a unit.
 2. Energy alone says little in the first 10 units: it rises without any exchange. Largest <uv> is the better sign.
 3. "Died" in RT1 before about t = 22 would mean a faster end than with no exchange at all.
 **No word or line is changed by this.** Proposal, made before RT1 is looked at: if RT1 ends as "no answer" with largest <uv> below 10% of the wall stress and falling, it goes on from its saved state to t = 30, by the same program and words, and Cdead with it. That needs a yes, since plan and end time are frozen.
+
+---
+## Cdead30: gone on to t = 30, as ruled (word given 08:19 UTC, before anything of RT1 to RT5 is opened)
+**Word: "died" at t = 22.08** (`run_logs/Cdead30.log`, .csv; run through from t = 0 on the bench's machine at 7ead510c). Largest <uv> passed 1% of the wall stress at t = 17.08; energy at the end 0.48. The budget is missed by at most 0.05% in any unit.
+It agrees with Philibert's run up to t = 20: energy and largest <uv> are the same in every printed digit at all 1001 times.
+**So** the condition of the ruling is met: a "died" of RT1 after t = 20 isn't void on Cdead's account. What else such a word needs (C-exact to t = 30) stands in real_time.md, section 1. "Died" at about t = 22 means only that the exchange didn't keep the swirls up.
+The judge's change to my proposal: every "no answer" is extended, not only a falling one. Mine would have given "died" a second chance and no other outcome one.
