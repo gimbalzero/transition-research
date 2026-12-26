@@ -1,1 +1,1 @@
-RT4: running; t = 4.42 of 5; expected end about 11:00 UTC; odd: nothing seen; 2026-12-26T10:36:13Z
+RT4: ended (DONE exit 0); t = 5 of 5; expected end about 11:00 UTC; odd: nothing seen; 2026-12-26T11:03:34Z
