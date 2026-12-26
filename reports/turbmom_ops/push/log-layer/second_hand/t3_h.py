@@ -70,7 +70,8 @@ def march_A(S, t, Rc, hsig, h):
 
 
 def partner_nodes(nth, nr):
-    """p in the frame of k: polar about p=0 and about p=k, each on its nearer half plane."""
+    """p in the frame of k: polar about p=0 and about p=k, each on its nearer half plane.
+    Radial pieces beyond r=1.5 are taken in v=1/r (the half plane's edge runs to infinity near theta = +-pi/2)."""
     xg, wg = np.polynomial.legendre.leggauss(nth)
     xr, wr = np.polynomial.legendre.leggauss(nr)
     th = np.r_[xg*np.pi/2, np.pi+xg*np.pi/2]; wth = np.r_[wg, wg]*np.pi/2
@@ -78,15 +79,16 @@ def partner_nodes(nth, nr):
     for t, wt in zip(th, wth):
         c = np.cos(t)
         rmax = 0.5/c if c > 1e-12 else np.inf
-        br = [0, 0.2] + ([1.5] if rmax > 2.2 else []) + ([rmax] if np.isfinite(rmax) else [])
-        if not np.isfinite(rmax):
-            br = [0, 0.2, 1.5]
+        br = [v for v in (0, 0.05, 0.25, 0.7, 1.5) if v < rmax-0.02] + [min(rmax, 1.5)]
+        br = sorted(set(br))
         r, rw = [], []
         for a, b in zip(br[:-1], br[1:]):
             r += list((a+b)/2+(b-a)/2*xr); rw += list((b-a)/2*wr)
-        if not np.isfinite(rmax):
-            v = (xr+1)/2/br[-1]
-            r += list(1/v); rw += list(wr/2/br[-1]/v**2)
+        if rmax > 1.5:
+            vb = 1/1.5; va = 0.0 if np.isinf(rmax) else 1/rmax
+            for lo, hi in ((va, (va+vb)/2), ((va+vb)/2, vb)):
+                v = (lo+hi)/2+(hi-lo)/2*xr
+                r += list(1/v); rw += list((hi-lo)/2*wr/v**2)
         for ri, rwi in zip(r, rw):
             pts.append((ri*np.cos(t), ri*np.sin(t))); w.append(wt*rwi*ri)
     pts, w = np.array(pts), np.array(w)

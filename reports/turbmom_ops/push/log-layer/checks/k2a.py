@@ -1,10 +1,10 @@
 """K2(a): gain, loss and fading of the program for the made-up averages of ../made_up.md, T2s (T2 with the word `jump` last), all heights of a wave |k| = 1.
-usage: k2a.py d step nt dp far y0 y1 [jump]   (2 processes)"""
+usage: k2a.py d step nt dp far y0 y1 [jump] [nofading]   (2 processes)"""
 import copy
 import os
 import sys
 import time
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np  # noqa: E402
@@ -16,7 +16,7 @@ from turbmom.loglayer import Heights, Pairs  # noqa: E402
 T3 = np.array([0.3, 0.9, 1.4])
 PAIRS = [(0, 0), (1, 1), (2, 2), (0, 2), (1, 2)]
 TAU = (0.5, 2.0)
-SMOOTH = "jump" not in sys.argv
+SMOOTH, FADING = "jump" not in sys.argv, "nofading" not in sys.argv
 
 
 def parts(t):
@@ -40,6 +40,16 @@ def partners(P, i, tau):
 
 
 def row(i):
+    """computed once: saved under SAVE, read again after a stop"""
+    name = os.path.join(SAVE, f"{i}.npz")
+    if not os.path.exists(name):
+        out = compute(i)
+        np.savez(name + ".tmp.npz", *[a for o in out for a in o])
+        os.replace(name + ".tmp.npz", name)
+    return name
+
+
+def compute(i):
     """tensors of the shell at the height y_i: gain, loss, fading for both ages"""
     q = copy.copy(P)
     q.W = copy.copy(P.W)
@@ -49,13 +59,16 @@ def row(i):
     for tau in TAU:
         C, D = partners(P, i, tau)
         F, S = q.trios(C, K0 * (P.p**2 * fade(P.p * tau / k) * P.top)[:, None])
-        out.append((F[:, :, :3, 0] * k**2, S[:, :, :3, 0] / k**2, q.fading(D)[:, :, :3, 0]))
+        H = q.fading(D) if FADING else np.zeros((6, 6, 3, 1, P.nl))
+        out.append((F[:, :, :3, 0] * k**2, S[:, :, :3, 0] / k**2, H[:, :, :3, 0]))
     return out
 
 
 def numbers(P, F, S, H, tau):
     """<a, X b>: gain part, loss part; <a, h b>"""
     h, out = P.h, np.zeros((3, 5, 3), complex)
+    carried = np.exp(-1j * tau * np.cos(T3)[:, None] * h.xr)[:, :, None]                         # the first height's carrying, left out by the sums at (1, y')
+    F, S = F * carried, S * carried
     m, share = parts(T3), (shares_s if SMOOTH else shares)(T3)
     A, B, E = P.contract(h.GamW, F, "flux"), P.contract(h.GamW, S, "velocity"), P.contract(h.DW, H, "slopes")
     for q, t in enumerate(T3):
@@ -78,13 +91,15 @@ if __name__ == "__main__":
     K0 = P.answer(np.broadcast_to(np.eye(h.n) + 0j, (len(P.tin), h.n, h.n)))
     P.gspace = P.pressure_partner()
     print(f"{'T2s' if SMOOTH else 'T2'}, net: d {d} step {step} heights {h.N} from {y0} to {h.y[-1]:.1f}; directions {nt} a quarter; partner sizes {len(P.lp)} (step {dp}); ratios of heights {P.nl}; distances {len(P.W.lr)}", flush=True)
-    with Pool(2) as pool:
-        rows = pool.map(row, range(h.nr), chunksize=2)
+    SAVE = os.path.join(os.environ.get("K2A_SAVE", "/tmp/k2a"), "_".join(sys.argv[1:]))
+    os.makedirs(SAVE, exist_ok=True)
+    with ProcessPoolExecutor(2) as pool:                                 # stops with an error if a process is killed
+        names = list(pool.map(row, range(h.nr)))
     for a, tau in enumerate(TAU):
-        F, S, H = (np.stack([r[a][m] for r in rows], 3) for m in range(3))
+        F, S, H = (np.stack([np.load(r)[f"arr_{3 * a + m}"] for r in names], 3) for m in range(3))
         X = numbers(P, F, S, H, tau)
         for q, t in enumerate(T3):
             for r, (i, j) in enumerate(PAIRS):
                 g, s, e = X[q, r]
-                print(f"tau {tau} t {t} ({i+1},{j+1})  gain {g:+.5f}  loss {s:+.5f}  net {g+s:+.5f}  h {e:+.5f}", flush=True)
+                print(f"tau {tau} t {t} ({i+1},{j+1})  gain {g:+.7f}  loss {s:+.7f}  net {g+s:+.7f}  h {e:+.5f}", flush=True)
     print(f"{time.time() - t0:.0f} s")

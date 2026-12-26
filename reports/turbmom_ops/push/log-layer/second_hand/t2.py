@@ -279,7 +279,7 @@ def h_terms(T, px, pz):
         for i, di in enumerate([1j*px[:, None], None, 1j*pz[:, None]]):
             for j in range(3):
                 d = drp[m, j] if i == 1 else di*rp[m, j]
-                sig[:, m] += T.gradc[:, j, i][:, None, :]*d[None]
+                sig[:, m] += T.gradc[:, i, j][:, None, :]*d[None]
     gr = Green(g, q)
     L, R, C = gr.LR(sig.conj())
     u = (L+R+gr.ey*C[..., None])/(2*q[:, None])          # (-Laplacian_q)^-1 conj(sigma), Neumann

@@ -2,4 +2,5 @@ heights 101 from 0.01 to 30.0 (d 0.14, step 0.7), directions 6, partner sizes 10
 trios dropped as a whole: gain 409.8144, moved between bands of ky 14.4674, left over / moved +5.03e-03, left over / gain +1.78e-04;  by band 1.59 -5.99 -3.78 -1.50 2.44 5.49 3.54 -3.10 1.44 -0.07;  129 s
 K6, wave's own leg not in the cut: gain 409.8144, moved between bands of ky 12.9008, left over / moved -5.73e-01, left over / gain -1.80e-02;  by band -3.09 -3.03 -4.06 -3.18 0.75 4.10 2.91 -3.18 1.44 -0.07;  122 s
 K6, loss on fewer partners than gain: gain 409.8144, moved between bands of ky 155.5280, left over / moved +2.00e+00, left over / gain +7.59e-01;  by band 6.15 1.72 10.11 21.80 38.71 50.88 66.78 82.26 32.17 0.49;  1 s
-heights 153 from 0.01 to 35.0 (d 0.1, step 0.5), directions 8, partner sizes 153, ratios 299, ages 33, clock 45, cut 0.03
+heights 118 from 0.01 to 30.0 (d 0.12, step 0.6), directions 6, partner sizes 132, ratios 258, ages 27, clock 37, cut 0.03
+trios dropped as a whole: gain 409.7777, moved between bands of ky 14.9206, left over / moved +4.11e-03, left over / gain +1.50e-04;  by band 2.04 -6.19 -3.98 -1.55 2.52 5.50 3.45 -3.09 1.44 -0.08;  369 s
