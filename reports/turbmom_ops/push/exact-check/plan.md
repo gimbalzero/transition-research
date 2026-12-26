@@ -30,6 +30,9 @@ E6: energy summed over the gap and over the other direction, its largest value o
 S1 starts after the judge's yes. **S2 to S6 wait until Bertrand's status page says that the marks have passed.** S1 is not looked into before that, its log prints no flow numbers.
 Runs over 15 minutes go through `tools/run_resumable.sh`; sums over 5 MB stay out of git (hash, size, command).
 
+*Departure, 26 December 07:10 UTC, allowed by the coordinator before the run started.* Box C is **made** now, before Bertrand's marks; the frozen text lets all of S6 wait for them. Only the order changes. Why: the marks moved to about 13:10 UTC and the machine is idle until then.
+No result was known: neither D nor C has been averaged, no flow number has been read. C is made with the committed command, unchanged; it isn't averaged or looked at before the marks have passed, and isn't used if they fail. D's words come first. Hashes and count of the snapshots are pushed when it ends.
+
 ## 3. What is compared, and the lines (fixed now; the program that gives the words, `tools/exact_check.py`, is committed with this page)
 N_f the form's, N_x the exact one. T(k, y): energy handed to wave k at height y. B(y): what N gives to <uv>, all waves.
 
