@@ -1,4 +1,4 @@
-# K4 on the nets of B = 100, then Honorine's three jobs on y1 = 60 (Eudoxie)
-How far (26 December, 12:47 UTC): K4 done (result.md); y1 = 60 adopted, G and viscous loss hold there (y60/). Timing of one coarse evaluation on r* running: h at repetition 3 of at most 12. Then K3, K5.
-Expected end: coarse timing about 13:35, K3 and K5 by 14:15.
-Anything odd: 4 workers ran out of the 15 GB; with 1 worker the peak is 9.2 GB. The fine net isn't expected to fit (estimate).
+# K4 and Honorine's follow-ups (Eudoxie)
+How far (26 December, 13:25 UTC): coarse timing done; option `low` in loglayer.py (default off, bit-identical): coarse with 4 workers peaks at 7.1 GB, h step 81 s in place of 250. Fine net with 2 workers running.
+Expected end: fine evaluation about 13:50, then K3, K5; all by 14:45.
+Anything odd: the march with cap turns a 2e-7 change of h into 7e-5 of G (old path alone too).

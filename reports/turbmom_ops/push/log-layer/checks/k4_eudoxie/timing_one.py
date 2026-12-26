@@ -32,7 +32,7 @@ def say(text):
 h = Heights(y0, y1, d, step)
 P = Pairs(h, nt, dp=dp, far=far, fine=fine, plow=h.yr[0])
 ages, clock = Ages(y0, da, 12.0), Ages(0.05, da, 12.0 / y0)
-X = Exchange(P, ages, clock, 3 * y0, 3, workers=workers)
+X = Exchange(P, ages, clock, 3 * y0, 3, workers=workers, low=bool(os.environ.get("LOW")))  # LOW=1: less memory
 R = k7.state(h, P.tin, 1.0)
 say(f"{name}: heights {h.N}, directions {nt}, partner sizes {len(P.lp)}, ratios {P.nl}, ages {len(ages.s)}, clock {len(clock.s)}, workers {workers}: set up")
 mem = Memory(X, 1 / B, True, 1e-6, 2)
