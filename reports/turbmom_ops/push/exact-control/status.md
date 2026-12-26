@@ -1,4 +1,4 @@
 # Status: C-exact (Cressida)
-- **How far:** program and checks done, plan pushed for a judge; no production run started.
-- **Expected end:** word about 4.5 hours after the ruling, t = 30 about 2 hours later.
-- **Odd:** two pages on my reading list carry words about the bench's searches (plan.md, "What I had seen").
+- **How far:** allowed by the judge with conditions (all in page and program, 460297a). E0, E1, E2, E3 run one after the other since 08:21 UTC on 26 December, from a separate checkout of 460297a.
+- **Expected end:** word at t = 20 about 13:00 UTC; t = 30 about 2 hours later.
+- **Odd:** nothing.
