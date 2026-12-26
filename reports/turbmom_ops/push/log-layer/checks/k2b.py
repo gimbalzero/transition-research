@@ -1,6 +1,6 @@
 """K2b: do the rounds come back to a known state?  Not form 1c solved: a push Q isn't zero.
 PLAN set: the rounds of plan.md (only the memory held); else my first ones, which hold gain and loss too.
-MAKE=0: r* is T3's made-up state, made steady by a push computed once.  MAKE=q: r* is the state that q times the positive push of T1 keeps up, found by the rounds and saved; Q is then computed once from r*.
+MAKE=0: r* is T3's made-up state, made steady by a push computed once.  MAKE=q: r* is the state that q times the positive push of T1 keeps up, found by the rounds and saved; Q is then computed once from r*.  WHITE: a push that feeds every motion, in place of T1's.
 usage: k2b.py d step y0 y1 nt dp far da last B strength cap(0|1) off rounds dt part [save]"""
 import os
 import sys
@@ -36,6 +36,8 @@ if __name__ == "__main__":
         amp = y * np.exp(-y)
         T = np.exp(-(y[:, None] - y) ** 2 / 2) * amp[:, None] * amp
         T = sum(herm(h.u[c]) @ ((h.w[:, None] * T * h.w) @ h.u[c]) for c in range(3))
+        if "WHITE" in os.environ:                                        # a push without memory in height, e^(-y/2): it feeds every motion, fine ones and those at the wall too
+            T = np.einsum("cya,y,cyb->ab", h.u.conj(), h.w * np.exp(-y / 2), h.u, optimize=True)
         go.Q = np.broadcast_to(q * (T + herm(T)) / 2, r.shape)
         # way in: from T3's state, first without the cap
         plan, most = "PLAN" in os.environ, int(os.environ.get("MOST", "40"))
