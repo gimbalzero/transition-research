@@ -1,7 +1,7 @@
 """The cap of form 1c by its dual, for one wave, block and age: a second way, written from walls.md section 2.
 
 Least of tr(S M) + tr(R M^-1) over 0 < M <= 1.  With M = (1 + Lam)^-1, Lam >= 0, the conditions are Q = R - M S M >= 0, Lam Q = 0.
-In the eigenmotions of R (R = diag r) both are scaled by J = r^(1/4), which keeps Lam Q = 0 and gives them like sizes; then Newton steps on
+In the eigenmotions of R (R = diag r) both are scaled by J = r^(1/4) (first try), which keeps Lam Q = 0 and gives them like sizes; then Newton steps on
 Lam = positive part of (Lam - Q).  Only pairs that touch a cut motion are unknown.  The returned `over` is the largest eigenvalue of
 R^-1/2 (MSM - R) R^-1/2: the demand's miss relative to R motion by motion, stricter than relative to the largest."""
 import numpy as np
@@ -29,16 +29,20 @@ def _solve(op, diag, b, tol, most):
     return x
 
 
-def _newton(S, r, start, tol, rounds):
+# Newton can stall where many motions are just at the limit; the answer and its conditions don't depend on the scaling (power, factor), so others are tried
+SCALES = ((0.25, 1), (0.25, 3), (0.125, 1), (0, 1), (0.375, 3), (0.375, 10), (0.5, 3), (0.125, 0.3))
+
+
+def _newton(S, r, start, tol, rounds, scale=SCALES[0]):
     n = len(r)
     one = np.eye(n)
     q = 1 / np.sqrt(r)
     top = np.linalg.eigvalsh(S * q * q[:, None])[-1]
     if top <= 1 + tol:
         return one, None, max(top - 1, 0), True
-    J = r**0.25
+    J = scale[1] * r ** scale[0]
     Ji = 1 / J
-    size = np.sqrt(r).max()
+    size = max((J * J).max(), (r / J / J).max())
     R = np.diag(r)
 
     def state(Lh):
@@ -108,14 +112,15 @@ def _newton(S, r, start, tol, rounds):
 
 def cap(S, r, tol=1e-9, rounds=60):
     """M, Lam (scaled), the demand's relative miss, and whether every condition of the least value holds"""
-    got = _newton(S, r, None, tol, rounds)
-    if got[3]:
-        return got
+    for scale in SCALES:
+        got = _newton(S, r, None, tol, rounds, scale)
+        if got[3]:
+            return got
     # hard case: walk from R, where M = 1, to S, each answer starting the next
     at, step, start = 0.0, 0.25, None
     while at < 1 and step > 1e-4:
         to = min(1.0, at + step)
-        new = _newton((1 - to) * np.diag(r) + to * S, r, start, tol, rounds)
+        new = _newton((1 - to) * np.diag(r) + to * S, r, start, tol, rounds, SCALES[1])
         if new[3]:
             at, start, step, got = to, new[1], 2 * step, new
         else:

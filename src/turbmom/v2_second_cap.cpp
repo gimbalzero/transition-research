@@ -72,10 +72,11 @@ static State state(int n, const Mat& S, const Vec& r, const Vec& Ji, const Mat& 
 static double dot(const Mat& a, const Mat& b) { double s = 0; for (size_t i = 0; i < a.size(); i++) s += a[i].real() * b[i].real() + a[i].imag() * b[i].imag(); return s; }
 
 // Newton from `start` (or from the answer for shared motions); returns the state, the relative miss of the demand, and whether all conditions hold
-static bool newton(int n, const Mat& S, const Vec& r, const Mat* start, double tol, State& s, double& over, int& cuts) {
+static const double SCALES[8][2] = {{0.25, 1}, {0.25, 3}, {0.125, 1}, {0, 1}, {0.375, 3}, {0.375, 10}, {0.5, 3}, {0.125, 0.3}};
+static bool newton(int n, const Mat& S, const Vec& r, const Mat* start, double tol, State& s, double& over, int& cuts, int scale) {
     Vec q(n), J(n), Ji(n), a;
     double size = 0, sum = 0;
-    for (int i = 0; i < n; i++) { q[i] = 1 / std::sqrt(r[i]); J[i] = std::pow(r[i], 0.25); Ji[i] = 1 / J[i]; size = std::max(size, std::sqrt(r[i])); sum += r[i]; }
+    for (int i = 0; i < n; i++) { q[i] = 1 / std::sqrt(r[i]); J[i] = SCALES[scale][1] * std::pow(r[i], SCALES[scale][0]); Ji[i] = 1 / J[i]; size = std::max(size, std::max(J[i] * J[i], r[i] / (J[i] * J[i]))); sum += r[i]; }
     Mat W = scaled(n, S, q);
     over = 1e300; cuts = 0;
     if (!eig(n, W, a, true)) return false;
@@ -171,7 +172,8 @@ extern "C" void caps(int count, int n, const Z* S, const double* r, const int* f
         for (int j = 0; j < k; j++) for (int i = 0; i < k; i++) A[i + k * j] = Sc[(i + f) + (size_t)n * (j + f)];
         sym(k, A);
         State s;
-        bool good = newton(k, A, rk, nullptr, 1e-9, s, over[c], cuts[c]);
+        bool good = false;
+        for (int q = 0; q < 8 && !good; q++) good = newton(k, A, rk, nullptr, 1e-9, s, over[c], cuts[c], q);
         if (!good) {                                                  // walk from R, where M = 1, to S
             double at = 0, step = 0.25;
             Mat start;
@@ -182,7 +184,7 @@ extern "C" void caps(int count, int n, const Z* S, const double* r, const int* f
                 for (int i = 0; i < k; i++) B[i + k * i] += (1 - to) * rk[i];
                 State g;
                 double o; int cu;
-                if (newton(k, B, rk, start.empty() ? nullptr : &start, 1e-9, g, o, cu)) { at = to; start = g.Lh; step *= 2; s = g; over[c] = o; cuts[c] = cu; }
+                if (newton(k, B, rk, start.empty() ? nullptr : &start, 1e-9, g, o, cu, 1)) { at = to; start = g.Lh; step *= 2; s = g; over[c] = o; cuts[c] = cu; }
                 else step *= 0.4;
             }
             good = at >= 1;
