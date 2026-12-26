@@ -1,0 +1,7 @@
+trio L         chi 0.33 [-0.41, 1.12], true 0.6 at clock 1.2; without matching 0.51  ok
+trio M         chi 0.56 [0.29, 0.82], true 0.6 at clock 1.2; without matching 0.68  ok
+trio E         chi 0.28 [-0.25, 0.80], true 0.6 at clock 1.2; without matching 0.30  ok
+single 2.5-5   chi 0.59 [0.54, 0.64], true 0.6 at clock 1.2; without matching 0.82  ok
+single 5-8     chi 0.59 [0.58, 0.60], true 0.6 at clock 1.2; without matching 0.83  ok
+single 8-12.7  chi 0.60 [0.59, 0.61], true 0.6 at clock 1.2; without matching 0.87  ok
+known answer found: pass

@@ -42,9 +42,9 @@ def say(lo, hi, lab, on):
 
 
 def main():
-    out, S = sys.argv[1], float(sys.argv[3]); th = [np.load("%s%.1f.npz" % (sys.argv[2], c)) for c in CLOCKS]; t = th[1]["t"]; d = load(sorted(f for p in sys.argv[4:] for f in glob.glob(p) if "tmp" not in f), S); rng = np.random.default_rng(0); res = {}
+    out, S = sys.argv[1], float(sys.argv[3]); th = [np.load("%s%.1f.npz" % (sys.argv[2], c)) for c in CLOCKS]; t = th[1]["t"]; d = load(sorted(f for p in sys.argv[4:] for f in glob.glob(p) if ".tmp." not in f), S); rng = np.random.default_rng(0); res = {}
     for j, nm in enumerate(NAME):
-        if nm not in d: continue
+        if nm not in d or nm in ("trio S", "single 16-"): continue                     # not read (plan, section 4)
         s = np.array([x[0] for x in d[nm]]); w = weights(t, th[1]["size_base"][j]); B = np.array([x[2] @ w / 1 for x in d[nm]]); B0 = np.array([x[2][0] for x in d[nm]]); T, D = (np.array([x[1][:, v] @ w for x in d[nm]]) for v in (1, 0)); g = groups(s); q = [np.concatenate([g[i] for i in rng.integers(0, len(g), len(g))]) for _ in range(NB)]
         C = Clock(th, j, w); m = lambda x: np.array([x.mean()] + [x[i].mean() for i in q]); area = m(B) / m(B0); x = C.ln(area); on = bool(np.all(np.abs(np.percentile(x[1:], [2.5, 97.5])) <= np.log(1.45))); r = {"windows": len(s)}; print("%s, %d windows" % (nm, len(s)))
         for k, Z in (("tensor", T), ("direction", D)):

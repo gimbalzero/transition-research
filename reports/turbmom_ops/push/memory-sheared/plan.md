@@ -23,7 +23,7 @@ Areas run to the lag where the theory's unsheared curve is at 5%, or to T. An ar
 `sheory.py`, `partners.py`: every wave of the box has its own 3 x 3 answer; only the start is taken as round, with the box's own mean unsheared spectrum.
 - **size:** exact linear motion on all legs, unsheared rate at the present size, same in all directions. **label:** the rate of the size at birth.
 - **1c** without its cap (on a round start, weak shear; the cap isn't tested): equations (1) to (5) of `push/memory-derived/second_code.md`. The partners' averages change by linear motion **and by 1c's own exchange**, first order in S.
-- **Matched clock.** If the fluid forgets faster or slower than Kaneda's theory *without* shear, that alone would shift chi. So both theories are also computed with all forgetting faster or slower (clock 0.7, 1, 1.4) and read where their unsheared area equals the fluid's. This is a comparison at equal unsheared memory, not a repair of 1c.
+- **Matched clock.** If the fluid forgets faster or slower than Kaneda's theory *without* shear, that alone would shift chi. So both theories are also computed with all forgetting faster or slower (clock 0.7, 1, 1.4) and read where their unsheared area equals the fluid's. This is a comparison at equal unsheared memory, not a repair of 1c. It matters: on made-up windows with true chi 0.6 and clock 1.2, chi without matching came out 0.82 to 0.87 (`check_sanalyse.log`).
 - Made-up spectrum, age step 0.024: c of the tensor reading per unit S
 
 | | L | M | E | 2.5 to 5 | 5 to 8 | 8 to 12.7 |
@@ -88,8 +88,8 @@ My unsheared curves answer Dashiell's question too. They are read only after his
 | particle answer in shear against twins 3.5e-3; resume bit for bit; compiled splines against scipy's | pass |
 | theory without shear against Dashiell's own program, singles and trios | 1e-5 (`check_sheory.log`) |
 | 1c's exchange: gain and loss against Dashiell's 5e-4; energy with lopsided averages in shear 4e-11 | pass (`check_partners.log`) |
-| analysis on made-up windows with known chi and clock | `check_sanalyse.log` |
-| **paired, same start and nudges, no kicks, 4 fields:** step halved, S halved, N 96 against 128 | `check_vary.log` |
+| analysis on 48 made-up windows with known chi and clock: all six readings found | pass (`check_sanalyse.log`) |
+| **paired, same start and nudges, no kicks, 4 fields:** step halved, S halved, N 96 against 128 | running while the judge reads; `check_vary.log` before the start |
 
 **Limits for the paired checks:** the mean change of the tensor c is at most 0.15 of the gap for singles. For trios, at most 0.30, or less than twice its own error. If one fails, that size or class gives no word.
 **In production:** dissipation / stirring within 10% of 1 over a set, else no word from it; all values finite; k_max eta at least 1.4.
