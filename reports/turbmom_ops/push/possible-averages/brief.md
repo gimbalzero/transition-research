@@ -39,7 +39,8 @@ Each script ends in about a minute; whatever needs longer saves its progress.
 |---|---|
 | **Valerian** | inventor: the closure, or the clash |
 | **Melisande** | examiner, lines: writes tests and lines without seeing the card |
-| **Euphemia** | examiner: tests the card by the committed lines |
+| **Euphemia** | examiner: tests the clash proof by the committed lines, set B |
+| **Ambrosia** | examiner: tests the construction by the committed lines, set A |
 | **Crispin** | prior art: which published relative breaks which demand; is a clash theorem known? |
 | **Zenobia** | judge, on what survives |
 

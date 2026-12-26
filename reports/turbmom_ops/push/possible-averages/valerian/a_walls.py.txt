@@ -1,0 +1,44 @@
+"""Theorem A between walls. b, c: least damped eigenmodes of the true linear operator (no slip, Couette or
+Poiseuille); e = their true push on wave a=k; T=-(L_a+lb+lc)^-1 e. N_aa = e T^H + T e^H at R_a=0.
+Printed: least/greatest eigenvalue of N_aa in the energy norm (exact algebra says < 0 unless T || e)."""
+import numpy as np, scipy.linalg as sl
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1.)**np.arange(N+1)
+    X=np.tile(x,(N+1,1)).T; D=np.outer(c,1/c)/(X-X.T+np.eye(N+1)); return D-np.diag(D.sum(1)),x
+def setup(N):
+    D,y=cheb(N); D2=D@D
+    S=np.diag(np.r_[0,1/(1-y[1:-1]**2),0])
+    D4=(np.diag(1-y**2)@np.linalg.matrix_power(D,4)-8*np.diag(y)@np.linalg.matrix_power(D,3)-12*D2)@S
+    w=np.zeros(N+1); th=np.pi*np.arange(N+1)/N          # Clenshaw-Curtis
+    for i in range(N+1):
+        s=sum((1 if 2*j==N else 2)*np.cos(2*j*th[i])/(4*j*j-1) for j in range(1,N//2+1)); w[i]=(1 if i in(0,N) else 2)/N*(1-s)
+    return D,D2,D4,y,w
+def op(a,b,Re,U,D,D2,D4,rot=0.):
+    k2=a*a+b*b; n=len(U)-2; I=np.eye(n); d2=D2[1:-1,1:-1]; d4=D4[1:-1,1:-1]
+    u=np.diag(U[1:-1]); du=np.diag((D@U)[1:-1]); ddu=np.diag((D2@U)[1:-1]); Li=np.linalg.inv(d2-k2*I)
+    LOS=Li@(-1j*a*u@(d2-k2*I)+1j*a*ddu+(d4-2*k2*d2+k2*k2*I)/Re); LSQ=-1j*a*u+(d2-k2*I)/Re
+    return np.block([[LOS,0*I],[-1j*b*du,LSQ]]),Li
+def vel(a,b,q,D):
+    n=len(q)//2; v=np.r_[0,q[:n],0]; et=np.r_[0,q[n:],0]; k2=a*a+b*b; dv=D@v
+    return np.array([1j*(a*dv-b*et)/k2,v,1j*(b*dv+a*et)/k2])
+def push(kb,ub,kc,uc,D,Li):
+    a,b=kb[0]+kc[0],kb[1]+kc[1]; k2=a*a+b*b
+    def adv(k,x,m,z): return x[0]*1j*m[0]*z+x[1]*(z@D.T)+x[2]*1j*m[1]*z
+    f=-(adv(kb,ub,kc,uc)+adv(kc,uc,kb,ub))
+    rv=-k2*f[1]-D@(1j*a*f[0]+1j*b*f[2]); return np.r_[Li@rv[1:-1],(1j*b*f[0]-1j*a*f[2])[1:-1]]
+def energy(a,b,D,w):
+    n=len(w)-2; k2=a*a+b*b; W=np.diag(w); J=np.zeros((n+2,n)); J[1:-1]=np.eye(n)
+    A=J.T@W@J+(D@J).T@W@(D@J)/k2; B=J.T@W@J/k2; return sl.block_diag(A,B)
+for name,Uf,Re in(("Couette",lambda y:y,300.),("Poiseuille",lambda y:1-y*y,1000.),("no main flow",lambda y:0*y,300.)):
+  for N in(48,64):
+    D,D2,D4,y,w=setup(N); U=Uf(y); out=[]
+    for kb,kc in(((1.,1.),(-1.,1.)),((1.,.5),(.5,1.5)),((.5,2.),(-1.,-1.))):
+        m=[]
+        for k in(kb,kc):
+            L,_=op(*k,Re,U,D,D2,D4); lam,V=np.linalg.eig(L); i=np.argmax(lam.real); m.append((lam[i],vel(*k,V[:,i],D)))
+        ka=(kb[0]+kc[0],kb[1]+kc[1]); La,Li=op(*ka,Re,U,D,D2,D4)
+        e=push(kb,m[0][1],kc,m[1][1],D,Li); T=-np.linalg.solve(La+(m[0][0]+m[1][0])*np.eye(len(e)),e)
+        E=energy(*ka,D,w); ip=lambda p,q:np.vdot(p,E@q); r=ip(T,e).real; s=np.sqrt((ip(e,e)*ip(T,T)).real)
+        # eT^H+Te^H on span(e,T): eigenvalues Re<T,e> -+ sqrt(|e|^2|T|^2-Im<T,e>^2)
+        q=np.sqrt(s*s-ip(T,e).imag**2); out.append("%.3f(least growth b,c %.3f %.3f)"%((r-q)/(r+q),m[0][0].real,m[1][0].real))
+    print(name,"N=%d"%N,"least/greatest:"," ".join(out))
