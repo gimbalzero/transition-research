@@ -1,4 +1,4 @@
 # Status: measured memory (Dashiell)
-- **How far:** program and its checks written (exact nudges, particles, the theory's sums on the same waves). Plan being written; no result has been looked at.
-- **Expected end:** 27 December, 06:00 UTC, if a judge reads the plan by about 08:00 UTC on the 26th.
-- **Odd:** nothing.
+- **How far:** plan frozen with the judge's C1 to C3; analysis carries them and finds a known factor in made-up windows. Halved-step check running, then sets 1, 3, 2 start by themselves.
+- **Expected end:** about 18:00 UTC on 26 December.
+- **Odd:** nothing. No memory curve has been looked at.
