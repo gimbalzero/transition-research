@@ -155,3 +155,11 @@ RT2 t 7.65  energy 3.6675  share of <uv> 0.608  lowest -4.0e-12 own -1.9e-09  bu
 RT2 t 7.70  energy 3.6817  share of <uv> 0.608  lowest -3.8e-12 own -1.9e-09  budget miss of the last full unit 6.3e-06
 RT2 t 7.75  energy 3.6962  share of <uv> 0.608  lowest -3.7e-12 own -1.9e-09  budget miss of the last full unit 6.3e-06
 RT2 t 7.80  energy 3.7107  share of <uv> 0.608  lowest -3.7e-12 own -1.9e-09  budget miss of the last full unit 6.3e-06
+RT2 t 7.85  energy 3.7254  share of <uv> 0.608  lowest -4.4e-12 own -1.9e-09  budget miss of the last full unit 6.3e-06
+RT2 t 7.90  energy 3.7402  share of <uv> 0.608  lowest -5.6e-12 own -1.8e-09  budget miss of the last full unit 6.3e-06
+RT2 t 7.95  energy 3.7552  share of <uv> 0.609  lowest -7.0e-12 own -1.8e-09  budget miss of the last full unit 6.3e-06
+RT2 t 8.00  energy 3.7703  share of <uv> 0.609  lowest -8.3e-12 own -1.7e-09  budget miss of the last full unit 6.3e-06
+row guard: clear
+WORD RT2: ran to its end  at t = 8.00; lowest average -1.8e-04, of its own wave -5.2e-04; budget miss by unit, per cent: 0.01 0.00 -0.00 -0.00 -0.00 0.00 0.00 0.00
+end state: energy 3.7702793178489218, sha256 of R 6d332c501819d053a81114ee1a6ee9d4b1d95a69a5c24a8bc299ea76bb735b4d
+DONE exit 0
