@@ -1,0 +1,30 @@
+   n, weakest r | cut | gap of K | |M B - A K| / |B| | same, column by column of the motions, worst over sqrt(r) | sizes: |1 - M| | M from K: |M - A Z^-1 A^H|
+   4, 1e-01 |  0 of 4 | 3e-15 | 9.2e-13 | 9.5e-13 | 0.00 | price 4e-13, K against Z^-1 A^H B 1e-12
+   4, 1e-01 |  2 of 4 | 5e-16 | 2.1e-08 | 3.6e-08 | 0.25 | price 2e-09, K against Z^-1 A^H B 5e-08
+   6, 1e-02 |  0 of 6 | 4e-15 | 8.0e-13 | 2.1e-12 | 0.00 | price 2e-13, K against Z^-1 A^H B 3e-12
+   6, 1e-02 |  1 of 6 | 9e-16 | 2.0e-09 | 1.1e-08 | 0.18 | price 1e-10, K against Z^-1 A^H B 1e-08
+   8, 1e-03 |  0 of 8 | 2e-15 | 8.0e-13 | 4.9e-12 | 0.00 | price 3e-13, K against Z^-1 A^H B 6e-12
+   8, 1e-03 |  3 of 8 | 6e-16 | 1.2e-10 | 1.8e-09 | 0.28 | price 3e-12, K against Z^-1 A^H B 2e-09
+   8, 1e-04 |  1 of 8 | 3e-15 | 2.3e-09 | 1.2e-07 | 0.44 | price 2e-11, K against Z^-1 A^H B 1e-07
+   8, 1e-04 |  4 of 8 | 8e-16 | 3.3e-11 | 1.4e-09 | 0.36 | price 3e-12, K against Z^-1 A^H B 2e-09
+  12, 1e-03 |  1 of 12 | 1e-14 | 5.5e-10 | 1.2e-08 | 0.10 | price 5e-12, K against Z^-1 A^H B 1e-08
+  12, 1e-03 |  5 of 12 | 9e-16 | 1.9e-11 | 2.6e-10 | 0.31 | price 1e-12, K against Z^-1 A^H B 4e-10
+  12, 1e-05 |  5 of 12 | 4e-15 | 3.7e-11 | 2.1e-09 | 0.98 | price 5e-14, K against Z^-1 A^H B 3e-09
+  12, 1e-05 |  6 of 12 | 5e-15 | 1.9e-12 | 1.0e-10 | 0.96 | price 6e-14, K against Z^-1 A^H B 1e-10
+
+M on the cut subspace Q (range of 1 - M) is the all-cut formula for the squeezed factors Q^H A, Q^H B:
+   4 of 8 cut: off by 1.0e-09; coupling P^H (R Q - S Q m) 1.7e-10
+
+Through r = 0: one motion's energy goes to zero, the rest and B fixed; survivors' factor against its value at r = 0 (where R has no inverse):
+   amplitude 1e-01: |T - T(0)| / |B| = 2.6e-02
+   amplitude 1e-02: |T - T(0)| / |B| = 2.7e-03
+   amplitude 1e-03: |T - T(0)| / |B| = 2.8e-04
+   amplitude 1e-04: |T - T(0)| / |B| = 2.8e-05
+
+The same with B's own part in that motion of the same size (nobody feeds it): M there and |T - T(0)|
+   growth 0.5, amplitude 1e-01: what is left of the motion 1.000; its size in T 2.0e-02
+   growth 0.5, amplitude 1e-02: what is left of the motion 1.000; its size in T 2.0e-03
+   growth 0.5, amplitude 1e-03: what is left of the motion 1.000; its size in T 2.0e-04
+   growth 2.0, amplitude 1e-01: what is left of the motion 0.431; its size in T 3.5e-02
+   growth 2.0, amplitude 1e-02: what is left of the motion 0.430; its size in T 3.5e-03
+   growth 2.0, amplitude 1e-03: what is left of the motion 0.430; its size in T 3.5e-04
