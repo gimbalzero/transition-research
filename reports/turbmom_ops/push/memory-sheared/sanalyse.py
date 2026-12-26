@@ -4,7 +4,7 @@ chi = (c fluid - c size) / (c 1c - c size) at the clock whose unsheared area is 
 import glob, json, os, re, sys
 import numpy as np
 NAME = ["trio L", "trio M", "trio E", "trio S", "single 2.5-5", "single 5-8", "single 8-12.7", "single 16-"]; COL = (1, 2, 3, 5); NB, CLOCKS, S, USED = 4000, (0.7, 1.0, 1.4), 0.5, (0, 1, 2, 4, 5, 6)
-WORDS = {"A": NAME[4:7], "B": ["trio M", "trio E"], "C": NAME[4:7]}; BOX = {"A": (96, 0.0169), "B": (96, 0.0169), "C": (128, 0.0118)}
+VOID = not os.environ.get("MADE_UP"); WORDS = {"A": NAME[4:7], "B": ["trio M", "trio E"], "C": NAME[4:7]}; BOX = {"A": (96, 0.0169), "B": (96, 0.0169), "C": (128, 0.0118)}
 
 
 def load(files):
@@ -48,6 +48,7 @@ def read(name, files, th, coarse, vary):
     for j in USED:
         nm = NAME[j]
         if nm not in d: continue
+        if j < 3 and name == "A" and VOID: print("%s: void (plan, amendment 1)" % nm); continue
         s = np.array([x[0] for x in d[nm]]); w = weights(t, th[1]["size_base"][j]); K = np.array([x[2] for x in d[nm]]); T, D = (np.array([x[1][:, v] for x in d[nm]]) @ w for v in (1, 0)); g = groups(s); q = [np.arange(len(s))] + [np.concatenate([g[i] for i in rng.integers(0, len(g), len(g))]) for _ in range(NB)]
         m = lambda x: np.array([x[i].mean(0) for i in q]); Kb = m(K); B = Kb @ w; C, Co = Clock(th, j, w), Clock(coarse, j, w); x = C.ln(B / Kb[:, 0]); on = bool(np.abs(ci(x)).max() <= np.log(1.45)); r = {"windows": len(s), "clock": float(np.exp(x[0]))}; one = j >= 4; c = m(T) / B
         a, b, l = (C.c(k, 1, x) for k in ("1cX", "size", "label")); chi = (c - b) / (a - b); lab = float(((l - b) / (a - b))[0]); fr = float(((C.c("fresh", 1, x) - b) / (a - b))[0]) if one else None
@@ -75,7 +76,7 @@ def joint(R):
     if one and tri and one == tri: return "singles and trios alike: %s; %s" % tuple(one)
     if one and tri and (one[1], tri[1]) == ("about right", "wrong"): return "singles right, both M and E wrong"
     if one and tri and (one[1], tri[1]) == ("wrong", "about right"): return "singles wrong, both M and E right"
-    return "line by line, no joint reading"
+    return "single swirls: %s; %s" % tuple(one) if one and "B" not in R else "line by line, no joint reading"
 
 
 def main():

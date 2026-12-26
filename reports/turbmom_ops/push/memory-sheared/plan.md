@@ -110,3 +110,10 @@ My unsheared curves answer Dashiell's question too. They are read only after his
 
 ## 9. What stays open
 (a) Lopsidedness at birth: the second half of the coordinator's question. (b) One or two low speeds; these sizes feel viscosity, which is exact on both sides. (c) A trio's answer is one leg's answer times two-time averages of the other two; the theories take them as equal. (d) Turning and strain can't be separated at second order. (e) A slow tail beyond T. (f) A trio's start in the fluid isn't Gaussian; the start ratio to the theory is printed. (g) Shear acting on the wave between two pushes is left out of both theories. (h) With 16 to 20 groups the intervals are somewhat too narrow; a word won by less than 0.05 in chi is called weak.
+
+## Amendment 1 (26 December, 14:00 UTC, before any set was opened): trios are void, set B is stopped
+**Fault:** found by Dashiell (`push/memory-measured/correction.md`, c395fab). A large swirl carries a trio's nudge to neighbouring waves, which have other random signs, so the signed reading loses it. It counts carrying as forgetting; the theories don't. Tried on my program (`check_carry.py`, line written first): like-sized trios get 0.31 of the length they should have; **single swirls along particles 1.00 and 1.00.**
+**Where it slipped through:** the checks against exact linear motion had the carrying flow switched off, and the paired checks compare the reading with itself. The judge didn't see it either.
+- Set B isn't run (`srun.py` refuses it). Trio curves of set A are void: no reading, no word. Of section 6 only what concerns single swirls can be reached; there is no joint line of singles and trios.
+- Sets A and C, their readings, theories and marks stay as frozen. They are opened once both have ended.
+- Trios come back only with a reading that passes `check_carry.py` for each class, and with an amendment a judge has ruled on. It must say whether A and C had been opened by then.

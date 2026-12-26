@@ -60,6 +60,7 @@ def main():
     N, nu, S, seed, nwin, T, dt, nlag, out = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7]), int(sys.argv[8]), sys.argv[9]
     spin = float(sys.argv[11]) if len(sys.argv) > 11 else 12.0; os.makedirs(out, exist_ok=True); b = SBox(N, nu); every = int(round(T / nlag / dt)); assert abs(every * nlag * dt / T - 1) < 1e-6 and every % 2 == 0
     cl = {"A": "L,M,E,d,0", "B": "E,E,E,M,M,L", "C": "d"}[sys.argv[10]].split(","); zero, one = "0" in cl, "d" in cl; cl = [c for c in cl if c in "LMES"]
+    if sys.argv[10] == "B" and not os.path.exists(out + ".allowed"): print("set B is stopped (coordinator, 26 December): the signed trio reading counts carrying as forgetting"); return
     st = "%s/state_%d.npz" % (out, seed); w0 = 0
     if os.path.exists(st): z = np.load(st); u, w0 = z["u"], int(z["w"]); print("resumed at window", w0, flush=True)
     else:

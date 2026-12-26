@@ -19,7 +19,7 @@ for case, chi in (("mix", 0.6), ("1c", 1.0), ("fresh", None)):
             n = r.normal(0, 1, (8, 2)) * sd[:, None]; F, G = {}, {}; amp = (base.sum(1) / 11)[:, None, None] * np.sin(np.pi * np.arange(11) / 10)[None, :, None] * 1.57
             for q, x in (("p", S), ("m", -S), ("0", 0)): a = np.nan_to_num(np.concatenate([base[..., None], x * (odd + n[:, None] * amp)], -1)); F[q] = a[IX].transpose(1, 0, 2); g = np.zeros((11, 4, 7)); g[:, :3][:, :, [1, 2, 3, 5]] = a[4:].transpose(1, 2, 0); G[q] = g if s != "B" else np.zeros((0,))
             np.savez("%s/%s/%s/w_%d_%04d.npz" % (D, case, s, w % 4 + 1, w // 4), cl=np.array(["L", "M", "E"] if s != "C" else []), **{"F" + q: v if s != "C" else np.zeros((11, 0, 3)) for q, v in F.items()}, **{"G" + q: v for q, v in G.items()})
-    x = subprocess.run([sys.executable, "sanalyse.py", D + "/" + case, D + "/th", D + "/vary.json", D + "/o.json"], capture_output=True, text=True); print(x.stderr[-600:], end=""); R = json.load(open(D + "/o.json")); n = 0
+    x = subprocess.run([sys.executable, "sanalyse.py", D + "/" + case, D + "/th", D + "/vary.json", D + "/o.json"], capture_output=True, text=True, env={**os.environ, "MADE_UP": "1"}); print(x.stderr[-600:], end=""); R = json.load(open(D + "/o.json")); n = 0
     for s in "ABC":
         for nm, v in R[s].items():
             lo, hi = v["chi_raw_ci"]; true = chi if chi is not None else (v["fresh"] if nm.startswith("single") else None)
