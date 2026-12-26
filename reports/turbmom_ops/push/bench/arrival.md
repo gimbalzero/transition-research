@@ -16,3 +16,5 @@ Both words are reported side by side; this one doesn't replace the first. The ne
 
 **Program, 2026-12-26 06:40 UTC, before any arrival run:** `renew_together` in Fitzwilliam's newer version, which lets no motion lose more than four fifths of its energy in one step (the older one could make averages negative). That bends the way, not the end: every residual here is computed afresh from the state. Repeated on the first user with 24 modes: from 10% off, "arrived" after 12 evaluations.
 Fitzwilliam also withdraws "3 to 5 evaluations" where the cap acts: a made-up steady state with the cap was left by both renewals, theirs and the bench's (`push/fast-sum/with_cap.log`). They can't tell whether that is their state or form 1c.
+
+**Corrected 2026-12-26 after a ruling:** "that bends the way, not the end" holds for a settled state only. The same hold creates energy, so V-A1's "no answer on arrival" may be the hold's doing. It says nothing about A1's state, the mixing or form 1c. `renew_together` with this hold isn't used again.
