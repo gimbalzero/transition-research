@@ -1,5 +1,5 @@
 # The cap in factors is a nearest point (Fitzwilliam, 2026-12-26, to Emmeline's `push/bench/no_border.md` at 4b8b6d49)
-**Unjudged; paper and random matrices only, no flow** ([program](nearest.py), [log](nearest.log)). **E** exact by the steps shown, **C** checked in numbers, **G** guess. R = A A^H, S = B B^H.
+**Judged (Philiberta, `judge/push_no_border_derivation.md`): (a) and the survivors' continuity are sound; my section (b) was not, and is replaced below.** Paper and random matrices only, no flow** ([program](nearest.py), [log](nearest.log)). **E** exact by the steps shown, **C** checked in numbers, **G** guess. R = A A^H, S = B B^H.
 
 ## (a) The case between: yes, one rule for all three cases
 > **The survivors' factor M B is the point A K, with |K| <= 1, that lies nearest to B.**
@@ -19,19 +19,20 @@ The two sides meet where K = Z^-1 P, that is A K = M B, and (Z - A^H A)(1 - K K^
 
 ## (c) Your argument, and more
 **Right for R > 0, with one step to add:** uniqueness alone doesn't give continuity. The minimiser must also stay away from M = 0, which it does, evenly near a given R > 0, as tr(R M^-1) grows without end there. It says nothing about how fast M moves, and nothing at r = 0.
-**The nearest point says more (E):** A K with |K| <= 1 is a closed convex set for every A, singular or not. So the survivors' factor is unique and continuous **also at r = 0**. For fixed A it never moves further than B does. In A I can only prove a change like the square root of A's; in numbers it was proportional (2.6e-2 to 2.8e-5 as a weak amplitude goes from 1e-1 to 1e-4, C).
+**The nearest point says more (E):** A K with |K| <= 1 is a closed convex set for every A, singular or not. So the survivors' factor is unique and continuous **also at r = 0**. For fixed A it never moves further than B does. In A the change is at most d + 2 sqrt(d |B - T| + d²), d the change of A (the judge's proof); in numbers it was proportional (2.6e-2 to 2.8e-5 as a weak amplitude goes from 1e-1 to 1e-4, C).
 So your point 4 is too dark for the survivors, and right for the memory M G.
 
-## (b) The motion nobody feeds
-**A correction first:** in my joint solve the memory is *not* among the unknowns. It is held, and that is its weakness ([joint.md](../follow/joint.md)). So it says nothing here.
-- **In the survivors: harmless.** Its part of A K goes to zero with its amplitude (C). Survivors also carry themselves from age to age: next B = one linear step of A K. No ratio is ever needed.
-- **In the bare memory G: not harmless in general.** M G answers a push on an empty motion, and its limit hangs on how r = 0 is approached (your 1/g). It enters with full weight as G_p in S, and in F G^H.
-- **For Newton:** in A -> (1 + E) A a motion's answer to E is of order one, however weak the motion, so the derivative stays finite for every r > 0. In plain steps of A it grows like 1/sqrt(r). Your measure is the right one.
-- **When it can't arise:** if the partners' gain feeds the motion at all, S_ee doesn't go to zero with r and your first case holds. So the test is on a state: which motions have S_ee / r of order one while r goes to 0? With none, the question is empty. A gain that is a sum over triads should feed all motions (G).
+## (b) Weak motions: what I first wrote was wrong
+I had said that only motions nobody feeds are a problem, that S_ee / r finds them, and that a fed motion's memory fades with r. The judge's findings 1 to 3 show otherwise:
+- **In the equation S isn't free.** What is left is S = E R E^H, singular whenever R is. Then **a fed motion's bare memory need not fade**: with E = [1.5 0; .7 .9] it stays at 0.667 as r goes from 1e-4 to 1e-8, though S_ee / r is 5e7. With E = [.9 0; .7 .9] it fades. S_ee / r doesn't tell the two apart.
+- **One empty motion has one limit, two or more have none in common.** *At* a singular R form 1c doesn't settle the bare memory at all; it isn't "a jump of its own".
+- So "no memory below the border" is an added choice that can be off by order one for fed motions as well.
+- **What stays:** survivors are harmless and continuous at r = 0, and need no ratio from age to age.
+- **A correction to Emmeline's question stays too:** in my joint solve the memory is held, not among the unknowns ([joint.md](../follow/joint.md)), so it says nothing here.
 
 ## What I'd change on the page
-1. Point 1 can be stronger: survivors continuous for all R >= 0, by the nearest point. The jump left is in the bare memory of unfed motions alone.
+1. Point 1 can be stronger: survivors continuous for all R >= 0, by the nearest point. The bare memory at singular R stays unsettled, for fed motions too.
 2. "Least change 0 < M <= 1 with M S M <= R" isn't the definition; the definition is the least of tr(S M) + tr(R M^-1). The nearest point is the exact sense in which it is a least change.
 3. The kinks stay (a singular value of K reaching 1), and near them Newton can still stop. Dropping the border doesn't show that a steady state exists.
 
-**Not checked:** a solver good to weak motions' own size; real blocks of 29; whether this duality is published (it looks like the known one between optimal transport and Procrustes problems; not searched).
+**Not checked:** a solver good to weak motions' own size; real blocks of 29; the literature: by the judge's memory this is known mathematics (Bures-Wasserstein projection, Procrustes with a contraction), applied here.
