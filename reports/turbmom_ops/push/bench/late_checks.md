@@ -48,6 +48,6 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 ## Launches and stops, each with its reason
 | Run | Machine | UTC | Commit | Reason |
 |---|---|---|---|---|
-| RT2x | Evariste | - | - | go given with this commit |
-| RT5x | Leander | - | - | the same |
-| RT1w | Philibert | - | - | the same |
+| RT2x | Evariste | 19:12:26 | 038a5f57 | first and only launch; RTcheck matched; basis the same at all 150 births held |
+| RT5x | Leander | 19:12:00 | 038a5f57 | the same; basis the same at all 75 births held |
+| RT1w | Philibert | 19:12:11 | 038a5f57 | the same; from the start, no state loaded |
