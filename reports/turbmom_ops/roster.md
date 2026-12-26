@@ -161,7 +161,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Evadne** | judge: gate, switching interactions off | - | neutral | done |
 | **Desmond** | judge: gate, truth library | - | neutral | done |
 | **Casilda** | judge: gate, twin-box program | - | neutral | done |
-| **Benedetta** | judge: gate, measured memory | - | neutral | at work |
+| **Benedetta** | judge: gate, measured memory | - | neutral | done |
 | **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
 | **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
 | **Florian**, **Gideona**, **Hyacinth** | bursts team: inventor; examiner; judge | - | - | done |
