@@ -248,3 +248,45 @@ class Arrival(Run):
             U1 = self.find.renew_mean(Um, R1, st["dt"])
             st["U"], st["R"] = self.mix(Um, R, U1, R1)
         self.save()
+
+
+class Possible(Run):
+    """possible_steps.md: plain steps, no mixing, no motion may lose more than four fifths of its energy in a round, so R is never negative.  One setting: STEP, KEEP, border 1e-6, MOST"""
+    STEP, KEEP, BORDER, MOST = 0.05, 0.2, 1e-6, 800
+
+    @classmethod
+    def fresh(cls, Um, R):
+        return dict(Run.fresh(Um, R, dt=cls.STEP, top=cls.STEP), track=[], floor_of_all=0.0)
+
+    def hold(self, R, R1):
+        """R1, but no motion measured against R below KEEP; returns it, the number of motions held and the energy this adds"""
+        e, V = np.linalg.eigh(R)
+        q = np.sqrt(np.maximum(e, self.BORDER * np.maximum(e[..., -1:], 1e-300)))
+        lam, W = np.linalg.eigh((B.herm(V) @ R1 @ V) / q[..., None] / q[..., None, :])
+        A = V @ (q[..., None] * W)
+        low = lam < self.KEEP
+        low[:, 0] = False
+        out = (A * np.maximum(lam, self.KEEP)[..., None, :]) @ B.herm(A)
+        out[:, 0] = 0
+        added = (self.ch.mult * (np.where(low, self.KEEP - lam, 0) * (np.abs(A) ** 2).sum(-2)).sum(-1)).sum() / 2
+        return (out + B.herm(out)) / 2, int(low.sum()), float(added)
+
+    def round(self):
+        """one evaluation, one step.  The words are given by the caller, from st["track"] and the residuals"""
+        st, ch = self.st, self.ch
+        Um, R = st["U"], st["R"]
+        ev = B.evaluate(ch, self.find.memory, Um, R, self.find.s)
+        L = ch.linear(Um)
+        m = self.measure(ev, L, Um, R)
+        R1, m["solver"] = B.solve_waves(L, ev, R, self.STEP, self.Q, threads=ch.threads)
+        R1, m["held"], m["held_energy"] = self.hold(R, R1)
+        U1 = self.find.renew_mean(Um, R1, self.STEP)
+        st["n"] += 1
+        st["floor_of_all"] = min(st["floor_of_all"], m["lowest"])
+        st["track"].append([m[k] for k in ("bulk_", "energy", "share")])
+        st["last"] = {k: v for k, v in m.items() if k != "bulk_"}
+        self.tell("%s %3d possible  rate %.1e budget %.1e%% momentum %.1e (floor %.1e, own %.1e)  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  held %d  maps %d uncertified %d  solver %.0e" % (
+            time.strftime("%H:%M:%S", time.gmtime()), st["n"], m["rate"], 100 * m["budget"], m["momentum"], m["floor"], m["own_momentum"], m["energy"], m["share"], m["lowest"], m["own"], m["held"], m["maps"], m["uncertified"], m["solver"]))
+        st["U"], st["R"] = U1, R1
+        self.save()
+        return m
