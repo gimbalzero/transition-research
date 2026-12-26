@@ -52,6 +52,8 @@ All of condition 5 is met. C-exact therefore doesn't stand in the way of reading
 - The check against Bertrand's independent program (K4) missed at first. Theirs follows a plane-average sideways flow for a single draw, which this job leaves out; and my start for that check was badly projected. With both put right, the difference falls with the step cubed to below 1e-6.
 - The energy-budget check missed its line at step 0.004 on the small test net; it falls about 30 times per halving, and the check now uses 0.001. In the production runs the miss is 1.3e-4 of the work against a line of 1e-2.
 
+- Found after the audit, by CI: the basis and the draws depend on the class of processor, because eigenvectors come out turned differently. The same seed gives another, equally good sample there, so repeating E1 on another machine tests it like E3, not number for number; and a saved state may only be continued on the class that wrote it. All seven runs were made in one container, and energy and <uv> go on without a jump at t = 20. Check K8 printed a sampling error that differs for this reason (1.2 to 3.0%, line 10%); it now prints only whether the line is met.
+
 ## What wasn't checked
 - No second program ran the whole job: K4 covers one draw to t = 0.1, not the average over draws or the long run.
 - No finer net, larger box or other start. The judge didn't rerun a production run.
