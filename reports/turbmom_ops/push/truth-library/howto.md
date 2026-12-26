@@ -44,6 +44,7 @@ The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wal
 - `OUT_pairs.npz`: `R[kz, kx, i, j]` = <q_i q_j*> of one wave, not summed over mirrors, q = (u, v, w) one after the other, each at the heights `y` (whole gap, 0 to 2).
 - `OUT_bars.npz` (`python tools/chdns_bars.py RUN OUT --t0 10 --t1 110`): 95% half-widths, same arrays and order as the spectra and pairs (`R`: real and imaginary part). **Single waves are known far less well than profiles:** at the
   strongest wave of A 13 to 33%, by quantity. Many waves are read at once here: about one in twenty lies outside its bar by chance, so a miss at one wave says nothing.
+- `python tools/chdns_reach.py A=OUT`: how far the spectra fall to the last wave, and what is left of the two-point averages at half the box ([A and B](data/reach_t110.txt)).
 
 ## Calliope: switch classes of trios off
 The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:

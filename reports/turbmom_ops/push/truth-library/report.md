@@ -1,0 +1,34 @@
+# A plane channel held in full, Re_tau 150 (Bertrand) - DRAFT until A and B are extended
+
+**Answer in five lines.**
+1. The team has an exact simulation of a plane channel, checked, with a page on [how to use it](howto.md); 4 cores give a main box of 1885 x 942 wall units in about 3.4 minutes per time unit.
+2. Averages of t 10 to 110: the stress line holds within 0.28% and all budgets close within 0.33%. Against the published case 28 of 30 quantities lie inside 2%, none fails, two are undecided (rms v and -uv at y+ 5).
+3. **It is not converged by the plan's own mark:** the coarser box B misses A by 6% (rms v) and 7% (-uv) at y+ 5. The other 25 of 30 agree within 2%, three are undecided.
+4. So A may be used from y+ 30 up, with its label; everything below is open.
+5. The data can only show where an idea is wrong. They set, choose and support nothing.
+
+## What was run
+| Run | Box (h) | State |
+|---|---|---|
+| A main, B coarser | 4 pi x 2 pi | t 110 done and read; being extended to 210 |
+| C half box, D quarter box | 2 pi x pi, pi x pi/2 | D done, C running; not released |
+| E larger | 8 pi x 4 pi | with Marisol; not read |
+
+## Marks, t 10 to 110 ([table](data/marks_t110.txt), PROVISIONAL)
+| M1 stress line | M2 budgets | M3 two resolutions | M4 published | M5 its budgets | M6 error bars |
+|---|---|---|---|---|---|
+| pass | pass | **fail** | undecided | pass | not settled (-uv at 5: 2.6%) |
+
+## Is the grid fine enough, is the box long enough? ([table](data/reach_t110.txt))
+- **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 172 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so a poor B is the likely reason for the M3 failure. It is no proof that A is right there: only a finer run could show that, and none was run.
+- **Box.** Two-point averages at half of A's box are at most 4% of their value at no distance, for u along the stream, and mostly below 3%. A small part of the longest motions is held back.
+
+## What failed or was changed after the plan
+- The finer run was dropped after the averages were seen: with 20 time units it could never have passed. My slip in the plan.
+- The cost was counted at 400 steps per unit time; it took about 700. Box E went to a second machine for that reason.
+- My first test of whether E has forgotten its start couldn't fail on a steady drift. Theodric found it; the repaired rule is in the [amendment](amendment_E.md).
+
+## Not shown, not checked
+- One low speed, one flow, no logarithmic range, nothing longer than the box.
+- The runs' logs aren't replayed by `tools/verify_logs.py`: a run takes hours. D was made again bit for bit on another machine.
+- Nobody but me has read the averaging program line by line; the published case and the budgets are its test.
