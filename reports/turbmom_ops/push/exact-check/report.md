@@ -1,13 +1,13 @@
 # Form 1c's exchange on one true flow between walls (Aurelio, 26 December 2026)
-> **PROVISIONAL. Audit (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc on the coordinator's branch): all three words upheld with limits**; its wording binds. Still open: box A's extended marks, and a repeat of D by somebody else (`claude/push-exact-check-repeat`). Box C's words are still missing.
-> Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`.
+> **PROVISIONAL. Audit (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc on the coordinator's branch): all three words upheld with limits**; its wording binds. Still open: box A's extended marks, and a judge's reading of box C's words. D was repeated by Marguerita on another machine: the same words, bit for bit (`claude/push-exact-check-repeat`, b941598).
+> Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`, `logs/C_word.log`.
 
 **The answer in five lines**
 1. Given the true averages of the flow in box D, form 1c's exchange **misses** on energy by wave (Q1) and on energy by wave and height (Q2).
 2. On what feeds -uv (Q3) it **isn't shown wrong**, which means undecided at the line: a difference is known, not that it is larger than the line. **My main prediction, a miss on Q3, failed.**
 3. So D's averages aren't a steady state of form 1c on D's waves.
 4. Every check in the plan holds, among them two known answers, one "right" and one "wrong".
-5. This is about the flow in D only. It says nothing of a channel, of the form's own solution, or of which part of the form is at fault.
+5. The same test on the flow in box C gives the same three words (not audited yet). All this is about the flows in D and C only. It says nothing of a channel, of the form's own solution, or of which part of the form is at fault.
 
 ## The words, box D
 N_f is the form's exchange, N_x the exact one. r = sum(N_f N_x)/sum(N_x²), d = sum abs(N_f - N_x)/sum abs(N_x). Half intervals: 95% noise, its shift and the numerics, all added.
@@ -40,7 +40,19 @@ Q1: (0.505 - 0.059)/1.059 = 0.42, Q2: (0.634 - 0.079)/1.079 = 0.51; with the for
 - *If M1, M2 or M4 of A fails after its extension, all words here are pending.*
 - *The wobble of the plane average* is left out of both sides. The exact exchange with it, held against the one without it, gives r 1.087, 1.088, 1.109 and d 0.059, 0.079, 0.092 (Q1, Q2, Q3).
 
-## The checks
+## The words, box C (not audited yet)
+"The same test on C says" (2 pi x pi, Re_tau 150, at C's own resolution; intervals added from the rounded parts, `logs/C_word.log`):
+
+| Question | r | d | Word |
+|---|---|---|---|
+| Q1 waves | 1.297 +- 0.039 | 0.404 +- 0.034 | **misses here**, lines crossed: r (by 0.008 only) and d |
+| Q2 waves and heights | 1.459 +- 0.048 | 0.541 +- 0.033 | **misses here**, lines crossed: r and d |
+| Q3 feeds uv | 0.978 +- 0.020 | 0.180 +- 0.016 | **not shown wrong here**; a difference is known; this isn't support |
+| whole matrix, no line | 1.343 +- 0.047 | 0.535 +- 0.055 | none |
+
+E1 to E6 hold: E1 r within 0.002 of 1, d at most 0.018; E2 r 0.97 to 0.99, d at most 0.073; E3 "misses" on all three; E4 at most 0.005; E5 4e-9, none, 0.000; E6 1664 (kx), 2783 (kz). Wobble: r 1.020, 1.020, 1.023, d 0.019, 0.026, 0.023. With the step above, d against X is at least 0.38 (Q1) and 0.50 (Q2), 0.34 and 0.47 with the error bars taken off: C's averages aren't a steady state of form 1c on C's waves. C neither confirms D nor measures its error; no size is compared between them. C's table by class is in its log. The labels above stand beside these numbers too.
+
+## The checks, box D
 | Check | Result |
 |---|---|
 | E1 two routes to the exact exchange | r within 0.004 of 1, d at most 0.015: holds |
@@ -50,7 +62,7 @@ Q1: (0.505 - 0.059)/1.059 = 0.42, Q2: (0.634 - 0.079)/1.079 = 0.51; with the for
 | E5 energy made; cap maps; last ages | 4e-8 of what is moved; none uncertified; 0.000: holds |
 | E6 fall of the energy to the last wave | 7876 (kx), 38343 (kz): holds |
 
-## Where it misses
+## Where it misses, box D
 Energy handed to a class, in per cent of the sum of all sizes: exact / form / interval of the difference.
 
 | Class | y+ 0-10 | 10-30 | 30-60 | 60-150 |
@@ -75,3 +87,4 @@ Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2,
 
 ## Not checked
 The cause of the miss, the cap's share included (it cuts at every early age; no run without it exists); how bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The full test suite and CI haven't been run on this.
+The print program was changed for memory before C's words (it leaves out a pressure table it doesn't use); D's output stayed the same, line for line.

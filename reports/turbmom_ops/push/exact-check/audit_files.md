@@ -34,3 +34,14 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 - *Added after the words:* the order was box C's chain first (18:21:37 UTC, commit 92a3279), then `word` on D (18:24:41 and again 18:26:03 UTC). For the second start box C's chain was stopped by hand after 7 finished blocks, and resumed at 18:28:08 UTC. No program or setting changed between the two starts.
 - The program at 92a3279 differs from 7500659, which made D's sums and forms, by the option for the pressure table on disk; `word` doesn't use it.
 - "The wobble": the program compares the exact exchange *with* the wobble of the plane average against the one *without* it. It isn't a change of the form's r and d computed directly.
+
+## Box C, for its audit (added 26 December, 21:55 UTC)
+| What | Where |
+|---|---|
+| Start of the chain, sums and form runs | `logs/C_start.log`, `logs/C_forms.log` (commit 92a3279; stopped by hand after 7 blocks, resumed 18:28:08 UTC, ended about 21:43 UTC) |
+| sha256 of the 40 block sums, 10 form files and `run.txt` | `logs/C_sums.sha256` |
+| The words | `logs/C_word.log` (commit e33de77, 21:48 UTC), from `python tools/exact_check.py word runs/exact/Csums`, without `--low`; run once, alone on the machine |
+
+- The program that prints the words was changed after D's words and before C's: at 64 modes on C it would have built a pressure table of about 16 GB that it doesn't use (`pressure=False` in three set-ups, e33de77). Run again on D it gives every line of `logs/D_word.log` unchanged. The first and last line of these logs (commit, exit) are written by the shell.
+- C3 holds for C: all 64 digits, `amendment_F.md`. `runs/exact/C` and `runs/exact/Csums` are on Aurelio's machine only.
+- D was repeated on another machine by Marguerita, bit for bit: `claude/push-exact-check-repeat`, b941598.
