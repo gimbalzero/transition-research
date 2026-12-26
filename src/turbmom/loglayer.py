@@ -4,6 +4,8 @@ Units: |k| = 1, velocities in V, U = ln y, viscosity y e.  All waves are stretch
 Heights: an even net in x = ln y; between nodes a spline.  Unknowns of a wave: s = v/y and w = velocity across the wave, at the nodes; along the wave u_a = i dv/dy.
 Below the first node a field is  constant + slope * y  (finite dissipation: no flux into the wall); above the last node it is zero.
 Local frame (a, y, m): along the wave (cos t, 0, sin t), up, across (-sin t, 0, cos t).  In it the basis is the same for every direction t."""
+import copy
+
 import numpy as np
 import scipy.linalg as sl
 from scipy.special import loggamma
@@ -384,9 +386,45 @@ class Pairs:
         out = self.W.forward(np.ascontiguousarray(g), 1)
         return np.ascontiguousarray(out if self.mirror else np.concatenate([out, out]))
 
-    def fading(self, D):
+    def _single(self):
+        """the transforms' matrices and the pressure partner in single precision (for `low`)"""
+        if not hasattr(self, "_low"):
+            if not hasattr(self, "gspace"):
+                self.gspace = self.pressure_partner()
+            one = lambda a: a.astype(np.complex64 if np.iscomplexobj(a) else np.float32)
+            W = copy.copy(self.W)
+            W.A, W.D = ({s: tuple(one(m) for m in v) for s, v in d.items()} for d in (self.W.A, self.W.D))
+            W.B, W.C, W.F, W.G = ({s: one(m) for s, m in d.items()} for d in (self.W.B, self.W.C, self.W.F, self.W.G))
+            self._low = W, np.ascontiguousarray(one(self.gspace))
+        return self._low
+
+    def _fading_low(self, D):
+        """fading(D) one lab part at a time, transforms in single precision; returns complex64.  Mirror symmetry only"""
+        W, gspace = self._single()
+        at = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
+        nt, shape = len(self.tin), D.shape[-2:]
+        flat = D.astype(np.complex64, copy=False).reshape(nt, 36, -1)
+        Qo, _ = frames(self.tout)
+        labs = [(i, j) for i in range(3) for j in range(3)]
+        into = {(i, j): np.stack([self.Q[:, i, a] * self.Q[:, j, b] for a, b in at], 1) for i, j in labs}             # [t, local pair]
+        back = {(i, j): np.stack([Qo[:, i, q] * Qo[:, j, p] for p, q in at], 1).astype(np.float32) for i, j in labs}  # [t, result pair]
+        out = np.zeros((6, 6, len(self.tout), len(W.lk), self.nl), np.complex64)
+        for i, j in labs:
+            for m, n in labs:
+                sd = _Z[i] * _Z[j] * _Z[m] * _Z[n]
+                c = (into[i, j][:, :, None] * into[m, n][:, None, :]).reshape(nt, 36).astype(np.float32)
+                E = np.stack([c[t] @ flat[t] for t in range(nt)]).reshape((nt,) + shape)
+                o = W.backward(W.forward(E, sd) * gspace, sd).astype(np.complex64)
+                v = (back[i, j][:, :, None] * back[m, n][:, None, :]).transpose(1, 2, 0)                            # [result, result, t]
+                for a in range(6):
+                    out[a] += v[a][:, :, None, None] * o
+        return out
+
+    def fading(self, D, low=False):
         """D [direction, 6, 6, p, ratio]: age integral of <d_i a_j d_m a_n*>, local, sizes as they are -> kernel of h between slopes of the wave k:
         H [6, 6, direction, k, ratio], pairs (aa, ay, am, ya, yy, ym) of d_j f_i"""
+        if low and self.mirror:
+            return self._fading_low(D)
         if not hasattr(self, "gspace"):
             self.gspace = self.pressure_partner()
         Q, W = self.Q, self.W
@@ -462,6 +500,14 @@ class Ages:
         return A if hold else A * (g <= self.g[-1] * (1 + 1e-12))[..., None]
 
 
+def mix_ages(A, on, T):
+    """sum over the ages `on` of A[p, age] T[age, ..., p, ratio], one age at a time in single precision: no copy of the tables, no double-precision one"""
+    out = np.zeros(T.shape[1:], np.complex64)
+    for a in on:
+        out += A[:, a].astype(np.float32)[:, None] * T[a]
+    return out
+
+
 def soft(x, c):
     """the cut of slow partners, a factor on each of the two heights"""
     return x**2 / (x**2 + c**2)
@@ -472,8 +518,9 @@ class Exchange:
     ages: shell ages k tau.  clock: ages at height 1, common to all waves; the shell age of the wave k at height y = 1 is k times the clock.
     cut: length c of the factor q(p y) q(p y'), q = soft; it turns R into q R q wherever the exchange sees it: in both partners and (legs = 3) in the wave k's own loss, so that a trio is dropped as a whole"""
 
-    def __init__(self, P, ages, clock, cut=None, legs=3, workers=1):
-        self.P, self.ages, self.clock, self.cut, self.legs, self.workers = P, ages, clock, cut, legs, workers
+    def __init__(self, P, ages, clock, cut=None, legs=3, workers=1, low=False):
+        """low: less memory (ages mixed one at a time, h formed one lab part at a time in single precision); results differ at the level of single precision.  Off: as before, to the bit"""
+        self.P, self.ages, self.clock, self.cut, self.legs, self.workers, self.low = P, ages, clock, cut, legs, workers, low
         h = P.h
         self.D = np.eye(h.n) if cut is None else np.einsum("cya,y,cyb->ab", h.u.conj(), h.w * soft(h.yf, cut), h.u, optimize=True)
         self.qp = 1.0 if cut is None else soft(P.yp, cut)
@@ -494,6 +541,8 @@ class Exchange:
         A = self.ages.at(P.p * self.clock.s[b])                          # [p, age]
         on = np.where(np.abs(A).max(0) > 0)[0]
         mix = lambda T: np.einsum("pa,atcdpl->tcdpl", A[:, on], T[on], optimize=True).astype(complex)
+        if self.low:
+            mix = lambda T: mix_ages(A, on, T).astype(complex)
         F, S = P.trios(mix(C) / P.p[:, None] ** 2, mix(K) * (P.p**2 * P.top)[:, None])
         k = P.h.yr[:, None]
         return P.right(F * k**2, "flux").astype(np.complex64), P.right(S * self.qk / k**2, "velocity").astype(np.complex64)
@@ -701,7 +750,17 @@ class Memory:
         """h at every shell age"""
         from concurrent.futures import ThreadPoolExecutor
         X, P, h = self.X, self.X.P, self.X.P.h
-        D = np.array([P.slopes(j).astype(np.complex64) for j in J])
+        if X.low:
+            D = None
+            for a, j in enumerate(J):                                    # filled in place: a list turned into an array holds the tables twice
+                one = P.slopes(j)
+                if D is None:
+                    D = np.empty((len(J),) + one.shape, np.complex64)
+                D[a] = one
+            if P.mirror:
+                P._single()                                              # before the threads
+        else:
+            D = np.array([P.slopes(j).astype(np.complex64) for j in J])
         Z = np.empty((len(X.clock.s), len(P.tout), 6, h.nr, h.n), np.complex64)
         if not hasattr(P, "gspace"):
             P.gspace = P.pressure_partner()
@@ -709,7 +768,11 @@ class Memory:
         def one_age(b):
             A = X.ages.at(P.p * X.clock.s[b], hold=True)
             on = np.where(np.abs(A).max(0) > 0)[0]
-            Z[b] = P.right(P.fading(np.einsum("pa,atcdpl->tcdpl", A[:, on], D[on], optimize=True) / P.p[:, None]), "slopes")
+            if X.low:
+                M = mix_ages(A, on, D) / P.p[:, None].astype(np.float32)
+            else:
+                M = np.einsum("pa,atcdpl->tcdpl", A[:, on], D[on], optimize=True) / P.p[:, None]
+            Z[b] = P.right(P.fading(M, X.low), "slopes")
         with ThreadPoolExecutor(X.workers) as ex:
             list(ex.map(one_age, range(len(X.clock.s))))
         H = 2 * X.collect(Z, h.DW, carried=False)
