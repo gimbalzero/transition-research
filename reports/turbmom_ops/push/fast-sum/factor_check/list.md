@@ -1,0 +1,29 @@
+# The search in factors: conditions 1 to 11 on the committed files (Fitzwilliam, checker, 2026-12-26)
+Files: commit **2985d5d2** of claude/push-bench, read and run from a clean checkout. Conditions: `judge/push_factor_search_gate.md` (6a3533c4). I built none of it but the cap inside (`cap_factor.py`, the same file as mine at 362e0e99). Both validation logs (search, balance) replayed by me on another machine: every line the same. My own tries: [words.log](words.log), [program](words.py.txt).
+
+**In short: condition 6 is not met. So (a) may not start on this commit.** 1 to 5 and 7 are met, with small faults in 1. For (b), 8 needs one repair; 9 is met in the code; 10 and 11 can't be met yet.
+
+| | | Evidence |
+|---|---|---|
+| **1** | **met**, three small faults below | search log: "clock: word 'stopped: clock'", "G3 stop and resume bit-identical: True"; road log, end: seven states "True" after three kills; "t = 2, row guard clear", "t = 4, row guard clear"; `STEPS` = 30. Words no log shows (laminar, weak swirls, not settled there, steps used up): tried by me, all as in the plan |
+| **2** | **met** | "G4 ... energy lines met: True; own size of the balance 1e4; all lines met: False"; road log prints it with its block, words read after every step. At the edges the lines switch where the plan says (mine) |
+| **3** | **met** | `HARD` = 5, 1 - 1e-6, ages (0.01, 1.15, 10), at t = 4 and at S1's state; road log: "at t = 4 at most 2 motions of one block cut", "averages raised 0". The sentence "DIDN'T TEST A HARD STATE" makes (a) fail (read, no log) |
+| **4** | **met** | road log: "S4: the present program at S1's state, border 1e-08 ... maps without certificate 0". `cap_tight`, births whole, border the smaller of the two, uncertified means missed (read) |
+| **5** | **met** | the six "condition 5" lines, G2 within 1%, balance log at 1e-4, 1e-6, 1e-10. *The cap is mine: for its failures I go by these logs only.* The trial case is forced on the whole evaluation, not on one map; the first two are forced on maps |
+| **6** | **NOT MET** | "a guard refusal then ends (a) as 'guard'". **The word isn't given** (it says "S1 didn't converge, or row guard"), **and the end isn't kept: the same command, given again, solves the refused flow again** (words.log: guard asked twice for S1). The rest is met: weak swirls count, q isn't changed, seed 2 in the commit, no new q after 23:00, stop at 07:30 |
+| **7** | **met** | `report` and `word`: residuals, own size, "all other lines met / NOT met", "ended by", r/r_max by block. The word itself tried by me |
+| **8** | **not yet; one repair** | choice and RT2's line: by hand, not due yet. `lines_of` asks for the run's WORD, which comes only at its end: **RT6 at t = 5 but still running is refused, though the condition allows it.** Either repair it, or Ada says that only an ended run counts |
+| **9** | **met in the code** | `near`: the run's own births, steps and last age; only over or not over printed; `dear`: 10 x (guide + 12 evaluations), over 5 h not started, for the second search too, both only before 02:00. Road log, part 2: "over 20%: (b) ends", "ten steps 0.1 h" |
+| **10** | not due | S1 to S4: mine to read after the run |
+| **11** | not due | by hand; the program doesn't ask for it |
+
+**Small faults in 1**
+- On "blew up" and on "near a row" the guard is never closed; its own text in the road log says "NEVER CLOSED: stops ... may have passed unseen". Close it on every way out.
+- Step numbers and the size of the balance are printed before the guard has spoken. Section (d) says nothing of a refused solve is given. The page declares it openly; Ada should say yes or no.
+- Real time saves every 5 steps, not every step. It comes back bit-identical, so I count it as met.
+
+**The open choices**
+- *"Blew up" means next q:* I say yes. It can't make (a) hold wrongly. It makes the case found less hard, so the q that blew up are named in (a)'s sentence. One risk: any error of kind ValueError or LinAlgError on the way is also called "blew up". The kind of error should be printed.
+- *No certificate at the start means next q:* yes, on the same terms. The cap is mine, so Ada should decide this one.
+
+**Not checked:** (a) and (b) at their real sizes; memory and time of `near` for a run with 500 ages (its fields alone are about 2.6 GB by my count, beside the state); the comparison script behind the seven "True" isn't in the repository.
