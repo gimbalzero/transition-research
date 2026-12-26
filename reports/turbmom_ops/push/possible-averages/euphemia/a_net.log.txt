@@ -1,0 +1,11 @@
+least/greatest eigenvalue of N2_aa at the empty leg: min -10.2 median -0.796 max -0.000306
+three ways differ by 2.41842406777707e-15
+limit Q_a->0 (1e-2,1e-4,1e-6): distance to border value, worst net [1.91216729e+04 1.91216729e+02 1.91216729e+00]
+exact flow, leg a unstirred: R_a=e^2 X, least eig/trace of X min 0.000196 median 0.00125 max 0.00476  two ways differ 3.360318711764759e-16
+start a empty, t=.1,1,5,20,100: least eig/trace, WORST of 20 nets
+  settled rule N2  [-1.47799120e+01 -1.62519313e+00 -2.67169014e+00  7.80035641e-05
+  1.95354389e-04] 
+  exact at order e^2, no average of three at start [1.16936475e-10 9.90105291e-08 6.41221460e-06 7.38331034e-05
+ 1.94644809e-04]
+1c's cap at the settled state with leg a not stirred: largest survivors/present min 1.03 median 1.03 max 1.03 
+   change of N_aa by the cap / N2_aa min 6.9e-06 median 1.89e-05 max 0.00814
