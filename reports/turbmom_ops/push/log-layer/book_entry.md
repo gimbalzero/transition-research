@@ -10,7 +10,7 @@
 
 A no-slip wall holds a larger wave with 1/ln(y/y_v). So kappa may reach its limit as slowly as that.
 
-**Outcome.** The problem is closed on paper: `HINT` for the whole, two routes and a check, no judge on the paper routes themselves. Memory pages: `JUDGED`, sound with limits. **1c was not solved, no kappa was computed.** One check before the solve failed: with the cap the rounds don't settle on made-up steady states kept up by a push; without the cap they do (0.6% of production in three rounds).
+**Outcome.** The problem is closed on paper: `HINT` for the whole, two routes and a check, no judge on the paper routes themselves. Memory pages: `JUDGED`, sound with limits. **1c was not solved, no kappa was computed.** The checks before the solve weren't all met. The one that stopped us: with the cap the rounds don't settle on made-up steady states kept up by a push; without the cap they do (0.6% of production in three rounds).
 
 **Broke on.** My rounds held gain and loss too, against the plan I had frozen. My known state needed a push that takes energy out. My cut of slow partners pushed on uniform slips. A net's top cut into the waves that take the loss.
 **Taught.**
@@ -19,6 +19,7 @@ A no-slip wall holds a larger wave with 1/ln(y/y_v). So kappa may reach its limi
 - Test a cut on what must cost nothing, not only on energy.
 - Two programs agreed only after each had one slip corrected. Say so: it is no longer a blind agreement.
 - Reread the frozen plan's method before writing the solver.
+- When two programs differ, give one step's input as a formula and compare that step alone. It took an hour and cleared three suspects.
 - A colleague's page had two of our faults already. Read the neighbours first.
 
 **Closed.** Nothing about 1c. "A height-dependent cut on all three legs is harmless" is closed. **Unsure.** Whether a scale-free state of 1c exists; whether its memory ends; the 1/ln term; whether the cap or our handling of negative motions stops the rounds.

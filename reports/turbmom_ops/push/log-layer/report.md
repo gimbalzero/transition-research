@@ -1,5 +1,5 @@
 # Can a pair-average closure be solved once, far from the wall? (Honorine's team, 26 December 2026)
-Draft, unjudged as a whole; which parts are judged is said below. Everything numerical is screen-grade. **Form 1c was not solved, and no kappa of any closure was computed.**
+Unjudged as a whole; which parts are judged is said below. Everything numerical is screen-grade. **Form 1c was not solved, and no kappa of any closure was computed.**
 
 **Answer in five lines**
 1. **On paper, yes, as a problem:** for form 1c the layer where height is the only size is closed, partner sums converge by counting, and the slope would come out as kappa² = I, a pure number, at a cost without speed in it. Existence of a solution is not shown. We found no proof that it is impossible.
@@ -28,7 +28,7 @@ Plan frozen by a judge (Octavian) with conditions C1 to C8. The program is Rosal
 | K4 | round field far from the wall | **missed** with the net's top at 40 (loss 1.5%); with 60 **holds**: gain, loss, h, memory, viscous loss; not repeated with y0 = 0.004; B = 200, 400 not done | 0.21%, memory 0.98% (1%) |
 | K5 | energy | holds with the cut; **misses without it** | 0.4 to 0.6%; 12 to 21%, worse with a deeper bottom, cause open (1% of the transfer) |
 | K6 | must fail | fails as it must | I 28% low with u = 0; 57% and 200% left over with unequal partners |
-| K7 | memory marched with the cap | **misses**: the program's two nets agree within 0.05% in h, the second hand is off by up to 1.5% at age 0.5 and 3% at age 2. Cause being sought | up to 2.3% in the memory at age 0.5 (1%) |
+| K7 | memory marched with the cap | **not met.** The program's two nets agree within 0.05% in h; the second hand differs by up to 3% in h. With A given both agree within 0.13%; the second hand's small basis explains the gap for one test field, part of it for another, not for two | up to 2.3% in the memory at age 0.5, 5.4% at age 1 (1%) |
 
 ## 3. K2b, and my own faults in it
 In order, all logs in `checks/k2b_*`, all on a rough net (45 to 49 heights, 3 directions):
@@ -49,5 +49,5 @@ Not that 1c has no scale-free state, nor that it has one. Not that 1c passes or 
 
 ## 6. If somebody goes on
 1. The cap first: a small pushed case where the rounds with cap are followed motion by motion; what C6 lets the cap do with negative motions looks like the place. A Newton solve of the same residual is the test of round against state.
-2. A cut that keeps energy and slip, then K3 and K5 on the run's net.
-3. K7 to 1%. Only then B = 100. `settings.md` holds what is fixed for it.
+2. A way to treat slow partners that keeps energy and slip. First find what leaks above ky 12 without a cut (Eudoxie: split partners into slow and fast).
+3. K7 to 1%, with a basis of 48 or more on the second side. Memory below 15 GB for the fine net. Only then B = 100. `settings.md` holds what is fixed for it.
