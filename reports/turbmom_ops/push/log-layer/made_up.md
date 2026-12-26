@@ -1,0 +1,26 @@
+# Made-up problems with known answers (Honorine). For two hands that don't see each other's programs
+Units: |k| = 1, velocities in V, U' = 1/y, U = ln y, half space y > 0, nu(y) = e y. Fields u = (u,v,w)(y) exp(i(kx x + kz z)), kx = cos t, kz = sin t, solenoidal, v(0) = 0, no stress at y = 0 from the wall (free slip; finite dissipation is enough), decaying at infinity.
+**L u** = P[ -i kx (ln y) u - (v/y) e_x + div(2 nu(y) S(u)) ], P the projection by pressure on solenoidal fields with v(0) = 0, S the symmetric gradient.
+
+## T1. The toy closure
+    0 = L R + R L^H + q0 P Q P^H,    nu = e y,  e = 1/B + c sqrt(I)
+    Q(y,y') = w(y) w(y') exp(-(y-y')²/2) times the 3x3 unit matrix,   w(y) = y exp(-y)
+    R(y,y') = <u u^H>;   I = - int_0^{2 pi} dt int_0^inf dy/y Re R_uv(y,y; t)
+(For |k| = 1 with y standing for ky. For other k the force scales as the problem does.) R is linear in Q, so I = q0 J(e). q0 = 1, B = 50. **Asked:** J(0.05), J(0.1), J(0.2), J(0.4) and I for c = 0.5 and c = 1, each to 0.3% with two resolutions.
+Symmetry: t -> -t mirrors w; t -> t + pi is the conjugate. So t in 0 to pi/2 is enough.
+
+## T2. Products at chosen points
+Made-up, smooth, positive, solenoidal averages: with a scalar amplitude and |p| = p, direction p^ = (cos t, 0, sin t), n = (0,1,0), m = p^ x n (horizontal, across the wave),
+
+    R_p(y,y') = p^-2 sum_{j=1..4} g_j(t) f_j(py) f_j(py')^H,       f_j a solenoidal field given by (V_j, W_j):
+    f = V n + i V' p^ + W m        (V' the derivative with respect to py; check: i p^ . f p + dV p/d(py) = 0 up to the sign of the convention: use f = V n + i V' p^)
+    V_1 = x e^-x,            W_1 = e^-x (1 + x/2)
+    V_2 = x² e^(-x/2)/2,     W_2 = -i 0.7 x e^(-x/2)
+    V_3 = 0,                 W_3 = 1/(1+x)²
+    V_4 = 0.6 x e^(-0.7x),   W_4 = 0.5 i e^(-1.4x)
+    g_1 = 1,  g_2 = 0.5 + 0.3 cos² t,  g_3 = 0.4 + 0.4 sin² t,  g_4 = 0.3 + 0.2 sin t cos t
+For t outside a half circle use R_{-p} = conj R_p. *(Whoever finds that g_4 or the phases break this or the mirror t -> -t in w uses the formula on 0 <= t < pi and the conjugate on the rest, and doesn't assume the mirror. The program under test may use the mirror; then g_4's product term is replaced by 0.3 for both.)*
+Made-up memory: G_p(tau) = exp(-i cos t · p · tau · ln y) exp(-0.4 p tau - 0.1 (p tau)²) times the projector, in the order [phase] [projector]; C_p = G_p R_p.
+**Asked:** gain G1 = [F_k(tau) G_k(tau)^H] and loss G2 = [S_k(tau) R_k G_k(tau)^H] of `bench.md` section 1 at |k| = 1, t = 0.3, 0.9, 1.4; tau = 0.5, 2; and their sum tested against five fields: with a = f_1, f_3 and f_2 of the wave k, the numbers <a, X b> for (a,b) = (1,1), (2,2), (3,3), (1,3), (2,3), X = G1 + G2 + h.c. Partners with p < 0.03 or q < 0.03 are left out by the factor p^4/(p^4 + 0.03^4) on R_p in gain and in loss alike, and on nothing else.
+Also h_k (E3) at the same waves between the same fields, with A_p(r) = exp(-0.3 p r) times the unit, at tau = 0.5 and 2.
+To 0.3% with two resolutions; say what is reached.

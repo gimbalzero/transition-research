@@ -17,8 +17,8 @@ B is numerics: the wanted number is the limit B -> infinity, approached as B^-0.
 ## Checks, all before 1c is solved. A miss stops the plan until its cause is found
 | | Check | Line |
 |---|---|---|
-| K1 | **Known answer, linear part and loop.** A toy: L exact, exchange replaced by an eddy viscosity c sqrt(I) y and a push of fixed shape. I follows from a second program (another hand, another method) | 1% in I, at two values of c |
-| K2 | **Known answer, whole exchange.** A made-up positive state r*; the push that makes it steady under 1c comes from brute-force sums by the second hand. The program, started 30% off, must come back to r* | 1% in I, 2% in each energy |
+| K1 | **Known answer, linear part and loop.** A toy: L exact, exchange replaced by an eddy viscosity c sqrt(I) y and a push of fixed shape ([made_up.md](made_up.md)). I follows from a second program (another hand, another method) | 1% in I, at two values of c |
+| K2 | **Known answer, whole exchange.** (a) Gain, loss and h at chosen waves, heights and ages for made-up averages and memories given as formulas ([made_up.md](made_up.md)), against brute-force sums by the second hand. (b) A made-up positive state r*, made steady under 1c by a push computed once: started 30% off, the rounds must come back to r* | (a) 1% of the net, (b) 1% in I, 2% in each energy |
 | K3 | Uniform slip: exchange and h on it | under 1e-3 of the single terms |
 | K4 | Round field far from the wall: gain, loss and h against a one-dimensional program for round turbulence | 1% |
 | K5 | Energy: sum of the exchange over waves at each height against its flux through heights | 1% of the production |
