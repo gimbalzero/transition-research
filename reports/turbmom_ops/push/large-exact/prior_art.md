@@ -74,3 +74,17 @@ would_change: showing the sharp-slice equation is not a rearrangement of the cut
 | Hernandez2021b | Same authors, Part 2: spanwise scale interactions (preprint 2021) | arXiv:2112.01972 | prior_art (large-exact) | open |
 
 Existing rows to mark "read in full": Farrell2016, Bretheim2015, Nikolaidis2018.
+
+# Second reading: runs that keep or remove chosen interactions (Cyprian; condensed by the lead)
+**Outcome: undecided. No published run found isolates exchange between streamwise lengths, and none of these fits a slope.**
+- [Chen & García-Mayoral 2025](https://arxiv.org/abs/2511.05428), read in full; replaces "search summary only" above. Channel, Re_tau 180, fixed pressure gradient, box 2 pi h x pi h x 2h. Kept: the terms with the largest mean energy transfer, 15, 30, 45 or 60% of all; 5% diverged. Whether kept terms conserve energy isn't stated.
+  - Mean: near the full one at 30 to 60%; at 15% about 1 wall unit low at the centre (by eye). Energy moves to *short* lengths.
+  - *For, weak:* the authors suggest, untested, that short waves pile up because net sinks were left out, and propose balance per wave. *Against, weak:* at 15% the balance is distorted, yet U+ goes down, opposite to the restricted model. Another set is missing, so this refutes nothing.
+- [Bae, Lozano-Durán & McKeon 2021](https://arxiv.org/abs/1911.07117), main text in full: removes the forcing of the rolls (kx = 0) only. Neither for nor against.
+- [Lozano-Durán et al. 2021](https://arxiv.org/abs/2005.05303), pp. 1-12: changes the linear operator, not classes of interactions. Says nothing here.
+
+Ratings unchanged. Lines for papers.md:
+| Chen2025 | Chen, J. & García-Mayoral, R. (2025). Interscale energy transfer in turbulent channels | arXiv:2511.05428 | prior_art (large-exact) | open |
+|---|---|---|---|---|
+| Bae2021 | Bae, H. J., Lozano-Durán, A. & McKeon, B. J. (2021). J. Fluid Mech. 914, A3 | arXiv:1911.07117 | prior_art (large-exact) | open |
+| LozanoDuran2021 | Lozano-Durán, A., Constantinou, N. C., Nikolaidis, M.-A. & Karp, M. (2021). J. Fluid Mech. 914, A8 | arXiv:2005.05303 | prior_art (large-exact), read in part | open |
