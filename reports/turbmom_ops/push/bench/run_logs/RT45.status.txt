@@ -1,2 +1,2 @@
-RT4x: running; t = 12.5 of 20; expected end about 22:30 UTC; odd: nothing seen; 2026-12-26T16:52:12Z
+RT4x: running; t = 13.1 of 20; expected end about 22:30 UTC; odd: nothing seen; 2026-12-26T17:22:31Z
 machine up since 2026-12-26 08:05 UTC, before RT4 started (no restart); processor Intel Xeon 2.10GHz x86_64
