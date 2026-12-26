@@ -8,14 +8,14 @@ run box net   Re signs    coupling draws sign-draws step
   2  A  1      4 true          0.8   128          1 0.04
   3  A  1      4 true         1.25   128          1 0.04
   4  A  1      4 guarded         1   256         16 0.04
-  5  A  1      8 true            1   128          1 0.04
-  6  A  1      8 true          0.8   128          1 0.04
-  7  A  1      8 true         1.25   128          1 0.04
-  8  A  1      8 guarded         1   256         16 0.04
-  9  A  1     16 true            1   128          1 0.04
- 10  A  1     16 true          0.8   128          1 0.04
- 11  A  1     16 true         1.25   128          1 0.04
- 12  A  1     16 guarded         1   256         16 0.04
+  5  A  1      8 true            1   512          1 0.04
+  6  A  1      8 true          0.8   512          1 0.04
+  7  A  1      8 true         1.25   512          1 0.04
+  8  A  1      8 guarded         1   512         16 0.04
+  9  A  1     16 true            1   512          1 0.04
+ 10  A  1     16 true          0.8   512          1 0.04
+ 11  A  1     16 true         1.25   512          1 0.04
+ 12  A  1     16 guarded         1   512         16 0.04
  13  A  1      8 plain           1   256         16 0.04
  14  A  2      4 true            1   128          1 0.04
  15  A  2      4 true          0.8   128          1 0.04
@@ -35,10 +35,10 @@ run box net   Re signs    coupling draws sign-draws step
  29  A  side   8 true         1.25   128          1 0.04
  30  A  side   8 guarded         1   256         16 0.04
  31  A  1      8 renamed         1   256         16 0.04
- 32  A  1      8 true            1    64          1 0.02
- 33  A  1      8 guarded         1    64         16 0.02
- 34  A  1     16 true            1    64          1 0.02
- 35  A  1     16 guarded         1    64         16 0.02
+ 32  A  1      8 true            1   512          1 0.02
+ 33  A  1      8 guarded         1   512         16 0.02
+ 34  A  1     16 true            1   512          1 0.02
+ 35  A  1     16 guarded         1   512         16 0.02
  36  B  1      8 true            1   512          1 0.04
  37  B  1      8 plain           1   512         32 0.04
  38  B  1      8 true          0.8   256          1 0.04
@@ -47,8 +47,8 @@ run box net   Re signs    coupling draws sign-draws step
  41  B  2      8 plain           1   512         32 0.04
  42  B  2      8 true          0.8   256          1 0.04
  43  B  2      8 true         1.25   256          1 0.04
- 44  B  1      8 true            1   128          1 0.02
- 45  B  1      8 plain           1   128         32 0.02
+ 44  B  1      8 true            1   512          1 0.02
+ 45  B  1      8 plain           1   512         32 0.02
 
 Fingerprints of the signs (sha256 of the packed table, trios in the program's order, 32 sign draws; B: the tables of all 55 periods in a row)
 A  net 1    guarded  5f0e75d007c8cbc7c5e33c82837d28e7179a077ac87299c48b2b18128d7d5d3e

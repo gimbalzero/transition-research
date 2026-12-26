@@ -480,9 +480,9 @@ def records(page):
     show("--- runs, records, refusals")
     rr = B.runs()
     count = lambda **k: sum(r["draws"] for r in rr if all(r[a] == b for a, b in k.items()))
-    want("draws: 640 at each strength and net in A, 256 plain, 640 side, 256 renamed, 256 halved; B 1536 on each net, 256 halved",
-         all(count(box="A", net=n, re=re, halved=False) - count(box="A", net=n, re=re, kind="plain") - count(box="A", net=n, re=re, kind="renamed") == 640 for n in "12" for re in (4, 8, 16))
-         and count(kind="plain", box="A", net="1") == count(kind="plain", box="A", net="2") == count(kind="renamed") == count(box="A", halved=True) == count(box="B", halved=True) == 256
+    want("draws: 640 at each strength and net in A, on net 1 at Re 8 and 16 2048, 256 plain, 640 side, 256 renamed, 2048 halved; B 1536 on each net, 1024 halved",
+         all(count(box="A", net=n, re=re, halved=False) - count(box="A", net=n, re=re, kind="plain") - count(box="A", net=n, re=re, kind="renamed") == (2048 if n == "1" and re > 4 else 640) for n in "12" for re in (4, 8, 16))
+         and count(kind="plain", box="A", net="1") == count(kind="plain", box="A", net="2") == count(kind="renamed") == 256 and count(box="A", halved=True) == 2048 and count(box="B", halved=True) == 1024
          and count(net="side") == 640 and count(box="B", net="1", halved=False) == count(box="B", net="2") == 1536 and len({B.key(r) for r in rr}) == len(rr) and max(r["number"] for r in rr) < 7777)
     want("each sign draw has its equal part of the draws, all sixteen or thirty-two", all(np.bincount([B.sign_draw(r, d) for d in range(r["draws"])]).tolist() == [r["draws"] // r["signs"]] * r["signs"] for r in rr))
     want("windows: 20 to 120, 20 to 220", B.CHUNK * B.THROWN == 20 and [B.CHUNK * B.CHUNKS[b] for b in "AB"] == [120, 220] and round(B.CHUNK / B.DT) * B.DT == B.CHUNK and B.SHEAR * B.CHUNK == 1)

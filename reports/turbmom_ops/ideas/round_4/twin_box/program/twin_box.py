@@ -149,10 +149,11 @@ def runs():
         out.append(dict(number=len(out) + 1, box=box, net=which, re=re, kind=kind, c=c, draws=draws, signs=signs, halved=halved))
     for which in ("1", "2"):
         for re in (4, 8, 16):
-            add("A", which, re, "true", 128)
-            add("A", which, re, "true", 128, c=0.8)
-            add("A", which, re, "true", 128, c=1.25)
-            add("A", which, re, "guarded", 256, 16)
+            many = which == "1" and re in (8, 16)
+            add("A", which, re, "true", 512 if many else 128)
+            add("A", which, re, "true", 512 if many else 128, c=0.8)
+            add("A", which, re, "true", 512 if many else 128, c=1.25)
+            add("A", which, re, "guarded", 512 if many else 256, 16)
         add("A", which, 8, "plain", 256, 16)
     add("A", "side", 8, "true", 128)
     add("A", "side", 8, "true", 128, c=0.8)
@@ -160,15 +161,15 @@ def runs():
     add("A", "side", 8, "guarded", 256, 16)
     add("A", "1", 8, "renamed", 256, 16)
     for re in (8, 16):
-        add("A", "1", re, "true", 64, halved=True)
-        add("A", "1", re, "guarded", 64, 16, halved=True)
+        add("A", "1", re, "true", 512, halved=True)
+        add("A", "1", re, "guarded", 512, 16, halved=True)
     for which in ("1", "2"):
         add("B", which, 8, "true", 512)
         add("B", which, 8, "plain", 512, 32)
         add("B", which, 8, "true", 256, c=0.8)
         add("B", which, 8, "true", 256, c=1.25)
-    add("B", "1", 8, "true", 128, halved=True)
-    add("B", "1", 8, "plain", 128, 32, halved=True)
+    add("B", "1", 8, "true", 512, halved=True)
+    add("B", "1", 8, "plain", 512, 32, halved=True)
     return out
 
 

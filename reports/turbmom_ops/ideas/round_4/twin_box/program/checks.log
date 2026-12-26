@@ -134,7 +134,7 @@ whole report on made-up readings: small, matter in A, in both, in B: pass
    Z too small: B can't say small: pass
    renamed twin off, put-back over a quarter, budget off: no mark: pass
 --- runs, records, refusals
-draws: 640 at each strength and net in A, 256 plain, 640 side, 256 renamed, 256 halved; B 1536 on each net, 256 halved: pass
+draws: 640 at each strength and net in A, on net 1 at Re 8 and 16 2048, 256 plain, 640 side, 256 renamed, 2048 halved; B 1536 on each net, 1024 halved: pass
 each sign draw has its equal part of the draws, all sixteen or thirty-two: pass
 windows: 20 to 120, 20 to 220: pass
 no go file, one with other hashes, a directory in a checkout: refused: pass

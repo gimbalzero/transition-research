@@ -110,6 +110,8 @@ def word_a(x, counts, step_ok, sound):
                 carry |= set(pair)
     if carry:
         return "they matter" if near(carry) else "no decision"
+    if any(counts["1", re] and counts["2", re] and not step_ok.get(re, True) for re in (4, 8, 16)):
+        return "no decision"
     if all(inside(x[n, re][1], SMALL) for n in "12" for re in good):
         return "small here" if near(good) else "no decision"
     return "no decision"
@@ -172,7 +174,8 @@ def report(out, show=print, data=None):
     budget = {b: np.max([v["budget"] for q, v in d.items() if q[0] == b]) for b in "AB"}       # a value that isn't a number stays one and fails
     show("--- checks in production")
     for b in "AB":
-        show(f"box {b}: energy budget, worst draw, over the energy put in: {budget[b]:.1e} {ok(budget[b] < 0.01)} (limit 1%)")
+        size = f"{budget[b]:.1e} " if b == "A" else ""
+        show(f"box {b}: energy budget, worst draw, over the energy put in: {size}{ok(budget[b] < 0.01)} (limit 1%)")
     p = np.concatenate([v["power"] for v in d.values()])
     show(f"power put in, all draws: 1 within 4 standard errors: {ok(abs(p.mean() - 1) <= 4 * p.std(ddof=1) / len(p) ** 0.5)} (no mark hangs on it)")      # its scatter would tell the energy (W8)
     show(f"divergence at the end, worst piece: {max(v['div'] for v in d.values()):.1e}")

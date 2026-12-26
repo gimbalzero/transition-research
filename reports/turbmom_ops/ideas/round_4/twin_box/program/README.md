@@ -35,19 +35,24 @@ For the judge: read against [plan.md](../plan.md), W1 to W9 included.
 1. **Side net:** shortest wave = 1, so waves run from 1 to 4 and six are stirred. It gets its own slope runs (W1 says "each net").
 2. **Put-back:** step, put-back, then that step's kick on the upright net. No kicked energy is dropped at once.
 3. **Averages over all steps:** each step's average by the Runge-Kutta rule, not its end value, which would hold half a kick too much.
-4. **Halved step:** 64 guarded draws are 16 sign draws of 4, in B 128 are 32 of 4, compared with the same sign draws at full step. The slope is that of the full step. Noise is new, since no two runs may share a seed.
+4. **Halved step:** 512 guarded draws are 16 sign draws of 32, in B 512 are 32 of 16 (C1), compared with the same sign draws at full step. The slope is that of the full step. Noise is new, since no two runs may share a seed.
 5. **t interval (W4):** t value times the root of the summed squares, true and slope runs included. "Wider" means the longer interval; it is used whole.
 6. **Counts:** by values, without intervals. Equal-energy share computed from the net; it rounds to the plan's 0.88 and 0.92.
-7. **Failed step check** at a strength takes it out; with fewer than two left, no mark. **Failed budget** (worst draw, 1%): no mark in that box.
+7. **Failed step check** at a strength takes it out; with fewer than two left, no mark; "small" can't be said by A then (C2). **Failed budget** (worst draw, 1%): no mark in that box.
 8. **Nets apart by more than 0.05** is asked at the strengths that carry the word: for "matter" those of the pairs, for "small" all that count.
 9. **A "matter", B "small":** both told, no joint word.
 10. **Budget in B** needs work and loss, so the kernel's running sum of what each step misses holds total energy and S(-uv) at once. By its letter W8 forbids that; I see no budget without it. A record keeps window averages only
-   (A: h; B: -uv, viscous and put-back loss), the finished budget ratio and the power put in, so total energy can't be put together from it.
+   (A: h; B: -uv, viscous and put-back loss), the finished budget ratio and the power put in, and still gives energy away (corrected by the judge):
+   the scatter of the power put in over draws tells the stirred energy, and it lies beside -uv. Only the sealing protects it: **nobody opens or summarises a record except through `words.report`.**
 11. **Resume:** by pieces of 16 draws, each well under a minute; an unfinished piece starts again from the same seeds.
 
 12. **Sign coins** hang on net and labels, so the two nets' draws are independent.
 
-## The judge is asked to rule on
+## The judge's word
+**Cleared with conditions** (Casilda, on ec736ca; `judge/twin_box_program_gate.md` on the coordinator's branch at 62a821b). In since, as its code lines say: C1, 512 draws in runs 5 to 12, 32 to 35, 44 and 45; C2, a counting strength
+with a failed step check keeps A from "small"; C3, B's budget as pass or FAIL without its size. Nothing else in the program changed. One production run, nothing rerun.
+
+## What the judge was asked to rule on (before C1 to C3)
 1. **W5 in A may fail through noise alone**, and at Re 8 that voids A. Found by Percival, repeated in `step_check_power.log` (no step error put in):
 
    | Halved draws, true and guarded each | slope 0.4, scatter of h per draw 2%; 2.5%; 3% | slope 0.3, same |
@@ -57,7 +62,7 @@ For the judge: read against [plan.md](../plan.md), W1 to W9 included.
    | 512, and 512 at full step too | 1.00; 1.00; 1.00 | 1.00; 1.00; 0.98 |
 
    The scatter with trios on is unknown and I haven't looked. Without trios Percival found 3.3% for the loss; the gate's slope at Re 8 is 0.40 and 0.36. **I propose 512 draws in each of the four halved runs, and 512 for the true, 0.8, 1.25 and guarded
-   runs of A on net 1 at Re 8 and 16; limits and words unchanged.** It costs minutes. No flow number has been seen. The program runs the frozen numbers until a judge says otherwise.
+   runs of A on net 1 at Re 8 and 16; limits and words unchanged.** It costs minutes. No flow number has been seen. Allowed as C1, B included.
 2. Choice 10. 3. Choice 7: "small" from the strengths left after one is taken out. 4. Choice 8: strict when both pairs carry and only Re 16 differs.
 5. The report prints "-uv above 0 (W2): pass or FAIL" as a check, a sign and no size.
 
