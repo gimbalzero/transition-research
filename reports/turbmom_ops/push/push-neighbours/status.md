@@ -1,3 +1,3 @@
-**How far:** 26 December, 05:05 UTC: the examiner's lines are committed before any card (`gideona/lines.md`); the inventor (Florian) is at work on the card.
-**Expected end:** card about 07:00, test about 10:00, one reply, judge if something survives; report by the evening of 26 December.
-**Odd:** the exact shear account in `question.md` holds nothing that the mean momentum equation doesn't (examiner, by hand and by a count; unjudged). It can't close anything by itself.
+**How far:** 26 December, 05:10 UTC: lines committed before the card (`gideona/lines.md`), card in (`florian/card.md`, unjudged); the examiner tests it now.
+**Expected end:** test about 07:00, one reply, then a judge on what survives; report around noon UTC on 26 December.
+**Odd:** the balance alone fixes neither rate nor size (author and examiner, separately; unjudged). A broad text search of the inventor's hit one closed file; the hook refused it and nothing was shown.

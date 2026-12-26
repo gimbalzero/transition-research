@@ -1,0 +1,47 @@
+
+== 1  one burst on a made-up profile: identities (exact)
+int Phi = 0.066764, int yV = 0.066764, Phi at far end -7.4e-17
+W = 0.028830 >= S_Phi^2 l^3/24 = 0.026744 ; W <= dV^2 l/8 = 0.125000
+uniform shear: W = 1/24  central step, same velocity difference: W = 1/8
+
+== 2  populations in uniform mean shear, no viscosity: does shear come back, and how much is found?
+bricks (two rows, shifted by half)             eta=<S>/U' 1.501  <S^2>/(2U'<S>) 0.750  sum W/(U' sum M) 1.0000  with stored energy 1.000000
+strangers, one size, seed 1                    eta=<S>/U' 1.000  <S^2>/(2U'<S>) 0.701  sum W/(U' sum M) 0.9999  with stored energy 1.000000
+strangers, one size, seed 2                    eta=<S>/U' 1.000  <S^2>/(2U'<S>) 0.701  sum W/(U' sum M) 1.0001  with stored energy 1.000000
+strangers, sizes 1/4 to 1                      eta=<S>/U' 1.000  <S^2>/(2U'<S>) 0.717  sum W/(U' sum M) 1.0000  with stored energy 1.000000
+strangers, half emptied (bound 4/3)            eta=<S>/U' 0.997  <S^2>/(2U'<S>) 0.577  sum W/(U' sum M) 1.0000  with stored energy 1.000000
+always where most shear lies                   eta=<S>/U' 1.772  <S^2>/(2U'<S>) 0.886  sum W/(U' sum M) 1.0000  with stored energy 1.000000
+same places for ever, no overlap: shear found 1.000 the first time, 0.0e+00 the second: edges reload only a burst that overlaps them
+viscosity on, nu in U' l^2 (bound: eta <= 2; tax = part of U' sum M that viscosity takes):
+  same places                        nu 0.020 gap  1.0  eta 0.717  tax 0.610  sum of the account 1.000000
+  strangers, same rate               nu 0.020 gap  1.0  eta 1.002  tax 0.254  sum of the account 1.000000
+  same places                        nu 0.020 gap 10.0  eta 1.000  tax 0.500  sum of the account 1.000000
+  strangers, same rate               nu 0.020 gap 10.0  eta 1.000  tax 0.342  sum of the account 1.000000
+  same places                        nu 0.002 gap  1.0  eta 0.275  tax 0.687  sum of the account 1.000000
+  strangers, same rate               nu 0.002 gap  1.0  eta 0.998  tax 0.109  sum of the account 1.000000
+
+== 3  the rate and the size stay open: bricks of any size l and any period th are steady
+l = 0.5 : S_found/U' 1.504, momentum moved per row / (U' l^2) 0.1250 (1/8 on paper) ; stress = that x U' l^2/th for EVERY th
+l = 1.0 : S_found/U' 1.501, momentum moved per row / (U' l^2) 0.1250 (1/8 on paper) ; stress = that x U' l^2/th for EVERY th
+l = 2.0 : S_found/U' 1.500, momentum moved per row / (U' l^2) 0.1250 (1/8 on paper) ; stress = that x U' l^2/th for EVERY th
+
+== 4  lineages: each burst leaves m seeds; a seed is ripe after tilt q; a burst on its patch wipes it
+exact for strangers with the clock on the mean shear: h >= (1-1/m)/q (union bound); ln m/q if bursts were a Poisson process
+h = wiping rate of a patch in units U' ; 'Poisson' = ln m / q ; stress/(U' l)^2 = eta h/24
+m 2 q 2 reach None clock on mean   h 0.291 0.287 (floor 0.250, Poisson 0.347)  eta 0.990 0.975  stress 0.0120 0.0116
+m 4 q 2 reach None clock on mean   h 0.461 0.463 (floor 0.375, Poisson 0.693)  eta 0.953 0.948  stress 0.0183 0.0182
+m 4 q 4 reach None clock on mean   h 0.230 0.231 (floor 0.188, Poisson 0.347)  eta 0.953 0.948  stress 0.0091 0.0091
+m 2 q 2 reach None clock on patch  h 0.228 0.237 (floor 0.250, Poisson 0.347)  eta 1.264 1.273  stress 0.0120 0.0125
+m 4 q 2 reach None clock on patch  h 0.476 0.477 (floor 0.375, Poisson 0.693)  eta 1.397 1.399  stress 0.0276 0.0277
+m 4 q 4 reach None clock on patch  h 0.238 0.239 (floor 0.188, Poisson 0.347)  eta 1.397 1.399  stress 0.0138 0.0139
+m 4 q 2 reach 3    clock on patch  h 0.571 0.574 (floor 0.375, Poisson 0.693)  eta 1.410 1.408  stress 0.0335 0.0336
+m 4 q 2 reach 1.5  clock on patch  h 0.665 0.658 (floor 0.375, Poisson 0.693)  eta 1.427 1.426  stress 0.0394 0.0390
+m 4 q 2 reach 1    clock on patch  h 0.722 0.724 (floor 0.375, Poisson 0.693)  eta 1.436 1.439  stress 0.0431 0.0433
+m 8 q 2 reach 1    clock on patch  h 0.950 0.956 (floor 0.438, Poisson 1.040)  eta 1.551 1.554  stress 0.0613 0.0618
+
+== 5  streaks feed rolls: stress that turns with the local gradient (paper algebra)
+source of streamwise vorticity, first order in the streak: k*(Delta*k**2 - Delta*m**2 + Delta1*U*m**2)*sin(k*z)*cos(m*y)/U
+tall streak (m=0): Delta*k**3*sin(k*z)/U  -> v_t = (Delta k^2/U) u, u_t = -U v, growth^2 = -Delta k^2
+<v^2>/<v0^2> = 1 - 4*x**2/35   <w^2>/<w0^2> = 8*x**2/35 + 1
+
+time 40 s
