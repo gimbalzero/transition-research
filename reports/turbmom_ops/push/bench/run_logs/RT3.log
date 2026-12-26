@@ -18,3 +18,17 @@ RT3 t 1.60  energy 0.3720  share of <uv> 0.042  lowest -9.8e-12 own -3.1e-09  bu
 RT3 t 1.70  energy 0.3796  share of <uv> 0.041  lowest -7.2e-12 own -2.4e-09  budget miss of the last full unit 8.9e-05
 RT3 t 1.80  energy 0.3869  share of <uv> 0.040  lowest -6.9e-12 own -4.2e-10  budget miss of the last full unit 8.9e-05
 RT3 t 1.90  energy 0.3938  share of <uv> 0.039  lowest -5.7e-12 own -1.2e-10  budget miss of the last full unit 8.9e-05
+RT3 t 2.00  energy 0.4005  share of <uv> 0.038  lowest -5.5e-12 own -1.1e-10  budget miss of the last full unit 8.9e-05
+RT3 t 2.10  energy 0.4069  share of <uv> 0.036  lowest -5.5e-12 own -1.1e-09  budget miss of the last full unit 1.7e-06
+RT3 t 2.20  energy 0.4130  share of <uv> 0.035  lowest -3.6e-12 own -4.6e-10  budget miss of the last full unit 1.7e-06
+RT3 t 2.30  energy 0.4188  share of <uv> 0.034  lowest -3.5e-12 own -3.3e-10  budget miss of the last full unit 1.7e-06
+RT3 t 2.40  energy 0.4243  share of <uv> 0.033  lowest -2.9e-12 own -1.5e-10  budget miss of the last full unit 1.7e-06
+RT3 t 2.50  energy 0.4296  share of <uv> 0.032  lowest -2.0e-12 own -2.1e-11  budget miss of the last full unit 1.7e-06
+RT3 t 2.60  energy 0.4347  share of <uv> 0.031  lowest -1.4e-12 own -2.6e-10  budget miss of the last full unit 1.7e-06
+RT3 t 2.70  energy 0.4395  share of <uv> 0.031  lowest -5.3e-12 own -1.6e-09  budget miss of the last full unit 1.7e-06
+RT3 t 2.80  energy 0.4441  share of <uv> 0.030  lowest -5.1e-12 own -1.7e-09  budget miss of the last full unit 1.7e-06
+RT3 t 2.90  energy 0.4485  share of <uv> 0.029  lowest -5.8e-12 own -2.2e-09  budget miss of the last full unit 1.7e-06
+RT3 t 3.00  energy 0.4527  share of <uv> 0.028  lowest -2.8e-12 own -1.0e-09  budget miss of the last full unit 1.7e-06
+RT3 t 3.10  energy 0.4567  share of <uv> 0.028  lowest -4.6e-12 own -2.1e-09  budget miss of the last full unit 2.4e-07
+RT3 t 3.20  energy 0.4606  share of <uv> 0.027  lowest -1.5e-12 own -6.3e-10  budget miss of the last full unit 2.4e-07
+RT3 t 3.30  energy 0.4643  share of <uv> 0.026  lowest -1.3e-12 own -6.0e-10  budget miss of the last full unit 2.4e-07
