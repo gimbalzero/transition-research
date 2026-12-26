@@ -99,3 +99,17 @@ def test_end_to_end(tmp_path):
         tool.ec.tables = real
     for q in tool.QS:
         assert low[q] == pytest.approx((1, 0), abs=1e-9) and whole[q][1] > 0.1
+
+
+def test_pressure_table_on_disk(tmp_path):
+    snapshots(tmp_path / "run", 1)
+    J = None
+    for where in (None, tmp_path):
+        ch = tool.setup(tmp_path / "run", 14, scratch=where)[1]
+        if J is None:
+            a = np.random.default_rng(0).standard_normal((2, ch.nw, ch.n, ch.n))
+            J, first = a @ a.transpose(0, 1, 3, 2) + 0j, None
+        h = ch.fade(J)
+        assert first is None or np.array_equal(h, first)
+        first = h
+    assert len(list(tmp_path.glob("kern_*/*.npy"))) == 36

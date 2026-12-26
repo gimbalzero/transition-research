@@ -34,10 +34,10 @@ def put(path, **a):
     os.replace(tmp, path)
 
 
-def setup(run, Nv, threads=4, pressure=True):
+def setup(run, Nv, threads=4, pressure=True, scratch=None):
     snaps = sorted(Path(run).glob("snap_*.npz"))
     sim = from_file(snaps[0], frame=0.0)
-    return sim, ec.bench_for(sim, Nv, threads, pressure=pressure), snaps
+    return sim, ec.bench_for(sim, Nv, threads, pressure=pressure, scratch=scratch), snaps
 
 
 def streaks_off(sim):
@@ -116,7 +116,7 @@ def form(p):
     pick = set(range(len(files))) - (groups(len(files))[p.leave] if p.leave is not None else set())
     m = mean_of(files, n, pick, ["R", "U"])
     pool = Pool(4)                                                       # before the large arrays exist
-    sim, ch, _ = setup((p.out / "run.txt").read_text(), p.Nv)
+    sim, ch, _ = setup((p.out / "run.txt").read_text(), p.Nv, scratch=os.environ.get("SCRATCH"))   # SCRATCH: the pressure table goes there
     um = ec.Sampler(sim, ch).mean(m["U"])
     s, t = ages_of(p.first, p.ratio), time.time()
     R = (m["R"] + herm(m["R"])) / 2

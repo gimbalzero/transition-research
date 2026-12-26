@@ -22,8 +22,33 @@ class Bare(Channel):
         self.kern = None
 
 
-def bench_for(sim, Nv, threads=4, single=True, pressure=True):
-    """a bench channel on exactly the waves of the simulation"""
+class OnDisk(Channel):
+    """the bench channel with its pressure table in files instead of memory: the same numbers"""
+    class Shelf(dict):
+        def __init__(self, where):
+            self.where = where
+
+        def __setitem__(self, key, a):
+            path = f"{self.where}/{key[0]}_{key[1]}.npy"
+            np.save(path, a)
+            super().__setitem__(key, np.asarray(np.load(path, mmap_mode="r")))
+
+    @property
+    def kern(self):
+        return self._kern
+
+    @kern.setter
+    def kern(self, _):                                                   # Channel starts its table with an empty dict and fills it array by array
+        import tempfile
+        self.folder = tempfile.TemporaryDirectory(prefix="kern_", dir=self.scratch)
+        self._kern = self.Shelf(self.folder.name)
+
+
+def bench_for(sim, Nv, threads=4, single=True, pressure=True, scratch=None):
+    """a bench channel on exactly the waves of the simulation; scratch: a directory for the pressure table, where memory is short"""
+    if scratch is not None:
+        OnDisk.scratch = scratch
+        return OnDisk(Even(sim.Kx, sim.Kz, sim.Lx, sim.Lz), Nv, sim.nu, threads, single)
     return (Channel if pressure else Bare)(Even(sim.Kx, sim.Kz, sim.Lx, sim.Lz), Nv, sim.nu, threads, single)
 
 
