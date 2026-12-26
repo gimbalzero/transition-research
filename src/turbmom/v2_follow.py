@@ -1,0 +1,120 @@
+"""Following a steady state of a pair closure on the bench's channel while its stirring is changed (reports/turbmom_ops/push/fast-sum/follow/plan.md).  Research code, screen-grade.
+
+State: mean flow U, averages R, strength q of a given stirring Q1 >= 0.   0 = L[U] R + h.c. + X(R; memory) + q Q1,   0 = drive + stress(R) - nu mu U.
+One round: the memory G is computed from (U, R) and held; then U, R and q change together, gain and loss, mean flow and stress in one linear solve.
+Either q is given, or the energy of the swirls is given and q is solved for: then a smallest q (a turning back) is an ordinary point of the path.
+No hold, no mixing, no pseudo time: a state with negative averages stays as it is and is reported."""
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+from .v2_bench import exchange, herm, solve_waves
+
+sym = lambda A: A + herm(A)
+
+
+class Follow:
+    def __init__(self, ch, memory, ages, weights, Q1, drift=None):
+        """memory(ch, U, R, ages, info) -> G; drift(tau, U) -> age x mean speed on the half heights for a net spaced by ratio, or None"""
+        self.ch, self.memory, self.s, self.w, self.Q1, self.drift = ch, memory, ages, weights, Q1, drift
+        self.L0 = ch.linear(0 * ch.mu)
+        self.sums = 0
+        self.size = np.sqrt(ch.mult[None, :, None, None])
+
+    def dot(self, a, b):
+        return float((np.conj(a * self.size) * (b * self.size)).sum().real)
+
+    def partners(self, X, G, U):
+        self.sums += 1
+        call = lambda q: self.ch.partners(q[0] @ X, q[0]) if self.drift is None else self.ch.partners(q[0] @ X, q[0], self.drift(q[1], U))
+        with ThreadPoolExecutor(self.ch.threads) as ex:
+            out = list(ex.map(call, zip(G, self.s)))
+        return np.array([a for a, _ in out]), np.array([b for _, b in out])
+
+    def look(self, U, R, q):
+        """everything that belongs to a state: memory, F, S and what is left of both balances"""
+        ch, info = self.ch, {}
+        G = self.memory(ch, U, R, self.s, info)
+        F, S = self.partners(R, G, U)
+        ev = dict(G=G, F=F, S=S, w=self.w, info=info)
+        L = ch.linear(U)
+        res = sym(L @ R) + exchange(ev, R) + q * self.Q1
+        res[:, 0] = 0
+        return ev, L, res, ch.push(R) - ch.nu * ch.mu * U
+
+    def round(self, U, R, q, energy=None, tol=0.01, most=30, seen=None):
+        """one round from (U, R, q); energy: prescribed swirl energy (q is then solved for).  seen: look(U, R, q) if already there"""
+        ch, dot = self.ch, self.dot
+        ev, L, res, rm = seen or self.look(U, R, q)
+        base = ch.push(0 * R)
+        e0 = np.sqrt(ch.total(R @ R))
+
+        def flow(d):                                                         # change of the mean flow that a change d of the averages brings
+            return (ch.push(d) - base) / (ch.nu * ch.mu)
+
+        def linear(d):
+            e = 1e-3 * e0 / max(np.sqrt(ch.total(d @ d)), 1e-300)
+            F1, S1 = self.partners(R + e * d, ev["G"], U)
+            out = L @ d + (ch.linear(flow(d)) - self.L0) @ R
+            for wj, G, F, S, Fp, Sp in zip(self.w, ev["G"], ev["F"], ev["S"], F1, S1):
+                out = out + wj * ((Fp - F) / e + Sp @ d + (Sp - S) @ R / e) @ herm(G)
+            out = sym(out)
+            out[:, 0] = 0
+            return out
+        guide = lambda b: solve_waves(L, dict(ev, F=0 * ev["F"]), np.zeros_like(R), 1e12, b, tol=1e-3, threads=ch.threads)[0]
+
+        def solve(b):
+            """d with linear(d) = -b"""
+            beta = np.sqrt(dot(b, b))
+            V, Z, H = [-b / beta], [], np.zeros((most + 1, most))
+            for m in range(most):
+                Z.append(guide(-V[-1]))
+                v = linear(Z[-1])
+                for i, a in enumerate(V):
+                    H[i, m] = dot(a, v)
+                    v = v - H[i, m] * a
+                H[m + 1, m] = np.sqrt(dot(v, v))
+                V.append(v / (H[m + 1, m] + 1e-300))
+                g = np.zeros(m + 2)
+                g[0] = beta
+                y = np.linalg.lstsq(H[: m + 2, : m + 1], g, rcond=None)[0]
+                left = np.linalg.norm(H[: m + 2, : m + 1] @ y - g) / beta
+                if left < tol:
+                    break
+            d = sum(a * z for a, z in zip(y, Z))
+            return (d + herm(d)) / 2, m + 1, left
+        U0 = rm / (ch.nu * ch.mu)                                            # the mean flow's own miss goes in at once
+        res = res + sym((ch.linear(U0) - self.L0) @ R)
+        a, n, l1 = solve(res)
+        dq = 0.0
+        if energy is not None:
+            b, n2, l2 = solve(self.Q1)
+            dq = (energy - ch.total(R) - ch.total(a)) / ch.total(b)
+            a, n, l1 = a + dq * b, n + n2, max(l1, l2)
+        return U + U0 + flow(a), R + a, q + dq, dict(inner=n, left=l1)
+
+    def measure(self, U, R, q, seen):
+        """residuals over what is supplied, from the state itself; lowest average; no profile, friction or bulk number"""
+        ch, (ev, L, res, rm) = self.ch, seen
+        rate = lambda A: float((ch.mult * np.abs(np.linalg.eigvalsh(A)).sum((0, -1))).sum() / 2)
+        uv, w, du = ch.stress(R), ch.w[: ch.nh], (ch.dphi @ U)[: ch.nh]
+        make, stir = float(-2 * (w * uv * du).sum()), float(q * ch.total(self.Q1))
+        e = np.linalg.eigvalsh(R[:, 1:])
+        top = np.maximum(e[..., -1], 1e-300)
+        return dict(rate=rate(res) / max(abs(make) + abs(stir), 1e-300), mean=float(np.abs(rm).max() / np.abs(ch.push(0 * R)).max()), energy=float(ch.total(R)), q=float(q), share=float(np.abs(uv).max()),
+                    stirred=stir / max(abs(make) + abs(stir), 1e-300), lowest=float(min((e[..., 0] / top).min(), 0)), lowest_all=float(min(e.min() / e.max(), 0)), uncertified=ev["info"].get("uncertified", 0),
+                    maps=ev["info"].get("maps", 0), cuts=max(ev["info"].get("cuts", [0]), default=0))
+
+    def settle(self, U, R, q, energy=None, line=1e-3, most=30, tell=None):
+        """rounds until both residuals are below `line`; returns the state, its measure, and whether it got there"""
+        for n in range(most):
+            seen = self.look(U, R, q)
+            m = dict(self.measure(U, R, q, seen), n=n)
+            if tell:
+                tell(m)
+            if not np.isfinite(m["rate"]) or m["energy"] > 1e4 or m["energy"] < 0:
+                return U, R, q, m, False
+            if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line):
+                return U, R, q, m, True
+            U, R, q, _ = self.round(U, R, q, energy, seen=seen)
+        return U, R, q, m, False
