@@ -53,9 +53,9 @@ If E at zero stirring agrees with nothing A1 passed through, that is said. Bulk 
 | Check | Line | State |
 |---|---|---|
 | Two starts (energies 6 and 60) on the first user, same end | 1e-4 | same to 5 digits |
-| Same state as the bench's own search (C7) | energy 0.1% | **open**: C7's energy isn't in its log; Emmeline can compare |
+| Same state as the bench's own search (C7) | energy 0.1% | 1e-6; largest <uv> 5e-5 (`checks.log`) |
 | The words on made-up tracks | 8 of 8 | 8 of 8 |
-| A stop and a resume give the same numbers | bit-identical | **open**, before the start |
+| A stop and a resume give the same numbers | bit-identical | 30 of 30 states (killed after 60 s; `checks.log`) |
 | The cap solver against the bench's | M applied to R within 1e-4 where both certify | 7e-6 on 255 maps with 39 unknowns a block |
 | q Q1 only gives | lowest eigenvalue >= 0 | by construction |
 Cost, not timed on this net: about 14 s an evaluation (plan.md) and roughly 4 s a sum, so 2 to 4 minutes a state, 30 states in 1 to 2 hours; repeats (a) and (b) the same, (c) about four times that. States are saved after every solve.
