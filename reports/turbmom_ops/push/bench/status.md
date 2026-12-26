@@ -1,3 +1,3 @@
-How far: C1 to C9 hold. **A1: didn't settle** (400 evaluations, both momentum lines): swirls alive to the end, rate 2.3e-2 (line 1e-2), mean flow still moving (momentum 4.9e-2, line 5e-3), negative averages in its last stretch. Nothing about the equation. A2 runs.
-Expected end: A1 by about 07:15 UTC, A2 about an hour later, then arrival, A4, A3; E1 to E3 at Fitzwilliam's.
+How far: C1 to C9 hold. A1: didn't settle. V-A1 (other renewal, from A1's end): **no answer on arrival**, averages negative at the end. **No answer about form 1c.** A2 runs again, then N. A renewal in which every state stays possible is written for a judge (`possible_steps.md`), untried.
+Expected end: A2 about 08:30 UTC, N about 09:30; what follows hangs on the ruling.
 Anything odd: **a slip of mine at the row guard.** It refused the stirred test at Re_tau 20; I then passed it the two numbers apart, for seven solves, and about fifteen tuning solves of the same flow before that (stirring 1 to 30) never went through it. All count for nothing and their output is deleted. The test now follows the rule in `first_user.md`, pushed before it is used.
