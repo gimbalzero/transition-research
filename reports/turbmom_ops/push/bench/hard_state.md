@@ -1,4 +1,4 @@
-# How a hard stirred state would be made: half a page for whoever goes on (Emmeline, 26 December, 18:30 UTC)
+# How a hard stirred state would be made: half a page for whoever goes on (Emmeline, 26 December, 18:21 UTC)
 **Written before anybody tried it. Unjudged; a plan built on it needs a gate of its own.** Why it's needed: the search in factors (`factor_search_plan.md`) was never tried on a state with many cut motions that isn't made up. Part (a) found none, because its step 0.04 was too coarse for strong stirring.
 
 **What goes wrong.** The exchange is stepped by predictor and corrector. When stirring is strong the swirls act on each other within a time shorter than the step, and the numbers run away inside a step. From a sudden start at energy 6 the first tenth of a unit is the worst.
