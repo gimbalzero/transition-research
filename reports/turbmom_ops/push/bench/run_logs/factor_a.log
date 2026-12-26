@@ -1,0 +1,49 @@
+17:57:13 start: Re_tau 120, strength 5
+17:57:16 start_120_5: ended by LinAlgError: Eigenvalues did not converge, at t = 0.24
+17:57:16 start: Re_tau 120, strength 5: blew up on the way
+17:57:16 start: Re_tau 120, strength 2.5
+17:57:20 start_120_2.5: ended by ValueError: cannot convert float NaN to integer, at t = 0.36
+17:57:20 start: Re_tau 120, strength 2.5: blew up on the way
+17:57:20 start: Re_tau 120, strength 1.25
+17:57:30 start_120_1.25: ended by ValueError: cannot convert float NaN to integer, at t = 0.64
+17:57:30 start: Re_tau 120, strength 1.25: blew up on the way
+17:57:30 start: Re_tau 120, strength 0.625
+17:58:39 start_120_0.625: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+17:59:19 start_120_0.625: ended by ValueError: cannot convert float NaN to integer, at t = 2.60
+17:59:19 start: Re_tau 120, strength 0.625: blew up on the way
+17:59:19 start: Re_tau 100, strength 10
+17:59:20 start_100_10: ended by ValueError: cannot convert float NaN to integer, at t = 0.16
+17:59:20 start: Re_tau 100, strength 10: blew up on the way
+17:59:20 start: Re_tau 100, strength 5
+17:59:23 start_100_5: ended by ValueError: cannot convert float NaN to integer, at t = 0.28
+17:59:23 start: Re_tau 100, strength 5: blew up on the way
+17:59:23 start: Re_tau 100, strength 2.5
+17:59:26 start_100_2.5: ended by ValueError: cannot convert float NaN to integer, at t = 0.36
+17:59:26 start: Re_tau 100, strength 2.5: blew up on the way
+17:59:26 start: Re_tau 100, strength 1.25
+17:59:36 start_100_1.25: ended by ValueError: cannot convert float NaN to integer, at t = 0.68
+17:59:36 start: Re_tau 100, strength 1.25: blew up on the way
+17:59:36 start: Re_tau 100, strength 0.625
+18:00:49 start_100_0.625: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+18:03:57 start_100_0.625: t = 4, row guard clear, maps without certificate on the way 0, averages raised 0
+18:03:58 start: at t = 4 at most 2 motions of one block cut at an age
+18:03:58 start: Re_tau 100, strength 0.625: not hard
+18:03:58 start: Re_tau 80, strength 10
+18:03:59 start_80_10: ended by LinAlgError: Eigenvalues did not converge, at t = 0.16
+18:03:59 start: Re_tau 80, strength 10: blew up on the way
+18:03:59 start: Re_tau 80, strength 5
+18:04:02 start_80_5: ended by ValueError: cannot convert float NaN to integer, at t = 0.28
+18:04:02 start: Re_tau 80, strength 5: blew up on the way
+18:04:02 start: Re_tau 80, strength 2.5
+18:04:05 start_80_2.5: ended by LinAlgError: Eigenvalues did not converge, at t = 0.36
+18:04:05 start: Re_tau 80, strength 2.5: blew up on the way
+18:04:05 start: Re_tau 80, strength 1.25
+18:04:18 start_80_1.25: ended by ValueError: cannot convert float NaN to integer, at t = 0.76
+18:04:18 start: Re_tau 80, strength 1.25: blew up on the way
+18:04:18 start: Re_tau 80, strength 0.625
+18:05:32 start_80_0.625: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+18:08:40 start_80_0.625: t = 4, row guard clear, maps without certificate on the way 0, averages raised 0
+18:08:42 start: at t = 4 at most 3 motions of one block cut at an age
+18:08:42 start: Re_tau 80, strength 0.625: not hard
+18:08:42 (a): no hard case in the whole list; back to the judge
+DONE exit 0

@@ -120,14 +120,29 @@ Started on Fitzwilliam's word. Re_tau 120, strength 10: blew up at t = 0.16 (nam
 | Start of (a) | Commit | How it ended |
 |---|---|---|
 | 1, 17:50 UTC | 3914d90e | driver's fault at strength 5, no state reached |
-| 2, 17:57 UTC | **32a497a5**, cleared by Fitzwilliam in Ada's name; same folder | running |
+| 2, 17:57 UTC | **32a497a5**, cleared by Fitzwilliam in Ada's name; same folder | 18:08 UTC: **"no hard case in the whole list; back to the judge"** (`run_logs/factor_a.log`) |
 
 Commit c935975b, which words the skipped strengths by itself, isn't the one that runs. 32a497a5 writes "blew up on the way" for all of them; what counts is the reason, copied here literally:
-| Re_tau; strength | The program's own reason |
+| Re_tau; strength | The program's own reason, or what came of it |
 |---|---|
 | 120; 10 | "ValueError: cannot convert float NaN to integer, at t = 0.16" (first start) |
 | 120; 5 | "LinAlgError: Eigenvalues did not converge, at t = 0.24" |
 | 120; 2.5 | "ValueError: cannot convert float NaN to integer, at t = 0.36" |
 | 120; 1.25 | "ValueError: cannot convert float NaN to integer, at t = 0.64" |
+| 120; 0.625 | "ValueError: cannot convert float NaN to integer, at t = 2.60" |
+| 100; 10 | "ValueError: cannot convert float NaN to integer, at t = 0.16" |
+| 100; 5 | "ValueError: cannot convert float NaN to integer, at t = 0.28" |
+| 100; 2.5 | "ValueError: cannot convert float NaN to integer, at t = 0.36" |
+| 100; 1.25 | "ValueError: cannot convert float NaN to integer, at t = 0.68" |
+| 100; 0.625 | row guard clear at t = 2 and t = 4; at most 2 motions of one block cut at an age, 5 asked: **not hard** |
+| 80; 10 | "LinAlgError: Eigenvalues did not converge, at t = 0.16" |
+| 80; 5 | "ValueError: cannot convert float NaN to integer, at t = 0.28" |
+| 80; 2.5 | "LinAlgError: Eigenvalues did not converge, at t = 0.36" |
+| 80; 1.25 | "ValueError: cannot convert float NaN to integer, at t = 0.76" |
+| 80; 0.625 | row guard clear at t = 2 and t = 4; at most 3 motions of one block cut at an age, 5 asked: **not hard** |
 
-None of the four passed the energy limit at a finished step, so none is called "blew up" here. Numbers that aren't finite arose inside a step. Whether step 0.04 is too coarse or the stirred flow itself runs away isn't known.
+None of the skipped ones passed the energy limit at a finished step, so none is called "blew up" here. Numbers that aren't finite arose inside a step. Whether step 0.04 is too coarse or the stirred flow itself runs away isn't known.
+
+# Outcome of part (a) (18:10 UTC): "no hard case". Part (b) doesn't start
+S1 to S4 were never reached, so **the search was not tested on a hard state, and nothing about it, or about form 1c, follows.** 12 strengths of 15 gave no state; Re_tau 120 at 0.625 passed the guard at t = 2 and ended at t = 2.60; two gave states with 2 and 3 motions cut. By the ruling this goes to the judge.
+**A look afterwards, declared here before it is made; it changes no word.** Is it the step? Re_tau 100, strength 2.5, everything as in (a), to t = 1, with steps 0.04, 0.02, 0.01 and 0.005. *If the finer steps pass t = 1 and the two finest agree within 2% in energy there, the step 0.04 of my plan was too coarse. If they end at about the same time, the stirred program or flow runs away by itself.* Behind the row guard; it is a diagnosis, no start for any search.
