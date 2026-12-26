@@ -40,3 +40,7 @@ Only the driver, its plan page and logs changed; search, words, cap and balance 
 
 *One case left open, no fault:* if the guard says it can't compare, the program ends with an error and keeps no mark. That is no refusal, but the command shouldn't be given again before somebody has looked.
 **So (a) may start on 3914d90e,** by Ada's word of 17:37 UTC. (b) not: S1 to S4 first, then 8 to 11, then Ada.
+
+# 76ddd21c (17:55 UTC): part (a) unchanged since 3914d90e. **Conditions 1 to 7 stay met; (a) may start on it.**
+Read as a difference against 3914d90e: only `real_state` (for the wall search), the page and logs. My mock refusal repeated: the same lines.
+**Condition 8** as narrowed by Ada at 17:47 UTC (only an ended run with "row guard: clear" and its WORD line): **met in the code.** factor_road.log, part 4: "not ended; condition 8: NOT met", "it hasn't reached t = 5", "largest <uv> was under 10% in the last two units", then "met" with lowered limits. This settles the repair asked for above. By hand, not due: RT2's frozen line, and the choice written down before the evaluation.
