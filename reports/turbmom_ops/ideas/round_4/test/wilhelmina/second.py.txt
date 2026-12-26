@@ -1,0 +1,26 @@
+"""Second program: Chebyshev collocation, full pair (normal velocity, normal vorticity), exact exponential of each step with the profile frozen at mid-step."""
+from core import *; import core
+from scipy.linalg import expm
+def cheb(N):
+    th=np.pi*np.arange(N+1)/N; x=np.cos(th); c=np.r_[2,np.ones(N-1),2]*(-1)**np.arange(N+1); X=np.tile(x[:,None],N+1); D=np.outer(c,1/c)/(X-X.T+np.eye(N+1)); return x,D-np.diag(D.sum(1))
+N=80; x,D=cheb(N); y=x+1; D2=D@D; q=np.zeros(N+1); q[1:-1]=1/(1-x[1:-1]**2)
+D4=((np.diag(1-x**2)@np.linalg.matrix_power(D,4)-8*np.diag(x)@np.linalg.matrix_power(D,3)-12*D2)@np.diag(q))[1:-1,1:-1]; J=slice(1,-1); d2=D2[J,J]; I=np.eye(N-1)
+def run(kx,kz,cond,T,dt,seed):
+    W=Wob(y,[cond]*2,T,seed); k2=kx*kx+kz*kz; L=np.linalg.inv(d2-k2*I); vis=NU*L@(D4-2*k2*d2+k2*k2*I); sq=NU*(d2-k2*I); U=core._U(y); g=np.random.default_rng(1)
+    z=np.sin(np.pi*y[J])[:,None]**2*np.cos(np.outer(y[J],[1.7,2.9])+1)+0j; z=np.vstack([z,z]); lg=np.zeros(2); out=[]
+    Zc=[z[:,[0]],z[:,[1]]]
+    for i in range(int(T/dt)):
+        u,_=W.V((i+.5)*dt)
+        for c in (0,1):
+            V=U+u[:,c]; Vp=D@V; Vpp=D@Vp; A=np.zeros((2*N-2,)*2,complex)
+            A[:N-1,:N-1]=L@(-1j*kx*np.diag(V[J]-13)@(d2-k2*I)+1j*kx*np.diag(Vpp[J]))+vis; A[N-1:,N-1:]=sq-1j*kx*np.diag(V[J]-13); A[N-1:,:N-1]=-1j*kz*np.diag(Vp[J])
+            Zc[c]=expm(A*dt)@Zc[c]; m=np.linalg.norm(Zc[c]); Zc[c]/=m; lg[c]+=np.log(m)
+        if (i+1)%10==0: out.append(lg.copy())
+    return expo(np.array(out),10*dt)
+if __name__=='__main__':
+    N_={n[0]:n for n in FAM}
+    for kx,kz,a,B,th,T in ((2,0,'E',1.42,1.,40),(3,0,'B',2.,.3,40),(1.5,3,'B',1.,1.,40),(0,3,'E',2.,1.,60)):
+        c=(N_[a],B*family(N_[a])['r1'],th); s=run(kx,kz,c,T,.02,11)
+        o='' if kx==0 else march(kx,kz,[c]*2,T,.01,seed=11); 
+        if kx: o=expo(o[0],o[1])
+        print((kx,kz),a,'B',B,'theta',th,'second program',np.round(s,3),'first',np.round(o,3) if kx else 'rate by hand: slowest viscous %.3f'%(-NU*(kz*kz+np.pi**2/4)),flush=True)

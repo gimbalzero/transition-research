@@ -1,0 +1,17 @@
+Poiseuille R=1e4 k=1 growth 0.0035618 (0.0037397)
+mean growth rate, M 48 [-0.6199, -0.8846, -1.0684, -1.1605, -1.0117, -1.0499, -1.4833, -2.7516, -0.6833, -0.7791, -0.7637, -1.1425]
+mean growth rate, M 72 [-0.6199, -0.8846, -1.0684, -1.1605, -1.0117, -1.0499, -1.4833, -2.7516, -0.6833, -0.7791, -0.7637, -1.1425]
+A l=.2 wall reload time S l^2 0.83 B at rms .25 .5 1: [np.float64(1.45), np.float64(2.89), np.float64(5.78)] lower-edge share 0.61..0.73 net shear 1.5e-15 uhat wall 1.3e-06 moved mom 2.8e-14
+B l=.4 wall reload time S l^2 1.99 B at rms .25 .5 1: [np.float64(1.42), np.float64(2.85), np.float64(5.7)] lower-edge share 0.63..0.74 net shear 1.1e-15 uhat wall 2.1e-06 moved mom 1.0e-13
+C l=.8 wall reload time S l^2 5.65 B at rms .25 .5 1: [np.float64(1.12), np.float64(2.23), np.float64(4.46)] lower-edge share 0.77..0.80 net shear 1.6e-15 uhat wall 3.2e-06 moved mom 1.3e-13
+D l=.4 away reload time S l^2 0.82 B at rms .25 .5 1: [np.float64(1.0), np.float64(1.99), np.float64(3.98)] lower-edge share 0.61..0.64 net shear 3.3e-16 uhat wall 9.6e-11 moved mom 3.5e-14
+E l=.4 two walls reload time S l^2 1.99 B at rms .25 .5 1: [np.float64(1.42), np.float64(2.85), np.float64(5.7)] lower-edge share 0.63..0.74 net shear 1.1e-15 uhat wall 2.1e-06 moved mom 1.0e-13
+F l=.8 fixed, either sign reload time S l^2 6.21 B at rms .25 .5 1: [np.float64(0.35), np.float64(0.69), np.float64(1.38)] lower-edge share 0.77..0.77 net shear 1.2e-15 uhat wall 3.3e-07 moved mom 3.8e-14
+(2, 0) eaten share 0.0 march -0.8874 eigen -0.8846 fine -0.8846 2s
+(2, 0) eaten share 1.0 march 0.8141 eigen 0.8141 fine 0.8141 1s
+(6, 0) eaten share 0.0 march -1.0117 eigen -1.0117 fine -1.0117 1s
+(6, 0) eaten share 1.0 march 0.7204 eigen 0.7204 fine 0.7204 1s
+(4, 4) eaten share 0.0 march -0.7791 eigen -0.7791 fine -0.7791 1s
+(4, 4) eaten share 1.0 march 0.4029 eigen 0.4029 fine 0.4029 1s
+Poiseuille M=110: 0.0036945
+Poiseuille, whole basis kept: 0.0037397 (M=P=90, 110, 180); the short figure above comes from cutting the basis

@@ -1,0 +1,108 @@
+"""Wilhelmina: linear waves on a prescribed wobbling sheet profile. Nothing acts back on the profile."""
+import numpy as np
+from scipy.special import erf
+from scipy.linalg import eigh
+from scipy.interpolate import CubicSpline
+RE=190.; NU=1/RE
+# ---- Cess mean, y in [0,2]
+yf=np.linspace(0,2,8001); 
+def dU(y):
+    e=np.minimum(y,2-y); x=2*e-e*e; q=(3-4*e+2*e*e)
+    nt=.5*np.sqrt(1+(.426**2*RE**2/9)*x**2*q**2*(1-np.exp(-e*RE/25.4))**2)+.5
+    return RE*(1-y)/nt
+_sp=CubicSpline(yf,dU(yf)); _U=_sp.antiderivative(); _ddU=_sp.derivative()
+def basis(P,M,Ny,k,nu=NU):
+    x,w=np.polynomial.legendre.leggauss(Ny); y=x+1
+    I=np.eye(P+4); L=[np.polynomial.legendre.legval(x,np.polynomial.legendre.legder(I,m)) if m else np.polynomial.legendre.legval(x,I) for m in (0,1,2)]
+    j=np.arange(P)[:,None]; c2=-2*(2*j+5)/(2*j+7); c4=(2*j+3)/(2*j+7); nrm=1/np.sqrt((2*(2*j+3)**2*(2*j+5)))
+    b=[(l[:P]+c2*l[2:P+2]+c4*l[4:P+4])*nrm for l in L]
+    B=(b[1]*w)@b[1].T+k*k*(b[0]*w)@b[0].T; f=b[2]-k*k*b[0]; A=(f*w)@f.T
+    mu,X=eigh(A,B); X=X[:,:M]; return y,w,mu[:M],b[0].T@X,b[1].T@X,f.T@X     # (Ny,M): v, v', lap v
+# ---- eaten patches
+def patch(y0,l,sharp=1.):
+    y1=y0+l; d1=min(l/6,y0/2)*sharp; d2=l/6*sharp; g=lambda y,c,d:np.exp(-.5*((y-c)/d)**2); r=np.sqrt(2)
+    W=lambda y:.5*(erf((y-y0)/(r*d1))-erf((y-y1)/(r*d2)))
+    up=dU(yf)*W(yf); T=lambda f:np.trapezoid(f,yf); g1=g(yf,y0,d1); g2=g(yf,y1,d2); g1/=T(g1); g2/=T(g2); I=T(up)
+    c=lambda f:T(CubicSpline(yf,f).antiderivative()(yf)); f=(c(up)/I-c(g2))/(c(g1)-c(g2))
+    e=up-I*(f*g1+(1-f)*g2); sp=CubicSpline(yf,e); return e,sp.antiderivative(),sp.derivative(),f,I
+FAM={'A l=.2 wall':(.2,.06,.16),'B l=.4 wall':(.4,.06,.26),'C l=.8 wall':(.8,.06,.20),'D l=.4 away':(.4,.3,.5),'E l=.4 two walls':(.4,.06,.26),'F l=.8 fixed, either sign':(.8,.1,.1)}
+FAM.update({'E6 two walls l=.6':(.6,.06,.36),'E2 two walls l=.2':(.2,.06,.16),'E4 step two walls l=.4 in step':(.4,.06,.26)})
+def family(name,sharp=1.,npos=13):
+    l,a,b=FAM[name]; ps=np.linspace(a,b,npos) if b>a else np.array([a]); P=[patch(p,l,sharp) for p in ps]
+    e=np.array([p[0] for p in P]); m=(yf>=a)&(yf<=b+l); U2=(dU(yf[m])**2).sum()
+    if name[0]=='F': r1=np.sqrt((e[0,m]**2).sum()/U2)
+    else: q=e/3-0; eb=e.mean(0); r1=np.sqrt(((e[:,m]**2).mean(0)/3-.25*eb[m]**2).sum()/U2)
+    Tr=np.mean([p[4] for p in P])*l        # S l^2 = (drop of U over patch) l
+    return dict(P=P,e=e,r1=r1,Tr=Tr,name=name,f=[p[3] for p in P])
+def saw(p): return np.where(p<.1,p/.1,(1-p)/.9)
+class Wob:
+    """columns = conditions x members; u-hat and u-hat'' on nodes y at any time"""
+    def __init__(s,y,conds,Tmax,seed,sharp=1.):
+        s.n=len(conds); g=np.random.default_rng(seed); s.sh=[];s.sh2=[];off={};s.info=[]; k=0; mir=2-y
+        fam={n:family(n,sharp) for n in {c[0]:0 for c in conds}}
+        for nm,F in fam.items():
+            U0=np.array([-p[1](y) for p in F['P']]); U2=np.array([-p[2](y) for p in F['P']])
+            m=0 if nm[0]=='F' else .5; off[nm]=(k,len(U0)); s.sh+=[U0]; s.sh2+=[U2]; F['m']=(m*U0.mean(0),m*U2.mean(0)); k+=len(U0)
+            if nm[0]=='E':
+                U0m=np.array([(p[1](mir)) for p in F['P']]); U2m=np.array([p[2](mir)*1. for p in F['P']]); s.sh+=[U0m*-1]; s.sh2+=[-U2m]; k+=len(U0)
+        s.sh=np.vstack(s.sh).T; s.sh2=np.vstack(s.sh2).T; s.y=y
+        s.B=np.zeros(s.n); s.m0=np.zeros((len(y),s.n)); s.m2=s.m0.copy(); s.ev=[]; s.T=np.zeros(s.n); s.ou={}
+        for c,(nm,rms,th) in enumerate(conds):
+            F=fam[nm]; o,n=off[nm]; s.B[c]=B=rms/F['r1']; T=s.T[c]=th*F['Tr']; m0,m2=F['m']; s.m0[:,c]=B*m0; s.m2[:,c]=B*m2
+            if nm[0]=='E': s.m0[:,c]+=B*.5*s.sh[:,o+n:o+2*n].mean(1); s.m2[:,c]+=B*.5*s.sh2[:,o+n:o+2*n].mean(1)
+            for sl in (0,1):
+                if nm[0]=='F' and sl==0:
+                    s.ou[c]=(np.tan(np.pi/2*(np.arange(40)+g.random(40))/40.4)/T,g.random(40)*2*np.pi); s.ev.append((np.array([-1.,1e9]),np.array([o,o]))); continue
+                if sl==1 and nm[0]!='E': s.ev.append((np.array([-1.,1e9]),np.array([o,o]))); continue
+                N=int(Tmax/T*1.3)+20; d=T*g.uniform(.5,1.5,N); t=np.cumsum(d)-d[0]*g.random()-d[0]; t=np.append(t,1e9); r_=(t,o+sl*n+g.integers(0,n,N+1)); r_=(s.ev[-1][0],s.ev[-1][1]+n) if sl and 'step' in nm else r_; s.ev.append(r_)
+        s.on=np.zeros((2,s.n)); 
+        for c,(nm,_,_) in enumerate(conds): s.on[0,c]=nm[0]!='F'; s.on[1,c]=nm[0]=='E'
+        L=max(len(a[0]) for a in s.ev); s.t=np.full((2*s.n,L),1e9); s.ix=np.zeros((2*s.n,L),int)
+        for i,(a,b) in enumerate(s.ev): s.t[i,:len(a)]=a; s.ix[i,:len(b)]=b
+        s.p=np.zeros(2*s.n,int); s.r=np.arange(2*s.n)
+        s.oc=np.array(sorted(s.ou),int); s.fr=np.array([s.ou[c][0] for c in s.oc]); s.ph=np.array([s.ou[c][1] for c in s.oc])
+    def b(s,t):
+        while True:
+            z=s.t[s.r,s.p+1]<=t
+            if not z.any(): break
+            s.p[z]+=1
+        a=s.t[s.r,s.p]; c=s.t[s.r,s.p+1]; b=saw((t-a)/(c-a)); b=b.reshape(-1,2).T*s.on
+        if len(s.oc): b[0,s.oc]=np.sqrt(2/40)*np.cos(s.fr*t+s.ph).sum(1)
+        return b*s.B, s.ix[s.r,s.p].reshape(-1,2).T
+    def V(s,t):
+        b,ix=s.b(t); two=s.on[1].any()
+        u=s.sh[:,ix[0]]*b[0]-s.m0; u2=s.sh2[:,ix[0]]*b[0]-s.m2
+        if two: j=np.nonzero(s.on[1])[0]; u[:,j]+=s.sh[:,ix[1,j]]*b[1,j]; u2[:,j]+=s.sh2[:,ix[1,j]]*b[1,j]
+        return u,u2
+def rmul(A,Z): # real matrix times complex columns
+    return (A@Z.view(float).reshape(Z.shape[0],-1)).view(complex)
+def march(kx,kz,conds,Tmax,dt,M=48,Ny=96,seed=0,sharp=1.,wob=None,track=False,base=True):
+    k=np.hypot(kx,kz); y,w,mu,v,vp,ph=basis(int(1.5*M)+20,M,Ny,k); W=wob or Wob(y,conds,Tmax,seed,sharp); n=len(conds)
+    U=_U(y)[:,None]*base; U2=_ddU(y)[:,None]*base; U0=13.*base; E=np.exp(-NU*mu*dt/2)[:,None]
+    vT=np.ascontiguousarray((v*w[:,None]).T)*kx; G=np.random.default_rng(seed+99); v=np.ascontiguousarray(v); ph=np.ascontiguousarray(ph)
+    a=(G.normal(size=(M,n))+1j*G.normal(size=(M,n)))*np.exp(-np.arange(M)/8.)[:,None]
+    def R(a,V): 
+        z=(U+V[0]-U0)*rmul(ph,a)-(U2+V[1])*rmul(v,a); return 1j*rmul(vT,z)
+    ns=int(round(Tmax/dt)); every=max(1,int(round(.25/dt))); lg=np.zeros(n); out=[]; V2=W.V(0.); pw=[]
+    for i in range(ns):
+        V0=V2; V1=W.V((i+.5)*dt); V2=W.V((i+1)*dt)
+        k1=R(a,V0); Ea=E*a; k2=R(Ea+dt/2*E*k1,V1); k3=R(Ea+dt/2*k2,V1); k4=R(E*Ea+dt*E*k3,V2)
+        a=E*E*a+dt/6*(E*E*k1+2*E*(k2+k3)+k4)
+        if (i+1)%every==0:
+            q=np.sqrt((abs(a)**2).sum(0)); a/=q; lg=lg+np.log(q); out.append(lg)
+            if track:   # 2-D energy: u = i v'/k ; -Re(u* v) s fed by wobble / by mean, per energy (E=sum a^2/k^2)
+                vv=rmul(v,a); up=rmul(vp,a); uv=(np.conj(1j*up/k)*vv).real*k*k*(kx/k)   # amplitude rate = half of 2*P
+                e=np.zeros((len(y),n)); b,ix=W.b((i+1)*dt); 
+                if 'D1' not in locals():
+                    x=np.polynomial.legendre.leggauss(Ny)[0]; from numpy.polynomial import legendre as Lg
+                    D1=(Lg.legval(x,Lg.legder(np.eye(Ny))).T)@np.linalg.inv(Lg.legvander(x,Ny-1))
+                s=D1@V2[0]; pw.append([-(w[:,None]*uv*s).sum(0),-(w[:,None]*uv*_sp(y)[:,None]).sum(0),lg])
+    return np.array(out),every*dt,W,np.array(pw)
+def expo(lg,h,T=None):
+    """exponent per column with block error"""
+    n0=len(lg)//5; x=lg[n0:]; tot=(x[-1]-x[0])/((len(x)-1)*h); return tot
+def frozen(kx,kz,V,V2,M=64,Ny=128,k=None,nu=NU):
+    k=k or np.hypot(kx,kz); y,w,mu,v,vp,ph=basis(int(1.5*M)+20,M,Ny,k); o=[]
+    for f,g in zip(V(y),V2(y)):
+        A=1j*kx*(v*w[:,None]).T@(f[:,None]*ph-g[:,None]*v)-nu*np.diag(mu); o.append(np.linalg.eigvals(A).real.max())
+    return np.array(o)

@@ -280,3 +280,29 @@ Three forms. A, sheets with linear swirls, reloaded by the mean stress in about 
 - With rotation, simple shear has lasting growth and eating stops it at S = 2Ω. Plain shear has no such growth.
 
 **Closed.** Nothing by my word. **Unsure.** The average rule holds for swirls of fixed shape. If changing profiles feed swirls that the mean doesn't, form A escapes. Test, minutes: made-up wobbles on a public stable channel mean; is the average log growth below zero even at wobble = mean shear?
+
+## 12-26, can linear swirls live on a stable mean whose sheets wobble? (Wilhelmina, examiner, on Osric's card)
+**Question.** Osric's form A (one swirl, one sheet, nothing exchanged) was set aside because its mean "must be neutral on average". Is that so?
+
+**Reasoning.** Lay patches on a stable mean: flattened in the middle, steep at the edges, zero in the average. For sheets the normal velocity stands alone,
+
+    (d/dt + i k_x V) lap v - i k_x V'' v = nu lap² v,      V = U + û(y,t)
+
+so only the *bends* V'' can feed a wave. Waves without variation along the stream die on any sheet. Read the average log growth.
+By hand, three corrections to the card:
+
+    a quiet sheet:   dV/dt = G + nu V''              refills by viscosity, in l²/(pi² nu), not in S l²/u_tau²
+    burst:           shear falls S -> 0, refills evenly: mean shear S/2, the mean pays S² l³/24, the patch pays 0
+    sheets:          r <û²> = nu <s²>                the forgetting rate isn't missing there
+
+So "the other half must be wiped by somebody" was a slip: s had been counted from the shear before the burst, not from the mean.
+
+**Outcome.** `TESTED`, no judge yet (`ideas/round_4/test/wilhelmina/`): **no decision** for form A, the idea parked. With at most the mean shear eaten, and back within S l²/u_tau², every wave dies (best -0.15 against -0.62 to -2.75 on the mean alone). Growth starts when patches of height 0.4 lose 1.2 to 1.6 times the mean shear. A patch emptied to the bottom loses about that much, since it starts above the mean.
+**Broke on.** F4's fixed swirl shape, as a step that closes A. Also my own line: I took "loses the mean shear" for "emptied".
+**Taught.**
+- A wobble with zero average starts above the mean. Fix what "all eaten" means before fixing a line on it.
+- The mean push is the same at every height. It moves a sheet but doesn't shear it.
+- A made-up wobble feeds swirls for free. In a real one the swirl pays: exactly, <E p> = -nu <s²>, p the feed by the patch per energy. To live, a swirl must take while weak and pay while strong.
+- Laminar flow at this speed is itself unstable to sheet waves, so form A always has some motion. The question is whether its mean looks turbulent.
+
+**Closed.** Only this: independent wobble of these shapes, no more than the mean shear eaten, reloaded within S l²/u_tau², doesn't keep a linear wave alive on this mean. **Unsure.** Edges that spread while they refill; whether self-made wobble can be bursty enough. Next on paper: the two averages above against the ceiling of one burst.

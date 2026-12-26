@@ -1,0 +1,38 @@
+base                   k=(2,0) E B=1.0 theta=1.0  exponent -0.149 +- 0.030
+base                   k=(2,0) E B=1.0 theta=3.0  exponent -0.004 +- 0.019
+base                   k=(2,0) E B=1.42 theta=0.3  exponent -0.084 +- 0.012
+base                   k=(2,0) E B=1.42 theta=1.0  exponent +0.132 +- 0.065
+base                   k=(2,0) B B=1.0 theta=1.0  exponent -0.424 +- 0.049
+base                   k=(2,0) B B=2.0 theta=0.3  exponent -0.080 +- 0.025
+half step              k=(2,0) E B=1.0 theta=1.0  exponent -0.149 +- 0.030
+half step              k=(2,0) E B=1.0 theta=3.0  exponent -0.004 +- 0.019
+half step              k=(2,0) E B=1.42 theta=0.3  exponent -0.084 +- 0.012
+half step              k=(2,0) E B=1.42 theta=1.0  exponent +0.132 +- 0.065
+half step              k=(2,0) B B=1.0 theta=1.0  exponent -0.424 +- 0.049
+half step              k=(2,0) B B=2.0 theta=0.3  exponent -0.080 +- 0.025
+finer grid             k=(2,0) E B=1.0 theta=1.0  exponent -0.146 +- 0.031
+finer grid             k=(2,0) E B=1.0 theta=3.0  exponent -0.004 +- 0.019
+finer grid             k=(2,0) E B=1.42 theta=0.3  exponent -0.084 +- 0.011
+finer grid             k=(2,0) E B=1.42 theta=1.0  exponent +0.132 +- 0.065
+finer grid             k=(2,0) B B=1.0 theta=1.0  exponent -0.424 +- 0.049
+finer grid             k=(2,0) B B=2.0 theta=0.3  exponent -0.080 +- 0.025
+largest single difference step 0.0001 grid 0.0107
+base                   k=(3,0) E B=1.0 theta=1.0  exponent -0.219 +- 0.023
+base                   k=(3,0) E B=1.0 theta=3.0  exponent -0.037 +- 0.043
+base                   k=(3,0) E B=1.42 theta=0.3  exponent -0.091 +- 0.021
+base                   k=(3,0) E B=1.42 theta=1.0  exponent +0.122 +- 0.067
+base                   k=(3,0) B B=1.0 theta=1.0  exponent -0.369 +- 0.058
+base                   k=(3,0) B B=2.0 theta=0.3  exponent +0.134 +- 0.032
+half step              k=(3,0) E B=1.0 theta=1.0  exponent -0.219 +- 0.023
+half step              k=(3,0) E B=1.0 theta=3.0  exponent -0.037 +- 0.043
+half step              k=(3,0) E B=1.42 theta=0.3  exponent -0.091 +- 0.021
+half step              k=(3,0) E B=1.42 theta=1.0  exponent +0.122 +- 0.067
+half step              k=(3,0) B B=1.0 theta=1.0  exponent -0.369 +- 0.058
+half step              k=(3,0) B B=2.0 theta=0.3  exponent +0.134 +- 0.032
+finer grid             k=(3,0) E B=1.0 theta=1.0  exponent -0.222 +- 0.022
+finer grid             k=(3,0) E B=1.0 theta=3.0  exponent -0.037 +- 0.043
+finer grid             k=(3,0) E B=1.42 theta=0.3  exponent -0.090 +- 0.021
+finer grid             k=(3,0) E B=1.42 theta=1.0  exponent +0.122 +- 0.067
+finer grid             k=(3,0) B B=1.0 theta=1.0  exponent -0.369 +- 0.058
+finer grid             k=(3,0) B B=2.0 theta=0.3  exponent +0.134 +- 0.032
+largest single difference step 0.0001 grid 0.0086

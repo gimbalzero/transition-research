@@ -1,0 +1,18 @@
+from core import *; import time
+print('Poiseuille R=1e4 k=1 growth %.7f (0.0037397)'%frozen(1,0,lambda y:[1-(y-1)**2],lambda y:[0*y-2],64,128,nu=1e-4)[0])
+WV=[(1,0),(2,0),(3,0),(4.5,0),(6,0),(9,0),(13,0),(20,0),(1.5,3),(4,4),(4,8),(8,8)]
+for M,N in ((48,96),(72,144)): print('mean, growth',M,[round(float(frozen(a,b,lambda y:[_U(y)],lambda y:[_ddU(y)],M,N)[0]),4) for a,b in WV]) if 0 else None
+import core
+for M,N in ((48,96),(72,144)): print('mean growth rate, M',M,[round(float(frozen(a,b,lambda y:[core._U(y)],lambda y:[core._ddU(y)],M,N)[0]),4) for a,b in WV])
+for nm in FAM:
+    F=family(nm); e=F['e']
+    print(nm,'reload time S l^2 %.2f'%F['Tr'],'B at rms .25 .5 1:',[round(r/F['r1'],2) for r in (.25,.5,1)],'lower-edge share %.2f..%.2f'%(min(F['f']),max(F['f'])),'net shear %.1e'%abs(np.trapezoid(e,yf,axis=1)).max(),'uhat wall %.1e'%max(abs(p[1](2.)) for p in F['P']),'moved mom %.1e'%max(abs(np.trapezoid(p[1](yf),yf)) for p in F['P']))
+# marching with wobble zero, and frozen patch
+class Fix:
+    def __init__(s,u,u2,n): s.u=np.repeat(u[:,None],n,1); s.u2=np.repeat(u2[:,None],n,1)
+    def V(s,t): return s.u,s.u2
+for kx,kz in ((2,0),(6,0),(4,4)):
+  for nm,B in (('B l=.4 wall',0.),('B l=.4 wall',1.)):
+    p=family(nm)['P'][6]; f=lambda y:[core._U(y)-B*p[1](y)]; g=lambda y:[core._ddU(y)-B*p[2](y)]
+    y=basis(60,48,96,1.)[0]; t0=time.time(); lg,h,_,_=march(kx,kz,[0]*4,60,.005,wob=Fix(-B*p[1](y),-B*p[2](y),4))
+    n=len(lg); print((kx,kz),'eaten share',B,'march %.4f'%((lg[-1]-lg[n//2])/(h*(n-1-n//2))).mean(),'eigen %.4f'%frozen(kx,kz,f,g)[0],'fine %.4f'%frozen(kx,kz,f,g,96,192)[0],'%.0fs'%(time.time()-t0),flush=True)

@@ -1,0 +1,14 @@
+long runs              k=(2,0) E B=1.0 theta=0.3  exponent -0.364 +- 0.006
+long runs              k=(2,0) E B=1.0 theta=1.0  exponent -0.163 +- 0.009
+long runs              k=(2,0) E B=1.0 theta=3.0  exponent +0.027 +- 0.012
+long runs              k=(2,0) E B=1.42 theta=0.3  exponent -0.075 +- 0.004
+long runs              k=(2,0) E B=1.42 theta=1.0  exponent +0.105 +- 0.014
+long runs              k=(2,0) B B=1.0 theta=1.0  exponent -0.452 +- 0.010
+long runs              k=(2,0) B B=1.0 theta=3.0  exponent -0.428 +- 0.011
+long runs              k=(3,0) E B=1.0 theta=0.3  exponent -0.405 +- 0.006
+long runs              k=(3,0) E B=1.0 theta=1.0  exponent -0.232 +- 0.009
+long runs              k=(3,0) E B=1.0 theta=3.0  exponent +0.008 +- 0.013
+long runs              k=(3,0) B B=1.0 theta=1.0  exponent -0.409 +- 0.008
+long runs              k=(3,0) B B=1.0 theta=3.0  exponent -0.325 +- 0.018
+long runs              k=(3,0) F B=1.0 theta=1.0  exponent -0.221 +- 0.045
+long runs              k=(3,0) F B=1.0 theta=3.0  exponent -0.192 +- 0.050

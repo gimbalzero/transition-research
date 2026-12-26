@@ -1,0 +1,6 @@
+slow limit, average of frozen growth B l=.4 wall B 1.0 k 3 -0.060, share of time unstable 0.47
+slow limit, average of frozen growth B l=.4 wall B 2.0 k 3 0.557, share of time unstable 0.65
+slow limit, average of frozen growth D l=.4 away B 2.0 k 3 0.347, share of time unstable 0.79
+A l=.2 wall viscous refill l^2/(pi^2 nu) = 0.8  S l^2 = 0.8
+B l=.4 wall viscous refill l^2/(pi^2 nu) = 3.1  S l^2 = 2.0
+C l=.8 wall viscous refill l^2/(pi^2 nu) = 12.3  S l^2 = 5.7

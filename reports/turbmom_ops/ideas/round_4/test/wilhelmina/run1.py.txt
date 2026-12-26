@@ -1,0 +1,14 @@
+import sys; from core import *; import time
+WV=[(1,0),(2,0),(3,0),(4.5,0),(6,0),(9,0),(13,0),(20,0),(1.5,3),(4,4),(4,8),(8,8)]
+which=sys.argv[1]; rk=sys.argv[2]; i=int(rk); kx,kz=WV[i]; Tmax=float(sys.argv[3]); mem=int(sys.argv[4]); test=len(sys.argv)>5
+F0={n:family(n)['r1'] for n in FAM}; TH=(.1,.3,1.,3.)
+if which=='lo': C=[(n,('B',b),t) for n in FAM for b in (.5,1.) for t in TH]+[(n,('r',r),t) for n in FAM for r in (.25,.5) for t in TH]
+else: C=[(n,('r',1.),t) for n in FAM for t in TH]
+cc=[(n,(b*F0[n] if q=='B' else b),t) for n,(q,b),t in C for _ in range(mem)]
+umax=14 if which=='lo' else 30; dt=min(.01,.9/(umax*kx)); t0=time.time()
+lg,h,W,_=march(kx,kz,cc,Tmax,dt,seed=100+i)
+np.savez(f'r1_{which}_{i}.npz',lg=lg,h=h,T=W.T,B=W.B)
+x=expo(lg,h).reshape(-1,mem)
+f=open(f'r1_{which}_{i}.log','w')
+for c,(n,(q,b),t) in enumerate(C): print(kx,kz,n.replace(' ','_'),q,b,t,'%.2f'%W.B[c*mem],'%+.3f'%x[c].mean(),'%.3f'%(x[c].std(ddof=1)/np.sqrt(mem)),file=f)
+print(which,i,'dt %.4f'%dt,'%.0fs'%(time.time()-t0),'nan' if np.isnan(x).any() else 'ok',flush=True)

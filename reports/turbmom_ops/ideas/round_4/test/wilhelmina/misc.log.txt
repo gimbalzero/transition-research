@@ -1,0 +1,21 @@
+A l=.2 wall                    B=1: rms, card integral reading 0.17; point by point mean of (s/U prime)^2 0.30
+B l=.4 wall                    B=1: rms, card integral reading 0.18; point by point mean of (s/U prime)^2 0.32
+C l=.8 wall                    B=1: rms, card integral reading 0.22; point by point mean of (s/U prime)^2 0.35
+D l=.4 away                    B=1: rms, card integral reading 0.25; point by point mean of (s/U prime)^2 0.34
+E l=.4 two walls               B=1: rms, card integral reading 0.18; point by point mean of (s/U prime)^2 0.32
+F l=.8 fixed, either sign      B=1: rms, card integral reading 0.72; point by point mean of (s/U prime)^2 1.07
+E6 two walls l=.6              B=1: rms, card integral reading 0.18; point by point mean of (s/U prime)^2 0.39
+E2 two walls l=.2              B=1: rms, card integral reading 0.17; point by point mean of (s/U prime)^2 0.30
+E4 step two walls l=.4 in step B=1: rms, card integral reading 0.18; point by point mean of (s/U prime)^2 0.32
+A l=.2 wall                    middle of the patch quite flat at B = 1.27 to 1.85, mean 1.63
+B l=.4 wall                    middle of the patch quite flat at B = 1.26 to 1.87, mean 1.58
+C l=.8 wall                    middle of the patch quite flat at B = 1.86 to 2.07, mean 2.00
+D l=.4 away                    middle of the patch quite flat at B = 1.25 to 1.84, mean 1.62
+E l=.4 two walls               middle of the patch quite flat at B = 1.26 to 1.87, mean 1.58
+E6 two walls l=.6              middle of the patch quite flat at B = 1.19 to 1.86, mean 1.55
+E2 two walls l=.2              middle of the patch quite flat at B = 1.27 to 1.85, mean 1.63
+E4 step two walls l=.4 in step middle of the patch quite flat at B = 1.26 to 1.87, mean 1.58
+account k=3: fed -0.4939 viscous 0.5746 sum -1.0684 growth -1.0684
+vorticity alone on the mean (1.5, 3) -0.221
+vorticity alone on the mean (4, 4) -0.434
+vorticity alone on the mean (1, 0) -0.137

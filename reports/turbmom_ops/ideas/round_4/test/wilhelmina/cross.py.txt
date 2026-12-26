@@ -1,0 +1,9 @@
+from core import FAM; import numpy as np
+names=[n for n in FAM if n[0] in 'ABDE' or n[0]=='C']; Bs=(1.,1.2,1.5,2.,2.5,3.); TH=(.1,.3,1.,3.); Z=[np.load(f'scan_{j}.npz') for j in ('2','3','4.5','6')]
+m=np.array([z['m'] for z in Z]); e=np.array([z['e'] for z in Z]); i=m.argmax(0); M=m.max(0).reshape(-1,6,4); E=np.take_along_axis(e,i[None],0)[0].reshape(-1,6,4)
+print('best exponent over k=2,3,4.5,6 (error) at B=1 and share B where it crosses zero; theta .1 .3 1 3')
+for a,n in enumerate(names):
+    s=f'{n:32s}'
+    for t in range(4):
+        c=M[a,:,t]; j=np.nonzero(c>0)[0]; s+=f' {c[0]:+.2f}({E[a,0,t]:.2f}) '+('>3   ' if not len(j) else '<=1  ' if j[0]==0 else 'x%.2f'%np.interp(0,c[j[0]-1:j[0]+1],Bs[j[0]-1:j[0]+1]))
+    print(s)

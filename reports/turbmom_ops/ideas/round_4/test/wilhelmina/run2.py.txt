@@ -1,0 +1,30 @@
+import sys; from core import *
+import core
+F0={n:family(n)['r1'] for n in FAM}; N={n[0]:n for n in FAM}
+def go(tag,kx,kz,C,T,mem,dt,**kw):   # C: (family letter, B, theta)
+    cc=[(N[a],b*F0[N[a]] ,t) for a,b,t in C for _ in range(mem)]
+    lg,h,W,pw=march(kx,kz,cc,T,dt,**kw); x=expo(lg,h).reshape(-1,mem)
+    for c,q in enumerate(C):
+        s=f'{tag:22s} k=({kx},{kz}) {q[0]} B={q[1]} theta={q[2]}  exponent {x[c].mean():+.3f} +- {x[c].std(ddof=1)/mem**.5:.3f}'
+        if len(pw):
+            z=pw[len(pw)//5:,:,c*mem:(c+1)*mem]; s+=f'  fed by wobble {z[:,0].mean():+.2f}, by mean {z[:,1].mean():+.2f}'
+            E=np.exp(2*(z[:,2]-z[:,2].mean(0))); 
+        print(s,flush=True)
+    return x
+j=sys.argv[1]
+if j=='long':
+    for kx in (.25,.5):
+        for M,Ny in ((48,96),): print('mean only, k',kx,'%.3f'%frozen(kx,0,lambda y:[core._U(y)],lambda y:[core._ddU(y)])[0])
+        go('long waves',kx,0,[(a,b,t) for a in 'BCDEF' for b in (1.,) for t in (.1,.3,1.,3.)],120,6,.01,seed=3)
+if j=='sharp':
+    for kx,kz in ((2,0),(3,0),(4.5,0),(1.5,3)): go('edges half as wide',kx,kz,[(a,1.,t) for a in 'ABCDE' for t in (.1,.3,1.,3.)],80,4,.008,M=64,Ny=128,seed=4,sharp=.5)
+    go('edges half as wide',9,0,[('A',1.,t) for t in (.3,1.,3.)],60,4,.006,M=64,Ny=128,seed=4,sharp=.5)
+if j=='check':
+    C=[('E',1.,1.),('E',1.,3.),('E',1.42,.3),('E',1.42,1.),('B',1.,1.),('B',2.,.3)]
+    for kx in (2,3):
+        a=go('base',kx,0,C,60,4,.01,seed=5); b=go('half step',kx,0,C,60,4,.005,seed=5); c=go('finer grid',kx,0,C,60,4,.01,M=72,Ny=144,seed=5)
+        print('largest single difference step %.4f grid %.4f'%(abs(a-b).max(),abs(a-c).max()))
+if j=='decide':
+    go('long runs',2,0,[('E',1.,.3),('E',1.,1.),('E',1.,3.),('E',1.42,.3),('E',1.42,1.),('B',1.,1.),('B',1.,3.)],400,10,.01,seed=6)
+    go('long runs',3,0,[('E',1.,.3),('E',1.,1.),('E',1.,3.),('B',1.,1.),('B',1.,3.),('F',1.,1.),('F',1.,3.)],400,10,.01,seed=7)
+if j=='feed': go('who feeds',3,0,[('B',1.,.3),('B',2.,.3),('B',2.85,.3),('E',1.42,1.),('E',2.,.3),('D',2.,3.)],80,6,.01,seed=8,track=True)

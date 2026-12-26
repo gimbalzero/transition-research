@@ -1,0 +1,6 @@
+who feeds              k=(3,0) B B=1.0 theta=0.3  exponent -0.482 +- 0.027  fed by wobble +0.08, by mean -0.30
+who feeds              k=(3,0) B B=2.0 theta=0.3  exponent +0.224 +- 0.034  fed by wobble +0.34, by mean +0.19
+who feeds              k=(3,0) B B=2.85 theta=0.3  exponent +0.564 +- 0.029  fed by wobble +0.57, by mean +0.37
+who feeds              k=(3,0) E B=1.42 theta=1.0  exponent +0.075 +- 0.028  fed by wobble +0.24, by mean +0.12
+who feeds              k=(3,0) E B=2.0 theta=0.3  exponent +0.314 +- 0.025  fed by wobble +0.37, by mean +0.25
+who feeds              k=(3,0) D B=2.0 theta=3.0  exponent +0.312 +- 0.037  fed by wobble +0.36, by mean +0.23
