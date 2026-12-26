@@ -13,6 +13,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - Cost of a wall solve: counted at 0.6 to 15 core hours at Re_tau 180, middle 2.7 ([report](push/fast-sum/report.md); 21 before). Not timed as a whole; the cap slows the new renewal, being looked into.
 - **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): [who does what](push_12_26.md). A judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
   - Finished, judged where due, merged: Odette, Horatio, Imogen, Marcellus (no equation), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
+  - **Form 1c in real time** started 26 December, 08:05 UTC from c2c689e7 ([rulings](judge/push_bench_real_time_check.md)): three runner sessions on `claude/push-rt1`, `-rt2`, `-rt45`. Emmeline reads the words, the dead control's first. Cressida makes the exact control and is told nothing of these runs before their own word is committed.
   - Running: Bertrand (marks after A and B, about 13:10 UTC), Aurelio (waits for those marks), Calliope, Dashiell, Emmeline (form 1c's first wall run A1, no word yet), Fitzwilliam (cap, then E1 to E3), Gwendolyn, Isaura.
 - Swirls that eat their own shear: form withdrawn by its author, idea parked. All three open roads now meet the same unknown: how like-sized swirls act on each other.
 - Main has the theory book up to this point; look up its CI. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.

@@ -175,6 +175,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Nikodem**, **Walburga**, **Evangeline**, **Tiberius**, **Emerentia**, **Radegund** | a swirl's memory and its direction: librarian; prior art; lines; inventor; examiner; judge | - | - | done |
 | **Eglantine** | judge: form 1c in real time | - | - | done |
 | **Cressida** | lead: exact motion on few waves, a control | direct simulation of wall turbulence | says what a run can't show before starting it | at work |
+| **Philibert**, **Evariste**, **Mirabel** | runners of form 1c in real time: RT1 with its dead control; RT2; RT4 and RT5 (branches `claude/push-rt1`, `-rt2`, `-rt45`) | long computations | change nothing, interpret nothing | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
