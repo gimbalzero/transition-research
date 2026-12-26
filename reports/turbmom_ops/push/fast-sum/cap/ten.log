@@ -2,3 +2,4 @@ commit 7e781c91; cmd: python reports/turbmom_ops/push/fast-sum/cap/ten.py /tmp/c
 row guard: passed
 224 waves, 39 unknowns a block, 64 heights, 24 ages
 evaluation 1: off by 5.575% | core s: all 308 = sum 102, fading 132, rest of the memory 13, cap's maps 62 (6948 maps, mean 8.9 ms, worst 59; uncertified 0, most cut 15) ; wall 136 s | renewal: 7 inner sums, core s 939, wall 361; step's lowest eigenvalue of R over the largest -1e-19
+evaluation 2: off by 9.525% | core s: all 305 = sum 108, fading 127, rest of the memory 12, cap's maps 57 (6186 maps, mean 9.2 ms, worst 102; uncertified 0, most cut 15) ; wall 137 s | renewal: 9 inner sums, core s 1297, wall 11007; step's lowest eigenvalue of R over the largest 1e-306

@@ -21,3 +21,23 @@
 - Ask somebody else to break it: very long streaks slipped between my waves, and no average of mine had them.
 
 **Closed.** "A sum on waves spaced by ratio needs 24 waves and 100 points." **Unsure.** The cap's kinks and a moving mean flow in the solve; Re_tau 5000.
+
+## 12-26, does the cap spoil a steady solve, and how does one reach a state that holds itself up? (Fitzwilliam)
+**Question.** With the cap on, my rounds ran away from states that should be steady. Is it the cap, its kinks, or my rounds? And how can a state without stirring be looked for without guessing it?
+
+**Reasoning.**
+
+    cap:        M = least of tr(S M) + tr(R M^-1), 0 < M <= 1;  a lower bound from the dual problem certifies each map
+    kink:       M turns where a direction starts to be cut; pushes from 1e-2 to 1e-6 at a stirred state answer in proportion within 0.02%: no kink that matters
+    following:  length² = |dR|²/|R|² + (dq)²/supply²   given;  energy E, stirring q, mean flow and R all solved for
+                so a turning of E or of q is an ordinary point;  a state without stirring is a zero of q on the path
+
+**Outcome.** `TESTED` on a small stirred flow at Re_tau 20, second hand by Barnaby: the cap leaves that state steady and attracting; it overshoots with time steps 0.05 and 0.1 and settles with 0.025. Following: `TESTED` on made-up flows with known zeros (found to 1e-4), ruled fit to run. The search at Re_tau 150 has no answer yet.
+
+**Broke on.** Two claims of mine. "Every renewal leaves the steady state with the cap": withdrawn, that state was held by a computed stirring which took out most of what it gave. Prescribing the energy: E itself turns back, shown by the judge's flow.
+**Taught.**
+- Ask first whether the state one renews is a state of the equation. A made-up one, held by a computed stirring, isn't a test of the cap.
+- Prescribe nothing that can turn. The length of the way can't.
+- A zero solved to 1e-4 is exact for the ages chosen, not for the equation; a memory that the cap keeps alive must be tried at longer last ages.
+
+**Unsure.** Whether 1c has a state without stirring at Re_tau 150; what the last age does to it.

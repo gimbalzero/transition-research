@@ -47,8 +47,20 @@ The direction is that of the last two states; the new state lies at the given di
 | A return, settled, no negative average in it, repeats agree | "Form 1c's steady equation has a solution with swirls and no stirring at Re_tau 150, found by following from laminar flow. Whether it lasts isn't known." | turbulence; stable; strong; the only one; right; "swirls arise from laminar flow" |
 | The same, repeats missing or different | "One net gave such a state; not repeated" / "depends on net, ages or border" | anything about the form |
 | Negative averages in the return | "The program finds a state with negative averages, where the cap can't be met. It isn't a solution of form 1c." | "has a state, but negative"; "has none" |
-| No return, condition 2 done, path reached its end | "This program saw no return to zero stirring on this branch up to E = 24." | "form 1c has no steady state with swirls"; "needs stirring" |
+| No return, condition 2 done, path reached its end | "This program saw no return to zero stirring on this branch up to E = 24", under condition C | "form 1c has no steady state with swirls"; "needs stirring" |
 | Stopped, jump, E turns, guard, no answer, not finished | "No answer", with E and q of the last kept state | anything about the form |
 
 **Known when this was written:** A1, V-A1, A2, search 5, all small-flow paths, both rulings. **Predictions, unchanged:** a return is as likely as none; negative averages where q < 0. New: E turns before q does.
-**Cost:** a round takes two linear solves. On net A perhaps 3 to 6 minutes a state and 40 to 80 states: 3 to 8 hours. "Not finished" after 27 December 07:30 UTC, with the last kept E and q.
+**Cost:** a round takes two linear solves. On net A perhaps 3 to 6 minutes a state and 40 to 80 states: 3 to 8 hours, failed solves not counted. "Not finished" after 27 December 07:30 UTC, with the last kept E and q.
+
+## 5. The short check's conditions, word for word (Gawain, `judge/push_follow_up_check.md`, on 007ed43d: FROZEN WITH CONDITIONS)
+**A.** "The rider 'reached through states that aren't form 1c's' is given when ANY state of the path before the return, closer looks included, is beyond the line for negative averages."
+**B.** "A return whose energy and largest <uv> are both within 1% of an earlier one is the same state: the word is 'the path doubled back', it isn't counted, and the run ends."
+**C.** "'This program saw no return ...' needs the same word from all repeats. If the smallest |q| at a turning is below 5% of the supply there, the sentence adds: 'it came within x% of zero, which the ages or the net could decide'. The same is said of two returns with no |q| above 5% of the supply between them. Before the repeats: 'one net saw no return; not repeated'."
+**D.** "Every number at a return is given with its change under ages 'fine', once that is run; until then with 'error of the ages not known'. Agreement within 5% is called agreement, not convergence."
+**E.** "Net A stops at a sixth halving, 150 states, 12 hours of running, or 27 December 07:30 UTC, whichever comes first; the last two are 'not finished', with the last kept E and q. State saved after every solve. It is started once. Repeats start only after net A's word, each on its own machine, and none after a stop by the guard."
+
+*How they are met:* in `along.py`; words 28 of 28 ([log](along_words2.log)). I read "at a sixth halving" the strict way: the failure that would call for the sixth ends the run, so section 2's "at most 6" is now 5. A solve under way when the time is up is dropped. After a restart the run goes on from its last finished solve, and the 12 hours go on counting.
+
+## 6. After the ruled repeats: the memory's last age (asked by Ada; it decides no ruled word)
+A steady state found with the memory cut at one last age may solve only the cut problem (`judge/memory_under_the_cap_derivation.md`). So `late=1`, a separate command on a finished run, prints for each settled return: survivors over R at the last age by wave, k_x = 0 apart, against three quarters of that age; the share of the exchange from the last quarter of ages; and the return solved again at 2 and 4 times the last age, with the changes of energy, largest <uv> and shape.

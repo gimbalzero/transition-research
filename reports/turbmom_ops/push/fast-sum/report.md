@@ -4,8 +4,8 @@ Screen-grade; independent check in section 6, no judge. No flow was solved, no n
 ## Answer in five lines
 1. **The sum is right to 1% (worst 0.8%, mostly 0.1 to 0.4%) with 14 waves and 28 points a direction, at 0.30 ms per pair of heights and age on one core:** 60 times faster than the old transform (24 and 100: 18.6 ms), at better accuracy.
 2. **It is in the bench** ([how](for_the_bench.md)), with the pressure fading of form 1c on the same net (0.1%).
-3. **A steady solve needs 3 to 5 evaluations from 10% off, 3 to 15 from bad starts, if only the memory is held** and gain and loss are solved for together. The old renewal, also with the usual accelerators, needs over 100 from at least one start.
-4. **Counted cost of form 1c at Re_tau 180: 0.6 to 15 core hours, middle 2.7** (before: 6 to 82, middle 21). The cap is the largest part again. No full solve was timed.
+3. **A steady solve needs 3 to 5 evaluations from 10% off, 3 to 15 from bad starts, if only the memory is held** and gain and loss are solved for together. The old renewal, also with the usual accelerators, needs over 100 from at least one start. **These counts hold without the cap.** With it: 11 to 12 from a good start, on one small flow; from bad starts it can fail (section 3).
+4. **Timed at Re_tau 180: an evaluation of form 1c takes 0.09 core hours, a renewal 0.26 to 0.36.** Ten rounds would take about 4 (before, counted: 6 to 82, middle 21). Only two rounds were timed, and no full solve.
 5. **Not reached: Re_tau 5000,** and at 1000 one extreme average of nine stays at 1.4 to 2.8%.
 
 ## 1. Where the old cost came from
@@ -53,23 +53,26 @@ A first run had the net of ages cut short; its counts were thrown away when the 
 - **A small residual misleads.** With the gain held it says 1% after 6 rounds, while the answer is right after 64 or more.
 - **Price:** each such renewal needs extra partner sums, no memory: 2 to 20 with the bench's present solve as guide, 2 to 12 with half the waves as a second guide.
 - **Between walls** (N4: a made-up state made steady by a computed stirring, mean flow fixed, no cap): 5.8% off falls to about 0.6% in 2 to 3 evaluations against 8 to 12, and to 0.08% or less in 5; the usual way has 0.3 to 0.6% left after 13. `renew_together` in `pair_sum_bench.py` does it.
-- N1, N2, N3 hold with that method. It was added after the first counts showed the crawl. **Not covered:** the cap's kinks, and a mean flow that moves with the swirls. Both can slow it.
+- N1, N2, N3 hold with that method. It was added after the first counts showed the crawl. They don't cover the cap or a moving mean flow.
+- **With both** (small flow at Re_tau 20, stirred): renewing cap and memory together failed from bad starts; switched on after a solve without it, or followed from state to state, the cap costs 11 to 12 evaluations against 195 for the bench's search, same state to 1e-6. What was hard was my rounds, not the cap: [three answers](cap/three_answers.md).
 
-## 4. Cost table, core hours (times measured, sizes counted: `cost.py`)
-| | Per evaluation, Re_tau 180 | Per evaluation, 1000 |
+## 4. Cost, timed (form 1c with cap, Re_tau 180, 224 waves, 64 heights, 24 ages; core seconds, `cap/ten.log`)
+| | Round 1 | Round 2 |
 |---|---|---|
-| Partner sum, 30 or 36 ages | 0.015 | 0.20 to 0.40 |
-| Pressure fading | 0.036 | 0.48 to 0.95 |
-| Memory | 0.004 | 0.04 |
-| Cap (Thorvald's map times, 14 or 22 waves) | 0.04 to 0.44 | 0.15 to 1.8 |
-| **One solve of form 1c, low / middle / high** | **0.6 / 2.7 / 15** | **6 / 32 / 175** |
-| Without a cap | 0.4 / 1.5 / 5.3 | 6 / 27 / 136 |
-| Before (Thorvald) | 6 / 21 / 82 | 19 / 90 / 400 |
+| Partner sum | 102 | 108 |
+| Pressure fading | 132 | 127 |
+| Rest of the memory | 13 | 12 |
+| Cap, new solver (6948 and 6186 maps, about 9 ms each, all certified) | 62 | 57 |
+| **Evaluation** | **308** | **305** |
+| **Renewal** (7 and 9 inner sums) | **939** | **1297** |
 
-Low, middle, high: 5, 10, 22 evaluations; light to heavy cutting. Growth between 180 and 1000: about 1.4, steeper than before, because the fixed parts have shrunk. By the marks' own table the middle at 180 is near the line for growth 1 (2.4) and over it for 1.4. *That is a count, not a passed line.*
+- **The renewal is the largest part now, not the cap.** A round takes 0.35 to 0.45 core hours: 5, 10 and 22 rounds would make about 2, 4 and 9. That is carried on from two rounds, not timed. The old count, 0.6 / 2.7 / 15 (`cost.py`), was too low in the middle.
+- The run was to time ten evaluations. It was given up after two, to free the machine. Its made-up state isn't steady with the cap, so its distance (5.6%, then 9.5%) says nothing about convergence.
+- Re_tau 1000 is still only counted: 6 / 32 / 175 core hours, with the same doubt.
+- **The cap's solver** (`cap_newton.py`) is 8 to 24 times faster on fresh maps, 443 of 443 certified; checked by Zelda.
 
 ## 5. What I would do next
-Time ten evaluations of form 1c in the bench on this net. Then the cap, which is the largest part again; then the fading, whose program handles one field at a time and isn't tuned.
+Make the renewal cheaper: fewer inner sums, or half the waves as their guide. Then the fading, whose program handles one field at a time and isn't tuned.
 
 ## 6. Independent check (Barnaby; own averages, own brute force, scripts in `check_barnaby/`)
 - **Sum: holds.** Seven new averages, worst third 0.02 to 0.64% (28 points), 0.71% (36). Single precision the same. The drift must be taken out: left in, 9 to 23%.
