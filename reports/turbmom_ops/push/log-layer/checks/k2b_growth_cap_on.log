@@ -1,0 +1,5 @@
+cap True, eps 0.002, h off 8.3e-06  [420 s]
+dt 0.1: step 1: factors 0.8927+0.0000j; not yet known by 1.5e-01; rates (f-1)/dt -1.07; size of the image 0.906  [535 s]
+dt 0.1: step 2: factors -2.5306+0.0000j 1.0806+0.0000j; not yet known by 1.1e+01 7.7e-01; rates (f-1)/dt -35.31 +0.81; size of the image 17.898  [641 s]
+dt 0.1: step 3: factors 0.3535+5.6312j 0.3535-5.6312j 0.8165+0.0000j; not yet known by 1.2e+01 1.2e+01 1.0e+00; rates (f-1)/dt -6.47 -6.47 -1.83; size of the image 13.457  [756 s]
+dt 0.1: step 4: factors 6.6534-7.8886j 6.6534+7.8886j -5.2858+0.0000j 1.1044+0.0000j; not yet known by 1.0e+01 1.0e+01 7.0e+00 7.1e-01; rates (f-1)/dt +56.53 +56.53 -62.86 +1.04; size of the image 15.196  [877 s]

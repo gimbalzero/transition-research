@@ -822,3 +822,27 @@ class Memory:
             out.append(G)
             self.share.append(cap.taken.copy() if cap else 0 * self.share[0])
         return np.array(out)
+
+
+def lasting(mem, G, R):
+    """what to print about a memory that may last (ages.md, section 6; ruling memory_under_the_cap: neither number alone says that a memory fades).  On the motions the cap keeps, for each direction:
+    top0 and top: largest real part of the eigenvalues of L - h(last age) - mu R^-1 (L holds the viscous loss) at mu = 0 and at its largest over mu >= 0, with that mu;
+    left, tight [age, direction]: trace G R G^H over trace R, and the largest eigenvalue of R^-1/2 G R G^H R^-1/2"""
+    na, nt = len(G), len(R)
+    out = dict(top0=np.zeros(nt), top=np.zeros(nt), mu=np.zeros(nt), left=np.zeros((na, nt)), tight=np.zeros((na, nt)))
+    for t, (e, v, _) in enumerate(Cap(R, mem.border).axes):
+        K, unit, q = herm(v) @ (mem.L[t] - mem.h[-1, t]) @ v, e[-1], np.sqrt(e)
+        f = lambda m: np.linalg.eigvals(K - np.diag(m * unit / e)).real.max()
+        m = np.r_[0, np.geomspace(1e-8, 1e3, 34)]                        # mu in units of the largest eigenvalue of R
+        for _ in range(3):
+            val = np.array([f(x) for x in m])
+            i = int(val.argmax())
+            best = val[i], m[i]
+            m = np.linspace(m[max(i - 1, 0)], m[min(i + 1, len(m) - 1)], 9)
+        out["top0"][t], out["top"][t], out["mu"][t] = f(0.0), best[0], best[1] * unit
+        for a in range(na):
+            w = herm(v) @ G[a, t]
+            S = w @ R[t] @ herm(w)
+            out["left"][a, t] = np.trace(S).real / np.trace(R[t]).real
+            out["tight"][a, t] = np.linalg.eigvalsh((S + herm(S)) / 2 / q[:, None] / q)[-1]
+    return out

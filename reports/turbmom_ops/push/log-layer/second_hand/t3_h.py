@@ -5,8 +5,8 @@ from scipy.interpolate import CubicSpline
 from t3_base import *
 
 LEVELS = {   # N, y-grid (points per panel, width factor), partner (n_theta per half, n_r), sigma nodes
-    'a': dict(N=16, yn=6, yf=1.5, nth=10, nr=5, sig=[0, .003, .007, .012, .02, .032, .05, .075, .11, .17, .26, .4, .65, 1.1, 2.0, 4.5, 12]),
-    'b': dict(N=22, yn=6, yf=1.2, nth=12, nr=6, sig=[0, .0015, .0035, .006, .009, .013, .018, .025, .034, .045, .06, .08, .105, .14, .19, .26, .36, .52, .75, 1.1, 1.7, 2.8, 5, 12]),
+    'a': dict(N=16, yn=6, yf=1.5, nth=10, nr=4, nl=3, sig=[0, .003, .007, .012, .02, .032, .05, .075, .11, .17, .26, .4, .65, 1.1, 2.0, 4.5, 12]),
+    'b': dict(N=20, yn=6, yf=1.2, nth=10, nr=4, nl=3, sig=[0, .0015, .0035, .006, .009, .013, .018, .025, .034, .045, .06, .08, .105, .14, .19, .26, .36, .52, .75, 1.1, 1.7, 2.8, 5, 12]),
 }
 BASE_T = np.arange(5)*np.pi/8
 u_of = lambda s: np.log1p(np.asarray(s)/0.01)
@@ -69,31 +69,49 @@ def march_A(S, t, Rc, hsig, h):
     return sf, np.stack(out)
 
 
-def partner_nodes(nth, nr):
+def partner_nodes(nth, nr, nl=None, width=1.3, rlo=3e-4, nout=None):
     """p in the frame of k: polar about p=0 and about p=k, each on its nearer half plane.
-    Radial pieces beyond r=1.5 are taken in v=1/r (the half plane's edge runs to infinity near theta = +-pi/2)."""
+    About p=0 the radius is taken in ln p (the partner cut puts structure at every scale of p, small p included),
+    about p=k linearly; beyond r=3 both go in v=1/r."""
+    nl = nl or nr
+    nout = nout or nr
     xg, wg = np.polynomial.legendre.leggauss(nth)
-    xr, wr = np.polynomial.legendre.leggauss(nr)
     th = np.r_[xg*np.pi/2, np.pi+xg*np.pi/2]; wth = np.r_[wg, wg]*np.pi/2
-    pts, w = [], []
-    for t, wt in zip(th, wth):
-        c = np.cos(t)
-        rmax = 0.5/c if c > 1e-12 else np.inf
-        br = [v for v in (0, 0.05, 0.25, 0.7, 1.5) if v < rmax-0.02] + [min(rmax, 1.5)]
-        br = sorted(set(br))
-        r, rw = [], []
-        for a, b in zip(br[:-1], br[1:]):
-            r += list((a+b)/2+(b-a)/2*xr); rw += list((b-a)/2*wr)
-        if rmax > 1.5:
-            vb = 1/1.5; va = 0.0 if np.isinf(rmax) else 1/rmax
-            for lo, hi in ((va, (va+vb)/2), ((va+vb)/2, vb)):
-                v = (lo+hi)/2+(hi-lo)/2*xr
-                r += list(1/v); rw += list((hi-lo)/2*wr/v**2)
-        for ri, rwi in zip(r, rw):
-            pts.append((ri*np.cos(t), ri*np.sin(t))); w.append(wt*rwi*ri)
-    pts, w = np.array(pts), np.array(w)
-    P = np.r_[pts, np.array([1.0, 0.0])-pts]
-    return P, np.r_[w, w]
+    P, W_ = [], []
+    for patch in (0, 1):
+        for t, wt in zip(th, wth):
+            c = np.cos(t)
+            rmax = 0.5/c if c > 1e-12 else np.inf
+            r, rw = [], []
+
+            def add(a, b, n, how):
+                x, w = np.polynomial.legendre.leggauss(n)
+                z, zw = (a+b)/2+(b-a)/2*x, (b-a)/2*w
+                if how == 'lin':
+                    r.extend(z); rw.extend(zw)
+                elif how == 'log':
+                    r.extend(np.exp(z)); rw.extend(zw*np.exp(z))
+                else:
+                    r.extend(1/z); rw.extend(zw/z**2)
+            top = min(rmax, 3.0)
+            if patch == 0:
+                add(0, rlo, 2, 'lin')
+                m = int(np.ceil(np.log(top/rlo)/width))
+                e = np.linspace(np.log(rlo), np.log(top), m+1)
+                for a, b in zip(e[:-1], e[1:]):
+                    add(a, b, nl, 'log')
+            else:
+                br = [v for v in (0, 0.25, 0.8, 1.6) if v < top-0.02] + [top]
+                for a, b in zip(br[:-1], br[1:]):
+                    add(a, b, nr, 'lin')
+            if rmax > 3.0:
+                va, vb = (0.0 if np.isinf(rmax) else 1/rmax), 1/3.0
+                mid = va+(vb-va)*0.3
+                add(va, mid, nout, 'inv'); add(mid, vb, nout, 'inv')
+            for ri, rwi in zip(r, rw):
+                s = np.array([ri*np.cos(t), ri*np.sin(t)])
+                P.append(s if patch == 0 else np.array([1.0, 0.0])-s); W_.append(wt*rwi*ri)
+    return np.array(P), np.array(W_)
 
 
 W = {}   # worker globals
@@ -102,7 +120,7 @@ W = {}   # worker globals
 def init(level):
     L = LEVELS[level]
     B = Basis(L['N'])
-    hg = YGrid(L['yn'], L['yf'], u0=-9.0, u1=7.0)
+    hg = YGrid(L['yn'], L['yf'], u0=L.get('u0', -11.0), u1=7.0)
     E, D = B.vec(hg.y)
     W.update(B=B, hg=hg, E=E.conj(), D=D.conj(), L=L)
 
@@ -119,7 +137,7 @@ def chunk(args):
     acc = np.zeros((len(sig), nb, nb), complex)
     for (px, pz), wp in zip(P, weights):
         p = np.hypot(px, pz)
-        if p < 1e-3 or p > 400:
+        if p < 1e-4 or p > 600:
             continue
         q = np.hypot(1-px, pz)
         c, sn = px/p, pz/p
@@ -161,7 +179,7 @@ def chunk(args):
 
 def h_sweep(pool, level, tks, Mfile, ncore):
     L = LEVELS[level]
-    P, w = partner_nodes(L['nth'], L['nr'])
+    P, w = partner_nodes(L['nth'], L['nr'], L.get('nl'))
     out = []
     for tk in tks:
         jobs = [(tk, P[i::4*ncore], w[i::4*ncore], Mfile) for i in range(4*ncore)]
@@ -170,7 +188,7 @@ def h_sweep(pool, level, tks, Mfile, ncore):
     return np.stack(out), len(w)
 
 
-BETA = {'b': 1.0}       # H depends weakly on h near the fixed point, so the fine level takes the full step
+BETA = {'a': 1.0, 'b': 1.0}       # H depends weakly on h near the fixed point, so the fine level takes the full step
 
 
 def anderson(X, F, beta=0.5):

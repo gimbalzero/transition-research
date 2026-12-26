@@ -1,6 +1,7 @@
 """K7: h, A and G of a made-up state marched together with the cap (../made_up.md, T3).  This is not form 1c solved: the averages are given and stay.
-usage: k7.py d step y0 y1 nt dp far fine age-step steps strength [border]"""
+usage: k7.py d step y0 y1 nt dp far fine age-step steps strength [border] [march]"""
 import os
+import resource
 import sys
 import time
 
@@ -49,18 +50,28 @@ if __name__ == "__main__":
     d, step, y0, y1 = (float(a) for a in sys.argv[1:5])
     nt, dp, far, fine, da = int(sys.argv[5]), *(float(a) for a in sys.argv[6:10])
     steps, strength = int(sys.argv[10]), float(sys.argv[11])
-    border = float(sys.argv[12]) if len(sys.argv) > 12 else 1e-7
+    border = float(sys.argv[12]) if len(sys.argv) > 12 and sys.argv[12] != "march" else 1e-7
     t0 = time.time()
     say = lambda s: print(f"{s}   [{time.time()-t0:.0f} s]", flush=True)
     h = Heights(y0, y1, d, step)
     P, Po = (Pairs(h, nt, dp=dp, far=far, fine=fine, plow=h.yr[0], tout=o) for o in (None, T3))
     # partners p > k are older on their own shell: their ages reach p / k times 2; what is asked ends at 2
-    ages, clock = Ages(y0, da, LAST * 8), Ages(0.05, da, LAST * 8 / y0)
-    X, Xo = Exchange(P, ages, clock, CUT, 2, workers=WORK), Exchange(Po, ages, clock, CUT, 2, workers=WORK)
+    ages, clock = Ages(y0, da, LAST * 4), Ages(0.05, da, LAST * 4 / y0)
+    X, Xo = Exchange(P, ages, clock, CUT, 2, workers=WORK, low=True), Exchange(Po, ages, clock, CUT, 2, workers=WORK, low=True)
     R, Ro = state(h, P.tin, strength), state(h, T3, strength)
     say(f"net: d {d} step {step} heights {h.N} from {y0} to {y1}; directions {nt}; partner sizes {len(P.lp)}; ratios {P.nl}; ages {len(ages.s)} to {ages.s[-1]:.1f}; clock {len(clock.s)}; steps {steps}; strength {strength}; border {border}; smallest over largest eigenvalue of r {min(np.linalg.eigvalsh(r)[0]/np.linalg.eigvalsh(r)[-1] for r in Ro):.1e}")
     mem = Memory(X, VISC, True, border, steps)
-    mem.settle(R, 1e-3, 14, say)
+    net = "_".join(sys.argv[1:10] + sys.argv[11:12])                    # h depends on the net and the strength; its own steps are fourth order
+    kept = os.path.join(os.environ.get("K7_SAVE", "/tmp"), "k7_" + net + ".npy")                     # h after every repetition, read again after a stop
+    if os.path.exists(kept):
+        mem.h = np.load(kept)
+        say("h read from the last run's end")
+    for _ in range(14 if "march" not in sys.argv else 0):                # `march`: h as saved
+        gap = mem.settle(R, 1e-3, 1, say)
+        np.save(kept + ".tmp.npy", mem.h)
+        os.replace(kept + ".tmp.npy", kept)
+        if gap < 1e-3:
+            break
     ho = Memory(Xo, VISC, True, border, steps)
     ho.L = np.array([h.linear(t, VISC) for t in T3])
     ho.h = Memory.fading(ho, mem.survivors(R))
@@ -71,7 +82,7 @@ if __name__ == "__main__":
     for q, t in enumerate(T3):
         for a, s in enumerate((0.5, 1.0, 2.0)):
             hh = np.einsum("a,amn->mn", W[a], ho.h[:, q])
-            say(f"h t {t} age {s}: " + " ".join(f"<{names[i]}> {(f[q][:, i].conj() @ hh @ f[q][:, i]).real:.5f}" for i in range(4)))
+            say(f"h t {t} age {s}: " + " ".join(f"<{names[i]}> {(f[q][:, i].conj() @ hh @ f[q][:, i]).real:.7g}" for i in range(4)))
     for cap in (False, True):
         ho.cap = mem.cap = cap
         Go = ho.march(Ro)
@@ -79,7 +90,7 @@ if __name__ == "__main__":
             for a, s in enumerate((0.5, 1.0, 2.0)):
                 S = np.einsum("a,amn->mn", W[a], np.array([g[q] @ Ro[q] @ herm(g[q]) for g in Go]))
                 m = f[q].conj().T @ S @ f[q]
-                say(f"G R G^H, cap {'on' if cap else 'off'}, t {t} age {s}: " + " ".join(f"({names[i]},{names[j]}) {m[i, j]:.5f}" for i, j in pairs) + f"  trace/trace R {np.trace(S).real/np.trace(Ro[q]).real:.4f}  taken so far {W[a] @ np.array(ho.share)[:, q]:.4f}")
+                say(f"G R G^H, cap {'on' if cap else 'off'}, t {t} age {s}: " + " ".join(f"({names[i]},{names[j]}) {m[i, j]:.6g}" for i, j in pairs) + f"  trace/trace R {np.trace(S).real/np.trace(Ro[q]).real:.4f}  taken so far {W[a] @ np.array(ho.share)[:, q]:.5f}")
         if cap:
             say(f"cap: problems without certificate {ho.capped.bad}")
         G = mem.march(R)
@@ -91,4 +102,5 @@ if __name__ == "__main__":
         Y = np.einsum("x,xtmn,xtkn->tmk", w, FF + SS @ Ro, GG.conj(), optimize=True)
         for q, t in enumerate(T3):
             m = f[q].conj().T @ (Y[q] + herm(Y[q])) @ f[q]
-            say(f"Y + Y^H, cap {'on' if cap else 'off'}, t {t}: " + " ".join(f"<{names[i]}> {m[i, i].real:.5f}" for i in range(4)))
+            say(f"Y + Y^H, cap {'on' if cap else 'off'}, t {t}: " + " ".join(f"<{names[i]}> {m[i, i].real:.7g}" for i in range(4)))
+    say(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.1f} GB")

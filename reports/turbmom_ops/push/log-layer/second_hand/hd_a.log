@@ -1,0 +1,4 @@
+direct h done 0.1 63.77237296104431
+direct h done 0.8 127.86162686347961
+direct h done 1.5 194.13644099235535
+direct vs interpolated-from-5-directions h (includes the fixed-point residual) [9.140082251753102e-07, 8.262129170741662e-07, 8.62900387147182e-07] sec 194.15128660202026
