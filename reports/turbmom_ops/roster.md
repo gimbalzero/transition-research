@@ -200,7 +200,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hildegund** | judge: the exact control | neutral | | done |
 | **Alaric** | judge: which box and which heights the exact check may use | neutral | | done |
 | **Philiberta** | judge: the cap as a nearest point | neutral | | done |
-| **Annelise** | judge: how long trios remember, the reading in the moving frame (called by Dashiell) | neutral | | at work |
+| **Annelise** | judge: how long trios remember, the reading in the moving frame (called by Dashiell) | neutral | | done |
 | **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
 | **Anselma** | judge: the plan for the search in factors | neutral | | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
