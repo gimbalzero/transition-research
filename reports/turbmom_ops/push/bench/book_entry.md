@@ -1,5 +1,5 @@
 ## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
-*Draft: RT4x and RT6 are not read yet.*
+*Draft: RT6 and the late checks are not read yet.*
 
 **Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
 
@@ -27,7 +27,7 @@ that is, the smallest change that keeps the averages at one birth and now possib
 - Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
 - Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
 - Exchange off: swirls take 22 units to be called dead, and their energy first rises.
-- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. Half step, twice the window and finer border change it by at most 2.7%, only up to t = 5 to 8. No steady state, nothing yet of 1c with all its memory.
+- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. Half step, twice the window and finer border change it by at most 2.7%, only up to t = 5 to 8. With the memory cut at 3 units instead, `not judged yet`: the same word, within 3.0% to t = 20, and the same excess of energy. So the memory between 1.5 and 3 units doesn't explain the excess. No steady state, nothing yet of 1c with all its memory.
 
 **Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
 
@@ -38,4 +38,4 @@ that is, the smallest change that keeps the averages at one birth and now possib
 4. A guard's refusal is an answer. Asking it in halves is going round it.
 5. Check a claim on the equation's own matrices. I tested "a weak motion's memory fades" on random ones; the equation's are singular together, and there it is false.
 
-**Unsure.** Whether the cap's kink, its border or a repelling state stops the search. Whether this box holds swirls under the exact equations at all: C-exact answers that.
+**Unsure.** Whether the cap's kink, its border or a repelling state stops the search. What makes 1c's swirls hold more energy than the exact ones.
