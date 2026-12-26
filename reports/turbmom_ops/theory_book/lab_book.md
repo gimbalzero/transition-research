@@ -78,3 +78,253 @@ Couplings are known exactly. Only the memory is open, so each form is a differen
 
 **Taught.** An exclusion is worth as much as its conditions. Both authors, giving up their own idea, drew the closed area too wide; test a "no" as hard as a "yes".
 **Unsure.** Whether lone steady states of finite height exist at all.
+
+## 12-25, late, does the renaming rule fix the ring sum? (Mathilde)
+**Question.** Pair averages lose the rings: products of couplings that close round four waves. In an eight-unknown example with equal inertias the renaming rule (Kelvin's theorem) fixed a ring at 3/2 of a coupling. Does it do so in a fluid, with real wave numbers?
+
+**Reasoning.** Use waves of definite spin, m = signed wave number, f_abc = H_a.(H_b x H_c):
+
+    du_a/dt = (1/2) sum f_abc (m_c - m_b) u_b u_c
+    rule, for four waves:   sum over inner n of  m_n [ f_abn f_ncd + f_bcn f_nad + f_can f_nbd ] = 0
+
+Multiply by a third coupling f_cdg and a weight W(d,g), and sum. Two of the three terms are rings, the third is a square:
+
+    Ring[m_e W(d,g)] + Ring[m_e W(g,d)] + Square[m_c W(d,g)] = 0
+
+If W is even in d and g, then Ring = -(1/2) Square, exactly. If W is odd, the line reads 0 = 0. If the weight holds m_e in another power, or the energy of e, the rule doesn't apply.
+The exact equations choose the weight, not we. At the order where rings first enter, d⁴/dt⁴ of sum h_i E_i, I expanded it for one ring: 1920 terms. By linear algebra it isn't in the set the rule can remove.
+
+Why it fails, in one picture: let one flow carry three vorticity-like fields. The volume w1.(w2 x w3) they span stays with the fluid. That is the rule. The energy hand-down is this volume times a weight that depends on the three wave numbers. Stirring changes the wave numbers, so the hand-down fades by the change of the weight. The rule knows nothing of it.
+
+**Outcome.** `HINT` (`ideas/round_4/mathilde/rings.md`, four scripts; unjudged).
+- Fixed: rings with the weight above, and the cancelling of rings against own losses for a long stirrer (-0.91, -1.07, -1.03 at 10, 30, 100 times longer; -1 is exact carrying).
+- Left over: it grows as (stirrer wave number / trio wave number)². 0.01 to 0.03 at a ratio of 0.1; between 0.2 and 4 times the own losses at a ratio of 1. Not small where it matters.
+- Rings over squares isn't one number: +0.58 ± 0.10 and +0.07 ± 0.06 in the same made-up field at two sizes.
+- Energy is kept in any case. Possible averages are not guaranteed: one stops by dropping the fifth-order part.
+
+**Broke on.** The step from the example to the fluid. Equal inertias had removed the weight, and with it the physics.
+**Taught.** The rule ties couplings to couplings. It holds no energy and no time, so it can't set how long swirls remember, and that is the unknown in pair closures. Before building on a neat number from a small example, ask what the example set equal.
+**Closed.** Getting a number, or the ring sum, from the renaming rule. **Not closed:** computing rings (the trio form does part of it), the whole ring series at once, special spectra. A form that carries rings can use the long-stirrer cancelling as a free check.
+**Unsure.** The non-removal rests on one program with one built control; somebody else should redo it. The ratios are a fourth derivative at a Gaussian start, not a settled flow. The wide-band case was too noisy to use.
+
+## 12-25, corrections and round three, which was missing here (Ada, after Ansgar's reading)
+**Corrections to "from the first form to form 1c".**
+- I wrote that the step that fails in weak shear "is" the product of memories. The report (`judge/weak_shear_chain_report.md`) names that step in one setting, given stirrers in weak shear, and says it isn't shown to be the cause of 1c's miss.
+- I gave box numbers without what was asked. The marks then were a box constant of 1.5 to 1.7 and a skewness near 0.5 to 0.57.
+
+**Round three (12-25, night to noon), all by their makers' or testers' word, `HINT`.** Question: how does a swirl's memory end, if no number may be put in?
+| Idea | Where it stopped |
+|---|---|
+| Summed ladder (Folke): the memory of a memory of a memory, summed to the end | an exact expansion already known (Mori, Lanczos). Cut at a finite depth without outside loss it gives a time of zero or infinity |
+| Outside wind (Runa): each size is stirred by the slightly larger ones | paused; swirls of like size have no bound |
+| Like-size group (Noemi): a band that feeds itself its own surroundings | parked; its loops ran away in the made-up tests |
+| Trio form (Celeste): one memory for the three together, shared pushes included | keeps energy and exact linear motion; possible averages not met; about 10 TB for each age between walls, so it can't be run |
+
+**Taught.** *A test with given stirrers can't pick a form.* Stirrers with the same averages, once round and once in linear polarisation, gave 5.19 and 2.26 for one pair. The averages don't fix the answer, so agreement in such a test means little.
+**Files.** `ideas/round_3/`, `pieces.md`.
+
+## 12-25, late, are a swirl's partners strangers? (Ansgar, outside reader)
+**Question.** Pair closures see couplings only as squares. If two motions share all squares, energy law and losses, do they settle to the same exchange? If not, no memory can repair forms like 1c.
+
+**Reasoning.** Take strengths x_a in trios, with loss n_a and random feeding that alone would hold energy F_a:
+
+    dx_a/dt = c sum_t A^t_a x_b x_c - n_a x_a + noise(2 n_a F_a),    A^t_a + A^t_b + A^t_c = 0
+
+*Twin:* flip the sign of one whole trio. Every square stays. On six swirls (edges of a tetrahedron) with four trios (faces), renaming x -> -x flips two faces at a time, so only sigma, the product of the four signs, has meaning. Two classes, one ring.
+With T_t = <x_a x_b x_c>, E_a = <x_a²>, n_t = n_a + n_b + n_c, and s = {i,l,m} the other trio on edge i of t = {i,j,k}:
+
+    n_t T_t = c sum_i [ A^t_i <x_j² x_k²> + A^s_i Q_i ],     Q_i = <x_j x_k x_l x_m>
+    (n_j+n_k+n_l+n_m) Q_i = c { (A^t_j E_k + A^t_k E_j) T_s + (A^s_l E_m + A^s_m E_l) T_t        squares
+                              + (A^u_j E_l + A^u_l E_j) T_v + (A^v_k E_m + A^v_m E_k) T_u }      ring, u and v the other two trios
+
+The first line is exact, the second holds to the order where rings enter. Define the memory by T_t = c theta_t B_t, B_t = A^t_a E_b E_c + A^t_b E_a E_c + A^t_c E_a E_b. Then
+
+    theta_t = 1/n_t + c² [squares] + sigma c² [ring] + ...
+
+So how long three swirls remember each other depends on sigma, which pair averages don't hold.
+*Half-spread rule:* a squares-only closure gives one answer h for both twins, so it misses one of them by at least |ln(h+/h-)|/2.
+*Why per cents matter:* for N = theta N1(R), N1 of power 3/2, shear left out of the memory, R = R_w/theta² gives kappa = kappa_1/theta and Ko = Ko_1 theta^(-2/3).
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/ansgar/card.md`). Exact fractions on five made-up nets: twins agree up to c³, differ at c⁴, and only sigma matters. The size at turbulent strength is **not known**; the program doesn't print it.
+Line fixed before any size: 40 nets, D = |ln(h+/h-)| where the busiest trio's memory is half its weak value. At most 0.05 in 36 nets: partners may be treated as strangers, and ring work stops. At least 0.20 in 20 nets: no new squares-only form until somebody shows that rings cancel in a fluid. Otherwise no decision.
+
+**Broke on.** Nothing yet. The assumption at risk is "partners are strangers".
+**Taught.** Ask whether the missing quantity is a function of what we carry before looking for its formula.
+**Unsure.** A fluid has many rings of both signs, and they may cancel. A large D closes "derived", not "right". A small D still leaves 1c far over the cost line. My view of a short equation with nothing fitted, right on every row: unlikely, not excluded.
+
+## 12-25, a correction to the correction (Ada)
+The mark for the box constant is **1.45 to 1.79**, not 1.5 to 1.7. The older pair had no source; a judge had said so, and `pieces.md` replaced it on the same day. I copied it from memory. Take marks from the marks file, never from memory.
+
+## 12-26, 00:10, the ring negative judged (Ada, from Clemence's report)
+**Question.** Mathilde gave up their own idea. Is the "no" right, and how wide is it?
+**Outcome.** `JUDGED` sound with limits (`judge/round_4_rings_derivation.md`), confirmed by a second method and a larger exact rank test. Short proof: of the 1920 terms with which rings enter, 228 have no wave the rule can act on.
+Allowed wording: "At the order where rings first enter, from a Gaussian start in a round field with free spectra, the renaming rule doesn't reduce the ring sum to squares, and by itself it supplies no number and no lifetime."
+**Corrects the entry above.** (1) For like sizes rings do *not* add to own losses; they oppose and exceed them (a wrong sign in Mathilde's table). (2) "Can never set a lifetime" is too wide: the rule used together with the dynamics is open. (3) Ring over square, sharper: +0.675 +- 0.052, +0.251 +- 0.006, +0.042 +- 0.003 for one field at three sizes, so clearly not one number.
+**Taught.** Rings are as large as what pair equations keep, and of the other sign, at least at the start of motion. That makes the settled question (are partners strangers?) the right one to ask next.
+**Unsure.** All of this is at a Gaussian start. Nothing here is about a settled flow.
+
+## 12-26, are a swirl's partners strangers? The six-swirl test gives no decision (Isidora, examiner)
+**Question.** Ansgar's twins share every squared coupling, loss and feeding, and differ only in sigma, the product of the four trio signs. Do they settle to the same exchange h? Lines were fixed before any size: D = |ln(h+/h-)| at most 0.05 in 36 of 40 nets, or at least 0.20 in 20 of 40.
+
+**How.** Steady moments as a linear problem, no time stepping; strength c set where the busiest trio's memory is half its weak value. Gaps in the test were filled in writing first.
+
+**Outcome.** `TESTED`, no judge yet. **No decision, not near either line.**
+
+| | D <= 0.05 | D >= 0.20 | median D | largest |
+|---|---|---|---|---|
+| as written (38 of 40 settled) | 23 | 2 | 0.037 | 0.34 |
+| F 1/10 -> 1/3 (40 settled) | 23 | 1 | 0.039 | 0.27 |
+| n -> k^2 (39 settled) | 25 | 2 | 0.029 | 0.31 |
+
+A squares-only closure must miss one twin by D/2: 1.8% in the median net, 17% in the worst. Controls: flipping two faces and equal feeding pass; a random run agrees on two nets; the c^4 algebra is met at c = 0.01 of the strength scale, but my tolerance at 0.1 and 0.05 was missed.
+Other strengths were done for five nets only (time limit). In those D grows with stronger pushing.
+
+**Broke on.** Nothing broke. "Strangers" isn't exact, and isn't plainly wrong either.
+**Taught.**
+- The ring sign changes settled exchange, mostly by a few per cent, with a long tail.
+- An Edwards-type squares-only estimate gives 12% too much on these nets (median), several times the sign effect. How squares are treated costs more here than the lost sign. This is not form 1c.
+- Two degrees that agree don't prove a moment solve has settled: a poor bell-curve width can hold D steady while the memory is a quarter off. Check a second width.
+
+**Closed.** Nothing. By the card there is no second net.
+**Unsure.** Whether many rings of both signs cancel or add in a fluid. Whether "half" is the right strength for a cascade. Neither can be read from six swirls.
+**Files.** `ideas/round_4/test/isidora/` (report, objections, programs and logs).
+
+## 12-26, what does a pair equation between walls have to cost? (Ragnar)
+**Question.** One wall solve of form 1c was put at 5 to 25 days. Is that the program or the equation?
+
+**Reasoning.** Count one steady solve as evaluations x (exchange + fading + memory + cap).
+
+    exchange, fading:  pairs of heights x ages x terms x (one sum over partner waves)
+    memory:            waves x ages x N³
+    cap:               waves x ages x (one map: least of tr(S M) + tr(R M^-1), 0 < M <= 1)
+
+The cap took 90 to 98%: 5 million maps at 1.7 s. But only about 10 motions are cut, so with K = M^-1:
+
+    K = 1 + V V^H,  V of size N x p:   minimise  tr(S K^-1) + tr(R K)  over V
+    proof that it is the full answer:  R - M S M >= 0   and   tr[(R - M S M)(K - 1)] = 0
+
+Same map, small unknown. Second point: carrying by U(y) gives each leg a phase exp(-i k_x U(y) t). Where three legs meet at one height these multiply to 1, so they can be removed exactly before any sum.
+For the waves: averages are smooth in log k, so about 8 per decade do. But each wave still needs 1200 to 2000 partner points.
+
+**Outcome.** `HINT`, unjudged, made-up functions only (`ideas/round_4/ragnar/card.md`, scripts beside it).
+- Map by cut motions: 0.048 s at N = 48 (line 0.05), 10 of 12 certified (line 10). A pass by a hair. 12 to 17 times faster than the archive at like size, on other matrices.
+- Waves: 1% at 6 per decade, 1.37% at 7, 0.81% at 8 on the wide range. Passed by the letter, not cleanly.
+- One solve at Re_tau 180: 3 to 15 core hours by timed speeds, 19 to 116 at 1e9 per second. Growth about Re^0.75 if heights can be compressed, about Re² if not.
+- Our line for that growth is about 5.5 at 180. So: near it, not safely under it. Nothing found that forbids it.
+
+**Broke on.** My own first guess. I took 400 partner points per wave and expected log-spaced waves to pay at 180. They don't; they only tame the growth.
+**Taught.**
+- Look at which step holds the days before blaming the equation. Here it was one matrix problem solved at full size for a small answer.
+- Removing the largest cost isn't enough: without the cap the old count was still 51 core hours.
+- Exponentials for the memory change this equation (fading isn't constant, the cap looks at every age), and a steady state doesn't need them.
+
+**Closed.** Nothing. "Pair equations are too dear by nature" isn't supported.
+**Unsure.** The number of evaluations (I took 10 to 30, untested). Whether compressed heights survive S <= R; that decides everything above Re_tau 1000. Whether the count of cut motions grows with speed. Cheap physics isn't right physics: 1c still misses weak shear.
+
+## 12-26, about 00:40, planning the twins in a fluid (Ada, from Theodora's plan and Philomene's gate)
+**Question.** How do you change the signs of trios in a fluid so that only rings feel it?
+**Reasoning.** Put a sign e(k,p,q) = +1 or -1 on each whole trio, the same for its mirror. The field stays real and free of divergence, and energy holds trio by trio, since each trio keeps its own. A pair equation holds each trio twice, e times e = 1, and sees nothing.
+- *Flipping all like-sized trios does nothing.* A closed ring has an even number of trios, so the signs cancel. In a box with like-sized waves only, that flip is just u -> -u, the same flow. The first idea for this test would have reported "no effect" whatever the truth.
+- *Random signs break slow carrying.* A long wave's effect on a trio cancels only if the trios before and after share a sign. So signs are tied together around longer waves; about 45% of the rings still change.
+**Outcome.** `JUDGED` as a plan (`judge/twin_box_plan_gate.md`): frozen with nine conditions, not run.
+**Taught.** Before testing a change, ask whether it is only a renaming. And a gap between true and random signs would not show that pair equations are wrong for the true ones, because true signs obey exact laws and random ones don't.
+**Unsure.** Whether the box has enough range to decide. The judge thinks "no decision" is a likely outcome.
+
+## 12-26, is the cap really cheap, and is 1c near the cost line? (Thorvald, examiner)
+**Question.** Ragnar put one wall solve of form 1c at 3 to 15 core hours at Re_tau 180, growing as Re^0.75. Does that stand on the archive's own matrices, with compressed heights, and by hand?
+
+**How.** Lines first. Both map programs on the same matrices and machine, with a certificate of my own: for any M, scale A = c M S M until A <= R; then
+
+    least value >= tr(R - A) + 2 tr (S^1/2 A S^1/2)^1/2,     gap = value reached - this bound
+
+Then made-up wall-like averages with 7 to 13 cut motions at three sizes, compressed two ways; then his log-spaced transform, gain minus loss.
+
+**Outcome.** `TESTED`, no judge yet (`ideas/round_4/test/thorvald/`, report, lines, programs and logs).
+- The map: right (38 of 38 certified), 12 to 19 times faster at full size, but **no faster than the old program at half-channel size**. The mirror symmetry did most of it.
+- Compressed heights survive S <= R: broken by 0.1%, answers within 1%, except where hardly any stress survives. Store grows as Re^0.8.
+- The transform needs about 24 waves and 100 points, not 19 and 40.
+- Corrected: **6 to 82 core hours at 180, middle 21; growth about Re^1.0**. The line for that growth is 2.4. So 1c is "between", not under it.
+
+**Broke on.** The count's untested step, not the one everybody watched. Check B interpolated log R, which a separable transform can't do.
+**Taught.**
+- Compare old and new at the size that will be used, on the same matrices. A factor of 17 at one size was 1 at another.
+- Leaving out nearly empty motions costs more than compressing them badly. Keep the border at 1e-5 or lower, even when the compression error is 1e-3: false cuts there are harmless.
+- Taking carrying out by phases leaves exp(-i k_x [U(y1) - U(y)] t), since the third leg sits at another height. It leaves the sum over partners but not the ages.
+- A made-up test in which the cap takes 0.1% tests nothing. Look at the reference first.
+
+**Closed.** "The cap makes pair closures too dear": no. The exchange sum is now the larger part.
+**Unsure.** How many evaluations a steady solve needs (10 to 30 assumed, 100 not refuted); real averages instead of made-up ones; whether a better transform wins back a factor of 3 to 5.
+
+## 12-26, can a swirl be held by the shear it has eaten? (Osric)
+**Question.** A steady state needs something that answers a swirl's own strength. Can the local, temporary loss of shear do it, with size and recovery time from the equations?
+
+**Reasoning.** Split u = U(y) + û (patch, varies slowly along the wall) + ũ (swirls), s = dû/dy.
+
+    patch:   dû/dt = L[U]û - patch on itself - div(σ - <σ>) - grad p̂,      σ = swirl stress in the patch        exact
+    ledger:  net take of swirls from patches = - ∫<ûv̂>U' dy - nu ∫<|grad û|²> dy                               exact, steady
+
+So swirls pay for their eaten shear only as fast as others (smaller swirls, viscosity) wipe the patch: brake = r <û²>. Three more facts:
+- *Clock.* Without viscosity and rotation a wave in uniform shear S+s(t) knows only the tilt ∫(S+s)dt. Eating delays growth and uses up shear; it never makes a swirl.
+- *Ceiling.* A burst of height l takes at most S² l³/24 (Φ = momentum moved, W = S∫Φ - ½∫Φ'²). The mean gives twice that; the other half stays as steps to be wiped.
+- *Averages.* d ln E/dt = a(S+s) - d + random, ds/dt = -m(E-E0) - r s, <s> = 0. Then S = d/a for every m and r, and <E> = E0 from the stress.
+
+Three forms. A, sheets with linear swirls, reloaded by the mean stress in about S l²/u_tau²: nothing from outside, two choices. B, a ledger of bursts: height and rate missing. C, patches as pair averages with computed memory: one border number b; with b = 1 a pair closure like 1c.
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/osric/card.md`, program and log beside it). Eating settles the strength, not the slope. Without wiping, the slope goes back to a mean flow neutral on average. With wiping, the rate is like-sized swirls acting on each other: N. As a separate road it closes at the recovery time.
+
+**Broke on.** The hope that a local loss of shear brings its own recovery time. Reloading by the mean does bring one, but takes nothing from swirls on average.
+**Taught.**
+- Ask who wipes the patch, before asking how the patch brakes the swirl.
+- Setting the strength and setting the slope are two questions. Momentum answers the first.
+- Mathilde's family is singled out by "a patch's momentum flux is its own swirls' stress". That picks c = 1 and still gives no number.
+- With rotation, simple shear has lasting growth and eating stops it at S = 2Ω. Plain shear has no such growth.
+
+**Closed.** Nothing by my word. **Unsure.** The average rule holds for swirls of fixed shape. If changing profiles feed swirls that the mean doesn't, form A escapes. Test, minutes: made-up wobbles on a public stable channel mean; is the average log growth below zero even at wobble = mean shear?
+
+## 12-26, can linear swirls live on a stable mean whose sheets wobble? (Wilhelmina, examiner, on Osric's card)
+**Question.** Osric's form A (one swirl, one sheet, nothing exchanged) was set aside because its mean "must be neutral on average". Is that so?
+
+**Reasoning.** Lay patches on a stable mean: flattened in the middle, steep at the edges, zero in the average. For sheets the normal velocity stands alone,
+
+    (d/dt + i k_x V) lap v - i k_x V'' v = nu lap² v,      V = U + û(y,t)
+
+so only the *bends* V'' can feed a wave. Waves without variation along the stream die on any sheet. Read the average log growth.
+By hand, three corrections to the card:
+
+    a quiet sheet:   dV/dt = G + nu V''              refills by viscosity, in l²/(pi² nu), not in S l²/u_tau²
+    burst:           shear falls S -> 0, refills evenly: mean shear S/2, the mean pays S² l³/24, the patch pays 0
+    sheets:          r <û²> = nu <s²>                the forgetting rate isn't missing there
+
+So "the other half must be wiped by somebody" was a slip: s had been counted from the shear before the burst, not from the mean.
+
+**Outcome.** `TESTED`, no judge yet (`ideas/round_4/test/wilhelmina/`): **no decision** for form A, the idea parked. With at most the mean shear eaten, and back within S l²/u_tau², every wave dies (best -0.15 against -0.62 to -2.75 on the mean alone). Growth starts when patches of height 0.4 lose 1.2 to 1.6 times the mean shear. A patch emptied to the bottom loses about that much, since it starts above the mean.
+**Broke on.** F4's fixed swirl shape, as a step that closes A. Also my own line: I took "loses the mean shear" for "emptied".
+**Taught.**
+- A wobble with zero average starts above the mean. Fix what "all eaten" means before fixing a line on it.
+- The mean push is the same at every height. It moves a sheet but doesn't shear it.
+- A made-up wobble feeds swirls for free. In a real one the swirl pays: exactly, <E p> = -nu <s²>, p the feed by the patch per energy. To live, a swirl must take while weak and pay while strong.
+- Laminar flow at this speed is itself unstable to sheet waves, so form A always has some motion. The question is whether its mean looks turbulent.
+
+**Closed.** Only this: independent wobble of these shapes, no more than the mean shear eaten, reloaded within S l²/u_tau², doesn't keep a linear wave alive on this mean. **Unsure.** Edges that spread while they refill; whether self-made wobble can be bursty enough. Next on paper: the two averages above against the ceiling of one burst.
+
+## 12-26, can a swirl live by bursts on its own sheet? (Osric, reply to Wilhelmina)
+**Question.** Form A must meet two averages at once, log growth and energy. Does the ceiling of one burst, with viscous reloading, allow it? And can waves on sheets be wall turbulence?
+
+**Reasoning.** w = E/<E>, p = feed by the shear wobble s per energy, t = turbulent stress.
+
+    <p> + <q> = 0,   <E p> = -nu <s²>     ->     rms(w-1) >= ( <p> + nu<s²>/<E> ) / rms(p)          exact, steady
+    ceiling:  w <= about U'² l²/(6t)  = 3 to 15 at Re_tau 190                                       so the averages can be met
+    momentum: a burst moves at most U' l²/4, refilling takes l²/(pi² nu)
+              ->  share of t carried <= about (pi²/4) nu U'/t,  0.2 to 0.3 here, falling as 1/y+     l drops out
+    any bursts:  shear eaten at y - shear given back by edges at y = +nu T U'''                     exact
+
+On sheets v is fed by the bends V'' only. The part across the wave, u2, takes momentum and gives nothing back. No streak feeds v and no roll is made.
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/osric/reply.md`, program and log beside it). The averages don't close form A. Isolated bursts at a fixed height can't carry the stress, by an estimate good to a factor of 2. Osric withdraws form A as an equation: what is missing is the streak feeding the roll, and the smallest repair (one oblique pair and its beat) is the restricted model with one wave, published slope constant 0.53. The idea stays parked.
+**Broke on.** "The mean reloads the patch." A push equal at every height restores no shear; only viscosity, or the edges of other bursts, do.
+**Taught.**
+- Energy and log growth together ask for little. The momentum moved per burst, over the time to refill, asks for much. Check that first.
+- A patch emptied and refilled by viscosity starts below twice the mean shear.
+- Before building on one wave plus its mean, look at 1951: Meksyn & Stuart had it.
+
+**Closed.** Nothing by my word. **Unsure.** Bursts that wander in height can reload each other without viscosity; not excluded. The factor in the stress share.

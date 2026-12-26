@@ -18,6 +18,8 @@ Flow between plane walls, U(y) the mean, u the swirls, R(y,y') = <u u^H> the pai
 
 Everything hard is in N. If N is dropped, swirls die on every mean flow whose L is stable. If it is guessed, a number comes in. The goal is an N that follows from the equations, with the one physical assumption said in words.
 
+**Words.** *Trio:* three swirls whose waves close a triangle; all exchange goes through trios. *Memory:* how long three swirls stay in step before they forget each other. *Ring:* trios that share swirls so that a push comes back to where it started. *Cap:* the least change that keeps averages possible.
+
 ## 2. What any answer must do
 | Demand | Label |
 |---|---|
@@ -26,7 +28,8 @@ Everything hard is in N. If N is dropped, swirls die on every mean flow whose L 
 | Rotation has to appear somewhere in the equation, or the law keeps its non-rotating solution | JUDGED |
 | Near a smooth wall -<uv> falls as y³ at leading order | JUDGED |
 | Motion that doesn't vary along the stream can't keep itself alive (no rotation, no curvature) | JUDGED |
-| Multiply swirl-on-swirl by c in the swirl equation: the wall slope constant must become kappa/c (if the log slope doesn't depend on the viscous and outer layers) | JUDGED |
+| Multiply swirl-on-swirl by c in the swirl equation: the wall slope constant must become kappa/c (if the log slope doesn't depend on the viscous and outer layers). This catches sizes put in by hand and little else | JUDGED |
+| It can be solved: at most 30 core hours for a channel at Re_tau 180, 2.4 if the cost grows as the speed. This line has stopped more forms than physics has | our line (`ideas/round_4/marks.md`) |
 | It must say in words why the turbulent state is the one that lasts; exact averages can't, because laminar flow obeys them too | JUDGED |
 
 Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_derivation.md` and `exact_demands_draft.md` (a draft, not judged as a collection).
@@ -36,6 +39,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 |---|---|---|
 | Deriving the slope from conservation, symmetry, no slip and linear response alone | a family of motions keeps them all and has slope kappa/c for any c. The family breaks slow carrying, so an argument that uses slow carrying isn't hit | JUDGED |
 | Choosing turbulence by adding more steady averaged identities | laminar flow and mixtures satisfy every one of them | JUDGED |
+| Getting the ring sum, or a number, from the renaming rule (Kelvin's theorem) by itself | at the order where rings first enter, from a Gaussian start in a round field, the rule doesn't reduce rings to squares, and it supplies no lifetime. Open: the whole series, settled spectra, walls, the rule together with the dynamics | JUDGED |
 | Following real motion in time through the whole depth | cost grows at least about as the square of the speed | TESTED |
 | Small swirls as steady patterns that repeat in a plan **and vary in all three directions**, in a uniform gradient G | (G p).grad u = 0: only simple shear allows them; larger swirls also stretch. Waves on a real mean U(y) are untouched, and so are patterns uniform in one direction | JUDGED |
 | Swirls that grow linearly on shears set by averages, with no source | growth of <E^q> is convex in q: level average energy means single swirls die. Holds for independent shears and swirls that share nothing | JUDGED; the mathematics is textbook |
@@ -48,16 +52,20 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 - Without mean flow and in round, steady turbulence it is Kaneda's published theory: box constant 1.72, skewness 0.61.
 - In weak shear it hands over too little momentum (0.245, asked 0.44 to 0.76).
 - In two coarse small boxes its momentum transport was 2.49 and 1.99 times the exact one on the same waves. By the line fixed before: between, neither passed nor stopped (`judge/small_box_run_audit.md`).
-- One wall solve would take 5 to 25 days. **Not refuted; no more patches on it.**
+- One wall solve would take 5 to 25 days as the program stands. Mirror symmetry and a better program should bring that to 6 to 82 core hours at Re_tau 180, middle 21, growing about as Re_tau (TESTED parts, counted total, no solve timed: `ideas/round_4/test/thorvald/report.md`). The mark for that growth is 2.4, so it is still too dear for the benchmark. **Not refuted; no more patches on it.**
 
 ## 5. What we think now (HINT, the coordinator's reasoning)
-1. *What is lost in pair averages* seems to be how three-swirl exchanges hang together. The strength of an exchange enters pair theories squared, so its sign is gone. Two motions with the same pair averages can then have different futures (JUDGED for the instant rate of streamwise vorticity, `judge/round_4_proofs_derivation.md` E).
+1. *What is lost in pair averages* seems to be how trios hang together. Pair theories hold each coupling squared, so its sign is gone. Best evidence: two sets of given stirrers with the same averages gave 5.19 and 2.26 for the same quantity (`pieces.md`, screen-grade). No closure on those averages can meet both.
 2. *A lasting state needs three things at once:* a source for the largest swirls, a drain paid by name, and something that answers a swirl's own strength, or lets swirls share energy. This is wider than what the judge allowed, which binds linear growth on independent shears only.
 3. *Roads still open:*
-   - **(a) Rings.** The renaming rule of fluid particles (Kelvin's theorem) ties the couplings of any four waves together with no free number. If it lets the rings of couplings be summed, pair averages gain the lost piece. Known weak point: the rule alone doesn't single out the fluid equations (JUDGED).
-   - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. No short equation known.
+   - **(a) Rings, computed.** They aren't small: for swirls of like size, in made-up round fields, rings oppose a trio's own losses and exceed them (JUDGED, `judge/round_4_rings_derivation.md`). They would have to be computed, not deduced.
+   - **(b) Swirls that eat their own shear.** One more variable, the strength of a patch. A swirl does flatten its own shear, but no equation came of it (Osric, `ideas/round_4/osric/`; tested by Wilhelmina, `ideas/round_4/test/wilhelmina/report.md`: no decision). The author withdrew the form with sheets: streaks give nothing back there, so rolls are never made; the smallest repair is the published restricted model with one wave (slope constant 0.53). **The idea is parked, not dead.** It reopens if somebody derives how neighbouring bursts reload each other's shear, which is swirl on swirl again.
    - **(c) The largest motion exactly, the rest by averages.** Published relatives follow it in time and give a wall slope constant of 0.71 to 0.77, far from the measured value.
-4. *Leaning:* (a), because it is the only place where a symmetry fixed a number for us, though so far only in an eight-unknown example, not in a fluid.
+4. *Leaning:* open. (a) was the lean until its shortcut fell. Whatever comes next has to say how long swirls remember each other, since that is the unknown no identity has supplied.
+
+5. *Outside view (Ansgar, `ideas/round_4/ansgar/card.md`):* a short equation, nothing fitted, right to a few per cent on every flow, is unlikely but not excluded. The reason: if shear is left out of the memory, kappa = kappa_1/theta, so 1% in the memory is 1% in the slope, and swirls of like size offer nothing small to control that error.
 
 ## 6. Next step
-One paper question for road (a): does the renaming rule fix the ring sum with real wave numbers? Nothing is simulated before an equation stands on paper.
+**Are a swirl's partners strangers?** Two motions share everything a pair equation sees and differ only in the signs of whole trios. On 40 made-up nets of six swirls they settled mostly within a few per cent of each other (median 3.7%, largest 34%). By the lines fixed before: **no decision** (TESTED, `ideas/round_4/test/isidora/report.md`). Six swirls hold one ring; a fluid holds very many, which may cancel or add.
+1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. The plan is judged and frozen with conditions (`ideas/round_4/twin_box/plan.md`); it waits for the owner's yes. Even "they matter" wouldn't rule pair equations out: true signs obey exact laws that random ones don't.
+2. *Cost.* The cap is cheap enough and heights can be compressed. What costs now is the sum over partner swirls, and nobody knows how many rounds a steady solve needs. A cheaper sum comes before any wall solve, but only once a form has the physics right: cost is no reason to choose one.
