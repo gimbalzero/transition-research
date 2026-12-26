@@ -1,3 +1,3 @@
-How far: card tested (examiner: "a no-go exists" is parked), author's reply in with six final claims, a judge (Evadne) is reading them. Then report and lab book entry.
-Expected end: 26 December, about 07:00 UTC.
-Odd: a possible theorem that sign twins of the fluid that keep the renaming rule are the same flow. If it holds it limits what "they matter" in the twin box can mean. Unjudged.
+How far: done. Report, lab book entry and judge's report are in; the coordinator has been told.
+Expected end: ended 26 December, morning UTC. No run is going.
+Odd: no proof against pair equations; two ways to one are closed. A form can be tested on one true flow without solving it (report, "What I would do next").
