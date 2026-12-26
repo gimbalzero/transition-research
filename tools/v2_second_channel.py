@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs of the second form-1c program (reports/turbmom_ops/push/second-program/agreement.md).
 
-  python tools/v2_second_channel.py CASE STEP BORDER END FOLDER [option ...]     CASE: S (stirred), N (not stirred), B (big, strong start)
+  python tools/v2_second_channel.py CASE STEP BORDER END FOLDER [option ...]     CASE: S (stirred), N (not stirred), D (Re_tau 60, energy 1, not stirred), B (big, strong start)
   options: nocap, noexchange, wide (six more functions of each type per wave), threads=4
 
 Writes FOLDER/<name>.csv after every step and its state for a resume (never committed: it holds the mean flow).  Prints energy, <uv>'s largest size,
@@ -19,7 +19,8 @@ from b1d_row_guard import RowGuard
 
 from turbmom.v2_second_form1c import Channel, March, wall_poly, poly
 
-CASES = {"S": dict(Re_tau=20, K=2, N=12, E=60.0, q=2.5), "N": dict(Re_tau=20, K=2, N=12, E=60.0, q=0.0), "B": dict(Re_tau=150, K=7, N=28, E=6.0, q=0.0)}
+CASES = {"S": dict(Re_tau=20, K=2, N=12, E=60.0, q=2.5), "N": dict(Re_tau=20, K=2, N=12, E=60.0, q=0.0),
+         "D": dict(Re_tau=60, K=2, N=12, E=1.0, q=0.0), "B": dict(Re_tau=150, K=7, N=28, E=6.0, q=0.0)}
 
 
 def stirring(ch, q):

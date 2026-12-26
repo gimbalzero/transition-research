@@ -37,3 +37,10 @@ The two programs step differently in time (mine takes the fading at mid-step, he
 
 **Disagreement** isn't settled by who is nearer to what somebody hoped. First both run without cap, then without fading, then the exchange of one given state is compared; the first of these that differs holds the fault.
 **Agreement** says that the program solves the equation as written on this net. Not that the equation is right, that the net is fine enough, or anything after the last time read.
+
+## Added 26 December, 10:20 UTC: case D, where the cap works hard (asked for by the coordinator)
+**D** is case N with two inputs changed: **Re_tau 60 and starting energy 1** (not stirred, no past, same box, waves, 12 modes, profile, window 1.5, border 1e-6 and 1e-8). Steps 0.02, 0.01, mine also 0.005; to t = 2; read at 0.2, 0.4, 1, 1.5, 2. **Same quantities, same lines, same words** as the small cases. Added, for the budget line: it is read at t = 2.
+- *Why this one:* chosen with my own program only, among eight made-up cases at the coarse step 0.04 (Re_tau 20, 60, 100; energy 1, 6, 60; stirred or not). In D up to six motions of a wave are cut in one step, and at age 1.48 some motions' survivors still stand at the limit R(t). In the strongly stirred cases nothing survives that long. Weak swirls forget slowly, so the cap and not the fading rules the memory.
+- *What it can catch:* a wrong birth average in the cap, a map that isn't the least change, cuts lost from one step to the next. The other small cases feel these only at early times.
+- *What it can't say:* anything on the last age. Memory outlives the window of 1.5 here, so from t = 1.5 on both programs solve the equation **with births older than 1.5 dropped**, not form 1c itself. The ruling on memory under the cap says so for any window.
+- *Seen before it was fixed:* my coarse-step energy at t = 1.48. No number of the first program.
