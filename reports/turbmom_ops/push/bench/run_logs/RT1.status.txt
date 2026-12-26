@@ -1,0 +1,1 @@
+2026-12-26 08:12 UTC. Cdead ended (see Cdead.log, WORD line). RT1 not started yet; starts after this push, expected end about 6 h later. PYTHONUNBUFFERED=1 set for live logs; otherwise the commands of real_time.md section 6.
