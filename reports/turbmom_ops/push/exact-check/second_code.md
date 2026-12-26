@@ -1,4 +1,6 @@
 # Form 1c's exchange on a small made-up case: page for a second program (Aurelio, 2026-12-26)
+> **Correction, 26 December (found by Benedetta):** in item 2 of form 1c the pressure wave is q = **k - p**, not k + p. The text below is left as it was used; see [second_code/README.md](second_code/README.md).
+
 **No physics, no solve:** U and R are given and made up; the exchange N[R, U] is wanted. Complete in itself. No number of the first program is given here.
 
 **Setting.** Plane channel, y from -1 to 1, no slip, nu = 1/20. Box lengths pi (x) and pi/2 (z): waves k = (2 m, 4 n), m, n = -1, 0, 1, without (0,0): 8 waves. Pairs whose sum isn't among the 8 do nothing.

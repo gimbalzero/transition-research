@@ -1,5 +1,7 @@
-"""K5, first program's side: the made-up case of reports/turbmom_ops/push/exact-check/second_code.md with src/turbmom/exact_check.py.
-Written and committed before the second program's numbers were seen.  U and R are given; nothing is solved."""
+"""K5: the made-up case of reports/turbmom_ops/push/exact-check/second_code.md with src/turbmom/exact_check.py.
+This side was written and committed (7694e8d) before the second program's numbers were seen; the comparison and the finest net (64 modes, ages by 1.07) were added after.
+U and R are given; nothing is solved.  SECOND: Benedetta's extrapolated numbers, from a program that shares no code (reports/turbmom_ops/push/exact-check/second_code/).
+The page wrote the fading with the pressure at wave k+p beside R_p(y,y').  Averages that don't depend on x and z ask for k-p (or k+p beside conj R_p): the second program found this and gave both."""
 import os
 import sys
 from pathlib import Path
@@ -11,6 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom import exact_check as ec  # noqa: E402
 from turbmom.v2_bench import RY, Channel, Even, herm, mean_profile  # noqa: E402
 
+SECOND = {                                                               # T(1,0), T(0,1), T(1,1); B at the heights; the two moments
+    ("k-p", "with M"): ((-2.159269, 0.567070, 0.796100), (-0.13772, -0.45360, 0.12057, 0.51886, 0.24422), (-0.039787, 0.009691)),
+    ("k-p", "without M"): ((-1.945856, 0.511025, 0.717415), (-0.26071, -0.27813, 1.17636, 0.73102, -0.04038), (-0.179464, -0.026386)),
+    ("k+p", "with M"): ((-2.048286, 0.727640, 0.660323), (-0.11386, -0.34766, 0.14707, 0.44363, 0.19539), (-0.041406, 0.005584)),
+    ("k+p", "without M"): ((-1.968226, 0.706753, 0.630737), (-0.18711, -0.19223, 0.89854, 0.55321, -0.05764), (-0.137157, -0.020994))}
 HEIGHTS = np.array([-0.9, -0.7, -0.5, -0.3, -0.1])
 
 
@@ -73,6 +80,10 @@ def run(Nv, first, ratio, last, memory):
 
 if __name__ == "__main__":
     for name, make in (("with M", ec.Form1c), ("without M", Uncut)):
-        for set_ in ((16, 0.004, 1.15, 6.0), (24, 0.004, 1.15, 6.0), (36, 0.004, 1.15, 6.0), (16, 0.002, 1.07, 6.0), (16, 0.004, 1.15, 9.0)):
+        for set_ in ((16, 0.004, 1.15, 6.0), (24, 0.004, 1.15, 6.0), (36, 0.004, 1.15, 6.0), (16, 0.002, 1.07, 6.0), (16, 0.004, 1.15, 9.0), (64, 0.002, 1.07, 3.0)):
             o = run(*set_, make())
             print(f"{name:9} {set_}: T {np.array2string(o['T'], precision=5)}  sum {o['total']:.1e}  B {np.array2string(o['B'], precision=5)}  moments {o['m'][0]:.5f} {o['m'][1]:.5f}  cuts {o['cuts']}", flush=True)
+        for way in ("k-p", "k+p"):                                       # the last, finest set against the second program; lines of the page
+            t, b, m = map(np.array, SECOND[way, name])
+            miss = np.abs(o["T"] - t).max() / np.abs(t).max(), np.abs(o["B"] - b).max() / np.abs(b).max(), np.abs(np.array(o["m"]) / m - 1).max()
+            print(f"    against the second program, pressure at {way}: T {100 * miss[0]:.2f}%, B {100 * miss[1]:.2f}%, moments {100 * miss[2]:.2f}%  (line 1%): {'agrees' if max(miss) <= 0.01 else 'DIFFERS'}", flush=True)
