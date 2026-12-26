@@ -4,3 +4,4 @@ Before the start (E1): start_E.xz sha256 30dfe868...32238ce14 as on the branch; 
 Started 08:50 at commit cfd8419, 4 threads, nothing beside it. No flow value read.
 
 - 09:02: t = 0.75 of 50, 1.14 s/step, expected end about 19:30, 57 GB free, nothing odd.
+- 09:16: t = 2.001 of 50, 1.104 s/step, expected end about 19:40 on 26 Dec, 57 GB free, nothing odd.
