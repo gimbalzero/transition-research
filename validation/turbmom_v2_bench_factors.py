@@ -93,3 +93,36 @@ for what in ("of M B to dR", "of M B to dA", "of M to dA"):
             worst = max(worst, np.linalg.norm(dM if what.startswith("of M to") else dM @ B) / e)
         row.append(worst)
     print("  %-13s %s" % (what, " ".join("%.1e" % x for x in row)))
+
+
+def nearest(A, B, steps=20000):
+    """the point A K, |K| <= 1, nearest to B (Fitzwilliam's form of the cap): steps down the distance, K cut back to size 1 after each, with momentum"""
+    K = Y = np.zeros((n, n), complex)
+    t, lip = 1.0, np.linalg.norm(A, 2) ** 2
+    for _ in range(steps):
+        u, s, v = np.linalg.svd(Y - H(A) @ (A @ Y - B) / lip)
+        new = u * np.minimum(s, 1) @ v
+        t1 = (1 + (1 + 4 * t * t) ** 0.5) / 2
+        Y = new + (t - 1) / t1 * (new - K)
+        if np.abs(new - K).max() < 1e-14:
+            break
+        K, t = new, t1
+    return K
+
+
+# 6. Fitzwilliam's theorem (push/fast-sum/no_border/answer.md): for none, some or all cut, M B is that nearest point
+miss, cuts = 0, []
+for i in range(9):
+    A = Q @ np.diag(np.r_[np.linspace(0.3, 1, n - 1), 10.0 ** -(1 + i % 3)]) @ np.linalg.qr(noise(n))[0]
+    B = A @ noise(n) * (0.5 + 0.4 * i) + 0.02 * i * noise(n)
+    M = solve(A, B)
+    cuts.append(int((np.linalg.eigvalsh(M) < 1 - 1e-6).sum()))
+    miss = max(miss, np.abs(M @ B - A @ nearest(A, B)).max() / np.abs(B).max())
+print("6 motions cut in the nine cases:", *cuts)
+show("6 M B is the point A K, |K| <= 1, nearest to B", miss, 1e-6)
+
+# 7. |K| <= 1 says that the averages at the two times can belong together: with C = A K A'^H, A' the factor at birth, the joint matrix of both times has no negative average; with a K a little too large it has
+A, A1, K = noise(n), noise(n), nearest(noise(n), 3 * noise(n))
+joint = lambda K: np.block([[A @ H(A), A @ K @ H(A1)], [H(A @ K @ H(A1)), A1 @ H(A1)]])
+low = lambda X: np.linalg.eigvalsh(X)[0] / np.linalg.eigvalsh(X)[-1]
+print("7 lowest joint average, K of size 1: %s; K of size 1.01: %s" % ("none below zero" if low(joint(K / np.linalg.norm(K, 2))) > -1e-13 else "NEGATIVE", "negative" if low(joint(1.01 * K / np.linalg.norm(K, 2))) < -1e-9 else "NOT NEGATIVE"))

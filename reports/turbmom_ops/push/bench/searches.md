@@ -12,7 +12,7 @@ Kept from 2026-12-26 on, by the ruling on `possible_steps.md`. Logs in `run_logs
 |---|---|
 | Checks (i), (ii) with the ruling's 40 directions, 2% off | "stopped: linear solve", both |
 | The same with 150 directions | (i) stopped, 1% off; (ii) broke off, a kept motion emptied |
-| (i) from 0.2% and 0.02% off, 150 directions | see `run_logs/direct_trial_near.log`; the nearer one stopped after two steps |
+| (i) from 0.2% and 0.02% off, 150 directions | "stopped: linear solve" for the nearer one, after two steps, 0.019% off, so hardly moved; the same word for the other, after four steps, 0.06% off (energy) from 0.2% |
 
 Not a search: the real-time runs of `real_time.md` (RT1 to RT3), waiting for a judge.
 Not started: P1, P2 (not frozen). Smaller trials of the search on the first user (stirred, Re_tau 20) are in `validation/`.

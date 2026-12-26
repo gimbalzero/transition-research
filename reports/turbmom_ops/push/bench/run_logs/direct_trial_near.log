@@ -5,3 +5,8 @@ i, 0.2% off step  2  balance 4.46e-03 -> 4.31e-03  length 0.062  directions 146,
 i, 0.02% off step  2  balance 5.81e-04 -> 5.81e-04  length 0.000  directions 150, left 2e-01  STOPS: linear solve
 i, 0.02% off set renewed: balance held 5.8e-04, unmodified 2.5e-03; motions that came or went 1
 i, 0.2% off step  3  balance 4.31e-03 -> 4.16e-03  length 0.250  directions 145, left 1e-01
+i, 0.2% off step  4  balance 4.16e-03 -> 4.16e-03  length 0.000  directions 150, left 2e-01  STOPS: linear solve
+i, 0.2% off set renewed: balance held 4.2e-03, unmodified 4.9e-03; motions that came or went 1
+i, 0.2% off: row guard clear; ended: linear solve; 4 steps, 503 directions; off the known state: energy 6.1e-04, largest <uv> 4.0e-04, mean flow 7.9e-04
+i, 0.02% off: row guard clear; ended: linear solve; 2 steps, 244 directions; off the known state: energy 1.9e-04, largest <uv> 1.9e-04, mean flow 1.9e-04
+DONE exit 0
