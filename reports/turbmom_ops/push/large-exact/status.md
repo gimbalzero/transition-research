@@ -1,3 +1,3 @@
-**How far:** test and the one reply are in. No form survives; idea parked. Four general statements (`for_the_judge.md`) go to a judge; then the report.
-**Expected end:** 26 December. No run planned.
-**Odd:** our prediction isn't tested by the switch-off team's frozen plan (Re_tau 150, no log layer, no run that cancels payments between lengths). Names taken, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Wendeline (judge).
+**How far:** done. [Report](report.md), lab book entry and the judge's report are in. No form survives; idea parked at the effect of like-sized swirls on a trio.
+**Expected end:** ended 26 December. No run is going.
+**Odd:** the slope error of the restricted model stays unexplained, and no planned run tests our prediction (report). Names used, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Wendeline (judge); all done.

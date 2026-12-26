@@ -29,3 +29,5 @@ So every living length with kx² > max s/nu receives net energy from other lengt
 ## Search of our own work
 Words: border, split, cutoff; stage rule, outside wind, shell elimination, renormalisation; quasilinear, restricted nonlinear, pays other lengths; smaller than all, smallest wave of a trio, frozen at entry. In `turbmom_results/`, `turbmom_derivations.md`, `discriminator/assumptions.md`, `pieces.md`, `ideas/round_3/`.
 Hits that bear: `ideas/round_3/outside_wind_card.md` (Runa: thin slices and the stage rule; names the dependence between like sizes as a point without a bound: S4 is close to it); `ideas/round_4/test/severin.md` (c) (conservation can't size the dropped piece); marks 3.3. The hits in derivations on "restricted" and "cutoff" are other uses of the words. No earlier judged ruling on S1 to S4 was found.
+
+**After the ruling:** all four are sound with limits, in narrower words than these. Use only the wordings in the [judge's report](../../judge/splits_derivation.md). The search above missed `judge/round_4_rings_derivation.md`, item 4, which holds most of S4.
