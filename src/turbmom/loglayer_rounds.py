@@ -155,9 +155,21 @@ class Rounds:
         self.linear = worst
         return np.array(out)
 
-    def run(self, R, most=60, dt=1.0, part=1.0, stop=(0.005, 0.01, 0.005)):
-        """part: share of the renewal taken.  Saved after every round; a stopped run goes on from its last round"""
-        hist, n0 = [], 0
+    def mixed(self, R, f, keep):
+        """next R from the last `keep` rounds: the combination whose steps f = new - R cancel best (Anderson).  The steady states are those of the plain rounds; only the way there differs"""
+        self.past.append((R, f))
+        self.past = self.past[-keep - 1:]
+        if len(self.past) < 2:
+            return R + f
+        dR, df = ([b[i] - a[i] for a, b in zip(self.past[:-1], self.past[1:])] for i in (0, 1))
+        w = np.sqrt(self.P.W.wt)[:, None, None]
+        A = np.array([[np.vdot(w * a, w * b).real for b in df] for a in df])
+        g = np.linalg.lstsq(A + 1e-10 * np.trace(A) * np.eye(len(df)), np.array([np.vdot(w * a, w * f).real for a in df]), rcond=None)[0]
+        return R + f - sum(c * (a + b) for c, a, b in zip(g, dR, df))
+
+    def run(self, R, most=60, dt=1.0, part=1.0, stop=(0.005, 0.01, 0.005), keep=0):
+        """part: share of the renewal taken; keep: rounds combined (0: plain).  Saved after every round; a stopped run goes on from its last round (the past of `keep` starts anew)"""
+        hist, n0, self.past = [], 0, []
         if self.save and os.path.exists(self.save):
             z = np.load(self.save, allow_pickle=False)
             R, self.M.h, hist, n0 = z["R"], z["h"], list(z["I"]), int(z["n"])
@@ -177,7 +189,7 @@ class Rounds:
             new = self.renew(R, ev, dt)
             if self.linear > 1e-6:
                 self.say(f"  linear system solved only to {self.linear:.1e}")
-            R = R + part * (new - R)
+            R = self.mixed(R, part * (new - R), keep)
             if self.save:
                 np.savez(self.save + ".tmp.npz", R=R, h=self.M.h, I=hist, n=n + 1)
                 os.replace(self.save + ".tmp.npz", self.save)

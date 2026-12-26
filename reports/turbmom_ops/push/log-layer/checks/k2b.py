@@ -34,7 +34,7 @@ if __name__ == "__main__":
     # the start is off in size and in shape: small waves by `off`, large ones by the other sign
     q = h.u.conj(), h.w * np.sqrt(np.maximum(1 + off * np.tanh(2 * np.log(h.yf)), 0.05)), h.u
     D = np.einsum("cya,y,cyb->ab", *q, optimize=True)
-    R, m1, done = go.run(D @ r @ herm(D), rounds, dt, part)
+    R, m1, done = go.run(D @ r @ herm(D), rounds, dt, part, keep=int(os.environ.get("KEEP", "0")))
     E1 = go.cells(R)
     big = E0 > 1e-3 * E0.sum()
     say(f"{'settled' if done else 'not settled'}: I off r* by {m1['I']/m['I']-1:+.2e}; energy by direction and band off by at most {abs(E1/E0-1)[big].max():.2e}")

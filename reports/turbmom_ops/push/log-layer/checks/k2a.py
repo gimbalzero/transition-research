@@ -101,5 +101,5 @@ if __name__ == "__main__":
         for q, t in enumerate(T3):
             for r, (i, j) in enumerate(PAIRS):
                 g, s, e = X[q, r]
-                print(f"tau {tau} t {t} ({i+1},{j+1})  gain {g:+.5f}  loss {s:+.5f}  net {g+s:+.5f}  h {e:+.5f}", flush=True)
+                print(f"tau {tau} t {t} ({i+1},{j+1})  gain {g:+.7f}  loss {s:+.7f}  net {g+s:+.7f}  h {e:+.5f}", flush=True)
     print(f"{time.time() - t0:.0f} s")
