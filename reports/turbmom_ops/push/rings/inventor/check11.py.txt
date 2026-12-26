@@ -1,0 +1,11 @@
+# the case F4 did not finish (net 1051, middle losses 1e-5, c=10), and F4 beside F3 there
+s=open('check6.py').read(); exec(s[:s.index('def clock')])
+from forms import _energies
+rng=np.random.default_rng(1051); A=rng.normal(size=(10,3)); A-=A.mean(1)[:,None]; net=Z.Net2(A,tr)
+F=np.full(10,.1); F[:2]=1; F[-2:]=.01
+for eps in (1e-3,1e-4,1e-5):
+    n=np.full(10,eps); n[:2]=1; n[-2:]=1
+    for tol in (1e-11,1e-9,1e-7):
+        def T(E,cc): P,be,M=Z.L(net,E,n,cc); return cc*np.sqrt(P)*(M@be)
+        E,i=_energies(net,n,F,T,10.,tol=tol); print('eps',eps,'tol',tol,i,'spread %.4f'%np.log(E[:2].mean()/E[-2:].mean()),flush=True)
+        if i['ok']: break

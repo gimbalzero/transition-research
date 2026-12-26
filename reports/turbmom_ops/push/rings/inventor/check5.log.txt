@@ -1,0 +1,15 @@
+five-swirl states 24 miss of V 4.884981308350689e-15
+1001 order 5.93 twin gap in h over exact [0.995 0.98 ]
+1002 order 5.89 twin gap in h over exact [0.996 0.986]
+1003 order 5.93 twin gap in h over exact [0.998 0.994]
+1004 order 5.89 twin gap in h over exact [0.997 0.988]
+1005 order 5.85 twin gap in h over exact [0.999 0.997]
+1006 order 5.52 twin gap in h over exact [1.007 0.941]
+c/c0 0.3 unsolved 0 min E/floor 4.60 median ln(F3/F4) -0.008  ln(up only/F4) 0.001  ln(down only/F4) -0.001  h/h_equal 0.020  a2/a1 1.94 (1.76 to 6.80)
+c/c0 1 unsolved 0 min E/floor 4.50 median ln(F3/F4) -0.062  ln(up only/F4) 0.005  ln(down only/F4) 0.004  h/h_equal 0.141  a2/a1 2.02 (1.50 to 8.08)
+c/c0 3 unsolved 0 min E/floor 3.45 median ln(F3/F4) -0.044  ln(up only/F4) 0.006  ln(down only/F4) 0.007  h/h_equal 0.380  a2/a1 2.17 (1.32 to 5.80)
+c/c0 10 unsolved 0 min E/floor 2.55 median ln(F3/F4) -0.021  ln(up only/F4) -0.001  ln(down only/F4) 0.005  h/h_equal 0.578  a2/a1 2.36 (1.53 to 3.94)
+c/c0 100 unsolved 0 min E/floor 1.98 median ln(F3/F4) -0.007  ln(up only/F4) 0.004  ln(down only/F4) -0.001  h/h_equal 0.711  a2/a1 2.27 (1.66 to 3.83)
+1001 time run: miss to steady E 1.422528761452213e-12 max |r| on the way 0.68
+1002 time run: miss to steady E 5.829225990794384e-13 max |r| on the way 0.70
+1003 time run: miss to steady E 2.4502622153477205e-12 max |r| on the way 0.90

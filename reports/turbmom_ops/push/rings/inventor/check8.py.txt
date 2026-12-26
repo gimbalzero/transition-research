@@ -1,0 +1,13 @@
+# why is U not exactly invisible in F4? own net of check7
+s=open('check7.py').read(); s=s[:s.index('for EU in')]; exec(s)
+from collections import Counter
+from forms import solve_F1
+f=solve_F1(A,tr,n,F,c)[0]; g=solve_F1(Au,tu,np.append(n,.01),np.append(F,1.),c)[0]
+print('F1 change',abs(g[:12]/f-1).max()); print('F4 cos/sin energy ratio -1',np.abs(E0[::2]/E0[1::2]-1).max())
+nt=Z.Net2(A,tr); orb=Counter()
+for K in nt.states: orb[tuple(sorted(x//2 for x in K))]+=1
+print('states kept per group of four waves',sorted(Counter((len(set(o)),v) for o,v in orb.items()).items()))
+print('examples',[ (o,[K for K in nt.states if tuple(sorted(x//2 for x in K))==o]) for o in list(orb)[:1]])
+# invariance defect of S: v=W r with r turned-invariant; U-part of S v
+nu=Z.Net2(Au,tu); E=np.append(E0,1.); P,al,be,W,b,N4=nu.WbN(E,np.append(n,.01)); S2,V=nu.S(al,be,W); r=np.append(be[:len(tr)],np.zeros(6)); hasU=np.array([12 in K for K in nu.states]); v=W@r
+print('W r on U-states',abs(v[hasU]).max(),'S W r on U-states',abs((S2@v)[hasU]).max(),'like',abs((S2@v)[~hasU]).max())
