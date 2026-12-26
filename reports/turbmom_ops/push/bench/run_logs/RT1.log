@@ -148,3 +148,5 @@ RT1 t 14.60  energy 4.2782  share of <uv> 0.645  lowest -1.5e-10 own -8.8e-10  b
 RT1 t 14.70  energy 4.2797  share of <uv> 0.645  lowest -1.5e-10 own -9.6e-10  budget miss of the last full unit 1.2e-06
 RT1 t 14.80  energy 4.2814  share of <uv> 0.646  lowest -1.5e-10 own -1.0e-09  budget miss of the last full unit 1.2e-06
 RT1 t 14.90  energy 4.2831  share of <uv> 0.646  lowest -1.4e-10 own -1.1e-09  budget miss of the last full unit 1.2e-06
+RT1 t 15.00  energy 4.2849  share of <uv> 0.646  lowest -1.4e-10 own -1.2e-09  budget miss of the last full unit 1.2e-06
+RT1 t 15.10  energy 4.2868  share of <uv> 0.646  lowest -1.4e-10 own -1.2e-09  budget miss of the last full unit 1.3e-07
