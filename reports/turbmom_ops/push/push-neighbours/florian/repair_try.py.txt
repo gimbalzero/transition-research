@@ -1,0 +1,20 @@
+"""Try, before the reply: Gideona's (1a) solver unchanged, only the wiping weight replaced by the energy share a burst takes from a seed when it levels
+the seed's own u as well. K and q made up as in Gideona's. A sketch: shows whether size selection turns over, nothing about real K."""
+import sys, numpy as np, time
+src=open('/home/user/transition-research/reports/turbmom_ops/push/push-neighbours/gideona/ex3_form1.py.txt').read(); exec(src[:src.index("b0=[")])
+base=setup
+def weight(p,M,shape):
+    a=np.rint(p['L']*M).astype(int); s=np.rint(p['Y']*M-a/2).astype(int); N=len(a); F=np.zeros((N,M))
+    for i in range(N):
+        z=(np.arange(a[i])+.5)/a[i]; f=np.sin(2*np.pi*z) if shape=='sine' else z-.5; F[i,s[i]:s[i]+a[i]]=f/np.sqrt((f**2).sum())
+    c1=np.c_[np.zeros(N),np.cumsum(F,1)]; c2=np.c_[np.zeros(N),np.cumsum(F**2,1)]
+    return np.array([(c2[:,s[j]+a[j]]-c2[:,s[j]])-(c1[:,s[j]+a[j]]-c1[:,s[j]])**2/a[j] for j in range(N)]).T
+def setup2(shape,M=80,**k):
+    p=base(M=M,**k); p['ov']=weight(p,M,shape); return p
+if __name__=="__main__":
+    p=setup2('sine'); i=np.where(abs(p['Y']-.5)<.01)[0]; o=base()['ov']; big=i[-1]
+    print("share taken from a patch of 0.69 by a centred burst of size:",*(f"{p['L'][j]:.2f}:{p['ov'][big,j]:.4f}" for j in i))
+    for shape,runs in (('sine',(dict(),dict(R=7.5),dict(bias=.3),dict(bias=.3,R=7.5),dict(bias=-.3),dict(bias=-.3,R=7.5),dict(q=3.))),('line',(dict(),dict(R=7.5)))):
+        for k in runs:
+            p=setup2(shape,**k); x,r,J=solve(p); show(shape+" "+str(k),p,x,r)
+    print(f"time {time.time()-T0:.0f} s")

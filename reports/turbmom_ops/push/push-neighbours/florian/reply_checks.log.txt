@@ -1,0 +1,21 @@
+== 1  work bound for ANY mean profile: R = sum W / sum B^2, B^2 = int_patch (U-mean)^2; paper: strangers a, any order at most 2a/(2-a)
+  a=1.0: largest R in 3500 searched cycles with uneven mean shear 2.000 (bound 2.000, strangers 1.0)
+     that cycle: energy taken 691.200, bursts [(20, 11), (5, 18)], dwell [0.5 0.5], mean shear -0.00 to 7.22
+  a=0.5: largest R in 3500 searched cycles with uneven mean shear 0.667 (bound 0.667, strangers 0.5)
+     that cycle: energy taken 360.000, bursts [(3, 18), (18, 14), (3, 5)], dwell [0.5  0.11 0.39], mean shear -0.00 to 7.50
+  U and the dwell times were free, so mean shear varies inside patches; Gideona's cycle type is inside this search
+== 2  strangers under a log profile, patches down to the wall: R should be a
+  a=1.0: R = 0.996, with stored energy 0.996
+  a=0.5: R = 0.508, with stored energy 0.508
+== 3  fixed pushes: laid as bricks they are steady; memoryless they aren't (no viscosity)
+  bricks: spread of the column at rounds 20 and 40: 0.000 0.000
+  memoryless: after 2000, 4000, 8000 bursts: 2682 5897 14366
+== 4  who is wiped more? n = A S/l^2, hazard h(l)/(A S) between a cut and a wall size 1
+  whole wiping                   cut 0.01  : l = .05 .1 .2 .4 .8 :    9.56   14.51   24.41   44.21   83.81
+  whole wiping                   cut 0.0025: l = .05 .1 .2 .4 .8 :   25.94   45.90   85.80  165.61  325.23
+  levelled seed, sine            cut 0.01  : l = .05 .1 .2 .4 .8 :    3.65    3.00    2.32    1.64    0.98
+  levelled seed, sine            cut 0.0025: l = .05 .1 .2 .4 .8 :    3.70    3.01    2.32    1.64    0.98
+  levelled seed, straight line   cut 0.01  : l = .05 .1 .2 .4 .8 :    3.63    3.04    2.40    1.74    1.11
+  levelled seed, straight line   cut 0.0025: l = .05 .1 .2 .4 .8 :    3.78    3.11    2.43    1.76    1.12
+  share x places for a small burst, r = .02 .04 .08: 2.61e-05 2.07e-04 1.62e-03 | straight line 4.00e-04 1.60e-03 6.39e-03
+time 12 s
