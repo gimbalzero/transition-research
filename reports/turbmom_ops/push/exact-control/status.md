@@ -11,5 +11,5 @@
 | E3 | lives for 20 units | 0.559 +- 0.013 | -0.0003 +- 0.0024 | +0.0003 | 1.3e-04 | 128 of 128 |
 
 - **Now:** E1, E2 and E3 go on to t = 30 from their saved states (`ON-E1` to `ON-E3`); no new word, two yes/no answers.
-- **Expected end:** about 14:35 UTC on 26 December, then `report.md` and `book_entry.md`.
+- **Expected end:** about 14:35 UTC on 26 December, then the final `report.md` and `book_entry.md` (drafts are up, t = 30 left open).
 - **Odd:** nothing.
