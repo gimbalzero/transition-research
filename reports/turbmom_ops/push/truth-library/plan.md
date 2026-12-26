@@ -6,7 +6,7 @@ adjusts one (push page, rule 3).
 
 ## 1. Program and speed
 Fourier in x and z, Legendre-Galerkin in y (`src/turbmom/chdns.py`, [howto](howto.md)). Fixed push, so u_tau = 1 is given and the bulk speed is an outcome. Unit of time h/u_tau.
-**Row guard, asked 26 December:** Re_tau 150 with the published bulk number 2293 is clear, before and after; nearest channel row 19.5% off, nearest row of any kind 8.1%.
+**Row guard, asked 26 December:** Re_tau 150 with the published bulk number is clear, before and after; nearest channel row 19.5% off, nearest row of any kind 8.1%.
 **Known to me beforehand:** the published case (section 3), and trial runs of box D up to t = 12, looked at only for speed, budgets at one instant and settling. None of that goes into the averages.
 
 ## 2. Runs
@@ -37,7 +37,7 @@ the error falls eightfold per halved step, so the check now asks for that and fo
 | M1 | Total stress against its exact straight line, A | within 1% of the wall stress everywhere |
 | M2 | Energy: work = loss of the mean + loss of the swirls; budgets of uu, vv, ww, uv by height, A | 1%; rms residual 1% of the largest term |
 | M3 | **Two resolutions**, A against B: bulk and centre speed, U, rms u, v, w and -uv at the heights | within 2% |
-| M4 | **Published**, A against Iwamoto, Suzuki & Kasagi 2002 (Re_tau 150.5, box 5 pi x 2 pi, 2061 time units): the same quantities | within 2% |
+| M4 | **Published**, A against Iwamoto, Suzuki & Kasagi 2002 (nearly the same speed and box): the same quantities. Only rounded percentages are printed, its rights are reserved | within 2% |
 | M5 | The same source: production, dissipation of energy at the heights | within 5% |
 | M6 | Error bars: 95% half-width of each quantity in M3 and M4 | at most 2%; else "not settled", and the run is extended once by 100 |
 
