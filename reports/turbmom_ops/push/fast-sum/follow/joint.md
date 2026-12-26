@@ -23,3 +23,16 @@ Both ways take the same step wherever both solve exactly. **So I expect no cure 
 - **T3 misses its line:** 4 partner sums against 6 for the old way, not half. Step 1e-6 leaves the same as the two-sided difference, at half its price, so it replaces it.
 - **My reason for the joint solve was wrong here.** I expected the old system to be singular where the stirring turns. But a round holds the memory fixed, so its system isn't the true derivative of the equation, and it was regular at that turning.
 - **T2 fails both ways,** as guessed: old after 25 evaluations, new after 13 (numbers out of bounds).
+- **T1 holds** ([path](joint_path.log), [against the known curve](joint_known.log)), with step 1e-6:
+
+| | Old | New |
+|---|---|---|
+| States without stirring, known 1.0717 and 1.9779 | 1.0717, 1.9780 | 1.0717, 1.9780 (off 1.1e-5, 2.5e-5) |
+| Stirring off the known curve, over its largest | 3.0e-4 | 2.7e-4 |
+| Evaluations, 43 solves | 168 | 157 |
+| Partner sums | 1207 | 657 |
+| Failed solves | 5 | 5 |
+
+**Word: not "works" by my lines, since T3 missed.** What it is: the same answers for 46% fewer partner sums, and a better derivative for nothing. What it isn't: a cure. As many solves fail as before, all by rounds that jump or run out.
+**Where I would look next** (a guess, not tried): a round computes the memory, holds it and solves the rest. How the memory answers to the change of the averages is left out, and that is what a joint solve can't bring in.
+**Not checked:** a flow with long memory, as near laminar flow at Re_tau 150; a failed linear solve, of which the small flow has none; a second program.
