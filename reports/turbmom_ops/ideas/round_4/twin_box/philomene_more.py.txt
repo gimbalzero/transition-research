@@ -1,0 +1,43 @@
+# counts only
+import numpy as np, sys
+sys.path.insert(0,sys.argv[1]); from counts import *
+rng=np.random.default_rng(1)
+# E twin: random signs only on trios with shortest/longest side >= 1/sqrt2
+for lo2,hi2 in ((3,12),(4,16),(6,24)):
+    full,half,pid,trio,tl=net(lo2,hi2); S=set(full)
+    ne=np.array([2*min(map(n2,t))>=max(map(n2,t)) for t in tl]); eps=np.where(ne&(rng.random(len(tl))<.5),-1,1)
+    nr=od=0
+    for i in rng.choice(len(tl),min(600,len(tl)),replace=False):
+        for *_,g in rings(tl[i],trio,full,S): nr+=1; od+=eps[[i]+g].prod()<0
+    low=lo2*1.5625; st=[l for l in full if n2(l)<=low]
+    heq=1-sum(map(n2,st))/sum(map(n2,full))
+    print(f"{lo2}..{hi2}: near-equal trios {ne.mean():.2f}, rings changed by random signs on them {od/nr:.2f}; stirred waves (|k|<=1.25 k0) {len(st)} of {len(full)}; loss share of the unstirred if all waves held equal energy {heq:.2f}")
+# shear, box centred on upright: labels (a,b,c), k_y=b-a*s, s from -1/2 to 1/2, then b -> b-a
+for lo2,hi2 in ((3,12),(4,16),(6,24)):
+    full,half,pid,trio,tl=net(lo2,hi2); S=set(full)
+    kept=np.mean([(a,b-a,c) in S for a,b,c in full]); F=np.array(full,float)
+    T=np.array(tl,float); worst=9; w=[]
+    for s in (-.5,.5):
+        K=T.copy(); K[...,1]-=s*K[...,0]; m=(K**2).sum(-1); r=np.sqrt(m.min(1)/m.max(1)); w.append(r)
+    r=np.minimum(*w)
+    tk=np.mean([key(*[(a,b-a,c) for a,b,c in t]) in trio for t in tl])
+    print(f"shear {lo2}..{hi2}: waves kept at a put-back {kept:.2f}, trios kept {tk:.2f}; side ratio at the most tilted time: least {r.min():.2f}, below 1/2 for {np.mean(r<.5):.2f} of trios, below 0.4 for {np.mean(r<.4):.2f}")
+# full net with carriers: signs only on classes that touch no carrier ring in an odd way
+lo2,hi2=1,16
+full,half,pid,trio,tl=net(lo2,hi2); S=set(full); like=np.array([4*min(map(n2,t))>=max(map(n2,t)) for t in tl]); n=len(tl)
+par=list(range(n+1))
+def find(i):
+    while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+    return i
+for i in range(n):
+    if not like[i]: par[i]=n
+R=[]
+for i in range(n):
+    for y,a,b,g in rings(tl[i],trio,full,S):
+        L=(*tl[i],y,a,b); e=[i]+g; R.append(e); z=[n2(x) for x in L]; j=int(np.argmin(z)); o=sorted(z)
+        if 4*o[0]<=o[1]:
+            f=[q for q in e if L[j] not in tl[q] and neg(L[j]) not in tl[q]]; assert len(f)==2
+            par[find(f[0])]=find(f[1])
+root=np.array([find(i) for i in range(n)]); keep=find(n); s={c:rng.choice([-1,1]) for c in set(root)}; s[keep]=1
+eps=np.array([s[c] for c in root]); R=np.array(R)
+print(f"full net 1..16, carriers exact: trios free to flip {np.mean(root!=keep):.2f}, rings changed {np.mean(eps[R].prod(1)<0):.2f}")

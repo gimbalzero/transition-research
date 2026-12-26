@@ -1,0 +1,55 @@
+# algebra only: steady state of a crude squares-only (Edwards-type) estimate on the plan's nets; no flow is stepped
+import numpy as np, sys
+from counts import net,n2
+from itertools import product
+def hel(k):
+    k=k/np.linalg.norm(k); a=np.array([0,0,1.]) if abs(k[2])<.9 else np.array([1.,0,0])
+    e=np.cross(k,a); e/=np.linalg.norm(e); f=np.cross(k,e)
+    return {s:(e+1j*s*f)/np.sqrt(2) for s in(1,-1)}   # sign convention irrelevant for squares
+def setup(lo,hi):
+    full,half,pid,trio,tl=net(lo,hi); k=np.array(half,float)/np.sqrt(lo); I=[];C=[]
+    for t in tl:
+        K=[np.array(x,float)/np.sqrt(lo) for x in t]; H=[hel(x) for x in K]; m=[np.linalg.norm(x) for x in K]
+        for s in product((1,-1),repeat=3):
+            c=[]
+            for a in range(3):
+                b,d=(a+1)%3,(a+2)%3
+                ua,ub,ud=H[a][s[a]],np.conj(H[b][s[b]]),np.conj(H[d][s[d]])
+                # du_a = -i[(k_a.u_d)u_b+(k_a.u_b)u_d] projected on h_a, with k_a=-(kb+kd)
+                c.append(abs(np.vdot(ua,ub)*(K[a]@ud)+np.vdot(ua,ud)*(K[a]@ub)))
+            # signed: energy sum zero; use Waleffe factors for signs
+            w=np.array([s[(a+2)%3]*m[(a+2)%3]-s[(a+1)%3]*m[(a+1)%3] for a in range(3)])
+            g=np.sum(c)/max(np.sum(abs(w)),1e-12); 
+            I.append([pid[x] for x in t]); C.append(g*w)
+            assert np.allclose(abs(g*w),c,atol=1e-9),(c,g*w)
+    return full,half,k,np.array(I),np.array(C)
+def solve(k,I,C,Re,c=1.):
+    n=len(k); k2=(k**2).sum(1); F=np.where(k2<=1.5625+1e-9,1.,0); F/=2*F.sum()*2   # per spin and per wave, both mirrors: power total 1 = sum e, energy=|u|^2 summed halves
+    # variables e=<|u^s|^2>, energy = sum over half waves, two spins of e ; power: sum_half 2 spins F*... =1
+    F=np.where(k2<=1.5625+1e-9,1.,0); F/=2*F.sum()
+    nu=1/Re; e=F/(2*nu*k2)+.02; eta=nu*k2+.5; A=C*c
+    for it in range(4000):
+        E=e[I]; th=1/eta[I].sum(1)
+        P=E[:,1]*E[:,2],E[:,0]*E[:,2],E[:,0]*E[:,1]
+        B=A[:,0]*P[0]+A[:,1]*P[1]+A[:,2]*P[2]
+        # averaged over both spins of each wave (8 combos listed): each wave-spin occurs in 4 combos -> sum/2
+        gain=np.zeros(n);loss=np.zeros(n)
+        for a in range(3):
+            b,d=(a+1)%3,(a+2)%3
+            gain+=np.bincount(I[:,a],2*th*A[:,a]**2*P[a],n)/2
+            loss+=np.bincount(I[:,a],-2*th*A[:,a]*(A[:,b]*E[:,d]+A[:,d]*E[:,b]),n)/2
+        eta=.5*eta+.5*(nu*k2+np.maximum(loss/2,0)); en=(F+gain)/(2*nu*k2+loss)
+        en=np.where(en>0,en,e); r=abs(en/e-1).max(); e=e**.5*en**.5
+        if r<1e-10: break
+    un=F==0; tot=(2*nu*k2*e*2).sum(); h=(2*nu*k2*e*2)[un].sum()
+    return h,tot,2*e.sum(),r
+for lo,hi in ((4,16),(6,24)):
+    full,half,k,I,C=setup(lo,hi); k2=(k**2).sum(1); eq=k2[k2>1.5626].sum()/k2.sum()
+    f=lambda R:solve(k,I,C,R)
+    H={R:f(R) for R in (2,4,8,16,32,64)}
+    lr=np.log([4,8,16]); y=np.log([H[R][0] for R in (4,8,16)]); p=np.polyfit(lr,y,2)
+    for R in (4,8,16):
+        true=(np.log(f(R*1.02)[0])-np.log(f(R/1.02)[0]))/(2*np.log(1.02))*2/3; par=np.polyval(np.polyder(p),np.log(R))*2/3
+        cen=np.log(H[2*R][0]/H[R/2][0])/np.log(4)*2/3
+        dc=(np.log(solve(k,I,C,R,1.02)[0])-np.log(solve(k,I,C,R,1/1.02)[0]))/(2*np.log(1.02))
+        print(f"net {lo}..{hi} Re {R}: h/equal-energy {H[R][0]/eq:.3f} (total {H[R][1]:.4f}, E {H[R][2]:.2f}, res {H[R][3]:.0e}); dlnh/dlnc local {true:.3f}, by coupling {dc:.3f}, parabola {par:.3f}, factor-2 centred {cen:.3f}",flush=True)

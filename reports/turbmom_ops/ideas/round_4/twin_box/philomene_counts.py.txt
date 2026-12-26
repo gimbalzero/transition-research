@@ -1,0 +1,71 @@
+# counts and algebra only: nothing is stepped. Whole wave trios {k,p,q}, k+p+q=0, with their mirrors.
+import numpy as np, sys, time
+from itertools import product, combinations
+def net(lo2,hi2):
+    m=int(hi2**.5+1e-9)
+    full=[l for l in product(range(-m,m+1),repeat=3) if lo2<=sum(x*x for x in l)<=hi2]
+    half=[l for l in full if l>(0,0,0)]
+    pid={l:i for i,l in enumerate(half)}; pid.update({tuple(-x for x in l):i for l,i in list(pid.items())})
+    trio={}; tl=[]
+    S=set(full)
+    for p in full:
+        for q in full:
+            if q<=p: continue
+            r=tuple(-a-b for a,b in zip(p,q))
+            if r<=q or r not in S or not np.cross(p,q).any(): continue
+            a=(p,q,r); b=tuple(sorted(tuple(-x for x in l) for l in a))
+            if a>b: trio[a]=trio[b]=len(tl); tl.append(a)
+    return full,half,pid,trio,tl
+key=lambda a,b,c: tuple(sorted((a,b,c)))
+neg=lambda a: tuple(-x for x in a)
+add=lambda a,b: tuple(x+y for x,y in zip(a,b))
+n2=lambda a: sum(x*x for x in a)
+def rank2(rows):
+    piv={}
+    for r in rows:
+        while r:
+            h=r.bit_length()
+            if h in piv: r^=piv[h]
+            else: piv[h]=r; break
+    return len(piv)
+def rings(t,trio,full,S):
+    # tetrahedra holding face t=(p,q,r): faces (p,x,-(p+x)), (q,-x.., ) : corners 0,p,p+q, y
+    p,q,r=t
+    for y in full:                      # edge from corner 0 to y
+        a=add(y,neg(p)); b=add(y,neg(add(p,q)))
+        if a in S and b in S:
+            f=[key(p,a,neg(y)), key(q,b,neg(a)), key(neg(r),b and b,neg(y)) ]
+            g=[trio.get(k) for k in f]
+            if None not in g: yield y,a,b,g
+if __name__=="__main__":
+  for lo2,hi2 in ((2,8),(3,12),(4,16),(6,24),(1,9),(1,16)):
+    t0=time.time(); full,half,pid,trio,tl=net(lo2,hi2); S=set(full)
+    rows=[0]*len(half)
+    for i,t in enumerate(tl):
+        for l in t: rows[pid[l]]^=1<<i
+    rk=rank2(rows)
+    like=np.array([4*min(map(n2,t))>=max(map(n2,t)) for t in tl])
+    par=list(range(len(tl)+1)); KEEP=len(tl)
+    def find(i):
+        while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+        return i
+    for i in range(len(tl)):
+        if not like[i]: par[i]=KEEP
+    rng=np.random.default_rng(0); eps=np.where(rng.random(len(tl))<.5,-1,1); eps[~like]=1
+    blk=np.where(like,-1,1)
+    nr=0;carry=0;cbad=cbadb=0;alllike=0;odd=oddb=0;oddb_alllike=0
+    samp=range(len(tl)) if len(tl)<9000 else rng.choice(len(tl),1500,replace=False)
+    for i in samp:
+        for y,a,b,g in rings(tl[i],trio,full,S):
+            e=[i]+g; nr+=1
+            s=eps[e].prod(); sb=blk[e].prod(); odd+=s<0; oddb+=sb<0
+            if like[e].all(): alllike+=1; oddb_alllike+=sb<0
+            # a long carrier: one edge at most half of every other edge
+            ed=sorted([(n2(l),j) for j,l in enumerate((*tl[i],y,a,b))])
+            if 4*ed[0][0]<=ed[1][0] and lo2==1:
+                carry+=1; cbad+=s<0; cbadb+=sb<0
+                K=(*tl[i],y,a,b)[ed[0][1]]
+                free=[f for f in e if K not in ([*[ (x) for x in tl[f]],*[neg(x) for x in tl[f]]])]
+                if len(free)==2: par[find(free[0])]=find(free[1])
+    comp=len({find(i) for i in range(len(tl)) if like[i]}-{find(KEEP)}) if lo2==1 and len(tl)<9000 else None
+    print(f"|k|^2 {lo2}..{hi2}: waves {len(full)}, trios {len(tl)} (like-sized {like.mean():.2f}), renamings {rk} independent, sign classes 2^{len(tl)-rk}; rings per trio {nr/len(samp):.0f}; all four like {alllike/nr:.2f}; rings changed: random {odd/nr:.2f}, block flip of all like-sized {oddb/nr:.2f} (among all-like rings {oddb_alllike}); carrier rings {carry/nr:.3f} broken: random {cbad/max(carry,1):.2f} block {cbadb/max(carry,1):.2f}; classes free of the kept ones if no carrier ring may change: {comp}; {time.time()-t0:.0f}s",flush=True)

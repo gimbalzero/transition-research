@@ -143,7 +143,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Theodora** | designs the twin test in a small box (plan only) | design of tests | neutral | done |
 | **Ragnar** | what does a pair equation near a wall have to cost? | numerical analysis, fast methods for integral equations | thrifty, counts before writing, distrusts their own first estimate | done |
 | **Thorvald** | examiner: the cost claims on 1c's own numbers | tests | neutral | at work |
-| **Philomene** | judge: gate on the twin-box plan | - | neutral | at work |
+| **Philomene** | judge: gate on the twin-box plan | - | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

@@ -1,0 +1,24 @@
+import sys,numpy as np; from counts import *
+for lo,hi in((4,16),(6,24)):
+    full,half,pid,trio,tl=net(lo,hi);S=set(full);n=len(tl);par=list(range(n+1));R=[];M=[]
+    def find(i):
+        while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+        return i
+    for i in range(n):
+        for y,a,b,g in rings(tl[i],trio,full,S):
+            L=(*tl[i],y,a,b);e=[i]+g;R.append(e);z=[n2(x) for x in L];j=int(np.argmin(z));o=sorted(z);c=o[0]<=.5*o[1]+1e-9;M.append(c)
+            if c:
+                f=[q for q in e if L[j] not in tl[q] and neg(L[j]) not in tl[q]]
+                if len(f)==2:
+                    par[find(f[0])]=find(f[1])
+                    for q in e:
+                        if q not in f: par[find(q)]=find(n)
+                else: print("odd",len(f))
+    root=np.array([find(i) for i in range(n)]);keep=find(n);c=np.sort(np.unique(root[root!=keep],return_counts=True)[1])[::-1]
+    print(lo,hi,"free groups",len(c),"largest",c[:4],"kept",(root==keep).mean())
+    # flipping everything: a pure renaming; four per ring even
+    R=np.array(R); print("rings changed by flipping ALL trios",(np.prod(-np.ones(n)[R],1)<0).mean())
+    # tilted
+    F=np.array(full,float)
+    for s in(-.5,.5):
+        K=F.copy();K[:,1]-=s*K[:,0];r=np.sqrt((K**2).sum(1)); print("tilt",s,"wave lengths/k0",(r.min()/lo**.5).round(3),(r.max()/lo**.5).round(3))

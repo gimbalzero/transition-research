@@ -67,5 +67,5 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 
 ## 6. Next step
 **Are a swirl's partners strangers?** Two motions share everything a pair equation sees and differ only in the signs of whole trios. On 40 made-up nets of six swirls they settled mostly within a few per cent of each other (median 3.7%, largest 34%). By the lines fixed before: **no decision** (TESTED, `ideas/round_4/test/isidora/report.md`). Six swirls hold one ring; a fluid holds very many, which may cancel or add.
-1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. A plan is being written; it goes to a judge, and nothing runs without the owner's yes.
+1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. The plan is judged and frozen with conditions (`ideas/round_4/twin_box/plan.md`); it waits for the owner's yes. Even "they matter" wouldn't rule pair equations out: true signs obey exact laws that random ones don't.
 2. *Cost.* Does the fast matrix step work on 1c's own numbers, and can heights be compressed without breaking the cap? The second decides everything above Re_tau about 1000. With an examiner now.

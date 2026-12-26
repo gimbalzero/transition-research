@@ -1,0 +1,6 @@
+net 4..16 Re 4: h/equal-energy 0.332 (total 1.0000, E 1.29, res 1e-10); dlnh/dlnc local 0.875, by coupling 0.875, parabola 0.780, factor-2 centred 0.917
+net 4..16 Re 8: h/equal-energy 0.626 (total 1.0000, E 2.15, res 9e-11); dlnh/dlnc local 0.398, by coupling 0.398, parabola 0.440, factor-2 centred 0.440
+net 4..16 Re 16: h/equal-energy 0.828 (total 1.0000, E 3.68, res 9e-11); dlnh/dlnc local 0.171, by coupling 0.171, parabola 0.100, factor-2 centred 0.191
+net 6..24 Re 4: h/equal-energy 0.371 (total 1.0000, E 1.32, res 9e-11); dlnh/dlnc local 0.788, by coupling 0.788, parabola 0.697, factor-2 centred 0.838
+net 6..24 Re 8: h/equal-energy 0.654 (total 1.0000, E 2.16, res 8e-11); dlnh/dlnc local 0.355, by coupling 0.355, parabola 0.394, factor-2 centred 0.394
+net 6..24 Re 16: h/equal-energy 0.841 (total 1.0000, E 3.65, res 1e-10); dlnh/dlnc local 0.154, by coupling 0.154, parabola 0.090, factor-2 centred 0.172

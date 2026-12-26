@@ -1,0 +1,8 @@
+4 16 free groups 819 largest [260   4   4   4] kept 0.20604395604395603
+rings changed by flipping ALL trios 0.0
+tilt -0.5 wave lengths/k0 0.901 2.358
+tilt 0.5 wave lengths/k0 0.901 2.358
+6 24 free groups 2721 largest [1366    1    1    1] kept 0.15822002472187885
+rings changed by flipping ALL trios 0.0
+tilt -0.5 wave lengths/k0 0.842 2.449
+tilt 0.5 wave lengths/k0 0.842 2.449

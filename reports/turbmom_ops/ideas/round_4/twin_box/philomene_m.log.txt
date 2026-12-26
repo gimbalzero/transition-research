@@ -1,0 +1,11 @@
+3..12: near-equal trios 0.61, rings changed by random signs on them 0.47; stirred waves (|k|<=1.25 k0) 14 of 160; loss share of the unstirred if all waves held equal energy 0.96
+4..16: near-equal trios 0.53, rings changed by random signs on them 0.45; stirred waves (|k|<=1.25 k0) 54 of 230; loss share of the unstirred if all waves held equal energy 0.88
+6..24: near-equal trios 0.56, rings changed by random signs on them 0.47; stirred waves (|k|<=1.25 k0) 66 of 428; loss share of the unstirred if all waves held equal energy 0.92
+shear 3..12: waves kept at a put-back 0.64, trios kept 0.30; side ratio at the most tilted time: least 0.36, below 1/2 for 0.17 of trios, below 0.4 for 0.03
+shear 4..16: waves kept at a put-back 0.65, trios kept 0.33; side ratio at the most tilted time: least 0.39, below 1/2 for 0.14 of trios, below 0.4 for 0.00
+shear 6..24: waves kept at a put-back 0.64, trios kept 0.31; side ratio at the most tilted time: least 0.36, below 1/2 for 0.16 of trios, below 0.4 for 0.02
+full net 1..16, carriers exact: trios free to flip 0.69, rings changed 0.20
+
+real	0m8.991s
+user	0m8.947s
+sys	0m0.044s
