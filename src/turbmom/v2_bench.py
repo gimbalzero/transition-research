@@ -80,6 +80,15 @@ def expm(M):
     return E
 
 
+def spread(f, threads, *a):
+    """f on arrays [block, wave, n, n], cut along the waves, one piece per thread"""
+    if threads == 1:
+        return f(*a)
+    cut = np.array_split(np.arange(a[0].shape[1]), 2 * threads)
+    with ThreadPoolExecutor(threads) as ex:
+        return np.concatenate(list(ex.map(lambda i: f(*(x[:, i[0]:i[-1] + 1] for x in a)), [i for i in cut if len(i)])), 1)
+
+
 class Channel(Plane):
     def __init__(self, net, Nv, nu, threads=4, single=False):
         assert Nv % 2 == 0
@@ -224,12 +233,16 @@ class Channel(Plane):
         c = (self.f_ @ J @ herm(self.f_)).reshape(2, nw, 3, nh, 3, nh)
         c = np.stack([c[0] + c[1], RY[:, None] * (c[0] - c[1])], 1).astype(ct)
         maps = self.net.fading
-        c = {(i, j): to_points(maps, int(RZ[i] * RZ[j]), c[:, :, i, :, j].reshape(nz, nx, -1)) for i in range(3) for j in range(3)}
+        nine = [(i, j) for i in range(3) for j in range(3)]
         H = np.empty((nw, 2, 3, nh, 3, nh), ct)
-        for i in range(3):
-            for l in range(3):
-                x = sum(c[j, m] * self.kern[IDX[i, j], IDX[l, m]] for j in range(3) for m in range(3))
-                H[:, :, i, :, l] = to_nodes(maps, int(RZ[i] * RZ[l]), x).reshape(nw, 2, nh, nh)
+
+        def back(o):
+            i, l = o
+            x = sum(c[j, m] * self.kern[IDX[i, j], IDX[l, m]] for j, m in nine)
+            H[:, :, i, :, l] = to_nodes(maps, int(RZ[i] * RZ[l]), x).reshape(nw, 2, nh, nh)
+        with ThreadPoolExecutor(self.threads) as ex:
+            c = dict(zip(nine, ex.map(lambda o: to_points(maps, int(RZ[o[0]] * RZ[o[1]]), c[:, :, o[0], :, o[1]].reshape(nz, nx, -1)), nine)))
+            list(ex.map(back, nine))
         H[:, 1] *= RY[:, None]
         out = np.stack([4 * self.fwh_[s] @ (H[:, 0] + (1 - 2 * s) * H[:, 1]).reshape(nw, 3 * nh, 3 * nh) @ self.fw_[s] for s in (0, 1)])
         out[:, 0] = 0
@@ -284,10 +297,14 @@ class Form1c:
             now = A @ R @ herm(A)
             h = ch.fade(J + d / 2 * now)
             K = -(h + ch.visc) / 2
-            mid = expm(d / 2 * K) @ A
+
+            def move(K, A, M, G):
+                e = expm(d / 2 * K)
+                mid = e @ A
+                return np.stack([mid, e @ mid, expm(d * M) @ G], 2)
+            both = spread(move, ch.threads, K, A, L - h, G)
+            mid, A, G = both[:, :, 0], both[:, :, 1], both[:, :, 2]
             J = J + d * mid @ R @ herm(mid)
-            A = expm(d * K) @ A
-            G = expm(d * (L - h)) @ G
             if cap:
                 G = cap(G)
             g.append(G)
@@ -308,39 +325,52 @@ def evaluate(ch, memory, Um, R, s):
 
 def exchange(ev, R):
     """Y + Y^H with F, S, G held"""
-    Y = np.einsum("j,j...->...", ev["w"], (ev["F"] + ev["S"] @ R) @ herm(ev["G"]))
+    Y = sum(w * (F + S @ R) @ herm(G) for w, F, S, G in zip(ev["w"], ev["F"], ev["S"], ev["G"]))
     return Y + herm(Y)
 
 
-def solve_waves(L, ev, R, dt, Q=0, tol=1e-9, most=60):
+def solve_waves(L, ev, R, dt, Q=0, tol=1e-9, most=60, threads=4):
     """(X - R)/dt = L X + X L^H + Y(X) + h.c. + Q: one linear system per block and wave, GMRES in the matrix unknowns, Lyapunov solve as a guide"""
-    w, G, S = ev["w"], ev["G"], ev["S"]
-    GH = herm(G)
-    I = np.eye(L.shape[-1])
-    src = np.einsum("j,j...->...", w, ev["F"] @ GH)
+    nw, n = L.shape[1], L.shape[-1]
+    parts = [i for i in np.array_split(np.arange(nw), 2 * threads) if len(i)]
+    Q = np.broadcast_to(Q, R.shape)
+
+    def part(i):
+        c = slice(i[0], i[-1] + 1)
+        return _solve_part(L[:, c], ev["w"], ev["F"][:, :, c], ev["S"][:, :, c], ev["G"][:, :, c], R[:, c], dt, Q[:, c], tol, most, i[0] == 0)
+    with ThreadPoolExecutor(threads) as ex:
+        out = list(ex.map(part, parts))
+    return np.concatenate([a for a, _ in out], 1), max(b for _, b in out)
+
+
+def _solve_part(L, w, F, S, G, R, dt, Q, tol, most, first):
+    I, n, ns = np.eye(L.shape[-1]), L.shape[-1], len(w)
+    side = lambda A: np.moveaxis(A, 0, 2).reshape(2, -1, ns * n, n)                           # ages stacked
+    wide = lambda A: np.moveaxis(A, 0, 3).reshape(2, -1, n, ns * n)
+    GH, Sw = side(herm(G)).copy(), w[:, None, None, None, None] * S
+    src = np.einsum("j,j...->...", w, F @ herm(G))
     rhs = -(src + herm(src) + Q + R / dt)
     B = L - I / (2 * dt)
-    wS = w[:, None, None, None, None] * S
 
     def op(X):
-        Z = B @ X + np.einsum("jswab,jswbc->swac", wS @ X, GH, optimize=True)
-        return Z + B_right(X, B) + np.einsum("jswab,jswbc->swac", G @ X, herm(wS), optimize=True)
-
-    def B_right(X, B):
-        return X @ herm(B)
-    D = B + np.einsum("jswab,jswbc->swac", wS, GH, optimize=True)
-    D[:, 0] = -I
+        Z = B @ X + wide(Sw @ X) @ GH                                                          # X isn't hermitian inside GMRES
+        XH = herm(X)
+        return Z + herm(B @ XH + wide(Sw @ XH) @ GH)
+    D = B + wide(Sw) @ GH
+    if first:
+        D[:, 0] = -I
+        rhs[:, 0] = 0
     lam, V = np.linalg.eig(D)
     Vi = np.linalg.inv(V)
     den = lam[..., :, None] + lam[..., None, :].conj()
     guide = lambda Z: V @ ((Vi @ Z @ herm(Vi)) / den) @ herm(V)
-    rhs[:, 0] = 0
     dot = lambda a, b: np.einsum("swab,swab->sw", a.conj(), b)
-    # GMRES, right-guided, all blocks at once
     X = R.copy()
+    if first:
+        X[:, 0] = 0
     b0 = np.sqrt(dot(rhs, rhs).real) + 1e-300
     r = rhs - op(X)
-    for cycle in range(4):
+    for _ in range(4):
         beta = np.sqrt(dot(r, r).real)
         if (beta / b0).max() < tol:
             break
@@ -362,13 +392,11 @@ def solve_waves(L, ev, R, dt, Q=0, tol=1e-9, most=60):
                 e = np.zeros(beta.shape + (m + 2,), complex)
                 e[..., 0] = beta
                 c = np.linalg.pinv(h, rcond=1e-14) @ e[..., None]
-                left = np.linalg.norm((h @ c)[..., 0] - e, axis=-1)
-                if (left / b0).max() < tol / 2:
+                if (np.linalg.norm((h @ c)[..., 0] - e, axis=-1) / b0).max() < tol / 2:
                     break
         X = X + sum(c[..., i, 0][..., None, None] * z[i] for i in range(len(z)))
         r = rhs - op(X)
-    miss = (np.sqrt(dot(r, r).real) / b0).max()
-    return (X + herm(X)) / 2, dict(rounds=len(z) if cycle or z else 0, miss=float(miss))
+    return (X + herm(X)) / 2, float((np.sqrt(dot(r, r).real) / b0).max())
 
 
 def residual(ch, ev, Um, R, Q=0):
@@ -376,3 +404,67 @@ def residual(ch, ev, Um, R, Q=0):
     L = ch.linear(Um)
     X = L @ R
     return X + herm(X) + exchange(ev, R) + Q, ch.push(R) - ch.nu * ch.mu * Um
+
+
+# ---- the search
+class Search:
+    """rounds of evaluate and renew towards the steady state.  dt: pseudo time, None for no renewal in time"""
+    def __init__(self, ch, memory, s, Q=0, force=1.0):
+        self.ch, self.memory, self.s, self.Q, self.force = ch, memory, s, Q, force
+        self.n, self.t = 0, 0.0
+
+    def drive(self, R):
+        ch = self.ch
+        return ch.push(R) + (self.force - 1) * (ch.phi.T @ ch.w)
+
+    def round(self, Um, R, dt):
+        """one evaluation; returns the state after it and what the state before it was worth"""
+        ch = self.ch
+        ev = evaluate(ch, self.memory, Um, R, self.s)
+        L = ch.linear(Um)
+        look = self.look(ev, L, Um, R)
+        R1, miss = solve_waves(L, ev, R, dt, self.Q, threads=ch.threads)
+        U1 = (Um + dt * self.drive(R1)) / (1 + dt * ch.nu * ch.mu)
+        self.n, self.t = self.n + 1, self.t + dt
+        look.update(solver=miss, n=self.n)
+        return U1, R1, look
+
+    def look(self, ev, L, Um, R):
+        """how far this state is from steady, with the memory that belongs to it"""
+        ch = self.ch
+        X = exchange(ev, R)
+        LR = L @ R
+        dR = LR + herm(LR) + X + self.Q
+        dU = self.drive(R) - ch.nu * ch.mu * Um
+        uv, w = ch.stress(R), ch.w[:ch.nh]
+        shear = (ch.dphi @ Um)[:ch.nh]
+        make, loss = -2 * (w * uv * shear).sum(), 2 * ch.total(ch.visc @ R)
+        rate = lambda A: (ch.mult * np.abs(np.einsum("swaa->sw", A).real)).sum() / 2
+        ew, mean = np.linalg.eigvalsh(R), ch.phi.T @ ch.w
+        stir = ch.total(np.broadcast_to(self.Q, R.shape))
+        work = self.force * mean @ Um
+        gone = ch.nu * (ch.mu * Um ** 2).sum() + loss
+        return dict(energy=float(ch.total(R)), bulk=float(mean @ Um / 2), uv=float(np.abs(uv).max()), make=float(make), loss=float(loss), exchange=float(ch.total(X) / max(rate(X), 1e-300)),
+                    still=float(rate(dR) / max(make + stir, 1e-300)), bulk_rate=float(mean @ dU / 2 / max(mean @ Um / 2, 1e-300)),
+                    balance=float((work + stir - gone) / max(abs(work), stir, 1e-300)), lowest=float(ew.min() / ew.max()), moved=float(rate(X) / max(make + stir, 1e-300)), **ev["info"])
+
+
+def mean_profile(ch, f):
+    """scalar coefficients of a profile"""
+    return (ch.phi.T * ch.w) @ f(ch.y)
+
+
+def answer(ch, Um, Q, loss):
+    """linear response to stirring Q under a uniform loss: a made-up start"""
+    ns = len(ch.kx)
+    zero = np.zeros((1, 2, ns, ch.n, ch.n), complex)
+    ev = dict(w=np.zeros(1), F=zero, S=zero, G=zero)
+    return solve_waves(ch.linear(Um) - loss * np.eye(ch.n), ev, np.zeros_like(ch.visc), 1e12, Q)[0]
+
+
+def smooth(ch, power=2.0):
+    """made-up smooth stirring in every wave: Stokes motions weighted down as they get finer; no direction, no height preferred by hand"""
+    e, V = np.linalg.eigh(ch.visc)
+    q = (V * ((1 + e / e[:, 1:, :1].min() / 10) ** -power)[..., None, :]) @ herm(V)
+    q[:, 0] = 0
+    return q

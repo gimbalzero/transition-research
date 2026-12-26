@@ -129,5 +129,46 @@ def line(name, what, miss, limit, show=False):
     return ok
 
 
+def c3_linear():
+    """laminar flow; the least stable wave of Orszag 1971 (Re 10000 on half gap and centre velocity, wave 1)"""
+    ch = B.Channel(B.Even(1, 1, 2 * np.pi, 1.0), 56, 1e-4, threads=1)
+    c = 1j * np.linalg.eigvals(ch.linear(B.mean_profile(ch, lambda y: 1 - y * y))[:, 1])
+    c = c.ravel()[np.argmax(c.imag.ravel())]
+    line("C3", "Orszag's least stable wave", [abs(c - (0.23752649 + 0.00373967j))], 1e-6)
+    ch = B.Channel(B.Even(1, 1, 2.0, 2.0), 8, 1 / 30, threads=1)
+    find = B.Search(ch, B.memory_rate(1.0), B.ages(0.1, 1.5, 2.0))
+    Um, R = np.zeros(ch.Nd), np.zeros_like(ch.visc)
+    for _ in range(30):
+        Um, R, look = find.round(Um, R, 1e3)
+    line("C3", "without swirls: laminar profile", [np.abs(ch.phi @ Um - 15 * (1 - ch.y ** 2)).max() / 15], 1e-10)
+
+
+def c4_even():
+    """equal energy in every motion, no viscosity, no mean flow: nothing is exchanged"""
+    ch = B.Channel(B.Even(2, 3, 2.0, 1.3), 8, 1e-300, threads=1)
+    s = B.ages(0.05, 1.4, 6.0)
+    R = B.empty(ch)
+    ev = B.evaluate(ch, B.memory_rate(1.0), np.zeros(ch.Nd), R, s)
+    X, gain = B.exchange(ev, R), sum(w * F @ herm(G) for w, F, G in zip(ev["w"], ev["F"], ev["G"]))
+    line("C4", "equal energy in every motion: exchange over its gain", [np.abs(X).max() / np.abs(gain).max()], 1e-12)
+
+
+def stirring(ch, q):
+    """given force: two smooth fields per wave and parity, white in time (first_user.md)"""
+    y, w = ch.y, ch.w
+    Q = np.zeros_like(ch.visc)
+    for m in range(1, ch.nw):
+        kx, kz, k2 = ch.kx[m], ch.kz[m], ch.k2[m]
+        for odd in (0, 1):
+            g, dg = ((1 - y * y) ** 2, -4 * y * (1 - y * y)) if not odd else (y * (1 - y * y) ** 2, (1 - y * y) ** 2 - 4 * y * y * (1 - y * y))
+            e = (1 - y * y) * (y if odd else 1)
+            pair = (np.stack([1j * kx * dg / k2, g + 0j, 1j * kz * dg / k2]), 1 - odd), (np.stack([-1j * kz * e, 0j * e, 1j * kx * e]) / np.sqrt(k2), odd)
+            for f, s in pair:                                            # v even or vorticity odd: block 1; else block 0
+                c = 2 * np.einsum("cya,cy->a", ch.fw[s, m].conj(), f[:, :ch.nh])
+                Q[s, m] += q * np.outer(c, c.conj())
+    return Q
+
+
 if __name__ == "__main__":
-    c1_sums()
+    for job in (c1_sums, c3_linear, c4_even):
+        job()
