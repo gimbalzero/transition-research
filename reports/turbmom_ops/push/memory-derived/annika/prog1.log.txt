@@ -1,0 +1,8 @@
+slope -3.667 Kaneda          q/k .1 .03 .01 .003: [0.78084 0.79822 0.7998  0.79998] extrapolated (q/k)^2: 0.80000, (q/k)^1: 0.80006 want 0.80 off -0.000% grids 2.7e-10
+slope -3.667 exponential     q/k .1 .03 .01 .003: [0.7809  0.79822 0.7998  0.79998] extrapolated (q/k)^2: 0.80000, (q/k)^1: 0.80006 want 0.80 off -0.000% grids 7.5e-14
+slope -3.667 late algebraic  q/k .1 .03 .01 .003: [0.78084 0.79822 0.7998  0.79998] extrapolated (q/k)^2: 0.80000, (q/k)^1: 0.80006 want 0.80 off -0.000% grids 7.4e-14
+   must fail, two rates 1 and 3 : 0.17391050424684215
+slope -3.000 Kaneda          q/k .1 .03 .01 .003: [0.49149 0.49916 0.4999  0.49999] extrapolated (q/k)^2: 0.50000, (q/k)^1: 0.50003 want 0.50 off -0.000% grids 1.1e-10
+slope -3.000 exponential     q/k .1 .03 .01 .003: [0.49156 0.49916 0.4999  0.49999] extrapolated (q/k)^2: 0.50000, (q/k)^1: 0.50003 want 0.50 off -0.000% grids 9.6e-14
+slope -3.000 late algebraic  q/k .1 .03 .01 .003: [0.49146 0.49915 0.4999  0.49999] extrapolated (q/k)^2: 0.50000, (q/k)^1: 0.50003 want 0.50 off -0.000% grids 9.8e-14
+   must fail, two rates 1 and 3 : 0.12499836125427745
