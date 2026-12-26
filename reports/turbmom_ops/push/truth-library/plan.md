@@ -72,6 +72,7 @@ A miss on M5 or M6 is printed beside every use.
 - One low speed. There is no logarithmic range at 150: nothing here speaks of a wall slope constant, and nobody may read one off.
 - Nothing longer than the box exists. In A the longest motion along the flow is 4 pi half gaps; streaks and large motions near the middle may be cut. D holds about two streaks and is honest near the wall only
   (Jimenez & Moin 1991; Flores & Jimenez 2010, both from memory).
+  *Note, 26 December, 17:35 UTC, after the averages of C and D (Alaric's condition R3):* "D (C) is a flow of its own, one resolution, not known whether converged. Against A: rms v and w at y+ 5 -17% and -14% (C: -9% and -7%), rms u in the middle -12% (C: +5%); box and grid both differ, the cause isn't separated. The plan's 'honest near the wall only' is withdrawn."
 - No other flow: no rotation, curvature, roughness, moving walls.
 - An idea that agrees with these data is not supported by that. One that misses by more than the error bars and the A-to-B difference is wrong here.
 

@@ -11,7 +11,7 @@
 | Run | Box (h) | State |
 |---|---|---|
 | A main, B coarser | 4 pi x 2 pi | t 110 done and read; being extended to 210 |
-| C half box, D quarter box | 2 pi x pi, pi x pi/2 | both done; not released |
+| C half box, D quarter box | 2 pi x pi, pi x pi/2 | both done; released, each only against itself |
 | E larger | 8 pi x 4 pi | with Marisol; not read |
 
 ## Marks, t 10 to 110 ([table](data/marks_t110.txt), PROVISIONAL)
@@ -20,7 +20,7 @@
 | pass | pass | **fail** | undecided | pass | not settled (-uv at 5: 2.6%) |
 
 ## Is the grid fine enough, is the box long enough? ([table](data/reach_t110.txt))
-- **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 172 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so a poor B is the likely reason for the M3 failure. It is no proof that A is right there: only a finer run could show that, and none was run.
+- **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 172 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so B is poor there, which probably makes up part of the M3 failure, perhaps most of it. How large A's own error is, isn't known.
 - **Box.** Two-point averages at half of A's box are at most 4% of their value at no distance, for u along the stream, and mostly below 3%. A small part of the longest motions is held back.
 
 ## How far are the small boxes from A? That is their result ([table](data/boxes_CD_t110.txt))
@@ -29,7 +29,9 @@
 | C, half box | +0.5% | 1.4% | -9%, -7% | +5% | 24% left |
 | D, quarter box | -1.1% | 2.0% | -17%, -14% | -12% | 61% left |
 
-- The mean flow and -uv from y+ 30 up differ from A by at most 2% (some bars reach past that); the swirls next to the wall don't. **My plan called D "honest near the wall only": wrong for v and w,** which are most off just there.
+- The mean flow and -uv from y+ 30 up differ from A by at most 2% (some bars reach past that); the swirls differ more, and not only at the wall: D's rms w is 10% low at y+ 30, its rms u 5 to 6% high at 15 and 30 and 12% low in the middle. **My plan called D "honest near the wall only": withdrawn.**
+- The cause isn't separated: D's grid is finer too, so part of its -17% may be A's own error.
+- C and D don't drift and pass the stress line and the budgets ([lines](data/steady_CD.txt)).
 - D is a different flow with nearly the same mean. An experiment made in D compares D with D, never with A.
 
 ## What failed or was changed after the plan

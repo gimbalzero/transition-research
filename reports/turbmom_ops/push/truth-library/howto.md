@@ -10,7 +10,12 @@ after a comparison is a new idea, says that it has seen these data, and can't us
 - Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)".
 - Comparisons count only from y+ 30 up. Below that a comparison is "open" and gives no answer either way.
 - A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For budgets, spectra and pairs take it from `data/B_*.npz`, waves both runs have; **B's files are there for this difference only.**
-- After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B, C, D and E: not yet.
+- After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B and E: not yet.
+
+**C and D are released since 26 December, 17:35 UTC**, on Alaric's terms (`judge/push_truth_library_CD_release.md`); neither drifts and both pass M1 and M2 ([lines](data/steady_CD.txt)):
+- "C and D may be used, each only against itself: same box, waves, degree, push, step rule and averaging rules. Never against A, B, E, each other's numbers, published data or a real channel; the table of distances is the one exception. An equation is compared with D only if it is given D's box and D's waves. The allowed use above holds unchanged. A's two rules (y+ 30 and up; the A-to-B difference) are for A and don't apply here."
+- Printed beside every use: "D (C) is a flow of its own, one resolution, not known whether converged. Against A: rms v and w at y+ 5 -17% and -14% (C: -9% and -7%), rms u in the middle -12% (C: +5%); box and grid both differ, the cause isn't separated. The plan's 'honest near the wall only' is withdrawn."
+
 **Speeds:** this page's cases are at Re_tau 150. Ask the row guard before you take another one.
 
 ## Run it
@@ -49,6 +54,8 @@ The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wal
 - **C and D (small boxes) differ from A,** D by -17% in rms v at y+ 5 ([table](data/boxes_CD_t110.txt)). What you change in a small box is compared with that same box.
 
 ## Calliope: switch classes of trios off
+**Words for a switch-off made in D** (Alaric): "In the flow in D, weakening this exchange by .. changed .. to .. +- .. of D's own base. D's swirls differ from the larger box's by up to 17%, and its long motions are held by the box; whether the ratio is the same in a larger box isn't known." Both runs' error bars go into the ratio. Not allowed: "in wall turbulence", "near a wall", "in a channel"; a ranking of exchanges beyond D; the 17% as an error bar, or as a reason to drop or keep a result. The same experiment in C, planned before D's result is read, may stand beside it as a second flow; agreement isn't proof for a channel.
+
 The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:
 ```python
 k = np.sqrt(sim.k2)
