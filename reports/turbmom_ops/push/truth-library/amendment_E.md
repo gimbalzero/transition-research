@@ -24,6 +24,11 @@ E is the test of "the box props the flow up", so Ada wants it on a second machin
 **E1, before the start.** "Before E starts: the hash of start_E.xz is the same on both machines; the five tests pass there; chdns_tile.py prints 'less than 1e-12' and 0.0; at least 12 GB of disk are free. If pack prints more than 5e-4 at
 9 bits, the same snapshot is packed once more with --bits 10, and the limit stays; if it is still above, E isn't sent."
 
+**The start, made 26 December, 08:50 UTC** from A at t = 40.0009, 9 bits: stresses moved by at most 9.4e-5 (ww), the others 4.1e-5 or less, U not at all. Unpacked and tiled here: 'less than 1e-12' and 0.0.
+
+    start_E.xz        4383032 bytes  sha256 30dfe86892f90f0923f57df0cee0ab58197a7d29d562a1f8c934d4b32238ce14
+    snap_00160.npz    (not in git)   sha256 7860f941074a67390da8a4df11f4837180d5c5345efe9dffc7a50b979af22058
+
 **Clock.** 1.22 s x 700 x 50 = 12 hours at the speed timed alone, 14 at today's slower speed. At t = 2 the end is projected from the measured speed; if it is past 07:00 UTC, E stops there, unread. If it is still
 running at 07:00, it stops, unread. Averaging takes the time after that and has no part in the choice.
 
