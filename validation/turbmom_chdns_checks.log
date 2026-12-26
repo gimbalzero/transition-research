@@ -1,0 +1,10 @@
+plane-channel simulation, checks before production
+1  laminar: start from rest against the series below 1e-05; final parabola below 1e-10  PASS
+2  unstable wave, Re 10000, N 48: growth 1e3 x 3.7397 (Orszag 1971: 3.7397), relative error below 1e-04  PASS
+2  unstable wave, Re 10000, N 64: growth 1e3 x 3.7397 (Orszag 1971: 3.7397), relative error below 1e-04  PASS
+3  oblique disturbance with lift-up, against the matrix exponential below 1e-04; eta / v coefficients 6.7  PASS
+4  swirls on swirls and mean, total work over the size of its parts below 1e-12  PASS
+5  order in time from steps 0.002, 0.001, 0.0005 over 0.064: 3.0 (at least 2)  PASS
+6  energy gained against work minus loss over 0.2, relative to the loss, steps 0.002, 0.001, 0.0005: 1.3e-03, 1.7e-04, 2.1e-05; order 2.9, 3.0 (at least 2; last error below 1e-4)  PASS
+7  the same start on 47 x 47 x 80 and 63 x 63 x 96 waves after 0.02: fields differ by below 1e-02  PASS
+8  budgets of uu, vv, ww, uv at one instant, rms residual over the largest term: below 1e-02, below 1e-02, below 1e-02, below 1e-02  PASS

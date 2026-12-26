@@ -1,0 +1,10 @@
+K1  energy of a random field in both bases: within the line 1e-10
+K1  mean on swirls, bench's operator against the simulation's: within the line 1e-09
+K2  slope 1.0008, noise of the mean 0.0140, squared miss with the noise taken out +8.4e-06
+K2  slope away from 1: within the line 0.02
+K2  miss with the noise taken out: within the line 0.03
+K3  linear motion over 0.1: within the line 0.0001
+K4  stopped at age 6 and gone on from the last save: the same bits
+K4  age by age against the bench: within the line 1e-10
+K4  energy made over energy moved: within the line 1e-10
+K4  the cap was at work: 143 maps, 0 without certificate
