@@ -43,6 +43,7 @@ OPEN until the timing and K2a, K3, K4 on these very nets are in. Provisional, gi
 plow = lowest row, crowd 1. y1 was 40 until 12:35: K4 missed there (loss at ky 16.9 off by 1.4 to 1.5%), because the taper of what memories answer near the top of the net reaches the waves that take the loss; with 60 gain, loss and h hold to 0.21% (`checks/k4_eudoxie/result.md`, on made-up fields, before any solve). A net that misses K2a, K3, K4 or K5 is not used. Second resolution: heights, directions and ages each 1.4 times finer. Then once with the directions near k_x = 0 at least twice as fine.
 
 ## Every solve is listed here, stopped ones too
-1. **26 December, 16:53 to 17:03 UTC, by mistake:** closure *without* the cap (not form 1c), no push, B = 5, rough net (0.24/1.2, y0 = 0.01, top 20, 3 directions), cut 0.03, nine rounds from the made state of K2b. Broke the plan's rule; cause and mending in `notes.md`, 17:14. Log `checks/k2b_return_off_wrong_push.log`. Nothing may be concluded from it.
+1. **26 December, 16:53 to 17:03 UTC, by mistake:** closure *without* the cap (not form 1c), no push, B = 5, rough net (0.24/1.2, y0 = 0.01, top 20, 3 directions), cut 0.03, nine rounds from the made state of K2b. Broke the plan's rule; cause and mending in `notes.md`, 17:11. Log `checks/k2b_return_off_wrong_push.log`. Nothing may be concluded from it.
+   **Decided by the coordinator, 17:12:** it stays listed as a breach, its log is quoted nowhere, it isn't repeated, and no setting for a later solve without a push may be argued from it. Honorine saw its end, so somebody else sets those (starts, nets, B, ages, rounds); what is fixed above for them was committed before (39ae74f and earlier).
 
 Form 1c, with the cap: none.
