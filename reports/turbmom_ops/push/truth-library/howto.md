@@ -1,0 +1,68 @@
+# How to use the channel simulation (Bertrand, truth library)
+
+An exact simulation of flow between two plane walls: nothing modelled, nothing fitted. Program `src/turbmom/chdns.py` with its kernels `_chdns.cpp` (built by
+itself on first use, needs only g++), driver `tools/chdns_run.py`, tests `tests/test_chdns.py`.
+**Allowed use:** an idea's equation, with all its numbers, and the line it must meet are committed first; then it is compared, once, and the answer is 'misses here' or 'not shown wrong here'.
+These data never set, start, bound or adjust a number, never pick or rank rival forms, and never count as support; being the only one of several not shown wrong is no reason to choose it. An idea changed
+after a comparison is a new idea, says that it has seen these data, and can't use them as a test again. Data put into an equation in place of something it should predict are a diagnosis: labelled so, and no part of the rule.
+**No team uses a production run before [status.md](status.md) says that its marks have passed.** The program itself is free to use.
+**Speeds:** this page's cases are at Re_tau 150. Ask the row guard before you take another one.
+
+## Run it
+```
+python tools/chdns_run.py runs/small --T 12 --Lx 1 --Lz 0.5 --Kx 21 --Kz 21 --N 80      # small box, 0.02 s a step on 4 cores
+python tools/chdns_run.py runs/large --T 30                                             # 4 pi x 2 pi, 127 x 127 waves, 0.31 s a step
+```
+The same words again go on from the last save, bit for bit. Lengths in half gaps (`--Lx`, `--Lz` in units of pi), velocity in u_tau, time in h/u_tau. The push is
+fixed at 1, so u_tau is 1 by definition and the bulk speed is an outcome. `--flux X` holds the bulk flow (int U dy = X) instead. `--start STATE.npz` starts from a saved
+state, another grid included. The random start is violent: throw away at least the first 10 time units, and look at the walls in the log.
+
+## What is in the state
+`sim.a[j, l, m]`, `sim.b[j, l, m]`: coefficients of v and of eta = du/dz - dw/dx for the wave kx = `sim.kx[m]`, kz = `sim.kz[l]` (negative ones at the end).
+`sim.U`, `sim.W`: the mean. Only kx >= 0 is stored: sums over all waves need `sim.weight` (1 for kx = 0, else 2).
+```python
+from turbmom.chdns import from_file
+sim = from_file("runs/large/snap_00080.npz")
+u, o = sim.synth(frame=0)             # velocity and vorticity amplitudes [3, point, l, m] at sim.y; the mean is in [.., 0, 0]
+uv = (sim.weight * (u[0] * u[1].conj()).real)          # -> [point, l, m]; drop l = m = 0 before summing
+v = sim.to_physical(u[1])                              # values [point, z, x]
+e, loss = sim.energy_by_wave()                         # integrated over the gap
+```
+Averages over y use the weights `sim.w` (they add up to 2). For other heights: `sim.basis.at(y)` gives psi, psi', psi'', chi, chi'.
+The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wall frame. This matters for time series, not for averages at one time.
+
+## Averages
+`python tools/chdns_stats.py runs/small OUT --t0 10` reads all snapshots from t = 10 on and folds the mirrors (upper wall on lower, right on left). It writes seven files; y is the distance from the lower wall, 0 to 1.
+- `OUT_profiles.npz`, arrays [snapshot, height]: `U`, `dU`, `uu`, `vv`, `ww`, `uv` (about the momentary plane average), `pp`, `Ub`, `wall`; `OUT_budget_uv.npz` and so on, each budget term, `uv_prod`, `uv_turb`, `uv_pdiff`, `uv_pstrain`, `uv_visc`, `uv_loss`, `uv_rate` (the same for uu, vv, ww):
+  rate = prod + turb + pdiff + pstrain + visc - loss. Error bars: from blocks of 5, 10 and 20 time units, the widest counts; the bulk speed remembers itself for about 9. Never treat snapshots as independent.
+- `OUT_spectra.npz`: `uu`.. [height, kz >= 0, kx >= 0]. Mirror waves are added in, so the plain sum over kz and kx is the stress.
+- `OUT_pairs.npz`: `R[kz, kx, i, j]` = <q_i q_j*> of one wave, not summed over mirrors, q = (u, v, w) one after the other, each at the heights `y` (whole gap, 0 to 2).
+
+## Calliope: switch classes of trios off
+The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:
+```python
+k = np.sqrt(sim.k2)
+cls = np.where(sim.k2 == 0, 0, np.where(k < 4, 1, np.where(k < 12, 2, 3)))     # 0 is the mean; the borders are yours
+w = np.ones((4, 4, 4))
+for p in set(itertools.permutations((2, 2, 2))): w[p] = 0                      # off: trios of three class-2 waves
+sim.set_classes(cls, w)                                                        # set_classes() alone: exact again
+```
+- **Energy holds for any such weights,** trio by trio, tested to round-off: w must not depend on the order of the classes, and the program refuses it otherwise.
+  Weights between 0 and 1 are fine. A one-way switch (A acts on B, B not on A) breaks energy; it needs your own term, below.
+- **Class 0 is the mean flow.** Trios (0, c, c) are the mean carrying and shearing class c, and class c's stress on the mean, together: they can't be parted by weights, because parting
+  them breaks energy. If you touch them, use `frame=0`, since the moving grid assumes that the mean carries everything.
+- **Classes are by wave number along the wall, all heights together.** Size across the gap isn't in it.
+- **Off also means: not carried.** Trios (small, small, large) hold both the straining and the plain carrying of small swirls by large ones. Switching them off removes both. That
+  is the first rival explanation for whatever you see.
+- Same push, so the total stress stays the exact straight line whatever is off. What moves is the split between viscous and swirl stress, and the bulk speed, which settles slowly. With `flux=`
+  the bulk is held and the wall stress moves; it settles faster.
+- Cost: about the number of classes times the exact term, which is some two thirds of a step.
+
+**Your own term.** `sim.step(cfl=0.7, nonlinear=fn)` calls `fn(sim, uh, oh, H)` three times a step: `uh`, `oh` as above in the moving frame, fill `H[3, point, l, m]` with the force amplitudes and
+return the largest |u|/dx + |v|/dy + |w|/dz (`sim.cross(uh, oh, H)` does both for the exact term, so call it first and change H afterwards). Gradients in H do nothing: the projection
+takes the pressure out. For a force with a gradient in y write its amplitudes at the points; no derivative of H is ever needed.
+
+## Limits
+- One speed, plane channel. Boxes repeat in x and z: nothing longer than the box exists, and the small box holds about two streaks at the wall and is right near the wall only.
+- `-march=native`: the same machine type gives the same bits, another one the same averages. Turbulence forgets its start, so runs on two machine types part after some time units.
+- Results, checks and averages: [report.md](report.md) when they are in; [status.md](status.md) until then.
