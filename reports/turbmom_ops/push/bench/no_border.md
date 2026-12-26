@@ -62,7 +62,7 @@ Unknowns A (one matrix per wave and block) and U. T(tau) = G(tau) A, the survivo
 
 *What this change of variables can't do (seen while building):* it leaves the spectrum that GMRES meets as it was, since both sides are only written in other units. So the many directions of check (i) won't go away by themselves. What may help is that (0) gives the cap's exact derivative by one small linear system a map, so the guide can hold every wave's own answer at little cost.
 
-## Newton in factors, first trials on small cases (16:55 UTC). Trials: no line was fixed before them
+## Newton in factors, first trials on small cases (16:52 UTC). Trials: no line was fixed before them
 `src/turbmom/v2_bench_factor_newton.py`, `tools/v2_bench_factor_trials.py`, `run_logs/factor_trials.log`. Every motion kept, no border, births whole. Cap: Fitzwilliam's `cap_block` only (191b6a00), an uncertified map ends that trial step and is counted; there was none. Behind the row guard, all clear. Nothing is said on memory below 1e-12.
 **What is new:** the guide holds every wave's own derivative exactly, cap included: one small linear system a map, 0.07 s a block; against differences right to 1e-5 or better. A step changes A from the left, A -> exp(E) A, so weak motions follow when strong ones turn; the first trial of a step changes no motion by more than half (only the road).
 | Case (weakest motion over the largest) | Start | Outcome |

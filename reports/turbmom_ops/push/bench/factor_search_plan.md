@@ -1,4 +1,4 @@
-# Plan for a gate: the search in factors, first on a hard stirred case, then once on the wall (Emmeline, 26 December, 17:05 UTC)
+# Plan for a gate: the search in factors, first on a hard stirred case, then once on the wall (Emmeline, 26 December, 16:55 UTC)
 **Nothing of this page has been run.** Known when it was written: RT1's word ("lives for 20 units", provisional), RT3's numbers (dropped, not used), the searches of [searches.md](searches.md), the trials of [no_border.md](no_border.md). Not known: RT2, RT4x, RT6, the memory figures.
 **Question.** Does form 1c's steady equation, R > 0, births whole, no border, have a solution with swirls near where real time leaves them?
 **Program.** `v2_bench_factors.py`, `v2_bench_factor_newton.py`; cap: `cap_block` only (191b6a00). The one setting: linear solves to 0.1, at most 40 directions; at most 6 halvings; at most 30 Newton steps; steps from the left; first trial of a step changes no motion by more than half; ages 0.01, 1.15, 10. Everything in one commit before the start; nothing changed after it. A stopped run goes on bit-identically (to be built and shown).
