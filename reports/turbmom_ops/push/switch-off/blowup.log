@@ -13,3 +13,8 @@ commit 924d9dd; cmd: python blowup.py all /root/switch_second; env: OMP_NUM_THRE
 15:10 == test of SWx_0 (B1, B2) ==
 15:16 SWx_0 frozen (step 0.003, heights 73): blew up, unit 12, energy not accounted for: total -0.07%, worst unit +0.12%: does not hold
 15:31 SWx_0 half (step 0.0015, heights 73): lived, unit 24, energy not accounted for: total +0.16%, worst unit +1.34%: does not hold
+15:53 SWx_0 quarter (step 0.00075, heights 73): lived, unit 24, energy not accounted for: total +0.21%, worst unit +1.60%: does not hold
+15:53 SWx_0 heights (step 0.003, heights 97): blew up, unit 11, energy not accounted for: total -0.07%, worst unit -0.08%: does not hold
+15:53 SWx_0 both (step 0.0015, heights 97): lived, unit 24, energy not accounted for: total -0.03%, worst unit +0.16%: holds
+15:53 SWx_0: lived 24 units only with both a smaller step and more heights; long run with: both
+15:53 == long runs, 95 units (B3) ==
