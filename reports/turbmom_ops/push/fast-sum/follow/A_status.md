@@ -1,6 +1,6 @@
 # Search 6, net A: status
 Started 10:22 UTC, 26 December, commit 8c3e8972; log: [A_along.log](A_along.log).
-**12:26 UTC: running**, 15 states kept, energy 0.229, stirring 1% of the supply. After them only failed solves, all in the inner linear solve; see the log's last lines. At most five halvings in a row.
+**13:01 UTC: running**, 15 states kept, energy 0.229, stirring 1% of the supply. After them only failed solves, all in the inner linear solve; see the log's last lines. At most five halvings in a row.
 **Expected end:** at this pace "stopped" or "not finished", not energy 24 (about 20 states away). Latest end: 07:30 UTC on 27 December.
 **Seen before the word, deciding nothing:**
 - Stirring over energy, q/E, is 0.0046 in all 15 states, within 1%, and no wave's share of the energy moves by more than 0.2 points. So far this is still the laminar answer, scaled: no sign of a turning.
