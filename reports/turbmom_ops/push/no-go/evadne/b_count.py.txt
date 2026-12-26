@@ -1,0 +1,51 @@
+# Own count on the twin-box nets, written without the author's code: for every triple (k,p,q) with all waves in the net, doors by cross products,
+# GF(2) elimination on python ints; renaming count by the kernel of the "s" map. Also: how many quartets are incomplete for the TRUE cut net.
+import itertools,time
+def run(lo,hi):
+    t0=time.time();r=range(-5,6);W=[k for k in itertools.product(r,r,r) if lo<=k[0]**2+k[1]**2+k[2]**2<=hi];S=set(W)
+    cr=lambda a,b:(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])!=(0,0,0)
+    ad=lambda a,b:(a[0]+b[0],a[1]+b[1],a[2]+b[2]);ng=lambda a:(-a[0],-a[1],-a[2])
+    ids={}
+    def tid(a,b):
+        c=ng(ad(a,b));k=frozenset([frozenset((a,b,c)),frozenset((ng(a),ng(b),ng(c)))])
+        return ids.setdefault(k,len(ids))
+    E={}
+    for a in W:
+        for b in W:
+            if cr(a,b) and ad(a,b) in S:E[a,b]=1<<tid(a,b)
+    basis={};full=0;cut=0
+    def put(x):
+        while x:
+            h=x.bit_length()
+            if h not in basis:basis[h]=x;return
+            x^=basis[h]
+    seen=set()
+    for a,b,c in itertools.combinations(W,3):   # distinct waves
+        d=ng(ad(ad(a,b),c))
+        if d not in S:continue
+        key=frozenset((a,b,c,d))
+        if key in seen:continue
+        seen.add(key);v=[];ok=True
+        for x,y,z in((a,b,c),(b,c,a),(c,a,b)):
+            if cr(x,y) and cr(z,d):
+                if (x,y) in E:v.append(E[x,y]^E[z,d])
+                else:ok=False
+        if not ok:cut+=1;continue
+        full+=1
+        for z in v[1:]:put(z^v[0])
+    n=len(ids);w={}
+    for k in W:w.setdefault(min(k,ng(k)),len(w))
+    rows=[]
+    for t in ids:
+        x=0
+        for k in next(iter(t)):x^=1<<w[min(k,ng(k))]
+        rows.append(x)
+    b2={}
+    for x in rows:
+        while x:
+            h=x.bit_length()
+            if h not in b2:b2[h]=x;break
+            x^=b2[h]
+    print(lo,hi,"waves",len(W),"trios",n,"quartets full",full,"cut",cut,"keep the rule 2^%d"%(n-len(basis)),"renamings 2^%d"%len(b2),"%.0f s"%(time.time()-t0),flush=True)
+import sys
+run(int(sys.argv[1]),int(sys.argv[2]))

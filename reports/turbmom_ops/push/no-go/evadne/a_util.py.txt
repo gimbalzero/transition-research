@@ -1,0 +1,8 @@
+import numpy as np
+def hel(k,s):
+    z=np.array([.3,.5,.81]);e=np.cross(z,k);e/=np.linalg.norm(e);g=np.cross(k,e)/np.linalg.norm(k)
+    c=g+1j*e; h=c/2**.5
+    if np.abs(1j*np.cross(k,h)-s*np.linalg.norm(k)*h).max()>1e-9:h=h.conj()
+    assert np.abs(1j*np.cross(k,h)-s*np.linalg.norm(k)*h).max()<1e-9
+    return h
+T=lambda a,b,c:np.dot(a,np.cross(b,c))

@@ -1,0 +1,43 @@
+# One box quartet. The equation of motion fixes the bracket only up to a part l*T, antisymmetric in all three swirls (it does no work, drops out of du/dt).
+# So: can a twin with an odd ring sign satisfy the Jacobi rule with ANOTHER bracket that gives the same du/dt? least squares over l (48 numbers, 64 equations)
+import numpy as np, itertools
+from scipy.optimize import least_squares
+def hel(k,s):
+    z=np.array([.3,.5,.81]);e=np.cross(z,k);e/=np.linalg.norm(e);g=np.cross(k,e)/np.linalg.norm(k)
+    c=g+1j*e; h=c/2**.5
+    if np.abs(1j*np.cross(k,h)-s*np.linalg.norm(k)*h).max()>1e-9:h=h.conj()
+    assert np.abs(1j*np.cross(k,h)-s*np.linalg.norm(k)*h).max()<1e-9
+    return h
+T=lambda a,b,c:np.dot(a,np.cross(b,c))
+def build(K):
+    idx={};rows=[]           # rows: per equation list of (coef, i1,m1,door-half1, i2,m2,half2)
+    for sp in itertools.product((1,-1),repeat=4):
+        for d in range(4):
+            a,b,c=[i for i in range(4) if i!=d];row=[]
+            for x,y,z in((a,b,c),(b,c,a),(c,a,b)):
+                n=K[x]+K[y]
+                for s in(1,-1):
+                    t1=(tuple(sorted((x,y))),sp[min(x,y)],sp[max(x,y)],s);t2=(tuple(sorted((z,d))),sp[min(z,d)],sp[max(z,d)],s)
+                    co=T(hel(K[x],sp[x]),hel(K[y],sp[y]),hel(-n,s))*T(hel(n,s),hel(K[z],sp[z]),hel(K[d],sp[d]))
+                    # hel(-n,s) must be conj of hel(n,s) for the expansion: fix phase
+                    ph=np.dot(hel(-n,s),hel(n,s));co/=ph
+                    row.append((co,idx.setdefault(t1,len(idx)),s*np.linalg.norm(n),t1[0],idx.setdefault(t2,len(idx)),sp[d]*np.linalg.norm(K[d]),t2[0]))
+            rows.append(row)
+    return idx,rows
+def solve(K,sg,starts,rng):
+    idx,rows=build(K);A=np.array([[r[0] for r in q] for q in rows]);I=np.array([[r[1] for r in q] for q in rows]);J=np.array([[r[4] for r in q] for q in rows])
+    e1=np.array([[sg[r[3]] for r in q] for q in rows]);e2=np.array([[sg[r[6]] for r in q] for q in rows])
+    m1=np.array([[r[2] for r in q] for q in rows]);m2=np.array([[r[5] for r in q] for q in rows]);sc=np.sqrt((np.abs(A*m1*m2)**2).sum())
+    def f(l):
+        v=(A*(e1*m1+l[I])*(e2*m2+l[J])).sum(1)/sc;return np.r_[v.real,v.imag]
+    out=[np.linalg.norm(f(np.zeros(len(idx))))]
+    for i in range(starts):
+        r=least_squares(f,rng.normal(size=len(idx))*rng.choice([.1,.5,1.5]),xtol=1e-14,ftol=1e-14,gtol=1e-14,max_nfev=300);out.append(np.linalg.norm(r.fun))
+    return len(idx),out
+rng=np.random.default_rng(3)
+for t in range(3):
+    K=[rng.normal(size=3) for _ in range(3)];K.append(-sum(K))
+    prs=list(itertools.combinations(range(4),2))
+    for name,fl in(("true signs",[]),("one trio flipped (odd)",[(0,1)]),("renaming of wave 0",[(0,1),(0,2),(0,3)])):
+        sg={p:(-1 if p in fl else 1) for p in prs};n,o=solve(K,sg,25,rng);s=np.sort(o[1:])
+        print("quartet %d %-24s unknowns %d  miss with l=0 %.2e  best miss over l %.2e  median %.2e  starts below 1e-8: %d"%(t,name,n,o[0],s[0],np.median(s),(s<1e-8).sum()),flush=True)
