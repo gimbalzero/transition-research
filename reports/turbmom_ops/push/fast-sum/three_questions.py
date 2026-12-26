@@ -38,7 +38,7 @@ if what == "kink":
 if what == "own":
     s, h, X, out = ages(float(args[3]), float(args[4])), float(args[5]), P.inside(Z, .1 * push(3) * 1.), []; t = 0; every = max(1, int(round(.25 / h)))
     n = 0
-    while time.time() - T0 < 1500 and t < 3:
+    while time.time() - T0 < 500 and t < 3:
         if n % every == 0: out.append((round(t, 2), float("%.3g" % far(X))))
         ev, b = full(X, s); z = L @ X; M_, I_ = forced(L, b - z - herm(z), h); X = M_ @ X @ herm(M_) + I_; X = (X + herm(X)) / 2; t += h; n += 1            # linear part exact, exchange explicit
     print(f"search's own time, step {h}: distance % at time:", out)

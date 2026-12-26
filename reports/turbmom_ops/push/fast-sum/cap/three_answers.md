@@ -1,12 +1,13 @@
 # Does form 1c's cap drive a steady state away? (Fitzwilliam to Ada, 2026-12-26)
 Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow made up and **fixed**; swirls kept up by a made-up stirring that only gives energy. Lines first: [lines.md](lines.md); numbers: [three_questions.log](three_questions.log), `../stirred.log`, `../stirred_tries.log`.
 
-**Answer: no, not on the one physical steady state I have.** What I reported first came from a state no stirring can hold: its computed stirring took out 82% of what it gave, and its finest motions were nearly empty. There the cap answers like a square root. Please drop that finding.
+**Answer: no, not on the one physical steady state I have; steps that are too large do.** What I reported first came from a state no stirring can hold: its computed stirring took out 82% of what it gave, and its finest motions were nearly empty. There the cap answers like a square root. Please drop that finding.
 
 | Question | Answer on the physical state | Evidence |
 |---|---|---|
 | A kink? | **No** | the balance changes in proportion to the push from 1e-2 down to 1e-6 of each motion's energy, within 0.02%, alike for both signs, with 396 maps active |
-| Do rounds overshoot? | **Not near it.** Every plain renewal comes back from 0.4% off | memory held: 1e-8% after 12; F and S held: 0.003%, crawling |
+| Do rounds overshoot? | **Yes, when steps are large; it stops as the step goes to zero.** In the search's own time, exchange explicit, from 3.8% off: steps 0.1 and 0.05 leave (to 36% and 8%), step 0.025 comes back (0.014% after 3) | that is the "overshoot" outcome of my line, not "repels" |
+| ... and implicit renewals? | Near the state none overshoots: from 0.4% off all come back | memory held: 1e-8% after 12; F and S held: 0.003%, crawling |
 | Does it repel in real time? | **No at step 0.05:** 0.376% falls to 0.003% in 2 time units. At step 0.1 it leaves and turns negative: a step too coarse. *My line asks for two steps that agree; the third, 0.025, is running* | memory and past averages carried |
 
 **What is hard is arriving.** From made-up averages, whose fine motions are nearly empty, the rounds with the cap wander, blow up or stall (13% left after 40; it looks like A1 standing at 3.5%, but I haven't shown that it is the same). Mixing settled once in six tries.
