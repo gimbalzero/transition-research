@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box D (Marguerita)
 
-Status: D made again; line 1 holds (hash equal, 1240 snapshots). Sums and forms started 26 December about 19:55 UTC; words expected about 21:20 UTC; nothing odd.
+Status: sums made, forms running (26 December about 20:28 UTC); words expected about 21:30 UTC; nothing odd.
 
 ## Lines, committed before any word is printed here
 1. sha256 of the 1240 snapshots in order (command in `../audit_files.md`) against
