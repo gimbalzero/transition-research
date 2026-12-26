@@ -8,6 +8,12 @@ The convolution of any two such basis functions is computed exactly (Gauss point
 found so that   sum over x of  W[l, x] F[x, i] F[x, j]   reproduces those convolutions: start from many points, drop the one whose loss
 costs least, repeat, with least-squares weights. Points and weights depend on the nodes and the envelope, never on a field.
 """
+import ctypes
+import hashlib
+import os
+import subprocess
+from pathlib import Path
+
 import numpy as np
 from scipy.interpolate import make_interp_spline
 from scipy.optimize import minimize
@@ -200,3 +206,63 @@ class PairSum:
         out = np.empty(even.shape, np.result_type(self.dtype, np.complex64))
         out.real, out.imag = (0.5 * even, -0.5 * odd) if side > 0 else (-0.5 * odd, -0.5 * even)
         return out.reshape(self.ax.n, M, -1)
+
+
+# ---- the full vector sum: 27 fields forward, 54 back
+SYM = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))
+_ID = ((0, 3, 4), (3, 1, 5), (4, 5, 2))
+_S = (1, 1, -1)                                                          # mirror across the span: u, v even, w odd
+SIDE_C = [_S[i] * _S[j] for i in range(3) for j in range(3)]
+SIDE_G = [_S[a] * _S[l] * _S[c] for a in range(3) for l, c in SYM]
+SIDE_GAIN = [_S[m] * _S[a] * _S[n] * _S[b] for m, a in SYM for n, b in SYM]
+SIDE_LOSS = [_S[m] * _S[a] * _S[e] for m, a in SYM for e in range(3)]
+_LIB = None
+
+
+def _library():
+    """the C++ products, compiled on first use into the same cache as flow3d_fast; None where there is no compiler"""
+    global _LIB
+    if _LIB is None:
+        src = Path(__file__).with_name("_pair_products.cpp")
+        flags = ["-O3", "-march=native", "-fPIC", "-shared", "-std=c++17"]
+        folder = Path(os.environ.get("TURBMOM_BUILD_DIR", Path.home() / ".cache" / "turbmom"))
+        so = folder / f"pair_products_{hashlib.sha256(src.read_bytes() + ' '.join(flags).encode()).hexdigest()[:16]}.so"
+        try:
+            if not so.exists():
+                folder.mkdir(parents=True, exist_ok=True)
+                tmp = so.with_suffix(f".{os.getpid()}.tmp")
+                subprocess.run([os.environ.get("CXX", "g++"), *flags, str(src), "-o", str(tmp)], check=True, capture_output=True)
+                os.replace(tmp, so)
+            _LIB = ctypes.CDLL(str(so))
+        except (OSError, subprocess.CalledProcessError):
+            _LIB = False
+    return _LIB or None
+
+
+def products(c, g, plain=False):
+    """c: 9 arrays C_ij, g: 18 arrays g_a,(lc) on the points -> 36 gains C_mn C_ab + C_mb C_an, 18 losses 2 sum_l (C_ml g_a,le + C_al g_m,le)"""
+    lib = None if plain else _library()
+    if lib and all(a.flags.c_contiguous for a in (*c, *g)):
+        out = np.empty((54,) + c[0].shape, c[0].dtype)
+        ptr = lambda L: (ctypes.c_void_p * len(L))(*[a.ctypes.data for a in L])
+        (lib.products_f if out.dtype == np.float32 else lib.products_d)(ptr(c), ptr(g), ptr(out), ctypes.c_long(c[0].size))
+        return out[:36], out[36:]
+    C, G = (lambda i, j: c[3 * i + j]), (lambda a, l, m: g[6 * a + _ID[l][m]])
+    gain = np.array([C(m, n) * C(a, b) + C(m, b) * C(a, n) for m, a in SYM for n, b in SYM])
+    return gain, np.array([2 * sum(C(m, l) * G(a, l, e) + C(a, l) * G(m, l, e) for l in range(3)) for m, a in SYM for e in range(3)])
+
+
+def vector_sum(ps, C, g, chunk=16, plain=False):
+    """C (9, n_x, M, n_z) and g (18, n_x, M, n_z) at the nodes for M pairs of heights -> gain (36, n_x, M, n_z), loss (18, n_x, M, n_z)
+
+    g_a,(lc) = the memory's answer in component a to a symmetric unit flux (lc), its derivative included; derivatives of the
+    results stay outside. Work goes in chunks of pairs that fit the cache; chunks are independent, so threads may share them out."""
+    M = C.shape[2]
+    out = np.empty((36,) + C.shape[1:], np.result_type(ps.dtype, np.complex64)), np.empty((18,) + C.shape[1:], np.result_type(ps.dtype, np.complex64))
+    for s in range(0, M, chunk):
+        q = slice(s, min(M, s + chunk))
+        a, b = products([ps.forward(C[i][:, q], "C", SIDE_C[i]) for i in range(9)], [ps.forward(g[i][:, q], "G", SIDE_G[i]) for i in range(18)], plain)
+        for o, P, kind, side in ((out[0], a, "C", SIDE_GAIN), (out[1], b, "G", SIDE_LOSS)):
+            for i, v in enumerate(side):
+                o[i][:, q] = ps.backward(P[i], kind, v)
+    return out
