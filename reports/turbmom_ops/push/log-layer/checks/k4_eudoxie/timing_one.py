@@ -51,6 +51,7 @@ if done < most:
 else:
     print(f"h taken as saved after {done} repetitions, not settled further", flush=True)
 G = mem.march(R)
+np.save(f"{scratch}/G_{name}.npy", G)                                     # gain and loss can be run again from it
 say(f"march with cap done, problems without certificate {mem.capped.bad}")
 F, S = X(G, R)
 say("gain and loss done")

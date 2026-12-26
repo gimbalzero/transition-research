@@ -531,6 +531,14 @@ class Exchange:
     def tables(self, G, R):
         """partners' averages and answers on the shell at every age, phases of the first height out"""
         P, D = self.P, self.D
+        if self.low:                                                     # filled in place: a list turned into an array holds the tables twice
+            C = K = None
+            for a, (g, f) in enumerate(zip(G, self.phase)):
+                c, k = (P.velocity(g @ D @ R) * self.qp * f[:, None, None, :, None]).astype(np.complex64), (P.answer(g) * f[:, None, None, :, None]).astype(np.complex64)
+                if C is None:
+                    C, K = (np.empty((len(G),) + x.shape, np.complex64) for x in (c, k))
+                C[a], K[a] = c, k
+            return C, K
         C = np.array([(P.velocity(g @ D @ R) * self.qp * f[:, None, None, :, None]).astype(np.complex64) for g, f in zip(G, self.phase)])
         K = np.array([(P.answer(g) * f[:, None, None, :, None]).astype(np.complex64) for g, f in zip(G, self.phase)])
         return C, K
@@ -579,6 +587,9 @@ class Exchange:
         return tuple(out)
 
     def __call__(self, G, R):
+        if self.low:                                                     # gain, then loss: one part held at the first height, the sums over partners done twice
+            C, K = self.tables(G, R)
+            return tuple(self.run(C, K, (m,))[0] for m in (0, 1))
         return self.run(*self.tables(G, R))
 
     def balance(self, F, S, G, R):
