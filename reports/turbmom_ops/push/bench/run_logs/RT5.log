@@ -39,3 +39,8 @@ RT5 t 3.70  energy 4.4476  share of <uv> 0.754  lowest 0.0e+00 own 0.0e+00  budg
 RT5 t 3.80  energy 4.4682  share of <uv> 0.767  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
 RT5 t 3.90  energy 4.4688  share of <uv> 0.781  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
 RT5 t 4.00  energy 4.4499  share of <uv> 0.792  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 4.10  energy 4.4129  share of <uv> 0.800  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.20  energy 4.3598  share of <uv> 0.803  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.30  energy 4.2934  share of <uv> 0.802  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.40  energy 4.2170  share of <uv> 0.797  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.50  energy 4.1341  share of <uv> 0.789  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
