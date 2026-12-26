@@ -744,3 +744,10 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 **Outcome.** Window: `JUDGED`, with limits: "lives for 20 units" again, within 3% of the shorter cut; energy still 27 to 30% above the exact runs. Search on net A: "not finished" after 12 hours at energy 0.249 with q at 1% of the supply; no answer in either direction; the inner linear solve stalled, cause being looked for; no repeats.
 **What broke.** The search: its linear solve near the end of the path.
 **Taught.** Two cuts that agree say nothing of what both cut off. The word hangs on the end time in both runs: read a few units earlier it would be "still growing". A run that drops nothing but ends at t = 10 can't free the word at 20 from the cut; that has to be planned before the start.
+
+## 12-26, form 1c without its cut on box D (Aurelio; judge Ermengard)
+**Question.** How do r and d change when the cut that keeps averages possible is left out?
+**Reasoning.** The same evaluation with the least change M replaced by 1, once, with paired intervals from the same left-out fifths. An older closure as a scale was struck at the gate: it would have been a ranking on data that may not rank.
+**Outcome.** `JUDGED`, with limits: r +0.083 +- 0.020 on energy by wave, -0.018 +- 0.011 on what feeds -uv; every other change below its bar. Without the cut all 966 blocks hold impossible two-time averages at the first age and none after age 1.1.
+**What broke.** A guess of the coordinator: that the cut does most of the work, taken from a made-up case where leaving it out changes the exchange by 41 to 48%. That is another quantity on another flow; the two can't be compared, in either direction.
+**Taught.** r and d are overlaps with the exact answer; they can stay while the exchange changes a lot. If the question is how much a part of the equation does, print the change of the exchange itself, and plan it before the run.
