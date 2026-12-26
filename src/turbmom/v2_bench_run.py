@@ -292,13 +292,24 @@ class Possible(Run):
         return m
 
 
+def cap_tight(job):
+    """for real time: r, S, border -> M, certified?, cut motions, by cap_newton.py.  The demand is certified to 1e-7 of the border (never below 1e-13 of the largest motion),
+    so that it holds to 1e-6 also on motions right at the border"""
+    from .cap_newton import cap
+    r, S, border = job
+    M, ok, _, _ = cap(r, S, max(1e-7 * border, 1e-13))
+    return M, ok, int((np.linalg.eigvalsh(M) < 1 - 1e-4).sum())
+
+
 class RealTime:
     """real_time.md: form 1c's own motion from a start without a past (T = 0), no search: exact linear motion, exchange by the trapezoid, the cap on every age after every step.
-    Nothing is held, mixed or clipped.  All that decides the next step is in state(), saved after every step"""
-    def __init__(self, ch, Um, R, dt, window, border=1e-6, pool=None, Q=0, st=None):
+    No search.  Not solved exactly: motions below the border (a share of the largest of their block and wave) have no memory; births older than the window are dropped; h is taken at the start of a step.
+    watch: after every step the largest eigenvalue of S = G R(birth) G^H against R(t), over all ages, on the motions above the border.  All that decides the next step is in state(), saved after every step"""
+    def __init__(self, ch, Um, R, dt, window, border=1e-6, pool=None, Q=0, st=None, off=False, watch=False):
         from .v2_bench_cap import Cap
+        self.border, self.watch, self.over = border, watch, 0.0
         self.J = int(round(window / dt))
-        self.m = B.March(ch, Um, R, dt, self.J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=self.capped(Cap, border, pool), Q=Q)
+        self.m = B.March(ch, Um, R, dt, self.J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=self.capped(Cap, border, pool), Q=Q, off=off)
         self.ch, self.bad, self.track, self.due = ch, 0, [], None
         if st:
             m = self.m
@@ -310,9 +321,9 @@ class RealTime:
         def make(R):
             c, inside = Cap(R, border, pool), Cap.__call__
 
-            def go(G):
+            def go(G, birth):
                 was = c.bad
-                G = inside(c, G)
+                G = inside(c, G, birth)
                 self.bad += c.bad - was
                 return G
             go.start = c.start
@@ -335,7 +346,22 @@ class RealTime:
 
     def step(self):
         self.m.step()
+        if self.watch:
+            self.over = max(self.over, self.demand())
         return self.look()
+
+    def demand(self):
+        """largest eigenvalue of S against R(t), over all ages: 1 is the edge of the demand"""
+        m, most = self.m, 0.0
+        for s in range(2):
+            for w in range(1, self.ch.nw):
+                e, v = np.linalg.eigh(m.R[s, w])
+                k = e > self.border * e[-1]
+                P = (v[:, k] / np.sqrt(e[k])).conj().T
+                for G, r in zip(m.G, m.old):
+                    X = P @ G[s, w]
+                    most = max(most, np.linalg.eigvalsh(X @ r[s, w] @ X.conj().T)[-1])
+        return float(most)
 
     def leak(self, a, b):
         """miss of the energy budget between two entries of the track, over the work of the driving"""

@@ -559,8 +559,10 @@ def forced(L, X, dt):
 
 class March:
     """the same closure in real time, nothing taken as steady: G(t, t') and R(t') are kept for every birth time t' at an even step.
-    fading(R, s) -> h at the middle of every age step, from the present R; cap(R) -> map for a list of G; both None for a closure with one rate"""
-    def __init__(self, ch, Um, R, dt, J, rate=0.0, fading=None, cap=None, Q=0, G=None, old=None):
+    fading(R, s) -> h at the middle of every age step, from the present R; cap(R) -> map of (G, R at the birth of G); both None for a closure with one rate.
+    off: no exchange at all, for a control"""
+    def __init__(self, ch, Um, R, dt, J, rate=0.0, fading=None, cap=None, Q=0, G=None, old=None, off=False):
+        self.off = off
         self.ch, self.U, self.R, self.dt, self.J, self.rate, self.fading, self.cap, self.Q = ch, Um, R, dt, J, rate, fading, cap, Q
         self.G = [] if G is None else list(G)                            # ages dt, 2 dt, ...
         self.old = [] if old is None else list(old)
@@ -568,11 +570,12 @@ class March:
 
     def exchange(self, R, G, old):
         ch = self.ch
+        if self.off:
+            return np.zeros_like(R)
         G, old = [empty(ch) if self.cap is None else self.cap(R).start(empty(ch))] + G, [R] + old
         w = np.full(len(G), self.dt)
         w[0] /= 2
-        if len(G) == self.J + 1:
-            w[-1] /= 2
+        w[-1] /= 2                                                       # the oldest age: the end of the window, or the first birth of all
 
         def one(j):
             F, S = ch.partners(G[j] @ old[j], G[j])
@@ -590,8 +593,8 @@ class March:
         f = ch.push(R) - ch.nu * ch.mu * self.U
         Uh = self.U + dt / 2 * f
         L = ch.linear(Uh)
-        h = self.fading(R, self.J) if self.fading else [self.rate * empty(ch)] * self.J
-        G, old = ([empty(ch)] + self.G)[:self.J], ([R] + self.old)[:self.J]
+        h = [] if self.off else self.fading(R, self.J) if self.fading else [self.rate * empty(ch)] * self.J
+        G, old = ([], []) if self.off else (([empty(ch)] + self.G)[:self.J], ([R] + self.old)[:self.J])
         G = [expm(dt * (L - h[j])) @ g for j, g in enumerate(G)]
 
         def go(X):
@@ -602,11 +605,11 @@ class March:
         Gc = G
         if self.cap:
             c = self.cap(R1)
-            Gc = [c(g) for g in G]
+            Gc = [c(g, r) for g, r in zip(G, old)]
         self.R = go((X + self.exchange(R1, Gc, old) + self.Q) / 2)
         v = dt / 2 * ch.nu * ch.mu
         self.U = ((1 - v) * self.U + dt / 2 * (ch.push(R) + ch.push(self.R))) / (1 + v)
         if self.cap:
             c = self.cap(self.R)
-            G = [c(g) for g in G]
+            G = [c(g, r) for g, r in zip(G, old)]
         self.G, self.old, self.t = G, old, self.t + dt

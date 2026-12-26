@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 RT2 RT3 RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 to RT5, Cdead, RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -76,7 +76,23 @@ def real(name, folder, Re=150.0):
             print("WORD W: %s  (the two energies differ by %.2f%% at the start, %.2f%% at the end)" % ("lasts for 3 units" if now < was and near else "doesn't last" if now > was else "no answer", 100 * was / base, 100 * now / base))
 
 
-REAL = {"RTcheck": (60.0, 0.04, 0.4), "RT1": (6.0, 0.02, 20.0), "RT2": (6.0, 0.01, 3.0), "RT3": (1.0, 0.02, 10.0)}     # start energy, step, end
+#       start energy, step, end, window, border, exchange off
+REAL = {"RTcheck": (60.0, 0.04, 0.4, 0.4, 1e-6, False), "RT1": (6.0, 0.02, 20.0, 1.5, 1e-6, False), "RT2": (6.0, 0.01, 8.0, 1.5, 1e-6, False), "RT3": (1.0, 0.02, 10.0, 1.5, 1e-6, False),
+        "RT4": (6.0, 0.02, 5.0, 3.0, 1e-6, False), "RT5": (6.0, 0.02, 5.0, 1.5, 1e-8, False), "Cdead": (6.0, 0.02, 20.0, 1.5, 1e-6, True)}
+
+
+def stretches(t, over, own):
+    """times after t = 1 with averages below the lines for over 0.2 units: [(from, to)]"""
+    low, out, a = ((over < -1e-4) | (own < -1e-2)) & (t > 1), [], None
+    for j in range(len(t)):
+        if low[j] and a is None:
+            a = j
+        if a is not None and (not low[j] or j == len(t) - 1):
+            e = j if low[j] else j - 1
+            if t[e] - t[a - 1] > 0.2:
+                out.append((t[a], t[e]))
+            a = None
+    return out
 
 
 def real_word(q, end, leaks, bad):
@@ -84,48 +100,49 @@ def real_word(q, end, leaks, bad):
     t = q[:, 0]
     if bad:
         return "didn't count (a map without certificate)"
+    if not np.isfinite(q).all() or not np.isfinite(leaks).all():
+        return "didn't count (a number that isn't finite)"
     if any(abs(x) > (0.02 if j == 0 else 0.01) for j, x in enumerate(leaks)):
         return "didn't count (energy budget)"
+    if q[-1, 2] > 1e4 or q[:, 4].min() < -0.1:
+        return "blew up (at t = %.2f)" % t[-1]
     last = lambda a: q[t >= t[-1] - a - 1e-9]
+    died = False
     if t[-1] >= 6 - 1e-9:
         k = np.interp(t[-1] - np.arange(5, -1, -1), t, q[:, 2])
-        if last(5)[:, 3].max() < 0.01 and (np.diff(k) < 0).all():
-            return "died"
-    if t[-1] < end - 1e-9:
+        died = last(5)[:, 3].max() < 0.01 and (np.diff(k) < 0).all()
+    if t[-1] < end - 1e-9 and not died:
         return None
-    low = (q[:, 4] < -1e-4) | (q[:, 5] < -1e-2)
-    run = most = 0.0
-    for j in range(1, len(q)):
-        run = run + t[j] - t[j - 1] if low[j] and t[j] > 1 else 0.0
-        most = max(most, run)
-    if most > 0.2:
-        return "averages went negative (for %.2f units at a stretch)" % most
+    low = stretches(t, q[:, 4], q[:, 5])
+    if low:
+        return "averages went negative (t = %s)%s" % (", ".join("%.2f to %.2f" % x for x in low), "; died" if died else "")
+    if died:
+        return "died"
     if end < 20:
         return "ran to its end"
-    a, b = last(5), q[(t >= end - 10 - 1e-9) & (t <= end - 5 + 1e-9)]
-    band = [x.max() / x.min() - 1 for x in (a[:, 1], a[:, 2], a[:, 3])]
-    if max(band) < 0.005:
+    a, b = last(5), last(10)
+    if max(x.max() / x.min() - 1 for x in (a[:, 1], a[:, 2], a[:, 3])) < 0.005:
         return "came to rest"
-    if last(10)[:, 3].min() > 0.1 and abs(a[:, 2].mean() / b[:, 2].mean() - 1) < 0.2:
-        return "lives for 20 units"
+    slope = [np.polyfit(b[:, 0], np.log(b[:, k]), 1)[0] for k in (2, 3)]
+    if b[:, 3].min() > 0.1:
+        return "%s (slopes of ln energy %.4f, ln largest <uv> %.4f a unit)" % ("lives for 20 units" if max(map(abs, slope)) < 0.01 else "still fading" if min(slope) <= -0.01 else "still growing", *slope)
     return "no answer"
 
 
 def real_time(name, folder, Re=150.0):
     """form 1c's own motion from a start without a past"""
     from turbmom import v2_bench_cap
-    from turbmom.pair_sum_bench import cap_one
-    v2_bench_cap.one = cap_one
+    v2_bench_cap.one = Go.cap_tight
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    energy, dt, end = REAL[name]
+    energy, dt, end, window, border, off = REAL[name]
     pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
     list(pool.map(abs, range(8)))
-    closed, path, Q, window = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", 0, 1.5
+    closed, path, Q = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", 0
     if name == "RTcheck":                                                # stirred, Re_tau 20: the machine and the program, not the channel
         sys.path.insert(0, str(ROOT / "validation"))
         from turbmom_v2_bench_checks import stirring
-        Re, window = 20.0, 0.4
+        Re = 20.0
         ch = channel("test", Re)
         Q = stirring(ch, 2.5)
     else:
@@ -135,7 +152,7 @@ def real_time(name, folder, Re=150.0):
         with open(path, "rb") as f:
             st = pickle.load(f)
         print("resumed at t = %.2f" % st["t"], flush=True)
-    r = Go.RealTime(ch, *Go.start(ch, energy), dt, window, pool=pool, Q=Q, st=st)
+    r = Go.RealTime(ch, *Go.start(ch, energy), dt, window, border=border, pool=pool, Q=Q, st=st, off=off)
     one = int(round(1 / dt))
     guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
     with guard.solve("plane", Re_tau=Re) as s:
@@ -145,7 +162,11 @@ def real_time(name, folder, Re=150.0):
             word = real_word(np.array(r.track, float), end, leaks, r.bad)
             if word:
                 break
-            x = r.step()
+            try:
+                x = r.step()
+            except np.linalg.LinAlgError:
+                word = "didn't count (a number that isn't finite)"
+                break
             if n % 5 == 4:
                 print("%s t %.2f  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  budget miss of the last full unit %s" % (name, x[0], x[2], x[3], x[4], x[5], "%.1e" % leaks[-1] if leaks else "-"), flush=True)
             with open(path.with_suffix(".new"), "wb") as f:
@@ -170,17 +191,29 @@ def write_open(path, track):
 
 
 def real_compare(folder):
-    """RT2 against RT1 at t = 1, 2, 3 and their lowest averages over the same time (real_time.md, section 3)"""
-    p, q = (np.loadtxt(Path(folder) / f"{n}.csv", delimiter=",", skiprows=1) for n in ("RT1", "RT2"))
-    worst = 0.0
-    for t in (1, 2, 3):
-        a, b = (x[np.argmin(np.abs(x[:, 0] - t))] for x in (p, q))
-        d = [100 * (b[k] / a[k] - 1) for k in (1, 2)]
-        worst = max(worst, *map(abs, d))
-        print("half step against full at t = %d, per cent: energy %.2f, largest <uv> %.2f" % (t, *d))
-    print("RT1 and RT3 %s (line 5%%)" % ("count" if worst <= 5 else "DON'T COUNT"))
-    for k, what in ((3, "over the largest"), (4, "over its own wave")):
-        print("lowest average for 1 < t <= 3, %s: step 0.02 %.1e, step 0.01 %.1e" % (what, *(x[(x[:, 0] > 1) & (x[:, 0] <= 3 + 1e-9), k].min() for x in (p, q))))
+    """RT2, RT4 and RT5 against RT1 (real_time.md, sections 1 and 3); a missing file is passed over"""
+    read = lambda n: np.loadtxt(Path(folder) / f"{n}.csv", delimiter=",", skiprows=1) if (Path(folder) / f"{n}.csv").exists() else None
+    one = read("RT1")
+    low = stretches(one[:, 0], one[:, 3], one[:, 4])
+    print("RT1 averages below the lines:", ", ".join("t = %.2f to %.2f" % x for x in low) or "nowhere for over 0.2 units after t = 1")
+    for n, first, what in (("RT2", 1, "RT1 and RT3 didn't count"), ("RT4", 2, "depends on the window"), ("RT5", 1, "depends on the border")):
+        q = read(n)
+        if q is None:
+            print(n, "missing")
+            continue
+        worst, end = 0.0, int(min(q[-1, 0], one[-1, 0]) + 1e-6)
+        for t in range(first, end + 1):
+            a, b = (x[np.argmin(np.abs(x[:, 0] - t))] for x in (one, q))
+            d = [100 * (b[k] / a[k] - 1) for k in (1, 2)]
+            worst = max(worst, *map(abs, d))
+            print("%s against RT1 at t = %d, per cent: energy %.2f, largest <uv> %.2f" % (n, t, *d))
+        fails = worst > 5 or (n == "RT2" and end < 3)
+        print("%s: %s" % (n, what if fails else "within 5%% up to t = %d" % end))
+        for a, b in low:
+            if n != "RT4":
+                part = [x[(x[:, 0] >= a - 1e-9) & (x[:, 0] <= b + 1e-9)] for x in (one, q)]
+                covers = q[-1, 0] >= b - 1e-9
+                print("  t = %.2f to %.2f: %s" % (a, b, "depth over RT1's, over the largest %.2f, over its own wave %.2f (asked: 0.8)" % tuple(part[1][:, k].min() / min(part[0][:, k].min(), -1e-300) for k in (3, 4)) if covers else "not covered"))
 
 
 def arrival(name, folder, Re=150.0):
