@@ -664,3 +664,9 @@ The entry stands with these changes (`judge/push_exact_control_audit.md`, upheld
 - **Without the exchange** the comparison is from the same start, with the mean flow free to adjust, not "everything else equal".
 - **One mean flow for all draws** is the right control for a closure of averages. Whether each draw would live with its own mean flow wasn't tested.
 - A set of waves that can hold swirls for 20 units means that a "died" of form 1c by t = 20 can't be put down to the waves and box alone.
+
+## 12-26, a saved state belongs to the processor that wrote it (found by Cressida, tested by Rosmarin)
+**Question.** Can a long run be continued on another machine and still follow the same flow?
+**Reasoning.** Our wall programs store the flow as coefficients in functions that come from an eigenvector routine. An eigenvector is only fixed up to its sign, and another class of processor may give the other sign: phi_n -> -phi_n. Energies don't change, but <uv> joins two functions, so the coefficients then describe another flow. Nothing in the program notices.
+**Outcome.** `TESTED` for one run (RT6, restarted once at t = 4.60): no jump in six quantities; of 30 single sign changes tried on a copy, 28 would have been seen and the other two carry under a millionth of the energy. The run is kept. Tried one sign at a time, on a later state.
+**Taught.** "Resume is bit-identical" had been shown on one machine only. A saved state should carry a fingerprint of its basis and be refused where it differs, or fix the signs by a rule. The same seed also draws another, equally good sample on another class.

@@ -170,7 +170,8 @@ for _ in range(25):
 far = np.linalg.norm(image(s, s.c)[..., 0] - s.c[..., 1]) / np.linalg.norm(s.c[..., 1])
 line("K7", "a draw and its image turned over in y and z, 25 steps: distance %s" % small(far), far < 1e-10)
 
-# K8: the draws have the averages R (4000 draws of a small net), and R is the bench's
+# K8: the draws have the averages R (4000 draws of a small net), and R is the bench's.  The same seed gives another sample on another class of processor (the eigenvectors
+# behind fields and draws come out turned differently), so the distance of <uv>, pure sampling error (1.2 to 3.0% on three), is tested but not printed
 b = Exact(2, 2, np.pi, np.pi / 2, 12, 14, 1 / 20, 4000, swirls=False)
 _, Rs, _, (cb, _, Rbb) = bench_start(b, 6.0, 2, 2)
 b.c = draw(b, Rs, 1)
@@ -178,7 +179,7 @@ S = b.c @ herm(b.c) / b.draws
 tr = np.einsum("waa->w", Rs).real
 z = np.sqrt((np.abs(S - Rs) ** 2).sum((1, 2)) * b.draws) / tr            # expected 1 for each wave
 uv = np.abs(b.rates(b.c, np.zeros(14)) and b.uv[: b.ny // 2] - np.interp(b.y[: b.ny // 2], cb.y[: cb.nh], cb.stress(Rbb))).max() / np.abs(cb.stress(Rbb)).max()
-line("K8", "4000 draws, averages against R in units of the expected scatter: mean over waves %.2f, largest %.2f; energy of R off by %s; <uv> of the draws against the bench's stress: %.1f%%" % (z.mean(), z.max(), small(abs(tr.sum() - 6) / 6), 100 * uv),
+line("K8", "4000 draws, averages against R in units of the expected scatter: mean over waves %.2f, largest %.2f; energy of R off by %s; <uv> of the draws within 10%% of the bench's stress: %s" % (z.mean(), z.max(), small(abs(tr.sum() - 6) / 6), uv < 0.1),
      0.8 < z.mean() < 1.2 and z.max() < 1.6 and abs(tr.sum() - 6) < 1e-10 and uv < 0.1)
 
 # K9: stop and resume
