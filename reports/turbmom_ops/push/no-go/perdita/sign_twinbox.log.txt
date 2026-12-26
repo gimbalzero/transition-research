@@ -1,0 +1,7 @@
+l^2 4..16: waves 230 trios 1456 quartets complete 9508, incomplete 120346; signs keeping the rule 2^112, renamings 2^112
+l^2 1..16: waves 256 trios 2516 quartets complete 63992, incomplete 163396; signs keeping the rule 2^125, renamings 2^125
+l^2 6..24: waves 428 trios 4854 quartets complete 48171, incomplete 761884; signs keeping the rule 2^211, renamings 2^211
+
+real	0m6.939s
+user	0m6.880s
+sys	0m0.024s

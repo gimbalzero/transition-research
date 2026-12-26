@@ -1,0 +1,36 @@
+# Counts only, no flow: on the wave nets of the planned twin box, which whole-trio signs keep the renaming rule
+# on every complete quartet (all inner waves in the net, or that door zero because a pair is in line)?
+import itertools
+from sign_util import rank
+def run(lo,hi):
+    n=int(hi**.5)+1;W=[k for k in itertools.product(range(-n,n+1),repeat=3) if lo<=sum(x*x for x in k)<=hi];S=set(W)
+    neg=lambda k:(-k[0],-k[1],-k[2]);ad=lambda a,b:(a[0]+b[0],a[1]+b[1],a[2]+b[2])
+    par=lambda a,b:a[1]*b[2]==a[2]*b[1] and a[2]*b[0]==a[0]*b[2] and a[0]*b[1]==a[1]*b[0]
+    can=lambda t:min(tuple(sorted(t)),tuple(sorted(map(neg,t))));I={};pair={}
+    for a in W:
+        for b in W:
+            c=neg(ad(a,b))
+            if c in S and not par(a,b):pair[a,b]=1<<I.setdefault(can((a,b,c)),len(I))
+    rows=set();nc=ni=0
+    for a,b in itertools.combinations_with_replacement(W,2):
+        ab=ad(a,b)
+        for c in W:
+            if c<b:continue
+            d=neg(ad(ab,c))
+            if d not in S or d<c:continue
+            v=[];ok=True
+            for x,y,z,w in((a,b,c,d),(b,c,a,d),(c,a,b,d)):
+                if par(x,y) or par(z,w):continue
+                if (x,y) not in pair:ok=False;break
+                v.append(pair[x,y]^pair[z,w])
+            if not ok:ni+=1;continue
+            nc+=1
+            for z in v[1:]:
+                if z^v[0]:rows.add(z^v[0])
+    r={};cob=[]
+    for t in I:
+        x=0
+        for k in t:x^=1<<r.setdefault(min(k,neg(k)),len(r))
+        cob.append(x)
+    print("l^2 %d..%d: waves %d trios %d quartets complete %d, incomplete %d; signs keeping the rule 2^%d, renamings 2^%d"%(lo,hi,len(W),len(I),nc,ni,len(I)-rank(rows),rank(cob)),flush=True)
+run(4,16);run(1,16);run(6,24)

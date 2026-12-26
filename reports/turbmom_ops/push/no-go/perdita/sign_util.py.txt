@@ -1,0 +1,8 @@
+def rank(rows):
+    piv={}
+    for x in rows:
+        while x:
+            h=x.bit_length()
+            if h in piv:x^=piv[h]
+            else:piv[h]=x;break
+    return len(piv)
