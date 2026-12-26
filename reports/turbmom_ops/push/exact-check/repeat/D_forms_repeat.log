@@ -270,3 +270,90 @@ left4: energy made over moved 2.1e-08, maps 4310, uncertified 0, kept motions [3
 sha256 2b5209ca730548ab
 == modes 2026-12-26T20:54:41Z
 age 1/26  34 s  maps 966 uncertified 0 cuts 9
+age 2/26  65 s  maps 1815 uncertified 0 cuts 7
+age 3/26  92 s  maps 2392 uncertified 0 cuts 6
+age 4/26  117 s  maps 2683 uncertified 0 cuts 5
+age 5/26  142 s  maps 2854 uncertified 0 cuts 5
+age 6/26  166 s  maps 2980 uncertified 0 cuts 4
+age 7/26  188 s  maps 3067 uncertified 0 cuts 4
+age 8/26  212 s  maps 3125 uncertified 0 cuts 3
+age 9/26  235 s  maps 3163 uncertified 0 cuts 3
+age 10/26  258 s  maps 3192 uncertified 0 cuts 2
+age 11/26  280 s  maps 3212 uncertified 0 cuts 2
+age 12/26  303 s  maps 3229 uncertified 0 cuts 1
+age 13/26  327 s  maps 3243 uncertified 0 cuts 1
+age 14/26  351 s  maps 3249 uncertified 0 cuts 1
+age 15/26  376 s  maps 3255 uncertified 0 cuts 1
+age 16/26  399 s  maps 3259 uncertified 0 cuts 1
+age 17/26  423 s  maps 3263 uncertified 0 cuts 1
+age 18/26  446 s  maps 3267 uncertified 0 cuts 1
+age 19/26  468 s  maps 3271 uncertified 0 cuts 1
+age 20/26  492 s  maps 3273 uncertified 0 cuts 1
+age 21/26  517 s  maps 3275 uncertified 0 cuts 1
+age 22/26  542 s  maps 3277 uncertified 0 cuts 1
+age 23/26  568 s  maps 3277 uncertified 0 cuts 0
+age 24/26  596 s  maps 3277 uncertified 0 cuts 0
+age 25/26  623 s  maps 3277 uncertified 0 cuts 0
+age 26/26  652 s  maps 3277 uncertified 0 cuts 0
+modes: energy made over moved -6.1e-09, maps 3277, uncertified 0, kept motions [36, 61], emptiest 0.0e+00
+sha256 f800dba75ff3b2f0
+== border5 2026-12-26T21:06:34Z
+age 1/26  21 s  maps 957 uncertified 0 cuts 8
+age 2/26  39 s  maps 1814 uncertified 0 cuts 6
+age 3/26  55 s  maps 2523 uncertified 0 cuts 5
+age 4/26  69 s  maps 3035 uncertified 0 cuts 5
+age 5/26  82 s  maps 3330 uncertified 0 cuts 4
+age 6/26  95 s  maps 3429 uncertified 0 cuts 3
+age 7/26  107 s  maps 3497 uncertified 0 cuts 3
+age 8/26  119 s  maps 3545 uncertified 0 cuts 3
+age 9/26  131 s  maps 3580 uncertified 0 cuts 2
+age 10/26  144 s  maps 3605 uncertified 0 cuts 2
+age 11/26  160 s  maps 3623 uncertified 0 cuts 1
+age 12/26  173 s  maps 3639 uncertified 0 cuts 2
+age 13/26  186 s  maps 3650 uncertified 0 cuts 1
+age 14/26  197 s  maps 3656 uncertified 0 cuts 1
+age 15/26  209 s  maps 3662 uncertified 0 cuts 1
+age 16/26  221 s  maps 3666 uncertified 0 cuts 1
+age 17/26  234 s  maps 3670 uncertified 0 cuts 1
+age 18/26  247 s  maps 3674 uncertified 0 cuts 1
+age 19/26  260 s  maps 3678 uncertified 0 cuts 1
+age 20/26  272 s  maps 3680 uncertified 0 cuts 1
+age 21/26  286 s  maps 3682 uncertified 0 cuts 1
+age 22/26  299 s  maps 3684 uncertified 0 cuts 1
+age 23/26  314 s  maps 3684 uncertified 0 cuts 0
+age 24/26  329 s  maps 3684 uncertified 0 cuts 0
+age 25/26  344 s  maps 3684 uncertified 0 cuts 0
+age 26/26  359 s  maps 3684 uncertified 0 cuts 0
+border5: energy made over moved 2.9e-08, maps 3684, uncertified 0, kept motions [27, 47], emptiest 0.0e+00
+sha256 dd24f1c7ef0ded9d
+== border7 2026-12-26T21:13:06Z
+age 1/26  39 s  maps 966 uncertified 0 cuts 10
+age 2/26  66 s  maps 1917 uncertified 0 cuts 10
+age 3/26  89 s  maps 2782 uncertified 0 cuts 8
+age 4/26  112 s  maps 3552 uncertified 0 cuts 7
+age 5/26  130 s  maps 4150 uncertified 0 cuts 5
+age 6/26  146 s  maps 4558 uncertified 0 cuts 5
+age 7/26  164 s  maps 4662 uncertified 0 cuts 4
+age 8/26  176 s  maps 4730 uncertified 0 cuts 3
+age 9/26  190 s  maps 4777 uncertified 0 cuts 3
+age 10/26  202 s  maps 4810 uncertified 0 cuts 2
+age 11/26  213 s  maps 4832 uncertified 0 cuts 2
+age 12/26  229 s  maps 4849 uncertified 0 cuts 1
+age 13/26  245 s  maps 4863 uncertified 0 cuts 2
+age 14/26  255 s  maps 4869 uncertified 0 cuts 1
+age 15/26  266 s  maps 4875 uncertified 0 cuts 1
+age 16/26  277 s  maps 4879 uncertified 0 cuts 1
+age 17/26  289 s  maps 4883 uncertified 0 cuts 1
+age 18/26  300 s  maps 4887 uncertified 0 cuts 1
+age 19/26  310 s  maps 4891 uncertified 0 cuts 1
+age 20/26  321 s  maps 4893 uncertified 0 cuts 1
+age 21/26  332 s  maps 4895 uncertified 0 cuts 1
+age 22/26  346 s  maps 4897 uncertified 0 cuts 1
+age 23/26  360 s  maps 4897 uncertified 0 cuts 0
+age 24/26  375 s  maps 4897 uncertified 0 cuts 0
+age 25/26  389 s  maps 4897 uncertified 0 cuts 0
+age 26/26  403 s  maps 4897 uncertified 0 cuts 0
+border7: energy made over moved -5.4e-09, maps 4897, uncertified 0, kept motions [42, 49], emptiest 0.0e+00
+sha256 84ed7b3b3e99d80c
+all forms done 2026-12-26T21:20:22Z; now: python tools/exact_check.py word runs/exact/Dsums
+DONE exit 0
