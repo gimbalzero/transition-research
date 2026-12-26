@@ -6,7 +6,7 @@ adjusts one (push page, rule 3).
 
 ## 1. Program and speed
 Fourier in x and z, Legendre-Galerkin in y (`src/turbmom/chdns.py`, [howto](howto.md)). Fixed push, so u_tau = 1 is given and the bulk speed is an outcome. Unit of time h/u_tau.
-**Row guard, asked 26 December:** Re_tau 150 with the published bulk number is clear, before and after; nearest channel row 19.5% off, nearest row of any kind 8.1%.
+**Row guard, asked 26 December:** Re_tau 150 with the published bulk number is clear, before and after; nearest channel row 19.5% off, all other rows further than the guard asks.
 **Known to me beforehand:** the published case (section 3), and trial runs of box D up to t = 12, looked at only for speed, budgets at one instant and settling. None of that goes into the averages.
 
 ## 2. Runs
