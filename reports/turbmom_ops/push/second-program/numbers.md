@@ -151,11 +151,24 @@ case N, border 1e-6, steps 0.005 and 0.0025
 | 2 | largest <uv> | 0.0994646 | 0.0995241 | 0.0995439 | +0.060% |
 | 2 | lowest average over the largest | 1.3e-11 | 6.3e-12 | | |
 
-## Case B, start of the big case, step 0.02 (step 0.01 is running)
-| t | energy | largest <uv> |
-|---|---|---|
-| 0.2 | 2.9019 | 0.855288 |
-| 0.4 | 2.04067 | 0.635867 |
-| 0.6 | 1.7312 | 0.516228 |
-| 0.8 | 1.62525 | 0.448764 |
-| 1 | 1.61859 | 0.416381 |
+## Case B, start of the big case
+Steps 0.02 and 0.01 only, so step zero hangs on second order, which isn't shown here (two steps can't). Every map certified; energy budget at step 0.01 missed by 0.46% of the work at t = 1 (1.2% at 0.2). Last change below the lines (1% and 2%), at t = 0.2 only just for <uv> (1.86%). Program run at commits 5c2e715 and 37b3105, the same code.
+
+case B, border 1e-6, steps 0.02 and 0.01
+| t | number | step 0.02 | step 0.01 | step zero | last change |
+|---|---|---|---|---|---|
+| 0.2 | energy | 2.9019 | 2.90666 | 2.90825 | +0.164% |
+| 0.2 | largest <uv> | 0.855288 | 0.871499 | 0.876903 | +1.860% |
+| 0.2 | lowest average over the largest | 4.9e-06 | 1.9e-06 | | |
+| 0.4 | energy | 2.04067 | 2.0472 | 2.04938 | +0.319% |
+| 0.4 | largest <uv> | 0.635867 | 0.643937 | 0.646627 | +1.253% |
+| 0.4 | lowest average over the largest | 1.1e-06 | 4.1e-07 | | |
+| 0.6 | energy | 1.7312 | 1.73892 | 1.74149 | +0.444% |
+| 0.6 | largest <uv> | 0.516228 | 0.521457 | 0.5232 | +1.003% |
+| 0.6 | lowest average over the largest | 3.0e-07 | 1.1e-07 | | |
+| 0.8 | energy | 1.62525 | 1.63356 | 1.63632 | +0.508% |
+| 0.8 | largest <uv> | 0.448764 | 0.452891 | 0.454267 | +0.911% |
+| 0.8 | lowest average over the largest | 1.0e-07 | 3.8e-08 | | |
+| 1 | energy | 1.61859 | 1.62718 | 1.63004 | +0.528% |
+| 1 | largest <uv> | 0.416381 | 0.420029 | 0.421245 | +0.869% |
+| 1 | lowest average over the largest | 4.1e-08 | 1.6e-08 | | |
