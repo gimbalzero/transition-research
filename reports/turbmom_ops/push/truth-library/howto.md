@@ -2,7 +2,10 @@
 
 An exact simulation of flow between two plane walls: nothing modelled, nothing fitted. Program `src/turbmom/chdns.py` with its kernels `_chdns.cpp` (built by
 itself on first use, needs only g++), driver `tools/chdns_run.py`, tests `tests/test_chdns.py`.
-**It can show where an idea is wrong. It never sets a number, chooses a form or adjusts one** ([push page](../../push_12_26.md), rule 3).
+**Allowed use:** an idea's equation, with all its numbers, and the line it must meet are committed first; then it is compared, once, and the answer is 'misses here' or 'not shown wrong here'.
+These data never set, start, bound or adjust a number, never pick or rank rival forms, and never count as support; being the only one of several not shown wrong is no reason to choose it. An idea changed
+after a comparison is a new idea, says that it has seen these data, and can't use them as a test again. Data put into an equation in place of something it should predict are a diagnosis: labelled so, and no part of the rule.
+**No team uses a production run before [status.md](status.md) says that its marks have passed.** The program itself is free to use.
 **Speeds:** this page's cases are at Re_tau 150. Ask the row guard before you take another one.
 
 ## Run it
@@ -29,9 +32,9 @@ Averages over y use the weights `sim.w` (they add up to 2). For other heights: `
 The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wall frame. This matters for time series, not for averages at one time.
 
 ## Averages
-`python tools/chdns_stats.py runs/small OUT --t0 10` reads all snapshots from t = 10 on and folds the mirrors (upper wall on lower, right on left). It writes three files; y is the distance from the lower wall, 0 to 1.
-- `OUT_profiles.npz`, arrays [snapshot, height]: `U`, `dU`, `uu`, `vv`, `ww`, `uv`, `pp`, `Ub`, `wall`, and each budget term, `uv_prod`, `uv_turb`, `uv_pdiff`, `uv_pstrain`, `uv_visc`, `uv_loss`, `uv_rate` (the same for uu, vv, ww):
-  rate = prod + turb + pdiff + pstrain + visc - loss. Error bars: average in blocks of 5 time units, never treat snapshots as independent.
+`python tools/chdns_stats.py runs/small OUT --t0 10` reads all snapshots from t = 10 on and folds the mirrors (upper wall on lower, right on left). It writes seven files; y is the distance from the lower wall, 0 to 1.
+- `OUT_profiles.npz`, arrays [snapshot, height]: `U`, `dU`, `uu`, `vv`, `ww`, `uv` (about the momentary plane average), `pp`, `Ub`, `wall`; `OUT_budget_uv.npz` and so on, each budget term, `uv_prod`, `uv_turb`, `uv_pdiff`, `uv_pstrain`, `uv_visc`, `uv_loss`, `uv_rate` (the same for uu, vv, ww):
+  rate = prod + turb + pdiff + pstrain + visc - loss. Error bars: from blocks of 5, 10 and 20 time units, the widest counts; the bulk speed remembers itself for about 9. Never treat snapshots as independent.
 - `OUT_spectra.npz`: `uu`.. [height, kz >= 0, kx >= 0]. Mirror waves are added in, so the plain sum over kz and kx is the stress.
 - `OUT_pairs.npz`: `R[kz, kx, i, j]` = <q_i q_j*> of one wave, not summed over mirrors, q = (u, v, w) one after the other, each at the heights `y` (whole gap, 0 to 2).
 

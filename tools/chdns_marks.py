@@ -1,29 +1,43 @@
-"""The marks M1 to M6 of reports/turbmom_ops/push/truth-library/plan.md, written before any production average was looked at.
+"""The marks M1 to M6 of reports/turbmom_ops/push/truth-library/plan.md with the judge's conditions C1 to C3, committed before any production
+average was read.
 
-    python tools/chdns_marks.py A_profiles.npz B_profiles.npz [--published FILE] [--also C=C_profiles.npz ...]
+    python tools/chdns_marks.py A B [--published FILE] [--finer F] [--also C=C D=D]        (A stands for A_profiles.npz, A_budget_*.npz)
+
+Intervals: Student t, from blocks of 5, 10 and 20 time units, only lengths that give at least four blocks; the widest counts.  Where only
+blocks of 5 fit, the interval is doubled.  A bulk speed is printed only if the row guard says clear for it.
 
 FILE is a local copy of the published case (its rights are reserved: it is never committed, and only rounded percentages of the
 difference are printed, never a value of it nor anything from which one could be worked out).
 """
 import argparse
 import re
+import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.stats import t as student
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from b1d_row_guard import RowGuard  # noqa: E402
+
 YP = (5.0, 15.0, 30.0, 60.0, 100.0, 150.0)
-BLOCK = 5.0
 SIGN = {"uv": -1}
 
 
 class Run:
-    def __init__(self, path):
-        self.f = dict(np.load(path))
+    def __init__(self, stem):
+        self.f = {}
+        for part in ("profiles", "budget_uu", "budget_vv", "budget_ww", "budget_uv"):
+            self.f.update(np.load(f"{stem}_{part}.npz"))
         self.t, self.y, self.nu = self.f["t"], self.f["y"], 1 / float(self.f["Re_tau"])
-        n = max(2, round((self.t[-1] - self.t[0]) / BLOCK))
-        self.block = np.minimum(((self.t - self.t[0]) / (self.t[-1] - self.t[0] + 1e-9) * n).astype(int), n - 1)
-        self.n = n
+        self.span = self.t[-1] - self.t[0] + float(np.median(np.diff(self.t)))
+        U = self.f["U"].mean(0)
+        self.f["uu_all"] = self.f["uu"] + self.f["UU"] - 2 * U * self.f["U"] + U**2      # about the average over plane AND time (C2)
+        W = self.f["W"].mean(0)
+        self.f["ww_all"] = self.f["ww"] + self.f["WW"] - 2 * W * self.f["W"] + W**2
+        self.f["vv_all"] = self.f["vv"]                                                  # <v> is zero at every instant
+        self.clear = RowGuard("channel marks").check("plane", Re_tau=1 / self.nu, Re_b=float(self.f["Ub"].mean()) / self.nu) is True
 
     def at(self, name, yp):
         """[snapshot] values at one height, through a spline over the whole gap"""
@@ -31,24 +45,37 @@ class Run:
         y, v = np.r_[self.y, 2 - self.y[::-1]], np.concatenate([self.f[name], s * self.f[name][:, ::-1]], 1)
         return CubicSpline(y, v, axis=1)(min(yp * self.nu, 1.0))
 
-    def quantity(self, name):
-        """block averages of the raw quantity and the function that turns an average into what is quoted"""
+    def raw(self, name, over_time=False):
+        """the series in time of the averaged quantity, and the function that turns its average into what is quoted"""
         kind, _, h = name.partition("@")
         if kind == "bulk speed":
-            raw, g = self.f["Ub"], lambda x: x
-        elif kind in ("U", "-uv"):
-            raw, g = (self.at("U", float(h)) if kind == "U" else -self.at("uv", float(h))), lambda x: x
-        elif kind[:3] == "rms":
-            raw, g = self.at(kind[4] * 2, float(h)), lambda x: np.sqrt(np.maximum(x, 0))
-        else:                                                                    # production or loss of k, wall units
-            raw = 0.5 * self.nu * sum(self.at(f"{c}_{kind}", float(h)) for c in ("uu", "vv", "ww"))
-            g = lambda x: x  # noqa: E731
-        return np.array([raw[self.block == b].mean() for b in range(self.n)]), g
+            return self.f["Ub"], lambda x: x
+        if kind == "U":
+            return self.at("U", float(h)), lambda x: x
+        if kind == "-uv":
+            return -self.at("uv", float(h)), lambda x: x
+        if kind[:3] == "rms":
+            return self.at(kind[4] * 2 + ("_all" if over_time else ""), float(h)), lambda x: np.sqrt(np.maximum(x, 0))
+        return 0.5 * self.nu * sum(self.at(f"{c}_{kind}", float(h)) for c in ("uu", "vv", "ww")), lambda x: x      # of k, wall units
 
-    def value(self, name):
+    def half_width(self, x, t=None, span=None):
+        """95% half-width of the average of a series (C1)"""
+        t, span = self.t if t is None else t, self.span if span is None else span
+        out = {}
+        for size in (5.0, 10.0, 20.0):
+            n = int(span / size + 1e-6)
+            if n >= 4:
+                b = np.minimum(((t - t[0]) / span * n).astype(int), n - 1)
+                m = np.array([x[b == i].mean() for i in range(n)])
+                out[size] = student.ppf(0.975, n - 1) * m.std(ddof=1) / np.sqrt(n)
+        if not out:
+            return np.inf
+        return max(out.values()) * (2 if list(out) == [5.0] else 1)
+
+    def value(self, name, over_time=False):
         """value and 95% half-width"""
-        b, g = self.quantity(name)
-        m, half = b.mean(), student.ppf(0.975, self.n - 1) * b.std(ddof=1) / np.sqrt(self.n)
+        x, g = self.raw(name, over_time)
+        m, half = x.mean(), self.half_width(x)
         return float(g(m)), float(0.5 * (g(m + half) - g(m - half)))
 
 
@@ -97,57 +124,85 @@ def half_percent(x):
     return f"{np.ceil(2 * abs(x)) / 2:.1f}"
 
 
+def show(name, x, form, clear):
+    return form.format(x) if clear or name != "bulk speed" else "(row guard)".rjust(len(form.format(0.0)))
+
+
+def compare(A, F):
+    """[(name, difference in %, joint half-width in %)] of F against A"""
+    out = []
+    for n in names():
+        (a, ha), (b, hb) = A.value(n), F.value(n)
+        out.append((n, 100 * (b / a - 1), 100 * np.hypot(ha, hb) / abs(a)))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("a")
     p.add_argument("b")
     p.add_argument("--published")
+    p.add_argument("--finer")
     p.add_argument("--also", nargs="*", default=[])
     q = p.parse_args()
     A, B = Run(q.a), Run(q.b)
-    nu, w = A.nu, A.f["weight"]
-    print(f"A: t {A.t[0]:.2f} to {A.t[-1]:.2f}, {len(A.t)} snapshots, {A.n} blocks;  B: t {B.t[0]:.2f} to {B.t[-1]:.2f}, {len(B.t)} snapshots, {B.n} blocks")
-    Ub = A.quantity("bulk speed")[0]
-    m = A.n // 4
-    d = Ub[:m].mean() - Ub[m:].mean()
-    half = student.ppf(0.975, A.n - 2) * np.sqrt(Ub[:m].var(ddof=1) / m + Ub[m:].var(ddof=1) / (A.n - m)) if m > 1 else np.inf
-    print(f"settled: first quarter minus the rest, bulk speed {d:+.3f}, joint 95% interval +-{half:.3f}: {'yes' if abs(d) <= half else 'NO'}")
+    nu, w, words = A.nu, A.f["weight"], {}
+    for k, r in (("A", A), ("B", B)):
+        x, cut = r.f["Ub"], r.t < r.t[0] + r.span / 4
+        h = np.hypot(r.half_width(x[cut], r.t[cut], r.span / 4), r.half_width(x[~cut], r.t[~cut], 0.75 * r.span))
+        d = x[cut].mean() - x[~cut].mean()
+        print(f"{k}: t {r.t[0]:.2f} to {r.t[-1]:.2f}, {len(r.t)} snapshots; row guard on its bulk number: {'clear' if r.clear else 'NOT CLEAR'}; "
+              f"drift (first quarter minus the rest, bulk speed) {d:+.3f} +- {h:.3f}: {'too short to tell' if not np.isfinite(h) else 'none seen' if abs(d) <= h else 'DRIFTS'}")
 
     avg = {k: v.mean(0) for k, v in A.f.items() if np.ndim(v) and len(v) == len(A.t)}
     miss = np.abs(nu * avg["dU"] - avg["uv"] - (1 - A.y)).max()
-    print(f"M1 total stress against the straight line, largest miss {100 * miss:.2f}% of the wall stress (1%): {'PASS' if miss <= 0.01 else 'FAIL'}")
+    words["M1"] = "PASS" if miss <= 0.01 else "FAIL"
+    print(f"M1 total stress against the straight line, largest miss {100 * miss:.2f}% of the wall stress (1%): {words['M1']}")
     loss_mean, loss = w @ (nu * (A.f["dU"] ** 2).mean(0)), w @ sum(0.5 * avg[f"{c}_loss"] for c in ("uu", "vv", "ww"))
-    e = (loss_mean + loss) / Ub.mean() - 1
-    words = ["PASS" if abs(e) <= 0.01 else "FAIL"]
-    text = [f"work against losses {100 * e:+.2f}%"]
+    e = (loss_mean + loss) / A.f["Ub"].mean() - 1
+    each, text = [abs(e) <= 0.01], [f"work against losses {100 * e:+.2f}%"]
     for c in ("uu", "vv", "ww", "uv"):
         T = [avg[f"{c}_{x}"] for x in ("prod", "turb", "pdiff", "pstrain", "visc")] + [-avg[f"{c}_loss"]]
         r = np.sqrt(w @ sum(T) ** 2) / max(np.sqrt(w @ x**2) for x in T)
         text.append(f"{c} {100 * r:.2f}%")
-        words.append("PASS" if r <= 0.01 else "FAIL")
-    print(f"M2 {', '.join(text)} (1%): {joint(words)}")
+        each.append(r <= 0.01)
+    words["M2"] = "PASS" if all(each) else "FAIL"
+    print(f"M2 {', '.join(text)} (1%): {words['M2']}")
 
-    P = Published(q.published) if q.published else None
-    also = {x.split("=")[0]: Run(x.split("=")[1]) for x in q.also}
-    res3, res4, err = [], {}, []
-    print("\nquantity@y+     A          +-      B - A in %  +- in %   word" + "".join(f"   {k} - A in %" for k in also))
-    for n in names():
-        (a, ha), (b, hb) = A.value(n), B.value(n)
-        d, h = 100 * (b / a - 1), 100 * np.hypot(ha, hb) / abs(a)
-        res3.append((verdict(d, h, 2), abs(d)))
-        err.append(100 * ha / abs(a))
-        if P:
-            x = 100 * (a / P.value(n) - 1)
-            res4.setdefault(n.split("@")[0], []).append((verdict(x, 100 * ha / abs(a), 2), abs(x)))
-        print(f"{n:12s} {a:8.4f} {ha:8.4f}   {d:+8.2f}  {h:8.2f}   {res3[-1][0]:9s}" + "".join(f"   {100 * (r.value(n)[0] / a - 1):+8.2f}" for r in also.values()))
-    print(f"\nM3 two resolutions, 2%: {joint([x[0] for x in res3])}; largest {max(x[1] for x in res3):.2f}%, outside the line: "
-          + (", ".join(n for n, x in zip(names(), res3) if x[0] != "PASS") or "none"))
-    print(f"M6 95% half-widths in A, 2%: {'PASS' if max(err) <= 2 else 'not settled'}; largest {max(err):.2f}% ({names()[int(np.argmax(err))]})")
-    if P:
-        rows = [x for v in res4.values() for x in v]
-        print(f"M4 published case, 2%: {joint([x[0] for x in rows])}; differences rounded up to 0.5%: median {half_percent(np.median([x[1] for x in rows]))}, largest {half_percent(max(x[1] for x in rows))}")
-        for k, v in res4.items():
-            print(f"     {k:11s} {joint([x[0] for x in v]):9s}" + (f" largest {half_percent(max(x[1] for x in v))}" if len(v) > 1 else ""))
+    others = {"B": B, **({"finer": Run(q.finer)} if q.finer else {}), **{x.split("=")[0]: Run(x.split("=")[1]) for x in q.also}}
+    table = {k: compare(A, r) for k, r in others.items()}
+    print("\nDifference from A in %, with the joint 95% half-width; rms about the momentary plane average\nquantity@y+        A      +-  " + "".join(f"{k:>22s}" for k in others))
+    wide = {"A": [], "B": []}
+    for i, n in enumerate(names()):
+        a, ha = A.value(n)
+        b, hb = B.value(n)
+        wide["A"].append(100 * ha / abs(a))
+        wide["B"].append(100 * hb / abs(b))
+        print(f"{n:12s} {show(n, a, '{:8.4f}', A.clear)} {ha:7.4f}" + "".join(
+            f"{show(n, table[k][i][1], '{:+10.2f}', A.clear and r.clear)} +- {table[k][i][2]:4.2f}   " for k, r in others.items()))
+    v = [(n, verdict(d, h, 2), abs(d)) for n, d, h in table["B"]]
+    words["M3"] = joint([x[1] for x in v])
+    print(f"\nM3 two resolutions, A and B, 2%: {words['M3']}; largest {max(x[2] for x in v):.2f}%; not passed: "
+          + (", ".join(f"{n} {x}" for n, x, _ in v if x != "PASS") or "none"))
+    if q.finer:
+        words["finer"] = "PASS" if all(abs(d) + h <= 2 for _, d, h in table["finer"]) else "FAIL"
+        print(f"   finer run within 2% of A with its whole joint interval: {words['finer']}")
+    print("   so A is " + ("converged" if words["M3"] == "PASS" or words.get("finer") == "PASS" else "NOT CONVERGED"))
+    for k, x in wide.items():
+        words["M6 " + k] = "PASS" if max(x) <= 2 else "not settled"
+        print(f"M6 95% half-widths in {k}, 2%: {words['M6 ' + k]}; largest {max(x):.2f}% ({names()[int(np.argmax(x))]})")
+    if q.published:
+        P, rows = Published(q.published), []
+        for n in names():
+            a, ha = A.value(n, over_time=True)
+            rows.append((n, 100 * (a / P.value(n) - 1), 100 * ha / abs(a)))
+        v = [(n, verdict(d, h, 2), abs(d), h) for n, d, h in rows]
+        words["M4"] = joint([x[1] for x in v])
+        print(f"M4 published case, 2%, rms about the average over plane and time: {words['M4']}; median {half_percent(np.median([x[2] for x in v]))}, largest {half_percent(max(x[2] for x in v))}")
+        print("   size of each difference in % rounded up to 0.5 (no sign), +- its interval, by height:")
+        for kind in dict.fromkeys(n.split("@")[0] for n in names()):
+            r = [x for x in v if x[0].split("@")[0] == kind]
+            print(f"   {kind:11s}" + "".join(f" {half_percent(x[2])} +- {x[3]:.2f} {x[1]:9s}" for x in r) if A.clear or kind != "bulk speed" else f"   {kind}: withheld")
         for k, name in (("prod", "production"), ("loss", "dissipation")):
             v = []
             for h in YP:
@@ -156,7 +211,10 @@ def main():
                 a, ha = A.value(f"{k}@{h:g}")
                 x = 100 * (a / P.value(f"{k}@{h:g}") - 1)
                 v.append((verdict(x, 100 * ha / abs(a), 5), abs(x)))
-            print(f"M5 {name} of energy, 5%: {joint([x[0] for x in v])}; rounded up to 0.5%: median {half_percent(np.median([x[1] for x in v]))}, largest {half_percent(max(x[1] for x in v))}")
+            words["M5 " + name] = joint([x[0] for x in v])
+            print(f"M5 {name} of energy, 5%: {words['M5 ' + name]}; median {half_percent(np.median([x[1] for x in v]))}, largest {half_percent(max(x[1] for x in v))}")
+    stop = [k for k in ("M1", "M2", "M4") if words.get(k) == "FAIL"]
+    print("\nIn one line: " + ", ".join(f"{k} {v}" for k, v in words.items()) + (f".  {', '.join(stop)} failed: no team uses any run until the cause is found, repaired and judged" if stop else ""))
 
 
 if __name__ == "__main__":

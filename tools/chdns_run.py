@@ -93,9 +93,7 @@ def main():
             rows.append(dict(step=s.steps, offset=s.offset, U=s.U.copy(), waves=waves.read(), **s.summary()))
         if int(s.t / p.snap) > int(before / p.snap):
             s.save(p.out / f"snap_{int(s.t / p.snap):05d}.npz", single=True)
-            r = s.summary()
-            print(f"t {s.t:8.3f} step {s.steps:7d} Ub {r['Ub']:7.3f} k {r['k']:6.3f} eps {r['eps']:6.3f} walls {r['wall_low']:.3f} {r['wall_up']:.3f}"
-                  f" s/step {(time.time() - t0) / (s.steps - n0):.3f}", flush=True)
+            print(f"t {s.t:8.3f} step {s.steps:7d} s/step {(time.time() - t0) / (s.steps - n0):.3f}", flush=True)       # no flow numbers: plan, C3
         if time.time() - clock > 60 * p.save:
             keep()
             clock = time.time()

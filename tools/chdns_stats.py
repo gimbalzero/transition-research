@@ -2,8 +2,8 @@
 
     python tools/chdns_stats.py RUN_DIR OUT --t0 10 [--t1 40] [--every 1]
 
-Every snapshot is folded by the two mirrors of the flow (upper wall on lower, right on left).  Written: OUT_profiles.npz (each quantity
-[snapshot, height], so that anybody can make error bars), OUT_spectra.npz, OUT_pairs.npz.  Heights are y from the lower wall, in h.
+Every snapshot is folded by the two mirrors of the flow (upper wall on lower, right on left).  Written: OUT_profiles.npz and
+OUT_budget_uu, _vv, _ww, _uv.npz (each quantity [snapshot, height], so that anybody can make error bars), OUT_spectra.npz, OUT_pairs.npz.  Heights are y from the lower wall, in h.
 
 Budget of <u_i u_j> (fluctuations; every term from its own definition, the pressure from the flow, nothing by difference):
     rate = prod + turb + pdiff + pstrain + visc - loss
@@ -128,9 +128,9 @@ def main():
         s.load(f)
         u, du, pr, ut, P = r.fields()
         b = r.budgets(u, du, pr, ut, P)
-        _, U, dU, _ = s.mean()
+        _, U, dU, W = s.mean()
         row = {k: fold(v, FOLD[k[:2]]) for k, v in b.items()}
-        row.update(U=fold(U, 1), dU=fold(dU, -1), pp=fold(r.avg(pr, pr), 1), t=s.t,
+        row.update(U=fold(U, 1), dU=fold(dU, -1), W=fold(W, 1), UU=fold(U**2, 1), WW=fold(W**2, 1), pp=fold(r.avg(pr, pr), 1), t=s.t,
                    wall=0.5 * s.nu * (s.basis.at(np.array([-1.0, 1.0]))[4] @ s.U) @ np.array([1.0, -1.0]),
                    Ub=0.5 * s.basis.int_chi @ s.U)
         rows.append(row)
@@ -149,12 +149,15 @@ def main():
                 pairs += np.einsum("ilm,jlm->lmij", g, g.conj()) / (4 * len(files))
     y = 1 + s.y[:h]
     info = dict(Re_tau=1 / s.nu, y=y, weight=s.w[:h])
-    np.savez_compressed(p.out + "_profiles.npz", **info, **{k: np.array([x[k] for x in rows]).astype(np.float64 if np.ndim(rows[0][k]) == 0 else np.float32) for k in rows[0]})
+    pack = lambda keys: {k: np.array([x[k] for x in rows]).astype(np.float64 if np.ndim(rows[0][k]) == 0 else np.float32) for k in keys}  # noqa: E731
+    np.savez_compressed(p.out + "_profiles.npz", **info, **pack([k for k in rows[0] if not (k[:2] in IJ and "_" in k)]))
+    for c in IJ:                                                                 # one file per stress: each stays under 5 MB
+        np.savez_compressed(p.out + f"_budget_{c}.npz", **info, **pack([k for k in rows[0] if k.startswith(c + "_")]))
     at = np.unique(np.searchsorted(y, np.r_[np.array([0.5, 1, 2, 3, 5, 7, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 90, 105, 120, 135]) * s.nu, y[-1]]))
     at = np.clip(at, 0, h - 1)
     np.savez_compressed(p.out + "_spectra.npz", Re_tau=1 / s.nu, y=y[at], kx=s.kx, kz=s.kz[: s.Kz + 1], **{k: E[k][at].astype(np.float32) for k in E})
     np.savez_compressed(p.out + "_pairs.npz", Re_tau=1 / s.nu, y=1 + yc, kx=s.kx[: mx + 1], kz=s.kz[: mz + 1], R=pairs.astype(np.complex64))
-    print(f"{len(files)} snapshots, t {rows[0]['t']:.3f} to {rows[-1]['t']:.3f}: {p.out}_profiles, _spectra, _pairs")
+    print(f"{len(files)} snapshots, t {rows[0]['t']:.3f} to {rows[-1]['t']:.3f}: {p.out}_profiles, _budget_*, _spectra, _pairs")
 
 
 if __name__ == "__main__":
