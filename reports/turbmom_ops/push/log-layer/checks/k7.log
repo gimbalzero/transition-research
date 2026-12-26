@@ -214,3 +214,8 @@ G R G^H, cap on, t 1.5 age 0.5: (f1,f1) 0.929142-1.73472e-18j (f2,f2) 15.1705-2.
 G R G^H, cap on, t 1.5 age 1.0: (f1,f1) 0.218828-4.33681e-19j (f2,f2) 4.85262-2.77556e-17j (f3,f3) 0.0437804+8.47033e-22j (f5,f5) 0.398825+0j (f1,f3) 0.093393+0.00126984j (f2,f3) 0.182123+0.0324282j  trace/trace R 0.1321  taken so far 0.05153   [3509 s]
 G R G^H, cap on, t 1.5 age 2.0: (f1,f1) 0.0128919+0j (f2,f2) 0.307133-5.20417e-18j (f3,f3) 0.00322753-6.61744e-21j (f5,f5) 0.0192969+2.71051e-20j (f1,f3) 0.00637579+5.24597e-05j (f2,f3) 0.018889+0.0016856j  trace/trace R 0.0116  taken so far 0.05180   [3509 s]
 cap: problems without certificate 0   [3509 s]
+Y + Y^H, cap on, t 0.1: <f1> -0.6279708 <f2> -64.65348 <f3> 0.02727104 <f5> -5.01333   [4073 s]
+Y + Y^H, cap on, t 0.8: <f1> -2.102612 <f2> -70.65346 <f3> -0.4832376 <f5> -3.936029   [4073 s]
+Y + Y^H, cap on, t 1.5: <f1> -3.029941 <f2> -26.1724 <f3> -0.6487548 <f5> -0.7641531   [4073 s]
+peak memory 7.6 GB   [4073 s]
+# (a march with 8 steps on the fine net was stopped by hand for T3h's sake; its first lines are left out)
