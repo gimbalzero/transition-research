@@ -1,0 +1,29 @@
+set 1: dissipation/stirring 0.981 ok, kmax eta 1.51 ok
+set 3: dissipation/stirring 1.007 ok, kmax eta 2.00 ok
+resolution, answer 2.5-5                       ln f set 1 - set 3 = -0.006 [-0.031, +0.018] ok
+resolution, answer 5-8                         ln f set 1 - set 3 = +0.003 [-0.019, +0.026] ok
+resolution, answer 8-12.7                      ln f set 1 - set 3 = +0.020 [-0.007, +0.045] ok
+resolution, answer 16-                         ln f set 1 - set 3 = -0.030 [-0.059, -0.000] ok
+resolution, two-time average 2.5-5             ln f set 1 - set 3 = -0.004 [-0.038, +0.029] ok
+resolution, two-time average 5-8               ln f set 1 - set 3 = -0.014 [-0.043, +0.015] ok
+resolution, two-time average 8-12.7            ln f set 1 - set 3 = -0.023 [-0.063, +0.016] ok
+resolution, two-time average 16-               ln f set 1 - set 3 = -0.089 [-0.145, -0.035] ok
+resolution, trio L, partner much larger        ln f set 1 - set 3 = -0.033 [-0.130, +0.068] ok
+resolution, trio M, partner between            ln f set 1 - set 3 = -0.034 [-0.068, -0.001] ok
+resolution, trio E, like-sized                 ln f set 1 - set 3 = -0.032 [-0.060, -0.003] ok
+resolution, trio S, partners much smaller      ln f set 1 - set 3 = -0.059 [-0.132, +0.006] ok
+set 1 against set 3: resolved
+answer 2.5-5                         set 1 f 0.94: holds    set 2 missing   joint: none
+answer 5-8                           set 1 f 0.95: holds    set 2 missing   joint: none
+answer 8-12.7                        set 1 f 0.95: holds    set 2 missing   joint: none
+answer 16-                           set 1 f 0.82: fails too short   set 2 missing   joint: none
+two-time average 2.5-5               set 1 f 0.77: fails too short   set 2 missing   joint: none
+two-time average 5-8                 set 1 f 0.63: fails badly too short   set 2 missing   joint: none
+two-time average 8-12.7              set 1 f 0.45: fails badly too short   set 2 missing   joint: none
+two-time average 16-                 set 1 f 0.28: fails badly too short   set 2 missing   joint: none
+trio L, partner much larger          set 1 f 0.38: fails badly too short   set 2 missing   joint: none
+trio M, partner between              set 1 f 0.44: fails badly too short   set 2 missing   joint: none
+trio E, like-sized                   set 1 f 0.42: fails badly too short   set 2 missing   joint: none
+trio S, partners much smaller        set 1 f 0.38: fails badly too short   set 2 missing   joint: none
+D_L = ln f(E) - ln f(L): set 1 [+0.074, +0.161] undecided    joint: none
+D_S = ln f(E) - ln f(S): set 1 [+0.074, +0.165] undecided    joint: none
