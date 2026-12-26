@@ -186,6 +186,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | at work |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | at work |
+| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
 | **Severine** | judge: does the cap keep a memory alive | neutral | | done |
 | **Rosmarin** | runner: form 1c in real time with full memory, RT6 | long runs | strict about what was checked | at work |
