@@ -1,0 +1,68 @@
+"""Three swirls, free at age^3, in steady forced flow. One closed trio k1+k2+k3=0, held frozen by f = P(u.grad u) - nu lap u.
+J made-up amplitude sets, all of one energy <u.u>=3. Law +-: set j, sign sg=+-1 (u or -u), random turn Q; weight 1 + s( w_e +- sg m_j:S ).
+sg m_j is odd in u, so <uu>, two-time <uu>, <f f>'s even part and the round memory don't see it. Asked of m_j: orientation mean of f_k u_k^H
+(whole 2x2 tensor, all four covariant numbers, all three waves) vanishes. Then <fu>, <ff>, the exchange X agree in both laws."""
+from rcore import *
+rng=np.random.default_rng(7); J=8
+b=np.array([[1.,0,0],[-.3,1.1,0]]); offs=[(1,0),(0,1),(-1,-1)]; ks=[np.array(o)@b for o in offs]
+def pr(k): return np.eye(3)-np.outer(k,k)/(k@k)
+def flow():
+    w={}
+    for o,k in zip(offs,ks):
+        z=pr(k)@(rng.normal(size=3)+1j*rng.normal(size=3)); w[o]=z; w[tuple(-np.array(o))]=z.conj()
+    s=np.sqrt(3/sum((abs(v)**2).sum() for v in w.values())); return {o:v*s for o,v in w.items()}
+fl=[flow() for _ in range(J)]
+def force(w,nu=NU):                                  # all waves of f
+    f={}
+    for a,v in w.items():
+        for c,z in w.items():
+            K=tuple(np.add(a,c)); kk=np.array(K)@b
+            if any(K): f[K]=f.get(K,0)+1j*(v@(np.array(c)@b))*(pr(kk)@z)
+    for a,v in w.items(): kk=np.array(a)@b; f[a]=f.get(a,0)+nu*(kk@kk)*v
+    return f
+eps=np.zeros((3,3,3)); eps[0,1,2]=eps[1,2,0]=eps[2,0,1]=1; eps[0,2,1]=eps[2,1,0]=eps[1,0,2]=-1
+tr0=[np.diag([1,-1,0.])/2**.5,np.diag([1,1,-2.])/6**.5]+[(lambda M:(M+M.T)/2**.5)(np.eye(3)[[i]].T@np.eye(3)[[j]]) for i,j in ((0,1),(0,2),(1,2))]
+def covs(Y,k,m):                                     # the four l=2 numbers of a tensor Y across k against m
+    n=k/np.linalg.norm(k);P=pr(k);E=np.einsum('abc,c->ab',eps,n);M=P@m@P;M=M-P*np.trace(M)/2; q=n@m@n
+    return [np.trace(Y)*q,np.sum(Y*E)*q,np.sum(Y*M),np.sum(Y*(E@M))]
+rows=[]
+for w in fl:
+    f=force(w)
+    odd={o:(np.outer(f[o],w[o].conj())-np.outer(force({a:-v for a,v in w.items()})[o],-w[o].conj()))/2 for o in offs}   # odd part of <f u^H>
+    for m in tr0: rows.append(sum((covs(odd[o],k,m) for o,k in zip(offs,ks)),[]))
+A=np.array(rows).T; A=np.r_[A.real,A.imag]; sv=np.linalg.svd(A)[1]; rank=(sv>1e-10*sv[0]).sum(); Z=np.linalg.svd(A)[2][rank:]
+print("unknown weights",A.shape[1],"conditions",A.shape[0],"rank",rank,"free",len(Z))
+def allG(N,nt,nmu,nph,T,mode):
+    e,W=sphere(nmu,nph); Go=np.zeros((J,5,2),object); G0=0; ev=[];od=[]
+    me=sum(np.outer(k,k)/(k@k) for k in ks); me=me-np.eye(3)*np.trace(me)/3; me/=np.linalg.norm(me); E=0
+    for w in fl:
+        g=[]
+        for sg in (1,-1):
+            K=Kick(b,{o:sg*v for o,v in w.items()},e,N); g.append(K.coef(nt) if mode=="c" else K.run(T,nt))
+        G0=G0+np.einsum('d,tdii->t',W,g[0]+g[1]).real/4/J; E=E+U((g[0]+g[1])/2,me,e,W)/J
+        od+=[U((g[0]-g[1])/2,m,e,W)/J for m in tr0]
+    return G0,E,np.array(od)
+c0,cE,cO=allG(5,4,10,14,0,"c"); c3=np.tensordot(Z,cO,1)            # free laws x (U1,U2) x order
+print("odd part, free laws: largest age^1,2,3,4 coefficient",[f"{np.abs(c3[:,:,n]).max():.1e}" for n in (1,2,3,4)]); print("round coefficients",c0.round(4))
+c3b=np.tensordot(Z,allG(4,4,14,20,0,"c")[2],1); print("age^3, second set of directions: largest change %.1e"%np.abs(c3b[:,:,3]-c3[:,:,3]).max())
+T=1.5
+z=None
+for N,nt,nmu,nph in ((4,15,6,10),(5,20,8,12)):
+    t=np.linspace(0,T,nt+1); G0,E,O=allG(N,nt,nmu,nph,T,"r"); F=np.tensordot(Z,O,1)
+    if z is None:                                                   # one law, chosen once: strongest at G0=.45, then |m_j| <= |m_e| = 1
+        i=np.argmax(G0<.45); z=np.linalg.svd(tint(t,F)[:,:,i])[0][:,0]; m=(z@Z).reshape(J,5); z=z/np.linalg.norm(m,axis=1).max(); m=(z@Z).reshape(J,5)
+        print("condition residual",np.abs(A@m.ravel()).max(),"; age^3 coefficient (U1,U2) of this law:",(z@c3.reshape(len(Z),-1)).reshape(2,-1)[:,3].round(4)," even part age^2:",cE[:,2].round(4))
+    D=np.tensordot(z,F,1); print("grid",N,nt,nmu,nph)
+    for r in readings(t,G0,E+D,E-D): print("    G0=%s age %s  law + %s  law - %s  distance %s"%r if r[1] else "    not reached")
+# the two laws' pair averages (by turns): <ff>, <fu>, <uu>, contracted with covs
+tot={}
+for name in ("uu","ff","fu"):
+    v=0;V=0
+    for j,w in enumerate(fl):
+        mj=sum(m[j,i]*tr0[i] for i in range(5))
+        for sg in (1,-1):
+            u={o:sg*x for o,x in w.items()}; f=force(u); a,c={"uu":(u,u),"ff":(f,f),"fu":(f,u)}[name]
+            for o in set(a)&set(c):
+                kk=np.array(o)@b; q=np.array(covs(np.outer(a[o],c[o].conj()),kk,sg*mj));
+                tot.setdefault((name,o),[0,0]); tot[(name,o)][0]=tot[(name,o)][0]+q; tot[(name,o)][1]+=np.abs(q).sum()
+    print("difference of",name,"between the laws, over size of its parts: %.1e"%max(np.abs(x[0]).max()/max(x[1],1e-30) for kk,x in tot.items() if kk[0]==name))
