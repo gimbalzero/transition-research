@@ -1,0 +1,16 @@
+refused in S1:
+  start_20_10: ended by ValueError: cannot convert float NaN to integer, at t = 0.44
+  start: Re_tau 20, strength 10: blew up on the way
+  WORD S1: row guard 'no such flow'; nothing of it is given
+  (a) ended: guard, not held (in S1)
+ the same command again, guard no longer refusing:
+  (a) ended: guard, not held (in S1); not solved again
+  solves asked for: 0
+refused in S2, after a good S1:
+  WORD S1: converged
+  WORD S2_from_t2: row guard 'near a row'; nothing of it is given
+  (a) ended: guard, not held (in S2_from_t2)
+ the same command again, guard no longer refusing:
+  (a) ended: guard, not held (in S2_from_t2); not solved again
+  solves asked for: 0
+condition 6: a refusal ends (a) as 'guard', and stands

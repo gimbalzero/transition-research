@@ -92,7 +92,7 @@ Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench
 | 3 | `HARD` = 5, 1 - 1e-6 in `certified`, at t = 4 and at S1's state; `raised`, count printed |
 | 4 | end of `part_a`: `evaluate` and `measure`, `cap_tight`, births whole, border the smaller of 1e-8 and a hundredth of the weakest |
 | 5 | first six lines of the search log; G2; balance checks with `cap_block`, weakest 1e-4, 1e-6, 1e-10 |
-| 6 | seed 2 in `shaken`; `NO_NEW_Q`, `STOP`; a refusal in S1 to S4 ends (a) |
+| 6 | seed 2 in `shaken`; `NO_NEW_Q`, `STOP`; a refusal in S1 to S4 ends (a) as "guard, not held" and is kept: the same command doesn't solve it again (`validation/turbmom_v2_bench_factor_refusal.log`). *Missing in 2985d5d2, found by Fitzwilliam* |
 | 7 | `word`: residuals, own size, other lines, reason; r/r_max by block in `report` |
 | 8 | the choice is written on this page before `b-near`; `lines_of` refuses a run that isn't clear, didn't count, ended before t = 5 or has <uv> under 10% |
 | 9 | `near`: the run's own births, even steps and last age; `dear` |
@@ -101,7 +101,9 @@ Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench
 **Choices the plan leaves open, made before any start; say no to any of them now:**
  - *"Blew up on the way"*: a real-time start whose numbers stop being finite or whose energy passes 1e4 has no state; next q. On the small case with q = 10 at Re_tau 20 this happened within the first steps: step 0.04 is coarse for strong stirring, so the strongest q may fail for the step's sake and not the flow's.
  - A start whose first evaluation in factors has an uncertified map: next q, named.
- - Balance steps are printed while a search runs (step number and size only); everything else after the guard is clear.
+ - While a search runs only the number of its steps is printed; everything else after the guard is clear. *(2985d5d2 printed the size of the balance too.)*
+ - The kind of error behind "blew up" is printed, an error of another kind ends the program, and the strengths that blew up are named at the end of (a).
+ - (b): only an ended run counts as a start. That is narrower than condition 8, which allows RT6 at t = 5 still running: a run's word and guard line come only at its end, and by Ada's rule of 12:33 UTC a run without both has "no answer".
 
 **The road tried on C7's flow** (Re_tau 20, 12 modes, "hard" lowered to 1, `run_logs/factor_road.log`): every stage runs, S1 to S4 within their lines, 5 minutes. **That is a test of the driver, not of the search on a hard state:** two motions cut.
 

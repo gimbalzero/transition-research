@@ -58,6 +58,13 @@ def guarded(ch, name, folder, solve):
     """solve() -> U, rest.  Returns 'clear', 'near a row' or 'no such flow', and rest only if clear.  The guard's own text goes to the closed file"""
     closed, Re = open(folder / f"{name}_guard.closed", "a"), 1 / ch.nu
     guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
+
+    def shut():                                                          # also after a stop: what became of the solve is said, and the guard is closed
+        try:
+            guard.close(dropped="state dropped, nothing of it given")
+        except (NearRow, Incomplete) as y:
+            print("at close:", type(y).__name__, file=closed, flush=True)
+            guard.close = lambda *a, **k: None
     try:
         with guard.solve("plane", Re_tau=Re) as c:
             U, rest = solve()
@@ -65,12 +72,17 @@ def guarded(ch, name, folder, solve):
         guard.close()
         return "clear", rest
     except NearRow:
+        shut()
         return "near a row", None
     except Incomplete as x:
         print(x, file=closed, flush=True)
+        shut()
         if "no such flow" not in str(x):
             raise RuntimeError(f"{name}: the row guard could not compare; see the closed file") from None
         return "no such flow", None
+    except BaseException:
+        shut()
+        raise
 
 
 def report(name, o):
@@ -83,13 +95,16 @@ def report(name, o):
 
 
 def newton(ch, name, folder, U, A, Q, ages, point, pool):
-    """one search, saved after every step; its steps are printed when the guard is clear, only their number before"""
-    path, mark, told = folder / f"{name}.state", fingerprint(ch), folder / f"{name}_steps.closed"
+    """one search, saved after every step; its steps are printed when the guard is clear, before that only their number"""
+    path, mark, told, refused = folder / f"{name}.state", fingerprint(ch), folder / f"{name}_steps.closed", folder / f"{name}.refused"
+    if refused.exists():                                                 # a refusal stands: the same command never solves it again
+        say(f"WORD {name}: row guard '{refused.read_text()}', said before; not solved again")
+        return refused.read_text(), None
 
     def tell(t):
         with open(told, "a") as f:
             f.write("  " + t + "\n")
-        say(f"{name}: {t.split('  own size')[0].split('  length')[0]}")
+        say(f"{name}: {t.split('  balance')[0]}")                          # the step's number only
     n = FN.Newton(ch, B.ages(*ages), Q, pool=pool, tell=tell)
     n.POINT = point
     st = load(path, ch) if path.exists() else None
@@ -99,6 +114,7 @@ def newton(ch, name, folder, U, A, Q, ages, point, pool):
         return u, (u, a, o)
     how, got = guarded(ch, name, folder, solve)
     if how != "clear":
+        refused.write_text(how)
         path.unlink(missing_ok=True)                                     # the state is dropped, nobody carries it on
         say(f"WORD {name}: row guard '{how}'; nothing of it is given")
         return how, None
@@ -155,7 +171,10 @@ def begin(Re, q, folder, pool):
                 return r.m.U, (r.m.U, r.m.R, r.bad)
             try:
                 how, got = guarded(ch, name, folder, solve)
-            except (NoState, np.linalg.LinAlgError, ValueError):        # ValueError: a matrix exponential of numbers that aren't finite
+            except (NoState, np.linalg.LinAlgError, ValueError) as x:   # ValueError: a matrix exponential of numbers that aren't finite
+                if isinstance(x, ValueError) and "NaN" not in str(x) and "infinity" not in str(x).lower() and "infs" not in str(x):
+                    raise                                                # another fault: the program ends with it
+                say(f"{name}: ended by {type(x).__name__}{': ' + str(x) if str(x) else ': energy above 1e4 or not finite'}, at t = {r.m.t:.2f}")
                 path.unlink(missing_ok=True)
                 return "blew up on the way", None
             if how != "clear":
@@ -170,7 +189,14 @@ def begin(Re, q, folder, pool):
     return "clear", out
 
 
+def ended(folder):
+    """a guard refusal after the hard state was chosen ends (a) for good (condition 6)"""
+    return sorted(folder.glob("S*.refused"))
+
+
 def part_a(folder, pool):
+    if ended(folder):
+        return say(f"(a) ended: guard, not held (in {ended(folder)[0].stem}); not solved again")
     log, chosen = folder / "ladder.pkl", None
     ladder = pickle.loads(log.read_bytes()) if log.exists() else {}
     for Re, q in LADDER:
@@ -213,14 +239,14 @@ def part_a(folder, pool):
             out[name] = got
         return out[name][2]["word"].startswith("converged")
     if not run("S1", states[1]):
-        return say("(a) DOESN'T HOLD: S1 didn't converge, or row guard")
+        return say("(a) ended: guard, not held (in S1)" if ended(folder) else "(a) DOESN'T HOLD: S1 didn't converge")
     one, cut = out["S1"], out["S1"][2]["m"]["cut"]
     say("S1: %s; at the state found at most %d motions of one block are cut at an age%s" % (one[2]["word"], cut, "" if cut >= HARD else ": (a) DIDN'T TEST A HARD STATE"))
     ok = cut >= HARD
     for name, start, ages, limit in (("S2_from_t2", states[0], AGES, 1e-3), ("S2_shaken", (one[0], shaken(one[1], 0.1)), AGES, 1e-3), ("S3_last_20", one[:2], (0.01, 1.15, 20), 0.02), ("S3_ratio_107", one[:2], (0.005, 1.07, 10), 0.02)):
         good = run(name, start, ages)
         if name not in out:
-            return say(f"(a) DOESN'T HOLD: row guard in {name}")
+            return say(f"(a) ended: guard, not held (in {name})")
         d = off(ch, out[name], one)
         say("%s: %s; off S1: energy %.1e, largest <uv> %.1e, mean flow %.1e; line %.0e: %s" % (name, out[name][2]["word"], *d, limit, "within" if good and max(d) <= limit else "MISSES"))
         ok &= good and max(d) <= limit
@@ -233,10 +259,12 @@ def part_a(folder, pool):
         return one[0], Go.Run(ch, memory, s, {}, Q).measure(B.evaluate(ch, memory, one[0], R, s), ch.linear(one[0]), one[0], R)
     how, m = guarded(ch, "S4", folder, other)
     if how != "clear":
-        return say("(a) DOESN'T HOLD: row guard in S4")
+        (folder / "S4.refused").write_text(how)
+        return say("(a) ended: guard, not held (in S4)")
     good = m["uncertified"] == 0 and m["rate"] <= 1e-3 and m["budget"] <= 5e-4
     say("S4: the present program at S1's state, border %.0e: rate %.1e (line 1e-3), work against loss %.1e%% (line 0.05%%), maps without certificate %d: %s" % (border, m["rate"], 100 * m["budget"], m["uncertified"], "within" if good else "MISSES"))
     say("(a) %s by the program's reading; somebody else reads S1 to S4 against their lines" % ("HOLDS" if ok and good else "DOESN'T HOLD"))
+    say("how the list went: " + "; ".join(f"Re_tau {a} strength {b:g}: {c}" for (a, b), c in ladder.items()))
 
 
 # ---- part (b)
@@ -253,6 +281,8 @@ def real_state(run, folder, ch):
 
 
 def near(run, folder, pool):
+    if (folder / f"near_{run}.refused").exists():
+        return say(f"{run}: row guard, said before; not evaluated again")
     ch = wall()
     st = real_state(run, folder, ch)
     dt = st["track"][1][0] - st["track"][0][0]
@@ -265,6 +295,8 @@ def near(run, folder, pool):
     if how == "clear":
         (folder / f"near_{run}_figure.closed").write_text(f"{far}\n")
         save(folder / f"near_{run}.ok", far <= 0.2)
+    else:
+        (folder / f"near_{run}.refused").write_text(how)
     say(f"{run}: exchange with a constant past against the run's own: " + ("over 20%: (b) ends" if how == "clear" and far > 0.2 else "not over 20%" if how == "clear" else f"row guard '{how}'"))
 
 
@@ -283,6 +315,8 @@ def dear(ch, U, A, ages, pool):
 def wall_search(run, folder, pool, second=False):
     name, ages = (f"W2_{run}_last_20", (0.01, 1.15, 20)) if second else (f"W1_{run}", AGES)
     ch = wall()
+    if (folder / f"{name}.refused").exists():
+        return say(f"WORD {name}: row guard, said before; not solved again")
     if not (folder / f"{name}.state").exists():
         if time.time() > NO_WALL:
             return say(f"WORD {name}: not started, after 02:00 UTC")

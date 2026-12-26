@@ -113,3 +113,97 @@ ALLDONE
   energy 0.553455 largest <uv> 0.07754  most motions cut 7
   smallest r/r_max by block: 4e-10 4e-09 9e-11 5e-10 1e-08 1e-10 3e-09 9e-09 8e-10 3e-09 1e-10 1e-10 3e-10 1e-10 1e-09 2e-08
 17:30:56 no second search: the first didn't converge
+
+# 3. part (a)'s road again with the driver changed for condition 6, stopped twice (100 s, 290 s); then factor_road_compare.py.txt against the first uninterrupted run
+17:40:58 start: Re_tau 20, strength 10
+17:41:01 start_20_10: ended by ValueError: cannot convert float NaN to integer, at t = 0.44
+17:41:01 start: Re_tau 20, strength 10: blew up on the way
+17:41:01 start: Re_tau 20, strength 2.5
+17:42:00 start_20_2.5: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+17:44:34 start_20_2.5: t = 4, row guard clear, maps without certificate on the way 0, averages raised 0
+17:44:35 start: at t = 4 at most 2 motions of one block cut at an age
+17:44:35 start: Re_tau 20, strength 2.5: hard
+17:44:35 start_20_2.5: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+17:44:35 start_20_2.5: t = 4, row guard clear, maps without certificate on the way 0, averages raised 0
+17:44:40 S1: step  1
+17:44:43 S1: step  2
+17:44:46 S1: step  3
+17:44:49 S1: step  4
+17:44:54 S1: step  5
+17:44:58 S1: step  6
+  step  1  balance 4.67e+01 -> 2.82e+01  length 1.000  directions  4, left 9e-02, moved 5e-01  own size 9.2e+01 in block (1, 5)  rate 1.6e-01 budget 2.9e+00% own momentum 1.2e-01  weakest motion 2e-06  most cut 2
+  step  2  balance 2.82e+01 -> 1.00e+01  length 1.000  directions  3, left 5e-02, moved 1e-01  own size 3.8e+01 in block (1, 5)  rate 1.7e-02 budget 8.2e-01% own momentum 8.7e-03  weakest motion 1e-06  most cut 2
+  step  3  balance 1.00e+01 -> 1.87e+00  length 1.000  directions  2, left 8e-02, moved 1e-02  own size 7.8e+00 in block (1, 5)  rate 7.6e-03 budget 1.8e-01% own momentum 6.7e-03  weakest motion 1e-06  most cut 2
+  step  4  balance 1.87e+00 -> 1.50e-01  length 1.000  directions  3, left 7e-02, moved 6e-03  own size 4.1e-01 in block (1, 5)  rate 3.1e-03 budget 1.6e-02% own momentum 1.8e-03  weakest motion 1e-06  most cut 2
+  step  5  balance 1.50e-01 -> 6.47e-03  length 1.000  directions  5, left 4e-02, moved 1e-03  own size 1.5e-02 in block (1, 5)  rate 6.5e-05 budget 1.1e-04% own momentum 8.7e-05  weakest motion 1e-06  most cut 2
+  step  6  balance 6.47e-03 -> 5.75e-04  length 1.000  directions  3, left 9e-02, moved 8e-05  own size 1.2e-03 in block (1, 8)  rate 1.9e-05 budget 8.6e-05% own momentum 2.3e-05  weakest motion 1e-06  most cut 2
+17:44:58 WORD S1: converged; steps 6, directions 20, trials given up for an uncertified cap 0
+  rate 1.9e-05 budget 8.6e-05% own momentum 2.3e-05 point by point 1.9e-02 (floor 1.9e-02)  largest own-size balance 1.2e-03 in block (1, 8)  all lines met: True
+  energy 16.756111 largest <uv> 0.47958  most motions cut 2
+  smallest r/r_max by block: 2e-06 2e-06 1e-05 1e-05 6e-06 1e-05 1e-05 7e-06 1e-06 1e-06 5e-06 4e-06 2e-06 4e-06 3e-06 2e-06
+17:44:58 S1: converged; at the state found at most 2 motions of one block are cut at an age
+17:45:04 S2_from_t2: step  1
+17:45:08 S2_from_t2: step  2
+17:45:11 S2_from_t2: step  3
+17:45:14 S2_from_t2: step  4
+17:45:18 S2_from_t2: step  5
+17:45:23 S2_from_t2: step  6
+17:45:28 S2_from_t2: step  7
+  step  1  balance 4.62e+01 -> 4.11e+01  length 0.705  directions  6, left 5e-02, moved 5e-01  own size 1.2e+02 in block (1, 5)  rate 1.5e-01 budget 1.1e+01% own momentum 1.0e+00  weakest motion 3e-06  most cut 2
+  step  2  balance 4.11e+01 -> 2.17e+01  length 1.000  directions  3, left 8e-02, moved 4e-01  own size 8.0e+01 in block (1, 5)  rate 7.2e-02 budget 2.9e+00% own momentum 1.0e-01  weakest motion 2e-06  most cut 2
+  step  3  balance 2.17e+01 -> 7.82e+00  length 1.000  directions  2, left 9e-02, moved 2e-02  own size 3.6e+01 in block (1, 5)  rate 2.2e-02 budget 7.3e-01% own momentum 2.2e-02  weakest motion 1e-06  most cut 2
+  step  4  balance 7.82e+00 -> 1.42e+00  length 1.000  directions  3, left 6e-02, moved 7e-02  own size 7.9e+00 in block (1, 5)  rate 1.4e-02 budget 6.3e-02% own momentum 2.1e-02  weakest motion 1e-06  most cut 2
+  step  5  balance 1.42e+00 -> 1.36e-01  length 1.000  directions  4, left 9e-02, moved 3e-02  own size 3.4e-01 in block (1, 7)  rate 2.6e-03 budget 2.3e-02% own momentum 1.4e-03  weakest motion 1e-06  most cut 2
+  step  6  balance 1.36e-01 -> 2.35e-03  length 1.000  directions  5, left 2e-02, moved 1e-03  own size 5.5e-03 in block (0, 8)  rate 5.2e-05 budget 4.6e-04% own momentum 3.4e-05  weakest motion 1e-06  most cut 2
+  step  7  balance 2.35e-03 -> 2.04e-04  length 1.000  directions  5, left 9e-02, moved 6e-05  own size 4.8e-04 in block (1, 6)  rate 3.4e-06 budget 4.3e-06% own momentum 3.0e-06  weakest motion 1e-06  most cut 2
+17:45:28 WORD S2_from_t2: converged; steps 7, directions 28, trials given up for an uncertified cap 0
+  rate 3.4e-06 budget 4.3e-06% own momentum 3.0e-06 point by point 1.9e-02 (floor 1.9e-02)  largest own-size balance 4.8e-04 in block (1, 6)  all lines met: True
+  energy 16.756112 largest <uv> 0.47959  most motions cut 2
+  smallest r/r_max by block: 2e-06 2e-06 1e-05 1e-05 6e-06 1e-05 1e-05 7e-06 1e-06 1e-06 5e-06 4e-06 2e-06 4e-06 3e-06 2e-06
+17:45:28 S2_from_t2: converged; off S1: energy 7.6e-08, largest <uv> 2.1e-05, mean flow 4.5e-06; line 1e-03: within
+17:45:31 S2_shaken: step  1
+17:45:37 S2_shaken: step  2
+17:45:41 S2_shaken: step  3
+17:45:47 S2_shaken: step  4
+  step  1  balance 5.55e+00 -> 3.72e-01  length 1.000  directions  2, left 5e-02, moved 7e-04  own size 9.2e-01 in block (1, 5)  rate 8.0e-03 budget 1.1e-01% own momentum 9.7e-04  weakest motion 1e-06  most cut 2
+  step  2  balance 3.72e-01 -> 2.44e-02  length 1.000  directions  6, left 7e-02, moved 2e-03  own size 6.2e-02 in block (1, 2)  rate 7.3e-04 budget 3.6e-03% own momentum 1.2e-03  weakest motion 1e-06  most cut 2
+  step  3  balance 2.44e-02 -> 2.08e-03  length 1.000  directions  4, left 9e-02, moved 2e-03  own size 4.1e-03 in block (1, 6)  rate 4.4e-05 budget 8.8e-04% own momentum 8.0e-06  weakest motion 1e-06  most cut 2
+  step  4  balance 2.08e-03 -> 1.63e-04  length 1.000  directions  6, left 8e-02, moved 7e-06  own size 4.4e-04 in block (1, 7)  rate 3.1e-06 budget 1.7e-05% own momentum 5.1e-06  weakest motion 1e-06  most cut 2
+17:45:47 WORD S2_shaken: converged; steps 4, directions 18, trials given up for an uncertified cap 0
+  rate 3.1e-06 budget 1.7e-05% own momentum 5.1e-06 point by point 1.9e-02 (floor 1.9e-02)  largest own-size balance 4.4e-04 in block (1, 7)  all lines met: True
+  energy 16.756112 largest <uv> 0.47959  most motions cut 2
+  smallest r/r_max by block: 2e-06 2e-06 1e-05 1e-05 6e-06 1e-05 1e-05 7e-06 1e-06 1e-06 5e-06 4e-06 2e-06 4e-06 3e-06 2e-06
+17:45:47 S2_shaken: converged; off S1: energy 1.1e-07, largest <uv> 2.2e-05, mean flow 5.4e-06; line 1e-03: within
+17:45:53 start_20_2.5: t = 2, row guard clear, maps without certificate on the way 0, averages raised 0
+17:45:53 start_20_2.5: t = 4, row guard clear, maps without certificate on the way 0, averages raised 0
+17:45:53 S1: converged; at the state found at most 2 motions of one block are cut at an age
+17:45:53 S2_from_t2: converged; off S1: energy 7.6e-08, largest <uv> 2.1e-05, mean flow 4.5e-06; line 1e-03: within
+17:45:53 S2_shaken: converged; off S1: energy 1.1e-07, largest <uv> 2.2e-05, mean flow 5.4e-06; line 1e-03: within
+17:46:01 S3_last_20: step  1
+  step  1  balance 5.75e-04 -> 2.54e-05  length 1.000  directions  6, left 4e-02, moved 3e-05  own size 8.5e-05 in block (1, 5)  rate 1.9e-07 budget 9.6e-07% own momentum 1.4e-07  weakest motion 1e-06  most cut 2
+17:46:01 WORD S3_last_20: converged; steps 1, directions 6, trials given up for an uncertified cap 0
+  rate 1.9e-07 budget 9.6e-07% own momentum 1.4e-07 point by point 1.9e-02 (floor 1.9e-02)  largest own-size balance 8.5e-05 in block (1, 5)  all lines met: True
+  energy 16.756111 largest <uv> 0.47959  most motions cut 2
+  smallest r/r_max by block: 2e-06 2e-06 1e-05 1e-05 6e-06 1e-05 1e-05 7e-06 1e-06 1e-06 5e-06 4e-06 2e-06 4e-06 3e-06 2e-06
+17:46:01 S3_last_20: converged; off S1: energy 4.7e-08, largest <uv> 2.6e-05, mean flow 5.6e-06; line 2e-02: within
+17:46:06 S3_ratio_107: step  1
+17:46:13 S3_ratio_107: step  2
+17:46:24 S3_ratio_107: step  3
+  step  1  balance 7.95e+00 -> 5.09e-01  length 1.000  directions  1, left 3e-02, moved 8e-04  own size 1.8e+00 in block (1, 6)  rate 2.3e-03 budget 3.7e-02% own momentum 5.5e-04  weakest motion 9e-07  most cut 2
+  step  2  balance 5.09e-01 -> 3.64e-02  length 1.000  directions  3, left 7e-02, moved 1e-03  own size 8.3e-02 in block (1, 6)  rate 5.6e-04 budget 8.2e-03% own momentum 3.3e-04  weakest motion 9e-07  most cut 2
+  step  3  balance 3.64e-02 -> 2.75e-03  length 1.000  directions  6, left 8e-02, moved 6e-04  own size 5.8e-03 in block (1, 5)  rate 6.7e-05 budget 8.9e-04% own momentum 6.8e-05  weakest motion 9e-07  most cut 2
+17:46:24 WORD S3_ratio_107: converged; steps 3, directions 10, trials given up for an uncertified cap 0
+  rate 6.7e-05 budget 8.9e-04% own momentum 6.8e-05 point by point 1.9e-02 (floor 1.9e-02)  largest own-size balance 5.8e-03 in block (1, 5)  all lines met: True
+  energy 16.776046 largest <uv> 0.47968  most motions cut 2
+  smallest r/r_max by block: 2e-06 2e-06 1e-05 9e-06 5e-06 1e-05 1e-05 6e-06 9e-07 9e-07 4e-06 3e-06 2e-06 3e-06 3e-06 2e-06
+17:46:24 S3_ratio_107: converged; off S1: energy 1.2e-03, largest <uv> 2.1e-04, mean flow 4.3e-04; line 2e-02: within
+17:46:25 S4: the present program at S1's state, border 1e-08: rate 1.9e-05 (line 1e-3), work against loss 8.6e-05% (line 0.05%), maps without certificate 0: within
+17:46:25 (a) HOLDS by the program's reading; somebody else reads S1 to S4 against their lines
+17:46:25 how the list went: Re_tau 20 strength 10: blew up on the way; Re_tau 20 strength 2.5: hard
+S1.found True
+S2_from_t2.found True
+S2_shaken.found True
+S3_last_20.found True
+S3_ratio_107.found True
+start_20_2.5_t2.found True
+start_20_2.5_t4.found True
