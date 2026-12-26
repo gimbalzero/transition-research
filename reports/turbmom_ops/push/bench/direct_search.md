@@ -1,4 +1,6 @@
 # A direct search for a steady state from a real-time state: on paper only (Emmeline, 26 December, 14:15 UTC)
+> **Judge: FROZEN WITH CONDITIONS** (Sidonie, `judge/push_direct_search_gate.md`, on 99b1abf7; branch `claude/upbeat-ptolemy-prz23u`). Conditions 1 to 9 stand below word for word and replace what they name.
+> **CHECKS (i) AND (ii) OF CONDITION 7 MISS (15:55 UTC). So: no search. Nothing has touched a state of Re_tau 150.** What was found is in "Second build" below.
 **Second version, 14:35 UTC, with Fitzwilliam's additions** (`push/fast-sum/follow/from_a_late_state.md`, 84c06224 on `claude/push-fast-sum`), marked (F). **Nothing is built or run; no word of a run is used here.** It applies only if RT6 counts and ends with swirls alive. If it doesn't, this page is void.
 
 **Question.** Does form 1c's steady equation (bench.md, E1 to E3) have a solution with swirls near the state RT6 ends in?
@@ -43,8 +45,51 @@ An evaluation takes about 10 s with 24 ages, so about 16 s with 39. One directio
 **My view.** Build and check the program on the small case, make the one evaluation, and start the search only if that passes. If time runs out, the checked program and that one number are still useful to the next person.
 
 ---
-## Built and checked on the small case (26 December, 15:00 UTC; nothing run on a state of Re_tau 150)
-`src/turbmom/v2_bench_newton.py`, `tools/v2_bench_direct.py`; log `validation/turbmom_v2_bench_direct.log`. Re_tau 20, stirred, 12 modes; line 1e-3 in energy, largest <uv> and mean flow, set before the logged run but after first trials. Every check was made with births as projector and whole.
+## The judge's conditions, word for word
+**1. Start.** "The search starts only if RT6 has 'row guard: clear', counts, reached t = 5 and has largest <uv> above 10% of the wall stress over its last two units. The state is read by the program only, on RT6's machine, never opened or pushed. Every solve goes through the row guard; after a refusal or stop the state is dropped, nothing more is printed and Ada decides. Printing as plan.md, condition 5."
+**2. Residual and derivative.** "Residual: `evaluate` and `residual` of the bench with `cap_tight`, border 1e-6, ages first 0.01, ratio 1.15, last 10. Derivative: one-sided difference of that residual, memory and cap anew, size 1e-6 of the state; on the small case 1e-5 and 1e-7 must agree with it to 1%. Only the kept set is held, never the cut set."
+**3. Kept set.** "Held means: in each block and wave the same number of largest motions of the present R. It is renewed after each Newton solve, at most five times. No word is given from a residual with the set held: words are read from the unmodified program, which finds its own set."
+**4. One setting.** "Linear solves to 0.1, at most 40 directions; a Newton step is halved at most six times until the residual falls; at most 15 Newton steps in all. Nothing is changed after a start. At most two searches: from the start chosen by condition 6 and, if it gives no 'converged', from the other. A third needs a new gate. A stopped run resumes bit-identically; the state is saved after every Newton step."
+**5. Words, first line that fits.** "*Didn't count:* a map without certificate in the last evaluation, or a number that isn't finite. *Laminar:* largest <uv> below 1% of the wall stress. *Converged:* all lines of plan.md, section 3, tenfold ones included, by the unmodified program; the last Newton step was full, its linear solve reached 0.1, and it moved bulk velocity, energy and largest <uv> by less than 0.1% each; largest <uv> over 10%; no average below -1e-4 of the largest or -1e-2 of its own wave's. *Converged, weak swirls:* the same with <uv> between 1% and 10%. *Converged but negative:* the same with averages beyond that line; not a solution of form 1c. *Stopped:* all else, with the residual reached and one of: linear solve, step, set still changing, evaluations, clock. 'At the kink', 'at the border' and 'at the memory' are guesses and are marked so."
+**6. Evaluation and drift.** "The evaluation uses last age 10 (or RT6's end), births as in RT6, once, at no other last age, and prints one figure: size of the difference over size of RT6's exchange, size as in real_time.md, all waves together. Over 20%: no search from this state. Up to 20%: the search may start, and the figure stands beside its word. The drift uses R at the last three whole units. The guess is made only if 0 < p < 0.9, the cosine between d1 and d2 is at least 0.95, and no average falls below -1e-6 of its wave's largest; U is left as it is. Of the two states the one with the smaller residual rate is the first start."
+**7. Checks before.** "Besides C7 and the unstirred case: (i) a made-up state on 3 x 3 waves, 18 modes, Re_tau 60, with at least five motions cut at some age and some below the border, made steady by a made-up stirring: Newton from 2% off comes back within 0.1%; (ii) a start whose kept set differs from the answer's: the log shows held and unmodified residual side by side; (iii) forced failures of a linear solve and a map give the right word. Program and logs are committed before RT6's state is read. A miss: no search, the judge first."
+**8. Same state.** "All three numbers within 2% from: RT6's state with energy times 0.9 and times 1.1; last age 6 and 12; ratio 1.07 with first age 0.005; border 1e-5 and 1e-7; births the other way. The age actually reached is printed. RT4x's state, if used, is solved on its own machine and compared in energy and largest <uv> only. If ages 6 and 12 differ by more: 'depends on the last age', nothing is said of form 1c. 'Near RT6's state' needs energy and largest <uv> within 20% of it."
+**9. Listing.** "Every start, repeats too, goes into searches.md with its word before the next one starts. Two different converged states are both reported, neither preferred. A success is told with the earlier searches that gave no answer."
+
+*Ada on condition 6, while P, Q and K wait for the owner:* the evaluation prints only "over 20%" or "not over 20%"; the figure stays closed on RT6's machine.
+
+## Second build, to the conditions (15:55 UTC)
+`src/turbmom/v2_bench_newton.py`, `tools/v2_bench_direct.py`; checks `validation/turbmom_v2_bench_direct.py/.log`; trials `tools/v2_bench_direct_trial.py`, `run_logs/direct_trial*.log`. Births whole. Everything behind the row guard.
+*Choices the conditions leave open, made before the checks:* one Newton solve ends at a balance of 1e-5, each wave in units of its own size (no word hangs on it); a solve that ends because no step helps is followed by a renewal only if that changes the set.
+
+| Check | Outcome |
+|---|---|
+| Derivative at 1e-5 and 1e-7 against 1e-6, two cases | within 1%: holds |
+| C7's state from 10% off (births both ways), from each wave off by up to half, from a late real-time state | "converged", 5 to 8 steps, 38 to 72 evaluations, within 0.1%: holds |
+| **(i)** made steady, Re_tau 60, 18 modes, at most 6 motions cut, 16 to 18 of 19 kept; from 2% off | **MISSES: "stopped: linear solve"** at the first step (0.13 left after 40 directions, 0.1 asked) |
+| **(ii)** the same from another kept set | **MISSES: "stopped: linear solve"** after three steps, 1.3% off |
+| (iii) forced failures | "stopped: linear solve" and "didn't count": right |
+| Stirring taken away (full energy; a hundredth of it) | "stopped: step"; "stopped: evaluations". Never "laminar", never "converged" |
+| Resume | bit-identical |
+
+One forced failure first began from a state whose bulk velocity the row guard refused; nothing of it is given, and the check starts from the late real-time state now, which was clear.
+
+**Why (i) fails, looked into, not only noted**
+1. *The cap makes the system stiff.* The derivative seen through the guide has values near 90 where all would be near 1. With the cap off GMRES needs 10 directions for 1e-3; with the exchange's memory held, 7. A small change of a nearly empty motion moves the cap by order one.
+2. *A guide with every wave's own answer through the cap* brought 90 down to 5, but one direction then cost about thirty evaluations. Given up.
+3. *More directions don't save it* (trial, limit 150 in place of the ruling's 40): (i) stopped after 4 steps and 383 directions, 1% off; (ii) made ten steps, then a kept motion emptied inside the derivative and the program broke off (that has a word now: "linear solve").
+4. *A nearer start doesn't either.* From 0.02% off: one step of length 0.03, then stopped. There **one motion crossed the border, and the unmodified balance was 2.5e-3 where the held one was 5.8e-4.** From 0.2% off: two steps, 208 directions, balance from 6.0e-3 to 4.3e-3 (still going when this was written).
+*Likely reading, not shown:* balance and step are measured in units of each wave, while the memory feels the nearly empty motions in units of their own size, up to a million times smaller. Measuring them so was tried once: more directions still.
+
+**What this says.** The method works where at most two motions are cut and fails on a small made-up case with six. Whether a real late state of the channel is as hard isn't known; near laminar flow the cap acts in 57 of 63 waves there (Fitzwilliam). **It says nothing about form 1c**, neither that it has a steady state nor that it hasn't.
+**What "stopped" may mean** (asked by Ada): only that this program came no further. Also on a road to laminar flow it says "stopped", so no sentence about the flow follows from it.
+**What could come next, not begun:** a cap without a border (the memory then has no jump), with unknowns in which a nearly empty motion counts in its own size; or running on in real time.
+
+**Saved states.** The signs of the basis functions depend on the processor type (7 of 30 differ on net A between Haswell and SkylakeX types). Every state of the search now carries the basis at some heights, and a state made in another basis is refused; real-time states, which carry none, are read against their own record (`tools/v2_bench_basis.py`).
+
+---
+## First build, before the ruling was read (26 December, 15:00 UTC; kept as it was)
+`src/turbmom/v2_bench_newton.py`, `tools/v2_bench_direct.py`; its log is in 7f8b5211. Re_tau 20, stirred, 12 modes; line 1e-3 in energy, largest <uv> and mean flow, set before the logged run but after first trials. Every check was made with births as projector and whole.
 | Check | Outcome |
 |---|---|
 | Derivative at difference sizes 1e-5, 1e-6, 1e-8 against 1e-7 | holds (trials: below 3e-6) |

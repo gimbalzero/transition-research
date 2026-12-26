@@ -1,0 +1,84 @@
+commit 7f8b5211; cmd: python tools/v2_bench_direct_trial.py /root/bench_states/direct; env: OMP_NUM_THREADS=1 
+ii step  1  balance 6.07e-02 -> 5.28e-02  length 0.125  directions 21, left 1e-01
+ii step  2  balance 5.30e-02 -> 3.97e-02  length 0.250  directions 13, left 9e-02
+i step  1  balance 6.03e-02 -> 5.21e-02  length 0.125  directions 59, left 1e-01
+i step  2  balance 5.23e-02 -> 3.07e-02  length 0.500  directions 38, left 1e-01
+ii step  3  balance 3.99e-02 -> 3.99e-02  length 0.000  directions 63, left 1e-01  STOPS: step
+ii set renewed: balance held 4.0e-02, unmodified 4.0e-02; motions that came or went 1
+ii step  4  balance 3.99e-02 -> 2.99e-02  length 0.250  directions 18, left 9e-02
+ii step  5  balance 3.00e-02 -> 2.82e-02  length 0.062  directions 23, left 1e-01
+ii step  6  balance 2.82e-02 -> 2.78e-02  length 0.016  directions 34, left 1e-01
+ii step  7  balance 2.78e-02 -> 2.78e-02  length 0.000  directions 29, left 1e-01  STOPS: step
+ii set renewed: balance held 2.8e-02, unmodified 2.8e-02; motions that came or went 1
+i step  3  balance 3.09e-02 -> 3.04e-02  length 0.016  directions 136, left 1e-01
+ii step  8  balance 2.79e-02 -> 2.45e-02  length 0.125  directions 23, left 1e-01
+ii step  9  balance 2.45e-02 -> 1.27e-02  length 0.500  directions 39, left 1e-01
+ii step 10  balance 1.27e-02 -> 1.12e-02  length 0.125  directions 63, left 1e-01
+row guard, bench, direct search: NEVER CLOSED: stops and forgotten comparisons may have passed unseen.  Call close() at the end.
+i step  4  balance 3.04e-02 -> 3.04e-02  length 0.000  directions 150, left 1e-01  STOPS: linear solve
+i set renewed: balance held 3.0e-02, unmodified 3.0e-02; motions that came or went 1
+i: row guard clear; ended: linear solve; 4 steps, 383 directions; off the known state: energy 9.8e-03, largest <uv> 9.8e-03, mean flow 8.4e-03
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/home/user/transition-research/tools/v2_bench_direct_trial.py", line 33, in run
+    U, R, n = D.guarded(ch, solve)
+              ~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/transition-research/validation/turbmom_v2_bench_direct.py", line 30, in guarded
+    U, R, rest = solve()
+                 ~~~~~^^
+  File "/home/user/transition-research/tools/v2_bench_direct_trial.py", line 31, in solve
+    U, R, n = newton.solve(0.98 * V, 1.02 * P + add * top, keep) if not path.exists() else newton.solve(keep=keep, st=pickle.loads(path.read_bytes()))
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 199, in solve
+    x, F, ev, why, note = self.step(x, F, ev)
+                          ~~~~~~~~~^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 140, in step
+    d, left, m = self.direction(x, F, ev)
+                 ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 115, in direction
+    v = self.slope(x, F, z[-1])
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 104, in slope
+    G, _ = self.balance(x[0] + e * z[0], x[1] + e * z[1])
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 64, in balance
+    ev = B.evaluate(self.ch, self.memory, U, R, self.s)
+  File "/home/user/transition-research/src/turbmom/v2_bench.py", line 325, in evaluate
+    G = memory(ch, Um, R, s, info)
+  File "/home/user/transition-research/src/turbmom/v2_bench.py", line 295, in __call__
+    cap = self.make(R) if self.cap else None
+          ~~~~~~~~~^^^
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 47, in make
+    cap = HeldCap(R, self.border, self.pool, self.count)
+  File "/home/user/transition-research/src/turbmom/v2_bench_newton.py", line 33, in __init__
+    raise Lost
+turbmom.v2_bench_newton.Lost
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/transition-research/tools/v2_bench_direct_trial.py", line 41, in <module>
+    for name, why, steps, m, off in ex.map(run, [("i", 0.0), ("ii", 3e-6)]):
+                                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+turbmom.v2_bench_newton.Lost
+DONE exit 1

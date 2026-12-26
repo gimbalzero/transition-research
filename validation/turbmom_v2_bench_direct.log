@@ -1,46 +1,116 @@
-row guard: clear for all solves
-the point-by-point momentum line of the plan can't be met here by any state: its floor with 12 modes is 1.9e-02
-late real-time state, births as projector: exchange with a constant past against the run's own: 2.8% apart; change in the last unit 6.9% of R, over the one before p = 0.82, cosine 0.98; distance from the steady state: energy 2.0%
-late real-time state, births whole: exchange with a constant past against the run's own: 2.8% apart; change in the last unit 6.9% of R, over the one before p = 0.82, cosine 0.98; distance from the steady state: energy 2.0%
+row guard: clear for all solves but those named below
+ages 0.01, 1.15, 10; words read without the point-by-point momentum line, which no state of 12 modes can meet
+late real-time state: exchange with a constant past against the run's own 2.6% apart; change in the last unit 6.9% of R, p = 0.82, cosine 0.98; energy 2.0% from the steady state's
+made-up steady state: at most 6 motions cut at an age; kept in a block and wave 16 to 18 of 19
 
-10% off, births as projector: still after 5 steps, 50 directions, 57 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: -1 -2 -5 under -6 under -6
+10% off, slope, projector: word 'converged'; 5 steps, 31 directions, 38 evaluations, set renewed 0 times
+  step  1  balance 8.40e-01 -> 7.63e-02  length 1.000  directions  6, left 9e-02
+  step  2  balance 8.13e-02 -> 4.90e-03  length 1.000  directions  6, left 6e-02
+  step  3  balance 5.01e-03 -> 4.09e-04  length 1.000  directions  7, left 8e-02
+  step  4  balance 4.09e-04 -> 4.01e-05  length 1.000  directions  5, left 1e-01
+  step  5  balance 4.01e-05 -> 2.93e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.9e-06, unmodified 2.9e-06; motions that came or went 0
 
-each wave off by up to half, births as projector: still after 7 steps, 54 directions, 65 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: 0 -0 -1 -1 -3 under -6 under -6
+10% off, slope: word 'converged'; 5 steps, 31 directions, 38 evaluations, set renewed 0 times
+  step  1  balance 8.40e-01 -> 7.63e-02  length 1.000  directions  6, left 9e-02
+  step  2  balance 8.13e-02 -> 4.90e-03  length 1.000  directions  6, left 6e-02
+  step  3  balance 5.01e-03 -> 4.09e-04  length 1.000  directions  7, left 8e-02
+  step  4  balance 4.09e-04 -> 4.01e-05  length 1.000  directions  5, left 1e-01
+  step  5  balance 4.01e-05 -> 2.93e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.9e-06, unmodified 2.9e-06; motions that came or went 0
 
-late real-time state, births as projector: still after 10 steps, 103 directions, 121 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: -1 -1 -1 -1 -2 -5 under -6 under -6 under -6 under -6 -1 -2 -5 under -6 under -6 under -6 under -6
+each wave off by up to half: word 'converged'; 8 steps, 44 directions, 56 evaluations, set renewed 0 times
+  step  1  balance 5.29e+00 -> 2.91e+00  length 0.500  directions  3, left 8e-02
+  step  2  balance 2.97e+00 -> 4.31e-01  length 1.000  directions  3, left 9e-02
+  step  3  balance 4.45e-01 -> 2.28e-01  length 0.500  directions  7, left 6e-02
+  step  4  balance 2.38e-01 -> 5.01e-02  length 1.000  directions  7, left 6e-02
+  step  5  balance 5.08e-02 -> 4.47e-03  length 1.000  directions  5, left 9e-02
+  step  6  balance 4.46e-03 -> 4.10e-04  length 1.000  directions  6, left 9e-02
+  step  7  balance 4.11e-04 -> 3.40e-05  length 1.000  directions  6, left 8e-02
+  step  8  balance 3.40e-05 -> 2.26e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.3e-06, unmodified 2.3e-06; motions that came or went 0
 
-stirring taken away, births as projector: out of steps after 20 steps, 113 directions, 255 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: True
-  powers of ten of the balance, step by step: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+late real-time state: word 'converged'; 8 steps, 57 directions, 72 evaluations, set renewed 0 times
+  step  1  balance 1.74e-01 -> 1.33e-01  length 0.250  directions  9, left 6e-02
+  step  2  balance 1.49e-01 -> 1.21e-01  length 0.250  directions  8, left 9e-02
+  step  3  balance 1.33e-01 -> 1.14e-01  length 0.500  directions  8, left 8e-02
+  step  4  balance 1.23e-01 -> 7.85e-02  length 1.000  directions  7, left 8e-02
+  step  5  balance 7.90e-02 -> 5.87e-03  length 1.000  directions  5, left 7e-02
+  step  6  balance 5.85e-03 -> 3.24e-04  length 1.000  directions  7, left 5e-02
+  step  7  balance 3.25e-04 -> 3.06e-05  length 1.000  directions  6, left 9e-02
+  step  8  balance 3.06e-05 -> 2.00e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.0e-06, unmodified 2.0e-06; motions that came or went 0
+  step  4  balance 1.23e-01 -> 7.85e-02  length 1.000  directions  7, left 8e-02
+  step  5  balance 7.90e-02 -> 5.87e-03  length 1.000  directions  5, left 7e-02
+  step  6  balance 5.85e-03 -> 3.24e-04  length 1.000  directions  7, left 5e-02
+  step  7  balance 3.25e-04 -> 3.06e-05  length 1.000  directions  6, left 9e-02
+  step  8  balance 3.06e-05 -> 2.00e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.0e-06, unmodified 2.0e-06; motions that came or went 0
 
-10% off, births whole: still after 5 steps, 50 directions, 57 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: -1 -2 -5 under -6 under -6
+made steady (i), 2% off, slope: word 'stopped: linear solve'; 1 steps, 40 directions, 42 evaluations, set renewed 0 times
+  step  1  balance 6.03e-02 -> 6.03e-02  length 0.000  directions 40, left 1e-01  STOPS: linear solve
+  set renewed: balance held 6.0e-02, unmodified 6.0e-02; motions that came or went 0
 
-each wave off by up to half, births whole: still after 7 steps, 54 directions, 65 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: 0 -0 -1 -1 -3 under -6 under -6
+made steady (ii), another kept set: word 'stopped: linear solve'; 3 steps, 74 directions, 83 evaluations, set renewed 0 times
+  step  1  balance 6.07e-02 -> 5.28e-02  length 0.125  directions 21, left 1e-01
+  step  2  balance 5.30e-02 -> 3.97e-02  length 0.250  directions 13, left 9e-02
+  step  3  balance 3.99e-02 -> 3.99e-02  length 0.000  directions 40, left 2e-01  STOPS: linear solve
+  set renewed: balance held 4.0e-02, unmodified 4.0e-02; motions that came or went 1
 
-late real-time state, births whole: still after 10 steps, 104 directions, 122 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
-  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
-  powers of ten of the balance, step by step: -1 -1 -1 -1 -2 -5 under -6 under -6 under -6 under -6 -1 -2 -5 under -6 under -6 under -6 under -6
+stirring taken away: word 'stopped: step'; 5 steps, 31 directions, 60 evaluations, set renewed 1 times
+  step  1  balance 7.07e+00 -> 5.37e+00  length 0.250  directions  7, left 7e-02
+  step  2  balance 6.84e+00 -> 5.21e+00  length 0.250  directions  6, left 9e-02
+  step  3  balance 6.58e+00 -> 6.38e+00  length 0.031  directions  6, left 8e-02
+  step  4  balance 6.55e+00 -> 6.55e+00  length 0.000  directions  6, left 7e-02  STOPS: step
+  set renewed: balance held 6.6e+00, unmodified 6.6e+00; motions that came or went 3
+  step  5  balance 6.55e+00 -> 6.55e+00  length 0.000  directions  6, left 7e-02  STOPS: step
+  set renewed: balance held 6.6e+00, unmodified 6.6e+00; motions that came or went 0
 
-stirring taken away, births whole: out of steps after 20 steps, 119 directions, 258 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: False
-  powers of ten of the balance, step by step: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+stirring taken away, a hundredth of the energy: word 'stopped: evaluations'; 15 steps, 32 directions, 107 evaluations, set renewed 3 times
+  step  1  balance 5.15e+00 -> 4.50e+00  length 0.125  directions  3, left 1e-02
+  step  2  balance 5.05e+00 -> 3.79e+00  length 0.250  directions  3, left 1e-02
+  step  3  balance 4.81e+00 -> 3.63e+00  length 0.250  directions  2, left 1e-01
+  step  4  balance 4.59e+00 -> 3.46e+00  length 0.250  directions  2, left 8e-02
+  step  5  balance 4.43e+00 -> 3.88e+00  length 0.125  directions  2, left 6e-02
+  step  6  balance 4.37e+00 -> 4.24e+00  length 0.031  directions  2, left 6e-02
+  step  7  balance 4.36e+00 -> 4.36e+00  length 0.000  directions  2, left 6e-02  STOPS: step
+  set renewed: balance held 4.4e+00, unmodified 4.4e+00; motions that came or went 4
+  step  8  balance 4.36e+00 -> 3.28e+00  length 0.250  directions  2, left 6e-02
+  step  9  balance 4.28e+00 -> 3.74e+00  length 0.125  directions  2, left 5e-02
+  step 10  balance 4.25e+00 -> 3.99e+00  length 0.062  directions  2, left 5e-02
+  step 11  balance 4.24e+00 -> 4.24e+00  length 0.000  directions  2, left 5e-02  STOPS: step
+  set renewed: balance held 4.2e+00, unmodified 4.2e+00; motions that came or went 3
+  step 12  balance 4.24e+00 -> 3.71e+00  length 0.125  directions  2, left 5e-02
+  step 13  balance 4.23e+00 -> 4.10e+00  length 0.031  directions  2, left 4e-02
+  step 14  balance 4.22e+00 -> 4.22e+00  length 0.000  directions  2, left 4e-02  STOPS: step
+  set renewed: balance held 4.2e+00, unmodified 4.2e+00; motions that came or went 3
+  step 15  balance 4.22e+00 -> 3.70e+00  length 0.125  directions  2, left 4e-02
+  set renewed: balance held 3.7e+00, unmodified 4.2e+00; motions that came or went 0
 
-made-up start, births as projector: stopped: no step makes the balance better after 1 steps, 30 directions, 42 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: True
-  against the state found by rounds: energy 3e+00, largest <uv> 1e+01, mean flow 3e+00
-  powers of ten of the balance, step by step: 
+made-up start: word 'stopped: linear solve'; 1 steps, 40 directions, 42 evaluations, set renewed 0 times
+  step  1  balance 6.21e+00 -> 6.21e+00  length 0.000  directions 40, left 4e-01  STOPS: linear solve
+  set renewed: balance held 6.2e+00, unmodified 6.2e+00; motions that came or went 0
 
-D1  derivative at difference sizes 1e-5, 1e-6, 1e-8 against 1e-7: within the line 1e-03
-D2  steady state found again from 10% off, both ways of births: energy, largest <uv>, mean flow: within the line 1e-03
+forced: linear solve: word 'stopped: linear solve'; 1 steps, 1 directions, 3 evaluations, set renewed 0 times
+  step  1  balance 1.74e-01 -> 1.74e-01  length 0.000  directions  1, left 1e+00  STOPS: linear solve
+  set renewed: balance held 1.7e-01, unmodified 1.7e-01; motions that came or went 0
+
+forced: map: word 'didn't count'; 5 steps, 31 directions, 38 evaluations, set renewed 0 times
+  step  1  balance 8.40e-01 -> 7.63e-02  length 1.000  directions  6, left 9e-02
+  step  2  balance 8.13e-02 -> 4.90e-03  length 1.000  directions  6, left 6e-02
+  step  3  balance 5.01e-03 -> 4.09e-04  length 1.000  directions  7, left 8e-02
+  step  4  balance 4.09e-04 -> 4.01e-05  length 1.000  directions  5, left 1e-01
+  step  5  balance 4.01e-05 -> 2.93e-06  length 1.000  directions  7, left 7e-02
+  set renewed: balance held 2.9e-06, unmodified 2.9e-06; motions that came or went 0
+
+D1  derivative at 1e-5 and 1e-7 of the state against 1e-6: within the line 1e-02
+D2  stirred steady state found again from 10% off, both ways of births: energy, largest <uv>, mean flow: within the line 1e-03
 D3  the same from each wave off by up to half: within the line 1e-03
 D4  the same from a late real-time state: within the line 1e-03
-D5  stirring taken away: must be called laminar; it is called: out of steps; out of steps
-D6  births whole against births as projector, steady states: energy, largest <uv>, mean flow: within the line 1e-03
+D5  check (i), made steady, from 2% off: MISSES the line 1e-03  (2.00e-02, 2.00e-02, 2.00e-02)
+D6  check (ii), from another kept set: MISSES the line 1e-03  (1.33e-02, 1.28e-02, 1.34e-02)
+words  stirring taken away: stopped: step
+words  stirring taken away, a hundredth of the energy: stopped: evaluations
+words  forced: linear solve: stopped: linear solve
+words  forced: map: didn't count
 stop and resume bit-identical: True

@@ -27,16 +27,18 @@ def channel():
 
 def solve(job):
     """C7: to rates of change of 1e-6"""
-    energy, dt = job
+    energy, dt, whole = job
     ch = channel()
+    memory = B.Form1c()
+    memory.whole = whole
     Um, R = Go.start(ch, energy)
-    find = B.Search(ch, B.Form1c(), B.ages(*AGES), stirring(ch, 2.5))
+    find = B.Search(ch, memory, B.ages(*AGES), stirring(ch, 2.5))
     Um, R, look, ok = find.settle(Um, R, 0.01, 200, 1.0, 0.1, still=1e-3, top=dt)
     Um, R, look, ok = find.mix(Um, R, dt, 80, still=1e-6)
     return dict(ok=ok, rate=look["still"], mean=look["bulk_rate"], n=look["n"], bulk=look["bulk"], energy=look["energy"], uv=look["uv"], lowest=look["lowest"], cuts=look["cuts"], maps=look["maps"], bad=look["uncertified"]), Um, R
 
 
-def cap(state):
+def cap(state, whole=False):
     """C8: G R G^H <= R after every map, in units of the border"""
     ch, (_, Um, R) = channel(), state
     worst, inside = 0.0, Cap.Cap.__call__
@@ -50,8 +52,9 @@ def cap(state):
             worst = max(worst, -np.linalg.eigvalsh((room + B.herm(room)) / 2)[0] / self.border)
         return G
     Cap.Cap.__call__ = watched
-    info = {}
-    B.Form1c()(ch, Um, R, B.ages(*AGES), info)
+    info, memory = {}, B.Form1c()
+    memory.whole = whole
+    memory(ch, Um, R, B.ages(*AGES), info)
     Cap.Cap.__call__ = inside
     return worst, info["uncertified"], info["maps"]
 
@@ -78,15 +81,21 @@ if __name__ == "__main__":
     guard = RowGuard("bench, form 1c stirred", log=lambda *a: None)
     with ProcessPoolExecutor(3) as ex:
         again = ex.submit(resume, 0)
-        got = list(ex.map(solve, [(6.0, 0.05), (60.0, 0.05), (6.0, 0.2)]))
-        for name, (o, _, _) in zip(("start energy 6, step 0.05", "start energy 60, step 0.05", "start energy 6, step 0.2"), got):
+        got = list(ex.map(solve, [(6.0, 0.05, False), (60.0, 0.05, False), (6.0, 0.2, False), (6.0, 0.05, True), (60.0, 0.2, True)]))
+        for name, (o, _, _) in zip(("start energy 6, step 0.05", "start energy 60, step 0.05", "start energy 6, step 0.2", "births whole: 6, 0.05", "births whole: 60, 0.2"), got):
             with guard.solve("plane", Re_tau=20) as c:                   # both numbers together; a refusal ends the script
                 c.result(Re_tau=20, Re_b=20 * o["bulk"])
             print("%-28s %s after %d rounds; negative averages: %s; most motions cut at one age %d, maps %d" % (name, "settled to 1e-6 (mean flow 1e-7)" if o["ok"] else "NOT SETTLED to 1e-6 (mean flow 1e-7): swirls %.0e, mean flow %.0e" % (o["rate"], abs(o["mean"])), o["n"], "none" if o["lowest"] > -1e-9 else "%.0e" % o["lowest"], max(o["cuts"]), o["maps"]))
         a = got[0][0]
-        line("C7", "form 1c, other start and other step: bulk velocity, energy, largest <uv>", [abs(o[k] / a[k] - 1) for o, _, _ in got[1:] for k in ("bulk", "energy", "uv")], 1e-3)
+        line("C7", "form 1c, other start and other step: bulk velocity, energy, largest <uv>", [abs(o[k] / a[k] - 1) for o, _, _ in got[1:3] for k in ("bulk", "energy", "uv")], 1e-3)
         worst, bad, maps = cap(got[0])
         line("C8", "demand G R G^H <= R broken after the map, in borders", [worst], 1e-3)
         print("C8  maps without certificate: %d of %d" % (bad, maps))
+        w = got[3][0]
+        line("C7", "births whole, other start and other step", [abs(got[4][0][k] / w[k] - 1) for k in ("bulk", "energy", "uv")], 1e-3)
+        line("C7", "births whole against births as projector", [abs(w[k] / a[k] - 1) for k in ("bulk", "energy", "uv")], 1e-3)
+        worst, bad, maps = cap(got[3], True)
+        line("C8", "births whole: demand G R G^H <= R broken after the map, in borders", [worst], 1e-3)
+        print("C8  births whole, maps without certificate: %d of %d" % (bad, maps))
         print("stop and resume bit-identical:", again.result())
     guard.close()

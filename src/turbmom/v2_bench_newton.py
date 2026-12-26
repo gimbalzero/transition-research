@@ -1,10 +1,15 @@
 """A direct search for a steady state of form 1c: Newton on the steady equations, its linear systems by GMRES.  Method, words and lines: reports/turbmom_ops/push/bench/direct_search.md.
 Unknowns are U and R; the memory is worked out anew from them at every evaluation, also inside the derivative.  No pseudo time, no mixing, no hold: nothing in the equation is changed.
-The set of motions above the border is held during one Newton solve (its size per block and wave) and then renewed, since a motion that crosses the border makes the residual jump."""
+Held during one Newton solve: in each block and wave the number of largest motions of the present R that are kept; then renewed.  The cut set of the cap is never held.
+No word is given from a balance with the set held: words are read from the unmodified program, which finds its own set (ruling, judge/push_direct_search_gate.md, conditions 1 to 11)."""
 import numpy as np
 
 from . import v2_bench as B
+from . import v2_bench_cap
 from .v2_bench_cap import Cap
+from .v2_bench_run import Run, cap_tight
+
+cap_tight.tight = True
 
 
 class Lost(Exception):
@@ -37,16 +42,20 @@ class Memory(B.Form1c):
         self.whole, self.count, self.seen = whole, None, None
 
     def make(self, R):
+        if not getattr(v2_bench_cap.one, "tight", False):
+            raise RuntimeError("the derivative needs the tight cap solver: v2_bench_cap.one = v2_bench_run.cap_tight before the workers start")
         cap = HeldCap(R, self.border, self.pool, self.count)
         self.seen = cap.count
         return cap
 
 
 class Newton:
-    """tell: one line a step.  Never given to it: bulk velocity"""
-    def __init__(self, ch, memory, s, Q=0, eps=1e-7, most=30, tell=None):
-        self.ch, self.memory, self.s, self.Q, self.eps, self.most, self.tell = ch, memory, s, Q, eps, most, tell or (lambda *a: None)
-        self.find = B.Search(ch, memory, s, Q)
+    """LINEAR, MOST, HALVE, STEPS, RENEW: the one setting of condition 4 and 3.  force: a given force on the mean flow (coefficients), for made-up steady states only"""
+    LINEAR, MOST, HALVE, STEPS, RENEW, EPS = 0.1, 40, 6, 15, 5, 1e-6
+    GOAL = 1e-5                                                          # end of one Newton solve, in the norm of `dot`; no word hangs on it
+
+    def __init__(self, ch, memory, s, Q=0, force=0, tell=None, clock=None):
+        self.ch, self.memory, self.s, self.Q, self.force, self.tell, self.clock = ch, memory, s, Q, force, tell or (lambda *a: None), clock or (lambda: False)
         self.evaluations = 0
 
     def balance(self, U, R):
@@ -55,13 +64,12 @@ class Newton:
         ev = B.evaluate(self.ch, self.memory, U, R, self.s)
         dR, dU = B.residual(self.ch, ev, U, R, self.Q)
         dR[:, 0] = 0
-        return (dU, dR), ev
+        return (dU + self.force, dR), ev
 
     def scale(self, U, R):
         """every block and wave in units of its own size, weighted by the number of waves it stands for; the mean flow in its own.  Held during one Newton step"""
         tr = np.abs(np.einsum("swaa->sw", R))
-        floor = 1e-12 * max(tr.max(), 1e-300)
-        size = np.sqrt(self.ch.mult / self.ch.mult.sum()) / (tr + floor)
+        size = np.sqrt(self.ch.mult / self.ch.mult.sum()) / (tr + 1e-12 * max(tr.max(), 1e-300))
         size[:, 0] = 0
         self.size, self.us = size[..., None, None], 1 / max(np.linalg.norm(U), 1e-300)
 
@@ -72,7 +80,9 @@ class Newton:
         return self.dot(a, a) ** 0.5
 
     def prepare(self, U, R, ev):
-        """guide: one linear solve per wave with loss held and gain left out, no time step; then the mean flow's answer, with the swirls' quick answer to shear in it"""
+        """guide: one linear solve per wave with loss held and gain left out, no time step; then the mean flow's answer, with the swirls' quick answer to shear in it.
+        It leaves out that the memory answers the averages through the cap.  Where several motions are cut that answer is stiff (a small change of a nearly empty motion moves the cap by order one) and GMRES needs
+        many directions.  A guide with every wave's own answer in it was tried: the stiff part went, but a direction cost thirty times as much (direct_search.md)"""
         ch = self.ch
         L, still = ch.linear(U), dict(ev, F=np.zeros_like(ev["F"]))
         du, uv = ch.dphi @ U, ch.stress(R)
@@ -89,18 +99,18 @@ class Newton:
         return guide
 
     def slope(self, x, F, z, eps=None):
-        """the derivative of the balance along z, memory and all, with the kept set held"""
-        e = (eps or self.eps) / max(self.norm(z), 1e-300)
+        """the derivative of the balance along z: one-sided difference of the whole balance, memory and cap anew, the kept set held.  Size: eps of the state"""
+        e = (eps or self.EPS) * self.norm(x) / max(self.norm(z), 1e-300)
         G, _ = self.balance(x[0] + e * z[0], x[1] + e * z[1])
         return (G[0] - F[0]) / e, (G[1] - F[1]) / e
 
-    def direction(self, x, F, ev, tol):
+    def direction(self, x, F, ev):
         """GMRES with the guide inside; returns the step, the share of the balance it leaves by the linear model, and the number of directions"""
         guide = self.prepare(*x, ev)
         b = self.norm(F)
         q, z = [tuple(-a / b for a in F)], []
-        H = np.zeros((self.most + 1, self.most))
-        for m in range(self.most):
+        H = np.zeros((self.MOST + 1, self.MOST))
+        for m in range(self.MOST):
             z.append(guide(tuple(-a for a in q[-1])))
             v = self.slope(x, F, z[-1])
             for _ in range(2):
@@ -113,68 +123,111 @@ class Newton:
             e[0] = b
             c = np.linalg.lstsq(H[:m + 2, :m + 1], e, rcond=1e-14)[0]
             left = np.linalg.norm(H[:m + 2, :m + 1] @ c - e) / b
-            if left < tol or H[m + 1, m] < 1e-13 * b:
+            if left < self.LINEAR or H[m + 1, m] < 1e-13 * b:
                 break
             q.append(tuple(a / H[m + 1, m] for a in v))
-        return tuple(sum(a * y[k] for a, y in zip(c, z)) for k in (0, 1)), left, m + 1
+        return tuple(sum(a * y[k] for a, y in zip(c, z)) for k in (0, 1)), float(left), m + 1
 
-    def solve(self, U, R, goal=1e-9, steps=20, sets=6, small=1e-6, keep=None, st=None):
-        """returns U, R, word, notes.  Words of the search only: 'still' (balance below goal of its waves' own rate, kept set unchanged), 'laminar', 'stopped: ...', 'out of steps'.
-        The lines of the plan are read afterwards, on the state itself.  small: energy over that of the start below which the swirls are called gone.
-        keep(state) is called after every step; solve(..., st=state) goes on from it bit-identically"""
+    def numbers(self, x):
+        """bulk velocity, energy, largest <uv>.  Only their relative changes leave this class"""
+        ch = self.ch
+        return np.array([(ch.phi.T @ ch.w) @ x[0] / 2, ch.total(x[1]), np.abs(ch.stress(x[1])).max()])
+
+    def step(self, x, F, ev):
+        """one Newton step with the set held.  Returns x, F, ev, why it stopped (None: it didn't), notes on the step"""
+        self.scale(*x)
+        f = self.norm(F)
+        try:
+            d, left, m = self.direction(x, F, ev)
+        except Lost:                                                     # a kept motion so near zero that the derivative itself isn't defined
+            d, left, m = None, np.inf, 0
+        note = dict(before=f, left=left, directions=m, length=0.0, moved=np.inf, after=f)
+        if not left < self.LINEAR:
+            return x, F, ev, "linear solve", note
+        for k in range(self.HALVE + 1):
+            a = 0.5 ** k
+            R = x[1] + a * d[1]
+            y = x[0] + a * d[0], (R + B.herm(R)) / 2
+            try:
+                G, ew = self.balance(*y)
+                g = self.norm(G)
+            except (Lost, np.linalg.LinAlgError):
+                continue
+            if g < f:
+                note.update(length=a, after=g, moved=float(np.abs(self.numbers(y) / self.numbers(x) - 1).max()))
+                return y, G, ew, None, note
+        return x, F, ev, "step", note
+
+    def solve(self, U=None, R=None, keep=None, st=None):
+        """keep(state) is called after every step; solve(st=state) goes on from it bit-identically.  Returns U, R and what `word` needs"""
         if st:
-            x, first, notes, held = (st["U"], st["R"]), st["first"], dict(st["notes"]), st["count"]
+            x, count, n = (st["U"], st["R"]), st["count"], dict(st["n"])
         else:
-            x, first, notes, held = (np.array(U), np.array(R)), self.ch.total(R), dict(steps=0, sets=0, directions=0), None
-        self.memory.count = held
-        F, ev = self.balance(*x)
-        while notes["sets"] < sets + (held is not None):
-            count = self.memory.count = self.memory.seen.copy() if held is None else held
-            notes["sets"] += held is None
-            held = None
-            why = None
-            while notes["steps"] < steps:
+            x, count, n = (np.array(U), np.array(R)), None, dict(steps=0, renewed=0, directions=0, last=None, both=[])
+        why = None
+        while True:
+            if count is None:                                            # the unmodified program at this state; the set it finds is held from here on
+                self.memory.count = None
+                F, ev = self.balance(*x)
                 self.scale(*x)
-                f = self.norm(F)
-                if f < goal:
-                    why = "still"
+                free, count = self.norm(F), self.memory.seen.copy()
+                if n["steps"]:
+                    n["both"].append((n["last"]["after"], free, int(np.abs(count - n["set"]).sum())))
+                    self.tell("set renewed: balance held %.1e, unmodified %.1e; motions that came or went %d" % n["both"][-1])
+                if free < self.GOAL and n["steps"]:
+                    why = None                                           # the unmodified balance is what counts
                     break
-                d, left, m = self.direction(x, F, ev, min(0.1, max(0.5 * f, 1e-3)))
-                notes["steps"] += 1
-                notes["directions"] += m
-                a = 1.0
-                while a > 1e-3:
-                    y = x[0] + a * d[0], x[1] + a * d[1]
-                    y = y[0], (y[1] + B.herm(y[1])) / 2
-                    try:
-                        G, ew = self.balance(*y)
-                        g = self.norm(G)
-                    except (Lost, np.linalg.LinAlgError):
-                        g = np.inf
-                    if g < (1 - 1e-2 * a) * f:
-                        break
-                    a /= 2
+                if why == "step" and n["both"][-1][2]:                   # a solve that ended at the edge of its set: goes on with the renewed one, if that is another
+                    why = None
+                if why:
+                    break
+                if n["renewed"] >= self.RENEW:
+                    why = "set still changing"
+                    break
+                n["renewed"] += bool(n["steps"])
+            else:
+                self.memory.count = count
+                F, ev = self.balance(*x)
+            n["set"] = count
+            self.memory.count = count
+            while why is None:
+                self.scale(*x)
+                if n["steps"] and self.norm(F) < self.GOAL:
+                    break
+                if n["steps"] >= self.STEPS:
+                    why = "evaluations"
+                elif self.clock():
+                    why = "clock"
                 else:
-                    why = "stopped: no step makes the balance better"
-                    break
-                x, F, ev = y, G, ew
-                energy = self.ch.total(x[1])
-                self.tell("step %2d  set %d  balance %.2e -> %.2e  length %.3f  directions %2d, left %.0e  energy over the start's %.4f  most cuts %d  maps without certificate %d" % (
-                    notes["steps"], notes["sets"], f, g, a, m, left, energy / first, max(ev["info"]["cuts"], default=0), ev["info"]["uncertified"]))
-                if keep:
-                    keep(dict(U=x[0], R=x[1], first=first, notes=dict(notes), count=count))
-                if abs(energy) < small * first:
-                    return *x, "laminar", notes
-            self.memory.count = None
-            F, ev = self.balance(*x)
-            notes["changed"] = int(np.abs(self.memory.seen - count).sum())
-            self.scale(*x)
-            notes["balance"] = self.norm(F)
-            if why is None:
-                return *x, "out of steps", notes
-            if notes["changed"] == 0 or notes["balance"] < goal:
-                return *x, why, notes
-        return *x, "stopped: the set of kept motions goes on changing", notes
+                    x, F, ev, why, note = self.step(x, F, ev)
+                    n["steps"], n["directions"], n["last"] = n["steps"] + 1, n["directions"] + note["directions"], note
+                    self.tell("step %2d  balance %.2e -> %.2e  length %.3f  directions %2d, left %.0e%s" % (n["steps"], note["before"], note["after"], note["length"], note["directions"], note["left"], "  STOPS: " + why if why else ""))
+                    if keep and why is None:
+                        keep(dict(U=x[0], R=x[1], count=count, n=dict(n, both=list(n["both"]))))
+            count = None
+        self.memory.count = None
+        return *x, dict(n, why=why)
+
+    def word(self, U, R, n, point=True):
+        """condition 5, first line that fits, from the unmodified program.  point=False, small cases only: the point-by-point momentum line is left out, which no state of 12 modes can meet.  Returns the word and the measures; bulk_ goes to the row guard and nowhere else"""
+        self.memory.count = None
+        run = Run(self.ch, self.memory, self.s, {}, self.Q)
+        ev = B.evaluate(self.ch, self.memory, U, R, self.s)
+        m = run.measure(ev, self.ch.linear(U), U, R)
+        last = n["last"] or dict(length=0, left=1, moved=np.inf)
+        full = last["length"] == 1 and last["left"] < self.LINEAR and last["moved"] < 1e-3
+        finite = all(np.isfinite(m[k]) for k in ("rate", "budget", "momentum", "own_momentum", "energy", "share", "lowest", "own"))
+        q = m if point else dict(m, momentum=0.0)
+        lines = run.close(q) and run.close(q, 0.1)
+        if m["uncertified"] or not finite:
+            word = "didn't count"
+        elif m["share"] < 0.01:
+            word = "laminar"
+        elif lines and full and n["why"] is None:
+            word = "converged but negative" if m["lowest"] < -1e-4 or m["own"] < -1e-2 else "converged" if m["share"] > 0.1 else "converged, weak swirls"
+        else:
+            word = "stopped: " + (n["why"] or "lines")                   # "lines": the solve ended, but the unmodified program doesn't meet every line
+        return word, m
 
 
 def drift(ch, R, old, dt, apart):
@@ -190,13 +243,3 @@ def apart(ch, X, Y):
     """size of X - Y over the size of Y; size: the sizes of all eigenvalues, waves weighted as in the energy"""
     size = lambda A: float((ch.mult * np.abs(np.linalg.eigvalsh(A)).sum(-1)).sum())
     return size(X - Y) / size(Y)
-
-
-def lines(ch, memory, s, U, R, Q=0):
-    """the state read by the lines of plan.md, section 3: residuals, and which lines they meet.  bulk_ goes to the row guard and nowhere else"""
-    from .v2_bench_run import Run
-    ev, run = B.evaluate(ch, memory, U, R, s), Run(ch, memory, s, {}, Q)
-    m = run.measure(ev, ch.linear(U), U, R)
-    m["first"], m["tenfold"] = run.close(m), run.close(m, 0.1)
-    m["possible"] = m["lowest"] >= -1e-4 and m["own"] >= -1e-2
-    return m

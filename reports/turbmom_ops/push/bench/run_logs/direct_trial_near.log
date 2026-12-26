@@ -1,0 +1,6 @@
+commit 7f8b5211; cmd: python tools/v2_bench_direct_trial.py /root/bench_states/direct2 near; env: OMP_NUM_THREADS=1 
+i, 0.2% off step  1  balance 5.99e-03 -> 4.45e-03  length 0.500  directions 62, left 1e-01
+i, 0.02% off step  1  balance 5.99e-04 -> 5.81e-04  length 0.031  directions 94, left 1e-01
+i, 0.2% off step  2  balance 4.46e-03 -> 4.31e-03  length 0.062  directions 146, left 1e-01
+i, 0.02% off step  2  balance 5.81e-04 -> 5.81e-04  length 0.000  directions 150, left 2e-01  STOPS: linear solve
+i, 0.02% off set renewed: balance held 5.8e-04, unmodified 2.5e-03; motions that came or went 1

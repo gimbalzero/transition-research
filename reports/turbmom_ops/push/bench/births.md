@@ -1,4 +1,5 @@
 # Do the small negative averages come from the rule for births? (Emmeline, 26 December; question and lines written before any run)
+> **Judge: the test supports its sentence; later runs and searches may take births whole: FROZEN WITH CONDITIONS** (Sidonie, `judge/push_direct_search_gate.md`). Conditions 10 and 11 stand at the end.
 **Why.** Anatole's second program never goes negative; the bench does, slightly. Anatole changed one rule in the second program to the bench's and it went negative too (`push/second-program/report.md` on `claude/push-second-program`, bdb6b9c5). Ada asks for the same test here.
 **The rule.** At age 0 the memory G is 1. The bench lets it enter the exchange as P, the projector on the motions above the border (1e-6 of the largest of their block and wave). A motion below the border then gets no share at its birth of what the exchange gives, but still pays.
 **The option.** `whole=True` in `RealTime`: the birth enters as 1. Off by default. After its first step a birth is cut at the border by the cap either way.
@@ -26,5 +27,11 @@ Off must be bit-identical: `RTcheck` gives the same energy and hash as before.
 No map without certificate; the energy budget is the same both ways. The deepest dips come in the first few steps and shrink with the step.
 **So, by the table above:** in these cases the bench's negative averages are made by its rule for births, not by form 1c. Two programs now show it.
 **What it doesn't touch.** RT1 to RT6 keep the frozen rule and their words. Search N ("no cap", -1.1e-2 of the largest, `searches.md`) has no border and no projector, so this rule can't be the cause of its negative averages.
-**For later runs:** births whole should be the rule. That is a change to a frozen program, so it is for a judge, not done here.
+**For later runs:** births whole, by the ruling. It is form 1c as written (equation.md (4): G(t', t') = 1 on solenoidal fields); the projector was a rule of the arithmetic.
 **Not tested:** Re_tau 150; border 1e-8; more waves or modes.
+
+## The judge's conditions, word for word
+**10. Births, later runs and searches.** "From here on births enter whole, under new run names; `Form1c` gets the same option, off bit-identical. The program, C7, C8 and the births table are run with it and committed first. A run with births whole is never joined to, or read as a repeat of, a run with the projector without saying so. RT1 to RT6, RT1x and RT4x keep the frozen rule to their end." The direct search uses births whole; only the evaluation of condition 6 uses RT6's rule.
+**11. Births, sentences.** "A 'negative' of RT1 to RT6 isn't said of form 1c before a run with births whole shows it too. Births whole doesn't prove that averages stay possible: lowest averages are printed as before."
+
+**Done for condition 10 (15:40 UTC):** `Form1c` has the option, off bit-identical (RTcheck the same hash). C7 and C8 with births whole hold: other start and step, and whole against projector, within 1e-3; demand of the cap within a thousandth of the border; no map without certificate (`validation/turbmom_v2_bench_form1c.log`; one of the two runs settled to 2e-6 in the mean flow, not to the 1e-7 asked, as before).
