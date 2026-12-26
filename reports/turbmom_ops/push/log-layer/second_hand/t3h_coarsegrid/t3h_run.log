@@ -1,0 +1,28 @@
+J done
+ref 0.1 partners 2918 Ny 252 modes 88 pmax 767 sec 37.402076959609985
+ref 0.8 partners 2918 Ny 252 modes 88 pmax 767 sec 38.77124094963074
+ref 1.5 partners 2918 Ny 252 modes 88 pmax 767 sec 47.403889417648315
+J done
+N32 0.1 partners 2918 Ny 252 modes 63 pmax 767 sec 21.69658875465393
+N32 0.8 partners 2918 Ny 252 modes 63 pmax 767 sec 23.594948530197144
+N32 1.5 partners 2918 Ny 252 modes 63 pmax 767 sec 24.508787631988525
+J done
+N64 0.1 partners 2918 Ny 252 modes 110 pmax 767 sec 60.405062437057495
+N64 0.8 partners 2918 Ny 252 modes 110 pmax 767 sec 61.22474241256714
+N64 1.5 partners 2918 Ny 252 modes 110 pmax 767 sec 63.158729791641235
+J done
+th 0.1 partners 4186 Ny 252 modes 88 pmax 767 sec 57.8409686088562
+th 0.8 partners 4186 Ny 252 modes 88 pmax 767 sec 63.38892197608948
+th 1.5 partners 4186 Ny 252 modes 88 pmax 767 sec 58.42768359184265
+J done
+rad 0.1 partners 3836 Ny 252 modes 88 pmax 767 sec 53.1242618560791
+rad 0.8 partners 3836 Ny 252 modes 88 pmax 767 sec 49.39035749435425
+rad 1.5 partners 3836 Ny 252 modes 88 pmax 767 sec 43.503320932388306
+J done
+out 0.1 partners 3494 Ny 252 modes 88 pmax 2372 sec 32.67978596687317
+out 0.8 partners 3494 Ny 252 modes 88 pmax 2372 sec 36.46591353416443
+out 1.5 partners 3494 Ny 252 modes 88 pmax 2372 sec 34.794928550720215
+J done
+y 0.1 partners 2918 Ny 440 modes 88 pmax 767 sec 53.80484056472778
+y 0.8 partners 2918 Ny 440 modes 88 pmax 767 sec 59.25577116012573
+y 1.5 partners 2918 Ny 440 modes 88 pmax 767 sec 53.90997767448425

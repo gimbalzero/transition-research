@@ -1,0 +1,12 @@
+J done
+N80 0.1 partners 4186 Ny 330 modes 136 pmax 767 sec 142.4159300327301
+N80 0.8 partners 4186 Ny 330 modes 136 pmax 767 sec 131.14514756202698
+N80 1.5 partners 4186 Ny 330 modes 136 pmax 767 sec 129.55009722709656
+J done
+th28 0.1 partners 5850 Ny 330 modes 112 pmax 767 sec 124.88468432426453
+th28 0.8 partners 5850 Ny 330 modes 112 pmax 767 sec 125.58924770355225
+th28 1.5 partners 5850 Ny 330 modes 112 pmax 767 sec 124.46457242965698
+J done
+N96 0.1 partners 4186 Ny 330 modes 161 pmax 767 sec 175.673157453537
+N96 0.8 partners 4186 Ny 330 modes 161 pmax 767 sec 176.04624342918396
+N96 1.5 partners 4186 Ny 330 modes 161 pmax 767 sec 175.99286675453186

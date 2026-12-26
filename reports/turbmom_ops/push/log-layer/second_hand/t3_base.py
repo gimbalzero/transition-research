@@ -7,9 +7,9 @@ LM = 3.0; QC = 0.03; NU = 0.05
 
 
 class Basis:
-    def __init__(s, N):
+    def __init__(s, N, gn=10, gf=1.0):
         s.N, s.nb = N, 2*N
-        g = YGrid(10, 1.0, u0=-18.0, u1=9.0); s.g = g
+        g = YGrid(gn, gf, u0=-18.0, u1=9.0); s.g = g
         v, dv, ddv, e, de = s.raw(g.y)
         sw = np.sqrt(g.w)
         _, Rv = np.linalg.qr(np.concatenate([dv*sw, v*sw], 1).T)
