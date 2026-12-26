@@ -1,0 +1,52 @@
+"""The number of the carried swirls between walls, as more shapes per plan wave are allowed.
+Shapes: Stokes modes (no slip, solenoidal), orthonormal in energy. Memory: dA/ds=-(1/2)(V+h)A, V viscous, h=P h(y) P >= 0 made up.
+g_rms = [tr A^H A/tr 1]^1/2 (card, W1); g_top = largest singular value (reply, W2).
+Exchange: gain of wave a from carriers b and c, dimmed carrier, numbers on carried legs, R fixed on the two lowest shapes."""
+import numpy as np, scipy.linalg as sl, re
+src=open('a_walls.py').read().split("for name,Uf")[0]; exec(src)
+N=64; nu=.01; D,D2,D4,y,w=setup(N); hy=.2+1.5*y**8
+def shapes(k,n):
+    L,_=op(*k,1/nu,0*y,D,D2,D4); m=N-1; out=[]
+    for blk,off in((L[:m,:m],0),(L[m:,m:],m)):
+        l,V=np.linalg.eig(blk); o=np.argsort(-l.real)[:n]
+        for i in o: q=np.zeros(2*m,complex); q[off:off+m]=V[:,i]; out.append(vel(*k,q,D))
+    F=np.array(out); G=np.einsum('axy,bxy,y->ab',F.conj(),F,w); C=np.linalg.cholesky(np.linalg.inv((G+G.conj().T)/2)); 
+    F=np.einsum('ab,axy->bxy',C,F); return F,L
+def gen(k,F):
+    k2=k[0]**2+k[1]**2; dF=np.einsum('yz,axz->axy',D,F)
+    V=nu*(np.einsum('axy,bxy,y->ab',dF.conj(),dF,w)+k2*np.einsum('axy,bxy,y->ab',F.conj(),F,w))
+    H=np.einsum('axy,bxy,y,y->ab',F.conj(),F,w,hy); return .5*(V+H+(V+H).conj().T)
+kb,kc=(1.,1.),(-.5,1.5); ka=(.5,2.5); s=np.linspace(0,60,121); sw=np.full(121,.5); sw[[0,-1]]=.25
+def carry(kc,Fc,kb,Fb,Fa):      # <a,(u_c.grad)u_b>
+    dF=np.einsum('yz,bxz->bxy',D,Fb)
+    X=1j*kb[0]*np.einsum('cy,bxy->cbxy',Fc[:,0],Fb)+np.einsum('cy,bxy->cbxy',Fc[:,1],dF)+1j*kb[1]*np.einsum('cy,bxy->cbxy',Fc[:,2],Fb)
+    return -np.einsum('axy,cbxy,y->acb',Fa.conj(),X,w)
+# fixed lowest physical shapes for R
+Rb,_=shapes(kb,2); Rc,_=shapes(kc,2)
+print("shapes  g_rms(5) g_top(5)  slowest rate   exchange W1   exchange W2")
+for n in(3,5,7,10,14,20):
+    Fs=[shapes(k,n)[0] for k in(ka,kb,kc)]; E=[np.linalg.eigh(gen(k,F)) for k,F in zip((ka,kb,kc),Fs)]
+    A=lambda x,t:(E[x][1]*np.exp(-.5*t*E[x][0]))@E[x][1].conj().T
+    pb=np.einsum('axy,bxy,y->ab',Fs[1].conj(),Rb,w); pc=np.einsum('axy,bxy,y->ab',Fs[2].conj(),Rc,w)
+    Tc=carry(kc,Fs[2],kb,Fs[1],Fs[0]); Tb=carry(kb,Fs[1],kc,Fs[2],Fs[0])     # a,c,b and a,b,c
+    ex=[0,0]
+    for t,q in zip(s,sw):
+        As=[A(x,t) for x in range(3)]; g=[[np.sqrt(np.mean(np.exp(-t*E[x][0]))) for x in range(3)],[np.exp(-.5*t*E[x][0][0]) for x in range(3)]]
+        for j in(0,1):
+            W=g[j][0]*g[j][1]*np.einsum('acb,cC,Cp,bq->apq',Tc,As[2],pc,pb,optimize=True)+g[j][0]*g[j][2]*np.einsum('abc,bB,Bq,cp->apq',Tb,As[1],pb,pc,optimize=True)
+            ex[j]+=2*q*np.sum(abs(W)**2)
+    print("2x%-4d  %.4f   %.4f    %.4f         %.4e    %.4e"%(n,np.sqrt(np.mean(np.exp(-5*E[0][0]))),np.exp(-2.5*E[0][0][0]),E[0][0][0],*ex))
+rng=np.random.default_rng(1); X=rng.normal(size=(6,6)); X=X+X.T; R=rng.normal(size=(6,4)); R=R@R.T; c=lambda a,b:a@b-b@a
+print("identity tr(R[X,[X,R]]) = |[X,R]|^2: %.10f %.10f"%(np.trace(R@c(X,c(X,R))),np.linalg.norm(c(X,R))**2))
+# nearest possible point never increases the distance to an exact (possible) average; also with the trace held
+def psd(M,tr=None):
+    l,V=np.linalg.eigh(M)
+    if tr is None: l=l.clip(0)
+    else:
+        u=np.sort(l)[::-1]; cs=(np.cumsum(u)-tr)/np.arange(1,len(u)+1); l=(l-cs[np.where(u>cs)[0][-1]]).clip(0)
+    return (V*l)@V.T
+worst=[0,0]
+for _ in range(20000):
+    B=rng.normal(size=(4,rng.integers(1,5))); B=B@B.T; Z=rng.normal(size=(4,4)); Z=(Z+Z.T)*rng.uniform(0,2); Z0=Z-np.trace(Z)/4*np.eye(4)
+    worst[0]=max(worst[0],np.linalg.norm(psd(B+Z)-B)/np.linalg.norm(Z)); worst[1]=max(worst[1],np.linalg.norm(psd(B+Z0,np.trace(B))-B)/np.linalg.norm(Z0))
+print("largest ratio error after/before the nearest possible point, free and with energy held:",np.round(worst,6))

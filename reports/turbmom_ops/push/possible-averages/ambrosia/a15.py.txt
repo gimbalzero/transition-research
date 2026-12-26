@@ -1,0 +1,11 @@
+import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+from prog2 import *
+for R in(100.,284.):
+    z=Closure(.0015 if R>200 else .006,6.,44,90,ns=4,ng=8,visc=1.); z.geo(); kf=.0063 if R>200 else .03
+    for it in range(7):
+        z.steady(kf,.3)
+        if abs(z.num['R']/R-1)<.003: break
+        kf*=(z.num['R']/R)**1.5
+    r=np.exp(z.lr); E=4*np.pi*z.k**2*r; T_=4*np.pi*z.k**2*z.transfer(z.lr,z.theta()); c=6*np.sqrt(30)/14   # S = -(3 sqrt30/14) int k^2 T / (int k^2 E)^1.5  with nu=1
+    a=(3*np.sqrt(30)/14)*(z.quad@(z.k**2*T_))/(z.quad@(z.k**2*E))**1.5; f=np.exp(-.5*(np.log(z.k/kf)/.3)**2); f/=z.quad@f; b=(3*np.sqrt(30)/14)*(z.quad@(2*z.k**4*E)-z.quad@(z.k**2*f))/(z.quad@(z.k**2*E))**1.5
+    print('A15 R_lambda %.0f: -S from T %.4f, from viscous loss less stirring %.4f, ok %s'%(z.num['R'],a,b,z.ok))

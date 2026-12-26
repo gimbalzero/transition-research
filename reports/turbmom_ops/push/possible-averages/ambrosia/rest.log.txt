@@ -1,0 +1,9 @@
+A6 round age^2 term of A A^H against 2 sum (k.R.k)PpPp/|k+p|^2: gap 1.6e-07
+A6 lopsided age^2 term of A A^H against 2 sum (k.R.k)PpPp/|k+p|^2: gap 1.9e-07
+A6 lopsided2 age^2 term of A A^H against 2 sum (k.R.k)PpPp/|k+p|^2: gap 2.2e-07
+A7 W0 N itself jumps at once by 1.632 of N per unit dR/R (exact N: 0 at that moment)
+A7 W1 N itself jumps at once by 1.628 of N per unit dR/R (exact N: 0 at that moment)
+A9 W0 largest energy change of a draw, Heun, h = .01,.005,.0025: 1.18e-03 2.96e-04 7.40e-05 falls by 4.0 4.0
+A9 W1 largest energy change of a draw, Heun, h = .01,.005,.0025: 1.56e-03 3.90e-04 9.74e-05 falls by 4.0 4.0
+A13.6 bed S N moves by (5 cases, median/max): {'det': '0.021/0.033', 'mean A': '0.011/0.017', 'weighted by R': '0.013/0.034', 'W0 instead of W1': '0.093/0.154', 'fading x1.5': '0.176/0.177'}
+A13.6 bed B N moves by (5 cases, median/max): {'det': '0.002/0.004', 'mean A': '0.001/0.002', 'weighted by R': '0.016/0.030', 'W0 instead of W1': '0.031/0.051', 'fading x1.5': '0.144/0.146'}

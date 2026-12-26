@@ -1,0 +1,9 @@
+sum over legs of the dressed couplings: 2.7755575615628914e-16
+energy of N, random singular state: 1.2e-14
+pair equation dt 0.01 traces [np.float64(0.6881), np.float64(1.0716), np.float64(1.4359)] R_b12 0.0871 R_c13 -0.0991 lowest 0.0e+00
+pair equation dt 0.005 traces [np.float64(0.6881), np.float64(1.0716), np.float64(1.4359)] R_b12 0.0871 R_c13 -0.0991 lowest 0.0e+00
+copies M=8 dt=0.02 traces [np.float64(0.704), np.float64(1.098), np.float64(1.46)] +- [0.014 0.015 0.023] R_b12 0.080 R_c13 -0.100 spread of one draw [0.237 0.256 0.406]
+copies M=24 dt=0.02 traces [np.float64(0.687), np.float64(1.106), np.float64(1.45)] +- [0.015 0.02  0.032] R_b12 0.103 R_c13 -0.103 spread of one draw [0.115 0.157 0.247]
+copies M=24 dt=0.01 traces [np.float64(0.686), np.float64(1.104), np.float64(1.377)] +- [0.016 0.018 0.028] R_b12 0.082 R_c13 -0.100 spread of one draw [0.12  0.137 0.219]
+settled rule: energy of N2 0.0e+00; at the start, eigenvalues of N2_aa [-0.1211  0.0321  1.7631]
+without stirring of leg a: lowest eigenvalue/trace, settled rule to t=0.05: -0.072 ; process W: 0.0e+00

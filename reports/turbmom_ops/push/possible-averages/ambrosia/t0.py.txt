@@ -1,0 +1,10 @@
+from net import *; import time
+z=bedS(1001).scaled(1.); z.labels(.01,60,20); 
+for f in('W0','W1'):
+    for s in 'i ii iii iv v'.split():
+        R=startS(s,3); N=z.Nf(R,f); print(f,s,'energy',np.einsum('aii->',N).real/np.abs(N).max(),'edge',edge(R,N),'|N|',np.abs(N).max())
+t=time.time(); b=bedB(); print(b.N,len(b.tri),time.time()-t); b.labels(.02,60,16)
+R=stateB(b,1201,False); t=time.time(); A=b.memory(R); print('mem',time.time()-t)
+for f in('W0','W1'):
+    t=time.time(); N=b.exch(R,A,f); print(f,'energy',np.einsum('aii->',N).real/np.abs(N).max(),np.abs(N).max(),'mirror',abs(N-N[b.mir].conj()).max(),time.time()-t)
+# strength check G1: numeric second-order perturbation theory with linear decay: gain = 2 theta |t|^2 Rb Rc

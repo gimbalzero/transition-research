@@ -1,0 +1,28 @@
+"""1c's cap (nearest W' with W'W'^T<=R, same map on the response, each age alone) at settled weak states whose leg a isn't stirred. Several L."""
+import numpy as np, scipy.linalg as sl
+def cap(W,Xh,Xi):
+    if np.linalg.norm(Xi@W,2)<=1+1e-12: return None
+    Z=Xi@W; st=1/np.linalg.norm(Xh,2)**2; Z0=y=Z; tk=1.
+    for _ in range(150):
+        u,sv,v=np.linalg.svd(y-st*(Xh@(Xh@y-W))); Zn=u@np.diag(np.minimum(sv,1))@v
+        tn=(1+np.sqrt(1+4*tk*tk))/2; y=Zn+(tk-1)/tn*(Zn-Z0); Z0=Zn; tk=tn
+    return Xh@Z0@np.linalg.inv(W)
+r=np.random.default_rng(5)
+for name,L in(("streak/roll S/d=20",np.array([[-.05,0],[1,-.05]])),("turning, 2x2",np.array([[-.1,1],[-1,-.1]])),("two loss rates",np.diag([-.1,-1.])),("two rates+shear",np.array([[-.1,0],[1,-1.]]))):
+  for h in(.05,.025):
+    out=[]
+    for n in range(6):
+        ph=(n+.5)*np.pi/6; e=np.array([np.cos(ph),np.sin(ph)]); lb=.1
+        T=-np.linalg.solve(L-2*lb*np.eye(2),e); M=np.outer(e,T)+np.outer(T,e); X=sl.solve_continuous_lyapunov(L,-M)
+        if np.linalg.eigvalsh(X)[0]<=0: continue
+        Xh=sl.sqrtm(X).real; Xi=np.linalg.inv(Xh); E=sl.expm(L*h/2); Eh=sl.expm(L*h); dT=0; w=1; act=0
+        for j in range(int(10/h)):
+            W=E@Xh; m=cap(W,Xh,Xi)
+            if m is not None: dT=dT+h*(m-np.eye(2))@E@e*np.exp(-2*lb*(j+.5)*h); act+=1; w=max(w,np.linalg.norm(Xi@W,2)**2)
+            E=Eh@E
+        dN=np.outer(e,dT)+np.outer(dT,e) if act else 0*M
+        out.append((w,act*h,np.linalg.norm(dN)/np.linalg.norm(M)))
+    o=np.array(out); print("%-20s step %.2f states %d: cap acts in %d; largest survivors/present %.3f; ages with cap up to %.2f; change of N_aa median %.2e max %.2e"%(name,h,len(o),(o[:,1]>0).sum(),o[:,0].max(),o[:,1].max(),np.median(o[:,2]),o[:,2].max()))
+    if n==11 and name[0:2]=="tw" : pass
+# and with every leg stirred, Q>0, weak: idle
+print("Q>0: worst survivors/present over 200 random L,Q:",max(np.linalg.eigvals(np.linalg.solve(sl.solve_continuous_lyapunov(L0,-Q0),sl.expm(L0*t)@sl.solve_continuous_lyapunov(L0,-Q0)@sl.expm(L0*t).T)).real.max() for L0,Q0,t in((lambda A:(np.triu(3*A,1)-.2*np.eye(3),A@A.T+.01*np.eye(3),10**r.uniform(-3,1)))(r.normal(size=(3,3))) for _ in range(200))))

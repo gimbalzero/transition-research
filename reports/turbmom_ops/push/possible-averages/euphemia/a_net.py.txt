@@ -1,0 +1,63 @@
+"""Theorem A on bed S (own code). u=(a,b,c), each (roll, streak); du_a=L u_a+B_a(b,c), B_a+B_b+B_c=0 index by index."""
+import numpy as np, scipy.linalg as sl
+d=.05; I2=np.eye(2)
+def L(S=1.,d=d): return np.array([[-d,0],[S,-d]])
+def net(seed,g=.1):
+    r=np.random.default_rng(seed); B=r.normal(size=(3,2,2,2)); B-=B.mean(0)
+    # rms push at unit round R, trace of whole R =1 -> each variance 1/6
+    return B*g/np.sqrt((B**2).sum((1,2,3)).mean()*(1/6)**2)
+def sig(B,R):
+    return np.einsum('mno,jn,lo->mjl',B[0],R[1],R[2])+np.einsum('mno,im,lo->inl',B[1],R[0],R[2])+np.einsum('mno,im,jn->ijo',B[2],R[0],R[1])
+def con(B,T3):   # N_aa etc from the average of three T3[i,j,l]
+    o=[np.einsum('ijl,mjl->im',B[0],T3),np.einsum('ijl,inl->jn',B[1],T3),np.einsum('ijl,ijo->lo',B[2],T3)]
+    return [q+q.T for q in o]
+def K3(Ls): return np.linalg.inv(-(np.kron(np.kron(Ls[0],I2),I2)+np.kron(np.kron(I2,Ls[1]),I2)+np.kron(np.kron(I2,I2),Ls[2])))
+def T2(B,R,K): return (K@sig(B,R).ravel()).reshape(2,2,2)
+def N2(B,R,K): return con(B,T2(B,R,K))
+if __name__=="__main__":
+    Ls=[L()]*3; K=K3(Ls); s=np.array([0,1.])
+    rat=[];gap=[];neg=[];xm=[];lim=[];tq=[];ex=[];capr=[];capN=[]
+    for seed in range(1001,1021):
+        B=net(seed); e=np.einsum('ijl,j,l->i',B[0],s,s); T=-np.linalg.solve(L()-2*d*I2,e)
+        M=np.outer(e,T)+np.outer(T,e); w=np.linalg.eigvalsh(M)
+        r=T@e; q=np.sqrt((T@T)*(e@e)); gap.append(max(abs(w-[r-q,r+q]))/w[1]); rat.append(w[0]/w[1])
+        # third way: stepwise integral
+        R0=[0*I2,np.outer(s,s),np.outer(s,s)]; m2=N2(B,R0,K)[0]; gap.append(abs(m2-M).max()/w[1])
+        # limit Q_a=delta->0 (P4 route)
+        QQ=[]
+        for dl in(1e-2,1e-4,1e-6):
+            Ra=sl.solve_continuous_lyapunov(L(),-dl*I2); QQ.append(abs(N2(B,[Ra,R0[1],R0[2]],K)[0]-M).max()/w[1])
+        lim.append(QQ)
+        # exact flow, order e^2, leg a unstirred: R_a=e^2 X.  way 1 Lyapunov, way 2 linear system driven by z=b*c (rate 2d)
+        X=sl.solve_continuous_lyapunov(L(),-M)
+        A=np.zeros((3,3));A[:2,:2]=L();A[:2,2]=e;A[2,2]=-2*d; Y=sl.solve_continuous_lyapunov(A,-np.diag([0,0,4*d]))[:2,:2]
+        ex.append(abs(X-Y).max()/abs(X).max()); xm.append(np.linalg.eigvalsh(X)[0]/np.trace(X))
+        # settled rule from empty a: lowest eigenvalue/trace at small t; exact order e^2 from a start with no average of three
+        f=lambda t,ex0:sl.solve_continuous_lyapunov(L(),0*I2) if t==0 else None
+        def Ra(t,exact):
+            if not exact:
+                E=sl.expm(L()*t); return X-E@X@E.T
+            E=sl.expm(A*t); P=np.diag([0,0,1.]); C=E@P@E.T; Yf=sl.solve_continuous_lyapunov(A,-np.diag([0,0,4*d])); return (Yf-E@Yf@E.T+C)[:2,:2]
+        neg.append([[np.linalg.eigvalsh(Ra(t,x))[0]/np.trace(Ra(t,x)) for t in(.1,1,5,20,100)] for x in(0,1)])
+        # cap of 1c at the settled state R_a=X (leg a not stirred): survivors S=e^{Ls}Xe^{L's} against X
+        Xh=sl.sqrtm(X).real; Xi=np.linalg.inv(Xh); worst=0; Tc=0*e; Tu=0*e; h=.1
+        for sidx in range(3000):
+            t=(sidx+.5)*h; E=sl.expm(L()*t) if sidx==0 else E@Eh
+            if sidx==0: Eh=sl.expm(L()*h)
+            W=E@Xh; worst=max(worst,np.linalg.norm(Xi@W,2)**2)
+            if np.linalg.norm(Xi@W,2)>1+1e-12:
+                Z=Xi@W; st=1/np.linalg.norm(X,2)
+                Z0=Z.copy();y=Z.copy();tk=1.
+                for _ in range(300):
+                    G=y-st*(Xh@(Xh@y-W)); u,sv,v=np.linalg.svd(G); Zn=u@np.diag(np.minimum(sv,1))@v
+                    tn=(1+np.sqrt(1+4*tk*tk))/2; y=Zn+(tk-1)/tn*(Zn-Z0); Z0=Zn; tk=tn
+                Mm=Xh@Z0@np.linalg.inv(W)
+            else: Mm=I2
+            Tc=Tc+h*Mm@E@e*np.exp(-2*d*t); Tu=Tu+h*E@e*np.exp(-2*d*t)
+        capr.append(worst); capN.append(np.linalg.norm(np.outer(e,Tc-Tu)+np.outer(Tc-Tu,e))/np.linalg.norm(M)); gap.append(0*np.linalg.norm(Tu-T))
+    p=lambda x:"min %.3g median %.3g max %.3g"%(np.min(x),np.median(x),np.max(x))
+    print("least/greatest eigenvalue of N2_aa at the empty leg:",p(rat)); print("three ways differ by",max(gap))
+    print("limit Q_a->0 (1e-2,1e-4,1e-6): distance to border value, worst net",np.max(lim,0))
+    print("exact flow, leg a unstirred: R_a=e^2 X, least eig/trace of X",p(xm)," two ways differ",max(ex))
+    n=np.array(neg); print("start a empty, t=.1,1,5,20,100: least eig/trace, WORST of 20 nets\n  settled rule N2 ",n[:,0].min(0),"\n  exact at order e^2, no average of three at start",n[:,1].min(0))
+    print("1c's cap at the settled state with leg a not stirred: largest survivors/present",p(capr),"\n   change of N_aa by the cap / N2_aa",p(capN))

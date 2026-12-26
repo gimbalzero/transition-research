@@ -1,0 +1,3 @@
+couette-like, Re_c 500: True
+plane: None
+row guard, Ambrosia bed W: made-up held mean flow sin(pi y/2), nu 1/500, no mean-flow solve: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard

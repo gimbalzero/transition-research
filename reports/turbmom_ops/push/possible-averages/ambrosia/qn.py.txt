@@ -1,0 +1,19 @@
+"""A2 fail control: pairs and trios with linear motion only, no damping of trios (bed S, g=1, steady L); lowest eigenvalue over trace; RK4 at three steps. And RK4 of the forms at the committed steps (C++)."""
+from net import *; import subprocess
+def f(z,R,T):
+    L=z.L; t=z.ts[0]; Rl=L@R+R@H(L); s=ein('ijl,nj,ol->ino',t[0],R[1],R[2])+ein('ijl,mi,ol->mjo',t[1],R[0],R[2])+ein('ijl,mi,nj->mnl',t[2],R[0],R[1])
+    dT=ein('ia,ajl->ijl',L[0],T)+ein('ja,ial->ijl',L[1],T)+ein('la,ija->ijl',L[2],T)+s; N=[ein('ijl,mjl->im',t[0],T),ein('ijl,inl->jn',t[1],T),ein('ijl,ijo->lo',t[2],T)]
+    return Rl+np.array([q+q.T for q in N]),dT
+neg=0
+for s in range(1001,1021):
+    z=bedS(s); z.L=z.L.real; o=[]
+    for h in(.1,.05,.025):
+        low=0
+        for k in('ii','iii'):
+            R=startS(k,3).real; T=np.zeros((2,2,2))
+            for i in range(round(15/h)):
+                a=f(z,R,T);b=f(z,R+h/2*a[0],T+h/2*a[1]);c=f(z,R+h/2*b[0],T+h/2*b[1]);d=f(z,R+h*c[0],T+h*c[1]); R=R+h/6*(a[0]+2*b[0]+2*c[0]+d[0]);T=T+h/6*(a[1]+2*b[1]+2*c[1]+d[1]); e=np.linalg.eigvalsh(R).min()/np.einsum('aii->',R) if np.einsum('aii->',R)>0 else -9; low=min(low,e)
+                if low<-.02: break
+        o.append(low)
+    neg+=o[-1]<-1e-6 and o[-2]<-1e-6
+print('A2 fail control (no damping of trios): really negative in',neg,'of 20 nets')

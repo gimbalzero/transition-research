@@ -1,0 +1,102 @@
+"""A16 way 1: own program from the form's equations (own triads u=(p+q)/k, v=(p-q)/k; own marching of the memory; own fading kernel from net.fadeJ; own time stepping). Only the stirred round state E(k)
+is read from way 2 and its balance is checked here with the own transfer."""
+import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+from net import *; from w1table import T3,AX,PL; from scipy.interpolate import CubicSpline; import sys,time
+t0=time.time(); GL=np.polynomial.legendre.leggauss; d=np.load('round.npz'); n=int(sys.argv[1]) if len(sys.argv)>1 else 40; nt=int(sys.argv[2]) if len(sys.argv)>2 else 130; fac=float(sys.argv[3]) if len(sys.argv)>3 else 3.; ng=int(sys.argv[4]) if len(sys.argv)>4 else 3
+k=np.geomspace(.0015,6,n); x=np.log(k); lr=CubicSpline(np.log(d['k']),d['lr'])(x); fr=CubicSpline(np.log(d['k']),d['fr'])(x); SP=CubicSpline(x,np.eye(n)); quad=SP.integrate(x[0],x[-1])*k
+def panels(lo,hi,f,m):
+    e=[lo]; 
+    while e[-1]*f<hi: e.append(e[-1]*f)
+    e=np.array([0.]+e+[hi]); g,w=GL(m); h=np.diff(e)/2; return ((e[1:]+e[:-1])[:,None]/2+h[:,None]*g).ravel(),(h[:,None]*w).ravel()
+I,p,q,w=[],[],[],[]
+for i,a in enumerate(k):
+    A_,wa=panels(3e-4,2*k[-1]/a,fac,ng); B_,wb=panels(3e-4,1.,fac,ng); u=1+A_[:,None]; v=1-B_[None]; P_=(a*(u+v)/2).ravel(); Q_=(a*(u-v)/2).ravel(); W_=(wa[:,None]*wb[None]).ravel()*a*a/2*2     # v<0 by symmetry: x2
+    ok=(P_<k[-1])&(Q_>k[0])&(P_>k[0]); I.append(np.full(ok.sum(),i)); p.append(P_[ok]); q.append(Q_[ok]); w.append((W_*2*np.pi*P_*Q_/a)[ok])
+I,p,q,w=map(np.concatenate,(I,p,q,w)); K=k[I]; Bp,Bq=SP(np.log(p)),SP(np.log(q)); row=np.searchsorted(I,np.arange(n)); add=lambda z:np.add.reduceat(z,row,0)
+class TA(T3):
+    def push(z,R,A,form):
+        wa,wb,wc=z.dressed(A,form); ia,ib,ic=z.tri.T; Rx,Ry,Rz=R[ia],R[ib],R[ic]; F1=ein('tijl,tol->tijo',wa.conj(),Rz); F2=ein('tijl,tnj->tinl',wa.conj(),Ry)
+        D=.5*(ein('tijo,tmjo->tim',F1,wb)+ein('tinl,tmnl->tim',F2,wc))@Rx; return (ein('tinl,tol,tmno->tim',F2,Rz,wa)+D+H(D)).real
+tr=lambda X:X[:,0,0]+X[:,1,1]; df=lambda X:X[:,0,0]-X[:,1,1]
+def tables(k,p,q,forms,nphi=6,e=1e-3):
+    N=len(k); mu=np.clip((q*q-k*k-p*p)/(2*k*p),-1,1); sn=np.sqrt(1-mu*mu); f=2*np.pi*(np.arange(nphi)+.25)/nphi
+    pv=np.stack([np.outer(p*sn,np.cos(f)),np.outer(p*sn,np.sin(f)),np.repeat((p*mu)[:,None],nphi,1)],-1).reshape(-1,3); kv=np.zeros_like(pv); kv[:,2]=np.repeat(k,nphi); W=[kv,pv,-kv-pv]; m=len(kv)
+    P=[np.eye(3)-z[:,:,None]*z[:,None,:]/(z*z).sum(1)[:,None,None] for z in W]; Pr=np.concatenate(P)+0j; z=TA(np.zeros((3*m,3,3)),np.zeros((3*m,3,3)),np.arange(3*m).reshape(3,m).T,*pieces(*W,*P),[],[],np.zeros((0,3,3,3,3)))
+    av=lambda y:y.reshape(N,nphi).mean(1); prod=lambda j,Rm=None,l=None:np.concatenate([0*P[i] if i==j else (Rm if i==l else P[i]) for i in range(3)])+0j
+    b=[z.push(prod(j),Pr,'W0') for j in range(3)]; iso=np.array([av(tr(y))/2 for y in b]); o=dict(iso=iso,R=np.zeros((2,2,3,3,N)),L={g:np.zeros((2,2,3,3,N)) for g in forms})
+    for c,(S,ch) in enumerate(((AX,tr),(PL,df))):
+        for l in range(3):
+            s=ein('ti,ij,tj->t',W[l],S,W[l])/(W[l]**2).sum(1); D=P[l]@S@P[l]; sl=slice(l*m,(l+1)*m)
+            for j in range(3):
+                if j!=l: o['R'][c,0,l,j]=av(ch(z.push(prod(j,D,l),Pr,'W0'))); o['R'][c,1,l,j]=av(ch(b[j])*s)
+                for g in forms:
+                    X=[]
+                    for sg in(1,-1): A=Pr.copy(); A[sl]=P[l]-sg*.5*e*D; X.append(z.push(prod(j),A,g))
+                    o['L'][g][c,0,l,j]=av(ch(X[0]-X[1]))/(2*e); o['L'][g][c,1,l,j]=-av(ch(b[j])*s)
+    return o
+forms=('W0','W1'); T=[tables(K[a:a+2500],p[a:a+2500],q[a:a+2500],forms) for a in range(0,len(I),2500)]
+iso=np.concatenate([t['iso'] for t in T],-1); TR=np.concatenate([t['R'] for t in T],-1); TL={g:np.concatenate([t['L'][g] for t in T],-1) for g in forms}; 
+# channels (ax: trace, pl: difference) of X = a PSP + b sP at k=z: ax = -a+2b, pl = 2a
+toab=lambda y:np.stack([y[1]/2,y[0]/2+y[1]/4]); TR=toab(TR); TL={g:toab(TL[g]) for g in forms}; print('triads',len(I),'%.0fs'%(time.time()-t0),flush=True)
+# ---- fading kernels: h = 2 sum_p (k.S_p.k)(P_k p)(P_k p)^T/|k+p|^2, S_p = r [al PSP + be sP]
+def fadekernels():
+    Ker=np.zeros((5,n,n)); g,gw=GL(5); m1,wm=panels(1e-9,2.,4.,6); mu=m1-1; ph=2*np.pi*(np.arange(8)+.25)/8; sn=np.sqrt(np.maximum(1-mu*mu,0)); nv=np.stack([np.outer(sn,np.cos(ph)),np.outer(sn,np.sin(ph)),np.repeat(mu[:,None],8,1)],-1); Pn=np.eye(3)-nv[...,:,None]*nv[...,None,:]
+    for i,a in enumerate(k):
+        near=np.concatenate([x[i]+s*.5*.25**np.arange(9) for s in(1,-1)]); c=np.unique(np.clip(np.r_[np.linspace(x[0],x[-1],2*n),near,x[i]],x[0],x[-1])); hh=np.diff(c)/2; lp=((c[1:]+c[:-1])[:,None]/2+hh[:,None]*g).ravel(); wp=(hh[:,None]*gw).ravel(); pp=np.exp(lp); B=SP(lp)*(k**(11/3))/pp[:,None]**(11/3)
+        q2=(pp[:,None]-a)**2+2*a*pp[:,None]*m1; base=2*a*a*pp[:,None]**2/np.maximum(q2,1e-300)*pp[:,None]**3*wp[:,None]*wm*2*np.pi            # d3p = p^3 dlnp dmu dphi
+        a2,b2=nv[...,0]**2,nv[...,1]**2; T_=lambda zz,ax:((zz*(a2+b2)) if ax else (zz*(a2-b2))).mean(1); fs=[T_(Pn[...,2,2],1)/2]
+        for S in(AX,PL):
+            s=ein('...i,ij,...j->...',nv,S,nv); fs+=[T_((Pn@S@Pn)[...,2,2],S is AX),T_(s*Pn[...,2,2],S is AX)]
+        ker=[(base*y).sum(1)@B for y in fs]; H1=[ker[3]/2,ker[4]/2]; H2=[ker[1]/2+H1[0]/2,ker[2]/2+H1[1]/2]; Ker[0,i]=ker[0]; Ker[1,i],Ker[2,i],Ker[3,i],Ker[4,i]=H1[0],H1[1],H2[0],H2[1]
+    return Ker
+KK=fadekernels(); print('kernels %.0fs'%(time.time()-t0),flush=True)
+class St: pass
+def round_(lr):
+    o=St(); r=np.exp(lr); fast=max(np.sqrt((KK[0]@r).max()),k[-1]**2); slow=(np.sqrt(KK[0]@r)+k*k).min(); t=np.r_[0,np.geomspace(.003/fast,14/slow,nt-1)]; P_=np.zeros((nt,n)); G=np.ones((nt,n)); h=np.zeros(n); m=KK[0]@r; J=k*k
+    for a in range(nt-1):                                  # march: P' = nu k^2 + h, h' = K (r G)
+        dt=t[a+1]-t[a]; g1=G[a]
+        for _ in range(4): m1=KK[0]@(r*g1); h1=h+dt*(m+m1)/2; P_[a+1]=P_[a]+J*dt+dt*(h+h1)/2-dt*dt*(m1-m)/12; g1=np.exp(-P_[a+1])
+        G[a+1]=g1; h=h1; m=KK[0]@(r*g1)
+    wt=np.r_[np.diff(t),0]/2+np.r_[0,np.diff(t)]/2; o.t,o.P,o.G,o.wt,o.r,o.lr=t,P_,G,wt,r,lr; lP=np.log(np.maximum(P_[1:],1e-290))
+    o.wg=np.empty((len(I),nt)); 
+    for a in range(0,len(I),5000): s=slice(a,a+5000); o.wg[s,1:]=np.exp(-np.minimum(P_[1:,I[s]].T+np.exp(Bp[s]@lP.T)+np.exp(Bq[s]@lP.T),700))
+    o.wg[:,0]=1; o.th=o.wg@wt; o.slope=CubicSpline(x,lr)(x,1); rk,rp,rq=r[I],np.exp(Bp@lr),np.exp(Bq@lr); o.am=np.array([rp*rq,rk*rq,rk*rp])*w; o.X=add((o.am*iso).sum(0)*o.th); 
+    o.J=add(((o.am[0]*iso[0]+o.am[2]*iso[2])*o.th)[:,None]*Bp+((o.am[0]*iso[0]+o.am[1]*iso[1])*o.th)[:,None]*Bq)+np.diag(add((o.am[1]*iso[1]+o.am[2]*iso[2])*o.th)); return o
+def lin(o,form,change=True):
+    """dy/dt = f - A y ; y = (yA,yB), R1 = r(2 yA PSP + yB sP)"""
+    r=o.r; M=np.zeros((2*n,2*n)); c=k**(2/3); Yp,Yq=Bp*c/p[:,None]**(2/3),Bq*c/q[:,None]**(2/3); cR=np.einsum('abljt,jt->ablt',TR,o.am)*o.th
+    if change:
+        N2=2*n; E1=np.zeros((n,N2)); E2=E1.copy(); E1[np.arange(n),np.arange(n)]=2; E2[np.arange(n),n+np.arange(n)]=1; h1=h2=np.zeros((n,N2)); L1=[np.zeros((n,N2))]; L2=[np.zeros((n,N2))]
+        rate=lambda g,a,b:(lambda al,be:(KK[1]@al+KK[2]@be,KK[3]@al+KK[4]@be))((r*g)[:,None]*(E1-a),(r*g)[:,None]*(E2-b)); m=rate(o.G[0],L1[0],L2[0])
+        for a in range(nt-1):
+            dt=o.t[a+1]-o.t[a]; q1,q2=L1[-1],L2[-1]
+            for _ in range(4): mm=rate(o.G[a+1],q1,q2); g1,g2=h1+dt*(m[0]+mm[0])/2,h2+dt*(m[1]+mm[1])/2; q1,q2=L1[-1]+dt*(h1+g1)/2-dt*dt*(mm[0]-m[0])/12,L2[-1]+dt*(h2+g2)/2-dt*dt*(mm[1]-m[1])/12
+            L1.append(q1);L2.append(q2);h1,h2=g1,g2;m=rate(o.G[a+1],q1,q2)
+        LL=[np.array(L1),np.array(L2)]; cL=np.einsum('abljt,jt->ablt',TL[form],o.am)
+    for a in range(2):
+        for b in range(2):
+            f=(2 if b==0 else 1); M[a*n:a*n+n,b*n:b*n+n]+=(add(cR[a,b,1][:,None]*Yp+cR[a,b,2][:,None]*Yq)+np.diag(add(cR[a,b,0])))*f
+            if change:
+                Wt=o.wg*o.wt
+                acc=np.einsum('is,sim->im',add(cL[a,b,0][:,None]*Wt),LL[b])
+                for l,Y in((1,Yp),(2,Yq)):
+                    for i in range(n): s=slice(row[i],row[i+1] if i+1<n else len(I)); acc[i]+=np.einsum('js,sjm->m',Y[s].T@(cL[a,b,l,s][:,None]*Wt[s]),LL[b])
+                M[a*n:a*n+n]+=acc
+    # rows give the change of (coefficient of PSP, of sP) of dR; R1 = r(2 yA, yB)
+    M[:n]/=2*r[:,None]; M[n:]/=r[:,None]; f=np.r_[-np.ones(n),o.slope]; return f,np.diag(2*np.tile(k*k,2))-M
+def window(y,o):
+    c=4*np.pi*k**2*o.r*k**(7/3)/15; X=np.log(np.arange(4,17)*4.30e-3); return [float(CubicSpline(x,v)(X).mean()) for v in(-c*(7*y[:n]-y[n:]),-c*(y[n:]-y[:n]))]
+o=round_(lr); T=2/.0319; res=(o.X+fr)/o.r-2*k*k; E=4*np.pi*k*k*o.r
+print('round state read in: transfer sum %.4f of stirring; worst imbalance over (nu k^2 + rate) %.3f; theta*...ok'%(quad@(4*np.pi*k*k*o.X),(abs(res)/(2*k*k+k**(2/3)))[3:-3].max()),flush=True)
+from scipy.linalg import expm
+for form in forms:
+    for nm,ch in(('memory held',False),('full',True)):
+        if form=='W1' and not ch: continue
+        f,A=lin(o,form,ch); B=np.zeros((2*n+1,2*n+1)); B[:-1,:-1]=-A*T;B[:-1,-1]=f*T; print('own',form,nm,'KEPT C1 %.4f C2 %.4f'%tuple(window(expm(B)[:-1,-1],o)),'| settled %.4f %.4f'%tuple(window(np.linalg.solve(A,f),o)),'%.0fs'%(time.time()-t0),flush=True)
+for form in forms:
+  for steps in(20,40):
+    l=lr.copy(); y=np.zeros(2*n); dt=T/steps; op=None
+    for i in range(steps):
+        s=round_(l) if op is None else op; g0=s.X/s.r-2*k*k; Aj=s.J/s.r[:,None]-np.diag(s.X/s.r); lm=l+np.linalg.solve(np.eye(n)*2/dt-Aj,g0); m=round_(lm); g=m.X/m.r-2*k*k; Aj=m.J/m.r[:,None]-np.diag(m.X/m.r); ln=l+np.linalg.solve(np.eye(n)/dt-Aj/2,g-Aj@(lm-l))
+        f,A=lin(m,form); A=A+np.diag(np.tile((ln-l)/dt,2)); y=np.linalg.solve(np.eye(2*n)+dt/2*A,(np.eye(2*n)-dt/2*A)@y+dt*f); l=ln
+    s=St(); s.r=np.exp(l); print('own',form,'STOPPED steps %d C1 %.4f C2 %.4f | K %.3f eps %.3f %.0fs'%(steps,*window(y,s),quad@(k*k*s.r)/(quad@(k*k*o.r)),(quad@(k**4*s.r))/(quad@(k**4*o.r)),time.time()-t0),flush=True)

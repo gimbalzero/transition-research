@@ -1,0 +1,19 @@
+import numpy as np, struct
+def cx(a): a=np.ascontiguousarray(a,complex); return a.tobytes()
+def dump(fn,cases):
+    """cases: list of (net, tag, [R,...]); real nets: half=0; bed W half=1 (primary trios); complex 2x2: flag 2"""
+    with open(fn,'wb') as f:
+        f.write(struct.pack('i',len(cases)))
+        for z,tag,Rs in cases:
+            half=1 if hasattr(z,'K') else 0; cplx=2 if (z.n==2 and hasattr(z,'k')) else 0; tri=z.tri; X=z.X; sel=np.arange(len(tri))
+            if half:
+                sel=[];seen=set()
+                for t,q in enumerate(tri):
+                    if tuple(sorted(z.mir[q])) not in seen: sel.append(t); seen.add(tuple(sorted(q)))
+                sel=np.array(sel)
+            f.write(struct.pack('6i',z.N,z.n,len(sel),len(z.px),len(z.s),half|cplx)); Ls=z.Ls if hasattr(z,'Ls') else getattr(z,'Lshear',0*z.L)
+            for a in(z.L-Ls,Ls,z.V,X[0][sel],X[1][sel],X[2][sel]): f.write(cx(a))
+            for a in(tri[sel],z.px,z.pp): f.write(np.ascontiguousarray(a,np.int32).tobytes())
+            f.write(cx(z.J)); f.write(np.asarray(getattr(z,'mir',np.arange(z.N)),np.int32).tobytes()); f.write(z.s.astype(float).tobytes()); f.write(z.ws.astype(float).tobytes())
+            f.write(tag.encode()[:63].ljust(64,b'\0')); f.write(struct.pack('i',len(Rs)))
+            for R in Rs: f.write(cx(R))

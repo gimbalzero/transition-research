@@ -1,0 +1,44 @@
+"""Claims 3,4 and question c. Own code."""
+import numpy as np
+from scipy.special import j1
+from scipy.integrate import quad, solve_ivp
+f=lambda x:j1(2*x)/x if x>1e-9 else 1.
+z=np.concatenate([[1e-12],np.pi/2*(np.arange(1,400)+.25)])
+I3=sum(quad(lambda x:abs(f(x))**3,a,b)[0] for a,b in zip(z[:-1],z[1:])); I2=sum(quad(lambda x:f(x)**2,a,b)[0] for a,b in zip(z[:-1],z[1:]))
+print("claim 3: int|J1(2x)/x|^3 = %.5f (three equally fast legs); one leg across V, other two at kV: %.4f/(kV)"%(I3,I2))
+# one draw V, own Fourier-moment check: semicircle moments of g'=-g*g : Catalan
+c=[1.];
+for n in range(1,8): c.append(sum(c[i]*c[n-1-i] for i in range(n)))
+from math import factorial as F
+x=.4; print("   series of g'=-g*g at x=.4: %.8f  formula %.8f"%(sum((-1)**n*c[n]*x**(2*n)/F(2*n) for n in range(8)),f(x)))
+# claim 4: identity; and carrier-type X (number) leaves R alone although A^H A doesn't commute
+r=np.random.default_rng(3);C=lambda a,b:a@b-b@a
+A=r.normal(size=(3,3));X=A.T@A;R=r.normal(size=(3,3));R=R@R.T
+print("claim 4: tr R[X,[X,R]] %.6f  |[X,R]|^2 %.6f ; carrier form X=g^2 1: %.1e although |[A^H A,R]|=%.2f"%(np.trace(R@C(X,C(X,R))),np.linalg.norm(C(X,R))**2,np.linalg.norm(C(np.eye(3),C(np.eye(3),R))),np.linalg.norm(C(X,R))))
+# question c: carry R and the average of three, exact linear motion on all legs, source from pairs only, nothing else
+def run(n,trios,nw,S,d,g,seed,T=60):
+    r=np.random.default_rng(seed); L=-d*np.eye(n)
+    if n>1: L[1,0]=S
+    B=[]
+    for _ in trios:
+        t=r.normal(size=(3,n,n,n))*g; B.append(t-t.mean(0))
+    R0=[(lambda M:M@M.T)(r.normal(size=(n,n))) for _ in range(nw)]; s=sum(map(np.trace,R0)); R0=[q/s for q in R0]
+    def rhs(t,y):
+        R=y[:nw*n*n].reshape(nw,n,n); W=y[nw*n*n:].reshape(len(trios),n,n,n); dR=np.array([L@q+q@L.T for q in R]); dW=[]
+        for j,(a,b,c) in enumerate(trios):
+            t3=W[j]
+            for leg,sub in((a,'ijl,mjl->im'),(b,'ijl,iml->jm'),(c,'ijl,ijm->lm')):
+                h=np.einsum(sub,B[j][(a,b,c).index(leg)],t3); dR[leg]+=h+h.T
+            dW.append(np.einsum('ip,pjl->ijl',L,t3)+np.einsum('jp,ipl->ijl',L,t3)+np.einsum('lp,ijp->ijl',L,t3)
+              +np.einsum('ijl,mj,nl->imn',B[j][0],R[b],R[c])+np.einsum('ijl,mi,nl->mjn',B[j][1],R[a],R[c])+np.einsum('ijl,mi,nj->mnl',B[j][2],R[a],R[b]))
+        return np.concatenate([dR.ravel(),np.array(dW).ravel()])
+    low=lambda y:min(np.linalg.eigvalsh(q)[0]/abs(np.trace(q)) if n>1 else q[0,0]/sum(p[0,0] for p in y[:nw*n*n].reshape(nw,n,n)) for q in y[:nw*n*n].reshape(nw,n,n))
+    ev=lambda t,y:low(y)+1e-6
+    ev.terminal=True
+    s=solve_ivp(rhs,(0,T),np.concatenate([np.array(R0).ravel(),np.zeros(len(trios)*n**3)]),rtol=1e-10,atol=1e-13,events=ev,method='DOP853')
+    return s.t_events[0][0] if len(s.t_events[0]) else None
+for lab,n,tr,nw,S,d in(("one trio, one number per leg",1,[(0,1,2)],3,0,.05),("two trios sharing a leg, one number per leg",1,[(0,1,2),(0,3,4)],5,0,.05),("one trio, two shapes per leg, no shear",2,[(0,1,2)],3,0,.05),("one trio, two shapes per leg, shear",2,[(0,1,2)],3,1,.05)):
+    t=[run(n,tr,nw,S,d,1.,q) for q in range(20)]; h=[u for u in t if u is not None]
+    print("question c: %-45s goes negative in %d of 20; first at t %s"%(lab,len(h),("%.2f to %.2f"%(min(h),max(h)) if h else "-")),flush=True)
+# is |T|^2<=Ra Rb Rc forced by possibility? a=bc/sd, b,c dependent
+b=r.normal(size=10**6); c=np.sign(r.normal(size=10**6))*b; a=b*c; print("bound: a=bc, c=+-b: <abc>^2 = %.2f, Ra Rb Rc = %.2f, Ra<b^2c^2> = %.2f"%(np.mean(a*b*c)**2,np.mean(a*a)*np.mean(b*b)*np.mean(c*c),np.mean(a*a)*np.mean(b*b*c*c)))

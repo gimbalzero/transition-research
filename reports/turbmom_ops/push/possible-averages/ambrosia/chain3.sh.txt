@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia; while pgrep -f "python a11.py" >/dev/null; do sleep 3; done; bash a3_run.sh

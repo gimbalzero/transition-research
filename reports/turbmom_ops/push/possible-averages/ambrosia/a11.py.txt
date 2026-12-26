@@ -1,0 +1,26 @@
+"""A11: velocity drawn anew, wave zero as a swirl. Trio (k,-k,0), k and -k are mirror images: the third swirl has 3 shapes, so done with 3x3 matrices apart from net.py's box.
+effect on R_k: noise du_k^i = (1/M) sum ... For uniform V: piece 'V carries k into k'. W0: X = (k.V) A_k^H A_k ; W1: X = g^2 (k.V).  rate = theta-sum of 2*ws*k^2 V^2 * ( X R X^H - (X X R + R X X)/2 )"""
+from net import *
+z=bedB(); z.labels(.01,80,28)
+def run(z,R0,f,Vr,T,h,V3):
+    def rhs(R):
+        A=z.memory(R); N=z.exch(R,A,f); D=np.zeros_like(N)
+        for s in range(len(A)):
+            X=H(A[s])@A[s] if f=='W0' else (np.einsum('nii->n',H(A[s])@A[s]).real/2)[:,None,None]*np.eye(2)
+            D+=2*z.ws[s]*(X@R@H(X)-.5*(H(X)@X@R+R@H(X)@X))
+        return N,D*((z.k*z.k).sum(1)*V3)[:,None,None]
+    N,D=rhs(R0); g=abs(D).max()/abs(N).max(); out=[]
+    for on in(0,1):
+        R=R0.copy(); 
+        f1=lambda R:(lambda a:a[0]+on*a[1]+z.L@R+R@H(z.L))(rhs(R))
+        for _ in range(round(T/h)): k1=f1(R);k2=f1(R+h/2*k1);k3=f1(R+h/2*k2);k4=f1(R+h*k3);R=R+h/6*(k1+2*k2+2*k3+k4)
+        out.append(R)
+    return g,abs(out[1]-out[0]).max()/abs(out[0]).max(),np.linalg.norm(out[1]-out[0])/np.linalg.norm(out[0]),[np.einsum('aii->',x).real for x in out]
+import sys
+for seed in range(1201,1206):
+  for f in('W0','W1'):
+    R=stateB(z,seed,seed%2==0); u2=np.einsum('aii->',R).real/3
+    for m in(3,30):
+        if m==30 and (seed>1202 or f=="W0"): continue
+        g=run(z,R,f,m,5.,.25,m*m*u2) if (m==3 or f=='W1') else run(z,R,f,m,.5,.02,m*m*u2)
+        print('A11 bed B seed %d %s V = %d u_rms: gap in N %.3f, gap in R(t=%s) max %.4f norm %.4f'%(seed,f,m,g[0],'5' if (m==3 or f=='W1') else '0.5',g[1],g[2]),flush=True)

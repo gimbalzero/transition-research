@@ -1,0 +1,1 @@
+A2 fail control (no damping of trios): really negative in 20 of 20 nets

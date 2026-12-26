@@ -1,0 +1,60 @@
+"""Test object for the wording of Theorem A (NOT a proposal). One-time rule, smooth for every R except R=0 altogether:
+ T3 = theta*sig(R) + (M_a x M_b x M_c)(K3 sig - theta*sig),  M_x=R_x (R_x+k)^-1,  k = c (tr R)^2.5 * 1,   N = coupling contracted with T3.
+Process: white random couplings of strength theta (many copies) plus du_x = S_x[R]u_x dt, S_x=Y_x (R_x+k)^-1."""
+import numpy as np, scipy.linalg as sl
+from a_net import *
+th=1/(3*d); 
+def Ms(R,c=1.):
+    k=c*sum(np.trace(r) for r in R)**2.5
+    return [r@np.linalg.inv(r+k*I2) for r in R]
+def T3(B,R,K,c=1.):
+    s=sig(B,R); D=(K@s.ravel()).reshape(2,2,2)-th*s; M=Ms(R,c)
+    return th*s+np.einsum('ia,jb,lc,abc->ijl',*M,D,optimize=True)
+def N(B,R,K,c=1.): return con(B,T3(B,R,K,c))
+def F(B,R,K,Q,c=1.,LL=None):
+    LL=L() if LL is None else LL
+    return [LL@r+r@LL.T+q+n for r,q,n in zip(R,Q,N(B,R,K,c))]
+K=K3([L()]*3); r=np.random.default_rng(2100)
+# 1 door, energy, linear operator form
+low=0;en=0;
+for i in range(1000):
+    B=net(1001+i%20,1.); R=[(lambda A:A@A.T)(r.normal(size=(2,2))) for _ in range(3)]; f=r.normal(size=2); f/=np.linalg.norm(f); v=np.array([f[1],-f[0]])
+    x=i%3; R[x]=(0 if i%2 else 1)*np.outer(v,v); q=N(B,R,K); low=min(low,f@q[x]@f/max(abs(np.linalg.eigvalsh(q[x])))); en=max(en,abs(sum(map(np.trace,q)))/sum(np.abs(np.linalg.eigvalsh(z)).sum() for z in q))
+print("door: least f'Nf / largest eigenvalue, 1000 border states: %.2e   energy of the trio: %.1e"%(low,en))
+# 2 smooth through the border: 1st and 2nd differences along R_a = t*1 as t->0+, and t<0 side slightly
+B=net(1001,1.); R0=[0*I2,np.diag([.3,.5]),np.diag([.2,.4])]; g=lambda t:N(B,[t*I2]+R0[1:],K)[0]
+print("smooth at R_a=0 (finite strength): slope from step 1e-3,1e-4,1e-5:",[round(float(np.linalg.norm(g(h)-g(-h))/2/h),4) for h in(1e-3,1e-4,1e-5)],"one-sided",[round(float(np.linalg.norm(g(h)-g(0))/h),4) for h in(1e-3,1e-4,1e-5)])
+# 3 weak limit, every leg stirred, and leg a not stirred
+for lab,Qs in(("all legs stirred",[I2,I2,I2]),("leg a not stirred",[0*I2,I2,I2])):
+    res=[]
+    for e in(1e-4,1e-6,1e-8,1e-10,1e-12,1e-14):
+        w=0
+        for seed in range(1001,1021):
+            B=net(seed); R=[sl.solve_continuous_lyapunov(L(),-e*q) for q in Qs]
+            for _ in range(3): 
+                n=N2(B,R,K); R=[sl.solve_continuous_lyapunov(L(),-(e*q+z)) for q,z in zip(Qs,n)] if Qs[0][0,0]==0 else R
+                if Qs[0][0,0]==0: R[1:]=[sl.solve_continuous_lyapunov(L(),-e*q) for q in Qs[1:]]
+            if np.linalg.eigvalsh(R[0])[0]<0: continue
+            a=N2(B,R,K); b=N(B,R,K); w=max(w,max(np.linalg.norm(p-q)/np.linalg.norm(p) for p,q in zip(a,b)))
+        res.append(w)
+    print("weak settled flow, %s: worst |N-N2|/|N2| over 20 nets at e=1e-4..1e-14:"%lab," ".join("%.1e"%x for x in res))
+# 4 following from possible starts with a stiff solver; least eigenvalue. Energy: exchange adds zero, so no blow-up is allowed
+from scipy.integrate import solve_ivp
+iu=([0,0,1],[0,1,1])
+def pk(R): return np.concatenate([x[iu] for x in R])
+def up(y): return [np.array([[a,b],[b,c]]) for a,b,c in y.reshape(3,3)]
+def follow(B,R,Q,T,tol,meth,S=lambda t:1.):
+    s=solve_ivp(lambda t,y:pk(F(B,up(y),K,Q,LL=L(S(t)))),(0,T),pk(R),method=meth,rtol=tol,atol=tol*1e-3,max_step=1.)
+    m=min(min(np.linalg.eigvalsh(x)[0] for x in up(y))/sum(np.trace(x) for x in up(y)) for y in s.y.T)
+    return s.success,m,sum(np.trace(x) for x in up(s.y[:,-1])),up(s.y[:,-1])
+def starts(rs):
+    A=rs.normal(size=(3,2,2)); f=[a@a.T for a in A]; v=rs.normal(size=(3,2)); g=[np.outer(a,a) for a in v]; roll=[np.diag([1.,0])]*3; em=[0*I2]+f[1:]
+    return [[x/sum(map(np.trace,s)) for x in s] for s in(f,g,roll,em)]
+for G in(.1,1.):
+  ends=[]
+  for tol,meth in((1e-7,"BDF"),(1e-9,"BDF"),(1e-7,"Radau")):
+    rs=np.random.default_rng(2001); w=[];ok=0;E=[]
+    for seed in(1001,1002,1003):
+        for j,s in enumerate(starts(rs)):
+            o=follow(net(seed,G),s,[(0 if j==3 else .01)*I2,.01*I2,.01*I2],20,tol,meth,S=lambda t:1. if int(t/10)%2==0 else -1.); ok+=o[0]; w.append(o[1]); E.append(o[2])
+    print("g=%g, 12 starts to t=20 (S reversed at 10), %s tol %g: finished %d, least eigenvalue/trace %.1e, end traces %s"%(G,meth,tol,ok,min(w),np.round(E,3)),flush=True)

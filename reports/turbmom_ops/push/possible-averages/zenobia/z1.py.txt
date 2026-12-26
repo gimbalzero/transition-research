@@ -1,0 +1,53 @@
+"""Claims 1,2,8 and open question a. Own code. Complex waves, 3 shapes per leg, random stable non-normal L, white Gaussian stirring."""
+import numpy as np, scipy.linalg as sl
+r=np.random.default_rng(77); n=3
+cn=lambda *s:(r.normal(size=s)+1j*r.normal(size=s))/2**.5
+def stable():
+    A=cn(n,n)*1.5; return A-(np.linalg.eigvals(A).real.max()+.3)*np.eye(n)
+def coup():   # du_a=B[a](conj u_b,conj u_c) etc.; F=t_abc a b c, three pushes c1+c2+c3=0
+    t=cn(n,n,n,3); t[...,2]=-t[...,0]-t[...,1]; return t
+def N2(t,L,R):  # exact order e^2: triple T_ijl=<a b c>, dT/dt=sum L T + source; a*-eq: da*/dt=t1 b c  => da/dt=conj(t1) b* c*
+    Ra,Rb,Rc=R; c=t.conj()
+    # <(da) b c>= conj(t1)_xyz <b*_y b_j><c*_z c_l>
+    S=np.einsum('xyz,jy,lz->xjl',c[...,0],Rb,Rc)+np.einsum('xyz,ix,lz->iyl',c[...,1],Ra,Rc)+np.einsum('xyz,ix,jy->ijz',c[...,2],Ra,Rb)
+    I=np.eye(n); K=np.kron(np.kron(L[0],I),I)+np.kron(np.kron(I,L[1]),I)+np.kron(np.kron(I,I),L[2])
+    T=-np.linalg.solve(K,S.ravel()).reshape(n,n,n)
+    def h(X): return X+X.conj().T
+    # d<a_i a*_m> = <(da_i) a*_m>= conj(t1)_ijl <b*_j c*_l a*_m> = conj(t1 ..)*conj(T)
+    return [h(np.einsum('ijl,mjl->im',c[...,0],T.conj())),h(np.einsum('ijl,iml->jm',c[...,1],T.conj())),h(np.einsum('ijl,ijm->lm',c[...,2],T.conj()))],T
+lam_err=0;m=[];en=0;jump=[]; Xmin=[]; exc=[]
+for q in range(300):
+    L=[stable() for _ in range(3)]; t=coup(); v=[]; w=[]
+    for x in(1,2):
+        l,V=np.linalg.eig(L[x]); k=np.argmax(l.real); v.append(V[:,k]); w.append(l[k])
+    R=[np.zeros((n,n),complex)]+[np.outer(z,z.conj()) for z in v]
+    Ns,T=N2(t,L,R); p=np.einsum('xyz,y,z->x',t[...,0].conj(),v[0].conj(),v[1].conj())
+    # u_a is pushed by b*c*; <a b c> turns with l_b+l_c (no conjugate)
+    Tt=-np.linalg.solve(L[0]+(w[0]+w[1])*np.eye(n),p); 
+    M=np.outer(p,Tt.conj()); M=M+M.conj().T
+    TT=None
+    ev=np.linalg.eigvalsh(Ns[0]); ip=np.vdot(Tt,p); lam=np.sqrt(np.linalg.norm(Tt)**2*np.linalg.norm(p)**2-ip.imag**2)-ip.real
+    # direct: order of legs: L acts on a,b,c in <abc>; phase bookkeeping -> compare
+    lam_err=max(lam_err,abs(-ev[0]-lam)/abs(ev).max()); m.append(-ev[0]/abs(ev).max()); en=max(en,abs(sum(np.trace(z) for z in Ns))/sum(np.abs(np.linalg.eigvalsh(z)).sum() for z in Ns))
+    # settled states near: all legs stirred, q_a=d
+    qs=[1e-8*np.eye(n)]+[sl.sqrtm(np.eye(n))*1e-8-(L[x+1]@R[x+1]+R[x+1]@L[x+1].conj().T) for x in(0,1)]
+    R0=[sl.solve_continuous_lyapunov(L[x],-qs[x]) for x in range(3)]
+    jump.append(np.linalg.norm(N2(t,L,R0)[0][0]-Ns[0],2)/lam)
+    # settled, leg a unstirred, b c fully stirred: R_a=e^2 X
+    R1=[np.zeros((n,n),complex)]+[sl.solve_continuous_lyapunov(L[x],-np.eye(n)) for x in(1,2)]
+    N1=N2(t,L,R1)[0][0]; X=sl.solve_continuous_lyapunov(L[0],-N1); e=np.linalg.eigvalsh(X); Xmin.append(e[0]/e.sum())
+    # Q_a stirred at the empty start: least q (times 1) that removes the clash
+print("300 nets: lam formula against eigenvalue of the full trio average, worst rel gap %.1e; energy %.1e; lam/|N2| min %.2e median %.2f max %.2f"%(lam_err,en,min(m),np.median(m),max(m)))
+print("settled states with q_a=1e-8: |N2-N2[R*]|/lam worst %.1e  (so gap to a possible rule at R* stays >= lam)"%max(jump))
+print("leg a unstirred, settled: X least eig/trace min %.2e (never negative)"%min(Xmin))
+# claim 8: nearest point, single averages can get worse
+x=np.diag([.7,0.]);xp=np.diag([1.,-.5]); l,V=np.linalg.eigh(xp); y=(V*l.clip(0))@V.T
+print("claim 8: exact diag(.7,0), estimate diag(1,-.5): distance %.3f -> %.3f; error of total energy %.2f -> %.2f"%(np.linalg.norm(xp-x),np.linalg.norm(y-x),abs(np.trace(xp-x)),abs(np.trace(y-x))))
+def pe(M,tr):
+    l,V=np.linalg.eigh(M);u=np.sort(l)[::-1];cs=(np.cumsum(u)-tr)/np.arange(1,len(u)+1);return (V*(l-cs[np.where(u>cs)[0][-1]]).clip(0))@V.T
+worse=[0,0];tot=0
+for _ in range(20000):
+    A=r.normal(size=(3,3));A=A@A.T;Z=r.normal(size=(3,3))*2;Z=(Z+Z.T)/2;Z-=np.trace(Z)/3*np.eye(3);E=A+Z
+    if np.linalg.eigvalsh(E)[0]>=0: continue
+    tot+=1;P=pe(E,np.trace(A)); worse[0]+=abs(P[0,1]-A[0,1])>abs(Z[0,1])+1e-12; worse[1]+=np.linalg.norm(P-A)>np.linalg.norm(Z)*(1+1e-12)
+print("energy held, %d estimates that needed repair: one named average (uv) got worse in %.0f%%, the whole distance in %.0f"%(tot,100*worse[0]/tot,worse[1]))
