@@ -1,0 +1,1 @@
+commit f6d23f0; cmd: python tools/v2_second_channel.py D 0.005 1e-06 2 /root/second; env: OMP_NUM_THREADS=1 
