@@ -1,0 +1,4 @@
+commit 7e781c91; cmd: python reports/turbmom_ops/push/fast-sum/cap/ten.py /tmp/claude-0/s/907839068124/scratchpad/bench 38 /tmp/claude-0/s/907839068124/scratchpad/ten; env: OMP_NUM_THREADS=1 
+row guard: passed
+224 waves, 39 unknowns a block, 64 heights, 24 ages
+evaluation 1: off by 5.575% | core s: all 308 = sum 102, fading 132, rest of the memory 13, cap's maps 62 (6948 maps, mean 8.9 ms, worst 59; uncertified 0, most cut 15) ; wall 136 s | renewal: 7 inner sums, core s 939, wall 361; step's lowest eigenvalue of R over the largest -1e-19
