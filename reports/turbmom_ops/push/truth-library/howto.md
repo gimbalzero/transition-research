@@ -9,7 +9,7 @@ after a comparison is a new idea, says that it has seen these data, and can't us
 **Box A may be used since 26 December, 14:50 UTC** (`data/A_*.npz`, t 10 to 110; marks in `data/marks_t110.txt`), on these terms (Ada, after the averages were seen):
 - Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)".
 - Comparisons count only from y+ 30 up. Below that a comparison is "open" and gives no answer either way.
-- A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For anything that table doesn't list (budgets, spectra, pairs), ask me for the A-to-B difference first.
+- A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For budgets, spectra and pairs take it from `data/B_*.npz`, waves both runs have; **B's files are there for this difference only.**
 - After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B, C, D and E: not yet.
 **Speeds:** this page's cases are at Re_tau 150. Ask the row guard before you take another one.
 
@@ -42,6 +42,8 @@ The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wal
   rate = prod + turb + pdiff + pstrain + visc - loss. Error bars: from blocks of 5, 10 and 20 time units, the widest counts; the bulk speed remembers itself for about 9. Never treat snapshots as independent.
 - `OUT_spectra.npz`: `uu`.. [height, kz >= 0, kx >= 0]. Mirror waves are added in, so the plain sum over kz and kx is the stress.
 - `OUT_pairs.npz`: `R[kz, kx, i, j]` = <q_i q_j*> of one wave, not summed over mirrors, q = (u, v, w) one after the other, each at the heights `y` (whole gap, 0 to 2).
+- `OUT_bars.npz` (`python tools/chdns_bars.py RUN OUT --t0 10 --t1 110`): 95% half-widths, same arrays and order as the spectra and pairs (`R`: real and imaginary part). **Single waves are known far less well than profiles:** at the
+  strongest wave of A 13 to 33%, by quantity. Many waves are read at once here: about one in twenty lies outside its bar by chance, so a miss at one wave says nothing.
 
 ## Calliope: switch classes of trios off
 The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:
