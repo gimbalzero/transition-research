@@ -31,4 +31,4 @@
 ## Not shown, not checked
 - One low speed, one flow, no logarithmic range, nothing longer than the box.
 - The runs' logs aren't replayed by `tools/verify_logs.py`: a run takes hours. D was made again bit for bit on another machine.
-- Nobody but me has read the averaging program line by line; the published case and the budgets are its test.
+- I know of no line-by-line reading of the averaging program by anybody else; the published case and the budgets are its test.
