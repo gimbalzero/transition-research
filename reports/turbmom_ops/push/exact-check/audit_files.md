@@ -1,4 +1,4 @@
-# Files for the audit of box D's words (written 26 December, before any word was printed)
+# Files for the audit of box D's words (first written 26 December, before any word was printed)
 
 Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth library* means branch `claude/push-truth-library`, *coordinator's branch* `claude/upbeat-ptolemy-prz23u`.
 
@@ -17,7 +17,8 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 | Sums and form runs | `logs/D_forms.log` (commit 7500659; settings, energy made, uncertified maps, sha256 of each form file) |
 | The two starts that ran out of memory | `logs/D_forms_first_start.log` (6ce4e8f), `logs/D_forms_second_start.log` (44f0784) |
 | sha256 of the 40 block sums and 10 form files | `logs/D_sums.sha256` |
-| The words | `logs/D_word.log`, **doesn't exist yet**; from `python tools/exact_check.py word runs/exact/Dsums`, without `--low` |
+| The words | `logs/D_word.log` (commit 92a3279, 26 December, 18:26 UTC), from `python tools/exact_check.py word runs/exact/Dsums`, without `--low` |
+| A first start of the same command, killed for lack of memory in E4 beside box C's sampling; it printed E1 to E3 and no word | `logs/D_word_first_start.log` |
 
 **Not in git, too large; on Aurelio's machine only:** `runs/exact/D` (1240 snapshots) and `runs/exact/Dsums` (4.2 GB). A judge on another machine can read the logs and programs, but can repeat the word only after making them again
 (about 1 h for D, 1.3 h for the sums and forms, 4 cores, 16 GB) with the commands in the first line of the two logs.
@@ -30,3 +31,6 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 - The program prints an older wording of the label, and only with `--low`. The label of F-c is written by hand beside the numbers.
 - E1 may fail on Q3 from the number of modes alone (noted in the second gate report); by the plan that means "no answer" for it.
 - Not run: the full test suite, CI on this branch's last commits, `tools/verify_logs.py` on the logs of D (they aren't validation logs).
+- *Added after the words:* the order was box C's chain first (18:21:37 UTC, commit 92a3279), then `word` on D (18:24:41 and again 18:26:03 UTC). For the second start box C's chain was stopped by hand after 7 finished blocks, and resumed at 18:28:08 UTC. No program or setting changed between the two starts.
+- The program at 92a3279 differs from 7500659, which made D's sums and forms, by the option for the pressure table on disk; `word` doesn't use it.
+- "The wobble": the program compares the exact exchange *with* the wobble of the plane average against the one *without* it. It isn't a change of the form's r and d computed directly.

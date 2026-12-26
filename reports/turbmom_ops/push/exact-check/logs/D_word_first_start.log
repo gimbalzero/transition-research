@@ -1,0 +1,10 @@
+commit 92a3279 2026-12-26T18:24:41Z; cmd: python tools/exact_check.py word runs/exact/Dsums
+E1  balance against triples: waves: r 1.003 d 0.011, waves and heights: r 1.002 d 0.015, feeds uv: r 1.004 d 0.008 | hold
+E2  one half against the other: waves: r 1.036 d 0.075, waves and heights: r 1.040 d 0.079, feeds uv: r 0.968 d 0.030 | hold
+E3  exact without the trios that hold a streak: {'waves': 'misses', 'waves and heights': 'misses', 'feeds uv': 'misses'}
+E4  change of (r, d) by the numerics
+    ages: waves: +0.001 -0.008, waves and heights: -0.007 -0.004, feeds uv: +0.004 +0.002
+    border5: waves: +0.000 -0.000, waves and heights: +0.001 +0.000, feeds uv: +0.000 -0.000
+    border7: waves: -0.000 +0.000, waves and heights: +0.000 +0.000, feeds uv: -0.000 -0.000
+/bin/bash: line 3: 10947 Killed                  OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python tools/exact_check.py word runs/exact/Dsums
+exit 137
