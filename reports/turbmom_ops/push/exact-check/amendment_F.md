@@ -26,6 +26,7 @@ That difference doesn't exist for r and d: neither A nor B can be put into the b
 
 ## F4. Program
 `tools/exact_check.py word OUT`, unchanged in what it prints. The option `--low 30` was added for the draft and isn't run on D or C.
+*Note, 26 December 15:05 UTC:* the first start of S2 on D ended after a minute, exit 137: four samplers setting up at once ran out of memory. No block was written and nothing was read. The set-ups now wait for each other; no number, order or setting changes.
 
 ## F5. What may be said
 *(F-e)*

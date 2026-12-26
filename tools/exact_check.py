@@ -7,6 +7,7 @@
 
 Everything saves as it goes and goes on from there.  OUT holds large files and stays out of git.  No bulk velocity, friction or profile is printed."""
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -49,10 +50,12 @@ def streaks_off(sim):
 
 
 def sample(p):
-    sim, ch, snaps = setup(p.run, p.Nv)
-    ch.kern = None
-    sa = ec.Sampler(sim, ch)
     p.out.mkdir(parents=True, exist_ok=True)
+    with open(p.out / "setup.lock", "w") as lock:                        # one set-up at a time: 4 to 7 GB for half a minute, 1 to 2 GB after it
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        sim, ch, snaps = setup(p.run, p.Nv)
+        ch.kern = None
+        sa = ec.Sampler(sim, ch)
     (p.out / "run.txt").write_text(str(p.run))
     edges = np.linspace(p.t0, p.t1, p.blocks + 1)
     when = np.array([float(np.load(f)["t"]) for f in snaps])
