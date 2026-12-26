@@ -1,0 +1,4 @@
+nets d 0.14 step 0.7 to 60.0, directions 7, cut in (a) 0.0: heights 149, partner sizes 225, ages 25, clock 37
+(a) partners below p y = 0.03: gain 2.5384e+02 loss 2.5341e+02 sum 1.52e+00: ratio 6.0e-03 (heights 0.3 < ky < 5);  energy of waves 0.3 < ky < 5: gain 8.1531e+02, sum +2.60e+00, ratio +3.2e-03
+(a) partners below p y = 0.01: gain 1.8045e+02 loss 1.8036e+02 sum 5.09e-01: ratio 2.8e-03 (heights 0.3 < ky < 5);  energy of waves 0.3 < ky < 5: gain 5.7871e+02, sum +7.91e-01, ratio +1.4e-03
+(a) partners below p y = 0.003: gain 9.5273e+01 loss 9.5253e+01 sum 1.36e-01: ratio 1.4e-03 (heights 0.3 < ky < 5);  energy of waves 0.3 < ky < 5: gain 3.0535e+02, sum +1.92e-01, ratio +6.3e-04
