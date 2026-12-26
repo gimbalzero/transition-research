@@ -49,3 +49,6 @@ resumed at t = 4.60
 RT6 t 4.70  energy 3.8832  share of <uv> 0.745  lowest -1.2e-09 own -1.6e-09  budget miss of the last full unit -1.1e-04
 RT6 t 4.80  energy 3.8034  share of <uv> 0.735  lowest -1.7e-09 own -2.3e-09  budget miss of the last full unit -1.1e-04
 RT6 t 4.90  energy 3.7280  share of <uv> 0.725  lowest -2.1e-09 own -2.9e-09  budget miss of the last full unit -1.1e-04
+RT6 t 5.00  energy 3.6581  share of <uv> 0.714  lowest -2.4e-09 own -3.5e-09  budget miss of the last full unit -1.1e-04
+RT6 t 5.10  energy 3.5945  share of <uv> 0.703  lowest -2.6e-09 own -3.8e-09  budget miss of the last full unit -3.1e-06
+RT6 t 5.20  energy 3.5374  share of <uv> 0.693  lowest -2.6e-09 own -3.9e-09  budget miss of the last full unit -3.1e-06
