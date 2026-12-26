@@ -1,8 +1,7 @@
 """Form 1c's own change of the partners' averages at first order in S, its exchange included: R1(k,t)/S = al(k,t) 2(n.e.n) P + be(k,t) 2(P e P)' for U_x = S y switched on at t = 0
 (e_xy = e_yx = 1/2, ' = without its trace, n by label). Linear motion gives d al/dt = U/2 + 2 nu t k^2 U, d be/dt = -U at first order (derived below, checked in check_partners.py).
 The exchange of the state with shear minus that of the state without is read at `nodes` sizes on sampled directions and their mirror images and projected on the two shapes.
-python partners.py N nu T nt SPECTRUM_GLOB OUT.npz [S npast ndir]   -> al, be at the nodes, for sheory.answers(..., way '1cX')"""
-import glob, sys, time
+Used from predict.py only. al and be are the theory's own lopsided averages, that is its stress: they stay in memory and are never printed or stored (plan, section 7)."""
 import numpy as np
 from sheory import MIR, Sheory, expm, P_
 
@@ -80,9 +79,3 @@ class Partners:
                 Nm = N if j == 0 else 1.5 * N - 0.5 * NN[-2]; f = src(j * dt + dt / 2) + Nm; e = eta * dt; phi = np.where(e > 1e-8, (1 - np.exp(-e)) / np.maximum(e, 1e-8), 1.0); a[j + 1] = a[j] * np.exp(-e) + dt * phi * f
             if say: print("level %d of %d" % (j + 1, nt), flush=True)
         self.a = a; return a
-
-
-if __name__ == "__main__":
-    from predict import spectrum
-    N, nu, T, nt = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]); th = Sheory(N, nu); U = spectrum(th, sorted(glob.glob(sys.argv[5]))); S = float(sys.argv[7]) if len(sys.argv) > 7 else 0.5
-    p = Partners(th, U, S, T, nt, int(sys.argv[8]) if len(sys.argv) > 8 else nt - 1, int(sys.argv[9]) if len(sys.argv) > 9 else 10); a = p.run(); np.savez(sys.argv[6], t=p.t, x=p.x, a=a, gain=p.gain, loss=p.loss)

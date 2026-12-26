@@ -17,7 +17,7 @@
 
 | Way | Rate of forgetting |
 |---|---|
-| **size** ("shear acts only through linear motion") | the unsheared rate at the wave's present size, the same in all directions |
+| **size** (1c with its partners kept round; one way of having linear motion alone, not the only one: see "fresh" in plan.md) | the unsheared rate at the wave's present size, the same in all directions |
 | label | the same at its size at birth; differs little from "size" |
 | **1c** | from the partners' present averages, which linear motion has made lopsided, at their present waves |
 

@@ -1,7 +1,34 @@
-trio L         chi 0.33 [-0.41, 1.12], true 0.6 at clock 1.2; without matching 0.51  ok
-trio M         chi 0.56 [0.29, 0.82], true 0.6 at clock 1.2; without matching 0.68  ok
-trio E         chi 0.28 [-0.25, 0.80], true 0.6 at clock 1.2; without matching 0.30  ok
-single 2.5-5   chi 0.59 [0.54, 0.64], true 0.6 at clock 1.2; without matching 0.82  ok
-single 5-8     chi 0.59 [0.58, 0.60], true 0.6 at clock 1.2; without matching 0.83  ok
-single 8-12.7  chi 0.60 [0.59, 0.61], true 0.6 at clock 1.2; without matching 0.87  ok
-known answer found: pass
+mix   A trio L         chi -0.97 [-3.16, +1.36], true +0.60; clock 1.21, true 1.2; -; -   ok
+mix   A trio M         chi +0.53 [+0.14, +0.92], true +0.60; clock 1.21, true 1.2; -; -   ok
+mix   A trio E         chi +0.82 [+0.35, +1.32], true +0.60; clock 1.21, true 1.2; -; -   ok
+mix   A single 2.5-5   chi +0.57 [+0.36, +0.77], true +0.60; clock 1.22, true 1.2; yes, 1c's way; undecided hangs on the clock  ok
+mix   A single 5-8     chi +0.58 [+0.49, +0.67], true +0.60; clock 1.22, true 1.2; yes, 1c's way; undecided hangs on the clock  ok
+mix   A single 8-12.7  chi +0.63 [+0.59, +0.67], true +0.60; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+mix   B trio L         chi -0.18 [-1.12, +0.82], true +0.60; clock 1.21, true 1.2; -; -   ok
+mix   B trio M         chi +0.49 [+0.31, +0.67], true +0.60; clock 1.21, true 1.2; yes, 1c's way; undecided   ok
+mix   B trio E         chi +0.47 [+0.20, +0.71], true +0.60; clock 1.21, true 1.2; not seen; undecided   ok
+mix   C single 2.5-5   chi +0.72 [+0.51, +0.93], true +0.60; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+mix   C single 5-8     chi +0.58 [+0.52, +0.65], true +0.60; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+mix   C single 8-12.7  chi +0.55 [+0.48, +0.63], true +0.60; clock 1.22, true 1.2; yes, 1c's way; undecided hangs on the clock  ok
+READING: line by line, no joint reading
+1c    A trio L         chi -0.56 [-2.76, +1.76], true +1.00; clock 1.21, true 1.2; -; -   ok
+1c    A trio M         chi +0.93 [+0.54, +1.32], true +1.00; clock 1.21, true 1.2; -; -   ok
+1c    A trio E         chi +1.22 [+0.75, +1.72], true +1.00; clock 1.21, true 1.2; -; -   ok
+1c    A single 2.5-5   chi +0.97 [+0.76, +1.16], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right hangs on the clock  ok
+1c    A single 5-8     chi +0.98 [+0.89, +1.07], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+1c    A single 8-12.7  chi +1.03 [+0.99, +1.07], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+1c    B trio L         chi +0.23 [-0.72, +1.22], true +1.00; clock 1.21, true 1.2; -; -   ok
+1c    B trio M         chi +0.89 [+0.71, +1.07], true +1.00; clock 1.21, true 1.2; yes, 1c's way; about right   ok
+1c    B trio E         chi +0.87 [+0.60, +1.11], true +1.00; clock 1.21, true 1.2; yes, 1c's way; about right   ok
+1c    C single 2.5-5   chi +1.12 [+0.91, +1.32], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right hangs on the clock  ok
+1c    C single 5-8     chi +0.98 [+0.91, +1.05], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+1c    C single 8-12.7  chi +0.95 [+0.88, +1.03], true +1.00; clock 1.22, true 1.2; yes, 1c's way; about right   ok
+READING: line by line, no joint reading
+fresh A single 2.5-5   chi -0.27 [-0.48, -0.07], true -0.26; clock 1.22, true 1.2; below 1c's way, cause open; wrong   ok
+fresh A single 5-8     chi -0.24 [-0.33, -0.15], true -0.24; clock 1.22, true 1.2; below 1c's way, cause open; wrong   ok
+fresh A single 8-12.7  chi -0.19 [-0.23, -0.15], true -0.22; clock 1.22, true 1.2; below 1c's way, cause open; wrong   ok
+fresh C single 2.5-5   chi -0.12 [-0.33, +0.08], true -0.26; clock 1.22, true 1.2; not seen; wrong   ok
+fresh C single 5-8     chi -0.24 [-0.31, -0.17], true -0.24; clock 1.22, true 1.2; below 1c's way, cause open; wrong   ok
+fresh C single 8-12.7  chi -0.26 [-0.33, -0.19], true -0.22; clock 1.22, true 1.2; below 1c's way, cause open; wrong   ok
+READING: line by line, no joint reading
+known answers found: pass

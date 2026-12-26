@@ -68,6 +68,7 @@ def main():
         np.savez(st + ".tmp.npz", u=u, w=0); os.replace(st + ".tmp.npz", st); print("spun up", flush=True)
     iw = np.rint(b.k20).astype(int); cnt = np.maximum(np.bincount(iw.ravel(), (b.w * b.keep).ravel()), 1); K2 = int((N / 3)**2 + 1e-9)
     for w in range(w0, nwin):
+        if time.time() > float(os.environ.get("STOP", "inf")): print("stopped by the clock before window", w, flush=True); break
         a = time.time(); r = np.random.default_rng([seed, w]); plane = ((0, 1), (1, 2), (2, 0))[w % 3]; b.setup(0.0, *plane)
         e2 = lambda x: np.bincount(iw.ravel(), (b.w * b.keep * 0.5 * (np.abs(x)**2).sum(0)).ravel()); sp = e2(u); z = b.random(r, lambda k: k**2) * b.rt(N**1.5); d = (z * np.sqrt(sp / cnt)[iw]).astype(b.ct)
         sg = [b.signs(r) for _ in cl]; tang = [b.signed(c, u, sg[j]) for j, c in enumerate(cl)] + ([d] if one else []); kicks = None if os.environ.get("STIR") == "0" else [b.draw(r).astype(np.float32) for _ in range(nlag * every)]

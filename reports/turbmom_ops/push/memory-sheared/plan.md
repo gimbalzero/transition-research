@@ -1,5 +1,5 @@
-# How does a mean shear change the memory of swirls? Plan (Clothilde, 2026-12-26)
-**Runs:** the exact equations in Dashiell's steady stirred box, with a weak uniform shear switched on at the moment of the nudge. **Decides:** whether the shear changes the *forgetting* of swirls, or acts only through linear motion, and whether form 1c gives that change. **First read** [symmetry.md](symmetry.md) (half a page: what symmetry allows, the three ways, the rivals).
+# How does a mean shear change the memory of swirls? Plan (Clothilde, 2026-12-26; frozen with conditions, `judge/memory_under_shear_measured_gate.md`; C1 to C8 are in the text)
+**Runs:** the exact equations in Dashiell's steady stirred box, with a weak uniform shear switched on at the moment of the nudge. **Decides:** whether the answers of swirls and trios change under shear as form 1c says, or as 1c does with its partners kept round. **First read** [symmetry.md](symmetry.md) (half a page: what symmetry allows, the three ways, the rivals).
 **Can't say:** anything on strong shear, on flow that was already lopsided when the swirl was born, on walls, on high speed, or how to repair 1c. No measured number enters, chooses or adjusts an equation.
 
 ## 1. Known from our own work and from print
@@ -15,7 +15,9 @@ Same field at birth, same nudges, same kicks at +S and -S (S = 0.5; the energy t
 - **Tensor reading:** the part xy + yx of the answer; **direction reading:** its energy weighted by 2 n_x n_y. First order = half the difference of +S and -S, divided by S.
 
         c = area under the first-order tensor answer / area under the unsheared answer
-        chi = (c fluid - c size) / (c 1c - c size)        0: linear motion alone      1: form 1c's change of forgetting
+        chi = (c fluid - c size) / (c 1c - c size)
+
+0: form 1c with its partners kept round ('size'); 1: form 1c. Neither end is exact at order S t³, and 0 is not the only way to have linear motion alone. A third way, 'fresh', also with round partners, lets each piece the shear makes forget from its own birth: G1(t) = int ds G0(t-s) L(s) G0(s), viscosity exact. Its chi, at the matched clock, is printed for the three sizes of singles (about -0.26 on the made-up spectrum).
 
 Areas run to the lag where the theory's unsheared curve is at 5%, or to T. An area over ages is what the exchange itself uses.
 
@@ -40,7 +42,15 @@ Areas run to the lag where the theory's unsheared curve is at 5%, or to T. An ar
 | **B** | 96, 0.0169 | E three times, M twice, L once, own signs each | +S, -S | 320 | trios | about 9 |
 | **C** | 128, 0.0118 | single | +S, -S | 40 | singles at a second speed | about 2 |
 
-T = 0.48, step 0.008 (C 0.006), 10 lags, the plane of the shear goes round xy, yz, zx. **Order: A, C, B.** B is cut at the last window that ends by 05:30 UTC on 27 December, whatever it holds; nothing is added. No set is opened before all sets have ended.
+T = 0.48, step 0.008 (C 0.006), 10 lags, the plane of the shear goes round xy, yz, zx. **Order: A, C, B.** No window of B starts after 05:00 UTC on 27 December, whatever B holds; nothing is added. No set is opened before all sets have ended.
+Commands, one line per chain (`chain.sh`, started by `launch.sh`), k = 1 to 4; no seed is used in two sets, in the pilot (901 to 904) or in the paired checks (901 to 904 with their own stream):
+
+    A   srun.py  96 0.0169 0.5 (110+k) 15 0.48 0.008 10 DIR/A A 12
+    C   srun.py 128 0.0118 0.5 (130+k) 10 0.48 0.006 10 DIR/C C 12
+    B   srun.py  96 0.0169 0.5 (120+k) 80 0.48 0.008 10 DIR/B B 12
+
+Theory: `predict.py` with ways 1cX, size, label, fresh, at clocks 0.7, 1.0, 1.4, age step 0.024, past 0.24, directions 10, once for each set with that set's own spectrum (`theory.sh`). The same at age step 0.048; the change from it is printed in units of the gap. For C the theory's sums take waves up to 32 (the fluid has them up to 42.7); what the waves above 32 do is shown on A by leaving out those above 24.
+Words on singles come from A and C, each alone; words on M and E come from B alone. A's trios are printed without a word.
 Number of windows from the pilot's scatter alone (4 windows, other seeds; averages neither printed nor looked at; `pilot_scatter.log`): expected 95% half widths of chi 0.1 to 0.25 for singles, 0.2 for M, 0.3 for E, 1 for L. So **L carries no word.** Class S is left out: its two theories are close and it is all viscosity.
 
 ## 5. Marks
@@ -48,35 +58,39 @@ Number of windows from the pilot's scatter alone (4 windows, other seeds; averag
 
 | Question | Word | Rule |
 |---|---|---|
-| Does the shear change the forgetting? | **yes, 1c's way** | whole interval of chi above 0 and above the value of "label" |
-| | **yes, the other way** | whole interval below both |
+| Which side of the ways with round partners? | **yes, 1c's way** | whole interval of chi above 0 and above "label" |
+| | **yes, the other way** | whole interval below 0, below "label" and below "fresh" |
+| | **below 1c's way, cause open** | below 0 and "label" but not below "fresh". For trios "fresh" isn't computed, so this is the lowest word there |
 | | **not seen** | all else |
 | Is the change form 1c's? | **about right** | whole interval within 0.5 to 1.5 |
 | | **wrong** | wholly outside 0.5 to 1.5 |
 | | **undecided** | all else |
 
-- **Singles have a word** only if all three sizes give it in A and C gives the same. Otherwise size by size, set by set. **Trios:** M and E are told apart, one speed only.
-- If the clock can't be matched within 0.7 to 1.4 (45% at most), no word. If the word without matching differs, both are printed and the word is marked "hangs on the clock".
-- **Mean length** ("longer or shorter", second order, A only): at S = 0.5, *shorter* or *longer* if the interval leaves out 0, else *no change seen*, always with the interval in per cent. It isn't set against a theory's word: my 1c is complete only at first order.
-- The direction reading is printed without a word: the theories agree on it within 10%, so it checks the measurement. If singles of any size lie more than 25% off *both* theories there, their tensor words are marked "measurement in doubt".
+- **Before a word is given,** both ends of the interval of chi are moved outward by the largest mean change among the three paired checks, and by the theory's change from the next coarser age step.
+- **Clock:** it counts as matched if its whole 95% interval lies within a factor 1.45 of 1, else no word. A word that differs without matching "hangs on the clock" and enters no row of section 6.
+- **Shape control:** both theories' c are also formed with the fluid's own unsheared curve as weight, c' = sum of w(t) B_fluid(t) r(t) / sum of w(t) B_fluid(t), where r = the theory's first-order tensor answer / its unsheared answer, at the matched clock. If the word from c' differs, both are printed and the word is marked "hangs on the shape" and enters no row of section 6.
+- **Joint words:** singles, if all three sizes give the same in A and in C; trios, if M and E give the same. Otherwise line by line.
+- A word won by less than 0.05 in chi is called weak.
+- **Mean length** ("longer or shorter", second order, the three sizes of singles in A only): at S = 0.5, *shorter* or *longer* if the interval leaves out 0, else *no change seen*, always with the interval in per cent. It isn't set against a theory's word: my 1c is complete only at first order.
+- The direction reading is printed without a word: the theories agree on it within 10%, so it checks the measurement. If the measured mean of a size of singles lies more than 25% off *both* theories there, at the matched clock, its tensor word is marked "measurement in doubt" and enters no row.
 
 **Why 0.5 to 1.5.** Half of 1c's change of forgetting is the least that would make "1c has the right mechanism" a useful sentence; the pilot shows nothing finer is reachable for trios. Chosen before any average.
 
 ## 6. What each outcome would mean
 | Outcome | Reading |
 |---|---|
-| yes 1c's way, about right (singles and trios) | shear isn't what fails in 1c's memory during a swirl's life. Look at the source, the lopsided start, the cap |
-| yes 1c's way, but wrong, chi below 0.5 | partners' lopsidedness makes swirls forget less than 1c says; chi above 1.5: more |
-| not seen, and wrong | shear acts through linear motion alone, as far as this box tells: 1c's directional forgetting is not in the fluid |
-| yes, the other way | 1c has the sign wrong |
-| singles right, trios wrong | the product of three memories breaks under shear |
-| singles wrong, trios right | errors cancel |
-| else | told line by line, no joint reading |
+| Yes 1c's way, about right (singles in A and C, and both M and E) | in this box the change of the answers under shear is within half of what 1c gives, once the unsheared clock is matched. No cause is shown |
+| Yes 1c's way, but wrong | the change has 1c's sign, but is less than half (or more than one and a half times) of 1c's. Cause open |
+| Not seen, and wrong | the change is less than half of 1c's, and none is shown. That there is none isn't shown |
+| Yes, the other way | the change is opposite to 1c's, beyond both ways with round partners |
+| Singles right, both M and E wrong | 1c's trio answers fail under shear where its single answers don't. Whether the product fails, or answers and two-time averages differ, stays open |
+| Singles wrong, both M and E right | told as it is; errors may cancel |
+| All else, M and E differing included | line by line, no joint reading |
 
-"Wrong" refutes 1c's way of carrying shear in the memory **in this box**, not 1c elsewhere. "Right" doesn't clear 1c.
+"Wrong" refutes, in this box, how large 1c's change of the answers under shear is, at a matched clock. "Right" doesn't clear 1c.
 
 ## 7. Never formed, printed or stored
-Energy, -uv, -uv/k or any stress ratio of the sheared flow. Stored of the sheared runs: answers to nudges, and two-time averages of single swirls as trace and direction only, never their xy part. The trio reading's tensor part is the answer to one signed nudge of one class; no sum over ages, classes and sizes that would give the exchange of uv is formed. The spectrum is taken at the start of windows, before the shear.
+Energy, -uv, -uv/k or any stress ratio of the sheared flow. Stored of the sheared runs: answers to nudges, and two-time averages of single swirls as trace and direction only, never their xy part. The trio reading's tensor part is the answer to one signed nudge of one class; c is a sum over ages for one class and one band. Sums over classes or bands are never formed, printed or stored, for the fluid or for a theory. The theory's lopsided averages (al, be) are the theory's own stress: they stay in memory, are never printed or stored, and `partners.py` is not run by itself. The spectrum is taken at the start of windows, before the shear.
 My unsheared curves answer Dashiell's question too. They are read only after his words are committed.
 
 ## 8. Checks
@@ -88,11 +102,11 @@ My unsheared curves answer Dashiell's question too. They are read only after his
 | particle answer in shear against twins 3.5e-3; resume bit for bit; compiled splines against scipy's | pass |
 | theory without shear against Dashiell's own program, singles and trios | 1e-5 (`check_sheory.log`) |
 | 1c's exchange: gain and loss against Dashiell's 5e-4; energy with lopsided averages in shear 4e-11 | pass (`check_partners.log`) |
-| analysis on 48 made-up windows with known chi and clock: all six readings found | pass (`check_sanalyse.log`) |
+| analysis on made-up windows with a known answer: a mixture, 1c itself, "fresh" | `check_sanalyse.log` |
 | **paired, same start and nudges, no kicks, 4 fields:** step halved, S halved, N 96 against 128 | running while the judge reads; `check_vary.log` before the start |
 
-**Limits for the paired checks:** the mean change of the tensor c is at most 0.15 of the gap for singles. For trios, at most 0.30, or less than twice its own error. If one fails, that size or class gives no word.
-**In production:** dissipation / stirring within 10% of 1 over a set, else no word from it; all values finite; k_max eta at least 1.4.
+**Limits for the paired checks** (`check_vary.py compare`, log committed before the start): the mean change of the tensor c is at most 0.15 of the gap for singles. For trios, at most 0.30, or less than twice its own error. If one fails, that size or class gives no word. The error is the standard deviation over the 4 fields divided by 2. If twice the error of a trio's check is above 0.30 of the gap, that check is "not resolved", and the class's word carries that mark and enters no row of section 6.
+**In production:** dissipation / stirring within 10% of 1 over a set, all values finite and k_max eta at least 1.4, else no word from it.
 
 ## 9. What stays open
-(a) Lopsidedness at birth: the second half of the coordinator's question. (b) One or two low speeds; these sizes feel viscosity, which is exact on both sides. (c) A trio's answer is one leg's answer times two-time averages of the other two; the theories take them as equal. (d) Turning and strain can't be separated at second order. (e) A slow tail beyond T.
+(a) Lopsidedness at birth: the second half of the coordinator's question. (b) One or two low speeds; these sizes feel viscosity, which is exact on both sides. (c) A trio's answer is one leg's answer times two-time averages of the other two; the theories take them as equal. (d) Turning and strain can't be separated at second order. (e) A slow tail beyond T. (f) A trio's start in the fluid isn't Gaussian; the start ratio to the theory is printed. (g) Shear acting on the wave between two pushes is left out of both theories. (h) With 16 to 20 groups the intervals are somewhat too narrow; a word won by less than 0.05 in chi is called weak.

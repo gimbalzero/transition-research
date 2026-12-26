@@ -1,6 +1,6 @@
 """python check_vary.py run KIND STATE.npz SEED OUT.npz : one window from a given field, same nudges, no kicks, at +S and -S.  KIND: base, step (half step), shear (half S), grid (N 128, field and nudges padded, same cut for all classes)
-python check_vary.py compare THEORY.npz DIR : largest change of each first-order reading against base, in units of the gap between the two theories. Prints differences only."""
-import glob, sys
+python check_vary.py compare THEORY.npz DIR OUT.json : largest change of each first-order reading against base, in units of the gap between the two theories. Prints differences only."""
+import glob, json, sys
 import numpy as np
 NU, S, T, NL, DT = 0.0169, 0.5, 0.48, 10, 0.008
 
@@ -23,10 +23,15 @@ if sys.argv[1] == "run":
     np.savez(sys.argv[5], S=s, **o); print(kind, seed, "done")
 else:
     from sanalyse import NAME, COL, weights
-    th = np.load(sys.argv[2]); t = th["t"]; bad = 0
-    def curves(f): z = np.load(f); F, G = ((z[x + "p"] - z[x + "m"]) / 2 / z["S"] for x in "FG"); B, H = ((z[x + "p"] + z[x + "m"])[:, :, 0] / 2 if x == "F" else (z[x + "p"] + z[x + "m"])[:, 0] / 2 for x in "FG"); return np.concatenate([F.transpose(1, 0, 2), G[:, :3][..., COL].transpose(2, 0, 1)])[..., 1:], np.concatenate([B.T, H[:, COL].T])
+    th = np.load(sys.argv[2]); t = th["t"]; J = [0, 1, 2, 4, 5, 6]; W = {j: weights(t, th["size_base"][j]) for j in J}; bad = 0      # the readings that are used; class S isn't run
+    def c(f):
+        """tensor c of every reading in J"""
+        z = np.load(f); d = [(z[x + "p"] - z[x + "m"]) / 2 / z["S"] for x in "FG"]; b = [(z[x + "p"] + z[x + "m"]) / 2 for x in "FG"]; return np.array([(d[0][:, j, 2] @ W[j]) / (b[0][:, j, 0] @ W[j]) if j < 3 else (d[1][:, 2, COL[j - 4]] @ W[j]) / (b[1][:, 0, COL[j - 4]] @ W[j]) for j in J])
+    out = {}; gap = np.array([(th["1cX_odd"][j, :, 1] - th["size_odd"][j, :, 1]) @ W[j] / (th["size_base"][j] @ W[j]) for j in J]); print("%d fields per check; change of the tensor reading in units of the gap between the two theories" % len(glob.glob(sys.argv[3] + "/base_*.npz")))
     for kind in ("step", "shear", "grid"):
-        fs = sorted(glob.glob(sys.argv[3] + "/" + kind + "_*.npz")); D = []
-        for f in fs: (a, x), (b, y) = curves(f), curves(f.replace(kind + "_", "base_")); W = np.array([weights(t, th["1cX_base"][j]) for j in range(8)]); D.append(((a - b) * W[..., None]).sum(1) / (y * W).sum(1)[:, None])
-        D = np.array(D); gap = np.array([[((th["1cX_odd"][j, :, v] / 1 * W[j]).sum() / (th["1cX_base"][j] * W[j]).sum() - (th["size_odd"][j, :, v] * W[j]).sum() / (th["size_base"][j] * W[j]).sum()) for v in (0, 1)] for j in range(8)])
-        print("%-6s %d fields, change of the tensor reading / gap: root mean square" % (kind, len(fs)), " ".join("%s %.3f" % (n.replace("single ", ""), v) for n, v in zip(NAME, np.sqrt((D[..., 1]**2).mean(0)) / np.abs(gap[:, 1]))), "  size of the mean", " ".join("%.3f" % v for v in np.abs(D[..., 1].mean(0)) / np.abs(gap[:, 1])))
+        D = np.array([(c(f) - c(f.replace(kind + "_", "base_"))) / gap for f in sorted(glob.glob(sys.argv[3] + "/" + kind + "_*.npz"))]); m, e = D.mean(0), D.std(0, ddof=1) / len(D)**.5
+        for j, x, y in zip(J, m, e):
+            ok = abs(x) <= (0.30 if j < 3 else 0.15) or (j < 3 and abs(x) < 2 * y); res = j >= 3 or 2 * y <= 0.30; bad += not ok; o = out.setdefault(NAME[j], {"largest": 0.0, "resolved": True, "passed": True}); o["largest"] = max(o["largest"], abs(float(x))); o["resolved"] &= bool(res); o["passed"] &= bool(ok)
+            print("%-6s %-14s |mean| %.3f, its error %.3f  %s%s" % (kind, NAME[j], abs(x), y, "pass" if ok else "FAIL", "" if res else ", not resolved"))
+    json.dump(out, open(sys.argv[4], "w"), indent=1)
+    print("ALL PASS" if not bad else "%d FAILED" % bad)

@@ -103,6 +103,13 @@ class Sheory:
             old = m
         return np.array(G)
 
+    def fresh(self, G, U, S, t, H):
+        """'fresh': partners round as in 'size', but each piece the shear makes forgets from its own birth: G1 = int ds G0(t-s) L G0(s), viscosity exact.
+        G = answers of way 'size' at +S or -S; its piece made by L, e(t) t L P, becomes L P int e(t-s) e(s) ds (e = unsheared eddy factor of the size at birth)"""
+        q = self.q[self.rep]; dt = t[1] - t[0]; X = np.concatenate([[0 * H[0]], np.cumsum((H[1:] + H[:-1]) / 2 * dt, 0)]); e = np.exp(-X)[:, q]; P = self.proj(self.kr); LP = self.lin(self.kr, S) @ P; o = G.copy()
+        for j in range(1, len(t)): w = np.full(j + 1, dt); w[0] = w[-1] = dt / 2; x = (w[:, None] * e[:j + 1] * e[j::-1]).sum(0) - t[j] * e[j]; o[j] += (np.exp(-self.nu * q * t[j]) * x)[:, None, None] * LP
+        return o
+
     def singles(self, G, U, lo, hi):
         """readings of one swirl for a round nudge with energies U: trace, w trace, ab+ba, turning ba-ab; [t, 4]"""
         q = self.q[self.rep]; o = (q >= lo * lo - 1e-9) & (q < hi * hi); g = G[:, o]; w = self.mult[o] * U[q[o]]; tr = np.trace(g, axis1=2, axis2=3); d = 2 * self.kr[o, 0] * self.kr[o, 1] / q[o]
