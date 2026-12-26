@@ -1,0 +1,69 @@
+"""Made-up net of five swirls with TRUE fixed couplings (three trios), a sheared stable L, white stirring eps*q.
+(a) steady identity N=-(LR+RL'+Q). (b) N against its own function of R alone, N2[R;L] (third cumulants fed by products of R).
+(c) is Q->R one to one?  smallest singular value of dR/dQ relative to the no-coupling map. (d) reversed twin."""
+import numpy as np, itertools
+from scipy.sparse import lil_matrix
+from scipy.sparse.linalg import splu
+n=5; r=np.random.default_rng(3)
+L=-np.diag([.5,.6,.8,.7,.9]); L[0,1]=-1.2; L[2,3]=.9; L[1,0]=.15
+tr=[(0,2,4),(1,3,4),(0,3,4),(1,2,4)]; B=[]  # no trio holds two legs tied by L, so means of x stay zero (first net did not: weak_first.log)
+for t in tr:
+    a=r.standard_normal(3); a-=a.mean(); B+=[(t[i],t[(i+1)%3],t[(i+2)%3],a[i]) for i in range(3)]
+def mons(D): return [e for d in range(1,D+1) for e in itertools.product(range(d+1),repeat=n) if sum(e)==d]
+def moments(Q,D):
+    ms=mons(D); ix={m:i for i,m in enumerate(ms)}; M=lil_matrix((len(ms),)*2); b=np.zeros(len(ms))
+    def add(i,e,v):
+        s=sum(e)
+        if s==0: b[i]-=v
+        elif s<=D: M[i,ix[tuple(e)]]+=v
+    for i,m in enumerate(ms):
+        for a in range(n):
+            if not m[a]: continue
+            for j in range(n):
+                if L[a,j]: e=list(m); e[a]-=1; e[j]+=1; add(i,e,m[a]*L[a,j])
+            for (p,j,k,v) in B:
+                if p==a: e=list(m); e[a]-=1; e[j]+=1; e[k]+=1; add(i,e,m[a]*v)
+            for j in range(n):
+                if Q[a,j]:
+                    e=list(m); e[a]-=1; f=e[j]
+                    if f: e[j]-=1; add(i,e,.5*m[a]*f*Q[a,j])
+    x=splu(M.tocsc()).solve(b)
+    return lambda *I: x[ix[tuple(np.bincount(I,minlength=n))]]
+def RN(Q,D):
+    m=moments(Q,D); mu=np.array([m(i) for i in range(n)])
+    R=np.array([[m(i,j) for j in range(n)] for i in range(n)]); N=np.zeros((n,n))
+    for (p,j,k,v) in B:
+        for i in range(n): N[p,i]+=v*m(j,k,i); N[i,p]+=v*m(j,k,i)
+    return mu,R,N
+def N2(R):
+    F=np.zeros((n,n,n))
+    for (p,j,k,v) in B: F[p]+=v*(np.outer(R[j],R[k])+np.outer(R[k],R[j]))
+    F=F+F.transpose(1,0,2)+F.transpose(1,2,0); I=np.eye(n)
+    A=np.kron(np.kron(L,I),I)+np.kron(np.kron(I,L),I)+np.kron(np.kron(I,I),L)
+    K=np.linalg.solve(A,-F.ravel()).reshape(n,n,n); N=np.zeros((n,n))
+    for (p,j,k,v) in B: N[p]+=v*K[j,k]; N[:,p]+=v*K[j,k]
+    return N
+q=np.diag([1.,.3,.2,.6,.5]); q[0,1]=q[1,0]=.2
+print('eigs L',np.round(np.linalg.eigvals(L),3))
+iu=np.triu_indices(n)
+def jac(Q,D,h):
+    J=[]
+    for a,b in zip(*iu):
+        d=np.zeros((n,n)); d[a,b]=d[b,a]=h
+        J.append((RN(Q+d,D)[1]-RN(Q-d,D)[1])[iu]/(2*h))
+    return np.array(J).T
+J0=None
+for eps in (.0003,.001,.003,.01,.02):
+    D=8; mu,R,N=RN(eps*q,D); _,R4,N4=RN(eps*q,6)
+    I=np.abs(N+L@R+R@L.T+eps*q).max()/np.abs(N).max()
+    J=jac(eps*q,6,eps*.02)
+    if J0 is None: J0=J
+    s=np.linalg.svd(np.linalg.solve(J0,J),compute_uv=False)
+    print(f'eps {eps}: |N|/|Q| {np.linalg.norm(N)/np.linalg.norm(eps*q):.2e}  degree 6 vs 8 {np.linalg.norm(N4-N)/np.linalg.norm(N):.1e}  identity residual {I:.0e}  |N2[R]-N|/|N| {np.linalg.norm(N2(R)-N)/np.linalg.norm(N):.4f}  mean of x {np.abs(mu).max():.1e}  sing. values of J/J0 {s.min():.3f}..{s.max():.3f}')
+# reversed twin on a skewed cloud
+x=r.standard_normal((4000,n)); x=x+.6*(x[:,[1,2,3,4,0]]*x[:,[2,3,4,0,1]]); x-=x.mean(0)
+def Nc(x):
+    b=np.zeros_like(x)
+    for (p,j,k,v) in B: b[:,p]+=v*x[:,j]*x[:,k]
+    N=b.T@x/len(x); return N+N.T
+print('reversed twin: R equal',np.abs((x.T@x)-((-x).T@(-x))).max(),' N(x)+N(-x)',np.abs(Nc(x)+Nc(-x)).max(),' |N|',np.abs(Nc(x)).max(),' trace N',np.trace(Nc(x)))
