@@ -254,3 +254,29 @@ Then made-up wall-like averages with 7 to 13 cut motions at three sizes, compres
 
 **Closed.** "The cap makes pair closures too dear": no. The exchange sum is now the larger part.
 **Unsure.** How many evaluations a steady solve needs (10 to 30 assumed, 100 not refuted); real averages instead of made-up ones; whether a better transform wins back a factor of 3 to 5.
+
+## 12-26, can a swirl be held by the shear it has eaten? (Osric)
+**Question.** A steady state needs something that answers a swirl's own strength. Can the local, temporary loss of shear do it, with size and recovery time from the equations?
+
+**Reasoning.** Split u = U(y) + û (patch, varies slowly along the wall) + ũ (swirls), s = dû/dy.
+
+    patch:   dû/dt = L[U]û - patch on itself - div(σ - <σ>) - grad p̂,      σ = swirl stress in the patch        exact
+    ledger:  net take of swirls from patches = - ∫<ûv̂>U' dy - nu ∫<|grad û|²> dy                               exact, steady
+
+So swirls pay for their eaten shear only as fast as others (smaller swirls, viscosity) wipe the patch: brake = r <û²>. Three more facts:
+- *Clock.* Without viscosity and rotation a wave in uniform shear S+s(t) knows only the tilt ∫(S+s)dt. Eating delays growth and uses up shear; it never makes a swirl.
+- *Ceiling.* A burst of height l takes at most S² l³/24 (Φ = momentum moved, W = S∫Φ - ½∫Φ'²). The mean gives twice that; the other half stays as steps to be wiped.
+- *Averages.* d ln E/dt = a(S+s) - d + random, ds/dt = -m(E-E0) - r s, <s> = 0. Then S = d/a for every m and r, and <E> = E0 from the stress.
+
+Three forms. A, sheets with linear swirls, reloaded by the mean stress in about S l²/u_tau²: nothing from outside, two choices. B, a ledger of bursts: height and rate missing. C, patches as pair averages with computed memory: one border number b; with b = 1 a pair closure like 1c.
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/osric/card.md`, program and log beside it). Eating settles the strength, not the slope. Without wiping, the slope goes back to a mean flow neutral on average. With wiping, the rate is like-sized swirls acting on each other: N. As a separate road it closes at the recovery time.
+
+**Broke on.** The hope that a local loss of shear brings its own recovery time. Reloading by the mean does bring one, but takes nothing from swirls on average.
+**Taught.**
+- Ask who wipes the patch, before asking how the patch brakes the swirl.
+- Setting the strength and setting the slope are two questions. Momentum answers the first.
+- Mathilde's family is singled out by "a patch's momentum flux is its own swirls' stress". That picks c = 1 and still gives no number.
+- With rotation, simple shear has lasting growth and eating stops it at S = 2Ω. Plain shear has no such growth.
+
+**Closed.** Nothing by my word. **Unsure.** The average rule holds for swirls of fixed shape. If changing profiles feed swirls that the mean doesn't, form A escapes. Test, minutes: made-up wobbles on a public stable channel mean; is the average log growth below zero even at wobble = mean shear?

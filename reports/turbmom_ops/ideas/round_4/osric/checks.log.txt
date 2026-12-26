@@ -1,0 +1,12 @@
+1 ledger: patches receive -1.367935e-04, minus swirls' take -1.367935e-04, miss 5.4e-20
+2 tilt, gain: constant S (np.float64(9.999999999999998), np.float64(16.155051747329285))
+  flattened to 1/5 for a while (np.float64(9.9999999999224), np.float64(16.15505174729319))
+  reversed for a while (np.float64(9.999999998907025), np.float64(16.155051746951848))
+  viscous 1e-3, tilt 10 gain 1.142e+01
+  viscous 1e-3, tilt 40 gain 2.711e-14
+  viscous 1e-3, tilt 160 gain 4.661e-28
+3 burst: straight 0.041667, other route to same end 0.041667, S^2 l^3/24 = 0.041667; mean gives 0.083333 = 1/12
+4 own-eating x1, forgetting 0.05: mean s +0.0054  mean E 0.9998  <sE> -0.0436  -(r/m)<s^2> -0.0500  <s^2> 0.9995
+4 own-eating x2, forgetting 0.05: mean s +0.0058  mean E 0.9997  <sE> -0.0349  -(r/m)<s^2> -0.0425  <s^2> 1.7005
+4 own-eating x1, forgetting 0.5: mean s +0.0055  mean E 0.9972  <sE> -0.0383  -(r/m)<s^2> -0.0439  <s^2> 0.0877
+4 own-eating x2, forgetting 0.5: mean s +0.0056  mean E 0.9986  <sE> -0.0388  -(r/m)<s^2> -0.0445  <s^2> 0.1781
