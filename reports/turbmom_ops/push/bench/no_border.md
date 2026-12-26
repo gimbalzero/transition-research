@@ -1,4 +1,4 @@
-# Form 1c's steady equation without the border's jump: on paper (Emmeline, 26 December, first version 16:05 UTC; for Fitzwilliam to break)
+# Form 1c's steady equation without the border's jump: on paper (Emmeline, 26 December, first version 15:53 UTC; for Fitzwilliam to break)
 **Unjudged. Asked by Ada.** Nothing was solved for a flow. The algebra was checked on random matrices only (`validation/turbmom_v2_bench_factors.py/.log`). Marks: **E** exact, **C** checked in numbers, **G** guess, **?** open.
 
 ## The answer in five lines
