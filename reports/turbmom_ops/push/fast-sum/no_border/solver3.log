@@ -1,0 +1,8 @@
+K1 on their own, growing, 2 empty: {'not settled': 15}; apart 1e-01 to 2e+00 | 5 s
+K1 on their own, growing, 3 empty: {'not settled': 15}; apart 4e-01 to 1e+00 | 11 s
+K2 on their own, 0.5 or 2 times 1, 2 empty: {'not settled': 15}; apart 3e-02 to 5e-01 | 15 s
+K2 on their own, 0.5 or 2 times 1, 3 empty: {'not settled': 15}; apart 7e-02 to 8e-01 | 23 s
+K3 at random, 1 empty: {'settled': 14, 'not known': 1}; apart 3e-05 to 3e-04 | 25 s
+K4 at random, weakest r 1e-4, 0 empty: {'settled': 15}; apart 5e-05 to 1e-04 | 25 s
+K5 at random, 2 empty: {'not settled': 3, 'settled': 5, 'not known': 7}; apart 5e-05 to 5e-01; against 8 changes: {'same': 6, 'other: settled at 5e-04, 8 changes 3e-01': 1, 'other: settled at 1e-03, 8 changes 2e-01': 1, 'other: not known at 1e-04, 8 changes 1e-04': 1, 'other: not known at 8e-05, 8 changes 2e-04': 1, 'other: not known at 5e-05, 8 changes 6e-05': 1, 'other: not known at 6e-05, 8 changes 8e-05': 1, 'other: not known at 7e-05, 8 changes 9e-05': 1, 'other: not known at 8e-05, 8 changes 9e-05': 1, 'other: not known at 9e-05, 8 changes 1e-04': 1} | 58 s
+K5 at random, 3 empty: {'not settled': 5, 'settled': 6, 'not known': 4}; apart 5e-05 to 6e-01; against 8 changes: {'same': 7, 'other: settled at 5e-05, 8 changes 8e-01': 1, 'not counted': 1, 'other: settled at 2e-04, 8 changes 6e-02': 1, 'other: settled at 1e-04, 8 changes 9e-02': 1, 'other: not known at 6e-05, 8 changes 1e-04': 1, 'other: not known at 6e-05, 8 changes 8e-05': 1, 'other: not known at 7e-05, 8 changes 1e-04': 1, 'other: not known at 5e-05, 8 changes 6e-05': 1} | 93 s

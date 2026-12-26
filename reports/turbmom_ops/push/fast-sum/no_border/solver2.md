@@ -30,3 +30,5 @@ Logs: [C7](s2_c7.log), [net A](s2_neta.log), [empty](s2_empty.log), [kink](s2_ki
 - **Set 4:** a price of 1e-8 allows an answer off by more than 1e-8 in a weak motion. The inside way stops as soon as it meets its lines; so 2e-6 is what the certificate allows, not a disagreement about the cap. That is a reason, not a proof.
 
 **What it means for the search program.** `cap_quick` can be its only cap if an uncertified map ends or shortens a step, and never passes. On the two flow states none came. The word "memory not settled" isn't ready.
+
+*Since then:* `settled` has a third set of its own, [solver3.md](solver3.md).

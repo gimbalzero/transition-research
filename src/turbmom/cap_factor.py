@@ -148,13 +148,13 @@ def cap_quick(a, B, room=1e-8, price=1e-8, gap=1e-3):
     return now[3], D, True, now[:3], way
 
 
-def cap_block(A, B, pool=None):
+def cap_block(A, B, pool=None, solve=None):
     """for v2_bench_factors.py: A, B complex n x n in any frame, A invertible -> T = M B = A K, M, cert.
     cert: k, largest size of K above 1; slack, rows of (Z - A^H A)(1 - K K^H) over rows of Z, in the frame of R's motions; gap over the weakest energy; weakest, that energy over the largest; ok, way"""
     U, a, Wh = np.linalg.svd(A)
     top = a[0]
     a, b = a / top, H(U) @ B / top
-    K, D, ok, (_, slack, gap), way = cap_quick(a, b)
+    K, D, ok, (_, slack, gap), way = (solve or cap_quick)(a, b)
     T = top * U @ (a[:, None] * K)
     M = half(U @ memory(a, D, H(U)))
     return T, M, dict(k=max(0.0, float(np.linalg.norm(K, 2) - 1)), slack=float(slack), gap=float(gap), weakest=float(a[-1] ** 2), ok=ok, way=way)
@@ -185,18 +185,18 @@ def survivors(A, B, K=None, tol=1e-9, most=20000):
     return A @ best[1], best[1], float(best[0])
 
 
-def settled(A, steps, size=1e-6, line=1e-2, seed=0):
-    """is the memory settled at this A?  steps: the linear steps from age to age since birth.  A is changed twice at random by `size` of its largest amplitude, about the
-    smallest that can still be certified, and everything that hangs on A moves along: what is left is step x survivors, from birth on.
-    Returns yes?, how far the two memories lie apart over the memory's size, and whether every map was certified.  Its second form: the first (solver2.md) held B fixed, which was wrong"""
+def settled(A, steps, size=1e-5, line=1e-2, seed=0, solve=None, times=2):
+    """is the memory settled at this A?  steps: the linear steps from age to age since birth.  A is changed at random by `size` of its largest amplitude and everything
+    that hangs on A moves along: what is left is step x survivors, from birth on.  A motion under about size^2 of the largest energy is then as good as empty.
+    Returns "settled", "not settled" or "not known" (a map wasn't certified), and how far the memories lie apart over the memory's size.  Its first form (solver2.md) held B fixed, which was wrong"""
     rng, top, got, sure = np.random.default_rng(seed), np.linalg.norm(A, 2), [], True
-    for _ in range(2):
+    for _ in range(times):
         X = rng.normal(size=A.shape) + 1j * rng.normal(size=A.shape)
         A1 = T = A + size * top * X / np.linalg.norm(X, 2)
         G = np.eye(len(A))
         for E in steps:
-            T, M, cert = cap_block(A1, E @ T)
+            T, M, cert = cap_block(A1, E @ T, solve=solve)
             G, sure = M @ E @ G, sure and cert["ok"]
         got.append(G)
-    apart = float(np.linalg.norm(got[0] - got[1], 2) / max(np.linalg.norm(got[0], 2), 1e-300))
-    return apart <= line, apart, sure
+    apart = max(float(np.linalg.norm(a - b, 2)) for i, a in enumerate(got) for b in got[:i]) / max(np.linalg.norm(got[0], 2), 1e-300)
+    return "not settled" if apart > line else "settled" if sure else "not known", apart
