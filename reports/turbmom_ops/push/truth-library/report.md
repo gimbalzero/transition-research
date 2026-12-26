@@ -29,7 +29,7 @@
 | C, half box | +0.5% | 1.4% | -9%, -7% | +5% | 24% left |
 | D, quarter box | -1.1% | 2.0% | -17%, -14% | -12% | 61% left |
 
-- The mean flow and -uv from y+ 30 up survive a small box (within 2%); the swirls next to the wall don't. **My plan called D "honest near the wall only": wrong for v and w,** which are most off just there.
+- The mean flow and -uv from y+ 30 up differ from A by at most 2% (some bars reach past that); the swirls next to the wall don't. **My plan called D "honest near the wall only": wrong for v and w,** which are most off just there.
 - D is a different flow with nearly the same mean. An experiment made in D compares D with D, never with A.
 
 ## What failed or was changed after the plan
