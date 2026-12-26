@@ -51,8 +51,13 @@ if __name__ == "__main__":
         say(f"r* made: settled {done}")
         if os.environ.get("SAVE"):
             np.savez(os.environ["SAVE"] + ".made.npz", R=r, h=M.h)
+        if plan and not done:
+            say("no known state found: no return tried")
+            raise SystemExit
     ev = go.evaluate(r)
+    go.Q = None                                                          # change() adds Q: the push that made r* has to be off here, or the new one comes out as zero
     go.Q = -go.change(r, ev)[0]
+    assert go.cells(go.Q).sum() > 0.1 * 2 * abs(go.stress(r)), "no push left: this would be the closure by itself, which the plan forbids"
     m = go.measure(r, ev)
     E0 = go.cells(r)
     say(f"r*: I {m['I']:.6f} energy {m['energy']:.5f}; with its push off E1 by {m['total']:.1e}; push energy over production {go.cells(go.Q).sum()/(2*m['I']):+.2f}, its lowest over its highest eigenvalue {min(np.linalg.eigvalsh(a)[0]/np.linalg.eigvalsh(a)[-1] for a in go.Q):+.1e}, of r* {m['low']:+.1e}")
