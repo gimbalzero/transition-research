@@ -16,7 +16,7 @@ differs from A by +6.3% in rms v and +7.3% in -uv), and the *shapes* of the arra
 - *(F-c)* Beside every number of D or C: "One box at one resolution, without marks of its own: not known whether its averages are converged. The program's main box A: M1, M2, M5 pass; M4 undecided at y+ 5; M3 fails at y+ 5 and is undecided there and at y+ 15; not settled at y+ 5."
 - *(F-c)* If M1, M2 or M4 of A fails after its extension, all words here are pending until the cause is found, repaired and judged.
 - *(F-d)* C3 is done before a word is printed, for D and for C: the same command, written here, gives the hash of all snapshots on both machines; if the hashes differ or one is missing, U, rms u, v, w and -uv are compared as C3 says. Until then the word is pending. C's chain starts when D's last form has ended and before `word` is run on D. If it can't start by 26 December, 22:00 UTC, C isn't run, and that is said.
-  The command: `cat RUN/snap_*.npz | sha256sum`. D: all 64 digits agree with `truth-library/files.md` (3ecfb825...f52963, 26 December), so C3 is done for D. C, mine: 3f2da05a8e958a47a97c8a5e943b4b9d4a0ec828b97c7ab98d22b3572962e6a0; Bertrand's C is still running.
+  The command: `cat RUN/snap_*.npz | sha256sum`. D: all 64 digits agree with `truth-library/files.md` (3ecfb825...f52963, 26 December), so C3 is done for D. C, mine: 3f2da05a8e958a47a97c8a5e943b4b9d4a0ec828b97c7ab98d22b3572962e6a0; Bertrand's C ended with the same 64 digits (checked here 26 December, 17:29 UTC), so C3 is done for C too.
 
 ## F2. Heights: as frozen
 *(F-b)* Heights: as frozen, the whole gap for Q1 and Q3 and four bands for Q2. The words come from `tools/exact_check.py word OUT` without --low. --low is not run on D or C, also not after a failed check. The identity holds at every height of D; what is open near the wall is how close D is to a channel.
@@ -36,6 +36,8 @@ That difference doesn't exist for r and d: neither A nor B can be put into the b
 - *No answer:* "No answer on [question], because [check, or: too noisy]." *Not converged:* "Numbers pending, [no word / the word survives three times the change]."
 - *C beside D:* "The same test on C says .. ." If they differ: "The two flows give different words; the cause isn't known."
 - Beside each: the label, E6, and "the wobble of the plane average would change r by .. and d by .. ."
+- *(R4, added 26 December, judge Alaric, `judge/push_truth_library_CD_release.md` at 96d8a48b on the coordinator's branch; no line moves)* Beside each word also: "D (C) is a flow of its own, one resolution, not known whether converged. Against A: rms v and w at y+ 5 -17% and -14% (C: -9% and -7%), rms u in the middle -12% (C: +5%); box and grid both differ, the cause isn't separated. Neither a miss, nor its size, nor the height where it sits carries over to A or to a channel."
+- *(Same day, the coordinator)* No word on D before Bertrand has written "released" for D: its drift, stress line and budgets must hold first (R1, R2 of that report).
 **May not be said:** "a channel at Re_tau 150"; "near the wall of a channel"; "converged"; "confirmed by C"; that C against D measures an error; which part of the form is guilty; that pair equations fail; that the form's own solution is near or far; anything on friction, slopes, other speeds, rows or other forms.
 
 **Prediction, as in the plan:** misses on Q3, r above 1.25; Q1 about even odds.

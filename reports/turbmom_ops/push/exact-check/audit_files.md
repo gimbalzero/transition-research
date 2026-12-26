@@ -6,6 +6,7 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 |---|---|
 | Frozen plan with C1 to C4, its two dated departures, the lines and checks | `plan.md` |
 | Amendment F: F-a to F-e, what may and may not be said, the label (F-c) | `amendment_F.md` |
+| Later ruling on releasing D and C (R1 to R6; R4 is entered in F-e) | coordinator's branch: `reports/turbmom_ops/judge/push_truth_library_CD_release.md` |
 | The two gate reports | coordinator's branch: `reports/turbmom_ops/judge/push_exact_check_gate.md`, `push_exact_check_amendment_F_gate.md` |
 | Terms of use of the simulation data, state of the marks | truth library: `reports/turbmom_ops/push/truth-library/howto.md`, `status.md` |
 | Program that sums, evaluates the form and gives the words | `src/turbmom/exact_check.py`, `tools/exact_check.py`, `tools/exact_check_chain.sh`, all at 7500659 |
