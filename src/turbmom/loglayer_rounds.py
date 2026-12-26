@@ -167,6 +167,49 @@ class Rounds:
         g = np.linalg.lstsq(A + 1e-10 * np.trace(A) * np.eye(len(df)), np.array([np.vdot(w * a, w * f).real for a in df]), rcond=None)[0]
         return R + f - sum(c * (a + b) for c, a, b in zip(g, dR, df))
 
+    # ---- the rounds of plan.md: only the memory is held; gain and loss are solved together
+    def exchange(self, R, G):
+        """gain and loss of R under a given memory, in the shape `change` takes"""
+        F, S = self.X(G, R)
+        w, GH = self.X.ages.w, herm(G)
+        return np.einsum("a,atmn,atnk->tmk", w, F, GH, optimize=True), S * w[:, None, None, None], GH if self.X.legs == 2 else self.X.D @ GH, G
+
+    def together(self, R, G, ev, tol=0.01, most=12, keep=6):
+        """R with  0 = L R + R L^H + Y + Y^H + Q  under the held memory G: renewals with gain and loss formed anew from every trial R, combined over the last `keep`.
+        tol: size of E1's right side, over that at the start of this call.  Returns R, how far it came, exchanges used"""
+        size = lambda Z: np.sqrt(sum(w * np.vdot(z, z).real for w, z in zip(self.P.W.wt, Z)))
+        start, self.past, best = size(self.change(R, ev)[0]), [], None
+        for n in range(most):
+            new = self.mixed(R, self.renew(R, ev, 1e12) - R, keep)
+            ev = self.exchange(new, G)
+            R, left = new, size(self.change(new, ev)[0]) / start
+            if best is None or left < best[1]:
+                best = R, left
+            if left < tol:
+                break
+        return best[0], best[1], n + 1
+
+    def follow_plan(self, R, most=40, stop=(0.005, 0.01, 0.005), tol=0.01, cap_from=0.01, inner=12):
+        """rounds: memory of R, then gain and loss together under it.  cap_from: the cap is left out until the residual is below this share of production, then switched on for good (0: on from the start)"""
+        hist, want = [], self.M.cap
+        self.M.cap = want and not cap_from
+        for n in range(most):
+            t = time.time()
+            ev = self.evaluate(R)
+            m = self.measure(R, ev)
+            hist.append(m["I"])
+            still = len(hist) > 5 and max(abs(np.array(hist[-6:]) / m["I"] - 1)) < stop[2]
+            self.say(f"round {n}, cap {'on' if self.M.cap else 'off'}: I {m['I']:.6f} energy {m['energy']:.5f} | off E1: {m['total']:.2e} of production, {m['wave']:.2e} of a wave's gain, sum {m['sum']:+.1e} | "
+                     f"lowest/largest R {m['low']:+.1e}, left at last age {m['left']:.1e}, taken by cap {m['taken']:.3f}, uncertified {m['bad']}, h off {self.gap:.1e}")
+            if want and not self.M.cap and m["total"] < cap_from:
+                self.M.cap, hist = True, []
+                continue
+            if m["total"] < stop[0] and m["wave"] < stop[1] and still:
+                return R, m, True
+            R, left, used = self.together(R, ev[3], ev, tol, inner)
+            self.say(f"   gain and loss together: right side down to {left:.1e} in {used} exchanges, {time.time()-t:.0f} s")
+        return R, m, False
+
     def run(self, R, most=60, dt=1.0, part=1.0, stop=(0.005, 0.01, 0.005), keep=0):
         """part: share of the renewal taken; keep: rounds combined (0: plain).  Saved after every round; a stopped run goes on from its last round (the past of `keep` starts anew)"""
         hist, n0, self.past = [], 0, []
