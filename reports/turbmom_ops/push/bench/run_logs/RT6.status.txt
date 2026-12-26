@@ -17,3 +17,4 @@
 2026-12-26T15:18:24Z t=5.7 of 10; running; expected end about 02:30 UTC 27 Dec; disk 57G free, memory 11697 MB available; nothing odd
 2026-12-26T15:47:55Z t=5.9 of 10; running; disk 57G free, memory 11559 MB available; nothing odd
 2026-12-26T15:50:37Z t=5.9 of 10; running. Basis check asked by Emmeline (RT6.basis_check.txt): same basis throughout
+2026-12-26T15:51:03Z t=6 of 10; running; expected end about 03:00 UTC 27 Dec; nothing odd
