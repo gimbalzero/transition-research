@@ -656,3 +656,11 @@ Since P is an orthogonal projection and u.(u x omega) = 0, the cut exchange betw
 **What broke.** The idea that this set of waves can't hold swirls at all, for 20 units and from this start. What a word of form 1c then allows is in wording E of `judge/push_bench_real_time_gate.md`.
 
 **What it taught.** With the exchange between swirls cut off and everything else equal, the energy fell to about a fifth of what it was with it, and was still falling. My reading, not a result: the exchange is what a closure has to get right here. Not shown: a steady state, life for good, real channel flow, other starts, boxes or nets.
+
+## 12-26, correction to "do the exact equations keep swirls alive on the test bench's waves?" (audit by Hildegund)
+The entry stands with these changes (`judge/push_exact_control_audit.md`, upheld with limits; the right-hand side was written a second time by the judge and agrees to round-off):
+- **What decides living or dying** there: the equations, the set of waves, the start and the common mean flow. No closure for the exchange enters.
+- **The fall came early.** Energy stood at 0.56 to 0.57 of its start at t = 20, and nearly all of that was lost before t = 10. "Kept alive" doesn't mean "kept at the starting strength".
+- **Without the exchange** the comparison is from the same start, with the mean flow free to adjust, not "everything else equal".
+- **One mean flow for all draws** is the right control for a closure of averages. Whether each draw would live with its own mean flow wasn't tested.
+- A set of waves that can hold swirls for 20 units means that a "died" of form 1c by t = 20 can't be put down to the waves and box alone.

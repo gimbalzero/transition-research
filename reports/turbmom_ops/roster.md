@@ -197,7 +197,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Corisande** | judge: rings, round 2 | neutral | | done |
 | **Aveline** | judge: Clothilde's plan | neutral | | done |
 | **Sidonie** | judge: the direct search for a steady state | neutral | | done |
-| **Hildegund** | judge: the exact control | neutral | | at work |
+| **Hildegund** | judge: the exact control | neutral | | done |
 | **Alaric** | judge: which box and which heights the exact check may use | neutral | | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
