@@ -46,8 +46,10 @@ def each(text):
 
 if done:
     mem.h = np.load(f"{scratch}/h_{name}.npy")
-gap = mem.settle(R, 2e-3, most - done, each)
-say(f"h done, last gap {gap:.1e}")
+if done < most:
+    say(f"h done, last gap {mem.settle(R, 2e-3, most - done, each):.1e}")
+else:
+    print(f"h taken as saved after {done} repetitions, not settled further", flush=True)
 G = mem.march(R)
 say(f"march with cap done, problems without certificate {mem.capped.bad}")
 F, S = X(G, R)
