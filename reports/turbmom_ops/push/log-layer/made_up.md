@@ -24,3 +24,22 @@ Made-up memory: G_p(tau) = exp(-i cos t · p · tau · ln y) exp(-0.4 p tau - 0.
 **Asked:** gain G1 = [F_k(tau) G_k(tau)^H] and loss G2 = [S_k(tau) R_k G_k(tau)^H] of `bench.md` section 1 at |k| = 1, t = 0.3, 0.9, 1.4; tau = 0.5, 2; and their sum tested against five fields: with a = f_1, f_3 and f_2 of the wave k, the numbers <a, X b> for (a,b) = (1,1), (2,2), (3,3), (1,3), (2,3), X = G1 + G2 + h.c. Partners with p < 0.03 or q < 0.03 are left out by the factor p^4/(p^4 + 0.03^4) on R_p in gain and in loss alike, and on nothing else.
 Also h_k (E3) at the same waves between the same fields, with A_p(r) = exp(-0.3 p r) times the unit, at tau = 0.5 and 2.
 To 0.3% with two resolutions; say what is reached.
+
+## T3. The marched memory with its cap (condition C4 of the ruling)
+A made-up positive state of full rank with slip at the wall, on the shell |k| = 1 with x = y; other waves by stretching, R_p(y,y') = p^-2 r(t; py, py'):
+
+    r = s [ sum_{j=1..4} g_j(t) f_j f_j^H  (T2, g_4 replaced by 0.3)  +  r_5 ]
+    r_5 = <f f^H> for f = V n + i V' p^ + W m, V and W independent of each other, with
+    <V(x) V(x')*> = 0.3 a(x) a(x') (1 + d + d²/3) e^-d,    a = x e^(-x/3)
+    <W(x) W(x')*> = 0.3 b(x) b(x') (1 + d) e^-d,           b = e^(-x/3),      d = |x - x'|
+    <V' V'*> and <V V'*> are the derivatives of the first line (it is smooth enough).
+Mean flow U = ln y, viscosity nu = 0.05 y, L as at the top. No steady state is asked and none is implied.
+**March** (E3 of `bench.md`; h[0] = 0, A = G = 1 on solenoidal fields at tau = 0), for the whole shell together, since h needs A of all partners:
+
+    dA/dtau = -(1/2)(h(tau) + N) A,    N the viscous part of -L;     dG/dtau = [L - h(tau)] G;    and at every age G -> M G
+    h_k(tau) = 2 int d²p  D_ij D*_i'j' g_{k-p}(y,y')  int_0^tau dr [A_p(r) R_p A_p(r)^H]_jj'(y,y')
+    cap: W = G R^(1/2) in the energy measure int dy; M G is the change of G with the least square of (W' - W) for which W' W'^H <= R. It is applied at each step to the G already capped before; the step goes to zero.
+Partners with py or py' small: the factor q(py) q(py') on R_p in h, in gain and in loss alike, q(x) = x²/(x² + 0.03²), for each leg that is a partner (p and q = k - p).
+**Strength s:** 1 first. If the cap takes less than 5% of tr(G R G^H) at every age and direction, take 0.3, then 0.1; keep the first that reaches 5%. ("Takes": trace of G R G^H without M minus with M, over the trace of R, accumulated along the march with the cap on.)
+**Asked** at t = 0.1, 0.8, 1.5 and tau = 0.5, 1, 2: with f_1, f_2, f_3 and one more field f_5 (V = x² e^-x, W = x e^-x) the numbers <f_a, G R G^H f_b> for (a,b) = (1,1), (2,2), (3,3), (5,5), (1,3), (2,3), where <f,g> = int dy f*.g; the same without the cap; <f_a, h f_a> for the four fields; the share taken by the cap. Then <f_a, (Y + Y^H) f_a>, Y summed over ages from 0 to 2 with E1's F and S.
+Each to 0.5% by two resolutions in heights, ages and directions, or say what is reached. Pass line of the comparison 1%.
