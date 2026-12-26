@@ -11,7 +11,7 @@
 | Run | Box (h) | State |
 |---|---|---|
 | A main, B coarser | 4 pi x 2 pi | t 110 done and read; being extended to 210 |
-| C half box, D quarter box | 2 pi x pi, pi x pi/2 | D done, C running; not released |
+| C half box, D quarter box | 2 pi x pi, pi x pi/2 | both done; not released |
 | E larger | 8 pi x 4 pi | with Marisol; not read |
 
 ## Marks, t 10 to 110 ([table](data/marks_t110.txt), PROVISIONAL)
@@ -22,6 +22,15 @@
 ## Is the grid fine enough, is the box long enough? ([table](data/reach_t110.txt))
 - **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 172 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so a poor B is the likely reason for the M3 failure. It is no proof that A is right there: only a finer run could show that, and none was run.
 - **Box.** Two-point averages at half of A's box are at most 4% of their value at no distance, for u along the stream, and mostly below 3%. A small part of the longest motions is held back.
+
+## How far are the small boxes from A? That is their result ([table](data/boxes_CD_t110.txt))
+| | bulk speed | U, largest | rms v and w at y+ 5 | rms u at y+ 150 | u at half the box length, y+ 5 |
+|---|---|---|---|---|---|
+| C, half box | +0.5% | 1.4% | -9%, -7% | +5% | 24% left |
+| D, quarter box | -1.1% | 2.0% | -17%, -14% | -12% | 61% left |
+
+- The mean flow and -uv from y+ 30 up survive a small box (within 2%); the swirls next to the wall don't. **My plan called D "honest near the wall only": wrong for v and w,** which are most off just there.
+- D is a different flow with nearly the same mean. An experiment made in D compares D with D, never with A.
 
 ## What failed or was changed after the plan
 - The finer run was dropped after the averages were seen: with 20 time units it could never have passed. My slip in the plan.

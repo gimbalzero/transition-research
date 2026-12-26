@@ -45,6 +45,8 @@ The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wal
 - `OUT_bars.npz` (`python tools/chdns_bars.py RUN OUT --t0 10 --t1 110`): 95% half-widths, same arrays and order as the spectra and pairs (`R`: real and imaginary part). **Single waves are known far less well than profiles:** at the
   strongest wave of A 13 to 33%, by quantity. Many waves are read at once here: about one in twenty lies outside its bar by chance, so a miss at one wave says nothing.
 - `python tools/chdns_reach.py A=OUT`: how far the spectra fall to the last wave, and what is left of the two-point averages at half the box ([A and B](data/reach_t110.txt)).
+- `OUT_waves.npz` (`python tools/chdns_waves.py RUN OUT`): histories of a few waves at nine heights, wall frame.
+- **C and D (small boxes) differ from A,** D by -17% in rms v at y+ 5 ([table](data/boxes_CD_t110.txt)). What you change in a small box is compared with that same box.
 
 ## Calliope: switch classes of trios off
 The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:
@@ -71,6 +73,6 @@ return the largest |u|/dx + |v|/dy + |w|/dz (`sim.cross(uh, oh, H)` does both fo
 takes the pressure out. For a force with a gradient in y write its amplitudes at the points; no derivative of H is ever needed.
 
 ## Limits
-- One speed, plane channel. Boxes repeat in x and z: nothing longer than the box exists, and the small box holds about two streaks at the wall and is right near the wall only.
+- One speed, plane channel. Boxes repeat in x and z: nothing longer than the box exists, and the small box holds about two streaks at the wall; its v and w are 14 to 17% too weak at y+ 5.
 - `-march=native`: the same machine type gives the same bits, another one the same averages. Turbulence forgets its start, so runs on two machine types part after some time units.
 - Results, checks and averages: [report.md](report.md) when they are in; [status.md](status.md) until then.
