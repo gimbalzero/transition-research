@@ -153,6 +153,6 @@ S1 to S4 were never reached, so **the search was not tested on a hard state, and
 | 0.04, as in (a) | ended at t = 0.36, the same as in (a) |
 | 0.02 | through; energy 33.12, budget missed by 0.2% of the work |
 | 0.01 | through; energy 33.18, budget missed by less than 0.05% |
-| 0.005 | cut off by my time limit; made again, see the log |
+| 0.005 | through; energy 33.20, budget missed by less than 0.05% (made again by itself after my time limit had cut it off) |
 
-**So the step 0.04 of my plan was too coarse for this strength,** by all that is in: the two finer steps agree within 0.2%. That most of the skipped strengths failed for the same reason is likely, not shown; only one was looked at. The word of (a) stays "no hard case". A plan made again would take 0.01 or finer, and would have to go to a judge as a new one.
+**So the step 0.04 of my plan was too coarse for this strength,** by the line declared before the look: the finer steps pass t = 1, and the two finest agree within 0.07%. That most of the skipped strengths failed for the same reason is likely, not shown; only one was looked at. The word of (a) stays "no hard case". A plan made again would take 0.01 or finer, and would have to go to a judge as a new one.

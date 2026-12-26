@@ -15,10 +15,17 @@ Form 1c: dG/dtau = (L - h) G, then G -> M G so that what survives of a birth nev
 In a steady state R(t') = R(t), and a program that uses the present R looks right. In motion it isn't: the survivors belong to the R of their birth. I had that wrong first.
 A search renews R from held F, S and G. That is not 1c's motion, so its failure says nothing about 1c. Real time does say something, whatever comes: hence the change of road. There a memory cut at 1.5 units may be what is seen, and not 1c, because 1c's memory need not fade. So one run drops nothing (RT6), and it decides what the sentences may be about.
 
+A steady state can also be sought by Newton. There the program's border (motions below 1e-6 have no memory) makes the balance jump. With R = A A^H no border is needed, and the cap reads (Fitzwilliam, judged sound; known mathematics):
+
+    survivors = the point A K, |K| <= 1, nearest to what linear motion and fading left
+
+that is, the smallest change that keeps the averages at one birth and now possible together. For several births together it says nothing.
+
 **Outcome.** Screen-grade, one coarse net and box, Re_tau 150 (`push/bench/report.md`).
 - The bench agrees with a second program within 0.05% on a closure without fading and cap.
 - No steady state of 1c was found: "didn't settle", "no answer", "died" by a line. **No answer about 1c.**
 - Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
+- Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
 - Exchange off: swirls take 22 units to be called dead, and their energy first rises.
 - Real time of 1c: *not read yet.*
 
@@ -29,5 +36,6 @@ A search renews R from held F, S and G. That is not 1c's motion, so its failure 
 2. Run the dead control first. It showed that "no answer" and "not dying" are different.
 3. Look at a start's stress: <uv> above the wall stress can't be held by any steady mean flow.
 4. A guard's refusal is an answer. Asking it in halves is going round it.
+5. Check a claim on the equation's own matrices. I tested "a weak motion's memory fades" on random ones; the equation's are singular together, and there it is false.
 
 **Unsure.** Whether the cap's kink, its border or a repelling state stops the search. Whether this box holds swirls under the exact equations at all: C-exact answers that.
