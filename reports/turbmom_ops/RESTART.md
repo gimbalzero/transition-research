@@ -6,7 +6,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-26, 06:50 UTC; holds over everything below)
+## State now (2026-12-26, 09:15 UTC; holds over everything below)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form.
@@ -14,7 +14,10 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): [who does what](push_12_26.md). A judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
   - Finished, judged where due, merged: Odette, Horatio, Imogen, Marcellus (no equation), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
   - **Form 1c in real time** started 26 December, 08:05 UTC from c2c689e7 ([rulings](judge/push_bench_real_time_check.md)): three runner sessions on `claude/push-rt1`, `-rt2`, `-rt45`. Emmeline reads the words, the dead control's first. Cressida makes the exact control and is told nothing of these runs before their own word is committed.
-  - Running: Bertrand (marks after A and B, about 13:10 UTC), Aurelio (waits for those marks), Calliope, Dashiell, Emmeline (form 1c's first wall run A1, no word yet), Fitzwilliam (cap, then E1 to E3), Gwendolyn, Isaura.
+  - Other searches of form 1c for a steady state on the wall: five so far, no answer (`push/bench/searches.md` on `claude/push-bench`). Fitzwilliam now goes up from laminar flow, first on the small flow, then a judge ([ruling on following](judge/push_follow_gate.md)).
+  - Simulations: Bertrand A about 13:00, B 15:15, marks about 15:30, C 18:00 UTC; Marisol box E about 19:30, unread until A passes ([ruling](judge/push_truth_library_box_E_gate.md)); Calliope grid B 23:30 to 02:30, Ludovic the 19 controls 14:00 to 16:00; Dashiell about 18:00; Aurelio's words after the marks.
+  - Idea teams: Gwendolyn (test of the ring card in the evening), Serafina (averages possible by construction), Honorine (the log layer in one solve; its plan needs a judge). Anatole writes a second program for form 1c; its numbers are compared with Emmeline's by somebody else.
+  - Osmund (agent here) redoes the table of 40 six-swirl nets by random runs.
 - Swirls that eat their own shear: form withdrawn by its author, idea parked. All three open roads now meet the same unknown: how like-sized swirls act on each other.
 - Main has the theory book up to this point; look up its CI. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.
 
