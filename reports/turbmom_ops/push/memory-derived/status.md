@@ -1,3 +1,3 @@
-**How far:** 26 December: [card](roswitha/card.md) tested ([report](annika/report.md), screen-grade, unjudged). No law; Form S dead; "memories that multiply contradict themselves" parked, no decision. The inventor has the one reply, then a judge on what stands.
+**How far:** 26 December: card, test, reply, prior art and second code in. Two programs agree on the drift of the weak-shear answer. [Claims](claims.md) go to a judge.
 **Expected end:** evening of 26 December (UTC).
-**Odd:** the "settled" weak-shear answer of form 1c without cap depends on the distance from the stirring; 0.408/0.035 belongs to the bench, not to the form (one program for 1c, two for Kaneda's theory).
+**Odd:** the settled weak-shear answer of form 1c (no cap) depends on the distance from the stirring, and at S t = 2 on the stirring wave number. Unjudged.

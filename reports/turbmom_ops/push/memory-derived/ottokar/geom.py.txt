@@ -1,0 +1,78 @@
+"""Triad geometry, first order in strain, by tensors (own derivation; see report.md).
+k = e3 (length 1), p = x (sin,0,mu), q = -(k+p).  i*(-i)=1 so real beta is used."""
+import numpy as np
+E3=np.eye(3)
+Sa=np.diag([-.5,-.5,1.]); Sc=np.diag([1.,-1.,0.]); Ss=np.array([[0,1.,0],[1,0,0],[0,0,0]])
+def proj(k): return E3-np.einsum('ni,nj->nij',k,k)/np.einsum('ni,ni->n',k,k)[:,None,None]
+def beta(k):
+    P=proj(k); return .5*(np.einsum('nac,nb->nabc',P,k)+np.einsum('nab,nc->nabc',P,k))
+def sig(k,p,q,Rk1,Rp1,Rq1,Rk2=None,Rp2=None,Rq2=None):
+    """three terms (products pq, qk, kp)."""
+    return np.stack([2*np.einsum('nade,nbd,nce->nabc',beta(k),Rp1,Rq1,optimize=True),
+                     2*np.einsum('nbde,ncd,nae->nabc',beta(p),Rq1,Rk1,optimize=True),
+                     2*np.einsum('ncde,nad,nbe->nabc',beta(q),Rk1,Rp1,optimize=True)],1)
+def legs(T,Mk,Mp,Mq): return np.einsum('nmabc,nxa,nyb,nzc->nmxyz',T,Mk,Mp,Mq,optimize=True)
+def Lkin(k,S):  # leg over unit time without damping, first order
+    n=k; n2=np.einsum('ni,ni->n',k,k)
+    return E3-S+2*np.einsum('ni,nj->nij',n,n@S)/n2[:,None,None]
+def func(bk,S,T,kind):
+    if kind=='a': return np.einsum('nabc,nmabc->nm',bk,T)
+    return .25*np.einsum('ad,ndbc,nmabc->nm',S,bk,T,optimize=True)
+def coefs(x,mu):
+    """returns c0[n,3]; K[n,f,3]; nS lam couplings N[n,f,3prod,3leg]; LEG[n,f,3leg,2type,3prod]; SG[n,f,3leg,2type,3prod]
+    f=0: d(B-A)/dt, f=1: dA/dt.  prod order: (r_p r_q),(r_q r_k),(r_k r_p); leg order k,p,q"""
+    n=len(x); s=np.sqrt(1-mu**2)
+    k=np.tile([0,0,1.],(n,1)); p=np.stack([x*s,0*x,x*mu],1); q=-(k+p); v=[k,p,q]
+    P=[proj(a) for a in v]; bk=beta(k); s0=sig(k,p,q,*P)
+    c0=func(bk,None,s0,'a')
+    K=np.zeros((n,2,3)); N=np.zeros((n,2,3,3)); LEG=np.zeros((n,2,3,2,3)); SG=np.zeros((n,2,3,2,3))
+    I=np.tile(E3,(n,1,1))
+    for S,kind,f in((Sa,'a',0),(Sc,'c',1),(Ss,'c',1)):
+        eps=1e-30; Se=1j*eps*S
+        w=[a+a@Se for a in v]                      # wave at birth, unit elapsed shear
+        Tm=legs(sig(*w,*[proj(a) for a in w]),*[Lkin(a,Se) for a in v])
+        K[:,f]+=func(bk,S,Tm.imag/eps,kind)
+        f0=func(bk,S,s0,kind)
+        for l in range(3):
+            nn=np.einsum('ni,ij,nj->n',v[l],S,v[l])/np.einsum('ni,ni->n',v[l],v[l])
+            for m in range(3):
+                if m!=l: N[:,f,m,l]+=nn*f0[:,m]
+            for t,M in enumerate((2*P[l]@S@P[l], nn[:,None,None]*P[l])):
+                Ms=[I,I,I]; Ms[l]=M; LEG[:,f,l,t]+=func(bk,S,legs(s0,*Ms),kind)
+                Rs=list(P); Rs[l]=M; g=sig(k,p,q,*Rs); g[:,l]=0
+                SG[:,f,l,t]+=func(bk,S,g,kind)
+    return c0,K,N,LEG,SG
+def triads(lo,hi,h,nx,nmu):
+    """nodes ln x, mu, weight for 2*int d^3p over q>=p (k=1): weight includes 2*2pi x^3"""
+    b=np.log(.5); L=int(np.ceil((b-lo)/h)); U=int(np.ceil((hi-b)/h)); gx,wx=np.polynomial.legendre.leggauss(nx); gm,wm=np.polynomial.legendre.leggauss(nmu)
+    X=[];M=[];W=[]
+    for j in range(-L,U):
+        for a,wa in zip(gx,wx):
+            lx=b+h*(j+.5+.5*a); x=np.exp(lx); m0=-1. if x<=.5 else -1/(2*x)
+            X+= [lx]*nmu; M+=list(m0+(1-m0)*(gm+1)/2); W+=list(.5*h*wa*(1-m0)/2*wm*4*np.pi*x**3)
+    return np.array(X),np.array(M),np.array(W)
+def hkern(y,nm=400):
+    """angular kernels incl. 2 pi y^5: eta<-rW ; (beta-alpha)<-a,b ; alpha<-a,b"""
+    g,w=np.polynomial.legendre.leggauss(nm)
+    # cluster at mu=-1 : mu=-1+2 t^2
+    t=(g+1)/2; mu=-1+2*t**2; w=w/2*4*t
+    y=np.asarray(y)[:,None]; s2=1-mu**2; q2=(1-y)**2+2*y*(1+mu); P2=1.5*mu**2-.5
+    f=2*np.pi*y[:,0]**5
+    I=lambda F:(F/q2*w).sum(1)*f
+    return np.stack([I(s2**2),I(2*s2*(1-2*mu**2+mu**2*P2)),I(s2**2*P2),I(.5*s2**2*mu**2),I(.25*s2**3)])
+def cum(tau,z=0.,ns=6):
+    """matrix H=C f: H(t)=int_0^t f(t1) exp(-z(t-t1)) dt1, tau log-uniform; local degree ns-1 in ln tau"""
+    n=len(tau); u=np.log(tau); C=np.zeros((n,n)); g,w=np.polynomial.legendre.leggauss(10)
+    C[0,0]=tau[0] if z==0 else -np.expm1(-z*tau[0])/z
+    for j in range(1,n):
+        C[j]=C[j-1]*np.exp(-z*(tau[j]-tau[j-1]))
+        i0=min(max(j-ns//2,0),n-ns); un=u[i0:i0+ns]
+        uu=(u[j]+u[j-1])/2+(u[j]-u[j-1])/2*g; tt=np.exp(uu); ww=w*(u[j]-u[j-1])/2*tt*np.exp(-z*(tau[j]-tt))
+        C[j,i0:i0+ns]+=ww@lag(uu,un)
+    return C
+def lag(x,xn):
+    L=np.ones((len(x),len(xn)))
+    for i in range(len(xn)):
+        for j in range(len(xn)):
+            if i!=j: L[:,i]*=(x-xn[j])/(xn[i]-xn[j])
+    return L
