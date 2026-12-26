@@ -1,0 +1,23 @@
+# counts only: random signs that leave every ring with one longish edge (|K| <= r times each other edge) unchanged
+import sys; sys.path.insert(0,sys.argv[1]); from counts import *
+def go(lo2,hi2,r2s):
+    full,half,pid,trio,tl=net(lo2,hi2); S=set(full); n=len(tl); R=[];Z=[];F=[]
+    for i in range(n):
+        for y,a,b,g in rings(tl[i],trio,full,S):
+            L=(*tl[i],y,a,b); e=[i]+g; z=[n2(x) for x in L]; j=int(np.argmin(z)); o=sorted(z)
+            f=[q for q in e if L[j] not in tl[q] and neg(L[j]) not in tl[q]]
+            R.append(e); Z.append(o[0]/o[1]); F.append(f)
+    R=np.array(R); Z=np.array(Z)
+    for r2 in r2s:
+        par=list(range(n))
+        def find(i):
+            while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+            return i
+        for z,f in zip(Z,F):
+            if z<=r2+1e-9 and len(f)==2: par[find(f[0])]=find(f[1])
+        root=np.array([find(i) for i in range(n)]); c=np.unique(root,return_counts=True)[1]
+        x=[]
+        for s in range(8):
+            q=np.where(np.random.default_rng(s).random(n)<.5,-1,1)[root]; bad=q[R].prod(1)<0; x.append(bad.mean())
+        print(f"{lo2}..{hi2}, r^2={r2}: rings of this kind {np.mean(Z<=r2+1e-9):.2f}, groups of trios tied together {len(c)} of {n}, largest {c.max()/n:.2f}; rings changed {np.mean(x):.2f} ({min(x):.2f} to {max(x):.2f}), of this kind {bad[Z<=r2+1e-9].mean():.2f}",flush=True)
+go(4,16,(.3,.4,.5)); go(6,24,(.3,.4,.5))

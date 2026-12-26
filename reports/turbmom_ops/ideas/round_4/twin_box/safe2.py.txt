@@ -1,0 +1,24 @@
+# counts only. Corrects safe.py and the last line of more.py: the trios that hold the long wave of such a ring are kept as they are, too
+import sys; sys.path.insert(0,sys.argv[1]); from counts import *
+def go(lo2,hi2,r2s):
+    full,half,pid,trio,tl=net(lo2,hi2); S=set(full); n=len(tl); R=[];Z=[];F=[]
+    for i in range(n):
+        for y,a,b,g in rings(tl[i],trio,full,S):
+            L=(*tl[i],y,a,b); e=[i]+g; z=[n2(x) for x in L]; j=int(np.argmin(z)); o=sorted(z)
+            R.append(e); Z.append(o[0]/o[1]); F.append([q for q in e if L[j] not in tl[q] and neg(L[j]) not in tl[q]])
+    R=np.array(R); Z=np.array(Z)
+    for r2 in r2s:
+        par=list(range(n+1))
+        def find(i):
+            while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+            return i
+        for z,e,f in zip(Z,R,F):
+            if z<=r2+1e-9 and len(f)==2:
+                par[find(f[0])]=find(f[1])
+                for q in e:
+                    if q not in f: par[find(int(q))]=find(n)
+        root=np.array([find(i) for i in range(n)]); keep=find(n); x=[];k=[]; m=Z<=r2+1e-9
+        for s in range(8):
+            q=np.where(np.random.default_rng(s).random(n+1)<.5,-1,1); q[keep]=1; bad=q[root][R].prod(1)<0; x.append(bad.mean()); k.append(bad[m].mean() if m.any() else 0)
+        print(f"{lo2}..{hi2}, r^2={r2}: rings with such a wave {m.mean():.2f}; trios free to change sign {np.mean(root!=keep):.2f}; rings changed {np.mean(x):.3f}, of those with such a wave {max(k):.2f}",flush=True)
+go(1,9,(.25,)); go(1,16,(.25,)); go(4,16,(.4,.5)); go(6,24,(.4,.5))

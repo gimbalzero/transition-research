@@ -1,0 +1,3 @@
+H 80 trios 698: 0.0076 ms per draw and evaluation (126.57)
+H 115 trios 1456: 0.0151 ms per draw and evaluation (111.49)
+H 214 trios 4854: 0.0568 ms per draw and evaluation (-389.573)

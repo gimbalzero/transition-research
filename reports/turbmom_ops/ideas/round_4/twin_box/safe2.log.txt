@@ -1,0 +1,6 @@
+1..9, r^2=0.25: rings with such a wave 0.12; trios free to change sign 0.85; rings changed 0.401, of those with such a wave 0.00
+1..16, r^2=0.25: rings with such a wave 0.18; trios free to change sign 0.80; rings changed 0.281, of those with such a wave 0.00
+4..16, r^2=0.4: rings with such a wave 0.01; trios free to change sign 0.94; rings changed 0.488, of those with such a wave 0.00
+4..16, r^2=0.5: rings with such a wave 0.06; trios free to change sign 0.79; rings changed 0.454, of those with such a wave 0.00
+6..24, r^2=0.4: rings with such a wave 0.01; trios free to change sign 0.95; rings changed 0.494, of those with such a wave 0.00
+6..24, r^2=0.5: rings with such a wave 0.06; trios free to change sign 0.84; rings changed 0.442, of those with such a wave 0.00
