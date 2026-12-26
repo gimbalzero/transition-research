@@ -144,7 +144,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragnar** | what does a pair equation near a wall have to cost? | numerical analysis, fast methods for integral equations | thrifty, counts before writing, distrusts their own first estimate | done |
 | **Thorvald** | examiner: the cost claims on 1c's own numbers | tests | neutral | done |
 | **Philomene** | judge: gate on the twin-box plan | - | neutral | done |
-| **Osric** | can a swirl's own flattening of the shear set its strength? | self-limiting waves, plasmas and fluids | one mechanism in full, exact balances first | at work |
+| **Osric** | can a swirl's own flattening of the shear set its strength? | self-limiting waves, plasmas and fluids | one mechanism in full, exact balances first | done |
 | **Wilhelmina** | examiner: can swirls live on a wobbling mean? | tests | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

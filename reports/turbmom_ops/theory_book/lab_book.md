@@ -306,3 +306,25 @@ So "the other half must be wiped by somebody" was a slip: s had been counted fro
 - Laminar flow at this speed is itself unstable to sheet waves, so form A always has some motion. The question is whether its mean looks turbulent.
 
 **Closed.** Only this: independent wobble of these shapes, no more than the mean shear eaten, reloaded within S l²/u_tau², doesn't keep a linear wave alive on this mean. **Unsure.** Edges that spread while they refill; whether self-made wobble can be bursty enough. Next on paper: the two averages above against the ceiling of one burst.
+
+## 12-26, can a swirl live by bursts on its own sheet? (Osric, reply to Wilhelmina)
+**Question.** Form A must meet two averages at once, log growth and energy. Does the ceiling of one burst, with viscous reloading, allow it? And can waves on sheets be wall turbulence?
+
+**Reasoning.** w = E/<E>, p = feed by the shear wobble s per energy, t = turbulent stress.
+
+    <p> + <q> = 0,   <E p> = -nu <s²>     ->     rms(w-1) >= ( <p> + nu<s²>/<E> ) / rms(p)          exact, steady
+    ceiling:  w <= about U'² l²/(6t)  = 3 to 15 at Re_tau 190                                       so the averages can be met
+    momentum: a burst moves at most U' l²/4, refilling takes l²/(pi² nu)
+              ->  share of t carried <= about (pi²/4) nu U'/t,  0.2 to 0.3 here, falling as 1/y+     l drops out
+    any bursts:  shear eaten at y - shear given back by edges at y = +nu T U'''                     exact
+
+On sheets v is fed by the bends V'' only. The part across the wave, u2, takes momentum and gives nothing back. No streak feeds v and no roll is made.
+
+**Outcome.** `HINT`, unjudged (`ideas/round_4/osric/reply.md`, program and log beside it). The averages don't close form A. Isolated bursts at a fixed height can't carry the stress, by an estimate good to a factor of 2. Osric withdraws form A as an equation: what is missing is the streak feeding the roll, and the smallest repair (one oblique pair and its beat) is the restricted model with one wave, published slope constant 0.53. The idea stays parked.
+**Broke on.** "The mean reloads the patch." A push equal at every height restores no shear; only viscosity, or the edges of other bursts, do.
+**Taught.**
+- Energy and log growth together ask for little. The momentum moved per burst, over the time to refill, asks for much. Check that first.
+- A patch emptied and refilled by viscosity starts below twice the mean shear.
+- Before building on one wave plus its mean, look at 1951: Meksyn & Stuart had it.
+
+**Closed.** Nothing by my word. **Unsure.** Bursts that wander in height can reload each other without viscosity; not excluded. The factor in the stress share.

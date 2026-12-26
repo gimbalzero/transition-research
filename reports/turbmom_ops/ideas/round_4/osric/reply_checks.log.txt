@@ -1,0 +1,7 @@
+l 0.2: U' 20.0 turb stress 0.79; peak/mean E <= 3.4, rms/mean <= 1.5; longest time one burst can feed the stress 0.25, refill 0.8; share 0.31, formula 0.33; tax per energy 0.88
+l 0.4: U' 12.5 turb stress 0.73; peak/mean E <= 5.7, rms/mean <= 2.2; longest time one burst can feed the stress 0.68, refill 3.0; share 0.23, formula 0.22; tax per energy 0.37
+l 0.8: U' 8.9 turb stress 0.55; peak/mean E <= 15.3, rms/mean <= 3.8; longest time one burst can feed the stress 2.58, refill 12.0; share 0.21, formula 0.21; tax per energy 0.25
+S0/U' 1.5 patch gives -0.03124998047314445 formula -0.03125
+S0/U' 2.0 patch gives 3.124218747596608e-08 formula 0.0
+S0/U' 2.5 patch gives 0.05208337889404324 formula 0.052083333333333336
+uv split miss 4.440892098500626e-16
