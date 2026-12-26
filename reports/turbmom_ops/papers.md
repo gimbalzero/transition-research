@@ -1370,3 +1370,13 @@ each is quoted from a compilation that was read.
 | Kraichnan1961 | Kraichnan, R. H. (1961). J. Math. Phys. 2, 124 | 10.1063/1.1724206 | prior_art_reports/pair_memory_before.md: not read | wanted |
 | DentzTartakovsky2008 | Dentz, M. & Tartakovsky, D. M. (2008). Phys. Rev. E 77, 066307 | 10.1103/PhysRevE.77.066307 | prior_art_reports/pair_memory_before.md: snippet | wanted |
 | MarstonQiTobias2014 | Marston, J. B., Qi, W. & Tobias, S. M. (2014). Direct statistical simulation of a jet. arXiv:1412.0381 | https://arxiv.org/abs/1412.0381 | prior_art (exact-motion 1c): pp. 5-8 read | open |
+| LvovProcacciaTiberkevich2003 | L'vov, V. S., Procaccia, I. & Tiberkevich, V. (2003). Scaling exponents in anisotropic hydrodynamic turbulence. Phys. Rev. E 67, 026312 | https://arxiv.org/abs/nlin/0207011 | prior_art (l=2 zero mode); read in full | open |
+| BiferaleProcaccia2005 | Biferale, L. & Procaccia, I. (2005). Anisotropy in turbulent flows and in turbulent transport. Phys. Rep. 414, 43-164 | https://arxiv.org/abs/nlin/0404014 | prior_art; sec. 5.4, 6, 7 in part | open |
+| Iyer2017 | Iyer, K. P., Bonaccorso, F., Biferale, L. & Toschi, F. (2017). Multiscale anisotropic fluctuations in sheared turbulence with multiple states. Phys. Rev. Fluids 2, 052602(R) | https://arxiv.org/abs/1707.00778 | prior_art; main text read | open |
+| GrossmannHeydtLohse2001 | Grossmann, S., von der Heydt, A. & Lohse, D. (2001). Scaling exponents in weakly anisotropic turbulence from the Navier-Stokes equation. J. Fluid Mech. 440, 381-390 | doi 10.1017/S0022112001004852 | prior_art; search summary only | wanted |
+| Constantinou2014 | Constantinou, N. C., Lozano-Durán, A., Nikolaidis, M.-A., Farrell, B. F., Ioannou, P. J. & Jiménez, J. (2014). Turbulence in the highly restricted dynamics of a closure at second order. J. Phys. Conf. Ser. 506, 012004 | arXiv:1401.7816 | prior_art (large-exact) | open |
+| Hernandez2021a | Hernández, C. G., Yang, Q. & Hwang, Y. Generalised quasilinear approximations of turbulent channel flow. Part 1 (preprint 2021) | arXiv:2108.12395 | prior_art (large-exact) | open |
+| Hernandez2021b | Same authors, Part 2: spanwise scale interactions (preprint 2021) | arXiv:2112.01972 | prior_art (large-exact) | open |
+| Chen2025 | Chen, J. & García-Mayoral, R. (2025). Interscale energy transfer in turbulent channels | arXiv:2511.05428 | prior_art (large-exact) | open |
+| Bae2021 | Bae, H. J., Lozano-Durán, A. & McKeon, B. J. (2021). J. Fluid Mech. 914, A3 | arXiv:1911.07117 | prior_art (large-exact) | open |
+| LozanoDuran2021 | Lozano-Durán, A., Constantinou, N. C., Nikolaidis, M.-A. & Karp, M. (2021). J. Fluid Mech. 914, A8 | arXiv:2005.05303 | prior_art (large-exact), read in part | open |

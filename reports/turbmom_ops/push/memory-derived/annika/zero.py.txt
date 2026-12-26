@@ -1,0 +1,13 @@
+import sys,time,numpy as np; from prog2 import *
+np.set_printoptions(precision=3,suppress=True,linewidth=200)
+z=endless(66,110,float(sys.argv[1])); z.assemble(z.lr); z.fading(z.r); n=z.n; j=n//2
+for kd in ('K0','K05','K1','1c'):
+    A,f=z.solve(kd,0.,want=True); y=np.linalg.solve(A,f); c=z.numbers(y); print(kd,'log10k',np.log10(z.k[::5])); print('  C1',c[0][::5]); print('  C2',c[1][::5])
+    ev=np.linalg.eigvals(-A/np.tile(z.k**(2/3),2)[:,None]); print('  growth max of dy/dt=-Ay',ev.real.max())
+    # both ends: extra stirring-like damping at one end to see which end feeds the middle
+    for nm,rows in (('damp IR',z.k<z.k[0]*30),('damp UV',z.k>z.k[-1]/30)):
+        B=A.copy(); d=np.tile(np.where(rows,20*z.k**(2/3),0),2); y=np.linalg.solve(B+np.diag(d),f); c=z.numbers(y); print('  ',nm,'C1',c[0][::5],'C2 mid',c[1][j-5:j+6:5])
+    sg=np.linspace(-.6,1.2,37); D=[]
+    for s in sg:
+        B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=z.k**(-2/3+s); M=(A@B)[[j,j+n]]*z.k[j]**(-s); D.append(np.linalg.det(M))
+    print('  det(sigma)',np.c_[sg,D].T)

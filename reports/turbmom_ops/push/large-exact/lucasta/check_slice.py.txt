@@ -1,0 +1,28 @@
+"""(1) trios with smallest wave in a thin slice [1,1+d]: share with TWO members in the slice -> 0 like d (random triangles in 3-D, waves up to 8).
+(2) energy of the pair form: same memory on three legs -> 0; unequal memory -> not 0 (random small matrices)."""
+import numpy as np
+rng=np.random.default_rng(2)
+for d in (.4,.2,.1,.05):
+    M=4_000_000
+    r=(1+rng.random(M)*((1+d)**3-1))**(1/3)
+    c=2*rng.random(M)-1                      # P uniform in slice (by volume)
+    q=8*rng.random(M)**(1/3)                 # partner uniform in volume up to 8
+    k=np.sqrt(r*r+q*q+2*r*q*c)
+    ok=(q>=r)&(k>=r)&(k<=8)
+    wt=(q*k)**(-11/3)*np.minimum(q,k)**2     # weight: steep spectrum on both partners, favours like sizes (worst case)
+    two=(q<1+d)|(k<1+d)
+    print("slice %.2f  share with two members in it: count %.4f  weighted %.4f"%(d,(two&ok).sum()/ok.sum(),(wt*(two&ok)).sum()/(wt*ok).sum()))
+d=4
+def tot(same):
+    T=rng.normal(size=(3,d,d,d)); T-=T.mean(0)
+    R=[(lambda a:a@a.T)(rng.normal(size=(d,d))) for _ in range(3)]
+    G=[rng.normal(size=(d,d)) for _ in range(3)]
+    C=[G[i]@R[i] for i in range(3)]
+    s=0; size=0
+    for a in range(3):          # leg whose energy is counted
+        for b in range(3):      # leg that carries the answer G; b=a is the kick, else the loss
+            H=G if (same or a==0) else [g*0.7 for g in G]
+            X=[H[i]@R[i] for i in range(3)]; X[b]=H[b]
+            v=np.einsum('ijk,il,jm,kn,lmn',T[a],*X,T[b]); s+=v; size+=abs(v)
+    return abs(s)/size
+print("energy left, same memory on all legs  %.1e ; memory differing between legs %.2f"%(max(tot(True) for _ in range(20)),np.median([tot(False) for _ in range(20)])))

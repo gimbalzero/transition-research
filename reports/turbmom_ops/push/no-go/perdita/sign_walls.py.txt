@@ -1,0 +1,71 @@
+# Between walls: fields with one plan wave, no slip, no divergence, polynomials in height. No flow.
+# (a) renaming rule [[a,b],c]+[[b,c],a]+[[c,a],b]=0 ; (b) each of the three is non-zero for every kind of plan-wave quartet
+# (c) signs on whole plan trios that keep the rule, against renamings, by exact mod-2 algebra on a cut plan
+import itertools,random
+from fractions import Fraction as Fr
+# exact fractions. Tangential part = i*alpha with alpha real, so everything stays real (these fields span all others with complex factors)
+random.seed(1)
+def add(*t):
+    n=max(map(len,t));return [sum((x[i] for x in t if i<len(x)),Fr(0)) for i in range(n)]
+def mul(a,b):
+    o=[Fr(0)]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for l,y in enumerate(b):o[i+l]+=x*y
+    return o
+sc=lambda c,a:[Fr(c)*x for x in a]
+der=lambda a:[i*x for i,x in enumerate(a)][1:] or [Fr(0)]
+rp=lambda:[Fr(random.randint(-9,9),random.randint(1,5)) for _ in range(3)]
+w=mul([Fr(0),Fr(0),Fr(1)],[Fr(1),Fr(-2),Fr(1)])
+def field(k):
+    k2=k[0]**2+k[1]**2
+    if k2==0:return (k,[mul(w,rp()),[Fr(0)],mul(w,rp())])
+    v=mul(w,rp());g=mul(w,rp());l=sc(Fr(1,k2),der(v))            # div: -k.alpha + v' = 0
+    return (k,[add(sc(k[0],l),sc(-k[1],g)),v,add(sc(k[1],l),sc(k[0],g))])
+def adv(a,b): # (a.grad)b with a_t=i alpha: -(p.alpha) b + v_a b'
+    (k,A),(p,B)=a,b;c=add(sc(-p[0],A[0]),sc(-p[1],A[2]))
+    return [add(mul(c,B[i]),mul(A[1],der(B[i]))) for i in range(3)]
+def br(a,b):
+    x,y=adv(a,b),adv(b,a);return ((a[0][0]+b[0][0],a[0][1]+b[0][1]),[add(x[i],sc(-1,y[i])) for i in range(3)])
+kinds={"general":((1,0),(0,1),(1,1)),"one line":((1,0),(2,0),(3,0)),"equal":((1,0),(1,0),(1,0)),"k,-k,q":((1,0),(-1,0),(0,1)),"k,-k,k":((1,0),(-1,0),(1,0)),"mean,k,q":((0,0),(1,0),(0,1)),"mean,k,-k":((0,0),(1,0),(-1,0)),"spanwise line":((0,1),(0,2),(0,-1))}
+for n,(k,p,q) in kinds.items():
+    a,b,c=field(k),field(p),field(q);T=[br(br(a,b),c)[1],br(br(b,c),a)[1],br(br(c,a),b)[1]]
+    sz=[float(max(abs(sum(co*Fr(m,10)**i for i,co in enumerate(f))) for f in t for m in range(11))) for t in T]
+    print("%-14s sizes of three doors %s  rule exactly zero: %s"%(n,["%.3g"%x for x in sz],all(x==0 for i in range(3) for x in add(T[0][i],T[1][i],T[2][i]))))
+def rank(rows):
+    piv={}
+    for x in rows:
+        while x:
+            h=x.bit_length()
+            if h in piv:x^=piv[h]
+            else:piv[h]=x;break
+    return len(piv)
+for K in(2,3,4):
+    W=[k for k in itertools.product(range(-K,K+1),repeat=2)];S=set(W);neg=lambda k:tuple(-x for x in k)
+    can=lambda *t:min(tuple(sorted(t)),tuple(sorted(map(neg,t))))
+    idx={}
+    def v(k,p):
+        n=neg((k[0]+p[0],k[1]+p[1]));return 1<<idx.setdefault(can(k,p,n),len(idx))
+    O=(0,0)
+    for k in W:
+        for p in W:
+            if (k[0]+p[0],k[1]+p[1]) in S and O not in(k,p) and (k[0]+p[0],k[1]+p[1])!=O:v(k,p)
+    e=lambda k,p:0 if O in(k,p) or (k[0]+p[0],k[1]+p[1])==O else v(k,p)
+    rows=set();ad=lambda a,b:(a[0]+b[0],a[1]+b[1])
+    for k in W:
+        for p in W:
+            kp=ad(k,p)
+            for q in W:
+                pq=ad(p,q)
+                if kp in S and pq in S and ad(k,q) in S and ad(kp,q) in S:
+                    rows.add(e(k,p)^e(kp,q)^e(p,q)^e(pq,k))
+    ren={};cob=[]
+    for t,i in idx.items():
+        x=0
+        for k in t:x^=1<<ren.setdefault(min(k,neg(k)),len(ren))
+        cob.append(x)
+    n=len(idx);print("plan net K=%d: trios %d, sign sets that keep the rule 2^%d, renamings 2^%d"%(K,n,n-rank(rows),rank(cob)))
+print("Phases instead of signs: are doors 1 and 2 independent as fields (needed for phases)?")
+for n,(k,p,q) in kinds.items():
+    a,b,c=field(k),field(p),field(q);T=[br(br(a,b),c)[1],br(br(b,c),a)[1]]
+    P=[[sum((co*Fr(m,10)**i for i,co in enumerate(f)),Fr(0)) for f in t for m in range(1,10)] for t in T]
+    print("  %-14s"%n,any(P[0][i]*P[1][j]!=P[0][j]*P[1][i] for i in range(27) for j in range(i)))

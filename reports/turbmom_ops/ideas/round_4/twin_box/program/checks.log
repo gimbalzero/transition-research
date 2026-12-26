@@ -1,0 +1,146 @@
+net 2, tilts (-0.5, 0.13, 0.5), shear 0.25, true and random signs
+  energy, trio by trio, over |u||N|: 3.5e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.4e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.9e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.9e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 5.7e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 1.5e-16 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 0.0e+00 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net 2: 428 waves, 4854 trios, 55.0 rings on each, 66 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.442, off the plan's 0.442: 1.9e-04 pass (limit 0.03)
+guarded signs: 2721 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.1e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.37 at most: one tied group holds 1366 of the 4086 free trios
+plain signs: share of rings changed, 0.496, off a half: 3.1e-03 pass (limit 0.02)
+plain signs: 4854 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.3e+00 pass (limit 5)
+net 2, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 2.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.2e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.7e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.7e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 5.5e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 7.3e-17 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 0.0e+00 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+net 1, tilts (-0.5, 0.13, 0.5), shear 0.25, true and random signs
+  energy, trio by trio, over |u||N|: 1.2e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.2e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 4.5e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 4.6e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.8e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 4.3e-17 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 2.2e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net 1: 230 waves, 1456 trios, 32.2 rings on each, 54 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.454, off the plan's 0.454: 6.8e-04 pass (limit 0.03)
+guarded signs: 819 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.1e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.30 at most: one tied group holds 260 of the 1156 free trios
+plain signs: share of rings changed, 0.492, off a half: 6.2e-03 pass (limit 0.02)
+plain signs: 1456 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.5e+00 pass (limit 5)
+renamed signs: rings changed: 0.0e+00 pass (limit 1)
+renamed signs: 115 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.5e+00 pass (limit 5)
+net 1, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 1.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 9.2e-17 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 4.4e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 4.5e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.7e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 0.0e+00 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 2.3e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net side: 256 waves, 2516 trios, 81.9 rings on each, 6 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.279, off the plan's 0.281: 1.6e-03 pass (limit 0.03)
+guarded signs: 551 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.2e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.76 at most: one tied group holds 1456 of the 2006 free trios
+net side, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 2.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 8.3e-17 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.0e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.0e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.8e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 0.0e+00 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 1.8e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- a trio that lives over a put-back
+net 1: 0.33 of the trios stay, 0.65 of the waves; signs changed over 55 put-backs: 0.0e+00 pass (limit 1)
+   control: signs tied to the box label would jump: pass
+   a kept wave's vector over the put-back: 0.0e+00 pass (limit 1e-12)
+net 2: 0.31 of the trios stay, 0.64 of the waves; signs changed over 55 put-backs: 0.0e+00 pass (limit 1)
+   control: signs tied to the box label would jump: pass
+   a kept wave's vector over the put-back: 0.0e+00 pass (limit 1e-12)
+--- form 1c itself (its committed program), net 1, same start
+no shear, as box A: its exchange is at work (over 1% of the averages in a step): pass
+   averages, guarded twin less true, 2 sign draws: 0.0e+00 pass (limit 1e-12)
+shear, over a put-back, as box B: its exchange is at work (over 1% of the averages in a step): pass
+   averages, plain twin less true, 2 sign draws: 0.0e+00 pass (limit 1e-12)
+   control: signs tied to the box label would be seen by it after a put-back: pass
+--- stepping
+net 1: linear motion against the closed solution, S t = 1: 1.0e-09 pass (limit 1e-06)
+net 2: linear motion against the closed solution, S t = 1: 1.1e-09 pass (limit 1e-06)
+net 1, signed, sheared, up to time 2: order of the step 4.01, off 4: 1.4e-02 pass (limit 0.3)
+   step 0.04 against 0.005: 7.0e-07 pass (limit 0.0001)
+renamed twin, renamed start and noise, up to time 2: 0.0e+00 pass (limit 1e-08)
+energy books close: change = kicks + work - loss + what the step misses: 3.6e-15 pass (limit 1e-12)
+   what the step misses, over the kicks: 1.3e-06 pass (limit 0.01)
+   put-back: energy before less after less left: 2.4e-15 pass (limit 1e-12)
+--- noise
+only stirred waves are kicked: pass
+kick along the wave vector: 3.7e-17 pass (limit 1e-12)
+rounding of the tilt doesn't turn the kick (ties between axes): 4.1e-16 pass (limit 1e-12)
+power 1 in all: 0.9987 +- 0.0010, off by, in standard errors: 1.4e+00 pass (limit 4)
+covariance of each wave's kick against P_k, equal energy, worst entry in standard errors (54 x 6): 2.3e+00 pass (limit 4.5)
+each run, draw and piece its own stream, the same twice: pass
+--- known answers, on purpose without trios (coupling 0), through the production path
+box A without trios: viscous loss, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 1.3e+00 pass (limit 4)
+   loss in waves not stirred is zero: 0.0e+00 pass (limit 1e-300)
+   -uv isn't formed in box A: 0.0e+00 pass (limit 1e-300)
+--- known answers, on purpose without trios (coupling 0), through the production path
+box B without trios: viscous loss, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 3.3e-01 pass (limit 4)
+box B without trios: -uv, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 5.1e-02 pass (limit 4)
+box B without trios: left at put-back, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 1.4e+00 pass (limit 4)
+--- known answers, on purpose without viscosity and stirring
+net 1, no viscosity, no stirring, true signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 7.6e-04 pass (limit 0.03)
+net 1, no viscosity, no stirring, guarded signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 6.6e-04 pass (limit 0.03)
+--- known answers, on purpose without viscosity and stirring
+net 2, no viscosity, no stirring, true signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 2.0e-04 pass (limit 0.03)
+net 2, no viscosity, no stirring, guarded signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 6.3e-04 pass (limit 0.03)
+--- readings and words, on made-up numbers only
+95% interval of X holds the truth in 0.963 of 300 sets (0.92 to 0.99), the 99% one in 1.000 (over 0.97): pass
+the wider interval is taken; nothing finite, no interval: pass
+sign-draw means and their error: pass
+A: matter up, matter down, small: pass
+A: between; other side on one net; one strength short: pass
+A: nets apart by more than 0.05 where they carry the word, matter and small: pass
+A: apart only at a strength that carries nothing: pass
+A: 4 and 16 aren't neighbours; 8 and 16 are: pass
+A: no mark: one strength only, counting on one net only, failed step, unsound: pass
+B: matter, small, small without sensitivity, sides of Z differ, unsound: pass
+joint word, all sixteen: pass
+whole report on made-up readings: small, matter in A, in both, in B: pass
+   Z too small: B can't say small: pass
+   renamed twin off, put-back over a quarter, budget off: no mark: pass
+--- runs, records, refusals
+draws: 640 at each strength and net in A, on net 1 at Re 8 and 16 2048, 256 plain, 640 side, 256 renamed, 2048 halved; B 1536 on each net, 1024 halved: pass
+each sign draw has its equal part of the draws, all sixteen or thirty-two: pass
+windows: 20 to 120, 20 to 220: pass
+no go file, one with other hashes, a directory in a checkout: refused: pass
+stopped and taken up again: the same bytes, the finished one untouched: pass
+records closed to others; a changed job refused: pass
+records read back: right run, right window, right draws under right sign draws: pass
+no loss in the records of box A; put-back share right in B: pass
+a record made longer, cut, or with one bit changed doesn't load: pass
+ALL CHECKS BEFORE PRODUCTION: pass

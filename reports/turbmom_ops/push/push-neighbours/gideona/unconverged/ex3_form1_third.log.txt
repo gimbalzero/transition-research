@@ -1,0 +1,19 @@
+size bias +0.0               miss 1e+06 | yU':  -0.37  -0.69  -0.47  -1.08  -0.20 | size/y: 3.60 2.34 1.78 1.47 1.17 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.16 0.32 0.39 | least S -20, U' -31
+      free directions (C1) 379, between 50, smallest/largest 3.8e-15; fastest growth in round time +618353399.49
+      second start: miss 5e+07, U' differs by 4.5e+01
+size bias +0.3               miss 1e+06 | yU':  -0.39  -0.65  -0.48  -1.01  -0.23 | size/y: 3.62 2.35 1.78 1.47 1.16 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.17 0.33 0.38 | least S -20, U' -31
+      free directions (C1) 379, between 50, smallest/largest 7.9e-15; fastest growth in round time +624602346.99
+      second start: miss 5e+07, U' differs by 4.3e+01
+size bias -0.3               miss 1e+06 | yU':  -0.40  -0.64  -0.55  -1.06  -0.20 | size/y: 3.61 2.35 1.78 1.47 1.17 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.16 0.32 0.39 | least S -20, U' -31
+      free directions (C1) 378, between 51, smallest/largest 3.6e-15; fastest growth in round time +615010785.17
+      second start: miss 5e+07, U' differs by 4.6e+01
+viscous size halved          miss 1e+06 | yU':  -0.36  -0.67  -0.49  -1.06  -0.22 | size/y: 3.60 2.34 1.78 1.47 1.17 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.16 0.32 0.39 | least S -21, U' -31
+smallest size left out       miss 8e+05 | yU':   2.02  -0.67  -0.71  -0.28   0.33 | size/y: 3.10 2.23 1.81 1.52 1.20 | stress by size: 0.01 0.02 0.05 0.08 0.10 0.30 0.44 | least S -6.1, U' -11
+size steps finer             miss 2e+06 | yU':  -0.71  -0.61  -0.54  -0.27   0.41 | size/y: 3.30 2.24 1.71 1.34 1.08 | stress by size: 0.00 0.01 0.00 0.01 0.01 0.01 0.03 0.01 0.05 0.08 0.06 0.14 0.18 0.19 0.23 | least S -7.5, U' -19
+q x1.5                       miss 2e+06 | yU':  -0.38  -0.69  -0.44  -1.07  -0.22 | size/y: 3.60 2.34 1.78 1.47 1.16 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.16 0.32 0.39 | least S -20, U' -31
+seeds land nearer            miss 1e+06 | yU':  -0.36  -0.72  -0.45  -1.11  -0.22 | size/y: 3.60 2.34 1.78 1.47 1.17 | stress by size: 0.00 0.02 0.01 0.02 0.07 0.16 0.31 0.40 | least S -20, U' -31
+C6 stress falls to zero      miss 1e+06 | yU':  -0.32  -0.70  -0.43  -1.07  -0.34 | size/y: 3.54 2.31 1.72 1.44 1.17 | stress by size: 0.01 0.03 0.02 0.03 0.06 0.19 0.33 0.35 | least S -21, U' -32
+60 heights                   miss 5e+05 | yU':  -1.94   0.18   4.06  -0.05  -0.75 | size/y: 2.64 1.88 1.55 1.31 1.07 | stress by size: 0.01 0.01 0.02 0.12 0.20 0.24 0.40 | least S -33, U' -34
+      free directions (C1) 267, between 13, smallest/largest 3.6e-15; fastest growth in round time +1079973739.94
+C3 halves: miss 5e+05, U' differs by 1.2e+01
+time 16 s

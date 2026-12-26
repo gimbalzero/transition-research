@@ -328,3 +328,174 @@ On sheets v is fed by the bends V'' only. The part across the wave, u2, takes mo
 - Before building on one wave plus its mean, look at 1951: Meksyn & Stuart had it.
 
 **Closed.** Nothing by my word. **Unsure.** Bursts that wander in height can reload each other without viscosity; not excluded. The factor in the stress share.
+
+## 12-26, can pair averages be ruled out near a wall? (Perdita; tested by Lysander, judged by Evadne; entered by Odette)
+**Question.** Can one prove that no equation on R and U gives the mean flow for every flow, with nothing fitted? It would have saved months.
+
+**Reasoning.**
+*Steady flow leaves no twins.* N = -(L R + R L^H), so the same R and U mean the same N. A rule with the answer inside,
+
+    N = -(L R + R L^H) - (w + |P|/E)(R - E R^) + P R^,     E = tr R,  P = 2 Re tr(L R),  R^ = R_d/tr R_d,  any w > 0
+
+makes no energy, keeps averages possible, and has the true state as its only steady state with motion. So "any function" can't be excluded. It breaks linear response and is no use as an equation. For *starts* it can: u' and -u' share R and U, and N changes sign.
+*Squares only, on a net.* Two chains of swirls lead from u to v, closed by the shear S. Opposite signs of the chains: v gets nothing, laminar. Equal negative signs: a turbulent state at S_c = n(n²+2P²)(n²+4P²)/(2P⁴). All squares agree, so a squares-only rule with one answer per start misses one of them.
+*Could two fluids be such twins?* Put a sign e(k,p) on each whole trio. If the renaming rule holds for both,
+
+    X + Y + Z = 0  and  e1 X + e2 Y + e3 Z = 0  for all fields     ->     e(k,p) e(k+p,q) = e(p,q) e(k,p+q)
+    ->  e(k,p) = s(k) s(p) s(k+p)                                  that is only u_k -> s(k) u_k
+
+The sum over heights stands behind one sign, so walls change nothing.
+
+**Outcome.** `JUDGED` (`judge/no_go_pair_averages_derivation.md`), mostly with limits; the wordings there bind. No proof reaches unforced wall flow with true signs, and none that pair equations work there. The idea "a no-go exists" is parked by the examiner.
+**Broke on.** "Same squares, other signs, so squares can't be right": at least one of the pair isn't a fluid. Also "the twin box can never show ...": the mean over all signs is itself a squares-only rule, and "they matter" would show that it misses the true run.
+**Taught.**
+- Before asking for "a rule", say what may stand in it. Without a list of terms, or a cost, the question has the empty answer yes.
+- Ask whether a twin obeys the exact laws before building on it.
+- Many copies with random couplings have walls, shear and an exact pair equation (at the level of counting). Try any no-go on them first: it must break there.
+- Knowing the shape of R is knowing the whole answer less one number.
+- On two made-up nets, how squares are treated costs more than the lost signs (`TESTED`).
+
+**Closed.** For steady wall flow: "the full R and U don't hold enough", against unrestricted functions; and showing by signs on whole trios that a squares-only rule must miss one of two fluids. The theorem needs all waves; nets cut to few waves aren't covered, and the true flow cut to such a net breaks the renaming rule too.
+**Unsure.** Phases instead of signs. A lower bound on what squares leave out in one settled wall flow: the step nobody has.
+**Files.** `push/no-go/` (report, card, reply, test, scripts, logs).
+
+## 12-26, can neighbouring bursts give each other's shear back? (Florian, tested by Gideona, judged by Hyacinth, from Horatio's report)
+**Question.** A swirl flattens the shear that feeds it. If neighbours reload it, does a population of bursts of all sizes close by itself?
+
+**Reasoning.** Column V = U + û at one place, bursts that move momentum Φ(y), zero at the patch ends, nothing traded sideways:
+
+    ΔV = Φ',  Δs = Φ''                           shear is moved to the ends, none made or lost
+    t'' + nu U''' = 0                            the shear account: momentum differentiated once, nothing new
+    Σ∫(s_found - U')Φ = ½Σ∫Φ'² - nu T<∫û'²>       energy, any overlap
+    levelling by a share a:  A² = ∫Φ'²,  B² = ∫(U - patch mean)²
+        (2-a)/(2a) ΣA² <= Σ∫U'Φ <= ΣAB     ->     work of the mean <= 2a/(2-a) ΣB²,   random bursts: aΣB²
+
+So arrangement is worth at most 2/(2-a) in work, for the same bursts under the same profile. The accounts leave rate and size open: strangers with n l³/12 = t/(aU') meet them for every profile that momentum allows (t U' >= 0, t/U' finite), exactly for small bursts.
+Closing needs a law for the next burst. Tried: a burst leaves seeds (K), tilting ripens them, neighbours wipe them. Given K the count matches. A second form handed leftover swirl to the neighbours.
+
+**Outcome.** `JUDGED` for the accounts, with the wording in `judge/neighbouring_bursts_derivation.md`; no equation. Forms withdrawn by the author. Of five made-up K three settled, none with even y U', two gave no solution. The idea is parked. All pages: `push/push-neighbours/`.
+**Broke on.** "The balance of eaten and returned shear holds something more than momentum." It holds less. Also: "a law without a length gives a log law by itself"; on a range of 18 in size it didn't.
+**Taught.**
+- Any law for the next burst that settles obeys all accounts of the column, so they can't choose it.
+- A clever drawing of who reloads whom is not closure: neighbours reload each other at any rate.
+- Size proportional to height with a rate per turnover, put in by hand, passes the test with c exactly. Passing is no evidence.
+- "Independent of the shear" isn't "random": bursts on a timetable are blind to the shear and still do better than random ones.
+- Limited swirl energy limits how short a burst can be. What holds for laminar flow too can't limit how rare bursts are.
+
+**Closed.** Only this: closing a population of bursts by the accounts of the mean and of the column alone. **Unsure.** Whether the swirls' own equations fix what one burst leaves behind. That is the thing to derive before anybody takes this up again.
+
+## 12-26, can the largest motions be followed exactly, with no border mattering? (Imogen's team: Lucasta; tested by Oriane, judged by Wendeline)
+**Question.** The restricted model drops what waves do to each other and gets a slope constant of 0.77 instead of 0.40. Which dropped piece does it? And is there a form in which every size is large for its smaller neighbours and small for its larger ones?
+
+**Reasoning.** *Budget, exact.* For each length kx: take - viscous loss = bill, and the bills add to zero. With s the largest squeezing rate of the motion uniform along x,
+
+    bill(kx) <= <(s - nu kx²) e> < 0   for kx² > max s/nu        (e = twice the energy; border at most 8.9 wall units long)
+
+*Border.* A(b) = mean flow with border b. Equal A at two borders means equal error at both, zero or not.
+*Moving border.* Let larger waves join one thin slice at a time; each feels the older motion as a linear medium:
+
+    da_P/dt = L a_P - int Gamma(s) a_P(t-s) ds + f_P ,   <f f^H> = Phi         Gamma, Phi: averages of four swirls, then six, ...
+
+*Its cut:* a trio keeps the memory it had when its largest member joined. What the cut drops: a later wave P with velocity v changes T = <u_k u_p u_q> by
+
+    -(1/2)[(k.v)²+(p.v)²+(q.v)²] T - [(k.v)(p.v) T(k-P,p+P,q) + two alike] + terms with grad v        (averaged over P and -P)
+
+which cancels for carrying by a very long wave, and not for a wave of the trio's own size.
+
+**Outcome.** No form survives; the idea is parked. `TESTED` (`push/large-exact/oriane/test.md`): the moving border is dead as an equation for wall flow. Its cut is undecided: box constant 1.85, moved to 2.19 by a hidden ratio of 1, or to no value. A chain of followed bands is undecided.
+`JUDGED` sound with limits (`judge/splits_derivation.md`, use only its wordings): the bound on bills; what equal answers at two borders show; the laminar start; a sharp finite size ratio isn't an exact consequence of the equations. The slope error stays unexplained.
+
+**Broke on.**
+- "The flow settles at the cheapest length." With one shear for the whole flow only one length can live, and the published flows keep five or six.
+- The moving border starts from swirls too small to live, so it follows laminar flow wherever that is linearly stable.
+- "Smaller than all its members" hides a ratio of 1. It is exact at the moment of joining, and not after.
+
+**Taught.**
+- "No border" is a claim to check: look for the ratio inside words like "smaller".
+- The border test (mark 3.3) shows that a form agrees with itself, not that it is right.
+- On one made-up trio a wave of like size strengthened it instead of ending it (the judge's number, no second code). Don't assume the sign.
+- Before using a published row as support, check which flow it is. And search the judged rulings your own brief cites: statement 4 was mostly there already.
+
+**Closed.** Nothing but the exact forms named. **Unsure.** Whether payments between lengths have anything to do with the slope: runs that would tell are in the report, not planned. The one step that would reopen the rest is a closed formula for the dropped term at like size, with no free ratio.
+**Files.** `push/large-exact/` (report, card, reply, lines, test, published work).
+
+## 12-26, are a swirl's partners strangers, in a stirred box? (Anneliese, one run of Theodora's plan)
+**Question.** A pair equation holds each coupling squared, so it can't see the signs of whole trios. Does the fluid, in a box of like-sized waves, feel them?
+
+**Reasoning.** Exact equations, sign e = +1 or -1 on each trio and its mirror:
+
+    du_k/dt = linear + stirring + P_k (-i) sum_{p+q=k} e(k,p,q) (k.u_q) u_p
+    X = ln(h twin / h true) / (d ln h / d ln c)        h: loss in the waves not stirred, c: a factor on all couplings
+    Y = ln(-uv twin / -uv true)                        in weak shear, sign tied to the trio's labels at birth
+
+Form 1c's own program gives both twins the same averages, bit for bit, also over a put-back.
+
+**Outcome.** `JUDGED`, upheld with limits (`judge/twin_box_result_audit.md`; its section 5 has the wordings; report: `push/twin-box/report.md`): **no decision.** Box A, no shear: no decision, X = +0.034 to +0.055 at the four points that count. Box B, weak shear: Small here, as the plan defines it: no change of -uv was measured, Y = +0.01 with 0 inside both intervals and no end beyond 0.023. Y isn't in units of coupling and can't be set beside X. Put-back ends a trio's life after about 6 time units, which may itself push Y to 0.
+**Broke on.** No word in box A: at Re 4 both intervals lie inside 0.05, at Re 8 both reach past it, none reaches 0.10.
+**Taught.**
+- In box A the guarded sign change moved the loss in the unstirred waves measurably (unmarked, cause unknown). The twin hands down more, the reverse of the plan's guess.
+- Plain and guarded signs gave no measurable difference at Re 8, the only strength compared; no mark. Carrying by swirls of nearly like size is in both and stays a possible cause.
+- A sign fixed to the box label is seen by a pair equation after a put-back. It has to follow the moving trio.
+- Test whether a check can pass before the run. The plan's step check could have failed through noise alone, and made-up numbers showed it in a minute.
+- A harmless-looking line can give a sealed number away: the scatter of the power put in tells the stirred energy.
+
+**Always said.** 0.10 was chosen after the six-swirl result and isn't that card's 0.20. In B waves get as short as 0.84 k0 and as long as 2.45 k0 in wave number, so some are less than half as long as others. Agreement of the two nets tests the number of waves only.
+**For whoever builds an equation:** nothing about the physics may be taken from this, B's "small" included.
+
+**Closed.** Nothing. By the plan no second box of this kind. **Unsure.** Whether the effect fades with many more waves or long carriers; whether it comes from rings or from carrying by swirls of nearly like size. Neither can be told from this box.
+
+## 12-26, how long do swirls remember each other when shear acts too? (Marcellus' team)
+**Question.** Form 1c gives too little momentum in weak shear and more than the exact equations in a small box. Can one statement about memory turn both? Can a memory under shear be derived with no number?
+
+**Reasoning.** Exactly, dT/dt = (L+L+L) T + sigma(R) - Lambda T, and Lambda is the unknown.
+- *Strength.* On a round state a rate that is one number per size can't be linear in S: no such number can be made from a traceless gradient. So "strong shear changes the memory" never reaches weak shear. (At a given present size; along a moved wave the fading does change.)
+- *A very long partner* acts on the pair as a uniform gradient a. With any one number I per trio for the memory,
+
+      T_thin = I (L_a R + h.c.)     ->     C2/C1 = (-1-s)/(7+s) = 4/5 at s = -11/3,  as q/k -> 0
+
+- *First idea:* the closure's settled answer to main-flow shear should show the same ratio. It doesn't, but that comparison isn't fair:
+
+      lopsided part / round part = forced k^(-2/3) + unforced k^(-2/3+d),   det D(2/3-d) = 0,  no shear in it
+
+  If d > 0 the unforced part wins at small sizes, and "settled" depends on the distance from the stirring.
+
+**Outcome.** `JUDGED`, sound with limits (`judge/memory_under_shear_derivation.md`); numbers screen-grade; 1c without its cap.
+- No law. Written as pair returns, the loss for like-sized partners needs the average of four swirls. No way round was found on this route; that is no proof. One fault or two: open.
+- d = 0.118 for 1c (three programs) and Kaneda at full strength, 0.086 at half, 0.055 with the memory held; -0.010 and -0.025 where each wave's rate follows its own energy (L'vov, Procaccia & Tiberkevich 2003). In these cases the sign turns with how the memory answers lopsidedness. No theorem.
+- 1c's settled momentum: 0.50, 0.38, 0.33, 0.27, 0.21 at 3, 10, 30, 100, 300 stirring wave numbers.
+- The miss stays: 0.243 with stirring kept, 0.385 stopped, asked 0.44 to 0.76. "No decision" by the two-setting line. The slow part neither explains nor excuses it.
+- Form S (one rate per size, set by equal work) is dead by its line.
+
+**Broke on.** Taking a closure's answer to a uniform gradient as local in size. In Form S: one rate for both work and direction.
+**Taught.**
+- Look for the unforced lopsided part before quoting a small-scale constant of a closure, and give the distance from the stirring.
+- Kaneda's paper left such a part open in 2003, and our own fifth form had one. Search the archive for the *phenomenon*, not only for the form's name.
+- Don't move two things at once. Shifting the stirring wave number also shifted R_lambda, and I read the sum as "stirring matters". At fixed R_lambda the change is less than half as large.
+- A second program can confirm a number and still not answer the question: 0.408/0.035 was right and was the wrong partner.
+
+**Closed.** Only Form S, and "strength of shear" as a cure for weak shear in the limit. **Unsure.** On which side of k^(-2/3) real turbulence lies; whether forcing went on in the 2002 simulation; what the cap does in a decaying state.
+**Files.** `push/memory-derived/` (report, card, reply, marks, tests, second code, prior art).
+
+## 12-26, why is the sum over partners dear, and why do steady solves crawl? (Fitzwilliam)
+**Question.** What is the cheapest right way to sum over partner swirls, and how many rounds does a steady state need?
+
+**Reasoning.** Both troubles are one: large slow swirls carry small ones along, so gain and loss are nearly equal and far larger than their difference.
+
+    sum:      (p x q)² = (k x p)²  for p + q = k.  Left: terms p²q² that cancel down to k²p².  Right: k outside, nothing cancels for small k
+    points:   sum_x W_kx F_xi F_xj = int f_i(p) f_j(k-p) dp   for every pair of basis functions; the right side is known exactly      -> x, W
+    drift:    C_p, G_q ~ exp(-i p_x X), exp(-i q_x X);  p_x + q_x = k_x, so any X comes out of the sum                               X = age x U
+    fading:   Q d_i d_j (a_j v_i) = Q (d_i a_j)(d_j v_i)      one derivative on each swirl: every part is positive
+    rounds:   gain held, loss b implicit:   error shrinks by  1 - net/gross   a round, 0.93 to 0.99
+              memory held, X(r) solved:     error shrinks by  0.14 to 0.17    a round, at every speed tried
+
+**Outcome.** The sum: `TESTED`, no judge (`push/fast-sum/report.md`). The rounds: `HINT`; replayed in part, not repeated by a second program. 1% with 14 waves and 28 points, 60 times faster than before. 3 to 15 evaluations instead of over 100 with the old renewal, on form 1c in a round field; the same gain between walls on a made-up state.
+
+**Broke on.** Three wrong turns of mine. A net of ages too short, found only because Kaneda's constant came out wrong. A shift guessed from the averages, which read noise at early ages. Weights from normal equations, which lose half the digits exactly where gain and loss cancel.
+**Taught.**
+- Look for the form in which the small quantity stands outside the sum, before buying points.
+- Check a solver against a published constant before counting anything with it.
+- A small residual isn't a near answer when gain and loss are both large.
+- After a change to the numerics, rerun the reference too. Mine broke, and made the method look 100% wrong.
+- Ask somebody else to break it: very long streaks slipped between my waves, and no average of mine had them.
+
+**Closed.** "A sum on waves spaced by ratio needs 24 waves and 100 points." **Unsure.** The cap's kinks and a moving mean flow in the solve; Re_tau 5000.

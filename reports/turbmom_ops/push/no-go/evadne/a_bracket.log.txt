@@ -1,0 +1,13 @@
+quartet 0 true signs               unknowns 48  miss with l=0 2.64e-16  best miss over l 2.19e-16  median 2.38e-16  starts below 1e-8: 25
+quartet 0 one trio flipped (odd)   unknowns 48  miss with l=0 1.62e+00  best miss over l 0.00e+00  median 3.58e-14  starts below 1e-8: 16
+quartet 0 renaming of wave 0       unknowns 48  miss with l=0 2.64e-16  best miss over l 2.15e-16  median 2.40e-16  starts below 1e-8: 25
+quartet 1 true signs               unknowns 48  miss with l=0 3.96e-16  best miss over l 2.50e-16  median 3.22e-16  starts below 1e-8: 25
+quartet 1 one trio flipped (odd)   unknowns 48  miss with l=0 9.38e-01  best miss over l 0.00e+00  median 8.69e-17  starts below 1e-8: 25
+quartet 1 renaming of wave 0       unknowns 48  miss with l=0 3.96e-16  best miss over l 2.66e-16  median 3.00e-16  starts below 1e-8: 25
+quartet 2 true signs               unknowns 48  miss with l=0 2.81e-16  best miss over l 2.08e-16  median 2.31e-16  starts below 1e-8: 25
+quartet 2 one trio flipped (odd)   unknowns 48  miss with l=0 1.50e+00  best miss over l 0.00e+00  median 0.00e+00  starts below 1e-8: 25
+quartet 2 renaming of wave 0       unknowns 48  miss with l=0 2.81e-16  best miss over l 2.15e-16  median 2.35e-16  starts below 1e-8: 25
+
+real	0m6.529s
+user	0m6.154s
+sys	0m0.072s

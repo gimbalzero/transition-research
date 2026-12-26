@@ -1,0 +1,6 @@
+"""Grid check of the forgetful pair equation, and one more look at P/n."""
+src=open('t4.py').read().split("print('pair equation: frozen'")[0]
+import io,contextlib
+for m in(350,1000):
+    with contextlib.redirect_stdout(io.StringIO()): exec(src.replace('m=700',f'm={m}'))
+    print('grid',m,{D:round(float(Sdia(1.,D)[0]),3) for D in(.3,1,3)},flush=True)

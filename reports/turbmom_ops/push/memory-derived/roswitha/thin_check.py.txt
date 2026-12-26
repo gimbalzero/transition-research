@@ -1,0 +1,60 @@
+"""Algebra checks for the card. No flow, no closure solved, no Ko/C1/C2 of any law.
+1 a trio with one long partner has the source of a uniform gradient (error ~ q/k)
+2 shell sums of that source: C1 : C2 = 2/9 : 8/45, for slope -11/3; general slope
+3 any common (scalar) memory curve leaves the ratio alone; two different rates don't
+4 work and hand-over across a size: which shell sums they need"""
+import numpy as np
+rng=np.random.default_rng(1)
+P=lambda k: np.eye(3)-np.outer(k,k)/(k@k)
+s=-11/3
+r=lambda k:(k@k)**(s/2)
+R=lambda k:r(k)*P(k)
+def uniform(k,A,R=R,h=1e-5):
+    # Eulerian rate at fixed k, A_ij=dU_i/dx_j : A_jl k_j dR/dk_l + LR + R L^T
+    n2=k@k; L=-A+2*np.outer(k,k@A)/n2
+    g=sum((A.T@k)[l]*(R(k+h*np.eye(3)[l])-R(k-h*np.eye(3)[l]))/(2*h) for l in range(3))
+    return g+L@R(k)+R(k)@L.T
+def finite(k,q,u):
+    # rate of <u_k1 u_k2^*> made by a given field u exp(iq.x), k1-k2=q, exact triad terms
+    k1,k2=k+q/2,k-q/2
+    B1=-1j*P(k1)@((k1@u)*np.eye(3)+np.outer(u,k1))
+    B2=+1j*P(k2)@((k2@u)*np.eye(3)+np.outer(u,k2))
+    return B1@R(k2)+R(k1)@B2.T
+print("1  q/k, largest relative difference finite trio against uniform gradient")
+for e in (.1,.03,.01,.003,.001):
+    m=0
+    for _ in range(50):
+        k=rng.normal(size=3);k/=np.linalg.norm(k); q=rng.normal(size=3);q*=e/np.linalg.norm(q)
+        u=P(q)@rng.normal(size=3)
+        a=uniform(k,1j*np.outer(u,q)); b=finite(k,q,u); m=max(m,np.linalg.norm(a-b)/np.linalg.norm(a))
+    print(f"   {e:7.3f} {m:.2e}")
+# exact angular quadrature
+x,w=np.polynomial.legendre.leggauss(12); ph=np.arange(24)*2*np.pi/24
+N=[(np.array([np.sqrt(1-c*c)*np.cos(f),np.sqrt(1-c*c)*np.sin(f),c]),wc/2/24) for c,wc in zip(x,w) for f in ph]
+A=np.zeros((3,3));A[0,1]=1.   # U1 = S x2, S=1
+def shell(F):
+    E12=sum(wt*F(n)[0,1].real for n,wt in N); H=sum(wt*n[0]*n[1]*np.trace(F(n)).real for n,wt in N)
+    return -E12,-H/2          # C1-, C2-like; E = trR/2 = 1 for R=P
+c1,c2=shell(lambda n:uniform(n,A))
+print("2  shell sums per E(k): %.6f %.6f   (2/9=%.6f, 8/45=%.6f)  ratio %.6f"%(c1,c2,2/9,8/45,c2/c1))
+for s in (-3.,-11/3,-13/3,-5.):
+    a,b=shell(lambda n:uniform(n,A)); print("   slope %.3f: %.5f %.5f ratio %.4f, (7+s)/15=%.5f, -(4s... ) b*15=%.4f"%(s,a,b,b/a,(7+s)/15,15*b))
+s=-11/3
+t=np.linspace(0,40,40001)
+def I(y): return float(np.sum((y[1:]+y[:-1])/2*np.diff(t)))
+print("3  ratio with common memory curves, then with two rates 1 (stretching shape), 3 (direction shape)")
+for name,G in (("exp",np.exp(-t)),("bell",np.exp(-t*t)),("late",1/(1+t**4)),("wiggle",np.exp(-t)*np.cos(t))):
+    print("   %-7s %.6f"%(name,I(G*G)*c2/(I(G*G)*c1)))
+def split(n):
+    F=uniform(n,A); e=np.trace(F)/2*P(n); return e,F-e
+a,b=shell(lambda n:split(n)[1]/1+split(n)[0]/3); print("   two rates %.6f"%(b/a))
+# 4 energy inside a sphere K for lopsided R1 = k^(-13/3) (2A PSP + B s P)
+def work_and_flux():
+    a_,b_=rng.normal(size=2); S=(A+A.T)/2
+    def R1(k): n=k/np.linalg.norm(k); return (k@k)**(-13/6)*(2*a_*P(n)@S@P(n)+b_*(n@S@n)*P(n))
+    C1,C2=shell(R1)
+    h=1e-4
+    tot=sum(wt*np.trace(uniform(n,A,R1)).real/2 for n,wt in N)       # shell rate at k=1
+    f=lambda K:K**3*sum(wt*n[0]*n[1]*np.trace(R1(K*n)).real/2 for n,wt in N) # gain inside K
+    return tot, C1+(f(1+h)-f(1-h))/(2*h), f(1.), -C2
+for _ in range(3): print("4  shell rate %.6f = work + d(flux in)/dk %.6f ;  flux in %.6f = -C2 %.6f"%work_and_flux())

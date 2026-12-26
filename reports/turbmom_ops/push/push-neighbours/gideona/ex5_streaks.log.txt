@@ -1,0 +1,15 @@
+streak even in y : roll feed = A*D*k**3*sin(k*z)/U
+   same assumption, momentum stress t along grad V: du/dt gets -A*k**2*t0*cos(k*z)/U
+streak cos(My) : roll feed = A*k*(-D*M**2 + D*k**2 + Dp*M**2*U)*sin(k*z)*cos(M*y)/U
+   same assumption, momentum stress t along grad V: du/dt gets -A*(M**2*U*tp + k**2*t0)*cos(M*y)*cos(k*z)/U
+growth s: (s + nT k^2)(s + nR k^2) = -Delta k^2, nT = t/U' from the line above, nR = what swirls do to the roll itself (not on the card)
+   k=0.2: Delta=-0.3: card 0.110; with nT=1 +0.091; with nT=nR=1 +0.070
+   k=0.5: Delta=-0.3: card 0.274; with nT=1 +0.176; with nT=nR=1 +0.024
+   k=1: Delta=-0.3: card 0.548; with nT=1 +0.242; with nT=nR=1 -0.452
+   k=2: Delta=-0.3: card 1.095; with nT=1 +0.280; with nT=nR=1 -2.905
+x=0.05: (1-v2)/x^2 = 0.11423 (4/35 = 0.11429), (w2-1)/x^2 = 0.22852 (8/35 = 0.22857)
+x=0.1: (1-v2)/x^2 = 0.11405 (4/35 = 0.11429), (w2-1)/x^2 = 0.22836 (8/35 = 0.22857)
+x=1: v2 0.905 w2 1.210  Delta/start -0.305
+x=2: v2 0.741 w2 1.689  Delta/start -0.948
+x=4: v2 0.516 w2 2.762  Delta/start -2.247
+x=8: v2 0.325 w2 4.446  Delta/start -4.121

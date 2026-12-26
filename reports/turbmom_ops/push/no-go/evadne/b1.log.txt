@@ -1,0 +1,2 @@
+4 16 waves 230 trios 1456 quartets full 9393 cut 120346 keep the rule 2^112 renamings 2^112 1 s
+1 16 waves 256 trios 2516 quartets full 63858 cut 163396 keep the rule 2^125 renamings 2^125 2 s

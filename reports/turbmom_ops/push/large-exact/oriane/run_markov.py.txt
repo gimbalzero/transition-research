@@ -1,0 +1,8 @@
+from ko import *
+e=.36*np.sqrt(.75)
+print("control EDQNM 0.36: Ko %.3f (card 1.389)"%flux_Ko(lambda a,d:1/(e*(1+a**(2/3)+d**(2/3))))[0])
+print("  quadrature check  : Ko %.3f"%flux_Ko(lambda a,d:1/(e*(1+a**(2/3)+d**(2/3))),n=400,nd=24,lo=1e-5,hi=1e5)[0])
+eta,err=eta_markov('runa'); print("Runa S-M: Ko %.3f (card 1.41)  eta %.3f err %.0e"%(flux_Ko(th_markov(eta,'runa'))[0],eta[-1],err))
+for lab,b,s in (("beta 1 (>=)",1,False),("beta 2/3",2/3,False),("beta 1.5",1.5,False),("literal '>' text, beta 1",1,True)):
+    eta,err=eta_markov('form2',b,s); K,P=flux_Ko(th_markov(eta,'form2'))
+    print("form2 Markov %-26s Ko %.3f  flux %.4f  eta(mu=.01,.1,.5,1)= %s err %.0e"%(lab,K,P,np.round(np.interp(np.log([.01,.1,.5,1]),np.log(MU),eta),3),err))

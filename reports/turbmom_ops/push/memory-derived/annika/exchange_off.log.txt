@@ -1,0 +1,1 @@
+exchange (and viscosity) off, program 2: own ratio over rho -1, largest 6.176312118411076e-06

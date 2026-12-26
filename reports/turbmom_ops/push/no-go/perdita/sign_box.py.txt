@@ -1,0 +1,76 @@
+# Box without walls, waves k = M n (skew lattice), both spins, the fluid's own couplings.
+# Which signs keep the renaming rule on every complete quartet? (i) sign per wave trio (ii) sign per wave-and-spin trio. Mod-2 algebra.
+import numpy as np, itertools
+from sign_util import rank
+B=np.array([[1.,.13,.21],[.07,1.11,.17],[.19,.05,.93]])
+def hel(k,s):
+    k=np.array(k)@B;z=np.array([.3,.5,.81]);e=np.cross(z,k);e/=np.linalg.norm(e);g=np.cross(k,e)/np.linalg.norm(k);return (g+1j*s*e)/2**.5 if s>0 else (g-1j*e)/2**.5
+def run(name,W):
+    S=set(W);neg=lambda k:tuple(-x for x in k);H={}
+    for k in W:
+        if k>neg(k):
+            for s in(1,-1):H[k,s]=hel(k,s);H[neg(k),s]=H[k,s].conj()
+    m={(k,s):-s*np.linalg.norm(np.array(k)@B) for k in W for s in(1,-1)}
+    # check curl: i k x H = m H
+    cu=max(np.abs(1j*np.cross(np.array(k)@B,H[k,s])-m[k,s]*H[k,s]).max() for k,s in H)
+    f=lambda a,b,c:np.dot(H[a],np.cross(H[b],H[c]))
+    O=(0,0,0);add=lambda a,b:tuple(x+y for x,y in zip(a,b))
+    can=lambda t:min(tuple(sorted(t)),tuple(sorted((neg(k),s) for k,s in t)))
+    canw=lambda t:min(tuple(sorted(t)),tuple(sorted(map(neg,t))))
+    IS,IW={},{}
+    for a,b in itertools.combinations_with_replacement(W,2):
+        n=neg(add(a,b))
+        if n in S and n>=b:
+            for s in itertools.product((1,-1),repeat=3):
+                t=list(zip((a,b,n),s))
+                if abs(f(*t))>1e-10:IS.setdefault(can(t),len(IS));IW.setdefault(canw((a,b,n)),len(IW))
+    rs,rw=set(),set();nq=0;miss=0;acc=0
+    for a,b,c in itertools.combinations_with_replacement(W,3):
+        d=neg(add(add(a,b),c))
+        if d not in S or d<c:continue
+        doors=[((a,b),(c,d)),((b,c),(a,d)),((c,a),(b,d))]
+        ok=True
+        for (x,y),(z,w) in doors:
+            n=neg(add(x,y))
+            if n!=O and n not in S and np.linalg.norm(np.cross(np.array(x)@B,np.array(y)@B))>1e-9 and np.linalg.norm(np.cross(np.array(z)@B,np.array(w)@B))>1e-9:ok=False
+        if not ok:continue
+        nq+=1;al=[0,0,0]
+        for sp in itertools.product((1,-1),repeat=4):
+            q=dict(zip(range(4),zip((a,b,c,d),sp)));X=[];V=[]
+            for j,(i1,i2,i3,i4) in enumerate(((0,1,2,3),(1,2,0,3),(2,0,1,3))):
+                n=neg(add(q[i1][0],q[i2][0]))
+                if n==O or n not in S:continue
+                for s in(1,-1):
+                    N=(n,s);Nm=(neg(n),s);x=m[N]*f(q[i1],q[i2],N)*f(Nm,q[i3],q[i4])
+                    if abs(x)>1e-10:
+                        X.append(x);al[j]=max(al[j],abs(x));V.append((1<<IS[can([q[i1],q[i2],N])])^(1<<IS[can([Nm,q[i3],q[i4]])]))
+            if len(X)<2:continue
+            X=np.array(X);miss=max(miss,abs(X.sum())/abs(X).max())
+            P=np.array(list(itertools.product((0,1),repeat=len(X))));good=P[np.abs((1-2*P)@X)<1e-9*abs(X).max()]
+            acc+=len(good)>2
+            # constraints: every mod-2 combination that vanishes on all allowed patterns (weaker than the truth if they aren't a space)
+            for y in P[1:]:
+                if not ((good@y)%2).any():
+                    z=0
+                    for i in np.flatnonzero(y):z^=V[i]
+                    if z:rs.add(z)
+        D=[(1<<IW[canw((x,y,neg(add(x,y))))])^(1<<IW[canw((z,w,neg(add(z,w))))]) for ((x,y),(z,w)),A in zip(doors,al) if A>1e-10]
+        for z in D[1:]:
+            if z^D[0]:rw.add(z^D[0])
+    def cob(I,key):
+        r={};o=[]
+        for t in I:
+            x=0
+            for k in t:x^=1<<r.setdefault(key(k),len(r))
+            o.append(x)
+        return rank(o)
+    print("%-26s waves %d, complete quartets %d, curl %.0e, rule miss %.0e, spin quartets with extra patterns %d"%(name,len(W),nq,cu,miss,acc))
+    print("    sign per wave trio:      trios %5d  keep the rule 2^%d  renamings 2^%d"%(len(IW),len(IW)-rank(rw),cob(IW,lambda k:min(k,neg(k)))))
+    print("    sign per wave+spin trio: trios %5d  keep the rule 2^%d  renamings 2^%d"%(len(IS),len(IS)-rank(rs),cob(IS,lambda t:min(t,(neg(t[0]),t[1])))),flush=True)
+C=[k for k in itertools.product((-1,0,1),repeat=3) if any(k)]
+run("cube |n|<=1",C)
+P=[k for k in itertools.product(range(-2,3),repeat=3) if any(k)]
+ln=lambda k:np.linalg.norm(np.array(k)@B)
+run("ball |k|<2.05",[k for k in P if ln(k)<2.05])
+run("shell 1.3<|k|<2.1",[k for k in P if 1.3<ln(k)<2.1])
+run("thin shell 1.35<|k|<1.8",[k for k in P if 1.35<ln(k)<1.8])

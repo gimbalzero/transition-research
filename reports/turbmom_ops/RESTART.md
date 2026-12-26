@@ -6,12 +6,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-26, 00:45 UTC; holds over everything below)
+## State now (2026-12-26, 06:50 UTC; holds over everything below)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form.
-- Cost of a wall solve, [tested](ideas/round_4/test/thorvald/report.md): about 21 core hours at Re_tau 180 (6 to 82, a count, no solve timed), still above the mark.
-- **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): eleven leads, [who does what](push_12_26.md). Simulations are allowed again; a judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
+- Cost of a wall solve: counted at 0.6 to 15 core hours at Re_tau 180, middle 2.7 ([report](push/fast-sum/report.md); 21 before). Not timed as a whole; the cap slows the new renewal, being looked into.
+- **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): [who does what](push_12_26.md). A judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
+  - Finished, judged where due, merged: Odette, Horatio, Imogen, Marcellus (no equation), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
+  - Running: Bertrand (marks after A and B, about 13:10 UTC), Aurelio (waits for those marks), Calliope, Dashiell, Emmeline (form 1c's first wall run A1, no word yet), Fitzwilliam (cap, then E1 to E3), Gwendolyn, Isaura.
 - Swirls that eat their own shear: form withdrawn by its author, idea parked. All three open roads now meet the same unknown: how like-sized swirls act on each other.
 - Main has the theory book up to this point; look up its CI. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.
 
