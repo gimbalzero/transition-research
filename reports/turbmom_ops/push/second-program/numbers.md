@@ -175,3 +175,65 @@ case B, border 1e-6, steps 0.02 and 0.01
 
 ## Note added after the comparison of S and N, 26 December (no number above is changed)
 **"Largest <uv>" is read slightly wrong, as Casimira suspected.** The 24 (48) points were reached through a polynomial over my own 26 (50) Gauss points, but <uv> has degree 30 (62), so that isn't exact. Against the fields themselves the reading is off by -0.055% at the start of S and N, +0.03% late in S, below 0.003% late in N, +0.03% late in B, and +0.10% at the start of D (`tools/v2_second_uv.py`, `run_logs/uv_reading.log`). It is a reading error only: the mean flow is driven by <uv> at the program's own points, where all integrals are exact. Case D is read the same way, so that its rule doesn't change under way.
+
+## Case D, where the cap works hard
+Every map certified; energy budget missed by 0.003% of the work at step 0.01; largest last change 0.12% or less; border 1e-6 against 1e-8 at most 0.011%. No average negative. Committed before I saw any number of the first program on D.
+
+case D, border 1e-6, steps 0.01 and 0.005
+| t | number | step 0.01 | step 0.005 | step zero | last change |
+|---|---|---|---|---|---|
+| 0.2 | energy | 0.834018 | 0.834025 | 0.834027 | +0.001% |
+| 0.2 | largest <uv> | 0.181725 | 0.181799 | 0.181823 | +0.040% |
+| 0.2 | energy of waves (0, 1) | 0.119444 | 0.119446 | 0.119447 | +0.002% |
+| 0.2 | energy of waves (0, 2) | 0.109691 | 0.109696 | 0.109697 | +0.004% |
+| 0.2 | energy of waves (1, 0) | 0.0666453 | 0.0666372 | 0.0666345 | -0.012% |
+| 0.2 | energy of waves (1, 1) | 0.163429 | 0.163436 | 0.163439 | +0.004% |
+| 0.2 | energy of waves (1, 2) | 0.15081 | 0.150823 | 0.150828 | +0.009% |
+| 0.2 | energy of waves (2, 0) | 0.0503646 | 0.0503534 | 0.0503497 | -0.022% |
+| 0.2 | energy of waves (2, 1) | 0.096354 | 0.0963475 | 0.0963453 | -0.007% |
+| 0.2 | energy of waves (2, 2) | 0.0772796 | 0.0772853 | 0.0772872 | +0.007% |
+| 0.2 | lowest average over the largest | 3.4e-06 | 3.3e-06 | | |
+| 0.4 | energy | 0.689769 | 0.689802 | 0.689814 | +0.005% |
+| 0.4 | largest <uv> | 0.143623 | 0.143739 | 0.143778 | +0.081% |
+| 0.4 | energy of waves (0, 1) | 0.164187 | 0.164206 | 0.164212 | +0.012% |
+| 0.4 | energy of waves (0, 2) | 0.127757 | 0.127737 | 0.12773 | -0.016% |
+| 0.4 | energy of waves (1, 0) | 0.0514916 | 0.0514815 | 0.0514782 | -0.020% |
+| 0.4 | energy of waves (1, 1) | 0.122786 | 0.122795 | 0.122798 | +0.007% |
+| 0.4 | energy of waves (1, 2) | 0.0939051 | 0.0939212 | 0.0939266 | +0.017% |
+| 0.4 | energy of waves (2, 0) | 0.0353125 | 0.0353206 | 0.0353232 | +0.023% |
+| 0.4 | energy of waves (2, 1) | 0.0608983 | 0.0609131 | 0.060918 | +0.024% |
+| 0.4 | energy of waves (2, 2) | 0.0334311 | 0.0334281 | 0.0334271 | -0.009% |
+| 0.4 | lowest average over the largest | 6.9e-07 | 6.7e-07 | | |
+| 1 | energy | 0.607526 | 0.607584 | 0.607603 | +0.010% |
+| 1 | largest <uv> | 0.0968008 | 0.096796 | 0.0967945 | -0.005% |
+| 1 | energy of waves (0, 1) | 0.342786 | 0.342896 | 0.342933 | +0.032% |
+| 1 | energy of waves (0, 2) | 0.12933 | 0.129262 | 0.12924 | -0.052% |
+| 1 | energy of waves (1, 0) | 0.0253613 | 0.0253584 | 0.0253574 | -0.011% |
+| 1 | energy of waves (1, 1) | 0.0514007 | 0.051411 | 0.0514145 | +0.020% |
+| 1 | energy of waves (1, 2) | 0.0213855 | 0.0213923 | 0.0213945 | +0.032% |
+| 1 | energy of waves (2, 0) | 0.0114445 | 0.0114433 | 0.0114429 | -0.011% |
+| 1 | energy of waves (2, 1) | 0.0182631 | 0.018266 | 0.018267 | +0.016% |
+| 1 | energy of waves (2, 2) | 0.00755439 | 0.00755425 | 0.0075542 | -0.002% |
+| 1 | lowest average over the largest | 2.8e-08 | 1.4e-08 | | |
+| 1.5 | energy | 0.642429 | 0.642506 | 0.642532 | +0.012% |
+| 1.5 | largest <uv> | 0.0827903 | 0.082782 | 0.0827793 | -0.010% |
+| 1.5 | energy of waves (0, 1) | 0.481456 | 0.48161 | 0.481661 | +0.032% |
+| 1.5 | energy of waves (0, 2) | 0.0941921 | 0.0941058 | 0.094077 | -0.092% |
+| 1.5 | energy of waves (1, 0) | 0.0152579 | 0.0152598 | 0.0152605 | +0.013% |
+| 1.5 | energy of waves (1, 1) | 0.0279322 | 0.0279397 | 0.0279422 | +0.027% |
+| 1.5 | energy of waves (1, 2) | 0.00846531 | 0.0084649 | 0.00846477 | -0.005% |
+| 1.5 | energy of waves (2, 0) | 0.00497242 | 0.00497229 | 0.00497225 | -0.003% |
+| 1.5 | energy of waves (2, 1) | 0.00717305 | 0.00717358 | 0.00717376 | +0.007% |
+| 1.5 | energy of waves (2, 2) | 0.0029806 | 0.00297999 | 0.00297979 | -0.021% |
+| 1.5 | lowest average over the largest | 4.3e-09 | 2.1e-09 | | |
+| 2 | energy | 0.680754 | 0.68083 | 0.680855 | +0.011% |
+| 2 | largest <uv> | 0.0671457 | 0.0671409 | 0.0671393 | -0.007% |
+| 2 | energy of waves (0, 1) | 0.586237 | 0.586357 | 0.586397 | +0.020% |
+| 2 | energy of waves (0, 2) | 0.0608238 | 0.0607815 | 0.0607674 | -0.070% |
+| 2 | energy of waves (1, 0) | 0.00927517 | 0.00927576 | 0.00927596 | +0.006% |
+| 2 | energy of waves (1, 1) | 0.0140621 | 0.0140622 | 0.0140622 | +0.000% |
+| 2 | energy of waves (1, 2) | 0.00381014 | 0.003809 | 0.00380862 | -0.030% |
+| 2 | energy of waves (2, 0) | 0.00215567 | 0.00215531 | 0.00215519 | -0.017% |
+| 2 | energy of waves (2, 1) | 0.00302212 | 0.00302183 | 0.00302173 | -0.010% |
+| 2 | energy of waves (2, 2) | 0.00136746 | 0.00136703 | 0.00136688 | -0.032% |
+| 2 | lowest average over the largest | 9.3e-10 | 4.6e-10 | | |
