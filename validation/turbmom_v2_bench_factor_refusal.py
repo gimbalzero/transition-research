@@ -42,3 +42,18 @@ if __name__ == "__main__":
             print("  solves asked for: %d" % len(asked), flush=True)
             (base / f"{name}.refused").unlink()
     print("condition 6: a refusal ends (a) as 'guard', and stands")
+    # which errors on the way of a real-time start mean "blew up": forced at its third step
+    import numpy as np
+    plain_step = V.Go.RealTime.step
+    for error in (np.linalg.LinAlgError("Eigenvalues did not converge"), np.linalg.LinAlgError("Singular matrix"), ValueError("array must not contain infs or NaNs"), ValueError("operands could not be broadcast"), KeyError("U")):
+        def step(self):
+            if len(self.track) > 2:
+                raise error
+            return plain_step(self)
+        V.Go.RealTime.step = step
+        try:
+            how = V.begin(20, 2.5, Path(tempfile.mkdtemp()), None)[0]
+        except Exception as x:
+            how = "the program ends with " + type(x).__name__
+        print("%s (%s): %s" % (type(error).__name__, error, how), flush=True)
+    V.Go.RealTime.step = plain_step

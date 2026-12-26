@@ -171,8 +171,8 @@ def begin(Re, q, folder, pool):
                 return r.m.U, (r.m.U, r.m.R, r.bad)
             try:
                 how, got = guarded(ch, name, folder, solve)
-            except (NoState, np.linalg.LinAlgError, ValueError) as x:   # ValueError: a matrix exponential of numbers that aren't finite
-                if isinstance(x, ValueError) and "NaN" not in str(x) and "infinity" not in str(x).lower() and "infs" not in str(x):
+            except (NoState, np.linalg.LinAlgError, ValueError) as x:   # ValueError: a matrix exponential of numbers that aren't finite.  numpy's LinAlgError is a ValueError too
+                if isinstance(x, ValueError) and not isinstance(x, np.linalg.LinAlgError) and "NaN" not in str(x) and "infinity" not in str(x).lower() and "infs" not in str(x):
                     raise                                                # another fault: the program ends with it
                 say(f"{name}: ended by {type(x).__name__}{': ' + str(x) if str(x) else ': energy above 1e4 or not finite'}, at t = {r.m.t:.2f}")
                 path.unlink(missing_ok=True)
