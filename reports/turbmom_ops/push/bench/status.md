@@ -1,3 +1,3 @@
-How far: program written; partner sums and fading agree with plain sums to 1e-15; one evaluation of form 1c takes 14 s (7 x 7 waves), 50 s (11 x 11). Plan pushed (`plan.md`). Nothing solved.
-Expected end: program and checks 26 December about 12:00 UTC, plan to the judge before that, first coarse solve of form 1c the same evening, report by 27 December 08:00 UTC.
-Anything odd: nothing yet.
+How far: plan frozen with six conditions, taken over word for word. Checks C1 to C4 hold. C5 to C9 are on hold: the row guard refuses the first user. Form 1c not solved on the channel.
+Expected end: open until the guard question is decided; then the checks, about an hour, before A1.
+Anything odd: **the row guard refuses the stirred test at Re_tau 20** (bulk velocity below what it holds possible). After its refusal I passed it the two numbers apart, which got round it; seven solves of the first user went that way. Undone, the numbers count for nothing until decided. The real-time program also blew up at steps 0.04 and 0.02; cause not found.

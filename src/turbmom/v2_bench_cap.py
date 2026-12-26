@@ -137,4 +137,4 @@ class Cap:
         return G
 
     def info(self):
-        return dict(lowest=float(self.low), maps=self.maps, uncertified=self.bad, cuts=self.cuts, kept=[min(map(len, self.e.values())), max(map(len, self.e.values()))])
+        return dict(emptiest=float(self.low), maps=self.maps, uncertified=self.bad, cuts=self.cuts, kept=[min(map(len, self.e.values())), max(map(len, self.e.values()))])

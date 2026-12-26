@@ -417,17 +417,90 @@ class Search:
         ch = self.ch
         return ch.push(R) + (self.force - 1) * (ch.phi.T @ ch.w)
 
-    def round(self, Um, R, dt):
-        """one evaluation; returns the state after it and what the state before it was worth"""
+    def round(self, Um, R, dt, faster=1.0):
+        """one evaluation; returns the state after it and what the state before it was worth.  faster: the mean flow's pseudo step over the swirls'"""
         ch = self.ch
         ev = evaluate(ch, self.memory, Um, R, self.s)
         L = ch.linear(Um)
         look = self.look(ev, L, Um, R)
         R1, miss = solve_waves(L, ev, R, dt, self.Q, threads=ch.threads)
-        U1 = (Um + dt * self.drive(R1)) / (1 + dt * ch.nu * ch.mu)
+        U1 = self.renew_mean(Um, R1, dt * faster)
         self.n, self.t = self.n + 1, self.t + dt
         look.update(solver=miss, n=self.n)
         return U1, R1, look
+
+    def renew_mean(self, Um, R, d):
+        """implicit step of the mean flow.  The swirls answer a change of shear at once with about -<uv>/U' times it: that part is put on the implicit side and taken off again, so the steady state isn't touched"""
+        ch = self.ch
+        du, uv = ch.dphi @ Um, ch.stress(R)
+        uv = np.r_[uv, -uv[::-1]]
+        nt = np.clip(-uv * du / (du ** 2 + 1e-3 * (du ** 2).max() + 1e-300), 0, None)[:ch.nh]
+        nt = np.maximum.accumulate(nt)                                   # towards the middle, where U' vanishes, it isn't allowed to fall
+        nt = np.r_[nt, nt[::-1]]
+        N = (ch.dphi.T * (ch.w * nt)) @ ch.dphi
+        A = np.eye(len(Um)) * (1 + d * ch.nu * ch.mu) + d * N
+        return np.linalg.solve(A, Um + d * (self.drive(R) + N @ Um))
+
+    def mix(self, Um, R, dt, most=60, depth=8, still=1e-2, tell=None, keep=None, faster=1.0):
+        """Anderson mixing of whole rounds at a fixed pseudo step: for the last stretch.  The unknown is (U, R of every wave in units of its own size)"""
+        ch = self.ch
+        size = np.sqrt(ch.mult[None, :, None, None] / 2) / np.sqrt(max(ch.total(R), 1e-300)) / np.maximum(np.sqrt(np.abs(np.einsum("swaa->sw", R).real)), 1e-30)[..., None, None]
+        size = np.where(np.isfinite(size), size, 0)
+        size[:, 0] = 0
+        us = 1 / max(np.linalg.norm(Um), 1e-300)
+        pack = lambda U, R: np.r_[U * us, (R * size).real.ravel(), (R * size).imag.ravel()]
+        xs, fs = [], []
+        best = None
+        for _ in range(most):
+            U1, R1, look = self.round(Um, R, dt, faster)
+            x, y = pack(Um, R), pack(U1, R1)
+            look.update(dt=dt, change=float(np.linalg.norm(y - x) / np.linalg.norm(x)))
+            if tell:
+                tell(look)
+            if best is None or look["still"] < best[2]["still"]:
+                best = Um, R, look
+            if look["still"] < still and abs(look["bulk_rate"]) < still / 10:
+                return Um, R, look, True
+            xs.append((Um, R, U1, R1))
+            fs.append(y - x)
+            if len(fs) > depth:
+                xs.pop(0), fs.pop(0)
+            A = np.array(fs)
+            M = A @ A.T
+            M = M + 1e-12 * np.trace(M) * np.eye(len(M))
+            c = np.linalg.solve(M, np.ones(len(M)))
+            c = c / c.sum()
+            if np.abs(c).sum() > 1e3:
+                xs, fs = xs[-1:], fs[-1:]
+                c = np.ones(1)
+            Um, R = sum(a * q[2] for a, q in zip(c, xs)), sum(a * q[3] for a, q in zip(c, xs))
+            if keep:
+                keep(Um, R, dt, look)
+        return (*best, False)
+
+    def settle(self, Um, R, dt, most=400, faster=1.0, change=0.1, top=1e3, still=1e-2, tell=None, keep=None):
+        """rounds with a pseudo step chosen so that the state moves by about `change` a round; stops when both rates of change are small.  keep(U, R, dt, look): called after each round"""
+        for _ in range(most):
+            U1, R1, look = self.round(Um, R, dt, faster)
+            size = max(self.far(R1, R), np.abs(self.ch.phi @ (U1 - Um)).max() / max(np.abs(self.ch.phi @ Um).max(), 1e-300))
+            look.update(dt=dt, change=float(size))
+            if tell:
+                tell(look)
+            done = look["still"] < still and abs(look["bulk_rate"]) < still / 10
+            if done:
+                return Um, R, look, True
+            Um, R = U1, R1
+            dt = min(dt * float(np.clip(change / max(size, 1e-12), 0.5, 1.3)), top)
+            if keep:
+                keep(Um, R, dt, look)
+            if not np.isfinite(size) or look["energy"] > 1e6:
+                break
+        return Um, R, look, False
+
+    def far(self, A, B):
+        """distance of two states: energy norm of each wave's difference, summed, over the energy"""
+        d = np.sqrt((np.abs(A - B) ** 2).sum((-1, -2))).sum(0)
+        return float((self.ch.mult * d).sum() / max((self.ch.mult * np.sqrt((np.abs(B) ** 2).sum((-1, -2))).sum(0)).sum(), 1e-300))
 
     def look(self, ev, L, Um, R):
         """how far this state is from steady, with the memory that belongs to it"""
@@ -446,7 +519,7 @@ class Search:
         gone = ch.nu * (ch.mu * Um ** 2).sum() + loss
         return dict(energy=float(ch.total(R)), bulk=float(mean @ Um / 2), uv=float(np.abs(uv).max()), make=float(make), loss=float(loss), exchange=float(ch.total(X) / max(rate(X), 1e-300)),
                     still=float(rate(dR) / max(make + stir, 1e-300)), bulk_rate=float(mean @ dU / 2 / max(mean @ Um / 2, 1e-300)),
-                    balance=float((work + stir - gone) / max(abs(work), stir, 1e-300)), lowest=float(ew.min() / ew.max()), moved=float(rate(X) / max(make + stir, 1e-300)), **ev["info"])
+                    balance=float((work + stir - gone) / max(abs(work), stir, 1e-300)), lowest=float(ew.min() / max(ew.max(), 1e-300)), moved=float(rate(X) / max(make + stir, 1e-300)), **ev["info"])
 
 
 def mean_profile(ch, f):
@@ -468,3 +541,72 @@ def smooth(ch, power=2.0):
     q = (V * ((1 + e / e[:, 1:, :1].min() / 10) ** -power)[..., None, :]) @ herm(V)
     q[:, 0] = 0
     return q
+
+
+def forced(L, X, dt):
+    """exact over a step: returns M = exp(dt L) and the integral of exp(s L) X exp(s L)^H over 0 < s < dt, by a short series and doubling.  Steady states don't depend on dt"""
+    n = max(0, int(np.ceil(np.log2(max(np.abs(L).sum(-1).max() * dt, 1e-30) / 0.125))))
+    h = dt / 2 ** n
+    T, G = h * X, h * X
+    for j in range(2, 10):                                               # T_j: h^j / j! times the j-1 fold L . + . L^H
+        T = h / j * (L @ T + T @ herm(L))
+        G = G + T
+    E = expm(h * L)
+    for _ in range(n):
+        G, E = G + E @ G @ herm(E), E @ E
+    return E, G
+
+
+class March:
+    """the same closure in real time, nothing taken as steady: G(t, t') and R(t') are kept for every birth time t' at an even step.
+    fading(R, s) -> h at the middle of every age step, from the present R; cap(R) -> map for a list of G; both None for a closure with one rate"""
+    def __init__(self, ch, Um, R, dt, J, rate=0.0, fading=None, cap=None, Q=0, G=None, old=None):
+        self.ch, self.U, self.R, self.dt, self.J, self.rate, self.fading, self.cap, self.Q = ch, Um, R, dt, J, rate, fading, cap, Q
+        self.G = [] if G is None else list(G)                            # ages dt, 2 dt, ...
+        self.old = [] if old is None else list(old)
+        self.t = 0.0
+
+    def exchange(self, R, G, old):
+        ch = self.ch
+        G, old = [empty(ch) if self.cap is None else self.cap(R).start(empty(ch))] + G, [R] + old
+        w = np.full(len(G), self.dt)
+        w[0] /= 2
+        if len(G) == self.J + 1:
+            w[-1] /= 2
+
+        def one(j):
+            F, S = ch.partners(G[j] @ old[j], G[j])
+            return w[j] * (F + S @ old[j]) @ herm(G[j])
+        if len(G) == 1:
+            return np.zeros_like(R)
+        with ThreadPoolExecutor(ch.threads) as ex:
+            Y = sum(ex.map(one, range(len(G))))
+        return Y + herm(Y)
+
+    def step(self):
+        """second order: exact linear motion over the step, exchange by the trapezoid"""
+        ch, dt, R = self.ch, self.dt, self.R
+        X = self.exchange(R, self.G, self.old) + self.Q
+        f = ch.push(R) - ch.nu * ch.mu * self.U
+        Uh = self.U + dt / 2 * f
+        L = ch.linear(Uh)
+        h = self.fading(R, self.J) if self.fading else [self.rate * empty(ch)] * self.J
+        G, old = ([empty(ch)] + self.G)[:self.J], ([R] + self.old)[:self.J]
+        G = [expm(dt * (L - h[j])) @ g for j, g in enumerate(G)]
+
+        def go(X):
+            M, I = forced(L, X, dt)
+            A = M @ R @ herm(M) + I
+            return (A + herm(A)) / 2
+        R1 = go(X)
+        Gc = G
+        if self.cap:
+            c = self.cap(R1)
+            Gc = [c(g) for g in G]
+        self.R = go((X + self.exchange(R1, Gc, old) + self.Q) / 2)
+        v = dt / 2 * ch.nu * ch.mu
+        self.U = ((1 - v) * self.U + dt / 2 * (ch.push(R) + ch.push(self.R))) / (1 + v)
+        if self.cap:
+            c = self.cap(self.R)
+            G = [c(g) for g in G]
+        self.G, self.old, self.t = G, old, self.t + dt
