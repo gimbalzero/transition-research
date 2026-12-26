@@ -1,0 +1,10 @@
+option off against the old file, bit-identical: {'h': True, 'G': True, 'F': True, 'S': True, 'Y': True, 'Ygain': True, 'Yloss': True}
+h      low against old: whole 2.0e-07, worst leading index (age, or direction) 3.2e-07, largest entry 6.4e-07
+G      low against old: whole 5.6e-05, worst leading index (age, or direction) 8.9e-04, largest entry 6.3e-04
+F      low against old: whole 7.3e-06, worst leading index (age, or direction) 4.4e-04, largest entry 3.6e-05
+S      low against old: whole 1.6e-07, worst leading index (age, or direction) 8.1e-03, largest entry 2.0e-07
+Y      low against old: whole 6.4e-05, worst leading index (age, or direction) 1.4e-04, largest entry 5.6e-05
+Ygain  low against old: whole 6.9e-06, worst leading index (age, or direction) 1.4e-05, largest entry 7.5e-06
+Yloss  low against old: whole 2.7e-05, worst leading index (age, or direction) 6.9e-05, largest entry 2.5e-05
+(1) Y, same G, low exchange against old: whole 7.7e-07, worst direction 7.9e-07
+(2) old path, h moved by 2e-7: G 6.5e-05 ; Y whole 6.6e-05, worst direction 1.0e-04

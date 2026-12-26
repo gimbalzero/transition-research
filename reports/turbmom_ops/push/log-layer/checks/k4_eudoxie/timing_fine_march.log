@@ -1,0 +1,5 @@
+fine: heights 208, directions 10, partner sizes 160, ratios 317, ages 39, clock 53, workers 2: set up;  wall 3 s, cpu 3 s, peak so far 1.39 GB
+h taken as saved after 1 repetitions, not settled further
+march with cap done, problems without certificate 180;  wall 631 s, cpu 631 s, peak so far 4.34 GB
+/bin/bash: line 1: 11569 Killed                  LOW=1 MOST=1 OMP_NUM_THREADS=1 timeout 3000 python checks/k4_eudoxie/timing_one.py fine 2 $S 1
+# exit 137

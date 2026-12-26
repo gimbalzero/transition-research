@@ -1,0 +1,45 @@
+net 0.24 1.2 0.03 20 3 0.14 0.2 0.35 8 20 1 0 0.3 30 1 1: heights 45, partner sizes 66, ratios 98, ages 19, clock 28   [0 s]
+round 0: I 1.963497 energy 57.47966 | off E1: 1.66e+01 of production, 3.63e+00 of a wave's gain, sum +1.3e+00 | lowest/largest R 1.5e-12, left at last age 4.1e-08, taken by cap 0.000, uncertified 0, h off 9.5e-04 | 203s 0s 10s   [215 s]
+round 1: I 2.406695 energy 61.57487 | off E1: 7.97e+00 of production, 4.46e+00 of a wave's gain, sum +1.4e+00 | lowest/largest R -3.0e-01, left at last age 5.6e-09, taken by cap 0.000, uncertified 0, h off 5.2e-02 | 30s 1s 12s   [260 s]
+round 2: I 3.133482 energy 64.79301 | off E1: 5.01e+00 of production, 3.70e+00 of a wave's gain, sum +1.3e+00 | lowest/largest R -4.1e-01, left at last age 9.2e-10, taken by cap 0.000, uncertified 0, h off 8.3e-02 | 33s 1s 10s   [308 s]
+round 3: I 3.550882 energy 66.84996 | off E1: 4.02e+00 of production, 2.41e+00 of a wave's gain, sum +1.1e+00 | lowest/largest R -4.4e-01, left at last age 2.4e-10, taken by cap 0.000, uncertified 0, h off 8.9e-02 | 32s 1s 11s   [354 s]
+round 4: I 3.710241 energy 67.73486 | off E1: 4.07e+00 of production, 1.24e+00 of a wave's gain, sum +7.2e-01 | lowest/largest R -4.3e-01, left at last age 7.0e-11, taken by cap 0.000, uncertified 0, h off 8.1e-02 | 37s 1s 12s   [407 s]
+round 5: I 3.738948 energy 67.27935 | off E1: 5.31e+00 of production, 4.29e-01 of a wave's gain, sum -6.5e-01 | lowest/largest R -4.2e-01, left at last age -7.5e-12, taken by cap 0.000, uncertified 0, h off 6.6e-02 | 36s 1s 10s   [457 s]
+round 6: I 3.716914 energy 64.36198 | off E1: 9.31e+00 of production, 2.54e-01 of a wave's gain, sum -4.9e+00 | lowest/largest R -5.3e-01, left at last age -4.9e-11, taken by cap 0.000, uncertified 0, h off 4.9e-02 | 33s 1s 12s   [506 s]
+round 7: I 3.680011 energy 55.15191 | off E1: 2.12e+01 of production, 1.69e-01 of a wave's gain, sum -1.8e+01 | lowest/largest R -1.5e+00, left at last age -4.2e-10, taken by cap 0.000, uncertified 0, h off 2.8e-02 | 35s 1s 11s   [555 s]
+round 8: I 3.642302 energy 28.09182 | off E1: 6.34e+01 of production, 7.46e-01 of a wave's gain, sum -6.2e+01 | lowest/largest R -3.4e+00, left at last age -1.0e-07, taken by cap 0.000, uncertified 0, h off 3.7e-02 | 35s 1s 9s   [601 s]
+round 9: I 3.620487 energy -53.80267 | off E1: 7.94e+02 of production, 2.37e+00 of a wave's gain, sum -7.8e+02 | lowest/largest R -4.5e+00, left at last age 3.0e+02, taken by cap 0.000, uncertified 0, h off 1.2e-01 | 31s 1s 10s   [646 s]
+/home/user/transition-research/src/turbmom/loglayer.py:745: RuntimeWarning: overflow encountered in matmul
+  G = self._step(self.L - h1, self.L - h2, d) @ G
+/home/user/transition-research/src/turbmom/loglayer.py:745: RuntimeWarning: invalid value encountered in matmul
+  G = self._step(self.L - h1, self.L - h2, d) @ G
+/home/user/transition-research/src/turbmom/loglayer.py:487: RuntimeWarning: overflow encountered in cast
+  C = np.array([(P.velocity(g @ D @ R) * self.qp * f[:, None, None, :, None]).astype(np.complex64) for g, f in zip(G, self.phase)])
+/home/user/transition-research/src/turbmom/loglayer.py:488: RuntimeWarning: overflow encountered in cast
+  K = np.array([(P.answer(g) * f[:, None, None, :, None]).astype(np.complex64) for g, f in zip(G, self.phase)])
+/usr/local/lib/python3.13/site-packages/numpy/_core/einsumfunc.py:1215: RuntimeWarning: invalid value encountered in matmul
+  ab = matmul(a, b, **kwargs)
+round 10: I 5.387838 energy -443.26200 | off E1: nan of production, nan of a wave's gain, sum +nan | lowest/largest R -7.5e+00, left at last age nan, taken by cap 0.000, uncertified 0, h off 1.0e+00 | 33s 1s 10s   [693 s]
+/home/user/transition-research/src/turbmom/loglayer_rounds.py:39: RuntimeWarning: invalid value encountered in divide
+  V, Z, H = [b / beta], [], np.zeros((most + 1, most))
+ ** On entry to DLASCL parameter number  4 had an illegal value
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/push/log-layer/checks/k2b.py", line 38, in <module>
+    r, _, done = go.run(r, int(os.environ.get("MOST", "40")), dt, part, stop=(1e-3, 3e-3, 1e-3), keep=keep)
+                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/loglayer_rounds.py", line 189, in run
+    new = self.renew(R, ev, dt)
+  File "/home/user/transition-research/src/turbmom/loglayer_rounds.py", line 152, in renew
+    x, bad = gmres(op, b, pre)
+             ~~~~~^^^^^^^^^^^^
+  File "/home/user/transition-research/src/turbmom/loglayer_rounds.py", line 51, in gmres
+    y, *_ = np.linalg.lstsq(H[:j + 2, :j + 1], rhs, rcond=None)
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2561, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

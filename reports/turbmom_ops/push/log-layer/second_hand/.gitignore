@@ -1,0 +1,4 @@
+# intermediate arrays of the second hand's programs (26 MB): rebuilt by the scripts beside them (usage in their heads); what the logs need is in ../checks/compare/
+*.npz
+*.npy
+*.pkl

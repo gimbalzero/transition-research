@@ -1,0 +1,9 @@
+set up (net, partners, R, h)                            held  0.61 GB  peak  0.62 GB     0 s
+survivors J                                             held  0.88 GB  peak  1.23 GB    25 s
+slopes of every age, as a list                          held  2.35 GB  peak  2.63 GB    12 s
+np.array of the list (27, 7, 6, 6, 113, 238)            held  2.35 GB  peak  3.81 GB     0 s
+Z (clock)                                               held  2.96 GB  peak  2.96 GB     0 s
+D[on], 27 ages                                          held  4.43 GB  peak  4.43 GB     0 s
+the mix over ages (einsum, D[on] included)              held  3.07 GB  peak  8.93 GB     2 s
+Pairs.fading                                            held  3.23 GB  peak  4.76 GB     3 s
+Pairs.right                                             held  3.23 GB  peak  3.66 GB     0 s

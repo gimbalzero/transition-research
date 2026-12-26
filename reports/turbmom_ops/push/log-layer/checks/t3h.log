@@ -1,0 +1,69 @@
+net: d 0.14 step 0.7 heights 117 from 0.01 to 40.0; directions 7; partner sizes 109 (step 0.1); ratios 228; cut 0.03 (q r q, then projected on solenoidal fields)
+(i) A = 1, H, t 0.1: <f1> 20.848851 <f2> 17.260673 <f3> 9.912190 <f5> 15.974651   (largest imaginary part over real 2e-05)
+(i) A = 1, H, t 0.8: <f1> 23.168797 <f2> 19.597473 <f3> 10.008259 <f5> 15.049688   (largest imaginary part over real 1e-05)
+(i) A = 1, H, t 1.5: <f1> 24.669175 <f2> 14.261168 <f3> 9.974660 <f5> 14.179438   (largest imaginary part over real 1e-06)
+(ii) h at 0.5, t 0.1: <f1> 4.086214 <f2> 6.608470 <f3> 1.585514 <f5> 3.791367   (largest imaginary part over real 2e-05)
+(ii) h at 0.5, t 0.8: <f1> 4.918008 <f2> 7.029072 <f3> 1.505922 <f5> 3.517813   (largest imaginary part over real 2e-05)
+(ii) h at 0.5, t 1.5: <f1> 5.456930 <f2> 5.434922 <f3> 1.407966 <f5> 3.257374   (largest imaginary part over real 2e-06)
+(ii) h at 2, t 0.1: <f1> 8.220627 <f2> 19.690959 <f3> 2.689688 <f5> 9.160054   (largest imaginary part over real 2e-05)
+(ii) h at 2, t 0.8: <f1> 9.979619 <f2> 20.259314 <f3> 2.464602 <f5> 8.486831   (largest imaginary part over real 1e-05)
+(ii) h at 2, t 1.5: <f1> 11.042753 <f2> 16.270053 <f3> 2.215327 <f5> 7.833044   (largest imaginary part over real 1e-06)
+J, h = 0, age 0.5, t 0.1: <f1> 0.406958 <f2> 19.857884 <f3> 0.056647 <f5> 1.988572
+J, h = 0, age 0.5, t 0.8: <f1> 0.769708 <f2> 21.007234 <f3> 0.142827 <f5> 1.961394
+J, h = 0, age 0.5, t 1.5: <f1> 1.181471 <f2> 13.871050 <f3> 0.175612 <f5> 1.775938
+J, h = 0, age 2.0, t 0.1: <f1> 1.512974 <f2> 66.723963 <f3> 0.218739 <f5> 7.107583
+J, h = 0, age 2.0, t 0.8: <f1> 2.895816 <f2> 71.084717 <f3> 0.550248 <f5> 7.050483
+J, h = 0, age 2.0, t 1.5: <f1> 4.471918 <f2> 46.699052 <f3> 0.678379 <f5> 6.404150
+360 s
+net: d 0.12 step 0.6 heights 143 from 0.005 to 40.0; directions 8; partner sizes 165 (step 0.07); ratios 286; cut 0.03 (q r q, then projected on solenoidal fields)
+(i) A = 1, H, t 0.1: <f1> 20.848908 <f2> 17.265013 <f3> 9.911369 <f5> 15.973881   (largest imaginary part over real 6e-06)
+(i) A = 1, H, t 0.8: <f1> 23.168940 <f2> 19.601799 <f3> 10.007353 <f5> 15.048987   (largest imaginary part over real 4e-06)
+(i) A = 1, H, t 1.5: <f1> 24.669395 <f2> 14.265549 <f3> 9.973672 <f5> 14.178804   (largest imaginary part over real 4e-07)
+(ii) h at 0.5, t 0.1: <f1> 4.085976 <f2> 6.610293 <f3> 1.585426 <f5> 3.791433   (largest imaginary part over real 6e-06)
+(ii) h at 0.5, t 0.8: <f1> 4.917745 <f2> 7.030902 <f3> 1.505850 <f5> 3.517889   (largest imaginary part over real 5e-06)
+(ii) h at 0.5, t 1.5: <f1> 5.456658 <f2> 5.436759 <f3> 1.407911 <f5> 3.257460   (largest imaginary part over real 5e-07)
+(ii) h at 2, t 0.1: <f1> 8.220145 <f2> 19.695542 <f3> 2.689610 <f5> 9.159993   (largest imaginary part over real 1e-05)
+(ii) h at 2, t 0.8: <f1> 9.979153 <f2> 20.263927 <f3> 2.464540 <f5> 8.486812   (largest imaginary part over real 6e-06)
+(ii) h at 2, t 1.5: <f1> 11.042316 <f2> 16.274695 <f3> 2.215281 <f5> 7.833064   (largest imaginary part over real 6e-07)
+J, h = 0, age 0.5, t 0.1: <f1> 0.406958 <f2> 19.857884 <f3> 0.056647 <f5> 1.988572
+J, h = 0, age 0.5, t 0.8: <f1> 0.769708 <f2> 21.007234 <f3> 0.142827 <f5> 1.961394
+J, h = 0, age 0.5, t 1.5: <f1> 1.181471 <f2> 13.871049 <f3> 0.175612 <f5> 1.775938
+J, h = 0, age 2.0, t 0.1: <f1> 1.512974 <f2> 66.723963 <f3> 0.218739 <f5> 7.107583
+J, h = 0, age 2.0, t 0.8: <f1> 2.895816 <f2> 71.084717 <f3> 0.550248 <f5> 7.050483
+J, h = 0, age 2.0, t 1.5: <f1> 4.471918 <f2> 46.699052 <f3> 0.678379 <f5> 6.404151
+997 s
+net: d 0.14 step 0.7 heights 117 from 0.01 to 40.0; directions 7; partner sizes 109 (step 0.1); ratios 228; cut none (q r q, then projected on solenoidal fields)
+(i) A = 1, H, t 0.1: <f1> 21.042990 <f2> 15.430445 <f3> 10.520553 <f5> 15.435675   (largest imaginary part over real 2e-04)
+(i) A = 1, H, t 0.8: <f1> 23.782059 <f2> 18.016218 <f3> 10.527585 <f5> 14.591351   (largest imaginary part over real 2e-04)
+(i) A = 1, H, t 1.5: <f1> 25.557738 <f2> 12.799508 <f3> 10.405690 <f5> 13.795421   (largest imaginary part over real 2e-05)
+(ii) h at 0.5, t 0.1: <f1> 4.030695 <f2> 5.678074 <f3> 1.783605 <f5> 3.463805   (largest imaginary part over real 7e-05)
+(ii) h at 0.5, t 0.8: <f1> 5.032986 <f2> 6.213019 <f3> 1.671685 <f5> 3.230586   (largest imaginary part over real 6e-05)
+(ii) h at 0.5, t 1.5: <f1> 5.686739 <f2> 4.689072 <f3> 1.541731 <f5> 3.007420   (largest imaginary part over real 6e-06)
+(ii) h at 2, t 0.1: <f1> 7.470517 <f2> 15.953551 <f3> 3.170405 <f5> 7.764333   (largest imaginary part over real 1e-04)
+(ii) h at 2, t 0.8: <f1> 9.748317 <f2> 16.949709 <f3> 2.862694 <f5> 7.251356   (largest imaginary part over real 9e-05)
+(ii) h at 2, t 1.5: <f1> 11.176784 <f2> 13.269984 <f3> 2.531628 <f5> 6.746387   (largest imaginary part over real 1e-05)
+J, h = 0, age 0.5, t 0.1: <f1> 0.438715 <f2> 19.866614 <f3> 0.067340 <f5> 1.994701
+J, h = 0, age 0.5, t 0.8: <f1> 0.847567 <f2> 21.018355 <f3> 0.166639 <f5> 1.969580
+J, h = 0, age 0.5, t 1.5: <f1> 1.320882 <f2> 13.877917 <f3> 0.209714 <f5> 1.785022
+J, h = 0, age 2.0, t 0.1: <f1> 1.631073 <f2> 66.758815 <f3> 0.259468 <f5> 7.135178
+J, h = 0, age 2.0, t 0.8: <f1> 3.190615 <f2> 71.129503 <f3> 0.640953 <f5> 7.088245
+J, h = 0, age 2.0, t 1.5: <f1> 5.003447 <f2> 46.727224 <f3> 0.808293 <f5> 6.446620
+277 s
+# added later: the same with q put on the velocities and not projected (J as before)
+net: d 0.14 step 0.7 heights 117 from 0.01 to 40.0; directions 7; partner sizes 109 (step 0.1); ratios 228; cut 0.03 (q r q, NOT projected)
+(i) A = 1, H, t 0.1: <f1> 21.276711 <f2> 17.256626 <f3> 10.072771 <f5> 16.130317   (largest imaginary part over real 2e-05)
+(i) A = 1, H, t 0.8: <f1> 23.612244 <f2> 19.627930 <f3> 10.166671 <f5> 15.204724   (largest imaginary part over real 1e-05)
+(i) A = 1, H, t 1.5: <f1> 25.124595 <f2> 14.252652 <f3> 10.131160 <f5> 14.333831   (largest imaginary part over real 1e-06)
+(ii) h at 0.5, t 0.1: <f1> 4.222155 <f2> 6.592916 <f3> 1.620642 <f5> 3.818203   (largest imaginary part over real 3e-05)
+(ii) h at 0.5, t 0.8: <f1> 5.056373 <f2> 7.022126 <f3> 1.540169 <f5> 3.544327   (largest imaginary part over real 2e-05)
+(ii) h at 0.5, t 1.5: <f1> 5.596459 <f2> 5.417461 <f3> 1.441415 <f5> 3.283611   (largest imaginary part over real 2e-06)
+(ii) h at 2, t 0.1: <f1> 8.540368 <f2> 19.615066 <f3> 2.747125 <f5> 9.200156   (largest imaginary part over real 2e-05)
+(ii) h at 2, t 0.8: <f1> 10.296630 <f2> 20.196413 <f3> 2.519846 <f5> 8.525375   (largest imaginary part over real 1e-05)
+(ii) h at 2, t 1.5: <f1> 11.354113 <f2> 16.187831 <f3> 2.268556 <f5> 7.870488   (largest imaginary part over real 1e-06)
+J, h = 0, age 0.5, t 0.1: <f1> 0.406958 <f2> 19.857884 <f3> 0.056647 <f5> 1.988572
+J, h = 0, age 0.5, t 0.8: <f1> 0.769708 <f2> 21.007234 <f3> 0.142827 <f5> 1.961394
+J, h = 0, age 0.5, t 1.5: <f1> 1.181471 <f2> 13.871050 <f3> 0.175612 <f5> 1.775938
+J, h = 0, age 2.0, t 0.1: <f1> 1.512974 <f2> 66.723963 <f3> 0.218739 <f5> 7.107583
+J, h = 0, age 2.0, t 0.8: <f1> 2.895816 <f2> 71.084717 <f3> 0.550248 <f5> 7.050483
+J, h = 0, age 2.0, t 1.5: <f1> 4.471918 <f2> 46.699052 <f3> 0.678379 <f5> 6.404150
+278 s

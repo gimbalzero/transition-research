@@ -1,0 +1,6 @@
+nu 0.08, last 30, dx 0.035: stirring only, at k = 6 D/h -2.202  z/h  1.765  h  1.3345  largest D/h  0.195 at k =  1.06   g_k(last) 7.71e-56   change/round 2e-04 (55), exchange sum -0.002
+   net feed = 1.5 h0:  D/h 1.377  z/h  14.08   Q/Q without feed    31.44   h/h0 1.014   g at half and last age 1.000 1.000   change/round 8e-04
+
+real	0m45.199s
+user	0m26.336s
+sys	0m18.781s

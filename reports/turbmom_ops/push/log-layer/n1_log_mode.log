@@ -1,0 +1,20 @@
+a = 0.067489   (scale-free limit at ky = 1e-8: 0.067489, gradient part 3.3e-25)
+
+1. relative change of the variance at ky = 1 by the wall; times ln(1/k y0): tends to a constant if the approach is 1/ln
+   ln(1/k y0) =   10   change  -0.10202   times ln  -1.0202
+   ln(1/k y0) =   20   change  -0.05225   times ln  -1.0451
+   ln(1/k y0) =   50   change  -0.02121   times ln  -1.0603
+   ln(1/k y0) =  100   change  -0.01065   times ln  -1.0654
+   ln(1/k y0) =  200   change  -0.00534   times ln  -1.0680
+   ln(1/k y0) =  400   change  -0.00267   times ln  -1.0693
+
+2. sums over all waves from 1/h up: <uu> against a L(1 - L/Lh), and (y du/dy)^2 of waves with ky < 0.01 against a(1/L - 1/Lh)
+    L     Lh      <uu>   a L(1-L/Lh)  difference | gradient   a(1/L'-1/Lh), L' = L + ln 100
+    20   100    1.0630    1.0798    -0.0168  | 2.057e-03  2.068e-03
+    50   100    1.6724    1.6872    -0.0148  | 5.595e-04  5.611e-04
+    80   100    1.0681    1.0798    -0.0117  | 1.227e-04  1.228e-04
+    50   200    2.5145    2.5308    -0.0163  | 8.963e-04  8.985e-04
+    50   400    2.9360    2.9527    -0.0167  | 1.065e-03  1.067e-03
+    50   600    3.0765    3.0933    -0.0167  | 1.121e-03  1.123e-03
+   100   600    5.6077    5.6241    -0.0165  | 5.322e-04  5.327e-04
+   300   600   10.1088   10.1234    -0.0146  | 1.091e-04  1.091e-04

@@ -1,0 +1,30 @@
+net: d 0.14 step 0.7 to 40.0, heights 112
+ky   5.0 vertical/k 0.0: v-type energy -3.9e-12 viscous loss +5.9e-08;  w-type energy +2.6e-13 viscous loss -1.0e-09
+ky   5.0 vertical/k 1.0: v-type energy -2.5e-10 viscous loss +4.5e-07;  w-type energy -5.0e-12 viscous loss -1.3e-08
+ky   5.0 vertical/k 2.0: v-type energy -1.3e-08 viscous loss +2.7e-06;  w-type energy -6.4e-10 viscous loss -1.2e-07
+ky  10.0 vertical/k 0.0: v-type energy +3.2e-13 viscous loss +3.4e-10;  w-type energy +3.2e-13 viscous loss -1.2e-11
+ky  10.0 vertical/k 1.0: v-type energy -2.6e-12 viscous loss +6.3e-08;  w-type energy +2.4e-13 viscous loss -2.6e-09
+ky  10.0 vertical/k 2.0: v-type energy -2.2e-09 viscous loss +1.7e-06;  w-type energy -1.4e-10 viscous loss -1.2e-07
+ky  20.0 vertical/k 0.0: v-type energy +3.2e-13 viscous loss -2.4e-12;  w-type energy +3.2e-13 viscous loss +2.8e-13
+ky  20.0 vertical/k 1.0: v-type energy +1.7e-13 viscous loss +1.2e-08;  w-type energy +3.1e-13 viscous loss -1.1e-09
+ky  20.0 vertical/k 2.0: v-type energy -1.8e-09 viscous loss +1.9e-06;  w-type energy -1.4e-10 viscous loss -1.8e-07
+net: d 0.1 step 0.5 to 60.0, heights 201
+ky   8.4 vertical/k 0.0: v-type energy +3.2e-13 viscous loss +2.1e-10;  w-type energy +3.2e-13 viscous loss -2.4e-12
+ky   8.4 vertical/k 1.0: v-type energy +3.0e-13 viscous loss +1.3e-08;  w-type energy +3.2e-13 viscous loss -2.4e-10
+ky   8.4 vertical/k 2.0: v-type energy -6.3e-12 viscous loss +2.0e-07;  w-type energy +1.2e-13 viscous loss -7.0e-09
+ky  17.0 vertical/k 0.0: v-type energy +3.2e-13 viscous loss -3.6e-13;  w-type energy +3.2e-13 viscous loss +3.1e-13
+ky  17.0 vertical/k 1.0: v-type energy +3.2e-13 viscous loss +2.2e-09;  w-type energy +3.2e-13 viscous loss -8.1e-11
+ky  17.0 vertical/k 2.0: v-type energy -4.3e-12 viscous loss +2.1e-07;  w-type energy +1.2e-13 viscous loss -1.0e-08
+ky  34.0 vertical/k 0.0: v-type energy -7.9e-10 viscous loss +5.5e-09;  w-type energy -3.3e-10 viscous loss +2.3e-09
+ky  34.0 vertical/k 1.0: v-type energy -5.3e-10 viscous loss +1.8e-09;  w-type energy -3.3e-10 viscous loss +7.7e-10
+ky  34.0 vertical/k 2.0: v-type energy -3.7e-10 viscous loss +2.9e-07;  w-type energy -3.3e-10 viscous loss -1.8e-08
+net: d 0.1 step 0.5 to 100.0, heights 286
+ky  14.0 vertical/k 0.0: v-type energy +3.2e-13 viscous loss -9.5e-15;  w-type energy +3.2e-13 viscous loss +2.6e-13
+ky  14.0 vertical/k 1.0: v-type energy +3.2e-13 viscous loss +3.4e-09;  w-type energy +3.2e-13 viscous loss -1.0e-10
+ky  14.0 vertical/k 2.0: v-type energy -4.1e-12 viscous loss +2.0e-07;  w-type energy +1.4e-13 viscous loss -8.8e-09
+ky  28.0 vertical/k 0.0: v-type energy +3.2e-13 viscous loss +2.8e-13;  w-type energy +3.2e-13 viscous loss +3.2e-13
+ky  28.0 vertical/k 1.0: v-type energy +3.2e-13 viscous loss +7.8e-10;  w-type energy +3.2e-13 viscous loss -6.2e-11
+ky  28.0 vertical/k 2.0: v-type energy -6.4e-12 viscous loss +2.6e-07;  w-type energy -2.1e-14 viscous loss -1.5e-08
+ky  56.0 vertical/k 0.0: v-type energy -2.5e-10 viscous loss +8.4e-10;  w-type energy -1.4e-10 viscous loss +4.6e-10
+ky  56.0 vertical/k 1.0: v-type energy -1.8e-10 viscous loss +3.1e-10;  w-type energy -1.4e-10 viscous loss +3.0e-11
+ky  56.0 vertical/k 2.0: v-type energy -1.6e-10 viscous loss +3.6e-07;  w-type energy -1.4e-10 viscous loss -2.4e-08

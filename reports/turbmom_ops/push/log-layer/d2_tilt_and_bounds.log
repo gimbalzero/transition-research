@@ -1,0 +1,11 @@
+h_u,phi = 2*S*(a + 3*b)*sin(g)/105 
+ times lift-up S sin(g): 2*S**2*(a + 3*b)*sin(g)**2/105
+angle of k from the stream, number of functions: most fed by shear / k, least viscous loss * A / k
+   90   16: 0.6899 1.0000   32: 0.7339 1.0000   48: 0.7557 1.0000
+   60   16: 0.6466 1.0000   32: 0.6970 1.0000   48: 0.7221 1.0000
+   30   16: 0.5541 1.0000   32: 0.6228 1.0000   48: 0.6565 1.0000
+    0   16: 0.5051 1.0000   32: 0.5864 1.0000   48: 0.6255 1.0000
+
+real	0m0.900s
+user	0m0.828s
+sys	0m0.045s

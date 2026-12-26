@@ -1,0 +1,7 @@
+coarse: heights 149, directions 7, partner sizes 113, ratios 238, ages 27, clock 37, workers 4: set up;  wall 1 s, cpu 1 s, peak so far 0.61 GB
+h, repetition 1: off its own equation by 3.5e-02 (counted from repetition 6);  wall 81 s, cpu 170 s, peak so far 4.85 GB
+h done, last gap 3.5e-02;  wall 0 s, cpu 0 s, peak so far 4.85 GB
+march with cap done, problems without certificate 0;  wall 81 s, cpu 81 s, peak so far 4.85 GB
+gain and loss done;  wall 48 s, cpu 120 s, peak so far 7.07 GB
+whole evaluation: wall 3.5 min
+# exit 0

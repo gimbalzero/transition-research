@@ -1,0 +1,14 @@
+net: d 0.14 step 0.7 to 40.0, heights 117; directions 7, dp 0.1, far 0.09, fine 0.75, viscous wave number 6.0
+ky   7.93 vertical/k 0.0: G = 6.6697e-01  off; plane waves to 40: in-plane 9.90e-03 across 2.56e-03; plane waves to 80: in-plane 9.84e-03 across 4.99e-04; plane waves to 160: in-plane 9.84e-03 across 4.92e-04
+ky   7.93 vertical/k 0.5: G = 6.4072e-01  off; plane waves to 40: in-plane 2.07e-03 across 3.35e-03; plane waves to 80: in-plane 1.82e-03 across 4.03e-04; plane waves to 160: in-plane 1.82e-03 across 3.93e-04
+ky   7.93 vertical/k 1.0: G = 5.7970e-01  off; plane waves to 40: in-plane 3.45e-03 across 5.00e-03; plane waves to 80: in-plane 3.91e-03 across 3.40e-04; plane waves to 160: in-plane 3.91e-03 across 3.31e-04
+ky   7.93 vertical/k 2.0: G = 4.3948e-01  off; plane waves to 40: in-plane 3.73e-03 across 1.16e-02; plane waves to 80: in-plane 7.98e-04 across 1.30e-03; plane waves to 160: in-plane 8.10e-04 across 1.32e-03
+ky  15.71 vertical/k 0.0: G = 4.7897e-01  off; plane waves to 40: in-plane 3.81e-04 across 1.14e-03; plane waves to 80: in-plane 2.21e-04 across 4.08e-04; plane waves to 160: in-plane 2.14e-04 across 1.45e-05
+ky  15.71 vertical/k 0.5: G = 4.4261e-01  off; plane waves to 40: in-plane 1.52e-04 across 3.85e-03; plane waves to 80: in-plane 7.38e-04 across 1.35e-03; plane waves to 160: in-plane 1.04e-04 across 4.82e-05
+ky  15.71 vertical/k 1.0: G = 3.6260e-01  off; plane waves to 40: in-plane 2.21e-03 across 1.11e-02; plane waves to 80: in-plane 1.45e-03 across 4.33e-03; plane waves to 160: in-plane 1.03e-04 across 1.56e-04
+ky  15.71 vertical/k 2.0: G = 2.0572e-01  off; plane waves to 40: in-plane 1.10e-02 across 2.62e-02; plane waves to 80: in-plane 5.69e-03 across 5.45e-03; plane waves to 160: in-plane 4.30e-04 across 3.64e-04
+ky  16.78 vertical/k 0.0: G = 4.5765e-01  off; plane waves to 40: in-plane 3.28e-04 across 1.18e-03; plane waves to 80: in-plane 4.84e-05 across 2.58e-03; plane waves to 160: in-plane 1.49e-04 across 1.82e-04
+ky  16.78 vertical/k 0.5: G = 4.2057e-01  off; plane waves to 40: in-plane 1.53e-04 across 4.25e-03; plane waves to 80: in-plane 1.06e-03 across 1.12e-03; plane waves to 160: in-plane 8.26e-05 across 2.30e-04
+ky  16.78 vertical/k 1.0: G = 3.3966e-01  off; plane waves to 40: in-plane 1.95e-03 across 1.23e-02; plane waves to 80: in-plane 1.67e-03 across 4.44e-03; plane waves to 160: in-plane 4.04e-05 across 2.66e-04
+ky  16.78 vertical/k 2.0: G = 1.8476e-01  off; plane waves to 40: in-plane 2.31e-02 across 4.74e-02; plane waves to 80: in-plane 4.17e-03 across 5.75e-03; plane waves to 160: in-plane 2.94e-04 across 3.06e-04
+# 2 s, peak 0.56 GB, exit 0

@@ -1,0 +1,6 @@
+coarse: heights 149, directions 7, partner sizes 113, ratios 238, ages 27, clock 37, workers 1: set up;  wall 1 s, cpu 1 s, peak so far 0.61 GB
+h taken as saved after 5 repetitions, not settled further
+march with cap done, problems without certificate 0;  wall 81 s, cpu 81 s, peak so far 1.30 GB
+gain and loss done;  wall 159 s, cpu 159 s, peak so far 6.49 GB
+whole evaluation: wall 4.0 min
+# exit 0
