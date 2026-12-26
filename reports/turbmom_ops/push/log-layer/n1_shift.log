@@ -1,0 +1,4 @@
+div V 3.554447978966673e-16
+f = uniform  <f,hf> direct 1.133439e-27   by parts 0.000000e+00   size of one single term 2.42e+00
+f = y        <f,hf> direct 1.268196e+00   by parts 1.268196e+00   size of one single term 7.46e+00
+f = cos y    <f,hf> direct 7.879272e-01   by parts 7.879272e-01   size of one single term 8.69e-01
