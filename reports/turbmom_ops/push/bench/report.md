@@ -46,7 +46,7 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 | Run | State | Word |
 |---|---|---|
 | Cdead, exchange off, to t = 20; to t = 30 | read | "no answer"; "died" at t = 22.08 |
-| RT3, weak start, to t = 10 | ended 11:38 UTC, 26 December | not read |
+| RT3, weak start, to t = 10 | program ended 11:38 UTC, 26 December; **not cleared by the row guard** | not used; with the coordinator |
 | RT1, RT2, RT4, RT5 | on other machines | not read |
 | RT6 (nothing dropped), RT4x (window 3, to t = 20) | RT6 started 10:12 UTC; RT4x follows RT4 | not read |
 | C-exact, the exact equations on the same waves | Cressida's | not known here |
