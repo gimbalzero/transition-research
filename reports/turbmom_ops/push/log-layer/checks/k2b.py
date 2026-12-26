@@ -1,4 +1,5 @@
-"""K2b: do the rounds come back to a known state?  r* is T3's made-up state (viscosity 1/B y), made steady under form 1c's equations by a push Q computed once.  Not form 1c solved: Q isn't zero.
+"""K2b: do the rounds come back to a known state?  Not form 1c solved: a push Q isn't zero.
+MAKE=0: r* is T3's made-up state, made steady by a push computed once.  MAKE=q: r* is the state that q times the positive push of T1 keeps up, found by the rounds and saved; Q is then computed once from r*.
 usage: k2b.py d step y0 y1 nt dp far da last B strength cap(0|1) off rounds dt part [save]"""
 import os
 import sys
@@ -26,15 +27,25 @@ if __name__ == "__main__":
     r = state(h, P.tin, strength)
     say("net " + " ".join(a) + f": heights {h.N}, partner sizes {len(P.lp)}, ratios {P.nl}, ages {len(ages.s)}, clock {len(clock.s)}")
     go = Rounds(X, M, say=say, htol=1e-3, hfew=int(os.environ.get("HFEW", "0")) or None)
+    keep = int(os.environ.get("KEEP", "0"))
+    q = float(os.environ.get("MAKE", "0"))
+    if q:
+        y = h.yf
+        amp = y * np.exp(-y)
+        T = np.exp(-(y[:, None] - y) ** 2 / 2) * amp[:, None] * amp
+        T = sum(herm(h.u[c]) @ ((h.w[:, None] * T * h.w) @ h.u[c]) for c in range(3))
+        go.Q = np.broadcast_to(q * (T + herm(T)) / 2, r.shape)
+        r, _, done = go.run(r, int(os.environ.get("MOST", "40")), dt, part, stop=(1e-3, 3e-3, 1e-3), keep=keep)
+        say(f"r* made: settled {done}")
     ev = go.evaluate(r)
     go.Q = -go.change(r, ev)[0]
     m = go.measure(r, ev)
     E0 = go.cells(r)
-    say(f"r*: I {m['I']:.6f} energy {m['energy']:.5f}; with its push off E1 by {m['total']:.1e}; push energy over production {go.cells(go.Q).sum()/(2*m['I']):+.2f}")
+    say(f"r*: I {m['I']:.6f} energy {m['energy']:.5f}; with its push off E1 by {m['total']:.1e}; push energy over production {go.cells(go.Q).sum()/(2*m['I']):+.2f}, its lowest over its highest eigenvalue {min(np.linalg.eigvalsh(a)[0]/np.linalg.eigvalsh(a)[-1] for a in go.Q):+.1e}, of r* {m['low']:+.1e}")
     # the start is off in size and in shape: small waves by `off`, large ones by the other sign
     q = h.u.conj(), h.w * np.sqrt(np.maximum(1 + off * np.tanh(2 * np.log(h.yf)), 0.05)), h.u
     D = np.einsum("cya,y,cyb->ab", *q, optimize=True)
-    R, m1, done = go.run(D @ r @ herm(D), rounds, dt, part, keep=int(os.environ.get("KEEP", "0")))
+    R, m1, done = go.run(D @ r @ herm(D), rounds, dt, part, keep=keep)
     E1 = go.cells(R)
     big = E0 > 1e-3 * E0.sum()
     say(f"{'settled' if done else 'not settled'}: I off r* by {m1['I']/m['I']-1:+.2e}; energy by direction and band off by at most {abs(E1/E0-1)[big].max():.2e}")
