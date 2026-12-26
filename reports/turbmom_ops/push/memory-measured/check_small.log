@@ -1,0 +1,3 @@
+energy handed out in sum by a nudge: 5.1e-11 7.4e-11 pass
+class s: theory, sum over shells 7.5e-14; simulation operators / theory at lag 0 = 0.996 +- 0.008 pass
+class T: theory, sum over shells 3.1e-14; simulation operators / theory at lag 0 = 0.991 +- 0.006 pass

@@ -1,3 +1,3 @@
-**How far (26 December, 17:35 UTC):** the judge froze the amendment with limits; the three conditions before the start are met in `amendment.md`. Three more come before any new window is read: two checks are next, the third is the audit of the single curves. Set 2: 40 of 80 windows.
+**How far (26 December, 17:50 UTC):** the amendment is frozen with limits and its three conditions before the start are met. Of the checks before reading, R1 passed for L, M and E; S and the halved step are running. A plan for two small-wave classes is drafted (`small_plan.md`). Set 2: 40 or more of 80 windows.
 **Expected end:** set 2 about 21:30 UTC, then sets 4, 6, 5, to about 14:00 UTC on 27 December. A page on what stands by 08:30 UTC.
 **Odd:** the small-partner class differs from the like-sized one in wave size too, so that comparison can't answer the partner question; larger against like-sized partners can. Trio numbers of sets 1 to 3 are void.
