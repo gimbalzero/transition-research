@@ -131,7 +131,7 @@ case N, border 1e-6, steps 0.01 and 0.005
 | 2 | energy of waves (2, 2) | 0.000256256 | 0.000256646 | 0.000256776 | +0.152% |
 | 2 | lowest average over the largest | 2.7e-11 | 1.3e-11 | | |
 
-## Case N once more from steps 0.005 and 0.0025 (run still going past t = 1.2 when this was written)
+## Case N once more from steps 0.005 and 0.0025
 case N, border 1e-6, steps 0.005 and 0.0025
 | t | number | step 0.005 | step 0.0025 | step zero | last change |
 |---|---|---|---|---|---|
@@ -144,6 +144,12 @@ case N, border 1e-6, steps 0.005 and 0.0025
 | 1 | energy | 1.6645 | 1.66505 | 1.66523 | +0.033% |
 | 1 | largest <uv> | 0.344162 | 0.344332 | 0.344389 | +0.049% |
 | 1 | lowest average over the largest | 3.0e-09 | 1.5e-09 | | |
+| 1.5 | energy | 0.997982 | 0.998303 | 0.99841 | +0.032% |
+| 1.5 | largest <uv> | 0.190695 | 0.190798 | 0.190832 | +0.054% |
+| 1.5 | lowest average over the largest | 1.4e-10 | 6.8e-11 | | |
+| 2 | energy | 0.663953 | 0.664211 | 0.664296 | +0.039% |
+| 2 | largest <uv> | 0.0994646 | 0.0995241 | 0.0995439 | +0.060% |
+| 2 | lowest average over the largest | 1.3e-11 | 6.3e-12 | | |
 
 ## Case B, start of the big case, step 0.02 (step 0.01 is running)
 | t | energy | largest <uv> |
