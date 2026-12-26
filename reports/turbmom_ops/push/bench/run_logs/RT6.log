@@ -17,3 +17,11 @@ RT6 t 1.50  energy 1.8511  share of <uv> 0.411  lowest -3.8e-10 own -2.6e-08  bu
 RT6 t 1.60  energy 1.9334  share of <uv> 0.417  lowest -3.3e-10 own -2.2e-08  budget miss of the last full unit 2.9e-04
 RT6 t 1.70  energy 2.0252  share of <uv> 0.426  lowest -3.9e-10 own -1.8e-08  budget miss of the last full unit 2.9e-04
 RT6 t 1.80  energy 2.1259  share of <uv> 0.437  lowest -3.2e-10 own -1.4e-08  budget miss of the last full unit 2.9e-04
+RT6 t 1.90  energy 2.2353  share of <uv> 0.450  lowest -1.1e-09 own -1.4e-08  budget miss of the last full unit 2.9e-04
+RT6 t 2.00  energy 2.3532  share of <uv> 0.463  lowest -2.4e-09 own -1.3e-08  budget miss of the last full unit 2.9e-04
+RT6 t 2.10  energy 2.4792  share of <uv> 0.478  lowest -3.5e-09 own -1.2e-08  budget miss of the last full unit 2.8e-05
+RT6 t 2.20  energy 2.6131  share of <uv> 0.495  lowest -4.5e-09 own -1.5e-08  budget miss of the last full unit 2.8e-05
+RT6 t 2.30  energy 2.7542  share of <uv> 0.512  lowest -5.9e-09 own -2.1e-08  budget miss of the last full unit 2.8e-05
+RT6 t 2.40  energy 2.9019  share of <uv> 0.530  lowest -8.1e-09 own -3.0e-08  budget miss of the last full unit 2.8e-05
+RT6 t 2.50  energy 3.0546  share of <uv> 0.549  lowest -1.1e-08 own -3.8e-08  budget miss of the last full unit 2.8e-05
+RT6 t 2.60  energy 3.2106  share of <uv> 0.569  lowest -1.4e-08 own -4.6e-08  budget miss of the last full unit 2.8e-05
