@@ -44,4 +44,4 @@ Each script ends in about a minute; whatever needs longer saves its progress.
 | **Crispin** | prior art: which published relative breaks which demand; is a clash theorem known? |
 | **Zenobia** | judge, on what survives |
 
-Order: card, lines and prior art are written apart, at the same time. Then the test, one reply, the judge.
+Order: card, lines and prior art were written apart, at the same time. Then the tests, one reply, the judge ([claims](claims.md)).
