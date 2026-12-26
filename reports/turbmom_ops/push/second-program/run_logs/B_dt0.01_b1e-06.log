@@ -1,2 +1,4 @@
 commit 37b3105; cmd: python tools/v2_second_channel.py B 0.01 1e-06 1 /root/second threads=4; env: OMP_NUM_THREADS=1 
 B_dt0.01_b1e-06 t 0.200 energy 2.90666242 largest uv 0.87149944 lowest 1.90e-06 budget 1.24e-02 cap miss 9e-07 without certificate 0 cut 11
+B_dt0.01_b1e-06 t 0.400 energy 2.04720308 largest uv 0.64393705 lowest 4.12e-07 budget 8.63e-03 cap miss 9e-07 without certificate 0 cut 11
+B_dt0.01_b1e-06 t 0.600 energy 1.73891549 largest uv 0.52145704 lowest 1.09e-07 budget 6.66e-03 cap miss 9e-07 without certificate 0 cut 11
