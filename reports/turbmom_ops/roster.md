@@ -180,6 +180,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gawain** | judge: the route by following | - | - | done |
 | **Theodric** | judge: the larger box on its own machine | - | - | done |
 | **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | at work |
+| **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
