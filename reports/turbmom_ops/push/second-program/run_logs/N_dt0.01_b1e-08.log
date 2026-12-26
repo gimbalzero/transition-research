@@ -5,3 +5,6 @@ N_dt0.01_b1e-08 t 0.600 energy 3.62048484 largest uv 0.70396281 lowest 2.36e-07 
 N_dt0.01_b1e-08 t 0.800 energy 2.31125177 largest uv 0.48141319 lowest 3.67e-08 budget 1.50e-02 cap miss 5e-07 without certificate 0 cut 6
 N_dt0.01_b1e-08 t 1.000 energy 1.66318256 largest uv 0.34373739 lowest 8.27e-09 budget 1.23e-02 cap miss 1e-06 without certificate 0 cut 6
 N_dt0.01_b1e-08 t 1.500 energy 0.99736970 largest uv 0.19047298 lowest 3.24e-10 budget 8.48e-03 cap miss 1e-06 without certificate 0 cut 7
+N_dt0.01_b1e-08 t 2.000 energy 0.66352823 largest uv 0.09936018 lowest 2.01e-11 budget 6.54e-03 cap miss 1e-06 without certificate 0 cut 7
+row guard: clear.  58.9 min
+DONE exit 0

@@ -1,0 +1,1 @@
+commit 5c2e715; cmd: python tools/v2_second_channel.py B 0.02 1e-06 1 /root/second threads=4; env: OMP_NUM_THREADS=1 
