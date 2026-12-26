@@ -1,0 +1,9 @@
+ok   return 1 to zero stirring, q falling: a state between laminar flow and any stronger one, not turbulence, at energy 1.06; return 2 to zero stirring, q rising: a stronger state, at energy 2.12 
+ok   return 1 to zero stirring, q falling: a state between laminar flow and any stronger one, not turbulence, at energy 1.06 (of the program's extension, not form 1c: negative averages); return 2 to zero stirring, q rising: a stronger state, at energy 2.12 
+ok   return 1 to zero stirring, q falling: no answer there; return 2 to zero stirring, q rising: a stronger state, at energy 2.12 
+ok   return 1 to zero stirring, q falling: no answer there; the search stopped 
+ok   no return to zero stirring up to energy 26.2 
+ok   no return to zero stirring up to energy 26.2 
+ok   no return to zero stirring up to energy 0.0483; stopped by the row guard, near a row 
+ok   ('turnings', [(16, 'largest'), (19, 'smallest')]) 
+ok   ('turnings', []) 

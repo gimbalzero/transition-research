@@ -14,12 +14,14 @@ sym = lambda A: A + herm(A)
 
 
 class Follow:
-    def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None):
+    def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None, hidden=None, sway=None):
         """memory(ch, U, R, ages, info) -> G; drift(tau, U) -> age x mean speed on the half heights for a net spaced by ratio, or None"""
         self.ch, self.memory, self.s, self.w, self.Q1, self.drift = ch, memory, ages, weights, Q1, drift
         self.L0 = ch.linear(0 * ch.mu)
         self.sums = 0
         self.Q0 = 0 if Q0 is None else Q0                                    # a second, constant stirring: only for tests made up by hand
+        self.hidden = hidden or (lambda e: (0.0, 0.0))                       # tests: a stirring c(E) Q1 that hangs on the swirls' own energy; returns c and dc/dE
+        self.sway = sway                                                     # largest change of the mean flow in one round, over its largest value; more is a failed solve
         self.fail = fail                                                     # tests: called at every round, may raise
         self.size = np.sqrt(ch.mult[None, :, None, None])
 
@@ -40,7 +42,7 @@ class Follow:
         F, S = self.partners(R, G, U)
         ev = dict(G=G, F=F, S=S, w=self.w, info=info)
         L = ch.linear(U)
-        res = sym(L @ R) + exchange(ev, R) + q * self.Q1 + self.Q0
+        res = sym(L @ R) + exchange(ev, R) + (q + self.hidden(ch.total(R))[0]) * self.Q1 + self.Q0
         res[:, 0] = 0
         return ev, L, res, ch.push(R) - ch.nu * ch.mu * U
 
@@ -49,7 +51,7 @@ class Follow:
         ch, dot = self.ch, self.dot
         ev, L, res, rm = seen or self.look(U, R, q)
         base = ch.push(0 * R)
-        e0 = np.sqrt(ch.total(R @ R))
+        e0, slope = np.sqrt(ch.total(R @ R)), self.hidden(ch.total(R))[1]
 
         def flow(d):                                                         # change of the mean flow that a change d of the averages brings
             return (ch.push(d) - base) / (ch.nu * ch.mu)
@@ -60,7 +62,7 @@ class Follow:
             out = L @ d + (ch.linear(flow(d)) - self.L0) @ R
             for wj, G, F, S, Fp, Sp in zip(self.w, ev["G"], ev["F"], ev["S"], F1, S1):
                 out = out + wj * ((Fp - F) / e + Sp @ d + (Sp - S) @ R / e) @ herm(G)
-            out = sym(out)
+            out = sym(out) + slope * ch.total(d) * self.Q1
             out[:, 0] = 0
             return out
         guide = lambda b: solve_waves(L, dict(ev, F=0 * ev["F"]), np.zeros_like(R), 1e12, b, tol=1e-3, threads=ch.threads)[0]
@@ -125,7 +127,10 @@ class Follow:
                     return U, R, q, dict(m, why="numbers out of bounds"), False
                 if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line):
                     return U, R, q, m, True
+                U1 = U
                 U, R, q, got = self.round(U, R, q, energy, seen=seen)
+                if self.sway and np.abs(self.ch.phi @ (U - U1)).max() > self.sway * np.abs(self.ch.phi @ U1).max():
+                    return U, R, q, dict(m, why="mean flow moved too far in one round"), False
                 if not np.isfinite(got["left"]) or got["left"] > 0.1:
                     return U, R, q, dict(m, why="linear solve left %.2f" % got["left"]), False
         except (KeyboardInterrupt, SystemExit):
