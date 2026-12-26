@@ -1,0 +1,44 @@
+import numpy as np, glob, sys
+L=lambda N,q,l,nu='0.1',h='1',d='0.05',s=0: np.load(f'abc_{N}_{q}_l{l}_nu{nu}_h{h}_d{d}_s{s}.npz')
+def fine(t,y,y0,c=None): # smooth curve through age 0
+    from scipy.interpolate import CubicSpline
+    return CubicSpline(np.r_[0,t],np.r_[y0,y])
+rows={}
+for tag,(N,q,s) in {'C 12^3, 56 dirs':(12,'7x14',5)}.items():
+    try: F={l:L(N,q,l,s=s) for l in('0.5','1.0')}
+    except Exception as e: print(tag,'missing',e); continue
+    t=F['1.0']['ages']; R={l:fine(t,f['R'],1) for l,f in F.items()}; U={l:[fine(t,f['U1'],0),fine(t,f['U2'],0)] for l,f in F.items()}
+    tt=np.linspace(0,1.8,1801); Rm=lambda ls:sum(R[l](tt) for l in ls)/len(ls)
+    cu=lambda y:np.r_[0,np.cumsum((y[1:]+y[:-1])/2*(tt[1]-tt[0]))]
+    def stats(ls,s): V=np.array([sum(a*U[l][j](tt) for a,l in zip(s,ls))/len(ls) for j in(0,1)]); return V
+    print('=====',tag); 
+    two=('0.5','1.0'); rm=Rm(two)
+    for r in(.6,.45,.43,.3):
+        i=np.argmax(rm<r) if (rm<r).any() else None
+        if i is None: print('round',r,'not reached'); continue
+        base=stats(two,(1,1)); o=[]
+        for s in((5,0),(-6,2.75),(-25,7.5)):
+            v=stats(two,s); A=np.array([cu(x)[i] for x in v]); B=np.array([cu(x)[i] for x in base]); d=v-base
+            d1=np.hypot(*(A-B))/max(np.hypot(*A),np.hypot(*B)); no=lambda x:cu(np.hypot(*x))[i]; d2=no(d)/max(no(v),no(base)); d3=np.hypot(*d[:,i])/max(np.hypot(*v[:,i]),np.hypot(*base[:,i]))
+            o.append((s,'int U1 %.5f U2 %.5f'%tuple(A),'pointwise U1 %.4f U2 %.4f'%tuple(v[:,i]),'D5: |int diff| %.3f, int|diff| %.3f, at that age %.3f'%(d1,d2,d3))); rows[(tag,r,s)]=(A,d1,d2)
+        print('round %.2f age %.3f base (1,1) int U1 %.5f U2 %.5f pointwise %.4f %.4f'%(r,tt[i],*B,*base[:,i])); [print('    ',*x) for x in o]
+    print(' b3: U/age^2 at .1,.2 per lam^2, extrapolated:',{l:(((4*f['U1'][0]/.01-f['U1'][1]/.04)/3/float(l)**2).round(5),((4*f['U2'][0]/.01-f['U2'][1]/.04)/3/float(l)**2).round(5)) for l,f in F.items()})
+    print(' P1 in I: one class alone, U/s at equal round memory of that class (lam*age):')
+    for r in(.6,.45,.3):
+        o=[]
+        for l in F:
+            y=R[l](tt); i=np.argmax(y<r)
+            o.append((l,(None if not(y<r).any() else (round(tt[i]*float(l),3),round(float(U[l][0](tt[i])),4),round(float(U[l][1](tt[i])),4)))))
+        print('   round',r,o)
+    continue
+    print(' g2: free direction with M2 and M4 held (s for .5,.75,1):',nul)
+    for r in(.6,.45,.3):
+        if not (rm<r).any(): print('  round',r,'not reached'); continue
+        i=np.argmax(rm<r); b=stats(three,(1,1,1)); z=stats(three,nul); Z=np.array([cu(x)[i] for x in z]);B=np.array([cu(x)[i] for x in b]); g=lambda T:np.hypot(*(T*Z))/max(np.hypot(*B),np.hypot(*(B+T*Z)))
+        z2=stats(three,np.array([-4,0,1])*.0+np.linalg.svd(la[None]**2)[2][-1]*0) if 0 else 0
+        print('  round %.2f: |int z|/|int base| %.5f ; distance for largest |s-1| of 5, 7, 26: %.4f %.4f %.4f ; needed for 0.25: %.0f'%(r,np.hypot(*Z)/np.hypot(*B),*(max(g(T),g(-T)) for T in(5,7,26)),.25/(np.hypot(*Z)/np.hypot(*B))), 'Z',Z)
+    # shape of g_lam: how many powers
+a=[k for k in rows if k[0][0]=='A']
+for k in a:
+    k2=('B 20^3, 30 dirs',)+k[1:]
+    if k2 in rows: print(k[1:],'grids: int differ by %.1e of larger, D5 %.3f %.3f'%(np.hypot(*(rows[k][0]-rows[k2][0]))/np.hypot(*rows[k2][0]),rows[k][1],rows[k2][1]))

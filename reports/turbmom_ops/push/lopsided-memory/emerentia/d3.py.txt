@@ -1,0 +1,39 @@
+# proof III: T = theta*sigma, theta>0 per trio, no clip. Net of 26 waves, own code, equations (1),(3)
+import numpy as np, itertools
+rng=np.random.default_rng(4); W=[np.array(v,float) for v in itertools.product((-1,0,1),repeat=3) if any(v)]
+S=np.array([[.5,.4,-.3],[.4,-.8,.6],[-.3,.6,.3]]); I=np.eye(3)
+def lev(k,P): return np.einsum('a,dc->dac',k,P)+np.einsum('c,da->dac',k,P)
+key=lambda v:tuple(int(z) for z in v); idx={key(w):i for i,w in enumerate(W)}
+trios=[(i,j,idx[key(-W[i]-W[j])]) for i in range(26) for j in range(26) if key(-W[i]-W[j]) in idx]
+def X_of(R,W,theta,parts=False):
+    P=[I-np.outer(w,w)/(w@w) for w in W]; B=[lev(w,p) for w,p in zip(W,P)]; X=np.zeros((26,3,3)); en=0;sc=0
+    for i,j,l in trios:
+        s=(np.einsum('ade,bd,ce->abc',B[i],R[j],R[l])+np.einsum('bde,cd,ae->abc',B[j],R[l],R[i])+np.einsum('cde,ad,be->abc',B[l],R[i],R[j]))*2/4*theta(i,j,l)
+        Y=np.einsum('dbc,abc->ad',B[i],s); X[i]+=Y+Y.T
+        e=[np.einsum('abc,abc',B[i],s),np.einsum('bac,abc',B[j],s),np.einsum('cab,abc',B[l],s)]; en=max(en,abs(sum(e)));sc=max(sc,max(map(abs,e)))
+    return X,en/sc
+def setup(Q,eps):
+    w=[Q@v for v in W]; s_=Q@S@Q.T; R=[]
+    for v in w:
+        n=v/np.linalg.norm(v);P=I-np.outer(n,n);R.append(np.linalg.norm(v)**(-11/3)*(P+eps*(P@s_@P+.7*(n@s_@n)*P)))
+    lop=lambda i,j,l:sum((w[m]@s_@w[m])/(w[m]@w[m]) for m in(i,j,l))/3
+    return w,R,lop
+Q=np.linalg.qr(rng.normal(size=(3,3)))[0]
+mem={}
+for b in(-1,0,.5,1):
+    th=lambda e,lop:(lambda i,j,l:1+b*e*lop(i,j,l))
+    w,R,lop=setup(I,.1); X,en=X_of(R,w,th(1,lop)); w2,R2,lop2=setup(Q,.1); X2,_=X_of(R2,w2,th(1,lop2)); turn=max(np.abs(Q@a@Q.T-b2).max() for a,b2 in zip(X,X2))/np.abs(X).max()
+    # empty direction at one wave (and its partner -k)
+    i=3; n=w[i]/np.linalg.norm(w[i]); f=np.linalg.svd(I-np.outer(n,n))[0][:,0]; g=np.cross(n,f); Re=list(R); r=g@R[i]@g; o=idx[key(-W[i])]; Re[i]=Re[o]=r*np.outer(g,g); Xe,_=X_of(Re,w,th(1,lop)); 
+    w,R0,_=setup(I,0); X0,_=X_of(R0,w,th(0,lop)); mem[b]=X-X_of(R,w,lambda i,j,l:1)[0]
+    print('beta',b,'energy per trio %.1e'%en,'turning %.1e'%turn,'inflow into the empty direction %.4f'%(f@Xe[i]@f),'theta range',round(min(1+b*lop(*t) for t in trios),2),round(max(1+b*lop(*t) for t in trios),2),'sum X/size %.1e'%(abs(np.trace(X.sum(0)))/np.abs(X).max()))
+print('memory part prop. to beta:',[float(np.abs(mem[b]-b*mem[1]).max()/np.abs(mem[1]).max()) for b in(-1,.5)],' size against X',np.abs(mem[1]).max()/np.abs(X).max())
+w,_,_=setup(I,0); R=[(I-np.outer(v,v)/(v@v)) for v in w]; print('C8 equal energy: |X| %.1e'%np.abs(X_of(R,w,lambda i,j,l:1)[0]).max())
+tb=lambda i,j,l:1.+.3*(i==3); 
+def bad():
+    w,R,lop=setup(I,.1); 
+    P=[I-np.outer(v,v)/(v@v) for v in w]; B=[lev(v,p) for v,p in zip(w,P)]; m=0
+    for i,j,l in trios[:200]:
+        s=(np.einsum('ade,bd,ce->abc',B[i],R[j],R[l])+np.einsum('bde,cd,ae->abc',B[j],R[l],R[i])+np.einsum('cde,ad,be->abc',B[l],R[i],R[j])); e=[np.einsum('abc,abc',B[i],s)*1.3,np.einsum('bac,abc',B[j],s),np.einsum('cab,abc',B[l],s)]; m=max(m,abs(sum(e))/max(map(abs,e)))
+    return m
+print('control, one wave of the trio given its own theta: energy per trio off by %.2f'%bad())

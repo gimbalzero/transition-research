@@ -1,0 +1,15 @@
+b3: polynomial fit of U/age^2 through ages .1 to .5, limit age 0, per lam^2; (2) gives -0.14921, 0.01466, round -0.35836
+16 0.5 -0.14916 0.01436 round -0.35852
+16 1.0 -0.14914 0.01432 round -0.35845
+20 0.5 -0.14921 0.01467 round -0.35834
+20 1.0 -0.14919 0.01464 round -0.35826
+kick-size (delta) check, lam 1: max |U(.05)-U(.1)| 5.4941889683690626e-05
+P1 in I. viscosity left out exactly: g_lam(t)=s g(lam t) one curve. With nu=0.1: at equal round memory, factor between classes; and with exp(-nu k^2 t) divided out of both:
+  stripped round 0.8 [('0.5', '0.1', (-0.0521, 0.0137)), ('1.0', '0.1', (-0.0601, 0.0066)), ('1.0', '0.0', (-0.0772, -0.0056))]
+  stripped round 0.7 [('0.5', '0.1', (-0.0695, 0.0194)), ('1.0', '0.1', (-0.0807, 0.007)), ('1.0', '0.0', (-0.1086, -0.0171))]
+  stripped round 0.6 [('0.5', '0.1', None), ('1.0', '0.1', (-0.0957, 0.0058)), ('1.0', '0.0', (-0.1325, -0.032))]
+  stripped round 0.5 [('0.5', '0.1', None), ('1.0', '0.1', (-0.105, 0.0031)), ('1.0', '0.0', (-0.1467, -0.0478))]
+b2 with nu=0 (classes exact copies of each other): D5
+  round 0.6 age 1.70 {(5, 0): 0.297, (-6, 2.75): 0.716, (-25, 7.5): 1.448}
+  round 0.45 not reached by age 1.8
+  round 0.3 not reached by age 1.8
