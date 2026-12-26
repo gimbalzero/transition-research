@@ -6,6 +6,8 @@
 Averages are densities in (kx, kz): sums over waves become integrals, with the weights net.wx, net.wz.
 Wave (0, 0) isn't solved by the bench. Its cell belongs to the integral, so the even fields there are filled in from the nearest nodes.
 """
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 import scipy.linalg as sl
 
@@ -103,13 +105,15 @@ def fade_on(self, J, kernels, forward, backward):
     split = lambda B, m, r: (lambda a: np.stack([a[0] + a[1], r[:, None] * (a[0] - a[1])], 1))((B @ J @ herm(B)).reshape(2, nw, m, nh, m, nh))   # [wave, sign, ..]
     dJ = split(self.grad_, 9, self.R9)                                                      # d_i a_j, d'_l a_m
     H = np.empty((nw, 2, 9, nh, 9, nh), self.ct)
-    for i in range(3):
-        for j in range(3):
-            for l in range(3):
-                for m in range(3):
-                    side = self.S9[3 * i + j] * self.S9[3 * l + m]
-                    x = forward(dJ[:, :, 3 * i + j, :, 3 * l + m].reshape(nw, -1), side)
-                    H[:, :, 3 * j + i, :, 3 * m + l] = backward(x * g, side).reshape(nw, 2, nh, nh)
+
+    def field(q):
+        i, j, l, m = q
+        side = self.S9[3 * i + j] * self.S9[3 * l + m]
+        x = forward(dJ[:, :, 3 * i + j, :, 3 * l + m].reshape(nw, -1), side)
+        x *= g
+        H[:, :, 3 * j + i, :, 3 * m + l] = backward(x, side).reshape(nw, 2, nh, nh)
+    with ThreadPoolExecutor(self.threads) as ex:
+        list(ex.map(field, np.ndindex(3, 3, 3, 3)))
     H[:, 1] *= self.R9[:, None]
     out = np.stack([self.gradwh_[s] @ (H[:, 0] + (1 - 2 * s) * H[:, 1]).reshape(nw, 9 * nh, 9 * nh) @ self.gradw_[s] for s in (0, 1)])
     a = split(self.f_, 3, RY)
@@ -174,14 +178,20 @@ def ratio_channel(net, Nv, nu, **kw):
     return RatioChannel(net, Nv, nu, **kw)
 
 
+def cap_one(job):
+    """in place of v2_bench_cap.one: r, S, border -> M, certified?, number of cut motions"""
+    from .cap_newton import cap
+    r, S, border = job
+    M, ok, _, _ = cap(r, S, 1e-3 * border)
+    return M, ok, int((np.linalg.eigvalsh(M) < 1 - 1e-4).sum())
+
+
 def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, threads=4):
     """one renewal with only the memory G held: gain and loss are solved for together, by GMRES over all waves at once.
 
     ev: what v2_bench.evaluate returned for (Um, R). The bench's own renewal (F and S held) serves as the guide.
     Each inner step costs one more partner sum over all ages, none of the memory. drift(tau) -> age x U(y) for a RatioNet, or None.
     Returns the new R and the number of inner steps."""
-    from concurrent.futures import ThreadPoolExecutor
-
     from .v2_bench import solve_waves
     L, w, ages = ch.linear(Um), ev["w"], ev["ages"]
     sym = lambda A: A + herm(A)
@@ -223,4 +233,14 @@ def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, th
         if np.linalg.norm(H[: m + 2, : m + 1] @ y - rhs) < tol * beta:
             break
     d = sum(a * b for a, b in zip(y, z))
-    return R + (d + herm(d)) / 2, m + 1
+    return inside(R, (d + herm(d)) / 2), m + 1
+
+
+def inside(R, d, border=1e-6, keep=0.2):
+    """R + d, kept possible: measured against R, a motion that would fall below `keep` of its energy in this step is held there; all others
+    take the full step.  (Holding back whole waves instead brings the crawl back.)  This bends the way to a steady state, not the state."""
+    e, V = np.linalg.eigh(R)
+    q = np.sqrt(np.maximum(e, border * np.maximum(e[..., -1:], 1e-300)))
+    lam, W = np.linalg.eigh((herm(V) @ (R + d) @ V) / q[..., None] / q[..., None, :])
+    A = V @ (q[..., None] * W)
+    return (A * np.maximum(lam, keep)[..., None, :]) @ herm(A)

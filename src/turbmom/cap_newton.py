@@ -19,8 +19,9 @@ def certificate(r, S, V):
     return np.linalg.eigvalsh((Y + H(Y)) / 2)[0] / r.max(), abs(np.vdot(V, Y @ V).real) / r.max(), M
 
 
-def cap(r, S, tol, extra=3, most=120, V=None, inner=40, count=None):
-    """r > 0, S hermitian.  Returns M, certified?, V, steps.  tol: the certificate's tolerance over max(r)"""
+def cap(r, S, tol, extra=3, most=1000, V=None, inner=40, count=None):
+    """r > 0, S hermitian.  Returns M, certified?, V, steps.  tol: the certificate's tolerance over max(r); take at most 1e-3 min(r)/max(r),
+    since weak motions are held only that well.  An uncertified M can be far off: never use it."""
     n, top = len(r), r.max()
     r, S = r / top, S / top
     if V is None:
@@ -28,7 +29,7 @@ def cap(r, S, tol, extra=3, most=120, V=None, inner=40, count=None):
         E = S / sr[:, None] / sr - np.eye(n)
         w, U = np.linalg.eigh((E + H(E)) / 2)
         p = min(n, int((w > 0).sum()) + extra)
-        V = U[:, ::-1][:, :p] * np.sqrt(np.maximum(w[::-1][:p], 1e-3 * max(w[-1], 1e-9)))
+        V = U[:, ::-1][:, :p] * np.sqrt(np.maximum(np.sqrt(1 + np.maximum(w[::-1][:p], 0)) - 1, 1e-3 * min(max(w[-1], 1e-9), 1)))      # exact if S and R commute
     I = np.eye(n)
     R = np.diag(r).astype(complex)
     ri = lambda a, b: np.vdot(a, b).real
