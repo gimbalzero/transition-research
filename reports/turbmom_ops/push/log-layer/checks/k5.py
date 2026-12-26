@@ -1,5 +1,5 @@
 """K5: energy.  A made-up state (averages T2s, memory of an eddy viscosity 0.3 y with exact carrying): the exchange summed over all waves, heights and ages must vanish (the flux through heights is the same at every height).
-Also K6: gain and loss on different partners must miss.  usage: k5.py d step nt dp far y1 age-step [cut]"""
+Also K6: gain and loss on different partners must miss.  usage: k5.py d step nt dp far fine y0 y1 age-step cut [fail]"""
 import os
 import sys
 import time
@@ -29,31 +29,34 @@ def memory(h, t, ages, e):
     return np.array(out)
 
 
+def bands(h, P, Y):
+    """energy given to the waves, by bands of ky"""
+    edges = np.r_[0, np.geomspace(0.05, 12, 9), 1e9]
+    on = [np.einsum("cya,y,cyb->ab", h.u.conj(), h.w * ((h.yf >= a) & (h.yf < b)), h.u, optimize=True) for a, b in zip(edges[:-1], edges[1:])]
+    return np.array([2 * np.einsum("t,tmn,nm->", P.W.wt, Y, o).real for o in on])
+
+
 if __name__ == "__main__":
-    d, step, nt, dp, far, y1, da = (float(a) for a in sys.argv[1:8])
-    cut = float(sys.argv[8]) if len(sys.argv) > 8 else 0.01
+    d, step, nt, dp, far, fine, y0, y1, da, cut = (float(a) for a in sys.argv[1:11])
     t0 = time.time()
-    h = Heights(0.03, y1, d, step)
-    P = Pairs(h, int(nt), dp=dp, far=far, plow=cut / 6)
-    ages, clock = Ages(0.05, da, 12.0), Ages(0.05, da, 12.0 / h.y[0])
+    h = Heights(y0, y1, d, step)
+    P = Pairs(h, int(nt), dp=dp, far=far, fine=fine, plow=h.yr[0])
+    ages, clock = Ages(y0, da, 12.0), Ages(0.05, da, 12.0 / y0)
     R, G = state(h, P.tin), memory(h, P.tin, ages, 0.3)
-    print(f"heights {h.N}, directions {nt:.0f}, partner sizes {len(P.lp)}, ratios {P.nl}, ages {len(ages.s)}, clock {len(clock.s)}, cut {cut}; set up {time.time()-t0:.0f} s", flush=True)
-    for legs in (3, 2):
-        X = Exchange(P, ages, clock, cut, legs, workers=2)
+    print(f"heights {h.N} from {y0} to {y1} (d {d}, step {step}), directions {nt:.0f}, partner sizes {len(P.lp)}, ratios {P.nl}, ages {len(ages.s)}, clock {len(clock.s)}, cut {cut}", flush=True)
+
+    def report(name, X, Z=None):
         t1 = time.time()
-        F, S = X(G, R)
+        F, S = X(G, R) if Z is None else Z
         g, s = X.balance(F, S, G, R)
-        tr = lambda a: 2 * np.einsum("t,tmm->t", P.W.wt, a).real
-        a, b = tr(g), tr(s)
-        I = sum(w * h.stress(r, t) for w, r, t in zip(P.W.wt, R, P.tin))
-        print(f"legs in the cut {legs}: gain {a.sum():.6f} loss {b.sum():.6f} left over / gain {(a.sum()+b.sum())/a.sum():+.2e}; moved between directions / gain {abs(a+b).sum()/2/a.sum():.2f}; I of this state {I:.4f};  {time.time()-t1:.0f} s", flush=True)
-        if legs == 3:
-            keep = P.top.copy()
-            c, k = X.tables(G, R)
-            other = P.p < 0.3                                            # loss without the partners the gain has below p y = 0.3
-            c[:, :, :, :, other] = 0
-            from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(2) as ex:
-                Z = list(ex.map(lambda i: X.tick(i, c, k)[1], range(len(clock.s))))
-            b = tr(X.balance(F, X.collect(np.array(Z)), G, R)[1]).sum()
-            print(f"K6, loss on fewer partners than gain: left over / gain {(a.sum()+b)/a.sum():+.2e}", flush=True)
+        b = bands(h, P, g + s)
+        gain, moved = bands(h, P, g).sum(), abs(b).sum() / 2
+        print(f"{name}: gain {gain:.4f}, moved between bands of ky {moved:.4f}, left over / moved {b.sum()/moved:+.2e}, left over / gain {b.sum()/gain:+.2e};  by band " + " ".join(f"{a:.2f}" for a in b) + f";  {time.time()-t1:.0f} s", flush=True)
+        return F, S
+    X = Exchange(P, ages, clock, cut, 3, workers=1)
+    F, S = report("trios dropped as a whole", X)
+    if "fail" in sys.argv:
+        report("K6, wave's own leg not in the cut", Exchange(P, ages, clock, cut, 2, workers=1))
+        c, k = X.tables(G, R)
+        c[:, :, :, :, P.p < 0.3] = 0                                     # loss without the partners the gain has below p y = 0.3
+        report("K6, loss on fewer partners than gain", X, (F, X.run(c, k, (1,))[0]))

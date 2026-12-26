@@ -1,4 +1,4 @@
 # Log layer solved once: status (Honorine)
-How far: paper part done and checked (`derivation.md`, `nogo.md`, `check.md`); plan frozen with conditions, entered (`plan.md`). Program and second hand at work on K1 to K7, made-up cases only. Form 1c isn't solved.
-Expected end: checks by about 16:00 UTC on 26 December, then B = 100 from two starts; last results by 27 December, 08:00 UTC.
-Anything odd: on small made-up systems form 1c's cap keeps memory alive that fades without it (`ages.md`). Open for 1c itself.
+How far (26 December, 11:50 UTC): paper part done and judged with limits; plan frozen. K1 holds. K5 and K4 hold on the coarse net only (K4 still lacks the memory G, viscous loss by itself and the nets of B = 200, 400). K3 not met yet: 0.7% on the coarse net, 0.08 to 0.17% on the finer, line 0.1%. K2a: numbers in, comparison next. K6 misses as it must where run (K3 with u = 0, unequal partners). K2b not done; K7: both programs at work, no comparison yet. Form 1c isn't solved.
+Expected end: B = 100 starts when K1 to K7 are met, no hour given before K2a and K7 are compared; last results by 27 December, 08:00 UTC.
+Anything odd: h can't be marched in age (larger partner waves are older on their own shell), it is repeated to a fixed point instead; the cap keeps memory alive on small made-up systems (`ages.md`).

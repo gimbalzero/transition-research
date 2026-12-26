@@ -28,13 +28,13 @@ def parts(t):
 
 def partners(P, i, tau):
     """averages of all partners at height 1 and y', wave k = y_i, age tau / k, as formulas"""
-    p, eta = P.p, P.h.y[i]
+    p, eta = P.p, P.h.yr[i]
     f, d = fields(p)
     g, e = (a.reshape(4, 3, len(p), P.nl) for a in fields(P.yp.ravel()))
     sh, c, m = (shares_s if SMOOTH else shares)(P.tin), cut(p / eta), parts(P.tin)
     C = np.einsum("jt,jat,jap,jct,jcpl,p->tacpl", sh, m, f, m, g.conj(), fade(p * tau / eta) * c / p**2, optimize=True)
     slope = lambda f, d: np.stack([1j * f[:, 0], 1j * f[:, 1], 1j * f[:, 2], d[:, 0], d[:, 1], d[:, 2]], 1)
-    J = c * (1 - np.exp(-0.6 * p * tau / eta)) / (0.6 * p)
+    J = (1 - np.exp(-0.6 * p * tau / eta)) / (0.6 * p)
     D = np.einsum("jt,jat,jap,jct,jcpl,p->tacpl", sh, m[:, [0, 1, 2] * 2], slope(f, d), m[:, [0, 1, 2] * 2], slope(g, e).conj(), J, optimize=True)
     return C, D
 
@@ -45,7 +45,7 @@ def row(i):
     q.W = copy.copy(P.W)
     q.W.G = {s: g[:, i:i + 1] for s, g in P.W.G.items()}
     q.W.lk = P.W.lk[i:i + 1]
-    k, out = P.h.y[i], []
+    k, out = P.h.yr[i], []
     for tau in TAU:
         C, D = partners(P, i, tau)
         F, S = q.trios(C, K0 * (P.p**2 * fade(P.p * tau / k) * P.top)[:, None])
@@ -79,7 +79,7 @@ if __name__ == "__main__":
     P.gspace = P.pressure_partner()
     print(f"{'T2s' if SMOOTH else 'T2'}, net: d {d} step {step} heights {h.N} from {y0} to {h.y[-1]:.1f}; directions {nt} a quarter; partner sizes {len(P.lp)} (step {dp}); ratios of heights {P.nl}; distances {len(P.W.lr)}", flush=True)
     with Pool(2) as pool:
-        rows = pool.map(row, range(h.N), chunksize=2)
+        rows = pool.map(row, range(h.nr), chunksize=2)
     for a, tau in enumerate(TAU):
         F, S, H = (np.stack([r[a][m] for r in rows], 3) for m in range(3))
         X = numbers(P, F, S, H, tau)

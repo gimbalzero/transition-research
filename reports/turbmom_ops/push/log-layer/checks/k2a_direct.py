@@ -102,21 +102,21 @@ if __name__ == "__main__":
     Q, Q6 = frames(T3)
     print(f"net: d {d} step {step} nt {nt} dp {dp} far {far}.  Largest difference over the largest entry of the tensor")
     for eta in (0.05, 1.0, 8.0):
-        i = np.argmin(abs(h.y - eta))
+        i = np.argmin(abs(h.yr - eta))
         res = k2a.row(i)
         for ratio in (0.6, 1.0, 1.7):
             l = np.argmin(abs(P.ratio - ratio))
             for ti, t in ((0, T3[0]), (2, T3[2])):
                 for m, tau in enumerate(TAU):
-                    a, b = direct(h.y[i], P.ratio[l], t, tau, 10), direct(h.y[i], P.ratio[l], t, tau, 14)
+                    a, b = direct(h.yr[i], P.ratio[l], t, tau, 10), direct(h.yr[i], P.ratio[l], t, tau, 14)
                     b0 = b
                     F, S, H = (x[:, :, ti, l] for x in res[m])
-                    F = Q6[ti] @ F @ Q6[ti].T / h.y[i] ** 2
-                    S = Q6[ti] @ S @ Q[ti].T * h.y[i] ** 2
+                    F = Q6[ti] @ F @ Q6[ti].T / h.yr[i] ** 2
+                    S = Q6[ti] @ S @ Q[ti].T * h.yr[i] ** 2
                     at = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]                       # slopes a wave k has, in its frame
                     G = np.einsum("abcd,ai,bj,cm,dn->ijmn", b[2], *[Q[ti]] * 4)
                     b = b[0], b[1], np.array([[G[s + r] for r in at] for s in at])
                     err = lambda x, z: abs(x - z).max() / abs(z).max()
                     e = [err(F, b[0]), 0, err(H, b[2])]
                     c = [err(a[0], b0[0]), err(a[2], b0[2])]
-                    print(f"k y {h.y[i]:7.3f} ratio {P.ratio[l]:.3f} t {t} age {tau}:  gain {e[0]:.1e} h {e[2]:.1e}   (direct, two nets: {c[0]:.0e} {c[1]:.0e})", flush=True)
+                    print(f"k y {h.yr[i]:7.3f} ratio {P.ratio[l]:.3f} t {t} age {tau}:  gain {e[0]:.1e} h {e[2]:.1e}   (direct, two nets: {c[0]:.0e} {c[1]:.0e})", flush=True)
