@@ -48,3 +48,9 @@ RT4x t 9.40  energy 4.1206  share of <uv> 0.628  lowest -2.2e-10 own -9.8e-09  b
 RT4x t 9.50  energy 4.1553  share of <uv> 0.631  lowest -3.3e-10 own -1.0e-08  budget miss of the last full unit 5.2e-06
 RT4x t 9.60  energy 4.1890  share of <uv> 0.634  lowest -4.3e-10 own -1.1e-08  budget miss of the last full unit 5.2e-06
 RT4x t 9.70  energy 4.2213  share of <uv> 0.637  lowest -5.3e-10 own -1.1e-08  budget miss of the last full unit 5.2e-06
+RT4x t 9.80  energy 4.2519  share of <uv> 0.640  lowest -6.1e-10 own -1.1e-08  budget miss of the last full unit 5.2e-06
+RT4x t 9.90  energy 4.2804  share of <uv> 0.643  lowest -6.7e-10 own -1.1e-08  budget miss of the last full unit 5.2e-06
+RT4x t 10.00  energy 4.3066  share of <uv> 0.646  lowest -7.3e-10 own -1.1e-08  budget miss of the last full unit 5.2e-06
+RT4x t 10.10  energy 4.3303  share of <uv> 0.648  lowest -7.7e-10 own -1.1e-08  budget miss of the last full unit -8.2e-06
+RT4x t 10.20  energy 4.3511  share of <uv> 0.651  lowest -8.0e-10 own -1.1e-08  budget miss of the last full unit -8.2e-06
+RT4x t 10.30  energy 4.3689  share of <uv> 0.654  lowest -8.1e-10 own -1.0e-08  budget miss of the last full unit -8.2e-06
