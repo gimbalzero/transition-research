@@ -1,0 +1,5 @@
+step 0.04: ended by ValueError: cannot convert float NaN to integer, at t = 0.360
+step 0.02: reached t = 1, row guard clear; energy 33.1154, energy budget missed by -0.2% of the work, maps without certificate 0
+step 0.01: reached t = 1, row guard clear; energy 33.1795, energy budget missed by -0.0% of the work, maps without certificate 0
+# the finest step, cut off by a time limit above, made again by itself (python tools/v2_bench_step_look.py 0.005)
+step 0.005: reached t = 1, row guard clear; energy 33.2017, energy budget missed by -0.0% of the work, maps without certificate 0

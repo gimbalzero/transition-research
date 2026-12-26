@@ -283,16 +283,21 @@ def memory_rate(rate):
 class Form1c:
     """exact linear motion, fading through pressure, cap.  cap=False: the eighth form"""
     def __init__(self, cap=True, border=1e-6, pool=None):
-        self.cap, self.border, self.pool = cap, border, pool
+        self.cap, self.border, self.pool, self.whole = cap, border, pool, False      # whole: a birth enters the exchange as 1, not as the projector on motions above the border
+
+    def make(self, R):
+        from .v2_bench_cap import Cap
+        return Cap(R, self.border, self.pool)
 
     def __call__(self, ch, Um, R, s, info):
-        from .v2_bench_cap import Cap
         L, A, G = ch.linear(Um), empty(ch), empty(ch)
         J = np.zeros_like(A)
-        cap = Cap(R, self.border, self.pool) if self.cap else None
-        if cap:
-            G = cap.start(G)
+        cap = self.make(R) if self.cap else None
         g = [G]
+        if cap:
+            G = cap.start(G.copy())
+            if not self.whole:
+                g = [G]
         for d in np.diff(s):
             now = A @ R @ herm(A)
             h = ch.fade(J + d / 2 * now)
@@ -593,7 +598,7 @@ class March:
         f = ch.push(R) - ch.nu * ch.mu * self.U
         Uh = self.U + dt / 2 * f
         L = ch.linear(Uh)
-        h = [] if self.off else self.fading(R, self.J) if self.fading else [self.rate * empty(ch)] * self.J
+        h = [] if self.off else self.fading(R, min(self.J, len(self.G) + 1)) if self.fading else [self.rate * empty(ch)] * self.J
         G, old = ([], []) if self.off else (([empty(ch)] + self.G)[:self.J], ([R] + self.old)[:self.J])
         G = [expm(dt * (L - h[j])) @ g for j, g in enumerate(G)]
 

@@ -10,7 +10,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")]
-from b1d_row_guard import Incomplete, RowGuard  # noqa: E402
+from b1d_row_guard import Incomplete, NearRow, RowGuard  # noqa: E402
 from turbmom import v2_bench as B  # noqa: E402
 from turbmom_v2_bench_checks import line, stirring  # noqa: E402
 
@@ -40,7 +40,7 @@ def solve(job):
 
 
 def show(name, o):
-    print("%-44s bulk %.4f  energy %.3f  uu %.3f vv %.3f ww %.3f  largest <uv> %.4f  exchange moves %.3f of the supply  rounds %d  %s; negative averages: %s" % (
+    print("%-44s bulk %.4f  energy %.3f  uu %.3f vv %.3f ww %.3f  largest <uv> %.4f  exchange moves %.3f of the supply  iters %d  %s; negative averages: %s" % (
         name, o["bulk"], o["energy"], *o["parts"], o["uv"], o["moved"], o["n"], "settled" if o["ok"] else "DIDN'T SETTLE (%.0e)" % o["still"], "none" if o["lowest"] > -1e-9 else "%.0e" % o["lowest"]), flush=True)
 
 
@@ -74,6 +74,10 @@ def strength(ex):
         if ok:
             guard.close()
             return q
+        try:                                                              # a refusal is closed too; nothing this strength gave is kept or shown
+            guard.close(dropped="refused strength, nothing it gave is kept")
+        except (Incomplete, NearRow) as x:
+            print("    the guard on closing: %s" % x, flush=True)
 
 
 if __name__ == "__main__":

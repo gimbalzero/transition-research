@@ -1,0 +1,35 @@
+# RT1.csv, RT4.csv and RT4x.csv of this folder; python tools/v2_bench_channel.py RTwindows FOLDER
+RT1 against RT6: missing
+RT4x against RT6: missing
+RT1 against RT4x at t = 2, per cent: energy 0.00, largest <uv> 0.01
+RT1 against RT4x at t = 3, per cent: energy 0.30, largest <uv> 0.51
+RT1 against RT4x at t = 4, per cent: energy 1.80, largest <uv> 2.27
+RT1 against RT4x at t = 5, per cent: energy 0.99, largest <uv> 1.54
+RT1 against RT4x at t = 6, per cent: energy 0.40, largest <uv> 0.26
+RT1 against RT4x at t = 7, per cent: energy 0.69, largest <uv> 0.16
+RT1 against RT4x at t = 8, per cent: energy 1.74, largest <uv> 1.53
+RT1 against RT4x at t = 9, per cent: energy 0.63, largest <uv> 1.60
+RT1 against RT4x at t = 10, per cent: energy -2.36, largest <uv> -0.84
+RT1 against RT4x at t = 11, per cent: energy -2.42, largest <uv> -2.68
+RT1 against RT4x at t = 12, per cent: energy -0.23, largest <uv> -1.38
+RT1 against RT4x at t = 13, per cent: energy -0.26, largest <uv> 0.21
+RT1 against RT4x at t = 14, per cent: energy -1.54, largest <uv> -0.23
+RT1 against RT4x at t = 15, per cent: energy -1.00, largest <uv> -0.77
+RT1 against RT4x at t = 16, per cent: energy 0.09, largest <uv> 0.06
+RT1 against RT4x at t = 17, per cent: energy -0.62, largest <uv> 0.58
+RT1 against RT4x at t = 18, per cent: energy -1.67, largest <uv> -0.06
+RT1 against RT4x at t = 19, per cent: energy -1.23, largest <uv> -0.51
+RT1 against RT4x at t = 20, per cent: energy -0.43, largest <uv> -0.07
+RT1 and RT4x agree up to t = 20
+# python tools/v2_bench_window_slopes.py FOLDER
+RT4x holds RT4's track to t = 5 digit for digit: True
+RT4x over RT1, t = 2 to 5, at any time, per cent: energy at most -1.86 (t = 4.22), largest <uv> -2.65 (t = 4.34); mean -0.90, -1.35
+RT4x over RT1, t = 5 to 10, at any time, per cent: energy at most +2.41 (t = 10.00), largest <uv> -1.90 (t = 8.54); mean -0.55, -0.78
+RT4x over RT1, t = 10 to 20, at any time, per cent: energy at most +3.01 (t = 10.50), largest <uv> +2.76 (t = 11.08); mean +1.07, +0.56
+slopes t = 10 to 20, ln energy and ln <uv> a unit: RT4x +0.0008 -0.0001; RT1 +0.0016 +0.0019; apart 0.0008 0.0020: within 0.01
+RT1, slopes over the ten units that end at t: 11: +0.053 +0.020; 12: +0.022 -0.003; 13: +0.012 -0.015; 14: +0.021 -0.011; 15: +0.028 +0.000; 16: +0.024 +0.005; 17: +0.016 +0.005; 18: +0.008 +0.004; 19: +0.004 +0.002; 20: +0.002 +0.002
+RT1, last 5 units: energy moves 1.4%, <uv> 1.8%; from t = 10 energy 4.21 to 4.34, <uv> 0.640 to 0.657; mean energy 4.302; <uv> least from t = 1: 0.403
+RT4x, slopes over the ten units that end at t: 11: +0.055 +0.022; 12: +0.025 -0.000; 13: +0.015 -0.011; 14: +0.024 -0.008; 15: +0.030 +0.002; 16: +0.026 +0.007; 17: +0.017 +0.006; 18: +0.009 +0.004; 19: +0.003 +0.001; 20: +0.001 -0.000
+RT4x, last 5 units: energy moves 2.5%, <uv> 1.9%; from t = 10 energy 4.28 to 4.41, <uv> 0.644 to 0.666; mean energy 4.348; <uv> least from t = 1: 0.403
+energy at t = 1, 2, 4, 6, 10, 15, 20: RT1 1.61 2.35 4.45 3.38 4.21 4.28 4.34 ; RT4x 1.61 2.35 4.37 3.37 4.31 4.33 4.36
+RT4x averages after t = 1: lowest -1.8e-08 of the largest, -8.9e-08 of their own wave's
