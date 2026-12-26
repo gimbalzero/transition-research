@@ -1,10 +1,10 @@
 # Can a pair-average closure be solved once, far from the wall? (Honorine's team, 26 December 2026)
-**Judged: upheld with limits** (Hedwig, `judge/log_layer_report_audit.md`, on the first version); this is the corrected text. Numbers are screen-grade. **Form 1c was not solved, and no kappa of any closure was computed.**
+**Judged: upheld with limits** (Hedwig, `judge/log_layer_report_audit.md`, on the first version); this is the corrected text, with K2b's return added after the ruling. Numbers are screen-grade. **Form 1c was not solved, and no kappa of any closure was computed.**
 
 **Answer in five lines**
 1. **On paper the problem is closed** for form 1c (two routes, one check, no judge on the pages themselves). Partner sums converge by power counting if the wall puts no force on slips. If a solution exists, kappa² = I in the limit. Convergence over ages, existence and uniqueness are open. We found no proof of impossibility.
 2. **It was not solved.** Checks K2b, K3, K5 and K7 miss, and by our own plan any miss stops the solve.
-3. **Whether the rounds find a steady state with the cap is open.** Switching the cap on also leaves out of the memory nearly half of the motions, those negative or empty; we can't say which of the two makes the search hard. Section 3.
+3. **On one made-up, pushed case the rounds find a state without the cap and not with it** (60 rounds). The cap comes with leaving nearly half of the motions out of the memory, those negative or empty; which of the two makes the search fail is open. Section 3.
 4. **A steady state of 1c, if there is one, might hold memory that does not fade within the ages followed;** near a wall this is open (`ages.md`, `drain.md`, judged with limits).
 5. **Real walls.** A larger wave's slip forgets a no-slip wall only as 1/ln, to first order and under the assumptions of `check.md`. So a kappa from here may differ from a channel's by, among others, an unknown 1/ln term, possibly zero.
 
@@ -22,7 +22,7 @@ Plan frozen by a judge (Octavian) with conditions C1 to C8. Program: Rosalba (`p
 |---|---|---|---|
 | K1 | toy closure with a known answer | holds, two programs | 1e-5 (1%) |
 | K2a | exchange and h at chosen points | holds on one net of 14 (y0 = 0.004, dp = 0.07); not blind, two slips were found by comparing | 0 of 30 miss there, 3 of 30 on the nets meant for the run (1% of the net) |
-| K2b | rounds return to a known state | **not met.** Up to the ruling the return had not been run with the plan's rounds; section 3 | - |
+| K2b | rounds return to a known state | **not met for form 1c:** with the cap no known state was found in 60 rounds. Without the cap the return holds, one push, B = 5; section 3 | without the cap 0.004% in I, 0.002% in energy (1%, 2%) |
 | K3 | a uniform slip does nothing | **misses**, without the cut (with it the test loses its object) | 0.13 to 0.48% on the net K2a needs, up to 0.9% on others (0.1%) |
 | K4 | round field far from the wall | holds with the net's top at 60 and y0 = 0.01 only (at 40 the loss missed, 1.5%). Memory at the line, and it hangs on the test's window: 2.3, 0.95, 0.5% for widths 0.6, 0.75, 0.85. Same hand on both sides | gain, loss, h 0.21%, memory 0.98% (1%) |
 | K5 | energy | **misses.** Frozen line: 1% of the production. We scored 1% of the transfer, because a made-up state isn't steady, without asking the judge; on that line it holds with the cut. Done on T2s's fields, not on r* as C5 asks | of production: with the cut 1.6 to 2.3%, without 55 to 102%. Of the transfer: 0.4 to 0.6%, 12 to 21% |
@@ -37,14 +37,16 @@ Logs in `checks/k2b_*`; rough net (45 to 49 heights, 3 directions).
 2. **The known state was a bad one,** held steady only by a push that takes energy out. Fitzwilliam's channel work had met both faults (`push/fast-sum/cap/three_answers.md`); the coordinator pointed me there.
 3. **The net was a bad one:** at B = 20 averages went negative where my cut and the taper at the net's top act. There the plan's rounds without the cap stood at 1.9 of production after two rounds with one push, and at 5.9, rising, with a stronger one.
 4. **Then, all chosen after seeing misses:** bottom 0.03 to 0.01, cut 0.09 to 0.03, B from 20 to 5 (the run would have had 100), a push that only gives energy.
-   - *Cap off, one push:* 31, 1.4, 0.13, 0.0059 of production in rounds 0 to 3. That isn't "settled" (line 0.5%, five steady rounds), and averages are negative by up to 4.5% of the largest.
-   - *Cap on, same push:* still at 0.6 after about 15 full rounds, swinging less and less (I 1.05 and 1.28 at first, 1.17 and 1.18 at the end). I stopped it there; the plan allows 60. Half steps, six rounds: 0.4 to 1.0.
+   - *Cap off, one push:* settled in 8 rounds (0.007% of production). **From 30% off the rounds came back** in 6: I within 0.004% (line 1%), every energy within 0.002% (line 2%). The push is 19 times the production and only gives energy. The state holds averages negative by up to 4.6% of the largest, so it isn't a possible one.
+   - *Cap on, same push, net and start:* **not settled in the 60 rounds the plan allows.** I alternates, 1.13 and 1.22 at the end; residual 0.5 to 0.8 of production since round 12, no trend. So there was no known state to return to. Half steps, six rounds: 0.4 to 1.0.
    - *A second push, feeding every motion, tried only with the cap:* about 9 with half steps, 4 to 6 with steps of one fifth over 19 rounds, no trend.
 5. **What switches:** in four rounds of one case largely the same motions are dropped every second round (shared space 81 to 85% two rounds back, 66 to 70% one round back). That this drives the swing is a guess.
 
 On the channel, Fitzwilliam and Barnaby do arrive with the cap at a stirred state with well-filled motions.
 
-**The return itself, with the plan's rounds:** started after the ruling, lines written first (`notes.md`, 16:42); not finished when this was written.
+**What this comparison says:** for one made-up push on one rough net at B = 5 the plan's rounds find a state without the cap and don't with it. The cap comes together with leaving out 44 to 46 of 98 motions in each direction, so it doesn't say which of the two is to blame, nor that no state with the cap exists there. Lines were written before the return runs, after earlier misses (`notes.md`, 16:42).
+
+**A breach of the plan.** Through a bug of mine the closure without the cap ran for ten minutes without any push (17:11 in `notes.md`; listed in `settings.md`). The plan forbids that before the checks are met. By the coordinator's decision nothing may be argued from it, and somebody else sets any later solve without a push. Form 1c, with the cap, was never run without one.
 
 ## 4. Found on the way
 - **The cut we tried, on all three legs, pushes on a uniform slip:** at ky = 0.08 by 0.17 to 0.28 of the rate 1/y across the wave, 0.09 to 0.14 along it, in the direction that feeds it (c = 0.09, one state, rough net). By reasoning any factor of height on the wave's own leg does. Without a cut our program leaves 12 to 21% of the transfer over; what grows as the bottom goes down sits above ky 12; cause unknown. The equations themselves conserve energy exactly.

@@ -10,16 +10,17 @@
 
 A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order. So kappa may reach its limit as slowly as that.
 
-**Outcome.** The problem is closed on paper: `HINT` for the whole (two routes, one check). Memory pages: `JUDGED`, sound with limits. Report: `JUDGED`, upheld with limits (`judge/log_layer_report_audit.md`; its wordings bind). **1c was not solved, no kappa was computed:** four of the seven checks set before the solve miss. Whether rounds find a steady state with the cap is open; with one made-up push they came to 0.6% of production without it, with averages slightly negative.
+**Outcome.** The problem is closed on paper: `HINT` for the whole (two routes, one check). Memory pages: `JUDGED`, sound with limits. Report: `JUDGED`, upheld with limits (`judge/log_layer_report_audit.md`; its wordings bind). **1c was not solved, no kappa was computed:** four of the seven checks set before the solve miss. On one made-up, pushed case the rounds find a state without the cap (and return to it from 30% off) and not with it in 60 rounds; whether the cap or the dropping of negative motions does it is open.
 
-**Broke on.** My rounds held gain and loss too, against the plan I had frozen. My known state needed a push that takes energy out. My cut of slow partners pushed on uniform slips. I scored the energy check on another line than the frozen one, and blamed the cap for what our handling of negative motions may do. The judge found the last two.
+**Broke on.** My rounds held gain and loss too, against the plan I had frozen. My known state needed a push that takes energy out. My cut of slow partners pushed on uniform slips. I scored the energy check on another line than the frozen one, and blamed the cap for what our handling of negative motions may do. The judge found the last two. And a push computed while another was still switched on came out as zero: ten minutes of a forbidden solve.
 **Taught.**
 - A made-up steady state is only as good as its push. Look at the push's sign first; if it takes out what it gave, choose another state.
 - When averages go negative, look where. Ours did so first where the net was known to be wrong; a better net made it less, not nothing.
 - Test a cut on what must cost nothing, not only on energy.
 - Before saying "it is A", check that nothing else was switched on together with A.
 - Reread the frozen plan before writing the solver, and its lines before writing the table.
-- Look at a swing's size over the rounds before stopping it: ours was dying.
+- Follow a swing as long as the plan allows before giving it a word: ours shrank for 15 rounds and then stayed.
+- Let a script refuse what the plan forbids. Ours printed the zero push and ran on.
 - When two programs differ, give one step's input as a formula and compare that step alone. It took an hour and cleared three steps; the gap itself stayed.
 - Two programs that agree after slips were found by comparing them are no blind agreement. Say so.
 - A colleague's page had two of our faults already. Read the neighbours first.
