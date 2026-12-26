@@ -1,6 +1,7 @@
 """K7: h, A and G of a made-up state marched together with the cap (../made_up.md, T3).  This is not form 1c solved: the averages are given and stay.
 usage: k7.py d step y0 y1 nt dp far fine age-step steps strength [border]"""
 import os
+import resource
 import sys
 import time
 
@@ -55,7 +56,7 @@ if __name__ == "__main__":
     h = Heights(y0, y1, d, step)
     P, Po = (Pairs(h, nt, dp=dp, far=far, fine=fine, plow=h.yr[0], tout=o) for o in (None, T3))
     # partners p > k are older on their own shell: their ages reach p / k times 2; what is asked ends at 2
-    ages, clock = Ages(y0, da, LAST * 8), Ages(0.05, da, LAST * 8 / y0)
+    ages, clock = Ages(y0, da, LAST * 4), Ages(0.05, da, LAST * 4 / y0)
     X, Xo = Exchange(P, ages, clock, CUT, 2, workers=WORK), Exchange(Po, ages, clock, CUT, 2, workers=WORK)
     R, Ro = state(h, P.tin, strength), state(h, T3, strength)
     say(f"net: d {d} step {step} heights {h.N} from {y0} to {y1}; directions {nt}; partner sizes {len(P.lp)}; ratios {P.nl}; ages {len(ages.s)} to {ages.s[-1]:.1f}; clock {len(clock.s)}; steps {steps}; strength {strength}; border {border}; smallest over largest eigenvalue of r {min(np.linalg.eigvalsh(r)[0]/np.linalg.eigvalsh(r)[-1] for r in Ro):.1e}")
@@ -92,3 +93,4 @@ if __name__ == "__main__":
         for q, t in enumerate(T3):
             m = f[q].conj().T @ (Y[q] + herm(Y[q])) @ f[q]
             say(f"Y + Y^H, cap {'on' if cap else 'off'}, t {t}: " + " ".join(f"<{names[i]}> {m[i, i].real:.5f}" for i in range(4)))
+    say(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.1f} GB")
