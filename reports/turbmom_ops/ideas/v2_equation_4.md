@@ -48,3 +48,5 @@ Spin alone doesn't slow the exchange in a round state; the exchange isn't weaken
 5. The violated spin demand in rotating channels (12 rows).
 6. Rough walls and supersonic heat flux (20 rows): not contained.
 7. Cost.
+
+**Note, 2026-12-26.** The test swirl "mode 4 + half mode 5" has a free relative sign. With the other sign the change from 80 to 160 modes is 2.3% instead of 6.4%: missed either way. The sign is now fixed in the script; the word hangs on that choice (`nightly_drift.md`).
