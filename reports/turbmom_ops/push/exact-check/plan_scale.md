@@ -1,48 +1,46 @@
-# Plan: two older forms on the flow in box D, as a diagnosis (Aurelio, 26 December 2026)
-> **DRAFT for a gate. Nothing here has been run or programmed.** Asked for by the coordinator after the words for D were read. So this plan has seen `logs/D_word.log`, table included; it can't be blind, and says so beside every number.
+# Plan: form 1c without its cut on the flow in box D, a diagnosis (Aurelio, 26 December 2026)
+> **Judge: N GO WITH CONDITIONS, K STOP** (Ermengard, `judge/push_box_D_diagnosis_gate.md`, decfd5e on the coordinator's branch, on commit 6c09f6d6). The conditions stand below word for word and replace what stood here. The draft with the older closure is in the history at 6c09f6d6; that closure is struck.
 
-**Questions.**
-1. *The cap's share.* How do r and d of form 1c on D change when its cap is left out? (Audit, finding 4: not known.)
-2. *A scale.* What do r and d come to for a well-known older closure, given the same U, R and waves? Without that nobody can say how bad d = 0.5 is.
+**Diagnosis, planned after form 1c's words on D were read.** The plan has seen `logs/D_word.log`, table included. Nothing here is blind, a prediction or a test.
 
-**What it can't be.** It chooses, ranks, repairs and supports nothing. The terms of the data (`truth-library/howto.md`) say "never pick or rank rival forms", and C4 says the table "ranks no form". Two forms side by side invite a ranking by eye. **The gate should decide first whether question 2 can be asked at all under these terms;** question 1 stands without it.
+**Question.** How do r and d of form 1c on the flow in D change when its cut is left out?
 
-## The two forms, both older than D's table
-| Name | Memory G (all else as in form 1c: same births F, S, same partner sum, same R and U) | Where from |
+**The form N.** Form 1c's step with the least change M replaced by 1; the projection on motions above the border stays at the start and after every age; all else as in form 1c.
+
+**When this page is pushed, N hasn't met D.** Run on made-up averages only.
+
+## What runs
+| Part | What | State |
 |---|---|---|
-| N: 1c without its cap | dG/dtau = (L - h) G, no cut. The projection on the motions above the border (1e-6) stays, so only the cut goes | `Form1c(cap=False)`, the "eighth form", in the bench since 610d588; run N of `push/bench/plan.md` |
-| K: direct interaction (Kraichnan 1959) | dG/dtau = L G + int_0^tau S(r) G(tau - r) dr, G(0) = 1; S(r) is the partner sum of G itself. No number in it, no pressure fading, no cut. Two-time averages taken as G R | `first_principles/DERIV_CHANNEL_CLOSURE.md`, section 5.1 |
+| Form and print program | `tools/exact_check_uncut.py`; the order of runs in `tools/exact_check_uncut_chain.sh`. Nothing in `tools/exact_check.py` or `src/turbmom/exact_check.py` is changed, so form 1c's path gives the same bits | committed with this page |
+| Known answers (N2) | `validation/turbmom_exact_check_uncut.py` and `.log`: against class `Uncut` 1e-10; energy at each age 1e-10; second program "without step M" 1% | hold |
+| Print program on made-up numbers (N4) | `tests/test_exact_check_uncut.py`: a known change of -0.2 is found; a small one with noise reads "less than"; each reason for "no answer" is caught; a changed file or a failed E1 to E3 stops it; stop and resume give the same bits | pass |
+| The ten runs on D (N3) | once, in `runs/exact/Duncut`, after box C's chain has ended | not run |
 
-K is known to fade small swirls too fast when large ones carry them (section 5.2 there). It is taken because it is old, published and has no number to put in, not because it is good. Taking the two-time average as G R is a simplification: the full closure has its own equation for it. So K is "direct interaction with G R", never "Kraichnan's closure".
+**Readings of the text, fixed now.**
+- N3: the block sums are linked, not copied. Before the runs and again before printing, every file of `runs/exact/Dsums` is checked whole against `logs/D_sums.sha256`.
+- N5: counted on the motions above the border, as the cap counts, after the projection.
+- N6: `ages` is compared with `main`, the other three with `ages`, as in C2. A question gets one sentence for r and one for d.
+- N7: E1 to E3 don't depend on the form; they, E6 and the wobble are read from `logs/D_word.log`, made from the same sums. The energy made is taken at its worst over all ten runs. The whole matrix is printed without a sentence.
+- If the runs can't end by 27 December, 08:30 UTC, they aren't finished or read, and that is said (the coordinator).
 
-## What runs (D only, sums as they are)
-| Step | What | Guess of the cost here |
-|---|---|---|
-| T1 | Program both as options; the present path stays bit-identical. The known answers below | half a day's writing, minutes to run |
-| T2 | N and K as `main`, then `ages`, `left0` to `left4`, `modes`, with the settings of C2 in `plan.md`; border runs for N only | not timed for K; N less than form 1c's 1.2 h |
-| T3 | The same measures by the same program `word`, printed as "diagnosis", without a word | 2 min |
+## The gate's conditions, word for word (binding; pushed in the plan before N meets D)
+- **N1** K goes everywhere: question 2, its row, checks, outcome, expectation.
+- **N2** "N is form 1c's step with the least change M replaced by 1; the projection on motions above the border stays at the start and after every age; all else as in form 1c (class `Uncut`)." The names "eighth form", "run N of the bench" and `cap=False` go. Known answers, in double precision on the made-up net: the option against `Uncut` 1e-10; energy at each age 1e-10; the second program's "without step M" 1%. The option-off path gives the same bits.
+- **N3** Runs: `main`, `ages`, `border5`, `border7`, `modes`, `left0` to `left4`, settings of C2, in a folder of their own; 1c's files stay untouched, their hashes and those of the sums are shown to equal the logs.
+- **N4** A print program without words and without the table by class, committed and tried on made-up numbers first. It prints N's r and d, the change N minus 1c, intervals, checks, and N5's numbers.
+- **N5** Per age: in how many of the 966 blocks G R G^H exceeds R (by 1e-9, as the cap counts), and the largest excess. Nothing is repaired.
+- **N6** Change: r and d each apart, per question, `main` minus `main`. Half interval = 2.776 x leave-out error of the five differences (coarse ages) + C1's shift of the difference + the sum of the sizes by which the four S4 runs move the difference. "Seen" if the change exceeds it. "Smaller than" = size of the change + half interval.
+- **N7** No answer for a question if E1 to E3 fail there, if N's last three ages give d above 0.01, if anything isn't finite, or if an S4 run moves N's r or d by more than 0.02. No answer for all if the energy made exceeds 1e-4. No second try with other settings.
+- **N8** One run, reported whatever comes. No decision to keep, drop or alter the cap, in any form or by anyone, cites it; it doesn't stand beside the bench's run N. Form 1c's words stay.
 
-**Known answers first, on made-up averages.**
-- K's equation for one motion with S(r) = -s² G(r) and L = 0: G = J1(2 s tau)/(s tau), to 1e-3 on the ages used.
-- Both forms make no energy (1e-10 at each age). N in the new stepper against the bench's own `cap=False` (1e-10). K against a second program on the small net of `second_code.md` (1%).
+## The gate's sentences, word for word
+Beside each: the labels F-c and R4, E6, the wobble, "Diagnosis, planned after form 1c's words on D were read", and "N's two-time averages are impossible in .. of 966 blocks at the first age."
 
-If one misses, that form isn't run on D.
-
-## What is printed, and how it may be read
-For each form against the exact side, never against each other: r, d, intervals as in `plan.md`, for Q1 to Q3 and the whole matrix. No table by class: it would invite repairs. For N also the change of r and d from form 1c with a paired interval from the same left-out fifths.
-
-| Outcome | Reading allowed |
+| Outcome | Allowed |
 |---|---|
-| N's change is inside its interval and the numerics | "In the flow in D the cap's share in r and d isn't seen; it is smaller than .." |
-| N's change is outside | "In the flow in D leaving the cap out changes r by .. and d by .. ." Not: better, worse, needed or not needed; nor that the cap causes the miss |
-| N or K doesn't settle with age, or a check E1 to E5 of `plan.md` fails | "no answer for this form"; nothing about the others |
-| K's r and d | "With the same averages, direct interaction with G R gives r = .., d = .. in the flow in D." Not: a pass line, a ranking, or a reason to keep or drop a form |
+| Not seen | "In the flow in D, leaving out form 1c's cut changes r (d) on [question] by less than .. ." |
+| Seen | "In the flow in D, leaving out form 1c's cut changes r (d) on [question] by .. +- .. . This doesn't choose between having the cut and not having it." |
+| No answer | "No answer for N on [question], because [check]." |
 
-**Expectation, written now.** N: d on Q1 and Q2 changes by less than 0.1, either sign; about one chance in three that N doesn't settle with age. K: I have no expectation I would defend, except that it misses Q2 by the lines of `plan.md`.
-
-**Bound in every case.** Labels F-c and R4 beside each number; no form changed or proposed after this can use D as a test; C isn't used; no line of `plan.md` moves; form 1c's words stay as they are.
-
-## For the judge
-- Does question 2 fit the terms of the data at all? If not, strike K.
-- Is "each form against the exact side only" enough to keep it from ranking?
-- Is K a fair scale with its two-time average taken as G R?
+**Forbidden:** better, worse, closer, improves, passes, misses, not shown wrong (of N); "the cap is (isn't) to blame", "causes", "explains .. % of the miss", "isn't needed", "is harmless"; support for anything; "predicted" or "confirmed"; a sum over questions; anything without "the flow in D"; how bad or good d = 0.5 is.
