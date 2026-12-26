@@ -1,3 +1,3 @@
-How far: plan frozen (Matthias); C1 to C4 and E6 stand in the plan and the program, with a test from snapshots to words. S1 (box D again) runs since 26 December 06:01 UTC. K1 to K5 hold (Benedetta's second program agrees within 1%). No simulated average read.
-Expected: S1 done about 08:00 UTC; averages after Bertrand's marks (about 11:30), first words about 17:30 UTC, box C into the night.
-Odd: the fading formula in `push/bench/bench.md` (E3) must read g at k-p, not k+p; the bench's program has it right. Also: what feeds <uv> settles slowly with the number of modes (2 to 3% in the made-up case of K5); on true averages both sides use the same modes, and the 64-mode run tests it.
+How far: plan frozen; K1 to K5 hold (Benedetta's second program agrees within 1%). S1, box D again, ended 26 December about 07:05 UTC: t = 310, 1240 snapshots, 60 in every block, sha256 of all in order 3ecfb82512ed71f8; not averaged, no flow number read. Made at commit 7694e8d with the command in `tools/chdns_queue.sh`. It lives on this machine only.
+Expected: S2 to S5 (`tools/exact_check_chain.sh`) start when Bertrand's marks have passed (now about 13:10 UTC) and take about 2.5 hours; first words about 16:00 UTC, box C into the night.
+Odd: what feeds <uv> settles slowly with the number of modes (2 to 3% in the made-up case of K5); the 64-mode run tests it on true averages.
