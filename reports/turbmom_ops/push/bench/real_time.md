@@ -44,3 +44,26 @@ All screen-grade: one net, one box, one program. Nothing on friction, version 1 
 ## 5. Why this and not following a stirred channel down
 **(a) first,** for three reasons: its answer means something whatever it is, a search's silence doesn't; the program exists and is checked in part; the cost is known. **(b)** needs a Newton program for the coupled equations with a cap that has kinks, and a stirred state on this net: neither exists here. If RT1 lives, its last state is a better start for Newton than any stirred one. If RT1 dies, (b) is the next step: it can find a state that real time leaves.
 **Open to the judge:** is a step of 0.02 fair near the wall, where shear times step is about 3 (the linear motion is exact there, the exchange isn't); is the window of 1.5 units long enough untested; are 5% and 20% sound.
+
+---
+*Sections 6 and 7 were added at 07:50 UTC, after ed186790 had gone to the judge. Lines, runs and equation are unchanged.*
+## 6. One command per run, one machine each
+From the root of a clean checkout of `claude/push-bench` (packages of `requirements-turbmom.txt`, a C++ compiler), with X = RT1, RT2 or RT3:
+
+    export OPENBLAS_NUM_THREADS=1; mkdir -p ~/bench_states reports/turbmom_ops/push/bench/run_logs
+    python tools/v2_bench_channel.py RTcheck /tmp/rtcheck                  # first, 15 s: must end with "energy 18.97781947"
+    tools/run_resumable.sh ~/bench_states/X reports/turbmom_ops/push/bench/run_logs/X.log "$HOME/bench_states/X.state" -- python tools/v2_bench_channel.py X ~/bench_states
+
+- **The same command again** after a stop goes on from the last step. State saved after every step, about 250 MB (500 for RT2). Tried from a clean checkout on the stirred first user: killed at step 4 of 10 and resumed, end state and output bit-identical. Between machines of another kind the last digits may differ.
+- **Every 30 minutes** copy `~/bench_states/X.csv` to `run_logs/` and push it with the log: time, energy, largest <uv>, lowest averages, nothing closed. Not `runs/`: git ignores that name.
+- **Never pushed or opened:** `X.state` (it holds the mean flow; hash and size only) and `X_guard.closed`.
+- **At the end,** with RT1.csv and RT2.csv in one folder: `python tools/v2_bench_channel.py RTcompare FOLDER` gives the 5% line and the two lowest averages of section 3.
+- All three may run at once; none needs another's state.
+
+## 7. A control: my view
+**Yes for "died", and before that word is used for more than this net.** With 7 x 7 waves the exact equations might not keep swirls alive either. Then "died" says something about the net, not about form 1c.
+- *C-exact:* the exact equations on the same waves, box, modes, viscosity and driving, several draws from random fields with the start's averages, over 20 units. If they die in most draws, "died" is read as "no answer". If they live, "died" stands against form 1c on this net.
+- *For "lives" it decides less.* If exact motion dies here and form 1c lives, that is a finding about form 1c on this net; if both live, "lives" says no more than before. Only the word is compared, "lives" or "dies", never energy, stress or friction.
+- *C-dead:* a control that must die, so that "lives" can fail: the same program with the exchange off, from the same start. The linear motion can't keep swirls alive on a mean flow that is stable to them. Minutes to an hour, on any of the machines.
+- **Both sides can be made without the other's answer.** Whoever runs C-exact should not see RT1's word first. Program: Bertrand's channel cut to these waves is the natural one, theirs to judge; mine doesn't follow single draws.
+- *Not a reason to wait:* RT1 to RT3 are worth starting now, with the words limited as above until C-exact is in.

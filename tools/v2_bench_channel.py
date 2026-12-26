@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 RT2 RT3 (real_time.md) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 RT2 RT3 RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -76,7 +76,7 @@ def real(name, folder, Re=150.0):
             print("WORD W: %s  (the two energies differ by %.2f%% at the start, %.2f%% at the end)" % ("lasts for 3 units" if now < was and near else "doesn't last" if now > was else "no answer", 100 * was / base, 100 * now / base))
 
 
-REAL = {"RT1": (6.0, 0.02, 20.0), "RT2": (6.0, 0.01, 3.0), "RT3": (1.0, 0.02, 10.0)}     # start energy, step, end
+REAL = {"RTcheck": (60.0, 0.04, 0.4), "RT1": (6.0, 0.02, 20.0), "RT2": (6.0, 0.01, 3.0), "RT3": (1.0, 0.02, 10.0)}     # start energy, step, end
 
 
 def real_word(q, end, leaks, bad):
@@ -121,13 +121,21 @@ def real_time(name, folder, Re=150.0):
     energy, dt, end = REAL[name]
     pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
     list(pool.map(abs, range(8)))
-    closed, path, ch = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", channel("A", Re)
+    closed, path, Q, window = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", 0, 1.5
+    if name == "RTcheck":                                                # stirred, Re_tau 20: the machine and the program, not the channel
+        sys.path.insert(0, str(ROOT / "validation"))
+        from turbmom_v2_bench_checks import stirring
+        Re, window = 20.0, 0.4
+        ch = channel("test", Re)
+        Q = stirring(ch, 2.5)
+    else:
+        ch = channel("A", Re)
     st = None
     if path.exists():
         with open(path, "rb") as f:
             st = pickle.load(f)
         print("resumed at t = %.2f" % st["t"], flush=True)
-    r = Go.RealTime(ch, *Go.start(ch, energy), dt, 1.5, pool=pool, st=st)
+    r = Go.RealTime(ch, *Go.start(ch, energy), dt, window, pool=pool, Q=Q, st=st)
     one = int(round(1 / dt))
     guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
     with guard.solve("plane", Re_tau=Re) as s:
@@ -143,6 +151,7 @@ def real_time(name, folder, Re=150.0):
             with open(path.with_suffix(".new"), "wb") as f:
                 pickle.dump(r.state(), f)
             os.replace(path.with_suffix(".new"), path)
+            write_open(folder / f"{name}.csv", r.track)
         try:
             s.result(Re_tau=Re, Re_b=Re * r.track[-1][1])
         except Exception as x:
@@ -152,12 +161,26 @@ def real_time(name, folder, Re=150.0):
     guard.close()
     q = np.array(r.track, float)
     print("row guard: clear\nWORD %s: %s  at t = %.2f; lowest average %.1e, of its own wave %.1e; budget miss by unit, per cent: %s" % (name, word, q[-1, 0], q[:, 4].min(), q[:, 5].min(), " ".join("%.2f" % (100 * x) for x in leaks)))
-    np.save(folder / f"{name}_track.npy", q)
-    if name == "RT2" and (folder / "RT1_track.npy").exists():
-        p = np.load(folder / "RT1_track.npy")
-        for t in (1, 2, 3):
-            a, b = p[int(round(t / 0.02))], q[int(round(t / dt))]
-            print("half step against full at t = %d, per cent: energy %.2f, largest <uv> %.2f" % (t, 100 * (b[2] / a[2] - 1), 100 * (b[3] / a[3] - 1)))
+    print("end state: energy %.17g, sha256 of R %s" % (r.track[-1][2], hashlib.sha256(r.m.R.tobytes()).hexdigest()))
+
+
+def write_open(path, track):
+    """what may be shown of a track: time, energy, largest <uv>, lowest averages.  No bulk velocity"""
+    np.savetxt(path, np.array(track, float)[:, [0, 2, 3, 4, 5]], delimiter=",", header="t,energy,largest_uv,lowest,lowest_own", comments="", fmt="%.10g")
+
+
+def real_compare(folder):
+    """RT2 against RT1 at t = 1, 2, 3 and their lowest averages over the same time (real_time.md, section 3)"""
+    p, q = (np.loadtxt(Path(folder) / f"{n}.csv", delimiter=",", skiprows=1) for n in ("RT1", "RT2"))
+    worst = 0.0
+    for t in (1, 2, 3):
+        a, b = (x[np.argmin(np.abs(x[:, 0] - t))] for x in (p, q))
+        d = [100 * (b[k] / a[k] - 1) for k in (1, 2)]
+        worst = max(worst, *map(abs, d))
+        print("half step against full at t = %d, per cent: energy %.2f, largest <uv> %.2f" % (t, *d))
+    print("RT1 and RT3 %s (line 5%%)" % ("count" if worst <= 5 else "DON'T COUNT"))
+    for k, what in ((3, "over the largest"), (4, "over its own wave")):
+        print("lowest average for 1 < t <= 3, %s: step 0.02 %.1e, step 0.01 %.1e" % (what, *(x[(x[:, 0] > 1) & (x[:, 0] <= 3 + 1e-9), k].min() for x in (p, q))))
 
 
 def arrival(name, folder, Re=150.0):
@@ -267,4 +290,6 @@ def main(name, folder, Re=150.0):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "RTcompare":
+        sys.exit(real_compare(sys.argv[2]))
     (real if sys.argv[1] in ("W+", "W-") else real_time if sys.argv[1] in REAL else arrival if sys.argv[1].startswith("V-") else main)(sys.argv[1], sys.argv[2])
