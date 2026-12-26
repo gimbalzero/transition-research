@@ -1,0 +1,5 @@
+$ python check_slip.py
+weak field: energy 1.5e-15 of V's
+at lag 0.36: answer 0.967, average V in 0.879, V(X) out 0.977; theory's single 0.966
+average with V in, draw by draw: [-0.794  1.057  3.02   1.051  0.507  0.41 ]
+product answer x average^2, V in: 0.747

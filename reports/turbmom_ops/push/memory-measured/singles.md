@@ -22,7 +22,7 @@ Trio rows in these logs are void (`correction.md`).
 ## 2. Could the difference be made by the method?
 | Doubt | What there is |
 |---|---|
-| Carrying by large swirls counted as forgetting | `check_singles.py`: @SING@ |
+| Carrying by large swirls counted as forgetting | `check_singles.py`: in one steady large flow, lines pushed before the run, 10 draws: f of answer and average 0.92 to 1.06 at all four sizes, ln of their ratio at most 0.03; all 12 lines hold. Limit: there both obey the same linear equation, so it shows that the two readings are alike and free of carrying, not what a swirl's own history adds in turbulence. It also bends f by up to 8%, at the smallest waves |
 | Finite window | Lengths stop where the theory's curve is at 5%, inside the window at waves above 8. Below, the theory still has 11% (5 to 8) and 26% (2.5 to 5) left at the end of the window in set 1: those rows are lengths up to the end of the window. The averages go below zero inside it (to -0.06 at 8 to 12.7, -0.08 from 16, in set 1), and the length counts that as shortness |
 | Finite number of runs | 120, 80 and 40 windows; the difference keeps its sign and size in all three sets |
 | Particle grid of N/2 points | waves only below N/4; set 3 has the finer grid |
@@ -36,7 +36,8 @@ So answer and average differ in both frames, in opposite directions. **A guess, 
 A fault in the reading of the average would look much the same.
 
 ## 4. My own slip
-I first took the line "three, moving frame" of `check_carry.log` as support for the single curves. It isn't: 0.747 at the last lag, the theory 0.902. `check_singles.py` was written because of it.
+I first took the line "three, moving frame" of `check_carry.log` as support for the single curves. It isn't: 0.747 at the last lag, the theory 0.902. `check_singles.py` was written because of it, and `check_slip.py` found the cause afterwards: the average there still held the large flow, with the weak field at 1e-15 of its energy. Single draws give -0.8 to 3.0; with the large flow taken out the average is 0.977, the theory 0.966. So it was noise.
+In turbulence the large swirls are left in as well; there the scatter they bring is in the intervals.
 
 ## 5. What would follow for a theory that uses one curve for both
 In this box no single curve fits both, at any size read. A theory with one curve must be wrong for at least one of the two uses. Which use matters more for the transfer of energy or momentum isn't measured here.
