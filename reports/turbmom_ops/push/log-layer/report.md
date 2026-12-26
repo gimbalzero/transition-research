@@ -4,7 +4,7 @@ Draft, unjudged as a whole; which parts are judged is said below. Everything num
 **Answer in five lines**
 1. **On paper, yes, as a problem:** for form 1c the layer where height is the only size is closed, partner sums converge by counting, and the slope would come out as kappa² = I, a pure number, at a cost without speed in it. Existence of a solution is not shown. We found no proof that it is impossible.
 2. **In practice, not yet.** The checks set before the solve are not all met, so by our own plan it was not started. The one that stopped us is K2b: with the cap, the rounds don't settle on a made-up steady state.
-3. **What stands in the way is the cap, as far as we can see.** Without it the same rounds bring the residual to 0.6% of production in three rounds; with it they swing or level off, near 0.4 to 1 of production for one made-up state and near 9 for another. (A third state was tried with faulty rounds only.)
+3. **What stands in the way is the cap, as far as we can see.** Without it the same rounds bring the residual to 0.6% of production in three rounds; with it they swing or level off, near 0.4 to 1 of production for one made-up state and near 4 to 9 for another. (A third state was tried with faulty rounds only.)
 4. **A steady state of 1c, if there is one, may hold memory that never fades.** The cap can keep alive what would fade without it; near a wall this is open (judged, with limits).
 5. **Real walls:** a no-slip wall is forgotten only as 1/ln of the distance. So even a clean kappa from here may differ from the slope of a channel at a given speed by an unknown term in 1/ln, possibly zero.
 
@@ -35,7 +35,7 @@ In order, all logs in `checks/k2b_*`, all on a rough net (45 to 49 heights, 3 di
 1. **My first rounds departed from the frozen plan:** they held gain and loss as well as the memory. Most of these runs also had the cap off. They missed, cap on or off.
 2. **The known state was a bad one:** held steady only by a push that takes energy out. Fitzwilliam's channel work had met the same two faults (`push/fast-sum/cap/three_answers.md`); the coordinator pointed me there.
 3. **The net was a bad one:** averages went negative where my cut and the taper at the net's top act.
-4. **With the plan's rounds, a push that gives energy, a deeper net and B = 5:** cap off 31, 1.4, 0.13, 0.006 of production in rounds 0 to 3. Cap on: a swing between I = 1.05 and 1.29 from two ways in. Half steps end the swing, not the wandering (0.4 to 1.0). A push that feeds every motion: 211 down to 9, then level.
+4. **With the plan's rounds, a push that gives energy, a deeper net and B = 5:** cap off 31, 1.4, 0.13, 0.006 of production in rounds 0 to 3. Cap on: a swing between I = 1.05 and 1.29 from two ways in. Half steps end the swing, not the wandering (0.4 to 1.0). A push that feeds every motion: 211 down to 9, then level; with steps of one fifth 4 to 5.6 over 14 rounds, no trend.
 **Where it swings** (`checks/swing.log`, four rounds): the same motions switch every second round. Those clearly negative in one round lose their memory, and so their loss; in the next they are positive and keep it; then they are negative again. 44 to 46 of 98 motions in each direction are left out at a time. *Likely, not shown:* this jump at the border drives the swing, not the cap's bend itself.
 On the channel Fitzwilliam and Barnaby do arrive with the cap at a stirred state with well-filled motions. So this is not "the cap has no steady state".
 
