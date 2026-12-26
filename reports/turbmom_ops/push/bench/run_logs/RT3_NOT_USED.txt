@@ -1,0 +1,1 @@
+RT3.log and RT3.csv are not used and not to be quoted: the row guard stopped or refused the run, and it has no word (real_time.md, section 1). They stay only because removing them wouldn't unmake history.

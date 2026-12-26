@@ -35,6 +35,10 @@ Every sentence on times past RT2's end adds 'at step 0.02 only'; a 'died' after 
 Over 5% in energy or largest <uv> in RT2, or RT2 short of t = 3: RT1 and RT3 didn't count; in RT4 or RT5: "depends on the window" or "on the border", nothing said of form 1c. Every sentence on times past RT2's end adds "at step 0.02 only". Each run has 3 GB free disk.
 Times, with the right cap, on A1's net: 7 s a step with 6 ages, 12 s with 25, growing by about 0.2 s an age, so about 22 s with 75 (extrapolated). RT1 about 6 h, RT2 to t = 8 about 8 h (t = 3: about 2), RT4 2 h, RT5 1.5 h, RT3 3 h, Cdead minutes. A run that can't end by 27 December 07:30 UTC is saved and called "not finished".
 
+**The row guard comes first (Ada's rule, 26 December 12:33 UTC, before RT1's end; for RT1, RT2, RT4x and RT6 alike).** A run whose log lacks "row guard: clear" or its WORD line has the word "no answer", whatever its csv shows. Its state is dropped and nobody carries it on. These two lines are looked for before anything else of a run is read, its csv included; the exit code isn't enough.
+**RT3: row guard stopped or refused; no word; nothing of it is used.** Its guard file stays closed to everybody, since even the kind of refusal would tell something about the bulk velocity. No repeat, no other start in its place. Its log and csv stay in `run_logs/`, marked "not used", and nobody quotes them.
+*What I had seen:* at 12:32 UTC, before I came to the guard line, I read RT3's log, csv and memory figures. So I am not blind to them when I read RT1. RT1's reading goes by the frozen tables of this page only.
+
 ## 2. Shown before any run, on the stirred first user only
 3 x 3 waves, 12 modes, Re_tau 20, energy 60 without a past, to t = 0.4; `validation/turbmom_v2_bench_real_time.log`.
 | Step; border | 0.04; 1e-6 | 0.02; 1e-6 | 0.01; 1e-6 | 0.04; 1e-8 | 0.02; 1e-8 | 0.01; 1e-8 |

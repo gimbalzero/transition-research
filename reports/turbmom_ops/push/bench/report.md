@@ -46,7 +46,7 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 | Run | State | Word |
 |---|---|---|
 | Cdead, exchange off, to t = 20; to t = 30 | read | "no answer"; "died" at t = 22.08 |
-| RT3, weak start, to t = 10 | program ended 11:38 UTC, 26 December; **not cleared by the row guard** | not used; with the coordinator |
+| RT3, weak start, to t = 10 | **row guard stopped or refused; no word; nothing of it is used** | none |
 | RT1, RT2, RT4, RT5 | on other machines | not read |
 | RT6 (nothing dropped), RT4x (window 3, to t = 20) | RT6 started 10:12 UTC; RT4x follows RT4 | not read |
 | C-exact, the exact equations on the same waves | Cressida's | not known here |
@@ -59,11 +59,12 @@ What may be said of "form 1c" and what only of "form 1c with its memory cut" fol
 A3, A4a to c, B1, B2, W and R (lower Re_tau) of [plan.md](plan.md): they need a settled A1. E1 to E3 of [amendment_ratio.md](amendment_ratio.md) (form 1c on waves spaced by ratio): held, for the same reason. RT1x: only if RT1's word is "no answer".
 
 ## What it cost
-One evaluation of 1c in a search: about 10 s (28 modes, 7 x 7 waves). One step in real time: 7 s with few ages, about 24 s with 75; RT3's 500 steps took 3 h 13 min on four cores.
+One evaluation of 1c in a search: about 10 s (28 modes, 7 x 7 waves). One step in real time: 7 s with few ages, about 24 s with 75.
 
 ## Slips of mine
 - **Row guard.** It refused the stirred test at Re_tau 20; I then passed it Re_tau and Re_b apart, for seven solves, and about fifteen tuning solves had never asked it. All are void and deleted; the test was chosen anew by a rule written first.
 - The first real-time program capped with the present R in place of the R at birth, and counted the first birth twice. The judge found both before any run on the channel.
+- I read RT3's log, csv and memory figures before I came to its last lines, where the row guard had not cleared it, and had told the coordinator it ended normally. So I knew them when I read RT1.
 - "Possible steps" was run once (V-A1) before a judge found that it makes energy.
 - I called a momentum line impossible on 28 modes; that was overstated. I also said a log was pushed when git was ignoring its folder.
 
