@@ -1,0 +1,7 @@
+net 0.24 1.2 0.03 20 3 0.14 0.2 0.35 8 20 1 1 0.3 40 1 1: heights 45, partner sizes 66, ratios 98, ages 19, clock 28   [0 s]
+round 0: I 1.963497 energy 57.47966 | off E1: 1.48e+01 of production, 4.76e-01 of a wave's gain, sum +1.0e+00 | lowest/largest R 1.5e-12, left at last age 2.4e-08, taken by cap 0.049, uncertified 0, h off 9.5e-04 | 155s 13s 10s   [179 s]
+  linear system solved only to 1.1e-05   [182 s]
+round 1: I 1.620446 energy 57.82601 | off E1: 1.00e+02 of production, 4.50e-01 of a wave's gain, sum +9.8e+01 | lowest/largest R -4.6e-01, left at last age 1.6e-09, taken by cap 0.028, uncertified 0, h off 9.6e-03 | 32s 5s 8s   [228 s]
+  linear system solved only to 3.7e-05   [231 s]
+round 2: I 1.318949 energy 86.15993 | off E1: 4.92e+02 of production, 9.13e+00 of a wave's gain, sum +4.5e+02 | lowest/largest R -4.9e-01, left at last age 2.2e-11, taken by cap 0.035, uncertified 0, h off 3.6e-01 | 31s 8s 10s   [280 s]
+  linear system solved only to 2.1e-02   [284 s]

@@ -1,3 +1,5 @@
 net: d 0.14 step 0.7 heights 101 from 0.01 to 30.0; directions 6; partner sizes 106; ratios 220; ages 26 to 9.0; clock 36; steps 2; strength 1.0; border 1e-07; smallest over largest eigenvalue of r 3.1e-17   [1 s]
 h, repetition 1: off its own equation by 1.0e+00   [122 s]
 h, repetition 2: off its own equation by 4.3e+00   [228 s]
+h, repetition 3: off its own equation by 1.4e+00   [327 s]
+h, repetition 4: off its own equation by 4.4e-01   [447 s]
