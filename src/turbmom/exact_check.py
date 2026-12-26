@@ -175,9 +175,13 @@ def banded(ch, e):
     return np.stack([e[:, (yp >= a) & (yp < b)].sum(1) for a, b in zip(BANDS, BANDS[1:])], 1)
 
 
-def compare(ch, N, X):
-    """N against the exact X: ratio (slope of N on X) and distance (sum |N - X| / sum |X|) for the three questions, and for the whole matrix"""
+def compare(ch, N, X, low=0.0):
+    """N against the exact X: ratio (slope of N on X) and distance (sum |N - X| / sum |X|) for the three questions, and for the whole matrix.
+    low: the three questions count heights from y+ = low up only (amendment F: 30); the whole matrix has no heights left out"""
     (e, a), (f, b) = tables(ch, N), tables(ch, X)
+    if low:
+        on = (1 + ch.y[:ch.nh]) / ch.nu >= low
+        e, a, f, b = e * on, a * on, f * on, b * on
     w = ch.w[:ch.nh]                                                     # integral over the height where a sum over cells isn't one already
     q = {"waves": (e.sum(1), f.sum(1), 1.0), "waves and heights": (banded(ch, e), banded(ch, f), 1.0), "feeds uv": (a.sum(0), b.sum(0), w)}
     out = {k: (float((g * n * x).sum() / (g * x * x).sum()), float((g * np.abs(n - x)).sum() / (g * np.abs(x)).sum())) for k, (n, x, g) in q.items()}

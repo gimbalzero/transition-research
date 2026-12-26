@@ -79,3 +79,23 @@ def test_end_to_end(tmp_path):
         for q in tool.QS:
             assert r[q] == pytest.approx((c, c - 1), abs=1e-6)
             assert tool.word_for(r[q][0], 0.05, r[q][1], 0.05) == want
+
+    # amendment F: from y+ 30 up only.  The form with its near-wall part spoilt must read the same there, and the open numbers get no word
+    text = call("word", out, "--Nv", 14, "--low", 30)
+    assert text.count("  ->  ") == 3 and "whole gap, open near the wall, no word" in text and "not converged, not settled" in text
+    e, uv = tool.ec.tables(ch, full)
+    on = (1 + ch.y[:ch.nh]) / ch.nu >= 30
+    assert 0 < on.sum() < ch.nh
+
+    def spoilt(_, N):
+        a, b = e.copy(), uv.copy()
+        if N is not full:
+            a[:, ~on], b[:, ~on] = 7 * a[:, ~on] + 1, -3 * b[:, ~on]
+        return a, b
+    real, tool.ec.tables = tool.ec.tables, spoilt
+    try:
+        low, whole = tool.ec.compare(ch, 1.0 * full, full, low=30), tool.ec.compare(ch, 1.0 * full, full)
+    finally:
+        tool.ec.tables = real
+    for q in tool.QS:
+        assert low[q] == pytest.approx((1, 0), abs=1e-9) and whole[q][1] > 0.1

@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -129,6 +130,7 @@ def form(p):
     print("sha256", hashlib.sha256(path.read_bytes()).hexdigest()[:16])
 
 
+LABEL = "The simulation behind this (box A's marks, 26 December): not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)"
 QS = ("waves", "waves and heights", "feeds uv")
 CLASSES = ((0, 8), (8, 16), (16, 32), (32, 1e9))
 
@@ -165,6 +167,7 @@ def falls(ch, R):
 
 def word(p):
     Nv = p.Nv
+    cmp = partial(ec.compare, low=p.low)
     files, n = blocks(p.out, Nv)
     nb, G = len(files), groups(len(files))
     _, ch, _ = setup((p.out / "run.txt").read_text(), Nv)
@@ -179,13 +182,15 @@ def word(p):
         return X + herm(X) - z["M"]
     show = lambda c: ", ".join(f"{q}: r {c[q][0]:.3f} d {c[q][1]:.3f}" for q in QS)  # noqa: E731
     out = {}
-    c = ec.compare(ch, balance(full), full["N"])
+    if p.low:
+        print(f"{LABEL}\nThe three questions count heights from y+ {p.low:g} up; below is open and gives no answer either way.\n")
+    c = cmp(ch, balance(full), full["N"])
     e1 = {q: abs(c[q][0] - 1) <= 0.02 and c[q][1] <= 0.05 for q in QS}
     print("E1  balance against triples:", show(c), "|", "hold" if all(e1.values()) else e1)
-    c = ec.compare(ch, halves[0]["N"], halves[1]["N"])
+    c = cmp(ch, halves[0]["N"], halves[1]["N"])
     e2 = {q: c[q][1] <= 0.10 and word_for(c[q][0], 0, c[q][1], 0) == "not shown wrong here" for q in QS}
     print("E2  one half against the other:", show(c), "|", "hold" if all(e2.values()) else e2)
-    c, cl = ec.compare(ch, full["O"], full["N"]), [ec.compare(ch, z["O"], z["N"]) for z in left]
+    c, cl = cmp(ch, full["O"], full["N"]), [cmp(ch, z["O"], z["N"]) for z in left]
     e3 = {}
     for q in QS:
         x = np.array([a[q] for a in cl])
@@ -197,8 +202,8 @@ def word(p):
         with np.load(p.out / f"form_{name}.npz") as z:
             return {k: z[k] for k in z.files}
     main, coarse = load("main"), load("ages")
-    res, base = ec.compare(ch, main["N"].astype(complex), full["N"]), ec.compare(ch, coarse["N"].astype(complex), full["N"])
-    lo = [ec.compare(ch, load(f"left{g}")["N"].astype(complex), z["N"]) for g, z in enumerate(left)]
+    res, base = cmp(ch, main["N"].astype(complex), full["N"]), cmp(ch, coarse["N"].astype(complex), full["N"])
+    lo = [cmp(ch, load(f"left{g}")["N"].astype(complex), z["N"]) for g, z in enumerate(left)]
     num, most = ({q: np.zeros(2) for q in (*QS, "whole matrix")} for _ in range(2))
     print("E4  change of (r, d) by the numerics")
     ran = 0
@@ -211,14 +216,14 @@ def word(p):
         if int(z["Nv"]) != Nv:                                           # other modes: both sides on the finer basis
             f2, n2 = blocks(p.out, int(z["Nv"]))
             ch2 = setup((p.out / "run.txt").read_text(), int(z["Nv"]))[1]
-            c = ec.compare(ch2, z["N"].astype(complex), mean_of(f2, n2, set(range(len(f2))), ["N"])["N"])
+            c = cmp(ch2, z["N"].astype(complex), mean_of(f2, n2, set(range(len(f2))), ["N"])["N"])
         else:
-            c = ec.compare(ch, z["N"].astype(complex), full["N"])
+            c = cmp(ch, z["N"].astype(complex), full["N"])
         for q in num:
             step = np.abs(np.array(c[q]) - ref[q])
             num[q], most[q] = num[q] + step, np.maximum(most[q], step)
         print(f"    {name}: " + ", ".join(f"{q}: {c[q][0] - ref[q][0]:+.3f} {c[q][1] - ref[q][1]:+.3f}" for q in QS))
-    last = ec.compare(ch, main["short"].astype(complex), main["N"].astype(complex))
+    last = cmp(ch, main["short"].astype(complex), main["N"].astype(complex))
     side = {f.stem[5:]: load(f.stem[5:]) for f in sorted(p.out.glob("form_*.npz"))}
     poor = {k: int(z["uncertified"]) for k, z in side.items() if z["uncertified"] > 0}
     good = all(int(z["uncertified"]) <= 1e-3 * int(z["maps"]) for z in side.values())
@@ -238,16 +243,18 @@ def word(p):
             w = f"{w}, NOT CONVERGED, " + ("survives three times the change" if w3 == w else "no word")
         print(f"{q}: r {r:.3f} +- {h[0]:.3f} (noise) +- {b[0]:.3f} (its shift) +- {num[q][0]:.3f} (numerics), d {d:.3f} +- {h[1]:.3f} +- {b[1]:.3f} +- {num[q][1]:.3f}" + (f"  ->  {w}" if q in QS else "  (no line)"))
         out[q] = dict(r=r, d=d, noise=h.tolist(), shift=b.tolist(), numerics=num[q].tolist())
+    if p.low:
+        print("whole gap, open near the wall, no word:", show(ec.compare(ch, main["N"].astype(complex), full["N"])))
     # share of the momentary plane average, and Q3 against the production of -uv
     L = lambda z: ec.exact(ch, ec.Sampler(*setup((p.out / 'run.txt').read_text(), Nv)[:2]).mean(z["U"]), z["R"])  # noqa: E731
     U = mean_of(files, n, everything, ["R", "U"])
-    c = ec.compare(ch, L(U), full["N"])
+    c = cmp(ch, L(U), full["N"])
     print("the wobble of the plane average, left out of both sides, would change:", show(c))
-    table(ch, full, left, main, [load(f"left{g}") for g in range(FIFTHS)], coarse)
+    table(ch, full, left, main, [load(f"left{g}") for g in range(FIFTHS)], coarse, p.low)
     (p.out / "word.json").write_text(json.dumps(out, indent=1))
 
 
-def table(ch, full, left, main, lefts, coarse):
+def table(ch, full, left, main, lefts, coarse, low=0.0):
     k = np.sqrt(ch.k2)
     sets = [("streaks, kx = 0", (ch.kx == 0) & (ch.kz > 0))] + [(f"k {a:g} to {b:g}" if b < 1e8 else f"k above {a:g}", (ch.kx > 0) & (k >= a) & (k < b)) for a, b in CLASSES]
     cells = lambda N: np.array([ec.banded(ch, ec.tables(ch, N.astype(complex))[0])[m].sum(0) for _, m in sets])  # noqa: E731
@@ -257,8 +264,8 @@ def table(ch, full, left, main, lefts, coarse):
     print("\nenergy handed to a class, by height, in per cent of the sum of all sizes: exact / form / interval of the difference; * the difference is known")
     print(" " * 18 + "".join(f"{'y+ ' + b:>26}" for b in ("0-10", "10-30", "30-60", "60-150")))
     for i, (name, _) in enumerate(sets):
-        print(f"{name:18}" + "".join(f"{100 * x[i, j] / size:9.1f} /{100 * f[i, j] / size:6.1f} /{100 * h[i, j] / size:5.1f}" + ("*" if abs(f[i, j] - x[i, j]) > h[i, j] else " ") for j in range(4)))
-    print("of 20 cells one is expected to carry a star by chance")
+        print(f"{name:18}" + "".join(f"{100 * x[i, j] / size:9.1f} /{100 * f[i, j] / size:6.1f} /{100 * h[i, j] / size:5.1f}" + ("*" if abs(f[i, j] - x[i, j]) > h[i, j] and ec.BANDS[j] >= low else " ") for j in range(4)))
+    print("of 20 cells one is expected to carry a star by chance" if not low else f"bands below y+ {low:g} are open and carry no star; of the 10 others half a one is expected to carry a star by chance")
 
 
 def same(p):
@@ -292,6 +299,7 @@ def main():
     e.add_argument("b", type=Path)
     c = sub.add_parser("word")
     c.add_argument("out", type=Path)
+    c.add_argument("--low", type=float, default=0.0, help="count heights from this y+ up (amendment F: 30)")
     for x in (a, b, c):
         x.add_argument("--Nv", type=int, default=48)
     p = q.parse_args()
