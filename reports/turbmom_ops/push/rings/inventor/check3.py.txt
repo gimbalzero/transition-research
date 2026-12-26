@@ -1,0 +1,90 @@
+# (a) W,b against Gaussian integrals, on the tetrahedron and on two trios sharing TWO swirls; (b) larger net; (c) possible fourth averages; (d) slow carrying in real 3-D waves
+import sys; sys.path.insert(0,'ex')
+import net as X, numpy as np, itertools, forms as Q, scipy.sparse as sp
+from collections import Counter
+from forms import *
+rng=np.random.default_rng(1050)
+def rnd(tr): A=rng.normal(size=(len(tr),3)); return A-A.mean(1)[:,None]
+x,w=np.polynomial.hermite_e.hermegauss(6); w=w/w.sum()
+for name,tr,N in (('tetra',X.TR,6),('two shared',[(0,1,2),(0,1,3)],4)):
+    A=rnd(tr); E=rng.uniform(.3,2,N); net=Net(A,tr); P,al,be,W,b,_=net.WbN(E,np.ones(N))
+    pts=np.array(list(itertools.product(x,repeat=N))); wt=np.prod(np.array(list(itertools.product(w,repeat=N))),axis=1); z=pts*np.sqrt(E)
+    V=np.zeros_like(z)
+    for t,S in enumerate(tr):
+        for q in range(3): V[:,S[q]]+=A[t,q]*z[:,S[(q+1)%3]]*z[:,S[(q+2)%3]]
+    def h(K):    # normalised product of Hermite functions and its gradient
+        m=[Counter(K)[a] for a in range(N)]; H=[(np.ones(len(z)),0*z[:,0]) if k==0 else (pts[:,a],1/np.sqrt(E[a])+0*z[:,0]) if k==1 else ((pts[:,a]**2-1)/np.sqrt(2),np.sqrt(2)*pts[:,a]/np.sqrt(E[a])) for a,k in enumerate(m)]
+        v=np.prod([q[0] for q in H],axis=0); g=np.array([np.prod([H[j][0] if j!=a else H[j][1] for j in range(N)],axis=0) for a in range(N)]).T; return v,(V*g).sum(1)
+    hk=[h(K) for K in net.states]; ht=[h(S) for S in tr]
+    Dq=np.array([[wt@(k[0]*t[1]) for t in ht] for k in hk]); Uq=np.array([[wt@(t[0]*k[1]) for t in ht] for k in hk])
+    print(name,'states',net.nk,'miss of down part',abs(Dq-(W+b/2)).max(),'of up part',abs(Uq-(-W+b/2)).max())
+# (b) complete net on five points: 10 swirls, 10 trios, 5 rings
+ed=list(itertools.combinations(range(5),2)); tr=[tuple(ed.index(e) for e in itertools.combinations(f,2)) for f in itertools.combinations(range(5),3)]
+bad={k:0 for k in ('F1','F2','F3')}; mn=[]
+for s in range(1051,1057):
+    rng=np.random.default_rng(s); A=rnd(tr); n=rng.uniform(.5,2,10); F=np.where(np.arange(10)<3,1.,.1); net=Net(A,tr)
+    for c in (.5,2,8):
+        for k,f in (('F1',solve_F1),('F2',solve_F2),('F3',solve_F3)):
+            E,T,i=f(A,tr,n,F,c,net); bad[k]+=not i['ok']; mn.append((E/(n*F/n.sum())).min())
+print('ten swirls: states',net.nk,'rings',len(net.rings),'unsolved of 18',bad,'min E/bound %.2f'%min(mn))
+# (c) F1: <x_j^2 x_k^2> and T^2 <= E_i <x_j^2x_k^2>
+viol=0;vneg=0;tot=0
+for sd in range(1001,1031):
+    A,n,F=X.net(sd); bt=X.Bt(A,F); c0=1/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2)
+    for xx in (1,3,10):
+        for Y in (A,X.flip(A,0)):
+            nt=Net(Y,X.TR); E,T,i=solve_F1(Y,X.TR,n,F,xx*c0,nt); P,al,be,W,b,N4=nt.WbN(E,n); r=T/np.sqrt(P)
+            k4=xx*c0*((-W+b/2)@r)/N4
+            for K,h in zip(nt.states,k4):
+                if len(set(K))==2:
+                    j,k=sorted(set(K)); t=[t for t in range(4) if j in X.TR[t] and k in X.TR[t]][0]; tot+=1; vneg+=1+2*h<0; viol+=r[t]**2>1+2*h
+print('F1 squares averages: negative',vneg,'T^2 above its bound',viol,'of',tot)
+# (d) slow carrying: central wave trio, long wave q; real orthonormal divergence-free basis
+def pol(k):
+    e=np.array([.3,.5,.81]); a=np.cross(k,e); a/=np.linalg.norm(a); return a,np.cross(k/np.linalg.norm(k),a)
+def coup(m1,m2,m3):   # A for member 1..3 of three real modes (k,pol,phase): <phi_a.(phi_b.grad)phi_c>+(b<->c), minus sign; mean over phase
+    ph=np.linspace(0,2*np.pi,4,endpoint=False); k=[m[0] for m in (m1,m2,m3)]; g=np.array(np.meshgrid(ph,ph)).reshape(2,-1)
+    # phases th1,th2 free, th3 fixed by the closed triangle sg1 k1+sg2 k2+sg3 k3=0
+    for sg in itertools.product((1,-1),repeat=2):
+        if np.linalg.norm(k[2]-(sg[0]*k[0]+sg[1]*k[1]))<1e-9: th=[g[0],g[1],sg[0]*g[0]+sg[1]*g[1]]; break
+    f=[np.sqrt(2)*(np.cos if m[2]==0 else np.sin)(t) for m,t in zip((m1,m2,m3),th)]; d=[np.sqrt(2)*(-np.sin(t) if m[2]==0 else np.cos(t)) for m,t in zip((m1,m2,m3),th)]
+    e=[m[1] for m in (m1,m2,m3)]; out=[]
+    for a,b,c in ((0,1,2),(1,2,0),(2,0,1)): out.append(-np.mean(f[a]*f[b]*d[c])*(e[b]@k[c])*(e[a]@e[c])-np.mean(f[a]*f[c]*d[b])*(e[c]@k[b])*(e[a]@e[b]))
+    return np.array(out)
+k1=np.array([1.,.2,-.3]); k2=np.array([-.4,.9,.35]); qh=np.array([.35,-.5,.79]); qh/=np.linalg.norm(qh); prev=None
+for ql in (.4,.2,.1,.05,.025):
+    q=ql*qh; R=1; modes=[]; idx={}
+    def add(tag,k):
+        for s,e in enumerate(pol(k)):
+            for p in (0,1): idx[tag,s,p]=len(modes); modes.append((k,e,p))
+    sh=range(-R,R+1)
+    for a in sh: add((1,a),k1+a*q); add((2,a),k2+a*q); add((3,a),-(k1+k2)+a*q)
+    add('q',q)
+    tr=[];AA=[]
+    def trio(x,y,z):
+        for s in itertools.product(itertools.product((0,1),repeat=2),repeat=3):
+            t=[idx[(x,)+s[0]],idx[(y,)+s[1]],idx[(z,)+s[2]]]; A=coup(*[modes[i] for i in t])
+            if abs(A).max()>1e-12: tr.append(t); AA.append(A)
+    for a in sh:
+        for b_ in sh:
+            if -a-b_ in sh: trio((1,a),(2,b_),(3,-a-b_))
+    nl=len(tr)
+    for l in (1,2,3):
+        for a in range(-R,R): trio((l,a),(l,a+1),'q')
+    AA=np.array(AA); tr_=np.array(tr); K=np.array([np.linalg.norm(m[0]) for m in modes]); eps=1e-6
+    E=eps*K**(-11/3); E[[idx['q',s,p] for s in (0,1) for p in (0,1)]]=1.; n=K**(2/3)
+    P=np.prod(E[tr_],axis=1); al=AA*np.sqrt(P)[:,None]/E[tr_]; be=al.sum(1)
+    by={}
+    for s in range(nl,len(tr)):
+        for p,i in enumerate(tr[s]): by.setdefault(i,[]).append((s,p))
+    st={}; I=[];J=[];Vw=[];Vb=[]
+    for t in range(nl):
+        for qq,i in enumerate(tr[t]):
+            for s,p in by.get(i,[]):
+                Kk=tuple(sorted([y for y in tr[t] if y!=i]+[y for m,y in enumerate(tr[s]) if m!=p])); I.append(st.setdefault(Kk,len(st))); J.append(t); Vw.append(al[s,p]-be[s]/2); Vb.append(be[s])
+    N4=np.array([n[list(Kk)].sum() for Kk in st]); W=sp.csr_matrix((Vw,(I,J)),(len(st),nl)); b=sp.csr_matrix((Vb,(I,J)),(len(st),nl))
+    r=be[:nl]/n[tr_[:nl]].sum(1); r/=abs(r).max()
+    th=sp.diags(1/N4); M=(W+b/2).T@th@(W-b/2); Mr=M@r; own=np.asarray((W.multiply(W)).T@(1/N4))*r; g2=(b.T@(th@(b@r)))/4
+    cen=[t for t in range(nl) if set(tr[t])<={idx[(l,0),s,p] for l in (1,2,3) for s in (0,1) for p in (0,1)}]
+    v=[np.linalg.norm(u[cen])/np.linalg.norm(own[cen]) for u in (Mr,g2)]
+    print('long wave size ratio %.3f'%ql,'states',len(st),'left-over/own loss %.5f'%v[0],'completion part %.6f'%v[1],'' if prev is None else 'power %.2f'%(np.log2(prev/v[0]))); prev=v[0]

@@ -1,0 +1,16 @@
+# small-c check against the exact moment solution; seeds 1001-1006; error orders only
+import sys; sys.path.insert(0,'ex')
+import net as X, numpy as np
+from forms import *
+B=X.Basis(10)
+for sd in range(1001,1007):
+    A,n,F=X.net(sd); nt=Net(A,X.TR); bt=X.Bt(A,F); c0=1/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2)
+    out=[]
+    for x in (.04,.08):
+        c=x*c0; e=[];t=[];d=[]
+        ex=[B.solve(Y,n,F,c,F.copy()**1.) for Y in (A,X.flip(A,0))]
+        for fn in (solve_F1,solve_F3,solve_F2):
+            q=[fn(Y,X.TR,n,F,c) for Y in (A,X.flip(A,0))]
+            e.append(abs(q[0][0]-ex[0][0]).max()); d.append((q[0][0]-q[1][0])@(ex[0][0]-ex[1][0])/((ex[0][0]-ex[1][0])@(ex[0][0]-ex[1][0])))
+        out.append((e,d))
+    print(sd,'nk',nt.nk,'rings',len(nt.rings),'order of E error F1,F3,F2',np.round(np.log2(np.array(out[1][0])/out[0][0]),2),'twin gap/exact at .04',np.round(out[0][1],3),'at .08',np.round(out[1][1],3))
