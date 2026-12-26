@@ -37,10 +37,10 @@ OPEN until the timing and K2a, K3, K4 on these very nets are in. Provisional, gi
 
 | | d | step | y0 | y1 | directions | dp | far | fine | ages |
 |---|---|---|---|---|---|---|---|---|---|
-| coarse | 0.14 | 0.7 | 0.01 | 40 | 7 | 0.1 | 0.09 | 0.75 | first y0, step 0.3, to 12; clock first 0.05, to 12/y0 |
-| fine | 0.1 | 0.5 | 0.01 | 40 | 10 | 0.07 | 0.065 | 0.75 | step 0.21, else the same |
+| coarse | 0.14 | 0.7 | 0.01 | 60 | 7 | 0.1 | 0.09 | 0.75 | first y0, step 0.3, to 12; clock first 0.05, to 12/y0 |
+| fine | 0.1 | 0.5 | 0.01 | 60 | 10 | 0.07 | 0.065 | 0.75 | step 0.21, else the same |
 
-plow = lowest row, crowd 1. A net that misses K2a, K3, K4 or K5 is not used. Second resolution: heights, directions and ages each 1.4 times finer. Then once with the directions near k_x = 0 at least twice as fine.
+plow = lowest row, crowd 1. y1 was 40 until 12:35: K4 missed there (loss at ky 16.9 off by 1.4 to 1.5%), because the taper of what memories answer near the top of the net reaches the waves that take the loss; with 60 gain, loss and h hold to 0.21% (`checks/k4_eudoxie/result.md`, on made-up fields, before any solve). A net that misses K2a, K3, K4 or K5 is not used. Second resolution: heights, directions and ages each 1.4 times finer. Then once with the directions near k_x = 0 at least twice as fine.
 
 ## Every solve is listed here, stopped ones too
 None yet.
