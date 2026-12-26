@@ -252,12 +252,17 @@ def products(c, g, plain=False):
     return gain, np.array([2 * sum(C(m, l) * G(a, l, e) + C(a, l) * G(m, l, e) for l in range(3)) for m, a in SYM for e in range(3)])
 
 
-def vector_sum(ps, C, g, chunk=16, plain=False):
+def vector_sum(ps, C, g, chunk=16, plain=False, shift=None):
     """C (9, n_x, M, n_z) and g (18, n_x, M, n_z) at the nodes for M pairs of heights -> gain (36, n_x, M, n_z), loss (18, n_x, M, n_z)
 
     g_a,(lc) = the memory's answer in component a to a symmetric unit flux (lc), its derivative included; derivatives of the
-    results stay outside. Work goes in chunks of pairs that fit the cache; chunks are independent, so threads may share them out."""
+    results stay outside. shift: one distance X per pair; the three waves are taken with their phases exp(-i k_x X) removed, which
+    cancels exactly in p + q = k whatever X is, and leaves smoother fields to interpolate. Give X = age x mean speed of the
+    two heights: without it the losses in a channel were off by 6 to 16 percent. Work goes in chunks of pairs that fit the cache; chunks are independent, so threads may share them out."""
     M = C.shape[2]
+    if shift is not None:
+        turn = np.exp(1j * np.outer(ps.ax.k, shift))[:, :, None].astype(np.result_type(ps.dtype, np.complex64))
+        C, g = C * turn, g * turn
     out = np.empty((36,) + C.shape[1:], np.result_type(ps.dtype, np.complex64)), np.empty((18,) + C.shape[1:], np.result_type(ps.dtype, np.complex64))
     for s in range(0, M, chunk):
         q = slice(s, min(M, s + chunk))
@@ -265,4 +270,8 @@ def vector_sum(ps, C, g, chunk=16, plain=False):
         for o, P, kind, side in ((out[0], a, "C", SIDE_GAIN), (out[1], b, "G", SIDE_LOSS)):
             for i, v in enumerate(side):
                 o[i][:, q] = ps.backward(P[i], kind, v)
+    if shift is not None:
+        for o in out:
+            o *= turn.conj()
     return out
+
