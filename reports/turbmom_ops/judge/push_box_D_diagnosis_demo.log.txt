@@ -1,0 +1,12 @@
+Bessel s 1 miss main ages 6.2e-03 coarse ages 2.6e-02
+Bessel s 3 miss main ages 1.7e-02 coarse ages 9.9e+02
+Bessel s 10 miss main ages 7.6e+78 coarse ages 3.8e+160
+Bessel s 30 miss main ages nan coarse ages nan
+fine even s=3 miss 5.4e-06
+T 1c [-2.16424743  0.56585159  0.79919792] 
+T Uncut (projection stays) [-1.95195208  0.51388873  0.71903167] 
+T bench cap=False [-1.92716338  0.47961949  0.72377194]
+||Uncut-bench||/||bench|| 1.21e-01  ||Uncut-1c||/||1c|| 1.19e-01
+N: largest eigenvalue of G R G^H over R (1=possible) by age [1.123 1.283 1.493] max 35.624 at age 0.41, last 0.000
+K dt 0.05 T [-1.91258277  0.79551855  0.55853211] over R: max 29.283 at 0.30; first 3.441; last 1.175; energy made per age max 7.5e-14 |G| last/first 1.71e-02
+K dt 0.025 T [-1.85854124  0.77072403  0.5439086 ] over R: max 29.249 at 0.28; first 1.996; last 0.991; energy made per age max 8.1e-14 |G| last/first 1.57e-02
