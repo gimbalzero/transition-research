@@ -48,6 +48,7 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 ## Launches and stops, each with its reason
 | Run | Machine | UTC | Commit | Reason |
 |---|---|---|---|---|
-| RT2x | Evariste | 19:12:26 | 038a5f57 | first and only launch; RTcheck matched; basis the same at all 150 births held |
+| RT2x | Evariste | 19:12:26 | 038a5f57 | first launch; RTcheck matched; basis the same at all 150 births held |
 | RT5x | Leander | 19:12:00 | 038a5f57 | the same; basis the same at all 75 births held |
 | RT1w | Philibert | 19:12:11 | 038a5f57 | the same; from the start, no state loaded |
+| RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; from the message of Evariste, the new log lines not pushed yet |
