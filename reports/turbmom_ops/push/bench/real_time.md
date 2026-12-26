@@ -25,6 +25,11 @@ Program: `RealTime` in `src/turbmom/v2_bench_run.py`, run by `tools/v2_bench_cha
 *So the words come first:* read the WORD line of each run's own log, then `RTcompare`, which sees only the csv files and knows neither a "didn't count" nor a missing run.
 *(Condition 2)* At border 1e-8 the demand is certified to 1e-5 of the border, not 1e-7. No tolerance is changed after a start.
 
+*(Extension, ruled on Cdead's word alone, before RT1 was read.)* If RT1's word at t = 20 is 'no answer', whatever its <uv> does, RT1 goes on once from its saved state to t = 30, same program, step, window, border and lines; only the end time changes, under a new run and log name. The word at t = 20 stays and is always given beside the later one. At t = 30 only these words can be given: didn't count, blew up, averages went negative, died; else 'no answer by t = 30', with the slopes over the last 10 units. 'Lives', 'came to rest', 'still fading' and 'still growing' aren't given there. No second extension; no other run of form 1c is extended. Not ended by 27 December 07:30 UTC: 'not finished', and the word at t = 20 stands.
+Cdead goes on to t = 30 now, whatever RT1 does. If it isn't called 'died' by then, a 'died' of RT1 after t = 20 is read as 'no answer'.
+C-exact gives and commits its word at t = 20 as planned; then E1, E2 and E3 go on to t = 30 in every case, so that nobody learns RT1's word from it. A 'died' of RT1 at or before t = 20 needs C-exact's word at t = 20 only. A 'died' after t = 20 may be used as in section 4 only if C-exact's word is 'lives', 'came to rest' or 'still growing' at t = 20 and its largest <uv> stays above 10% of the wall stress in E1, E2 and E3 from t = 10 to 30, the lines between its runs holding there too. Else: 'no answer about form 1c'.
+Every sentence on times past RT2's end adds 'at step 0.02 only'; a 'died' after t = 20 also adds 'after t = 20, in an extension, with no half step beyond t = [RT2's end]' and the time at which <uv> passed 1%.
+
 Over 5% in energy or largest <uv> in RT2, or RT2 short of t = 3: RT1 and RT3 didn't count; in RT4 or RT5: "depends on the window" or "on the border", nothing said of form 1c. Every sentence on times past RT2's end adds "at step 0.02 only". Each run has 3 GB free disk.
 Times, with the right cap, on A1's net: 7 s a step with 6 ages, 12 s with 25, growing by about 0.2 s an age, so about 22 s with 75 (extrapolated). RT1 about 6 h, RT2 to t = 8 about 8 h (t = 3: about 2), RT4 2 h, RT5 1.5 h, RT3 3 h, Cdead minutes. A run that can't end by 27 December 07:30 UTC is saved and called "not finished".
 
@@ -73,6 +78,7 @@ From the root of a clean checkout (packages of `requirements-turbmom.txt`, a C++
 - **Who runs:** a machine each for RT1 (after Cdead), RT2, RT4 and RT5, on branches of their own (`claude/push-rt1` and so on). The runners interpret nothing; the words are read by me, Cdead's first. RT3 runs on the bench's machine after N, if the clock allows.
 - **Every 30 minutes** copy `~/bench_states/X.csv` to `run_logs/` and push it with the log: time, energy, largest <uv>, lowest averages, nothing closed. Not `runs/`: git ignores that name.
 - **Never pushed or opened:** `X.state` (it holds the mean flow; hash and size only) and `X_guard.closed`.
+- **The extension:** `RT1x` in place of X, on RT1's machine and in the same state folder. It copies RT1's last state, refuses unless RT1's word is "no answer", and writes a log, csv and state of its own. `Cdead30` the same for Cdead. Tried on the first user (`RTcheck`, then `RTcheckx`, against `RTcheck2` in one go).
 - **At the end,** with the csv files in one folder: `python tools/v2_bench_channel.py RTcompare FOLDER` gives the 5% lines and the depths of section 3.
 
 ## 7. Controls *(D)*

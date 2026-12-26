@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 to RT5, Cdead, RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 to RT5, Cdead, RT1x and Cdead30 (the extension), RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -79,6 +79,9 @@ def real(name, folder, Re=150.0):
 #       start energy, step, end, window, border, exchange off
 REAL = {"RTcheck": (60.0, 0.04, 0.4, 0.4, 1e-6, False), "RT1": (6.0, 0.02, 20.0, 1.5, 1e-6, False), "RT2": (6.0, 0.01, 8.0, 1.5, 1e-6, False), "RT3": (1.0, 0.02, 10.0, 1.5, 1e-6, False),
         "RT4": (6.0, 0.02, 5.0, 3.0, 1e-6, False), "RT5": (6.0, 0.02, 5.0, 1.5, 1e-8, False), "Cdead": (6.0, 0.02, 20.0, 1.5, 1e-6, True)}
+# the one extension ruled on Cdead's word (real_time.md, section 1): the same run, only the end time changes; it starts from a copy of the state of the run named here
+REAL.update({n: (*REAL[x][:2], end, *REAL[x][3:]) for n, x, end in (("RT1x", "RT1", 30.0), ("Cdead30", "Cdead", 30.0), ("RTcheckx", "RTcheck", 0.8), ("RTcheck2", "RTcheck", 0.8))})
+FROM = {"RT1x": "RT1", "Cdead30": "Cdead", "RTcheckx": "RTcheck"}           # RTcheck2: the same time in one go
 
 
 def stretches(t, over, own):
@@ -120,6 +123,9 @@ def real_word(q, end, leaks, bad):
         return "died"
     if end < 20:
         return "ran to its end"
+    if end > 20:                                                         # the extension gives no other word
+        b = last(10)
+        return "no answer by t = %g (slopes of ln energy %.4f, ln largest <uv> %.4f a unit)" % (end, *(np.polyfit(b[:, 0], np.log(b[:, k]), 1)[0] for k in (2, 3)))
     a, b = last(5), last(10)
     if max(x.max() / x.min() - 1 for x in (a[:, 1], a[:, 2], a[:, 3])) < 0.005:
         return "came to rest"
@@ -139,7 +145,19 @@ def real_time(name, folder, Re=150.0):
     pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
     list(pool.map(abs, range(8)))
     closed, path, Q = open(folder / f"{name}_guard.closed", "a"), folder / f"{name}.state", 0
-    if name == "RTcheck":                                                # stirred, Re_tau 20: the machine and the program, not the channel
+    if name in FROM and not path.exists() and (folder / f"{FROM[name]}.state").exists():
+        with open(folder / f"{FROM[name]}.state", "rb") as f:
+            q, o = pickle.load(f), REAL[FROM[name]]
+        k = int(round(1 / dt))
+        leaks = [Go.RealTime.leak(type("T", (), dict(track=q["track"])), j * k, (j + 1) * k) for j in range((len(q["track"]) - 1) // k)]
+        was = real_word(np.array(q["track"], float), o[2], leaks, q["bad"])
+        if was != ("no answer" if o[2] >= 20 else "ran to its end"):
+            sys.exit(f"{FROM[name]} isn't extended: its word is '{was}'")
+        path.write_bytes((folder / f"{FROM[name]}.state").read_bytes())
+        print("goes on from a copy of the state of %s at t = %.2f, whose word was '%s'" % (FROM[name], q["t"], was), flush=True)
+    elif name == "RT1x" and not path.exists():
+        sys.exit("RT1x needs the state of RT1")
+    if name.startswith("RTcheck"):                                       # stirred, Re_tau 20: the machine and the program, not the channel
         sys.path.insert(0, str(ROOT / "validation"))
         from turbmom_v2_bench_checks import stirring
         Re = 20.0
