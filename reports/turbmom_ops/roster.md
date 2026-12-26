@@ -212,7 +212,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thibault** | judge: the exact check's words on box D | neutral | | done |
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
-| **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | at work |
+| **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
