@@ -111,7 +111,7 @@ def change(p):
     files, n = t.blocks(p.out, p.Nv)
     everything = set(range(len(files)))
     G = t.groups(len(files))
-    ch = t.setup((p.out / "run.txt").read_text(), p.Nv)[1]
+    ch = t.setup((p.out / "run.txt").read_text(), p.Nv, pressure=False)[1]
     full = t.mean_of(files, n, everything, ["N"])["N"]
     for name in names:
         a, b = load(p.out, name), load(p.sums, name)
@@ -126,7 +126,7 @@ def change(p):
             got[who][name] = ec.compare(ch, z["N"].astype(complex), x)
     del ch, full, x
     a, b = load(p.out, "modes"), load(p.sums, "modes")                   # both sides on the finer basis
-    ch = t.setup((p.out / "run.txt").read_text(), int(a["Nv"]))[1]
+    ch = t.setup((p.out / "run.txt").read_text(), int(a["Nv"]), pressure=False)[1]
     files, n = t.blocks(p.out, int(a["Nv"]))
     x = t.mean_of(files, n, everything, ["N"])["N"]
     for who, z in (("N", a), ("1c", b)):
