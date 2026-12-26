@@ -1,0 +1,17 @@
+from lib import *
+import sys
+rng=np.random.default_rng(int(sys.argv[1]))
+def rp(n,c,low):
+    X=rng.normal(size=(n,n))+1j*c*rng.normal(size=(n,n));return X@H(X)/n+low*np.eye(n)
+for n,nu,c,low,M in((2,1,0,.1,120),(2,1,1,.1,120),(3,1,1,.1,100),(4,2,1,.1,60),(3,1,1,1e-3,80)):
+    cnt={};
+    for i in range(M):
+        h=rp(n,c,.2);R=rp(n,c,low);L=np.zeros((n,n),complex);L[:nu,nu:]=-rng.uniform(1,6)*(rng.normal(size=(nu,n-nu)) if n>2 else -np.sign(R[0,1].real) *-1)
+        if n==2: L[0,1]=-4*abs(L[0,1])/4*(-np.sign(R[0,1].real))   # uv<0 kind
+        L+=np.diag(1j*c*1.5*rng.normal(size=n)); A=L-h; t=top(A,R)
+        o,W,_=march(L,R,60,.05 if n<4 else .1,h=h); last=o[-1]>1e-8 and o[-1]>.8*o[len(o)//2-1]
+        if last and t[1]<0 or (not last and t[1]>0): 
+            o,W,_=march(L,R,300,.05,h=h); last=o[-1]>1e-12 and o[-1]>.8*o[len(o)//2-1]
+            print('   odd',(n,nu,c,low),'top0 %.4f best %.4f'%t[:2],'lasts',last,'size',o[-1]**.5,flush=True)
+        key=('own' if t[0]>=0 else 'T yes' if t[1]>=0 else 'T no',last);cnt[key]=cnt.get(key,0)+1
+    print((n,nu,'complex' if c else 'real','lowest R',low),cnt,flush=True)

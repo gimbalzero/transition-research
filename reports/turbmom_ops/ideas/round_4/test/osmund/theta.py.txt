@@ -1,0 +1,22 @@
+import json,time
+from lib2 import *
+from multiprocessing import Pool
+def ev(seed,c,T,sd):
+    o=json.load(open('out_table/base_%02d.json'%seed)); A,n,F=net(seed); w=F<F.max(); t0=o['t0']; nt=np.array([n[list(q)].sum() for q in TR])
+    res=[];th=[]
+    for X in (A,flip(A,t0)):
+        a=run(X,n,F,c,.02,T,200,sd,w); res.append(a); th.append(a['T'][t0]/(c*Bt(X,a['E'])[t0])*nt[t0])
+    D,se=Dof(*res); return float(np.mean(th)),D,se,res[0]['h'],res[1]['h']
+def one(seed):
+    c=json.load(open('out_table/base_%02d.json'%seed))['res']['0.500']['c']; m=json.load(open('mcout/main_%02d.json'%seed))
+    pts=[(c,m['th'])]; c1=c*(m['th']/.5)**1.5
+    for it in range(5):
+        th,D,se,hp,hm=ev(seed,c1,2e6,7000+seed+100*it); pts.append((c1,th))
+        if abs(th-.5)<5e-4: break
+        (a,x),(b,y)=pts[-2],pts[-1]; c1=float(np.exp(np.log(b)+(np.log(.5)-np.log(y))*np.log(b/a)/np.log(y/x)))
+    th,D,se,hp,hm=ev(seed,c1,8e6,9000+seed)
+    out=dict(seed=seed,c_table=c,c_half=c1,th=th,D=D,se=se,hp=hp,hm=hm,D_tablec=m['D']); json.dump(out,open('mcout/theta_%02d.json'%seed,'w')); return out
+if __name__=='__main__':
+    S=[s for s in range(1,41) if abs(json.load(open('mcout/main_%02d.json'%s))['th']-.5)>.003 and s!=30]; print(S,flush=True)
+    with Pool(3) as p:
+        for o in p.imap_unordered(one,S): print(o['seed'],'c/c_table %.4f theta %.4f D %.5f +- %.5f (at table c %.5f)'%(o['c_half']/o['c_table'],o['th'],o['D'],o['se'],o['D_tablec']),flush=True)

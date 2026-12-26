@@ -1,0 +1,12 @@
+import json,time,sys
+from lib2 import *
+log={l.split()[0]:l for l in open('../isidora/base2.log.txt')}
+for seed in (1,27,30):
+    A,n,F=net(seed); o=None
+    import os
+    fn='out/base_%02d.json'%seed
+    if not os.path.exists(fn): print(seed,'no linear file yet'); continue
+    o=json.load(open(fn)); r=o['res']['0.500']; c=r['c']; t0=o['t0']; w=F<F.max()
+    for dt in (.02,):
+        t=time.time(); a=run(A,n,F,c,dt,1e6,200,500+seed,w); b=run(flip(A,t0),n,F,c,dt,1e6,200,500+seed,w); D,se=Dof(a,b)
+        print(seed,'%.1fs'%(time.time()-t),'nmin %.2f h'%n.min(),a['h'],a['se'],b['h'],b['se'],'raw se',a['seH'],'D %.5f +- %.5f'%(D,se),'linear',r['h'],r['D'],'zs',a['zs'].round(1),flush=True)

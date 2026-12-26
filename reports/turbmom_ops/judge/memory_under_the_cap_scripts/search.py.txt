@@ -1,0 +1,38 @@
+"""Lasting state of TWO motions with A=L-h, h>=0, L = lift-up (nu x nv block) + i diag(phases, block skew), but top(mu)<0 for all mu>=0.
+Coordinates x=R^-1/2 g:  B=R^-1/2 A R^1/2, P=R^-1;  B Q = Q K + P Q lam, K skew-Hermitian, lam>=0, Q orthonormal n x 2.  Then C=R^1/2 Q Q^H R^1/2 is steady, C<=R, Lam=N lam N^H."""
+import sys
+from lib import *
+from scipy.optimize import minimize
+n,nu,cplx,seed=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); rng=np.random.default_rng(seed); r=2
+def take(x,shape):
+    m=int(np.prod(shape)); a=x[0][:m].reshape(shape);x[0]=x[0][m:]
+    if cplx: a=a+1j*x[0][:m].reshape(shape);x[0]=x[0][m:]
+    return a
+def build(v):
+    x=[v]; X=take(x,(n,n)); R=X@H(X)/n+0.05*np.eye(n); e,V=np.linalg.eigh(R); Rh=(V*np.sqrt(e))@H(V); Ri=(V/np.sqrt(e))@H(V)
+    q,_=np.linalg.qr(take(x,(n,n))); Y=take(x,(r,r)); lam=Y@H(Y); K=take(x,(r,r)); K=K-H(K); Z=take(x,(n,n-r))
+    P=Ri@Ri; Q=q[:,:r]; B=(Q@K+P@Q@lam)@H(Q)+Z@H(q[:,r:]); A=Rh@B@Ri
+    return A,R,Rh@Q,lam,Ri@Q
+def hmin(A):
+    c=A[nu:,:nu]; h=np.block([[-(A[:nu,:nu]+H(A[:nu,:nu]))/2,-H(c)],[-c,-(A[nu:,nu:]+H(A[nu:,nu:]))/2]]); return np.linalg.eigvalsh(h)[0],h
+def tp(A,R):
+    s=max(np.linalg.eigvalsh(A@R+R@H(A))[-1]/2,1e-9); mus=np.concatenate([[0],np.geomspace(1e-4,1,60)*s])
+    return np.linalg.eigvals(A[None]-mus[:,None,None]*np.linalg.inv(R)).real.max()
+def f(v):
+    try: A,R,*_=build(v)
+    except Exception: return 1e3
+    s=np.linalg.norm(A,2); 
+    if not np.isfinite(s) or s>1e4: return 1e3
+    return max(tp(A,R),-hmin(A)[0]+0.02)/(1+0.1*s)
+dim=(1+cplx)*(2*n*n+2*r*r+n*(n-r)); best=(9,None); import time; t0=time.time()
+while time.time()-t0<float(sys.argv[5]):
+    v=min((rng.normal(size=dim) for _ in range(30)),key=f); fv=f(v); sig=.3
+    for i in range(6000):       # (1+1) evolution, step adapts
+        w=v+sig*rng.normal(size=dim)*(rng.random(dim)<.3); fw=f(w)
+        if fw<fv: v,fv,sig=w,fw,sig*1.5
+        else: sig*=.93 if sig>1e-3 else 1; sig=max(sig,1e-3)
+        if fv<-.02: break
+    if fv<best[0]: best=(fv,v); print(n,nu,cplx,seed,'best',fv,flush=True)
+    if fv<-.02: break
+A,R,G,lam,N=build(best[1]); np.savez(f'ce_{n}{nu}{cplx}{seed}.npz',A=A,R=R,G=G,lam=lam,N=N)
+print('top0,best,mu',top(A,R,4000),'h min',hmin(A)[0],'|A|',np.linalg.norm(A,2))
