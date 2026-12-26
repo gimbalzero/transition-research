@@ -1,2 +1,3 @@
 2026-12-26T10:20:32Z started 10:18:48 UTC at commit bde046e6; RTcheck passed (energy 19.05937850); t=0.3 of 10; expected end: estimate at 30 and 90 min; disk free 57G (need 6), memory 15.7 GB total, 14.4 GB available; nothing odd
 2026-12-26T10:20:56Z t=0.4 of 10; running; expected end: estimate at 30 and 90 min; disk 57G free, memory 14712 MB available; nothing odd
+2026-12-26T10:48:57Z t=1.8 of 10 (step 90 of 500) after 30 min; about 24 s a step on average since step 20, growing about 0.4 s a step; expected end about 00:45 UTC 27 Dec (t=5 about 14:00 UTC 26 Dec), rough; disk 57G free, memory 14.0 GB available; state 312 MB; nothing odd
