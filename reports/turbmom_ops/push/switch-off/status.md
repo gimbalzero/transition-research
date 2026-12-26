@@ -1,3 +1,3 @@
 **How far (26 Dec 08:44 UTC):** plan frozen with E1 to E5, production running; marked runs done: A 17 of 17, B 0 of 17; controls and removals on A 0 of 19. Nothing read before a grid's marked runs are all done.
-**Expected end:** A's marked runs about 26 December 09:00 UTC, B's about 22:00, the rest after midnight; hard stop 27 December 05:00.
-**Odd:** nothing.
+**Expected end:** B's marked runs between 26 December 23:30 and 27 December 02:30 UTC (first measured speed, 08:45), hard stop 05:00. The controls and removals on A come after them and need about 5 h on 4 cores, so on this machine most of them would be "not run".
+**Odd:** grid B needs 4.7 to 5.6 times A's time per unit, more than planned (I said 22:00). Grid A's marked runs all lived and are read ([log](read_switch_A.log)); one grid gives no word.

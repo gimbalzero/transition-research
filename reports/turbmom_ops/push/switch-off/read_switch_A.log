@@ -1,0 +1,36 @@
+
+== Grid A ==
+  largest imbalance of a marked run: 0.0088 (limit 0.03)
+  correlation of neighbouring blocks r = 0.03 (no word above 0.7)
+  S: rms 0.680, error 0.029 (needs above 0.1 and 5 times its error): fine
+  class              strength X              shape Q               total R               word on this grid
+  SS                 +0.113 [+0.027,+0.199]  +0.289 [+0.210,+0.364]  +0.308 [+0.240,+0.379]  shapes
+  SWx                +0.755 [+0.642,+0.873]  +0.199 [+0.000,+0.337]  +0.783 [+0.675,+0.902]  can't tell
+  SWc                -0.628 [-0.722,-0.530]  +0.000 [+0.000,+0.183]  +0.630 [+0.531,+0.729]  can't tell
+  like_long          +0.533 [+0.438,+0.626]  +0.135 [+0.000,+0.267]  +0.550 [+0.451,+0.644]  can't tell
+  like_fine          +0.000 [-0.085,+0.082]  +0.000 [+0.000,+0.126]  +0.000 [+0.000,+0.120]  small here
+  far_x              +0.062 [-0.041,+0.171]  +0.061 [+0.000,+0.153]  +0.067 [+0.000,+0.195]  can't tell
+  far_c              +0.016 [-0.056,+0.092]  +0.026 [+0.000,+0.117]  +0.000 [+0.000,+0.119]  small here
+  sum - all          -0.148 [-0.388,+0.087]  +0.000 [+0.000,+0.392]  +0.000 [+0.000,+0.420]  
+  d ln U'/d ln weight at y+      5      8     14     22     37     61    100
+  all                        -0.12  -0.27  -0.34  +0.01  +0.73  +1.22  +0.99
+  SS                         -0.01  +0.00  +0.09  +0.32  +0.39  +0.12  -0.12
+  SWx                        -0.07  -0.20  -0.37  -0.31  +0.42  +0.96  +0.85
+  SWc                        +0.03  +0.11  +0.23  +0.11  -0.46  -0.80  -0.63
+  like_long                  -0.05  -0.16  -0.27  -0.18  +0.25  +0.64  +0.67
+  like_fine                  +0.00  +0.00  -0.00  -0.01  -0.02  -0.04  +0.13
+  far_x                      -0.01  -0.02  -0.01  +0.00  -0.03  +0.04  +0.23
+  far_c                      -0.01  -0.03  -0.06  -0.08  -0.03  +0.03  -0.00
+
+== Grid B ==
+no word and no reading: 17 of 17 marked runs not finished
+
+base A: row guard with its bulk number: True
+row guard, switch-off base: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard
+base A: U_b+ 15.075, friction 2/U_b+^2 0.00880, U+ at y+ 5 10 20 30 60 100: 4.81 8.56 12.49 14.01 15.72 16.93
+
+== Controls on grid A (S from the short box) ==
+  not run or not finished: ['edges_like_long', 'edges_far_x', 'long_SS', 'long_SWx']
+
+== Weight 0 and removals on grid A: ln(U' / U' of base); not a true flow; no word ==
+  y+                      5      8     14     22     37     61    100
