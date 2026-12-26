@@ -13,3 +13,8 @@ The system: linear(d) = -b for the change d of the averages, memory held. It hol
 
 More than one can hold. If none of these signs shows, the answer is "not found".
 *Limit:* the failed solve was at the state after 15, at its first or second round. If state 15's system is solved without trouble, that too is said.
+
+## Found so far (12:55 UTC; logs `inner_look_*.log`)
+- **State 15's own system is solved without trouble:** to 0.1 in 10 steps (stirring) and 6 (rest of the balance), to 0.01 in 15 and 11. Net A allows 30. So the failing system isn't this one, but one met on the way to the next state.
+- **A: not by my line.** Smallest stretch of the guided system 0.04 against a middle of 0.9, about 1/20, with no gap. It is the longest streak, (0, 4), and stays soft with half the age step (0.35e-3 against 0.13e-3, a factor 2.8, so not within 2) and with twice the last age (1.6).
+- **C: real, but small here.** The solver believes 0.0008 is left; the answer really leaves 0.023. With the two-sided difference both are 0.0008. The number of steps is the same, so this isn't what makes a solve fail at this state.
