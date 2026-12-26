@@ -8,7 +8,11 @@ Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow mad
 | A kink? | **No** | the balance changes in proportion to the push from 1e-2 down to 1e-6 of each motion's energy, within 0.02%, alike for both signs, with 396 maps active |
 | Do rounds overshoot? | **Yes, when steps are large; it stops as the step goes to zero.** In the search's own time, exchange explicit, from 3.8% off: steps 0.1 and 0.05 leave (to 36% and 8%), step 0.025 comes back (0.014% after 3) | that is the "overshoot" outcome of my line, not "repels" |
 | ... and implicit renewals? | Near the state none overshoots: from 0.4% off all come back | memory held: 1e-8% after 12; F and S held: 0.003%, crawling |
-| Does it repel in real time? | **No at step 0.05:** 0.376% falls to 0.003% in 2 time units. At step 0.1 it leaves and turns negative: a step too coarse. *My line asks for two steps that agree; the third, 0.025, is running* | memory and past averages carried |
+| Does it repel in real time? | **No:** at step 0.05, 0.376% falls to 0.010% in 1.3 time units. At step 0.1 (first program) it leaves and turns negative: too coarse. *A second step that agrees, 0.025, is running; until it is in, my line isn't met* | memory and past averages carried |
+| The hold in the renewal? *(asked later)* | **Not a cause here.** The three arrivals without it: same number of rounds, same end state. It adds 6 to 14% of the energy in the first one or two rounds and nothing (1e-16) after. Without it averages are negative for one or two rounds (down to -39% of the wave's largest) and come back | energy added printed each round |
+
+**Correction, 26 December, 08:10.** My first march compared survivors made from the *present* averages with the present ones, as the bench's class did (fault 1 of `push_bench_real_time_gate.md`). It is mended: survivors now start from the averages at their birth. The curve is the same within 1%. Fault 2 (first birth counted twice) can't arise: my window starts full. The other answers don't use the march.
+The states are kept: `state_Z0.npy` (ages by ratio), `state_Z2.npy`, `state_Z3.npy` (even ages 0.05 and 0.025), each with its stirring; hashes in the log.
 
 **What is hard is arriving.** From made-up averages, whose fine motions are nearly empty, the rounds with the cap wander, blow up or stall (13% left after 40; it looks like A1 standing at 3.5%, but I haven't shown that it is the same). Mixing settled once in six tries.
 
@@ -20,7 +24,7 @@ Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow mad
 | 5 | 4 | 6 | the same to 0.0002% |
 | 20 | 5 | 6 | |
 
-No mixing, no pseudo time. One round: hold the memory and solve gain and loss together to 1% (`renew_together`, tol 0.01), then one partner sum and an exact solve of each wave; a motion that would lose more than 80% of its energy in a round is held at 20% (`inside`), so every state stays possible.
+No mixing, no pseudo time. One round: hold the memory and solve gain and loss together to 1% (`renew_together`, tol 0.01), then one partner sum and an exact solve of each wave; a motion that would lose more than 80% of its energy in a round is held at 20% (`inside`), which isn't needed here and makes energy.
 
 **What this doesn't say**
 - Nothing about A1. There swirls live on the mean flow alone, and the mean flow moves. Without the cap such a state may not exist or may turn negative (plan.md expects that of N). Then this way in is closed, and a stirring turned down slowly to zero would be the next thing to try.

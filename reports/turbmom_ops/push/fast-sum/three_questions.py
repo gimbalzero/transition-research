@@ -42,14 +42,19 @@ if what == "own":
         if n % every == 0: out.append((round(t, 2), float("%.3g" % far(X))))
         ev, b = full(X, s); z = L @ X; M_, I_ = forced(L, b - z - herm(z), h); X = M_ @ X @ herm(M_) + I_; X = (X + herm(X)) / 2; t += h; n += 1            # linear part exact, exchange explicit
     print(f"search's own time, step {h}: distance % at time:", out)
+hold = P.inside; added = []
+def watched(R, d): Y = R + d if "nohold" in args else hold(R, d); added.append(ch.total(Y - R - d) / ch.total(R)); return Y
+P.inside = watched
 if what == "safe":                                                        # from the made-up start of a given energy: settle without the cap, then with it
-    s, X, left = ages(.01, 1.45), R * float(args[3]) / en, []; m = Memory1c(cap=False); stage = 0; first = 0
+    s, X, left = ages(.01, 1.45), R * float(args[3]) / en, []; m = Memory1c(cap=False); stage = 0; first = 0; worst = []
     while len(left) < 45 and time.time() - T0 < 540:
         ev, b = full(X, s); left.append(100 * rate(b) / rate(Q))
         if stage == 0 and left[-1] < 1: m = Memory1c(cap=True, border=1e-6); stage, first = 1, len(left); left.append(float("nan")); continue
         if stage == 1 and left[-1] < 1e-3: break
-        X, _ = renew_together(ch, ev, Um, X, Q, drift, threads=1, tol=.01, most=30); FS = [ch.partners(g @ X, g, drift(t)) for g, t in zip(ev["G"], s)]; X = P.inside(X, B.solve_waves(L, dict(ev, F=np.array([a for a, _ in FS]), S=np.array([b for _, b in FS])), X, 1e12, Q, threads=1)[0] - X)
-    print(f"safe start, energy {args[3]}: cap on after {first} evaluations; left of the balance, %: {g3(left)}; distance from Z {far(X):.2g}%")
+        X, _ = renew_together(ch, ev, Um, X, Q, drift, threads=1, tol=.01, most=30); low = np.linalg.eigvalsh(X)[:, 1:]; worst.append((low[..., 0] / abs(low).max(-1)).min())
+        if not np.isfinite(worst[-1]) or (low[..., -1] <= 0).any(): print("a wave turned impossible altogether"); break
+        FS = [ch.partners(g @ X, g, drift(t)) for g, t in zip(ev["G"], s)]; X = P.inside(X, B.solve_waves(L, dict(ev, F=np.array([a for a, _ in FS]), S=np.array([b for _, b in FS])), X, 1e12, Q, threads=1)[0] - X)
+    print(f"safe start, energy {args[3]}: cap on after {first} evaluations; left of the balance, %: {g3(left)}; distance from Z {far(X):.2g}%\n   {'no hold' if 'nohold' in args else 'hold on'}; energy it added, share of the energy, twice a round: {[float('%.1e' % a) for a in added]}\n   lowest eigenvalue over the wave's largest after each fast step: {[float('%.1e' % a) for a in worst]}")
 if what == "plain":                                                       # one kind of renewal by itself, no mixing, from Z pushed by 1%
     s, kind, X, out = ages(float(args[3]), float(args[4])), args[5], P.inside(Z, .01 * push(3)), []
     while len(out) < 12 and time.time() - T0 < 300:
@@ -63,6 +68,10 @@ if what == "real":
     dt, amp, end = float(args[3]), float(args[4]), float(args[5]); J = int(round(1.4 / dt)); s = np.arange(J + 1) * dt; us = np.array([drift(t) for t in s]); info = {}
     capper = lambda R: K.Cap(R, 1e-6) if CAP else None
     G = list(m(ch, Um, Z, s, info))[1:]; old = [Z] * J; X = P.inside(Z, amp * push(3)); w = np.full(J + 1, dt); w[[0, -1]] /= 2; E0 = None; out, t = [], 0.
+    def capped(c, G, births):                                              # survivors G R(t') G^H with R at birth, against the present R
+        out = []
+        for g, r0 in zip(G, births): c.R = r0; out.append(c(g))
+        return out
     def exch(R, G, old):
         c = capper(R); G, old = [c.start(empty(ch)) if c else empty(ch)] + G, [R] + old; Y = 0
         for j, g in enumerate(G): F, S = ch.partners(g @ old[j], g, us[j]); Y = Y + w[j] * (F + S @ old[j]) @ herm(g)
@@ -72,13 +81,13 @@ if what == "real":
         for _ in range(J): h = ch.fade(Jn + dt / 2 * (A @ R @ herm(A))); k = -(h + ch.visc) / 2; mid = expm(dt / 2 * k) @ A; Jn = Jn + dt * mid @ R @ herm(mid); A = expm(dt * k) @ A; hs.append(h)
         return hs
     def go(R, Y): M, I = forced(L, Y, dt); A = M @ R @ herm(M) + I; return (A + herm(A)) / 2
-    if CAP: c = capper(X); G = [c(g) for g in G]
+    if CAP: G = capped(capper(X), G, old)
     n = 0
     while time.time() - T0 < float(args[6] if len(args) > 6 and args[6] != "nocap" else 1700) and t < end - 1e-9:
         if n % max(1, int(round(.1 / dt))) == 0: out.append((round(t, 2), float("%.3g" % far(X)))); print(out[-1], end=" ", flush=True)
         Y = exch(X, G, old) + Q; hs = fades(X); G1, old1 = ([empty(ch)] + G)[:J], ([X] + old)[:J]; G1 = [expm(dt * (L - h)) @ g for h, g in zip(hs, G1)]; R1 = go(X, Y); Gc = G1
-        if CAP: c = capper(R1); Gc = [c(g) for g in G1]
+        if CAP: Gc = capped(capper(R1), G1, old1)
         X = go(X, (Y + exch(R1, Gc, old1) + Q) / 2)
-        if CAP: c = capper(X); G1 = [c(g) for g in G1]
+        if CAP: G1 = capped(capper(X), G1, old1)
         G, old, t, n = G1, old1, t + dt, n + 1
     print(f"\nreal time, step {dt}, push {amp}, {'cap' if CAP else 'no cap'}: lowest eigenvalue of R over each wave's largest {(np.linalg.eigvalsh(X)[:, 1:, 0] / np.linalg.eigvalsh(X)[:, 1:, -1]).min():.0e}")
