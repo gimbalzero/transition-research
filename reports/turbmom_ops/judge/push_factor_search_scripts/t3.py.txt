@@ -1,0 +1,17 @@
+"""forced uncertified maps in Newton, C7 net: in the first evaluation; in a difference; in every trial. And bits: r close to 1e-14"""
+import sys; from t1 import *
+ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),12,1/20,threads=1); Q=stirring(ch,2.5)
+U,A,_=pickle.load(open(D+"/c7.pkl","rb")); A=A*1.02**.5
+class C:
+    def __init__(s,at): s.at,s.n=at,0
+    def __call__(s,a,b):
+        s.n+=1
+        if s.at(s.n): raise X.Uncertified
+        return X.certified(a,b)
+per=16*36   # maps an evaluation (8 waves x 2 blocks, 36 ages)
+for name,at in (("first evaluation",lambda n:n==5),("one difference",lambda n:n==per+5),("every trial from the third evaluation on",None)):
+    if at is None: break
+    N=FN.Newton(ch,S,Q,cap=C(at),tell=lambda s:print("  "+s[-110:])); N.STEPS=2
+    try: print(name,"-> why:",N.solve(U,A)[2]["why"], "| given up:",)
+    except Exception as x: print(name,"-> breaks off with",type(x).__name__)
+print("ages:",len(S)-1,"to %.2f; to 20: %d; ratio 1.07:%d"%(S[-1],len(B.ages(.01,1.15,20))-1,len(B.ages(.005,1.07,10))-1))

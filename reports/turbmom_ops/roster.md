@@ -185,7 +185,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | at work |
-| **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | at work |
+| **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | done |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | done |
 | **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
@@ -201,6 +201,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alaric** | judge: which box and which heights the exact check may use | neutral | | done |
 | **Philiberta** | judge: the cap as a nearest point | neutral | | done |
 | **Annelise** | judge: how long trios remember, the reading in the moving frame (called by Dashiell) | neutral | | at work |
+| **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
+| **Anselma** | judge: the plan for the search in factors | neutral | | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

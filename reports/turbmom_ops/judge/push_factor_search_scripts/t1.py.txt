@@ -1,0 +1,56 @@
+"""Anselma: small case only (Re_tau 20, 12 modes, 3x3 waves, stirred q=2.5). No bulk velocity printed."""
+import os,sys,time,pickle
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D+"/c/src"]
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from turbmom import v2_bench as B, v2_bench_run as Go, v2_bench_factors as X, v2_bench_factor_newton as FN, v2_bench_cap
+from turbmom.cap_factor import cap_block
+v2_bench_cap.one=Go.cap_tight
+herm=B.herm; S=B.ages(0.01,1.15,10)
+def stirring(ch,q):
+    y=ch.y; Q=np.zeros_like(ch.visc)
+    for m in range(1,ch.nw):
+        kx,kz,k2=ch.kx[m],ch.kz[m],ch.k2[m]
+        for odd in (0,1):
+            g,dg=((1-y*y)**2,-4*y*(1-y*y)) if not odd else (y*(1-y*y)**2,(1-y*y)**2-4*y*y*(1-y*y))
+            e=(1-y*y)*(y if odd else 1)
+            for f,s in ((np.stack([1j*kx*dg/k2,g+0j,1j*kz*dg/k2]),1-odd),(np.stack([-1j*kz*e,0j*e,1j*kx*e])/np.sqrt(k2),odd)):
+                c=2*np.einsum("cya,cy->a",ch.fw[s,m].conj(),f[:,:ch.nh]); Q[s,m]+=q*np.outer(c,c.conj())
+    return Q
+bad=[0,0]
+def counting(A,Bf):
+    T,M,c=cap_block(A,Bf); m=(M+herm(M))/2
+    return T,M,dict(k=c["k"],slack=c["slack"],gap=c["gap"],above=float(not c["ok"]),cut=int((np.linalg.eigvalsh(m)<1-1e-6).sum()))
+def lines(ch,Q,U,A):
+    """plan.md's energy lines and the own-size balance"""
+    run=Go.Run(ch,B.Form1c(),S,dict(),Q); R=A@herm(A)
+    b=X.balance(ch,U,A,S,Q,cap=X.certified)
+    L=ch.linear(U); LR=L@R; look=run.find
+    supply=-2*(ch.w[:ch.nh]*ch.stress(R)*(ch.dphi@U)[:ch.nh]).sum()+ch.total(Q)
+    rate=(ch.mult*np.abs(np.linalg.eigvalsh(b["dR"])).sum(-1)).sum()/2/supply
+    mean=ch.phi.T@ch.w; work=mean@U; stir=ch.total(Q)
+    bud=abs((work+stir-ch.nu*(ch.mu*U**2).sum()-2*ch.total(ch.visc@R))/max(abs(work),stir))
+    mom=np.abs(run.up@b["dU"]).max()
+    own=np.abs(np.linalg.eigvalsh(b["own"][:,1:])).max()
+    return rate,bud,mom,own,b["weakest"].min(),b["cert"]["cut"]
+if __name__=="__main__":
+    ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),12,1/20,threads=2); Q=stirring(ch,2.5)
+    r=Go.RealTime(ch,*Go.start(ch,6.0),0.04,4.0,Q=Q,whole=True)
+    t=time.time()
+    for i in range(100):
+        r.step()
+    e=np.linalg.eigvalsh(r.m.R)[:,1:]; print("real time t=4: smallest/largest per block, min %.1e max %.1e; %.0fs"%((e[...,0]/e[...,-1]).min(),(e[...,0]/e[...,-1]).max(),time.time()-t),flush=True)
+    U,R=r.m.U,r.m.R
+    try: A=X.factor(R)
+    except ValueError as x: print("factor refuses:",x); e,v=np.linalg.eigh(R); e=np.maximum(e,1e-10*np.maximum(e[...,-1:],1e-300)); A=v[...,::-1]*np.sqrt(e)[...,None,::-1]; A[:,0]=0
+    N=FN.Newton(ch,S,Q,tell=lambda s:print("  "+s,flush=True)); N.STEPS=30
+    t=time.time(); U,A,n=N.solve(U,A); print("Newton",n["why"],n["steps"],"%.0fs"%(time.time()-t))
+    pickle.dump((U,A,Q),open(D+"/c7.pkl","wb"))
+    f="rate %.1e (1e-3) budget %.1e (5e-4) momentum %.1e (5e-4) | worst own-size rate %.1e  weakest %.0e cut %d"
+    print("found:",f%lines(ch,Q,U,A))
+    u,a,vh=np.linalg.svd(A)
+    for k in (1,3,5):
+        for c in (0.01,10,100):
+            a2=a**2; a2=a2.copy(); a2[...,-k:]*=c
+            print("weakest %d motions x %g:"%(k,c),f%lines(ch,Q,U,u*np.sqrt(a2)[...,None,:]),flush=True)
