@@ -8,3 +8,11 @@
 0.1 False steps 1092 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.4', '0.107', '0.00651'] fastest take at tau None
 0.8 True steps 1092 admm its 600775 viol [np.float64(4.9975467327743453e-08), np.float64(4.999999972968573e-08)] sec 94 share [0.04228, 0.04667, 0.04702] left ['0.406', '0.115', '0.00831'] fastest take at tau 0.0001
 0.8 False steps 1092 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.431', '0.126', '0.00939'] fastest take at tau None
+1.5 True steps 1092 admm its 573265 viol [np.float64(4.9994511689747636e-08), np.float64(4.999999875488782e-08)] sec 95 share [0.05313, 0.05708, 0.05743] left ['0.42', '0.131', '0.0119'] fastest take at tau 0.0001
+1.5 False steps 1092 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.459', '0.15', '0.015'] fastest take at tau None
+0.1 True steps 2181 admm its 95225 viol [np.float64(4.9998997841808275e-08), np.float64(4.9982213915480676e-08)] sec 17 share [0.02267, 0.0228, 0.02282] left ['0.39', '0.105', '0.00641'] fastest take at tau 0.0001
+0.1 False steps 2181 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.4', '0.107', '0.00651'] fastest take at tau None
+0.8 True steps 2181 admm its 228090 viol [np.float64(8.102633606816133e-08), np.float64(4.999975472234444e-08)] sec 38 share [0.04238, 0.04679, 0.04712] left ['0.406', '0.115', '0.00832'] fastest take at tau 0.0001
+0.8 False steps 2181 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.431', '0.126', '0.00939'] fastest take at tau None
+1.5 True steps 2181 admm its 507420 viol [np.float64(4.999977647072523e-08), np.float64(4.9999994567677076e-08)] sec 85 share [0.05323, 0.0572, 0.05756] left ['0.42', '0.131', '0.0119'] fastest take at tau 0.0
+1.5 False steps 2181 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.459', '0.15', '0.015'] fastest take at tau None

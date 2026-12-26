@@ -1,0 +1,4 @@
+ref 540 max rel change by sigma ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00']
+partners 1036 max rel change by sigma ['2.4e-02', '4.5e-02', '1.9e-02', '3.8e-02']
+more_partners 1728 max rel change by sigma ['4.5e-02', '5.1e-02', '2.3e-02', '5.1e-02']
+ygrid 540 max rel change by sigma ['1.2e-06', '1.0e-06', '1.3e-06', '1.2e-06']
