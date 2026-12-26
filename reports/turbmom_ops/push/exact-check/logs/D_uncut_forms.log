@@ -1,0 +1,340 @@
+commit 30ab37b; cmd: tools/exact_check_uncut_chain.sh runs/exact/Dsums runs/exact/Duncut reports/turbmom_ops/push/exact-check/logs/D_sums.sha256; env: OMP_NUM_THREADS=1 
+commit 30ab37b 2026-12-26T21:52:43Z
+50 files of runs/exact/Dsums equal the committed sha256 list
+== main 2026-12-26T21:52:54Z
+age 1/51  15 s  maps 0 uncertified 0 cuts 0
+age 2/51  27 s  maps 0 uncertified 0 cuts 0
+age 3/51  40 s  maps 0 uncertified 0 cuts 0
+age 4/51  53 s  maps 0 uncertified 0 cuts 0
+age 5/51  68 s  maps 0 uncertified 0 cuts 0
+age 6/51  80 s  maps 0 uncertified 0 cuts 0
+age 7/51  92 s  maps 0 uncertified 0 cuts 0
+age 8/51  102 s  maps 0 uncertified 0 cuts 0
+age 9/51  115 s  maps 0 uncertified 0 cuts 0
+age 10/51  125 s  maps 0 uncertified 0 cuts 0
+age 11/51  138 s  maps 0 uncertified 0 cuts 0
+age 12/51  149 s  maps 0 uncertified 0 cuts 0
+age 13/51  160 s  maps 0 uncertified 0 cuts 0
+age 14/51  171 s  maps 0 uncertified 0 cuts 0
+age 15/51  182 s  maps 0 uncertified 0 cuts 0
+age 16/51  193 s  maps 0 uncertified 0 cuts 0
+age 17/51  203 s  maps 0 uncertified 0 cuts 0
+age 18/51  214 s  maps 0 uncertified 0 cuts 0
+age 19/51  225 s  maps 0 uncertified 0 cuts 0
+age 20/51  238 s  maps 0 uncertified 0 cuts 0
+age 21/51  251 s  maps 0 uncertified 0 cuts 0
+age 22/51  262 s  maps 0 uncertified 0 cuts 0
+age 23/51  275 s  maps 0 uncertified 0 cuts 0
+age 24/51  286 s  maps 0 uncertified 0 cuts 0
+age 25/51  299 s  maps 0 uncertified 0 cuts 0
+age 26/51  310 s  maps 0 uncertified 0 cuts 0
+age 27/51  322 s  maps 0 uncertified 0 cuts 0
+age 28/51  332 s  maps 0 uncertified 0 cuts 0
+age 29/51  344 s  maps 0 uncertified 0 cuts 0
+age 30/51  360 s  maps 0 uncertified 0 cuts 0
+age 31/51  370 s  maps 0 uncertified 0 cuts 0
+age 32/51  382 s  maps 0 uncertified 0 cuts 0
+age 33/51  393 s  maps 0 uncertified 0 cuts 0
+age 34/51  403 s  maps 0 uncertified 0 cuts 0
+age 35/51  414 s  maps 0 uncertified 0 cuts 0
+age 36/51  424 s  maps 0 uncertified 0 cuts 0
+age 37/51  437 s  maps 0 uncertified 0 cuts 0
+age 38/51  448 s  maps 0 uncertified 0 cuts 0
+age 39/51  460 s  maps 0 uncertified 0 cuts 0
+age 40/51  472 s  maps 0 uncertified 0 cuts 0
+age 41/51  484 s  maps 0 uncertified 0 cuts 0
+age 42/51  496 s  maps 0 uncertified 0 cuts 0
+age 43/51  511 s  maps 0 uncertified 0 cuts 0
+age 44/51  524 s  maps 0 uncertified 0 cuts 0
+age 45/51  539 s  maps 0 uncertified 0 cuts 0
+age 46/51  554 s  maps 0 uncertified 0 cuts 0
+age 47/51  569 s  maps 0 uncertified 0 cuts 0
+age 48/51  582 s  maps 0 uncertified 0 cuts 0
+age 49/51  596 s  maps 0 uncertified 0 cuts 0
+age 50/51  611 s  maps 0 uncertified 0 cuts 0
+age 51/51  626 s  maps 0 uncertified 0 cuts 0
+main: energy made over moved -1.6e-08, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 95abc36fefb6d975
+main: G R G^H exceeds R in, by age: 966 966 966 912 857 804 718 616 540 451 340 164 122 106 84 74 60 49 42 35 32 25 17 17 15 13 10 10 7 4 4 4 4 4 2 2 2 2 2 2 0 0 0 0 0 0 0 0 0 0 0
+main: largest excess over R, by age: 2.9e+02 2e+02 88 35 18 11 6.6 5 2.8 1.7 1.4 1.6 1.9 2.1 2.5 2.9 3.3 3.8 4.4 5.1 5.8 6.4 7 7.5 7.7 7.6 7.2 6.5 5.5 5.7 5.8 5.8 5.5 5.1 4.4 3.7 2.8 2 1.2 0.51 0 0 0 0 0 0 0 0 0 0 0
+== ages 2026-12-26T22:03:53Z
+age 1/26  15 s  maps 0 uncertified 0 cuts 0
+age 2/26  27 s  maps 0 uncertified 0 cuts 0
+age 3/26  39 s  maps 0 uncertified 0 cuts 0
+age 4/26  50 s  maps 0 uncertified 0 cuts 0
+age 5/26  62 s  maps 0 uncertified 0 cuts 0
+age 6/26  73 s  maps 0 uncertified 0 cuts 0
+age 7/26  85 s  maps 0 uncertified 0 cuts 0
+age 8/26  97 s  maps 0 uncertified 0 cuts 0
+age 9/26  110 s  maps 0 uncertified 0 cuts 0
+age 10/26  123 s  maps 0 uncertified 0 cuts 0
+age 11/26  136 s  maps 0 uncertified 0 cuts 0
+age 12/26  148 s  maps 0 uncertified 0 cuts 0
+age 13/26  162 s  maps 0 uncertified 0 cuts 0
+age 14/26  174 s  maps 0 uncertified 0 cuts 0
+age 15/26  186 s  maps 0 uncertified 0 cuts 0
+age 16/26  198 s  maps 0 uncertified 0 cuts 0
+age 17/26  212 s  maps 0 uncertified 0 cuts 0
+age 18/26  225 s  maps 0 uncertified 0 cuts 0
+age 19/26  239 s  maps 0 uncertified 0 cuts 0
+age 20/26  252 s  maps 0 uncertified 0 cuts 0
+age 21/26  266 s  maps 0 uncertified 0 cuts 0
+age 22/26  283 s  maps 0 uncertified 0 cuts 0
+age 23/26  299 s  maps 0 uncertified 0 cuts 0
+age 24/26  316 s  maps 0 uncertified 0 cuts 0
+age 25/26  333 s  maps 0 uncertified 0 cuts 0
+age 26/26  349 s  maps 0 uncertified 0 cuts 0
+ages: energy made over moved -2.1e-08, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 41b837077d7f5959
+ages: G R G^H exceeds R in, by age: 966 922 815 639 483 246 109 81 54 36 27 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+ages: largest excess over R, by age: 2e+02 41 12 5.6 2.4 1.5 2 2.7 3.6 4.8 6.1 7.3 7.7 6.9 5.6 5.8 5.3 4 2.4 0.84 0 0 0 0 0 0
+== border5 2026-12-26T22:10:14Z
+age 1/26  12 s  maps 0 uncertified 0 cuts 0
+age 2/26  25 s  maps 0 uncertified 0 cuts 0
+age 3/26  38 s  maps 0 uncertified 0 cuts 0
+age 4/26  51 s  maps 0 uncertified 0 cuts 0
+age 5/26  64 s  maps 0 uncertified 0 cuts 0
+age 6/26  76 s  maps 0 uncertified 0 cuts 0
+age 7/26  87 s  maps 0 uncertified 0 cuts 0
+age 8/26  99 s  maps 0 uncertified 0 cuts 0
+age 9/26  112 s  maps 0 uncertified 0 cuts 0
+age 10/26  124 s  maps 0 uncertified 0 cuts 0
+age 11/26  137 s  maps 0 uncertified 0 cuts 0
+age 12/26  148 s  maps 0 uncertified 0 cuts 0
+age 13/26  160 s  maps 0 uncertified 0 cuts 0
+age 14/26  172 s  maps 0 uncertified 0 cuts 0
+age 15/26  185 s  maps 0 uncertified 0 cuts 0
+age 16/26  197 s  maps 0 uncertified 0 cuts 0
+age 17/26  209 s  maps 0 uncertified 0 cuts 0
+age 18/26  221 s  maps 0 uncertified 0 cuts 0
+age 19/26  232 s  maps 0 uncertified 0 cuts 0
+age 20/26  245 s  maps 0 uncertified 0 cuts 0
+age 21/26  256 s  maps 0 uncertified 0 cuts 0
+age 22/26  269 s  maps 0 uncertified 0 cuts 0
+age 23/26  285 s  maps 0 uncertified 0 cuts 0
+age 24/26  299 s  maps 0 uncertified 0 cuts 0
+age 25/26  313 s  maps 0 uncertified 0 cuts 0
+age 26/26  328 s  maps 0 uncertified 0 cuts 0
+border5: energy made over moved 1.8e-08, maps 0, uncertified 0, kept motions [27, 47], emptiest 0.0e+00
+sha256 1bfd988753f62b40
+border5: G R G^H exceeds R in, by age: 957 887 732 524 342 126 101 73 50 35 25 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+border5: largest excess over R, by age: 62 24 7.7 2.7 0.86 1.2 1.6 2.3 3.3 4.5 6 7.2 7.7 6.8 5.2 5.4 5 3.8 2.3 0.77 0 0 0 0 0 0
+== border7 2026-12-26T22:16:16Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  22 s  maps 0 uncertified 0 cuts 0
+age 3/26  33 s  maps 0 uncertified 0 cuts 0
+age 4/26  43 s  maps 0 uncertified 0 cuts 0
+age 5/26  53 s  maps 0 uncertified 0 cuts 0
+age 6/26  64 s  maps 0 uncertified 0 cuts 0
+age 7/26  74 s  maps 0 uncertified 0 cuts 0
+age 8/26  86 s  maps 0 uncertified 0 cuts 0
+age 9/26  98 s  maps 0 uncertified 0 cuts 0
+age 10/26  109 s  maps 0 uncertified 0 cuts 0
+age 11/26  121 s  maps 0 uncertified 0 cuts 0
+age 12/26  132 s  maps 0 uncertified 0 cuts 0
+age 13/26  143 s  maps 0 uncertified 0 cuts 0
+age 14/26  155 s  maps 0 uncertified 0 cuts 0
+age 15/26  165 s  maps 0 uncertified 0 cuts 0
+age 16/26  176 s  maps 0 uncertified 0 cuts 0
+age 17/26  187 s  maps 0 uncertified 0 cuts 0
+age 18/26  198 s  maps 0 uncertified 0 cuts 0
+age 19/26  209 s  maps 0 uncertified 0 cuts 0
+age 20/26  220 s  maps 0 uncertified 0 cuts 0
+age 21/26  232 s  maps 0 uncertified 0 cuts 0
+age 22/26  245 s  maps 0 uncertified 0 cuts 0
+age 23/26  262 s  maps 0 uncertified 0 cuts 0
+age 24/26  276 s  maps 0 uncertified 0 cuts 0
+age 25/26  291 s  maps 0 uncertified 0 cuts 0
+age 26/26  307 s  maps 0 uncertified 0 cuts 0
+border7: energy made over moved 1.8e-08, maps 0, uncertified 0, kept motions [42, 49], emptiest 0.0e+00
+sha256 5fdad791331195f4
+border7: G R G^H exceeds R in, by age: 966 963 871 771 605 431 122 86 60 40 30 17 15 10 5 4 4 2 2 2 0 0 0 0 0 0
+border7: largest excess over R, by age: 3.8e+02 69 22 12 5.6 2 2.4 3 3.9 5 6.3 7.4 7.8 7.1 5.9 6 5.5 4.2 2.5 0.88 0 0 0 0 0 0
+== modes 2026-12-26T22:21:58Z
+age 1/26  22 s  maps 0 uncertified 0 cuts 0
+age 2/26  42 s  maps 0 uncertified 0 cuts 0
+age 3/26  65 s  maps 0 uncertified 0 cuts 0
+age 4/26  86 s  maps 0 uncertified 0 cuts 0
+age 5/26  109 s  maps 0 uncertified 0 cuts 0
+age 6/26  130 s  maps 0 uncertified 0 cuts 0
+age 7/26  151 s  maps 0 uncertified 0 cuts 0
+age 8/26  172 s  maps 0 uncertified 0 cuts 0
+age 9/26  196 s  maps 0 uncertified 0 cuts 0
+age 10/26  218 s  maps 0 uncertified 0 cuts 0
+age 11/26  241 s  maps 0 uncertified 0 cuts 0
+age 12/26  262 s  maps 0 uncertified 0 cuts 0
+age 13/26  284 s  maps 0 uncertified 0 cuts 0
+age 14/26  307 s  maps 0 uncertified 0 cuts 0
+age 15/26  328 s  maps 0 uncertified 0 cuts 0
+age 16/26  350 s  maps 0 uncertified 0 cuts 0
+age 17/26  375 s  maps 0 uncertified 0 cuts 0
+age 18/26  398 s  maps 0 uncertified 0 cuts 0
+age 19/26  421 s  maps 0 uncertified 0 cuts 0
+age 20/26  445 s  maps 0 uncertified 0 cuts 0
+age 21/26  470 s  maps 0 uncertified 0 cuts 0
+age 22/26  495 s  maps 0 uncertified 0 cuts 0
+age 23/26  522 s  maps 0 uncertified 0 cuts 0
+age 24/26  549 s  maps 0 uncertified 0 cuts 0
+age 25/26  577 s  maps 0 uncertified 0 cuts 0
+age 26/26  605 s  maps 0 uncertified 0 cuts 0
+modes: energy made over moved -3.0e-08, maps 0, uncertified 0, kept motions [36, 61], emptiest 0.0e+00
+sha256 d0e41d9d66df44ba
+modes: G R G^H exceeds R in, by age: 966 876 616 328 193 150 107 81 54 36 27 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+modes: largest excess over R, by age: 53 14 3.3 1.1 1.1 1.5 2 2.7 3.6 4.8 6.1 7.3 7.7 6.9 5.6 5.8 5.3 4 2.4 0.84 0 0 0 0 0 0
+== left0 2026-12-26T22:33:08Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  22 s  maps 0 uncertified 0 cuts 0
+age 3/26  34 s  maps 0 uncertified 0 cuts 0
+age 4/26  45 s  maps 0 uncertified 0 cuts 0
+age 5/26  57 s  maps 0 uncertified 0 cuts 0
+age 6/26  69 s  maps 0 uncertified 0 cuts 0
+age 7/26  79 s  maps 0 uncertified 0 cuts 0
+age 8/26  89 s  maps 0 uncertified 0 cuts 0
+age 9/26  99 s  maps 0 uncertified 0 cuts 0
+age 10/26  109 s  maps 0 uncertified 0 cuts 0
+age 11/26  120 s  maps 0 uncertified 0 cuts 0
+age 12/26  130 s  maps 0 uncertified 0 cuts 0
+age 13/26  141 s  maps 0 uncertified 0 cuts 0
+age 14/26  153 s  maps 0 uncertified 0 cuts 0
+age 15/26  165 s  maps 0 uncertified 0 cuts 0
+age 16/26  177 s  maps 0 uncertified 0 cuts 0
+age 17/26  187 s  maps 0 uncertified 0 cuts 0
+age 18/26  199 s  maps 0 uncertified 0 cuts 0
+age 19/26  210 s  maps 0 uncertified 0 cuts 0
+age 20/26  222 s  maps 0 uncertified 0 cuts 0
+age 21/26  233 s  maps 0 uncertified 0 cuts 0
+age 22/26  244 s  maps 0 uncertified 0 cuts 0
+age 23/26  259 s  maps 0 uncertified 0 cuts 0
+age 24/26  271 s  maps 0 uncertified 0 cuts 0
+age 25/26  284 s  maps 0 uncertified 0 cuts 0
+age 26/26  297 s  maps 0 uncertified 0 cuts 0
+left0: energy made over moved 3.8e-08, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 e9c8087b25d4c81a
+left0: G R G^H exceeds R in, by age: 966 922 823 646 487 195 113 82 54 36 26 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+left0: largest excess over R, by age: 1.3e+02 48 11 4.6 1.7 1.6 2.1 2.8 3.7 4.8 6.2 7.4 7.8 6.9 5.7 6 5.5 4.2 2.5 0.9 0 0 0 0 0 0
+== left1 2026-12-26T22:38:34Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  21 s  maps 0 uncertified 0 cuts 0
+age 3/26  30 s  maps 0 uncertified 0 cuts 0
+age 4/26  41 s  maps 0 uncertified 0 cuts 0
+age 5/26  51 s  maps 0 uncertified 0 cuts 0
+age 6/26  61 s  maps 0 uncertified 0 cuts 0
+age 7/26  72 s  maps 0 uncertified 0 cuts 0
+age 8/26  82 s  maps 0 uncertified 0 cuts 0
+age 9/26  92 s  maps 0 uncertified 0 cuts 0
+age 10/26  103 s  maps 0 uncertified 0 cuts 0
+age 11/26  113 s  maps 0 uncertified 0 cuts 0
+age 12/26  123 s  maps 0 uncertified 0 cuts 0
+age 13/26  134 s  maps 0 uncertified 0 cuts 0
+age 14/26  144 s  maps 0 uncertified 0 cuts 0
+age 15/26  155 s  maps 0 uncertified 0 cuts 0
+age 16/26  165 s  maps 0 uncertified 0 cuts 0
+age 17/26  175 s  maps 0 uncertified 0 cuts 0
+age 18/26  186 s  maps 0 uncertified 0 cuts 0
+age 19/26  196 s  maps 0 uncertified 0 cuts 0
+age 20/26  206 s  maps 0 uncertified 0 cuts 0
+age 21/26  217 s  maps 0 uncertified 0 cuts 0
+age 22/26  229 s  maps 0 uncertified 0 cuts 0
+age 23/26  241 s  maps 0 uncertified 0 cuts 0
+age 24/26  254 s  maps 0 uncertified 0 cuts 0
+age 25/26  267 s  maps 0 uncertified 0 cuts 0
+age 26/26  280 s  maps 0 uncertified 0 cuts 0
+left1: energy made over moved 7.2e-09, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 f0657d24b035b8cc
+left1: G R G^H exceeds R in, by age: 966 924 819 643 486 254 110 81 54 36 27 17 14 10 5 4 4 2 2 2 0 0 0 0 0 0
+left1: largest excess over R, by age: 2e+02 41 11 5.8 2.4 1.6 2.1 2.8 3.8 5 6.4 7.5 7.9 7 5.5 5.7 5.1 3.9 2.3 0.76 0 0 0 0 0 0
+== left2 2026-12-26T22:43:43Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  21 s  maps 0 uncertified 0 cuts 0
+age 3/26  33 s  maps 0 uncertified 0 cuts 0
+age 4/26  43 s  maps 0 uncertified 0 cuts 0
+age 5/26  53 s  maps 0 uncertified 0 cuts 0
+age 6/26  63 s  maps 0 uncertified 0 cuts 0
+age 7/26  74 s  maps 0 uncertified 0 cuts 0
+age 8/26  84 s  maps 0 uncertified 0 cuts 0
+age 9/26  94 s  maps 0 uncertified 0 cuts 0
+age 10/26  106 s  maps 0 uncertified 0 cuts 0
+age 11/26  116 s  maps 0 uncertified 0 cuts 0
+age 12/26  127 s  maps 0 uncertified 0 cuts 0
+age 13/26  137 s  maps 0 uncertified 0 cuts 0
+age 14/26  147 s  maps 0 uncertified 0 cuts 0
+age 15/26  157 s  maps 0 uncertified 0 cuts 0
+age 16/26  169 s  maps 0 uncertified 0 cuts 0
+age 17/26  181 s  maps 0 uncertified 0 cuts 0
+age 18/26  192 s  maps 0 uncertified 0 cuts 0
+age 19/26  203 s  maps 0 uncertified 0 cuts 0
+age 20/26  215 s  maps 0 uncertified 0 cuts 0
+age 21/26  229 s  maps 0 uncertified 0 cuts 0
+age 22/26  242 s  maps 0 uncertified 0 cuts 0
+age 23/26  254 s  maps 0 uncertified 0 cuts 0
+age 24/26  267 s  maps 0 uncertified 0 cuts 0
+age 25/26  280 s  maps 0 uncertified 0 cuts 0
+age 26/26  294 s  maps 0 uncertified 0 cuts 0
+left2: energy made over moved 8.1e-09, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 27b40b69752be764
+left2: G R G^H exceeds R in, by age: 966 924 816 639 490 242 114 82 55 37 27 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+left2: largest excess over R, by age: 2e+02 42 12 5.9 2.5 1.5 2 2.7 3.6 4.8 6.2 7.5 8 7.2 5.7 5.9 5.4 4.1 2.4 0.87 0 0 0 0 0 0
+== left3 2026-12-26T22:49:04Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  22 s  maps 0 uncertified 0 cuts 0
+age 3/26  32 s  maps 0 uncertified 0 cuts 0
+age 4/26  42 s  maps 0 uncertified 0 cuts 0
+age 5/26  53 s  maps 0 uncertified 0 cuts 0
+age 6/26  64 s  maps 0 uncertified 0 cuts 0
+age 7/26  75 s  maps 0 uncertified 0 cuts 0
+age 8/26  85 s  maps 0 uncertified 0 cuts 0
+age 9/26  96 s  maps 0 uncertified 0 cuts 0
+age 10/26  106 s  maps 0 uncertified 0 cuts 0
+age 11/26  117 s  maps 0 uncertified 0 cuts 0
+age 12/26  128 s  maps 0 uncertified 0 cuts 0
+age 13/26  139 s  maps 0 uncertified 0 cuts 0
+age 14/26  150 s  maps 0 uncertified 0 cuts 0
+age 15/26  162 s  maps 0 uncertified 0 cuts 0
+age 16/26  173 s  maps 0 uncertified 0 cuts 0
+age 17/26  183 s  maps 0 uncertified 0 cuts 0
+age 18/26  194 s  maps 0 uncertified 0 cuts 0
+age 19/26  204 s  maps 0 uncertified 0 cuts 0
+age 20/26  215 s  maps 0 uncertified 0 cuts 0
+age 21/26  227 s  maps 0 uncertified 0 cuts 0
+age 22/26  239 s  maps 0 uncertified 0 cuts 0
+age 23/26  252 s  maps 0 uncertified 0 cuts 0
+age 24/26  265 s  maps 0 uncertified 0 cuts 0
+age 25/26  279 s  maps 0 uncertified 0 cuts 0
+age 26/26  292 s  maps 0 uncertified 0 cuts 0
+left3: energy made over moved -6.6e-09, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 4cd060f405609668
+left3: G R G^H exceeds R in, by age: 966 922 819 644 483 254 112 81 53 36 26 17 14 10 5 4 4 2 2 2 0 0 0 0 0 0
+left3: largest excess over R, by age: 1.9e+02 40 12 5.5 2.3 1.5 1.9 2.6 3.5 4.6 5.9 7.1 7.6 6.8 5.6 5.9 5.4 4.2 2.5 0.91 0 0 0 0 0 0
+== left4 2026-12-26T22:54:24Z
+age 1/26  11 s  maps 0 uncertified 0 cuts 0
+age 2/26  22 s  maps 0 uncertified 0 cuts 0
+age 3/26  33 s  maps 0 uncertified 0 cuts 0
+age 4/26  43 s  maps 0 uncertified 0 cuts 0
+age 5/26  53 s  maps 0 uncertified 0 cuts 0
+age 6/26  63 s  maps 0 uncertified 0 cuts 0
+age 7/26  74 s  maps 0 uncertified 0 cuts 0
+age 8/26  85 s  maps 0 uncertified 0 cuts 0
+age 9/26  95 s  maps 0 uncertified 0 cuts 0
+age 10/26  106 s  maps 0 uncertified 0 cuts 0
+age 11/26  116 s  maps 0 uncertified 0 cuts 0
+age 12/26  129 s  maps 0 uncertified 0 cuts 0
+age 13/26  138 s  maps 0 uncertified 0 cuts 0
+age 14/26  148 s  maps 0 uncertified 0 cuts 0
+age 15/26  158 s  maps 0 uncertified 0 cuts 0
+age 16/26  169 s  maps 0 uncertified 0 cuts 0
+age 17/26  180 s  maps 0 uncertified 0 cuts 0
+age 18/26  191 s  maps 0 uncertified 0 cuts 0
+age 19/26  201 s  maps 0 uncertified 0 cuts 0
+age 20/26  213 s  maps 0 uncertified 0 cuts 0
+age 21/26  225 s  maps 0 uncertified 0 cuts 0
+age 22/26  237 s  maps 0 uncertified 0 cuts 0
+age 23/26  250 s  maps 0 uncertified 0 cuts 0
+age 24/26  264 s  maps 0 uncertified 0 cuts 0
+age 25/26  278 s  maps 0 uncertified 0 cuts 0
+age 26/26  294 s  maps 0 uncertified 0 cuts 0
+left4: energy made over moved 1.4e-08, maps 0, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 7f677cddd102ca23
+left4: G R G^H exceeds R in, by age: 966 926 818 644 483 247 109 80 55 36 27 17 14 10 4 4 4 2 2 2 0 0 0 0 0 0
+left4: largest excess over R, by age: 2.1e+02 45 12 6.2 2.6 1.6 2.1 2.7 3.6 4.8 6.1 7.2 7.6 6.7 5.6 5.8 5.2 4 2.3 0.8 0 0 0 0 0 0
+all runs done 2026-12-26T22:59:47Z
+DONE exit 0

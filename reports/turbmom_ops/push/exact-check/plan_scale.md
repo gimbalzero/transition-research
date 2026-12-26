@@ -15,7 +15,7 @@
 | Form and print program | `tools/exact_check_uncut.py`; the order of runs in `tools/exact_check_uncut_chain.sh`. Nothing in `tools/exact_check.py` or `src/turbmom/exact_check.py` is changed, so form 1c's path gives the same bits (*26 December, 21:48 UTC:* `tools/exact_check.py` was since changed for memory only, e33de77; its output on D is the same, line for line) | committed with this page |
 | Known answers (N2) | `validation/turbmom_exact_check_uncut.py` and `.log`: against class `Uncut` 1e-10; energy at each age 1e-10; second program "without step M" 1% | hold |
 | Print program on made-up numbers (N4) | `tests/test_exact_check_uncut.py`: a known change of -0.2 is found; a small one with noise reads "less than"; each reason for "no answer" is caught; a changed file or a failed E1 to E3 stops it; stop and resume give the same bits | pass |
-| The ten runs on D (N3) | once, in `runs/exact/Duncut`, after box C's chain has ended | started 26 December, 21:52 UTC, commit 30ab37b |
+| The ten runs on D (N3) | once, in `runs/exact/Duncut`, after box C's chain has ended | done 26 December, 21:52 to 22:59 UTC, commit 30ab37b; result in `uncut.md` |
 
 **Readings of the text, fixed now.**
 - N3: the block sums are linked, not copied. Before the runs and again before printing, every file of `runs/exact/Dsums` is checked whole against `logs/D_sums.sha256`.

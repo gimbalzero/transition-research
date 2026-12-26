@@ -86,5 +86,5 @@ Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2,
 - The page for the second program had the pressure wave as k+p; it is k-p. Benedetta found it; the main program was right.
 
 ## Not checked
-The cause of the miss, the cap's share included (it cuts at every early age; no run without it exists); how bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The full test suite and CI haven't been run on this.
+The cause of the miss. A diagnosis of form 1c without its cut on D is in `uncut.md`; it names no cause and settles nothing about the cut. How bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The full test suite and CI haven't been run on this.
 The print program was changed for memory before C's words (it leaves out a pressure table it doesn't use); D's output stayed the same, line for line.

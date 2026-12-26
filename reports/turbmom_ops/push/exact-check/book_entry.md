@@ -20,6 +20,6 @@ The same test on box C (2 pi x pi, not audited yet) gives the same three words: 
 - Two routes to the exact side and two controls with known answers (one right, one wrong) make the word worth reading.
 - The main prediction, a miss on the uv part, failed. Undecided at the line isn't agreement.
 
-**Closed.** Nothing by my word. **Unsure.** The cause, the cap's share included; how bad another form would be.
+**Closed.** Nothing by my word. **Unsure.** The cause; how bad another form would be.
 **Whoever changes the form with this table in view** has a new idea and can't test it on D or C.
-**Files.** `push/exact-check/` (plan, amendment, report, logs, second program).
+**Files.** `push/exact-check/` (plan, amendment, report, logs, second program; `uncut.md`: form 1c without its cut on D, a diagnosis that settles nothing about the cut).
