@@ -31,3 +31,4 @@ Started 08:50 at commit cfd8419, 4 threads, nothing beside it. No flow value rea
 - 18:34: t = 31.501 of 50, 1.389 s/step, expected end about 00:15 on 27 Dec, 52 GB free, nothing odd.
 - 19:03: t = 33.001 of 50, 1.396 s/step, expected end about 00:18 on 27 Dec, 51 GB free, nothing odd.
 - 19:32: t = 34.751 of 50, 1.393 s/step, expected end about 00:14 on 27 Dec, 51 GB free, nothing odd.
+- 20:02: t = 36.250 of 50, 1.393 s/step, expected end about 00:16 on 27 Dec, 51 GB free, nothing odd.
