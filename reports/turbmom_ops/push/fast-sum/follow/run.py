@@ -57,6 +57,11 @@ def main():
                 g.failed("refused, state dropped"); print("REFUSED by the row guard: state dropped", flush=True); return None, None, None, None, "refused"
         print(f"{'cap   ' if cap else 'no cap'} energy {m['energy']:.4f} stirring {q:+.5f} | {'solved' if ok else 'NOT SOLVED'} in {m['n'] + 1} evaluations, {F.sums} sums: rate {m['rate']:.1e}, mean flow {m['mean']:.0e} | stirring's share of the supply {m['stirred']:.3f}, largest <uv> {m['share']:.3f}, lowest average {m['lowest_all']:.0e} (own {m['lowest']:.0e}), maps {m['maps']}, most cuts {m['cuts']}, uncertified {m['uncertified']} | {time.time() - T0:.0f} s", flush=True)
         return U, R, q, m, ok and m["uncertified"] == 0
+    def show(U, R):
+        """plan.md's own lines for a state without stirring, by the bench's own measure"""
+        go = Go.Run(ch, B.Form1c(border=border, pool=pool), s, Go.Run.fresh(U, R)); ev = B.evaluate(ch, go.find.memory, U, R, s); m = go.measure(ev, ch.linear(U), U, R)
+        lines = (("rate", m["rate"], 1e-3), ("work against loss", m["budget"], 5e-4), ("own momentum", m["own_momentum"], 5e-4), ("momentum point by point", m["momentum"], 5e-3)); print("plan.md's tenfold lines: " + ", ".join(f"{a} {b:.1e} ({'holds' if b < c else 'MISSES'} {c:g})" for a, b, c in lines) + f"; floor of the last {m['floor']:.1e}", flush=True)
+        return all(b < c for _, b, c in lines)
     def save(st):
         with open(path.with_suffix(".new"), "wb") as f: pickle.dump(st, f)
         os.replace(path.with_suffix(".new"), path)
@@ -93,6 +98,10 @@ def main():
         save(st)
     print("WORD of the path:", word(st["track"], st.get("stopped", False)), flush=True)
     if st["track"][-1]["q"] <= 0:
-        U, R, q, m, ok = solve(True, *st["before"][:2], 0.0, None, END); print("without stirring, from the last state before zero:", "settled" + (" but negative" if m["lowest_all"] < -1e-4 or m["lowest"] < -1e-2 else "") if ok else "NOT settled", flush=True); st.update(final=(U, R), stage="final"); save(st)
+        U, R, q, m, ok = solve(True, *st["before"][:2], 0.0, None, END)
+        if ok == "refused": print("without stirring: refused by the row guard; Ada decides")
+        else:
+            good = show(U, R); neg = m["lowest_all"] < -1e-4 or m["lowest"] < -1e-2
+            print("without stirring, from the last state before zero:", ("settled" + (" but negative" if neg else "")) if ok and good else "NOT settled", flush=True); st.update(final=(U, R), stage="final"); save(st)
     guard.close(); print("state", hashlib.sha256(open(path, "rb").read()).hexdigest()[:16], path.stat().st_size, "bytes")
 if __name__ == "__main__": words() if sys.argv[1] == "words" else main()

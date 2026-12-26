@@ -101,8 +101,10 @@ class Follow:
         make, stir = float(-2 * (w * uv * du).sum()), float(q * ch.total(self.Q1))
         e = np.linalg.eigvalsh(R[:, 1:])
         top = np.maximum(e[..., -1], 1e-300)
+        t = ch.mult[1:] * np.einsum("swaa->w", R[:, 1:]).real
+        big = t > 1e-4 * t.sum()                                              # plan.md: a wave's own line counts where the wave holds over 1e-4 of the energy
         return dict(rate=rate(res) / max(abs(make) + abs(stir), 1e-300), mean=float(np.abs(rm).max() / np.abs(ch.push(0 * R)).max()), energy=float(ch.total(R)), q=float(q), share=float(np.abs(uv).max()),
-                    stirred=stir / max(abs(make) + abs(stir), 1e-300), lowest=float(min((e[..., 0] / top).min(), 0)), lowest_all=float(min(e.min() / e.max(), 0)), uncertified=ev["info"].get("uncertified", 0),
+                    stirred=stir / max(abs(make) + abs(stir), 1e-300), lowest=float(min((e[..., 0] / top)[:, big].min(), 0)) if big.any() else 0.0, lowest_all=float(min(e.min() / e.max(), 0)), uncertified=ev["info"].get("uncertified", 0),
                     maps=ev["info"].get("maps", 0), cuts=max(ev["info"].get("cuts", [0]), default=0))
 
     def settle(self, U, R, q, energy=None, line=1e-3, most=30, tell=None):
