@@ -4,7 +4,7 @@ Draft, unjudged as a whole; which parts are judged is said below. Everything num
 **Answer in five lines**
 1. **On paper, yes, as a problem:** for form 1c the layer where height is the only size is closed, partner sums converge by counting, and the slope would come out as kappa² = I, a pure number, at a cost without speed in it. Existence of a solution is not shown. We found no proof that it is impossible.
 2. **In practice, not yet.** The checks set before the solve are not all met, so by our own plan it was not started. The one that stopped us is K2b: with the cap, the rounds don't settle on a made-up steady state.
-3. **What stands in the way is the cap, as far as we can see.** Without it the same rounds bring the residual to 0.6% of production in three rounds; with it they swing or level off near 0.4 to 10 of production, for each of three made-up states.
+3. **What stands in the way is the cap, as far as we can see.** Without it the same rounds bring the residual to 0.6% of production in three rounds; with it they swing or level off, near 0.4 to 1 of production for one made-up state and near 9 for another. (A third state was tried with faulty rounds only.)
 4. **A steady state of 1c, if there is one, may hold memory that never fades.** The cap can keep alive what would fade without it; near a wall this is open (judged, with limits).
 5. **Real walls:** a no-slip wall is forgotten only as 1/ln of the distance. So even a clean kappa from here may differ from the slope of a channel at a given speed by an unknown term in 1/ln, possibly zero.
 
