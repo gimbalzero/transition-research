@@ -1,0 +1,1 @@
+form2          fine   Ko 1.852 flux 0.3967  change left 1.6e-04 after 16 rounds (111 s)

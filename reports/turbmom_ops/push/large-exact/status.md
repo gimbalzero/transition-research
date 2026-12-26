@@ -1,3 +1,3 @@
-**How far:** card in and stored unchanged (`lucasta/`), unjudged; its author says a moving border closes at the answer of like-sized swirls. Test by the fixed lines and a second reading of the papers under way. No run planned.
-**Expected end:** test and the one reply on 26 December; report well before 27 December 09:00 UTC.
-**Odd:** the card's most direct evidence was a Couette flow, which may support nothing; set aside (`lead_notes.md`). Names taken, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Lysander (judge, only if something survives).
+**How far:** card tested by the fixed lines (`oriane/test.md`), unjudged: thin-slice form dead for wall flow, the two other forms undecided, the explanation of the slope error parked, idea parked. The author's one reply is under way.
+**Expected end:** report on 26 December, well before 27 December 09:00 UTC. No run planned.
+**Odd:** form 2 is not the older stage rule its author took it for; its box number is its own and lies between pass and kill. Names taken, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Lysander (judge, only if something survives).
