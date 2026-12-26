@@ -43,3 +43,10 @@ Partners with py or py' small: the factor q(py) q(py') on R_p in h, in gain and 
 **Strength s:** 1 first. If the cap takes less than 5% of tr(G R G^H) at every age and direction, take 0.3, then 0.1; keep the first that reaches 5%. ("Takes": trace of G R G^H without M minus with M, over the trace of R, accumulated along the march with the cap on.)
 **Asked** at t = 0.1, 0.8, 1.5 and tau = 0.5, 1, 2: with f_1, f_2, f_3 and one more field f_5 (V = x² e^-x, W = x e^-x) the numbers <f_a, G R G^H f_b> for (a,b) = (1,1), (2,2), (3,3), (5,5), (1,3), (2,3), where <f,g> = int dy f*.g; the same without the cap; <f_a, h f_a> for the four fields; the share taken by the cap. Then <f_a, (Y + Y^H) f_a>, Y summed over ages from 0 to 2 with E1's F and S.
 Each to 0.5% by two resolutions in heights, ages and directions, or say what is reached. Pass line of the comparison 1%.
+
+## Correction, 26 December, before any comparison (found by Rosalba)
+T2 as written jumps at t = 0: V W* has one sign on each side, which no real state does (mirror: V W* is odd in t; with p -> -p it must be real at t = pi/2). T2 stays as it is, for whoever has done it. **T2s**, asked in the same way, is the smooth version:
+
+    W_1 -> W_1 sin t,    W_2 -> W_2 sin 2t,    W_4 -> W_4 sin 2t,    g_4 = 0.3,    the formula for all t (conjugate rule and mirror now hold by themselves)
+
+**T3 uses the T2s fields**, in the state and as test fields f_1 to f_3 (at the asked t); f_5 stays V = x² e^-x, W = x e^-x. K2a is decided on T2s; T2 is reported beside it.
