@@ -1,0 +1,2 @@
+commit 4f49fa00 | energy 0.2488 | cases 
+case exact | held: [] | info {'emptiest': -2.3288255523602626, 'maps': 553, 'uncertified': 0, 'cuts': 10, 'kept': 29}

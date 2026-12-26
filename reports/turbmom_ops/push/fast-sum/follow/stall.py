@@ -54,6 +54,10 @@ if "exact" in case:                                                          # t
         if "ages" in opt:
             for cap in (1, 0):
                 for t in ("plan", "half", "twice"): X = S if cap and t == "plan" else System(cap, t); a1, a2 = P * X(d, True), P * X(d, True, "gain mean loss"); print(f"      cap {'on' if cap else 'off'}, ages '{t}': whole over own {size(a1) / size(a2):.4f}, along own {S.dot(a1, a2) / size(a2)**2:+.4f}", flush=True)
+own_e = np.maximum(abs(np.einsum("swaa->sw", R).real), 1e-300); own_e[:, 0] = np.inf
+for k in range(1, min(3, n) + 1):                                             # test 11: change of a block over the block's own energy
+    x = np.sqrt((abs(sum(c * z for c, z in zip(vh[-k], Z)))**2).sum((-1, -2))) / own_e; x = x / x[:, 8].max(); i = np.argsort(-x.ravel())[:9]; print(f"   soft direction {k}, change over the block's own energy, (0,4)'s larger half = 1: " + ", ".join(f"{name(*np.unravel_index(j, x.shape))} {x.ravel()[j]:.2g}" for j in i) + f"; blocks over 1: {(x > 1).sum()}")
+np.savez(Path(sys.argv[2]).with_suffix(".soft"), *[sum(c * z for c, z in zip(vh[-k], Z)) for k in range(1, min(3, n) + 1)])
 for k in range(1, min(3, n) + 1): where(sum(c * z for c, z in zip(vh[-k], Z)), f"soft direction {k} (stretch {s[-k]:.4f})"); where(sum(c * a for c, a in zip(u[:, n - k], V)), "   and what it moves")
 where(sum(c * z for c, z in zip(vh[0], Z)), f"stiffest direction (stretch {s[0]:.1f})")
 r = np.zeros(n + 1); w = guide(-V[min(29, n)]); q = own(w) - V[min(29, n)]; t = np.sqrt((abs(q)**2).sum((-1, -2)) / np.maximum((abs(V[min(29, n)])**2).sum((-1, -2)), 1e-300)); t[:, 0] = 0; i = np.argsort(-t.ravel())[:5]; print("guide's own equation, left by block at step 30's direction: " + ", ".join(f"{name(*np.unravel_index(j, t.shape))} {t.ravel()[j]:.1e}" for j in i))

@@ -1,0 +1,48 @@
+commit f5235d51 | energy 0.2492 | cases 
+case exact | held: [] | info {'emptiest': -0.015068271824105325, 'maps': 545, 'uncertified': 0, 'cuts': 10, 'kept': 29}
+own equation of a block, smallest stretch over its middle one: (0,4) 1 2.6e-07 (growth -1.1e-02), (0,4) 0 3.1e-07 (growth -8.4e-03), (0,8) 0 2.5e-06 (growth -2.1e-02), (0,8) 1 2.7e-06 (growth -2.5e-02), (0,12) 0 1.4e-05 (growth -4.4e-02), (0,12) 1 1.4e-05 (growth -4.3e-02), (0,16) 0 5.2e-05 (growth -6.7e-02), (0,16) 1 5.2e-05 (growth -6.5e-02); blocks that grow 0:  | 312 s
+carried motions a block: 8 to 29 of 29; blocks with an impossible one 25
+   right side: (2,4) 1 0.01, (4,4) 1 0.01, (14,28) 1 0.01, (14,28) 0 0.01, (12,28) 1 0.01, (12,28) 0 0.01; first four 0.05 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+guide, own motion with its loss: closest to not decaying, over the block's middle value: (4,4) 1 1.6e-04 (largest growth +1.2e-02), (6,4) 0 1.2e-03 (largest growth +2.5e-03), (4,4) 0 1.6e-03 (largest growth +6.0e-03), (4,0) 1 2.1e-03 (largest growth -6.5e-04), (2,4) 1 4.9e-03 (largest growth +1.9e-03); blocks that grow 6
+   step 5: left 8.88e-01, guide's own miss so far 0.0e+00 | 380 s
+   step 10: left 7.92e-01, guide's own miss so far 0.0e+00 | 454 s
+   left at step 10: (0,4) 1 0.14, (0,4) 0 0.11, (4,4) 0 0.03, (6,4) 1 0.03, (4,4) 1 0.02, (6,4) 0 0.02; first four 0.30 | pairs: both carried 0.80, one 0.20, both empty 0.00; touching an impossible motion 0.03
+      the answer: (0,4) 1 0.57, (0,4) 0 0.43, (0,8) 0 0.00, (0,8) 1 0.00, (0,12) 0 0.00, (0,12) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+   step 15: left 7.55e-01, guide's own miss so far 0.0e+00 | 522 s
+   step 20: left 5.37e-01, guide's own miss so far 0.0e+00 | 595 s
+   step 25: left 4.69e-01, guide's own miss so far 0.0e+00 | 665 s
+   step 30: left 1.12e-01, guide's own miss so far 0.0e+00 | 731 s
+   left at step 30: (0,4) 0 0.20, (6,4) 0 0.11, (0,4) 1 0.10, (4,4) 0 0.10, (6,4) 1 0.06, (6,0) 0 0.04; first four 0.50 | pairs: both carried 0.76, one 0.24, both empty 0.00; touching an impossible motion 0.05
+      the answer: (0,4) 1 0.75, (0,4) 0 0.25, (0,8) 1 0.00, (0,8) 0 0.00, (0,12) 1 0.00, (0,12) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+   step 35: left 6.64e-03, guide's own miss so far 0.0e+00 | 794 s
+   step 39: left 8.59e-04, guide's own miss so far 0.0e+00 | 844 s
+   left at step 39: (0,4) 1 0.15, (6,4) 1 0.12, (0,4) 0 0.08, (4,4) 0 0.07, (6,4) 0 0.05, (4,0) 1 0.04; first four 0.42 | pairs: both carried 0.80, one 0.20, both empty 0.00; touching an impossible motion 0.02
+      the answer: (0,4) 1 0.71, (0,4) 0 0.29, (0,8) 1 0.00, (0,8) 0 0.00, (0,12) 1 0.00, (0,12) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+exact: steps to 0.1 31; at step 30 1.12e-01; end (39) 8.59e-04, really 9.01e-02; directions square to each other within 2.5e-12; guide's worst own miss 0.0e+00
+   guided system: smallest stretches [0.0065 0.0075 0.0405 0.0556 0.0947 0.125 ], middle 0.942, largest [11.55  2.74  2.69  2.15]
+   values nearest zero [-0.0098-0.0109j -0.0098+0.0109j -0.0888+0.j      0.0984+0.j
+  0.1713-0.0097j  0.1713+0.0097j]; negative ones 4, sizes [-0.174  -0.0888 -0.0098 -0.0098]
+   (R itself: (0,4) 1 largest)
+   parts of soft direction 1: own motion and loss +1.000, gain -0.002, loss by the partners -1.121, mean flow +0.001; whole -0.1213; its likeness to R +0.407
+      cap on, ages 'plan': whole over own 0.0067, along own -0.0025
+      cap on, ages 'half': whole over own 0.0304, along own +0.0063
+      cap on, ages 'twice': whole over own 0.0160, along own -0.0016
+      cap off, ages 'plan': whole over own 0.4673, along own +0.0097
+      cap off, ages 'half': whole over own 0.4687, along own +0.0133
+      cap off, ages 'twice': whole over own 0.4673, along own +0.0095
+   parts of soft direction 2: own motion and loss +1.000, gain -0.001, loss by the partners -1.059, mean flow +0.000; whole -0.0599; its likeness to R +0.181
+      cap on, ages 'plan': whole over own 0.0078, along own -0.0028
+      cap on, ages 'half': whole over own 0.0343, along own +0.0124
+      cap on, ages 'twice': whole over own 0.0274, along own -0.0106
+      cap off, ages 'plan': whole over own 0.4596, along own +0.0926
+      cap off, ages 'half': whole over own 0.4643, along own +0.0974
+      cap off, ages 'twice': whole over own 0.4594, along own +0.0926
+   soft direction 1 (stretch 0.0065): (0,4) 0 0.96, (0,4) 1 0.04, (0,8) 0 0.01, (0,8) 1 0.00, (4,4) 1 0.00, (4,4) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (0,4) 1 0.31, (0,4) 0 0.14, (4,4) 1 0.09, (4,4) 0 0.07, (4,0) 0 0.07, (0,8) 0 0.02; first four 0.60 | pairs: both carried 0.63, one 0.37, both empty 0.00; touching an impossible motion 0.15
+   soft direction 2 (stretch 0.0075): (0,4) 0 0.81, (0,4) 1 0.18, (0,8) 0 0.00, (0,8) 1 0.00, (4,4) 1 0.00, (4,4) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (4,4) 1 0.20, (4,4) 0 0.16, (4,0) 1 0.11, (4,0) 0 0.06, (0,4) 1 0.05, (6,4) 1 0.03; first four 0.53 | pairs: both carried 0.92, one 0.08, both empty 0.00; touching an impossible motion 0.02
+   soft direction 3 (stretch 0.0405): (0,4) 0 0.56, (0,4) 1 0.43, (0,8) 0 0.01, (0,8) 1 0.00, (0,12) 0 0.00, (0,12) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (4,4) 0 0.11, (4,4) 1 0.09, (6,4) 0 0.09, (0,4) 1 0.09, (6,4) 1 0.08, (6,0) 0 0.07; first four 0.37 | pairs: both carried 0.88, one 0.12, both empty 0.00; touching an impossible motion 0.02
+   stiffest direction (stretch 11.6): (0,4) 1 0.65, (0,4) 0 0.35, (0,8) 0 0.00, (0,8) 1 0.00, (0,12) 1 0.00, (0,12) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+guide's own equation, left by block at step 30's direction: (0,4) 0 2.5e-03, (2,16) 1 1.3e-03, (2,24) 1 1.2e-03, (6,12) 1 1.2e-03, (2,16) 0 1.2e-03
+numbers of the four blocks with most left: 1:8,1:11,0:8,0:10,0:11,1:2,1:3,1:19

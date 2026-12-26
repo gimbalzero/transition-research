@@ -1,0 +1,31 @@
+commit f5235d51 | energy 0.2492 | cases 
+case exact | held: ['(0,4) 1', '(4,4) 0', '(0,4) 0', '(6,4) 0'] | info {'emptiest': -0.015068271824105325, 'maps': 545, 'uncertified': 0, 'cuts': 10, 'kept': 29}
+own equation of a block, smallest stretch over its middle one: (0,4) 1 2.6e-07 (growth -1.1e-02), (0,4) 0 3.1e-07 (growth -8.4e-03), (0,8) 0 2.5e-06 (growth -2.1e-02), (0,8) 1 2.7e-06 (growth -2.5e-02), (0,12) 0 1.4e-05 (growth -4.4e-02), (0,12) 1 1.4e-05 (growth -4.3e-02), (0,16) 0 5.2e-05 (growth -6.7e-02), (0,16) 1 5.2e-05 (growth -6.5e-02); blocks that grow 0:  | 315 s
+carried motions a block: 8 to 29 of 29; blocks with an impossible one 25
+   right side: (2,4) 1 0.01, (4,4) 1 0.01, (14,28) 1 0.01, (14,28) 0 0.01, (12,28) 1 0.01, (12,28) 0 0.01; first four 0.05 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+guide, own motion with its loss: closest to not decaying, over the block's middle value: (4,4) 1 1.6e-04 (largest growth +1.2e-02), (6,4) 0 1.2e-03 (largest growth +2.5e-03), (4,4) 0 1.6e-03 (largest growth +6.0e-03), (4,0) 1 2.1e-03 (largest growth -6.5e-04), (2,4) 1 4.9e-03 (largest growth +1.9e-03); blocks that grow 6
+   step 5: left 1.84e-01, guide's own miss so far 0.0e+00 | 385 s
+   step 10: left 7.22e-02, guide's own miss so far 0.0e+00 | 456 s
+   left at step 10: (4,4) 1 0.26, (4,0) 1 0.19, (6,4) 1 0.08, (0,8) 0 0.07, (6,0) 1 0.06, (6,8) 1 0.05; first four 0.59 | pairs: both carried 0.94, one 0.06, both empty 0.00; touching an impossible motion 0.02
+      the answer: (0,8) 0 0.73, (0,8) 1 0.26, (0,12) 0 0.01, (0,12) 1 0.00, (0,16) 0 0.00, (0,16) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+   step 15: left 2.63e-02, guide's own miss so far 0.0e+00 | 520 s
+   step 20: left 1.28e-03, guide's own miss so far 0.0e+00 | 589 s
+   step 21: left 4.94e-04, guide's own miss so far 0.0e+00 | 604 s
+   left at step 21: (6,4) 1 0.12, (8,4) 1 0.10, (6,12) 1 0.08, (8,4) 0 0.06, (2,0) 1 0.05, (0,8) 0 0.04; first four 0.36 | pairs: both carried 0.99, one 0.01, both empty 0.00; touching an impossible motion 0.00
+      the answer: (0,8) 0 0.75, (0,8) 1 0.24, (0,12) 0 0.01, (0,12) 1 0.00, (0,16) 0 0.00, (0,16) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+exact: steps to 0.1 9; at step 30 4.94e-04; end (21) 4.94e-04, really 6.94e-02; directions square to each other within 3.3e-13; guide's worst own miss 0.0e+00
+   guided system: smallest stretches [0.0271 0.0443 0.1708 0.2322 0.3147 0.4543], middle 0.931, largest [2.03 1.99 1.68 1.66]
+   values nearest zero [0.0409+0.0054j 0.0409-0.0054j 0.1841+0.j     0.2601+0.j
+ 0.3843+0.j     0.5197+0.j    ]; negative ones 0, sizes []
+   (R itself: (0,4) 1 largest)
+   parts of soft direction 1: own motion and loss +1.000, gain -0.007, loss by the partners -0.899, mean flow +0.000; whole +0.0940; its likeness to R -0.038
+   parts of soft direction 2: own motion and loss +1.000, gain -0.003, loss by the partners -0.923, mean flow +0.000; whole +0.0742; its likeness to R +0.031
+   soft direction 1 (stretch 0.0271): (0,8) 0 1.00, (0,8) 1 0.00, (4,4) 1 0.00, (0,12) 0 0.00, (4,8) 1 0.00, (0,12) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (4,4) 1 0.60, (4,0) 1 0.11, (4,12) 1 0.07, (0,8) 0 0.05, (4,12) 0 0.03, (4,0) 0 0.02; first four 0.83 | pairs: both carried 0.97, one 0.03, both empty 0.00; touching an impossible motion 0.01
+   soft direction 2 (stretch 0.0443): (0,8) 0 0.97, (0,8) 1 0.02, (4,4) 1 0.00, (0,12) 0 0.00, (4,8) 1 0.00, (0,12) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (4,4) 1 0.34, (4,0) 1 0.19, (0,8) 0 0.19, (4,8) 1 0.07, (4,0) 0 0.04, (4,12) 1 0.04; first four 0.79 | pairs: both carried 0.80, one 0.20, both empty 0.00; touching an impossible motion 0.08
+   soft direction 3 (stretch 0.1708): (0,8) 0 0.83, (0,8) 1 0.17, (0,12) 0 0.01, (0,12) 1 0.00, (0,16) 0 0.00, (0,16) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+      and what it moves: (6,4) 1 0.37, (6,8) 1 0.15, (6,0) 1 0.12, (6,12) 1 0.10, (0,8) 0 0.04, (6,0) 0 0.03; first four 0.75 | pairs: both carried 0.99, one 0.01, both empty 0.00; touching an impossible motion 0.00
+   stiffest direction (stretch 2.0): (0,8) 1 0.50, (0,8) 0 0.48, (0,12) 1 0.01, (0,12) 0 0.01, (0,16) 1 0.00, (0,16) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+guide's own equation, left by block at step 30's direction: (0,8) 0 1.9e-02, (0,16) 0 1.4e-02, (0,20) 0 1.3e-02, (0,12) 0 1.2e-02, (0,8) 1 1.1e-02
+numbers of the four blocks with most left: 1:11,1:12,1:27,0:12,1:1,0:16,1:28,0:1
