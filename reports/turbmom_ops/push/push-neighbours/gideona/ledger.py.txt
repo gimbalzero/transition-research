@@ -1,0 +1,20 @@
+"""Gideona, mode LINE: energy a levelled sheet can give, in the heat-equation toy of statements.py D, by marching (second method).
+Claim, by hand: sum over bursts of  integral Phi [ (S before + S after)/2 - U' ] dy  =  - nu T integral <s^2> dy.   s = S - U'."""
+import numpy as np
+from math import pi
+m, L, nu = 40, 3, 1.; n = m*L; dy = 1/m
+D = (np.eye(n, k=1)-np.eye(n))[:-1]/dy; ys = (np.arange(n)+.5)*dy-L/2; inn = np.abs(ys) < .5
+g = np.zeros(n); g[0], g[-1] = -1/dy, 1/dy; Lap = -D.T@D
+for x in (1., .3):
+    T = x/pi**2; K = 400; tt = T*(np.arange(K+1)/K)**2           # small steps just after the levelling
+    dts = np.diff(tt); ops = [np.linalg.inv(np.eye(n)-d*Lap/2) for d in dts]
+    V = ys*.5
+    for c in range(60):
+        V0 = V.copy(); sm = np.zeros(n-1); s2 = np.zeros(n-1); 
+        for d, op in zip(dts, ops):
+            W = op@(V+d*Lap@V/2+d*g); S = D@(V+W)/2; sm += d*S; s2 += d*S*S; V = W
+        B = V.copy(); V[inn] = V[inn].mean(); Phi = np.cumsum(V-B)[:-1]*dy
+    U = sm/T; rate2 = s2-T*U*U
+    left = (Phi*((D@B+D@V)/2-U)).sum()*dy; right = -nu*rate2.sum()*dy; mid = n//2-1; Z = (Phi*(D@B)).sum()/(Phi*U).sum()
+    print(f"T={x} l^2/(pi^2 nu): left {left:.6f} right {right:.6f}; middle t/(nu U') {Phi[mid]/T/U[mid]:.2f}; "
+          f"S before / U': middle {(D@B)[mid]/U[mid]:.2f}, weighted with moved momentum {Z:.2f}")

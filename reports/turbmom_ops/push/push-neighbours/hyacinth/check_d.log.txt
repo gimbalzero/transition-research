@@ -1,0 +1,19 @@
+== 5: ring, a=1, no viscosity, Poisson in time; clocked = only row A in odd halves, only row B in even halves (rate per half K)
+  K  1: same mix always 1.011 (U' 0.79..1.28)   clocked 1.018 (U' 0.00..5.33)   (statement 5 says 1 for both; bound 2)
+  K  4: same mix always 0.996 (U' 0.87..1.10)   clocked 0.922 (U' 0.00..5.32)   (statement 5 says 1 for both; bound 2)
+  K 20: same mix always 1.000 (U' 0.94..1.05)   clocked 0.395 (U' 0.00..5.03)   (statement 5 says 1 for both; bound 2)
+  bricks, each row at once, equal waits, TRUE time mean (shear 0.0 to 5.0, not even): 2.000; against the even mean over shifted columns: 1.515
+== 7: strangers in the made-up channel (check_b, profile 1, sizes 2..59): does the time mean return U?
+  seed 1: rms(time mean - U)/U max 1.2e-03 (laminar would be 0.5); work/(a sum B^2) 0.997
+  seed 2: rms(time mean - U)/U max 2.6e-04 (laminar would be 0.5); work/(a sum B^2) 0.999
+== 13, continued: seeds larger by e^0.7, whole wiping, scale-free seed law
+  seeds 2 cut 1e-03: miss nan wiping rate at l=.05 .2 .8 nan nan nan
+  seeds 2 cut 1e-04: miss nan wiping rate at l=.05 .2 .8 nan nan nan
+  seeds 2 cut 1e-05: miss nan wiping rate at l=.05 .2 .8 nan nan nan
+  seeds 2 cut 1e-06: miss nan wiping rate at l=.05 .2 .8 nan nan nan
+  seeds 2 cut 1e-07: miss nan wiping rate at l=.05 .2 .8 nan nan nan
+  seeds 4 cut 1e-03: miss 6e-12 wiping rate at l=.05 .2 .8 0.39252 0.49607 0.91016
+  seeds 4 cut 1e-04: miss 8e-13 wiping rate at l=.05 .2 .8 0.41983 0.53503 0.99569
+  seeds 4 cut 1e-05: miss 6e-12 wiping rate at l=.05 .2 .8 0.43157 0.55215 1.03433
+  seeds 4 cut 1e-06: miss 3e+01 wiping rate at l=.05 .2 .8 26.28423 103.37268 411.63716
+  seeds 4 cut 1e-07: miss 9e+02 wiping rate at l=.05 .2 .8 158.72689 633.48586 2531.97176

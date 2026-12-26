@@ -1,0 +1,42 @@
+"""Hyacinth: 5 with the TRUE time mean of the column; 7 by simulation; 13 with smaller cuts."""
+import numpy as np
+g=np.random.default_rng(8)
+print("== 5: ring, a=1, no viscosity, Poisson in time; clocked = only row A in odd halves, only row B in even halves (rate per half K)")
+def ring(K,clocked,N=40,l=10,H=6000):
+    yl=np.arange(l)-(l-1)/2; v=np.zeros(N); acc=np.zeros(N); T=0; wk=[]           # shear 1 + time mean of v
+    for h in range(H):
+        t=0
+        while True:
+            d=g.exponential(1/K); dd=min(d,1-t); acc+=v*dd; T+=dd; t+=d
+            if t>=1: break
+            s=(g.integers(N//l)*l+(h%2)*l//2)%N if clocked else g.integers(N)
+            i=(s+np.arange(l))%N; V=v[i]+yl; q=V.mean()-V; v[i]+=q; wk.append((s,q))
+    u=acc/T; W=B=0
+    for s,q in wk: z=u[(s+np.arange(l))%N]+yl; z=z-z.mean(); W-=z@q; B+=z@z
+    sh=1+np.diff(np.r_[u,u[0]]); return W/B,sh.min(),sh.max()
+for K in (1,4,20): print(f"  K {K:2d}: same mix always %.3f (U' %.2f..%.2f)   clocked %.3f (U' %.2f..%.2f)   (statement 5 says 1 for both; bound 2)"%(ring(K,False)+ring(K,True)))
+v=np.zeros(40);l=10;yl=np.arange(l)-4.5;st=[];q=[]
+for r in range(60):
+    for j in range(4): i=(j*l+(r%2)*5+np.arange(l))%40; V=v[i]+yl; d=V.mean()-V; v[i]+=d; q.append((r,i,d))
+    st.append(v.copy())
+u=(st[-1]+st[-2])/2; W=B=0
+for r,i,d in q[-80:]: z=u[i]+yl; z=z-z.mean(); W-=z@d; B+=z@z
+print(f"  bricks, each row at once, equal waits, TRUE time mean (shear {1+np.diff(u).min():.1f} to {1+np.diff(u).max():.1f}, not even): {W/B:.3f}; against the even mean over shifted columns: {-sum(yl@d for r,i,d in q[-80:])/(80*(yl@yl)):.3f}")
+print("== 7: strangers in the made-up channel (check_b, profile 1, sizes 2..59): does the time mean return U?")
+from scipy.optimize import nnls
+N=60;dy=1/N;f=np.arange(1,N)*dy;nu=.004;nut=.03*(1-(2*f-1)**2)**3;Up=(.5-f)/(nu+nut);t=nut*Up;U=np.r_[0,np.cumsum(Up*dy)]+.25*dy/nu
+A=[];pl=[]
+for l in range(2,60):
+    for s in range(N-l+1): V=U[s:s+l];F=np.zeros(N+1);F[s+1:s+l+1]=-np.cumsum(V-V.mean())*dy;A.append(F[1:N]);pl.append((s,l))
+n,_=nnls(np.array(A).T,t,maxiter=20000); k=np.nonzero(n)[0]
+L=2*np.eye(N)-np.eye(N,k=1)-np.eye(N,k=-1);L[0,0]=L[-1,-1]=3; lam,Q=np.linalg.eigh(nu*L/dy**2); vs=Q@((Q.T@np.ones(N))/lam)
+for sd in (1,2):
+    g=np.random.default_rng(sd); v=U.copy(); acc=np.zeros(N);T=0;rate=n.sum();W=B=0
+    ks=g.choice(k,size=60000,p=n[k]/rate); ts=g.exponential(1/rate,60000)
+    for j,dt in zip(ks,ts):
+        s,l=pl[j]; V=v[s:s+l]; z=U[s:s+l]-U[s:s+l].mean(); q=V.mean()-V; W-=z@q;B+=z@z; v[s:s+l]=V+q; c=Q.T@(v-vs); acc+=vs*dt+Q@(c*(1-np.exp(-lam*dt))/lam); T+=dt; v=vs+Q@(c*np.exp(-lam*dt))
+    print(f"  seed {sd}: rms(time mean - U)/U max {np.sqrt(((acc/T-U)**2).mean())/U.max():.1e} (laminar would be {np.sqrt(((vs-U)**2).mean())/U.max():.1f}); work/(a sum B^2) {W/B:.3f}")
+print("== 13, continued: seeds larger by e^0.7, whole wiping, scale-free seed law")
+src=open('check_b.py').read(); exec(src[src.index("def pop("):src.index("for m,bias in ((4.,.7)")])
+for m in (2.,4.):
+    for cut in (1e-3,1e-4,1e-5,1e-6,1e-7): r,h,N=pop(cut,m,.7,per=8); print(f"  seeds {m:.0f} cut {cut:.0e}: miss {r:.0e} wiping rate at l=.05 .2 .8 "+" ".join(f"{z:.5f}" for z in h))

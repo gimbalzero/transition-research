@@ -1,0 +1,17 @@
+"""Own breeding program on a ring: checks the card's h and C7. Uniform mean shear, no viscosity."""
+import numpy as np, heapq, math
+def run(m,q,reach,clock,n=16,Lp=48,N=40000,seed=0,kick=None):
+    r=np.random.default_rng(seed); L=n*Lp; u=np.zeros(L); y=np.arange(n)-(n-1)/2; I=(n**3-n)/12; pos=np.zeros(0,int); age=np.zeros(0)
+    pos=r.integers(0,L,60*m); age=r.random(60*m)*q; t=0; out=[]; SS=cnt=0
+    for i in range(N):
+        if len(pos)==0: return None
+        S=np.ones(len(pos)) if clock=="mean" else np.maximum(((u[(pos[:,None]+np.arange(n))%L]+y)@y)/I,0)
+        w=np.where(S>1e-12,(q-age)/np.maximum(S,1e-12),1e18); j=int(np.argmin(w)); dt=max(w[j],0); t+=dt; age=age+S*dt; p=pos[j]
+        d=np.abs((pos-p+L//2)%L-L//2); keep=d>=n; keep[j]=False; pos=pos[keep]; age=age[keep]
+        ix=(p+np.arange(n))%L; V=u[ix]+y; V-=V.mean(); 
+        if i>N//4: SS+=V@y/I; cnt+=1; t0=t0 if cnt>1 else t
+        u[ix]-=V; new=r.integers(0,L,m) if reach is None else (p+np.round((r.random(m)*2-1)*reach*n).astype(int))%L
+        pos=np.r_[pos,new]; age=np.r_[age,np.zeros(m)]
+    h=cnt*2*n/L/(t-t0); return h,SS/cnt,h*SS/cnt/24
+print("h = wiping rate / U', eta, stress/(U' l)^2; card: 0.461 0.95 .0183 | 0.476 1.40 .0276 | 0.722 1.44 .0431")
+for a in ((4,2.,None,"mean"),(4,2.,None,"patch"),(4,2.,1.,"patch")): print("  ",a,[tuple(round(z,4) for z in run(*a,seed=s)) for s in (1,2)])

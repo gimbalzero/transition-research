@@ -1,0 +1,46 @@
+"""Form 1, (1a)-(1c), many sizes, made-up K, over a wall, stress GIVEN (so no flow solve). For given counts n the momentum line is linear in U'
+and is solved exactly; then only ln n is left. Fourth arrangement of this program (time marching for n and U' together, then Newton): the first three didn't converge (folder unconverged)."""
+import numpy as np, time, sys
+T0=time.time()
+def setup(M=80,sizes=(3,5,7,11,17,25,37,55),m=4.,bias=0.,sig=.5,nu=1e-3,R=30.,q=2.,stress=None,halves=False,reach=1.):
+    c=[(a,i) for a in sizes for i in range(M-a+1)]; L=np.array([a/M for a,i in c]); Y=np.array([(i+a/2)/M for a,i in c]); N=len(L)
+    f=(np.arange(M-1)+1)/M                                                                # faces between cells; walls carry no burst stress
+    ph=np.clip(L[None]**2/4-(f[:,None]-Y[None])**2,0,None)/2; wt=ph/ph.sum(0)
+    w=np.exp(-(np.log(L[:,None]/L[None])-bias)**2/2/sig**2)*np.clip(reach*(L[:,None]+L[None])/2-np.abs(Y[:,None]-Y[None])+.5/M,0,1/M)
+    K=m*w/w.sum(0); ov=np.clip(((L[:,None]+L[None])/2-np.abs(Y[:,None]-Y[None]))*M,0,1)
+    t=(1-np.clip((f-.5)/.5,0,1)**2) if stress is None else stress(f)
+    if halves: L=np.r_[L,L];Y=np.r_[Y,Y];ph=np.hstack([ph,ph]);wt=np.hstack([wt,wt]);K=np.block([[K,K],[K,K]])/2;ov=np.block([[ov,ov],[ov,ov]])
+    return dict(f=f,L=L,Y=Y,ph=ph,wt=wt,K=K,ov=ov,t=t,nu=nu,R=R,q=q,sizes=np.unique(L))
+def full(p,x,jac=True):
+    N=len(p['L']); M=len(p['f']); n=np.exp(x[:N]); Up=x[N:]; S0=p['wt'].T@Up; S=np.maximum(S0,.02); Kn=p['K']@n; hh=p['ov']@n; vis=p['R']*p['nu']/(S*p['L']**2)
+    A=np.log(Kn)-p['q']*hh/S-vis-x[:N]; B=p['t']-(p['ph']*S0)@n-p['nu']*Up; f=np.r_[A,B]
+    if not jac: return f,n,S0,Up
+    J=np.zeros((N+M,N+M)); J[:N,:N]=p['K']*n/Kn[:,None]-p['q']*p['ov']*n/S[:,None]; J[np.arange(N),np.arange(N)]-=1
+    J[:N,N:]=(((p['q']*hh/S+vis)/S)*(S0>.02))[:,None]*p['wt'].T; J[N:,:N]=-p['ph']*S0*n; J[N:,N:]=-(p['ph']*n)@p['wt'].T-p['nu']*np.eye(M); return f,J
+def parts(p,x): f,n,S0,Up=full(p,x,False); return f,n,S0,Up,S0
+C=10.                                          # speed of U' against n in the marching; the end state doesn't depend on it
+def solve(p,seed=0,start=1.,steps=700):
+    r=np.random.default_rng(seed); N=len(p['L']); M=len(p['f']); fac=np.exp(r.normal(0,1,len(np.unique(p['L']))))
+    x=np.r_[np.log(start*.02/p['L']*fac[np.searchsorted(np.unique(p['L']),p['L'])]),np.full(M,8.)]; D=np.r_[np.ones(N),np.full(M,C)]; dt=.02; f,J=full(p,x)
+    for i in range(steps):
+        m=np.abs(f).max()
+        if m<1e-10: break
+        while True:
+            d=np.linalg.solve(np.diag(1/(D*dt))-J,f); big=max(np.abs(d[:N]).max(),np.abs(d[N:]).max()/(1+np.abs(x[N:]).max()))
+            if big<.7 or dt<1e-6: break
+            dt*=.5
+        x=x+d; f,J=full(p,x); dt=min(dt*(1.3 if big<.3 else 1.),.5 if np.abs(f).max()>.05 else 1e9)
+    return x,np.abs(f).max(),J
+def show(name,p,ln,res,J=None):
+    A,n,S,Up,S0=parts(p,ln); f=p['f']; w=p['ph']*S0*n; share=np.array([w[:,p['L']==a].sum() for a in p['sizes']])/w.sum(); g=[np.argmin(abs(f-a)) for a in (.1,.2,.3,.4,.5)]
+    print(f"{name:28s} miss {res:.0e} | yU':",*(f"{f[i]*Up[i]:6.2f}" for i in g),"| size/y:",*(f"{(w[i]*p['L']).sum()/w[i].sum()/f[i]:.2f}" for i in g),"| stress by size:",*(f"{a:.2f}" for a in share),f"| least S {S0.min():.2g}, U' {Up.min():.2g}",flush=True)
+    if J is not None: s=np.linalg.svd(J)[1]; print(f"      free directions (C1) {(s<1e-6*s[0]).sum()} of {len(s)}, between {((s>=1e-6*s[0])&(s<1e-3*s[0])).sum()}, smallest/largest {s[-1]/s[0]:.1e}; fastest growth in round time {np.linalg.eigvals(J).real.max():+.2f}")
+    return Up
+b0=[0.,.3,-.3]
+for b in b0:
+    p=setup(bias=b); x,r,J=solve(p); U=show(f"size bias {b:+.1f}",p,x,r,J); x2,r2,_=solve(p,3,30.); print(f"      second start: miss {r2:.0e}, U' differs by {np.abs(parts(p,x2)[3]/U-1).max():.1e}",flush=True)
+for nm,kw in (("viscous size halved",dict(R=7.5)),("smallest size left out",dict(sizes=(5,7,11,17,25,37,55))),("size steps finer",dict(sizes=(3,4,5,6,7,9,11,14,17,21,25,31,37,45,55))),("q x1.5",dict(q=3.)),
+   ("seeds land nearer",dict(reach=.5)),("C6 stress falls to zero",dict(stress=lambda h:1-h)),("60 heights",dict(M=60,sizes=(3,5,7,11,17,25,37)))):
+    p=setup(**kw); x,r,J=solve(p); show(nm,p,x,r,J if nm=="60 heights" else None)
+p=setup(M=60,sizes=(5,11,25)); a=parts(p,solve(p)[0])[3]; p=setup(M=60,sizes=(5,11,25),halves=True); x,r,_=solve(p); print(f"C3 halves: miss {r:.0e}, U' differs by {np.abs(parts(p,x)[3]/a-1).max():.1e}")
+print(f"time {time.time()-T0:.0f} s")

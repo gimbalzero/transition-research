@@ -1,0 +1,64 @@
+"""Florian, checks for reply.md. Made-up levellings on a line; nothing solved for a flow. a = 1 unless said."""
+import numpy as np, time
+T0=time.time(); g=np.random.default_rng(11)
+print("== 1  work bound for ANY mean profile: R = sum W / sum B^2, B^2 = int_patch (U-mean)^2; paper: strangers a, any order at most 2a/(2-a)")
+def lev(v): return v-v.mean()
+def cyc(ev,N,a=1.):                       # periodic cycle; U = the average over states with free dwell times
+    u=np.zeros(N); ix=[np.arange(s,s+m)%N for s,m in ev]; b=[np.arange(m)*1. for s,m in ev]
+    for it in range(500):
+        o=u.copy(); A=[]; st=[]
+        for i,y in zip(ix,b):
+            V=lev(u[i]+y); A.append(V@V); u=u.copy(); u[i]-=a*V; st.append(u)
+        if np.abs(o-u).max()<1e-12: break
+    B=np.array([[ (lambda v:v@v)(lev(s[i]+y)) for i,y in zip(ix,b)] for s in st]).sum(1)      # dwell only in one state (B^2 convex in U: mixtures lie lower)
+    return sum(A),B,st,ix,b
+def ratio(A,st,ix,b,w,a): U=sum(x*s for x,s in zip(w,st)); B=sum((lambda v:v@v)(lev(U[i]+y)) for i,y in zip(ix,b)); return a*(2-a)/2*A/B if B>1e-9 else 0.
+N=24
+for a in (1.,.5):
+    top=0; used=0; keep=None
+    for start in range(10):
+        m=int(g.integers(2,7)); ev=[(int(g.integers(N)),int(g.integers(3,16))) for _ in range(m)]; w=g.dirichlet(np.ones(m)); r=0
+        for t in range(350):
+            e2,w2=list(ev),np.abs(w+g.normal(0,.1,m)*(g.random()<.5)); w2/=w2.sum(); j=int(g.integers(m))
+            if g.random()<.6: e2[j]=(int(e2[j][0]+g.integers(-3,4))%N,int(np.clip(e2[j][1]+g.integers(-3,4),3,18)))
+            A,B,st,ix,b=cyc(e2,N,a); q=ratio(A,st,ix,b,w2,a) if A>1e-6 else 0.; used+=1
+            if q>=r: ev,w,r=e2,w2,q
+        if r>top: top,keep=r,(ev,w)
+    print(f"  a={a}: largest R in {used} searched cycles with uneven mean shear {top:.3f} (bound {2*a/(2-a):.3f}, strangers {a})")
+    A,B,st,ix,b=cyc(keep[0],N,a); Um=sum(x*q for x,q in zip(keep[1],st))+np.arange(N); print(f"     that cycle: energy taken {a*(2-a)/2*A:.3f}, bursts {[(int(i),int(j)) for i,j in keep[0]]}, dwell {np.round(keep[1],2)}, mean shear {np.diff(Um).min():.2f} to {np.diff(Um).max():.2f}")
+print("  U and the dwell times were free, so mean shear varies inside patches; Gideona's cycle type is inside this search")
+
+print("== 2  strangers under a log profile, patches down to the wall: R should be a")
+M=60; y=(np.arange(M)+.5)/M; U=np.log(y); pl=[(s,m) for m in (6,12,24) for s in range(M-m+1)]
+wt=np.array([1/m**2 for s,m in pl]); wt/=wt.sum()
+for a in (1.,.5):
+    D=np.zeros(M)
+    for p,(s,m) in zip(wt,pl): D[s:s+m]-=p*a*lev(U[s:s+m])         # average push of the bursts; the steady drive undoes it
+    v=np.zeros(M); W=B=0; e0=0
+    ch=g.choice(len(pl),size=150000,p=wt)
+    for k,c in enumerate(ch):
+        if k==30000: W=B=0; e0=v@v
+        s,m=pl[c]; f=lev(U[s:s+m]+v[s:s+m]); W+=a*(2-a)/2*(f@f); B+=(lambda z:z@z)(lev(U[s:s+m])); v[s:s+m]-=a*f; v-=D
+    print(f"  a={a}: R = {W/B:.3f}, with stored energy {(W+(v@v-e0)/2)/B:.3f}")
+
+print("== 3  fixed pushes: laid as bricks they are steady; memoryless they aren't (no viscosity)")
+L=20; N=400; z=np.arange(L)-(L-1)/2.; tri=np.where(z<0,1.,-1.)*.5*L/2      # push that turns a central step into two half steps
+u=np.zeros(N); e=[]
+for k in range(40*(N//L)): r=k//(N//L); s=(k%(N//L)*L+(r%2)*L//2)%N; u[(s+np.arange(L))%N]+=tri; e.append(u@u/N)
+print(f"  bricks: spread of the column at rounds 20 and 40: {e[20*(N//L)-1]:.3f} {e[-1]:.3f}")
+u=np.zeros(N); e=[]
+for k in range(8000): s=g.integers(N); u[(s+np.arange(L))%N]+=tri; e.append(u@u/N)
+print(f"  memoryless: after 2000, 4000, 8000 bursts: {e[1999]:.0f} {e[3999]:.0f} {e[-1]:.0f}")
+
+print("== 4  who is wiped more? n = A S/l^2, hazard h(l)/(A S) between a cut and a wall size 1")
+def share(r,shape,K=2000):                  # mean energy share taken from a seed on [0,1] by levelling an interval r, times the overlap measure 1+r
+    x=(np.arange(K)+.5)/K; f=np.sin(2*np.pi*x) if shape=='sine' else x-.5; f=f/np.sqrt((f**2).mean()); c1=np.r_[0,np.cumsum(f)]/K; c2=np.r_[0,np.cumsum(f*f)]/K
+    s=np.linspace(-r,1,1501); lo,hi=np.clip(s,0,1),np.clip(s+r,0,1); k=np.linspace(0,1,K+1); C=lambda c,q:np.interp(q,k,c)
+    q=(C(c2,hi)-C(c2,lo))-(C(c1,hi)-C(c1,lo))**2/r; return np.trapezoid(q,s)
+for nm,fn in (("whole wiping",lambda r:1+r),("levelled seed, sine",lambda r:share(r,'sine')),("levelled seed, straight line",lambda r:share(r,'line'))):
+    for cut in (.01,.0025):
+        out=[]
+        for l in (.05,.1,.2,.4,.8): r=np.geomspace(cut/l,1/l,160); out.append(np.trapezoid(np.array([fn(q) for q in r])/r**2*r,np.log(r)))
+        print(f"  {nm:30s} cut {cut:<6}: l = .05 .1 .2 .4 .8 :",*(f"{o:7.2f}" for o in out))
+print("  share x places for a small burst, r = .02 .04 .08:",*(f"{share(r,'sine'):.2e}" for r in (.02,.04,.08)),"| straight line",*(f"{share(r,'line'):.2e}" for r in (.02,.04,.08)))
+print(f"time {time.time()-T0:.0f} s")
