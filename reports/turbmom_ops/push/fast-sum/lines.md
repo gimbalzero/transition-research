@@ -33,4 +33,5 @@ Methods: plain stepping, simple repeating, Anderson mixing, Newton with inner st
 | N1 | "10 to 30 evaluations" from a wrong start, best method, worst of the starts and speeds | <= 30 | > 100 |
 | N2 | The same from a coarse-net answer | <= 10 on the fine net | > 30 |
 | N3 | The count's growth with range (speed) | <= 1.3 times per factor 5 | proportional to the range |
+| N4 | *Written before any number of it.* **Between walls, no flow solved:** a made-up state on a made-up mean flow, held steady by a stirring computed for that purpose (form 1c without its cap, mean flow fixed). From 10% off, the shrink of the error in one evaluation: only the memory held, against F and S held | at least 3 times fewer evaluations per factor 10 | no fewer |
 A round field has no walls, no shear and no streaks. It can show that 10 to 30 is too low, not that it is enough between walls.

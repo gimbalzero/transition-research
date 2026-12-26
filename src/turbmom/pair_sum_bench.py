@@ -172,3 +172,55 @@ def ratio_channel(net, Nv, nu, **kw):
 
     RatioChannel.partners = partners
     return RatioChannel(net, Nv, nu, **kw)
+
+
+def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, threads=4):
+    """one renewal with only the memory G held: gain and loss are solved for together, by GMRES over all waves at once.
+
+    ev: what v2_bench.evaluate returned for (Um, R). The bench's own renewal (F and S held) serves as the guide.
+    Each inner step costs one more partner sum over all ages, none of the memory. drift(tau) -> age x U(y) for a RatioNet, or None.
+    Returns the new R and the number of inner steps."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from .v2_bench import solve_waves
+    L, w, ages = ch.linear(Um), ev["w"], ev["ages"]
+    sym = lambda A: A + herm(A)
+    size = np.sqrt(ch.mult[None, :, None, None])
+
+    def sums(X):
+        call = lambda q: ch.partners(q[0] @ X, q[0]) if drift is None else ch.partners(q[0] @ X, q[0], drift(q[1]))
+        with ThreadPoolExecutor(threads) as ex:
+            return list(ex.map(call, zip(ev["G"], ages)))
+
+    def linear(d):
+        """change of L R + Y + h.c. - R/dt when R changes by d (hermitian), G held; F is a square, S and what it acts on a product"""
+        e = 1e-3 * np.sqrt(ch.total(R @ R) / max(ch.total(d @ d), 1e-300))
+        plus = sums(R + e * d)
+        out = L @ d - d / (2 * dt)
+        for wj, G, F, S, (F1, S1) in zip(w, ev["G"], ev["F"], ev["S"], plus):
+            out = out + wj * ((F1 - F) / e + S1 @ d + (S1 - S) @ R / e) @ herm(G)
+        return sym(out)
+
+    from .v2_bench import exchange
+    res = sym(L @ R) + exchange(ev, R) + Q
+    res[:, 0] = 0
+    guide = lambda b: solve_waves(L, dict(ev, F=0 * ev["F"]), np.zeros_like(R), dt, b, tol=1e-3, threads=threads)[0]
+    dot = lambda a, b: float((np.conj(a * size) * (b * size)).sum().real)
+    beta = np.sqrt(dot(res, res))
+    q, z, H = [-res / beta], [], np.zeros((most + 1, most))
+    for m in range(most):
+        z.append(guide(-q[-1]))
+        v = linear(z[-1])
+        v[:, 0] = 0
+        for i, b in enumerate(q):
+            H[i, m] = dot(b, v)
+            v = v - H[i, m] * b
+        H[m + 1, m] = np.sqrt(dot(v, v))
+        q.append(v / (H[m + 1, m] + 1e-300))
+        rhs = np.zeros(m + 2)
+        rhs[0] = beta
+        y = np.linalg.lstsq(H[: m + 2, : m + 1], rhs, rcond=None)[0]
+        if np.linalg.norm(H[: m + 2, : m + 1] @ y - rhs) < tol * beta:
+            break
+    d = sum(a * b for a, b in zip(y, z))
+    return R + (d + herm(d)) / 2, m + 1
