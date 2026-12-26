@@ -25,6 +25,6 @@ For a steady state, with A = exp(L age) and leaving out the fading,
     R - A R A^H  =  integral over ages of  A (exchange + q Q1) A^H
 
 So the survivors stay below R only where stirring and exchange together feed. Near laminar flow both are tiny, and Q1 puts almost nothing into fast viscous motions. There the survivors sit at the edge of R from the start. As soon as the exchange drains such a motion by more than the stirring gives and pressure makes it forget, the cap must cut.
-**So near laminar flow the closure lives at the cap's edge, in many motions at once.** That could be why the 15th solve is slow: many small cuts switching on and off. *Not shown.* What fits: rounds took one inner sum before the first renewal and 7 to 21 since. What would test it: the same step without the cap, which is a new solve and isn't run here.
+**So near laminar flow the closure lives at the cap's edge, in many motions at once.** That could be why the 15th solve is slow: many small cuts switching on and off. *Not shown, and weaker since:* at 11:55 a solve failed inside its linear part, where the memory and its cuts are held fixed. What fits: rounds took one inner sum before the first renewal and 7 to 21 since. What would test it: the same step without the cap, which is a new solve and isn't run here.
 
 **Not checked:** states above energy 0.183; the ages between 1.6 and 6.7 are spaced by the same ratio, so steps are up to 0.9 long there and the error of the age step isn't known; a second program.
