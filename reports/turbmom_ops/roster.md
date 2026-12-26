@@ -175,7 +175,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leopoldine** | judge: a search that keeps every state possible | - | - | done |
 | **Nikodem**, **Walburga**, **Evangeline**, **Tiberius**, **Emerentia**, **Radegund** | a swirl's memory and its direction: librarian; prior art; lines; inventor; examiner; judge | - | - | done |
 | **Eglantine** | judge: form 1c in real time | - | - | done |
-| **Cressida** | lead: exact motion on few waves, a control | direct simulation of wall turbulence | says what a run can't show before starting it | at work |
+| **Cressida** | lead: exact motion on few waves, a control | direct simulation of wall turbulence | says what a run can't show before starting it | done, machine kept for its end states |
 | **Philibert**, **Evariste**, **Mirabel** | runners of form 1c in real time: RT1 with its dead control; RT2; RT4 and RT5 (branches `claude/push-rt1`, `-rt2`, `-rt45`) | long computations | change nothing, interpret nothing | at work |
 | **Lavinia** | judge: the exact control | - | - | done |
 | **Gawain** | judge: the route by following | - | - | done |
@@ -196,6 +196,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Valerian, Melisande, Euphemia, Ambrosia, Crispin, Zenobia** | Serafina's team: inventor, lines, two examiners, prior art, judge | | | done |
 | **Corisande** | judge: rings, round 2 | neutral | | done |
 | **Aveline** | judge: Clothilde's plan | neutral | | done |
+| **Sidonie** | judge: the direct search for a steady state | neutral | | at work |
+| **Hildegund** | judge: the exact control | neutral | | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

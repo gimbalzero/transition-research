@@ -1,0 +1,8 @@
+commit 460297a; cmd: python tools/exact_control_run.py COMPARE /root/exact/prod
+E1 against E2, per cent at t = 0, 1, ...: energy 0.0 0.0 0.2 0.9 0.8 0.2 2.0 2.1 0.8 0.2 0.9 1.2 0.6 1.6 0.4 1.1 1.8 3.4 1.7 0.1 2.5; its line 5.0 5.0 12.2 10.3 10.8 9.8 12.6 11.8 10.9 11.2 9.1 11.6 11.0 9.7 10.9 9.6 9.4 9.8 9.0 10.4 9.3; largest <uv> 0.0 0.0 0.4 0.4 1.2 0.5 4.8 0.3 0.1 1.2 0.1 0.3 0.5 1.6 0.2 3.1 0.6 0.8 1.4 2.7 2.4: within the lines
+E1 against E3, per cent at t = 0, 1, ...: energy 0.1 1.1 0.2 0.6 3.2 0.9 0.2 1.4 1.2 1.3 1.5 0.2 0.6 1.7 1.1 3.6 1.1 2.8 1.4 0.6 2.4; its line 5.0 6.3 11.2 10.0 10.4 8.2 10.6 10.7 9.4 12.6 9.0 10.2 9.9 10.5 11.0 6.4 9.5 10.9 10.5 9.8 10.3; largest <uv> 0.8 0.1 0.8 1.1 1.2 0.2 0.2 1.5 1.7 1.0 2.4 1.7 0.8 0.8 0.3 0.9 1.9 2.1 0.4 0.5 1.8: within the lines
+words: {'E0': 'no answer', 'E1': 'lives for 20 units', 'E2': 'lives for 20 units', 'E3': 'lives for 20 units'}
+alive draws at the end, largest share of the energy: {'E1': '128, 1.3%', 'E2': '128, 1.3%', 'E3': '128, 1.5%'}
+E0's energy at the end below half of the lowest of the others: True
+WORD of C-exact: lives for 20 units  [the control hadn't died by 20 units]
+DONE exit 0
