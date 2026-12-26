@@ -1,0 +1,12 @@
+import json,glob,numpy as np
+def L(nm): return {o['seed']:o for o in (json.load(open(f)) for f in sorted(glob.glob('out/%s_*.json'%nm)))}
+for nm,keys in (('base',['0.500']),('strengths',['0.667','0.333']),('F3',['0.500']),('nk2',['0.500'])):
+    X=L(nm)
+    for k in keys:
+        R=[(s,o['res'][k]) for s,o in X.items()]; ok=[(s,r) for s,r in R if r['status']=='ok']; D=np.array([abs(r['D']) for _,r in ok])
+        print('== %s %s: nets done %d, settled %d, unsettled %s, not reached %s'%(nm,k,len(R),len(ok),[(s,round(abs(r['D']),3) if 'D' in r else None,round(abs(r['D14']),3) if 'D' in r else None) for s,r in R if r['status']=='unsettled'],[(s,X[s].get('stop')) for s,r in R if r['status']=='not reached']))
+        if not len(D): continue
+        print('   D<=.05: %d   D>=.20: %d   middle %d'%((D<=.05).sum(),(D>=.2).sum(),((D>.05)&(D<.2)).sum()),' quantiles 0 25 50 75 90 100:',np.quantile(D,[0,.25,.5,.75,.9,1]).round(4),'above .2:',[(s,round(r['D'],3)) for s,r in ok if abs(r['D'])>=.2],'sorted',np.sort(D).round(3).tolist())
+        print('   max |D14-D18| %.4f, max dE %.3f, other width: n %d, max diff %.4f; other trio busiest at the end: %d'%(max(abs(r['D']-r['D14']) for _,r in ok),max(r['dE'] for _,r in ok),sum(r.get('D_other_s') is not None for _,r in ok),max([abs(r['D']-r['D_other_s']) for _,r in ok if r.get('D_other_s') is not None]+[0]),sum(r['busy_final']!=X[s]['t0'] for s,r in ok)))
+        m=np.array([[np.log(r['est']/r['h'][0]),np.log(r['est']/r['h'][1])] for _,r in ok if r['est']==r['est'] and r['est']>0]); 
+        if len(m): print('   Edwards estimate ln(est/h), both twins, n=%d: quantiles 10 50 90'%len(m),np.quantile(m,[.1,.5,.9]).round(3),' twin-mean median %.3f, |.| median %.3f'%(np.median(m.mean(1)),np.median(abs(m))))

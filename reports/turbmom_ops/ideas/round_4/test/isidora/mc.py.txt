@@ -1,0 +1,20 @@
+# control only: random run of the six made-up numbers. exact loss+feeding half steps, RK4 for the trios.
+import sys,time
+from run import *
+seed=int(sys.argv[1]); o=json.load(open('out_first/base_%02d.json'%seed))['res']['0.500']; A,n,F,nt,t0,c0=setup(seed); c=o['c']; f=F<F.max()
+W=8000; dt=float(sys.argv[3]); T=float(sys.argv[2]); hs=[]
+for X in (A,flip(A,t0)):
+    r=np.random.default_rng(100+seed); x=(r.standard_normal((W,6))*np.sqrt(F)).T
+    e=np.exp(-n*dt/2)[:,None]; g=np.sqrt(F*(1-np.exp(-n*dt)))[:,None]
+    def N(x):
+        d=np.zeros_like(x)
+        for t,(i,j,k) in enumerate(TR): d[i]+=c*X[t,0]*x[j]*x[k]; d[j]+=c*X[t,1]*x[i]*x[k]; d[k]+=c*X[t,2]*x[i]*x[j]
+        return d
+    b=[];acc=0;cnt=0;ns=int(T/dt)
+    for s in range(ns):
+        x=e*x+g*r.standard_normal(x.shape); a1=N(x);a2=N(x+dt/2*a1);a3=N(x+dt/2*a2);a4=N(x+dt*a3); x=x+dt/6*(a1+2*a2+2*a3+a4); x=e*x+g*r.standard_normal(x.shape)
+        if s*dt>15 and s%10==0: acc=acc+x**2
+        if s*dt>15 and s%10==0: cnt+=1
+    E=acc/cnt; hw=(n[f,None]*(E[f]-F[f,None])).sum(0); hs.append((hw.mean(),hw.std()/W**.5)); print(seed,'E',E.mean(1).round(4),'+-',(E.std(1)/W**.5).round(4),flush=True)
+D=np.log(hs[0][0]/hs[1][0]); sd=np.hypot(hs[0][1]/hs[0][0],hs[1][1]/hs[1][0])
+print('seed',seed,'dt',dt,'h random',hs,'linear',o['h'],'D random %.4f +- %.4f linear %.4f'%(D,sd,o['D']),flush=True)

@@ -66,7 +66,6 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 5. *Outside view (Ansgar, `ideas/round_4/ansgar/card.md`):* a short equation, nothing fitted, right to a few per cent on every flow, is unlikely but not excluded. The reason: if shear is left out of the memory, kappa = kappa_1/theta, so 1% in the memory is 1% in the slope, and swirls of like size offer nothing small to control that error.
 
 ## 6. Next step
-**Are a swirl's partners strangers?** Take two motions that share everything a pair equation sees and differ only in the signs of whole trios. Do they *settle* to the same exchange? The test is six made-up swirls, solved as a steady linear problem; lines fixed before any size was known (card, section 4).
-- *Settle alike:* rings don't matter, and the memory is the one thing left to find.
-- *Settle far apart:* no new pair equation until somebody shows that rings cancel in a fluid.
-- Either way cost near a wall stays unsolved. No flow is simulated before an equation stands on paper.
+**Are a swirl's partners strangers?** Two motions share everything a pair equation sees and differ only in the signs of whole trios. On 40 made-up nets of six swirls they settled mostly within a few per cent of each other (median 3.7%, largest 34%). By the lines fixed before: **no decision** (TESTED, `ideas/round_4/test/isidora/report.md`). Six swirls hold one ring; a fluid holds very many, which may cancel or add.
+1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. A plan is being written; it goes to a judge, and nothing runs without the owner's yes.
+2. *Cost.* Whatever the answer, a pair equation near a wall takes days per flow today. Is that the program, or the equation? This is being asked on paper.

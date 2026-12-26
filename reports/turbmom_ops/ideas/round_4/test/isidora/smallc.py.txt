@@ -1,0 +1,23 @@
+from run import *
+from itertools import product
+def raw(A,n,F):
+    @lru_cache(None)
+    def M(m,o):
+        if o<0 or min(m)<0: return 0.
+        if sum(m)==0: return float(o==0)
+        s=0.
+        for a in range(6):
+            if m[a]==0: continue
+            for t,T in enumerate(TR):
+                if a in T:
+                    k=list(m);k[a]-=1
+                    for b in T: k[b]+=(b!=a)
+                    s+=m[a]*A[t,T.index(a)]*M(tuple(k),o-1)
+            if m[a]>1: k=list(m);k[a]-=2; s+=n[a]*F[a]*m[a]*(m[a]-1)*M(tuple(k),o)
+        return s/np.dot(m,n)
+    return M
+def h_orders(A,n,F):
+    M=raw(A,n,F); f=F<F.max(); return [sum(n[a]*M(tuple(2*(b==a) for b in range(6)),o) for a in range(6) if f[a]) for o in (2,4)]
+for seed in range(1,6):
+    A,n,F,nt,t0,c0=setup(seed); p,m=h_orders(A,n,F),h_orders(flip(A,t0),n,F)
+    print(seed,'D over c^4 algebra at c/c0 = .04 .02 .01:',*['%.5f'%(ev(14,(A,flip(A,t0)),n,F,g*c0,F,t0,nt)['D']/((p[1]-m[1])/p[0]*(g*c0)**2)) for g in (.04,.02,.01)],flush=True)

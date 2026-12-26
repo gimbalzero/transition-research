@@ -1,0 +1,5 @@
+1 two faces flipped |lnh| 0e+00 0e+00 (res 9e-10) | equal feeding h 4e-17 1e-15 | D over c^4 algebra 1.21834 1.07808 at c/c0 .1 .05
+2 two faces flipped |lnh| 0e+00 0e+00 (res 9e-10) | equal feeding h 7e-16 8e-16 | D over c^4 algebra 1.06533 1.01712 at c/c0 .1 .05
+3 two faces flipped |lnh| 0e+00 0e+00 (res 2e-05) | equal feeding h -2e-12 -2e-12 | D over c^4 algebra 0.63608 0.84542 at c/c0 .1 .05
+4 two faces flipped |lnh| 0e+00 0e+00 (res 7e-08) | equal feeding h 2e-12 4e-13 | D over c^4 algebra 0.89682 0.97370 at c/c0 .1 .05
+5 two faces flipped |lnh| 0e+00 0e+00 (res 8e-10) | equal feeding h 5e-16 6e-16 | D over c^4 algebra 1.01228 1.00286 at c/c0 .1 .05

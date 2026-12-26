@@ -1,0 +1,20 @@
+== base 0.500: nets done 40, settled 38, unsettled [(13, 0.157, 0.152), (16, 0.211, 0.134)], not reached []
+   D<=.05: 23   D>=.20: 2   middle 13  quantiles 0 25 50 75 90 100: [1.000e-04 1.260e-02 3.660e-02 6.610e-02 1.146e-01 3.400e-01] above .2: [(22, -0.34), (27, -0.295)] sorted [0.0, 0.0, 0.002, 0.002, 0.006, 0.006, 0.007, 0.009, 0.012, 0.012, 0.013, 0.014, 0.016, 0.017, 0.017, 0.017, 0.02, 0.025, 0.037, 0.037, 0.039, 0.043, 0.048, 0.05, 0.058, 0.061, 0.061, 0.065, 0.066, 0.076, 0.083, 0.089, 0.104, 0.112, 0.121, 0.147, 0.295, 0.34]
+   max |D14-D18| 0.0035, max dE 0.011, other width: n 20, max diff 0.0043; other trio busiest at the end: 6
+   Edwards estimate ln(est/h), both twins, n=34: quantiles 10 50 90 [0.024 0.119 0.161]  twin-mean median 0.110, |.| median 0.125
+== strengths 0.667: nets done 5, settled 5, unsettled [], not reached []
+   D<=.05: 5   D>=.20: 0   middle 0  quantiles 0 25 50 75 90 100: [0.005  0.0058 0.0153 0.0156 0.0281 0.0364] above .2: [] sorted [0.005, 0.006, 0.015, 0.016, 0.036]
+   max |D14-D18| 0.0025, max dE 0.002, other width: n 5, max diff 0.0001; other trio busiest at the end: 0
+   Edwards estimate ln(est/h), both twins, n=5: quantiles 10 50 90 [0.094 0.108 0.177]  twin-mean median 0.111, |.| median 0.108
+== strengths 0.333: nets done 5, settled 4, unsettled [(4, 0.047, 0.052)], not reached []
+   D<=.05: 2   D>=.20: 0   middle 2  quantiles 0 25 50 75 90 100: [0.0172 0.0337 0.0785 0.1183 0.1194 0.1202] above .2: [] sorted [0.017, 0.039, 0.118, 0.12]
+   max |D14-D18| 0.0048, max dE 0.014, other width: n 1, max diff 0.0000; other trio busiest at the end: 1
+   Edwards estimate ln(est/h), both twins, n=4: quantiles 10 50 90 [0.091 0.141 0.208]  twin-mean median 0.146, |.| median 0.141
+== F3 0.500: nets done 40, settled 40, unsettled [], not reached []
+   D<=.05: 23   D>=.20: 1   middle 16  quantiles 0 25 50 75 90 100: [1.000e-04 1.160e-02 3.850e-02 7.040e-02 1.098e-01 2.671e-01] above .2: [(27, -0.267)] sorted [0.0, 0.001, 0.002, 0.003, 0.005, 0.007, 0.008, 0.009, 0.01, 0.011, 0.012, 0.016, 0.017, 0.017, 0.017, 0.02, 0.024, 0.029, 0.03, 0.036, 0.041, 0.041, 0.048, 0.05, 0.052, 0.054, 0.057, 0.058, 0.065, 0.07, 0.071, 0.071, 0.074, 0.081, 0.091, 0.109, 0.121, 0.168, 0.18, 0.267]
+   max |D14-D18| 0.0014, max dE 0.001, other width: n 40, max diff 0.0004; other trio busiest at the end: 5
+   Edwards estimate ln(est/h), both twins, n=40: quantiles 10 50 90 [0.045 0.123 0.162]  twin-mean median 0.115, |.| median 0.124
+== nk2 0.500: nets done 40, settled 39, unsettled [(13, 0.165, 0.16)], not reached []
+   D<=.05: 25   D>=.20: 2   middle 12  quantiles 0 25 50 75 90 100: [1.000e-04 7.400e-03 2.870e-02 6.100e-02 9.800e-02 3.129e-01] above .2: [(22, -0.309), (27, -0.313)] sorted [0.0, 0.0, 0.002, 0.002, 0.002, 0.003, 0.003, 0.003, 0.004, 0.006, 0.009, 0.01, 0.01, 0.012, 0.014, 0.014, 0.017, 0.024, 0.025, 0.029, 0.03, 0.031, 0.034, 0.037, 0.038, 0.054, 0.056, 0.059, 0.06, 0.062, 0.076, 0.086, 0.088, 0.089, 0.091, 0.127, 0.148, 0.309, 0.313]
+   max |D14-D18| 0.0036, max dE 0.013, other width: n 38, max diff 0.0112; other trio busiest at the end: 6
+   Edwards estimate ln(est/h), both twins, n=35: quantiles 10 50 90 [0.032 0.107 0.159]  twin-mean median 0.102, |.| median 0.110

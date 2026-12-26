@@ -162,3 +162,29 @@ Allowed wording: "At the order where rings first enter, from a Gaussian start in
 **Corrects the entry above.** (1) For like sizes rings do *not* add to own losses; they oppose and exceed them (a wrong sign in Mathilde's table). (2) "Can never set a lifetime" is too wide: the rule used together with the dynamics is open. (3) Ring over square, sharper: +0.675 +- 0.052, +0.251 +- 0.006, +0.042 +- 0.003 for one field at three sizes, so clearly not one number.
 **Taught.** Rings are as large as what pair equations keep, and of the other sign, at least at the start of motion. That makes the settled question (are partners strangers?) the right one to ask next.
 **Unsure.** All of this is at a Gaussian start. Nothing here is about a settled flow.
+
+## 12-26, are a swirl's partners strangers? The six-swirl test gives no decision (Isidora, examiner)
+**Question.** Ansgar's twins share every squared coupling, loss and feeding, and differ only in sigma, the product of the four trio signs. Do they settle to the same exchange h? Lines were fixed before any size: D = |ln(h+/h-)| at most 0.05 in 36 of 40 nets, or at least 0.20 in 20 of 40.
+
+**How.** Steady moments as a linear problem, no time stepping; strength c set where the busiest trio's memory is half its weak value. Gaps in the test were filled in writing first.
+
+**Outcome.** `TESTED`, no judge yet. **No decision, not near either line.**
+
+| | D <= 0.05 | D >= 0.20 | median D | largest |
+|---|---|---|---|---|
+| as written (38 of 40 settled) | 23 | 2 | 0.037 | 0.34 |
+| F 1/10 -> 1/3 (40 settled) | 23 | 1 | 0.039 | 0.27 |
+| n -> k^2 (39 settled) | 25 | 2 | 0.029 | 0.31 |
+
+A squares-only closure must miss one twin by D/2: 1.8% in the median net, 17% in the worst. Controls: flipping two faces and equal feeding pass; a random run agrees on two nets; the c^4 algebra is met at c = 0.01 of the strength scale, but my tolerance at 0.1 and 0.05 was missed.
+Other strengths were done for five nets only (time limit). In those D grows with stronger pushing.
+
+**Broke on.** Nothing broke. "Strangers" isn't exact, and isn't plainly wrong either.
+**Taught.**
+- The ring sign changes settled exchange, mostly by a few per cent, with a long tail.
+- An Edwards-type squares-only estimate gives 12% too much on these nets (median), several times the sign effect. How squares are treated costs more here than the lost sign. This is not form 1c.
+- Two degrees that agree don't prove a moment solve has settled: a poor bell-curve width can hold D steady while the memory is a quarter off. Check a second width.
+
+**Closed.** Nothing. By the card there is no second net.
+**Unsure.** Whether many rings of both signs cancel or add in a fluid. Whether "half" is the right strength for a cascade. Neither can be read from six swirls.
+**Files.** `ideas/round_4/test/isidora/` (report, objections, programs and logs).
