@@ -282,7 +282,8 @@ class Channel:
 class March:
     """real time with the memory carried: G(t, t'), R(t') for every birth on the net of steps"""
 
-    def __init__(self, ch, U, R, dt, window, border=1e-8, force=None, exchange=True, use_cap=True):
+    def __init__(self, ch, U, R, dt, window, border=1e-8, force=None, exchange=True, use_cap=True, birth_cut=False):
+        self.birth_cut = birth_cut                                            # a birth enters as the projector on motions above the border (Q9), not as 1
         self.ch, self.dt, self.border, self.on, self.use_cap = ch, dt, border, exchange, use_cap
         self.U, self.R, self.force = U.copy(), [r.copy() for r in R], force or [0 * r for r in R]
         self.nages = int(round(window / dt)) + 1
@@ -290,6 +291,8 @@ class March:
         self.G, self.B = [one], [[r.copy() for r in R]]                       # youngest first: G[0] = 1, B[0] = R(t)
         self.t, self.hlast, self.Ulast = 0.0, None, None
         self.one, self.warn, self.worst, self.cuts = one, 0, 0.0, 0
+        if birth_cut:
+            self.G = [self.born(self.R)]
         self.X = self.exchange(self.R, self.G, self.B)[0]
 
     def exchange(self, R, G, B):
@@ -327,10 +330,19 @@ class March:
             hs.append(ch.fading_of(Rt))
         return hs
 
+    def born(self, R):
+        if not self.birth_cut:
+            return self.one
+        out = []
+        for r in R:
+            w, V = np.linalg.eigh(herm(r))
+            out.append((V * (w > self.border * w[:, -1:])[:, None]) @ H(V))
+        return out
+
     def capped(self, G, B, R):
         """form 1c's least change at every age and wave, against R"""
         n, nw = self.ch.n, len(self.ch.k)
-        new = [self.one] + [[None, None] for _ in G[1:]]
+        new = [self.born(R)] + [[None, None] for _ in G[1:]]
         for s in (0, 1):
             if len(G) == 1:
                 break

@@ -177,7 +177,7 @@ case B, border 1e-6, steps 0.02 and 0.01
 **"Largest <uv>" is read slightly wrong, as Casimira suspected.** The 24 (48) points were reached through a polynomial over my own 26 (50) Gauss points, but <uv> has degree 30 (62), so that isn't exact. Against the fields themselves the reading is off by -0.055% at the start of S and N, +0.03% late in S, below 0.003% late in N, +0.03% late in B, and +0.10% at the start of D (`tools/v2_second_uv.py`, `run_logs/uv_reading.log`). It is a reading error only: the mean flow is driven by <uv> at the program's own points, where all integrals are exact. Case D is read the same way, so that its rule doesn't change under way.
 
 ## Case D, where the cap works hard
-Every map certified; energy budget missed by 0.003% of the work at step 0.01; largest last change 0.12% or less; border 1e-6 against 1e-8 at most 0.011%. No average negative. Committed before I saw any number of the first program on D.
+Every map certified; energy budget missed by 0.003% of the work at step 0.01; largest last change 0.09%; border 1e-6 against 1e-8 at most 0.011%. No average negative. Committed before I saw any number of the first program on D.
 
 case D, border 1e-6, steps 0.01 and 0.005
 | t | number | step 0.01 | step 0.005 | step zero | last change |
@@ -237,3 +237,5 @@ case D, border 1e-6, steps 0.01 and 0.005
 | 2 | energy of waves (2, 1) | 0.00302212 | 0.00302183 | 0.00302173 | -0.010% |
 | 2 | energy of waves (2, 2) | 0.00136746 | 0.00136703 | 0.00136688 | -0.032% |
 | 2 | lowest average over the largest | 9.3e-10 | 4.6e-10 | | |
+
+**Correction to this note, 26 December, 13:45 UTC.** The sizes above were measured at the start and at the last saved state only, and I called them the largest. They aren't: early in case D the reading is **-0.21% at t = 0.2 and -0.30% at t = 0.4** (`run_logs/uv_reading_early.log`). The case B value at t = 0.2 is in report.md. Early values of S and N weren't measured. Still a reading error only.

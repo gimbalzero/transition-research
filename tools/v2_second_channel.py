@@ -2,7 +2,7 @@
 """Runs of the second form-1c program (reports/turbmom_ops/push/second-program/agreement.md).
 
   python tools/v2_second_channel.py CASE STEP BORDER END FOLDER [option ...]     CASE: S (stirred), N (not stirred), D (Re_tau 60, energy 1, not stirred), B (big, strong start)
-  options: nocap, noexchange, wide (six more functions of each type per wave), threads=4
+  options: birthcut (births as the projector above the border, as the first program has it), nocap, noexchange, wide (six more functions of each type per wave), threads=4
 
 Writes FOLDER/<name>.csv after every step and its state for a resume (never committed: it holds the mean flow).  Prints energy, <uv>'s largest size,
 lowest average, conditions of the caps, energy budget; no friction, bulk velocity or profile."""
@@ -54,7 +54,7 @@ def main():
     U0 = ch.phi.T @ (ch.wy * 16 * (1 - ch.y**8))
     R = ch.stirred(U0, 5.0)[0]
     R = [r * c["E"] / ch.energy(R) for r in R]
-    m = March(ch, U0, R, dt, 1.5, border=border, force=stirring(ch, c["q"]), exchange="noexchange" not in opts, use_cap="nocap" not in opts)
+    m = March(ch, U0, R, dt, 1.5, border=border, force=stirring(ch, c["q"]), exchange="noexchange" not in opts, use_cap="nocap" not in opts, birth_cut="birthcut" in opts)
     at = np.polynomial.legendre.leggauss(2 * c["N"] if case != "B" else 48)[0]
     V = np.polynomial.legendre.legvander(ch.y, len(ch.y) - 1)
     to = np.polynomial.legendre.legvander(at, len(ch.y) - 1) @ np.linalg.inv(V)

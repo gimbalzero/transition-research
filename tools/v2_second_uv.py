@@ -13,6 +13,8 @@ from v2_second_channel import CASES
 from turbmom.v2_second_form1c import Channel, March
 
 for case, c in CASES.items():
+    if not glob.glob(os.path.join(sys.argv[1], f"{case}_dt*.state")):
+        continue
     n = c["N"] // 2
     ch = Channel(c["Re_tau"], np.pi, np.pi / 2, c["K"], c["K"], n, n + 1)
     at = np.polynomial.legendre.leggauss(48 if case == "B" else 24)[0]
