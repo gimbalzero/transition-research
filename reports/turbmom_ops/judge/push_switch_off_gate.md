@@ -18,7 +18,7 @@ Ran: all 24 checks (17 s, log identical); own check of the full time step; own c
 **10. [limits] Balance limit 0.03 is loose far out:** near y+ 100 U' itself is about that size. It catches gross drift only. Thrown-away time is about 1.5 relaxation times; what is left is diluted by averaging.
 **11. [limits] Box.** 339 wide is healthy to about y+ 100 by a rule quoted from memory, so the top of the range is marginal. The comparison with Bertrand stops at y+ 60. Words are for this box.
 **12. [decides] Outcomes.** SS first is not covered. "An equation must get this exchange right before the others" doesn't follow: a response isn't a share, and class size isn't divided out. (E4)
-**13. Rows: clear.** Nearest plane row 186.3; the published bulk number at 150 is about 2293, nearest open-channel row 2850. Printing friction and bulk speed of the base run gives nothing away. A weighted run whose bulk number happens to pass near 2850 solves other equations and is no row. (E5)
+**13. Rows: clear.** Nearest plane row 186.3; the published bulk number at 150 is [published value], nearest open-channel row 2850. Printing friction and bulk speed of the base run gives nothing away. A weighted run whose bulk number happens to pass near 2850 solves other equations and is no row. (E5)
 **14. [minor]** Prior art is told fairly.
 
 ## Which runs decide
@@ -36,3 +36,5 @@ A ranking of these seven classes by response of U' in this box at this speed, or
 
 ## Not checked
 Timing of 19 h (author's); whether the flow stays alive at weight 1.3; true block noise and correlation (unknown until run); papers behind the prior-art page; the resumable launcher; the 0.3-width rule at its source. My noise tests are made-up shears, not evidence on the flow.
+
+(Coordinator, 12-26: one published value at Re_tau 150 taken out where it says [published value], since its source reserves its rights. Nothing else is changed.)
