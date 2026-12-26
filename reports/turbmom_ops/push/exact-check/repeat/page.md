@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box D (Marguerita)
 
-Status: sums made, forms running (26 December about 20:28 UTC); words expected about 21:30 UTC; nothing odd.
+Status: forms at modes (26 December about 20:57 UTC), then border5 and border7; words expected about 21:25 UTC; form hashes so far as logged originally; nothing odd.
 
 ## Lines, committed before any word is printed here
 1. sha256 of the 1240 snapshots in order (command in `../audit_files.md`) against
