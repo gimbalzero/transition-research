@@ -33,4 +33,13 @@ Program `src/turbmom/cap_factor.py`; logs [sizes 4 to 16](solver.log), [29](solv
 **The quick way, found on the way** (`cap_quick`; same maps and limits, but tried after the lines): the present cap tightened to 1e-14 as the start, the new certificate as the judge, the finish where it fails. All 72 certified; at 29 motions 0.03 to 0.9 s on average. At weakest r 1e-12 the present cap alone passes 6 of 24.
 **60 digits,** size 4, 18 maps: room -8e-12, price 1e-11, gap 3e-6, D not below zero beyond 1e-16. The program's own certificate says the same within a small factor.
 
-**Not checked:** weakest r below 1e-12; two or more motions of equal or nearly no energy; real blocks from a flow; maps right at a kink on purpose; a second program by somebody else.
+**Several nearly empty motions together, and where it stops** (added after the lines; [log](empty.log)). 2 to 15 motions within a factor 2 of each other, sizes 6 to 29, 40 maps each:
+
+| Their energy over the largest | 1e-8 | 1e-12 | 1e-14 |
+|---|---|---|---|
+| Certified | 40 | 38 | **10** |
+
+So the edge of double precision for this program lies between 1e-12 and 1e-14. A map it can't do comes back marked "not certified" with its three numbers.
+**For the bench:** `cap_block(A, B)` gives M B, M and the certificate for A and B in any frame.
+
+**Not checked:** real blocks from a flow; maps right at a kink on purpose; a second program by somebody else.

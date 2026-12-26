@@ -39,3 +39,15 @@ def test_quick_way_gives_the_same():
         K, D, ok, _, _ = cap_factor.cap(a, E * a)
         K2, D2, ok2, _, _ = cap_factor.cap_quick(a, E * a)
         assert ok and ok2 and np.abs(K - K2).max() < 1e-5
+
+
+def test_block_in_any_frame():
+    rng = np.random.default_rng(4)
+    a, E = start(6, 1e-8, 2)
+    U, W = (np.linalg.qr(rng.normal(size=(6, 6)) + 1j * rng.normal(size=(6, 6)))[0] for _ in range(2))
+    T, M, cert = cap_factor.cap_block(3 * (U * a) @ W, 3 * U @ (E * a) @ W)
+    T0, M0, cert0 = cap_factor.cap_block(np.diag(a).astype(complex), E * a)
+    assert cert["ok"] and cert0["ok"]
+    assert np.abs(T - 3 * U @ T0 @ W).max() < 1e-9 and np.abs(M - U @ M0 @ H(U)).max() < 1e-7
+    assert np.abs(M @ (3 * U @ (E * a) @ W) - T).max() < 1e-9
+    assert np.abs(cap_factor.cap_block(np.diag(a), 0.5 * np.diag(a))[1] - np.eye(6)).max() < 1e-9          # nothing cut

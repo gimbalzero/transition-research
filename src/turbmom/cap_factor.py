@@ -143,3 +143,15 @@ def cap_quick(a, B, room=1e-8, price=1e-8, gap=1e-3):
         K, D, ok, now, _ = cap(a, B, room, price, gap)
         return K, D, ok, now, "inside"
     return now[3], D, True, now[:3], way
+
+
+def cap_block(A, B, pool=None):
+    """for v2_bench_factors.py: A, B complex n x n in any frame, A invertible -> T = M B = A K, M, cert.
+    cert: k, largest size of K above 1; slack, rows of (Z - A^H A)(1 - K K^H) over rows of Z, in the frame of R's motions; gap over the weakest energy; weakest, that energy over the largest; ok, way"""
+    U, a, Wh = np.linalg.svd(A)
+    top = a[0]
+    a, b = a / top, H(U) @ B / top
+    K, D, ok, (_, slack, gap), way = cap_quick(a, b)
+    T = top * U @ (a[:, None] * K)
+    M = half(U @ memory(a, D, H(U)))
+    return T, M, dict(k=max(0.0, float(np.linalg.norm(K, 2) - 1)), slack=float(slack), gap=float(gap), weakest=float(a[-1] ** 2), ok=ok, way=way)
