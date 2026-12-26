@@ -67,6 +67,8 @@ class Run:
     def __init__(self, ch, memory, s, st, Q=0, path=None, second=None, tell=print):
         self.ch, self.find, self.st, self.path, self.second, self.tell = ch, B.Search(ch, memory, s, Q), st, path, second, tell
         self.Q, self.copied = Q, time.time()
+        leg = np.polynomial.legendre                                     # integral of phi_n from y = -1, on a fine grid
+        self.up = np.stack([leg.legval(np.linspace(-1, 1, 801), leg.legint(leg.legfit(ch.y, f, len(ch.y) - 1), lbnd=-1)) for f in ch.phi.T], 1)
 
     @staticmethod
     def fresh(Um, R, dt=0.01, top=TOP):
@@ -95,12 +97,16 @@ class Run:
         e, t = np.linalg.eigvalsh(R), ch.mult * np.einsum("swaa->w", R).real
         own = np.where(e[..., -1] > 0, e[..., 0] / np.where(e[..., -1] > 0, e[..., -1], 1), 0)
         big = t > 1e-4 * t.sum()
-        return dict(rate=float((ch.mult * np.abs(np.linalg.eigvalsh(dR)).sum(-1)).sum() / 2 / supply), budget=abs(look["balance"]), momentum=float(np.abs(ch.nu * du - uv + ch.y[:ch.nh]).max()) if self.find.force == 1 else 0.0,
+        point = lambda U: float(np.abs(ch.nu * (ch.dphi @ U)[:ch.nh] - uv + ch.y[:ch.nh]).max()) if self.find.force == 1 else 0.0
+        drive = self.find.drive(R)
+        return dict(own_momentum=float(np.abs(self.up @ (drive - ch.nu * ch.mu * Um)).max()), floor=point(drive / (ch.nu * ch.mu)), rate=float((ch.mult * np.abs(np.linalg.eigvalsh(dR)).sum(-1)).sum() / 2 / supply), budget=abs(look["balance"]), momentum=float(np.abs(ch.nu * du - uv + ch.y[:ch.nh]).max()) if self.find.force == 1 else 0.0,
                     share=look["uv"], energy=look["energy"], lowest=min(look["lowest"], 0.0), own=float(min(own[:, big].min(), 0)) if big.any() else 0.0, bulk_=look["bulk"],
                     maps=look.get("maps", 0), uncertified=look.get("uncertified", 0), cuts=look.get("cuts", []))
 
-    def close(self, m, tenth=1.0):
-        return m["rate"] < 0.01 * tenth and m["budget"] < 0.005 * tenth and m["momentum"] < 0.005 * tenth
+    def close(self, m, tenth=1.0, frozen=False):
+        """the lines of plan.md, section 3; tenth = 0.1: the tenfold step as changed on 26 December, frozen=True: as it was"""
+        point = m["momentum"] < 0.005 * (tenth if frozen else 1) and (frozen or tenth == 1 or m["own_momentum"] < 0.005 * tenth)
+        return m["rate"] < 0.01 * tenth and m["budget"] < 0.005 * tenth and point
 
     def round(self):
         st, ch = self.st, self.ch
@@ -116,8 +122,8 @@ class Run:
         st["energy"] = m["energy"]
         self.word(m)
         st["last"] = {k: v for k, v in m.items() if k != "bulk_"}
-        self.tell("%s %3d %s  step %.4f  change %.1e  rate %.1e budget %.1e%% momentum %.1e  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  maps %d uncertified %d most cuts %d  solver %.0e%s" % (
-            time.strftime("%H:%M:%S", time.gmtime()), st["n"], st["mode"], dt, m["change"], m["rate"], 100 * m["budget"], m["momentum"], m["energy"], m["share"], m["lowest"], m["own"], m["maps"], m["uncertified"],
+        self.tell("%s %3d %s  step %.4f  change %.1e  rate %.1e budget %.1e%% momentum %.1e (floor %.1e, own %.1e)  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  maps %d uncertified %d most cuts %d  solver %.0e%s" % (
+            time.strftime("%H:%M:%S", time.gmtime()), st["n"], st["mode"], dt, m["change"], m["rate"], 100 * m["budget"], m["momentum"], m["floor"], m["own_momentum"], m["energy"], m["share"], m["lowest"], m["own"], m["maps"], m["uncertified"],
             max(m["cuts"], default=0), m["solver"], "  FIRST LINE MET" if st["first"] and st["first"]["n"] == st["n"] else ""))
         if st["word"]:
             self.save()
@@ -158,23 +164,34 @@ class Run:
         return sum(a * q[2] for a, q in zip(c, h)), sum(a * q[3] for a, q in zip(c, h))
 
     def word(self, m):
-        """section 3 of the plan: first line that fits"""
+        """section 3 of the plan, first line that fits; st["new"]: with the tenfold step as changed on 26 December, st["old"]: as frozen before.  st["word"] is set when both are known"""
         st = self.st
         counts = m["uncertified"] == 0 and m["solver"] < 1e-6
         negative = m["lowest"] < -1e-4 or m["own"] < -1e-2
         now = {k: m[k] for k in ("bulk_", "energy", "share")}
+        for k in ("new", "old"):
+            st.setdefault(k, None)
+        both = None
         if m["share"] < 0.01 and st["falls"] >= 20:
-            st["word"] = "died" if counts else "didn't count"
+            both = "died" if counts else "didn't count"
         elif self.close(m) and st["first"] is None:
             st["first"] = dict(now, n=st["n"])
-        if st["word"] is None and st["first"] and self.close(m, 0.1):
+        if both is None and st["first"]:
             moved = max(abs(now[k] / st["first"][k] - 1) for k in now)
-            st["moved"] = moved
-            st["word"] = "didn't count" if not counts else "didn't settle" if moved > 0.005 else "settled but negative" if negative else "settled"
-        if st["word"] is None and (st["n"] >= 400 or m["energy"] > 1e4 or not np.isfinite(m["energy"])):
-            st["word"] = "didn't settle"
-        if st["word"]:
-            st["end"] = dict(now)
+            for k, frozen in (("new", False), ("old", True)):
+                if st[k] is None and self.close(m, 0.1, frozen):
+                    st[k] = "didn't count" if not counts else "didn't settle" if moved > 0.005 else "settled but negative" if negative else "settled"
+                    if k == "new" or st["new"] is None:
+                        st["moved"], st["end"], st["floor"] = moved, dict(now), m["floor"]
+        if both is None and (st["n"] >= 400 or m["energy"] > 1e4 or not np.isfinite(m["energy"])):
+            both = "didn't settle"
+        if both is None and st["new"] and m["floor"] > 5e-4:             # the frozen line is out of this state's reach
+            both = "didn't settle"
+        if both:
+            st["new"], st["old"] = st["new"] or both, st["old"] or both
+        if st["new"] and st["old"]:
+            st["word"] = st["new"]
+            st.setdefault("end", dict(now))
 
 
 def fades(ch, R, s):
@@ -214,8 +231,8 @@ class Arrival(Run):
         seen = st["seen"]
         seen.append([m[k] for k in ("bulk_", "energy", "share")])
         move = np.abs(np.diff(np.log(np.array(seen[-4:])), axis=0)) if len(seen) > 1 else np.full((1, 3), np.inf)
-        q = np.minimum(np.nan_to_num(move[-1] / np.maximum(move[-2], 1e-300), nan=0.9, posinf=0.9), 0.9) if len(move) > 1 else 0.9
-        come = move[-1] * q / (1 - q)
+        q = np.minimum(np.nan_to_num(move[-1] / np.maximum(move[-2], 1e-300), nan=0.0, posinf=1.0), 1 - 1e-9) if len(move) > 1 else 1 - 1e-9
+        come = np.where(move[-1] < 2e-5, 0, move[-1] * q / (1 - q))
         done = len(move) == 3 and move.max() < 5e-4 and come.max() < 1e-3 and self.close(m, 0.1)
         self.tell("%s %3d arrival  changes %s%%  still to come %s%%  rate %.1e budget %.1e%% momentum %.1e  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  uncertified %d most cuts %d" % (
             time.strftime("%H:%M:%S", time.gmtime()), st["n"], np.round(100 * move[-1], 3), np.round(100 * come, 3), m["rate"], 100 * m["budget"], m["momentum"], m["energy"], m["share"], m["lowest"], m["own"], m["uncertified"], max(m["cuts"], default=0)))

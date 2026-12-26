@@ -125,7 +125,7 @@ def main(name, folder, Re=150.0):
     if path.exists():
         with open(path, "rb") as f:
             st = pickle.load(f)
-        print("resumed after round", st["n"], flush=True)
+        print("resumed after round", st["n"], "with the program that reads the changed and the frozen line", flush=True)
     else:
         if isinstance(source, str):
             with open(folder / f"{source}.state", "rb") as f:
@@ -161,7 +161,7 @@ def main(name, folder, Re=150.0):
     if state != "clear":                                                 # no further output: the coordinator decides
         return
     st = run.st
-    print("WORD %s: %s  after %d evaluations" % (name, st["word"], st["n"]))
+    print("WORD %s: %s with the line changed on 26 December, %s under the frozen line; after %d evaluations; point-by-point momentum %.1e, floor %.1e" % (name, st["new"], st["old"], st["n"], st["last"]["momentum"], st["last"]["floor"]))
     if st.get("moved") is not None:
         print("numbers moved by %.2f%% while the residuals fell tenfold" % (100 * st["moved"]))
     if isinstance(source, str):
@@ -179,7 +179,7 @@ def main(name, folder, Re=150.0):
     print("cuts by age:", st["last"]["cuts"])
     print("state: sha256 %s, %d bytes" % (hashlib.sha256(path.read_bytes()).hexdigest(), path.stat().st_size))
     with open(folder / f"{name}.word", "w") as f:
-        json.dump(dict(word=st["word"], n=st["n"]), f)
+        json.dump(dict(word=st["new"], frozen=st["old"], n=st["n"]), f)
 
 
 if __name__ == "__main__":
