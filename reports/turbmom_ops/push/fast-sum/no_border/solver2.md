@@ -11,3 +11,22 @@
 **How the program will tell that the memory isn't settled:** A is changed twice, at random, by 1e-6 of its largest amplitude (r = 1e-12, the reach shown so far). If a row of M G then differs between the two by more than 1e-2 of G's size, it says so. This uses no knowledge of which motions are empty.
 **Word:** "through" if all four hold; else the first that fails, and where.
 **Then:** `cap_quick` goes to Emmeline as the only cap of the new search program; their frame test is the second hand.
+
+# Result (16:35 UTC): set 1 holds, sets 2, 3 and 4 miss. Word: not through
+Logs: [C7](s2_c7.log), [net A](s2_neta.log), [empty](s2_empty.log), [kink](s2_kink.log), [agreement](s2_agree.log).
+
+| Set | Found | |
+|---|---|---|
+| **1. Blocks from a flow** | C7: 64 of 64 maps certified. Net A's state 16 (energy 0.243): 408 of 408 with weakest r at least 1e-12, and all 20 weaker ones | **holds** |
+| | 19 of net A's 126 blocks have an average not above zero, so no A: not tried | |
+| **2. Empty motions** | M B: within 5e-5 of B in all 90 cases, proof by the slope | holds |
+| | "memory not settled": said in 0 of 60 cases with two or three; never wrongly where all r are 1e-4 or more | **misses** |
+| **3. At a kink** | certified 89 of 90; one left a price of 2e-8 (line 1e-8), at size 8, weakest r 1e-10. At the kink M B within 4e-6 of the chosen answer | **misses by one** |
+| **4. Agreement, present cap at 1e-14** | M B and M G apart by up to 2e-6 (line 1e-6), at weakest r 1e-8 and 1e-12; 71 of 72 certified by the inside way | **misses** |
+
+**Why**
+- **Set 2: my test was wrong.** It changed A and held what is left, B, fixed. In the equation B = E A moves along. With B fixed the empty motions stay fed by the others, and there the memory is settled. My line was too simple as well: with B moving along, a first look (not a test) gave 0.3 apart in some cases with two or three empty motions and 1e-5 in others. It seems to hang on whether they are cut among themselves. `settled` now moves B along, from birth on. **It hasn't passed any line yet.**
+- **Set 3:** a motion cut by only 1e-3 is nearly a double root, where the last Newton steps hardly move. On two more sets of 90 (seeds not named beforehand) 90 and 87 were certified. A line search didn't help. So **about 1 to 2 in 100 maps within 1e-10 of a kink come back uncertified**, marked as such.
+- **Set 4:** a price of 1e-8 allows an answer off by more than 1e-8 in a weak motion. The inside way stops as soon as it meets its lines; so 2e-6 is what the certificate allows, not a disagreement about the cap. That is a reason, not a proof.
+
+**What it means for the search program.** `cap_quick` can be its only cap if an uncertified map ends or shortens a step, and never passes. On the two flow states none came. The word "memory not settled" isn't ready.

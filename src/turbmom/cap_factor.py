@@ -15,6 +15,8 @@ def certificate(a, B, D):
     """the three conditions in every motion's own size: lowest eigenvalue of 1 - K K^H; rows of D (1 - K K^H) over rows of Z; the gap tr D (1 - K K^H) over the weakest a^2.  Also K"""
     Z = np.diag(a ** 2) + D
     c = np.sqrt(np.diag(Z).real)
+    if not np.isfinite(Z).all():                                                # a step of `finish` that ran away: never certified
+        return -np.inf, np.inf, np.inf, np.zeros((len(a), B.shape[1]), complex)
     K = np.linalg.solve(Z / c[:, None] / c, a[:, None] * B / c[:, None]) / c[:, None]
     P = np.eye(len(a)) - K @ H(K)
     X = D @ P
@@ -33,6 +35,7 @@ def finish(a, B, D, p, most=12):
         now = certificate(a, B, D)
         size = max(now[1], -now[0])
         if not np.isfinite(size):
+            best = best or (D, now, size)
             break
         idle = 0 if best is None or size < 0.5 * best[2] else idle + 1
         if best is None or size < best[2]:
@@ -155,3 +158,45 @@ def cap_block(A, B, pool=None):
     T = top * U @ (a[:, None] * K)
     M = half(U @ memory(a, D, H(U)))
     return T, M, dict(k=max(0.0, float(np.linalg.norm(K, 2) - 1)), slack=float(slack), gap=float(gap), weakest=float(a[-1] ** 2), ok=ok, way=way)
+
+
+def survivors(A, B, K=None, tol=1e-9, most=20000):
+    """M B alone, for any A, also one with empty motions: the point A K, |K| <= 1, nearest to B, by projected gradient from K.
+    Returns A K, K and a proof: |A K - M B| / |B| is at most the third number, from the slope at A itself"""
+    def clip(K):
+        u, s, v = np.linalg.svd(K, full_matrices=False)
+        return (u * np.minimum(s, 1)) @ v
+    G, T = H(A) @ A, H(A) @ B
+    top, size = np.linalg.eigvalsh(G)[-1], np.linalg.norm(B)
+    K = X = clip(np.linalg.lstsq(A, B, rcond=1e-14)[0] if K is None else K)
+    t, best = 1.0, (np.inf, K)
+    for i in range(most):
+        if i % 50 == 0:
+            g = G @ K - T
+            off = np.sqrt(max(np.linalg.svd(g, compute_uv=False).sum() + np.vdot(g, K).real, 0)) / size
+            if off < best[0]:
+                best = (off, K)
+            if off < tol:
+                break
+        K1 = clip(X - (G @ X - T) / top)
+        t = 1.0 if np.vdot(X - K1, K1 - K).real > 0 else t
+        t1 = (1 + np.sqrt(1 + 4 * t * t)) / 2
+        X, K, t = K1 + (t - 1) / t1 * (K1 - K), K1, t1
+    return A @ best[1], best[1], float(best[0])
+
+
+def settled(A, steps, size=1e-6, line=1e-2, seed=0):
+    """is the memory settled at this A?  steps: the linear steps from age to age since birth.  A is changed twice at random by `size` of its largest amplitude, about the
+    smallest that can still be certified, and everything that hangs on A moves along: what is left is step x survivors, from birth on.
+    Returns yes?, how far the two memories lie apart over the memory's size, and whether every map was certified.  Its second form: the first (solver2.md) held B fixed, which was wrong"""
+    rng, top, got, sure = np.random.default_rng(seed), np.linalg.norm(A, 2), [], True
+    for _ in range(2):
+        X = rng.normal(size=A.shape) + 1j * rng.normal(size=A.shape)
+        A1 = T = A + size * top * X / np.linalg.norm(X, 2)
+        G = np.eye(len(A))
+        for E in steps:
+            T, M, cert = cap_block(A1, E @ T)
+            G, sure = M @ E @ G, sure and cert["ok"]
+        got.append(G)
+    apart = float(np.linalg.norm(got[0] - got[1], 2) / max(np.linalg.norm(got[0], 2), 1e-300))
+    return apart <= line, apart, sure
