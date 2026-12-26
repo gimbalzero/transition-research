@@ -27,3 +27,12 @@ Adds runs to [plan.md](plan.md); changes none of its runs, words, printing or cl
 
 **Cost,** from their timings: about 1 to 2 minutes an evaluation with renewal, so E1 about 1 to 3 hours. Not timed at this size.
 **Open to the judge:** is 0.25% of the work a fair line, given that the swirls' own budget is only part of the work; is filling the (0, 0) cell sound; is a 1% check on made-up averages enough for a sum nobody but its author has tested.
+
+---
+# Second point for the judge: one frozen line can't be met at 28 modes (written with A1 at round 39, no word known)
+**Fault.** Plan.md, condition 3, asks nu U' - <uv> + y below 0.005 at all heights and then ten times smaller, 0.0005. The mean flow is held in as many wall-normal modes as the swirls, too few to follow <uv>, a product, point by point.
+**Shown on made-up averages** with the mean flow put exactly at its steady state (`momentum_floor.log`, script beside it): the miss is still 7e-4 to 1.4e-3 with 28 modes, 0.9e-4 to 1.8e-4 with 36, below 1e-6 with 48. So 0.005 can be met by A1 to A4, W and N, and 0.0005 can't, however well they settle: they would be called "didn't settle" for a reason of resolution.
+The same shows in the first user (12 modes): 1.9e-2 with every rate of change at rounding level.
+**Proposed wording, for the tenfold step only:** "the mean flow's own residual, the largest over y of the integral from the wall of the rate of change of U in the program's modes, below 0.0005; the point-by-point miss stays below 0.005 and is printed." The first step stays as it is. Nothing else changes, and the resolution itself is tested by B1.
+**Until this is ruled on** A1 runs on under the frozen words. If it ends as "didn't settle" with only this line missed, that is reported as it stands, and its saved state can be read again under a new wording.
+The same applies to [arrival.md](arrival.md), which uses a tenth of the lines.

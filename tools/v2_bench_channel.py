@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -74,6 +74,36 @@ def real(name, folder, Re=150.0):
             was, now, base = abs(o[0] - kept[0]), abs(o[-1] - kept[-1]), end["end"]["energy"]
             near = max(abs(o[-1] / base - 1), abs(kept[-1] / base - 1)) < 0.05
             print("WORD W: %s  (the two energies differ by %.2f%% at the start, %.2f%% at the end)" % ("lasts for 3 units" if now < was and near else "doesn't last" if now > was else "no answer", 100 * was / base, 100 * now / base))
+
+
+def arrival(name, folder, Re=150.0):
+    """V-X: had run X arrived?"""
+    folder, x = Path(folder), name[2:]
+    size, ages, _, border, _ = RUNS[x]
+    pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
+    list(pool.map(abs, range(8)))
+    closed = open(folder / f"{name}_guard.closed", "a")
+    path = folder / f"{name}.state"
+    with open(path if path.exists() else folder / f"{x}.state", "rb") as f:
+        st = pickle.load(f)
+    if not path.exists():
+        st = Go.Arrival.after(st)
+    ch = channel(size, Re)
+    memory = B.Form1c(cap=border is not None, border=border or 1e-6, pool=pool)
+    run = Go.Arrival(ch, memory, B.ages(*Go.AGES[ages]), st, path=path, tell=lambda t: print(t, flush=True))
+    guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
+    with guard.solve("plane", Re_tau=Re) as s:
+        while run.st["word"] is None:
+            run.round()
+        try:
+            s.result(Re_tau=Re, Re_b=Re * run.st["end"]["bulk_"])
+        except Exception as e:
+            print("guard ended with", type(e).__name__, file=closed, flush=True)
+            print("row guard: refused or stopped")                       # no further output: the coordinator decides
+            return
+    guard.close()
+    print("row guard: clear\n%s: %s was called '%s'; carried on it is '%s' after %d evaluations; against %s, in per cent: bulk velocity %.2f, energy %.2f, largest <uv> %.2f; negative averages beyond the plan's line: %s"
+          % (name, x, st["base_word"], st["word"], st["n"], x, *(100 * st["off"]), st["negative"]))
 
 
 def channel(size, Re):
@@ -153,4 +183,4 @@ def main(name, folder, Re=150.0):
 
 
 if __name__ == "__main__":
-    (real if sys.argv[1] in ("W+", "W-") else main)(sys.argv[1], sys.argv[2])
+    (real if sys.argv[1] in ("W+", "W-") else arrival if sys.argv[1].startswith("V-") else main)(sys.argv[1], sys.argv[2])

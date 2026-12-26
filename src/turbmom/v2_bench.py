@@ -320,7 +320,7 @@ def evaluate(ch, memory, Um, R, s):
     G = memory(ch, Um, R, s, info)
     with ThreadPoolExecutor(ch.threads) as ex:
         FS = list(ex.map(lambda g: ch.partners(g @ R, g), G))
-    return dict(G=G, F=np.array([a for a, _ in FS]), S=np.array([b for _, b in FS]), w=weights(s), info=info)
+    return dict(G=G, F=np.array([a for a, _ in FS]), S=np.array([b for _, b in FS]), w=weights(s), ages=s, info=info)
 
 
 def exchange(ev, R):

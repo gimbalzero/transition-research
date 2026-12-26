@@ -194,3 +194,40 @@ def real_time(ch, Um, R, G, factor, dt, border, pool):
     from .v2_bench_cap import Cap
     J = len(G) - 1
     return B.March(ch, Um, R * factor, dt, J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=lambda R: Cap(R, border, pool), G=G[1:], old=[R] * J)
+
+
+class Arrival(Run):
+    """arrival.md: the same state carried on with renew_together (only G held); at most 30 evaluations"""
+    @staticmethod
+    def after(end):
+        st = Run.fresh(end["U"], end["R"], dt=0.5, top=0.5)
+        st.update(mode="mix", seen=[], base=end["end"], base_word=end["word"])
+        return st
+
+    def round(self):
+        from .pair_sum_bench import renew_together
+        st, ch = self.st, self.ch
+        Um, R = st["U"], st["R"]
+        ev = B.evaluate(ch, self.find.memory, Um, R, self.find.s)
+        m = self.measure(ev, ch.linear(Um), Um, R)
+        st["n"] += 1
+        seen = st["seen"]
+        seen.append([m[k] for k in ("bulk_", "energy", "share")])
+        move = np.abs(np.diff(np.log(np.array(seen[-4:])), axis=0)) if len(seen) > 1 else np.full((1, 3), np.inf)
+        q = np.minimum(np.nan_to_num(move[-1] / np.maximum(move[-2], 1e-300), nan=0.9, posinf=0.9), 0.9) if len(move) > 1 else 0.9
+        come = move[-1] * q / (1 - q)
+        done = len(move) == 3 and move.max() < 5e-4 and come.max() < 1e-3 and self.close(m, 0.1)
+        self.tell("%s %3d arrival  changes %s%%  still to come %s%%  rate %.1e budget %.1e%% momentum %.1e  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  uncertified %d most cuts %d" % (
+            time.strftime("%H:%M:%S", time.gmtime()), st["n"], np.round(100 * move[-1], 3), np.round(100 * come, 3), m["rate"], 100 * m["budget"], m["momentum"], m["energy"], m["share"], m["lowest"], m["own"], m["uncertified"], max(m["cuts"], default=0)))
+        off = np.array(seen[-1]) / [st["base"][k] for k in ("bulk_", "energy", "share")] - 1
+        st["off"], st["negative"] = off, m["lowest"] < -1e-4 or m["own"] < -1e-2
+        st["last"], st["end"] = {k: v for k, v in m.items() if k != "bulk_"}, dict(zip(("bulk_", "energy", "share"), seen[-1]))
+        if done and m["uncertified"] == 0:
+            st["word"] = "converged" if not st["base_word"].startswith("settled") else "arrived" if np.abs(off).max() < 5e-3 else "not arrived"
+        elif st["n"] >= 30 or m["energy"] > 1e4 or not np.isfinite(m["energy"]):
+            st["word"] = "no answer on arrival"
+        if st["word"] is None:
+            R1, st["inner"] = renew_together(ch, ev, Um, R, self.Q, dt=st["dt"], tol=0.1, most=20, threads=ch.threads)
+            U1 = self.find.renew_mean(Um, R1, st["dt"])
+            st["U"], st["R"] = self.mix(Um, R, U1, R1)
+        self.save()
