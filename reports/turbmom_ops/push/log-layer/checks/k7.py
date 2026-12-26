@@ -61,7 +61,16 @@ if __name__ == "__main__":
     R, Ro = state(h, P.tin, strength), state(h, T3, strength)
     say(f"net: d {d} step {step} heights {h.N} from {y0} to {y1}; directions {nt}; partner sizes {len(P.lp)}; ratios {P.nl}; ages {len(ages.s)} to {ages.s[-1]:.1f}; clock {len(clock.s)}; steps {steps}; strength {strength}; border {border}; smallest over largest eigenvalue of r {min(np.linalg.eigvalsh(r)[0]/np.linalg.eigvalsh(r)[-1] for r in Ro):.1e}")
     mem = Memory(X, VISC, True, border, steps)
-    mem.settle(R, 1e-3, 14, say)
+    kept = os.path.join(os.environ.get("K7_SAVE", "/tmp"), "k7_" + "_".join(sys.argv[1:]) + ".npy")                     # h after every repetition, read again after a stop
+    if os.path.exists(kept):
+        mem.h = np.load(kept)
+        say("h read from the last run's end")
+    for _ in range(14):
+        gap = mem.settle(R, 1e-3, 1, say)
+        np.save(kept + ".tmp.npy", mem.h)
+        os.replace(kept + ".tmp.npy", kept)
+        if gap < 1e-3:
+            break
     ho = Memory(Xo, VISC, True, border, steps)
     ho.L = np.array([h.linear(t, VISC) for t in T3])
     ho.h = Memory.fading(ho, mem.survivors(R))
