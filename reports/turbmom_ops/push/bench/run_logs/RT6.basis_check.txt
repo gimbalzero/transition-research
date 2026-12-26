@@ -1,0 +1,5 @@
+tools/v2_bench_basis.py (from claude/push-bench, commit 2411669) on RT6.state restart=4.60, run beside the run; program and state unchanged
+last moment, today's basis against the run's own record: bulk velocity 0e+00, energy 0e+00, largest <uv> 0e+00
+births before the restart: 230, largest <uv> off by at most 0e+00
+births from the restart on: 65, largest <uv> off by at most 0e+00
+same basis throughout

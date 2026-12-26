@@ -16,3 +16,4 @@
 2026-12-26T15:17:23Z t=5.7 of 10; running. Basis sign test (script RT6.basis_signs.py.txt, on a copy of the state, one phi_n flipped at a time, same line as before, either sign): n that would go unseen [28, 29], none of them with an energy share of 1e-6 or more, so RT6 is cleared by the coordinator's rule. Limits: single flips only; made with the present state, not the one at t=4.60. Processor now: Vendor ID GenuineIntel; CPU family 6; Model 106; Stepping 6; avx512f yes (to be recorded at every restart)
 2026-12-26T15:18:24Z t=5.7 of 10; running; expected end about 02:30 UTC 27 Dec; disk 57G free, memory 11697 MB available; nothing odd
 2026-12-26T15:47:55Z t=5.9 of 10; running; disk 57G free, memory 11559 MB available; nothing odd
+2026-12-26T15:50:37Z t=5.9 of 10; running. Basis check asked by Emmeline (RT6.basis_check.txt): same basis throughout
