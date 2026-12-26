@@ -49,7 +49,9 @@ amp = y * np.exp(-y)
 T = np.exp(-(y[:, None] - y) ** 2 / 2) * amp[:, None] * amp
 T = sum(herm(h.u[c]) @ ((h.w[:, None] * T * h.w) @ h.u[c]) for c in range(3))
 z = np.load(sys.argv[1])
-R, M.h = z["R"], z["h"]
+R = z["R"]
+if "h" in z:                                                             # else h is repeated from nothing (swing_start_R.npz holds R only)
+    M.h = z["h"]
 go.Q = np.broadcast_to(10 * (T + herm(T)) / 2, R.shape)
 kinds = []                                                               # per round and direction: dropped space, taken operator
 for n in range(int(sys.argv[2])):

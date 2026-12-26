@@ -58,6 +58,6 @@ Nothing about form 1c's own convergence, existence, slope or memory: it was neve
 1. Separate the cap from the dropping of negative motions: change the border tenfold (C6, not done), then freeze the kept set over several rounds. A Newton solve of the same residual tells the round from the state.
 2. Treat slow partners so that energy and slip both hold. First find what leaks above ky 12 (Eudoxie: split partners into slow and fast). Have the line of K5 ruled on.
 3. K7 with a basis of 48 or more on the second side, Y included. The fine net below 15 GB. K4 with y0 = 0.004.
-4. Some comparison scripts need state files that aren't in the repository (`k7_levels.py`, `t3h_compare.py`, `swing.py`, the later `k2b` runs), and `k7_compare.py` now reads the finer net's part of `k7.log`, so its old log isn't reproduced.
+4. Replay: the comparison scripts in `checks/compare/` run from committed files. `swing.py` and the later `k2b` runs start from saved averages (`checks/*_start_R.npz`), with h repeated from nothing, so they agree with their logs only to the tolerance of h; that wasn't tried.
 
 **Searched in our own work before judging** (scale-free, only size; infinite Re, asymptotic slope; log layer, log law; settle, swing; slip, sweeping, Galilean): no earlier scale-free wall solve of a pair closure. Nearest: similarity solves of free shear layers with one-point closures (R52, R60, R62), and the channel search that didn't settle (`searches.md` on `claude/push-bench`).

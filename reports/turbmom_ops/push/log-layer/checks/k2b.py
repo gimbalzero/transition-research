@@ -44,7 +44,9 @@ if __name__ == "__main__":
         fine = (1e-3, 3e-3, 1e-3)
         if "START" in os.environ:                                        # go on from a saved round
             z = np.load(os.environ["START"])
-            r, M.h = z["R"], z["h"]
+            r = z["R"]
+            if "h" in z:
+                M.h = z["h"]
         r, _, done = go.follow_plan(r, most, fine, cap_from=float(os.environ.get("CAPFROM", "0.01")), part=part) if plan else go.run(r, most, dt, part, stop=fine, keep=keep)
         say(f"r* made: settled {done}")
         if os.environ.get("SAVE"):
