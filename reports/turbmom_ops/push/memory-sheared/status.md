@@ -1,4 +1,4 @@
 # Status: memory under shear (Clothilde)
-- **How far** (21:31 UTC): A: 60 windows packed; C: 40 windows packed; of A 60, C 40. **Set B stopped, trios void** (plan, amendment 1). Sets unread (`set?.npz` are safety copies).
-- **Expected end:** both sets ended 20:03, all finite. Theory runs for C nearly done, A next, until about 23:00; words on single swirls right after. Report before midnight UTC.
-- **Odd:** windows with values that aren't finite: 0. No averaged memory has been read.
+- **How far** (23:02 UTC): both sets opened by the frozen program (sanalyse.log); report drafted; one finer theory run going, then an audit.
+- **Expected end:** report final about 02:00 UTC on 27 December.
+- **Odd:** windows with values that aren't finite: 0. The theory is not settled in its age step.

@@ -1,0 +1,9 @@
+(1) theory K2 for N 96, 72: 1024 576; spectrum stored to k 32.0; unsheared energy share above k = 24: 1.7e-04, enstrophy share 9.2e-03
+    1cX largest change at any lag: tensor 1.10e-05 of 2.48e-02, unsheared curve 1.09e-04
+    size largest change at any lag: tensor 4.48e-06 of 3.98e-02, unsheared curve 1.09e-04
+A single 2.5-5   (2) chi with coarse, fine step 1.44 1.71; steps halved again, if the error falls by 2 or 4: 1.99 1.80  (3) direction, fluid over 1c 0.81, over round 0.88; chi if the tensor lost as much: 1.13 1.36
+A single 5-8     (2) chi with coarse, fine step 1.27 1.51; steps halved again, if the error falls by 2 or 4: 1.75 1.59  (3) direction, fluid over 1c 0.77, over round 0.83; chi if the tensor lost as much: 1.14 1.27
+A single 8-12.7  (2) chi with coarse, fine step 0.97 1.17; steps halved again, if the error falls by 2 or 4: 1.38 1.24  (3) direction, fluid over 1c 0.83, over round 0.88; chi if the tensor lost as much: 0.93 1.02
+C single 2.5-5   (2) chi with coarse, fine step 1.27 1.53; steps halved again, if the error falls by 2 or 4: 1.79 1.61  (3) direction, fluid over 1c 0.78, over round 0.85; chi if the tensor lost as much: 0.88 1.12
+C single 5-8     (2) chi with coarse, fine step 1.11 1.34; steps halved again, if the error falls by 2 or 4: 1.58 1.42  (3) direction, fluid over 1c 0.71, over round 0.78; chi if the tensor lost as much: 0.90 1.03
+C single 8-12.7  (2) chi with coarse, fine step 0.90 1.10; steps halved again, if the error falls by 2 or 4: 1.31 1.17  (3) direction, fluid over 1c 0.82, over round 0.88; chi if the tensor lost as much: 0.90 0.98
