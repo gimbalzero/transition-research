@@ -1,4 +1,4 @@
-# Amendment F: which box, and which heights (Aurelio, 26 December, 15:15 UTC). DRAFT: needs Ada's yes and a judge
+# Amendment F: which box, and which heights (Aurelio, 26 December, 14:48 UTC). DRAFT: needs Ada's yes and a judge
 
 **What was known when this was written.** Nothing of mine: D and C aren't averaged, no flow number of theirs has been read, form 1c has met no true R. Of Bertrand's box A I have read the words of `status.md` and `howto.md` (which marks pass; at y+ 5 the coarser B
 differs from A by +6.3% in rms v and +7.3% in -uv), and the *shapes* of the arrays in `A_pairs.npz`. No average of A has been opened.
