@@ -48,7 +48,7 @@ for _ in range(20):
     miss = max(miss, np.linalg.norm(K, 2) - 1)
 show("2 any cap: M B = A K with K no larger than 1", miss, 1e-5)
 
-# 3. one motion's energy r goes to zero while others feed it (S_ee fixed): its M fades as the square root of r
+# 3. one motion's energy r goes to zero, S fixed and of FULL RANK: its M fades as the square root of r.  This S isn't the equation's own, which is E R E^H: see 8
 A0, B = noise(n) + np.eye(n), 0.8 * noise(n) + 0.7 * np.eye(n)
 Q = np.linalg.qr(noise(n))[0]
 out = []
@@ -57,7 +57,7 @@ for r in (1e-4, 1e-6, 1e-8):
     d[-1] = r ** 0.5
     A = Q @ np.diag(d)
     out.append(np.linalg.norm(solve(A, B, 1e-15) @ Q[:, -1]))
-print("3 fed motion: |M e| at r = 1e-4, 1e-6, 1e-8, over the square root of r: %.3f %.3f %.3f" % tuple(x / r ** 0.5 for x, r in zip(out, (1e-4, 1e-6, 1e-8))))
+print("3 S of full rank (not the equation's own): |M e| at r = 1e-4, 1e-6, 1e-8, over the square root of r: %.3f %.3f %.3f" % tuple(x / r ** 0.5 for x, r in zip(out, (1e-4, 1e-6, 1e-8))))
 
 # 4. the same motion with nothing fed into it, S_ee = g^2 r: its M doesn't depend on r at all, only on g
 out = []
@@ -126,3 +126,24 @@ A, A1, K = noise(n), noise(n), nearest(noise(n), 3 * noise(n))
 joint = lambda K: np.block([[A @ H(A), A @ K @ H(A1)], [H(A @ K @ H(A1)), A1 @ H(A1)]])
 low = lambda X: np.linalg.eigvalsh(X)[0] / np.linalg.eigvalsh(X)[-1]
 print("7 lowest joint average, K of size 1: %s; K of size 1.01: %s" % ("none below zero" if low(joint(K / np.linalg.norm(K, 2))) > -1e-13 else "NEGATIVE", "negative" if low(joint(1.01 * K / np.linalg.norm(K, 2))) < -1e-9 else "NOT NEGATIVE"))
+
+# 8. the judge's counterexample (Philiberta, judge/push_no_border_derivation.md, finding 1): S = E R E^H, as in the equation.  Motion e is fed as much in both cases, yet its memory fades in one only
+print("8 S = E R E^H, R = diag(1, r), r = 1e-4, 1e-6, 1e-8: size of M e")
+for E in ([[1.5, 0], [0.7, 0.9]], [[0.9, 0], [0.7, 0.9]]):
+    row = []
+    for r in (1e-4, 1e-6, 1e-8):
+        A = np.diag([1, r ** 0.5]) + 0j
+        row.append(np.linalg.norm(solve(A, np.array(E) @ A, 1e-15)[:, 1]))
+    print("  feeding motion grows by %.1f: %s" % (E[0][0], " ".join("%.4f" % x for x in row)))
+
+# 9. several ages, S from the capped survivors themselves: survivors' factor and bare memory of a weak motion at the end
+print("9 two motions, 40 age steps of 0.05, cap after each; the strong one grows at 0.5 and feeds, the weak one loses at 1: at age 2, weak motion's survivors and bare memory")
+from scipy.linalg import expm  # noqa: E402
+E = expm(0.05 * np.array([[0.5, 0], [1.0, -1.0]]))
+for r in (1e-4, 1e-6):
+    A = np.diag([1, r ** 0.5]) + 0j
+    T, G = A.copy(), np.eye(2) + 0j
+    for _ in range(40):
+        M = solve(A, E @ T, 1e-14)
+        T, G = M @ E @ T, M @ E @ G
+    print("  r = %.0e: survivors %.1e, bare memory of a push on it: in itself %.3f, in all %.3f" % (r, np.linalg.norm(T[1]), abs(G[1, 1]), np.linalg.norm(G[:, 1])))
