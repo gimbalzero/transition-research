@@ -1,1 +1,1 @@
-2026-12-26 08:18 UTC. RT1 running, reached t = 0.84 of 20; expected end about 14:15 UTC (rough). Nothing odd seen. Code is commit c2c689e. After RT1: RT1x only if the coordinator's condition is met.
+2026-12-26 08:42 UTC. RT1 running, reached t = 2.4 of 20; expected end about 14:00 UTC (from the pace so far). Nothing odd seen. Code is commit c2c689e.
