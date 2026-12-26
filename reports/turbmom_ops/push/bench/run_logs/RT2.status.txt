@@ -1,1 +1,1 @@
-2026-12-26T18:48:14Z RT2: reached t = 8 of 8; expected end 18:48 UTC 26 Dec; odd: nothing; ENDED: DONE exit 0, guard lines present; state 518598598 bytes
+2026-12-26T18:49:07Z RT2: ended at t = 8 of 8 (18:47 UTC 26 Dec); odd: nothing; state 518598598 bytes sha256 07c76a610426beb97b8e8ea90eec7cdcdfb6e7da1ab3f371a0698da61069ff6c; figures file (closed, kept on the run machine) sha256 313db88809828a64c60fc64020ebfc30e7dc4e3212b88d4e273818d061950d8a
