@@ -3,7 +3,7 @@
 
 ## The answer in five lines
 1. **Yes, the border can go, with no new number.** It is only there because the averages are stored as a matrix R. Stored as a factor, R = A A^H, every motion can be kept.
-2. The jump is wholly ours. For all R > 0 the cap is a continuous function of R (E): no motion ever switches its memory on or off.
+2. The jump is wholly ours. For all R > 0 the cap is a continuous function of R and S (E: M is the least of tr(S M) + tr(R M^-1) over 0 < M <= 1, strictly convex for R > 0, so it is unique and moves continuously): no motion ever switches its memory on or off.
 3. What was called stiff is a square root: a weak motion's memory goes like sqrt(r), r its energy. In A it is a straight line.
 4. **One part doesn't become smooth at r = 0, and that is in form 1c itself:** how a motion that nobody feeds answers a push. Its memory depends on ratios, not on r, so it has no single value at r = 0.
 5. Kinks stay, where a motion begins to be cut. That Newton then succeeds is a guess.
@@ -39,7 +39,7 @@ Nothing but the machine's precision: r is known relative to itself while the ent
 
 ## What it needs, what it costs
 1. **A cap solver in factors** for the case between, some motions cut and some not. The present one certifies against the largest motion, so it ends near 1e-13. **? The main open step.** (1) and (2) say what it must give; I have no closed formula between them.
-2. Every motion takes part: 29 a block and not 16 to 26 or so. Perhaps 1.5 to 3 times the cap's time (G).
+2. Every motion takes part: all 29 of a block, not only those above the border. Perhaps 1.5 to 3 times the cap's time (G).
 3. The exchange, the fading and the waves stay as they are. Real time needs the same change only in the cap and in what is stored.
 
 ## What would show that it is wrong
@@ -48,5 +48,5 @@ Nothing but the machine's precision: r is known relative to itself while the ent
  - Checks (i), (ii), and one more fixed beforehand: a steady state with many cut motions that isn't made up, as a late state of the stirred case at a higher Re_tau.
  - If Newton still stops there, the kinks or case two are the cause, and the border was only the first obstacle.
 
-**Questions for Fitzwilliam:** (a) the cap in factors between (1) and (2); (b) is case two harmless in your joint solve, where the memory is part of the unknowns; (c) is the claim "continuous for all R > 0" safe when several motions are at the edge of being cut?
+**Questions for Fitzwilliam:** (a) the cap in factors between (1) and (2); (b) is case two harmless in your joint solve, where the memory is part of the unknowns; (c) is anything wrong with the argument for "continuous for all R > 0"?
 **Not claimed:** that form 1c has a steady state; anything on a flow; that nobody has done this (the polar formula is known from optimal transport between Gaussians; not searched).
