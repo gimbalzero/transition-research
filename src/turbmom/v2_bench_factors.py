@@ -5,6 +5,7 @@ import copy
 import numpy as np
 
 from . import v2_bench as B
+from .cap_factor import cap_block
 from .cap_newton import cap as newton_cap
 
 herm = B.herm
@@ -43,6 +44,19 @@ def stand_in(A, Bf, tol=1e-13):
     return M @ Bf, M, c
 
 
+class Uncertified(Exception):
+    """a cap without its certificate: condition 1 of the ruling voids the answer"""
+
+
+def certified(A, Bf):
+    """Fitzwilliam's solver in factors (cap_factor.py)"""
+    T, M, c = cap_block(A, Bf)
+    if not c["ok"]:
+        raise Uncertified
+    m = (M + herm(M)) / 2
+    return T, M, dict(k=c["k"], slack=c["slack"], gap=c["gap"], above=0.0, cut=int((np.linalg.eigvalsh(m) < 1 - 1e-6).sum()))
+
+
 def factor(R):
     """A with A A^H = R, columns graded by energy; refuses what isn't above rounding"""
     e, v = np.linalg.eigh(R)
@@ -54,16 +68,19 @@ def factor(R):
     return A
 
 
-def balance(ch, U, A, s, Q=0, force=0, cap=stand_in, pool=None):
-    """left sides of the steady equations at (U, A), memory worked out anew.  Returns dict: dR (energy units), own = A^-1 dR A^-H (every motion in its own size), dU, and the worst certificate of all maps"""
+def balance(ch, U, A, s, Q=0, force=0, cap=certified, pool=None, keep=False):
+    """left sides of the steady equations at (U, A), memory worked out anew.  Returns dict: dR (energy units), own = A^-1 dR A^-H (every motion in its own size), dU, and the worst certificate of all maps; keep: also F, S, E, M of every age, for the derivative"""
     waves = [(p, w) for p in range(2) for w in range(1, ch.nw)]
     R, L, w8 = A @ herm(A), ch.linear(U), B.weights(s)
     P, G, T = B.empty(ch), B.empty(ch), A.copy()
     J, Y = np.zeros_like(R), np.zeros_like(R)
+    hold = dict(F=[], S=[], E=[], M=[], w=w8, L=L) if keep else None
     worst, maps = dict(k=0.0, slack=0.0, gap=0.0, above=0.0, cut=0), 0
 
     def add(j):
         F, S = ch.partners(T @ herm(A), G)
+        if keep:
+            hold["F"].append(F), hold["S"].append(S)
         return Y + w8[j] * (F @ herm(G) + S @ A @ herm(T))
     Y = add(0)
     for j, d in enumerate(np.diff(s)):
@@ -74,10 +91,13 @@ def balance(ch, U, A, s, Q=0, force=0, cap=stand_in, pool=None):
         E = B.expm(d * (L - h))
         T, G = E @ T, E @ G
         got = (pool.map if pool else map)(cap, [A[k] for k in waves], [T[k] for k in waves])
+        Ms = B.empty(ch)
         for k, (t, M, c) in zip(waves, got):
-            T[k], G[k] = t, M @ G[k]
+            T[k], G[k], Ms[k] = t, M @ G[k], M
             maps += c["cut"] > 0
             worst = {q: max(worst[q], c[q]) for q in worst}
+        if keep:
+            hold["E"].append(E), hold["M"].append(Ms)
         Y = add(j + 1)
     X = L @ R + Y
     dR = X + herm(X) + Q
@@ -85,7 +105,7 @@ def balance(ch, U, A, s, Q=0, force=0, cap=stand_in, pool=None):
     inv = np.zeros_like(A)
     inv[:, 1:] = np.linalg.inv(A[:, 1:])
     a = np.linalg.svd(A[:, 1:], compute_uv=False)
-    return dict(dR=dR, own=inv @ dR @ herm(inv), dU=ch.push(R) - ch.nu * ch.mu * U + force, cert=worst, maps=maps, weakest=(a[..., -1] / a[..., 0]) ** 2)
+    return dict(dR=dR, own=inv @ dR @ herm(inv), dU=ch.push(R) - ch.nu * ch.mu * U + force, cert=worst, maps=maps, weakest=(a[..., -1] / a[..., 0]) ** 2, hold=hold)
 
 
 def turned(ch, O):

@@ -62,6 +62,23 @@ Unknowns A (one matrix per wave and block) and U. T(tau) = G(tau) A, the survivo
 
 *What this change of variables can't do (seen while building):* it leaves the spectrum that GMRES meets as it was, since both sides are only written in other units. So the many directions of check (i) won't go away by themselves. What may help is that (0) gives the cap's exact derivative by one small linear system a map, so the guide can hold every wave's own answer at little cost.
 
+## Newton in factors, first trials on small cases (16:55 UTC). Trials: no line was fixed before them
+`src/turbmom/v2_bench_factor_newton.py`, `tools/v2_bench_factor_trials.py`, `run_logs/factor_trials.log`. Every motion kept, no border, births whole. Cap: Fitzwilliam's `cap_block` only (191b6a00), an uncertified map ends that trial step and is counted; there was none. Behind the row guard, all clear. Nothing is said on memory below 1e-12.
+**What is new:** the guide holds every wave's own derivative exactly, cap included: one small linear system a map, 0.07 s a block; against differences right to 1e-5 or better. A step changes A from the left, A -> exp(E) A, so weak motions follow when strong ones turn; the first trial of a step changes no motion by more than half (only the road).
+| Case (weakest motion over the largest) | Start | Outcome |
+|---|---|---|
+| **C7's stirred state** (1e-6) | 10% off | **found: 9 steps, 57 evaluations, 37 s; within 6e-7 of the program with a border** |
+| Made steady, 12 modes, up to 4 motions cut (1e-4) | 2% off | a steady state, balance 7e-10: 11 steps, 53 evaluations. **Not the one it was made from:** 7.5e-6 off in energy, about 6e-5 in <uv>. With steps from the right the known one was found. So this made-up case has two solutions close together |
+| Made steady, 18 modes, up to 6 cut (1e-6) | every motion changed by up to 10% | "evaluations": after 15 steps 1.2e-5 off and still closing in |
+| the same | 2% off, mean flow too | **"step"** after 4 steps, hardly moved |
+| the same, weakest 1e-9 | 2% off, mean flow too | **"step"** after 5 steps |
+
+1. **The linear solves are no longer the obstacle:** 1 to 8 directions everywhere, where 40 and 150 weren't enough before.
+2. **The hard case is still not solved from 2% off,** so check (i) of the direct search would still miss. There a small change of the mean flow calls for changes of weak motions by several times their size. That may belong to the made-up stirring, which has nothing to do with the weak motions' energy (a guess); a hard state that isn't made up would tell.
+3. **Two neighbouring solutions** mean: a "converged" needs its repeats, and "the same state" a fixed distance.
+*Tried and dropped:* judging a step by the change still called for (Deuflhard's test). It made the 12-mode case stop. The four ways were compared on that case only, so choosing among them is no evidence.
+**Not shown:** cost with 29 motions a block and 126 blocks. The guide's own matrices grow fast there (841 unknowns a block).
+
 *Work:* Fitzwilliam the cap solver, Emmeline the balance and the frame test. Tonight only small made-up cases and C7; no wall search before a new gate (Ada). In double precision a motion's energy near 1e-30 of the largest would be known to one digit at best, so the useful floor lies higher.
 
 ## Said before, and wrong
