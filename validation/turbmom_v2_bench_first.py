@@ -10,7 +10,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")]
-from b1d_row_guard import Incomplete, RowGuard  # noqa: E402
+from b1d_row_guard import Incomplete, NearRow, RowGuard  # noqa: E402
 from turbmom import v2_bench as B  # noqa: E402
 from turbmom_v2_bench_checks import line, stirring  # noqa: E402
 
@@ -74,6 +74,10 @@ def strength(ex):
         if ok:
             guard.close()
             return q
+        try:                                                              # a refusal is closed too; nothing this strength gave is kept or shown
+            guard.close(dropped="refused strength, nothing it gave is kept")
+        except (Incomplete, NearRow) as x:
+            print("    the guard on closing: %s" % x, flush=True)
 
 
 if __name__ == "__main__":

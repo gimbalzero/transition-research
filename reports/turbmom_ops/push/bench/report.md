@@ -26,7 +26,7 @@ Equations: [bench.md](bench.md); exact meaning of net and energy: [definitions.m
 | C1 to C4: sums against plain sums, energy at every age, loss not negative, a known wave and laminar flow, equal energies | hold |
 | C5: first user against Xanthe's second program | holds: 0.003% and 0.05%; [c5.md](c5.md) |
 | C6: linear answer | holds once the linear states are settled to 1e-8; missed before, at 1.4e-6 |
-| C7: form 1c with given stirring, two starts, two pseudo steps, same end | holds; one run settled to 2e-6, not to the 1e-6 asked |
+| C7: form 1c with given stirring, two starts, two pseudo steps, same end | holds within 1e-3; but in each full replay two of five runs miss the settling asked (mean flow still changes by 2e-6 to 3e-6, asked 1e-7), and which two depends on the processor ([list](run_logs/form1c_settling.txt)) |
 | C8: certificate of every map of the cap, and the cap's demand after it | holds |
 | C9: marching in time against the steady answer | **misses at t = 3** with step 0.02 (5.5e-3); holds at t = 6 for both steps |
 | Births entering whole, two small cases ([births.md](births.md)) | the bench's small negative averages vanish: there they come from its rule for births |

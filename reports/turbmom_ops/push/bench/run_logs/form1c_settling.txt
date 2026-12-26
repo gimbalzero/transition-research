@@ -1,0 +1,19 @@
+Which runs of validation/turbmom_v2_bench_form1c.py settle to the plan's 1e-6 (mean flow 1e-7), machine by machine.  It isn't repeatable, so the .log doesn't hold it.  The end states agree within 1e-3 on all of them (C7).
+
+== bench machine, 26 December, OpenBLAS SkylakeX (the committed log, and again the same after the change of what is printed)
+start energy 6, step 0.05    NOT SETTLED to 1e-6 (mean flow 1e-7): swirls 2e-07, mean flow 2e-06 after 266 rounds; negative averages: none; most motions cut at one age 2, maps 32
+start energy 60, step 0.05   settled to 1e-6 (mean flow 1e-7) after 244 rounds; negative averages: none; most motions cut at one age 2, maps 34
+start energy 6, step 0.2     settled to 1e-6 (mean flow 1e-7) after 199 rounds; negative averages: none; most motions cut at one age 2, maps 32
+births whole: 6, 0.05        NOT SETTLED to 1e-6 (mean flow 1e-7): swirls 1e-07, mean flow 2e-06 after 279 rounds; negative averages: none; most motions cut at one age 2, maps 34
+births whole: 60, 0.2        settled to 1e-6 (mean flow 1e-7) after 189 rounds; negative averages: none; most motions cut at one age 2, maps 34
+
+== the same machine set to Haswell kernels (OPENBLAS_CORETYPE=Haswell, AVX-512 off)
+start energy 6, step 0.05    NOT SETTLED to 1e-6 (mean flow 1e-7): swirls 1e-07, mean flow 2e-06 after 256 rounds; negative averages: none; most motions cut at one age 2, maps 32
+start energy 60, step 0.05   NOT SETTLED to 1e-6 (mean flow 1e-7): swirls 1e-07, mean flow 3e-06 after 274 rounds; negative averages: none; most motions cut at one age 2, maps 34
+start energy 6, step 0.2     settled to 1e-6 (mean flow 1e-7) after 197 rounds; negative averages: none; most motions cut at one age 2, maps 32
+births whole: 6, 0.05        settled to 1e-6 (mean flow 1e-7) after 244 rounds; negative averages: none; most motions cut at one age 2, maps 34
+births whole: 60, 0.2        settled to 1e-6 (mean flow 1e-7) after 191 rounds; negative averages: none; most motions cut at one age 2, maps 34
+
+== GitHub's runner, Xeon 8573C, OpenBLAS SkylakeX (job 160836686515): only the two lines that its replay reported as different
+start energy 6, step 0.05    NOT SETTLED to 1e-6 (mean flow 1e-7): swirls 1e-07, mean flow 6e-07 after 275 rounds; negative averages: none; most motions cut at one age 2, maps 32
+start energy 60, step 0.05   settled to 1e-6 (mean flow 1e-7) after 238 rounds; negative averages: none; most motions cut at one age 2, maps 33
