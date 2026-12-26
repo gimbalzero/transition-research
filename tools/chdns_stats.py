@@ -137,6 +137,7 @@ def main():
         for k, (i, j) in IJ.items():
             e = fold((u[i] * u[j].conj()).real * s.weight, FOLD[k])
             e[:, 1:s.Kz + 1] += e[:, :s.Kz:-1]
+            e[:, 0, 0] = 0                                                        # the mean flow is not a fluctuation
             E[k] += e[:, : s.Kz + 1] / len(files)
         for sg in (1, -1):                                                       # kz and its mirror
             pick = np.ix_(range(s.nv), sg * np.arange(mz + 1), range(mx + 1)), np.ix_(range(s.ne), sg * np.arange(mz + 1), range(mx + 1))

@@ -28,6 +28,13 @@ e, loss = sim.energy_by_wave()                         # integrated over the gap
 Averages over y use the weights `sim.w` (they add up to 2). For other heights: `sim.basis.at(y)` gives psi, psi', psi'', chi, chi'.
 The grid moves at `sim.frame`; times exp(-i kx offset) turns a wave into the wall frame. This matters for time series, not for averages at one time.
 
+## Averages
+`python tools/chdns_stats.py runs/small OUT --t0 10` reads all snapshots from t = 10 on and folds the mirrors (upper wall on lower, right on left). It writes three files; y is the distance from the lower wall, 0 to 1.
+- `OUT_profiles.npz`, arrays [snapshot, height]: `U`, `dU`, `uu`, `vv`, `ww`, `uv`, `pp`, `Ub`, `wall`, and each budget term, `uv_prod`, `uv_turb`, `uv_pdiff`, `uv_pstrain`, `uv_visc`, `uv_loss`, `uv_rate` (the same for uu, vv, ww):
+  rate = prod + turb + pdiff + pstrain + visc - loss. Error bars: average in blocks of 5 time units, never treat snapshots as independent.
+- `OUT_spectra.npz`: `uu`.. [height, kz >= 0, kx >= 0]. Mirror waves are added in, so the plain sum over kz and kx is the stress.
+- `OUT_pairs.npz`: `R[kz, kx, i, j]` = <q_i q_j*> of one wave, not summed over mirrors, q = (u, v, w) one after the other, each at the heights `y` (whole gap, 0 to 2).
+
 ## Calliope: switch classes of trios off
 The term is u x omega, summed over trios k = p + q. Give every wave a class and every trio a weight by the classes of its three waves:
 ```python
