@@ -114,4 +114,10 @@ Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench
 ---
 # Part (a), first start: ended by a fault of the driver (17:50 UTC, from 3914d90e)
 Started on Fitzwilliam's word. Re_tau 120, strength 10: blew up at t = 0.16 (named by the plan's rule). Strength 5: numpy said "Eigenvalues did not converge", and the program ended with that error in place of calling it "blew up" (`run_logs/factor_a_first_start.log`). **The fault is mine:** the filter for foreign errors, added after Fitzwilliam's first list, let only ValueErrors about NaN or infinity through, and numpy's LinAlgError counts as a ValueError. No state was reached, the guard gave no word, nothing of a flow was seen.
-**Not started again.** The repair is one condition in `begin`, tested with five forced errors (`validation/turbmom_v2_bench_factor_refusal.log`, end). Since "nothing changes after the start", whether (a) goes on from a repaired commit is Ada's to say. The strengths stay in their order; strength 10 keeps its word.
+**The repair,** the one that is allowed (Ada, 17:53 UTC): numpy's LinAlgError no longer ends the program. A skipped strength carries the program's own reason literally ("no state: eigenvalues did not converge at t = ..."); "blew up" stands only where the state was no longer finite or passed energy 1e4. Forced errors: end of `validation/turbmom_v2_bench_factor_refusal.log`.
+**Ada's conditions for going on:** Fitzwilliam has read the diff and found that it touches no state, line or converged word; strength 10 keeps its word; "no hard case" after all strengths goes to the judge. **If the driver fails again by a fault of its own, (a) stops for tonight.**
+
+| Start of (a) | Commit | How it ended |
+|---|---|---|
+| 1, 17:50 UTC | 3914d90e | driver's fault at strength 5, no state reached |
+| 2 | the commit that holds this line, or as named here after the start | waits for Fitzwilliam |

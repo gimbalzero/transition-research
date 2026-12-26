@@ -174,9 +174,10 @@ def begin(Re, q, folder, pool):
             except (NoState, np.linalg.LinAlgError, ValueError) as x:   # ValueError: a matrix exponential of numbers that aren't finite.  numpy's LinAlgError is a ValueError too
                 if isinstance(x, ValueError) and not isinstance(x, np.linalg.LinAlgError) and "NaN" not in str(x) and "infinity" not in str(x).lower() and "infs" not in str(x):
                     raise                                                # another fault: the program ends with it
-                say(f"{name}: ended by {type(x).__name__}{': ' + str(x) if str(x) else ': energy above 1e4 or not finite'}, at t = {r.m.t:.2f}")
                 path.unlink(missing_ok=True)
-                return "blew up on the way", None
+                if isinstance(x, NoState) or not (np.isfinite(r.m.R).all() and np.isfinite(r.m.U).all()):
+                    return f"blew up: energy above 1e4 or not finite, at t = {r.m.t:.2f}", None
+                return f"no state: {str(x)[0].lower() + str(x)[1:]} at t = {r.m.t:.2f} ({type(x).__name__})", None       # the program's own reason, literally
             if how != "clear":
                 path.unlink(missing_ok=True)
                 return how, None

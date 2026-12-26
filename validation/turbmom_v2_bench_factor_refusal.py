@@ -21,7 +21,7 @@ def forced(ch, name, folder, solve):
 
 
 def quiet(text):
-    if text.startswith(("(a)", "WORD")) or "blew" in text or "ended by" in text:
+    if text.startswith(("(a)", "WORD")) or "blew" in text or "no state" in text:
         print("  " + text.split("; steps")[0], flush=True)
 
 
@@ -56,4 +56,12 @@ if __name__ == "__main__":
         except Exception as x:
             how = "the program ends with " + type(x).__name__
         print("%s (%s): %s" % (type(error).__name__, error, how), flush=True)
+    for what, spoil in (("energy above the limit", lambda r: 1e5), ("a state that isn't finite", lambda r: np.nan)):
+        def step(self):
+            x = plain_step(self)
+            if len(self.track) > 3:
+                x = [*x[:2], spoil(self), *x[3:]]
+            return x
+        V.Go.RealTime.step = step
+        print("%s: %s" % (what, V.begin(20, 2.5, Path(tempfile.mkdtemp()), None)[0]), flush=True)
     V.Go.RealTime.step = plain_step
