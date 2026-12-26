@@ -51,3 +51,5 @@ Not that 1c has no scale-free state, nor that it has one. Not that 1c passes or 
 1. The cap first: a small pushed case where the rounds with cap are followed motion by motion; what C6 lets the cap do with negative motions looks like the place. A Newton solve of the same residual is the test of round against state.
 2. A way to treat slow partners that keeps energy and slip. First find what leaks above ky 12 without a cut (Eudoxie: split partners into slow and fast).
 3. K7 to 1%, with a basis of 48 or more on the second side. Memory below 15 GB for the fine net. Only then B = 100. `settings.md` holds what is fixed for it.
+
+**Searched in our own work before judging** (Results, derivations, assumptions, requirements, theory book; words: scale-free, only size; infinite Re, asymptotic slope; log layer, log law; settle, swing; slip, sweeping, Galilean): no earlier scale-free wall solve of a pair closure. Nearest: similarity solves of free shear layers at infinite Re (R52, R60, R62), all with one-point closures, and the channel search that didn't settle (theory book, blackboard; `searches.md` on `claude/push-bench`).
