@@ -185,7 +185,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | at work |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | at work |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | at work |
-| **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | at work |
+| **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
