@@ -19,7 +19,7 @@
 | RT2, step 0.01, t = 1 to 8 | within 5%: at most 1.3% in energy, 1.7% in <uv>; row guard clear |
 | Cdead | "no answer" at 20, "died" at 22.08: the word stands |
 | C-exact (Cressida, 6830ff18 on `claude/push-exact-control`) | "lives for 20 units", three runs, 128 draws, all alive |
-| RT4x, window 3, t = 2 to 20 | ended 22:31 UTC, "lives for 20 units"; within 5%: at most 3.0% in energy, 2.8% in <uv> at any time ([audit_window3.md](audit_window3.md), not judged yet) |
+| RT4x, window 3, t = 2 to 20 | ended 22:31 UTC, "lives for 20 units"; within 5%: at most 3.0% in energy, 2.8% in <uv> at any time ([audit_window3.md](audit_window3.md), judged: upheld with limits) |
 | RT6; P, Q, K | running; not opened, waiting for the owner |
 
 **What may be said, and what not: the judge's wording in [audit_real_time.md](audit_real_time.md)** (upheld with limits). It replaces what stood here.
