@@ -1,0 +1,6 @@
+# Box E run, status (times UTC, 26 December)
+
+Before the start (E1): start_E.xz sha256 30dfe868...32238ce14 as on the branch; five tests pass; tile printed 'less than 1e-12' and 0.0; 57 GB free.
+Started 08:50 at commit cfd8419, 4 threads, nothing beside it. No flow value read.
+
+- 09:02: t = 0.75 of 50, 1.14 s/step, expected end about 19:30, 57 GB free, nothing odd.
