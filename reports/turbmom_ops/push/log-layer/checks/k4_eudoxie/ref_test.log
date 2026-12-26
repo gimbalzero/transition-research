@@ -1,0 +1,15 @@
+ky   8.04 vertical/k 0.0: 72/28 points: gain 1.6e-11 loss 1.6e-05 h 8.4e-05
+ky   8.04 vertical/k 0.0: |P| from 0.01 to 20 Kd, 54/20: gain 7.0e-10 loss 6.0e-10 h 3.5e-14
+ky   8.04 vertical/k 1.0: 72/28 points: gain 7.5e-11 loss 1.6e-04 h 2.6e-04
+ky   8.04 vertical/k 1.0: |P| from 0.01 to 20 Kd, 54/20: gain 4.1e-10 loss 5.2e-10 h 1.0e-13
+ky  16.07 vertical/k 0.0: 72/28 points: gain 3.3e-10 loss 1.8e-06 h 1.3e-05
+ky  16.07 vertical/k 0.0: |P| from 0.01 to 20 Kd, 54/20: gain 2.3e-10 loss 4.2e-10 h 5.7e-13
+ky  16.07 vertical/k 1.0: 72/28 points: gain 1.6e-09 loss 3.4e-05 h 3.1e-04
+ky  16.07 vertical/k 1.0: |P| from 0.01 to 20 Kd, 54/20: gain 1.2e-10 loss 3.9e-10 h 2.0e-11
+ky  16.84 vertical/k 0.0: 72/28 points: gain 4.1e-10 loss 1.2e-06 h 9.5e-06
+ky  16.84 vertical/k 0.0: |P| from 0.01 to 20 Kd, 54/20: gain 2.3e-10 loss 4.2e-10 h 8.3e-13
+ky  16.84 vertical/k 1.0: 72/28 points: gain 2.2e-09 loss 2.3e-05 h 2.3e-04
+ky  16.84 vertical/k 1.0: |P| from 0.01 to 20 Kd, 54/20: gain 3.0e-10 loss 3.8e-10 h 2.7e-11
+energy sum, points 30/12, 40 wave numbers to 80: gain 1.588226e-02  loss -1.588225e-02  left over / gain +7.9e-08
+energy sum, points 40/16, 56 wave numbers to 100: gain 1.588226e-02  loss -1.588226e-02  left over / gain -5.0e-10
+# 13 s, peak 0.27 GB, exit 0

@@ -1,0 +1,20 @@
+coarse: heights 117, lowest row 8.061e-04
+  ky   7.9305 vertical/k 0.0: gain 3.699995e-05  loss -2.745381e+00  h 2.536822e-01
+  ky   7.9305 vertical/k 0.5: gain 3.272116e-05  loss -3.473312e+00  h 2.752153e-01
+  ky   7.9305 vertical/k 1.0: gain 2.002520e-05  loss -5.541903e+00  h 3.190139e-01
+  ky  15.7120 vertical/k 0.0: gain 4.939471e-06  loss -1.108325e+01  h 4.162654e-01
+  ky  15.7120 vertical/k 0.5: gain 2.490041e-06  loss -1.325730e+01  h 4.295187e-01
+  ky  15.7120 vertical/k 1.0: gain 3.777508e-07  loss -1.841835e+01  h 4.507516e-01
+  ky  16.7825 vertical/k 0.0: gain 3.345447e-06  loss -1.234506e+01  h 4.254410e-01
+  ky  16.7825 vertical/k 0.5: gain 1.564323e-06  loss -1.464497e+01  h 4.376406e-01
+  ky  16.7825 vertical/k 1.0: gain 1.967353e-07  loss -1.995803e+01  h 4.569636e-01
+fine: heights 164, lowest row 8.224e-04
+  ky   8.0536 vertical/k 0.0: gain 3.651293e-05  loss -2.849831e+00  h 2.583840e-01
+  ky   8.0536 vertical/k 0.5: gain 3.200677e-05  loss -3.602601e+00  h 2.797819e-01
+  ky   8.0536 vertical/k 1.0: gain 1.915067e-05  loss -5.737007e+00  h 3.230639e-01
+  ky  15.7120 vertical/k 0.0: gain 4.939471e-06  loss -1.108325e+01  h 4.162654e-01
+  ky  15.7120 vertical/k 0.5: gain 2.490041e-06  loss -1.325730e+01  h 4.295187e-01
+  ky  15.7120 vertical/k 1.0: gain 3.777508e-07  loss -1.841835e+01  h 4.507516e-01
+  ky  16.8596 vertical/k 0.0: gain 3.250861e-06  loss -1.243569e+01  h 4.260414e-01
+  ky  16.8596 vertical/k 0.5: gain 1.511910e-06  loss -1.474379e+01  h 4.381673e-01
+  ky  16.8596 vertical/k 1.0: gain 1.875913e-07  loss -2.006511e+01  h 4.573601e-01

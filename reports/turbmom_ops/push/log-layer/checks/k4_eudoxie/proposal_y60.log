@@ -1,0 +1,25 @@
+# proposal, not the net of B = 100 as assumed: top of the net 60 in place of 40, coarse then fine
+net: d 0.14 step 0.7 to 60.0, heights 144; directions 7, dp 0.1, far 0.09, fine 0.8, viscous wave number 6.0
+partner sizes 94, ratios 223
+ky   7.92 vertical/k 0.0: gain off 6.05e-04  loss off 5.83e-05  h off 5.11e-05  gain+loss*Q off 6.74e-04 of gain;  reference 40/16 against 54/20: 3.2e-04
+ky   7.92 vertical/k 0.5: gain off 8.80e-04  loss off 5.46e-04  h off 8.57e-05  gain+loss*Q off 1.21e-03 of gain;  reference 40/16 against 54/20: 7.3e-04
+ky   7.92 vertical/k 1.0: gain off 2.02e-03  loss off 4.24e-04  h off 4.29e-04  gain+loss*Q off 1.53e-03 of gain;  reference 40/16 against 54/20: 8.8e-04
+ky  15.69 vertical/k 0.0: gain off 3.71e-04  loss off 2.30e-04  h off 3.77e-05  gain+loss*Q off 2.39e-04 of gain;  reference 40/16 against 54/20: 5.2e-06
+ky  15.69 vertical/k 0.5: gain off 3.24e-04  loss off 5.97e-04  h off 7.09e-05  gain+loss*Q off 2.04e-05 of gain;  reference 40/16 against 54/20: 3.1e-06
+ky  15.69 vertical/k 1.0: gain off 4.95e-04  loss off 3.32e-04  h off 2.01e-04  gain+loss*Q off 2.15e-04 of gain;  reference 40/16 against 54/20: 2.1e-05
+ky  16.76 vertical/k 0.0: gain off 6.65e-04  loss off 4.51e-04  h off 4.15e-05  gain+loss*Q off 4.23e-04 of gain;  reference 40/16 against 54/20: 1.1e-06
+ky  16.76 vertical/k 0.5: gain off 6.02e-04  loss off 7.64e-04  h off 5.72e-05  gain+loss*Q off 2.42e-04 of gain;  reference 40/16 against 54/20: 3.0e-05
+ky  16.76 vertical/k 1.0: gain off 7.59e-04  loss off 5.45e-04  h off 1.33e-04  gain+loss*Q off 4.23e-04 of gain;  reference 40/16 against 54/20: 1.3e-04
+# 28 s, peak 1.24 GB, exit 0
+net: d 0.1 step 0.5 to 60.0, heights 201; directions 10, dp 0.07, far 0.064, fine 0.8, viscous wave number 6.0
+partner sizes 135, ratios 300
+ky   8.04 vertical/k 0.0: gain off 5.92e-04  loss off 5.28e-06  h off 5.59e-05  gain+loss*Q off 5.98e-04 of gain;  reference 40/16 against 54/20: 3.1e-04
+ky   8.04 vertical/k 0.5: gain off 8.66e-04  loss off 3.91e-04  h off 8.58e-05  gain+loss*Q off 1.06e-03 of gain;  reference 40/16 against 54/20: 7.3e-04
+ky   8.04 vertical/k 1.0: gain off 1.99e-03  loss off 3.56e-04  h off 4.26e-04  gain+loss*Q off 1.67e-03 of gain;  reference 40/16 against 54/20: 9.4e-04
+ky  16.07 vertical/k 0.0: gain off 4.77e-04  loss off 4.80e-04  h off 6.34e-05  gain+loss*Q off 2.07e-04 of gain;  reference 40/16 against 54/20: 3.3e-06
+ky  16.07 vertical/k 0.5: gain off 4.28e-04  loss off 7.37e-04  h off 3.89e-05  gain+loss*Q off 2.15e-04 of gain;  reference 40/16 against 54/20: 1.5e-05
+ky  16.07 vertical/k 1.0: gain off 5.78e-04  loss off 9.02e-04  h off 1.91e-04  gain+loss*Q off 1.11e-04 of gain;  reference 40/16 against 54/20: 7.1e-05
+ky  16.84 vertical/k 0.0: gain off 7.16e-04  loss off 5.03e-04  h off 5.72e-05  gain+loss*Q off 4.48e-04 of gain;  reference 40/16 against 54/20: 1.0e-06
+ky  16.84 vertical/k 0.5: gain off 6.49e-04  loss off 7.47e-04  h off 3.44e-05  gain+loss*Q off 4.09e-04 of gain;  reference 40/16 against 54/20: 3.2e-05
+ky  16.84 vertical/k 1.0: gain off 7.91e-04  loss off 1.08e-03  h off 9.43e-05  gain+loss*Q off 3.04e-04 of gain;  reference 40/16 against 54/20: 1.4e-04
+# 67 s, peak 3.18 GB, exit 0
