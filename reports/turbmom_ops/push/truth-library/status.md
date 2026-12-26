@@ -1,4 +1,4 @@
-**Now (26 December 13:39 UTC):** box B at t = 65.8 of 110, expected end 14:31 UTC; last full save 11313960 bytes, sha256 31a54ffc08c90b25.
+**Now (26 December 14:07 UTC):** box B at t = 91.2 of 110, expected end 14:28 UTC; last full save 11313960 bytes, sha256 12e08d17935cddf0.
 Plan frozen with four conditions (Desmond), all built in; marks program committed before any average was read. Production since 26 December 05:17 UTC in the order D, A, B, C (`tools/chdns_queue.sh`).
 Then B (about 2 h 15) and C (about 2 h 45). D has ended, not yet averaged. The marks need A and B, so the verdict comes about 15 minutes after B. **No run may be used by a team yet.** The program is free to use ([howto](howto.md)).
 Odd: A needs about 700 steps per unit time, not the planned 400, and the machine runs 15 to 20% slower than when timed alone (nothing else is running). Cost only. After C, box E would end past 07:00 UTC on the 27th, so it is proposed for a second machine: [amendment](amendment_E.md), frozen with conditions E1 to E5, all built in before any average was read; Marisol runs it (`claude/push-box-e`).
