@@ -723,3 +723,10 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 **Outcome.** `JUDGED`, with limits, screen-grade: "lives for 20 units" with the memory cut. The half step agrees within 1.7% to t = 8. Form 1c's energy ends about 28% above the exact runs on the same waves. No steady state is claimed.
 **What broke.** Nothing in the runs. In the reading: the page didn't give the 28%, and leaned on the energy budget for what it can't show.
 **Taught.** A balance that holds by construction tests nothing: the exchange's net energy is zero with half the memory thrown away. Twins must reach into the stretch the word is read from; ours stop before it. A word like "died" that comes at 22 units even with no exchange at all can't be the test by 20; the level and slope of <uv> are.
+
+## 12-26, the same check on box C, and box D made again (Aurelio, Marguerita; judge Thibault)
+**Question.** Do D's three words come out again, and what does the form do in a second small flow with a longer box and a finer net?
+**Reasoning.** As in the entry on box D; the same lines, frozen before either word was read; C's chain was started before D's word.
+**Outcome.** D made again from nothing on another machine: bit for bit the same. C: `JUDGED`, with limits, provisional: Q1 and Q2 miss, Q3 not shown wrong, d inside its line also with the wobble counted. The written prediction (Q3 misses) failed here too. In both flows, each against its own exact exchange, the form takes more from the streaks and gives more to the longest swirls at y+ 10 to 30.
+**What broke.** Not known which part of the form. The run without the cap, on D, is under way.
+**Taught.** The fault that shows in two flows is in how energy is shared between sizes near the wall, not in what feeds the momentum. A possible misreading of form 1c shared by both programs is still open: a second program written from the first author's page doesn't exclude it.
