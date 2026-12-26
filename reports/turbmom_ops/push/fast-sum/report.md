@@ -49,10 +49,10 @@ A first run had the net of ages cut short; its counts were thrown away when the 
 | Gain held, loss implicit | 64 to over 100 | over 100 | 57 to over 100 |
 | Small steps in time | over 100 | over 100 | not run |
 
-- **Why the usual way crawls:** the loss is 40 to 1500 times the net at small swirls. With the gain held, one round removes 1 to 7% of the error, less at higher speed. With only the memory held it removes 83 to 86%, at every speed.
+- **Why the usual way crawls:** the loss is far larger than what viscosity takes (up to 1500 times at the largest waves, 2 to 8 times at the smallest), and the gain that balances it is a round old. One round removes 1 to 7% of the error, less at higher speed, slowest at the smallest waves. With only the memory held it removes 83 to 86%, at every speed (`modes.log`).
 - **A small residual misleads.** With the gain held it says 1% after 6 rounds, while the answer is right after 64 or more.
 - **Price:** each such renewal needs extra partner sums, no memory: 2 to 20 with the bench's present solve as guide, 2 to 12 with half the waves as a second guide.
-- **Between walls** (N4: a made-up state made steady by a computed stirring, mean flow fixed, no cap): 5.8% off falls to 0.6% in 3 evaluations against 9 to 13, and to 0.08% or less in 5; the usual way has 0.3 to 0.6% left after 13. `renew_together` in `pair_sum_bench.py` does it.
+- **Between walls** (N4: a made-up state made steady by a computed stirring, mean flow fixed, no cap): 5.8% off falls to about 0.6% in 2 to 3 evaluations against 8 to 12, and to 0.08% or less in 5; the usual way has 0.3 to 0.6% left after 13. `renew_together` in `pair_sum_bench.py` does it.
 - N1, N2, N3 hold with that method. It was added after the first counts showed the crawl. **Not covered:** the cap's kinks, and a mean flow that moves with the swirls. Both can slow it.
 
 ## 4. Cost table, core hours (times measured, sizes counted: `cost.py`)
