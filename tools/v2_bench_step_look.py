@@ -1,5 +1,5 @@
 """A look after part (a) of factor_search_plan.md: does the step decide whether strongly stirred real time has a state?  Declared on that page before it was made.  Re_tau 100, strength 2.5, 3 x 3 waves, 18 modes, births whole, to t = 1.
-    python tools/v2_bench_step_look.py"""
+    python tools/v2_bench_step_look.py [STEP ...]"""
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -33,5 +33,5 @@ def run(dt):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex:
-        for dt, text in ex.map(run, (0.04, 0.02, 0.01, 0.005)):
+        for dt, text in ex.map(run, [float(x) for x in sys.argv[1:]] or (0.04, 0.02, 0.01, 0.005)):
             print("step %g: %s" % (dt, text), flush=True)

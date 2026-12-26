@@ -146,3 +146,13 @@ None of the skipped ones passed the energy limit at a finished step, so none is 
 # Outcome of part (a) (18:10 UTC): "no hard case". Part (b) doesn't start
 S1 to S4 were never reached, so **the search was not tested on a hard state, and nothing about it, or about form 1c, follows.** 12 strengths of 15 gave no state; Re_tau 120 at 0.625 passed the guard at t = 2 and ended at t = 2.60; two gave states with 2 and 3 motions cut. By the ruling this goes to the judge.
 **A look afterwards, declared here before it is made; it changes no word.** Is it the step? Re_tau 100, strength 2.5, everything as in (a), to t = 1, with steps 0.04, 0.02, 0.01 and 0.005. *If the finer steps pass t = 1 and the two finest agree within 2% in energy there, the step 0.04 of my plan was too coarse. If they end at about the same time, the stirred program or flow runs away by itself.* Behind the row guard; it is a diagnosis, no start for any search.
+
+**What the look gave** (`run_logs/step_look.log`; 18:20 UTC):
+| Step | To t = 1 |
+|---|---|
+| 0.04, as in (a) | ended at t = 0.36, the same as in (a) |
+| 0.02 | through; energy 33.12, budget missed by 0.2% of the work |
+| 0.01 | through; energy 33.18, budget missed by less than 0.05% |
+| 0.005 | cut off by my time limit; made again, see the log |
+
+**So the step 0.04 of my plan was too coarse for this strength,** by all that is in: the two finer steps agree within 0.2%. That most of the skipped strengths failed for the same reason is likely, not shown; only one was looked at. The word of (a) stays "no hard case". A plan made again would take 0.01 or finer, and would have to go to a judge as a new one.
