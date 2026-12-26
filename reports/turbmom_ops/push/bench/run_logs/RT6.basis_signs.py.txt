@@ -1,0 +1,81 @@
+"""RT6, beside the run, on a copy of its state: which single sign flip of a basis function phi_n at the restart would the
+jump test at t = 4.60 have missed?  Prints lists of n and yes/no only, no value of the state.  usage: python basis_signs.py COPY_OF_STATE"""
+import sys, pickle, warnings
+import numpy as np
+import scipy.linalg as sl
+warnings.filterwarnings("ignore")
+ROOT = "/home/user/transition-research"
+sys.path[:0] = [ROOT + "/src", ROOT + "/tools"]
+NAMES = ("bulk", "energy", "uv", "total energy", "supply-loss", "driving work")
+COLS = (1, 2, 3, 6, 7, 8)
+
+
+def six(ch, U, R):                                                        # as RealTime.look(), Q = 0 in this run
+    mean = ch.phi.T @ ch.w
+    net = mean @ U - ch.nu * (ch.mu * U ** 2).sum() - 2 * ch.total(ch.visc @ R)
+    return np.array([mean @ U / 2, ch.total(R), np.abs(ch.stress(R)).max(), (U ** 2).sum() / 2 + ch.total(R), net, mean @ U])
+
+
+def flipped(ch, U, R, n, Nv):
+    """state numbers unchanged, phi_n -> -phi_n: the v-type fields do not change (their coefficients on phi flip with it),
+    the vorticity-type field n does, and so does the mean flow's coefficient n"""
+    sg = np.ones(ch.M)
+    sg[Nv + n] = -1
+    s = sg[ch.block]
+    U2 = U.copy()
+    U2[n] = -U2[n]
+    return U2, R * (s[:, :, None] * s[:, None, :])[:, None]
+
+
+def seen(q, k, delta):
+    for col, d in zip(COLS, delta):
+        x = q[k - 20:k + 21, col].copy()
+        x[21:] += d
+        d2 = np.abs(np.diff(x, 2))
+        if d2[[18, 19, 20]].max() > 3 * np.r_[d2[:18], d2[21:]].max():
+            return True
+    return False
+
+
+try:
+    import v2_bench_channel as C
+    ch = C.channel("A", 150.0)
+    with open(sys.argv[1], "rb") as f:
+        st = pickle.load(f)
+    U, R, q = st["U"], st["R"], np.array(st["track"], float)
+    Nv = ch.M - len(U)
+    k = int(np.argmin(np.abs(q[:, 0] - 4.60)))
+    assert abs(q[k, 0] - 4.60) < 1e-6 and len(q) > k + 21
+    base = six(ch, U, R)
+    print("six numbers of the present state against its last track row:", "equal" if np.allclose(base, q[-1, list(COLS)], rtol=1e-8, atol=1e-12) else "not equal")
+
+    # check of flipped(): build the net again with one eigenvector turned and read the unchanged state on it
+    real = sl.eigh
+    for n in (2, 5):
+        calls = []
+        def turned(*a, **kw):
+            mu, X = real(*a, **kw)
+            if not calls:                                                 # the first call is _bases
+                X[:, n] *= -1
+            calls.append(1)
+            return mu, X
+        sl.eigh = turned
+        other = C.channel("A", 150.0)
+        sl.eigh = real
+        print("flip of n = %d by rebuilding the net against flipping the state:" % n,
+              "equal" if np.allclose(six(other, U, R), six(ch, *flipped(ch, U, R, n, Nv)), rtol=1e-8, atol=1e-12) else "not equal")
+        del other
+
+    total = ch.total(R) + (U ** 2).sum() / 2
+    unseen, big = [], []
+    for n in range(len(U)):
+        delta = six(ch, *flipped(ch, U, R, n, Nv)) - base
+        if not (seen(q, k, delta) and seen(q, k, -delta)):                # either sign: the change at 4.60 may have had the other one
+            unseen.append(n)
+            share = (ch.total(R[:, :, :, :] * ((ch.block == Nv + n)[:, None, :, None] & (ch.block == Nv + n)[:, None, None, :])) + U[n] ** 2 / 2) / total
+            if share >= 1e-6:
+                big.append(n)
+    print("n that would go unseen (of 0..%d):" % (len(U) - 1), unseen if unseen else "none")
+    print("of these, with a share of the energy of 1e-6 or more:", big if big else "none")
+except Exception as e:
+    print("test failed:", type(e).__name__)
