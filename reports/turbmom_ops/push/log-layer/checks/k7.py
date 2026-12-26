@@ -1,5 +1,5 @@
 """K7: h, A and G of a made-up state marched together with the cap (../made_up.md, T3).  This is not form 1c solved: the averages are given and stay.
-usage: k7.py d step y0 y1 nt dp far fine age-step steps strength [border]"""
+usage: k7.py d step y0 y1 nt dp far fine age-step steps strength [border] [march]"""
 import os
 import resource
 import sys
@@ -50,22 +50,23 @@ if __name__ == "__main__":
     d, step, y0, y1 = (float(a) for a in sys.argv[1:5])
     nt, dp, far, fine, da = int(sys.argv[5]), *(float(a) for a in sys.argv[6:10])
     steps, strength = int(sys.argv[10]), float(sys.argv[11])
-    border = float(sys.argv[12]) if len(sys.argv) > 12 else 1e-7
+    border = float(sys.argv[12]) if len(sys.argv) > 12 and sys.argv[12] != "march" else 1e-7
     t0 = time.time()
     say = lambda s: print(f"{s}   [{time.time()-t0:.0f} s]", flush=True)
     h = Heights(y0, y1, d, step)
     P, Po = (Pairs(h, nt, dp=dp, far=far, fine=fine, plow=h.yr[0], tout=o) for o in (None, T3))
     # partners p > k are older on their own shell: their ages reach p / k times 2; what is asked ends at 2
     ages, clock = Ages(y0, da, LAST * 4), Ages(0.05, da, LAST * 4 / y0)
-    X, Xo = Exchange(P, ages, clock, CUT, 2, workers=WORK), Exchange(Po, ages, clock, CUT, 2, workers=WORK)
+    X, Xo = Exchange(P, ages, clock, CUT, 2, workers=WORK, low=True), Exchange(Po, ages, clock, CUT, 2, workers=WORK, low=True)
     R, Ro = state(h, P.tin, strength), state(h, T3, strength)
     say(f"net: d {d} step {step} heights {h.N} from {y0} to {y1}; directions {nt}; partner sizes {len(P.lp)}; ratios {P.nl}; ages {len(ages.s)} to {ages.s[-1]:.1f}; clock {len(clock.s)}; steps {steps}; strength {strength}; border {border}; smallest over largest eigenvalue of r {min(np.linalg.eigvalsh(r)[0]/np.linalg.eigvalsh(r)[-1] for r in Ro):.1e}")
     mem = Memory(X, VISC, True, border, steps)
-    kept = os.path.join(os.environ.get("K7_SAVE", "/tmp"), "k7_" + "_".join(sys.argv[1:]) + ".npy")                     # h after every repetition, read again after a stop
+    net = "_".join(sys.argv[1:10] + sys.argv[11:12])                    # h depends on the net and the strength; its own steps are fourth order
+    kept = os.path.join(os.environ.get("K7_SAVE", "/tmp"), "k7_" + net + ".npy")                     # h after every repetition, read again after a stop
     if os.path.exists(kept):
         mem.h = np.load(kept)
         say("h read from the last run's end")
-    for _ in range(14):
+    for _ in range(14 if "march" not in sys.argv else 0):                # `march`: h as saved
         gap = mem.settle(R, 1e-3, 1, say)
         np.save(kept + ".tmp.npy", mem.h)
         os.replace(kept + ".tmp.npy", kept)

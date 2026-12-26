@@ -28,7 +28,7 @@ if __name__ == "__main__":
     M = Memory(X, 1 / B, cap, 1e-6, 2)
     r = state(h, P.tin, strength)
     say("net " + " ".join(a) + f": heights {h.N}, partner sizes {len(P.lp)}, ratios {P.nl}, ages {len(ages.s)}, clock {len(clock.s)}")
-    go = Rounds(X, M, say=say, htol=1e-3, hfew=int(os.environ.get("HFEW", "0")) or None)
+    go = Rounds(X, M, save=os.environ.get("SAVE"), say=say, htol=1e-3, hfew=int(os.environ.get("HFEW", "0")) or None)
     keep = int(os.environ.get("KEEP", "0"))
     q = float(os.environ.get("MAKE", "0"))
     if q:

@@ -136,6 +136,17 @@ class Rounds:
             out.append([(a.conj() @ s @ b).real for s in S])
         return np.array(out)
 
+    def negative(self, R):
+        """where the lowest motion of R lives: direction, lowest over largest eigenvalue, middle height, parts (u, v, w), and that value over the energy which R itself has at those heights"""
+        out = []
+        for t, r in enumerate(R):
+            e, v = np.linalg.eigh(r)
+            d = abs(np.einsum("cyn,n->cy", self.h.u, v[:, 0])) ** 2 * self.h.w
+            own = np.einsum("cya,ab,cyb->y", self.h.u, r, self.h.u.conj(), optimize=True).real
+            here = (d.sum(0) * own).sum()
+            out.append(f"{self.P.tin[t]:.2f}: {e[0]/e[-1]:+.1e} at ky {np.exp((d.sum(0)*np.log(self.h.yf)).sum()):.3g} ({d[0].sum():.2f} {d[1].sum():.2f} {d[2].sum():.2f}), over local density {e[0]/here:+.1e}, lowest local energy {own.min()/own.max():+.1e}")
+        return "; ".join(out)
+
     # ---- the renewal
     def renew(self, R, ev, dt):
         gain, S, GH, _ = ev
@@ -201,6 +212,9 @@ class Rounds:
             still = len(hist) > 5 and max(abs(np.array(hist[-6:]) / m["I"] - 1)) < stop[2]
             self.say(f"round {n}, cap {'on' if self.M.cap else 'off'}: I {m['I']:.6f} energy {m['energy']:.5f} | off E1: {m['total']:.2e} of production, {m['wave']:.2e} of a wave's gain, sum {m['sum']:+.1e} | "
                      f"lowest/largest R {m['low']:+.1e}, left at last age {m['left']:.1e}, taken by cap {m['taken']:.3f}, uncertified {m['bad']}, h off {self.gap:.1e}")
+            self.say("   lowest motions " + self.negative(R))
+            if self.save:
+                np.savez(self.save, R=R, h=self.M.h, I=hist, n=n)
             if want and not self.M.cap and m["total"] < cap_from:
                 self.M.cap, hist = True, []
                 continue
