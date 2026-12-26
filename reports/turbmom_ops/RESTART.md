@@ -6,20 +6,22 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-26, 12:50 UTC; holds over everything below)
+## State now (2026-12-26, 16:30 UTC; holds over everything below)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form. Every idea team so far stops at the same unknown: how long swirls stay in step.
 - **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): [who does what](push_12_26.md). A judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
-  - Finished and merged: Odette, Horatio, Imogen, Marcellus, Isaura, Serafina, Gwendolyn (no equation; the rings are audited), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
-  - **Form 1c in real time.** Control: the exact equations on the same waves live for 20 units (Cressida, 6830ff1), goes on to t = 30 until about 14:35 UTC; they are told nothing of the other runs before that. RT4 and RT5 ended, guard clear, no meaning before RT1. RT3 dropped: row guard stopped or refused, its file stays closed. RT1 ends about 14:05, RT2 19:25, RT4x 22:30, RT6 (full memory) about 00:00 UTC (at least t = 5, about 14:00). A log without "row guard: clear" and a WORD line means "no answer". Emmeline reads; a judge audits; until RT6 and RT4x are in, the subject is "form 1c with its memory cut at 1.5 units" ([ruling](judge/push_bench_real_time_window.md)).
-  - **Waiting for the owner:** the closed memory figures (P, Q, K). A safety control refused to let a runner push them; that step is stopped on every machine. RT5's file had already gone out (da810c8e) and isn't opened. Nobody looks for another way.
-  - Search 6 (Fitzwilliam) follows the branch from laminar flow, slowly; "stopped" or "not finished" is likely.
-  - Honorine (log layer): the rounds don't return to a known made-up state (check K2b). Last try until 16:00 UTC; if it misses, no solve at B = 100. Eudoxie does check K4 for them.
-  - Anatole's big case with the second program ends about 15:00 UTC; then somebody else compares it with the first program.
-  - Clothilde: memory of trios under shear, measured; plan frozen with conditions, production from about 14:00 UTC, words about 07:15 UTC on the 27th. Dashiell measures it without shear, until about 18:20 UTC.
-  - Simulations: Bertrand's marks about 15:30, C 18:00 UTC; Marisol box E about 19:30, unread until A passes ([ruling](judge/push_truth_library_box_E_gate.md)); Calliope grid B 23:30 to 02:30, Ludovic the 19 controls by about 14:00, then the test of a blown-up run ([ruling](judge/push_switch_off_blowup_gate.md)); Aurelio's words after the marks.
-- Main is at 16f4949, CI and nightly green. The session branch had a full green CI run at caf1d6e.
+  - Merged: Odette, Horatio, Imogen, Marcellus, Isaura, Serafina, Gwendolyn, Anneliese (sealed records there: session not archived), Anatole (second program agrees), Cressida (exact control, audited; end states kept there).
+  - **Form 1c in real time.** RT1 (memory cut at 1.5 units) ended: row guard clear, "lives for 20 units", provisional until RT2 (half step, about 19:25) agrees and a judge has audited RT1, RT2, RT4, RT5 together. RT4x about 22:30, RT6 (full memory) about 02:30 UTC (00:30 to 05:00). RT3 dropped, its guard file stays closed. The exact equations on the same waves live for 20 units, so a "died" couldn't be put down to waves and box alone.
+  - **Restarts:** a saved state is only readable with the basis of the processor class that wrote it. RT4, RT4x, RT6 checked and clear; RT1, RT2, RT5 loaded no state. Net A is to be checked by Fitzwilliam. `tools/v2_bench_basis.py` does it.
+  - **Direct search for a steady state: off tonight.** Two of its checks missed. The cause suspected is the programs' border. The steady equation can be written without it for R > 0 ([ruling](judge/push_no_border_derivation.md)); a cap solver in factors exists (Fitzwilliam), harder tests under way; Emmeline writes the balance and the frame test. No wall search with it before a new gate. Births enter whole from now on.
+  - **Waiting for the owner:** (1) the closed memory figures (P, Q, K), stopped by a safety control on every machine; RT5's file had gone out (da810c8e) and isn't opened. (2) Aurelio's small option that keeps a table on disk, whose push was refused; only box C needs it; without an answer by 22:00 UTC box C isn't run. Nobody looks for another way.
+  - Aurelio's words on box D about 17:45 UTC, then a judge. The truth library's box A may be used from y+ 30 up, with its label.
+  - Clothilde: memory of singles under shear (sets A, C), words about 23:00 UTC; trios void. Dashiell: set 2 about 21:00 UTC, then a judge on the single swirls; the trio reading in the moving frame is with Annelise; its new sets would run to about 14:00 UTC on the 27th.
+  - Honorine (log layer): no solve at B = 100; judged report due by 07:30 UTC. Eudoxie ends the side checks.
+  - Search 6 (Fitzwilliam) to 22:25 UTC; "stopped" or "not finished" is likely.
+  - Simulations: Bertrand box C 19:14, extensions A about 23:00, B about 01:00; Marisol box E about 19:30, unread until A's marks after the extension; Calliope grid B 23:30 to 02:30; Ludovic the blown-up run's test this evening.
+- Main has the theory book of today (87c98364). The session branch had a full green CI run at b7ad1ec2.
 
 ## Current plan (owner, 2026-12-25, 02:00 UTC)
 
