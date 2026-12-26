@@ -1,0 +1,4 @@
+commit cf77108 2026-12-26T23:32:53Z; cmd: python -m pytest -v tests/test_exact_check_uncut.py
+tests/test_exact_check_uncut.py::test_end_to_end PASSED                  [ 50%]
+tests/test_exact_check_uncut.py::test_stop_and_resume PASSED             [100%]
+============================== 2 passed in 11.84s ==============================
