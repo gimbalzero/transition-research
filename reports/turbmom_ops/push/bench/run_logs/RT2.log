@@ -44,3 +44,9 @@ RT2 t 2.10  energy 2.4926  share of <uv> 0.484  lowest -1.6e-09 own -7.2e-09  bu
 RT2 t 2.15  energy 2.5589  share of <uv> 0.492  lowest -1.8e-09 own -1.2e-08  budget miss of the last full unit 7.0e-06
 RT2 t 2.20  energy 2.6272  share of <uv> 0.501  lowest -1.9e-09 own -1.3e-08  budget miss of the last full unit 7.0e-06
 RT2 t 2.25  energy 2.6975  share of <uv> 0.509  lowest -2.1e-09 own -1.7e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.30  energy 2.7696  share of <uv> 0.518  lowest -2.4e-09 own -2.2e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.35  energy 2.8435  share of <uv> 0.528  lowest -2.8e-09 own -2.7e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.40  energy 2.9189  share of <uv> 0.537  lowest -3.2e-09 own -3.1e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.45  energy 2.9957  share of <uv> 0.547  lowest -3.8e-09 own -3.6e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.50  energy 3.0736  share of <uv> 0.556  lowest -4.4e-09 own -4.0e-08  budget miss of the last full unit 7.0e-06
+RT2 t 2.55  energy 3.1523  share of <uv> 0.566  lowest -5.2e-09 own -4.4e-08  budget miss of the last full unit 7.0e-06
