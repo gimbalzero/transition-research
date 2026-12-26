@@ -33,7 +33,14 @@ One factor q(x) = x²/(x² + c²) on each height of each partner's R, and on R o
   read at a = 0.1 and 0.2, with and without 1/B added. Tested on a viscosity e y alone: 0.0489 to 0.0494 for e = 0.05. Negative counts only if it is so at both resolutions by more than their difference.
 
 ## Nets and ages for B = 100
-OPEN: d, step, y0, last height, directions, partner step, ratios, first and last age, age step. Taken from the net on which K2a, K3, K4 and K5 hold, no coarser. Second resolution: heights, directions and ages each 1.4 times finer. Then once with the directions near k_x = 0 at least twice as fine.
+OPEN until the timing and K2a, K3, K4 on these very nets are in. Provisional, given to Eudoxie (K4) at 12:13 UTC:
+
+| | d | step | y0 | y1 | directions | dp | far | fine | ages |
+|---|---|---|---|---|---|---|---|---|---|
+| coarse | 0.14 | 0.7 | 0.01 | 40 | 7 | 0.1 | 0.09 | 0.75 | first y0, step 0.3, to 12; clock first 0.05, to 12/y0 |
+| fine | 0.1 | 0.5 | 0.01 | 40 | 10 | 0.07 | 0.065 | 0.75 | step 0.21, else the same |
+
+plow = lowest row, crowd 1. A net that misses K2a, K3, K4 or K5 is not used. Second resolution: heights, directions and ages each 1.4 times finer. Then once with the directions near k_x = 0 at least twice as fine.
 
 ## Every solve is listed here, stopped ones too
 None yet.
