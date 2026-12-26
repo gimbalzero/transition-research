@@ -40,8 +40,13 @@ if __name__ == "__main__":
         # way in: from T3's state, first without the cap
         plan, most = "PLAN" in os.environ, int(os.environ.get("MOST", "40"))
         fine = (1e-3, 3e-3, 1e-3)
-        r, _, done = go.follow_plan(r, most, fine, cap_from=float(os.environ.get("CAPFROM", "0.01"))) if plan else go.run(r, most, dt, part, stop=fine, keep=keep)
+        if "START" in os.environ:                                        # go on from a saved round
+            z = np.load(os.environ["START"])
+            r, M.h = z["R"], z["h"]
+        r, _, done = go.follow_plan(r, most, fine, cap_from=float(os.environ.get("CAPFROM", "0.01")), part=part) if plan else go.run(r, most, dt, part, stop=fine, keep=keep)
         say(f"r* made: settled {done}")
+        if os.environ.get("SAVE"):
+            np.savez(os.environ["SAVE"] + ".made.npz", R=r, h=M.h)
     ev = go.evaluate(r)
     go.Q = -go.change(r, ev)[0]
     m = go.measure(r, ev)
@@ -51,7 +56,7 @@ if __name__ == "__main__":
     q = h.u.conj(), h.w * np.sqrt(np.maximum(1 + off * np.tanh(2 * np.log(h.yf)), 0.05)), h.u
     D = np.einsum("cya,y,cyb->ab", *q, optimize=True)
     R = D @ r @ herm(D)
-    R, m1, done = go.follow_plan(R, rounds, cap_from=float(os.environ.get("CAPFROM", "0.01"))) if "PLAN" in os.environ else go.run(R, rounds, dt, part, keep=keep)
+    R, m1, done = go.follow_plan(R, rounds, cap_from=float(os.environ.get("CAPFROM", "0.01")), part=part) if "PLAN" in os.environ else go.run(R, rounds, dt, part, keep=keep)
     E1 = go.cells(R)
     big = E0 > 1e-3 * E0.sum()
     say(f"{'settled' if done else 'not settled'}: I off r* by {m1['I']/m['I']-1:+.2e}; energy by direction and band off by at most {abs(E1/E0-1)[big].max():.2e}")

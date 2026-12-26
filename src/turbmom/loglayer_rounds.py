@@ -200,8 +200,8 @@ class Rounds:
                 break
         return best[0], best[1], n + 1
 
-    def follow_plan(self, R, most=40, stop=(0.005, 0.01, 0.005), tol=0.01, cap_from=0.01, inner=12):
-        """rounds: memory of R, then gain and loss together under it.  cap_from: the cap is left out until the residual is below this share of production, then switched on for good (0: on from the start)"""
+    def follow_plan(self, R, most=40, stop=(0.005, 0.01, 0.005), tol=0.01, cap_from=0.01, inner=12, part=1.0):
+        """part: share of each step taken (half where the cap makes the rounds swing).  rounds: memory of R, then gain and loss together under it.  cap_from: the cap is left out until the residual is below this share of production, then switched on for good (0: on from the start)"""
         hist, want = [], self.M.cap
         self.M.cap = want and not cap_from
         for n in range(most):
@@ -220,7 +220,8 @@ class Rounds:
                 continue
             if m["total"] < stop[0] and m["wave"] < stop[1] and still:
                 return R, m, True
-            R, left, used = self.together(R, ev[3], ev, tol, inner)
+            new, left, used = self.together(R, ev[3], ev, tol, inner)
+            R = R + part * (new - R)
             self.say(f"   gain and loss together: right side down to {left:.1e} in {used} exchanges, {time.time()-t:.0f} s")
         return R, m, False
 
