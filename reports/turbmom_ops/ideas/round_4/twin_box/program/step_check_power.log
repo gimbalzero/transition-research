@@ -1,0 +1,9 @@
+made-up runs, no step error; share that passes W5 in A (limit 0.05). columns: scatter of h per draw .015 .02 .025 .03 .035
+halved 64 (plan), slope 0.4: [1.0, 0.89, 0.6, 0.14, 0.0]
+halved 64 (plan), slope 0.3: [0.89, 0.43, 0.02, 0.0, 0.0]
+halved 256, slope 0.4: [1.0, 1.0, 1.0, 0.88, 0.69]
+halved 256, slope 0.3: [1.0, 0.99, 0.73, 0.39, 0.13]
+halved 512, slope 0.4: [1.0, 1.0, 1.0, 0.99, 0.91]
+halved 512, slope 0.3: [1.0, 0.99, 0.95, 0.67, 0.31]
+halved 512, full true 512, guarded 512, slope 0.4: [1.0, 1.0, 1.0, 1.0, 1.0]
+halved 512, full true 512, guarded 512, slope 0.3: [1.0, 1.0, 1.0, 0.98, 0.91]
