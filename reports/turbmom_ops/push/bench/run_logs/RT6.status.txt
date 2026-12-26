@@ -12,3 +12,4 @@
 2026-12-26T13:48:19Z t=4.9 of 10; running; disk 57G free, memory 12180 MB available; nothing odd since the restart
 2026-12-26T14:18:32Z t=5.2 of 10 (step 260 of 500), past the minimum t=5; about 124 s a step since the restart (slower than before it), growing with memory; expected end now about 02:30 UTC 27 Dec (range 00:30 to 05:00); disk 57G free, memory 12239 MB available; process healthy, nothing else odd
 2026-12-26T14:48:24Z t=5.4 of 10; running; disk 57G free, memory 12095 MB available; nothing odd
+2026-12-26T15:16:00Z t=5.7 of 10; running; basis test asked by coordinator (beside the run, on a copy of the state, copy removed): energy and largest <uv> equal the last track row, no jump across t=4.60; no log of the processor before 13:17 (now Intel family 6 model 106 stepping 6, avx512)
