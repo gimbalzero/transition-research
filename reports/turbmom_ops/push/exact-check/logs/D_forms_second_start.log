@@ -1,0 +1,28 @@
+commit 44f0784; cmd: tools/exact_check_chain.sh runs/exact/D runs/exact/Dsums 310 EVERYTHING-IS-CLEARED; env: OMP_NUM_THREADS=1 
+commit 44f0784 2026-12-26T15:03:05Z
+block 0: 60 snapshots
+block 2: 60 snapshots
+block 1: 60 snapshots
+block 4: 60 snapshots
+block 3: 60 snapshots
+block 6: 60 snapshots
+block 5: 60 snapshots
+block 8: 60 snapshots
+block 7: 60 snapshots
+block 10: 60 snapshots
+block 9: 60 snapshots
+block 12: 60 snapshots
+block 11: 60 snapshots
+block 14: 60 snapshots
+block 13: 60 snapshots
+block 16: 60 snapshots
+block 15: 60 snapshots
+block 18: 60 snapshots
+block 17: 60 snapshots
+block 19: 60 snapshots
+block 1: 60 snapshots
+block 2: 60 snapshots
+tools/exact_check_chain.sh: line 15:  4758 Killed                  $t sample "$RUN" "$OUT" --Nv $Nv --t0 10 --t1 "$T1" --blocks 20 --share $i 4
+DONE exit 137
+block 5: 60 snapshots
+block 3: 60 snapshots

@@ -1,0 +1,334 @@
+commit 7500659 2026-12-26T15:19:25Z
+block 9: 60 snapshots
+block 7: 60 snapshots
+block 6: 60 snapshots
+block 0: 60 snapshots
+block 13: 60 snapshots
+block 11: 60 snapshots
+block 10: 60 snapshots
+block 17: 60 snapshots
+block 4: 60 snapshots
+block 15: 60 snapshots
+block 14: 60 snapshots
+block 8: 60 snapshots
+block 19: 60 snapshots
+block 18: 60 snapshots
+block 12: 60 snapshots
+block 16: 60 snapshots
+== main 2026-12-26T15:26:03Z
+age 1/51  24 s  maps 966 uncertified 0 cuts 10
+age 2/51  43 s  maps 1932 uncertified 0 cuts 9
+age 3/51  63 s  maps 2893 uncertified 0 cuts 8
+age 4/51  79 s  maps 3765 uncertified 0 cuts 8
+age 5/51  95 s  maps 4593 uncertified 0 cuts 7
+age 6/51  110 s  maps 5375 uncertified 0 cuts 7
+age 7/51  124 s  maps 6096 uncertified 0 cuts 6
+age 8/51  137 s  maps 6707 uncertified 0 cuts 5
+age 9/51  149 s  maps 7233 uncertified 0 cuts 5
+age 10/51  160 s  maps 7667 uncertified 0 cuts 5
+age 11/51  171 s  maps 7987 uncertified 0 cuts 4
+age 12/51  182 s  maps 8138 uncertified 0 cuts 4
+age 13/51  192 s  maps 8236 uncertified 0 cuts 4
+age 14/51  203 s  maps 8315 uncertified 0 cuts 3
+age 15/51  214 s  maps 8381 uncertified 0 cuts 3
+age 16/51  224 s  maps 8431 uncertified 0 cuts 3
+age 17/51  234 s  maps 8470 uncertified 0 cuts 3
+age 18/51  244 s  maps 8505 uncertified 0 cuts 2
+age 19/51  253 s  maps 8534 uncertified 0 cuts 2
+age 20/51  263 s  maps 8558 uncertified 0 cuts 2
+age 21/51  273 s  maps 8579 uncertified 0 cuts 2
+age 22/51  282 s  maps 8597 uncertified 0 cuts 2
+age 23/51  291 s  maps 8614 uncertified 0 cuts 1
+age 24/51  301 s  maps 8629 uncertified 0 cuts 1
+age 25/51  311 s  maps 8643 uncertified 0 cuts 2
+age 26/51  321 s  maps 8653 uncertified 0 cuts 1
+age 27/51  331 s  maps 8659 uncertified 0 cuts 1
+age 28/51  340 s  maps 8665 uncertified 0 cuts 1
+age 29/51  350 s  maps 8671 uncertified 0 cuts 1
+age 30/51  360 s  maps 8677 uncertified 0 cuts 1
+age 31/51  370 s  maps 8683 uncertified 0 cuts 1
+age 32/51  380 s  maps 8687 uncertified 0 cuts 1
+age 33/51  390 s  maps 8691 uncertified 0 cuts 1
+age 34/51  400 s  maps 8695 uncertified 0 cuts 1
+age 35/51  410 s  maps 8699 uncertified 0 cuts 1
+age 36/51  419 s  maps 8703 uncertified 0 cuts 1
+age 37/51  429 s  maps 8707 uncertified 0 cuts 1
+age 38/51  439 s  maps 8711 uncertified 0 cuts 1
+age 39/51  449 s  maps 8715 uncertified 0 cuts 1
+age 40/51  460 s  maps 8718 uncertified 0 cuts 1
+age 41/51  471 s  maps 8720 uncertified 0 cuts 1
+age 42/51  482 s  maps 8722 uncertified 0 cuts 1
+age 43/51  493 s  maps 8724 uncertified 0 cuts 1
+age 44/51  505 s  maps 8726 uncertified 0 cuts 1
+age 45/51  517 s  maps 8727 uncertified 0 cuts 1
+age 46/51  530 s  maps 8727 uncertified 0 cuts 0
+age 47/51  542 s  maps 8727 uncertified 0 cuts 0
+age 48/51  555 s  maps 8727 uncertified 0 cuts 0
+age 49/51  567 s  maps 8727 uncertified 0 cuts 0
+age 50/51  580 s  maps 8727 uncertified 0 cuts 0
+age 51/51  593 s  maps 8727 uncertified 0 cuts 0
+main: energy made over moved 4.3e-08, maps 8727, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 3a207338102a8848
+== ages 2026-12-26T15:36:25Z
+age 1/26  19 s  maps 966 uncertified 0 cuts 9
+age 2/26  35 s  maps 1866 uncertified 0 cuts 8
+age 3/26  50 s  maps 2670 uncertified 0 cuts 7
+age 4/26  63 s  maps 3312 uncertified 0 cuts 5
+age 5/26  75 s  maps 3786 uncertified 0 cuts 5
+age 6/26  85 s  maps 3999 uncertified 0 cuts 4
+age 7/26  95 s  maps 4087 uncertified 0 cuts 4
+age 8/26  105 s  maps 4145 uncertified 0 cuts 3
+age 9/26  115 s  maps 4181 uncertified 0 cuts 3
+age 10/26  125 s  maps 4210 uncertified 0 cuts 2
+age 11/26  135 s  maps 4229 uncertified 0 cuts 2
+age 12/26  145 s  maps 4246 uncertified 0 cuts 1
+age 13/26  155 s  maps 4259 uncertified 0 cuts 1
+age 14/26  164 s  maps 4265 uncertified 0 cuts 1
+age 15/26  174 s  maps 4271 uncertified 0 cuts 1
+age 16/26  184 s  maps 4275 uncertified 0 cuts 1
+age 17/26  194 s  maps 4279 uncertified 0 cuts 1
+age 18/26  205 s  maps 4283 uncertified 0 cuts 1
+age 19/26  215 s  maps 4287 uncertified 0 cuts 1
+age 20/26  225 s  maps 4289 uncertified 0 cuts 1
+age 21/26  235 s  maps 4291 uncertified 0 cuts 1
+age 22/26  247 s  maps 4293 uncertified 0 cuts 1
+age 23/26  259 s  maps 4293 uncertified 0 cuts 0
+age 24/26  271 s  maps 4293 uncertified 0 cuts 0
+age 25/26  284 s  maps 4293 uncertified 0 cuts 0
+age 26/26  296 s  maps 4293 uncertified 0 cuts 0
+ages: energy made over moved 2.0e-08, maps 4293, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 1cb91bf8b93fbae7
+== left0 2026-12-26T15:41:49Z
+age 1/26  19 s  maps 966 uncertified 0 cuts 9
+age 2/26  35 s  maps 1865 uncertified 0 cuts 8
+age 3/26  51 s  maps 2671 uncertified 0 cuts 7
+age 4/26  64 s  maps 3324 uncertified 0 cuts 6
+age 5/26  75 s  maps 3803 uncertified 0 cuts 5
+age 6/26  85 s  maps 3972 uncertified 0 cuts 5
+age 7/26  95 s  maps 4062 uncertified 0 cuts 4
+age 8/26  105 s  maps 4123 uncertified 0 cuts 3
+age 9/26  116 s  maps 4159 uncertified 0 cuts 3
+age 10/26  126 s  maps 4188 uncertified 0 cuts 2
+age 11/26  136 s  maps 4208 uncertified 0 cuts 2
+age 12/26  145 s  maps 4225 uncertified 0 cuts 1
+age 13/26  155 s  maps 4238 uncertified 0 cuts 1
+age 14/26  164 s  maps 4244 uncertified 0 cuts 1
+age 15/26  174 s  maps 4250 uncertified 0 cuts 1
+age 16/26  183 s  maps 4254 uncertified 0 cuts 1
+age 17/26  193 s  maps 4258 uncertified 0 cuts 1
+age 18/26  203 s  maps 4262 uncertified 0 cuts 1
+age 19/26  213 s  maps 4266 uncertified 0 cuts 1
+age 20/26  224 s  maps 4268 uncertified 0 cuts 1
+age 21/26  235 s  maps 4270 uncertified 0 cuts 1
+age 22/26  247 s  maps 4272 uncertified 0 cuts 1
+age 23/26  260 s  maps 4272 uncertified 0 cuts 0
+age 24/26  273 s  maps 4272 uncertified 0 cuts 0
+age 25/26  287 s  maps 4272 uncertified 0 cuts 0
+age 26/26  302 s  maps 4272 uncertified 0 cuts 0
+left0: energy made over moved -1.7e-08, maps 4272, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 512390b00fbb7bdc
+== left1 2026-12-26T15:47:18Z
+age 1/26  21 s  maps 966 uncertified 0 cuts 10
+age 2/26  39 s  maps 1866 uncertified 0 cuts 8
+age 3/26  55 s  maps 2673 uncertified 0 cuts 7
+age 4/26  69 s  maps 3315 uncertified 0 cuts 6
+age 5/26  82 s  maps 3792 uncertified 0 cuts 5
+age 6/26  93 s  maps 4020 uncertified 0 cuts 5
+age 7/26  105 s  maps 4105 uncertified 0 cuts 4
+age 8/26  115 s  maps 4165 uncertified 0 cuts 3
+age 9/26  127 s  maps 4201 uncertified 0 cuts 3
+age 10/26  137 s  maps 4230 uncertified 0 cuts 2
+age 11/26  148 s  maps 4250 uncertified 0 cuts 2
+age 12/26  158 s  maps 4267 uncertified 0 cuts 1
+age 13/26  168 s  maps 4281 uncertified 0 cuts 2
+age 14/26  178 s  maps 4287 uncertified 0 cuts 1
+age 15/26  188 s  maps 4293 uncertified 0 cuts 1
+age 16/26  198 s  maps 4297 uncertified 0 cuts 1
+age 17/26  209 s  maps 4301 uncertified 0 cuts 1
+age 18/26  219 s  maps 4305 uncertified 0 cuts 1
+age 19/26  230 s  maps 4309 uncertified 0 cuts 1
+age 20/26  240 s  maps 4311 uncertified 0 cuts 1
+age 21/26  251 s  maps 4313 uncertified 0 cuts 1
+age 22/26  263 s  maps 4315 uncertified 0 cuts 1
+age 23/26  276 s  maps 4315 uncertified 0 cuts 0
+age 24/26  289 s  maps 4315 uncertified 0 cuts 0
+age 25/26  302 s  maps 4315 uncertified 0 cuts 0
+age 26/26  315 s  maps 4315 uncertified 0 cuts 0
+left1: energy made over moved 7.6e-08, maps 4315, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 1efdaf723a9a96b2
+== left2 2026-12-26T15:53:01Z
+age 1/26  21 s  maps 966 uncertified 0 cuts 10
+age 2/26  38 s  maps 1865 uncertified 0 cuts 8
+age 3/26  54 s  maps 2671 uncertified 0 cuts 7
+age 4/26  68 s  maps 3315 uncertified 0 cuts 6
+age 5/26  80 s  maps 3792 uncertified 0 cuts 5
+age 6/26  90 s  maps 4012 uncertified 0 cuts 4
+age 7/26  101 s  maps 4104 uncertified 0 cuts 4
+age 8/26  112 s  maps 4162 uncertified 0 cuts 3
+age 9/26  122 s  maps 4199 uncertified 0 cuts 3
+age 10/26  132 s  maps 4228 uncertified 0 cuts 2
+age 11/26  143 s  maps 4248 uncertified 0 cuts 2
+age 12/26  153 s  maps 4263 uncertified 0 cuts 1
+age 13/26  163 s  maps 4276 uncertified 0 cuts 2
+age 14/26  173 s  maps 4282 uncertified 0 cuts 1
+age 15/26  183 s  maps 4288 uncertified 0 cuts 1
+age 16/26  193 s  maps 4292 uncertified 0 cuts 1
+age 17/26  204 s  maps 4296 uncertified 0 cuts 1
+age 18/26  214 s  maps 4300 uncertified 0 cuts 1
+age 19/26  224 s  maps 4304 uncertified 0 cuts 1
+age 20/26  235 s  maps 4306 uncertified 0 cuts 1
+age 21/26  246 s  maps 4308 uncertified 0 cuts 1
+age 22/26  257 s  maps 4310 uncertified 0 cuts 1
+age 23/26  270 s  maps 4310 uncertified 0 cuts 0
+age 24/26  283 s  maps 4310 uncertified 0 cuts 0
+age 25/26  296 s  maps 4310 uncertified 0 cuts 0
+age 26/26  310 s  maps 4310 uncertified 0 cuts 0
+left2: energy made over moved 1.7e-08, maps 4310, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 40d9bd84894f70d6
+== left3 2026-12-26T15:58:40Z
+age 1/26  22 s  maps 966 uncertified 0 cuts 10
+age 2/26  40 s  maps 1864 uncertified 0 cuts 8
+age 3/26  60 s  maps 2669 uncertified 0 cuts 7
+age 4/26  75 s  maps 3310 uncertified 0 cuts 5
+age 5/26  90 s  maps 3789 uncertified 0 cuts 5
+age 6/26  104 s  maps 4007 uncertified 0 cuts 5
+age 7/26  115 s  maps 4096 uncertified 0 cuts 4
+age 8/26  128 s  maps 4155 uncertified 0 cuts 3
+age 9/26  139 s  maps 4191 uncertified 0 cuts 3
+age 10/26  150 s  maps 4220 uncertified 0 cuts 2
+age 11/26  164 s  maps 4239 uncertified 0 cuts 2
+age 12/26  177 s  maps 4255 uncertified 0 cuts 1
+age 13/26  187 s  maps 4269 uncertified 0 cuts 1
+age 14/26  200 s  maps 4275 uncertified 0 cuts 1
+age 15/26  211 s  maps 4281 uncertified 0 cuts 1
+age 16/26  222 s  maps 4285 uncertified 0 cuts 1
+age 17/26  232 s  maps 4289 uncertified 0 cuts 1
+age 18/26  245 s  maps 4293 uncertified 0 cuts 1
+age 19/26  256 s  maps 4297 uncertified 0 cuts 1
+age 20/26  267 s  maps 4299 uncertified 0 cuts 1
+age 21/26  279 s  maps 4301 uncertified 0 cuts 1
+age 22/26  292 s  maps 4303 uncertified 0 cuts 1
+age 23/26  307 s  maps 4303 uncertified 0 cuts 0
+age 24/26  323 s  maps 4303 uncertified 0 cuts 0
+age 25/26  338 s  maps 4303 uncertified 0 cuts 0
+age 26/26  352 s  maps 4303 uncertified 0 cuts 0
+left3: energy made over moved 5.1e-08, maps 4303, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 8079b3bac8fc0ccd
+== left4 2026-12-26T16:05:02Z
+age 1/26  21 s  maps 966 uncertified 0 cuts 10
+age 2/26  39 s  maps 1870 uncertified 0 cuts 8
+age 3/26  55 s  maps 2673 uncertified 0 cuts 7
+age 4/26  69 s  maps 3320 uncertified 0 cuts 6
+age 5/26  81 s  maps 3792 uncertified 0 cuts 5
+age 6/26  92 s  maps 4017 uncertified 0 cuts 5
+age 7/26  102 s  maps 4104 uncertified 0 cuts 4
+age 8/26  113 s  maps 4161 uncertified 0 cuts 3
+age 9/26  124 s  maps 4198 uncertified 0 cuts 3
+age 10/26  135 s  maps 4227 uncertified 0 cuts 2
+age 11/26  146 s  maps 4247 uncertified 0 cuts 2
+age 12/26  156 s  maps 4264 uncertified 0 cuts 1
+age 13/26  167 s  maps 4277 uncertified 0 cuts 1
+age 14/26  178 s  maps 4283 uncertified 0 cuts 1
+age 15/26  189 s  maps 4289 uncertified 0 cuts 1
+age 16/26  199 s  maps 4293 uncertified 0 cuts 1
+age 17/26  210 s  maps 4297 uncertified 0 cuts 1
+age 18/26  221 s  maps 4301 uncertified 0 cuts 1
+age 19/26  231 s  maps 4305 uncertified 0 cuts 1
+age 20/26  243 s  maps 4307 uncertified 0 cuts 1
+age 21/26  254 s  maps 4309 uncertified 0 cuts 1
+age 22/26  268 s  maps 4310 uncertified 0 cuts 1
+age 23/26  281 s  maps 4310 uncertified 0 cuts 0
+age 24/26  295 s  maps 4310 uncertified 0 cuts 0
+age 25/26  309 s  maps 4310 uncertified 0 cuts 0
+age 26/26  323 s  maps 4310 uncertified 0 cuts 0
+left4: energy made over moved 2.1e-08, maps 4310, uncertified 0, kept motions [36, 48], emptiest 0.0e+00
+sha256 2b5209ca730548ab
+== modes 2026-12-26T16:10:54Z
+age 1/26  33 s  maps 966 uncertified 0 cuts 9
+age 2/26  62 s  maps 1815 uncertified 0 cuts 7
+age 3/26  86 s  maps 2392 uncertified 0 cuts 6
+age 4/26  108 s  maps 2683 uncertified 0 cuts 5
+age 5/26  129 s  maps 2854 uncertified 0 cuts 5
+age 6/26  151 s  maps 2980 uncertified 0 cuts 4
+age 7/26  172 s  maps 3067 uncertified 0 cuts 4
+age 8/26  193 s  maps 3125 uncertified 0 cuts 3
+age 9/26  213 s  maps 3163 uncertified 0 cuts 3
+age 10/26  234 s  maps 3192 uncertified 0 cuts 2
+age 11/26  253 s  maps 3212 uncertified 0 cuts 2
+age 12/26  273 s  maps 3229 uncertified 0 cuts 1
+age 13/26  294 s  maps 3243 uncertified 0 cuts 1
+age 14/26  314 s  maps 3249 uncertified 0 cuts 1
+age 15/26  335 s  maps 3255 uncertified 0 cuts 1
+age 16/26  357 s  maps 3259 uncertified 0 cuts 1
+age 17/26  377 s  maps 3263 uncertified 0 cuts 1
+age 18/26  397 s  maps 3267 uncertified 0 cuts 1
+age 19/26  418 s  maps 3271 uncertified 0 cuts 1
+age 20/26  440 s  maps 3273 uncertified 0 cuts 1
+age 21/26  462 s  maps 3275 uncertified 0 cuts 1
+age 22/26  487 s  maps 3277 uncertified 0 cuts 1
+age 23/26  515 s  maps 3277 uncertified 0 cuts 0
+age 24/26  545 s  maps 3277 uncertified 0 cuts 0
+age 25/26  573 s  maps 3277 uncertified 0 cuts 0
+age 26/26  603 s  maps 3277 uncertified 0 cuts 0
+modes: energy made over moved -6.1e-09, maps 3277, uncertified 0, kept motions [36, 61], emptiest 0.0e+00
+sha256 f800dba75ff3b2f0
+== border5 2026-12-26T16:21:55Z
+age 1/26  17 s  maps 957 uncertified 0 cuts 8
+age 2/26  32 s  maps 1814 uncertified 0 cuts 6
+age 3/26  48 s  maps 2523 uncertified 0 cuts 5
+age 4/26  61 s  maps 3035 uncertified 0 cuts 5
+age 5/26  72 s  maps 3330 uncertified 0 cuts 4
+age 6/26  83 s  maps 3429 uncertified 0 cuts 3
+age 7/26  94 s  maps 3497 uncertified 0 cuts 3
+age 8/26  105 s  maps 3545 uncertified 0 cuts 3
+age 9/26  116 s  maps 3580 uncertified 0 cuts 2
+age 10/26  128 s  maps 3605 uncertified 0 cuts 2
+age 11/26  139 s  maps 3623 uncertified 0 cuts 1
+age 12/26  150 s  maps 3639 uncertified 0 cuts 2
+age 13/26  160 s  maps 3650 uncertified 0 cuts 1
+age 14/26  171 s  maps 3656 uncertified 0 cuts 1
+age 15/26  182 s  maps 3662 uncertified 0 cuts 1
+age 16/26  192 s  maps 3666 uncertified 0 cuts 1
+age 17/26  203 s  maps 3670 uncertified 0 cuts 1
+age 18/26  214 s  maps 3674 uncertified 0 cuts 1
+age 19/26  225 s  maps 3678 uncertified 0 cuts 1
+age 20/26  236 s  maps 3680 uncertified 0 cuts 1
+age 21/26  248 s  maps 3682 uncertified 0 cuts 1
+age 22/26  260 s  maps 3684 uncertified 0 cuts 1
+age 23/26  273 s  maps 3684 uncertified 0 cuts 0
+age 24/26  287 s  maps 3684 uncertified 0 cuts 0
+age 25/26  302 s  maps 3684 uncertified 0 cuts 0
+age 26/26  316 s  maps 3684 uncertified 0 cuts 0
+border5: energy made over moved 2.9e-08, maps 3684, uncertified 0, kept motions [27, 47], emptiest 0.0e+00
+sha256 dd24f1c7ef0ded9d
+== border7 2026-12-26T16:27:43Z
+age 1/26  30 s  maps 966 uncertified 0 cuts 10
+age 2/26  54 s  maps 1917 uncertified 0 cuts 10
+age 3/26  76 s  maps 2782 uncertified 0 cuts 8
+age 4/26  97 s  maps 3552 uncertified 0 cuts 7
+age 5/26  114 s  maps 4150 uncertified 0 cuts 5
+age 6/26  129 s  maps 4558 uncertified 0 cuts 5
+age 7/26  141 s  maps 4662 uncertified 0 cuts 4
+age 8/26  152 s  maps 4730 uncertified 0 cuts 3
+age 9/26  163 s  maps 4777 uncertified 0 cuts 3
+age 10/26  174 s  maps 4810 uncertified 0 cuts 2
+age 11/26  186 s  maps 4832 uncertified 0 cuts 2
+age 12/26  198 s  maps 4849 uncertified 0 cuts 1
+age 13/26  211 s  maps 4863 uncertified 0 cuts 2
+age 14/26  224 s  maps 4869 uncertified 0 cuts 1
+age 15/26  236 s  maps 4875 uncertified 0 cuts 1
+age 16/26  248 s  maps 4879 uncertified 0 cuts 1
+age 17/26  260 s  maps 4883 uncertified 0 cuts 1
+age 18/26  272 s  maps 4887 uncertified 0 cuts 1
+age 19/26  283 s  maps 4891 uncertified 0 cuts 1
+age 20/26  294 s  maps 4893 uncertified 0 cuts 1
+age 21/26  306 s  maps 4895 uncertified 0 cuts 1
+age 22/26  319 s  maps 4897 uncertified 0 cuts 1
+age 23/26  332 s  maps 4897 uncertified 0 cuts 0
+age 24/26  346 s  maps 4897 uncertified 0 cuts 0
+age 25/26  360 s  maps 4897 uncertified 0 cuts 0
+age 26/26  374 s  maps 4897 uncertified 0 cuts 0
+border7: energy made over moved -5.4e-09, maps 4897, uncertified 0, kept motions [42, 49], emptiest 0.0e+00
+sha256 84ed7b3b3e99d80c
+all forms done 2026-12-26T16:34:27Z; now: python tools/exact_check.py word runs/exact/Dsums
+DONE exit 0
