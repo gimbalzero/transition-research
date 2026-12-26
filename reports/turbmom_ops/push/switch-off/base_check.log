@@ -1,0 +1,8 @@
+Their terms: A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5).  Below y+ 30: open, not compared.
+y+                          30      35      40      45      50      55      60
+large box U+             13.99   14.49   14.88   15.21   15.48   15.73   15.95
+its A-to-B + bar, %       1.75    1.69    1.65    1.62    1.58    1.53    1.50
+ours, grid A, U+          14.01   14.46   14.80   15.07   15.31   15.53   15.72
+difference, %            +0.16   -0.18   -0.56   -0.87   -1.12   -1.31   -1.46
+its 95% half-width, %     1.17    1.14    1.08    1.03    0.98    0.95    0.94
+grid A: largest difference 1.46% (expected within 3%): as expected
