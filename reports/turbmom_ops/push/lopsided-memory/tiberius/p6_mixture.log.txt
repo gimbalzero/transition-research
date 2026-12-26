@@ -1,0 +1,60 @@
+classes [1.  1.5 2. ]  a = [ 1.     -0.8889  0.25  ]
+ sum a lam^z: {-3: 0.7679, -1: 0.5324, 0: 0.3611, 1: 0.1667, 2: -0.0, 3: 0.0, 4: 0.5, 5: 2.25, 6: 6.875}
+ real zeros near z = [2. 3.]
+ages up to 0.9
+  p3_4_16_4.npy G0 of the mix at the last age 0.571
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.01389 U2 +0.00200  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.01578 U2 +0.00324  |diff to A|/|A| 0.16
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.01341 U2 +0.00169  |diff to A|/|A| 0.04
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01057 U2 -0.00016  |diff to A|/|A| 0.28
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 -0.00158 U2 -0.00603  |diff to A|/|A| 1.05
+  p3_4_32_5.npy G0 of the mix at the last age 0.571
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.01376 U2 +0.00186  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.01564 U2 +0.00308  |diff to A|/|A| 0.16
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.01329 U2 +0.00156  |diff to A|/|A| 0.04
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01046 U2 -0.00027  |diff to A|/|A| 0.28
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 -0.00151 U2 -0.00607  |diff to A|/|A| 1.05
+  p3_5_16_4.npy G0 of the mix at the last age 0.571
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.01388 U2 +0.00200  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.01578 U2 +0.00324  |diff to A|/|A| 0.16
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.01341 U2 +0.00169  |diff to A|/|A| 0.04
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01057 U2 -0.00016  |diff to A|/|A| 0.28
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 -0.00156 U2 -0.00602  |diff to A|/|A| 1.05
+ages up to 1.2
+  p3_4_16_4.npy G0 of the mix at the last age 0.432
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.02621 U2 +0.00351  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.03219 U2 +0.00731  |diff to A|/|A| 0.27
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.02472 U2 +0.00257  |diff to A|/|A| 0.07
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01575 U2 -0.00313  |diff to A|/|A| 0.47
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.01266 U2 -0.02115  |diff to A|/|A| 1.74
+  p3_4_32_5.npy G0 of the mix at the last age 0.432
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.02599 U2 +0.00322  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.03200 U2 +0.00700  |diff to A|/|A| 0.27
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.02449 U2 +0.00228  |diff to A|/|A| 0.07
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01548 U2 -0.00339  |diff to A|/|A| 0.47
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.01304 U2 -0.02135  |diff to A|/|A| 1.76
+  p3_5_16_4.npy G0 of the mix at the last age 0.433
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.02615 U2 +0.00358  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.03219 U2 +0.00731  |diff to A|/|A| 0.27
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.02464 U2 +0.00264  |diff to A|/|A| 0.07
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01558 U2 -0.00296  |diff to A|/|A| 0.47
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.01312 U2 -0.02070  |diff to A|/|A| 1.75
+ages up to 1.5
+  p3_4_16_4.npy G0 of the mix at the last age 0.307
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.04055 U2 +0.00420  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.05379 U2 +0.01318  |diff to A|/|A| 0.39
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.03724 U2 +0.00195  |diff to A|/|A| 0.10
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01739 U2 -0.01153  |diff to A|/|A| 0.69
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.04550 U2 -0.05421  |diff to A|/|A| 2.55
+  p3_4_32_5.npy G0 of the mix at the last age 0.307
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.04020 U2 +0.00366  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.05348 U2 +0.01263  |diff to A|/|A| 0.40
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.03687 U2 +0.00142  |diff to A|/|A| 0.10
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01695 U2 -0.01203  |diff to A|/|A| 0.69
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.04614 U2 -0.05462  |diff to A|/|A| 2.58
+  p3_5_16_4.npy G0 of the mix at the last age 0.311
+    A even         pairs 0.6250  four-swirl +0.5312  time integral U1 -0.04016 U2 +0.00479  |diff to A|/|A| 0.00
+    B weak only    pairs 0.6250  four-swirl +0.1562  time integral U1 -0.05379 U2 +0.01318  |diff to A|/|A| 0.40
+    C strong only  pairs 0.6250  four-swirl +0.6250  time integral U1 -0.03675 U2 +0.00269  |diff to A|/|A| 0.10
+    D              pairs 0.6250  four-swirl +1.1875  time integral U1 -0.01630 U2 -0.00991  |diff to A|/|A| 0.69
+    E              pairs 0.6250  four-swirl +2.9688  time integral U1 +0.04844 U2 -0.04980  |diff to A|/|A| 2.57
