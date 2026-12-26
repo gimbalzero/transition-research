@@ -1,6 +1,8 @@
 # Can a steady R of form 1c meet (T)? (Theobald, 26 December)
 On paper with small checks on round turbulence, unjudged. (T) is the test of `ages.md`. D = net drain rate of a wave by the exchange (of its amplitude, so 2D for its energy), h = its late pressure fading. No mean flow was solved, no kappa printed.
 
+**Judged and corrected:** `judge/memory_under_the_cap_derivation.md` (Severine, SOUND WITH LIMITS; its wordings bind). (1) An R that solves E1 can meet (T): upheld, also in the judge's own stirred, sheared box, where only the cap keeps the memory. (2) The shell of 3.2 is the case "grows by itself"; "for ever" holds for its last age and net only, since that net barely samples trios of three lasting waves. (3) The conditions of section 5 need det A > 0. (4) Edge, wedge and "pushed back" are hints. For wall flows all of it is open.
+
 **Answer in five lines**
 1. **Yes, it can. No bound follows from the exchange's form.** Below is a made-up round state that solves E1 with its cap, is fed by a linear term, is drained 1.5 times faster than it forgets, and keeps the memory of that wave for ever.
 2. **It isn't the rule either.** Round turbulence fed over a broad range has D/h = 0.2 to 0.4, however strong the feed. With stirring instead of a linear feed (T) can never be met, whatever the drain.

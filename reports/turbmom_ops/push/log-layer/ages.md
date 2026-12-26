@@ -1,6 +1,8 @@
 # Does the memory of form 1c fade? (Theobald, 26 December)
 On paper, unjudged. Units of `derivation.md`: velocities in V, U = ln y. Regulated flow: nu = y/B, B = A/kappa. Nothing was solved for a mean flow, no kappa printed. Labels: EXACT, ASSUMPTION, ESTIMATE.
 
+**Judged and corrected:** `judge/memory_under_the_cap_derivation.md` (Severine, SOUND WITH LIMITS; its wordings bind). (1) (T) is exact for ONE motion, finite size, R > 0 and fixed h. Several motions with different phases can last though (T) says no (a 3 x 3 counterexample). So top(mu) < 0 doesn't mean fading. (2) "Lasting directions mean no steady solution" (answer 4, 2.5) isn't shown: phases can differ, gain and loss can cancel, R can shrink with the last age. (3) uv < 0 doesn't fix the tilt's sign (1.5); a' + 3b' < 0 is an extra assumption. (4) Whether a motion lasts also depends on the start, unless top(0) > 0. (5) "Drained faster than it forgets" is needed, not enough.
+
 **Answer in five lines**
 1. **Not guaranteed, and the cap can make it worse.** h > 0 doesn't rule out a motion that never fades. The cap can keep one alive that would fade without it. That is shown on small made-up systems; for 1c itself it is open.
 2. There is a sharp test on R and h alone (section 2): does L - h - mu R^-1 reach growth zero for some mu >= 0? If yes, a motion that lasts for ever exists. If no, none made of a single motion does.

@@ -50,3 +50,9 @@ T2 as written jumps at t = 0: V W* has one sign on each side, which no real stat
     W_1 -> W_1 sin t,    W_2 -> W_2 sin 2t,    W_4 -> W_4 sin 2t,    g_4 = 0.3,    the formula for all t (conjugate rule and mirror now hold by themselves)
 
 **T3 uses the T2s fields**, in the state and as test fields f_1 to f_3 (at the asked t); f_5 stays V = x² e^-x, W = x e^-x. K2a is decided on T2s; T2 is reported beside it.
+
+## Readings, fixed 26 December (from Leocadie's report)
+- **Partner cut in T2 and T2s:** each R of a partner carries the factor (gain: C_p and C_q; loss: C_q only). G and R_k carry none, h carries none.
+- **In T3:** the same rule with q(py) q(py') of that partner, and there h's R_p carries it too. G, A and R_k carry none.
+- [phase] [projector]: project first, then the phase.
+- D_ij acts on g only; after moving the derivatives, <a, h b> = 2 int d²p of sigma_a g_q sigma_b*, sigma = d_i a_j d_j r_i.
