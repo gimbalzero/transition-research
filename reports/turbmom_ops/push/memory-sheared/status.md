@@ -1,4 +1,4 @@
 # Status: memory under shear (Clothilde)
-- **How far:** plan judged: frozen with conditions (`judge/memory_under_shear_measured_gate.md`). C1 to C8 are in the plan and programs; the paired checks (step, S, grid) must pass before the start, about 14:00 UTC.
-- **Expected end:** set A about 16:45, C about 19:00 UTC on 26 December, B 05:10 UTC on 27 December, result about 07:15 UTC.
-- **Odd:** nothing. No averaged memory has been printed.
+- **How far** (13:45 UTC): of A 60, C 40, B 320. Sets unread (`set?.npz` are safety copies).
+- **Expected end:** set A about 16:15, C about 18:30 UTC on 26 December, B stops at 05:00 UTC on 27 December, result about 07:15 UTC.
+- **Odd:** windows with values that aren't finite: 0. No averaged memory has been read.
