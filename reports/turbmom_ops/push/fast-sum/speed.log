@@ -1,7 +1,7 @@
-Thorvald's loop, 24 and 100: 205 us a transform, 61 us a product; 81 transforms and 54 products 19.8 ms per pair and age
-waves 24 points 100 float64: 8.689 ms per pair and age (chunk 8; [8.772, 8.689, 9.243, 8.899]), products in numpy 14.408; transforms 9.6e+07 operations, all at 11e9/s; faster than the old way 2 times
-waves 24 points 100 float32: 4.003 ms per pair and age (chunk 4; [4.003, 4.509, 4.349, 4.991]), products in numpy 5.404; transforms 9.6e+07 operations, all at 24e9/s; faster than the old way 5 times
-waves 14 points 36 float64: 0.882 ms per pair and age (chunk 8; [0.906, 0.882, 0.957, 1.177]), products in numpy 1.272; transforms 8.2e+06 operations, all at 9e9/s; faster than the old way 23 times
-waves 14 points 36 float32: 0.496 ms per pair and age (chunk 16; [0.554, 0.525, 0.496, 0.619]), products in numpy 0.632; transforms 8.2e+06 operations, all at 16e9/s; faster than the old way 40 times
-waves 14 points 28 float64: 0.587 ms per pair and age (chunk 4; [0.587, 0.629, 0.692, 0.63]), products in numpy 0.834; transforms 5.3e+06 operations, all at 9e9/s; faster than the old way 34 times
-waves 14 points 28 float32: 0.334 ms per pair and age (chunk 32; [0.414, 0.364, 0.363, 0.334]), products in numpy 0.418; transforms 5.3e+06 operations, all at 16e9/s; faster than the old way 60 times
+Thorvald's loop, 24 and 100: 188 us a transform, 62 us a product; 81 transforms and 54 products 18.6 ms per pair and age
+waves 24 points 100 float64: 7.853 ms per pair and age (chunk 8; [8.406, 7.853, 8.727, 8.557]), products in numpy 13.946; transforms 9.6e+07 operations, all at 12e9/s; faster than the old way 2 times
+waves 24 points 100 float32: 3.712 ms per pair and age (chunk 4; [3.712, 3.855, 4.111, 4.451]), products in numpy 4.882; transforms 9.6e+07 operations, all at 26e9/s; faster than the old way 5 times
+waves 14 points 36 float64: 0.711 ms per pair and age (chunk 4; [0.711, 0.729, 0.847, 1.053]), products in numpy 1.029; transforms 8.2e+06 operations, all at 11e9/s; faster than the old way 26 times
+waves 14 points 36 float32: 0.418 ms per pair and age (chunk 8; [0.513, 0.418, 0.43, 0.498]), products in numpy 0.502; transforms 8.2e+06 operations, all at 20e9/s; faster than the old way 44 times
+waves 14 points 28 float64: 0.481 ms per pair and age (chunk 8; [0.531, 0.481, 0.503, 0.567]), products in numpy 0.624; transforms 5.3e+06 operations, all at 11e9/s; faster than the old way 39 times
+waves 14 points 28 float32: 0.299 ms per pair and age (chunk 16; [0.394, 0.316, 0.299, 0.3]), products in numpy 0.349; transforms 5.3e+06 operations, all at 18e9/s; faster than the old way 62 times

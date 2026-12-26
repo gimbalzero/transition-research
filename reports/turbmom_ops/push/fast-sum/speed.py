@@ -17,7 +17,7 @@ def thorvald(n, r, P=2048):
 class Dummy: pass
 def sizes(n, r, dt):
     """a transform of any size, random matrices: time doesn't depend on the numbers"""
-    a = Dummy(); a.n, a.r = n, r; a.F = {(k, p): g.normal(size=(r, n)) for k in "CG" for p in "eo"}; a.W = {(k, p): g.normal(size=(n, r)) for k in "CG" for p in "eo"}; return PairSum(a, dtype=dt)
+    a = Dummy(); a.n, a.r, a.strain = n, r, 0; a.F = {(k, p): g.normal(size=(r, n)) for k in "CG" for p in "eo"}; a.W = {(k, p): g.normal(size=(n, r)) for k in "CG" for p in "eo"}; return PairSum(a, dtype=dt)
 if __name__ == "__main__":
     t, p = thorvald(24, 100, 512); old = 81 * t + 54 * p
     print(f"Thorvald's loop, 24 and 100: {t:.0f} us a transform, {p:.0f} us a product; 81 transforms and 54 products {old / 1e3:.1f} ms per pair and age")

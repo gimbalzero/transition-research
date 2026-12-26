@@ -12,6 +12,7 @@ import ctypes
 import hashlib
 import os
 import subprocess
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -31,8 +32,8 @@ class Axis:
     """One wave direction: nodes, basis, points and weights."""
 
     def __init__(self, n, kmax, r, scale=1.0, power=2.0, degree=5, slope=4 / 3, powers=(0, 1, 2), partner_powers=(0,), xmax=None, ncand=None,
-                 ridge=1e-11, outputs=None, slide=200, smooth=0.7, rough=0.02):
-        self.smooth, self.rough = smooth, rough
+                 ridge=1e-11, outputs=None, slide=200, smooth=0.7, rough=0.02, sweep=0.0, grow=1e4):
+        self.smooth, self.rough, self.sweep, self.grow = smooth, rough, sweep, grow
         self.n, self.kmax, self.r, self.scale, self.degree = n, kmax, r, scale, degree
         self.T = np.arcsinh(kmax / scale)
         self.k = scale * np.sinh(np.linspace(0, self.T, n))
@@ -122,7 +123,9 @@ class Axis:
     def _build(self, out, slope, ridge, powers, partner_powers, xmax, ncand, slide):
         n = self.n
         self._quad(2 * xmax)
-        fam = self._targets(self._exact(out), slope, powers, partner_powers)
+        B = self._exact(out)
+        fam = self._targets(B, slope, powers, partner_powers)
+        B["k"] = np.abs(out)
         node = {k: {kd: (f[0], f[1], f[2][s], {q: v[s] for q, v in f[3].items()}, {q: v[s] for q, v in f[4].items()}) for kd, f in fam.items()}
                 for k, s in (("e", slice(0, n)), ("o", slice(1, n)))}
         keys = [(kd, po) for kd in "CG" for po in "eo"]
@@ -158,14 +161,50 @@ class Axis:
         self.after = np.exp(loss(u)[0] / 2)
         self.x = np.sort(np.exp(u))
         self.F = self._forward(self.x)
-        self.W, self.Wextra = {}, {}
+        self.W, self.Wextra, self.strain = {}, {}, 0.0                       # strain: how much the weights amplify rounding
         for key in keys:
-            G, H, T, _, _ = self._normal(self.F, fam, *key)
-            A, h, d = self._solve(G, H, ridge)
-            w = np.linalg.solve(A, h[..., None])[..., 0] / d
+            w = self._weights(B, *key, slope, powers, partner_powers)
             self.W[key], self.Wextra[key] = w[:n], w[n:]
             if key[1] == "o":
                 self.W[key][0] = 0
+
+    def _weights(self, B, kd, po, slope, powers, partner_powers):
+        """the final weights, by orthogonal factorisation: the normal equations above are good enough to place the points, but they lose
+        half the digits, and gain and loss cancel by more than that leaves"""
+        t = np.linspace(0, self.T, self.n)
+        e, V = np.linalg.eigh(np.exp(-(((t[:, None] - t) / self.smooth) ** 2) / 2) + self.rough**2 * np.eye(self.n))
+        root = V * np.sqrt(e)
+        far = self.scale * np.array([0.0, 3.0, 0.2 * self.kmax / self.scale])
+        up = lambda m: (self.k + 0.3 * self.scale) ** m
+        steep = lambda pw: [(q**2 + self.scale**2 + self.k**2) ** (-slope) * up(m) for q in far for m in pw]
+        big = lambda pw: [(1 + (self.k / self.scale) ** 2) ** -3.0 * up(m) for m in pw]
+        A = [(c, 0) for c in steep(powers)] + [(c, 1) for c in big(powers) if self.sweep]
+        P = [(c, 0) for c in (steep(partner_powers) if kd == "C" else [up(m) for m in partner_powers])] + [(c, 1) for c in big(partner_powers) if self.sweep and kd == "C"]
+        lift = np.minimum(1 + (B["k"] / self.scale) ** 2, max(self.sweep, 1.0))                 # sweeping: gain and loss up to (k/scale)^2 times the net
+        rows, rhs = [], []
+        for ca, wa in A:
+            for cb, wb in P:
+                D, T = [], []
+                for a, b, sg in self.PAIRS[po]:
+                    La, Lb = ca[:, None] * root, cb[:, None] * root
+                    D.append(np.einsum("xi,xj->ijx", self.F["C", a] @ La, self.F[kd, b] @ Lb).reshape(-1, self.r))
+                    T.append(sg * (La.T @ B[kd, a, b] @ Lb).reshape(len(B["k"]), -1).T)
+                q, R = np.linalg.qr(np.vstack(D))
+                s = (lift if wa + wb == 1 else 1.0) / (np.einsum("lij,i,j->l", B[kd, "e", "e"], ca, cb) + 1e-300)
+                rows.append(R)
+                rhs.append((q.T @ np.vstack(T)).T * s[:, None])
+                rows[-1] = R[None] * s[:, None, None]
+        rows, rhs = np.concatenate(rows, 1), np.concatenate(rhs, 1)
+        d = np.sqrt((rows**2).sum(1)) + 1e-300
+        out = []
+        for M, v, c in zip(rows, rhs, d):
+            u, e, vt = np.linalg.svd(M / c, full_matrices=False)
+            part, size = (v @ u) / np.maximum(e, 1e-300 + 1e-14 * e[0]), np.linalg.norm(v)
+            # with points to spare, near-equal directions get huge weights of both signs, and rounding ruins the sum
+            keep = np.sqrt(np.cumsum(part**2)) <= self.grow * size
+            self.strain = max(self.strain, np.linalg.norm(part * keep) / size)
+            out.append((part * keep) @ vt / c)
+        return np.array(out)
 
 
 class PairSum:
@@ -181,6 +220,8 @@ class PairSum:
 
     def __init__(self, x, z=None, dtype=np.float64):
         self.ax, self.az = x, z or x
+        if dtype == np.float32 and max(self.ax.strain, self.az.strain) > 5000:
+            warnings.warn("large weights: use fewer points (about twice the waves) or double precision")
         c = lambda d: {k: np.ascontiguousarray(v, dtype=dtype) for k, v in d.items()}
         self.Fx, self.Fz, self.Wx, self.Wz = c(self.ax.F), c({k: v.T for k, v in self.az.F.items()}), c(self.ax.W), c({k: v.T for k, v in self.az.W.items()})
         self.dtype = dtype

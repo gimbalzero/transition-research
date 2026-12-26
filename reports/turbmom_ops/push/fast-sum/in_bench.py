@@ -22,11 +22,11 @@ def net_exchange(ch, R, Gs, U):
     f = ch.f; prof = lambda i, j: np.einsum("swya,swab,swyb->wy", f[:, :, i], N, f[:, :, j].conj(), optimize=True).real
     tr = np.einsum("swaa->w", N).real; return np.stack([prof(0, 0), prof(1, 1), prof(2, 2), prof(0, 1)], -1), (ch.mult @ tr) / (ch.mult @ abs(tr)), time.perf_counter() - t0
 if __name__ == "__main__":
-    T0 = time.time(); out = {}; CASES = [(14, 28, False), (14, 28, True), (14, 36, True), (16, 36, True), (27, 64, True)]
+    T0 = time.time(); out = {}; CASES = [(14, 28, False), (14, 28, True), (14, 36, True), (16, 36, True), (27, 54, True)]
     for n, r, sh in CASES:
-        ch, R, Gs, U = made_up(RatioNet(n=n, r=r)); P, left, t = net_exchange(ch, R, Gs, U if sh else None); nh = ch.nh; out[n, r, sh] = P.reshape(n, n, nh, 4)
+        ch, R, Gs, U = made_up(RatioNet(n=n, r=r, single=n < 20)); P, left, t = net_exchange(ch, R, Gs, U if sh else None); nh = ch.nh; out[n, r, sh] = P.reshape(n, n, nh, 4)
         print(f"waves {n} points {r} phases {'taken out' if sh else 'left in'}: {NV} modes, {nh} half heights, {t / len(AGES):.2f} s per age all told; energy left over / moved {100 * left:.3f}%", flush=True)
-    ref = out[27, 64, True][::2, ::2]; k = np.hypot(ch.net.kx[::2][:, None], ch.net.kx[::2]); band = np.where((k > 0) & (k < 25), np.clip(3 * np.log(np.maximum(k, .3) / .3) / np.log(25 / .3), 0, 2.99).astype(int), -1).T
+    ref = out[27, 54, True][::2, ::2]; k = np.hypot(ch.net.kx[::2][:, None], ch.net.kx[::2]); band = np.where((k > 0) & (k < 25), np.clip(3 * np.log(np.maximum(k, .3) / .3) / np.log(25 / .3), 0, 2.99).astype(int), -1).T
     size = lambda v: np.array([[np.sqrt((v[band == b][:, h]**2).mean()) for b in range(3)] for h in np.array_split(np.arange(nh), 3)])
     for key in [q for q in out if q[0] == 14]: print(key, "against the last, %: rows thirds of heights from the wall, columns small to large waves", np.round(100 * size((out[key][::2, ::2] if key[0] == 27 else out[key]) - ref) / size(ref), 2).tolist())
     print("wall %.0f s" % (time.time() - T0))
