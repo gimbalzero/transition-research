@@ -3,3 +3,4 @@
 2026-12-26T10:48:57Z t=1.8 of 10 (step 90 of 500) after 30 min; about 24 s a step on average since step 20, growing about 0.4 s a step; expected end about 00:45 UTC 27 Dec (t=5 about 14:00 UTC 26 Dec), rough; disk 57G free, memory 14.0 GB available; state 312 MB; nothing odd
 2026-12-26T11:18:49Z t=2.6 of 10 (step 130 of 500); about 42 s a step over the last 40 steps; expected end about 23:00 to 01:00 UTC (t=5 about 13:30 to 14:00), rough; disk 57G free, memory 13.3 GB available; state 450 MB; nothing odd
 2026-12-26T11:20:32Z t=2.7 of 10; running; expected end about 23:00 to 01:00 UTC, rough; disk 57G free, memory 13560 MB available; nothing odd
+2026-12-26T11:48:45Z 90-minute estimate: t=3.2 of 10 (step 160 of 500); about 60 s a step now, growing about 0.4 s a step; expected end about 00:00 UTC 27 Dec (range 23:00 to 03:00), t=5 about 14:00 UTC 26 Dec; disk 57G free, memory 13.0 GB available; state 553 MB; nothing odd
