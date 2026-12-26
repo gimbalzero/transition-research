@@ -1,4 +1,4 @@
 # Status: measured memory (Dashiell)
-- **How far:** set 1 finished (120 windows, `set1.npz`), unread until set 3 is in, as no word may come from it alone (C3). Set 3 has 16 of 40 windows at 10:56 UTC, all finite, about 1170 s each; `set3_part.npz` is a safety copy. Set 2 follows.
-- **Expected end:** set 3 about 12:55, set 2 about 18:20 UTC on 26 December.
+- **How far:** sets 1 (120 windows) and 3 (40) finished, all finite, packed in `set1.npz` and `set3.npz`; being analysed with the frozen `analyse.py` (cb00695). Set 2 running since 12:55 UTC.
+- **Expected end:** set 2 about 18:20 UTC on 26 December; joint words after that.
 - **Odd:** nothing. No memory curve has been looked at.
