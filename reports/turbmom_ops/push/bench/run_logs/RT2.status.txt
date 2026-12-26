@@ -1,1 +1,1 @@
-2026-12-26T09:40:54Z RT2: reached t = 1.59 of 8; expected end 17:42 UTC 26 Dec (step cost still growing, so later); odd: nothing; state 518477431 bytes
+2026-12-26T10:10:12Z RT2: reached t = 1.94 of 8; expected end 18:37 UTC 26 Dec; odd: nothing; state 518484046 bytes
