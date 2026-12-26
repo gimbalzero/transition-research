@@ -1,0 +1,6 @@
+n 14, partner powers (0,): gain over net by thirds [4.7 4.1 8.7] reference against itself % [0.    0.007 0.01 ]
+r 28 float64: miss by thirds % [0.396 0.228 0.544] | energy left over / moved 0.046%
+r 28 float32: miss by thirds % [0.396 0.228 0.546] | energy left over / moved 0.044%
+r 36 float64: miss by thirds % [0.396 0.067 0.11 ] | energy left over / moved 0.011%
+r 36 float32: miss by thirds % [0.396 0.067 0.11 ] | energy left over / moved 0.011%
+wall 41 s
