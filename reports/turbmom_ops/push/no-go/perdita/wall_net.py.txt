@@ -1,0 +1,46 @@
+# Main net: averages only between swirls of one plan wave, as between walls. No flow.
+# u=(k, along), v=(k, across), linked by the mean shear S: u' has -S v.
+# Two chains u - A1 - A2 - A3 - v and u - B1 - B2 - B3 - v; plan waves k, k+p, k+p+q, k+q, k (B: p',q').
+# Stirrers p,q,p',q' : fixed size P, independent random phases. Each link is one trio. Phases are absorbed in A,B.
+# s1,s2 = product of the four trio signs of each chain. S' = f - nu S + Re<u v*>.
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+def M(S,s1,s2,P=1.,n=1.):
+    m=np.zeros((8,8)) # 0 u,1 v,2-4 A,5-7 B
+    for o,s in((2,s1),(5,s2)):
+        for i,j,w in((0,o,1),(o,o+1,1),(o+1,o+2,1),(o+2,1,s)): m[i,j]+=P*w;m[j,i]-=P*w
+    m-=n*np.eye(8);m[0,1]-=S;return m
+gr=lambda S,*a:max(np.linalg.eigvals(M(S,*a)).real)
+f=1.;nu=.02;Sl=f/nu
+for P in(.7,1.,3.,30.):
+    c=lambda s:brentq(lambda S:gr(S,s,s,P),0,1e4)
+    print("P=%4.1f formula Sc=%.6f  numeric: signs(-,-) %.6f (+,+) %.6f ; mixed: growth at S=1,1e2,1e4:"%(P,(1+2*P*P)*(1+4*P*P)/(2*P**4),c(-1),c(1)),[round(gr(S,1,-1,P),6) for S in(1,1e2,1e4)])
+for s in((-1,-1),(1,1),(1,-1),(-1,1)):
+    for seed in(0,1):
+        z=np.r_[np.random.default_rng(seed).normal(size=8),Sl]
+        r=solve_ivp(lambda t,z:np.r_[M(z[8],*s)@z[:8],f-nu*z[8]+z[0]*z[1]],(0,3000),z,method="LSODA",rtol=1e-9,atol=1e-12,t_eval=np.linspace(2000,3000,4001))
+        S=r.y[8];print("signs",s,"start",seed,"laminar S",Sl,"late S mean %.5f min %.5f max %.5f"%(S.mean(),S.min(),S.max()),"energy %.4g"%(r.y[:8]**2).sum(0).mean())
+# single chain (route tried first)
+def M1(S,s,P):
+    return M(S,s,s,P)[np.ix_([0,2,3,4,1],[0,2,3,4,1])]
+for P in(.1,1.,30.):
+    a=[brentq(lambda S:max(np.linalg.eigvals(M1(S,s,P)).real),0,1e7) for s in(-1,1)];print("one chain P",P,"S(-),S(+)",a,"ratio",a[1]/a[0])
+# stirrers that forget: phases of p,q,p',q' wander, <dphi^2>=2D dt; exact second moments (white-noise phases)
+g=np.zeros((8,4));g[2]=[1,0,0,0];g[3]=[1,1,0,0];g[4]=[0,1,0,0];g[5]=[0,0,1,0];g[6]=[0,0,1,1];g[7]=[0,0,0,1]
+d2=((g[:,None]-g[None])**2).sum(2)
+def Sc(D,s1,s2,P):
+    def G(S):
+        m=M(S,s1,s2,P);I=np.eye(8);return max(np.linalg.eigvals(np.kron(m,I)+np.kron(I,m)-D*np.diag(d2.ravel())).real)
+    hi=2.
+    while G(hi)<0 and hi<1e7:hi*=1.4
+    return brentq(G,0,hi,rtol=1e-10) if hi<1e7 else np.inf
+print("critical S when stirrers forget at rate D (memory 1/D), push P=1")
+for D in(0.001,.01,.1,.3,1,3,10,30,100):
+    r=[Sc(D,*s,1.) for s in((-1,-1),(1,1),(1,-1))];print("  D %7.3f  (-,-) %.4f (+,+) %.4f mixed %.4f  half-spread |ln|/2 %.3f"%(D,*r,.5*np.log(max(r)/min(r))))
+print("same with P^2/D=1")
+for D in(.1,1,10,100,1000):
+    r=[Sc(D,*s,D**.5) for s in((-1,-1),(1,1),(1,-1))];print("  D %7.1f  (-,-) %.4f (+,+) %.4f mixed %.4f  half-spread %.3f"%(D,*r,.5*np.log(max(r)/min(r))))
+# squares + renaming: X+Y+Z=0 with sizes known fixes relative signs
+r=np.random.default_rng(3);v=r.normal(size=(100000,2));X,Y=v.T;Z=-X-Y
+print("sign of XY from squares alone, misses:",np.sum(np.sign(X*Y)!=np.sign(Z*Z-X*X-Y*Y)),"of",len(X))
