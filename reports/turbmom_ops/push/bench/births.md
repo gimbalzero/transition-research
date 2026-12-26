@@ -3,6 +3,7 @@
 **The rule.** At age 0 the memory G is 1. The bench lets it enter the exchange as P, the projector on the motions above the border (1e-6 of the largest of their block and wave). A motion below the border then gets no share at its birth of what the exchange gives, but still pays.
 **The option.** `whole=True` in `RealTime`: the birth enters as 1. Off by default. After its first step a birth is cut at the border by the cap either way.
 **Runs.** N (Re_tau 20, energy 60) and D (Re_tau 60, energy 1), as Anatole's: 3 x 3 waves, 12 modes, not stirred, no past, window 1.5, border 1e-6, to t = 2; steps 0.02 and 0.01; births both ways. Each behind the row guard; if it isn't clear for all eight, nothing is printed.
+Program: `tools/v2_bench_births.py`; a stopped run goes on bit-identically (shown on N, births whole).
 **Lines, fixed now.**
 | Outcome | What may be said |
 |---|---|
