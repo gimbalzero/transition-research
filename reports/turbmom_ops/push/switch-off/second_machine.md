@@ -23,6 +23,9 @@ Branch `claude/push-switch-off-second`, started from the commit Ada names. Setti
    `../../../../tools/run_resumable.sh $HOME/switch_second/blow $HOME/switch_second/blow.log "$HOME/switch_second/blowup/*.json" -- python blowup.py all $HOME/switch_second`
    It checks the energy of the removals that lived, tests every case, and does the long runs, about 2 to 4 h. It goes on where it stopped if step 6 is repeated. Every 30 minutes copy `blow.log` to `blowup.log` in this directory
    and push it with one line in `second_status.md`; the last push also takes `blocks/A_*_long.npz`, unread. `blowup.log` holds how long runs lived and an energy figure, no flow number: it may be read.
+7. **After step 6 has ended** (`DONE exit` in `blow.log`): the controls' energy, under 1 h (Ada's decision, end of [blowup.md](blowup.md)):
+   `../../../../tools/run_resumable.sh $HOME/switch_second/energy $HOME/switch_second/energy.log "$HOME/switch_second/blowup/energy_A_*.json" -- python blowup.py energy $HOME/switch_second A controls`
+   Then copy `energy.log` to `energy_controls.log` here and push it. It holds states and energy figures only.
 
 ## Push
 - `second_status.md` (three lines) and `blocks/A_NAME.npz` (5-unit averages of finished runs): the watcher does both. They hold all that the reading needs. The last push: `ship.sh --final`.

@@ -49,5 +49,7 @@ A setting **holds** if it lives 24 units with under 1% from nowhere. On the true
 
 **How the program reads what the wording leaves open** (settled before any run): "every stretch of one unit" is every window of 33 samples 0.03 apart, sliding, not only whole units. A run over the
 ceiling counts as blown up, and is followed to its last finite number so that the units can be compared. If the swirls die in a test, that setting doesn't hold. Unfinished at the stop is "not run".
-**Said openly:** energy was not checked in the 17 marked runs of either grid, nor in the controls. **Proposed to Ada, not started:** the same 10-unit check from their last fields
-(`blowup.py energy OUTDIR GRID marked|controls`), told beside the words; it changes no word.
+**Said openly:** energy was not checked in the 17 marked runs of either grid, nor in the controls. **Decided by Ada (26 December 11:32 UTC),
+before any figure:** the same 10-unit check from the last fields of the 17 marked runs (A first, then B, on the first machine after grid B's marked runs) and of the controls (second machine, after the blow-up
+test): `blowup.py energy OUTDIR GRID marked|controls`. "A marked run or control that breaks B1's line keeps its word on the page, marked 'energy not accounted for'; that word is used nowhere else until a judge has
+ruled." What the 05:00 stop cuts off is "not run"; grid B, the 19 and the blow-up test come first.
