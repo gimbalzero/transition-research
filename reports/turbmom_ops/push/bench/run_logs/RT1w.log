@@ -1,3 +1,19 @@
 commit 038a5f5; cmd: python tools/v2_bench_channel.py RT1w /root/bench_states; env: OMP_NUM_THREADS=1 
 RT1w t 0.10  energy 3.9504  share of <uv> 1.017  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
 RT1w t 0.20  energy 2.8780  share of <uv> 0.856  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.30  energy 2.3342  share of <uv> 0.728  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.40  energy 2.0173  share of <uv> 0.632  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.50  energy 1.8269  share of <uv> 0.563  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.60  energy 1.7122  share of <uv> 0.513  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.70  energy 1.6449  share of <uv> 0.475  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.80  energy 1.6098  share of <uv> 0.446  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 0.90  energy 1.5984  share of <uv> 0.426  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 1.00  energy 1.6058  share of <uv> 0.414  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT1w t 1.10  energy 1.6292  share of <uv> 0.407  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.20  energy 1.6668  share of <uv> 0.403  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.30  energy 1.7169  share of <uv> 0.403  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.40  energy 1.7786  share of <uv> 0.406  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.50  energy 1.8510  share of <uv> 0.411  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.60  energy 1.9333  share of <uv> 0.417  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.70  energy 2.0250  share of <uv> 0.426  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT1w t 1.80  energy 2.1257  share of <uv> 0.437  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
