@@ -1,3 +1,3 @@
-How far: lines, counterexamples (Lysander) and card (Perdita) committed; the test of the card is running; next one reply, the judge.
-Expected end: 26 December, evening UTC.
-Odd: nothing yet. No simulation is planned, so there is no plan to judge.
+How far: card tested (examiner: "a no-go exists" is parked), author's reply in with six final claims, a judge (Evadne) is reading them. Then report and lab book entry.
+Expected end: 26 December, about 07:00 UTC.
+Odd: a possible theorem that sign twins of the fluid that keep the renaming rule are the same flow. If it holds it limits what "they matter" in the twin box can mean. Unjudged.
