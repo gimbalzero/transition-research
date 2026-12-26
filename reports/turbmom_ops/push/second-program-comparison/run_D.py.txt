@@ -1,0 +1,42 @@
+import sys, os, csv
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+root, case, dt, out, border = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4], float(sys.argv[5])
+assert case=="D"
+sys.path[:0]=[root+"/src", root+"/tools", root+"/validation"]
+import numpy as np
+from b1d_row_guard import RowGuard
+from turbmom import v2_bench as B, v2_bench_run as Go, v2_bench_cap
+from turbmom_v2_bench_checks import stirring
+v2_bench_cap.one = Go.cap_tight
+assert B.__file__.startswith(root)
+Re=60.0
+Kx,Kz,box,Nv = Go.SIZES["test"]
+ch = B.Channel(B.Even(Kx,Kz,np.pi*box,np.pi/2*box), Nv, 1/Re)
+Q = 0
+r = Go.RealTime(ch,*Go.start(ch,1.0),dt,1.5,border=border,pool=None,Q=Q)
+closed=open(out+".guard.closed","a")
+guard=RowGuard(f"bench verify {case}", log=lambda *a: print(*a,file=closed,flush=True))
+times=[0,0.2,0.4,1.0,1.5,2.0]
+nodes=[(m,n) for m in range(Kx+1) for n in range(Kz+1) if m+n]
+f=open(out,"w"); w=csv.writer(f)
+w.writerow(["t","energy","energy_quad","largest_uv","lowest","budget_unit_leaks","bad"]+[f"E{m}{n}" for m,n in nodes])
+def note():
+    R=r.m.R
+    quad = (ch.mult*np.einsum("swcya,swab,swcyb,y->w",ch.f,R,ch.f.conj(),2*ch.w[:ch.nh],optimize=True).real.reshape(ch.nw)).sum()/2 if False else float((ch.w[:ch.nh]@ch.energies(R).sum(0)))  # half heights, doubled by parity, times 1/2
+    low=min(np.linalg.eigvalsh(R[s,1:])[:,0].min() for s in (0,1))/np.linalg.eigvalsh(R[:,1:]).max()
+    en=[float(ch.mult[n*ch.net.nx+m]*np.einsum("saa->",R[:,n*ch.net.nx+m]).real/2) for m,n in nodes]
+    q=np.array(r.track,float); one=int(round(1/dt))
+    leaks=[r.leak(j*one,(j+1)*one) for j in range((len(q)-1)//one)]
+    w.writerow([f"{r.m.t:.4f}",repr(float(ch.total(R))),repr(quad),repr(float(np.abs(ch.stress(R)).max())),repr(float(low))," ".join(f"{x:.3e}" for x in leaks),r.bad]+[repr(x) for x in en]); f.flush()
+    print(case,dt,"t",round(r.m.t,3),flush=True)
+with guard.solve("plane", Re_tau=Re) as s:
+    note()
+    for i in range(1,int(round(2/dt))+1):
+        r.step()
+        if any(abs(r.m.t-x)<dt/2 for x in times[1:]): note()
+    try:
+        s.result(Re_tau=Re, Re_b=Re*r.track[-1][1])
+    except Exception as x:
+        print("guard ended with", type(x).__name__, file=closed, flush=True); print("row guard: refused or stopped"); sys.exit(2)
+guard.close()
+print("row guard: clear",flush=True)
