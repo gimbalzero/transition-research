@@ -10,6 +10,7 @@ For the judge: read against [plan.md](../plan.md), W1 to W9 included.
 | `checks.py`, `checks.log` | the plan's checks and more; made-up numbers for `words.py` |
 | `seeds.txt` | every run, seed rule, fingerprints of the signs. The program refuses to run if it would write another page |
 | `trial.log` | time only |
+| `step_check_power.py`, `.log` | made-up numbers: how often a program without step error passes W5 |
 | `form/` | form 1c, unchanged from commit 6cd3a87, for one check |
 
 `python checks.py` (40 s on 4 cores), `python twin_box.py trial`, `python twin_box.py run --go FILE --out DIR`. Without the go file (hashes of five files, directory, judge's report) nothing runs.
@@ -40,10 +41,34 @@ For the judge: read against [plan.md](../plan.md), W1 to W9 included.
 7. **Failed step check** at a strength takes it out; with fewer than two left, no mark. **Failed budget** (worst draw, 1%): no mark in that box.
 8. **Nets apart by more than 0.05** is asked at the strengths that carry the word: for "matter" those of the pairs, for "small" all that count.
 9. **A "matter", B "small":** both told, no joint word.
-10. **Budget in B** needs work and loss. They meet only in the kernel's running sum of what each step misses. Total energy never leaves the kernel. `-uv` is the only stress formed.
+10. **Budget in B** needs work and loss, so the kernel's running sum of what each step misses holds total energy and S(-uv) at once. By its letter W8 forbids that; I see no budget without it. A record keeps window averages only
+   (A: h; B: -uv, viscous and put-back loss), the finished budget ratio and the power put in, so total energy can't be put together from it.
 11. **Resume:** by pieces of 16 draws, each well under a minute; an unfinished piece starts again from the same seeds.
 
+12. **Sign coins** hang on net and labels, so the two nets' draws are independent.
+
+## The judge is asked to rule on
+1. **W5 in A may fail through noise alone**, and at Re 8 that voids A. Found by Percival, repeated in `step_check_power.log` (no step error put in):
+
+   | Halved draws, true and guarded each | slope 0.4, scatter of h per draw 2%; 2.5%; 3% | slope 0.3, same |
+   |---|---|---|
+   | 64 (the plan) | 0.89; 0.60; 0.14 | 0.43; 0.02; 0 |
+   | 256 | 1.00; 1.00; 0.88 | 0.99; 0.73; 0.39 |
+   | 512, and 512 at full step too | 1.00; 1.00; 1.00 | 1.00; 1.00; 0.98 |
+
+   The scatter with trios on is unknown and I haven't looked. Without trios Percival found 3.3% for the loss; the gate's slope at Re 8 is 0.40 and 0.36. **I propose 512 draws in each of the four halved runs, and 512 for the true, 0.8, 1.25 and guarded
+   runs of A on net 1 at Re 8 and 16; limits and words unchanged.** It costs minutes. No flow number has been seen. The program runs the frozen numbers until a judge says otherwise.
+2. Choice 10. 3. Choice 7: "small" from the strengths left after one is taken out. 4. Choice 8: strict when both pairs carry and only Re 16 differs.
+5. The report prints "-uv above 0 (W2): pass or FAIL" as a check, a sign and no size.
+
+## Second pair of eyes (Percival, on commit 750237b)
+Wrote their own slow box from the plan. States agree to 4e-16 to 8e-16 in six cases: A and B, net 1, 2 and side, plain, guarded and true, through a put-back, coupling 0.8 and 1.25, step halved. Their first comparison in B missed (2e-2):
+a tie between two kick axes was decided by rounding, and their list held flat trios. No fault in equations, signs, put-back or words.
+**Changed since:** ties between axes no longer hang on rounding; the power line prints pass or fail (its scatter gave the energy away, against W8); records as in choice 10, with a hash of their numbers, bound to compiler and processor;
+coins by net (all sign tables are new; no run had used the old ones); a budget that isn't a number fails. Percival hasn't read the changes.
+
 ## Worth knowing before the run
-- **The tied group is large.** One group holds 260 of 1156 free trios on net 1, 1366 of 4086 on net 2 and **1456 of 2006 on the side net**. Draws are alike by up to 0.31, 0.38 and 0.76, trio by trio. The scatter between draws may be far from Gaussian.
-- **Sealed, not encrypted:** mode 0600 outside the checkout. If this machine goes, the records go; hashes and seeds stay, and the same processor type should make them again.
-- **Not checked:** other processors; the noise of h and -uv, so whether the 99% intervals can fit inside W5's limits.
+- **Tied groups are large:** 260 of 1156 free trios on net 1, 1366 of 4086 on net 2, 1456 of 2006 on the side net. Scatter between draws may be far from Gaussian.
+- **The checks step the flow with trios on:** short pieces, and in "records" three batches of 16 draws over their whole windows. Nothing of it is read or printed, and it is deleted.
+- **Sealed, not encrypted:** mode 0600 outside the checkout. If this machine goes, the records go; hashes and seeds stay.
+- **Not checked:** other processors; the noise of h and -uv; whether 20 time units is a long enough start at Re 16 (without trios the slowest waves still hold 8% of it).

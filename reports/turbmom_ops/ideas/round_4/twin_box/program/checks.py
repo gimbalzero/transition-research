@@ -208,7 +208,7 @@ def signs_page(page, n, which, kinds, plan, changed):
         if kind == "renamed":
             tell("renamed signs: rings changed", c.sum(), 1)
         if kind == "renamed":
-            coin = np.array([B.coins("renamed", (l,))[:32] for l in n.half])       # one coin for each wave, tied group or trio
+            coin = np.array([B.coins("renamed net 1", (l,))[:32] for l in n.half])       # one coin for each wave, tied group or trio
         else:
             coin = f[np.unique(B.groups(which)[B.groups(which) >= 0])] if kind == "guarded" else f
         like = lambda q: abs((1 - 2.0 * q).T @ (1 - 2.0 * q) / len(q) - np.eye(32)).max()
@@ -334,7 +334,7 @@ def stepping(page):
     tell(f"net 1, signed, sheared, up to time 2: order of the step {order:.2f}, off 4", abs(order - 4), 0.3)
     tell("   step 0.04 against 0.005", miss(end[1], end[8]), 1e-4)
 
-    n = B.net("1"); r = np.where(np.array([B.coins("renamed", (l,))[:L] for l in n.half]), -1.0, 1.0)
+    n = B.net("1"); r = np.where(np.array([B.coins("renamed net 1", (l,))[:L] for l in n.half]), -1.0, 1.0)
     g = B.noise(7779, range(L), 0, 50, len(n.st)); u = real(state(n, 0.0, rng))
     x, y = B.Stepper(n, 8, 0.0), B.Stepper(n, 8, 0.0)
     x.u[:] = u; y.u[:] = r[:, None] * u; y.signs(B.flips("1", "renamed")[:, :L])
@@ -361,6 +361,12 @@ def kicks(page):
         if i == 0:
             want("only stirred waves are kicked", (np.delete(x.u, n.st, 0) == 0).all())
             tell("kick along the wave vector", x.divergence(tilt), 1e-12)
+    a, b = B.Stepper(n, 8, B.SHEAR), B.Stepper(n, 8, B.SHEAR); g = B.noise(7780, range(L), 0, 1, len(n.st))[0]
+    worst = 0.0
+    for s in (-0.5, -0.25, 0.0, 0.25, 0.5):
+        for e in (-1e-15, 1e-15):
+            a.u[:] = 0; b.u[:] = 0; a.kick(s, g); b.kick(s + e, g); worst = max(worst, miss(a.u, b.u))
+    tell("rounding of the tilt doesn't turn the kick (ties between axes)", worst, 1e-12)
     k = n.k(tilt)[n.st]; P = np.eye(3) - k[:, :, None] * k[:, None, :] / (k * k).sum(1)[:, None, None]
     want20 = B.DT / (2 * len(n.st)) * P                                     # trace over a pair's kept wave: DT/(number of kept stirred waves)
     E = np.concatenate(E) / B.DT
@@ -504,14 +510,15 @@ def records(page):
         for r in rr:
             acc = rng.random((B.CHUNKS[r["box"]], 6, r["draws"])) + 1
             for f in range(0, r["draws"], L):
-                B.seal(d / (B.job_name(r, f) + ".sealed"), [r["number"], f], acc[..., f:f + L], 0.0)
+                B.seal(d / (B.job_name(r, f) + ".sealed"), [r["number"], f], B.condense(r, acc[..., f:f + L]), 0.0)
             direct[B.key(r)] = acc[5:, 0 if r["box"] == "A" else 2].sum(0) / (100 if r["box"] == "A" else 200)
         z = W.load(d)
         want("records read back: right run, right window, right draws under right sign draws", all(abs(z[B.key(r)]["x"].x.ravel() - direct[B.key(r)]).max() < 1e-12 and len(z[B.key(r)]["x"].x) == r["signs"] for r in rr))
-        with open(d / "run01_000.sealed", "ab") as f: f.write(b"x")
-        try: W.load(d); q = False
-        except (ValueError, SystemExit): q = True
-        want("a record that was changed doesn't load", q)
+        want("no loss in the records of box A; put-back share right in B", all((B.unseal(d / (B.job_name(r, 0) + ".sealed"), [r["number"], 0])[0][1:3] == 0).all() == (r["box"] == "A") for r in rr) and 0.49 < z["B", "1", 8, "true", 1.0, False]["left"] < 0.51)
+        f = d / "run01_000.sealed"; whole = f.read_bytes(); q = []
+        for bad in (whole + b"x", whole[:-8], whole[:-20] + bytes([whole[-20] ^ 1]) + whole[-19:]):
+            f.write_bytes(bad); q.append(refused(lambda: W.load(d)))
+        want("a record made longer, cut, or with one bit changed doesn't load", all(q))
 
 
 PARTS = [(one_net, "2", B.SHEAR), (one_net, "2", 0.0), (one_net, "1", B.SHEAR), (one_net, "1", 0.0), (one_net, "side", 0.0), (put_backs,), (blind_form,), (stepping,), (kicks,),

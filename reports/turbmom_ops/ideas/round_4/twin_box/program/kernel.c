@@ -102,8 +102,8 @@ void kick(const box *b, double s, wave *u, const double *g, v8 *acc)
     for (int i = 0; i < b->nst; i++) {
         const int h = b->st[i];
         const double *K = k[h], *n = g + (size_t)i * 4 * 8 * NB;
-        int m = 0;                                                       /* e1 across k and the axis least along k */
-        for (int a = 1; a < 3; a++) if (K[a] * K[a] < K[m] * K[m]) m = a;
+        int m = 0;                                                       /* e1 across k and the axis least along k; a tie goes to the first, whatever the rounding */
+        for (int a = 1; a < 3; a++) if (K[a] * K[a] < K[m] * K[m] - 1e-9 * k2[h]) m = a;
         double x[3] = {0}, y[3], q[3], z = 0;
         x[m] = 1;
         for (int a = 0; a < 3; a++) q[a] = K[(a + 1) % 3] * x[(a + 2) % 3] - K[(a + 2) % 3] * x[(a + 1) % 3];

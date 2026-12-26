@@ -150,13 +150,10 @@ def load(out):
     d = {}
     for r in B.runs():
         parts = [B.unseal(out / (B.job_name(r, f) + ".sealed"), [r["number"], f]) for f in range(0, r["draws"], B.LANES)]
-        acc = np.concatenate([p[0] for p in parts], -1)                      # [piece, 6, draw]
-        assert acc.shape == (B.CHUNKS[r["box"]], 6, r["draws"])
-        w = acc[B.THROWN:].sum(0) / (B.CHUNK * (len(acc) - B.THROWN))
-        lost, left = w[B.LOST_ALL].sum(), w[B.DROPPED].sum()
-        total = acc.sum(0)
-        d[B.key(r)] = dict(x=Draws(w[B.LOST_FREE if r["box"] == "A" else B.MINUS_UV], r["signs"]), left=left / (left + lost),
-                           budget=(abs(total[B.MISS]) / abs(total[B.KICKED])).max(), power=total[B.KICKED] / (B.CHUNK * len(acc)), div=max(p[1] for p in parts))
+        x, lost, left, budget, power = np.concatenate([p[0] for p in parts], -1)      # [5, draw], see twin_box.condense
+        assert len(x) == r["draws"]
+        d[B.key(r)] = dict(x=Draws(x, r["signs"]), left=left.sum() / (left.sum() + lost.sum()) if r["box"] == "B" else 0.0,
+                           budget=np.max(budget), power=power, div=max(p[1] for p in parts))
     return d
 
 
@@ -172,12 +169,12 @@ def report(out, show=print, data=None):
     yes = lambda q: "yes" if q else "no"
     ok = lambda q: "pass" if q else "FAIL"
     line = lambda name, x, i, s=None: show(f"{name}: {x:+.3f}  [{i[0]:+.3f}, {i[1]:+.3f}]" + ("" if s is None else f"  scatter between sign draws {s:.3f}"))
-    budget = {b: max(v["budget"] for q, v in d.items() if q[0] == b) for b in "AB"}
+    budget = {b: np.max([v["budget"] for q, v in d.items() if q[0] == b]) for b in "AB"}       # a value that isn't a number stays one and fails
     show("--- checks in production")
     for b in "AB":
         show(f"box {b}: energy budget, worst draw, over the energy put in: {budget[b]:.1e} {ok(budget[b] < 0.01)} (limit 1%)")
     p = np.concatenate([v["power"] for v in d.values()])
-    show(f"power put in, all draws, less 1: {p.mean() - 1:+.1e}, standard error {p.std(ddof=1) / len(p) ** 0.5:.1e}")
+    show(f"power put in, all draws: 1 within 4 standard errors: {ok(abs(p.mean() - 1) <= 4 * p.std(ddof=1) / len(p) ** 0.5)} (no mark hangs on it)")      # its scatter would tell the energy (W8)
     show(f"divergence at the end, worst piece: {max(v['div'] for v in d.values()):.1e}")
 
     show("--- box A: X, 95% interval")
@@ -219,7 +216,7 @@ def report(out, show=print, data=None):
         z[net] = Slope(k("B", net, 8, c=0.8)["x"], k("B", net, 8, c=1.25)["x"], rng()).interval()
         above[net] = all(interval(q.mean, q.again(rng()), q.err, q.dof, 0.95)[0] > 0 for q in (tr["x"], tw["x"]))
         left[net] = max(tr["left"], tw["left"]) < 0.25
-        show(f"   -uv above 0 in both twins: {yes(above[net])};  put-back loss under a quarter in both: {yes(left[net])}")
+        show(f"   -uv above 0 in both twins (W2): {ok(above[net])};  put-back loss under a quarter in both: {yes(left[net])}")
     show(f"Z large enough on both nets, same side: {yes(enough(z))}")
     v, i = change(k("B", "1", 8, "plain", halved=True)["x"], k("B", "1", 8, halved=True)["x"], k("B", "1", 8, "plain")["x"], k("B", "1", 8)["x"], One, rng(), True)
     line("net 1, step halved, change of Y, 99%", v, i)

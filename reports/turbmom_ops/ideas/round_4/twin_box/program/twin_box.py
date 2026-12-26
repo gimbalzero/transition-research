@@ -73,7 +73,7 @@ def net(which):
 
 # -------------------------------------------------------------------------------------------------------------------- signs
 def coins(purpose, name):
-    """512 fair coins for one name; coin j - 1 belongs to sign draw j"""
+    """512 fair coins for one name; coin j - 1 belongs to sign draw j.  purpose: kind and net, so that the nets share no coin"""
     return np.unpackbits(np.frombuffer(hashlib.blake2b(np.array(name, "<i4").tobytes(), key=purpose.encode()).digest(), np.uint8), bitorder="little")
 
 
@@ -129,13 +129,13 @@ def flips(which, kind, putbacks=0):
     if kind == "true":
         return np.zeros((n.T, 32), bool)
     if kind == "plain":
-        return np.array([coins("plain", name_of([(a, b + a * putbacks, c) for a, b, c in t]))[:32] for t in n.trios], bool)
+        return np.array([coins(f"plain net {which}", name_of([(a, b + a * putbacks, c) for a, b, c in t]))[:32] for t in n.trios], bool)
     assert putbacks == 0
     if kind == "guarded":
         g = groups(which)
-        return np.array([coins("guarded", n.trios[i])[:32] if i >= 0 else np.zeros(32) for i in g], bool)
+        return np.array([coins(f"guarded net {which}", n.trios[i])[:32] if i >= 0 else np.zeros(32) for i in g], bool)
     if kind == "renamed":
-        w = np.array([coins("renamed", (l,))[:32] for l in n.half], bool)
+        w = np.array([coins(f"renamed net {which}", (l,))[:32] for l in n.half], bool)
         return w[n.tri[:, 0]] ^ w[n.tri[:, 1]] ^ w[n.tri[:, 2]]
     raise ValueError(kind)
 
@@ -293,15 +293,32 @@ def outside(out):
     return out
 
 
+@lru_cache(None)
+def machine():
+    """compiler and processor: the same bits are promised only on the same ones"""
+    cpu = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")]
+    return subprocess.run(["gcc", "--version"], capture_output=True, text=True).stdout.splitlines()[0] + "; " + (cpu or ["?"])[0] + "; numpy " + np.__version__
+
+
 def tag():
-    return hashlib.sha256(json.dumps(hashes(), sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([hashes(), machine()], sort_keys=True).encode()).hexdigest()
+
+
+def condense(r, acc):
+    """what a record holds, for each draw: [reading (h in A, -uv in B), viscous loss and put-back loss (B only)] averaged over the window; budget miss over the kicks and power put in, whole run.
+    Loss and -uv of the thrown-away start aren't kept, so the total energy can't be put together from a record"""
+    w, all_ = acc[THROWN:].sum(0) / (CHUNK * (len(acc) - THROWN)), acc.sum(0)
+    a = r["box"] == "A"
+    zero = np.zeros(LANES)
+    return np.stack([w[LOST_FREE if a else MINUS_UV], zero if a else w[LOST_ALL], zero if a else w[DROPPED], abs(all_[MISS]) / abs(all_[KICKED]), all_[KICKED] / (CHUNK * len(acc))])
 
 
 def seal(path, job, acc, div):
-    """first line: what it is; then the numbers.  Whole or not at all, mode 0600"""
+    """first line: what it is and the hash of the numbers; then the numbers.  Whole or not at all, mode 0600"""
+    body = acc.astype("<f8").tobytes()
     part = Path(path).with_suffix(".part")
     with open(os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f:
-        f.write(json.dumps(dict(program=tag(), job=job, shape=acc.shape, div=div)).encode() + b"\n" + acc.astype("<f8").tobytes())
+        f.write(json.dumps(dict(program=tag(), job=job, shape=acc.shape, div=div, body=hashlib.sha256(body).hexdigest())).encode() + b"\n" + body)
         f.flush(); os.fsync(f.fileno())
     part.replace(path)
 
@@ -310,7 +327,9 @@ def unseal(path, job):
     head, body = Path(path).read_bytes().split(b"\n", 1)
     head = json.loads(head)
     if head["program"] != tag() or head["job"] != job:
-        raise SystemExit(f"refused: {Path(path).name} belongs to another program or job")
+        raise SystemExit(f"refused: {Path(path).name} belongs to another program, machine or job")
+    if head["body"] != hashlib.sha256(body).hexdigest():
+        raise SystemExit(f"refused: {Path(path).name} is damaged")
     return np.frombuffer(body, "<f8").reshape(head["shape"]), head["div"]
 
 
@@ -323,7 +342,8 @@ def work(job):
     path = Path(out) / (job_name(r, first) + ".sealed")
     try:
         if not path.exists():
-            seal(path, [r["number"], first], *batch(r, first))
+            acc, div = batch(r, first)
+            seal(path, [r["number"], first], condense(r, acc), div)
         unseal(path, [r["number"], first])
         return job_name(r, first), sha(path), ""
     except SystemExit as e:
@@ -363,7 +383,7 @@ def seeds_page():
     """everything random, on one page"""
     lines = ["Seeds of the twin box (written by twin_box.py seeds; the program refuses to run if this page isn't the one it would write)",
              f"Noise: numpy default_rng([{NOISE}, run, draw, piece]).standard_normal((steps, stirred waves, 4)); piece: 4 time units, from 0; draws from 0.",
-             "Signs: coin j - 1 of blake2b(labels, key = kind) belongs to sign draw j.  Draws belong to sign draws in equal parts, in order.",
+             "Signs: coin j - 1 of blake2b(labels, key = \"kind net name\") belongs to sign draw j.  Draws belong to sign draws in equal parts, in order.",
              "Resampling: numpy default_rng([20261226, 0, number of the reading]), 2000 times.  Time trial: runs 9000 and up.  Checks: 7777 and up.", "",
              "run box net   Re signs    coupling draws sign-draws step"]
     lines += [f"{r['number']:3d}  {r['box']}  {r['net']:4s} {r['re']:3d} {r['kind']:8s} {r['c']:8g} {r['draws']:5d} {r['signs']:10d} {DT / 2 if r['halved'] else DT:g}" for r in runs()]
@@ -395,6 +415,7 @@ def main():
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
     for f, h in hashes().items():
         print(f"{h}  {f}")
+    print(machine())
     if (HERE / "seeds.txt").read_text() != seeds_page():
         raise SystemExit("stopped: seeds.txt isn't the page this program writes")
     import checks
