@@ -42,6 +42,6 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 | sha256 of the 40 block sums, 10 form files and `run.txt` | `logs/C_sums.sha256` |
 | The words | `logs/C_word.log` (commit e33de77, 21:48 UTC), from `python tools/exact_check.py word runs/exact/Csums`, without `--low`; run once, alone on the machine |
 
-- The program that prints the words was changed after D's words and before C's: at 64 modes on C it would have built a pressure table of about 16 GB that it doesn't use (`pressure=False` in three set-ups, e33de77). Run again on D it gives every line of `logs/D_word.log` unchanged. The first and last line of these logs (commit, exit) are written by the shell.
+- The program that prints the words was changed after D's words and before C's: at 64 modes on C it would have built a pressure table of about 16 GB that it doesn't use (`pressure=False` in three set-ups, e33de77). Run again on D it gives every line of `logs/D_word.log` unchanged: `logs/D_word_new_program.log`. The first and last line of these logs (commit, exit) are written by the shell.
 - C3 holds for C: all 64 digits, `amendment_F.md`. `runs/exact/C` and `runs/exact/Csums` are on Aurelio's machine only.
 - D was repeated on another machine by Marguerita, bit for bit: `claude/push-exact-check-repeat`, b941598.
