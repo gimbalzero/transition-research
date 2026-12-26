@@ -5,7 +5,12 @@ itself on first use, needs only g++), driver `tools/chdns_run.py`, tests `tests/
 **Allowed use:** an idea's equation, with all its numbers, and the line it must meet are committed first; then it is compared, once, and the answer is 'misses here' or 'not shown wrong here'.
 These data never set, start, bound or adjust a number, never pick or rank rival forms, and never count as support; being the only one of several not shown wrong is no reason to choose it. An idea changed
 after a comparison is a new idea, says that it has seen these data, and can't use them as a test again. Data put into an equation in place of something it should predict are a diagnosis: labelled so, and no part of the rule.
-**No team uses a production run before [status.md](status.md) says that its marks have passed.** The program itself is free to use.
+**No team uses a production run before [status.md](status.md) says so.** The program itself is free to use.
+**Box A may be used since 26 December, 14:50 UTC** (`data/A_*.npz`, t 10 to 110; marks in `data/marks_t110.txt`), on these terms (Ada, after the averages were seen):
+- Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)".
+- Comparisons count only from y+ 30 up. Below that a comparison is "open" and gives no answer either way.
+- A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For anything that table doesn't list (budgets, spectra, pairs), ask me for the A-to-B difference first.
+- After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B, C, D and E: not yet.
 **Speeds:** this page's cases are at Re_tau 150. Ask the row guard before you take another one.
 
 ## Run it

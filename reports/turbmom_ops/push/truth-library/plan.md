@@ -53,6 +53,8 @@ A miss on M5 or M6 is printed beside every use.
 
 - A quantity outside its line whose 95% interval reaches the line is called **undecided**, not passed.
 - If M3 fails, A isn't called converged. Then a finer run (0..95, +-95, degree 128: 1.1 s a step) decides, 20 time units, started from A. B is coarser than usual practice on purpose, so a miss by B says first that B is poor.
+- **Finer run: not run, and why** (Ada's decision, 26 December, 14:45 UTC, made after the averages were seen). It couldn't pass: over 20 time units its interval alone exceeds 2% for 24 of the 30 quantities, and
+  -uv at y+ 5 would miss even with 200. A keeps 'not converged'. No substitute now. The slip is mine: I set its length without working out its error bars.
 - -uv at y+ 150 is zero by symmetry and has no mark. The source states no uncertainty; 2% is the project's convergence line, not a spread between sources.
 - M4 is a check of the program on a known flow: an entry ticket, not evidence for anything.
 - C and D get no pass mark: how far they are from A **is** their result, printed beside every use of them.
