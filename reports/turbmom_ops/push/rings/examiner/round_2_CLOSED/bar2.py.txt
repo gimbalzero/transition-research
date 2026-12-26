@@ -1,0 +1,13 @@
+# the bar on the larger nets, step taken to zero; and F4 against it, with the error of the exact h
+from tab import *; from multiprocessing import Pool; import time
+def f(a):
+    s,g,p=a; As,trs,n,F,o=big_(s); c=o['res'][g]['c']; N=Net(As[p],trs,n,F); out=[]
+    for k in (1.,.7,.5): E,T,st,S_,mn=dia(N,c,k,True); out.append((S_,hh(N,E)))
+    (s1,h1),(s2,h2)=out[-2:]; return a,out,(h2*s2**2-h1*s1**2)/(s2**2-s1**2)
+if __name__=='__main__':
+    R=load('forms4'); J=[(s,g,p) for s in X['large'] for g in G for p in ('built','loud','quiet')]
+    with Pool(4) as p: Q={a:(o,h) for a,o,h in p.imap_unordered(f,J)}
+    for g in G:
+        n={}
+        for s in X['large']:
+            q=X['large'][s]['res'][g]['patterns']; e=max(q[k]['sh']/q[k]['h'] for k in q); b=[max(abs(np.log(Q[s,g,k][0][i][1]/q[k]['h'])) for k in q) for i in range(3)]; b0=max(abs(np.log(Q[s,g,k][1]/q[k]['h'])) for k in q); w=max(abs(np.log(R['large|%s|%s|F4'%(s,g)][k]['h']/q[k]['h'])) for k in q); print(s,g,'steps',[x[0] for x in Q[s,g,'loud'][0]],'bar W',np.round(b,5),'to step zero %.5f'%b0,'F4 W %.5f'%w,'exact error %.0e'%e,'F4 below' if w<b0 else 'F4 NOT below')

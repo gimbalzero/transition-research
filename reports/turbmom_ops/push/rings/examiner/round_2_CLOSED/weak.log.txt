@@ -1,0 +1,6 @@
+2070 linear at 0.01 over algebra: 0.9998
+2080 linear at 0.01 over algebra: 0.9995
+2090 linear at 0.01 over algebra: 1.0018
+2100 linear at 0.01 over algebra: 1.0001
+2110 linear at 0.01 over algebra: 0.9999
+2120 linear at 0.01 over algebra: 1.0002

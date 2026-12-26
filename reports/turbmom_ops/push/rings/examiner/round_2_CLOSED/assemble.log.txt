@@ -1,0 +1,22 @@
+six {'0.500': {'settled': 57, 'exchange': 53, 'counted': 26, 'unsettled': 3}, '0.333': {'settled': 57, 'exchange': 53, 'counted': 33, 'unsettled': 3}}
+larger 2105 0.500 theta off 0.0027, c x step 0.017, derr 7e-04, steps apart 2e-03
+larger 2105 0.333 theta off -0.0000, c x step 0.031, derr 5e-04, steps apart 3e-03
+larger 2106 0.500 theta off 0.0032, c x step 0.015, derr 9e-04, steps apart 3e-03
+larger 2106 0.333 theta off -0.0034, c x step 0.025, derr 7e-04, steps apart 4e-03
+larger 2107 0.500 theta off 0.0052, c x step 0.017, derr 8e-04, steps apart 2e-03
+larger 2107 0.333 theta off 0.0040, c x step 0.029, derr 7e-04, steps apart 3e-03
+larger 2108 0.500 theta off 0.0064, c x step 0.014, derr 1e-03, steps apart 2e-03
+larger 2108 0.333 theta off 0.0019, c x step 0.024, derr 8e-04, steps apart 2e-03
+larger 2203 0.500 theta off 0.0005, c x step 0.015, derr 6e-04, steps apart 2e-03
+larger 2203 0.333 theta off 0.0043, c x step 0.028, derr 4e-04, steps apart 5e-03
+larger 2204 0.500 theta off -0.0054, c x step 0.015, derr 7e-04, steps apart 2e-03
+larger 2204 0.333 theta off 0.0028, c x step 0.026, derr 5e-04, steps apart 3e-03
+larger counted {'0.500': 5, '0.333': 5} floor kept on all 150 True
+hard 2061 finite True steps apart ln E 9e-04
+hard 2062 finite True steps apart ln E 2e-03
+hard 2063 finite True steps apart ln E 1e-03
+hard 2064 finite True steps apart ln E 3e-03
+hard 2065 finite True steps apart ln E 3e-03
+hard 2066 finite True steps apart ln E 2e-03
+hard 2067 finite True steps apart ln E 3e-03
+hard 2068 finite True steps apart ln E 2e-03

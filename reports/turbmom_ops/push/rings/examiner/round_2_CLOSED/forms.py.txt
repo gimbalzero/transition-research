@@ -1,0 +1,116 @@
+"""Three closed forms for a net of trios (Cordula). Steady state of
+   dx_a/dt = c sum_t A^t_a x_b x_c - n_a x_a + noise(2 n_a F_a)
+solve_*(A,trios,n,F,c) -> (E, T, info).  A[t,i] belongs to swirl trios[t][i].  No fitted number.
+alpha^t_i=A^t_i sqrt(P_t)/E_i, P_t=product of the three E, beta_t=sum_i alpha^t_i, r_t=T_t/sqrt(P_t).
+Exact, used by all: n_a(E_a-F_a)=c sum_t A^t_a T_t."""
+import numpy as np, itertools
+from collections import Counter, defaultdict
+from scipy.integrate import solve_ivp
+class Net:
+    """states K = products of four swirls reached from trio t when trio s takes over its member i"""
+    def __init__(o,A,trios):
+        o.A=np.asarray(A,float); o.tr=[tuple(map(int,t)) for t in trios]; o.TR=np.array(o.tr); o.nt=len(o.tr)
+        by=defaultdict(list)
+        for s,S in enumerate(o.tr):
+            for p,i in enumerate(S): by[i].append((s,p))
+        key={}; o.kt=[]                       # entries (K,t,s,position of i in s,factor)
+        for t,S in enumerate(o.tr):
+            for q,i in enumerate(S):
+                for s,p in by[i]:
+                    K=tuple(sorted([x for y,x in enumerate(S) if y!=q]+[x for y,x in enumerate(o.tr[s]) if y!=p]))
+                    f=np.sqrt(np.prod([2. if m==2 else (6. if m==3 else 1.) for m in Counter(K).values()]))
+                    o.kt.append((key.setdefault(K,len(key)),t,s,p,f))
+        o.states=list(key); o.nk=len(key); k=np.array(o.kt,dtype=float); o.k,o.t,o.s,o.p=k[:,:4].astype(int).T; o.f=k[:,4]
+        # rings: four trios, six different swirls, each pair of trios sharing one
+        o.rings=[]; ch=defaultdict(set)
+        for K,t,s,p,f in o.kt:
+            if len(set(o.states[K]))==4: ch[K].add((frozenset((t,s)),o.tr[s][p]))
+        seen=set()
+        for K,c in ch.items():
+            for (a,i),(b,j) in itertools.combinations(c,2):
+                g=a|b
+                if len(g)==4 and i!=j and len(set().union(*[o.tr[t] for t in g]))==6: seen.add(tuple(sorted(g)))
+        o.rings=sorted(seen)
+    def ab(o,E):
+        P=np.prod(E[o.TR],axis=1); al=o.A*np.sqrt(P)[:,None]/E[o.TR]; return P,al,al.sum(1)
+    def WbN(o,E,n):
+        """W[K,t]=sum f(alpha^s_i-beta_s/2), b[K,t]=sum f beta_s, N4=sum of the four losses"""
+        P,al,be=o.ab(E); W=np.zeros((o.nk,o.nt)); b=np.zeros_like(W)
+        np.add.at(W,(o.k,o.t),o.f*(al[o.s,o.p]-be[o.s]/2)); np.add.at(b,(o.k,o.t),o.f*be[o.s])
+        return P,al,be,W,b,np.array([sum(n[a] for a in K) for K in o.states])
+def _energies(net,n,F,Tof,c,steps=12,tol=1e-12):
+    """Newton in ln E on the exact balance, followed from c=0. Tof(E,c)->T"""
+    def res(y,cc):
+        E=np.exp(y); g=np.zeros(len(n)); np.add.at(g,net.TR,net.A*Tof(E,cc)[:,None]); return (n*(E-F)-cc*g)/(n*E)
+    y=np.log(F); cc=0.; dc=c/steps; h=1e-6; yo=None
+    while cc<c*(1-1e-14):
+        c1=min(c,cc+dc); z=y.copy(); ok=False
+        for it in range(25):
+            R=res(z,c1)
+            if not np.isfinite(R).all(): break
+            if abs(R).max()<tol: ok=True; break
+            J=np.array([(res(z+h*e,c1)-res(z-h*e,c1))/(2*h) for e in np.eye(len(n))]).T
+            try: d=np.linalg.solve(J,-R)
+            except np.linalg.LinAlgError: break
+            z=z+d*min(1,.5/max(abs(d).max(),1e-300))
+        if ok: y=z; cc=c1; dc*=1.4
+        else:
+            dc/=2
+            if dc<c*1e-5: return np.exp(y),dict(ok=False,reached=cc/c)
+    return np.exp(y),dict(ok=True,reached=1.)
+def _L(W,b,th,n3,be,c):
+    """r=c(L0+c^2 L0^T G L0)beta; Gamma0=N3+c^2[W^T th W + (W^T th b - b^T th W)/2], G=b^T th b/4"""
+    Wt=W.T*th; X=Wt@b; G0=np.diag(n3)+c*c*(Wt@W+(X.T-X)/2)*1.; G=(b.T*th)@b/4
+    x=np.linalg.solve(G0,be); return c*(x+c*c*np.linalg.solve(G0.T,G@x))
+def solve_F1(A,trios,n,F,c,net=None):
+    """F1: four-swirl states carried, their only loss the outside one."""
+    n=np.asarray(n,float);F=np.asarray(F,float);net=net or Net(A,trios); n3=n[net.TR].sum(1)
+    def T(E,cc): P,al,be,W,b,N4=net.WbN(E,n); return np.sqrt(P)*_L(W,b,1/N4,n3,be,cc)
+    E,i=_energies(net,n,F,T,c); return E,T(E,c*i['reached']),i
+def solve_F3(A,trios,n,F,c,net=None,g=1.):
+    """F3: F1 with a clock of its own: N4 -> N4+lam_K, lam_K = the rate at which the trios round K lose by meeting others.
+    g=1 is the ASSUMPTION (four swirls forget as fast as three); other g only to show what it does."""
+    n=np.asarray(n,float);F=np.asarray(F,float);net=net or Net(A,trios); n3=n[net.TR].sum(1)
+    inc=np.zeros((net.nk,net.nt)); inc[net.k,net.t]=1.; sz=inc.sum(1)
+    def T(E,cc,full=False):
+        P,al,be,W,b,N4=net.WbN(E,n); lam=np.zeros(net.nk)
+        if abs(be).max()<1e-13: return np.zeros(net.nt)
+        for it in range(400):
+            th=1/(N4+lam); r=_L(W,b,th,n3,be,cc); y=th*(W@r)**2/sz
+            new=g*cc*cc*(inc@(inc.T@y))/np.maximum(inc@(r*r),1e-300); d=abs(new-lam).max(); lam=(lam+new)/2
+            if d<1e-14*(N4.max()+lam.max()): break
+        return (np.sqrt(P)*r,lam) if full else np.sqrt(P)*r
+    E,i=_energies(net,n,F,T,c,tol=1e-10); return E,T(E,c*i['reached']),i
+def F2_rhs(net,n,F,c):
+    M=[]                                       # ring entries: t, s, position of shared i in s, u, v
+    for g in net.rings:
+        for t,s in itertools.permutations(g,2):
+            i=(set(net.tr[t])&set(net.tr[s])).pop(); u,v=[x for x in g if x not in (t,s)]; M.append((t,s,net.tr[s].index(i),u,v))
+    M=np.array(M,int).reshape(-1,5).T; na=len(n)
+    def f(_,z):
+        E=np.exp(2*z[:na]); r=z[na:]; P,al,be=net.ab(E); de=-n+n*F/E; np.add.at(de,net.TR,c*al*r[:,None])
+        q=np.zeros(net.nt); np.add.at(q,M[0],(al[M[1],M[2]]-be[M[1]]/3)*r[M[3]]*r[M[4]])
+        return np.concatenate([de,c*(be+q)-r*(n*F/E)[net.TR].sum(1)])
+    return f
+def solve_F2(A,trios,n,F,c,net=None,steps=20):
+    """F2: energies and trio averages only; everything of four swirls set by what E and T already say.
+    0=n_a(F_a/E_a-1)+c sum alpha r ;  r_t sum_{i in t} n_iF_i/E_i = c(beta_t+sum_rings(alpha^s_i-beta_s/3) r_u r_v)"""
+    n=np.asarray(n,float);F=np.asarray(F,float);net=net or Net(A,trios); m=len(n)+net.nt
+    z=np.concatenate([np.log(F)/2,np.zeros(net.nt)]); cc=0.; dc=c/steps; h=1e-6; how='newton'
+    while cc<c*(1-1e-14):
+        c1=min(c,cc+dc); f=F2_rhs(net,n,F,c1); x=z.copy(); ok=False
+        for it in range(25):
+            R=f(0,x)
+            if not np.isfinite(R).all() or abs(x).max()>50: break
+            if abs(R).max()<1e-11: ok=True; break
+            J=np.array([(f(0,x+h*e)-f(0,x-h*e))/(2*h) for e in np.eye(m)]).T; d=np.linalg.solve(J,-R); x=x+d*min(1,.3/max(abs(d).max(),1e-300))
+        if ok: z=x; cc=c1; dc*=1.3
+        else:
+            dc/=2
+            if dc<c*1e-4: how='branch ends'; break
+    E=np.exp(2*z[:len(n)]); return E,z[len(n):]*np.sqrt(np.prod(E[net.TR],axis=1)),dict(ok=how=='newton',reached=cc/c)
+def solve(A,trios,n,F,c,form='F1'):
+    """energies, trio averages; raises if the branch from c=0 was lost (never returns a half-way state)"""
+    E,T,i=dict(F1=solve_F1,F2=solve_F2,F3=solve_F3)[form](A,trios,n,F,c)
+    if not i['ok']: raise RuntimeError('not solved, reached %.3f of c'%i['reached'])
+    return E,T

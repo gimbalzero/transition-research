@@ -1,0 +1,70 @@
+# Many rings. Ring signs from the c^4 algebra; exact answers by long random runs. Prints states only.
+import sys; from lib import *
+from functools import lru_cache
+NETS=[(6,2101),(6,2102),(6,2103),(6,2104),(7,2201),(7,2202)]
+def h4(trs,A,n,F,M,weak):
+    """c^4 part of sum_weak n E on one tetrahedron (six swirls), plain recursion on averages"""
+    @lru_cache(None)
+    def mo(m,o):
+        if o<0 or min(m)<0: return 0.
+        if sum(m)==0: return float(o==0)
+        s=0.
+        for a in range(6):
+            if not m[a]: continue
+            for t,T in enumerate(trs):
+                if a in T:
+                    k=list(m);k[a]-=1
+                    for b in T:
+                        if b!=a:k[b]+=1
+                    s+=m[a]*A[t][T.index(a)]*mo(tuple(k),o-1)
+            if m[a]>1: k=list(m);k[a]-=2;s+=n[a]*F[a]*m[a]*(m[a]-1)*mo(tuple(k),o)
+        return s/sum(x*y for x,y in zip(m,n))
+    return sum(n[a]*mo(tuple(2*(b==a) for b in range(6)),4) for a in range(6) if weak[a])
+def rings(P,trs,A,n,F,ed):
+    """R[q]: ring term of tetrahedron q in h, with the signs as built; inc[q]: its four trios"""
+    fa=list(itertools.combinations(range(P),3)); R=[];inc=[]
+    for q in itertools.combinations(range(P),4):
+        fs=[fa.index(f) for f in itertools.combinations(q,3)]; es=[ed.index(e) for e in itertools.combinations(q,2)]
+        t=[tuple(es.index(a) for a in trs[f]) for f in fs]; B=A[fs]; B2=B.copy(); B2[0]*=-1; w=F[es]<F.max()
+        R.append((h4(t,B,n[es],F[es],None,w)-h4(t,B2,n[es],F[es],None,w))/2); inc.append(fs)
+    return np.array(R),np.array(inc)
+def patterns(P,R,inc):
+    """all classes of trio signs: signs on the trios that avoid corner 0 are redundant given the ring signs. free = trios not holding corner 0"""
+    fa=list(itertools.combinations(range(P),3)); fr=[i for i,f in enumerate(fa) if 0 not in f]; K=len(fr); best=[]
+    N=1<<K; v=np.zeros(N)
+    idx=np.arange(N,dtype=np.int64)
+    for r,fs in zip(R,inc):
+        s=np.ones(N,np.int8)
+        for f in fs:
+            if f in fr: s*=(1-2*((idx>>fr.index(f))&1)).astype(np.int8)
+        v+=r*s
+    def sg(j): x=np.ones(len(fa)); x[[fr[b] for b in range(K) if j>>b&1]]=-1; return x
+    return sg(int(v.argmax())),sg(int(v.argmin())),v.std(),v.max(),v.min(),N
+def theta(E,T,trs,A,n,c,t0): return T[t0]/c/BB(trs,A,E)[t0]*n[list(trs[t0])].sum()
+def run(j):
+    P,seed=NETS[j]; fn='out/large_%d.json'%seed; trs,A,n,F,ed,m=big(P,seed); o=json.load(open(fn)) if os.path.exists(fn) else None
+    b=BB(trs,A,F); nt=np.array([n[list(T)].sum() for T in trs]); t0=int((abs(b)*abs(A).max(1)/nt).argmax()); c0=1/np.sqrt(abs(A).max()*abs(b).max()/n.mean()**2)
+    if o is None:
+        R,inc=rings(P,trs,A,n,F,ed); hi,lo,sd,mx,mn,N=patterns(P,R,inc)
+        o=dict(corners=P,seed=seed,trios=trs,A=A.tolist(),n=n.tolist(),F=F.tolist(),c0=float(c0),busiest=t0,classes=N,ring_terms=R.tolist(),ring_max=mx,ring_min=mn,signs=dict(built=np.ones(len(trs)).tolist(),loud=hi.tolist(),quiet=lo.tolist()),res={}); json.dump(o,open(fn,'w'))
+    for g in ('0.500','0.333'):
+        q=o['res'].setdefault(g,dict(runs=[])); Xs={k:A*np.array(s)[:,None] for k,s in o['signs'].items()}
+        if 'c' not in q: # first crossing, short runs, mean theta of the three patterns
+            c=.2*c0 if g=='0.500' else o['res']['0.500']['c']; H=[]
+            for it in range(40):
+                th=[];
+                for x in Xs.values(): E,T,_=mc(trs,x,n,F,c,.03,2e5,50,11+it); th.append(theta(E.mean(0),T.mean(0),trs,x,n,c,t0))
+                th=float(np.mean(th)); H.append((c,th)); 
+                if th<float(g): break
+                c*=1.15
+            (c1,a),(c2,b_)=H[-2:] if len(H)>1 else (H[0],H[0]); q['c']=float(np.exp(np.interp(-np.log(float(g)),[-np.log(a),-np.log(b_)],[np.log(c1),np.log(c2)]))); json.dump(o,open(fn,'w'))
+        for dt,tm in ((.02,5e6),(.04,5e6)):
+            for k,x in Xs.items():
+                if any(z['pattern']==k and z['dt']==dt for z in q['runs']): continue
+                E,T,Q=mc(trs,x,n,F,q['c'],dt,tm,200,seed+int(dt*100)); h,sp,u=hbest(E,T,trs,x,n,F,q['c'],None if 'u_'+k not in q else np.array(q['u_'+k])); q['u_'+k]=list(map(float,u))
+                q['runs'].append(dict(pattern=k,dt=dt,time=tm,E=E.mean(0).tolist(),sE=(E.std(0)/200**.5).tolist(),T=T.mean(0).tolist(),sT=(T.std(0)/200**.5).tolist(),h=float(h.mean()),sh=float(h.std()/200**.5),h_batches=h.tolist(),routes=sp,theta=float(theta(E.mean(0),T.mean(0),trs,x,n,q['c'],t0))))
+                json.dump(o,open(fn+'.tmp','w')); os.replace(fn+'.tmp',fn)
+        z={(r['pattern'],r['dt']):r for r in q['runs']}; th=np.mean([z[k,.02]['theta'] for k in Xs])
+        print(P,seed,g,'theta within %.3f of target'%abs(th-float(g)),'rel error h %.0e'%max(r['sh']/r['h'] for r in q['runs']),'two steps apart by %.1f sigma, %.0e in ln h'%(max(abs(z[k,.02]['h']-z[k,.04]['h'])/np.hypot(z[k,.02]['sh'],z[k,.04]['sh']) for k in Xs),max(abs(np.log(z[k,.02]['h']/z[k,.04]['h'])) for k in Xs)),'routes %.1f'%max(r['routes'] for r in q['runs']),flush=True)
+if __name__=='__main__':
+    for j in map(int,sys.argv[1:]): run(j)

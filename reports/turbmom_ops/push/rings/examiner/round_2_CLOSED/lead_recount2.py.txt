@@ -1,0 +1,36 @@
+# lead's own recount from the stored exact answers and the author's script
+import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+import json,sys,inspect,numpy as np
+from multiprocessing import Pool
+sys.path.insert(0,'../cordula.yY2gsS'); sys.path.insert(0,'../cordula.yY2gsS/ex')
+import forms as Q, forms2 as Q2
+X=json.load(open('../drusilla.mw4pYw/r2/exact_answers2.json')); import net as N
+TR=N.TR
+def job(a):
+    s,g,f=a; o=X['six'][s]; r=o['res'][g]
+    if r.get('status')!='settled' or r['exchange_share']<.05: return None
+    n=np.array(o['n']);F=np.array(o['F']);w=F<1; h=[]
+    for tw in (0,1):
+        A=np.array(o['A'],float)
+        if tw: A[o['flipped_trio']]*=-1
+        E,T=(Q2.solve(A,TR,n,F,r['c']) if f=='F4' else Q.solve(A,TR,n,F,r['c'],form=f)); h.append((n*(E-F))[w].sum())
+    e=np.log(np.array(h)/r['h']); d=r['d']; df=np.log(h[0]/h[1])
+    return s,g,f,abs(e).max(),e.mean(),d,df,r['counted']
+if __name__=='__main__':
+    J=[(s,g,f) for f in('F1','F3','F4') for g in('0.500','0.333') for s in X['six']]
+    R=[r for r in Pool(4).map(job,J,chunksize=4) if r]
+    for f in('F1','F3','F4'):
+        for g in('0.500','0.333'):
+            q=[r for r in R if r[1]==g and r[2]==f]; W=np.array([r[3] for r in q]); c=[r for r in q if r[7]]
+            for sg in (1,-1): print(f,g,len(q),'W med %.3f p90 %.3f'%(np.median(W),np.quantile(W,.9)),'M med %.3f'%np.median([r[4] for r in q]),'sign(%+d) %d/%d'%(sg,sum(r[5]*r[6]*sg>0 for r in c),len(c)),'err>=d %d err<=d/2 %d'%(sum(abs(sg*r[6]-r[5])>=abs(r[5]) for r in c),sum(abs(sg*r[6]-r[5])<=abs(r[5])/2 for r in c)))
+    # larger nets
+    for s,o in X['large'].items():
+        n=np.array(o['n']);F=np.array(o['F']);w=F<1;tr=[tuple(t) for t in o['trios']]
+        for g,q in o['res'].items():
+            for f in('F3','F4'):
+                e=[]
+                for k,sg in o['signs'].items():
+                    A=np.array(o['A'],float)*np.array(sg)[:,None]
+                    E,T=Q2.solve(A,tr,n,F,q['c']) if f=='F4' else Q.solve(A,tr,n,F,q['c'],form=f)
+                    e.append(np.log((n*(E-F))[w].sum()/q['patterns'][k]['h']))
+                print('large',s,g,f,'W %.4f'%np.abs(e).max(),flush=True)

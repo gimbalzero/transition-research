@@ -1,0 +1,4 @@
+pooled F3 0.500 111 nets, W median 0.0284 90% 0.1045 {'n': 61, 'sign': 59, 'half': 41, 'worse': 4, 'up': 28, 'dn': 28, 'up_less': 27, 'dn_less': 27}
+pooled F3 0.333 110 nets, W median 0.0433 90% 0.1262 {'n': 73, 'sign': 70, 'half': 41, 'worse': 4, 'up': 39, 'dn': 39, 'up_less': 33, 'dn_less': 32}
+pooled F1 0.500 111 nets, W median 0.2411 90% 0.4515 {'n': 61, 'sign': 59, 'half': 23, 'worse': 20, 'up': 0, 'dn': 0, 'up_less': 0, 'dn_less': 0}
+pooled F1 0.333 110 nets, W median 0.3644 90% 0.6095 {'n': 73, 'sign': 68, 'half': 32, 'worse': 27, 'up': 0, 'dn': 0, 'up_less': 0, 'dn_less': 0}

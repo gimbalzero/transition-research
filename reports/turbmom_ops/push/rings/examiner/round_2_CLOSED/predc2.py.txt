@@ -1,0 +1,15 @@
+# where does F4 go at strong pushing? to equal energies, or to the rest state 1/(p+q m) that keeps energy and helicity balance?
+from setup import *; from f4 import steady4; from rest import netm; from scipy.optimize import fsolve
+q=[]
+for s in range(2061,2121,2):
+    As,n,F,o=six(s); m=netm(s); eq=(n*F).sum()/n.sum()
+    g=lambda u:[(n/(u[0]+u[1]*m)).sum()/(n*F).sum()-1,(n*m/(u[0]+u[1]*m)).sum()/(n*F).sum()-(n*m*F).sum()/(n*F).sum()]
+    best=None
+    for t in np.linspace(-.95,.95,39):
+        u=[1/eq/(1+0*t),t/eq/abs(m).max()]; x,_,ok,_=fsolve(g,u,full_output=True)
+        if ok==1 and (x[0]+x[1]*m>0).all(): best=1/(x[0]+x[1]*m); break
+    if best is None: q.append([np.nan]*6); continue
+    r=[]
+    for k in (10,100,1000): E=steady4(As[0],TR,n,F,k*o['c0'])[0]; r+= [abs(E/best-1).max()]
+    r+=[abs(E/eq-1).max(),abs((n*m*(E-F)).sum()/(n*F).sum()),float((n*(E-F))[F<1].sum()/(n*(best-F))[F<1].sum())]; q.append(r)
+q=np.array(q); print('rest state with both balances found on',np.isfinite(q[:,0]).sum(),'of',len(q)); print('median distance to it at 10,100,1000 scales',np.nanmedian(q[:,:3],0).round(4),'; to equal energies at 1000',np.nanmedian(q[:,3]).round(3),'; helicity balance off by at most %.0e'%np.nanmax(q[:,4]),'h over that end, 1000: median %.3f'%np.nanmedian(q[:,5])); z=np.log10(q[:,2]/q[:,1]); print('power 100 to 1000 median %.3f, 10-90%%'%np.nanmedian(z),np.nanquantile(z,[.1,.9]).round(2))

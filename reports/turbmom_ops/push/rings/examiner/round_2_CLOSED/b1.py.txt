@@ -1,0 +1,99 @@
+# section 3: search for impossible averages, in time. usage: b1.py form
+import sys,warnings; from fl import *; from net import net,TR,Bt; from lib import big; from multiprocessing import Pool; from scipy.integrate import solve_ivp; from scipy.optimize import minimize
+warnings.filterwarnings('ignore')
+def case(i,large=False):
+    """net, pushing, feeding, loss and a start made of averages over K real draws"""
+    r=np.random.default_rng(90000+i+(10**6 if large else 0))
+    if large: trs,A,n,F,ed,m=big(6,5000+i%20)
+    else: A,n,F=net(5000+i); trs=TR
+    M=len(n); k=n**1.5; n0=n.copy(); b=abs(np.array([sum(A[t,q]*F[T[(q+1)%3]]*F[T[(q+2)%3]] for q in range(3)) for t,T in enumerate(trs)])); c0=1/np.sqrt(abs(A).max()*b.max()/n.mean()**2)
+    z=r.integers(3); n=[n,k**2,n][z].copy()
+    if z==2: n[r.integers(M)]*=.01
+    A=A*r.choice([-1,1],len(trs))[:,None]; F=np.full(M,[1,.1,1e-3,0.][r.integers(4)]); F[r.integers(M)]=1.
+    c=c0*np.exp(r.uniform(np.log(.3),np.log(100))); K=[2,3,5,20][r.integers(4)]; x=r.standard_normal((K,M))*np.where(F>0,np.sqrt(np.maximum(F,1e-3)),.3)
+    if r.random()<1/3: x[:,r.integers(M)]=0
+    E=(x**2).mean(0); a=int(np.argmin(np.where(E>0,E,9)))
+    if r.random()<.5: # trio averages that drain the weakest swirl: turn one partner, draw by draw
+        for t,T in enumerate(trs):
+            if a in T: q=list(T).index(a); s=np.sign(x[:,list(T)].prod(1)*A[t,q]); x[:,T[(q+1)%3]]*=np.where(s>0,-1,1)
+    return A,trs,n,F,c,(x**2).mean(0),np.array([x[:,list(T)].prod(1).mean() for T in trs])
+def fourth(N):
+    """smallest margin among: <x_j²x_k²> >= 0 ; T² <= E_i<x_j²x_k²> ; Q² <= product of two such averages. scaled by energies. uses r,z left by the last T() call"""
+    d={k:i for i,k in enumerate(N.K)}; q=lambda j,k:1+2*N.z[d[(min(j,k),min(j,k),max(j,k),max(j,k))]] if (min(j,k),min(j,k),max(j,k),max(j,k)) in d else 1.
+    m=[1.,1.,1.]
+    for i,k in enumerate(N.K):
+        c=sorted(set(k))
+        if len(c)==2: m[0]=min(m[0],1+2*N.z[i])
+        elif len(c)==4:
+            for a,b in (((0,1),(2,3)),((0,2),(1,3)),((0,3),(1,2))): m[2]=min(m[2],q(c[a[0]],c[a[1]])*q(c[b[0]],c[b[1]])-N.z[i]**2)
+        elif len(c)==3: j=[x for x in c if k.count(x)==2][0]; o=[x for x in c if x!=j]; m[2]=min(m[2],q(j,o[0])*q(j,o[1])-2*N.z[i]**2)
+    for t,T in enumerate(N.tr):
+        for a,b in ((0,1),(0,2),(1,2)): m[1]=min(m[1],q(int(T[a]),int(T[b]))-N.r[t]**2)
+    return m
+def go(form,A,trs,n,F,c,E,T,tol=1e-8,full=False):
+    N=Net(A,trs,n,F); M=N.m; te=8/(n.min() if (F>0).all() else np.median(n)); E0=np.maximum(E,1e-12); o=dict(status='ok'); tot=max(E.sum(),F.sum())
+    if form=='ogura':
+        n3=n[N.tr].sum(1); tr=N.tr; B=lambda E:(N.A*np.stack([E[tr[:,1]]*E[tr[:,2]],E[tr[:,0]]*E[tr[:,2]],E[tr[:,0]]*E[tr[:,1]]],1)).sum(1)
+        f=lambda t,y:np.r_[-2*n*(y[:M]-F)+2*c*N.Gm@y[M:],-n3*y[M:]+c*B(y[:M])]; y0=np.r_[E,T]; ev=lambda t,y:y[:M].min()+1e-3*tot; ev.terminal=True
+    elif form=='F2': f=lambda t,y:N.F2(y,c); y0=np.r_[np.log(E0)/2,T/np.sqrt(N.P(E0))]; ev=lambda t,y:1e9-abs(y[M:]).max(); ev.terminal=True
+    else: f=lambda t,y:2*n*(F*np.exp(-y)-1)+2*c*np.exp(-y)*(N.Gm@N.T(np.exp(y),c,form)); y0=np.log(E0); ev=lambda t,y:y.min()+400; ev.terminal=True
+    cnt=[0,1e9]; f0=f
+    class Budget(Exception): pass
+    def f(t,y):
+        cnt[0]+=1
+        if cnt[0]>40000: raise Budget
+        return f0(t,y)
+    try: s=solve_ivp(f,(0,te),y0,method='LSODA',rtol=tol,atol=tol*(1e-2 if form=='ogura' else 1),events=ev)
+    except Budget: return dict(status='budget',Emin=0.,ratio=9.,steady=False,floor=None,t=0.,fourth=None)
+    f=f0
+    Y=s.y; Ex=Y[:M] if form=='ogura' else np.exp((2 if form=='F2' else 1)*Y[:M]); o['t']=float(s.t[-1]/te)
+    if not np.isfinite(Y).all() or s.status<0: o['status']='stopped'
+    fl=np.where(F>0,F*n/n.sum(),0); o['Emin']=float(Ex.min()/tot); low=np.minimum(E0,fl) if (F>0).all() else E0*1e-3; o['ratio']=float((Ex/low[:,None]).min()) if (F>0).all() else 9.
+    if form in('F1','F3'):
+        m=[]; 
+        for y in Y.T[::max(1,Y.shape[1]//60)]: 
+            if np.isfinite(N.T(np.exp(y),c,form)).all(): m.append(fourth(N))
+            else: o['status']='no clock'
+        o['fourth']=np.min(m,0).tolist() if m else None; o['fourth_end']=m[-1] if m else None
+    e=Ex[:,-1]; o['steady']=bool(o['t']>.999 and abs(f(0,Y[:,-1])).max()<1e-5); o['floor']=float((n*(1-np.divide(F,e,out=np.zeros(M),where=F>0))).sum()/n.sum()) if o['steady'] else None
+    return (o,s) if full else o
+def bad(o,form):
+    v=[]
+    if o['Emin']<-1e-8: v.append('negative energy')
+    if o.get('fourth') is not None:
+        for q,w in zip(o['fourth'],('negative <x²y²>','T² too large','four-swirl average too large')):
+            if q<-1e-8: v.append(w)
+    if o['floor'] is not None and o['floor']<-1e-6: v.append('floor')
+    if o['status'] not in('ok','budget'): v.append(o['status'])
+    if form=='F2' and o['status']=='ok' and o['t']<.999: v.append('runs away')
+    return v
+def one(a): form,i,lg=a; return i,lg,go(form,*case(i,lg))
+def walk(a):
+    """downhill from case i on objective k: 0 energy, 1..3 fourth averages"""
+    form,i,lg,k=a; A,trs,n,F,c,E,T=case(i,lg); M=len(n); nt=len(trs); u0=np.r_[0,np.zeros(M),np.zeros(M),np.zeros(2*nt)]; best=[9e9,None]
+    def ob(u):
+        Am=A.copy(); Am[:,:2]*=np.exp(np.clip(u[1+2*M:].reshape(nt,2),-1,1)); Am[:,2]=-Am[:,0]-Am[:,1]; q=np.exp(np.clip(u[:1+2*M],-4,4)); cc=min(c*q[0],100*c+1)
+        o=go(form,Am,trs,n,F*q[1:1+M],cc,E*q[1+M:],T*np.sqrt(np.prod(q[1+M:][np.array(trs)],axis=1)),tol=1e-7); v=(o['ratio'] if k==0 else (o['fourth'][k-1] if o.get('fourth') else 9.))
+        if o['status']!='ok': return 9.
+        if v<best[0]: best[:]=[v,(Am,trs,n,F*q[1:1+M],cc,E*q[1+M:],T*np.sqrt(np.prod(q[1+M:][np.array(trs)],axis=1)))]
+        return v
+    minimize(ob,u0,method='Nelder-Mead',options=dict(maxfev=250,initial_simplex=np.vstack([u0,u0+.4*np.eye(len(u0))])))
+    if best[1] is None: return i,k,None
+    return i,k,go(form,*best[1],tol=1e-10)
+if __name__=='__main__':
+    form=sys.argv[1]; nn=int(sys.argv[2]) if len(sys.argv)>2 else 2000
+    with Pool(int(os.environ.get('NP','4'))) as p:
+        R=list(p.imap_unordered(one,[(form,i,False) for i in range(nn)]+[(form,i,True) for i in range(nn//10)],chunksize=8)); json.dump(R,open('res/b1_%s.json'%form,'w'))
+        V={}
+        for i,lg,o in R:
+            for v in bad(o,form): V.setdefault(v,[]).append((i,lg))
+        print(form,'tries',len(R),'steady',sum(o['steady'] for *_,o in R),'smallest E/total %.1e'%min(o['Emin'] for *_,o in R),'smallest E over its floor or start %.2e'%min(o['ratio'] for *_,o in R),'worst floor',min(o['floor'] for *_,o in R if o['floor'] is not None),'not finished (40000 calls)',sum(o['status']=='budget' for *_,o in R),'violations',{k:(len(v),v[:4]) for k,v in V.items()},flush=True)
+        if form in('F1','F3'): print('  worst fourth margins',np.min([o['fourth'] for *_,o in R if o.get('fourth')],0),flush=True)
+        # keep a check with step and tolerance cut
+        for k,v in V.items():
+            q=[go(form,*case(*x),tol=1e-10) for x in v[:5]]; print('  ',k,'again at tighter tolerance:',[bad(o,form) for o in q],flush=True)
+        S=[x for x in R if x[2]['status']=='ok' and not x[1]]; J=[(form,i,lg,0) for i,lg,o in sorted(S,key=lambda x:x[2]['ratio'])[:20 if form not in('F1','F3') else 8]]
+        if form in('F1','F3'):
+            for k in (1,2,3): J+=[(form,i,lg,k) for i,lg,o in sorted(S,key=lambda x:x[2]['fourth'][k-1])[:4]]
+        if form!='ogura':
+            w=list(p.imap_unordered(walk,J)); json.dump(w,open('res/b1walk_%s.json'%form,'w')); print('  walks',len(w),'violations',[(i,k,bad(o,form)) for i,k,o in w if o and bad(o,form)],'lowest ratio %.2e'%min(o['ratio'] for i,k,o in w if o),flush=True)

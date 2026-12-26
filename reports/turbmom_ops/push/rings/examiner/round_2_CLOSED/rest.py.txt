@@ -1,0 +1,71 @@
+# lines B2,C1,C2,D1,F1(b,c) for a list of forms. 'short': fixed memory, feeding of trio 0 10% too small; 'nofeed': return feeding dropped (C1 control)
+import sys; from fl import *; from setup import *; from multiprocessing import Pool; from carry import cnet; from f4 import Net4 as Net, steady4
+def netm(seed):
+    r=np.random.default_rng(seed); ed=list(itertools.combinations(range(4),2))
+    while True:
+        p=np.vstack([np.zeros(3),r.uniform(-1,1,(3,3))]); k=np.array([np.linalg.norm(p[a]-p[b]) for a,b in ed])
+        if k.max()/k.min()<=2: break
+    return k*r.choice([-1,1],6)
+def gains(N,E,c,form,r=None):
+    """trio by trio, three gains each"""
+    if form=='F2':
+        out=np.zeros((N.nt,3)); y=np.log(E)/2; b=N.F2(np.r_[y,np.zeros(N.nt)],c)[:N.m]
+        for t in range(N.nt): q=np.zeros(N.nt); q[t]=r[t]; d=2*E*(N.F2(np.r_[y,q],c)[:N.m]-b); out[t]=d[N.tr[t]]
+        return out
+    if form=='F4':
+        out=np.zeros((N.nt,3)); y=np.log(E)/2; b=N.rhs(np.r_[y,np.zeros(N.nt)],c)[:N.m]
+        for t in range(N.nt): q=np.zeros(N.nt); q[t]=r[t]; d=2*E*(N.rhs(np.r_[y,q],c)[:N.m]-b); out[t]=d[N.tr[t]]
+        return out
+    if form in('short','nofeed'):
+        T=N.T(E,c,'fixed'); g=2*c*N.A*T[:,None]; e=E[N.tr]; fd=2*c*c*N.A**2*np.stack([e[:,1]*e[:,2],e[:,0]*e[:,2],e[:,0]*e[:,1]],1)/N.n[N.tr].sum(1)[:,None]
+        if form=='short': g[0]-=.1*fd[0]
+        else: g-=fd
+        return g
+    return 2*c*N.A*N.T(E,c,form)[:,None]
+def st(N,c,form):
+    if form=='F4': return steady4(N.A,N.tr,N.n,N.F,c)
+    if form!='short': return steady(N,c,form)
+    def f(y,q): E=np.exp(y); g=np.zeros(N.m); np.add.at(g,N.tr,gains(N,E,q,'short')/2); return (N.n*(E-N.F)-g)/(N.n*E)
+    y=newton(f,np.log(N.F),c); return None if y is None else (np.exp(y),N.T(np.exp(y),c,'fixed'))
+def job(a):
+    line,form,i=a
+    if line=='C1':
+        r=np.random.default_rng(700+i); As,n,F,o=six(2061+i%60); N=Net(As[i%2],TR,n,F); E=np.exp(r.normal(0,1.5,6)); g=gains(N,E,o['c0']*np.exp(r.uniform(-1,3)),form,r.normal(0,.5,4)); return line,form,float((abs(g.sum(1))/abs(g).max()).max())
+    if line=='C2':
+        s=2061+i; m=netm(s); r=np.random.default_rng(800+i); q=r.choice([-1,1])*r.uniform(.3,.8)/abs(m).max(); As,n,_,o=six(s); w=0;fl=1
+        for A in As:
+            assert abs(A@np.ones(3)).max()<1e-12 and max(abs((A[t]*m[list(T)]).sum()) for t,T in enumerate(TR))<1e-12
+            for g in (1,3,10):
+                N=Net(A,TR,n,1/(1+q*m)); x=st(N,g*o['c0'],form)
+                if x is None: return line,form,(np.inf,-1)
+                w=max(w,abs(x[0]/N.F-1).max(),abs(x[1]/np.sqrt(N.P(N.F))).max()); fl=min(fl,float((n*(1-N.F/x[0])).sum()/n.sum()))
+        return line,form,(float(w),fl)
+    if line=='D1':
+        s,sg,rate,nU=i; o=X['complex'][str(s)]; A,n,F,kap,build=cnet(s); A=A if sg==0 else flip(A,o['busiest']); trs,B=build(A); c=o['c']; k=len(trs)-6
+        N0=Net(B[:k],trs[:k],np.r_[n,n],np.r_[F,F]); x0=st(N0,c,form); FU=(rate*n.mean()/(c*np.sqrt((kap**2).mean())))**2
+        N=Net(B,trs,np.r_[n,n,nU*n.mean()],np.r_[F,F,FU]); x=st(N,c,form)
+        if x is None or x0 is None: return line,form,(s,sg,rate,nU,None,None,None)
+        h0,h=hh(N0,x0[0]),float((np.r_[n,n]*(x[0][:12]-np.r_[F,F]))[np.r_[F,F]<1].sum()); big=abs(x0[1])>1e-3*abs(x0[1]).max()
+        return line,form,(s,sg,rate,nU,abs(np.log(h/h0)) if h>0 else np.inf,float(abs(x[0][:12]/x0[0]-1).max()),float(abs(x[1][:k][big]/x0[1][big]-1).max()),float(FU))
+    if line=='F1b':
+        s=2061+i; As,n,F,o=six(s); r=np.random.default_rng(900+i); A=As[0]; c=o['res']['0.500']['c']; w=[]; x=st(Net(A,TR,n,F),c,form); E,T=x
+        y=st(Net(A,TR,7*n,F),7*c,form); w.append(max(abs(y[0]/E-1).max(),abs(y[1]-T).max())); y=st(Net(A,TR,n,49*F),c/7,form); w.append(max(abs(y[0]/49/E-1).max(),abs(y[1]/343-T).max()))
+        p=r.permutation(6); inv=np.argsort(p); q=r.permutation(4); sg=r.choice([-1,1],6); tr2=[]; A2=[]; sT=[]
+        for t in q: z=r.permutation(3); T_=np.array(TR[t])[z]; e=sg[T_].prod(); tr2.append(tuple(int(v) for v in inv[T_])); A2.append(A[t][z]*e); sT.append(e)
+        y=st(Net(np.array(A2),tr2,n[p],F[p]),c,form); w.append(max(abs(y[0]/E[p]-1).max(),abs(y[1]*np.array(sT)-T[q]).max()))
+        # origin: cosine and sine parts of one wave must come out alike, and the four real trios of a face as (1,1,1,-1)
+        if i<5: oc=X['complex'][str(2306+i)]; A,n,F,kap,build=cnet(2306+i); trs,B=build(A); x=st(Net(B[:16],trs[:16],np.r_[n,n],np.r_[F,F]),oc['c'],form); Q=x[1].reshape(4,4)*[1,1,1,-1]; w.append(max(abs(x[0][:6]/x[0][6:]-1).max(),abs(Q-Q[:,:1]).max()))
+        return line,form,w
+if __name__=='__main__':
+    out={}; fn='res/rest_%s.json'%sys.argv[1]; forms=sys.argv[2].split(','); lines=sys.argv[3].split(',')
+    J=[(l,f,i) for l in lines for f in forms for i in ({'C1':range(200),'C2':range(20),'F1b':range(20)}.get(l) or [(s,g,r,u) for s in range(2306,2311) for g in (0,1) for r in (1,10,30) for u in (.01,1)])]
+    with Pool(4) as p:
+        for l,f,v in p.imap(job,J,chunksize=2): out.setdefault(l+'|'+f,[]).append(v)
+    json.dump(out,open(fn,'w'))
+    for k,v in out.items():
+        l=k.split('|')[0]
+        if l=='C1': print(k,'largest sum over largest gain %.1e'%max(v))
+        if l=='C2': print(k,'largest shift from rest %.1e; lowest floor sum %.1e'%(max(x[0] for x in v),min(x[1] for x in v)))
+        if l=='F1b': print(k,'speed-up x7 %.0e, size x7 %.0e, relabel and sign %.0e, origin %.0e'%(*[max(x[j] for x in v) for j in range(3)],max(x[3] for x in v if len(x)>3)))
+        if l=='D1':
+            for r in (1,10,30): q=[x for x in v if x[2]==r]; ok=[x for x in q if x[4] is not None]; print(k,'turning',r,'solved %d of %d'%(len(ok),len(q)),'largest change of h %.3g E %.3g T %.3g'%tuple(max(x[j] for x in ok) for j in (4,5,6)) if ok else '')
