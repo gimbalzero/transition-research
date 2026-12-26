@@ -17,7 +17,7 @@ Plane channel, smooth walls, Re_tau 150 (asked of `tools/b1d_row_guard.py` befor
 | W | see condition 4 below | 28 | even, 0.02 | A1's settled state |
 | R | Re_tau 80 and 40 as A1 (asked of the guard) | 28 | 1.15 | A1's end state |
 
-Starts, both made up and fixed now: profile 16(1 - y^8) (scaled with Re_tau^0 for all runs); R = the linear response to smooth stirring in all waves with a loss of 5; energy 6 (strong) and 1 (weak-but-finite). A weak start may fall back to laminar flow without counting: laminar flow is stable here.
+Starts, both made up and fixed now: profile 16(1 - y^8) (scaled with Re_tau^0 for all runs); R = the linear response to smooth stirring in all waves with a loss of 5 (of the amplitude, 10 of the energy: `definitions.md`, Q8); energy 6 (strong) and 1 (weak-but-finite). A weak start may fall back to laminar flow without counting: laminar flow is stable here.
 
 *(condition 1)* Ages: first 0.01, ratio 1.15, last 1.5; A3: first 0.005, ratio 1.07, last 3. Pseudo step at most 0.05; half of it where 'half step' is asked. Stirring: in each block and wave exp(-e/e5) in the motions of the viscous operator, e its eigenvalues, e5 the fifth smallest, the same strength in all waves. Energy: `Channel.total(R)`. The plane-average swirl (0,0) is left out, a choice in a finite box. The search loop, the starts, W and the program that gives the word are committed, with the log of C1 to C9 and a stop-and-resume shown bit-identical, before A1 starts; their numbers are those of this page.
 
