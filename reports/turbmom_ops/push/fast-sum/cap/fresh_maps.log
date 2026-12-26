@@ -1,0 +1,8 @@
+flow, seed 101, border 1e-06: 128 maps, 16-37 motions, cut 1-18 | solver says certified 128, own certificate 128 (worst miss 9.8e-04 of the border) | control, two steps: certified 0
+   ms: median 10.9, mean 14.3, worst 57; same 128 maps old 123, new 14.3 = 8.6 times; old certified 128; there survivors' energy differs by at most 9.6e-07, M R by 2.2e-05
+flow, seed 102, border 1e-06: 128 maps, 15-32 motions, cut 1-18 | solver says certified 128, own certificate 128 (worst miss 9.8e-04 of the border) | control, two steps: certified 0
+   ms: median 11.0, mean 14.0, worst 47; same 128 maps old 99, new 14.0 = 7.0 times; old certified 128; there survivors' energy differs by at most 7.7e-07, M R by 2.7e-06
+flow, seed 103, border 1e-08: 127 maps, 20-38 motions, cut 1-19 | solver says certified 127, own certificate 127 (worst miss 9.2e-04 of the border) | control, two steps: certified 0
+   ms: median 22.5, mean 28.8, worst 117; same 52 maps old 1108, new 28.1 = 39.4 times; old certified 34; there survivors' energy differs by at most 6.5e-10, M R by 1.3e-08
+random, seed 104, border 1e-06: 60 maps, 18-33 motions, cut 3-22 | solver says certified 60, own certificate 60 (worst miss 9.0e-04 of the border) | control, two steps: certified 0
+   ms: median 23.1, mean 33.5, worst 148; same 60 maps old 310, new 33.5 = 9.2 times; old certified 55; there survivors' energy differs by at most 4.4e-09, M R by 7.3e-08
