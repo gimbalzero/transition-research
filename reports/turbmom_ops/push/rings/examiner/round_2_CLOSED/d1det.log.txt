@@ -1,0 +1,6 @@
+turning 0.01 E moves at most 2.9e-04; T: worst relative 2.5e-02 on a trio average that is 3.0e-03 of the largest (net 2309); worst change over the largest T 4.2e-04 counting even smaller ones 2.5e-02
+turning 0.1 E moves at most 2.9e-04; T: worst relative 2.5e-02 on a trio average that is 3.0e-03 of the largest (net 2309); worst change over the largest T 4.2e-04 counting even smaller ones 2.5e-02
+turning 1 E moves at most 3.0e-04; T: worst relative 3.4e-02 on a trio average that is 3.0e-03 of the largest (net 2309); worst change over the largest T 4.2e-04 counting even smaller ones 3.4e-02
+turning 10 E moves at most 1.1e-04; T: worst relative 2.7e-02 on a trio average that is 3.0e-03 of the largest (net 2309); worst change over the largest T 1.9e-04 counting even smaller ones 2.7e-02
+turning 30 E moves at most 1.1e-04; T: worst relative 1.1e-02 on a trio average that is 3.0e-03 of the largest (net 2309); worst change over the largest T 1.9e-04 counting even smaller ones 1.1e-02
+author script, net 2309 E 7.5e-05 T 3.4e-02

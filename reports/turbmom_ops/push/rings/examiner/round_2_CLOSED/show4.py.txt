@@ -1,0 +1,28 @@
+from tab import *; R=load('squares','dia','forms4'); show(R,[m for m in ('F4','F3','F1') if 'six|2061|0.500|'+m in R]); b,bn=bars(R)
+for m in ('F1','F3','F4'):
+    q=[]
+    for s in range(2061,2121):
+        o=X['six'][str(s)]; v=[]
+        for g in ('0.02','0.01'): r=R['six|%d|%s|%s'%(s,g,m)]; v.append(np.log(r['+']['h']/r['-']['h'])/(float(g)*o['c0'])**2)
+        q.append((4*v[1]-v[0])/3/X['weak'][str(s)]['d_over_c2'])
+    q=np.array(q); print('A0',m,'%.4f to %.4f'%(q.min(),q.max()))
+for m in ('F1','F3','F4'):
+    for g in G:
+        r=score(m,getter(R,m))[g]; c=r[r[:,1]==1]; print(m,g,'counted',len(c),'sign right',int((np.sign(c[:,2])==np.sign(c[:,3])).sum()),'err<=d/2',int((abs(c[:,3]-c[:,2])<=abs(c[:,2])/2).sum()),'err>=d',int((abs(c[:,3]-c[:,2])>=abs(c[:,2])).sum()),'| settled',len(r),'W<d/2',int((r[:,4]<abs(r[:,2])/2).sum()),'W>=bar',int((r[:,4]>=b[g][:,4]).sum()),'worse both',int(((abs(r[:,5:7])>abs(b[g][:,5:7])).all(1)).sum()),'mean err',round(float(np.mean(r[:,5:7])),4),'below cut3 %d cut4 %d'%tuple((r[:,4]<score(k,getter(R,k))[g][:,4]).sum() for k in ('cut3','cut4')))
+for w,m in (('F3up','F3'),('F3dn','F3'),('F4up','F4'),('F4dn','F4'),('F4w6','F4'),('F4w4','F4')):
+    for g in G:
+        a=[]
+        for s in range(2061,2121):
+            o=X['six'][str(s)]['res'][g]
+            if o.get('counted'): x,y=getter(R,m)(s,g),getter(R,w)(s,g); v=np.log(np.array(y)/x) if x and y else np.array([9.,9.]); a.append((abs(v).max(),abs(v).min(),abs(v.mean()),abs(o['d'])/2,v.mean()))
+        a=np.array(a); print('choice',w,g,'moved by over d/2: more moved twin %d, less moved %d, mean %d of %d; median ln h %+.4f'%(*((a[:,j]>a[:,3]).sum() for j in range(3)),len(a),np.median(a[:,4])))
+for g in G:
+    h={m:{s:getter(R,m)(s,g) for s in range(2061,2121)} for m in ('F1','F3','F4')}; S=[s for s in h['F4'] if all(h[m][s] for m in h)]; q=np.array([[np.mean(np.log(h[m][s])) for m in ('F1','F3','F4')] for s in S]); print('prediction a',g,len(S),'nets: median ln F3/F1 %+.4f, F4/F3 %+.4f; F4 above F3 on %d, F3 above F1 on %d'%(np.median(q[:,1]-q[:,0]),np.median(q[:,2]-q[:,1]),(q[:,2]>q[:,1]).sum(),(q[:,1]>q[:,0]).sum()),'medians of h',np.round(np.exp(np.median(q,0)),4))
+    r3,r4=score('F3',getter(R,'F3'))[g],score('F4',getter(R,'F4'))[g]; print('   F4 closer than F3 on %d of %d'%((r4[:,4]<r3[:,4]).sum(),len(r3)))
+w=9
+for k,r in R.items():
+    kind,s,g,m=k.split('|')
+    if m=='F4' and r:
+        o=X['six' if kind=='six' else 'large'][s]; n=np.array(o['n']); 
+        for v in r.values(): w=min(w,float((n*(1-np.array(o['F'])/np.array(v['E']))).sum()/n.sum()))
+print('B2 F4 lowest',w)

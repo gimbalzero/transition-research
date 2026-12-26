@@ -1,0 +1,22 @@
+import glob; from lib import *
+L=lambda f:json.load(open(f)); out=dict(note='round 2 exact answers; closed to whoever grows a form',six={},large={},complex={},hard={},weak=L('out/weak.json')); fl=[]; cnt={g:{} for g in ('0.500','0.333')}
+for s in range(2061,2121):
+    o=L('out/six_%d.json'%s); out['six'][str(s)]=o
+    for g,q in o['res'].items():
+        c=cnt[g]; c[q['status']]=c.get(q['status'],0)+1
+        if q['status']=='settled': c['exchange']=c.get('exchange',0)+(q['exchange_share']>=.05); c['counted']=c.get('counted',0)+q['counted']; fl.append(q['floor'])
+print('six',cnt); ne={'0.500':0,'0.333':0}
+for f in sorted(glob.glob('out/large_*.json')):
+    o=L(f); n=np.array(o['n']);F=np.array(o['F']); z={k:o[k] for k in ('corners','seed','trios','A','n','F','c0','busiest','signs','ring_terms')}; z['res']={}
+    for g,q in o['res'].items():
+        R={(r['pattern'],r['dt']):r for r in q['runs']}; y={}
+        if len(R)<6: print('larger',o['seed'],g,'incomplete'); continue
+        for k in o['signs']:
+            a,b=R[k,.02],R[k,.04]; h=(4*a['h']-b['h'])/3; E=(4*np.array(a['E'])-np.array(b['E']))/3; y[k]=dict(h=h,sh=float(np.hypot(4*a['sh'],b['sh'])/3),E=E.tolist()); fl.append((n*(1-F/E)).sum()/n.sum())
+        d=float(np.log(y['loud']['h']/y['quiet']['h'])); sd=float(np.hypot(*(y[k]['sh']/y[k]['h'] for k in ('loud','quiet')))); ok=abs(d)>=.02 and abs(d)>=4*sd; ne[g]+=ok; th=float(np.mean([R[k,.02]['theta'] for k in y])); z['res'][g]=dict(c=q['c'],theta=th,patterns=y,d_loud_quiet=d,sd=sd,counted=bool(ok))
+        print('larger',o['seed'],g,'theta off %.4f, c x step %.3f, derr %.0e, steps apart %.0e'%(th/float(g)-1,q['c']*.02,sd,max(abs(np.log(R[k,.02]['h']/R[k,.04]['h'])) for k in y)))
+    out['large'][str(o['seed'])]=z
+print('larger counted',ne,'floor kept on all',len(fl),min(fl)>=0)
+for f in sorted(glob.glob('out/complex_*.json')): o=L(f); out['complex'][str(o['seed'])]=o
+for f in sorted(glob.glob('out/hard_*.json')): o=L(f); out['hard'][str(o['seed'])]=o; print('hard',o['seed'],'finite',np.isfinite(o['runs'][0]['E']).all(),'steps apart ln E %.0e'%abs(np.log(np.array(o['runs'][0]['E'])/o['runs'][1]['E'])).max())
+json.dump(out,open('exact_answers2.json','w'))

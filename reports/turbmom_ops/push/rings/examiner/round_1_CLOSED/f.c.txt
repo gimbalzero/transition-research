@@ -1,0 +1,60 @@
+// Drusilla's own program for the forms of the card, written from the card's equations, and the comparison closures.
+#include <math.h>
+#include <string.h>
+#include <stdlib.h>
+#define MX 40
+#define KX 700
+typedef struct{int m,nt,ne,nk,nr; int *tr; double*A; int*ek,*et,*es,*ep; double*ef; double*n4; int*sz; int*rg; double*n;} N; // tr nt*3; entries; rings nr*5: t,s,pos,u,v
+static int lu(double*a,int n,int*p){for(int k=0;k<n;k++){int q=k;for(int i=k+1;i<n;i++)if(fabs(a[i*n+k])>fabs(a[q*n+k]))q=i;p[k]=q;if(a[q*n+k]==0)return 1;if(q!=k)for(int j=0;j<n;j++){double t=a[k*n+j];a[k*n+j]=a[q*n+j];a[q*n+j]=t;}for(int i=k+1;i<n;i++){double l=a[i*n+k]/=a[k*n+k];if(l!=0)for(int j=k+1;j<n;j++)a[i*n+j]-=l*a[k*n+j];}}return 0;}
+static void sol(double*a,int n,int*p,double*b){for(int k=0;k<n;k++){double t=b[k];b[k]=b[p[k]];b[p[k]]=t;}for(int i=0;i<n;i++)for(int j=0;j<i;j++)b[i]-=a[i*n+j]*b[j];for(int i=n-1;i>=0;i--){for(int j=i+1;j<n;j++)b[i]-=a[i*n+j]*b[j];b[i]/=a[i*n+i];}}
+static void ab(N*o,double*E,double*P,double*al,double*be){for(int t=0;t<o->nt;t++){double e[3];for(int i=0;i<3;i++)e[i]=E[o->tr[3*t+i]];P[t]=e[0]*e[1]*e[2];be[t]=0;for(int i=0;i<3;i++){al[3*t+i]=o->A[3*t+i]*sqrt(P[t])/e[i];be[t]+=al[3*t+i];}}}
+// form 1: F1, 3: F3 with ratio g; plain=1 leaves the completion out. r,lam,z(four-swirl amplitude c th U r) returned. returns iterations or -1
+int F13(N*o,double*E,double c,double g,int plain,double*r,double*lam,double*z){
+  int nt=o->nt,nk=o->nk; static __thread double W[KX*MX],b[KX*MX],G0[MX*MX],G0t[MX*MX],P[MX],al[3*MX],be[MX],th[KX],y[KX],x[MX],u[MX],v[KX],w[KX],in[KX*MX],s1[MX]; int p1[MX],p2[MX];
+  ab(o,E,P,al,be); memset(W,0,sizeof(double)*nk*nt);memset(b,0,sizeof(double)*nk*nt);memset(in,0,sizeof(double)*nk*nt);
+  for(int e=0;e<o->ne;e++){int q=o->ek[e]*nt+o->et[e],s=o->es[e];W[q]+=o->ef[e]*(al[3*s+o->ep[e]]-be[s]/2);b[q]+=o->ef[e]*be[s];in[q]=1;}
+  for(int k=0;k<nk;k++)lam[k]=0; int it; double mb=0;for(int t=0;t<nt;t++)mb=fmax(mb,fabs(be[t]));
+  for(it=0;it<3000;it++){ for(int k=0;k<nk;k++)th[k]=1/(o->n4[k]+lam[k]);
+    for(int i=0;i<nt;i++)for(int j=0;j<nt;j++){double q=0;for(int k=0;k<nk;k++){double wi=W[k*nt+i],wj=W[k*nt+j],bi=b[k*nt+i],bj=b[k*nt+j];q+=th[k]*(wi*wj+(bi*wj-wi*bj)/2);}
+      double n3=0;if(i==j)for(int h=0;h<3;h++)n3+=o->n[o->tr[3*i+h]];G0[i*nt+j]=G0t[j*nt+i]=(i==j)*n3+c*c*q; if(plain){double q2=0;for(int k=0;k<nk;k++)q2+=th[k]*b[k*nt+i]*b[k*nt+j]/4;G0[i*nt+j]-=c*c*q2;G0t[j*nt+i]-=c*c*q2;}}
+    if(lu(G0,nt,p1)||lu(G0t,nt,p2))return -1; for(int t=0;t<nt;t++)x[t]=be[t]; sol(G0,nt,p1,x);
+    if(plain){for(int t=0;t<nt;t++)r[t]=c*x[t];}
+    else{ for(int k=0;k<nk;k++){v[k]=0;for(int t=0;t<nt;t++)v[k]+=b[k*nt+t]*x[t];v[k]*=th[k]/4;} for(int t=0;t<nt;t++){u[t]=0;for(int k=0;k<nk;k++)u[t]+=b[k*nt+t]*v[k];} sol(G0t,nt,p2,u); for(int t=0;t<nt;t++)r[t]=c*(x[t]+c*c*u[t]); }
+    if(g==0||mb<1e-14)break; double d=0,mx=0,r2=0; for(int t=0;t<nt;t++)r2=fmax(r2,r[t]*r[t]); for(int k=0;k<nk;k++){double q=0;for(int t=0;t<nt;t++)q+=W[k*nt+t]*r[t];y[k]=th[k]*q*q/o->sz[k];}
+    for(int t=0;t<nt;t++){s1[t]=0;for(int k=0;k<nk;k++)s1[t]+=in[k*nt+t]*y[k];}
+    for(int k=0;k<nk;k++){double a=0,q=0;for(int t=0;t<nt;t++){a+=in[k*nt+t]*s1[t];q+=in[k*nt+t]*r[t]*r[t];}double nw=q>1e-16*r2?g*c*c*a/q:0;d=fmax(d,fabs(nw-lam[k]));mx=fmax(mx,nw+o->n4[k]);lam[k]=(lam[k]+nw)/2;}
+    if(d<1e-14*mx)break; if(!(d<1e300))return -1; if(it==2999&&d>1e-9*mx)return -1; }
+  for(int k=0;k<nk;k++){double q=0;for(int t=0;t<nt;t++)q+=(-W[k*nt+t]+b[k*nt+t]/2)*r[t];z[k]=c*th[k]*q;} return it; }
+// Edwards type (fixed=0) or fixed memory 1/N3 (fixed=1). th returned
+int ED(N*o,double*E,double c,int fixed,double*th,double*B){int nt=o->nt,m=o->m;double mu[64];
+  for(int t=0;t<nt;t++){int*q=o->tr+3*t;double*a=o->A+3*t;B[t]=a[0]*E[q[1]]*E[q[2]]+a[1]*E[q[0]]*E[q[2]]+a[2]*E[q[0]]*E[q[1]];th[t]=1/(o->n[q[0]]+o->n[q[1]]+o->n[q[2]]);}
+  if(fixed)return 0; for(int it=0;it<20000;it++){for(int a=0;a<m;a++)mu[a]=o->n[a];
+    for(int t=0;t<nt;t++){int*q=o->tr+3*t;double*a=o->A+3*t;for(int i=0;i<3;i++){int j=(i+1)%3,k=(i+2)%3;mu[q[i]]-=c*c*th[t]*a[i]*(a[j]*E[q[k]]+a[k]*E[q[j]]);}}
+    double d=0;for(int t=0;t<nt;t++){int*q=o->tr+3*t;double s=mu[q[0]]+mu[q[1]]+mu[q[2]];if(!(s>0))s=1e-3*(o->n[q[0]]);double nw=1/s;d=fmax(d,fabs(nw/th[t]-1));th[t]=sqrt(th[t]*nw);}
+    if(d<1e-13)return it;} return -1;}
+// F2: right sides of the two lines of the card, for y=(ln E)/2 and r
+void F2r(N*o,double*F,double*y,double c,double sp,double*out){int m=o->m,nt=o->nt;double E[64],P[MX],al[3*MX],be[MX];double*r=y+m;for(int a=0;a<m;a++){E[a]=exp(2*y[a]);out[a]=o->n[a]*(F[a]/E[a]-1);}
+  ab(o,E,P,al,be);for(int t=0;t<nt;t++){double s=0;for(int i=0;i<3;i++){int a=o->tr[3*t+i];out[a]+=c*al[3*t+i]*r[t];s+=o->n[a]*F[a]/E[a];}out[m+t]=c*be[t]-r[t]*s;}
+  for(int q=0;q<o->nr;q++){int*g=o->rg+5*q;out[m+g[0]]+=c*(al[3*g[1]+g[2]]-sp*be[g[1]])*r[g[3]]*r[g[4]];}}
+// direct interaction, two-time, marched from a Gaussian start with E=F. out: E at the end, E at 3/4 of the time, T at the end
+int DIA(N*o,double*F,double c,double dt,int S,double*out){int m=o->m,nt=o->nt,L=S+1;
+  double*C=calloc((size_t)m*L*L,8),*G=calloc((size_t)m*L*L,8),*Sg=calloc(m*L,8),*D=calloc(m*L,8),*I0=calloc(2*m*L,8),*Tt=calloc(nt,8),*dE0=calloc(m,8),*E0=calloc(m,8);
+#define CC(a,i,j) C[((size_t)(a)*L+(i))*L+(j)]
+#define GG(a,i,j) G[((size_t)(a)*L+(i))*L+(j)]
+  for(int a=0;a<m;a++){CC(a,0,0)=F[a];GG(a,0,0)=1;}
+  for(int i=0;i<S;i++){ for(int ps=0;ps<2;ps++){ int q=i+ps; // evaluate at row q
+     memset(Sg,0,8*m*L);memset(D,0,8*m*L);
+     for(int t=0;t<nt;t++){int*w=o->tr+3*t;double*A=o->A+3*t;double T=0;for(int s=0;s<=q;s++){double g[3],k[3];for(int h=0;h<3;h++){g[h]=GG(w[h],q,s);k[h]=CC(w[h],q,s);}
+        double f=(q==0)?0:((s==0||s==q)?.5:1)*dt; T+=f*(A[0]*g[0]*k[1]*k[2]+A[1]*g[1]*k[0]*k[2]+A[2]*g[2]*k[0]*k[1]);
+        for(int h=0;h<3;h++){int j=(h+1)%3,l=(h+2)%3;Sg[w[h]*L+s]+=f*c*c*A[h]*(A[j]*g[j]*k[l]+A[l]*g[l]*k[j]);D[w[h]*L+s]+=c*c*A[h]*A[h]*k[j]*k[l];}} Tt[t]=c*T;}
+     for(int a=0;a<m;a++){ double e=CC(a,q,q),de=-2*o->n[a]*(e-F[a]); for(int t=0;t<nt;t++)for(int h=0;h<3;h++)if(o->tr[3*t+h]==a)de+=2*c*o->A[3*t+h]*Tt[t];
+       if(!ps){dE0[a]=de;E0[a]=e;} else {CC(a,q,q)=E0[a]+dt/2*(dE0[a]+de);}
+       for(int j=0;j<=i;j++){ double x=0,y=0; double*Cr=&CC(a,j,0),*sg=Sg+a*L,*d=D+a*L,*Gj=&GG(a,j,0); for(int s=0;s<=q;s++)x+=sg[s]*CC(a,(s>j?s:j),(s>j?j:s));
+          for(int s=0;s<=j;s++)y+=((s==0||s==j)?.5:1)*d[s]*Gj[s]; if(j==0)y=0; x+=y*dt; x-=o->n[a]*CC(a,q,j);
+          double z=0; for(int s=j;s<=q;s++){double f=sg[s];if(s==j&&j>0)f*=.5;if(s==q&&j==q)f=0;z+=f*GG(a,s,j);} z-=o->n[a]*GG(a,q,j); (void)Cr;
+          double*I=I0+2*(a*L+j); if(!ps){I[0]=x;I[1]=z;CC(a,i+1,j)=CC(a,i,j)+dt*x;GG(a,i+1,j)=GG(a,i,j)+dt*z;} else {I[0]=(I[0]+x)/2;I[1]=(I[1]+z)/2;} }
+       if(!ps){CC(a,i+1,i+1)=e+dt*de;GG(a,i+1,i+1)=1;} }
+     if(ps)for(int a=0;a<m;a++)for(int j=0;j<=i;j++){CC(a,i+1,j)=CC(a,i,j)+dt*I0[2*(a*L+j)];GG(a,i+1,j)=GG(a,i,j)+dt*I0[2*(a*L+j)+1];} }
+   if(!(CC(0,i+1,i+1)<1e6))break; }
+  for(int a=0;a<m;a++){out[a]=CC(a,S,S);out[m+a]=CC(a,3*S/4,3*S/4);} for(int t=0;t<nt;t++)out[2*m+t]=Tt[t];
+  double mn=1e9;for(int a=0;a<m;a++)for(int i=0;i<L;i++)mn=fmin(mn,CC(a,i,i)); out[2*m+nt]=mn; free(C);free(G);free(Sg);free(D);free(I0);free(Tt);free(dE0);free(E0);return 0;}

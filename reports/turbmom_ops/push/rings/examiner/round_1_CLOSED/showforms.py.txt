@@ -1,0 +1,38 @@
+from tab import *; R=load('squares','dia','mc','forms'); F=['F1','F2','F3']; show(R,F+['F1plain','F3up','F3dn','F2up','F2dn'])
+print('A0')
+for m in F+['F1plain']:
+    q=[]
+    for s in range(2001,2061):
+        o=X['six'][str(s)]; v=[]
+        for g in ('0.02','0.01'): r=R['six|%d|%s|%s'%(s,g,m)]; v.append(np.log(r['+']['h']/r['-']['h'])/(float(g)*o['c0'])**2)
+        q.append(((4*v[1]-v[0])/3/X['weak'][str(s)]['d_over_c2'],v[1]/X['weak'][str(s)]['d_over_c2']))
+    q=np.array(q); z=q[:,0]; print('  ',m,'ratio to algebra: %.4f to %.4f, median %.3f; within 5%%: %d; wrong sign %d; off by over 50%%: %d; raw at 0.01: %.3f to %.3f'%(z.min(),z.max(),np.median(z),(abs(z-1)<=.05).sum(),(z<0).sum(),(abs(z-1)>.5).sum(),q[:,1].min(),q[:,1].max()))
+print('G1: nets with W below the plain cut set'); 
+for m in F:
+    for g in G:
+        a=score(m,getter(R,m))[g][:,4]; a=np.where(np.isfinite(a),a,np.inf); print('  ',m,g,{k:round(float((a<score(k,getter(R,k))[g][:,4]).mean()),2) for k in ('cut3','cut4')})
+print('choices: change of h over |d|/2, counted nets'); 
+for m,v in (('F3',('F3up','F3dn')),('F2',('F2up','F2dn'))):
+    for g in G:
+        for w in v:
+            q=[]
+            for s in range(2001,2061):
+                o=X['six'][str(s)]['res'][g]
+                if o['counted']: a,b=getter(R,m)(s,g),getter(R,w)(s,g); q.append(max(abs(np.log(np.array(a)/b)))>abs(o['d'])/2 if a and b else True)
+            print('  ',w,g,'moves h by over d/2 on %.2f of %d'%(np.mean(q),len(q)))
+print('B2 on all steady answers, lowest floor sum/sum n')
+for m in F:
+    w=9
+    for k,r in R.items():
+        kind,s,g,mm=k.split('|')
+        if mm!=m or r is None: continue
+        o=X['six' if kind=='six' else 'large'][s]; n=np.array(o['n']);Fd=np.array(o['F'])
+        for v in r.values():
+            if v: w=min(w,float((n*(1-Fd/np.array(v['E']))).sum()/n.sum()))
+    print('  ',m,w)
+print('direction against exact: share of settled nets with h below exact in both twins, above in both; mean error at 1/2 and 1/3')
+for m in F:
+    for g in G: r=score(m,getter(R,m))[g]; e=r[:,5:7]; print('  ',m,g,'below both %.2f above both %.2f mean %+.4f'%((e<0).all(1).mean(),(e>0).all(1).mean(),np.nanmean(e)))
+a,b=[{g:score(m,getter(R,m))[g] for g in G} for m in ('F1','F3')]
+for g in G: print('F3 against F1',g,'F3 h above F1 on %.2f, W smaller on %.2f'%((b[g][:,5:7]>a[g][:,5:7]).all(1).mean(),(b[g][:,4]<a[g][:,4]).mean()))
+p={(r[0]):r for r in a['0.500']}; print('F1 further below at 1/3 than 1/2 on %.2f'%np.mean([(r[5]+r[6])<(p[r[0]][5]+p[r[0]][6]) for r in a['0.333'] if r[0] in p]))

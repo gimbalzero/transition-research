@@ -1,0 +1,15 @@
+import json,numpy as np
+A=[(json.load(open('exact_answers.json')),json.load(open('ex/res/forms.json')),range(2001,2061)),(json.load(open('r2/exact_answers2.json')),json.load(open('r2/res/forms4.json')),range(2061,2121))]
+for m in ('F3','F1'):
+    for g in ('0.500','0.333'):
+        W=[];c=dict(n=0,sign=0,half=0,worse=0,up=0,dn=0,up_less=0,dn_less=0)
+        for X,R,S in A:
+            for s in S:
+                q=X['six'][str(s)]['res'][g]
+                if q['status']!='settled' or q['exchange_share']<.05: continue
+                r=R['six|%d|%s|%s'%(s,g,m)]; h=np.array([r[k]['h'] for k in '+-']); e=np.log(h/q['h']); W.append(abs(e).max())
+                if q['counted']:
+                    d=q['d'];df=e[0]-e[1]+d; c['n']+=1; c['sign']+=d*df>0; c['half']+=abs(df-d)<=abs(d)/2; c['worse']+=abs(df-d)>=abs(d)
+                    if m=='F3':
+                        for w in ('up','dn'): v=abs(np.log(np.array([R['six|%d|%s|F3%s'%(s,g,w)][k]['h'] for k in '+-'])/h)); c[w]+=v.max()>abs(d)/2; c[w+'_less']+=v.min()>abs(d)/2
+        print('pooled',m,g,len(W),'nets, W median %.4f 90%% %.4f'%(np.quantile(W,.5,method='lower'),np.quantile(W,.9,method='higher')),{k:int(v) for k,v in c.items()})

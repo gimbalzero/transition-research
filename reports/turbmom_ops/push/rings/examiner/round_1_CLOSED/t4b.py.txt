@@ -1,0 +1,5 @@
+from fl import *; from net import net,TR,Bt,Basis
+A,n,F=net(3001); c0=1/np.sqrt(abs(A).max()*abs(Bt(A,F)).max()/n.mean()**2); B=Basis(10)
+for g in (.1,.03,.01):
+    c=g*c0; N=Net(A,TR,n,F); E,T=steady(N,c,'F1'); N.T(E,c,'F1'); _,_,_,x=B.solve(A,n,F,c,E,tol=1e-14); m=np.r_[1.,x]
+    print(g,[(k,round(float(m[B.idx(np.bincount(k,minlength=6))]/z),3),'%.0e'%z) for k,z in zip(N.K,N.z)][-3:])

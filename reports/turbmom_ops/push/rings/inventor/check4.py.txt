@@ -1,0 +1,10 @@
+import sys,time;sys.path.insert(0,'ex')
+import net as X,numpy as np
+from forms import *
+for sd in (1001,1002,1003):
+    A,n,F=X.net(sd); bt=X.Bt(A,F); c0=1/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2)
+    for c in (.5,2.,8.):
+        for f in ('F1','F2','F3'):
+            t=time.time()
+            try: E,T=solve(A,X.TR,n,F,c,f); print(sd,'c/c0 %.2f'%(c/c0),f,np.round(E,4),'h %.5f'%(n*(E-F))[F<1].sum(),'%.1fs'%(time.time()-t),flush=True)
+            except RuntimeError as e: print(sd,c,f,e,flush=True)

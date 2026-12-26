@@ -1,0 +1,6 @@
+# is my reading of F1's four-swirl averages right? weak pushing, exact linear program, net 3001: normalised fourth averages against z
+from fl import *; from net import net,TR,Bt,Basis
+A,n,F=net(3001); c0=1/np.sqrt(abs(A).max()*abs(Bt(A,F)).max()/n.mean()**2); c=.05*c0; N=Net(A,TR,n,F); E,T=steady(N,c,'F1'); N.T(E,c,'F1'); B=Basis(10); _,_,_,x=B.solve(A,n,F,c,E,tol=1e-13); m=np.r_[1.,x]
+r=[]
+for k,z in zip(N.K,N.z): e=np.bincount(k,minlength=6); r.append(m[B.idx(e)]/z)
+print('exact over form, 15 states:',np.round(r,3))

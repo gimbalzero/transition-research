@@ -1,0 +1,8 @@
+2001 author script, F2, 10 scales one fed: solved, share of c reached [(False, 0.132), (False, 0.132)]
+2002 author script, F2, 10 scales one fed: solved, share of c reached [(False, 0.144), (False, 0.144)]
+2003 author script, F2, 10 scales one fed: solved, share of c reached [(True, 1.0), (True, 1.0)]
+2004 author script, F2, 10 scales one fed: solved, share of c reached [(True, 1.0), (True, 1.0)]
+2005 author script, F2, 10 scales one fed: solved, share of c reached [(True, 1.0), (True, 1.0)]
+2006 author script, F2, 10 scales one fed: solved, share of c reached [(False, 0.136), (False, 0.136)]
+2007 author script, F2, 10 scales one fed: solved, share of c reached [(False, 0.142), (False, 0.142)]
+2008 author script, F2, 10 scales one fed: solved, share of c reached [(True, 1.0), (True, 1.0)]

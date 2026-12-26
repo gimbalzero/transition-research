@@ -1,0 +1,66 @@
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sla
+from functools import lru_cache
+EDG=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+TR=[tuple(EDG.index(e) for e in ((f[0],f[1]),(f[1],f[2]),(f[0],f[2]))) for f in itertools.combinations(range(4),3)]
+def net(seed,Fw=0.1,npow=2/3):
+    r=np.random.default_rng(seed)
+    while True:
+        p=np.vstack([np.zeros(3),r.uniform(-1,1,(3,3))]); k=np.array([np.linalg.norm(p[a]-p[b]) for a,b in EDG])
+        if k.max()/k.min()<=2: break
+    m=k*r.choice([-1,1],6); A=np.zeros((4,3))
+    for t,(a,b,c) in enumerate(TR):
+        s=(k[a]+k[b]+k[c])/2; ar=np.sqrt(max(s*(s-k[a])*(s-k[b])*(s-k[c]),0))
+        f=abs(m[a]+m[b]+m[c])*4*ar/(2*k[a]*k[b]*k[c]); A[t]=f*np.array([m[c]-m[b],m[a]-m[c],m[b]-m[a]])
+    F=np.full(6,Fw); F[np.argsort(k)[:2]]=1.
+    return A,k**npow,F
+class Basis:
+    """normalised Hermite moments, degree<=N, kept by the 8 sign symmetries (each trio product invariant)"""
+    def __init__(s,N):
+        S=[g for g in itertools.product((0,1),repeat=6) if all(sum(g[a] for a in t)%2==0 for t in TR)]
+        assert len(S)==8
+        L=[]
+        for tot in range(N+1):
+            for c in itertools.combinations(range(tot+5),5):
+                e=[];q=-1
+                for x in c: e.append(x-q-1); q=x
+                e.append(tot+4-q); L.append(e)
+        E=np.array(L); keep=np.all([(E@np.array(g))%2==0 for g in S],axis=0); E=E[keep]
+        s.E=E; s.n=len(E); s.N=N; B=N+4; s.p=B**np.arange(6); key=E@s.p; s.o=np.argsort(key); s.k=key[s.o]
+        s.L2=[]
+        for a in range(6):
+            G=E.copy(); G[:,a]-=2; s.L2.append(s.mat(G,np.sqrt(E[:,a]*(E[:,a]-1.))))
+        s.S={}
+        for t,T in enumerate(TR):
+            for i in range(3):
+                a,b,c=T[i],T[(i+1)%3],T[(i+2)%3]; M=0
+                for db in (1,-1):
+                    for dc in (1,-1):
+                        G=E.copy(); G[:,a]-=1; G[:,b]+=db; G[:,c]+=dc
+                        v=np.sqrt(E[:,a]*1.)*np.sqrt(E[:,b]+(db>0))*np.sqrt(E[:,c]+(dc>0)); M=M+s.mat(G,v)
+                s.S[t,i]=M.tocsr()
+        s.i2=[s.idx(2*np.eye(6,dtype=int)[a]) for a in range(6)]
+        s.i3=[s.idx(np.isin(range(6),T).astype(int)) for T in TR]
+    def idx(s,e): return s.o[np.searchsorted(s.k,e@s.p)]
+    def mat(s,G,v):
+        ok=(G.min(1)>=0)&(G.sum(1)<=s.N)&(v!=0); r=np.nonzero(ok)[0]; k=G[ok]@s.p; c=s.o[np.searchsorted(s.k,k)]
+        assert (s.k[np.searchsorted(s.k,k)]==k).all()
+        return sp.csr_matrix((v[ok],(r,c)),shape=(s.n,s.n))
+    def solve(s,A,n,F,c,w,tol=1e-9,x0=None):
+        d=-(s.E@n); M=sp.diags(d).tocsr()
+        for a in range(6): M=M+n[a]*(F[a]/w[a]-1)*s.L2[a]
+        for t,T in enumerate(TR):
+            for i in range(3):
+                a,b,g=T[i],T[(i+1)%3],T[(i+2)%3]; M=M+c*A[t,i]*np.sqrt(w[b]*w[g]/w[a])*s.S[t,i]
+        z=s.idx(np.zeros(6,int)); q=np.ones(s.n,bool); q[z]=False
+        b=-np.asarray(M[:,[z]].todense()).ravel()[q]; d=d[q]; M=M[q][:,q].tocsr()
+        M=sp.diags(1/d)@M; b=b/d
+        x=sla.splu(M.tocsc()).solve(b) if s.N<=10 else sla.gmres(M,b,rtol=tol,atol=0,restart=500,maxiter=2,x0=x0)[0]
+        res=np.linalg.norm(M@x-b)/max(np.linalg.norm(b),1e-300)
+        m=np.empty(s.n); m[q]=x; m[z]=1
+        En=w*(1+np.sqrt(2)*m[s.i2]); T3=np.array([np.sqrt(np.prod(w[list(T)]))*m[j] for T,j in zip(TR,s.i3)])
+        return En,T3,res,x
+def Bt(A,E): return np.array([sum(A[t,i]*E[T[(i+1)%3]]*E[T[(i+2)%3]] for i in range(3)) for t,T in enumerate(TR)])
+def flip(A,*f):
+    A=A.copy()
+    for t in f: A[t]*=-1
+    return A

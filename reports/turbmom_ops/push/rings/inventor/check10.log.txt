@@ -1,0 +1,2 @@
+F4 stated averages: T^2 over bound 0 four-swirl over bound 0 of 1440
+15 swirls: states 105 312 {'ok': True, 'reached': 1.0} 1s

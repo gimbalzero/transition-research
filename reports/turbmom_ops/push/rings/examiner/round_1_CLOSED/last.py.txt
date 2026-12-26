@@ -1,0 +1,8 @@
+import cordula_forms as cf; from tab import *; R=load('forms'); w={}
+for m in ('F1','F2','F3'):
+    v=[]
+    for s in range(2001,2061,6 if m=='F3' else 2):
+        As,n,F,o=six(s)
+        for g in [x for x in G if 'c' in o['res'][x]]:
+            for k,A in zip('+-',As): E,T=cf.solve(A,TR,n,F,o['res'][g]['c'],m); v.append(abs(E/np.array(R['six|%d|%s|%s'%(s,g,m)][k]['E'])-1).max())
+    As,trs,n,F,o=big_('2101'); E,T=cf.solve(As['loud'],trs,n,F,o['res']['0.500']['c'],m); print(m,'marked nets, author script against my program: %d solves, E apart at most %.0e; larger net %.0e'%(len(v),max(v),abs(E/np.array(R['large|2101|0.500|'+m]['loud']['E'])-1).max()),flush=True)

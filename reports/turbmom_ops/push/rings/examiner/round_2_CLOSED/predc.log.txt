@@ -1,0 +1,2 @@
+no answer at 10,100,1000: [0 0 0] median distance to equal energies [1.2578 1.031  0.6744] median h over end value [0.533 0.8   0.876]
+power 100 to 1000: median -0.011, 10% to 90% -0.579 to 0.027, share in -1.2 to -0.8 0.04; 10 to 100 median -0.047

@@ -1,0 +1,9 @@
+tetra states 15 miss of down part 4.884981308350689e-15 of up part 4.440892098500626e-15
+two shared states 7 miss of down part 3.552713678800501e-15 of up part 7.105427357601002e-15
+ten swirls: states 45 rings 5 unsolved of 18 {'F1': 0, 'F2': 0, 'F3': 0} min E/bound 3.18
+F1 squares averages: negative 0 T^2 above its bound 0 of 2160
+long wave size ratio 0.400 states 1536 left-over/own loss 0.40611 completion part 0.049491 
+long wave size ratio 0.200 states 1536 left-over/own loss 0.13696 completion part 0.012119 power 1.57
+long wave size ratio 0.100 states 1536 left-over/own loss 0.03703 completion part 0.003068 power 1.89
+long wave size ratio 0.050 states 1536 left-over/own loss 0.00944 completion part 0.000771 power 1.97
+long wave size ratio 0.025 states 1536 left-over/own loss 0.00237 completion part 0.000193 power 1.99

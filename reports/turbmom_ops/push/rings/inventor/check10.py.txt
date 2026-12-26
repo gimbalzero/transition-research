@@ -1,0 +1,20 @@
+import sys,itertools,time; sys.path.insert(0,'ex')
+import net as X, numpy as np, forms2 as Z
+from collections import Counter
+bad=tot=quad=0; geq=[]
+for sd in range(1001,1016):
+    A,n,F=X.net(sd); c0=1/np.sqrt(abs(A).max()*abs(X.Bt(A,F)).max()/n.mean()**2)
+    for x in (1,3,10,100):
+        nt=Z.Net2(A,X.TR); E,T,i=Z.solve_F4(A,X.TR,n,F,x*c0,nt); P,al,be,W,b,N4=nt.WbN(E,n); S2,V=nt.S(al,be,W); r=T/np.sqrt(P)
+        k=x*c0*Z.theta(N4,S2,x*c0)@((-W+b/2)@r); z={K:q for K,q in zip(nt.states,k)}
+        for K,q in z.items():
+            s=sorted(set(K))
+            if len(s)==2:
+                t=[t for t in range(4) if set(s)<=set(X.TR[t])][0]; tot+=1; bad+=(r[t]**2>1+2*q)
+            else:                                   # <x_j x_k x_l x_m>^2 <= <x_j^2 x_k^2><x_l^2 x_m^2>
+                for a,b_ in itertools.combinations(s,2):
+                    p=tuple(sorted((a,a,b_,b_))); o=[y for y in s if y not in (a,b_)]; p2=tuple(sorted(o*2))
+                    if p in z and p2 in z: tot+=1; quad+=q*q>(1+2*z[p])*(1+2*z[p2])
+print('F4 stated averages: T^2 over bound',bad,'four-swirl over bound',quad,'of',tot)
+ed=list(itertools.combinations(range(6),2)); tr=[tuple(ed.index(e) for e in itertools.combinations(f,2)) for f in itertools.combinations(range(6),3)]
+rng=np.random.default_rng(1056); A=rng.normal(size=(20,3)); A-=A.mean(1)[:,None]; n=np.ones(15); F=np.where(np.arange(15)<5,1.,.1); nt=Z.Net2(A,tr); t=time.time(); q=Z.solve_F4(A,tr,n,F,2.,nt); print('15 swirls: states',nt.nk,nt.nq,q[2],'%.0fs'%(time.time()-t))

@@ -1,0 +1,10 @@
+# first ring order on the 60 six-swirl nets: h = c^2 h2 + c^4 h4(sign) ..., so d/c^2 -> (h4+ - h4-)/h2. Checked on 6 nets by the linear program at 0.01 scale. Prints agreement only.
+from large import *
+out={}; B=Basis(10)
+for s in range(2001,2061):
+    A,n,F=net(s); o=json.load(open('out/six_%d.json'%s)); t0=o['busiest']; w=F<F.max(); b=Bt(A,F); nt=np.array([n[list(T)].sum() for T in TR])
+    h2=sum(A[t,i]*b[t]/nt[t] for t,T in enumerate(TR) for i in range(3) if w[T[i]]); X=(A,flip(A,t0)); h4_=[h4(TR,x,n,F,None,w) for x in X]
+    out[s]=dict(h2=float(h2),h4=h4_,d_over_c2=float((h4_[0]-h4_[1])/h2))
+    if s%10==0:
+        c=.01*o['c0']; h=[(n*(B.solve(x,n,F,c,F,tol=1e-14)[0]-F))[w].sum() for x in X]; print(s,'linear at 0.01 over algebra: %.4f'%(np.log(h[0]/h[1])/c/c/out[s]['d_over_c2']),flush=True)
+json.dump(out,open('out/weak.json','w'))

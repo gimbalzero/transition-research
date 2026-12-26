@@ -1,0 +1,25 @@
+# F3's clock where my iteration did not settle: is there a solution? heavier damping, author's update otherwise
+from b1 import *; import cordula_forms as cf
+R=json.load(open('res/b1_F3.json')); k=0; tally=[0,0,0]
+for i,lg,o in R:
+    if o['status']!='no clock' or lg: continue
+    A,trs,n,F,c,E,T=case(i); N=Net(A,trs,n,F); hit=[]; old=Net.T
+    def TT(o,E,c,form,g=1.):
+        t=old(o,E,c,form,g)
+        if not hit and np.isfinite(E).all() and not np.isfinite(t).all(): hit.append(E.copy())
+        return t
+    Net.T=TT
+    try: go('F3',A,trs,n,F,c,E,T)
+    except Exception: pass
+    Net.T=old
+    if not hit: print(i,'no finite state without a clock'); continue
+    E=hit[0]; nt=cf.Net(A,trs); P,al,be,W,b,N4=nt.WbN(E,n); inc=np.zeros((nt.nk,nt.nt)); inc[nt.k,nt.t]=1; sz=inc.sum(1); n3=n[nt.TR].sum(1); best=1
+    for damp in (.05,.01):
+        lam=np.zeros(nt.nk)
+        for it in range(6000):
+            th=1/(N4+lam); r=cf._L(W,b,th,n3,be,c); y_=th*(W@r)**2/sz; q=inc@(r*r); new=c*c*(inc@(inc.T@y_))/np.maximum(q,1e-300); d=(abs(new-lam)/(N4+lam)).max(); lam=lam+damp*(new-lam); best=min(best,d)
+            if d<1e-9: break
+        if d<1e-9: break
+    tally[0]+=1; tally[1]+=d<1e-9; k+=1; print(i,'c %.0f'%c,'settles with heavy damping' if d<1e-9 else 'does not settle, best mismatch %.1e'%best,'E',np.round(E,5),flush=True)
+    if k>=12: break
+print('states without clock looked at',tally[0],'solution found on',tally[1])

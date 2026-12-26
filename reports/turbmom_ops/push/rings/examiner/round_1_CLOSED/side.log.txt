@@ -1,0 +1,12 @@
+c=10 scales, one fed: F1 mean -0.079, range -0.729 to +0.316, no answer 0
+c=10 scales, one fed: F3 mean +0.252, range -0.106 to +0.498, no answer 0
+c=10 scales, one fed: F2 mean +0.255, range -0.015 to +1.019, no answer 8
+c=10 scales, one fed: Edw mean +0.334, range -0.049 to +0.639, no answer 0
+emptied unfed swirl, start 1e-6, 1e-9, 1e-12; energy at time 0.5 and at the end fixed [[0.0374104778447408, 0.049990090435872464], [0.037280862152129904, 0.049990093684897804], [0.037333711044144506, 0.04999009261163157]]
+emptied unfed swirl, start 1e-6, 1e-9, 1e-12; energy at time 0.5 and at the end F1 [[2.247589083892652e-05, 0.03353063588722531], [1.9700378668573788e-08, 0.03352394508652788], [1.1105153761174853e-11, 0.03346569024943358]]
+emptied unfed swirl, start 1e-6, 1e-9, 1e-12; energy at time 0.5 and at the end F3 [[0.022104864798513476, 0.03915399802730171], [0.022329105887945788, 0.039154001535846014], [0.02208239870440063, 0.039153998199922185]]
+F1 W per net at 10 scales, one fed [0.21  0.137 0.729 0.316 0.296 0.145 0.266 0.646] median 0.281
+F3 W per net at 10 scales, one fed [0.464 0.383 0.106 0.445 0.003 0.38  0.498 0.023] median 0.381
+Edw W per net at 10 scales, one fed [0.52  0.462 0.049 0.639 0.16  0.454 0.573 0.037] median 0.458
+DIA W per net at 10 scales, one fed [0.408 0.346 0.072 0.534   nan 0.346 0.517 0.013] median 0.346
+F3 worse than F1 on 5 of 8

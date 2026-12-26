@@ -1,0 +1,14 @@
+# side remarks, no line: (1) strong pushing, one swirl fed (8 nets): ln(h form/exact); (2) does an emptied, unfed swirl fill again? (3) memory of the busiest trio on marked nets
+from b1 import *; from setup import *
+for m in ('F1','F3','F2','Edw'):
+    e=[]
+    for s in range(2001,2009):
+        q=X['hard'][str(s)]; o=X['six'][str(s)]; A=np.array(o['A']); n=np.array(o['n']); F=np.array(q['F'])
+        for i,x in enumerate((A,flip(A,q['busiest']))):
+            y=steady(Net(x,TR,n,F),q['c'],m); E=(4*np.array(q['runs'][0]['E'][i])-np.array(q['runs'][1]['E'][i]))/3; w=F<1; e.append(np.nan if y is None else np.log((n*(y[0]-F))[w].sum()/(n*(E-F))[w].sum()))
+    print('c=10 scales, one fed:',m,'mean %+.3f, range %+.3f to %+.3f, no answer %d'%(np.nanmean(e),np.nanmin(e),np.nanmax(e),np.isnan(e).sum()),flush=True)
+A,n,F=net(3001); c=1/np.sqrt(abs(A).max()*abs(Bt(A,F)).max()/n.mean()**2); F=F.copy(); F[2]=0
+for m in ('fixed','F1','F3'):
+    r=[]
+    for e0 in (1e-6,1e-9,1e-12): E=np.maximum(F,.1); E[2]=e0; o,s=go(m,A,TR,n,F,c,E,np.zeros(4),full=True); r.append([float(np.exp(s.y[2,np.searchsorted(s.t,t)-1])) for t in (.5,s.t[-1])])
+    print('emptied unfed swirl, start 1e-6, 1e-9, 1e-12; energy at time 0.5 and at the end',m,r)

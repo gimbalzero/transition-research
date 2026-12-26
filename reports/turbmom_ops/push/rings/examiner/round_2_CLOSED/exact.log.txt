@@ -1,0 +1,87 @@
+2064 ['settled theta off 0.0030 derr 9e-04 steps 4e-04', 'settled theta off -0.0007 derr 7e-04 steps 1e-03'] 192s
+2061 ['settled theta off -0.0019 derr 5e-04 steps 4e-04', 'settled theta off 0.0007 derr 3e-04 steps 5e-04'] 193s
+2063 ['settled theta off -0.0001 derr 4e-04 steps 8e-04', 'settled theta off -0.0021 derr 3e-04 steps 2e-03'] 199s
+2062 ['settled theta off -0.0000 derr 1e-03 steps 9e-04', 'settled theta off 0.0037 derr 1e-03 steps 6e-04'] 253s
+2066 ['settled theta off 0.0009 derr 6e-04 steps 6e-04', 'settled theta off 0.0018 derr 4e-04 steps 9e-04'] 220s
+2065 ['settled theta off -0.0003 derr 5e-04 steps 5e-04', 'settled theta off 0.0032 derr 4e-04 steps 1e-03'] 248s
+2067 ['settled theta off 0.0017 derr 7e-04 steps 1e-03', 'settled theta off -0.0000 derr 6e-04 steps 2e-03'] 256s
+2068 ['settled theta off -0.0030 derr 5e-04 steps 1e-03', 'settled theta off -0.0016 derr 3e-04 steps 2e-03'] 261s
+2069 ['settled theta off -0.0008 derr 6e-04 steps 1e-03', 'settled theta off 0.0011 derr 5e-04 steps 2e-03'] 249s
+2070 ['settled theta off 0.0009 derr 6e-04 steps 2e-03', 'settled theta off -0.0006 derr 5e-04 steps 3e-03'] 236s
+2072 ['settled theta off 0.0012 derr 8e-04 steps 9e-04', 'settled theta off -0.0009 derr 1e-03 steps 3e-04'] 256s
+2073 ['settled theta off 0.0008 derr 4e-04 steps 8e-04', 'settled theta off 0.0033 derr 4e-04 steps 8e-04'] 210s
+2071 ['unsettled theta off 0.0063 derr 6e-03 steps 1e-03', 'unsettled theta off -0.2073 derr 5e-03 steps 9e-02'] 423s
+2074 ['settled theta off 0.0006 derr 5e-04 steps 8e-04', 'settled theta off 0.0021 derr 5e-04 steps 1e-03'] 217s
+2075 ['settled theta off 0.0007 derr 4e-04 steps 6e-04', 'settled theta off 0.0023 derr 5e-04 steps 1e-03'] 194s
+2076 ['settled theta off -0.0003 derr 7e-04 steps 1e-03', 'settled theta off 0.0007 derr 6e-04 steps 2e-03'] 185s
+2078 ['settled theta off -0.0012 derr 1e-03 steps 5e-04', 'settled theta off 0.0017 derr 8e-04 steps 1e-03'] 193s
+2077 ['settled theta off 0.0060 derr 4e-03 steps 9e-04', 'settled theta off 0.0048 derr 3e-03 steps 1e-03'] 218s
+2079 ['settled theta off 0.0009 derr 1e-03 steps 1e-03', 'settled theta off -0.0002 derr 1e-03 steps 2e-03'] 185s
+2081 ['settled theta off 0.0003 derr 7e-04 steps 5e-04', 'settled theta off 0.0006 derr 6e-04 steps 7e-04'] 191s
+2083 ['settled theta off 0.0006 derr 8e-04 steps 8e-04', 'settled theta off 0.0012 derr 8e-04 steps 2e-03'] 178s
+2082 ['unsettled theta off -0.0053 derr 6e-03 steps 4e-03', 'unsettled theta off 0.0008 derr 5e-03 steps 3e-03'] 246s
+2080 ['settled theta off 0.0020 derr 1e-03 steps 6e-04', 'settled theta off 0.0003 derr 1e-03 steps 1e-03'] 293s
+2084 ['settled theta off 0.0007 derr 6e-04 steps 2e-03', 'settled theta off 0.0037 derr 5e-04 steps 2e-03'] 185s
+2086 ['settled theta off 0.0009 derr 5e-04 steps 6e-04', 'settled theta off 0.0022 derr 5e-04 steps 9e-04'] 179s
+2087 ['settled theta off 0.0000 derr 6e-04 steps 7e-04', 'settled theta off -0.0018 derr 5e-04 steps 1e-03'] 174s
+2085 ['settled theta off 0.0011 derr 6e-04 steps 1e-03', 'settled theta off 0.0021 derr 5e-04 steps 2e-03'] 206s
+2090 ['settled theta off -0.0012 derr 1e-03 steps 1e-03', 'settled theta off 0.0019 derr 9e-04 steps 1e-03'] 149s
+2091 ['settled theta off -0.0002 derr 6e-04 steps 7e-04', 'settled theta off -0.0005 derr 6e-04 steps 1e-03'] 146s
+2089 ['settled theta off -0.0002 derr 1e-03 steps 9e-04', 'settled theta off 0.0009 derr 1e-03 steps 2e-04'] 184s
+2088 ['settled theta off -0.0052 derr 1e-03 steps 1e-03', 'settled theta off 0.0061 derr 6e-04 steps 7e-04'] 244s
+2092 ['settled theta off 0.0010 derr 8e-04 steps 3e-04', 'settled theta off 0.0023 derr 7e-04 steps 5e-04'] 136s
+2093 ['settled theta off 0.0010 derr 5e-04 steps 4e-04', 'settled theta off 0.0011 derr 5e-04 steps 2e-04'] 160s
+2094 ['settled theta off 0.0005 derr 5e-04 steps 1e-03', 'settled theta off -0.0013 derr 5e-04 steps 3e-03'] 142s
+2095 ['settled theta off 0.0019 derr 9e-04 steps 1e-03', 'settled theta off 0.0017 derr 1e-03 steps 3e-04'] 232s
+2096 ['settled theta off -0.0013 derr 7e-04 steps 1e-03', 'settled theta off 0.0013 derr 9e-04 steps 3e-04'] 158s
+2098 ['settled theta off 0.0009 derr 6e-04 steps 9e-04', 'settled theta off 0.0008 derr 6e-04 steps 1e-03'] 158s
+2097 ['settled theta off 0.0021 derr 1e-03 steps 1e-03', 'settled theta off 0.0002 derr 1e-03 steps 1e-03'] 167s
+2099 ['settled theta off 0.0018 derr 5e-04 steps 8e-04', 'settled theta off -0.0013 derr 5e-04 steps 7e-04'] 183s
+2100 ['settled theta off 0.0010 derr 8e-04 steps 6e-04', 'settled theta off 0.0019 derr 7e-04 steps 1e-03'] 158s
+2102 ['settled theta off 0.0002 derr 6e-04 steps 1e-03', 'settled theta off 0.0011 derr 5e-04 steps 2e-03'] 140s
+2101 ['settled theta off 0.0011 derr 7e-04 steps 1e-03', 'settled theta off 0.0001 derr 5e-04 steps 2e-03'] 167s
+2104 ['settled theta off 0.0005 derr 1e-03 steps 1e-03', 'settled theta off -0.0002 derr 1e-03 steps 2e-03'] 134s
+2105 ['settled theta off -0.0040 derr 5e-03 steps 2e-03', 'settled theta off -0.0013 derr 3e-03 steps 2e-04'] 149s
+2103 ['settled theta off -0.0004 derr 6e-04 steps 1e-03', 'settled theta off 0.0005 derr 6e-04 steps 2e-03'] 192s
+2107 ['settled theta off -0.0012 derr 1e-03 steps 1e-03', 'settled theta off 0.0008 derr 1e-03 steps 1e-03'] 133s
+2106 ['settled theta off -0.0017 derr 1e-03 steps 1e-03', 'settled theta off -0.0026 derr 9e-04 steps 2e-03'] 225s
+2108 ['settled theta off -0.0015 derr 9e-04 steps 1e-03', 'settled theta off -0.0011 derr 7e-04 steps 1e-03'] 133s
+2110 ['settled theta off -0.0052 derr 7e-04 steps 1e-04', 'settled theta off -0.0005 derr 6e-04 steps 8e-04'] 135s
+2111 ['settled theta off 0.0013 derr 7e-04 steps 1e-03', 'settled theta off 0.0006 derr 6e-04 steps 1e-03'] 136s
+2109 ['unsettled theta off 0.0089 derr 8e-03 steps 3e-03', 'unsettled theta off 0.0087 derr 5e-03 steps 4e-03'] 261s
+2112 ['settled theta off -0.0024 derr 7e-04 steps 2e-05', 'settled theta off -0.0004 derr 6e-04 steps 5e-04'] 150s
+2114 ['settled theta off -0.0009 derr 1e-03 steps 3e-04', 'settled theta off 0.0014 derr 8e-04 steps 4e-04'] 135s
+2116 ['settled theta off -0.0004 derr 9e-04 steps 1e-03', 'settled theta off -0.0000 derr 1e-03 steps 5e-04'] 154s
+2115 ['settled theta off -0.0009 derr 2e-03 steps 1e-03', 'settled theta off 0.0010 derr 1e-03 steps 2e-03'] 170s
+2113 ['settled theta off -0.0068 derr 4e-04 steps 2e-04', 'settled theta off -0.0014 derr 4e-04 steps 3e-04'] 250s
+2117 ['settled theta off -0.0022 derr 2e-03 steps 9e-04', 'settled theta off -0.0015 derr 2e-03 steps 2e-03'] 179s
+2118 ['settled theta off 0.0008 derr 6e-04 steps 1e-03', 'settled theta off 0.0009 derr 5e-04 steps 1e-03'] 135s
+2119 ['settled theta off 0.0016 derr 1e-03 steps 1e-03', 'settled theta off -0.0015 derr 9e-04 steps 2e-03'] 134s
+2120 ['settled theta off -0.0018 derr 6e-04 steps 2e-04', 'settled theta off 0.0022 derr 5e-04 steps 6e-04'] 139s
+6 2105 0.500 theta within 0.001 of target rel error h 4e-04 two steps apart by 4.1 sigma, 2e-03 in ln h routes 7.0
+6 2106 0.500 theta within 0.002 of target rel error h 5e-04 two steps apart by 4.1 sigma, 3e-03 in ln h routes 7.8
+7 2203 0.500 theta within 0.000 of target rel error h 3e-04 two steps apart by 5.1 sigma, 2e-03 in ln h routes 17.5
+7 2204 0.500 theta within 0.003 of target rel error h 4e-04 two steps apart by 3.6 sigma, 2e-03 in ln h routes 8.9
+6 2105 0.333 theta within 0.000 of target rel error h 3e-04 two steps apart by 6.4 sigma, 3e-03 in ln h routes 14.2
+0 larger done
+6 2106 0.333 theta within 0.001 of target rel error h 4e-04 two steps apart by 7.9 sigma, 4e-03 in ln h routes 17.6
+1 larger done
+6 2107 0.500 theta within 0.003 of target rel error h 5e-04 two steps apart by 3.1 sigma, 2e-03 in ln h routes 9.4
+7 2203 0.333 theta within 0.001 of target rel error h 2e-04 two steps apart by 14.2 sigma, 5e-03 in ln h routes 37.7
+4 larger done
+7 2204 0.333 theta within 0.001 of target rel error h 3e-04 two steps apart by 7.3 sigma, 3e-03 in ln h routes 21.6
+5 larger done
+6 2108 0.500 theta within 0.003 of target rel error h 6e-04 two steps apart by 2.6 sigma, 2e-03 in ln h routes 6.8
+2061 hard, finite True two steps apart ln E 9e-04
+2062 hard, finite True two steps apart ln E 2e-03
+6 2107 0.333 theta within 0.001 of target rel error h 4e-04 two steps apart by 5.8 sigma, 3e-03 in ln h routes 19.0
+2 larger done
+2063 hard, finite True two steps apart ln E 1e-03
+2064 hard, finite True two steps apart ln E 3e-03
+6 2108 0.333 theta within 0.001 of target rel error h 5e-04 two steps apart by 3.1 sigma, 2e-03 in ln h routes 13.6
+3 larger done
+2065 hard, finite True two steps apart ln E 3e-03
+2066 hard, finite True two steps apart ln E 2e-03
+2067 hard, finite True two steps apart ln E 3e-03
+2068 hard, finite True two steps apart ln E 2e-03
+DONE part

@@ -1,0 +1,31 @@
+# F4, my own program from answer.md section 2 and 3 (matrix form), beside round 1's Net
+from fl import *
+class Net4(Net):
+    def __init__(o,*a):
+        super().__init__(*a); ts=[tuple(map(int,t)) for t in o.tr]; qs={};e=[]; nk=len(o.K)
+        for k,K in enumerate(o.K):
+            mK=Counter(K)
+            for i,mi in mK.items():
+                for s,S_ in enumerate(ts):
+                    if i in S_:
+                        r=list(K); r.remove(i); oth=[x for x in S_ if x!=i]; Q=tuple(sorted(r+oth)); mQ=Counter(Q); e.append((qs.setdefault(Q,len(qs)),k,s,S_.index(i),math.sqrt(mi*mQ[oth[0]]*mQ[oth[1]])))
+        e=np.array(e); o.nq=len(qs); o.vi=(e[:,0]*nk+e[:,1]).astype(int); o.vs=e[:,2].astype(int); o.vp=e[:,3].astype(int); o.vf=e[:,4]; o.wi=o.ek*o.nt+o.et; o.nk=nk; o.n3=o.n[o.tr].sum(1); o.rho=1.; o.w=(.5,.5)
+    def parts(o,E,c):
+        P=o.P(E); al=o.A*np.sqrt(P)[:,None]/E[o.tr]; be=al.sum(1); W=np.bincount(o.wi,o.ef*(al[o.es,o.ep]-be[o.es]/2),o.nk*o.nt).reshape(o.nk,o.nt); b=np.bincount(o.wi,o.ef*be[o.es],o.nk*o.nt).reshape(o.nk,o.nt)
+        V=np.bincount(o.vi,o.vf*(al[o.vs,o.vp]-be[o.vs]/2),o.nq*o.nk).reshape(o.nq,o.nk); S2=o.w[0]*W@W.T+o.w[1]*V.T@V
+        lam,U=np.linalg.eigh(np.diag(o.n4**2/4)+c*c*o.rho*S2); X=np.diag(o.n4/2)+(U*np.sqrt(np.maximum(lam,0)))@U.T; TW=np.linalg.solve(X,W); Tb=np.linalg.solve(X,b)
+        G0=np.diag(o.n3)+c*c*(W.T@TW+(b.T@TW-W.T@Tb)/2); G=b.T@Tb/4; L0=np.linalg.inv(G0); return P,al,be,L0+c*c*L0.T@G@L0,(TW,Tb)
+    def T4(o,E,c):
+        P,al,be,L,_=o.parts(E,c); return np.sqrt(P)*c*(L@be)
+    def T(o,E,c,form,**k): return o.T4(np.asarray(E,float),c) if form=='F4' else super().T(E,c,form,**k)
+    def rhs(o,y,c):
+        E=np.exp(2*y[:o.m]); r=y[o.m:]; P,al,be,L,_=o.parts(E,c); de=o.n*(o.F/E-1)+c*np.bincount(o.tr.ravel(),(al*r[:,None]).ravel(),o.m); return np.r_[de,c*be-np.linalg.solve(L,r)]
+    def zz(o,E,r,c):
+        *_,(TW,Tb)=o.parts(E,c); return c*(Tb/2-TW)@r
+def steady4(A,trs,n,F,c,rho=1.,w=(.5,.5)):
+    N=Net4(A,trs,n,F); N.rho=rho; N.w=w
+    for tol in (1e-11,1e-9):
+        y=newton(lambda y,q:N.res(y,q,'F4',{}),np.log(N.F),c,tol=tol)
+        if y is not None: break
+    if y is None: return None
+    E=np.exp(y); return E,N.T4(E,c)

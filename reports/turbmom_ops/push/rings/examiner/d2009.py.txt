@@ -1,0 +1,9 @@
+from lib import *
+o=json.load(open('out/six_2009.json')); q=o['res']['0.500']; r=json.load(open('out/rand_2009_0.500.json')); A,n,F=net(2009); c=q['c']; R=r['runs'][0]
+s2=q['second_width']; print('linear: width',q['width'],'14-18: d %.0e lnh %.0e E %.0e'%(q['change_d'],q['change_lnh'],q['change_E']),'second width',s2['s'],'res %.0e'%s2['res'],'ln h off by %.0e'%abs(np.log(np.array(s2['h'])/q['h'])).max(),'c/c0 %.2f'%(c/o['c0']))
+x=(A,flip(A,o['busiest']))
+for N in (18,22):
+    B=Basis(N)
+    for i in (0,1):
+        for e in (1.,.9): 
+            w=np.array(R['E'][i])**e; z=B.solve(x[i],n,F,c,w,tol=1e-8); h=(n*(z[0]-F))[F<1].sum(); print(N,'twin',i,'width E^%.1f from the random run'%e,'res %.0e'%z[2],'ln h against random run %.4f, against first linear %.4f'%(np.log(h/r['h'][i]),np.log(h/q['h'][i])),flush=True)

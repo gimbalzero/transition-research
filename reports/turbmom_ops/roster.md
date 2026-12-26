@@ -153,7 +153,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | at work |
-| **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | at work |
+| **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
 | **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | done |
 | **Marcellus** | idea team: memory derived | turbulence closure theory | distrusts elegant answers | done |
@@ -194,6 +194,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Casimira** | verifier: do two programs for form 1c give the same numbers | neutral | | done |
 | **Eluned** | judge: what a blown-up removal run means | neutral | | done |
 | **Valerian, Melisande, Euphemia, Ambrosia, Crispin, Zenobia** | Serafina's team: inventor, lines, two examiners, prior art, judge | | | done |
+| **Corisande** | judge: rings, round 2 | neutral | | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

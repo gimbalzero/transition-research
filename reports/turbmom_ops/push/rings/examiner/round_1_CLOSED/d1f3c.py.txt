@@ -1,0 +1,9 @@
+import time; from rest import *
+from multiprocessing import Pool
+def q(i): t=time.time(); r=job(('D1','F3',i)); return i,r[2],time.time()-t
+J=[(s,g,r,u) for s in range(2301,2306) for g in (0,1) for r in (1,10,30) for u in (.01,1)]
+if __name__=='__main__':
+    R=[]
+    with Pool(4) as p:
+        for i,v,t in p.imap_unordered(q,J): R.append(v); print(i,'%.0fs'%t,v[4:7],flush=True); json.dump(R,open('res/rest_f_dF3.json','w'))
+    ok=[v for v in R if v[4] is not None]; print('D1|F3 solved',len(ok),'of',len(R),'largest change h %.1e E %.1e T %.1e'%tuple(max(v[j] for v in ok) for j in (4,5,6)))
