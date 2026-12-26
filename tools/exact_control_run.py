@@ -92,6 +92,7 @@ def run(name, folder):
     on = name.startswith("ON-")
     folder, base = Path(folder), name.removeprefix("ON-")
     end = ON[base] if on else RUNS[base][4]
+    assert ROOT not in folder.resolve().parents, "states hold the mean flow: DIR must lie outside the repository"
     folder.mkdir(parents=True, exist_ok=True)
     path, closed = folder / f"{name}.npz", open(folder / f"{name}_guard.closed", "a")
     sim = make(base)
@@ -139,12 +140,20 @@ def groups(q, f, n=16):
     return float(np.sqrt((n - 1) / n * ((x - x.mean()) ** 2).sum()))
 
 
+def alive(q):
+    """condition 1, at the end of a track: draws with at least a tenth of the average energy, and the largest draw's share of the energy"""
+    e = q[-1, 7:]
+    return int((e >= 0.1 * e.mean()).sum()), float(e.max() / e.sum())
+
+
 def tell(name, q):
     m = budget(q)
     w, sl = word(q, q[:, 6] / 2, m)
     t, E = q[:, 0], q[:, 1]
     print("WORD %s: %s at t = %.1f; %d draws; energy at the end over its start %.3f +- %.3f" % (name, w, t[-1], q.shape[1] - 7, E[-1] / E[0], groups(q, lambda e: e[-1] / e[0])))
     print("     energy budget by unit, largest miss over the work of the driving %.1e" % np.abs(m).max())
+    if name != "E0":
+        print("     alive draws %d of %d; largest draw's share of the energy %.1f%%" % (alive(q)[0], q.shape[1] - 7, 100 * alive(q)[1]))
     if sl:
         print("     slopes over the last 10 units: ln energy %+.4f +- %.4f a unit, ln largest <uv> %+.4f a unit" % (sl[0], groups(q, lambda e: slope(t, e, 10)), sl[1]))
 
@@ -155,9 +164,10 @@ def between(q, a, b, first, last):
     at = lambda x, j: np.array([x[np.abs(x[:, 0] - s).argmin(), j] for s in T])                                         # noqa: E731
     E, uv = [np.abs(at(q[a], j) / at(q[b], j) - 1) for j in (1, 2)]
     err = np.array([np.hypot(*(groups(q[n][i:i + 1], lambda e: e[0]) / q[n][i, 1] for n in (a, b) for i in [np.abs(q[n][:, 0] - s).argmin()])) for s in T])
-    line = np.maximum(0.05, 3.5 * err)
-    ok = len(T) > 0 and bool((E < line).all()) and (b == "E3" or bool((uv[T <= 2] < 0.05).all()))
-    print("%s against %s, per cent at t = %d, %d, ...: energy %s; its line %s; largest <uv> %s: %s" % (a, b, first, first + 1, *(" ".join("%.1f" % (100 * v) for v in x) for x in (E, line, uv)), "within the lines" if ok else "OUTSIDE"))
+    wide = bool((3.5 * err[T >= 1] > 0.25).any() or not np.isfinite(err).all())                                         # condition 2: too much scatter to compare
+    line = np.clip(3.5 * err, 0.05, 0.25)
+    ok = len(T) > 0 and not wide and bool((E < line).all()) and (b == "E3" or bool((uv[T <= 2] < 0.05).all()))
+    print("%s against %s, per cent at t = %d, %d, ...: energy %s; its line %s; largest <uv> %s: %s" % (a, b, first, first + 1, *(" ".join("%.1f" % (100 * v) for v in x) for x in (E, line, uv)), "within the lines" if ok else "MISSED: scatter over 25%" if wide else "MISSED"))
     return ok
 
 
@@ -165,28 +175,57 @@ def tracks(folder, names):
     return {n: np.load(p) for n in names if (p := Path(folder) / f"{n}_track.npy").exists()}
 
 
-def compare(folder):
-    q = tracks(folder, ("E0", "E1", "E2", "E3"))
+THREE, LIVING = ("E1", "E2", "E3"), ("lives for 20 units", "came to rest", "still growing")
+
+
+def verdict(q):
+    """the word of C-exact at t = 20, with conditions 1 to 4 of the ruling.  q: tracks of E0 to E3"""
+    if set(q) != {"E0", *THREE}:
+        return "not finished"
     words = {n: word(x, x[:, 6] / 2, budget(x))[0] for n, x in q.items()}
-    fine = all([a in q and b in q and between(q, a, b, 0, END) for a, b in (("E1", "E2"), ("E1", "E3"))])
+    fine = all([between(q, a, b, 0, END) for a, b in (("E1", "E2"), ("E1", "E3"))])
     print("words:", words)
-    three = {words.get(n) for n in ("E1", "E2", "E3")}
-    void = words.get("E0") in (None, "lives for 20 units", "came to rest", "still growing", "didn't count")
-    print("WORD of C-exact:", "didn't count" if void or not fine else three.pop() if len(three) == 1 else "no single word")
+    count = {n: alive(q[n]) for n in THREE}
+    print("alive draws at the end, largest share of the energy:", {n: "%d, %.1f%%" % (a, 100 * b) for n, (a, b) in count.items()})
+    share = q["E0"][-1, 1] / min(q[n][-1, 1] for n in THREE)              # a run that stopped at "died" enters with its last energy
+    print("E0's energy at the end below half of the lowest of the others:", bool(share < 0.5))
+    if words["E0"] in ("lives for 20 units", "came to rest", "still growing", "didn't count", "blew up") or (words["E0"] != "died" and not share < 0.5):
+        return "didn't count (the control E0)"
+    if not fine:
+        return "didn't count (lines between the runs)"
+    three = {words[n] for n in THREE}
+    out = three.pop() if len(three) == 1 else "alive, no single word" if three <= set(LIVING) else "no single word"
+    if out in (*LIVING, "alive, no single word") and min(a for a, _ in count.values()) < 64:
+        out += ", on average only: no answer for table E"
+    return out + ("" if words["E0"] == "died" else "  [the control hadn't died by 20 units]")
+
+
+def compare(folder):
+    print("WORD of C-exact:", verdict(tracks(folder, ("E0", *THREE))))
+
+
+def verdict30(q, at20):
+    """t = 20 to 30: no new word.  Returns whether a "died" of form 1c after t = 20 may be read against C-exact (condition 5)"""
+    if set(q) != set(THREE):
+        print("not finished: only", sorted(q))
+        return False
+    counts = {n: bool(np.isfinite(x).all() and abs(x[-1, 0] - 30) < 1e-6 and np.abs(budget(x)[1:]).max() < 0.01) for n, x in q.items()}
+    above = {n: bool(x[x[:, 0] >= 10 - 1e-9, 2].min() > 0.1) for n, x in q.items()}
+    lines = all([between(q, a, b, 20, 30) for a, b in (("E1", "E2"), ("E1", "E3"))])
+    count = {n: alive(x) for n, x in q.items()}
+    print("finite, to t = 30, budget line kept:", counts)
+    print("1. largest <uv> above 10% of the wall stress from t = 10 to 30:", above, "-> in all three:", all(above.values()) and all(counts.values()))
+    print("2. lines between the runs hold from t = 20 to 30:", lines)
+    print("alive draws at t = 30, largest share of the energy:", {n: "%d, %.1f%%" % (a, 100 * b) for n, (a, b) in count.items()})
+    held = at20.split("  [")[0] in (*LIVING, "alive, no single word")
+    return held and all(counts.values()) and all(above.values()) and lines and min(a for a, _ in count.values()) >= 64
 
 
 def compare30(folder):
-    """t = 20 to 30: no new word"""
-    q = {n[3:]: x for n, x in tracks(folder, ("ON-E1", "ON-E2", "ON-E3")).items()}
-    if len(q) < 3:
-        print("not finished: only", sorted(q))
-        return
-    counts = {n: bool(np.isfinite(x[:, :7]).all() and abs(x[-1, 0] - 30) < 1e-6 and np.abs(budget(x)[1:]).max() < 0.01) for n, x in q.items()}
-    above = {n: bool(x[x[:, 0] >= 10 - 1e-9, 2].min() > 0.1) for n, x in q.items()}
-    lines = all([between(q, a, b, 20, 30) for a, b in (("E1", "E2"), ("E1", "E3"))])
-    print("finite, to t = 30, budget line kept:", counts)
-    print("largest <uv> above 10% of the wall stress from t = 10 to 30:", above, "-> in all three:", all(above.values()) and all(counts.values()))
-    print("lines between the runs hold from t = 20 to 30:", lines)
+    at20 = verdict(tracks(folder, ("E0", *THREE)))
+    print("word at t = 20:", at20, "\n--- t = 20 to 30")
+    ok = verdict30({n[3:]: x for n, x in tracks(folder, ["ON-" + n for n in THREE]).items()}, at20)
+    print("TO 30:", "all of condition 5 met" if ok else "no answer past 20 units; the word at 20 stands")
 
 
 if __name__ == "__main__":
