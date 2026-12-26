@@ -40,7 +40,7 @@ if __name__ == "__main__":
         # way in: from T3's state, first without the cap
         plan, most = "PLAN" in os.environ, int(os.environ.get("MOST", "40"))
         fine = (1e-3, 3e-3, 1e-3)
-        r, _, done = go.follow_plan(r, most, fine) if plan else go.run(r, most, dt, part, stop=fine, keep=keep)
+        r, _, done = go.follow_plan(r, most, fine, cap_from=float(os.environ.get("CAPFROM", "0.01"))) if plan else go.run(r, most, dt, part, stop=fine, keep=keep)
         say(f"r* made: settled {done}")
     ev = go.evaluate(r)
     go.Q = -go.change(r, ev)[0]
