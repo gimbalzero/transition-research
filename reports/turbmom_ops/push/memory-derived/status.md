@@ -1,3 +1,3 @@
-**How far:** 26 December: card, test, reply, prior art and second code in. Two programs agree on the drift of the weak-shear answer. [Claims](claims.md) go to a judge.
-**Expected end:** evening of 26 December (UTC).
-**Odd:** the settled weak-shear answer of form 1c (no cap) depends on the distance from the stirring, and at S t = 2 on the stirring wave number. Unjudged.
+**How far:** done. [Report](report.md), [lab book entry](book_entry.md), [ruling](../../judge/memory_under_shear_derivation.md): sound with limits.
+**Expected end:** ended 26 December 2026.
+**Odd:** one inference of the lead (stirring wave number matters strongly to the mark) was not upheld and is corrected in the report.
