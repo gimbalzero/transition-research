@@ -28,21 +28,21 @@ class Theory:
             self.sh[(k >= a) & (k < b)] = i
         self.sh[0] = -1
 
-    def memory(self, U, t):
+    def memory(self, U, t, eddy=False):
         """G[k2, t] on the uniform grid t; trapezoid with one corrector pass, second order"""
-        h, n = t[1] - t[0], len(t); G = np.zeros((self.K2 + 1, n)); G[:, 0] = 1
+        h, n = t[1] - t[0], len(t); G = np.zeros((self.K2 + 1, n)); G[:, 0] = 1; Y = np.zeros_like(G)
         I, X = np.zeros(self.K2 + 1), np.zeros(self.K2 + 1); mu0 = np.zeros(self.K2 + 1); v = self.nu * np.arange(self.K2 + 1)
         for j in range(1, n):
             g = G[:, j - 1] * np.exp(-(v + mu0) * h)
             for _ in range(2):
                 mu = self.M @ (U * (I + h / 2 * (G[:, j - 1] + g)))
                 g = np.exp(-(v * t[j] + X + h / 2 * (mu0 + mu)))
-            I += h / 2 * (G[:, j - 1] + g); X += h / 2 * (mu0 + mu); mu0 = mu; G[:, j] = g
-        return G
+            I += h / 2 * (G[:, j - 1] + g); X += h / 2 * (mu0 + mu); mu0 = mu; G[:, j] = g; Y[:, j] = X
+        return (G, Y) if eddy else G                                                # Y = eddy part of -ln G
 
-    def tables(self, U, G):
-        ns, nt = len(SHELLS), G.shape[1]; g = np.zeros((ns,) * 3 + (nt,)); l = np.zeros_like(g); Gf = np.ascontiguousarray(G, dtype=np.float32)
-        self.lib.tables(self.K2, ns, nt, P(self.sh), P(np.ascontiguousarray(U)), P(Gf), P(g), P(l))
+    def tables(self, U, G, R=None):
+        ns, nt = len(SHELLS), G.shape[1]; g = np.zeros((ns,) * 3 + (nt,)); l = np.zeros_like(g); Gf = np.ascontiguousarray(G, dtype=np.float32); Rf = Gf if R is None else np.ascontiguousarray(R, dtype=np.float32)
+        self.lib.tables(self.K2, ns, nt, P(self.sh), P(np.ascontiguousarray(U)), P(Gf), P(Rf), P(g), P(l))
         return g, l
 
 

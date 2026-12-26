@@ -18,8 +18,9 @@ void damping(int K2,double*M){int K=(int)floor(sqrt((double)K2)+1e-9);std::vecto
    int d=w[0]*x+w[1]*y+w[2]*z;int s2=k2+p2+2*d;if(!s2)continue;double sn=(double)k2*p2-(double)d*d;r[p2]+=f*sn*sn/((double)k2*p2*s2);}}
  #pragma omp critical
  for(L j=0;j<(L)(K2+1)*(K2+1);j++)M[j]+=m[j];}}
+// G = two-time average of each wave, R = its answer to a nudge: gain has R on K, loss R on P (equal in the theory)
 // tables by shell: gain[K][P][Q][t] and loss[K][P][Q][t] (source on leg P); sh[k2] = shell or -1; G[k2*nt + t]; sample: every st-th wedge wave
-void tables(int K2,int ns,int nt,const int*sh,const double*U,const float*G,double*gain,double*loss){
+void tables(int K2,int ns,int nt,const int*sh,const double*U,const float*G,const float*R,double*gain,double*loss){
  int K=(int)floor(sqrt((double)K2)+1e-9);std::vector<int> W;
  for(int x=0;x<=K;x++)for(int y=x;y<=K;y++)for(int z=y;z<=K;z++){int r=x*x+y*y+z*z;if(r&&r<=K2&&sh[r]>=0){W.push_back(x);W.push_back(y);W.push_back(z);}}
  int n=W.size()/3;L sz=(L)ns*ns*ns*nt;
@@ -27,7 +28,7 @@ void tables(int K2,int ns,int nt,const int*sh,const double*U,const float*G,doubl
  {std::vector<double> g(sz,0.),l(sz,0.);std::vector<float> tg(nt);
  #pragma omp for schedule(dynamic,8)
  for(int i=0;i<n;i++){double k[3]={(double)W[3*i],(double)W[3*i+1],(double)W[3*i+2]};int k2=k[0]*k[0]+k[1]*k[1]+k[2]*k[2];double mu=mult(W[3*i],W[3*i+1],W[3*i+2]);int a=sh[k2];
-  const float*Gk=G+(L)k2*nt;
+  const float*Gk=G+(L)k2*nt,*Rk=R+(L)k2*nt;
   for(int x=-K;x<=K;x++)for(int y=-K;y<=K;y++)for(int z=-K;z<=K;z++){int p2=x*x+y*y+z*z;if(!p2||p2>K2||sh[p2]<0)continue;
    double p[3]={(double)x,(double)y,(double)z},q[3]={-k[0]-x,-k[1]-y,-k[2]-z};int q2=q[0]*q[0]+q[1]*q[1]+q[2]*q[2];if(!q2||q2>K2||sh[q2]<0)continue;
    double nn[3]={k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]};double s=sqrt(nn[0]*nn[0]+nn[1]*nn[1]+nn[2]*nn[2]);if(s<1e-9)continue;for(double&v:nn)v/=s;
@@ -38,9 +39,9 @@ void tables(int K2,int ns,int nt,const int*sh,const double*U,const float*G,doubl
    double Akk=0,Akp=0;
    for(int c=0;c<8;c++){const double*A=e[0][c&1],*B=e[1][(c>>1)&1],*C=e[2][(c>>2)&1];double AB=D(A,B),BC=D(B,C),CA=D(C,A);
     double bk=.5*(D(k,B)*CA+D(k,C)*AB),bp=.5*(D(p,A)*BC+D(p,C)*AB);Akk+=bk*bk;Akp+=bk*bp;}
-   double f=2*mu,ga=f*Akk*U[p2]*U[q2],lo=f*Akp*U[k2]*U[q2];const float*Gp=G+(L)p2*nt,*Gq=G+(L)q2*nt;
+   double f=2*mu,ga=f*Akk*U[p2]*U[q2],lo=f*Akp*U[k2]*U[q2];const float*Gp=G+(L)p2*nt,*Gq=G+(L)q2*nt,*Rp=R+(L)p2*nt;
    L j=(((L)a*ns+sh[p2])*ns+sh[q2])*nt;double*gg=&g[j],*ll=&l[j];
-   for(int t=0;t<nt;t++){double h=Gk[t]*Gp[t]*Gq[t];gg[t]+=ga*h;ll[t]+=lo*h;}}}
+   for(int t=0;t<nt;t++){gg[t]+=ga*Rk[t]*Gp[t]*Gq[t];ll[t]+=lo*Gk[t]*Rp[t]*Gq[t];}}}
  #pragma omp critical
  for(L j=0;j<sz;j++){gain[j]+=g[j];loss[j]+=l[j];}}}
 // per wave of length k2: in[k2] = sum 2 Akk Up Uq theta, rate[k2] = -sum 4 Akp Uq theta; w[t] quadrature weights; at most nr waves of each length
