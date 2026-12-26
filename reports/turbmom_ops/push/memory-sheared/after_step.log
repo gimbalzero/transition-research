@@ -1,0 +1,9 @@
+single 2.5-5   1cX  c -0.02385 -0.02513 -0.02526  order seen 2.94  at step 0, first / second order -0.02553 -0.02537
+single 2.5-5   size c -0.03218 -0.03216 -0.03216  order seen 2.01  at step 0, first / second order -0.03215 -0.03216
+   chi by step 1.57 1.86 1.90; at step 0, first / second order 1.97 1.93
+single 5-8     1cX  c -0.01771 -0.01952 -0.01987  order seen 1.92  at step 0, first / second order -0.02057 -0.02015
+single 5-8     size c -0.02962 -0.02960 -0.02959  order seen 2.00  at step 0, first / second order -0.02959 -0.02959
+   chi by step 1.39 1.64 1.70; at step 0, first / second order 1.84 1.75
+single 8-12.7  1cX  c -0.01537 -0.01745 -0.01800  order seen 1.38  at step 0, first / second order -0.01912 -0.01845
+single 8-12.7  size c -0.02836 -0.02834 -0.02834  order seen 2.00  at step 0, first / second order -0.02833 -0.02833
+   chi by step 1.13 1.34 1.42; at step 0, first / second order 1.59 1.48

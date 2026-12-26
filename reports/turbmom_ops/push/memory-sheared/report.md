@@ -24,7 +24,7 @@ The exact equations in Dashiell's stirred box. At one moment every field gets a 
 "Weak" concerns the second word: the upper end misses 1.5 by less than 0.05. No word changes without matching the clocks or with the fluid's own curve as weight.
 
 ## Two weak points, looked at after the reading was opened ([log](after.log)); they change no word
-- **The theories aren't settled in their age step.** Halving it moved chi up by 0.20 to 0.27. [SUB3]
+- **1c isn't settled in its age step; the round-partner form is.** Halving the step moved chi up by 0.20 to 0.27. A third, finer step on set A ([log](after_step.log)) moved it by 0.04 to 0.08 more, and carrying this on to step zero gives another 0.03 to 0.17. So the 1c column is about 1, 3 to 5 and 6 to 10% too small in size for the three sizes, over our 2% limit, and the middle values of chi are too low rather than too high. The plan widened both ends for this, so the words stand; the real answer sits in the upper half of the intervals.
 - **The direction reading is 12 to 29% below both theories in all six cases.** No case trips the plan's 25% rule, which asks for both. So either both theories miss something here, or the measurement loses some of the answer. If the xy part lost as much, chi would be 0.88 to 1.36: still 1c's side.
 
 ## What it doesn't say
