@@ -2,3 +2,5 @@ coarse: heights 149, directions 7, partner sizes 113, ratios 238, ages 27, clock
 h, repetition 1: off its own equation by 1.0e+00;  wall 225 s, cpu 225 s, peak so far 8.64 GB
 h, repetition 2: off its own equation by 9.2e+00;  wall 248 s, cpu 248 s, peak so far 8.91 GB
 h, repetition 3: off its own equation by 2.8e+00;  wall 265 s, cpu 265 s, peak so far 9.18 GB
+h, repetition 4: off its own equation by 6.6e-01;  wall 248 s, cpu 248 s, peak so far 9.18 GB
+h, repetition 5: off its own equation by 1.6e-01;  wall 261 s, cpu 261 s, peak so far 9.18 GB
