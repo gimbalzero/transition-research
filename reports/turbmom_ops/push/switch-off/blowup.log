@@ -1,2 +1,14 @@
 commit 924d9dd; cmd: python blowup.py all /root/switch_second; env: OMP_NUM_THREADS=1 
 14:48 == energy of the removals that lived: 10 units on from the last field, plan's settings (B4) ==
+15:10 SS_0: lived 10 units, energy not accounted for: total -0.05%, worst unit -0.07%: may be read
+15:10 SWx_0: planned run blew up in unit 12: case
+15:10 SWc_0: lived 10 units, energy not accounted for: total -0.22%, worst unit -0.30%: may be read
+15:10 like_long_0: lived 10 units, energy not accounted for: total -0.04%, worst unit -0.06%: may be read
+15:10 like_fine_0: lived 10 units, energy not accounted for: total -0.17%, worst unit -0.17%: may be read
+15:10 far_x_0: lived 10 units, energy not accounted for: total -0.16%, worst unit -0.19%: may be read
+15:10 far_c_0: lived 10 units, energy not accounted for: total -0.12%, worst unit -0.14%: may be read
+15:10 noWWW_0: lived 10 units, energy not accounted for: total -0.00%, worst unit -0.01%: may be read
+15:10 far_both_0: lived 10 units, energy not accounted for: total -0.13%, worst unit -0.17%: may be read
+15:10 cut_fine: lived 10 units, energy not accounted for: total -0.12%, worst unit -0.14%: may be read
+15:10 == test of SWx_0 (B1, B2) ==
+15:16 SWx_0 frozen (step 0.003, heights 73): blew up, unit 12, energy not accounted for: total -0.07%, worst unit +0.12%: does not hold
