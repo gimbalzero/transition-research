@@ -1,0 +1,8 @@
+# the driver's road on the known stirred case (Re_tau 20, strength 2.5, 12 modes), short times, "hard" lowered to 1: only to see that every stage runs
+import sys; sys.path[:0]=['tools','src','validation']
+from pathlib import Path
+import v2_bench_factor_search as V
+from concurrent.futures import ProcessPoolExecutor
+V.LADDER=[(20,10),(20,2.5)]; V.MODES=12; V.HARD=1
+if __name__=='__main__':
+    p=ProcessPoolExecutor(4); f=Path('/tmp/claude-0/s/087268847700/scratchpad/sm2'); f.mkdir(exist_ok=True); V.part_a(f,p)

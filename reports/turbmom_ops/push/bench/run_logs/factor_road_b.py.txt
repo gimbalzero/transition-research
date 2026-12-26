@@ -1,0 +1,10 @@
+# the commands of part (b) on a small stand-in (Re_tau 20, 12 modes, not stirred, real time to t = 2.2): only that every stage runs and speaks
+import sys; sys.path[:0]=['tools','src','validation']
+from pathlib import Path
+import v2_bench_factor_search as V, turbmom_v2_bench_form1c as form, pickle
+from concurrent.futures import ProcessPoolExecutor
+V.wall=form.channel
+if __name__=='__main__':
+    p=ProcessPoolExecutor(4); f=Path('/tmp/claude-0/s/087268847700/scratchpad/smoke'); 
+    for x in list(f.glob('W*'))+list(f.glob('near_*')): x.unlink()
+    V.near('T',f,p); V.wall_search('T',f,p); print('-- near forced to not over'); (f/'near_T.ok').write_bytes(pickle.dumps(True)); V.wall_search('T',f,p); V.wall_search('T',f,p,second=True) if (f/'W1_T.found').exists() else print('no state kept')

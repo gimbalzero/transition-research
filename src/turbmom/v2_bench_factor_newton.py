@@ -1,10 +1,11 @@
-"""Newton for form 1c's steady balance in factors (v2_bench_factors.py), small cases only.  Unknowns: U, and for every wave a hermitian X with A -> A exp(X/2), so R stays above zero.
+"""Newton for form 1c's steady balance in factors (v2_bench_factors.py).  Setting, words and conditions: reports/turbmom_ops/push/bench/factor_search_plan.md.  Unknowns: U, and for every wave a hermitian X, the change of R in every motion's own size, dR = A X A^H; the step itself is taken from the left, A -> exp(E) A, so R stays above zero.
 The balance is measured in every motion's own size, A^-1 dR A^-H.  Outer derivative: one-sided difference of the whole balance.
 Guide: every wave's own derivative exactly, partners, fading and mean flow held: its memory answers its averages through the cap, whose derivative is one small linear system a map."""
 import numpy as np
 
 from . import v2_bench as B
 from . import v2_bench_factors as X
+from .v2_bench_run import Run
 
 herm = B.herm
 
@@ -85,8 +86,12 @@ def own_inverse(job):
     return u, np.linalg.inv(J)
 
 
+class TimeUp(Exception):
+    pass
+
+
 class Newton:
-    LINEAR, MOST, HALVE, STEPS, EPS = 0.1, 40, 6, 15, 1e-6             # as in the ruling on the direct search
+    LINEAR, MOST, HALVE, STEPS, EPS = 0.1, 40, 6, 30, 1e-6             # the one setting of factor_search_plan.md
 
     def __init__(self, ch, s, Q=0, force=0, cap=X.certified, pool=None, tell=None):
         self.ch, self.s, self.Q, self.force, self.cap, self.pool, self.tell = ch, s, Q, force, cap, pool, tell or (lambda *a: None)
@@ -97,7 +102,6 @@ class Newton:
         self.evaluations += 1
         return X.balance(self.ch, U, A, self.s, self.Q, self.force, self.cap, self.pool, keep)
 
-    LEFT, NATURAL = True, False                                          # trials of the four ways: no_border.md
     REACH = 0.5                                                          # the first trial of a step changes no motion by more than this share: beyond it the made-up states are absurd and the caps slow.  Only the road, not the end
 
     def turn(self, A, Y):
@@ -108,11 +112,8 @@ class Newton:
         return u @ (D / np.maximum(a2[..., :, None] + a2[..., None, :], 1e-300)) @ herm(u)
 
     def move(self, x, z, t):
-        if self.LEFT:
-            e, v = np.linalg.eigh(self.turn(x[1], z[1]))
-            return x[0] + t * z[0], ((v * np.exp(t * e)[..., None, :]) @ herm(v)) @ x[1]
-        e, v = np.linalg.eigh(z[1])
-        return x[0] + t * z[0], x[1] @ ((v * np.exp(t * e / 2)[..., None, :]) @ herm(v))
+        e, v = np.linalg.eigh(self.turn(x[1], z[1]))
+        return x[0] + t * z[0], ((v * np.exp(t * e)[..., None, :]) @ herm(v)) @ x[1]
 
     def dot(self, a, b):
         return float(self.us ** 2 * a[0] @ b[0] + (self.wt * (a[1].conj() * b[1]).real.sum((-1, -2))).sum())
@@ -120,80 +121,146 @@ class Newton:
     def norm(self, a):
         return self.dot(a, a) ** 0.5
 
-    def solve(self, U, A, goal=1e-8):
+    # ---- reading a state: words of factor_search_plan.md, section (c), with the ruling's conditions 2, 5, 7
+    OWN, POINT = 1e-2, True                                              # largest balance in a motion's own size, per unit time; POINT = False: small nets, the point-by-point momentum line is counted above its floor
+
+    def read(self, x, b):
+        """residuals and lines of this state, by the bench's own `measure`, and in every motion's own size.  bulk_ goes to the row guard and nowhere else"""
         ch = self.ch
-        x, why, n = (U, A), None, dict(steps=0, directions=0, uncertified=0)
+        U, R = x[0], x[1] @ herm(x[1])
+        L = ch.linear(U)
+        LR = L @ R
+        X_ = b["dR"] - LR - herm(LR) - self.Q
+        X_[:, 0] = 0
+        run = Run(ch, None, self.s, {}, self.Q)
+        one = np.broadcast_to(np.eye(ch.n) + 0j, R.shape)
+        m = run.measure(dict(w=np.ones(1), F=(X_ / 2)[None], S=np.zeros_like(R)[None], G=one[None], info={}), L, U, R)
+        e = np.abs(np.linalg.eigvalsh((b["own"] + herm(b["own"])) / 2)).max(-1)
+        e[:, 0] = 0
+        at = np.unravel_index(e.argmax(), e.shape)
+        q = m if self.POINT else dict(m, momentum=max(m["momentum"] - m["floor"], 0.0))
+        m.update(own_size=float(e.max()), own_at=tuple(int(i) for i in at), lines=bool(run.close(q) and run.close(q, 0.1) and e.max() <= self.OWN), weakest=b["weakest"], cut=b["cert"]["cut"], bulk_=m["bulk_"])
+        return m
+
+    def word(self, m, n):
+        """first line that fits.  Returns the word, and what else must be said with it"""
+        last = n["last"]
+        if not all(np.isfinite(m[k]) for k in ("rate", "budget", "momentum", "own_momentum", "energy", "share", "own_size")):
+            return "didn't count", ""
+        if m["share"] < 0.01:
+            return "laminar", ""
+        full = last is not None and last["length"] == 1 and last["left"] < self.LINEAR and last["moved"] < 1e-3
+        good = m["lines"] and full
+        past = n["weak"][-4:]                                            # the smallest share of every block, over the last three steps
+        low = m["weakest"] < 1e-12
+        falls = m["weakest"] < 0.1 * past[0] if len(past) > 1 else np.zeros_like(low)
+        bad = np.argwhere(low | falls)
+        if len(bad):
+            return "not settled there", "blocks (mirror half, wave) %s; all other lines %s; ended by: %s" % (", ".join("(%d, %d)" % (p, w + 1) for p, w in bad), "met" if good else "NOT met", n["why"] or "nothing yet")
+        if good:
+            return ("converged" if m["share"] > 0.1 else "converged, weak swirls"), ""
+        return "stopped: %s" % (n["why"] or "nothing yet"), ""
+
+    def solve(self, U=None, A=None, st=None, keep=None, clock=None):
+        """reads the words after every step and ends at the first 'converged' (or 'laminar').  keep(state) after every step; solve(st=state) goes on from it bit-identically.  clock(): True when time is up"""
+        ch, clock = self.ch, clock or (lambda: False)
+        if st:
+            x, n = (st["U"], st["A"]), dict(st["n"])
+        else:
+            x, n = (np.array(U), np.array(A)), dict(steps=0, directions=0, uncertified=0, last=None, weak=[], why=None, evaluations=0)
         self.wt = np.broadcast_to(ch.mult / ch.mult.sum() / ch.n, (2, ch.nw))
-        b = self.balance(*x, keep=True)
+
+        def end(word, more="", m=None):
+            return x[0], x[1], dict(n, word=word, more=more, m=m)
+        try:
+            b = self.balance(*x, keep=True)
+        except X.Uncertified:
+            n["why"] = "uncertified caps"
+            return end("didn't count", "a map of the first evaluation has no certificate")
+        if not n["weak"]:
+            n["weak"] = [b["weakest"]]
+        m = self.read(x, b)
         while True:
-            self.us = 1 / np.linalg.norm(x[0])
-            F = b["dU"], b["own"]
-            f = self.norm(F)
-            if n["steps"] and f < goal:
-                break
-            if n["steps"] >= self.STEPS:
-                why = "evaluations"
-                break
-            inv = np.zeros_like(x[1])
-            inv[:, 1:] = np.linalg.inv(x[1][:, 1:])
-            guide = self.prepare(x, b)
-            q, z, H = [tuple(-a / f for a in F)], [], np.zeros((self.MOST + 1, self.MOST))
-            size = self.EPS * (1 + 0 * f)
-            for m in range(self.MOST):
-                z.append(guide(q[-1]))
-                e = size / max(self.norm(z[-1]), 1e-300)
+            word, more = self.word(m, n)
+            if n["steps"] and (word.startswith("converged") or word == "laminar"):
+                return end(word, more, m)
+            why = "steps used up" if n["steps"] >= self.STEPS else "clock" if clock() else None
+            if why is None:
                 try:
-                    c = self.balance(*self.move(x, z[-1], e))
-                except X.Uncertified:                                    # a kink so near that the difference can't be taken
-                    n["uncertified"] += 1
-                    left = np.inf
-                    break
-                v = (c["dU"] - b["dU"]) / e, inv @ (c["dR"] - b["dR"]) @ herm(inv) / e
-                for _ in range(2):
-                    for i, qi in enumerate(q):
-                        g = self.dot(qi, v)
-                        H[i, m] += g
-                        v = tuple(p - g * y for p, y in zip(v, qi))
-                H[m + 1, m] = self.norm(v)
-                rhs = np.zeros(m + 2)
-                rhs[0] = f
-                y = np.linalg.lstsq(H[:m + 2, :m + 1], rhs, rcond=1e-14)[0]
-                left = np.linalg.norm(H[:m + 2, :m + 1] @ y - rhs) / f
-                if left < self.LINEAR:
-                    break
-                q.append(tuple(p / H[m + 1, m] for p in v))
-            n["steps"], n["directions"] = n["steps"] + 1, n["directions"] + m + 1
-            new = None
-            if left < self.LINEAR:
-                d = tuple(sum(c * p[k] for c, p in zip(y, z)) for k in (0, 1))
-                call = lambda q: self.norm((q[0], self.turn(x[1], q[1]) if self.LEFT else q[1]))
-                before, after, g = 0.0, np.nan, f
-                before = call(guide(tuple(-p for p in F)))
-                far = np.abs(np.linalg.eigvalsh(self.turn(x[1], d[1]) if self.LEFT else d[1] / 2)).max()
-                first = min(1.0, self.REACH / max(far, 1e-300))
-                for k in range(self.HALVE + 1):
-                    trial = self.move(x, d, first * 0.5 ** k)
-                    try:
-                        c = self.balance(*trial, keep=True)
-                    except (X.Uncertified, np.linalg.LinAlgError):       # no fallback to a looser cap: this trial is given up, and counted
-                        n["uncertified"] += 1
-                        continue
-                    g = self.norm((c["dU"], c["own"]))
-                    # a step is kept if the change that is still called for has become smaller, read with the old guide and in the old frame: that doesn't depend on units (Deuflhard's natural test)
-                    after = call(guide((-c["dU"], -inv @ c["dR"] @ herm(inv))))
-                    if after < (1 - 0.5 ** k / 4) * before if self.NATURAL else g < f:
-                        new = trial, c, first * 0.5 ** k
-                        break
-            else:
-                why = "linear solve"
-            if new is None and why is None:
-                why = "step"
-            self.tell("step %2d  still to go %.1e -> %.1e  balance %.2e -> %.2e  length %.3f  directions %2d, left %.0e  weakest motion 1e%d  worst K %.0e slack %.0e%s" % (
-                n["steps"], before if left < self.LINEAR else np.nan, after if new else np.nan, f, g if new else f, new[2] if new else 0, m + 1, left, np.floor(np.log10(b["weakest"].min())), b["cert"]["k"], b["cert"]["slack"], "  STOPS: " + why if why else ""))
+                    new, c, why, note = self.step(x, b, n, clock)
+                except TimeUp:
+                    why = "clock"
             if why:
+                n["why"] = why
+                return end(*self.word(m, n), m)
+            now = self.read(new, c)
+            note["moved"] = float(max(abs(now[k] / m[k] - 1) for k in ("bulk_", "energy", "share")))
+            x, b, m = new, c, now
+            n.update(steps=n["steps"] + 1, last=note, weak=(n["weak"] + [b["weakest"]])[-4:])
+            self.tell("step %2d  balance %.2e -> %.2e  length %.3f  directions %2d, left %.0e, moved %.0e  own size %.1e in block (%d, %d)  rate %.1e budget %.1e%% own momentum %.1e  weakest motion %.0e  most cut %d" % (
+                n["steps"], note["before"], note["after"], note["length"], note["directions"], note["left"], note["moved"], m["own_size"], *m["own_at"], m["rate"], 100 * m["budget"], m["own_momentum"], m["weakest"].min(), m["cut"]))
+            if keep:
+                keep(dict(U=x[0], A=x[1], n=dict(n)))
+
+    def step(self, x, b, n, clock=lambda: False):
+        """one Newton step.  Returns the new state, its balance, why it couldn't be made (None: it was), and notes"""
+        self.us = 1 / np.linalg.norm(x[0])
+        F = b["dU"], b["own"]
+        f = self.norm(F)
+        inv = np.zeros_like(x[1])
+        inv[:, 1:] = np.linalg.inv(x[1][:, 1:])
+        guide = self.prepare(x, b)
+        q, z, H = [tuple(-a / f for a in F)], [], np.zeros((self.MOST + 1, self.MOST))
+        for k in range(self.MOST):
+            if clock():
+                raise TimeUp
+            z.append(guide(q[-1]))
+            try:
+                v = self.slope(x, b, inv, z[-1])
+            except X.Uncertified:                                        # a kink so near that the difference can't be taken
+                n["uncertified"] += 1
+                return None, None, "uncertified caps", {}
+            for _ in range(2):
+                for i, qi in enumerate(q):
+                    g = self.dot(qi, v)
+                    H[i, k] += g
+                    v = tuple(p - g * y for p, y in zip(v, qi))
+            H[k + 1, k] = self.norm(v)
+            rhs = np.zeros(k + 2)
+            rhs[0] = f
+            y = np.linalg.lstsq(H[:k + 2, :k + 1], rhs, rcond=1e-14)[0]
+            left = float(np.linalg.norm(H[:k + 2, :k + 1] @ y - rhs) / f)
+            if left < self.LINEAR:
                 break
-            x, b = new[0], new[1]
-        return *x, dict(n, why=why, cert=b["cert"], weakest=float(b["weakest"].min()))
+            q.append(tuple(p / H[k + 1, k] for p in v))
+        n["directions"] += k + 1
+        if not left < self.LINEAR:
+            return None, None, "linear solve", {}
+        d = tuple(sum(c * p[i] for c, p in zip(y, z)) for i in (0, 1))
+        far = np.abs(np.linalg.eigvalsh(self.turn(x[1], d[1]))).max()
+        first, caps = min(1.0, self.REACH / max(far, 1e-300)), 0
+        for h in range(self.HALVE + 1):
+            if clock():
+                raise TimeUp
+            t = first * 0.5 ** h
+            trial = self.move(x, d, t)
+            try:
+                c = self.balance(*trial, keep=True)
+            except X.Uncertified:                                        # no fallback to a looser cap: this trial is given up, and counted
+                n["uncertified"], caps = n["uncertified"] + 1, caps + 1
+                continue
+            except np.linalg.LinAlgError:
+                continue
+            g = self.norm((c["dU"], c["own"]))
+            if g < f:
+                return trial, c, None, dict(before=f, after=g, length=t, left=left, directions=k + 1)
+        return None, None, "uncertified caps" if caps == self.HALVE + 1 else "step", {}
+
+    def slope(self, x, b, inv, z, eps=None):
+        """the derivative of the balance along z: one-sided difference of the whole balance, memory and cap anew"""
+        e = (eps or self.EPS) / max(self.norm(z), 1e-300)
+        c = self.balance(*self.move(x, z, e))
+        return (c["dU"] - b["dU"]) / e, inv @ (c["dR"] - b["dR"]) @ herm(inv) / e
 
     def prepare(self, x, b):
         ch, h = self.ch, b["hold"]

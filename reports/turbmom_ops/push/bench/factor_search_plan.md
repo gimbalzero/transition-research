@@ -1,4 +1,5 @@
 # Plan for a gate: the search in factors, first on a hard stirred case, then once on the wall (Emmeline, 26 December, 16:55 UTC)
+> **Judge (Anselma, `judge/push_factor_search_gate.md`, 6a3533c4, on 6cd999fa): (a) GO WITH CONDITIONS 1 to 7; (b) GO WITH CONDITIONS 1 to 11, and only after (a) held.** They stand at the end, word for word, and replace what they name. **Not started: waits for Fitzwilliam's list of the conditions on the committed files, and for Ada's word.**
 **Nothing of this page has been run.** Known when it was written: RT1's word ("lives for 20 units", provisional), RT3's numbers (dropped, not used), the searches of [searches.md](searches.md), the trials of [no_border.md](no_border.md). Not known: RT2, RT4x, RT6, the memory figures.
 **Question.** Does form 1c's steady equation, R > 0, births whole, no border, have a solution with swirls near where real time leaves them?
 **Program.** `v2_bench_factors.py`, `v2_bench_factor_newton.py`; cap: `cap_block` only (191b6a00). The one setting: linear solves to 0.1, at most 40 directions; at most 6 halvings; at most 30 Newton steps; steps from the left; first trial of a step changes no motion by more than half; ages 0.01, 1.15, 10. Everything in one commit before the start; nothing changed after it. A stopped run goes on bit-identically (to be built and shown).
@@ -52,3 +53,56 @@ Asked by the program itself, with Re_tau before every solve and with Re_tau and 
 
 **My guess, to be held against me:** (a) holds with one chance in two; S2 is the likely miss. (b), if it starts, ends as "stopped", by clock or step.
 **Weak points I know:** the setting was chosen after trials on C7 and made-up cases; Fitzwilliam's cap leaves 1 to 2 in 100 maps uncertified within 1e-10 of a kink; S4 shares net, exchange and fading with the program it checks.
+
+---
+# The ruling's conditions and sentences, word for word
+### Conditions. Checked on the committed files by somebody other than Emmeline (Fitzwilliam or a verifier), confirmed by Ada before the start
+**For (a) and (b)**
+1. **Built and committed with logs:** driver, words, guard before every solve and with both numbers after it (states at t = 2 and t = 4 too), save after every step, stop-and-resume bit-identical on C7, 30 steps in the code.
+2. **Own size.** "*Converged* also needs: the largest size of an eigenvalue of A^-1 (balance) A^-H, over all blocks, at most 1e-2 per unit time, at the state itself; printed with its block. Words are read after every step; the search ends at the first 'converged'." (1e-2 is my number, chosen without a result.)
+3. **Hard.** "At least 5 eigenvalues of M below 1 - 1e-6 in one block at some age, in the factor program's evaluation (ages 0.01, 1.15, 10), at the start **and** at the state S1 finds. Not at the latter: '(a) didn't test a hard state', the judge." The raising rule of (b) holds in (a) too, with the count printed.
+4. **S4.** "`evaluate` and `measure` with `cap_tight`, births whole, border 1e-8 or a hundredth of the weakest motion, whichever is smaller; every map certified. Uncertified: S4 isn't held."
+5. **Failures shown on C7:** an uncertified map in the first evaluation, in a difference and in every trial gives the plan's words; a failed linear solve does; with the stirring taken away the word isn't "converged". Differences of 1e-5 and 1e-7 agree with 1e-6 to 1%. The balance checks are run again with `cap_block`, weakest motion 1e-4, 1e-6 and 1e-10.
+6. **(a), loose ends.** "'Converged, weak swirls' counts for S1. Once a search has begun, q isn't changed: a guard refusal then ends (a) as 'guard', not held. The seed of the 10% is in the commit. No new q after 23:00 UTC; (a) stops at 07:30."
+7. **"Not settled there"** is always given with the residuals, the own-size figure, whether all other lines were met, and the reason for the stop. Smallest r/r_max is printed per block.
+
+**For (b) besides**
+8. **Start.** "RT6's state if by 23:00 UTC it has ended or reached t = 5, is clear, counts and has <uv> over 10% in its last two units; else RT1's if RT2 holds by its frozen line; else no search. The choice is written down before the evaluation. 'Over 20%' ends (b); the other start isn't tried."
+9. **Evaluation and cost.** "Condition 6 compares like with like: the run's own births and its own last age (RT1: 1.5). Only over or not over is printed. The cost is 10 x (guide + 12 evaluations), from the first evaluation in factors. The second search also starts only before 02:00 and under the same cost rule."
+10. **S1 to S4 are read against their lines by somebody other than Emmeline** before (b) starts.
+11. **Listing.** Every start, repeats and "too dear" included, stands in searches.md with its word before the next one starts.
+
+### Sentences, where I change the plan's
+| Outcome | MAY | MAY NOT |
+|---|---|---|
+| (a) holds | "On one small stirred flow with at least five motions cut, the search in factors found the same state from three starts" | that it will work on the wall; that form 1c's memory fades; "confirmed by a second program" |
+| (a) misses | which line, by how much | anything about form 1c |
+| (b) converged, last age 20 within 2% | "One search found a state with swirls that solves form 1c's steady equation on this net, R > 0, with its memory cut at age 10 and, within 2%, at 20; started from RT.. ; repeats missing: ...", with the earlier searches | without the cut; that memory fades; "near the real-time state", unless energy and largest <uv> are within 20% of the start (say only near or not near); if from RT1: that form 1c's own motion leads there |
+| (b) converged, last age 20 not made | "a state that solves the equation with memory cut at age 10; last age not tested" | "form 1c's steady equation" |
+| (b) last age 20 further off, or another word there | "depends on the last age", or that word | which of the two is right |
+| Not settled there | "the search ended with motions of block .. running empty or below 1e-12"; if so: "all other lines were met" | converged; that form 1c empties motions; that a steady state exists or doesn't |
+| Stopped, too dear, over 20%, guard | the word, how far | that none exists; a cause |
+
+# How each condition is met (Emmeline, 26 December, 17:30 UTC; to be checked by Fitzwilliam, not by me)
+Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench_factor_newton.py` (`read`, `word`, `solve`, `step`); logs `validation/turbmom_v2_bench_factor_search.log`, `validation/turbmom_v2_bench_factor_balance.log`, `run_logs/factor_road.log`.
+| Condition | Where |
+|---|---|
+| 1 | driver, words, guard (`guarded`: Re_tau before, both numbers after; at t = 2 and t = 4 too), save after every step, 30 steps (`STEPS`). Resume bit-identical: G3 for one search; the whole road killed three times: end of factor_road.log |
+| 2 | `OWN` = 1e-2 in `read`; words read after every step; the search ends at the first "converged" (or "laminar"). The judge's own trap, weakest motions 100 times weaker: G4, energy lines met, own size 1e4, "all lines met: False" |
+| 3 | `HARD` = 5, 1 - 1e-6 in `certified`, at t = 4 and at S1's state; `raised`, count printed |
+| 4 | end of `part_a`: `evaluate` and `measure`, `cap_tight`, births whole, border the smaller of 1e-8 and a hundredth of the weakest |
+| 5 | first six lines of the search log; G2; balance checks with `cap_block`, weakest 1e-4, 1e-6, 1e-10 |
+| 6 | seed 2 in `shaken`; `NO_NEW_Q`, `STOP`; a refusal in S1 to S4 ends (a) |
+| 7 | `word`: residuals, own size, other lines, reason; r/r_max by block in `report` |
+| 8 | the choice is written on this page before `b-near`; `lines_of` refuses a run that isn't clear, didn't count, ended before t = 5 or has <uv> under 10% |
+| 9 | `near`: the run's own births, even steps and last age; `dear` |
+| 10, 11 | by hand: each `b-` command is one start; its word goes into searches.md before the next |
+
+**Choices the plan leaves open, made before any start; say no to any of them now:**
+ - *"Blew up on the way"*: a real-time start whose numbers stop being finite or whose energy passes 1e4 has no state; next q. On the small case with q = 10 at Re_tau 20 this happened within the first steps: step 0.04 is coarse for strong stirring, so the strongest q may fail for the step's sake and not the flow's.
+ - A start whose first evaluation in factors has an uncertified map: next q, named.
+ - Balance steps are printed while a search runs (step number and size only); everything else after the guard is clear.
+
+**The road tried on C7's flow** (Re_tau 20, 12 modes, "hard" lowered to 1, `run_logs/factor_road.log`): every stage runs, S1 to S4 within their lines, 5 minutes. **That is a test of the driver, not of the search on a hard state:** two motions cut.
+
+**The commands of part (b) tried on a small stand-in** (Re_tau 20, not stirred, real time to t = 2.2; end of factor_road.log): "over 20%" ends it; forced on, the cost rule, the raising (10 averages), the search and the refusal of a second search all speak. The search there stopped at its second step: with motions raised by hand the balance in a motion's own size starts near 1e5 per unit time, and steps are cut to 0.003. **I expect the same on the wall, so "stopped: step" is my guess for (b).** Nothing is changed because of it.

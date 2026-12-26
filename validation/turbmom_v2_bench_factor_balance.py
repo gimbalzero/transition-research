@@ -26,11 +26,16 @@ apart = lambda a, b: size(a - b) / size(b)
 
 
 def state(floor):
-    """3 x 3 waves, 12 modes, Re_tau 60, energy 1; floor: every motion has at least this share of the largest of its block and wave"""
+    """3 x 3 waves, 12 modes, Re_tau 60, energy 1; floor: the weakest motion's share of the largest of its block and wave"""
     ch = B.Channel(B.Even(2, 2, np.pi, np.pi / 2), 12, 1 / 60, threads=1)
     U, R = Go.start(ch, 1.0)
     top = np.linalg.eigvalsh(R)[..., -1][..., None, None]
-    R = R + floor * top * np.eye(ch.n)
+    if floor > 1e-8:
+        R = R + floor * top * np.eye(ch.n)
+    else:                                                                # this start's own weakest motions are near 1e-9: the weakest of every block is lowered to the floor
+        e, v = np.linalg.eigh(R)
+        e[..., 0] = floor * e[..., -1]
+        R = (v * e[..., None, :]) @ herm(v)
     R[:, 0] = 0
     return ch, U, R
 
@@ -46,13 +51,13 @@ def tell(name, b):
 
 if __name__ == "__main__":
     pool = ProcessPoolExecutor(4)
-    for floor in (1e-4, 1e-6, 0.0):
+    for floor in (1e-4, 1e-6, 1e-10):
         ch, U, R = state(floor)
         A = X.factor(R)
         b = X.balance(ch, U, A, S, pool=pool)
-        name = "floor %.0e" % floor if floor else "no floor"
+        name = "floor %.0e" % floor
         tell(name, b)
-        if floor:                                                        # condition 2: every motion is above a border of a hundredth of the floor, so the present program solves the same thing
+        if floor > 1e-8:                                                 # condition 2: every motion is above a border of a hundredth of the floor, so the present program solves the same thing
             memory = N.Memory(border=1e-2 * floor, pool=pool, whole=True)
             ev = B.evaluate(ch, memory, U, R, S)
             dR, dU = B.residual(ch, ev, U, R)

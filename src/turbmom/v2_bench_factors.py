@@ -118,3 +118,14 @@ def turned(ch, O):
     new.fwh_, new.gwh_ = herm(new.fw_), herm(new.gw_)
     new.visc = herm(O) @ ch.visc @ O
     return new
+
+
+def raised(R, floor=1e-10):
+    """a start only: every eigenvalue below `floor` of the largest of its block and wave is raised to that.  Returns R and how many were raised"""
+    e, v = np.linalg.eigh(R)
+    top = np.maximum(e[..., -1:], 1e-300)
+    low = e < floor * top
+    low[:, 0] = False
+    out = (v * np.where(low, floor * top, e)[..., None, :]) @ herm(v)
+    out[:, 0] = 0
+    return (out + herm(out)) / 2, int(low.sum())
