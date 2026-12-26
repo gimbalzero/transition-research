@@ -1,0 +1,59 @@
+import numpy as np
+from geom import *
+rng=np.random.default_rng(1)
+# 1 trio conservation for any transverse T
+k=rng.normal(size=(5,3));p=rng.normal(size=(5,3));q=-k-p
+T=rng.normal(size=(5,3,3,3)); T=legs(T[:,None],proj(k),proj(p),proj(q))[:,0]
+e=np.einsum('nabc,nabc->n',beta(k),T),np.einsum('nbca,nabc->n',beta(p),T),np.einsum('ncab,nabc->n',beta(q),T)
+print('trio sum',np.abs(sum(e)).max(),'size',np.abs(e[0]).max())
+# 2 against textbook EDQNM geometry
+x=np.array([.7]);mu=np.array([.3]); c0,*r=coefs(x,mu); q=np.sqrt(1+x*x+2*x*mu)[0]; P,Q=.7,q
+cx=lambda a,b,c:(b*b+c*c-a*a)/(2*b*c)
+X,Y,Z=cx(1,P,Q),cx(P,1,Q),cx(Q,1,P)
+# dE/dt=int dp dq th (xy+z^3)/q E(q)[k^2E(p)-p^2E(k)], symmetrised p<->q; E=4 pi k^2 r ; d3p=2 pi p q dp dq
+pq=lambda P,Q,X,Y,Z:(X*Y+Z**3)/Q*(4*np.pi*Q*Q)
+a=pq(P,Q,X,Y,Z)*P*P ; b=pq(Q,P,X,Z,Y)*Q*Q
+print('coef ours',c0[0],' textbook',np.array([.5*(a+b),-.5*a,-.5*b])/(2*np.pi*P*Q))
+# 3 no longer-lived gain: equal r => X=0
+print('equipartition',c0.sum())
+# 4 tensor structure: brute azimuth integral with a random S for sigma1+leg+kin terms, compare to 2-function form
+S=rng.normal(size=(3,3));S=S+S.T;S-=np.trace(S)/3*np.eye(3)
+G=rng.normal(size=(3,3)); W=(G-G.T)
+nph=16;ph=2*np.pi*np.arange(nph)/nph
+x=.7;mu=.3;s=np.sqrt(1-mu*mu)
+Rot=np.linalg.qr(rng.normal(size=(3,3)))[0]
+k=np.tile([0,0,1.],(nph,1))@Rot.T;p=np.stack([x*s*np.cos(ph),x*s*np.sin(ph),x*mu+0*ph],1)@Rot.T;q=-k-p;v=[k,p,q]
+P=[proj(a) for a in v]; r=[1.3,.9,.4]; lam=[-2.,-3.,-1.5];A=[.3,-.8,.5];B=[1.1,.6,-.7];Ha=[.2,.5,-.4];Hb=[-.6,.3,.9]
+bk=beta(k)
+def run(gradU):
+    eps=1e-30;Se=1j*eps*gradU; S=(gradU+gradU.T)/2
+    w=[a+a@Se for a in v]   # k(t')=k+gradU^T k
+    nn=[np.einsum('ni,ij,nj->n',a,S,a)/np.einsum('ni,ni->n',a,a) for a in v]
+    R=[(r[l]*(1+1j*eps*lam[l]*nn[l]))[:,None,None]*proj(w[l])+1j*eps*(2*A[l]*P[l]@S@P[l]+B[l]*nn[l][:,None,None]*P[l]) for l in range(3)]
+    def L(a,l): 
+        n2=np.einsum('ni,ni->n',a,a)[:,None,None]
+        return np.eye(3)-Se+2*np.einsum('ni,nj->nij',a,a@Se)/n2-1j*eps*(2*Ha[l]*P[l]@S@P[l]+Hb[l]*nn[l][:,None,None]*P[l])
+    T=legs(sig(*w,*R),*[L(v[l],l) for l in range(3)]).sum(1).imag/eps
+    Y=np.einsum('ndbc,nabc->ad',bk,T)/nph
+    return Y+Y.T
+n=k[0];Pk=P[0][0]
+X1=run(S);X2=run(S+W)
+c0,K,N,LEG,SG=[c[0] for c in coefs(np.array([x]),np.array([mu]))]
+pr=np.array([r[1]*r[2],r[2]*r[0],r[0]*r[1]])
+def f(i):
+    o=K[i]@pr+sum(N[i,m,l]*lam[l]*pr[m] for m in range(3) for l in range(3))
+    for l in range(3): o+=-(Ha[l]*LEG[i,l,0]@pr+Hb[l]*LEG[i,l,1]@pr)+(A[l]*SG[i,l,0]@pr+B[l]*SG[i,l,1]@pr)/r[l]
+    return o
+dA=f(1);dB=f(0)+dA
+print('tensor form err',np.abs(X1-(2*dA*Pk@S@Pk+dB*(n@S@n)*Pk)).max(),'size',np.abs(X1).max(),' rotation part drops out',np.abs(X1-X2).max())
+# 5 memory kernel: brute h1 on a shell
+y=1.6;g,w=np.polynomial.legendre.leggauss(40);h=np.zeros((3,3));h0=h.copy()
+a,b=.7,-1.2
+for m,wm in zip(g,w):
+    for f_ in ph:
+        nn=Rot@np.array([np.sqrt(1-m*m)*np.cos(f_),np.sqrt(1-m*m)*np.sin(f_),m]);pp=y*nn;PP=np.eye(3)-np.outer(nn,nn)
+        c=2*wm*2*np.pi/nph*y**3*np.outer(pp,pp)/((n+pp)@(n+pp))
+        h+=c*(n@(2*a*PP@S@PP+b*(nn@S@nn)*PP)@n); h0+=c*(n@PP@n)
+J=hkern(np.array([y]))[:,0]; al=J[3]*a+J[4]*b; be=J[1]*a+J[2]*b+al
+print('h0 err',np.abs(Pk@h0@Pk-J[0]*Pk).max(),'h1 err',np.abs(Pk@h@Pk-(2*al*Pk@S@Pk+be*(n@S@n)*Pk)).max(),'size',np.abs(h).max())
+t=np.exp(np.arange(-7,3,.15));C=cum(t,.7);print('cum err',np.abs(C@np.exp(-t)-(np.exp(-.7*t)-np.exp(-t))/.3).max())

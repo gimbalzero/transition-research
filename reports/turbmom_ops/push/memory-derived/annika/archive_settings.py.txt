@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'archive_copy')
+import eighth, numpy as np
+for g in ('coarse','fine'):
+    r,b,sh,X=eighth.prepare(g)
+    n=b.numbers(); print(g,n,'k range',b.k[0],b.k[-1],len(b.k),'F peak',b.k[np.argmax(b.F)],'t',b.t[1],b.t[-1], 'E.k grid')
+    np.savez('arch_%s.npz'%g,k=b.k,E=b.E,F=b.F,t=b.t,Phi=b.Phi)

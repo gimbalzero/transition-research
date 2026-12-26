@@ -1,0 +1,14 @@
+"""Reads printed numbers of annika/report.md, table (ii), and zeroexp/zero logs. Question: is (ii) = forced answer + b (k/q)^d, d and shape of the unforced answer taken from zeroexp.log, one b per closure?"""
+import numpy as np
+x=np.array([10,100/3,100,1000/3])
+D={'1c':(.1185,-.576,(.7556,-.1628),[.096,-.023,-.131,-.263],[.231,.284,.345,.423]),
+'K1':(.1185,-.576,(.5622,-.0332),[.198,.119,.056,-.018],[.192,.220,.255,.300]),
+'K05':(.0863,-.566,(.7159,-.1103),[.203,.123,.062,-.007],[.197,.224,.257,.297])}
+for n,(d,sh,f,c1,c2) in D.items():
+    c1,c2=map(np.array,(c1,c2)); g=x**d
+    b=(c1[-1]-f[0])/g[-1]   # one number, from the last point only
+    print(n,'b %.3f'%b,'C1 fit',np.round(f[0]+b*g,3),'read',c1,'| C2 fit',np.round(f[1]+b*sh*g,3),'read',c2)
+# determinant of the scale-free answer (relative exponent 0: sg=2/3) and of the forced one (sg=0), from zero.log
+sg=np.arange(-.6,1.21,.05)
+T={'K0':(-.203,.961,1.003),'K05':(-.335,.951,.999),'K1=1c':(-.478,.934,.987)}
+for n,(a,b,c) in T.items(): print(n,'det forced %.3f, scale-free %.3f'%(a,b+(c-b)/3))

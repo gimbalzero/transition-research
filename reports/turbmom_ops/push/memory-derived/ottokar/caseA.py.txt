@@ -1,0 +1,96 @@
+import numpy as np, sys
+from scipy.interpolate import make_interp_spline
+from scipy.optimize import brentq
+from geom import *
+class Ext:  # spline in ln s; end behaviour linear ('l') or constant ('c')
+    def __init__(s,u,f,kind):
+        s.b=make_interp_spline(u,f,k=5); s.d=s.b.derivative(); s.u=u; s.kind=kind
+    def __call__(s,v):
+        w=np.clip(v,s.u[0],s.u[-1]); o=s.b(w)
+        return o+(v-w)*s.d(w) if s.kind=='l' else o
+class A:
+    def __init__(s,dt=.12,h=.5,nx=5,nmu=12,lo=-10.,hi=12.,sE=5/3):
+        s.sE=sE; s.c=(3-sE)/2; s.r=1/(4*np.pi)
+        s.u=np.arange(np.log(1e-4),np.log(400.),dt); s.s=np.exp(s.u); s.dt=dt
+        s.lx,s.mu,s.w=triads(lo,hi,h,nx,nmu); x=np.exp(s.lx); s.lq=.5*np.log(1+x*x+2*x*s.mu)
+        s.co=coefs(x,s.mu); s.lxmin=s.lx.min(); s.nmu=nmu; s.nx=nx; s.h=h
+        g,wg=np.polynomial.legendre.leggauss(nx+1); H=h/2
+        s.ly=np.concatenate([H*(j+.5+.5*g) for j in range(int(-40/H),int(16/H))]); s.wy=np.tile(H/2*wg,int(16/H)-int(-40/H))
+        s.J=hkern(np.exp(s.ly))*s.wy; s.Cu=cum(s.s)
+        s.round()
+    def round(s):
+        L=np.minimum(s.s**2,s.s)*.5
+        W=s.s/(1+s.s); sh=s.u[:,None]+s.c*s.ly[None]
+        for it in range(200):
+            eta=(np.exp(Ext(s.u,np.log(W),'l')(sh)-(s.c+2+s.sE)*s.ly)*s.r)@s.J[0]
+            Ln=s.Cu@eta; d=np.abs(Ln/L-1).max(); L=Ln; W=s.Cu@np.exp(-L)
+            if d<1e-13: break
+        s.eta=eta;s.L=L;s.W=W;s.g=np.exp(-L); fL=Ext(s.u,np.log(L),'l')
+        ex=lambda l:np.exp(np.minimum(fL(s.u[:,None]+s.c*l[None]),50.7))
+        s.ggg=np.exp(-L[:,None]-ex(s.lx)-ex(s.lq))*(s.s*s.dt)[:,None]
+        s.ggg[0]*=1/(1-np.exp(-s.dt))/1.  # int_0^{tau0}
+        e=-(2+s.sE); s.rp=s.r*np.exp(e*s.lx); s.rq=s.r*np.exp(e*s.lq)
+        s.pr=np.stack([s.rp*s.rq,s.rq*s.r,s.r*s.rp],1); s.th=s.ggg.sum(0)
+        s.I=(s.w*s.th*(s.co[0]*s.pr).sum(1)).sum()
+    def tail(s,f,ex):  # f per triad, IR tail  ~x^ex from the end of the lowest panel
+        n=s.nmu*s.nx; tot=f.sum(); a=(f[:n]).sum(); return tot+a/(np.exp(ex*s.h)-1)
+    def H(s,a,b,x0,forced):
+        """alpha,beta memory functions for R1=(a,b) k^(-13/3+x0); forced adds moved-wave eta"""
+        s23=s.s; sh=s.u[:,None]+s.c*s.ly[None]; y=np.exp((-5+x0)*s.ly)
+        Ha=np.zeros_like(s.s);Hb=Ha.copy()
+        mv=0*Ha
+        if forced:
+            de=Ext(s.u,s.eta/s.s,'c').d(s.u)*s.s+s.eta   # d eta/d ln s
+            m=(2/3)*(s.eta+de); C2=s.Cu
+            mv=s.s*(C2@m)-C2@(m*s.s)
+        for it in range(200):
+            Va=(s.W*a-s.r*(s.Cu@(s.g*Ha)))/s.W; Vb=(s.W*b-s.r*(s.Cu@(s.g*Hb)))/s.W
+            Wy=np.exp(Ext(s.u,np.log(s.W),'l')(sh))*y
+            va=Ext(s.u,Va,'c')(sh)*Wy; vb=Ext(s.u,Vb,'c')(sh)*Wy
+            al=va@s.J[3]+vb@s.J[4]; be=va@s.J[1]+vb@s.J[2]+al
+            Na=s.Cu@al;Nb=s.Cu@be; d=max(np.abs(Na-Ha).max(),np.abs(Nb-Hb).max()); Ha=Na;Hb=Nb
+            if d<1e-12*(1+np.abs(Ha).max()): break
+        return Ha,Hb+mv
+    def legterm(s,Ha,Hb,x0):
+        sc=s.s**2/(1+s.s); fa=Ext(s.u,Ha/sc,'c');fb=Ext(s.u,Hb/sc,'c'); o=[]
+        for l in(0*s.lx,s.lx,s.lq):
+            v=s.u[:,None]+s.c*l; S=np.exp(v); q=S*S/(1+S)*np.exp((x0-s.c)*l)
+            o.append([(s.ggg*fa(v)*q).sum(0),(s.ggg*fb(v)*q).sum(0)])
+        o=np.array(o) # leg,type,n
+        return np.einsum('ltn,nfltm,nm->fn',o,s.co[3],s.pr)
+    def M(s,x0):
+        c0,K,N,LEG,SG=s.co; out=np.zeros((2,2)); e=-13/3+x0
+        R=[1+0*s.lx,np.exp(e*s.lx),np.exp(e*s.lq)]; r=[s.r+0*s.lx,s.rp,s.rq]
+        other={0:(None,2,1),1:(2,None,0),2:(1,0,None)}  # leg l in product m: partner
+        for t in range(2):
+            Ha,Hb=s.H(1.-t,float(t),x0,False)
+            f=-s.legterm(Ha,Hb,x0)
+            for l in range(3):
+                for m in range(3):
+                    if other[l][m] is not None: f=f+SG[:,:,l,t,m].T*R[l]*r[other[l][m]]*s.th
+            f=f*s.w; v=[s.tail(f[i],2/3+x0) for i in(0,1)]
+            out[1,t]=v[0]+v[1]; out[0,t]=v[1]
+        return out
+    def src(s):
+        c0,K,N,LEG,SG=s.co; lam=-11/3
+        Ha,Hb=s.H(0.,0.,0.,True)
+        f=np.einsum('nfm,nm->fn',K+lam*N.sum(3),s.pr)*(s.ggg*s.s[:,None]).sum(0)-s.legterm(Ha,Hb,0.)
+        f=f*s.w; v=[s.tail(f[i],4/3) for i in(0,1)]
+        return np.array([v[1]-s.r, v[0]+v[1]+lam*s.r])
+def ko(**k):
+    d=.02; Ip=(A(sE=5/3+d,**k).I-A(sE=5/3-d,**k).I)/(2*d); d/=2; I2=(A(sE=5/3+d,**k).I-A(sE=5/3-d,**k).I)/(2*d)
+    P=(4*I2-Ip)/3*4*np.pi/1.5; return P**(-2/3)
+def C12(a,b): return 4*np.pi*(7*a-b)/-15,4*np.pi*(a-b)/15
+if __name__=='__main__':
+    for nm,kw in(('coarse',dict(dt=.2,h=.7,nx=4,nmu=8)),('fine',dict(dt=.12,h=.5,nx=5,nmu=14)),('fine,wide',dict(dt=.12,h=.5,nx=5,nmu=14,lo=-12.,hi=15.))):
+        K=ko(**kw); s=A(**kw); M=s.M(0.); S=s.src(); ab=-np.linalg.solve(M,S)
+        # Ko=1 run: times ~ r^-1/2, A ~ r*time ~ r^1/2
+        c=np.array(C12(*ab))*K**.5
+        print(nm,'balance at -5/3',s.I,'Ko',K,'settled A,B',ab*K**.5,'C1,C2',c,flush=True)
+        xs=np.linspace(-.4,.6,21); dt=[]
+        for x in xs: dt.append(np.linalg.det(s.M(x)))
+        print('  det',np.array2string(np.array(dt),precision=4))
+        for i in range(20):
+            if dt[i]*dt[i+1]<0:
+                p=brentq(lambda x:np.linalg.det(s.M(x)),xs[i],xs[i+1],xtol=1e-10); u,sv,v=np.linalg.svd(s.M(p)); a,b=v[-1]; c=C12(a,b)
+                print('  root p',p,'B/A',b/a,'C2/C1',c[1]/c[0],flush=True)

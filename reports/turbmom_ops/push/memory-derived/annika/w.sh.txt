@@ -1,0 +1,2 @@
+for kd in 1c K1 K05; do for st in endless bench; do echo $st $kd 20; done; done
+echo long 1c 20; echo endless 1c 32 fine; echo long K05 20; echo long K1 20
