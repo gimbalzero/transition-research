@@ -15,7 +15,7 @@ Asked by Ada; condition 1 of `judge/push_no_border_derivation.md`. Random matric
 "Met" needs all 72. If not, the page says at which size and which r it stops, and why if I can tell. Time per map is told; no line on it.
 **An independent check:** for size 4 and r down to 1e-12 the same conditions worked out with 60 digits.
 
-# Result (16:30 UTC): condition 1 can be met, down to r = 1e-12 and 29 motions
+# Result (16:19 UTC): condition 1 can be met, down to r = 1e-12 and 29 motions
 Program `src/turbmom/cap_factor.py`; logs [sizes 4 to 16](solver.log), [29](solver_29.log), [60 digits](digits.log), [quick way](quick.log). Random matrices only.
 
 | Line | Worst of 72 maps | |
