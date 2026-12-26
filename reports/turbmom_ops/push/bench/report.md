@@ -1,11 +1,11 @@
 # A test bench for pair-average closures on a plane channel: report (Emmeline)
 **DRAFT, 26 December, 18:55 UTC.** RT4x and RT6 aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
 
-## The answer in five lines (the real-time result isn't judged yet)
+## The answer in five lines
 1. The bench works: it solves a channel, mean flow included, for a closure with fading or without; a second program from the page alone agrees within 0.05% in energy and 0.003% in bulk velocity.
 2. **There is no answer about form 1c on a wall yet.** Three searches for its steady state gave "didn't settle", "no answer" and "died" (the last by a line, not by reaching rest).
 3. Where it stops: a search changes its state in ways form 1c itself never would, and with the cap in, it stalls far from the first lines. Without the cap the same search nearly closes, with averages that stay negative.
-4. So form 1c was followed in real time. **RT1, with its memory cut at 1.5 units: "lives for 20 units"** ([rt1_reading.md](rt1_reading.md)), as the exact equations on the same waves do. That is no steady state, and nothing about form 1c itself.
+4. So form 1c was followed in real time. **RT1, with its memory cut at 1.5 units: "lives for 20 units"** ([rt1_reading.md](rt1_reading.md)), as the exact equations on the same waves do, but with about 28% more energy. Judged: upheld with limits ([audit_real_time.md](audit_real_time.md)); the stretch that decides the word, t = 10 to 20, is unchecked so far. No steady state, and nothing about form 1c with its whole memory.
 5. Nothing here speaks of friction, of version 1, of any row, or of whether 1c has a steady state.
 
 ## What was built

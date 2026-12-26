@@ -6,6 +6,7 @@ import json
 import os
 import pickle
 import sys
+import time
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
@@ -86,6 +87,11 @@ FROM = {"RT1x": "RT1", "Cdead30": "Cdead", "RTcheckx": "RTcheck"}           # RT
 REAL.update({"RTcheck6": (6.0, 0.02, 1.6, 1.6, 1e-6, False), "RT6": (6.0, 0.02, 10.0, 10.0, 1e-6, False), "RT4x": (*REAL["RT4"][:2], 20.0, *REAL["RT4"][3:])})
 FROM["RT4x"] = "RT4"
 OVER = {"RT6": (1.5, 3.0), "RT4x": (1.5,), "RTcheck2": (0.1, 0.2), "RTcheck6": (0.4, 0.8)}         # P at these ages, at every whole t of the run itself (RTcheck2: at its end only)
+# late checks of RT1 (late_checks.md): RT2 and RT5 go on, only the end time changes; RT1w is RT1 with births whole.  They end by themselves at LATEST, so that the row guard is asked in every case
+REAL.update({"RT2x": (*REAL["RT2"][:2], 20.0, *REAL["RT2"][3:]), "RT5x": (*REAL["RT5"][:2], 20.0, *REAL["RT5"][3:]), "RT1w": REAL["RT1"], "RTcheckw": REAL["RTcheck"], "RTcheckc": (*REAL["RTcheck"][:2], 4.0, *REAL["RTcheck"][3:])})
+FROM.update({"RT2x": "RT2", "RT5x": "RT5"})
+WHOLE = {"RT1w", "RTcheckw"}
+LATEST = {**dict.fromkeys(("RT2x", "RT5x", "RT1w"), 1798359600), "RTcheckc": 0}             # 27 December 2026, 08:20 UTC; RTcheckc: at once after its tenth step, to try it
 SPARSE = {"RT6": 5, "RT4x": 5, "RTcheck6": 5}                                             # large states: saved every so many steps
 
 
@@ -160,7 +166,7 @@ def real_time(name, folder, Re=150.0):
             sys.exit(f"{FROM[name]} isn't extended: its word is '{was}'")
         path.write_bytes((folder / f"{FROM[name]}.state").read_bytes())
         print("goes on from a copy of the state of %s at t = %.2f, whose word was '%s'" % (FROM[name], q["t"], was), flush=True)
-    elif name in ("RT1x", "RT4x") and not path.exists():
+    elif name in ("RT1x", "RT4x", "RT2x", "RT5x") and not path.exists():
         sys.exit(f"{name} needs the state of {FROM[name]}")
     if name.startswith("RTcheck"):                                       # stirred, Re_tau 20: the machine and the program, not the channel
         sys.path.insert(0, str(ROOT / "validation"))
@@ -175,7 +181,13 @@ def real_time(name, folder, Re=150.0):
         with open(path, "rb") as f:
             st = pickle.load(f)
         print("resumed at t = %.2f" % st["t"], flush=True)
-    r = Go.RealTime(ch, *Go.start(ch, energy), dt, window, border=border, pool=pool, Q=Q, st=st, off=off)
+        if name in LATEST:                                               # the signs of the basis differ between processor types: the state is read against the run's own record at every birth it holds
+            from v2_bench_basis import mismatch
+            miss, last = mismatch(ch, st)
+            if max(last + list(miss[:, 1])) > 1e-9:
+                sys.exit(f"{name}: the state's basis isn't this machine's; refused")
+            print("basis: the same at all %d births held" % len(miss), flush=True)
+    r = Go.RealTime(ch, *Go.start(ch, energy), dt, window, border=border, pool=pool, Q=Q, st=st, off=off, whole=name in WHOLE)
     one = int(round(1 / dt))
     guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
     with guard.solve("plane", Re_tau=Re) as s:
@@ -183,6 +195,8 @@ def real_time(name, folder, Re=150.0):
             n = len(r.track) - 1
             leaks = [r.leak(j * one, (j + 1) * one) for j in range(n // one)]
             word = real_word(np.array(r.track, float), end, leaks, r.bad)
+            if not word and time.time() > LATEST.get(name, np.inf) and n >= 10:
+                word = "stopped by the clock"
             if word:
                 break
             try:
@@ -250,6 +264,30 @@ def real_windows(folder):
                 worst = max(worst, *map(abs, d))
                 asked.append(t)
         print("%s and %s %s" % (a, b, "agree up to t = %d" % asked[-1] if asked and worst <= 5 else "DON'T AGREE (at most %.1f%%)" % worst if asked else "can't be compared"))
+
+
+def real_late(folder):
+    """late_checks.md: RT2x, RT5x and RT1w against RT1 from t = 10 to their end, at every whole t and at any time; the line is 5%"""
+    read = lambda n: np.loadtxt(Path(folder) / f"{n}.csv", delimiter=",", skiprows=1)
+    one = read("RT1")
+    for n in ("RT2x", "RT5x", "RT1w"):
+        if not (Path(folder) / f"{n}.csv").exists():
+            print(n, "missing")
+            continue
+        q = read(n)
+        end = min(q[-1, 0], one[-1, 0])
+        for since in (1, 10):
+            both = [(a, q[np.argmin(np.abs(q[:, 0] - a[0]))]) for a in one if since - 1e-9 <= a[0] <= end + 1e-9]
+            if not both:
+                print("%s ended at t = %.2f: nothing to compare from t = %d" % (n, end, since))
+                continue
+            d = np.array([[a[0], *(100 * (b[k] / a[k] - 1) for k in (1, 2))] for a, b in both])
+            whole = d[np.abs(d[:, 0] - np.round(d[:, 0])) < 1e-6]
+            most = lambda x: "energy %.2f, largest <uv> %.2f" % tuple(np.abs(x[:, 1:]).max(0))
+            print("%s against RT1, t = %d to %.2f, per cent: whole t %s; any time %s: %s 5%%" % (n, since, end, most(whole), most(d), "within" if np.abs(d[:, 1:]).max() <= 5 else "OVER"))
+        for t in range(10, int(end + 1e-6) + 1, 2):
+            b = d[np.argmin(np.abs(d[:, 0] - t))]
+            print("   t = %2d: energy %+.2f, largest <uv> %+.2f" % (t, b[1], b[2]))
 
 
 def write_open(path, track):
@@ -392,6 +430,8 @@ def main(name, folder, Re=150.0):
 if __name__ == "__main__":
     if sys.argv[1] == "RTcompare":
         sys.exit(real_compare(sys.argv[2]))
+    if sys.argv[1] == "RTlate":
+        sys.exit(real_late(sys.argv[2]))
     if sys.argv[1] == "RTwindows":
         sys.exit(real_windows(sys.argv[2]))
     if sys.argv[1] == "figures":
