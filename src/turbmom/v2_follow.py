@@ -14,11 +14,13 @@ sym = lambda A: A + herm(A)
 
 
 class Follow:
-    def __init__(self, ch, memory, ages, weights, Q1, drift=None):
+    def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None):
         """memory(ch, U, R, ages, info) -> G; drift(tau, U) -> age x mean speed on the half heights for a net spaced by ratio, or None"""
         self.ch, self.memory, self.s, self.w, self.Q1, self.drift = ch, memory, ages, weights, Q1, drift
         self.L0 = ch.linear(0 * ch.mu)
         self.sums = 0
+        self.Q0 = 0 if Q0 is None else Q0                                    # a second, constant stirring: only for tests made up by hand
+        self.fail = fail                                                     # tests: called at every round, may raise
         self.size = np.sqrt(ch.mult[None, :, None, None])
 
     def dot(self, a, b):
@@ -38,7 +40,7 @@ class Follow:
         F, S = self.partners(R, G, U)
         ev = dict(G=G, F=F, S=S, w=self.w, info=info)
         L = ch.linear(U)
-        res = sym(L @ R) + exchange(ev, R) + q * self.Q1
+        res = sym(L @ R) + exchange(ev, R) + q * self.Q1 + self.Q0
         res[:, 0] = 0
         return ev, L, res, ch.push(R) - ch.nu * ch.mu * U
 
@@ -108,15 +110,26 @@ class Follow:
                     maps=ev["info"].get("maps", 0), cuts=max(ev["info"].get("cuts", [0]), default=0))
 
     def settle(self, U, R, q, energy=None, line=1e-3, most=30, tell=None):
-        """rounds until both residuals are below `line`; returns the state, its measure, and whether it got there"""
-        for n in range(most):
-            seen = self.look(U, R, q)
-            m = dict(self.measure(U, R, q, seen), n=n)
-            if tell:
-                tell(m)
-            if not np.isfinite(m["rate"]) or m["energy"] > 1e4 or m["energy"] < 0:
-                return U, R, q, m, False
-            if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line):
-                return U, R, q, m, True
-            U, R, q, _ = self.round(U, R, q, energy, seen=seen)
-        return U, R, q, m, False
+        """rounds until both residuals are below `line`; returns the state, its measure, and whether it got there.
+        Any exception, a number that isn't finite, or a linear solve that leaves more than 0.1 is a failed solve: (.., False), with the reason"""
+        m = dict(rate=float("nan"), mean=float("nan"), energy=float("nan"), n=0, why="")
+        try:
+            for n in range(most):
+                if self.fail:
+                    self.fail()
+                seen = self.look(U, R, q)
+                m = dict(self.measure(U, R, q, seen), n=n, why="")
+                if tell:
+                    tell(m)
+                if not np.isfinite([m["rate"], m["mean"], m["energy"], q]).all() or m["energy"] > 1e4 or m["energy"] < 0:
+                    return U, R, q, dict(m, why="numbers out of bounds"), False
+                if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line):
+                    return U, R, q, m, True
+                U, R, q, got = self.round(U, R, q, energy, seen=seen)
+                if not np.isfinite(got["left"]) or got["left"] > 0.1:
+                    return U, R, q, dict(m, why="linear solve left %.2f" % got["left"]), False
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except Exception as x:                                               # the kind of error only: its text isn't printed
+            return U, R, q, dict(m, why=type(x).__name__), False
+        return U, R, q, dict(m, why="rounds used up"), False
