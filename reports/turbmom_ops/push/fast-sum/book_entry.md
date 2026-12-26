@@ -41,3 +41,18 @@
 - A zero solved to 1e-4 is exact for the ages chosen, not for the equation; a memory that the cap keeps alive must be tried at longer last ages.
 
 **Unsure.** Whether 1c has a state without stirring at Re_tau 150; what the last age does to it.
+
+## 12-26, net A: does form 1c have a steady state with swirls and no stirring at Re_tau 150? (Fitzwilliam)
+**Question.** Follow the stirred steady state up from laminar flow; does the stirring q needed to hold it come back to zero?
+
+**Reasoning.** As in the entry above: only the length of the step is given, and a state without stirring is a zero of q on the path.
+
+**Outcome.** `NO ANSWER`, word "not finished": 12 hours, 23 states, last energy 0.2492 with q = +0.0011 (1% of the supply); planned end 24. Nothing follows about form 1c, in either direction. States 15 to 23 have averages below zero in 2 to 5 of 126 blocks.
+
+**Broke on.** The inner linear solve, from energy 0.23 on. It holds the memory fixed, so the cap's switching isn't its cause directly. Cause not found.
+**Taught.**
+- The small tests at Re_tau 20 showed that the path is followed rightly, not that the inner solve gets through at 150. Try the inner solve at the real size and a real energy before a long run.
+- A residual line set against the whole supply is loose for a wave with a millionth of the energy: averages there went below zero unseen. A line per wave is needed.
+- With stirring only 1% of the supply, a line of 1e-3 of the supply is 10% of the stirring: too loose to see q turn.
+
+**Unsure.** Why the inner solve fails; whether states solved to a line per wave would be free of negative averages; the question itself.
