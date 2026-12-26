@@ -2,6 +2,7 @@
 #include <cmath>
 #include <vector>
 #include <cstring>
+#include <cstdlib>
 typedef long L;typedef float F;
 extern "C" {
 // h_k = 2 sum_p (k.B_p.k) p p^T/|k+p|^2 for the nk waves ks; B sym: aa bb cc ab ac bc
@@ -44,4 +45,42 @@ void trio(int n,const int*lab,int M,const int*id,const int*cls,int no,const int*
     double tr=2*mult[io]*(Y[0][0]+Y[1][1]+Y[2][2]);o[3*t]+=tr;o[3*t+1]+=wd*tr;o[3*t+2]+=2*mult[io]*(Y[ax][bx]+Y[bx][ax]);}}}
  #pragma omp critical
  for(int t=0;t<3*nt;t++)out[t]+=o[t];}}
+// exchange X_k (3x3, dR/dt of 1c) for no waves outs at one moment, split in gain (no R_k in the source) and loss; ages m = 0..nt-1 with weights w.
+// G[m][wave][9]: from birth m to now; R[m][wave][9] at birth; lab waves kb[m][wave][3] at birth; know[wave][3] now. Partners: all waves of the box.
+void exch(int n,const int*lab,int M,const int*id,int no,const int*outs,int nt,const F*w,const F*know,const F*kb,const F*G,const F*R,double*out){
+ int W=2*M+1;
+ #pragma omp parallel for schedule(dynamic,1)
+ for(int io=0;io<no;io++){int i=outs[io];const int*a=lab+3*i;double o[2][3][3];memset(o,0,sizeof o);const F*K=know+3*(L)i;F Pt[3][3];proj(K,Pt);
+  for(int j=0;j<n;j++){const int*b=lab+3*j;int c[3]={-a[0]-b[0],-a[1]-b[1],-a[2]-b[2]};if(abs(c[0])>M||abs(c[1])>M||abs(c[2])>M)continue;
+   int q=id[((c[0]+M)*(L)W+c[1]+M)*W+c[2]+M];if(q<0||q<j)continue;F sym=q==j?1.f:2.f;
+   F T[2][3][3][3];memset(T,0,sizeof T);
+   for(int m=0;m<nt;m++){const F*kk=kb+3*((L)m*n);const F*k=kk+3*(L)i,*p=kk+3*(L)j,*r=kk+3*(L)q;F I[3][3]={{1,0,0},{0,1,0},{0,0,1}};
+    const F*Rk=R+9*((L)m*n+i),*Rp=R+9*((L)m*n+j),*Rq=R+9*((L)m*n+q),*gk=G+9*((L)m*n+i),*gp=G+9*((L)m*n+j),*gq=G+9*((L)m*n+q);
+    F Pk[3][3],Pp[3][3],Pq[3][3];proj(k,Pk);proj(p,Pp);proj(r,Pq);
+    // S^k_abc = (b_k)_ade Rp_bd Rq_ce with (b_k)_ade = (1/2)[k_d Pk_ae + k_e Pk_ad]
+    auto mv=[](const F*A,const F*v,F*x){for(int s=0;s<3;s++)x[s]=A[3*s]*v[0]+A[3*s+1]*v[1]+A[3*s+2]*v[2];};
+    auto mm=[](const F*A,const F B[3][3],F C[3][3]){for(int s=0;s<3;s++)for(int t=0;t<3;t++)C[s][t]=A[3*s]*B[0][t]+A[3*s+1]*B[1][t]+A[3*s+2]*B[2][t];};
+    F s0[3][3][3],s1[3][3][3];
+    {F x[3],y[3],C[3][3],D[3][3];mv(Rp,k,x);mv(Rq,k,y);mm(Rq,Pk,C);mm(Rp,Pk,D);for(int A=0;A<3;A++)for(int B=0;B<3;B++)for(int Z=0;Z<3;Z++)s0[A][B][Z]=.5f*(x[B]*C[Z][A]+y[Z]*D[B][A]);}
+    {F x[3],y[3],C[3][3],D[3][3];mv(Rk,p,x);mv(Rq,p,y);mm(Rq,Pp,C);mm(Rk,Pp,D);for(int A=0;A<3;A++)for(int B=0;B<3;B++)for(int Z=0;Z<3;Z++)s1[A][B][Z]=.5f*(x[A]*C[Z][B]+y[Z]*D[A][B]);}
+    {F x[3],y[3],C[3][3],D[3][3];mv(Rk,r,x);mv(Rp,r,y);mm(Rp,Pq,C);mm(Rk,Pq,D);for(int A=0;A<3;A++)for(int B=0;B<3;B++)for(int Z=0;Z<3;Z++)s1[A][B][Z]+=.5f*(x[A]*C[B][Z]+y[B]*D[A][Z]);}
+    for(int h=0;h<2;h++){F(*s)[3][3]=h?s1:s0;F u[3][3][3],v[3][3][3];
+     for(int x=0;x<3;x++)for(int y=0;y<3;y++)for(int z=0;z<3;z++)u[x][y][z]=gq[3*z]*s[x][y][0]+gq[3*z+1]*s[x][y][1]+gq[3*z+2]*s[x][y][2];
+     for(int x=0;x<3;x++)for(int y=0;y<3;y++)for(int z=0;z<3;z++)v[x][y][z]=gp[3*y]*u[x][0][z]+gp[3*y+1]*u[x][1][z]+gp[3*y+2]*u[x][2][z];
+     for(int x=0;x<3;x++)for(int y=0;y<3;y++)for(int z=0;z<3;z++)T[h][x][y][z]+=w[m]*(gk[3*x]*v[0][y][z]+gk[3*x+1]*v[1][y][z]+gk[3*x+2]*v[2][y][z]);}}
+   for(int h=0;h<2;h++){F Z[3][3];for(int x=0;x<3;x++)for(int d=0;d<3;d++){F e=0;for(int m=0;m<3;m++)e+=K[m]*(T[h][x][m][d]+T[h][x][d][m]);Z[x][d]=.5f*e;}
+    for(int x=0;x<3;x++)for(int d=0;d<3;d++)o[h][x][d]+=sym*(Pt[d][0]*Z[x][0]+Pt[d][1]*Z[x][1]+Pt[d][2]*Z[x][2]);}}
+  for(int h=0;h<2;h++)for(int x=0;x<3;x++)for(int d=0;d<3;d++)out[18*(L)io+9*h+3*x+d]=2*(o[h][x][d]+o[h][d][x]);}}
+// fifth-order B-spline values of nf fields g[f][z][y][x] (N^3, periodic, coefficients already prefiltered) at np points c[3][np] = (z,y,x) in grid units
+void spline5(int nf,int N,const F*g,int np,const double*c,double*out){
+ auto wt=[](double f,F*w){double d=f;for(int i=0;i<6;i++){double x=fabs(d+2-i),r;if(x<1)r=11./20+x*x*(-.5+x*x*(.25-x/12));else if(x<2)r=17./40+x*(5./8+x*(-7./4+x*(5./4+x*(-3./8+x/24))));else if(x<3){double y=3-x;r=y*y*y*y*y/120;}else r=0;w[i]=r;}};
+ // nf <= 16; fields interleaved so that one point is one vector
+ F*t=(F*)aligned_alloc(64,(L)N*N*N*16*sizeof(F));L n3=(L)N*N*N;for(L s=0;s<n3;s+=4096){L e=s+4096<n3?s+4096:n3;for(int f=0;f<16;f++){const F*h=g+f*n3;if(f<nf)for(L x=s;x<e;x++)t[16*x+f]=h[x];else for(L x=s;x<e;x++)t[16*x+f]=0;}}
+ for(int p=0;p<np;p++){F w[3][6];int id[3][6];for(int a=0;a<3;a++){double v=c[a*(L)np+p];int b=(int)floor(v);wt(v-b,w[a]);for(int i=0;i<6;i++)id[a][i]=((b-2+i)%N+N)%N;}
+  alignas(64) F s[16]={0};
+  for(int i=0;i<6;i++)for(int j=0;j<6;j++){F wy=w[0][i]*w[1][j];const F*r=t+(((L)id[0][i]*N+id[1][j])*N)*16;for(int k=0;k<6;k++){const F*q=r+16*id[2][k];F ww=wy*w[2][k];
+   #pragma omp simd
+   for(int f=0;f<16;f++)s[f]+=ww*q[f];}}
+  for(int f=0;f<nf;f++)out[f*(L)np+p]=s[f];}
+ free(t);}
 }

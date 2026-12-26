@@ -3,6 +3,7 @@ Every wave of the box has its own 3x3 answer G; nothing is assumed round but the
   dG_k/dt = [L_k(t) - nu k(t)^2 - P h_k P] G,  h_k = 2 sum_p (k.[int_0^t A_p R_p(t) A_p^T dr].k) p p^T/|k+p|^2,  dA_p/dr = -(1/2) P (h_p(r) + nu p^2) A_p      (all waves at time t)
 Ways to carry the shear:
   '1c'     as written; the stirrers' averages R_p(t) follow exact linear motion from their round start (exchange left out of their change)
+  '1cX'    as written, the exchange included in the change of R_p at first order in S (partners.py): this is form 1c
   '1cR0'   as 1c, stirrers kept round (for the size of that choice)
   'size'   legs move by exact linear motion; the rate of forgetting is the unsheared one of the wave's present size, the same in all directions
   'label'  the same with the rate of the wave's size at birth"""
@@ -18,7 +19,7 @@ TRIOS = {"L": ("B", [("H", "Q1"), ("Q1", "H")]), "M": ("B", [("H", "Q2"), ("Q2",
 
 def lib():
     s = HERE / "sheo.cpp"; so = Path(os.environ.get("TMPDIR", "/tmp")) / ("sheo_%s.so" % hashlib.md5(s.read_bytes()).hexdigest()[:10])
-    if not so.exists(): subprocess.check_call(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", str(s), "-o", str(so)])
+    if not so.exists(): subprocess.check_call(["g++", "-O3", "-march=native", "-mprefer-vector-width=512", "-ffast-math", "-fopenmp", "-shared", "-fPIC", str(s), "-o", str(so)])
     return ctypes.CDLL(str(so))
 
 
@@ -28,6 +29,9 @@ def expm(M):
     for j in range(2, 9): T = T @ M / j; E = E + T
     for _ in range(4): E = E @ E
     return E
+
+
+MIR = np.array([[1, -1, -1], [-1, 1, 1], [-1, 1, 1.]])                                  # reflection x -> -x: turns +S into -S
 
 
 class Sheory:
@@ -41,7 +45,7 @@ class Sheory:
         for s, f in (((1, 1, -1), F), ((-1, -1, 1), F), ((-1, -1, -1), None), ((1, 1, 1), None)):
             j = at(lr * np.array(s)); self.src[j] = np.arange(len(self.rep)); self.flip[j] = F if f is not None else 1.0; c[j] = 1
         assert c.all(); self.mult = np.bincount(self.src, minlength=len(self.rep)).astype(np.float32); self.cnt = np.bincount(self.q, minlength=K2 + 1)
-        self.kr = lr.astype(float)
+        self.kr = lr.astype(float); self.mir = self.src[at(lr * np.array([-1, 1, 1]))]; self.mflip = self.flip[at(lr * np.array([-1, 1, 1]))]
 
     full = lambda self, X: X[self.src] * self.flip                                   # from one of four waves to all
 
@@ -79,7 +83,7 @@ class Sheory:
             o[i + 1] = np.bincount(q, self.mult * np.trace(h, axis1=1, axis2=2) / 2, self.K2 + 1) / np.maximum(m, 1)
         return o
 
-    def answers(self, U, S, t, way, H=None):
+    def answers(self, U, S, t, way, H=None, part=None):
         """G[t, quarter, 3, 3]; U = energy of a wave by its squared label; H = rates0(U, t) for the last two ways"""
         k0 = self.kr; q = self.q[self.rep]; P0 = self.proj(k0); G = [P0]; dt = t[1] - t[0]; old = None; has = np.nonzero(self.cnt)[0][1:]; Rl = expm(np.zeros_like(P0)); u = U[q][:, None, None]; pl = None
         for j, tj in enumerate(t):
@@ -87,8 +91,9 @@ class Sheory:
             if j:                                                                      # exact linear motion of the stirrers' averages, beyond the unsheared balance
                 m = (lin + pl) / 2 - self.nu * (((k2 + pk2) / 2 - q)[:, None, None]) * np.eye(3); Rl = expm(dt * m) @ Rl
             pl, pk2 = lin, k2
-            if way in ("1c", "1cR0"):
+            if way in ("1c", "1cR0", "1cX"):
                 R = P @ (Rl @ (u * P0) @ Rl.transpose(0, 2, 1)) @ P if way == "1c" else u * P
+                if way == "1cX": R = part.at(tj) if S >= 0 else MIR * part.at(tj)[self.mir] * self.mflip
                 h = self.fading(S, t[:j + 1], R, k, P)
             else:
                 x = np.sqrt(k2) if way == "size" else np.sqrt(q); h = np.interp(np.log(x), np.log(has) / 2, np.log(np.maximum(H[j][has], 1e-12))); far = x > np.sqrt(has[-1]); h = np.exp(h + np.where(far, 2 / 3 * np.log(x / np.sqrt(has[-1])), 0)) if j else 0 * x
@@ -103,8 +108,9 @@ class Sheory:
         q = self.q[self.rep]; o = (q >= lo * lo - 1e-9) & (q < hi * hi); g = G[:, o]; w = self.mult[o] * U[q[o]]; tr = np.trace(g, axis1=2, axis2=3); d = 2 * self.kr[o, 0] * self.kr[o, 1] / q[o]
         return np.stack([tr @ w, tr @ (w * d), (g[:, :, 0, 1] + g[:, :, 1, 0]) @ w, (g[:, :, 0, 1] - g[:, :, 1, 0]) @ w], 1)
 
-    def trio(self, c, G, S, t, U):
-        out, pairs = TRIOS[c]; nt = len(t); g = np.stack([self.full(x) for x in G]).astype(np.float32).reshape(nt, self.n, 9); kt = np.stack([self.waves(S, x, self.l) for x in t]).astype(np.float32); u = U[self.q]
-        o = self.rep[(self.cls[self.rep] & BIT[out]) > 0].astype(np.int32); m = self.mult[self.src[o]].astype(np.float32); F = np.zeros((nt, 3)); g = np.ascontiguousarray(g); kt = np.ascontiguousarray(kt)
+    def trio(self, c, G, S, t, U, every=None):
+        """class S (very many trios): only one in `every` of the output waves, the same ones each time"""
+        every = every or (6 if c == "S" else 1); out, pairs = TRIOS[c]; nt = len(t); g = np.stack([self.full(x) for x in G]).astype(np.float32).reshape(nt, self.n, 9); kt = np.stack([self.waves(S, x, self.l) for x in t]).astype(np.float32); u = U[self.q]
+        o = self.rep[(self.cls[self.rep] & BIT[out]) > 0].astype(np.int32)[::every]; m = every * self.mult[self.src[o]].astype(np.float32); F = np.zeros((nt, 3)); g = np.ascontiguousarray(g); kt = np.ascontiguousarray(kt)
         for a, b in pairs: self.lib.trio(self.n, P_(self.l), self.M, P_(self.id), P_(self.cls), len(o), P_(o), P_(m), BIT[a], BIT[b], nt, P_(kt), P_(g), P_(u), 0, 1, P_(F))
         return F

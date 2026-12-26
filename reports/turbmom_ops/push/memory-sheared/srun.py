@@ -5,9 +5,10 @@ Kept of the sheared runs: answers to nudges, and two-time averages freed of the 
 import os, sys, time
 import numpy as np
 from scipy import fft as sfft
-from scipy.ndimage import map_coordinates
 from sbox import SBox
 from box import CLASSES
+from sheory import lib, P_
+LIB = lib()
 ED = [0.5, 2.5, 5.0, 8.0, 12.7, 16.0, 32.0, 1e9]
 
 
@@ -20,10 +21,10 @@ class Path:
 
     def at(self, a):
         g = self.b.phys((a * self.sp).astype(self.b.ct)); c = (self.X[::-1] * (self.b.N / (2 * np.pi))) % self.b.N
-        return np.stack([map_coordinates(q, c, order=5, prefilter=False, mode="grid-wrap") for q in g])
+        g, c = np.ascontiguousarray(g, np.float32), np.ascontiguousarray(c); o = np.empty((len(g), c.shape[1])); LIB.spline5(len(g), self.b.N, P_(g), c.shape[1], P_(c), P_(o)); return o
 
     def advance(self, u, d, h):
-        b = self.b; k = b.k0; U = self.at(u); J = self.at(np.stack([1j * k[j] * u[i] for i in range(3) for j in range(3)])).reshape(3, 3, -1); D = self.at(d) + np.einsum("ijp,jp->ip", J, self.dX); self.vel = (U, D)
+        b = self.b; k = b.k0; A = self.at(np.concatenate([u, d, np.stack([1j * k[j] * u[i] for i in range(3) for j in range(3)])])); U, J = A[:3], A[6:].reshape(3, 3, -1); D = A[3:6] + np.einsum("ijp,jp->ip", J, self.dX); self.vel = (U, D)
         W, Y = U.copy(), D.copy(); st = b.S * b.t; W[b.a] -= st * U[b.b_]; Y[b.a] -= st * D[b.b_]; old = self.old; self.old = (W, Y)
         if h:
             f, g = (1.0, 0.0) if old is None else (1.5, -0.5); old = old or (W, Y); self.X = self.X + h * (f * W + g * old[0]); self.dX = self.dX + h * (f * Y + g * old[1])
