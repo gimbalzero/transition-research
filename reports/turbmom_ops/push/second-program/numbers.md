@@ -238,4 +238,4 @@ case D, border 1e-6, steps 0.01 and 0.005
 | 2 | energy of waves (2, 2) | 0.00136746 | 0.00136703 | 0.00136688 | -0.032% |
 | 2 | lowest average over the largest | 9.3e-10 | 4.6e-10 | | |
 
-**Correction to this note, 26 December, 13:45 UTC.** The sizes above were measured at the start and at the last saved state only, and I called them the largest. They aren't: early in case D the reading is **-0.21% at t = 0.2 and -0.30% at t = 0.4** (`run_logs/uv_reading_early.log`). The case B value at t = 0.2 is in report.md. Early values of S and N weren't measured. Still a reading error only.
+**Correction to this note, 26 December, 13:45 UTC.** The sizes above were measured at the start and at the last saved state only, and I called them the largest. They aren't: early in case D the reading is **-0.21% at t = 0.2 and -0.30% at t = 0.4** (`run_logs/uv_reading_early.log`). In case B at t = 0.2 it is -0.17% at both steps. Early values of S and N weren't measured. Still a reading error only.
