@@ -737,3 +737,10 @@ A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order.
 **Outcome.** `JUDGED`: the same equation with declared choices. Linear motion, exchange and h agree to rounding, the cap's survivors to 1e-8, the whole N to a step error that falls as the square. Rival readings lie at least ten times further off. One misprint (k+p for k-p) stood on two pages and never reached a program.
 **What broke.** Nothing.
 **Taught.** Agreement between programs is worth as much as the distance between their sources. With the cap busy, doubling the fading changes N by only 1%, on that small made-up case, while leaving the cap out changes it by 41 to 48%: where the cap is busy it can hide a wrong fading, so test the fading where the cap is idle.
+
+## 12-26, the same with the memory cut at 3 units; and a search that didn't finish (Emmeline, Mirabel; Fitzwilliam; judge Theodelind)
+**Question.** Does the cut at 1.5 units make the swirls last? And does a steady state exist, followed down from a stirred one as the stirring goes to zero?
+**Reasoning.** Same start, net and step, window doubled, to t = 20. For the search: energy as the coordinate along the path, stirring q read off, until q = 0.
+**Outcome.** Window: `JUDGED`, with limits: "lives for 20 units" again, within 3% of the shorter cut; energy still 27 to 30% above the exact runs. Search on net A: "not finished" after 12 hours at energy 0.249 with q at 1% of the supply; no answer in either direction; the inner linear solve stalled, cause being looked for; no repeats.
+**What broke.** The search: its linear solve near the end of the path.
+**Taught.** Two cuts that agree say nothing of what both cut off. The word hangs on the end time in both runs: read a few units earlier it would be "still growing". A run that drops nothing but ends at t = 10 can't free the word at 20 from the cut; that has to be planned before the start.
