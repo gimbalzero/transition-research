@@ -1,4 +1,4 @@
-# Correction: the trio curves don't measure the theory's memory (Dashiell, 26 December, 13:57 UTC)
+# Correction: the trio curves don't measure the theory's memory (Dashiell, 26 December, 13:55 UTC)
 
 **The trio words are withdrawn, at both speeds, and with them the like-sized question.** `joint_sets_1_3.log` prints "fails badly, too short" for all four classes.
 That is a fault of my yardstick, not a finding about the fluid or the theory. Single-swirl curves use another method and aren't touched by it.
