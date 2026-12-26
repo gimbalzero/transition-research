@@ -1,0 +1,27 @@
+balance at Z: 1.1e-08 %
+seed 1, e 1e-01: change per e 5.3231 (+), 5.3143 (-); the two signs differ by 0.7%
+seed 1, e 1e-02: change per e 5.3197 (+), 5.3189 (-); the two signs differ by 0.1%
+seed 1, e 1e-03: change per e 5.3194 (+), 5.3193 (-); the two signs differ by 0.0%
+seed 1, e 1e-04: change per e 5.3193 (+), 5.3193 (-); the two signs differ by 0.0%
+seed 1, e 1e-05: change per e 5.3193 (+), 5.3193 (-); the two signs differ by 0.0%
+seed 1, e 1e-06: change per e 5.3193 (+), 5.3193 (-); the two signs differ by 0.0%
+seed 2, e 1e-01: change per e 5.2850 (+), 5.2907 (-); the two signs differ by 0.7%
+seed 2, e 1e-02: change per e 5.2881 (+), 5.2887 (-); the two signs differ by 0.1%
+seed 2, e 1e-03: change per e 5.2884 (+), 5.2884 (-); the two signs differ by 0.0%
+seed 2, e 1e-04: change per e 5.2884 (+), 5.2884 (-); the two signs differ by 0.0%
+seed 2, e 1e-05: change per e 5.2884 (+), 5.2884 (-); the two signs differ by 0.0%
+seed 2, e 1e-06: change per e 5.2884 (+), 5.2884 (-); the two signs differ by 0.0%
+settle on 15 ages: left of the balance, %: [61.9, 8.74, 3.17, 0.537, 0.062, 0.00949, 0.0014, 0.000494, 0.000112, 1.66e-05, 5.49e-06, 1.5e-06, 1.85e-07] moved from the first state by 11.21%; maps 52; lowest eigenvalue of R over each wave's largest 1e-03
+settle on 29 ages: left of the balance, %: [14.4, 2.94, 0.588, 0.204, 0.0433, 0.00869, 0.0026, 0.000388, 5.01e-05, 4.77e-06, 1.23e-06, 2.82e-07] moved from the first state by 2.88%; maps 142; lowest eigenvalue of R over each wave's largest 2e-03
+# real time
+(0.0, 0.375) (0.1, 0.282) (0.2, 0.361) (0.3, 0.793) (0.4, 2.02) (0.5, 3.95) (0.6, 4.76) (0.7, 6.19) (0.8, 6.56) (0.9, 7.15) (1.0, 7.99) (1.1, 8.42) (1.2, 8.57) (1.3, 8.68) (1.4, 8.62) (1.5, 8.83) (1.6, 8.87) (1.7, 9.27) (1.8, 9.46) (1.9, 9.26) (2.0, 9.63) (2.1, 9.6) (2.2, 9.81) (2.3, 9.7) (2.4, 9.61) (2.5, 9.6) (2.6, 9.23) (2.7, 9.14) (2.8, 9.22) (2.9, 9.18) 
+real time, step 0.1, push 0.01, cap: lowest eigenvalue of R over each wave's largest -3e-01
+(0.0, 0.376) (0.1, 0.183) (0.2, 0.111) (0.3, 0.0725) (0.4, 0.0539) (0.5, 0.0429) (0.6, 0.035) (0.7, 0.0291) (0.8, 0.0241) (0.9, 0.0202) (1.0, 0.0169) (1.1, 0.0142) (1.2, 0.0119) (1.3, 0.01) (1.4, 0.00841) (1.5, 0.0071) (1.6, 0.00602) (1.7, 0.00514) (1.8, 0.00443) (1.9, 0.00384) (2.0, 0.00336) (2.1, 0.00297) # plain renewals from Z pushed by 1%
+plain renewals, exact [] distance %: [0.376, 0.00965, 0.00231, 0.00018, 2.83e-05, 3.2e-06, 3.22e-07, 2.69e-08, 3.39e-09, 2.99e-09, 2.68e-09, 2.73e-09]
+plain renewals, held [] distance %: [0.376, 0.0469, 0.0209, 0.0118, 0.00798, 0.00628, 0.00537, 0.00478, 0.00431, 0.00389, 0.00351, 0.00315]
+plain renewals, polish [] distance %: [0.376, 0.022, 0.00456, 0.00138, 0.000199, 2.35e-05, 9.12e-06, 2.11e-06, 3.47e-07, 1.24e-07, 4.44e-08, 1.42e-08]
+plain renewals, together [] distance %: [0.376, 0.0469, 0.00716, 0.00218, 0.000341, 0.000112, 2.3e-05, 7.7e-06, 8.64e-07, 1.74e-07, 6.49e-08, 1.93e-08]
+# settled without the cap, then the cap switched on
+safe start, energy 1: cap on after 5 evaluations; left of the balance, %: [96.7, 818.0, 90.2, 3.86, 0.213, nan, 8.79, 0.841, 0.196, 0.0309, 0.0053, 0.000819]; distance from Z 0.00014%
+safe start, energy 20: cap on after 5 evaluations; left of the balance, %: [1310.0, 253.0, 24.7, 1.0, 0.137, nan, 8.71, 0.818, 0.199, 0.0309, 0.0053, 0.000818]; distance from Z 0.00014%
+safe start, energy 5: cap on after 4 evaluations; left of the balance, %: [82.4, 303.0, 13.8, 0.757, nan, 9.28, 0.903, 0.189, 0.0305, 0.00522, 0.000811]; distance from Z 0.00014%

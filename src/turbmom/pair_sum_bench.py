@@ -186,11 +186,12 @@ def cap_one(job):
     return M, ok, int((np.linalg.eigvalsh(M) < 1 - 1e-4).sum())
 
 
-def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, threads=4):
+def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, threads=4, relative=False, border=1e-9):
     """one renewal with only the memory G held: gain and loss are solved for together, by GMRES over all waves at once.
 
     ev: what v2_bench.evaluate returned for (Um, R). The bench's own renewal (F and S held) serves as the guide.
     Each inner step costs one more partner sum over all ages, none of the memory. drift(tau) -> age x U(y) for a RatioNet, or None.
+    relative: errors are measured against each motion's own energy, not in total: the cap answers weak motions like a square root.
     Returns the new R and the number of inner steps."""
     from .v2_bench import solve_waves
     L, w, ages = ch.linear(Um), ev["w"], ev["ages"]
@@ -215,7 +216,13 @@ def renew_together(ch, ev, Um, R, Q=0, drift=None, dt=1e12, tol=0.1, most=20, th
     res = sym(L @ R) + exchange(ev, R) + Q
     res[:, 0] = 0
     guide = lambda b: solve_waves(L, dict(ev, F=0 * ev["F"]), np.zeros_like(R), dt, b, tol=1e-3, threads=threads)[0]
-    dot = lambda a, b: float((np.conj(a * size) * (b * size)).sum().real)
+    if relative:
+        e, W = np.linalg.eigh(R)
+        W = W / np.sqrt(np.maximum(e, border * np.maximum(e[..., -1:], 1e-300)))[..., None, :]
+        view = lambda a: np.where(ch.mult[None, :, None, None] > 0, herm(W) @ a @ W, 0)
+        dot = lambda a, b: float((np.conj(view(a)) * view(b)).sum().real)
+    else:
+        dot = lambda a, b: float((np.conj(a * size) * (b * size)).sum().real)
     beta = np.sqrt(dot(res, res))
     q, z, H = [-res / beta], [], np.zeros((most + 1, most))
     for m in range(most):
@@ -244,3 +251,97 @@ def inside(R, d, border=1e-6, keep=0.2):
     lam, W = np.linalg.eigh((herm(V) @ (R + d) @ V) / q[..., None] / q[..., None, :])
     A = V @ (q[..., None] * W)
     return (A * np.maximum(lam, keep)[..., None, :]) @ herm(A)
+
+
+class Memory1c:
+    """form 1c's memory as in v2_bench.Form1c, but the fading h of every age step can be kept and used again: memory(ch, U, R, s, info) computes
+    it, memory.again(ch, R) goes through the ages with the kept fading, and the cap for the R it is given"""
+
+    def __init__(self, cap=True, border=1e-6, pool=None):
+        self.cap, self.border, self.pool = cap, border, pool
+
+    def __call__(self, ch, Um, R, s, info):
+        from .v2_bench import empty, expm
+        L, A, J = ch.linear(Um), empty(ch), np.zeros_like(R)
+        self.steps = []
+        for d in np.diff(s):
+            h = ch.fade(J + d / 2 * (A @ R @ herm(A)))
+            K = -(h + ch.visc) / 2
+            mid = expm(d / 2 * K) @ A
+            J = J + d * mid @ R @ herm(mid)
+            A = expm(d * K) @ A
+            self.steps.append(expm(d * (L - h)))
+        return self.again(ch, R, info)
+
+    def again(self, ch, R, info=None):
+        from .v2_bench import empty
+        from .v2_bench_cap import Cap
+        G, cap = empty(ch), Cap(R, self.border, self.pool) if self.cap else None
+        if cap:
+            G = cap.start(G)
+        g = [G]
+        for E in self.steps:
+            G = E @ G
+            g.append(cap(G) if cap else G)
+            G = g[-1]
+        if cap and info is not None:
+            info.update(cap.info())
+        return np.array(g)
+
+
+def renew_fading_held(ch, memory, ev, Um, R, Q=0, drift=None, tol=0.1, most=20, threads=4, tell=None):
+    """one renewal with only the fading held: the cap answers R within it.  Newton with differences and GMRES, guided by the bench's own
+    renewal; the step is halved until the balance is better.  Returns the new R and the number of passes (cap's maps and one partner sum each)"""
+    from .v2_bench import exchange, solve_waves
+    L, w, ages, passes = ch.linear(Um), ev["w"], ev["ages"], [0]
+
+    def balance(X):
+        passes[0] += 1
+        G = memory.again(ch, X)
+        call = lambda q: ch.partners(q[0] @ X, q[0]) if drift is None else ch.partners(q[0] @ X, q[0], drift(q[1]))
+        with ThreadPoolExecutor(threads) as ex:
+            FS = list(ex.map(call, zip(G, ages)))
+        z = L @ X
+        r = z + herm(z) + exchange(dict(w=w, G=G, F=[a for a, _ in FS], S=[b for _, b in FS]), X) + Q
+        r[:, 0] = 0
+        return r
+    z = L @ R
+    res = z + herm(z) + exchange(ev, R) + Q
+    res[:, 0] = 0
+    e, V = np.linalg.eigh(R)
+    W = V / np.sqrt(np.maximum(e, 1e-6 * np.maximum(e[..., -1:], 1e-300)))[..., None, :]
+    size = np.sqrt(ch.mult[None, :, None, None])
+    dot = lambda a, b: float((np.conj(a * size) * (b * size)).sum().real)
+    rate = lambda a: float((ch.mult * np.abs(np.linalg.eigvalsh(a)).sum((0, -1))).sum())
+
+    def linear(d):
+        d = (d + herm(d)) / 2
+        eps = 1e-3 / max(np.abs(np.linalg.eigvalsh(herm(W[:, 1:]) @ d[:, 1:] @ W[:, 1:])).max(), 1e-300)      # small against every motion's own energy
+        return (balance(R + eps * d) - res) / eps
+    guide = lambda b: solve_waves(L, dict(ev, F=0 * ev["F"]), np.zeros_like(R), 1e12, b, tol=1e-3, threads=threads)[0]
+    beta = np.sqrt(dot(res, res))
+    q, z, H = [-res / beta], [], np.zeros((most + 1, most))
+    for m in range(most):
+        z.append(guide(-q[-1]))
+        v = linear(z[-1])
+        for i, b in enumerate(q):
+            H[i, m] = dot(b, v)
+            v = v - H[i, m] * b
+        H[m + 1, m] = np.sqrt(dot(v, v))
+        q.append(v / (H[m + 1, m] + 1e-300))
+        rhs = np.zeros(m + 2)
+        rhs[0] = beta
+        y = np.linalg.lstsq(H[: m + 2, : m + 1], rhs, rcond=None)[0]
+        if np.linalg.norm(H[: m + 2, : m + 1] @ y - rhs) < tol * beta:
+            break
+    d = sum(a * b for a, b in zip(y, z))
+    d, was, t = (d + herm(d)) / 2, rate(res), 1.0
+    for _ in range(5):
+        X = inside(R, t * d)
+        now = rate(balance(X))
+        if now < (1 - 0.1 * t) * was:
+            break
+        t /= 2
+    if tell is not None:
+        tell.append((m + 1, t))
+    return X, passes[0]

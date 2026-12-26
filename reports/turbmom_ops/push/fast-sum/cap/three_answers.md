@@ -1,0 +1,27 @@
+# Does form 1c's cap drive a steady state away? (Fitzwilliam to Ada, 2026-12-26)
+Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow made up and **fixed**; swirls kept up by a made-up stirring that only gives energy. Lines first: [lines.md](lines.md); numbers: [three_questions.log](three_questions.log), `../stirred.log`, `../stirred_tries.log`.
+
+**Answer: no, not on the one physical steady state I have.** What I reported first came from a state no stirring can hold: its computed stirring took out 82% of what it gave, and its finest motions were nearly empty. There the cap answers like a square root. Please drop that finding.
+
+| Question | Answer on the physical state | Evidence |
+|---|---|---|
+| A kink? | **No** | the balance changes in proportion to the push from 1e-2 down to 1e-6 of each motion's energy, within 0.02%, alike for both signs, with 396 maps active |
+| Do rounds overshoot? | **Not near it.** Every plain renewal comes back from 0.4% off | memory held: 1e-8% after 12; F and S held: 0.003%, crawling |
+| Does it repel in real time? | **No at step 0.05:** 0.376% falls to 0.003% in 2 time units. At step 0.1 it leaves and turns negative: a step too coarse. *My line asks for two steps that agree; the third, 0.025, is running* | memory and past averages carried |
+
+**What is hard is arriving.** From made-up averages, whose fine motions are nearly empty, the rounds with the cap wander, blow up or stall (13% left after 40; it looks like A1 standing at 3.5%, but I haven't shown that it is the same). Mixing settled once in six tries.
+
+**A way in that worked three times out of three:** settle without the cap, then switch it on.
+
+| Start energy | Without the cap, to below 1% | With it, to below 0.001% | End states |
+|---|---|---|---|
+| 1 | 5 evaluations | 6 | |
+| 5 | 4 | 6 | the same to 0.0002% |
+| 20 | 5 | 6 | |
+
+No mixing, no pseudo time. One round: hold the memory and solve gain and loss together to 1% (`renew_together`, tol 0.01), then one partner sum and an exact solve of each wave; a motion that would lose more than 80% of its energy in a round is held at 20% (`inside`), so every state stays possible.
+
+**What this doesn't say**
+- Nothing about A1. There swirls live on the mean flow alone, and the mean flow moves. Without the cap such a state may not exist or may turn negative (plan.md expects that of N). Then this way in is closed, and a stirring turned down slowly to zero would be the next thing to try.
+- One stirring, one mean flow, few cuts beyond birth. Uniqueness only for three starts of the same shape.
+- "Attracts in real time" is for the swirls on a fixed mean flow.
