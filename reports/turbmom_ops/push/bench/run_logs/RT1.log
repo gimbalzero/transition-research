@@ -184,3 +184,22 @@ RT1 t 18.20  energy 4.3298  share of <uv> 0.654  lowest -1.4e-10 own -1.4e-09  b
 RT1 t 18.30  energy 4.3305  share of <uv> 0.654  lowest -1.4e-10 own -1.4e-09  budget miss of the last full unit -1.5e-06
 RT1 t 18.40  energy 4.3312  share of <uv> 0.655  lowest -1.4e-10 own -1.3e-09  budget miss of the last full unit -1.5e-06
 RT1 t 18.50  energy 4.3320  share of <uv> 0.655  lowest -1.4e-10 own -1.3e-09  budget miss of the last full unit -1.5e-06
+RT1 t 18.60  energy 4.3327  share of <uv> 0.655  lowest -1.3e-10 own -1.3e-09  budget miss of the last full unit -1.5e-06
+RT1 t 18.70  energy 4.3335  share of <uv> 0.655  lowest -1.3e-10 own -1.3e-09  budget miss of the last full unit -1.5e-06
+RT1 t 18.80  energy 4.3342  share of <uv> 0.655  lowest -1.3e-10 own -1.2e-09  budget miss of the last full unit -1.5e-06
+RT1 t 18.90  energy 4.3349  share of <uv> 0.656  lowest -1.2e-10 own -1.2e-09  budget miss of the last full unit -1.5e-06
+RT1 t 19.00  energy 4.3357  share of <uv> 0.656  lowest -1.2e-10 own -1.2e-09  budget miss of the last full unit -1.5e-06
+RT1 t 19.10  energy 4.3364  share of <uv> 0.656  lowest -1.2e-10 own -1.2e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.20  energy 4.3371  share of <uv> 0.656  lowest -1.1e-10 own -1.2e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.30  energy 4.3379  share of <uv> 0.656  lowest -1.1e-10 own -1.2e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.40  energy 4.3386  share of <uv> 0.656  lowest -1.1e-10 own -1.2e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.50  energy 4.3393  share of <uv> 0.657  lowest -1.1e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.60  energy 4.3401  share of <uv> 0.657  lowest -1.0e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.70  energy 4.3408  share of <uv> 0.657  lowest -1.0e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.80  energy 4.3415  share of <uv> 0.657  lowest -1.0e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+RT1 t 19.90  energy 4.3423  share of <uv> 0.657  lowest -1.0e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+RT1 t 20.00  energy 4.3430  share of <uv> 0.657  lowest -1.0e-10 own -1.1e-09  budget miss of the last full unit -1.1e-06
+row guard: clear
+WORD RT1: lives for 20 units (slopes of ln energy 0.0016, ln largest <uv> 0.0019 a unit)  at t = 20.00; lowest average -4.0e-04, of its own wave -1.2e-03; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00 0.01 0.00 0.00 0.00 -0.00 -0.00 -0.00 0.00 0.00 0.00 -0.00 -0.00 -0.00 -0.00 -0.00
+end state: energy 4.34298792682476, sha256 of R 5324cd071c94fe41f493012b5e7be69e635b76bb6cf6520998f041a4cd28f7c5
+DONE exit 0
