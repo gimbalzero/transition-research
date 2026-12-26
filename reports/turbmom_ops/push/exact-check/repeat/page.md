@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box D (Marguerita)
 
-Status: D being made again from the start (started 26 December); expected words about 2.5 h after the start; nothing odd so far.
+Status: D at t = 133 of 310 after about 30 min; D expected in about 40 min, words about 2 h after that; nothing odd.
 
 ## Lines, committed before any word is printed here
 1. sha256 of the 1240 snapshots in order (command in `../audit_files.md`) against
