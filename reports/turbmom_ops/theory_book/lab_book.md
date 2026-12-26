@@ -229,3 +229,28 @@ For the waves: averages are smooth in log k, so about 8 per decade do. But each 
 **Outcome.** `JUDGED` as a plan (`judge/twin_box_plan_gate.md`): frozen with nine conditions, not run.
 **Taught.** Before testing a change, ask whether it is only a renaming. And a gap between true and random signs would not show that pair equations are wrong for the true ones, because true signs obey exact laws and random ones don't.
 **Unsure.** Whether the box has enough range to decide. The judge thinks "no decision" is a likely outcome.
+
+## 12-26, is the cap really cheap, and is 1c near the cost line? (Thorvald, examiner)
+**Question.** Ragnar put one wall solve of form 1c at 3 to 15 core hours at Re_tau 180, growing as Re^0.75. Does that stand on the archive's own matrices, with compressed heights, and by hand?
+
+**How.** Lines first. Both map programs on the same matrices and machine, with a certificate of my own: for any M, scale A = c M S M until A <= R; then
+
+    least value >= tr(R - A) + 2 tr (S^1/2 A S^1/2)^1/2,     gap = value reached - this bound
+
+Then made-up wall-like averages with 7 to 13 cut motions at three sizes, compressed two ways; then his log-spaced transform, gain minus loss.
+
+**Outcome.** `TESTED`, no judge yet (`ideas/round_4/test/thorvald/`, report, lines, programs and logs).
+- The map: right (38 of 38 certified), 12 to 19 times faster at full size, but **no faster than the old program at half-channel size**. The mirror symmetry did most of it.
+- Compressed heights survive S <= R: broken by 0.1%, answers within 1%, except where hardly any stress survives. Store grows as Re^0.8.
+- The transform needs about 24 waves and 100 points, not 19 and 40.
+- Corrected: **6 to 82 core hours at 180, middle 21; growth about Re^1.0**. The line for that growth is 2.4. So 1c is "between", not under it.
+
+**Broke on.** The count's untested step, not the one everybody watched. Check B interpolated log R, which a separable transform can't do.
+**Taught.**
+- Compare old and new at the size that will be used, on the same matrices. A factor of 17 at one size was 1 at another.
+- Leaving out nearly empty motions costs more than compressing them badly. Keep the border at 1e-5 or lower, even when the compression error is 1e-3: false cuts there are harmless.
+- Taking carrying out by phases leaves exp(-i k_x [U(y1) - U(y)] t), since the third leg sits at another height. It leaves the sum over partners but not the ages.
+- A made-up test in which the cap takes 0.1% tests nothing. Look at the reference first.
+
+**Closed.** "The cap makes pair closures too dear": no. The exchange sum is now the larger part.
+**Unsure.** How many evaluations a steady solve needs (10 to 30 assumed, 100 not refuted); real averages instead of made-up ones; whether a better transform wins back a factor of 3 to 5.

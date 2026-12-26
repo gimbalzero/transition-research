@@ -52,7 +52,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 - Without mean flow and in round, steady turbulence it is Kaneda's published theory: box constant 1.72, skewness 0.61.
 - In weak shear it hands over too little momentum (0.245, asked 0.44 to 0.76).
 - In two coarse small boxes its momentum transport was 2.49 and 1.99 times the exact one on the same waves. By the line fixed before: between, neither passed nor stopped (`judge/small_box_run_audit.md`).
-- One wall solve would take 5 to 25 days as the program stands. A count says most of that is one matrix step done the long way: 3 to 15 core hours may do at Re_tau 180, 19 to 116 at a cautious computing speed (HINT, `ideas/round_4/ragnar/card.md`; being tested). **Not refuted; no more patches on it.**
+- One wall solve would take 5 to 25 days as the program stands. Mirror symmetry and a better program should bring that to 6 to 82 core hours at Re_tau 180, middle 21, growing about as Re_tau (TESTED parts, counted total, no solve timed: `ideas/round_4/test/thorvald/report.md`). The mark for that growth is 2.4, so it is still too dear for the benchmark. **Not refuted; no more patches on it.**
 
 ## 5. What we think now (HINT, the coordinator's reasoning)
 1. *What is lost in pair averages* seems to be how trios hang together. Pair theories hold each coupling squared, so its sign is gone. Best evidence: two sets of given stirrers with the same averages gave 5.19 and 2.26 for the same quantity (`pieces.md`, screen-grade). No closure on those averages can meet both.
@@ -68,4 +68,4 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 ## 6. Next step
 **Are a swirl's partners strangers?** Two motions share everything a pair equation sees and differ only in the signs of whole trios. On 40 made-up nets of six swirls they settled mostly within a few per cent of each other (median 3.7%, largest 34%). By the lines fixed before: **no decision** (TESTED, `ideas/round_4/test/isidora/report.md`). Six swirls hold one ring; a fluid holds very many, which may cancel or add.
 1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. The plan is judged and frozen with conditions (`ideas/round_4/twin_box/plan.md`); it waits for the owner's yes. Even "they matter" wouldn't rule pair equations out: true signs obey exact laws that random ones don't.
-2. *Cost.* Does the fast matrix step work on 1c's own numbers, and can heights be compressed without breaking the cap? The second decides everything above Re_tau about 1000. With an examiner now.
+2. *Cost.* The cap is cheap enough and heights can be compressed. What costs now is the sum over partner swirls, and nobody knows how many rounds a steady solve needs. A cheaper sum comes before any wall solve, but only once a form has the physics right: cost is no reason to choose one.

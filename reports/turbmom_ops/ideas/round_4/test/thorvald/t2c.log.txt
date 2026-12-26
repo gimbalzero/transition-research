@@ -1,0 +1,28 @@
+180 all near-wall third: uv of survivors before the cap / uv of R = 1.0370; motions above 1e-8: 46 cut 16 cert False 0.55 s
+   border 1e-07 n 42 cut 11 cert False 1.00 s | uv near wall moves 0.00% of itself, 0.0038% of R's; forced 0.04%, near-wall weight 0.04%
+   border 1e-06 n 36 cut 9 cert True 0.41 s | uv near wall moves 0.02% of itself, 0.0180% of R's; forced 0.18%, near-wall weight 0.23%
+   border 1e-05 n 31 cut 7 cert True 0.05 s | uv near wall moves 0.06% of itself, 0.0560% of R's; forced 0.63%, near-wall weight 0.81%
+   border 1e-04 n 25 cut 6 cert True 0.02 s | uv near wall moves 0.17% of itself, 0.1633% of R's; forced 1.95%, near-wall weight 2.54%
+   old solver 4.77 s, new 0.40 s (first try good: False), |M-M| 8e-06
+1000 all near-wall third: uv of survivors before the cap / uv of R = 1.0308; motions above 1e-8: 68 cut 19 cert False 1.15 s
+   border 1e-07 n 61 cut 13 cert False 1.35 s | uv near wall moves 0.01% of itself, 0.0057% of R's; forced 0.07%, near-wall weight 0.07%
+   border 1e-06 n 52 cut 10 cert True 0.54 s | uv near wall moves 0.01% of itself, 0.0136% of R's; forced 0.25%, near-wall weight 0.39%
+   border 1e-05 n 44 cut 9 cert True 0.07 s | uv near wall moves 0.06% of itself, 0.0570% of R's; forced 0.69%, near-wall weight 1.26%
+   border 1e-04 n 32 cut 7 cert True 0.03 s | uv near wall moves 0.34% of itself, 0.3172% of R's; forced 2.42%, near-wall weight 4.62%
+   old solver 27.16 s, new 0.47 s (first try good: False), |M-M| 5e-06
+1000 one near-wall third: uv of survivors before the cap / uv of R = 0.1892; motions above 1e-8: 68 cut 14 cert False 0.83 s
+   border 1e-07 n 61 cut 9 cert False 0.92 s | uv near wall moves 0.00% of itself, 0.0009% of R's; forced 0.07%, near-wall weight 0.08%
+   border 1e-06 n 52 cut 7 cert True 0.09 s | uv near wall moves 0.10% of itself, 0.0232% of R's; forced 0.26%, near-wall weight 0.42%
+   border 1e-05 n 44 cut 6 cert True 0.05 s | uv near wall moves 0.67% of itself, 0.1501% of R's; forced 0.70%, near-wall weight 1.30%
+   border 1e-04 n 32 cut 5 cert True 0.02 s | uv near wall moves 0.64% of itself, 0.1437% of R's; forced 2.46%, near-wall weight 4.72%
+   old solver 1.36 s, new 0.08 s (first try good: True), |M-M| 4e-06
+5000 all near-wall third: uv of survivors before the cap / uv of R = 1.0391; motions above 1e-8: 89 cut 25 cert False 1.21 s
+   border 1e-07 n 78 cut 18 cert False 1.46 s | uv near wall moves 0.03% of itself, 0.0259% of R's; forced 0.07%, near-wall weight 0.22%
+   border 1e-06 n 67 cut 13 cert True 0.85 s | uv near wall moves 0.05% of itself, 0.0474% of R's; forced 0.24%, near-wall weight 0.61%
+   border 1e-05 n 53 cut 12 cert True 0.07 s | uv near wall moves 0.22% of itself, 0.2034% of R's; forced 0.80%, near-wall weight 2.50%
+   border 1e-04 n 39 cut 10 cert True 0.04 s | uv near wall moves 0.56% of itself, 0.5247% of R's; forced 2.40%, near-wall weight 6.80%
+5000 one near-wall third: uv of survivors before the cap / uv of R = 0.0068; motions above 1e-8: 89 cut 15 cert False 0.96 s
+   border 1e-07 n 78 cut 10 cert False 1.05 s | uv near wall moves 0.54% of itself, 0.0021% of R's; forced 0.07%, near-wall weight 0.24%
+   border 1e-06 n 67 cut 7 cert True 0.85 s | uv near wall moves 3.17% of itself, 0.0122% of R's; forced 0.24%, near-wall weight 0.63%
+   border 1e-05 n 53 cut 6 cert True 0.05 s | uv near wall moves 8.77% of itself, 0.0338% of R's; forced 0.80%, near-wall weight 2.51%
+   border 1e-04 n 39 cut 5 cert True 0.03 s | uv near wall moves 16.11% of itself, 0.0622% of R's; forced 2.41%, near-wall weight 6.74%

@@ -1,0 +1,15 @@
+half C p2 (2.4, 14.5) 1e-06 n=45/49 | mean 0.025 med(cut) 0.017 worst 0.054 s | cert 9/9 (first try 9) | cuts 5 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -3e-04 comp 5e-07 gap 2e-11 viol 6e-10 | E 1.06301 uv -0.00000 probe 1.59646
+half C p2 (2.4, 14.5) 1e-08 n=49/49 | mean 0.039 med(cut) 0.039 worst 0.080 s | cert 9/9 (first try 9) | cuts 5 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -4e-04 comp 6e-04 gap 2e-10 viol 2e-11 | E 1.06301 uv -0.00000 probe 1.59646
+half C p2 (1.0, 4.0) 1e-06 n=45/49 | mean 0.014 med(cut) 0.011 worst 0.038 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 3 3 2 2 2 1 1 1 0 0 | low -2e-05 comp 1e-07 gap 3e-12 viol 2e-11 | E 1.48652 uv -0.00000 probe 0.91418
+half C p2 (1.0, 4.0) 1e-08 n=47/49 | mean 0.024 med(cut) 0.035 worst 0.048 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 3 3 2 2 2 1 1 1 0 0 | low -2e-06 comp 2e-04 gap 4e-11 viol 3e-13 | E 1.48652 uv -0.00000 probe 0.91418
+half C p4 (2.4, 14.5) 1e-06 n=41/49 | mean 0.041 med(cut) 0.038 worst 0.072 s | cert 10/10 (first try 10) | cuts 6 5 4 4 3 3 2 2 1 1 over 5 4 4 3 3 3 2 2 1 1 | low -4e-04 comp 1e-05 gap 7e-10 viol 3e-08 | E 1.02553 uv -0.00000 probe 1.58067
+half C p4 (2.4, 14.5) 1e-08 n=45/49 | mean 0.097 med(cut) 0.052 worst 0.513 s | cert 10/10 (first try 9) | cuts 6 5 4 4 3 3 3 2 2 1 over 5 4 4 3 3 3 2 2 1 1 | low -1e-04 comp 9e-04 gap 4e-10 viol 2e-09 | E 1.02552 uv -0.00000 probe 1.58066
+half C p4 (1.0, 4.0) 1e-06 n=39/49 | mean 0.032 med(cut) 0.036 worst 0.051 s | cert 9/9 (first try 9) | cuts 5 4 3 3 2 2 2 1 1 0 over 4 4 3 2 2 2 1 1 1 0 | low -9e-04 comp 8e-05 gap 4e-09 viol 2e-07 | E 1.41804 uv -0.00000 probe 0.86509
+half C p4 (1.0, 4.0) 1e-08 n=44/49 | mean 0.156 med(cut) 0.051 worst 0.740 s | cert 9/9 (first try 7) | cuts 6 4 4 3 2 2 2 1 1 0 over 5 4 3 3 2 2 2 1 1 0 | low -2e-04 comp 2e-04 gap 9e-11 viol 4e-09 | E 1.41804 uv -0.00000 probe 0.86510
+half C p2 (2.4, 14.5) 1e-6 Nv64 n=59/65 | mean 0.031 med(cut) 0.037 worst 0.060 s | cert 9/9 (first try 9) | cuts 4 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -3e-04 comp 4e-04 gap 2e-08 viol 3e-09 | E 1.05855 uv 0.00000 probe 1.61268
+half C p2 (2.4, 14.5) 1e-6 with old n=45/49 | mean 0.019 med(cut) 0.014 worst 0.043 s | cert 9/9 (first try 9) | cuts 5 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -3e-04 comp 5e-07 gap 2e-11 viol 6e-10 | E 1.06301 uv -0.00000 probe 1.59646
+      OLD mean 0.035 worst 0.138 s, ratio of sums 1.8 | M differs 1e-08, survivors 7e-09, taken 1e-06, uv 3e-17 | old gap 7e-16
+half C p2 (1.0, 4.0) 1e-6 Nv64 n=57/65 | mean 0.024 med(cut) 0.036 worst 0.042 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 4 3 2 2 2 1 1 1 0 0 | low -2e-05 comp 1e-06 gap 2e-11 viol 4e-11 | E 1.47175 uv 0.00000 probe 0.93632
+half C p2 (1.0, 4.0) 1e-6 with old n=45/49 | mean 0.015 med(cut) 0.011 worst 0.038 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 3 3 2 2 2 1 1 1 0 0 | low -2e-05 comp 1e-07 gap 3e-12 viol 2e-11 | E 1.48652 uv -0.00000 probe 0.91418
+      OLD mean 0.010 worst 0.049 s, ratio of sums 0.7 | M differs 1e-09, survivors 1e-09, taken 2e-07, uv 3e-17 | old gap 8e-15
+wall 6.8

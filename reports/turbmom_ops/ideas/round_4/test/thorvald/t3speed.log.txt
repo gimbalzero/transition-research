@@ -1,0 +1,5 @@
+n 19 r 40: transform 44 us, 1.79e+05 operations, 4.1 e9/s; product at all points 11 us; count assumed 67 us at 2.1 n
+n 24 r 100: transform 232 us, 1.19e+06 operations, 5.1 e9/s; product at all points 75 us; count assumed 136 us at 2.1 n
+n 28 r 120: transform 316 us, 1.99e+06 operations, 6.3 e9/s; product at all points 72 us; count assumed 216 us at 2.1 n
+n 36 r 150: transform 489 us, 4.02e+06 operations, 8.2 e9/s; product at all points 112 us; count assumed 458 us at 2.1 n
+three legs at one height: 4.163336342344337e-16   third leg at another height: 1.360348039968213 equals exp(-i k (U(y1)-U(y)) t): 1.1518563880486e-15

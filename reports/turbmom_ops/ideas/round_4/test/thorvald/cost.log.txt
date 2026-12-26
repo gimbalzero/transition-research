@@ -1,0 +1,8 @@
+Re 180: per evaluation exchange+fading 0.44-1.45 h, memory 0.013, cap 0.11-1.28 | solve low/mid/high timed 6 / 21 / 82 ; at 1e9 38 / 137 / 565 ; without cap timed 5 / 15 / 44
+Re 1000: per evaluation exchange+fading 1.53-9.99 h, memory 0.068, cap 0.28-3.30 | solve low/mid/high timed 19 / 89 / 401 ; at 1e9 129 / 499 / 2036 ; without cap timed 16 / 72 / 302
+Re 5000: per evaluation exchange+fading 12.17-79.65 h, memory 0.158, cap 0.79-9.93 | solve low/mid/high timed 131 / 614 / 2692 ; at 1e9 755 / 2807 / 10424 ; without cap timed 123 / 563 / 2394
+180 1000 growth ['0.70', '0.83', '0.92']
+1000 5000 growth ['1.21', '1.20', '1.18']
+180 5000 growth ['0.95', '1.01', '1.05']
+line at p = .75: 5.6; at p = 1.01: 2.3
+ten solves at 700, middle: 842 core h (own line in marks section 3: 500); card's numbers: 222

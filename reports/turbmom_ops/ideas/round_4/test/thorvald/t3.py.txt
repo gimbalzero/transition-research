@@ -1,0 +1,55 @@
+# Test 3: separable transform on log-spaced waves: gain minus loss with a memory. Made-up R.
+import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, time
+from scipy.interpolate import make_interp_spline
+KM=50.; K0=.3; kd=KM/8
+def Rf(kx,kz):
+    k2=kx**2+kz**2; return 1/(1+kx**2+(kz/3)**2)**(4/3)*(1+3*np.exp(-(kx/.8)**2/2-(np.log((kz**2+.05)/9)/1.5)**2))*np.exp(-np.sqrt(k2)/kd)
+def Ef(kx,kz,t): p2=kx**2+kz**2; return np.exp(-t*((1+p2)**(1/3)+.045*p2))
+def Wf(kx,kz): return np.exp(-((kx**2+kz**2)/(.75*KM)**2)**4)     # soft end of the range, same in both routes
+taus=np.array([.003,.01,.03,.1,.3,1.])
+g=np.random.default_rng(3); m=36; kk=np.exp(np.linspace(np.log(.3),np.log(KM/2),m)); an=g.uniform(.05,np.pi/2-.05,m); ks=np.c_[kk*np.cos(an),kk*np.sin(an)]
+def direct(nr,na,t):
+    """polar points about p = 0 and about q = 0"""
+    x,w=np.polynomial.legendre.leggauss(nr); T=np.arcsinh(1.5*KM/K0); s=(x+1)/2*T; rho=K0*np.sinh(s); wr=w/2*T*K0*np.cosh(s)*rho; ph=(np.arange(na)+.5)*2*np.pi/na
+    cx=(rho[:,None]*np.cos(ph)).ravel(); cz=(rho[:,None]*np.sin(ph)).ravel(); wt=(wr[:,None]*np.ones(na)*2*np.pi/na).ravel(); out=[]
+    for kx,kz in ks:
+        k2=kx**2+kz**2; tot=0
+        for c in (0,1):
+            px,pz=(cx,cz) if c==0 else (kx-cx,kz-cz); qx,qz=kx-px,kz-pz; p4=(px**2+pz**2)**2; q4=(qx**2+qz**2)**2; part=(q4 if c==0 else p4)/(p4+q4+1e-300)
+            Rp=Rf(px,pz)*Ef(px,pz,t); tot+=np.sum(wt*part*(kx*pz-kz*px)**2/k2*Rp*(Rf(qx,qz)*Ef(qx,qz,t)*Ef(kx,kz,t)*Wf(kx,kz)-Rf(kx,kz)*Ef(kx,kz,t)*Ef(qx,qz,t)*Wf(qx,qz)))
+        out.append(tot)
+    return np.array(out)
+def kern(n,scale,top,arg,odd):
+    """integral over the nodes' cubic spline (even or odd) times cos/sin(k x): matrix (len(arg), n)"""
+    T=np.arcsinh(top/scale); t=np.linspace(0,T,n); full=np.r_[-t[:0:-1],t]; I=np.eye(n); Y=np.vstack([(-1 if odd else 1)*I[:0:-1],I]); 
+    if odd: Y[n-1]=0
+    sp=make_interp_spline(full,Y,k=min(5,2*(n//2)-1) if False else 3); dk=.6/max(arg.max(),1e-9)
+    # panels fine enough for the fastest phase
+    ed=[0.]; 
+    while ed[-1]<top: ed.append(min(top,ed[-1]+max(min(.15*(ed[-1]+scale),3/arg.max()),1e-9)))
+    ed=np.array(ed); xg,wg=np.polynomial.legendre.leggauss(8); h=np.diff(ed)/2; k=(ed[:-1,None]+h[:,None]*(1+xg)).ravel(); w=(h[:,None]*wg).ravel()
+    B=sp(np.arcsinh(k/scale)); return 2*((np.sin if odd else np.cos)(np.outer(arg,k))*w)@B, scale*np.sinh(t)
+def sep(n,r,x0,xm):
+    nod=lambda sc,top,n:sc*np.sinh(np.linspace(0,np.arcsinh(top/sc),n)); x=nod(x0,xm,r); Fe,k=kern(n,K0,KM,x,False); Fo,_=kern(n,K0,KM,x,True)
+    back=lambda ka,odd:kern(r,x0,xm,ka,odd)[0]/(2*np.pi); Bx,Bz=back(ks[:,0],False),back(ks[:,1],False); KX,KZ=np.meshgrid(k,k,indexing="ij"); out=[]
+    for t in taus:
+        E=Ef(KX,KZ,t); R=Rf(KX,KZ)*E; G=E*Wf(KX,KZ); f=lambda q:(Fe@(KX**2*q)@Fe.T,Fe@(KZ**2*q)@Fe.T,Fo@(KX*KZ*q)@Fo.T*-1)
+        A,B,C=f(R); Ag,Bg,Cg=f(G); ga=2*(A*B-C*C); lo=A*Bg+B*Ag-2*C*Cg
+        k2=(ks**2).sum(1); ev=lambda P:np.einsum("ia,ab,ib->i",Bx,P,Bz); kx,kz=ks.T
+        out.append((ev(ga)*Ef(kx,kz,t)*Wf(kx,kz)-Rf(kx,kz)*Ef(kx,kz,t)*ev(lo))/k2)
+    return np.array(out)
+band=np.arange(m)//12
+def err(J,ref): return [100*max(np.sqrt(np.mean((a-b)[band==q]**2)/np.mean(b[band==q]**2)) for q in range(3)) for a,b in zip(J,ref)]
+if __name__=="__main__":
+    T0=time.time(); lw=np.gradient(taus)[:,None]; ref=np.array([direct(140,160,t) for t in taus]); half=np.array([direct(100,120,t) for t in taus]); S=lambda J:(lw*J).sum(0,keepdims=True)
+    print("ages",taus,"\nreference against itself %",np.round(err(half,ref),4),"summed",np.round(err(S(half),S(ref)),4))
+    for n,r in ((90,240),(19,40),(19,57),(19,76),(19,120),(24,50),(24,100),(28,59),(28,120),(36,76),(36,150),(50,105),(50,200)):
+        best=None
+        for x0 in (.03,.08,.2):
+            for xm in (6.,12.,25.):
+                J=sep(n,r,x0,xm); e=err(S(J),S(ref))[0]
+                if best is None or e<best[0]: best=(e,x0,xm,err(J,ref))
+        print(f"waves {n} points {r} (r/n {r/n:.1f}): summed over ages {best[0]:.2f}%  (x0 {best[1]}, xmax {best[2]}) by age",np.round(best[3],2),flush=True)
+        if time.time()-T0>85: break
+    print("wall %.1f"%(time.time()-T0))

@@ -1,0 +1,88 @@
+import os,sys; os.environ["OPENBLAS_NUM_THREADS"]="1"; os.environ["OMP_NUM_THREADS"]="1"; sys.dont_write_bytecode=True
+import numpy as np, time, json, warnings
+import scipy.linalg as sl
+import archive_one_wave as a, capfast as c
+from turbmom.v2_plane import Plane
+warnings.simplefilter("ignore"); H=a.H; DRAIN=a.DRAIN
+_c={}
+def setup(kind,p,kk,Nv,parity=False):
+    key=(Nv,kk)
+    if key not in _c:
+        b=Plane(4,4,2*np.pi/kk[0],2*np.pi/kk[1],Nv,1/a.RE,workers=1); m=int(np.where((b.ix==1)&(b.iz==1))[0][0])
+        U=a.A0*(1-np.cosh(a.BETA*b.y)/np.cosh(a.BETA)); _c[key]=(b,m,b.linear((b.phi.T*b.w)@U)[m])
+    b,m,L=_c[key]; st=b.stokes[m]; F=b.F.reshape(b.nw,3,len(b.y),b.M)[m]
+    if parity:   # one parity block: exact split, U is even
+        sg=np.r_[-((-1.0)**np.arange(Nv)),(-1.0)**np.arange(b.Nd)]; i=np.where(sg>0)[0]
+        assert abs(L[np.ix_(sg>0,sg<0)]).max()<1e-8*abs(L).max()
+        L=L[np.ix_(i,i)]; st=st[np.ix_(i,i)]; F=F[:,:,i]
+    a_g=np.random.default_rng
+    R,pr=a.state(kind,p,m,L,st); return R/np.linalg.norm(R,2),pr/np.linalg.norm(pr),L,F,b.w
+def cert(r,S,M,eps):
+    """mine: price*room, lowest room (in borders), and primal-dual gap relative to tr S"""
+    K=np.linalg.inv(M); K=(K+H(K))/2; A=M@S@M; A=(A+H(A))/2; Z=np.diag(r)-A; q=np.sqrt(r)
+    low=np.linalg.eigvalsh(Z)[0]/eps; comp=abs(np.trace((K-np.eye(len(r)))@Z).real)/eps/len(r)
+    cc=min(1,1/np.linalg.eigvalsh(A/q[:,None]/q)[-1]); t=np.trace(S@M).real
+    gap=t+np.sum(r*np.diag(K).real)-r.sum()+cc*np.trace(A).real-2*np.sqrt(cc)*t
+    return low,comp,gap/np.trace(S).real,1/cc-1
+def fast(r,S,eps):
+    """Ragnar's solver as it stands; second try with more columns"""
+    q=np.sqrt(r); t=time.perf_counter(); E=S/q[:,None]/q-np.eye(len(r)); E=(E+H(E))/2
+    over=int((np.linalg.eigvalsh(E)>1e-12).sum())
+    if over==0: return np.eye(len(r))+0j,time.perf_counter()-t,0,True,True
+    V,lo,co,it,cg,ok=c.solve(r,E,extra=3,tol=1e-3*eps); first=ok
+    if not ok: V,lo,co,it,cg,ok=c.solve(r,E,extra=15,tol=1e-3*eps,maxit=300)
+    M=np.linalg.inv(np.eye(len(r))+V@H(V)); M=(M+H(M))/2
+    return M,time.perf_counter()-t,over,ok,first
+def path(kind,p,kk,Nv,eps,steps=10,parity=False,old=False,ages=None):
+    R,pr,L,F,w=setup(kind,p,kk,Nv,parity); e,V=np.linalg.eigh(R); k=e>eps; r=e[k][::-1]; V=V[:,k][:,::-1]
+    dt=1/DRAIN/steps; G=np.eye(len(R))+0j; eL=sl.expm(dt*L); rec=[]
+    for i in range(steps):
+        G=eL*np.exp(-DRAIN**2*(i+.5)*dt*dt)@G; Wm=H(V)@G; S=Wm@R@H(Wm); S=(S+H(S))/2
+        M,t,ov,ok,first=fast(r,S,eps); d=dict(age=i+1,t=t,over=ov,ok=bool(ok),first=bool(first),cut=int((np.linalg.eigvalsh(M)<1-1e-4).sum()))
+        d["low"],d["comp"],d["gap"],d["viol"]=cert(r,S,M,eps)
+        Fv=F@V; uvw=lambda X:-(w*np.einsum("ya,ab,yb->y",Fv[0],X,Fv[1].conj()).real).sum()
+        A=M@S@M; d["taken"]=(np.trace(S)-np.trace(A)).real
+        if old and ov:
+            q=time.perf_counter(); Mo=a.least(np.diag(r[::-1])+0j,S[::-1,::-1],1e-4*eps)[::-1,::-1]; d["told"]=time.perf_counter()-q
+            B=Mo@S@Mo; lo,co,ga,vi=cert(r,S,Mo,eps); d["oldgap"]=ga; d["oldlow"]=lo; d["oldcomp"]=co; tr=np.trace(S).real
+            d["dS"]=np.linalg.norm(A-B)/np.linalg.norm(B); d["dtaken"]=abs((np.trace(A)-np.trace(B)).real)/max((np.trace(S)-np.trace(B)).real,1e-300)
+            d["duv"]=abs(uvw(A)-uvw(B))/tr; d["dM"]=np.linalg.norm(M-Mo,2)
+        G=V@M@Wm; rec.append(d)
+    Sc=G@R@H(G); uv=-(w*np.einsum("ya,ab,yb->y",F[0],Sc,F[1].conj()).real).sum(); x=G@pr
+    return dict(n=len(r),N=len(R),energy=np.trace(Sc).real,uv=uv,probe=np.vdot(x,x).real,rec=rec)
+def show(name,o):
+    z=o["rec"]; ts=[d["t"] for d in z]; cu=[d for d in z if d["over"]]
+    s="%s n=%d/%d | mean %.3f med(cut) %.3f worst %.3f s | cert %d/%d (first try %d) | cuts %s over %s | low %.0e comp %.0e gap %.0e viol %.0e | E %.5f uv %.5f probe %.5f"%(name,o["n"],o["N"],np.mean(ts),np.median([d["t"] for d in cu] or [0]),max(ts),
+      sum(d["ok"] for d in cu),len(cu),sum(d["first"] for d in cu)," ".join(str(d["cut"]) for d in z)," ".join(str(d["over"]) for d in z),min(d["low"] for d in z),max(d["comp"] for d in z),max(d["gap"] for d in z),max(d["viol"] for d in z),o["energy"],o["uv"],o["probe"])
+    if any("told" in d for d in z):
+        q=[d for d in z if "told" in d]; T=sum(d["told"] for d in q)
+        s+="\n      OLD mean %.3f worst %.3f s, ratio of sums %.1f | M differs %.0e, survivors %.0e, taken %.0e, uv %.0e | old gap %.0e"%(T/len(z),max(d["told"] for d in q),T/sum(ts),max(d["dM"] for d in q),max(d["dS"] for d in q),max(d["dtaken"] for d in q),max(d["duv"] for d in q),max(d["oldgap"] for d in q))
+    print(s,flush=True)
+W2=((2.4,14.5),(1.,4.))
+if __name__=="__main__":
+    part=sys.argv[1]; T0=time.time(); out={}
+    c.solve(*c.make(48,1,.3,99))
+    def go(name,*x,**y):
+        o=path(*x,**y); show(name,o); out[name]=o; json.dump(out,open("t1_%s.json"%part,"w"),default=float); return o
+    if part=="main":
+        for kind in "CA":
+            for p in (2,4):
+                for kk in W2:
+                    for eps in (1e-4,1e-6,1e-8): go(f"{kind} p{p} {kk} {eps:.0e}",kind,p,kk,48,eps)
+    if part=="old":
+        for p in (2,4):
+            for kk in W2: go(f"C p{p} {kk} 1e-6",  "C",p,kk,48,1e-6,old=True)
+        go("A p2 (1,4) 1e-4","A",2,W2[1],48,1e-4,old=True)
+    if part=="parity":
+        for p in (2,4):
+            for kk in W2:
+                for eps in (1e-6,1e-8): go(f"half C p{p} {kk} {eps:.0e}","C",p,kk,48,eps,parity=True)
+        for kk in W2: go(f"half C p2 {kk} 1e-6 Nv64","C",2,kk,64,1e-6,parity=True); go(f"half C p2 {kk} 1e-6 with old","C",2,kk,48,1e-6,parity=True,old=True)
+    if part=="heights":
+        for Nv in (48,96,144):
+            for p in (2,4):
+                for kk in W2: go(f"C p{p} {kk} 1e-6 Nv{Nv}","C",p,kk,Nv,1e-6,steps=10)
+    if part=="steps":
+        for kk in W2:
+            for s in (5,10,20,40,80): go(f"C p4 {kk} 1e-6 steps{s}","C",4,kk,48,1e-6,steps=s)
+    print("wall %.1f"%(time.time()-T0))

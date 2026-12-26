@@ -1,0 +1,33 @@
+
+Re 5000 N 656 all seed 1: motions above border 67, S over R in 12, cut 13 (by height decade from the top [3, 10, 0, 0]), certified True, map 0.875 s (0.045(N/64)^3 = 48.46); taken 0.121 of S; G stored at 1e-3: 13783
+   full, 1e-4       border 1e-04 store 107584 | cut  10 of  39 cert True  0.04s lowest R -2e-16 | 2a demand over by   -0.00% | 2b uv   0.56% taken   3.82% (of S 0.43%) | 2c forced 2.39% near-wall weight 6.78%
+   full, 1e-3       border 1e-03 store 107584 | cut   8 of  25 cert True  0.03s lowest R -2e-16 | 2a demand over by   -0.00% | 2b uv   4.05% taken  32.72% (of S 3.70%) | 2c forced 6.86% near-wall weight 19.11%
+   H 1e-10 rank24   border 1e-06 store  29524 | cut  13 of  67 cert True  1.08s lowest R -2e-11 | 2a demand over by   -0.00% | 2b uv   0.00% taken   0.00% (of S 0.00%) | 2c forced 0.00% near-wall weight 0.00%
+   H 1e-04 rank8    border 1e-06 store  13022 | cut  15 of  90 cert True  2.40s lowest R -2e-05 | 2a demand over by    0.00% | 2b uv   0.03% taken   0.07% (of S 0.01%) | 2c forced 0.31% near-wall weight 0.34%
+   H 1e-04 rank8    border 1e-04 store  13022 | cut  10 of  39 cert True  0.05s lowest R -2e-05 | 2a demand over by    0.00% | 2b uv   0.57% taken   3.91% (of S 0.44%) | 2c forced 2.39% near-wall weight 6.81%
+   H 1e-03 rank6    border 1e-06 store  10194 | cut  19 of 102 cert True  2.93s lowest R -2e-04 | 2a demand over by    0.11% | 2b uv   0.10% taken   0.24% (of S 0.03%) | 2c forced 0.75% near-wall weight 0.73%
+   H 1e-03 rank6    border 1e-03 store  10194 | cut   8 of  25 cert True  0.02s lowest R -2e-04 | 2a demand over by    0.05% | 2b uv   4.09% taken  33.00% (of S 3.73%) | 2c forced 6.86% near-wall weight 19.16%
+   H 1e-02 rank4    border 1e-06 store   8472 | cut  24 of 110 cert True  3.43s lowest R -1e-03 | 2a demand over by    1.64% | 2b uv   0.54% taken   0.83% (of S 0.10%) | 2c forced 2.41% near-wall weight 1.96%
+   H 1e-02 rank4    border 1e-02 store   8472 | cut   6 of  13 cert True  0.01s lowest R -1e-03 | 2a demand over by    0.89% | 2b uv  32.96% taken 244.81% (of S 27.65%) | 2c forced 17.87% near-wall weight 41.08%
+   H 3e-01 rank1    border 1e-06 store   5008 | cut  25 of 139 cert True  2.79s lowest R -2e-02 | 2a demand over by   89.63% | 2b uv   2.39% taken   7.33% (of S 0.88%) | 2c forced 6.47% near-wall weight 4.94%
+   I 30x61          border 1e-06 store   1830 | cut  31 of  95 cert True  3.30s lowest R -8e-04 | 2a demand over by   23.09% | 2b uv   0.69% taken   3.22% (of S 0.38%) | 2c forced 1.86% near-wall weight 2.54%
+   I 30x61          border 1e-03 store   1830 | cut   8 of  25 cert True  0.03s lowest R -8e-04 | 2a demand over by   12.80% | 2b uv   3.73% taken  28.71% (of S 3.24%) | 2c forced 7.03% near-wall weight 18.78%
+   I 51x103         border 1e-06 store   5253 | cut  29 of  93 cert True  2.14s lowest R -5e-04 | 2a demand over by    5.24% | 2b uv   0.27% taken   1.26% (of S 0.15%) | 2c forced 1.75% near-wall weight 1.15%
+   I 51x103         border 1e-03 store   5253 | cut   8 of  25 cert True  0.02s lowest R -5e-04 | 2a demand over by    0.16% | 2b uv   4.18% taken  33.73% (of S 3.81%) | 2c forced 6.86% near-wall weight 19.29%
+
+Re 5000 N 656 one seed 1: motions above border 67, S over R in 6, cut 7 (by height decade from the top [7, 0, 0, 0]), certified True, map 0.868 s (0.045(N/64)^3 = 48.46); taken 0.123 of S; G stored at 1e-3: 13127
+   full, 1e-4       border 1e-04 store 107584 | cut   5 of  39 cert True  0.03s lowest R -2e-16 | 2a demand over by   -0.00% | 2b uv  18.77% taken   4.68% (of S 0.18%) | 2c forced 2.40% near-wall weight 6.71%
+   full, 1e-3       border 1e-03 store 107584 | cut   5 of  25 cert True  0.02s lowest R -2e-16 | 2a demand over by    0.00% | 2b uv 122.53% taken  55.85% (of S 2.18%) | 2c forced 6.91% near-wall weight 18.96%
+   H 1e-10 rank24   border 1e-06 store  29524 | cut   7 of  67 cert True  0.78s lowest R -2e-11 | 2a demand over by   -0.00% | 2b uv   0.00% taken   0.00% (of S 0.00%) | 2c forced 0.00% near-wall weight 0.00%
+   H 1e-04 rank8    border 1e-06 store  13022 | cut   9 of  90 cert True  2.03s lowest R -2e-05 | 2a demand over by    0.00% | 2b uv   1.68% taken   1.11% (of S 0.04%) | 2c forced 0.31% near-wall weight 0.34%
+   H 1e-04 rank8    border 1e-04 store  13022 | cut   5 of  39 cert True  0.02s lowest R -2e-05 | 2a demand over by    0.00% | 2b uv  19.65% taken   4.63% (of S 0.18%) | 2c forced 2.40% near-wall weight 6.74%
+   H 1e-03 rank6    border 1e-06 store  10194 | cut  13 of 102 cert True  1.91s lowest R -2e-04 | 2a demand over by    0.07% | 2b uv   5.33% taken   0.48% (of S 0.03%) | 2c forced 0.75% near-wall weight 0.71%
+   H 1e-03 rank6    border 1e-03 store  10194 | cut   5 of  25 cert True  0.02s lowest R -2e-04 | 2a demand over by    0.10% | 2b uv 108.42% taken  55.21% (of S 2.15%) | 2c forced 6.91% near-wall weight 19.01%
+   H 1e-02 rank4    border 1e-06 store   8472 | cut  19 of 110 cert True  5.02s lowest R -1e-03 | 2a demand over by    0.46% | 2b uv   5.22% taken   4.32% (of S 0.39%) | 2c forced 2.48% near-wall weight 1.96%
+   H 1e-02 rank4    border 1e-02 store   8472 | cut   4 of  13 cert True  0.01s lowest R -1e-03 | 2a demand over by    0.21% | 2b uv 484.94% taken 255.94% (of S 9.98%) | 2c forced 18.02% near-wall weight 41.38%
+   H 3e-01 rank1    border 1e-06 store   5008 | cut  12 of 139 cert True  1.77s lowest R -2e-02 | 2a demand over by   13.13% | 2b uv 120.19% taken  54.48% (of S 2.12%) | 2c forced 6.55% near-wall weight 4.90%
+   I 30x61          border 1e-06 store   1830 | cut  17 of  95 cert True  0.26s lowest R -8e-04 | 2a demand over by    2.43% | 2b uv   2.12% taken  11.18% (of S 0.44%) | 2c forced 1.85% near-wall weight 2.47%
+   I 30x61          border 1e-03 store   1830 | cut   5 of  25 cert True  0.02s lowest R -8e-04 | 2a demand over by    2.13% | 2b uv  98.68% taken  60.61% (of S 2.36%) | 2c forced 7.07% near-wall weight 18.61%
+   I 51x103         border 1e-06 store   5253 | cut  18 of  93 cert True  1.33s lowest R -5e-04 | 2a demand over by    0.02% | 2b uv   2.18% taken   3.34% (of S 0.14%) | 2c forced 1.77% near-wall weight 1.11%
+   I 51x103         border 1e-03 store   5253 | cut   5 of  25 cert True  0.02s lowest R -5e-04 | 2a demand over by    0.05% | 2b uv 119.11% taken  44.96% (of S 1.75%) | 2c forced 6.91% near-wall weight 19.13%
+wall 58.2

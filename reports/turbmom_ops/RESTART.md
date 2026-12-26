@@ -10,7 +10,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form.
-- **Running:** Thorvald tests whether a wall solve of a pair equation can cost hours instead of days ([claim](ideas/round_4/ragnar/card.md)).
+- Cost of a wall solve, [tested](ideas/round_4/test/thorvald/report.md): about 21 core hours at Re_tau 180 (6 to 82, a count, no solve timed), still above the mark.
 - **Waiting for the owner's yes, asked 12-26:** one small stirred-box simulation, [plan with the judge's conditions](ideas/round_4/twin_box/plan.md). After a yes: write the program, a judge reads it, then one run. No other simulation is covered. Nothing else waits for it.
 - Main is at 85e9e50, CI green. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.
 

@@ -1,0 +1,14 @@
+from t2v import *
+# (a) is the border 1e-6 itself fine enough? (b) how large is what the near-wall misses are relative to? (c) old solver on these matrices; (d) sizes of a first-age map by first try
+for Re,kind in ((180,"all"),(1000,"all"),(1000,"one"),(5000,"all"),(5000,"one")):
+    nh=SZ[Re]//2; y,w=grid(Re,nh); X=field(y,w,Re,1); R=X@H(X); G=memory(y,w,Re,kind); S=G@R@H(G); S=(S+H(S))/2; F=field(y,w,Re,51); n0=np.linalg.norm(R,2); R/=n0; S/=n0
+    z=np.log(y+10/Re); b=(z-np.log(10/Re))<(np.log(1+10/Re)-np.log(10/Re))/3; q=lambda A:np.sqrt(np.mean((np.diag(A[:nh,nh:]).real/w)[b]**2))
+    print(Re,kind,"near-wall third: uv of survivors before the cap / uv of R = %.4f"%(q(S)/q(R)),end="; ")
+    L=1/np.sqrt(np.r_[y,y]+10/Re); ref=None
+    for eps in (1e-8,1e-7,1e-6,1e-5,1e-4):
+        t=time.perf_counter(); M,tm,ov,ok,n,cut,_,_=cap(R,S,eps); T=M@S@H(M)
+        if ref is None: ref=(M,T); print("motions above 1e-8:",n,"cut",cut,"cert",ok,"%.2f s"%tm); continue
+        d=T-ref[1]; print("   border %.0e n %d cut %d cert %s %.2f s | uv near wall moves %.2f%% of itself, %.4f%% of R's; forced %.2f%%, near-wall weight %.2f%%"%(eps,n,cut,ok,tm,100*q(d)/q(ref[1]),100*q(d)/q(R),100*np.linalg.norm((M-ref[0])@F)/np.linalg.norm(ref[0]@F),100*np.linalg.norm(L[:,None]*((M-ref[0])@F))/np.linalg.norm(L[:,None]*(ref[0]@F))),flush=True)
+    if Re<=1000:
+        e,V=np.linalg.eigh(R); k=e>1e-6*e[-1]; r=e[k]/e[-1]; Sr=H(V[:,k])@S@V[:,k]/e[-1]; Sr=(Sr+H(Sr))/2
+        t=time.perf_counter(); Mo=a.least(np.diag(r)+0j,Sr,1e-10); to=time.perf_counter()-t; M,tn,ov,ok,first=fast(r[::-1],Sr[::-1,::-1],1e-6); print("   old solver %.2f s, new %.2f s (first try good: %s), |M-M| %.0e"%(to,tn,first,np.linalg.norm(M[::-1,::-1]-Mo,2)),flush=True)

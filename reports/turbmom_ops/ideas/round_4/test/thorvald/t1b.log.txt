@@ -1,0 +1,46 @@
+half channel, old and new on the same matrices, 1e-6
+half C p2 (2.4, 14.5) Nv48 n=45/49 | mean 0.029 med(cut) 0.021 worst 0.064 s | cert 9/9 (first try 9) | cuts 5 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -3e-04 comp 5e-07 gap 2e-11 viol 6e-10 | E 1.06301 uv -0.00000 probe 1.59646
+      OLD mean 0.043 worst 0.165 s, ratio of sums 1.5 | M differs 1e-08, survivors 7e-09, taken 1e-06, uv 3e-17 | old gap 7e-16
+half C p2 (1.0, 4.0) Nv48 n=45/49 | mean 0.020 med(cut) 0.017 worst 0.056 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 3 3 2 2 2 1 1 1 0 0 | low -2e-05 comp 1e-07 gap 3e-12 viol 2e-11 | E 1.48652 uv -0.00000 probe 0.91418
+      OLD mean 0.011 worst 0.051 s, ratio of sums 0.6 | M differs 1e-09, survivors 1e-09, taken 2e-07, uv 3e-17 | old gap 8e-15
+half C p4 (2.4, 14.5) Nv48 n=41/49 | mean 0.053 med(cut) 0.041 worst 0.110 s | cert 10/10 (first try 10) | cuts 6 5 4 4 3 3 2 2 1 1 over 5 4 4 3 3 3 2 2 1 1 | low -4e-04 comp 1e-05 gap 7e-10 viol 3e-08 | E 1.02553 uv -0.00000 probe 1.58067
+      OLD mean 0.060 worst 0.268 s, ratio of sums 1.1 | M differs 3e-06, survivors 9e-07, taken 2e-03, uv 4e-17 | old gap 7e-15
+half C p4 (1.0, 4.0) Nv48 n=39/49 | mean 0.033 med(cut) 0.039 worst 0.054 s | cert 9/9 (first try 9) | cuts 5 4 3 3 2 2 2 1 1 0 over 4 4 3 2 2 2 1 1 1 0 | low -9e-04 comp 8e-05 gap 4e-09 viol 2e-07 | E 1.41804 uv -0.00000 probe 0.86509
+      OLD mean 0.033 worst 0.136 s, ratio of sums 1.0 | M differs 7e-06, survivors 4e-07, taken 3e-04, uv 3e-17 | old gap 7e-14
+half C p2 (2.4, 14.5) Nv64 n=59/65 | mean 0.033 med(cut) 0.039 worst 0.064 s | cert 9/9 (first try 9) | cuts 4 4 4 3 3 2 2 1 1 0 over 4 4 3 3 3 2 2 1 1 0 | low -3e-04 comp 4e-04 gap 2e-08 viol 3e-09 | E 1.05855 uv 0.00000 probe 1.61268
+      OLD mean 0.059 worst 0.207 s, ratio of sums 1.8 | M differs 4e-06, survivors 3e-06, taken 1e-04, uv 6e-17 | old gap 2e-13
+half C p2 (1.0, 4.0) Nv64 n=57/65 | mean 0.025 med(cut) 0.037 worst 0.045 s | cert 8/8 (first try 8) | cuts 4 3 2 2 2 1 1 1 0 0 over 4 3 2 2 2 1 1 1 0 0 | low -2e-05 comp 1e-06 gap 2e-11 viol 4e-11 | E 1.47175 uv 0.00000 probe 0.93632
+      OLD mean 0.030 worst 0.116 s, ratio of sums 1.2 | M differs 2e-08, survivors 4e-09, taken 6e-07, uv 2e-17 | old gap 3e-14
+half C p4 (2.4, 14.5) Nv64 n=49/65 | mean 0.041 med(cut) 0.045 worst 0.063 s | cert 10/10 (first try 10) | cuts 5 5 4 4 3 3 2 2 2 1 over 5 4 3 3 3 3 2 2 1 1 | low -2e-04 comp 8e-04 gap 3e-08 viol 7e-08 | E 1.01970 uv 0.00000 probe 1.59316
+      OLD mean 0.067 worst 0.233 s, ratio of sums 1.6 | M differs 1e-03, survivors 2e-05, taken 2e-03, uv 4e-17 | old gap 1e-14
+half C p4 (1.0, 4.0) Nv64 n=44/65 | mean 0.034 med(cut) 0.038 worst 0.057 s | cert 9/9 (first try 9) | cuts 6 4 3 3 2 2 2 1 1 0 over 5 3 3 2 2 2 1 1 1 0 | low -3e-04 comp 7e-04 gap 2e-08 viol 2e-07 | E 1.42712 uv 0.00000 probe 0.87297
+      OLD mean 0.055 worst 0.349 s, ratio of sums 1.7 | M differs 3e-05, survivors 6e-06, taken 3e-04, uv 4e-17 | old gap 8e-15
+half C p2 (2.4, 14.5) Nv96 n=81/97 | mean 0.037 med(cut) 0.048 worst 0.072 s | cert 9/9 (first try 9) | cuts 5 4 4 3 3 2 2 1 1 0 over 5 4 3 3 3 2 2 1 1 0 | low -1e-06 comp 4e-07 gap 2e-11 viol 2e-11 | E 1.06150 uv 0.00000 probe 1.58542
+      OLD mean 0.123 worst 0.447 s, ratio of sums 3.3 | M differs 2e-08, survivors 8e-09, taken 2e-06, uv 8e-17 | old gap 2e-14
+half C p2 (1.0, 4.0) Nv96 n=80/97 | mean 0.032 med(cut) 0.048 worst 0.059 s | cert 8/8 (first try 8) | cuts 5 3 3 2 2 1 1 1 0 0 over 5 3 2 2 2 1 1 1 0 0 | low -4e-05 comp 1e-05 gap 3e-10 viol 3e-09 | E 1.47816 uv 0.00000 probe 0.90769
+      OLD mean 0.137 worst 1.089 s, ratio of sums 4.4 | M differs 6e-05, survivors 1e-06, taken 2e-06, uv 2e-17 | old gap 6e-15
+half C p4 (2.4, 14.5) Nv96 n=57/97 | mean 0.057 med(cut) 0.057 worst 0.105 s | cert 10/10 (first try 10) | cuts 6 5 4 4 3 3 2 2 2 1 over 5 4 4 3 3 3 2 2 1 1 | low -2e-04 comp 7e-04 gap 3e-08 viol 2e-07 | E 1.02280 uv 0.00000 probe 1.57506
+      OLD mean 0.119 worst 0.598 s, ratio of sums 2.1 | M differs 1e-03, survivors 2e-05, taken 2e-03, uv 5e-17 | old gap 4e-14
+half C p4 (1.0, 4.0) Nv96 n=46/97 | mean 0.047 med(cut) 0.050 worst 0.076 s | cert 9/9 (first try 9) | cuts 6 4 3 3 2 2 2 1 1 0 over 4 4 3 2 2 2 2 1 1 0 | low -9e-04 comp 1e-04 gap 6e-09 viol 5e-07 | E 1.41283 uv 0.00000 probe 0.86175
+      OLD mean 0.059 worst 0.325 s, ratio of sums 1.3 | M differs 1e-06, survivors 7e-07, taken 2e-04, uv 4e-17 | old gap 9e-15
+half C p4 (2.4, 14.5) Nv144 n=57/145 | mean 0.046 med(cut) 0.049 worst 0.081 s | cert 10/10 (first try 10) | cuts 5 5 4 4 3 3 2 2 2 1 over 5 4 3 3 3 3 2 2 1 1 | low -8e-05 comp 7e-04 gap 3e-08 viol 3e-08 | E 1.01999 uv 0.00000 probe 1.59346
+      OLD mean 0.094 worst 0.274 s, ratio of sums 2.0 | M differs 1e-03, survivors 2e-05, taken 2e-03, uv 7e-17 | old gap 5e-16
+half C p4 (1.0, 4.0) Nv144 n=46/145 | mean 0.037 med(cut) 0.044 worst 0.056 s | cert 9/9 (first try 9) | cuts 6 4 3 3 2 2 2 1 1 0 over 5 4 3 2 2 2 2 1 1 0 | low -1e-04 comp 2e-04 gap 5e-09 viol 2e-08 | E 1.42714 uv 0.00000 probe 0.87297
+      OLD mean 0.066 worst 0.443 s, ratio of sums 1.8 | M differs 5e-06, survivors 2e-06, taken 3e-04, uv 3e-17 | old gap 1e-15
+where does 'taken' differ? C p4 (1,4), 1e-6, both parities
+1 cut 13 taken 1.91e-01  rel. difference 1.4e-09  gap/trS 3.9e-09  survivors 5.5e-09
+2 cut 10 taken 1.49e-01  rel. difference 2.5e-10  gap/trS 2.6e-10  survivors 8.5e-10
+3 cut 10 taken 1.14e-01  rel. difference 1.3e-09  gap/trS 1.2e-09  survivors 2.1e-09
+4 cut 8 taken 8.35e-02  rel. difference 7.0e-09  gap/trS 3.6e-09  survivors 3.3e-09
+5 cut 6 taken 5.77e-02  rel. difference 4.6e-09  gap/trS 8.9e-09  survivors 2.6e-09
+6 cut 4 taken 3.66e-02  rel. difference 8.9e-12  gap/trS 5.6e-14  survivors 9.0e-13
+7 cut 4 taken 2.04e-02  rel. difference 8.2e-09  gap/trS 6.8e-11  survivors 7.2e-10
+8 cut 4 taken 9.25e-03  rel. difference 5.3e-11  gap/trS 1.2e-13  survivors 2.6e-11
+9 cut 3 taken 2.80e-03  rel. difference 2.9e-12  gap/trS 3.4e-16  survivors 3.6e-14
+10 cut 2 taken 7.84e-05  rel. difference 2.5e-02  gap/trS 6.2e-10  survivors 4.0e-06
+full barrier solve (n^2 unknowns) as third check: half channel, border 1e-2 and 1e-3
+(2.4, 14.5) 0.01 n 16 fast 0.006 s, barrier 0.6 s, |M-M| 4.9e-09, survivors 1.5e-09
+(2.4, 14.5) 0.001 n 24 fast 0.027 s, barrier 5.0 s, |M-M| 1.1e-06, survivors 1.7e-07
+(1.0, 4.0) 0.01 n 13 fast 0.015 s, barrier 0.2 s, |M-M| 1.8e-05, survivors 1.5e-05
+(1.0, 4.0) 0.001 n 19 fast 0.023 s, barrier 1.3 s, |M-M| 7.3e-10, survivors 2.3e-10
+wall 47.1

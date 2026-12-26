@@ -142,7 +142,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Isidora** | examiner: runs the settled-twins check by its fixed lines | tests | neutral | done |
 | **Theodora** | designs the twin test in a small box (plan only) | design of tests | neutral | done |
 | **Ragnar** | what does a pair equation near a wall have to cost? | numerical analysis, fast methods for integral equations | thrifty, counts before writing, distrusts their own first estimate | done |
-| **Thorvald** | examiner: the cost claims on 1c's own numbers | tests | neutral | at work |
+| **Thorvald** | examiner: the cost claims on 1c's own numbers | tests | neutral | done |
 | **Philomene** | judge: gate on the twin-box plan | - | neutral | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

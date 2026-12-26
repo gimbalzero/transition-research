@@ -1,0 +1,86 @@
+# Test 2: made-up scale-similar two-component averages; compress R and S, then the cap. No flow.
+from t1 import *
+from scipy.interpolate import RectBivariateSpline
+SZ={180:64,1000:213,5000:656}
+def grid(Re,nh):
+    # spacing grows as y^0.3 beyond 10 wall units, so N ~ Re^0.7 as in the count
+    s=np.linspace(0,1,4001); yp=np.linspace(0,1,20001)**2*Re; dens=1/(1+yp/10)**.3; I=np.r_[0,np.cumsum((dens[1:]+dens[:-1])/2*np.diff(yp))]; t=(np.arange(nh)+.5)/nh*I[-1]
+    y=np.interp(t,I,yp); w=np.interp(t,I,1/dens)*I[-1]/nh; return y/Re,w/Re
+def shapes(y,c):
+    x=y[:,None]/c; near=(x/(1+x))
+    b=[near*np.exp(-x**2),near*np.exp(-((x-1)/.5)**2),near*np.exp(-((x-1)/.5)**2)*(x-1)*2,.4*near*np.exp(-((x-1)/.25)**2)]
+    return np.stack(b,-1)                                   # height, centre, shape
+def field(y,w,Re,seed,wobble=1.):
+    lc=np.arange(np.log(8/Re),np.log(.9),.12); cc=np.exp(lc); g=np.random.default_rng(seed); f=shapes(y,cc); nr=6
+    z=lambda *s:(g.normal(size=s)+1j*g.normal(size=s))/np.sqrt(2)
+    Au,Av=z(4,nr),z(4,nr); X=[]
+    for i in range(len(cc)):                                # same law at every size, mildly different draws
+        a,b=Au+wobble*z(4,nr),Av+wobble*z(4,nr); v=.45*(-.6*a+.8*b); X.append(np.concatenate([f[:,i]@a,(f[:,i]*(y[:,None]/cc[i]/(1+y[:,None]/cc[i])))@v]))
+    X=np.concatenate(X,1)*np.sqrt(.12); return np.sqrt(np.r_[w,w])[:,None]*X
+P_=dict(a=6.,d=.5,b=4.)
+def memory(y,w,Re,kind,D=.03):
+    a,d,b=P_['a'],P_['d'],P_['b']
+    n=len(y); y0=10/Re; r=1/(y+y0); yy=(y[1:]+y[:-1])/2; fl=D*yy/np.diff(y); K=np.zeros((n,n)); i=np.arange(n-1)
+    K[i,i]-=fl;K[i,i+1]+=fl;K[i+1,i+1]-=fl;K[i+1,i]+=fl; sw=np.sqrt(w); K=K/sw[:,None]/sw
+    r=r+0j; ph=1j*b*np.log(y+y0)
+    A=np.block([[K-np.diag(d*r+ph*(r if kind=='all' else 1)),-np.diag(a*r)],[0*K,K-np.diag(d*r+ph*(r if kind=='all' else 1))]])
+    return sl.expm(.12*np.r_[y+y0,y+y0][:,None]*A) if kind=="all" else sl.expm(.1*A)
+def hodlr(A,nh,tol,leaf=16):
+    """weak-admissible blocks, each cut at tol of its own largest singular value... relative to its diagonal neighbours' size; both components together"""
+    B=np.zeros_like(A); store=0; ranks=[]
+    idx=lambda i:np.r_[i,i+nh]
+    def go(i):
+        nonlocal store
+        if len(i)<=leaf: q=np.ix_(idx(i),idx(i)); B[q]=A[q]; store+=4*len(i)**2; return
+        m=len(i)//2
+        for p,q in ((i[:m],i[m:]),(i[m:],i[:m])):
+            z=np.ix_(idx(p),idx(q)); u,s,v=np.linalg.svd(A[z],full_matrices=False); k=int((s>tol*s[0]).sum()); B[z]=(u[:,:k]*s[:k])@v[:k]; store+=2*k*(len(p)+len(q)); ranks.append(k)
+        go(i[:m]); go(i[m:])
+    go(np.arange(nh)); return B,store/4,max(ranks)          # store per component pair
+def interp(A,y,w,Re,na,nb):
+    nh=len(y); s=np.log(y+10/Re); B=np.zeros_like(A); sw=np.sqrt(w); lo,hi=s[0],s[-1]
+    ta=np.linspace(0,1,na); a=lo+(hi-lo)*ta; a[0]+=1e-3*(hi-lo); a[-1]-=1e-3*(hi-lo); b0=.08; tb=np.linspace(-1,1,nb); b=np.sinh(tb*np.arcsinh(1/b0))*b0
+    lim=lambda q:2*np.minimum(q-lo,hi-q); aa,bb=np.meshgrid(a,b,indexing="ij"); D=bb*lim(aa); S1,S2=aa+D/2,aa-D/2
+    p,q=np.meshgrid(s,s,indexing="ij"); am=np.clip((p+q)/2,a[0],a[-1]); bt=np.clip((p-q)/np.maximum(lim((p+q)/2),1e-9),-1,1)
+    for i in (0,1):
+        for j in (0,1):
+            C=A[i*nh:(i+1)*nh,j*nh:(j+1)*nh]/sw[:,None]/sw
+            f=lambda X:RectBivariateSpline(a,tb,RectBivariateSpline(s,s,X,kx=3,ky=3,s=0).ev(S1,S2),kx=3,ky=3,s=0).ev(am,np.arcsinh(bt/b0)/np.arcsinh(1/b0))
+            B[i*nh:(i+1)*nh,j*nh:(j+1)*nh]=(f(C.real)+1j*f(C.imag))*sw[:,None]*sw
+    return B,na*nb,0
+def cap(R,S,eps):
+    e,V=np.linalg.eigh((R+H(R))/2); k=e>eps*e[-1]; r=e[k][::-1]; V=V[:,k][:,::-1]; top=r[0]; Sr=H(V)@S@V; Sr=(Sr+H(Sr))/2
+    M,t,ov,ok,first=fast(r/top,Sr/top,eps); mu,Q=np.linalg.eigh(M); return V@M@H(V),t,ov,ok,len(r),int((mu<1-1e-4).sum()),V@Q[:,mu<1-1e-4],e[0]/e[-1]
+def run(Re,kind,seed,out,ref=False):
+    nh=SZ[Re]//2; y,w=grid(Re,nh); X=field(y,w,Re,seed); R=X@H(X); G=memory(y,w,Re,kind); S=G@R@H(G); S=(S+H(S))/2; F=field(y,w,Re,seed+50); n0=np.linalg.norm(R,2); R/=n0; S/=n0
+    M,t,ov,ok,n,cut,Fm,_=cap(R,S,1e-6); T=M@S@H(M); th=np.array_split(np.arange(nh),3) if False else [np.where((np.log(y+10/Re)-np.log(10/Re))//((np.log(1+10/Re)-np.log(10/Re))/3+1e-9)==b)[0] for b in range(3)]
+    prof=lambda A:(-np.diag(A[:nh,nh:]).real/w,(np.diag(A)[:nh]+np.diag(A)[nh:]).real/w)
+    uv,e=prof(T); _,es=prof(S); tk=es-e; rms=lambda q:np.sqrt(np.mean(q**2)); L=1/np.sqrt(np.r_[y,y]+10/Re)
+    Rh=L[:,None]*R*L; ee,P=np.linalg.eigh(Rh); P=P[:,ee>1e-4*ee[-1]]; rr=ee[ee>1e-4*ee[-1]]
+    where=np.abs(Fm)**2; hc=np.exp((np.log(np.r_[y,y]+10/Re)[:,None]*where).sum(0)/where.sum(0)) if cut else np.array([])
+    cont=[int(((hc>10**-(q+1))&(hc<=10**-q)).sum()) for q in range(4)]
+    _,gs,gr=hodlr(G,nh,1e-3)
+    print(f"\nRe {Re} N {2*nh} {kind} seed {seed}: motions above border {n}, S over R in {ov}, cut {cut} (by height decade from the top {cont}), certified {ok}, map {t:.3f} s (0.045(N/64)^3 = {.045*(nh/32)**3:.2f}); taken {np.trace(S-T).real/np.trace(S).real:.3f} of S; G stored at 1e-3: {gs:.0f}",flush=True)
+    if ref: return
+    def judge(name,Rc,Sc,store,eps):
+        try: Mc,tc,o,okc,nc,cc,_,neg=cap(Rc,Sc,eps)
+        except np.linalg.LinAlgError: print("  ",name,"solver broke"); return
+        Tc=Mc@S@H(Mc); uc,ec=prof(Tc); tc_=es-ec; Q=H(P)@(L[:,None]*Tc*L)@P/np.sqrt(rr)[:,None]/np.sqrt(rr); vi=np.linalg.eigvalsh((Q+H(Q))/2)[-1]-1
+        eu=[rms((uc-uv)[b])/rms(uv[b]) for b in th]; et=[rms((tc_-tk)[b])/rms(tk[b]) for b in th]; es_=[rms((tc_-tk)[b])/rms(es[b]) for b in th]
+        LF=L[:,None]*F; dc=np.linalg.norm((Mc-M)@F)/np.linalg.norm(M@F); dl=np.linalg.norm(L[:,None]*((Mc-M)@F))/np.linalg.norm(L[:,None]*(M@F))
+        print(f"   {name:16s} border {eps:.0e} store {store:6.0f} | cut {cc:3d} of {nc:3d} cert {str(okc):5s} {tc:.2f}s lowest R {neg:.0e} | 2a demand over by {100*vi:7.2f}% | 2b uv {100*max(eu):6.2f}% taken {100*max(et):6.2f}% (of S {100*max(es_):.2f}%) | 2c forced {100*dc:.2f}% near-wall weight {100*dl:.2f}%",flush=True)
+        out.append(dict(Re=Re,kind=kind,name=name,eps=eps,store=store,vi=vi,uv=max(eu),tk=max(et),forced=dc,cut=cc))
+    judge("full, 1e-4",R,S,nh*nh,1e-4); judge("full, 1e-3",R,S,nh*nh,1e-3)
+    for tol in (1e-10,1e-4,1e-3,1e-2,.3):
+        Rc,st,k=hodlr(R,nh,tol); Sc,s2,k2=hodlr(S,nh,tol)
+        for eps in ((1e-6,) if tol in(1e-10,.3) else (1e-6,tol)): judge(f"H {tol:.0e} rank{k}",Rc,Sc,max(st,s2),eps)
+    if Re>180:
+        for f in (1,3):
+            q={1000:1150,5000:1800}[Re]*f; na=int(np.sqrt(q/2)); nb=2*na+1
+            Rc,st,_=interp(R,y,w,Re,na,nb); Sc,_,_=interp(S,y,w,Re,na,nb); Rc=(Rc+H(Rc))/2; Sc=(Sc+H(Sc))/2
+            for eps in (1e-6,1e-3): judge(f"I {na}x{nb}",Rc,Sc,st,eps)
+if __name__=="__main__":
+    out=[]; c.solve(*c.make(48,1,.3,99)); T0=time.time()
+    for Re in map(int,sys.argv[1].split(",")):
+        for kind in ("all","one"): [run(Re,kind,sd,out) for sd in ((1,2) if Re<5000 else (1,))]
+    json.dump(out,open("t2v_%s.json"%sys.argv[1].replace(",","_"),"w"),default=float); print("wall %.1f"%(time.time()-T0))

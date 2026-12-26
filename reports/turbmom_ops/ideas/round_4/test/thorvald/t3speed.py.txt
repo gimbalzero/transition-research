@@ -1,0 +1,16 @@
+import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np,time
+g=np.random.default_rng(0)
+for n,r in ((19,40),(24,100),(28,120),(36,150)):
+    P=2048; A=g.normal(size=(P,n,n))+1j*g.normal(size=(P,n,n)); T=g.normal(size=(r,n))
+    def one():   # all pairs of heights at once, one direction after the other, real matrix on complex data
+        X=(T@A.transpose(1,0,2).reshape(n,-1).view(float)).view(complex).reshape(r,P,n)
+        return (X.transpose(1,0,2).copy().reshape(-1,n).real@T.T)+1j*(X.transpose(1,0,2).copy().reshape(-1,n).imag@T.T)
+    one(); t=time.perf_counter(); [one() for _ in range(3)]; d=(time.perf_counter()-t)/3/P; ops=(n*n*r+n*r*r)*4
+    Z=one().reshape(P,r,r); Z2=Z.copy(); out=Z.copy(); t=time.perf_counter()
+    for _ in range(3): np.multiply(Z,Z2,out=out); out+=Z
+    q=(time.perf_counter()-t)/3/P
+    print(f"n {n} r {r}: transform {d*1e6:.0f} us, {ops:.2e} operations, {ops/d/1e9:.1f} e9/s; product at all points {q*1e6:.0f} us; count assumed {((n*n*2.1*n+n*(2.1*n)**2)*4)/2.65e9*1e6:.0f} us at 2.1 n",flush=True)
+# phases, random numbers
+kx,px=1.7,-.6; qx=-kx-px; Uy,Uy1,t=11.3,9.1,.4; f=lambda k,U:np.exp(-1j*k*U*t)
+print("three legs at one height:",abs(f(kx,Uy)*f(px,Uy)*f(qx,Uy)-1),"  third leg at another height:",abs(f(kx,Uy1)*f(px,Uy)*f(qx,Uy)-1),"equals exp(-i k (U(y1)-U(y)) t):",abs(f(kx,Uy1)*f(px,Uy)*f(qx,Uy)-f(kx,Uy1-Uy)))

@@ -1,0 +1,5 @@
+from t2v import *; import t2v
+for a_,d_,b_ in ((6,.5,4),(8,.5,6)):
+    t2v.P_.update(a=a_,d=d_,b=b_); print("\n#",a_,d_,b_)
+    for Re in (180,1000,5000):
+        for k in ("all","one"): run(Re,k,1,[],ref=True)
