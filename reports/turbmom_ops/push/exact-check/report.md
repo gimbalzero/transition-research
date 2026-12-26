@@ -84,5 +84,5 @@ Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2,
 - The page for the second program had the pressure wave as k+p; it is k-p. Benedetta found it; the main program was right.
 
 ## Not checked
-The cause of the miss. A diagnosis of form 1c without its cut on D is in `uncut.md`; it names no cause and settles nothing about the cut. How bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The full test suite and CI haven't been run on this.
+The cause of the miss. A diagnosis of form 1c without its cut on D is in `uncut.md`; it names no cause and settles nothing about the cut. How bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The turbmom tests (26 December, 23:20 UTC): 1179 pass, 20 fail, none of them on these files. 19 of the 20 fail the same way at the commit this branch started from (5752843) and pass on main; the last (`test_committed_claims_pass`) needs the full git history, and fails on main on this machine too. The three validation logs of this work replay (`tools/verify_logs.py`). CI is not read here.
 The print program was changed for memory before C's words (it leaves out a pressure table it doesn't use); D's output stayed the same, line for line (`logs/D_word_new_program.log`).

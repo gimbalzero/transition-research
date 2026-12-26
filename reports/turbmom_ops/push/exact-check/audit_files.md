@@ -30,7 +30,7 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 - `word --low` exists in the program and isn't used on D or C (judge).
 - The program prints an older wording of the label, and only with `--low`. The label of F-c is written by hand beside the numbers.
 - E1 may fail on Q3 from the number of modes alone (noted in the second gate report); by the plan that means "no answer" for it.
-- Not run: the full test suite, CI on this branch's last commits, `tools/verify_logs.py` on the logs of D (they aren't validation logs).
+- Not run: the full test suite, CI on this branch's last commits, `tools/verify_logs.py` on the logs of D (they aren't validation logs). *Later:* the test suite was run, see "Not checked" in `report.md`.
 - *Added after the words:* the order was box C's chain first (18:21:37 UTC, commit 92a3279), then `word` on D (18:24:41 and again 18:26:03 UTC). For the second start box C's chain was stopped by hand after 7 finished blocks, and resumed at 18:28:08 UTC. No program or setting changed between the two starts.
 - The program at 92a3279 differs from 7500659, which made D's sums and forms, by the option for the pressure table on disk; `word` doesn't use it.
 - "The wobble": the program compares the exact exchange *with* the wobble of the plane average against the one *without* it. It isn't a change of the form's r and d computed directly.
