@@ -1,2 +1,16 @@
 commit c2c689e; cmd: python tools/v2_bench_channel.py RT4 /root/bench_states; env: OMP_NUM_THREADS=1 
 RT4 t 0.10  energy 3.9558  share of <uv> 1.019  lowest -2.7e-04 own -3.3e-04  budget miss of the last full unit -
+RT4 t 0.20  energy 2.8798  share of <uv> 0.857  lowest -3.6e-07 own -6.2e-07  budget miss of the last full unit -
+RT4 t 0.30  energy 2.3350  share of <uv> 0.728  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT4 t 0.40  energy 2.0177  share of <uv> 0.632  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT4 t 0.50  energy 1.8272  share of <uv> 0.563  lowest -6.4e-12 own -2.5e-09  budget miss of the last full unit -
+RT4 t 0.60  energy 1.7123  share of <uv> 0.513  lowest -1.9e-11 own -1.2e-08  budget miss of the last full unit -
+RT4 t 0.70  energy 1.6450  share of <uv> 0.475  lowest -2.2e-10 own -1.5e-08  budget miss of the last full unit -
+RT4 t 0.80  energy 1.6098  share of <uv> 0.446  lowest -3.1e-10 own -3.0e-08  budget miss of the last full unit -
+RT4 t 0.90  energy 1.5984  share of <uv> 0.426  lowest -2.9e-10 own -3.9e-08  budget miss of the last full unit -
+RT4 t 1.00  energy 1.6058  share of <uv> 0.414  lowest -2.3e-10 own -4.1e-08  budget miss of the last full unit -
+RT4 t 1.10  energy 1.6293  share of <uv> 0.406  lowest -1.8e-10 own -4.2e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.20  energy 1.6668  share of <uv> 0.403  lowest -1.3e-10 own -3.9e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.30  energy 1.7170  share of <uv> 0.403  lowest -9.0e-11 own -3.5e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.40  energy 1.7787  share of <uv> 0.406  lowest -6.4e-11 own -3.1e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.50  energy 1.8511  share of <uv> 0.411  lowest -3.8e-10 own -2.6e-08  budget miss of the last full unit 2.9e-04
