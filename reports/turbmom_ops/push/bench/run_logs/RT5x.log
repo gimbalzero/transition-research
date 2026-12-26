@@ -2,3 +2,18 @@ commit 038a5f57; cmd: python tools/v2_bench_channel.py RT5x /root/bench_states; 
 goes on from a copy of the state of RT5 at t = 5.00, whose word was 'ran to its end'
 resumed at t = 5.00
 basis: the same at all 75 births held
+RT5x t 5.10  energy 3.6612  share of <uv> 0.721  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.20  energy 3.6025  share of <uv> 0.710  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.30  energy 3.5513  share of <uv> 0.699  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.40  energy 3.5075  share of <uv> 0.689  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.50  energy 3.4708  share of <uv> 0.680  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.60  energy 3.4409  share of <uv> 0.672  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.70  energy 3.4172  share of <uv> 0.664  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.80  energy 3.3994  share of <uv> 0.658  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 5.90  energy 3.3869  share of <uv> 0.651  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 6.00  energy 3.3792  share of <uv> 0.646  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -5.9e-06
+RT5x t 6.10  energy 3.3759  share of <uv> 0.641  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 5.5e-05
+RT5x t 6.20  energy 3.3766  share of <uv> 0.637  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 5.5e-05
+RT5x t 6.30  energy 3.3807  share of <uv> 0.633  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 5.5e-05
+RT5x t 6.40  energy 3.3880  share of <uv> 0.629  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 5.5e-05
+RT5x t 6.50  energy 3.3981  share of <uv> 0.626  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 5.5e-05

@@ -1,1 +1,1 @@
-2026-12-26T19:13:50Z running, launched 19:12 UTC; at t 5.08 of 20; expected end about 00:30 UTC on 27 December (clock limit 08:20); basis the same; nothing odd
+2026-12-26T19:42:10Z running; at t 6.5 of 20 at 19:42 UTC; nothing odd
