@@ -1,4 +1,5 @@
-"""Runs the plan's list.  python run_switch.py GRID OUTDIR WORKERS   (GRID A or B).  Resumes by itself; prints states only, never a flow number."""
+"""Runs the plan's list in the judge's order (E2).  python run_switch.py OUTDIR WORKERS.  Resumes by itself; prints states only, never a flow number.
+One queue: A's marked runs, B's marked runs, A's controls, A's weight-0 and removal runs.  States in OUTDIR/A and OUTDIR/B; the start-up runs come from start_up.py."""
 import json, os, sys, time
 from multiprocessing import Process
 from pathlib import Path
@@ -7,24 +8,35 @@ from switch_channel import *
 sys.path.insert(0, str(HERE.parents[3] / "tools"))
 
 RE, LX, LZ = 150.0, 1.2 * np.pi, 0.72 * np.pi
-GRID = dict(A=dict(Kx=15, Kz=17, N=73, dt=0.003, skip=15, T=80, seed=1), B=dict(Kx=23, Kz=23, N=97, dt=0.002, skip=12, T=50, seed=2))
+GRID = dict(A=dict(Kx=15, Kz=17, N=73, dt=0.003, skip=15, T=80, seed=1), B=dict(Kx=23, Kz=23, N=97, dt=0.002, skip=12, T=80, seed=2))
 WW = ["like_long", "like_fine", "far_x", "far_c"]
 
 
-def runs(grid):
-    """name -> (class weights, dead groups, options), most important first."""
-    r = {"all_0.7": ({"all": .7}, (), {}), "all_1.3": ({"all": 1.3}, (), {})}
+STOP = 1798347600                                                      # 27 December 2026, 05:00 UTC
+
+
+def marked():
+    r = {"base": ({}, (), dict(T=2)), "all_0.7": ({"all": .7}, (), {}), "all_1.3": ({"all": 1.3}, (), {})}
     for c in CLASSES:
         for e in (0.7, 1.3): r[f"{c}_{e}"] = ({c: e}, (), {})
-    for c in CLASSES: r[f"{c}_0"] = ({c: 0.0}, (), {})
-    r["noWWW_0"] = ({c: 0.0 for c in WW}, (), {}); r["far_both_0"] = ({"far_x": 0., "far_c": 0.}, (), {}); r["cut_fine"] = ({}, (4,), {})
-    if grid == "A":
-        for c in ("like_long", "far_x"):
-            for e in (0.7, 1.3): r[f"edges_{c}_{e}"] = ({c: e}, (), dict(edges=(210.0, 105.0, 52.5)))
-        r["long_base"] = ({}, (), dict(long=2))
-        for c in ("SS", "SWx"):
-            for e in (0.7, 1.3): r[f"long_{c}_{e}"] = ({c: e}, (), dict(long=2))
     return r
+
+
+def controls():
+    r = {}
+    for c in ("like_long", "far_x"):
+        for e in (0.7, 1.3): r[f"edges_{c}_{e}"] = ({c: e}, (), dict(edges=(210.0, 105.0, 52.5)))
+    for c in ("SS", "SWx"):
+        for e in (0.7, 1.3): r[f"long_{c}_{e}"] = ({c: e}, (), dict(long=2))
+    r["long_base"] = ({}, (), dict(long=2)); return r
+
+
+def removals():
+    r = {f"{c}_0": ({c: 0.0}, (), {}) for c in CLASSES}
+    r["noWWW_0"] = ({c: 0.0 for c in WW}, (), {}); r["far_both_0"] = ({"far_x": 0., "far_c": 0.}, (), {}); r["cut_fine"] = ({}, (4,), {}); return r
+
+
+QUEUE = [("A", k, v) for k, v in marked().items()] + [("B", k, v) for k, v in marked().items()] + [("A", k, v) for k, v in {**controls(), **removals()}.items()]
 
 
 def make(grid, o):
@@ -48,7 +60,7 @@ def one(grid, out, name, w, dead, o, T, skip, start):
             s = q[:3] + s[3:]
         c.set(s)
     m = c.group >= 0; h = c.herm[:, None]; t0 = time.time()
-    while done < skip + T and state == "running":
+    while done < skip + T and state == "running" and time.time() < STOP:
         a = np.zeros((10, c.N))
         for _ in range(per):
             c.steps(10); u = c.vel(); uv = h * (u[0].conj() * u[1]).real; e = [(h * abs(q) ** 2)[m].sum(0) for q in u]
@@ -61,24 +73,23 @@ def one(grid, out, name, w, dead, o, T, skip, start):
     print(f"{time.strftime('%H:%M')} {grid} {name}: {state} after {done} units, {(time.time() - t0) / 60:.0f} min this launch", flush=True); return state
 
 
-def work(grid, out, k, n):
-    todo = list(runs(grid).items()); g = GRID[grid]
-    for name, (w, dead, o) in todo:
-        lock = out / f"{name}.lock"
-        try: fd = os.open(lock, os.O_CREAT | os.O_EXCL)
+def work(out):
+    for grid, name, (w, dead, o) in QUEUE:
+        if time.time() > STOP: return
+        d = out / grid; g = GRID[grid]
+        try: os.close(os.open(d / f"{name}.lock", os.O_CREAT | os.O_EXCL))
         except FileExistsError: continue
-        os.close(fd); one(grid, out, name, w, dead, o, g["T"], g["skip"], out / "spin.npz")
+        while not (d / "spin.npz").exists() or str(np.load(d / "spin.npz")["state"]) != "done": time.sleep(20)     # start_up.py is still at it
+        one(grid, d, name, w, dead, o, g["T"] * o.get("T", 1), g["skip"], d / "spin.npz")
 
 
 if __name__ == "__main__":
-    grid, out, n = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); out.mkdir(parents=True, exist_ok=True); g = GRID[grid]
+    out, n = Path(sys.argv[1]), int(sys.argv[2])
     from b1d_row_guard import RowGuard
     gd = RowGuard("switch-off"); print("row guard, plane channel at 150:", gd.check("plane", Re_tau=150.0), "(None: it can only tell with a bulk speed; nearest row by Re_tau is 19.5% off)"); gd.close()
-    for l in out.glob("*.lock"): l.unlink()                            # only one launcher at a time (tools/run_resumable.sh sees to it)
-    lib("float")
-    if one(grid, out, "spin", {}, (), {}, 0, 40, None) != "done": sys.exit("start-up run failed")
-    P = [Process(target=one, args=(grid, out, "base", {}, (), {}, 2 * g["T"], g["skip"], out / "spin.npz"))] + [Process(target=work, args=(grid, out, k, n)) for k in range(n - 1)]
+    for g in "AB":
+        for l in (out / g).glob("*.lock"): l.unlink()                  # only one launcher at a time (tools/run_resumable.sh sees to it)
+    P = [Process(target=work, args=(out,)) for _ in range(n)]
     for p in P: p.start()
-    P[0].join(); q = Process(target=work, args=(grid, out, n, n)); q.start()    # the base run's core joins the queue afterwards
-    for p in P[1:] + [q]: p.join()
-    sys.exit(any(p.exitcode for p in P + [q]))
+    for p in P: p.join()
+    sys.exit(any(p.exitcode for p in P))

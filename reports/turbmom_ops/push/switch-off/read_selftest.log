@@ -1,1 +1,2 @@
-made-up data: known X inside its interval 0.99, known Q 0.98 (wanted near 0.95), mean half-width of Q 0.027
+pass  block correlation 0.0: known X inside 0.964, known Q inside 0.986 of 280 cases (at least 0.87); mean r 0.01, mean half-width of Q 0.024
+pass  block correlation 0.5: known X inside 0.939, known Q inside 0.964 of 280 cases (at least 0.87); mean r 0.42, mean half-width of Q 0.036
