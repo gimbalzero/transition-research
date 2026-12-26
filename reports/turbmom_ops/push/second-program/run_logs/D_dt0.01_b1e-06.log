@@ -1,2 +1,5 @@
 commit f6d23f0; cmd: python tools/v2_second_channel.py D 0.01 1e-06 2 /root/second; env: OMP_NUM_THREADS=1 
 D_dt0.01_b1e-06 t 0.200 energy 0.83401841 largest uv 0.18172500 lowest 3.44e-06 budget 1.51e-04 cap miss 6e-08 without certificate 0 cut 7
+D_dt0.01_b1e-06 t 0.400 energy 0.68976855 largest uv 0.14362324 lowest 6.95e-07 budget 1.02e-04 cap miss 7e-08 without certificate 0 cut 7
+D_dt0.01_b1e-06 t 0.600 energy 0.61732237 largest uv 0.11927051 lowest 2.72e-07 budget 7.75e-05 cap miss 7e-08 without certificate 0 cut 7
+D_dt0.01_b1e-06 t 0.800 energy 0.60475162 largest uv 0.10713705 lowest 7.73e-08 budget 6.32e-05 cap miss 2e-07 without certificate 0 cut 7

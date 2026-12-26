@@ -172,3 +172,6 @@ case B, border 1e-6, steps 0.02 and 0.01
 | 1 | energy | 1.61859 | 1.62718 | 1.63004 | +0.528% |
 | 1 | largest <uv> | 0.416381 | 0.420029 | 0.421245 | +0.869% |
 | 1 | lowest average over the largest | 4.1e-08 | 1.6e-08 | | |
+
+## Note added after the comparison of S and N, 26 December (no number above is changed)
+**"Largest <uv>" is read slightly wrong, as Casimira suspected.** The 24 (48) points were reached through a polynomial over my own 26 (50) Gauss points, but <uv> has degree 30 (62), so that isn't exact. Against the fields themselves the reading is off by -0.055% at the start of S and N, +0.03% late in S, below 0.003% late in N, +0.03% late in B, and +0.10% at the start of D (`tools/v2_second_uv.py`, `run_logs/uv_reading.log`). It is a reading error only: the mean flow is driven by <uv> at the program's own points, where all integrals are exact. Case D is read the same way, so that its rule doesn't change under way.
