@@ -1,0 +1,12 @@
+set 1, speed of one component 1.19
+  waves 2.5 to 5: pure sweeping 0.299; fixed points: answer 0.371, average 0.442; moving: answer 0.450, average 0.396
+  waves 5 to 8: pure sweeping 0.177; fixed points: answer 0.194, average 0.267; moving: answer 0.356, average 0.260
+  waves 8 to 12.7: pure sweeping 0.112; fixed points: answer 0.108, average 0.158; moving: answer 0.269, average 0.154
+set 2, speed of one component 1.22
+  waves 2.5 to 5: pure sweeping 0.285; fixed points: answer 0.351, average 0.405; moving: answer 0.409, average 0.363
+  waves 5 to 8: pure sweeping 0.171; fixed points: answer 0.187, average 0.252; moving: answer 0.334, average 0.257
+  waves 8 to 12.7: pure sweeping 0.107; fixed points: answer 0.107, average 0.151; moving: answer 0.267, average 0.164
+set 3, speed of one component 1.18
+  waves 2.5 to 5: pure sweeping 0.300; fixed points: answer 0.377, average 0.445; moving: answer 0.449, average 0.395
+  waves 5 to 8: pure sweeping 0.178; fixed points: answer 0.197, average 0.272; moving: answer 0.353, average 0.260
+  waves 8 to 12.7: pure sweeping 0.112; fixed points: answer 0.110, average 0.163; moving: answer 0.264, average 0.155
