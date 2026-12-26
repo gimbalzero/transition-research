@@ -1,0 +1,20 @@
+white laminar S= 2.5 growth rate there 0.8224972160321824
+one-time pair equation dt=0.02     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+one-time pair equation dt=0.01     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+dt=0.02 24 copies, 12 draws        late mean S=1.2768 R11=1.3064 R12=-0.4801 R22=0.6764 R33=0.2971  S(5)=1.4359 S(10)=1.2609 S(30)=1.2794
+      standard errors late: S,R11,R12,R22,R33 = [0.0122 0.0096 0.0052 0.008  0.0031]   4s
+white laminar S= 2.5 growth rate there 0.8224972160321824
+one-time pair equation dt=0.02     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+one-time pair equation dt=0.01     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+dt=0.01 24 copies, 12 draws        late mean S=1.2682 R11=1.2717 R12=-0.4888 R22=0.6351 R33=0.2687  S(5)=1.4644 S(10)=1.2481 S(30)=1.2306
+      standard errors late: S,R11,R12,R22,R33 = [0.0111 0.0081 0.0062 0.008  0.0024]   8s
+white laminar S= 2.5 growth rate there 0.8224972160321824
+one-time pair equation dt=0.02     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+one-time pair equation dt=0.01     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+dt=0.005 24 copies, 12 draws       late mean S=1.2674 R11=1.2684 R12=-0.4874 R22=0.6166 R33=0.2582  S(5)=1.4270 S(10)=1.2761 S(30)=1.3265
+      standard errors late: S,R11,R12,R22,R33 = [0.0151 0.0134 0.0055 0.0109 0.0029]   16s
+white laminar S= 2.5 growth rate there 0.8224972160321824
+one-time pair equation dt=0.02     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+one-time pair equation dt=0.01     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+dt=0.0025 24 copies, 12 draws      late mean S=1.2498 R11=1.2515 R12=-0.4987 R22=0.6203 R33=0.2548  S(5)=1.4129 S(10)=1.2440 S(30)=1.2394
+      standard errors late: S,R11,R12,R22,R33 = [0.0137 0.0122 0.007  0.0092 0.0026]   32s

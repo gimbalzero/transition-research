@@ -1,0 +1,9 @@
+white laminar S= 2.5 growth rate there 0.8224972160321824
+one-time pair equation dt=0.02     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+one-time pair equation dt=0.01     late mean S=1.2620 R11=1.2768 R12=-0.4952 R22=0.5965 R33=0.2515  S(5)=1.3846 S(10)=1.2471 S(30)=1.2620
+12 copies, 48 draws                late mean S=1.2732 R11=1.2760 R12=-0.4805 R22=0.6841 R33=0.2967  S(5)=1.3884 S(10)=1.2607 S(30)=1.2734
+      standard errors late: S,R11,R12,R22,R33 = [0.0125 0.0106 0.0055 0.0085 0.0031]   6s
+24 copies, 16 draws                late mean S=1.2685 R11=1.2999 R12=-0.4840 R22=0.6836 R33=0.2975  S(5)=1.4209 S(10)=1.2220 S(30)=1.2697
+      standard errors late: S,R11,R12,R22,R33 = [0.0106 0.008  0.0043 0.0074 0.0024]   12s
+48 copies, 6 draws                 late mean S=1.2693 R11=1.3128 R12=-0.4817 R22=0.6779 R33=0.2987  S(5)=1.3126 S(10)=1.2041 S(30)=1.2981
+      standard errors late: S,R11,R12,R22,R33 = [0.0121 0.0141 0.0039 0.0094 0.0031]   23s
