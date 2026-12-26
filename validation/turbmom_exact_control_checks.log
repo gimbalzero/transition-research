@@ -1,0 +1,14 @@
+K1   ok    same waves, same fields as the bench: largest miss of the two bases below 1e-11; 112 waves (one of each pair), 58 fields
+K2   ok    exact linear operator against the bench's on the start profile, traces of its first three powers: below 1e-11
+K3   ok    energy handed round inside a trio, sum over the largest share, worst of 40 trios: below 1e-11
+K3b  ok    energy from the mean flow to the swirls, both sides, all waves: below 1e-11
+K4   ok    one draw against Bertrand's program to t = 0.1, start carried over to below 1e-11; largest relative distance of v, vorticity, mean flow at their steps 0.001 and three halvings: 2.5e-04 3.1e-05 3.9e-06 5.0e-07; at their step zero below 1e-6: True
+K5   ok    laminar flow, Re_tau 20, to t = 1: change of the parabola below 1e-11; small swirls against the exponential of the linear operator 3.6e-07
+K5b  ok    slowest three decay rates of every wave against the bench's operator: below 1e-11
+K6   ok    distance from step 0.0005 at t = 0.1, steps 0.004, 0.002, 0.001: 1.2e-03 7.5e-05 4.4e-06
+K7   ok    a draw and its image turned over in y and z, 25 steps: distance below 1e-11
+K8   ok    4000 draws, averages against R in units of the expected scatter: mean over waves 1.00, largest 1.05; energy of R off by below 1e-11; <uv> of the draws against the bench's stress: 1.2%
+K9   ok    stopped after 9 of 20 steps and resumed: end state and track bit-identical: True
+K10  ok    energy budget over the work of the driving, two time units: -1.8e-06 -4.8e-07
+K11  ok    words on 10 made-up tracks: all as they should be
+ALL CHECKS PASS
