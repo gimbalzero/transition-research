@@ -40,7 +40,7 @@ def solve(job):
 
 
 def show(name, o):
-    print("%-44s bulk %.4f  energy %.3f  uu %.3f vv %.3f ww %.3f  largest <uv> %.4f  exchange moves %.3f of the supply  rounds %d  %s; negative averages: %s" % (
+    print("%-44s bulk %.4f  energy %.3f  uu %.3f vv %.3f ww %.3f  largest <uv> %.4f  exchange moves %.3f of the supply  iters %d  %s; negative averages: %s" % (
         name, o["bulk"], o["energy"], *o["parts"], o["uv"], o["moved"], o["n"], "settled" if o["ok"] else "DIDN'T SETTLE (%.0e)" % o["still"], "none" if o["lowest"] > -1e-9 else "%.0e" % o["lowest"]), flush=True)
 
 
