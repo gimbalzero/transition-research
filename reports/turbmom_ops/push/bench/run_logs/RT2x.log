@@ -1,0 +1,4 @@
+commit 038a5f57; cmd: python tools/v2_bench_channel.py RT2x /root/bench_states; env: OMP_NUM_THREADS=1 
+goes on from a copy of the state of RT2 at t = 8.00, whose word was 'ran to its end'
+resumed at t = 8.00
+basis: the same at all 150 births held
