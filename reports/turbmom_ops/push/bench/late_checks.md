@@ -1,4 +1,4 @@
-# Plan for a gate: checks of RT1 where its word is read, t = 10 to 20 (Emmeline, 26 December, 19:20 UTC)
+# Plan for a gate: checks of RT1 where its word is read, t = 10 to 20 (Emmeline, 26 December, 19:07 UTC)
 **Nothing of this page has been run.** Reason: the audit (Theodelind, `judge/push_bench_real_time_audit.md`), finding 2: "lives" is read from t = 10 to 20, and half step ends at 8, finer border at 5; births whole was never tried on this net. **Known when this was written:** RT1, RT2, RT4, RT5, C-exact, the audit, RT3's numbers (dropped, not used). Not known: RT4x, RT6, the memory figures.
 
 ## The runs: same equations, net, box, start; one machine each, the one that has the state
