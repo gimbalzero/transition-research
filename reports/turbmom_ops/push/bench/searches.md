@@ -7,6 +7,7 @@ Kept from 2026-12-26 on, by the ruling on `possible_steps.md`. Logs in `run_logs
 | 3 | A2, weak start (energy 1) | as A1, mixing in the later rounds | **died** (both momentum lines), 126 evaluations | this search ended by the line for "died": largest <uv> below 1% of the wall stress, energy falling for 20 rounds. Energy was still 0.51, and the mean flow was far from rest (its own residual 0.99), so no laminar state was reached. Plan.md: a weak start may fall back without counting |
 | 4 | N, strong start, no cap (the eighth form, not 1c) | as A1 | runs | |
 Not a search: the real-time runs of `real_time.md` (RT1 to RT3), waiting for a judge.
+Planned by Fitzwilliam, with a judge: number 5, following a stirred channel down to no stirring (`push/fast-sum/follow/plan.md` on `claude/push-fast-sum`).
 Not started: P1, P2 (not frozen). Smaller trials of the search on the first user (stirred, Re_tau 20) are in `validation/`.
 
 **Does the wrong cap of the first real-time program (present R in place of R at birth) touch these searches? No, as far as their question goes.** The search loop takes each state (U, R) as if it had always been there: memory, fading, cap and exchange are all worked out from that one R. Then R at birth is the present R by assumption, and the two caps are the same formula. What it looks for is a state that solves form 1c's steady equation, and there they agree exactly.

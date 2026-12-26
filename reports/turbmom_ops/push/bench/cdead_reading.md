@@ -1,4 +1,4 @@
-# Cdead, the control with the exchange off: read before anything of RT1 (Emmeline, 2026-12-26, 08:16 UTC)
+# Cdead, the control with the exchange off: read before anything of RT1 (Emmeline, 2026-12-26, committed 08:13 UTC)
 Run by Philibert from c2c689e7, log and csv at 9cfa4c54 (copied here to `run_logs/`). RTcheck matched. **I have opened nothing of RT1, RT2, RT4 or RT5;** the commit holds a status line of RT1 which I saw by name only.
 
 **Word: "no answer" at t = 20.** The run counts: budget missed by at most 0.05% in any unit, averages not negative beyond rounding, row guard clear.
