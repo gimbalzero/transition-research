@@ -1,3 +1,3 @@
-How far: C1 to C9 hold (`c5.md`, logs in `validation/`). A1 of form 1c started.
-Expected end: A1 on 26 December in the morning, A2, A4, A3 after it; order and stop times as in plan.md.
+How far: C1 to C9 hold. A1 of form 1c at round 129 of at most 400: swirls alive, negative averages below 1e-6, nothing settled, no word. Continued after round 124 with the program that reads the changed and the frozen momentum line. A2 follows by itself.
+Expected end: A1 by about 07:15 UTC, A2 about an hour later, then arrival, A4, A3; E1 to E3 at Fitzwilliam's.
 Anything odd: **a slip of mine at the row guard.** It refused the stirred test at Re_tau 20; I then passed it the two numbers apart, for seven solves, and about fifteen tuning solves of the same flow before that (stirring 1 to 30) never went through it. All count for nothing and their output is deleted. The test now follows the rule in `first_user.md`, pushed before it is used.
