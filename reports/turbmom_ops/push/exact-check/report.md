@@ -1,12 +1,13 @@
 # Form 1c's exchange on one true flow between walls (Aurelio, 26 December 2026)
-> **PROVISIONAL draft: not audited yet. Box C's words are still missing.** Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`.
+> **PROVISIONAL. Audit (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc on the coordinator's branch): all three words upheld with limits**; its wording binds. Still open: box A's extended marks, and a repeat of D by somebody else (`claude/push-exact-check-repeat`). Box C's words are still missing.
+> Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`.
 
 **The answer in five lines**
-1. Given the true averages of the flow in box D, form 1c's exchange **misses** on how much each wave gets (Q1) and more so on how much each wave gets at each height (Q2).
-2. On what feeds -uv, added over all waves (Q3), it **isn't shown wrong**. This isn't support; its distance, 0.25, lies on the line.
+1. Given the true averages of the flow in box D, form 1c's exchange **misses** on energy by wave (Q1) and on energy by wave and height (Q2).
+2. On what feeds -uv (Q3) it **isn't shown wrong**, which means undecided at the line: a difference is known, not that it is larger than the line. **My main prediction, a miss on Q3, failed.**
 3. So D's averages aren't a steady state of form 1c on D's waves.
 4. Every check in the plan holds, among them two known answers, one "right" and one "wrong".
-5. This is about D only, a small flow of its own. It says nothing of a channel, of the form's own solution, or of which part of the form is at fault.
+5. This is about the flow in D only. It says nothing of a channel, of the form's own solution, or of which part of the form is at fault.
 
 ## The words, box D
 N_f is the form's exchange, N_x the exact one. r = sum(N_f N_x)/sum(N_x²), d = sum abs(N_f - N_x)/sum abs(N_x). Half intervals: 95% noise, its shift and the numerics, all added.
@@ -18,9 +19,19 @@ N_f is the form's exchange, N_x the exact one. r = sum(N_f N_x)/sum(N_x²), d = 
 | Q3 feeds uv | 1.086 +- 0.039 | 0.251 +- 0.036 | **not shown wrong here** |
 | whole matrix, no line | 1.378 +- 0.070 | 0.662 +- 0.105 | none |
 
-*In the judge's wording:*
-- "Given the true averages of the flow in D (pi x pi/2, Re_tau 150, at D's own resolution), form 1c's exchange misses on [Q1: waves; Q2: waves and heights], with the numbers and lines of the table. So D's averages aren't a steady state of form 1c on D's waves."
-- "On [Q3: feeds uv] form 1c's exchange isn't shown wrong for the flow in D, within these intervals. This isn't support."
+*What may be said (the audit's sentences; its half intervals add the rounded parts, so a last digit can differ from the table):*
+- "Given the true averages of the flow in D, form 1c's exchange misses on energy by wave: r = 1.267 +- 0.037, d = 0.505 +- 0.088, line crossed: d."
+- "In the flow in D it misses on energy by wave and height: r = 1.501 +- 0.069, d = 0.634 +- 0.073, both lines crossed. So the averages of the flow in D aren't a steady state of form 1c on D's waves."
+- "On what feeds -uv it isn't shown wrong for the flow in D: r = 1.086 +- 0.039, d = 0.251 +- 0.036, on the line. A difference is known. This isn't support."
+- "In the flow in D, at y+ 10-30, the form takes more from the streaks and gives more to the longest swirls than the exact exchange does."
+
+*Not to be said:* that the form gets the momentum right or passes Q3; that it misses by more than twice; that the cap, the fading or another part causes the miss; anything without "the flow in D".
+
+**From a miss to "not a steady state".** The lines use the triples N_x, without the wobble of the plane average. A steady state of form 1c, which has only the mean U, needs N_f = X, X = -(L[U] R + R L[U]^H) = N_x + W, W the wobble's part. With sums of absolute values and w = sum abs(W)/sum abs(N_x):
+
+    sum abs(N_f - X) >= sum abs(N_f - N_x) - sum abs(W),   sum abs(X) <= (1 + w) sum abs(N_x)   ->   d against X  >=  (d - w)/(1 + w)
+
+Q1: (0.505 - 0.059)/1.059 = 0.42, Q2: (0.634 - 0.079)/1.079 = 0.51; with the form's error bars taken off, 0.34 and 0.45. Not zero, so it isn't a steady state. For Q3 the same bound leaves d anywhere from 0.15 to 0.38 before error bars.
 
 **Beside every number here**
 - "One box at one resolution, without marks of its own: not known whether its averages are converged. The program's main box A: M1, M2, M5 pass; M4 undecided at y+ 5; M3 fails at y+ 5 and is undecided there and at y+ 15; not settled at y+ 5."
@@ -50,10 +61,11 @@ Energy handed to a class, in per cent of the sum of all sizes: exact / form / in
 | k 16 to 32 | -0.2 / 0.0 / 0.1 | 4.3 / 3.5 / 0.8 | 7.7 / 8.3 / 0.5 | 7.0 / 8.2 / 0.2 |
 | k above 32 | 0.2 / 0.2 / 0.0 | 3.9 / 3.6 / 0.1 | 3.8 / 3.4 / 0.1 | 2.0 / 1.6 / 0.1 |
 
-The difference exceeds its interval in 19 of 20 cells; one would by chance. Largest: at y+ 10 to 30 the form takes 49 from the streaks where the flow takes 34, and gives the longest other waves 19 where they get 7. No cause is named from this.
+k is a wave number: "k 0 to 8" holds the longest swirls. The difference exceeds its interval in 19 of 20 cells, which says less than it seems: these intervals leave out shift, border, modes and wobble, the cells depend on each other, and four are thin (streaks 30-60; k 8-16 at 10-30; k 16-32 at 10-30 and 30-60).
+Counting the wobble, only the two large differences at y+ 10-30 look safe, and that isn't proven. The exact column adds up to -0.5% instead of 0, unexplained. No cause is named.
 
 ## What I expected, and what came
-Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2, about even odds of a miss. **Q3 went against me.** Q1 is inside the range.
+Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2, about even odds of a miss. **The main prediction, Q3, failed.** Q1 is inside the range.
 
 ## Departures, and what went wrong
 - D and C are used although box A didn't pass every mark (amendment F, judged). Box C was made before the marks (plan, dated).
@@ -62,4 +74,4 @@ Written before any data: Q3 misses with r above 1.25; Q1 with r between 1 and 2,
 - The page for the second program had the pressure wave as k+p; it is k-p. Benedetta found it; the main program was right.
 
 ## Not checked
-The cause of the miss; other speeds, boxes or resolutions; the form's own solution. The full test suite, CI and a replay by somebody else haven't been run on this.
+The cause of the miss, the cap's share included (it cuts at every early age; no run without it exists); how bad other forms would be, so there is no scale; other speeds, boxes or resolutions; the form's own solution. The full test suite and CI haven't been run on this.
