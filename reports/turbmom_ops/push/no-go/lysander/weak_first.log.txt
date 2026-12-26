@@ -1,0 +1,6 @@
+eigs L [-0.55+0.421j -0.55-0.421j -0.8 +0.j    -0.7 +0.j    -0.9 +0.j   ]
+eps 0.001: |N|/|Q| 4.53e-03  degree 4 vs 6 9.6e-03  identity residual 1e-13  |N2[R]-N|/|N| 0.1867  mean of x 5.9e-04  sing. values of J/J0 1.000..1.000
+eps 0.01: |N|/|Q| 4.56e-02  degree 4 vs 6 1.0e-01  identity residual 5e-15  |N2[R]-N|/|N| 0.1775  mean of x 5.8e-03  sing. values of J/J0 0.917..1.117
+eps 0.03: |N|/|Q| 1.29e-01  degree 4 vs 6 3.7e-01  identity residual 3e-15  |N2[R]-N|/|N| 0.2659  mean of x 1.6e-02  sing. values of J/J0 0.743..1.447
+eps 0.1: |N|/|Q| 2.39e-01  degree 4 vs 6 2.5e+00  identity residual 3e-15  |N2[R]-N|/|N| 1.6233  mean of x 3.2e-02  sing. values of J/J0 0.356..3.456
+reversed twin: R equal 1.1823431123048067e-11  N(x)+N(-x) 0.0  |N| 2.773846612630217  trace N -2.9976021664879227e-15

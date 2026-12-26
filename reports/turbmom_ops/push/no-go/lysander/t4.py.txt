@@ -1,0 +1,82 @@
+"""My own check of Theorem 4. Made-up net. State u,v,A1..A3,B1..B3."""
+import numpy as np, sympy as sp
+from scipy.optimize import brentq
+# 1. determinant by algebra, all sign choices
+l,P,S=sp.symbols('l P S',positive=True)
+def mat(s1,s2,P1,P2,S,l,Z):
+    m=Z
+    for c,(s,p) in enumerate(((s1,P1),(s2,P2))):
+        a=2+3*c
+        for i,j,w in((0,a,p),(a,a+1,p),(a+1,a+2,p),(a+2,1,s*p)): m[i,j]+=w; m[j,i]-=w
+    m[0,1]-=S; return m
+for s in((-1,-1),(1,1),(1,-1)):
+    d=sp.factor((l*sp.eye(8)-mat(*s,P,P,S,l,sp.zeros(8,8))).det()); print('signs',s,'det =',d)
+# 2. moments by hand: phases of p,q wander, D per stirrer; labels of the phases carried by each swirl
+lab=np.array([[0,0,0,0],[0,0,0,0],[1,0,0,0],[1,1,0,0],[0,1,0,0],[0,0,1,0],[0,0,1,1],[0,0,0,1]],float)
+def Scrit(s,P,D,n=1.):
+    I=np.eye(8); d=((lab[:,None]-lab[None])**2).sum(2).ravel()
+    K0=np.kron(mat(*s,P,P,0.,0,np.zeros((8,8))),I); 
+    def f(S):
+        m=mat(*s,P,P,S,0,np.zeros((8,8)))-n*I
+        return np.linalg.eigvals(np.kron(I,m)+np.kron(m,I)-D*np.diag(d)).real.max()
+    hi=3.
+    while f(hi)<0:
+        hi*=1.5
+        if hi>1e7: return np.inf
+    return brentq(f,0,hi,rtol=1e-9)
+def row(P,D): 
+    x=[Scrit(s,P,D) for s in((-1,-1),(1,1),(1,-1))]; return x,.5*np.log(max(x)/min(x)),.5*np.log(x[1]/x[0])
+print('table (P=1,n=1): P/D, S(--),S(++),S(mixed), half-spread all, half-spread of the two like-signed')
+for D in(.01,.1,.3,1,3,10,100): x,h,g=row(1.,D); print(f'  {1/D:7.2f}',np.round(x,3),round(h,3),round(g,3))
+print('same P/D, other push over loss: half-spread all four')
+for r in(10,3.3,1,.33): print(f'  P/D={r}: ',{Pn:round(row(Pn,Pn/r)[1],3) for Pn in(.3,1.,3.,10.,30.)})
+print('frozen, like-signed only: S(++)/S(--) at P/n',{p:round(Scrit((1,1),p,0)/Scrit((-1,-1),p,0),3) for p in(.05,.1,.3,1,3,30)})
+# 3. chains not quite equal, frozen, mixed signs
+def S2(P1,P2,s):
+    g=lambda S:np.linalg.eigvals(mat(*s,P1,P2,S,0,np.zeros((8,8)))-np.eye(8)).real.max()
+    hi=3.
+    while g(hi)<0 and hi<1e8: hi*=1.5
+    return brentq(g,0,hi) if hi<1e8 else np.inf
+print('unequal chains, frozen, P1=1: S mixed',{p:round(min(S2(1.,p,(1,-1)),S2(1.,p,(-1,1))),2) for p in(1.,.99,.9,.7,.5)})
+# 4. the pair equation (direct interaction) on this net. G: g(z)=1/(z+n+2P^2 g(z+D)); C: balance of gains at each frequency
+def g(z,P,D,n=1.):
+    if D==0: return (-(z+n)+np.sqrt((z+n)**2+8*P*P+0j))/(4*P*P)
+    K=int(60*max(1,P)/D)+40; K=min(K,4000); x=(-(z+n+K*D)+np.sqrt((z+n+K*D)**2+8*P*P+0j))/(4*P*P)
+    for k in range(K-1,-1,-1): x=1/(z+n+k*D+2*P*P*x)
+    return x
+def Sdia(P,D,n=1.):
+    if D==0:
+        w=np.linspace(0,6*P+3,40001); G=np.abs(g(1j*w,P,0))**2; W=P*P*G
+        # C1=W(Cu+C2),C2=W(C1+C3),C3=W(C2+Cv),Cv=2W C3,Cu=2W C1+S^2 G 2W C3 ; set C3=1
+        Cv=2*W; C2=1/W-Cv; C1=C2/W-1; Cu=C1/W-C2; s2=(Cu-2*W*C1)/(2*W*G)
+        i=np.argmin(np.where((s2>0)&(C2>0)&(C1>0)&(Cu>0),s2,np.inf)); return np.sqrt(s2[i]),w[i]
+    # time-domain-free: frequency grid, Lorentz smoothing by the stirrer's memory
+    m=700; th=(np.arange(m)+.5)/m*np.pi-np.pi/2; sc=max(1.,P,np.sqrt(D)); w=sc*np.tan(th); dw=sc/np.cos(th)**2*np.pi/m
+    G=np.abs(g(1j*w,P,D))**2; Lz=np.empty((m,m))
+    e=np.concatenate(([w[0]-dw[0]*1e6],(w[1:]+w[:-1])/2,[w[-1]+dw[-1]*1e6])); F=np.arctan((e[None]-w[:,None])/D)/np.pi
+    Lz=F[:,1:]-F[:,:-1]                       # share of c*C at w_i from cell j
+    T=P*P*G[:,None]*Lz; I=np.eye(m); O=np.zeros((m,m))
+    # x=(C1,C2,C3,Cv,Cu)
+    def A(S): return np.block([[O,T,O,O,T],[T,O,T,O,O],[O,T,O,T,O],[O,O,2*T,O,O],[2*T,O,2*S*S*G[:,None]*T,O,O]])
+    def rad(S):
+        M=A(S); x=np.ones(5*m); r=0
+        for k in range(300):
+            y=M@x+x; r2=np.linalg.norm(y)/np.linalg.norm(x); x=y/np.linalg.norm(y)
+            if abs(r2-r)<1e-9: break
+            r=r2
+        return r2-2
+    hi=4.
+    while rad(hi)<0: hi*=1.5
+    return brentq(rad,hi/1.6 if hi>4 else .1,hi,rtol=1e-5),None
+print('pair equation: frozen',[ (p,np.round(Sdia(p,0),4)) for p in(.7,1.,3.,30.)])
+for D in(.1,.3,1,3,10,100): print('  D',D,'pair eq S',round(Sdia(1.,D)[0],3))
+# second way, frozen: M copies of every swirl, every link its own random matrix (DIA exact for M large)
+def Scop(M,seed,P=1.):
+    r=np.random.default_rng(seed); m0=np.zeros((8*M,8*M)); b=lambda i:slice(i*M,i*M+M)
+    for a in(2,5):
+        for i,j in((0,a),(a,a+1),(a+1,a+2),(a+2,1)):
+            J=(r.standard_normal((M,M))+0)/np.sqrt(M)*P; m0[b(i),b(j)]=J; m0[b(j),b(i)]=-J.T
+    sh=np.zeros_like(m0); sh[b(0),b(1)]=np.eye(M)
+    f=lambda S:np.linalg.eigvals(m0-S*sh).real.max()-1
+    return brentq(f,2,60,xtol=.02)
+for M in(8,24,64): x=[Scop(M,s) for s in range(4)]; print('  copies',M,'S',np.round(np.mean(x),2),'+-',round(np.std(x,ddof=1)/2,2),flush=True)

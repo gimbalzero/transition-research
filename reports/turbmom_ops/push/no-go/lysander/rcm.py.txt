@@ -1,0 +1,77 @@
+"""Made-up net, NOT a flow: one trio, legs 1,2 tied by a shear S that answers back, M copies, random couplings J.
+dx1=(w-S)x2-n x1+cA1/M J x2x3 ; dx2=-w x1-n x2+cA2/M J x1x3 ; dx3=-n3 x3+cA3/M J x1x2 ; dS=g-nS S+<x1x2>. No stirring.
+Compared with the pair equations: two-time (frozen J, C and response G) and one-time (J white in time)."""
+import numpy as np, sys, time
+A=np.array([1.,-1.6,.6]); c=1.5; n=.3; n3=.25; w=.7; g=1.0; nS=.4
+C0=np.diag([.05,.05,.05]); T=30.
+Lm=lambda S:np.array([[-n,w-S,0],[-w,-n,0],[0,0,-n3]])
+def two_time(dt):
+    K=int(T/dt)+1; C=np.zeros((K,K,3,3)); G=np.zeros((K,K,3,3)); S=np.zeros(K); S[0]=g/nS; C[0,0]=C0; G[0,0]=np.eye(3)
+    def mem(i):  # memory terms at time i for all j<=i
+        w1=np.full(i+1,dt); w1[0]*=.5; w1[-1]*=.5
+        if i==0: w1[:]=0
+        cd=np.einsum('saa->sa',C[i,:i+1]); gd=np.einsum('saa->sa',G[i,:i+1])
+        Sg=np.empty((i+1,3)); D=np.empty((i+1,3))
+        for a in range(3):
+            b,d=(a+1)%3,(a+2)%3
+            Sg[:,a]=c*c*A[a]*(A[b]*gd[:,b]*cd[:,d]+A[d]*gd[:,d]*cd[:,b]); D[:,a]=c*c*A[a]**2*cd[:,b]*cd[:,d]
+        # C(s,j) s<=i ; symmetric store
+        FC=np.einsum('s,sa,sjab->jab',w1,Sg,C[:i+1,:i+1])
+        # int_0^j D(i,s) G(j,s)^T
+        W=np.tril(np.full((i+1,i+1),dt)); W[:,0]*=.5; W[np.arange(i+1),np.arange(i+1)]*=.5; W[0,0]=0
+        FC+=np.einsum('js,sa,jsba->jab',W,D,G[:i+1,:i+1])
+        # int_j^i Sg(i,s)G(s,j)
+        V=np.tril(np.full((i+1,i+1),dt)); V[i,:]*=.5; V[np.arange(i+1),np.arange(i+1)]*=.5; V[i,i]=0
+        FG=np.einsum('sj,sa,sjab->jab',V,Sg,G[:i+1,:i+1])
+        return FC,FG
+    for i in range(K-1):
+        FC,FG=mem(i); L=Lm(S[i]); m=slice(0,i+1)
+        dC=L@C[i,m]+FC; dG=L@G[i,m]+FG; dS=g-nS*S[i]+C[i,i,0,1]
+        dE=dC[i]+dC[i].T
+        def put(Cn,Gn,En):
+            C[i+1,m]=Cn; C[m,i+1]=np.swapaxes(Cn,1,2); C[i+1,i+1]=En; G[i+1,m]=Gn; G[i+1,i+1]=np.eye(3)
+        put(C[i,m]+dt*dC,G[i,m]+dt*dG,C[i,i]+dt*dE); S[i+1]=S[i]+dt*dS
+        FC,FG=mem(i+1); L=Lm(S[i+1]); d2=L@C[i+1,:i+2]+FC; g2=L@G[i+1,m]+FG[m]; s2=g-nS*S[i+1]+C[i+1,i+1,0,1]
+        e2=d2[i+1]+d2[i+1].T
+        put(C[i,m]+dt/2*(dC+d2[m]),G[i,m]+dt/2*(dG+g2),C[i,i]+dt/2*(dE+e2)); S[i+1]=S[i]+dt/2*(dS+s2)
+    return np.arange(K)*dt,S,np.array([C[i,i] for i in range(K)])
+def one_time(dt,s2=1.):
+    R=C0.copy();S=g/nS;out=[]
+    def f(R,S):
+        L=Lm(S);d=np.diag(R);N=np.zeros((3,3));q=np.array([d[1]*d[2],d[0]*d[2],d[0]*d[1]])
+        # white J (strength s2): gain A_a^2 q_a ; loss through half-step response, all entries of row a
+        r=np.array([.5*c*c*s2*A[a]*(A[(a+1)%3]*d[(a+2)%3]+A[(a+2)%3]*d[(a+1)%3]) for a in range(3)])
+        N=np.diag(c*c*s2*A**2*q)+(r[:,None]+r[None])*R
+        return L@R+R@L.T+N, g-nS*S+R[0,1]
+    for i in range(int(T/dt)+1):
+        out.append((S,R.copy())); a,b=f(R,S); a2,b2=f(R+dt*a,S+dt*b); R=R+dt/2*(a+a2); S=S+dt/2*(b+b2)
+    return np.array([o[0] for o in out]),np.array([o[1] for o in out])
+def copies(M,seed,dt,white):
+    r=np.random.default_rng(seed); x=(r.standard_normal((3,M))*np.sqrt(.05)).astype('f4'); S=g/nS
+    J=r.standard_normal((M,M,M),dtype='f4'); out=[]
+    def f(x,S,J):
+        Jx=J@x[2]                       # (a,b)
+        h=np.stack([A[0]*(Jx@x[1]),A[1]*(x[0]@Jx),A[2]*(x[1]@np.tensordot(x[0],J,(0,0)))])
+        return (Lm(S)@x+c/M*h*(1/np.sqrt(dt) if white else 1)).astype('f4'), g-nS*S+float(x[0]@x[1])/M
+    for i in range(int(T/dt)+1):
+        out.append([S,*(x@x.T/M)[[0,0,1,2],[0,1,1,2]]])
+        if white: J=r.standard_normal((M,M,M),dtype='f4')
+        a,b=f(x,S,J); a2,b2=f(x+dt*a,S+dt*b,J); x=x+dt/2*(a+a2); S=S+dt/2*(b+b2)
+    return np.array(out)
+def stats(S,R,dt,name):
+    t=np.arange(len(S))*dt; k=t>=15
+    print(f"{name:34s} late mean S={S[k].mean():.4f} R11={R[k,0,0].mean():.4f} R12={R[k,0,1].mean():.4f} R22={R[k,1,1].mean():.4f} R33={R[k,2,2].mean():.4f}  S(5)={S[int(5/dt)]:.4f} S(10)={S[int(10/dt)]:.4f} S(30)={S[-1]:.4f}",flush=True)
+if __name__=='__main__':
+    mode=sys.argv[1]; t0=time.time(); print(mode,'laminar S=',g/nS,'growth rate there',np.sqrt(w*(g/nS-w))-n)
+    if mode=='frozen':
+        for dt in (.15,.1): t,S,R=two_time(dt); stats(S,R,dt,f'two-time pair equation dt={dt}')
+        P=[(16,64),(48,16),(110,5)]; white=False; dt=.05
+    else:
+        for d in (.02,.01): S,R=one_time(d); stats(S,R,d,f'one-time pair equation dt={d}')
+        P=[(24,12)]; white=True; dt=float(sys.argv[2])
+    for M,nd in P:
+        o=np.array([copies(M,1000*M+s,dt,white) for s in range(nd)]); m=o.mean(0); R=np.zeros((m.shape[0],3,3))
+        R[:,0,0],R[:,0,1],R[:,1,1],R[:,2,2]=m[:,1],m[:,2],m[:,3],m[:,4]
+        stats(m[:,0],R,dt,f'dt={dt} {M} copies, {nd} draws')
+        k=np.arange(m.shape[0])*dt>=15; e=o[:,k].mean(1).std(0,ddof=1)/np.sqrt(nd)
+        print('      standard errors late: S,R11,R12,R22,R33 =',np.round(e,4),f'  {time.time()-t0:.0f}s',flush=True)

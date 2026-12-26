@@ -1,0 +1,9 @@
+frozen laminar S= 2.5 growth rate there 0.8224972160321824
+two-time pair equation dt=0.15     late mean S=1.5393 R11=1.3969 R12=-0.3850 R22=0.3821 R33=0.2316  S(5)=1.4169 S(10)=1.5446 S(30)=1.5392
+two-time pair equation dt=0.1      late mean S=1.5410 R11=1.3969 R12=-0.3839 R22=0.3811 R33=0.2313  S(5)=1.4249 S(10)=1.5440 S(30)=1.5409
+16 copies, 64 draws                late mean S=1.5548 R11=1.3102 R12=-0.3703 R22=0.3681 R33=0.2297  S(5)=1.3915 S(10)=1.5843 S(30)=1.6132
+      standard errors late: S,R11,R12,R22,R33 = [0.0119 0.0083 0.0054 0.0082 0.0024]   4s
+48 copies, 16 draws                late mean S=1.5442 R11=1.3674 R12=-0.3781 R22=0.3718 R33=0.2330  S(5)=1.4273 S(10)=1.5508 S(30)=1.5862
+      standard errors late: S,R11,R12,R22,R33 = [0.0123 0.0073 0.0065 0.01   0.0015]   4s
+110 copies, 5 draws                late mean S=1.5459 R11=1.3833 R12=-0.3809 R22=0.3772 R33=0.2300  S(5)=1.4555 S(10)=1.4977 S(30)=1.5286
+      standard errors late: S,R11,R12,R22,R33 = [0.0174 0.0036 0.0051 0.0108 0.0034]   8s

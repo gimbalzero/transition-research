@@ -156,11 +156,13 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | at work |
 | **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | at work |
 | **Marcellus** | idea team: memory derived | turbulence closure theory | distrusts elegant answers | at work |
-| **Odette** | idea team: a proof against pair equations | mathematical physics | looks for the missing premise | at work |
+| **Odette** | idea team: a proof against pair equations | mathematical physics | looks for the missing premise | done |
 | **Lorcan** | judge: gate, form 1c on a channel | - | neutral | done |
 | **Evadne** | judge: gate, switching interactions off | - | neutral | done |
 | **Desmond** | judge: gate, truth library | - | neutral | done |
 | **Casilda** | judge: gate, twin-box program | - | neutral | done |
+| **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
+| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

@@ -7,7 +7,7 @@
 **Labels.** `JUDGED` a judge allowed this wording. `TESTED` somebody other than the author tested it, no judge yet. `HINT` the author's own word, or the coordinator's thinking. Nothing moves up a label by being repeated.
 **No scores here.** Whoever builds a rule reads this page, so benchmark scores, sealed data and the final-check flow never appear. Paths are given from `reports/turbmom_ops/`; many of these files are still only on the coordinator's branch.
 
-Last rewritten: 2026-12-25.
+Last rewritten: 2026-12-26.
 
 ## 1. The problem in four lines
 Flow between plane walls, U(y) the mean, u the swirls, R(y,y') = <u u^H> the pair average for each wave along the wall:
@@ -43,6 +43,7 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 | Following real motion in time through the whole depth | cost grows at least about as the square of the speed | TESTED |
 | Small swirls as steady patterns that repeat in a plan **and vary in all three directions**, in a uniform gradient G | (G p).grad u = 0: only simple shear allows them; larger swirls also stretch. Waves on a real mean U(y) are untouched, and so are patterns uniform in one direction | JUDGED |
 | Swirls that grow linearly on shears set by averages, with no source | growth of <E^q> is convex in q: level average energy means single swirls die. Holds for independent shears and swirls that share nothing | JUDGED; the mathematics is textbook |
+| Proving that pair averages can't work for steady wall flow because "R and U don't hold enough", or by two fluids that differ in signs on whole trios | steady R and U already fix N; signs that keep the renaming rule are only a renaming of waves. Says nothing on written-out forms, for or against; nets cut to few waves aren't covered (`judge/no_go_pair_averages_derivation.md`) | JUDGED, with limits |
 | The mean flow sits at the edge of stability | the neutral mean is nearly laminar, or far off; measured means are stable (D78, D83) | closed line |
 
 **Closed means these roads, not the physical ideas behind them.** Reopen one by breaking the condition in the middle column.
@@ -67,5 +68,6 @@ Exact wordings: `judge/round_4_proofs_derivation.md`, `judge/round_4_exclusions_
 
 ## 6. Next step
 **Are a swirl's partners strangers?** Two motions share everything a pair equation sees and differ only in the signs of whole trios. On 40 made-up nets of six swirls they settled mostly within a few per cent of each other (median 3.7%, largest 34%). By the lines fixed before: **no decision** (TESTED, `ideas/round_4/test/isidora/report.md`). Six swirls hold one ring; a fluid holds very many, which may cancel or add.
-1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. The plan is judged and frozen with conditions (`ideas/round_4/twin_box/plan.md`); it waits for the owner's yes. Even "they matter" wouldn't rule pair equations out: true signs obey exact laws that random ones don't.
-2. *Cost.* The cap is cheap enough and heights can be compressed. What costs now is the sum over partner swirls, and nobody knows how many rounds a steady solve needs. A cheaper sum comes before any wall solve, but only once a form has the physics right: cost is no reason to choose one.
+1. *The same question in a fluid* needs a small-box simulation: the exact equations beside their twin with the signs of like-sized trios flipped. The plan is judged and frozen with conditions (`ideas/round_4/twin_box/plan.md`); the program is cleared and its one run is due on 26 December. Even "they matter" wouldn't rule pair equations out: true signs obey exact laws that random ones don't.
+2. *A form on one true flow, without solving it* (Odette's suggestion). In a steady channel the exact N is -(L R + R L^H). Put the true R and U into a form's N and compare, before paying for a wall solve. It can show a form wrong; it can't choose one, and a small miss doesn't show that the form's own solution is near (`push/exact-check/`).
+3. *Cost.* The cap is cheap enough and heights can be compressed. What costs now is the sum over partner swirls, and nobody knows how many rounds a steady solve needs. A cheaper sum comes before any wall solve, but only once a form has the physics right: cost is no reason to choose one.
