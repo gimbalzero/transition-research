@@ -1,0 +1,10 @@
+force = nu lap u_i + nu' (d_y u_i + d_i v): True
+div force = 2 nu' lap v: True
+u.force + 2 nu S:S is a divergence: True
+dropping the nu' term breaks the energy book: True
+mean viscous stress for U = V ln y: V*m  (same at every height)
+with B = A/kappa:  kappa^2 = kappa**2 - 1/B = I  -> kappa^2 = I + 1/B
+
+real	0m0.968s
+user	0m0.925s
+sys	0m0.032s
