@@ -2,7 +2,8 @@
 
     python tools/exact_check.py sample RUN_DIR OUT --Nv 48 --t0 10 --t1 310 --blocks 20      # R, triples, balance per block of time
     python tools/exact_check.py form OUT --Nv 48 --name main [--first 0.0025 --ratio 1.1 --border 1e-6 --leave G]
-    python tools/exact_check.py word OUT                                                      # checks E1 to E5, the words, the table by wave and height
+    python tools/exact_check.py same A B                                                      # condition C3: two sets of tools/chdns_stats.py averages
+    python tools/exact_check.py word OUT                                                      # checks E1 to E6, the words, the table by wave and height
 
 Everything saves as it goes and goes on from there.  OUT holds large files and stays out of git.  No bulk velocity, friction or profile is printed."""
 import argparse
@@ -59,8 +60,11 @@ def sample(p):
         path = p.out / f"block{p.Nv}_{b:02d}.npz"
         if path.exists():
             continue
-        sums = {}
-        for f in [f for f, t in zip(snaps, when) if edges[b] < t <= edges[b + 1]]:
+        sums, mine = {}, [f for f, t in zip(snaps, when) if edges[b] < t <= edges[b + 1]]
+        want = round((edges[b + 1] - edges[b]) / p.every)
+        if len(mine) != want:
+            sys.exit(f"block {b} holds {len(mine)} snapshots, not {want}: stopped (C2)")
+        for f in mine:
             sim.load(f)
             c = sa.add(sums)
             sim.set_classes(*off)
@@ -135,12 +139,28 @@ def interval(left):
     return T4 * np.sqrt((FIFTHS - 1) / FIFTHS * ((left - left.mean(0)) ** 2).sum(0))
 
 
+def shift(left, base):
+    """C1: how far the noise pushes the value itself, by leaving out"""
+    return (FIFTHS - 1) * np.abs(np.mean(left, 0) - base)
+
+
 def word_for(r, dr, d, dd):
+    """the word, and which line was crossed"""
+    off_r, off_d = r - dr > 1.25 or r + dr < 0.8, d - dd > 0.25
+    line = f" (line crossed: {'r and d' if off_r and off_d else 'r' if off_r else 'd'})"
     if r - dr > 2 or r + dr < 0.5:
-        return "misses here by more than twice"
-    if r - dr > 1.25 or r + dr < 0.8 or d - dd > 0.25:
-        return "misses here"
+        return "misses here by more than twice" + line
+    if off_r or off_d:
+        return "misses here" + line
+    if max(dr, dd) > 0.25:
+        return "no answer (too noisy)"
     return "not shown wrong here"
+
+
+def falls(ch, R):
+    """E6: energy over the gap and the other direction, largest value over the last wave's, for kx and kz"""
+    e = (ch.mult * np.einsum("swaa->w", R).real).reshape(ch.net.nz, ch.net.nx)
+    return e.sum(0).max() / e.sum(0)[-1], e.sum(1).max() / e.sum(1)[-1]
 
 
 def word(p):
@@ -166,7 +186,11 @@ def word(p):
     e2 = {q: c[q][1] <= 0.10 and word_for(c[q][0], 0, c[q][1], 0) == "not shown wrong here" for q in QS}
     print("E2  one half against the other:", show(c), "|", "hold" if all(e2.values()) else e2)
     c, cl = ec.compare(ch, full["O"], full["N"]), [ec.compare(ch, z["O"], z["N"]) for z in left]
-    e3 = {q: word_for(c[q][0], interval([x[q][0] for x in cl]), c[q][1], interval([x[q][1] for x in cl])).startswith("misses") for q in QS}
+    e3 = {}
+    for q in QS:
+        x = np.array([a[q] for a in cl])
+        h = interval(x) + shift(x, c[q])
+        e3[q] = word_for(c[q][0], h[0], c[q][1], h[1]).startswith("misses")
     print("E3  exact without the trios that hold a streak:", {q: "misses" if v else "NOT SEEN" for q, v in e3.items()})
 
     def load(name):
@@ -200,18 +224,20 @@ def word(p):
     good = all(int(z["uncertified"]) <= 1e-3 * int(z["maps"]) for z in side.values())
     e5 = good and abs(float(main["made"])) <= 1e-4 and int(main["uncertified"]) == 0 and all(last[q][1] <= 0.01 for q in QS)
     print(f"E5  energy made {float(main['made']):.1e}, uncertified maps {poor or 'none'}, last three ages:", show(last), "|", "holds" if e5 else "FAILS")
+    a, b = falls(ch, full["R"])
+    print(f"E6  energy falls to the last wave by {a:.0f} (kx) and {b:.0f} (kz):", "holds" if min(a, b) >= 100 else "FAILS, to be said beside every number")
     print()
     for q in (*QS, "whole matrix"):
-        (r, d), h = res[q], interval([x[q] for x in lo])
+        (r, d), h, b = res[q], interval([x[q] for x in lo]), shift([x[q] for x in lo], base[q])
         fine = max(most[q]) <= 0.02 and ran == 4
-        w = word_for(r, h[0] + num[q][0], d, h[1] + num[q][1])
+        w = word_for(r, h[0] + b[0] + num[q][0], d, h[1] + b[1] + num[q][1])
         if q in QS and not (e1[q] and e2[q] and e3[q] and e5):
             w = "no answer (a check failed)"
         elif not fine:
-            w3 = word_for(r, h[0] + 3 * num[q][0], d, h[1] + 3 * num[q][1])
+            w3 = word_for(r, h[0] + b[0] + 3 * num[q][0], d, h[1] + b[1] + 3 * num[q][1])
             w = f"{w}, NOT CONVERGED, " + ("survives three times the change" if w3 == w else "no word")
-        print(f"{q}: r {r:.3f} +- {h[0]:.3f} (noise) +- {num[q][0]:.3f} (numerics), d {d:.3f} +- {h[1]:.3f} +- {num[q][1]:.3f}" + (f"  ->  {w}" if q in QS else "  (no line)"))
-        out[q] = dict(r=r, d=d, noise=h.tolist(), numerics=num[q].tolist())
+        print(f"{q}: r {r:.3f} +- {h[0]:.3f} (noise) +- {b[0]:.3f} (its shift) +- {num[q][0]:.3f} (numerics), d {d:.3f} +- {h[1]:.3f} +- {b[1]:.3f} +- {num[q][1]:.3f}" + (f"  ->  {w}" if q in QS else "  (no line)"))
+        out[q] = dict(r=r, d=d, noise=h.tolist(), shift=b.tolist(), numerics=num[q].tolist())
     # share of the momentary plane average, and Q3 against the production of -uv
     L = lambda z: ec.exact(ch, ec.Sampler(*setup((p.out / 'run.txt').read_text(), Nv)[:2]).mean(z["U"]), z["R"])  # noqa: E731
     U = mean_of(files, n, everything, ["R", "U"])
@@ -235,6 +261,14 @@ def table(ch, full, left, main, lefts, coarse):
     print("of 20 cells one is expected to carry a star by chance")
 
 
+def same(p):
+    """C3: 'agrees', or which quantity doesn't.  Nothing else is printed"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from chdns_marks import Run, compare
+    bad = [n for n, d, h in compare(Run(str(p.a)), Run(str(p.b))) if n != "bulk speed" and not abs(d) <= 2 * h]
+    print("agrees" if not bad else "NOT within twice the joint interval, no answer until the cause is found: " + ", ".join(bad))
+
+
 def main():
     q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = q.add_subparsers(dest="job", required=True)
@@ -244,6 +278,7 @@ def main():
     a.add_argument("--t0", type=float, default=10)
     a.add_argument("--t1", type=float, default=310)
     a.add_argument("--blocks", type=int, default=20)
+    a.add_argument("--every", type=float, default=0.25, help="time between snapshots")
     a.add_argument("--share", type=int, nargs=2, default=(0, 1), help="I N: every Nth block from I on, for N processes at once")
     b = sub.add_parser("form")
     b.add_argument("out", type=Path)
@@ -252,12 +287,15 @@ def main():
     b.add_argument("--ratio", type=float, default=1.1)
     b.add_argument("--border", type=float, default=1e-6)
     b.add_argument("--leave", type=int)
+    e = sub.add_parser("same")
+    e.add_argument("a", type=Path)
+    e.add_argument("b", type=Path)
     c = sub.add_parser("word")
     c.add_argument("out", type=Path)
     for x in (a, b, c):
         x.add_argument("--Nv", type=int, default=48)
     p = q.parse_args()
-    dict(sample=sample, form=form, word=word)[p.job](p)
+    dict(sample=sample, form=form, word=word, same=same)[p.job](p)
 
 
 if __name__ == "__main__":
