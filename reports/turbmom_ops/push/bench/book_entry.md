@@ -1,5 +1,5 @@
 ## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
-*Draft: the words of the real-time runs are not read yet and are missing under Outcome.*
+*Draft: RT4x and RT6 are not read yet; the real-time result isn't judged yet.*
 
 **Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
 
@@ -27,7 +27,7 @@ that is, the smallest change that keeps the averages at one birth and now possib
 - Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
 - Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
 - Exchange off: swirls take 22 units to be called dead, and their energy first rises.
-- Real time of 1c: *not read yet.*
+- Real time of 1c with its memory cut at 1.5 units: swirls last for 20 units, as in the exact equations on the same waves. Half the step, twice the window and a finer border change energy and <uv> by at most 2.2%, over the times they were run. No steady state, and nothing yet of 1c with all its memory.
 
 **Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
 

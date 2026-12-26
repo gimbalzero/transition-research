@@ -1,7 +1,7 @@
 # A test bench for pair-average closures on a plane channel: report (Emmeline)
-**DRAFT, 26 December, 18:40 UTC.** RT2, RT4x and RT6 aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
+**DRAFT, 26 December, 18:55 UTC.** RT4x and RT6 aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
 
-## The answer in five lines (RT1 is provisional: it hangs on RT2 and isn't judged)
+## The answer in five lines (the real-time result isn't judged yet)
 1. The bench works: it solves a channel, mean flow included, for a closure with fading or without; a second program from the page alone agrees within 0.05% in energy and 0.003% in bulk velocity.
 2. **There is no answer about form 1c on a wall yet.** Three searches for its steady state gave "didn't settle", "no answer" and "died" (the last by a line, not by reaching rest).
 3. Where it stops: a search changes its state in ways form 1c itself never would, and with the cap in, it stalls far from the first lines. Without the cap the same search nearly closes, with averages that stay negative.
@@ -56,9 +56,9 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 |---|---|---|
 | Cdead, exchange off, to t = 20; to t = 30 | read | "no answer"; "died" at t = 22.08 |
 | RT3, weak start, to t = 10 | **row guard stopped or refused; no word; nothing of it is used** | none |
-| RT1, strong start, window 1.5, to t = 20 | read | "lives for 20 units", provisional |
+| RT1, strong start, window 1.5, to t = 20 | read | **"lives for 20 units"**; counts, since RT2 holds |
 | RT4 (window 3), RT5 (border 1e-8), to t = 5 | read | ran to their end; within 2.2% and 0.05% of RT1 |
-| RT2 (half step) | running, to about 19:25 UTC | not read; over 5% off and RT1 didn't count |
+| RT2 (half step), to t = 8 | read | ran to its end; within 1.7% of RT1 (line 5%) |
 | RT6 (nothing dropped), RT4x (window 3, to t = 20) | RT6 started 10:12 UTC; RT4x follows RT4 | not read |
 | C-exact, the exact equations on the same waves | Cressida's, 128 draws | "lives for 20 units" |
 
