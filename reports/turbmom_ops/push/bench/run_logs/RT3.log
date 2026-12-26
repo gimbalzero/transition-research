@@ -1,0 +1,3 @@
+commit a2c6b6f2; cmd: python tools/v2_bench_channel.py RT3 /root/bench_states; env: OMP_NUM_THREADS=1 
+RT3 t 0.10  energy 0.7243  share of <uv> 0.208  lowest -1.6e-05 own -2.8e-05  budget miss of the last full unit -
+RT3 t 0.20  energy 0.5540  share of <uv> 0.151  lowest -1.2e-06 own -8.7e-06  budget miss of the last full unit -

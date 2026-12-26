@@ -1,0 +1,29 @@
+stirring 5: refused by the row guard
+row guard, bench, stirring 5: NEVER CLOSED: stops and forgotten comparisons may have passed unseen.  Call close() at the end.
+stirring 2.5: accepted by the row guard
+row guard, bench, first user: before plane Re_tau 20: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, bench, first user: after plane Re_b 69.9718, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange on, 12 modes                        bulk 3.4986  energy 17.619  uu 6.104 vv 5.796 ww 5.719  largest <uv> 0.4897  exchange moves 0.098 of the supply  rounds 38  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 69.9718, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange on, 12 modes, other start and step  bulk 3.4986  energy 17.619  uu 6.104 vv 5.796 ww 5.719  largest <uv> 0.4897  exchange moves 0.098 of the supply  rounds 43  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 69.952, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange on, 12 modes, finer ages            bulk 3.4976  energy 17.644  uu 6.113 vv 5.804 ww 5.727  largest <uv> 0.4900  exchange moves 0.097 of the supply  rounds 38  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 69.9828, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange on, 18 modes                        bulk 3.4991  energy 17.619  uu 6.102 vv 5.797 ww 5.719  largest <uv> 0.4968  exchange moves 0.097 of the supply  rounds 39  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 73.4628, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange off, 12 modes                       bulk 3.6731  energy 23.759  uu 8.609 vv 7.750 ww 7.399  largest <uv> 0.5334  exchange moves 0.000 of the supply  rounds 120  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 73.4523, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange off, 18 modes                       bulk 3.6726  energy 23.758  uu 8.609 vv 7.750 ww 7.399  largest <uv> 0.5264  exchange moves 0.000 of the supply  rounds 120  settled; negative averages: none
+row guard, bench, first user: after plane Re_b 73.453, Re_tau 20: clear; nearest channel row 0, 89.3% off
+exchange off, 24 modes                       bulk 3.6727  energy 23.758  uu 8.609 vv 7.750 ww 7.399  largest <uv> 0.5310  exchange moves 0.000 of the supply  rounds 119  settled; negative averages: none
+the exchange changes the energy by -25.8% (asked: at least 5%): it shows
+C6  linear response against the sum over decaying motions: within the line 1e-06
+row guard, bench, first user: after plane Re_b 70.354, Re_tau 20: clear; nearest channel row 0, 89.3% off
+C9  real time from half the energy, step 0.02, after 3 time units: bulk and energy against the bench: MISSES the line 5e-03  (5.46e-03, 2.21e-03)
+row guard, bench, first user: after plane Re_b 70.1835, Re_tau 20: clear; nearest channel row 0, 89.3% off
+C9  real time from half the energy, step 0.02, after 6 time units: bulk and energy against the bench: within the line 5e-03  (3.03e-03, 1.79e-03)
+row guard, bench, first user: after plane Re_b 70.3183, Re_tau 20: clear; nearest channel row 0, 89.3% off
+C9  real time from half the energy, step 0.01, after 3 time units: bulk and energy against the bench: within the line 5e-03  (4.95e-03, 5.03e-04)
+row guard, bench, first user: after plane Re_b 70.1258, Re_tau 20: clear; nearest channel row 0, 89.3% off
+C9  real time from half the energy, step 0.01, after 6 time units: bulk and energy against the bench: within the line 5e-03  (2.20e-03, 9.33e-04)
+row guard, bench, first user: 11 solves compared, 0 of them without a result; declared twins met: none

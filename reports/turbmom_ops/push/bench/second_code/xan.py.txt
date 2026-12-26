@@ -1,0 +1,251 @@
+"""Second code: polynomial (Legendre) Galerkin in v / wall-normal vorticity, expm in age, composite Gauss ages, implicit pseudo time."""
+import sys, time, json, numpy as np
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm, solve_continuous_lyapunov as lyap
+sys.path.insert(0, '/home/user/transition-research/tools')
+sys.dont_write_bytecode = True
+from b1d_row_guard import RowGuard
+
+NU, MU, QS = 1/20, 5.0, 2.5
+WAVES = [(2*m, 4*n) for m in range(-2, 3) for n in range(-2, 3) if (m, n) != (0, 0)]
+HALF = [k for k in WAVES if k[0] > 0 or (k[0] == 0 and k[1] > 0)]
+neg = lambda k: (-k[0], -k[1])
+add = lambda a, b: (a[0]+b[0], a[1]+b[1])
+sub = lambda a, b: (a[0]-b[0], a[1]-b[1])
+
+class Disc:
+    def __init__(s, Mv, Me, edges=(0, .01, .04, .1, .22, .45, .8, 1.5), na=6):
+        s.n = Mv+Me; NQ = 2*max(Mv, Me)+12
+        s.y, s.w = Lg.leggauss(NQ); y = s.y; sw = np.sqrt(s.w)
+        P = np.polynomial.Polynomial
+        def poly(base, j): return base*P(Lg.leg2poly([0]*j+[1]))
+        gs = [poly(P([1, 0, -2, 0, 1]), j) for j in range(Mv)]
+        es = [poly(P([1, 0, -1]), j) for j in range(Me)]
+        s.f, s.d = {}, {}
+        for k in WAVES:
+            kx, kz = k; K2 = kx*kx+kz*kz; K = K2**.5
+            F = np.zeros((3, s.n, NQ), complex); D = F.copy()
+            for j, g in enumerate(gs):
+                g1, g2 = g.deriv(), g.deriv(2)
+                F[:, j] = [1j*kx*g1(y)/K2, g(y), 1j*kz*g1(y)/K2]; D[:, j] = [1j*kx*g2(y)/K2, g1(y), 1j*kz*g2(y)/K2]
+            for j, e in enumerate(es):
+                F[:, Mv+j] = [-1j*kz*e(y)/K, 0*y, 1j*kx*e(y)/K]; D[:, Mv+j] = [-1j*kz*e.deriv()(y)/K, 0*y, 1j*kx*e.deriv()(y)/K]
+            # orthonormalise in L2 by QR, separately (the two families are orthogonal)
+            for sl in (slice(0, Mv), slice(Mv, s.n)):
+                A = np.concatenate([F[c, sl].T*sw[:, None] for c in range(3)])
+                _, Rm = np.linalg.qr(A); Ri = np.linalg.inv(Rm)
+                for X in (F, D):
+                    for c in range(3): X[c, sl] = Ri.T @ X[c, sl]
+            s.f[k], s.d[k] = F, D
+        # stirring: coefficients of the four fields
+        s.Q = {}
+        for k in WAVES:
+            kx, kz = k; K2 = kx*kx+kz*kz; K = K2**.5; Q = 0
+            fl = []
+            for g in (P([1, 0, -2, 0, 1]), P([0, 1, 0, -2, 0, 1])):
+                g1 = g.deriv(); fl.append(np.array([1j*kx*g1(y)/K2, g(y), 1j*kz*g1(y)/K2]))
+            for e in (P([1, 0, -1]), P([0, 1, 0, -1])):
+                fl.append(np.array([-1j*kz*e(y)/K, 0*y, 1j*kx*e(y)/K]))
+            for f in fl:
+                a = np.einsum('cnq,cq,q->n', s.f[k].conj(), f, s.w)
+                assert np.abs(np.einsum('n,cnq->cq', a, s.f[k])-f).max() < 1e-9
+                Q = Q+np.outer(a, a.conj())
+            s.Q[k] = QS*Q
+        # ages: composite Gauss
+        x, wx = Lg.leggauss(na)
+        s.tau = np.concatenate([(a+b)/2+(b-a)/2*x for a, b in zip(edges[:-1], edges[1:])])
+        s.wt = np.concatenate([(b-a)/2*wx for a, b in zip(edges[:-1], edges[1:])])
+        s.tens = {}
+
+    def T(s, k, p, q):
+        "-<phi_k, (phi_p.grad) phi_q>  [i,a,b]"
+        Fp, Fq, Dq, Fk = s.f[p], s.f[q], s.d[q], s.f[k]
+        out = 0
+        for c in range(3):
+            adv = 1j*q[0]*Fp[0][:, None]*Fq[c][None] + Fp[1][:, None]*Dq[c][None] + 1j*q[1]*Fp[2][:, None]*Fq[c][None]
+            out = out - ((Fk[c].conj()*s.w) @ adv.reshape(-1, len(s.y)).T.reshape(len(s.y), -1) if False else
+                         np.tensordot(Fk[c].conj()*s.w, adv, axes=([1], [2])))
+        return out
+
+    def B(s, k, p, q):
+        "symmetrised: N_k gets (1/2) sum over ordered p+q=k of B[i,a,b] a_p a_q"
+        key = (k, p, q)
+        if key not in s.tens:
+            s.tens[key] = s.T(k, p, q) + s.T(k, q, p).transpose(0, 2, 1)
+        return s.tens[key]
+
+    # ---- mean flow
+    def uv(s, R):
+        out = 0
+        for k in HALF:
+            out = out + 2*np.einsum('iq,ij,jq->q', s.f[k][0], R[k], s.f[k][1].conj()).real
+        return out
+
+    def mean(s, uv):
+        "U, U' on the nodes from nu U' = uv - y - c, c such that U(1)=0"
+        c = .5*np.dot(s.w, uv)
+        dU = (uv-s.y-c)/NU
+        deg = len(s.y)-1
+        coef = np.linalg.solve(Lg.legvander(s.y, deg), dU)
+        U = Lg.legval(s.y, Lg.legint(coef, lbnd=-1))
+        return U, dU, c
+
+    def L(s, k, U, dU):
+        F, D = s.f[k], s.d[k]; K2 = k[0]**2+k[1]**2
+        M = -1j*k[0]*sum((F[c].conj()*s.w*U) @ F[c].T for c in range(3))
+        M -= (F[0].conj()*s.w*dU) @ F[1].T
+        M -= NU*sum((D[c].conj()*s.w) @ D[c].T for c in range(3))
+        M -= NU*K2*np.eye(s.n)
+        return M
+
+    # ---- exchange
+    def exchange(s, L, R, waves=HALF):
+        "Y_k for k in waves; also the energy balance at each age"
+        n = s.n; I = np.eye(n)
+        Y = {k: np.zeros((n, n), complex) for k in waves}
+        bal = []
+        D = {k: np.zeros((n, n), complex) for k in waves}
+        for tau, wt in zip(s.tau, s.wt):
+            G, C = {}, {}
+            for k in HALF:
+                G[k] = expm((L[k]-MU*I)*tau); C[k] = G[k] @ R[k]
+                G[neg(k)] = G[k].conj(); C[neg(k)] = C[k].conj()
+            tot = 0; size = 0
+            for k in waves:
+                Ft = np.zeros((n, n), complex); S = np.zeros((n, n), complex)
+                for p in WAVES:
+                    q = sub(k, p)
+                    if q not in G: continue
+                    if p <= q:
+                        B = s.B(k, p, q)
+                        X = (C[p].T @ B.reshape(n, n, n))          # [i,c,b]  sum_a B[iab] Cp[ac]
+                        X = X.reshape(n*n, n) @ C[q]               # [i,c,d]
+                        Ft += (0.5 if p == q else 1.0) * (X.reshape(n, n*n) @ B.reshape(n, n*n).conj().T)
+                    # response: p is the driven wave, q = k-p meets it
+                    B1 = s.B(k, p, q); B2 = s.B(p, k, neg(q))
+                    W1 = B2.reshape(n*n, n) @ C[q].T                # [al,c,e] = sum_d B2[al,c,d] Cq[e,d]
+                    W2 = (G[p] @ W1.reshape(n, n*n)).reshape(n, n, n)   # [be,c,e]
+                    S += B1.reshape(n, n*n) @ W2.transpose(0, 2, 1).reshape(n*n, n)
+                a = Ft @ G[k].conj().T; b = S @ C[k].conj().T
+                Y[k] += wt*(a+b); D[k] += wt*(S @ G[k].conj().T)
+                tot += np.trace(a+b).real; size += abs(np.trace(a).real)+abs(np.trace(b).real)
+            bal.append((tau, tot, size))
+        s.D = D
+        return Y, bal
+
+def state(d, R, exch):
+    uv = d.uv(R); U, dU, c = d.mean(uv)
+    L = {k: d.L(k, U, dU) for k in HALF}
+    if exch: Y, bal = d.exchange(L, R)
+    else: Y, bal = {k: 0*R[k] for k in HALF}, []
+    res = {k: L[k]@R[k] + R[k]@L[k].conj().T + Y[k] + Y[k].conj().T + d.Q[k] for k in HALF}
+    return uv, U, dU, c, L, Y, res, bal
+
+def numbers(d, R):
+    uv = d.uv(R); U, dU, c = d.mean(uv)
+    comp = np.zeros(3)
+    for k in HALF:
+        for a in range(3):
+            comp[a] += 2*.5*np.einsum('q,iq,ij,jq->', d.w, d.f[k][a], R[k], d.f[k][a].conj()).real
+    # largest |uv| over y: fine grid from the Legendre series
+    coef = np.linalg.solve(Lg.legvander(d.y, len(d.y)-1), uv)
+    yy = np.linspace(-1, 1, 200001)
+    vv = Lg.legval(yy, coef); im = np.argmax(np.abs(vv))
+    return dict(Ub=.5*np.dot(d.w, U), E=comp.sum(), uu=comp[0], vv=comp[1], ww=comp[2], uvmax=abs(vv[im]), y_uvmax=yy[im], uv_at_max=vv[im])
+
+def resmax(d, res):
+    "residual as a kernel at every pair of nodes, the largest entry over waves"
+    m = 0
+    for k in HALF:
+        P = d.f[k].reshape(3*d.n, -1) if False else np.concatenate([d.f[k][c].T for c in range(3)])
+        m = max(m, np.abs(P @ res[k] @ P.conj().T).max())
+    return m
+
+def mean_newton(d, src, uv0, shift=0.0, D=None, tol=1e-11):
+    """For a given source src_k (Q + Y + Y^H), find R and uv with (L(uv)-shift) R + R (..)^H + src = 0 and uv = uv(R).
+    Newton on the nodal values of uv, halving the step while the mismatch grows or some L is not stable."""
+    NQ = len(d.y); n = d.n
+    if not hasattr(d, 'dL'):
+        Z = np.zeros(NQ); L0 = {k: d.L(k, Z, Z) for k in HALF}
+        d.dL = {k: np.zeros((NQ, n, n), complex) for k in HALF}
+        for q in range(NQ):
+            e = np.zeros(NQ); e[q] = 1
+            U, dU, c = d.mean(e); U0_, dU0_, _ = d.mean(Z)
+            for k in HALF: d.dL[k][q] = d.L(k, U-U0_, dU-dU0_) - L0[k]
+    def ev(v):
+        U, dU, c = d.mean(v); R, E = {}, {}
+        for k in HALF:
+            lam, V = np.linalg.eig(d.L(k, U, dU) - shift*np.eye(n) + (0 if D is None else D[k])); Vi = np.linalg.inv(V)
+            den = lam[:, None]+lam.conj()[None]
+            if lam.real.max() >= 0: return None
+            X = V @ (-(Vi@src[k]@Vi.conj().T)/den) @ V.conj().T
+            R[k] = .5*(X+X.conj().T); E[k] = (V, Vi, den)
+        return v-d.uv(R), R, E, U, dU, c
+    v = uv0.copy(); got = ev(v)
+    if got is None: v = 0*uv0; got = ev(v)
+    if got is None: raise RuntimeError('unstable start')
+    for it in range(60):
+        F, R, E, U, dU, c = got
+        if np.abs(F).max() < tol: return v, R, it
+        J = np.eye(NQ)
+        for k in HALF:
+            V, Vi, den = E[k]
+            A = d.dL[k] @ R[k]
+            C = A + A.conj().transpose(0, 2, 1)
+            X = V @ (-(Vi@C@Vi.conj().T)/den) @ V.conj().T
+            J -= 2*np.einsum('iy,qij,jy->yq', d.f[k][0], X, d.f[k][1].conj(), optimize=True).real
+        step = np.linalg.solve(J, -F); lam_ = 1.0
+        while True:
+            trial = ev(v+lam_*step)
+            if trial is not None and np.abs(trial[0]).max() < np.abs(F).max(): break
+            lam_ /= 2
+            if lam_ < 1e-4:
+                if np.abs(F).max() < 1e-8: return v, R, it
+                raise RuntimeError('mean Newton stalled %g' % np.abs(F).max())
+        v = v+lam_*step; got = trial
+    raise RuntimeError('mean Newton: no convergence')
+
+def solve(d, exch, R0=None, U0=None, dt=0.1, tol=1e-8, maxit=150, label='', ck=None, mem=8, precond=True):
+    guard = RowGuard('xanthe')
+    with guard.solve('plane', Re_tau=20) as sv:
+        R = {k: np.zeros((d.n, d.n), complex) for k in HALF} if R0 is None else {k: R0[k].copy() for k in HALF}
+        t0 = time.time(); ok = False; hx, hg = [], []; rold = None
+        flat = lambda M: np.concatenate([M[k].ravel() for k in HALF])
+        uvc = d.uv(R)
+        for it in range(maxit):
+            uv, U, dU, c, L, Y, res, bal = state(d, R, exch)
+            r = max(np.abs(res[k]).max() for k in HALF)
+            if it == 0 and U0 is not None:        # start: exchange from R0 with a given mean profile
+                U, dU = U0(d.y); L = {k: d.L(k, U, dU) for k in HALF}
+                if exch: Y, bal = d.exchange(L, R)
+                uvc = NU*dU+d.y; r = 1e9
+            nb = numbers(d, R)
+            worst = max((abs(t)/(sz+1e-300) for _, t, sz in bal), default=0)
+            print(f'{label} it {it} res {r:.3e} dt {dt:.3g} Ub {.5*np.dot(d.w, U):.7f} E {nb["E"]:.7f} uv {nb["uvmax"]:.6f} balance {worst:.1e} t {time.time()-t0:.0f}', flush=True)
+            if r < tol: ok = True; break
+            if rold is not None and r < 1e8: dt = min(50.0, max(0.02, dt*min(1.5, max(0.7, rold/r))))
+            rold = r
+            D = d.D if (exch and precond) else None
+            sh = 1/(2*dt)
+            src = {k: d.Q[k]+Y[k]+Y[k].conj().T + R[k]/dt - (0 if D is None else D[k]@R[k]+R[k]@D[k].conj().T) for k in HALF}
+            uvc, Rn, nin = mean_newton(d, src, d.uv(R) if (it or U0 is None) else uvc, shift=sh, D=D)
+            x, g = flat(R), flat(Rn)
+            new = g
+            if r < 0.3:
+                hx.append(x); hg.append(g); hx, hg = hx[-mem:], hg[-mem:]
+                if len(hx) > 1:
+                    f = np.array(hg)-np.array(hx)
+                    dF = (f[1:]-f[:-1]).T; dG = (np.array(hg)[1:]-np.array(hg)[:-1]).T
+                    gam = np.linalg.lstsq(np.concatenate([dF.real, dF.imag]), np.concatenate([f[-1].real, f[-1].imag]), rcond=None)[0]
+                    new = g-dG@gam
+            R = {k: new[i*d.n**2:(i+1)*d.n**2].reshape(d.n, d.n) for i, k in enumerate(HALF)}
+            R = {k: .5*(R[k]+R[k].conj().T) for k in HALF}
+            if ck: np.savez(ck, **{f'{k[0]}_{k[1]}': R[k] for k in HALF})
+        nb = numbers(d, R)
+        sv.result(Re_tau=20, Re_b=nb['Ub']*20)
+    guard.close()
+    ev = [np.linalg.eigvalsh(R[k]) for k in HALF]
+    nodal = max(np.abs(NU*dU-uv+d.y+c))
+    nb.update(converged=ok, it=it, res_coef=r, res_nodes=resmax(d, res), res_mean=float(nodal), c_mean=float(c), min_eig=float(min(e[0] for e in ev)), max_eig=float(max(e[-1] for e in ev)),
+              min_U=float(U.min()), balance=max((abs(t)/(sz+1e-300) for _, t, sz in bal), default=0))
+    return R, nb

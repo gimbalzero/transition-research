@@ -1,0 +1,89 @@
+# Form 1c's own motion in a channel, in real time (Emmeline, 2026-12-26; second version)
+> **Judge: FROZEN WITH CONDITIONS** (Eglantine, `judge/push_bench_real_time_check.md`, on commit 7ce8d209). The conditions stand below word for word; the program is unchanged since that commit.
+> **First version (ed186790): NOT FROZEN** (Eglantine, `judge/push_bench_real_time_gate.md`). Two faults of mine in the program: the cap formed the survivors from the present R instead of the R at birth, which is form 1c only in a steady state; and the first birth had double weight until the window was full.
+> Both are corrected, wordings A to E of the ruling stand below, and the first version's section 2 and RTcheck number are void. **Nothing of this has been run on the channel** beyond steps timed without a result.
+
+**No search; nothing is mixed.** What lasts or dies here does so by the equation as solved, on this net, in this box, from these starts.
+
+## 1. What is solved
+equation.md (1) to (6) between walls as in [bench.md](bench.md), **with its memory carried**: G(t, t') and R(t') for every birth time t'; T = 0 at the start, as equation.md (2) says. Step: exact linear motion, exchange by the trapezoid (predictor, corrector), fading from the present R (choice 7), the cap on every age after every step, U by the trapezoid.
+*(A)* The cap takes S = G R(t') G^H with the R of its birth, and R(t). While the window isn't full the first birth has half weight. Shown on the first user before any run, at steps 0.04, 0.02, 0.01: section 2. **Not solved exactly:** motions below 1e-6 of their block's largest have no memory; births older than 1.5 are dropped; h is taken at the start of the step.
+*(Finding 7)* From a sudden start choice 7 changes the loss of old trios at once when R changes, which exact motion doesn't do. That is in the equation. So the first units, and a death that starts there, may be this known fault.
+Program: `RealTime` in `src/turbmom/v2_bench_run.py`, run by `tools/v2_bench_channel.py`, words in `real_word`. Cap solver `cap_newton.py`, certified to 1e-7 of the border: at a thousandth of it the demand was missed by up to 3e-4 on motions right at the border. Net, box, starts, printing and row guard as in [plan.md](plan.md).
+
+*(B)*
+| Run | Start | Step | To | Window; border | Compared with RT1 |
+|---|---|---|---|---|---|
+| RT1 | strong, energy 6 | 0.02 | 20 | 1.5; 1e-6 | - |
+| RT2 | strong | 0.01 | 8, at least 3 | 1.5; 1e-6 | at every whole t it reaches, from 1 |
+| RT4 | strong | 0.02 | 5 | 3; 1e-6 | from t = 2 |
+| RT5 | strong | 0.02 | 5 | 1.5; 1e-8 | from t = 1 |
+| Cdead | strong, **exchange off** | 0.02 | 20 | - | the control that must die |
+| RT3, last | energy 1 (A2's) | 0.02 | 10 | 1.5; 1e-6 | - |
+
+*(Condition 1)* A RT2 that didn't count itself, for any reason, counts as short of t = 3. If RT4 or RT5 didn't count, wasn't run or ended before t = 3, every sentence on RT1 adds 'window untested' or 'border untested'. If RT1 blew up before t = 3, RT2 is compared up to that time and the blow-up line decides.
+*So the words come first:* read the WORD line of each run's own log, then `RTcompare`, which sees only the csv files and knows neither a "didn't count" nor a missing run.
+*(Condition 2)* At border 1e-8 the demand is certified to 1e-5 of the border, not 1e-7. No tolerance is changed after a start.
+
+*(Extension, ruled on Cdead's word alone, before RT1 was read.)* If RT1's word at t = 20 is 'no answer', whatever its <uv> does, RT1 goes on once from its saved state to t = 30, same program, step, window, border and lines; only the end time changes, under a new run and log name. The word at t = 20 stays and is always given beside the later one. At t = 30 only these words can be given: didn't count, blew up, averages went negative, died; else 'no answer by t = 30', with the slopes over the last 10 units. 'Lives', 'came to rest', 'still fading' and 'still growing' aren't given there. No second extension; no other run of form 1c is extended. Not ended by 27 December 07:30 UTC: 'not finished', and the word at t = 20 stands.
+Cdead goes on to t = 30 now, whatever RT1 does. If it isn't called 'died' by then, a 'died' of RT1 after t = 20 is read as 'no answer'.
+C-exact gives and commits its word at t = 20 as planned; then E1, E2 and E3 go on to t = 30 in every case, so that nobody learns RT1's word from it. A 'died' of RT1 at or before t = 20 needs C-exact's word at t = 20 only. A 'died' after t = 20 may be used as in section 4 only if C-exact's word is 'lives', 'came to rest' or 'still growing' at t = 20 and its largest <uv> stays above 10% of the wall stress in E1, E2 and E3 from t = 10 to 30, the lines between its runs holding there too. Else: 'no answer about form 1c'.
+Every sentence on times past RT2's end adds 'at step 0.02 only'; a 'died' after t = 20 also adds 'after t = 20, in an extension, with no half step beyond t = [RT2's end]' and the time at which <uv> passed 1%.
+
+Over 5% in energy or largest <uv> in RT2, or RT2 short of t = 3: RT1 and RT3 didn't count; in RT4 or RT5: "depends on the window" or "on the border", nothing said of form 1c. Every sentence on times past RT2's end adds "at step 0.02 only". Each run has 3 GB free disk.
+Times, with the right cap, on A1's net: 7 s a step with 6 ages, 12 s with 25, growing by about 0.2 s an age, so about 22 s with 75 (extrapolated). RT1 about 6 h, RT2 to t = 8 about 8 h (t = 3: about 2), RT4 2 h, RT5 1.5 h, RT3 3 h, Cdead minutes. A run that can't end by 27 December 07:30 UTC is saved and called "not finished".
+
+## 2. Shown before any run, on the stirred first user only
+3 x 3 waves, 12 modes, Re_tau 20, energy 60 without a past, to t = 0.4; `validation/turbmom_v2_bench_real_time.log`.
+| Step; border | 0.04; 1e-6 | 0.02; 1e-6 | 0.01; 1e-6 | 0.04; 1e-8 | 0.02; 1e-8 | 0.01; 1e-8 |
+|---|---|---|---|---|---|---|
+| Energy at the end | 19.059 | 19.025 | 19.012 | 19.056 | 19.026 | 19.012 |
+| Miss of the energy budget over the work | 4.7% | 1.2% | 0.30% | 4.7% | 1.2% | 0.30% |
+| Lowest average over the largest | -1.9e-4 | -1.2e-4 | -6.1e-5 | -2.5e-5 | -1.7e-5 | -8.4e-6 |
+| S against R(t), over all ages and steps, above 1 | 1.4e-8 | 2.5e-9 | 1.1e-8 | 3e-11 | 1e-10 | 9e-10 |
+
+The demand holds within the line of 1e-6. Budget second order; energy changes by 0.034, then 0.013 per halved step. **The dips are mostly the border's:** seven times smaller at 1e-8. No map without certificate. Not shown: that real time ends in the steady state the bench finds for form 1c.
+
+## 3. Words, first line that fits *(C)*
+- **Didn't count:** a map without certificate; or the energy budget (change of all kinetic energy against work less loss) missed by over 1% of the work in any time unit, 2% in the first; also any number that isn't finite, in track or budget; or by RT2, section 1.
+- **Blew up:** energy above 1e4, or lowest average below -0.1 of the largest. The run stops. No answer about form 1c, unless RT2 and RT5 do the same within 0.5 units.
+- **Averages went negative:** after t = 1, below -1e-4 of the largest, or below -1e-2 of their own wave's (waves with over 1e-4 of the energy), for over 0.2 units at a stretch; tested before "died"; if the run also died, both words stand. Said of form 1c only if RT2 and RT5 both cover the stretch and are each at least 0.8 times as deep there. Else: "negative on this step and border".
+- **Died:** largest <uv> below 1% of the wall stress for 5 units while the energy falls from unit to unit. Then the run stops.
+- **Came to rest** (RT1): bulk velocity, energy and largest <uv> each within a band of 0.5% over the last 5 units.
+- **Lives for 20 units:** largest <uv> above 10% of the wall stress throughout the last 10, and the straight-line slopes of ln(energy) and ln(largest <uv>) over the last 10 units both between -0.01 and +0.01 a unit. **Still fading / still growing:** the <uv> line met, a slope outside; the slopes are printed. *(If one falls and the other grows: "still fading".)*
+- **No answer:** everything else. Runs to less than t = 20 otherwise "ran to its end", which says nothing.
+
+## 4. What may be said *(E)*
+All screen-grade, "from this start, in this box, on this net":
+- died, C-exact lives: "form 1c's swirls die in real time where the exact equations on the same waves keep them". Not: it has no steady state; not whether choice 7's known fault or something else did it.
+- died, C-exact dies or has no answer: "no answer about form 1c: this net and box may not hold swirls".
+- lives or came to rest: "swirls last for 20 units", with C-exact's word in the same sentence. Not: steady for good, converged, right.
+- still fading or growing, blew up, no answer, not finished: that word and the slope, nothing about the equation.
+- negative: as in section 3. Not: at a finer net.
+
+Nothing on friction, version 1 or any row.
+**Prediction** (made after A1 and V-A1, which kept energy near 3, so not blind): RT1 lives; its energy swings for the first 5 to 10 units. RT3 dies or stays undecided at t = 10.
+
+## 5. Why this and not following a stirred channel down
+Its answer means something whatever it is; a search's silence doesn't. Following needs a Newton program for equations with a cap that has kinks, and a stirred state on this net. If RT1 lives, its last state is the better start for Newton. If it dies, following is next: it can find a state that real time leaves.
+
+## 6. One command per run, one machine each
+From the root of a clean checkout (packages of `requirements-turbmom.txt`, a C++ compiler, 3 GB free disk), X = RT1, RT2, RT4, RT5, Cdead or RT3:
+
+    export OPENBLAS_NUM_THREADS=1; mkdir -p ~/bench_states reports/turbmom_ops/push/bench/run_logs
+    python tools/v2_bench_channel.py RTcheck /tmp/rtcheck                  # first, about 15 s: must end with "energy 19.05937850"
+    tools/run_resumable.sh ~/bench_states/X reports/turbmom_ops/push/bench/run_logs/X.log "$HOME/bench_states/X.state" -- python tools/v2_bench_channel.py X ~/bench_states
+
+- **The same command again** after a stop goes on from the last step, bit-identically on the same kind of machine. State saved after every step: about 260 MB (RT2, RT4: 520), double while saving.
+- **Who runs:** a machine each for RT1 (after Cdead), RT2, RT4 and RT5, on branches of their own (`claude/push-rt1` and so on). The runners interpret nothing; the words are read by me, Cdead's first. RT3 runs on the bench's machine after N, if the clock allows.
+- **Every 30 minutes** copy `~/bench_states/X.csv` to `run_logs/` and push it with the log: time, energy, largest <uv>, lowest averages, nothing closed. Not `runs/`: git ignores that name.
+- **Never pushed or opened:** `X.state` (it holds the mean flow; hash and size only) and `X_guard.closed`.
+- **The extension:** `RT1x` in place of X, on RT1's machine and in the same state folder. It copies RT1's last state, refuses unless RT1's word is "no answer", and writes a log, csv and state of its own. `Cdead30` the same for Cdead. Tried on the first user (`RTcheck`, then `RTcheckx`, against `RTcheck2` in one go).
+- **At the end,** with the csv files in one folder: `python tools/v2_bench_channel.py RTcompare FOLDER` gives the 5% lines and the depths of section 3.
+
+## 7. Controls *(D)*
+- *C-dead:* RT1 with the exchange off, before RT1's word is read. If it is called "lives" or "came to rest", those words are void.
+- *C-exact:* the exact equations cut to the same waves and modes, same box, viscosity, driving; at least 32 Gaussian draws with RT1's starting R, no plane-average swirl, one common mean flow from RT1's profile, driven by the stress averaged over the draws; to t = 20, two steps; the words of section 3 on the averaged energy and <uv>. Run by somebody who hasn't seen RT1's word; that word isn't passed on before C-exact's is committed. Printed: words, number of draws, budget, energy over its start, slopes; no friction, bulk velocity or profile.
+- *(Condition 3)* C-exact's program, number of draws, seeds and steps are committed before its run. Its maker states there what she had read of A1, V-A1 and A2, and until its word is committed opens neither `run_logs/` nor `status.md` of this branch, and is told nothing of RT1 to RT5.
+- *(Condition 4)* Cdead runs first, on RT1's machine; its word is committed before RT1's is read.
+- Neither control need come before RT1 **starts**. Both come before its word is used outside this page.

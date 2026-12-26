@@ -1,0 +1,12 @@
+import sys; sys.path[:0]=["src"]
+import numpy as np
+from turbmom import v2_bench as B, v2_bench_run as Go
+for Nv in (12,28,36,48):
+    ch=B.Channel(B.Even(3,4,np.pi,np.pi/2),Nv,1/150,threads=1)
+    Um,R=Go.start(ch,6.); nh=ch.nh
+    for share in (1.3,.6):
+        Q=R*share/np.abs(ch.stress(R)).max(); uv=ch.stress(Q); full=np.r_[uv,-uv[::-1]]
+        U=ch.push(Q)/(ch.nu*ch.mu)                       # the bench's exact steady mean flow for these averages
+        a=np.abs(ch.nu*(ch.dphi@U)-full+ch.y).max()
+        # longer basis: U' itself as a polynomial on the points, exact
+        print("modes",Nv,"largest <uv>",share,"momentum miss with the mean flow exactly steady: %.1e"%a, "at y+ %.1f"%(150*(1-abs(ch.y[np.argmax(np.abs(ch.nu*(ch.dphi@U)-full+ch.y))]))))
