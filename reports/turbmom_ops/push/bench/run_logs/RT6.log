@@ -1,0 +1,4 @@
+commit bde046e; cmd: python tools/v2_bench_channel.py RT6 /root/bench_states; env: OMP_NUM_THREADS=1 
+RT6 t 0.10  energy 3.9558  share of <uv> 1.019  lowest -2.7e-04 own -3.3e-04  budget miss of the last full unit -
+RT6 t 0.20  energy 2.8798  share of <uv> 0.857  lowest -3.6e-07 own -6.2e-07  budget miss of the last full unit -
+RT6 t 0.30  energy 2.3350  share of <uv> 0.728  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
