@@ -1,5 +1,6 @@
 """One run of the exact equations cut to the bench's waves: python tools/exact_control_run.py RUN DIR      (reports/turbmom_ops/push/exact-control/plan.md)
-RUN: E1, E2 (half the step), E3 (other draws), E0 (swirls acting on swirls switched off), T (tries stop and resume; prints a hash only).  COMPARE DIR: the lines between runs, and the word of C-exact.
+RUN: E1, E2 (half the step), E3 (other draws), E0 (swirls acting on swirls switched off), T, TT (try stop, resume and going on; print a hash only).  COMPARE DIR: the lines between runs, and the word of C-exact.
+After that word is committed, in every case: ON-E1, ON-E2, ON-E3 go on from the saved states to t = 30 (ON-T: tried on T, TT is the same without a stop); COMPARE30 DIR: the two answers for t = 20 to 30, no new word.
 Through tools/run_resumable.sh: an existing state is always continued.  States hold the mean flow: they stay in DIR, outside the repository.  While a run goes on it prints its time only."""
 import hashlib
 import os
@@ -17,7 +18,8 @@ from turbmom.exact_control import Exact, bench_start, draw  # noqa: E402
 
 END, RE = 20.0, 150.0
 #       step, seed, swirls on swirls, draws, to
-RUNS = {"E1": (0.004, 1, True, 128, END), "E2": (0.002, 1, True, 128, END), "E3": (0.004, 2, True, 128, END), "E0": (0.004, 1, False, 128, END), "T": (0.004, 3, True, 8, 1.0)}
+RUNS = {"E1": (0.004, 1, True, 128, END), "E2": (0.002, 1, True, 128, END), "E3": (0.004, 2, True, 128, END), "E0": (0.004, 1, False, 128, END), "T": (0.004, 3, True, 8, 1.0), "TT": (0.004, 3, True, 8, 1.5)}
+ON = {"E1": 30.0, "E2": 30.0, "E3": 30.0, "T": 1.5}
 
 
 def save(sim, path):
@@ -87,17 +89,23 @@ def make(name):
 
 
 def run(name, folder):
-    folder = Path(folder)
+    on = name.startswith("ON-")
+    folder, base = Path(folder), name.removeprefix("ON-")
+    end = ON[base] if on else RUNS[base][4]
     folder.mkdir(parents=True, exist_ok=True)
     path, closed = folder / f"{name}.npz", open(folder / f"{name}_guard.closed", "a")
-    sim = make(name)
-    if path.exists():
+    sim = make(base)
+    if on and not path.exists():
+        assert (folder / f"{base}_track.npy").exists(), "the run itself must have ended first"
+        load(sim, folder / f"{base}.npz")
+        print("goes on from the saved state at t = %.3f" % sim.t, flush=True)
+    elif path.exists():
         load(sim, path)
         print("resumed at t = %.3f" % sim.t, flush=True)
     guard = RowGuard(f"exact control {name}", log=lambda *a: print(*a, file=closed, flush=True))
     unit = int(round(1 / sim.dt))
     with guard.solve("plane", Re_tau=RE) as s:
-        while sim.n < round(RUNS[name][4] / sim.dt):
+        while sim.n < round(end / sim.dt):
             sim.step()
             if sim.n % (unit // 10) == 0:
                 save(sim, path)
@@ -105,7 +113,7 @@ def run(name, folder):
                 print("%s %s t %.1f" % (time.strftime("%H:%M:%S", time.gmtime()), name, sim.t), flush=True)
                 q = np.array(sim.track)
                 w = word(q, q[:, 6] / 2, budget(q), END) if len(q) > unit else (None, None)
-                if w[0]:
+                if w[0] and not on or w[0] in ("didn't count", "blew up"):
                     break
         sim.finish()
         q = np.array(sim.track)
@@ -119,7 +127,7 @@ def run(name, folder):
     guard.close()
     print("row guard: clear")
     print("end state sha256", hashlib.sha256(sim.c.tobytes() + sim.U.tobytes()).hexdigest())
-    if name != "T":
+    if not on and base[0] == "E":
         tell(name, q)
 
 
@@ -141,31 +149,50 @@ def tell(name, q):
         print("     slopes over the last 10 units: ln energy %+.4f +- %.4f a unit, ln largest <uv> %+.4f a unit" % (sl[0], groups(q, lambda e: slope(t, e, 10)), sl[1]))
 
 
+def between(q, a, b, first, last):
+    """the lines of plan.md, section 3, between two runs at every whole t from first to last"""
+    T = np.arange(first, min(q[a][-1, 0], q[b][-1, 0], last) + 0.5)
+    at = lambda x, j: np.array([x[np.abs(x[:, 0] - s).argmin(), j] for s in T])                                         # noqa: E731
+    E, uv = [np.abs(at(q[a], j) / at(q[b], j) - 1) for j in (1, 2)]
+    err = np.array([np.hypot(*(groups(q[n][i:i + 1], lambda e: e[0]) / q[n][i, 1] for n in (a, b) for i in [np.abs(q[n][:, 0] - s).argmin()])) for s in T])
+    line = np.maximum(0.05, 3.5 * err)
+    ok = len(T) > 0 and bool((E < line).all()) and (b == "E3" or bool((uv[T <= 2] < 0.05).all()))
+    print("%s against %s, per cent at t = %d, %d, ...: energy %s; its line %s; largest <uv> %s: %s" % (a, b, first, first + 1, *(" ".join("%.1f" % (100 * v) for v in x) for x in (E, line, uv)), "within the lines" if ok else "OUTSIDE"))
+    return ok
+
+
+def tracks(folder, names):
+    return {n: np.load(p) for n in names if (p := Path(folder) / f"{n}_track.npy").exists()}
+
+
 def compare(folder):
-    """the lines of plan.md, section 3, between the runs"""
-    q = {n: np.load(Path(folder) / f"{n}_track.npy") for n in ("E0", "E1", "E2", "E3") if (Path(folder) / f"{n}_track.npy").exists()}
+    q = tracks(folder, ("E0", "E1", "E2", "E3"))
     words = {n: word(x, x[:, 6] / 2, budget(x))[0] for n, x in q.items()}
-    fine = True
-    for a, b in (("E1", "E2"), ("E1", "E3")):
-        if a not in q or b not in q:
-            fine = False
-            continue
-        T = np.arange(0, min(q[a][-1, 0], q[b][-1, 0]) + 0.5)
-        at = lambda x, j: np.array([x[np.abs(x[:, 0] - s).argmin(), j] for s in T])                                     # noqa: E731
-        E, uv = [np.abs(at(q[a], j) / at(q[b], j) - 1) for j in (1, 2)]
-        err = np.array([np.hypot(*(groups(q[n], lambda e: e[i] / q[n][i, 1]) for n in (a, b) for i in [np.abs(q[n][:, 0] - s).argmin()])) for s in T])
-        line = np.maximum(0.05, 3.5 * err)
-        ok = bool((E < line).all()) and (b == "E3" or bool((uv[T <= 2] < 0.05).all()))
-        fine &= ok
-        print("%s against %s, per cent at t = 0, 1, 2, ...: energy %s; its line %s; largest <uv> %s: %s" % (a, b, *(" ".join("%.1f" % (100 * v) for v in x) for x in (E, line, uv)), "within the lines" if ok else "OUTSIDE"))
+    fine = all([a in q and b in q and between(q, a, b, 0, END) for a, b in (("E1", "E2"), ("E1", "E3"))])
     print("words:", words)
     three = {words.get(n) for n in ("E1", "E2", "E3")}
     void = words.get("E0") in (None, "lives for 20 units", "came to rest", "still growing", "didn't count")
     print("WORD of C-exact:", "didn't count" if void or not fine else three.pop() if len(three) == 1 else "no single word")
 
 
+def compare30(folder):
+    """t = 20 to 30: no new word"""
+    q = {n[3:]: x for n, x in tracks(folder, ("ON-E1", "ON-E2", "ON-E3")).items()}
+    if len(q) < 3:
+        print("not finished: only", sorted(q))
+        return
+    counts = {n: bool(np.isfinite(x[:, :7]).all() and abs(x[-1, 0] - 30) < 1e-6 and np.abs(budget(x)[1:]).max() < 0.01) for n, x in q.items()}
+    above = {n: bool(x[x[:, 0] >= 10 - 1e-9, 2].min() > 0.1) for n, x in q.items()}
+    lines = all([between(q, a, b, 20, 30) for a, b in (("E1", "E2"), ("E1", "E3"))])
+    print("finite, to t = 30, budget line kept:", counts)
+    print("largest <uv> above 10% of the wall stress from t = 10 to 30:", above, "-> in all three:", all(above.values()) and all(counts.values()))
+    print("lines between the runs hold from t = 20 to 30:", lines)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "COMPARE":
         compare(sys.argv[2])
+    elif sys.argv[1] == "COMPARE30":
+        compare30(sys.argv[2])
     else:
         run(sys.argv[1], sys.argv[2])

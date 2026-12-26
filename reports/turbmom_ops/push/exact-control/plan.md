@@ -51,6 +51,11 @@ K4 is as fair as it can be made, with two changes: their program allows 29 field
 **The word of C-exact** is the word E1, E2 and E3 share. If they differ: **"no single word"**, and all three are given.
 A slope near the line of 0.01 can fall on either side by scatter alone. The slopes are printed with their standard error; the line isn't moved for it.
 
+**On to t = 30** *(ruled by the coordinator on 26 December, before anybody had read a real-time run and before any run of mine; added here before the first run).* When the word of C-exact is committed, E1, E2 and E3 go on from their saved states to t = 30, **in every case**, also after "died". No new word is given; the word at t = 20 stands. Said is only:
+1. whether the largest <uv> stays above 10% of the wall stress in all three from t = 10 to 30 ("yes" needs all three to end, finite and within the budget line);
+2. whether the lines between the runs hold at t = 20, 21, ... 30.
+Only a number that isn't finite, a missed budget line or energy above 1e4 stops a run here, and that is said. `ON-E1` to `ON-E3`, then `COMPARE30`. Tried on 8 draws: ended at t = 1, gone on to 1.5 and killed on the way, against one run straight to 1.5: bit-identical.
+
 ## 4. What each outcome allows (table E of the ruling)
 | Word | May be used as |
 |---|---|
@@ -64,5 +69,5 @@ A slope near the line of 0.01 can fall on either side by scatter alone. The slop
 
 **What this can't show.** Whether real channel flow lives in this box: the net is coarse and has no room for the smallest swirls. Whether swirls last for good: the slowest viscous time is about 60 units. One start only. 128 draws with a common mean flow are neither one channel nor the endless number of draws a closure stands for: an average can live while single draws die, and I wouldn't see it from these numbers.
 **Prediction, now.** The swirls don't die. "Lives" and "still fading or growing" about even, because the mean flow adjusts slowly under a fixed driving. E0: "still fading" or "no answer".
-**Clock.** About 4.5 hours after the ruling. Nothing starts after 27 December, 03:00 UTC.
+**Clock.** The word about 4.5 hours after the ruling, t = 30 about 2 hours later. Nothing starts after 27 December, 03:00 UTC.
 **Taken unchanged:** `v2_plane.py`, `v2_bench*.py` from `claude/push-bench` at 8eaad1a3 (net, basis, start); `chdns.py`, `_chdns.cpp` from `claude/push-truth-library` at a14b56a8 (check K4 only).
