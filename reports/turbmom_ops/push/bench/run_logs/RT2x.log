@@ -2,3 +2,10 @@ commit 038a5f57; cmd: python tools/v2_bench_channel.py RT2x /root/bench_states; 
 goes on from a copy of the state of RT2 at t = 8.00, whose word was 'ran to its end'
 resumed at t = 8.00
 basis: the same at all 150 births held
+RT2x t 8.05  energy 3.7855  share of <uv> 0.609  lowest -9.6e-12 own -1.6e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.10  energy 3.8008  share of <uv> 0.609  lowest -1.1e-11 own -1.6e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.15  energy 3.8162  share of <uv> 0.610  lowest -1.2e-11 own -1.5e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.20  energy 3.8318  share of <uv> 0.610  lowest -1.3e-11 own -1.4e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.25  energy 3.8474  share of <uv> 0.611  lowest -1.4e-11 own -1.5e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.30  energy 3.8632  share of <uv> 0.611  lowest -1.5e-11 own -1.5e-09  budget miss of the last full unit 2.8e-06
+RT2x t 8.35  energy 3.8791  share of <uv> 0.612  lowest -1.6e-11 own -1.6e-09  budget miss of the last full unit 2.8e-06
