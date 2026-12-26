@@ -1,0 +1,15 @@
+conditions 24 rank 24 free weights 56 of 80
+odd part of <ff> outside the three waves 2.9e-17, on them 3.3e-01
+round memory [0.9548 0.8999 0.8374 0.7697 0.6995 0.6293 0.5609 0.4961 0.4358 0.3811
+ 0.3324 0.2904 0.2556 0.2289 0.2119 0.2072]
+round 0.60 age 0.643 | odd, best free law (unit weight) 0.00179 | even: largest 0.05233, all sets alike along the wave directions 0.04375 | distance at equal weight: 0.068 (against largest), 0.082 (against the plain one)
+round 0.45 age 0.876 | odd, best free law (unit weight) 0.00420 | even: largest 0.10175, all sets alike along the wave directions 0.08631 | distance at equal weight: 0.083 (against largest), 0.097 (against the plain one)
+round 0.30 age 1.176 | odd, best free law (unit weight) 0.00911 | even: largest 0.17324, all sets alike along the wave directions 0.14815 | distance at equal weight: 0.105 (against largest), 0.123 (against the plain one)
+--- second grid
+conditions 24 rank 24 free weights 56 of 80
+odd part of <ff> outside the three waves 2.9e-17, on them 3.3e-01
+round memory [0.9548 0.8999 0.8373 0.7696 0.6993 0.629  0.5606 0.4956 0.4352 0.3801
+ 0.3309 0.288  0.2516 0.2224 0.2014 0.1908]
+round 0.60 age 0.642 | odd, best free law (unit weight) 0.00177 | even: largest 0.05271, all sets alike along the wave directions 0.04380 | distance at equal weight: 0.067 (against largest), 0.081 (against the plain one)
+round 0.45 age 0.875 | odd, best free law (unit weight) 0.00421 | even: largest 0.10252, all sets alike along the wave directions 0.08642 | distance at equal weight: 0.082 (against largest), 0.097 (against the plain one)
+round 0.30 age 1.171 | odd, best free law (unit weight) 0.00883 | even: largest 0.17381, all sets alike along the wave directions 0.14794 | distance at equal weight: 0.101 (against largest), 0.119 (against the plain one)

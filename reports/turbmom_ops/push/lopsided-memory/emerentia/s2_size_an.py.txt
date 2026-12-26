@@ -1,0 +1,12 @@
+import numpy as np, warnings, sys; warnings.filterwarnings('ignore')
+from scipy.interpolate import CubicSpline as CS
+src=open('s2_three.py').read().split("for nt,nf in(")[0].replace('sys.argv[1]','"0"').replace('sys.argv[2]','"2"'); exec(src)
+f=[np.load(f's2_size_{sys.argv[1]}_{p}.npz') for p in range(4)]; O=sum(x['O'] for x in f);E=sum(x['E'] for x in f);R=sum(x['R'] for x in f)/2;T=np.r_[0,f[0]['T']]
+print('round memory',R.round(4)); M=np.linalg.inv([[7/3,-2/3],[-2/3,4/3]]); O=O@M.T;E=E@M.T; tt=np.linspace(0,T[-1],3001); r=CS(T,np.r_[1,R])(tt)
+z0=lambda A:CS(T,np.concatenate([np.zeros((80,1,2)),A],1),axis=1)
+for x in(.6,.45,.3):
+    if not(r<x).any(): print(x,'not reached');continue
+    t=tt[np.argmax(r<x)]; Io=z0(O).integrate(0,t);Ie=z0(E).integrate(0,t); Fo=Nl@Io; so=np.linalg.svd(Fo)[1][0]; Se=np.linalg.svd(Ie)[1]; un=np.zeros(80); 
+    for h in range(5): un[h::5]=np.sum(sum(np.outer(v,v)/(v@v) for v in W)*Hs[h])
+    un/=np.linalg.norm(un); eu=np.linalg.norm(un@Ie)
+    print('round %.2f age %.3f | odd, best free law (unit weight) %.5f | even: largest %.5f, all sets alike along the wave directions %.5f | distance at equal weight: %.3f (against largest), %.3f (against the plain one)'%(x,t,so,Se[0],eu,2*so/np.hypot(so,Se[0]),2*so/max(so,eu)))

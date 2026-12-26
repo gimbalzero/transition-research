@@ -1,0 +1,33 @@
+import numpy as np
+rng=np.random.default_rng(3); S=rng.normal(size=(3,3));S=S+S.T;S-=np.eye(3)*np.trace(S)/3;S/=np.linalg.norm(S); nu=.1;a2=6.
+x,w=np.polynomial.legendre.leggauss(12); fr=[]
+for c,wi in zip(x,w):
+    for f in np.arange(24)*np.pi/12:
+        n=np.array([(1-c*c)**.5*np.cos(f),(1-c*c)**.5*np.sin(f),c]);b=np.array([c*np.cos(f),c*np.sin(f),-(1-c*c)**.5]);d=np.cross(n,b)
+        for g in np.arange(12)*np.pi/12: fr.append((n,np.cos(g)*b+np.sin(g)*d,wi/2/24/12))
+rs=rng.normal(size=(5,3))*2; s=.05
+def pr(case,al,be,ph):
+    o={}
+    for n,e,wt in fr:
+        q=1+s*(al*e@S@e+be*n@S@n); W,A2=(q,a2) if case=='P' else (1,a2*q)
+        for r_i,r in enumerate(rs):
+            c=A2/2*np.cos(n@r)*wt*W; uu=c*np.outer(e,e)
+            for k,v in (('uu',uu),('fu',nu*uu),('ff',nu**2*uu),('4 swirls <(u.x)^4>',np.array(wt*W*A2**2*3/8*(e[0]**4)))): o.setdefault(k,[0]*5); o[k][r_i]=o[k][r_i]+v
+    return {k:np.array(v) for k,v in o.items()}
+for al,be in((0,1),(4,1)):
+    p,q=pr('P',al,be,0),pr('Q',al,be,0); s0=s; s=0.; z=pr('P',al,be,0); s=s0
+    print('alpha,beta',al,be,{k:'lopsided %.1e, P-Q %.1e, (Q-0)/(P-0) %.3f'%(np.abs(p[k]-z[k]).max(),np.abs(p[k]-q[k]).max(),np.sum((q[k]-z[k])*(p[k]-z[k]))/np.sum((p[k]-z[k])**2)) for k in p})
+    # shapes at n=z: <ee(1+s w)> -> A=al/4, B=be-al/4
+    n=np.array([0,0,1.]);P=np.diag([1.,1,0]);M=sum(np.outer(e,e)*(al*e@S@e+be*n@S@n) for g in np.arange(12)*np.pi/12 for e in [np.array([np.cos(g),np.sin(g),0])])/12; print('   R1 shape miss %.1e'%np.abs(M-.5*(2*al/4*P@S@P+(be-al/4)*S[2,2]*P)).max())
+# G of one shear flow against the full nonlinear equations with particles
+import warnings; warnings.filterwarnings('ignore')
+src=open('b2p.py').read().split("xl=np.arange")[0]; exec(src)
+from s2_pq import way1
+u0=np.zeros((3,N,N,N)); u0[0]=6**.5*np.cos(Z); fh=nu*F(u0.astype(complex)); print('stays steady: residual %.1e'%np.abs(dflow(S,F(u0.astype(complex)),nu,fh)[0]).max())
+xl=np.arange(18)*2*np.pi/18; lab=np.stack(np.meshgrid(xl,xl,xl,indexing='ij')).reshape(3,-1)+.13; k=np.array([1.,1,1]); n=k/3**.5;P=np.eye(3)-np.outer(n,n)
+e=np.linalg.svd(P)[0][:,0]; res=0
+for ph,c in((0,1),(np.pi/2,1j)):
+    ck=np.cos(np.einsum('i,ixyz->xyz',k,X[None]*np.array([1,0,0])[:,None,None,None]+Y[None]*np.array([0,1,0])[:,None,None,None]+Z[None]*np.array([0,0,1])[:,None,None,None])-ph)*e[:,None,None,None]*h
+    res=res+c*(go(u0+ck,fh,[.6,1.2],.05,lab)-go(u0-ck,fh,[.6,1.2],.05,lab))/(2*h)
+g=(res*np.exp(-1j*(k@lab))).mean(-1)@P; ks=np.array([[1.,1,1.0000001]]); G=way1(6**.5,nu,ks,np.array([0,.6,1.2]),32,60)[0]
+print('particles',g.round(5).tolist(),'\nshear program',[(G[i]@e).round(5).tolist() for i in(1,2)],'real parts differ %.1e'%max(np.abs(g[i].real-G[i+1]@e).max() for i in(0,1)))

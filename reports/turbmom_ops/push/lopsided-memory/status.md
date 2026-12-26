@@ -1,3 +1,3 @@
-How far: the card is tested, the author has replied (tiberius/reply.md) with two new cases of one strength. Next: a short test of those two cases, then a judge on six narrow claims. The brief's question is recorded as open.
-Expected end: evening of 26 December; last push at the latest 27 December, 09:00 UTC.
-Odd: the librarian's searches weren't fenced well: they printed lines of b1d pages and judge reports, one with row pass counts. None is passed on; the librarian isn't used again. The inventor got marks.md without the examiner's stated expectation (line 2).
+How far: card, first test, reply and second test done (emerentia/report_2.md). Nine narrow claims (claims.md) go to the judge (Radegund). The brief's question is recorded as open: no version chosen, none ruled out where it matters.
+Expected end: afternoon of 26 December.
+Odd: the librarian's searches weren't fenced well: they printed lines of b1d pages and judge reports, one with row pass counts. None is passed on; the librarian isn't used again. The inventor got marks.md without the examiner's stated expectation (line 2). Side finding: form 1c without cap reacts at once to a sudden addition of swirls, exact motion doesn't.
