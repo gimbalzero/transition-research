@@ -32,7 +32,7 @@ A closure on energies alone that holds couplings as squares gives one answer for
 | Summed ladder: exact, no closure; cut at finite depth without outside loss it gives a time of zero or infinity | maker's word | `ideas/round_3/summed_ladder.md` |
 
 ## Relatives that are known to fail (from memory; the inventor checks sources before leaning on one)
-- Dropping the fifth-order part: negative energies (Ogura 1963).
+- Dropping the fourth-order part: negative energies (Ogura 1963). *Corrected 26 December: this line said fifth; found by Cordula from the abstract, no full text read.*
 - Direct interaction (Kraichnan): averages stay possible because an exact model stands behind it, but rings are gone and large slow swirls spoil it.
 - First vertex correction added to direct interaction: carries the sign, but no model stands behind the cut, so nothing protects the averages.
 - Three-point (vertex) and parquet equations: sum many rings, dear, and the last irreducible piece must still be given.
