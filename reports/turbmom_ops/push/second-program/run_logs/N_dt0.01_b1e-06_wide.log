@@ -1,0 +1,10 @@
+commit 440f522; cmd: python tools/v2_second_channel.py N 0.01 1e-06 2 /root/second wide; env: OMP_NUM_THREADS=1 
+N_dt0.01_b1e-06_wide t 0.200 energy 16.14369515 largest uv 2.12894863 lowest 4.78e-07 budget 6.42e-02 cap miss 1e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 0.400 energy 6.65000820 largest uv 1.13155821 lowest 2.31e-08 budget 3.61e-02 cap miss 5e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 0.600 energy 3.60863341 largest uv 0.70477277 lowest 2.08e-09 budget 2.51e-02 cap miss 5e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 0.800 energy 2.31785074 largest uv 0.48237454 lowest 2.68e-10 budget 1.93e-02 cap miss 5e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 1.000 energy 1.67522652 largest uv 0.34554605 lowest 4.41e-11 budget 1.58e-02 cap miss 5e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 1.500 energy 1.01039405 largest uv 0.19305350 lowest 9.42e-13 budget 1.09e-02 cap miss 5e-07 without certificate 0 cut 6
+N_dt0.01_b1e-06_wide t 2.000 energy 0.67332093 largest uv 0.10064708 lowest -1.38e-12 budget 8.43e-03 cap miss 8e-07 without certificate 0 cut 6
+row guard: clear.  17.6 min
+DONE exit 0

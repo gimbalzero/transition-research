@@ -1,0 +1,9 @@
+C1 exchange, F and S against plain sums over all pairs: largest difference 1.7e-15 of the largest entry
+C2 energy of the exchange at one age: 5.8e-11, its two halves +-2.2e+05: relative 2.7e-16
+C1 fading against the pressure solved pair by pair: 3.0e-15; lowest eigenvalue over the largest 0.0e+00
+C3 laminar flow: largest miss of U = Re_tau (1 - y^2)/2 over its size 3.6e-15
+C3 least stable wave: difference from the published one 1.3e-09
+C4 equal energy in all motions: exchange over its given half 2.1e-15
+C6 linear response, trapezoid steps 0.0008 and 0.0004 against the closed sum: 9.2e-07, 2.3e-07, order 2.00
+C8 cap on 120 made-up pairs, up to 9 motions cut: without certificate 0, demand missed by 1e-07 at most (relative, motion by motion)
+C8 2400 other allowed answers: the best is cheaper by 0e+00 of the energy moved; compiled against Python 4e-08
