@@ -1,3 +1,10 @@
 commit bde046e; cmd: python tools/v2_bench_channel.py RT4x /root/bench_states; env: OMP_NUM_THREADS=1 
 goes on from a copy of the state of RT4 at t = 5.00, whose word was 'ran to its end'
 resumed at t = 5.00
+RT4x t 5.10  energy 3.6319  share of <uv> 0.712  lowest -2.7e-09 own -3.6e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.20  energy 3.5778  share of <uv> 0.702  lowest -2.8e-09 own -3.9e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.30  energy 3.5303  share of <uv> 0.693  lowest -2.8e-09 own -4.0e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.40  energy 3.4895  share of <uv> 0.684  lowest -2.6e-09 own -3.9e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.50  energy 3.4550  share of <uv> 0.676  lowest -2.4e-09 own -3.6e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.60  energy 3.4267  share of <uv> 0.668  lowest -2.0e-09 own -3.2e-09  budget miss of the last full unit -5.7e-06
+RT4x t 5.70  energy 3.4042  share of <uv> 0.661  lowest -1.7e-09 own -4.0e-09  budget miss of the last full unit -5.7e-06
