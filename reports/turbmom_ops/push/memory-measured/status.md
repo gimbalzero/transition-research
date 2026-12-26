@@ -1,3 +1,3 @@
-**How far (26 December, 16:25 UTC):** new trio reading passes its gate in all four classes; amendment written and with a fresh judge; no new window has run. Set 2: 28 of 80 windows.
-**Expected end:** set 2 about 21:00 UTC; if the judge allows the amendment, sets 4, 6 and 5 take about 16 hours after that, so about 14:00 UTC on 27 December, then the report.
-**Odd:** one made-up-data check missed (8 groups give too narrow intervals; cause shown in `check_cover.log`). Trio numbers of sets 1 to 3 are void (`correction.md`). Single curves need an audit before use.
+**How far (26 December, 17:35 UTC):** the judge froze the amendment with limits; the three conditions before the start are met in `amendment.md`. Three more come before any new window is read: two checks are next, the third is the audit of the single curves. Set 2: 40 of 80 windows.
+**Expected end:** set 2 about 21:30 UTC, then sets 4, 6, 5, to about 14:00 UTC on 27 December. A page on what stands by 08:30 UTC.
+**Odd:** the small-partner class differs from the like-sized one in wave size too, so that comparison can't answer the partner question; larger against like-sized partners can. Trio numbers of sets 1 to 3 are void.
