@@ -27,9 +27,11 @@ Equations: [bench.md](bench.md); exact meaning of net and energy: [definitions.m
 | C7: form 1c with given stirring, two starts, two pseudo steps, same end | holds; one run settled to 2e-6, not to the 1e-6 asked |
 | C8: certificate of every map of the cap, and the cap's demand after it | holds |
 | C9: marching in time against the steady answer | **misses at t = 3** with step 0.02 (5.5e-3); holds at t = 6 for both steps |
+| Births entering whole, two small cases ([births.md](births.md)) | the bench's small negative averages vanish: there they come from its rule for births |
 | Real time: demand of the cap; budget; resume | within 1.4e-8; second order (0.30% at step 0.01); bit-identical |
 
-**Not covered:** no second program has solved form 1c's fading and cap between walls (Anatole is writing one). Real time was not shown to end in the steady state the bench finds for 1c.
+**A second program for form 1c in real time** (Anatole, compared by Casimira; `push/second-program/report.md` on its branch): agrees on all four cases by lines fixed before, one early time left open. It shares my page of definitions, so a mistake there would be in both.
+**Not covered:** later times than t = 2, or 1 at Re_tau 150. Real time was not shown to end in the steady state the bench finds for 1c.
 
 ## The searches for a steady state, all of them ([searches.md](searches.md))
 | Search | Word |
