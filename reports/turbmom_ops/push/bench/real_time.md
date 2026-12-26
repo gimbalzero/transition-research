@@ -1,4 +1,5 @@
-# Form 1c's own motion in a channel, in real time (Emmeline, 2026-12-26; second version, for a short check)
+# Form 1c's own motion in a channel, in real time (Emmeline, 2026-12-26; second version)
+> **Judge: FROZEN WITH CONDITIONS** (Eglantine, `judge/push_bench_real_time_check.md`, on commit 7ce8d209). The conditions stand below word for word; the program is unchanged since that commit.
 > **First version (ed186790): NOT FROZEN** (Eglantine, `judge/push_bench_real_time_gate.md`). Two faults of mine in the program: the cap formed the survivors from the present R instead of the R at birth, which is form 1c only in a steady state; and the first birth had double weight until the window was full.
 > Both are corrected, wordings A to E of the ruling stand below, and the first version's section 2 and RTcheck number are void. **Nothing of this has been run on the channel** beyond steps timed without a result.
 
@@ -19,6 +20,10 @@ Program: `RealTime` in `src/turbmom/v2_bench_run.py`, run by `tools/v2_bench_cha
 | RT5 | strong | 0.02 | 5 | 1.5; 1e-8 | from t = 1 |
 | Cdead | strong, **exchange off** | 0.02 | 20 | - | the control that must die |
 | RT3, last | energy 1 (A2's) | 0.02 | 10 | 1.5; 1e-6 | - |
+
+*(Condition 1)* A RT2 that didn't count itself, for any reason, counts as short of t = 3. If RT4 or RT5 didn't count, wasn't run or ended before t = 3, every sentence on RT1 adds 'window untested' or 'border untested'. If RT1 blew up before t = 3, RT2 is compared up to that time and the blow-up line decides.
+*So the words come first:* read the WORD line of each run's own log, then `RTcompare`, which sees only the csv files and knows neither a "didn't count" nor a missing run.
+*(Condition 2)* At border 1e-8 the demand is certified to 1e-5 of the border, not 1e-7. No tolerance is changed after a start.
 
 Over 5% in energy or largest <uv> in RT2, or RT2 short of t = 3: RT1 and RT3 didn't count; in RT4 or RT5: "depends on the window" or "on the border", nothing said of form 1c. Every sentence on times past RT2's end adds "at step 0.02 only". Each run has 3 GB free disk.
 Times, with the right cap, on A1's net: 7 s a step with 6 ages, 12 s with 25, growing by about 0.2 s an age, so about 22 s with 75 (extrapolated). RT1 about 6 h, RT2 to t = 8 about 8 h (t = 3: about 2), RT4 2 h, RT5 1.5 h, RT3 3 h, Cdead minutes. A run that can't end by 27 December 07:30 UTC is saved and called "not finished".
@@ -65,6 +70,7 @@ From the root of a clean checkout (packages of `requirements-turbmom.txt`, a C++
     tools/run_resumable.sh ~/bench_states/X reports/turbmom_ops/push/bench/run_logs/X.log "$HOME/bench_states/X.state" -- python tools/v2_bench_channel.py X ~/bench_states
 
 - **The same command again** after a stop goes on from the last step, bit-identically on the same kind of machine. State saved after every step: about 260 MB (RT2, RT4: 520), double while saving.
+- **Who runs:** a machine each for RT1 (after Cdead), RT2, RT4 and RT5, on branches of their own (`claude/push-rt1` and so on). The runners interpret nothing; the words are read by me, Cdead's first. RT3 runs on the bench's machine after N, if the clock allows.
 - **Every 30 minutes** copy `~/bench_states/X.csv` to `run_logs/` and push it with the log: time, energy, largest <uv>, lowest averages, nothing closed. Not `runs/`: git ignores that name.
 - **Never pushed or opened:** `X.state` (it holds the mean flow; hash and size only) and `X_guard.closed`.
 - **At the end,** with the csv files in one folder: `python tools/v2_bench_channel.py RTcompare FOLDER` gives the 5% lines and the depths of section 3.
@@ -72,4 +78,6 @@ From the root of a clean checkout (packages of `requirements-turbmom.txt`, a C++
 ## 7. Controls *(D)*
 - *C-dead:* RT1 with the exchange off, before RT1's word is read. If it is called "lives" or "came to rest", those words are void.
 - *C-exact:* the exact equations cut to the same waves and modes, same box, viscosity, driving; at least 32 Gaussian draws with RT1's starting R, no plane-average swirl, one common mean flow from RT1's profile, driven by the stress averaged over the draws; to t = 20, two steps; the words of section 3 on the averaged energy and <uv>. Run by somebody who hasn't seen RT1's word; that word isn't passed on before C-exact's is committed. Printed: words, number of draws, budget, energy over its start, slopes; no friction, bulk velocity or profile.
+- *(Condition 3)* C-exact's program, number of draws, seeds and steps are committed before its run. Its maker states there what she had read of A1, V-A1 and A2, and until its word is committed opens neither `run_logs/` nor `status.md` of this branch, and is told nothing of RT1 to RT5.
+- *(Condition 4)* Cdead runs first, on RT1's machine; its word is committed before RT1's is read.
 - Neither control need come before RT1 **starts**. Both come before its word is used outside this page.
