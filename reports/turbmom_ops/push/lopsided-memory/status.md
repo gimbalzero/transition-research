@@ -1,3 +1,3 @@
-How far: card, first test, reply and second test done (emerentia/report_2.md). Nine narrow claims (claims.md) go to the judge (Radegund). The brief's question is recorded as open: no version chosen, none ruled out where it matters.
-Expected end: afternoon of 26 December.
-Odd: the librarian's searches weren't fenced well: they printed lines of b1d pages and judge reports, one with row pass counts. None is passed on; the librarian isn't used again. The inventor got marks.md without the examiner's stated expectation (line 2). Side finding: form 1c without cap reacts at once to a sudden addition of swirls, exact motion doesn't.
+How far: done. report.md, book_entry.md, ruling in judge/lopsided_memory_derivation.md (sound with limits). The brief's question stays open.
+Expected end: ended 26 December.
+Odd: the librarian's searches printed lines of b1d pages and judge reports, one with row pass counts; none was passed on. Side finding: form 1c's old trios lose faster at once after a sudden addition of swirls, exact motion doesn't.
