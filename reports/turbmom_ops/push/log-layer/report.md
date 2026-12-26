@@ -33,7 +33,7 @@ Plan frozen by a judge (Octavian) with conditions C1 to C8. Program: Rosalba (`p
 
 ## 3. K2b, and my own faults in it
 Logs in `checks/k2b_*`; rough net (45 to 49 heights, 3 directions).
-1. **My first rounds departed from the frozen plan:** they held gain and loss as well as the memory, and most ran with the cap off. The return from 30% off was tried only with these. They missed.
+1. **My first rounds departed from the frozen plan:** they held gain and loss as well as the memory, and most ran with the cap off. The return from 30% off was first tried with these. They missed.
 2. **The known state was a bad one,** held steady only by a push that takes energy out. Fitzwilliam's channel work had met both faults (`push/fast-sum/cap/three_answers.md`); the coordinator pointed me there.
 3. **The net was a bad one:** at B = 20 averages went negative where my cut and the taper at the net's top act. There the plan's rounds without the cap stood at 1.9 of production after two rounds with one push, and at 5.9, rising, with a stronger one.
 4. **Then, all chosen after seeing misses:** bottom 0.03 to 0.01, cut 0.09 to 0.03, B from 20 to 5 (the run would have had 100), a push that only gives energy.
