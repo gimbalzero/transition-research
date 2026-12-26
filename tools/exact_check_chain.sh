@@ -11,7 +11,7 @@ t="python tools/exact_check.py"
 echo "commit $(git rev-parse --short HEAD) $(date -u +%FT%TZ)"
 for Nv in 48 64; do
     pids=()
-    for i in 0 1 2 3; do $t sample "$RUN" "$OUT" --Nv $Nv --t0 10 --t1 "$T1" --blocks 20 --share $i 4 & pids+=($!); done
+    for ((i = 0; i < ${JOBS:-4}; i++)); do $t sample "$RUN" "$OUT" --Nv $Nv --t0 10 --t1 "$T1" --blocks 20 --share $i ${JOBS:-4} & pids+=($!); done    # JOBS=2 where memory is short
     for p in "${pids[@]}"; do wait "$p"; done                                    # set -e: a block that isn't whole stops the chain
 done
 f() { echo "== $1 $(date -u +%FT%TZ)"; $t form "$OUT" --name "$@"; }

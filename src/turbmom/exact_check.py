@@ -16,9 +16,15 @@ from .v2_bench import RY, Channel, Even, herm
 BANDS = (0.0, 10.0, 30.0, 60.0, 1e9)                                     # height bands in wall units, fixed in the plan
 
 
-def bench_for(sim, Nv, threads=4, single=True):
+class Bare(Channel):
+    """the bench channel without its pressure table: several GB that only the fading h needs"""
+    def _pressure(self, Nv):
+        self.kern = None
+
+
+def bench_for(sim, Nv, threads=4, single=True, pressure=True):
     """a bench channel on exactly the waves of the simulation"""
-    return Channel(Even(sim.Kx, sim.Kz, sim.Lx, sim.Lz), Nv, sim.nu, threads, single)
+    return (Channel if pressure else Bare)(Even(sim.Kx, sim.Kz, sim.Lx, sim.Lz), Nv, sim.nu, threads, single)
 
 
 class Sampler:

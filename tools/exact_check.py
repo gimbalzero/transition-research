@@ -34,10 +34,10 @@ def put(path, **a):
     os.replace(tmp, path)
 
 
-def setup(run, Nv, threads=4):
+def setup(run, Nv, threads=4, pressure=True):
     snaps = sorted(Path(run).glob("snap_*.npz"))
     sim = from_file(snaps[0], frame=0.0)
-    return sim, ec.bench_for(sim, Nv, threads), snaps
+    return sim, ec.bench_for(sim, Nv, threads, pressure=pressure), snaps
 
 
 def streaks_off(sim):
@@ -51,10 +51,9 @@ def streaks_off(sim):
 
 def sample(p):
     p.out.mkdir(parents=True, exist_ok=True)
-    with open(p.out / "setup.lock", "w") as lock:                        # one set-up at a time: 4 to 7 GB for half a minute, 1 to 2 GB after it
+    with open(p.out / "setup.lock", "w") as lock:                        # one set-up at a time: it takes more memory than the sampling after it
         fcntl.flock(lock, fcntl.LOCK_EX)
-        sim, ch, snaps = setup(p.run, p.Nv)
-        ch.kern = None
+        sim, ch, snaps = setup(p.run, p.Nv, pressure=False)              # the pressure table isn't used here
         sa = ec.Sampler(sim, ch)
     (p.out / "run.txt").write_text(str(p.run))
     edges = np.linspace(p.t0, p.t1, p.blocks + 1)

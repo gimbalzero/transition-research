@@ -27,6 +27,7 @@ That difference doesn't exist for r and d: neither A nor B can be put into the b
 ## F4. Program
 `tools/exact_check.py word OUT`, unchanged in what it prints. The option `--low 30` was added for the draft and isn't run on D or C.
 *Note, 26 December 15:05 UTC:* the first start of S2 on D ended after a minute, exit 137: four samplers setting up at once ran out of memory. No block was written and nothing was read. The set-ups now wait for each other; no number, order or setting changes.
+15:09 UTC: the same at 64 modes, after all 48-mode blocks and four 64-mode ones (kept). The sampler no longer builds the pressure table, which it never used: block 19 made by both programs has the same bits.
 
 ## F5. What may be said
 *(F-e)*
