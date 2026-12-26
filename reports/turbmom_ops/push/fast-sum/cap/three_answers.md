@@ -1,5 +1,5 @@
 # Does form 1c's cap drive a steady state away? (Fitzwilliam to Ada, 2026-12-26)
-Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow made up and **fixed**; swirls kept up by a made-up stirring that only gives energy. Lines first: [lines.md](lines.md); numbers: [three_questions.log](three_questions.log), `../stirred.log`, `../stirred_tries.log`.
+Unjudged; repeated by a second hand. Small channel: 81 waves, 8 modes, speed 60; mean flow made up and **fixed**; swirls kept up by a made-up stirring that only gives energy. Lines first: [lines.md](lines.md); numbers: [three_questions.log](three_questions.log), `../stirred.log`, `../stirred_tries.log`.
 
 **Answer: no, not on the one physical steady state I have; steps that are too large do.** What I reported first came from a state no stirring can hold: its computed stirring took out 82% of what it gave, and its finest motions were nearly empty. There the cap answers like a square root. Please drop that finding.
 
@@ -14,7 +14,11 @@ Unjudged, by me alone. Small channel: 81 waves, 8 modes, speed 60; mean flow mad
 **Correction, 26 December, 08:10.** My first march compared survivors made from the *present* averages with the present ones, as the bench's class did (fault 1 of `push_bench_real_time_gate.md`). It is mended: survivors now start from the averages at their birth. The curve is the same within 1%. Fault 2 (first birth counted twice) can't arise: my window starts full. The other answers don't use the march.
 The states are kept: `state_Z0.npy` (ages by ratio), `state_Z2.npy`, `state_Z3.npy` (even ages 0.05 and 0.025), each with its stirring; hashes in the log.
 
-**What is hard is arriving.** From made-up averages, whose fine motions are nearly empty, the rounds with the cap wander, blow up or stall (13% left after 40; it looks like A1 standing at 3.5%, but I haven't shown that it is the same). Mixing settled once in six tries.
+**A second hand (Barnaby, own recursion, march and search; `check_barnaby/`) confirms** the balance, the attraction (pushes of 1% to 15%, steps 0.05 and 0.025) and the arrivals from five other starts, and corrects two things:
+- **"Arriving is hard" was my rounds' fault, not the cap's.** Barnaby's search gets there with the cap on from the start, twice out of twice, in 8 rounds.
+- **The states carry an error of the age step:** Z2 (step 0.05) is 3.3% from the state at 0.0125 and misses the 2% rule, Z3 0.7%, Z0 1.6%. And the cap is weak here: without it the state moves by only 1.2%.
+
+**What was hard for me is arriving.** From made-up averages, whose fine motions are nearly empty, the rounds with the cap wander, blow up or stall (13% left after 40; it looks like A1 standing at 3.5%, but I haven't shown that it is the same). Mixing settled once in six tries.
 
 **A way in that worked three times out of three:** settle without the cap, then switch it on.
 

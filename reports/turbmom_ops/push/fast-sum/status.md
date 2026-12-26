@@ -1,3 +1,3 @@
-How far: search 5 ended at its way in, no answer (`follow/A.log`). Amendment for search 6, the way up from laminar flow, is with the judge (`follow/amendment.md`); on the first user it follows an S-shaped case with a known answer to 3e-5. Nothing more has run at Re_tau 150.
-Expected end: 2 to 4 hours after a yes.
-Anything odd: laminar flow at Re_tau 150 is stable only because the box leaves out the wave kx = 1; the row guard may well stop the way up.
+How far: search 6 has a second version: the branch is followed by its own length, nothing prescribed (`follow/amendment2.md`), with the same judge. On small flows it passes turnings of energy and stirring and finds known zeros to 1e-4. Barnaby confirmed the real-time and arrival answers, with two corrections (`cap/three_answers.md`).
+Expected end: 3 to 8 hours after a yes.
+Anything odd: nothing has run at Re_tau 150 since search 5. The ten timed evaluations are unfinished.
