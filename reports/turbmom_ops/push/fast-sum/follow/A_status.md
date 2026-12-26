@@ -1,6 +1,6 @@
 # Search 6, net A: status
 Started 10:22 UTC, 26 December, commit 8c3e8972; log: [A_along.log](A_along.log).
-**21:50 UTC: running**, 21 states, energy 0.249, stirring 1% of the supply; 11.4 of 12 hours used. State 17 (energy 0.246) came after three failed tries (steps 0.094 to 0.023; settled at 0.012). **States 15 to 21 aren't states of possible averages in 2 to 5 of 126 blocks** (worst: wave (4, 0) in 18 and 19, down to 2.3 times its own largest, with 1e-6 of the energy; milder in 20 and 21). The ruled lines don't see it; the word will say it: [negative.md](negative.md).
+**21:54 UTC: running**, 22 states, energy 0.249, stirring 1% of the supply; 11.5 of 12 hours used. State 17 (energy 0.246) came after three failed tries (steps 0.094 to 0.023; settled at 0.012). **States 15 to 21 aren't states of possible averages in 2 to 5 of 126 blocks** (worst: wave (4, 0) in 18 and 19, down to 2.3 times its own largest, with 1e-6 of the energy; milder in 20 and 21). The ruled lines don't see it; the word will say it: [negative.md](negative.md).
 **Expected end:** "not finished" or "stopped", with energy well under 1; the end of the path is 24. Latest end: 22:25 UTC, when 12 hours of running are used.
 **Seen before the word, deciding nothing:**
 - Stirring over energy, q/E, is 0.0046 in the first 15 states, within 1%, and no wave's share of the energy moves by more than 0.2 points. So far this is still the laminar answer, scaled: no sign of a turning.
