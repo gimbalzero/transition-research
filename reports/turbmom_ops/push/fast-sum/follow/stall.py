@@ -45,6 +45,15 @@ for k in range(most):
 n = len(Z); first = next((i + 1 for i, x in enumerate(left) if x < .1), None); d = sum(c * z for c, z in zip(y, Z)); true = A(d) + b; g = np.array([[S.dot(a, c) for a in V[:n]] for c in V[:n]]) - np.eye(n)
 print(f"{case}: steps to 0.1 {first}; at step 30 {left[min(29, n - 1)]:.2e}; end ({n}) {left[-1]:.2e}, really {np.sqrt(S.dot(true, true)) / beta:.2e}; directions square to each other within {abs(g).max():.1e}; guide's worst own miss {max(worst):.1e}")
 u, s, vh = np.linalg.svd(H[:n + 1, :n]); print(f"   guided system: smallest stretches {np.array2string(s[::-1][:6], precision=4)}, middle {np.median(s):.3f}, largest {np.array2string(s[:4], precision=2)}")
+ritz = np.linalg.eigvals(H[:n, :n]); ritz = ritz[np.argsort(abs(ritz))]; print(f"   values nearest zero {np.array2string(ritz[:6], precision=4)}; negative ones {(ritz.real < 0).sum()}, sizes {np.array2string(np.sort(ritz.real[ritz.real < 0]), precision=4)}")
+if "exact" in case:                                                          # test 8 and 10: the parts of the softest directions, brought back through the direct guide
+    size = lambda x: np.sqrt(S.dot(x, x)); print(f"   (R itself: {name(*np.unravel_index(np.argmax((weight * abs(R)**2).sum((-1, -2))), (2, nw)))} largest)")
+    for k in range(1, min(2, n) + 1):
+        d = sum(c * z for c, z in zip(vh[-k], Z)); d = P * (d + h(d)) / 2; c = lambda x: S.dot(d, -guide(P * x)) / S.dot(d, d); z0 = own(d); al = lambda x: P * S(d, True, x); whole = al(""); no = {x: al(x) for x in ("gain", "loss", "mean")}; g0 = c(al("gain mean loss"))
+        print(f"   parts of soft direction {k}: own motion and loss {g0:+.3f}, gain {c(whole - no['gain']):+.3f}, loss by the partners {c(whole - no['loss']):+.3f}, mean flow {c(whole - no['mean']):+.3f}; whole {c(whole):+.4f}; its likeness to R {S.dot(d, R) / size(d) / size(R):+.3f}", flush=True)
+        if "ages" in opt:
+            for cap in (1, 0):
+                for t in ("plan", "half", "twice"): X = S if cap and t == "plan" else System(cap, t); a1, a2 = P * X(d, True), P * X(d, True, "gain mean loss"); print(f"      cap {'on' if cap else 'off'}, ages '{t}': whole over own {size(a1) / size(a2):.4f}, along own {S.dot(a1, a2) / size(a2)**2:+.4f}", flush=True)
 for k in range(1, min(3, n) + 1): where(sum(c * z for c, z in zip(vh[-k], Z)), f"soft direction {k} (stretch {s[-k]:.4f})"); where(sum(c * a for c, a in zip(u[:, n - k], V)), "   and what it moves")
 where(sum(c * z for c, z in zip(vh[0], Z)), f"stiffest direction (stretch {s[0]:.1f})")
 r = np.zeros(n + 1); w = guide(-V[min(29, n)]); q = own(w) - V[min(29, n)]; t = np.sqrt((abs(q)**2).sum((-1, -2)) / np.maximum((abs(V[min(29, n)])**2).sum((-1, -2)), 1e-300)); t[:, 0] = 0; i = np.argsort(-t.ravel())[:5]; print("guide's own equation, left by block at step 30's direction: " + ", ".join(f"{name(*np.unravel_index(j, t.shape))} {t.ravel()[j]:.1e}" for j in i))

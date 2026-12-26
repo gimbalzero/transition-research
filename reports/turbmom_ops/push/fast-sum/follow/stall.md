@@ -29,3 +29,14 @@ The trial showed: at state 15, where the solve works, the guide already leaves 0
 
 4b is a diagnosis: it makes no state, and nothing it finds is used to carry net A on.
 **Seen in the program's second trial (state 15, three steps):** with its own equation solved directly no block grows at all. The "growth" above was a sign of the guide's inner shortcut only, not of the wave. The two guides agree on the first steps.
+
+## Added after the first four looks (state 23 with both right sides and with the direct guide; state 15), before the runs named here
+**Seen:** test 1 meets its line at state 23 (0.14 left at step 30; net A 0.13 to 0.15). Test 2 does not: what is left is spread (four blocks 0.46). The *softest directions* do sit in one wave, the longest streak (0, 4), on carried motions. My guess, waves (4, 0) and (4, 4), is wrong. Test 4b does not meet its line: 31 steps with the guide solved directly. As that guide gives the same picture four times faster, all further looks use it.
+
+| Test | Line |
+|---|---|
+| **3, as written** | held: the four blocks with most left at step 30, (0, 4) both halves, (4, 4) 0, (6, 4) 0; control: (6, 4) 1, (2, 4) 1, (6, 0) 0, (4, 4) 1 |
+| **3b. Only wave (0, 4) held**, both halves | cause there: 15 steps or fewer |
+| **8. Which part cancels there?** For the softest direction d: d's own motion and loss count as 1; change of the gain, change of the loss by the partners, mean flow, each brought back through the direct guide and projected on d. Their sum is how stiff the direction is | a part makes it soft if the sum without it is over 0.5 away from zero, while the whole is under 0.1. More than one can |
+| **9. Along the path** (all nine states, 15 to 23): smallest stretch, values nearest zero with their sign | it softens along the path if states 20 to 23 all have at most a third of state 15's smallest stretch. It passes zero if the number of negative values changes between states |
+| **10. Is it the ages' doing?** State 23's softest direction tried with half the age step and twice the last age, cap on and off | the ages' doing if its stiffness changes by over a factor 2 |
