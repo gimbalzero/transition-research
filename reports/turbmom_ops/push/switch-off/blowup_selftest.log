@@ -1,0 +1,6 @@
+base       frozen   step 0.003 heights 73: lived, 2.01 units; energy from nowhere 0.13% of the force's work
+base       half     step 0.0015 heights 73: lived, 2.01 units; energy from nowhere 0.01% of the force's work
+base       quarter  step 0.00075 heights 73: lived, 2.01 units; energy from nowhere 0.03% of the force's work
+base       heights  step 0.003 heights 97: lived, 2.01 units; energy from nowhere 0.16% of the force's work
+base       both     step 0.0015 heights 97: lived, 2.01 units; energy from nowhere 0.02% of the force's work
+1.6 min
