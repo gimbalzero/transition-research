@@ -1,4 +1,4 @@
-# python tools/chdns_marks.py A B --published CH12__PG.WL7   (26 December 14:43 UTC; A and B from t 10 to 110; B's averages and the published file are not in git)
+# python tools/chdns_marks.py A B --published CH12__PG.WL7   (26 December 14:43 UTC; A and B from t 10 to 110; the published file is not in git)
 A: t 10.00 to 110.00, 401 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.041 +- 0.144: none seen
 B: t 10.00 to 110.00, 401 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.033 +- 0.163: none seen
 M1 total stress against the straight line, largest miss 0.28% of the wall stress (1%): PASS
