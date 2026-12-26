@@ -14,3 +14,10 @@ Words and formulas only; no number from a run. Below, K is the largest wave inde
 - **Q10.** Ages 0, dt, ..., window. Half weight at age 0 and at the oldest age present; full weight between. While the window isn't full the oldest is the first birth of all, with half weight too.
 
 **Not asked, but a choice of mine in time stepping,** which a second program needn't copy: h is computed from R at the start of a step and held over it. Both programs should agree as the step shrinks, not at a finite step.
+
+**Q6, written out** (sent to Anatole the same day). For every kept wave, k² = kx² + kz², four fields f = (u, v, w): for g = (1 - y²)² and g = y (1 - y²)²: (i kx g'/k², g, i kz g'/k²); for e = 1 - y² and e = y (1 - y²): (-i kz e, 0, i kx e)/k. Q_k = q times the sum of f(y) f(y')^H, q = 2.5, added as it stands to dR_k/dt. No normalisation; the fields lie in the span for N = 12.
+
+**Where the pages alone led a careful reader elsewhere** (Anatole's findings; the program did what is written above, the pages didn't say it):
+1. "A loss of 5" was read as 5 in the energy; it is 5 in the amplitude, 10 in the energy.
+2. "7 x 7 waves" was read as 7 indices; they are 0 to 7.
+3. Energy was read without the factor 1/2.
