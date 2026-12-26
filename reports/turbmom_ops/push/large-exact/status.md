@@ -1,3 +1,3 @@
-**How far:** card tested by the fixed lines (`oriane/test.md`), unjudged: thin-slice form dead for wall flow, the two other forms undecided, the explanation of the slope error parked, idea parked. The author's one reply is under way.
-**Expected end:** report on 26 December, well before 27 December 09:00 UTC. No run planned.
-**Odd:** form 2 is not the older stage rule its author took it for; its box number is its own and lies between pass and kill. Names taken, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Lysander (judge, only if something survives).
+**How far:** test and the one reply are in. No form survives; idea parked. Four general statements (`for_the_judge.md`) go to a judge; then the report.
+**Expected end:** 26 December. No run planned.
+**Odd:** our prediction isn't tested by the switch-off team's frozen plan (Re_tau 150, no log layer, no run that cancels payments between lengths). Names taken, for the roster: Lucasta (inventor), Oriane (examiner), Cyprian (prior art), Wendeline (judge).
