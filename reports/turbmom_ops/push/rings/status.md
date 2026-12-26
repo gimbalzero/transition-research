@@ -1,4 +1,4 @@
 # Rings computed: status (Gwendolyn)
-- How far: round 1 is tested, no form passes (`examiner/round_1.md`). The inventor's one answer is in (`inventor/answer.md`, fixed 10:36 UTC): F3's number can't be derived; one repair, F4, replaces it by an assumption in words. F4 now goes to new nets; the closing claim goes to a judge.
-- Expected end: second test in the evening of 26 December, UTC; last push before 27 December, 09:00 UTC.
-- Odd: the inventor withdraws part of their own closing reason: time reversal alone doesn't forbid a lifetime, it forbids choosing the direction of hand-down.
+- How far: round 1 tested, no form passes; judged: the deaths and every count stand, but four of our six claims said too much and are corrected (`claims.md`). The repair F4 is being tested on new nets.
+- Expected end: that test in the afternoon of 26 December, UTC; last push before 27 December, 09:00 UTC.
+- Odd: the claimed general reason ("no lifetime, no direction from inside") doesn't hold; the judge built a counterexample. F3 also gives impossible averages when run in time.

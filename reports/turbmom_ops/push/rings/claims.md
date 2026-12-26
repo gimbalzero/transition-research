@@ -1,4 +1,16 @@
-# Rings computed: the claims put to a judge (26 December; item name `push_rings`)
+# Rings computed: the claims, after the judge (26 December)
+**The judge found the set of claims, as first worded, UNSOUND: 2, 3, 4 and 6 said too much, 1 and 5 stand with limits** (`../../judge/push_rings_derivation.md`, word for word). What may be said is the first list. The claims as they were put stand below it, unchanged; don't quote those.
+
+## What may be said
+1. **Exact answers.** The random run replaced the linear program for every net. This departs from the lines, is declared in the commit before the card's, and changes no word of round 1. That no form had been seen is the examiner's and lead's statement; no file can show it.
+2. **Round 1.** F1, F2 and F3 are dead by the lines. F3 falls on its chosen ratio, at the edge of the line, **and** on impossible averages when run in time. In its steady state none were found. It beats the bar on 57 of 58 and 54 of 57 nets.
+3. **Size of the memory.** In a simplified ladder with one number per rung, energies, trio averages, the first two coupling strengths and given losses leave the four-swirl memory between two finite limits. Each further rung narrows them; at a fixed depth they open to zero and infinity as losses vanish. *These numbers* don't fix the memory. Not said: that it can't be fixed from inside, or that the exact net lies between the limits (it often doesn't).
+4. **Direction.** For a finite set of same-time averages without loss or feeding, a closure that keeps the parity gives every steady state with trios a partner with reversed trios and reversed growth rates; the equations contain both. If the closed equations also keep a smooth function that isn't constant on any open set, no steady state attracts a whole neighbourhood. Not said: that nothing is forgotten, or where the direction must come from. Smallest counterexample: dT/dt = u² - T², du/dt = 0 keeps both assumptions, yet every start above -u ends at +u.
+5. **F4.** It keeps energy, keeps every energy positive in the steady state and at any finite time, and has a steady solution at every strength of pushing, **if every swirl is fed and has a loss**. Run in time its trio and four-swirl averages can become impossible.
+6. **What F4 takes from outside.** No fitted or measured number. It replaces F3's chosen ratio by the assumption that memory is equal and strength averaged from one rung to the next, which holds a chosen ratio of 1 and a weight of 1/2, beside further assumptions (the judge lists seven). Not said: "no number from outside", "one assumption", "the clock is derived".
+
+---
+## The claims as put to the judge (26 December; item name `push_rings`)
 Words, the net and the known facts: `brief.md`. Lines: `lines.md`. Forms: `inventor/card.md` (F1, F2, F3) and `inventor/answer.md` (F4, the bracket, the closing claim). First test: `examiner/round_1.md`. The second test, F4 on new nets, is still running; nothing here rests on it.
 
 1. **The changed way to the exact answers doesn't harm the test.** The lines take a linear program's answer where its degrees 14 and 18 agree; the examiner used long random runs for every net instead, decided before any form was seen (`examiner/README.md`).
