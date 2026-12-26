@@ -31,3 +31,11 @@ def test_nothing_is_cut_where_there_is_room():
     a, _ = start(5, 1e-8, 0)
     K, D, ok, _, _ = cap_factor.cap(a, 0.5 * np.diag(a))
     assert ok and np.abs(K - 0.5 * np.eye(5)).max() < 1e-6
+
+
+def test_quick_way_gives_the_same():
+    for low in (1e-4, 1e-12):
+        a, E = start(8, low, 1)
+        K, D, ok, _, _ = cap_factor.cap(a, E * a)
+        K2, D2, ok2, _, _ = cap_factor.cap_quick(a, E * a)
+        assert ok and ok2 and np.abs(K - K2).max() < 1e-5

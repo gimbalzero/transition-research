@@ -126,3 +126,20 @@ def memory(a, D, G):
     Z = np.diag(a ** 2) + D
     c = np.sqrt(np.diag(Z).real)
     return (a / c)[:, None] * np.linalg.solve(Z / c[:, None] / c, (a / c)[:, None] * G)
+
+
+def cap_quick(a, B, room=1e-8, price=1e-8, gap=1e-3):
+    """the same answer, sooner: the present cap (cap_newton) as the start, `certificate` as the judge, `finish` where it fails, `cap` if that fails too.  Returns K, D, certified?, (room, price, gap), which way"""
+    from .cap_newton import cap as present
+    good = lambda x: bool(x[0] >= -room and x[1] <= price and x[2] <= gap)
+    _, _, V, _ = present(a ** 2, half(B @ H(B)), 1e-14)
+    W = a[:, None] * V
+    D = half(W @ H(W))
+    now, way = certificate(a, B, D), "present"
+    p = int((np.linalg.svd(V, compute_uv=False) > 1e-5).sum())
+    if not good(now) and p:
+        (D, now), way = finish(a, B, D, p), "finish"
+    if not good(now):
+        K, D, ok, now, _ = cap(a, B, room, price, gap)
+        return K, D, ok, now, "inside"
+    return now[3], D, True, now[:3], way
