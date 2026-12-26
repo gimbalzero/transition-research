@@ -1,0 +1,62 @@
+"""Made-up flow, NOT a benchmark: periodic box, k_x=0 only, uniform shear S, rolls stirred by a given white push f at k²=2.  c=(u,phi).
+E1 to E3 of bench.md written out here afresh; h_uu=h_u,phi=0 follows from E3 (pressure of waves with q_x=0 has no x gradient).  Steady R by relaxation."""
+import numpy as np, sys, time
+K,nu,S,T,dt,capon,wall=int(sys.argv[1]),float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),int(sys.argv[6]),float(sys.argv[7])
+ks=[(a,b) for a in range(-K,K+1) for b in range(-K,K+1) if 0<a*a+b*b<=K*K+1]; ix={k:i for i,k in enumerate(ks)}; n=len(ks); k=np.array(ks,float); k2=(k**2).sum(1)
+e=np.stack([-k[:,1],k[:,0]],1)/np.sqrt(k2)[:,None]; D=np.array([1.,-1.])       # c(-k)=D c(k)^*
+neg=[ix[(-a,-b)] for a,b in ks]
+tr=[(i,j,ix[(ks[i][0]-ks[j][0],ks[i][1]-ks[j][1])]) for i in range(n) for j in range(n) if (ks[i][0]-ks[j][0],ks[i][1]-ks[j][1]) in ix]; I,Pp,Q=np.array(tr).T
+def beta(i,p,q):   # b = -i*beta, symmetric
+    a=(k[q]*e[p]).sum(1); c=(k[p]*e[q]).sum(1); B=np.zeros((len(i),2,2,2)); B[:,0,1,0]=a/2; B[:,0,0,1]=c/2
+    B[:,1,1,1]=(a*(e[q]*e[i]).sum(1)+c*(e[p]*e[i]).sum(1))/2; return B
+B1=beta(I,Pp,Q); B2=beta(Pp,I,np.array(neg)[Q])          # p = k + (-q)
+Bk2=B1; tH=np.zeros((n,n))
+for a in range(n):
+    for b in range(n):
+        q=k[a]-k[b]; q2=q@q
+        if q2>0: tH[a,b]=2*(q@e[a])**2*(q@e[b])**2/q2
+L=np.zeros((n,2,2)); L[:,0,0]=L[:,1,1]=-nu*k2; L[:,0,1]=-S*e[:,0]; E=S*e[:,0]
+f=np.zeros((n,2,2)); f[:,1,1]=1/k2**2; f/=f[:,1,1].sum()        # rolls stirred at every wave
+t=lambda a:np.swapaxes(a,-1,-2)
+def capb(W,R,Lam,m=60):
+    if not capon: return W,Lam
+    st=.5/np.maximum(np.einsum('nij,nij->n',W,W),1e-300)[:,None,None]; Z=Lam; s=1.; J=np.eye(2)
+    for _ in range(m):
+        Wp=np.linalg.solve(J+Z,W); X=Z+st*(Wp@t(Wp)-R); ev,V=np.linalg.eigh((X+t(X))/2); N=(V*np.maximum(ev,0)[:,None])@t(V)
+        s2=(1+np.sqrt(1+4*s*s))/2; Z=N+(s-1)/s2*(N-Lam); Lam=N; s=s2
+        if _%10==9: s=1.
+    return np.linalg.solve(J+Lam,W),Lam
+def ex(M): X=M/8; A=np.eye(2)+X@(np.eye(2)+X/2@(np.eye(2)+X/3)); A=A@A; A=A@A; return A@A
+def ages(R,keep=False):
+    ev,V=np.linalg.eigh(R); ev=np.maximum(ev,1e-14); Rh=(V*np.sqrt(ev)[:,None])@t(V); Rhi=(V/np.sqrt(ev)[:,None])@t(V); W=Rh.copy(); Lam=0*W; A=np.ones(n); hh=np.zeros(n)
+    YF=np.zeros((n,2,2)); SS=[]; m=int(round(T/dt)); LS=np.zeros((n,2,2,2,2)); rat=[]; run=[]; Ytot=np.zeros((n,2,2))
+    for j in range(m+1):
+        G=W@Rhi; C=W@Rh; w=dt*(.5 if j in(0,m) else 1)
+        Fk=2*np.einsum('tabc,tbd,tce,tfde->taf',B1,C[Pp],C[Q],B1,optimize=True)
+        Sk=-4*np.einsum('tabc,tbd,tdfe,tce,e->taf',B1,G[Pp],B2,C[Q],D,optimize=True)
+        F=np.zeros((n,2,2)); s=np.zeros((n,2,2)); np.add.at(F,I,Fk); np.add.at(s,I,Sk)
+        y=F@t(G)+s@R@t(G); YF+=w*F@t(G); LS+=w*np.einsum('nab,ncd->nabcd',s,G); Ytot+=w*y
+        if keep: rat.append(np.linalg.eigvalsh(Rhi@C@t(G)@Rhi)[:,-1]); run.append((abs(np.einsum('nii->',y)),np.abs(np.einsum('nii->n',y)).max(),np.einsum('nii->n',y)))
+        if j==m: break
+        A2=A*np.exp(-dt*(hh/2+nu*k2)); hn=hh+dt*tH@((A**2+A2**2)/2*R[:,1,1]); hm=(hh+hn)/2; A=A*np.exp(-dt*(hm/2+nu*k2)); hh=hn
+        M=L.copy(); M[:,1,1]-=hm; W=ex(dt*M)@W; W,Lam=capb(W,R,Lam)
+    return YF,LS,Ytot,hh,rat,run,Lam/dt
+R=np.zeros((n,2,2)); R[:,0,0]=.02/k2; R[:,1,1]=.02/k2; t0=time.time(); it=0; J2=np.eye(2); ds=.1
+while time.time()-t0<wall:
+    YF,LS,Yt,hh,_,_,_=ages(R); res=L@R+R@t(L)+Yt+t(Yt)+f
+    # implicit in R (F, S, G held)
+    op=np.einsum('nab,cd->nacbd',L,J2)+np.einsum('nabcd->nacbd',LS)       # (L R + int S R G^T)_ac = op_{ac,bd} R_bd
+    op=op+np.einsum('ncadb->nacbd',op); rhs=YF+t(YF)+f+R/ds
+    X=np.linalg.solve(np.eye(4)/ds-op.reshape(n,4,4),rhs.reshape(n,4,1)).reshape(n,2,2); X=(X+t(X))/2; ch=np.abs(X-R).max()/np.abs(R).max()
+    ev,V=np.linalg.eigh(X); neg_=ev.min(); R=(V*np.maximum(ev,1e-12)[:,None])@t(V); it+=1
+    if ch<.03: ds=min(ds*1.15,30.)
+    elif ch>.15: ds=max(ds/1.5,.02)
+    if np.abs(res).max()<1e-7: break
+YF,LS,Yt,hh,rat,run,Lam=ages(R,True); res=L@R+R@t(L)+Yt+t(Yt)+f; rat=np.array(rat)
+print(f'K={K} nu={nu} S={S} last age {T} dt {dt} cap {capon}: it {it} residual {np.abs(res).max():.1e} (R max {R.max():.3g}) lowest eig(R) {np.linalg.eigvalsh(R)[:,0].min():.1e} lowest before clip {neg_:.1e}  energy sum per age, worst {max(a/b for a,b,_ in run):.1e}')
+print(' uu %.4g rolls %.4g -u.v %.4g'%(R[:,0,0].sum(),R[:,1,1].sum(),-(R[:,0,1]*e[:,0]).sum()))
+A=L.copy();A[:,1,1]-=hh; trAR=np.einsum('nij,nji->n',A,R); dA=np.linalg.det(A);dR=np.linalg.det(R); g=trAR/(2*np.sqrt(dA*dR)); m=len(rat)-1
+for i in range(n):
+    if k[i,0]>=0 and k[i,1]>=0: print('  k',ks[i],'R %.3g %.3g %.3g'%(R[i,0,0],R[i,0,1],R[i,1,1]),'h %.3g'%hh[i],'| exchange drain tr %.3g'%(-2*np.trace(Yt[i])),'| (T) holds iff >1: %.3g'%g[i],'| C against R at age T/4,T/2,T: %.2g %.2g %.2g'%tuple(rat[[m//4,m//2,m],i]))
+ys=np.array([r[2] for r in run]); print(' largest |tr y| at age T/4,T/2,T over its largest: ',np.round(np.abs(ys[[m//4,m//2,m]]).max(1)/np.abs(ys).max(),5))
+np.save(f'R_{K}_{nu}_{S}_{T}_{capon}.npy',R)
