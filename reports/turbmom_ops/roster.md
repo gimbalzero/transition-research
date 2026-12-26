@@ -185,6 +185,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | at work |
+| **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | at work |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | at work |
 | **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
