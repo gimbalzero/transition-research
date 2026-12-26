@@ -1,0 +1,1119 @@
+commit 8b430a8; cmd: python /home/user/transition-research/reports/turbmom_ops/ideas/round_4/twin_box/program/twin_box.py run --go /home/user/sealed_twin_box/go.json --out /home/user/sealed_twin_box --procs 4; env: OMP_NUM_THREADS=1 
+e93598dca844fef3b3b818f4445d0908c2823d0b30c63dfe245236ba6f88c344  kernel.c
+9f6ec461e114d34590dbd9efb11713f60797a0b81afca3d4d4082a1af2ebbafe  twin_box.py
+82b5147d01b749288df2f9c358a2f1b7bf3bbd6ccae53b4633ffa441b36c89b6  words.py
+1921b8d3d784e4ac0fbd2033bd96645c5ed7046b8defb7cc584ce5063e5b97ba  checks.py
+c09afc18ce29f1af871c5e224e7784a2a6c917ecc298263da4b5b2f2850061e9  seeds.txt
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; Intel(R) Xeon(R) Processor @ 2.10GHz; numpy 2.5.3
+net 2, tilts (-0.5, 0.13, 0.5), shear 0.25, true and random signs
+  energy, trio by trio, over |u||N|: 3.5e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.4e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.9e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.9e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 5.7e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 1.5e-16 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 0.0e+00 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net 2: 428 waves, 4854 trios, 55.0 rings on each, 66 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.442, off the plan's 0.442: 1.9e-04 pass (limit 0.03)
+guarded signs: 2721 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.1e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.37 at most: one tied group holds 1366 of the 4086 free trios
+plain signs: share of rings changed, 0.496, off a half: 3.1e-03 pass (limit 0.02)
+plain signs: 4854 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.3e+00 pass (limit 5)
+net 2, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 2.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.2e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.7e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.7e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 5.5e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 7.3e-17 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 0.0e+00 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+net 1, tilts (-0.5, 0.13, 0.5), shear 0.25, true and random signs
+  energy, trio by trio, over |u||N|: 1.2e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 1.2e-16 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 4.5e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 4.6e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.8e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 4.3e-17 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 2.2e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net 1: 230 waves, 1456 trios, 32.2 rings on each, 54 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.454, off the plan's 0.454: 6.8e-04 pass (limit 0.03)
+guarded signs: 819 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.1e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.30 at most: one tied group holds 260 of the 1156 free trios
+plain signs: share of rings changed, 0.492, off a half: 6.2e-03 pass (limit 0.02)
+plain signs: 1456 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.5e+00 pass (limit 5)
+renamed signs: rings changed: 0.0e+00 pass (limit 1)
+renamed signs: 115 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.5e+00 pass (limit 5)
+net 1, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 1.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 9.2e-17 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 4.4e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 4.5e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.7e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 0.0e+00 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 2.3e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- net side: 256 waves, 2516 trios, 81.9 rings on each, 6 stirred
+counts of the plan: pass
+guarded signs: carrier rings changed, 32 sign draws: 0.0e+00 pass (limit 1)
+guarded signs: share of all rings changed, 0.279, off the plan's 0.281: 1.6e-03 pass (limit 0.03)
+guarded signs: 551 coins, two sign draws alike, worst of 496 pairs, in standard errors: 3.2e+00 pass (limit 5)
+   trio by trio two draws can still be alike, 0.76 at most: one tied group holds 1456 of the 2006 free trios
+net side, tilts (0.0,), shear 0, true and random signs
+  energy, trio by trio, over |u||N|: 2.0e-15 pass (limit 1e-12)
+  divergence of the right-hand side: 8.3e-17 pass (limit 1e-12)
+  mirrors: the other half computed without using them: 5.0e-16 pass (limit 1e-12)
+  signed sum against the plan's equation, all pairs p + q = k: 5.0e-16 pass (limit 1e-12)
+  true signs against the committed program's product: 4.8e-16 pass (limit 1e-12)
+  linear motion against the committed program's: 0.0e+00 pass (limit 1e-12)
+  squared couplings summed on each wave, twin less true: 1.8e-16 pass (limit 1e-14)
+  the twin's right-hand side itself does differ (over a tenth): pass
+--- a trio that lives over a put-back
+net 1: 0.33 of the trios stay, 0.65 of the waves; signs changed over 55 put-backs: 0.0e+00 pass (limit 1)
+   control: signs tied to the box label would jump: pass
+   a kept wave's vector over the put-back: 0.0e+00 pass (limit 1e-12)
+net 2: 0.31 of the trios stay, 0.64 of the waves; signs changed over 55 put-backs: 0.0e+00 pass (limit 1)
+   control: signs tied to the box label would jump: pass
+   a kept wave's vector over the put-back: 0.0e+00 pass (limit 1e-12)
+--- form 1c itself (its committed program), net 1, same start
+no shear, as box A: its exchange is at work (over 1% of the averages in a step): pass
+   averages, guarded twin less true, 2 sign draws: 0.0e+00 pass (limit 1e-12)
+shear, over a put-back, as box B: its exchange is at work (over 1% of the averages in a step): pass
+   averages, plain twin less true, 2 sign draws: 0.0e+00 pass (limit 1e-12)
+   control: signs tied to the box label would be seen by it after a put-back: pass
+--- stepping
+net 1: linear motion against the closed solution, S t = 1: 1.0e-09 pass (limit 1e-06)
+net 2: linear motion against the closed solution, S t = 1: 1.1e-09 pass (limit 1e-06)
+net 1, signed, sheared, up to time 2: order of the step 4.01, off 4: 1.4e-02 pass (limit 0.3)
+   step 0.04 against 0.005: 7.0e-07 pass (limit 0.0001)
+renamed twin, renamed start and noise, up to time 2: 0.0e+00 pass (limit 1e-08)
+energy books close: change = kicks + work - loss + what the step misses: 3.6e-15 pass (limit 1e-12)
+   what the step misses, over the kicks: 1.3e-06 pass (limit 0.01)
+   put-back: energy before less after less left: 2.4e-15 pass (limit 1e-12)
+--- noise
+only stirred waves are kicked: pass
+kick along the wave vector: 3.7e-17 pass (limit 1e-12)
+rounding of the tilt doesn't turn the kick (ties between axes): 4.1e-16 pass (limit 1e-12)
+power 1 in all: 0.9987 +- 0.0010, off by, in standard errors: 1.4e+00 pass (limit 4)
+covariance of each wave's kick against P_k, equal energy, worst entry in standard errors (54 x 6): 2.3e+00 pass (limit 4.5)
+each run, draw and piece its own stream, the same twice: pass
+--- known answers, on purpose without trios (coupling 0), through the production path
+box A without trios: viscous loss, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 1.3e+00 pass (limit 4)
+   loss in waves not stirred is zero: 0.0e+00 pass (limit 1e-300)
+   -uv isn't formed in box A: 0.0e+00 pass (limit 1e-300)
+--- known answers, on purpose without trios (coupling 0), through the production path
+box B without trios: viscous loss, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 3.3e-01 pass (limit 4)
+box B without trios: -uv, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 5.1e-02 pass (limit 4)
+box B without trios: left at put-back, standard error under 3% of it: pass
+   off the averages moved by the closed solution, in standard errors: 1.4e+00 pass (limit 4)
+--- known answers, on purpose without viscosity and stirring
+net 1, no viscosity, no stirring, true signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 7.6e-04 pass (limit 0.03)
+net 1, no viscosity, no stirring, guarded signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 6.6e-04 pass (limit 0.03)
+--- known answers, on purpose without viscosity and stirring
+net 2, no viscosity, no stirring, true signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 2.0e-04 pass (limit 0.03)
+net 2, no viscosity, no stirring, guarded signs: energy change up to time 240: 1.4e-06 pass (limit 0.02)
+   loss share of the unstirred waves against that of equal energies, average of 16 draws: 6.3e-04 pass (limit 0.03)
+--- readings and words, on made-up numbers only
+95% interval of X holds the truth in 0.963 of 300 sets (0.92 to 0.99), the 99% one in 1.000 (over 0.97): pass
+the wider interval is taken; nothing finite, no interval: pass
+sign-draw means and their error: pass
+A: matter up, matter down, small: pass
+A: between; other side on one net; one strength short: pass
+A: nets apart by more than 0.05 where they carry the word, matter and small: pass
+A: apart only at a strength that carries nothing: pass
+A: 4 and 16 aren't neighbours; 8 and 16 are: pass
+A: no mark: one strength only, counting on one net only, failed step, unsound: pass
+B: matter, small, small without sensitivity, sides of Z differ, unsound: pass
+joint word, all sixteen: pass
+whole report on made-up readings: small, matter in A, in both, in B: pass
+   Z too small: B can't say small: pass
+   renamed twin off, put-back over a quarter, budget off: no mark: pass
+--- runs, records, refusals
+draws: 640 at each strength and net in A, on net 1 at Re 8 and 16 2048, 256 plain, 640 side, 256 renamed, 2048 halved; B 1536 on each net, 1024 halved: pass
+each sign draw has its equal part of the draws, all sixteen or thirty-two: pass
+windows: 20 to 120, 20 to 220: pass
+no go file, one with other hashes, a directory in a checkout: refused: pass
+stopped and taken up again: the same bytes, the finished one untouched: pass
+records closed to others; a changed job refused: pass
+records read back: right run, right window, right draws under right sign draws: pass
+no loss in the records of box A; put-back share right in B: pass
+a record made longer, cut, or with one bit changed doesn't load: pass
+ALL CHECKS BEFORE PRODUCTION: pass
+time trial: 0.22 hours on 4 processes, limit 3: pass
+run01_000  sha256 fd04cabe15e12d952a9f99aa365cc605f86813a1be0a2d5853fc1556f2edc8b3
+run01_016  sha256 b97b1ec550207cfd997e04ef9ee6f0105a0fc3c2bbe283a282618493c9e94042
+run01_032  sha256 e081d08307aeb27b13585e9da0e36633ba29d8523a635e4ba395c68847d55ff5
+run01_048  sha256 767c126b7e1299693ae71235c01e0402712236704c19499c3e36c281c853486c
+run01_064  sha256 7bd08186cbf058da3579aaa2e9e7adc2b40f6921eaf833de47ac6eede65c9e7c
+run01_080  sha256 c589803efcd417b020aed3d800dcf17d60b2740341412a5b1741183f0d6f8ee3
+run01_096  sha256 db6010be1689c5cd2f4801054b81ab2a32b9cb2dfa92857a01e484fb4d2936ab
+run01_112  sha256 d604eaa6eed5008813f0839a1c585133763e1ca2b27e52b6a3c34ff6eac314c9
+run02_000  sha256 c622569f63b972a580484d3959b80291c1ed1dba29126ffaa24d6e8316b6000f
+run02_016  sha256 c8cbfe009b332dd0259339ff9ef4b89cae8a3a1391bbd71c906ca12eeb1d525c
+run02_032  sha256 f5b71ea6a9b764fd208df7458d8c59e062009584842b77651df5cdee4fb24c66
+run02_048  sha256 cc2313eadf4c3695576a0d46ab7259a663441510542621618758f588c727a591
+run02_064  sha256 a91b521de221db55a695529b779f4b2f708fbbdd9f3ddde078303a918d91b0dd
+run02_080  sha256 9a525c4c9132eae495cc15d4685fc15ecde218e803108607d1704f64098db72a
+run02_096  sha256 9caa7332a13762d51fffd07a42373055a007b502125106ee74cf42bff0fd500d
+run02_112  sha256 69d076d33f083839bb95134c4372f90ff40cf311d1eb237e7151508303aae5fa
+run03_000  sha256 34d8650fa53a9bc246599ea01be3b0b3a02e9c5bba5779eb12c6dde978840c4d
+run03_016  sha256 aca74b86c373894aad3b0d355a4c9954f2259ab0d3f85b3de61b5219cf246a84
+run03_032  sha256 a11a39458ac682387a4564c0a108ac1911dbd753468e330ac2032911d9fd8f5e
+run03_048  sha256 d52b80a68520f068cda4c0e154375aee2dc70e7f8c0194f2466d036f1a1139b0
+run03_064  sha256 ab48cd47a1bf66bd5ed3c22e62bf1ac572d2f459b29e3c70e3a3d630cdeb697a
+run03_080  sha256 c9f1a49e89e1d0c6de7e803030d52b00fa50697b90e0ffcf0272340b769a037d
+run03_096  sha256 8dfac71200f52beca44133d5159c0140a59fde751d007fb75cfcbbdaf79be66f
+run03_112  sha256 915252e2895614f41c619a85daeb3270a4892aca07f4338bca0111277c7d9f4d
+run04_000  sha256 145a9e56dd47cea05b2fa44bbe31272f36b53a64112f20a8a269b8a82d50f95c
+   25 of 888 pieces, 0 min
+run04_016  sha256 dccdf763d9fe26c8d4c7e78c4db13ce18a6dfd4240e92c476e9b01c056e7d58c
+run04_032  sha256 992d1327eaf09761ae108447b20aec88ffc639afb678cccd61796d6b81283299
+run04_048  sha256 357ae64442bd18f950dfbf972abc4aba5150b3aee9420d23109676810a16fef3
+run04_064  sha256 901964b792294b8a9bb9c45c4b7dc39349605865a43319386186f84408416116
+run04_080  sha256 3e4229dbf379a2363d666eabe75e5b1a54e3017fe84942192d976a9eb6aeb153
+run04_096  sha256 a957eea29d31050560da003b564974e8f94b10eb844b719e2027ed74b44fe6d4
+run04_112  sha256 96d8c2d00016a7e5d7fb12d6e703633b51b6f7b06e7389c8975f4f170f3a940a
+run04_128  sha256 69fe166b7d682c9e0b7ec5aa3c3b2c1886117bbbd2c4aa16b5e426bd36285cd0
+run04_144  sha256 d72b0b2754cb78e9a143152d8557470431bd9e6e5f67cba2e3c995b7a878d2c5
+run04_160  sha256 f27a9561b4d9f45174cea50cbcd21901bc31e5d9ac71c8195acde4369f1f98dc
+run04_176  sha256 1253c85ccc15f173f7887c9a288475adef43da24e316c99dfeb6ff3270804306
+run04_192  sha256 5cb0b5e57516e11d307f100b66b5be61b487039548954bc89a47fb2e970c4541
+run04_208  sha256 368a3eb2e18529bdaea66c3287dfb1a867545c42df8f951eea8d8eebd751fee9
+run04_224  sha256 1b13ae0694a887134a37ad6ab13de7d4035ffc14fa7738368e7ed7de3a175e09
+run04_240  sha256 4d2c733000971190d630e4e29b4174266c149394e4dc65bd9914a5a1355132f7
+run05_000  sha256 034917d8390295584fc9b2375e7390eaf27230445cfe74391005f8bfe0eaa257
+run05_016  sha256 53af5fd6a2afdf01dbd167a15f7a83691f17af47dd70b2b566e894b84cbe85ec
+run05_032  sha256 be5c579a8c8f55aba7280593e9bdb93d94753c3d9a046bb87de5958cd39bc7a6
+run05_048  sha256 b027b2f127f7f98f688521bcea1e53ffcaa0ece7e9cc3423484c9020e94af272
+run05_064  sha256 a8ec7b362eb87dbf44a5db3bb12fe0c9a544cf5765220758115375939b780f41
+run05_080  sha256 df624b1b7b8f94ae4fe951caa7cd22e644c4ee96f99c7d3ddbcb3863fdcee10a
+run05_096  sha256 94ff2ef4facb51e91fdb17fa4f16e74aad216a876ffe5f9fac53af47876390fc
+run05_112  sha256 c479061ec2e1c667c69afd2113567335fca81232f90fa51131afd7d89c835ee3
+run05_128  sha256 ffb6d28c20367a20f7442020850328a9c84a182e08fb2d2651efeeea7ee5b6b4
+run05_144  sha256 8cc0b008d1b83d77ac85fc9cab80f9117e82269a12cc985f1e2eec886bb2f782
+   50 of 888 pieces, 0 min
+run05_160  sha256 ebd93b3eb0ffc0aca189643ab22de28966b11ec41f45474083772dd49858e5fc
+run05_176  sha256 1d939a7c01cd8bd6754af3285dec2b1610e9b73d619779157c1125adf14e9bf4
+run05_192  sha256 a98f53e598330fcb1e79d84347eab1eadf930cb35fd960eace7991866f7ab195
+run05_208  sha256 2d0d6ee06a3022632e6ed7c8f6bcddb0995c9ab813f28707f64d45cb6c0d46a7
+run05_224  sha256 d9df7a46655204b052b0615bd12981574c1136375b1add8a058dc9ca93f0aa95
+run05_240  sha256 d9b2dd368efd6d52a94558b2c569bde258f63c2503ca70089b1f2572f828b87b
+run05_256  sha256 b5f83458844870806ceec6e73b3cc2ef1565fc2a6e7e8b22f55754468a7eb592
+run05_272  sha256 ab64c3d9ec80395ebc1441818e1bf2b9241c68090f319208e84bdae9a234c72a
+run05_288  sha256 9f556426c049e0a344603ba444acc799176fc57078dccce8251d9fbf7a956d51
+run05_304  sha256 c7c8788137976ac4d6ffa85598db1d2b91c4e9ee9b6086e79233b51936519a83
+run05_320  sha256 18c1b6c9051d28585ece28a700954acd15f171a2f3de8f2332358712d92a3a3d
+run05_336  sha256 514310abad6b3cb671c611a174170bb5f01585a640ddfee5ceee726cb53b0a62
+run05_352  sha256 811328e612adfecd378fedfc8e8537b7c3da460fe5132ff3f6a362bc89fe76c6
+run05_368  sha256 681383ed160cb66225b749d4d43267c6698c3a3c5744d6a13fbfe1b5a06374af
+run05_384  sha256 21d6815be04cfc6a30bc5c212d18a5481fca5d4d7beb633c2b90d77af5d2c7fa
+run05_400  sha256 bd8f430cafa15919f78ff73eea34d67e7a196afbff07b0f335e8d3d8827771e2
+run05_416  sha256 2c9e3bc2f34ade6ca04552db4dc066d29d1e3c32a32d585be2de99611fb3c2c1
+run05_432  sha256 283031f877280ae3b24b9a0af9e5b6a74cb3d19f3f7bfa6d51fdc71895ebec37
+run05_448  sha256 9bf119771390b59ed00608508fa40a47864c02d8efc0173b3880ee3efb1c1962
+run05_464  sha256 0af4eb6e9f09012f6ffe9b74b53e82730d0742d69d53b35b8b9f81f2bc0b1d62
+run05_480  sha256 104db9d0107ecf1a1f95137bef8418a95c23e0bd3e119508c2954f5cba2772b8
+run05_496  sha256 a6bdb8d74bf8d3fd01e6fa6d5231890dbe0dc2c3d868d2a6cbb5d19949924787
+run06_000  sha256 a2753adad26c19913c7517a593b3036c04a7d3379d5725f1c85a23b601fa9db3
+run06_016  sha256 a585d8cccc4cc696624773e26e07dd516c72c6beca3524e5b8eb9f71484b3e4e
+run06_032  sha256 fb283d17186f6816019f4f28445b2e4155c763aef01cfc1d4d8f6d40fe971c24
+   75 of 888 pieces, 0 min
+run06_048  sha256 281f9953be4a264889f21b02072c17d8f468e3abde665c926954c3b077ed931c
+run06_064  sha256 97b3b927e2122e6284ab9063561ed1c97086cecf81ec5b9a77f5f648548acd13
+run06_080  sha256 ba9b078470fc19bc36e10bcd43f788a6e32dcc0703528e71451822d2dab22319
+run06_096  sha256 b27937fd2bf4638cdaf1454621820033e2c0240ae998945889bec8e64bcc6839
+run06_112  sha256 703ed1da631dd8b2e00712f0c3a3f6c4fcb387648aaf3a9373e9be9236f54db6
+run06_128  sha256 fc0ff22c7db90c658fcef63f889a0a55e58d49ce8befcb7e268263fc626248ab
+run06_144  sha256 c70d388f5a9a805ba2b80967c6f907a2600e0f855eb95568f62432fce4aa46c5
+run06_160  sha256 0a94fc86d0ad0a442074bb387c9e27b573e1ea295de04518058fd0354fbed15f
+run06_176  sha256 ff69b25bee5d41ba3813e2cc4411449944274f14b302d85a68657745cbb8d18b
+run06_192  sha256 ddf524b9f5457bafde65a9115fb211c634aaae09d6292a3dc9faf57ada3407d3
+run06_208  sha256 8a944453da4a10245956c01867069b46c71ad8039dcd564822d941a0d7533eac
+run06_224  sha256 8ec420e320b2602dcacc3b1cf7ddb73b153b8cc89467c977126c9e34a41551bd
+run06_240  sha256 eaf2358bbe551c41100058f0e64a4c1b5cf62bf765fc3195ac7a48f3240afb71
+run06_256  sha256 2b71cfe4c453fa134e016bd477c95e8316369f953980b77917e2890e599a89e2
+run06_272  sha256 ffe48ee7520bfccb53857eff0bbc2ac8aa9c502614a9ad51fe73e9989156f4cf
+run06_288  sha256 0f7cb718560e12df389f2c72008651e4e4f84185236772b934bd16757592dfb5
+run06_304  sha256 d42e6013545dddd4d764a3d47d10a777336f4a46ddab88682519c34cb56638a5
+run06_320  sha256 87f1b1d278de954524ca185dfa07ee8664baba2875aa45e510b2096ba7e9437a
+run06_336  sha256 681f42f2172b75523d6ac74a71602e3350314a0fb9987fc6736142020e816646
+run06_352  sha256 c22a5f23e4866dc0417544dbad5e860c1f785a56b7c0df42e68d9ea61e6b7bf9
+run06_368  sha256 9c1f562ac439b238f7c3732eb937789109428e2d3c5221b2852b3cd7d1967afa
+run06_384  sha256 0c6d991c3d6df7f5bf827f389badb94ed3250693d174b9f96f4a82dc1612c823
+run06_400  sha256 7131dc783d5a3c77bf0aa0674ff44e9930105c6b2ceadf78c8e0cd5e5b7050b5
+run06_416  sha256 aefdf04931843f30c0771d58f66610fbbf64b70a9b4055a07cf7195cf3872f7f
+run06_432  sha256 11e6dfb22b791eed758b6776c9adda1b1b6e42bb7a61a78aaf6e2d3e5a73dc4b
+   100 of 888 pieces, 1 min
+run06_448  sha256 906fe90a8e259c36a8d1d6e85231abde5d3af0247db3598aa03e13453625d63e
+run06_464  sha256 e5f38176ce3223d556d6c78ae13a640e4281feaafeeb225f922e6cd291f2eaf8
+run06_480  sha256 62157fb188c93ff8308aeb83618c4e9fe7ab86f02abb5578d1e230c5801679af
+run06_496  sha256 b3272f87600314d1520d3b76759775ea7140d02d3afcf7c57464dce2208f7557
+run07_000  sha256 c13147a0a5b60a3824980c37f1917f295b4b25fade3fff1701f835f8f8630dab
+run07_016  sha256 971c09af965296d1530682de5cac4d3dcefe77dd88e20da25cbcf23c05cb32d8
+run07_032  sha256 5736a5b6da6c86759ffbdba16b1db6439fdf1b45d77539cda321ffdc60c5b112
+run07_048  sha256 c0daec1cbbe3f130b8eb02e4c76e1b3cd8ceb776f991e16df7319db8c1b6a504
+run07_064  sha256 c81e401a6b27e852afe82575a4b111a325f032f6a7bbe32db02cbfbd73fdc790
+run07_080  sha256 f43571c2ad046666a5158c91ce9fc4bcd331148b5b063d1bee31a26e4fbc39ab
+run07_096  sha256 f4eaefeec27097de4699a4076ba57c9ef28c9595de7b5b2a7e75957354818c8c
+run07_112  sha256 8c0df236a7cb33cee8579913e25d9ba05145bf7ee00883732a40b11ce18e26b4
+run07_128  sha256 cdb8415b5230bdc421513f33c2821f42b71d868a2cc5d10f0d813fe33acf1a2e
+run07_144  sha256 80e04e52cd7e66cb8c189338ce4f53a1f169ab5f4e77956ead9cd636a3917ed1
+run07_160  sha256 3b92591e4fa3f1a8d038e22deae4c7769b95d5b9158322af280c0f97c49266ff
+run07_176  sha256 a5279d09c341ca22795704b7399cea74db90f9db5c4cbf604faed2f454777021
+run07_192  sha256 8a8b162192b1b0587f08d9e23c99941c7902e00d8342df3c32497fab4cf872d6
+run07_208  sha256 27c71601a4b8aabd50a17b81b001f1a95603df2422e71d2e6609f9b398abbbef
+run07_224  sha256 29287cf140e3181941c545936c61d7091b0f34a58666aab0c76d8dda0c0b1e1b
+run07_240  sha256 1946027650798ee78467de734ddf19b1bcf4b1fe4b0fc2507e5c563dc7778f3c
+run07_256  sha256 cdb5d9c9d2bce633258c0f856f3728cad3075a4c66e8e308a543d38d7dcb410f
+run07_272  sha256 6447d5aeffcb403a5b0468a8bfa94fd4fb7c42a4c521a9f0f0da028c26e2b9bf
+run07_288  sha256 c1dd7cc7a788711d6320aa7b48f7b95e89250a87c0bcf5280b13ed775356dffb
+run07_304  sha256 ff0626566cabe81da65b1a5c130ad9f12606da69aa76ad07de61a98d5750caee
+run07_320  sha256 0a84c0630d6df77e6e28be3e5805f80728005cf14b89ad379f7153b56b6420e6
+   125 of 888 pieces, 1 min
+run07_336  sha256 6e3d936b29f78112867b5a870e3b49dab6ba43f3de21a76cf8da50db1f5b31fb
+run07_352  sha256 998932e4d1c43115b8248abba2f0e3dcf3d6b085b38610aef6432ef2d8540892
+run07_368  sha256 85f9e07f86e757397baec8b5574ded0b4074c1ac51d17ebfc85f2a035c8da1a8
+run07_384  sha256 43d43c16c47c6850c6004382c1ba2180a7521e062d6e93ace4ac61b43a955942
+run07_400  sha256 4086120182459322ee53c6efc3c63ccdb42f0a95de7f88132f94368150c4fefb
+run07_416  sha256 8a7dc3972c0c0392f48e99d3ec33bcf78d7a0c8408f6eba8aa438b9225b5a65e
+run07_432  sha256 af80a4041fe3b6e7e3b72f34ef60569dcc13a48b6904c9ae55eeaa7762189a25
+run07_448  sha256 3e58bac06db41b6f73110ca1ac59fa2951fcf25c2a9fc715216d605437062c54
+run07_464  sha256 6d1e35d66f091968f5a39cd2083c168a8766f1f98162585d1fbfcbd05f0e86f3
+run07_480  sha256 9d5f826173cfd384f5bf575b4fa89714e3c2677c900dd2206dec43983a633fa6
+run07_496  sha256 97125a7c18268297762f9b9608da573f8118e42aef6caa9a1c363ddd04ab4234
+run08_000  sha256 c1d74a161a2c65914d37b8bd894b21e42bd59518181b30224f016fcb2298d9a4
+run08_016  sha256 a23ff81b1cd25d5194788aa2ff38046147ce9ad53c71e6b1f4d9ed43d45670db
+run08_032  sha256 66234f68983919818bd87934f5ba2bfd54e9c591b655b9e8a4bc372986c0d92a
+run08_048  sha256 7dfe729ff62b26b62055cf9d3c9090163ee608fabc3ccff8fae771f682982b3f
+run08_064  sha256 debebc9db608c1ea4d279cc714edc9d9717b966e681595b2cd1015a18f07bdbe
+run08_080  sha256 4a31e94ab898479d7881a4ac34ec5318b4990ec24c6834c886a7e920e66596a6
+run08_096  sha256 21d1f6f254616f6dad8bff4e3265ae25150db27ca9473b1a545d43a88d38e411
+run08_112  sha256 964415d6494e87245def61c65d31eec2b1ffab759aaaf7f6e40690ad9edff61c
+run08_128  sha256 16f26d76b2a19e8264ef27af12be74582fcaf9114273d91b8abca34149c67543
+run08_144  sha256 3113b57cdd8ee1f8ece32796a9778e6632fb1f6e9b46dbe1b197e4831420e940
+run08_160  sha256 2b7947b214b31a31b3aad274ab256dcf642c97fe1218f6b70112297e4e961663
+run08_176  sha256 d53f774ebfecfa3c35c92bd1bc3684602e70cc71f13333b56ad5e09f8e3ca667
+run08_192  sha256 e3922b7ce2a8b169d6b668ae016a68e565c7d4c7157d847f24beda15508aeedf
+run08_208  sha256 ae054ebf123c3dc6218c608a6fb250f537a6eeffe42a947f6c4ff7ba3b44867f
+   150 of 888 pieces, 1 min
+run08_224  sha256 9de29e453665bfa4e9e1e0d9ee4708e4217a00cc1987acd2849cf937995c9dca
+run08_240  sha256 19fbc24886992463df9ddf847c0d82bb6976a2cc612f91eb0c45fa2ebc4d5bb5
+run08_256  sha256 79ac3e560ab8b1b30f706d764c0b3ca3090f76e2a8c707fcb0ed9d46ca1c0908
+run08_272  sha256 da2c6b1cbe5b8cea61928340e7b4760dc5ff58b83673464b99de73298a48c192
+run08_288  sha256 981e8d160bc633f00323c332b80f0a9ef28239ad931f7e0b2f2009e934dae257
+run08_304  sha256 3f53a8cb4754d428c9384f36ef7b06832b54c5c1782169cc784cd7760145f648
+run08_320  sha256 9d15f266d9a9e5a5bc63ceb3b1c21ae971c3f73e2b35213de7a74f0bfd7461e0
+run08_336  sha256 2cd4f0a9f826bbb46c307e315bd4d2bfb6288622eee5fa740ec02a20187de7b4
+run08_352  sha256 64de425f31d6d748c6b77c7aade44985aca9dedd9c927524142a8e61d94cf7d1
+run08_368  sha256 b16b46c985093c4a60dbad6c7ca384689ef5156a87915d5c6c83cefddffe0e1c
+run08_384  sha256 9e8c99821806a54dc43a40bb366cb3cd25e5ff23287173ed5d0d597be7eb8eb0
+run08_400  sha256 09dc7b6762b5ae253e86eac7ed377befa8f75ce5fe601cd90c3fdb70353f6d76
+run08_416  sha256 49c35498e420770ba423f474eaba8678560ce19d5ab3aa2a2d92df918616d162
+run08_432  sha256 85f3451af418abe49fa2941ece59609137b3964235504737e55b50b8bc00313d
+run08_448  sha256 195d3464f1cb49ecb4a302b6921aef0b552fc1e8bcc4f39986ba58f2801c3a62
+run08_464  sha256 2740040c663c5c48147834457967b38207d8f3d3f76c44ea5dead44d7335e2a0
+run08_480  sha256 8dca78fa23d40956881734bc7e95eccc2162da4d1c30690ff5bf49d5f1373a68
+run08_496  sha256 fc2e1974b6cbd51522cdd2f859970836dd9d3e3442a9e86c266ea725eec84953
+run09_000  sha256 862e4e2e27100633ded0a00ae773b5f4651d4f8922f4c20dc1082f3cda61abba
+run09_016  sha256 a669d4621107520da538d4060741361ff44c7ed7a3f410f7a91c68e94dfd42bc
+run09_032  sha256 671318e36f29e2757f3bba66807e783b1abf1e5f44a345af86db9bd0bfff09e5
+run09_048  sha256 5adad1f560ca5297fa86faeeba54c495a7d707af038209bb1adb8f8aa80d6f46
+run09_064  sha256 6f1b487a78e1dcae0f62fd043402ccdb6bf551cdb32376013db3bff99d63fae1
+run09_080  sha256 a43c38de70b4a1b0843c7833452f5c087396923ce0451aa9085e5107fa25292c
+run09_096  sha256 2686345b76797c387cf15c1d3f75c752f56cd470c9a4cf9a0943d1f32a87f5a0
+   175 of 888 pieces, 1 min
+run09_112  sha256 ad2807067b5593eea979faa6bf8c9ef48a7fcd2fd6dda319088edbca69874375
+run09_128  sha256 06ccef62fde3a6ab7fc86975ad9d8e68138191f0d95326f9bedcbbc56730b61b
+run09_144  sha256 c333b30b18565659b72068a3068caed7e9d09b527d7c052c6c05e8768faa50fd
+run09_160  sha256 22b9e740cd6f7bdeaec676007badfe37ea0ce2ee9e595e02e16d66b8bf9d086f
+run09_176  sha256 aecbf9422ff40f88eafe499bb883815b65706b9ff1079efe86e32345f626a7ac
+run09_192  sha256 7b5d669d8b79260d571e79132f04c75971dc85f62bcd2779abc5cc542380c2b9
+run09_208  sha256 5589c210c3af820034254221d8f40a69907fe0357f77ef986a684cf0c71d4562
+run09_224  sha256 9c8605515da03ee9e64689778538e152dd5c4c64765e9d9df23bad962a9ddce8
+run09_240  sha256 ea92088888f876d5dfd99e72c76bc3a798b53f6b098bf63fb5d746315f580082
+run09_256  sha256 809b029b4b8b3bdb887966e6af9f3de4e0184108c34c456f6b868515b75468c9
+run09_272  sha256 a00514f7f6fabea2e7d3394f194e884ea34a2a8b37e4dd43c981ba64378a5c5d
+run09_288  sha256 3f85a6987b945c314c6cb4571e125090a69e3cd71b48a9b23a5dae79317d3c96
+run09_304  sha256 b5ce30785ec72d5f0d7ee906240fac458b726309b0a2a7b6d56eb2b4065d7c78
+run09_320  sha256 5006a3796eb8e1d43fa98075521528002d3c2fc68bb55fdd37a183148fdc317d
+run09_336  sha256 6ff827e35e48bbd8ac86b100857f11938b6ab016cf4efddfc3020d50675f9e6c
+run09_352  sha256 3a571f2c9f0f22131807ad5e0c444c701956f6844c263859b128696ff2be23d4
+run09_368  sha256 3480b951c69e5b00e53e4a14c47b93978fc1d4127e483da7437812a4832ecc53
+run09_384  sha256 51f72530d26fd4be01c727b33e4cdbb61fff9f991978ae6cf83a2bfd1b7bdf7e
+run09_400  sha256 da1ae9ac2b3f540b3ac9b80efa752514d647f45229812522b8f4ab5b1dfc92e7
+run09_416  sha256 ef6e1be26454ab231e30cf28278ad87d0bbfd7b69344b03cbd7245ef26dd7b98
+run09_432  sha256 775bf8777670136c3116f7c260cca4451ebb9c44746ecd079f9b3fe8ecfa2abf
+run09_448  sha256 58d4fb194a8e907fab3951c8162725f41aa658deb7eb04c78959520245c975b1
+run09_464  sha256 bfe18468271f3a95d03adeb5ea364b26306d084b4438b72054b355ad04350f12
+run09_480  sha256 d46664acc6f499d28f8d5e8a38b878434f00dfe9f7eafc74d9d60a4a6c73dfb9
+run09_496  sha256 fee38d4fb00dba151301fee5a46ecf3675265a1e6727b80d1811400a2831812e
+   200 of 888 pieces, 1 min
+run10_000  sha256 039056d989b78f4e3eb830461bada556b7298ccd1d043734aba77ae413165bdb
+run10_016  sha256 e12f84a4c3e479285cdbdcfadadbbbaf67dd426b01169e7d2ab3e13a100b05fc
+run10_032  sha256 33f20a3e3f478e72f747c40e37d3900121f90bc5296d790925f702c4ac90bb04
+run10_048  sha256 295045ad1d6f8c37b2462cc1cdbb0555502c809c955eab4aa4a2765b267f9c34
+run10_064  sha256 0de88084d351e39bf3675ba64057ff27d3de8c6beace355e223eea8aa10ba07a
+run10_080  sha256 31b3873b41e063321d87d6c7c9ea4bce82b6087d34ed4ec9c0124fa99bc4d027
+run10_096  sha256 2b35c779e75ee8e9ea62bf2b3a289cd8db0cf54d646fd43da30b030e14720292
+run10_112  sha256 8a61961f8696ee28a330c598fd285ad201121b68d41647d84d5d4ab126b8d6b2
+run10_128  sha256 77ef99871c32dcc066e2e91482991d9dab78a32f6c578220219de074d0a6e1f4
+run10_144  sha256 c293364cc6b46274835edf3833d7e8d9fb43dcc9ece3854e744853b30d4c6c72
+run10_160  sha256 30ad4f7a16e78763779667a8b6f4880e05c0aaf6491ed5c3b19e0b94dc2d32d4
+run10_176  sha256 af0d54a75c9d5c5a895ff0dc3b760f748a91b2c7d00a4086218f47c56ed5d737
+run10_192  sha256 f5621c87cc4b3e2ab790e9bd25a31e0a070406226bc6ee600c60f53c8c8519a7
+run10_208  sha256 635380c18621d194b2f13b13ecfde091e706a0e5f5888b98172da5d3184883c6
+run10_224  sha256 415691b7aa33ebb43658f6e3312a7ae10936dcd13e9bdf6e37fc8a6b25589313
+run10_240  sha256 0eb72dfb24476027290f3fc9e0121f937806b9f0bfe0afa5646ec7f72c9392ac
+run10_256  sha256 d35e46cb7578d0fa158baaeecfbedfb35c3d54de417654ed3b7766991ffefb4d
+run10_272  sha256 30df7b6adb097269f26ae0bae38e85ebda940643a11f743f619c80f8366ec5ca
+run10_288  sha256 d9fc5af43926da90b26ab0f9c22b08a92720a3df117c4c89defc9628c9b4c03d
+run10_304  sha256 a8e86171c6d84dd83a570a6bc1e5f45cf3808cae91e2434604743587e2188fa6
+run10_320  sha256 4847d5462c24bc3c0f314a2598f2778fa2bea39024b05d060d48d9461406725e
+run10_336  sha256 f2ca753b1736c049997cb3c19cc51ce6fe6cba335a550931d0c538863e06afbd
+run10_352  sha256 432e40c9d4e6309b2464a879e9d99a8b89db73e3d3c8cf5d1a227b412367a9eb
+run10_368  sha256 c9c6255028d53523087400724d8e181e9ee596cbc4b799be620776efbb327f61
+run10_384  sha256 d35512898a7e1f2bdf9a0fe1f85886861b6667d05f6b8dfe7be3dc83c9ff6a24
+   225 of 888 pieces, 1 min
+run10_400  sha256 55ac8c5e3bcff4dbbd1aed8d5ebdf5270d6d5379d4c70655ab244091d460d17f
+run10_416  sha256 9098ba55a4c4727edea93b80e604315db4e7727ec67177c4aa39917cc31933c4
+run10_432  sha256 e1e176fb581f0ffa0c9a62534da80a2d8a89d31288b9436f285151a00b0aaa02
+run10_448  sha256 82ba4e8515ec122d3992bdd216a115c9adcd091792a2da45c1bd397a4c147171
+run10_464  sha256 ae54017cfd7ed76c6131a38f5fb8cd13c908d154149947aed57c094e21b30608
+run10_480  sha256 a3d0f0e6b21eaa250c72747f0b9ed22b21331bac57aec26a3a10aa570dacb90b
+run10_496  sha256 7154e94c08ac97353c1529d3df0c674c36a97b435c74c6147a170721bd66c2c0
+run11_000  sha256 58a12323099c1abcd9b5714c5aad42aa92d16551f898df5ba02bfd8acea141b8
+run11_016  sha256 c0309760457d62860f54f87fac611ac6b12b7b59446d31b9443c7ab40ccca16a
+run11_032  sha256 5e128228674cd549daff4ed9c22ef123e86b087796f50d7b7a2fd91053823cd6
+run11_048  sha256 ec8f8829133fee6d2f22748d57c8c4f4bd8aa345edaeae92951858e067cb6fd7
+run11_064  sha256 7ff3675a3fbb172b390bc992b36608fa3e8b74cac61928f0f8ab850b2844bb0a
+run11_080  sha256 71d9e705c9c1a670a9594d47dd9a15d17e1fc3c9e974e9d158aaaf9f4c1cba99
+run11_096  sha256 96d3705f89d8fd4be684d1521d29d0386f4ce8ec755a2bee5bbaed00b660a3d7
+run11_112  sha256 6ca9221ffcfc52628b36bcbfa185e19c048002468f751e2fbc4b161f97f6bf55
+run11_128  sha256 a2709e2f21cb0f3322ac5f374484f2ce3461e76b8ae4c8848da74d87ad2882d2
+run11_144  sha256 e3a6214bcb8b9ba9e2165337463df06cb423e674bdd1fead9cdf94336fea16a2
+run11_160  sha256 cf4426c4ea59120d0d4e190d6fd6aa2e3de0d23eb6987372f31b12e935fee02e
+run11_176  sha256 8b122983ad549d42eb547c4437014b1be66df5a9d0fc1115a1a639c126166bf7
+run11_192  sha256 ddb2f1986fd4af652bdbcef9e5f0b7c8b520325eff002acb9771614b5f5543f6
+run11_208  sha256 c6cd81bf8e8cf5b759d0a95f8b63c58120914e4eb0dca32a3c56a61005fe822a
+run11_224  sha256 db9b9653ac7eed9ca1f30f08a593af5ae1cc484d012b0c484a4380f0342e83ba
+run11_240  sha256 3c1b1bd555e14c84b3d0d9a02ed0542734397a250c0e3fd1f894c430f8ad543c
+run11_256  sha256 150df1a1deec64bc237eb527e2867c68c03580a0505c01261ffe815ca2d8e54d
+run11_272  sha256 604f79fc68ac38ea04443a33cb1987a09480111fc9d85ef54943f44a50809a8d
+   250 of 888 pieces, 2 min
+run11_288  sha256 e435e5672013fd2fd16510dba382b1788712b81bce614710376a81d30351afec
+run11_304  sha256 d1cb30eb750cb1ea24acbb9b70c9975c375fe2658288d5306dfc4fc200844c10
+run11_320  sha256 ee5a12240a4c09aa1d7bb1ff648ec1952ea60ed9f0367a8797576a09793c5309
+run11_336  sha256 9f7ddc765477bd7053fb5783fccae19891567e7928ef033754ebb6ce93ab6e1e
+run11_352  sha256 73a5c4295d3cb02aae85b033b5d97ab56a308dc9ab09cc145093ccb3ba94e88a
+run11_368  sha256 6ff578f98ea6073481ee73e5b2845a148983153b7306b93d14efd6e896d1a8e1
+run11_384  sha256 0031689103bd9214cf47e2528973ffd71ab26a15a167fd0c4bed153e98b996bc
+run11_400  sha256 5aabcafb723a178c2be88606835626164cd811cdaf47a200ebd66e7b224aed93
+run11_416  sha256 69fef5ff27fa5606d5d70044bba817a5e992c63989a88e4b9390e2e577d2d568
+run11_432  sha256 b2034122f732a9d719153125942d1281956a6c9a9c2d553b13f2a37a0917ea8a
+run11_448  sha256 8c02f2032cc51c06e64c56a7892d0146f7b9205b7307937d1fe4cbbc2cfa3566
+run11_464  sha256 3653f43c31c554163e55fa30dcee2c5492966dc06f8a076a0f87d865e107df52
+run11_480  sha256 1ccc2afed45a19926f3901432fb91229ebb99fa22a702ac179e70ad6ea5ae1a4
+run11_496  sha256 00f1186924d60ffb8dd3b803cf5d084eed01e9da0b97128e55bb6c1e092d7cff
+run12_000  sha256 4391889fef363cd0d0c701973ecbbe7cacef37a9fc2b0c78804209fa6232be57
+run12_016  sha256 b431a9aa98f5bb16490191dbbffe3417d43761c4780ae26756d317181c40ae93
+run12_032  sha256 ba63014f0864f05e29aa75f2128a82e56ce3f2166714e4ca52eab4266b896ac1
+run12_048  sha256 753d34d8d20975c2f8d8cb3e6601b903f02a3ef1eb26a8d581c0252ff99e3009
+run12_064  sha256 a44c6559380195ca9cbaac963eebc2328a0fd9b42e149847224baaf84ba86948
+run12_080  sha256 a5ab32d0b79484dc470c84c53c13127372c58165522d596fbc25dcbbb23b966c
+run12_096  sha256 9c5f08f77ed95fc1c06e39d37ea8c08dba6276932bfcbda96144d33b537d863e
+run12_112  sha256 06bcd641143a45c1e43b3499dd903f9da693463ac6ee0d1e88e5348b9322cb75
+run12_128  sha256 601aa50c989bc495c7ae8087ad8fb8aa3ff3bf93add6f0262fa80b4aa1f6bdfc
+run12_144  sha256 a19f45528463cdd2dfaefccd5a14727b8e32a9c1c93a37f2e5406dd3f02d4dc4
+run12_160  sha256 8aa9dbba82d092ec1ff9541632da3d4a79739c04524dd216b920355d0afa951d
+   275 of 888 pieces, 2 min
+run12_176  sha256 37baafa99e1cb9f5d8f7db44a63dfc855c9ddee2b048c94c8691d3938c90c7fd
+run12_192  sha256 14c8e55231f58a32d72d6a0be9ff664645e847993491f1050f32d1fab3ea43bc
+run12_208  sha256 7ad525d63347335e024921dd5de656a4bb847df8f8cce33e4bcae8c526061709
+run12_224  sha256 cda6f21fc4a4d356d3e0a9fddb39d6d03d11dc643007f1907ddeee65d42789b2
+run12_240  sha256 fb8547ec293cb3be80d04dac873acf1295fbad9510541df4ad6c28ca7847e693
+run12_256  sha256 9d1c1903f3a32c3bba83e5deeda7826c4b67c3830d4f27cca7c6d41dde99e334
+run12_272  sha256 a67591b7af55ae2274e822c614f16d672ed8e9720b27dbf9fbac6fa4284c8d08
+run12_288  sha256 0e7c09918a429c42c9202132d781c019bd753c6eee4c73f4377ad27955694dd1
+run12_304  sha256 6ec674944e91b454aca50da6323d0309d3e456ff4b7698ca7a44eaa4a9dd810d
+run12_320  sha256 222028c0fc47de009617e7d043cdba6d50bc642dd36833a4268554bfde6b151e
+run12_336  sha256 5d6de9e724e75063812399090a84c727c36f4c33135232114fb7801ca3562c60
+run12_352  sha256 6ecf91b8d3fcc848fc6a08ac241b9d3633994539d67ed48e0b932e694cf39297
+run12_368  sha256 0edecc693a90ba0bec3dab15ad779e407c6c0e827b7cfe05874a7d91e871ab9f
+run12_384  sha256 3d8bfbf18b3f53f7277c9cbe5f5b1cfcc0d6bcecd1f60834164f9a79be59d1c6
+run12_400  sha256 e5a2fcffba9da55a239a1763334b8a715e60983239650bd0358f32417980b3bf
+run12_416  sha256 f4d0acd265a8f79458c54e524a3b4e265350a6da0b7f3bcf0813e1212b485334
+run12_432  sha256 613ac5aa42127fbf42a9fd554e6f66250ee50f06b768206fa8623feaa7e3a758
+run12_448  sha256 689fabea488773d7337007062201270328ddef1ab313814dc0c0d55e395d8954
+run12_464  sha256 b61f6771846ef32111dd3ffd359901ba41b4126189b05274778f3c67e777b3f6
+run12_480  sha256 e1c3feaf1a5c1b1eb00e68b1e2a56254d06a6974137957fed1dd9d791edaab07
+run12_496  sha256 eb54322efcda0704cc40433fc49422a040e57ba6f1c0a7f2bd30eb6e0f06a98b
+run13_000  sha256 15bec3b562f87face1cff8bcd8f9f3fb90bdc11369d7ed1c3471884334b4df5e
+run13_016  sha256 5874b0a683bb1e169cde7794d7c7b2c18a47553798b7a68180ea38306f77561c
+run13_032  sha256 27c0454174940186e2c2a431e774d94d4ce6a4f12dff0cf43e9e46661065b583
+run13_048  sha256 2b1cdd9c674feb19199178ef66251995bd2fbe321fbb2ee641ca92f8ad712433
+   300 of 888 pieces, 2 min
+run13_064  sha256 d894bea87261aa5d82eb17abc1ef5200e809c65aae52aceb54bc22a999b9a13b
+run13_080  sha256 4bc895877ac7349c78cd8fa263dba92303dfd480c1efd8f6538841f5aee764e0
+run13_096  sha256 f9b6aa1e511f67bcfd540a57ffd500d91172793721914f16119bc17d4017fa5d
+run13_112  sha256 214dd994dd3aa55b152b8afae2091f44226574041c631a186331c052f4e5a803
+run13_128  sha256 60667a038d2d9a640bcf023b6eea5b8b0b534fb57ab3b30cb4913b62b0612dd1
+run13_144  sha256 b8efd49aea37c2fd49125d592077316543bf7bbcd217ccef26c89c13404bb593
+run13_160  sha256 8f3ec60bb16bc7265aa1830287e5f8b1b663e84d88623094343028f30764ab53
+run13_176  sha256 853d1c34bd3928a8866e6d11f46505d238746882ca2be9a122dcc8757f50cbae
+run13_192  sha256 30b516a2ac0680c0e594d1fe1f0b9406772183e4efb9a2b8a42eb6d28cf60d4a
+run13_208  sha256 b8a13f129ae32c0f4c5ba3e14831f72f6661788f72363e98d528ee5f158ca829
+run13_224  sha256 d3ca691ac2fa0c9bd6766d73fbe5c7d20226a6164c0f4578603892971a23cdca
+run13_240  sha256 da1e78dfdec1e938f446e5ac8dc356c32ac08b661772cc70c84e4edd6ab895e4
+run14_000  sha256 06fa6ba698f0f62e338a6052afff649e5f6a6a8674d0c32707d2cd1e00f098ee
+run14_016  sha256 fbef93ef4df1138b2fa048ac796d8bd76fd273f12b58b20bd573a74b6499ee3a
+run14_032  sha256 559f8a730b52fd50a873990b007176be3b853787deaf5dd7b0018d43ebc7c9eb
+run14_048  sha256 1be790eecdf9d1315bdc861bc4812dbf78fd2dbd4edb58a027efe3a4d41cddcc
+run14_064  sha256 663275ec070ea6e9be02e91983886097f42a787ef0b4721d79e9518f85edc239
+run14_080  sha256 d7adf9bead808f3c6621ec24a2ec0bd7731c232bc409103891a80a37629282d9
+run14_096  sha256 0d6a328d82116921520b6e06833cf4b65e958bcea542c637520d3a53467c0c43
+run14_112  sha256 eb3049c4516810ea0b3a8c3bae9ae4520ce7d2a5ee8b6d50e3180f094564ed45
+run15_000  sha256 14adc1e197ff820b6cc87edbd8023930f2228949c1985f4277a7543175e819e7
+run15_016  sha256 de55165072ca025e7faad2b692c19ea0a20cde8f4a6c65ef8fa56722a571e4cd
+run15_032  sha256 e29b442b8c8060bb23a70f8fb79ed3b9c584af1ed312b96a10b12975248b7ef9
+run15_048  sha256 08ce6bb9f116d4808c6760678cc1a3b87b703861f12842abe5ee861b17fbe104
+run15_064  sha256 1588fb891609a88e1d7d6c31b113eca5798f0f25a9168c225fd1c2d454e12d3c
+   325 of 888 pieces, 2 min
+run15_080  sha256 5937b1652528a7440dad6b8d0b3ce79f2499b576e3a62061bad0378ee6cf59cf
+run15_096  sha256 92faa2a6274590696df27a2c37bdc11004fb77a4566fbf5547096a3cfc966817
+run15_112  sha256 2c8f936a360ffd4881f899c283d4b9c1decb08113073b4e28261c84638fbcc10
+run16_000  sha256 b7d01be37337a63c516da6f10fb1f843d73b4824bac460f57f42935ffc446d86
+run16_016  sha256 0f12902deaeac4619623cf4b7bbc771bda278cec92b1dcb701933e279f99098a
+run16_032  sha256 d96530afe9d7fdd0c7c6c6703377e03458c4d5f9ff827859bf074df257dbed14
+run16_048  sha256 56c99105d2a84fe04c0f7e363cee5b343a7a726531d650cb9766a1c9929c903a
+run16_064  sha256 a9ee1ef06377cd6b3b422f3d96da236bc51ef4fbf23ec7e6fd3c368927ab745e
+run16_080  sha256 23854a8271b2a04c4adacbbec9b719ffc8393df751d452a7f42b499886a3fca9
+run16_096  sha256 61958689d2c76703918733c6414f9f1cb275c3aa46cbb57f956e8b1c4e21b91e
+run16_112  sha256 c91d64020f3fbbbae8b1d84c1a9c59eb44c9db4077ce5688261ad7c36752cb87
+run17_000  sha256 9cd5d770a8601ddc102934311d49b2a8b789e1fa5180990a986ececbbd3fe942
+run17_016  sha256 462291d243ac33b882e86841bb19fc0f91c585899c7f272fdb9b7f152d44ed4f
+run17_032  sha256 a1202c434ef91de1288e13ce8119c56757448e88356daa51d8f601a3aaad1130
+run17_048  sha256 a7f7d5496d3887ec5a0b2561fe967879b1b30c24d6b62e8b612483d5b38535e0
+run17_064  sha256 22536e3cbc5eaf36e2af6e10c7a35151579c73c70188b17259b03875cd9d1eb0
+run17_080  sha256 87135508163de3f64101dc50f9f5ee108c483fe5bbd482decbd8e0d35f015ddc
+run17_096  sha256 c63294f1a52da0e67b72800ef7bce01593d9536b9252cd1f7bc1586dd0394417
+run17_112  sha256 c1b9d7593399b1f4066e78ee32e896bb5b40bb27e6cc972dcb9b50fbc65200f1
+run17_128  sha256 9added165257f58c3cf107836ecda1a3a2fc9c75e071086dca6c3c8cb78c91ed
+run17_144  sha256 7aafa33d562fd311e741d91e08c7a49f60ac027b429ba4362489b2794cfefe08
+run17_160  sha256 08b2af2621165af411edd337ba2c2ed6bbb09aea4ceb34b5822781c0837fe034
+run17_176  sha256 6abb37bf9027f844bac5e4d42eaa07c2d09002762eb0d91105b2b31d6dab6ff0
+run17_192  sha256 b57a2e0118f260346cbf48a235006b0bda833fd6b93e86e95402cf85bd040e68
+run17_208  sha256 13e28e7893f145d05994dc14f245478f2051ca018a37cb49d9d02b87d3be50a1
+   350 of 888 pieces, 3 min
+run17_224  sha256 ef90e0eef2e7ae9867a600f11fd01f82fb460c5b1d35617282ce477589c8ed76
+run17_240  sha256 e330a54b409cd26c6d723b64f8750ac893e63ec90c16c55151a6f82a05cbcf33
+run18_000  sha256 613e68e3a1aa68af855555639a1dd41a1a12f12407d00b8282af9256029b64ad
+run18_016  sha256 4322898e87f746abfe13867c4000d613e46d80b563ec115458a8f26d50113429
+run18_032  sha256 a4553dc52bcb183a30f6545b189a070589590905a42dfd11caf372fedfe21416
+run18_048  sha256 9dca3eea2ecb9d483d8c74764895e7e1afe8b90d416dcdc2f5212dba698266cb
+run18_064  sha256 4b66edfe15e1c661869d78d41b7dfbfd9014aefd42c8bfb7c870f8857078aa00
+run18_080  sha256 9c9a21ab9a54a1552405bc193b2d27e7c76155806ccb4670c7c972ab7fcd2f60
+run18_096  sha256 80af5d554ba63b642551dde2b702363e41cb1e258f05b1ff459b95d777fcd1a6
+run18_112  sha256 c3e129ad1bf1cc87d1307633a9415564f7da65a805102dece4bd415627ec85d0
+run19_000  sha256 dc91f825cb7195360e2ba19b6b0e411392f08da479b8043a70eba078cea164e5
+run19_016  sha256 ba51db6b6f940569bf83c75bb38abaf338620123680569897035a5f8ef0424dd
+run19_032  sha256 b7767d7eb4ffc1d12bf54c9baa76b83d591a0cb67082af4f3bf025fbbe7ddd34
+run19_048  sha256 c8d9550fa1f99b5fb3064059cf2cdd48ee97e53a2fc0036fb4c958f92efc327d
+run19_064  sha256 be6a2dabd8de300f97528c2bb0362fc43253b325acae2744e26c3326141b2047
+run19_080  sha256 a35f10141edba4d09a8c0ae4901108848bd8f4dbfd493797e6103e57447e02df
+run19_096  sha256 5eebf03009a70ee3811d1a1fa869261a28528298c5bab9535cfff0e987ec71e9
+run19_112  sha256 b71b66befafc3a0a539ca0315f547e1203ff6e00f1f2c90ed19e63f502b5bca0
+run20_000  sha256 9b6b782b248e8c677059e192bfa7e019a4dc8e3b1847fa85bd995792afb6f71e
+run20_016  sha256 66c79bc593c2271db251d9ac56a89f12f14cd3b6329ee1db84ab6cb7ae5d8c20
+run20_032  sha256 71d0a895e6b3c3092c38ed74f43ed44829a402d25fbec600b9662a0b334c01fe
+run20_048  sha256 3149e1fe421c16cbf5dcc00232f7b08d9cb7705b7fe72373b7402736abf1eb35
+run20_064  sha256 a5b73ead37e94f48bd94e62b309234efccdb6e830894f2cb6be11a3a496e6844
+run20_080  sha256 bd7aa134d8212ce2dd60d4f5170e0bbf08a1285b74584afa50c19e9a6bd85236
+run20_096  sha256 6f6a8bd8926c3176546eee86ee942e84f45e757e806075a724d4f70679307987
+   375 of 888 pieces, 3 min
+run20_112  sha256 8ed5cfa2c0e37d8f6c9aa0e2e5628f501cbfcb751f156f8cd87f68c456cbbf65
+run21_000  sha256 4c88ab62fd3c8fb9a4c1f5c0192f8fe746477686da6f70406f29043f8eceb6dc
+run21_016  sha256 f64a5a7e082379e37e50a25e7ce0f43a3c24f561338b50023a09b1a906e8be80
+run21_032  sha256 06487774ddd7e68f334c50fb8a7cb03800418cff348c66c9cc2562f3e37ca1be
+run21_048  sha256 a99b714d060049e51ea4c1d165fed5a2638fd9f490943e15d7e91ba8d72e7c08
+run21_064  sha256 273ca40b8c91e59cc42ef07f43da606da70259c698888e68da62064f8886ade7
+run21_080  sha256 5f215dacd26f57c993eb768d48b0ca4800cb434b17f85fc4265b97102837c823
+run21_096  sha256 c49e997e263eded915686daca937e2054faae0c353b7ab197657bb7cafe83949
+run21_112  sha256 d2d68d45e2c6d00ddd74621143a953d52c03f7887cf7b8ca5f03679a0d911868
+run21_128  sha256 e567b67f2c9d5a20bca5e8234d39739430ba3a235c998fb7786c1b32d8fc6b73
+run21_144  sha256 042201468d1d43f2b300b4f9d448c066b4c08f2e1f82104a56d8d2a8ca7c1e75
+run21_160  sha256 3972655252dc8e28967451d39f07d7e1a1e4c2802a92e9eb2c306e86c212dff2
+run21_176  sha256 17313ee837007ac6cc67714a6548fcc4f1c5b0e4fbc3437fc1bc78714dac1262
+run21_192  sha256 c1598563ac1255450413e29f23e3b06c88f4bfd11a1fb1f4776cb48b63900182
+run21_208  sha256 775554b0552294602ef9a7c056c3a419ef4d00731934216aad453bf1bddb08c3
+run21_224  sha256 bbbb3ae6318fcf488f36ea139e6e53c0b2d60d6930623466d2a8d92ad9e33d89
+run21_240  sha256 24df6c229049e2558ecd5d0131760b7e4cdcc6ef5b79d684781e69d155793995
+run22_000  sha256 f0ad026696fe98a8835f48fc1cf06b0fade21d8f3c0a80257a1d39e38847f05c
+run22_016  sha256 9f4d0d5977b542ce84b81404895005b12f46c34252bd07d4f43c9bed5ae50860
+run22_032  sha256 dde24731429a51d82b76ceb020cd6732a4bc795462a00f34c5b4505384608853
+run22_048  sha256 c2fe7bcae809d3a36d121100cee1698c187a3e36b006d0145116f325520fe965
+run22_064  sha256 d1e0bb7b2d17c7b3cd5025e2e2f43f7bb03a4831f14c356d7687d92ffa0c7a83
+run22_080  sha256 b236246d2487c584c2256991fa6d12840a64e6fed376168a4c1f92c00e002f5a
+run22_096  sha256 1e7e670e62c0af8e83fd92eb101c190c3180f3b61254c56fa4bfcc5be45f091d
+run22_112  sha256 8145232b552dee4e200876ec5a1809c04ddcbff613feb042dc2c3265ff34727f
+   400 of 888 pieces, 4 min
+run23_000  sha256 d7c9c2e709497ecdd2fe67e3eb9e87d56e69f0816851f27b397ca4d2ecdb0bf6
+run23_016  sha256 da21eb7115e162a3a05bc9074fae0c44535ce49c943110f16458780ad837c4fd
+run23_032  sha256 d238a77edd39270fab6ba34f02d0850bd92c94dcdac2eb13782b78e49a8de18d
+run23_048  sha256 4a1f16b78c86d561de9cad0f8149ee2bf186c2c5a803ad346867f0b15596e33e
+run23_064  sha256 183a5d0c3a26903d4763997921f4db567a54f0d479333526dadec00a739049a7
+run23_080  sha256 544e57bd3d1c294df2f4fcdf156f51a08760576ea69de5be413311ff1188e94d
+run23_096  sha256 08d5668c3284be09ab9877e2227436d6d3fe7625d1fb3a43f506866d3f27c9cf
+run23_112  sha256 c20b3a0afa67243d9d1781a0c5ada84d63255f05dbccbeb18400d069efc5445a
+run24_000  sha256 a04fcd3191f590ded99fe4d3f63012ade94c9093b9c38261fb6fd248b3e8a7fc
+run24_016  sha256 fb96925f6aead8177e4067ef18ca20a76806783e1256a54ad6f33975c23e9048
+run24_032  sha256 7518c297386ea48e7503e54001499026da988b488d7d1c7729245685b927638f
+run24_048  sha256 022332c0414d44f4c1d1acd2c8ce3dbd98061b5aefc27cb4b3dc84b449bb3a15
+run24_064  sha256 bb22fb1611b63afc7ca83134edb20c2f6fe856a21ce30124bf787eafac37fee7
+run24_080  sha256 2a9f9df6bc35b31d520c239abc8f2696da6f1aa503227df2edfba20fcef5718f
+run24_096  sha256 be53bd5221d994547aaf671436cca19647e2a8cf5531a26dd1ba048b36c693f3
+run24_112  sha256 157baf0077d68c4c467e9cb9e3e5f1d7c2ebef5253e83a829697c48df997adef
+run25_000  sha256 da58908384d66932c93efeff50703ebcede9cf28d814be391fe4e4c16de56042
+run25_016  sha256 8978b76ae460787a19b3ecb71714db2cb5eb0a17502c408810b77fb98c0c6f57
+run25_032  sha256 78d91c0530153cdea74d2fe2e34e1383b850edaa59a7568ec15016fb2a95f764
+run25_048  sha256 f5d98cbdf16a3156719116747775f3eb956bfaa3668dd229c964839c30b2535b
+run25_064  sha256 a85fa0898386d843a9cd90af12d4240b2f0e914462a72ffa25451d598477a7c1
+run25_080  sha256 c35ce4f69144e6e5755e2264db0444c9ba729b071e9ed49dbb65341a6321e57e
+run25_096  sha256 f5edf318fcf53c09e7c0aa3ae45238dfde967c79c07975a5bdc0aefae38904fb
+run25_112  sha256 d321038746a2dfc1b4d786e725d91abd8ab36158845aabb81ab67fc87b09b0d8
+run25_128  sha256 0290184ccac0d2e668da9a04484e74a049e164c64227485c23135fa7b4025fa6
+   425 of 888 pieces, 4 min
+run25_144  sha256 aff11a75a19aca6a1abe807a67d842d4afdb9d781196f15dbbff6ed05e8543bc
+run25_160  sha256 2d5de6068436fde4533d40667db558a1b01a847dc5af2dd8b08f83f93f660fce
+run25_176  sha256 f13188efee8c745b23225ee3f7d6df96abfc58884cca09ccf5845dd64a9597df
+run25_192  sha256 124138dd08206e821cff127756f96dd52b09401ca25b5df878561458bbd36828
+run25_208  sha256 def99d57aca5c22bcbd7e91b9a25465eaa9f4c8a2757a02ebfcda152390839ce
+run25_224  sha256 fe58746906605ab98fd2470405ebece0f946951d3739a7d959893bcb1b232948
+run25_240  sha256 53d4a1cbe508cdc5c3ac620d9535cfd28bf03962314486114d118e01801240b8
+run26_000  sha256 f6c34e17fdcb2019d158a6b27f147173ee1ec88faf3f150e098b80370ce534ae
+run26_016  sha256 ab75a37fea0696e1537ed86f36e28b058925526791c3e12316a9e4aed84d77f9
+run26_032  sha256 d2fc80562c3700a17710eb5a54f57149b3bf5d9e7251bc6170e899e20925ac1f
+run26_048  sha256 531cfee0a39c76df6fda85cba1f58ee2b854b13b19d170b71a35b0ccfc013797
+run26_064  sha256 22946635295d1883570ac498c1eb3c0667709d4c15bf895047ec2c6d056bdf7f
+run26_080  sha256 7818c5e9411fea0c5d3401ac24f37f826b47a51d31afc941f8dfde4e73b241e7
+run26_096  sha256 5df88d0af6a08c126fc816a322625c271a80a3f1445df47346a480dbf647ba46
+run26_112  sha256 3513815ee5a6be1b8fb6d8b6d538a4bd15c8960d8f79c23b25d1cf7075bc4238
+run26_128  sha256 adfb525129e38891f9fed99d9a01fa941a3a2747df0e8364dda885ac2f9c38c4
+run26_144  sha256 ef6b23bae8b112d32deeaff98eac2b4d85fb1d05df912c018f1ac66282f5bf7f
+run26_160  sha256 47c446c6187fafbe3c822de2366fb2fee79b7842704111ccc251c32fe7e66dfa
+run26_176  sha256 b0e3573b98766d58cd9ae513fd496d4a64351991ff864bf95e06d6de2db58d27
+run26_192  sha256 43d8d211b5fc028e4dbce5854aa05844b173b25c13fd3b1db11f6614be89cea8
+run26_208  sha256 bdf64c0905e024dd81031a22ab93f733d4d221001adf4fa6d0269dda0afbd56c
+run26_224  sha256 04a2600d73ea19ea82d21601d2150e61ad5127737b03be3388913c1555245f24
+run26_240  sha256 a06495a12e125c145b0f933789b4709479fc9b7f5edf12e06854c4508e06be8a
+run27_000  sha256 9476bcbfa48f42acaa3eee1aa419f4e511b959bb9d58d813206cdaee9707f7b0
+run27_016  sha256 e6c8116e84c43e586a4072d4c2cc5b19ea44ef9403be2383967302704a5604bf
+   450 of 888 pieces, 5 min
+run27_032  sha256 f7b05b4097b683a73686ab6404e6430b2d36ae908ed54433562b87e454d6306d
+run27_048  sha256 ec378933d3bc54081e17867a6e455718b80123c59fdbee7f1eb15077c89674cb
+run27_064  sha256 7c0a8a7930c267fb8047e87d1b7df3009924eb403ec481213a7d092fe0b5c550
+run27_080  sha256 5315dac717f9f09a9821f79094fcbe0c775514a5052c7bcce7b0b9b904c20ee4
+run27_096  sha256 731c9d385e62b537201870272b564905f361d3e09c5075e0f5c8ffa0f85cd361
+run27_112  sha256 4495b3530a28bbf4d52fa5002459a6e7beb0043921c1a9229fa39455fe57d808
+run28_000  sha256 53c1e07eb2f5936dad87e91bc38fdd1f623fda80ae047f8e20b9bf402b683a92
+run28_016  sha256 1be6e8e7f82735bd3e586f5e9cc79220f451928002cc13dc220e3c434ab604e4
+run28_032  sha256 37a2377b5075e088cac06ef7fedef238c2e399256ea27100ce863eb952fc0cce
+run28_048  sha256 cf39316802eaf2e7a3cbc76072c8c245551c7f8bc14a5ca634e9daa64a1cd38a
+run28_064  sha256 87b1304ee39a27ad83052f06c3f12e869bd03e46ad1b5d407570456a47caaccf
+run28_080  sha256 d1766bd78fc31d006e455a6d7c28dd9aedd3fc0c2919ae75fa957ee3563a4c91
+run28_096  sha256 b3a9e0e43e528f5f8677ce5a03092150a9361a340f6d07e6a379eb879b0d4f20
+run28_112  sha256 195814e14f9d1fd75c01f8d9f2f78e02cd42526c4c887edd070a3a62edfe411d
+run29_000  sha256 cf9b1f90553fd5a653aa48fab066def0d8fd2089ad9617161e471303818c9d76
+run29_016  sha256 f8c2a3e603a74d130c699bb9615608de440b6fbd2686918dac123efde82305dd
+run29_032  sha256 0e5302c6f004ff4f5e44560841051669c43411afc790672a4a45b59d3eb2ce6f
+run29_048  sha256 80e07297e98e1d64ccb6964fa444a4caa5e876ac48af190cbfc988bdde1bb6c8
+run29_064  sha256 cb9d308959b96e9e0657fa62a8909997118767797c87b94ae673354a6b156480
+run29_080  sha256 3352b0d7f0942a365a2028ff6d05b004658cb92ff3b23c5cb64461c11bd7a524
+run29_096  sha256 c564f9cf3d32180531e8e51e75e39c30e07b4ee160d77825068d783566a4f482
+run29_112  sha256 ec41c44bd63a87aa137d59b0a645e7ca02cccbbbda64e78762a41b17fa55722d
+run30_000  sha256 fb491a29538f32c746a5498ecab0299d662aeb1a571c1455162bbf11ead89be4
+run30_016  sha256 46b568f11590e1260e663d90da6fdbb3573347d2d075c24874a7b092490417cf
+run30_032  sha256 e3ee61c54592e4a784fc870e52cf86099fba8d3c2a56c84043ee832edaacf743
+   475 of 888 pieces, 5 min
+run30_048  sha256 f186798a248246361cadae0a7bbdaf9c0f99d60c36d6a162bdca4aa5f1093fd3
+run30_064  sha256 2de19df7e404d6d141bdfb3608c87fe36a37360048fdf8d3ddf05c558715049f
+run30_080  sha256 56cb3ae501a817d1fb686a57b13c4f38ec705cf0121895811a836c3cd76be007
+run30_096  sha256 0a8fc61f9fe6c460d1f49452e5d2bc41b4579b4b53948ac45a9c9cfbe3ed29c6
+run30_112  sha256 596378789f8ca678e39a9cf1deb9034bf9f78a22e442ac0b8a922bea926f312d
+run30_128  sha256 069300f36f5a36ac99903a49738799b3acbec5bb9fab1b15966b6207ca15b5ae
+run30_144  sha256 a84b618a1565109d2dd49d4e4f2b22fa52fbb64328279fa5437c576680e8b208
+run30_160  sha256 b5af5850b52b751f4e8c1bc34746cbb97696ffc1bb41fd39a8610fdf1d7b29f2
+run30_176  sha256 ddbc51cd3bfd065918eabb60a254a2928f06d3913af4ee89d242629f581447d6
+run30_192  sha256 1ad4e008d197a70880d5e50e321e1020cfbf0259a9f9f1d1198e5439d4212178
+run30_208  sha256 26f81a4dbcb3bfbe30076ad2731d5561edc27781aed1aaa56a787c863e880729
+run30_224  sha256 a99a85dd4950ab5bbbb1fd988ad42fdd300a9075659e70e88b78ef66cf6b6732
+run30_240  sha256 e75bb70277b4b5fb6b0dd4aed7ce1b4831ae70d06928db27ad851e15f7c2cecf
+run31_000  sha256 1dc9f42fe444384473d56a1b500ab3ace95665a6124dc6a585b669ccf8b6c529
+run31_016  sha256 c9d8aba204b9cd09e939dd494d619f62044d0abe0706b64fb63d2d2c6ecb8d4b
+run31_032  sha256 f6bae5a54f950a099f6ab94e8f59d30e9ec36a1f565437746c6dab5ac24745f1
+run31_048  sha256 9d2c0b726a377115bc1fc21a84fc09533963e7469fc050527eac8f84457418f2
+run31_064  sha256 37479f0e34683faefb97089792ac6b08896e51884a7bac6a621ea0dfcd3d1bd2
+run31_080  sha256 650199d5db1f2f10fbf1a1e548000209a9b5176bc3854ecd302182e549025a4c
+run31_096  sha256 17c9d15d96fe79e5a52e3f9842f9b2e3ca3e59b527cb6f83c930e71e2f242380
+run31_112  sha256 f0d67abdb643aa95f9254388742c1dcb20f808c2dcda6b25708f9a1ad95893a6
+run31_128  sha256 3531f5a6fba0db0171ca826549a9916c049a627f20b93090f6482a95a746f697
+run31_144  sha256 3a535b1a50e3f729093ba8e82342d9c34ed90d84580c4a79d1a9524051262b9e
+run31_160  sha256 fcf2acd28fe1dc8815fb4fa79c0180917fa23539264aceb6f29ba475746663fb
+run31_176  sha256 6ec78b40dc475d91e7935685a3fec06bb9215c46ac34a07317c5b70e451ba9a5
+   500 of 888 pieces, 6 min
+run31_192  sha256 19af26a2fc91f9a1b8eed98b15d57d6ebdf97b00175b1a343156f345ba487fd5
+run31_208  sha256 6a4644204f529fd1d9e7a522248eeb134d5e4ba4d406b1c205bbe11e90e35f56
+run31_224  sha256 ea0f596ceb89465b639aba2f568e8e117320b27e3a2ec28214584ae3e6005b32
+run31_240  sha256 4011cb9d65835edbf7632582b560b39eaee47da8235cb420e88be7d6db2fabcf
+run32_000  sha256 65ac0cc5be49e80a6f45f98785bca434ccf03fbff1fe722605c8165e2cf29d51
+run32_016  sha256 ca99fcf1c9ff753b23490cd893f37c53032a3f3ba09acbc16941d9b13c03710f
+run32_032  sha256 50147cfa65db7f460dd8db8a382488b9a0afded28135980883eaecfe307ac624
+run32_048  sha256 b6daf9a68d3e6c50b7206f8ecd7d26c2b5c013c65e9e275287dd0355c198d103
+run32_064  sha256 bbd3231b5c0c237b776fc29dede9ffca5cf75d3f220517bb753f5bee954cc56e
+run32_080  sha256 1fdb5d3616df04ad0b5231a94ffd5888cc763963055f674e98b8424350d65c5a
+run32_096  sha256 124eb137c4bb0d3d51e494b313e0bc80233856ed68037dfe60201c75a8397e70
+run32_112  sha256 dae77c88b840948e49ef65611d1d9b234e700ecbc9cf81503113ada9e93a588f
+run32_128  sha256 4b2c89611f1aaf1f01387ba889a61984eff15a5ee8f8bfdb6c41f4fd89f31ffd
+run32_144  sha256 6d501fb0457ad09a9adceb53ea6442e417bfc89fcdda9d623e5fccd436fcb4df
+run32_160  sha256 7e36813ba6c3618fd3f41d32c7a264d0ed27f9e3c0edbcce9efa28a1f810c5bd
+run32_176  sha256 1b7a211a86acac712e61602b811bf5f92a49b26832c09f81706eeef0db63cf8b
+run32_192  sha256 31ba14b418db711f41b93f934bb51835c39af3c4cf771c384cd4612f9f9167e4
+run32_208  sha256 173e0cc39248487a184a7d00f8e92a05e7fa8d97c5894b8f3c8a0b549351f214
+run32_224  sha256 f4e5e81f57239cacf14ce56ac05798d6b161dcb20eba629a79e27d449aabc0d0
+run32_240  sha256 cf78c52a95585361a2206780cbeb424b5e9223b394465c6c8309cdb45aae623a
+run32_256  sha256 f78a95aba2f7864c0e1425732fc6b7a0c1188e1378eb7ffbf95616a2f3794414
+run32_272  sha256 461981c277ce135360033473f9cbc25693b247dc3c536bf929ac8fbdfbfa6963
+run32_288  sha256 e6f052b8b773041d58f1dbf93a4cfa104e6032828c729793a22845edb3573949
+run32_304  sha256 4fb1d6171716ebc9034269d4798ab7a6caf23d710e5eedcc6ad648eda5fd405a
+run32_320  sha256 0235358e45c4ccd7dcb13b8debba599489be9270bab08c0e7b8df95eb7bf8374
+   525 of 888 pieces, 6 min
+run32_336  sha256 b470c0180c06ddb82de3b32af94621d297bbbf4cbf9e208bedde47773b0228e5
+run32_352  sha256 b243cd75b54d66673459fd8e02e879054655e2e4feb4b80306a037be9a2c987e
+run32_368  sha256 5f18cc2fb2dcefacdbd104a28c767d551f6f6ce6d99ea098d5b793343b4f2f97
+run32_384  sha256 26ad118c2b78a26af9438adfbc4e21ead1b3f5d247e65393cf2710491a1d8cc1
+run32_400  sha256 a907a83dc5b6587479dace37727c50b07158101b42616dfc4ae8fab58184a4ae
+run32_416  sha256 eb26b86fd34735ea392a666f85afa9e2488def7d6245115cf0892456c908da93
+run32_432  sha256 d0624b3fa3cb8d81a13ca6d289df8e4acba68b515988e309bc9fe71260c94f8b
+run32_448  sha256 54ff57591993493bb0602eb1ca419dc099058715b6a4e3ef6b34212182cc44b7
+run32_464  sha256 0e94096715612cdeb955e28eecf815c9437f693b8b436047c8aadfa43ed883bc
+run32_480  sha256 1cecd8d46df9c582b360e50453fabd1b89bf5dd49380d3067e1d67df3b1b1413
+run32_496  sha256 8a22c0b66ec62f42c63b83a042b6c073b151466c17c12fbc3d428a05ee64c12f
+run33_000  sha256 c086a72892e41faa8f5d44eaf4d59f4e75422fafec0eb5940bc6da1ec4c07470
+run33_016  sha256 e1a7d20830e676904de4785961ff31d5aac0c1f632a9dce623c8d83189a23f8d
+run33_032  sha256 546b54c4fd7be0da888c8a9d8c8e57a3dc36a3b8e2690e1db6dc39116fc6ac6b
+run33_048  sha256 b97449532cf6e2bf5b3f62924087c80674549f7feb1f87bfe8e3bd2c9f73f17f
+run33_064  sha256 a14ba16bb71c99cdc97ab5b2e3d3cb2ac530d76ee1c58ee195ec00c1c2630ddd
+run33_080  sha256 c820de4146fe558535b807ed3135f7b90ca43a05317b67c2e7f46b22f87f0160
+run33_096  sha256 f4656bfcb0c1022d9ffbad3fe0489f1255227cb4f04e7d81d4161c2e5e3716e6
+run33_112  sha256 46c105ca5c775a4aaf04e72bc6bb6d77ef08654372b29047e63be9faa2789d9e
+run33_128  sha256 bca84a91437ee31cec9ac6e7521ca748ec3a5b5328e66804cf243436d85cda1c
+run33_144  sha256 6c49b939f7c2c78e0dcab76cc1c38a9012cc43d9fabc7283f1ee0c1c42ccba00
+run33_160  sha256 aed8aff6fed9eea8e94525b0d72243f8ebff61ecda6d349fac2a2002508ec2b5
+run33_176  sha256 c9f8ab39c61cb28b675385e4ec21155b7b0a331c6326f7909b48025b5ed868db
+run33_192  sha256 59c05d7ed83e988fd60e39a9916cce348d3d2544c2b20aeb8b8bb6cdef942d40
+run33_208  sha256 aaa81ec5a13cd6faee5124c182cf5f46cbb15fd086458e381a0249005a6789dd
+   550 of 888 pieces, 6 min
+run33_224  sha256 16168b18ae2a73d7c9b0deb5bd190e8375ca01e9f24fd7e93037e29144ef7582
+run33_240  sha256 ee548663e422a3767eddf50149c0c30ba5a39074e73162b7c85765ff2b6e5854
+run33_256  sha256 9bbf88ea3d1f29c1b3f9ffbd6dbb982f73cebc5a45e95fb51a3f42dd33780580
+run33_272  sha256 da00655959b7a7c87ea1d79ff90f56bc0cb32192e39c08e4c91cfd4e7af08db6
+run33_288  sha256 f95219bcb9f975fc6680930fde25b8f6d16b46b9c0bf936a2f68d4ff72df5657
+run33_304  sha256 1327bd49d7d394a537be163717ebf2c7211235f685120d5aa5367570b5e2894f
+run33_320  sha256 592f914a6889cba3af27c90411a587919c2a1cc5315b205fa7df3cb476491526
+run33_336  sha256 cca8c2577934fee5d4efb2252af9767f151df37f13df999ecffff4ca1522d595
+run33_352  sha256 5ee5b9b2f375f7dec5e2745969ffcbd8e42273954c98c2162943ae3ef44df188
+run33_368  sha256 0b6559ba5bd66e4106af0ca5f5d640a026670a81ff8b95d11049eb108dc7a14b
+run33_384  sha256 5481e773132ac90d06ccefc3add8c405d7ec3457bdf60cb1412169609d54123d
+run33_400  sha256 e29f0adb53f1f8d2d03a91847f8a865eb8ea0591f5397ca26471577783d2214f
+run33_416  sha256 4ac64fc058e118af36cc7f9a036a61c9f8dc2bb752581a69733cfe321b7def06
+run33_432  sha256 9fc334dee8cf7cb7dd0d1bac6e0f90236bc77862c9cc4df59e6f91929f873012
+run33_448  sha256 958440d8f340441a8bae4c2570fbc0199714ca5d8c90b0f0421ab11f49bd7327
+run33_464  sha256 3438c1d6a2351d8f47153eb6160dd9c61cdc4e9f9d3d22e28f2a310605aee1b1
+run33_480  sha256 9523057119c04f42d210fb10fdb5e907ddaf2329c5059e45c2ea53d336479e02
+run33_496  sha256 bcdd37d4aaa7cc44d5dd693a1daacabd7f1207dbbc09bb79a297e430ffc3cd7d
+run34_000  sha256 08601276b08cb949ee1fcc0c2cd4da9eac48e0f5858e3014afe3669bda666ace
+run34_016  sha256 164ef87a432b59e483e30c582addda88d0843ada0943b8a00273bd38dda70722
+run34_032  sha256 21e81568c67f4b5f34a92a3a3b06a92b476803a02a4c83f46e91d1144d7ea5a5
+run34_048  sha256 e256e7f8a557d521a0a09862b97f9cba36336cbaf974b045839044c48301df66
+run34_064  sha256 65615ed713d1c3f6ebd5aba5aac7f8229e6205e7888fd7506e9a0d493d6634a7
+run34_080  sha256 6f917f92c4296c729eaf0722c814423f99a2775ac0d47e640e7c15534d7059b9
+run34_096  sha256 33588752f4e19f5c371f65661f684d6b7ba19289739adb1fbcf4b5a1aa6e5c2d
+   575 of 888 pieces, 6 min
+run34_112  sha256 bb9ae4512354109d1fa1a15ded7eacbed8d68fe7c8b6f88b3d18763c8646a472
+run34_128  sha256 005da185e57faf008f353d07ecba167f4704e1596a96f5e8a70316db4e570ee2
+run34_144  sha256 58b7976ca4132a3d8ec0092e793c94bdac4aaa2e54ce8e2de16c37b5895127b8
+run34_160  sha256 0b22a77885441c9a35033659020fbab6a767f16b21e327e38dd7cba2ec515276
+run34_176  sha256 8939228a00e2ab5ea682bf414f2564d70eb5e82b9fde0c6028b29c2481a7bc7a
+run34_192  sha256 05cb0fbac2ce4ae5d6df219d39937aed5e72552af4977757c3d251714c725255
+run34_208  sha256 fdc5df1396703730f9cfac73727b87fec5eb9f0958d8d26e7cde1ab02ace77bc
+run34_224  sha256 3fb9aa04778c9ca54660aea8f9edecdc8d5761b2d5a328711f6e551fda4b5084
+run34_240  sha256 7a8126cddde275c5a739970b60d3804b5374b4f31253500b802185f49ff6a4b6
+run34_256  sha256 9d03c70c83785cfc6e019d85506d40cef271c18116260694c12ba4ecdf0b3b99
+run34_272  sha256 8da1d1afe0d928a5382399d8939376481cf85b14ec5c11638006c684c0c9c53d
+run34_288  sha256 ee8101df9e0107a88b8a27beef368f305b288de32afbe10a79b3404c67fc2307
+run34_304  sha256 342ff3e6cdd8fa771bde8caf92a7fa16d86c5a897b34cdd0381d15c8f31346b7
+run34_320  sha256 2bdd4c9f0d0487fca0b68af771c31ef579195c6ed0630ed0ebac5db66bbad0d2
+run34_336  sha256 a70d8ea9b2d4215d39b5dd96b391e5413ea894dbf6790179cbdcc134c43d392e
+run34_352  sha256 88ce5681d9106b2dbf8694bcc4aaad2abb0d6b0a013f03d341a0d48d65aa3413
+run34_368  sha256 14b6620c6a20128012979b9b3a59f6f4766a5221a4c3037dd084fb38ad3d7496
+run34_384  sha256 2807d16e30f363ee12a7c16818792fa091d174c84e5a6196361c64feed08e5d9
+run34_400  sha256 aee682fdca939fe3c1749f7f13fc50d346bbd1077f804c9441953b1c6d001346
+run34_416  sha256 f012b12b7d68204911a974465ac597ac31247007aa457583df91edf4abdb5e63
+run34_432  sha256 7b6e32813d9b6cd52a03357ead6f4a19327b4f5c03a9615897fd191f0e2291c0
+run34_448  sha256 354cb950abffd369af542689b3b71806e5ce2367fae2fed43de413ca71f89f7c
+run34_464  sha256 725c9d047180068024309552a38a67aef1ab354bb7edbebf450d2a7ccf0ae6ff
+run34_480  sha256 4996548dadd0cc1fc40d2c1dc3b6ee83438290fa57c6197f5f38b08e1f9993ee
+run34_496  sha256 f8dc4712613499507f18ba57b9867a9eeeace45dcc6af9209abc1ab934562e55
+   600 of 888 pieces, 7 min
+run35_000  sha256 09ac620c53f96c7f693fb741ecc84c908e89cf7012786f729f3ff5bc235673e4
+run35_016  sha256 ed0861751ac0d6b1482fa780326aadfe60950602dd815269c1eb9a7eab6c15b6
+run35_032  sha256 34cdabb7fe343d6dc0950fdaa9b067b8ca0aa2a6dc570aa8db50c723ae788c01
+run35_048  sha256 231ea1e4f70f82dd06a4db409a2bd3de1c1eac58f08b4c853eb0fd8eb37fd576
+run35_064  sha256 78f9014ba1ebf07190863796600005c091d9c992db9e4d42fd863198d0d0fb6e
+run35_080  sha256 6a51650305d652ffd1b3a503c7fb22b10e142faea906e9bd592606b0354f31ce
+run35_096  sha256 ac442a39be5b515eb7cfca7a3753fb617e2bacdc45aca20a4f12ea5f12b68911
+run35_112  sha256 2d12d03cf932b33e566888bc7251f2b73c88513d96da5cfb2f5126cea26a3f5f
+run35_128  sha256 f91baec0f5939ee9e92f95a81a49675f49c1effaab3add3ac4015a493f2c860f
+run35_144  sha256 80294c0fe1335e98e852a77d21f8039634f0112a65c50f2d971929ae67ccaac9
+run35_160  sha256 b85305cd210f5c1bad3974118f538b357e395853471b3223f9c433d008f668c1
+run35_176  sha256 04dd40b79d2ad8c9527a8708b6ec182e23a1bc8ffd46219dc8e69334eefbb8bf
+run35_192  sha256 ac3be888dc15334fc630a3d6d2fc54b01077e0e7ebf2573c5eaf367c4af1c03a
+run35_208  sha256 24edc801944dd077f1abdc9068918b59b2af1b088aca7eb330c15bd9b4221e5b
+run35_224  sha256 4abd889443da5ffaa3b1254a7caf92243d4f962322a45032b4c234d779ca08d9
+run35_240  sha256 225b08dd17345ddc199e38613d5b1e33cbb9fccdf0b768296551269ceba6b97a
+run35_256  sha256 413d01dd842df14cd1e389dd2ab47cb41f160d9e7ad300340b15d8c6152b61e0
+run35_272  sha256 6eaaae0f8203a96c99a30066f0661311971f0885ad3c467b14a3e31df3710b00
+run35_288  sha256 b98356b022cb214de5f64edc5f41eacd8cf95ad3b4f74de9f20cbdb364672605
+run35_304  sha256 6c867b71267c85f9126420c837ed077ef9a3535efd7273508a476e883273ca37
+run35_320  sha256 8a69c1d64f5da4e78764de4e235cc9324feda5edf1fcae5a522928a9463745f0
+run35_336  sha256 00469b80e8daccd9cdaefb3d2a9c80f88107d31f2695d6a36a1c6d38ddc10d5a
+run35_352  sha256 a22956c532f0a9246cdaac0470c61d9a5bd752444289c3ef15f19c8d313ab297
+run35_368  sha256 4401d10f8bb6a8208dbe0c2610c2d872d7254c32a59edf024f2cadb896fadc2f
+run35_384  sha256 ee5774f8517ab184a45419c4d3fac9d018a2f9c384db647a9ecf222a2751e96c
+   625 of 888 pieces, 7 min
+run35_400  sha256 0169f53b6782f0f32aa2ac46b938cfbd904034883c572057e1e335515b87a3c9
+run35_416  sha256 567741953f3349513942a5e4ffdd052b3455e4a3d89404cdba77d2d20bb4c45d
+run35_432  sha256 c83c97b49591458e52fa178fd1859541e7a77157bf82c6c937831aaa417be053
+run35_448  sha256 8787ae9a947e340b61337312b600a516c8fb2f1f6b8ccd426a3528d065d06c1c
+run35_464  sha256 e819e950736b48e9215e0cba5f79f615918905bb09600baaf19ac8f6d4cb6564
+run35_480  sha256 08a1c367eac25681750713233756b42ad58df99df91b55c82c48fe127076b3de
+run35_496  sha256 3eaf4b9fdda969b1bde3daf00cda4f898afab1e7259dbfc2163629c188574f26
+run36_000  sha256 9ccb02ac28d44bd65ca5f494c2a3a59344d147bfe08d50b060cb5ca6133f7151
+run36_016  sha256 cda4120b4cb3ad3df000ddfad55c2e27dbd6f7b650ca7838bc4698a66c9a0c30
+run36_032  sha256 4c6c22509f7fab44fd2d0beae92df49bc0f57f91df1eea14576109d760d2e498
+run36_048  sha256 aa0cf6b041390d0041cbadace7463d8ae193af5c3d7256873687aec3485f291d
+run36_064  sha256 542f018f2369b9d4365c23bc5e2b695b5ac308fae6bd13f659740f6fd3f587f0
+run36_080  sha256 f439e199a7f303c2e8220906fc5dca342e0d52e71a1d11ee06d0be436336dfed
+run36_096  sha256 1bcfeeae57e0dba1d62c2f202dfe5a207d9dd1d6cf6250aa80a6b0e7ce51d798
+run36_112  sha256 b9e3fda5d96fb2b757487ada70e06f385d09216d8b1b366865f64e2be2092c61
+run36_128  sha256 dbacf89e52ecb36900e465b0a03605a5454124966a71a64bb11700d986090d03
+run36_144  sha256 ca5d1eb38c4d027c5a7f96088b31175493ac23a74c28a8339c9c245488ae201c
+run36_160  sha256 e9b13cac4ab5211ae99597895d85bd1d46d4f0dcc09b39baf77991e743aeb4ea
+run36_176  sha256 53ba6351d0594bd229103c7c8ac0c25a26153f521e862130f034ea7b33c0efef
+run36_192  sha256 e13def3be490ca607eed6ba09f7d9f1f638b9e845e8cde85ee2ac863c2ff9bea
+run36_208  sha256 3848e2752c3780797ebd77bd947889fe6ae7691e6fafbf0f549a41c0584e060c
+run36_224  sha256 521ce0dae196964f56f0a92d8900907d27cfe1b5d49a0859f8c8e5c7e922f213
+run36_240  sha256 d2973dff14f5cab64dce5da3c2ab1970e1325b4008b952d580af8068466b3413
+run36_256  sha256 31d15562e272324277d446cbaf2139cb97c2e29e389c72d4fd2319421cf6bffc
+run36_272  sha256 9bed4d62d5d2dbea05f48999929289972c73d9eeb5c402d509cc679243a83595
+   650 of 888 pieces, 7 min
+run36_288  sha256 6f9701ce457f309c03895354bd713f08937f5fe58c7885739cb980bd1f1620fe
+run36_304  sha256 03767480a2aa0b509fc6a45a83dc44465cb45a4acf8293e6a8386fe3728b374a
+run36_320  sha256 b705b13b4a02ab2b6a58f081b7c3fd631ea5520e65c69b0f1cd0b912de670071
+run36_336  sha256 11ad4c4bef6da294c91d6da4c2c4f159f39e0e885a8814c1f1f1ee0dff641173
+run36_352  sha256 304c3710b8d11c56e60e3845aef19811ddbaf2a478a33bc4d73d05996498fa80
+run36_368  sha256 db572c47f13ba4d4054cfd78bb6e42e30ce054fbfd340604e8031dac7b13234e
+run36_384  sha256 a8715991f7f925398836decebdb10b841ef53474edf54d951c1665c483829eca
+run36_400  sha256 86d77330b5b0b488cbc4756d749e3db3da2accfda3c09668eb44b973a981d112
+run36_416  sha256 2e7d8ea798c881901623a71faf0276132590bb5cf97955d6d593c79798f37ed0
+run36_432  sha256 7a9e0789b2a6dcdf6c85ee54699a914d7aee6b3ba2d3fe3f7c3632dd689e64d7
+run36_448  sha256 d6800cb7cdb2ca21936ad7a67508ccff4974207d0ca978efc328b71dbf86147a
+run36_464  sha256 4d419fe370d0fafefe5cdb07306f5832a203bab2a8be713a4d50349d2fe63f66
+run36_480  sha256 9fa3961284b02b069860e9d93b1d58496d0420358e73573585c34e76c1dc8966
+run36_496  sha256 48ceb612e5045dec34794e2ca266c8b5ad373d85a90fc1fdec86e5063e0a60da
+run37_000  sha256 635d3b455e85019bf87cfb15475320970d1533b2d58cecf5d94090c01fa7df29
+run37_016  sha256 3b2dabbfca6d741b3fbde81ec3db04129f7d39a9731a3825da74565c591276b2
+run37_032  sha256 16d4f70c4030a7e503330d3a6d462f432ff05b7830e81570f80300e565419e94
+run37_048  sha256 3637c3ab17a660f38821e4f3990c7f70c2b4899f9f57f1e906e4d4d25c2fb185
+run37_064  sha256 1c8ad19b1d1f8b4174575f84c49921196633212ffb2dbd250876ec79df1cea74
+run37_080  sha256 10f87a3432224889587cef070074b9a8307650142549c1ba318a1994f6758e24
+run37_096  sha256 b9e6bcd7b1ba1f50692bb4f8d7577423d7bf4372eae146a777319c8cc73f885c
+run37_112  sha256 7a65a154a529140c867981d3fcb97cdd039f568e91593aa8d03a9b74b5d22776
+run37_128  sha256 4324a99a93b4e67b0b31ae7eeb3ab1c664216c6000b383aa1ed27ead2d66bc2b
+run37_144  sha256 b4ad3f53d4047aaa46a9830884407270f2a69bb419dc4ac72f0f45f1b6d83771
+run37_160  sha256 97ed3e928d099de0ffbd769b9a714bc863c09437ca5c1b749ae23f54d4bd8c93
+   675 of 888 pieces, 8 min
+run37_176  sha256 cba1782e716a02b19953869b3a009216936196c20475ce887dde1d82a7275640
+run37_192  sha256 a7100378b71641ba16dc72329de88d02d3fa07a66b15151388e4eb0d93f1cf41
+run37_208  sha256 323dff75c735779965d936b971ff2edc87a77f88cec9208d1dd367b3ad628bf7
+run37_224  sha256 d4a1879c183b146ddc453e67f83bc8ed6cc114ce182ffc0514aca85f4da6c78e
+run37_240  sha256 076d9f86097c8c6ada0b4512004dde9f3a0d9d7a2bab71da0df98887bd576740
+run37_256  sha256 221a71f7bfa3d926c3bddbf95f90fecb80813dc98b1ddabc9fa4314f786d1816
+run37_272  sha256 ae045fd64c0405c0a26d1a8f54e1fc876b66bd0bd586891fd18a3bd24e7940d8
+run37_288  sha256 e1a45b61b4edd9a6528f6e141ff17e67b2aad837c3eb52efa3ebc1ea8eb71eaa
+run37_304  sha256 7f66e6850d8d0e4f5077f79b27338e42059d20f262706441a2e52e3ee501058d
+run37_320  sha256 932fe59b681e1dea37c876cd86ac4a5cf2a457774a44961252881d8bf217ae3f
+run37_336  sha256 08bcce3d9c06167c0b7d81db399b007e3ffe1bc0951f9dee263ee93e2609c9e5
+run37_352  sha256 35b37aad530462d5535508b7c08ce44f74e67fe9b228c820b7a35756514a3924
+run37_368  sha256 d7d394d824a158e014b9ba0685ec0ba3ff2cfbe65bfb0a08359d58c65fc70133
+run37_384  sha256 fa29c7413eafcae116c4d1575cbca4c3a8044240f138ec09e4490c02174fdc1a
+run37_400  sha256 558253f002f197d0dd43606de54078afb506fe7a7801d11f93e1ba9b61e7e508
+run37_416  sha256 279f8fc7731bcf3faf9f7e1a244482b98b05a4b374b57d4572d90bab9a9a2f6c
+run37_432  sha256 e16ff1dc4eb3961cfede16da1eddbd48a00f7a78670b4e5dbd64dd5214756506
+run37_448  sha256 bc03029b474974e8ce85ce816192653f606d1c9c6b8ef195f31e0425b9e3a7d8
+run37_464  sha256 462d695027cc57c00112dcc390ae2510a8753c49c1f140287f01eacc32050a7b
+run37_480  sha256 8a061fcaf63196949c480c64e569ea37f4c718ceb36614a70f732ff660410a87
+run37_496  sha256 b754eaafd222b0cba787f053756b8bdee976962b605c87c3922d0e907ffa8665
+run38_000  sha256 ce45908ab2c286260bee509ff235047a07e4079e0442c3f4c3bb2eb10683c408
+run38_016  sha256 489ff526cf5bb1e3faff55028e81fa109047b1085e9d6b9a8fcd3857c603d4a1
+run38_032  sha256 9a6c140acbb8f1040b9ff40efe4a448abd18fed253cfe10afd41bc6dc357eb46
+run38_048  sha256 8f06d2552d2cf58e3fdfe2fab81da3cd5a19da17fef2618d4c950d45c27bff96
+   700 of 888 pieces, 8 min
+run38_064  sha256 b93113df207983db18ecac06485813bd5e0a3e82fbc8bb1b4f961be26bb28057
+run38_080  sha256 52479489b1360cd07e53a7a83833a1ed3f1f701690249a47396392868e1fad38
+run38_096  sha256 7600c4776423af0db68012732a7daf61a31b7653fd64d88b6df18f9951af49f0
+run38_112  sha256 7e2ffe7c8432982a92c4f531cbcc8a2fb105c0aaef2607b6e3d89b465ad6d8bc
+run38_128  sha256 c1ae89e04367e5557337a6c1037c50194431124dab681adc3a139030d75a4501
+run38_144  sha256 f076c0da15a0257fba1c80eea8d0bab0730ede5aa608a731876b623bf754f244
+run38_160  sha256 7255ecc13567db0161b3c5503d161645d274c38919d96e2ef69122d6cca8dd4f
+run38_176  sha256 468f9fcecb9f26c2eb56c7f9d1e5dd8c6f7e9356a58a1ac35ef1e40a3f1e4708
+run38_192  sha256 07b539c83d598eee8d368d50e25e9d3a10869c6e2d21ad02b2ac24a5988d4287
+run38_208  sha256 f07024aca2c64da745e2c2a66714b6917104b76ac453932a608e79eb51501b0e
+run38_224  sha256 01d892024864bafd0e31e9c7e5d7e04201e1aecf972401b1e3cbc440ca4bec0a
+run38_240  sha256 f86a661788e44e8833c7ebf55840beb3038ee789c41dfd4c7d4f96c4fb2a677b
+run39_000  sha256 1b96c966f775dcbdc21d7ccbf9a2932ff3a6fad71928a81fb5687d980b7077b4
+run39_016  sha256 d752e681e88f3aaeffbd1183bfe2d9247077e93683e1f1593feda5f992134601
+run39_032  sha256 67caf9f46d041ba5c792654588e847c2a4b9bae51d9ed6b05e126c0774e14144
+run39_048  sha256 4c56e406e09b923c3ce3bf1c4ad6624582f267bebb7a8b3dca7febb632b6fd54
+run39_064  sha256 9cdc34cbc095220bd0de8444255225b63cce48ef41f7c3608f6ec8e795c7ad9c
+run39_080  sha256 511e56ec816ef336470afb77407edff5c53907ec1891027c88230ab815f7064e
+run39_096  sha256 6bc46790d90c043d4660f766d2ed4128fbea604bb8a401116b34d8d1fc33fe08
+run39_112  sha256 bc31042730e6426c500c3ea1725ecce751b3ab5cbcdeb859592e8695e221ffca
+run39_128  sha256 cc5bb81f08b794be646385262c9281df7677a218fd07ade99bf18b24f3171229
+run39_144  sha256 f20f900c9c77cc3db0c671ee5a8a8b9b6cbec3cde84572c29d4865661d1f2fb8
+run39_160  sha256 b61d381f53cd454f1369598724b3622bc80045f5c95aa733fef0a11bb2b0cdca
+run39_176  sha256 2ca256908388c54b415d80635a4cb391e30a2982e5d9188aa1e074d9e85ae991
+run39_192  sha256 49d6aa50ff76cf0e2d4b189d6a74f843c79bb1a95814a00a683af01f3f607e1a
+   725 of 888 pieces, 8 min
+run39_208  sha256 e2c6e2883252337b1f564ae95b1237e783b52a5e2673e5dde744836ef5b18c71
+run39_224  sha256 eaf449dbe1dcf466760ee2cf42f9dc6564c61ae40eca5beb739f989cab911090
+run39_240  sha256 005687751760c5356308e9519edd9261313595c134e888feaecd70f4eb52fe6b
+run40_000  sha256 4392a8ded28799e8278ee4288b9805d020fe41342c7bd98c358d8630d1ba4621
+run40_016  sha256 dc3bf35f2326b6a1aca03fddab2ed362086472a5f0710b0a3092d39663951d8b
+run40_032  sha256 095494731f5ff130705fbc8cabc0ee1f95771328f363baa07cad1eafa6340cf0
+run40_048  sha256 9235d5a76104bdcdb83b4ce2ac7b1597f032634baba246c95b24fe47747728bb
+run40_064  sha256 7b6dd17624ac1604d82557f493d8cd5509cdecab3742cc874a1b89fd865480b3
+run40_080  sha256 ab4b580b11d982da2dcf03977caf1ecdef62dac7528cea423408b5fbb9870c5d
+run40_096  sha256 69cb82f1550d096c89b17f9767e04d16b0f018fb88cf5e3086ec40f24484a45d
+run40_112  sha256 c01bdf8ef8f498a4c13d6df1de646ef757d2f3640f2f44e840ab280b4fd78d70
+run40_128  sha256 4c54c5c257d3db000d2e11e838538d996fbaef1f7e02082644f5c46332045577
+run40_144  sha256 8c0cad226c5fd936bfc5a2f1339c1fe00faf14a355420bcaeabccb1b34e26d07
+run40_160  sha256 015fb350c50f29d9ee225769231eea0918200fa429ff4920fb1f2c2ea2bc672e
+run40_176  sha256 40a05ee6bba5b16edbad3bdf5f6127329d7572e61259a0317a51bb1c5bb50efc
+run40_192  sha256 178ca955c9c447d2d9c043e57f4a3d4f05367825105c2c4f3ef615abc296552c
+run40_208  sha256 cf35fbcf438dd5579b3d96724708d563f117f503889cfe783073c42c08a4b222
+run40_224  sha256 2689a195cd9327351b41b7a9df47d841e09292f5db2e42304426dd53ec15a15d
+run40_240  sha256 1385e81759e0291d777f9d73fd1b8bceaaac43cbedfd49c13abf76c30bc12131
+run40_256  sha256 66583483ab1cefa4cf649a131ff2d26cedec4d8dcc687d7bd514748b78b1114d
+run40_272  sha256 dea6d75a76b0c409cc41ce96a9d83600b748083b059189b303433929b7865ac4
+run40_288  sha256 311d596725043afb937bad98958db802fc67ca85d396a4d11c8cc4ca9144a0ef
+run40_304  sha256 063ffdd3b144f38bb09c7ffdb33fde031b9c0629da9538396ad6a070b9c9e6f4
+run40_320  sha256 985a488237ce604a99970e6546a535c849d9bb470e997bae863773bf2c633277
+run40_336  sha256 1cf6c9550a677baa8d3fd0f5d333096c1cc34d34c9d18fbfc8864c7443f60e6e
+   750 of 888 pieces, 9 min
+run40_352  sha256 85cb5dfeea0402a3bbd0518005caa198ec9a912b0acc3fc215591542112d4f3a
+run40_368  sha256 48e7c0e43c34c33f66f97532a18f3f9cbc4a5b7a6e36ef2d832afe8ddee22664
+run40_384  sha256 7e74a625000319696383052e9de71ee1a2072fb511a4584494bc0096ecb86697
+run40_400  sha256 1cd9b0cd1183464c83a089298bccb7c3f4db5f00e3ff85ff30422b3e157854a8
+run40_416  sha256 09320ac2d0f10e902f615de2a233743e0a3dcaf8c71d82bf20565616d7a4336a
+run40_432  sha256 fde0d539f3140b5d232b5b7a3a63798f5b19774103bcf5b19648bba02bf89515
+run40_448  sha256 ed47ca41898149a3bebe1bc85f4ceac15d42762c980fd6562113594738c6f18f
+run40_464  sha256 91f81dd1b52bea489a8769dc5647e607c8a6d537f1e22e3183863a0af6a7d046
+run40_480  sha256 a1e44c2f001cf295833ee7adde009be86d00e6dd2f9cc89a5dac9e296e4ad0bc
+run40_496  sha256 d9f683f64342dfc0eb94641abceab9febd350d4e8bf1a581dfc0ef2c031575a7
+run41_000  sha256 e937a064e3ecf650523efba266c9d3e1adedefe76c0f6be26b76d7555fc96aec
+run41_016  sha256 7d298db203cbf1fc67ba81988d5e3f8c7ffbcfb6615c37e321b08c95dc2716c0
+run41_032  sha256 0ec31c27dadfc190a131576e8923184c5cfd9103b210b4b0b791437227f42290
+run41_048  sha256 16e3b0070d989c6eb6cbd3f584678d9517ab979b2ac36aaef82fc381f9c136bd
+run41_064  sha256 7661fd7132117c6da89ffe290b51e00bb4031d2c96020002ebe36be9d7b49fda
+run41_080  sha256 5fa270a79f305b9596923f2c4d67b667b83d804727ba6c1cb110ea4575493534
+run41_096  sha256 c5496f22cc35c9a38cfc34b46b36da4ae7ed864053f310a75c4f680f03a8fc00
+run41_112  sha256 3b86f19acd6237ebb97e3469e13d00ad6d2e69f7a3ecccb0ebeb3013dc7263a9
+run41_128  sha256 b3b6a53ac34bf63ae5b2c2c2ccd2b377b81453331a87e0d14b36e19e00c9e9ca
+run41_144  sha256 c58fa5bbfc4a7461d561dd5355b32f716c9fe8f09155b64fb64189d873cf5915
+run41_160  sha256 77c8574495eb95b7a308b4e656dcbadf6b9e1d2c667ca0952e8dc5df6e5d9f81
+run41_176  sha256 02bd35ddb40c4eabc7eb3aeb9fd4dfc2130f06d680a39fc995eaf2c51747a55c
+run41_192  sha256 24e003fe238fee0e830efe8c2ec43c69718a28a8b43eb539433711e8eb729956
+run41_208  sha256 8430e8a0f6e118273922a3284d67bb825da2626f8d19cc9e9c0dfbe6aff5f89d
+run41_224  sha256 1c023b8588f9d36500f2d0daec13ee762e8f97e8157a52f85b465c20e0688b76
+   775 of 888 pieces, 10 min
+run41_240  sha256 4d99a18aaa3ae249b105335a9eb4f876efb21ddefc6d84b8a0752d6af6133215
+run41_256  sha256 efe62e1edb3491e11b72e7a45dc0ead30e2436518ddacb5e2d22ef9c9421e167
+run41_272  sha256 4d421bd9c342ac82eb882d668d5833de3bd555df4107484787f23a16c27bf4c0
+run41_288  sha256 35d4a18bfe43be8aaddb2d2bcd94abd981997d03db258548b3d610bce0fa9397
+run41_304  sha256 cd79fb76c9a5892ea80cccb3f8925e557b0d5febf0b2dfa804b8070e576ec1e9
+run41_320  sha256 6b692a427f0b97e409d7031f0d70bb0128533820cc8a286f194c2e8d8493ba44
+run41_336  sha256 2873654068f8f23bd42bca12efc8d326650d0983bae445c02e58d1d8700dbae3
+run41_352  sha256 438eea91da4ebad0fbec4337a6307f1e552aafcf55e14852fbdd7a8bd6f43d5b
+run41_368  sha256 aceb13e803e2abeb7587eb3595e10dd3f29729d6e890d2e65ad69f361f9c2f3b
+run41_384  sha256 a7dd5cf0552dccb9c0009479d69851d1e848f0b83641ed22a986849d82b4d6d3
+run41_400  sha256 a14ef089e0450ba095b082a2528fd29ad407ba74cd38012114d3293ff8d7e3bf
+run41_416  sha256 39a54d056d5133175885284cd787e68cdf6a26032a58264f9063d1b952cffdac
+run41_432  sha256 a8f1972fdddb6848c39c86516b02e61be5b6776aed130663c1200901e69ce55d
+run41_448  sha256 41d51f5325f1440ad8912830c02a8a67b178522659e174390917c4df1873a9d8
+run41_464  sha256 09342c44d7d50ae2ddc3a4cdb704fa6277690a729787ef2ad0bb345bf1caf69e
+run41_480  sha256 99aaf03e91503dab516657e2e77b1b9e550c8fa12dca893aa183992c780f7e98
+run41_496  sha256 ac2aa2028cb3b0d2fe5380097ac15952485b3bda245585bdc611504575d64e22
+run42_000  sha256 252503cbfb979f34cd3254369413816847747a2c364b676f3b43724e3d571f33
+run42_016  sha256 3efe6439f0ecc745542d0f57f200c8356050fbf12abb09f73c29fc2e1d54d16b
+run42_032  sha256 e7e88dade2a61adbd0945752b75db69a416b5c7fbed4d02ca69ad4c487b87825
+run42_048  sha256 bc273b022d1fd97dda9fdfdaa20de111aede944eb4ef2fbb6fd99f89df8f8e07
+run42_064  sha256 cb9b5dcad8d9b4a80afdfe2e1e2de4be63aa611cd656dd04f2f2144a39a25a59
+run42_080  sha256 f3d4a1d8f31c2692c4705d3634e89b42c4482f853af7dfc51efa607b29049ebc
+run42_096  sha256 a0f1f0de71edf24250073ab8133a90ea24d1325a50c92dee5e77d5f5e2aa7222
+run42_112  sha256 b3691616372bf369740b3d0f79d963afdb03de0d17569dff89aa0eb32d4b8eaf
+   800 of 888 pieces, 11 min
+run42_128  sha256 5283920a5f19af3bb62f91f669bf1b1ec4b2246e6e7b9d7ca7664ca9ca2bf6d2
+run42_144  sha256 827340dcc2d3b379d8abdb1d16584f7a1e6f0cc378fdede261cf3f81df333b4e
+run42_160  sha256 2a0e6bfa1bbe26415f63d838b3395afe0d6a2c6adf49f0949964a963b8a21542
+run42_176  sha256 3a88255b600f2a5b9670e49069829cdb3d411f8cd8af72ee342b10863d03d760
+run42_192  sha256 1b9d38473af0d9d6f8212c4efe75359ddb03cef8253426158a1fdf0060a52f57
+run42_208  sha256 2e8cdffa913658c935be629cec1805a0abaff796ef10d3592198c70f0947dbab
+run42_224  sha256 eb118c0a753d37c0b9d8e56723958a6e5fb31697f8a2e962d0dd9d60dad9bc47
+run42_240  sha256 3c101fe914021c2a3e25ab9390803b81b9bf4ad9fc42cf6ebd5a526cea420b86
+run43_000  sha256 e85ac0cbcba634448851b872683ee1acdb9812b50776f73d5f867c942bd60e1e
+run43_016  sha256 e1184843756a86015efb58704fab51875d1df54a93a4a8119be44002d053f0bc
+run43_032  sha256 784cf0ab7125f2dcf5d2a9b797f85844987318137384f6e709437459931a28dd
+run43_048  sha256 7907af3d5a80554acde1db4d72729b27e91644bdb998b8a7b49783c524e6d58f
+run43_064  sha256 920e5f342c144877be390f5aa0991bd0e8525a33843c5da2ee050ab5b6248ac1
+run43_080  sha256 72a18d45fe33059daf02d3a3195f261e329480381b3204242de4d1221fa9cbda
+run43_096  sha256 a78567a320c3cbd1f39291fdf01fc07dbb867400abc52d2ba994a8078c633d9f
+run43_112  sha256 cf6ba672056c2df049cc6e69263a38bf52e139a996fe6558fbe24268ee038a70
+run43_128  sha256 bffd5285dd06af3699e38b40d0ebef3c9794303ee4d8a8d972d38751089bb04c
+run43_144  sha256 0b8ea2fee168d237d7ed5a159d52ada9f5ef43d4c84590397ec03a5f0524a82a
+run43_160  sha256 8e47097e45d7ab0c0ac2498a9693a216588862937322dbe04aaa8f13dfd13774
+run43_176  sha256 ab4d905f243e1007a2fa09e6cd588b680bd2fe75f42944ca6512eb1b28706e68
+run43_192  sha256 d5c5b0125aafde73d3fb4aed165fe93562999bb959a180319b842a1d4e7a576b
+run43_208  sha256 ca13bbadfa5725a15e501416940706f8a470f56955210d01a930d85b16c31434
+run43_224  sha256 9eff3c2ed5b2fa192dff67e7d455571ff6cb5a3d296be5a9866451420b78ec15
+run43_240  sha256 1ce5c6be37c60dab379c9f981305dd21fcf025ed3b178d5cd1d2b0a0af0a6e98
+run44_000  sha256 bb67f1dfc3e8144a502de6e05d7faa4771181dfcb2bcfcd39850f8b079f6dc6c
+   825 of 888 pieces, 12 min
+run44_016  sha256 31f15e301d860821f21eae90130db1f0e505746778609f9a5e79c30da2ea580d
+run44_032  sha256 98e5935e1c0b016227d9a81acc9326257db1d5fadafe66f4a95a62f6237acfbc
+run44_048  sha256 35bc19f07e751eb2e4c7aca831df7acbf8532dc63686efb4bb3f33a655717da4
+run44_064  sha256 493fe55e0923f2319a86acd1f96eea01fe6801b4e0f499b27e02c6daabee931e
+run44_080  sha256 1186fe4a4e96abfdf5dca37a48f4526311cd982085ceb00775812db233004dce
+run44_096  sha256 e4cd0a904708e89adbfa3898c944cc74477ae24b7d0528229527d128667d7ee7
+run44_112  sha256 6291a100f0f99713e3fb324d226d97686e9f44e0a6eaf0a921ec5868e75cf4f2
+run44_128  sha256 a6e9af12226c57b29a51e25b9a52fda96282515b95af96e7756d521e5d63ffad
+run44_144  sha256 6a105e91e2236dae60120e4ba47ba4f10867a8600abb183ba9fbcf93dd1c417a
+run44_160  sha256 37c3b4efc6197a33e5978061e5cbd68d1690b5a4583e36479451401317f10deb
+run44_176  sha256 5157ec8f0d11e3045093b46c5b63e7ff7ab7bab261f8c056bd43c9e25509af45
+run44_192  sha256 a929d29993fe6cd91833cfad583b70517956776b53928860710d0dc7b131f1ba
+run44_208  sha256 8740308762bfbeee96bfd711439ed1e91dd196bb01109a63f609b710136516d8
+run44_224  sha256 efc1d37c219a65189b3ee2dffa0e5ac56a3d75a901de61f65a666cb5976f352a
+run44_240  sha256 5ff438888ca17975102e13584653ab4d99755591b21acef1edcaa6d25cbe5e2c
+run44_256  sha256 d75f6ebc85d19a961b748954e4eb3565a715224ba029541d496c3a8e5cbc8035
+run44_272  sha256 677cc1d9fd116d5ef4d98c5886d65cd59f017b2d4289f985290972846dc6b009
+run44_288  sha256 5a73f4c9915cc511ce383dd2b3bebe7478113c13cf8a71c1e0117c476a6b5f02
+run44_304  sha256 421b0da3da9cf1e66f8cfeadf7d6df9fd94ce793e320cd9d151d3df72eb29985
+run44_320  sha256 b7c9001d6d26506ec9348d1b7aae2b766a0c7e24b39d2c615578ba5bf20bc0f2
+run44_336  sha256 cd642059ceaf4b137a62529aef191db1b19b9f01a9a06ff1339301e654f133d1
+run44_352  sha256 6fe7d312cb8501b6abc719fceefab92e0e16c74f3003bcc6b0bdef4b2f58b830
+run44_368  sha256 14b62be2ee0dbfc1009afd2ab5779f55f2c2a6c766122cfb60f30ee85ec34643
+run44_384  sha256 9f9ee30b610c5ca33a95761692c127f77ecfe39f30b8321880a21187b64e18a0
+run44_400  sha256 c1ae4661576519aa73e4e696429af1c53af390cdf681a8d0d47d11a2e76a974a
+   850 of 888 pieces, 13 min
+run44_416  sha256 695868f7b4c00c68bc31031eb20da101d8ddf7c279b57ae3e9dcdcb19c679ca1
+run44_432  sha256 69e4454ca044e8fb5b36f3aecee390ba561a8628e46a79f8eeb53770a0bdebbb
+run44_448  sha256 d7c53902ea91ccf1bf647b15c816ca07a8145ea5744cf45bd9a150f92645fc13
+run44_464  sha256 eb41403a22e7952b88928d1682462850b5cb83cb6bb44a9d6659ff7f21a6054e
+run44_480  sha256 8c125d38699f56ca2c5a329eec61bfa1d594519ef72d41d40801f9135358d35f
+run44_496  sha256 6ef4b3122578dcc2115ea128ba4320e9910927da71c856dcda9946bef21152d6
+run45_000  sha256 cc722d6d0526cdd71143fe0d0f3a0117a309e9621e84d9a3e99d59e17a670fe3
+run45_016  sha256 78d042565235b37daac5c864ed5f434a8ed012efae802d32baaa4d8818fbd9fd
+run45_032  sha256 bb78ef624498cbe217511bd9928c5728b8056871f363bce13b677fbf5e26e255
+run45_048  sha256 3dcdcec6402823363e19f05ce6fe1c2e495b8e83f269806eab340c7a7fb6d873
+run45_064  sha256 d27a1d2a257579e474d2a89cff221700abc6a180d1269a5df3cf508617df4810
+run45_080  sha256 c947de675761d8452f937b211f05fadf9e94e82ebbd2447d2ac7a4aba172fdae
+run45_096  sha256 881785023cc04e65d917d1a81b5a330b96888c69607b855efe26b36b84f0ef8b
+run45_112  sha256 a30b7eb13d219ce04d3ceff6939d01f657fbc47f964b16c7db12885821b7a7fb
+run45_128  sha256 a3ca1edbef22e3bf9398ff39c545725022f297f50e51c6bcb2d290e51edd03ef
+run45_144  sha256 ff205c5c5da63b030e222b2e26db2ac1cd5dbf78fee9a1616b0ec4a58a7f21b7
+run45_160  sha256 cabf98cbd252b0642cfcd43cb438e212ff50a0325ad7024f2b3b7ba46dc0b45c
+run45_176  sha256 d17f618911bf7b7a9e0446f0e952303bb020db40ef95aab87996d6b7e2e70029
+run45_192  sha256 3ff73e98c15e06d7e7aed378724777b8800a3ca6b3041f86022b1dc80f196239
+run45_208  sha256 216bd32dd0ee2b9f77dd52b601720dee54939cf985f8a4cf0737717f0be2f4a7
+run45_224  sha256 a0ae4dd3b3493dec85b59a33b7f0fb8ccdb74e20d81afead40f2c8cb6aa95bf5
+run45_240  sha256 fcf4a0483cbbaf67dab96c575991630915f160a9e3809ceeb79f23a0d97ee96c
+run45_256  sha256 f632f0056a57f6f32cfe9706693c513bfe6e4a9b5946b68a9f0ff90a2fc3be5d
+run45_272  sha256 45f4d83e74386e83bf6c48371aed39a57180747da4f121c47cb99ed43d0ffb11
+run45_288  sha256 76ec450e23c4fcf81aa01280bec250132da31541d9cfa6645d7d1b8b86a45748
+   875 of 888 pieces, 13 min
+run45_304  sha256 6236319566292ecfa1228f58d88cabe1ea8ae92a6aceb596dd2365eccc2478df
+run45_320  sha256 1b56ed4a8658bc787c8500e0b6c122cea8ecf5cded7138fbc9509f184f6cc822
+run45_336  sha256 5f411e11ceb4c4c677efbc56eaab5a3cdf61c722c1763f97dc0a676f675e4bbb
+run45_352  sha256 71b2137a278f1397b416fa478e2d7445f7c642e0aba304613dacac93be24f6da
+run45_368  sha256 52ebfb6098370c8428bd182b7dd314809fad75fa2bb7c5ad827e2bda8ce2e866
+run45_384  sha256 d9d31c35632eba2321ff1f070bd1eadb2fbf2346ce928022943595fb6b942f24
+run45_400  sha256 9bd6c43a2e96961130b8c8a21df3ff4f81df74b2109156b223bd57b9cd6ee6f7
+run45_416  sha256 e0a3930d8e06da152a9defa144367baed5be3cef2fc2cd1a22949bc93d4489a5
+run45_432  sha256 c9bd08a134da0a49ac3ea3000d778c50f322bae8cb75d7c14cd6589bc6fe3ae4
+run45_448  sha256 d0895376475986fb596d2f55482a583357a3c7a14c5449f1e6c2067312cb09ca
+run45_464  sha256 1cef31a4c4b302c8a93676a3e3bac21380c37238b1423bd79298b5e9d8b92fbd
+run45_480  sha256 bbd77edbfa0276835387f674c37b90bebaaadc06349932312671638da5952fcb
+run45_496  sha256 8dd8fa51969c41a66b7afb210c551da314b639747b8fa203c8ea8acd17bd15ba
+--- checks in production
+box A: energy budget, worst draw, over the energy put in: 1.8e-06 pass (limit 1%)
+box B: energy budget, worst draw, over the energy put in: pass (limit 1%)
+power put in, all draws: 1 within 4 standard errors: pass (no mark hangs on it)
+divergence at the end, worst piece: 4.7e-09
+--- box A: X, 95% interval
+net 1, Re 4, guarded: +0.036  [+0.026, +0.046]  scatter between sign draws 0.014
+   counts: yes
+net 1, Re 8, guarded: +0.055  [+0.044, +0.066]  scatter between sign draws 0.013
+   counts: yes
+net 1, Re 16, guarded: +0.043  [+0.020, +0.067]  scatter between sign draws 0.027
+   counts: no
+net 2, Re 4, guarded: +0.034  [+0.026, +0.043]  scatter between sign draws 0.007
+   counts: yes
+net 2, Re 8, guarded: +0.042  [+0.026, +0.059]  scatter between sign draws 0.015
+   counts: yes
+net 2, Re 16, guarded: +0.039  [+0.008, +0.072]  scatter between sign draws 0.020
+   counts: no
+net side, Re 8, guarded: +0.049  [-0.000, +0.100]  scatter between sign draws 0.045
+   counts: yes   (side net: no mark)
+net 1, Re 8, plain signs: +0.045  [+0.032, +0.058]  scatter between sign draws 0.019
+net 1, Re 8, plain less guarded, 95%, no mark: -0.010  [-0.024, +0.005]
+net 2, Re 8, plain signs: +0.043  [+0.027, +0.059]  scatter between sign draws 0.012
+net 2, Re 8, plain less guarded, 95%, no mark: +0.002  [-0.013, +0.016]
+net 1, Re 8, renamed, 99%: +0.002  [-0.016, +0.022]  scatter between sign draws 0.020
+   holds 0 and inside +-0.05: pass
+net 1, Re 8, step halved, change of X, 99%: -0.005  [-0.025, +0.013]
+   inside +-0.05: pass
+net 1, Re 16, step halved, change of X, 99%: -0.008  [-0.049, +0.035]
+   inside +-0.05: pass
+A: no decision
+--- box B: Y, 95% interval
+net 1, plain signs by birth label: +0.009  [-0.006, +0.023]  scatter between sign draws 0.020
+   -uv above 0 in both twins (W2): pass;  put-back loss under a quarter in both: yes
+net 2, plain signs by birth label: +0.010  [-0.003, +0.023]  scatter between sign draws 0.026
+   -uv above 0 in both twins (W2): pass;  put-back loss under a quarter in both: yes
+Z large enough on both nets, same side: yes
+net 1, step halved, change of Y, 99%: -0.002  [-0.030, +0.026]
+   inside +-0.10: pass
+B: small here
+WORD: no decision
+DONE exit 0
