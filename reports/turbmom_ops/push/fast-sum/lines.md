@@ -15,6 +15,8 @@ Seen beforehand: Ragnar's card, Thorvald's report, programs and logs. No flow is
 | S6 | Single against double precision, same setting, S1 and S4 | moves by <= 0.1% | > 1% |
 | C1 | *Control:* Thorvald's own transform, 24 and 100, best of nine, in my program | gives his 0.90% | else my test is wrong |
 | C2 | *Control:* my method with half the points it needs | must miss S1 | if it passes, the line tests nothing |
+| S7 | *Added after S1 to S4 were in, before any number of its own.* **The vector sum:** three components, no divergence, made-up anisotropic averages with uv, y periodic with 32 heights; gain in 36 flux pairs, loss with the derivative on the memory's leg. Net exchange of uu, vv, ww, uv for each wave, summed over ages | <= 1% in every third of waves | > 3% |
+| C3 | *Control of the formulas:* the vector net summed over all waves gives or takes no energy, relative to what is moved | <= 1% | > 3%: formulas wrong |
 Between holds and fails: "holds with limits".
 
 **Time.** One core, nothing else running, best of at least 5 repeats, on arrays larger than the cache. Unit: one pair of heights at one age with the full vector load of 27 transforms forward, 54 back (Thorvald's count) and the products between, all timed, not counted. Compared at equal accuracy (S1 to S4 met) with Thorvald's transform at 24 and 100: 232 us each and 75 us for the products, on his machine; I time his again on mine.

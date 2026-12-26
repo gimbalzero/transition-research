@@ -1,0 +1,9 @@
+n 14, 24 heights, net summed over ages; rows: thirds of heights from the wall, columns: small to large waves
+gain over net
+ [[0.8 0.4 5.2]
+ [0.8 0.4 3.5]
+ [0.8 0.4 3. ]]
+reference against itself worst 0.030% [[0.0, 0.0, 0.003], [0.0, 0.0, 0.011], [0.0, 0.0, 0.03]]
+r 28 float64 worst 0.155% [[0.023, 0.023, 0.111], [0.026, 0.014, 0.155], [0.028, 0.011, 0.117]]
+r 28 float32 worst 0.155% [[0.023, 0.023, 0.112], [0.026, 0.014, 0.155], [0.028, 0.011, 0.117]]
+wall 33 s
