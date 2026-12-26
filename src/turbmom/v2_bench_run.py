@@ -305,10 +305,11 @@ def cap_tight(job):
 class RealTime:
     """real_time.md: form 1c's own motion from a start without a past (T = 0), no search: exact linear motion, exchange by the trapezoid, the cap on every age after every step.
     No search.  Not solved exactly: motions below the border (a share of the largest of their block and wave) have no memory; births older than the window are dropped; h is taken at the start of a step.
+    whole: a birth enters the exchange whole, as 1; off (the frozen way): as the projector on the motions above the border.  From the first step on both are cut at the border by the cap.
     watch: after every step the largest eigenvalue of S = G R(birth) G^H against R(t), over all ages, on the motions above the border.  All that decides the next step is in state(), saved after every step"""
-    def __init__(self, ch, Um, R, dt, window, border=1e-6, pool=None, Q=0, st=None, off=False, watch=False):
+    def __init__(self, ch, Um, R, dt, window, border=1e-6, pool=None, Q=0, st=None, off=False, watch=False, whole=False):
         from .v2_bench_cap import Cap
-        self.border, self.watch, self.over = border, watch, 0.0
+        self.border, self.watch, self.over, self.whole = border, watch, 0.0, whole
         self.J = int(round(window / dt))
         self.m = B.March(ch, Um, R, dt, self.J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=self.capped(Cap, border, pool), Q=Q, off=off)
         self.ch, self.bad, self.track, self.due = ch, 0, [], None
@@ -327,7 +328,7 @@ class RealTime:
                 G = inside(c, G, birth)
                 self.bad += c.bad - was
                 return G
-            go.start = c.start
+            go.start = (lambda G: G) if self.whole else c.start
             return go
         return make
 
