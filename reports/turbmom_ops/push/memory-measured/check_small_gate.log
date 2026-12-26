@@ -1,0 +1,10 @@
+$ python check_small_gate.py carry 12 77
+carry, class s, 12 draws: length / theory 0.9997 +- 0.0005, f 0.992 [0.960, 1.024] -> pass
+carry, class T, 12 draws: length / theory 0.9992 +- 0.0005, f 0.975 [0.946, 1.009] -> pass
+carry, ln f(T) - ln f(s) = -0.017 [-0.056, +0.021] -> pass
+gate, carry: pass
+$ python check_small_gate.py both 12 78
+both, class s, 12 draws: length / theory 0.9991 +- 0.0006, f 0.925 [0.844, 1.023] -> MISS
+both, class T, 12 draws: length / theory 1.0005 +- 0.0006, f 1.071 [0.904, 1.345] -> MISS
+both, ln f(T) - ln f(s) = +0.147 [+0.002, +0.338] -> MISS
+gate, both: GIVEN UP

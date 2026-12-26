@@ -1,4 +1,17 @@
-# Plan: like-sized against larger partners at the small sizes (Dashiell, 26 December 2026; draft, not judged, no window run)
+# Plan: like-sized against larger partners at the small sizes (Dashiell, 26 December 2026)
+**GIVEN UP at its gate, 26 December 20:35 UTC. No window was run and none will be under this plan.** S against E gives no word on partners, and nothing replaces it.
+
+| Gate (`check_small_gate.log`) | f of s | f of T | ln f(T) - ln f(s) | |
+|---|---|---|---|---|
+| carrying alone | 0.99 [0.96, 1.02] | 0.98 [0.95, 1.01] | -0.02 [-0.06, +0.02] | pass |
+| carrying and viscosity | 0.93 [0.84, 1.02] | 1.07 [0.90, 1.35] | +0.15 [0.00, +0.34] | **miss, all three** |
+
+What the miss is: the lengths agree with the theory within 0.1% (0.9991 +- 0.0006, 1.0005 +- 0.0006). With viscosity, forgetting by this one large flow changes the length so little that an error of 0.0006 in length is 5 to 10% or more in f.
+So it is mainly a lack of precision; the difference sits just clear of zero, so a small bias isn't excluded either. In turbulence the length depends far more on f (section 3), so this flow asks more of the reading than the runs would. That is a remark after the fact, by the plan's author; it doesn't change the result.
+A new gate would be a new plan, by somebody else, with a judge who is told of this miss. The twin test and the scatter trial were stopped or never started; the open places below stay open.
+
+*The plan as it was before the gate:*
+
 **Why:** class S of the plan has its trios at waves 16 to 23.5 and class E at 5 to 12.7. They differ in wave size as well as in partner, so D_S says nothing on partners (judge, `push_memory_measured_amendment_gate.md`, finding 2).
 Until this plan has run, S against E gives no word on partners. **Written before any window of sets 4 to 6 was read; it runs whatever they say** (coordinator, 26 December).
 
@@ -15,12 +28,12 @@ Reading, theory, f, length and cut, groups, draws, words and their lines: as in 
 ## 2. Runs (`run3.py`)
 | Set | N, viscosity | Step | Lags | Windows | Use, as set |
 |---|---|---|---|---|---|
-| 7 | 96, 0.0169 | 0.006 | 20 to 0.24 | @W7@ | 4 |
-| 8 | 128, 0.0118 | 0.003 | 20 to 0.24 | @W8@ | 5 |
-| 9 | 128, 0.0169 | 0.003 | 20 to 0.24 | @W9@ | 6, resolution of set 7 |
+| 7 | 96, 0.0169 | 0.006 | 20 to 0.24 | not fixed | 4 |
+| 8 | 128, 0.0118 | 0.003 | 20 to 0.24 | not fixed | 5 |
+| 9 | 128, 0.0169 | 0.003 | 20 to 0.24 | not fixed | 6, resolution of set 7 |
 
 Order 7, 9, 8, after sets 4 to 6. New seeds 71 to 74, 81 to 84, 91 to 94, new spin-ups. Lags are half as far apart, since these trios forget faster: the theory's curves reach 5% at 0.19 (s) and 0.14 (T) at the higher viscosity. At least 20 groups a set.
-Windows fixed from a trial of scatter, averages not printed: @TRIAL@
+Windows fixed from a trial of scatter, averages not printed: not run.
 
 ## 3. The weak spot, told beforehand
 At these waves viscosity does most of the forgetting. On set 1's spectrum, length / theory would be:
@@ -34,9 +47,9 @@ So "too long" can hardly be told from "holds", and an error of 1% in length is 1
 
 ## 4. Gate and checks; lines pushed before their first runs
 - `check_small.py`, done: a nudge hands out no energy in sum; the simulation's operators against the theory's sum at lag 0: s 0.996 +- 0.008, T 0.991 +- 0.006.
-- `check_small_gate.py`, carrying alone and carrying with viscosity, production's legs, 12 draws, seeds 77 and 78: f and its interval within 0.87 to 1.15, and D_T with its interval within +-0.14. **Any miss: the comparison is given up, not repaired.** @GATE@
-- `check_twin3.py`: reading against pairs of true runs in turbulence, 2%. @TWIN@
-- Known factor 0.6 put into made-up windows at the planned numbers of windows, 400 repeats: mean f within 2%, and the 95% interval holds the truth at least 90% of the time. @COVER@
+- `check_small_gate.py`, carrying alone and carrying with viscosity, production's legs, 12 draws, seeds 77 and 78: f and its interval within 0.87 to 1.15, and D_T with its interval within +-0.14. **Any miss: the comparison is given up, not repaired.** **Missed, see top.**
+- `check_twin3.py`: reading against pairs of true runs in turbulence, 2%. Stopped unfinished.
+- Known factor 0.6 put into made-up windows at the planned numbers of windows, 400 repeats: mean f within 2%, and the 95% interval holds the truth at least 90% of the time. Not run.
 - In production: steadiness, k_max eta, set 9 against set 7, halved step on 4 windows, as in section A6 of the amendment.
 
 ## 5. What is expected, so that nobody takes it for a blind prediction
