@@ -1,0 +1,33 @@
+## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
+*Draft: the words of the real-time runs are not read yet and are missing under Outcome.*
+
+**Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
+
+**Reasoning.** Every pair-average closure is a rule for the memory G. Steady state, per wave:
+
+    0 = L R + R L^H + Y + Y^H,   Y = int dtau [F + S R] G^H,   nu U' - <uv> = -y
+
+The sum of tr Y over the waves is zero at every age for any G and R, so each partner sum checks itself.
+Form 1c: dG/dtau = (L - h) G, then G -> M G so that what survives of a birth never exceeds what is there now,
+
+    G(t,t') R(t') G(t,t')^H <= R(t)
+
+In a steady state R(t') = R(t), and a program that uses the present R looks right. In motion it isn't: the survivors belong to the R of their birth. I had that wrong first.
+A search renews R from held F, S and G. That is not 1c's motion, so its failure says nothing about 1c. Real time does say something, whatever comes: hence the change of road. There a memory cut at 1.5 units may be what is seen, and not 1c, because 1c's memory need not fade. So one run drops nothing (RT6), and it decides what the sentences may be about.
+
+**Outcome.** Screen-grade, one coarse net and box, Re_tau 150 (`push/bench/report.md`).
+- The bench agrees with a second program within 0.05% on a closure without fading and cap.
+- No steady state of 1c was found: "didn't settle", "no answer", "died" by a line. **No answer about 1c.**
+- Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
+- Exchange off: swirls take 22 units to be called dead, and their energy first rises.
+- Real time of 1c: *not read yet.*
+
+**Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
+
+**Taught.**
+1. Test a real-time program on states that change; a steady test can't see a wrong birth time.
+2. Run the dead control first. It showed that "no answer" and "not dying" are different.
+3. Look at a start's stress: <uv> above the wall stress can't be held by any steady mean flow.
+4. A guard's refusal is an answer. Asking it in halves is going round it.
+
+**Unsure.** Whether the cap's kink, its border or a repelling state stops the search. Whether this box holds swirls under the exact equations at all: C-exact answers that.
