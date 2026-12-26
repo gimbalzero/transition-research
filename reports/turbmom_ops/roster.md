@@ -103,6 +103,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
 | **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | done, idea parked |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
+| **Leander** (the second; name given twice by mistake) | runner: form 1c in real time, RT5 | keeps long runs alive | writes down exactly what happened | at work |
 | **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
 | **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | done |
 | **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
@@ -187,6 +188,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | at work |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
 | **Severine** | judge: does the cap keep a memory alive | neutral | | done |
+| **Rosmarin** | runner: form 1c in real time with full memory, RT6 | long runs | strict about what was checked | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
