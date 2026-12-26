@@ -1,0 +1,7 @@
+one trio at fixed directions: 24 conditions have rank 12 of 16 -> free trio averages without turning: 4
+  <uuu> at order s against T: miss 1.4e-03
+  wave 0 order s of <uu> 4.4e-04, <N u> 1.2e-03 (its two parts 6.8e-04), <NN> 4.7e-04 ; sampling error 1.6e-03
+  wave 1 order s of <uu> 4.8e-04, <N u> 1.4e-03 (its two parts 6.2e-04), <NN> 2.2e-03 ; sampling error 1.6e-03
+  wave 2 order s of <uu> 5.6e-04, <N u> 2.8e-03 (its two parts 1.5e-03), <NN> 2.1e-03 ; sampling error 1.6e-03
+(4) by the real-space solver, 3 waves, 5 fields, viscosity on: miss 3.6e-14
+control, T that breaks the 24 conditions: order s of <N u> 1.6591521610617381

@@ -1,0 +1,40 @@
+# pair averages taken from the flows themselves
+import numpy as np
+from core import *
+N=16; S=Net(N,(.3,.2,.1)); nu=.1; X,Y,Z=S.x
+def flow(E,h): b=np.sqrt(E); return np.stack([b[2]*h*np.sin(Z)+b[1]*np.cos(Y), b[0]*h*np.sin(X)+b[2]*np.cos(Z), b[1]*h*np.sin(Y)+b[0]*np.cos(X)])
+rng=np.random.default_rng(2); Sg=rng.normal(size=(3,3)); Sg=Sg+Sg.T; Sg-=np.eye(3)*np.trace(Sg)/3; Sg/=np.linalg.norm(Sg)
+Qs=[]
+while len(Qs)<12:
+    q=np.linalg.qr(rng.normal(size=(3,3)))[0]; q*=np.sign(np.linalg.det(q)); Qs.append(q)
+rs=rng.normal(size=(6,3))*2; eps=.01
+def corr(ah,bh,Q,r): # <a_i(x+r) b_j(x)> in space frame; body r'=Q^T r
+    ph=np.exp(1j*np.einsum('i,ixyz->xyz',Q.T@r,S.K0)); M=np.einsum('ixyz,jxyz,xyz->ij',ah,bh.conj(),ph).real/N**6; return Q@M@Q.T
+def ens(s,hands=(1,-1),t2=1.5):
+    tot={}
+    for lam,sl in zip((.5,1),s):
+        for h in hands:
+            for Q in Qs:
+                E=lam**2*(1+eps*sl*np.array([Q[:,i]@Sg@Q[:,i] for i in range(3)])); assert E.min()>0
+                u=flow(E,h); uh=F(u.astype(complex)); r0,_,_=dflow(S,uh,nu,None); fh=-r0  # force = what is needed to stay steady
+                # is it nu q^2 u, and does the flow stay? second time by stepping
+                assert np.abs(fh-nu*uh).max()/N**3<1e-13
+                vh=uh.copy()
+                if s_step:
+                    for _ in range(30):
+                        k1=dflow(S,vh,nu,fh)[0];k2=dflow(S,vh+.025*k1,nu,fh)[0];k3=dflow(S,vh+.025*k2,nu,fh)[0];k4=dflow(S,vh+.05*k3,nu,fh)[0]; vh=vh+.05/6*(k1+2*k2+2*k3+k4)
+                g=I(uh).real; gg=S.grad(uh,S.K0).real; ph=np.einsum('ij...,ji...->...',gg,gg); p=F(ph.astype(complex))*S.i0  # pressure
+                for nm,a,b in(('uu',uh,uh),('uu two times',vh,uh),('ff',fh,fh),('fu',fh,uh),('vorticity-u',I(0*uh) if 0 else F(np.stack([gg[1,2]-gg[2,1],gg[2,0]-gg[0,2],gg[0,1]-gg[1,0]]).astype(complex)),uh)):
+                    tot.setdefault(nm,0); tot[nm]=tot[nm]+np.array([corr(a,b,Q,r) for r in rs])/len(Qs)/len(hands)/2
+                tot['pressure pair (4 swirls)']=tot.get('pressure pair (4 swirls)',0)+np.array([(np.abs(p)**2*np.exp(1j*np.einsum('i,ixyz->xyz',Q.T@r,S.K0))).sum().real/N**6 for r in rs])/len(Qs)/len(hands)/2
+    return tot
+s_step=True
+cases={'1,1':(1,1),'5,0':(5,0),'-6,2.75':(-6,2.75),'-25,7.5':(-25,7.5)}
+for hands in((1,-1),(1,),(-1,)):
+    s_step= hands==(1,-1)
+    T={c:ens(s,hands) for c,s in cases.items()}; b=T['1,1']; r0=ens((0,0),hands)
+    print('hands',hands)
+    for nm in b:
+        lop=np.abs(b[nm]-r0[nm]).max(); print('  %-26s lopsided part %.2e'%(nm,lop),' difference/round:',{c:float('%.1e'%(np.abs(T[c][nm]-b[nm]).max()/np.abs(b[nm]).max())) for c in cases if c!='1,1'})
+s_step=False
+bad=ens((1,1.1),(1,)); b=ens((1,1),(1,)); print('control s=(1,1.1): uu differs by %.1e'%(np.abs(bad['uu']-b['uu']).max()/np.abs(b['uu']).max()))

@@ -1,0 +1,30 @@
+import numpy as np, time
+from core import *
+rng=np.random.default_rng(7); t0=time.time()
+nets={3:[(1,0,0),(0,1,1),(1,1,1)],6:[(1,0,0),(0,1,0),(1,1,0),(0,1,1),(1,0,-1),(1,-1,1)]}
+worst=dict(alg=0,half=9,carry=0,visc=0); noshift=9
+for N in(16,20):
+  for n,wv in nets.items():
+    for d in range(5):
+      am=[ramp(p,rng,.3) for p in wv]; fa=[ramp(p,rng,.7) for p in wv]
+      for j in range(3):
+        k=rng.normal(size=3)*1.5; S=Net(N,k); u=field(S,wv,am); fh=F(field(S,wv,fa).astype(complex)); nu=.3
+        T=taylor(S,u,nu,2,fh); q=k@k; C=C2(k,wv,am); sc=np.abs(C).max()
+        ex=S.P*nu**2*q*q/2-C/2
+        e=np.abs(T[2]-ex).max()/(sc/2); worst['alg']=max(worst['alg'],e); worst['visc']=max(worst['visc'],np.abs(T[1]+nu*q*S.P).max())
+        worst['half']=min(worst['half'],np.abs(T[2]-S.P*nu**2*q*q/2+C/4).max()/(sc/2))
+        Tc=taylor(S,u+np.array([100.,-40,70])[:,None,None,None],nu,2,fh); worst['carry']=max(worst['carry'],np.abs(Tc[2]-T[2]).max()/(sc/2))
+  print('grid',N,worst,'t',time.time()-t0,flush=True)
+# path shift left out (fixed-place change w, label phase at birth): must fail. And stepping.
+import core
+S=Net(20,(1.3,-.7,.9)); wv=nets[3]; am=[ramp(p,rng,.3) for p in wv]; fa=[ramp(p,rng,.7) for p in wv]; u=field(S,wv,am); fh=F(field(S,wv,fa).astype(complex)); nu=.3
+q=S.k@S.k; C=C2(S.k,wv,am); T=taylor(S,u,nu,2,fh)
+ag=[.0125,.025,.05,.1]
+G=run(S,u,nu,ag,.0125/2,force=lambda n,t:fh)
+for a,g in zip(ag,G):
+    est=2*(S.P*np.exp(-nu*q*a)-g)/a**2; print('step age',a,'rel err',np.abs(est-C).max()/np.abs(C).max())
+# leave the shift out
+old=core.Gout
+def G0(S,gu,wh,eh,ph): m=(I(ph)*I(wh)).mean((-3,-2,-1)); return S.P@(m.T@S.e)
+core.Gout=G0; g=core.run(S,u,nu,[.0125],.0125/2,force=lambda n,t:fh)[0]; est=2*(S.P*np.exp(-nu*q*.0125)-g)/.0125**2
+print('no shift: rel err',np.abs(est-C).max()/np.abs(C).max()); core.Gout=old

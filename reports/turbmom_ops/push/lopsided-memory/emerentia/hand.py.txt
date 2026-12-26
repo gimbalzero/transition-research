@@ -1,0 +1,16 @@
+import numpy as np
+from core import *
+z,w=np.polynomial.legendre.leggauss(4); eps=np.zeros((3,3,3))
+for i,j,k in((0,1,2),(1,2,0),(2,0,1)): eps[i,j,k]=1;eps[j,i,k]=-1
+Q=np.linalg.qr(np.random.default_rng(1).normal(size=(3,3)))[0]
+for h in(1,-1):
+    odd=0;ev=0;d1=0
+    for a,b in zip(z,w):
+        for f in np.arange(6)*np.pi/3:
+            n=Q@np.array([(1-a*a)**.5*np.cos(f),(1-a*a)**.5*np.sin(f),a]); S=Net(12,2*n); X,Y,Z=S.x
+            u=np.stack([h*np.sin(Z)+np.cos(Y),h*np.sin(X)+np.cos(Z),h*np.sin(Y)+np.cos(X)]); G=run(S,u,.1,[1.2],.05,steady=True)[0]
+            odd+=b/12*np.einsum('ijk,k,ij',eps,n,G).imag/2; ev+=b/12*np.trace(G).real/2
+            if a==z[0] and f==0: g=G
+    print('hand',h,'round memory %.6f, mirror-odd (imaginary) round part %.6f'%(ev,odd)); 
+    if h==1: g1=g
+    else: print('G of the other hand = conj:',np.abs(g-g1.conj()).max())

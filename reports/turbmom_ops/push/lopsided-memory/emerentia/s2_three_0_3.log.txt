@@ -1,0 +1,4 @@
+conditions 24 rank 24 free weights 56 of 80
+odd part of <ff> outside the three waves 2.9e-17, on them 3.3e-01
+trio ((1, 0, 0), (0, 1, 1)) |k| 3.0 grid 6 12 [('age^1', 'all 0.0000', 'free part 5.18e-17'), ('age^2', 'all 0.0000', 'free part 7.94e-16'), ('age^3', 'all 1.9992', 'free part 7.95e-01')]
+trio ((1, 0, 0), (0, 1, 1)) |k| 3.0 grid 8 16 [('age^1', 'all 0.0000', 'free part 4.02e-17'), ('age^2', 'all 0.0000', 'free part 5.60e-16'), ('age^3', 'all 1.9999', 'free part 7.95e-01')]

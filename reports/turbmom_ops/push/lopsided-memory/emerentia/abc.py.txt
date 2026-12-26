@@ -1,0 +1,36 @@
+# directional memory of the steady flow curl u = hand*u (three perpendicular waves), kick |k|=2, own Bloch code
+# usage: abc.py N dt ntheta nphi lam nu hand delta Tmax seed part nparts
+import numpy as np, sys, time
+from core import *
+a=sys.argv; N=int(a[1]);dt=float(a[2]);nth=int(a[3]);nph=int(a[4]);lam=float(a[5]);nu=float(a[6]);hand=int(a[7]);dl=float(a[8]);Tm=float(a[9]);seed=int(a[10])
+x,w=np.polynomial.legendre.leggauss(nth); rng=np.random.default_rng(seed); Q=np.linalg.qr(rng.normal(size=(3,3)))[0]
+dirs=[];wt=[]
+for i in range(nth):
+    for j in range(nph):
+        # upper half only where possible: G(-k)=conj G(k); real parts only are used
+        if x[i]<-1e-12 : continue
+        f=2*np.pi*(j+.5*(i%2))/nph; st=(1-x[i]**2)**.5; dirs.append(Q@np.array([st*np.cos(f),st*np.sin(f),x[i]])); wt.append(w[i]*(1 if x[i]>1e-12 else .5))
+wt=np.array(wt)/sum(wt); ages=np.round(np.arange(.1,Tm+1e-9,.1),10)
+def flow(S,E): # energy per wave along x,y,z = E_i
+    X,Y,Z=S.x; b=np.sqrt(E); h=hand
+    return np.stack([b[2]*h*np.sin(Z)+b[1]*np.cos(Y), b[0]*h*np.sin(X)+b[2]*np.cos(Z), b[1]*h*np.sin(Y)+b[0]*np.cos(X)])
+eye=np.eye(3); R=np.zeros(len(ages)); al=np.zeros(len(ages)); be=np.zeros(len(ages)); odd=np.zeros(len(ages)); rodd=np.zeros(len(ages)); t0=time.time()
+eps=np.zeros((3,3,3)); 
+for i,j,k in((0,1,2),(1,2,0),(2,0,1)): eps[i,j,k]=1;eps[j,i,k]=-1
+for m,(n,wq) in enumerate(zip(dirs,wt)):
+    S=Net(N,2*n); P=S.P; G0=run(S,flow(S,lam**2*np.ones(3)),nu,ages,dt,steady=True)
+    R+=wq*np.trace(G0,axis1=1,axis2=2).real/2; rodd+=wq*np.einsum('ijk,k,tij->t',eps,n,G0).real
+    np.savez(f"part_{N}_{nth}_{lam}_{nu}_{hand}.npz",m=m,R=R,al=al,be=be)
+    for i in range(3):
+        e=eye[i]; g=[run(S,flow(S,lam**2*(1+s*dl*e)),nu,ages,dt,steady=True) for s in(1,-1)]
+        D=(g[0]-g[1])/(2*dl)          # d G / d s for n.S.n=1 on wave i
+        Pi=np.outer(e,e)-eye/3
+        al+=wq*np.einsum('tij,ij->t',D,P@Pi@P).real; be+=wq*np.einsum('tii->t',D).real*(n[i]**2-1/3)
+        odd+=wq*np.einsum('ijk,k,tij->t',eps,n,D).real*(n[i]**2-1/3)
+# (progress is saved)
+# G1=U1 PSP+U2 nSn P : al=7/3U1-2/3U2, be=-2/3U1+4/3U2
+U=np.linalg.solve(np.array([[7/3,-2/3],[-2/3,4/3]]),np.stack([al,be]))
+name=f"abc_{N}_{nth}x{nph}_l{lam}_nu{nu}_h{hand}_d{dl}_s{seed}"
+np.savez(name+'.npz',ages=ages,R=R,U1=U[0],U2=U[1],odd=odd,rodd=rodd)
+print(name,'dirs',len(dirs),'time %.0f'%(time.time()-t0))
+for t,r,p,q,o,ro in zip(ages,R,*U,odd,rodd): print('%.1f R %.5f U1 %.6f U2 %.6f odd %.1e rodd %.1e'%(t,r,p,q,o,ro))

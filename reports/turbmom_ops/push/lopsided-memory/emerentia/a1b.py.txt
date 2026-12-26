@@ -1,0 +1,23 @@
+# stepping order, and a force white in time
+import numpy as np
+from core import *
+rng=np.random.default_rng(7)
+wv=[(1,0,0),(0,1,1),(1,1,1)]; w6=[(1,0,0),(0,1,0),(1,1,0),(0,1,1),(1,0,-1),(1,-1,1)]
+for net in (wv,w6):
+  am=[ramp(p,rng,.3) for p in net]; fa=[ramp(p,rng,.7) for p in net]; S=Net(16,(1.3,-.7,.9)); u=field(S,net,am); fh=F(field(S,net,fa).astype(complex)); nu=.3; q=S.k@S.k; C=C2(S.k,net,am)
+  ag=[.005,.01,.02,.04]; G=run(S,u,nu,ag,.005/2,force=lambda n,t:fh)
+  E=[2*(S.P*np.exp(-nu*q*a)-g)/a**2 for a,g in zip(ag,G)]
+  print('steps',[float(np.abs(e-C).max()/np.abs(C).max()) for e in E],'Richardson',np.abs(2*E[0]-E[1]-C).max()/np.abs(C).max())
+  # white force: strength D so that input per unit time ~ u^2
+  M=60; res=[]
+  ag=[.01,.02,.04]; nst=4
+  for d in range(M):
+    n0=[[np.asarray(z) for z in [ramp(p,rng,.5) for p in net]] for _ in range(4*nst)]
+    e=0
+    for sg in(1,-1):
+      fl=[F(field(S,net,[sg*a for a in x]).astype(complex))/np.sqrt(.01/nst) for x in n0]
+      G=run(S,u,nu,ag,.01/nst,force=lambda n,t:fl[n]); e=e+np.array([2*(S.P*np.exp(-nu*q*a)-g)/a**2 for a,g in zip(ag,G)])/2
+    res.append(e)
+  res=np.array(res); m=res.mean(0); se=res.std(0)/M**.5
+  R=2*res[:,0]-res[:,1]
+  print('white: rel err',[float(np.abs(x-C).max()/np.abs(C).max()) for x in m],'se',(se.max((1,2))/np.abs(C).max()).tolist(),'Richardson',np.abs(R.mean(0)-C).max()/np.abs(C).max(),'se',R.std(0).max()/M**.5/np.abs(C).max(),flush=True)

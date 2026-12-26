@@ -1,0 +1,18 @@
+plane trio 1 rank 7 k [-1.12 -1.85 -0.35] real part: size 3.5862, free of exchange 2.2e+00 | imaginary part: size 1.0077, free of exchange 8.9e-01
+    G3 = m*C[X], m=-0.15314, residual 9.2e-01
+plane trio 1 rank 7 k [0.59 1.59 0.15] real part: size 4.8100, free of exchange 2.7e+00 | imaginary part: size 1.3137, free of exchange 1.2e+00
+    G3 = m*C[X], m=-0.28814, residual 7.9e-01
+plane trio 1 rank 7 k [-0.77 -1.1   1.05] real part: size 11.3875, free of exchange 4.3e+00 | imaginary part: size 1.4656, free of exchange 1.4e+00
+    G3 = m*C[X], m=-0.58010, residual 4.8e-01
+trio 2 rank 6 k [ 2.29  0.38 -1.73] real part: size 12.7138, free of exchange 7.4e+00 | imaginary part: size 1.8847, free of exchange 1.7e+00
+    G3 = m*C[X], m=-0.40373, residual 7.4e-01
+trio 2 rank 6 k [-1.34  2.24  0.28] real part: size 16.6947, free of exchange 9.3e+00 | imaginary part: size 2.2830, free of exchange 2.2e+00
+    G3 = m*C[X], m=-0.49921, residual 6.5e-01
+trio 2 rank 6 k [-2.42 -0.12 -1.63] real part: size 1.7164, free of exchange 1.4e+00 | imaginary part: size 0.5921, free of exchange 5.3e-01
+    G3 = m*C[X], m=-0.20690, residual 8.8e-01
+trio 3 (unequal) rank 7 k [-0.88 -0.68 -1.  ] real part: size 3.7623, free of exchange 1.1e-01 | imaginary part: size 0.3651, free of exchange 3.1e-01
+    G3 = m*C[X], m=-0.36167, residual 2.2e-01
+trio 3 (unequal) rank 7 k [ 0.77 -0.09 -0.83] real part: size 3.4869, free of exchange 2.9e-02 | imaginary part: size 0.1197, free of exchange 1.1e-01
+    G3 = m*C[X], m=-0.46027, residual 5.4e-02
+trio 3 (unequal) rank 7 k [ 0.57  1.16 -2.3 ] real part: size 17.5954, free of exchange 6.0e+00 | imaginary part: size 2.4623, free of exchange 2.0e+00
+    G3 = m*C[X], m=-0.40002, residual 6.6e-01

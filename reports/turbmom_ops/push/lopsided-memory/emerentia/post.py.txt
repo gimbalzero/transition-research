@@ -1,0 +1,23 @@
+import numpy as np
+from scipy.interpolate import CubicSpline as CS
+L=lambda N,q,l,nu='0.1',d='0.05',s=0: np.load(f'abc_{N}_{q}_l{l}_nu{nu}_h1_d{d}_s{s}.npz')
+print('b3: polynomial fit of U/age^2 through ages .1 to .5, limit age 0, per lam^2; (2) gives -0.14921, 0.01466, round -0.35836')
+for N,q,s in((16,'5x8',0),(20,'6x10',3)):
+    for l in('0.5','1.0'):
+        f=L(N,q,l,s=s); t=f['ages'][:5]; g=lambda y:np.polyfit(t,y[:5]/t**2,4)[-1]/float(l)**2
+        print(N,l,'%.5f %.5f'%(g(f['U1']),g(f['U2'])),'round %.5f'%g(f['R']-(np.exp(-.4*f['ages']))))
+print('kick-size (delta) check, lam 1: max |U(.05)-U(.1)|',max(np.abs(L(16,'5x8','1.0')[u]-L(16,'5x8','1.0',d='0.1')[u]).max() for u in('U1','U2')))
+print('P1 in I. viscosity left out exactly: g_lam(t)=s g(lam t) one curve. With nu=0.1: at equal round memory, factor between classes; and with exp(-nu k^2 t) divided out of both:')
+tt=np.linspace(0,1.8,1801)
+for r in(.8,.7,.6,.5):
+    o=[]
+    for l,nu in(('0.5','0.1'),('1.0','0.1'),('1.0','0.0')):
+        f=L(16,'5x8',l,nu=nu); v=np.exp(4*float(nu)*tt); R=CS(np.r_[0,f['ages']],np.r_[1,f['R']])(tt)*v; U=[CS(np.r_[0,f['ages']],np.r_[0,f[u]])(tt)*v for u in('U1','U2')]
+        i=np.argmax(R<r); o.append((l,nu,None if not (R<r).any() else (round(float(U[0][i]),4),round(float(U[1][i]),4))))
+    print('  stripped round',r,o)
+print('b2 with nu=0 (classes exact copies of each other): D5')
+f=L(16,'5x8','1.0',nu='0.0'); a=np.r_[0,f['ages']]; R=CS(a,np.r_[1,f['R']]);U=[CS(a,np.r_[0,f[u]]) for u in('U1','U2')]
+rm=(R(tt)+R(tt/2))/2; cu=lambda y:np.r_[0,np.cumsum((y[1:]+y[:-1])/2*(tt[1]-tt[0]))]
+for r in(.6,.45,.3):
+    if not (rm<r).any(): print('  round',r,'not reached by age 1.8'); continue
+    i=np.argmax(rm<r); g=lambda s:np.array([cu(s[0]*u(tt/2)/2+s[1]*u(tt)/2)[i] for u in U]); b=g((1,1)); print('  round',r,'age %.2f'%tt[i],{s:round(float(np.hypot(*(g(s)-b))/max(np.hypot(*g(s)),np.hypot(*b))),3) for s in((5,0),(-6,2.75),(-25,7.5))})

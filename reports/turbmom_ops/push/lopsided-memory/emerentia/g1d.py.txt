@@ -1,0 +1,18 @@
+import numpy as np, warnings; warnings.filterwarnings('ignore')
+from core import *
+rng=np.random.default_rng(9); W=[np.array(v,float) for v in((1,0,0),(0,1,1),(-1,-1,-1))]
+am=[ramp(v,rng,.4) for v in W]; k=rng.normal(size=3)*1.5; S=Net(16,k); u=field(S,W,am); c=taylor(S,u,0,3); s=np.trace(-2*c[2]).real/2
+print('algebra: age3/(round age2)^1.5 = %.6f'%(np.abs(c[3]).max()/s**1.5))
+for t in(.04,.02,.01):
+    d=(run(S,u,0,[t],t/8)[0]-run(S,-u,0,[t],t/8)[0])/2/t**3; print('stepping, odd part at age',t,'rel. difference from algebra %.1e'%(np.abs(d-c[3]).max()/np.abs(c[3]).max()))
+# scale of the lopsided age^3 part that no exchange fixes, trio of g1c, unit amplitudes
+z,w=np.polynomial.legendre.leggauss(8)
+for sh,K,fr in((((1,0,0),(0,1,1)),3.,.56213),(((1,0,0),(0,1,1)),.6,.01797),(((2,1,0),(-1,0,1)),.8,.03976)):
+    p,q=[np.array(v,float) for v in sh]; W=[p,q,-(p+q)]; r=0
+    for a,b in zip(z,w):
+        for f in np.arange(16)*np.pi/8:
+            n=np.array([(1-a*a)**.5*np.cos(f+.1),(1-a*a)**.5*np.sin(f+.1),a])
+            for v in W:
+                Pm=np.eye(3)-np.outer(v,v)/(v@v); e=np.linalg.svd(Pm)[0][:,:2].T
+                r+=b/32*sum(np.trace(C2(K*n,[v],[x+0j]))/2 for x in e)/2
+    print('trio',sh,'|k|',K,'free part / (round age2 scale)^1.5 = %.1e'%(fr/r**1.5))

@@ -1,0 +1,11 @@
+beta -1.0: energy sum 7e-16; inflow into empty direction +0.695; turning 4e-16; round part differs by 0e+00
+beta +0.0: energy sum -3e-16; inflow into empty direction +0.808; turning 2e-16; round part differs by 0e+00
+beta +0.5: energy sum -3e-16; inflow into empty direction +0.864; turning 4e-16; round part differs by 0e+00
+beta +1.0: energy sum 8e-16; inflow into empty direction +0.920; turning 2e-16; round part differs by 0e+00
+  memory part of the lopsided exchange, beta -1.0: size/size(beta=1) = 1.000, share of it in all of X1: 0.46
+  memory part of the lopsided exchange, beta +0.5: size/size(beta=1) = 0.500, share of it in all of X1: 0.46
+  memory part of the lopsided exchange, beta +1.0: size/size(beta=1) = 1.000, share of it in all of X1: 0.46
+
+real	0m0.705s
+user	0m0.642s
+sys	0m0.060s
