@@ -99,6 +99,8 @@ The sentences of section 4 stand with the subject so chosen; 'form 1c's swirls d
 **Commands:** as in section 6 with X = RT6 or RT4x (RT4x in the folder that holds RT4's state). They write `X_figures.closed` at every whole t by themselves. For RT1, RT2, RT3, RT4 and RT5, on their own machine after their end: `python tools/v2_bench_channel.py figures X ~/bench_states`; it prints only a hash. **Nobody opens or pushes a `_figures.closed` file before the words may be read.** Then `python tools/v2_bench_channel.py RTwindows FOLDER` with the csv files.
 **Order:** no word of RT1 to RT5 is read before this stands committed, RT6 and RT4x have started and C-exact's word is committed. Sentences on form 1c wait for both runs.
 
+**P, Q and K: not opened, waiting for the owner** (Ada, 26 December 12:34 UTC). A safety control refused a runner's push of RT4's figures. No runner is asked for any figures, no other way to them is sought, and any that have reached a branch stay unread. Until that is settled every sentence has the subject 'form 1c with its memory cut at 1.5 units' (RT4x: 3), and nothing is said of form 1c itself.
+
 ## 5. Why this and not following a stirred channel down
 Its answer means something whatever it is; a search's silence doesn't. Following needs a Newton program for equations with a cap that has kinks, and a stirred state on this net. If RT1 lives, its last state is the better start for Newton. If it dies, following is next: it can find a state that real time leaves.
 

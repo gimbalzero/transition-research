@@ -53,7 +53,7 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 
 What the control taught: swirls that nothing keeps up take 22 units to be called "died", and their energy rises for a while. **"No answer" at t = 20 must not be read as "not dying".**
 The strong start asks for 1.48 times the stress the driving can hold, so the first units are an adjustment and not a trait of the closure.
-What may be said of "form 1c" and what only of "form 1c with its memory cut" follows section 4a, fixed before any word was read.
+What may be said of "form 1c" and what only of "form 1c with its memory cut" follows section 4a, fixed before any word was read. **The memory figures P, Q and K are not opened and wait for the owner:** a safety control refused a runner's push of them. Without them nothing is said of form 1c itself.
 
 ## Not run
 A3, A4a to c, B1, B2, W and R (lower Re_tau) of [plan.md](plan.md): they need a settled A1. E1 to E3 of [amendment_ratio.md](amendment_ratio.md) (form 1c on waves spaced by ratio): held, for the same reason. RT1x: only if RT1's word is "no answer".
