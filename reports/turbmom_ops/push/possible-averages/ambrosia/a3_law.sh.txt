@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia
+while ! grep -q ALL a3_prog.log; do sleep 3; done
+for l in g p; do rm -f q_$l.out; LAW=$l ./proc_law a3_1001_i.bin 1 24 768 .025 5 3001 1 q_$l.out; done; echo LAWS >> a3_prog.log

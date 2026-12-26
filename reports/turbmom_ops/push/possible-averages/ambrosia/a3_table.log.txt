@@ -6,20 +6,25 @@ net 1001 start i  W1 M 24 h 0.00625 noise x1      t=2 D 0.004 [-0.013,0.020] tra
 net 1001 start i  W1 M 24 h 0.0125 noise x1      t=2 D 0.006 [-0.013,0.021] traces off +0.014 +0.009 -0.005 | t=5 D 0.016 [-0.009,0.027] traces off -0.004 -0.031 +0.002
 net 1001 start i  W1 M 24 h 0.025  noise x1      t=2 D 0.011 [-0.012,0.025] traces off +0.019 +0.007 -0.016 | t=5 D 0.038 [0.027,0.048] traces off -0.052 -0.036 +0.001
 net 1001 start i  W1 M 24 h 0.05   noise x1      t=2 D 0.011 [-0.012,0.023] traces off +0.004 +0.019 -0.010 | t=5 D 0.054 [0.044,0.064] traces off -0.052 -0.074 -0.003
-p_1001_i_W1_M72_h0.0125_n1.out unfinished 160
+net 1001 start i  W1 M 72 h 0.0125 noise x1      t=2 D -0.009 [-0.014,0.013] traces off -0.000 +0.000 -0.009 | t=5 D 0.017 [-0.007,0.029] traces off -0.011 -0.031 -0.007
 net 1001 start i  W1 M 72 h 0.05   noise x1      t=2 D 0.007 [-0.013,0.021] traces off -0.001 -0.001 -0.016 | t=5 D 0.056 [0.046,0.065] traces off -0.072 -0.064 -0.014
 net 1001 start i  W1 M 72 h 0.1    noise x1      t=2 D 0.012 [-0.012,0.025] traces off -0.000 +0.008 -0.020
 net 1001 start i  W1 M 8  h 0.025  noise x1      t=2 D 0.017 [-0.006,0.029] traces off +0.030 +0.005 +0.001 | t=5 D 0.055 [0.046,0.064] traces off -0.032 -0.074 +0.026
 net 1001 start i  W1 M 8  h 0.05   noise x1.41421356 t=2 D 0.080 [0.070,0.090] traces off -0.075 -0.073 +0.015 | t=5 D nan [nan,nan] traces off +nan +nan +nan
 net 1001 start i  W1 M 8  h 0.05   noise x1      t=2 D 0.020 [0.009,0.031] traces off +0.016 +0.021 +0.004 | t=5 D 0.074 [0.066,0.083] traces off -0.077 -0.083 +0.030
 net 1001 start i  W1 M 8  h 0.1    noise x1      t=2 D 0.024 [0.015,0.034] traces off +0.028 +0.017 -0.006
+net 1001 start ii W0 M 24 h 0.0125 noise x1      t=2 D 0.013 [-0.012,0.030] traces off -0.010 -0.013 -0.016 | t=5 D 0.041 [0.027,0.055] traces off -0.038 -0.042 -0.037
 net 1001 start ii W0 M 8  h 0.05   noise x1      t=2 D 0.028 [0.018,0.041] traces off -0.053 -0.035 +0.012 | t=5 D 0.104 [0.093,0.115] traces off -0.097 -0.110 -0.069
+net 1001 start ii W1 M 24 h 0.0125 noise x1      t=2 D 0.012 [-0.013,0.029] traces off -0.032 -0.015 -0.014 | t=5 D 0.038 [0.023,0.051] traces off -0.056 -0.058 -0.025
 net 1001 start ii W1 M 8  h 0.05   noise x1      t=2 D 0.029 [0.018,0.042] traces off -0.077 -0.055 +0.016 | t=5 D 0.097 [0.088,0.108] traces off -0.133 -0.139 -0.035
+net 1002 start i  W0 M 24 h 0.0125 noise x1      t=2 D -0.004 [-0.014,0.018] traces off +0.003 +0.017 +0.001 | t=5 D -0.010 [-0.015,0.018] traces off +0.028 +0.005 +0.000
 net 1002 start i  W0 M 8  h 0.05   noise x1      t=2 D 0.036 [0.027,0.045] traces off +0.056 +0.034 +0.001 | t=5 D 0.013 [-0.004,0.025] traces off +0.124 +0.036 +0.006
+net 1002 start i  W1 M 24 h 0.0125 noise x1      t=2 D 0.015 [-0.010,0.026] traces off +0.009 +0.023 +0.003 | t=5 D -0.003 [-0.013,0.020] traces off +0.056 +0.022 +0.003
 net 1002 start i  W1 M 8  h 0.05   noise x1      t=2 D 0.040 [0.030,0.050] traces off +0.053 +0.047 +0.000 | t=5 D nan [nan,nan] traces off +nan +nan +nan
 net 1002 start ii W0 M 8  h 0.05   noise x1      t=2 D 0.079 [0.052,0.105] traces off -0.030 +0.029 +0.072 | t=5 D 0.053 [0.021,0.078] traces off +0.173 +0.014 +0.058
 net 1002 start ii W1 M 8  h 0.05   noise x1      t=2 D 0.081 [0.054,0.106] traces off +0.008 +0.039 +0.073 | t=5 D nan [nan,nan] traces off +nan +nan +nan
 net 1003 start i  W0 M 8  h 0.05   noise x1      t=2 D 0.044 [0.037,0.052] traces off +0.018 +0.002 +0.023 | t=5 D 0.128 [0.108,0.148] traces off +0.051 -0.049 +0.112
+net 1003 start i  W1 M 24 h 0.0125 noise x1      t=2 D 0.023 [0.009,0.035] traces off +0.010 -0.003 -0.014 | t=5 D 0.022 [-0.010,0.040] traces off +0.026 -0.026 -0.013
 net 1003 start i  W1 M 8  h 0.05   noise x1      t=2 D 0.049 [0.039,0.058] traces off +0.031 -0.005 -0.016 | t=5 D nan [nan,nan] traces off +nan +nan +nan
 net 1003 start ii W0 M 8  h 0.05   noise x1      t=2 D 0.007 [-0.008,0.020] traces off -0.067 -0.090 -0.003 | t=5 D 0.033 [0.026,0.042] traces off -0.215 -0.229 +0.018
 net 1003 start ii W1 M 8  h 0.05   noise x1      t=2 D 0.034 [0.015,0.050] traces off +0.089 +0.064 -0.033 | t=5 D nan [nan,nan] traces off +nan +nan +nan

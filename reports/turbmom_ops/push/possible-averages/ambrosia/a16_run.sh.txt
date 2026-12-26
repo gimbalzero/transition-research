@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia; export OPENBLAS_NUM_THREADS=1
+kill -STOP $(pgrep eng_a2); python a16.py 44 90 > a16_44.log 2>&1; python a16.py 60 120 > a16_60.log 2>&1; kill -CONT $(pgrep eng_a2)
