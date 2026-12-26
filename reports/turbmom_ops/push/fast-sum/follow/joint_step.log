@@ -1,0 +1,4 @@
+commit d39a977f | step 1e-6
+from energy 0.5721, step 0.25
+old: failed (rounds used up) in 25 evaluations, 213 sums: energy 0.6220, stirring +2.35004, rate 2.0e-01 | 48 s
+joint: failed (numbers out of bounds) in 13 evaluations, 60 sums: energy -0.2046, stirring +6.42376, rate 1.2e+00 | 64 s

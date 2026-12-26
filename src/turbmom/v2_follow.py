@@ -27,13 +27,14 @@ class Step:
 
 
 class Follow:
-    def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None, hidden=None, sway=None):
+    def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None, hidden=None, sway=None, joint=False, fine=None):
         """memory(ch, U, R, ages, info) -> G; drift(tau, U) -> age x mean speed on the half heights for a net spaced by ratio, or None"""
         self.ch, self.memory, self.s, self.w, self.Q1, self.drift = ch, memory, ages, weights, Q1, drift
         self.L0 = ch.linear(0 * ch.mu)
         self.sums = 0
         self.Q0 = 0 if Q0 is None else Q0                                    # a second, constant stirring: only for tests made up by hand
         self.hidden = hidden or (lambda e: (0.0, 0.0))                       # tests: a stirring c(E) Q1 that hangs on the swirls' own energy; returns c and dc/dE
+        self.joint, self.fine = joint, fine                                  # joint: averages and stirring in one linear solve; fine: "two" for the two-sided difference of the gain, or a number for the one-sided step (None: 1e-3)
         self.sway = sway                                                     # largest change of the mean flow in one round, over its largest value; more is a failed solve
         self.fail = fail                                                     # tests: called at every round, may raise
         self.size = np.sqrt(ch.mult[None, :, None, None])
@@ -70,11 +71,14 @@ class Follow:
             return (ch.push(d) - base) / (ch.nu * ch.mu)
 
         def linear(d):
-            e = 1e-3 * e0 / max(np.sqrt(ch.total(d @ d)), 1e-300)
+            e = (self.fine if isinstance(self.fine, float) else 1e-3) * e0 / max(np.sqrt(ch.total(d @ d)), 1e-300)
             F1, S1 = self.partners(R + e * d, ev["G"], U)
+            if self.fine == "two":                                               # F is quadratic and S linear in the averages: this is exact
+                F2, _ = self.partners(R - e * d, ev["G"], U)
+                F1 = ev["F"] + (F1 - F2) / 2
             out = L @ d + (ch.linear(flow(d)) - self.L0) @ R
             for wj, G, F, S, Fp, Sp in zip(self.w, ev["G"], ev["F"], ev["S"], F1, S1):
-                out = out + wj * ((Fp - F) / e + Sp @ d + (Sp - S) @ R / e) @ herm(G)
+                out = out + wj * ((Fp - F) / e + (S if self.fine == "two" else Sp) @ d + (Sp - S) @ R / e) @ herm(G)
             out = sym(out) + slope * ch.total(d) * self.Q1
             out[:, 0] = 0
             return out
@@ -100,8 +104,48 @@ class Follow:
                     break
             d = sum(a * z for a, z in zip(y, Z))
             return (d + herm(d)) / 2, m + 1, left
+        self.last = linear                                                   # for checks
+
+        def together(b, row, own, gap):
+            """d and dq with linear(d) + dq Q1 = -b and row(d) + own dq = gap, in one solve.  The line of the length is scaled to the size of the others"""
+            zq = guide(self.Q1)                                                  # what the guide says the stirring does, up to its sign: linear(zq) = -Q1, nearly
+            cz = row(zq)
+            k = np.sqrt(dot(self.Q1, self.Q1)) / (abs(own) + abs(cz))
+            den = own + cz
+            den = np.copysign(max(abs(den), 0.1 * (abs(own) + abs(cz))), den)
+
+            def first(r, rho):
+                a = guide(-r)
+                t = (rho / k - row(a)) / den
+                return a + t * zq, t
+            inner = lambda x, y: dot(x[0], y[0]) + x[1] * y[1]
+            beta = self.beta = np.sqrt(dot(b, b) + (k * gap) ** 2)
+            V, Z, H = [(-b / beta, k * gap / beta)], [], np.zeros((most + 1, most))
+            for m in range(most):
+                Z.append(first(*V[-1]))
+                d, t = Z[-1]
+                v = linear(d) + t * self.Q1, k * (row(d) + own * t)
+                for i, a in enumerate(V):
+                    H[i, m] = inner(a, v)
+                    v = v[0] - H[i, m] * a[0], v[1] - H[i, m] * a[1]
+                H[m + 1, m] = np.sqrt(inner(v, v))
+                V.append((v[0] / (H[m + 1, m] + 1e-300), v[1] / (H[m + 1, m] + 1e-300)))
+                g = np.zeros(m + 2)
+                g[0] = beta
+                y = np.linalg.lstsq(H[: m + 2, : m + 1], g, rcond=None)[0]
+                left = np.linalg.norm(H[: m + 2, : m + 1] @ y - g) / beta
+                if left < tol:
+                    break
+            d = sum(a * z[0] for a, z in zip(y, Z))
+            return (d + herm(d)) / 2, float(sum(a * z[1] for a, z in zip(y, Z))), m + 1, left
         U0 = rm / (ch.nu * ch.mu)                                            # the mean flow's own miss goes in at once
         res = res + sym((ch.linear(U0) - self.L0) @ R)
+        if self.joint and (energy is not None or along is not None):
+            if energy is not None:
+                a, dq, n, l1 = together(res, ch.total, 0.0, energy - ch.total(R))
+            else:
+                a, dq, n, l1 = together(res, lambda d: along.part(self, d, 0.0), along.part(self, 0 * R, 1.0), along.ds - along.gone(self, R, q))
+            return U + U0 + flow(a), R + a, q + dq, dict(inner=n, left=l1)
         a, n, l1 = solve(res)
         dq = 0.0
         if energy is not None:
