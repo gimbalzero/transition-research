@@ -2,6 +2,7 @@
 > **Changed openly, 2026-12-26.** With q = 10 the row guard refuses this flow: the stirring puts the bulk velocity below the guard's floor. A refusal stands (Ada). **Rule, fixed and pushed before any solve under it:** q is halved from 10 (5, 2.5, 1.25, ...) until
 > `tools/b1d_row_guard.py` accepts Re_tau and Re_b together in one call, for both states asked below. The first such q is the test for both programs.
 > **The exchange must show:** the energy with exchange must differ from the one without by at least 5%. If it doesn't at the accepted q, Re_tau is changed instead and Ada is told.
+> **Outcome of the rule:** 5 refused, **q = 2.5 accepted** for both states; the exchange shows.
 **A test problem, no physics.** The number mu is made up. The page is complete: a second program can be written from it alone. No result of the first program is given here.
 
 **Flow.** Plane channel, y from -1 to 1, smooth walls, viscosity nu = 1/20, driving force 1 per volume along x (so the wall stress is 1). Mean flow U(y), U(+-1) = 0.
@@ -21,7 +22,7 @@ u(x, y, z, t) = sum over k of u_k(y, t) exp(i(kx x + kz z)), u_-k = conj u_k, so
               S_k v = < -P sum_p [(G_p dN_p) . grad u_(k-p) + u_(k-p) . grad (G_p dN_p)] >
     nu U' - <uv> = -y,      <uv> = sum over all 24 waves of the (x, y) part of R_k(y, y)
 
-**Stirring Q,** given, white in time: for each k other than 0, Q_k(y, y') = q sum over four fields f of f(y) f(y')^H with **q from the rule above**:
+**Stirring Q,** given, white in time: for each k other than 0, Q_k(y, y') = q sum over four fields f of f(y) f(y')^H with **q = 2.5**, from the rule above:
 - for g = (1 - y²)² and g = y (1 - y²)²: f = (i kx g', K² g, i kz g')/K²;  K² = kx² + kz²
 - for e = 1 - y² and e = y (1 - y²): f = (-i kz e, 0, i kx e)/K
 

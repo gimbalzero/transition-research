@@ -30,10 +30,10 @@ def solve(job):
     energy, dt = job
     ch = channel()
     Um, R = Go.start(ch, energy)
-    find = B.Search(ch, B.Form1c(), B.ages(*AGES), stirring(ch, 10.0))
+    find = B.Search(ch, B.Form1c(), B.ages(*AGES), stirring(ch, 2.5))
     Um, R, look, ok = find.settle(Um, R, 0.01, 200, 1.0, 0.1, still=1e-3, top=dt)
     Um, R, look, ok = find.mix(Um, R, dt, 80, still=1e-6)
-    return dict(ok=ok, n=look["n"], bulk=look["bulk"], energy=look["energy"], uv=look["uv"], lowest=look["lowest"], cuts=look["cuts"], maps=look["maps"], bad=look["uncertified"]), Um, R
+    return dict(ok=ok, rate=look["still"], mean=look["bulk_rate"], n=look["n"], bulk=look["bulk"], energy=look["energy"], uv=look["uv"], lowest=look["lowest"], cuts=look["cuts"], maps=look["maps"], bad=look["uncertified"]), Um, R
 
 
 def cap(state):
@@ -60,7 +60,7 @@ def resume(_):
     """ten rounds in one go against five, stop, load, five"""
     ch = channel()
     path = Path(tempfile.mkdtemp()) / "state"
-    make = lambda st: Go.Run(ch, B.Form1c(), B.ages(*AGES), st, stirring(ch, 10.0), path, tell=lambda *a: None)
+    make = lambda st: Go.Run(ch, B.Form1c(), B.ages(*AGES), st, stirring(ch, 2.5), path, tell=lambda *a: None)
     ends = []
     for stop in (False, True):
         run = make(Go.Run.fresh(*Go.start(ch, 6.0), dt=0.05))
@@ -82,7 +82,7 @@ if __name__ == "__main__":
         for name, (o, _, _) in zip(("start energy 6, step 0.05", "start energy 60, step 0.05", "start energy 6, step 0.2"), got):
             with guard.solve("plane", Re_tau=20) as c:                   # both numbers together; a refusal ends the script
                 c.result(Re_tau=20, Re_b=20 * o["bulk"])
-            print("%-28s %s after %d rounds; negative averages: %s; most motions cut at one age %d, maps %d" % (name, "settled" if o["ok"] else "DIDN'T SETTLE", o["n"], "none" if o["lowest"] > -1e-9 else "%.0e" % o["lowest"], max(o["cuts"]), o["maps"]))
+            print("%-28s %s after %d rounds; negative averages: %s; most motions cut at one age %d, maps %d" % (name, "settled to 1e-6 (mean flow 1e-7)" if o["ok"] else "NOT SETTLED to 1e-6 (mean flow 1e-7): swirls %.0e, mean flow %.0e" % (o["rate"], abs(o["mean"])), o["n"], "none" if o["lowest"] > -1e-9 else "%.0e" % o["lowest"], max(o["cuts"]), o["maps"]))
         a = got[0][0]
         line("C7", "form 1c, other start and other step: bulk velocity, energy, largest <uv>", [abs(o[k] / a[k] - 1) for o, _, _ in got[1:] for k in ("bulk", "energy", "uv")], 1e-3)
         worst, bad, maps = cap(got[0])

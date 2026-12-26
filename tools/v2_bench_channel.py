@@ -1,5 +1,5 @@
-"""One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR [--resume]
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+"""One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0) (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -22,7 +22,58 @@ from turbmom import v2_bench_run as Go  # noqa: E402
 
 #      size, ages, start energy or the run whose end state is taken, border (None: no cap), added energy
 RUNS = {"A1": ("A", "plan", 6.0, 1e-6, 0), "A2": ("A", "plan", 1.0, 1e-6, 0), "A3": ("A", "fine", "A1", 1e-6, 0), "A4a": ("A", "plan", "A1", 1e-5, 0), "A4b": ("A", "plan", "A1", 1e-7, 0), "A4c": ("A", "plan", "A1", 1e-6, 1e-5),
-        "B1": ("B1", "plan", "A1", 1e-6, 0), "B2": ("B2", "plan", "A1", 1e-6, 0), "N": ("A", "plan", 6.0, None, 0)}
+        "W0": ("A", "even", "A1", 1e-6, 0), "B1": ("B1", "plan", "A1", 1e-6, 0), "B2": ("B2", "plan", "A1", 1e-6, 0), "N": ("A", "plan", 6.0, None, 0)}
+
+
+EVEN = 0.02 * np.arange(76)
+
+
+def real(name, folder, Re=150.0):
+    """W: 3 time units, saved after every step; the word on both is given by whichever ends last"""
+    folder = Path(folder)
+    pool = ProcessPoolExecutor(4, mp_context=get_context("fork"))
+    list(pool.map(abs, range(8)))
+    closed = open(folder / f"{name}_guard.closed", "a")
+    ch, path = channel("A", Re), folder / f"{name}.state"
+    with open(folder / "W0.state", "rb") as f:
+        end = pickle.load(f)
+    assert end["word"] == "settled", "W starts from a settled state only"
+    new = not path.exists()
+    if new:
+        G = B.Form1c(pool=pool)(ch, end["U"], end["R"], EVEN, {})
+        m = Go.real_time(ch, end["U"], end["R"], G, {"W+": 1.05, "W-": 0.95}[name], 0.02, 1e-6, pool)
+        kept = [float(ch.total(m.R))]
+    else:
+        with open(path, "rb") as f:
+            q = pickle.load(f)
+        m = Go.real_time(ch, q["U"], q["R"], [None] + q["G"], 1.0, 0.02, 1e-6, pool)
+        m.old, m.t, kept = q["old"], q["t"], q["energy"]
+        print("resumed at t = %.2f" % m.t, flush=True)
+    guard = RowGuard(f"bench {name}", log=lambda *a: print(*a, file=closed, flush=True))
+    with guard.solve("plane", Re_tau=Re) as s:
+        while m.t < 3 - 1e-9:
+            m.step()
+            kept.append(float(ch.total(m.R)))
+            e = np.linalg.eigvalsh(m.R)
+            print("%s t %.2f energy %.4f lowest %.1e" % (name, m.t, kept[-1], min(e.min() / e.max(), 0)), flush=True)
+            with open(path.with_suffix(".new"), "wb") as f:
+                pickle.dump(dict(U=m.U, R=m.R, G=m.G, old=m.old, t=m.t, energy=kept), f)
+            os.replace(path.with_suffix(".new"), path)
+        try:
+            s.result(Re_tau=Re, Re_b=Re * float(ch.phi.T @ ch.w @ m.U) / 2)
+        except Exception as x:
+            print("guard ended with", type(x).__name__, file=closed, flush=True)
+            print("row guard: refused or stopped")                       # no further output: the coordinator decides
+            return
+    guard.close()
+    other = folder / ("W-.state" if name == "W+" else "W+.state")
+    if other.exists():
+        with open(other, "rb") as f:
+            o = pickle.load(f)["energy"]
+        if len(o) == len(kept):
+            was, now, base = abs(o[0] - kept[0]), abs(o[-1] - kept[-1]), end["end"]["energy"]
+            near = max(abs(o[-1] / base - 1), abs(kept[-1] / base - 1)) < 0.05
+            print("WORD W: %s  (the two energies differ by %.2f%% at the start, %.2f%% at the end)" % ("lasts for 3 units" if now < was and near else "doesn't last" if now > was else "no answer", 100 * was / base, 100 * now / base))
 
 
 def channel(size, Re):
@@ -57,10 +108,10 @@ def main(name, folder, Re=150.0):
         if add:
             R = R + add * np.linalg.eigvalsh(R)[..., -1][..., None, None] * B.empty(ch)
         st = Go.Run.fresh(Um, R)
-        print("%s: Re_tau %g, waves up to %d and %d, %d modes, box %.3f x %.3f, ages %s, border %s, start %s" % (name, Re, ch.net.nx - 1, ch.net.nz - 1, 2 * ch.n - 2 >> 1, 2 * np.pi / ch.net.kx[1], 2 * np.pi / ch.net.kz[1], Go.AGES[ages], border, source), flush=True)
+        print("%s: Re_tau %g, waves up to %d and %d, %d modes, box %.3f x %.3f, ages %s, border %s, start %s" % (name, Re, ch.net.nx - 1, ch.net.nz - 1, 2 * ch.n - 2 >> 1, 2 * np.pi / ch.net.kx[1], 2 * np.pi / ch.net.kz[1], Go.AGES.get(ages, "even, 0.02 to 1.5"), border, source), flush=True)
     copy = Path(tempfile.gettempdir()) / "bench_copies"
     copy.mkdir(exist_ok=True)
-    run = Go.Run(ch, memory, B.ages(*Go.AGES[ages]), st, path=path, second=copy / f"{name}.state", tell=lambda t: print(t, flush=True))
+    run = Go.Run(ch, memory, EVEN if ages == "even" else B.ages(*Go.AGES[ages]), st, path=path, second=copy / f"{name}.state", tell=lambda t: print(t, flush=True))
     state = "clear"
     try:
         with guard.solve("plane", Re_tau=Re) as s:
@@ -102,4 +153,4 @@ def main(name, folder, Re=150.0):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    (real if sys.argv[1] in ("W+", "W-") else main)(sys.argv[1], sys.argv[2])

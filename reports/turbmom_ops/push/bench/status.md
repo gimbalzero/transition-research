@@ -1,3 +1,3 @@
-How far: plan frozen with six conditions, taken over word for word. Checks C1 to C4 hold. C5 to C9 are being done with weaker stirring, by a rule fixed first. Form 1c not solved on the channel.
+How far: checks C1 to C4 and C6 to C9 done and logged (C9 missed after 3 time units at the coarser step, holds after 6: the mean flow was still settling). C5 waits for the second program. Form 1c not solved on the channel.
 Expected end: open until the guard question is decided; then the checks, about an hour, before A1.
 Anything odd: **a slip of mine at the row guard.** It refused the stirred test at Re_tau 20; I then passed it the two numbers apart, for seven solves, and about fifteen tuning solves of the same flow before that (stirring 1 to 30) never went through it. All count for nothing and their output is deleted. The test now follows the rule in `first_user.md`, pushed before it is used.

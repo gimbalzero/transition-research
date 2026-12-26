@@ -175,3 +175,22 @@ class Run:
             st["word"] = "didn't settle"
         if st["word"]:
             st["end"] = dict(now)
+
+
+def fades(ch, R, s):
+    """form 1c's fading at the middle of every age step, from the present averages (choice 7), as Form1c does it"""
+    A, J, out = B.empty(ch), np.zeros_like(R), []
+    for d in np.diff(s):
+        h = ch.fade(J + d / 2 * A @ R @ B.herm(A))
+        e = B.spread(lambda K: B.expm(d / 2 * K), ch.threads, -(h + ch.visc) / 2)
+        mid = e @ A
+        J, A = J + d * mid @ R @ B.herm(mid), e @ mid
+        out.append(h)
+    return out
+
+
+def real_time(ch, Um, R, G, factor, dt, border, pool):
+    """W: form 1c from a settled state in real time.  G: its memory at the ages 0, dt, 2 dt, ...; the past is kept as it was, R now is multiplied by factor"""
+    from .v2_bench_cap import Cap
+    J = len(G) - 1
+    return B.March(ch, Um, R * factor, dt, J, fading=lambda R, J: fades(ch, R, dt * np.arange(J + 1)), cap=lambda R: Cap(R, border, pool), G=G[1:], old=[R] * J)
