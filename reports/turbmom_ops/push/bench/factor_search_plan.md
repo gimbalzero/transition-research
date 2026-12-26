@@ -120,4 +120,14 @@ Started on Fitzwilliam's word. Re_tau 120, strength 10: blew up at t = 0.16 (nam
 | Start of (a) | Commit | How it ended |
 |---|---|---|
 | 1, 17:50 UTC | 3914d90e | driver's fault at strength 5, no state reached |
-| 2 | the commit that holds this line, or as named here after the start | waits for Fitzwilliam |
+| 2, 17:57 UTC | **32a497a5**, cleared by Fitzwilliam in Ada's name; same folder | running |
+
+Commit c935975b, which words the skipped strengths by itself, isn't the one that runs. 32a497a5 writes "blew up on the way" for all of them; what counts is the reason, copied here literally:
+| Re_tau; strength | The program's own reason |
+|---|---|
+| 120; 10 | "ValueError: cannot convert float NaN to integer, at t = 0.16" (first start) |
+| 120; 5 | "LinAlgError: Eigenvalues did not converge, at t = 0.24" |
+| 120; 2.5 | "ValueError: cannot convert float NaN to integer, at t = 0.36" |
+| 120; 1.25 | "ValueError: cannot convert float NaN to integer, at t = 0.64" |
+
+None of the four passed the energy limit at a finished step, so none is called "blew up" here. Numbers that aren't finite arose inside a step. Whether step 0.04 is too coarse or the stirred flow itself runs away isn't known.
