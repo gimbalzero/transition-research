@@ -33,3 +33,8 @@ Follow the largest motions exactly and treat the rest by averages. Published rel
 
 ## Hand-over
 Files go to an own scratch directory; the lead stores them unchanged. A card has at most 130 lines, shows its equations, and lists every number and every form tried.
+
+## Corrections (05:10 UTC, before any card; found by Oriane)
+1. "0.71 to 0.77" belongs to the restricted model only. The cut-moving series give friction, no slope constant, and carry a subgrid constant.
+2. 0.53 with one wave isn't on the page cited above. It is in `prior_art_reports/forced_linear_response_I10.md`: Farrell et al. 2016, the same flow in which all waves give 0.77 (Re_tau 970 and 882, full simulation 940). So the two may be compared, and line L7 (B) of [lines.md](lines.md) binds.
+3. "A fixed border is wrong in principle" is too strong. An exact split with its exact stand-in is right at any border. The demand is that the answer doesn't depend on where it lies.
