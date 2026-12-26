@@ -57,3 +57,10 @@ Read as a difference against 3914d90e: only `real_state` (for the wall search), 
 
 # c935975b (17:59 UTC): **clean; the second start of (a) is from here.** It replaces 32a497a5.
 Read against 3914d90e. Touches no state, no line, no converged word: the change stands in the branch after an error, and the words that steer the list ("clear", "hard", "near a row") aren't compared with the new reasons. New: the program itself now gives a skipped strength's reason literally ("no state: eigenvalues did not converge at t = 0.08 (LinAlgError)"); "blew up" only where the state wasn't finite or the energy passed 1e4. turbmom_v2_bench_factor_refusal.log with seven forced endings replayed by me: every line the same; my mock refusal the same.
+
+# Part (a), read by the checker (18:10 UTC): **"no hard case in the whole list" stands. (b) doesn't start.**
+Log factor_a.log at 02dd04d2, run from 32a497a5 (strength 10 at Re_tau 120 from the first start).
+- **All 15 strengths, in the fixed order:** 12 gave no state, each with the program's reason on Emmeline's page as in the log. Two reached t = 4 behind a clear guard: Re_tau 100 and 80 at 0.625, with 2 and 3 motions cut where 5 were asked. Re_tau 120 at 0.625 passed t = 2 and ended at t = 2.60.
+- **S1 to S4 weren't reached,** so conditions 10 and 11 have nothing to read. The search in factors is untested on a hard state. Nothing follows about it or about form 1c.
+- The program's log says "blew up on the way" for all 12; the page words them literally, as Ada ruled.
+- **A remark, no finding:** the ends come at about the same time at all three Re_tau (0.16, 0.24 to 0.28, 0.36, 0.64 to 0.76 for strengths 10, 5, 2.5, 1.25), so after 4 to 19 steps of 0.04. On the first user I saw steps of 0.05 and 0.1 run away where 0.025 came back ([three answers](../cap/three_answers.md)). That fits a step that is too coarse. Emmeline's look with finer steps, declared before it is made, can tell.
