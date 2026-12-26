@@ -88,3 +88,17 @@ RT3 t 8.60  energy 0.5112  share of <uv> 0.010  lowest -8.6e-14 own -4.8e-10  bu
 RT3 t 8.70  energy 0.5094  share of <uv> 0.010  lowest -1.4e-13 own -8.6e-10  budget miss of the last full unit 3.4e-08
 RT3 t 8.80  energy 0.5075  share of <uv> 0.010  lowest -4.1e-13 own -2.5e-09  budget miss of the last full unit 3.4e-08
 RT3 t 8.90  energy 0.5056  share of <uv> 0.010  lowest -6.4e-13 own -4.2e-09  budget miss of the last full unit 3.4e-08
+RT3 t 9.00  energy 0.5036  share of <uv> 0.009  lowest -4.1e-13 own -2.9e-09  budget miss of the last full unit 3.4e-08
+RT3 t 9.10  energy 0.5015  share of <uv> 0.009  lowest -3.3e-13 own -2.4e-09  budget miss of the last full unit 3.0e-08
+RT3 t 9.20  energy 0.4993  share of <uv> 0.009  lowest -2.8e-13 own -2.2e-09  budget miss of the last full unit 3.0e-08
+RT3 t 9.30  energy 0.4970  share of <uv> 0.009  lowest -2.4e-13 own -1.9e-09  budget miss of the last full unit 3.0e-08
+RT3 t 9.40  energy 0.4947  share of <uv> 0.009  lowest -1.3e-13 own -5.7e-10  budget miss of the last full unit 3.0e-08
+RT3 t 9.50  energy 0.4923  share of <uv> 0.009  lowest -7.8e-14 own -3.0e-10  budget miss of the last full unit 3.0e-08
+RT3 t 9.60  energy 0.4898  share of <uv> 0.008  lowest -3.4e-13 own -4.0e-10  budget miss of the last full unit 3.0e-08
+RT3 t 9.70  energy 0.4873  share of <uv> 0.008  lowest -5.0e-13 own -4.1e-10  budget miss of the last full unit 3.0e-08
+RT3 t 9.80  energy 0.4847  share of <uv> 0.008  lowest -2.1e-13 own -2.8e-10  budget miss of the last full unit 3.0e-08
+RT3 t 9.90  energy 0.4820  share of <uv> 0.008  lowest -1.3e-13 own -3.6e-10  budget miss of the last full unit 3.0e-08
+RT3 t 10.00  energy 0.4793  share of <uv> 0.008  lowest -1.6e-13 own -2.7e-10  budget miss of the last full unit 3.0e-08
+row guard: refused or stopped
+row guard, bench RT3: NEVER CLOSED: stops and forgotten comparisons may have passed unseen.  Call close() at the end.
+DONE exit 0
