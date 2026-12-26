@@ -1,0 +1,33 @@
+net A and copies:
+32 states, off by at most 0e+00. Control, every second function's sign turned: largest <uv> off by 0.30
+small flow, made after the machine's start:
+72 states, off by at most 0e+00. Control, every second function's sign turned: largest <uv> off by 0.11
+small flow, made before it:
+first_1e-06_plan_up1.3_000.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_001.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_002.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_003.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_004.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_005.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_006.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_007.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_008.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_009.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_010.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_011.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_012.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_013.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_014.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_015.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_016.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_017.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_018.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_019.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_020.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_021.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_022.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_023.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_024.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_025.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+first_1e-06_plan_up1.3_026.one has no record beside it; keys ['R', 'U', 'energy', 'q']
+0 states, off by at most 0e+00. Control, every second function's sign turned: largest <uv> off by 0.05
