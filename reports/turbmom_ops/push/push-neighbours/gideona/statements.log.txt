@@ -1,0 +1,42 @@
+A. BY SYMBOLS
+ take for shear S -> S-a: -a*l**3*(-2*S + a)/24 ; at a=S: S**2*l**3/24 ; momentum moved, summed: S*l**3/12
+ with swirl-on-swirl times c: best a = S/c**2 , ceiling = S**2*l**3/(24*c**2)
+ emptied from S0: take from patch = take - mean's part = S0*l**3*(S0 - 2*Up)/24
+ feed of the x-averaged roll (omega_x): 2*Omega*Derivative(u(y, z), z) - Derivative(vw(y, z), (y, 2)) + Derivative(vw(y, z), (z, 2)) + Derivative(vv(y, z), y, z) - Derivative(ww(y, z), y, z)
+   -> the streak u enters only through rotation; else only stresses of motion that varies along x
+
+B. SHEAR ACCOUNT: PLANE AVERAGE AGAINST SINGLE PATCH (random 3-D field, triply periodic, full equations, nu=0.02)
+ plane                          rms miss / rms rate = 2.8e-15
+ patch, half the box each way   rms miss / rms rate = 4.8e-01
+ patch, quarter                 rms miss / rms rate = 9.3e-01
+
+C. STIRRING TOY: every event makes V level over its height l, places at random, mean shear held, no viscosity
+   by hand: flux = rate x S l^3/12 for ANY order of events (each step is linear in V); take per event = S^2 l^3/12 on average
+   sizes [16]: flux/(S l^3/12) = 0.999   take/(S^2 l^3/24) = 1.998
+   sizes [32]: flux/(S l^3/12) = 0.999   take/(S^2 l^3/24) = 1.999
+   sizes [8, 16, 32, 64]: flux/(S l^3/12) = 0.999   take/(S^2 l^3/24) = 1.998
+   so K = rate x l^3/12 is any number you like: neighbours reload each other, shear account and momentum hold, S stays open
+
+D. ONE LAYER LEVELLED EVERY T, REFILLED BY VISCOSITY (heat equation, stress 1 held at both ends, |y|<1/2 levelled, nu=1)
+   T =     3 l^2/(pi^2 nu): t/(nu U') middle     0.55     0.55 | over the layer's mean shear   0.46   0.46 | stress sum 1.0000 | S before/mean U' 1.32
+   T =     1 l^2/(pi^2 nu): t/(nu U') middle     2.49     2.49 | over the layer's mean shear   1.40   1.39 | stress sum 1.0000 | S before/mean U' 1.86
+   T =   0.3 l^2/(pi^2 nu): t/(nu U') middle    31.09    31.13 | over the layer's mean shear   3.48   3.43 | stress sum 1.0000 | S before/mean U' 3.47
+   T =   0.1 l^2/(pi^2 nu): t/(nu U') middle  4743.97  4925.19 | over the layer's mean shear   6.43   6.22 | stress sum 1.0000 | S before/mean U' 7.67
+   T =  0.03 l^2/(pi^2 nu): t/(nu U') middle 6693771174.47 18588963696.29 | over the layer's mean shear  12.52  11.73 | stress sum 1.0000 | S before/mean U' 20.92
+   T =  0.01 l^2/(pi^2 nu): t/(nu U') middle 325051468504099.56 -152575179094717.34 | over the layer's mean shear  24.17  21.40 | stress sum 1.0000 | S before/mean U' -1.19
+   question.md's estimate: pi^2/4 = 2.467
+   shear still missing at the middle of a lone levelled layer after l^2/(pi^2 nu): 0.255 (exp(-1) = 0.368 if the edges are held)
+
+E. DOES THE SHEAR ACCOUNT, OR TOTAL PRODUCTION, ADD A CONDITION?  (unknown: bursts of J sizes at M heights)
+   unknowns 360, momentum alone: rank 60; with shear account: 60; with total production too: 60
+
+F. SIZE TIED TO HEIGHT AND ONE BURST PER TURNOVER, BOTH PUT IN BY HAND, UNDER THE c TEST
+   c = 0.5: K(c)*c/K(1) = 1.000000
+   c = 1: K(c)*c/K(1) = 1.000000
+   c = 2: K(c)*c/K(1) = 1.000000
+   K when the size factor, the rate factor go up 1.5: x1.500, x1.225
+
+G. BELOW WHICH SPEED EVERY MOTION DIES (energy limit, motion uniform along the stream, laminar plane channel, half-gap, centre speed)
+   n=32: channel (49.60369613574943, np.float64(2.04)), check Couette (20.662557872315556, np.float64(1.56)) (from 1708: 20.663)
+   n=48: channel (49.603696135602426, np.float64(2.04)), check Couette (20.662557872228522, np.float64(1.56)) (from 1708: 20.663)
+   channel friction speed at that limit: Re_tau = sqrt(2 Re) = 9.96
