@@ -6,21 +6,20 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-26, 09:15 UTC; holds over everything below)
+## State now (2026-12-26, 12:50 UTC; holds over everything below)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
-- Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form.
-- Cost of a wall solve: counted at 0.6 to 15 core hours at Re_tau 180, middle 2.7 ([report](push/fast-sum/report.md); 21 before). Not timed as a whole; the cap slows the new renewal, being looked into.
+- Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form. Every idea team so far stops at the same unknown: how long swirls stay in step.
 - **The big push runs until 27 December, 11:00 UTC** (owner's yes, 26 December): [who does what](push_12_26.md). A judge reads each plan first. The coordinator calls those judges, keeps the theory book, and closes the push.
-  - Finished, judged where due, merged: Odette, Horatio, Imogen, Marcellus (no equation), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
-  - **Form 1c in real time** started 26 December, 08:05 UTC from c2c689e7 ([rulings](judge/push_bench_real_time_check.md)): three runner sessions on `claude/push-rt1`, `-rt2`, `-rt45`. Emmeline reads the words, the dead control's first. Cressida makes the exact control and is told nothing of these runs before their own word is committed.
-  - **New ruling on those runs** ([window](judge/push_bench_real_time_window.md), 10:00 UTC): nothing is said of form 1c itself before RT6 (full memory, new machine) and RT4x (window 3 to t = 20, Mirabel's machine) are in, since its memory [needn't fade](judge/memory_under_the_cap_derivation.md). RT5 runs on Leander's machine (`claude/push-rt5`). No word is read before both have started and Cressida's is committed.
-  - Other searches of form 1c for a steady state on the wall: five so far, no answer (`push/bench/searches.md` on `claude/push-bench`). Fitzwilliam now goes up from laminar flow, first on the small flow, then a judge ([ruling on following](judge/push_follow_gate.md)).
-  - Simulations: Bertrand A about 13:00, B 15:15, marks about 15:30, C 18:00 UTC; Marisol box E about 19:30, unread until A passes ([ruling](judge/push_truth_library_box_E_gate.md)); Calliope grid B 23:30 to 02:30, Ludovic the 19 controls 14:00 to 16:00; Dashiell about 18:00; Aurelio's words after the marks.
-  - Idea teams: Gwendolyn (test of the ring card in the evening), Serafina (averages possible by construction), Honorine (the log layer in one solve; its plan needs a judge). Anatole writes a second program for form 1c; its numbers are compared with Emmeline's by somebody else.
-  - Osmund (agent here) redoes the table of 40 six-swirl nets by random runs.
-- Swirls that eat their own shear: form withdrawn by its author, idea parked. All three open roads now meet the same unknown: how like-sized swirls act on each other.
-- Main has the theory book up to this point; look up its CI. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.
+  - Finished and merged: Odette, Horatio, Imogen, Marcellus, Isaura, Serafina, Gwendolyn (no equation; an audit of the rings' round 2 is running), Anneliese (no decision; that machine holds the sealed records, so the session isn't archived).
+  - **Form 1c in real time.** Control: the exact equations on the same waves live for 20 units (Cressida, 6830ff1), goes on to t = 30 until about 14:35 UTC; they are told nothing of the other runs before that. RT4 and RT5 ended, guard clear, no meaning before RT1. RT3 dropped: row guard stopped or refused, its file stays closed. RT1 ends about 14:05, RT2 19:25, RT4x 20:00, RT6 (full memory) about 00:00 UTC (at least t = 5, about 14:00). A log without "row guard: clear" and a WORD line means "no answer". Emmeline reads; a judge audits; until RT6 and RT4x are in, the subject is "form 1c with its memory cut at 1.5 units" ([ruling](judge/push_bench_real_time_window.md)).
+  - **Waiting for the owner:** the closed memory figures (P, Q, K). A safety control refused to let a runner push them; that step is stopped on every machine. RT5's file had already gone out (da810c8e) and isn't opened. Nobody looks for another way.
+  - Search 6 (Fitzwilliam) follows the branch from laminar flow, slowly; "stopped" or "not finished" is likely.
+  - Honorine (log layer): checks open, the rounds aren't written, no start time for the first solve. Eudoxie does check K4 for them.
+  - Anatole's big case with the second program ends about 15:00 UTC; then somebody else compares it with the first program.
+  - Clothilde: memory of trios under shear, measured; plan before a judge about 15:00 UTC. Dashiell measures it without shear, until about 18:20 UTC.
+  - Simulations: Bertrand's marks about 15:30, C 18:00 UTC; Marisol box E about 19:30, unread until A passes ([ruling](judge/push_truth_library_box_E_gate.md)); Calliope grid B 23:30 to 02:30, Ludovic the 19 controls by about 14:00, then the test of a blown-up run ([ruling](judge/push_switch_off_blowup_gate.md)); Aurelio's words after the marks.
+- Main is at 16f4949, CI and nightly green. The session branch needs a full CI run before it goes to main.
 
 ## Current plan (owner, 2026-12-25, 02:00 UTC)
 
