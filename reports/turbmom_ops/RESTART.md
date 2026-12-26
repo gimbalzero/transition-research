@@ -6,6 +6,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
+## State now (2026-12-26, 00:45 UTC; holds over everything below)
+
+- **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
+- Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form.
+- **Running:** Thorvald tests whether a wall solve of a pair equation can cost hours instead of days ([claim](ideas/round_4/ragnar/card.md)).
+- **Waiting for the owner's yes, asked 12-26:** one small stirred-box simulation, [plan with the judge's conditions](ideas/round_4/twin_box/plan.md). After a yes: write the program, a judge reads it, then one run. No other simulation is covered. Nothing else waits for it.
+- Main is at 85e9e50, CI green. Tonight's nightly has to show whether the R5 class reference holds on an AVX2 runner.
+
 ## Current plan (owner, 2026-12-25, 02:00 UTC)
 
 **Version 2 is split into six pieces with a team lead each: [pieces.md](pieces.md).** It replaces the one-at-a-time order of [order of work](ideas/v2_order_of_work.md). Four sessions build a memory principle each ([round three](ideas/round_3/README.md)).

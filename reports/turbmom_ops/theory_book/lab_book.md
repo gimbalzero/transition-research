@@ -221,7 +221,7 @@ For the waves: averages are smooth in log k, so about 8 per decade do. But each 
 **Closed.** Nothing. "Pair equations are too dear by nature" isn't supported.
 **Unsure.** The number of evaluations (I took 10 to 30, untested). Whether compressed heights survive S <= R; that decides everything above Re_tau 1000. Whether the count of cut motions grows with speed. Cheap physics isn't right physics: 1c still misses weak shear.
 
-## 12-26, 01:15, planning the twins in a fluid (Ada, from Theodora's plan and Philomene's gate)
+## 12-26, about 00:40, planning the twins in a fluid (Ada, from Theodora's plan and Philomene's gate)
 **Question.** How do you change the signs of trios in a fluid so that only rings feel it?
 **Reasoning.** Put a sign e(k,p,q) = +1 or -1 on each whole trio, the same for its mirror. The field stays real and free of divergence, and energy holds trio by trio, since each trio keeps its own. A pair equation holds each trio twice, e times e = 1, and sees nothing.
 - *Flipping all like-sized trios does nothing.* A closed ring has an even number of trios, so the signs cancel. In a box with like-sized waves only, that flip is just u -> -u, the same flow. The first idea for this test would have reported "no effect" whatever the truth.
