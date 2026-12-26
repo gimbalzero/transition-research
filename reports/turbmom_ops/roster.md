@@ -210,6 +210,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
 | **Anselma** | judge: the plan for the search in factors | neutral | | done |
 | **Thibault** | judge: the exact check's words on box D | neutral | | done |
+| **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | at work |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

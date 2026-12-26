@@ -6,7 +6,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-26, 16:30 UTC; holds over everything below)
+## State now (2026-12-26, 18:45 UTC; holds over everything below)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - Form 1c is set aside, not refuted. Round four (eight ideas) ended without a form. Every idea team so far stops at the same unknown: how long swirls stay in step.
@@ -14,14 +14,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
   - Merged: Odette, Horatio, Imogen, Marcellus, Isaura, Serafina, Gwendolyn, Anneliese (sealed records there: session not archived), Anatole (second program agrees), Cressida (exact control, audited; end states kept there).
   - **Form 1c in real time.** RT1 (memory cut at 1.5 units) ended: row guard clear, "lives for 20 units", provisional until RT2 (half step, about 19:25) agrees and a judge has audited RT1, RT2, RT4, RT5 together. RT4x about 22:30, RT6 (full memory) about 02:30 UTC (00:30 to 05:00). RT3 dropped, its guard file stays closed. The exact equations on the same waves live for 20 units, so a "died" couldn't be put down to waves and box alone.
   - **Restarts:** a saved state is only readable with the basis of the processor class that wrote it. RT4, RT4x, RT6 checked and clear; RT1, RT2, RT5 loaded no state. Net A is to be checked by Fitzwilliam. `tools/v2_bench_basis.py` does it.
-  - **Direct search for a steady state: off tonight.** Two of its checks missed. The cause suspected is the programs' border. The steady equation can be written without it for R > 0 ([ruling](judge/push_no_border_derivation.md)); a cap solver in factors exists (Fitzwilliam), harder tests under way; Emmeline writes the balance and the frame test. No wall search with it before a new gate. Births enter whole from now on.
-  - **Waiting for the owner:** (1) the closed memory figures (P, Q, K), stopped by a safety control on every machine; RT5's file had gone out (da810c8e) and isn't opened. (2) Aurelio's small option that keeps a table on disk, whose push was refused; only box C needs it; without an answer by 22:00 UTC box C isn't run. Nobody looks for another way.
-  - Aurelio's words on box D about 17:45 UTC, then a judge. The truth library's box A may be used from y+ 30 up, with its label.
+  - **Direct search for a steady state: no wall search tonight.** The search in factors (gate: [Anselma](judge/push_factor_search_gate.md)) had to pass a hard practice case first. Case (a) ended 18:08 UTC by its rules with "no hard case in the whole list": no start got far enough. The search wasn't tested on anything hard and nothing about form 1c follows. A new plan and gate are needed; births enter whole from now on.
+  - **Waiting for the owner:** the closed memory figures (P, Q, K), stopped by a safety control on every machine; RT5's file had gone out (da810c8e) and isn't opened. Nobody looks for another way. Aurelio's table on disk: the owner said yes (18:20 UTC), done.
+  - **Box D, form 1c held against a true wall-bounded flow:** misses on energy by wave and by wave and height, undecided on what feeds -uv; [upheld with limits](judge/push_exact_check_box_D_audit.md), provisional. Marguerita (claude/push-exact-check-repeat) repeats it from the start. Box C ends 01:00 to 03:00 UTC, then a judge. The diagnosis without the cap (`plan_scale.md`) is with Ermengard. The truth library's box A may be used from y+ 30 up, with its label; C and D are released.
   - Clothilde: memory of singles under shear (sets A, C), words about 23:00 UTC; trios void. Dashiell: set 2 about 21:00 UTC, then a judge on the single swirls; the trio reading in the moving frame is with Annelise; its new sets would run to about 14:00 UTC on the 27th.
-  - Honorine (log layer): no solve at B = 100; judged report due by 07:30 UTC. Eudoxie ends the side checks.
+  - Honorine (log layer): done and merged; form 1c not solved there, no kappa; next steps in `push/log-layer/report.md`, section 6. Whoever goes on, not Honorine, sets a solve that isn't pushed.
   - Search 6 (Fitzwilliam) to 22:25 UTC; "stopped" or "not finished" is likely.
-  - Simulations: Bertrand box C 19:14, extensions A about 23:00, B about 01:00; Marisol box E about 19:30, unread until A's marks after the extension; Calliope grid B 23:30 to 02:30; Ludovic the blown-up run's test this evening.
-- Main has the theory book of today (87c98364). The session branch had a full green CI run at b7ad1ec2.
+  - Simulations: Bertrand extensions A about 23:00, B about 01:00; Marisol box E about 19:30, unread until A's marks after the extension; Calliope grid B 01:45 to 03:15, stop 05:00; Ludovic done. In a box twice as long the one effect seen on grid A is small.
+- Main has the theory book of today (87c98364). The session branch had a full green CI run at 4c238419.
 
 ## Current plan (owner, 2026-12-25, 02:00 UTC)
 
