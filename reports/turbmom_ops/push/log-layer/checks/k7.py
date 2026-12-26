@@ -82,7 +82,7 @@ if __name__ == "__main__":
     for q, t in enumerate(T3):
         for a, s in enumerate((0.5, 1.0, 2.0)):
             hh = np.einsum("a,amn->mn", W[a], ho.h[:, q])
-            say(f"h t {t} age {s}: " + " ".join(f"<{names[i]}> {(f[q][:, i].conj() @ hh @ f[q][:, i]).real:.5f}" for i in range(4)))
+            say(f"h t {t} age {s}: " + " ".join(f"<{names[i]}> {(f[q][:, i].conj() @ hh @ f[q][:, i]).real:.7g}" for i in range(4)))
     for cap in (False, True):
         ho.cap = mem.cap = cap
         Go = ho.march(Ro)
@@ -90,7 +90,7 @@ if __name__ == "__main__":
             for a, s in enumerate((0.5, 1.0, 2.0)):
                 S = np.einsum("a,amn->mn", W[a], np.array([g[q] @ Ro[q] @ herm(g[q]) for g in Go]))
                 m = f[q].conj().T @ S @ f[q]
-                say(f"G R G^H, cap {'on' if cap else 'off'}, t {t} age {s}: " + " ".join(f"({names[i]},{names[j]}) {m[i, j]:.5f}" for i, j in pairs) + f"  trace/trace R {np.trace(S).real/np.trace(Ro[q]).real:.4f}  taken so far {W[a] @ np.array(ho.share)[:, q]:.4f}")
+                say(f"G R G^H, cap {'on' if cap else 'off'}, t {t} age {s}: " + " ".join(f"({names[i]},{names[j]}) {m[i, j]:.6g}" for i, j in pairs) + f"  trace/trace R {np.trace(S).real/np.trace(Ro[q]).real:.4f}  taken so far {W[a] @ np.array(ho.share)[:, q]:.5f}")
         if cap:
             say(f"cap: problems without certificate {ho.capped.bad}")
         G = mem.march(R)
@@ -102,5 +102,5 @@ if __name__ == "__main__":
         Y = np.einsum("x,xtmn,xtkn->tmk", w, FF + SS @ Ro, GG.conj(), optimize=True)
         for q, t in enumerate(T3):
             m = f[q].conj().T @ (Y[q] + herm(Y[q])) @ f[q]
-            say(f"Y + Y^H, cap {'on' if cap else 'off'}, t {t}: " + " ".join(f"<{names[i]}> {m[i, i].real:.5f}" for i in range(4)))
+            say(f"Y + Y^H, cap {'on' if cap else 'off'}, t {t}: " + " ".join(f"<{names[i]}> {m[i, i].real:.7g}" for i in range(4)))
     say(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.1f} GB")
