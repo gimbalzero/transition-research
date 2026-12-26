@@ -44,3 +44,10 @@ Only the driver, its plan page and logs changed; search, words, cap and balance 
 # 76ddd21c (17:55 UTC): part (a) unchanged since 3914d90e. **Conditions 1 to 7 stay met; (a) may start on it.**
 Read as a difference against 3914d90e: only `real_state` (for the wall search), the page and logs. My mock refusal repeated: the same lines.
 **Condition 8** as narrowed by Ada at 17:47 UTC (only an ended run with "row guard: clear" and its WORD line): **met in the code.** factor_road.log, part 4: "not ended; condition 8: NOT met", "it hasn't reached t = 5", "largest <uv> was under 10% in the last two units", then "met" with lowered limits. This settles the repair asked for above. By hand, not due: RT2's frozen line, and the choice written down before the evaluation.
+
+# 32a497a5 (18:00 UTC), after (a)'s first start ended by a fault: **clean; conditions 1 to 7 met. Going on is Ada's to say.**
+**I missed the fault too.** I had read the filter for foreign errors and tried an error of another kind, not a LinAlgError; numpy's LinAlgError is a ValueError, so a real blow-up ended the program.
+- **What changed** since 76ddd21c: one condition in `begin`, the page and logs. S1 to S4, words, limits, guard: untouched.
+- **Tried:** the refusal log with its five forced errors replayed by me, every line the same (two kinds of LinAlgError and NaN: "blew up"; a shape error and a KeyError end the program); my mock refusal the same.
+- **What had been seen when the repair was made:** strength 10 blew up at t = 0.16, strength 5 ended in a numerical error in its first units. No state, no number of a flow. So the repair can't have been steered by a result. The rule it restores ("blew up" means next strength) was fixed before the start.
+- **To watch:** two of the strongest five blow up within the first steps at step 0.04. If the list ends without a hard case, that says something about the time step, not about the flow or form 1c.
