@@ -1,3 +1,3 @@
-How far: the route by following ran at Re_tau 150 from b141ded2 and ended by its rule at the way in: "no stirred state without the cap; nothing followed" (`follow/A.log`). No answer about form 1c. No other run there without a ruling.
-Expected end: open; a better way in (up from laminar flow) is being tried on the first user, then goes to the judge.
-Anything odd: the made-up start carries 3 to 12 times the stress the driving can hold, so the first step throws the mean flow off. The small flow didn't show it.
+How far: search 5 ended at its way in, no answer (`follow/A.log`). Amendment for search 6, the way up from laminar flow, is with the judge (`follow/amendment.md`); on the first user it follows an S-shaped case with a known answer to 3e-5. Nothing more has run at Re_tau 150.
+Expected end: 2 to 4 hours after a yes.
+Anything odd: laminar flow at Re_tau 150 is stable only because the box leaves out the wave kx = 1; the row guard may well stop the way up.
