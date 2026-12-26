@@ -1,6 +1,6 @@
 # A direct search for a steady state from a real-time state: on paper only (Emmeline, 26 December, 14:15 UTC)
 > **Judge: FROZEN WITH CONDITIONS** (Sidonie, `judge/push_direct_search_gate.md`, on 99b1abf7; branch `claude/upbeat-ptolemy-prz23u`). Conditions 1 to 9 stand below word for word and replace what they name.
-> **CHECKS (i) AND (ii) OF CONDITION 7 MISS (15:55 UTC). So: no search. Nothing has touched a state of Re_tau 150.** What was found is in "Second build" below.
+> **CHECKS (i) AND (ii) OF CONDITION 7 MISS (15:50 UTC). So: no search. Nothing has touched a state of Re_tau 150.** What was found is in "Second build" below.
 **Second version, 14:35 UTC, with Fitzwilliam's additions** (`push/fast-sum/follow/from_a_late_state.md`, 84c06224 on `claude/push-fast-sum`), marked (F). **Nothing is built or run; no word of a run is used here.** It applies only if RT6 counts and ends with swirls alive. If it doesn't, this page is void.
 
 **Question.** Does form 1c's steady equation (bench.md, E1 to E3) have a solution with swirls near the state RT6 ends in?
@@ -58,7 +58,7 @@ An evaluation takes about 10 s with 24 ages, so about 16 s with 39. One directio
 
 *Ada on condition 6, while P, Q and K wait for the owner:* the evaluation prints only "over 20%" or "not over 20%"; the figure stays closed on RT6's machine.
 
-## Second build, to the conditions (15:55 UTC)
+## Second build, to the conditions (15:50 UTC)
 `src/turbmom/v2_bench_newton.py`, `tools/v2_bench_direct.py`; checks `validation/turbmom_v2_bench_direct.py/.log`; trials `tools/v2_bench_direct_trial.py`, `run_logs/direct_trial*.log`. Births whole. Everything behind the row guard.
 *Choices the conditions leave open, made before the checks:* one Newton solve ends at a balance of 1e-5, each wave in units of its own size (no word hangs on it); a solve that ends because no step helps is followed by a renewal only if that changes the set.
 
