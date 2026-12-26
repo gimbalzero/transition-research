@@ -1,6 +1,6 @@
 # Plan: a plane channel held in full, Re_tau 150 (Bertrand, 2026-12-26; for a judge, no production step taken)
 
-**Runs:** the exact equations between two walls in four boxes and two resolutions, then one larger box. **How long:** 6.7 hours on 4 cores, the larger box 5.5 more.
+**Runs:** the exact equations between two walls in four boxes and two resolutions, then one larger box. **How long:** 6.7 hours on 4 cores, the larger box 6.7 more.
 **Gives:** averages with error bars, spectra by height, pair averages, wave histories, states to start from. **Decides nothing about any idea.** It never sets a number, chooses a form or
 adjusts one (push page, rule 3).
 
