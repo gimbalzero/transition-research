@@ -4,3 +4,5 @@
 0.8 False steps 547 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.433', '0.128', '0.00897'] fastest take at tau None
 0.1 True steps 1092 admm its 55575 viol [np.float64(4.999908765238198e-08), np.float64(4.9943475630640284e-08)] sec 24 share [0.02103, 0.02105, 0.02106] left ['0.395', '0.106', '0.00595'] fastest take at tau 0.0001
 0.1 False steps 1092 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.403', '0.108', '0.00604'] fastest take at tau None
+0.8 True steps 1092 admm its 423885 viol [np.float64(1.168376727257413e-06), np.float64(4.99999645837727e-08)] sec 212 share [0.04075, 0.04478, 0.04505] left ['0.41', '0.117', '0.008'] fastest take at tau 0.0001
+0.8 False steps 1092 admm its 0 viol [0, 0] sec 0 share [0.0, 0.0, 0.0] left ['0.433', '0.128', '0.00897'] fastest take at tau None

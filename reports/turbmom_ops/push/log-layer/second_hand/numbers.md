@@ -56,3 +56,51 @@ Other readings, largest relative shift: cut chi(p)chi(q) in the loss moves X by 
 Checks: Green operators and projector against closed forms (1e-9); trio energy balance of b (1e-17); T2 gain and loss at one partner against explicit fields with a finite-difference pressure solve (1e-3, still closing with the step).
 T2 (unsmoothed, beside it): t2_table.txt, same columns; changes G1 5e-7, G2 2e-5, X 4e-4, h 9e-4. T2s with changes and shifts per row: t2s_table.txt.
 Programs: t1.py, t1b.py, t1c.py, t1d.py, t1m.py (operator against sympy, x,y,z form); t2.py, t2run.py, t2tab.py, t2check.py, t2y.py, t2brute.py (run with T2S unset).
+## T3 memory part (form 1c with cap), s=1. Level b (N=20 per component, 24 ages for h, 956 partners), steps extrapolated to zero. Y NOT computed.
+Method: rational-Jacobi basis in x=py; h_1(t,sigma) by partner sum and fixed point in sigma; G stepped; cap at each step by ADMM on the linearised nearest-W' problem.
+| t | tau | G R G^H 11 | 22 | 33 | 55 | 13 | 23 |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 0.5 | +0.1778 | +19.121 | +0.030923 | +1.3847 | +0.013726+0.00836i | +0.10094+0.108i |
+| 0.1 | 1.0 | +0.018445 | +4.7595 | +0.0029492 | +0.21066 | +0.0019098+0.000866i | +0.028377+0.00746i |
+| 0.1 | 2.0 | +0.00020651 | +0.17601 | +1.9261e-05 | +0.0035388 | +2.2269e-05+7.24e-06i | +0.00061297-0.000144i |
+| 0.8 | 0.5 | +0.49911 | +21.285 | +0.11781 | +1.641 | +0.20246+0.0395i | +0.51998+0.741i |
+| 0.8 | 1.0 | +0.084688 | +5.8366 | +0.021914 | +0.3313 | +0.038699+0.00635i | +0.2046+0.129i |
+| 0.8 | 2.0 | +0.0019532 | +0.25681 | +0.00054545 | +0.0091853 | +0.00098825+0.000105i | +0.0094886-8.53e-05i |
+| 1.5 | 0.5 | +0.91161 | +15.181 | +0.16167 | +1.6069 | +0.35262+0.00531i | +0.38915+0.107i |
+| 1.5 | 1.0 | +0.21134 | +4.8438 | +0.04288 | +0.38777 | +0.090913+0.00124i | +0.17786+0.0325i |
+| 1.5 | 2.0 | +0.012217 | +0.30368 | +0.0031197 | +0.018154 | +0.0061082+4.85e-05i | +0.018223+0.00171i |
+Without the cap:
+| t | tau | 11 | 22 | 33 | 55 | 13 | 23 |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 0.5 | +0.17866 | +19.284 | +0.031685 | +1.401 | +0.014767+0.00833i | +0.10995+0.102i |
+| 0.1 | 1.0 | +0.018519 | +4.7783 | +0.0029815 | +0.21285 | +0.0020168+0.000867i | +0.029732+0.00628i |
+| 0.1 | 2.0 | +0.0002074 | +0.17517 | +1.9399e-05 | +0.0035667 | +2.3499e-05+7.76e-06i | +0.00064571-0.000162i |
+| 0.8 | 0.5 | +0.55648 | +21.716 | +0.13488 | +1.7535 | +0.23426+0.0374i | +0.60296+0.723i |
+| 0.8 | 1.0 | +0.095881 | +5.9624 | +0.025839 | +0.35594 | +0.045426+0.00614i | +0.23011+0.12i |
+| 0.8 | 2.0 | +0.0021895 | +0.26148 | +0.0006336 | +0.0098443 | +0.0011307+0.000129i | +0.010295-0.000208i |
+| 1.5 | 0.5 | +1.1305 | +15.376 | +0.21243 | +1.7971 | +0.4585+0.0042i | +0.47034+0.11i |
+| 1.5 | 1.0 | +0.28466 | +4.9074 | +0.062881 | +0.44556 | +0.12944+0.00104i | +0.21851+0.0347i |
+| 1.5 | 2.0 | +0.017944 | +0.30576 | +0.0050018 | +0.022289 | +0.0094067+6.1e-05i | +0.022215+0.00206i |
+| t | tau | <1,h 1> | <2,h 2> | <3,h 3> | <5,h 5> | cap share (accumulated) | tr(GRG^H)/trR left |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 0.5 | 2.3996 | 5.8678 | 1.0392 | 2.9174 | 0.0211 | 0.395 |
+| 0.1 | 1.0 | 2.7658 | 9.0889 | 1.2471 | 3.8658 | 0.0211 | 0.106 |
+| 0.1 | 2.0 | 2.9967 | 12.014 | 1.4013 | 4.5328 | 0.0211 | 0.00596 |
+| 0.8 | 0.5 | 3.0846 | 6.1707 | 0.94347 | 2.7013 | 0.0409 | 0.41 |
+| 0.8 | 1.0 | 3.6508 | 9.4978 | 1.1032 | 3.5768 | 0.0449 | 0.117 |
+| 0.8 | 2.0 | 4.0114 | 12.544 | 1.2148 | 4.1737 | 0.0452 | 0.008 |
+| 1.5 | 0.5 | 3.4967 | 4.8165 | 0.8379 | 2.4972 | 0.0516 | 0.423 |
+| 1.5 | 1.0 | 4.1421 | 7.5373 | 0.95038 | 3.3068 | 0.0554 | 0.133 |
+| 1.5 | 2.0 | 4.528 | 10.081 | 1.021 | 3.8459 | 0.0557 | 0.0117 |
+**Reached, level a (N=16, 17 ages) against b, largest over t** (the pass line is 1%, the asked accuracy 0.5%):
+- G R G^H, with and without cap: tau=0.5 <=0.34% (reached); tau=1: 22 is 1.1%, 11 and 23 0.6%, rest <=0.5%; tau=2: NOT reached, 22 3.0%, 23 1.9%, 55 1.1%, 11 0.9%, 13 0.8%, 33 0.4%.
+- <f,h f>: tau=0.5 <=0.6% (2 just over 0.5%); tau=1 <=0.9% (1); tau=2 <=1.4% (1), 5 1.0%; 2 and 3 <=0.6%.
+- cap share: NOT reached. a and b differ by 3% (t=1.5) to 8% (t=0.1); at t=0.1, N=16 to 20 alone lowers it 6% (it lives in high modes and tr R still grows with N).
+- At t=0.1: the a-b difference in G R G^H is h (up to 3% at tau=2); the march's basis alone moves it <=0.2%. Which part of h's resolution (ages, partner modes) is not separated.
+- Step: halving changes b by <=0.2% (G R G^H), 0.4% (share); values are extrapolated (first order with cap, second without). Cap solver tolerance: <=0.1%.
+- h's fixed point in b: the last partner sum moved <f,h f> by <=0.4% (matrix max norm 0.5%); in a 1e-6. Partner quadrature (level a tests): radius 3e-5; angle 5e-3 from 16 to 20 angles at sigma=0.01, 2e-4 at later ages (20 used; no third angle step with the final radial rule); height grid 1e-6.
+- Cap takes fastest at the first step, at every t; most at t=1.5. By tau=0.1 / 0.5 / 1: t=0.1 .013/.021/.021, t=0.8 .019/.041/.045, t=1.5 .021/.052/.055.
+- At tau=2 G still holds 0.6 to 1.2% of tr R: little, not nothing.
+- Strength: s=1 kept because t=1.5 takes 5.6% >= 5%. Thin: it depends on the basis (falls with N), and if "takes" meant (no-cap trace minus capped trace) at one age it is at most 3.8% (t=1.5, tau=0.5) and s would be 0.3.
+- Readings: cut q(py)q(py') applied as q R_p q on both heights of the partner, then projected (p-independent in x); G, A, the asked R carry none; h(t) direct at the asked t.
+Programs: t3_base.py, t3_h.py (fixed point, usage in head), t3_d.py, t3_g.py (march and cap), t3cmp.py, t3_split.py, t3_rad*.py and t3_sens.py (quadrature). t3_badquad/ holds a first run with a wrong radial rule: do not use.
