@@ -117,3 +117,12 @@ My unsheared curves answer Dashiell's question too. They are read only after his
 - Set B isn't run (`srun.py` refuses it). Trio curves of set A are void: no reading, no word. Of section 6 only what concerns single swirls can be reached; there is no joint line of singles and trios.
 - Sets A and C, their readings, theories and marks stay as frozen. They are opened once both have ended.
 - Trios come back only with a reading that passes `check_carry.py` for each class, and with an amendment a judge has ruled on. It must say whether A and C had been opened by then.
+
+## Amendment 2 (26 December, 14:50 UTC, no set opened): the repaired trio reading missed its gate, set B stays out
+Dashiell's repaired reading (moving frame, cd52fbd; passed there without shear, not judged) was taken over to shear in `strio.py`. Its gate `check_strio.py` had its lines pushed before the first run (dc41ca0), with "a class that misses one is dropped, not repaired". Two runs of 6 draws each (`check_strio.log`):
+- **Lengths are right:** 0.986 to 1.006 of the theory's in a strong carrying flow, 0.999 to 1.002 in linear motion. The carrying fault is gone.
+- **First-order readings miss in both runs, for L, M and E.** The tensor part is off by 0.003 to 0.005 in linear motion, where the answer is exact, at errors of 0.0014 to 0.010; the line was 0.0010. The gap to be measured is 0.005 to 0.007.
+- Six draws were too few, and most misses are 1 to 2.5 standard errors; one (M, direction, linear) is 4. So this doesn't show that the reading is biased, nor that it is sound. By the line, all three classes are dropped.
+
+No larger run follows on my own word. Reopening needs a judge on a new gate with its number of draws fixed beforehand (about 100), and an answer to a second trouble: Dashiell finds the fluid's two-time averages 1.3 to 2.2 times shorter-lived than the theory's, and two of a trio's three legs are such averages. The clock would then probably fall outside the frozen 0.7 to 1.4, and one clock for all legs would be wrong.
+(I have read Dashiell's committed words on the unsheared box. They change nothing in the frozen readings of A and C.)

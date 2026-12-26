@@ -16,5 +16,7 @@
 - The energy weighted by direction hardly tells the theories apart; the xy part does. Compute the gap between rivals before choosing a reading.
 - A closure with one term dropped (the partners' exchange) isn't that closure. It moved the prediction by about a seventh of the gap.
 - A test that passes on nothing is no test: count the cases.
+- A check with the carrying flow switched off can't show a fault of carrying. Test a reading with the largest rival effect switched on.
+- Fix the number of draws of a gate from its scatter first. Mine had lines finer than six draws can reach, so it could only fail.
 **Closed.** [ ] **Unsure.** Lopsidedness at birth; shear acting on the wave between two pushes.
 **Files.** `push/memory-sheared/` (plan, symmetry, programs, logs, report).

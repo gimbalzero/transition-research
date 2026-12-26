@@ -1,7 +1,7 @@
 # How does a mean shear change the memory of swirls? (Clothilde, 2026-12-27) DRAFT, no result yet
 **Answer in five lines**
 1. [singles: words in A and C]
-2. **Trios: no answer.** The reading counted carrying by large swirls as forgetting (found by Dashiell, confirmed here); set B was stopped before it began.
+2. **Trios: no answer.** The reading counted carrying by large swirls as forgetting (found by Dashiell, confirmed here); set B was stopped before it began. A repaired reading gets the lengths right but missed its gate with shear (plan, amendment 2).
 3. [mean length at S = 0.5, in per cent]
 4. [joint reading, section 6 of the plan, word for word]
 5. **By symmetry, exact:** at first order in the shear a swirl's memory gets neither longer nor shorter on average. Only its directions can change.
