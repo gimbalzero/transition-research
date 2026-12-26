@@ -1,1 +1,1 @@
-2026-12-26 11:46 UTC. RT1 running, reached t = 12.38 of 20; expected end about 14:30 UTC (from the recent pace). Nothing odd seen. Code is commit c2c689e. After its end: RTcheck and figures RT1 from bde046e; no extension.
+2026-12-26 12:07 UTC. RT1 running, reached t = 13.58 of 20; expected end about 14:30 UTC (from the recent pace). Nothing odd seen. Code is commit c2c689e. After its end: RTcheck and figures RT1 from bde046e; no extension.
