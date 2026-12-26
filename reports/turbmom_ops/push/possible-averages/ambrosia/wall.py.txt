@@ -1,0 +1,77 @@
+"""Bed W: plan waves (1,0),(0,1),(1,1),(1,-1) and mirrors, nv + ne shapes each (Stokes modes, no slip), mean flow U=sin(pi y/2) held, nu=1/500."""
+from net import *
+from numpy.polynomial import legendre as Le
+class Wall(Net): pass
+def shapes(kx,kz,nv,ne,y,wy,big=26):
+    k2=kx*kx+kz*kz; fs=[]
+    def cheb(m): return [Le.legval(y,np.eye(m)[j]) for j in range(m)]
+    # families as polynomials: value, first, second derivative
+    out=[]
+    for fam,m,pw in(('v',nv,2),('e',ne,1)):
+        P=[np.poly1d([1.])]
+        base=np.poly1d([-1,0,1])**pw; polys=[]
+        for j in range(big):
+            c=np.zeros(j+1); c[j]=1; polys.append(base*np.poly1d(Le.leg2poly(c)[::-1]))
+        d=lambda q:np.polyder(q)
+        F=[];DF=[];D2=[]
+        for q in polys:
+            f0,f1,f2,f3=q(y),d(q)(y),d(d(q))(y),d(d(d(q)))(y)
+            if fam=='v': F.append([1j*kx*f1/k2,f0,1j*kz*f1/k2]); DF.append([1j*kx*f2/k2,f1,1j*kz*f2/k2])
+            else: F.append([-1j*kz*f0/k2,0*f0,1j*kx*f0/k2]); DF.append([-1j*kz*f1/k2,0*f0,1j*kx*f1/k2])
+        F,DF=np.array(F)+0j,np.array(DF)+0j; M=ein('iay,jay,y->ij',F.conj(),F,wy); K=ein('iay,jay,y->ij',DF.conj(),DF,wy)+k2*M
+        s,U=np.linalg.eigh(M); T=U/np.sqrt(s); w,Q=np.linalg.eigh(H(T)@K@T); T=(T@Q)[:,:m]
+        out.append((ein('im,iay->may',T,F),ein('im,iay->may',T,DF),w[:m]))
+    return np.concatenate([out[0][0],out[1][0]]),np.concatenate([out[0][1],out[1][1]]),np.r_[out[0][2],out[1][2]]
+def bedW(nv=3,ne=3,nu=1/500,ny=48,big=16,mean=1.):
+    y,wy=np.polynomial.legendre.leggauss(ny); K=[(1,0),(0,1),(1,1),(1,-1)]; K=K+[(-a,-b) for a,b in K]; ix={k:i for i,k in enumerate(K)}
+    F=[];D=[];lam=[]
+    for i,(a,b) in enumerate(K):
+        if i<4: f,df,l=shapes(a,b,nv,ne,y,wy,max(big,nv+6,ne+6))
+        else: f,df,l=F[i-4].conj(),D[i-4].conj(),lam[i-4]
+        F.append(f);D.append(df);lam.append(l)
+    F,D,lam=np.array(F),np.array(D),np.array(lam); n=nv+ne; U=mean*np.sin(np.pi*y/2); Up=mean*np.pi/2*np.cos(np.pi*y/2)
+    Ls=[]
+    for i,(a,b) in enumerate(K):
+        adv=-1j*a*U*F[i]; adv=adv.copy(); adv[:,0]-=Up*F[i][:,1]; Ls.append(ein('iay,jay,y->ij',F[i].conj(),adv,wy))
+    V=nu*np.array([np.diag(l) for l in lam])+0j; Ls=np.array(Ls)
+    grad=lambda i:np.stack([1j*K[i][0]*F[i],D[i],1j*K[i][1]*F[i]],1)          # [m, d, comp, y]
+    G=[grad(i) for i in range(8)]
+    tri=[]
+    for i in range(8):
+        for j in range(i+1,8):
+            l=ix.get((-K[i][0]-K[j][0],-K[i][1]-K[j][1]),-1)
+            if l>j: tri.append((i,j,l))
+    piece=lambda c,b,a:-ein('ldy,jdqy,iqy,y->ijl',F[c],G[b],F[a],wy)           # a receives (c.grad)b
+    Xc=[piece(c,b,a) for a,b,c in tri]; Xa=[piece(a,c,b).transpose(2,0,1) for a,b,c in tri]; Xb=[piece(b,a,c).transpose(1,2,0) for a,b,c in tri]
+    # pressure fading
+    m=min(ny-4,40); P=np.array([Le.legval(y,np.eye(m)[j]) for j in range(m)]); dP=np.array([Le.legval(y,Le.legder(np.eye(m)[j])) if j else 0*y for j in range(m)])
+    Mm=ein('iy,jy,y->ij',P,P,wy); Km=ein('iy,jy,y->ij',dP,dP,wy); px,pp,J=[],[],[]
+    for x in range(8):
+        for p in range(8):
+            q2=(K[x][0]+K[p][0])**2+(K[x][1]+K[p][1])**2; S=2*ein('kijy,ajiy->kay',G[p],G[x])   # d_i a_j d_j v_i ; [beta,alpha,y]
+            b=-ein('my,kay,y->kam',P,S,wy); A=Km+q2*Mm
+            sol=np.einsum('mn,kan->kam',np.linalg.pinv(A,rcond=1e-13),b)                        # -(grad phi, grad P) - q2 phi P = S P
+            J.append(.5*ein('kim,mn,ljn->ijkl',sol.conj(),A,sol)); px.append(x); pp.append(p)
+    z=Net(Ls-V,V,tri,Xa,Xb,Xc,px,pp,J); z.K=K; z.mir=np.r_[4:8,0:4]; z.Ls=Ls; z.F,z.D,z.y,z.wy=F,D,y,wy; return z
+def stateW(z,kind,seed=None):
+    s=seed or 2000+'i ii iii iv v'.split().index(kind)+1; rng=np.random.default_rng(s); n=z.n; R=np.zeros((8,n,n),complex); c=lambda *a:rng.normal(size=a)+1j*rng.normal(size=a)
+    for i in range(4):
+        if kind in('i','iv'): A=c(n,n)
+        else:
+            A=c(n,1)
+            if kind=='iii': A[n//2:]=0                                                             # rolls only: no wall-normal vorticity
+        R[i]=A@H(A)
+    if kind=='iv': R[0]=0
+    R[4:]=R[:4].conj(); R/=np.einsum('aii->',R).real
+    return R+(1e-8*np.eye(n) if kind=='v' else 0)
+if __name__=='__main__':
+    z=bedW(); print('trios',len(z.tri),[[z.K[i] for i in t] for t in z.tri],'decay rates',np.diag(z.V[0]).real/z.V[0,0,0].real)
+    i,j,l=z.tri[0]
+    # antisymmetry of the pieces: (c.grad) between a and b, both ways
+    a,b,c=i,j,l; print('largest piece',abs(z.X[2][0]).max())
+    G=lambda q:np.stack([1j*z.K[q][0]*z.F[q],z.D[q],1j*z.K[q][1]*z.F[q]],1); p1=-ein('ldy,jdqy,iqy,y->ijl',z.F[c],G(b),z.F[a],z.wy); p2=-ein('ldy,idqy,jqy,y->ijl',z.F[c],G(a),z.F[b],z.wy); print('antisymmetry',abs(p1+p2).max())
+    print('max growth of L',np.linalg.eigvals(z.L).real.max(),'V hermitian; h symmetric',abs(z.J-z.J.transpose(0,2,1,4,3).conj()).max())
+    z.labels(.02,400,20)
+    for f in('W0','W1'):
+        for s in 'i ii iii iv v'.split():
+            R=stateW(z,s); N=z.Nf(R,f); print(f,s,'energy %.1e'%(np.einsum('aii->',N).real/np.abs(N).max()),'edge %.3e'%edge(R,N),'|N| %.3e'%np.abs(N).max())

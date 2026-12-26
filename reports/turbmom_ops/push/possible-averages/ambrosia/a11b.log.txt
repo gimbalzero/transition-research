@@ -1,0 +1,5 @@
+wave [0. 1. 0.]
+  traces a before, after, b after 0.0636 0.0641 0.0647 theta-rate 34.86
+W0 change of R_k in t=0.08 over |R_k|: process 0.0387, equation 0.0432, difference 0.0086 (chance of start+noise about 0.0102)
+  traces a before, after, b after 0.0643 0.0649 0.064 theta-rate 33.67
+W1 change of R_k in t=0.08 over |R_k|: process 0.0103, equation 0.0000, difference 0.0103 (chance of start+noise about 0.0102)

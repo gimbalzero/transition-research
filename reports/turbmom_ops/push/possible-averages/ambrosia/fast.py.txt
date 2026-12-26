@@ -1,0 +1,55 @@
+"""A8, A10, A13.1-4, A4 on beds; A1 random states, search, controls. Second way for A1/A8: C++ engine (checked 1e-15, t1.log) and 50 digits where asked."""
+from net import *; from wall import bedW,stateW; import sys
+rng=np.random.default_rng(2100); S5='i ii iii iv v'.split(); F=('W0','W1')
+def trioE(z,R,f,scaleloss=1.):
+    A=z.memory(R); t=z.exch(R,A,f,split=True); e=np.array([np.real(np.einsum('tii->t',x)) for x in t]); siz=abs(e).sum(0); ok=siz>.01*siz.max(); return (abs(e.sum(0))/siz)[ok].max()
+beds=[('S',lambda s:bedS(1001+s)),('S+',lambda s:bedS(1101+s,True)),('B',lambda s:bedB()),('W',lambda s:bedW())]
+def st(nm,z,s):
+    if nm[0]=='S': r=np.random.default_rng(2200+s); A=r.normal(size=(z.N,2,2)); R=A@H(A)+0j; return R/np.einsum('aii->',R).real
+    return stateB(z,1201+s,bool(s%2)) if nm=='B' else stateW(z,'i',2200+s)
+for nm,mk in beds:
+    for f in F:
+        w8=0;w10=0;u=0;c=0;ax=0;strg=0
+        for s in range(5):
+            z=mk(s); z.labels(.02,100,14); R=st(nm,z,s); N=z.Nf(R,f); n0=abs(N).max(); w8=max(w8,trioE(z,R,f))
+            # A13.1 units: lengths x3, times x2: velocity x1.5 ; nets: R->2.25R, L,V -> /2, coupling (per velocity per time) -> /3 ; N -> 2.25/2
+            q=Net(z.L/2,z.V/2,z.tri,*[x/3 for x in z.X],z.px,z.pp,z.J/9); q.s,q.ws=z.s*2,z.ws*2; u=max(u,abs(q.Nf(2.25*R,f)-1.125*N).max()/n0)
+            q=Net(z.L,z.V,z.tri,*[3*x for x in z.X],z.px,z.pp,9*z.J); q.s,q.ws=z.s,z.ws; c=max(c,abs(9*q.Nf(R,f)-z.Nf(9*R,f)).max()/n0/9)
+            for _ in range(4):   # 20 turns in all
+                r=np.random.default_rng(4001+4*s+_); O=[]
+                for i in range(z.N):
+                    j=z.mir[i] if hasattr(z,'mir') else i
+                    G=r.normal(size=(z.n,z.n))+(0 if nm[0]=='S' else 1j)*r.normal(size=(z.n,z.n)); U=np.linalg.qr(G)[0]; O.append(O[j].conj() if j<i else U)
+                O=np.array(O); t=lambda M:O@M@H(O); a,b,d=z.tri.T; Oc=O.conj()
+                X=[ein('tijl,tai,tbj,tcl->tabc',x,Oc[a],Oc[b],Oc[d]) for x in z.X]
+                J=ein('pijkl,pai,pbj,pck,pdl->pabcd',z.J,O[z.px],Oc[z.px],O[z.pp],Oc[z.pp]); q=Net(t(z.L),t(z.V),z.tri,*X,z.px,z.pp,J); q.s,q.ws=z.s,z.ws
+                ax=max(ax,abs(q.Nf(t(R),f)-t(N)).max()/n0)
+            # strangers: two nets side by side as separate swirls
+            z2=mk((s+1)%5); R2=st(nm,z2,s+7); D=z.N; q=Net(np.r_[z.L,z2.L],np.r_[z.V,z2.V],np.r_[z.tri,z2.tri+D],*[np.r_[x,y] for x,y in zip(z.X,z2.X)],np.r_[z.px,z2.px+D],np.r_[z.pp,z2.pp+D],np.r_[z.J,z2.J]); q.s,q.ws=z.s,z.ws
+            strg=max(strg,abs(q.Nf(np.r_[R,R2],f)[:D]-N).max()/n0)
+            if hasattr(z,'K') or nm=='B':
+                kk=np.array([[a,0,b] for a,b in z.K],float) if nm=='W' else z.k; up=np.sqrt(np.einsum('aii->',R).real/3); om=kk@np.array([1.,0,.7] if nm=='W' else [1.,.4,-.7])*10*up
+                q=Net(z.L-1j*om[:,None,None]*z.I,z.V,z.tri,*z.X,z.px,z.pp,z.J); q.s,q.ws=z.s,z.ws; RHS=lambda y,Q:y.L@Q+Q@H(y.L)+y.Nf(Q,f); w10=max(w10,abs(RHS(q,R)-RHS(z,R)).max()/abs(RHS(z,R)).max())
+        print('%-3s %s A8 trio energy %.1e | A10 uniform V %.1e | A13 units %.1e strength %.1e axes %.1e strangers %.1e'%(nm,f,w8,w10,u,c,ax,strg),flush=True)
+z=bedS(1001); z.labels(.02,100,14); R=st('S',z,0); A=z.memory(R); t=z.exch(R,A,'W0',split=True); g=[]
+# fail control: loss x 1.01 : gain part alone
+def gain(z,R,A,f): 
+    a,b,c=z.tri.T; o=[0,0,0]
+    for s in range(len(A)):
+        w=z.dressed(A[s],f); q=2*z.ws[s]; o[0]=o[0]+q*ein('tijl,tijn,tml,tnj->t',w[0].conj(),np.einsum('tijl->tijl',w[0]),np.zeros((1,2,2)),np.zeros((1,2,2)))
+        G=[ein('tijl,tino,tnj,tol->t',w[0].conj(),w[0],R[b],R[c]),ein('tijl,tmjo,tmi,tol->t',w[1].conj(),w[1],R[a],R[c]),ein('tijl,tmnl,tmi,tnj->t',w[2].conj(),w[2],R[a],R[b])]; o=[x+q*y for x,y in zip(o,G)] if s else [q*y for y in G]
+    return np.real(np.array(o)).ravel()
+e=np.array([np.trace(x[0]).real for x in t]); G=gain(z,R,A,'W0'); e2=G+1.01*(e-G); print('A8 fail control, loss x1.01: %.1e (true %.1e)'%(abs(e2.sum())/abs(e2).sum(),abs(e.sum())/abs(e).sum()))
+# A4: weak motion slopes and M=0
+for nm,mk in beds:
+    for f in F:
+        z=mk(0); z.labels(.02,400,18); R=st(nm,z,0); v=[abs(z.Nf(R*e,f)).max()/e for e in(1,1e-2,1e-4,1e-6)]; print('A4',nm,f,'|N|/|R| at 1,1e-2,1e-4,1e-6:',' '.join('%.2e'%x for x in v),'last slope %.3f'%(np.log(v[2]/v[3])/np.log(100)))
+from scipy.linalg import expm
+for nm,mk in(('S',beds[0][1]),('W',beds[3][1])):
+    z=mk(0); z.X=[0*x for x in z.X]; z.J=0*z.J; z.labels(.1,10,3); R0=st(nm,z,0); Ls=getattr(z,'Ls',getattr(z,'Lshear',None)); L0=z.L-Ls
+    for lt,sch in(('steady',[(1,20)]),('reversed',[(1,10),(-1,10)]),('off then on',[(0,5),(1,15)])):
+        R=R0.copy(); E=R0.copy(); h=.01 if nm=='S' else .02
+        for sg,T in sch:
+            L=L0+sg*Ls; U=np.array([expm(T*l) for l in L]); E=U@E@H(U); q=Net(L,z.V,z.tri,*z.X,z.px,z.pp,z.J); q.s,q.ws=z.s,z.ws; f=lambda y:L@y+y@H(L)
+            for _ in range(round(T/h)): k1=f(R);k2=f(R+h/2*k1);k3=f(R+h/2*k2);k4=f(R+h*k3); R=R+h/6*(k1+2*k2+2*k3+k4)
+        print('A4 M=0',nm,lt,'gap %.1e'%(abs(R-E).max()/abs(E).max()))

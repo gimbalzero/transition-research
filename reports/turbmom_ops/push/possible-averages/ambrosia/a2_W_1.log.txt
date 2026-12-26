@@ -1,0 +1,15 @@
+W1 W start 0 lt 0 h 0.1 m 3.192e-05 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 0 lt 1 h 0.1 m 3.192e-05 at t 0.00 trace end 69.4223 max 69.42 done
+W1 W start 0 lt 2 h 0.1 m 3.192e-05 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 1 lt 0 h 0.1 m -2.983e-17 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 1 lt 1 h 0.1 m -2.983e-17 at t 0.00 trace end 69.4223 max 69.42 done
+W1 W start 1 lt 2 h 0.1 m -2.983e-17 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 2 lt 0 h 0.1 m -1.768e-17 at t 0.00 trace end 78.6833 max 78.68 done
+W1 W start 2 lt 1 h 0.1 m -1.768e-17 at t 0.00 trace end 69.4223 max 69.42 done
+W1 W start 2 lt 2 h 0.1 m -1.768e-17 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 3 lt 0 h 0.1 m 0.000e+00 at t 0.00 trace end 78.6833 max 78.68 done
+W1 W start 3 lt 1 h 0.1 m 0.000e+00 at t 0.00 trace end 69.4223 max 69.42 done
+W1 W start 3 lt 2 h 0.1 m 0.000e+00 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 4 lt 0 h 0.1 m 1.000e-08 at t 0.00 trace end 78.6832 max 78.68 done
+W1 W start 4 lt 1 h 0.1 m 1.000e-08 at t 0.00 trace end 69.4223 max 69.42 done
+W1 W start 4 lt 2 h 0.1 m 1.000e-08 at t 0.00 trace end 78.6832 max 78.68 done

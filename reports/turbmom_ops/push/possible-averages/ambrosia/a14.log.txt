@@ -1,0 +1,5 @@
+A14 W0 grid 3.0 3 Ko 1.7219 | transfer at one size over its parts 5.4e-05 iterations 28 triads 2268
+A14 W0 grid 2.5 4 Ko 1.7218 | transfer at one size over its parts 1.4e-06 iterations 28 triads 5600
+A14 W1 grid 3.0 3 Ko 1.7219 | transfer at one size over its parts 5.4e-05 iterations 28 triads 2268
+A14 W1 grid 2.5 4 Ko 1.7218 | transfer at one size over its parts 1.4e-06 iterations 28 triads 5600
+literal reading of the card (noise variance ds, N_aa as printed): Ko 2.7334

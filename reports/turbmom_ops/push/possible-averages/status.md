@@ -1,3 +1,3 @@
-How far: clash proof tested, holds in a narrower form; construction still under test; then one reply and a judge.
-Expected end: 27 December, 08:00 UTC at the latest.
-Odd: my search for free names ran `git grep` for seven names over all push branches, `push-rt*` and `push-exact-control` included. It printed nothing, and none of their content was seen. They are left out from now on.
+How far: lines, prior art, card and the test of the clash proof are in. The construction is still under test (Ambrosia; long stepping runs and weak shear are what takes the time; logs so far saved).
+Expected end: test 11:30 UTC, reply and judge in the afternoon of 26 December; report by the evening.
+Odd: (1) my search for free names ran `git grep` for seven names over all push branches, `push-rt*` and `push-exact-control` included; it printed nothing, and they are left out since. (2) From the coordinator, for the reply and the judge: what does guaranteed possibility cost in accuracy, in general (`push/rings/examiner/round_1.md` on `claude/push-rings`)? Does the process's own memory fade (`judge/memory_under_the_cap_derivation.md` on the coordinator's branch)?

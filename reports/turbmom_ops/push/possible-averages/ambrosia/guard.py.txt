@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0,'/home/user/transition-research/tools')
+from b1d_row_guard import RowGuard
+g=RowGuard("Ambrosia bed W: made-up held mean flow sin(pi y/2), nu 1/500, no mean-flow solve")
+print("couette-like, Re_c 500:",g.check("couette",Re_c=500.)); print("plane:",g.check("plane",Re_b=500.))
+g.close()
