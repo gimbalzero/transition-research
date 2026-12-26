@@ -1,0 +1,20 @@
+4 fields per check; change of the tensor reading in units of the gap between the two theories
+step   trio L         |mean| 0.001, its error 0.000  pass
+step   trio M         |mean| 0.000, its error 0.000  pass
+step   trio E         |mean| 0.000, its error 0.000  pass
+step   single 2.5-5   |mean| 0.001, its error 0.000  pass
+step   single 5-8     |mean| 0.000, its error 0.001  pass
+step   single 8-12.7  |mean| 0.000, its error 0.001  pass
+shear  trio L         |mean| 0.590, its error 0.476  pass, not resolved
+shear  trio M         |mean| 0.185, its error 0.124  pass
+shear  trio E         |mean| 0.035, its error 0.131  pass
+shear  single 2.5-5   |mean| 0.002, its error 0.007  pass
+shear  single 5-8     |mean| 0.008, its error 0.006  pass
+shear  single 8-12.7  |mean| 0.015, its error 0.019  pass
+grid   trio L         |mean| 0.021, its error 0.012  pass
+grid   trio M         |mean| 0.000, its error 0.002  pass
+grid   trio E         |mean| 0.003, its error 0.001  pass
+grid   single 2.5-5   |mean| 0.010, its error 0.005  pass
+grid   single 5-8     |mean| 0.014, its error 0.011  pass
+grid   single 8-12.7  |mean| 0.055, its error 0.030  pass
+ALL PASS

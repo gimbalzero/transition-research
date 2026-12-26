@@ -102,8 +102,8 @@ My unsheared curves answer Dashiell's question too. They are read only after his
 | particle answer in shear against twins 3.5e-3; resume bit for bit; compiled splines against scipy's | pass |
 | theory without shear against Dashiell's own program, singles and trios | 1e-5 (`check_sheory.log`) |
 | 1c's exchange: gain and loss against Dashiell's 5e-4; energy with lopsided averages in shear 4e-11 | pass (`check_partners.log`) |
-| analysis on made-up windows with a known answer: a mixture, 1c itself, "fresh" | `check_sanalyse.log` |
-| **paired, same start and nudges, no kicks, 4 fields:** step halved, S halved, N 96 against 128 | running while the judge reads; `check_vary.log` before the start |
+| analysis on made-up windows with a known answer: a mixture, 1c itself, "fresh" | pass (`check_sanalyse.log`) |
+| **paired, same start and nudges, no kicks, 4 fields:** step halved, S halved, N 96 against 128 | all pass; largest mean change 0.055 of the gap for singles, 0.185 for M, 0.035 for E; L not resolved in S (`check_vary.log`) |
 
 **Limits for the paired checks** (`check_vary.py compare`, log committed before the start): the mean change of the tensor c is at most 0.15 of the gap for singles. For trios, at most 0.30, or less than twice its own error. If one fails, that size or class gives no word. The error is the standard deviation over the 4 fields divided by 2. If twice the error of a trio's check is above 0.30 of the gap, that check is "not resolved", and the class's word carries that mark and enters no row of section 6.
 **In production:** dissipation / stirring within 10% of 1 over a set, all values finite and k_max eta at least 1.4, else no word from it.
