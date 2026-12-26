@@ -1,0 +1,46 @@
+row guard: clear for all solves
+the point-by-point momentum line of the plan can't be met here by any state: its floor with 12 modes is 1.9e-02
+late real-time state, births as projector: exchange with a constant past against the run's own: 2.8% apart; change in the last unit 6.9% of R, over the one before p = 0.82, cosine 0.98; distance from the steady state: energy 2.0%
+late real-time state, births whole: exchange with a constant past against the run's own: 2.8% apart; change in the last unit 6.9% of R, over the one before p = 0.82, cosine 0.98; distance from the steady state: energy 2.0%
+
+10% off, births as projector: still after 5 steps, 50 directions, 57 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: -1 -2 -5 under -6 under -6
+
+each wave off by up to half, births as projector: still after 7 steps, 54 directions, 65 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: 0 -0 -1 -1 -3 under -6 under -6
+
+late real-time state, births as projector: still after 10 steps, 103 directions, 121 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: -1 -1 -1 -1 -2 -5 under -6 under -6 under -6 under -6 -1 -2 -5 under -6 under -6 under -6 under -6
+
+stirring taken away, births as projector: out of steps after 20 steps, 113 directions, 255 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: True
+  powers of ten of the balance, step by step: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+10% off, births whole: still after 5 steps, 50 directions, 57 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: -1 -2 -5 under -6 under -6
+
+each wave off by up to half, births whole: still after 7 steps, 54 directions, 65 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: 0 -0 -1 -1 -3 under -6 under -6
+
+late real-time state, births whole: still after 10 steps, 104 directions, 122 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: True; averages possible: True
+  against the state found by rounds: energy below 1e-3, largest <uv> below 1e-3, mean flow below 1e-3
+  powers of ten of the balance, step by step: -1 -1 -1 -1 -2 -5 under -6 under -6 under -6 under -6 -1 -2 -5 under -6 under -6 under -6 under -6
+
+stirring taken away, births whole: out of steps after 20 steps, 119 directions, 258 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: False
+  powers of ten of the balance, step by step: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+made-up start, births as projector: stopped: no step makes the balance better after 1 steps, 30 directions, 42 evaluations; rate, budget and the mean flow's own momentum within the tenfold lines: False; averages possible: True
+  against the state found by rounds: energy 3e+00, largest <uv> 1e+01, mean flow 3e+00
+  powers of ten of the balance, step by step: 
+
+D1  derivative at difference sizes 1e-5, 1e-6, 1e-8 against 1e-7: within the line 1e-03
+D2  steady state found again from 10% off, both ways of births: energy, largest <uv>, mean flow: within the line 1e-03
+D3  the same from each wave off by up to half: within the line 1e-03
+D4  the same from a late real-time state: within the line 1e-03
+D5  stirring taken away: must be called laminar; it is called: out of steps; out of steps
+D6  births whole against births as projector, steady states: energy, largest <uv>, mean flow: within the line 1e-03
+stop and resume bit-identical: True

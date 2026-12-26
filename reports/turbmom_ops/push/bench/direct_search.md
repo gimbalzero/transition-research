@@ -41,3 +41,23 @@ An evaluation takes about 10 s with 24 ages, so about 16 s with 39. One directio
 **Other ways, not taken (F's count).** Newton on the real-time map, history included: 5 to 10 hours a step. Rounds with the memory held: cheap, but if they run away there, a near start doesn't help; at most a cross-check. Running on: ten times nearer takes 2.3/r units at half an hour each or more, and never shows a state that repels.
 
 **My view.** Build and check the program on the small case, make the one evaluation, and start the search only if that passes. If time runs out, the checked program and that one number are still useful to the next person.
+
+---
+## Built and checked on the small case (26 December, 15:00 UTC; nothing run on a state of Re_tau 150)
+`src/turbmom/v2_bench_newton.py`, `tools/v2_bench_direct.py`; log `validation/turbmom_v2_bench_direct.log`. Re_tau 20, stirred, 12 modes; line 1e-3 in energy, largest <uv> and mean flow, set before the logged run but after first trials. Every check was made with births as projector and whole.
+| Check | Outcome |
+|---|---|
+| Derivative at difference sizes 1e-5, 1e-6, 1e-8 against 1e-7 | holds (trials: below 3e-6) |
+| From 10% off; from each wave off by up to half | the known state again, in 5 and 7 steps, 57 and 65 evaluations. Rounds and mixing took 200 to 270 |
+| **From a late real-time state** (t = 3, nothing dropped, energy 2% off) | the known state again, 10 steps, about 120 evaluations. The first four steps had to be shortened |
+| Its exchange against that of a constant past; its drift | 2.8% apart; p = 0.82 with cosine 0.98 |
+| Births whole against projector | the same steady state within the line |
+| Stopped and gone on | bit-identical |
+| **Stirring taken away: must be called laminar** | **MISSED: "out of steps", twice.** It stalls on the way: motions that empty out break the kept set, and each wave is measured in units of its own size, which goes to zero |
+| Made-up start | "stopped" after one step: only a near start works |
+
+**What the miss means.** The search can't recognise laminar flow. It then says "out of steps" or "stopped", never "converged". So a run that ends that way may have been on its way to laminar flow, and nothing is said from it.
+**The point-by-point momentum line** of plan.md can't be met by any state of the small case (floor 1.9e-2 with 12 modes). All other tenfold lines are met by the states found.
+**Not shown:** cost and number of directions at Re_tau 150; how often the kept set changes there. The small case cuts at most 2 or 3 motions at an age; the channel may cut many more.
+**Printed on the big case** (Ada's limit): from the first evaluation only the relative distance of the two exchanges and the drift; from a search the balance at each step, the rest after the row guard is clear.
+**A slip of mine:** the very first trial of this program, on the small case, ran without asking the row guard. It found no state; its output is deleted. Every solve since goes through the guard inside the script.

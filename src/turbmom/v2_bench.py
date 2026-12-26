@@ -283,16 +283,21 @@ def memory_rate(rate):
 class Form1c:
     """exact linear motion, fading through pressure, cap.  cap=False: the eighth form"""
     def __init__(self, cap=True, border=1e-6, pool=None):
-        self.cap, self.border, self.pool = cap, border, pool
+        self.cap, self.border, self.pool, self.whole = cap, border, pool, False      # whole: a birth enters the exchange as 1, not as the projector on motions above the border
+
+    def make(self, R):
+        from .v2_bench_cap import Cap
+        return Cap(R, self.border, self.pool)
 
     def __call__(self, ch, Um, R, s, info):
-        from .v2_bench_cap import Cap
         L, A, G = ch.linear(Um), empty(ch), empty(ch)
         J = np.zeros_like(A)
-        cap = Cap(R, self.border, self.pool) if self.cap else None
-        if cap:
-            G = cap.start(G)
+        cap = self.make(R) if self.cap else None
         g = [G]
+        if cap:
+            G = cap.start(G.copy())
+            if not self.whole:
+                g = [G]
         for d in np.diff(s):
             now = A @ R @ herm(A)
             h = ch.fade(J + d / 2 * now)
