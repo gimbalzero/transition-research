@@ -1,0 +1,17 @@
+  n, weakest r, seed, age | cut | room, price, gap | steps, s | present cap: certified, M B and M G apart
+ 29 1e-04 0 first | 14 | -1e-12 2e-12 2e-10 met | 28 2.17 | yes 1e-05 8e-06 OVER | tightened to 1e-14: yes 2e-12, 0.03 s
+ 29 1e-04 0 later | 13 | -3e-11 2e-11 5e-09 met | 28 2.61 | yes 7e-06 2e-06 OVER | tightened to 1e-14: yes 3e-11, 0.04 s
+ 29 1e-04 1 first | 15 | -1e-12 2e-12 2e-10 met | 31 3.04 | yes 2e-07 2e-07 | tightened to 1e-14: yes 2e-12, 0.03 s
+ 29 1e-04 1 later | 13 | -6e-12 3e-12 5e-10 met | 27 2.06 | yes 2e-04 3e-04 OVER | tightened to 1e-14: yes 4e-12, 0.03 s
+ 29 1e-04 2 first | 15 | -2e-09 3e-09 8e-07 met | 27 3.87 | yes 8e-07 4e-07 | tightened to 1e-14: yes 4e-09, 0.04 s
+ 29 1e-04 2 later | 14 | -3e-13 7e-13 7e-11 met | 26 2.99 | yes 1e-04 2e-04 OVER | tightened to 1e-14: yes 8e-13, 0.04 s
+ 29 1e-08 0 first | 19 | -3e-10 2e-10 1e-05 met | 26 5.95 | yes 2e-09 2e-09 | tightened to 1e-14: yes 2e-10, 0.15 s
+ 29 1e-08 0 later | 17 | -1e-10 9e-11 3e-06 met | 39 6.67 | yes 1e-07 1e-07 | tightened to 1e-14: yes 1e-09, 0.10 s
+ 29 1e-08 1 first | 18 | -2e-11 3e-11 9e-07 met | 33 4.40 | yes 7e-07 7e-07 | tightened to 1e-14: yes 3e-11, 0.11 s
+ 29 1e-08 1 later | 17 | -1e-10 4e-11 1e-06 met | 32 5.17 | yes 6e-07 6e-07 | tightened to 1e-14: yes 8e-11, 0.14 s
+ 29 1e-08 2 first | 19 | -4e-10 5e-11 3e-06 met | 38 6.50 | yes 2e-09 6e-10 | tightened to 1e-14: yes 2e-10, 0.11 s
+ 29 1e-08 2 later | 17 | -1e-11 7e-12 2e-07 met | 28 4.86 | yes 3e-08 2e-08 | tightened to 1e-14: yes 1e-10, 0.12 s
+ 29 1e-12 0 first | 21 | -7e-12 1e-11 4e-07 met | 28 11.28 | yes 2e-08 2e-08 | tightened to 1e-14: yes 2e-08, 0.29 s
+ 29 1e-12 0 later | 18 | -1e-11 1e-11 2e-06 met | 28 8.23 | yes 5e-08 4e-08 | tightened to 1e-14: yes 5e-08, 0.28 s
+ 29 1e-12 1 first | 21 | -1e-11 1e-11 8e-06 met | 34 14.04 | yes 4e-08 5e-08 | tightened to 1e-14: yes 6e-08, 0.21 s
+ 29 1e-12 1 later | 18 | -1e-11 1e-11 1e-05 met | 31 6.90 | yes 5e-08 5e-08 | tightened to 1e-14: yes 5e-08, 0.53 s

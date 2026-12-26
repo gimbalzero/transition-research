@@ -1,0 +1,56 @@
+  n, weakest r, seed, age | cut | room, price, gap | steps, s | present cap: certified, M B and M G apart
+  4 1e-04 0 first |  2 | -1e-15 1e-15 2e-13 met | 25 0.01 | yes 2e-07 3e-07 | tightened to 1e-14: yes 2e-14, 0.00 s
+  4 1e-04 0 later |  2 | -4e-16 6e-16 7e-15 met | 23 0.01 | yes 6e-07 6e-07 | tightened to 1e-14: yes 7e-14, 0.00 s
+  4 1e-04 1 first |  3 | -8e-12 1e-11 2e-10 met | 19 0.01 | yes 2e-07 1e-07 | tightened to 1e-14: yes 1e-11, 0.00 s
+  4 1e-04 1 later |  2 | -7e-16 8e-16 4e-13 met | 25 0.01 | yes 4e-08 3e-08 | tightened to 1e-14: yes 2e-13, 0.00 s
+  4 1e-04 2 first |  2 | -4e-16 4e-16 2e-14 met | 24 0.01 | yes 1e-08 2e-08 | tightened to 1e-14: yes 1e-12, 0.00 s
+  4 1e-04 2 later |  2 | +2e-16 3e-16 8e-15 met | 21 0.01 | yes 1e-07 9e-08 | tightened to 1e-14: yes 1e-15, 0.00 s
+  4 1e-08 0 first |  3 | -7e-14 7e-14 5e-10 met | 22 0.01 | yes 3e-09 2e-09 | tightened to 1e-14: yes 8e-11, 0.01 s
+  4 1e-08 0 later |  2 | -3e-15 5e-15 4e-10 met | 28 0.01 | yes 5e-09 3e-09 | tightened to 1e-14: yes 3e-11, 0.01 s
+  4 1e-08 1 first |  3 | -7e-14 7e-14 2e-09 met | 21 0.01 | yes 5e-10 3e-11 | tightened to 1e-14: yes 3e-11, 0.00 s
+  4 1e-08 1 later |  3 | -1e-13 1e-13 5e-10 met | 25 0.01 | yes 7e-09 9e-10 | tightened to 1e-14: yes 6e-11, 0.01 s
+  4 1e-08 2 first |  3 | -2e-12 2e-12 4e-09 met | 22 0.01 | yes 4e-09 3e-09 | tightened to 1e-14: yes 2e-12, 0.00 s
+  4 1e-08 2 later |  2 | -3e-15 1e-14 3e-11 met | 25 0.01 | yes 1e-08 7e-09 | tightened to 1e-14: yes 1e-10, 0.00 s
+  4 1e-12 0 first |  3 | -1e-12 1e-12 9e-07 met | 21 0.01 | yes 3e-08 2e-08 | tightened to 1e-14: yes 3e-08, 0.01 s
+  4 1e-12 0 later |  2 | -1e-13 7e-13 6e-07 met | 28 0.01 | yes 1e-10 5e-11 | tightened to 1e-14: yes 7e-08, 0.01 s
+  4 1e-12 1 first |  3 | -7e-13 7e-13 8e-07 met | 22 0.01 | yes 2e-10 2e-10 | tightened to 1e-14: yes 7e-10, 0.01 s
+  4 1e-12 1 later |  3 | -4e-12 4e-12 8e-07 met | 21 0.01 | yes 3e-07 3e-07 | tightened to 1e-14: yes 3e-07, 0.01 s
+  4 1e-12 2 first |  3 | -3e-12 3e-12 1e-06 met | 22 0.01 | yes 7e-10 5e-10 | tightened to 1e-14: yes 2e-09, 0.01 s
+  4 1e-12 2 later |  2 | -2e-14 3e-13 4e-08 met | 22 0.01 | yes 2e-09 2e-10 | tightened to 1e-14: yes 2e-09, 0.01 s
+  8 1e-04 0 first |  5 | -3e-15 2e-15 6e-13 met | 25 0.01 | yes 3e-06 1e-06 OVER | tightened to 1e-14: yes 1e-14, 0.00 s
+  8 1e-04 0 later |  4 | -2e-11 2e-11 2e-09 met | 25 0.02 | yes 2e-05 1e-05 OVER | tightened to 1e-14: yes 2e-11, 0.00 s
+  8 1e-04 1 first |  4 | -2e-15 3e-15 1e-14 met | 24 0.01 | yes 2e-05 1e-05 OVER | tightened to 1e-14: yes 1e-14, 0.01 s
+  8 1e-04 1 later |  4 | -4e-15 4e-15 2e-13 met | 25 0.01 | yes 2e-07 2e-07 | tightened to 1e-14: yes 4e-14, 0.00 s
+  8 1e-04 2 first |  4 | -6e-16 1e-15 1e-13 met | 26 0.01 | yes 2e-05 8e-06 OVER | tightened to 1e-14: yes 5e-13, 0.00 s
+  8 1e-04 2 later |  3 | -8e-16 9e-16 7e-14 met | 25 0.01 | yes 6e-06 5e-06 OVER | tightened to 1e-14: yes 9e-13, 0.00 s
+  8 1e-08 0 first |  6 | -1e-13 1e-13 1e-09 met | 27 0.01 | yes 7e-08 1e-09 | tightened to 1e-14: yes 5e-12, 0.01 s
+  8 1e-08 0 later |  5 | -4e-11 8e-11 7e-07 met | 25 0.02 | yes 1e-07 8e-08 | tightened to 1e-14: yes 9e-11, 0.01 s
+  8 1e-08 1 first |  5 | -3e-14 3e-13 8e-09 met | 25 0.01 | yes 2e-09 2e-10 | tightened to 1e-14: yes 1e-11, 0.01 s
+  8 1e-08 1 later |  5 | -4e-12 1e-11 4e-08 met | 28 0.01 | yes 5e-09 6e-09 | tightened to 1e-14: yes 6e-11, 0.01 s
+  8 1e-08 2 first |  6 | -8e-14 8e-14 3e-10 met | 28 0.01 | yes 1e-09 8e-10 | tightened to 1e-14: yes 1e-11, 0.01 s
+  8 1e-08 2 later |  5 | -8e-11 7e-11 2e-07 met | 28 0.02 | yes 7e-09 7e-10 | tightened to 1e-14: yes 6e-11, 0.01 s
+  8 1e-12 0 first |  6 | -1e-11 1e-11 2e-05 met | 31 0.02 | yes 9e-09 9e-09 | tightened to 1e-14: yes 9e-09, 0.02 s
+  8 1e-12 0 later |  5 | -7e-13 2e-11 9e-07 met | 25 0.02 | yes 1e-08 3e-09 | tightened to 1e-14: yes 6e-08, 0.02 s
+  8 1e-12 1 first |  6 | -2e-11 2e-11 2e-06 met | 25 0.02 | yes 7e-08 7e-08 | tightened to 1e-14: yes 7e-08, 0.02 s
+  8 1e-12 1 later |  5 | -4e-12 3e-11 1e-05 met | 32 0.03 | yes 4e-08 4e-09 | tightened to 1e-14: yes 4e-08, 0.02 s
+  8 1e-12 2 first |  6 | -3e-12 3e-12 3e-06 met | 27 0.02 | yes 2e-09 2e-09 | tightened to 1e-14: yes 2e-09, 0.02 s
+  8 1e-12 2 later |  5 | -2e-12 2e-12 1e-06 met | 37 0.03 | yes 1e-08 1e-08 | tightened to 1e-14: yes 1e-08, 0.02 s
+ 16 1e-04 0 first |  8 | -7e-13 1e-12 2e-10 met | 27 0.14 | yes 9e-06 3e-06 OVER | tightened to 1e-14: yes 2e-12, 0.01 s
+ 16 1e-04 0 later |  7 | -2e-15 3e-15 4e-13 met | 30 0.13 | yes 1e-04 1e-04 OVER | tightened to 1e-14: yes 7e-14, 0.01 s
+ 16 1e-04 1 first |  8 | -4e-12 5e-12 2e-09 met | 26 0.13 | yes 5e-08 1e-08 | tightened to 1e-14: yes 5e-12, 0.01 s
+ 16 1e-04 1 later |  7 | -4e-12 1e-12 2e-10 met | 26 0.11 | yes 1e-04 7e-05 OVER | tightened to 1e-14: yes 2e-12, 0.01 s
+ 16 1e-04 2 first |  8 | -2e-12 3e-12 3e-10 met | 28 0.14 | yes 1e-06 5e-07 OVER | tightened to 1e-14: yes 4e-12, 0.01 s
+ 16 1e-04 2 later |  7 | -5e-11 7e-11 4e-09 met | 25 0.14 | yes 2e-06 1e-06 OVER | tightened to 1e-14: yes 1e-10, 0.01 s
+ 16 1e-08 0 first | 10 | -9e-12 5e-12 1e-07 met | 29 0.21 | yes 7e-09 5e-09 | tightened to 1e-14: yes 2e-11, 0.02 s
+ 16 1e-08 0 later |  9 | -5e-11 4e-11 3e-07 met | 30 0.21 | yes 1e-07 9e-08 | tightened to 1e-14: yes 5e-11, 0.02 s
+ 16 1e-08 1 first | 11 | -3e-10 2e-10 9e-06 met | 36 0.31 | yes 7e-09 6e-10 | tightened to 1e-14: yes 2e-10, 0.03 s
+ 16 1e-08 1 later |  9 | -2e-10 1e-10 2e-06 met | 35 0.23 | yes 7e-09 3e-09 | tightened to 1e-14: yes 2e-10, 0.02 s
+ 16 1e-08 2 first | 10 | -8e-12 6e-12 1e-07 met | 26 0.13 | yes 6e-09 2e-09 | tightened to 1e-14: yes 4e-11, 0.02 s
+ 16 1e-08 2 later |  9 | -5e-12 5e-13 1e-08 met | 30 0.18 | yes 2e-08 2e-08 | tightened to 1e-14: yes 7e-11, 0.02 s
+ 16 1e-12 0 first | 11 | -7e-12 1e-11 1e-06 met | 38 0.29 | yes 4e-09 3e-09 | tightened to 1e-14: yes 7e-08, 0.04 s
+ 16 1e-12 0 later | 10 | -8e-12 4e-12 2e-06 met | 36 0.24 | yes 4e-09 4e-09 | tightened to 1e-14: yes 4e-09, 0.04 s
+ 16 1e-12 1 first | 11 | -1e-11 8e-12 4e-05 met | 31 0.27 | yes 4e-09 5e-09 | tightened to 1e-14: yes 5e-09, 0.04 s
+ 16 1e-12 1 later | 10 | -1e-11 1e-11 8e-06 met | 25 0.21 | yes 2e-07 2e-07 | tightened to 1e-14: yes 1e-07, 0.05 s
+ 16 1e-12 2 first | 12 | -8e-12 6e-12 2e-06 met | 27 0.33 | yes 3e-08 3e-08 | tightened to 1e-14: yes 4e-08, 0.04 s
+ 16 1e-12 2 later | 10 | -4e-12 4e-12 3e-06 met | 29 0.22 | yes 2e-08 2e-08 | tightened to 1e-14: yes 2e-08, 0.04 s
+met 44 of 54
