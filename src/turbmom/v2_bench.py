@@ -593,7 +593,7 @@ class March:
         f = ch.push(R) - ch.nu * ch.mu * self.U
         Uh = self.U + dt / 2 * f
         L = ch.linear(Uh)
-        h = [] if self.off else self.fading(R, self.J) if self.fading else [self.rate * empty(ch)] * self.J
+        h = [] if self.off else self.fading(R, min(self.J, len(self.G) + 1)) if self.fading else [self.rate * empty(ch)] * self.J
         G, old = ([], []) if self.off else (([empty(ch)] + self.G)[:self.J], ([R] + self.old)[:self.J])
         G = [expm(dt * (L - h[j])) @ g for j, g in enumerate(G)]
 

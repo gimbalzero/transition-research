@@ -1,5 +1,5 @@
 """One run of form 1c on a plane channel with the test bench: python tools/v2_bench_channel.py RUN DIR
-RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 to RT5, Cdead, RT1x and Cdead30 (the extension), RTcheck (real_time.md; the last on the stirred first user), RTcompare DIR_WITH_BOTH_CSV (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
+RUN: A1 A2 A3 A4a A4b A4c B1 B2 N, W0 (A1 settled on even ages), W+ W- (real time from W0), V-A1 and the like (arrival.md), RT1 to RT5, Cdead, RT1x and Cdead30 (the extension), RTcheck (real_time.md; the last on the stirred first user), RT6 and RT4x (memory window), RTcompare and RTwindows DIR_WITH_CSV, figures RUN DIR (reports/turbmom_ops/push/bench/plan.md).  States go to DIR (never into the repository); the log holds nothing that plan's section 4 forbids.
 Through tools/run_resumable.sh: an existing state is always continued."""
 import hashlib
 import json
@@ -82,6 +82,11 @@ REAL = {"RTcheck": (60.0, 0.04, 0.4, 0.4, 1e-6, False), "RT1": (6.0, 0.02, 20.0,
 # the one extension ruled on Cdead's word (real_time.md, section 1): the same run, only the end time changes; it starts from a copy of the state of the run named here
 REAL.update({n: (*REAL[x][:2], end, *REAL[x][3:]) for n, x, end in (("RT1x", "RT1", 30.0), ("Cdead30", "Cdead", 30.0), ("RTcheckx", "RTcheck", 0.8), ("RTcheck2", "RTcheck", 0.8))})
 FROM = {"RT1x": "RT1", "Cdead30": "Cdead", "RTcheckx": "RTcheck"}           # RTcheck2: the same time in one go
+# ruled on the memory window before any word was read: RT6 drops nothing; RT4x goes on from RT4 whatever its word, unless it didn't count or blew up
+REAL.update({"RTcheck6": (6.0, 0.02, 1.6, 1.6, 1e-6, False), "RT6": (6.0, 0.02, 10.0, 10.0, 1e-6, False), "RT4x": (*REAL["RT4"][:2], 20.0, *REAL["RT4"][3:])})
+FROM["RT4x"] = "RT4"
+OVER = {"RT6": (1.5, 3.0), "RT4x": (1.5,), "RTcheck2": (0.1, 0.2), "RTcheck6": (0.4, 0.8)}         # P at these ages, at every whole t of the run itself (RTcheck2: at its end only)
+SPARSE = {"RT6": 5, "RT4x": 5, "RTcheck6": 5}                                             # large states: saved every so many steps
 
 
 def stretches(t, over, own):
@@ -151,12 +156,12 @@ def real_time(name, folder, Re=150.0):
         k = int(round(1 / dt))
         leaks = [Go.RealTime.leak(type("T", (), dict(track=q["track"])), j * k, (j + 1) * k) for j in range((len(q["track"]) - 1) // k)]
         was = real_word(np.array(q["track"], float), o[2], leaks, q["bad"])
-        if was != ("no answer" if o[2] >= 20 else "ran to its end"):
+        if was is None or was.startswith(("didn't count", "blew up")) if name == "RT4x" else was != ("no answer" if o[2] >= 20 else "ran to its end"):
             sys.exit(f"{FROM[name]} isn't extended: its word is '{was}'")
         path.write_bytes((folder / f"{FROM[name]}.state").read_bytes())
         print("goes on from a copy of the state of %s at t = %.2f, whose word was '%s'" % (FROM[name], q["t"], was), flush=True)
-    elif name == "RT1x" and not path.exists():
-        sys.exit("RT1x needs the state of RT1")
+    elif name in ("RT1x", "RT4x") and not path.exists():
+        sys.exit(f"{name} needs the state of {FROM[name]}")
     if name.startswith("RTcheck"):                                       # stirred, Re_tau 20: the machine and the program, not the channel
         sys.path.insert(0, str(ROOT / "validation"))
         from turbmom_v2_bench_checks import stirring
@@ -185,12 +190,15 @@ def real_time(name, folder, Re=150.0):
             except np.linalg.LinAlgError:
                 word = "didn't count (a number that isn't finite)"
                 break
+            if name in SPARSE and (n + 1) % one == 0:
+                write_figures(folder, name, r)
             if n % 5 == 4:
                 print("%s t %.2f  energy %.4f  share of <uv> %.3f  lowest %.1e own %.1e  budget miss of the last full unit %s" % (name, x[0], x[2], x[3], x[4], x[5], "%.1e" % leaks[-1] if leaks else "-"), flush=True)
-            with open(path.with_suffix(".new"), "wb") as f:
-                pickle.dump(r.state(), f)
-            os.replace(path.with_suffix(".new"), path)
-            write_open(folder / f"{name}.csv", r.track)
+            if (n + 1) % SPARSE.get(name, 1) == 0:
+                with open(path.with_suffix(".new"), "wb") as f:
+                    pickle.dump(r.state(), f)
+                os.replace(path.with_suffix(".new"), path)
+                write_open(folder / f"{name}.csv", r.track)
         try:
             s.result(Re_tau=Re, Re_b=Re * r.track[-1][1])
         except Exception as x:
@@ -201,6 +209,47 @@ def real_time(name, folder, Re=150.0):
     q = np.array(r.track, float)
     print("row guard: clear\nWORD %s: %s  at t = %.2f; lowest average %.1e, of its own wave %.1e; budget miss by unit, per cent: %s" % (name, word, q[-1, 0], q[:, 4].min(), q[:, 5].min(), " ".join("%.2f" % (100 * x) for x in leaks)))
     print("end state: energy %.17g, sha256 of R %s" % (r.track[-1][2], hashlib.sha256(r.m.R.tobytes()).hexdigest()))
+
+
+def write_figures(folder, name, r):
+    """P, Q, K into the closed file; one entry per time, a repeat after a resume replaces the old one"""
+    path, f = Path(folder) / f"{name}_figures.closed", r.figures(OVER.get(name, ()))
+    text = Go.tell_figures(r.ch, f, name)
+    old = path.read_text().split("\n\n") if path.exists() else []
+    path.write_text("\n\n".join([x.strip("\n") for x in old if x.strip() and not x.startswith(text.split(";")[0] + ";")] + [text.strip("\n")]) + "\n")
+
+
+def last_figures(name, folder):
+    """figures RUN DIR: from the last state of RT1, RT2, RT3, RT4, RT5 (RTcheck, RTcheck2 to try it)"""
+    folder = Path(folder)
+    energy, dt, end, window, border, off = REAL[name]
+    ch = channel("test", 20.0) if name.startswith("RTcheck") else channel("A", 150.0)
+    with open(folder / f"{name}.state", "rb") as f:
+        st = pickle.load(f)
+    from turbmom import v2_bench_cap
+    v2_bench_cap.one = Go.cap_tight
+    write_figures(folder, name, Go.RealTime(ch, st["U"], st["R"], dt, window, border=border, st=st, off=off))
+    print("figures of %s at t = %.2f written to a closed file, sha256 %s" % (name, st["t"], hashlib.sha256((folder / f"{name}_figures.closed").read_bytes()).hexdigest()))
+
+
+def real_windows(folder):
+    """agreement of the runs with different memory (window ruling): energy and largest <uv> within 5% at every whole t from 2 on where largest <uv> is over 1% of the wall stress"""
+    read = lambda n: np.loadtxt(Path(folder) / f"{n}.csv", delimiter=",", skiprows=1) if (Path(folder) / f"{n}.csv").exists() else None
+    for a, b in (("RT1", "RT6"), ("RT4x", "RT6"), ("RT1", "RT4x")):
+        p, q = read(a), read(b)
+        if p is None or q is None:
+            print("%s against %s: missing" % (a, b))
+            continue
+        worst, asked = 0.0, []
+        for t in range(2, int(min(p[-1, 0], q[-1, 0]) + 1e-6) + 1):
+            x, y = (z[np.argmin(np.abs(z[:, 0] - t))] for z in (p, q))
+            d = [100 * (x[k] / y[k] - 1) for k in (1, 2)]
+            weak = max(x[2], y[2]) <= 0.01
+            print("%s against %s at t = %d, per cent: energy %.2f, largest <uv> %.2f%s" % (a, b, t, *d, "  (not asked: <uv> under 1%)" if weak else ""))
+            if not weak:
+                worst = max(worst, *map(abs, d))
+                asked.append(t)
+        print("%s and %s %s" % (a, b, "agree up to t = %d" % asked[-1] if asked and worst <= 5 else "DON'T AGREE (at most %.1f%%)" % worst if asked else "can't be compared"))
 
 
 def write_open(path, track):
@@ -343,4 +392,8 @@ def main(name, folder, Re=150.0):
 if __name__ == "__main__":
     if sys.argv[1] == "RTcompare":
         sys.exit(real_compare(sys.argv[2]))
+    if sys.argv[1] == "RTwindows":
+        sys.exit(real_windows(sys.argv[2]))
+    if sys.argv[1] == "figures":
+        sys.exit(last_figures(sys.argv[2], sys.argv[3]))
     (real if sys.argv[1] in ("W+", "W-") else real_time if sys.argv[1] in REAL else arrival if sys.argv[1].startswith("V-") else main)(sys.argv[1], sys.argv[2])

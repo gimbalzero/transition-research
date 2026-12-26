@@ -3,6 +3,7 @@ Bulk velocity, friction, mean profile, profile of <uv>, Re_b and loss in wall un
 import os
 import pickle
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -368,3 +369,73 @@ class RealTime:
         q = np.array(self.track[a:b + 1], float)
         trap = lambda y: ((y[1:] + y[:-1]) / 2 * np.diff(q[:, 0])).sum()
         return float((q[-1, 6] - q[0, 6] - trap(q[:, 7])) / trap(q[:, 8]))
+
+    def figures(self, over=()):
+        """P, Q and K of real_time.md (window ruling) at the present moment, per wave with both mirror halves together.  Reads the state, changes nothing.
+        over: ages a for P, the exchange from ages over a.  Returns what `tell_figures` prints"""
+        ch, m = self.ch, self.m
+        nw, dt = ch.nw, m.dt
+        born = m.cap(m.R).start(B.empty(ch)) if m.cap else B.empty(ch)
+        G, old = [born] + m.G, [m.R] + m.old
+        n = len(G) - 1                                                       # the oldest age present is n steps
+        parts = {"whole": (0, n), **{"over %g" % a: (int(round(a / dt)), n) for a in over if a / dt < n - 1e-6},
+                 **{"quarter %d" % (q + 1): (q * n / 4, (q + 1) * n / 4) for q in range(4)}}
+
+        def weight(j, a, b):
+            """integral over a..b (in steps) of the straight-line function that is 1 at j and 0 at the neighbouring ages: the trapezoid, cut at a and b"""
+            up = lambda x: np.where(x <= j - 1, 0, np.where(x <= j, (x - j + 1) ** 2 / 2, np.where(x <= j + 1, 1 - (j + 1 - x) ** 2 / 2, 1)))
+            return float(up(b) - up(a)) * dt
+
+        def one(j):
+            F, S = ch.partners(G[j] @ old[j], G[j])
+            Y = (F + S @ old[j]) @ B.herm(G[j])
+            return Y + B.herm(Y)
+        X = {k: np.zeros_like(m.R) for k in parts}
+        with ThreadPoolExecutor(ch.threads) as ex:
+            for a in range(0, n + 1, 8):                                     # a few ages at a time: long memories don't fit at once
+                js = range(a, min(a + 8, n + 1))
+                for j, Y in zip(js, ex.map(one, js)):
+                    for k, (lo, hi) in parts.items():
+                        w = weight(j, lo, hi)
+                        if w:
+                            X[k] += w * Y
+        size = lambda A: ch.mult * np.abs(np.linalg.eigvalsh(A)).sum((0, -1)) / 2
+        energy = ch.mult * np.einsum("swaa->w", m.R).real / 2
+        held = {}
+        for a in sorted({n * dt, *(x for x in over if x / dt <= n + 1e-6)}):
+            j, top = int(round(a / dt)), np.zeros(nw)
+            C = G[j] @ old[j] @ B.herm(G[j])
+            for s in range(2):
+                for w in range(1, nw):
+                    e, v = np.linalg.eigh(m.R[s, w])
+                    k = e > self.border * e[-1]
+                    P = (v[:, k] / np.sqrt(e[k])).conj().T
+                    top[w] = max(top[w], np.linalg.eigvalsh(P @ C[s, w] @ P.conj().T)[-1])
+            held[round(a, 6)] = ch.mult * np.einsum("swaa->w", C).real / 2, top
+        return dict(t=m.t, oldest=n * dt, sizes={k: size(x) for k, x in X.items()}, energy=energy, held=held, X=X)
+
+
+def tell_figures(ch, f, name):
+    """the text for the closed file, with the lines of the ruling"""
+    whole, energy = f["sizes"]["whole"], f["energy"]
+    big, strong = whole >= 0.01 * whole.sum(), energy >= 0.01 * energy.sum()
+    big[0] = strong[0] = False
+    out = ["== %s at t = %.2f; oldest age present %.2f; waves that hold 1%% of the exchange: %d, of the energy: %d" % (name, f["t"], f["oldest"], big.sum(), strong.sum())]
+    for k, x in f["sizes"].items():
+        if k != "whole":
+            r = np.where(whole > 0, x / np.where(whole > 0, whole, 1), 0)
+            tot, worst = x.sum() / whole.sum(), r[big].max() if big.any() else 0.0
+            line = "" if k.startswith("quarter") and k != "quarter 4" else "  line (1%% in all, 5%% in a wave): %s" % ("within" if tot <= 0.01 and worst <= 0.05 else "MISSED")
+            out.append("%s ages %s: %.3f%% of the size of the whole exchange, at most %.3f%% in a wave that holds 1%% of it%s" % ("P" if k.startswith("over") else "Q", k, 100 * tot, 100 * worst, line))
+    for a, (c, top) in f["held"].items():
+        r = np.where(energy > 0, c / np.where(energy > 0, energy, 1), 0)
+        out.append("K age %.2f: energy of the survivors over that of R %.4f in all, at most %.4f in a wave that holds 1%% of the energy; largest eigenvalue against R %.6f%s" % (
+            a, c.sum() / energy.sum(), r[strong].max() if strong.any() else 0.0, top.max(), "  -> memory is still held there" if strong.any() and r[strong].max() > 0.1 else ""))
+    last = f["held"][max(f["held"])]
+    heads = [k for k in f["sizes"] if k != "whole"]
+    for title, pick in (("k_x = 0", ch.kx == 0), ("k_x not 0", ch.kx > 0)):
+        out.append("%s: kx kz | share of energy, share of exchange | %s | survivors' energy and largest eigenvalue at the oldest age" % (title, ", ".join(heads)))
+        for w in np.where(pick & (big | strong))[0]:
+            out.append("  %6.2f %6.2f | %.4f %.4f | %s | %.4f %.6f" % (ch.kx[w], ch.kz[w], energy[w] / energy.sum(), whole[w] / whole.sum(),
+                       " ".join("%.5f" % (f["sizes"][k][w] / whole[w]) for k in heads), last[0][w] / energy[w], last[1][w]))
+    return "\n".join(out) + "\n"
