@@ -208,21 +208,22 @@ S3_ratio_107.found True
 start_20_2.5_t2.found True
 start_20_2.5_t4.found True
 
-# 4. condition 8 for a run that is still going, and the commands of part (b) again, with factor_road_b.py.txt
-17:47:56 T: still running when its state was copied, t = 2.20; condition 8: NOT met, it hasn't reached t = 5
-17:47:56 T: still running when its state was copied, t = 2.20; condition 8: NOT met, largest <uv> was under 10% in the last two units
+# 4. condition 8 (a run that hasn't ended, too short, <uv> too small: refused), and the commands of part (b) again, with factor_road_b.py.txt
+17:49:03 T: not ended; condition 8: NOT met
+17:49:03 T: ended at t = 2.20; condition 8: NOT met, it hasn't reached t = 5
+17:49:03 T: ended at t = 2.20; condition 8: NOT met, largest <uv> was under 10% in the last two units
 -- limits lowered to this short run: t 2, <uv> 5%
-17:47:56 T: still running when its state was copied, t = 2.20; condition 8: met
-17:47:57 T: exchange with a constant past against the run's own: over 20%: (b) ends
-17:47:57 T: b-near hasn't said 'not over 20%'; no search
+17:49:03 T: ended at t = 2.20; condition 8: met
+17:49:04 T: exchange with a constant past against the run's own: over 20%: (b) ends
+17:49:04 T: b-near hasn't said 'not over 20%'; no search
 -- near forced to not over
-17:47:57 T: still running when its state was copied, t = 2.20; condition 8: met
-17:47:57 W1_T: start T at t = 2.20; averages raised to 1e-10 of their block's largest: 10
-17:47:59 cost: one evaluation 2 s, one guide 0 s, ten steps 0.1 h
-17:48:05 W1_T: step  1
+17:49:04 T: ended at t = 2.20; condition 8: met
+17:49:04 W1_T: start T at t = 2.20; averages raised to 1e-10 of their block's largest: 10
+17:49:06 cost: one evaluation 2 s, one guide 0 s, ten steps 0.1 h
+17:49:13 W1_T: step  1
   step  1  balance 1.96e+04 -> 1.56e+04  length 0.003  directions  1, left 6e-02, moved 1e-03  own size 1.3e+05 in block (1, 4)  rate 6.1e-01 budget 6.7e+01% own momentum 1.3e+00  weakest motion 9e-11  most cut 7
-17:48:20 WORD W1_T: stopped: step; steps 1, directions 2, trials given up for an uncertified cap 0
+17:49:28 WORD W1_T: stopped: step; steps 1, directions 2, trials given up for an uncertified cap 0
   rate 6.1e-01 budget 6.7e+01% own momentum 1.3e+00 point by point 6.7e-01 (floor 2.3e-05)  largest own-size balance 1.3e+05 in block (1, 4)  all lines met: False
   energy 0.553455 largest <uv> 0.07754  most motions cut 7
   smallest r/r_max by block: 4e-10 4e-09 9e-11 5e-10 1e-08 1e-10 3e-09 9e-09 8e-10 3e-09 1e-10 1e-10 3e-10 1e-10 1e-09 2e-08
-17:48:20 no second search: the first didn't converge
+17:49:28 no second search: the first didn't converge

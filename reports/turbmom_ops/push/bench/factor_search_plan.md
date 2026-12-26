@@ -94,7 +94,7 @@ Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench
 | 5 | first six lines of the search log; G2; balance checks with `cap_block`, weakest 1e-4, 1e-6, 1e-10 |
 | 6 | seed 2 in `shaken`; `NO_NEW_Q`, `STOP`; a refusal in S1 to S4 ends (a) as "guard, not held" and is kept: the same command doesn't solve it again (`validation/turbmom_v2_bench_factor_refusal.log`). *Missing in 2985d5d2, found by Fitzwilliam* |
 | 7 | `word`: residuals, own size, other lines, reason; r/r_max by block in `report` |
-| 8 | the choice is written on this page before `b-near`; `real_state` refuses a run that isn't clear, didn't count, hasn't reached t = 5 or has <uv> under 10% in its last two units; ended or still going; tried in factor_road.log, part 4 |
+| 8 | the choice is written on this page before `b-near`; `real_state` refuses a run that isn't clear, didn't count, hasn't reached t = 5 or has <uv> under 10% in its last two units; not ended is refused too; tried in factor_road.log, part 4 |
 | 9 | `near`: the run's own births, even steps and last age; `dear` |
 | 10, 11 | by hand: each `b-` command is one start; its word goes into searches.md before the next |
 
@@ -103,7 +103,7 @@ Driver `tools/v2_bench_factor_search.py`; search and words `src/turbmom/v2_bench
  - A start whose first evaluation in factors has an uncertified map: next q, named.
  - While a search runs only the number of its steps is printed; everything else after the guard is clear. *(2985d5d2 printed the size of the balance too.)*
  - The kind of error behind "blew up" is printed, an error of another kind ends the program, and the strengths that blew up are named at the end of (a).
- - (b): RT6 may serve while it still runs, once past t = 5 (condition 8; Ada, 17:37 UTC). Its own guard hasn't spoken then, so this program's guard speaks for the state, with both numbers; "counts", t and <uv> are read from the state by the run's own rules. The state is copied once and every later command uses the copy.
+ - **(b): only an ended run with "row guard: clear" and its WORD line counts as a start** (Ada's decision, 17:47 UTC, made without knowing how RT6 or RT2 go; it takes back the one of 17:37). Narrower than condition 8, so no new ruling. If RT6 hasn't ended by 23:00 UTC, the start is RT1's, if RT2 holds.
 
 **Decided by Ada (17:37 UTC, before any start):** (i) step numbers and balances may stand in a local log before the guard has spoken; nothing of it is pushed or told unless the guard then says clear. *(The program shows only step numbers.)* (ii) "Blew up" and "no certificate at the start" both mean the next q; every skipped q is named with its reason. (iii) (a) starts on Fitzwilliam's word, if the list is clean.
 

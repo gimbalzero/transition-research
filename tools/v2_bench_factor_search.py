@@ -277,9 +277,8 @@ REACHED, SWIRLS = 5.0, 0.1
 
 
 def real_state(run, folder, ch):
-    """condition 8.  An ended run: guard clear, a word that counts, t at least 5, <uv> over 10% in its last two units.  A run that is still going (the coordinator, 17:37 UTC: allowed from t = 5 on): the same
-    read from the state itself, by the run's own rules; its row guard hasn't spoken, so the guard of this program speaks for the state (in `near`, with both numbers).  The state is copied once, at the first
-    reading, and every later command uses that copy, RUN_start.state"""
+    """condition 8, narrower by the coordinator's decision of 17:47 UTC: only an ENDED run, with "row guard: clear" and its WORD line, a word that counts, t at least 5, <uv> over 10% in its last two units.
+    The last three are read from the state as well.  The state is copied once and every later command uses that copy, RUN_start.state"""
     import shutil
 
     from v2_bench_channel import REAL, real_word
@@ -287,12 +286,13 @@ def real_state(run, folder, ch):
     from v2_bench_direct import load as checked
     log, copy = folder / f"{run}.log", folder / f"{run}_start.state"
     ended_ = log.exists() and any(x.startswith("DONE exit") for x in log.read_text().splitlines())
+    if not ended_:
+        say(f"{run}: not ended; condition 8: NOT met")
+        sys.exit(1)
     if not copy.exists():
-        if ended_:
-            lines_of(run, folder)
+        lines_of(run, folder)
         shutil.copyfile(folder / f"{run}.state", copy.with_suffix(".new"))
         os.replace(copy.with_suffix(".new"), copy)
-        copy.with_suffix(".how").write_text("ended" if ended_ else "still running")
     st = checked(f"{run}_start", folder, ch)                             # the basis, by the run's own record
     q = np.array(st["track"], float)
     one = int(round(1 / (q[1, 0] - q[0, 0])))
@@ -300,9 +300,9 @@ def real_state(run, folder, ch):
     word = real_word(q, REAL[run][2], leaks, st["bad"]) if run in REAL else None
     reason = ("its word is against it" if word and word.startswith(("didn't count", "blew up")) else f"it hasn't reached t = {REACHED:g}" if q[-1, 0] < REACHED - 1e-9
               else "largest <uv> was under 10% in the last two units" if q[q[:, 0] > q[-1, 0] - 2, 3].min() <= SWIRLS else "")
-    say(f"{run}: {copy.with_suffix('.how').read_text()} when its state was copied, t = {q[-1, 0]:.2f}; condition 8: {'met' if not reason else 'NOT met, ' + reason}")
+    say(f"{run}: ended at t = {q[-1, 0]:.2f}; condition 8: {'met' if not reason else 'NOT met, ' + reason}")
     if reason:
-        copy.unlink()                                                    # a run that is still going may meet it later
+        copy.unlink()
         sys.exit(1)
     return st
 

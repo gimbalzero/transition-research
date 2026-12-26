@@ -9,6 +9,9 @@ if __name__=='__main__':
     for x in list(f.glob('W*'))+list(f.glob('near_*'))+list(f.glob('T_start*')): x.unlink()
     L=(f/'T.log').read_text()
     (f/'T.log').write_text(L.replace('DONE exit 0\n','')) 
+    try: V.near('T',f,p)
+    except SystemExit: pass
+    (f/'T.log').write_text(L.replace('DONE exit 0\n','')+'DONE exit 0\n')
     for a,b in ((5.0,.1),(2.0,.1)):
         V.REACHED,V.SWIRLS=a,b
         try: V.near('T',f,p)
