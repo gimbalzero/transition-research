@@ -1,0 +1,5 @@
+300 nets: lam formula against eigenvalue of the full trio average, worst rel gap 2.2e-15; energy 1.2e-16; lam/|N2| min 5.91e-03 median 0.17 max 1.00
+settled states with q_a=1e-8: |N2-N2[R*]|/lam worst 8.5e-06  (so gap to a possible rule at R* stays >= lam)
+leg a unstirred, settled: X least eig/trace min 4.82e-04 (never negative)
+claim 8: exact diag(.7,0), estimate diag(1,-.5): distance 0.583 -> 0.300; error of total energy 0.20 -> 0.30
+energy held, 16412 estimates that needed repair: one named average (uv) got worse in 29%, the whole distance in 0
