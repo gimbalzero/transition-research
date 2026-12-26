@@ -25,6 +25,7 @@ A cheaper way counts if it is at least 3 times faster at the same line. Anything
 
 **Rounds of a steady solve.** Closure: form 1c in a round field without mean flow, which is Kaneda's theory (no cap acts there), stirred at large size by a given steady source, viscosity, waves by ratio. One evaluation = one full exchange with its memory from the present averages.
 Converged: the residual (source + exchange - viscous loss) below 1% of the largest term *in every wave*, and the averages within 1% of the converged state in every wave.
+*Added after the first counts, and why:* a renewal that holds only the memory and solves gain and loss together, because the count showed that holding the gain shrinks the error by a few per cent a round. Its inner solves are counted apart.
 Methods: plain stepping, simple repeating, Anderson mixing, Newton with inner steps, coarse nets first. Starts: a wrong slope; 10% off; energy wrong by 10 times. Three speeds.
 | # | | Holds | Fails |
 |---|---|---|---|

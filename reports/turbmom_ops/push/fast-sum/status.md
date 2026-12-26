@@ -1,3 +1,3 @@
-How far: the scalar sum meets every line (S1, S3, S4) with 14 waves and 28 points a side, against 24 and 100 before; code in src/turbmom/pair_sum.py. Now the vector form (S7) and the timing.
-Expected end: drop-in piece on 26 December, rounds of a steady solve after it, all by 27 December 06:00 UTC.
-Anything odd: most of the old need for points came from writing the coupling as (p x q)^2, a difference of terms 40 times the answer at large swirls; (k x p)^2 is the same and doesn't cancel.
+How far: the vector partner sum meets 1% and takes 0.33 ms per pair of heights and age, 60 times faster than before; a drop-in for the bench is up (`for_the_bench.md`). Rounds of a steady solve counted on form 1c in a round field. Left: pressure fading on ratio-spaced waves, report.
+Expected end: 26 December evening UTC.
+Anything odd: renewing with the gain held (the bench's way too) shrinks the error by 1 to 7% a round only; holding just the memory, by 6 to 7 times.
