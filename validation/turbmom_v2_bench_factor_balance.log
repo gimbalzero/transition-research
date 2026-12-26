@@ -1,0 +1,20 @@
+floor 1e-04: motions cut at most 4, maps with a cut 212; weakest motion over the largest: 1e-5; certificates: K above 1 by 1e-8, slack 1e-6, gap 1e-11
+F1  floor 1e-04, against the present program with births whole: balance; mean flow: within the line 1e-06
+F2  floor 1e-04, A turned from the right: balance in energy: within the line 1e-08
+F2  floor 1e-04, the same in every motion's own size: within the line 1e-06
+F3  floor 1e-04, basis turned: balance in energy: within the line 1e-08
+F3  floor 1e-04, the same in every motion's own size: within the line 1e-06
+F4  floor 1e-04, ten digits in A: balance in energy; in every motion's own size: within the line 1e-03
+floor 1e-06: motions cut at most 5, maps with a cut 221; weakest motion over the largest: 1e-6; certificates: K above 1 by 1e-8, slack 1e-6, gap 1e-11
+F1  floor 1e-06, against the present program with births whole: balance; mean flow: within the line 1e-06
+F2  floor 1e-06, A turned from the right: balance in energy: within the line 1e-08
+F2  floor 1e-06, the same in every motion's own size: within the line 1e-06
+F3  floor 1e-06, basis turned: balance in energy: within the line 1e-08
+F3  floor 1e-06, the same in every motion's own size: within the line 1e-06
+F4  floor 1e-06, ten digits in A: balance in energy; in every motion's own size: within the line 1e-03
+no floor: motions cut at most 5, maps with a cut 226; weakest motion over the largest: 1e-9; certificates: K above 1 by 1e-5, slack 1e-4, gap 1e-11
+F2  no floor, A turned from the right: balance in energy: within the line 1e-08
+F2  no floor, the same in every motion's own size: within the line 1e-06
+F3  no floor, basis turned: balance in energy: within the line 1e-08
+F3  no floor, the same in every motion's own size: within the line 1e-06
+F4  no floor, ten digits in A: balance in energy; in every motion's own size: within the line 1e-03

@@ -53,6 +53,15 @@ Unknowns A (one matrix per wave and block) and U. T(tau) = G(tau) A, the survivo
 5. Balance in each motion's own size and in energy, mean flow included.
 6. Differences from the border program read knowing that births differ.
 
+**Built (16:25 UTC): the balance and the frame test,** `src/turbmom/v2_bench_factors.py`, `validation/turbmom_v2_bench_factor_balance.py/.log`. Made-up states, Re_tau 60, 3 x 3 waves, 12 modes, weakest motion 1e-4, 1e-6 and 1e-9 of the largest, up to 5 motions cut; single evaluations, no solve. The cap is a stand-in, the present solver used in factors.
+| Condition | Outcome |
+|---|---|
+| 2, balance against the present program (births whole, every motion above its border) | within 1e-6. *First run missed at 1.5e-6 for the weakest motion 1e-4: the stand-in stopped too loosely; its tolerance was tightened, the line not* |
+| 3, A turned; basis turned; ten digits in place of sixteen | hold, in energy and in every motion's own size, for all three |
+| 1, certificates | K above 1 by up to 1e-5 and slack 1e-4 at the weakest motion 1e-9: **not good enough;** waits for Fitzwilliam's solver |
+
+*What this change of variables can't do (seen while building):* it leaves the spectrum that GMRES meets as it was, since both sides are only written in other units. So the many directions of check (i) won't go away by themselves. What may help is that (0) gives the cap's exact derivative by one small linear system a map, so the guide can hold every wave's own answer at little cost.
+
 *Work:* Fitzwilliam the cap solver, Emmeline the balance and the frame test. Tonight only small made-up cases and C7; no wall search before a new gate (Ada). In double precision a motion's energy near 1e-30 of the largest would be known to one digit at best, so the useful floor lies higher.
 
 ## Said before, and wrong
