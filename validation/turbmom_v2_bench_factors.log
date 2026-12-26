@@ -1,0 +1,8 @@
+1 all cut: survivors' factor is A times the polar factor of A^H B: within the line 1e-06
+2 any cap: M B = A K with K no larger than 1: within the line 1e-05
+3 fed motion: |M e| at r = 1e-4, 1e-6, 1e-8, over the square root of r: 1.270 1.272 1.272
+4 motion left to itself: M_ee at r = 1e-4, 1e-8 with g = 0.5: 1.000 1.000; with g = 2: 0.500 0.500
+5 largest answer to a random change, fed motion, r = 1e-4, 1e-6, 1e-8
+  of M B to dR  2.3e+01 2.3e+02 2.3e+03
+  of M B to dA  7.2e-01 7.3e-01 7.3e-01
+  of M to dA    7.1e-01 7.2e-01 7.2e-01

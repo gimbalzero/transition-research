@@ -7,6 +7,13 @@ Kept from 2026-12-26 on, by the ruling on `possible_steps.md`. Logs in `run_logs
 | 3 | A2, weak start (energy 1) | as A1, mixing in the later rounds | **died** (both momentum lines), 126 evaluations | this search ended by the line for "died": largest <uv> below 1% of the wall stress, energy falling for 20 rounds. Energy was still 0.51, and the mean flow was far from rest (its own residual 0.99), so no laminar state was reached. Plan.md: a weak start may fall back without counting |
 | 4 | N, strong start, **no cap** (the eighth form, not 1c) | as A1, mixing in the later rounds | **didn't settle** (both momentum lines), 400 evaluations | it met the first lines at round 379 and was still closing in when its evaluations ran out; see below |
 | 5 | The route by following (Fitzwilliam; page b141ded2, log `push/fast-sum/follow/A.log` at ddca85ca on `claude/push-fast-sum`; ruling `judge/push_follow_gate.md`) | settle a stirred channel, then take the stirring down; no mixing, no hold | **"no stirred state without the cap; nothing followed"**, energies 12, 24, 48 | it ended at its way in, before the cap was ever on: **no answer about form 1c**. Fitzwilliam's reading of the cause: the made-up start carries 3 to 12 times the stress the driving can hold, so the first step throws the mean flow off |
+**Newton search ([direct_search.md](direct_search.md)): not run on the channel.** It missed two of the judge's checks on a made-up small case. "Stopped" means only that this program came no further, also on a road to laminar flow; nothing about form 1c follows. The trials, all on small made-up states:
+| Trial | Word |
+|---|---|
+| Checks (i), (ii) with the ruling's 40 directions, 2% off | "stopped: linear solve", both |
+| The same with 150 directions | (i) stopped, 1% off; (ii) broke off, a kept motion emptied |
+| (i) from 0.2% and 0.02% off, 150 directions | see `run_logs/direct_trial_near.log`; the nearer one stopped after two steps |
+
 Not a search: the real-time runs of `real_time.md` (RT1 to RT3), waiting for a judge.
 Not started: P1, P2 (not frozen). Smaller trials of the search on the first user (stirred, Re_tau 20) are in `validation/`.
 
