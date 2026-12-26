@@ -1,0 +1,5 @@
+from second import *
+for g in ('0.500','0.333'):
+    for s in range(2001,2061):
+        fn='out/rand_%d_%s.json'%(s,g); r=json.load(open(fn)); a=r['runs'][0]
+        if r['role']=='second way' and abs(a['theta']/float(g)-1)>.01: os.rename(fn,'out/first_%d_%s.json'%(s,g)); run(s,g,True)

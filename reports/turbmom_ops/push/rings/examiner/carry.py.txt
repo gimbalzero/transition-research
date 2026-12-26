@@ -1,0 +1,30 @@
+# control for the swirl line: exact complex net 2301, with and without the carrier U; random runs. Prints shifts in sigmas and per cent, no level.
+from lib import *
+def cnet(seed):
+    r=np.random.default_rng(seed); A,n,F=net(seed)
+    while True:
+        p=np.vstack([np.zeros(3),r.uniform(-1,1,(3,3))]); break
+    # same corners as net(seed): first accepted draw
+    r=np.random.default_rng(seed); ed=list(itertools.combinations(range(4),2))
+    while True:
+        p=np.vstack([np.zeros(3),r.uniform(-1,1,(3,3))]); k=np.array([np.linalg.norm(p[a]-p[b]) for a,b in ed])
+        if k.max()/k.min()<=2: break
+    e=np.array([1.,2.,2.])/3; kap=np.array([(p[b]-p[a])@e for a,b in ed]); assert np.allclose(k**(2/3),n)
+    def build(A):
+        trs=[];B=[]
+        for t,(a,b,c) in enumerate(TR):   # a=(0,1) b=(1,2) c=(0,2) type: k_a+k_b-k_c=0, so c enters conjugated
+            for tr,s in (((a,b,c),1),((a,b+6,c+6),1),((a+6,b,c+6),1),((a+6,b+6,c),-1)): trs.append(tr);B.append(s*A[t])
+            # y_c=-Y_c: trios holding Y_c get -(-1)=+1
+        for a in range(6): trs.append((12,a,a+6)); B.append(np.array([0.,-kap[a],kap[a]]))
+        return trs,np.array(B)
+    return A,n,F,kap,build
+if __name__=='__main__':
+    A,n,F,kap,build=cnet(2301); nt=np.array([n[list(T)].sum() for T in TR]); b=abs(Bt(A,F)); t0=int((b*abs(A).max(1)/nt).argmax()); c=1/np.sqrt(abs(A).max()*b.max()/n.mean()**2)
+    for name,x in (('+',A),('-',flip(A,t0))):
+        trs,B=build(x); ref=None
+        for rate,nU,dt in ((0,1,.01),(1,.01,.01),(1,1,.01),(10,.01,.01),(10,1,.01),(30,.01,.004)):
+            FU=(rate*n.mean()/(c*np.sqrt((kap**2).mean())))**2; N=np.r_[n,n,nU*n.mean()]; FF=np.r_[F,F,FU if rate else 1e-12]
+            E,T,Q=mc(trs,B,N,FF,c,dt,3e6,100,5); e=(E[:,:6]+E[:,6:12])/2; tt=sum(T[:,4*np.arange(4)+i]*s for i,s in ((0,1),(1,1),(2,1),(3,-1)))
+            m,s=np.r_[e.mean(0),tt.mean(0)],np.r_[e.std(0),tt.std(0)]/10
+            if ref is None: ref=(m,s); print(name,'trios with zero sum',abs(B.sum(1)).max()<1e-14,'largest trio average is %.0f sigma from zero'%(abs(m[6:])/s[6:]).max()); continue
+            print(name,'turning',rate,'loss of U',nU,'shift: worst %.1f sigma of 10 numbers, energies at most %.2f%%'%((abs(m-ref[0])/np.hypot(s,ref[1])).max(),100*abs(m[:6]/ref[0][:6]-1).max()),flush=True)

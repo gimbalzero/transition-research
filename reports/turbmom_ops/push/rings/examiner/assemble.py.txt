@@ -1,0 +1,34 @@
+from lib import *
+import glob
+L=lambda f:json.load(open(f)); out=dict(note='exact answers for the lines of lines.md; closed to whoever grows a form',lines_sha256=open('lines.sha256').read().split()[0],six={},large={},complex={},hard={},weak=L('out/weak.json')); cnt={}; fl=[]
+def ric(a,b,k): return ((4*np.array(a[k])-np.array(b[k]))/3).tolist()
+nl=[0,0,0]
+for g in ('0.500','0.333'):
+    c0=dict(total=0,settled=0,exchange=0,counted=0,over5=0); cnt[g]=c0
+    for s in range(2001,2061):
+        o=L('out/six_%d.json'%s)
+        if (s,g)==(2047,'0.333'): # theta turns back up before 1/3; the busiest trio's push changes sign
+            c0['total']+=1; out['six'].setdefault(str(s),dict(A=o['A'],n=o['n'],F=o['F'],flipped_trio=o['busiest'],c0=o['c0'],res={}))['res'][g]=dict(status='not reached',counted=False); continue
+        r=L('out/rand_%d_%s.json'%(s,g)); a,b=r['runs']; n=np.array(o['n']);F=np.array(o['F']); w=F<1; E=np.array(ric(a,b,'E')); fl.append((n*(1-F/E)).sum(1).min()/n.sum())
+        q=dict(status=r['status'],c=r['c'],theta=a['theta'],h=r['h'],sh=r['sh'],d=r['d'],sd=r['sd'],E=E.tolist(),sE=(np.hypot(4*np.array(a['sE']),b['sE'])/3).tolist(),T=ric(a,b,'T'),sT=(np.hypot(4*np.array(a['sT']),b['sT'])/3).tolist())
+        ex=np.mean(r['h'])/(n*F)[w].sum(); q['exchange_share']=float(ex); q['counted']=bool(r['status']=='settled' and ex>=.05 and abs(r['d'])>=.02 and abs(r['d'])>=4*r['sd'])
+        out['six'].setdefault(str(s),dict(A=o['A'],n=o['n'],F=o['F'],flipped_trio=o['busiest'],c0=o['c0'],res={}))['res'][g]=q
+        c0['total']+=1; c0['settled']+=r['status']=='settled'; c0['exchange']+=bool(r['status']=='settled' and ex>=.05); c0['counted']+=q['counted']; c0['over5']+=q['counted'] and abs(r['d'])>=.05
+        p='out/first_%d_%s.json'%(s,g); r1=L(p) if os.path.exists(p) else r; l=o['res'][g]
+        if l['status']=='settled' and r1['role']=='second way': nl[0]+=1; e=abs(np.log(np.array(r1['h'])/l['h'])).max(); nl[1]+=bool(e>.01); nl[2]+=bool(abs(r1['d']-l['d'])>.005+3*r1['sd'])
+print('counts',cnt); print('linear answers called settled and rerun: %d; of these off by over 0.01 in ln h: %d, over 0.005 in d: %d'%tuple(nl))
+nn={'0.500':0,'0.333':0}
+for f in sorted(glob.glob('out/large_*.json')):
+    o=L(f); z={k:o[k] for k in ('corners','seed','trios','A','n','F','c0','busiest','signs','ring_terms')}; z['res']={}; n=np.array(o['n']);F=np.array(o['F'])
+    for g,q in o['res'].items():
+        R={(r['pattern'],r['dt']):r for r in q['runs']}; y={}
+        for k in o['signs']:
+            a,b=R[k,.02],R[k,.04]; H=(4*np.array(a['h_batches'])-np.array(b['h_batches']))/3; y[k]=dict(h=float(H.mean()),sh=float(np.hypot(4*a['sh'],b['sh'])/3),E=ric(a,b,'E'),T=ric(a,b,'T'),sE=a['sE'],sT=a['sT']); E=np.array(y[k]['E']); fl.append((n*(1-F/E)).sum()/n.sum())
+        d=float(np.log(y['loud']['h']/y['quiet']['h'])); sd=float(np.hypot(*(y[k]['sh']/y[k]['h'] for k in ('loud','quiet')))); ok=abs(d)>=.02 and abs(d)>=4*sd; nn[g]+=ok
+        z['res'][g]=dict(c=q['c'],theta=float(np.mean([R[k,.02]['theta'] for k in y])),patterns=y,d_loud_quiet=d,sd=sd,counted=bool(ok))
+    out['large'][str(o['seed'])]=z
+print('larger nets counted in E2',nn)
+for f in sorted(glob.glob('out/complex_*.json')): o=L(f); out['complex'][str(o['seed'])]=o
+for f in sorted(glob.glob('out/hard_*.json')): o=L(f); out['hard'][str(o['seed'])]=o
+assert np.isfinite(fl).sum()>=len(fl)-0
+print('floor rule kept on all %d answers: %s'%(len(fl),min(fl)>=0)); json.dump(out,open('exact_answers.json','w')); print(os.path.getsize('exact_answers.json'),'bytes')
