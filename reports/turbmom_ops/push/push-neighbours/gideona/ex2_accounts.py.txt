@@ -1,0 +1,89 @@
+"""(E), (B), section 2.3: own populations."""
+import numpy as np, time
+from scipy.optimize import nnls
+T0=time.time(); rng=np.random.default_rng(7)
+def base(m): return np.arange(m)-(m-1)/2
+def ring(L,pick,n,a=1.,nu=0.,gap=1.,skip=.25):
+    """periodic column, mean shear 1. pick(u,i)->(start,size). returns l^3-weighted eta, count-weighted eta, account ratio"""
+    u=np.zeros(L); k=2*np.pi*np.fft.rfftfreq(L); lam=2-2*np.cos(k); dec=np.exp(-nu*lam*gap)
+    SS=MM=cnt=c=W=visc=0; e0=None
+    for i in range(n):
+        if nu:
+            q=u@u/2; u=np.fft.irfft(np.fft.rfft(u)*dec,L); 
+            if e0 is not None: visc+=q-u@u/2
+        s,m=pick(u,i); idx=np.arange(s,s+m)%L; y=base(m); V=u[idx]+y; V=V-V.mean()
+        if i==int(n*skip): e0=u@u/2
+        if i>=n*skip:
+            I=(m**3-m)/12; S=(y@V)/I; SS+=S*I; MM+=I; c+=S; cnt+=1; W+=a*(2-a)*(V@V)/2
+        u[idx]-=a*V
+    P=a*SS; return SS/MM,c/cnt,(W+visc+u@u/2-e0)/P
+def bestS(sizes,L):
+    def p(u,i):
+        best=(-9,)
+        for m in sizes:
+            y=base(m); I=(m**3-m)/12; ku=np.r_[u,u[:m]]
+            S=np.correlate(ku,y,'valid')[:L]/I+1; j=int(np.argmax(S)); best=max(best,(S[j],j,m))
+        return best[1],best[2]
+    return p
+def bestM(m,L,wt):          # largest take, or a noisy choice
+    def p(u,i):
+        y=base(m); I=(m**3-m)/12; S=np.correlate(np.r_[u,u[:m]],y,'valid')[:L]/I+1
+        return int(np.argmax(S+wt*rng.random(L))),m
+    return p
+L=240; R=lambda sz:(lambda u,i:(int(rng.integers(L)),int(rng.choice(sz))))
+brick=lambda m:(lambda u,i:(int((i//2//(L//m))*0+(i%(2*(L//m)))%(L//m)*m+(m//2 if i%(2*(L//m))>=L//m else 0)),m))
+print("uniform mean shear: eta weighted with l^3 | plain average over bursts | account (E)")
+for name,p,n,a,nu in (("strangers",R([24]),40000,1,0),("strangers, viscosity",R([24]),20000,1,.5),("bricks (fixed timetable, blind to shear)",brick(24),4000,1,0),
+    ("most shear first",bestS([24],L),6000,1,0),("most shear first, viscosity",bestS([24],L),6000,1,.05),("most shear, jittered",bestM(24,L,.5),6000,1,0),
+    ("most shear, a=0.5 (bound 1.333)",bestS([24],L),6000,.5,0),("most shear, a=1.5 (turns over; bound 4)",bestS([24],L),6000,1.5,0),("most shear, a=1.8 (bound 10)",bestS([24],L),6000,1.8,0),
+    ("sizes 4 and 40, most shear first",bestS([4,40],L),20000,1,0)):
+    e,c,q=ring(L,p,n,a,nu); print(f"  {name:42s} {e:.3f}  {c:.3f}  {q:.6f}")
+# small bursts on the steps that large bricks leave: count average
+def mixed(u,i):
+    m=48; r=i%60
+    if r<L//m: return r*m,m
+    if r==5+20: return 0,48
+    if 5<=r<5+20: return ((r-5)%5)*m-2+ (0 if (r-5)<10 else 1),4
+    if 30<=r<35: return (r-30)*m+24,m
+    return (r%5)*m+24-2,4
+e,c,q=ring(L,mixed,12000); print(f"  {'small bursts on steps left by large ones':42s} {e:.3f}  {c:.3f}  {q:.6f}")
+
+print("mean shear that varies: cycles of levellings on a ring, eta = sum yV / sum yU, U = own time mean (time in each state free)")
+def cyc(ev,N):
+    u=np.zeros(N); B=[base(m) for _,m in ev]; id=[np.arange(s,s+m)%N for s,m in ev]
+    for it in range(400):
+        o=u.copy(); st=[]; num=0; W=0
+        for (s,m),y,ix in zip(ev,B,id):
+            V=u[ix]+y; V=V-V.mean(); num+=y@V; W+=V@V/2; u=u.copy(); u[ix]-=V; st.append(u)
+        if np.abs(o-u).max()<1e-12: break
+    M=[sum(y@(v[ix]+y) for y,ix in zip(B,id)) for v in st]; k=int(np.argmin(M)); return num/max(M[k],1e-12),k,st,num,W,it
+best=(0,)
+N=24
+for start in range(14):
+    m=int(rng.integers(2,6)); ev=[(int(rng.integers(N)),int(rng.integers(3,16))) for _ in range(m)]; z0=cyc(ev,N); r=z0[0] if z0[4]>.5 and z0[5]<399 else 0
+    for t in range(250):
+        e2=list(ev); j=int(rng.integers(len(e2))); 
+        e2[j]=(int(e2[j][0]+rng.integers(-3,4))%N,int(np.clip(e2[j][1]+rng.integers(-3,4),3,18))) if rng.random()<.8 else (int(rng.integers(N)),int(rng.integers(3,16)))
+        z=cyc(e2,N)
+        if z[4]>.5 and z[5]<399 and z[0]>=r: ev,r=e2,z[0]
+    if r>best[0]: best=(r,ev)
+    if time.time()-T0>45: break
+r,ev=best; z=cyc(ev,N); U=z[2][z[1]]+np.arange(N); dU=np.r_[np.diff(U),U[0]+N-U[-1]]
+print(f"  best found eta = {r:.3f}, cycle (start,size) {ev}; mean shear between cells runs from {dU.min():.2f} to {dU.max():.2f}")
+lhs=0; u=z[2][-1]
+for (s,m) in ev:
+    ix=np.arange(s,s+m)%N; V=u[ix]+base(m); d=V.mean()-V; Ph=np.cumsum(d)[:-1]; lhs+=(Ph*dU[ix][:-1]).sum(); u=u.copy(); u[ix]+=d
+print(f"  its energy: taken {z[4]:.6f}, given by the mean {lhs:.6f}")
+
+print("section 2.3: counts for a given profile at finite sizes; stress t = (1-y) y^2/(y^2+0.0025) for both profiles")
+M=160; h=np.arange(1,M+1)/(M+1); tgt=(1-h)*h*h/(h*h+.0025)
+for name,dU in (("U'=1/(0.25y)+..",1/(.25*(h+.01))),("U'=1/(1.0y)+..",1/(h+.01)),("U'=5 even",5+0*h)):
+    for mins in (2,1):
+        cols=[]
+        for i in range(M):
+            for m in (1,2,3,5,8):
+                j=np.arange(i,i+m)
+                if m<mins or j[-1]>=M: continue
+                V=np.r_[0,np.cumsum(dU[j])]/M; Ph=np.zeros(M); Ph[j]=np.cumsum(V.mean()-V)[:-1]; cols.append(Ph/Ph.max())
+        n,res=nnls(np.array(cols).T,tgt); print(f"  {name:16s} smallest burst {mins+1} cells: rms miss {res/np.sqrt(M):.1e}, smallest count {n.min():.1e}")
+print(f"time {time.time()-T0:.0f} s")

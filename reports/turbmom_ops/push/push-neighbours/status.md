@@ -1,3 +1,3 @@
-**How far:** 26 December, 05:10 UTC: lines committed before the card (`gideona/lines.md`), card in (`florian/card.md`, unjudged); the examiner tests it now.
-**Expected end:** test about 07:00, one reply, then a judge on what survives; report around noon UTC on 26 December.
-**Odd:** the balance alone fixes neither rate nor size (author and examiner, separately; unjudged). A broad text search of the inventor's hit one closed file; the hook refused it and nothing was shown.
+**How far:** 26 December, 05:20 UTC: card tested (`gideona/test_report.md`): all forms dead as written, each for its own reason; idea parked. The author writes the one reply.
+**Expected end:** reply about 06:30, a judge on the exact statements after it; report around noon UTC on 26 December.
+**Odd:** with made-up breeding laws the population settles, but no log law comes out: larger patches are wiped more often, so small bursts win (tested, not judged).
