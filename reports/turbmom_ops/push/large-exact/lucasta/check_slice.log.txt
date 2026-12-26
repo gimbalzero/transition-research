@@ -1,0 +1,9 @@
+slice 0.40  share with two members in it: count 0.0028  weighted 0.2548
+slice 0.20  share with two members in it: count 0.0012  weighted 0.1519
+slice 0.10  share with two members in it: count 0.0005  weighted 0.0852
+slice 0.05  share with two members in it: count 0.0003  weighted 0.0461
+energy left, same memory on all legs  2.1e-15 ; memory differing between legs 0.20
+
+real	0m0.766s
+user	0m0.693s
+sys	0m0.064s
