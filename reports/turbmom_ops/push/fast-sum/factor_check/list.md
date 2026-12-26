@@ -27,3 +27,16 @@ Files: commit **2985d5d2** of claude/push-bench, read and run from a clean check
 - *No certificate at the start means next q:* yes, on the same terms. The cap is mine, so Ada should decide this one.
 
 **Not checked:** (a) and (b) at their real sizes; memory and time of `near` for a run with 500 ages (its fields alone are about 2.6 GB by my count, beside the state); the comparison script behind the seven "True" isn't in the repository.
+
+# The new commit, 3914d90e (17:50 UTC): what changed. **Conditions 1 to 7 are met.**
+Only the driver, its plan page and logs changed; search, words, cap and balance are the same files as in 2985d5d2.
+
+| | | Evidence |
+|---|---|---|
+| **6** | **met now** | turbmom_v2_bench_factor_refusal.log: "(a) ended: guard, not held (in S1)", "not solved again", "solves asked for: 0", the same in S2; replayed by me, every line the same. My own mock refusal, with a stand-in guard that raises inside the driver ([log](refuse.log), [program](refuse.py.txt)): both kinds of refusal kept, the second command asks the guard nothing |
+| **1**, small faults | **mended** | guard closed on refusal, on an error and on blowing up (mine, all four ways). Before the guard speaks only "step 3" is printed: road log, part 3. The comparison script is there; the road again bit-identical, seven times "True" |
+| Open choices | as Ada decided | kind of error printed ("ended by ValueError: cannot convert float NaN to integer, at t = 0.44"), other kinds end the program, the skipped strengths listed at the end |
+| **8** | narrower than ruled | "only an ended run counts": Ada confirms or not, before (b) |
+
+*One case left open, no fault:* if the guard says it can't compare, the program ends with an error and keeps no mark. That is no refusal, but the command shouldn't be given again before somebody has looked.
+**So (a) may start on 3914d90e,** by Ada's word of 17:37 UTC. (b) not: S1 to S4 first, then 8 to 11, then Ada.
