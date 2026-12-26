@@ -61,7 +61,9 @@ def watch(out, hours):
 
 def join(out):
     """pushed averages -> files read_switch.py takes: each 5-unit average five times over, nothing thrown away, which gives the same 5-unit averages."""
+    clear = {q.split()[1].rstrip(":") for q in (r.HERE / "blowup.log").read_text().splitlines() if q.endswith("may be read")}      # B4: only removals whose energy was checked
     for _, n, _o in r.QUEUE:
+        if n in r.removals() and n not in clear: print("not read:", n); continue
         t, f = r.HERE / "blocks" / f"A_{n}.npz", out / "A" / f"{n}.npz"
         if t.exists() and not f.exists(): z = np.load(t); np.savez(f, B=np.repeat(z["B"], 5, 0), done=95, skip=0, state=z["state"], y=z["y"]); print("joined", n)
     return True

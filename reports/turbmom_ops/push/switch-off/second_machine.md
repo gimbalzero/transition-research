@@ -19,9 +19,17 @@ Branch `claude/push-switch-off-second`, started from the commit Ada names. Setti
 5. In the background: `python second_machine.py watch $HOME/switch_second 1.9`. It pushes every 30 minutes and ends when a run dies, when all is done, or after 1.9 h: then start it again.
    After a restart of the machine, repeat 4 (it goes on from the last saved unit, bit for bit) and 5. Never two launchers at once.
 
+6. **After all 19 have ended** (`DONE exit` in `prod.log`), from the commit Calliope names: `mkdir -p $HOME/switch_second/blowup`, then
+   `../../../../tools/run_resumable.sh $HOME/switch_second/blow $HOME/switch_second/blow.log "$HOME/switch_second/blowup/*.json" -- python blowup.py all $HOME/switch_second`
+   It checks the energy of the removals that lived, tests every case, and does the long runs, about 2 to 4 h. It goes on where it stopped if step 6 is repeated. Every 30 minutes copy `blow.log` to `blowup.log` in this directory
+   and push it with one line in `second_status.md`; the last push also takes `blocks/A_*_long.npz`, unread. `blowup.log` holds how long runs lived and an energy figure, no flow number: it may be read.
+7. **After step 6 has ended** (`DONE exit` in `blow.log`): the controls' energy, under 1 h (Ada's decision, end of [blowup.md](blowup.md)):
+   `../../../../tools/run_resumable.sh $HOME/switch_second/energy $HOME/switch_second/energy.log "$HOME/switch_second/blowup/energy_A_*.json" -- python blowup.py energy $HOME/switch_second A controls`
+   Then copy `energy.log` to `energy_controls.log` here and push it. It holds states and energy figures only.
+
 ## Push
 - `second_status.md` (three lines) and `blocks/A_NAME.npz` (5-unit averages of finished runs): the watcher does both. They hold all that the reading needs. The last push: `ship.sh --final`.
-- A run that dies or blows up is told and left as it is (E3): not repeated, no other settings.
+- A run that dies or blows up is told and left as it is, not repeated by hand or with other settings. What happens to a **removal** run then is ruled in [blowup.md](blowup.md) (B1 to B5) and done by step 6 only; a control is never repeated (B5).
 - Tell Calliope and Ada when all 19 have ended, or at a failure, stall or surprise.
 
 ## Never
