@@ -24,7 +24,7 @@ R_k(y,y') = 2.0 sum_{j=0..3} 3^-j [ f_j f_j^H + g_j g_j^H ] / (1 + K²/8), with
 **Wanted,** each settled to 0.3% in steps, last age and heights:
 - T_k = int tr N_k dy for the waves (m,n) = (1,0), (0,1), (1,1); and the sum of T over all 8 waves, which must vanish;
 - B(y) = sum over 8 waves of the (x,y) part of N_k(y,y), at y = -0.9, -0.7, -0.5, -0.3, -0.1;
-- *added 26 December, before any number was exchanged, because B at single heights settles slowly with the basis:* the moments of B, int y B dy and int y³ B dy, y from -1 to 1;
+- *added 26 December, before any number was exchanged, because B at single heights settles slowly with the basis:* the moments of B, int y (1-y²)² B dy and int y³ (1-y²)² B dy, y from -1 to 1 (first written without (1-y²)²; those drift by 2 to 5% with the basis in the first program, because the projection's error sits at the walls);
 - the trace of h_(1,1) at tau = 0.1, taken on the range of R_k;
 - how many motions M cuts (eigenvalues below 1 - 1e-4) at tau = 0.1, 0.3, 1, and T_k without step M, as a separate result.
 **Line, fixed now:** T_k and B(y) within 1% of the largest T_k, respectively the largest |B|, with M and without; the two moments within 1% of themselves. Where B at a height isn't settled to 1% in either program, the moments decide and it is said.

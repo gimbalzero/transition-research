@@ -64,8 +64,8 @@ def run(Nv, first, ratio, last, memory):
         f = np.concatenate([ch.f[z], (RY * (1 - 2 * z))[None, :, None, None] * ch.f[z][:, :, ::-1]], 2)
         f = np.einsum("qy,wcyn->wcqn", to, f)
         B = B + np.einsum("w,wqa,wab,wqb->q", ch.mult, f[:, 0], N[z], f[:, 1].conj()).real
-    uv = ec.tables(ch, N)[1].sum(0)                                       # moments of B over the whole gap; B is odd
-    m = [float(2 * (ch.w * np.r_[uv, 0 * uv] * ch.y**q).sum()) for q in (1, 3)]
+    uv = ec.tables(ch, N)[1].sum(0)                                       # moments of B over the whole gap, weight zero at the walls; B is odd
+    m = [float(2 * (ch.w * np.r_[uv, 0 * uv] * ch.y**q * (1 - ch.y**2) ** 2).sum()) for q in (1, 3)]
     cuts = [memory.cap.cuts[int(np.argmin(np.abs(s - t))) - 1] for t in (0.1, 0.3, 1.0)] if memory.cap.cuts else None
     # waves (1,0), (0,1), (1,1): index iz * 2 + ix
     return dict(T=np.array([T[1], T[2], T[3]]), total=float((ch.mult * T).sum()), B=B, m=m, cuts=cuts, energy=ch.total(R))
