@@ -1,0 +1,19 @@
+['net: d 0.14 step 0.7 heights 101 from 0.01 to 30.0; directions 6; partner sizes 106; ratios 220; ages 26 to 9.0; clock 36; steps 2; strength 1.0; bord', 'net: d 0.14 step 0.7 heights 101 from 0.01 to 30.0; directions 6; partner sizes 106; ratios 220; ages 26 to 9.0; clock 36; steps 2; strength 1.0; bord', 'net: d 0.14 step 0.7 heights 101 from 0.01 to 30.0; directions 6; partner sizes 106; ratios 220; ages 26 to 9.0; clock 36; steps 4; strength 1.0; bord', 'net: d 0.14 step 0.7 heights 101 from 0.01 to 30.0; directions 6; partner sizes 106; ratios 220; ages 26 to 9.0; clock 36; steps 8; strength 1.0; bord', 'net: d 0.12 step 0.6 heights 123 from 0.005 to 30.0; directions 8; partner sizes 161; ratios 276; ages 35 to 8.7; clock 48; steps 4; strength 1.0; bor']
+0.1 0.5 h in % of second hand b:  its a  +0.41  -0.56  -0.05  -0.01 | coarse  -1.52  -0.08  +0.31  -0.77 | fine  -1.52  -0.07  +0.31  -0.77
+0.1 1.0 h in % of second hand b:  its a  +0.86  -0.28  -0.06  +0.29 | coarse  -2.15  -0.85  +0.31  -1.36 | fine  -2.14  -0.85  +0.33  -1.37
+0.1 2.0 h in % of second hand b:  its a  +1.40  +0.27  -0.07  +0.85 | coarse  -2.93  -2.01  +0.28  -2.21 | fine  -2.91  -2.02  +0.32  -2.24
+0.8 0.5 h in % of second hand b:  its a  +0.32  -0.51  -0.04  +0.03 | coarse  -1.07  -0.08  +0.35  -0.82 | fine  -1.07  -0.07  +0.34  -0.82
+0.8 1.0 h in % of second hand b:  its a  +0.64  -0.23  -0.06  +0.34 | coarse  -1.50  -0.81  +0.37  -1.43 | fine  -1.50  -0.81  +0.37  -1.44
+0.8 2.0 h in % of second hand b:  its a  +1.02  +0.29  -0.07  +0.92 | coarse  -2.06  -1.87  +0.35  -2.33 | fine  -2.04  -1.88  +0.37  -2.36
+1.5 0.5 h in % of second hand b:  its a  +0.28  -0.59  -0.04  +0.07 | coarse  -0.85  -0.16  +0.41  -0.88 | fine  -0.86  -0.16  +0.39  -0.88
+1.5 1.0 h in % of second hand b:  its a  +0.55  -0.23  -0.06  +0.39 | coarse  -1.21  -1.06  +0.45  -1.50 | fine  -1.21  -1.07  +0.45  -1.51
+1.5 2.0 h in % of second hand b:  its a  +0.88  +0.40  -0.07  +1.00 | coarse  -1.70  -2.32  +0.44  -2.47 | fine  -1.69  -2.34  +0.45  -2.49
+0.1 0.5 GRG no cap:  its a  -0.15  +0.34  +0.03  +0.15  -0.05  +0.17 | coarse  +2.31  -0.17  -0.02  +0.68  +0.88  -0.03 | fine  +2.30  -0.18  -0.03  +0.67  +0.90  -0.04
+0.1 1.0 GRG no cap:  its a  -0.52  +1.05  +0.06  +0.40  -0.15  +0.56 | coarse  +5.51  -0.33  +0.28  +1.95  +2.40  +0.02 | fine  +5.45  -0.37  +0.11  +1.86  +2.28  -0.06
+0.1 2.0 GRG no cap:  its a  -0.93  +3.01  +0.35  +1.08  +0.00  +1.88 | coarse +10.90  -0.88  +3.10  +4.30 -10.59  -0.89 | fine +11.16  -0.93  -0.01  +4.31  +4.13  -1.12
+0.8 0.5 GRG no cap:  its a  -0.11  +0.29  +0.02  +0.09  -0.03  +0.13 | coarse  +1.24  -0.12  +0.06  +0.70  +0.50  +0.05 | fine  +1.24  -0.12  +0.06  +0.69  +0.49  +0.04
+0.8 1.0 GRG no cap:  its a  -0.32  +0.87  +0.03  +0.18  -0.10  +0.41 | coarse  +2.80  -0.10  +0.43  +1.98  +1.37  +0.27 | fine  +2.76  -0.12  +0.38  +1.92  +1.32  +0.24
+0.8 2.0 GRG no cap:  its a  -0.48  +2.44  +0.32  +0.54  -0.01  +1.38 | coarse  +5.51  +0.11  +1.01  +4.32  +2.67  +0.45 | fine  +5.31  +0.07  +0.72  +4.27  +2.70  +0.40
+1.5 0.5 GRG no cap:  its a  -0.11  +0.29  +0.00  +0.03  -0.04  -0.01 | coarse  +0.92  -0.08  +0.08  +0.80  +0.42  +0.74 | fine  +0.92  -0.08  +0.07  +0.79  +0.41  +0.73
+1.5 1.0 GRG no cap:  its a  -0.32  +0.84  -0.04  -0.05  -0.15  +0.10 | coarse  +2.11  +0.16  +0.56  +2.37  +1.21  +1.64 | fine  +2.09  +0.15  +0.53  +2.34  +1.19  +1.63
+1.5 2.0 GRG no cap:  its a  -0.40  +2.26  +0.00  -0.13  -0.18  +0.82 | coarse  +3.43  +1.07  +1.56  +5.03  +2.37  +2.78 | fine  +3.39  +1.08  +1.45  +5.04  +2.32  +2.76

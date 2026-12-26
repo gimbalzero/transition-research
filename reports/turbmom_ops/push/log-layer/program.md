@@ -51,7 +51,8 @@
 
 ## Step 3, begun
 **A finding for the plan and T3: h can't be marched.** A partner p > k is older on its own shell, so h at one age needs A at later ages. I repeat h = F[A(h)] instead: 13 repetitions from nothing to 6e-4. From the last round's h it should take few; not tested.
-T3 ran once from end to end on a rough net (47 heights, 4 directions, strength 1): every cap problem certified, the cap takes 4.6% at most, just under the 5% rule. The two proper runs are under way.
+**K7 (T3), coarse net** (0.14/0.7, y0 0.01, top 30, 6 directions, dp 0.1): strength 1 stands, the cap takes 5.3% of the trace at t = 1.5 in the limit of small steps. The capped numbers have an error of first order in the step: 1.6% at worst from 8 steps between ages to the limit (`k7_limit.log`), G without cap none. h needs 12 repetitions from nothing to 6e-4, a factor 3 each. Every cap problem has its certificate. Fine net: running.
+`lasting()` prints top(0), top(mu) and the survivors against age (`ages.md`, section 6); tried on a made-up h only.
 
 ## Time (B = 100: 117 heights, 10 directions, 155 partner sizes, 228 ratios, 27 ages; CPU of single parts, counted up: `timing.py`)
 Gain and loss 2.9 core minutes; h once 4.6, with its survivors 5.4; G 0.4; cap 5.3. One evaluation: 19 with 2 repetitions of h, 30 with 4, 73 with 12. Top 60 and dp 0.07 cost more. A whole evaluation hasn't been timed.

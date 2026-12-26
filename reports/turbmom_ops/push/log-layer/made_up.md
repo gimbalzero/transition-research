@@ -56,3 +56,12 @@ T2 as written jumps at t = 0: V W* has one sign on each side, which no real stat
 - **In T3:** the same rule with q(py) q(py') of that partner, and there h's R_p carries it too. G, A and R_k carry none.
 - [phase] [projector]: project first, then the phase.
 - D_ij acts on g only; after moving the derivatives, <a, h b> = 2 int d²p of sigma_a g_q sigma_b*, sigma = d_i a_j d_j r_i.
+
+## T3h. The fading alone, nothing marched (26 December, 15:30, after K7 had missed by up to 3% in h)
+The state r of T3 (T2s fields, strength 1), the cut of T3 on R_p as before, |k| = 1. **A is given, not marched:**
+
+    (i)  A_p(r) = 1:                h(tau) = tau H,     asked: H
+    (ii) A_p(r) = exp(-0.3 p r):    h at tau = 0.5 and 2
+
+times the unit on solenoidal fields. Asked at t = 0.1, 0.8, 1.5: <f_a, h f_a> for f_1, f_2, f_3, f_5, to 0.1% by two resolutions. And one marched number, h not in it: with h = 0, so dA/dr = -(1/2) N A, J_t(tau) = int_0^tau A (q r q) A^H dr of the shell itself: <f_a, J f_a> for the same four at tau = 0.5 and 2.
+Line for "the same": 0.3%. *If (i) and (ii) agree, the gap of K7 is in the march of A or the repetition; if J agrees too, in the repetition or the ages.*
