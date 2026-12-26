@@ -103,3 +103,16 @@ def test_resume_gives_the_same_bits(tmp_path):
         for _ in range(3):
             x.step(cfl=0.7)
     assert np.array_equal(s.a, z.a) and np.array_equal(s.b, z.b) and np.array_equal(s.U, z.U) and s.t == z.t
+
+
+def test_repeated_state_has_the_same_profiles():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import chdns_tile
+    s = rough(frame=3.0)
+    z = chdns_tile.tile(s)
+    e, r = chdns_tile.check(s, z)
+    assert e < 1e-12 and r == 0
+    one, two = s.to_physical(s.synth()[0][1]), z.to_physical(z.synth()[0][1])     # values repeat every half box
+    assert np.abs(two - np.roll(two, z.Mx // 2, 2)).max() < 1e-12 and np.abs(two.std() - one.std()) < 1e-12
