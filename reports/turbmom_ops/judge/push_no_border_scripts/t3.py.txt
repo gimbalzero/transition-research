@@ -1,0 +1,21 @@
+from ph import *
+rng=np.random.default_rng(9); c=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/2**.5
+print("Q3: three times (now, birth 1, birth 2), steady R, form-1c chain: K1=cap(E A), K2=cap(E A K1); joint in units of A: [1,K1,K2;.,1,K1;.,.,1]")
+for n in (1,2,3):
+    neg=0;worst=0;pw=0
+    for i in range(300):
+        E=1.0*c(n,n)+.5*np.eye(n);A=c(n,n);K1=near(A,E@A,n=3000,tol=1e-12);K2=near(A,E@A@K1,n=3000,tol=1e-12);I=np.eye(n)
+        J=np.block([[I,K1,K2],[H(K1),I,K1],[H(K2),H(K1),I]]);l=np.linalg.eigvalsh(J)[0];neg+=l<-1e-3;worst=min(worst,l);pw=max(pw,np.linalg.norm(K1,2),np.linalg.norm(K2,2))
+    print("  size %d: joint of three times negative in %d of 300, lowest %.3f; largest |K| %.6f"%(n,neg,worst,pw))
+print("Q2: survivors against A: worst |dT|/|dA| found by random ascent, and Hoelder bound check")
+def T(A,B): return A@near(A,B,n=4000,tol=1e-18)
+for n in (2,3):
+    best=0
+    for s in range(400):
+        d=10**rng.uniform(-3,0,n);b=10**rng.uniform(-3,.7,n)
+        U=np.linalg.qr(np.eye(n)*rng.uniform(0,3)+c(n,n))[0];A=np.diag(d)@np.linalg.qr(c(n,n))[0];B=U@np.diag(b)@np.linalg.qr(c(n,n))[0]
+        for _ in range(3):
+            Z=c(n,n);Z/=np.linalg.norm(Z);e=1e-3*d.min();q=np.linalg.norm(T(A+e*Z,B)-T(A,B))/e
+            if q>best:best=q;par=(d,b)
+    print("  n",n,"worst ratio",best,"sizes A",par[0],"B",par[1])
+print("  page's own setting: |dT|/|dA| over B size:")

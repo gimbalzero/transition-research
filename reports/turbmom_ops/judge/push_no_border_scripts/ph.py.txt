@@ -1,0 +1,42 @@
+"""own cap solver: barrier Newton over hermitian M, exact line search by halving; certificate = duality gap f(M)-g(K)"""
+import os; os.environ["OPENBLAS_NUM_THREADS"]="2"
+import numpy as np
+H=lambda a:a.conj().T
+sy=lambda a:(a+H(a))/2
+def cap(R,S,mu_end=1e-14):
+    n=len(R); I=np.eye(n); M=0.5*I+0j; mu=1.0*max(np.trace(R).real,np.trace(S).real)
+    def f(M,mu):
+        e=np.linalg.eigvalsh(M)
+        if e[0]<=0 or e[-1]>=1: return np.inf
+        return np.trace(S@M).real+np.trace(R@np.linalg.inv(M)).real-mu*np.log1p(-e).sum()
+    while True:
+        for it in range(60):
+            e,U=np.linalg.eigh(M); W=(U/e)@H(U); N=(U/(1-e))@H(U)
+            g=S-W@R@W+mu*N; q=(U*np.sqrt(e))@H(U)      # M -> M + q X q
+            gg=sy(q@g@q); wi=(U/np.sqrt(e))@H(U); P=wi@R@wi; Nn=q@N@q
+            K=np.kron(I,P.T)+np.kron(P,I)+mu*np.kron(Nn,Nn.T)
+            X=sy(np.linalg.solve(K,-gg.reshape(-1)).reshape(n,n)); dec=-np.vdot(gg,X).real
+            t=1.0; f0=f(M,mu); ok=False
+            for _ in range(50):
+                M1=sy(M+t*q@X@q)
+                f1=f(M1,mu)
+                if f1<f0 or (t==1 and np.isfinite(f1) and dec<1e-10*abs(f0)): ok=True;break
+                t/=2
+            if not ok: break
+            M=M1
+            if dec<1e-3*mu: break
+        if mu<=mu_end: return M
+        mu=max(mu*0.2,mu_end)
+def fval(R,S,M): return np.trace(S@M).real+np.trace(R@np.linalg.inv(M)).real
+def gval(A,B,K): return np.linalg.norm(A)**2+np.linalg.norm(B)**2-np.linalg.norm(B-A@K)**2
+def clip(K): u,s,v=np.linalg.svd(K,full_matrices=False); return (u*np.minimum(s,1))@v
+def near(A,B,K=None,n=20000,tol=1e-14):
+    L=np.linalg.norm(A,2)**2; K=clip(np.linalg.pinv(A,rcond=1e-13)@B) if K is None else K; Y=K;t=1
+    for i in range(n):
+        K1=clip(Y-H(A)@(A@Y-B)/L)
+        if np.vdot(Y-K1,K1-K).real>0:t=1
+        t1=(1+(1+4*t*t)**.5)/2;Y=K1+(t-1)/t1*(K1-K);d=np.abs(K1-K).max();K,t=K1,t1
+        if i%50==49:
+            g=H(A)@(A@K-B)
+            if np.linalg.svd(g,compute_uv=False).sum()+np.vdot(g,K).real<tol*np.linalg.norm(B)**2: break
+    return K

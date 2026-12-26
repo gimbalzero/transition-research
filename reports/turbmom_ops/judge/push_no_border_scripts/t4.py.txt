@@ -1,0 +1,30 @@
+from ph import *
+rng=np.random.default_rng(21); c=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/2**.5
+def T(A,B): return A@near(A,B,n=20000,tol=1e-20)
+print("Lipschitz? near-tie family n=2, A=diag(1,a), B=diag(b,1): worst |dT|/|dA| over 60 directions")
+for a in (1e-1,1e-2,1e-3):
+    for b in (a,1.0,2.0):
+        w=0
+        for swap in (0,1):
+            A=np.diag([1,a])+0j;B=np.diag([b,1.5])+0j
+            if swap:B=B[:,::-1]
+            for i in range(60):
+                Z=c(2,2);Z/=np.linalg.norm(Z);e=1e-3*a;w=max(w,np.linalg.norm(T(A+e*Z,B)-T(A,B))/e)
+        print("  a %.0e b %.0e: %.1f"%(a,b,w))
+print("page's fed case: |Me|/sqrt(r) against S's correlation; S=[[2.25,x],[x,.5]], r=1e-8; prediction 1/sqrt(S_ee) vs 1/sqrt(free part)")
+for x in (0,.6,.9,1.0,1.05):
+    S=np.array([[2.25,x],[x,.5]])+0j;R=np.diag([1,1e-8])+0j;M=cap(R,S,1e-13);print("  x %.2f |Me|/sqrt r %.3f  M_ee/sqrt r %.3f  1/sqrt(S_ee) %.3f  1/sqrt(free) %.3f"%(x,np.linalg.norm(M[:,1])*1e4,M[1,1].real*1e4,.5**-.5,(.5-x*x/2.25)**-.5))
+print("later ages of the chain, S=E R E^H, E=[[1.3,0],[.7,.9]]: |M_j e| at ages 1..4, for r")
+E=np.array([[1.3,0],[.7,.9]])+0j
+for r in (1e-3,1e-5,1e-7):
+    R=np.diag([1,r])+0j;G=np.eye(2)+0j;o=[];o2=[]
+    for j in range(4):
+        X=E@G;M=cap(R,sy(X@R@H(X)),1e-5*r);G=M@X;o.append(np.linalg.norm(M[:,1]));o2.append(np.linalg.norm(G[:,1]))
+    print("  r %.0e |M e|"%r,np.round(o,3)," |G e|",np.round(o2,3))
+print("three times, mild step (decay .95, shear), steady A: lowest joint average")
+for n in (2,3):
+    w=[]
+    for i in range(200):
+        E=.95*(np.eye(n)+.3*np.triu(c(n,n).real,1));A=c(n,n).real+0j;K1=near(A,E@A,n=5000,tol=1e-13);K2=near(A,E@A@K1,n=5000,tol=1e-13);I=np.eye(n)
+        w.append(np.linalg.eigvalsh(np.block([[I,K1,K2],[H(K1),I,K1],[H(K2),H(K1),I]]))[0])
+    print("  n",n,"negative (< -1e-4) in",sum(x<-1e-4 for x in w),"of 200, lowest",min(w))
