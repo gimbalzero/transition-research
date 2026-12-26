@@ -12,7 +12,7 @@ Unjudged; repeated by a second hand. Small channel: 81 waves, 8 modes, speed 60;
 | The hold in the renewal? *(asked later)* | **Not a cause here.** The three arrivals without it: same number of rounds, same end state. It adds 6 to 14% of the energy in the first one or two rounds and nothing (1e-16) after. Without it averages are negative for one or two rounds (down to -39% of the wave's largest) and come back | energy added printed each round |
 
 **Correction, 26 December, 08:10.** My first march compared survivors made from the *present* averages with the present ones, as the bench's class did (fault 1 of `push_bench_real_time_gate.md`). It is mended: survivors now start from the averages at their birth. The curve is the same within 1%. Fault 2 (first birth counted twice) can't arise: my window starts full. The other answers don't use the march.
-The states are kept: `state_Z0.npy` (ages by ratio), `state_Z2.npy`, `state_Z3.npy` (even ages 0.05 and 0.025), each with its stirring; hashes in the log.
+The states are kept: `state_Z0.npy` (ages by ratio), `state_Z2.npy`, `state_Z3.npy` (even ages 0.05 and 0.025), each with its stirring; hashes in the log. **Don't load them on another machine without a check:** they hold coefficients of eigenvectors whose signs differ between processor types, so <uv> would be read wrongly. Compare energy and largest <uv> with the log first.
 
 **A second hand (Barnaby, own recursion, march and search; `check_barnaby/`) confirms** the balance, the attraction (pushes of 1% to 15%, steps 0.05 and 0.025) and the arrivals from five other starts, and corrects two things:
 - **"Arriving is hard" was my rounds' fault, not the cap's.** Barnaby's search gets there with the cap on from the start, twice out of twice, in 8 rounds.
