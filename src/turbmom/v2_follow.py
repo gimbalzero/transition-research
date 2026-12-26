@@ -13,6 +13,19 @@ from .v2_bench import exchange, herm, solve_waves
 sym = lambda A: A + herm(A)
 
 
+class Step:
+    """one step of length ds along a branch from (R0, q0) in the direction (tR, tq).  Length: change of R over the size of R0, and change of q over
+    the supply at R0, squares added.  Neither q nor the energy is prescribed, so both may turn"""
+    def __init__(self, R0, q0, tR, tq, ds, N, S):
+        self.R0, self.q0, self.tR, self.tq, self.ds, self.N, self.S = R0, q0, tR, tq, ds, N, S
+
+    def part(self, f, dR, dq):
+        return f.dot(self.tR, dR) / self.N ** 2 + self.tq * dq / self.S ** 2
+
+    def gone(self, f, R, q):
+        return self.part(f, R - self.R0, q - self.q0)
+
+
 class Follow:
     def __init__(self, ch, memory, ages, weights, Q1, drift=None, Q0=None, fail=None, hidden=None, sway=None):
         """memory(ch, U, R, ages, info) -> G; drift(tau, U) -> age x mean speed on the half heights for a net spaced by ratio, or None"""
@@ -46,8 +59,8 @@ class Follow:
         res[:, 0] = 0
         return ev, L, res, ch.push(R) - ch.nu * ch.mu * U
 
-    def round(self, U, R, q, energy=None, tol=0.01, most=30, seen=None):
-        """one round from (U, R, q); energy: prescribed swirl energy (q is then solved for).  seen: look(U, R, q) if already there"""
+    def round(self, U, R, q, energy=None, tol=0.01, most=30, seen=None, along=None):
+        """one round from (U, R, q); energy: prescribed swirl energy (q is then solved for); along: a Step (q, energy and state are all solved for).  seen: look(U, R, q) if already there"""
         ch, dot = self.ch, self.dot
         ev, L, res, rm = seen or self.look(U, R, q)
         base = ch.push(0 * R)
@@ -95,6 +108,10 @@ class Follow:
             b, n2, l2 = solve(self.Q1)
             dq = (energy - ch.total(R) - ch.total(a)) / ch.total(b)
             a, n, l1 = a + dq * b, n + n2, max(l1, l2)
+        elif along is not None:
+            b, n2, l2 = solve(self.Q1)
+            dq = (along.ds - along.gone(self, R, q) - along.part(self, a, 0.0)) / along.part(self, b, 1.0)
+            a, n, l1 = a + dq * b, n + n2, max(l1, l2)
         return U + U0 + flow(a), R + a, q + dq, dict(inner=n, left=l1)
 
     def measure(self, U, R, q, seen):
@@ -111,7 +128,7 @@ class Follow:
                     stirred=stir / max(abs(make) + abs(stir), 1e-300), lowest=float(min((e[..., 0] / top)[:, big].min(), 0)) if big.any() else 0.0, lowest_all=float(min(e.min() / e.max(), 0)), uncertified=ev["info"].get("uncertified", 0),
                     maps=ev["info"].get("maps", 0), cuts=max(ev["info"].get("cuts", [0]), default=0))
 
-    def settle(self, U, R, q, energy=None, line=1e-3, most=30, tell=None):
+    def settle(self, U, R, q, energy=None, line=1e-3, most=30, tell=None, along=None):
         """rounds until both residuals are below `line`; returns the state, its measure, and whether it got there.
         Any exception, a number that isn't finite, or a linear solve that leaves more than 0.1 is a failed solve: (.., False), with the reason"""
         m = dict(rate=float("nan"), mean=float("nan"), energy=float("nan"), n=0, why="")
@@ -125,10 +142,10 @@ class Follow:
                     tell(m)
                 if not np.isfinite([m["rate"], m["mean"], m["energy"], q]).all() or m["energy"] > 1e4 or m["energy"] < 0:
                     return U, R, q, dict(m, why="numbers out of bounds"), False
-                if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line):
+                if m["rate"] < line and m["mean"] < line and (energy is None or abs(m["energy"] / energy - 1) < line) and (along is None or abs(along.gone(self, R, q) / along.ds - 1) < 1e-2):
                     return U, R, q, m, True
                 U1 = U
-                U, R, q, got = self.round(U, R, q, energy, seen=seen)
+                U, R, q, got = self.round(U, R, q, energy, seen=seen, along=along)
                 if self.sway and np.abs(self.ch.phi @ (U - U1)).max() > self.sway * np.abs(self.ch.phi @ U1).max():
                     return U, R, q, dict(m, why="mean flow moved too far in one round"), False
                 if not np.isfinite(got["left"]) or got["left"] > 0.1:

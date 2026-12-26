@@ -1,0 +1,58 @@
+import os, sys, time
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np
+CO="/tmp/claude-0/s/907839068124/scratchpad/bench"; FS_="/home/user/transition-research/reports/turbmom_ops/push/fast-sum"
+sys.dont_write_bytecode=True
+sys.path[:0]=[CO+"/src",FS_]; _argv=sys.argv; sys.argv=[_argv[0],CO]
+import in_bench; in_bench.NV, in_bench.RE = 8, 60.; sys.argv=_argv
+from turbmom import v2_bench as B
+from turbmom.pair_sum_bench import RatioNet
+from turbmom.cap_newton import cap as capn
+ch,R0,_,U = in_bench.made_up(RatioNet(kmax=15.,n=9,r=20,single=False))
+Um = ch.phi.T@(ch.w*16*(1-ch.y**8)); L=ch.linear(Um); R0=(R0+B.herm(R0))/2
+H=B.herm; BORDER=1e-6; BAD=[0]
+def load(n): a=np.load(FS_+"/cap/state_%s.npy"%n); return a[0],a[1]
+AGES={"Z0":B.ages(.01,1.45,1.2),"Z2":np.linspace(0,1.4,29),"Z3":np.linspace(0,1.4,57)}
+def rate(A): return float((ch.mult*abs(np.linalg.eigvalsh(A)).sum((0,-1))).sum())
+def far(A,Bm):
+    d=np.sqrt((abs(A-Bm)**2).sum((-1,-2))).sum(0); b=np.sqrt((abs(Bm)**2).sum((-1,-2))).sum(0)
+    return float((ch.mult*d).sum()/(ch.mult*b).sum())
+class Capper:
+    def __init__(s,R):
+        s.k={}
+        for i in range(2):
+            for w in range(1,ch.nw):
+                e,v=np.linalg.eigh(R[i,w]); top=max(e[-1],1e-300); keep=e>BORDER*top
+                s.k[i,w]=(e[keep]/top,v[:,keep],R[i,w]/top)
+        s.ncut=0
+    def __call__(s,G,on=True):
+        out=np.zeros_like(G)
+        for (i,w),(r,v,Rn) in s.k.items():
+            W=H(v)@G[i,w]
+            if on:
+                S=W@Rn@H(W); S=(S+H(S))/2; q=np.sqrt(r)
+                if np.linalg.eigvalsh(S/q[:,None]/q)[-1]>1+1e-9:
+                    M,ok,_,_=capn(r,S,1e-3*BORDER); BAD[0]+=not ok; W=M@W; s.ncut+=1
+            out[i,w]=v@W
+        return out
+def fades(R,steps):
+    A=B.empty(ch); J=np.zeros_like(R); E=[]
+    for d in steps:
+        h=ch.fade(J+d/2*(A@R@H(A))); K=-(h+ch.visc)/2
+        half=B.expm(d/2*K); mid=half@A; J=J+d*(mid@R@H(mid)); A=half@mid
+        E.append(B.expm(d*(L-h)))
+    return E
+def memory(R,s,on=True):
+    c=Capper(R); E=fades(R,np.diff(s)); G=[c(B.empty(ch),False)]
+    for e in E: G.append(c(e@G[-1],on))
+    return G,c
+def exch(G,olds,s,w):
+    Y=0
+    for g,o,t,wj in zip(G,olds,s,w):
+        F,S=ch.partners(g@o,g,t*U); Y=Y+wj*(F+S@o)@H(g)
+    return Y+H(Y)
+def balance(R,Q,s,on=True,info=None):
+    G,c=memory(R,s,on)
+    z=L@R; res=z+H(z)+exch(G,[R]*len(s),s,B.weights(s))+Q; res[:,0]=0
+    if info is not None: info.append(c.ncut)
+    return res

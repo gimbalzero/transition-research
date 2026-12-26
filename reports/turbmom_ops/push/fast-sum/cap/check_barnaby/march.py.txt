@@ -1,0 +1,42 @@
+# usage: march.py Zk push size steps [hist|present] [seed]
+from common import *
+_,name,kind,eps,steps,mode=sys.argv[:6]; seed=int(sys.argv[6]) if len(sys.argv)>6 else 1
+eps=float(eps); steps=int(steps)
+Z,Q=load(name); s=AGES[name]; dt=s[1]; J=len(s)-1; w=B.weights(s); nx=ch.net.nx
+def sym(X):
+    X=(X+H(X))/2
+    for sel,cj in ((np.arange(1,nx),False),(np.arange(nx,ch.nw,nx),True)):
+        for i in (0,1):
+            d=ch.flip[i][:,None]*ch.flip[i]; A=X[i,sel]; X[i,sel]=(A+d*(A.conj() if cj else A))/2
+    X[:,0]=0; return X
+def push(Z):
+    if kind=="rand":
+        rng=np.random.default_rng(seed); K=rng.standard_normal(Z.shape)+1j*rng.standard_normal(Z.shape); K=K+H(K)
+        K/=np.maximum(abs(np.linalg.eigvalsh(K)).max(-1),1e-30)[...,None,None]
+        e,V=np.linalg.eigh(Z); q=V*np.sqrt(np.maximum(e,0))[...,None,:]; return sym(Z+eps*q@K@H(q))
+    if kind=="scale": return (1+eps)*Z
+    if kind=="large": # only the longest waves up, others untouched
+        X=Z.copy(); k=np.hypot(ch.kx,ch.kz); sel=(k>0)&(k<np.quantile(k[1:],.2)); X[:,sel]*=1+eps; return X
+    return Z.copy()
+R=push(Z)
+base=R if mode=="hist" else Z
+G,_=memory(base,s,True)
+G[0]=Capper(R)(B.empty(ch),False)
+if mode!="hist": pass
+olds=[R]+[base]*J
+def low(R):
+    e=np.linalg.eigvalsh(R[:,1:]); return float((e[...,0]/e[...,-1]).min())
+print("push",kind,eps,mode,"dt",dt,"window",s[-1],"start distance %.4g %%"%(100*far(R,Z)),flush=True)
+t0=time.time()
+for n in range(1,steps+1):
+    X0=exch(G,olds,s,w)
+    M,I=B.forced(L,X0+Q,dt); Rp=M@R@H(M)+I; Rp=(Rp+H(Rp))/2
+    E=fades((R+Rp)/2,[dt]*J)
+    moved=[e@g for e,g in zip(E,G[:-1])]; olds_new=[Rp]+olds[:-1]
+    c=Capper(Rp); Gp=[c(B.empty(ch),False)]+[c(g) for g in moved]
+    X1=exch(Gp,olds_new,s,w)
+    M,I=B.forced(L,(X0+X1)/2+Q,dt); R1=M@R@H(M)+I; R1=(R1+H(R1))/2
+    c=Capper(R1); G=[c(B.empty(ch),False)]+[c(g) for g in moved]; R=R1; olds=[R]+olds[:-1]
+    print("t %.3f dist %.4g %% low %.2g energy %.6f rate %.3g cuts %d uncert %d (%.0fs)"%(n*dt,100*far(R,Z),low(R),ch.total(R),rate(R-olds[1])/dt/rate(Q),c.ncut,BAD[0],time.time()-t0),flush=True)
+    np.save("m_%s_%s_%g_%s_%d.npy"%(name,kind,eps,mode,seed),R)
+    if not np.isfinite(far(R,Z)) or far(R,Z)>2: break

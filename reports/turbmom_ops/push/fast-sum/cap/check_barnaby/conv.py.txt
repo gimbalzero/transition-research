@@ -1,0 +1,14 @@
+# steady state on finer ages: plain renewals (F,S,G held, each wave solved exactly), from Z3
+from common import *
+Z3,Q=load("Z3"); Z2,_=load("Z2"); Z0,_=load("Z0")
+X=Z3.copy(); s=np.linspace(0,1.4,113)
+for k in range(12):
+    t=time.time(); G,c=memory(X,s,True)
+    FS=[ch.partners(g@X,g,a*U) for g,a in zip(G,s)]
+    ev=dict(w=B.weights(s),F=np.array([f for f,_ in FS]),S=np.array([x for _,x in FS]),G=np.array(G))
+    z=L@X; res=z+H(z)+sum(w*((f+x@X)@H(g)+H((f+x@X)@H(g))) for w,(f,x),g in zip(ev["w"],FS,G)); res[:,0]=0
+    bal=100*rate(res+Q)/rate(Q)
+    print("round",k,"balance %.3g %%"%bal,"from Z3 %.3g %%"%(100*far(X,Z3)),"from Z2 %.3g %%"%(100*far(X,Z2)),"minR/top %.2g"%min((lambda e:(e[...,0]/e[...,-1]).min())(np.linalg.eigvalsh(X[:,1:])),1),"uncert",BAD[0],"%.0fs"%(time.time()-t),flush=True)
+    np.save("Z4.npy",np.array([X,Q]))
+    if bal<1e-3: break
+    X=B.solve_waves(L,ev,X,1e12,Q,threads=1)[0]; del ev,FS,G

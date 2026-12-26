@@ -1,0 +1,9 @@
+start Z4 energy 0.0 dist from Z2 3.29 %
+ it 0 cap balance 0.502 % dist 3.29 % 31s
+   inner 14 waves step-limited 0 low after solve 0.0017
+ it 1 cap balance 0.374 % dist 3.42 % 183s
+   inner 11 waves step-limited 0 low after solve 0.0017
+ it 2 cap balance 0.0501 % dist 3.43 % 309s
+   inner 11 waves step-limited 0 low after solve 0.0017
+ it 3 cap balance 0.0074 % dist 3.42 % 439s
+ end dist from Z2 3.42 %, evaluations 4, wall 439s

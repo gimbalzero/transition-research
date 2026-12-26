@@ -1,0 +1,4 @@
+from common import *
+Z2,_=load("Z2"); Z3,_=load("Z3"); Z0,_=load("Z0"); Z4=np.load("s_Z4_0_113.npy"); Z1=np.load("Z1.npy")
+for n,Z in (("Z1(0.1)",Z1),("Z2(0.05)",Z2),("Z3(0.025)",Z3),("Z4(0.0125)",Z4),("Z0",Z0)): print(n,"energy %.5f"%ch.total(Z),"dist to Z4 %.3g %%"%(100*far(Z,Z4)))
+for a,b,n in ((Z2,Z1,"Z2-Z1"),(Z3,Z2,"Z3-Z2"),(Z4,Z3,"Z4-Z3")): print(n,"%.3g %%"%(100*far(a,b)),"energy diff %.3g %%"%(100*(ch.total(a)-ch.total(b))/ch.total(b)))

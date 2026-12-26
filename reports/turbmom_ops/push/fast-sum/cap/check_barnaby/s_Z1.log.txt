@@ -1,0 +1,19 @@
+start theirs energy 5.0 dist from Z2 52.2 %
+ it 0 nocap balance 83 % dist 52.2 % 5s
+   inner 26 waves step-limited 36 low after solve -0.02
+ it 1 nocap balance 164 % dist 25 % 38s
+   inner 12 waves step-limited 0 low after solve 0.0014
+ it 2 nocap balance 7.35 % dist 9.23 % 56s
+   inner 12 waves step-limited 0 low after solve 0.0014
+ it 3 nocap balance 0.467 % dist 9 % 74s
+ cap on
+ it 4 cap balance 2.49 % dist 9 % 77s
+   inner 7 waves step-limited 0 low after solve 0.0014
+ it 5 cap balance 0.186 % dist 8.84 % 89s
+   inner 9 waves step-limited 0 low after solve 0.0014
+ it 6 cap balance 0.0202 % dist 8.83 % 103s
+   inner 12 waves step-limited 0 low after solve 0.0014
+ it 7 cap balance 0.00475 % dist 8.83 % 121s
+   inner 10 waves step-limited 0 low after solve 0.0014
+ it 8 cap balance 0.000338 % dist 8.83 % 137s
+ end dist from Z2 8.83 %, evaluations 9, wall 137s
