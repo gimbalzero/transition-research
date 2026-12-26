@@ -33,6 +33,8 @@ Runs over 15 minutes go through `tools/run_resumable.sh`; sums over 5 MB stay ou
 *Departure, 26 December 07:10 UTC, allowed by the coordinator before the run started.* Box C is **made** now, before Bertrand's marks; the frozen text lets all of S6 wait for them. Only the order changes. Why: the marks moved to about 13:10 UTC and the machine is idle until then.
 No result was known: neither D nor C has been averaged, no flow number has been read. C is made with the committed command, unchanged; it isn't averaged or looked at before the marks have passed, and isn't used if they fail. D's words come first. Hashes and count of the snapshots are pushed when it ends.
 
+*Departure, 26 December 15:05 UTC, amendment F, judged (`amendment_F.md`):* The coordinator allows D and C although the marks did not all pass (M3 failed, M4 undecided). This replaces two frozen sentences: 'S2 to S6 wait until Bertrand's status page says that the marks have passed', and for box C 'isn't averaged or looked at before the marks have passed, and isn't used if they fail'. Nobody had read an average of D or C when this was decided. All lines and heights stay as frozen.
+
 ## 3. What is compared, and the lines (fixed now; the program that gives the words, `tools/exact_check.py`, is committed with this page)
 N_f the form's, N_x the exact one. T(k, y): energy handed to wave k at height y. B(y): what N gives to <uv>, all waves.
 
