@@ -1,0 +1,13 @@
+import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np,time
+g=np.random.default_rng(0)
+for n in (48,96):
+    A=g.normal(size=(n,n))+1j*g.normal(size=(n,n)); t=time.perf_counter()
+    for _ in range(300): A@A
+    d=time.perf_counter()-t; print("complex product n",n,"%.1f e9 op/s"%(300*8*n**3/d/1e9))
+    H=A+A.conj().T; t=time.perf_counter()
+    for _ in range(20): np.linalg.eigh(H)
+    print(" eigh ms %.2f"%((time.perf_counter()-t)/20*1e3))
+A=(g.normal(size=(2048,400))+1j*g.normal(size=(2048,400)));B=A.copy();C=A.copy();t=time.perf_counter()
+for _ in range(20): np.sum(A*B*C)
+print("streamed triple products %.2f e9 op/s"%(20*A.size*14/(time.perf_counter()-t)/1e9))

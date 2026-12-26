@@ -1,0 +1,20 @@
+# Operation count of one steady solve, arithmetic only. Per evaluation; heights N (half symmetry used), dense or compressed.
+import numpy as np
+def tr(n): r=2.1*n; return (n*n*r+n*r*r)*4          # separable cos/sin transform, real x complex
+Re=[180,1000,5000]; nk=[19,24,29]; ages=[30,36,45]
+Nd=[64*(R/180)**.7 for R in Re]; pc=[2048,1150*3,1800*3]   # compressed pairs, x3 for interpolation; none at 180
+maps=[(1/3,1.),]*3
+print("archive, core h: exchange+fading+memory 2.3e13 x100 =%.0f at 1e9/s, %.0f at its 1.25e10/s; maps 5e4x100x(.2..1)x1.7 s=%.0f..%.0f timed"%(2.3e15/3.6e12,2.3e15/1.25e10/3600,5e6*1.7*.2/3600,5e6*1.7/3600))
+print("one 64x64 FFT", 4096*5*12*1.0,"one log transform",[round(tr(n)) for n in nk])
+base=None
+for i,R in enumerate(Re):
+    for kind in ("dense","compressed"):
+        N=Nd[i]; pairs=N*N/2 if kind=="dense" else pc[i]
+        ex=2*pairs*100*ages[i]*tr(nk[i])
+        if kind=="dense": lin=nk[i]**2*ages[i]*2*10*2*8*N**3; cap=nk[i]**2*ages[i]*2*5e8*(N/64)**3; tcap=nk[i]**2*ages[i]*2*.045*(N/64)**3
+        else:
+            f=nk[i]**2*ages[i]/(19**2*30)*([18,24,30][i]/18)*(1 if i==0 else 2)
+            lin=19**2*30*2*10*2*8*64**3*f; cap=19**2*30*2*5e8*f; tcap=19**2*30*2*.045*f
+        lo=ex+lin+cap/3; hi=ex+lin+cap
+        t=lambda c:(ex/2.65e9+lin/3e10+tcap*c)/3600
+        print(f"Re {R:5d} {kind:10s} N={N:4.0f} exch+fade {ex:.1e} memory {lin:.1e} cap {cap/3:.1e}-{cap:.1e} | core h per evaluation: at 1e9 {lo/3.6e12:.2f}-{hi/3.6e12:.2f}, timed speeds {t(1/3):.2f}-{t(1):.2f} | solve x10-30: {10*lo/3.6e12:.0f}-{30*hi/3.6e12:.0f}, timed {10*t(1/3):.0f}-{30*t(1):.0f}; without cap {10*(ex+lin)/3.6e12:.0f}-{30*(ex+lin)/3.6e12:.0f}, timed {10*t(0):.0f}-{30*t(0):.0f}; middle(18, half) {18*(lo+hi)/7.2e12:.0f}, timed {18*(t(1/3)+t(1))/2:.0f}")

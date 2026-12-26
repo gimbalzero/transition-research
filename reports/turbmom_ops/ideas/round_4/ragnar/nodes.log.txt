@@ -1,0 +1,19 @@
+range 0.3-50, 2.22 decades; quadrature check ['6.6e-09', '3.0e-08', '5.8e-07']
+   3 per decade, n=  8 each way: band errors ['4.51%', '5.40%', '5.32%'] worst 5.40%
+   4 per decade, n= 10 each way: band errors ['1.00%', '0.70%', '1.82%'] worst 1.82%
+   5 per decade, n= 12 each way: band errors ['0.56%', '0.71%', '0.92%'] worst 0.92%
+   6 per decade, n= 14 each way: band errors ['0.13%', '0.27%', '0.20%'] worst 0.27%
+   7 per decade, n= 17 each way: band errors ['0.07%', '0.08%', '0.22%'] worst 0.22%
+   8 per decade, n= 19 each way: band errors ['0.04%', '0.09%', '0.15%'] worst 0.15%
+  10 per decade, n= 23 each way: band errors ['0.02%', '0.03%', '0.03%'] worst 0.03%
+  14 per decade, n= 32 each way: band errors ['0.00%', '0.00%', '0.02%'] worst 0.02%
+range 0.3-1000, 3.52 decades; quadrature check ['1.9e-08', '4.1e-06', '1.3e-06']
+   3 per decade, n= 12 each way: band errors ['5.33%', '8.88%', '0.35%'] worst 8.88%
+   4 per decade, n= 15 each way: band errors ['0.71%', '2.69%', '0.34%'] worst 2.69%
+   5 per decade, n= 19 each way: band errors ['0.44%', '1.46%', '0.06%'] worst 1.46%
+   6 per decade, n= 22 each way: band errors ['0.15%', '0.76%', '0.03%'] worst 0.76%
+   7 per decade, n= 26 each way: band errors ['0.08%', '1.37%', '0.01%'] worst 1.37%
+   8 per decade, n= 29 each way: band errors ['0.05%', '0.81%', '0.01%'] worst 0.81%
+  10 per decade, n= 36 each way: band errors ['0.02%', '0.10%', '0.00%'] worst 0.10%
+  14 per decade, n= 50 each way: band errors ['0.00%', '0.04%', '0.00%'] worst 0.04%
+wall 6.0

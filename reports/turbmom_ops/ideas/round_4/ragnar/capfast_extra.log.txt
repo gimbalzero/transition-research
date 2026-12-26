@@ -1,0 +1,4 @@
+banded E n 48 maxit 300 certified 12 /12 median 0.048 mean 0.071 worst 0.214 s cuts 6 7
+full E   n 48 maxit 300 certified 12 /12 median 0.031 mean 0.035 worst 0.065 s cuts 6 7
+full E   n 96 maxit 100 certified 12 /12 median 0.082 mean 0.100 worst 0.180 s cuts 12 13
+wall 2.6

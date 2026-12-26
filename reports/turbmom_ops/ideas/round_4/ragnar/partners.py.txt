@@ -1,0 +1,11 @@
+# ADDED AFTER the marks; no mark. How many partner points per wave does the pair sum need at 1% (exact R)?
+from nodes import *
+T0=time.time()
+for kmax in (50.,1000.):
+    kd=kmax/8; g=np.random.default_rng(3); m=36
+    kk=np.exp(np.linspace(np.log(.3),np.log(kmax/2),m)); a=g.uniform(.05,np.pi/2-.05,m); ks=np.c_[kk*np.cos(a),kk*np.sin(a)]
+    R=lambda x,z:Rex(x,z,kd); ref=J(R,ks,kmax,160,192); band=np.arange(m)//12
+    for nr,na in ((8,8),(12,12),(16,16),(20,20),(24,24),(32,32),(48,48)):
+        j=J(R,ks,kmax,nr,na); e=[np.sqrt(np.mean((j-ref)[band==b]**2)/np.mean(ref[band==b]**2)) for b in range(3)]
+        print(kmax,nr,na,"points per wave",2*nr*na,["%.2f%%"%(100*x) for x in e],flush=True)
+print("wall %.1f"%(time.time()-T0))

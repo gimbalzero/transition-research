@@ -1,0 +1,18 @@
+# ADDED AFTER the marked result; carries no mark. Longer allowance, and E without any decay off the diagonal (harder).
+import capfast as c, numpy as np, time
+T=time.time()
+def run(name,n,mk,maxit):
+    ts=[];ok=0;cu=[]
+    for fall in (1,2):
+        for e in (.05,.3,1.):
+            for s in (1,2):
+                r,E=mk(n,fall,e,s); t=time.perf_counter(); V,lo,co,it,cg,g=c.solve(r,E,maxit=maxit); ts.append(time.perf_counter()-t); ok+=g
+                cu.append(int(((1-1/(1+np.linalg.eigvalsh(V.conj().T@V)))>1e-4).sum()))
+    print(name,"n",n,"maxit",maxit,"certified",ok,"/12 median %.3f mean %.3f worst %.3f s"%(np.median(ts),np.mean(ts),max(ts)),"cuts",min(cu),max(cu),flush=True)
+def full(n,fall,e,s):
+    r,_=c.make(n,fall,e,s); g=np.random.default_rng(100+s); A=g.normal(size=(n,n))+1j*g.normal(size=(n,n)); A=A+A.conj().T
+    w,U=np.linalg.eigh(A); w=w-w[-n//8]; w=w*(e/w[-1]); w=np.where(w<0,.9*np.tanh(w/.9),w); return r,(U*w)@U.conj().T
+c.solve(*c.make(48,1,.3,99))
+run("banded E",48,c.make,300); run("full E  ",48,full,300)
+if time.time()-T<25: run("full E  ",96,full,100)
+print("wall %.1f"%(time.time()-T))

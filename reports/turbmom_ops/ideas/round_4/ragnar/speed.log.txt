@@ -1,0 +1,5 @@
+complex product n 48 54.5 e9 op/s
+ eigh ms 0.28
+complex product n 96 67.8 e9 op/s
+ eigh ms 1.27
+streamed triple products 2.65 e9 op/s

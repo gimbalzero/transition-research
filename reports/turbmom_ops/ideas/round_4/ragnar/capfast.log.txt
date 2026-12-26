@@ -1,0 +1,27 @@
+n=48 fall=1 e=0.05 seed=1 t=0.0365s newton=29 cg=486 low=-2.6e-10 comp=1.1e-12 cut=6 ok=True
+n=48 fall=1 e=0.05 seed=2 t=0.0909s newton=41 cg=1372 low=-4.6e-10 comp=-5.8e-12 cut=7 ok=True
+n=48 fall=1 e=0.3 seed=1 t=0.0494s newton=32 cg=712 low=-6.5e-10 comp=7.3e-12 cut=6 ok=True
+n=48 fall=1 e=0.3 seed=2 t=0.1434s newton=59 cg=2241 low=-1.3e-08 comp=4.0e-10 cut=7 ok=False
+n=48 fall=1 e=1.0 seed=1 t=0.0563s newton=47 cg=764 low=-8.7e-10 comp=-2.9e-11 cut=6 ok=True
+n=48 fall=1 e=1.0 seed=2 t=0.0699s newton=59 cg=899 low=-2.7e-06 comp=2.2e-07 cut=7 ok=False
+n=48 fall=2 e=0.05 seed=1 t=0.0364s newton=23 cg=518 low=-2.2e-15 comp=-8.1e-20 cut=6 ok=True
+n=48 fall=2 e=0.05 seed=2 t=0.0509s newton=29 cg=733 low=-1.3e-11 comp=2.0e-13 cut=6 ok=True
+n=48 fall=2 e=0.3 seed=1 t=0.0261s newton=23 cg=333 low=-1.1e-11 comp=1.3e-13 cut=6 ok=True
+n=48 fall=2 e=0.3 seed=2 t=0.0376s newton=29 cg=403 low=-5.9e-10 comp=7.5e-11 cut=6 ok=True
+n=48 fall=2 e=1.0 seed=1 t=0.0313s newton=26 cg=424 low=-5.3e-12 comp=-3.6e-14 cut=6 ok=True
+n=48 fall=2 e=1.0 seed=2 t=0.0465s newton=35 cg=640 low=-5.2e-10 comp=1.9e-11 cut=6 ok=True
+n=48: certified 10/12, median 0.0480s mean 0.0563s
+n=96 fall=1 e=0.05 seed=1 t=0.1264s newton=38 cg=740 low=-1.6e-13 comp=1.9e-16 cut=12 ok=True
+n=96 fall=1 e=0.05 seed=2 t=0.1132s newton=35 cg=744 low=-6.8e-10 comp=2.5e-12 cut=13 ok=True
+n=96 fall=1 e=0.3 seed=1 t=0.1003s newton=32 cg=558 low=-4.9e-11 comp=1.6e-13 cut=12 ok=True
+n=96 fall=1 e=0.3 seed=2 t=0.1348s newton=29 cg=929 low=-1.8e-11 comp=-5.2e-13 cut=13 ok=True
+n=96 fall=1 e=1.0 seed=1 t=0.1202s newton=35 cg=625 low=-3.9e-14 comp=-1.4e-15 cut=12 ok=True
+n=96 fall=1 e=1.0 seed=2 t=0.1363s newton=44 cg=870 low=-5.9e-13 comp=9.5e-15 cut=13 ok=True
+n=96 fall=2 e=0.05 seed=1 t=0.0842s newton=26 cg=485 low=-1.4e-15 comp=1.8e-18 cut=12 ok=True
+n=96 fall=2 e=0.05 seed=2 t=0.0788s newton=29 cg=494 low=-8.9e-13 comp=-5.4e-16 cut=13 ok=True
+n=96 fall=2 e=0.3 seed=1 t=0.1318s newton=35 cg=757 low=-2.1e-15 comp=-8.6e-17 cut=12 ok=True
+n=96 fall=2 e=0.3 seed=2 t=0.1132s newton=38 cg=735 low=-4.3e-11 comp=3.9e-13 cut=13 ok=True
+n=96 fall=2 e=1.0 seed=1 t=0.1073s newton=29 cg=553 low=-2.1e-10 comp=-1.5e-11 cut=12 ok=True
+n=96 fall=2 e=1.0 seed=2 t=0.1342s newton=35 cg=910 low=-5.6e-12 comp=9.3e-14 cut=12 ok=True
+n=96: certified 12/12, median 0.1167s mean 0.1151s
+wall 2.113199234008789

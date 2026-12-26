@@ -1,0 +1,8 @@
+archive, core h: exchange+fading+memory 2.3e13 x100 =639 at 1e9/s, 51 at its 1.25e10/s; maps 5e4x100x(.2..1)x1.7 s=472..2361 timed
+one 64x64 FFT 245760.0 one log transform [178608, 359977, 635090]
+Re   180 dense      N=  64 exch+fade 2.2e+12 memory 9.1e+11 cap 3.6e+12-1.1e+13 | core h per evaluation: at 1e9 1.86-3.87, timed speeds 0.33-0.51 | solve x10-30: 19-116, timed 3-15; without cap 9-26, timed 2-7; middle(18, half) 52, timed 8
+Re   180 compressed N=  64 exch+fade 2.2e+12 memory 9.1e+11 cap 3.6e+12-1.1e+13 | core h per evaluation: at 1e9 1.86-3.87, timed speeds 0.33-0.51 | solve x10-30: 19-116, timed 3-15; without cap 9-26, timed 2-7; middle(18, half) 52, timed 8
+Re  1000 dense      N= 213 exch+fade 5.9e+13 memory 6.4e+13 cap 2.5e+14-7.6e+14 | core h per evaluation: at 1e9 104.31-245.00, timed speeds 13.06-25.72 | solve x10-30: 1043-7350, timed 131-772; without cap 340-1019, timed 67-202; middle(18, half) 3144, timed 349
+Re  1000 compressed N= 213 exch+fade 8.9e+12 memory 4.6e+12 cap 1.8e+13-5.5e+13 | core h per evaluation: at 1e9 8.89-19.13, timed speeds 1.44-2.36 | solve x10-30: 89-574, timed 14-71; without cap 38-113, timed 10-29; middle(18, half) 252, timed 34
+Re  5000 dense      N= 656 exch+fade 1.2e+15 memory 3.4e+15 cap 1.4e+16-4.1e+16 | core h per evaluation: at 1e9 5060.25-12600.40, timed speeds 499.77-1178.38 | solve x10-30: 50603-378012, timed 4998-35351; without cap 12902-38706, timed 1605-4814; middle(18, half) 158946, timed 15103
+Re  5000 compressed N= 656 exch+fade 3.1e+13 memory 1.1e+13 cap 4.2e+13-1.3e+14 | core h per evaluation: at 1e9 23.19-46.55, timed speeds 4.38-6.49 | solve x10-30: 232-1397, timed 44-195; without cap 115-345, timed 33-100; middle(18, half) 628, timed 98

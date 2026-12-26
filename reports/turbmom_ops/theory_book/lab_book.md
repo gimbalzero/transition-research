@@ -188,3 +188,35 @@ Other strengths were done for five nets only (time limit). In those D grows with
 **Closed.** Nothing. By the card there is no second net.
 **Unsure.** Whether many rings of both signs cancel or add in a fluid. Whether "half" is the right strength for a cascade. Neither can be read from six swirls.
 **Files.** `ideas/round_4/test/isidora/` (report, objections, programs and logs).
+
+## 12-26, what does a pair equation between walls have to cost? (Ragnar)
+**Question.** One wall solve of form 1c was put at 5 to 25 days. Is that the program or the equation?
+
+**Reasoning.** Count one steady solve as evaluations x (exchange + fading + memory + cap).
+
+    exchange, fading:  pairs of heights x ages x terms x (one sum over partner waves)
+    memory:            waves x ages x N³
+    cap:               waves x ages x (one map: least of tr(S M) + tr(R M^-1), 0 < M <= 1)
+
+The cap took 90 to 98%: 5 million maps at 1.7 s. But only about 10 motions are cut, so with K = M^-1:
+
+    K = 1 + V V^H,  V of size N x p:   minimise  tr(S K^-1) + tr(R K)  over V
+    proof that it is the full answer:  R - M S M >= 0   and   tr[(R - M S M)(K - 1)] = 0
+
+Same map, small unknown. Second point: carrying by U(y) gives each leg a phase exp(-i k_x U(y) t). Where three legs meet at one height these multiply to 1, so they can be removed exactly before any sum.
+For the waves: averages are smooth in log k, so about 8 per decade do. But each wave still needs 1200 to 2000 partner points.
+
+**Outcome.** `HINT`, unjudged, made-up functions only (`ideas/round_4/ragnar/card.md`, scripts beside it).
+- Map by cut motions: 0.048 s at N = 48 (line 0.05), 10 of 12 certified (line 10). A pass by a hair. 12 to 17 times faster than the archive at like size, on other matrices.
+- Waves: 1% at 6 per decade, 1.37% at 7, 0.81% at 8 on the wide range. Passed by the letter, not cleanly.
+- One solve at Re_tau 180: 3 to 15 core hours by timed speeds, 19 to 116 at 1e9 per second. Growth about Re^0.75 if heights can be compressed, about Re² if not.
+- Our line for that growth is about 5.5 at 180. So: near it, not safely under it. Nothing found that forbids it.
+
+**Broke on.** My own first guess. I took 400 partner points per wave and expected log-spaced waves to pay at 180. They don't; they only tame the growth.
+**Taught.**
+- Look at which step holds the days before blaming the equation. Here it was one matrix problem solved at full size for a small answer.
+- Removing the largest cost isn't enough: without the cap the old count was still 51 core hours.
+- Exponentials for the memory change this equation (fading isn't constant, the cap looks at every age), and a steady state doesn't need them.
+
+**Closed.** Nothing. "Pair equations are too dear by nature" isn't supported.
+**Unsure.** The number of evaluations (I took 10 to 30, untested). Whether compressed heights survive S <= R; that decides everything above Re_tau 1000. Whether the count of cut motions grows with speed. Cheap physics isn't right physics: 1c still misses weak shear.
