@@ -24,8 +24,8 @@ Plan frozen by a judge (Octavian) with conditions C1 to C8. The program is Rosal
 | K1 | toy closure with a known answer | **holds**, two programs | 1e-5 (1%) |
 | K2a | exchange and h at chosen points | **holds on one net of 14** (y0 = 0.004, dp = 0.07), misses 3 of 30 on the nets meant for the run. Not blind: two slips were found by comparing | all 30 under 1% of the net |
 | K2b | rounds return to a known state | **MISSES with the cap** | section 3 |
-| K3 | a uniform slip does nothing | **misses** on the net for B = 100, without the cut (with it the test loses its object) | 0.14 to 0.9% by partner step and size (0.1%) |
-| K4 | round field far from the wall | **missed** with the net's top at 40 (loss 1.5%); with 60 **holds**: gain, loss, h, memory, viscous loss; B = 200, 400 not done | 0.21%, memory 0.98% (1%) |
+| K3 | a uniform slip does nothing | **misses** on the net for B = 100, without the cut (with it the test loses its object) | 0.13 to 0.48% on the net K2a needs, up to 0.9% on others (0.1%) |
+| K4 | round field far from the wall | **missed** with the net's top at 40 (loss 1.5%); with 60 **holds**: gain, loss, h, memory, viscous loss; not repeated with y0 = 0.004; B = 200, 400 not done | 0.21%, memory 0.98% (1%) |
 | K5 | energy | holds with the cut; **misses without it** | 0.4 to 0.6%; 12 to 21%, worse with a deeper bottom, cause open (1% of the transfer) |
 | K6 | must fail | fails as it must | I 28% low with u = 0; 57% and 200% left over with unequal partners |
 | K7 | memory marched with the cap | **misses**: the program's two nets agree within 0.05% in h, the second hand is off by up to 1.5% at age 0.5 and 3% at age 2. Cause being sought | up to 2.3% in the memory at age 0.5 (1%) |
