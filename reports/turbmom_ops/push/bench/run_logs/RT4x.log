@@ -149,3 +149,9 @@ RT4x t 19.50  energy 4.3717  share of <uv> 0.659  lowest -2.1e-10 own -4.3e-10  
 RT4x t 19.60  energy 4.3688  share of <uv> 0.659  lowest -1.5e-10 own -1.5e-10  budget miss of the last full unit -5.6e-06
 RT4x t 19.70  energy 4.3663  share of <uv> 0.659  lowest -8.6e-11 own -8.6e-11  budget miss of the last full unit -5.6e-06
 RT4x t 19.80  energy 4.3642  share of <uv> 0.658  lowest -3.4e-11 own -3.4e-11  budget miss of the last full unit -5.6e-06
+RT4x t 19.90  energy 4.3627  share of <uv> 0.658  lowest -5.5e-12 own -5.5e-12  budget miss of the last full unit -5.6e-06
+RT4x t 20.00  energy 4.3617  share of <uv> 0.658  lowest -4.0e-13 own -1.7e-11  budget miss of the last full unit -5.6e-06
+row guard: clear
+WORD RT4x: lives for 20 units (slopes of ln energy 0.0008, ln largest <uv> -0.0001 a unit)  at t = 20.00; lowest average -4.0e-04, of its own wave -1.2e-03; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00 0.00 0.00 0.00 0.00 -0.00 -0.00 0.00 0.00 0.00 -0.00 0.00 0.00 -0.00 -0.00 0.00
+end state: energy 4.3616561661722537, sha256 of R 295809ea265202ea6b7946988bc2539ae9b5daa004bf408cdd810a0d12573a89
+DONE exit 0
