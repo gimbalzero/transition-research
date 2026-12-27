@@ -98,3 +98,9 @@ RT6 t 9.50  energy 4.1199  share of <uv> 0.590  lowest -1.1e-10 own -9.1e-09  bu
 RT6 t 9.60  energy 4.1735  share of <uv> 0.593  lowest -1.1e-10 own -1.0e-08  budget miss of the last full unit 1.0e-05
 RT6 t 9.70  energy 4.2285  share of <uv> 0.597  lowest -1.2e-10 own -1.1e-08  budget miss of the last full unit 1.0e-05
 RT6 t 9.80  energy 4.2845  share of <uv> 0.602  lowest -2.6e-10 own -1.2e-08  budget miss of the last full unit 1.0e-05
+RT6 t 9.90  energy 4.3411  share of <uv> 0.607  lowest -4.1e-10 own -1.3e-08  budget miss of the last full unit 1.0e-05
+RT6 t 10.00  energy 4.3979  share of <uv> 0.611  lowest -5.7e-10 own -1.4e-08  budget miss of the last full unit 1.0e-05
+row guard: clear
+WORD RT6: ran to its end  at t = 10.00; lowest average -4.0e-04, of its own wave -1.2e-03; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00 0.01 0.00 0.00 0.00 -0.00
+end state: energy 4.3979147015743596, sha256 of R 1779487a4f823558ac01711846babc9a32c4cc014fdb2b7e1a4ea8fd937668f4
+DONE exit 0
