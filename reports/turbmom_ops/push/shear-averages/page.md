@@ -69,9 +69,18 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 
 **Count before the cost** (`logs/count.log`): all eight d = 2 cells are settled, so four misses across both starts and both shears are possible: exact draws in shear go on.
 
-**The exchange sum of start II, what is known** (closures only): the measure is the largest |sum of tr X| over the ages, over the largest sum of |tr X|; that choice is mine, the gate doesn't name one. Start II, S tau0 = 4, candidate: 1.5e-12 (12 ages) and 2.1e-12 (24) to .125 tau0, 3.7e-14 over 1.5 tau0 with 48 ages. Over the sum of all |X| entries it is 1.2e-12, still a miss. It grows as the step gets shorter, which is how rounding behaves; that it is rounding is likely, not shown. The line isn't changed and nothing is rerun here.
+**The exchange sum of start II, what is known** (closures only): the measure is the largest |sum of tr X| over the ages, over the largest sum of |tr X|; that choice is mine, the gate doesn't name one. Start II, S tau0 = 4, candidate: 1.5e-12 (12 ages) and 2.1e-12 (24) to .125 tau0, 3.7e-14 over 1.5 tau0 with 48 ages. Over the sum of all |X| entries it is 1.2e-12, still a miss. The line isn't changed.
 
-**Start I is complete** (`logs/cells_I.log`), read before start II's short-age closures were solved.
+**Is it rounding? Shown after the stop, closures only** (`run/check_long.py`, `logs/check_long.log`): yes, and it comes from the cap.
+- The same program with 80-bit long doubles in place of doubles, same inputs: start II, S tau0 = 4, at most 2.0e-18 in place of 2.2e-12, for 6, 12, 24 and 48 ages, candidate and 1c.
+- Adding the double program's X up in long double changes nothing (2.1e-12 stays): the rounding is in X, not in the sum.
+- Without the cap the double program gives at most 3e-16 everywhere.
+- Against the number of steps (candidate): 8.7e-13, 1.5e-12, 2.1e-12, 2.1e-12 at 6, 12, 24, 48 ages: it levels off. My first note, that it grows with shorter steps, was too simple.
+- The averages R of the two programs differ by at most 2.2e-13 of the largest entry.
+- Likely route, not isolated: the cap finds its direction by a numerical search, so waves with n3 = 0 lose their mirror symmetry by about 1e-13 (1e-20 without the cap), and the exchange cancels only if they keep it.
+- *Limits:* the long-double program is the same source translated, so it tests rounding, not the equations. Its inputs (frames, linear steps) stay double.
+
+**Start I is complete**, read before start II's short-age closures were solved. Its outcome is kept apart, in `start_I.md`, while the exchange sum is being ruled on: a judge of that question should not open it or `logs/cells_I.log`.
 
 **A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. The folder was deleted (nothing had been saved) and the set was made after the push; the seed fixes the draws.
 
