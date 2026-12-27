@@ -1,0 +1,38 @@
+# Energy check of the 34 marked runs: blowup.py energy OUTDIR A|B marked (27 December 2026)
+# Copied from the run's own log. The machine restarted about 03:00 UTC; the relaunch at 03:06 printed the saved figures again. Those repeats (same figures) are left out here.
+commit b10b8c3; cmd: bash -c until grep -q "^DONE exit" $HOME/switch_out/prod.log; do sleep 60; done; python blowup.py energy $HOME/switch_out A marked && python blowup.py energy $HOME/switch_out B marked; env: OMP_NUM_THREADS=1 
+01:57 A base: lived 10 units, energy not accounted for: total -0.16%, worst unit -0.22%: within 1%
+01:59 A all_0.7: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.15%: within 1%
+01:59 A all_1.3: lived 10 units, energy not accounted for: total -0.15%, worst unit -0.17%: within 1%
+01:59 A SS_0.7: lived 10 units, energy not accounted for: total -0.09%, worst unit -0.12%: within 1%
+01:59 A SS_1.3: lived 10 units, energy not accounted for: total -0.13%, worst unit -0.21%: within 1%
+02:01 A SWx_0.7: lived 10 units, energy not accounted for: total -0.17%, worst unit -0.18%: within 1%
+02:02 A SWx_1.3: lived 10 units, energy not accounted for: total -0.23%, worst unit -0.27%: within 1%
+02:02 A SWc_0.7: lived 10 units, energy not accounted for: total -0.22%, worst unit -0.23%: within 1%
+02:02 A SWc_1.3: lived 10 units, energy not accounted for: total -0.12%, worst unit -0.17%: within 1%
+02:09 A like_long_0.7: lived 10 units, energy not accounted for: total -0.14%, worst unit -0.17%: within 1%
+02:10 A like_long_1.3: lived 10 units, energy not accounted for: total -0.14%, worst unit -0.16%: within 1%
+02:10 A like_fine_0.7: lived 10 units, energy not accounted for: total -0.14%, worst unit -0.19%: within 1%
+02:10 A like_fine_1.3: lived 10 units, energy not accounted for: total -0.13%, worst unit -0.15%: within 1%
+02:20 A far_x_0.7: lived 10 units, energy not accounted for: total -0.11%, worst unit -0.16%: within 1%
+02:20 A far_x_1.3: lived 10 units, energy not accounted for: total -0.11%, worst unit -0.14%: within 1%
+02:21 A far_c_0.7: lived 10 units, energy not accounted for: total -0.17%, worst unit -0.19%: within 1%
+02:22 A far_c_1.3: lived 10 units, energy not accounted for: total -0.12%, worst unit -0.16%: within 1%
+02:29 B base: lived 10 units, energy not accounted for: total -0.07%, worst unit -0.11%: within 1%
+02:38 B all_0.7: lived 10 units, energy not accounted for: total -0.04%, worst unit -0.05%: within 1%
+02:38 B all_1.3: lived 10 units, energy not accounted for: total -0.12%, worst unit -0.17%: within 1%
+02:38 B SS_0.7: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.08%: within 1%
+02:39 B SS_1.3: lived 10 units, energy not accounted for: total -0.07%, worst unit -0.08%: within 1%
+02:47 B SWx_0.7: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.06%: within 1%
+02:52 B SWx_1.3: lived 10 units, energy not accounted for: total -0.10%, worst unit -0.12%: within 1%
+02:52 B SWc_0.7: lived 10 units, energy not accounted for: total -0.09%, worst unit -0.12%: within 1%
+02:52 B SWc_1.3: lived 10 units, energy not accounted for: total -0.05%, worst unit -0.06%: within 1%
+03:36 B like_long_0.7: lived 10 units, energy not accounted for: total -0.05%, worst unit -0.06%: within 1%
+03:36 B like_long_1.3: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.08%: within 1%
+03:36 B like_fine_0.7: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.09%: within 1%
+03:36 B like_fine_1.3: lived 10 units, energy not accounted for: total -0.08%, worst unit -0.09%: within 1%
+04:25 B far_x_0.7: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.11%: within 1%
+04:25 B far_x_1.3: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.10%: within 1%
+04:29 B far_c_0.7: lived 10 units, energy not accounted for: total -0.07%, worst unit -0.11%: within 1%
+04:30 B far_c_1.3: lived 10 units, energy not accounted for: total -0.06%, worst unit -0.07%: within 1%
+DONE exit 0
