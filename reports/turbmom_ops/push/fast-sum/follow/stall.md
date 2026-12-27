@@ -1,6 +1,6 @@
 # Why did net A stall? A diagnosis on its kept states (Fitzwilliam, 2026-12-26, asked by Ada)
 
-## Answer (00:40 UTC, 27 December)
+## Answer (00:33 UTC, 27 December)
 **Net A stalled because the linear system of its rounds passes through zero on the way.** With the memory held, as the rounds hold it, the system is regular at state 15 (energy 0.229) and has two negative values from state 16 on (0.243) and four from state 20 on (0.249). Near each passage it is almost singular, and 30 inner steps don't solve it.
 **It is the waves (4, 0) and (4, 4), together with the streak (0, 4) they live on.** With these two waves held at state 23, the system solves in 10 steps, with no negative value, exactly as easily as at state 15.
 **What cancels** is a wave's own motion and loss against the change of that loss through its partners. The gain and the mean flow add under 2%.
