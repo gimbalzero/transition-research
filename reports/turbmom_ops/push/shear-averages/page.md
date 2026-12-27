@@ -80,6 +80,8 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 - Likely route, not isolated: the cap finds its direction by a numerical search, so waves with n3 = 0 lose their mirror symmetry by about 1e-13 (1e-20 without the cap), and the exchange cancels only if they keep it.
 - *Limits:* the long-double program is the same source translated, so it tests rounding, not the equations. Its inputs (frames, linear steps) stay double.
 
+**Ruling (second addendum, binds):** the miss stays recorded, the line stays 1e-12, the mirror solves that missed aren't used. Before any draw of start II, `run/all_waves.py` for both starts: the eight short-age solves on all waves must meet 1e-12 overall and age by age, and the candidate's Y at d = 1, S tau0 = 4 on all waves and with the mirror must agree to 1e-6 at 1 and 1.5 tau0. C8 of start II then uses the all-wave closures. My long-double check was made before I read the ruling.
+
 **Start I is complete**, read before start II's short-age closures were solved. Its outcome is kept apart, in `start_I.md`, while the exchange sum is being ruled on: a judge of that question should not open it or `logs/cells_I.log`.
 
 **A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. The folder was deleted (nothing had been saved) and the set was made after the push; the seed fixes the draws.

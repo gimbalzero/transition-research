@@ -30,11 +30,11 @@ def half(which,d,sh,la,i,st,w,full):                          # C6: change of Y 
 def upper(a,ca,b,cb): return np.percentile((a-b)[1:],97.5)+ca+cb
 if __name__=='__main__':
     import os; what=sys.argv[1]; which=sys.argv[2] if len(sys.argv)>2 else ''
-    if what=='early':                                       # C8
+    if what=='early':                                       # C8; start II with the closures on all waves (second addendum)
         st=sys.argv[4]
         for sh in [int(x) for x in sys.argv[3].split(',')]:
             Z=dr.load(which,1,sh,1,'0.125',st)[0].astype(float); w=(cl.box(NET[1]).mult[:,None]*W6).ravel(); Y={}; ch={}
-            for f in ('candidate','1c'): y,y0=(np.load(cl.name(which,1,sh,f,NET[1],J,1))['Y'][0] for J in (24,12)); Y[f]=y.ravel(); ch[f]=norm((y-y0).ravel(),w)/norm(y.ravel(),w)
+            for f in ('candidate','1c'): y,y0=(np.load(cl.name(which,1,sh,f,NET[1],J,1).replace('early_','earlyall_' if which=='II' else 'early_'))['Y'][0] for J in (24,12)); Y[f]=y.ravel(); ch[f]=norm((y-y0).ravel(),w)/norm(y.ravel(),w)
             o,_=boot(Z.reshape(len(Z),-1),Y,w)
             for f in Y: m,l,u=ends(o[f],0.); print('C8 start',which,'d 1 S tau0',sh,'age .125 tau0 pairs',len(Z),'%-10s'%f,'M',show((m,l,u)),'half width %.4f'%((u-l)/2),'closure change 12 to 24 ages %.4f'%ch[f],'| M <= .05 and half width <= .02:','yes' if m<=.05 and (u-l)/2<=.02 else 'NO',flush=True)
     if what=='settle':
