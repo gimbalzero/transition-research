@@ -1,0 +1,4 @@
+import numpy as np,glob,os
+W=os.path.dirname(os.path.abspath(__file__))
+for f in sorted(glob.glob(W+'/rs/missed/*.npz')):
+    g=f.replace('missed','saved'); a,b=np.load(f)['low'],np.load(g)['low']; print(os.path.basename(f)[:-4],'largest difference of the lowest value, any time: %.1e; of L: %.1e'%(abs(a-b).max(),abs(a.min()-b.min())))

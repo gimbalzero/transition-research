@@ -1,0 +1,30 @@
+import re
+src=open('t.py').read().split("n=1500")[0]; exec(src)
+from turbmom.cap_newton import certificate as cc
+print("two nearly empty averages whose full directions almost agree (as after a one-direction start), tilt between them up to 'tilt'")
+for name,er,es,tilt in (('R,S 1e-4, tilt .05',1e-4,1e-4,.05),('R,S 1e-6, tilt .05',1e-6,1e-6,.05),('R,S 1e-6 tilt .003',1e-6,1e-6,.003),('R,S 1e-10 tilt .05',1e-10,1e-10,.05),('R 1e-6, S 0 tilt .3',1e-6,0,.3),('R slightly negative -1e-6, S 1e-3',-1e-6,1e-3,.1)):
+    st={}; un={0:0,1:0}
+    for i in range(1200):
+        t=rg.uniform(0,np.pi); r=rot(t); R=r@np.diag([rg.uniform(.5,1.2),er*rg.uniform(.3,1.5)])@r.T; q=rot(t+tilt*rg.uniform(-1,1)); S=q@np.diag([rg.uniform(.5,1.2),es*rg.uniform(.3,1.5)])@q.T
+        c={'form.c':f3(A.cap2,S,R),'joined.c':f4(S,R),'judge':capM(S[None],R[None])[0],'mine':own(S,R)}
+        if i<300 and er>0:
+            for k,w in (('bench few',0),('bench tight',1)):
+                M,ok=bench(S,R,w); un[w]+=not ok
+                if ok: c[k]=M
+        w,v=np.linalg.eigh(R); R=(v*np.maximum(w,0))@v.T
+        for k,M in c.items():
+            Q=R-M@S@M; st.setdefault(k,[]).append((val(S,R,M) if er>0 else np.trace(S@M),-np.linalg.eigvalsh((Q+Q.T)/2)[0]/np.trace(R),np.abs(M-c['joined.c']).max()))
+    print(name)
+    for k,x in st.items():
+        x=np.array(x); m=len(x); b=np.array(st['joined.c'])[:m]; print('   %-12s cost over joined.c: %.1e to %.1e | bound broken worst %.1e, share >1e-6 %.3f | M off >.01: share %.3f, worst %.1e'%(k,(x[:,0]/b[:,0]-1).min(),(x[:,0]/b[:,0]-1).max(),x[:,1].max(),(x[:,1]>1e-6).mean(),(x[:,2]>.01).mean(),x[:,2].max()))
+    print('   uncertified few %d tight %d of 300'%(un[0],un[1]))
+# larger blocks through the bench: n=6..10, half the motions of R and S nearly empty
+H=lambda a:a.conj().T
+for er in (1e-2,1e-5,1e-7):
+    w=[0,0,0,0];bad=[0,0]
+    for i in range(60):
+        n=int(rg.integers(5,11)); X=rg.normal(size=(n,n))+1j*rg.normal(size=(n,n)); q,_=np.linalg.qr(X); e=np.where(np.arange(n)<n//2,1,er)*rg.uniform(.2,1,n); Y=np.linalg.qr(np.eye(n)+.1*(rg.normal(size=(n,n))+1j*rg.normal(size=(n,n))))[0]; S=(Y*(e*rg.uniform(.5,2,n)))@H(Y); r=e/e.max(); S=S/e.max(); S=(S+H(S))/2
+        M1,ok1,_=one((r,S,1e-6)); M2,ok2,_,V=newton(r,S,1e-13); M2=M2 if isinstance(M2,np.ndarray) else M2; bad[0]+=not ok1; bad[1]+=not ok2
+        for j,(M,ok) in enumerate(((M1,ok1),(M2,ok2))):
+            if ok: Q=np.diag(r)-M@S@M; w[2*j]=max(w[2*j],-np.linalg.eigvalsh((Q+H(Q))/2)[0]); w[2*j+1]=max(w[2*j+1],np.abs(Q@(np.eye(n)-M)).max())
+    print('blocks 5 to 10, weak motions %.0e: few: bound %.1e, Q(1-M) %.1e, uncertified %d | tight: %.1e, %.1e, %d of 60'%(er,w[0],w[1],bad[0],w[2],w[3],bad[1]))

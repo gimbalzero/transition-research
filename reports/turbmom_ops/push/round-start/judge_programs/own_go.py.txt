@@ -1,0 +1,10 @@
+import numpy as np,ctypes,sys,os,time
+H=os.path.dirname(os.path.abspath(__file__)); L=ctypes.CDLL(H+'/f.so'); D=ctypes.c_double; dp=lambda a:a.ctypes.data_as(ctypes.POINTER(D)); T0=1.496476
+def go(W,J,S,leak=1,cap=0,ev=2,T=2*T0,nu=.05,nth=2):
+    r=range(-W,W+1); n=np.array([(a,b,c) for a in r for b in r for c in r if (a,b,c)>(0,0,0)],float); nk=len(n)
+    k2=(n*n).sum(1); R0=(np.eye(3)-n[:,:,None]*n[:,None]/k2[:,None,None])*(k2<=3.01)[:,None,None]*3/52; R0=np.ascontiguousarray(R0)
+    low=np.zeros((J+1,nk)); d=np.zeros(1); no=np.zeros((nk,3)); t=time.time(); L.run(W,J,D(T/J),D(nu),D(S),dp(R0),leak,cap,ev,nth,dp(low),dp(d),dp(no)); assert abs(no-n).max()==0
+    i=np.unravel_index(low.argmin(),low.shape); b=(low<=-.001).any(1)
+    print('S %g W %d ages %d %s cap %d corr %d: L %+.4e at %.2f tau0 wave %s; first<=-.001 %s; exchange sum %.0e; %.0f s'%(S,W,J,'usual' if leak else 'NOTHING LEAKS',cap,ev,low[i],i[0]*T/J/T0,n[i[1]].astype(int).tolist(),'%.2f'%(b.argmax()*T/J/T0) if b.any() else 'none',d[0],time.time()-t),flush=True); return low
+if __name__=='__main__':
+    for a in sys.argv[1:]: go(*map(int,a.split(',')))

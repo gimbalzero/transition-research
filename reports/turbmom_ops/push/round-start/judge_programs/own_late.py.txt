@@ -1,0 +1,5 @@
+from go import *
+# nothing leaks, S 4: to 1.25 tau0 only, then finer ages to 2 tau0
+for J in (40,80): go(3,J,4,0,0,2,1.25*T0)
+l=go(3,100,4,0,0); print('lowest by quarter tau0:',[ '%.3f'%l[int(a*100/8):int((a+1)*100/8)+1].min() for a in range(8)])
+l=go(3,100,4,1,0); print('usual, lowest by quarter tau0:',[ '%.3f'%l[int(a*100/8):int((a+1)*100/8)+1].min() for a in range(8)])

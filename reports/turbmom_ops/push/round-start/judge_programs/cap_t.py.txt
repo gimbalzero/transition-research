@@ -1,0 +1,35 @@
+import numpy as np,ctypes,sys; sys.path.insert(0,'.')
+from turbmom.v2_bench_cap import one; from turbmom.cap_newton import cap as newton; from turbmom.cap_factor import cap_quick; from sigrun import capM
+D=ctypes.c_double; dp=lambda a:a.ctypes.data_as(ctypes.POINTER(D)); A=ctypes.CDLL('./form.so'); B=ctypes.CDLL('./joined.so'); B.tab(); O=ctypes.CDLL('../own/f.so')
+rg=np.random.default_rng(77); I=np.eye(2)
+def val(S,R,M):
+    try: return np.trace(S@M)+np.trace(R@np.linalg.inv(M))
+    except Exception: return np.inf
+def f3(F,S,R):
+    m=np.zeros(3); F(dp(np.array([S[0,0],S[0,1],S[1,1]])),dp(np.array([R[0,0],R[0,1],R[1,1]])),dp(m)); return np.array([[m[0],m[1]],[m[1],m[2]]])
+def f4(S,R):
+    m=np.array([1.,0,0,1]); B.cap2(dp(np.array([S[0,0],S[0,1],S[1,1]])),dp(np.array([R[0,0],R[0,1],R[1,1]])),dp(m)); return m.reshape(2,2)
+def own(S,R):
+    m=np.zeros(3); O.capm(dp(np.array([S[0,0],S[0,1],S[1,1]])),dp(np.array([R[0,0],R[0,1],R[1,1]])),dp(m),90); return np.array([[m[0],m[1]],[m[1],m[2]]])
+def bench(S,R,which):   # frame of R
+    e,v=np.linalg.eigh(R); e=np.maximum(e,1e-300); s=v.T@S@v; t=e.max()
+    if which==0: M,ok,_=one((e/t,(s/t+s.T/t)/2+0j,1e-6))
+    else: M,ok,_,_=newton(e/t,s/t+0j,max(1e-13,1e-13))
+    return (v@M@v.T).real,ok
+def rot(t): return np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])
+n=1500
+for name,er,es in (('ordinary',1,1),('R empty 1e-2',1e-2,1),('R 1e-4',1e-4,1),('R 1e-6',1e-6,1),('R 1e-6, S 1e-6',1e-6,1e-6),('R 1e-10',1e-10,1)):
+    st={k:[] for k in ('form.c','joined.c','judge','mine','bench few','bench tight')}; un={'bench few':0,'bench tight':0}
+    for i in range(n):
+        r=rot(rg.uniform(0,np.pi)); R=r@np.diag([rg.uniform(.3,1.5),er*rg.uniform(.3,1.5)])@r.T; q=rot(rg.uniform(0,np.pi)); S=q@np.diag([rg.uniform(.3,1.5),es*rg.uniform(.3,1.5)])@q.T
+        c={'form.c':f3(A.cap2,S,R),'joined.c':f4(S,R),'judge':capM(S[None],R[None])[0],'mine':own(S,R)}
+        if i<300:
+            for k,w in (('bench few',0),('bench tight',1)):
+                M,ok=bench(S,R,w); un[k]+=not ok
+                if ok: c[k]=M
+        best=min(val(S,R,c[k]) for k in ('joined.c','mine'))
+        for k,M in c.items():
+            Q=R-M@S@M; st[k].append((val(S,R,M)/best-1,-np.linalg.eigvalsh((Q+Q.T)/2)[0]/np.trace(R),np.abs(M-c['joined.c']).max()))
+    print(name)
+    for k,x in st.items():
+        x=np.array(x); print('   %-12s cost above least: worst %.1e, share over 1e-4: %.3f | bound R-MSM broken, worst %.1e, share over 1e-6: %.3f | M off, worst %.1e %s'%(k,x[:,0].max(),(x[:,0]>1e-4).mean(),x[:,1].max(),(x[:,1]>1e-6).mean(),x[:,2].max(),'uncertified %d of 300'%un[k] if k in un else ''))

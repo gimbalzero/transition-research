@@ -1,0 +1,1 @@
+S 4 W 5 J 128 cap 1: L -3.937e-07 at 1.94 wave [1, 0, 4]; steps below -1e-4: 0; caps 0.417

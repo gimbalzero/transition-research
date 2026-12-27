@@ -238,7 +238,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | at work |
 | **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | at work |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |
-| **Alfhild** | judge: audit of the round start in shear | neutral | | at work |
+| **Alfhild** | judge: audit of the round start in shear | neutral | | done |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |

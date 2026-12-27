@@ -1,0 +1,9 @@
+S 4 W 3 J 32 cap 1: L -1.050e-03 at 1.00 wave [1, 1, 0]; steps below -1e-4: 2; caps 0.454
+S 4 W 3 J 40 cap 1: L -5.427e-04 at 0.85 wave [1, 1, -1]; steps below -1e-4: 2; caps 0.449
+S 4 W 3 J 48 cap 1: L -1.281e-04 at 0.83 wave [1, 1, -1]; steps below -1e-4: 1; caps 0.443
+S 4 W 3 J 64 cap 1: L -1.399e-06 at 1.28 wave [2, 1, 2]; steps below -1e-4: 0; caps 0.435
+S 4 W 3 J 96 cap 1: L -6.135e-07 at 1.25 wave [2, 0, -2]; steps below -1e-4: 0; caps 0.426
+S 4 W 3 J 128 cap 1: L -3.239e-07 at 1.25 wave [2, 0, 2]; steps below -1e-4: 0; caps 0.424
+S 4 W 4 J 32 cap 1: L -1.132e-03 at 1.00 wave [1, 1, 0]; steps below -1e-4: 4; caps 0.426
+S 4 W 4 J 48 cap 1: L -1.664e-04 at 0.83 wave [1, 1, 1]; steps below -1e-4: 2; caps 0.434
+S 4 W 4 J 128 cap 1: L -1.853e-07 at 1.36 wave [2, 1, 3]; steps below -1e-4: 0; caps 0.411

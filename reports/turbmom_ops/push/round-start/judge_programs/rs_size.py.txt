@@ -1,0 +1,18 @@
+import sys,os,ctypes,subprocess,numpy as np; os.environ['RSBUILD']=os.path.dirname(os.path.abspath(__file__))+'/b'
+import joined; from joined import *; from start import start,NU
+T0=1.496476
+def go(S,W,J,cap,mirror,lib=None):
+    b=Box(W); b.mirror=bool(mirror)
+    if not mirror: b.setup()
+    if lib: joined.F=ctypes.CDLL(lib); ctypes.c_long.in_dll(joined.F,'NZ').value=0
+    b.run(start(b),shear(S),NU,2*T0,J,cap=cap,nth=2); l=b.low; i=np.unravel_index(l.argmin(),l.shape); ot=np.sort(l.min(0))[:3]
+    print('S %g W %d J %d cap %d: L %+.3e at %.2f wave %s; steps below -1e-4: %d; caps %.3f'%(S,W,J,cap,l[i],i[0]*2/J,b.kn[i[1]].astype(int).tolist(),(l.min(1)<-1e-4).sum(),(2*b.mult[:,None]*b.act).sum()/(np.arange(J+1).sum()*2*b.mult.sum())),flush=True); return b
+if sys.argv[1]=='sizes':
+    subprocess.check_call('gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC -w sized.c -o sized.so -lm',shell=True)
+    for S in (0,1,2,4):
+        b=go(float(S),int(sys.argv[2]),64,1,1,'./sized.so'); n=ctypes.c_long.in_dll(joined.F,'NZ').value; z=np.array((D*(4*n)).in_dll(joined.F,'ZZ')).reshape(-1,4); k=(z[:,2]//1000).astype(int); s=(z[:,2]%1000).astype(int); w=2*b.mult[k]; tot=2*b.mult.sum()*np.arange(65).sum(); R=np.trace(b.R,axis1=2,axis2=3); 
+        print('   share of all waves and pairs changed by more than 1e-6 %.3f, .001 %.3f, .01 %.3f, .1 %.3f, .5 %.3f; where it acts, median change of M %.2g; median cut of tr S %.2g'%(*((w*(z[:,0]>x)).sum()/tot for x in (1e-6,.001,.01,.1,.5)),np.median(z[:,0]),np.median(z[:,1])))
+        i=z[:,3].astype(int); e=b.mult[:,None]*R; # weight each pair by the wave's energy at the later time
+        p=(e[k,i]).clip(0); T=sum(j*e[:,j].clip(0).sum() for j in range(65)); print('   the same, each wave weighted by its energy at that moment: 1e-6 %.3f, .01 %.3f, .1 %.3f, .5 %.3f'%tuple((p*(z[:,0]>x)).sum()/T for x in (1e-6,.01,.1,.5)),flush=True)
+else:
+    for a in sys.argv[1:]: go(*[f(x) for f,x in zip((float,int,int,int,int),a.split(','))])

@@ -1,0 +1,7 @@
+import numpy as np,glob,os
+W=os.path.dirname(os.path.abspath(__file__))
+for d in ('saved','missed'):
+  for f in sorted(glob.glob(f'{W}/rs/{d}/S[124]*.npz')):
+    r=np.load(f);l=r['low'];i=l.argmin();w=r['wave'];b=l<=-.001
+    print(d,os.path.basename(f)[:-4],'L %.4e t/t0 %.2f wave %s drift %.0e first %s caps %.2f %.3f'%(l[i],r['t'][i]/1.496476,tuple(w[i].astype(int)),r['drift'],'%.2f'%(r['t'][b.argmax()]/1.496476) if b.any() else '-',r['cap_waves'],r['cap_pairs']), sorted(set(tuple(x.astype(int)) for x in w[b])), 'keys' if 0 else '')
+a=[np.load(f'{W}/rs/{d}/S4_W5_J32_dead_cap.npz') for d in('saved','missed')]; print(a[0].files); print(np.abs(a[0]['low']-a[1]['low']).max()); print(a[0]['low'])
