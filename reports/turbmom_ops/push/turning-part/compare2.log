@@ -1,0 +1,11 @@
+early  2.5-5   240 draws: value over exact at ages .024 .048 .072 .096: 1.13+-0.13 0.97+-0.07 0.91+-0.05 0.85+-0.04; at age 0: 0.948 +- 0.036; misfit 6.1 for 2; pass
+early  5-8     240 draws: value over exact at ages .024 .048 .072 .096: 1.20+-0.07 1.01+-0.04 0.91+-0.03 0.82+-0.02; at age 0: 0.912 +- 0.022; misfit 19.7 for 2; FAIL
+early  8-12.7  240 draws: value over exact at ages .024 .048 .072 .096: 1.09+-0.05 0.92+-0.02 0.80+-0.02 0.70+-0.02; at age 0: 0.865 +- 0.018; misfit 44.3 for 2; FAIL
+fine   2.5-5   largest change, step .012 -> .006: direction 3.4e-05 -> 5.3e-06, xy 1.0e-04 -> 1.1e-05, turning 1.3e-04 -> 2.0e-05
+fine   5-8     largest change, step .012 -> .006: direction 1.2e-04 -> 1.9e-05, xy 2.7e-04 -> 3.6e-05, turning 8.7e-05 -> 1.1e-05
+fine   8-12.7  largest change, step .012 -> .006: direction 3.7e-04 -> 4.9e-05, xy 6.8e-04 -> 1.1e-04, turning 6.7e-04 -> 1.2e-04
+fine    pass
+viscous 2.5-5   value over v sigma t^3/18 at lags 1 to 4: 1.16+-0.09 0.84+-0.05 0.68+-0.03 0.55+-0.03
+viscous 5-8     value over v sigma t^3/18 at lags 1 to 4: 0.92+-0.05 0.70+-0.03 0.54+-0.02 0.41+-0.02
+viscous 8-12.7  value over v sigma t^3/18 at lags 1 to 4: 0.93+-0.03 0.61+-0.02 0.41+-0.02 0.28+-0.01
+2 FAILED
