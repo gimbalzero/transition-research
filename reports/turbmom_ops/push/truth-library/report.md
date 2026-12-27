@@ -4,7 +4,7 @@
 1. The team has an exact simulation of a plane channel, checked, with a page on [how to use it](howto.md); 4 cores give a main box of 1885 x 942 wall units in about 3.4 minutes per time unit.
 2. Averages over 200 time units: the stress line holds within 0.14%, all budgets close within 0.3%, error bars are at most 1.3%. Against the published case 28 of 30 quantities lie inside 2%, none fails, two are undecided (rms v and -uv at y+ 5).
 3. **It is not converged by the plan's own mark:** the coarser box B differs from A by 6% (rms v), 3% (rms w) and 7% (-uv) at y+ 5. One is undecided (rms v at 15); 26 of 30 agree within 2%.
-4. So A may be used from y+ 30 up, with its label; everything below is open.
+4. So A may be used from y+ 30 up, with its label, "A: settled, not converged; near-wall values open (M3 fail, M4 undecided at y+ 5)"; everything below is open.
 5. The data can only show where an idea is wrong. They set, choose and support nothing.
 
 ## What was run
@@ -20,6 +20,10 @@
 | pass | pass | **fail** | undecided | pass | pass, A and B |
 
 At t 110 M6 had not passed, so both were extended once, as the plan says ([first table](data/marks_t110.txt)). The longer time changed no word but M6's and that of rms w at y+ 5 (undecided, now fail) and -uv at 15 (undecided, now pass).
+
+**Twice the time didn't mend M3.** The bars halved and the misses at y+ 5 stayed (rms v 6.3 to 5.9%, -uv 7.3 to 6.9%), and rms w joined them. So what is left there is the net, not chance.
+*What a mend would cost:* a run with 1.5 times the waves each way (0..95, +-95, degree 128) takes 1.1 s a step and about 1100 steps per unit time, by the grid speed limit: some 20 minutes per unit, about three days on 4 cores for 200 units.
+Even that might not pass at y+ 5: the joint bar of -uv would be about 1.9%, so the two runs would have to agree almost exactly, or both run longer. The same test in a small box is cheaper but blunt: D's bars on rms v there are near 3% after 300 units.
 
 ## Is the grid fine enough, is the box long enough? ([table](data/reach_t210.txt))
 - **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 168 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so B is poor there, which probably makes up part of the M3 failure, perhaps most of it. How large A's own error is, isn't known.

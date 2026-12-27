@@ -7,7 +7,7 @@ These data never set, start, bound or adjust a number, never pick or rank rival 
 after a comparison is a new idea, says that it has seen these data, and can't use them as a test again. Data put into an equation in place of something it should predict are a diagnosis: labelled so, and no part of the rule.
 **No team uses a production run before [status.md](status.md) says so.** The program itself is free to use.
 **Box A may be used since 26 December, 14:50 UTC** (`data/A_*.npz`, since 27 December t 10 to 210, marks in `data/marks_t210.txt`; the first files, t 10 to 110, are in commit 00cc7fa), on these terms (Ada, after the averages were seen):
-- Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)". With the files to t 210 "not settled" falls away (M6 passes); the rest stays.
+- Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)". **For the files to t 210:** "A: settled, not converged; near-wall values open (M3 fail, M4 undecided at y+ 5)". Answers already given keep the old label.
 - Comparisons count only from y+ 30 up. Below that a comparison is "open" and gives no answer either way.
 - A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For budgets, spectra and pairs take it from `data/B_*.npz`, waves both runs have; **B's files are there for this difference only.**
 - After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B and E: not yet.
