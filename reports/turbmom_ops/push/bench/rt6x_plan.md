@@ -33,7 +33,7 @@ A copy of RT6's state goes on: same program, step 0.02, border 1e-6, birth rule;
 
 ## What the judge and the coordinator must settle
 1. **Does RT6x need the closed figures?** It drops nothing, so P has nothing to measure for its own word: section 4a's first point asks P only of RT1 and RT4x. But the same section now ends "nothing is said of form 1c itself" until the owner has answered. I don't read my way round that: it needs a ruling, and the owner's answer counts first.
-2. **The birth rule.** If RT1w "depends on the birth rule", 42 hours with the bench's rule are badly spent, and the run nearer to form 1c would start again from t = 0: about 60 hours. RT1w is due about 03:00 UTC, an hour after RT6. **I advise to wait for it before a launch.**
+2. **The birth rule.** If RT1w "depends on the birth rule", 42 hours with the bench's rule are badly spent, and the run nearer to form 1c would start again from t = 0: about 60 hours. RT1w is due about 03:00 UTC, an hour after RT6. **I advise to wait for it before a launch.** *(27 December, 03:01 UTC: RT1w gives the same word, within 0.06% of RT1, with the memory cut at 1.5. So this reason against going on from RT6's state falls away; the half step, RT2x, is still open.)*
 3. **May a run go past the push's clock?**
 
 **My advice:** worth it only if "form 1c with its whole memory lives" is needed for a decision. It would say nothing on why the energy is 26 to 30% too high, which is the larger open question.

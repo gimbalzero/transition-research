@@ -64,4 +64,14 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 
 **Outcome by the table:** the sentence on RT1 now says "a finer border was tested to t = 20, with the memory cut at 1.5 only" (last words: Hartwig, 27 December). Budget missed by at most 0.03% in any unit; no negative averages after t = 1, where RT1 had at most -1.9e-8 of the largest: those were the border's. **It says nothing on step, births or window,** and the word hangs on the end time as RT1's does. [Numbers](run_logs/late_compare.log).
 
-**RT1w, RT2x:** running, not read.
+**RT1w, births whole, to t = 20** (400d633 on `claude/push-rt1`; ended about 03:00 UTC on 27 December, one launch, no restart; read 03:01). Row guard clear. **Word: "lives for 20 units"; RT1's, beside it as condition 6 asks: "lives for 20 units".**
+| Against RT1 | Energy | Largest <uv> | Line |
+|---|---|---|---|
+| any time, t = 1 to 10 | 0.06% | 0.04% | within 5% |
+| any time, t = 10 to 20 | 0.04% | 0.04% | within 5% |
+| slopes, t = 10 to 20, a unit | +0.0017 (RT1 +0.0016) | +0.0019 (+0.0019) | within 0.01 |
+
+**Outcome by condition 6:** "births whole gives the same word to t = 20", with the memory cut at 1.5 only. Budget missed by at most 0.03% in any unit. **No average goes below zero at any step** (lowest -2e-17, rounding), where RT1 had -4e-4 in the first steps: as in the small cases of [births.md](births.md), the negative averages came from the bench's rule for births.
+**RT5x and RT1w aren't two independent checks.** They move RT1 by nearly the same amount, and differ from each other by at most 0.02% from t = 1: both reduce what the border takes from a birth. RT1w itself has no half step, finer border or longer window. **It says nothing on step or window.**
+
+**RT2x:** running, not read.
