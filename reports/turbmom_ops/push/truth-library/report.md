@@ -1,29 +1,31 @@
-# A plane channel held in full, Re_tau 150 (Bertrand) - DRAFT until A and B are extended
+# A plane channel held in full, Re_tau 150 (Bertrand) - box E still to be read
 
 **Answer in five lines.**
 1. The team has an exact simulation of a plane channel, checked, with a page on [how to use it](howto.md); 4 cores give a main box of 1885 x 942 wall units in about 3.4 minutes per time unit.
-2. Averages of t 10 to 110: the stress line holds within 0.28% and all budgets close within 0.33%. Against the published case 28 of 30 quantities lie inside 2%, none fails, two are undecided (rms v and -uv at y+ 5).
-3. **It is not converged by the plan's own mark:** the coarser box B misses A by 6% (rms v) and 7% (-uv) at y+ 5. The other 25 of 30 agree within 2%, three are undecided.
+2. Averages over 200 time units: the stress line holds within 0.14%, all budgets close within 0.3%, error bars are at most 1.3%. Against the published case 28 of 30 quantities lie inside 2%, none fails, two are undecided (rms v and -uv at y+ 5).
+3. **It is not converged by the plan's own mark:** the coarser box B differs from A by 6% (rms v), 3% (rms w) and 7% (-uv) at y+ 5. One is undecided (rms v at 15); 26 of 30 agree within 2%.
 4. So A may be used from y+ 30 up, with its label; everything below is open.
 5. The data can only show where an idea is wrong. They set, choose and support nothing.
 
 ## What was run
 | Run | Box (h) | State |
 |---|---|---|
-| A main, B coarser | 4 pi x 2 pi | t 110 done and read; being extended to 210 |
+| A main, B coarser | 4 pi x 2 pi | done, t 10 to 210 |
 | C half box, D quarter box | 2 pi x pi, pi x pi/2 | both done; released, each only against itself |
 | E larger | 8 pi x 4 pi | with Marisol; not read |
 
-## Marks, t 10 to 110 ([table](data/marks_t110.txt), PROVISIONAL)
+## Marks, t 10 to 210 ([table](data/marks_t210.txt), PROVISIONAL)
 | M1 stress line | M2 budgets | M3 two resolutions | M4 published | M5 its budgets | M6 error bars |
 |---|---|---|---|---|---|
-| pass | pass | **fail** | undecided | pass | not settled (-uv at 5: 2.6%) |
+| pass | pass | **fail** | undecided | pass | pass, A and B |
 
-## Is the grid fine enough, is the box long enough? ([table](data/reach_t110.txt))
-- **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 172 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so B is poor there, which probably makes up part of the M3 failure, perhaps most of it. How large A's own error is, isn't known.
+At t 110 M6 had not passed, so both were extended once, as the plan says ([first table](data/marks_t110.txt)). The longer time changed no word but M6's and that of rms w at y+ 5 (undecided, now fail) and -uv at 15 (undecided, now pass).
+
+## Is the grid fine enough, is the box long enough? ([table](data/reach_t210.txt))
+- **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. A: 168 at the least. B: 20, for v across the stream next to the wall. This is where B misses A, so B is poor there, which probably makes up part of the M3 failure, perhaps most of it. How large A's own error is, isn't known.
 - **Box.** Two-point averages at half of A's box are at most 4% of their value at no distance, for u along the stream, and mostly below 3%. A small part of the longest motions is held back.
 
-## How far are the small boxes from A? That is their result ([table](data/boxes_CD_t110.txt))
+## How far are the small boxes from A? That is their result ([table](data/boxes_CD.txt))
 | | bulk speed | U, largest | rms v and w at y+ 5 | rms u at y+ 150 | u at half the box length, y+ 5 |
 |---|---|---|---|---|---|
 | C, half box | +0.5% | 1.4% | -9%, -7% | +5% | 24% left |

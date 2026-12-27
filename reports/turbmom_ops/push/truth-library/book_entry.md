@@ -1,4 +1,4 @@
-## 12-26, a plane channel held in full (Bertrand) - DRAFT until A and B are extended
+## 12-26, a plane channel held in full (Bertrand)
 
 **Question.** No idea of ours was ever compared with a wall flow known in full. Can we have one, the same day, on 4 cores?
 
@@ -10,7 +10,7 @@
 
 A replaceable u x omega with a weight for each class of trios keeps the energy exactly, if the weight doesn't depend on the order of the three.
 
-**Outcome.** `TESTED`, marks computed by a judged script, result not judged (`push/truth-library/report.md`). Stress line 0.28%, budgets 0.33%; 28 of 30 quantities within 2% of a published case, two undecided at y+ 5. Two resolutions disagree by 6 to 7% at y+ 5: **not converged** by our own line. Usable from y+ 30 up.
+**Outcome.** `TESTED`, marks computed by a judged script, result not judged (`push/truth-library/report.md`). 200 time units: stress line 0.14%, budgets 0.3%; 28 of 30 quantities within 2% of a published case, two undecided at y+ 5. Two resolutions disagree by 3 to 7% at y+ 5: **not converged** by our own line. Usable from y+ 30 up.
 
 **Broke on.** The plan, three times. The coarse grid was too coarse next to the wall: v's spectrum falls only 20 times there. The finer run was too short to answer. The cost was off by almost two.
 
