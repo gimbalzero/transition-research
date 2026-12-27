@@ -1,0 +1,92 @@
+The warning below: one block of B's SWx_0.7 has U' < 0 at y+ 88 and 100; r = 0 was checked in side_checks.log.
+
+== Grid A ==
+  largest imbalance of a marked run: 0.0088 (limit 0.03)
+  correlation of neighbouring blocks r = 0.03 (no word above 0.7)
+  S: rms 0.680, error 0.029 (needs above 0.1 and 5 times its error): fine
+  class              strength X              shape Q               total R               word on this grid
+  SS                 +0.113 [+0.027,+0.199]  +0.289 [+0.210,+0.364]  +0.308 [+0.240,+0.379]  shapes
+  SWx                +0.755 [+0.642,+0.873]  +0.199 [+0.000,+0.337]  +0.783 [+0.675,+0.902]  can't tell
+  SWc                -0.628 [-0.722,-0.530]  +0.000 [+0.000,+0.183]  +0.630 [+0.531,+0.729]  can't tell
+  like_long          +0.533 [+0.438,+0.626]  +0.135 [+0.000,+0.267]  +0.550 [+0.451,+0.644]  can't tell
+  like_fine          +0.000 [-0.085,+0.082]  +0.000 [+0.000,+0.126]  +0.000 [+0.000,+0.120]  small here
+  far_x              +0.062 [-0.041,+0.171]  +0.061 [+0.000,+0.153]  +0.067 [+0.000,+0.195]  can't tell
+  far_c              +0.016 [-0.056,+0.092]  +0.026 [+0.000,+0.117]  +0.000 [+0.000,+0.119]  small here
+  sum - all          -0.148 [-0.388,+0.087]  +0.000 [+0.000,+0.392]  +0.000 [+0.000,+0.420]  
+  d ln U'/d ln weight at y+      5      8     14     22     37     61    100
+  all                        -0.12  -0.27  -0.34  +0.01  +0.73  +1.22  +0.99
+  SS                         -0.01  +0.00  +0.09  +0.32  +0.39  +0.12  -0.12
+  SWx                        -0.07  -0.20  -0.37  -0.31  +0.42  +0.96  +0.85
+  SWc                        +0.03  +0.11  +0.23  +0.11  -0.46  -0.80  -0.63
+  like_long                  -0.05  -0.16  -0.27  -0.18  +0.25  +0.64  +0.67
+  like_fine                  +0.00  +0.00  -0.00  -0.01  -0.02  -0.04  +0.13
+  far_x                      -0.01  -0.02  -0.01  +0.00  -0.03  +0.04  +0.23
+  far_c                      -0.01  -0.03  -0.06  -0.08  -0.03  +0.03  -0.00
+
+== Grid B ==
+  largest imbalance of a marked run: 0.0078 (limit 0.03)
+/home/user/transition-research/reports/turbmom_ops/push/switch-off/read_switch.py:23: RuntimeWarning: invalid value encountered in log
+  for q in L: d = np.log(q); d = d - d.mean(0); a += (d[1:] * d[:-1]).sum(); b += (d * d).sum()
+  correlation of neighbouring blocks r = 0.00 (no word above 0.7)
+  S: rms 0.679, error 0.035 (needs above 0.1 and 5 times its error): fine
+  class              strength X              shape Q               total R               word on this grid
+  SS                 -0.028 [-0.122,+0.072]  +0.275 [+0.196,+0.354]  +0.272 [+0.188,+0.354]  shapes
+  SWx                +0.789 [+0.652,+0.934]  +0.309 [+0.000,+0.541]  +0.852 [+0.694,+1.028]  can't tell
+  SWc                -0.608 [-0.754,-0.480]  +0.000 [+0.000,+0.133]  +0.604 [+0.476,+0.758]  strength only
+  like_long          +0.434 [+0.346,+0.518]  +0.141 [+0.000,+0.253]  +0.458 [+0.366,+0.550]  can't tell
+  like_fine          -0.009 [-0.083,+0.067]  +0.000 [+0.000,+0.079]  +0.000 [+0.000,+0.080]  small here
+  far_x              -0.055 [-0.144,+0.038]  +0.000 [+0.000,+0.132]  +0.027 [+0.000,+0.157]  can't tell
+  far_c              +0.105 [+0.041,+0.169]  +0.096 [+0.000,+0.167]  +0.139 [+0.060,+0.205]  can't tell
+  sum - all          -0.372 [-0.627,-0.133]  +0.101 [+0.000,+0.465]  +0.356 [+0.000,+0.634]  
+  d ln U'/d ln weight at y+      5      8     14     22     37     61    100
+  all                        -0.10  -0.25  -0.36  -0.09  +0.71  +1.23  +1.02
+  SS                         +0.01  +0.03  +0.12  +0.30  +0.27  -0.02  -0.26
+  SWx                        -0.06  -0.18  -0.35  -0.31  +0.22  +0.89  +1.30
+  SWc                        +0.03  +0.11  +0.23  +0.10  -0.47  -0.69  -0.66
+  like_long                  -0.05  -0.13  -0.23  -0.17  +0.14  +0.50  +0.58
+  like_fine                  +0.01  +0.02  +0.02  +0.00  -0.00  -0.01  -0.03
+  far_x                      -0.00  +0.01  +0.03  +0.03  -0.04  -0.13  +0.13
+  far_c                      -0.01  -0.05  -0.10  -0.09  +0.11  +0.17  -0.07
+
+base A: row guard with its bulk number: True
+row guard, switch-off base: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard
+base A: U_b+ 15.075, friction 2/U_b+^2 0.00880, U+ at y+ 5 10 20 30 60 100: 4.81 8.56 12.49 14.01 15.72 16.93
+
+base B: row guard with its bulk number: True
+row guard, switch-off base: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard
+base B: U_b+ 15.269, friction 2/U_b+^2 0.00858, U+ at y+ 5 10 20 30 60 100: 4.81 8.61 12.62 14.23 15.99 17.14
+
+== Both grids ==
+base U+ differs by at most 1.76% (limit 2%): fine
+  SS         A: shapes         B: shapes         -> shapes;  more shape than: ['SWc', 'like_fine', 'far_x', 'far_c']
+  SWx        A: can't tell     B: can't tell     -> can't tell;  more shape than: none for sure
+  SWc        A: can't tell     B: strength only  -> can't tell;  more shape than: none for sure
+  like_long  A: can't tell     B: can't tell     -> can't tell;  more shape than: none for sure
+  like_fine  A: small here     B: small here     -> small here;  more shape than: none for sure
+  far_x      A: can't tell     B: can't tell     -> can't tell;  more shape than: none for sure
+  far_c      A: small here     B: can't tell     -> can't tell;  more shape than: none for sure
+  responses not additive on: neither grid by the plan's line
+
+== Controls on grid A (S from the short box) ==
+  class              strength X              shape Q               total R               word on this grid
+  edges_like_long    +0.346 [+0.269,+0.420]  +0.141 [+0.000,+0.242]  +0.376 [+0.295,+0.464]  can't tell
+  edges_far_x        +0.086 [-0.012,+0.178]  +0.037 [+0.000,+0.129]  +0.083 [+0.000,+0.199]  can't tell
+  long_SS            -0.007 [-0.063,+0.048]  +0.047 [+0.000,+0.082]  +0.037 [+0.000,+0.082]  small here
+  long_SWx           +0.608 [+0.516,+0.695]  +0.234 [+0.000,+0.381]  +0.654 [+0.550,+0.765]  can't tell
+  edges_like_long: can't tell; class on A: can't tell
+  edges_far_x: can't tell; class on A: can't tell
+  long_SS: small here; class on A: shapes  -> CHANGES: say 'for this box'
+  long_SWx: can't tell; class on A: can't tell
+  not run or not finished: []
+
+== Weight 0 and removals on grid A: ln(U' / U' of base); not a true flow; no word ==
+  y+                      5      8     14     22     37     61    100
+  SS_0                -0.01  -0.04  -0.14  -0.28  -0.09  +0.12  +0.10  bulk speed 0.94 of base
+  SWc_0               -0.02  -0.08  -0.12  +0.05  +0.38  +0.47  +0.36  bulk speed 1.04 of base
+  cut_fine            -0.03  -0.07  -0.12  -0.05  +0.12  +0.12  +0.10  bulk speed 0.97 of base
+  far_both_0          +0.00  +0.00  +0.00  +0.02  +0.02  -0.05  -0.02  bulk speed 1.00 of base
+  far_c_0             +0.00  +0.01  +0.01  +0.02  +0.06  +0.13  +0.12  bulk speed 1.02 of base
+  far_x_0             +0.00  -0.01  -0.02  +0.00  +0.09  +0.09  +0.05  bulk speed 1.01 of base
+  like_fine_0         -0.00  -0.01  -0.02  -0.00  +0.03  +0.05  -0.00  bulk speed 1.00 of base
+  like_long_0         +0.00  +0.01  +0.02  +0.02  -0.03  -0.32  -0.54  bulk speed 0.98 of base
+  noWWW_0             -0.00  +0.00  +0.02  +0.03  -0.04  -0.37  -0.61  bulk speed 0.98 of base

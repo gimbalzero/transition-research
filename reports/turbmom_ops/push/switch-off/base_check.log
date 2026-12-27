@@ -6,3 +6,7 @@ ours, grid A, U+          14.01   14.46   14.80   15.07   15.31   15.53   15.72
 difference, %            +0.16   -0.18   -0.56   -0.87   -1.12   -1.31   -1.46
 its 95% half-width, %     1.17    1.14    1.08    1.03    0.98    0.95    0.94
 grid A: largest difference 1.46% (expected within 3%): as expected
+ours, grid B, U+          14.23   14.69   15.05   15.34   15.59   15.80   15.99
+difference, %            +1.67   +1.42   +1.15   +0.89   +0.65   +0.43   +0.24
+its 95% half-width, %     0.83    0.91    0.98    1.03    1.07    1.09    1.11
+grid B: largest difference 1.67% (expected within 3%): as expected
