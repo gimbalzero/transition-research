@@ -4,7 +4,7 @@
 
 ## 1. The question, and what is wrong with it
 Does the shear turn a swirl's answer, beyond what linear motion does? Form 1c, "size" and "label" say no at every age. Ottilia's paper says yes, positive, with an exact start.
-**Disagreement.** If her order S t³ is right, then "not zero" at early ages is already known on paper, and finding it is no news about 1c. What the box adds is (a) whether that start is met in developed turbulence, and (b) sign and size at the ages that carry the area, which no paper gives. If her order S t³ falls, (a) loses its meaning and (b) stands by itself.
+**Disagreement.** Her order S t³ from a round start is upheld by the judge (Radomir, as told by the coordinator). So "not zero" at early ages is already known on paper, and finding it is no news about 1c. What the box adds is (a) whether that start is met in developed turbulence, and (b) sign and size at the ages that carry the area, which no paper gives. Should that ruling ever fall, (a) loses its meaning and (b) stands by itself.
 
 ## 2. The reading
 A round random nudge is given when the shear starts, U_a = S x_b, and is read along nudged paths. D is the answer, d the nudge, both by label.
@@ -23,9 +23,9 @@ The box's own spectra at birth, the clocks of the judged reading, S = 0.5 (`riva
 RIVALTABLE
 
 - **1c, size, label** come from the judged programs' files, not from Ottilia's table. What they give isn't quite zero because S is finite.
-- **"Fresh" needs a correction.** As coded in `sheory.fresh` it gives zero. But that answer sticks out along its own moved wave, which no flow without divergence can do. Kept perpendicular, the same words give the negative number (`check_fresh.log`). So the paper's sign is right, and the judged file isn't "fresh" for this reading. In xy the slip is 0.002, away from 1c; no judged word changes.
+- **"Fresh" needs a correction.** As coded in `sheory.fresh` it gives zero. But that answer sticks out along its own moved wave, which no flow without divergence can do. Kept perpendicular, the same words give the negative number (`check_fresh.log`). So "fresh" as the box defines it gives zero (the judge says the same) and joins the three zero ways. The perpendicular version is a rival of its own, called fresh-p here. In xy the slip is 0.002, away from 1c; no judged word changes.
 - **Core 2** (the shear's pressure at scattered waves), forms 2a and 2c. For this reading they need only the judged unsheared rate: turning = g int X / 3 with X = int h0; 2c has 1 - exp(-2X) for 2X. 2c's shape is a choice. Core 1 gives zero.
-- **The exact start:** (y - x) / trace at birth = sigma t³ / 18, with sigma from the spectrum before the shear.
+- **The exact start:** (y - x) / trace at birth = sigma t³ / 18, with sigma from the spectrum before the shear. It is tiny: 4e-5 to 9e-5 at the first lag. Linear motion alone leaves about -0.038 S² t³ in the same half difference (the judge's number), at S = 0.5 some 2% of the start, far inside the line below.
 
 ## 4. Lines, fixed now
 Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, then moved outward by the largest mean change among my paired checks. That is the judged reading's way.
@@ -39,15 +39,15 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 
 - **Main line, one only:** all three sizes in both sets say the same word. Otherwise the main word is "undecided" and the six are printed one by one. The three sizes share their windows, so this is two independent sets, not six tests.
 - **Start line, a check on the measurement.** The sum over lags 1 and 2 (ages 0.048 and 0.096) over the trace at birth, against v sigma t³/18 (v = viscous fading). *Missed:* off by more than 3 standard errors plus half the known value. Half, because averages of three swirls at birth enter at S t⁴ and I can't bound them well. *Met:* not missed, and above 3 standard errors. *Else:* not resolved.
-- **A missed start accuses the measurement, not a theory:** that size gets "no word". It can accuse the paper only if the judge doesn't uphold order S t³; then the start line is dropped before the reading and the words stand alone.
+- **A missed start accuses the measurement, not a theory:** that size gets "no word". It could accuse the paper only if the ruling on order S t³ fell; then the start line is dropped before the reading and the words stand alone.
 - "Hangs on it" is printed if taking out the nudge's part turns positive into negative or back.
 
 ## 5. What a word would and wouldn't mean
 | Main word | Says | Doesn't say |
 |---|---|---|
-| positive | in this box the answer is turned the way the flow turns; 1c without cap, size and label are incomplete for a single swirl's answer at first order; fresh has the wrong sign | that core 2 is right or the cause; that 1c's transfer or stress is wrong, or by how much; which of 2a and 2c |
-| negative | the same three are incomplete; core 2 is refuted as the leading part at these ages | that fresh is right |
-| small | no turning as large as half of what any rival with one asks; core 2 and fresh fail in size here | that it is zero, or that 1c is right |
+| positive | in this box the answer is turned the way the flow turns; 1c without cap, size and label are incomplete for a single swirl's answer at first order; fresh-p has the wrong sign | that core 2 is right or the cause; that 1c's transfer or stress is wrong, or by how much; which of 2a and 2c |
+| negative | the same three are incomplete; core 2 is refuted as the leading part at these ages | that fresh-p is right |
+| small | no turning as large as half of what any rival with one asks; core 2 and fresh-p fail in size here | that it is zero, or that 1c is right |
 | undecided | the six words, one by one | any joint reading |
 
 The sizes of 2a and 2c are printed beside c without a word. For all outcomes: round flow at birth, S = 0.5, ages to 0.48, two low speeds, one box. Nothing on trios, stress, lasting shear or walls.
