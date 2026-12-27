@@ -1,0 +1,33 @@
+"""Ludgera. First ring correction, closed form, exponential memories (rate m, energy E)."""
+import numpy as np, itertools
+def D(A,E,m):   # leading third average of one trio: A[3],E[3],m[3]
+    return (A[0]*E[1]*E[2]+A[1]*E[0]*E[2]+A[2]*E[0]*E[1])/(m[0]+m[1]+m[2])
+def ringT(Aa,Ab,Ac,E,m):
+    """<abc> at c^3 through three trios. Aa=(a,x,y) Ab=(b,x,z) Ac=(c,y,z) couplings by leg; E,m dicts over a,b,c,x,y,z"""
+    s=lambda *q:sum(m[i] for i in q)
+    dA=D(Aa,[E[i] for i in 'axy'],[m[i] for i in 'axy']); dB=D(Ab,[E[i] for i in 'bxz'],[m[i] for i in 'bxz']); dC=D(Ac,[E[i] for i in 'cyz'],[m[i] for i in 'cyz'])
+    # <x y b c>: through Ab (x or b replaced) then Ac left, or through Ac (y or c) then Ab left
+    Qa=((Ab[1]*E['b']+Ab[0]*E['x'])*dC+(Ac[1]*E['c']+Ac[0]*E['y'])*dB)/s(*'xybc')
+    Qb=((Aa[1]*E['a']+Aa[0]*E['x'])*dC+(Ac[2]*E['c']+Ac[0]*E['z'])*dA)/s(*'xzac')
+    Qc=((Aa[2]*E['a']+Aa[0]*E['y'])*dB+(Ab[2]*E['b']+Ab[0]*E['z'])*dA)/s(*'yzab')
+    return (Aa[0]*Qa+Ab[0]*Qb+Ac[0]*Qc)/s(*'abc')
+def tris(TR):
+    of={}
+    for t,T in enumerate(TR):
+        for a in T: of.setdefault(a,[]).append(t)
+    o=[]
+    for q,(a,b,c) in enumerate(TR):
+        for PA in of[a]:
+            for x,y in itertools.permutations([w for w in TR[PA] if w!=a]):
+                for PB in of[b]:
+                    if x in TR[PB] and x!=b:
+                        z=[w for w in TR[PB] if w not in(b,x)][0]
+                        for PC in of[c]:
+                            if set(TR[PC])=={c,y,z}: o.append((q,PA,PB,PC,x,y,z))
+    return o
+def ringnet(TR,A,m,E):
+    out=np.zeros(len(TR))
+    for q,PA,PB,PC,x,y,z in tris(TR):
+        a,b,c=TR[q]; L=dict(a=a,b=b,c=c,x=x,y=y,z=z); g=lambda P,l:[A[P][TR[P].index(i)] for i in l]
+        out[q]+=ringT(g(PA,(a,x,y)),g(PB,(b,x,z)),g(PC,(c,y,z)),{k:E[v] for k,v in L.items()},{k:m[v] for k,v in L.items()})
+    return out

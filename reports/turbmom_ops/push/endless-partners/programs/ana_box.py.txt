@@ -1,0 +1,22 @@
+import json,numpy as np
+D={(d['net'],d['L'],d['s'],d['half']):d for d in map(json.loads,open('boxes.jsonl'))};PR=json.load(open('pred.json')) if 0 else {}
+def wm(v,e): w=1/np.array(e)**2;return (w*v).sum()/w.sum(),w.sum()**-.5
+def fit(N,y,e):
+    X=np.stack([np.ones(len(N)),1/np.array(N)],1)/np.array(e)[:,None];C=np.linalg.inv(X.T@X);p=C@X.T@(np.array(y)/e);return p,np.sqrt(np.diag(C)),(((X@p-np.array(y)/e))**2).sum()
+for net in 'AB':
+    for s in (.5,.7,.85,.9):
+        R=[D[k] for k in sorted(D) if k[0]==net and k[2]==s and not k[3]]
+        if not R: continue
+        print('net',net,'share',s)
+        for Q in ('Q1','Q2'):
+            T=[]
+            for d in R:
+                g=d['runs'][0];sc=d['runs'][1:];se='se'+Q[1];v=np.array([r[Q] for r in sc]);m=v.mean();sp=max(v.std(ddof=1),np.sqrt(np.mean([r[se]**2 for r in sc])))/len(v)**.5
+                T.append((d['L'],d['N'],g[Q],g[se],m,sp,g[Q]-m,np.hypot(g[se],sp)))
+                print('  %s L %.1f N %3.0f  true signs %+.4f(%.4f) scrambled %+.4f(%.4f)  D %+.4f(%.4f)  ok %s'%(Q,*T[-1],all(r['ok'] for r in d['runs'])))
+            T=np.array(T);b=T[T[:,0]>=2]
+            if len(b): print('   staying part, mean of L>=2: %+.4f(%.4f) from %d sizes'%(*wm(b[:,6],b[:,7]),len(b)))
+            if len(T)>2:
+                for nm,i in (('D',6),('true signs',2),('scrambled',4)): p,e,x=fit(T[:,1],T[:,i],T[:,i+1]);print('   fit %-10s constant %+.4f(%.4f) slope %+.2f(%.2f) chi2 %.1f/%d'%(nm,p[0],e[0],p[1],e[1],x,len(T)-2))
+for k in D:
+    if k[3]: a=D[k]['runs'][0];b=D[(k[0],k[1],k[2],False)]['runs'][0];print('half step',k[:3],*['%s %+.4f(%.4f) vs %+.4f(%.4f)'%(q,a[q],a['se'+q[1]],b[q],b['se'+q[1]]) for q in ('Q1','Q2')])

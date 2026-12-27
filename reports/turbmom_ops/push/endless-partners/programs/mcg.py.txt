@@ -1,0 +1,38 @@
+"""Ludgera. Random sampling of ring shapes. usage: mcg.py case nbatch size seed ; prints and stores batch means"""
+import sys,json,time; from fluid import *
+def nrm(v): return np.sqrt((v*v).sum(-1))
+def shell(r,N,k1,k2):
+    u=r.uniform(size=N);k=(k1**3+u*(k2**3-k1**3))**(1/3);h=r.normal(size=(N,3));return h/nrm(h)[:,None]*k[:,None]
+def ev(K,Ef,mf): k={i:nrm(K[i]) for i in K};return k,{i:Ef(k[i]) for i in K},{i:mf(k[i]) for i in K}
+RB=np.array([1,1.5,2,3,4,8,16,32,64])
+def band(r,N,k1,k2,kc,Ef,mf):
+    """per-volume integrals at c=1: [hand-down pair, ring; mean loss/rate pair, ring; hand-down ring split by ratio of longest to shortest wave]"""
+    V=4*np.pi/3*(k2**3-k1**3); ka,kb=shell(r,2*N,k1,k2),shell(r,2*N,k1,k2);kc_=nrm(ka+kb);w=(kc_>k1)&(kc_<k2);frac=w.mean();ka,kb=ka[w],kb[w];n=len(ka);kz=shell(r,n,k1,k2)
+    K=shape(ka,kb,kz);k,E,m=ev(K,Ef,mf);A0,Aa,Ab,Ac=couplings(K);T2=give(A0,Tpair(A0,(E['a'],E['b'],E['c']),(m['a'],m['b'],m['c'])))
+    W=[k[i]>kc for i in 'abc'];H2=sum(g*q for g,q in zip(T2,W))/6;L2=Lpair(A0,E,m)/4/m['c']
+    ok=(k['x']>k1)&(k['x']<k2)&(k['y']>k1)&(k['y']<k2);H4=np.zeros(n);L4=np.zeros(n); s=lambda D:{i:v[ok] for i,v in D.items()};t=lambda A:[v[ok] for v in A]
+    a0,aa,ab,ac=t(A0),t(Aa),t(Ab),t(Ac);T=give(a0,Tring(aa,ab,ac,s(E),s(m)));H4[ok]=sum(g*q[ok] for g,q in zip(T,W))/6;L4[ok]=Lring(a0,aa,ab,ac,s(E),s(m))/4/m['c'][ok]
+    kk=np.stack(list(k.values()));rt=kk.max(0)/kk.min(0); split=[(H4*((rt>=u)&(rt<v))).sum()/n*frac*V**3 for u,v in zip(RB[:-1],RB[1:])]
+    return np.array([H2.mean()*frac*V**2,H4.mean()*frac*V**3,L2.mean()*frac*V,L4.mean()*frac*V**2,*split])
+def logs(r,N,lo,hi): R=np.exp(r.uniform(np.log(lo),np.log(hi),N));h=r.normal(size=(N,3));return h/nrm(h)[:,None]*R[:,None]
+def dens(d,lo,hi): return np.where((d>lo)&(d<hi),1/(4*np.pi*np.maximum(d,lo)**3*np.log(hi/lo)),0)
+def wide(r,N,Ef,mf,Rm=64.,lo=1/64.,hi=64.):
+    """scale-free range, energy flux through one wavenumber: weights ln k. Rows: pair, ring raw, ring minus carrying (cut 1/2, 1, 2 of the shortest outer wave); columns: ratio bins"""
+    P1=np.zeros((N,3));P2=P1+[0,0,1.];c=[P1,P2];P3=np.where((r.uniform(size=N)<.5)[:,None],P1,P2)+logs(r,N,lo,hi);q3=sum(dens(nrm(P3-p),lo,hi) for p in c)/2
+    c=[P1,P2,P3];j=r.integers(3,size=N);P4=np.choose(j[:,None],c)+logs(r,N,lo,hi);q4=sum(dens(nrm(P4-p),lo,hi) for p in c)/3
+    K=dict(a=P2-P1,b=P3-P2,c=P3-P1,x=P4-P2,y=P4-P1,z=P4-P3);k,E,m=ev(K,Ef,mf);A0,Aa,Ab,Ac=couplings(K);lg=[np.log(k[i]) for i in 'abc'];f=lambda T:sum(g*l for g,l in zip(give(A0,T),lg))*4*np.pi/6/q3
+    ko=np.stack([k[i] for i in 'abc']);ro=ko.max(0)/ko.min(0);kk=np.stack(list(k.values()));rt=kk.max(0)/kk.min(0)
+    p=f(Tpair(A0,(E['a'],E['b'],E['c']),(m['a'],m['b'],m['c'])));t=f(Tring(Aa,Ab,Ac,E,m))/q4
+    ca=[(k[s],f(carry(A0,K,E,m,jj))/q4) for jj,s in ((3,'z'),(2,'x'),(1,'y'))];mn=ko.min(0);net=[t-sum(np.where(d<al*mn,v,0) for d,v in ca) for al in (.5,1.,2.)];adj=[np.minimum(k["b"],k["c"]),np.minimum(k["a"],k["b"]),np.minimum(k["a"],k["c"])];net+=[t-sum(np.where(d<al*q,v,0) for q,(d,v) in zip(adj,ca)) for al in (.25,.5,1.,2.)]
+    b=lambda v,q:[np.where((q>=u)&(q<w),v,0).mean() for u,w in zip(RB[:-1],RB[1:])]
+    return np.array([b(p,ro),b(t,rt)]+[b(v,rt) for v in net])
+P=lambda a:(lambda k:k**a)
+CASES=dict(A3=lambda r,N:band(r,N,1,3,2,lambda k:np.where(k<2,1.,.1),P(2/3)), S2=lambda r,N:band(r,N,1,2,1.5,P(-11/3),P(2/3)), S3=lambda r,N:band(r,N,1,3,2,P(-11/3),P(2/3)),S4=lambda r,N:band(r,N,1,4,2.4,P(-11/3),P(2/3)),
+ W=lambda r,N:wide(r,N,P(-11/3),P(2/3)))
+def tab(f):   # interpolated energies and rates from a pair-closure file
+    d=json.load(open(f));k=np.array(d['kap']);kc=d.get('kc',2.);lo=k<kc-1e-9;g=lambda y:(lambda q:np.where(q<kc,np.exp(np.interp(q,k[lo],np.log(np.array(y)[lo]))),np.exp(np.interp(q,k[~lo],np.log(np.array(y)[~lo])))));return g(d['E']),g(d['mu'])
+if __name__=='__main__':
+    cs,nb,N,sd=sys.argv[1],*map(int,sys.argv[2:5]);r=np.random.default_rng([17,sd]);t=time.time()
+    if cs in CASES: f=CASES[cs]
+    else: Ef,mf=tab(cs);f=lambda r,N:band(r,N,1,3,2,Ef,mf)
+    o=np.array([f(r,N) for _ in range(nb)]);np.save('mc_%s_%d.npy'%(cs.replace('.json',''),sd),o);print(cs,'%.0fs'%(time.time()-t));print(np.array2string(o.mean(0),precision=4),'\n+-',np.array2string(o.std(0,ddof=1)/nb**.5,precision=2))

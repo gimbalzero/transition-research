@@ -1,0 +1,4 @@
+while kill -0 28994 2>/dev/null; do sleep 2; done
+for q in A:2:.9 A:2.5:.9; do /home/user/transition-research/.venv/bin/python boxes.py $q; done
+/home/user/transition-research/.venv/bin/python mcg.py W 500 20000 12
+for q in A:2:.85 A:1.5:.85:h A:2:.7 A:2.5:.5 A:2.5:.85 A:2.5:.7; do /home/user/transition-research/.venv/bin/python boxes.py $q; done

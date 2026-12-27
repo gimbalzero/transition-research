@@ -1,0 +1,19 @@
+"""Ludgera. Extra (addendum 1): bands of case (a), ring hand-down raw and net of pure carrying, cut = al x shorter of the two legs linked. usage: bandnet.py case nb N seed"""
+import sys; from mcg import *
+C=dict(A3=(1,3,2,lambda k:np.where(k<2,1.,.1),P(2/3)),S2=(1,2,1.5,P(-11/3),P(2/3)),S3=(1,3,2,P(-11/3),P(2/3)),S4=(1,4,2.4,P(-11/3),P(2/3)),S8=(1,8,3.,P(-11/3),P(2/3)))
+def f(r,N,k1,k2,kc,Ef,mf):
+    V=4*np.pi/3*(k2**3-k1**3)
+    if k2<8: ka,kb=shell(r,2*N,k1,k2),shell(r,2*N,k1,k2);wt=np.full(2*N,V*V);
+    else:   # log-uniform sizes for the wide band
+        g=lambda n:logs(r,n,k1,k2);ka,kb=g(2*N),g(2*N);q=lambda v:1/dens(nrm(v),k1,k2);wt=q(ka)*q(kb)
+    kc_=nrm(ka+kb);w=(kc_>k1)&(kc_<k2);ka,kb,wt=ka[w],kb[w],wt[w];n=len(ka);p=np.arange(n)
+    # inner wave drawn about one of the three corners, log-uniform from k1 to k2 (the slow wave itself lies in the band)
+    P1=np.zeros((n,3));P2=ka;P3=ka+kb;c=[P1,P2,P3];j=r.integers(3,size=n);P4=np.choose(j[:,None],c)+logs(r,n,k1,k2);q4=sum(dens(nrm(P4-q),k1,k2) for q in c)/3
+    K=dict(a=ka,b=kb,c=ka+kb,x=P4-P2,y=P4-P1,z=P4-P3);k,E,m=ev(K,Ef,mf);A0,Aa,Ab,Ac=couplings(K);W=[k[i]>kc for i in 'abc'];h=lambda T:sum(g*q for g,q in zip(give(A0,T),W))*wt/6
+    out=[h(Tpair(A0,(E['a'],E['b'],E['c']),(m['a'],m['b'],m['c']))).sum()/(2*N),(Lpair(A0,E,m)/4/m['c']*wt).sum()/(2*N)/V]
+    ok=np.all([(k[i]>k1)&(k[i]<k2) for i in 'xyz'],0);t=np.where(ok,h(Tring(Aa,Ab,Ac,E,m))/q4,0);adj=[np.minimum(k['b'],k['c']),np.minimum(k['a'],k['b']),np.minimum(k['a'],k['c'])]
+    ca=[(k[s],np.where((k[s]>k1)&(k[s]<k2),h(carry(A0,K,E,m,jj))/q4,0)) for jj,s in ((3,'z'),(2,'x'),(1,'y'))]
+    return np.array(out+[t.sum()/(2*N)]+[(t-sum(np.where(d<al*q,v,0) for q,(d,v) in zip(adj,ca))).sum()/(2*N) for al in (.25,.5,1.,2.)])
+if __name__=='__main__':
+    cs,nb,N,sd=sys.argv[1],*map(int,sys.argv[2:5]);r=np.random.default_rng([23,sd]);o=np.array([f(r,N,*C[cs]) for _ in range(nb)]);g=lambda m:m[2:]/m[0]/m[1];b=[g(o[r.integers(nb,size=nb)].mean(0)) for _ in range(200)]
+    print(cs,'g_h: raw, net of carrying at cut 1/4 1/2 1 2:',' '.join('%+.4f(%.4f)'%x for x in zip(g(o.mean(0)),np.std(b,0))),'pair',o.mean(0)[:2].round(4),flush=True)

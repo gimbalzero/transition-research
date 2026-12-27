@@ -1,0 +1,29 @@
+B 1.0 0.5 draw 0 Q1 -0.0199(0.0004) Q2 -0.0411(0.0007) raw -0.0393 ok True 20s
+B 1.0 0.5 draw 1 Q1 -0.0055(0.0007) Q2 -0.0112(0.0013) raw -0.0123 ok True 28s
+B 1.0 0.5 draw 2 Q1 -0.0047(0.0006) Q2 -0.0102(0.0010) raw -0.0107 ok True 36s
+B 1.0 0.5 draw 3 Q1 -0.0050(0.0005) Q2 -0.0121(0.0011) raw -0.0107 ok True 44s
+B 1.0 0.5 draw 4 Q1 -0.0018(0.0007) Q2 -0.0049(0.0014) raw -0.0053 ok True 52s
+/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py:15: RuntimeWarning: invalid value encountered in sqrt
+  c=c1;rx=s.pairx(c,x0=None);x=(rx['G'][:,::2],rx['C'][:,::2]);u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 36, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 22, in one
+    q=s.run(TR,sg,c,dt,TT[L]*(1 if d else 2),20,1000+d,warm=4.);s.stat=st
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/lat.py", line 70, in run
+    d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]);m=len(hk);assert d.shape==(nb,2*m) and np.isfinite(d).all(); return s.stat(*(np.stack([np.bincount(s.sh[s.half],x,len(s.n)) for x in y])*2 for y in (d[:,:m],d[:,m:])))
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py:15: RuntimeWarning: invalid value encountered in sqrt
+  c=c1;rx=s.pairx(c,x0=None);x=(rx['G'][:,::2],rx['C'][:,::2]);u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 36, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 22, in one
+    q=s.run(TR,sg,c,dt,TT[L]*(1 if d else 2),20,1000+d,warm=4.);s.stat=st
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/lat.py", line 70, in run
+    d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]);m=len(hk);assert d.shape==(nb,2*m) and np.isfinite(d).all(); return s.stat(*(np.stack([np.bincount(s.sh[s.half],x,len(s.n)) for x in y])*2 for y in (d[:,:m],d[:,m:])))
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

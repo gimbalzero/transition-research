@@ -1,0 +1,4 @@
+import numpy as np   # endless range, second carrying cut (addendum 1), seed 11
+o=np.load('mc_W_11.npy');m=o.mean(0);I2=m[0].sum();f=(1.72/4/np.pi)**3*I2**3;print('I2',I2)
+b=lambda i:np.std([(lambda q:q[i].sum()/((1.72/4/np.pi)**3*q[0].sum()**3))(o[np.random.default_rng(j).integers(len(o),size=len(o))].mean(0)) for j in range(100)])
+for i,n in enumerate(('raw','lines .5','lines 1','lines 2','own .25','own .5','own 1','own 2'),1): print('%-9s %+.3f(%.3f)'%(n,m[i].sum()/f,b(i)),(m[i]/f).round(3))

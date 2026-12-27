@@ -1,0 +1,30 @@
+"""Ludgera. Production boxes. usage: boxes.py net L share ; one json line per box in boxes.jsonl"""
+import sys,json,time,os; from lat import *
+NET=dict(A={},B=dict(damp=2.,weak=0.)); TT={1:3000.,1.5:1200.,2:500.,2.5:75.,3:200.}; ND={1:4,1.5:4,2:3,2.5:2,3:1}
+def one(net,L,sh,fn='boxes.jsonl',half=False,c=None):
+    t=time.time();s=Lat(L,**NET[net]).weights();TR=s.trios();c1=None;x=None
+    if c is None:
+        for z in [v for v in (.5,.7,.85,.9,.95) if v<=sh]: c1,r=s.setc(z,c0=c1,x0=x);x=(r['G'],r['C'])
+    else: c1=c
+    c=c1;rx=s.pairx(c,x0=x);assert rx['ok'];x=rx['x'];u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+    o=dict(net=net,L=L,s=sh,c=c,N=npt,half=half,h=rx['h'],hstep=rx['dh'],ok=bool(rx['ok']),kap=s.kap.tolist(),mult=s.mult.tolist(),E=rx['E'].tolist(),mu=(s.n+rx['ex']).tolist(),share=rx['share'].tolist(),runs=[]);tp=time.time()-t
+    g=np.random.default_rng([31,int(10*L),dict(A=1,B=2)[net]])
+    # sensitivity of ln h_pair to the energies put in, for the error parts (whole run is solved in full)
+    for d in range(1 if half else 1+ND[L]):
+        sg=np.ones(len(TR)) if d==0 else g.choice([-1,1],len(TR)); keep={};st=s.stat
+        s.stat=lambda E,R:(keep.update(E=E/s.mult,R=R),st(E,R))[1]
+        q=s.run(TR,sg,c,dt,TT[L]*(1 if d else 2),20,1000+d,warm=3.);s.stat=st
+        pin=s.pairx(c,E=q['E'],x0=x);nb=20
+        if d==0:
+            J=[];h0=s.pair(c,E=q['E'],tol=1e-9,x0=pin['x'])['h']
+            for i in range(len(s.n)): E=q['E'].copy();E[i]*=1.01;J.append(np.log(s.pair(c,E=E,tol=1e-9,x0=pin['x'])['h']/h0)/.01) if L<=2 or i%1==0 else 0
+            J=np.array(J)
+        lnE=keep['E']/q['E']-1; hb=(s.mult*s.n*(keep['E']-s.F))[:,s.weak].sum(1);h2=keep['R'][:,s.weak].sum(1);Z=np.stack([hb-h2,(s.mult*s.n*(keep['E']-s.F)-keep['R'])[:,~s.weak].sum(1)])
+        def cv(y): b=np.linalg.lstsq((Z-Z.mean(1,keepdims=True)).T,y-y.mean(),rcond=1e-10)[0];w=y-b@Z;return w.mean(),w.std(ddof=1)/nb**.5
+        e1,s1=cv(hb/q['h']);m2,s2=cv(hb/q['h']-lnE@J); e2=np.log(q['h']/pin['h'])+(m2-1)     # noise control on both; whole-run solve plus linear remainder
+        o['runs'].append(dict(sc=d,h=q['h'],Q1=float(np.log(q['h']/rx['h'])),se1=float(s1),Q2=float(e2),Q2raw=float(np.log(q['h']/pin['h'])),se2=float(s2),pin=pin['h'],ok=bool(pin['ok']),E=q['E'].tolist()))
+        print(net,L,sh,'draw',d,'Q1 %+.4f(%.4f) Q2 %+.4f(%.4f) raw %+.4f'%(o['runs'][-1]['Q1'],s1,e2,s2,o['runs'][-1]['Q2raw']),'ok',pin['ok'],'%.0fs'%(time.time()-t),flush=True)
+    o['sec']=time.time()-t;o['secpair']=tp;open(fn,'a').write(json.dumps(o)+'\n')
+if __name__=='__main__':
+    for a in sys.argv[1:]:
+        f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)

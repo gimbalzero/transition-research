@@ -249,7 +249,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sieghild** | the next order with the three-swirl answer solved for, on small nets | many-body theory | writes the cost beside the equation | done |
 | **Waltraud** | examiner: the three-swirl answer on the 40 nets | neutral | | done |
 | **Wendelin** | judge: audit of the ring test on nets | neutral | | done |
-| **Ludgera** | examiner: what is left of rings when partners are very many and coupling is strong | neutral | | at work |
+| **Ludgera** | examiner: what is left of rings when partners are very many and coupling is strong | neutral | | done |
+| **Irmengard** | judge: audit of the staying ring part | neutral | | at work |
+| **Hiltrud** | examiner: rings and carrying together over a wide range of sizes | neutral | | at work |
+| **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | at work |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |

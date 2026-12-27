@@ -1,0 +1,76 @@
+"""Ludgera. Lattice nets: waves on a shell band, trios, pair closure with whole memories, random runs."""
+import numpy as np, itertools, subprocess, os
+from fluid import basis,coup
+H=os.path.dirname(os.path.abspath(__file__))
+class Lat:
+    def __init__(s,L,k1=1.,k2=3.,kc=2.,damp=2/3,weak=.1):
+        a=L*k1-1e-9;b=L*k2+1e-9;R=int(b); g=np.arange(-R,R+1); K=np.array(np.meshgrid(g,g,g,indexing='ij')).reshape(3,-1).T; q=(K*K).sum(1); K=K[(q>=a*a)&(q<=b*b)]
+        s.L=L;s.K=K;s.q=(K*K).sum(1);s.R=R;s.shq,s.sh=np.unique(s.q,return_inverse=True);s.mult=np.bincount(s.sh);s.kap=np.sqrt(s.shq)/L
+        s.n=s.kap**damp;s.F=np.where(s.kap<kc-1e-9,1.,weak);s.weak=s.kap>=kc-1e-9
+        s.idx=np.full((2*R+1,)*3,-1);s.idx[tuple((K+R).T)]=np.arange(len(K)); s.half=np.array([tuple(k)>(0,0,0) for k in K]);s.hi=np.cumsum(s.half)-1;s.neg=s.idx[tuple((R-K).T)]
+    def find(s,k):
+        ok=(abs(k)<=s.R).all(-1);o=np.full(k.shape[:-1],-1);o[ok]=s.idx[tuple((k[ok]+s.R).T)];return o
+    def trios(s):
+        out=[]
+        for i,k in enumerate(s.K):    # k1+k2+k3=0, i<j<l, one of each mirror pair
+            l=s.find(-k-s.K);j=np.arange(len(s.K));w=(l>j)&(j>i);j=j[w];l=l[w];t=np.stack([np.full(len(j),i),j,l],1);mt=np.sort(s.neg[t],1);keep=np.array([tuple(a)<tuple(b) for a,b in zip(t,mt)],bool);out.append(t[keep] if len(t) else t)
+        return np.concatenate(out)
+    def weights(s,every=None):
+        """W[k,p,q] of the shells: S_k=-c^2 sum Wg G_p C_q, N_k=c^2 sum Wn C_p C_q; per flow direction, averaged over the shell"""
+        Q=len(s.shq);Wg=np.zeros((Q,Q,Q));Wn=np.zeros((Q,Q,Q));s.partners=np.zeros(Q);s.sum4=np.zeros(Q)
+        for h in range(Q):
+            m=np.flatnonzero(s.sh==h); ab=np.sort(abs(s.K[m]),1); rep=[m[np.flatnonzero((ab==u).all(1))[0]] for u in np.unique(ab,axis=0)]; mu=[(ab==u).all(1).sum() for u in np.unique(ab,axis=0)]
+            for r,w in zip(rep,mu):
+                q=s.find(s.K[r]-s.K);p=np.flatnonzero(q>=0);q=q[p]
+                if len(p)==0: continue
+                k1,k2=s.K[p].astype(float),s.K[q].astype(float);k3=k1+k2;A1,A2,A3=coup(k1/s.L,k2/s.L,k3/s.L,basis(k1),basis(k2),basis(k3)); f=.5*w/len(m)
+                g=(A3*A1).sum((1,2,3))/2; z=(A3*A3).sum((1,2,3))/2   # swapping p,q turns A1 into A2
+                np.add.at(Wg,(h,s.sh[p],s.sh[q]),-2*f*g);np.add.at(Wn,(h,s.sh[p],s.sh[q]),f*z); s.partners[h]+=w/len(m)*len(p)/2; s.sum4[h]+=w/len(m)*(z.sum()**2/(z*z).sum())/2
+        s.Wg,s.Wn=Wg,Wn;return s
+    def pair(s,c,E=None,F=None,M=600,tol=1e-8,x0=None,T=None):
+        """steady pair closure; E given: energies pinned, else F feeds. trapezoid in time"""
+        n=s.n;F=s.F if F is None else F;Q=len(n);u=c*s.kap.max()*np.sqrt(2*(s.mult*(F if E is None else E)).sum());T=T or 14/(n.min()+.05*u);dt=T/(M-1);t=np.arange(M)*dt;fr=lambda y:np.fft.rfft(y,2*M,axis=1);co=lambda x,y:np.fft.irfft(fr(x)*fr(y).conj(),2*M,axis=1)[:,:M];w=np.ones(M);w[0]=w[-1]=.5;G=np.exp(-np.outer(n,t));C=(F if E is None else E)[:,None]*G
+        if x0 is not None: G,C=x0
+        X=[];R=[]; nz=np.nonzero(s.Wn.reshape(Q,-1).sum(0))[0]; a,b=nz//Q,nz%Q; Wg=s.Wg.reshape(Q,-1)[:,nz];Wn=s.Wn.reshape(Q,-1)[:,nz];
+        for it in range(200):
+            S=-c*c*Wg@(G[a]*C[b]);N=c*c*Wn@(C[a]*C[b]); G1=np.empty_like(G);C1=np.empty_like(C); TR=((w*N*G)+(w*S*C)).sum(1)*dt
+            E0=E if E is not None else F+TR/n
+            r=(co(S,w*C)+co(N,w*G))*dt; g=np.zeros((M,Q));y=np.zeros((M,Q));g[0]=1;y[0]=E0;ig=np.zeros(Q);iy=np.zeros(Q);den=1+dt/2*n-dt*dt/4*S[:,0]
+            for j in range(1,M):
+                sr=S[:,j-1:0:-1].T; pg=dt*(.5*S[:,j]*g[0]+(sr*g[1:j]).sum(0));py=dt*(.5*S[:,j]*y[0]+(sr*y[1:j]).sum(0))
+                g[j]=(g[j-1]*(1-dt/2*n)+dt/2*(ig+pg))/den;y[j]=(y[j-1]*(1-dt/2*n)+dt/2*(iy+py+r[:,j-1]+r[:,j]))/den;ig=pg+dt/2*S[:,0]*g[j];iy=py+dt/2*S[:,0]*y[j]
+            x=np.concatenate([G,C]).ravel();d=np.concatenate([g.T,y.T]).ravel()-x
+            if not np.isfinite(d).all() or abs(d).max()>1e6: e=9.;break
+            e=np.linalg.norm(d)/np.linalg.norm(x);X.append(x);R.append(d);X=X[-13:];R=R[-13:]
+            if e<tol: break
+            if len(X)>2: dR=np.diff(R,axis=0);dX=np.diff(X,axis=0);al=np.linalg.lstsq(dR.T,d,rcond=1e-10)[0];x=x+d-al@(dX+dR)
+            else: x=x+.6*d
+            G,C=x.reshape(2,Q,M)
+        ex=-(S*w).sum(1)*dt;m=s.mult; return dict(ok=e<1e-6,res=e,E=E0,G=G,C=C,ex=ex,share=ex/(n+ex),mshare=float((m*ex/(n+ex)).sum()/m.sum()),h=float((m*TR)[s.weak].sum()),bal=float((m*TR).sum()/(m*abs(TR)).sum()),tail=float(abs(G[:,-1]).max()))
+    def pairx(s,c,E=None,M=600,x0=None,**k):
+        """two time steps, extrapolated; the fine one starts from the coarse"""
+        a=s.pair(c,E=E,M=M,x0=x0,**k);M2=(3*M)//2;q=1/(((M2-1)/(M-1))**2-1);up=lambda y:np.stack([np.interp(np.linspace(0,M-1,M2),np.arange(M),v) for v in y])
+        if not a['ok']: return a|dict(dh=0.)
+        b=s.pair(c,E=E,M=M2,x0=(up(a['G']),up(a['C'])),**k);b['h1']=b['h'];b['h']=b['h']+(b['h']-a['h'])*q;b['dh']=(b['h1']-a['h'])*q/b['h'];b['E1']=b['E'];b['E']=b['E']+(b['E']-a['E'])*q;b['ok']=a['ok'] and b['ok'];b['x']=(a['G'],a['C']);return b
+    def setc(s,target,c0=None,x0=None,**k):
+        """coupling at which the mean share is the target; careful climb from the last good answer"""
+        lc=np.log(c0 or .3/np.sqrt(s.Wn.sum((1,2)).mean()));P=[];x=x0;good=None;st=.4
+        for _ in range(80):
+            r=s.pair(np.exp(lc),x0=x,tol=1e-6,**k)
+            if not r['ok']:
+                if good is None: lc-=.3;x=None
+                else: st*=.5;lc=good+(lc-good)*.5
+                continue
+            x=(r['G'],r['C']);good=lc;st=min(.4,st*1.4);P.append((lc,r['mshare']))
+            if abs(r['mshare']-target)<1e-3: return float(np.exp(lc)),s.pair(np.exp(lc),x0=x,**k)
+            d=(target-P[-1][1])*(P[-1][0]-P[-2][0])/(P[-1][1]-P[-2][1]) if len(P)>1 and P[-1][1]!=P[-2][1] else .4*np.sign(target-P[-1][1])
+            lc+=np.clip(d,-st,st)
+        raise RuntimeError(P[-3:])
+    def run(s,TR,sg,c,dt,time,nb,seed,warm=15.):
+        inv=lambda i:np.where(s.half[i],s.hi[i],s.hi[s.neg[i]]); si=lambda i:np.where(s.half[i],1,-1); hk=s.K[s.half]
+        I=inv(TR);J=si(TR); q=['%d %d %.17g'%(len(hk),len(TR),c)]+['%.17g %.17g %.17g %.17g %.17g'%(*(k/s.L),s.n[h],s.F[h]) for k,h in zip(hk,s.sh[s.half])]+['%d %d %d %d %d %d %g'%(a[0],b[0],a[1],b[1],a[2],b[2],g) for a,b,g in zip(I,J,sg)]
+        o=subprocess.run([H+'/box',repr(float(dt)),repr(float(time)),str(nb),str(seed),repr(float(warm))],input='\n'.join(q),capture_output=True,text=True,check=True).stdout
+        d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]);m=len(hk);assert d.shape==(nb,2*m) and np.isfinite(d).all(); return s.stat(*(np.stack([np.bincount(s.sh[s.half],x,len(s.n)) for x in y])*2 for y in (d[:,:m],d[:,m:])))
+    def stat(s,Es,Rs):    # batch sums over shells (all waves, per direction)
+        nb=len(Es);E=Es/s.mult;h=(s.mult*s.n*(E-s.F))[:,s.weak].sum(1);h2=Rs[:,s.weak].sum(1);Z=np.stack([h-h2,(s.mult*s.n*(E-s.F)-Rs)[:,~s.weak].sum(1)]); b=np.linalg.lstsq((Z-Z.mean(1,keepdims=True)).T,h-h.mean(),rcond=1e-10)[0];hb=h-b@Z
+        return dict(h=float(hb.mean()),se=float(hb.std(ddof=1)/nb**.5),hraw=float(h.mean()),hR=float(h2.mean()),seraw=float(h.std(ddof=1)/nb**.5),E=E.mean(0),R=Rs.mean(0))

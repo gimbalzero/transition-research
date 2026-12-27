@@ -1,0 +1,8 @@
+# pair closure's own energies and total losses on a fine shell list, for the ring integral's prediction. L=2 box as source
+import json; from boxes import *
+for net in 'AB':
+    s=Lat(2,**NET[net]).weights();c=x=None
+    for z in (.5,.7,.85,.9,.95):
+        try: c,r=s.setc(z,c0=c,x0=x)
+        except RuntimeError as e: print(net,z,'not reached',e);break
+        x=(r['G'],r['C']);json.dump(dict(kap=s.kap.tolist(),E=r['E'].tolist(),mu=(s.n+r['ex']).tolist(),c2=c*c*8,n=s.n.tolist(),mult=s.mult.tolist(),h=r['h'],hstep=s.pairx(c)['dh']),open('pc_%s_%g.json'%(net,z),'w'));print(net,z,c,r['h'],flush=True)

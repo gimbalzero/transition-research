@@ -1,0 +1,11 @@
+import numpy as np, itertools
+from series import exact,pair4
+from ringlib import *
+r=np.random.default_rng(11); E=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; T6=[tuple(E.index(e) for e in (f[:2],f[1:],(f[0],f[2]))) for f in itertools.combinations(range(4),3)]
+E5=list(itertools.combinations(range(5),2)); T10=[tuple(E5.index(e) for e in (f[:2],f[1:],(f[0],f[2]))) for f in itertools.combinations(range(5),3)]
+for nm,TR,m in (('trio',[(0,1,2)],3),('six',T6,6),('ten',T10,10)):
+    A=r.normal(size=(len(TR),3)); A-=A.mean(1,keepdims=True); n=r.uniform(.6,1.4,m).round(3); F=r.uniform(.1,1,m).round(3)
+    Ex,Tx=exact(TR,A,n,F,4); E2,E4=pair4(TR,A,n,F); need=n*(Ex[2]-E4); T=ringnet(TR,A,n,F); got=np.zeros(m)
+    for q,t in enumerate(TR):
+        for j in range(3): got[t[j]]+=A[q][j]*T[q]
+    print(nm,'exact c4 - pairs',need[:4],'closed form',got[:4],'max diff',abs(need-got).max(),flush=True)

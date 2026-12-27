@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 30, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 9, in one
+    c=c1;rx=s.pairx(c,x0=x);assert rx['ok'];x=rx['x'];u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+                                   ~~^^^^^^
+AssertionError
+B 1.5 0.85 draw 0 Q1 -0.0065(0.0001) Q2 -0.0390(0.0007) raw -0.0385 ok True 394s
+B 1.5 0.85 draw 1 Q1 -0.0009(0.0001) Q2 -0.0061(0.0006) raw -0.0051 ok True 575s
+B 1.5 0.85 draw 2 Q1 -0.0005(0.0001) Q2 -0.0029(0.0006) raw -0.0033 ok True 700s
+B 1.5 0.85 draw 3 Q1 -0.0005(0.0001) Q2 -0.0028(0.0009) raw -0.0011 ok True 829s
+B 1.5 0.85 draw 4 Q1 -0.0007(0.0001) Q2 -0.0049(0.0008) raw -0.0036 ok True 980s

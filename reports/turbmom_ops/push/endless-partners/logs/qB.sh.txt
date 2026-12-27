@@ -1,0 +1,2 @@
+for L in 1 1.5 2; do for s in .5 .7 .85 .9; do /home/user/transition-research/.venv/bin/python boxes.py B:$L:$s; done; done; /home/user/transition-research/.venv/bin/python boxes.py B:1.5:.85:h
+for s in .85 .9 .7 .5; do /home/user/transition-research/.venv/bin/python boxes.py B:2.5:$s; done

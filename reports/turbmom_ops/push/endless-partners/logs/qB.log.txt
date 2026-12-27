@@ -1,0 +1,55 @@
+B 1.0 0.5 draw 0 Q1 -0.0199(0.0004) Q2 -0.0411(0.0007) raw -0.0393 ok True 30s
+B 1.0 0.5 draw 1 Q1 -0.0055(0.0007) Q2 -0.0112(0.0013) raw -0.0123 ok True 42s
+B 1.0 0.5 draw 2 Q1 -0.0047(0.0006) Q2 -0.0102(0.0010) raw -0.0107 ok True 49s
+B 1.0 0.5 draw 3 Q1 -0.0050(0.0005) Q2 -0.0121(0.0011) raw -0.0107 ok True 56s
+B 1.0 0.5 draw 4 Q1 -0.0018(0.0007) Q2 -0.0049(0.0014) raw -0.0053 ok True 63s
+B 1.0 0.7 draw 0 Q1 -0.0115(0.0003) Q2 -0.0382(0.0009) raw -0.0379 ok True 35s
+B 1.0 0.7 draw 1 Q1 -0.0020(0.0003) Q2 -0.0083(0.0008) raw -0.0115 ok True 49s
+B 1.0 0.7 draw 2 Q1 -0.0016(0.0003) Q2 -0.0066(0.0010) raw -0.0054 ok True 63s
+B 1.0 0.7 draw 3 Q1 -0.0033(0.0003) Q2 -0.0111(0.0008) raw -0.0091 ok True 77s
+B 1.0 0.7 draw 4 Q1 -0.0008(0.0003) Q2 -0.0037(0.0009) raw -0.0021 ok True 98s
+B 1.0 0.85 draw 0 Q1 -0.0026(0.0001) Q2 -0.0172(0.0006) raw -0.0181 ok True 123s
+B 1.0 0.85 draw 1 Q1 -0.0012(0.0001) Q2 -0.0078(0.0009) raw -0.0089 ok True 166s
+B 1.0 0.85 draw 2 Q1 +0.0003(0.0001) Q2 +0.0006(0.0008) raw -0.0004 ok True 199s
+B 1.0 0.85 draw 3 Q1 -0.0013(0.0001) Q2 -0.0081(0.0008) raw -0.0071 ok True 243s
+B 1.0 0.85 draw 4 Q1 -0.0003(0.0002) Q2 -0.0028(0.0009) raw -0.0005 ok True 284s
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 30, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 9, in one
+    c=c1;rx=s.pairx(c,x0=x);assert rx['ok'];x=rx['x'];u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+                                   ~~^^^^^^
+AssertionError
+B 1.5 0.5 draw 0 Q1 -0.0298(0.0004) Q2 -0.0607(0.0007) raw -0.0583 ok True 72s
+B 1.5 0.5 draw 1 Q1 -0.0044(0.0005) Q2 -0.0089(0.0010) raw -0.0083 ok True 96s
+B 1.5 0.5 draw 2 Q1 -0.0040(0.0004) Q2 -0.0085(0.0009) raw -0.0064 ok True 133s
+B 1.5 0.5 draw 3 Q1 -0.0038(0.0005) Q2 -0.0072(0.0009) raw -0.0034 ok True 177s
+B 1.5 0.5 draw 4 Q1 -0.0046(0.0005) Q2 -0.0088(0.0010) raw -0.0082 ok True 216s
+B 1.5 0.7 draw 0 Q1 -0.0172(0.0002) Q2 -0.0560(0.0006) raw -0.0526 ok True 118s
+B 1.5 0.7 draw 1 Q1 -0.0019(0.0002) Q2 -0.0067(0.0006) raw -0.0070 ok True 174s
+B 1.5 0.7 draw 2 Q1 -0.0020(0.0003) Q2 -0.0064(0.0010) raw -0.0043 ok True 243s
+B 1.5 0.7 draw 3 Q1 -0.0022(0.0002) Q2 -0.0070(0.0008) raw -0.0033 ok True 319s
+B 1.5 0.7 draw 4 Q1 -0.0023(0.0003) Q2 -0.0075(0.0011) raw -0.0059 ok True 385s
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 30, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 9, in one
+    c=c1;rx=s.pairx(c,x0=x);assert rx['ok'];x=rx['x'];u=c*3*np.sqrt(2*(s.mult*rx['E']).sum());dt=(.15 if half else .3)/u;npt=(s.mult*s.partners).sum()/s.mult.sum()
+                                   ~~^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 30, in <module>
+    f=a.split(':');one(f[0],float(f[1]),float(f[2]),half=len(f)>3)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/boxes.py", line 7, in one
+    for z in [v for v in (.5,.7,.85,.9,.95) if v<=sh]: c1,r=s.setc(z,c0=c1,x0=x);x=(r['G'],r['C'])
+                                                            ~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/755704392552/scratchpad/ludgera.WSUbx2/lat.py", line 68, in setc
+    raise RuntimeError(P[-3:])
+RuntimeError: [(np.float64(2.0045464952216387), 0.8676767085040266), (np.float64(2.005247775670469), 0.8677506536715885), (np.float64(2.006229568298832), 0.8678542006932527)]
+B 2.0 0.5 draw 0 Q1 -0.0247(0.0005) Q2 -0.0481(0.0009) raw -0.0474 ok True 141s
+B 2.0 0.5 draw 1 Q1 -0.0024(0.0005) Q2 -0.0050(0.0010) raw -0.0042 ok True 224s
+B 2.0 0.5 draw 2 Q1 -0.0033(0.0006) Q2 -0.0062(0.0012) raw -0.0050 ok True 321s
+B 2.0 0.5 draw 3 Q1 -0.0023(0.0006) Q2 -0.0041(0.0011) raw -0.0035 ok True 412s

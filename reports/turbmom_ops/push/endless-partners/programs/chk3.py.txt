@@ -1,0 +1,9 @@
+import sys,time; from lat import *
+for L in (1,1.5,2):
+    t=time.time();s=Lat(L).weights();TR=s.trios();print(L,'waves',len(s.K),'trios',len(TR),'partners/wave',(s.mult*s.partners).sum()/len(s.K),'Neff',(s.mult*s.sum4).sum()/len(s.K),'%.1fs'%(time.time()-t))
+    c,r=s.setc(.5);print(' c %.4f h %.4f'%(c,r['h']),'share',r['mshare'],r['share'][[0,-1]],'bal',r['bal'],'tail',r['tail'],'%.1fs'%(time.time()-t),flush=True)
+    r2=s.pair(c,E=r['E']);print(' pinned h',r2['h'], 'half dt',s.pair(c,dt=.015)['h'],'long',s.pair(c,T=15.)['h'],flush=True)
+    if L==1:
+        t=time.time()
+        for sg in (np.ones(len(TR)),np.random.default_rng(1).choice([-1,1],len(TR))):
+            q=s.run(TR,sg,c,.02,2000.,20,1);print(' run',q['h'],q['se'],q['hraw'],q['hR'],q['seraw'],'ln pair/run',np.log(r['h']/q['h']),'%.1fs'%(time.time()-t),flush=True)

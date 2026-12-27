@@ -1,0 +1,29 @@
+{} 0.5 c 0.481 h 7.128 share 0.37..0.56 rates 1.6..4.1 E [0.872 0.724 0.121] tail 1e-07 richardson step -0.00015 3.5s
+   sweep rate 11.9
+   dt 0.0336 h 7.085 se 0.0261 raw se 0.0737 hR 7.085  1.7s
+   dt 0.0168 h 7.096 se 0.0223 raw se 0.0644 hR 7.107  5.1s
+{} 0.7 c 0.980 h 12.388 share 0.59..0.74 rates 2.4..7.0 E [0.704 0.571 0.148] tail 5e-09 richardson step -0.00013 4.6s
+   sweep rate 23.8
+   dt 0.0168 h 12.382 se 0.0231 raw se 0.0849 hR 12.410  2.3s
+   dt 0.0084 h 12.417 se 0.0153 raw se 0.0630 hR 12.386  9.6s
+{} 0.85 c 2.289 h 18.038 share 0.79..0.87 rates 4.8..14.1 E [0.492 0.424 0.185] tail 1e-10 richardson step -0.00015 2.1s
+   sweep rate 54.1
+   dt 0.0074 h 18.076 se 0.0120 raw se 0.0909 hR 17.968  6.2s
+   dt 0.0037 h 18.046 se 0.0153 raw se 0.1039 hR 18.129  18.6s
+no c 0.95 [(np.float64(0.4681818662205239), 0.7968265085327104), (np.float64(0.868181866220524), 0.8550096118701738), (np.float64(1.268181866220524), 0.8980323464204518)]
+{'damp': 2.0, 'weak': 0.0} 0.5 c 1.584 h 18.718 share 0.35..0.65 rates 2.8..13.9 E [0.762 0.611 0.012] tail 7e-09 richardson step -0.00027 4.2s
+   sweep rate 30.6
+   dt 0.0131 h 18.269 se 0.0163 raw se 0.0817 hR 18.206  2.7s
+   dt 0.0065 h 18.296 se 0.0185 raw se 0.0630 hR 18.264  8.3s
+{'damp': 2.0, 'weak': 0.0} 0.7 c 3.692 h 30.000 share 0.57..0.81 rates 5.3..22.2 E [0.51  0.418 0.028] tail 2e-09 richardson step -0.00038 2.7s
+   sweep rate 64.2
+   dt 0.0062 h 29.629 se 0.0164 raw se 0.1068 hR 29.572  5.6s
+   dt 0.0031 h 29.634 se 0.0160 raw se 0.0927 hR 29.650  20.9s
+{'damp': 2.0, 'weak': 0.0} 0.85 c 10.151 h 40.207 share 0.77..0.92 rates 12.2..44.9 E [0.267 0.251 0.049] tail 5e-09 richardson step -0.00022 3.9s
+   sweep rate 154.9
+   dt 0.0026 h 40.068 se 0.0093 raw se 0.0884 hR 40.046  13.6s
+   dt 0.0013 h 40.082 se 0.0078 raw se 0.0812 hR 40.083  57.7s
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+  sr=S[:,j-1:0:-1].T; pg=dt*(.5*S[:,j]*g[0]+(sr*g[1:j]).sum(0));py=dt*(.5*S[:,j]*y[0]+(sr*y[1:j]).sum(0))
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+no c 0.95 [(np.float64(2.0170770930184356), 0.8135667693125197), (np.float64(2.4170770930184355), 0.8600716978929183), (np.float64(2.817077093018436), 0.8967529047816712)]

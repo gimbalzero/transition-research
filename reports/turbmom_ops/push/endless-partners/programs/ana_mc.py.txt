@@ -1,0 +1,15 @@
+import numpy as np,glob,json
+RB=[1,1.5,2,3,4,8,16,32,64]
+def rat(o,f,n=200):
+    m=f(o.mean(0));r=np.random.default_rng(0);b=[f(o[r.integers(len(o),size=len(o))].mean(0)) for _ in range(n)];return m,np.std(b,0)
+print('bands: g_h=(ring/pair hand-down)/mean share, g_l=(ring/pair loss)/mean share, split of g_h by longest/shortest wave')
+for c in ('A3','S2','S3','S4'):
+    f=lambda m:np.array([m[1]/m[0]/m[2],m[3]/m[2]**2,*(m[4:]/m[0]/m[2])]);D=[np.load('mc_%s_%d.npy'%(c,s)) for s in (1,2)];two=[f(d.mean(0))[0] for d in D];v,e=rat(np.concatenate(D),f);print(c,'g_h %+.4f(%.4f) seeds %+.4f %+.4f  g_l %+.4f(%.4f)'%(v[0],e[0],*two,v[1],e[1]),'split',' '.join('%g-%g:%+.4f'%(a,b,x) for a,b,x in zip(RB,RB[1:],v[2:]) if x))
+for f in sorted(glob.glob('mc_pc_*_1.npy')):
+    o=np.concatenate([np.load(f),np.load(f.replace('_1.npy','_2.npy'))]);j=json.load(open(f[3:-6]+'.json'));v,e=rat(o,lambda m:np.array([m[1]/m[0]*j['c2'],m[3]/m[2]*j['c2'],m[2]*j['c2']]));print(f,'ring/pair hand-down %+.4f(%.4f) loss %+.4f(%.4f) mean share, exponential memory %.3f'%(v[0],e[0],v[1],e[1],v[2]))
+for t in ('mc_W_%d.npy','mc_W_1%d.npy'):
+    try: D=[np.load(t%s) for s in (1,2)]
+    except FileNotFoundError: continue
+    e3=(1.72/4/np.pi)**3;o=np.concatenate(D);print('W: I2 seeds',[round(d.mean(0)[0].sum(),2) for d in D],'expected near 30')
+    v,s=rat(o,lambda m:m[1:]/(e3*m[0].sum()**3));T,S=rat(o,lambda m:m[1:].sum(1)/(e3*m[0].sum()**3))
+    for n,a,b,c in zip(('raw','lines .5','lines 1','lines 2','own legs .25','own legs .5','own legs 1','own legs 2'),v,T,S): print(' %-13s sum %+.3f(%.3f)  by ratio'%(n,b,c),' '.join('%+.3f'%x for x in a))

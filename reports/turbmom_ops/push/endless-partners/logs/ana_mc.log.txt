@@ -1,0 +1,17 @@
+bands: g_h=(ring/pair hand-down)/mean share, g_l=(ring/pair loss)/mean share, split of g_h by longest/shortest wave
+A3 g_h -0.1027(0.0007) seeds -0.1035 -0.1018  g_l -0.1754(0.0007) split 1-1.5:-0.0032 1.5-2:-0.0725 2-3:-0.0269
+S2 g_h -0.1364(0.0008) seeds -0.1348 -0.1380  g_l -0.0924(0.0004) split 1-1.5:-0.0048 1.5-2:-0.1316
+S3 g_h -0.0571(0.0012) seeds -0.0581 -0.0561  g_l -0.2191(0.0012) split 1-1.5:-0.0005 1.5-2:-0.0457 2-3:-0.0109
+S4 g_h +0.0304(0.0018) seeds +0.0296 +0.0312  g_l -0.3025(0.0025) split 1-1.5:-0.0002 1.5-2:-0.0183 2-3:+0.0156 3-4:+0.0333
+mc_pc_A_0.5_1.npy ring/pair hand-down -0.0314(0.0002) loss -0.0616(0.0002) mean share, exponential memory 0.408
+mc_pc_A_0.7_1.npy ring/pair hand-down -0.0297(0.0002) loss -0.0646(0.0003) mean share, exponential memory 0.523
+mc_pc_A_0.85_1.npy ring/pair hand-down -0.0208(0.0002) loss -0.0510(0.0002) mean share, exponential memory 0.587
+mc_pc_A_0.9_1.npy ring/pair hand-down -0.0165(0.0002) loss -0.0426(0.0002) mean share, exponential memory 0.602
+mc_pc_B_0.5_1.npy ring/pair hand-down -0.0516(0.0003) loss -0.0852(0.0003) mean share, exponential memory 0.408
+mc_pc_B_0.7_1.npy ring/pair hand-down -0.0518(0.0003) loss -0.0918(0.0004) mean share, exponential memory 0.530
+mc_pc_B_0.85_1.npy ring/pair hand-down -0.0376(0.0003) loss -0.0719(0.0003) mean share, exponential memory 0.598
+W: I2 seeds [np.float64(29.48), np.float64(29.49)] expected near 30
+ raw           sum +24.646(0.031)  by ratio -0.000 -0.014 +0.038 +0.236 +1.792 +4.015 +7.035 +11.544
+ lines .5      sum +4.340(0.009)  by ratio -0.000 -0.014 +0.036 +0.191 +0.805 +1.098 +1.172 +1.052
+ lines 1       sum +1.273(0.006)  by ratio -0.000 -0.028 -0.150 -0.111 +0.030 +0.404 +0.569 +0.560
+ lines 2       sum -0.690(0.005)  by ratio -0.001 -0.061 -0.384 -0.336 -0.433 +0.003 +0.230 +0.292

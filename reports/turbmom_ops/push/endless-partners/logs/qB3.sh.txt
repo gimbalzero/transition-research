@@ -1,0 +1,2 @@
+while kill -0 29674 2>/dev/null; do sleep 2; done
+/home/user/transition-research/.venv/bin/python boxes_short.py B:2.5:.85; /home/user/transition-research/.venv/bin/python boxes.py B:1.5:.85:h; /home/user/transition-research/.venv/bin/python boxes.py B:2:.7

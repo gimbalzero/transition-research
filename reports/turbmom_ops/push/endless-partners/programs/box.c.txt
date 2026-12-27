@@ -1,0 +1,33 @@
+// build: gcc -O3 -march=native -ffast-math -o box box.c -lm
+// Ludgera. Truncated Navier-Stokes in a periodic box, waves on a shell band, both flow directions, linear damping, white noise. Direct sum over trios, one sign per trio.
+// k1+k2+k3=0: du(k3) = -i c s P3[(k3.u1*)u2* + (k3.u2*)u1*]. Strang: exact damping+noise, RK4 for the trios.
+// stdin: m nt c / kx ky kz n F / i1 s1 i2 s2 i3 s3 sign (s=-1: wave is minus the stored one). args dt time nbatch seed warm
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+#define W 16
+typedef double V[W];
+static int m,nt,*I,*S; static float *G; static double *kv,*n,*F,c; typedef V X6[6]; static X6 *x,*y,*k,*s;
+static uint64_t q0[W],q1[W];
+static uint64_t mix(uint64_t*z){uint64_t v=(*z+=0x9e3779b97f4a7c15ULL);v=(v^(v>>30))*0xbf58476d1ce4e5b9ULL;v=(v^(v>>27))*0x94d049bb133111ebULL;return v^(v>>31);}
+static inline void un(double*restrict u){for(int i=0;i<W;i++){uint64_t a=q0[i],b=q1[i];uint64_t r=a+b;q0[i]=b;a^=a<<23;q1[i]=a^b^(a>>18)^(b>>5);u[i]=((r>>12)+0.5)*0x1p-52;}}
+static void proj(X6*z){for(int a=0;a<m;a++){double*K=kv+3*a,kk=1/(K[0]*K[0]+K[1]*K[1]+K[2]*K[2]);for(int r=0;r<2;r++)for(int i=0;i<W;i++){double d=(K[0]*z[a][r][i]+K[1]*z[a][2+r][i]+K[2]*z[a][4+r][i])*kk;for(int j=0;j<3;j++)z[a][2*j+r][i]-=d*K[j];}}}
+static void noise(double dt){for(int a=0;a<m;a++){double e=exp(-n[a]*dt),g=sqrt(F[a]*.5*(1-e*e));V g6[6];for(int j=0;j<3;j++){double u[W],v[W];un(u);un(v);for(int i=0;i<W;i++){double r=sqrt(-2*log(u[i]));g6[2*j][i]=r*cos(6.283185307179586*v[i]);g6[2*j+1][i]=r*sin(6.283185307179586*v[i]);}}
+  double*K=kv+3*a,kk=1/(K[0]*K[0]+K[1]*K[1]+K[2]*K[2]);for(int r=0;r<2;r++)for(int i=0;i<W;i++){double d=(K[0]*g6[r][i]+K[1]*g6[2+r][i]+K[2]*g6[4+r][i])*kk;for(int j=0;j<3;j++)x[a][2*j+r][i]=e*x[a][2*j+r][i]+g*(g6[2*j+r][i]-d*K[j]);}}}
+static void f(X6*z,X6*d){memset(d,0,m*sizeof(X6));
+ for(int t=0;t<nt;t++){V u[3][6],o[3][6];double K[3][3];for(int l=0;l<3;l++){int a=I[3*t+l],sg=S[3*t+l];for(int j=0;j<3;j++){K[l][j]=sg*kv[3*a+j];memcpy(u[l][2*j],z[a][2*j],sizeof(V));double q=-sg;for(int i=0;i<W;i++)u[l][2*j+1][i]=q*z[a][2*j+1][i];}} // u = conj of the wave as it enters
+  for(int l=0;l<3;l++){int p=(l+1)%3,q=(l+2)%3;double*Q=K[l];for(int i=0;i<W;i++){double pr=Q[0]*u[p][0][i]+Q[1]*u[p][2][i]+Q[2]*u[p][4][i],pi=Q[0]*u[p][1][i]+Q[1]*u[p][3][i]+Q[2]*u[p][5][i],qr=Q[0]*u[q][0][i]+Q[1]*u[q][2][i]+Q[2]*u[q][4][i],qi=Q[0]*u[q][1][i]+Q[1]*u[q][3][i]+Q[2]*u[q][5][i];
+    for(int j=0;j<3;j++){double r=pr*u[q][2*j][i]-pi*u[q][2*j+1][i]+qr*u[p][2*j][i]-qi*u[p][2*j+1][i],w=pr*u[q][2*j+1][i]+pi*u[q][2*j][i]+qr*u[p][2*j+1][i]+qi*u[p][2*j][i];o[l][2*j][i]=w;o[l][2*j+1][i]=-r;}}} // -i*(r+iw)
+  double g=c*G[t];for(int l=0;l<3;l++){int a=I[3*t+l];double h=g*S[3*t+l];for(int j=0;j<3;j++)for(int i=0;i<W;i++){d[a][2*j][i]+=g*o[l][2*j][i];d[a][2*j+1][i]+=h*o[l][2*j+1][i];}}}
+ proj(d);}
+static void step(double dt){double w[4]={1/6.,1/3.,1/3.,1/6.},h[4]={0,.5,.5,1};long M=6L*W*m;double*X=(double*)x,*Y=(double*)y,*K=(double*)k,*Z=(double*)s;memcpy(Y,X,M*8);memset(Z,0,M*8);
+ for(int j=0;j<4;j++){f(y,k);double a=w[j],b=j<3?dt*h[j+1]:0;for(long i=0;i<M;i++){Z[i]+=a*K[i];Y[i]=X[i]+b*K[i];}}for(long i=0;i<M;i++)X[i]+=dt*Z[i];}
+int main(int ac,char**av){double dt=atof(av[1]),tm=atof(av[2]);int nb=atoi(av[3]);uint64_t z=atoll(av[4])*7919+13;double wm=atof(av[5]);if(scanf("%d %d %lf",&m,&nt,&c)!=3)return 1;
+ kv=malloc(24*m);n=malloc(8*m);F=malloc(8*m);I=malloc(12L*nt);S=malloc(12L*nt);G=malloc(4L*nt);for(int a=0;a<4;a++){X6*p=aligned_alloc(64,m*sizeof(X6));memset(p,0,m*sizeof(X6));if(a==0)x=p;else if(a==1)y=p;else if(a==2)k=p;else s=p;}
+ for(int a=0;a<m;a++)if(scanf("%lf %lf %lf %lf %lf",kv+3*a,kv+3*a+1,kv+3*a+2,n+a,F+a)!=5)return 1;for(int t=0;t<nt;t++)if(scanf("%d %d %d %d %d %d %f",I+3*t,S+3*t,I+3*t+1,S+3*t+1,I+3*t+2,S+3*t+2,G+t)!=7)return 1;
+ for(int i=0;i<W;i++){q0[i]=mix(&z);q1[i]=mix(&z);}for(int j=0;j<20;j++){double u[W];un(u);}noise(50);double*E=malloc(8*m),*R=malloc(8*m);
+ long N=tm/(dt*W*nb),wn=wm/dt;for(int b=-1;b<nb;b++){for(int a=0;a<m;a++)E[a]=R[a]=0;long K=b<0?wn:N,cnt=0;noise(dt/2);for(long j=0;j<K;j++){step(dt);if(b>=0&&j%4==0){noise(dt/2);f(x,k);cnt++;for(int a=0;a<m;a++){double e=0,r=0;for(int q=0;q<6;q++)for(int i=0;i<W;i++){e+=x[a][q][i]*x[a][q][i];r+=x[a][q][i]*k[a][q][i];}E[a]+=e;R[a]+=r;}noise(dt/2);}else noise(dt);}
+  if(b<0)continue;for(int a=0;a<m;a++)printf("%.7g ",E[a]/(cnt*2.*W));for(int a=0;a<m;a++)printf("%.7g ",R[a]/(cnt*2.*W));printf("\n");fflush(stdout);} // per flow direction: E=<|a_l|^2>, R=<Re a* da/dt>
+ return 0;}

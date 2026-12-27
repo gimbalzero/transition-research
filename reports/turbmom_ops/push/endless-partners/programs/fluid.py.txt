@@ -1,0 +1,55 @@
+"""Ludgera. Ring correction for the fluid: all flow directions across each wave, exact Navier-Stokes couplings, batches of ring shapes.
+Four points P1..P4: outer trio a=12, b=23, c=13; inner x=24, y=14, z=34. u(k)=i a(k), a(-k)=-a*(k); <a_l a_l*>=E per direction."""
+import numpy as np
+dot=lambda a,b:(a*b).sum(-1)
+def basis(k):
+    kn=np.linalg.norm(k,axis=-1,keepdims=True); h=k/np.where(kn>0,kn,1); t=np.where(abs(h[...,2:3])<.7,np.array([0,0,1.]),np.array([1.,0,0]))
+    e=np.cross(h,t); e/=np.linalg.norm(e,axis=-1,keepdims=True); return np.stack([e,np.cross(h,e)],-2)   # [...,2,3]
+def coup(k1,k2,k3,e1,e2,e3):   # k3=k1+k2; returns three [...,2,2,2] (dir of 1,2,3)
+    v=lambda k,e:np.einsum('...i,...li->...l',k,e); d=lambda e,g:np.einsum('...li,...mi->...lm',e,g)
+    k13=v(k1,e3);k12=v(k1,e2);k23=v(k2,e3);k21=v(k2,e1);k31=v(k3,e1);k32=v(k3,e2); d12=d(e1,e2);d13=d(e1,e3);d23=d(e2,e3)
+    A1=-(k13[...,None,None,:]*d12[...,None]+k12[...,None,:,None]*d13[...,:,None,:]); A2=-(k23[...,None,None,:]*d12[...,None]+k21[...,:,None,None]*d23[...,None,:,:])
+    A3=k31[...,:,None,None]*d23[...,None,:,:]+k32[...,None,:,None]*d13[...,:,None,:]; return A1,A2,A3
+def x3(s): return s[...,None,None,None]
+def Dt(A,E,m): return (A[0]*x3(E[1]*E[2])+A[1]*x3(E[0]*E[2])+A[2]*x3(E[0]*E[1]))/x3(m[0]+m[1]+m[2])
+def Tpair(A0,E,m): return Dt(A0,E,m)
+def Tring(Aa,Ab,Ac,E,m):
+    """E,m dict of arrays. Aa=(a,x,y)[a,x,y]; Ab=(b,z,x)[b,z,x]; Ac=(c,z,y)[c,z,y]; result [a,b,c]"""
+    Ea,Eb,Ec,Ex,Ey,Ez=(E[i] for i in 'abcxyz'); s=lambda q:sum(m[i] for i in q)
+    dA=Dt(Aa,(Ea,Ex,Ey),(m['a'],m['x'],m['y'])); dB=Dt(Ab,(Eb,Ez,Ex),(m['b'],m['z'],m['x'])); dC=Dt(Ac,(Ec,Ez,Ey),(m['c'],m['z'],m['y']))
+    e=lambda sub,*o:np.einsum(sub,*o,optimize=['einsum_path',(0,1)])
+    c4=lambda q:s(q)[...,None,None,None,None]
+    Qa=(e('...bzx,...czy->...xybc',Ab[2]*x3(Eb)+Ab[0]*x3(Ex),dC)+e('...czy,...bzx->...xybc',Ac[2]*x3(Ec)+Ac[0]*x3(Ey),dB))/c4('xybc')
+    Qb=(e('...axy,...czy->...xzac',Aa[1]*x3(Ea)+Aa[0]*x3(Ex),dC)+e('...czy,...axy->...xzac',Ac[1]*x3(Ec)+Ac[0]*x3(Ez),dA))/c4('xzac')
+    Qc=(e('...axy,...bzx->...yzab',Aa[2]*x3(Ea)+Aa[0]*x3(Ey),dB)+e('...bzx,...axy->...yzab',Ab[1]*x3(Eb)+Ab[0]*x3(Ez),dA))/c4('yzab')
+    return (e('...axy,...xybc->...abc',Aa[0],Qa)+e('...bzx,...xzac->...abc',Ab[0],Qb)+e('...czy,...yzab->...abc',Ac[0],Qc))/x3(s('abc'))
+def shape(ka,kb,kz):
+    """outer waves a,b and inner z=34 -> all six waves"""
+    c=ka+kb; return dict(a=ka,b=kb,c=c,z=kz,x=kb+kz,y=c+kz)
+def couplings(K):
+    e={i:basis(K[i]) for i in K}; t=lambda p,q,r:coup(K[p],K[q],K[r],e[p],e[q],e[r]); return t('a','b','c'),t('a','x','y'),t('b','z','x'),t('c','z','y')
+def give(A0,T): return [ (A*T).sum((-1,-2,-3)) for A in A0 ]   # energy gained by a,b,c (both directions summed)
+def Lring(A0,Aa,Ab,Ac,E,m):
+    """first ring correction to the zero-frequency loss of c (sum over its two directions); same for a,b after relabelling. c is the frozen outside swirl."""
+    # frozen c drives trio Ac=(c,z,y); <z y> per unit c; then Aa=(a,x,y), Ab=(b,z,x); output on trio A0=(a,b,c)
+    Ea,Eb,Ec,Ex,Ey,Ez=(E[i] for i in 'abcxyz'); s=lambda q:sum(m[i] for i in q); c3=lambda q:x3(s(q)); c4=lambda q:s(q)[...,None,None,None,None]; e=np.einsum
+    dA=Dt(Aa,(Ea,Ex,Ey),(m['a'],m['x'],m['y'])); dB=Dt(Ab,(Eb,Ez,Ex),(m['b'],m['z'],m['x'])); zy=(Ac[1]*x3(Ey)+Ac[2]*x3(Ez))/c3('zy')   # [c,z,y]
+    # <x y b> with y<-c z (Ac), and zy then Ab ; a = Aa x y
+    q1=(e('...czy,...bzx->...xybc',Ac[2],dB)+e('...bzx,...czy->...xybc',Ab[0]*x3(Ex)+Ab[2]*x3(Eb),zy))/c4('xyb')
+    q2=(e('...czy,...axy->...xzac',Ac[1],dA)+e('...axy,...czy->...xzac',Aa[0]*x3(Ex)+Aa[1]*x3(Ea),zy))/c4('xza')
+    ab=(e('...axy,...xybc->...abc',Aa[0],q1)+e('...bzx,...xzac->...abc',Ab[0],q2))/c3('ab')
+    return -(A0[2]*ab).sum((-1,-2,-3))
+def Lpair(A0,E,m): return -(A0[2]*(A0[0]*x3(E['b'])+A0[1]*x3(E['a']))/x3(m['a']+m['b'])).sum((-1,-2,-3))
+def carryc(k1,k2,k3,e1,e2,e3,soft):
+    v=lambda k,e:np.einsum('...i,...li->...l',k,e); I=np.eye(2); Z=np.zeros(k1.shape[:-1]+(2,2,2))
+    if soft==2: return -v(k1,e2)[...,None,:,None]*I[:,None,:],Z,v(k3,e2)[...,None,:,None]*I[:,None,:]
+    if soft==3: return -v(k1,e3)[...,None,None,:]*I[:,:,None],-v(k2,e3)[...,None,None,:]*I[:,:,None],Z
+def carry(A0,K,E,m,j):
+    """pure carrying: point 4 slid onto outer point j except for the slow wave itself (its flow direction, energy, rate). j=3: z slow; 2: x slow; 1: y slow"""
+    a,b,c=K['a'],K['b'],K['c'];ea,eb,ec=basis(a),basis(b),basis(c);s={3:'z',2:'x',1:'y'}[j];es=basis(K[s]); q={3:dict(x='b',y='c'),2:dict(z='b',y='a'),1:dict(x='a',z='c')}[j]
+    EE={i:E[i] for i in 'abc'};mm={i:m[i] for i in 'abc'};EE[s]=E[s];mm[s]=m[s]
+    for i,o in q.items(): EE[i]=E[o];mm[i]=m[o]
+    if j==3: Aa=coup(a,b,c,ea,eb,ec);Ab=carryc(b,None,b,eb,es,eb,2);Ac=carryc(c,None,c,ec,es,ec,2)
+    if j==2: Aa=carryc(a,None,a,ea,es,ea,2);Ab=carryc(b,-b,None,eb,eb,es,3);Ac=coup(c,-b,a,ec,eb,ea)
+    if j==1: Aa=carryc(a,-a,None,ea,ea,es,3);Ab=coup(b,-c,-a,eb,ec,ea);Ac=carryc(c,-c,None,ec,ec,es,3)
+    return Tring(Aa,Ab,Ac,EE,mm)

@@ -1,0 +1,44 @@
+# the fluid formula (sum over partners, then over the free inner wave) against the real-variable net of the same lattice
+import itertools,sys; from fluid import *; from ringlib import ringnet; from series import exact,pair4
+r=np.random.default_rng(3); K=[np.array(k) for k in itertools.product(range(-1,2),repeat=3) if 0<sum(x*x for x in k)<=2]; key={tuple(k):i for i,k in enumerate(K)}; N=len(K)
+half=[i for i,k in enumerate(K) if tuple(k)>(0,0,0)]; En=np.zeros(N); mu=np.zeros(N)
+for i in half: j=key[tuple(-K[i])]; En[i]=En[j]=r.uniform(.2,1); mu[i]=mu[j]=r.uniform(.6,1.4)
+B=basis(np.array(K,float)[half]); 
+# real variables: a_l(k)=(v0+i v1)/sqrt2 for k in half
+hi={h:i for i,h in enumerate(half)}; m=4*len(half); val=np.zeros((N,m,3),complex)
+for i,h in enumerate(half):
+    for l in range(2): val[h,4*i+2*l]=B[i,l]/2**.5; val[h,4*i+2*l+1]=1j*B[i,l]/2**.5
+    val[key[tuple(-K[h])]]=-val[h].conj()
+tr={}
+for i,h in enumerate(half):
+    kk=K[h].astype(float); Q=np.zeros((m,m,3),complex)
+    for p in range(N):
+        q=key.get(tuple(K[h]-K[p]))
+        if q is None: continue
+        Q+=.5*(np.einsum('i,ui,vj->uvj',kk,val[p],val[q])+np.einsum('i,vi,uj->uvj',kk,val[q],val[p]))
+    for l in range(2):
+        z=2**.5*np.einsum('uvj,j->uv',Q,B[i,l])
+        for part,o in ((z.real,0),(z.imag,1)):
+            S=part+part.T
+            for u,v in zip(*np.nonzero(abs(np.triu(S,1))>1e-12)): tr.setdefault(tuple(sorted((4*i+2*l+o,u,v))),{})[4*i+2*l+o]=S[u,v]
+            assert abs(np.diag(part)).max()<1e-12
+TR=list(tr); A=np.array([[tr[t].get(a,0) for a in t] for t in TR]); assert all(len(set(t))==3 for t in TR); print('waves',N,'real swirls',m,'trios',len(TR),'energy',abs(A.sum(1)).max(),flush=True)
+v=lambda x:np.repeat(x[half],4); T=ringnet(TR,A,v(mu),v(En)); got=np.zeros(m)
+for q,t in enumerate(TR):
+    for j in range(3): got[t[j]]+=A[q][j]*T[q]
+got=got.reshape(-1,4).sum(1)/2        # sum over directions, mean of the two parts
+KA=np.array(K,float); sh=lambda k:key.get(tuple(np.round(k).astype(int)))
+out=np.zeros(len(half)); cnt=0
+for i,h in enumerate(half):
+    rows=[]
+    for a in range(N):
+        b=sh(KA[h]-KA[a])
+        if b is None: continue
+        for z in range(N):
+            x=sh(KA[b]+KA[z]); y=sh(KA[h]+KA[z])
+            if x is not None and y is not None: rows.append((a,b,h,z,x,y))
+    R=np.array(rows); cnt+=len(R); S=shape(KA[R[:,0]],KA[R[:,1]],KA[R[:,3]]); A0,Aa,Ab,Ac=couplings(S); ix=dict(zip('abczxy',R.T))
+    out[i]=.5*give(A0,Tring(Aa,Ab,Ac,{k:En[j] for k,j in ix.items()},{k:mu[j] for k,j in ix.items()}))[2].sum()
+print('rings',cnt,'\nreal net ',got,'\nfluid sum',out,'\nmax diff',abs(got-out).max())
+if len(sys.argv)>1:
+    n=np.round(v(mu),3);F=v(En); Ex,_=exact(TR,A,n,F,4); E2,E4=pair4(TR,A,n,F); print('exact series c4-pairs',(n*(Ex[2]-E4)).reshape(-1,4).sum(1)/2)

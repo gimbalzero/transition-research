@@ -1,0 +1,12 @@
+import sys,time; from lat import *
+for kw in (dict(),dict(damp=2.,weak=0.)):
+  s=Lat(1,**kw).weights();TR=s.trios();c=None
+  for sh in (.5,.7,.85,.95):
+    t=time.time()
+    try: c,r=s.setc(sh,c0=c)
+    except RuntimeError as e: print('no c',sh,e);break
+    m0=(s.n+r['ex']);print(kw,sh,'c %.3f h %.3f'%(c,r['h']),'share %.2f..%.2f'%(r['share'].min(),r['share'].max()),'rates %.1f..%.1f'%(m0.min(),m0.max()),'E',r['E'][[0,2,-1]].round(3),'tail %.0e'%r['tail'],'richardson step %+.5f'%s.pairx(c)['dh'],'%.1fs'%(time.time()-t),flush=True)
+    t=time.time()
+    u=c*3*np.sqrt(2*(s.mult*r["E"]).sum()); print("   sweep rate %.1f"%u)
+    for dt in (.4/u,.2/u):
+        q=s.run(TR,np.ones(len(TR)),c,dt,1500.,20,99);print('   dt %.4f h %.3f se %.4f raw se %.4f hR %.3f  %.1fs'%(dt,q['h'],q['se'],q['seraw'],q['hR'],time.time()-t),flush=True)
