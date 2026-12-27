@@ -1,0 +1,120 @@
+start II d 1 S tau0 0 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes
+    candidate           | all 0.198 [0.184, 0.213] | k1zero 0.187 [0.155, 0.221] | k1not 0.205 [0.187, 0.226] | age change 0.0002
+    1c                  | all 0.249 [0.235, 0.264] | k1zero 0.233 [0.201, 0.268] | k1not 0.259 [0.241, 0.280] | age change 0.0002
+    linear+h            | all 0.231 [0.217, 0.245] | k1zero 0.214 [0.182, 0.248] | k1not 0.241 [0.223, 0.262] | age change 0.0002
+    memory off, cap     | all 0.394 [0.379, 0.410] | k1zero 0.342 [0.309, 0.379] | k1not 0.425 [0.403, 0.449] | age change 0.0001
+    memory off, no cap  | all 0.767 [0.745, 0.789] | k1zero 0.752 [0.708, 0.801] | k1not 0.777 [0.747, 0.810] | age change 0.0002
+    candidate, no cap   | all 0.240 [0.225, 0.256] | k1zero 0.241 [0.209, 0.276] | k1not 0.240 [0.221, 0.262] | ends without age change
+    WORD follows | half width 0.014, lower end of M(memory off) - M: no cap 0.558, with cap 0.192, trivial follows: no, rivals settled: yes
+start II d 1 S tau0 0 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes
+    candidate           | all 0.169 [0.155, 0.185] | k1zero 0.185 [0.156, 0.217] | k1not 0.156 [0.138, 0.176] | age change 0.0001
+    1c                  | all 0.243 [0.228, 0.259] | k1zero 0.257 [0.225, 0.292] | k1not 0.231 [0.211, 0.252] | age change 0.0001
+    linear+h            | all 0.210 [0.195, 0.225] | k1zero 0.223 [0.193, 0.256] | k1not 0.199 [0.180, 0.219] | age change 0.0001
+    memory off, cap     | all 0.421 [0.405, 0.437] | k1zero 0.389 [0.354, 0.427] | k1not 0.444 [0.422, 0.468] | age change 0.0001
+    memory off, no cap  | all 0.983 [0.958, 1.009] | k1zero 1.016 [0.965, 1.073] | k1not 0.956 [0.921, 0.993] | age change 0.0001
+    candidate, no cap   | all 0.208 [0.193, 0.223] | k1zero 0.236 [0.205, 0.270] | k1not 0.182 [0.162, 0.202] | ends without age change
+    WORD follows | half width 0.015, lower end of M(memory off) - M: no cap 0.798, with cap 0.244, trivial follows: no, rivals settled: yes
+start II d 1 S tau0 2 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | memory off without cap: broken
+    candidate           | all 0.101 [0.084, 0.115] | k1zero 0.041 [0.000, 0.071] | k1not 0.172 [0.154, 0.189] | age change 0.0004
+    1c                  | all 0.106 [0.090, 0.121] | k1zero 0.051 [0.000, 0.081] | k1not 0.176 [0.159, 0.194] | age change 0.0004
+    linear+h            | all 0.102 [0.085, 0.116] | k1zero 0.043 [0.000, 0.073] | k1not 0.172 [0.155, 0.190] | age change 0.0004
+    round               | all 0.182 [0.156, 0.208] | k1zero 0.168 [0.129, 0.203] | k1not 0.210 [0.197, 0.224] | age change 0.0005
+    memory off, cap     | all 0.231 [0.204, 0.262] | k1zero 0.215 [0.176, 0.259] | k1not 0.263 [0.241, 0.285] | age change 0.0003
+    memory off, no cap  | all 0.435 [0.407, 0.467] | k1zero 0.387 [0.350, 0.431] | k1not 0.528 [0.499, 0.557] | age change 0.0004
+    trivial             | all 0.648 [0.641, 0.655] | k1zero 0.590 [0.579, 0.600] | k1not 0.762 [0.755, 0.770] | age change 0.0002
+    candidate, no cap   | all 0.122 [0.108, 0.135] | k1zero 0.049 [0.000, 0.076] | k1not 0.208 [0.189, 0.227] | ends without age change
+    WORD follows | half width 0.016, lower end of M(memory off) - M: no cap 0.300, with cap 0.097, trivial follows: no, rivals settled: yes
+    lower net, labels 3: candidate 0.121 [0.097, 0.147], half step 0.0000 | upper end of M(lower) - M(wider) 0.050, of M(wider) - M(lower) 0.008
+start II d 1 S tau0 2 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | memory off without cap: broken
+    candidate           | all 0.063 [0.000, 0.090] | k1zero 0.041 [0.000, 0.078] | k1not 0.176 [0.163, 0.191] | age change 0.0002
+    1c                  | all 0.066 [0.008, 0.091] | k1zero 0.046 [0.000, 0.080] | k1not 0.175 [0.160, 0.190] | age change 0.0002
+    linear+h            | all 0.063 [0.000, 0.090] | k1zero 0.043 [0.000, 0.080] | k1not 0.172 [0.158, 0.188] | age change 0.0002
+    round               | all 0.139 [0.097, 0.176] | k1zero 0.132 [0.081, 0.173] | k1not 0.198 [0.187, 0.210] | age change 0.0003
+    memory off, cap     | all 0.201 [0.163, 0.245] | k1zero 0.197 [0.156, 0.245] | k1not 0.240 [0.218, 0.263] | age change 0.0002
+    memory off, no cap  | all 0.354 [0.310, 0.404] | k1zero 0.316 [0.266, 0.373] | k1not 0.651 [0.622, 0.681] | age change 0.0003
+    trivial             | all 0.626 [0.616, 0.635] | k1zero 0.608 [0.596, 0.620] | k1not 0.803 [0.798, 0.808] | age change 0.0001
+    candidate, no cap   | all 0.076 [0.040, 0.099] | k1zero 0.052 [0.000, 0.084] | k1not 0.205 [0.189, 0.221] | ends without age change
+    WORD follows | half width 0.045, lower end of M(memory off) - M: no cap 0.223, with cap 0.078, trivial follows: no, rivals settled: yes
+    lower net, labels 3: candidate 0.114 [0.072, 0.152], half step 0.0000 | upper end of M(lower) - M(wider) 0.108, of M(wider) - M(lower) -0.003
+start II d 1 S tau0 4 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | memory off without cap: broken
+    candidate           | all 0.120 [0.072, 0.168] | k1zero 0.116 [0.061, 0.170] | k1not 0.154 [0.136, 0.172] | age change 0.0007
+    1c                  | all 0.112 [0.069, 0.159] | k1zero 0.107 [0.056, 0.159] | k1not 0.155 [0.138, 0.173] | age change 0.0007
+    linear+h            | all 0.113 [0.067, 0.159] | k1zero 0.107 [0.053, 0.160] | k1not 0.156 [0.139, 0.174] | age change 0.0007
+    round               | all 0.143 [0.117, 0.173] | k1zero 0.142 [0.113, 0.174] | k1not 0.156 [0.142, 0.171] | age change 0.0011
+    memory off, cap     | all 0.218 [0.182, 0.259] | k1zero 0.218 [0.180, 0.263] | k1not 0.217 [0.198, 0.237] | age change 0.0011
+    memory off, no cap  | all 0.353 [0.328, 0.384] | k1zero 0.319 [0.291, 0.352] | k1not 0.607 [0.576, 0.640] | age change 0.0011
+    trivial             | all 0.736 [0.728, 0.744] | k1zero 0.722 [0.714, 0.731] | k1not 0.866 [0.862, 0.870] | age change 0.0001
+    candidate, no cap   | all 0.133 [0.097, 0.173] | k1zero 0.114 [0.068, 0.163] | k1not 0.257 [0.235, 0.278] | ends without age change
+    WORD follows | half width 0.048, lower end of M(memory off) - M: no cap 0.196, with cap 0.071, trivial follows: no, rivals settled: yes
+    lower net, labels 3: candidate 0.079 [0.046, 0.105], half step 0.0000 | upper end of M(lower) - M(wider) 0.015, of M(wider) - M(lower) 0.099
+start II d 1 S tau0 4 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | memory off without cap: broken | label change of Y above .03: the cut flow isn't settled there
+    candidate           | all 0.181 [0.140, 0.228] | k1zero 0.181 [0.140, 0.228] | k1not 0.266 [0.256, 0.275] | age change 0.0002
+    1c                  | all 0.203 [0.166, 0.246] | k1zero 0.203 [0.166, 0.246] | k1not 0.278 [0.268, 0.287] | age change 0.0002
+    linear+h            | all 0.186 [0.148, 0.229] | k1zero 0.186 [0.148, 0.229] | k1not 0.278 [0.268, 0.287] | age change 0.0003
+    round               | all 0.170 [0.111, 0.218] | k1zero 0.170 [0.111, 0.218] | k1not 0.308 [0.298, 0.318] | age change 0.0013
+    memory off, cap     | all 0.334 [0.293, 0.383] | k1zero 0.334 [0.293, 0.383] | k1not 0.315 [0.305, 0.324] | age change 0.0007
+    memory off, no cap  | all 0.453 [0.394, 0.519] | k1zero 0.453 [0.394, 0.519] | k1not 0.796 [0.769, 0.825] | age change 0.0003
+    trivial             | all 0.652 [0.643, 0.662] | k1zero 0.651 [0.643, 0.661] | k1not 0.923 [0.921, 0.925] | age change 0.0001
+    candidate, no cap   | all 0.136 [0.098, 0.178] | k1zero 0.136 [0.097, 0.178] | k1not 0.328 [0.324, 0.333] | ends without age change
+    WORD follows | half width 0.044, lower end of M(memory off) - M: no cap 0.243, with cap 0.144, trivial follows: no, rivals settled: yes
+    lower net, labels 3: candidate 0.179 [0.152, 0.205], half step 0.0000 | upper end of M(lower) - M(wider) 0.045, of M(wider) - M(lower) 0.057
+start II d 2 S tau0 0 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes
+    candidate           | all 0.194 [0.187, 0.201] | k1zero 0.185 [0.165, 0.207] | k1not 0.196 [0.189, 0.204] | age change 0.0002
+    1c                  | all 0.242 [0.235, 0.249] | k1zero 0.230 [0.208, 0.252] | k1not 0.245 [0.237, 0.254] | age change 0.0001
+    linear+h            | all 0.225 [0.218, 0.232] | k1zero 0.212 [0.192, 0.234] | k1not 0.228 [0.220, 0.236] | age change 0.0001
+    memory off, cap     | all 0.370 [0.362, 0.377] | k1zero 0.333 [0.311, 0.357] | k1not 0.378 [0.369, 0.387] | age change 0.0001
+    memory off, no cap  | all 0.739 [0.728, 0.751] | k1zero 0.728 [0.695, 0.764] | k1not 0.742 [0.728, 0.755] | age change 0.0002
+    candidate, no cap   | all 0.236 [0.229, 0.243] | k1zero 0.231 [0.209, 0.255] | k1not 0.237 [0.229, 0.246] | ends without age change
+    WORD follows | half width 0.007, lower end of M(memory off) - M: no cap 0.538, with cap 0.172, trivial follows: no, rivals settled: yes
+start II d 2 S tau0 0 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes
+    candidate           | all 0.154 [0.146, 0.161] | k1zero 0.150 [0.130, 0.171] | k1not 0.155 [0.146, 0.164] | age change 0.0001
+    1c                  | all 0.222 [0.215, 0.231] | k1zero 0.214 [0.192, 0.239] | k1not 0.225 [0.215, 0.234] | age change 0.0001
+    linear+h            | all 0.191 [0.184, 0.199] | k1zero 0.184 [0.163, 0.206] | k1not 0.193 [0.184, 0.203] | age change 0.0001
+    memory off, cap     | all 0.373 [0.364, 0.381] | k1zero 0.333 [0.309, 0.360] | k1not 0.382 [0.372, 0.392] | age change 0.0001
+    memory off, no cap  | all 0.929 [0.914, 0.943] | k1zero 0.921 [0.881, 0.966] | k1not 0.931 [0.913, 0.948] | age change 0.0001
+    candidate, no cap   | all 0.192 [0.184, 0.201] | k1zero 0.190 [0.168, 0.215] | k1not 0.193 [0.183, 0.202] | ends without age change
+    WORD follows | half width 0.008, lower end of M(memory off) - M: no cap 0.765, with cap 0.215, trivial follows: no, rivals settled: yes
+start II d 2 S tau0 2 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes
+    candidate           | all 0.100 [0.086, 0.111] | k1zero 0.092 [0.055, 0.120] | k1not 0.104 [0.093, 0.115] | age change 0.0003
+    1c                  | all 0.104 [0.092, 0.115] | k1zero 0.090 [0.056, 0.117] | k1not 0.112 [0.101, 0.122] | age change 0.0003
+    linear+h            | all 0.102 [0.089, 0.113] | k1zero 0.090 [0.054, 0.118] | k1not 0.109 [0.097, 0.119] | age change 0.0003
+    round               | all 0.188 [0.174, 0.202] | k1zero 0.220 [0.193, 0.245] | k1not 0.165 [0.151, 0.180] | age change 0.0004
+    memory off, cap     | all 0.224 [0.211, 0.238] | k1zero 0.225 [0.197, 0.255] | k1not 0.223 [0.210, 0.237] | age change 0.0003
+    memory off, no cap  | all 0.435 [0.421, 0.451] | k1zero 0.400 [0.368, 0.434] | k1not 0.456 [0.440, 0.472] | age change 0.0004
+    trivial             | all 0.641 [0.636, 0.645] | k1zero 0.589 [0.582, 0.597] | k1not 0.671 [0.665, 0.677] | age change 0.0002
+    candidate, no cap   | all 0.118 [0.106, 0.128] | k1zero 0.093 [0.057, 0.120] | k1not 0.131 [0.121, 0.140] | ends without age change
+    WORD follows | half width 0.013, lower end of M(memory off) - M: no cap 0.315, with cap 0.107, trivial follows: no, rivals settled: yes
+    lower net, labels 6: candidate 0.097 [0.085, 0.109], half step 0.0000 | upper end of M(lower) - M(wider) 0.016, of M(wider) - M(lower) 0.019
+start II d 2 S tau0 2 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | label change of Y above .03: the cut flow isn't settled there
+    candidate           | all 0.113 [0.095, 0.129] | k1zero 0.116 [0.084, 0.142] | k1not 0.110 [0.096, 0.122] | age change 0.0003
+    1c                  | all 0.107 [0.090, 0.123] | k1zero 0.104 [0.071, 0.130] | k1not 0.111 [0.097, 0.122] | age change 0.0003
+    linear+h            | all 0.110 [0.092, 0.126] | k1zero 0.110 [0.078, 0.136] | k1not 0.109 [0.095, 0.121] | age change 0.0003
+    round               | all 0.174 [0.155, 0.190] | k1zero 0.194 [0.167, 0.217] | k1not 0.146 [0.130, 0.160] | age change 0.0003
+    memory off, cap     | all 0.186 [0.170, 0.203] | k1zero 0.182 [0.154, 0.213] | k1not 0.190 [0.173, 0.208] | age change 0.0003
+    memory off, no cap  | all 0.385 [0.364, 0.405] | k1zero 0.349 [0.316, 0.384] | k1not 0.423 [0.401, 0.445] | age change 0.0003
+    trivial             | all 0.676 [0.670, 0.681] | k1zero 0.612 [0.603, 0.621] | k1not 0.743 [0.736, 0.750] | age change 0.0001
+    candidate, no cap   | all 0.119 [0.103, 0.134] | k1zero 0.115 [0.085, 0.140] | k1not 0.124 [0.111, 0.137] | ends without age change
+    WORD follows, the cap alone would do it | half width 0.017, lower end of M(memory off) - M: no cap 0.240, with cap 0.047, trivial follows: no, rivals settled: yes
+    lower net, labels 6: candidate 0.103 [0.086, 0.119], half step 0.0000 | upper end of M(lower) - M(wider) 0.015, of M(wider) - M(lower) 0.034
+start II d 2 S tau0 4 age 1 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | label change of Y above .03: the cut flow isn't settled there
+    candidate           | all 0.114 [0.100, 0.128] | k1zero 0.113 [0.087, 0.137] | k1not 0.116 [0.105, 0.126] | age change 0.0007
+    1c                  | all 0.115 [0.101, 0.129] | k1zero 0.113 [0.087, 0.137] | k1not 0.117 [0.106, 0.127] | age change 0.0007
+    linear+h            | all 0.113 [0.100, 0.127] | k1zero 0.111 [0.086, 0.135] | k1not 0.115 [0.105, 0.126] | age change 0.0007
+    round               | all 0.184 [0.171, 0.196] | k1zero 0.183 [0.160, 0.205] | k1not 0.185 [0.177, 0.194] | age change 0.0007
+    memory off, cap     | all 0.158 [0.144, 0.173] | k1zero 0.154 [0.129, 0.180] | k1not 0.163 [0.147, 0.178] | age change 0.0009
+    memory off, no cap  | all 0.339 [0.323, 0.355] | k1zero 0.279 [0.252, 0.306] | k1not 0.392 [0.372, 0.411] | age change 0.0008
+    trivial             | all 0.773 [0.770, 0.777] | k1zero 0.694 [0.688, 0.699] | k1not 0.848 [0.844, 0.852] | age change 0.0001
+    candidate, no cap   | all 0.139 [0.128, 0.150] | k1zero 0.127 [0.105, 0.148] | k1not 0.151 [0.140, 0.163] | ends without age change
+    WORD follows, the cap alone would do it | half width 0.014, lower end of M(memory off) - M: no cap 0.202, with cap 0.025, trivial follows: no, rivals settled: yes
+    lower net, labels 6: candidate 0.110 [0.097, 0.122], half step 0.0000 | upper end of M(lower) - M(wider) 0.014, of M(wider) - M(lower) 0.024
+start II d 2 S tau0 4 age 1.5 tau0 | half step on 100 pairs: change of Y 0.0000, within .01: yes | memory off without cap: broken | label change of Y above .03: the cut flow isn't settled there
+    candidate           | all 0.151 [0.134, 0.168] | k1zero 0.154 [0.130, 0.178] | k1not 0.143 [0.134, 0.153] | age change 0.0006
+    1c                  | all 0.152 [0.136, 0.169] | k1zero 0.156 [0.132, 0.179] | k1not 0.145 [0.136, 0.155] | age change 0.0007
+    linear+h            | all 0.151 [0.134, 0.167] | k1zero 0.154 [0.130, 0.177] | k1not 0.145 [0.135, 0.154] | age change 0.0008
+    round               | all 0.212 [0.198, 0.226] | k1zero 0.208 [0.187, 0.228] | k1not 0.220 [0.213, 0.226] | age change 0.0007
+    memory off, cap     | all 0.168 [0.151, 0.186] | k1zero 0.173 [0.150, 0.199] | k1not 0.158 [0.143, 0.171] | age change 0.0011
+    memory off, no cap  | all 0.386 [0.362, 0.409] | k1zero 0.364 [0.332, 0.397] | k1not 0.427 [0.406, 0.448] | age change 0.0006
+    trivial             | all 0.733 [0.730, 0.737] | k1zero 0.669 [0.664, 0.676] | k1not 0.848 [0.846, 0.851] | age change 0.0001
+    candidate, no cap   | all 0.173 [0.158, 0.187] | k1zero 0.170 [0.149, 0.190] | k1not 0.179 [0.166, 0.192] | ends without age change
+    WORD averages near, memory not tested | half width 0.017, lower end of M(memory off) - M: no cap 0.203, with cap -0.005, trivial follows: no, rivals settled: yes
+    lower net, labels 6: candidate 0.140 [0.125, 0.153], half step 0.0000 | upper end of M(lower) - M(wider) 0.011, of M(wider) - M(lower) 0.035

@@ -1,0 +1,9 @@
+cell start I S tau0 2 age 1 | follows | upper end of M(wider net) - M(lower) 0.015: counts
+cell start I S tau0 2 age 1.5 | follows | upper end of M(wider net) - M(lower) 0.034: counts
+cell start I S tau0 4 age 1 | follows, the cap alone would do it | upper end of M(wider net) - M(lower) 0.026: counts
+cell start I S tau0 4 age 1.5 | follows, the cap alone would do it | upper end of M(wider net) - M(lower) 0.029: counts
+cell start II S tau0 2 age 1 | follows | upper end of M(wider net) - M(lower) 0.019: counts
+cell start II S tau0 2 age 1.5 | follows, the cap alone would do it | upper end of M(wider net) - M(lower) 0.034: counts
+cell start II S tau0 4 age 1 | follows, the cap alone would do it | upper end of M(wider net) - M(lower) 0.024: counts
+cell start II S tau0 4 age 1.5 | averages near, memory not tested | 
+misses that count 0 | the net's or the cut's 0 | follows that count 7 | WHOLE ANSWER: go on
