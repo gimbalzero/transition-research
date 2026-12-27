@@ -1,0 +1,4 @@
+start I d 1 S tau0 0 candidate          labels 4 ages 12 | finite yes | exchange sum 6e-15 
+start I d 1 S tau0 0 candidate          labels 4 ages 24 | finite yes | exchange sum 6e-15 
+start I d 1 S tau0 0 1c                 labels 4 ages 12 | finite yes | exchange sum 3e-16 
+start I d 1 S tau0 0 1c                 labels 4 ages 24 | finite yes | exchange sum 8e-15 
