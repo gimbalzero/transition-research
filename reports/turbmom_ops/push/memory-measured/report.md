@@ -2,7 +2,7 @@
 **INTERIM. One speed of two for trios; trio words have not been audited. Joint words need set 5 (about 08:00 to 09:00 UTC).**
 
 **Answer in five lines.**
-1. Asked: is the memory of three like-sized swirls the same as with a much larger partner? **At the first speed yes, as far as we can see:** both are off the theory by nearly the same factor (0.74 and 0.79 in length of memory; line for "alike" 15%, widest interval 9%).
+1. Asked: is the memory of three like-sized swirls the same as with a much larger partner? **At the first speed yes, as far as we can see:** both are off the theory by nearly the same factor (f 0.74 and 0.79, see section 1; line for "alike" 15%, widest interval 9%).
 2. But the theory's memory is too long for both: trios forget about 1.3 times faster than Kaneda's theory says for the same box, stirring and waves.
 3. Single swirls, both speeds, audited: the answer to a nudge lasts as long as the theory says; the two-time average is shorter at every size. The theory has one curve for both.
 4. This was expected beforehand from the single swirls (`amendment.md`, A4). It is not a blind prediction, and it doesn't show why.
@@ -58,4 +58,4 @@ Known before: Matsumoto, Otsuki, Ooshida and Goto (J. Fluid Mech. 919, A9, 2021)
 - The second speed, and an audit of the trio result by a fresh judge.
 - Why trios forget faster than the theory. That the two-time averages are shorter fits it, but fitting isn't showing.
 - Partner size at small waves and at size ratios beyond 13.
-- New papers for `papers.md`: Matsumoto et al. (above); Gotoh, Rogallo, Herring and Kraichnan (Phys. Fluids A 5, 1993); Kaneda, Ishihara and Gotoh (Phys. Fluids 11, 1999).
+- New papers for `papers.md`: Matsumoto et al. (above); Gotoh, Rogallo, Herring and Kraichnan (Phys. Fluids A 5, 2846, 1993); Kaneda, Ishihara and Gotoh (Phys. Fluids 11, 2154, 1999).
