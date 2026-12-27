@@ -41,3 +41,5 @@ Started 08:50 at commit cfd8419, 4 threads, nothing beside it. No flow value rea
 - 23:27: t = 46.751 of 50, 1.401 s/step, expected end about 00:27 on 27 Dec, 49 GB free, slow steps.
 - 23:56: t = 48.501 of 50, 1.397 s/step, expected end about 00:24 on 27 Dec, 48 GB free, nothing odd.
 - 00:23 (27 Dec): run ended at t = 50.000, step 40057, exit 0, 1.396 s/step, 200 snapshots on this machine (9.4 GB), 48 GB free. Nothing of the flow read.
+- 27 Dec: read once by read_E.md (9d2c8db) after the coordinator's go. 200 snapshots on this machine, sha256 of all concatenated: a60dee3897238ac61789d1e1fdb607e2d26bf6f01f275dcfde431dc36c988904.
+  The program's words: `data/box_E.txt`; what else was printed: `data/E_read_printed.txt`. For the whole: undecided, "Forty time units can't tell".
