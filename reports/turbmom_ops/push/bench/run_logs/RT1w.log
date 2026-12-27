@@ -191,3 +191,15 @@ RT1w t 18.90  energy 4.3355  share of <uv> 0.655  lowest 0.0e+00 own 0.0e+00  bu
 RT1w t 19.00  energy 4.3362  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.5e-06
 RT1w t 19.10  energy 4.3369  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
 RT1w t 19.20  energy 4.3377  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.30  energy 4.3384  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.40  energy 4.3392  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.50  energy 4.3399  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.60  energy 4.3406  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.70  energy 4.3414  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.80  energy 4.3421  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 19.90  energy 4.3428  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT1w t 20.00  energy 4.3436  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+row guard: clear
+WORD RT1w: lives for 20 units (slopes of ln energy 0.0017, ln largest <uv> 0.0019 a unit)  at t = 20.00; lowest average -2.2e-17, of its own wave -2.2e-17; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00 0.01 0.00 0.00 0.00 -0.00 -0.00 -0.00 0.00 0.00 0.00 -0.00 -0.00 -0.00 -0.00 -0.00
+end state: energy 4.3435591772198618, sha256 of R b7fa036a13d2159f9edbe06c57ce212c062334d89b137f8b90a004c476c9780d
+DONE exit 0
