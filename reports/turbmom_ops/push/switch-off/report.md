@@ -53,7 +53,7 @@ The other five, and all heights: [curves](removals.log). The drain row (finest b
 it isn't steady: its curve is in the log, marked, and isn't quoted here. The blow-up says nothing on how large the effect is.
 
 ## Energy
-The 17 marked runs of each grid: check still running; the figures go here.
+All 34 marked runs, each carried on for 10 time units from its last field, lose at most 0.23% in total and 0.27% in the worst unit on A, 0.12% and 0.17% on B (line 1%; [log](energy_marked.log)). No word needs a mark.
 The nine removals that lived and all nine controls: within 0.3% ([removals](blowup.log), [controls](energy_controls.log)). True flow, for comparison: 0.14%.
 
 ## Always to be said with these results
