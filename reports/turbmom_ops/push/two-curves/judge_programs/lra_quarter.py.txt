@@ -1,0 +1,79 @@
+# inertial range, round, made on paper: Kaneda's theory (check: Ko) and first-order effect of the difference D. g(x), x=k^(2/3) tau; E=k^-5/3 (K=1,eps free)
+import numpy as np,sys
+nl=int(sys.argv[1]);na=int(sys.argv[2]);L=float(sys.argv[3]); nt=241
+s=np.linspace(0,14,nt) if False else np.concatenate([np.linspace(0,8,nt)]); dx=s[1]-s[0]
+rad=lambda k:k**(-11/3)/(4*np.pi)
+# integration over p vector: ln p grid x angle
+lp=(np.arange(nl)+.5)/nl*2*L-L; dl=lp[1]-lp[0]; mu,wm=np.polynomial.legendre.leggauss(na)
+p=np.exp(lp)[:,None]; q=np.sqrt(1+p*p+2*p*mu); wt=2*np.pi*p**3*dl*wm    # here partner sum k+p
+kern=2*rad(p)*(1-mu**2)*(p**2*(1-mu**2)/2)/q**2*wt; kp=kern.sum(1)
+from scipy.optimize import brentq
+def cum(y): return np.concatenate([[0],np.cumsum((y[1:]+y[:-1])/2)*dx])
+g=np.exp(-s**2/2)
+for it in range(200):
+    c=cum(g); h=sum(w*np.interp(a*s,s,c,right=c[-1])/a for w,a in zip(kp,p[:,0]**(2/3)))
+    gn=np.exp(-cum(h)); e=abs(gn-g).max(); g=.5*g+.5*gn
+    if e<1e-11: break
+lrate=h
+def leg(f,a,right=0.): return np.interp(a*s,s,f,right=right)
+# trios k+p+q=0, k=(1,0,0)
+def tens(vk,vp,vq,rk,rp,rq):
+    PP=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+    Rk,Rp,Rq=PP(vk)*rk,PP(vp)*rp,PP(vq)*rq
+    # du_k*/dt = sum n, u_-k = -i? use M: d u_k*_a/dt = i/2 P_k[(k.a)c+(k.c)a] summed over ordered pairs (dims as equation.md)
+    B=lambda k:.5j*(np.einsum('b,dc->dbc',k,PP(k))+np.einsum('c,db->dbc',k,PP(k)))
+    bk,bp,bq=B(vk),B(vp),B(vq)
+    s1=2*np.einsum('ade,bd,ce->abc',bk.conj(),Rp,Rq);s2=2*np.einsum('bde,cd,ae->abc',bp.conj(),Rq,Rk);s3=2*np.einsum('cde,ad,be->abc',bq.conj(),Rk,Rp)
+    # d_t R_k trace/2 from one unordered... per ordered pair: Y=(b_k)_dbc T_abc ; half trace rate = Re tr Y
+    en=lambda T:(np.einsum('abc,abc->',bk,T).real,np.einsum('bca,abc->',bp,T).real,np.einsum('cab,abc->',bq,T).real)
+    # carried part: into k from carried q (carrier p): i(k.u_p)(u_q) projected  [k.u_p = -q.u_p]
+    tkq=lambda T:np.einsum('b,abc,ac->',1j*vk,T,np.eye(3)).real
+    tab=lambda T:{'kq':tkq(T),'kp':np.einsum('c,abc,ab->',1j*vk,T,np.eye(3)).real,
+                  'pq':np.einsum('a,abc,bc->',1j*vp,T,np.eye(3)).real,'pk':np.einsum('c,abc,ab->',1j*vp,T,np.eye(3)).real,
+                  'qk':np.einsum('b,abc,ac->',1j*vq,T,np.eye(3)).real,'qp':np.einsum('a,abc,bc->',1j*vq,T,np.eye(3)).real}
+    return s1,s2,s3,en,tab
+tr=lambda y:np.trapezoid(y,dx=dx,axis=-1)
+Pi=0.;D=np.zeros(nt);rows=[];mir=0
+cg=cum(g)
+for i in range(nl):
+  for j in range(na):
+    P_=p[i,0];m=mu[j];vk=np.array([1.,0,0]);vp=P_*np.array([m,np.sqrt(1-m*m),0]);vq=-vk-vp;Q=np.sqrt(vq@vq)
+    s1,s2,s3,en,tab=tens(vk,vp,vq,rad(1),rad(P_),rad(Q))
+    a,b=P_**(2/3),Q**(2/3);gp,gq=leg(g,a),leg(g,b);th=tr(g*gp*gq)
+    # full memory may be longer than window only if all three slow: not the case (k=1 in it)
+    T=th*(s1+s2+s3);E=en(T);w=wt[i,j]
+    # flux: (1/6)∫∫ dv dw [S_p ln p+S_q ln q], S=2*4pi*k^2*e*(2pi pq/k)dpdq ; 2pi pq dpdq = wt
+    fac=8*np.pi*w/6; Pi+=fac*(E[1]*np.log(P_)+E[2]*np.log(Q)); mir=max(mir,abs(sum(E)))
+    t=tab(T)
+    lk,lq,lpp=lrate,b*leg(lrate,b,lrate[-1]),a*leg(lrate,a,lrate[-1])
+    Tp=leg(cg,a,cg[-1])/a;Tq=leg(cg,b,cg[-1])/b
+    D+=.25*w*(t['kq']*(lq-lk)*Tp*gq+t['kp']*(lpp-lk)*Tq*gp)/rad(1)
+    rows.append((s1,s2,s3,en,a,b,gp,gq,fac*np.log(P_),fac*np.log(Q)))
+# solve D' = -l D + D_src
+G=np.maximum(g,1e-300);src=D.copy();d=g*cum(src/G); d[g<1e-8]=0
+K=Pi**(-2/3)
+print('Ko',K,'energy per trio',mir,' area c/area g -1 (first order)',tr(d)/tr(g)*1.0,' in units where amplitude is self-consistent')
+dPi=0.;dU=0.
+for s1,s2,s3,en,a,b,gp,gq,f1,f2 in rows:
+    dp,dq=leg(d,a),leg(d,b)
+    T=s1*tr(g*(dp*gq+gp*dq))+s2*tr(gp*(d*gq+g*dq))+s3*tr(gq*(d*gp+g*dp));E=en(T);dPi+=f1*E[1]+f2*E[2]
+print('d ln flux',dPi/Pi,' d ln Ko',-2/3*dPi/Pi)
+print('x, g, d:',[(round(s[i],2),round(g[i],3),round(d[i],4)) for i in range(0,150,15)])
+# other forms, same machinery
+def effect(d,name):
+    x=0.;e0=0.
+    for s1,s2,s3,en,a,b,gp,gq,f1,f2 in rows:
+        dp,dq=leg(d,a),leg(d,b);T=s1*tr(g*(dp*gq+gp*dq))+s2*tr(gp*(d*gq+g*dq))+s3*tr(gq*(d*gp+g*dp));E=en(T);x+=f1*E[1]+f2*E[2];e0=max(e0,abs(sum(E)))
+    c=g+d;om=np.linspace(0,6,61);sp=[tr(c*np.cos(o*s))/tr(g) for o in om]
+    print(name,'area c/g-1 %.3f  dlnKo %.3f  energy per trio %.1e  lowest cos-transform %.3f at om %.1f'%(tr(d)/tr(g),-2/3*x/Pi,e0,min(sp),om[int(np.argmin(sp))]))
+effect(d,'1B')
+D3=np.zeros(nt)
+far=0.
+for i in range(nl):
+  for j in range(na):
+    P_=p[i,0];m=mu[j];vk=np.array([1.,0,0]);vp=P_*np.array([m,np.sqrt(1-m*m),0]);vq=-vk-vp;Q=np.sqrt(vq@vq)
+    s1,s2,s3,en,tab=tens(vk,vp,vq,rad(1),rad(P_),rad(Q));a,b=P_**(2/3),Q**(2/3);gp,gq=leg(g,a),leg(g,b);t=tab(tr(g*gp*gq)*(s1+s2+s3))
+    D3+=.25*wt[i,j]*(t['kq']*(g-gq)+t['kp']*(g-gp))/rad(1)
+effect(cum(D3),'1C label clock');print('  1C d at x=1,2,4,8:',[round(float(np.interp(z,s,cum(D3))),3) for z in(1,2,4,8)])
+effect(2*.1*s*np.gradient(g,s),'2B, var(ln A)=0.1 made up, same at all sizes')
+effect(-.1*g*(s>0),'shift 0.1 made up')

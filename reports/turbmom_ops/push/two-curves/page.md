@@ -1,4 +1,11 @@
 # Why the answer and the two-time average differ, and what a closed equation can do about it (Hadewych, 27 December 2026)
+**JUDGED (Brunhild, `judge/push_two_curves_derivation.md`, 27 December 2026): unsound as a page; section 1 is sound with limits. Corrections, entered by the coordinator; the text below is as written:**
+- *The numbers of 1B and 1C are wrong*: a factor of four in `lra.py`. Right, at first order in the inertial range: 1B area of C over area of G +0.66 (not -0.24), ln of Kaneda's constant +0.057 (not +0.22); 1C lowest C/R -0.49 (not below -1). The stated failure of 1B is void; that doesn't show 1B possible.
+- *"A settled average can't have a negative area"* isn't exact for each size when moving, only for the sum over sizes.
+- *"C = G R is right"* reads: at the order at which 1c is built it follows when moving, apart from viscosity; the rest belongs to the next order, and its size at high speed isn't known from this.
+- *The sign of the gap* holds summed over sizes only, given the pressure excess seen in published simulations.
+- *Equal sharing* excludes a fixed ratio C/G that differs by size, in the setting named by the judge; a ratio that depends on the state is allowed.
+
 Blocker: C(t,t') = G(t,t') R(t'). Read at commit 3e259a4b. By hand, unjudged; every number of mine is **screen-grade**.
 
 ## Answer in five lines

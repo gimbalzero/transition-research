@@ -217,7 +217,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ghislaine** | judge: memory under shear, measured (called by Clothilde) | neutral | | done |
 | **Wigburg** | judge: the channel simulations A to E, averaging program first | neutral | | done |
 | **Hadewych** | inventor: a swirl's own memory and its answer to a nudge are two curves; what does a derivation without that assumption look like? (current Opus: hard) | statistical physics, response theory | asks which exact identity was thrown away first | done |
-| **Brunhild** | judge: the exact relation between a swirl's own memory and its answer | neutral | | at work |
+| **Brunhild** | judge: the exact relation between a swirl's own memory and its answer | neutral | | done |
 | **Ottilia** | inventor: under weak shear, what makes the memory's direction part fall short of form 1c? (current Opus: hard) | continuum mechanics, tensor algebra | writes the exact first-order equation and compares term by term | done |
 | **Radomir** | judge: the exact first-order equation of a swirl's answer under shear | neutral | | done |
 | **Sieglinde** | derives the next form: one stated assumption, exact at first meeting of shear and forgetting, valid at all ages (current Opus: hard) | renormalised perturbation theory, Lagrangian methods | trusts an expansion only when it knows what was dropped | at work |

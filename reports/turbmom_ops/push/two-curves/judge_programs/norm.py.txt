@@ -1,0 +1,16 @@
+# normalisation of the author's program, one trio, any sizes: executes its own function text
+import re,numpy as np
+src=open('author/lra.py').read();i=src.index('def tens');j=src.index('tr=lambda');exec(src[i:j])
+vk=np.array([1.,0,0]);P_=.7;m=.2;vp=P_*np.array([m,np.sqrt(1-m*m),0]);vq=-vk-vp
+s1,s2,s3,en,tab=tens(vk,vp,vq,1.,.5,.3);T=s1+s2+s3;t=tab(T)
+print('author: energy rate of k per ordered pair',en(T)[0],' t_kq+t_kp',t['kq']+t['kp'],' ratio',(t['kq']+t['kp'])/en(T)[0])
+# direct: Gaussian fields on +-k,+-p,+-q, triple average grown for a short time -> exact d<|u_k|^2>/dt at first order
+rng=np.random.default_rng(1);M=2000000
+def g(v,r):
+    PP=np.eye(3)-np.outer(v,v)/(v@v);z=(rng.normal(size=(M,3))+1j*rng.normal(size=(M,3)))/2**.5;return (z@PP)*r**.5,PP
+uk,Pk=g(vk,1.);up,Pp=g(vp,.5);uq,Pq=g(vq,.3)
+def n(K,PK,A,ua,B,ub): return -1j*(((np.conj(ua)@(-B))[:,None]*np.conj(ub)+(np.conj(ub)@(-A))[:,None]*np.conj(ua))@PK)
+nk=n(vk,Pk,vp,up,vq,uq);np_=n(vp,Pp,vk,uk,vq,uq);nq=n(vq,Pq,vk,uk,vp,up)
+# d/dt of S=<n_k.u_k*>: = half trace rate growth per unit memory; two ordered pairs
+x=(nk.conj()*nk).sum(1).real+(((-1j*(((np.conj(np_)@(-vq))[:,None]*np.conj(uq)+(np.conj(uq)@(-vp))[:,None]*np.conj(np_)+(np.conj(up)@(-vq))[:,None]*np.conj(nq)+(np.conj(nq)@(-vp))[:,None]*np.conj(up))@Pk))*uk.conj()).sum(1).real)
+print('direct half-trace rate of k (both ordered pairs):',x.mean(),'+-',x.std()/M**.5,'  2*en =',2*en(T)[0],'  author weight 2*(t_kq+t_kp) =',2*(t['kq']+t['kp']))

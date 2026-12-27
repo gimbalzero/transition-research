@@ -1,0 +1,23 @@
+# settled homogeneous process: frozen 2-D pattern, random shift, redrawn at rate gam. C_shell(tau)=e^{-gam tau}<u(X(tau)).u_shell(x)>
+import numpy as np
+n=48;x=2*np.pi*np.arange(n)/n;X0=np.array(np.meshgrid(x,x,indexing='ij')).reshape(2,-1)
+def vel(X,ms):
+    v=np.zeros_like(X)
+    for (a,b,A,ph) in ms:
+        c=-A*np.sin(a*X[0]+b*X[1]+ph);v+=np.array([b*c,-a*c])
+    return v
+rng=np.random.default_rng(5);gam=.1;dt=.05;T=60;best=[]
+def areas(ms,dt=dt):
+    N=int(T/dt)
+    shells=sorted({a*a+b*b for a,b,*_ in ms});U=[vel(X0,[m for m in ms if m[0]**2+m[1]**2==k]) for k in shells];X=X0.copy();ar=np.zeros(len(U));S=[]
+    for i in range(N+1):
+        v=vel(X,ms);S.append([(v*u).sum(0).mean() for u in U]);k2=vel(X+dt/2*v,ms);k3=vel(X+dt/2*k2,ms);k4=vel(X+dt*k3,ms);X=X+dt/6*(v+2*k2+2*k3+k4)
+    S=np.array(S);w=np.exp(-gam*dt*np.arange(N+1))[:,None];return shells,np.trapezoid(S*w,dx=dt,axis=0)/S[0],S
+for tr in range(25):
+    ph=rng.uniform(0,2*np.pi,4);A=rng.uniform(.1,.5)
+    ms=[(1,0,1.,ph[0]),(0,1,1.,ph[1]),(2,1,A,ph[2]),(1,-2,A,ph[3])]
+    sh,a,S=areas(ms);R=S[0];best.append((a.min(),(a*R).sum(),ms,a,R))
+best.sort(key=lambda z:z[0])
+for b in best[:3]:print('area by shell k2=1,5:',b[3],'energy',b[4],'summed',b[1])
+print('smallest summed area over all patterns',min(b[1] for b in best),' patterns with a negative shell',sum(b[0]<0 for b in best),'of',len(best))
+n=96;x=2*np.pi*np.arange(n)/n;X0=np.array(np.meshgrid(x,x,indexing='ij')).reshape(2,-1);print('worst case, finer:',areas(best[0][2],.025)[1])

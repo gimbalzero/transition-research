@@ -1,0 +1,12 @@
+# (3) size by size: P v''.u* = nu sum_q (q2-k2) t(k|q) - (P u.grad grad p).u* + nu^2 k^4 |u|^2 , one unstirred field
+src=open('author/lag.py').read();exec(src[:src.index('# pressure gradient etc')])
+A=adv(uh,uh);ph=np.where(K2>0,1j*(K*A).sum(0)/K2i,0)   # grad p = -(A-PA) ; p_hat: i k p = -(k k.A/k2)
+gradp=1j*K*ph
+up=P(adv(uh,gradp))
+visc_t=nu*(-(P(adv(uh,-0*uh+(-K2)*uh))) + K2*(-P(A))*-1*-1)
+# t(k|q)=-(u.grad u_q)_k.u_k*: sum (q2-k2)t = -(u.grad(-lap u))_k.u* + k2 (u.grad u)_k.u*
+a=((-adv(uh,K2*uh)+K2*A)*uh.conj()).sum(0).real*nu
+b=-(up*uh.conj()).sum(0).real;c=nu**2*K2**2*(abs(uh)**2).sum(0);L=(vpp*uh.conj()).sum(0).real
+for k2 in range(1,5):
+    m=K2==k2;print(k2,'measured %.3f formula %.3f  parts visc %.3f pressure %.3f linear %.3f'%(L[m].sum(),(a+b+c)[m].sum(),a[m].sum(),b[m].sum(),c[m].sum()))
+print(L.sum(),(a+b+c).sum())

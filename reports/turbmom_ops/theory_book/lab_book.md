@@ -1018,3 +1018,19 @@ it agrees to 1e-15. The term was in the author's program and not on the page. It
 - An excess read at one moment of a swing isn't a level: around t = 8 the cut runs' excess was about twice that of this run, at t = 10 it is alike.
 
 **Unsure.** Which old births matter. Whether the difference keeps its size at half step or a finer border. Everything after t = 10.
+
+## 12-27, the gap between answer and own memory, judged (Brunhild's ruling, entered by Ada)
+
+**Question.** Does Hadewych's page on C - G R stand?
+
+**Reasoning.** At fixed places the gap starts with the energy transfer, exactly. Moving with the fluid that slope is zero, and the curvature summed over sizes comes from viscosity (a trio average) and from the excess of pressure gradients over their Gaussian value (four swirls).
+
+**Outcome.** *Judged: the exact relations sound with limits, the candidates' section unsound as printed.* The sentence earned: at the order at which 1c is built, C = G R follows when moving, apart from viscosity; the rest of the gap belongs to the next order, and its size at high speed isn't known from this. **1B is alive again**: its stated failure rested on a program that counted each trio twice and halved a trace. Corrected, the area of C is +0.66 of that of G. That isn't a sign that 1B is right.
+
+**Broke on.** A factor of four in one line, and a positivity claim taken from fixed places to moving ones.
+
+**Taught.**
+- A program that "kills" a form must first give a known number with the same sums: here Kaneda's constant.
+- Published simulations put the pressure part, summed over sizes, at about four times the viscous part or more (the judge's estimate). So viscosity alone looks too small a cause.
+
+**Unsure.** Each size by itself; our own box; 1B's possible averages.

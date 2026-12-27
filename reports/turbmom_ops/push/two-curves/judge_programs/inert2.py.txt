@@ -1,0 +1,76 @@
+# own program: Kaneda inertial range, first-order effect of 1B gap; k+p+q=0,k=1; region p<q doubled
+import numpy as np,sys
+nl,nq,Lm,Lp=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4])
+nt=321;X=10.;s=np.linspace(0,X,nt);h=s[1]-s[0]
+rho=lambda k:k**(-11/3)/4/np.pi
+xg,wg=np.polynomial.legendre.leggauss(nq)
+def cum(y):return np.concatenate([[0],np.cumsum((y[1:]+y[:-1])/2)*h])
+tr=lambda y:np.trapezoid(y,dx=h)
+def st(f,a,r=0.):return np.interp(a*s,s,f,right=r)
+# fading kernel, own grid
+lp=np.linspace(-9,9,241);P=np.exp(lp);mu,wm=np.polynomial.legendre.leggauss(64)
+kp=np.array([np.sum(wm*2*rho(p)*(1-mu**2)*p*p*(1-mu**2)/2/(1+p*p+2*p*mu)*2*np.pi*p**3) for p in P])*(lp[1]-lp[0])
+def fade(c):
+    I=cum(c);return sum(w*st(I,p**(2/3),I[-1])/p**(2/3) for w,p in zip(kp,P))   # rate l(x) for k=1
+g=np.exp(-s)
+for i in range(300):
+    n=np.exp(-cum(fade(g)));e=abs(n-g).max();g=.5*(g+n)
+    if e<1e-12:break
+l=fade(g);I=cum(g)
+PP=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+trios=[]
+for y,dy in [(v,(Lm+Lp)/nl) for v in -Lm+(np.arange(nl)+.5)*(Lm+Lp)/nl]:
+    p=np.exp(y);lo=max(p,abs(1-p));hi=1+p
+    if hi<=lo:continue
+    for x,w in zip(xg,wg):
+        q=(hi+lo)/2+(hi-lo)/2*x;W=2*2*np.pi*p*q*p*dy*w*(hi-lo)/2
+        m=(q*q-1-p*p)/2/p;m=np.clip(m,-1,1);K=np.array([1.,0,0]);Pv=p*np.array([m,np.sqrt(1-m*m),0]);Q=-K-Pv
+        a,b,c=PP(K),PP(Pv),PP(Q);rk,rp,rq=rho(1),rho(p),rho(q)
+        s1=1j*(np.einsum('ad,e,eb,dc->abc',a,Q,b,c)+np.einsum('ad,e,ec,db->abc',a,Pv,c,b))*rp*rq
+        s2=1j*(np.einsum('bd,e,ea,dc->abc',b,Q,a,c)+np.einsum('bd,e,ec,da->abc',b,K,c,a))*rk*rq
+        s3=1j*(np.einsum('cd,e,ea,db->abc',c,Pv,a,b)+np.einsum('cd,e,eb,da->abc',c,K,b,a))*rk*rp
+        t=lambda M:np.array([(-1j*np.einsum('e,ded->',Q,M)).real,(-1j*np.einsum('e,dde->',Pv,M)).real, # k<-q by p ; k<-p by q
+                             (-1j*np.einsum('e,edd->',Q,M)).real,(-1j*np.einsum('e,dde->',K,M)).real, # p<-q by k ; p<-k by q
+                             (-1j*np.einsum('e,edd->',Pv,M)).real,(-1j*np.einsum('e,ded->',K,M)).real]) # q<-p by k ; q<-k by p
+        trios.append((p,q,W,t(s1),t(s2),t(s3)))
+A=[(p**(2/3),q**(2/3)) for p,q,*_ in trios];GG=[(st(g,a),st(g,b)) for a,b in A]
+def flux(Gs,Cs):  # lists: functions for k
+    F=0.;bal=0
+    for (p,q,W,t1,t2,t3),(a,b) in zip(trios,A):
+        Gp,Gq,Cp,Cq=st(Gs,a),st(Gs,b),st(Cs,a),st(Cs,b)
+        T=t1*tr(Gs*Cp*Cq)+t2*tr(Cs*Gp*Cq)+t3*tr(Cs*Cp*Gq)
+        e=(T[0]+T[1],T[2]+T[3],T[4]+T[5]);bal=max(bal,abs(sum(e))/ (max(map(abs,e))+1e-300))
+        F+=4*np.pi*W/6*(e[1]*np.log(p)+e[2]*np.log(q))
+    return F,bal
+F0,b0=flux(g,g);print('Ko',F0**(-2/3),'balance',b0)
+src=0.;srcA=0.
+for (p,q,W,t1,t2,t3),(a,b),(gp,gq) in zip(trios,A,GG):
+    T=tr(g*gp*gq)*(t1+t2+t3);lp_=a*st(l,a,l[-1]);lq=b*st(l,b,l[-1])
+    # W doubles region p<q; each region holds both t
+    src=src+W/2*2*(T[0]*(lq-l)*st(I,a,I[-1])/a*gq+T[1]*(lp_-l)*st(I,b,I[-1])/b*gp)/(2*rho(1))/2*1.
+# sum over ordered p of t(k|q): region p<q gives t_kq, mirrored region gives t_kp -> weight W/2 each
+src=src*1.
+d=np.where(g>1e-9,g*cum(src/np.maximum(g,1e-9)),0)
+d2=d
+def rep(d,n):
+    print(n,'area C/G',1+tr(d)/tr(g),end=' ')
+    eps=1e-3;f1=flux(g,g+eps*d)[0];print('dlnKo, answer held',-2/3*(f1/F0-1)/eps,end=' ')
+    dg=np.zeros(nt)
+    for i in range(400):
+        nn=-g*cum(fade(d+dg));e=abs(nn-dg).max();dg=.5*(dg+nn)
+        if e<1e-10:break
+    f2=flux(g+eps*dg,g+eps*(dg+d))[0];print('| fading fed by C: dlnKo',-2/3*(f2/F0-1)/eps,'d area G/G',tr(dg)/tr(g))
+rep(d2,'1B')
+# weights over sizes: summed-over-size Lagrangian spectrum in inertial range prop -int (c-1)/x^2
+c=g+d2;y=(1-c[1:])/s[1:]**2;print('trace low-frequency weight C',np.trapezoid(y,dx=h)+c[-1]*0+(1-c[-1])/X,' G',np.trapezoid((1-g[1:])/s[1:]**2,dx=h)+1/X)
+# core 2
+g1=np.gradient(g,s);g2=np.gradient(g1,s);G2=.5*s*s*g2-.5*s*g1;eps=1e-3;C2=G2+2*s*g1
+f=lambda G,C:-2/3*(flux(G,C)[0]/F0-1)/eps
+base=f(g+eps*G2,g+eps*G2);ind=f(g+eps*G2,g+eps*C2)
+print('core2 per s2: independent vs A=1 %.3f, vs 1c with G for both %.3f ; shared vs A=1 -1.000, vs 1c with G for both %.3f'%(ind,ind-base,-1-base))
+print('d at x=.5,1,2,4',[round(float(np.interp(z,s,d)),4) for z in(.5,1,2,4)])
+om=np.linspace(0,8,161);sp=[tr(c*np.cos(o*s))/tr(g) for o in om];print('lowest cos transform',min(sp),'at',om[int(np.argmin(sp))],'min C/R',c.min())
+D3=0.
+for (p,q,W,t1,t2,t3),(gp,gq) in zip(trios,GG):
+    T=tr(g*gp*gq)*(t1+t2+t3);D3=D3+W/2*(T[0]*(g-gq)+T[1]*(g-gp))/(2*rho(1))
+c3=cum(D3);print('1C: D/R at 1,2,4,8',[round(float(np.interp(z,s,c3)),3) for z in(1,2,4,8)],'lowest C/R',(g+c3).min())
