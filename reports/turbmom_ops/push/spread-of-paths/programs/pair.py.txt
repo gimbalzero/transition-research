@@ -1,0 +1,27 @@
+"""(a) pair wander by the flow in tau against draws of exp(X): <e^X Lam e^-X> at wave k; (b) decay of ink between walls against (kap U')^(2/3)K^(1/3)"""
+from close import *
+net=Net(M=10,Ny=24,N=8);k=2;rng=np.random.default_rng(5)
+for amp in(.05,.15,.3):
+    st,kk=partners(net,[1,2,3],2,amp,0,.25);r=Run(net,k,st,kk,.25,'lin',nudges(net,k,1))
+    for i in range(60): r.step(.05)
+    A2,Af=r.hat(r.S);n=net;js=np.arange(-8,9);nj=len(js);M=n.M;_,c=r.aux(r.S)
+    Lam=np.zeros((nj*M,)*2,complex);C=0*Lam;Xs=[]
+    for i,j in enumerate(js):
+        s=slice(i*M,(i+1)*M);Lam[s,s]=n.L[j]+n.P[j]@((1j*j*n.k0*n.U[:,None])*n.E[j]).reshape(-1,M);C[s,s]=n.P[j]@((1j*j*n.k0*c[0][:,None])*n.E[j]).reshape(-1,M)
+    for q in r.qs:
+        for e in r.S[('e',q)]:
+            X=0*Lam
+            for i,j in enumerate(js):
+                if i+q<nj: X[(i+q)*M:(i+q+1)*M,i*M:(i+1)*M]=n.P[j+q]@(e[0,:,None]*1j*j*n.k0*n.E[j]+e[1,:,None]*n.Ey[j]).reshape(-1,M)
+            Xs.append(X)
+    a=[];s=slice((k+8)*M,(k+9)*M)
+    for d in range(150):
+        X=0*Lam
+        for Y in Xs: z=(rng.normal()+1j*rng.normal())/2**.5;X=X+z*Y
+        V=np.zeros_like(X)
+        for g in(1,-1): E=expm(g*(X-X.conj().T)+C);V=V+.5*(E@Lam@E.conj().T)
+        a.append(V[s,s]-Lam[s,s])
+    a=np.array(a);m=a.mean(0);nn=np.linalg.norm;L0=Lam[s,s]
+    print(amp,'|Lam|',nn(L0),'draws',nn(m),'+-',np.sqrt((abs(a-m)**2).sum()/150/149),'flow in tau',nn(Af),'miss',nn(Af-m),'second order',nn(A2),'miss',nn(A2-m),flush=True)
+y=np.linspace(0,np.pi,801)[:-1]+np.pi/1600;h=y[1]-y[0];D2=(np.diag(np.ones(799),1)+np.diag(np.ones(799),-1)-2*np.eye(800));D2[0,0]=D2[-1,-1]=-1;D2/=h*h
+for K in(.01,.001,.0001): print('ink, U=y, kap=1, K',K,'slowest decay/K^(1/3)',-np.linalg.eigvals(K*D2-1j*np.diag(y)).real.max()/K**(1/3))

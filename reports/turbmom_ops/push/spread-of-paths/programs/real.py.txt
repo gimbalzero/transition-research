@@ -1,0 +1,80 @@
+"""real particles: Gaussian partners (complex normal amplitude per entity), nudged; reading of d[u(X)] on paths, label = start carried by U.
+usage: real.py M Ny N dt T amp kick draws seed nu shear k tag"""
+import sys,time
+from close import *
+M,Ny,N=map(int,sys.argv[1:4]);dt,T,amp=map(float,sys.argv[4:7]);kick,nd,seed=map(int,sys.argv[7:10]);nu,sh=map(float,sys.argv[10:12]);k=int(sys.argv[12]);tag=sys.argv[13]
+net=Net(M=M,Ny=Ny,N=N,nu=nu,shear=sh);db=.25;qs=[1,2,3];st,kk=partners(net,qs,2,amp,kick,db);g0=nudges(net,k,1)
+k0=net.k0;Nx=6*N if 0 else 4*N; js=np.arange(k-N,k+N+1);nj=len(js)   # lattice centred on the nudge
+xg=np.arange(Nx)*2*np.pi/k0/Nx
+Ej=np.array([net.E[j] for j in js]);Eyj=np.array([net.Ey[j] for j in js]);Pj=np.array([net.P[j] for j in js]);kj=js*k0
+Lh=np.array([expm(net.L[j]*dt/2) for j in js]);Luh={q:expm(net.L[q]*dt/2) for q in qs}
+nx=12;ax=np.arange(nx)*2*np.pi/k0/nx
+sq=lambda j:net.nor[j]
+nm=net.n;norj=np.array([net.nor[j] for j in js])  # nj,M
+Uf,U1f=net.Uf,net.U1f;h2=dt/2
+# mean drift gradient V'(y,t) for taking off the mean of the new height
+_r=Run(net,k,st,kk,db,'lin',g0);V1={}
+for _i in range(int(round(T/.05))):
+    _r.step(.05)
+    if abs(_r.t/.5-round(_r.t/.5))<1e-6: _r.rhs(_r.S);V1[round(_r.t/.5)]=_r.V1.copy()
+def force(cv,cu): # -P[u,v] on lattice
+    f=np.einsum('jcym,djm->djcy',Ej,cv);fy=np.einsum('jcym,djm->djcy',Eyj,cv);r=0*f
+    for q in qs:
+        u=net.fld(q,cu[q])[:,None];uy=net.fldy(q,cu[q])[:,None]
+        for sg in(1,-1):
+            uu,uuy=(u,uy) if sg>0 else (u.conj(),uy.conj());s=sg*q
+            src=slice(max(0,-s),nj-max(0,s));dst=slice(max(0,s),nj-max(0,-s))
+            F=f[:,src];Fy=fy[:,src];K=(1j*kj[src])[None,:,None]
+            a=np.empty_like(F)
+            for c in(0,1): a[:,:,c]=uu[:,:,0]*K*F[:,:,c]+uu[:,:,1]*Fy[:,:,c]+F[:,:,0]*1j*s*k0*uu[:,:,c]+F[:,:,1]*uuy[:,:,c]
+            r[:,dst]+=a
+    return -np.einsum('jmi,dji->djm',Pj,r.reshape(r.shape[0],nj,-1))
+def atpart(cv,cu,X,Y): # v at particles; u, grad u at particles. X,Y (nd,np)
+    s=np.sin(Y[...,None]*nm);c=np.cos(Y[...,None]*nm)   # d,p,M
+    cn=cv*norj; a=np.swapaxes(cn,1,2)  # d,M,nj
+    ex=np.exp(1j*X[...,None]*kj)       # d,p,nj
+    vx=(np.matmul(c,a*nm[:,None])*ex).sum(-1); vy=(np.matmul(s,a*(-1j*kj))*ex).sum(-1)
+    U=[0,0];G=[[0,0],[0,0]]
+    for q in qs:
+        b=cu[q]*net.nor[q];e=np.exp(1j*q*k0*X);K=1j*q*k0
+        ps=e*np.einsum('dpm,dm->dp',s,b);p1=e*np.einsum('dpm,dm->dp',c,b*nm);p2=-e*np.einsum('dpm,dm->dp',s,b*nm**2)
+        U[0]=U[0]+2*p1.real;U[1]=U[1]+2*(-K*ps).real
+        G[0][0]=G[0][0]+2*(K*p1).real;G[0][1]=G[0][1]+2*p2.real;G[1][0]=G[1][0]+2*(-K*K*ps).real;G[1][1]=G[1][1]+2*(-K*p1).real
+    return vx,vy,U,G
+def drift(cv,cu,Z): # Z=(X,Y,dx,dy)
+    X,Y,dx,dy=Z;vx,vy,U,G=atpart(cv,cu,X,Y)
+    return (Uf(Y)+U[0],U[1],vx+dx*G[0][0]+dy*(U1f(Y)+G[0][1]),vy+dx*G[1][0]+dy*G[1][1])
+def run(rng,anti):
+    D=len(anti[qs[0]][0])
+    cu={q:anti[q][0]@st[q].T for q in qs}
+    cv=np.zeros((D,nj,M),complex);cv[:,N]=g0[0]
+    X=np.tile((ax[:,None]+0*net.y).ravel(),(D,1));Y=np.tile((0*ax[:,None]+net.y).ravel(),(D,1));Z=(X,Y,0*X+0j,0*X+0j);out=[]
+    n=int(round(T/dt));LU=np.tile(Uf(net.y),nx)
+    nb=0
+    for i in range(n):
+        ch={q:cu[q]@Luh[q].T for q in qs};c1={q:ch[q]@Luh[q].T for q in qs}
+        ap=lambda c:np.einsum('jab,djb->dja',Lh,c)
+        # integrating-factor RK4 for v ; same stage values for particles
+        k1=force(cv,cu);va=ap(cv);A=ap(cv+h2*k1);z1=drift(cv,cu,Z)
+        k2=force(A,ch);B=va+h2*k2;ZA=tuple(a+h2*b for a,b in zip(Z,z1));z2=drift(A,ch,ZA)
+        k3=force(B,ch);C=ap(va+dt*k3);ZB=tuple(a+h2*b for a,b in zip(Z,z2));z3=drift(B,ch,ZB)
+        ZC=tuple(a+dt*b for a,b in zip(Z,z3));k4=force(C,c1);z4=drift(C,c1,ZC)
+        cv=ap(ap(cv+dt/6*k1)+dt/3*(k2+k3))+dt/6*k4
+        Z=tuple(a+dt/6*(b+2*c+2*d+e) for a,b,c,d,e in zip(Z,z1,z2,z3,z4));cu=c1;t=(i+1)*dt
+        if kick and abs(t/db-round(t/db))<1e-6:
+            cu={q:cu[q]+anti[q][1][:,nb]@kk[q].T for q in qs};nb+=1
+        if abs(t/.5-round(t/.5))<1e-6:
+            vx,vy,U,G=atpart(cv,cu,Z[0],Z[1]);ph=np.exp(-1j*k*k0*(X+LU*t))
+            rd=lambda a,b:net.proj(k,np.stack([(a*ph).reshape(D,nx,Ny).mean(1),(b*ph).reshape(D,nx,Ny).mean(1)],1))
+            dx,dy=Z[2],Z[3];v1=np.tile(V1[round(t/.5)],(1,nx));lv=lambda a:rd(a*v1[0],a*v1[1])
+            out.append((rd(vx+dx*G[0][0]+dy*G[0][1],vy+dx*G[1][0]+dy*G[1][1]),rd(vx,vy),lv(dy),cv[:,N].copy()))
+    return np.array(out).transpose(1,0,2,3) # reading(3), time, draw, M
+if __name__=='__main__':
+    t0=time.time();rng=np.random.default_rng(seed);bs=25;acc=[]
+    nbt=int(T/db)+1;cn=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/np.sqrt(2)
+    for b in range(nd//bs):
+        a={q:(cn(bs,st[q].shape[1]),cn(bs,nbt,2)) for q in qs}
+        r=run(rng,a);r2=run(rng,{q:(-a[q][0],-a[q][1]) for q in qs});acc.append(((r+r2)/2).mean(2))
+        if b==0: print(tag,'one pair of batches',round(time.time()-t0,1),'s',flush=True)
+        np.save(f'real_{tag}.npy',np.array(acc))
+    print(tag,'done',round(time.time()-t0),'s')

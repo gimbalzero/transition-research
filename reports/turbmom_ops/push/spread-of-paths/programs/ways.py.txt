@@ -1,0 +1,19 @@
+"""closure runs. usage: ways.py M Ny N dt T kick nu shear k tag amp,amp.. way,way.."""
+import sys,time
+from close import *
+M,Ny,N=map(int,sys.argv[1:4]);dt,T=map(float,sys.argv[4:6]);kick=int(sys.argv[6]);nu,sh=map(float,sys.argv[7:9]);k=int(sys.argv[9]);tag=sys.argv[10]
+amps=[float(a) for a in sys.argv[11].split(',')];ways=sys.argv[12].split(',')
+net=Net(M=M,Ny=Ny,N=N,nu=nu,shear=sh);g0=nudges(net,k,1);n=int(round(T/dt));res={}
+for amp in amps:
+    st,kk=partners(net,[1,2,3],2,amp,kick,.25);tab=None
+    if 'B' in ways or 'Bu' in ways: t0=time.time();tab=hattable(net,k,st,kk,.25,g0,dt,n)
+    for w in ways:
+        t0=time.time();r=Run(net,k,st,kk,.25,w,g0);o=[];pt=[];lf=[]
+        for i in range(n):
+            r.step(dt,[tab(i*dt+x*dt) for x in(0,.5,1)] if w[0]=='B' else (None,)*3)
+            if abs(r.t/.5-round(r.t/.5))<1e-6: o.append(r.S['g'][0].copy());lf.append(0*r.leftN[0]);pt.append(r.parts)
+        res[f'{w}_{amp}']=np.array(o);res[f'left_{w}_{amp}']=np.array(lf)
+        if w=='lin':
+            K=np.array([np.linalg.eigvalsh(-r.aux(r.S)[0]).max()]);print(tag,amp,'largest wander^2/2 at the end',K,'ends <eta_x^2>k^2 mid',flush=True)
+        z=np.linalg.norm(np.array(o)-(0 if w=='lin' else np.array(lf)),axis=1);s=max(1,len(z)//10);print(tag,amp,w.ljust(5),np.array2string(z[s-1::s],precision=4,suppress_small=True,max_line_width=200),round(time.time()-t0),'s',flush=True)
+np.savez(f'ways_{tag}.npz',**res)

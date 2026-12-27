@@ -236,7 +236,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Irmtraud** | judge: the candidate's equations between walls | neutral | | done |
 | **Ragnhild** | how to read a swirl's memory between walls | moving frames, averages along paths | asks first what a real particle would do | done |
 | **Adelgund** | judge: four ways to read the memory between walls | neutral | | done |
-| **Hedwiga** | a bounded rate for the spread of paths between walls | averages over random paths, resummation | asks what the exact average can't do | at work |
+| **Hedwiga** | a bounded rate for the spread of paths between walls | averages over random paths, resummation | asks what the exact average can't do | done |
+| **Walpurga** | judge: the spread of paths between walls | neutral | | at work |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |

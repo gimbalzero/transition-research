@@ -1,0 +1,7 @@
+"""resolution of the real particles at strength .3 (T=5, one pair of batches, the same draws): 18 waves and step .05 against 12 waves and step .025; and other draws with 20 modes"""
+import numpy as np
+nm=lambda a:np.linalg.norm(a,axis=-1);S=np.load('real_s.npy');l=np.load('ways_s2.npz')['lin_0.3'];ix=[1,3,5,7,9];L=nm(l)[:10]
+a,b=np.load('real_sN.npy')[0],np.load('real_sh.npy')[0]
+for i,n in((0,'nudged'),(1,'un-nudged')): print(n,'difference/linear, ages 1..5',np.round((nm(a[i,:10]-b[i,:10])/L)[ix],4))
+a=np.load('real_sM.npy').mean(0)[1,:10,:14];b=S.mean(0)[1,:10];s=np.sqrt((abs(S[:,1,:10]-b)**2).sum(-1).sum(0)/11/10)
+print('20 modes, un-nudged, 2 other pairs of batches: difference',np.round((nm(a-b)/L)[ix],3),'expected from sampling',np.round((s*np.sqrt(1+11/2)/L)[ix],3))

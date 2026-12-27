@@ -1,0 +1,6 @@
+sN one pair of batches 26.5 s
+sN done 26 s
+sh one pair of batches 42.6 s
+sh done 43 s
+sM one pair of batches 31.2 s
+sM done 63 s

@@ -1,0 +1,3 @@
+nudged difference/linear, ages 1..5 [0.0001 0.0008 0.0023 0.0073 0.0212]
+un-nudged difference/linear, ages 1..5 [0.0001 0.0006 0.0016 0.0039 0.0097]
+20 modes, un-nudged, 2 other pairs of batches: difference [0.011 0.037 0.088 0.202 0.397] expected from sampling [0.016 0.037 0.08  0.198 0.394]

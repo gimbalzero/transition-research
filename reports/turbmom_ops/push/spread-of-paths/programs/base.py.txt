@@ -1,0 +1,45 @@
+"""2-D flow between two slip walls y=0,pi (no stress along them). Made-up U. Fields e^{i kap x}; orthonormal divergence-free basis."""
+import os
+for v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS"): os.environ.setdefault(v,"1")
+import numpy as np
+from scipy.linalg import expm
+class Net:
+    def __init__(s,M=16,Ny=32,nu=.01,k0=.5,N=12,shear=1.,curv=.5):
+        s.M,s.Ny,s.nu,s.k0,s.N=M,Ny,nu,k0,N
+        x,w=np.polynomial.legendre.leggauss(Ny); s.y=y=(x+1)*np.pi/2; s.w=w*np.pi/2
+        V=np.polynomial.legendre.legvander(x,Ny-1); dV=np.zeros_like(V)
+        for n in range(Ny):
+            c=np.zeros(n+1); c[n]=1; dV[:,n]=np.polynomial.legendre.legval(x,np.polynomial.legendre.legder(c)) if n else 0
+        s.D=dV@np.linalg.inv(V)*2/np.pi
+        s.U=shear*((y-np.pi/2)-curv*np.cos(y)); s.U1=shear*(1+curv*np.sin(y)); s.U2=shear*curv*np.cos(y)
+        s.Uf=lambda Y:shear*((Y-np.pi/2)-curv*np.cos(Y)); s.U1f=lambda Y:shear*(1+curv*np.sin(Y))
+        n=np.arange(1,M+1); s.n=n; s.E={};s.Ey={};s.P={};s.L={};s.nor={}
+        sn,cn=np.sin(np.outer(y,n)),np.cos(np.outer(y,n))
+        for j in range(-3*N,3*N+1):
+            k=j*k0; nr=1/np.sqrt((n**2+k**2)*np.pi/2); s.nor[j]=nr
+            E=np.array([n*cn,-1j*k*sn])*nr; Ey=np.array([-n**2*sn,-1j*k*n*cn])*nr
+            s.E[j],s.Ey[j]=E,Ey
+            P=np.concatenate([(E[0].conj()*s.w[:,None]).T,(E[1].conj()*s.w[:,None]).T],1); s.P[j]=P
+            T=-1j*k*s.U[:,None]*E; T[0]=T[0]-s.U1[:,None]*E[1]
+            s.L[j]=P@T.reshape(2*Ny,M)-np.diag(nu*(n**2+k**2))
+    def proj(s,j,F): return F.reshape(F.shape[:-2]+(2*s.Ny,))@s.P[j].T
+    def fld(s,j,c): return np.einsum('cym,...m->...cy',s.E[j],c)
+    def fldy(s,j,c): return np.einsum('cym,...m->...cy',s.Ey[j],c)
+def partners(net,qs,shapes,amp,kick,db):
+    """kick: births of fixed shapes every db, steady; else one Gaussian start. returns start columns per q, kick columns per q"""
+    st,kk={},{}
+    for q in qs:
+        F=np.zeros((net.M,shapes),complex)
+        for a in range(shapes): F[a,a]=1/(1+a); F[(a+1)%net.M,a]=.4j
+        if kick:
+            G=expm(net.L[q]*db); R=np.zeros((net.M,)*2,complex); X=F@F.conj().T
+            for _ in range(4000):
+                R+=X; X=G@X@G.conj().T
+                if np.trace(X).real<1e-10*np.trace(R).real: break
+            w,V=np.linalg.eigh(R); keep=w>1e-7*w[-1]; S=V[:,keep]*np.sqrt(w[keep])
+        else: S=F.copy()
+        st[q],kk[q]=S,F
+    # mean <vv> averaged over height =1 at the start, all q together
+    vv=sum(2*(net.w[:,None]*abs(net.E[q][1]@st[q])**2).sum() for q in qs)/np.pi
+    f=amp/np.sqrt(vv)
+    return {q:st[q]*f for q in qs},{q:(kk[q]*f if kick else None) for q in qs}

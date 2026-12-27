@@ -1,0 +1,11 @@
+"""do the ways equal the judged rate at second order? g after age 2 against way 'jud', two strengths: ratio should be 4 (fourth order) for amp doubled, over amp^2"""
+from close import *
+net=Net(M=12,Ny=28,N=8)
+def go(way,amp,T=2.,dt=.05):
+    st,kk=partners(net,[1,2,3],2,amp,0,.25);g0=nudges(net,2);n=int(T/dt)
+    tab=hattable(net,2,st,kk,.25,g0,dt,n) if way=='B' else None
+    r=Run(net,2,st,kk,.25,way,g0)
+    for i in range(n): r.step(dt,[tab(i*dt+x*dt) for x in(0,.5,1)] if tab else (None,)*3)
+    return r.S['g'],r.S['gl']
+for amp in(.05,.1):
+    j,l=go('jud',amp);print(amp,'jud-lin',np.linalg.norm(j-l),{w:float('%.3g'%np.linalg.norm(go(w,amp)[0]-j)) for w in('A','Ab','B')},flush=True)

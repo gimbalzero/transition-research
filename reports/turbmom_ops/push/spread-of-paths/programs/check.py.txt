@@ -1,0 +1,9 @@
+from close import *; import time
+net=Net(M=12,Ny=28,N=8)
+for way in('chk','chku'):
+  print(way)
+  for kick in(0,1):
+      for dt in (.05,.025):
+          t=time.time();st,kk=partners(net,[1,2,3],2,1.,kick,.25);r=Run(net,2,st,kk,.25,way,nudges(net,2),full=False)
+          for i in range(int(3/dt)): r.step(dt)
+          r.rhs(r.S); print(kick,dt,'reading by parts against rate integrated, miss',np.linalg.norm(r.read2-r.S['r'])/np.linalg.norm(r.read2),'size',np.linalg.norm(r.read2),'parts S D Z h',np.round(r.parts,3),round(time.time()-t,1),'s',{q:st[q].shape for q in st},flush=True)

@@ -1,0 +1,4 @@
+w one pair of batches 25.2 s
+w done 288 s
+s one pair of batches 26.0 s
+s done 285 s

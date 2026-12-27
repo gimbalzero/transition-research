@@ -1,0 +1,168 @@
+"""Second-order equation (5) of push/candidate and the bounded ways. All path/bent fields as differential equations."""
+from base import *
+EV=float(os.environ.get("EV",".25"))
+def rkc(f,Y0,h,s):
+    e=2/13;w0=1+e/s**2;T=[1,w0];d=[0,1];dd=[0,0]
+    for j in range(2,s+1):
+        T.append(2*w0*T[-1]-T[-2]);d.append(2*T[j-1]+2*w0*d[-1]-d[-2]);dd.append(4*d[j-1]+2*w0*dd[-1]-dd[-2])
+    w1=d[s]/dd[s];b=[0,0]+[dd[j]/d[j]**2 for j in range(2,s+1)];b[0]=b[1]=b[2];a=[1-b[j]*T[j] for j in range(s+1)]
+    F0=f(Y0);Ym,Y=Y0,Y0+b[1]*w1*h*F0
+    for j in range(2,s+1):
+        mu=2*b[j]*w0/b[j-1];nu=-b[j]/b[j-2];mt=2*b[j]*w1/b[j-1]
+        Ym,Y=Y,(1-mu-nu)*Y0+mu*Y+nu*Ym+mt*h*(f(Y)-a[j-1]*F0)
+    return Y
+class Run:
+    def __init__(s,net,k,st,kk,db,way,g0,full=True):
+        s.un=way.endswith('u') and way!='u'; way=way[:-1] if s.un else way
+        s.n=net;s.k=k;s.kk=kk;s.db=db;s.way=way;s.qs=list(st);Ny,M=net.Ny,net.M
+        s.nf=g0.shape[0]; s.full=full
+        s.S={'g':g0.astype(complex),'ep':np.zeros((s.nf,2,Ny),complex),'d':np.zeros((2,Ny)),'w2':np.zeros_like(g0,dtype=complex),'gl':g0.astype(complex),'r':np.zeros_like(g0,dtype=complex)}
+        for q in s.qs: s.add(q,st[q].T,True)
+        s.t=0.
+    def add(s,q,U,new=False):
+        J=U.shape[0];Ny,M,nf=s.n.Ny,s.n.M,s.nf
+        z={('u',q):U.astype(complex),('e',q):np.zeros((J,2,Ny),complex)}
+        for sg in(1,-1):
+            z[('v',q,sg)]=np.zeros((J,nf,M),complex); z[('f',q,sg)]=np.zeros((J,nf,2,Ny),complex)
+        for a,b in z.items(): s.S[a]=b if new else np.concatenate([s.S[a],b])
+    def dot(s,a,jb,b,by): # (a.grad)b , a,b vectors (...,2,Ny)
+        return a[...,0:1,:]*(1j*jb*s.n.k0)*b+a[...,1:2,:]*by
+    def lam(s,j,c): return s.n.fld(j,c@s.n.L[j].T)+1j*j*s.n.k0*s.n.U*s.n.fld(j,c), s.lamy(j,c)
+    def lamy(s,j,c):
+        n=s.n; return n.fldy(j,c@n.L[j].T)+1j*j*n.k0*(n.U1*n.fld(j,c)+n.U*n.fldy(j,c))
+    def d2(s,a,b,jf,f,fy,fyy): # a_i b_j d_i d_j f
+        K=1j*jf*s.n.k0
+        return a[...,0:1,:]*b[...,0:1,:]*K*K*f+(a[...,0:1,:]*b[...,1:2,:]+a[...,1:2,:]*b[...,0:1,:])*K*fy+a[...,1:2,:]*b[...,1:2,:]*fyy
+    def aux(s,S):
+        """spread matrix for M at wave k, c"""
+        n=s.n;Ny=n.Ny;c=S['d'].copy();A=np.zeros((Ny,Ny),complex);sq=np.sqrt(n.w);D=sq[:,None]*n.D/sq
+        for q in s.qs:
+            e=S[('e',q)]; ey=e@n.D.T
+            c-= (e[:,0:1].conj()*(1j*q*n.k0)*e+e[:,1:2].conj()*ey).real.sum(0)
+            for sg in(1,-1):
+                h=e if sg>0 else e.conj()
+                X=(h[:,1,:,None]*D)+ (1j*s.k*n.k0*h[:,0])[:,:,None]*np.eye(Ny)
+                X=X.reshape(-1,Ny); A-=.5*X.conj().T@X
+        return A,c
+    def Mop(s,S):
+        A,c=s.aux(S);sq=np.sqrt(s.n.w); m=expm(A+np.diag(1j*s.k*s.n.k0*c[0])); return m/sq[:,None]*sq
+    def rhs(s,S,hat=None):
+        n=s.n;k=s.k;K=1j*k*n.k0;g=S['g'] if s.full else S['gl'];ep=S['ep'];dS={};D=n.D.T
+        G=n.fld(k,g);Gy=n.fldy(k,g);Gyy=Gy@D;LG,LGy=s.lam(k,g);LGyy=LGy@D
+        dS['ep']=-K*n.U*ep+G; dS['ep'][:,0]+=n.U1*ep[:,1]
+        epy=ep@D
+        Ss=Sh=Z=Zh=hh=0; V=np.zeros((2,n.Ny));Eb=np.zeros((2,n.Ny)); F=np.zeros((2,n.Ny)); yy=np.zeros(n.Ny); Dg=Dh=0; w2=0
+        for q in s.qs:
+            u=S[('u',q)];e=S[('e',q)];iq=1j*q*n.k0
+            uu=n.fld(q,u);uy=n.fldy(q,u);uyy=uy@D;lu,luy=s.lam(q,u);luyy=luy@D
+            dS[('u',q)]=u@n.L[q].T
+            de=-iq*n.U*e+uu; de[:,0]+=n.U1*e[:,1]; dS[('e',q)]=de
+            V=V+2*s.dot(e.conj(),q,uu,uy).real.sum(0); Eb=Eb+2*s.dot(e.conj(),q,lu,luy).real.sum(0)
+            F=F+2*s.dot(uu.conj(),q,uu,uy).real.sum(0); yy=yy+2*(abs(e[:,1])**2).sum(0)
+            for a,b in((e,e.conj()),):
+                xx=2*(abs(e[:,0])**2).sum(0);xy=2*(e[:,0]*e[:,1].conj()).real.sum(0);y2=2*(abs(e[:,1])**2).sum(0)
+                Dg=Dg+.5*(xx*K*K*G+2*xy*K*Gy+y2*Gyy); Dh=Dh+.5*(xx*K*K*LG+2*xy*K*LGy+y2*LGyy)
+            for sg in(1,-1):
+                cj=(lambda a:a) if sg>0 else np.conj
+                U_,Uy_,Uyy_,lU,lUy,lUyy,E_=[cj(a)[:,None] for a in(uu,uy,uyy,lu,luy,luyy,e)]
+                j=k+sg*q; v=S[('v',q,sg)];f=S[('f',q,sg)]
+                br=s.dot(U_,k,G,Gy)+s.dot(G,sg*q,U_,Uy_); pb=n.proj(j,br)
+                dS[('v',q,sg)]=v@n.L[j].T-pb
+                vv=n.fld(j,v);vy=n.fldy(j,v);lv,lvy=s.lam(j,v)
+                df=-1j*j*n.k0*n.U*f+vv+s.dot(E_,k,G,Gy)+s.dot(ep,sg*q,U_,Uy_)
+                df[...,0,:]+=n.U1*f[...,1,:]+ep[:,1]*E_[...,1,:]*n.U2
+                dS[('f',q,sg)]=df
+                Eb_=E_.conj();Ub=U_.conj();Uby=Uy_.conj()
+                Ss=Ss+s.dot(Eb_,j,vv,vy).sum(0); Sh=Sh+s.dot(Eb_,j,lv,lvy).sum(0)
+                Z=Z+(s.dot(f,-sg*q,Ub,Uby)+s.d2(ep,E_,-sg*q,Ub,Uby,Uyy_.conj())).sum(0)
+                Zh=Zh+(s.dot(f,-sg*q,lU.conj(),lUy.conj())+s.d2(ep,E_,-sg*q,lU.conj(),lUy.conj(),lUyy.conj())).sum(0)
+                r=br-n.fld(j,pb); hh=hh-s.dot(Eb_,j,r,r@D).sum(0)
+                w2=w2-n.proj(k,s.dot(Ub,j,vv,vy)+s.dot(vv,-sg*q,Ub,Uby)).sum(0)
+        dd=V.copy();dd[0]+=n.U1*S['d'][1]+.5*yy*n.U2; dS['d']=dd
+        d=S['d'];Dg=Dg+d[0]*K*G+d[1]*Gy;Dh=Dh+d[0]*K*LG+d[1]*LGy
+        Lk=n.L[k].T
+        def B(X,Xh): return n.proj(k,Xh-K*n.U*X)-n.proj(k,X)@Lk
+        fF=n.proj(k,ep[:,0:1]*0*F+ep[:,1:2]*(F@D)); h=n.proj(k,hh)
+        TT=0
+        if s.un: # reading of the change on paths moved without the nudge: Z's place is taken by two stretching terms
+            for q in s.qs:
+                u=S[('u',q)];e=S[('e',q)]
+                for sg in(1,-1):
+                    cj=(lambda a:a) if sg>0 else np.conj
+                    U_=cj(n.fld(q,u))[:,None];Uy_=cj(n.fldy(q,u))[:,None];E_=cj(e)[:,None];j=k+sg*q;v=S[('v',q,sg)]
+                    x=s.dot(G,sg*q,U_,Uy_);TT=TT-(s.dot(E_.conj(),j,x,x@D)+s.dot(n.fld(j,v),-sg*q,U_.conj(),Uy_.conj())).sum(0)
+        w=s.way; Nn=ep[:,1:2]*(V@D); Z1=Z-Nn; Z1h=Zh-G[:,1:2]*(V@D)-ep[:,1:2]*(Eb@D)  # mean of the new height taken off (F drops out)
+        if s.un: Z1=0*Z1; Z1h=TT
+        if w=='chk': r=-h+B(Ss,Sh)+(B(Z1,Z1h) if s.un else B(Z,Zh)+fF)+B(Dg,Dh)
+        elif w=='jud': r=-h+B(Ss,Sh)+B(Z1,Z1h)+B(Dg,Dh)
+        elif w=='lin': r=0*h
+        elif w=='honly': r=-h
+        else:
+            m=s.Mop(S).T
+            Mg,Mh=G@m,LG@m
+            if w=='A': r=-h+B(Ss,Sh)+B(Z1,Z1h)+B(Mg-G,Mh-LG)
+            if w=='Ab': r=-h+B(Ss@m,Sh@m)+B(Z1@m,Z1h@m)+B(Mg-G,Mh-LG)
+            if w=='B':
+                A2,Af=hat   # second order and whole of <Phi Lam Phi^-1>-Lam at wave k
+                rest=B(Ss,Sh)+B(Z1,Z1h)+B(Dg,Dh)-g@A2.T
+                r=-h+g@Af.T+n.proj(k,n.fld(k,rest)@m)
+        s.V1=V@D; s.leftN=n.proj(k,S['ep'][:,1:2]*s.V1)
+        dS['g']=S['g']@Lk+r; dS['gl']=S['gl']@Lk
+        dS['w2']=S['w2']@Lk+w2; dS['r']=S['r']@Lk+r
+        s.read2=n.proj(k,Ss+(0 if s.un else Z)+Dg)+S['w2']; s.parts=[np.linalg.norm(a) for a in(B(Ss,Sh),B(Dg,Dh),B(Z,Zh),h)]
+        return dS
+    def hat(s,S,tau_tol=.15):
+        """pair wander: O -> average of Phi O Phi^-1, Phi=exp(random skew X); waves coupled through partners"""
+        n=s.n;M=n.M;N=n.N;js=np.arange(-N,N+1);nj=len(js)
+        _,c=s.aux(S)
+        Lam=np.array([n.L[j]+n.P[j]@((1j*j*n.k0*n.U[:,None])*n.E[j]).reshape(-1,M) for j in js])
+        C=np.array([n.P[j]@((1j*j*n.k0*c[0][:,None])*n.E[j]).reshape(-1,M) for j in js])
+        ops=[]
+        for q in s.qs:
+            e=S[('e',q)].reshape(-1,2*n.Ny);W=np.sqrt(np.tile(n.w,2))
+            _,sv,Vh=np.linalg.svd(e*W,full_matrices=False);kp=sv>1e-3*max(sv[0],1e-30);e=((sv[kp,None]*Vh[kp])/W).reshape(-1,2,n.Ny)
+            X=np.zeros((nj,len(e),M,M),complex)
+            for i,j in enumerate(js):
+                if i+q<nj:
+                    T=e[:,None,0,:,None]*(1j*j*n.k0)*n.E[j][None]+e[:,None,1,:,None]*n.Ey[j][None]
+                    X[i]=np.einsum('ma,rab->rmb',n.P[j+q],T.reshape(len(e),2*n.Ny,M))
+            ops.append((q,X))
+        Q=C.copy()
+        for q,X in ops:
+            Q-=.5*np.einsum('irab,irac->ibc',X.conj(),X); Q[q:]-=.5*np.einsum('irba,irca->ibc',X[:nj-q],X[:nj-q].conj())
+        def gen(O):
+            o=Q@O+O@Q.conj().swapaxes(1,2)   # C skew: C O - O C
+            for q,X in ops:
+                XO=np.einsum('irba,ibc->irac',X[:nj-q].conj(),O[q:]); o[:nj-q]+=np.einsum('irac,ircd->iad',XO,X[:nj-q])
+                XO=np.einsum('irab,ibc->irac',X[:nj-q],O[:nj-q]); o[q:]+=np.einsum('irac,irdc->iad',XO,X[:nj-q].conj())
+            return o
+        A2=gen(Lam)
+        big=max(np.linalg.norm(Q[i]-C[i],2) for i in range(nj));bc=max(np.linalg.norm(C[i],2) for i in range(nj))
+        if 2*big<12:
+            ns=max(4,int(np.ceil(big+bc)));h=1/ns;O=Lam.copy()
+            for _ in range(ns):
+                a=gen(O);b=gen(O+.5*h*a);cc=gen(O+.5*h*b);dd=gen(O+h*cc);O=O+h/6*(a+2*b+2*cc+dd)
+        else: # drift exact, spread by a stabilised explicit method (Chebyshev, order 2), split in two halves
+            ns=int(os.environ.get("NS","10"));h=1/ns;Q-=C;R=np.array([expm(C[i]*h/2) for i in range(nj)]);Ri=R.conj().swapaxes(1,2);O=Lam.copy()
+            st=max(4,int(np.ceil(np.sqrt(1+4*big*h*1.05/.65))))
+            for _ in range(ns): O=R@rkc(gen,R@O@Ri,h,st)@Ri
+        i=s.k+N; return A2[i],O[i]-Lam[i]
+    def step(s,dt,hats=(None,)*3):
+        f=lambda S,h:s.rhs(S,h); S=s.S; add=lambda S,d,h:{a:S[a]+h*d[a] for a in S}
+        a=f(S,hats[0]);b=f(add(S,a,dt/2),hats[1]);c=f(add(S,b,dt/2),hats[1]);d=f(add(S,c,dt),hats[2])
+        s.S={x:S[x]+dt/6*(a[x]+2*b[x]+2*c[x]+d[x]) for x in S}; s.t+=dt
+        if s.kk[s.qs[0]] is not None and abs(s.t/s.db-round(s.t/s.db))<1e-6:
+            for q in s.qs: s.add(q,s.kk[q].T)
+def nudges(net,k,nf=2):
+    g=np.zeros((nf,net.M),complex)
+    for a in range(nf): g[a,a]=1.; g[a,a+1]=.5j
+    return g/np.linalg.norm(g,axis=1)[:,None]
+def hattable(net,k,st,kk,db,g0,dt,n):
+    """pair wander doesn't depend on g: made once at every half step that is needed, on net points every 'ev' steps, then interpolated"""
+    r=Run(net,k,st,kk,db,'lin',g0);ev=max(1,int(round(EV/dt)));T=[0.];H=[r.hat(r.S)]
+    for i in range(1,n+1):
+        r.step(dt)
+        if i%ev==0: T.append(r.t);H.append(r.hat(r.S))
+    T=np.array(T);A2=np.array([h[0] for h in H]);Af=np.array([h[1] for h in H])
+    from scipy.interpolate import CubicSpline
+    a,b=CubicSpline(T,A2),CubicSpline(T,Af); return lambda t:(a(min(t,T[-1])),b(min(t,T[-1])))

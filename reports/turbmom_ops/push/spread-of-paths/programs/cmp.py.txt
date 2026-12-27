@@ -1,0 +1,17 @@
+"""cmp.py waysfile realfile amp : miss of each way against real particles (nudged), energy norm, over the linear answer; +- from halves (sampling)"""
+import sys,os,numpy as np
+W={}
+for f in sys.argv[1].split(','): W.update(np.load(f'ways_{f}.npz'))
+R=np.load(f'real_{sys.argv[2]}.npy');amp=sys.argv[3];nm=np.linalg.norm
+R[:,0]-=R[:,2];r=R.mean(0);se=np.sqrt((abs(R-r)**2).sum(-1).sum(0)/len(R)/max(1,len(R)-1));l=W[f'lin_{amp}'] if f'lin_{amp}' in W else None
+T=.5*np.arange(1,r.shape[1]+1);idx=[i for i in range(len(T)) if abs(T[i]-round(T[i]))<1e-9]
+print('batches',len(R));print('age      ',*('%6.0f'%T[i] for i in idx))
+p=lambda s,v:print(s.ljust(9),*('%6.3f'%v[i] for i in idx))
+L=nm(l[:len(T)],axis=1);p('|linear|',L)
+for a,s in enumerate(('nudged','un-nudged','left','places')): p('|%s|'%s[:7],nm(r[a],axis=1))
+p('sampling',se[0]/L);p('zero',nm(r[0],axis=1)/L)
+for w in('lin','honly','jud','A','Ab','B'):
+    if f'{w}_{amp}' in W: g=(W[f'{w}_{amp}']-(0 if w=='lin' else W[f'left_{w}_{amp}']))[:len(T)];p(w,nm(g-r[0],axis=1)/L)
+print('un-nudged:');p('sampling',se[1]/L);p('zero',nm(r[1],axis=1)/L);p('lin',nm(l[:len(T)]-r[1],axis=1)/L)
+for w in('honlyu','judu','Au','Abu','Bu'):
+    if f'{w}_{amp}' in W: p(w,nm(W[f'{w}_{amp}'][:len(T)]-r[1],axis=1)/L)

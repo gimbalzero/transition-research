@@ -1,0 +1,11 @@
+"""closures with more modes: change over linear, and miss of the un-nudged reading against real particles, ages 1..5"""
+import numpy as np,os
+nm=lambda x:np.linalg.norm(x,axis=-1);a={**np.load('ways_u.npz'),**np.load('ways_s2.npz'),**np.load('ways_b.npz')};L=nm(a['lin_0.3']);R={'0.1':np.load('real_w.npy').mean(0),'0.3':np.load('real_s.npy').mean(0)}
+for t in('cA','cB','bM','cC'):
+    if not os.path.exists(f'ways_{t}.npz'): continue
+    b=np.load(f'ways_{t}.npz')
+    for f in b.files:
+        w,s=f.rsplit('_',1)
+        if 'left' in f or w=='lin': continue
+        n=min(10,len(b[f]));ix=range(1,n,2);r=(R[s][1] if w[-1]=='u' else R[s][0]-R[s][2])[:n]
+        print(t,b[f].shape[1],'modes',w,s,'change',np.round((nm(b[f][:n,:14]-a[f][:n])/L[:n])[ix],3),'miss',np.round((nm(b[f][:n,:14]-r)/L[:n])[ix],3))

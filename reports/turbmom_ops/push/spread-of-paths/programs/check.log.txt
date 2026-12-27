@@ -1,0 +1,10 @@
+chk
+0 0.05 reading by parts against rate integrated, miss 1.0004010576487268e-05 size 5.996016680135257 parts S D Z h [2.385 1.651 1.312 1.408] 0.4 s {1: (12, 2), 2: (12, 2), 3: (12, 2)}
+0 0.025 reading by parts against rate integrated, miss 8.667524583953543e-06 size 5.996055604368868 parts S D Z h [2.385 1.651 1.312 1.408] 0.8 s {1: (12, 2), 2: (12, 2), 3: (12, 2)}
+1 0.05 reading by parts against rate integrated, miss 5.213095658463374e-05 size 13.35671686729134 parts S D Z h [6.855 3.239 4.825 5.312] 1.3 s {1: (12, 8), 2: (12, 10), 3: (12, 12)}
+1 0.025 reading by parts against rate integrated, miss 5.21484323996596e-05 size 13.356863768241741 parts S D Z h [6.855 3.239 4.825 5.312] 2.6 s {1: (12, 8), 2: (12, 10), 3: (12, 12)}
+chku
+0 0.05 reading by parts against rate integrated, miss 3.935891002284807e-05 size 5.090516629068516 parts S D Z h [2.385 1.651 1.312 1.408] 0.5 s {1: (12, 2), 2: (12, 2), 3: (12, 2)}
+0 0.025 reading by parts against rate integrated, miss 3.9403009633044954e-05 size 5.090529334881207 parts S D Z h [2.385 1.651 1.312 1.408] 0.9 s {1: (12, 2), 2: (12, 2), 3: (12, 2)}
+1 0.05 reading by parts against rate integrated, miss 3.370798970446278e-05 size 11.084014855120378 parts S D Z h [6.855 3.239 4.825 5.312] 1.6 s {1: (12, 8), 2: (12, 10), 3: (12, 12)}
+1 0.025 reading by parts against rate integrated, miss 3.342451083880482e-05 size 11.084048987550922 parts S D Z h [6.855 3.239 4.825 5.312] 3.1 s {1: (12, 8), 2: (12, 10), 3: (12, 12)}
