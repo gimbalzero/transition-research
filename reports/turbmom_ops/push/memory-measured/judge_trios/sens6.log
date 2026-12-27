@@ -1,0 +1,9 @@
+theory                                                     f L M E S 1.000 1.000 1.000 1.000
+Q1 leg f=0.4, others theory                                f L M E S 0.783 1.000 1.000 1.000
+Q1 leg f=0.77, others theory                               f L M E S 0.958 1.000 1.000 1.000
+Q1 leg f=1000, others theory                               f L M E S 1.078 1.000 1.000 1.000
+Q2 leg f=0.4, others theory                                f L M E S 1.000 0.687 1.000 1.000
+Q2 leg f=0.77, others theory                               f L M E S 1.000 0.930 1.000 1.000
+Q2 leg f=1000, others theory                               f L M E S 1.000 1.148 1.000 1.000
+H legs f=.77, partners theory                              f L M E S 0.792 0.810 0.770 0.923
+H legs f=.77, Q1,Q2 f=.4                                   f L M E S 0.666 0.610 0.770 0.923
