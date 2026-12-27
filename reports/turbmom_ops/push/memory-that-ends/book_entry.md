@@ -24,3 +24,4 @@ Then the exact loss on paths. Without viscosity marked fluid obeys dW/dt = [dPi/
 
 **Unsure.** Section 1 A read on paths at late age; whether bounded by energy held, exact through S t³ and harmless carrying clash; everything at walls.
 **Files.** `page.md`, `rides.py`, `rest.py`, `crowd2.py`, `strong.py`, `nogo.py`, logs.
+**Judged after the entry (Rosvita): unsound as worded in three conclusions.** The corrections stand at the top of `page.md`.

@@ -1,0 +1,21 @@
+# identity dW/dt=[Pi',Pi]W : passive vector w carried by a given smooth 2-D periodic flow u (pressure only), labels grid = none; spectral, Eulerian check that |w| constant; and the linear nudge v (with v.grad u): |v| not constant
+import numpy as np
+n=48;x=np.arange(n)*2*np.pi/n;X,Y=np.meshgrid(x,x,indexing='ij');k=np.fft.fftfreq(n,1/n);KX,KY=np.meshgrid(k,k,indexing='ij');K2=KX**2+KY**2;K2[0,0]=1
+mask=(abs(KX)<n/3)&(abs(KY)<n/3);F=np.fft.fft2;I=lambda a:np.fft.ifft2(a).real
+def proj(a):
+    A=[F(c)*mask for c in a];d=(KX*A[0]+KY*A[1])/K2;return np.array([I(A[0]-KX*d),I(A[1]-KY*d)])
+gr=lambda f:(I(1j*KX*F(f)),I(1j*KY*F(f)))
+psi=np.cos(X)+.7*np.sin(X+2*Y)+.4*np.cos(2*X-Y);gx,gy=gr(psi);u=.6*np.array([gy,-gx])+np.array([3.,1.])[:,None,None]*0
+gu=[gr(c) for c in u]
+def rhs(w,t):
+    o=[]
+    for i in(0,1):
+        g=gr(w[i]);s=u[0]*g[0]+u[1]*g[1]
+        if t: s=s+w[0]*gu[i][0]+w[1]*gu[i][1]
+        o.append(-s)
+    return proj(np.array(o))
+for t in(0,1):
+    a,b=gr(np.sin(X)*np.cos(Y)+.3*np.cos(X+Y));w=np.array([b,-a]);e0=(w**2).sum();h=.01
+    for i in range(100):
+        k1=rhs(w,t);k2=rhs(w+h/2*k1,t);k3=rhs(w+h/2*k2,t);k4=rhs(w+h*k3,t);w=w+h/6*(k1+2*k2+2*k3+k4)
+    print('nudge in given partners' if t else 'carried vector, pressure only','|w|^2 at t=1 over start',(w**2).sum()/e0)

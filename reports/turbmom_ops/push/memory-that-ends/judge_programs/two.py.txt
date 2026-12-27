@@ -1,0 +1,51 @@
+# Candidate 2b in round, unsheared, inviscid flow from an independent start: room and births both start as t^2
+import numpy as np
+eps=np.zeros((3,3))
+def PP(k):return np.eye(3)-np.einsum('...i,...j->...ij',k,k)/np.einsum('...i,...i',k,k)[...,None,None]
+def coef(kv,q):  # unordered pair (p,q), p=k-q. gain g e_p e_q, loss lq e_k e_q (partner q, neighbour p), lp e_k e_p ; all d/dt over t, trace; also 2x2 matrices
+    p=kv-q;Pk=PP(kv);Pp=PP(p);Pq=PP(q);k=np.broadcast_to(kv,q.shape);Pkk=np.broadcast_to(Pk,q.shape+(3,))
+    # b_k(a,b)=-i P_k[(k.a) b+(k.b) a]
+    def B(P,k): return np.einsum('...ij,...l->...ilj',P,k)+np.einsum('...il,...j->...ilj',P,k)  # [out,a,b]
+    Bk=B(Pkk,k);Bp=B(Pp,p);Bq=B(Pq,q)
+    g=2*np.einsum('...iab,...jcd,...ac,...bd->...ij',Bk,Bk,Pp,Pq)
+    # p' = -iBp(u_k,u_-q); back: -iBk(p',u_q) => minus
+    lq=2*np.einsum('...iab,...ajd,...db->...ij',Bk,Bp,Pq);lq=np.einsum('...ij,...jl->...il',lq,Pkk);lq=lq+np.swapaxes(lq,-1,-2)
+    Bk2=np.swapaxes(Bk,-1,-2)
+    lp=2*np.einsum('...iab,...ajd,...db->...ij',Bk2,Bq,Pp);lp=np.einsum('...ij,...jl->...il',lp,Pkk);lp=lp+np.swapaxes(lp,-1,-2)
+    lq=lq/2*1.;lp=lp/2*1.
+    # h/t : 2 (k.R_q.k)(P q)(P q)^T/m^2 summed over all q; with m=k-q (sign irrelevant)
+    Pq_=np.einsum('...ij,...j->...i',Pkk,q);kPk=np.einsum('i,...ij,j->...',kv,Pq,kv)
+    h=2*kPk[...,None,None]*np.einsum('...i,...j->...ij',Pq_,Pq_)/np.einsum('...i,...i',p,p)[...,None,None]
+    return p,g,lq,lp,h
+tr=lambda M:np.einsum('...ii',M)
+def posv(M):
+    w=np.linalg.eigvalsh(M);return np.clip(w,0,None).sum(-1)
+x,wx=np.polynomial.legendre.leggauss(48)
+def run(e,k0,qmax=60,n=160):
+    s,ws=np.polynomial.legendre.leggauss(n);lo,hi=np.log(.01),np.log(qmax);s=(hi-lo)/2*s+(hi+lo)/2;ws=ws*(hi-lo)/2;Q=np.exp(s)
+    q=np.stack([Q[:,None]*np.sqrt(1-x**2),0*Q[:,None]*x,Q[:,None]*x],-1);w=(ws*Q**3)[:,None]*wx*2*np.pi
+    kv=np.array([0,0,k0]);p,g,lq,lp,h=coef(kv,q);ek=e(k0);eq=e(Q)[:,None]*np.ones_like(x);ep=e(np.linalg.norm(p,axis=-1))
+    c=lambda a,M:a[...,None,None]*M
+    G=c(ep*eq,g);LQ=c(ek*eq,lq);LP=c(ek*ep,lp);net=G-LQ-LP
+    I=lambda f:.5*(w*f).sum()              # each unordered pair counted twice
+    W=I(tr(net));gross=I(tr(G))
+    trio=I(posv(net))
+    neigh=I(posv(c(eq*(ep-ek),lq)) if False else np.clip(tr(lq)*eq*(ep-ek),0,None)+np.clip(tr(lp)*ep*(eq-ek),0,None))
+    H=(w*eq*tr(h)).sum()/2               # h eigenvalue (round): half the trace
+    R=2*ek                                # trace R
+    bal=abs(tr(g)-tr(lq)-tr(lp)).max()/abs(tr(g)).max()
+    # shells: net over all angles at one |q| first (|p| mixed)
+    # room: G^2 R = R(1-H t^2); ceiling = R + (W - F')t^2/2 -> bites if (F'-W)/2 > H R
+    return bal,W/(H*R),[(F-W)/2/(H*R) for F in(max(W,0.),trio,neigh,gross)]
+sp={'k^2 exp(-k^2/2)':lambda k:k**2*np.exp(-k**2/2),'made-up k^4/(1+k^2)^(23/6), cut 20':lambda k:k**2/(1+k**2)**(17/6)*np.exp(-(k/20)**2)}
+print("bites from the first moment if number > 1.  net births counted: summed first | per trio | per neighbour | gross")
+for n,e in sp.items():
+    for k in(.5,1.,2.,4.,8.):
+        b,W,o=run(e,k);print(n,'k',k,'equal-sharing miss %.0e'%b,'net transfer/(hR) %.3f'%W,np.round(o,3),'finer',np.round(run(e,k,n=240)[2],3))
+# slow partner: per neighbour net positive part against q/k, +-q paired
+print('slow partner shell q: positive part per q, and with q,-q added first, over e_k k^2 V^2')
+e=lambda k:k**(-11/3.)
+for r in(.2,.1,.05,.025):
+    q=np.stack([r*np.sqrt(1-x**2),0*x,r*x],-1);kv=np.array([0,0,1.]);p,g,lq,lp,h=coef(kv,q)
+    ep=e(np.linalg.norm(p,axis=-1));f=tr(lq)*(ep-1)
+    print(r,'%.4f'%(wx*np.clip(f,0,None)).sum(),'%.5f'%(wx*np.clip((f+f[::-1])/2,0,None)).sum())

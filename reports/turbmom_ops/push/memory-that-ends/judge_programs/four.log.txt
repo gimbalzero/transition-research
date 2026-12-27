@@ -1,0 +1,2 @@
+carried vector, pressure only |w|^2 at t=1 over start 0.9999999999912771
+nudge in given partners |w|^2 at t=1 over start 1.6322506603417184

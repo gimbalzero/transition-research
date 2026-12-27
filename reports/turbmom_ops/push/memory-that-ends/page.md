@@ -1,4 +1,11 @@
 # A memory that ends: which part of the demand is the fluid's, and three ways on (Irmela, 27 December 2026)
+**JUDGED (Rosvita, `judge/push_memory_that_ends_derivation.md`, 27 December 2026): UNSOUND as worded in three conclusions; the core survives.** 1 SOUND WITH LIMITS, 2a SOUND WITH LIMITS, 2b UNSOUND as printed, 3 SOUND WITH LIMITS. These words replace the text below, which stays as written:
+- Line 1: "At fixed places the exact answer to given lasting partners can grow, and for long waves the second-order rate follows it. So an end for any given partners is no fact of the fluid. Exactness at second order at each fixed age doesn't exclude an end; on paths the second-order rate ends in this example."
+- Line 2: "In a given steady state with one rate for all ages, the same in energy and memory, and births in all directions, memory ends whatever the sign of the loss. Our forms aren't of this kind."
+- 3.1: "The total velocity, or a vector only carried, keeps its size; the nudged answer doesn't." "Misses 5 to 23% for round partners, 7 to 26% for the lopsided set tried."
+- 2b: "Exact at fixed places if B is what the past doesn't explain; with counted births an assumption."
+- 3.3: "Bounded by the crowd's total energy, so weakly for weak swirls. A swirl with energy of its own makes partners pay; a nudge doesn't."
+
 **HINT: one hand, unjudged. Candidates, no evidence. Made-up partners, no flow solved, no line fixed beforehand.** Read at 584f9a4d.
 
 **In five lines**

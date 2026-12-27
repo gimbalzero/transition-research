@@ -1,0 +1,14 @@
+# one closed trio a'=A_k b c, b'=A_p c a, c'=A_q a b ; Gaussian start; answer of a = <a(t)a(0)>/R_k = average linear answer. bound by crowd's energy
+import numpy as np
+r=np.random.default_rng(3);N=200000;A=np.array([1.,-2.,1.])
+for Rk in(1.,1e-1,1e-2,1e-3,1e-4):
+    y=r.normal(size=(3,N))*np.sqrt([[Rk],[1.],[Rk]]);v=np.zeros((3,N));v[0]=1
+    f=lambda y:np.stack([A[0]*y[1]*y[2],A[1]*y[2]*y[0],A[2]*y[0]*y[1]])
+    g=lambda y,v:np.stack([A[0]*(v[1]*y[2]+y[1]*v[2]),A[1]*(v[2]*y[0]+y[2]*v[0]),A[2]*(v[0]*y[1]+y[0]*v[1])])
+    a0=y[0].copy();n=600;h=6/n;C=[];L=[];M=[]
+    for i in range(n+1):
+        C.append((y[0]*a0).mean()/Rk);L.append(v[0].mean());M.append((y[0]**2).mean()/Rk)
+        k1,l1=f(y),g(y,v);k2,l2=f(y+h/2*k1),g(y+h/2*k1,v+h/2*l1);k3,l3=f(y+h/2*k2),g(y+h/2*k2,v+h/2*l2);k4,l4=f(y+h*k3),g(y+h*k3,v+h*l3)
+        y=y+h/6*(k1+2*k2+2*k3+k4);v=v+h/6*(l1+2*l2+2*l3+l4)
+    C=np.array(C);i=abs(C).argmax()
+    print('R_k %.0e largest answer C/R_k %.2f at age %.2f (linear answer there %.2f, given-partner exp %.2f) | its own R_k(t)/R_k(0) %.1f | sqrt(total/R_k) %.1f'%(Rk,C[i],i*h,L[i],np.exp(min((i*h)**2/2,50)),M[i],np.sqrt((1+2*Rk)/Rk)))

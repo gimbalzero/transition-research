@@ -1,0 +1,16 @@
+bites from the first moment if number > 1.  net births counted: summed first | per trio | per neighbour | gross
+k^2 exp(-k^2/2) k 0.5 equal-sharing miss 2e-14 net transfer/(hR) 2.418 [0.    0.086 0.404 0.527] finer [0.    0.085 0.408 0.527]
+k^2 exp(-k^2/2) k 1.0 equal-sharing miss 9e-15 net transfer/(hR) -0.015 [0.008 0.294 0.186 0.618] finer [0.008 0.293 0.186 0.618]
+k^2 exp(-k^2/2) k 2.0 equal-sharing miss 5e-15 net transfer/(hR) -1.060 [0.53  0.657 0.576 1.082] finer [0.53  0.657 0.576 1.082]
+k^2 exp(-k^2/2) k 4.0 equal-sharing miss 2e-15 net transfer/(hR) 14.541 [0.    2.13  2.303 3.695] finer [0.    2.124 2.296 3.695]
+k^2 exp(-k^2/2) k 8.0 equal-sharing miss 1e-15 net transfer/(hR) 8028246.889 [0.0000000e+00 8.6990000e+00 3.5321775e+04 1.5548000e+01] finer [0.0000000e+00 8.4720000e+00 3.5180653e+04 1.5548000e+01]
+made-up k^4/(1+k^2)^(23/6), cut 20 k 0.5 equal-sharing miss 2e-14 net transfer/(hR) -0.616 [0.308 0.493 2.242 0.524] finer [0.308 0.493 2.242 0.524]
+made-up k^4/(1+k^2)^(23/6), cut 20 k 1.0 equal-sharing miss 9e-15 net transfer/(hR) -0.820 [0.41  0.563 1.285 0.594] finer [0.41  0.563 1.285 0.594]
+made-up k^4/(1+k^2)^(23/6), cut 20 k 2.0 equal-sharing miss 5e-15 net transfer/(hR) -0.857 [0.429 0.601 0.864 0.842] finer [0.429 0.601 0.864 0.842]
+made-up k^4/(1+k^2)^(23/6), cut 20 k 4.0 equal-sharing miss 2e-15 net transfer/(hR) -0.658 [0.329 0.678 0.811 1.567] finer [0.329 0.678 0.81  1.567]
+made-up k^4/(1+k^2)^(23/6), cut 20 k 8.0 equal-sharing miss 1e-15 net transfer/(hR) -0.263 [0.131 0.895 1.109 3.555] finer [0.131 0.891 1.104 3.555]
+slow partner shell q: positive part per q, and with q,-q added first, over e_k k^2 V^2
+0.2 0.7280 0.19499
+0.1 0.3697 0.05167
+0.05 0.1844 0.01310
+0.025 0.0921 0.00329

@@ -1,0 +1,5 @@
+R_k 1e+00 largest answer C/R_k 1.00 at age 0.01 (linear answer there 1.00, given-partner exp 1.00) | its own R_k(t)/R_k(0) 1.0 | sqrt(total/R_k) 1.7
+R_k 1e-01 largest answer C/R_k 1.27 at age 1.18 (linear answer there 1.27, given-partner exp 2.01) | its own R_k(t)/R_k(0) 3.3 | sqrt(total/R_k) 3.5
+R_k 1e-02 largest answer C/R_k 2.54 at age 2.14 (linear answer there 2.51, given-partner exp 9.87) | its own R_k(t)/R_k(0) 24.1 | sqrt(total/R_k) 10.1
+R_k 1e-03 largest answer C/R_k 5.92 at age 3.05 (linear answer there 5.98, given-partner exp 104.72) | its own R_k(t)/R_k(0) 188.8 | sqrt(total/R_k) 31.7
+R_k 1e-04 largest answer C/R_k 14.69 at age 3.90 (linear answer there 14.50, given-partner exp 2008.21) | its own R_k(t)/R_k(0) 1530.3 | sqrt(total/R_k) 100.0

@@ -1,0 +1,54 @@
+# Rosvita: own checks for 1A. x-stream wave U sin(y), q=1, nudge v_y e^{ikx}, nu=1
+import numpy as np
+from scipy.special import jv
+from scipy.linalg import expm
+def setup(k,Re,N=12):
+    n=np.arange(-N,N+1);k2=k*k+n*n
+    # vorticity: dw_n/dt=-k2 w_n - [U ik (w_{n-1}-w_{n+1})/2i + U ik (psi..)], u=U sin y, Omega=-U cos y, w=-lap psi, v=-ik psi
+    M=np.diag(-k2).astype(complex)
+    for i in range(2*N+1):
+        for j,s in((i-1,1),(i+1,-1)):
+            if 0<=j<2*N+1: M[i,j]+=-1j*k*Re*s/2j*(1-1/k2[j])
+    return n,k2,M
+print("A1 growth/nu k^2 at places, k->0")
+for k in(.1,.05,.01):
+    print(k,[round(np.linalg.eigvals(setup(k,Re)[2]).real.max()/k**2,4) for Re in(1.3,1.4142,1.5,2)])
+def ans(k,Re,ts):  # places G and path G (y-component; the term dX.grad u is along x, projected out)
+    n,k2,M=setup(k,Re);N=len(n)//2
+    e=np.zeros(len(n),complex);w,V=np.linalg.eig(M);c=np.linalg.solve(V,np.eye(len(n))[N].astype(complex))
+    pl=[];pa=[]
+    for t in ts:
+        W=V@(np.exp(w*t)*c); v=W/k2*k2[N]           # v_n ~ psi_n, normalised
+        pl.append(v[N].real); pa.append((v*jv(-n,k*Re*t)).sum().real)
+    return np.array(pl),np.array(pa)
+k=.05
+for Re in(1.5,2.,3.):
+    T=np.array([10,30,100,300,1000,3000,10000,30000.])
+    pl,pa=ans(k,Re,T)
+    # second order in U at each age, by small-Re difference
+    d=.02;p0=np.exp(-k*k*T);pl2,pa2=ans(k,d,T);g2=(pl2/p0-1)/d**2;a2=(pa2/p0-1)/d**2
+    print("Re",Re,"\n age*nu k^2",T*k*k,"\n places exact",pl,"\n places exp(second-order)",p0*np.exp(Re**2*g2),"\n path exact  ",pa,"\n path 2nd-order term G2/G0 (times Re^2)",Re**2*a2,"\n path exp(second order)",p0*np.exp(Re**2*a2))
+print(" (kUt)^2/4 for Re=1.5:",(k*1.5*T)**2/4)
+tt=np.linspace(1,30000,60001);pl,pa=ans(k,2.,tt)
+for a,b in((1,100),(100,1000),(1000,3000),(3000,6000)):
+    s=(tt>=a)&(tt<b);print("Re 2: largest |path answer| in ages",a,b,"%.3g"%abs(pa[s]).max(),"places %.3g"%pl[s].max())
+print("A closure right at 2nd order at every fixed age that always fades: rate -nu k^2/(1+Re^2/2):",[round(-1/(1+R*R/2),3) for R in(1,1.5,2,3)])
+print("A2 round lasting partners, second order, late age, eddy viscosity over U_rms^2/(nu q^2), nu q=1")
+def eddy(dim,k):
+    if dim==3:
+        x,w=np.polynomial.legendre.leggauss(40);ph=(np.arange(16)+.3)*np.pi/8
+        D=np.array([[np.sqrt(1-c*c)*np.cos(f),np.sqrt(1-c*c)*np.sin(f),c] for c in x for f in ph]);W=np.repeat(w/2,16)/16;g=np.array([1.,0,0])
+    else:
+        ph=(np.arange(4000)+.3)*2*np.pi/4000;D=np.stack([np.sin(ph),0*ph,np.cos(ph)],1);W=np.ones(4000)/4000;g=np.array([1.,0,0])
+    kv=np.array([0,0,k]);s=0
+    for q,w in zip(D,W):
+        P=np.eye(3)-np.outer(q,q)
+        if dim==2:P=P-np.outer([0,1,0],[0,1,0])
+        R=P/np.trace(P)
+        m=kv+q;Pm=np.eye(3)-np.outer(m,m)/(m@m);l,E=np.linalg.eigh(R)
+        for li,u in zip(l,E.T):
+            if li<1e-12:continue
+            V=-1j*Pm@((u@kv)*g+(g@q)*u)/(m@m-k*k)
+            s+=w*li*(g@(-1j*((u@m)*V-(V@q)*u))).real
+    return -s/k**2
+for d in(2,3):print(d,"D",[round(eddy(d,k),4) for k in(.1,.03,.01)])
