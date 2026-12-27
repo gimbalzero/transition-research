@@ -37,7 +37,8 @@ if __name__=="__main__":
     if nm=="S0": P=CubicSpline(t,P,axis=1)(ages)
     else: assert abs(t-ages).max()<1e-6
     print("##",nm,"tau0 %.4f"%t0,"S %.4f"%S,"pairs",len(P),"reruns",int(load(nm,'again')[0].sum()) if nm else 0,"imaginary part of the mean at most %.3f"%abs(g.imag.mean((0,1))).max()); m=P.mean(0); pk=st(m).max(); print("ages/tau0            ",r3(ages/t0)); print("exact, stretch       ",r3(st(m))); print("exact, half trace    ",r3(m.trace(axis1=1,axis2=2)/2))
-    v=load(nm,'v2')[0]; print("partners' energy over its start, mean over draws",r3(v.mean(0)[::max(1,v.shape[1]//8)]/v.mean(0)[0]))
+    v=load(nm,'v2')[0]; w=v.mean(0)[::max(1,v.shape[1]//8)]; print("partners' energy over its start, mean over draws, total",r3(w.sum(1)/w[0].sum()),"\n   along x",r3(w[:,0]/w[0].sum()),"\n   along y",r3(w[:,1]/w[0].sum()),"\n   along z",r3(w[:,2]/w[0].sum()))
+    if nm!="S0": gn,_=gain(W,shear(S),.02,np.linspace(0,2*t0,9)); print("the known factor g(t)",r3(gn),"; energy if not held, over its start",r3(1/gn**2))
     ok=tails(P,ages,pk); num=(ages>.2499*t0)&ok; print("ages that count, by tails:",r3(ages[num]/t0))
     for a in sys.argv[2:]:
         if a.startswith("net="): x=np.load(HERE+"/net_error.npy")/pk; print("net error, 95% upper end over the peak, by age",r3(x)); num&=np.cumprod(x<=.15).astype(bool); print("ages that count, by net:",r3(ages[num]/t0))

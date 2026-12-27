@@ -1,0 +1,4 @@
+(a) b at fixed places against differences of the plain solver: 1.9e-07 of 0.30
+    energy of v: 7.92545244 against 7.92544947
+(b) weak v: full against given 6.4e-11, against the change made by v 1.0e-06
+(c) energy [6.45754288 6.45754279 6.45754237]
