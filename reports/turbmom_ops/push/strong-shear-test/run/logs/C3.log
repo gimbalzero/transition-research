@@ -3,3 +3,7 @@ commit 400bacab; cmd: python run_exact.py C3 1 0 1 6 7.1042 2.2522 24 96 200 800
 block 0 done, 180 s, largest share at the net's edge 2.4e-02; reruns at finer steps 0
 block 1 done, 176 s, largest share at the net's edge 1.4e-02; reruns at finer steps 0
 block 2 done, 169 s, largest share at the net's edge 3.3e-02; reruns at finer steps 0
+block 3 done, 155 s, largest share at the net's edge 2.2e-02; reruns at finer steps 0
+block 4 done, 162 s, largest share at the net's edge 2.2e-02; reruns at finer steps 0
+block 5 done, 159 s, largest share at the net's edge 5.8e-02; reruns at finer steps 0
+block 6 done, 172 s, largest share at the net's edge 2.3e-02; reruns at finer steps 0

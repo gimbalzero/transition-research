@@ -12,6 +12,7 @@
 | 5.4 half the step | .01 on every draw | `half.log`; by hand | met, 2e-5, 8 pairs only |
 | 5.4 form, 40 against 80 ages | .05 | `verdict.py`: printed, **was not enforced**; now enforced | met, .031 and .022. *Departure:* 48 ages, not 40 |
 | 5.4 form, both wave cuts | .05 | `verdict.py`: printed, **was not enforced**; now enforced | **MISSED, .93 and .43** |
+| the same, wider cuts, after the reading was seen | .05 | `cuts.py`, `cuts_5to8.log`, `cuts_8to10.log` | largest change 7 to 8 .082 and .033, 8 to 9 .079 and .027, 9 to 10 .020 and .016. Whether this may give a word is with the judge |
 | Conditions 1, 8: gain in C = G R; reference case | .001 | `form.c`; `ka_reference.py`; by hand | met, 2e-6 |
 | Condition 2: E, two readings, 2000 redraws, bar | | `verdict.py`, `reading` | done |
 | Section 4: both partner averages; bar above .15 | | `verdict.py`, `word`; enforced | bars .026, .035 |
@@ -21,9 +22,9 @@
 | Condition 6: two strongest pairs; halves; less than 1 tau0 left | .1; twice the bar | `verdict.py`, `tails`, `word`; enforced | all ages count |
 | Condition 6: reruns above stretch 5 | .01 | `run_exact.py`; enforced | none needed |
 | Section 6, signs of fat tails: strongest 1% above .1 of the average | .1 | `tails`, printed; by hand | .024 at most |
-| Section 6, signs: bars falling as 1/sqrt(draws) | none stated | **not done** | open |
+| Section 6, signs: bars falling as 1/sqrt(draws) | none stated | `extras.py`, `extras.log`; by hand | see the log |
 | Condition 7: tau0 | | `read0.py` | done, 1.1261 |
 | Condition 9: sentence beside every word | | `verdict.py` | done |
-| Section 2: v and -v; fixed places read too; energy by component with every table | | `run_exact.py`, `verdict.py` | read and saved; **fixed places are not printed yet** |
+| Section 2: v and -v; fixed places read too; energy by component with every table | | `run_exact.py`, `verdict.py` | fixed places in `extras.log` |
 
 **Condition 3 by hand:** moving E's ends by .034 leaves the lower ends at .57 and .61, still above .5; so the net alone doesn't change what the lines say. The word stays "no decision", because of the wave cut.

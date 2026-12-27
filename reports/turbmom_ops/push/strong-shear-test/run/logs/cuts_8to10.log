@@ -1,0 +1,6 @@
+W 8 printed, C as given   change from the last cut by age (first)
+W 8 printed, C=[g/g]G R   change from the last cut by age (first)
+W 9 printed, C as given   change from the last cut by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.007 0.014 0.019 0.022 0.022 0.029 0.079] largest 0.0789
+W 9 printed, C=[g/g]G R   change from the last cut by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.004 0.008 0.012 0.016 0.02  0.027] largest 0.0271
+W 10 printed, C as given   change from the last cut by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.004 0.011 0.02  0.016 0.006 0.013 0.019] largest 0.0199
+W 10 printed, C=[g/g]G R   change from the last cut by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.003 0.006 0.008 0.009 0.008 0.016] largest 0.0158
