@@ -1,0 +1,6 @@
+From https://github.com/gimbalzero/transition-research
+ * branch              claude/push-truth-library -> FETCH_HEAD
+161 snapshots, t 10.000 to 50.000: runs/chdns/out/E_profiles, _budget_*, _spectra, _pairs
+a60dee3897238ac61789d1e1fdb607e2d26bf6f01f275dcfde431dc36c988904  -
+200
+READ-DONE

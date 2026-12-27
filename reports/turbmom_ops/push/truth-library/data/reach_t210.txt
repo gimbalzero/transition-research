@@ -1,0 +1,36 @@
+A: heights y+ 6 15 30 60 107 148
+  uu along x  fall   4.2e+05   3.7e+04   5.3e+03   2.7e+03   4.8e+03   5.7e+03   half box %   +2.8   +3.7   +3.4   +3.0   +2.5   +1.9
+  uu along z  fall   4.2e+03     2e+03   1.2e+03   4.2e+03   3.1e+04     7e+04   half box %   +1.0   +0.8   +0.6   -0.0   -0.6   -2.4
+  vv along x  fall   2.9e+03   1.3e+03   5.6e+02     3e+02   3.1e+02   4.4e+02   half box %   +0.4   +0.5   +0.3   +0.0   +0.1   +0.2
+  vv along z  fall   1.7e+02   2.5e+02   4.8e+02   1.9e+03   1.3e+04     5e+04   half box %   +0.2   +0.4   +0.5   +0.2   +0.1   +0.3
+  ww along x  fall   2.8e+04     4e+03   8.5e+02   3.6e+02   4.2e+02   5.7e+02   half box %   -0.8   -1.9   -1.9   -0.6   -0.0   -0.7
+  ww along z  fall     7e+03   5.5e+03     7e+03   2.1e+04   1.2e+05   3.7e+05   half box %   -0.0   -0.1   -0.3   -0.7   -1.4   -2.3
+  smallest fall over all heights: 83.7, vv along z at y+ 0.8 (100): FAIL
+  smallest fall from y+ 30 up: 274, vv along x at y+ 76.7 (100): PASS
+B: heights y+ 6 16 30 61 106 148
+  uu along x  fall   2.5e+04   3.9e+03     1e+03   6.4e+02   9.8e+02   1.1e+03   half box %   +3.3   +4.8   +4.8   +4.6   +3.9   +2.5
+  uu along z  fall   3.8e+02   2.5e+02   2.3e+02     7e+02   3.5e+03   6.9e+03   half box %   -1.5   -1.3   -1.1   -1.2   -0.7   -1.0
+  vv along x  fall   2.9e+02     2e+02   1.2e+02        72        75        90   half box %   +0.3   +0.5   +0.7   +0.6   +0.1   -0.0
+  vv along z  fall        20        34        70   2.6e+02   1.2e+03   4.2e+03   half box %   -0.1   -0.3   -0.5   -0.4   -0.1   -0.1
+  ww along x  fall   1.9e+03   4.4e+02   1.5e+02        88   1.1e+02   1.4e+02   half box %   -0.8   -1.6   -1.4   -0.5   -0.3   -1.5
+  ww along z  fall   5.7e+02   5.9e+02   9.5e+02   2.8e+03   1.2e+04     3e+04   half box %   -0.9   -1.3   -1.0   -0.8   -1.4   -3.0
+  smallest fall over all heights: 11, vv along z at y+ 0.7 (100): FAIL
+  smallest fall from y+ 30 up: 65.8, vv along x at y+ 77.0 (100): FAIL
+C: heights y+ 6 15 30 60 107 148
+  uu along x  fall   5.3e+05   5.5e+04   6.2e+03   2.3e+03   3.4e+03   4.1e+03   half box %  +24.0  +26.2  +22.5  +17.1  +11.7   +6.5
+  uu along z  fall   4.8e+03   2.3e+03   1.3e+03     4e+03     3e+04   6.5e+04   half box %   -2.7   -2.1   -1.1   -4.4  -14.1  -13.3
+  vv along x  fall   3.7e+03   1.4e+03   5.2e+02   2.7e+02     3e+02   4.1e+02   half box %   +2.0   +3.3   +4.9   +2.9   -0.3   -0.1
+  vv along z  fall   1.7e+02   2.3e+02   4.5e+02   1.7e+03   1.1e+04   3.7e+04   half box %   +0.2   +0.4   +0.4   -0.5   -2.4   -3.6
+  ww along x  fall   3.3e+04   4.6e+03   9.9e+02   3.8e+02     4e+02     5e+02   half box %   -0.1   -0.4   -3.0   -4.1   -2.8   -4.9
+  ww along z  fall   7.3e+03   5.1e+03   6.3e+03   1.8e+04   9.6e+04   2.4e+05   half box %   -1.4   -2.5   -3.5   -2.9   -4.9   -4.3
+  smallest fall over all heights: 83.5, vv along z at y+ 0.8 (100): FAIL
+  smallest fall from y+ 30 up: 254, vv along x at y+ 76.7 (100): PASS
+D: heights y+ 6 16 30 61 106 148
+  uu along x  fall   8.5e+06   4.5e+05   3.8e+04   9.7e+03   1.3e+04   1.9e+04   half box %  +60.6  +56.2  +43.1  +26.9   +5.1   -2.2
+  uu along z  fall   1.3e+05     3e+04   1.7e+04   5.3e+04   4.1e+05   8.1e+05   half box %   -1.0   -8.2  -21.2  -39.4  -40.6  -22.1
+  vv along x  fall   2.8e+04   5.7e+03   2.5e+03   1.3e+03   1.9e+03   3.2e+03   half box %   +7.6  +13.9  +14.2   +3.2   -6.5   -6.1
+  vv along z  fall   3.5e+03   3.4e+03   5.9e+03   2.4e+04   1.8e+05   7.6e+05   half box %   +3.2   +4.8   +4.1   -6.0   -9.4   -3.7
+  ww along x  fall   3.6e+05   2.5e+04   5.5e+03   2.1e+03   2.4e+03   3.3e+03   half box %   -0.8   -3.7  -13.2  -16.6  -13.5  -12.3
+  ww along z  fall   1.8e+05   7.1e+04     5e+04   1.6e+05   1.3e+06   4.1e+06   half box %   -0.3   -1.7   -2.2   +1.6   -7.2   -6.7
+  smallest fall over all heights: 1.29e+03, vv along x at y+ 60.6 (100): PASS
+  smallest fall from y+ 30 up: 1.29e+03, vv along x at y+ 60.6 (100): PASS

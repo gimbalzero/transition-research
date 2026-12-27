@@ -148,7 +148,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Osric** | can a swirl's own flattening of the shear set its strength? | self-limiting waves, plasmas and fluids | one mechanism in full, exact balances first | done |
 | **Wilhelmina** | examiner: can swirls live on a wobbling mean? | tests | neutral | done |
 | **Anneliese** | twin box: program and run | spectral simulation | checks before speed | done |
-| **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | at work |
+| **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | done |
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | at work |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
@@ -180,7 +180,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Lavinia** | judge: the exact control | - | - | done |
 | **Gawain** | judge: the route by following | - | - | done |
 | **Theodric** | judge: the larger box on its own machine | - | - | done |
-| **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | at work |
+| **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | done |
 | **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | done |
 | **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |

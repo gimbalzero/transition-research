@@ -7,7 +7,7 @@ after a comparison is a new idea, says that it has seen these data, and can't us
 
 ## 1. Program and speed
 Fourier in x and z, Legendre-Galerkin in y (`src/turbmom/chdns.py`, [howto](howto.md)). Fixed push, so u_tau = 1 is given and the bulk speed is an outcome. Unit of time h/u_tau.
-**Row guard, asked 26 December:** Re_tau 150 with the published bulk number is clear, before and after; nearest channel row 19.5% off, all other rows further than the guard asks.
+**Row guard, asked 26 December:** Re_tau 150 with the published bulk number is clear, before and after. *(One distance taken out of this line on 27 December, after the audit.)*
 **Known to me beforehand:** the published case (section 3), and trial runs of box D up to t = 12, looked at only for speed, budgets at one instant and settling. None of that goes into the averages.
 
 ## 2. Runs
@@ -53,6 +53,8 @@ A miss on M5 or M6 is printed beside every use.
 
 - A quantity outside its line whose 95% interval reaches the line is called **undecided**, not passed.
 - If M3 fails, A isn't called converged. Then a finer run (0..95, +-95, degree 128: 1.1 s a step) decides, 20 time units, started from A. B is coarser than usual practice on purpose, so a miss by B says first that B is poor.
+- **Finer run: not run, and why** (Ada's decision, 26 December, 14:45 UTC, made after the averages were seen). It couldn't pass: over 20 time units its interval alone exceeds 2% for 24 of the 30 quantities, and
+  -uv at y+ 5 would miss even with 200. A keeps 'not converged'. No substitute now. The slip is mine: I set its length without working out its error bars.
 - -uv at y+ 150 is zero by symmetry and has no mark. The source states no uncertainty; 2% is the project's convergence line, not a spread between sources.
 - M4 is a check of the program on a known flow: an entry ticket, not evidence for anything.
 - C and D get no pass mark: how far they are from A **is** their result, printed beside every use of them.
@@ -70,6 +72,7 @@ A miss on M5 or M6 is printed beside every use.
 - One low speed. There is no logarithmic range at 150: nothing here speaks of a wall slope constant, and nobody may read one off.
 - Nothing longer than the box exists. In A the longest motion along the flow is 4 pi half gaps; streaks and large motions near the middle may be cut. D holds about two streaks and is honest near the wall only
   (Jimenez & Moin 1991; Flores & Jimenez 2010, both from memory).
+  *Note, 26 December, 17:35 UTC, after the averages of C and D (Alaric's condition R3):* "D (C) is a flow of its own, one resolution, not known whether converged. Against A: rms v and w at y+ 5 -17% and -14% (C: -9% and -7%), rms u in the middle -12% (C: +5%); box and grid both differ, the cause isn't separated. The plan's 'honest near the wall only' is withdrawn."
 - No other flow: no rotation, curvature, roughness, moving walls.
 - An idea that agrees with these data is not supported by that. One that misses by more than the error bars and the A-to-B difference is wrong here.
 

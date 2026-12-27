@@ -1,0 +1,43 @@
+Box E (t 10.00 to 50.00) against box A (t 10.00 to 210.00).  A carries: M3 FAIL, M4 undecided, A not converged.  Row guard on E's bulk number: clear
+odd waves' share, t 10 to 50 in blocks of 10: 0.757, 0.753, 0.754, 0.757 (at least 0.65): reached
+share: first half minus second -0.15% +- 0.86%: none seen (no proof that E is settled)
+bulk speed: first half minus second +0.18% +- 0.20%: none seen (no proof that E is settled)
+M1 of E, total stress, largest miss 0.09% (1%): PASS
+M2 of E, work against losses 0.06%, uu 0.08%, vv 0.17%, ww 0.26%, uv 0.08% (1%): PASS
+
+E minus A in % of A, joint 95% half-width.  rms: about the average over plane and time (it counts) | about the momentary plane average
+quantity@y+         E      +- %
+bulk speed    15.2758   0.19    -0.05 +- 0.23   not seen to matter
+U@5            4.8129   0.61    +0.17 +- 0.69   not seen to matter
+U@15          10.9272   0.36    +0.08 +- 0.42   not seen to matter
+U@30          14.0192   0.28    +0.02 +- 0.34   not seen to matter
+U@60          15.9672   0.21    +0.02 +- 0.25   not seen to matter
+U@100         17.2446   0.21    -0.07 +- 0.25   not seen to matter
+U@150         17.8808   0.16    -0.21 +- 0.21   not seen to matter
+rms u@5        1.6655   1.23    +0.78 +- 1.33  |     +0.96 +- 1.33   undecided
+rms u@15       2.6497   0.83    +0.51 +- 0.93  |     +0.62 +- 0.93   not seen to matter
+rms u@30       2.2012   0.64    +0.25 +- 0.78  |     +0.36 +- 0.78   not seen to matter
+rms u@60       1.5257   0.80    -0.00 +- 0.93  |     +0.15 +- 0.95   not seen to matter
+rms u@100      1.1026   1.19    -0.36 +- 1.31  |     -0.12 +- 1.32   not seen to matter
+rms u@150      0.8172   2.09    +0.51 +- 2.35  |     +1.02 +- 2.42   undecided
+rms v@5        0.1132   1.71    +1.16 +- 1.97  |     +1.16 +- 1.97   undecided
+rms v@15       0.4292   1.28    +0.60 +- 1.47  |     +0.60 +- 1.47   undecided
+rms v@30       0.7010   0.82    +0.19 +- 0.96  |     +0.19 +- 0.96   not seen to matter
+rms v@60       0.7866   0.46    +0.10 +- 0.62  |     +0.10 +- 0.62   not seen to matter
+rms v@100      0.6833   0.45    +0.29 +- 0.63  |     +0.29 +- 0.63   not seen to matter
+rms v@150      0.6090   0.89    -0.05 +- 1.03  |     -0.05 +- 1.03   not seen to matter
+rms w@5        0.5670   1.25    +1.25 +- 1.43  |     +1.30 +- 1.44   undecided
+rms w@15       0.9166   0.84    +1.07 +- 1.03  |     +1.18 +- 1.04   undecided
+rms w@30       1.0259   0.68    +0.41 +- 0.82  |     +0.51 +- 0.82   not seen to matter
+rms w@60       0.9688   0.40    +0.22 +- 0.59  |     +0.32 +- 0.59   not seen to matter
+rms w@100      0.7715   0.79    +0.58 +- 0.89  |     +0.68 +- 0.88   not seen to matter
+rms w@150      0.6283   1.01    +1.75 +- 1.27  |     +1.89 +- 1.26   undecided
+-uv@5          0.0803   2.89    +1.24 +- 3.22   undecided
+-uv@15         0.5323   1.33    +0.36 +- 1.54   not seen to matter
+-uv@30         0.6874   0.67    +0.29 +- 0.88   not seen to matter
+-uv@60         0.5585   0.84    +0.27 +- 1.03   not seen to matter
+-uv@100        0.3099   1.17    +0.55 +- 1.39   not seen to matter
+M6 of E, 95% half-widths, 2%: not settled; largest 2.89% (-uv@5)
+
+For the whole: undecided
+Forty time units can't tell
