@@ -79,8 +79,9 @@ def run(Nv, first, ratio, last, memory):
 
 
 def row(v):
-    """fixed digits: numpy drops trailing zeros, and the replay then sees another line on another machine"""
-    return "[" + " ".join(f"{x:.5f}" for x in v) + "]"
+    """four decimals: with M the solver of the cap stops at a line of its own, which leaves up to 3e-5 to the processor (second_code/cap_line.py);
+    fixed digits, because numpy drops trailing zeros and the replay then sees another line"""
+    return "[" + " ".join(f"{x:.4f}" for x in v) + "]"
 
 
 if __name__ == "__main__":

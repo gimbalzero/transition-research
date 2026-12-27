@@ -777,3 +777,9 @@ The same test on box C (2 pi x pi) gives the same three words: r 1.30 +- 0.04, d
 **Closed.** Nothing by my word. **Unsure.** The cause; how bad another form would be.
 **Whoever changes the form with this table in view** has a new idea and can't test it on D or C.
 **Files.** `push/exact-check/` (plan, amendment, report, logs, second program; `uncut.md`: form 1c without its cut on D, a diagnosis that settles nothing about the cut).
+
+## 12-27, how far the cut's own solver can be trusted (Aurelio)
+**Question.** Why does the made-up case give another fifth digit on another processor?
+**Outcome.** Only numbers with the cut move. The solver of the least change stops at a line of 1e-9, and rounding decides where inside it: the heights' numbers move by 3e-5, with a line 100 times tighter by 4e-8. Not judged. Moving that line 10 times each way had changed no r or d of box D by more than 0.001.
+**Decided** (coordinator). The programs of this push keep their line: runs under way and judged words rest on it. The next program or plan that uses the cut takes the tighter line and shows its cost.
+**Taught.** An inner solver's stopping line sets how many digits may be printed.
