@@ -1171,3 +1171,22 @@ holds for that box only. Trios of neighbouring bands with a wave under 35 wall u
 **Outcome.** `TESTED`: yes. Snapshots, all 51 sum and form files and the word file match bit for bit, across a restart and two processor models. C is no longer provisional; the audit's limits stay. A repeat with the same programs says nothing on whether the programs or the label are right.
 
 **Taught.** Restarting a long job from its last finished file kept every bit.
+
+## 12-27, the next form in strong shear, first setting (Gudrun's plan, Osgood's gate, Gislind's run; entered by Ada)
+
+**Question.** Give the next form, (3) to (8) without cap, forty partner pairs and a strong shear (S tau0 = 8). Does its answer to a nudge follow the exact average answer?
+
+**Reasoning.** The exact side is linear: draw the partners, solve, average. The form is solved for the same partners, with waves beyond a cut moving linearly. Two readings of the partners' averages: handed over exactly, or C = G R. With energy held by a gain g(t), the partners feel the gain and the answer doesn't:
+
+    C_q(t,r) = [g(t)/g(r)] G_q(t,r) R_q(r)        (without the ratio the second order is wrong)
+
+**Outcome.** `TESTED`, **no decision, final for this setting.** The exact side held all its checks. The form wasn't settled in its own wave cut: with the average as given, the step from cut 8 to 9 still moved it by more than the line (`push/strong-shear-test/`, branch `claude/push-strong-shear`; `judge/push_strong_shear_gate.md`, `push_strong_shear_amendment.md`). The reading program had left the check out and printed a word; that word is void. A side question got no sentence: Gaussian partners and partners of fixed size with the same pair averages gave nearly the same exact answer there.
+
+**Broke on.** Order of work: the form was compared before it was shown to be settled.
+
+**Taught.**
+- Shear carries waves out of any box, so a cut that is ample without shear isn't at late ages.
+- Dropping every pair beyond the cut "on both sides" is no way out: carrying cancels between waves, and a hard edge breaks that.
+- Code every frozen check, and print no word if one is missing.
+
+**Unsure.** Everything about the form in strong shear. A second setting is planned, form alone first.
