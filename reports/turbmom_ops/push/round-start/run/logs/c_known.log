@@ -1,0 +1,10 @@
+committed trio (-.0430)                                        -0.042969  met
+  exchange sum                                                 5.8579e-16  met
+section 1's start (-.0662)                                     -0.066236  met
+  exchange sum                                                 1.6558e-16  met
+filled 1%, S 1, nu .05 (-.0468)                                -0.046805  met
+capped, filled 1% (+.0022)                                     0.0021413  met
+capped, filled 1%, S 1, nu .05 (+.0007)                        0.00072917  met
+capped, filled 10% (+.0080)                                    0.0079825  met
+capped, empty direction (none below -1e-6)                     -8.64e-08  met
+capped, three committed trios (none below -1e-9)               -2.4672e-17  met
