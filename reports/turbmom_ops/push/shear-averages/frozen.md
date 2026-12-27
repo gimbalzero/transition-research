@@ -9,3 +9,5 @@ Judge's gate: `judge/push_shear_averages_gate.md` (Gundula), CLEARED WITH CONDIT
 
 ## Amendment, 27 December 2026, before any exact draw in shear
 Known at that point: C8's first check at S = 0 missed its noise line (M .019, line .05; half width .023, line .02; it stays recorded as a miss), and the closures at d = 1 don't settle in the label width. No exact flow in shear had been run. The judge's addendum (`judge/push_shear_averages_gate_addendum.md`) is taken over word for word and binds; where it differs from C1 to C11 it holds. The judge amended their own gate, so the audit afterwards, by another judge, also rules on this amendment.
+
+**Second addendum (Gundula, 27 December 2026):** the exchange-sum miss of start II (2.1e-12, line 1e-12) stays recorded; start II may go on only after the all-waves repeats in `judge/push_shear_averages_gate_addendum_2.md`. The line isn't raised. Ruled without knowing start I's outcome.
