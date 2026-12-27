@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box C (Wolfram)
 
-Status: box made, snapshot hash **equal**; sums done; form 2 of 10 running at 27 December 02:21 UTC; expected end about 05:10, words a few minutes after. Forms run about 1.2 times slower here than on the first machine; still before 08:30.
+Status: box made, snapshot hash **equal**; sums done; form 4 of 10 running at 27 December 02:50 UTC; expected end about 05:10, words a few minutes after. Nothing odd.
 
 ## Lines, committed before any word was printed here
 1. sha256 of the snapshots in order (`cat RUN/snap_*.npz | sha256sum`) against
