@@ -1,0 +1,37 @@
+"""(1) <[X,[X,L]]>/2+[c.grad,L] by matrices vs B[D]+carried part of B[S] in close.py's grid form; (2) common wander across the stream where U' varies; (3) ink with K->0 at walls; (4) wander difference number"""
+from close import *
+from clos import R2
+import numpy as np
+net=Net(M=24,Ny=44,N=12,nu=.01);k=2;n=net
+# (3)
+print('ink, U=y on 0..pi, k=1: slowest decay rate / (K0)^(1/3)')
+N=1600;h=np.pi/N;yf=np.arange(1,N)*h;yc=(np.arange(N)+.5)*h
+from scipy.sparse import diags
+from scipy.sparse.linalg import expm_multiply
+for nameK,Kf in(('uniform',lambda y:1+0*y),('sin^2 (slip)',lambda y:np.sin(y)**2),('sin^4 (no slip)',lambda y:np.sin(y)**4)):
+    for K0 in(.01,.001):
+        f=K0*Kf(yf)/h**2;d=np.zeros(N);d[:-1]-=f;d[1:]-=f
+        A=diags([f,d-1j*yc,f],[-1,0,1]).tocsc();s=K0**(-1/3);v=np.ones(N,complex);o=[]
+        from scipy.sparse.linalg import splu;dt=s/100;I=diags([np.ones(N)],[0]).tocsc();l=splu(I-dt/2*A);B=I+dt/2*A
+        for i in range(2001):
+            if i%400==0:o.append(np.linalg.norm(v)/N**.5)
+            v=l.solve(B@v)
+        print(nameK,'K0',K0,'size at t*K0^(1/3)=0,4,8,12,16,20:',np.array2string(np.array(o),precision=3),'local rate at end',round(np.log(o[-2]/o[-1])/4,3))
+# (4)
+print('N=k_x*rms(eta_x(y)-eta_x(y+1)) near mid, and k_x*rms eta_x, ages 1..6; k_x=1')
+net=Net(M=14,Ny=28,N=12,nu=.01)
+for amp in(.1,.3):
+    st,kk=partners(net,[1,2,3],2,amp,1,.25);r=R2(net,2,st,kk,.25,'lin',nudges(net,2,1));r.tt=0;a=[];b=[]
+    i1,i2=np.argmin(abs(net.y-np.pi/2+.5)),np.argmin(abs(net.y-np.pi/2-.5))
+    v0=np.sqrt(sum(2*(abs(net.E[q][1]@st[q])**2).sum(1)@net.w for q in st)/np.pi);u0=np.sqrt(sum(2*(abs(net.E[q][0]@st[q])**2).sum(1)@net.w for q in st)/np.pi)
+    for i in range(120):
+        r.step(.05)
+        if (i+1)%20==0:
+            ex=[r.S[('e',q)][:,0] for q in r.qs]
+            a.append(np.sqrt(sum(2*(abs(e[:,i1]-e[:,i2])**2).sum() for e in ex)));b.append(np.sqrt(np.mean([sum(2*(abs(e[:,j])**2).sum() for e in ex) for j in(i1,i2)])))
+    print(amp,'rms v,u',round(float(v0),3),round(float(u0),3),'gap',round(net.y[i2]-net.y[i1],2),'difference',np.round(a,2),'whole',np.round(b,2))
+# partner memory
+R=st;m=[]
+for q in st:
+    C0=np.trace(st[q]@st[q].conj().T).real;m.append([round(abs(np.trace(expm(net.L[q]*t)@st[q]@st[q].conj().T))/C0,2) for t in(1,2,3,4,6)])
+print('partners fading at ages 1,2,3,4,6',m)

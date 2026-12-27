@@ -1,0 +1,58 @@
+"""Walpurga: own particles. Vorticity on a grid (FFT in x, sine transform in y), complex swirl around k; particles in U+u. Partner definition only from base.py."""
+import sys
+from base import *
+from scipy.fft import dst,idst,dct
+amp=float(sys.argv[1]);nb=int(sys.argv[2]);seed=int(sys.argv[3]);T=float(sys.argv[4]);dt=float(sys.argv[5]);Nx=int(sys.argv[6]);Ng=int(sys.argv[7])
+nu=.01;k=2;k0=.5;net=Net(M=14,Ny=28,N=12,nu=nu);st,kk=partners(net,[1,2,3],2,amp,1,.25)
+B=25;rng=np.random.default_rng(seed);nm=np.arange(1,15)
+yg=(np.arange(Ng)+.5)*np.pi/Ng;xg=np.arange(Nx)*4*np.pi/Nx;K=np.fft.fftfreq(Nx,1/Nx)*k0;nn=np.arange(1,Ng+1)
+mask=(abs(K)<=k0*Nx/3)[:,None]*(nn<=2*Ng//3)[None]
+S=np.sin(np.outer(yg,nn));Cc=np.cos(np.outer(yg,nn));Sa=S.T*2/Ng;Sa[-1]/=2
+lap=K[:,None]**2+nn**2;U=(yg-np.pi/2)-.5*np.cos(yg);U2=.5*np.cos(yg)
+Lh=np.exp(-nu*lap*dt/2)
+Sq=np.sin(np.outer(yg,nm));Cq=np.cos(np.outer(yg,nm));eq={q:np.exp(1j*q*k0*xg) for q in st}
+def ugrid(cu):
+    ux=uy=wx=wy=0
+    for q,c in cu.items():
+        c=c*net.nor[q];kq=q*k0;l=(nm**2+kq**2);e=eq[q][None,:,None]
+        ux=ux+2*(e*((c*nm)@Cq.T)[:,None]).real;uy=uy+2*(e*(-1j*kq*c@Sq.T)[:,None]).real
+        # w = d_x v_y - d_y v_x = lap*psi  (psi: vx=psi_y, vy=-psi_x)
+        wx=wx+2*(e*(1j*kq*(c*l)@Sq.T)[:,None]).real;wy=wy+2*(e*((c*l*nm)@Cq.T)[:,None]).real
+    return ux,uy,wx,wy
+def rhs(w,ug): # w (B,Nx,n) coefs ; w=lap psi
+    ux,uy,wx,wy=ug;p=w/lap;F=lambda a:np.fft.ifft(a,axis=1)*Nx
+    vx=F((p*nn)@Cc.T);vy=F((-1j*K[:,None]*p)@S.T);gx=F((1j*K[:,None]*w)@S.T);gy=F((w*nn)@Cc.T)
+    r=-((U+ux)*gx+uy*gy+vx*wx+vy*wy)+vy*U2     # base vorticity -U', d_y = -U''
+    return (np.fft.fft(r,axis=1)/Nx@Sa.T)*mask
+nx=12;ax=np.arange(nx)*4*np.pi/nx
+X0=np.repeat(ax,net.Ny);Y0=np.tile(net.y,nx)
+def upart(cu,X,Y,grad=False):
+    s=np.sin(Y[...,None]*nm);c=np.cos(Y[...,None]*nm);u=0;v=0
+    for q,b in cu.items():
+        b=b*net.nor[q];kq=q*k0;e=np.exp(1j*kq*X)
+        u=u+2*(e*np.einsum('dpm,dm->dp',c,b*nm)).real;v=v+2*(-1j*kq*e*np.einsum('dpm,dm->dp',s,b)).real
+    return u+Y-np.pi/2-.5*np.cos(Y),v
+Kw=20;ii=[i for i in range(Nx) if abs(K[i])<=k0*Nx/3];nc=min(Ng*2//3,28)
+def vpart(w,X,Y):
+    p=(w/lap)[:,ii,:nc];n=nn[:nc];kk_=K[ii];s=np.sin(Y[...,None]*n);c=np.cos(Y[...,None]*n);e=np.exp(1j*X[...,None]*kk_)
+    return (np.matmul(c,np.swapaxes(p*n,1,2))*e).sum(-1),(np.matmul(s,np.swapaxes(-1j*kk_[:,None]*p,1,2))*e).sum(-1)
+def run(a):
+    cu={q:a[q][0]@st[q].T for q in st};g=np.zeros(14,complex);g[0]=1;g[1]=.5j;g/=np.linalg.norm(g)
+    w=np.zeros((B,Nx,Ng),complex);w[:,k,:14]=g*net.nor[k]*lap[k,:14]
+    X=np.tile(X0,(B,1));Y=np.tile(Y0,(B,1));out=[];kc=0
+    for i in range(int(round(T/dt))):
+        c1={q:cu[q]@Luh[q].T for q in st};c2={q:c1[q]@Luh[q].T for q in st};u0,u1,u2=map(ugrid,(cu,c1,c2))
+        k1=rhs(w,u0);wa=w*Lh;k2=rhs(wa+dt/2*k1*Lh,u1);k3=rhs(wa+dt/2*k2,u1);k4=rhs((wa+dt*k3)*Lh,u2)
+        w=(w+dt/6*k1)*Lh**2+dt/3*(k2+k3)*Lh+dt/6*k4
+        a1=upart(cu,X,Y);a2=upart(c1,X+dt/2*a1[0],Y+dt/2*a1[1]);a3=upart(c1,X+dt/2*a2[0],Y+dt/2*a2[1]);a4=upart(c2,X+dt*a3[0],Y+dt*a3[1])
+        X=X+dt/6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);Y=Y+dt/6*(a1[1]+2*a2[1]+2*a3[1]+a4[1]);cu=c2;t=(i+1)*dt
+        if abs(t*4-round(t*4))<1e-6: cu={q:cu[q]+a[q][1][:,kc]@kk[q].T for q in st};kc+=1
+        if abs(t-round(t))<1e-6:
+            vx,vy=vpart(w,X,Y);ph=np.exp(-1j*k*k0*(X0+t*(Y0-np.pi/2-.5*np.cos(Y0))))
+            f=lambda z:(z*ph).reshape(B,nx,net.Ny).mean(1)
+            out.append(net.proj(k,np.stack([f(vx),f(vy)],1)))
+    return np.array(out)
+Luh={q:expm(net.L[q]*dt/2) for q in st};cn=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/2**.5;acc=[]
+for b in range(nb):
+    a={q:(cn(B,st[q].shape[1]),cn(B,int(4*T)+2,2)) for q in st}
+    acc.append(((run(a)+run({q:(-x,-y) for q,(x,y) in a.items()}))/2).mean(1));np.save(sys.argv[8],np.array(acc))

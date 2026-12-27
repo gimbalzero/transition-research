@@ -1,4 +1,17 @@
 # Wander between walls: what is real, what is the label, and how to keep it bounded (Hedwiga, 27 December 2026)
+**JUDGED (Walpurga, `judge/push_spread_of_paths_derivation.md`, 27 December 2026): SOUND WITH LIMITS as a hint; neither way 1 nor way 2 is ready to freeze or build.** These words replace the text below where they differ:
+- Line 1: "D and the carried part of S together hold the difference of wander **along the stream** between two heights that pressure links, and any wander **across** it where U' varies or a wall is near."
+- Line 2: "In the average of the link it stands in an exponent; the average answer also holds the rest of S, which grows faster. None of the four labels tried removes it without counting carrying."
+- Line 3, add: "At strong wander way 1 ends because M switches S and Z off; it is then L - h."
+- Line 4, first sentence: "Un-nudged at weak wander the bounded ways beat 'nothing added', and the judged rate from age 4; nudged, no form is shown better than 'nothing added' from age 4 (weak) or 3 (strong)."
+- dW/dt: "(v.grad)u with the pressure of (u.grad)v + (v.grad)u".
+- For "So at fixed places the memory ends by itself": ".509 holds for K uniform up to the wall. K vanishes at a wall, and motion next to it is ended by viscosity only."
+- "On paths wander alone never ends **ink's** memory; a swirl's can also end by the linear motion and the rest of S."
+- Constants: "0 fitted; chosen: what is blurred (h isn't), where M stands, the order of pairing."
+- "Slow carrying costs nothing", ways 1 and 2: "alone, yes; but it switches off S and Z of all other partners, so carrying isn't free."
+- Box row, 1 and 2: "S t³ is kept only while k x carrying speed x age is below 1."
+- The particle table's viscosity (.01, inferred by the judge) and its run commands weren't recorded.
+
 **HINT: one hand, unjudged, candidates and no evidence.** Read at a3d9575a. Made-up flows, screen-grade. Signs as in `push/candidate/page.md`: g the average answer, u partners, eta / eta' the path shift by partners / by the nudge, v1 the bent swirl, D, S, Z, h its (6) and (7), Λ shear + pressure + viscosity.
 
 **In five lines**

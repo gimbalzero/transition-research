@@ -1,0 +1,15 @@
+import numpy as np
+nm=lambda a:np.linalg.norm(a,axis=-1);C=np.load('clos.npz');rng=np.random.default_rng(1)
+for f,a in(('w','0.1'),('s','0.3')):
+    R=np.load(f+'.npy');n=len(R);r=R.mean(0);T=len(r);l=C['lin_'+a][:T];L=nm(l);se=np.sqrt((abs(R-r)**2).sum(-1).sum(0)/n/(n-1))/L
+    print('strength',a,'pairs',25*n,'real size',np.round(nm(r),4),'\n sampling',np.round(se,3),'\n zero',np.round(nm(r)/L,3))
+    bs=[R[rng.integers(0,n,n)].mean(0) for _ in range(300)]
+    ref=C['Abu_'+a][:T]
+    for w in('lin','honlyu','judu','Abu','Bu','Abhu'):
+        if f'{w}_{a}' not in C: continue
+        g=C[f'{w}_{a}'][:T];p=np.mean([nm(g-b)<nm(ref-b) for b in bs],0)
+        print(' ',w.ljust(7),np.round(nm(g-r)/L,3),'chance (bootstrap) nearer than way 1',np.round(p,2))
+    for ua in('0.5','1.0','2.0','4.0','1000.0'):
+        for w in('Abu','Bu'):
+            q=f'{w}_{a}_ua{ua}'
+            if q in C: print('   with a harmless uniform speed',ua,w,'miss',np.round(nm(C[q][:T]-r)/L,3))

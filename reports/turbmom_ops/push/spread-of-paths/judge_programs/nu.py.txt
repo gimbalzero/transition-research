@@ -1,0 +1,5 @@
+from base import *
+for M,Ny,N in((14,28,12),):
+  for nu in(.005,.01,.02,.025,.05):
+    n=Net(M=M,Ny=Ny,N=N,nu=nu);g=np.zeros(M,complex);g[0]=1;g[1]=.5j;g/=np.linalg.norm(g)
+    print(nu,[round(float(np.linalg.norm(expm(n.L[2]*t)@g)),4) for t in(.5,1,2,4,6)])
