@@ -1,4 +1,7 @@
 # Does the next form ever give an impossible average? (Gudrun, 27 December 2026)
+**JUDGED (Sigrun, `judge/push_possible_from_start_derivation.md`, 27 December 2026): sound with limits.** Holds: "Without a cap, the next form (exchange (1) with C = G R and answers read on paths) gives negative averages from some possible starts, also from starts strictly inside the possible, and in modest shear with viscosity. With one empty direction it can happen at once, at t^4, where the exact flow can't. So possible averages aren't guaranteed by the form itself. On the starts tried, 1c's cap prevents it."
+**Not to be used from the text below:** "the fault is C = G R" and "the page's dropped D": the larger part of the shortfall (.470 of .715) comes from using the answer read on paths for averages at places, the rest (.245) from trios that hang together at t'. On paths C = G R is right at this order. The condition reads h/kap >= 2. Not every such start fails. Section 4's either-or is too narrow. The two-time demand is broken on paths and exact at fixed places; 1c's cap is a closure assumption with a cost.
+
 Form: (3) to (8) and the exchange (1) as printed, C = G R, own partners, no cap. Status of all below: HINT, one hand, for the judge.
 
 ## 1. On paper: yes, and at once. No run is needed for "ever"

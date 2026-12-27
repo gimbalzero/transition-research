@@ -1,0 +1,39 @@
+from own import *
+from a_nets import *
+import sys
+def coef(q,vv,r=1.,eq=1.):
+    """by hand, no time stepping: t^4 coefficients of R_nn/r. K: u'' = -K u at places (mean over partners); h: page (5); gain: there and back, form; exact: mean^2/4 + variance/4 (Gaussian)"""
+    k=np.array([1.,0,0]); K=np.zeros((3,3)); h=np.zeros((3,3)); g=0; var=0; Pk=pj(k); m=np.array([0,1.,0])
+    b=lambda w,x,qa,va,y: pj(w)@((x@va)*y+(y@qa)*va)     # wave w=x+qa: (va.ix)y+(y.i qa)va , i left out
+    for qq in q:
+        qq=np.array(qq,float); a=pj(qq)@np.array(vv,float); a=a/np.linalg.norm(a)*np.sqrt(eq); Kq=np.zeros((3,3))
+        for s in (1,-1):
+            Q=s*qq; w=k+Q; T=np.array([b(k,w,-Q,a,b(w,k,Q,a,e)) for e in np.eye(3)]).T; Kq+=Pk@T@Pk; q1=Pk@Q; h+=2*(k@a)**2*np.outer(q1,q1)/(w@w)
+        K+=Kq; var+=Kq[2,1]**2
+        # form gain: 2 int int R_w(t') R_q : each bent wave R_w=t'^2 F, F= b b^T; push back into k; rate_nn=2*int F_n t'^2 -> t^4/6... two bent waves, independent
+        for s in (1,-1):
+            Q=s*qq; w=k+Q; z=b(w,k,Q,a,m); g+=(b(k,w,-Q,a,z)[2])**2*2/12
+    return K[2,1],h[2,1],g,var
+if __name__=='__main__':
+    for nm,q,vv in (('theirs',Q3,v),('mine',mine,vm)):
+        kap,h,g,var=coef(q,vv); print(nm,'kap %.4f h %.4f | hand: form R_nn/t4 %.4f (loss %.4f gain %.4f) needed %.4f exact %.4f'%(kap,h,kap*(kap+h)/12+g,kap*(kap+h)/12,g,kap**2/4,kap**2/4+var/4),'| deficit parts: trios kap^2/12 %.4f, h instead of kap %.4f; fixed places h=kap would give %.4f'%(kap**2/12,kap*(kap-h)/12,kap**2/6+g))
+        ws,R0=net(q,vv); F=Form(ws); t,R,l=F.run(R0,.05,16); r=R[-1,0]; print('   run at t=.05: R_nn/t4 %.4f, R_nm^2/R_mm/t4 %.4f'%(r[2,2]/.05**4,r[1,2]**2/r[1,1]/.05**4),flush=True)
+    rg=np.random.default_rng(5)
+    for Q in (1,2,4,16,64):
+        neg=hk=big=0;tot=0;rat=[]
+        for _ in range(1500):
+            qs=rg.normal(size=(Q,3))*.8; V=None
+            k=0;K=H=g=va=0
+            for x in qs:
+                a,b_,c,d=coef([x],rg.normal(size=3),eq=1/Q); K+=a;H+=b_;g+=c;va+=d
+            neg+= K*(K+H)/12+g<K*K/4; hk+= K*K/6+g<K*K/4; tot+=1; rat.append(H/K)
+        print('random partners (each its own direction), pairs',Q,'share negative at t^4: form %.2f | with h=kap %.2f'%(neg/tot,hk/tot),'| h/kap quartiles',np.round(np.percentile(rat,[25,50,75]),2),'share h/kap>=2 %.2f'%np.mean(np.array(rat)>=2),flush=True)
+    # one common preferred direction of the partners (kap doesn't average away)
+    for Q in (4,16,64):
+        neg=0;rat=[]
+        for _ in range(500):
+            v0=rg.normal(size=3); q0=rg.normal(size=3)*.8; K=H=g=0
+            for i in range(Q):
+                a,b_,c,d=coef([q0+.25*rg.normal(size=3)],v0,eq=1/Q); K+=a;H+=b_;g+=c
+            neg+=K*(K+H)/12+g<K*K/4; rat.append(H/K)
+        print('partners about one wave and direction, pairs',Q,'share negative %.2f'%(neg/500),flush=True)

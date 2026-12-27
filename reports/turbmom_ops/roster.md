@@ -230,7 +230,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ferdinand** | judge: the switch-off report | neutral | | done |
 | **Hedda** | judge: gate of the second strong-shear setting | neutral | | done |
 | **Mathilda** | judge: audit of the two strong-shear settings | neutral | | done |
-| **Sigrun** | judge: can the next form give impossible averages from a possible start? | neutral | | at work |
+| **Sigrun** | judge: can the next form give impossible averages from a possible start? | neutral | | done |
+| **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |

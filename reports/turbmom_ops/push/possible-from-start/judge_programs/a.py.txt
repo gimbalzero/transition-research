@@ -1,0 +1,17 @@
+from own import *
+import sys
+Q3=((.3,.5,.4),(.31,.62,.33),(.24,.47,.52)); v=(1,.2,-.1); mine=((.45,-.6,.35),(-.2,.55,.5),(.5,-.4,.62))
+# committed trio as known check
+def trio(st):
+    k=np.array([1.,0,0]);p=np.array([-.3,.9,.2]);ks=[k,p,-k-p]; rng=np.random.default_rng(1); s=[]
+    for _ in range(3): s.append([(lambda v: np.outer(v,v)*3/(v@v))(pj(w)@rng.normal(size=3)) for w in ks])
+    return ks,np.array(s[st])
+def main():
+    ws,R0=trio(1); F=Form(ws)
+    for N in (32,64): t,R,l=F.run(R0,1.2,N); E=np.einsum('twii->t',R); print('committed trio',N,'%.4f'%(l.min()/E[0]),'drift %.0e'%abs(E/E[0]-1).max(),flush=True)
+    for name,q,vv in (('their three pairs',Q3,v),('my three pairs',mine,(.3,1,.5))):
+        for eps,full in ((0,0),(.03,0),(0,.01),(0,.03),(0,.1)):
+            ws,R0=net(q,vv,eps=eps,full=full); F=Form(ws)
+            for N in (24,48):
+                t,R,l=F.run(R0,1.2,N); E=np.einsum('twii->t',R); i=np.unravel_index(l.argmin(),l.shape); print(name,'eps on n',eps,'fill all waves',full,'steps',N,'lowest/total %.4f'%(l.min()/E[0]),'t %.2f wave %d'%(t[i[0]],i[1]),'| wave k alone %.4f'%(l[:,0].min()/E[0]),'first below 0 at t=%.2f'%(t[(l<-1e-9*E[0]).any(1)][0] if (l<-1e-9*E[0]).any() else -1),'drift %.0e'%abs(E/E[0]-1).max(),flush=True)
+if __name__=='__main__': main()

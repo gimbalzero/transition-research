@@ -1,0 +1,12 @@
+theirs kap -1.7160 h 1.5730 | hand: form R_nn/t4 0.1036 (loss 0.0204 gain 0.0832) needed 0.7361 exact 0.9827 | deficit parts: trios kap^2/12 0.2454, h instead of kap 0.4703; fixed places h=kap would give 0.5739
+   run at t=.05: R_nn/t4 0.1044, R_nm^2/R_mm/t4 0.7373
+mine kap -0.3948 h 0.3568 | hand: form R_nn/t4 0.0392 (loss 0.0012 gain 0.0379) needed 0.0390 exact 0.1100 | deficit parts: trios kap^2/12 0.0130, h instead of kap 0.0247; fixed places h=kap would give 0.0639
+   run at t=.05: R_nn/t4 0.0394, R_nm^2/R_mm/t4 0.0389
+random partners (each its own direction), pairs 1 share negative at t^4: form 0.51 | with h=kap 0.00 | h/kap quartiles [-1.05 -0.95 -0.27] share h/kap>=2 0.03
+random partners (each its own direction), pairs 2 share negative at t^4: form 0.41 | with h=kap 0.11 | h/kap quartiles [-1.14 -0.97 -0.59] share h/kap>=2 0.03
+random partners (each its own direction), pairs 4 share negative at t^4: form 0.34 | with h=kap 0.10 | h/kap quartiles [-1.18 -0.98 -0.69] share h/kap>=2 0.04
+random partners (each its own direction), pairs 16 share negative at t^4: form 0.25 | with h=kap 0.06 | h/kap quartiles [-1.26 -0.97 -0.65] share h/kap>=2 0.03
+random partners (each its own direction), pairs 64 share negative at t^4: form 0.21 | with h=kap 0.03 | h/kap quartiles [-1.25 -0.97 -0.7 ] share h/kap>=2 0.03
+partners about one wave and direction, pairs 4 share negative 0.53
+partners about one wave and direction, pairs 16 share negative 0.74
+partners about one wave and direction, pairs 64 share negative 0.80

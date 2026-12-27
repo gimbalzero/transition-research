@@ -1,0 +1,19 @@
+from own import *
+from a_nets import *
+from a import trio
+from mc import mc
+def one(tag,ws,R0,T,N,cap=True):
+    F=Form(ws); t,R,l=F.run(R0,T,N,cap=cap); E=np.trace(R0.sum(0)); i=np.unravel_index(l.argmin(),l.shape); print(tag,'cap',cap,'T',T,'steps',N,'lowest/total %.1e at t %.2f wave %d'%(l.min()/E,t[i[0]],i[1]),'steps below -1e-9: %d'%((l<-1e-9*E).any(1).sum()),flush=True); return R
+for N in (24,48,96): one('their start, empty',*net(Q3,v),1.2,N)
+for N in (24,48,96): one('my start, empty',*net(mine,vm),1.2,N)
+for s in (0,1,2):
+    for N in (32,64): one('committed trio %d'%s,*trio(s),1.2,N)
+for N in (40,80): one('their start, fill .01, longer',*net(Q3,v,full=.01),4.,N)
+for N in (40,80): one('my start, fill .01, longer',*net(mine,vm,full=.01),4.,N)
+rg=np.random.default_rng(11)
+for j in range(8):
+    q=[rg.normal(size=3)*.7 for _ in range(3)]; vv=rg.normal(size=3); w=net(q,vv,full=.01)
+    for c in (False,True): one('random start %d fill .01'%j,*w,1.5,30,c)
+ws,R0=net(Q3,v,full=.01); te,Re=mc(Q3,v,ND=10000,full=.01); a=one('x',ws,R0,1.2,48,False); b=one('x',ws,R0,1.2,48,True)
+f=lambda r: np.round(r[[1,1,2],[1,2,2]],3)
+for j in (8,16,24,32,40,48): print('t %.2f'%te[j],'k mm mn nn: exact',f(Re[j,0]),'no cap',f(a[j,0]),'cap',f(b[j,0]))

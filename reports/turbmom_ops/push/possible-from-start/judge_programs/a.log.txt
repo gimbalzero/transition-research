@@ -1,0 +1,22 @@
+committed trio 32 -0.0429 drift 2e-16
+committed trio 64 -0.0430 drift 4e-16
+their three pairs eps on n 0 fill all waves 0 steps 24 lowest/total -0.0662 t 0.95 wave 0 | wave k alone -0.0662 first below 0 at t=0.05 drift 2e-16
+their three pairs eps on n 0 fill all waves 0 steps 48 lowest/total -0.0662 t 0.95 wave 0 | wave k alone -0.0662 first below 0 at t=0.02 drift 3e-16
+their three pairs eps on n 0.03 fill all waves 0 steps 24 lowest/total -0.0674 t 0.95 wave 0 | wave k alone -0.0674 first below 0 at t=0.40 drift 2e-16
+their three pairs eps on n 0.03 fill all waves 0 steps 48 lowest/total -0.0674 t 0.95 wave 0 | wave k alone -0.0674 first below 0 at t=0.40 drift 2e-16
+their three pairs eps on n 0 fill all waves 0.01 steps 24 lowest/total -0.0599 t 0.95 wave 0 | wave k alone -0.0599 first below 0 at t=0.40 drift 9e-16
+their three pairs eps on n 0 fill all waves 0.01 steps 48 lowest/total -0.0600 t 0.92 wave 0 | wave k alone -0.0600 first below 0 at t=0.37 drift 9e-16
+their three pairs eps on n 0 fill all waves 0.03 steps 24 lowest/total -0.0490 t 0.90 wave 0 | wave k alone -0.0490 first below 0 at t=0.50 drift 7e-16
+their three pairs eps on n 0 fill all waves 0.03 steps 48 lowest/total -0.0493 t 0.92 wave 0 | wave k alone -0.0493 first below 0 at t=0.47 drift 7e-16
+their three pairs eps on n 0 fill all waves 0.1 steps 24 lowest/total -0.0232 t 0.85 wave 0 | wave k alone -0.0232 first below 0 at t=0.60 drift 6e-16
+their three pairs eps on n 0 fill all waves 0.1 steps 48 lowest/total -0.0235 t 0.87 wave 0 | wave k alone -0.0235 first below 0 at t=0.60 drift 4e-16
+my three pairs eps on n 0 fill all waves 0 steps 24 lowest/total -0.0044 t 1.20 wave 1 | wave k alone 0.0000 first below 0 at t=0.10 drift 2e-16
+my three pairs eps on n 0 fill all waves 0 steps 48 lowest/total -0.0044 t 1.20 wave 1 | wave k alone 0.0000 first below 0 at t=0.05 drift 3e-16
+my three pairs eps on n 0.03 fill all waves 0 steps 24 lowest/total -0.0044 t 1.20 wave 1 | wave k alone 0.0014 first below 0 at t=0.10 drift 4e-16
+my three pairs eps on n 0.03 fill all waves 0 steps 48 lowest/total -0.0044 t 1.20 wave 1 | wave k alone 0.0014 first below 0 at t=0.05 drift 2e-16
+my three pairs eps on n 0 fill all waves 0.01 steps 24 lowest/total -0.0013 t 1.20 wave 1 | wave k alone 0.0024 first below 0 at t=1.05 drift 9e-16
+my three pairs eps on n 0 fill all waves 0.01 steps 48 lowest/total -0.0013 t 1.20 wave 1 | wave k alone 0.0024 first below 0 at t=1.02 drift 1e-15
+my three pairs eps on n 0 fill all waves 0.03 steps 24 lowest/total 0.0039 t 1.20 wave 1 | wave k alone 0.0065 first below 0 at t=-1.00 drift 7e-16
+my three pairs eps on n 0 fill all waves 0.03 steps 48 lowest/total 0.0039 t 1.20 wave 1 | wave k alone 0.0065 first below 0 at t=-1.00 drift 7e-16
+my three pairs eps on n 0 fill all waves 0.1 steps 24 lowest/total 0.0161 t 1.20 wave 5 | wave k alone 0.0167 first below 0 at t=-1.00 drift 4e-16
+my three pairs eps on n 0 fill all waves 0.1 steps 48 lowest/total 0.0161 t 1.20 wave 5 | wave k alone 0.0167 first below 0 at t=-1.00 drift 6e-16

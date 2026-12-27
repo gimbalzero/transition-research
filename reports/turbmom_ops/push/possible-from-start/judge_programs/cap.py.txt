@@ -1,0 +1,10 @@
+from shear import *
+Z=np.zeros((3,3)); A=Z.copy(); A[0,1]=1.
+for now,tag in ((False,'form (3)-(8) + cap'),(True,'1c fading + cap')):
+    for kw in (dict(eps=.03),dict(full=.01),dict(full=.1),dict()):
+        scan(tag,Z,0.,now=now,cap=True,Ns=(24,48,96) if not now else (24,48),**kw)
+scan('form + cap, shear',A,.05,cap=True,full=.01)
+ws,R0=net(Q3,v)
+for T in (.05,.1,.2):
+    for N in (16,32):
+        F=Form(ws); t,R,l=F.run(R0,T,N,cap=True); r=R[-1,0]; print('empty start, cap, t',T,'steps',N,'R_nn/t4 %.4f needed %.4f'%(r[2,2]/T**4,r[1,2]**2/r[1,1]/T**4),flush=True)

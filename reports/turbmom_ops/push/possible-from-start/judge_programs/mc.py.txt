@@ -1,0 +1,23 @@
+"""Exact equations cut to the same waves, Gaussian draws of the same start: the averages, and R_nn/t^4."""
+from own import *
+from a_nets import *
+def mc(q,vv,ND=40000,T=1.2,N=48,full=0.,seed=3):
+    ws,R0=net(q,vv,full=full); n=len(ws); K=np.concatenate([np.array(ws),-np.array(ws)]); W=2*n; P=pj(K); rg=np.random.default_rng(seed)
+    z=(rg.normal(size=(ND,n,3))+1j*rg.normal(size=(ND,n,3)))/np.sqrt(2); u=np.einsum('wij,dwj->dwi',sq(R0),z); tri=Form(ws).tri; dt=T/N
+    by=[tri[tri[:,0]==a] for a in range(n)]
+    def f(u):
+        U=np.concatenate([u,u.conj()],1); o=np.zeros_like(u)
+        for a in range(n):
+            for _,b,c in by[a]: o[:,a]+=-1j*np.einsum('di,i->d',U[:,b],K[c])[:,None]*U[:,c]
+            o[:,a]=o[:,a]@P[a].T
+        return o
+    out=[]
+    for j in range(N+1):
+        R=np.einsum('dwi,dwj->wij',u,u.conj()).real/ND; out.append(R)
+        k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+    return np.arange(N+1)*dt,np.array(out)
+if __name__=='__main__':
+    for nm,q,vv in (('theirs',Q3,v),('mine',mine,vm)):
+        t,R=mc(q,vv,T=.1,N=4); r=R[-1,0]; print(nm,'exact draws, t=.1: R_nn/t4 %.3f, R_nm^2/R_mm/t4 %.3f'%(r[2,2]/.1**4,r[1,2]**2/r[1,1]/.1**4),flush=True)
+    ws,R0=net(Q3,v); t,R=mc(Q3,v,ND=10000); F=Form(ws); tf,Rf,l=F.run(R0,1.2,48); b=basis(np.array(ws)); E=np.trace(R0.sum(0))
+    for j in (8,16,24,32,38,48): print('t %.2f'%t[j],'k: mm mn nn  exact',np.round(R[j,0][[1,1,2],[1,2,2]],3),'form',np.round(Rf[j,0][[1,1,2],[1,2,2]],3),'| lowest of k/total exact %.4f form %.4f'%(np.linalg.eigvalsh(b[0].T@R[j,0]@b[0])[0]/E,l[j,0]/E),flush=True)

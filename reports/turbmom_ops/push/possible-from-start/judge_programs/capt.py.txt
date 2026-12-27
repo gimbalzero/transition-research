@@ -1,0 +1,10 @@
+import numpy as np
+from own import *
+from scipy.optimize import minimize
+rg=np.random.default_rng(0); w=0;v=0
+for i in range(300):
+    X=rg.normal(size=(2,2));Y=rg.normal(size=(2,2))*rg.uniform(.3,2); S=X@X.T;R=Y@Y.T; M=capM(S[None],R[None])[0]
+    val=lambda M: np.trace(S@M)+np.trace(R@np.linalg.inv(M))
+    def f(p): e=1/(1+np.exp(-p[:2])); c,s=np.cos(p[2]),np.sin(p[2]); Q=np.array([[c,-s],[s,c]]); return val((Q*e)@Q.T)
+    b=min(minimize(f,x0,method='Nelder-Mead',options=dict(xatol=1e-9,fatol=1e-12,maxiter=4000)).fun for x0 in ([1,1,0],[1,1,1],[1,1,2])); w=max(w,val(M)-b); v=min(v,np.linalg.eigvalsh(R-M@S@M)[0])
+print('cap map: excess over searched least %.1e, bound broken by at most %.1e'%(w,-v))

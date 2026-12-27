@@ -1,0 +1,28 @@
+form (3)-(8) + cap S 0.0 nu 0.00 {'eps': 0.03} steps 24 lowest/total -0.0000 t 0.00 wave 3 (k alone 0.0016) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'eps': 0.03} steps 48 lowest/total -0.0000 t 0.00 wave 3 (k alone 0.0016) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'eps': 0.03} steps 96 lowest/total -0.0000 t 0.00 wave 3 (k alone 0.0016) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.01} steps 24 lowest/total 0.0021 t 0.90 wave 0 (k alone 0.0021) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.01} steps 48 lowest/total 0.0022 t 0.90 wave 0 (k alone 0.0022) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.01} steps 96 lowest/total 0.0022 t 0.90 wave 0 (k alone 0.0022) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.1} steps 24 lowest/total 0.0080 t 0.90 wave 0 (k alone 0.0080) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.1} steps 48 lowest/total 0.0080 t 0.87 wave 0 (k alone 0.0080) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {'full': 0.1} steps 96 lowest/total 0.0080 t 0.87 wave 0 (k alone 0.0080) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {} steps 24 lowest/total -0.0000 t 0.55 wave 9 (k alone 0.0000) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {} steps 48 lowest/total -0.0000 t 0.50 wave 9 (k alone 0.0000) energy at end 1.000
+form (3)-(8) + cap S 0.0 nu 0.00 {} steps 96 lowest/total -0.0000 t 0.47 wave 9 (k alone 0.0000) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'eps': 0.03} steps 24 lowest/total -0.0000 t 0.00 wave 3 (k alone 0.0015) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'eps': 0.03} steps 48 lowest/total -0.0000 t 0.00 wave 3 (k alone 0.0016) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'full': 0.01} steps 24 lowest/total 0.0021 t 0.90 wave 0 (k alone 0.0021) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'full': 0.01} steps 48 lowest/total 0.0021 t 0.90 wave 0 (k alone 0.0021) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'full': 0.1} steps 24 lowest/total 0.0079 t 0.90 wave 0 (k alone 0.0079) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {'full': 0.1} steps 48 lowest/total 0.0079 t 0.87 wave 0 (k alone 0.0079) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {} steps 24 lowest/total -0.0000 t 0.55 wave 9 (k alone 0.0000) energy at end 1.000
+1c fading + cap S 0.0 nu 0.00 {} steps 48 lowest/total -0.0000 t 0.50 wave 9 (k alone 0.0000) energy at end 1.000
+form + cap, shear S 1.0 nu 0.05 {'full': 0.01} steps 24 lowest/total 0.0008 t 1.00 wave 0 (k alone 0.0008) energy at end 1.253
+form + cap, shear S 1.0 nu 0.05 {'full': 0.01} steps 48 lowest/total 0.0007 t 1.02 wave 0 (k alone 0.0007) energy at end 1.253
+empty start, cap, t 0.05 steps 16 R_nn/t4 0.8198 needed 0.7333
+empty start, cap, t 0.05 steps 32 R_nn/t4 0.8172 needed 0.7333
+empty start, cap, t 0.1 steps 16 R_nn/t4 0.8107 needed 0.7249
+empty start, cap, t 0.1 steps 32 R_nn/t4 0.8081 needed 0.7249
+empty start, cap, t 0.2 steps 16 R_nn/t4 0.7749 needed 0.6920
+empty start, cap, t 0.2 steps 32 R_nn/t4 0.7727 needed 0.6921

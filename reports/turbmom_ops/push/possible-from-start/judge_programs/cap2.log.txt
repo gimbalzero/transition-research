@@ -1,0 +1,44 @@
+their start, empty cap True T 1.2 steps 24 lowest/total -8.2e-07 at t 0.55 wave 9 steps below -1e-9: 8
+their start, empty cap True T 1.2 steps 48 lowest/total -1.4e-07 at t 0.50 wave 9 steps below -1e-9: 18
+their start, empty cap True T 1.2 steps 96 lowest/total -4.5e-08 at t 0.47 wave 9 steps below -1e-9: 30
+my start, empty cap True T 1.2 steps 24 lowest/total -6.1e-08 at t 0.40 wave 5 steps below -1e-9: 7
+my start, empty cap True T 1.2 steps 48 lowest/total -6.2e-09 at t 0.30 wave 5 steps below -1e-9: 12
+my start, empty cap True T 1.2 steps 96 lowest/total -6.3e-10 at t 0.40 wave 5 steps below -1e-9: 0
+committed trio 0 cap True T 1.2 steps 32 lowest/total -1.9e-17 at t 0.00 wave 1 steps below -1e-9: 0
+committed trio 0 cap True T 1.2 steps 64 lowest/total -1.9e-17 at t 0.00 wave 1 steps below -1e-9: 0
+committed trio 1 cap True T 1.2 steps 32 lowest/total 1.9e-19 at t 0.00 wave 0 steps below -1e-9: 0
+committed trio 1 cap True T 1.2 steps 64 lowest/total 1.9e-19 at t 0.00 wave 0 steps below -1e-9: 0
+committed trio 2 cap True T 1.2 steps 32 lowest/total -6.2e-18 at t 0.00 wave 1 steps below -1e-9: 0
+committed trio 2 cap True T 1.2 steps 64 lowest/total -6.2e-18 at t 0.00 wave 1 steps below -1e-9: 0
+their start, fill .01, longer cap True T 4.0 steps 40 lowest/total 2.1e-03 at t 0.90 wave 0 steps below -1e-9: 0
+their start, fill .01, longer cap True T 4.0 steps 80 lowest/total 2.1e-03 at t 0.90 wave 0 steps below -1e-9: 0
+my start, fill .01, longer cap True T 4.0 steps 40 lowest/total 2.2e-03 at t 1.30 wave 5 steps below -1e-9: 0
+my start, fill .01, longer cap True T 4.0 steps 80 lowest/total 2.1e-03 at t 1.30 wave 5 steps below -1e-9: 0
+random start 0 fill .01 cap False T 1.5 steps 30 lowest/total -3.0e-02 at t 1.25 wave 0 steps below -1e-9: 20
+random start 0 fill .01 cap True T 1.5 steps 30 lowest/total 2.0e-03 at t 1.10 wave 7 steps below -1e-9: 0
+random start 1 fill .01 cap False T 1.5 steps 30 lowest/total -4.2e-02 at t 1.05 wave 0 steps below -1e-9: 20
+random start 1 fill .01 cap True T 1.5 steps 30 lowest/total 2.1e-03 at t 1.10 wave 9 steps below -1e-9: 0
+random start 2 fill .01 cap False T 1.5 steps 30 lowest/total -2.4e-02 at t 1.15 wave 2 steps below -1e-9: 19
+random start 2 fill .01 cap True T 1.5 steps 30 lowest/total 2.0e-03 at t 1.50 wave 7 steps below -1e-9: 0
+random start 3 fill .01 cap False T 1.5 steps 30 lowest/total -2.7e-02 at t 1.50 wave 1 steps below -1e-9: 15
+random start 3 fill .01 cap True T 1.5 steps 30 lowest/total 2.2e-03 at t 1.05 wave 9 steps below -1e-9: 0
+random start 4 fill .01 cap False T 1.5 steps 30 lowest/total -1.3e-03 at t 1.00 wave 3 steps below -1e-9: 9
+random start 4 fill .01 cap True T 1.5 steps 30 lowest/total 2.1e-03 at t 1.50 wave 4 steps below -1e-9: 0
+random start 5 fill .01 cap False T 1.5 steps 30 lowest/total -4.9e-03 at t 1.50 wave 0 steps below -1e-9: 6
+random start 5 fill .01 cap True T 1.5 steps 30 lowest/total 2.3e-03 at t 1.50 wave 6 steps below -1e-9: 0
+random start 6 fill .01 cap False T 1.5 steps 30 lowest/total -2.9e-02 at t 1.35 wave 0 steps below -1e-9: 11
+random start 6 fill .01 cap True T 1.5 steps 30 lowest/total 2.2e-03 at t 1.35 wave 6 steps below -1e-9: 0
+random start 7 fill .01 cap False T 1.5 steps 30 lowest/total 2.3e-04 at t 1.15 wave 0 steps below -1e-9: 0
+random start 7 fill .01 cap True T 1.5 steps 30 lowest/total 2.3e-03 at t 1.50 wave 7 steps below -1e-9: 0
+x cap False T 1.2 steps 48 lowest/total -6.0e-02 at t 0.92 wave 0 steps below -1e-9: 34
+x cap True T 1.2 steps 48 lowest/total 2.2e-03 at t 0.90 wave 0 steps below -1e-9: 0
+t 0.20 k mm mn nn: exact [0.91  0.032 0.012] no cap [0.903 0.034 0.011] cap [0.905 0.032 0.012]
+t 0.40 k mm mn nn: exact [0.651 0.094 0.031] no cap [0.628 0.117 0.014] cap [0.646 0.101 0.028]
+t 0.60 k mm mn nn: exact [0.377 0.119 0.085] no cap [0.293 0.208 0.026] cap [0.361 0.148 0.075]
+t 0.80 k mm mn nn: exact [0.197 0.077 0.155] no cap [0.023 0.253 0.051] cap [0.159 0.14  0.142]
+t 1.00 k mm mn nn: exact [0.139 0.002 0.199] no cap [-0.099  0.22   0.093] cap [0.063 0.097 0.188]
+t 1.20 k mm mn nn: exact [ 0.158 -0.053  0.198] no cap [-0.062  0.115  0.14 ] cap [0.043 0.047 0.188]
+
+real	0m47.985s
+user	0m54.646s
+sys	0m0.108s

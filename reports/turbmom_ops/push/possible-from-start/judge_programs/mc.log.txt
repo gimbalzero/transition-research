@@ -1,0 +1,8 @@
+theirs exact draws, t=.1: R_nn/t4 0.975, R_nm^2/R_mm/t4 0.731
+mine exact draws, t=.1: R_nn/t4 0.108, R_nm^2/R_mm/t4 0.038
+t 0.20 k: mm mn nn  exact [0.901 0.032 0.001] form [0.895 0.033 0.   ] | lowest of k/total exact 0.0001 form -0.0003
+t 0.40 k: mm mn nn  exact [0.645 0.092 0.02 ] form [0.622 0.115 0.003] | lowest of k/total exact 0.0016 form -0.0045
+t 0.60 k: mm mn nn  exact [0.37  0.117 0.072] form [0.288 0.205 0.013] | lowest of k/total exact 0.0078 form -0.0241
+t 0.80 k: mm mn nn  exact [0.187 0.076 0.141] form [0.015 0.251 0.037] | lowest of k/total exact 0.0211 form -0.0563
+t 0.95 k: mm mn nn  exact [0.13  0.019 0.178] form [-0.097  0.235  0.066] | lowest of k/total exact 0.0309 form -0.0662
+t 1.20 k: mm mn nn  exact [ 0.141 -0.058  0.185] form [-0.084  0.116  0.123] | lowest of k/total exact 0.0253 form -0.0339

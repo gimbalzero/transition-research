@@ -1,0 +1,33 @@
+A12 2.0 nu 0.0 steps 16 2nd-order answer: exact [-0.0509  0.0025 -0.2461 -0.2051 -0.4888 -0.4972] form miss/size 1.5e-03
+A12 2.0 nu 0.0 steps 32 2nd-order answer: exact [-0.0509  0.0025 -0.2461 -0.2051 -0.4888 -0.4972] form miss/size 3.8e-04
+A12 2.0 nu 0.05 steps 16 2nd-order answer: exact [-0.0274  0.0317 -0.1604 -0.1128 -0.3302 -0.3341] form miss/size 7.3e-04
+A12 2.0 nu 0.05 steps 32 2nd-order answer: exact [-0.0274  0.0317 -0.1604 -0.1128 -0.3302 -0.3341] form miss/size 1.8e-04
+A12 0.0 nu 0.1 steps 16 2nd-order answer: exact [ 0.0017  0.0025  0.0031  0.0047 -0.0035 -0.005 ] form miss/size 7.9e-04
+A12 0.0 nu 0.1 steps 32 2nd-order answer: exact [ 0.0017  0.0025  0.0031  0.0047 -0.0035 -0.005 ] form miss/size 2.0e-04
+shear dU0/dx1 S 1.0 nu 0.00 {} steps 24 lowest/total -0.0575 t 0.85 wave 0 (k alone -0.0575) energy at end 1.352
+shear dU0/dx1 S 1.0 nu 0.00 {} steps 24 lowest/total -0.0332 t 0.95 wave 0 (k alone -0.0332) energy at end 0.743
+shear dU1/dx2 S 1.0 nu 0.00 {} steps 24 lowest/total -0.0469 t 1.10 wave 0 (k alone -0.0469) energy at end 0.788
+shear dU1/dx2 S 1.0 nu 0.00 {} steps 24 lowest/total -0.0675 t 0.95 wave 0 (k alone -0.0675) energy at end 1.085
+shear dU2/dx1 S 1.0 nu 0.00 {} steps 24 lowest/total -0.2930 t 1.05 wave 0 (k alone -0.2930) energy at end 1.162
+shear dU2/dx1 S 1.0 nu 0.00 {} steps 24 lowest/total -0.0067 t 1.20 wave 0 (k alone -0.0067) energy at end 1.319
+shear S 1.0 nu 0.05 {} steps 24 lowest/total -0.0506 t 0.85 wave 0 (k alone -0.0506) energy at end 1.269
+shear S 1.0 nu 0.05 {} steps 48 lowest/total -0.0510 t 0.82 wave 0 (k alone -0.0510) energy at end 1.269
+shear S 2.0 nu 0.00 {} steps 24 lowest/total -0.0407 t 0.70 wave 0 (k alone -0.0407) energy at end 2.037
+shear S 2.0 nu 0.00 {} steps 48 lowest/total -0.0409 t 0.70 wave 0 (k alone -0.0409) energy at end 2.038
+viscous S 0.0 nu 0.05 {} steps 24 lowest/total -0.0578 t 0.95 wave 0 (k alone -0.0578) energy at end 0.917
+shear filled S 1.0 nu 0.05 {'full': 0.01} steps 24 lowest/total -0.0464 t 0.80 wave 0 (k alone -0.0464) energy at end 1.257
+shear filled S 1.0 nu 0.05 {'full': 0.01} steps 48 lowest/total -0.0468 t 0.82 wave 0 (k alone -0.0468) energy at end 1.257
+S 0.0 t 0.05 lowest of k / t^4 -0.6329
+S 0.0 t 0.1 lowest of k / t^4 -0.6364
+S 0.0 t 0.2 lowest of k / t^4 -0.6507
+S 1.0 t 0.05 lowest of k / t^4 -0.5996
+S 1.0 t 0.1 lowest of k / t^4 -0.5657
+S 1.0 t 0.2 lowest of k / t^4 -0.4958
+1c fading, no cap S 0.0 nu 0.00 {} steps 24 lowest/total -0.0666 t 0.95 wave 0 (k alone -0.0666) energy at end 1.000
+1c fading, no cap S 0.0 nu 0.00 {} steps 48 lowest/total -0.0666 t 0.95 wave 0 (k alone -0.0666) energy at end 1.000
+1c fading, no cap S 0.0 nu 0.00 {'full': 0.01} steps 24 lowest/total -0.0603 t 0.95 wave 0 (k alone -0.0603) energy at end 1.000
+1c fading, no cap S 0.0 nu 0.00 {'full': 0.01} steps 48 lowest/total -0.0603 t 0.92 wave 0 (k alone -0.0603) energy at end 1.000
+
+real	1m46.847s
+user	1m40.112s
+sys	0m13.551s

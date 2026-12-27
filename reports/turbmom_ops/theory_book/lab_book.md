@@ -1213,3 +1213,26 @@ holds for that box only. Trios of neighbouring bands with a wave under 35 wall u
 - Given partners that never forget are a set-up of our own. A flow whose partners fade by the form's own rule is the next test, not a third wave of this one.
 
 **Unsure.** Why one partner average gives the smaller E at this wave; waves with a streak's shape; everything about walls.
+
+## 12-27, the next form gives impossible averages from some possible starts (Gudrun's proof, Sigrun's ruling; entered by Ada)
+
+**Question.** Solved with its own partners and without a cap, can the next form ever give a negative energy?
+
+**Reasoning.** Let wave k hold one direction m only, with n empty. Partners are energised, their sums and differences with k are empty. Early on the exchange turns m into n, and any possible average must obey
+
+    R_nm = -(kap/2) r t²,        R_nn >= |R_nm|²/r = kap² r t⁴/4        (kap: the exact loss m to n)
+    form:  R_nn = kap (kap + h) r t⁴/12 + a gain from scattering there and back       (h: the form's own forgetting)
+
+The gain sometimes fills the gap and sometimes not. Where it doesn't, the average is negative from the first instant.
+
+**Outcome.** `JUDGED`, sound with limits. **Yes: from some possible starts, also from starts strictly inside the possible, and in modest shear with viscosity.** A second program gives the same lowest value, about -6.6% of the total in Gudrun's case; other starts give less, and many none. 1c without its cap has the same leading term. **With 1c's cap the same starts stay possible** (up to t = 4, small nets, the starts tried).
+
+**Broke on.** Two things, in this case .470 and .245 of the shortfall: the answer is read on paths but used for averages at places, and trios that already hang together at the start of a memory are left out.
+
+**Taught.**
+- An average written as an integral over products isn't a square, so nothing keeps it positive. Kaneda's theory in a round steady flow is a special case, not a guarantee.
+- C = G R is right on paths at this order. The step from paths to places is where most is lost.
+- The demand G R(s) G^H <= R(t) is exact at fixed places and broken by the exact equations on paths. So 1c's cap is an assumption: it counts carrying by slow partners into emptier waves as forgetting.
+- Test a form for possible averages before any comparison with a true flow. It costs minutes.
+
+**Unsure.** Whether a round start in shear, or a settled flow, ever gets there; whether the cap is enough for every start; whether a right step from paths to places makes the cap needless.
