@@ -393,3 +393,15 @@ start II d 2 S tau0 2 memory off, no cap labels 8 ages 72 | finite yes | exchang
 181 s /home/user/ta_local/closure_II_2_2_memoryoff-nocap_8_72.npz
 start II d 2 S tau0 2 candidate, no cap  labels 8 ages 48 | finite yes | exchange sum 3e-16 | broken by 1, 1.5 tau0: ['no', 'no']
 352 s /home/user/ta_local/closure_II_2_2_candidate-nocap_8_48.npz
+start II d 2 S tau0 4 candidate          labels 8 ages 48 | finite yes | exchange sum 1e-14 
+372 s /home/user/ta_local/closure_II_2_4_candidate_8_48.npz
+start II d 2 S tau0 4 candidate          labels 6 ages 48 | finite yes | exchange sum 8e-15 
+56 s /home/user/ta_local/closure_II_2_4_candidate_6_48.npz
+start II d 2 S tau0 4 candidate          labels 8 ages 72 | finite yes | exchange sum 3e-14 
+968 s /home/user/ta_local/closure_II_2_4_candidate_8_72.npz
+start II d 2 S tau0 4 1c                 labels 8 ages 48 | finite yes | exchange sum 6e-15 
+93 s /home/user/ta_local/closure_II_2_4_1c_8_48.npz
+start II d 2 S tau0 4 1c                 labels 6 ages 48 | finite yes | exchange sum 8e-15 
+19 s /home/user/ta_local/closure_II_2_4_1c_6_48.npz
+start II d 2 S tau0 4 1c                 labels 8 ages 72 | finite yes | exchange sum 2e-14 
+202 s /home/user/ta_local/closure_II_2_4_1c_8_72.npz
