@@ -1,0 +1,31 @@
+S 3.0 W 3 J 48 T 2.0
+ t 1.00 |Y|/|lin| 0.21; share of |Y|^2: k1=0 waves 0.28, entry 11 0.27; top three [((np.int64(1), np.int64(1), np.int64(1)), np.float64(0.5)), ((np.int64(0), np.int64(1), np.int64(1)), np.float64(0.16)), ((np.int64(1), np.int64(0), np.int64(1)), np.float64(0.12))]
+    cand no leak                                            all 0.003 | k1=0 0.004 | k1 not 0 0.002 | entries but 11 0.002
+    h cap                                                   all 0.009 | k1=0 0.015 | k1 not 0 0.006 | entries but 11 0.006
+    1c cap                                                  all 0.013 | k1=0 0.022 | k1 not 0 0.007 | entries but 11 0.008
+    1c no leak                                              all 0.013 | k1=0 0.023 | k1 not 0 0.006 | entries but 11 0.009
+    memory effect x0                                        all 0.103 | k1=0 0.141 | k1 not 0 0.084 | entries but 11 0.093
+    memory effect x0.5                                      all 0.052 | k1=0 0.066 | k1 not 0 0.045 | entries but 11 0.049
+    memory effect x2                                        all 0.086 | k1=0 0.092 | k1 not 0 0.083 | entries but 11 0.087
+    trivial A: lin + Y(S=0)                                 all 0.865 | k1=0 0.786 | k1 not 0 0.894 | entries but 11 0.923
+    trivial C: S=0 exchange driven through sheared linear   all 0.683 | k1=0 0.598 | k1 not 0 0.713 | entries but 11 0.733
+ t 1.50 |Y|/|lin| 0.18; share of |Y|^2: k1=0 waves 0.72, entry 11 0.61; top three [((np.int64(0), np.int64(1), np.int64(1)), np.float64(0.41)), ((np.int64(1), np.int64(1), np.int64(1)), np.float64(0.25)), ((np.int64(0), np.int64(0), np.int64(1)), np.float64(0.12))]
+    cand no leak                                            all 0.010 | k1=0 0.011 | k1 not 0 0.005 | entries but 11 0.007
+    h cap                                                   all 0.014 | k1=0 0.015 | k1 not 0 0.013 | entries but 11 0.012
+    1c cap                                                  all 0.027 | k1=0 0.030 | k1 not 0 0.014 | entries but 11 0.017
+    1c no leak                                              all 0.031 | k1=0 0.035 | k1 not 0 0.015 | entries but 11 0.022
+    memory effect x0                                        all 0.160 | k1=0 0.184 | k1 not 0 0.062 | entries but 11 0.113
+    memory effect x0.5                                      all 0.066 | k1=0 0.076 | k1 not 0 0.024 | entries but 11 0.042
+    memory effect x2                                        all 0.086 | k1=0 0.096 | k1 not 0 0.048 | entries but 11 0.064
+    trivial A: lin + Y(S=0)                                 all 0.918 | k1=0 0.907 | k1 not 0 0.947 | entries but 11 0.989
+    trivial C: S=0 exchange driven through sheared linear   all 0.740 | k1=0 0.710 | k1 not 0 0.815 | entries but 11 0.896
+ t 2.00 |Y|/|lin| 0.18; share of |Y|^2: k1=0 waves 1.00, entry 11 0.88; top three [((np.int64(0), np.int64(1), np.int64(1)), np.float64(0.52)), ((np.int64(0), np.int64(1), np.int64(0)), np.float64(0.25)), ((np.int64(0), np.int64(0), np.int64(1)), np.float64(0.1))]
+    cand no leak                                            all 0.012 | k1=0 0.012 | k1 not 0 0.022 | entries but 11 0.012
+    h cap                                                   all 0.015 | k1=0 0.015 | k1 not 0 0.035 | entries but 11 0.013
+    1c cap                                                  all 0.037 | k1=0 0.037 | k1 not 0 0.037 | entries but 11 0.020
+    1c no leak                                              all 0.043 | k1=0 0.043 | k1 not 0 0.036 | entries but 11 0.032
+    memory effect x0                                        all 0.190 | k1=0 0.191 | k1 not 0 0.072 | entries but 11 0.181
+    memory effect x0.5                                      all 0.078 | k1=0 0.078 | k1 not 0 0.035 | entries but 11 0.056
+    memory effect x2                                        all 0.102 | k1=0 0.102 | k1 not 0 0.071 | entries but 11 0.078
+    trivial A: lin + Y(S=0)                                 all 0.976 | k1=0 0.961 | k1 not 0 3.149 | entries but 11 1.129
+    trivial C: S=0 exchange driven through sheared linear   all 0.765 | k1=0 0.765 | k1 not 0 0.836 | entries but 11 1.097

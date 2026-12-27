@@ -1,0 +1,5 @@
+import sys; sys.argv=['an.py',sys.argv[1],'2','12','1.']; exec(open('an.py').read().split("b,lin=go")[0])
+import ctypes,numpy as np
+for S,W,J,T in ((3.,3,48,2.),(1.5,3,48,2.)):
+    a=S; b,lin=go(j,S=S,f=1e-12,sc=0); _,c=go(j,S=S,cap=1); fc.F.setfac(ctypes.c_double(0.)); _,q=go(fc,S=S,cap=0); _,qc=go(fc,S=S,cap=1); _,h=go(nl,S=S,cap=0,dead=2); mu=b.mult[:,None,None]; nz=lambda x:np.sqrt((mu*x*x).sum())
+    print('S',S,*('| t %.2f no memory at all, no cap %.3f, with cap %.3f; cand no cap no leak %.3f'%(b.t[i],nz((q-c)[:,i])/nz((c-lin)[:,i]),nz((qc-c)[:,i])/nz((c-lin)[:,i]),nz((h-c)[:,i])/nz((c-lin)[:,i])) for i in (24,36,48)))

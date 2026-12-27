@@ -1,0 +1,28 @@
+# S = 0 ONLY, made-up flat start (not a test cell), nu .1, ages <= .4: do exact draws and the candidate (trios with a leg outside dropped) agree as t^2 -> 0?
+import sys; sys.argv=['an.py','0','2','16','.4']; exec(open('an.py').read().split("b,lin=go")[0])
+import numpy as np, scipy.fft as sf
+W=2;N=8;nu=.1;st=8;T=.4;h=T/st
+f=np.fft.fftfreq(N,1/N); K=np.stack(np.meshgrid(f,f,np.arange(N//2+1.),indexing='ij')); keep=(np.abs(K).max(0)<=W); keep[0,0,0]=0; k2=np.where(keep,(K*K).sum(0),1); ax=(-3,-2,-1)
+P=lambda u:(u-K*(np.einsum('ixyz,dixyz->dxyz',K,u)/k2)[:,None])*keep
+def rhs(u):
+    v=sf.irfftn(u,s=(N,)*3,axes=ax)*N**3; o=np.zeros_like(u)
+    for i in range(3):
+        for q in range(i,3):
+            t=-1j*sf.rfftn(v[:,i]*v[:,q],axes=ax)/N**3; o[:,i]+=K[q]*t
+            if i!=q: o[:,q]+=K[i]*t
+    return P(o)
+E1=np.exp(-nu*k2*h/2); rg=np.random.default_rng(5); cls=[(1,),(2,),(3,),(4,),(5,),(6,),(8,),(9,),(12,)]; w=np.where(K[2]>0,1,.5)*keep; H=[]
+for bt in range(20):
+    x=rg.normal(size=(250,3,N,N,N)); u=sf.rfftn(x,axes=ax)/N**1.5; u=P(u)*np.where(keep&(k2<=3.01),np.sqrt(3/52),0); u=np.concatenate([u,-u]); u0=u.copy(); out=[]
+    for s in range(st):
+        a1=rhs(u); b1=rhs(E1*(u+h/2*a1)); c1=rhs(E1*u+h/2*b1); d1=rhs(E1*E1*u+h*E1*c1); u=E1*E1*u+h/6*(E1*E1*a1+2*E1*(b1+c1)+d1)
+        if s%2==1:
+            y=((np.abs(u)**2).sum(1)-(np.abs(u0)**2).sum(1)*np.exp(-2*nu*k2*h*(s+1))).mean(0); out.append([(w*y)[np.isclose(k2,c[0])&keep].sum() for c in cls])
+    H.append(out)
+H=np.array(H)
+for nm,m,o in (('trios outside dropped',nl,dict(cap=1,dead=2)),('as in joined.c',j,dict(cap=1)),('no memory',fc,dict())):
+    if m is fc: fc.F.setfac(ctypes.c_double(0.))
+    b,R=go(m,S=0.,**o); _,L=go(j,S=0.,f=1e-12,sc=0); y=np.trace(R-L,axis1=2,axis2=3); n2=(b.kn**2).sum(1)
+    for q in range(4):
+        i=(q+1)*4; Yc=np.array([(b.mult*y[:,i])[np.isclose(n2,c[0])].sum() for c in cls]); e=H[:,q]; me=e.mean(0); se=e.std(0,ddof=1)/np.sqrt(len(e)); A,B=e[::2].mean(0),e[1::2].mean(0)
+        print(nm,'t %.1f M %.4f (noise %.4f)'%(b.t[i],np.sqrt(max(((Yc-A)*(Yc-B)).sum(),0)/(A*B).sum()),np.sqrt((se**2).sum()/(me**2).sum())))

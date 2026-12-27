@@ -1,0 +1,40 @@
+# made-up start of design/made2.py (26 equal waves, nu .1), NOT a test cell; closures only
+import ctypes,sys,os,importlib.util,ctypes,numpy as np
+here=os.path.dirname(os.path.abspath(__file__))
+def load(d,so):
+    os.environ['RSBUILD']=here+'/'+so; sp=importlib.util.spec_from_file_location('j_'+so,here+'/'+d+'/joined.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+j=load('.','so1'); nl=load('noleak','so2'); fc=load('fac','so3')
+a,W,J,T=float(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4])
+def R0(b): return np.array([(np.eye(3)-np.outer(k,k)/(k@k))*(k@k<=3.01) for k in b.kn])*3/52
+def go(m,S=a,f=1.,**o): b=m.Box(W); b.run(R0(b)*f,m.shear(S),.1,T,J,**o); return b,b.R3()/f
+b,lin=go(j,f=1e-12,sc=0); _,c=go(j,cap=1); _,l0=go(j,S=0.,f=1e-12,sc=0); b0,c0=go(j,S=0.,cap=1)
+mu=b.mult[:,None,None]; nz=lambda x,s=slice(None):np.sqrt((mu[s]*x[s]**2).sum())
+O={}
+_,O['cand no leak']=go(nl,cap=1,dead=2); _,O['h cap']=go(j,cap=1,sc=0); _,O['1c cap']=go(j,cap=1,sc=0,fade=2); _,O['1c no leak']=go(nl,cap=1,sc=0,fade=2,dead=2)
+for x in (0,.5,2.):
+    fc.F.setfac(ctypes.c_double(x)); _,O['memory effect x%g'%x]=go(fc,cap=1)
+O['trivial A: lin + Y(S=0)']=lin+(c0-l0)
+# trivial B: linear motion times S=0 fading of each wave's energy
+f=np.trace(c0,axis1=2,axis2=3)/np.maximum(np.trace(l0,axis1=2,axis2=3),1e-30)
+# trivial C: S=0 exchange X(t) driven through the sheared linear motion
+from scipy.linalg import expm
+X0=np.einsum('nixa,inxy,niyb->inab',b0.E[:b0.nk],b0.X,b0.E[:b0.nk]); dt=T/J
+Y=np.zeros_like(c); A=j.shear(a)
+for k in range(b.nk):
+    kk=b.kn[k].copy(); y=np.zeros((3,3)); n=8; h=dt/n
+    for i in range(J):
+        for m in range(n):
+            t=(i*n+m)*h
+            def rhs(t,y):
+                q=expm(-A.T*t)@b.kn[k]; L=-A+2*np.outer(q,q@A)/(q@q)-.1*(q@q)*np.eye(3); P=np.eye(3)-np.outer(q,q)/(q@q); u=t/dt; i0=min(int(u),J-1); x=X0[i0,k]*(1-(u-i0))+X0[i0+1,k]*(u-i0); return L@y+y@L.T+P@x@P
+            k1=rhs(t,y); k2=rhs(t+h/2,y+h/2*k1); k3=rhs(t+h/2,y+h/2*k2); k4=rhs(t+h,y+h*k3); y=y+h/6*(k1+2*k2+2*k3+k4)
+        Y[k,i+1]=y
+O['trivial C: S=0 exchange driven through sheared linear']=lin+Y
+g=np.abs(b.kn[:,0])<1e-9
+print('S',a,'W',W,'J',J,'T',T)
+for i in (J//2,3*J//4,J):
+    y=(c-lin)[:,i]; r=lin[:,i]; s11=np.zeros_like(y); s11[:,0,0]=y[:,0,0]
+    pw=(mu*y**2).sum((1,2)); top=np.argsort(-pw)[:3]
+    print(' t %.2f |Y|/|lin| %.2f; share of |Y|^2: k1=0 waves %.2f, entry 11 %.2f; top three'%(b.t[i],nz(y)/nz(r),(pw[g]).sum()/pw.sum(),nz(s11)**2/nz(y)**2),[(tuple(b.kn[q].astype(int)),round(pw[q]/pw.sum(),2)) for q in top])
+    for n,R in O.items():
+        d=(R-c)[:,i]; print('    %-55s all %.3f | k1=0 %.3f | k1 not 0 %.3f | entries but 11 %.3f'%(n,nz(d)/nz(y),nz(d,g)/nz(y,g),nz(d,~g)/nz(y,~g),np.sqrt((nz(d)**2-(mu[:,0,0]*d[:,0,0]**2).sum())/(nz(y)**2-nz(s11)**2))))

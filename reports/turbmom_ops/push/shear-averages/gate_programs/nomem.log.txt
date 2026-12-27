@@ -1,0 +1,2 @@
+S 3.0 | t 1.00 no memory at all, no cap 0.225, with cap 0.103; cand no cap no leak 0.046 | t 1.50 no memory at all, no cap 0.329, with cap 0.160; cand no cap no leak 0.093 | t 2.00 no memory at all, no cap 0.270, with cap 0.190; cand no cap no leak 0.064
+S 1.5 | t 1.00 no memory at all, no cap 0.282, with cap 0.098; cand no cap no leak 0.068 | t 1.50 no memory at all, no cap 0.295, with cap 0.158; cand no cap no leak 0.033 | t 2.00 no memory at all, no cap 0.339, with cap 0.190; cand no cap no leak 0.036

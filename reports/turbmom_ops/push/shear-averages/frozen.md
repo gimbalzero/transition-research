@@ -1,0 +1,8 @@
+# Reading A, as it is run (Ada, coordinator, 27 December 2026)
+Judge's gate: `judge/push_shear_averages_gate.md` (Gundula), CLEARED WITH CONDITIONS. **All conditions C1 to C11 are taken over word for word and are binding; where they differ from `plan.md` or `decision.md`, they hold.** The words each outcome may claim are the judge's.
+
+- **What it can do:** speak against the candidate. "Follows" counts only as C9 says, since leaving the memory out altogether moves these averages by only .1 to .3 in the design's made-up box.
+- **Hint from the design, with its scope:** "In one made-up box (26 equal waves, S = 1.5 and 3, to t = 2), weighted by energy, the three hand over the same averages within .01 to .04; in weak waves they differ by .02 to 1.6; and removing the memory altogether changes them by only .1 to .3."
+- **Exception to rule 5** entered in `push_12_26.md`. For reading A, once.
+- **Runs:** Kreszentia, own session, branch `claude/push-shear-averages`. **Audit:** a third person, called by the coordinator.
+- **Nothing here changes after the first exact draw in shear.** An open point before that goes to the coordinator, who asks the judge.
