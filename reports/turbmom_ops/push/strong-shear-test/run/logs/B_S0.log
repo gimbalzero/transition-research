@@ -1,2 +1,8 @@
 commit be101320; cmd: python run_exact.py B_S0 1 0 0 6 0 2.2522 24 96 100 9000 e=0.030604; env: OMP_NUM_THREADS=1 
 # B_S0 k (1, 0, 0) pairs of waves 40 e 0.030604 S 0.0 T 2.2522 net 24 steps 96 pairs 100 seed 9000 held 1 fixed size 0 labels 16 full equations for v 0
+block 0 done, 82 s, largest share at the net's edge 9.0e-03; reruns at finer steps 0
+block 1 done, 79 s, largest share at the net's edge 7.8e-03; reruns at finer steps 0
+block 2 done, 80 s, largest share at the net's edge 8.8e-03; reruns at finer steps 0
+block 3 done, 79 s, largest share at the net's edge 7.5e-03; reruns at finer steps 0
+block 4 done, 78 s, largest share at the net's edge 8.4e-03; reruns at finer steps 0
+DONE exit 0

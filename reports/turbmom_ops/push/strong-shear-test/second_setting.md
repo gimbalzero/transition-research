@@ -51,3 +51,7 @@ Largest change over all ages, unit 1, C given / C = G R; line .05:
 - **Details fixed now** (Gislind): S = 0: 100 pairs, seed 9000. Main: 200 pairs, seed 9001, net 24³, 16³ labels, 96 steps. Net check: pairs 0 to 19, 32³, 24³ labels. Half step: pairs 0 to 7, 192 steps. C3, optional, after the word: 200 pairs, seed 9003. Reading: `verdict3.py`; its 23 made-up cases: `test3.py`, `logs/test3.log`.
 - "Linear motion passes" is read on E alone. Lines for the known answers that had none in the plan: S t³ within .01 of the judge's numbers, S = 0 without viscosity .001.
 - C = G R is run with the gain, condition 1 of the first gate.
+
+## S = 0 at (1,0,0), read before the first sheared draw (06:05 UTC, `run/logs/s0_B.log`)
+Upper ends of E: .211 (C given), .082 (C = G R); lines met. Form's own error 1.4e-4. So condition 4 is met. h alone gives .207 and .083 there, linear motion .829.
+This wave's own unsheared lifetime is 1.408 tau0: S times it is 11.26, and the last age is 1.42 of it. Known answers all met; weak strength at this wave 1e-4 (`known_weak_B_100.log`).

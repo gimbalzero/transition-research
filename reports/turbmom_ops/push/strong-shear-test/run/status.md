@@ -1,2 +1,2 @@
 # Status (Gislind)
-Second setting: wave (1,0,0) taken (settles; the other two do not). S = 0 run and weak-strength check now, end about 06:10 UTC; then commit, then the main line once, end about 06:35; net check and half step after it.
+Second setting, wave (1,0,0): conditions A to H committed, S = 0 read (upper ends .21, .08). Main line started about 06:07 UTC, 200 pairs, saved every 20; then net check, half step, reading; expected end about 06:45 UTC. Nothing odd.
