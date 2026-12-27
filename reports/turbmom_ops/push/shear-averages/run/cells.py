@@ -2,7 +2,8 @@
 import os, numpy as np
 from joined import Box, shear
 TAU0=1.605; T=1.5*TAU0; NU=.08; SH={0:0.,2:1.2461,4:2.4922}; AGES={'0.125':TAU0/8,'1':TAU0,'1.5':T}
-SEED={('I',1):101,('I',2):102,('II',1):201,('II',2):202}; PAIRS={1:4000,2:2000}; NET={1:4,2:8}; NET_LOW={1:3,2:6}; STEPS=96
+SEED={('I',1):101,('I',2):102,('II',1):201,('II',2):202}; PAIRS={1:4000,2:2000}; SEED_LOW={('I',1):111,('I',2):112,('II',1):211,('II',2):212}; SEED_C8={('I',0):901,('I',4):902,('II',0):911,('II',4):912}; PAIRS_C8=16000   # addendum
+NET={1:4,2:8}; NET_LOW={1:3,2:6}; STEPS=96
 FORMS={'candidate':dict(cap=1),'1c':dict(cap=1,sc=0,fade=2),'linear+h':dict(cap=1,sc=0),'round':dict(cap=1,sc=0,round_=1),'memory off, cap':dict(cap=1,sc=0,off=1),'memory off, no cap':dict(sc=0,off=1),'candidate, no cap':dict()}
 LOCAL=os.environ.get('TALOCAL','/home/user/ta_local'); os.umask(0o077); os.makedirs(LOCAL,exist_ok=True)
 def R0(which,d,n):                                           # R_k(0) = c f P D P in label units; c so that sum of tr R over ALL waves = 3

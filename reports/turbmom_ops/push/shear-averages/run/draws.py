@@ -1,7 +1,7 @@
 """Exact averages: the Navier-Stokes equations in uniform shear, cut to labels |n_i| <= W that move with the shear; none put back.
 du/dt = L_k(t) u - i P_k(t) [k_j(t) (u_j u)_k];  L_k = -S(e1 e2^T) + 2 k k^T A/k^2 - nu k^2 (page (2)). Steps: classical fourth order on the partners' part, L by its own propagator.
 Products on N >= 3W+1 points: no aliasing. Pairs (u,-u), one random stream per block of 25 pairs, the same for all shears.
-usage: draws.py start d shear stepfactor lastage [blocks] ; saves per pair Y = Re(u u^H) - Re(linear motion of the same draw), mean over the x3 mirror images, at the reps of joined.Box(W)."""
+usage: draws.py start d shear stepfactor lastage set ; set: wide | low (addendum 4: labels 3 at d = 1, 6 at d = 2, own seeds) | c8 (addendum 1: 16000 fresh pairs, d = 1, to .125 tau0 only); saves per pair Y = Re(u u^H) - Re(linear motion of the same draw), mean over the x3 mirror images, at the reps of joined.Box(W)."""
 import sys, os, time, numpy as np, scipy.fft as sf
 from multiprocessing import Pool
 from cells import *
@@ -52,22 +52,22 @@ def pairs(u,sel):                                            # mean of a pair of
 def root(which,d,n): w,v=np.linalg.eigh(R0(which,d,n)); return v*np.sqrt(np.maximum(w,0))[:,None,:]
 _f={}
 def block(job):
-    which,d,sh,fac,last,bl,out=job; key=(d,sh,fac); W=NET[d]
-    if key not in _f: _f[key]=Flow(W,shear(SH[sh]),NU/d**2,T,STEPS*fac); _f['sel',d]=reps(_f[key],Box(W).kn)
-    fl,sel=_f[key],_f['sel',d]; rg=np.random.default_rng([SEED[which,d],bl]); u=fl.start(root(which,d,fl.n),rg,NB); u=np.concatenate([u,-u],1); u0=u; Z=[]
+    which,d,sh,fac,last,st,bl,out=job; W=NET_LOW[d] if st=='low' else NET[d]; key=(W,d,sh,fac)
+    if key not in _f: _f[key]=Flow(W,shear(SH[sh]),NU/d**2,T,STEPS*fac); _f['sel',W]=reps(_f[key],Box(W).kn)
+    fl,sel=_f[key],_f['sel',W]; rg=np.random.default_rng([seed(which,d,sh,st),bl]); u=fl.start(root(which,d,fl.n),rg,NB); u=np.concatenate([u,-u],1); u0=u; Z=[]
     marks={'0.125':fl.steps//12,'1':fl.steps*2//3,'1.5':fl.steps}; t0=time.time()
     for j in range(marks[last]):
         u=fl.step(u,j)
         if j+1 in marks.values(): Z.append(pairs(u,sel)-pairs(fl.mul(fl.Phi[j+1],u0).astype(fl.c),sel))
     Z=np.array(Z,np.float32); ok=bool(np.isfinite(Z).all()); tmp=out+'.tmp.npy'; np.save(tmp,Z); os.replace(tmp,out); return bl,ok,time.time()-t0
-def folder(which,d,sh,fac,last): p=f"{LOCAL}/{tag('draws',which,d,sh,fac,last)}"; os.makedirs(p,exist_ok=True); return p
-def load(which,d,sh,fac,last,nb): return np.concatenate([np.load(f"{folder(which,d,sh,fac,last)}/{b}.npy") for b in range(nb)],1).astype(float)     # [age, pair, rep, 6]
+def seed(which,d,sh,st): return SEED_C8[which,sh] if st=='c8' else (SEED_LOW if st=='low' else SEED)[which,d]
+def blocks(d,fac,st): return (PAIRS_C8 if st=='c8' else PAIRS[d] if fac==1 else 100)//NB
+def folder(which,d,sh,fac,last,st='wide'): p=f"{LOCAL}/{tag('draws',which,d,sh,fac,last)}"+('' if st=='wide' else '_'+st); os.makedirs(p,exist_ok=True); return p
+def load(which,d,sh,fac,last,st='wide'): return np.concatenate([np.load(f"{folder(which,d,sh,fac,last,st)}/{b}.npy") for b in range(blocks(d,fac,st))],1)     # [age, pair, rep, 6]
 if __name__=='__main__':
-    which,d,sh,fac,last=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; nb=int(sys.argv[6]) if len(sys.argv)>6 else (PAIRS[d]//NB if fac==1 else 100//NB)
-    p=folder(which,d,sh,fac,last); todo=[(which,d,sh,fac,last,b,f'{p}/{b}.npy') for b in range(nb) if not os.path.exists(f'{p}/{b}.npy')]; t0=time.time()
-    print('start',which,'d',d,'S tau0',sh,'steps',STEPS*fac,'to age',last,'tau0 seed',SEED[which,d],'pairs',nb*NB,'blocks to do',len(todo),flush=True)
+    which,d,sh,fac,last,st=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5],sys.argv[6]; assert st in ('wide','low') or (st=='c8' and d==1 and last=='0.125' and fac==1); nb=blocks(d,fac,st)
+    p=folder(which,d,sh,fac,last,st); todo=[(which,d,sh,fac,last,st,b,f'{p}/{b}.npy') for b in range(nb) if not os.path.exists(f'{p}/{b}.npy')]; t0=time.time()
+    print('start',which,'d',d,'S tau0',sh,'steps',STEPS*fac,'to age',last,'tau0 set',st,'labels',NET_LOW[d] if st=='low' else NET[d],'seed',seed(which,d,sh,st),'pairs',nb*NB,flush=True)
     with Pool(int(os.environ.get('NP','4'))) as P:
-        for i,(b,ok,t) in enumerate(P.imap_unordered(block,todo)):
-            assert ok,'not finite'
-            if (i+1)%10==0 or i+1==len(todo): print(' blocks done',i+1,'of',len(todo),flush=True)
+        for i,(b,ok,t) in enumerate(P.imap_unordered(block,todo)): assert ok,'not finite'
     print('done, finite: yes',flush=True); print('%.0f s'%(time.time()-t0),file=sys.stderr)

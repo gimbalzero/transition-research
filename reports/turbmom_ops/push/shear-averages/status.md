@@ -1,3 +1,3 @@
 How far: programs written and checked; closures alone running (`run/logs/closures.log`); start I, d = 1 is settled or not as in `run/logs/settle_I_1.log`. No exact draw in shear made.
 Expected end: closures about 18:30 UTC (first d = 2 solve took 395 s at 48 ages; the rest scaled from d = 1); draws under 2 hours after the ruling.
-Odd: check C8 at S = 0 misses its noise line (.023 against .02), M itself .019; exact part stopped, with the judge. At d = 1 the cells in shear don't settle at 1.5 tau0 (labels 3 against 4).
+Odd: C8, first set: missed by noise (.023 against .02), M .019. A second set of 16000 pairs is made under the addendum; a second miss ends the run.

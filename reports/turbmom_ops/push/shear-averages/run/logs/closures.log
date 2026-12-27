@@ -109,3 +109,5 @@ start I d 1 S tau0 4 candidate, no cap  labels 4 ages 48 | finite yes | exchange
 5 s /home/user/ta_local/closure_I_1_4_candidate-nocap_4_48.npz
 start I d 2 S tau0 0 candidate          labels 8 ages 48 | finite yes | exchange sum 1e-14 
 395 s /home/user/ta_local/closure_I_2_0_candidate_8_48.npz
+start I d 2 S tau0 0 candidate          labels 6 ages 48 | finite yes | exchange sum 2e-14 
+65 s /home/user/ta_local/closure_I_2_0_candidate_6_48.npz

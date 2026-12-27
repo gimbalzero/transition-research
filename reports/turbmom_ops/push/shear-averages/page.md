@@ -1,5 +1,5 @@
 # Reading A: every equation as programmed (Kreszentia, 27 December 2026)
-Frozen text: `frozen.md` and the judge's C1 to C11. Programs: `run/`; hashes at the end. Nothing here is a result.
+Frozen text: `frozen.md` with its amendment, the judge's C1 to C11, and the judge's addendum (`judge/push_shear_averages_gate_addendum.md`), which holds where they differ. Programs: `run/`; hashes at the end. Nothing here is a result.
 
 ## 1. Flow and start
 A = S e1 e2^T; k(t) = exp(-A^T t) n/d: k = (n1, n2 - S t n1, n3)/d, n whole and fixed, |n_i| <= W (W = 4 at d = 1, 8 at d = 2). nu = .08. S = 0, 1.2461, 2.4922. T = 2.4075; read at 1.605 and 2.4075.
@@ -34,16 +34,19 @@ Classical fourth-order steps on the partners' part, L (shear, pressure, viscosit
 Y of a pair = Re(u u^H) - Re(u_lin u_lin^H), u_lin the linear motion of the same draw, averaged over u, -u and the x3 mirror images.
 
 ## 4. Reading (`read.py`)
-M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nine entries, a and b even and odd pairs; a negative M² is shown as 0. Y_X at 72 ages, the wider net. 2000 redraws of pairs within halves, seed 7, one set for all forms; 2.5 and 97.5% ends. Each end is moved outwards by the *sum* of: label change + age change of Y_X, and the half-step change of the draws. For a difference of two forms: both forms' changes plus twice the draws'.
-*Settling:* |Y(W) - Y(low net)|/|Y| at 48 ages, waves missing in the low net counted as empty (3 and 6 labels); |Y(72) - Y(48)|/|Y(72)|.
+M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nine entries, a and b even and odd pairs; a negative M² is shown as 0. Y_X at 72 ages, the wider net. 2000 redraws of pairs within halves, seed 7, one set for all forms; 2.5 and 97.5% ends. Each end is moved outwards by the *sum* of the age change of Y_X and the half-step change of the draws. The label change moves no end (addendum 4). For a difference of two forms: both forms' changes plus twice the draws'.
+*Settled (C5, new):* |Y(72 ages) - Y(48)|/|Y(72)| <= .03. *Label change,* printed only: |Y(W) - Y(low net)|/|Y| at 48 ages, waves missing in the low net counted as empty.
+**Lower net (addendum 4), S tau0 = 2 and 4:** the same draws program with labels <= 3 (d = 1) and <= 6 (d = 2), same numbers of pairs, seeds 111, 112, 211, 212, also with 100 pairs at half step. M of the candidate there uses its closure on that net at 48 ages; its age change is taken from the wider net. Both upper ends, M(lower) - M(wider) and M(wider) - M(lower), are widened by both nets' changes.
+**C8 sets (addendum 1):** 16000 pairs, seeds 901, 902, 911, 912, d = 1, to .125 tau0; never pooled, never read for a cell.
 
-**My readings where the frozen text leaves room (none changes a line; say so before the first draw in shear if one is wrong):**
-1. A cell is settled if the forms its word needs are: candidate, memory off with and without cap, trivial. For 1c, linear + h and round the changes are printed and widen their ends.
-2. "Half width above .06" is taken on the ends *after* they are moved. This is the stricter way.
-3. Half step above .01: undecided. A run stops at 1 tau0 if only that age is settled.
-4. If the d = 1 partner of a miss isn't settled, the miss counts as "the net's". A "net's" miss also blocks "go on".
-5. "Trivial follows" means its upper end <= .25.
-6. C8 is made for start I now and for start II at S tau0 = 4 only when start I is complete (C11).
+**Words, as programmed**
+1. *Misses* needs the candidate settled. *Follows* needs memory off (both) and trivial settled too; else "averages near, memory not tested". A rival that is broken counts as such, not as unsettled.
+2. "Half width above .06" is taken on the ends after they are moved.
+3. Half step above .01: undecided. If only 1 tau0 is settled the run stops there; an unsettled cell gets no draws.
+4. A miss counts only if the upper ends of M(d = 1) - M(d = 2) and, at d = 2, of M(lower) - M(wider) are both <= .10; else it is "the net's" or "the cut's" and blocks "go on". Without a settled d = 1 partner it is "the net's".
+5. A "follows" counts only if the upper end of M(wider) - M(lower) is <= .10 at d = 2. "Trivial follows": its upper end <= .25.
+6. Where memory off without cap is broken, "follows" needs memory off **with** cap to be worse by at least .05.
+7. C8 for start II, S = 0 and S tau0 = 4, is made after start I is complete.
 
 ## 5. Checks
 | Check | Log | Outcome |
@@ -52,12 +55,14 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Second code for (1) to (8), typed from the page in 3x3 matrices by me, trios dropped, all seven forms, net of 26 waves, S = 1.7, made-up start | `logs/check_second.log` | see log: the gap falls with the square of the step. *I had read `joined.c` before, so it isn't blind* |
 | Partners off against an adaptive integrator (line: 1e-6), and the closures' linear steps; energy made by partners; partners' part against a direct sum over trios; order of the steps | `logs/check_draws.log` | see log |
 | Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | see log |
-| **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. MISS, by noise. Nothing exact goes on until the coordinator decides** (told 11:09 UTC, with the judge since; this first outcome stays here whatever is ruled) |
+| **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. C8, first set: missed by noise (.023 against .02), M .019.** Stands as a miss. Second set: section 4 |
 | C8 at S tau0 = 4 | - | not run |
 
 **Reading program tried on made-up draws** (a closure's Y plus noise, never exact ones), d = 1, start I: the words and the whole-answer logic come out as frozen. In that trial I saw M of the closures against the candidate in one cell in shear (S tau0 = 2, 1 tau0); not saved, not in any log.
 
-**Settling, d = 1, start I** (`logs/settle_I_1.log`): steps are fine everywhere (.002 or less). Labels 3 against 4 are fine at S = 0; in shear they are over .03 at 1.5 tau0 for all forms but the trivial one, and at S tau0 = 4, 1 tau0 for memory off only.
+**Settling, d = 1, start I** (`logs/settle_I_1.log`): steps are fine everywhere (.002 or less). Labels 3 against 4 are fine at S = 0; in shear they are over .03 at 1.5 tau0 for all forms but the trivial one, and at S tau0 = 4, 1 tau0 for memory off only. This was seen before the addendum was written.
+
+**A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. It was deleted and the set is made again after the push; the seed fixes the draws.
 
 ## 6. Hashes
 See `run/HASHES`, written at each push of the programs.
