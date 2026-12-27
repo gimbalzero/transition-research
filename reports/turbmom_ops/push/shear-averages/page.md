@@ -57,7 +57,7 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | met: at most 7e-13 in all 216 solves, all finite |
 | **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. C8, first set: missed by noise (.023 against .02), M .019.** Stands as a miss. Second set: section 4 |
 | C8, second set (16000 pairs), S = 0, start I | `logs/early_read_I_0_c8.log` | met: M .027 for candidate and 1c, half width .010 |
-| C8 at S tau0 = 4, start I | - | not run yet |
+| C8 at S tau0 = 4, start I (16000 pairs) | `logs/early_read_I_4_c8.log` | met: M .021 for candidate and 1c, half width .013 |
 
 **Reading program tried on made-up draws** (a closure's Y plus noise, never exact ones), d = 1, start I: the words and the whole-answer logic come out as frozen. In that trial I saw M of the closures against the candidate in one cell in shear (S tau0 = 2, 1 tau0); not saved, not in any log.
 

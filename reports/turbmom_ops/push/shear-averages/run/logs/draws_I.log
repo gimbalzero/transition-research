@@ -1,0 +1,2 @@
+commit 73c7ae5; cmd: bash draws_all.sh I; env: OMP_NUM_THREADS=1 
+start I d 1 S tau0 0 steps 96 to age 1.5 tau0 set wide labels 4 seed 101 pairs 4000
