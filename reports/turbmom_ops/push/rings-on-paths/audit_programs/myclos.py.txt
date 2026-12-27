@@ -1,0 +1,29 @@
+# Richlind: own closure on paths, (3)-(5) without viscous scattering, on every wave of the box, energies from my own run
+import numpy as np, sys; from itertools import product
+from mymc_f import coup,basis,nr
+nu=float(sys.argv[1]); d=np.load(sys.argv[2]); K=6; J=int(sys.argv[3]); tm=float(sys.argv[4]); nb=K*K+1
+k=np.array([v for v in product(range(-K,K+1),repeat=3) if 0<sum(x*x for x in v)<=K*K],float); q=np.round((k**2).sum(1)).astype(int); cnt=np.bincount(q,minlength=nb)
+m=d['a'].mean(0); E=np.where(cnt>0,m[0]/np.maximum(cnt,1)/2,0); sh=np.where(cnt>0)[0]
+cuts=(1.5,2,3,4); H=np.array([.5*2*nu*sum(i*m[0][i] for i in range(nb) if i>c*c+1e-9) for c in cuts])
+t=np.linspace(0,tm,J); dt=t[1]
+for inband in (1,0):
+    WH=np.zeros((nb,nb))
+    for i in range(len(k)):
+        s=k[i]+k; m2=(s**2).sum(1); w=m2>.5
+        if inband: w&=m2<=K*K+.1
+        c2=q[i]*q-(k@k[i])**2; WH[q[i]]+=np.bincount(q[w],(c2**2/(q*q[i]))[w]/m2[w],minlength=nb)
+    WH/=np.maximum(cnt,1)[:,None]
+    cum=lambda y:np.concatenate([np.zeros((nb,1)),np.cumsum((y[:,1:]+y[:,:-1])/2,1)*dt],1)
+    v0=nu*np.arange(nb)[:,None]*t; G=np.exp(-v0)
+    for it in range(200):
+        Gn=np.exp(-v0-cum(WH@(E[:,None]*cum(G)))); er=abs(Gn-G).max(); G=.5*(G+Gn)
+        if er<1e-9: break
+    HM=np.zeros(4); wt=np.full(J,dt); wt[0]=wt[-1]=dt/2; Th={}; e=basis(k); sl={}
+    for i in range(len(k)):
+        s=k[i]+k; m2=np.round((s**2).sum(1)).astype(int); w=np.where((m2>0)&(m2<=K*K))[0]; n=len(w)
+        A=coup(np.broadcast_to(k[i],(n,3)),k[w],s[w],np.broadcast_to(e[i],(n,2,3)),e[w],basis(s[w])); a,b,c=q[i],q[w],m2[w]
+        x=(A[2]*(A[0]*(E[b]*E[c])[:,None,None,None]+A[1]*(E[a]*E[c])[:,None,None,None]+A[2]*(E[a]*E[b])[:,None,None,None])).sum((1,2,3))
+        if a not in Th: Th[a]=np.einsum('bt,ct->bc',G*(G[a]*wt),G)
+        y=.5*x*Th[a][b,c]; HM+=[y[c>u*u+1e-9].sum() for u in cuts]
+    print('band' if inband else 'all','it',it,'%.0e'%er,'end %.0e'%G[sh][:,-1].max(),'run',H.round(4),'M',HM.round(4),'ln(run/M)',np.log(H/HM).round(4),flush=True)
+print('slope of E per wave between k=2..4, 3..6:',np.log(E[16]/E[4])/np.log(2),np.log(E[36]/E[9])/np.log(2))

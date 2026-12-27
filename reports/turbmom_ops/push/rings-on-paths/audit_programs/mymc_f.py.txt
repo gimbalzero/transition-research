@@ -1,0 +1,15 @@
+import numpy as np
+es=lambda s,*a:np.einsum(s,*a,optimize=True)
+def basis(k):
+    h=k/np.linalg.norm(k,axis=1)[:,None]; t=np.zeros_like(h); t[np.arange(len(h)),abs(h).argmin(1)]=1; e=np.cross(h,t); e/=np.linalg.norm(e,axis=1)[:,None]; return np.stack([e,np.cross(h,e)],1)
+P2=None
+def coup(k1,k2,k3,e1,e2,e3):
+    # k3=k1+k2; from u_k' = -i P_k [ (u_p.k) u_q + (u_q.k) u_p ]; amplitudes real after a common phase
+    v=lambda e,k:es('nij,nj->ni',e,k); d=lambda a,b:es('nij,nkj->nik',a,b)
+    A3=es('nl,nmk->nlmk',v(e1,k3),d(e2,e3))+es('nm,nlk->nlmk',v(e2,k3),d(e1,e3))
+    A1=-(es('nm,nlk->nlmk',v(e2,k1),d(e1,e3))+es('nk,nlm->nlmk',v(e3,k1),d(e1,e2)))
+    A2=-(es('nl,nmk->nlmk',v(e1,k2),d(e2,e3))+es('nk,nlm->nlmk',v(e3,k2),d(e1,e2)))
+    return A1,A2,A3
+nr=lambda k:np.linalg.norm(k,axis=1)
+
+nr=lambda k:np.linalg.norm(k,axis=1)

@@ -1,0 +1,8 @@
+import numpy as np, sys
+from itertools import product
+d=np.load(sys.argv[1]);a=d['a'];k=np.array([v for v in product(range(-6,7),repeat=3) if 0<sum(x*x for x in v)<=36 and (v[0]>0 or (v[0]==0 and (v[1]>0 or (v[1]==0 and v[2]>0))))],float)
+q=np.round((k**2).sum(1)).astype(int);c=np.bincount(q,minlength=37)*2.
+with open(sys.argv[2],'wb') as f:
+    np.array([len(k),0],np.int32).tofile(f);k.tofile(f)
+    for w in range(len(a)):
+        for j in range(2): (a[w,j][q]/c[q]/2).tofile(f)

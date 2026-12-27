@@ -1,0 +1,9 @@
+PY="nice -n 10 /home/user/transition-research/.venv/bin/python"
+$PY fed.py .05 b05.npz 10 > fed05.log 2>&1
+for s in 11 12; do $PY mymc.py -11/3. $s 75 20000 5.287 >> mymc.log 2>&1; done
+$PY mymc.py -4. 13 30 20000 5.7912 >> mymc.log 2>&1
+$PY mymc.py -10/3. 14 30 20000 5.3261 >> mymc.log 2>&1
+$PY mybox.py .02 240 b02.npz > b02.log 2>&1
+$PY myclos.py .02 b02.npz 300 12 >> b02.log 2>&1
+$PY fed.py .02 b02.npz 10 > fed02.log 2>&1
+echo done >> mymc.log

@@ -1,0 +1,8 @@
+PY="nice -n 10 /home/user/transition-research/.venv/bin/python"
+while pgrep -f "bash q.sh" >/dev/null; do sleep 2; done
+$PY fed.py .05 b05.npz 10 > fed05.log 2>&1
+$PY mkbin.py b05.npz b05.bin
+(cd p; timeout 300 $PY runvisc.py ../b05.bin .05 12 200) > visc.log 2>&1
+for s in 21 22; do $PY mymc.py -11/3. $s 75 20000 5.287 >> mymc2.log 2>&1; done
+$PY mymc.py -4. 23 40 20000 5.7912 >> mymc2.log 2>&1
+echo done >> mymc2.log

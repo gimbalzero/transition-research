@@ -1,16 +1,17 @@
 EXAMINER REPORT  mode=EXAMINE  commit=5f458147285d488d8c3dbc3d166aa3fdb865dd94
 # Rings and memory corrections in one integral, over a wide range of sizes (Hiltrud)
+**AUDITED (Richlind, `judge/push_rings_on_paths_audit.md`): UPHELD WITH LIMITS.** The seven corrections of the audit are in the text.
 Lines: `lines.md`, sha256 4a65db11..., 18:13 UTC, before any fourth-order integral. Addendum fce5efe3..., 18:18, written after first numbers; no line was changed.
 
 ## Answer
 1. **A cut-free form exists.** Rings plus the corrections to all three memories at fixed places, on the same four points, form one integral in which slow carrying cancels. It settles at both ends.
-2. **For k^(-11/3) the pair closure on paths hands over too much:** (exact order - closure)/pair term = **-0.183 ± .001**, same in two seeds and two samplings. By the lines that is "matters" (over 15%).
-3. **But formally the outcome is "can't tell".** The memory I had named to decide (the closure's own, not exponential) breaks the cancelling and would need a cut. The -0.183 is the second reading, with one-exponential memory. Over the closure's whole hand-over it is -12%; with the rate placed otherwise -11 to -17%. So: **the exact order lies 11 to 17% below the closure's hand-over; sign clear, size not better than that.**
+2. **For k^(-11/3) the pair closure on paths hands over too much:** (exact order - closure)/pair term = **-0.183 ± .001**, same in two seeds and two samplings. Over the bare pair term that is above 15%; over the closure's full hand-over, which the line had in mind, it is -12%: "between".
+3. **But formally the outcome is "can't tell".** The memory I had named to decide (the closure's own, not exponential) breaks the cancelling and would need a cut. The -0.183 is the second reading, with one-exponential memory. Over the closure's whole hand-over it is -12%; with the rate placed otherwise -11 to -17%. So: **at this order the exact answer lies about an eighth below the closure's (11 to 17% for three placements of the rate; other placements give more or less). Sign clear for k^(-11/3).** This is no estimate of the closure's error.
 4. **It hangs on the spectrum:** -0.37 for k^(-4), +0.01 for k^(-10/3).
-5. **It isn't the rings alone, and it sits among like sizes.** On paths the closure forgets too little there: like-sized partners do spoil a swirl's memory, and the path reading leaves out part of that.
-6. **Exact runs show the same sign at full strength, larger:** in boxes with bands 1..6 to 1..11, with spectra steeper than k^(-11/3), the runs hand over 23 to 36% less than the path closure says. Read them as support, not proof: their own test line was missed by up to 0.9 points.
+5. **It isn't the rings alone, and it sits among like sizes.** One reading: on paths the closure forgets too little there. The split between ring and memory is a convention, so this isn't shown.
+6. **Exact runs show the same sign at full strength:** with the run's own energies put in, they hand over 23 to 36% less than the path closure says where spectra are steep, and 9 to 17% less in the one box with a flatter spectrum (nu .02). Against the closure fed like the flow they are 4 to 15% (nu .05) and 1 to 4% (nu .02) lower, in band 1..6 (judge). Read them as support, not proof: their own test line was missed by up to 0.9 points.
 
-**Verdict.** Form "pairs with memories on paths" (M), endless range: **NO DECISION by the line I had named**; the usable reading says "matters". Form "pairs with memories at fixed places" (P): exact - P is the ring alone and grows without end; at this order it has no finite answer. Core ("memory comes from partners"): not tested.
+**Verdict.** Form "pairs with memories on paths" (M), endless range: **NO DECISION by the line I had named**; the second reading says "matters" or "between", depending on what it is divided by. Form "pairs with memories at fixed places" (P): exact - P is the ring alone and grows without end; at this order it has no finite answer. Core ("memory comes from partners"): not tested.
 *Worth another look if* somebody finds a zeroth motion with M's own memory that slow carrying leaves unchanged.
 
 ## 1. On paper
@@ -68,12 +69,12 @@ ln(run/closure) at the cuts k = 1.5, 2, 3, 4, the run's own energies put in. Sta
 
 - **The test line (3% at every cut) is met at the first two cuts and missed at the last two** (3.0 to 3.9%). By my line the boxes are "can't tell"; the effect on M there is about seven to thirteen times the test's error.
 - **What first order is worth:** with M's rates it gives the box's M error to about .1 or better (half to all of it). For P it doesn't: at the last cut (band 1..6) the ring foretells about +.11, the run has +.30. No general trust in first order follows.
-- M's viscous part is left out. In band 1..6 it takes .02 to .05 off M's error; in 1..8 it breaks down at the band's edge. I have no second check of it.
+- M's viscous part is left out. In band 1..6 it takes about .04 off M's error, but its memory doesn't settle there (judge); in 1..8 it breaks down. I have no second check of it.
 - At lower nu (.02, 1..6) the band's end fills up and flattens the spectrum; M's error falls to -.09 to -.18, in line with the dependence on the spectrum.
 - In these boxes P is nearer to the truth than M at the first two cuts. That can't be carried to an endless range, where P has no finite answer at this order.
 
 ## 5. What it means for our candidate
-Rings by themselves are no longer the question. At the next order the exact answer is 11 to 17% below the path reading for given energies, mostly by swirls within a factor 8 in size. A benchmark band under that can't be met by M for the right reason, unless higher orders cancel it. M's published constant lies near the measured one, which speaks for some cancelling; I didn't test that. No number here may go into a closure.
+Rings by themselves are no longer the question. At the next order the exact answer is 11 to 17% below the path reading for given energies, mostly by swirls within a factor 8 in size. Nothing follows for a benchmark row: rows fix the feed, not the energies, and have mean flow and walls. Taken alone this order would move the closure's constant from 1.72 to about 1.9, away from the measured one, so higher orders must undo much or all of it. No number here may go into a closure.
 **Not covered:** main flow, walls, intermittency, preferred directions.
 
 ## 6. Costs, not checked

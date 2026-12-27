@@ -1,0 +1,25 @@
+# Richlind: closure on paths fed like the flow: same feed, same viscosity, own steady energies (all waves of the box, bent wave inside the band)
+import numpy as np, sys; from itertools import product
+from mymc_f import coup,basis,nr
+nu=float(sys.argv[1]); d=np.load(sys.argv[2]); K=6; nb=37; J=240; tm=float(sys.argv[3])
+k=np.array([v for v in product(range(-K,K+1),repeat=3) if 0<sum(x*x for x in v)<=K*K],float); q=np.round((k**2).sum(1)).astype(int); cnt=np.bincount(q,minlength=nb); n1=np.maximum(cnt,1)
+m=d['a'].mean(0); Er=np.where(cnt>0,m[0]/n1/2,0); WH=np.zeros((nb,nb)); X=np.zeros((3,nb,nb,nb)); e=basis(k)
+for i in range(len(k)):
+    s=k[i]+k; m2=np.round((s**2).sum(1)).astype(int); w=np.where((m2>0)&(m2<=36))[0]; n=len(w); c2=q[i]*q-(k@k[i])**2; WH[q[i]]+=np.bincount(q[w],(c2**2/(q*q[i]))[w]/m2[w],minlength=nb)
+    A=coup(np.broadcast_to(k[i],(n,3)),k[w],s[w],np.broadcast_to(e[i],(n,2,3)),e[w],basis(s[w]))
+    for j in range(3): np.add.at(X[j],(q[i],q[w],m2[w]),(A[2]*A[j]).sum((1,2,3)))
+WH/=n1[:,None]; X/=n1[None,None,None,:]     # per wave c: gain of |a_c|^2 over two directions
+t=np.linspace(0,tm,J); dt=t[1]; cum=lambda y:np.concatenate([np.zeros((nb,1)),np.cumsum((y[:,1:]+y[:,:-1])/2,1)*dt],1); v0=nu*np.arange(nb)[:,None]*t; wt=np.full(J,dt); wt[0]=wt[-1]=dt/2
+F=np.where((np.arange(nb)<=2)&(cnt>0),1/9.,0); i2=2*nu*np.arange(nb); H=lambda E:np.array([(nu*np.arange(nb)*2*E*cnt)[np.sqrt(np.arange(nb))>c].sum() for c in (1.5,2,3,4)])
+def TT(E):
+    G=np.exp(-v0)
+    for it in range(60):
+        Gn=np.exp(-v0-cum(WH@(E[:,None]*cum(G)))); er=abs(Gn-G).max(); G=.5*(G+Gn)
+        if er<1e-6: break
+    th=np.einsum('at,bt,ct->abc',G*wt,G,G,optimize=True); return np.einsum('abc,abc,a,b->c',th,X[2],E,E,optimize=True), -np.einsum('abc,abc,b->c',th,X[0],E,optimize=True)-np.einsum('abc,abc,a->c',th,X[1],E,optimize=True)
+ga,lo=TT(Er); print('at run energies, H',[round(float((.5*(ga-lo*Er)*cnt)[np.sqrt(np.arange(nb))>c].sum()),4) for c in (1.5,2,3,4)])
+E=Er.copy(); ok=cnt>0
+for it in range(400):
+    ga,lo=TT(E); En=np.where(ok,(F+ga)/np.where(ok,4*nu*np.arange(nb)+lo,1),0); dd=abs(En[ok]/E[ok]-1).max(); E=np.where(ok,E**.6*np.maximum(En,1e-12)**.4,0)
+    if dd<1e-5: break
+print('it',it,'%.0e'%dd,'H fed M',H(E).round(4),'run',H(Er).round(4),'ln(run/M)',np.log(H(Er)/H(E)).round(4)); print('total energy M/run %.3f'%((E*cnt).sum()/(Er*cnt).sum()),'E ratio M/run by k2',{int(i):round(float(E[i]/Er[i]),3) for i in (1,2,3,4,6,9,12,16,25,36)})

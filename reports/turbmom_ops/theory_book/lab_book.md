@@ -1718,3 +1718,15 @@ its averages move by .0002 to .007 at one lifetime or S tau0 = 2. At S tau0 = 4 
 - Real averages hide a difference of conjugates, not a difference of signs.
 
 **Unsure.** How much the choice weighs on a net with many partners; which share is nearer to exact averages; whether the corrected form stays bounded in nearly empty waves in strong shear.
+
+## 2026-12-27: Rings and memory corrections in one integral (Hiltrud, examiner)
+**Question.** Over a wide range of sizes, how far is a pair closure with memories read on paths from the exact answer, at the first order where rings enter? Is a cut between carrying and rings needed?
+**Reasoning.** With exact energies held, the exact fourth order is ring + corrections to the three memories at fixed places. The path closure's own fourth order is its legs, -G int h. The subtraction of the zeroth rate is common and drops out:
+
+    exact - M = RING + sum legs(places) - sum legs(paths),     exact - P = RING
+
+All sit on the same four points. A slow wave gives squares (legs) and cross terms (rings) of (k_a + k_b - k_c).V = 0, so carrying cancels when the three corners and ±d are added; what is left goes as d².
+**Outcome.** AUDITED by Richlind, upheld with limits. No cut is needed with exponential memory. For k^(-11/3): -0.183 ± .001 of the pair term, about an eighth of the closure's hand-over at this order (-11 to -17% for three placements of the rate); k^(-4): -.37; k^(-10/3): +.01. About two thirds come from outer trios within a factor 3. Exact runs in full boxes, the run's own energies put in: 23 to 36% less than the closure where spectra are steep, 9 to 17% in the one flatter box. Against the closure fed like the flow they are 1 to 15% lower (band 1..6, judge). By the lines the outcome is "can't tell", because the memory named to decide failed; the second reading is "matters" or "between", depending on what it is divided by.
+**Broke on.** (1) The assumption that any zeroth memory will do: only one exponential has G(t1+t2) = G(t1)G(t2), and only then does carrying cancel at this order. (2) Perhaps, in the closure: that what the path reading leaves out of a swirl's forgetting is harmless carrying. The split isn't unique, so this is a reading.
+**Taught.** The earlier "sign depends on the cut" came from leaving the legs out. The ring alone is the wrong quantity for a closure on paths; it is right only for one at fixed places, and there it has no finite value over endless sizes. A swirl's loss at a fixed label isn't finite either; the speed of extra energy towards small sizes is.
+**Unsure.** How much higher orders undo: this order alone would move the closure's constant from 1.72 to about 1.9, away from the measured one. Random-sign test in the boxes 3 to 4% off at the far cuts. The closure's viscous part in the boxes.

@@ -1,0 +1,60 @@
+# Richlind: own fourth-order integral. Outer trio: longest side 1. Partition of the fourth point by smooth weights over the three corners, each slow wave put at all three corners and at +-d.
+import numpy as np, sys
+p=eval(sys.argv[1]); seed=int(sys.argv[2]); nb=int(sys.argv[3]); n=int(sys.argv[4]); m2=float(sys.argv[5]); r=(p+5)/2
+R=np.random.default_rng(seed); es=lambda s,*a:np.einsum(s,*a,optimize=True)
+def basis(k):
+    h=k/np.linalg.norm(k,axis=1)[:,None]; t=np.zeros_like(h); t[np.arange(len(h)),abs(h).argmin(1)]=1; e=np.cross(h,t); e/=np.linalg.norm(e,axis=1)[:,None]; return np.stack([e,np.cross(h,e)],1)
+P2=None
+def coup(k1,k2,k3,e1,e2,e3):
+    # k3=k1+k2; from u_k' = -i P_k [ (u_p.k) u_q + (u_q.k) u_p ]; amplitudes real after a common phase
+    v=lambda e,k:es('nij,nj->ni',e,k); d=lambda a,b:es('nij,nkj->nik',a,b)
+    A3=es('nl,nmk->nlmk',v(e1,k3),d(e2,e3))+es('nm,nlk->nlmk',v(e2,k3),d(e1,e3))
+    A1=-(es('nm,nlk->nlmk',v(e2,k1),d(e1,e3))+es('nk,nlm->nlmk',v(e3,k1),d(e1,e2)))
+    A2=-(es('nl,nmk->nlmk',v(e1,k2),d(e2,e3))+es('nk,nlm->nlmk',v(e3,k2),d(e1,e2)))
+    return A1,A2,A3
+nr=lambda k:np.linalg.norm(k,axis=1)
+def fourth(K0,e0,A0,W,E0,m0,z):
+    a,b,c=K0; x=b+z;y=c+z; kn=[nr(q) for q in (x,y,z)]; Ex,Ey,Ez=[q**p for q in kn]; mx,my,mz=[m2**.5*q**r for q in kn]; Ea,Eb,Ec=E0; ma,mb,mc=m0; M=ma+mb+mc
+    ex,ey,ez=basis(x),basis(y),basis(z); s=lambda q:q[:,None,None,None]
+    # a+x=y ; z+b=x ; z+c=y
+    Aa,Ax1,Ay1=coup(a,x,y,e0[0],ex,ey); Az2,Ab,Ax2=coup(z,b,x,ez,e0[1],ex); Az3,Ac,Ay3=coup(z,c,y,ez,e0[2],ey)   # index orders: (a,x,y),(z,b,x),(z,c,y)
+    dA=(Aa*s(Ex*Ey)+Ax1*s(Ea*Ey)+Ay1*s(Ea*Ex))/s(ma+mx+my); dB=(Ab*s(Ez*Ex)+Az2*s(Eb*Ex)+Ax2*s(Eb*Ez))/s(mb+mx+mz); dC=(Ac*s(Ez*Ey)+Az3*s(Ec*Ey)+Ay3*s(Ec*Ez))/s(mc+my+mz)
+    pB=Ab*s(Ex)+Ax2*s(Eb); pC=Ac*s(Ey)+Ay3*s(Ec); qA=Aa*s(Ex)+Ax1*s(Ea); qC=Ac*s(Ez)+Az3*s(Ec); rA=Aa*s(Ey)+Ay1*s(Ea); rB=Ab*s(Ez)+Az2*s(Eb)
+    f='nabc,naxy,nzbx,nzcy->n'
+    ring=(es(f,W,Aa,pB,dC)+es(f,W,Aa,dB,pC))/(mx+my+mb+mc)+(es(f,W,qA,Ab,dC)+es(f,W,dA,Ab,qC))/(mx+mz+ma+mc)+(es(f,W,rA,dB,Ac)+es(f,W,dA,rB,Ac))/(my+mz+ma+mb)
+    ring/=M; place=0;path=0
+    T0=es('nabc,nabc->n',W,A0[0]*s(Eb*Ec)+A0[1]*s(Ea*Ec)+A0[2]*s(Ea*Eb))/M
+    for j,(S1,S2,N,E1,E2,sg,q1,q2) in enumerate(((es('nlxy,nkxy->nlk',Aa,Ax1),es('nlxy,nkxy->nlk',Aa,Ay1),es('nlxy,nkxy->nlk',Aa,Aa),Ex,Ey,mx+my,(x,mx),(y,my)),(es('nzlx,nzkx->nlk',Ab,Az2),es('nzlx,nzkx->nlk',Ab,Ax2),es('nzlx,nzkx->nlk',Ab,Ab),Ez,Ex,mz+mx,(z,mz),(x,mx)),(es('nzly,nzky->nlk',Ac,Az3),es('nzly,nzky->nlk',Ac,Ay3),es('nzly,nzky->nlk',Ac,Ac),Ez,Ey,mz+my,(z,mz),(y,my)))):
+        t=lambda q:q[:,None,None]; S=S1*t(E2)+S2*t(E1); N=N*t(E1*E2); o=[i for i in range(3) if i!=j]; mj=m0[j]; mo=M-mj
+        V=A0[j]*s(E0[o[0]]*E0[o[1]]); Q=A0[o[0]]*s(E0[o[1]])+A0[o[1]]*s(E0[o[0]]); f=['nabc,nak,nkbc->n','nabc,nbk,nakc->n','nabc,nck,nabk->n'][j]
+        place=place+.5*(es(f,W,S,V+Q*s(E0[j]))/(M*(sg+mo))+es(f,W,S*t(E0[j])+N,Q)/((sg+mj)*(sg+mo)))/M
+        k=K0[j];k2=(k*k).sum(1)
+        for (u,mu),(w,_),Eu in ((q1,q2,E1),(q2,q1,E2)):
+            u2=(u*u).sum(1); s2=u2*k2-(u*k).sum(1)**2; path=path-.5*T0*Eu*s2**2/(u2*k2*(w*w).sum(1))/(M*(M+mu))
+    return ring,place,path
+L=np.log(1e4)
+def dirs(n): g=R.normal(size=(n,3)); return g/nr(g)[:,None]
+RB=[1,2,3,8,64,1e300]
+res=[]
+for ib in range(nb):
+    # outer: longest side c=1 along random axis z; shortest p, ln p with density ~ p^.5 ; middle q uniform in allowed; d3a = 2 pi (pq/c) dp dq
+    c0=1/.5; u=R.random(n); pm=1e-4; q0=pm**.5; ps=(q0+u*(1-q0))**2; dens=.5*ps**-.5/(1-q0); lo=np.maximum(ps,1-ps); qs=lo+(1-lo)*R.random(n); w=2*np.pi*ps*qs*(1-lo)/dens
+    cos=(1+ps*ps-qs*qs)/(2*ps); f=2*np.pi*R.random(n); sn=np.sqrt(np.maximum(0,1-cos**2)); short=np.stack([ps*sn*np.cos(f),ps*sn*np.sin(f),ps*cos],1); one=np.zeros((n,3));one[:,2]=1
+    a=short; b=one-short; c=one; K0=(a,b,c); e0=[basis(k) for k in K0]; A0=coup(a,b,c,*e0); k=[nr(q) for q in K0]; E0=[q**p for q in k]; m0=[m2**.5*q**r for q in k]
+    be=8+2*p-r; g=[(np.log(q) if abs(be)<1e-9 else -q**-be/be) for q in k]; s=lambda q:q[:,None,None,None]; W=sum(s(g[i])*A0[i] for i in range(3))
+    pair=es('nabc,nabc->n',W,A0[0]*s(E0[1]*E0[2])+A0[1]*s(E0[0]*E0[2])+A0[2]*s(E0[0]*E0[1]))/sum(m0)
+    # d: scale mixture around p and around 1, ln d slopes al below, ga above
+    al,ga=.7,.45; sc=np.where(R.random(n)<.5,1.,ps); u=R.random(n); Wt=1/al+1/ga; low=u<(1/al)/Wt; d=sc*np.where(low,(np.maximum(R.random(n),1e-300))**(1/al),(np.maximum(R.random(n),1e-300))**(-1/ga))
+    ld=lambda x:np.where(x<1,x**al,x**-ga)/Wt/(4*np.pi); de=.5*(ld(d)+ld(d/ps))/d**3; h=dirs(n)*d[:,None]
+    P=[np.zeros((n,3)),a,c]; tot=np.zeros((3,n))
+    for i in range(3):
+        for sg in (1,-1):
+            pt=P[i]+sg*h; dd=[nr(pt-q) for q in P]; wt=dd[i]**-5/sum(q**-5 for q in dd)
+            # tetrahedron: points P0,P1,P2,pt ; a=P1-P0,c=P2-P0,b=P2-P1. need b+z=x,c+z=y with a+x=y: z=pt-P2 -> x=pt-P1,y=pt-P0
+            o=fourth(K0,e0,A0,W,E0,m0,pt-P[2])
+            ok=(d>1e-5)&np.isfinite(o[0])&np.isfinite(o[1])&np.isfinite(o[2])
+            for j in range(3): tot[j]+=np.where(ok,wt*np.where(ok,o[j],0),0)
+    tot=tot*w/de/2; pr=(pair*w).mean(); Rr=1/ps; x=(tot[0]+tot[1]-tot[2])
+    res.append([pr,(tot[0]+tot[1]).mean(),tot[2].mean(),x.mean()]+[(x*((Rr>=RB[i])&(Rr<RB[i+1]))).mean() for i in range(5)])
+res=np.array(res); base=res[:,0].mean(); m=res.mean(0)/base; e=res.std(0,ddof=1)/nb**.5/base
+print('p %.3f seed %d n %d | ring+place %.4f+-%.4f path %.4f+-%.4f  exact-M %.4f+-%.4f | outer trio 1-2 2-3 3-8 8-64 more'%(p,seed,nb*n,m[1],e[1],m[2],e[2],m[3],e[3]),m[4:].round(4),e[4:].round(4),flush=True)

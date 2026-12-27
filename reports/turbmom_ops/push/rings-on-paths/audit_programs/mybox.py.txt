@@ -1,0 +1,36 @@
+# Richlind: own pseudo-spectral periodic box, waves 1<=|k|<=K, all, white feed at |k|<=1.5, total input 1
+import numpy as np, scipy.fft as sf, sys, time
+K=6; nu=float(sys.argv[1]); secs=float(sys.argv[2]); out=sys.argv[3]; N=20; W=8; h=.04
+rng=np.random.default_rng(991); f=np.fft.fftfreq(N,1/N); kz=np.arange(N//2+1.)
+k=np.stack(np.meshgrid(f,f,kz,indexing='ij')); k2=(k**2).sum(0); band=(k2>0)&(k2<=K*K+1e-9); ik2=np.where(k2>0,1/np.maximum(k2,1),0)
+inv=lambda a:sf.irfftn(a,s=(N,)*3,axes=(-3,-2,-1))*N**3
+fwd=lambda a:sf.rfftn(a,axes=(-3,-2,-1))/N**3
+def proj(v): return (v-k*(v*k).sum(1,keepdims=True)*ik2)*band
+def rhs(v):
+    u=inv(v); out=np.zeros_like(v)
+    for i in range(3):
+        for j in range(i,3):
+            w=fwd(u[:,i]*u[:,j]); out[:,i]-=1j*k[j]*w
+            if i!=j: out[:,j]-=1j*k[i]*w
+    return proj(out)
+# feed: d<|u_k|^2>/dt (two directions) =F for the 18 waves (both signs) -> energy .5*18*F=1
+F=1/9.; feed=band&(k2<=2.25); nf=feed.sum()
+e=np.exp(-nu*k2*h/2); amp=np.where(feed,np.sqrt(F*(1-np.exp(-2*nu*k2*h))/(2*nu*np.maximum(k2,1e-9))),0)
+def noise(): # real white field -> hermitian; variance per component 1/N^3 -> scale so that <|w|^2> per projected direction is 1/2 of F
+    g=fwd(rng.normal(size=(W,3,N,N,N)))*N**1.5
+    return proj(g)*amp/np.sqrt(2)
+v=proj(fwd(rng.normal(size=(W,3,N,N,N))))*N**1.5*.3*ik2**.9
+q=np.round(k2).astype(int); wt=np.where((kz==0),1.,2.)*band # both signs
+nb=K*K+1; blocks=[];t0=time.time();acc=None;n=0;s=0
+while time.time()-t0<secs:
+    f1=rhs(v)
+    if s*h>40 and s%5==0:
+        E=(abs(v)**2).sum(1); T=2*(v.conj()*f1).real.sum(1)
+        a=np.stack([np.stack([np.bincount(q.ravel(),(x[w]*wt).ravel(),minlength=200)[:nb] for x in (E,T)]) for w in range(W)]); acc=a if acc is None else acc+a; n+=1
+    y=e*(v+h/2*f1); f2=rhs(y); y=e*v+h/2*f2; f3=rhs(y); y=e*(e*v+h*f3); f4=rhs(y)
+    v=e*e*v+h/6*(e*e*f1+2*e*(f2+f3)+f4)+noise(); s+=1
+np.savez(out,a=acc/n,time=s*h)
+cnt=np.bincount(q.ravel(),wt.ravel(),minlength=200)[:nb]; a=acc/n; m=a.mean(0); print('steps',s,'time per copy',s*h,'energy',.5*m[0].sum())
+for nm,z in (('H by transfer',.5*a[:,1]),('H by loss',.5*2*nu*np.arange(nb)*a[:,0])):
+    c=np.stack([z[:,np.sqrt(np.arange(nb))>x].sum(1) for x in (1.5,2,3,4)],1); print(nm,c.mean(0).round(4),'+-',(c.std(0,ddof=1)/W**.5).round(4))
+print('E per wave per direction',{i:float('%.4g'%(m[0][i]/cnt[i]/2)) for i in range(nb) if cnt[i]})

@@ -1,0 +1,8 @@
+import numpy as np
+L,X=.554,.183; w=19.700/13.07
+f=lambda g:(2*g-L*g**3, -X*g**3)
+for nm,g in (('area',1),('M stationary',(2/3/L)**.5),('exact stationary',(2/3/(L+X))**.5),('M no correction',L**-.5),('exact no corr',(L+X)**-.5),('rate x1.4',1/1.4)):
+    a,b=f(g); print('%-18s g %.3f first-order M %.3f exact %.3f  diff/M %.3f  M over its whole value %.3f'%(nm,g,a,a+b,b/a,a/w))
+print('same recipe for each: ratio',(L/(L+X))**.5-1)
+for s in (.11,.17,.12,.133): print('constant if hand-over lower by',s,1.724*(1-s)**(-2/3))
+for C in (1.45,1.62,1.79): print('measured',C,'true hand-over/M at given energies',(1.724/C)**1.5)
