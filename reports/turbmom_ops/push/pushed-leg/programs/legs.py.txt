@@ -1,0 +1,48 @@
+"""Curvature at birth of the marked-trio average J, sea = one steady wave pair +-e, round-averaged.
+Loss W: J = 1 - W t^2/2.  Unit: c = |e|^2 K/15, <A_ij A_kl> = c(4 d_ik d_jl - d_ij d_kl - d_il d_jk), K = sea energy.
+Only control values of x=|e|/k are allowed unless --decisive is given (not used by the designer)."""
+import sys, time, numpy as np
+CONTROL=(1/160,1/40,1/20,40.,160.)
+def kern(x,n=400):
+    m,w=np.polynomial.legendre.leggauss(n); D=1+x*x+2*x*m
+    bN=np.sum(w*(1-m*m)**2*x*x/D); d=np.sum(w*(1-m*m)*(x*x+x*m)*x*m/D)
+    f=8/(16/15*x*x)                      # slow limit of bN is 8c
+    return bN*f,(bN-d)*f                 # per leg, in c
+def P(v): return np.eye(3)-np.outer(v,v)/(v@v)
+def Lop(k,e,w):                          # a e^{ikx} -> wave k+e:  -i P[(w.k) a + (a.e) w]
+    return -1j*P(k+e)@((w@k)*np.eye(3)+np.outer(w,e))
+def J(tri,x,n=24):
+    k0=np.linalg.norm(tri[0]); mu,wm=np.polynomial.legendre.leggauss(n); ph=2*np.pi*(np.arange(2*n)+.5)/(2*n)
+    selfs=np.zeros(3); cr=np.zeros(3); c=(x*k0)**2/15
+    for u,wu in zip(mu,wm):
+        for f in ph:
+            h=np.array([np.sqrt(1-u*u)*np.cos(f),np.sqrt(1-u*u)*np.sin(f),u]); e=x*k0*h
+            t=np.cross(h,[1,0,0] if abs(h[0])<.7 else [0,1,0]); t/=np.linalg.norm(t); s=np.cross(h,t); g=wu/2/(2*n)
+            for pol in (t,s):
+                w=pol*np.sqrt(.5)        # <w w*> = K/2 P_e, K=1
+                Lp=[Lop(k,e,w) for k in tri]; Lm=[Lop(k,-e,w) for k in tri]
+                for i,k in enumerate(tri):
+                    S=Lop(k+e,-e,w)@Lp[i]+Lop(k-e,e,w)@Lm[i]
+                    selfs[i]+=g*np.trace(P(k)@S).real/2
+                for r,(i,j) in enumerate(((0,1),(0,2),(1,2))):
+                    a=np.trace(P(tri[i])@Lp[i])*np.trace(P(tri[j])@Lm[j])+np.trace(P(tri[i])@Lm[i])*np.trace(P(tri[j])@Lp[j])
+                    cr[r]+=g*a.real/4
+    return -(selfs.sum()+2*cr.sum())/c, -selfs/c, -2*cr/c
+s3=np.sqrt(3)
+T={'equilateral':[(1,0,0),(-.5,s3/2,0),(-.5,-s3/2,0)],'right 1:1:1.41':[(1,0,0),(0,1,0),(-1,-1,0)],
+   'right 3:4:5':[(1,0,0),(0,4/3,0),(-1,-4/3,0)],'flat 1:1:1.9':[(1,0,0),(.805,.5933,0),(-1.805,-.5933,0)]}
+if __name__=='__main__':
+    dec='--decisive' in sys.argv; xs=(.25,4.) if dec else CONTROL
+    print('rivals: name x | N U(pushed=leg1,2,3) A   [c]')
+    for nm,t in T.items():
+        t=np.array(t,float)
+        for x in ((.25,4.) + CONTROL):
+            L=np.linalg.norm(t,axis=1); kk=[kern(x*L[0]/l) for l in L]; N=[a for a,b in kk]; U=[b for a,b in kk]
+            print(f'{nm:15s} {x:8.5f} | {sum(N):8.4f} ', ' '.join(f'{sum(N)-N[i]+U[i]:8.4f}' for i in range(3)), f' {sum(U):8.4f}')
+    print('exact J: name x | W  cross-at-places  seconds')
+    for nm,t in T.items():
+        t=np.array(t,float); M=t/np.linalg.norm(t,axis=1)[:,None]; g=M@M.T
+        hand=18-.5*(3*(g[0,1]**2+g[0,2]**2+g[1,2]**2)-3)
+        for x in xs:
+            t0=time.time(); W,s,c=J(t,x); W2=J(t,x,12)[0]
+            print(f'{nm:15s} {x:8.5f} | {W:10.5f} (n12 {W2:10.5f})  slow hand {hand:8.5f}  {time.time()-t0:.1f}s',flush=True)
