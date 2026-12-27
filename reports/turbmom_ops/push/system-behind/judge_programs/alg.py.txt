@@ -1,0 +1,31 @@
+import numpy as np
+r=np.random.default_rng(5);n=lambda x:np.linalg.norm(x)
+# transport form: u^b carries u^c, phi_abc symmetric in a,c only. Energy zero per trio. One common carrying speed w.u, N passengers.
+N=7;w=r.normal(size=N);phi=np.einsum('b,ac->abc',w,np.eye(N))
+o=lambda x,y:np.einsum('abc,b,c->a',phi,x,y);x,y,V=r.normal(size=(3,N))
+print('transport form: (Vx)y-V(xy) %.1e, x(Vy)-V(xy) %.1e'%(n(o(o(V,x),y)-o(V,o(x,y))),n(o(x,o(V,y))-o(V,o(x,y)))),' energy symmetry a<->c %.1e'%n(phi-phi.transpose(2,1,0)))
+# energy per trio with symmetrised b: must phi be fully symmetric? null space over many trios and helicities, N=3
+rows=[]
+for _ in range(40):
+    p,q=r.normal(size=(2,3));k=-p-q;u=[(np.eye(3)-np.outer(z,z)/(z@z))@r.normal(size=3) for z in(k,p,q)]
+    S=lambda i,j,l,z:(u[j]@z[l])*(u[l]@u[i])+(u[l]@z[j])*(u[j]@u[i]); z=(k,p,q)
+    rows.append([S(0,1,2,z),S(1,2,0,z),S(2,0,1,z)])
+print('singular values of the three transfers',np.linalg.svd(np.array(rows),compute_uv=0))
+# loss that depends on the nudge's time, yet one linear equation and possible averages: dG/dt=-2c(t-s)G
+t=np.linspace(0,6,121);c=.4/3;C=np.exp(-c*(t[:,None]-t[None])**2);G=np.tril(C);h=t[1]
+# one equation  du/dt=-int eta(t,r)u(r)dr : discrete A=G^-1, same rows for every nudge
+A=np.linalg.inv(G);F=A@C@A.T
+print('G rebuilt from one A for all nudges %.1e; least eigenvalue of C %.1e, of noise %.1e (largest %.2f, %.2f)'%(n(np.linalg.inv(A)-G),np.linalg.eigvalsh(C)[0],np.linalg.eigvalsh((F+F.T)/2)[0],np.linalg.eigvalsh(C)[-1],np.linalg.eigvalsh(F)[-1]))
+# divided by the full answer: ln g
+c0,al0,al1,g0,g1=4/15,-4/15,-2/15,-1/15,1/30
+la=np.linspace(np.log(.02),np.log(6),61);a=np.exp(la)
+for n_ in (600,1200,2400):
+    T=6.;h=T/n_;L=np.zeros((61,n_+1));dl=lambda f:2*np.gradient(f,la,axis=0,edge_order=2);J=np.zeros(61);I0=np.zeros(61);I1=np.zeros(61);hit={}
+    for i in range(n_):
+        L[:,i+1]=L[:,i]+h*(-a-c0*t_ if False else -a-c0*(i+.5)*h+a*((i+.5)*h*I0+I1))
+        g=np.exp(L[:,i+1]);J=J+h*(g+np.exp(L[:,i]))/2;ll=dl(L[:,i+1]);I0=I0+h*(al0+al1*ll);I1=I1+h*(g0*J+g1*dl(J))/g
+        for v in (.25,1.):
+            p=np.argmin(abs(a-v))
+            if v not in hit and L[p,i+1]<-25:hit[v]=round((i+1)*h,3)
+        if len(hit)==2 or not np.isfinite(L[:,i+1]).all():break
+    print('steps',n_,'age at which ln g < -25 at a=.25,1:',hit,'stopped at age %.3f'%((i+1)*h))

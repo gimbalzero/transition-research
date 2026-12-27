@@ -1120,3 +1120,17 @@ D is antisymmetric, so pressure does no work; only gradients of xi enter, so car
 
 **Unsure.** The many-copy equations on paths aren't written out in components or solved. In 3-D a second random coupling is free. Whether starting anew at each nudge can hand back averages at places without a chosen age. Couplings that differ by trio aren't excluded, but need a rule for how randomness fades with size.
 **Files.** `page.md`, `programs/`.
+
+## 12-27, a system behind the next form, judged (Reinhild's ruling, entered by Ada)
+
+**Question.** Does Hildburg's entry above stand?
+
+**Reasoning.** At places: zero energy per trio and no effect of each copy's own uniform speed make one frozen scalar coupling symmetric and associative, so the copies are unmixed. On paths, labelled once: the system exists and agrees with (3) to (8) at second order (a second hand's code, three cases, 3e-9 or better).
+
+**Outcome.** *Judged, sound with limits.* **Two conclusions of the entry above are too wide and are taken back:** that no such system stands behind (3) to (8) or Kaneda's theory, and that a single Langevin equation can't serve (3). Earned: "In the path system with one frozen scalar coupling for all sizes, mixed copies can't be labelled anew by place; so this family doesn't supply a system behind (3) to (8)." Whether C = G R of the next form stays possible is open both ways.
+
+**Broke on.** A proof for one family read as a proof for all.
+
+**Taught.** "This road to a proof is closed" and "it is false" are two sentences. Many copies without limit, and couplings that differ by trio, weren't covered.
+
+**Unsure.** The many-copy equations against draws; whether a direct proof or a counterexample exists for the next form's averages.

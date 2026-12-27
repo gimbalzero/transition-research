@@ -1,4 +1,10 @@
 # Is there a made-up system behind the next form? (Hildburg, 27 December 2026)
+**JUDGED (Reinhild, `judge/push_system_behind_derivation.md`, 27 December 2026): sound with limits. Three conclusions are wider than their proofs and may not be used; the text below is as written:**
+- *"No such system stands behind (3) to (8) or Kaneda's theory."* Earned: "In the path system with one frozen scalar coupling for all sizes, mixed copies can't be labelled anew by place; so this family doesn't supply a system behind (3) to (8)." Our own record has a random process that gives Kaneda's theory in round steady flow (`push/possible-averages/report.md`).
+- *"One linear Langevin equation can't serve (3)."* Only this route to a proof is missing; impossible averages don't follow.
+- *"Either the cap stays, or the labelling at each nudge goes."* Doesn't follow; a direct proof or failure, other couplings and candidate B stay open.
+- *Numbers:* exact s⁴ is .02583 and .01296 at a = 0 and 1 (not .0243, .0126). The row "carried back, linear" also makes the bent swirl linear; the true row is .0102 and .0087 at a = .5 and 1.
+
 Read at commit c6aced4f. **HINT: one hand, unjudged. A candidate is no evidence.** Numbers are screen-grade.
 
 ## Answer in five lines
