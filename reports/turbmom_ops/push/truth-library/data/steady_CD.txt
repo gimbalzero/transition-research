@@ -1,0 +1,10 @@
+== tools/chdns_marks.py C D, first four lines (M1 and M2 are for C)
+C: t 10.00 to 210.00, 801 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.116 +- 0.243: none seen
+D: t 10.00 to 310.00, 1201 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.187 +- 0.288: none seen
+M1 total stress against the straight line, largest miss 0.50% of the wall stress (1%): PASS
+M2 work against losses -0.66%, uu 0.11%, vv 0.43%, ww 0.36%, uv 0.16% (1%): PASS
+== tools/chdns_marks.py D C, first four lines (M1 and M2 are for D)
+D: t 10.00 to 310.00, 1201 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.187 +- 0.288: none seen
+C: t 10.00 to 210.00, 801 snapshots; row guard on its bulk number: clear; drift (first quarter minus the rest, bulk speed) -0.116 +- 0.243: none seen
+M1 total stress against the straight line, largest miss 0.40% of the wall stress (1%): PASS
+M2 work against losses -0.87%, uu 0.32%, vv 0.29%, ww 0.67%, uv 0.41% (1%): PASS
