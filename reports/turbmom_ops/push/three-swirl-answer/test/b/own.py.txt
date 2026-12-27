@@ -1,0 +1,71 @@
+"""Waltraud's own programs: net generator from Navier-Stokes waves, pair closure in the time domain, random runs."""
+import numpy as np, itertools, subprocess, os
+H=os.path.dirname(os.path.abspath(__file__))
+def mc(TR,A,n,F,c,dt,time,nb,seed):
+    s='%d %d %.17g\n'%(len(n),len(TR),c)+''.join('%.17g %.17g\n'%q for q in zip(n,F))+''.join('%d %d %d %.17g %.17g %.17g\n'%(*T,*a) for T,a in zip(TR,A))
+    o=subprocess.run([H+'/mcw',repr(dt),repr(time),str(nb),str(seed)],input=s,capture_output=True,text=True,check=True).stdout
+    d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]); m=len(n); assert d.shape==(nb,2*m) and np.isfinite(d).all()
+    E,R=d[:,:m],d[:,m:]; w=F<F.max(); r=n*(E-F)
+    h=r[:,w].sum(1); Z=np.array([h+r[:,~w].sum(1), h-R[:,w].sum(1)]); Zc=Z-Z.mean(1,keepdims=True)
+    b=np.linalg.lstsq(Zc.T,h-h.mean(),rcond=1e-10)[0]; hb=h-b@Z
+    # each E_a: its own balance n(E-F)-R=0 as control
+    e=r-R; Er=np.empty(m); se=np.empty(m)
+    for a in range(m):
+        x=e[:,a]-e[:,a].mean(); g=(x@(E[:,a]-E[:,a].mean()))/(x@x); q=E[:,a]-g*e[:,a]; Er[a]=q.mean(); se[a]=q.std(ddof=1)/nb**.5
+    return dict(h=float(hb.mean()),se=float(hb.std(ddof=1)/nb**.5),hraw=float(h.mean()),seraw=float(h.std(ddof=1)/nb**.5),E=Er,seE=se)
+def waves(seed,N,dmin=.5):
+    """N points in the unit ball at least dmin apart; one swirl per pair of points (point-symmetric flow v(-x)=-v(x)), one random direction across each wave"""
+    r=np.random.default_rng([77,N,seed])
+    while True:
+        P=[]
+        for _ in range(20000):
+            q=r.uniform(-1,1,3)
+            if q@q<=1 and all(np.linalg.norm(q-p)>=dmin for p in P): P.append(q)
+            if len(P)==N: break
+        if len(P)==N: break
+    P=np.array(P); ed=list(itertools.combinations(range(N),2)); ix={e:i for i,e in enumerate(ed)}; K=np.array([P[j]-P[i] for i,j in ed]); e=r.normal(size=K.shape)
+    e-=(e*K).sum(1,keepdims=True)*K/(K*K).sum(1,keepdims=True); e/=np.linalg.norm(e,axis=1,keepdims=True)
+    TR=[];A=[]
+    for i,j,l in itertools.combinations(range(N),3):
+        a,b,c=ix[i,j],ix[j,l],ix[i,l]; TR.append((a,b,c)); A.append(coup(K[a],K[b],K[c],e[a],e[b],e[c]))
+    k=np.linalg.norm(K,axis=1); F=np.full(len(k),.1); F[np.argsort(k)[:len(k)//3]]=1.
+    return TR,np.array(A),k**(2/3),F,K,e
+def coup(k1,k2,k3,e1,e2,e3):       # k3=k1+k2, u(k)=i a e, a(-k)=-a(k)
+    f=lambda k,p,q,s:(k@p)*(q@s)+(k@q)*(p@s)
+    return [-f(k1,e3,e2,e1),-f(k2,e3,e1,e2),f(k3,e1,e2,e3)]
+def legs(TR,A,m):
+    B=[[] for _ in range(m)]
+    for T,a in zip(TR,A):
+        for i in range(3): B[T[i]].append((T[(i+1)%3],T[(i+2)%3],a[i],a[(i+1)%3],a[(i+2)%3]))
+    return B
+def pair(TR,A,n,F,c,dt=.04,L=12.,tol=1e-9,verbose=0):
+    """steady pair closure with whole memories, two-time equations in time, trapezoid; returns E, share of memory from partners"""
+    m=len(n); M=int(round(L/dt))+1; t=np.arange(M)*dt; G=np.exp(-np.outer(n,t)); C=F[:,None]*G; B=legs(TR,A,m); w=np.ones(M);w[0]=w[-1]=.5
+    I=[tuple(np.array(q) for q in zip(*b)) for b in B]
+    X=[];R=[]
+    for it in range(300):
+        S=np.empty((m,M));N=np.empty((m,M))
+        for a in range(m):
+            b,g,Aa,Ab,Ag=I[a]; S[a]=c*c*((Aa*Ab)[:,None]*G[b]*C[g]+(Aa*Ag)[:,None]*G[g]*C[b]).sum(0); N[a]=c*c*((Aa**2)[:,None]*C[b]*C[g]).sum(0)
+        G1=np.empty_like(G);C1=np.empty_like(C)
+        for a in range(m):
+            # linear systems: (d/dt+n)y - S*y = r, Crank-Nicolson; toeplitz conv by trapezoid
+            g=np.zeros(M);g[0]=1;y=np.zeros(M); s=S[a]
+            E=(F[a]+( w*N[a]*G[a]+w*S[a]*C[a]).sum()*dt/n[a]) if it else F[a]
+            sl=np.lib.stride_tricks.sliding_window_view(np.concatenate([s,np.zeros(M-1)]),M); nl=np.lib.stride_tricks.sliding_window_view(np.concatenate([N[a],np.zeros(M-1)]),M)
+            r=(sl@(w*C[a])+nl@(w*G[a]))*dt; y[0]=E; ig=iy=0.; den=1+dt/2*n[a]-dt*dt/4*s[0]
+            for j in range(1,M):
+                pg=dt*(.5*s[j]*g[0]+(s[j-1:0:-1]@g[1:j])); py=dt*(.5*s[j]*y[0]+(s[j-1:0:-1]@y[1:j]))
+                g[j]=(g[j-1]*(1-dt/2*n[a])+dt/2*(ig+pg))/den; y[j]=(y[j-1]*(1-dt/2*n[a])+dt/2*(iy+py+r[j-1]+r[j]))/den
+                ig=pg+dt/2*s[0]*g[j]; iy=py+dt/2*s[0]*y[j]
+            G1[a]=g;C1[a]=y
+        x=np.concatenate([G,C]).ravel(); d=np.concatenate([G1,C1]).ravel()-x; e=np.linalg.norm(d)/np.linalg.norm(x); X.append(x);R.append(d);X=X[-7:];R=R[-7:]
+        if verbose: print(it,e)
+        if e<tol: break
+        if len(X)>2:
+            dR=np.diff(R,axis=0);dX=np.diff(X,axis=0);al=np.linalg.lstsq(dR.T,d,rcond=1e-12)[0]; x=x+d-al@(dX+dR)
+        else: x=x+.7*d
+        G,C=x.reshape(2,m,M)
+    ex=-(S*w).sum(1)*dt
+    return dict(E=C1[:,0],G=G1,C=C1,ok=e<1e-6,share=ex/(n+ex),ex=ex)
+def h(E,n,F): return float((n*(E-F))[F<F.max()].sum())

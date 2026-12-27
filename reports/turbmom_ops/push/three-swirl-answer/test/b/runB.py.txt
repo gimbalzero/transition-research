@@ -1,0 +1,23 @@
+"""B: pair closure against long random runs. usage: runB.py jobs...  job = N:seed:share. One line per net in outB.jsonl."""
+from bnet import *; import json,os
+def true(TR,A,n,F,c,T,seed,dt=.02):
+    for _ in range(3):
+        q=mc(TR,A,n,F,c,dt,T,100,seed)
+        if q['se']<.004*abs(q['h']): break
+        T*=2; seed+=5000
+    return q
+def one(N_,sd,s0,fn='outB.jsonl'):
+    if os.path.exists(fn) and any(d['N']==N_ and d['seed']==sd and d['s']==s0 for d in map(json.loads,open(fn))): return
+    t=time.time(); TR,A,n,F,K,e=waves(sd,N_); m=len(n); w=F<1; c,r,s=setc(TR,A,n,F,s0); tp=time.time()-t
+    T=7e5 if N_<=8 else 1.7e5 if N_==12 else 1e5; o=dict(N=N_,seed=sd,s=s0,c=c,Neff=neff(TR,A,n,F,c,r,m),smin=float(s.min()),smax=float(s.max()),smed=float(np.median(s)),h=r['h'],E=r['E'].tolist(),
+      heq=float((n*((n*F).sum()/n.sum()-F))[w].sum()),runs=[])
+    g=np.random.default_rng([55,N_,sd])
+    for k in range(4):
+        sg=np.ones(len(TR)) if k==0 else g.choice([-1,1],len(TR)); q=true(TR,A*sg[:,None],n,F,c,T,100*sd+k)
+        le=np.log(r['E']/q['E']); o['runs'].append(dict(h=q['h'],se=q['se'],e=float(np.log(r['h']/q['h'])),eE=float(np.sqrt((le**2).mean())),E=q['E'].tolist() if k==0 else None))
+    if sd==1:
+        q=true(TR,A,n,F,c,T,900+sd,dt=.01); o['half']=dict(h=q['h'],se=q['se'])
+    o['sec']=time.time()-t; o['secpair']=tp; open(fn,'a').write(json.dumps(o)+'\n')
+    print(N_,sd,s0,'Neff %.2f'%o['Neff'],'geo %+.4f scr'%o['runs'][0]['e'],*['%+.4f'%x['e'] for x in o['runs'][1:]],'se %.4f'%(o['runs'][0]['se']/o['runs'][0]['h']),'half',(round(np.log(o['half']['h']/o['runs'][0]['h']),4) if 'half' in o else ''),'%.0fs'%o['sec'],flush=True)
+if __name__=='__main__':
+    for j in sys.argv[1:]: a=j.split(':'); one(int(a[0]),int(a[1]),float(a[2]))

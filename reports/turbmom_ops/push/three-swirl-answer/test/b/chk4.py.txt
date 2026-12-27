@@ -1,0 +1,5 @@
+# own pair closure against ring=0 of the author's program on wave nets actually scored
+from own import *; import json
+for d in map(json.loads,open('outB.jsonl')):
+    if d['s']==.5 and (d['N'],d['seed']) in ((8,1),(12,1),(12,5)):
+        TR,A,n,F,K,e=waves(d['seed'],d['N']); H=[h(pair(TR,A,n,F,d['c'],dt=x,L=9.6,tol=1e-7)['E'],n,F) for x in (.08,.04)]; print(d['N'],d['seed'],'mine %.5f author %.5f'%((4*H[1]-H[0])/3,d['h']),flush=True)

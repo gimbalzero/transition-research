@@ -1,0 +1,6 @@
+# Osmund's truths against my own random program: nets 22, 10, 30(long), 7
+import sys; sys.path.insert(0,'../b'); import own,csv,json,gzip,numpy as np; from net import *
+S={d['net']:(d['c'],d['t0'],d['hp'],d['hm']) for d in map(json.loads,gzip.open('../src/forty_arc.jsonl.gz','rt'))}
+for sd in (22,10,7):
+    A,n,F=net(sd); c,t0,hp,hm=S[sd]
+    for X,h in ((A,hp),(flip(A,t0),hm)): q=own.mc(TR,X,n,F,c,.02,2e6,100,sd); print(sd,'mine %.5f(%.5f) his %.5f'%(q['h'],q['se'],h),flush=True)

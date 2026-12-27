@@ -1,0 +1,32 @@
+# the addendum's rule: repeat every "no answer" with small steps. usage: redo.py
+import json,glob,gzip,time
+from follow import *; from net import *
+S={d['net']:(d['c'],d['t0']) for d in map(json.loads,gzip.open('../src/forty_arc.jsonl.gz','rt'))}
+def slow(N,c):
+    x=c/8; s=1.05; p=None; q=None
+    while True:
+        st=p
+        if q is not None: u=np.log(x/pc)/np.log(pc/qc); st={z:p[z]+u*(p[z]-q[z]) for z in ('S','N','De')}
+        r=N.solve(x,1,x0=st,maxit=80,m=10); good=r['ok'] and r['Cmin']>-1e-3 and (r['E']>0).all()
+        if good:
+            if x>=c*(1-1e-12): return r,x
+            q,qc,p,pc=p,(pc if p is not None else None),r,x; x=min(c,x*s)
+        else:
+            s=s**.5
+            if s<1.0005 or p is None: return p,(pc if p is not None else 0)
+            x=min(c,pc*s)
+rec=lambda r:dict(h=r['h'],E=r['E'].tolist(),err=r['err'],bal=r['bal'],Cmin=r['Cmin'],it=r['it'])
+if __name__=='__main__':
+    for f in ('outA_0.jsonl','outA_1.jsonl'):
+        for d in map(json.loads,open(f)):
+            if d['ok']: continue
+            t=time.time(); sd=d['net']; A,n,F=net(sd); c,t0=S[sd]; X=A if d['tw']=='p' else flip(A,t0)
+            N=Net(TR,X,n,F,Om=10.); r,x=slow(N,c); ok=x>=c*(1-1e-9); o=dict(d); o['reach_slow']=x/c
+            if ok:
+                o['r10']=rec(r)
+                for Om in (20.,40.):
+                    N2=Net(TR,X,n,F,Om=Om); r=N2.solve(c,1,x0=embed(r,N.J,N2.J),maxit=80,m=8,tol=2e-5); 
+                    if not r['err']<2e-4: r,x=slow(N2,c); o['reach_slow%.0f'%Om]=x/c
+                    if x<c*(1-1e-9): ok=False; break
+                    N=N2; o['r%.0f'%Om]=rec(r)
+            o['ok']=bool(ok); o['sec_slow']=time.time()-t; open('outA_redo.jsonl','a').write(json.dumps(o)+'\n'); print(sd,d['tw'],'first',d.get('reach0'),d.get('reach1'),'slow',o['reach_slow'],ok,'%.0fs'%o['sec_slow'],flush=True)

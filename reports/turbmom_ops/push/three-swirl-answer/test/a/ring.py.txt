@@ -1,0 +1,88 @@
+"""Pair closure with whole memories (ring=0) and with the three-swirl answer solved for at one loop (ring=1); ring=2: bare inner vertices.
+u' = -n u + c sum A u u + noise(2 n F), steady state. Triangle on a frequency grid |w|<=Om; pair part on a fine time grid."""
+import numpy as np, itertools, ctypes, os, time
+_L=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tri.so'))
+_z=np.ctypeslib.ndpointer(np.complex128,flags='C'); _d=np.ctypeslib.ndpointer(np.float64,flags='C')
+_L.tri.argtypes=[ctypes.c_int,_z,_z,_z,_z,_d,_z,_d,_z,_d,ctypes.c_double,_z,_z,_z]; _L.tri.restype=None
+class Net:
+    def __init__(s,TR,A,n,F,Om=10.,P=20.,M=4096):
+        s.TR=[tuple(t) for t in TR]; s.A=np.array(A,float); s.n=np.array(n,float); s.F=np.array(F,float); s.m=len(n); s.nt=len(TR)
+        s.P=P; s.M=M; s.dt=P/M; s.dw=2*np.pi/P; s.J=int(round(Om/s.dw)); s.K=2*s.J+1; s.t=np.arange(M)*s.dt
+        s.W=np.fft.fftfreq(M,1/M)*s.dw; s.g=np.arange(-s.J,s.J+1)*s.dw; s.ix=np.arange(-s.J,s.J+1)%M; K,J=s.K,s.J
+        i,j=np.meshgrid(np.arange(-J,J+1),np.arange(-J,J+1),indexing='ij'); k=-i-j; s.ok=abs(k)<=J; tr=(i,j,np.where(s.ok,k,0))
+        s.pm={p:(np.array([tr[p.index(q)] for q in (0,1)])+J, [int(sum(((x>>(2-p.index(q)))&1)<<(2-q) for q in range(3))) for x in range(8)]) for p in itertools.permutations(range(3))}
+        s.tri=[]
+        for q,(a,b,c) in enumerate(s.TR):
+            for A_,B_,C_ in itertools.product(range(s.nt),repeat=3):
+                TA,TB,TC=(set(s.TR[x]) for x in (A_,B_,C_))
+                if a in TA and b in TB and c in TC:
+                    ra,rb,rc=TA-{a},TB-{b},TC-{c}
+                    if len(ra&rb)==len(ra&rc)==len(rb&rc)==1 and not ra&rb&rc:
+                        (x,),(y,),(z,)=ra&rb,ra&rc,rb&rc; s.tri.append((q,A_,(a,x,y),B_,(b,x,z),C_,(c,y,z),x,y,z))
+    def perm(s,X,t,order):               # X stored for legs TR[t]; return array for legs 'order' (args = first two legs)
+        p=tuple(s.TR[t].index(o) for o in order); (I,J_),cm=s.pm[p]; Y=X[I,J_][:,:,cm]*s.ok[...,None]; return np.ascontiguousarray(Y)
+    def bare(s,c):
+        X=np.zeros((s.nt,s.K,s.K,8),complex)
+        for t in range(s.nt): X[t,:,:,4]=c*s.A[t,0];X[t,:,:,2]=c*s.A[t,1];X[t,:,:,1]=c*s.A[t,2]
+        return X*s.ok[None,:,:,None]
+    # C(t),G(t) from the sums over frequencies, with the slow tails done by hand
+    def curves(s,S,N):                   # S,N: answer and noise self-energy on the fine frequency grid
+        w=s.n[:,None]; G=1/(-1j*s.W+w-S); C=abs(G)**2*(2*w*s.F[:,None]+N); q=2*w*s.F[:,None]
+        Gt=np.fft.fft(G-1/(-1j*s.W+w),axis=1)/s.P+np.exp(-w*s.t); Gt[:,0]=1
+        Cp=lambda t:s.F[:,None]*(np.exp(-w*t)+np.exp(-w*(s.P-t)))/(1-np.exp(-w*s.P))
+        Ct=np.fft.fft(C-q/(s.W**2+w**2),axis=1).real/s.P+Cp(s.t)
+        return G,C.real,Gt.real,Ct
+    def pair(s,c,Gt,Ct):
+        S=np.zeros((s.m,s.M));N=np.zeros((s.m,s.M));T=np.zeros(s.nt); wt=np.ones(s.M);wt[0]=.5
+        for t,q in enumerate(s.TR):
+            for i in range(3):
+                a,b,g=q[i],q[(i+1)%3],q[(i+2)%3]; Aa,Ab,Ag=s.A[t,[i,(i+1)%3,(i+2)%3]]
+                S[a]+=c*c*Aa*(Ab*Gt[b]*Ct[g]+Ag*Gt[g]*Ct[b]); N[a]+=c*c*Aa*Aa*Ct[b]*Ct[g]; T[t]+=c*Aa*(wt*Gt[a]*Ct[b]*Ct[g])[:s.M//2].sum()*s.dt
+        h=s.M//2; S[:,h:]=0; S=np.fft.ifft(S*wt,axis=1)*s.P; N=np.fft.ifft(N,axis=1).real*s.P   # N(t) is periodic-even through Ct
+        return S,N,T
+    def ringself(s,c,De,G,C):
+        S=np.zeros((s.m,s.M),complex);N=np.zeros((s.m,s.M)); T=np.zeros(s.nt); J,K=s.J,s.K; Gk=G[:,s.ix];Ck=C[:,s.ix]; I=np.arange(K)
+        for t,q in enumerate(s.TR):
+            for i in range(3):
+                a,b,g=q[i],q[(i+1)%3],q[(i+2)%3]; X=s.perm(De[t],t,(a,b,g))[::-1]          # first arg = -w for row w
+                r=I[:,None]-I[None,:]+J; ok=(r>=0)&(r<K); r=np.where(ok,r,0)
+                f=ok*(Ck[b][None]*(Ck[g][r]*0+1)); L=[Ck[b][None],Gk[b][None]]; R=[Ck[g][r],Gk[g][r]]
+                for x in (0,1):
+                    v=sum((ok*L[y]*R[z]*X[:,:,4*x+2*y+z]).sum(1) for y in (0,1) for z in (0,1))*s.dw/2/np.pi*c*s.A[t,i]
+                    if x==0: S[a,s.ix]+=v
+                    else: N[a,s.ix]+=v.real; s.im=max(s.im,abs(v.imag).max())
+            a,b,g=q; r=-I[:,None]-I[None,:]+3*J; ok=(r>=0)&(r<K); r=np.where(ok,r,0)
+            L=[Ck[a][:,None],Gk[a][:,None]];M=[Ck[b][None],Gk[b][None]];R=[Ck[g][r],Gk[g][r]]
+            T[t]=sum((ok*L[x]*M[y]*R[z]*De[t][:,:,4*x+2*y+z]).sum() for x in (0,1) for y in (0,1) for z in (0,1)).real*(s.dw/2/np.pi)**2
+        return S,N,T
+    def vertex(s,Fu,G,C):
+        out=np.zeros_like(Fu); WA=np.empty((s.K,s.K,8),complex);WB=WA.copy(); Gk=np.ascontiguousarray(G[:,s.ix]);Ck=np.ascontiguousarray(C[:,s.ix])
+        for q,A_,oa,B_,ob,C_,oc,x,y,z in s.tri:
+            _L.tri(s.J,s.perm(Fu[A_],A_,oa),s.perm(Fu[B_],B_,ob),s.perm(Fu[C_],C_,oc),Gk[x],Ck[x],Gk[y],Ck[y],Gk[z],Ck[z],s.dw/2/np.pi,out[q],WA,WB)
+        out[...,0]=0; return out
+    def solve(s,c,ring=1,x0=None,tol=1e-7,maxit=80,m=8,verbose=0):
+        nS=s.m*s.M; B=s.bare(c); t0=time.time(); s.im=0
+        De=np.zeros_like(B) if x0 is None or not ring else x0['De'].copy()
+        S=np.zeros((s.m,s.M),complex) if x0 is None else x0['S'].copy(); N=np.zeros((s.m,s.M)) if x0 is None else x0['N'].copy()
+        pk=lambda S,N,De: np.concatenate([S.ravel()[:]/s.M**.5,N.ravel()/s.M**.5]+([De.ravel()/s.K] if ring else []))
+        X=[];R=[]; x=pk(S,N,De); s.T=None
+        for it in range(maxit):
+            S=x[:nS].reshape(s.m,s.M)*s.M**.5; N=x[nS:2*nS].reshape(s.m,s.M).real*s.M**.5
+            if ring: De=x[2*nS:].reshape(B.shape)*s.K
+            s.im=0; G,C,Gt,Ct=s.curves(S,N); S1,N1,T=s.pair(c,Gt,Ct)
+            if ring:
+                a,b,Tr=s.ringself(c,De,G,C); S1=S1+a;N1=N1+b; D1=s.vertex(B+(De if ring==1 else 0),G,C)
+            else: D1=De;Tr=0*T
+            r=pk(S1,N1,D1)-x; e=np.linalg.norm(r)/np.linalg.norm(x+r)
+            if verbose: print(it,'%.2e'%e,Ct[:,0].round(5),flush=True)
+            if not np.isfinite(e) or e>1e3: break
+            if e<tol: break
+            X.append(x);R.append(r); X=X[-m:];R=R[-m:]
+            if len(X)>1:
+                dR=np.array([R[-1]-q for q in R[:-1]]); dX=np.array([X[-1]-q for q in X[:-1]]); H=(dR.conj()@dR.T).real
+                al=np.linalg.solve(H+1e-12*np.trace(H)*np.eye(len(H)),(dR.conj()@r).real); x=x+r-al@(dX+dR)
+            else: x=x+.7*r
+        E=Ct[:,0]; TT=T+Tr; bal=s.n*(E-s.F)
+        for t,q in enumerate(s.TR):
+            for i in range(3): bal[q[i]]-=c*s.A[t,i]*TT[t]
+        return dict(E=E,T=TT,h=float((s.n*(E-s.F))[s.F<s.F.max()].sum()),ok=bool(e<tol*30),err=float(e),it=it,bal=float(abs(bal).max()),Cmin=float((C/C.max(1)[:,None]).min()),im=s.im,S=S,N=N,De=De,Gt=Gt,Ct=Ct,sec=time.time()-t0,Tr=Tr)

@@ -1,0 +1,58 @@
+"""One trio: own full-vertex solve (super-matrix form, own sign convention: every argument is that of the field at its leg), against the author's program and a random run. Then weak-coupling slopes."""
+import sys; sys.path.insert(0,'../a'); from own import *; import time
+from ring import Net
+from follow import follow
+TR=[(0,1,2)]; A=np.array([[-1.3,.5,.8]]); n=np.array([.9,1.2,1.]); F=np.array([1.,.1,.1])
+def ownfull(c,Om,P,x0=None,tol=1e-7):
+    dw=2*np.pi/P; J=int(round(Om/dw)); K=2*J+1; w=np.arange(-J,J+1)*dw; M=2**15; W=np.fft.fftfreq(M,1/M)*dw; ix=np.arange(-J,J+1)%M; tt=np.arange(M)*P/M
+    I=np.arange(K)-J; i0,i1=np.meshgrid(I,I,indexing='ij'); ok=abs(i0+i1)<=J
+    bare=np.zeros((K,K,2,2,2),complex)          # Γ[w0,w1][x,y,z], legs 0,1,2; type 1 = answer field
+    bare[:,:,1,0,0]=c*A[0,0];bare[:,:,0,1,0]=c*A[0,1];bare[:,:,0,0,1]=c*A[0,2]; bare*=ok[...,None,None,None]
+    De=np.zeros_like(bare) if x0 is None else x0[2]; S=np.zeros((3,M),complex) if x0 is None else x0[0]; N=np.zeros((3,M)) if x0 is None else x0[1]
+    xs=[];rs=[]
+    for it in range(80):
+        G=1/(-1j*W+n[:,None]-S); C=(abs(G)**2*(2*n*F)[:,None]+abs(G)**2*N)
+        # time curves for the bare part
+        g0=1/(-1j*W+n[:,None]); Gt=np.exp(-np.outer(n,tt))+np.fft.fft(G-g0,axis=1).real/P; Gt[:,0]=1
+        cy=lambda t:F[:,None]*(np.exp(-np.outer(n,t))+np.exp(-np.outer(n,P-t)))/(1-np.exp(-n*P))[:,None]
+        Ct=cy(tt)+np.fft.fft(C-abs(g0)**2*(2*n*F)[:,None],axis=1).real/P
+        S1=np.empty((3,M),complex);N1=np.empty((3,M)); wt=np.ones(M);wt[0]=.5;wt[M//2:]=0
+        for a in range(3):
+            b,d=(a+1)%3,(a+2)%3; Aa,Ab,Ad=A[0,[a,b,d]]
+            S1[a]=np.fft.ifft(wt*c*c*Aa*(Ab*Gt[b]*Ct[d]+Ad*Gt[d]*Ct[b]))*P; N1[a]=np.fft.ifft(c*c*Aa*Aa*Ct[b]*Ct[d]).real*P
+        D=np.zeros((3,K,2,2),complex); D[:,:,0,0]=C[:,ix];D[:,:,0,1]=G[:,ix];D[:,:,1,0]=G[:,ix].conj()   # <phi_x(q) phi_y(-q)>
+        # self energy, correction part: S(w)= cA int D_b[u,y](v) D_d[u,z](w-v) dG(a:w, b:-v, d:v-w)
+        for a in range(3):
+            b,d=(a+1)%3,(a+2)%3
+            for i in range(K):
+                wi=i-J; v=np.arange(max(-J,wi-J),min(J,wi+J)+1); ar={a:np.full(len(v),wi),b:-v,d:v-wi}
+                g=De[ar[0]+J,ar[1]+J]; g=np.moveaxis(g,[1+a,1+b,1+d],[1,2,3])
+                q=np.einsum('qy,qz,qxyz->x',D[b,v+J][:,0,:],D[d,wi-v+J][:,0,:],g)*dw/2/np.pi*c*A[0,a]
+                S1[a,ix[i]]+=q[0]; N1[a,ix[i]]+=q[1].real
+        Fu=bare+De; new=np.zeros_like(De)
+        for i in range(K):
+            for j in range(K):
+                w0,w1=i-J,j-J; w2=-w0-w1
+                if abs(w2)>J: continue
+                q=I; q2=-w0-q; q0=w2-q; k=(abs(q2)<=J)&(abs(q0)<=J); q=q[k];q2=q2[k];q0=q0[k]
+                g0_=Fu[w0+J,q+J]                 # legs 0(ext w0),1(q),2(q2)
+                g1_=Fu[q0+J,w1+J]                # legs 0(q0),1(ext),2(-q2)
+                g2_=Fu[-q0+J,-q+J]               # legs 0(-q0),1(-q),2(ext)
+                L=np.einsum('qxab,qac->qxcb',g0_,D[1,q+J]); L=np.einsum('qxcb,qbe->qxce',L,D[2,q2+J])
+                R=np.einsum('qdye,qdf->qfye',g1_,D[0,q0+J]); R=np.einsum('qfye,qfcz->qycez',R,g2_)
+                new[i,j]=np.einsum('qxce,qycez->xyz',L,R)*dw/2/np.pi
+        new[...,0,0,0]=0
+        x=np.concatenate([S.ravel()/M**.5,N.ravel()/M**.5,De.ravel()/K]); d=np.concatenate([S1.ravel()/M**.5,N1.ravel()/M**.5,new.ravel()/K])-x; e=np.linalg.norm(d)/np.linalg.norm(x+d)
+        if e<tol: break
+        xs.append(x);rs.append(d);xs=xs[-6:];rs=rs[-6:]
+        if len(xs)>1:
+            dR=np.diff(rs,axis=0).T;dX=np.diff(xs,axis=0).T; q=np.linalg.lstsq(np.vstack([dR.real,dR.imag]),np.concatenate([d.real,d.imag]),rcond=1e-10)[0]; x=x+d-(dX+dR)@q
+        else: x=x+d
+        S=x[:3*M].reshape(3,M)*M**.5;N=x[3*M:6*M].reshape(3,M).real*M**.5;De=x[6*M:].reshape(De.shape)*K
+    return Ct[:,0],e,it,(S,N,De)
+if __name__=='__main__':
+    for c in (.75,1.5):
+        m=mc(TR,A,n,F,c,.02,3e6,100,5); t=time.time()
+        E,e,it,x=ownfull(c,6.,20.); t1=time.time()-t
+        r,xx=follow(Net(TR,A,n,F,Om=6.),c,1); r2,xx2=follow(Net(TR,A,n,F,Om=20.),c,1); p=Net(TR,A,n,F).solve(c,0)
+        print('c',c,'own full E',E.round(6),'resid %.0e it %d %.0fs'%(e,it,t1),'author same grid',r['E'].round(6),xx,'\n   h: own %.6f author %.6f | range 20 %.6f pair %.6f true %.6f(%.6f)'%(h(E,n,F),r['h'],r2['h'],p['h'],m['h'],m['se']),'Trues E',m['E'].round(5),flush=True)

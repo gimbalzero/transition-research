@@ -1,0 +1,22 @@
+// One-loop triangle on a frequency grid. Index i -> (i-J)*dw, K=2J+1. Vertex X[(i1*K+i2)*8 + 4x+2y+z], third arg = -(w1+w2). x=0:u,1:answer field
+#include <complex.h>
+#include <string.h>
+typedef double complex Z;
+// D(l)[y][x](q): [0][0]=C,[0][1]=G(q),[1][0]=conj G(q),[1][1]=0
+static inline void ln(const Z*G,const double*C,int i,Z d[2][2]){d[0][0]=C[i];d[0][1]=G[i];d[1][0]=conj(G[i]);d[1][1]=0;}
+// GA(ext w1; far end at B q ; far end at C) ; GB(ext w2; at A -q; at C) ; GC(ext w3; at A; at B). out += pref*tri(ext1,ext2)
+void tri(int J,const Z*GA,const Z*GB,const Z*GC,const Z*gab,const double*cab,const Z*gac,const double*cac,const Z*gbc,const double*cbc,double pref,Z*out,Z*WA,Z*WB){
+ int K=2*J+1; memset(WA,0,sizeof(Z)*8*K*K); memset(WB,0,sizeof(Z)*8*K*K);
+ for(int i=0;i<K;i++)for(int v=0;v<K;v++){ int a=i-J,q=v-J,r=-a-q; if(r<-J||r>J)continue; // vertex A: args a,q,r. dress both inner legs
+   Z L[2][2],M[2][2]; ln(gab,cab,v,L); ln(gac,cac,r+J,M); const Z*g=GA+8*(i*K+v); Z*w=WA+8*(i*K+v);
+   for(int x=0;x<2;x++)for(int P=0;P<2;P++)for(int Q=0;Q<2;Q++){Z s=0;for(int p=0;p<2;p++)for(int u=0;u<2;u++)s+=g[4*x+2*p+u]*L[P][p]*M[Q][u];w[4*x+2*P+Q]=s;} }
+ for(int i=0;i<K;i++)for(int v=0;v<K;v++){ int b=i-J,q=v-J,r=q-b; if(r<-J||r>J)continue; // vertex B: args b,-q,r=q-b ; dress leg to C
+   Z M[2][2]; ln(gbc,cbc,r+J,M); const Z*g=GB+8*(i*K+(J-q)); Z*w=WB+8*(i*K+v);
+   for(int y=0;y<2;y++)for(int P=0;P<2;P++)for(int R=0;R<2;R++)w[4*y+2*P+R]=g[4*y+2*P]*M[R][0]+g[4*y+2*P+1]*M[R][1]; }
+ for(int i=0;i<K;i++)for(int j=0;j<K;j++){ int a=i-J,b=j-J,e=-a-b; if(e<-J||e>J)continue; Z s[8]={0}; 
+   int lo=-J,hi=J; if(-J-a>lo)lo=-J-a; if(J-a<hi)hi=J-a; if(b-J>lo)lo=b-J; if(b+J<hi)hi=b+J;
+   for(int q=lo;q<=hi;q++){ const Z*A=WA+8*(i*K+q+J),*B=WB+8*(j*K+q+J),*C=GC+8*((e+J)*K+(a+q+J)); // args e, a+q, b-q
+     for(int x=0;x<2;x++)for(int y=0;y<2;y++){ Z m[2][2]; for(int Q=0;Q<2;Q++)for(int R=0;R<2;R++)m[Q][R]=A[4*x+Q]*B[4*y+R]+A[4*x+2+Q]*B[4*y+2+R];
+       for(int z=0;z<2;z++)s[4*x+2*y+z]+=m[0][0]*C[4*z]+m[0][1]*C[4*z+1]+m[1][0]*C[4*z+2]+m[1][1]*C[4*z+3]; } }
+   for(int k=0;k<8;k++)out[8*(i*K+j)+k]+=pref*s[k]; }
+}

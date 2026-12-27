@@ -1,0 +1,11 @@
+import json,numpy as np
+B={(d['N'],d['seed']):d for d in map(json.loads,open('b/outB.jsonl')) if d['s']==.5}; F={}
+for l in open('b/outF.jsonl'):
+    d=json.loads(l)
+    if d['tag']=='full' and (len(d['Oms'])>len(F.get((d['N'],d['seed']),{'Oms':[]})['Oms'])): F[d['N'],d['seed']]=d
+win=los=n=miss=0; print(' N seed finest | e pair | e full | ring part true (geo - scrambled mean) | lnE rms pair, full | range move | balance/h | lowest C/peak | sec')
+for k,d in sorted(F.items()):
+    b=B[k]; ht=b['runs'][0]['h']; R=list(d['r'].items()); a,z=R[-2][1],R[-1][1]; mv=abs(np.log(z['h']/a['h'])); bad=(not d['ok']) or mv>.03 or z['bal']>.01*ht; ep=b['runs'][0]['e']; ef=float(np.log(z['h']/ht)); Et=np.array(b['runs'][0]['E'])
+    n+=1; miss+=bad; good=not bad and abs(ef)<=abs(ep)/2; none=abs(ef)<.004 and abs(ep)<.004; win+=good and not none
+    print('%2d %d %s | %+.4f | %+.4f | %+.4f | %.4f %.4f | %.4f | %.0e | %.0e | %.0f'%(*k,R[-1][0],ep,ef,ep-np.mean([x['e'] for x in b['runs'][1:]]),b['runs'][0]['eE'],np.sqrt((np.log(np.array(z['E'])/Et)**2).mean()),mv,z['bal']/ht,z['Cmin'],d['sec']),'MISS' if bad else 'halved' if good else 'no')
+print('nets',n,'halved',win,'misses',miss)

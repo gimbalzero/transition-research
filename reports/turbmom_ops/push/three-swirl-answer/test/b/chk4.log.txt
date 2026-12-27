@@ -1,0 +1,3 @@
+12 1 mine 2.79535 author 2.79518
+8 1 mine 1.32515 author 1.32509
+12 5 mine 3.20298 author 3.20280

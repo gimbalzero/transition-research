@@ -1,0 +1,23 @@
+"""The 40 nets, both twins. usage: runA.py part(0|1). One line per solve in outA_<part>.jsonl; finished solves are skipped on restart."""
+import sys,json,os,gzip,time
+from follow import *; from net import *
+P=int(sys.argv[1]); fn='outA_%d.jsonl'%P; done=set()
+if os.path.exists(fn): done={(d['net'],d['tw']) for d in map(json.loads,open(fn))}
+S={d['net']:(d['c'],d['t0']) for d in map(json.loads,gzip.open('../src/forty_arc.jsonl.gz','rt'))}
+def rec(r): return dict(h=r['h'],E=r['E'].tolist(),err=r['err'],bal=r['bal'],Cmin=r['Cmin'],it=r['it'])
+for sd in range(1,41):
+    if sd%2!=P: continue
+    A,n,F=net(sd); c,t0=S[sd]
+    for tw,X in (('p',A),('m',flip(A,t0))):
+        if (sd,tw) in done: continue
+        t=time.time(); o=dict(net=sd,tw=tw,c=c)
+        p=Net(TR,X,n,F,Om=10.).solve(c,0,tol=1e-9); o['pair']=rec(p)
+        for tr,(f,st) in enumerate(((2,1.42),(4,1.19))):
+            N=Net(TR,X,n,F,Om=10.); r,x=follow(N,c,1,c0=c/f,step=st); o['reach%d'%tr]=x/c; ok=x>=c*(1-1e-9)
+            if ok:
+                o['r10']=rec(r)
+                for Om in (20.,40.):
+                    N2=Net(TR,X,n,F,Om=Om); r=N2.solve(c,1,x0=embed(r,N.J,N2.J),maxit=30,m=5,tol=2e-5); N=N2; o['r%.0f'%Om]=rec(r)
+                    if not r['err']<2e-4: ok=False; break
+            if ok: break
+        o['ok']=bool(ok); o['sec']=time.time()-t; open(fn,'a').write(json.dumps(o)+'\n')

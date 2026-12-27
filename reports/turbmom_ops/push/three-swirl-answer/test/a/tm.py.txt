@@ -1,0 +1,5 @@
+from follow import *; from net import *
+A,n,F=net(7001); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+for Om in (10.,20.,40.):
+    N=Net(TR,A,n,F,Om=Om); B=N.bare(1.); G=np.ones((6,N.M),complex); t=time.time(); N.vertex(B,G,G.real); print(Om,N.K,time.time()-t)
+t=time.time(); r,x=follow(Net(TR,A,n,F,Om=10.),2*c0,1,step=1.42); print(x/c0,r['h'],time.time()-t)
