@@ -1,5 +1,5 @@
 """Many draws of the exact answer, v and -v, saved every 20 pairs; a finished block is never run again (resume = same numbers, each pair has its own seed).
-python run_exact.py NAME kx ky kz n2max S T N steps pairs seed [held=1 fixed=0 procs=4 M=16 full=0]   -> $OUT/NAME/bNNN.npz : path, fixed (pairs, sign, ages, 3, 3)"""
+python run_exact.py NAME kx ky kz n2max S T N steps pairs seed [held=1 fixed=0 procs=4 M=16 full=0 e=(own strength of the wave)]   -> $OUT/NAME/bNNN.npz : path, fixed (pairs, sign, ages, 3, 3)"""
 import sys,os,time; from exact import *; from multiprocessing import Pool
 OUT=os.environ.get("OUT",HERE+"/draws"); NREC=int(os.environ.get('NREC',16))                                                    # 'a finished block' keeps numbers in single precision
 FINER={}; HELD=[True]; FULL=[0]   # full=1 (C2): v by its own full equations, every draw held at its own start energy; the force doesn't feel the nudge
@@ -14,11 +14,12 @@ def pair(i):
             if f not in FINER: FINER[f]=Setup(s.n0,W,s.A,s.nu,s.T,s.nst*f,NREC,s.N,HELD[0],M=s.M)
             n=FINER[f].draw(x*a,a0=sh[j],**kw(FINER[f])); ok=np.isfinite(n[0]).all() and np.isfinite(o[0]).all() and abs(n[0]-o[0]).max()<.01; o=n
             if ok: break
+        else: again+=100*(f>1)          # never two steps that agree within .01: counted by verdict2.py as a missed check
         r.append(o)
     return np.array([x[0] for x in r]),np.array([x[1] for x in r]),np.array([x[2] for x in r]),np.einsum('qtij,qj->tqi',s.Y[:,::2*s.ev],a),again
 if __name__=="__main__":
     nm=sys.argv[1]; k=tuple(int(x) for x in sys.argv[2:5]); n2=int(sys.argv[5]); S,T=map(float,sys.argv[6:8]); N,nst,np_,seed=map(int,sys.argv[8:12]); o=dict(x.split('=') for x in sys.argv[12:]); held=int(o.get('held',1)); fx=int(o.get('fixed',0)); pr=int(o.get('procs',4)); M=int(o.get('M',16)); FULL[0]=int(o.get('full',0))
-    W=waves(n2); e=strength(k,W); d=f"{OUT}/{nm}"; os.makedirs(d,exist_ok=True); print("#",nm,"k",k,"pairs of waves",len(W)//2,"e %.6f"%e,"S",S,"T",T,"net",N,"steps",nst,"pairs",np_,"seed",seed,"held",held,"fixed size",fx,"labels",M,"full equations for v",FULL[0],flush=True)
+    W=waves(n2); e=float(o['e']) if 'e' in o else strength(k,W); d=f"{OUT}/{nm}"; os.makedirs(d,exist_ok=True); print("#",nm,"k",k,"pairs of waves",len(W)//2,"e %.6f"%e,"S",S,"T",T,"net",N,"steps",nst,"pairs",np_,"seed",seed,"held",held,"fixed size",fx,"labels",M,"full equations for v",FULL[0],flush=True)
     with Pool(pr,init,(k,n2,S,T,N,nst,held,e,fx,seed,M)) as p:
         for b in range(0,np_,20):
             f=f"{d}/b{b//20:03d}.npz"
