@@ -10,6 +10,9 @@ What the miss is: the lengths agree with the theory within 0.1% (0.9991 +- 0.000
 So it is mainly a lack of precision; the difference sits just clear of zero, so a small bias isn't excluded either. In turbulence the length depends far more on f (section 3), so this flow asks more of the reading than the runs would. That is a remark after the fact, by the plan's author; it doesn't change the result.
 A new gate would be a new plan, by somebody else, with a judge who is told of this miss. The twin test and the scatter trial were stopped or never started; the open places below stay open.
 
+**Price of a later gate** (27 December; asked for by the coordinator, for whoever picks it up). Half widths with 12 draws: 0.10 (s), 0.20 (T), 0.17 (difference) in ln f. To fit inside the lines with a centre a little off zero they should be about 0.07: some 70 draws for the difference, 100 for T, if errors fall with the root of the number.
+Measured: about 100 s of processor time a draw and 10 minutes for the theory. So about 2 to 3 hours on one core for each of the two flows, under 2 hours for both on four. More draws cure scatter only: a true small bias in the reading would stay and would miss again.
+
 *The plan as it was before the gate:*
 
 **Why:** class S of the plan has its trios at waves 16 to 23.5 and class E at 5 to 12.7. They differ in wave size as well as in partner, so D_S says nothing on partners (judge, `push_memory_measured_amendment_gate.md`, finding 2).
