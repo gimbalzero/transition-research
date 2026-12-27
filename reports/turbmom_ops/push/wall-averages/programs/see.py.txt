@@ -1,0 +1,29 @@
+"""Which reading sees the memory?  Closures only.  Distances from the full form (and from linear + h), over the full form's size.
+Y: change of averages by partners. Ye: the same, every wave weighed alike. X: exchange at that moment. uv: carried momentum over height (sum over waves).
+K: the part of Y at T that trios born before T/2 still make = continued minus restarted at T/2 as Gaussian strangers with the same averages."""
+import tiny,numpy as np,sys,time
+from scipy.linalg import expm
+ct=np.conj;Um,J,N,E0,T,W=float(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),int(sys.argv[6]);sel=sys.argv[7].split(',')
+ax,az=(1.,1.7) if W==1 else (.6,1.)
+net=tiny.net33(N,2*N+8,.05,Um,T/J,J,ax,az,W);R0=tiny.start(net,E0);O={}
+if len(sys.argv)>8:      # start II: streaky, wall-normal motion a third as strong
+    dg=np.diag([.33 if i%2==0 else 1. for i in range(net.n)]);R0={k:dg@R0[k]@dg for k in R0};z=E0/sum(2*np.trace(R0[k]).real for k in R0);R0={k:z*R0[k] for k in R0}
+    E0=E0
+F={'full':('full',True,()),'-S':('full',True,'S'),'-Z':('full',True,'Z'),'-SZ':('full',True,'SZ'),'-D':('full',True,'D'),'-F':('full',True,'F'),'-DF':('full',True,'DF'),'linh':('linh',True,()),'1c':('1c',True,()),'off':('off',True,()),'off0':('off',False,()),'fixed':('fixed',False,())}
+for a in sel:
+    t0=time.time();form,c,d=F[a];o=tiny.solve(net,R0,form,docap=c,drop=d);h=J//2
+    if o['broken']: print(a,'broken');continue
+    q={k:o['R'][k][J]-expm(net.L[k]*T)@R0[k]@ct(expm(net.L[k]*T)).T for k in R0};K=None
+    if a!='off0' and '-' not in a:
+        r=tiny.solve(net,{k:o['R'][k][h] for k in R0},form,docap=c,drop=d,steps=h);K={k:o['R'][k][J]-r['R'][k][h] for k in R0}
+    O[a]=dict(Y=q,X={k:o['X'][k][J]+ct(o['X'][k][J]).T for k in R0},K=K,C={k:o['G'][k][J,0]@R0[k] for k in R0},R={k:o['R'][k][J] for k in R0},t=time.time()-t0,neg=o['neg']/E0)
+nm=lambda y:np.sqrt(sum((abs(y[k])**2).sum() for k in y));df=lambda a,b:{k:a[k]-b[k] for k in a}
+uv=lambda y:sum(np.einsum('yc,cd,yd->y',net.f[k][0],y[k],ct(net.f[k][1])).real for k in y);un=lambda p:np.sqrt((net.w*p*p).sum())
+print(f"== U {Um} E0 {E0} T {T} ages {J} modes {N} net {W}: size of K over Y %.2f, energy left %.2f"%(nm(O[sel[0]]['K'])/nm(O[sel[0]]['Y']),sum(np.trace(O[sel[0]]['R'][k]).real for k in R0)/sum(np.trace(R0[k]).real for k in R0)))
+for ref in ('full','linh'):
+    if ref not in O: continue
+    f=O[ref]
+    for a in O:
+        if a==ref: continue
+        o=O[a];ye=np.sqrt(np.mean([(np.linalg.norm(o['Y'][k]-f['Y'][k])/np.linalg.norm(f['Y'][k]))**2 for k in R0]))
+        print(f"  {a:5s} to {ref}: Y {nm(df(o['Y'],f['Y']))/nm(f['Y']):.3f} Ye {ye:.3f} X {nm(df(o['X'],f['X']))/nm(f['X']):.3f} uv {un(uv(o['Y'])-uv(f['Y']))/un(uv(f['Y'])):.3f} of all carried {un(uv(o['R'])-uv(f['R']))/un(uv(f['R'])):.3f} K {nm(df(o['K'],f['K']))/nm(f['K']) if o['K'] and f['K'] else np.nan:.3f} two-time {nm(df(o['C'],f['C']))/nm(f['C']):.3f}  ({o['t']:.0f} s, lowest {o['neg']:.0e})")

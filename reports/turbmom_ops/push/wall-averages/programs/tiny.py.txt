@@ -1,0 +1,236 @@
+"""Tiny net between walls: closures only (and exact draws to short age).  U given and held. Trio by trio, plane averages shared in time order (one2.py, mode c)."""
+import numpy as np, sys, time
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm, sqrtm
+ct=np.conj
+class Net:
+    def __init__(s,waves,N,M,nu,Ufun,dt,J):
+        s.N=N;s.n=2*N;s.M=M;s.nu=nu;s.dt=dt;s.J=J
+        y,w=Lg.leggauss(M);s.y=y;s.w=w;V=Lg.legvander(y,M-1);dV=np.stack([Lg.legval(y,Lg.legder(np.eye(M)[i])) for i in range(M)],1)
+        s.D=dV@np.linalg.inv(V);s.U=Ufun(y);s.U1=s.D@s.U;s.U2=s.D@s.U1
+        s.ids=list(waves);s.k=dict(waves)               # id (a,b)->(kx,kz); all signs
+        s.half=[i for i in s.ids if i>(0,0)]
+        s.f={};s.G1={};s.G2={};s.L={};s.H1={};s.H2={};s.Lf={}
+        for i in s.half:
+            s.setw(i)
+            j=(-i[0],-i[1])
+            for d in (s.f,s.G1,s.G2,s.L,s.H1,s.H2): d[j]=ct(d[i])
+        s.JF={i:np.stack([s.adv(s.f[i],s.k[i],d*dt) for d in range(J+1)]) for i in s.ids}
+        s.tri={}
+        for k in s.half:
+            s.tri[k]=[(q,(k[0]+q[0],k[1]+q[1])) for q in s.ids if (k[0]+q[0],k[1]+q[1]) in s.k]
+        s.Nm={}
+        for k in s.half:
+            for q,m in s.tri[k]:
+                fld=s.pairf(q,k); c=s.pr(m,fld); s.Nm[(m,q,k)]=c
+                rest=fld-np.tensordot(s.f[m],c,(2,0)); s.Nm[('h',m,q,k)]=s.gr(rest,s.k[m])       # (i,a,y,c,b)
+        for k in s.half:           # exchange: N_k(p,q), k=p+q; N_p(k,-q); N_q(k,-p)
+            for p in s.ids:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in s.k:
+                    s.Nm[('x',k,p,q)]=s.pr(k,s.pairf(p,q))
+                    s.Nm[('y',k,p,q)]=s.pr(p,s.pairf(k,(-q[0],-q[1])))
+    def gr(s,f,k):
+        return np.stack([1j*k[0]*f,np.tensordot(s.D,f,(1,1)).swapaxes(0,1),1j*k[1]*f])     # (i,a,y,...)
+    def pairf(s,p,q): return np.einsum('iyc,iayb->aycb',s.f[p],s.G1[q])+np.einsum('iyb,iayc->aycb',s.f[q],s.G1[p])
+    def pr(s,i,g): return np.tensordot(ct(s.f[i])*s.w[None,:,None],g,((0,1),(0,1)))
+    def setw(s,i):
+        kx,kz=s.k[i];k2=kx*kx+kz*kz;N=s.N;y=s.y;D=s.D;F=[]
+        for n in range(N):
+            p=Lg.legval(y,np.eye(n+1)[n]);v=(1-y**2)**2*p;dv=D@v
+            F.append(np.stack([1j*kx*dv/k2,v+0j,1j*kz*dv/k2]));e=(1-y**2)*p;F.append(np.stack([-1j*kz*e,0j*e,1j*kx*e])/np.sqrt(k2))
+        F=np.array(F).reshape(2*N,-1);W=np.tile(s.w,3);Q,_=np.linalg.qr((F*np.sqrt(W)).T);f=(Q.T/np.sqrt(W)).reshape(2*N,3,s.M).transpose(1,2,0);s.f[i]=f
+        g=-1j*kx*s.U[None,:,None]*f+s.nu*(np.einsum('yz,azc->ayc',D@D,f)-k2*f);g[0]-=s.U1[:,None]*f[1]
+        L=s.pr(i,g);s.L[i]=L;h=np.tensordot(f,L,(2,0))+1j*kx*s.U[None,:,None]*f
+        s.G1[i]=s.gr(f,(kx,kz));s.H1[i]=s.gr(h,(kx,kz))
+        dd=lambda G:np.stack([1j*kx*G,np.einsum('yz,iazc->iayc',D,G),1j*kz*G])
+        s.G2[i]=dd(s.G1[i]);s.H2[i]=dd(s.H1[i])
+    def adv(s,a,k,t):      # a (3,M,...) carried by U for time t
+        sh=(s.M,)+(1,)*(a.ndim-2);ph=np.exp(-1j*k[0]*s.U*t).reshape(sh);o=a*ph;o[0]=o[0]+t*s.U1.reshape(sh)*o[1];return o
+def cap(E,R,it=150):
+    """M G: returns A K with |K|<=1 nearest to B, as a map on B. E=B B^H, R=A A^H. (n,n)."""
+    ev,V=np.linalg.eigh(R);A=V*np.sqrt(np.maximum(ev,0));
+    B=E
+    s2=ev.max()+1e-300
+    x=np.linalg.pinv(A,rcond=1e-7)@B
+    if np.linalg.norm(x,2)<=1: return B,False
+    def pj(X):
+        u,sg,v=np.linalg.svd(X,full_matrices=False);return (u*np.minimum(sg,1))@v
+    K=pj(x);Z=K;t=1.
+    # accelerated steps on |A K - B|^2
+    for _ in range(it):
+        Kn=pj(Z-ct(A).T@(A@Z-B)/s2);tn=(1+np.sqrt(1+4*t*t))/2;Z=Kn+(t-1)/tn*(Kn-K)
+        done=np.linalg.norm(Kn-K)<1e-7;K=Kn;t=tn
+        if done: break
+    return A@K,True
+def solve(net,R0,form,docap=True,steps=None,Gext=None,drop=(),quiet=True,rounds=2):
+    """form: 'full','1c','linh','off','fixed'.  drop: letters among S Z D F. Gext: linear answers and given C (kernel check)."""
+    J=net.J if steps is None else steps;dt=net.dt;n=net.n;H=(J+1)*n;half=net.half;I=np.eye(n)
+    neg=lambda i:(-i[0],-i[1])
+    E={k:expm(net.L[k]*dt) for k in half}
+    R={k:np.zeros((J+1,n,n),complex) for k in half};G={k:np.zeros((J+1,J+1,n,n),complex) for k in half}
+    C={k:np.zeros((H,H),complex) for k in half}
+    X={k:np.zeros((J+1,n,n),complex) for k in half};NLs={k:np.zeros((J+1,n,n),complex) for k in half}
+    path=form=='full';st={};capped=0
+    U=net.U;U1=net.U1;U2=net.U2;f=net.f;G1=net.G1;G2=net.G2;H1=net.H1;H2=net.H2;M=net.M
+    get=lambda D_,i,*a:D_[i][a] if i in D_ else ct(D_[neg(i)][a])
+    getC=lambda i:C[i] if i in C else ct(C[neg(i)])
+    def fillC(t):
+        for k in half:
+            for r in range(t+1):
+                c=R[k][t] if r==t else G[k][t,r]@R[k][r]
+                C[k][t*n:(t+1)*n,r*n:(r+1)*n]=c;C[k][r*n:(r+1)*n,t*n:(t+1)*n]=ct(c).T
+    def exch(t):
+        for k in half:
+            tot=np.zeros((n,n),complex)
+            for p in net.ids:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q not in net.k: continue
+                Nk=net.Nm[('x',k,p,q)];Np=net.Nm[('y',k,p,q)];acc=np.zeros((n,n,n),complex)
+                Cp=getC(p);Cq=getC(q);Ck=getC(k)
+                for r in range(t+1):
+                    w=dt*(0.5 if r in(0,t) else 1.)*(t>0)
+                    if w==0: continue
+                    b=slice(r*n,(r+1)*n);a=slice(t*n,(t+1)*n);cp=Cp[a,b];cq=Cq[a,b];ck=Ck[a,b]
+                    gk=get(G,k,t,r);gp=get(G,p,t,r)
+                    # leg k: -conj(G_k N_k(p,q)) C_p C_q
+                    z=np.tensordot(ct(gk),ct(Nk),(1,0));z=np.tensordot(z,cp,(1,1));z=np.tensordot(z,cq,(1,1))   # (a_k,a_p,a_q)
+                    acc-=w*z
+                    # leg p (leg q the same by exchange of p and q in the sum): u_p=-G_p N_p(k,-q) u_k u_-q
+                    z=np.tensordot(gp,Np,(1,0))                                    # (a_p,c_k,c_-q)
+                    z=np.tensordot(z,ct(ck),(1,1));z=np.tensordot(z,cq,(1,1))     # (a_p,a_k,a_q)
+                    acc-=2*w*z.transpose(1,0,2)
+                tot-=.5*np.tensordot(Nk,acc,((1,2),(1,2)))
+            X[k][t]=tot
+    def mem(t,store):
+        if form=='off': return
+        for k in half: NLs[k][:]=0
+        a=slice(t*n,(t+1)*n)
+        for s in range(t):
+            wr=np.zeros(J+1);wr[s:t+1]=dt;wr[s]*=.5;wr[t]*=.5;rs=slice(s*n,(t+1)*n);nr=t+1-s
+            loc={}
+            if form!='fixed':
+              for q in net.ids:
+                ETA=np.concatenate([wr[r]*net.JF[q][t-r] for r in range(s,t+1)],2)       # (3,M,h)
+                Cq=getC(q)
+                EC=np.tensordot(ct(ETA),Cq[rs,rs],(2,1))                                   # <eta_-q(t) u_q(h')>
+                ECn=EC[:,:,-n:]
+                loc[q]=[ETA,EC,ECn,None,None]
+                if form=='1c':
+                    cc=np.concatenate([(get(G,q,t,r) if r<t else I)@get(R,q,t) for r in range(s,t+1)],1)
+                    loc[q][2]=np.tensordot(ct(ETA),cc,(2,1))
+                if path:
+                    eu=np.einsum('iyc,jyc->ijy',ECn,f[q]);old=st.get(('T',q,s))
+                    T=.5*dt*eu if t>s else 0*eu
+                    if old is not None: T=T+old[0]
+                    dsrc=np.einsum('iyc,iayc->ay',ECn,G1[q]);dsrc[0]+=U2*T[1,1];d=.5*dt*dsrc
+                    if old is not None: d=d+old[1]
+                    loc[q][3]=T;loc[q][4]=d
+                    if store:
+                        T2=T+.5*dt*eu;T2=T2.copy();T2[0]+=dt*U1*T2[1];T2[:,0]+=dt*U1*T2[:,1]
+                        st[('T',q,s)]=(T2,net.adv(d+.5*dt*dsrc,(0,0),dt))
+            for k in half:
+                g=G[k][t,s];gy=np.tensordot(f[k],g,(2,0));out=np.zeros((n,n),complex);kx=net.k[k][0]
+                if form=='fixed':
+                    for q,m in net.tri[k]:
+                        Cq=getC(q);Nr=net.Nm[('x',k,neg(q),m)]             # P[u_-q, u_m]
+                        for r in range(s,t+1):
+                            c=Cq[r*n:(r+1)*n,a]                              # <u_q(r) conj u_q(t)>
+                            v=np.tensordot(net.Nm[(m,q,k)],G[k][r,s],(2,0)); # (m,c,b)
+                            gm=get(G,m,t,r) if r<t else I
+                            v=np.tensordot(gm,v,(1,0));v=np.tensordot(c,v,(0,1)) # (c_-q,m,b)
+                            out+=wr[r]*np.tensordot(Nr,v,((1,2),(0,1)))
+                    NLs[k][s]=out;continue
+                fld=np.zeros((3,M,n),complex)                                  # goes straight into P
+                Xs=np.zeros((3,M,n),complex);Xh=np.zeros((3,M,n),complex)
+                if path:
+                    old=st.get(('e',k,s));ep=.5*dt*gy
+                    if old is not None: ep=ep+old
+                    if store: st[('e',k,s)]=net.adv(ep+.5*dt*gy,net.k[k],dt)
+                    gg=np.tensordot(G1[k],g,(3,0))
+                for q,m in net.tri[k]:
+                    ETA,EC,ECn,T,d=loc[q]
+                    # h
+                    hp=np.tensordot(net.Nm[('h',m,q,k)],g,(4,0))             # (i,a,y,c,b)
+                    fld+=np.einsum('iyc,iaycb->ayb',ECn,hp)
+                    if not path: continue
+                    V=np.stack([-wr[r]*np.tensordot(get(G,m,t,r) if r<t else I,np.tensordot(net.Nm[(m,q,k)],G[k][r,s],(2,0)),(1,0)) for r in range(s,t+1)],1) # (m,r,c,b)
+                    V=V.reshape(n,nr*n,n)
+                    if 'S' not in drop:
+                        z=np.tensordot(EC,V,(2,1))                             # (i,y,m,b)
+                        Xs+=np.einsum('iaym,iymb->ayb',G1[m],z);Xh+=np.einsum('iaym,iymb->ayb',H1[m],z)
+                    if 'D' not in drop:
+                        Xs+=np.einsum('ijy,ijayb->ayb',T,np.tensordot(G2[k],g,(4,0)))+np.einsum('iy,iayb->ayb',d,gg)
+                        Xh+=np.einsum('ijy,ijayb->ayb',T,np.tensordot(H2[k],g,(4,0)))+np.einsum('iy,iayb->ayb',d,np.tensordot(H1[k],g,(3,0)))
+                    if 'F' not in drop:
+                        c0=getC(q)[a,a]                                        # <u_q conj u_q>
+                        z=np.einsum('jyc,ijayc->iay',np.tensordot(ct(f[q]),c0,(2,1)),G2[q])
+                        z=z+np.einsum('ijyc,jayc->iay',np.tensordot(G1[q],c0,(3,0)),ct(G1[q]))
+                        fld+=np.einsum('iyb,iay->ayb',ep,z)
+                    if 'Z' not in drop:
+                        kq=(net.k[k][0]-net.k[q][0],net.k[k][1]-net.k[q][1]);Cq=getC(q)[rs,rs]
+                        sA=np.tensordot(f[m],V,(2,0))                          # (3,M,h,b)
+                        sA[:,:,-n:,:]+=np.einsum('iyb,iayc->aycb',ep,G1[q])
+                        sB=np.einsum('iyh,iayb->ayhb',ct(ETA),gg);sB[0]+=U2[:,None,None]*ct(ETA)[1][:,:,None]*ep[1][:,None,:]
+                        old=st.get(('Z',k,q,s));A=.5*dt*sA;B=.5*dt*sB
+                        if old is not None: A[:,:,:-n]+=old[0];B[:,:,:-n]+=old[1]
+                        if store: st[('Z',k,q,s)]=(net.adv(A+.5*dt*sA,net.k[m],dt),net.adv(B+.5*dt*sB,kq,dt))
+                        cA=np.tensordot(A,Cq[:,-n:],(2,0))                     # (i,y,b,c): <A conj u_q(t)_c>
+                        cB=np.tensordot(B,Cq[-n:,:],(2,1))                     # <B u_q(t)_c>
+                        cE=np.einsum('iyb,jyc->ijybc',ep,ECn)
+                        for O,g1,g2 in((Xs,G1[q],G2[q]),(Xh,H1[q],H2[q])):
+                            O+=np.einsum('iybc,iayc->ayb',cA,ct(g1))+np.einsum('iybc,iayc->ayb',cB,g1)+np.einsum('ijybc,ijayc->ayb',cE,g2)
+                if path:
+                    fld+=Xh-1j*kx*U[None,:,None]*Xs;out=out-net.L[k]@net.pr(k,Xs)
+                NLs[k][s]=out+net.pr(k,fld)
+        if store:                                                              # s=t: start the states
+            for k in half:
+                if path:
+                    gy=f[k]+0j;st[('e',k,t)]=net.adv(.5*dt*gy,net.k[k],dt)
+                    for q,m in net.tri[k]:
+                        z=np.zeros((3,M,n,n),complex);st[('Z',k,q,t)]=(z,z)    # sources at age 0 vanish with their weights
+            if path:
+                for q in net.ids: st[('T',q,t)]=(np.zeros((3,3,M),complex),np.zeros((3,M),complex))
+    for k in half: R[k][0]=R0[k];G[k][0,0]=I
+    fillC(0);exch(0);mem(0,True)
+    if Gext is not None:
+        out=[]
+        for t in range(1,J+1):
+            for k in half:
+                for s in range(t+1): G[k][t,s]=expm(net.L[k]*dt*(t-s))
+                C[k][:]=Gext[k][:H,:H]
+            mem(t,True)
+        return {k:NLs[k].copy() for k in half}
+    neg_min=0
+    for t in range(1,J+1):
+        base={k:E[k]@(R[k][t-1]+.5*dt*(X[k][t-1]+ct(X[k][t-1]).T))@ct(E[k]).T for k in half}
+        gb={k:np.stack([E[k]@(G[k][t-1,s]+.5*dt*NLs[k][s]) for s in range(t)]) for k in half}
+        for k in half: X[k][t]=E[k]@X[k][t-1]@ct(E[k]).T;NLs[k][:t]=np.stack([E[k]@NLs[k][s] for s in range(t)])
+        for it in range(rounds+1):
+            for k in half:
+                R[k][t]=base[k]+.5*dt*(X[k][t]+ct(X[k][t]).T);G[k][t,t]=I
+                if docap:
+                    pass
+                for s in range(t):
+                    g=gb[k][s]+.5*dt*NLs[k][s]
+                    if docap:
+                        ev,V=np.linalg.eigh(R[k][s]);h=(V*np.sqrt(np.maximum(ev,1e-14)));hi=(V/np.sqrt(np.maximum(ev,1e-14)));b,c=cap(g@h,R[k][t])
+                        capped+=c
+                        if c: g=b@ct(hi).T
+                    G[k][t,s]=g
+            fillC(t);exch(t);mem(t,it==rounds)
+        neg_min=min(neg_min,min(np.linalg.eigvalsh(R[k][t]).min() for k in half))
+        if not all(np.isfinite(R[k][t]).all() and abs(R[k][t]).max()<1e6 for k in half): return dict(R=R,G=G,broken=t,neg=neg_min)
+    es=sum(np.trace(X[k][J]).real for k in half)/sum(abs(np.trace(X[k][J]).real) for k in half)
+    return dict(R=R,G=G,X=X,broken=0,neg=neg_min,esum=es,capped=capped)
+def start(net,E0,slope=.5,smooth=.1):
+    """smooth, not round, no slip: modes damped, then decayed by their own viscosity."""
+    R={};tot=0
+    for k in net.half:
+        kx,kz=net.k[k];k2=kx*kx+kz*kz;f=net.f[k]
+        lap=np.tensordot(net.D@net.D,f,(1,1)).swapaxes(0,1)-k2*f;S=net.pr(k,lap);S=(S+ct(S).T)/2
+        R[k]=expm(2*smooth*S)*k2*np.exp(-k2/2.);tot+=2*np.trace(R[k]).real
+    return {k:R[k]*E0/tot for k in R}
+def net33(N,M,nu,Um,dt,J,ax=1.,az=1.7,W=1):
+    w={(a,b):(ax*a,az*b) for a in range(-W,W+1) for b in range(-W,W+1) if (a,b)!=(0,0)}
+    return Net(w,N,M,nu,lambda y:Um*(1-y**2)*(1+.3*y**2),dt,J)

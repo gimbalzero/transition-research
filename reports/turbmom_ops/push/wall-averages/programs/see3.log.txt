@@ -1,0 +1,3 @@
+sh: 1: /usr/bin/time: not found
+== U 6.0 E0 12.0 T 1.5 ages 16 modes 8 net 1: size of K over Y 0.15, energy left 0.42
+  off   to linh: Y 0.171 Ye 0.148 X 0.226 uv 0.208 of all carried 0.045 K 0.961 two-time 1.453  (33 s, lowest 0e+00)

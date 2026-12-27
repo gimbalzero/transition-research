@@ -1,0 +1,7 @@
+energy made by partners, relative 2e-16
+seconds per 1000 pairs per 8 steps 2.4
+Um 6.0 E0 12.0 age 0.188 full+cap: M 0.028 [0.000,0.044]
+Um 6.0 E0 12.0 age 0.188 linh+cap: M 0.029 [0.000,0.045]
+Um 6.0 E0 12.0 age 0.188 fixed: M 0.025 [0.000,0.043]
+Um 6.0 E0 12.0 age 0.188 off+cap: M 0.038 [0.013,0.054]
+Um 6.0 E0 12.0 age 0.188 off: M 0.058 [0.042,0.073]

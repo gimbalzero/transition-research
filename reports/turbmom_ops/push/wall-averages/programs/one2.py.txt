@@ -1,0 +1,36 @@
+"""Second-order wall kernel when, of the two trios (k,q,k+q) and (k,-q,k-q), only the first is kept. MODE a: plane averages shared half and half.
+MODE b: kept trio's own time-ordered share. Partner averaged over NS random starts. Args: N U MODE NS T"""
+import sys
+s=open('wc.py').read()
+MODE=sys.argv[3]; NS=int(sys.argv[4]); T=sys.argv[5]
+s=s.replace("T=.6","T="+T).replace("sg=[1,-1]","sg=[1,-1]; W1=[1.,0.]")
+s=s.replace("n2=n2+Nn(","n2=n2+W1[i]*Nn(").replace("o[0]=o[0]+dot(","o[0]=o[0]+W1[i]*dot(").replace("o[2]=o[2]+dot([p1,r1][i],um,-s_*q)+dd(p0,em,us,s_*q)","o[2]=o[2]+W1[i]*(dot([p1,r1][i],um,-s_*q)+dd(p0,em,us,s_*q))")
+s=s.replace("out=out+K.pr(dot(em,n-","out=out+W1[i]*K.pr(dot(em,n-")
+if MODE=='a':
+    s=s.replace("de2=de2+dot(es,um,-s_*q);","de2=de2+.5*dot(es,um,-s_*q);").replace("de2=de2+t","de2=de2+.5*t")
+    s=s.replace("o[1]=o[1]+.5*dd(es,em,g,k)","o[1]=o[1]+.25*dd(es,em,g,k)")
+    s=s.replace("F=F+dot(us.conj(),us,s_*q)","F=F+.5*dot(us.conj(),us,s_*q)")
+else:
+    # T_ij' = eta_-q,i u_q,j + shear ; d' = (eta_-q.grad)u_q + U'' T_yy ; F -> eta'_i[u_-q,j d_i d_j u_q + d_i u_q,j d_j u_-q]
+    s=s.replace("sizes=[(2*N,)]*5+[(3,M)]*5","sizes=[(2*N,)]*5+[(3,M)]*5+[(3,3,M)]")
+    s=s.replace("e2=unpack(s)","e2,TT=unpack(s)")
+    s=s.replace("de2=de2+dot(es,um,-s_*q); t=np.zeros((3,M),complex); t[0]=.5*U2*es[1]*es.conj()[1]; de2=de2+t",
+     "\n        if i==0:\n            de2=dot(es.conj(),us,q); de2[0]+=U2*TT[1,1]; dT=np.einsum('iy,jy->ijy',es.conj(),us); dT[0]+=U1*TT[1]; dT[:,0]+=U1*TT[:,1]")
+    s=s.replace("de2+sh(e2))","de2+sh(e2),dT)")
+    s=s.replace("        o[1]=o[1]+.5*dd(es,em,g,k)\n","        if i==0:\n            G1=grad(g,k); G2=np.stack([1j*k[0]*G1,np.einsum('yz,iaz->iay',D,G1),1j*k[1]*G1]); o[1]=o[1]+np.einsum('ijy,ijay->ay',TT,G2)\n")
+    s=s.replace("F=F+dot(us.conj(),us,s_*q)","F=F+(dd(p0,us.conj(),us,q)+np.einsum('ijy,jay->ay',np.einsum('iy,ijy->ijy',p0,grad(us,q)),grad(us.conj(),-q)) if i==0 else 0)")
+    s=s.replace("K.pr(dot(p0,F,z))","K.pr(F)").replace("[np.zeros((3,M))]*5)","[np.zeros((3,M))]*5,np.zeros((3,3,M)))")
+    if MODE=='c':
+        s=s.replace("w1=v1[i]+dot(es,v0,k)+dot(p0,us,s_*q)","w1=(v1[0]+dot(p0,us,s_*q)) if i==0 else dot(es,v0,k)")
+        s=s.replace("x[0]+=U2*p0[1]*es[1]","x[0]+=(i==1)*U2*p0[1]*es[1]")
+        s=s.replace("o[2]=o[2]+W1[i]*(dot([p1,r1][i],um,-s_*q)+dd(p0,em,us,s_*q))","o[2]=o[2]+dot([p1,r1][i],um,-s_*q)+W1[i]*dd(p0,em,us,s_*q)")
+head,tail=s.split("s=pack(u0,c0"); body="s=pack(u0,c0"+tail
+body=body.split("print(f\"N=")[0]
+exec(head)
+num=0;den=0;single=[]
+src=body
+for j in range(NS):
+    u0=expm(Qp.L*.3)@ini(); u0*=1/np.linalg.norm(u0)
+    exec(src)
+    num=num+(der-kr); den=den+non; single.append(np.linalg.norm(der-kr)/np.linalg.norm(non))
+print(f"mode {MODE} N={N} U={UMAX} T={T} draws={NS}: single draws miss {np.median(single):.2e}; averaged partner miss {np.linalg.norm(num)/np.linalg.norm(den):.2e}")

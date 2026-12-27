@@ -1,0 +1,15 @@
+"""closures against each other on a tiny made-up wall flow; distances only."""
+import tiny,numpy as np,sys,time,pickle,os
+from scipy.linalg import expm
+ct=np.conj
+Um=float(sys.argv[1]);J=int(sys.argv[2]);N=int(sys.argv[3]);E0=float(sys.argv[4]);T=float(sys.argv[5]);tag=sys.argv[6];sel=sys.argv[7].split(',')
+nu=.05;net=tiny.net33(N,2*N+8,nu,Um,T/J,J);R0=tiny.start(net,E0)
+F={'full':('full',True,()),'full0':('full',False,()),'-S':('full',True,'S'),'-Z':('full',True,'Z'),'-D':('full',True,'D'),'-F':('full',True,'F'),
+ 'linh':('linh',True,()),'linh0':('linh',False,()),'1c':('1c',True,()),'off':('off',True,()),'off0':('off',False,()),'fixed':('fixed',False,()),'fixedc':('fixed',True,())}
+fn=f'st_{tag}.pkl';D=pickle.load(open(fn,'rb')) if os.path.exists(fn) else {}
+for a in sel:
+    t=time.time();form,c,d=F[a];o=tiny.solve(net,R0,form,docap=c,drop=d)
+    D[a]=dict(R={k:v for k,v in o['R'].items()},C0={k:o['G'][k][:,0] for k in o['G']},neg=o['neg'],broken=o['broken'],cap=o.get('capped'),es=o.get('esum'))
+    print(tag,a,'s %.0f broken %s lowest/E0 %.1e capped %s exchange sum %.0e'%(time.time()-t,o['broken'],o['neg']/E0,o.get('capped'),o.get('esum',np.nan)),flush=True)
+D['lin']=dict(R={k:np.stack([expm(net.L[k]*T/J*t)@R0[k]@ct(expm(net.L[k]*T/J*t)).T for t in range(J+1)]) for k in net.half});D['meta']=dict(J=J,N=N,T=T,Um=Um,E0=E0,nu=nu)
+pickle.dump(D,open(fn,'wb'))

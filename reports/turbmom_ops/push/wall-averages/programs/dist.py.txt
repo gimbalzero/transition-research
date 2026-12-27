@@ -1,0 +1,26 @@
+import tiny,numpy as np,sys,pickle
+ct=np.conj
+for tag in sys.argv[1:]:
+    D=pickle.load(open(f'st_{tag}.pkl','rb'));m=D['meta'];J=m['J'];net=tiny.net33(m['N'],2*m['N']+8,m['nu'],m['Um'],m['T']/J,J);wt=net.w
+    ref='full' if 'full' in D else 'linh'
+    print('==',tag,m)
+    for t in (J//2,J):
+        Y=lambda a:{k:D[a]['R'][k][t]-D['lin']['R'][k][t] for k in net.half}
+        en=lambda a:sum(np.trace(D[a]['R'][k][t]).real for k in net.half)
+        def prof(y):   # one-point stress products by wave: (i,j,height)
+            return {k:np.einsum('iyc,cd,jyd->ijy',net.f[k],y[k],ct(net.f[k])).real for k in net.half}
+        def near(a,b,win):
+            pa,pb,pr=prof(Y(a)),prof(Y(b)),prof(Y(ref));W=wt*win
+            return np.sqrt(sum(((pa[k]-pb[k])**2*W).sum() for k in pa)/sum((pr[k]**2*W).sum() for k in pa))
+        def uv(a,b):
+            s=lambda q:sum(prof(Y(q))[k][0,1] for k in net.half);return np.sqrt((wt*(s(a)-s(b))**2).sum()/(wt*s(ref)**2).sum())
+        yr=Y(ref);nr=np.sqrt(sum((abs(yr[k])**2).sum() for k in yr))
+        rl=np.sqrt(sum((abs(D['lin']['R'][k][t])**2).sum() for k in yr))
+        E0=sum(np.trace(D[ref]['R'][k][0]).real for k in net.half)
+        fade=[np.linalg.norm(D[ref]['C0'][k][t]@D[ref]['R'][k][0])/np.linalg.norm(tiny.expm(net.L[k]*m['T']/J*t)@D[ref]['R'][k][0]) for k in net.half]
+        print(f" t={m['T']*t/J:.2f} |Y|/|linear| {nr/rl:.2f}; memory left over linear, by wave",np.round(fade,2),'; energy left %.2f'%(en(ref)/E0))
+        nw=(1-abs(net.y)<.3)
+        for a in D:
+            if a in('meta',ref) or 'R' not in D[a] or not np.isfinite(D[a]['R'][net.half[0]][t]).all(): continue
+            y=Y(a);d=np.sqrt(sum((abs(y[k]-yr[k])**2).sum() for k in y))/nr
+            print(f"   {a:7s} all {d:.3f}  one-point near wall {near(a,ref,nw):.3f}  middle {near(a,ref,~nw):.3f}  carried momentum {uv(a,ref):.3f}")

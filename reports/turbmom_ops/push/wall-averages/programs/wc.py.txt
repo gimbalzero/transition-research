@@ -1,0 +1,110 @@
+"""Check of the wall kernel (page, W3 to W8) at second order, LINEAR answers inside, no average flow solved.
+One partner wave pair (q,-q), one nudge at wave k, made-up U(y), viscosity, no slip.
+Direct: integrate v0,v1,v2 and the path shifts, form the path reading w2, project: W(t).
+Kernel: d/dt W = L W + sum of B[X] - h + F-term.  Compare central difference of W with the kernel."""
+import numpy as np
+from numpy.polynomial import legendre as Lg, polynomial as Po
+import sys
+N=int(sys.argv[1]); NU=1/50; UMAX=float(sys.argv[2]) if len(sys.argv)>2 else 5.
+M=2*N+24; y,w=Lg.leggauss(M)
+# differentiation matrix on Gauss points
+V=Lg.legvander(y,M-1); dV=np.stack([Lg.legval(y,Lg.legder(np.eye(M)[i])) for i in range(M)],1)
+D=dV@np.linalg.inv(V)
+U=UMAX*(1-y**2+.2*y**3); U1=D@U; U2=D@U1
+def basis(k):
+    kx,kz=k; k2=kx*kx+kz*kz; F=[]
+    for n in range(N):
+        c=np.zeros(n+1);c[n]=1
+        p=Lg.legval(y,c); v=(1-y**2)**2*p; dv=D@v
+        F.append(np.stack([1j*kx*dv/k2,v+0j,1j*kz*dv/k2]))
+        e=(1-y**2)*p; F.append(np.stack([-1j*kz*e,0j*e,1j*kx*e])/np.sqrt(k2))
+    F=np.array(F).reshape(2*N,-1); W=np.tile(w,3)
+    Q,R=np.linalg.qr((F*np.sqrt(W)).T); return (Q.T/np.sqrt(W)), W    # orthonormal rows
+class Wv:
+    def __init__(s,k):
+        s.k=k; s.F,s.W=basis(k); s.f=s.F.reshape(-1,3,M)
+        s.L=np.array([s.pr(s.lin(f)) for f in s.f]).T
+    def pr(s,g): return s.F.conj()@(s.W*g.reshape(-1))
+    def fld(s,c): return (c@s.F).reshape(3,M)
+    def P(s,g): return s.fld(s.pr(g))
+    def lin(s,f):   # U.grad and lift and viscosity, no pressure
+        kx,kz=s.k; g=-1j*kx*U*f+NU*((D@(D@f.T)).T-(kx*kx+kz*kz)*f); g[0]-=U1*f[1]; return g
+def grad(f,k): return np.stack([1j*k[0]*f,(D@f.T).T,1j*k[1]*f])      # [i,a]= d_i f_a
+def dot(a,f,k): return np.einsum('iy,iay->ay',a,grad(f,k))           # (a.grad) f
+def dd(a,b,f,k):                                                     # a_i b_j d_i d_j f
+    g=grad(f,k); g2=np.stack([1j*k[0]*g,np.einsum('yz,iaz->iay',D,g),1j*k[1]*g]); return np.einsum('iy,jy,ijay->ay',a,b,g2)
+k=np.array([1.,.7]); q=np.array([.6,-1.1]); z=np.zeros(2)
+K=Wv(k); Qp=Wv(q); Mi=[Wv(k+q),Wv(k-q)]; sg=[1,-1]
+rng=np.random.default_rng(3); nm=8
+def ini(): c=np.zeros(2*N,complex); c[:nm]=(rng.normal(size=nm)+1j*rng.normal(size=nm))*np.exp(-.5*np.arange(nm)); return c
+# smooth start: linear decay first, so that starts obey the wall conditions
+from scipy.linalg import expm
+c0=expm(K.L*.3)@ini(); u0=expm(Qp.L*.3)@ini(); u0*=1/np.linalg.norm(u0); c0/=np.linalg.norm(c0)
+def sh(e): r=np.zeros_like(e); r[0]=U1*e[1]; return r               # e.grad U
+def uf(cu,s): f=Qp.fld(cu); return f if s==1 else f.conj()
+# state: cu,v0,v1[2],v2, eta(q),eta'0(k),eta'1[2],eta2(mean, real)
+def pack(*a): return np.concatenate([np.ravel(x).astype(complex) for x in a])
+sizes=[(2*N,)]*5+[(3,M)]*5
+def unpack(s):
+    o=[];i=0
+    for z_ in sizes: n=int(np.prod(z_)); o.append(s[i:i+n].reshape(z_)); i+=n
+    return o
+def Nn(a,ka,b,kb): return dot(a,b,kb)+dot(b,a,ka)
+def rhs(s):
+    cu,a0,a1,b1,a2,e,p0,p1,r1,e2=unpack(s); v0=K.fld(a0); v1=[Mi[0].fld(a1),Mi[1].fld(b1)]; p=[p1,r1]
+    d1=[];dp=[];n2=0;de2=0
+    for i,s_ in enumerate(sg):
+        us=uf(cu,s_); es=e if s_==1 else e.conj(); um=uf(cu,-s_)
+        d1.append(Mi[i].L@[a1,b1][i]-Mi[i].pr(Nn(us,s_*q,v0,k)))
+        w1=v1[i]+dot(es,v0,k)+dot(p0,us,s_*q)
+        x=w1-1j*Mi[i].k[0]*U*p[i]+sh(p[i]); x[0]+=U2*p0[1]*es[1]; dp.append(x)
+        n2=n2+Nn(um,-s_*q,v1[i],Mi[i].k)
+        de2=de2+dot(es,um,-s_*q); t=np.zeros((3,M),complex); t[0]=.5*U2*es[1]*es.conj()[1]; de2=de2+t
+    de=uf(cu,1)-1j*q[0]*U*e+sh(e); dp0=v0-1j*k[0]*U*p0+sh(p0)
+    return pack(Qp.L@cu,K.L@a0,d1[0],d1[1],K.L@a2-K.pr(n2),de,dp0,dp[0],dp[1],de2+sh(e2))
+def parts(s,trans=None):
+    """X f summed; if trans, f -> its own rate at the displaced place, Lam f = df/dt + U.grad f"""
+    cu,a0,a1,b1,a2,e,p0,p1,r1,e2=unpack(s); v0=K.fld(a0); o=[0,0,0]
+    lam=(lambda W,c: W.fld(W.L@c)+1j*W.k[0]*U*W.fld(c)) if trans else (lambda W,c: W.fld(c))
+    g=lam(K,a0); lu=lam(Qp,cu)
+    o[1]=dot(e2,g,k)
+    for i,s_ in enumerate(sg):
+        es=e if s_==1 else e.conj(); em=es.conj(); us=lu if s_==1 else lu.conj()
+        um=us.conj()
+        o[0]=o[0]+dot(em,lam(Mi[i],[a1,b1][i]),Mi[i].k)
+        o[1]=o[1]+.5*dd(es,em,g,k)
+        o[2]=o[2]+dot([p1,r1][i],um,-s_*q)+dd(p0,em,us,s_*q)
+    return o
+def reading(s): return K.pr(sum(parts(s)))+unpack(s)[4]
+def kernel(s,drop=()):
+    cu,a0,a1,b1,a2,e,p0,p1,r1,e2=unpack(s); v0=K.fld(a0)
+    X=parts(s); XL=parts(s,True); out=K.L@reading(s)
+    for j in range(3):
+        if j in drop: continue
+        out=out+K.pr(XL[j]-1j*k[0]*U*X[j])-K.L@K.pr(X[j])
+    F=0
+    for i,s_ in enumerate(sg):
+        us=uf(cu,s_); em=(e if s_==1 else e.conj()).conj(); n=Nn(us,s_*q,v0,k)
+        if 'h' not in drop: out=out+K.pr(dot(em,n-Mi[i].P(n),Mi[i].k))
+        F=F+dot(us.conj(),us,s_*q)
+    if 'F' not in drop: out=out+K.pr(dot(p0,F,z))
+    return out,F
+s=pack(u0,c0,np.zeros(2*N),np.zeros(2*N),np.zeros(2*N),*[np.zeros((3,M))]*5)
+T=.6
+def run(n):
+    s_=s.copy(); h=T/n; H=[]
+    for i in range(n+2):
+        H.append(s_); a=rhs(s_);b=rhs(s_+h/2*a);c=rhs(s_+h/2*b);d=rhs(s_+h*c); s_=s_+h/6*(a+2*b+2*c+d)
+    return H,h
+lm=max(abs(np.linalg.eigvals(Wv(k+q).L))); n0=int(T*lm/2.0)+50
+H,h=run(n0)
+i=n0; d=(-reading(H[i+1+0])+0)*0
+step=max(1,int(round(.004/h))); i=n0-2*step
+r=lambda j: reading(H[j])
+der=(8*(r(i+step)-r(i-step))-(r(i+2*step)-r(i-2*step)))/(12*step*h)
+kr,F=kernel(H[i]); non=der-K.L@r(i)
+print(f"N={N} U={UMAX} steps={n0}  |second-order part of rate|={np.linalg.norm(non):.4e}  miss of the kernel={np.linalg.norm(der-kr)/np.linalg.norm(non):.2e}")
+for nme,dr in [('bent swirl (S)',(0,)),('spread and drift (D)',(1,)),('partners path (Z)',(2,)),('h',('h',)),('F',('F',))]:
+    print(f"   without {nme:22s} miss {np.linalg.norm(der-kernel(H[i],dr)[0])/np.linalg.norm(non):.3f}")
+X=sum(parts(H[i])); g=K.P(X)
+print("   X at the points next to the wall",np.abs(X[:,0]).round(5)," P X there",np.abs(g[:,0]).round(5), " largest P X",np.abs(g).max().round(4))

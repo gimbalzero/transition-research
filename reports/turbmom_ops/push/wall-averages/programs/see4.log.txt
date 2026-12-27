@@ -1,0 +1,7 @@
+== U 6.0 E0 12.0 T 1.5 ages 10 modes 4 net 2: size of K over Y 0.18, energy left 0.35
+  linh  to full: Y 0.072 Ye 0.089 X 0.148 uv 0.150 of all carried 0.031 K 0.389 two-time 1.104  (24 s, lowest 0e+00)
+  off   to full: Y 0.219 Ye 0.254 X 0.371 uv 0.631 of all carried 0.130 K 1.198 two-time 1.578  (25 s, lowest 0e+00)
+  fixed to full: Y 0.083 Ye 0.106 X 0.158 uv 0.162 of all carried 0.033 K 0.438 two-time 1.121  (13 s, lowest 0e+00)
+  off   to linh: Y 0.158 Ye 0.176 X 0.245 uv 0.495 of all carried 0.113 K 0.720 two-time 0.800  (25 s, lowest 0e+00)
+  fixed to linh: Y 0.039 Ye 0.049 X 0.076 uv 0.077 of all carried 0.018 K 0.152 two-time 0.547  (13 s, lowest 0e+00)
+  full  to linh: Y 0.070 Ye 0.086 X 0.137 uv 0.134 of all carried 0.031 K 0.320 two-time 1.162  (101 s, lowest 0e+00)

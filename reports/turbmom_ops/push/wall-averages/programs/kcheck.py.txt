@@ -1,0 +1,15 @@
+"""my programmed memory rate against one2.py's mode c: one partner pair (rank-one averages), linear answers."""
+import sys; sys.argv=['one2.py','6','2','c','1','.6']; src=open('one2.py').read(); exec(src)
+import tiny, numpy as np
+def fU(y): return 2.*(1-y**2+.2*y**3)
+for J in (12,24):
+    dt=.6/J; ks={(1,0):tuple(k),(0,1):tuple(q),(1,1):tuple(k+q)}; 
+    w={}
+    for i,v in ks.items(): w[i]=v; w[(-i[0],-i[1])]=(-v[0],-v[1])
+    net=tiny.Net(w,N,M,NU,fU,dt,J)
+    n=2*N;H=(J+1)*n;C={i:np.zeros((H,H),complex) for i in net.half}
+    us=np.concatenate([expm(Qp.L*dt*j)@u0 for j in range(J+1)]);C[(0,1)]=np.outer(us,us.conj())
+    t=tiny.time.time();NL=tiny.solve(net,{i:np.eye(n) for i in net.half},'full',Gext=C)[(1,0)][0]@c0
+    # reference at T: nonlinear part of the reading's rate; program's basis equals wc.py's
+    ref=kernel(H_:=run(int(.6*lm/2)+50)[0][int(.6*lm/2)+50])[0]-K.L@reading(H_)
+    print('J',J,'miss of the programmed rate',np.linalg.norm(NL-ref)/np.linalg.norm(ref),'sizes',np.linalg.norm(ref),'s',round(tiny.time.time()-t,1))

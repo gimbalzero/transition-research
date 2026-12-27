@@ -1,0 +1,22 @@
+"""Sampling noise expected in the exact draws, from a closure's own averages as if Gaussian (no exact draw).  Half width of M for S pairs."""
+import tiny,numpy as np
+from scipy.linalg import expm
+ct=np.conj
+for Um in (2.,6.):
+    J=16;T=1.5;net=tiny.net33(4,16,.05,Um,T/J,J);R0=tiny.start(net,12.);o={};K={}
+    for a in('linh','off'):
+        o[a]=tiny.solve(net,R0,a);r=tiny.solve(net,{k:o[a]['R'][k][8] for k in R0},a,steps=8);K[a]={k:o[a]['R'][k][16]-r['R'][k][8] for k in R0}
+    R={k:o['linh']['R'][k][16] for k in R0};Y={k:R[k]-expm(net.L[k]*T)@R0[k]@ct(expm(net.L[k]*T)).T for k in R0}
+    nm=lambda y:np.sqrt(sum((abs(y[k])**2).sum() for k in y))
+    def hw(e,size,legs,S):
+        n=nm(e);v=sum(np.trace(R[k]@e[k]@R[k]@e[k]).real for k in e)/n**2;return 1.96*np.sqrt(legs*v/S)/size
+    # worst direction too
+    for S in (16000,64000):
+        eY={k:o['off']['R'][k][16]-R[k] for k in R0};eK={k:K['off'][k]-K['linh'][k] for k in R0}
+        w=max(np.linalg.eigvalsh(R[k]).max() for k in R0)
+        # momentum over height
+        m={k:np.einsum('ya,yb->yab',net.f[k][0],ct(net.f[k][1])) for k in R0}
+        prof=sum(np.einsum('yab,ab->y',m[k],Y[k]).real for k in R0);sz=np.sqrt((net.w*prof**2).sum());d=sum(np.einsum('yab,ab->y',m[k],eY[k]).real for k in R0);d/=np.sqrt((net.w*d*d).sum())
+        A={k:np.tensordot(net.w*d,m[k],(0,0)) for k in R0};A={k:(A[k].T.conj()+A[k])/2 for k in R0}  # weight of the stress error's own direction
+        vu=sum(np.trace(R[k]@A[k].T@R[k]@A[k].T).real for k in R0)
+        print(f"U {Um} pairs {S}: half width Y {hw(eY,nm(Y),1,S):.3f} (worst direction {1.96*w/np.sqrt(S)/nm(Y):.3f}), K {hw(eK,nm(K['linh']),2,S):.3f} (worst {1.96*w*2**.5/np.sqrt(S)/nm(K['linh']):.3f}), carried momentum {1.96*np.sqrt(vu/S)/sz:.3f}")

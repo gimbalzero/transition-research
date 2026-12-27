@@ -253,7 +253,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Irmengard** | judge: audit of the staying ring part | neutral | | done |
 | **Hiltrud** | examiner: rings and carrying together over a wide range of sizes | neutral | | at work |
 | **Osanna** | judge: audit of averages in shear | neutral | | done |
-| **Kunhild** | designs the test between walls: exact averages after a sudden start | asks what each rival would print before asking what we hope | | at work |
+| **Kunhild** | designs the test between walls: exact averages after a sudden start | asks what each rival would print before asking what we hope | | done |
+| **Walburgis** | second hand: the share of a single trio in the path kernel between walls | derives before reading anyone else's answer | | at work |
+| **Hadwig** | judge: gate of the test between walls | neutral | | at work |
+| **Isentraud** | examiner: does a swirl's memory end between walls when its partners last? | writes the line down, then looks | | at work |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | done |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |

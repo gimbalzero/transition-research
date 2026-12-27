@@ -1,0 +1,42 @@
+"""Exact draws of the same cut equations, SHORT AGES ONLY (t <= .125 T), against closures.  Also energy kept by partners, and time per draw."""
+import tiny,numpy as np,sys,time
+from scipy.linalg import expm
+ct=np.conj
+Um=float(sys.argv[1]);E0=float(sys.argv[2]);T=1.5;te=.125*T;N=4;P=int(sys.argv[3]);J=12;nu=.05
+net=tiny.net33(N,2*N+8,nu,Um,te/J,J);R0=tiny.start(net,E0);neg=lambda i:(-i[0],-i[1]);n=net.n
+nl={k:[(p,(k[0]-p[0],k[1]-p[1]),net.Nm[('x',k,p,(k[0]-p[0],k[1]-p[1]))]) for p in net.ids if (k[0]-p[0],k[1]-p[1]) in net.k] for k in net.half}
+def NN(u):
+    g=lambda i:u[i] if i in u else ct(u[neg(i)]);o={}
+    for k in net.half:
+        s=0
+        for p,q,A in nl[k]: s=s-.5*np.einsum('acb,sc,sb->sa',A,g(p),g(q),optimize=True)
+        o[k]=s
+    return o
+def go(u,ns,h):
+    E={k:expm(net.L[k]*h/2).T for k in net.half}
+    for _ in range(ns):
+        a=NN(u);m={k:(u[k]+h/2*a[k])@E[k] for k in u};b=NN(m);m2={k:u[k]@E[k]+h/2*b[k] for k in u};c=NN(m2);e={k:(u[k]@E[k]+h*c[k])@E[k] for k in u};d=NN(e)
+        u={k:((u[k]+h/6*a[k])@E[k]+h/3*(b[k]+c[k]))@E[k]+h/6*d[k] for k in u}
+    return u
+rng=np.random.default_rng(int(sys.argv[4]));A={k:np.linalg.cholesky(R0[k]+1e-13*np.eye(n)) for k in R0}
+tot={k:np.zeros((2,n,n),complex) for k in R0};t0=time.time();B=500;blocks=[]
+for b in range(P//B):
+    u={k:(rng.normal(size=(B,n))+1j*rng.normal(size=(B,n)))@A[k].T/np.sqrt(2) for k in R0}
+    if b==0:
+        x=NN(u);print('energy made by partners, relative %.0e'%(abs(sum((ct(u[k])*x[k]).sum(1).real for k in u)).max()/sum((abs(u[k])*abs(x[k])).sum(1) for k in u).max()))
+    v=go(u,8,te/8);w=go({k:-u[k] for k in u},8,te/8);bl={}
+    for k in u:
+        l=u[k]@expm(net.L[k]*te).T;bl[k]=(.5*(v[k].T@ct(v[k])+w[k].T@ct(w[k]))-l.T@ct(l))/B
+    blocks.append(bl)
+print('seconds per 1000 pairs per 8 steps %.1f'%((time.time()-t0)/P*1000))
+for form,cp in (('full',1),('linh',1),('fixed',0),('off',1),('off',0)):
+    o=tiny.solve(net,R0,form,docap=bool(cp));Yx={k:o['R'][k][J]-expm(net.L[k]*te)@R0[k]@ct(expm(net.L[k]*te)).T for k in R0}
+    ip=lambda a,b:sum((ct(a[k])*b[k]).sum().real for k in a)
+    def M2(idx):
+        h=[{k:np.mean([blocks[i][k] for i in idx if i%2==r],0) for k in R0} for r in (0,1)];return ip({k:Yx[k]-h[0][k] for k in R0},{k:Yx[k]-h[1][k] for k in R0})/ip(h[0],h[1])
+    nb=len(blocks);m=M2(range(nb));g=[]
+    r2=np.random.default_rng(7)
+    ev=[i for i in range(nb) if i%2==0];od=[i for i in range(nb) if i%2]
+    for _ in range(200):
+        a=r2.choice(ev,len(ev));c=r2.choice(od,len(od));g.append(M2(list(a)+list(c)))
+    lo,hi=np.percentile(g,[2.5,97.5]);q=lambda x:np.sqrt(max(x,0));print(f"Um {Um} E0 {E0} age {te:.3f} {form}{'+cap' if cp else ''}: M {q(m):.3f} [{q(lo):.3f},{q(hi):.3f}]")
