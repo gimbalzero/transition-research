@@ -1,0 +1,23 @@
+1. pair laws: rank of (free trio averages T) -> (exchange Y+Y^T); full = n(n+1)/2
+  n= 6 trios= 20 second invariant=0: full 21, rank 20, laws left over 1
+  n= 8 trios= 56 second invariant=0: full 36, rank 35, laws left over 1
+  n= 8 trios= 56 second invariant=1: full 36, rank 34, laws left over 2
+  n=10 trios=120 second invariant=0: full 55, rank 54, laws left over 1
+  n=10 trios=120 second invariant=1: full 55, rank 53, laws left over 2
+2. top degree: B.grad V over the energy sphere, V random homogeneous; mean/rms, min/rms, max/rms
+  degree 2: -0.0022 (error 0.0016)  -4.17  +4.12
+  degree 3: +0.0004 (error 0.0016)  -3.68  +3.59
+  degree 4: -0.0007 (error 0.0016)  -4.87  +4.98
+3. least-committed state from pair laws only, uniform shear stress tau=1, box waves |k|>=1; -uv/tau
+  nu/(u_tau box)=0.30 modes=   64  slope left over sig=0.16512070494121564  -uv/tau=0.41743964752939217
+  nu/(u_tau box)=0.30 modes=  512  slope left over sig=0.17834487384546371  -uv/tau=0.41082756307726814
+  nu/(u_tau box)=0.30 modes= 4216  slope left over sig=0.1798045698255071  -uv/tau=0.41009771508724646
+  nu/(u_tau box)=0.30 modes=14304  slope left over sig=0.17994258802002328  -uv/tau=0.41002870598998836
+  nu/(u_tau box)=0.10 modes=   64  slope left over sig=0.005934591484081401  -uv/tau=0.4970327042579593
+  nu/(u_tau box)=0.10 modes=  512  slope left over sig=0.017373701074212034  -uv/tau=0.491313149462894
+  nu/(u_tau box)=0.10 modes= 4216  slope left over sig=0.01975576148355758  -uv/tau=0.4901221192582212
+  nu/(u_tau box)=0.10 modes=14304  slope left over sig=0.019930427192968548  -uv/tau=0.4900347864035157
+  nu/(u_tau box)=0.03 modes=   64  slope left over sig=5.032490608871026e-05  -uv/tau=0.49997483754695565
+  nu/(u_tau box)=0.03 modes=  512  slope left over sig=0.0002950327829349151  -uv/tau=0.4998524836085325
+  nu/(u_tau box)=0.03 modes= 4216  slope left over sig=0.0014096476346614983  -uv/tau=0.4992951761826693
+  nu/(u_tau box)=0.03 modes=14304  slope left over sig=0.001716753909036494  -uv/tau=0.49914162304548176

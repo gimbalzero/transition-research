@@ -1,0 +1,61 @@
+# screen-grade algebra checks, no flow. One thread.
+import os
+for v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS"): os.environ[v]="1"
+import numpy as np, itertools
+from scipy.optimize import brentq
+rng=np.random.default_rng(1)
+def net(n,m,helic=False):
+    "m trios {a,b,c}, sum A=0 (energy); optional second invariant sum s_a A=0"
+    tr=[tuple(t) for t in rng.permutation(list(itertools.combinations(range(n),3)))[:m]]
+    s=rng.normal(size=n); out=[]
+    for t in tr:
+        if helic: a=rng.normal()*np.cross(np.ones(3),s[list(t)])
+        else: a=rng.normal(size=3); a-=a.mean()
+        out.append((t,a))
+    return out,s
+def B(net_,x):
+    f=np.zeros_like(x)
+    for (a,b,c),A in net_:
+        f[a]+=A[0]*x[b]*x[c]; f[b]+=A[1]*x[a]*x[c]; f[c]+=A[2]*x[a]*x[b]
+    return f
+print("1. pair laws: rank of (free trio averages T) -> (exchange Y+Y^T); full = n(n+1)/2")
+for n,m,h in [(6,20,0),(8,56,0),(8,56,1),(10,120,0),(10,120,1)]:
+    N,s=net(n,m,bool(h))
+    trip=list(itertools.combinations_with_replacement(range(n),3)); ix={t:i for i,t in enumerate(trip)}
+    prs=list(itertools.combinations_with_replacement(range(n),2)); M=np.zeros((len(prs),len(trip)))
+    for r,(i,j) in enumerate(prs):          # <B_i x_j + x_i B_j>
+        for (t,A) in N:
+            for q in range(3):
+                o=[t[(q+1)%3],t[(q+2)%3]]
+                if t[q]==i: M[r,ix[tuple(sorted(o+[j]))]]+=A[q]
+                if t[q]==j: M[r,ix[tuple(sorted(o+[i]))]]+=A[q]
+    k=np.linalg.matrix_rank(M,tol=1e-9)
+    print(f"  n={n:2d} trios={m:3d} second invariant={h}: full {len(prs)}, rank {k}, laws left over {len(prs)-k}")
+print("2. top degree: B.grad V over the energy sphere, V random homogeneous; mean/rms, min/rms, max/rms")
+N,s=net(6,20); X=rng.normal(size=(6,400000)); X/=np.linalg.norm(X,axis=0)
+for d in (2,3,4):
+    mon=list(itertools.combinations_with_replacement(range(6),d)); c=rng.normal(size=len(mon)); f=B(N,X); g=np.zeros(X.shape[1])
+    for cc,mm in zip(c,mon):
+        for q in range(d): g+=cc*f[mm[q]]*np.prod(X[[mm[r] for r in range(d) if r!=q]],axis=0)
+    r=g.std(); print(f"  degree {d}: {g.mean()/r:+.4f} (error {1/np.sqrt(g.size):.4f})  {g.min()/r:+.2f}  {g.max()/r:+.2f}")
+print("3. least-committed state from pair laws only, uniform shear stress tau=1, box waves |k|>=1; -uv/tau")
+def st(nu,K):
+    k=np.array([v for v in itertools.product(range(-K,K+1),repeat=3) if 0<v[0]**2+v[1]**2+v[2]**2<=K*K],float); k2=(k**2).sum(1)
+    P=np.eye(3)-k[:,:,None]*k[:,None,:]/k2[:,None,None]
+    H=np.zeros((3,3)); H[0,1]=H[1,0]=.5; S=P@H@P
+    w,V=np.linalg.eigh(S+0*P)
+    # per wave, in the plane normal to k: A = nu^2 k2 P + sig S ; R = A^-1/(2 lam)
+    e1=np.cross(k,[.3,.5,.81]); e1/=np.linalg.norm(e1,axis=1)[:,None]; e2=np.cross(k,e1)/np.sqrt(k2)[:,None]
+    Q=np.stack([e1,e2],2); S2=np.einsum('nai,ab,nbj->nij',Q,H,Q); ev=np.linalg.eigvalsh(S2)
+    # uv = (1/2lam) sum tr(S A^-1); dissipation nu^2 sum k2 trR
+    def parts(sig):
+        a=nu**2*k2[:,None]+sig*ev; return (ev/a).sum(), (nu**2*k2[:,None]/a).sum()
+    smax=(nu**2*k2/np.maximum(np.abs(ev).max(1),1e-30)).min()
+    def F(sig):                      # uv=(sig-1)/2 ; amplitude from uv ; then energy law
+        u,d=parts(sig); uv=(sig-1)/2; amp=uv/u; return uv*uv+uv+amp*d
+    g=smax*(1-np.logspace(-12,-1e-3,400)); v=[F(s) for s in g]
+    for a,b,x,y in zip(g,g[1:],v,v[1:]):
+        if x*y<0: r=brentq(F,min(a,b),max(a,b)); return len(k)*2,r,(1-r)/2
+    return len(k)*2,None,None
+for nu in (.3,.1,.03):
+    for K in (2,4,8,12): print("  nu/(u_tau box)=%.2f modes=%5d  slope left over sig=%s  -uv/tau=%s"%(nu,*st(nu,K)))
