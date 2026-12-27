@@ -13,6 +13,7 @@ Paths without a folder are in `reports/turbmom_ops/push/exact-check/`. *Truth li
 | Simulation program and its checks | `src/turbmom/chdns.py`, `tools/chdns_run.py`, `validation/turbmom_chdns_checks.py` and `.log` |
 | Controls on made-up fields, K1 to K4; K5 | `validation/turbmom_exact_check_controls.py` and `.log`; `validation/turbmom_exact_check_second.py` and `.log`, `second_code.md`, `second_code/` |
 | Tests | `tests/test_exact_check.py` |
+| Digits the numbers with the cap hold on other processors, and whether the words feel it | end of `second_code.md`; `second_code/cap_line.py`, `logs/cap_line.log` |
 | Making box D | `logs/D_made.log` (commit 7694e8d, command in its first line) |
 | Sums and form runs | `logs/D_forms.log` (commit 7500659; settings, energy made, uncertified maps, sha256 of each form file) |
 | The two starts that ran out of memory | `logs/D_forms_first_start.log` (6ce4e8f), `logs/D_forms_second_start.log` (44f0784) |

@@ -1,5 +1,6 @@
 # Form 1c's exchange on one true flow between walls (Aurelio, 26 December 2026)
-> **PROVISIONAL. Audits (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc, and `.._box_C_audit.md`, 9a4a3a7, on the coordinator's branch): all six words upheld with limits**; their wordings bind. Still open: box A's extended marks, and a repeat of C by somebody else. D was repeated by Marguerita on another machine: the same words, bit for bit (`claude/push-exact-check-repeat`, b941598).
+> **Audits (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc, and `.._box_C_audit.md`, 9a4a3a7, on the coordinator's branch): all six words upheld with limits**; their wordings bind.
+> **D: no longer provisional** by the audit's own list (the coordinator, 27 December): Marguerita repeated the words on another machine, bit for bit (b941598), and A's extended marks are read. **C: PROVISIONAL** until Wolfram's repeat has ended. Box A to t = 210 (truth library, 7598d08): M1, M2, M5, M6 pass, M3 fails at y+ 5, M4 undecided at y+ 5; A is settled, not converged.
 > Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`, `logs/C_word.log`.
 
 **The answer in five lines**
@@ -37,7 +38,7 @@ Q1: (0.505 - 0.059)/1.059 = 0.42, Q2: (0.634 - 0.079)/1.079 = 0.51; with the for
 - "One box at one resolution, without marks of its own: not known whether its averages are converged. The program's main box A: M1, M2, M5 pass; M4 undecided at y+ 5; M3 fails at y+ 5 and is undecided there and at y+ 15; not settled at y+ 5."
 - "D (C) is a flow of its own, one resolution, not known whether converged. Against A: rms v and w at y+ 5 -17% and -14% (C: -9% and -7%), rms u in the middle -12% (C: +5%); box and grid both differ, the cause isn't separated. Neither a miss, nor its size, nor the height where it sits carries over to A or to a channel."
 - *Since the first of these was written*, D and C have passed the drift test, the stress line and the budgets within 1% (truth library, `howto.md`).
-- *If M1, M2 or M4 of A fails after its extension, all words here are pending.*
+- *If M1, M2 or M4 of A had failed after its extension, all words here would be pending.* None did; M4 is undecided, which isn't a pass.
 - *The wobble of the plane average* is left out of both sides. The exact exchange with it, held against the one without it, gives r 1.087, 1.088, 1.109 and d 0.059, 0.079, 0.092 (Q1, Q2, Q3).
 
 ## The words, box C

@@ -1,0 +1,8 @@
+commit 1a4903a 2026-12-27T00:08:29Z; cmd: python reports/turbmom_ops/push/exact-check/second_code/cap_line.py
+largest difference in T and B between the two sets of routines | from the tightest line; maps solved, uncertified, on both
+line x    100: T16: 3e-04 | 4e-04  B16: 2e-04 | 2e-04  T64: 7e-05 | 3e-04  B64: 3e-04 | 3e-04  maps 155/155, 273/273  uncertified 0
+line x      1: T16: 3e-07 | 5e-07  B16: 2e-06 | 9e-07  T64: 5e-06 | 1e-06  B64: 3e-05 | 3e-06  maps 155/155, 273/273  uncertified 0
+line x   0.01: T16: 2e-09 | 2e-09  B16: 6e-10 | 2e-08  T64: 1e-08 | 6e-09  B64: 4e-08 | 1e-08  maps 155/155, 273/273  uncertified 0
+line x 0.0001: T16: 4e-12 | 0e+00  B16: 1e-10 | 0e+00  T64: 4e-10 | 0e+00  B64: 2e-10 | 0e+00  maps 155/155, 273/273  uncertified 0
+motion of R nearest the border 1e-6: share 1.6e-04, so none is near it
+exit 0
