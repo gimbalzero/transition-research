@@ -40,7 +40,7 @@
 *Largest <uv> can't be compared with the exact runs in size:* theirs is given over a number that they withhold on purpose. Nobody should work it out.
 
 ## What the longer window changes
-- **The word: nothing. The level: about 1% more energy on average from t = 10.** At any one time the difference is up to 3.0%; half the step changed RT1 by up to 1.3% and 1.7% (to t = 8). So a small effect of the window can't be told from other errors of this size, and I read no trend with the window from two values.
+- **The word: nothing. The level: about 1% more energy on average from t = 10.** At any one time the difference is up to 3.0%; half the step changed RT1 by up to 1.3% and 1.7% (to t = 8; *since RT2x: up to 2.6% in energy at t = 9.6*). So a small effect of the window can't be told from other errors of this size, and I read no trend with the window from two values.
 - **The gap to the exact equations stays.** The memory between 1.5 and 3 units doesn't explain the 26 to 30% higher energy of RT1. What does isn't known.
 - **With 3 units the late swings are larger** (the judge; I had underplayed it). Energy moves 2.5% over the last 5 units, against 1.4%; in the last unit it falls 0.7% where RT1 rises 0.2%. The slopes near zero average over a swing. RT1's calm end may owe something to its cut. One pair of runs can't show it, but "settling" may not be said.
 - **It checks RT1 where its word is read.** The audit's finding 2 said that nothing tested t = 10 to 20. For the window that is now done, *but only for 1.5 against 3 units (Hartwig)*; step, border and births wait for the late checks.

@@ -31,3 +31,40 @@ RT1w against RT1, t = 10 to 20.00, per cent: whole t energy 0.04, largest <uv> 0
    t = 16: energy +0.01, largest <uv> -0.02
    t = 18: energy +0.01, largest <uv> -0.02
    t = 20: energy +0.01, largest <uv> -0.02
+
+# read 27 December 08:22 UTC: all three late checks; RT2x from 64883ac0 on claude/push-rt2; v2_bench_late_slopes.py FOLDER, then v2_bench_channel.py RTlate FOLDER
+RT2x: ended at t = 17.31 by the clock, compared to t = 17
+  averages below the lines: nowhere for over 0.2 units after t = 1
+  t = 1 to 10: any time at most energy 2.56%, <uv> 1.69% (largest at t = 9.56); whole t 2.23%, 1.66%: within 5%
+  t = 10 to 17: any time at most energy 2.23%, <uv> 0.48% (largest at t = 10.00); whole t 2.23%, 0.48%: within 5%
+  slopes from t = 10 to 17, ln energy and ln <uv> a unit: +0.0002 +0.0004; RT1 +0.0010 +0.0007; apart 0.0007 0.0004: within 0.01
+RT5x: ended at t = 20.00, compared to t = 20
+  t = 1 to 10: any time at most energy 0.06%, <uv> 0.05% (largest at t = 8.52); whole t 0.05%, 0.05%: within 5%
+  t = 10 to 20: any time at most energy 0.04%, <uv> 0.04% (largest at t = 10.00); whole t 0.04%, 0.04%: within 5%
+  slopes from t = 10 to 20, ln energy and ln <uv> a unit: +0.0017 +0.0019; RT1 +0.0016 +0.0019; apart 0.0000 0.0000: within 0.01
+RT1w: ended at t = 20.00, compared to t = 20
+  t = 1 to 10: any time at most energy 0.06%, <uv> 0.04% (largest at t = 8.58); whole t 0.06%, 0.04%: within 5%
+  t = 10 to 20: any time at most energy 0.04%, <uv> 0.04% (largest at t = 10.00); whole t 0.04%, 0.04%: within 5%
+  slopes from t = 10 to 20, ln energy and ln <uv> a unit: +0.0017 +0.0019; RT1 +0.0016 +0.0019; apart 0.0000 0.0000: within 0.01
+RT2x against RT1, t = 1 to 17.31, per cent: whole t energy 2.23, largest <uv> 1.66; any time energy 2.56, largest <uv> 1.69: within 5%
+RT2x against RT1, t = 10 to 17.31, per cent: whole t energy 2.23, largest <uv> 0.48; any time energy 2.23, largest <uv> 0.48: within 5%
+   t = 10: energy +2.23, largest <uv> +0.48
+   t = 12: energy +0.10, largest <uv> +0.04
+   t = 14: energy +0.27, largest <uv> -0.08
+   t = 16: energy +0.58, largest <uv> +0.21
+RT5x against RT1, t = 1 to 20.00, per cent: whole t energy 0.05, largest <uv> 0.05; any time energy 0.06, largest <uv> 0.05: within 5%
+RT5x against RT1, t = 10 to 20.00, per cent: whole t energy 0.04, largest <uv> 0.04; any time energy 0.04, largest <uv> 0.04: within 5%
+   t = 10: energy -0.04, largest <uv> -0.04
+   t = 12: energy +0.01, largest <uv> -0.02
+   t = 14: energy +0.01, largest <uv> -0.02
+   t = 16: energy +0.01, largest <uv> -0.02
+   t = 18: energy +0.01, largest <uv> -0.02
+   t = 20: energy +0.02, largest <uv> -0.02
+RT1w against RT1, t = 1 to 20.00, per cent: whole t energy 0.06, largest <uv> 0.04; any time energy 0.06, largest <uv> 0.04: within 5%
+RT1w against RT1, t = 10 to 20.00, per cent: whole t energy 0.04, largest <uv> 0.04; any time energy 0.04, largest <uv> 0.04: within 5%
+   t = 10: energy -0.04, largest <uv> -0.04
+   t = 12: energy +0.01, largest <uv> -0.02
+   t = 14: energy +0.01, largest <uv> -0.02
+   t = 16: energy +0.01, largest <uv> -0.02
+   t = 18: energy +0.01, largest <uv> -0.02
+   t = 20: energy +0.01, largest <uv> -0.02

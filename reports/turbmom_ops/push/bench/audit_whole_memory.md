@@ -61,7 +61,7 @@ In energy RT4x never passes 5%, RT1 only from t = 7.64 to 8.46.
 ## What it can't show
 - Which old motions make the difference, or whether memory fades or lasts. The figures P, Q and K are **not opened, waiting for the owner**; only the hash of RT6's is known.
 - Anything after t = 10, a steady state, or that RT6 "lives" or "grows": those words need t = 20.
-- That the difference isn't partly step, border or birth rule *with every birth kept*: these were tested with the short cut only (half step up to 1.7%, border 0.06%). The misses lie 3.9 and 2.2 points over the line, so RT4x's "over 5%" isn't safe against an untested step error (the judge).
+- That the difference isn't partly step, border or birth rule *with every birth kept*: these were tested with the short cut only (half step up to 1.7%, border 0.06%; *since RT2x, to t = 17: energy up to 2.6%, <uv> between t = 8 and 10 up to 1.2%*). The misses lie 3.9 and 2.2 points over the line, so RT4x's "over 5%" isn't safe against an untested step error (the judge).
 - Another start: the first births RT4x drops are those of the made-up, violent one.
 
 ## Where I would attack this

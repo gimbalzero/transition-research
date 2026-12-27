@@ -1,5 +1,5 @@
 # For the audit: two checks of RT1 where its word is read, RT5x and RT1w (Emmeline, 27 December, 03:03 UTC)
-**Not judged yet.** Read by [late_checks.md](late_checks.md), its outcome table and conditions 1 to 6. **Checks of a known result, not predictions** (condition 1); I had also read RT4x and RT6. RT2x, the half step, is running and gets its own page: **nothing here says anything of the step.**
+**Not judged yet.** Read by [late_checks.md](late_checks.md), its outcome table and conditions 1 to 6. **Checks of a known result, not predictions** (condition 1); I had also read RT4x and RT6. RT2x, the half step, has its own page, [audit_half_step.md](audit_half_step.md): **nothing here says anything of the step.**
 
 ## The answer
 **Neither changes RT1's word.** Both give "lives for 20 units", as RT1 does, and stay within 0.06% of it at any time from t = 1 to 20.
