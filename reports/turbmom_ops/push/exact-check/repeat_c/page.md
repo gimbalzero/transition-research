@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box C (Wolfram)
 
-Status: box made, snapshot hash **equal**; sums done; form 7 of 10 running at 27 December 03:49 UTC; expected end about 05:10, words a few minutes after. Nothing odd.
+Status: forms 1 to 7 done; the container restarted between 03:49 and 03:53 UTC (27 December) during form `modes`; resumed 03:53 with the same command, `modes` from its start; expected end about 05:05. **Odd:** the processor changed with the restart (family 6 model 207 before, 167 after).
 
 ## Lines, committed before any word was printed here
 1. sha256 of the snapshots in order (`cat RUN/snap_*.npz | sha256sum`) against
