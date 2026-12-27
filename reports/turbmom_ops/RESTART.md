@@ -20,7 +20,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
   - Clothilde: memory of singles under shear (sets A, C), words about 23:00 UTC; trios void. Dashiell: set 2 about 21:00 UTC, then a judge on the single swirls; the trio reading in the moving frame is with Annelise; its new sets would run to about 14:00 UTC on the 27th.
   - Honorine (log layer): done and merged; form 1c not solved there, no kappa; next steps in `push/log-layer/report.md`, section 6. Whoever goes on, not Honorine, sets a solve that isn't pushed.
   - Search 6 (Fitzwilliam), net A: "not finished"; no repeats; they look for the cause of the stall until 03:00 UTC.
-  - Simulations: Bertrand extensions A about 23:00, B about 01:00; Marisol box E about 19:30, unread until A's marks after the extension; Calliope grid B 01:45 to 03:15, stop 05:00; Ludovic done. In a box twice as long the one effect seen on grid A is small.
+  - Simulations: Bertrand A and B extended, marks read (A settled, not converged); Marisol box E read once about 00:25; Calliope grid B 01:45 to 03:15, stop 05:00; Ludovic done. In a box twice as long the one effect seen on grid A is small.
 - Main has the theory book of today (87c98364). The session branch had a full green CI run at 4c238419.
 
 ## Current plan (owner, 2026-12-25, 02:00 UTC)
