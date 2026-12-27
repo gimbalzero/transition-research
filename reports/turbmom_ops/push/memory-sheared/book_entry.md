@@ -11,7 +11,7 @@
     chi = (c fluid - c size)/(c 1c - c size)            c: area of the xy + yx part over the unsheared area
 
 **Outcome.** *Measured in a small box, provisional; audit: upheld with limits.* Single swirls, three sizes, two low speeds: the first-order change of the xy part lies on 1c's side of all three round-partner ways (chi 1.10 to 1.71, lowest end 0.69). In the direction reading the fluid lies below 1c and "size", on the side away from 1c. No way tried gives both. Whether the size of the xy change is 1c's is undecided. Area up to age 0.48 at S = 0.5: 0.2% smaller. Trios: no answer.
-**Broke on.** The trio reading: a large swirl carries the signed nudge to waves with other signs, and that was counted as forgetting. For single swirls: every way tried fails one of the two readings. "Label" (forgetting by the size at birth) meets the direction reading in four of six and fails in the xy part; 1c does the opposite.
+**Broke on.** The trio reading: a large swirl carries the signed nudge to waves with other signs, and that was counted as forgetting. For single swirls: no way tried gives both readings. "Label" (forgetting by the size at birth) meets the direction reading in four of six and fails in the xy part; 1c is nearest in the xy part, without being shown to match it, and is off in direction.
 **Taught.**
 - At first order shear can't change the average length, by symmetry; at S = 0.5 the second-order change was 0.2% up to age 0.48.
 - "Linear motion alone" isn't one answer once swirls also forget. Ask what a piece made by the shear forgets with: the old swirl's age or its own.
