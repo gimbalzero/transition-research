@@ -125,3 +125,21 @@ start I d 2 S tau0 0 linear+h           labels 6 ages 48 | finite yes | exchange
 18 s /home/user/ta_local/closure_I_2_0_linearph_6_48.npz
 start I d 2 S tau0 0 linear+h           labels 8 ages 72 | finite yes | exchange sum 1e-14 
 193 s /home/user/ta_local/closure_I_2_0_linearph_8_72.npz
+start I d 2 S tau0 0 memory off, cap    labels 8 ages 48 | finite yes | exchange sum 4e-16 
+92 s /home/user/ta_local/closure_I_2_0_memoryoff-cap_8_48.npz
+start I d 2 S tau0 0 memory off, cap    labels 6 ages 48 | finite yes | exchange sum 3e-15 
+18 s /home/user/ta_local/closure_I_2_0_memoryoff-cap_6_48.npz
+start I d 2 S tau0 0 memory off, cap    labels 8 ages 72 | finite yes | exchange sum 5e-15 
+182 s /home/user/ta_local/closure_I_2_0_memoryoff-cap_8_72.npz
+start I d 2 S tau0 0 memory off, no cap labels 8 ages 48 | finite yes | exchange sum 5e-16 | broken by 1, 1.5 tau0: ['no', 'no']
+84 s /home/user/ta_local/closure_I_2_0_memoryoff-nocap_8_48.npz
+start I d 2 S tau0 0 memory off, no cap labels 6 ages 48 | finite yes | exchange sum 3e-16 | broken by 1, 1.5 tau0: ['no', 'no']
+18 s /home/user/ta_local/closure_I_2_0_memoryoff-nocap_6_48.npz
+start I d 2 S tau0 0 memory off, no cap labels 8 ages 72 | finite yes | exchange sum 4e-16 | broken by 1, 1.5 tau0: ['no', 'no']
+180 s /home/user/ta_local/closure_I_2_0_memoryoff-nocap_8_72.npz
+start I d 2 S tau0 0 candidate, no cap  labels 8 ages 48 | finite yes | exchange sum 4e-16 | broken by 1, 1.5 tau0: ['no', 'no']
+346 s /home/user/ta_local/closure_I_2_0_candidate-nocap_8_48.npz
+start I d 2 S tau0 2 candidate          labels 8 ages 48 | finite yes | exchange sum 1e-14 
+351 s /home/user/ta_local/closure_I_2_2_candidate_8_48.npz
+start I d 2 S tau0 2 candidate          labels 6 ages 48 | finite yes | exchange sum 5e-14 
+53 s /home/user/ta_local/closure_I_2_2_candidate_6_48.npz
