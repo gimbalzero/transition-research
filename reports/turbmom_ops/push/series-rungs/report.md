@@ -2,6 +2,14 @@ EXAMINER REPORT  mode=EXAMINE  commit=321953906f8d991f6c52d86222fcdde61fa61691
 # F3, "the whole series": do the rungs close in? (Edeltraud)
 Lines: `lines.md`, sha256 b6f755769baa...338b9, 10:35:51 UTC, before any rung was computed. Addendum 0731abd0a3d4..., 10:41:43, before the 40 nets. No line was changed.
 
+**AUDITED (Rosalinde, `judge/push_series_rungs_audit.md`, 27 December 2026): UPHELD WITH LIMITS. The core is PARKED, not dead.** These words replace the text below:
+- "By my committed line the core would be dead there; by the house rule it is PARKED. The four forms are closed there."
+- "At 0.2 to 0.35 of that strength, where the strongest trio has lost about 6% to 15% of its memory, form OG closes in (12 practice nets); SG passes L1 on 6 of 12 at 0.35."
+- Legend of "none": add "or a hand-down that isn't positive (33 of 1280 answers)".
+- "Which assumption broke" begins: "My guess, not tested:".
+- "'Run once per form' was not kept: all 40 were run again after a program fault."
+- *To be quoted:* "On 40 made-up nets of six swirls at half memory, the pair closure with one memory rate per swirl misses the energy handed to the weak swirls by 9% in the median (worse of two sign twins; worst case 45%), mostly too high, and by construction can't see ring signs. The next rung gets the sign right on 20 of the 22 nets where it matters by more than 3%; its size error, 7%, is not distinguishable from 9%."
+
 ## Verdict
 **On the 40 six-swirl nets at half memory the rungs do not close in. All four forms are dead, each on L1, L2 and L4.** Beyond rung 2 the errors swing from side to side and grow, and then the
 equation for mu, Q loses its solution. By my committed line the core is dead **there only**: "the self-chosen series is controlled, and its step is its error, at half memory".
@@ -77,4 +85,4 @@ Solves: 1280 rungs twice, 320 for V, 250 repeats; walls: none; scored flows: non
 Turbulence, walls, many swirls. Other nets than Osmund's at half memory. Solutions beyond the first fold. Whether the series is truly asymptotic. The published papers (choice V is from memory). Whether another reading of the sentence does better.
 Files: `lines.md`, `lines_addendum.md`, `lines.sha`, `series.py`, `redo.py`, `run40arc.py`, `anal.py` with `anal_arc.log` (of record), `anal.log` (first pass), `chk1`, `chk2`, `extra`, `second`, `last`, `tail`, `toy`, `forty_arc.jsonl`.
 
-**Status (coordinator, 27 December 2026):** stored word for word; an audit is running (Rosalinde). TESTED, unjudged.
+**Status (coordinator, 27 December 2026):** stored word for word; audited, see the top.

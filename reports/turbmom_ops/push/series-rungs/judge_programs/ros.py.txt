@@ -1,0 +1,107 @@
+# Rosalinde: own order-by-order raw-moment program (degree by degree), own arc-length follower
+import numpy as np, itertools, scipy.sparse as sp
+from functools import lru_cache
+class Sector:
+    def __init__(s,nv,tr,D,sh):
+        gens=[sum(1<<a for a in t) for t in tr]; span={0}
+        for g in gens: span|={x^g for x in span}
+        want={x^(0 if sh is None else 1<<sh) for x in span}; L=[]
+        def rec(i,left,e):
+            if i==nv: L.append(tuple(e)); return
+            for v in range(left+1): rec(i+1,left-v,e+[v])
+        rec(0,D,[]); L=[e for e in L if sum((v&1)<<i for i,v in enumerate(e)) in want]; L.sort(key=lambda e:(sum(e),e))
+        s.L=L; s.ix={e:i for i,e in enumerate(L)}; s.e=np.array(L,float); s.n=len(L); s.deg=np.array([sum(e) for e in L]); s.D=D
+        def M(f):
+            r=[];c=[];v=[]
+            for i,e in enumerate(L):
+                q=f(e)
+                if q and q[0] in s.ix: r.append(i);c.append(s.ix[q[0]]);v.append(q[1])
+            return sp.csr_matrix((v,(r,c)),shape=(s.n,s.n))
+        def trio(a,b,g):
+            def f(e):
+                if e[a]==0: return None
+                h=list(e);h[a]-=1;h[b]+=1;h[g]+=1; return tuple(h),e[a]
+            return f
+        s.N=[M(trio(t[i],t[(i+1)%3],t[(i+2)%3])) for t in tr for i in range(3)]
+        def low(a):
+            def f(e):
+                if e[a]<2: return None
+                h=list(e);h[a]-=2; return tuple(h),e[a]*(e[a]-1)
+            return f
+        s.B=[M(low(a)) for a in range(nv)]
+        s.bl=[np.nonzero(s.deg==d)[0] for d in range(D+1)]; s.bl=[b for b in s.bl if len(b)]
+    def solve(s,w,E,rhs,z=None,P=None):   # (e.w) m = rhs + sum w E B m
+        P=sum((w[a]*E[a])*s.B[a] for a in range(len(w))).tocsr() if P is None else P; d=s.e@w; m=np.zeros(s.n)
+        for b in s.bl:
+            if s.deg[b[0]]==0: m[b]=z or 0.; continue
+            m[b]=(rhs[b]+P[b[0]:b[-1]+1]@m)/d[b]
+        return m
+@lru_cache(None)
+def sectors(nv,tr,D):
+    S0=Sector(nv,tr,D,None); S=[Sector(nv,tr,D,a) for a in range(nv)]; J=[]
+    for a in range(nv):
+        d=[];u=[]
+        for i,e in enumerate(S[a].L):
+            h=list(e);h[a]-=1; d.append((S0.ix[tuple(h)],e[a]) if e[a] else (0,0)); h[a]+=2; u.append(S0.ix.get(tuple(h),-1))
+        J.append((np.array([x[0] for x in d]),np.array([x[1] for x in d],float),np.array(u)))
+    return S0,S,J
+def series(net,c,E,w,K,form):
+    """returns mu_k, Q_k (O) or residual orders (S)."""
+    nv,tr,A,n,F=net; S0,S,J=sectors(nv,tr,K+2); cf=(c*np.asarray(A)).ravel(); O=form[0]=='O'
+    mk=lambda X:(sum(f*M for f,M in zip(cf,X.N)).tocsr(),sum((w[a]*E[a])*X.B[a] for a in range(nv)).tocsr())
+    N0,P0=mk(S0); NP=[mk(X) for X in S]
+    mu=np.zeros((K+1,nv));H=np.zeros((K+1,nv))      # H=Q/2
+    if not O: mu[1]=w-n; H[1]=w*E-n*F
+    q2=[S0.ix[tuple(2*(i==a) for i in range(nv))] for a in range(nv)]; q1=[S[a].ix[tuple(int(i==a) for i in range(nv))] for a in range(nv)]
+    m=[S0.solve(w,E,np.zeros(S0.n),1.,P0)]; g=[[] for a in range(nv)]
+    def src(a,k):
+        d,f,u=J[a]
+        return f*m[k][d] if form[1]=='G' else np.where(u>=0,m[k][u],0.)
+    for a in range(nv): g[a].append(S[a].solve(w,E,src(a,0),None,NP[a][1]))
+    BH=lambda X,h,v: sum(h[a]*(X.B[a]@v) for a in range(nv) if h[a])
+    for k in range(1,K+1):
+        if O:     # order k of g(x_a)=0 fixes mu_k, order k of <x_a^2>=0 fixes Q_k
+            for a in range(nv): mu[k,a]=-(NP[a][0][q1[a]]@g[a][k-1])[0]/g[a][0][q1[a]]
+            for a in range(nv): H[k,a]=(N0[q2[a]]@m[k-1])[0]/2+mu[k,a]*E[a]
+        r=N0@m[k-1]
+        for j in range(1,k+1): r=r+(S0.e@mu[j])*m[k-j]-BH(S0,H[j],m[k-j])
+        m.append(S0.solve(w,E,r,0.,P0))
+        for a in range(nv):
+            r=NP[a][0]@g[a][k-1]+src(a,k)
+            for j in range(1,k+1): r=r+(S[a].e@mu[j])*g[a][k-j]-BH(S[a],H[j],g[a][k-j])
+            g[a].append(S[a].solve(w,E,r,None,NP[a][1]))
+    R=np.array([[x[q2[a]]/E[a] for a in range(nv)] for x in m]); G=np.array([[x[q1[a]]/g[a][0][q1[a]] for x in g[a]] for a in range(nv)]).T
+    return mu,H,R,G
+def res(net,c,x,K,form):
+    nv,tr,A,n,F=net; E=np.exp(x[:nv])*F; w=np.exp(x[nv:])*n; mu,H,R,G=series(net,c,E,w,K,form)
+    if form[0]=='O': return np.r_[(mu.sum(0)+n-w)/w,(H.sum(0)+n*F-w*E)/(w*E)]
+    return np.r_[G[1:].sum(0),R[1:].sum(0)*w/n]
+def follow(net,c,K,form,dmax=.4,trace=False):
+    nv=net[0]; N=2*nv; f=lambda z: res(net,c*np.sqrt(abs(z[N])),z[:N],K,form)*1.
+    def jac(z,r):
+        J=np.empty((N,N+1))
+        for i in range(N+1): y=z.copy();y[i]+=1e-6; J[:,i]=(f(y)-r)/1e-6
+        return J
+    z=np.zeros(N+1); z[N]=1e-8; r=f(z); J=jac(z,r); t=np.r_[np.linalg.solve(J[:,:N],-J[:,N]),1.]; t/=np.linalg.norm(t); d=.03
+    for st in range(300):
+        while True:
+            hit=t[N]>0 and z[N]+d*t[N]>1; dd=(1-z[N])/t[N] if hit else d; p=z+dd*t; y=p.copy(); v=np.eye(N+1)[N] if hit else t; ok=False
+            for it in range(9):
+                r=f(y)
+                if not np.isfinite(r).all(): break
+                J=jac(y,r)
+                try: s=np.linalg.solve(np.vstack([J,v]),-np.r_[r,v@(y-p)])
+                except np.linalg.LinAlgError: break
+                y=y+s
+                if abs(s).max()<1e-9: ok=np.linalg.norm(y-p)<.3*dd+1e-6; break
+            if ok:
+                t2=np.linalg.solve(np.vstack([J,t]),np.eye(N+1)[N]); t2/=np.linalg.norm(t2); ok=t2@t>.92
+            if ok: break
+            d=dd/2
+            if d<1e-6: return 'stuck',np.sqrt(z[N]),None,None
+        z,t=y,t2; d=min(d*1.5,dmax)
+        if hit: return 'ok',1.,np.exp(z[:nv])*net[4],np.exp(z[nv:N])*net[3]
+        if t[N]<0: return 'fold',float(np.sqrt(z[N])),None,None
+        if abs(z[:N]).max()>7: return 'runoff',float(np.sqrt(z[N])),None,None
+    return 'steps',0,None,None
+def hw(net,E): w=net[4]<net[4].max(); return float((net[3]*(E-net[4]))[w].sum())

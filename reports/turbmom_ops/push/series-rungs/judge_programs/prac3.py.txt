@@ -1,0 +1,30 @@
+import subprocess; from ros import follow,hw; import numpy as np; from net import net as mk,TR,flip,Bt,Basis
+BS={D:Basis(D) for D in (10,12,14)}
+def exact(A,n,F,c,D,s=1.):
+    w=F**s; 
+    if D<=10: E,T,_,_=BS[D].solve(A,n,F,c,w)
+    else: E,T,res,_=BS[D].solve(A,n,F,c,w)
+    return E,T
+def theta(A,n,F,c,t0,D):
+    o=[]
+    for X in (A,flip(A,t0)): E,T=exact(X,n,F,c,D); o.append(T[t0]/c/Bt(X,E)[t0]*n[list(TR[t0])].sum())
+    return np.mean(o)
+def mc(A,n,F,c):
+    s='6 4 %.12g\n'%c+''.join('%.15g %.15g\n'%z for z in zip(n,F))+''.join('%d %d %d %.15g %.15g %.15g\n'%(*T,*a) for T,a in zip(TR,A)); return subprocess.run(['./mc','.01','2500000','11'],input=s,capture_output=True,text=True).stdout.strip()
+al={.2:[],.35:[],.5:[],.7:[]}
+for sd in range(5001,5013):
+    A,n,F=mk(sd); nt=np.array([n[list(T)].sum() for T in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax()); wk=F<1; h=lambda E:(n*(E-F))[wk].sum()
+    c=.02
+    while theta(A,n,F,c,t0,10)>.5: c*=1.3
+    a,b=c/1.3,c
+    for _ in range(14): m=(a+b)/2; a,b=(m,b) if theta(A,n,F,m,t0,10)>.5 else (a,m)
+    ch=(a+b)/2; out=[]
+    for x in al:
+        h1,h2=h(exact(A,n,F,ch*x,12)[0]),h(exact(A,n,F,ch*x,14)[0]); th=theta(A,n,F,ch*x,t0,14); N=(6,tuple(TR),A,n,F); q=[]
+        for K in (2,4):
+            e,_,E,w=follow(N,ch*x,K,'OG'); q.append(np.log(h(E)/h2) if E is not None else np.nan)
+        al[x].append((th,abs(h1/h2-1),*q)); out.append('%.2f th %.3f d %.0e OG %.4f %.4f'%(x,th,abs(h1/h2-1),*q))
+        if sd in (5003,5005) and x==.35 or sd==5002 and x>.3: out.append('[MC %s, solve %.5f]'%(mc(A,n,F,ch*x),h2))
+    out.append('theta at c_half, degree 14: %.3f'%theta(A,n,F,ch,t0,14))
+    print(sd,'c_half %.4f'%ch,' | '.join(out),flush=True)
+for x,v in al.items(): v=np.array(v); g=v[:,1]<2e-3; print(x,'settled',g.sum(),'theta median %.3f range %.3f %.3f'%(np.median(v[g,0]),v[g,0].min(),v[g,0].max()),'median |err| rung1,2',np.nanmedian(abs(v[g,2:]),0).round(4))

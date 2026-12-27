@@ -1,0 +1,7 @@
+import json,subprocess; from net import net as mk,TR,flip
+D={r['net']:r for r in map(json.loads,open('forty_arc.jsonl'))}
+for sd in (1,22,25):
+    r=D[sd]; A,n,F=mk(sd)
+    for tw in 'pm':
+        X=A if tw=='p' else flip(A,r['t0']); s='6 4 %.12g\n'%r['c']+''.join('%.15g %.15g\n'%z for z in zip(n,F))+''.join('%d %d %d %.15g %.15g %.15g\n'%(*T,*a) for T,a in zip(TR,X))
+        print(sd,tw,'own run h +- se',subprocess.run(['./mc','.01','3000000','7'],input=s,capture_output=True,text=True).stdout.strip(),'table',r['h'+tw],flush=True)

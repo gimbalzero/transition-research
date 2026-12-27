@@ -1,0 +1,18 @@
+// own random run: x'=-n x + c A x x + noise. Heun-type: exact OU half steps + RK4. prints h (weak swirls) from E and from trio transfer
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#define W 32
+static uint64_t s=88172645463325252ULL; static inline double U(){s^=s<<13;s^=s>>7;s^=s<<17;return (s>>11)*0x1.0p-53+1e-17;}
+static double spare;static int has; static inline double G(){ if(has){has=0;return spare;} double u,v,r;do{u=2*U()-1;v=2*U()-1;r=u*u+v*v;}while(r>=1||r==0); r=sqrt(-2*log(r)/r);spare=v*r;has=1;return u*r;}
+int m,nt,T[8][3];double A[8][3],n[6],F[6],c;
+static void f(double x[6][W],double d[6][W]){for(int a=0;a<m;a++)for(int i=0;i<W;i++)d[a][i]=0;for(int t=0;t<nt;t++)for(int j=0;j<3;j++){double*p=x[T[t][(j+1)%3]],*q=x[T[t][(j+2)%3]],*o=d[T[t][j]],k=c*A[t][j];for(int i=0;i<W;i++)o[i]+=k*p[i]*q[i];}}
+int main(int ac,char**av){double dt=atof(av[1]);long N=atol(av[2]);s^=atol(av[3])*0x9E3779B97F4A7C15ULL;scanf("%d %d %lf",&m,&nt,&c);for(int a=0;a<m;a++)scanf("%lf %lf",n+a,F+a);for(int t=0;t<nt;t++)scanf("%d %d %d %lf %lf %lf",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2);
+ static double x[6][W],y[6][W],k1[6][W],k2[6][W],k3[6][W],k4[6][W];double B[20]={0},tr[20]={0};for(int a=0;a<m;a++)for(int i=0;i<W;i++)x[a][i]=sqrt(F[a])*G();
+ for(long j=-N/20;j<N;j++){ for(int a=0;a<m;a++){double e=exp(-n[a]*dt),z=sqrt(F[a]*(1-e*e));for(int i=0;i<W;i++)x[a][i]=e*x[a][i];
+   double k=0;if(j>=0&&F[a]<.99){} for(int i=0;i<W;i++)x[a][i]+=z*G();}
+  double e0=0,e1=0;for(int a=0;a<m;a++)if(F[a]<.99)for(int i=0;i<W;i++)e0+=x[a][i]*x[a][i]/2;
+  f(x,k1);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt/2*k1[a][i];f(y,k2);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt/2*k2[a][i];f(y,k3);for(int a=0;a<m;a++)for(int i=0;i<W;i++)y[a][i]=x[a][i]+dt*k3[a][i];f(y,k4);for(int a=0;a<m;a++)for(int i=0;i<W;i++)x[a][i]+=dt/6*(k1[a][i]+2*k2[a][i]+2*k3[a][i]+k4[a][i]);
+  if(j<0)continue; for(int a=0;a<m;a++)if(F[a]<.99)for(int i=0;i<W;i++)e1+=x[a][i]*x[a][i]/2; tr[j*20/N]+=(e1-e0)/dt/W; }
+ double M=0,V=0;for(int b=0;b<20;b++){tr[b]/=N/20.;M+=tr[b]/20;}for(int b=0;b<20;b++)V+=(tr[b]-M)*(tr[b]-M);printf("%.6f %.6f\n",M,sqrt(V/19/20));}
