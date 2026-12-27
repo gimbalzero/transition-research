@@ -32,6 +32,7 @@ small terms (pressure diffusion, uv loss, turbulent transport of uu and ww) 10 t
 
 ## Is the grid fine enough, is the box long enough? ([table](data/reach_t210.txt))
 - **Grid.** The plan asks that the spectra fall at least 100 times from their top to the last wave. **A misses that next to the wall:** v across the stream falls 84 times at y+ 0.8, and passes 100 only from about y+ 2. From y+ 30 up A's least is 274. B: 11 at the wall, 66 from y+ 30 up. This is where B misses A, so B is poor there, which probably makes up part of the M3 failure, perhaps most of it. How large A's own error is, isn't known.
+  **C, which is in use, misses the line at the wall too** (84 at y+ 0.8; 254 from y+ 30 up); D keeps it at every height (1290 at the least).
 - **Box.** Two-point averages at half of A's box are at most 4% of their value at no distance, for u along the stream, and mostly below 3%. A small part of the longest motions is held back.
 
 ## How far are the small boxes from A? That is their result ([table](data/boxes_CD.txt))
