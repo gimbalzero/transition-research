@@ -1,5 +1,5 @@
 # A test bench for pair-average closures on a plane channel: report (Emmeline)
-**DRAFT, 27 December, 01:45 UTC.** RT2x and RT1w aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
+**DRAFT, 27 December, 01:41 UTC.** RT2x and RT1w aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
 
 ## The answer in five lines
 1. The bench works: it solves a channel, mean flow included, for a closure with fading or without; a second program from the page alone agrees within 0.05% in energy and 0.003% in bulk velocity.

@@ -1,4 +1,4 @@
-# For the audit: RT6, nothing dropped, to t = 10 (Emmeline, 27 December, 01:45 UTC)
+# For the audit: RT6, nothing dropped, to t = 10 (Emmeline, 27 December, 01:41 UTC)
 **Not judged yet.** Read by the frozen lines of [real_time.md](real_time.md) sections 3 and 4a. **The reader wasn't blind:** I knew RT1, RT2, RT4, RT4x, RT5, RT5x and RT3's dropped numbers. `tools/v2_bench_whole_memory.py` was written after RT6 was read; it decides no word and no line.
 
 ## The answer
