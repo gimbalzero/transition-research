@@ -1,4 +1,11 @@
 # What a weak shear does to a swirl's answer: the exact equation, and what is missing (Ottilia, 27 December 2026)
+**JUDGED (Radomir, `judge/push_shear_exact_derivation.md`, 27 December 2026): sound with limits for a flow that is round when the shear starts. Corrections, entered by the coordinator; the text below is as written:**
+- *The printed M lacks a term* that is in `formula.py`: t² P[(grad U)^T - grad U] n n^T {(k.R.k)P_(k+p) + P_(k+p)(R k)p^T + (p.m)/m² (R k)p^T} P, n = k/|k|, summed over p. It is zero for round partners and in pure strain; with it the formula is exact for any homogeneous start.
+- *"Fresh" gives zero turning* as the box's programs define it, not a negative number.
+- *The Gaussian-start test* can accuse the measurement, but agreement doesn't clear it.
+- *"No program there reads it"* is wrong: `check_srun.py` tests the turning reading.
+- *Cores 1 and 2 are closures beyond S t³*; "averages stay possible" isn't proven.
+
 Read at commit 3e259a4b. **Label: HINT**, my own algebra and programs, nobody has tested it. A candidate is not evidence.
 
 **Answer in five lines**

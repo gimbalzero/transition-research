@@ -1,0 +1,33 @@
+import numpy as np, mine
+from mine import *
+def Mparts(k,p,A,Rq):
+    P0=np.eye(3)-np.outer(k,k)/(k@k); n=np.outer(k,k)/(k@k); T=0;L=0
+    pj=lambda q: np.eye(3)-np.outer(q,q)/(q@q)
+    for q,R in ((p,Rq),(-p,Rq.conj())):
+        Q=lambda q0: 2*np.outer(q0,q0)@A@pj(q0)/(q0@q0)
+        m=k-q; s=k+q; Rk=R@k; a=k@Rk
+        T=T+P0@(Q(s)@(a*np.eye(3)+np.outer(Rk,q))+(q@m)/(m@m)*Q(q)@np.outer(Rk,q))@P0
+        L=L+P0@(A.T-A)@n@(a*pj(s)+pj(s)@np.outer(Rk,q)+(q@m)/(m@m)*np.outer(Rk,q))@P0
+    return T,L
+def one(seed,kind):
+    r=np.random.default_rng(100+seed); k=r.normal(size=3)*2;p=r.normal(size=3)*2
+    A=r.normal(size=(3,3));A-=np.eye(3)*np.trace(A)/3
+    if 'sym' in kind: A=(A+A.T)/2
+    Pp=np.eye(3)-np.outer(p,p)/(p@p); X=r.normal(size=(3,3))+(1j*r.normal(size=(3,3)) if 'cplx' in kind else 0)
+    R=Pp@X@X.conj().T@Pp if 'lop' in kind else Pp
+    kt=kmove(k,A);P=proj(kt);L=Lop(kt,A)
+    Gp=mul(P,G2(k,p,A,R),'ij,jk->ik'); g0=const(np.eye(3)-np.outer(k,k)/(k@k));g=g0.copy()
+    for _ in range(NT): g=g0+integ(mul(L,g,'ij,jk->ik'))
+    lhs=(ddt(Gp)-mul(L,Gp,'ij,jk->ik'))
+    P0=g0[0,0]
+    h=mul(formula_rate(k,p,A,R,oneC=False)-0,g,'ij,jk->ik')  # -h+M printed
+    M,Lg=Mparts(k,p,A,R)
+    hh=h.copy(); hh[2,1]-=M
+    c1=mul(formula_rate(k,p,A,R,oneC=True),g,'ij,jk->ik')
+    # integrate rate error into G at S t^3: divide by 3, same ratio
+    e=lhs[2,1]; f=lambda x: np.abs((e-x)).max()/np.abs(e).max()
+    return [f(hh[2,1]+M),f(hh[2,1]+M+Lg),f(hh[2,1]),f(c1[2,1]), np.abs(lhs[1,0]-h[1,0]).max()]
+if __name__=="__main__": print("rel miss of S t^2 rate: page formula as printed | + part along k | h only | 1c | order t")
+if __name__=="__main__":
+  for kind in ('lop real','lop cplx','round','lop real sym'):
+      for s in range(4): print(kind,s,['%.2e'%x for x in one(s,kind)])

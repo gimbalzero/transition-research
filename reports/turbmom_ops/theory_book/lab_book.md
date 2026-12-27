@@ -981,3 +981,24 @@ A replaceable u x omega with a weight for each class of trios keeps the energy e
 - Trios (small, small, large) hold straining and plain carrying together. Switching them off removes both.
 
 **Unsure.** Whether A itself is right below y+ 30, and how much of the small box's distance is the box and how much the grid. With another day: a run with half as many waves again, long enough for 2% bars.
+
+## 12-27, the exact shear term, judged (Radomir's ruling, entered by Ada)
+
+**Question.** Does Ottilia's exact first meeting of forgetting and shear stand?
+
+**Reasoning.** A second hand's short-time series, no closure, lopsided partners, any traceless gradient. The printed M misses by up to 0.70. With one more term, summed over partners p, n = k/|k|,
+
+    t² P [(grad U)^T - grad U] n n^T { (k.R.k) P_(k+p) + P_(k+p)(R k)p^T + (p.m)/m² (R k)p^T } P
+
+it agrees to 1e-15. The term was in the author's program and not on the page. It is zero for round partners.
+
+**Outcome.** *TESTED and judged, sound with limits, for a round start.* Exact demand on any closure: "Switch a weak shear on in a round flow at the moment of the nudge: at order S t³ the change of the average answer follows from pair averages alone." Form 1c without cap gives another value, among them zero for the turning part, which is +sigma t³/3 per S. The amounts in A and B belong to a made-up spectrum; only C = 1 doesn't depend on it.
+
+**Broke on.** In 1c: partners' present averages stand for their past, and linear motion acts on the nudge at its own wave only.
+
+**Taught.**
+- Compare the printed formula, not only the program, with the check: a term was lost on the way to the page.
+- "Fresh" gives zero turning in the box's definition, so the turning reading can't tell "fresh" from 1c.
+- An identity that any consistent map obeys can't clear a measurement.
+
+**Unsure.** Whether this explains the box's direction shortfall: nothing said. Everything beyond S t³ is closure. Cap on paper only.

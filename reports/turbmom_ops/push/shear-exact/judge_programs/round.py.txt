@@ -1,0 +1,44 @@
+# own A,B,C of the S t^2 rate for round shells. direct=series (no formula); fast = validated 3-point numbers not used
+import numpy as np, sys
+from mine import *
+from test2 import Mparts
+r=np.random.default_rng(7); A=r.normal(size=(3,3));A-=np.eye(3)*np.trace(A)/3
+e=(A+A.T)/2;w=(A-A.T)/2;k=np.array([0,0,1.]);P0=np.eye(3)-np.outer(k,k)
+Bm=np.array([(e[2,2]*P0).ravel(),(P0@e@P0).ravel(),(P0@w@P0).ravel()]).T
+fit=lambda X: np.linalg.lstsq(Bm,(P0@X@P0).ravel().real,rcond=None)[0]
+kt=kmove(k,A);P=proj(kt);L=Lop(kt,A);g0=const(P0);g=g0.copy()
+for _ in range(NT): g=g0+integ(mul(L,g,'ij,jk->ik'))
+def shell(x,n,m,direct=True):
+    gl,wt=np.polynomial.legendre.leggauss(n); v=(gl+1)/2;c=-1+2*v*v;wt=wt*2*v
+    ex=0;on=0;sg=0
+    for ci,wi in zip(c,wt):
+        for f in 2*np.pi*(np.arange(m)+.3)/m:
+            s=np.sqrt(1-ci*ci);p=x*np.array([s*np.cos(f),s*np.sin(f),ci]);R=np.eye(3)-np.outer(p,p)/x**2;W=wi/m/4
+            r1=formula_rate(k,p,A,R,oneC=True); on=on+W*r1[2,1]; sg=sg+W*r1[1,0]
+            if direct:
+                Gp=mul(P,G2(k,p,A,R),'ij,jk->ik'); l=ddt(Gp)-mul(L,Gp,'ij,jk->ik')
+                # lhs = rate1*g ; subtract order-t rate times g(S t)
+                l=l-0; ex=ex+W*(l[2,1]-r1[1,0]@g[1,1])
+            else:
+                rr=formula_rate(k,p,A,R); a,b=Mparts(k,p,A,R); h=rr[2,1]  # contains Mprinted
+                ex=ex+W*(h+b)
+    s=-np.trace(sg).real/2
+    return s,fit(ex)/s,fit(on)/s
+def sigq(x,n=60):
+    gl,wt=np.polynomial.legendre.leggauss(n); v=(gl+1)/2;c=-1+2*v*v;wt=wt*2*v
+    q=x*np.sqrt(1-c*c); return (wt*2*(1-c*c)/2*q*q/(1+x*x+2*x*c)).sum()/4*1.0
+if __name__=='__main__':
+    print('direct series, x=p/k: sigma | exact A B C | 1c A B C')
+    for x in (.5,1.,3.): 
+        a=shell(x,12,6); print(x,round(a[0],4),np.round(a[1],3),np.round(a[2],3)); sys.stdout.flush()
+    # spectrum, formula validated above
+    gx=np.geomspace(.03,30,25)
+    for K in (2.,4.,8.):
+        S=0;E=0;O=0;Z=0
+        for x in gx:
+            s,a,b=shell(x,16,6,False); s2=[]
+            p=x*K;W=p*p**4/(1+p*p)**(17/6)*np.exp(-.05*p);S+=W*s;E=E+W*s*a;O=O+W*s*b
+            Z+=W*s*0
+        lx=lambda kk: sum((x*K)**5/(1+(x*K)**2)**(17/6)*np.exp(-.05*x*K)*kk*kk*sigq(x/kk) for x in gx)
+        size=(lx(1.001)-lx(.999))/.002/lx(1.)
+        print('k',K,'size A',round(size,3),'beyond size: 1c',np.round(O/S-[size,0,0],3),'exact',np.round(E/S-[size,0,0],3))

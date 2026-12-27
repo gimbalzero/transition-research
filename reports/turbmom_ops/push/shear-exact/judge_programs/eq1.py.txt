@@ -1,0 +1,10 @@
+# claim 1: Eulerian G1 at order S t^3: is the change of the coupling b with the moved wave needed beside L_k's first order?
+import numpy as np, mine
+from mine import *
+r=np.random.default_rng(5);k,p=r.normal(size=(2,3))*2;A=r.normal(size=(3,3));A-=np.eye(3)*np.trace(A)/3
+Pp=np.eye(3)-np.outer(p,p)/(p@p);X=r.normal(size=(3,3));R=Pp@X@X.T@Pp
+full=G2(k,p,A,R,'u')
+src=open('mine.py').read()
+s2=src.replace("N+=-1j*mul(mul(U[a],kt[b],'i,i->'),U[b],',i->i')","N+=-1j*mul(mul(U[a],const(wave[b]),'i,i->'),U[b],',i->i')").replace("N=mul(P,N,'ij,j->i')","N=mul(P if zero else proj(const(wave[s])),N,'ij,j->i')")
+ns={'__name__':'x'};exec(s2,ns);fr=ns['G2'](k,p,A,R,'u')
+print('S t^2,S t^3 of Eulerian answer',np.abs(full[2,1]).max(),np.abs(full[3,1]).max(),'| miss if coupling kept at the birth wave',np.abs(full-fr)[2,1].max(),np.abs(full-fr)[3,1].max(),'| unsheared same',np.abs(full-fr)[:,0].max())

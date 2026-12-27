@@ -1,0 +1,144 @@
+# Radomir: closure-free second-order response, subsets of nilpotent amplitudes {n,+p,-p}; jets in t (<=3) and S (<=1)
+import numpy as np, itertools
+NT,NS=5,2
+class J:  # jet of tensors: a[t,s,...]
+    pass
+def mul(a,b,sub):  # a,b arrays [NT,NS,...]
+    l,r=sub.split('->')[0].split(','); o=sub.split('->')[1]
+    out=None
+    for i in range(NT):
+        for j in range(NT-i):
+            for p in range(NS):
+                for q in range(NS-p):
+                    x=np.einsum(sub,a[i,p],b[j,q])
+                    if out is None: out=np.zeros((NT,NS)+x.shape,complex)
+                    out[i+j,p+q]+=x
+    return out
+def inv(a):
+    out=np.zeros_like(a); out[0,0]=1/a[0,0]
+    for _ in range(4):
+        e=-mul(a,out,',->'); e[0,0]+=2; out=mul(out,e,',->')
+    return out
+def integ(a):
+    o=np.zeros_like(a)
+    for i in range(1,NT): o[i]=a[i-1]/i
+    return o
+def const(x): o=np.zeros((NT,NS)+np.shape(x),complex); o[0,0]=x; return o
+def ddt(a):
+    o=np.zeros_like(a)
+    for i in range(NT-1): o[i]=(i+1)*a[i+1]
+    return o
+def kmove(k,A):   # k(t)=exp(-A^T t)k, first order in S
+    o=const(k); o[1,1]=-A.T@k; return o
+def proj(kt):
+    k2=mul(kt,kt,'i,i->'); return const(np.eye(3))-mul(mul(kt,kt,'i,j->ij'),inv(k2),'ij,->ij')
+def Lop(kt,A):   # linear operator jet (order S)
+    k2=inv(mul(kt,kt,'i,i->')); Aj=np.zeros((NT,NS,3,3),complex); Aj[0,1]=A
+    kA=mul(kt,Aj,'i,ij->j')
+    return -Aj+2*mul(mul(kt,kA,'i,j->ij'),k2,'ij,->ij')
+def subsets(T):
+    T=sorted(T); 
+    for r in range(len(T)+1):
+        for c in itertools.combinations(T,r): yield frozenset(c)
+def response(k,p,A,v0,up,um):
+    """returns jets of the coefficient n+- of w(label,t), and u-n only"""
+    W={'n':np.array(k,float),'+':np.array(p,float),'-':-np.array(p,float)}
+    Binv=const(np.eye(3)); Binv[1,1]=-A
+    ini={'n':v0,'+':up,'-':um}
+    U={}; full=frozenset('n+-')
+    order=[s for s in sorted(subsets(full),key=len) if s]
+    wave={s:sum((W[c] for c in s),np.zeros(3)) for s in order}
+    kt={s:kmove(wave[s],A) for s in order}
+    for s in order:
+        zero=np.allclose(wave[s],0)
+        if not zero: P=proj(kt[s]); L=Lop(kt[s],A)
+        else: P=const(np.eye(3)); L=np.zeros((NT,NS,3,3),complex); L[0,1]=-A
+        N=np.zeros((NT,NS,3),complex)
+        for a in subsets(s):
+            b=s-a
+            if not a or not b: continue
+            N+=-1j*mul(mul(U[a],kt[b],'i,i->'),U[b],',i->i')
+        N=mul(P,N,'ij,j->i')
+        x0=const(ini[next(iter(s))]) if len(s)==1 else const(np.zeros(3))
+        x=x0.copy()
+        for _ in range(NT): x=x0+integ(mul(L,x,'ij,j->i')+N)
+        U[s]=x
+    # displacement eta in moving coordinates, waves kappa fixed
+    eta={}; w={}
+    for s in order:
+        # w_s needs eta of proper subsets only (u_{T0}, T0 nonempty)
+        x=U[s].copy()
+        for a in subsets(s):
+            r=s-a
+            if not a or not r: continue
+            ka=const(wave[a])
+            if r in eta: x=x+1j*mul(mul(ka,eta[r],'i,i->'),U[a],',i->i')
+            # two displacements
+            r_=sorted(r)
+            if len(r_)==2:
+                e1,e2=eta[frozenset(r_[0])],eta[frozenset(r_[1])]
+                x=x-mul(mul(mul(ka,e1,'i,i->'),mul(ka,e2,'i,i->'),',->'),U[a],',i->i')
+        w[s]=x; eta[s]=integ(mul(Binv,x,'ij,j->i'))
+    return w[full],w[frozenset('n')],U[full]
+def basis(k):
+    n=k/np.linalg.norm(k); a=np.array([1.,0,0]) if abs(n[0])<.8 else np.array([0,1.,0])
+    e1=np.cross(n,a); e1/=np.linalg.norm(e1); return e1,np.cross(n,e1)
+def G2(k,p,A,R,what='w'):
+    """3x3 jet: average over u_p with <u_i(p)u_j(p)*>=R_ij, both +p and -p partner as one pair"""
+    lam,V=np.linalg.eigh(R)
+    G=np.zeros((NT,NS,3,3),complex)
+    for e in basis(k):
+        for l,v in zip(lam,V.T):
+            if abs(l)<1e-14: continue
+            o=response(k,p,A,e,v,np.conj(v))
+            G+=l*mul(o[0] if what=='w' else o[2],const(e),'i,j->ij')
+    return G
+# formula to be tested
+def formula_rate(k,p,A,R,pieces=False,oneC=False):
+    """-h+M jets acting on nudge, for partners p and -p"""
+    k=np.array(k,float);tot=0;parts=[]
+    kt=kmove(k,A);P=proj(kt)
+    for q,Rq in ((np.array(p,float),R),(-np.array(p,float),R.conj())):
+        qt=kmove(q,A);L=Lop(qt,A)
+        g=const(np.eye(3)-np.outer(q,q)/(q@q));g0=g.copy()
+        for _ in range(NT): g=g0+integ(mul(L,g,'ij,jk->ik'))
+        # c(t)= int ds k(t).G(t)R G(s)^T.k(s)
+        a=mul(mul(kt,g,'i,ij->j'),const(Rq),'j,jk->k')
+        b=mul(kt,g,'i,ij->j')
+        c=mul(a,integ(b),'k,k->')
+        if oneC:
+            t=np.zeros((NT,NS),complex);t[1,0]=1
+            c=mul(mul(a,b,'k,k->'),t,',->')
+        s=kt+qt; pp=mul(P,qt,'ij,j->i')
+        h=2*mul(mul(c,inv(mul(s,s,'i,i->')),',->'),mul(pp,pp,'i,j->ij'),',ij->ij')
+        def Q(q0):
+            Pq=np.eye(3)-np.outer(q0,q0)/(q0@q0); return 2*np.outer(q0,q0)@A@Pq/(q0@q0)
+        P0=np.eye(3)-np.outer(k,k)/(k@k); m=k-q; Rk=Rq@k
+        M0=P0@(Q(k+q)@((k@Rk)*np.eye(3)+np.outer(Rk,q))+(q@m)/(m@m)*Q(q)@np.outer(Rk,q))@P0
+        M=np.zeros((NT,NS,3,3),complex); M[2,1]=M0
+        tot=tot-h+(0 if oneC else M)
+    return tot
+def test(seed,round_=False,lop=True):
+    r=np.random.default_rng(seed)
+    k=r.normal(size=3)*2;p=r.normal(size=3)*2
+    A=r.normal(size=(3,3));A-=np.eye(3)*np.trace(A)/3
+    Pp=np.eye(3)-np.outer(p,p)/(p@p)
+    X=r.normal(size=(3,3))+1j*r.normal(size=(3,3))
+    R=Pp@(X@X.conj().T if lop else np.eye(3))@Pp
+    out={}
+    kt=kmove(k,A);P=proj(kt);L=Lop(kt,A)
+    G=G2(k,p,A,R); Gp=mul(P,G,'ij,jk->ik')
+    g0=const(np.eye(3)-np.outer(k,k)/(k@k));g=g0.copy()
+    for _ in range(NT): g=g0+integ(mul(L,g,'ij,jk->ik'))
+    lhs=ddt(Gp)-mul(L,Gp,'ij,jk->ik')
+    for name,o in (('exact',False),('1c',True)):
+        rhs=mul(formula_rate(k,p,A,R,oneC=o),g,'ij,jk->ik')
+        if name=='exact': sc=[np.abs(lhs[1,0]).max(),np.abs(lhs[2,1]).max()]
+        out[name]=(np.abs(lhs-rhs)[1,0].max()/sc[0],np.abs(lhs-rhs)[2,1].max()/sc[1])
+    # same for the unprojected w
+    lh2=ddt(G)-mul(L,G,'ij,jk->ik'); rhs=mul(formula_rate(k,p,A,R),g,'ij,jk->ik')
+    out['unprojected']=(np.abs(lh2-rhs)[1,0].max()/sc[0],np.abs(lh2-rhs)[2,1].max()/sc[1])
+    return out
+if __name__=='__main__':
+    for s in range(6): print(s,'lopsided',test(s))
+    for s in range(3): print(s,'round',test(s,lop=False))

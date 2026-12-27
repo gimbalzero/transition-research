@@ -1,0 +1,23 @@
+import numpy as np
+from round import sigq
+# angle grid (exact for low polynomials); exact linear motion, inviscid
+gl,wt=np.polynomial.legendre.leggauss(24); f=2*np.pi*(np.arange(48)+.5)/48
+n=np.array([[np.sqrt(1-c*c)*np.cos(a),np.sqrt(1-c*c)*np.sin(a),c] for c in gl for a in f]); w=np.repeat(wt/2/48,48)
+def lin(S,t,m=200):
+    k0=n;G=np.eye(3)-n[:,:,None]*n[:,None,:];h=t/m
+    def rhs(tt,G):
+        k=k0.copy();k[:,1]-=S*tt*k0[:,0];k2=(k*k).sum(1)[:,None,None]
+        d=2*S*k[:,:,None]*(k[:,0][:,None]*G[:,1])[:,None,:]/k2; d[:,0]-=S*G[:,1]; return d
+    for i in range(m):
+        a=rhs(i*h,G);b=rhs((i+.5)*h,G+h/2*a);c=rhs((i+.5)*h,G+h/2*b);d=rhs((i+1)*h,G+h*c);G=G+h/6*(a+2*b+2*c+d)
+    return ((G[:,0,1]-G[:,1,0])*w).sum()/2, ((G[:,0,1]+G[:,1,0])*w).sum()/2
+for S,t in ((.02,.48),(.5,.24),(.5,.48),(1,.16),(1,.32)):
+    a=(np.array(lin(S,t))-np.array(lin(-S,t)))/2/S; print('linear motion S,t',S,t,'turning, xy per S',a,' turning/(S^2 t^3)',a[0]/S**2/t**3)
+# "fresh" piece as the box program forms it: L(k0)P0 times a scalar
+A=np.zeros((3,3));A[0,1]=1;P=np.eye(3)-n[:,:,None]*n[:,None,:]
+LP=np.einsum('nij,njk->nik',-A+2*n[:,:,None]*(n@A)[:,None,:],P)
+r=lambda G:(((G[:,0,1]-G[:,1,0])*w).sum()/2,((G[:,0,1]+G[:,1,0])*w).sum()/2)
+print('L P0 readings turning, xy',r(LP)); print('its part along k alone / across alone',r((np.eye(3)-P)@LP),r(P@LP))
+ps=np.geomspace(.6,32,60);dl=np.log(ps[1]/ps[0]);E=ps**4/(1+(ps/2)**2)**(17/6)*np.exp(-.1*ps);E*=1.5/(E*ps*dl).sum()
+for k in (3.5,6.3,10.):
+    s=(E*ps*dl*k*k*sum([]) if False else sum(e*p*dl*k*k*sigq(p/k) for e,p in zip(E,ps))); print('made-up spectrum k',k,'sigma',round(s,2),'sigma t^3/18 at lags 1..4',[round(s*(.048*j)**3/18,5) for j in (1,2,3,4)],'nu k^2 t lag1',.0169*k*k*.048,'sigma t^2/2 lags 1,3',s*.048**2/2,s*.144**2/2)
