@@ -1,0 +1,4 @@
+# same state as the bench's search
+follow: settled True, last stage 7 evaluations; bench: settled True, 195 rounds; energy differs by 1.1e-06, largest <uv> by 5.2e-05
+# killed after 60 s, resumed, against an unbroken run
+states 30 30 | tracks identical: True | last U and R identical: True

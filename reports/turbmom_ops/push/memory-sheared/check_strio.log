@@ -1,0 +1,28 @@
+$ python check_strio.py linear 64 6 81   (first run stopped in the verdict line, a type error; the same saved draws judged)
+linear, N 64, 6 draws
+class L: length / theory 0.999 +- 0.006
+   direction c +0.0437 +- 0.0089; exact or size +0.0432, 1c +0.0432; outside by 0.0005 
+   tensor    c -0.0013 +- 0.0100; exact or size -0.0057, 1c -0.0057; outside by 0.0045 MISS
+   -> DROPPED
+class M: length / theory 1.002 +- 0.001
+   direction c +0.0384 +- 0.0004; exact or size +0.0400, 1c +0.0400; outside by 0.0016 MISS
+   tensor    c -0.0020 +- 0.0022; exact or size +0.0010, 1c +0.0010; outside by 0.0031 MISS
+   -> DROPPED
+class E: length / theory 1.001 +- 0.001
+   direction c +0.0371 +- 0.0013; exact or size +0.0354, 1c +0.0354; outside by 0.0016 MISS
+   tensor    c +0.0054 +- 0.0014; exact or size +0.0026, 1c +0.0026; outside by 0.0028 MISS
+   -> DROPPED
+$ python check_strio.py carry 64 6 82
+carry, N 64, 6 draws
+class L: length / theory 0.986 +- 0.013
+   direction c +0.0416 +- 0.0114; exact or size +0.0442, 1c +0.0439; outside by 0.0023 MISS
+   tensor    c +0.0272 +- 0.0096; exact or size +0.0030, 1c +0.0044; outside by 0.0229 MISS
+   -> DROPPED
+class M: length / theory 1.006 +- 0.001
+   direction c +0.0392 +- 0.0014; exact or size +0.0390, 1c +0.0386; outside by 0.0001 MISS
+   tensor    c +0.0081 +- 0.0015; exact or size +0.0092, 1c +0.0105; outside by 0.0012 MISS
+   -> DROPPED
+class E: length / theory 1.000 +- 0.001
+   direction c +0.0354 +- 0.0015; exact or size +0.0336, 1c +0.0332; outside by 0.0019 MISS
+   tensor    c +0.0115 +- 0.0030; exact or size +0.0121, 1c +0.0134; outside by 0.0006 MISS
+   -> DROPPED

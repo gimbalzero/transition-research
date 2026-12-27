@@ -152,7 +152,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | at work |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
-| **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | at work |
+| **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | done |
 | **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
 | **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | done |
@@ -193,7 +193,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eustace** | log layer: helper of Honorine | | | done |
 | **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | done |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | done |
-| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
+| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | done |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
 | **Severine** | judge: does the cap keep a memory alive | neutral | | done |
 | **Rosmarin** | runner: form 1c in real time with full memory, RT6 | long runs | strict about what was checked | at work |
@@ -213,6 +213,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | at work |
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
+| **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
+| **Ghislaine** | judge: memory under shear, measured (called by Clothilde) | neutral | | done |
+| **Wigburg** | judge: the channel simulations A to E, averaging program first | neutral | | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |

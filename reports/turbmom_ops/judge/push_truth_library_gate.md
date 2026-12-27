@@ -23,7 +23,7 @@ These data never set, start, bound or adjust a number, never pick or rank rival 
 after a comparison is a new idea, says that it has seen these data, and can't use them as a test again. Data put into an equation in place of something it should predict are a diagnosis: labelled so, and no part of the rule."
 
 ## Findings
-1. **Error bars too short** (decides, C1). At a fixed push the bulk speed drifts back slowly. My estimate from the wall stress growing as bulk speed^1.75: [published value]/1.75 = 8.7 time units. Blocks of 5
+1. **Error bars too short** (decides, C1). At a fixed push the bulk speed drifts back slowly. My estimate from the wall stress growing as bulk speed^1.75: [a published value over 1.75; both numbers taken out by the coordinator, 27 December 2026] time units. Blocks of 5
    are then about 0.7 correlated and give error bars about half the true size (factor 2.05; blocks of 20: 1.28). M6 could say "settled" when it isn't. The discarded 10 units leave about a third of a starting
    offset; the drift test is there for that.
 2. **Marks open to two readings** (decides, C2). No committed script computes them. M6 names no run. Only M3 says what a failure leads to; for M1, M2, M4 and M5 nothing is said. "Undecided" has no consequence.
@@ -40,7 +40,7 @@ after a comparison is a new idea, says that it has seen these data, and can't us
    it may well end undecided. C and D have no second resolution of their own: "converged" may be said of A only.
 9. **Comparison data:** the file's header confirms "about 2061 delta/u_tau" and Re_tau near 150; it states no uncertainty. The plan rightly calls 2% a convergence line, not a spread. Its terms led this
    project to print only ratios and percentages; the plan didn't say so (C3).
-10. **Rows** (limits, C3). Guard rerun with 150 and [published value]: clear afterwards, nearest row 8.1% off. Before the solve, without an expected range, it says "can't tell yet", not "clear" as the plan has it. A small box may have
+10. **Rows** (limits, C3). Guard rerun with 150 and [published value]: clear afterwards, nearest row [distance taken out, same reason] off. Before the solve, without an expected range, it says "can't tell yet", not "clear" as the plan has it. A small box may have
     another bulk number, hence the check per run. No sealed run is touched. **Friction and bulk speed may be printed at this speed**, once the guard says clear for that run.
 11. **Use** (decides, C4). "Chooses a form" leaves two doors open: picking the last idea standing, and feeding measured pair averages into a closure and keeping what works.
 12. **Time** (limits). A to D 6.7 h; extension of A and B 4.3 h; finer run about 4 h; E 6.7 h: about 22 h one after the other, with some 27 h left. It fits only in a fixed order with E last; the plan gives none.

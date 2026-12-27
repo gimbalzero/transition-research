@@ -1,0 +1,55 @@
+commit c2c689e; cmd: python tools/v2_bench_channel.py RT5 /root/bench_states; env: OMP_NUM_THREADS=1 
+RT5 t 0.10  energy 3.9522  share of <uv> 1.017  lowest -1.7e-06 own -1.8e-05  budget miss of the last full unit -
+RT5 t 0.20  energy 2.8788  share of <uv> 0.857  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.30  energy 2.3348  share of <uv> 0.729  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.40  energy 2.0177  share of <uv> 0.632  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.50  energy 1.8273  share of <uv> 0.564  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.60  energy 1.7125  share of <uv> 0.513  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.70  energy 1.6452  share of <uv> 0.475  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.80  energy 1.6101  share of <uv> 0.446  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 0.90  energy 1.5986  share of <uv> 0.426  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 1.00  energy 1.6060  share of <uv> 0.414  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT5 t 1.10  energy 1.6295  share of <uv> 0.407  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.20  energy 1.6670  share of <uv> 0.403  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.30  energy 1.7171  share of <uv> 0.403  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.40  energy 1.7788  share of <uv> 0.406  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.50  energy 1.8512  share of <uv> 0.411  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.60  energy 1.9335  share of <uv> 0.417  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.70  energy 2.0253  share of <uv> 0.426  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.80  energy 2.1260  share of <uv> 0.437  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 1.90  energy 2.2353  share of <uv> 0.450  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 2.00  energy 2.3532  share of <uv> 0.464  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.9e-04
+RT5 t 2.10  energy 2.4792  share of <uv> 0.479  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.20  energy 2.6132  share of <uv> 0.495  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.30  energy 2.7546  share of <uv> 0.513  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.40  energy 2.9025  share of <uv> 0.531  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.50  energy 3.0558  share of <uv> 0.550  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.60  energy 3.2125  share of <uv> 0.570  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.70  energy 3.3703  share of <uv> 0.591  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.80  energy 3.5262  share of <uv> 0.609  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 2.90  energy 3.6770  share of <uv> 0.626  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 3.00  energy 3.8197  share of <uv> 0.643  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit 2.8e-05
+RT5 t 3.10  energy 3.9520  share of <uv> 0.661  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.20  energy 4.0720  share of <uv> 0.680  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.30  energy 4.1786  share of <uv> 0.697  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.40  energy 4.2710  share of <uv> 0.713  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.50  energy 4.3478  share of <uv> 0.728  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.60  energy 4.4072  share of <uv> 0.742  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.70  energy 4.4476  share of <uv> 0.754  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.80  energy 4.4682  share of <uv> 0.767  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 3.90  energy 4.4688  share of <uv> 0.781  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 4.00  energy 4.4499  share of <uv> 0.792  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -4.6e-05
+RT5 t 4.10  energy 4.4129  share of <uv> 0.800  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.20  energy 4.3598  share of <uv> 0.803  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.30  energy 4.2934  share of <uv> 0.802  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.40  energy 4.2170  share of <uv> 0.797  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.50  energy 4.1341  share of <uv> 0.789  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.60  energy 4.0481  share of <uv> 0.779  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.70  energy 3.9622  share of <uv> 0.768  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.80  energy 3.8788  share of <uv> 0.756  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 4.90  energy 3.8000  share of <uv> 0.745  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+RT5 t 5.00  energy 3.7272  share of <uv> 0.733  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-04
+row guard: clear
+WORD RT5: ran to its end  at t = 5.00; lowest average -2.8e-04, of its own wave -5.1e-04; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00
+end state: energy 3.727197324453698, sha256 of R edc0831e0125ee6bc13076e1f904890768f1b78f1b2d6b26d5991262e331227a
+DONE exit 0

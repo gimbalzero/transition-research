@@ -111,12 +111,14 @@ class Cap:
             G[s, w] = v @ H(v)
         return G
 
-    def __call__(self, G):
+    def __call__(self, G, birth=None):
+        """G -> M G with G birth G^H <= R.  birth: the averages at the birth of these G; None: a steady state, where they are R itself"""
+        birth = self.R if birth is None else birth
         jobs, keys, W = [], [], {}
         for (s, w), v in self.V.items():
             X = W[s, w] = H(v) @ G[s, w]
             r = self.e[s, w]
-            S = X @ (self.R[s, w] / self.tops[s, w]) @ H(X)
+            S = X @ (birth[s, w] / self.tops[s, w]) @ H(X)
             q = np.sqrt(r)
             if np.linalg.eigvalsh(S / q[:, None] / q)[-1] > 1 + 1e-9:
                 jobs.append((r, (S + H(S)) / 2, self.border))

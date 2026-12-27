@@ -1,0 +1,25 @@
+start jag energy 0.01 dist from Z2 99.9 %
+ it 0 nocap balance 101 % dist 99.9 % 10s
+   inner 4 waves step-limited 46 low after solve -36
+ it 1 nocap balance 5.07e+03 % dist 516 % 32s
+   inner 20 waves step-limited 150 low after solve -1.6
+ it 2 nocap balance 1.91e+03 % dist 233 % 85s
+   inner 17 waves step-limited 111 low after solve -0.72
+ it 3 nocap balance 496 % dist 82.2 % 127s
+   inner 13 waves step-limited 28 low after solve 0.0017
+ it 4 nocap balance 70.2 % dist 13.8 % 161s
+   inner 11 waves step-limited 0 low after solve 0.0016
+ it 5 nocap balance 4.7 % dist 1.25 % 191s
+   inner 10 waves step-limited 0 low after solve 0.0016
+ it 6 nocap balance 0.285 % dist 1.21 % 220s
+ cap on
+ it 7 cap balance 5.62 % dist 1.21 % 227s
+   inner 10 waves step-limited 0 low after solve 0.0016
+ it 8 cap balance 0.507 % dist 0.0656 % 255s
+   inner 8 waves step-limited 0 low after solve 0.0016
+ it 9 cap balance 0.0335 % dist 0.00556 % 280s
+   inner 10 waves step-limited 0 low after solve 0.0016
+ it 10 cap balance 0.00482 % dist 0.000844 % 309s
+   inner 9 waves step-limited 0 low after solve 0.0016
+ it 11 cap balance 0.000402 % dist 9.67e-05 % 336s
+ end dist from Z2 9.67e-05 %, evaluations 12, wall 336s

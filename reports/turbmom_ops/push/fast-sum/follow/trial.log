@@ -1,0 +1,15 @@
+# start energy 60
+no cap, start energy 60: settled True in 6 evaluations, 52 sums; rate [4.8, 3.0, 0.88, 0.11, 0.005, 0.00055]; mean flow [10.0, 6.5e-15, 9.6e-16, 3.8e-16, 3.5e-16, 5.2e-16]; lowest 0.0e+00
+cap on: settled True in 5, 35 sums; rate [0.00068, 7.6e-05, 1.1e-05, 2e-06, 4.1e-07]; energy 16.75573; maps 34, most cuts 2, lowest 0.0e+00, uncertified 0, 18 s
+# start energy 6, then the stirring taken down by prescribing the energy
+no cap, start energy 6: settled True in 6 evaluations, 43 sums; rate [1.2, 1.2, 0.22, 0.018, 0.0034, 0.00068]; mean flow [6.4, 1e-15, 7e-16, 1.9e-16, 7.8e-16, 5.2e-16]; lowest 0.0e+00
+cap on: settled True in 6, 42 sums; rate [0.00081, 0.00015, 2.9e-05, 5.7e-06, 1.2e-06, 2.9e-07]; energy 16.75573; maps 34, most cuts 2, lowest 0.0e+00, uncertified 0, 18 s
+energy 0.80 of the first: settled True in 3, stirring 0.7713, its share of the supply 0.963, rate 1e-03, mean 3e-16, lowest 0.0e+00, maps 48, 26 s
+energy 0.60 of the first: settled True in 4, stirring 0.5536, its share of the supply 0.949, rate 1e-04, mean 1e-15, lowest 0.0e+00, maps 62, 38 s
+energy 0.40 of the first: settled True in 4, stirring 0.3486, its share of the supply 0.923, rate 8e-05, mean 6e-16, lowest 0.0e+00, maps 90, 49 s
+energy 0.25 of the first: settled True in 4, stirring 0.2044, its share of the supply 0.880, rate 9e-05, mean 3e-16, lowest 0.0e+00, maps 127, 59 s
+energy 0.15 of the first: settled True in 4, stirring 0.1141, its share of the supply 0.822, rate 2e-04, mean 2e-16, lowest 0.0e+00, maps 152, 68 s
+energy 0.08 of the first: settled True in 4, stirring 0.0549, its share of the supply 0.740, rate 3e-04, mean 2e-16, lowest -5.2e-08, maps 152, 75 s
+energy 0.04 of the first: settled True in 4, stirring 0.0242, its share of the supply 0.657, rate 2e-04, mean 2e-16, lowest -4.1e-08, maps 153, 82 s
+energy 0.02 of the first: settled True in 3, stirring 0.0110, its share of the supply 0.602, rate 6e-04, mean 2e-16, lowest -1.1e-08, maps 146, 86 s
+energy 0.01 of the first: settled True in 3, stirring 0.0051, its share of the supply 0.571, rate 1e-04, mean 9e-17, lowest -2.1e-09, maps 144, 90 s

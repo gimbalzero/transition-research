@@ -1,0 +1,51 @@
+commit cd8b062e; cmd: python tools/v2_bench_factor_trials.py /root/bench_states/factor; env: OMP_NUM_THREADS=1 
+  step  1  still to go 1.0e-01 -> 2.0e-02  balance 1.88e+01 -> 3.35e+00  length 1.000  directions  3, left 9e-02  weakest motion 1e-7  worst K 1e-11 slack 4e-09
+  step  2  still to go 1.5e-02 -> 1.6e-03  balance 3.35e+00 -> 7.39e-01  length 1.000  directions  7, left 5e-02  weakest motion 1e-6  worst K 1e-11 slack 6e-09
+  step  3  still to go 2.0e-03 -> 2.2e-04  balance 7.39e-01 -> 5.88e-02  length 1.000  directions  3, left 8e-02  weakest motion 1e-6  worst K 7e-11 slack 9e-10
+  step  4  still to go 2.2e-04 -> 1.7e-05  balance 5.88e-02 -> 2.80e-03  length 1.000  directions  6, left 5e-02  weakest motion 1e-6  worst K 7e-11 slack 3e-09
+  step  5  still to go 1.7e-05 -> 1.1e-06  balance 2.80e-03 -> 1.79e-04  length 1.000  directions  7, left 6e-02  weakest motion 1e-6  worst K 7e-11 slack 2e-09
+  step  6  still to go 1.1e-06 -> 6.4e-08  balance 1.79e-04 -> 1.01e-05  length 1.000  directions  6, left 6e-02  weakest motion 1e-6  worst K 7e-11 slack 2e-09
+  step  7  still to go 6.4e-08 -> 3.9e-09  balance 1.01e-05 -> 8.54e-07  length 1.000  directions  6, left 8e-02  weakest motion 1e-6  worst K 7e-11 slack 2e-09
+  step  8  still to go 3.9e-09 -> 8.7e-10  balance 8.54e-07 -> 8.15e-08  length 1.000  directions  3, left 1e-01  weakest motion 1e-6  worst K 7e-11 slack 2e-09
+  step  9  still to go 8.7e-10 -> 1.3e-11  balance 8.15e-08 -> 3.48e-09  length 1.000  directions  6, left 4e-02  weakest motion 1e-6  worst K 7e-11 slack 2e-09
+== C7, 10% off: ended by itself; 9 steps, 47 directions, 57 evaluations, 37 s; trials given up for an uncertified cap 0; up to 2 motions cut; weakest motion 1e-06; off the known state: energy 5.6e-07, largest <uv> 6.0e-07, mean flow 1.0e-06
+  step  1  still to go 5.2e-01 -> 2.2e-01  balance 4.99e+00 -> 2.62e+00  length 0.468  directions  2, left 7e-02  weakest motion 1e-5  worst K 2e-12 slack 1e-09
+  step  2  still to go 1.0e-01 -> 6.2e-03  balance 2.62e+00 -> 3.48e-01  length 1.000  directions  4, left 4e-02  weakest motion 1e-4  worst K 2e-12 slack 4e-10
+  step  3  still to go 9.8e-03 -> 2.1e-03  balance 3.48e-01 -> 5.15e-02  length 1.000  directions  4, left 9e-02  weakest motion 1e-5  worst K 1e-12 slack 7e-10
+  step  4  still to go 4.4e-03 -> 5.8e-03  balance 5.15e-02 -> 4.86e-02  length 0.125  directions  5, left 7e-02  weakest motion 1e-4  worst K 1e-12 slack 6e-10
+  step  5  still to go 2.0e-03 -> 9.7e-04  balance 4.86e-02 -> 1.58e-02  length 1.000  directions  4, left 4e-02  weakest motion 1e-4  worst K 9e-13 slack 6e-10
+  step  6  still to go 5.5e-04 -> 6.9e-05  balance 1.58e-02 -> 1.55e-03  length 1.000  directions  1, left 9e-02  weakest motion 1e-5  worst K 1e-12 slack 6e-10
+  step  7  still to go 7.4e-05 -> 3.8e-06  balance 1.55e-03 -> 1.08e-04  length 1.000  directions  4, left 7e-02  weakest motion 1e-5  worst K 1e-12 slack 6e-10
+  step  8  still to go 3.9e-06 -> 1.8e-07  balance 1.08e-04 -> 1.01e-05  length 1.000  directions  3, left 9e-02  weakest motion 1e-5  worst K 2e-12 slack 6e-10
+  step  9  still to go 1.8e-07 -> 2.9e-08  balance 1.01e-05 -> 6.72e-07  length 1.000  directions  3, left 7e-02  weakest motion 1e-5  worst K 2e-12 slack 6e-10
+  step 10  still to go 2.9e-08 -> 1.1e-09  balance 6.72e-07 -> 1.31e-08  length 1.000  directions  4, left 2e-02  weakest motion 1e-5  worst K 2e-12 slack 6e-10
+  step 11  still to go 1.1e-09 -> 2.7e-11  balance 1.31e-08 -> 7.32e-10  length 1.000  directions  3, left 6e-02  weakest motion 1e-5  worst K 2e-12 slack 6e-10
+== 12 modes, floor 1e-4, 2% off: ended by itself; 11 steps, 37 directions, 53 evaluations, 46 s; trials given up for an uncertified cap 0; up to 4 motions cut; weakest motion 1e-04; off the known state: energy 7.5e-06, largest <uv> 6.3e-05, mean flow 1.7e-06
+  step  1  still to go 3.0e+00 -> 3.0e+00  balance 5.03e+01 -> 3.16e+01  length 0.160  directions  3, left 4e-02  weakest motion 1e-7  worst K 2e-11 slack 8e-09
+  step  2  still to go 7.2e+00 -> 7.1e+00  balance 3.16e+01 -> 2.77e+01  length 0.043  directions  4, left 1e-01  weakest motion 1e-7  worst K 1e-11 slack 9e-09
+  step  3  still to go 9.4e+00 -> 9.3e+00  balance 2.77e+01 -> 2.77e+01  length 0.011  directions  5, left 8e-02  weakest motion 1e-7  worst K 1e-11 slack 6e-09
+  step  4  still to go 2.1e+01 -> nan  balance 2.77e+01 -> 2.77e+01  length 0.000  directions  8, left 7e-02  weakest motion 1e-7  worst K 5e-11 slack 1e-08  STOPS: step
+== 18 modes, floor 1e-6, 2% off: stopped: step; 4 steps, 20 directions, 35 evaluations, 55 s; trials given up for an uncertified cap 0; up to 6 motions cut; weakest motion 1e-06; off the known state: energy 1.7e-02, largest <uv> 1.6e-02, mean flow 1.7e-02
+  step  1  still to go 3.8e-01 -> 2.3e-01  balance 1.27e+01 -> 7.80e+00  length 0.298  directions  4, left 6e-02  weakest motion 1e-7  worst K 2e-11 slack 4e-09
+  step  2  still to go 1.6e-01 -> 7.5e-02  balance 7.80e+00 -> 4.80e+00  length 0.492  directions  4, left 8e-02  weakest motion 1e-7  worst K 2e-10 slack 3e-09
+  step  3  still to go 9.3e-02 -> 6.0e-02  balance 4.80e+00 -> 4.52e+00  length 0.250  directions  4, left 1e-01  weakest motion 1e-7  worst K 2e-11 slack 1e-08
+  step  4  still to go 7.0e-02 -> 4.7e-02  balance 4.52e+00 -> 3.61e+00  length 0.337  directions  4, left 8e-02  weakest motion 1e-7  worst K 2e-11 slack 1e-08
+  step  5  still to go 1.1e-01 -> 7.0e-02  balance 3.61e+00 -> 3.58e+00  length 0.165  directions  5, left 5e-02  weakest motion 1e-7  worst K 4e-11 slack 1e-08
+  step  6  still to go 2.3e-01 -> 2.5e-01  balance 3.58e+00 -> 3.57e+00  length 0.008  directions  4, left 7e-02  weakest motion 1e-7  worst K 3e-11 slack 1e-08
+  step  7  still to go 2.1e-02 -> 1.1e-02  balance 3.57e+00 -> 2.36e+00  length 0.500  directions  4, left 6e-02  weakest motion 1e-7  worst K 4e-11 slack 1e-08
+  step  8  still to go 1.8e-02 -> 2.2e-02  balance 2.36e+00 -> 2.21e+00  length 0.125  directions  3, left 9e-02  weakest motion 1e-7  worst K 2e-11 slack 1e-08
+  step  9  still to go 1.0e-02 -> 8.2e-03  balance 2.21e+00 -> 2.21e+00  length 1.000  directions  4, left 5e-02  weakest motion 1e-7  worst K 2e-11 slack 7e-10
+  step 10  still to go 1.6e-02 -> 7.9e-03  balance 2.21e+00 -> 1.93e+00  length 1.000  directions  1, left 6e-02  weakest motion 1e-7  worst K 2e-11 slack 3e-09
+  step 11  still to go 7.8e-03 -> 5.3e-03  balance 1.93e+00 -> 3.60e-01  length 1.000  directions  1, left 4e-02  weakest motion 1e-7  worst K 2e-11 slack 7e-09
+  step 12  still to go 3.2e-03 -> 1.1e-03  balance 3.60e-01 -> 2.83e-02  length 1.000  directions  2, left 3e-02  weakest motion 1e-7  worst K 2e-11 slack 1e-09
+  step 13  still to go 2.6e-03 -> 7.7e-03  balance 2.83e-02 -> 2.13e-02  length 0.500  directions  3, left 9e-02  weakest motion 1e-7  worst K 2e-11 slack 2e-09
+  step 14  still to go 6.9e-04 -> 5.5e-04  balance 2.13e-02 -> 4.91e-03  length 1.000  directions  3, left 4e-02  weakest motion 1e-7  worst K 1e-11 slack 4e-09
+  step 15  still to go 1.8e-03 -> 1.5e-03  balance 4.91e-03 -> 4.10e-03  length 0.250  directions  3, left 8e-02  weakest motion 1e-7  worst K 4e-12 slack 1e-08
+== 18 modes, floor 1e-6, shaken by 10%: stopped: evaluations; 15 steps, 49 directions, 81 evaluations, 140 s; trials given up for an uncertified cap 0; up to 6 motions cut; weakest motion 1e-06; off the known state: energy 7.3e-06, largest <uv> 1.2e-05, mean flow 1.3e-06
+  step  1  still to go 2.5e+01 -> 2.6e+01  balance 1.07e+04 -> 1.02e+04  length 0.007  directions  2, left 4e-02  weakest motion 1e-10  worst K 2e-09 slack 9e-09
+  step  2  still to go 6.6e+01 -> 6.6e+01  balance 1.02e+04 -> 9.44e+03  length 0.001  directions  3, left 4e-02  weakest motion 1e-10  worst K 2e-09 slack 9e-09
+  step  3  still to go 6.3e+00 -> 6.2e+00  balance 9.44e+03 -> 9.23e+03  length 0.008  directions  3, left 3e-02  weakest motion 1e-10  worst K 3e-09 slack 9e-09
+  step  4  still to go 7.5e+00 -> 7.5e+00  balance 9.23e+03 -> 9.05e+03  length 0.007  directions  3, left 4e-02  weakest motion 1e-10  worst K 4e-09 slack 9e-09
+  step  5  still to go 1.1e+01 -> nan  balance 9.05e+03 -> 9.05e+03  length 0.000  directions  3, left 8e-02  weakest motion 1e-10  worst K 5e-10 slack 1e-08  STOPS: step
+== 18 modes, floor 1e-9, 2% off: stopped: step; 5 steps, 14 directions, 27 evaluations, 59 s; trials given up for an uncertified cap 0; up to 7 motions cut; weakest motion 1e-09; off the known state: energy 2.0e-02, largest <uv> 2.0e-02, mean flow 2.0e-02
+DONE exit 0

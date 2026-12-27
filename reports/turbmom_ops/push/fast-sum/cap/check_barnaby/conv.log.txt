@@ -1,0 +1,8 @@
+round 0 balance 2.44 % from Z3 0 % from Z2 2.71 % minR/top 0.0017 uncert 0 33s
+round 1 balance 1.38 % from Z3 0.379 % from Z2 3.03 % minR/top 0.0016 uncert 0 29s
+round 2 balance 0.877 % from Z3 0.447 % from Z2 3.11 % minR/top 0.0016 uncert 0 30s
+round 3 balance 0.74 % from Z3 0.498 % from Z2 3.16 % minR/top 0.0016 uncert 0 29s
+round 4 balance 0.622 % from Z3 0.531 % from Z2 3.2 % minR/top 0.0017 uncert 0 28s
+round 5 balance 0.57 % from Z3 0.557 % from Z2 3.23 % minR/top 0.0017 uncert 0 27s
+round 6 balance 0.534 % from Z3 0.577 % from Z2 3.26 % minR/top 0.0017 uncert 0 27s
+round 7 balance 0.502 % from Z3 0.594 % from Z2 3.29 % minR/top 0.0017 uncert 0 27s

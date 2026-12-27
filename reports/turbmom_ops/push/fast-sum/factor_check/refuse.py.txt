@@ -1,0 +1,31 @@
+"""The guard's refusal in the driver at 3914d90e, tried from inside: a stand-in RowGuard that raises where told. No flow is solved; the real guard isn't asked."""
+import sys; R=sys.argv[1]; sys.path[:0]=[R+"/src",R+"/tools",R+"/validation"]
+import numpy as np, tempfile, contextlib
+from pathlib import Path
+import v2_bench_factor_search as D
+events=[]; WHAT=[None]
+class Fake:
+    def __init__(s,*a,**k): pass
+    @contextlib.contextmanager
+    def solve(s,*a,**k): events.append("asked"); yield s
+    def result(s,**k):
+        if WHAT[0]=="near": raise D.NearRow("x")
+        if WHAT[0]=="none": raise D.Incomplete("no such flow")
+        if WHAT[0]=="other": raise D.Incomplete("can't compare")
+    def close(s,dropped=None): events.append("closed")
+D.RowGuard=Fake; D.LADDER=[(20,2.5)]; D.HARD=1
+class P:
+    def map(self,*a): return map(*a)
+ch=D.small(20); A=np.stack([np.stack([np.eye(ch.n)+0j]*ch.nw)]*2); A[:,0]=0; U=np.ones(ch.phi.shape[1])
+class Quick(D.FN.Newton):
+    def solve(self,U,A,st=None,keep=None,clock=None):
+        if WHAT[0]=="crash": raise ZeroDivisionError
+        return U,A,dict(word="converged",more="",steps=1,directions=1,uncertified=0,m=None)
+D.FN.Newton=Quick; D.begin=lambda *a:("clear",[(U,A),(U,A)])
+for w in ("near","none","other","crash"):
+    f=Path(tempfile.mkdtemp(dir=sys.argv[2])); D.save(f/"ladder.pkl",{(20,2.5):"hard"}); print("== refusal of kind",w)
+    for i in (1,2):
+        WHAT[0]=w if i==1 else None if w!="crash" else "crash"; events.clear()
+        try: D.newton(ch,"S1",f,U,A,0,D.AGES,False,P()) if w in("other","crash") else D.part_a(f,P())
+        except Exception as x: print("  ended by",type(x).__name__)
+        print("  time",i,": guard",events,"; kept:",sorted(p.name for p in f.glob("*.refused")))

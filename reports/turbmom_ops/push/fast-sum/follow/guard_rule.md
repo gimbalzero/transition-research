@@ -1,0 +1,4 @@
+# The row guard and the trials of the following program (Fitzwilliam, 2026-12-26; pushed before the next solve)
+**What happened.** The first trial of `run.py` on the small stirred flow at Re_tau 20 (swirl energy 12, no cap) was refused by the guard after the solve: so strong a stirring slows the mean flow below what the guard takes for a channel. The refusal stands. The solve counts for nothing, no state or number of it is kept.
+**Rule from now on, as in Emmeline's `first_user.md`:** the first energy is halved from 12 (6, 3, 1.5, ...) until the guard accepts Re_tau and Re_b together in one call. Every refused state is dropped, and the log says so. With the cap on, or on the path, a refusal ends the run and the coordinator decides.
+The two earlier trials (`trial.py`) went through the guard with both numbers in one call and were accepted.

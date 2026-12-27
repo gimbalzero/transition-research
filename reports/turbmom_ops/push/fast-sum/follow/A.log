@@ -1,0 +1,8 @@
+commit b141ded2; cmd: python -W ignore reports/turbmom_ops/push/fast-sum/follow/run.py A /tmp/claude-0/s/907839068124/scratchpad/follow_A; env: OMP_NUM_THREADS=1 
+commit b141ded2 | program files as committed | sha256 of all fdd45bf42bea27a6 | A
+no cap energy 12.0000 stirring +94.61326 | failed (ValueError) in 1 evaluations, 47 sums: rate 1.5e+00, mean flow 5e+00 | shape moved 0.0% | stirring's share of the supply 0.662, largest <uv> 2.960, lowest average -2e-17 (own -2e-17), maps 0, most cuts 0, uncertified 0 | 171 s
+no cap energy 24.0000 stirring -589.85650 | failed (linear solve left 0.97) in 2 evaluations, 85 sums: rate 1.4e+04, mean flow 8e-15 | shape moved 0.0% | stirring's share of the supply 0.954, largest <uv> 0.939, lowest average -1e-01 (own -1e+00), maps 0, most cuts 0, uncertified 0 | 804 s
+no cap energy 48.0000 stirring +525.54862 | failed (linear solve left 0.16) in 1 evaluations, 55 sums: rate 3.7e+00, mean flow 2e+01 | shape moved 0.0% | stirring's share of the supply 0.662, largest <uv> 11.840, lowest average -2e-17 (own -2e-17), maps 0, most cuts 0, uncertified 0 | 1009 s
+WORD: no stirred state without the cap; nothing followed
+state 4d887a76326f2393 1722932 bytes
+DONE exit 0

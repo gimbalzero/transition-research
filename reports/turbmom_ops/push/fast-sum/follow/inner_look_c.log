@@ -1,0 +1,11 @@
+commit f398aac8 | energy 0.2289 | cases no_cap
+   no_cap step 5: left 6.6e-01 | 207 s
+   no_cap step 10: left 4.1e-01 | 412 s
+   no_cap step 15: left 3.4e-01 | 590 s
+   no_cap step 20: left 2.8e-01 | 777 s
+   no_cap step 25: left 1.7e-01 | 959 s
+   no_cap step 30: left 1.6e-02 | 1151 s
+   no_cap step 35: left 7.1e-04 | 1327 s
+no_cap: steps to 0.1 27, to 0.01 31, at step 30 1.6e-02, end 7.1e-04; what the answer really leaves 2.5e-01
+   guided system: smallest stretches [0.0011 0.045  0.0548 0.0783 0.1213 0.1427], middle 0.944, largest 9.91; values nearest zero [-0.005+0.j     0.039+0.j    -0.08 +0.j     0.138+0.014j  0.138-0.014j]
+   softest direction sits in (0, 4) 0.99, (0, 8) 0.01, (4, 4) 0.00, (0, 12) 0.00; R itself in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00

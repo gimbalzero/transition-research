@@ -1,0 +1,7 @@
+partners' change by linear motion alone, against exact motion, swirls 2 to 4           7.4e-03  limit 3e-02  pass
+partners' change by linear motion alone, against exact motion, swirls 5 to 7           1.1e-02  limit 3e-02  pass
+partners' change by linear motion alone, against exact motion, swirls 8 to 10          1.8e-02  limit 3e-02  pass
+unsheared gain against Dashiell's transfer                                             5.3e-04  limit 2e-02  pass
+unsheared loss against Dashiell's transfer                                             5.2e-04  limit 2e-02  pass
+energy: gain and loss of all waves cancel, lopsided averages in shear                  3.5e-11  limit 1e-05  pass
+ALL PASS

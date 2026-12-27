@@ -1,0 +1,6 @@
+none, weakest 1e-4: M B within 3e-08 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 3e-06 to 1e-05; both changed maps certified in 15
+one empty: M B within 6e-08 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 2e-06 to 3e-05; both changed maps certified in 6
+two empty: M B within 3e-08 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 2e-06 to 4e-05; both changed maps certified in 5
+three empty: M B within 3e-08 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 5e-07 to 2e-05; both changed maps certified in 7
+two tiny: M B within 5e-05 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 3e-06 to 5e-05; both changed maps certified in 5
+three tiny: M B within 5e-05 of B (line 1e-4: 15 of 15); 'memory not settled' said in 0 of 15; M G apart 5e-07 to 4e-04; both changed maps certified in 6

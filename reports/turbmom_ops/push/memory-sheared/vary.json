@@ -1,0 +1,32 @@
+{
+ "trio L": {
+  "largest": 0.5902696813191487,
+  "resolved": false,
+  "passed": true
+ },
+ "trio M": {
+  "largest": 0.185455420444963,
+  "resolved": true,
+  "passed": true
+ },
+ "trio E": {
+  "largest": 0.03520785655949936,
+  "resolved": true,
+  "passed": true
+ },
+ "single 2.5-5": {
+  "largest": 0.009894042216303467,
+  "resolved": true,
+  "passed": true
+ },
+ "single 5-8": {
+  "largest": 0.013854689283721293,
+  "resolved": true,
+  "passed": true
+ },
+ "single 8-12.7": {
+  "largest": 0.05481147543601467,
+  "resolved": true,
+  "passed": true
+ }
+}

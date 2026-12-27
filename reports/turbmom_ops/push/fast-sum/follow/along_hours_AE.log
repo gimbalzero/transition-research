@@ -1,0 +1,18 @@
+commit 889b3707 | program files CHANGED SINCE THE COMMIT | sha256 of all 4ea685a8cc4398c8 | first hidden=S hours=0.004
+laminar flow and its linear response: lowest average over the largest 0e+00
+state energy 0.0100 stirring +0.02979 | solved in 2 evaluations, 5 sums: rate 1.9e-05, mean flow 2e-17 | shape changed 0.0% | stirring's share of the supply 0.593, largest <uv> 0.002, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 3 s
+state energy 0.0125 stirring +0.03728 | solved in 2 evaluations, 5 sums: rate 4.2e-06, mean flow 4e-17 | shape changed 0.0% | stirring's share of the supply 0.593, largest <uv> 0.002, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 5 s
+state energy 0.0152 stirring +0.04535 | solved in 1 evaluations, 1 sums, step 0.2500: rate 4.0e-04, mean flow 9e-17 | shape changed 0.1% | stirring's share of the supply 0.594, largest <uv> 0.003, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 6 s
+state energy 0.0185 stirring +0.05525 | solved in 2 evaluations, 5 sums, step 0.2500: rate 6.4e-06, mean flow 4e-17 | shape changed 0.2% | stirring's share of the supply 0.594, largest <uv> 0.004, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 8 s
+state energy 0.0225 stirring +0.06727 | solved in 1 evaluations, 1 sums, step 0.2500: rate 2.3e-04, mean flow 3e-16 | shape changed 0.1% | stirring's share of the supply 0.595, largest <uv> 0.004, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 9 s
+state energy 0.0274 stirring +0.08202 | solved in 2 evaluations, 5 sums, step 0.2500: rate 9.1e-06, mean flow 4e-17 | shape changed 0.2% | stirring's share of the supply 0.596, largest <uv> 0.005, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 12 s
+state energy 0.0333 stirring +0.09993 | solved in 1 evaluations, 1 sums, step 0.2500: rate 6.4e-04, mean flow 5e-16 | shape changed 0.2% | stirring's share of the supply 0.596, largest <uv> 0.006, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 12 s
+state energy 0.0405 stirring +0.12209 | solved in 2 evaluations, 5 sums, step 0.2500: rate 2.6e-05, mean flow 2e-16 | shape changed 0.4% | stirring's share of the supply 0.597, largest <uv> 0.008, lowest average 0e+00 (own 0e+00), maps 0, most cuts 0, uncertified 0 | 15 s
+out of time; the solve under way is dropped
+WORD: not finished -- in a box that leaves out the wave by which laminar flow is unstable at this speed | q turns at [] | energy turns at [] | states solved 8 | beyond the line for negative averages 0 | last energy 0.0405, stirring +0.1221
+state bde52511f2886101 49949 bytes
+--- again
+commit 889b3707 | program files CHANGED SINCE THE COMMIT | sha256 of all 4ea685a8cc4398c8 | first hidden=S hours=0.004
+resumed at end with 8 states
+WORD: not finished -- in a box that leaves out the wave by which laminar flow is unstable at this speed | q turns at [] | energy turns at [] | states solved 8 | beyond the line for negative averages 0 | last energy 0.0405, stirring +0.1221
+state bde52511f2886101 49949 bytes

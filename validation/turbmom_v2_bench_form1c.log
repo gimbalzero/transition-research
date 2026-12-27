@@ -1,0 +1,19 @@
+C7  start energy 6, step 0.05: what still changes, swirls and mean flow: within the line 1e-05
+    negative averages: none; most motions cut at one age 2
+C7  start energy 60, step 0.05: what still changes, swirls and mean flow: within the line 1e-05
+    negative averages: none; most motions cut at one age 2
+C7  start energy 6, step 0.2: what still changes, swirls and mean flow: within the line 1e-05
+    negative averages: none; most motions cut at one age 2
+C7  births whole: 6, 0.05: what still changes, swirls and mean flow: within the line 1e-05
+    negative averages: none; most motions cut at one age 2
+C7  births whole: 60, 0.2: what still changes, swirls and mean flow: within the line 1e-05
+    negative averages: none; most motions cut at one age 2
+The plan's 1e-6 (mean flow 1e-7) isn't reached by every run, and which ones miss it changes from machine to machine: words on stderr, kept in reports/turbmom_ops/push/bench/run_logs/form1c_settling.txt
+C7  form 1c, other start and other step: bulk velocity, energy, largest <uv>: within the line 1e-03
+C8  demand G R G^H <= R broken after the map, in borders: within the line 1e-03
+C8  maps without certificate: 0; any map made: True
+C7  births whole, other start and other step: within the line 1e-03
+C7  births whole against births as projector: within the line 1e-03
+C8  births whole: demand G R G^H <= R broken after the map, in borders: within the line 1e-03
+C8  births whole, maps without certificate: 0; any map made: True
+stop and resume bit-identical: True

@@ -1,0 +1,55 @@
+commit c2c689e; cmd: python tools/v2_bench_channel.py RT4 /root/bench_states; env: OMP_NUM_THREADS=1 
+RT4 t 0.10  energy 3.9558  share of <uv> 1.019  lowest -2.7e-04 own -3.3e-04  budget miss of the last full unit -
+RT4 t 0.20  energy 2.8798  share of <uv> 0.857  lowest -3.6e-07 own -6.2e-07  budget miss of the last full unit -
+RT4 t 0.30  energy 2.3350  share of <uv> 0.728  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT4 t 0.40  energy 2.0177  share of <uv> 0.632  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -
+RT4 t 0.50  energy 1.8272  share of <uv> 0.563  lowest -6.4e-12 own -2.5e-09  budget miss of the last full unit -
+RT4 t 0.60  energy 1.7123  share of <uv> 0.513  lowest -1.9e-11 own -1.2e-08  budget miss of the last full unit -
+RT4 t 0.70  energy 1.6450  share of <uv> 0.475  lowest -2.2e-10 own -1.5e-08  budget miss of the last full unit -
+RT4 t 0.80  energy 1.6098  share of <uv> 0.446  lowest -3.1e-10 own -3.0e-08  budget miss of the last full unit -
+RT4 t 0.90  energy 1.5984  share of <uv> 0.426  lowest -2.9e-10 own -3.9e-08  budget miss of the last full unit -
+RT4 t 1.00  energy 1.6058  share of <uv> 0.414  lowest -2.3e-10 own -4.1e-08  budget miss of the last full unit -
+RT4 t 1.10  energy 1.6293  share of <uv> 0.406  lowest -1.8e-10 own -4.2e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.20  energy 1.6668  share of <uv> 0.403  lowest -1.3e-10 own -3.9e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.30  energy 1.7170  share of <uv> 0.403  lowest -9.0e-11 own -3.5e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.40  energy 1.7787  share of <uv> 0.406  lowest -6.4e-11 own -3.1e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.50  energy 1.8511  share of <uv> 0.411  lowest -3.8e-10 own -2.6e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.60  energy 1.9334  share of <uv> 0.417  lowest -3.3e-10 own -2.2e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.70  energy 2.0252  share of <uv> 0.426  lowest -3.9e-10 own -1.8e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.80  energy 2.1259  share of <uv> 0.437  lowest -3.2e-10 own -1.4e-08  budget miss of the last full unit 2.9e-04
+RT4 t 1.90  energy 2.2353  share of <uv> 0.450  lowest -1.1e-09 own -1.4e-08  budget miss of the last full unit 2.9e-04
+RT4 t 2.00  energy 2.3532  share of <uv> 0.463  lowest -2.4e-09 own -1.3e-08  budget miss of the last full unit 2.9e-04
+RT4 t 2.10  energy 2.4792  share of <uv> 0.478  lowest -3.5e-09 own -1.2e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.20  energy 2.6131  share of <uv> 0.495  lowest -4.5e-09 own -1.5e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.30  energy 2.7542  share of <uv> 0.512  lowest -5.9e-09 own -2.1e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.40  energy 2.9019  share of <uv> 0.530  lowest -8.1e-09 own -3.0e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.50  energy 3.0546  share of <uv> 0.549  lowest -1.1e-08 own -3.8e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.60  energy 3.2106  share of <uv> 0.569  lowest -1.4e-08 own -4.6e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.70  energy 3.3672  share of <uv> 0.589  lowest -1.8e-08 own -5.5e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.80  energy 3.5213  share of <uv> 0.607  lowest -1.5e-08 own -6.2e-08  budget miss of the last full unit 2.8e-05
+RT4 t 2.90  energy 3.6693  share of <uv> 0.623  lowest -7.7e-09 own -7.1e-08  budget miss of the last full unit 2.8e-05
+RT4 t 3.00  energy 3.8085  share of <uv> 0.640  lowest -8.4e-09 own -7.7e-08  budget miss of the last full unit 2.8e-05
+RT4 t 3.10  energy 3.9362  share of <uv> 0.657  lowest -7.5e-09 own -8.0e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.20  energy 4.0504  share of <uv> 0.674  lowest -7.8e-09 own -8.5e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.30  energy 4.1502  share of <uv> 0.689  lowest -1.2e-08 own -8.8e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.40  energy 4.2347  share of <uv> 0.703  lowest -1.4e-08 own -8.9e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.50  energy 4.3030  share of <uv> 0.715  lowest -1.5e-08 own -8.9e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.60  energy 4.3538  share of <uv> 0.726  lowest -1.3e-08 own -8.4e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.70  energy 4.3862  share of <uv> 0.738  lowest -1.2e-08 own -7.6e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.80  energy 4.3999  share of <uv> 0.752  lowest -1.3e-08 own -6.4e-08  budget miss of the last full unit -4.5e-05
+RT4 t 3.90  energy 4.3951  share of <uv> 0.764  lowest -1.3e-08 own -4.8e-08  budget miss of the last full unit -4.5e-05
+RT4 t 4.00  energy 4.3725  share of <uv> 0.775  lowest -1.1e-08 own -3.1e-08  budget miss of the last full unit -4.5e-05
+RT4 t 4.10  energy 4.3335  share of <uv> 0.781  lowest -9.8e-09 own -1.7e-08  budget miss of the last full unit -1.1e-04
+RT4 t 4.20  energy 4.2802  share of <uv> 0.783  lowest -7.6e-09 own -1.3e-08  budget miss of the last full unit -1.1e-04
+RT4 t 4.30  energy 4.2156  share of <uv> 0.781  lowest -5.1e-09 own -8.8e-09  budget miss of the last full unit -1.1e-04
+RT4 t 4.40  energy 4.1429  share of <uv> 0.777  lowest -2.9e-09 own -6.7e-09  budget miss of the last full unit -1.1e-04
+RT4 t 4.50  energy 4.0654  share of <uv> 0.770  lowest -1.1e-09 own -4.3e-09  budget miss of the last full unit -1.1e-04
+RT4 t 4.60  energy 3.9859  share of <uv> 0.761  lowest -4.0e-10 own -2.1e-09  budget miss of the last full unit -1.1e-04
+RT4 t 4.70  energy 3.9071  share of <uv> 0.751  lowest -6.7e-10 own -8.3e-10  budget miss of the last full unit -1.1e-04
+RT4 t 4.80  energy 3.8309  share of <uv> 0.742  lowest -1.3e-09 own -1.6e-09  budget miss of the last full unit -1.1e-04
+RT4 t 4.90  energy 3.7590  share of <uv> 0.732  lowest -1.9e-09 own -2.4e-09  budget miss of the last full unit -1.1e-04
+RT4 t 5.00  energy 3.6924  share of <uv> 0.722  lowest -2.4e-09 own -3.1e-09  budget miss of the last full unit -1.1e-04
+row guard: clear
+WORD RT4: ran to its end  at t = 5.00; lowest average -4.0e-04, of its own wave -1.2e-03; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00
+end state: energy 3.6924163061400157, sha256 of R 99686049605e67a45f017cb0d006d1ca12b6d85b8f294047b3bdfec2cecfbc7c
+DONE exit 0

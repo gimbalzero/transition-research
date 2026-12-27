@@ -1,0 +1,6 @@
+# are the files of a run that was killed and gone on with the same, digit by digit, as those of a run left alone?  python factor_road_compare.py WHOLE KILLED
+import glob, os, pickle, sys
+import numpy as np
+for f in sorted(glob.glob(sys.argv[1] + '/*.found')):
+    a, b = (pickle.load(open(x, 'rb')) for x in (f, os.path.join(sys.argv[2], os.path.basename(f))))
+    print(os.path.basename(f), all(np.array_equal(a[k], b[k]) for k in a if k in 'UAR'))

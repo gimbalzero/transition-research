@@ -1,0 +1,37 @@
+commit 3914d90e; cmd: python -W ignore tools/v2_bench_factor_search.py a /root/bench_states/fa; env: OMP_NUM_THREADS=1 
+17:50:20 start: Re_tau 120, strength 10
+17:50:21 start_120_10: ended by ValueError: cannot convert float NaN to integer, at t = 0.16
+17:50:21 start: Re_tau 120, strength 10: blew up on the way
+17:50:21 start: Re_tau 120, strength 5
+Traceback (most recent call last):
+  File "/root/fa_checkout/tools/v2_bench_factor_search.py", line 356, in <module>
+    part_a(where, workers)
+    ~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/fa_checkout/tools/v2_bench_factor_search.py", line 207, in part_a
+    how, states = begin(Re, q, folder, pool)
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fa_checkout/tools/v2_bench_factor_search.py", line 173, in begin
+    how, got = guarded(ch, name, folder, solve)
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fa_checkout/tools/v2_bench_factor_search.py", line 70, in guarded
+    U, rest = solve()
+              ~~~~~^^
+  File "/root/fa_checkout/tools/v2_bench_factor_search.py", line 166, in solve
+    x = r.step()
+  File "/root/fa_checkout/src/turbmom/v2_bench_run.py", line 350, in step
+    self.m.step()
+    ~~~~~~~~~~~^^
+  File "/root/fa_checkout/src/turbmom/v2_bench.py", line 613, in step
+    Gc = [c(g, r) for g, r in zip(G, old)]
+          ~^^^^^^
+  File "/root/fa_checkout/src/turbmom/v2_bench_run.py", line 328, in go
+    G = inside(c, G, birth)
+  File "/root/fa_checkout/src/turbmom/v2_bench_cap.py", line 123, in __call__
+    if np.linalg.eigvalsh(S / q[:, None] / q)[-1] > 1 + 1e-9:
+       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 1359, in eigvalsh
+    w = gufunc(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 150, in _raise_linalgerror_eigenvalues_nonconvergence
+    raise LinAlgError("Eigenvalues did not converge")
+numpy.linalg.LinAlgError: Eigenvalues did not converge
+DONE exit 1

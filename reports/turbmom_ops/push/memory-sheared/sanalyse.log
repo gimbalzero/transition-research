@@ -1,0 +1,43 @@
+
+SET A: 60 windows, dissipation / stirring 0.98, all finite True, kmax eta 1.51: sound
+trio L: void (plan, amendment 1)
+trio M: void (plan, amendment 1)
+trio E: void (plan, amendment 1)
+single 2.5-5
+  tensor    c -0.0191 [-0.0212, -0.0172]; partners round -0.0320, 1c -0.0244; clock 1.06; start, fluid / theory 1.01
+  chi +1.71 [+1.43, +1.97], widened by 0.20 (theory's step 0.19) to [+1.23, +2.17]; label +0.35, fresh -0.38; without matching +1.86; own shape +1.71
+  direction c +0.0185 [+0.0172, +0.0199]; 1c +0.0228, partners round +0.0211
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided
+  mean length at S = 0.5: -0.21% [-0.23, -0.20] shorter
+single 5-8
+  tensor    c -0.0130 [-0.0143, -0.0117]; partners round -0.0292, 1c -0.0185; clock 1.06; start, fluid / theory 1.00
+  chi +1.51 [+1.38, +1.64], widened by 0.21 (theory's step 0.19) to [+1.18, +1.84]; label +0.19, fresh -0.33; without matching +1.64; own shape +1.50
+  direction c +0.0173 [+0.0163, +0.0182]; 1c +0.0225, partners round +0.0207
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided
+  mean length at S = 0.5: -0.22% [-0.24, -0.20] shorter
+single 8-12.7
+  tensor    c -0.0137 [-0.0149, -0.0124]; partners round -0.0274, 1c -0.0157; clock 1.09; start, fluid / theory 1.00
+  chi +1.17 [+1.08, +1.28], widened by 0.26 (theory's step 0.21) to [+0.81, +1.55]; label +0.11, fresh -0.31; without matching +1.34; own shape +1.17
+  direction c +0.0193 [+0.0184, +0.0203]; 1c +0.0233, partners round +0.0219
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided | weak
+  mean length at S = 0.5: -0.21% [-0.24, -0.18] shorter
+
+SET C: 40 windows, dissipation / stirring 1.04, all finite True, kmax eta 1.51: sound
+single 2.5-5
+  tensor    c -0.0193 [-0.0210, -0.0178]; partners round -0.0319, 1c -0.0236; clock 1.05; start, fluid / theory 1.00
+  chi +1.53 [+1.32, +1.73], widened by 0.21 (theory's step 0.20) to [+1.10, +1.94]; label +0.39, fresh -0.39; without matching +1.64; own shape +1.53
+  direction c +0.0183 [+0.0171, +0.0195]; 1c +0.0233, partners round +0.0215
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided
+single 5-8
+  tensor    c -0.0129 [-0.0147, -0.0110]; partners round -0.0289, 1c -0.0170; clock 1.05; start, fluid / theory 1.00
+  chi +1.34 [+1.19, +1.50], widened by 0.23 (theory's step 0.21) to [+0.97, +1.73]; label +0.24, fresh -0.35; without matching +1.43; own shape +1.34
+  direction c +0.0162 [+0.0150, +0.0175]; 1c +0.0228, partners round +0.0208
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided
+single 8-12.7
+  tensor    c -0.0120 [-0.0136, -0.0104]; partners round -0.0268, 1c -0.0133; clock 1.05; start, fluid / theory 1.00
+  chi +1.10 [+0.98, +1.23], widened by 0.29 (theory's step 0.23) to [+0.69, +1.51]; label +0.15, fresh -0.32; without matching +1.18; own shape +1.10
+  direction c +0.0181 [+0.0167, +0.0195]; 1c +0.0223, partners round +0.0207
+  WORDS: change of the answer: yes, 1c's way; form 1c's: undecided | weak
+
+JOINT  singles (three sizes, A and C): yes, 1c's way; undecided; trios (M and E): no joint word
+READING: single swirls: yes, 1c's way; undecided
