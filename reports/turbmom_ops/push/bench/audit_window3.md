@@ -7,6 +7,8 @@
 **The wording for RT1 and RT4x together, the judge's; it replaces my sentence:**
 > "Screen-grade, one start, one box, one coarse net, step 0.02: with its memory cut at 1.5 or at 3 units, and with the bench's border and birth rule, form 1c keeps swirls alive for 20 units, from t = 10 on without a trend beyond 1% a unit, though energy still swings by 1 to 3%. The two cuts agree within about 3% in energy and largest <uv> from t = 2 to 20; memory older than 3 units is dropped in both and untested. The exact equations on the same waves, averaged over 128 draws with one common mean flow and no plane-average swirl, also keep them alive; form 1c's energy ends 26 to 30% higher with either cut. Half the step was tested to t = 8 and a finer border to t = 5, both with the shorter cut only. A window can make a state look steady; this is no steady state of form 1c."
 
+*Since then (27 December, by the outcome table of [late_checks.md](late_checks.md)):* "a finer border to t = 5" reads "a finer border to t = 20": RT5x gave the same word, within 0.06% of RT1.
+
 **Forbidden until RT6 and the closed figures are in** (the judge): "form 1c" without the cut as subject; "the memory hardly matters", "3 units is enough", "converged in the window"; that memory fades or lasts. **Also after them:** a steady state; a real channel, friction, a row; that cap or fading keeps the swirls alive; two independent confirmations.
 
 ## The lines

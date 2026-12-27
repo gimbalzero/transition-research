@@ -49,7 +49,7 @@ There, step 0.04 let strongly stirred flows run away ([factor_search_plan.md](fa
 ## Where I would attack this
 1. **The start** carries 1.48 times the stress a steady mean flow can hold. The first units are its settling, and may decide what comes after.
 2. **The window.** Memory older than 1.5 units is dropped. RT4 tests 3 units only to t = 5. RT6 (nothing dropped) and RT4x (window 3, to 20) are separate and get their own audit. The figures on what the cut drops are closed and wait for the owner.
-3. **Birth rule and border** are rules of the arithmetic, not of the equation. RT5 tests the border to t = 5; births whole were tested on small cases only, not at Re_tau 150.
+3. **Birth rule and border** are rules of the arithmetic, not of the equation. RT5 and RT5x test the border to t = 20; births whole were tested on small cases only, not at Re_tau 150.
 4. **One net, one box, one start.** Nothing was refined.
 5. **The same page behind two programs.** Anatole's second program agrees on four cases, but takes its definitions from mine; the big case only to t = 1.
 6. **"Lives" has soft lines:** 10% of the wall stress and slopes of 0.01 a unit, fixed before the runs. Over the last 5 units energy still moved 1.4% and <uv> 1.8%.

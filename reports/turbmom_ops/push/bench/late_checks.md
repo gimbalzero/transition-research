@@ -52,3 +52,15 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 | RT5x | Leander | 19:12:00 | 038a5f57 | the same; basis the same at all 75 births held |
 | RT1w | Philibert | 19:12:11 | 038a5f57 | the same; from the start, no state loaded |
 | RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; from the message of Evariste, the new log lines not pushed yet |
+
+## Results, each entered after its guard line and WORD line were seen
+**RT5x, border 1e-8, to t = 20** (0ca0963c on `claude/push-rt5`; ended 00:05 UTC on 27 December, one launch, no restart; read 00:06). Row guard clear. **Word: "lives for 20 units"**, as RT1.
+| Against RT1 | Energy | Largest <uv> | Line |
+|---|---|---|---|
+| any time, t = 1 to 10 | 0.06% | 0.05% | within 5% |
+| any time, t = 10 to 20 | 0.04% | 0.04% | within 5% |
+| slopes, t = 10 to 20, a unit | +0.0017 (RT1 +0.0016) | +0.0019 (+0.0019) | within 0.01 |
+
+**Outcome by the table:** the sentence on RT1 now says "a finer border was tested to t = 20". Budget missed by at most 0.03% in any unit; no negative averages after t = 1, where RT1 had at most -1.9e-8 of the largest: those were the border's. **It says nothing on step, births or window,** and the word hangs on the end time as RT1's does. [Numbers](run_logs/late_compare.log).
+
+**RT1w, RT2x:** running, not read.
