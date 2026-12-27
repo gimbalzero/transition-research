@@ -1,3 +1,3 @@
-How far: closures done; exact draws of start II running, 20 of 20 sets done (`run/logs/draws_II.log`), all finite.
-Expected end: draws about 18:40 UTC, report about 19:15 UTC.
-Odd: exchange sum of start II's short-age mirror closures missed (2.1e-12, line 1e-12), stays recorded; rounding in the cap. Earlier: C8 at S = 0, start I, first set missed by noise, second set met.
+How far: done. Both starts drawn and read; report.md, book_entry.md and cells.md written; waits for the audit.
+Expected end: reached.
+Odd: two check lines missed and repeated with the judge's leave (short-age noise at start I; exchange sum of start II's short-age closures, rounding in the cap). Local files with averages are kept until the audit.

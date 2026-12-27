@@ -1,2 +1,13 @@
 start I d 2 S tau0 0 age 1 pairs 2000 | M again 0.203, printed 0.204
 start I d 2 S tau0 0 age 1.5 pairs 2000 | M again 0.159, printed 0.160
+start I d 2 S tau0 2 age 1 pairs 2000 | M again 0.091, printed 0.091
+start I d 2 S tau0 2 age 1.5 pairs 2000 | M again 0.093, printed 0.091
+start I d 2 S tau0 4 age 1 pairs 2000 | M again 0.106, printed 0.105
+start I d 2 S tau0 4 age 1.5 pairs 2000 | M again 0.142, printed 0.139
+start II d 2 S tau0 0 age 1 pairs 2000 | M again 0.193, printed 0.194
+start II d 2 S tau0 0 age 1.5 pairs 2000 | M again 0.152, printed 0.154
+start II d 2 S tau0 2 age 1 pairs 2000 | M again 0.099, printed 0.100
+start II d 2 S tau0 2 age 1.5 pairs 2000 | M again 0.113, printed 0.113
+start II d 2 S tau0 4 age 1 pairs 2000 | M again 0.113, printed 0.114
+start II d 2 S tau0 4 age 1.5 pairs 2000 | M again 0.149, printed 0.151
+largest difference 0.0025

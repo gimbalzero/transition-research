@@ -85,7 +85,7 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 
 **Its outcome** (`logs/all_waves_I.log`, `logs/all_waves_II.log`): all lines met for both starts. Exchange sums on all waves: at most 1.0e-15 overall, 1.1e-15 age by age. Y on all waves against the mirror: 2.1e-13 (start I), 9.1e-14 (start II), line 1e-6.
 
-**Start I is complete**, read before start II's short-age closures were solved. Its outcome is kept apart, in `start_I.md`, while the exchange sum is being ruled on: a judge of that question should not open it or `logs/cells_I.log`.
+**Both starts are complete:** `cells.md`, `report.md`. Start I was read before start II's short-age closures were solved, and its outcome was kept apart until the exchange sum had been ruled on.
 
 **A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. The folder was deleted (nothing had been saved) and the set was made after the push; the seed fixes the draws.
 
