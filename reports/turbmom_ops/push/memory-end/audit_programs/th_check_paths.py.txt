@@ -1,0 +1,57 @@
+"""Second method: real particles in U + eps u, linear nudge, nothing expanded. Partner u_q = exp(-i om t) c (its own given linear law), so averages are steady."""
+import os
+import numpy as np, age, sys
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm
+N=3;M=int(sys.argv[1]);nu=.05;T=1.5;om=.7
+unit=(.6,1.1);kI=(1,1);qI=(1,-2)
+Uf=lambda y:2*(1-y*y+.25*y**3)
+Lov={qI:-1j*om*np.eye(2*N),(-1,2):1j*om*np.eye(2*N)}
+net=age.Net([kI,qI],unit,N,M,nu,Uf,guests=True,half=False,Lover=Lov)
+net.nud=[kI];net.tri={kI:[(q,m) for q,m in net.tri[kI] if q in (qI,(-1,2))]}
+rng=np.random.default_rng(5);r=lambda:(rng.normal(size=2*N)+1j*rng.normal(size=2*N))*np.exp(-.3*np.tile(np.arange(N),2))
+c=r();c/=np.linalg.norm(c);v0=r();v0/=np.linalg.norm(v0)
+# particles
+V=Lg.legvander(net.y,M-1);iV=np.linalg.inv(V);y0=net.y;nth=16;th=2*np.pi*np.arange(nth)/nth
+kk=np.array(net.k[kI]);qq=np.array(net.k[qI])
+inds={n:(kI[0]+n*qI[0],kI[1]+n*qI[1]) for n in (-2,-1,0,1,2)}
+big=age.Net([inds[n] for n in inds]+[qI],unit,N,M,nu,Uf,guests=False,half=False,Lover=Lov)
+Lc={i:np.einsum('jy,ayc->jac',iV,big.f[i]) for i in big.f};Lg1={i:np.einsum('jy,iayc->jiac',iV,big.G1[i]) for i in big.f}
+Nq={}
+for n in inds:
+    for s,q in ((1,qI),(-1,(-1,2))):
+        if n-s in inds:Nq[(n,s)]=big.pr(inds[n],big.pair(q,inds[n-s]))
+du=np.array([0,0,0.]);
+def run(eps,ns):
+    h=T/ns;Y=np.tile(y0,(nth,1)).ravel();ph0=np.repeat(th,M);np_=len(Y)
+    def F(t,s):
+        v,xi,de=s;cu=np.exp(-1j*om*t)*c;dv={}
+        for n in inds:
+            z=big.L[inds[n]]@v[n]
+            for sg,cc in ((1,cu),(-1,ct(cu))):
+                if n-sg in inds:z=z-eps*np.einsum('mcb,c,b->m',Nq[(n,sg)],cc,v[n-sg])
+            dv[n]=z
+        y=Y+xi[1];Vy=Lg.legvander(y,M-1);th_=ph0+qq[0]*(Uf(Y)*t+xi[0])+qq[1]*xi[2];e=np.exp(1j*th_)          # phase of the partner at the particle
+        uq=np.einsum('pj,jac,c->ap',Vy,Lc[qI],cu)*e;gq=np.einsum('pj,jiac,c->iap',Vy,Lg1[qI],cu)*e
+        u=2*eps*uq.real;gu=2*eps*gq.real
+        ek=np.exp(1j*(kk[0]*xi[0]+kk[1]*xi[2]))                                                             # exp(ik.(X - mean label))
+        vv=sum(np.einsum('pj,jac,c->ap',Vy,Lc[inds[n]],v[n])*np.exp(1j*n*th_) for n in inds)*ek
+        dU=2*(-2*y+.75*y*y)
+        dx=u.copy();dx[0]+=Uf(y)-Uf(Y)
+        rd=vv+np.einsum('ip,iap->ap',de,gu)
+        dd=rd.copy();dd[0]+=dU*de[1];dd=dd-1j*kk[0]*Uf(Y)*de
+        return (dv,dx,dd),rd
+    ct=np.conj;s=({n:(v0+0j if n==0 else 0*v0) for n in inds},np.zeros((3,np_)),np.zeros((3,np_),complex))
+    ad=lambda s,k,a:({n:s[0][n]+a*k[0][n] for n in inds},s[1]+a*k[1],s[2]+a*k[2])
+    for i in range(ns):
+        t=i*h;a,_=F(t,s);b,_=F(t+h/2,ad(s,a,h/2));cc,_=F(t+h/2,ad(s,b,h/2));d,_=F(t+h,ad(s,cc,h))
+        s=ad(ad(ad(ad(s,a,h/6),b,h/3),cc,h/3),d,h/6)
+    rd=F(T,s)[1].reshape(3,nth,M).mean(1);return big.pr(kI,rd)
+ns=int(sys.argv[2]);W0=run(0,ns);a=(run(.02,ns)-W0)/4e-4;b=(run(.04,ns)-W0)/16e-4;W2=(4*a-b)/3
+print('linear answer: particles against exp(LT)',np.linalg.norm(W0-expm(net.L[kI]*T)@v0));print('second-order part, size',np.linalg.norm(W2))
+R={kI:np.eye(2*N)+0j,qI:np.outer(c,c.conj())}
+# R in march is by nudge ids: give all
+for J in (12,24,48,96):
+    w,_=age.march(net,R,T,J,'full',cap=False,lin2=True);x=w[kI][J]@v0;print('J',J,'miss',np.linalg.norm(x-W2)/np.linalg.norm(W2),flush=True)
+for d in 'hSZDF':
+    w,_=age.march(net,R,T,48,'full',cap=False,lin2=True,drop=d);print('  without',d,np.linalg.norm(w[kI][48]@v0-W2)/np.linalg.norm(W2))

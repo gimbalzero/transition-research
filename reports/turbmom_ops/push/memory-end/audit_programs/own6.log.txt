@@ -1,0 +1,20 @@
+own, 6 modes, N1 II c2 nu .02 J 72 blow-up at None cap gap 0e+00 energy sum 8e-16 s 11
+  age  1.5  e 0.3494  R-size 2.87  |Y(12)| 0.5896  change 0.1258  op x step 1.28
+  age  3.0  e 0.1214  R-size 1.39  |Y(12)| 0.5896  change 0.0286  op x step 1.41
+  age  6.0  e 0.02075  R-size 0.618  |Y(12)| 0.5896  change 0.0031  op x step 1.48
+  age  7.5  e 0.01005  R-size 0.779  |Y(12)| 0.5896  change 0.0011  op x step 1.49
+  age  9.0  e 0.006239  R-size 1.14  |Y(12)| 0.5896  change 0.0005  op x step 1.49
+  age 10.0  e 0.006358  R-size 1.58  |Y(12)| 0.5896  change 0.0003  op x step 1.50
+  age 12.0  e 0.0185  R-size 3.43  |Y(12)| 0.5896  change 0.0001  op x step 1.49
+  age 15.0  e 0.2739  R-size 13.6  |Y(12)| 0.5896  change 0.0001  op x step 1.51
+  age 18.0  e 5.817  R-size 62.9  |Y(12)| 0.5896  change 0.0000  op x step 1.80
+own, 6 modes, N1 II c2 nu .02 J 144 blow-up at None cap gap 0e+00 energy sum 7e-16 s 74
+  age  1.5  e 0.3483  R-size 2.87  |Y(12)| 0.5853  change 0.1214  op x step 0.64
+  age  3.0  e 0.1211  R-size 1.39  |Y(12)| 0.5853  change 0.0283  op x step 0.70
+  age  6.0  e 0.02074  R-size 0.617  |Y(12)| 0.5853  change 0.0031  op x step 0.74
+  age  7.5  e 0.01005  R-size 0.777  |Y(12)| 0.5853  change 0.0011  op x step 0.74
+  age  9.0  e 0.006228  R-size 1.14  |Y(12)| 0.5853  change 0.0005  op x step 0.75
+  age 10.0  e 0.006324  R-size 1.57  |Y(12)| 0.5853  change 0.0003  op x step 0.75
+  age 12.0  e 0.01828  R-size 3.41  |Y(12)| 0.5853  change 0.0001  op x step 0.75
+  age 15.0  e 0.2695  R-size 13.5  |Y(12)| 0.5853  change 0.0001  op x step 0.75
+  age 18.0  e 5.708  R-size 62.4  |Y(12)| 0.5853  change 0.0000  op x step 0.89

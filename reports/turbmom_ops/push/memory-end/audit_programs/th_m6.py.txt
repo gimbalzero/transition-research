@@ -1,0 +1,18 @@
+import m5dummy as m5,tp,numpy as np
+go=m5.go
+for N,M in((3,32),(4,40),(6,48),(10,64),(14,80)):
+    o={}
+    for t in(False,True):
+        ag=tp.load(t);n=ag.made('N1',N=N,M=M);R=ag.state(ag.made('N1',N=N,M=M,guests=False),'II');k=(0,1);z=np.zeros((2*N,2*N),complex);w=z.copy()
+        for q,m in n.tri[k]:
+            r=R[q] if q in R else (R[(-q[0],-q[1])].conj() if (-q[0],-q[1]) in R else None)
+            if r is None: continue
+            e=np.tensordot(n.Hk[(q,k)],np.einsum('iyc,cd->iyd',n.f[q],r).conj(),3);w+=e
+            if q[0]==0:z+=e
+        o[t]=z,w
+    b=slice(N,N+3)
+    print('modes',N,'first 3 u-motions of streak (0,1), k_x=0 partners: item',np.round(np.diag(o[False][0][b,b]).real,3),'true',np.round(np.diag(o[True][0][b,b]).real,3),'| all partners but (1,-1): item',np.round(np.diag(o[False][1][b,b]).real,3),'true',np.round(np.diag(o[True][1][b,b]).real,3),flush=True)
+go(True,'N1','guests','II','a',12.,192,3,32,.02)
+go(True,'N2','guests','II','a',12.,96,3,32,.02)
+go(True,'N2','guests','II','a',12.,192,3,32,.02)
+go(True,'N1','shares','II','a',12.,192,3,32,.02)

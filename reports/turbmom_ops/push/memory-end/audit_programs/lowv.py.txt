@@ -1,0 +1,20 @@
+import my,numpy as np
+ev=lambda A:np.linalg.eigvals(A).real.max()
+for nn in('N1','N2'):
+  for N in(3,6,10):
+    h,u=my.NETS[nn]
+    if N<=6:
+      s0=my.setup(h,u,N=N,M=32)
+      for st in('I','II'):
+        R=my.state(s0,st)
+        for nu in(.02,.002,.0002):
+            s=my.setup(h,u,N=N,M=32,nu=nu);o=my.march(s,R,12.,48 if N==3 else 32,'linh',False) if N==3 else None
+            # late operator: rebuild from the last ages
+            line=[]
+            for j,k in enumerate(h):
+                l0=ev(s.L[k])
+                if o:
+                    g=o['G'][k];late=np.log(np.linalg.norm(g[-1])/np.linalg.norm(g[-9]))/(8*o['dt']);line.append((k,round(l0,3),round(late,3)))
+                else:line.append((k,round(l0,3)))
+            print(nn,N,st,nu,'wave, growth of L alone, late rate of G' if o else 'L alone',line,flush=True)
+            if not o and st=='I':pass

@@ -1,0 +1,2 @@
+true 1-P | N1 guests II c1 T 12.0 J 96 modes 4 nu 0.02 broken 0.0 | 6: e 2 K 4.1 dY 0.0065; 12: e 74 K 1.6e+02 dY 0.9997;
+item 1-P | N1 guests III c1 T 12.0 J 96 modes 4 nu 0.02 broken 0.0 | 6: e 0.32 K 27 dY 0.0007; 12: e 1.7e+02 K 3.1e+02 dY 0.9990;

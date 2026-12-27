@@ -1,0 +1,59 @@
+"""Edelburg: real particles, two label phases, finite nudge of both signs (real field), fields by truncated linear motion in U + eps u. Net's own U, nu .02."""
+import numpy as np,sys,my
+cj=np.conj;kI=(1,1);qI=tuple(int(x) for x in sys.argv[1].split(','));T=float(sys.argv[2]);ns=int(sys.argv[3]);om=.4
+h=my.NETS['N1'];s0=my.setup(h[0],h[1],M=20)
+rng=np.random.default_rng(11);r=lambda:(rng.normal(size=6)+1j*rng.normal(size=6))*np.exp(-.3*np.tile(np.arange(3),2))
+c=r();c/=np.linalg.norm(c);v0=r();v0/=np.linalg.norm(v0)
+nq=(-qI[0],-qI[1]);L={qI:-1j*om*np.eye(6),nq:1j*om*np.eye(6)}
+chain=[(kI[0]+n*qI[0],kI[1]+n*qI[1]) for n in(-2,-1,0,1,2)]
+s=my.setup([kI,qI],h[1],M=20,Lgiven=L)
+# extra waves by a helper net
+x=my.setup([i for i in chain if i!=(0,0)]+[qI],h[1],M=20,Lgiven=L)
+b=x.b;assert all(i in b for i in chain)
+Qm=x.P(nq,cj(b[qI]))
+def br(m,p,q):return x.P(m,np.einsum('iyb,ixyc->xybc',b[p],x.g[q])+np.einsum('iyc,ixyb->xybc',b[q],x.g[p]))
+B1={n:br(chain[n],qI,chain[n-1]) for n in range(1,5)};B2={n:br(chain[n],nq,chain[n+1]) for n in range(4)}
+deg=12;Vi=np.linalg.pinv(np.polynomial.polynomial.polyvander(x.y,deg))
+pc={i:np.einsum('dy,xym->dxm',Vi,b[i]) for i in chain+[qI]}
+Uc=np.array([1.5,0,-2.1,0,-.9]);dUf=lambda y:np.polynomial.polynomial.polyval(y,Uc)
+na=12;y0=x.y;P1,P2,Yl=np.meshgrid(2*np.pi*np.arange(na)/na,2*np.pi*np.arange(na)/na,y0,indexing='ij');P1,P2,Yl=(a.ravel() for a in(P1,P2,Yl))   # phases of k and q at the label
+kk,qq=x.k[kI],x.k[qI]
+def fld(v,eps,t,al,X):                                                       # X: dx,y,dz from the mean label
+    ek=np.exp(1j*(P1+kk[0]*X[0]+kk[1]*X[2]));eq=np.exp(1j*(P2+qq[0]*(X[0]+dUf(Yl)*t)+qq[1]*X[2]))
+    V=np.polynomial.polynomial.polyvander(X[1],deg);cu=np.exp(-1j*om*t)*c
+    u=2*eps*((V@(pc[qI]@cu))*eq[:,None]).real.T
+    w=2*sum((V@(pc[i]@v[n]))*(ek*np.exp(1j*kk[0]*dUf(Yl)*t)*eq**(n-2))[:,None] for n,i in enumerate(chain)).real.T
+    return u,w
+def rate(v,eps,t):
+    cu=np.exp(-1j*om*t)*c;cm=Qm@cj(cu);o=[]
+    for n,i in enumerate(chain):
+        z=x.L[i]@v[n]
+        if n>0:z=z-eps*np.einsum('mbc,b,c->m',B1[n],cu,v[n-1])
+        if n<4:z=z-eps*np.einsum('mbc,b,c->m',B2[n],cm,v[n+1])
+        o.append(z)
+    return o
+def run(eps):
+    al=1e-3;dt=T/ns;v=[v0*(n==2)+0j for n in range(5)];X={g:np.array([0*Yl,Yl,0*Yl]) for g in(al,-al)}
+    def f(v,X,t):
+        d={}
+        for g in X:
+            u,w=fld(v,eps,t,g,X[g]);d[g]=u+g*w;d[g][0]+=dUf(X[g][1])-dUf(Yl)
+        return rate(v,eps,t),d
+    ad=lambda v,X,k,a:([p+a*q for p,q in zip(v,k[0])],{g:X[g]+a*k[1][g] for g in X})
+    for i in range(ns):
+        t=i*dt;a=f(v,X,t);b_=f(*ad(v,X,a,dt/2),t+dt/2);c_=f(*ad(v,X,b_,dt/2),t+dt/2);d=f(*ad(v,X,c_,dt),t+dt)
+        for kq,wt in((a,1/6),(b_,1/3),(c_,1/3),(d,1/6)):v,X=ad(v,X,kq,dt*wt)
+    tot={}
+    for g in X:u,w=fld(v,eps,T,g,X[g]);tot[g]=u+g*w
+    W=(tot[al]-tot[-al])/(2*al);dem=(W*np.exp(-1j*(P1+kk[0]*dUf(Yl)*T))).reshape(3,na,na,-1).mean((1,2));return x.P(kI,dem)
+from scipy.linalg import expm
+w0=run(0.);e1=float(sys.argv[4]);a=(run(e1)-w0)/e1**2;b2=(run(2*e1)-w0)/(4*e1**2);W=(4*a-b2)/3
+print('q',qI,'age',T,'linear answer miss %.1e'%np.linalg.norm(w0-expm(x.L[kI]*T)@v0),'second-order part',np.linalg.norm(W),'eps spread',np.linalg.norm(a-b2)/np.linalg.norm(W),flush=True)
+R={kI:np.eye(6)+0j,qI:np.outer(c,cj(c))}
+s.half=[kI];s.trip={kI:[(q,m) for q,m in s.trip[kI] if q in(qI,nq)]}
+import copy
+class W_: pass
+def kern(J,drop=''):
+    s2=copy.copy(s);s2.ids=[qI,nq];s2.half=[kI,qI];s2.trip={kI:s.trip[kI],qI:[]};return my.march(s2,R,T,J,lin=True,drop=drop)[kI][J]@v0
+for J in(24,48):print('  J',J,'miss of my kernel %.5f'%(np.linalg.norm(kern(J)-W)/np.linalg.norm(W)),flush=True)
+print('  without',{d:round(float(np.linalg.norm(kern(24,d)-W)/np.linalg.norm(W)),3) for d in 'hSZDF'})

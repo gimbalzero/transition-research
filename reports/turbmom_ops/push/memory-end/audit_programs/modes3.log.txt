@@ -1,0 +1,18 @@
+N1 guests II c2 T 18.0 J 288 modes 6 nu 0.02 broken 0.0 | 6: e 0.021 K 0.61 dY 0.0031; 12: e 0.017 K 3.3 dY 0.0001; 18: e 5 K 59 dY 0.0000;
+N1 guests II c2 T 18.0 J 144 modes 6 nu 0.02 broken 0.0 | 6: e 0.021 K 0.6 dY 0.0031; 12: e 0.015 K 3 dY 0.0001; 18: e 3.7 K 50 dY 0.0000;
+N1 shares II c2 T 24.0 J 192 modes 6 nu 0.02 broken 0.0 | 6: e 0.034 K 0.57 dY 0.0094; 12: e 0.0018 K 0.18 dY 0.0005; 18: e 0.00063 K 0.34 dY 0.0001; 24: e 0.0035 K 0.97 dY 0.0000;
+N1 shares II b T 24.0 J 192 modes 6 nu 0.02 broken 0.0 | 6: e 0.032 K 0.59 dY 0.0091; 12: e 0.0017 K 0.16 dY 0.0004; 18: e 0.00042 K 0.28 dY 0.0001; 24: e 0.0019 K 0.73 dY 0.0000;
+N1 guests I c2 T 24.0 J 192 modes 6 nu 0.02 broken 0.0 | 6: e 0.0032 K 0.18 dY 0.0022; 12: e 3.1e-05 K 0.021 dY 0.0000; 18: e 3.8e-07 K 0.0024 dY 0.0000; 24: e 4.8e-09 K 0.00028 dY 0.0000;
+N1 guests III c2 T 24.0 J 192 modes 6 nu 0.02 broken 0.0 | 6: e 0.00072 K 0.11 dY 0.0025; 12: e 7.3e-07 K 0.0045 dY 0.0000; 18: e 8.7e-10 K 0.00016 dY 0.0000; 24: e 1.1e-12 K 5.6e-06 dY 0.0000;
+N1 guests II b T 36.0 J 288 modes 6 nu 0.005 broken 0.0 | 6: e 0.052 K 1 dY 0.0136; 12: e 0.051 K 1 dY 0.0036; 18: e 0.08 K 1 dY 0.0082; 24: e 0.12 K 1 dY 0.0135; 36: e 0.13 K 1 dY 0.0124;
+N1 guests II b T 36.0 J 288 modes 6 nu 0.002 broken 0.0 | 6: e 0.066 K 1 dY 0.0196; 12: e 0.085 K 1 dY 0.0082; 18: e 0.14 K 1 dY 0.0366; 24: e 0.15 K 1 dY 0.0535; 36: e 0.16 K 1 dY 0.0401;
+N1 guests II b T 36.0 J 288 modes 6 nu 0.0002 broken 0.0 | 6: e 0.077 K 1 dY 0.0243; 12: e 0.11 K 1 dY 0.0171; 18: e 0.16 K 1 dY 0.0728; 24: e 0.18 K 1 dY 0.1066; 36: e 0.19 K 1 dY 0.1284;
+N1 guests II b T 12.0 J 192 modes 6 nu 0.005 broken 0.0 | 6: e 0.052 K 1 dY 0.0138; 12: e 0.053 K 1 dY 0.0038;
+N1 guests II b T 12.0 J 192 modes 6 nu 0.002 broken 0.0 | 6: e 0.066 K 1 dY 0.0201; 12: e 0.086 K 1 dY 0.0087;
+N1 guests II b T 12.0 J 192 modes 6 nu 0.0002 broken 0.0 | 6: e 0.077 K 1 dY 0.0249; 12: e 0.11 K 1 dY 0.0184;
+N1 guests II b T 24.0 J 192 modes 8 nu 0.005 broken 0.0 | 6: e 0.069 K 1 dY 0.0265; 12: e 0.088 K 1 dY 0.0097; 18: e 0.14 K 1 dY 0.0540; 24: e 0.16 K 1 dY 0.0929;
+N1 guests II b T 24.0 J 192 modes 8 nu 0.0002 broken 0.0 | 6: e 0.11 K 1 dY 0.0583; 12: e 0.17 K 1 dY 0.0738; 18: e 0.2 K 1 dY 0.2746; 24: e 0.22 K 1 dY 0.3852;
+N2 guests II b T 24.0 J 192 modes 6 nu 0.005 broken 0.0 | 6: e 0.025 K 1 dY 0.0051; 12: e 0.024 K 1 dY 0.0011; 18: e 0.068 K 1 dY 0.0014; 24: e 0.088 K 1 dY 0.0015;
+N2 guests II b T 24.0 J 192 modes 6 nu 0.0002 broken 0.0 | 6: e 0.038 K 1 dY 0.0098; 12: e 0.088 K 1 dY 0.0084; 18: e 0.14 K 1 dY 0.0256; 24: e 0.16 K 1 dY 0.0220;
+N1 guests II b T 24.0 J 192 modes 4 nu 0.005 broken 0.0 | 6: e 0.031 K 0.71 dY 0.0077; 12: e 0.0077 K 1 dY 0.0008; 18: e 0.0077 K 1 dY 0.0003; 24: e 0.019 K 1 dY 0.0002;
+N1 guests II b T 24.0 J 192 modes 4 nu 0.0002 broken 0.0 | 6: e 0.045 K 1 dY 0.0135; 12: e 0.022 K 1 dY 0.0039; 18: e 0.076 K 1 dY 0.0070; 24: e 0.1 K 1 dY 0.0077;

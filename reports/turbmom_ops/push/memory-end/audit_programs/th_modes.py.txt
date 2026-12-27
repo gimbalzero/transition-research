@@ -1,0 +1,8 @@
+import sys;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"]
+import run,age
+def go(nn,way,st,fo,T,J,N,M,nu,tm=800):
+    fm,cap=run.F[fo];g=way=='guests';n=age.made(nn,N=N,M=M,nu=nu,guests=g);R=age.state(age.made(nn,N=N,M=M,guests=False),st);o=age.march(n,R,T,J,fm,cap,tmax=tm);l=o['log'];Y=o['Y'].sum(1)
+    last=J if not o['broken'] else abs(o['broken'])-1;s0=age.size(Y[int(round(min(12*J/T,last)))],o['mult'])
+    print(nn,way,st,fo,'T',T,'J',J,'modes',N,'nu',nu,'broken',o['broken']*T/J,'|',' '.join('%g: e %.2g K %.2g dY %.4f;'%(a,l['e'][j],l['K'][j],age.size(Y[j]-Y[j//2],o['mult'])/s0) for a in(6,12,18,24,36,48) for j in[int(round(a*J/T))] if j<=last),flush=True)
+if __name__=='__main__' and len(A)>1:
+    a=A[1:];go(a[0],a[1],a[2],a[3],float(a[4]),int(a[5]),int(a[6]),int(a[7]),float(a[8]))

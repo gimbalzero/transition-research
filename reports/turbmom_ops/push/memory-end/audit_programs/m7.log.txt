@@ -1,0 +1,7 @@
+true 1-P | N2 guests II b T 12.0 J 96 modes 3 nu 0.002 broken 0.0 | 6: e 0.056 K 1 dY 0.0543; 12: e 0.12 K 1 dY 0.0666;
+true 1-P | N2 guests II b T 12.0 J 192 modes 3 nu 0.002 broken 0.0 | 6: e 0.057 K 1 dY 0.0556; 12: e 0.12 K 1 dY 0.0702;
+true 1-P | N2 guests II b T 48.0 J 384 modes 3 nu 0.002 broken 0.0 | 6: e 0.056 K 1 dY 0.0543; 12: e 0.12 K 1 dY 0.0666; 18: e 0.15 K 1 dY 0.1191; 24: e 0.15 K 1 dY 0.0852; 36: e 0.22 K 1 dY 0.0182; 48: e 0.23 K 1 dY 0.0035;
+true 1-P | N2 guests II b T 48.0 J 384 modes 5 nu 0.002 broken 0.0 | 6: e 0.058 K 1 dY 0.0329; 12: e 0.14 K 1 dY 0.0966; 18: e 0.23 K 1 dY 0.1895; 24: e 0.33 K 1 dY 0.3011; 36: e 0.35 K 1 dY 0.9238; 48: e 0.37 K 1 dY 1.4000;
+true 1-P | N1 shares II b T 24.0 J 192 modes 3 nu 0.002 broken 0.0 | 6: e 0.28 K 1 dY 0.1655; 12: e 0.38 K 1 dY 0.3263; 18: e 0.4 K 1 dY 0.5630; 24: e 0.41 K 1 dY 0.5691;
+true 1-P | N1 guests II b T 48.0 J 384 modes 8 nu 0.002 broken 0.0 | 6: e 0.11 K 1 dY 0.0616; 12: e 0.17 K 1 dY 0.1352; 18: e 0.19 K 1 dY 0.1712; 24: e 0.19 K 1 dY 0.2076; 36: e 0.21 K 1 dY 0.1678; 48: e 0.22 K 1 dY 0.1944;
+item 1-P | 

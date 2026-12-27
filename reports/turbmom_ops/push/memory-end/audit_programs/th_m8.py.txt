@@ -1,0 +1,5 @@
+import m5dummy as m5
+go=m5.go
+go(True,'N2','guests','II','c1',12.,96,3,32,.02)
+go(True,'N2','guests','III','c1',12.,96,3,32,.02)
+go(False,'N1','guests','II','c1',12.,96,4,40,.02)

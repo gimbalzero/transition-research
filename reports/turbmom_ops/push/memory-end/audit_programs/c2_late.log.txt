@@ -1,0 +1,49 @@
+N1 II c2 48 384 32 .02 broken at 0.0 last 48.0 s 1
+   age   6 survivors 7.91e-03 K 0.28  |Y(T)-Y(T/2)|/|Y(12)| 0.0018
+   age  12 survivors 2.69e-04 K 0.05  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  24 survivors 7.26e-07 K 0.01  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  36 survivors 2.88e-08 K 0.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  48 survivors 2.24e-09 K 0.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N2 II c2 48 384 32 .02 broken at 0.0 last 48.0 s 2
+   age   6 survivors 3.38e-03 K 0.19  |Y(T)-Y(T/2)|/|Y(12)| 0.0005
+   age  12 survivors 4.74e-05 K 0.02  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  24 survivors 4.44e-08 K 0.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  36 survivors 5.39e-10 K 0.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  48 survivors 8.15e-12 K 0.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N1 II c2 48 384 32 .01 broken at 0.0 last 48.0 s 1
+   age   6 survivors 1.23e-02 K 0.34  |Y(T)-Y(T/2)|/|Y(12)| 0.0030
+   age  12 survivors 7.79e-04 K 0.22  |Y(T)-Y(T/2)|/|Y(12)| 0.0001
+   age  24 survivors 8.01e-03 K 1.23  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  36 survivors 6.11e-01 K 10.75  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  48 survivors 5.04e+01 K 97.63  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N2 II c2 48 384 32 .01 broken at 0.0 last 48.0 s 2
+   age   6 survivors 5.37e-03 K 0.24  |Y(T)-Y(T/2)|/|Y(12)| 0.0009
+   age  12 survivors 2.32e-04 K 0.15  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  24 survivors 1.08e-03 K 0.41  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  36 survivors 1.27e-02 K 1.40  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  48 survivors 1.52e-01 K 4.84  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N1 II c2 48 384 32 .005 broken at 31.625 last 31.5 s 1
+   age   6 survivors 1.57e-02 K 0.38  |Y(T)-Y(T/2)|/|Y(12)| 0.0042
+   age  12 survivors 2.99e-03 K 0.66  |Y(T)-Y(T/2)|/|Y(12)| 0.0002
+   age  24 survivors 5.30e+00 K 32.22  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N2 II c2 48 384 32 .005 broken at 41.125 last 41.0 s 2
+   age   6 survivors 6.97e-03 K 0.27  |Y(T)-Y(T/2)|/|Y(12)| 0.0013
+   age  12 survivors 1.68e-03 K 0.50  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  24 survivors 8.80e-01 K 11.84  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  36 survivors 7.95e+02 K 356.61  |Y(T)-Y(T/2)|/|Y(12)| 0.0015
+N1 II c2 48 384 32 .002 broken at 29.875 last 29.75 s 1
+   age   6 survivors 1.84e-02 K 0.41  |Y(T)-Y(T/2)|/|Y(12)| 0.0052
+   age  12 survivors 1.07e-02 K 1.39  |Y(T)-Y(T/2)|/|Y(12)| 0.0003
+   age  24 survivors 5.02e+02 K 316.73  |Y(T)-Y(T/2)|/|Y(12)| 0.0001
+N2 II c2 48 384 32 .002 broken at 27.875 last 27.75 s 2
+   age   6 survivors 8.29e-03 K 0.33  |Y(T)-Y(T/2)|/|Y(12)| 0.0016
+   age  12 survivors 8.16e-03 K 1.14  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+   age  24 survivors 9.74e+01 K 125.73  |Y(T)-Y(T/2)|/|Y(12)| 0.0000
+N1 II c2 48 384 32 .0002 broken at 30.5 last 30.375 s 1
+   age   6 survivors 2.04e-02 K 0.44  |Y(T)-Y(T/2)|/|Y(12)| 0.0060
+   age  12 survivors 2.62e-02 K 2.25  |Y(T)-Y(T/2)|/|Y(12)| 0.0004
+   age  24 survivors 1.05e+04 K 1454.34  |Y(T)-Y(T/2)|/|Y(12)| 0.0012
+N2 II c2 48 384 32 .0002 broken at 27.25 last 27.125 s 1
+   age   6 survivors 9.29e-03 K 0.38  |Y(T)-Y(T/2)|/|Y(12)| 0.0018
+   age  12 survivors 2.34e-02 K 1.95  |Y(T)-Y(T/2)|/|Y(12)| 0.0001
+   age  24 survivors 2.21e+03 K 601.53  |Y(T)-Y(T/2)|/|Y(12)| 0.0000

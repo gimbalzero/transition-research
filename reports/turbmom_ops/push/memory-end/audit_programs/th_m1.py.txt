@@ -1,0 +1,7 @@
+import modes
+for nu in(.01,.005,.0002):
+    for N,M in((3,32),(4,40),(6,48)):modes.go('N1','guests','II','c2',36.,288,N,M,nu)
+    modes.go('N1','guests','II','c2',36.,576,3,32,nu)
+    for st in('I','II','III'):modes.go('N1','shares',st,'c2',36.,288,3,32,nu)
+    for st in('I','III'):modes.go('N1','guests',st,'c2',36.,288,3,32,nu)
+modes.go('N1','guests','II','b',36.,288,6,48,.0002)

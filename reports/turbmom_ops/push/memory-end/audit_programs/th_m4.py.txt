@@ -1,0 +1,15 @@
+import sys;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"]
+import modes,tp
+def both(*a,**k):
+    for t in(True,):
+        modes.age=tp.load(t);print('true 1-P |',end=' ');modes.go(*a,**k)
+if __name__=='__main__':
+    for n in('N1','N2'):
+        for st in('I','II','III'):
+            for fo in('b','c2'):both(n,'guests',st,fo,24.,192,3,32,.02)
+    for N,M in((4,40),(6,48)):
+        for fo in('b','c2'):both('N1','guests','II',fo,24.,192,N,M,.02)
+    both('N1','guests','II','b',12.,192,3,32,.02);both('N1','guests','II','b',48.,384,3,32,.02);both('N1','shares','II','b',48.,384,3,32,.02);both('N1','shares','I','b',24.,192,3,32,.02);both('N1','shares','III','b',24.,192,3,32,.02)
+    for N,M in((3,32),(5,48)):both('N1','guests','II','b',48.,384,N,M,.002)
+    both('N1','guests','II','b',48.,768,3,32,.002);both('N1','guests','I','b',48.,384,3,32,.002);both('N1','guests','III','b',48.,384,3,32,.002)
+    both('N1','guests','II','b',24.,192,3,32,.01);both('N1','guests','II','b',24.,192,3,32,.005)

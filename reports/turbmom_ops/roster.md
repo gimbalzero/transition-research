@@ -258,7 +258,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadwig** | judge: gate of the test between walls | neutral | | done |
 | **Isentraud** | examiner: does a swirl's memory end between walls when its partners last? | writes the line down, then looks | | done |
 | **Richlind** | judge: audit of rings and memory corrections in one integral | neutral | | done |
-| **Edelburg** | judge: audit of the end of memory between walls | neutral | | at work |
+| **Edelburg** | judge: audit of the end of memory between walls | neutral | | done |
 | **Swantje** | writes out the simple form between walls and what it gives up | keeps two columns: what is exact, what is lost | | done |
 | **Irmela** | inventor: a memory that surely ends and still keeps the exact demand | looks for the step where a sign was lost | | done |
 | **Rosvita** | judge: Irmela's derivations on a memory that ends | neutral | | at work |

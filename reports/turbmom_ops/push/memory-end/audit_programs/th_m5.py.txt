@@ -1,0 +1,19 @@
+import sys;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"]
+import modes,tp,numpy as np
+def go(t,*a):
+    modes.age=tp.load(t);print('true 1-P |' if t else 'item 1-P |',end=' ');modes.go(*a)
+# streak: loss by h on u from partners that are streaks/rolls too (all k_x=0), partner memory frozen at 1, age 1
+for N,M in((3,32),(4,40),(6,48),(10,64)):
+    for t in(False,True):
+        ag=tp.load(t);n=ag.made('N1',N=N,M=M);R=ag.state(ag.made('N1',N=N,M=M,guests=False),'II');o=np.zeros((2*N,2*N),complex);k=(0,1)
+        for q,m in n.tri[k]:
+            if q[0]==0:
+                r=R[q] if q in R else np.conj(R[(-q[0],-q[1])]);ec=np.einsum('iyc,cd->iyd',n.f[q],r).conj();o+=np.tensordot(n.Hk[(q,k)],ec,3)
+        print('modes',N,'true' if t else 'item','h on u of streak (0,1) from k_x=0 partners, size',np.round(np.linalg.norm(o[N:,N:],2),4),'on rolls',np.round(np.linalg.norm(o[:N,:N],2),3),flush=True)
+for st in('II','III','I'):go(True,'N1','guests',st,'c1',12.,96,3,32,.02);go(True,'N1','guests',st,'a',12.,96,3,32,.02)
+go(True,'N1','guests','II','a',24.,192,3,32,.02)
+go(False,'N1','shares','II','a',24.,192,3,32,.02)
+go(True,'N1','shares','II','a',24.,192,3,32,.02)
+go(False,'N1','shares','I','a',24.,192,3,32,.02)
+go(False,'N1','guests','II','a',24.,192,4,40,.02)
+go(False,'N1','guests','I','a',24.,384,3,32,.02)

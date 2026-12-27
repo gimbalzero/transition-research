@@ -1,0 +1,10 @@
+import m5dummy as m5
+go=m5.go
+for J in(96,192):go(True,'N2','guests','II','b',12.,J,3,32,.002)
+go(True,'N2','guests','II','b',48.,384,3,32,.002)
+go(True,'N2','guests','II','b',48.,384,5,48,.002)
+go(True,'N1','shares','II','b',24.,192,3,32,.002)
+go(True,'N1','guests','II','b',48.,384,8,56,.002)
+go(False,'N1','guests','II','c1',12.,96,4,40,.02)
+go(True,'N2','guests','II','c1',12.,96,3,32,.02)
+go(True,'N2','guests','III','c1',12.,96,3,32,.02)

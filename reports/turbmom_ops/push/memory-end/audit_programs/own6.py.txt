@@ -1,0 +1,3 @@
+import my,time
+h,u=my.NETS['N1'];s=my.setup(h,u,N=6,M=26,nu=.02);R=my.state(s,'II')
+for nj in(72,144):my.show('own, 6 modes, N1 II c2 nu .02 J %d'%nj,my.march(s,R,18.,nj,'linh',False))

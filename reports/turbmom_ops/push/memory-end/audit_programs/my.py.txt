@@ -1,0 +1,205 @@
+"""Edelburg: own march, typed from candidate/page.md (1)-(9) with every partner history written out as a linear map on u_q(h), h=0..t.
+Full net (no mirror, no parity mask), own basis (monomials, orthonormalised), own integrator (ETD2RK), own cap (ADMM)."""
+import numpy as np, sys, time
+from numpy.polynomial import polynomial as Po
+from scipy.linalg import expm
+cj=np.conj; H=lambda a:cj(a).swapaxes(-1,-2)
+NETS={'N1':([(0,1),(0,2),(1,0),(1,1),(1,-1)],(.5,1.)),'N2':([(0,1),(0,2),(1,0),(1,1),(1,-1),(1,2),(1,-2)],(.6,1.2))}
+class S: pass
+def setup(half,unit,N=3,M=24,nu=.02,U=(3-1.5,0,3*(.3-1),0,-.9),Lgiven=None,extra=None):
+    s=S();y,w=np.polynomial.legendre.leggauss(M);s.y,s.w,s.M,s.n,s.nu=y,w,M,2*N,nu;U=np.array(U,float);n=2*N
+    s.U,s.U1,s.U2=(Po.polyval(y,Po.polyder(U,d)) if d else Po.polyval(y,U) for d in range(3))
+    s.half=half;s.ids=half+[(-a,-b) for a,b in half];s.F={}
+    s.all=set(s.ids)|{(k[0]+q[0],k[1]+q[1]) for k in half for q in s.ids}|{(0,0)}
+    s.k={i:np.array([unit[0]*i[0],unit[1]*i[1]]) for i in s.all};s.b={};s.g={};s.gg={};s.L={};s.lb={};s.lg={};s.lgg={};s.vis={}
+    W=np.array([1,0,-1.]);W2=Po.polymul(W,W)
+    for i in s.all:
+        a,c=s.k[i];k2=a*a+c*c;pol=[]
+        for j in range(N):
+            m=np.zeros(j+1);m[j]=1;z=np.zeros(1)
+            if k2:
+                v=Po.polymul(W2,m);d=Po.polyder(v);pol.append([1j*a*d/k2,v+0j,1j*c*d/k2])
+            else: pol.append([Po.polymul(W,m)+0j,z+0j,z+0j])
+        for j in range(N):
+            m=np.zeros(j+1);m[j]=1;e=Po.polymul(W,m);z=np.zeros(1)
+            pol.append([-1j*c*e,z+0j,1j*a*e] if k2 else [z+0j,z+0j,e+0j])
+        def val(d): return np.array([[Po.polyval(y,Po.polyder(p[x],d) if d else p[x]) for p in pol] for x in range(3)]).transpose(0,2,1)   # (comp,y,mode)
+        f=[val(d) for d in range(5)]
+        if i<(0,0):                                                         # keep basis(-k)=conj basis(k)
+            pass
+        gr=np.einsum('xym,y,xyn->mn',cj(f[0]),w,f[0]);T=np.linalg.inv(np.linalg.cholesky(gr)).conj().T
+        f=[x@T for x in f];s.b[i]=f[0]
+        G=lambda f0,f1:np.stack([1j*a*f0,f1,1j*c*f0])
+        s.g[i]=G(f[0],f[1]);s.gg[i]=np.stack([1j*a*s.g[i],G(f[1],f[2]),1j*c*s.g[i]])      # d_i d_j
+        vis=nu*(f[2]-k2*f[0]);Lm=vis-1j*a*s.U[None,:,None]*f[0];Lm[0]-=s.U1[:,None]*f[0][1]
+        s.L[i]=s.P(i,Lm) if False else np.einsum('xym,y,xyn->mn',cj(f[0]),w,Lm)
+        s.vis[i]=np.einsum('xym,y,xyn->mn',cj(f[0]),w,vis)
+        if Lgiven and i in Lgiven: s.L[i]=Lgiven[i]
+        # Lambda b = b L + i kx U b, and its derivatives
+        U0,U1,U2=(x[None,:,None] for x in (s.U,s.U1,s.U2));l=s.L[i]
+        h0=f[0]@l+1j*a*U0*f[0];h1=f[1]@l+1j*a*(U0*f[1]+U1*f[0]);h2=f[2]@l+1j*a*(U0*f[2]+2*U1*f[1]+U2*f[0])
+        s.lb[i]=h0;s.lg[i]=G(h0,h1);s.lgg[i]=np.stack([1j*a*s.lg[i],G(h1,h2),1j*c*s.lg[i]])
+    s.P=lambda i,X:np.einsum('xym,y,xy...->m...',cj(s.b[i]),w,X)
+    s.trip={k:[(q,(k[0]+q[0],k[1]+q[1])) for q in s.ids] for k in half}
+    s.br={}
+    for k in half:
+        for q,m in s.trip[k]:
+            B=np.einsum('iyb,ixyc->xybc',s.b[q],s.g[k])+np.einsum('iyc,ixyb->xybc',s.b[k],s.g[q]);c=s.P(m,B)
+            r=B-np.einsum('xym,mbc->xybc',s.b[m],c)                         # (1-P)[u_q,g]
+            # its gradient, by barycentric derivative (polynomial of low degree)
+            Dm=s.Dm;dr=np.einsum('yz,xzbc->xybc',Dm,r);a,cc=s.k[m];s.br[(k,q)]=(c,np.stack([1j*a*r,dr,1j*cc*r]))
+    return s
+def _D(y):
+    M=len(y);L=np.polynomial.legendre;V=L.legvander(y,M-1);dV=np.stack([L.legval(y,L.legder(np.eye(M)[i])) for i in range(M)],1);return np.linalg.solve(V.T,dV.T).T
+_o=setup
+def setup(half,unit,M=24,**kw):
+    S.Dm=_D(np.polynomial.legendre.leggauss(M)[0]);return _o(half,unit,M=M,**kw)
+def J(s,p,X,tau):                                                          # carry a field of wave p, X (comp,y,...)
+    sh=(s.M,)+(1,)*(X.ndim-2);Z=X*np.exp(-1j*s.k[p][0]*s.U*tau).reshape(sh);Z[0]=Z[0]+tau*s.U1.reshape(sh)*Z[1];return Z
+def cap(G,A,X0=None,tol=1e-9,it=60000):
+    """least |(G'-G)A| with G'A = A K, |K|<=1. ADMM."""
+    B=G@A;K=np.linalg.solve(A,B)
+    if np.linalg.norm(K,2)<=1:return G,None,0.
+    e,V=np.linalg.eigh(H(A)@A);Q=H(V)@H(A)@B;rho=np.sqrt(e[0]*e[-1]);AA=H(A)@A;AB=H(A)@B;X,D=(K,0*K) if X0 is None else X0;nr=np.trace(AA).real
+    for j in range(it):
+        K=V@((Q+rho*(H(V)@(X-D)))/(e+rho)[:,None]);u,sv,v=np.linalg.svd(K+D);Xn=(u*np.minimum(sv,1))@v;D=D+K-Xn;rr=np.linalg.norm(K-Xn);ss=np.linalg.norm(Xn-X);X=Xn
+        if j%20==19:
+            W=AB-AA@X;gap=(np.linalg.norm(W,'nuc')-np.vdot(X,W).real)/nr
+            if gap<tol:break
+            if rr>10*ss:rho*=2;D=D/2
+            elif ss>10*rr:rho/=2;D=D*2
+    return A@X@np.linalg.inv(A),(X,D),gap
+def march(s,R,T,n_,form='full',capped=False,lin=False,drop='',Gin=None,noise=0,quiet=True,stop=1e6,Cgiven=None):
+    """returns G[k][a], NL parts.  lin: linear answers everywhere, returns the integrated second-order part."""
+    n=s.n;dt=T/n_;half=s.half;neg=lambda i:(-i[0],-i[1]);I=np.eye(n)
+    # basis(-k)=conj basis(k) up to a constant matrix: map
+    Q={k:s.P(neg(k),cj(s.b[k])) for k in half}
+    G={i:np.zeros((n_+1,n,n),complex) for i in s.all}
+    for i in s.all:
+        if lin or i not in s.ids:G[i]=np.stack([expm(s.L[i]*dt*a) for a in range(n_+1)])
+    Rf=dict(R)
+    for k in half:Rf[neg(k)]=Q[k]@cj(R[k])@H(Q[k])
+    def put(a,g):
+        for k in half:G[k][a]=g[k];G[neg(k)][a]=Q[k]@cj(g[k])@H(Q[k])
+    big={}
+    def Cblock(q,t):
+        if q not in big:big[q]=np.zeros(((n_+1)*n,(n_+1)*n),complex)
+        B=big[q];c=G[q][t::-1]@Rf[q]                                       # C(t,h), h=0..t
+        B[t*n:(t+1)*n,:(t+1)*n]=c.transpose(1,0,2).reshape(n,-1);B[:(t+1)*n,t*n:(t+1)*n]=H(B[t*n:(t+1)*n,:(t+1)*n]);return B[:(t+1)*n,:(t+1)*n]
+    FF=sum(np.einsum('iyb,bc,ixyc->xy',cj(s.b[q]),cj(Rf[q]).conj().T.conj(),s.g[q]) if False else np.einsum('iyb,cb,ixyc->xy',cj(s.b[q]),Rf[q],s.g[q]) for q in s.ids)
+    dF=s.Dm@FF.T;dF=dF.T                                                    # F(y) only
+    st=dict(d=np.zeros((3,s.M),complex),dsrc=None,Z={},Zs={})
+    def rhs(t):
+        """local operator and the rest at age t; advances st."""
+        w=np.full(t+1,dt);w[0]/=2;w[t]/=2
+        if t==0:w[:]=0
+        Cq={};E={};Tq={};Cr={}
+        for q in s.ids:
+            if form=='off':break
+            Cq[q]=Cblock(q,t);E[q]=np.stack([w[h]*J(s,q,s.b[q],(t-h)*dt) for h in range(t+1)],2).reshape(3,s.M,-1)      # eta_q(t)= E u_q(.)
+            EC=(E[q].reshape(3*s.M,-1)@Cq[q]).reshape(3,s.M,-1);Tq[q]=np.einsum('iyh,jyh->ijy',EC,cj(E[q]));Cr[q]=EC                 # <eta_q u_q(h)^*>
+        Hl={k:np.zeros((n,n),complex) for k in half};re={k:np.zeros((n,n),complex) for k in half}
+        if form=='off':return Hl,re
+        lo=slice(t*n,(t+1)*n)
+        if form=='full':
+            TT=sum(Tq.values());src=sum(np.einsum('iyb,ixyb->xy',cj(Cr[q][:,:,lo]),s.g[q]) for q in s.ids);src=src.copy();src[0]+=.5*TT[1,1]*s.U2      # <(eta*.grad)u>
+            d=st['d']
+            if t:d=J(s,(0,0),d+.5*dt*st['dsrc'],dt)+.5*dt*src
+            st['d'],st['dsrc']=d,src
+        for k in half:
+            kx=s.k[k][0]
+            for q,m in s.trip[k]:
+                if 'h' not in drop:Hl[k]+=s.P(k,np.einsum('iyb,ixybc->xyc',cj(Cr[q][:,:,lo]),s.br[(k,q)][1]))
+            if form!='full':continue
+            if 'D' not in drop:
+                X=.5*np.einsum('ijy,ijxyc->xyc',TT,s.gg[k])+np.einsum('iy,ixyc->xyc',d,s.g[k]);Xh=.5*np.einsum('ijy,ijxyc->xyc',TT,s.lgg[k])+np.einsum('iy,ixyc->xyc',d,s.lg[k])
+                Hl[k]+=s.P(k,Xh-1j*kx*s.U[None,:,None]*X)-s.L[k]@s.P(k,X)
+            gk=G[k][:t+1];gt=gk[t];ep=sum(w[h]*J(s,k,s.b[k]@gk[h],(t-h)*dt) for h in range(t+1));gg_=s.g[k]@gt
+            X=np.zeros((3,s.M,n),complex);Xh=X.copy();fo=X.copy()
+            if 'F' not in drop:fo+=np.einsum('yc,xy->xyc',ep[1],dF)                                                 # (eta'.grad)F, F depends on y only
+            for q,m in s.trip[k]:
+                N_=s.br[(k,q)][0]                                                                                 # P[u_q,g]
+                V=-np.stack([w[h]*(G[m][t-h]@np.einsum('mbc,cd->mbd',N_,gk[h]).reshape(n,-1)).reshape(n,n,n) for h in range(t+1)],1).reshape(n,(t+1)*n,n)
+                if 'S' not in drop:
+                    z=np.einsum('iyh,mhc->iymc',cj(Cr[q]),V)                                                       # <eta_q^* v1>
+                    X+=np.einsum('iymc,ixym->xyc',z,s.g[m]);Xh+=np.einsum('iymc,ixym->xyc',z,s.lg[m])
+                if 'Z' in drop:continue
+                so=np.einsum('xym,mhc->xyhc',s.b[m],V)+np.einsum('iyh,ixyc->xyhc',E[q],gg_)
+                so[:,:,lo]+=np.einsum('iyc,ixyb->xybc',ep,s.g[q]);so[0]+=np.einsum('yh,yc,y->yhc',E[q][1],ep[1],s.U2)
+                if t:
+                    old=st['Z'][(k,q)]+.5*dt*st['Zs'][(k,q)];ne=.5*dt*so;ne[:,:,:t*n]+=J(s,m,old,dt)
+                else:ne=0*so
+                st['Z'][(k,q)]=ne;st['Zs'][(k,q)]=so
+                z=np.einsum('iyhc,hb->iybc',ne,Cq[q][:,lo])                                                        # <eta'1 u_q(t)^*>
+                zz=np.einsum('iyc,jyb->ijybc',ep,Cr[q][:,:,lo])                                                    # eta'_i <eta_j u^*>
+                for O,g1,g2 in ((X,s.g[q],s.gg[q]),(Xh,s.lg[q],s.lgg[q])):O+=np.einsum('iybc,ixyb->xyc',z,cj(g1))+np.einsum('ijybc,ijxyb->xyc',zz,cj(g2))
+            re[k]=s.P(k,Xh-1j*kx*s.U[None,:,None]*X+fo)-s.L[k]@s.P(k,X)
+        return Hl,re
+    if lin:
+        W={k:np.zeros((n_+1,n,n),complex) for k in half};prev=None
+        for t in range(n_+1):
+            Hl,re=rhs(t);NL={k:Hl[k]@G[k][t]+re[k] for k in half}
+            if t:
+                for k in half:e=expm(s.L[k]*dt);W[k][t]=e@(W[k][t-1]+.5*dt*prev[k])+.5*dt*NL[k]
+            prev=NL
+        return W
+    trR=2*sum(np.trace(R[k]).real for k in half);A={};X0={}
+    for k in half:e,v=np.linalg.eigh(R[k]);A[k]=(v*np.sqrt(e))@H(v)
+    # exchange tensors
+    tri=[(k,p,(k[0]-p[0],k[1]-p[1])) for k in half for p in s.ids if (k[0]-p[0],k[1]-p[1]) in s.ids];Nt={}
+    pr=lambda i,p,q:s.P(i,np.einsum('iyb,ixyc->xybc',s.b[p],s.g[q])+np.einsum('iyc,ixyb->xybc',s.b[q],s.g[p]))
+    sig={}
+    for k,p,q in tri:
+        a=pr(k,p,q);b=pr(p,k,neg(q));c=pr(q,k,neg(p));Rm=lambda r:Rf[r]
+        # <u_p u_q u_k^*>' = -a^*(Rp Rq) - b(Rk^*, u_-q=u_q^*) ...;  u_-q in its own basis: u_-q = Qq u_q^*
+        Qq=s.P(neg(q),cj(s.b[q]));Qp=s.P(neg(p),cj(s.b[p]))
+        t1=-np.einsum('kpq,Pp,Qq->PQk',cj(a),Rf[p],Rf[q]);t2=-np.einsum('pkQ,kK,Qr,qr->pqK',b,Rf[k],Qq,Rf[q]);t3=-np.einsum('qkP,kK,Pr,pr->pqK',c,Rf[k],Qp,Rf[p])
+        sig[(k,p,q)]=(a,t1+t2+t3)
+    def yrate(a):
+        o={k:np.zeros((n,n),complex) for k in half}
+        for (k,p,q),(N_,sg) in sig.items():o[k]+=-.5*np.einsum('mpq,pa,qb,kc,abc->mk',N_,G[p][a],G[q][a],cj(G[k][a]),sg,optimize=True)
+        return np.array([o[k] for k in half])
+    phi=lambda A_:(np.linalg.solve(A_,expm(A_)-np.eye(n)) if np.linalg.cond(A_)<1e12 else np.eye(n))
+    put(0,{k:I+0j for k in half});e=[1.];y=[yrate(0)];sp=[1.];gmax=0;t0=time.time();op=[0]
+    Hl,re=rhs(0);br=None;resid=0
+    for t in range(1,n_+1):
+        Aop={k:s.L[k]+Hl[k] for k in half};g0={k:G[k][t-1].copy() for k in half};st0=dict(d=st['d'],dsrc=st['dsrc'],Z=dict(st['Z']),Zs=dict(st['Zs']))
+        def cp(g):
+            nonlocal gmax
+            if not capped:return g
+            o={}
+            for k in half:
+                o[k],x,gap=cap(g[k],A[k],X0.get(k));gmax=max(gmax,gap)
+                if x is not None:X0[k]=x
+            return o
+        f1={k:phi(Aop[k]*dt) for k in half};pred={k:expm(Aop[k]*dt)@g0[k]+dt*f1[k]@re[k] for k in half}
+        put(t,cp(pred))
+        H1,r1=rhs(t);new={}
+        for k in half:
+            z=Aop[k]*dt;f2=np.linalg.solve(z,f1[k]-np.eye(n));N1=(H1[k]-Hl[k])@G[k][t]+r1[k];new[k]=pred[k]+dt*f2@(N1-re[k])
+        if max(abs(x).max() for x in new.values())>stop or not all(np.isfinite(x).all() for x in new.values()):br=t*dt;break
+        put(t,cp(new));st.update(st0);Hl,re=rhs(t)
+        e.append(2*sum(np.trace(G[k][t]@R[k]@H(G[k][t])).real for k in half)/trR);y.append(yrate(t));sp.append(max(np.linalg.norm(np.linalg.solve(A[k],G[k][t]@A[k]),2) for k in half));op.append(max(np.linalg.norm(Hl[k],2) for k in half)*dt)
+    y=np.array(y);Y=np.zeros_like(y);Y[1:]=np.cumsum(.5*dt*(y[1:]+y[:-1]),0)
+    return dict(G=G,e=np.array(e),Y=Y,sp=np.array(sp),br=br,gap=gmax,dt=dt,op=np.array(op),sec=time.time()-t0,esum=abs(2*sum(np.trace(y[-1][j]).real for j in range(len(half))))/np.linalg.norm(y[-1]))
+def state(s,which,E=6.):
+    R={};N=s.n//2
+    for k in s.half:
+        kx=s.k[k][0];k2=s.k[k]@s.k[k];Lp=s.vis[k]/s.nu;Lp=(Lp+H(Lp))/2
+        if which in('I','II'):r=k2*np.exp(-k2/2)*expm(.05*Lp)
+        if which=='II':r=r*(3 if kx==0 else 1);Sh=expm(.8*(s.L[k]-s.vis[k]));r=Sh@r@H(Sh)
+        if which=='III':
+            # normal kind x .2: basis is orthonormal with first N modes the v kind (the two kinds are orthogonal)
+            l=abs(np.linalg.eigvalsh(Lp)).max();D=np.diag([.2]*N+[1.]*N);r=D@expm(6.9*Lp/l)@D
+        R[k]=(r+H(r))/2
+    t=2*sum(np.trace(R[k]).real for k in s.half);return {k:R[k]*E/t for k in R}
+def show(tag,o):
+    d=o['dt'];Y=o['Y'];nm=lambda x:np.sqrt((abs(x)**2).sum());last=len(Y)-1;j12=min(last,int(round(12/d)));y0=nm(Y[j12])
+    print(tag,'blow-up at',o['br'],'cap gap %.0e'%o['gap'],'energy sum %.0e'%o['esum'],'s %.0f'%o['sec'])
+    for a in (1.5,3,6,7.5,9,10,12,15,18,21,24):
+        j=int(round(a/d))
+        if j<=last:print('  age %4.1f  e %.4g  R-size %.3g  |Y(12)| %.4g  change %.4f  op x step %.2f'%(a,o['e'][j],o['sp'][j],y0,nm(Y[j]-Y[j//2])/y0,o['op'][j]),flush=True)
+if __name__=='__main__':
+    nn,stt,fo,T,nj=sys.argv[1:6];h,u=NETS[nn];s=setup(h,u);R=state(s,stt)
+    F={'a':('full',True),'b':('linh',True),'c1':('full',False),'c2':('linh',False)}[fo.split('-')[0]]
+    o=march(s,R,float(T),int(nj),*F,drop=fo.split('-')[1] if '-' in fo else '');show(' '.join(sys.argv[1:]),o)

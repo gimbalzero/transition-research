@@ -1,0 +1,8 @@
+import modes
+modes.go('N1','guests','II','c2',18.,288,6,48,.02);modes.go('N1','guests','II','c2',18.,144,6,64,.02);modes.go('N1','shares','II','c2',24.,192,6,48,.02);modes.go('N1','shares','II','b',24.,192,6,48,.02)
+for st in('I','III'):modes.go('N1','guests',st,'c2',24.,192,6,48,.02)
+for nu in(.005,.002,.0002):modes.go('N1','guests','II','b',36.,288,6,48,nu)
+for nu in(.005,.002,.0002):modes.go('N1','guests','II','b',12.,192,6,48,nu)
+for nu in(.005,.0002):modes.go('N1','guests','II','b',24.,192,8,56,nu)
+for nu in(.005,.0002):modes.go('N2','guests','II','b',24.,192,6,48,nu)
+for nu in(.005,.0002):modes.go('N1','guests','II','b',24.,192,4,40,nu)

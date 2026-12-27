@@ -1,0 +1,15 @@
+"""own march with the true wall pressure in h: Neumann problem by collocation on Chebyshev-type points in the strong form (not the weak form used in tp.py)."""
+import types,numpy as np
+src=open('my.py').read();old="r=B-np.einsum('xym,mbc->xybc',s.b[m],c)";assert src.count(old)==1
+def gp(s,B,m):
+    a,c=s.k[m];k2=a*a+c*c
+    if k2==0:o=0*B;o[1]=B[1];return o
+    L=np.polynomial.legendre;K=20;V=lambda x,d:np.stack([L.legval(x,L.legder(np.eye(K)[i],d)) if d else L.legval(x,np.eye(K)[i]) for i in range(K)],1)
+    y=s.y;P=np.linalg.pinv(V(y,0));co=np.einsum('jy,xybc->xjbc',P,B);x=np.cos(np.pi*np.arange(1,K-1)/(K-1));e=np.array([1.,-1.])
+    A=np.concatenate([V(x,2)-k2*V(x,0),V(e,1)])+0j
+    rhs=np.concatenate([1j*a*np.einsum('yj,jbc->ybc',V(x,0),co[0])+np.einsum('yj,jbc->ybc',V(x,1),co[1])+1j*c*np.einsum('yj,jbc->ybc',V(x,0),co[2]),np.einsum('yj,jbc->ybc',V(e,0),co[1])])
+    p=np.linalg.solve(A,rhs.reshape(K,-1)).reshape(rhs.shape);g=lambda d:np.einsum('yj,jbc->ybc',V(y,d),p);return np.stack([1j*a*g(0),g(1),1j*c*g(0)])
+m=types.ModuleType('mt');m.__dict__['gp']=gp;exec(src.replace(old,"r=gp(s,B,m)"),m.__dict__)
+h,u=m.NETS['N1'];s0=m.setup(h,u,M=26);R=m.state(s0,'II')
+for nu,cp,T in((.02,False,15.),(.002,True,24.)):
+    s=m.setup(h,u,M=26,nu=nu);m.show('own, true pressure, 3 modes, N1 II nu %g cap %s'%(nu,cp),m.march(s,R,T,int(T*5),'linh',cp))

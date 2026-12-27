@@ -1,0 +1,10 @@
+"""Outside the lines. late2.py net state form T J M nu : survivors and change of Y at the doublings."""
+import sys;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"]
+import run,age
+nn,st,fo=A[1:4];T=float(A[4]);J=int(A[5]);M=int(A[6]);nu=float(A[7])
+fm,cap=run.F[fo];n=age.made(nn,M=M,nu=nu);R=age.state(age.made(nn,M=M),st);o=age.march(n,R,T,J,fm,cap,tmax=1100);l=o['log']
+last=J if not o['broken'] else abs(o['broken'])-1;Y=o['Y'].sum(1);s0=age.size(Y[int(round(min(12,T)*J/T))],o['mult'])
+print(' '.join(A[1:]),'broken at',abs(o['broken'])*T/J,'last',last*T/J,'s',round(o['sec']))
+for a in (3,6,9,12,15,18,21,24,30,36,42,48,72,96):
+    j=int(round(a*J/T))
+    if j<=last:print(f"   age {a:3d} survivors {l['e'][j]:.2e} K {l['K'][j]:.2f}  |Y(T)-Y(T/2)|/|Y(12)| {age.size(Y[j]-Y[j//2],o['mult'])/s0:.4f}")

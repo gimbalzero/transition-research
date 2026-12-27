@@ -1,0 +1,13 @@
+"""age.py with one line changed: (1-P) in h is the gradient part (Neumann problem, own weak form in Legendre polynomials), not the leftover of the net."""
+import types,numpy as np
+from numpy.polynomial import legendre as Lg
+src=open('age.py').read();old="r=s.gr(fld-np.tensordot(s.f[m],c,(2,0)),m)";assert src.count(old)==1
+def grad_part(s,w,m):
+    """w (comp,y,c,b) of wave m -> grad(pi): least |w-grad pi|."""
+    kx,kz=s.k[m];y=s.y;M=len(y);K=min(M-4,26);V=Lg.legvander(y,K-1);dV=np.stack([Lg.legval(y,Lg.legder(np.eye(K)[i])) if i else 0*y for i in range(K)],1)
+    if kx*kx+kz*kz==0: o=0*w;o[1]=w[1];return o
+    g=np.stack([1j*kx*V,dV+0j,1j*kz*V]);A=np.einsum('iya,y,iyb->ab',g.conj(),s.w,g);b=np.einsum('iya,y,iycd->acd',g.conj(),s.w,w)
+    x=np.linalg.solve(A,b.reshape(K,-1)).reshape(b.shape);return np.einsum('iya,acd->iycd',g,x)
+def load(true):
+    m=types.ModuleType('age_tp');m.__dict__['grad_part']=grad_part
+    exec(src.replace(old,"r=s.gr(grad_part(s,fld,m),m)") if true else src,m.__dict__);return m

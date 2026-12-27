@@ -1,0 +1,8 @@
+q (0, 1) age 5.0 linear answer miss 2.3e-06 second-order part 5.2318731296352246 eps spread 0.0005761704024763668
+  J 24 miss of my kernel 0.00272
+  J 48 miss of my kernel 0.00068
+  without {'h': 0.444, 'S': 0.436, 'Z': 0.517, 'D': 0.401, 'F': 0.276}
+q (1, 0) age 4.0 linear answer miss 2.0e-06 second-order part 4.490510618468213 eps spread 0.001202194920041497
+  J 24 miss of my kernel 0.00197
+  J 48 miss of my kernel 0.00049
+  without {'h': 0.496, 'S': 0.532, 'Z': 0.237, 'D': 0.234, 'F': 0.161}

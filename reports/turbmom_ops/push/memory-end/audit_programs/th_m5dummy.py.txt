@@ -1,0 +1,4 @@
+import sys;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"]
+import modes,tp,numpy as np
+def go(t,*a):
+    modes.age=tp.load(t);print('true 1-P |' if t else 'item 1-P |',end=' ');modes.go(*a)

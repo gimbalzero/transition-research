@@ -1,0 +1,7 @@
+N1 II c1 11 88 blow-up at 10.25 cap gap 0e+00 energy sum 1e-15 s 125
+  age  1.5  e 0.276  R-size 1.01  |Y(12)| 2.631e+07  change 0.0000  op x step 0.54
+  age  3.0  e 0.5205  R-size 1.53  |Y(12)| 2.631e+07  change 0.0000  op x step 0.83
+  age  6.0  e 0.1927  R-size 1.72  |Y(12)| 2.631e+07  change 0.0000  op x step 2.88
+  age  7.5  e 0.1302  R-size 1.19  |Y(12)| 2.631e+07  change 0.0000  op x step 4.39
+  age  9.0  e 1.132  R-size 18.3  |Y(12)| 2.631e+07  change 0.0000  op x step 6.16
+  age 10.0  e 5.443e+05  R-size 1.28e+04  |Y(12)| 2.631e+07  change 0.0000  op x step 9.65
