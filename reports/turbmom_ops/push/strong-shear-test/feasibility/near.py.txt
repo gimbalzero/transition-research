@@ -1,0 +1,20 @@
+"""NEIGHBOUR estimate only (S 3, k (1,1,1), 6 pairs): the form with G_k solved, the bent swirl's answer NOT solved but linear x exp(-(t-r)^2/tf^2). Partners linear, no fading."""
+import sys; sys.path.insert(0,'ro'); import numpy as np; from scipy.linalg import expm
+from check_bare import prop,two; from kernel import rates,L0,pj; from truth import I
+from feas import strength
+k=np.array([1.,1,1]); Q=[np.array(x,float) for x in ((0,1,1),(0,1,-1),(1,0,1),(1,0,-1),(1,1,0),(1,-1,0))]; e=strength(k,Q); nu=.03
+def form(S,tf,n,T=2.,full=1.):
+    A=np.zeros((3,3)); A[0,1]=S; dt=T/n; t=np.linspace(0,T,n+1); fa=np.exp(-((t[:,None]-t[None])/tf)**2)[...,None,None]; kt,Yk=prop(k,A,nu,T,n); W=[]
+    for q in Q:
+        for x in (q,-q):
+            qt,Y=prop(x,A,nu,T,n); g=Y@pj(x); mt,Ym=prop(k+x,A,nu,T,n) if np.linalg.norm(k+x)>1e-9 else (None,None); W.append((qt,mt,two(mt,Ym)*fa,e*np.einsum('tij,rkj->trik',g,g)))
+    G=Yk@pj(k)
+    for it in range(40):
+        X=np.zeros((n+1,3,3)); 
+        for qt,mt,Gm,C in W:
+            H,M=rates(kt,qt,mt,G,Gm,C,A,nu,dt); X=X+(H+full*M).real
+        U=np.linalg.inv(Yk)@X; c=np.zeros_like(U); c[1:]=np.cumsum((U[1:]+U[:-1])/2*dt,0); G2=Yk@(pj(k)+c); dd=np.abs(G2-G).max(); G=.5*G+.5*G2 if it<12 else G2
+        if dd<1e-7: break
+    return np.linalg.norm(G[::n//4],2,(1,2)),dd
+if __name__=="__main__":
+    for S,tf,n,f in ((0,1.,40,1),(3,1.,40,1),(3,1.,60,1),(3,.6,40,1),(3,1.,40,0)): r,d=form(S,tf,n,full=f); print('S',S,'fade',tf,'steps',n,'scattered part',f,np.round(r,3),'miss %.0e'%d,flush=True)

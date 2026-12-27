@@ -222,7 +222,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Radomir** | judge: the exact first-order equation of a swirl's answer under shear | neutral | | done |
 | **Sieglinde** | derives the next form: one stated assumption, exact at first meeting of shear and forgetting, valid at all ages (current Opus: hard) | renormalised perturbation theory, Lagrangian methods | trusts an expansion only when it knows what was dropped | done |
 | **Eberhard** | judge: derivation of the next form | neutral | | done |
-| **Gudrun** | designs the test most likely to kill the next form: strong shear, given stirrers, exact draws | neutral | | at work |
+| **Gudrun** | designs the test most likely to kill the next form: strong shear, given stirrers, exact draws | neutral | | done |
+| **Osgood** | judge: gate of the strong-shear test | neutral | | at work |
+| **Sunniva** | lead: builds and runs the strong-shear test (current Opus: the form's program is new and unforgiving) | numerical analysis, random fields | trusts a program after it has met a known answer | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |

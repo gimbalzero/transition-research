@@ -1,0 +1,97 @@
+# Plan: does the scattered part come back where the exact answer dies? (Gudrun, design, second version; 27 December 2026)
+Claim: `push/next-form/page.md` at 9e3086d7, (3) to (8), which Eberhard judged right as printed; with full answers it is a closure. For the judge's gate; the test isn't run. **14.7 at S = 8 isn't the premise:** there the partners' energy grew 27 times; held, the last value is .2 to .64. Line sizes are our choice, not physics, made with section 8 in view.
+
+## 1. The exact problem
+Partners v = sum a_q(t) exp(i q(t).x), a_q(0) Gaussian and round, a_q(t) = g(t) Y_q(t) a_q(0): linear motion under U = (S y, 0, 0) with viscosity, times one known g(t) that **holds the partners' total energy at its start value**. A nudge b of wave k enters at t = 0:
+
+    db/dt + U.grad b + b.grad U + v.grad b + b.grad v = -grad p + nu lap b,    div b = 0
+
+**In words:** the full small answer of a flow U + v kept on its course by a given force. The nudge bends the partners too, so it isn't a passive dye; only the force doesn't feel it. With g = 1 it is the real equations at second order in v, not from fourth on (C2).
+**Reading,** the form's own G: G(t) = P_k(t) < e^{-i k.a} [ b + (d.grad) v ] >, a = place at birth, d = shift of the path by the nudge. b at places moving with U is read too. Every v is also run as -v. The energy history, total and by component, held and not, is printed with every table.
+
+## 2. The form for exactly this problem
+- (3) to (8) over the same waves, C_q(t,r) = g(t) g(r) Y_q(t) R_q(0) Y_q(r)^T, no made-up fading. **Holding the energy changes one term: B_q becomes B_q + g'/g.** Without that the second order is wrong by 13%, with it right to 1e-6 (checked).
+- G_m is *solved* for all births and box waves |n_i| <= 5 (again with 4); beyond, linear motion.
+- **"This choice"** = as printed: G_k and G_m full inside. It is run with C_q as given and with C_q = G_q R_q (the page's (2)); on paths neither is exact past second order, so both must miss.
+- **"The other choices":** all are equally exact at second order, and there is no end of them. Run: every mix of full or linear for G_k inside, G_m in S, G_m in j, partners in S and Z (16 with the printed one); G_k carried back without history; fixed places, against the fixed-place reading. "Every choice" can't be shown by running choices. Only C3 speaks for all.
+- **Cap: the main line speaks of the form without it.** "Nothing bounds it" is true only there. The form with 1c's cap is run beside it with words of its own. It needs the nudged wave's own average, so each draw of the main run carries one more field, random on all waves, read on paths; that average is handed to the cap exactly, which favours it. The exact G must obey the same bound: a check.
+- *Beside it:* 1c's h, h from (5), linear motion.
+
+## 3. Setting
+k = (1,0,1), 40 partner pairs (all n² up to 6), equal energy, nu = .02. **One strength:** summed first loss without shear = 2, so 1/e near t = 1. tau0 = where half the trace of the exact S = 0 answer is 1/e, read first; then S = 1, 2, 4, 8 over tau0, never changed. S times the run's *own* lifetime is printed, and words about walls use that. Ages to 2 tau0 count; 3 tau0 is shown.
+
+## 4. The one main line: S tau0 = 8, energy held, no cap, this choice
+**E = largest stretch of (G_form - G_exact) over ages .25 to 2 tau0, divided by the largest stretch of G_exact from age 0 on.** Bars 95%, by redrawing pairs, noise's upward push taken off.
+
+| E | Fixed words |
+|---|---|
+| lower end >= .5 with both partner averages | "This choice, without cap, is dead for strong shear." |
+| upper end <= .25 with both | "Not killed here." Never "right", "bounded" or "serves at walls" |
+| else, or a failed check, a bar above .15, a control that says so | "No decision." |
+
+*Added after "dead", never instead:* another choice has its upper end <= .25: "only this choice is dead; that one is a hint and needs a fresh test". All others lower end >= .5: "so are the 17 others tried". Else: "choice or core not decided". With cap the upper end <= .25: "the cap saves it here"; lower end >= .5: "the cap doesn't save it". 1c's h has the smaller E: "the scattered part makes it worse here".
+Shown only: E for S tau0 = 0 to 4 and k = (0,0,1), largest stretch, half the trace, single directions. Linear motion is no bound. Nothing follows for weak shear.
+
+## 5. Known answers first (a miss stops the run)
+1. Exact program, one weak pair, with and without g: second order to 1e-4. Form program, all pairs at 1/16 strength, S tau0 = 8: second-order part to 1%, for every choice.
+2. No partners: linear motion, 1e-6. Uniform random wind: path answer 1, fixed-place answer exp(-(k u t)²/2).
+3. S = 0, nu = 0: dG/dt = -h G. S t³: the judge's three shells. *Kaneda's settled constant can't be had with given partners.*
+4. Exact, 24³ against 32³ on 20 pairs: mean within .05; half the step: .01 on every draw. Form, 40 against 80 ages, both wave cuts: .05.
+
+## 6. Rivals of a miss, one control each
+| Rival | Control | "No decision" if |
+|---|---|---|
+| C0 the set-up: partners' energy | g = 1, energy free | never; it is reported, and no words rest on it |
+| C1 few waves: one pair met again and again | 13 pairs (n² up to 3), same first loss | from 13 to 40 pairs E falls by more than half its height above .25 |
+| C2 given partners, a force blind to the nudge | same starts, v from the full equations with the same total energy held | this exact answer lies nearer to the form than the first exact one does |
+| C3 pair averages can't know it | same R, amplitudes of fixed size, only phases and directions drawn | the exact answers differ by >= .25: then **no** pair form, in any choice, serves here |
+| C4 cut of ages | last age 1.5 and 3 tau0 | the word changes |
+| C5 rare draws | below | less than 1 tau0 of ages is left |
+
+**Fat tails.** b grows like exp(strength x time) with Gaussian strength, so rare draws may rule late ages. Signs: halves apart beyond their bars; bars not falling as 1/sqrt(draws); the strongest 1% of pairs making more than .1 of the average. Then only earlier ages count. C3 has thin tails. **Trap, seen:** too long a step blows up and looks the same, so a wild draw is rerun at half the step. None is dropped. *Recurrence:* sheared waves don't return; at S = 0 they can, which is only shown.
+
+## 7. Predictions for the main line, and cost
+| If true | form | 1c's h | exact largest stretch | seen in |
+|---|---|---|---|---|
+| scattered part comes back, flow doesn't (45%) | .9 (.5 to 2) | .3 (.1 to .6) | 1.3 (1 to 2) | C1 to C3 change little |
+| comes back a little (25%) | .25 to .5 | .3 | 1.3 | "no decision" |
+| dies as the flow does (20%) | below .25 | .2 to .5 | 1.3 | "not killed" |
+| growth is real (10%) | .3 ± .2 | above .7 | above 2 | C2 grows too |
+| few waves; given partners; rare draws | above .5; any; bar above .15 | any | any | C1; C2; C3 |
+
+Bars about .05 to .1: they part the first line from the third, hardly the second from its neighbours. Holding the energy makes the test fairer and weaker.
+
+| Minutes on 4 cores (measured 4.5 s a draw at 24³, 1.3 s at 16³ for 60 steps; 150 assumed) | |
+|---|---|
+| Known answers; S = 0; fix S | 6 |
+| **Main, 24³, 200 pairs, with the field for the cap**; net and step | 28 + 9 |
+| Form, all choices, cap, all S (counted, not timed; program in C) | 25 |
+| C0 to C3, 80 pairs each at 24³ | 32 |
+| S tau0 = 1, 2, 4 and k = (0,0,1), 16³, 100 pairs, hint-grade | 14 |
+| **Sum** | **114** |
+
+**Only half an hour:** S = 0, main with 150 pairs without the cap's field, this choice, 1c's h. A hint, not a verdict, but it tells most. If time runs over, the last line goes first, then C0. Programs, seeds and lines are committed before the first S = 8 draw; saved every 20 pairs.
+**Not separated by any run here:** partners already sheared at the nudge, their birth and forgetting, no slip, curved U. A kill is a warning for walls, not a proof. Nudges in our own channel A above y+ 30 would tell.
+
+## 8. Seen
+- Eberhard, S = 8, page's wave, partners' energy held, made-up fading: last value .20 or .64, peaks 1.41 and 1.38; h .00. LRA-T 9.10 to 9.13: answers diverged by age 1 to 2, partly wall-edge numerics, one growing direction inside.
+- **Mine, a neighbour** (S = 3, k = (1,1,1), 6 pairs, nu .03), largest stretch at t = .5, 1, 1.5, 2; exact from 30 pairs, bars .04, .1, .11, .11; G_m *given* a made-up fading, not solved:
+
+| | energy free (grows 2.75 times) | energy held |
+|---|---|---|
+| exact | 1.24 .46 .23 .10 | 1.26 .57 .31 .17 |
+| form, fade time 1 | 1.22 .40 1.06 .98 | 1.24 .49 .82 .91 |
+| form, fade time .6 | 1.22 .41 .51 .46 | 1.24 .51 .35 .38 |
+| h from (5) | 1.26 .64 .34 .17 | 1.28 .71 .39 .21 |
+
+- Held, the distance from exact over the exact peak is .68 or .29 by the fading put in, .33 for h. So the comeback isn't only the energy's doing, and it hangs on the bent swirl's answer, which must be solved. **A hint, no evidence.**
+- Exact program against second order: 3e-7 to 9e-6. 16³ to 24³: means .04 to .05 apart from t = 1; 24³ with 60 steps blew up at t = 2. Spread .6 a pair. S = 0: 1/e near t = 1.07. Nothing was run at S = 1, 2, 4, 8 or for k = (1,0,1). Programs: `truth.py`, `weak.py`, `feas.py`, `near.py`, `held.py`.
+
+## 9. The next two by power to kill (not designed)
+**Round steady box with its own fading.** Solve (1) to (8) without shear, stirring given, viscosity lowered.
+Kills if there is no steady state, averages go negative beyond the net's error, or Kaneda's constant doesn't return.
+Nothing is made up there; but shear, the form's new part, is silent.
+
+**Weak shear with exchange.** First order in S on that box, partners' own change included: memory readings, then momentum.
+Kills if the turning reading isn't above zero, or momentum misses .44 to .76 (1c gave .243 and .385).
+The xy and direction readings were known to the author and can't count; momentum rests on one simulation.

@@ -1,0 +1,37 @@
+"""Partners held by a known gain g(t) (a force gamma v on the partners only): then B_q -> B_q + gamma in (3). (a) second-order check; (b) neighbour S=3 with energy held."""
+import sys; sys.path.insert(0,'ro'); import numpy as np
+from truth import *; from check_bare import prop,two; from kernel_held import rates; from kernel import tr; from feas import strength,draws
+k=np.array([1.,1,1])
+def Am(S): A=np.zeros((3,3)); A[0,1]=S; return A
+# (a)
+rng=np.random.default_rng(3); q=np.array([0.,1,-1]); H=pjn(q)@(rng.normal(size=3)+1j*rng.normal(size=3)); A=Am(1.5); T=.6; n=30; nu=.05; gf=lambda t: np.exp(-.9*t+.5*t*t); gm=lambda t: -.9+t
+B=Box(12,A,nu,k,T/n,n); hs=np.arange(2*n+1)*T/n/2; r={e:B.run([q],(e*H)[None,None],n,g=gf(hs))[0][-1,0] for e in (0,.02,-.02,.04,-.04)}
+s2=(r[.02]+r[-.02]-2*r[0])/(2*.02**2); s4=(r[.04]+r[-.04]-2*r[0])/(2*.04**2); ex=(4*s2-s4)/3
+def sec(n,use):
+    t=np.arange(n+1)*T/n; kt,Yk=prop(k,A,nu,T,n); X=0
+    for x,R in ((q,np.outer(H,H.conj())),(-q,np.outer(H,H.conj()).conj())):
+        qt,Y=prop(x,A,nu,T,n); mt,Ym=prop(k+x,A,nu,T,n); g=Y@pjn(x)*gf(t)[:,None,None]
+        a,b=rates(kt,qt,mt,Yk@pjn(k),two(mt,Ym),np.einsum('tij,jk,rlk->tril',g,R,g),A,nu,T/n,gm(t) if use else None); X=X+a+b
+    return Yk[-1]@tr(np.linalg.inv(Yk)@X,T/n)@B.e.T
+for use in (1,0): f=(4*sec(40,use)-sec(20,use))/3; print('second order, partners with gain; gain in B_q',use,'miss %.1e'%(np.abs(f-ex).max()/np.abs(ex).max()),flush=True)
+# (b)
+Q=[np.array(x,float) for x in ((0,1,1),(0,1,-1),(1,0,1),(1,0,-1),(1,1,0),(1,-1,0))]; e=strength(k,Q); nu=.03; T=2.; n=60; A=Am(3.); m=2*n
+Ys=[prop(q,A,nu,T,m)[1]@pjn(q) for q in Q]; en=sum((y**2).sum((1,2)) for y in Ys); en/=en[0]; g=en**-.5; tt=np.arange(m+1)*T/m; ga=np.gradient(np.log(g),tt)
+print('S 3 partner energy, not held, t 0 .5 1 1.5 2',np.round(en[::m//4],2),flush=True)
+def form(S0,tf,full):
+    t=tt[::2]; kt,Yk=prop(k,A,nu,T,n); fa=np.exp(-((t[:,None]-t[None])/tf)**2)[...,None,None]; W=[]
+    for q in Q:
+        for x in (q,-q):
+            qt,Y=prop(x,A,nu,T,n); y=Y@pjn(x)*g[::2,None,None]; mt,Ym=prop(k+x,A,nu,T,n); W.append((qt,mt,two(mt,Ym)*fa,e*np.einsum('tij,rkj->trik',y,y)))
+    G=Yk@pjn(k); Yi=np.linalg.inv(Yk)
+    for it in range(40):
+        X=0
+        for qt,mt,Gm,C in W: a,b=rates(kt,qt,mt,G,Gm,C,A,nu,T/n,ga[::2]); X=X+(a+full*b).real
+        U=Yi@X; c=np.zeros_like(U); c[1:]=np.cumsum((U[1:]+U[:-1])/2*T/n,0); G2=Yk@(pjn(k)+c); d=np.abs(G2-G).max(); G=.5*G+.5*G2 if it<12 else G2
+        if d<1e-6: break
+    return G,d
+Bx=Box(16,A,nu,k,T/n,n); a=draws(np.random.default_rng(1),Q,e,30); P=np.concatenate([Bx.run(Q,a[i:i+10],n//4,g=g)[0] for i in range(0,60,10)],1); P=(P[:,:30]+P[:,30:])/2; M=P.mean(1)
+bar=np.sqrt((np.abs(P-P.mean(1,keepdims=True))**2).sum((2,3)).mean(1)/30); st=lambda x: np.round(np.linalg.norm(x,2,(1,2)),2)
+print('S 3 held: exact',st(M),'bar',np.round(bar,2),flush=True)
+for tf,f in ((1.,1),(.6,1),(1.,0)):
+    G,d=form(3,tf,f); Z=G[::n//4]@Bx.e.T; print('  form fade',tf,'scattered',f,st(Z),'distance from exact',st(Z-M),'solve %.0e'%d,flush=True)

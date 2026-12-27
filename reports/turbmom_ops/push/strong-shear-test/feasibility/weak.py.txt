@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0,'ro'); import numpy as np, time
+from truth import *; from check_bare import exact
+# one pair, second-order part by +-eps, against the committed exact second-order program
+rng=np.random.default_rng(3); k=np.array([1.,1,1]); q=np.array([0.,1,-1]); 
+for S,nu in ((1.5,.05),(3.,.05)):
+    A=np.zeros((3,3)); A[0,1]=S; H=pjn(q)@(rng.normal(size=3)+1j*rng.normal(size=3)); T=.6
+    for N,n in ((12,30),(12,60)):
+        B=Box(N,A,nu,k,T/n,n); g={}
+        for e in (0,.02,-.02,.04,-.04): g[e]=B.run([q],(e*H)[None,None],n)[0][-1,0]
+        s2=(g[.02]+g[-.02]-2*g[0])/(2*.02**2); s4=(g[.04]+g[-.04]-2*g[0])/(2*.04**2); s=(4*s2-s4)/3
+        ex=exact(k,q,A,nu,np.outer(H,H.conj()),T,60)@B.e.T
+        print(S,N,n,'miss',np.abs(s-ex).max()/np.abs(ex).max(),flush=True)
