@@ -1,0 +1,51 @@
+nets 40
+Pade: median W 0.299 90% inf no answer 8
+== OG no answer by rung [ 0  1  2 15]
+  W median [90% interval] by rung: 0.088 [0.081,0.097] | 0.066 [0.055,0.090] | 0.107 [0.084,0.137] | 0.239 [0.181,inf]  90% mark [np.float64(0.149), np.float64(0.166), np.float64(0.487), np.float64(inf)]
+  median W where an answer exists [0.088, 0.064, 0.101, 0.163]  signed median [ 0.053 -0.052  0.057 -0.075]
+  steps median [0.148 0.186 1.015]
+  nets with all rungs: 23 steps [0.149 0.184 0.24 ] W [0.085 0.062 0.099 0.163]
+  L1 1  L2 median W4 0.239  L3 4  L4 20 (coverage by rung 2,3,4: [32, 28, 20])  wrong-settled 0 of 1  beats Pade 15  W4<=.05: 0 W by rung <=.05 [ 8 12  5  0]
+  twins (22 nets |D|>0.03): answer [22 21 20 11] sign right [ 4 20 18  7] within half [ 0 12  9  2] ; largest |D| rung1 4.2e-06
+== OP no answer by rung [ 0 11  4 21]
+  W median [90% interval] by rung: 0.080 [0.066,0.091] | 0.107 [0.095,0.167] | 0.088 [0.071,0.114] | inf [0.205,inf]  90% mark [np.float64(0.123), np.float64(inf), np.float64(0.367), np.float64(inf)]
+  median W where an answer exists [0.08, 0.093, 0.081, 0.137]  signed median [ 0.053 -0.058  0.044 -0.048]
+  steps median [0.188 0.214   inf]
+  nets with all rungs: 15 steps [0.144 0.128 0.2  ] W [0.091 0.064 0.062 0.161]
+  L1 3  L2 median W4 inf  L3 9  L4 10 (coverage by rung 2,3,4: [21, 18, 10])  wrong-settled 0 of 3  beats Pade 12  W4<=.05: 5 W by rung <=.05 [5 5 9 5]
+  twins (22 nets |D|>0.03): answer [22 19 19 10] sign right [ 4 15 15  8] within half [0 6 8 2] ; largest |D| rung1 4.2e-06
+== SG no answer by rung [ 7  1 12 20]
+  W median [90% interval] by rung: 0.207 [0.131,0.383] | 0.240 [0.196,0.262] | 0.316 [0.135,1.014] | inf [0.557,inf]  90% mark [np.float64(inf), np.float64(0.653), np.float64(inf), np.float64(inf)]
+  median W where an answer exists [0.149, 0.236, 0.128, 0.275]  signed median [-0.07   0.162 -0.015  0.067]
+  steps median [0.289 0.459   inf]
+  nets with all rungs: 13 steps [0.296 0.291 0.48 ] W [0.151 0.272 0.262 0.276]
+  L1 2  L2 median W4 inf  L3 8  L4 11 (coverage by rung 2,3,4: [16, 16, 11])  wrong-settled 0 of 2  beats Pade 10  W4<=.05: 2 W by rung <=.05 [ 7  1 10  2]
+  twins (22 nets |D|>0.03): answer [17 21 16 10] sign right [ 3 21 10  8] within half [0 6 4 0] ; largest |D| rung1 4.2e-06
+== SP no answer by rung [21 13 22 28]
+  W median [90% interval] by rung: inf [1.043,inf] | 0.332 [0.237,0.724] | inf [1.095,inf] | inf [inf,inf]  90% mark [np.float64(inf), np.float64(inf), np.float64(inf), np.float64(inf)]
+  median W where an answer exists [0.598, 0.222, 0.455, 1.003]  signed median [-0.117  0.161 -0.06   0.056]
+  steps median [inf inf inf]
+  nets with all rungs: 4 steps [0.33  0.789 0.543] W [0.437 0.14  0.896 0.105]
+  L1 0  L2 median W4 inf  L3 6  L4 2 (coverage by rung 2,3,4: [11, 5, 2])  wrong-settled 0 of 0  beats Pade 3  W4<=.05: 0 W by rung <=.05 [1 0 0 0]
+  twins (22 nets |D|>0.03): answer [ 7 12 11  4] sign right [ 2 12  5  3] within half [0 4 1 1] ; largest |D| rung1 2.9e-06
+== VG no answer by rung [13  8 25 33]
+  W median [90% interval] by rung: 0.418 [0.361,0.616] | 0.339 [0.218,0.439] | inf [inf,inf] | inf [inf,inf]  90% mark [np.float64(inf), np.float64(inf), np.float64(inf), np.float64(inf)]
+  median W where an answer exists [0.337, 0.229, 0.115, 0.1]  signed median [-0.292  0.123  0.016  0.005]
+  steps median [0.87  inf  inf]
+  nets with all rungs: 2 steps [0.775 0.308 0.631] W [0.43  0.419 0.167 0.556]
+  L1 1  L2 median W4 inf  L3 5  L4 2 (coverage by rung 2,3,4: [20, 8, 2])  wrong-settled 0 of 1  beats Pade 4  W4<=.05: 2 W by rung <=.05 [0 4 4 2]
+  twins (22 nets |D|>0.03): answer [16 19  8  5] sign right [ 3 11  4  2] within half [0 4 1 1] ; largest |D| rung1 4.2e-06
+== bare no answer by rung [ 0 31  8 40]
+  W median [90% interval] by rung: 1.152 [1.083,1.201] | inf [inf,inf] | 3.906 [3.733,4.530] | inf [inf,inf]  90% mark [np.float64(1.329), np.float64(inf), np.float64(inf), np.float64(inf)]
+  median W where an answer exists [1.152, 1.454, 3.75, nan]  signed median [1.13  1.342 3.65  3.183]
+  steps median [inf inf inf]
+  L1 0  L2 median W4 inf  L3 0  L4 0 (coverage by rung 2,3,4: [0, 0, 0])  wrong-settled 0 of 0  beats Pade 0  W4<=.05: 0 W by rung <=.05 [0 0 0 0]
+  twins (22 nets |D|>0.03): answer [22  8 15  0] sign right [4 4 4 0] within half [0 0 0 0] ; largest |D| rung1 4.2e-06
+choice OG OP exceeds the last step at rung 2,3,4: 2 of 29 (gap 0.036 step 0.158) ; 1 of 24 (gap 0.030 step 0.138) ; 2 of 12 (gap 0.031 step 0.213)
+choice SG SP exceeds the last step at rung 2,3,4: 2 of 16 (gap 0.097 step 0.305) ; 3 of 9 (gap 0.685 step 0.981) ; 1 of 3 (gap 0.031 step 0.658)
+choice OG SG exceeds the last step at rung 2,3,4: 20 of 31 (gap 0.331 step 0.279) ; 6 of 25 (gap 0.179 step 0.311) ; 8 of 10 (gap 0.640 step 0.534)
+choice OP SP exceeds the last step at rung 2,3,4: 6 of 13 (gap 0.334 step 0.304) ; 2 of 8 (gap 0.552 step 0.703) ; 0 of 2 (gap 0.176 step 0.281)
+OG energy not kept (|sum n(E-F)|/sum|.|), median by rung [3.8e-14, 1.6e-15, 5.1e-14, 9.2e-15] time s [0.16, 0.33, 0.63, 1.2]
+OP energy not kept (|sum n(E-F)|/sum|.|), median by rung [2.8e-14, 3.9e-15, 8.5e-14, 7.3e-15] time s [0.18, 0.42, 0.67, 1.5]
+SG energy not kept (|sum n(E-F)|/sum|.|), median by rung [0.048, 0.015, 0.011, -0.0091] time s [0.13, 0.18, 0.34, 0.54]
+SP energy not kept (|sum n(E-F)|/sum|.|), median by rung [0.12, -0.00039, 0.067, 0.042] time s [0.17, 0.25, 0.49, 0.73]

@@ -1,0 +1,139 @@
+# Self-chosen expansion for quadratic swirl nets: orders in lam by linear algebra in normalised Hermite moments. Forms OG OP SG SP V(G)
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sla
+from functools import lru_cache
+from net import net,TR,Bt,flip
+def mono(nv,N):
+    L=[]
+    for tot in range(N+1):
+        for c in itertools.combinations(range(tot+nv-1),nv-1):
+            e=[];q=-1
+            for x in c: e.append(x-q-1); q=x
+            e.append(tot+nv-2-q); L.append(e)
+    return np.array(L)
+class Sec:
+    """all monomials of degree<=N whose parity is (span of trio parities)+shift"""
+    def __init__(s,nv,tr,N,shift=None):
+        E=mono(nv,N); base=np.zeros(nv,int) if shift is None else np.eye(nv,dtype=int)[shift]
+        span={tuple(np.zeros(nv,int))}
+        for t in tr: span|={tuple((np.array(x)+np.isin(range(nv),t))%2) for x in span}
+        B=2**np.arange(nv); ok=np.isin(E%2@B,[int((np.array(x)+base)%2@B) for x in span]); E=E[ok]
+        s.E=E; s.n=len(E); s.N=N; s.nv=nv; s.p=(N+4)**np.arange(nv); key=E@s.p; s.o=np.argsort(key); s.k=key[s.o]
+        rows=[];cols=[];vals=[];lab=[]
+        for t,T in enumerate(tr):
+            for i in range(3):
+                a,b,c=T[i],T[(i+1)%3],T[(i+2)%3]
+                for db in (1,-1):
+                    for dc in (1,-1):
+                        G=E.copy(); G[:,a]-=1; G[:,b]+=db; G[:,c]+=dc
+                        r,q,v=s.ent(G,np.sqrt(E[:,a]*1.)*np.sqrt(E[:,b]+(db>0))*np.sqrt(E[:,c]+(dc>0)))
+                        rows.append(r);cols.append(q);vals.append(v);lab.append(np.full(len(r),3*t+i))
+        r=np.concatenate(rows);q=np.concatenate(cols);v=np.concatenate(vals);l=np.concatenate(lab)
+        u,inv=np.unique(r.astype(np.int64)*s.n+q,return_inverse=True)
+        s.D=sp.csr_matrix((v,(inv,l)),shape=(len(u),3*len(tr))); ur=u//s.n; s.ind=(u%s.n).astype(np.int32); s.ptr=np.searchsorted(ur,np.arange(s.n+1)).astype(np.int32)
+        s.L2=[]
+        for a in range(nv):
+            G=E.copy(); G[:,a]-=2; r,q,v=s.ent(G,np.sqrt(E[:,a]*(E[:,a]-1.))); s.L2.append(sp.csr_matrix((v,(r,q)),shape=(s.n,s.n)))
+        # stacked L2 for quick combination
+        c=[m.tocoo() for m in s.L2]; r=np.concatenate([m.row for m in c]);q=np.concatenate([m.col for m in c]);s.l2v=np.concatenate([m.data for m in c]);s.l2a=np.concatenate([np.full(m.nnz,a) for a,m in enumerate(c)])
+        od=np.argsort(r,kind='stable'); s.l2v=s.l2v[od];s.l2a=s.l2a[od];s.l2c=q[od].astype(np.int32);s.l2p=np.searchsorted(r[od],np.arange(s.n+1)).astype(np.int32)
+        s.Ef=E.astype(float)
+    def ent(s,G,v):
+        ok=(G.min(1)>=0)&(G.sum(1)<=s.N)&(v!=0); r=np.nonzero(ok)[0]; k=G[ok]@s.p; j=np.searchsorted(s.k,k); assert (s.k[j]==k).all(); return r,s.o[j],v[ok]
+    def idx(s,e): return int(s.o[np.searchsorted(s.k,np.asarray(e)@s.p)])
+    def V(s,coef): return sp.csr_matrix((s.D@coef,s.ind,s.ptr),shape=(s.n,s.n))
+    def L(s,q): return sp.csr_matrix((s.l2v*q[s.l2a],s.l2c,s.l2p),shape=(s.n,s.n))
+NM={2:3,4:4,6:6,8:7}
+class Net:
+    def __init__(s,nv,tr,A,n,F):
+        s.nv,s.tr,s.A,s.n,s.F=nv,[tuple(t) for t in tr],np.asarray(A,float),np.asarray(n,float),np.asarray(F,float)
+    def coef(s,c,E):
+        o=[]
+        for t,T in enumerate(s.tr):
+            for i in range(3): a,b,g=T[i],T[(i+1)%3],T[(i+2)%3]; o.append(c*s.A[t,i]*np.sqrt(E[b]*E[g]/E[a]))
+        return np.array(o)
+@lru_cache(None)
+def secs(nv,tr,N):
+    S0=Sec(nv,tr,N); I=np.eye(nv,dtype=int); S1=[Sec(nv,tr,N,a) for a in range(nv)]; i2=[S0.idx(2*I[a]) for a in range(nv)]; i1=[S1[a].idx(I[a]) for a in range(nv)]
+    src=[]
+    for a in range(nv):
+        X=S1[a].E; G=X-I[a]; r,q,v=S0.ent(G,np.sqrt(X[:,a]*1.)); dn=sp.csr_matrix((v,(r,q)),shape=(S1[a].n,S0.n))
+        G=X+I[a]; r,q,v=S0.ent(G,np.sqrt(X[:,a]+1.)); up=sp.csr_matrix((v,(r,q)),shape=(S1[a].n,S0.n)); src.append((dn,up))
+    i3=[S0.idx(np.isin(range(nv),t).astype(int)) for t in tr]
+    return S0,S1,i2,i1,src,i3
+def orders(net,c,E,w,K,form,N=None):
+    """returns R_k[a]/E, resp_k[a]/resp_0, mu_k, q_k, T_k ; form[0] O/S/V, form[1] G/P"""
+    nv=net.nv; S0,S1,i2,i1,src,i3=secs(nv,tuple(net.tr),N or NM[K]); cf=net.coef(c,E)
+    Os=form[0]=='O'; mu=np.zeros((K+1,nv)); q=np.zeros((K+1,nv))
+    if not Os: mu[1]=w-net.n; q[1]=net.n*(net.F-E)/E
+    V0=S0.V(cf); d0=S0.Ef@w; z=0; d0[z]=1.; assert not S0.E[0].any()
+    m=np.zeros((K+1,S0.n)); m[0,z]=1
+    LL={}
+    Vs=[S1[a].V(cf) for a in range(nv)]; ds=[S1[a].Ef@w for a in range(nv)]
+    def so(a,x): return (src[a][0]@x)/np.sqrt(E[a]) if form[1]=='G' else np.sqrt(E[a])*(src[a][0]@x+src[a][1]@x)
+    g=[np.zeros((K+1,S1[a].n)) for a in range(nv)]
+    for a in range(nv): g[a][0]=so(a,m[0])/ds[a]
+    L1=[{} for a in range(nv)]
+    for k in range(1,K+1):          # moments and responses go up together: O needs mu_1..mu_(k-1) for the moments of order k
+        r=V0@m[k-1]
+        for j in range(1,k+1 if not Os else k):
+            if Os or j==1:
+                if j not in LL: LL[j]=S0.L(q[j])
+                r+=(S0.Ef@mu[j])*m[k-j]+LL[j]@m[k-j]
+        if Os: q[k]=-r[i2]/np.sqrt(2); r+=S0.L(q[k])@m[0]
+        r[z]=0; m[k]=r/d0
+        rr=[]
+        for a in range(nv):
+            r=Vs[a]@g[a][k-1]+so(a,m[k])
+            for j in range(1,k+1):
+                if Os or j==1:
+                    if j not in L1[a]: L1[a][j]=S1[a].L(q[j])
+                    r+=(S1[a].Ef@mu[j])*g[a][k-j]+L1[a][j]@g[a][k-j]
+            rr.append(r)
+        if Os:
+            mu[k]=[-rr[a][i1[a]]/g[a][0][i1[a]] for a in range(nv)]
+            for a in range(nv): rr[a]=rr[a]+(S1[a].Ef@mu[k])*g[a][0]
+        for a in range(nv): g[a][k]=rr[a]/ds[a]
+    R=np.sqrt(2)*m[:,i2]; R[0]=1
+    G=np.array([g[a][:,i1[a]]/g[a][0,i1[a]] for a in range(nv)]).T
+    T=np.array([np.sqrt(np.prod(E[list(t)]))*m[:,j] for t,j in zip(net.tr,i3)]).T
+    return R,G,mu,q,T
+def resid(net,c,x,K,form):
+    nv=net.nv; E=np.exp(x[:nv])*net.F; w=np.exp(x[nv:])*net.n; R,G,mu,q,T=orders(net,c,E,w,K,form)
+    if form[0]=='O': return np.concatenate([(mu.sum(0)-(w-net.n))/w,q.sum(0)-net.n*(net.F-E)/E]), E
+    if form[0]=='S': return np.concatenate([G[1:].sum(0),w/net.n*R[1:].sum(0)]), E
+    if form[0]=='V': return np.concatenate([G[K],R[K]]), E*R.sum(0)
+def newton(net,c,x,K,form,tol=1e-10):
+    r,E=resid(net,c,x,K,form); f=np.linalg.norm(r)
+    for it in range(12):
+        if f<tol: return x,E,True
+        J=np.empty((len(x),len(x)))
+        for i in range(len(x)): y=x.copy(); y[i]+=1e-6; J[:,i]=(resid(net,c,y,K,form)[0]-r)/1e-6
+        try: d=-np.linalg.solve(J,r)
+        except np.linalg.LinAlgError: return x,E,False
+        if not np.isfinite(d).all() or abs(d).max()>1.0: return x,E,False
+        x2=x+d; r2,E2=resid(net,c,x2,K,form); f2=np.linalg.norm(r2)
+        if not np.isfinite(f2) or f2>f*.9 and f2>1e-8: return x,E,False
+        x,r,E,f=x2,r2,E2,f2
+        if abs(d).max()<1e-9: return x,E,True
+    return x,E,f<1e-8
+def follow(net,c,K,form,h0=.2,hmin=2e-3):
+    """branch from c=0 in s=c'/c; returns E,w or None and the s reached"""
+    if form[0]=='V': return None
+    s=0.;x=np.zeros(2*net.nv);xp=None;h=h0;E=net.F
+    while s<1:
+        sn=min(1.,s+h); 
+        if xp is None: g=x
+        else: u=(sn**2-s**2)/(s**2-sp_**2); g=x+(x-xp)*min(u,3.)
+        y,En,ok=newton(net,sn*c,g,K,form)
+        if ok and abs(y-g).max()<.35: xp=x;sp_=s;x=y;s=sn;E=En;h=min(h*1.5,.25)
+        else:
+            h/=2
+            if h<hmin: return dict(ok=False,s=s,x=x,E=E)
+    return dict(ok=True,s=1.,x=x,E=E,w=np.exp(x[net.nv:])*net.n)
+def full(net,c,N,wd=None,x0=None):
+    """truncated exact steady state (degree N): E, T"""
+    S0=secs0(net.nv,tuple(net.tr),N); E=net.F if wd is None else wd; M=S0.V(net.coef(c,E))+S0.L(net.n*(net.F/E-1))-sp.diags(S0.Ef@net.n)
+    M=M.tocsr(); b=-np.asarray(M[1:,[0]].todense()).ravel(); d=S0.Ef[1:]@net.n; P=sp.diags(1/d); m=sla.splu((P@M[1:,1:]).tocsc()).solve(b/d); m=np.r_[1,m]
+    I=np.eye(net.nv,dtype=int); return E*(1+np.sqrt(2)*m[[S0.idx(2*I[a]) for a in range(net.nv)]]),np.array([np.sqrt(np.prod(E[list(t)]))*m[S0.idx(np.isin(range(net.nv),t).astype(int))] for t in net.tr])
+@lru_cache(4)
+def secs0(nv,tr,N): return Sec(nv,tr,N)

@@ -1,0 +1,28 @@
+import json,numpy as np
+D=[json.loads(l) for l in open(__import__('sys').argv[1])]; D.sort(key=lambda r:r['net']); n=len(D); print('nets',n); rg=np.random.default_rng(1)
+FM=('OG','OP','SG','SP','VG'); X={}
+for fm in FM: X[fm]=np.array([[[np.log(f['h']/r['h'+k]) if f['ok'] else np.nan for f in r['out'][k].get(fm,[dict(ok=False)]*4)] for k in 'pm'] for r in D])   # net,twin,rung : ln error
+f=lambda v: np.log(v) if v>0 else np.nan
+X['bare']=np.array([[[f(v/r['h'+k]) for v in r['out'][k]['bare']] for k in 'pm'] for r in D]); P=np.array([[f(r['out'][k]['pade']/r['h'+k]) for k in 'pm'] for r in D])
+Wp=abs(P).max(1); Wp=np.where(np.isfinite(Wp),Wp,np.inf); dt=np.array([r['D'] for r in D]); big=abs(dt)>.03
+q=lambda W,p: np.sort(W)[int(np.ceil(p*len(W)))-1]
+print('Pade: median W %.3f 90%% %.3f no answer %d'%(np.median(Wp),q(Wp,.9),np.isinf(Wp).sum()))
+def med(W):
+    b=np.sort(np.median(W[rg.integers(0,n,(4000,n))],axis=1)); return '%.3f [%.3f,%.3f]'%(np.median(W),b[200],b[3799])
+for fm in FM+('bare',):
+    x=X[fm]; W=abs(x).max(1); W=np.where(np.isfinite(W),W,np.inf); s=abs(np.diff(x,axis=2)).max(1); s=np.where(np.isfinite(s),s,np.inf)
+    print('==',fm,'no answer by rung',np.isinf(W).sum(0)); print('  W median [90%% interval] by rung: %s'%' | '.join(med(W[:,r]) for r in range(4)),' 90% mark',[round(q(W[:,r],.9),3) for r in range(4)])
+    print('  median W where an answer exists',[round(float(np.median(W[np.isfinite(W[:,r]),r])),3) for r in range(4)],' signed median',np.nanmedian(x.reshape(-1,4) if 0 else np.concatenate([x[:,0],x[:,1]]),axis=0).round(3))
+    print('  steps median',np.median(s,axis=0).round(3)); al=np.isfinite(W).all(1)
+    if al.any(): print('  nets with all rungs:',al.sum(),'steps',np.median(s[al],axis=0).round(3),'W',np.median(W[al],axis=0).round(3))
+    L1=al&((s[:,2]<=s[:,0]/2)|(s[:,2]<.01)); L3=W[:,3]<W[:,0]
+    cov=[int(((abs(x[:,:,r])<=abs(x[:,:,r]-x[:,:,r-1])).all(1)).sum()) for r in (1,2,3)]
+    print('  L1 %d  L2 median W4 %.3f  L3 %d  L4 %d (coverage by rung 2,3,4: %s)  wrong-settled %d of %d'%(L1.sum(),np.median(W[:,3]),L3.sum(),cov[2],cov,(L1&(W[:,3]>2*s[:,2])).sum(),L1.sum()),' beats Pade',(W[:,3]<Wp).sum(),' W4<=.05:',(W[:,3]<=.05).sum(), 'W by rung <=.05',(W<=.05).sum(0))
+    d=x[:,0]-x[:,1]+dt[:,None]; ok=np.isfinite(d); print('  twins (%d nets |D|>0.03): answer %s sign right %s within half %s ; largest |D| rung1 %.1e'%(big.sum(),ok[big].sum(0),((d*dt[:,None]>0)&ok&(abs(d)>1e-6))[big].sum(0),((abs(d-dt[:,None])<=abs(dt[:,None])/2)&ok)[big].sum(0),np.nanmax(abs(d[:,0]))))
+def cmpf(a,b):
+    o=[]
+    for r in (1,2,3):
+        g=abs(X[a][:,:,r]-X[b][:,:,r]); s=np.maximum(abs(X[a][:,:,r]-X[a][:,:,r-1]),abs(X[b][:,:,r]-X[b][:,:,r-1])); ok=np.isfinite(g)&np.isfinite(s); al=ok.all(1); o.append('%d of %d (gap %.3f step %.3f)'%((g.max(1)>s.max(1))[al].sum(),al.sum(),np.median(g[al].max(1)),np.median(s[al].max(1))))
+    print('choice',a,b,'exceeds the last step at rung 2,3,4:',' ; '.join(o))
+for a,b in (('OG','OP'),('SG','SP'),('OG','SG'),('OP','SP')): cmpf(a,b)
+for fm in FM[:4]: print(fm,'energy not kept (|sum n(E-F)|/sum|.|), median by rung',[float('%.1e'%np.median([r['out'][k][fm][i]['cons'] for r in D for k in 'pm'])) for i in range(4)],'time s',[round(float(np.mean([r['out'][k][fm][i]['t'] for r in D for k in 'pm'])),2) for i in range(4)])

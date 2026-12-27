@@ -1,0 +1,16 @@
+# the same 40 nets, same recipe, branch followed by arc length from c=0 to the first fold (redo.py): the follower of record
+import csv,os,warnings; warnings.filterwarnings('ignore'); np_=None
+import sys; from redo import *
+old={r['net']:r for r in map(json.loads,open('forty.jsonl'))}; done=set()
+if os.path.exists('forty_arc.jsonl'): done={json.loads(l)['net'] for l in open('forty_arc.jsonl')}
+for sd,r in sorted(old.items()):
+    if sd in done: continue
+    A,n,F,t0,c0=six(sd); t=time.time()
+    for k,X in (('p',A),('m',flip(A,t0))):
+        N=Net(6,TR,X,n,F); h=hf(N)
+        for fm in ('OG','OP','SG','SP'):
+            for i in range(4):
+                f=arc(N,r['c'],2*i+2,fm); o=r['out'][k][fm][i]; o['h_first']=o['h']; o['end']=f['end']; o['s']=f['s']; ok=f['end']=='ok'
+                o['h']=h(f['E']) if ok else None; o['ok']=bool(ok and o['h']>0); o['E']=[float(e) for e in f['E']] if ok else None
+                if ok: o['cons']=float((n*(f['E']-F)).sum()/abs(n*(f['E']-F)).sum())
+    open('forty_arc.jsonl','a').write(json.dumps(r)+'\n'); print(sd,'%.0fs'%(time.time()-t)); show(r['out']['p'],r['hp']); show(r['out']['m'],r['hm']); sys.stdout.flush()

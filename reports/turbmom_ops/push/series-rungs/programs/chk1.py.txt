@@ -1,0 +1,29 @@
+import time; from series import *
+def six(seed):
+    A,n,F=net(seed); nt=np.array([n[list(T)].sum() for T in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax()); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2); return A,n,F,t0,c0
+if __name__=='__main__':
+    A,n,F,t0,c0=six(5001); N=Net(6,TR,A,n,F); wk=F<F.max(); hh=lambda E:float((n*(E-F))[wk].sum())
+    print('second way: complex circle in lam, raw LU, against orders')
+    r=np.random.default_rng(0); E=F*np.exp(r.normal(0,.2,6)); w=n*np.exp(r.normal(.3,.1,6)); c=.7*c0
+    for form in ('SG','OG','SP','OP'):
+        R,G,mu,q,T=orders(N,c,E,w,8,form); S=secs(6,tuple(TR),9); S0,S1,i2,i1,src,_=S; M=24; rho=.02
+        a=3; Ro=[];Go=[]
+        for th in range(M):
+            l=rho*np.exp(2j*np.pi*th/M); pw=l**np.arange(9); mut=pw@mu; qt=pw@q
+            def op(X): return (l*X.V(N.coef(c,E))+X.L(np.ones(6))*0+sp.csr_matrix((X.l2v*qt[X.l2a],X.l2c,X.l2p),shape=(X.n,X.n))+sp.diags(X.Ef@mut)-sp.diags(X.Ef@w)).tocsc()
+            M0=op(S0); m=np.r_[1,sla.splu(M0[1:,1:]).solve(-np.asarray(M0[1:,[0]].todense()).ravel())]; Ro.append(np.sqrt(2)*m[i2[a]])
+            s=(src[a][0]@m)/np.sqrt(E[a]) if form[1]=='G' else np.sqrt(E[a])*(src[a][0]@m+src[a][1]@m); Go.append(sla.splu(op(S1[a])).solve(-s)[i1[a]])
+        co=lambda v:(np.fft.fft(np.array(v))/M)[:9].real/rho**np.arange(9.)
+        x=co(Ro);y=co(Go);y=y/y[0]; e=lambda u,v:np.abs(u[1:7]-v[1:7])/(1e-3+np.abs(v[1:7]))
+        print(form,'R',e(x,R[:,a]).round(6),'G',e(y,G[:,a]).round(6)); print('   ',R[:,a].round(4),G[:,a].round(4))
+    print('one temperature'); 
+    N1=Net(6,TR,A,n,np.full(6,.5))
+    for form in ('OG','OP','SG','SP'):
+        for K in (2,4,6,8): t=time.time(); f=follow(N1,.5*c0,K,form); print(form,K,f['ok'],round(f['s'],3),'%.1e'%abs(f['E']/.5-1).max(),'%.1fs'%(time.time()-t),flush=True)
+    print('weak coupling: ln h - exact, halving c')
+    for form in ('OG','OP','SG','SP'):
+        for K in (2,4,6):
+            er=[]
+            for x in (.4,.2,.1):
+                f=follow(N,x*c0,K,form); er.append(np.log(hh(f['E'])/hh(full(N,x*c0,12)[0])) if f['ok'] else np.nan)
+            print(form,K,np.array(er),'slopes',np.log2(np.abs(np.array(er[:-1])/np.array(er[1:]))).round(2),flush=True)

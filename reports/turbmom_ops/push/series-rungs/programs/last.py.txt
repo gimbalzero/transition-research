@@ -1,0 +1,5 @@
+import json; from extra_mc import *
+recs=[json.loads(l) for l in open('forty_arc.jsonl')]
+j=sum(1 for r in recs for k in 'pm' for f in ('OG','OP','SG','SP') for o in r['out'][k][f] if o['h_first'] is not None and (o['h'] is None or abs(o['h']/o['h_first']-1)>1e-5)); print('answers of the first follower that lay on another sheet (dropped or changed):',j,'of 1280')
+N=tri(2); c=half(N,0,40,twin=False)
+for dt in (.01,.005): e,s=mc(N,c,120.,dt=dt,seed=int(1/dt)); print('trio 2 random run dt',dt,e.round(4),'+-',s.round(4),'exact',full(N,c,60)[0].round(4),'balance sum n(E-F) %.4f'%(N.n@(e-N.F)),flush=True)

@@ -1,0 +1,49 @@
+# program repair: branches the first follower gave up are followed again by arc length in (x, p=(c'/c)^2). Lines unchanged. Stops at c, at a fold (p turns back), or on run-off.
+import json; from prac import *
+def arc(N,c,K,fm,maxst=400,dmax=.3):
+    m=2*N.nv; x=np.zeros(m); p=0.; f=lambda x,p: resid(N,np.sqrt(max(p,0))*c,x,K,fm)[0]
+    def jac(x,p,r):
+        J=np.empty((m,m+1)); 
+        for i in range(m): y=x.copy(); y[i]+=1e-6; J[:,i]=(f(y,p)-r)/1e-6
+        J[:,m]=(f(x,p+1e-6)-r)/1e-6; return J
+    r=f(x,p); J=jac(x,p,r); t=np.r_[np.linalg.solve(J[:,:m],-J[:,m]),1.]; t/=np.linalg.norm(t); d=.02
+    for k in range(maxst):
+        while True:
+            X=np.r_[x,p]+d*t; Y=X.copy(); ok=False
+            if t[m]>0 and Y[m]>1: # land on p=1
+                q=(1-p)/t[m]; Y=np.r_[x,p]+q*t; Y[m]=1.; z=Y[:m]; g=newton(N,c,z,K,fm)
+                if g[2] and abs(g[0]-z).max()<.05: return dict(end='ok',s=1.,x=g[0],E=g[1])
+            else:
+                r=f(Y[:m],Y[m])
+                if np.isfinite(r).all():
+                    J2=jac(Y[:m],Y[m],r); B=np.vstack([J2,t])
+                    try:
+                        for it in range(8):
+                            dY=-np.linalg.solve(B,np.r_[r,t@(Y-X)]); Y=Y+dY; r=f(Y[:m],Y[m])
+                            if not np.isfinite(r).all(): break
+                            if np.linalg.norm(r)<1e-9: ok=np.linalg.norm(Y-X)<.3*d+1e-7; break
+                    except np.linalg.LinAlgError: pass
+            if ok:
+                try: t2=np.linalg.solve(np.vstack([J2,t]),np.r_[np.zeros(m),1.])
+                except np.linalg.LinAlgError: ok=False
+                else:
+                    t2/=np.linalg.norm(t2); ok=t2@t>.9
+            if ok: break
+            d/=2
+            if d<1e-6: return dict(end='stuck',s=float(np.sqrt(max(p,0))),x=x)
+        x,p,t=Y[:m],Y[m],t2; d=min(d*1.5,dmax)
+        if t[m]<0: return dict(end='fold',s=float(np.sqrt(p)),x=x)
+        if abs(x).max()>7: return dict(end='runoff',s=float(np.sqrt(p)),x=x)
+    return dict(end='steps',s=float(np.sqrt(p)),x=x)
+if __name__=='__main__':
+    recs=[json.loads(l) for l in open('forty.jsonl')]; cnt={}; import sys
+    try: done={tuple(json.loads(l)[:4]):1 for l in open('redo.jsonl')}
+    except FileNotFoundError: done={}
+    for fm in ('OG','SG','OP','SP'):
+        for i in (3,2,1,0):
+            for r in recs:
+                for tw in 'pm':
+                    o=r['out'][tw][fm][i]; key=(r['net'],tw,fm,i)
+                    if o['h'] is not None or key in done: continue
+                    A,n,F,t0,c0=six(r['net']); N=Net(6,TR,A if tw=='p' else flip(A,t0),n,F); t=time.time(); f=arc(N,r['c'],2*i+2,fm); ht=r['h'+tw]; h=hf(N)(f['E']) if f['end']=='ok' else None
+                    open('redo.jsonl','a').write(json.dumps([*key,f['end'],f['s'],h])+'\n'); print(*key[:3],i+1,f['end'],'%.4f (was %.4f)'%(f['s'],o['s']),'%.3f'%np.log(h/ht) if h and h>0 else h,'xmax %.1f'%abs(f['x']).max(),'%.0fs'%(time.time()-t),flush=True)

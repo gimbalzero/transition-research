@@ -1,0 +1,8 @@
+import json,numpy as np,time,collections; from series import *; from math import comb
+D=[json.loads(l) for l in open('forty_arc.jsonl')]
+W={fm:np.array([[max(abs(np.log(r['out'][k][fm][i]['h']/r['h'+k])) if r['out'][k][fm][i]['ok'] else np.inf for k in 'pm') for i in range(4)] for r in D]) for fm in ('OG','OP','SG','SP')}
+for fm,w in W.items(): print(fm,'nets where rung 2,3,4 is better than rung 1:',[(w[:,i]<w[:,0]).sum() for i in (1,2,3)],'rung 3 better than 2:',(w[:,2]<w[:,1]).sum(),'best single rung per net counts',np.bincount(np.argmin(w,1),minlength=4))
+c=collections.Counter((fm,i+1,o['end']) for r in D for k in 'pm' for fm in W for i,o in enumerate(r['out'][k][fm])); print({k:v for k,v in sorted(c.items()) if k[2]!='ok'})
+s=[o['s'] for r in D for k in 'pm' for o in [r['out'][k]['OG'][3]] if o['end']!='ok']; print('OG rung 4: strength where the branch ends, share of the net c: median %.2f range %.2f to %.2f'%(np.median(s),min(s),max(s)))
+print('moments needed, all swirls coupled (one evaluation: this many for R plus about as many per swirl for the nudge):')
+for nv in (6,12,30,100): print(nv,[ '%.1e'%comb(nv+d,d) for d in (3,4,6,7)])

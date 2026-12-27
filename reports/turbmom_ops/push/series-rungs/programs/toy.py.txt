@@ -1,0 +1,36 @@
+# known model: one variable, weight exp(-n x^2/2 - g x^4/4), n=1. Optimised expansion ("S": one mu, sum of orders unchanged; published as convergent)
+# and order-by-order counterterms ("O": every order leaves <x^2> unchanged). Used only to see whether the lines would kill a model known to work.
+import numpy as np, sympy as sp
+from scipy.integrate import quad
+from scipy.optimize import brentq
+G,L=sp.symbols('G L')
+def mom(k): return sp.factorial2(2*k-1)*G**k if k else sp.Integer(1)
+def ser(actions,K):   # actions[j]: polynomial dict power-> coeff at order lambda^j ; returns orders of <x^2>
+    x=sp.symbols('x'); e=[sp.Integer(1)]+[0]*K
+    for k in range(1,K+1): e[k]=sp.expand(sum(sp.Rational(j,k)*(-actions.get(j,0))*e[k-j] for j in range(1,k+1)))
+    av=lambda p: sum(c*mom(m[0]//2) for m,c in sp.Poly(p,x).terms() if m[0]%2==0)
+    Z=[av(e[k]) for k in range(K+1)]; N=[av(sp.expand(x**2*e[k])) for k in range(K+1)]; r=[]
+    for k in range(K+1): r.append(sp.expand(N[k]-sum(Z[j]*r[k-j] for j in range(1,k+1))))
+    return r
+x,g=sp.symbols('x g'); K=6
+mu=sp.symbols('m1:%d'%(K+1))
+S=ser({1:g*x**4/4-mu[0]*x**2/2},K)
+O=ser({j:(g*x**4/4 if j==1 else 0)-mu[j-1]*x**2/2 for j in range(1,K+1)},K); sol={}
+for k in range(1,K+1): sol[mu[k-1]]=sp.expand(sp.solve(O[k].subs(sol),mu[k-1])[0])
+for gv in (.3,1.,10.):
+    w=lambda y:np.exp(-y*y/2-gv*y**4/4); ex=quad(lambda y:y*y*w(y),0,20)[0]/quad(w,0,20)[0]
+    rS=[];rO=[]
+    for k in range(1,K+1):
+        f=sp.lambdify(G,sum(S[1:k+1]).subs({mu[0]:1/G-1,g:gv})/G); h=sp.lambdify(G,(1/G-1-sum(sol[mu[j]] for j in range(k)).subs(g,gv)))
+        for F,R in ((f,rS),(h,rO)):
+            gr=np.linspace(.01,1.2,4000); v=np.array([F(t) for t in gr]); i=[j for j in range(len(gr)-1) if v[j]*v[j+1]<0]
+            R.append([round(float(np.log(brentq(F,gr[j],gr[j+1])/ex)),4) for j in i])
+    print('g',gv,'exact <x2>',round(ex,5)); print('  S ln error by order',rS); print('  O ln error by order',rO)
+print('published-convergent choice: mu where the LAST order vanishes (free of self-consistency); ln error of the sum')
+for gv in (.3,1.,10.):
+    w=lambda y:np.exp(-y*y/2-gv*y**4/4); ex=quad(lambda y:y*y*w(y),0,20)[0]/quad(w,0,20)[0]; out=[]
+    for k in range(1,K+1):
+        last=sp.lambdify(G,S[k].subs({mu[0]:1/G-1,g:gv})/G**2); tot=sp.lambdify(G,sum(S[:k+1]).subs({mu[0]:1/G-1,g:gv}))
+        gr=np.geomspace(.01,1.2,4000); v=np.array([last(t) for t in gr]); rt=[brentq(last,gr[j],gr[j+1]) for j in range(len(gr)-1) if v[j]*v[j+1]<0]
+        out.append([round(float(np.log(tot(t)/ex)),4) if tot(t)>0 else None for t in rt])
+    print('g',gv,out)
