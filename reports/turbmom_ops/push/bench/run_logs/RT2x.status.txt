@@ -1,1 +1,1 @@
-2026-12-27T06:48:12Z RT2x: reached t = 16.26 of 20 (clock ends it 08:20 UTC 27 Dec); odd: nothing; state 518754732 bytes
+2026-12-27T07:17:29Z RT2x: reached t = 16.6 of 20 (clock ends it 08:20 UTC 27 Dec); odd: nothing; state 518761158 bytes
