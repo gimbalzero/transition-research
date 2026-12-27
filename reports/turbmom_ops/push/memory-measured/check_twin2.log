@@ -1,0 +1,6 @@
+$ python check_twin2.py STATE 96 0.0169 0.006   (STATE: end state of the trial, seed 911)
+class L: reading against twins, relative error 9.7e-06, limit 2e-2: pass
+class M: reading against twins, relative error 3.9e-06, limit 2e-2: pass
+class E: reading against twins, relative error 2.3e-06, limit 2e-2: pass
+class S: reading against twins, relative error 1.4e-05, limit 2e-2: pass
+all classes: pass

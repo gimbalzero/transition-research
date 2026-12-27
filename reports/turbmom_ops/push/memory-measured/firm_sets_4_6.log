@@ -1,0 +1,28 @@
+== INTERVALS AS THEY ARE
+set 1: dissipation/stirring 0.961 ok, kmax eta 1.52 ok
+set 3: dissipation/stirring 1.056 ok, kmax eta 1.97 ok
+resolution, trio L, partner much larger        ln f set 1 - set 3 = +0.012 [-0.028, +0.061] ok
+resolution, trio M, partner between            ln f set 1 - set 3 = -0.003 [-0.040, +0.035] ok
+resolution, trio E, like-sized                 ln f set 1 - set 3 = +0.006 [-0.025, +0.038] ok
+resolution, trio S, partners much smaller      ln f set 1 - set 3 = -0.089 [-0.125, -0.051] ok
+set 1 against set 3: resolved
+trio L, partner much larger          set 1 f 0.79: fails too short   set 2 missing   joint: none
+trio M, partner between              set 1 f 0.77: fails too short   set 2 missing   joint: none
+trio E, like-sized                   set 1 f 0.74: fails too short   set 2 missing   joint: none
+trio S, partners much smaller        set 1 f 0.48: fails badly too short   set 2 missing   joint: none
+D_L = ln f(E) - ln f(L): set 1 [-0.083, -0.040] alike    joint: none
+D_S = ln f(E) - ln f(S): set 1 [+0.416, +0.447] not alike E longer   joint: none
+== INTERVALS WIDENED BY 1.35
+set 1: dissipation/stirring 0.961 ok, kmax eta 1.52 ok
+set 3: dissipation/stirring 1.056 ok, kmax eta 1.97 ok
+resolution, trio L, partner much larger        ln f set 1 - set 3 = +0.012 [-0.041, +0.079] ok
+resolution, trio M, partner between            ln f set 1 - set 3 = -0.003 [-0.053, +0.048] ok
+resolution, trio E, like-sized                 ln f set 1 - set 3 = +0.006 [-0.036, +0.049] ok
+resolution, trio S, partners much smaller      ln f set 1 - set 3 = -0.089 [-0.138, -0.038] ok
+set 1 against set 3: resolved
+trio L, partner much larger          set 1 f 0.79: fails too short   set 2 missing   joint: none
+trio M, partner between              set 1 f 0.77: fails too short   set 2 missing   joint: none
+trio E, like-sized                   set 1 f 0.74: fails too short   set 2 missing   joint: none
+trio S, partners much smaller        set 1 f 0.48: fails badly too short   set 2 missing   joint: none
+D_L = ln f(E) - ln f(L): set 1 [-0.090, -0.032] alike    joint: none
+D_S = ln f(E) - ln f(S): set 1 [+0.410, +0.453] not alike E longer   joint: none

@@ -150,7 +150,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Anneliese** | twin box: program and run | spectral simulation | checks before speed | done |
 | **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | done |
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | done |
-| **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
+| **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | done |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | done |
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | done |
 | **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
@@ -240,7 +240,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |
-| **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | at work |
+| **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | done |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |
 | **Alfhild** | judge: audit of the round start in shear | neutral | | done |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |

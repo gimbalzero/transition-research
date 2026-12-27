@@ -1,0 +1,14 @@
+$ python check_prod.py LME 64 12 75
+class L, N 64, 12 draws: length / theory 1.000 +- 0.001, f 1.008 [0.971, 1.057] -> pass
+  fluid   1.000  0.997  0.986  0.966  0.940  0.908
+  theory  1.000  0.996  0.985  0.966  0.940  0.908
+class M, N 64, 12 draws: length / theory 1.000 +- 0.001, f 0.998 [0.983, 1.022] -> pass
+  fluid   1.000  0.996  0.983  0.963  0.937  0.903
+  theory  1.000  0.996  0.984  0.964  0.937  0.903
+class E, N 64, 12 draws: length / theory 1.000 +- 0.000, f 1.002 [0.989, 1.019] -> pass
+  fluid   1.000  0.996  0.984  0.964  0.937  0.903
+  theory  1.000  0.996  0.984  0.964  0.936  0.902
+$ python check_prod.py S 96 8 76
+class S, N 96, 8 draws: length / theory 1.001 +- 0.001, f 1.019 [0.987, 1.062] -> pass
+  fluid   1.000  0.996  0.984  0.964  0.938  0.906
+  theory  1.000  0.996  0.984  0.964  0.936  0.902

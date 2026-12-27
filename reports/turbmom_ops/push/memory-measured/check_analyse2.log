@@ -1,0 +1,5 @@
+trio L, partner much larger          f 0.597, 99% interval 0.559 to 0.635, true 0.6 ok
+trio M, partner between              f 0.578, 99% interval 0.555 to 0.598, true 0.6 MISS
+trio E, like-sized                   f 0.576, 99% interval 0.531 to 0.637, true 0.6 ok
+trio S, partners much smaller        f 0.632, 99% interval 0.555 to 0.760, true 0.6 ok
+known factor found: FAIL

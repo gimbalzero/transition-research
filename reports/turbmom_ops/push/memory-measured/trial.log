@@ -1,0 +1,46 @@
+== chain 101
+resumed at window 0
+window 0 done, 547 s, finite True
+window 1 done, 560 s, finite True
+== chain 102
+resumed at window 0
+window 0 done, 550 s, finite True
+window 1 done, 558 s, finite True
+== chain 103
+resumed at window 0
+window 0 done, 550 s, finite True
+window 1 done, 564 s, finite True
+== analyse.py ... scatter, as printed (cut at 5%; ended by a closed pipe)
+6
+6
+6
+3 windows, 3 blocks; dissipation / stirring 1.076, R_lambda 42, kmax eta 1.47, small-swirl time 0.125
+class L: half width of ln length 0.093; of the start 0.030
+class M: half width of ln length 0.058; of the start 0.016
+class E: half width of ln length 0.027; of the start 0.021
+class S: half width of ln length 0.084; of the start 0.028
+ln ratio(E) - ln ratio(L): half width 0.117
+ln ratio(E) - ln ratio(S): half width 0.057
+ln ratio(E) - ln ratio(M): half width 0.056
+answer of single swirls, moving with the fluid waves  2.5 to  5.0: half width 0.060
+answer of single swirls, moving with the fluid waves  5.0 to  8.0: half width 0.077
+answer of single swirls, moving with the fluid waves  8.0 to 12.7: half width 0.040
+answer of single swirls, moving with the fluid waves 16.0 to 23.5: half width 0.017
+same, paths not nudged                         waves  2.5 to  5.0: half width 0.126
+same, paths not nudged                         waves  5.0 to  8.0: half width 0.062
+same, paths not nudged                         waves  8.0 to 12.7: half width 0.037
+same, paths not nudged                         waves 16.0 to 23.5: half width 0.006
+two-time average, moving with the fluid        waves  2.5 to  5.0: half width 0.021
+two-time average, moving with the fluid        waves  5.0 to  8.0: half width 0.054
+two-time average, moving with the fluid        waves  8.0 to 12.7: half width 0.006
+two-time average, moving with the fluid        waves 16.0 to 23.5: half width 0.007
+Traceback (most recent call last):
+  File "/home/user/transition-research/reports/turbmom_ops/push/memory-measured/analyse.py", line 69, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/transition-research/reports/turbmom_ops/push/memory-measured/analyse.py", line 64, in main
+    if only: print("%-46s waves %4.1f to %4.1f: half width %.3f" % (nm, a, b, (hi - lo) / 2)); continue
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+[exited with code 0]

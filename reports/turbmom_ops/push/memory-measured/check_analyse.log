@@ -1,0 +1,25 @@
+answer, waves 2.5 to 5                         f 1.521, 99% interval 1.374 to 1.726, true 1.4 ok
+answer, waves 5 to 8                           f 1.336, 99% interval 1.255 to 1.434, true 1.4 ok
+answer, waves 8 to 12.7                        f 1.374, 99% interval 1.293 to 1.450, true 1.4 ok
+answer, waves 16 to 23.5                       f 1.553, 99% interval 1.170 to 2.818, true 1.4 ok
+two-time average, waves 2.5 to 5               f 1.411, 99% interval 1.310 to 1.544, true 1.4 ok
+two-time average, waves 5 to 8                 f 1.368, 99% interval 1.296 to 1.471, true 1.4 ok
+two-time average, waves 8 to 12.7              f 1.411, 99% interval 1.282 to 1.581, true 1.4 ok
+two-time average, waves 16 to 23.5             f 1.289, 99% interval 1.028 to 1.905, true 1.4 ok
+answer, paths not nudged, waves 2.5 to 5       f 1.415, 99% interval 1.293 to 1.539, true 1.4 ok
+answer, paths not nudged, waves 5 to 8         f 1.377, 99% interval 1.277 to 1.497, true 1.4 ok
+answer, paths not nudged, waves 8 to 12.7      f 1.366, 99% interval 1.265 to 1.477, true 1.4 ok
+answer, paths not nudged, waves 16 to 23.5     f 1.621, 99% interval 1.340 to 2.371, true 1.4 ok
+answer, fixed points, waves 2.5 to 5           f 1.297, 99% interval 1.161 to 1.560, true 1.4 ok
+answer, fixed points, waves 5 to 8             f 1.400, 99% interval 1.310 to 1.494, true 1.4 ok
+answer, fixed points, waves 8 to 12.7          f 1.412, 99% interval 1.338 to 1.494, true 1.4 ok
+answer, fixed points, waves 16 to 23.5         f 1.386, 99% interval 1.082 to 1.930, true 1.4 ok
+two-time average, fixed points, waves 2.5 to 5 f 1.524, 99% interval 1.386 to 1.746, true 1.4 ok
+two-time average, fixed points, waves 5 to 8   f 1.442, 99% interval 1.353 to 1.523, true 1.4 ok
+two-time average, fixed points, waves 8 to 12.7 f 1.425, 99% interval 1.329 to 1.505, true 1.4 ok
+two-time average, fixed points, waves 16 to 23.5 f 1.310, 99% interval 1.059 to 1.779, true 1.4 ok
+trio L, partner much larger                    f 1.381, 99% interval 1.220 to 1.572, true 1.4 ok
+trio M, partner between                        f 1.307, 99% interval 1.207 to 1.407, true 1.4 ok
+trio E, like-sized                             f 1.282, 99% interval 1.095 to 1.625, true 1.4 ok
+trio S, partners much smaller                  f 1.811, 99% interval 1.154 to 4.000, true 1.4 ok
+known factor found: pass

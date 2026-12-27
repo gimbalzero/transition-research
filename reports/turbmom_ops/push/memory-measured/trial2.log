@@ -1,0 +1,9 @@
+$ python trial2.py TRIALDIR
+6 windows in 3 groups (one per seed); finite True; all of them at one start-up state each, so this is rough
+class L: standard error of ln length 0.038 with 6 windows (jackknife over seeds); expected half width of 95% at 60, 80, 120 windows: 0.023 0.020 0.017; theory below 5% at lag 0.456
+class M: standard error of ln length 0.010 with 6 windows (jackknife over seeds); expected half width of 95% at 60, 80, 120 windows: 0.006 0.005 0.004; theory below 5% at lag 0.432
+class E: standard error of ln length 0.015 with 6 windows (jackknife over seeds); expected half width of 95% at 60, 80, 120 windows: 0.009 0.008 0.007; theory below 5% at lag 0.384
+class S: standard error of ln length 0.006 with 6 windows (jackknife over seeds); expected half width of 95% at 60, 80, 120 windows: 0.004 0.003 0.003; theory below 5% at lag 0.216
+ln ratio E - L: standard error 0.026 with 6 windows; half width at 60, 80, 120: 0.016 0.014 0.012
+ln ratio E - M: standard error 0.006 with 6 windows; half width at 60, 80, 120: 0.004 0.003 0.003
+ln ratio E - S: standard error 0.017 with 6 windows; half width at 60, 80, 120: 0.011 0.009 0.008

@@ -1,0 +1,3 @@
+$ python check_step2.py  (run2.py with STIR=0, end states of set 1, steps 0.006 and 0.003)
+4 windows; classes L M E S: 5.7e-04 4.3e-04 3.5e-04 1.5e-03
+limit 1e-2: pass

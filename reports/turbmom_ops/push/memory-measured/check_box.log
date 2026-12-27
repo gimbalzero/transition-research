@@ -1,0 +1,25 @@
+nonlinear work, whole                                              1.7e-18  limit 1e-12  pass
+divergence                                                         5.4e-15  limit 1e-12  pass
+class L: energy of a nudge, trio by trio kept                      1.9e-19  limit 1e-12  pass
+class L: reading = work of the nudge on its shell                  0.0e+00  limit 1e-10  pass
+class L: first-order reading against differences                   9.5e-10  limit 1e-06  pass
+class M: energy of a nudge, trio by trio kept                      2.6e-18  limit 1e-12  pass
+class M: reading = work of the nudge on its shell                  0.0e+00  limit 1e-10  pass
+class M: first-order reading against differences                   3.6e-10  limit 1e-06  pass
+class E: energy of a nudge, trio by trio kept                      6.5e-19  limit 1e-12  pass
+class E: reading = work of the nudge on its shell                  0.0e+00  limit 1e-10  pass
+class E: first-order reading against differences                   1.3e-09  limit 1e-06  pass
+class S: energy of a nudge, trio by trio kept                      6.3e-19  limit 1e-12  pass
+class S: reading = work of the nudge on its shell                  0.0e+00  limit 1e-10  pass
+class S: first-order reading against differences                   7.0e-08  limit 1e-06  pass
+signs keep the field real                                          4.7e-16  limit 1e-12  pass
+class L signed: energy trio by trio                                2.5e-18  limit 1e-12  pass
+class M signed: energy trio by trio                                1.3e-18  limit 1e-12  pass
+class E signed: energy trio by trio                                6.6e-19  limit 1e-12  pass
+class S signed: energy trio by trio                                7.7e-19  limit 1e-12  pass
+tangent step against differences                                   2.8e-09  limit 1e-07  pass
+order of the step: 2.97 3.01 (3 expected)
+power of the stirring against its expectation (300 draws)          7.0e-03  limit 2e-02  pass
+stirring is a real field                                           8.9e-16  limit 1e-12  pass
+N 96: one step, base and 5 nudges, 1 core: 1.9 s
+N 128: one step, base and 5 nudges, 1 core: 4.9 s

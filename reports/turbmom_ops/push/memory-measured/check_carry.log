@@ -1,0 +1,18 @@
+V steady: |dV/dt| 1.7e-16
+lag                        0.000  0.072  0.144  0.216  0.288  0.360
+class E, start fluid/theory 1.003
+  trio, measured          1.000  0.684  0.222  0.033  0.000  0.002
+  its standard error      0.013  0.005  0.007  0.008  0.008  0.011
+  theory                  1.000  0.996  0.984  0.964  0.936  0.902
+  three at fixed points   1.000  0.716  0.269  0.057  0.008  0.001
+  three, moving frame     1.000  0.996  0.980  0.935  0.844  0.747
+  length, trio / theory 0.298 -> COUNTS CARRYING AS FORGETTING
+/home/user/transition-research/reports/turbmom_ops/push/memory-measured/check_carry.py:39: RuntimeWarning: invalid value encountered in divide
+  a = np.array(tri[c]); f = a.mean(0); se = a.std(0, ddof=1) / np.sqrt(DRAWS); ref = direct(c, *tab)[OUT[c]]; nrm = lambda q: (lambda e: e / e[0])(np.array(one[q]).mean(0)[:, i]); L = lambda v: (v / v[0]) @ w
+class S, start fluid/theory 1.004
+  trio, measured          1.000  0.278  0.000  0.002 -0.001  0.005
+  its standard error      0.015  0.010  0.019  0.019  0.009  0.016
+  theory                  1.000  0.996  0.984  0.963  0.936  0.902
+  three at fixed points   1.000  0.166  0.000  0.000  0.000 -0.000
+  three, moving frame       nan    nan    nan    nan    nan    nan
+  length, trio / theory 0.162 -> COUNTS CARRYING AS FORGETTING
