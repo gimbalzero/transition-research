@@ -1,0 +1,14 @@
+"""What passes K?  linh as made-up truth: forms whose memory is scaled by a factor in the source of the going-on leg; and U0=3 start III distances (cheap forms only, 4 modes, 12 ages)."""
+import tiny,numpy as np
+from scipy.linalg import expm
+ct=np.conj;J=12;T=1.5;h=6;nm=lambda y:np.sqrt(sum((abs(y[k])**2).sum() for k in y));df=lambda a,b:{k:a[k]-b[k] for k in a}
+for U,row in((3.,'III'),(6.,'III'),(3.,'I')):
+    net=tiny.net33(4,16,.05,U,T/J,J);R0=tiny.start(net,12.)
+    if row=='III': d=np.diag([1. if i%2==0 else .33 for i in range(net.n)]);R0={k:d@R0[k]@d for k in R0};z=12/sum(2*np.trace(R0[k]).real for k in R0);R0={k:z*R0[k] for k in R0}
+    O={}
+    for f in('linh','fixed','off'):
+        o=tiny.solve(net,R0,f,docap=f!='fixed');r=tiny.solve(net,{k:o['R'][k][h] for k in R0},f,docap=f!='fixed',steps=h)
+        O[f]=({k:o['R'][k][J]-expm(net.L[k]*T)@R0[k]@ct(expm(net.L[k]*T)).T for k in R0},{k:o['R'][k][J]-r['R'][k][h] for k in R0},o['neg'])
+    y,k,_=O['linh'];uv=lambda y:sum(np.einsum('yc,cd,yd->y',net.f[q][0],y[q],ct(net.f[q][1])).real for q in y);un=lambda p:np.sqrt((net.w*p*p).sum())
+    lin={q:expm(net.L[q]*T)@R0[q]@ct(expm(net.L[q]*T)).T for q in R0};al=uv({q:lin[q]+y[q] for q in R0})
+    print('U',U,'start',row,'K/Y %.2f'%(nm(k)/nm(y)),'Uv change over all carried %.2f'%(un(uv(y))/un(al)),*(f"| {f}: Y {nm(df(O[f][0],y))/nm(y):.2f} K {nm(df(O[f][1],k))/nm(k):.2f} Uv {un(uv(O[f][0])-uv(y))/un(uv(y)):.2f} lowest {O[f][2]:.0e}" for f in('fixed','off')),flush=True)

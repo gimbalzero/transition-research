@@ -1,4 +1,5 @@
 # A test of second order between two walls (Kunhild, 27 December 2026)
+**GATED (Hadwig, `judge/push_wall_averages_gate.md`): CLEARED WITH CONDITIONS W1 to W13.** Nothing past age .19 is drawn before they stand in a frozen page a judge has compared with the list.
 **HINT: a design, one hand, unjudged.** No exact flow was run past age .19. Other numbers are closures against closures on tiny made-up nets.
 
 **In five lines**

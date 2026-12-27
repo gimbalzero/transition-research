@@ -1,0 +1,23 @@
+"""How much of a form's miss in K comes from its own R(T/2)?  Closures only.  'Truth' = a stand-in closure; each form run (a) as in the design, (b) with the truth's R forced on it up to T/2."""
+src=open('tiny.py').read()
+a="R[k][t]=base[k]+.5*dt*(X[k][t]+ct(X[k][t]).T);G[k][t,t]=I"
+assert src.count(a)==1
+src=src.replace(a,"R[k][t]=base[k]+.5*dt*(X[k][t]+ct(X[k][t]).T) if FORCE is None or t>FORCE[1] else FORCE[0][k][t];G[k][t,t]=I")
+import types,sys,numpy as np
+from scipy.linalg import expm
+tiny=types.ModuleType('t');tiny.FORCE=None;exec(src,tiny.__dict__)
+ct=np.conj;U=float(sys.argv[1]);truth=sys.argv[2];forms=sys.argv[3].split(',');J=12;T=1.5;h=J//2
+net=tiny.net33(4,16,.05,U,T/J,J);R0=tiny.start(net,12.);cp=lambda f:f!='fixed'
+nm=lambda y:np.sqrt(sum((abs(y[k])**2).sum() for k in y));df=lambda a,b:{k:a[k]-b[k] for k in a}
+def K(f,R0,force=None):
+    tiny.FORCE=None if force is None else (force,h);o=tiny.solve(net,R0,f,docap=cp(f));tiny.FORCE=None
+    r=tiny.solve(net,{k:o['R'][k][h] for k in R0},f,docap=cp(f),steps=h)
+    return o['R'],{k:o['R'][k][J]-r['R'][k][h] for k in R0}
+Rt,Kt=K(truth,R0);lin=lambda t:{k:expm(net.L[k]*t)@R0[k]@ct(expm(net.L[k]*t)).T for k in R0}
+print('U',U,'truth',truth,'K/Y %.2f'%(nm(Kt)/nm(df({k:Rt[k][J] for k in R0},lin(T)))),flush=True)
+for f in forms:
+    R,Kf=K(f,R0);_,Kg=K(f,R0,Rt);y=lambda t:nm({k:R[k][t]-Rt[k][t] for k in R0})/nm({k:Rt[k][t] for k in R0})
+    s=sum((ct(Kf[k])*Kt[k]).sum().real for k in R0)/nm(Kt)**2
+    print(f"  {f:6s} K as designed {nm(df(Kf,Kt))/nm(Kt):.3f}; with the truth's R up to T/2 {nm(df(Kg,Kt))/nm(Kt):.3f}; its R(T/2) off by {y(h):.3f}; share of Kt in it {s:.2f}",flush=True)
+for e in (.9,1.1):
+    _,Ke=K(truth,{k:e*R0[k] for k in R0});print(f"  truth form, start energy x{e}: K moves by {nm(df(Ke,Kt))/nm(Kt):.3f}",flush=True)

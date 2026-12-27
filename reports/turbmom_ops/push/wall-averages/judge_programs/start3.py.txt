@@ -1,0 +1,10 @@
+"""Start III (across kind times .33 in amplitude): distances of closures; argv U, net (1: 4 waves, 2: the plan's 12 waves), ages, forms (first = reference)."""
+import tiny,numpy as np,sys
+from scipy.linalg import expm
+ct=np.conj;U=float(sys.argv[1]);W=int(sys.argv[2]);J=int(sys.argv[3]);fs=sys.argv[4].split(',');T=1.5;h=J//2;nm=lambda y:np.sqrt(sum((abs(y[k])**2).sum() for k in y));df=lambda a,b:{k:a[k]-b[k] for k in a}
+net=tiny.net33(4,16,.05,U,T/J,J,*((1.,1.7) if W==1 else (.6,1.)),W);R0=tiny.start(net,12.);d=np.diag([1. if i%2==0 else .33 for i in range(net.n)]);R0={k:d@R0[k]@d for k in R0};z=12/sum(2*np.trace(R0[k]).real for k in R0);R0={k:z*R0[k] for k in R0};O={}
+for f in fs:
+    o=tiny.solve(net,R0,f,docap=f!='fixed');r=tiny.solve(net,{k:o['R'][k][h] for k in R0},f,docap=f!='fixed',steps=h)
+    O[f]=({k:o['R'][k][J]-expm(net.L[k]*T)@R0[k]@ct(expm(net.L[k]*T)).T for k in R0},{k:o['R'][k][J]-r['R'][k][h] for k in R0})
+for a in fs[:2]:
+    print('U',U,'net',W,'ages',J,'against',a,'K/Y %.2f'%(nm(O[a][1])/nm(O[a][0])),*(f"| {f}: Y {nm(df(O[f][0],O[a][0]))/nm(O[a][0]):.2f} K {nm(df(O[f][1],O[a][1]))/nm(O[a][1]):.2f}" for f in fs if f!=a),flush=True)

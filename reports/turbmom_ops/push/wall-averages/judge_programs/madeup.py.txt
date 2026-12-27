@@ -1,0 +1,32 @@
+"""Estimator of M(K) at T=1.5 on made-up Gaussian data whose true averages are a closure's (linh).  Known true M for: linh itself (0), 1c, off, and nothing (K=0: 1).
+own: each half restarts from its own R; pool: both from the pooled one.  32 blocks of 500; ends from redraws of blocks."""
+import tiny,numpy as np,sys
+from scipy.linalg import expm
+ct=np.conj;U=float(sys.argv[1]);J=12;T=1.5;h=6;net=tiny.net33(4,16,.05,U,T/J,J);R0=tiny.start(net,12.);n=net.n;ks=list(R0);O={}
+for f in('linh','1c','off'):
+    o=tiny.solve(net,R0,f);r=tiny.solve(net,{k:o['R'][k][h] for k in R0},f,steps=h);O[f]=(o['R'],{k:r['R'][k][h] for k in R0})
+K={f:np.stack([O[f][0][k][J]-O[f][1][k] for k in ks]) for f in O};K['none']=0*K['linh']
+Rc=np.stack([O['linh'][0][k][J] for k in ks]);Rh=np.stack([O['linh'][0][k][h] for k in ks]);Rr=np.stack([O['linh'][1][k] for k in ks]);E=np.stack([expm(net.L[k]*T/2) for k in ks]);EH=ct(E).swapaxes(1,2)
+def rt(A): e,V=np.linalg.eigh(A);return V*np.sqrt(np.maximum(e,0))[:,None,:]
+# going on: u(T)=a u(T/2)+rest with a chosen so that both averages are right and the two are as linear motion / 2 would have them
+a=.4*E;Q=rt(Rc-a@Rh@ct(a).swapaxes(1,2));print('rest possible',np.linalg.eigvalsh(Rc-a@Rh@ct(a).swapaxes(1,2)).min()>-1e-9);sh=rt(Rh)
+rng=np.random.default_rng(3);B=500;NB=32
+g=lambda:(rng.normal(size=(len(ks),n,B))+1j*rng.normal(size=(len(ks),n,B)))/np.sqrt(2);w=lambda x:x@ct(x).swapaxes(1,2)/B
+ip=lambda x,y:(ct(x)*y).sum().real;q=lambda x:np.sqrt(np.maximum(x,0))
+res={}
+for tr in range(60):
+    c=[];m=[];r0=[]
+    for b in range(NB): u=sh@g();c.append(w(a@u+Q@g()));m.append(w(u))
+    c=np.array(c);m=np.array(m);z=np.array([w(rt(Rr)@g()) for b in range(NB)])   # restarted leg: right average + own noise + shift by the R it was started from
+    for mode in('own','pool'):
+        base=np.empty_like(m)
+        if mode=='pool': base[:]=m.mean(0)
+        else: base[0::2]=m[0::2].mean(0);base[1::2]=m[1::2].mean(0)
+        D=c-(z+E@(base-Rh)@EH);ev=D[0::2];od=D[1::2]
+        r2=np.random.default_rng(7);ia=[(r2.integers(0,16,16),r2.integers(0,16,16)) for _ in range(150)]
+        for f in K:
+            M2=lambda A,C:ip(K[f]-A,K[f]-C)/ip(A,C)
+            bs=[M2(ev[i].mean(0),od[j].mean(0)) for i,j in ia];lo,hi=np.percentile(bs,[2.5,97.5]);res.setdefault((mode,f),[]).append((q(M2(ev.mean(0),od.mean(0))),q(lo),q(hi)))
+s=lambda f:np.linalg.norm(K[f]-K['linh'])/np.linalg.norm(K['linh'])
+for (mo,f),v in res.items():
+    v=np.array(v);t=s(f);print(f"U {U} {mo:4s} {f:5s} true M {t:.2f}: mean point {v[:,0].mean():.2f}, ends {v[:,1].mean():.2f} {v[:,2].mean():.2f}, half width {((v[:,2]-v[:,1])/2).mean():.3f} (largest {((v[:,2]-v[:,1])/2).max():.3f}), truth inside {((v[:,1]<=t+1e-9)&(t<=v[:,2])).mean():.2f}")
