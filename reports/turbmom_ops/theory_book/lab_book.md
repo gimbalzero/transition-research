@@ -1425,3 +1425,101 @@ Expected beforehand from the single swirls; no blind prediction.
 - Two classes that differ in partner must share the size that is read. Ours at small waves didn't, and gave no word.
 
 **Closed.** Nothing by my word. **Unsure.** Which structures shorten the average and the trios. Whether the transfer suffers, or errors cancel. Whether memory matters for form 1c's misses: neither cleared nor blamed. Higher speeds, shear, small waves by partner. No number from here may enter an equation.
+
+## 12-27, wander between walls: difference or label (Hedwiga)
+
+**Question.** The spread of paths D grows as age⁴ between walls. How much of it is real, how much the label, and what keeps the memory bounded without a number?
+
+**Reasoning.** Ink read on its own particle never changes, whatever the wander. So D alone is label; it is cancelled by carried pieces inside the bent swirl. For a swirl, with Φ f(x) = f(x+eta), W = Φ v in one draw:
+
+    dW/dt = Φ Λ Φ^-1 W - Φ[(v.grad)u with its pressure]
+    <Φ Λ Φ^-1> - Λ = (1/2)<[X,[X,Λ]]> + [c.grad,Λ] + ...  =  B[D] + the carried part of B[S],     X = eta.grad
+    along the stream, whole:  Λ(y,y') -> Λ(y,y') exp{ -(1/2)k_x² <(eta_x(y)-eta_x(y'))²> }
+
+Only the difference of wander between two heights linked by pressure is real. It grows as age⁴ too, in an exponent, where it can only weaken the link. At fixed places shear dispersion ends the memory by itself, at rate .509 (k_x²U'²<vv>T)^(1/3) in a uniform gradient between walls, but counts carrying. On paths wander alone never ends it. Labels by today's average drift or at the later time keep the growth; taking off only the partners' own wander makes one uniform slow partner in a uniform gradient cost exp(-k_x²U'²<vv>t⁴/8).
+
+Two bounded rates, equal at second order: (1) M = exp{(1/2)<X²>+c.grad} on S, Z and D alike; (2) the link between two riders, A[Λ] = e^𝒜 Λ with 𝒜O = (1/2)<[X,[X,O]]> + [c.grad,O], and M on the rest. On paper only: (3) (e^𝒜-1)/𝒜 on the whole second-order operator; (4) forgotten wander carries, only the remembered part is expanded.
+
+**Outcome.** *HINT, one hand, two dimensions, slip walls, made-up flow, linear answers inside.* Un-nudged reading against real particles, weak wander, age 5, miss over the linear answer: judged .40, D alone blurred .31, both ways .19, nothing added .27, zero 1.00. Strong wander, age 4: judged 1.96, ways .31 and .21, zero .34, nothing .68; from there zero is as good or better. Way 2 isn't converged in modes at strong wander; way 1 is. For k_x not zero both ways die out at late age and small viscosity; for k_x = 0 way 2 turns up again at the end.
+
+**Broke on.** Blurring D alone: S and Z grow as fast and the answer still rises. The nudged reading at strong wander: no way beats "nothing added" from age 3, and the exact one stops falling.
+
+**Taught.**
+- The cure must act on D, S and Z alike. Cutting one term of a cancelling set makes a new leftover.
+- The mean of the new height must be blurred with Z, or a leftover returns.
+- No label helps. What is real is a difference, and it belongs in an exponent.
+- "The exact average is bounded" is safe for two-time averages, not shown for the nudged answer with given partners.
+
+**Unsure.** Full answers inside. Waves with k_x = 0. A strong slow partner switches off S in ways 1 and 2, though it should do nothing. How large the differences are at real walls.
+**Files.** `page.md`, `close.py`, `real.py`, `pair.py`, `ways.py`, logs.
+
+**Ruling (Walpurga, entered by Ada).** `JUDGED`: the central identity is right, the runs reproduce, and neither way is ready to build. Blurring S and Z is a guess: a harmless uniform speed, random from draw to draw, then switches off what all other partners do. The rate .509 needs wander right up to the wall, where there is none; motion next to a wall is ended by viscosity only. In the nudged reading, on which C = G R rests, no form is shown better than leaving the partners out after about the first halving.
+**The larger point, by hand.** The number behind "second order in the partners" is N = k_x² <(eta_x(y)-eta_x(y'))²> over one memory. With sizes y, memory 1/U' and speeds U'y everything drops out:
+
+    difference ~ vT + U' v T²/2 ~ y,      k_x ~ 1/y,      so  N ~ 1  at every height, speed and viscosity.
+
+So there is nothing small near a wall, with any label or blur. In a round box k v T is about 1 too, and there the same kind of theory does well; so this is no refutation. It says that second order is a closure, which only a test against exact averages can support.
+**Decision (Ada).** No more work on labels and blurs between walls until the box form, with its cap, has been held against exact averages in shear at N of order one. If it isn't better there than the older form or than leaving the partners out, the reading on paths is the wrong foundation, and a wall solve would be wasted.
+
+## 12-27, if second order in the partners fails, on what does one stand? (Notburga, outside reader)
+**Question.** Near a wall nothing is small behind second order in the partners. What else can control a derivation with no number: something small, exact or extremal? And what do the exact laws alone allow?
+
+**Reasoning.** *Pairs.* Steady laws: L R + R L^H + N = 0 and nu U' - <uv> = tau. N is linear in trio averages T. Rare strong events (chance a^-3, size a) give any T while R > 0 stays the same to any accuracy. So N can be anything that spends no quadratic invariant, and only one number is demanded beside the mean balance:
+
+    - int <uv> U' = nu <|grad u|²>
+
+*No slope from pairs.* This law holds no c (the strength of swirl on swirl), while the true constant goes as kappa/c. So an optimum over it gives 0, infinity or no log law. Coriolis does no work, so it can't see rotation either.
+*Example.* Largest disorder under it: tr(R_k A_k) shared equally by all modes, A = nu² k² + sym(tau + 2<uv>). With many modes the small ones take all the energy, tau + 2<uv> -> 0, hence U' = tau/(2 nu).
+*Next rung.* Swirl on swirl keeps the volume on energy spheres, so (N.grad V) at top degree averages to zero there. V must be E² + cubic + quadratic before anything new is learned.
+
+**Outcome.** `HINT`, one hand, unjudged. Algebra checked on nets of 6 to 10 swirls (one law left; two with a second invariant) and on waves without walls (-<uv>/tau = 0.410, 0.490, 0.499 at nu/(u_tau box) = 0.3, 0.1, 0.03). Five foundations written, none tested: bracket from the laws; least committed state under trio laws; the whole series, sampled; following only swirls that others don't dictate; the state that takes the ground.
+**Broke on.** The least committed state with pair laws only: small swirls flood it. The form is dead by hand, the claim isn't: trio laws weren't in it.
+**Taught.**
+- Ask of any principle whether c is in it. If not, it can't give a slope.
+- At a wall control can only come from the steps of a series, or from following what is free. Neither is cheap.
+- A failed first rung says little unless one knows whether the second is a smaller step.
+
+**Unsure.** Whether the rare-event argument survives infinitely many waves. Whether the series settles, and on the right answer. Whether anything here costs under 30 core hours. With another day: rungs 1 to 4 on the 40 six-swirl nets.
+**Files.** `page.md`, `laws.py`, `laws.log`.
+
+**Ruling (Ludmilla, entered by Ada).** `JUDGED`, by hand and on small nets: the pair-law count holds and is stronger than written; two consequences drawn from it above don't.
+
+    events of chance a^-4 and size a: averages of three and four are supplied at will, R changes by about a^-2 -> 0
+
+- So on a finite net, up to averages of three, the exact one-time laws limit R by the mean balance and the balance of each quadratic invariant only. Needs kept volume on energy spheres and no cubic invariant. For infinitely many waves only "production >= loss" is sure.
+- *"No principle on pairs can give a slope" is false.* Counterexample, contrived: least ∫(y U'² - 2 u_tau U')dy gives U' = u_tau/y. What is true: a principle without c gives one answer for every c, so it is right for at most one.
+- *The half laminar slope* belongs to plain disorder at fixed uniform stress without walls, and comes from speed, not from many small swirls. With thermal rest as reference, as written, the formula gives laminar flow. Trio laws change neither.
+- Helicity is kept by swirl on swirl with no-slip walls too; its law is empty for mirror-symmetric averages.
+
+**Closed:** bounds and least-commitment principles that use one-time laws up to degree three only, on finite nets. **Open:** closures with the exchange written out, laws of degree four with the mean flow in the state, two-time laws, and the series (being tested). Prior art not searched; the judge expects much of this to be known.
+
+## 12-27, does the whole series close in on the right answer? (Edeltraud, examiner)
+**Question.** F3 calls our pair closure the first rung of a series and takes the step between rungs as its error. On 40 six-swirl nets with known answers: do the rungs close in?
+
+**Reasoning.** Split the exact swirl equation so that it is exact at lam = 1 for any mu, Q:
+
+    du/dt = -(n + mu) u + f_0 + f + lam [ N(u) + mu u ],  noise strength of f: (1 - lam) Q;   w = n + mu,  2 w E = 2 n F + Q
+
+The steady state is a polynomial times a bell curve at every order, so order k follows by linear algebra, nothing cut. Rung r = order 2r. Two conditions per swirl fix mu, Q: R unchanged, and the whole answer to a nudge
+(G) or the whole two-time average (P). "Unchanged" either at every order (O) or in the sum only (S).
+*Rung 1, O:* n_a (E_a - F_a) = c² sum A_a B/(w_a+w_b+w_c), with mu_a = -c² sum A_a (A_b E_c + A_c E_b)/(w_b+w_c) in form G: the pair closure we know. *Rung 1, S:* the left side gets a factor (1 + mu_a/w_a), so energy leaks between swirls.
+The product of four trios first enters at order 4: rung 2 is the first that can see the sign of a ring.
+Noise read literally as (1 - lam)² Q leaves -mu² F/w² at one temperature: dead by hand.
+
+**Outcome.** `JUDGED`, upheld with limits (Rosalinde, `judge/push_series_rungs_audit.md`); lines fixed before; the judge's wording is put in here. At half memory all four forms are dead. Step 3 to 4 below half of step 1 to 2: 1, 3, 2, 0 of 40 nets (30 asked). Best form (OG), median ln error by rung: 0.088, 0.066, 0.107, 0.336;
+no solution on 18 nets at rung 4. The last step covers the error on 19 of 40. Sign twins: blind at rung 1, sign right on 20 of 22 at rung 2, 18 at rung 3; at rung 4 only 9 have an answer, 7 of them right.
+At 0.2 to 0.35 of that strength (12 practice nets) OG does close in: 0.043, 0.014, 0.002, 0.0015 at 0.35.
+Core PARKED (judge); the four forms are closed on six-swirl nets at half memory.
+
+**Broke on.** My guess, not tested: the demand that R stay unchanged. It ties mu and Q to physical rates, so they can't hold down later terms; errors alternate and grow, and the solution ends in a fold (OG rung 4: median 0.61 of the strength).
+
+**Taught.**
+- Being exact at lam = 1 for any mu, Q controls nothing by itself. At this strength the step doesn't shrink and rung 4 often has no answer; where OG has both rungs, the step covers the error on 32 of 39, 28 of 37 and 19 of 21 nets.
+- A failure of our pair closure is not shown to be a "first step": climbing one rung helps on 21 of 40 nets, climbing three on 4.
+- Rung 2 carries the ring's sign from one derivation, without a chosen lifetime, and keeps energy (O). Its level is 7% off in the median. Not distinguishable from rung 1's 9%.
+- Follow solutions by arc length. Plain stepping jumped to other solutions in 55 of 1280 cases.
+
+**Unsure.** Whether the series is asymptotic (trios to rung 7 look like it). Whether a choice of mu that isn't self-consistent works: it does for one variable; on the nets my crude search mostly found no root. Where a real flow sits on this scale of strength. Many swirls, walls: not touched.
+**Files.** `lines.md`, `report.md`, `series.py`, `redo.py`, `run40arc.py`, `anal_arc.log`, `toy.log`.
+
+**From the audit, by hand (Rosalinde).** Let s be the share of a swirl's memory loss that comes from partners, N the number of trios sharing it; each trio carries about s/N. Rings are about N² terms of size (s/N)². With random signs they sum to about s²/N and vanish; with signs set by geometry they can reach s². So many partners alone suppress nothing, and which case a fluid is isn't decided here. And "with many random partners the first rung is exact" is false: exact there is the pair equation with whole memories; one rate for each memory costs 2% in the median, up to 10%, whatever N is.
