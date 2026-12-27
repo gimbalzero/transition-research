@@ -1,0 +1,20 @@
+Known answers
+  check map (5 parts)                                  met 
+  check known (10 parts)                               met 
+  check second (3 parts)                               met 
+  check box00 (1 parts)                                met 
+  check box01 (1 parts)                                met 
+  check box10 (1 parts)                                met 
+  check box11 (1 parts)                                met 
+  check tau0 there                                     met 
+  check S 0 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 0 cap: finite, exchange sum, cube            met largest sum 1e-15
+S = 0, no cap
+  check control (a): L >= -d, with d <= .001           met 
+Form without cap
+  S 0  L -8.41e-30 at t/tau0 0.03, wave (3, 3, 4); d 8.4e-30 (net 0.0e+00, ages 8.4e-30, beyond 0.0e+00); W 3 +0.00e+00 W 4 -8.41e-30; same wave and sign at W 4: yes; first <= -.001 at t/tau0 none
+Form with 1c's cap
+  S 0  L -8.41e-30 at t/tau0 0.03, wave (3, 3, 4); d 8.4e-30 (net 0.0e+00, ages 8.4e-30, beyond 0.0e+00); W 3 +0.00e+00 W 4 -8.41e-30; same wave and sign at W 4: yes; first <= -.001 at t/tau0 none
+How often the cap acts (finest runs): waves in which it ever acts / times at which it acts anywhere / of all waves and pairs of times
+  S 0  7% / 100% / 0.7%
+S = 0 read; no word belongs to it.

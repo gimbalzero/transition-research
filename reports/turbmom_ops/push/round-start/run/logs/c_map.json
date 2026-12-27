@@ -1,0 +1,22 @@
+{
+ "cap map, ordinary": [
+  3.4696188255800565e-10,
+  true
+ ],
+ "cap map, R nearly empty in one direction": [
+  4.9953510975868956e-12,
+  true
+ ],
+ "cap map, S nearly empty in one direction": [
+  2.1859149192908377e-14,
+  true
+ ],
+ "cap map, both nearly empty": [
+  2.5830582997464003e-11,
+  true
+ ],
+ "cap map, R almost quite empty": [
+  2.9845123619131156e-09,
+  true
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "second order against exact, |A| 1 nu 0.00": [
+  0.00045261803259032373,
+  true
+ ],
+ "second order against exact, |A| 2 nu 0.10": [
+  0.0009737078910074273,
+  true
+ ],
+ "second order against exact, |A| 0 nu 0.10": [
+  0.0018834786492392351,
+  true
+ ]
+}

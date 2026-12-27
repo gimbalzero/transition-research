@@ -1,0 +1,42 @@
+{
+ "committed trio (-.0430)": [
+  -0.04296862457416368,
+  true
+ ],
+ "  exchange sum, trio": [
+  5.857880866068828e-16,
+  true
+ ],
+ "section 1's start (-.0662)": [
+  -0.066235758726659,
+  true
+ ],
+ "  exchange sum, section 1's start": [
+  1.655813290817942e-16,
+  true
+ ],
+ "filled 1%, S 1, nu .05 (-.0468)": [
+  -0.04680532907501565,
+  true
+ ],
+ "capped, filled 1% (+.0022)": [
+  0.0021412596505200215,
+  true
+ ],
+ "capped, filled 1%, S 1, nu .05 (+.0007)": [
+  0.0007291703707996466,
+  true
+ ],
+ "capped, filled 10% (+.0080)": [
+  0.007982460713053386,
+  true
+ ],
+ "capped, empty direction (none below -1e-6)": [
+  -8.640031576995222e-08,
+  true
+ ],
+ "capped, three committed trios (none below -1e-9)": [
+  -2.4671622769447922e-17,
+  true
+ ]
+}

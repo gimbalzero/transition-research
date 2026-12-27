@@ -1,0 +1,5 @@
+ordinary                           bound 2.7e-15, M<=1 2.2e-16, Q(1-M) 5.8e-15; acts in 3605 of 4000, difference from the judge's M 3.5e-08  met
+R nearly empty in one direction    bound 1.0e-15, M<=1 2.2e-16, Q(1-M) 5.0e-12; acts in 4000 of 4000, difference from the judge's M 4.3e-02  met
+S nearly empty in one direction    bound 2.9e-15, M<=1 2.2e-16, Q(1-M) 2.2e-14; acts in 3025 of 4000, difference from the judge's M 2.8e-03  met
+both nearly empty                  bound 2.5e-13, M<=1 2.2e-16, Q(1-M) 2.6e-11; acts in 4000 of 4000, difference from the judge's M 6.1e-01  met
+R almost quite empty               bound 1.3e-13, M<=1 2.2e-16, Q(1-M) 3.0e-09; acts in 4000 of 4000, difference from the judge's M 3.9e-04  met

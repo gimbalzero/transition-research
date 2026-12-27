@@ -1,0 +1,4 @@
+W 3 cap 0 | sum/net 7e-17 2e-17 3e-17 3e-17 3e-16 3e-16 3e-16 6e-16 | gross/net 3e+00 4e+00 5e+00 5e+00 4e+00 4e+00 4e+00 4e+00 | sum/gross, largest 2e-16 | largest answer 2e+00 2e+00 3e+00 3e+00 3e+00 4e+00 4e+00 5e+00
+W 3 cap 1 | sum/net 2e-17 5e-17 1e-16 7e-17 2e-16 3e-13 1e-12 8e-11 | gross/net 3e+00 4e+00 5e+00 4e+00 4e+00 3e+00 4e+00 4e+00 | sum/gross, largest 2e-11 | largest answer 2e+00 2e+00 3e+00 4e+00 5e+00 6e+00 7e+00 8e+00
+W 4 cap 0 | sum/net 2e-16 6e-17 9e-17 2e-16 7e-16 6e-16 8e-17 2e-16 | gross/net 3e+00 4e+00 5e+00 5e+00 4e+00 4e+00 4e+00 4e+00 | sum/gross, largest 2e-16 | largest answer 2e+00 2e+00 3e+00 3e+00 3e+00 4e+00 5e+00 5e+00
+W 4 cap 1 | sum/net 2e-17 3e-16 7e-17 1e-16 4e-16 1e-14 6e-13 1e-10 | gross/net 3e+00 4e+00 5e+00 4e+00 4e+00 4e+00 4e+00 4e+00 | sum/gross, largest 3e-11 | largest answer 2e+00 2e+00 3e+00 4e+00 5e+00 6e+00 7e+00 8e+00

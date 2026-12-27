@@ -1,0 +1,5 @@
+/home/user/transition-research/reports/turbmom_ops/push/round-start/run/joined.py:61: RuntimeWarning: invalid value encountered in divide
+  a,b,c=R[...,0,0],R[...,0,1],R[...,1,1]; s.low=((a+c)/2-np.sqrt((a-c)**2/4+b*b)).T/s.total         # [time, wave]
+second order against exact, |A| 1 nu 0.00                      0.00045262  met
+second order against exact, |A| 2 nu 0.10                      0.00097371  met
+second order against exact, |A| 0 nu 0.10                      0.0018835  met

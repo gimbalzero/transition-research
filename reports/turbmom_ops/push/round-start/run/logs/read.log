@@ -1,0 +1,41 @@
+Known answers
+  check map (5 parts)                                  met 
+  check known (10 parts)                               met 
+  check second (3 parts)                               met 
+  check box00 (1 parts)                                met 
+  check box01 (1 parts)                                met 
+  check box10 (1 parts)                                met 
+  check box11 (1 parts)                                met 
+  check tau0 there                                     met 
+  check S 0 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 1 free: finite, exchange sum, cube           met largest sum 8e-16
+  check S 2 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 4 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 0 cap: finite, exchange sum, cube            met largest sum 1e-15
+  check S 1 cap: finite, exchange sum, cube            met largest sum 2e-13
+  check S 2 cap: finite, exchange sum, cube            met largest sum 2e-13
+  check S 4 cap: finite, exchange sum, cube            met largest sum 1e-15
+S = 0, no cap
+  check control (a): L >= -d, with d <= .001           met 
+Form without cap
+  S 0  L -8.41e-30 at t/tau0 0.03, wave (3, 3, 4); d 8.4e-30 (net 0.0e+00, ages 8.4e-30, beyond 0.0e+00); W 3 +0.00e+00 W 4 -8.41e-30; same wave and sign at W 4: yes; first <= -.001 at t/tau0 none
+  S 1  L -1.92e-03 at t/tau0 0.81, wave (1, -1, 1); d 9.7e-06 (net 9.8e-08, ages 9.4e-06, beyond 1.5e-07); W 3 -1.90e-03 W 4 -1.92e-03; same wave and sign at W 4: yes; first <= -.001 at t/tau0 0.72
+  S 2  L -6.21e-03 at t/tau0 1.28, wave (1, 1, 1); d 3.1e-04 (net 1.6e-04, ages 1.5e-04, beyond 5.6e-06); W 3 -5.40e-03 W 4 -6.05e-03; same wave and sign at W 4: yes; first <= -.001 at t/tau0 0.56
+  S 4  L -1.93e-02 at t/tau0 0.81, wave (1, 1, 1); d 6.9e-04 (net 9.0e-06, ages 6.8e-04, beyond 5.1e-06); W 3 -1.91e-02 W 4 -1.93e-02; same wave and sign at W 4: yes; first <= -.001 at t/tau0 0.44
+Form with 1c's cap
+  S 0  L -8.41e-30 at t/tau0 0.03, wave (3, 3, 4); d 8.4e-30 (net 0.0e+00, ages 8.4e-30, beyond 0.0e+00); W 3 +0.00e+00 W 4 -8.41e-30; same wave and sign at W 4: yes; first <= -.001 at t/tau0 none
+  S 1  L +0.00e+00 at t/tau0 0.00, wave (5, 5, 5); d 0.0e+00 (net 0.0e+00, ages 0.0e+00, beyond 0.0e+00); W 3 +0.00e+00 W 4 +0.00e+00; same wave and sign at W 4: no; first <= -.001 at t/tau0 none
+  S 2  L -3.31e-11 at t/tau0 1.94, wave (4, 3, 4); d 2.6e-07 (net 2.9e-11, ages 2.6e-07, beyond 3.3e-11); W 3 +0.00e+00 W 4 -4.24e-12; same wave and sign at W 4: no; first <= -.001 at t/tau0 none
+  S 4  L -1.65e-06 at t/tau0 1.91, wave (1, 0, 4); d 1.1e-03 (net 1.4e-07, ages 1.1e-03, beyond 1.6e-06); W 3 -1.40e-06 W 4 -1.80e-06; same wave and sign at W 4: no; first <= -.001 at t/tau0 none
+How often the cap acts (finest runs): waves in which it ever acts / times at which it acts anywhere / of all waves and pairs of times
+  S 0  7% / 100% / 0.7%
+  S 1  29% / 100% / 1.5%
+  S 2  77% / 100% / 12.2%
+  S 4  94% / 100% / 43.2%
+1c without cap, same net, no line
+  S 0  L -8.41e-30 at t/tau0 0.03, wave (3, 3, 4); first <= -.001 at t/tau0 none
+  S 1  L -2.42e-03 at t/tau0 0.81, wave (1, -1, 1); first <= -.001 at t/tau0 0.72
+  S 2  L -7.20e-03 at t/tau0 1.28, wave (1, 1, 1); first <= -.001 at t/tau0 0.56
+  S 4  L -2.03e-02 at t/tau0 0.81, wave (1, 1, 1); first <= -.001 at t/tau0 0.47
+WORD, no cap: Without cap the form gives impossible averages also from a round start in shear, on this net. (S = 1, 2, 4)
+WORD, with cap: With the cap none found. No proof.
