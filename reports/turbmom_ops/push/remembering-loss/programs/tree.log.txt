@@ -1,0 +1,12 @@
+nu 0.000 rate   K~1,4,16: largest |G| 1.0000  lowest G [0.012 0.    0.   ]  last [0.012 0.    0.   ]  area [1.909 0.639 0.311]  lowest cos-transform/largest G -6.6e-04 loss -5.0e-04
+nu 0.000 memory K~1,4,16: largest |G| 1.0000  lowest G [-0.009 -0.031 -0.054]  last [-0.0089  0.      0.    ]  area [1.834 0.557 0.255]  lowest cos-transform/largest G -4.5e-04 loss -2.6e-06
+   area memory/rate by size [1.056 0.961 0.901 0.879 0.857 0.829 0.802 0.785]
+nu 0.002 rate   K~1,4,16: largest |G| 1.0000  lowest G [0.012 0.    0.   ]  last [0.0121 0.     0.    ]  area [1.91  0.637 0.293]  lowest cos-transform/largest G -6.4e-04 loss -2.6e-04
+nu 0.002 memory K~1,4,16: largest |G| 1.0000  lowest G [-0.009 -0.03  -0.037]  last [-0.0089  0.     -0.    ]  area [1.835 0.559 0.252]  lowest cos-transform/largest G -4.4e-04 loss 1.1e-04
+   area memory/rate by size [1.056 0.961 0.901 0.882 0.868 0.86  0.874 0.928]
+nu 0.000 rate   K~1,4,16: largest |G| 1.0000  lowest G [0.012 0.    0.   ]  last [0.0122 0.     0.    ]  area [1.918 0.67  0.301]  lowest cos-transform/largest G -7.1e-04 loss -4.8e-04
+nu 0.000 memory K~1,4,16: largest |G| 1.0000  lowest G [-0.009 -0.03  -0.056]  last [-0.0087  0.      0.    ]  area [1.843 0.587 0.246]  lowest cos-transform/largest G -4.3e-04 loss -2.6e-06
+   area memory/rate by size [1.056 0.961 0.901 0.88  0.858 0.831 0.803 0.785]
+nu 0.002 rate   K~1,4,16: largest |G| 1.0000  lowest G [0.012 0.    0.   ]  last [0.0123 0.     0.    ]  area [1.919 0.669 0.281]  lowest cos-transform/largest G -6.9e-04 loss -2.5e-04
+nu 0.002 memory K~1,4,16: largest |G| 1.0000  lowest G [-0.009 -0.029 -0.036]  last [-0.0088  0.     -0.    ]  area [1.843 0.588 0.242]  lowest cos-transform/largest G -4.2e-04 loss 9.3e-05
+   area memory/rate by size [1.055 0.961 0.902 0.883 0.868 0.86  0.871 0.922]

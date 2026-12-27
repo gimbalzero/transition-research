@@ -1,0 +1,30 @@
+p/k 0.3 shear, flow xy  strain on crowd 2: -0.804  0.804   main flow gives at most 0.50
+p/k 0.3 shear, flow xz  strain on crowd 2: -0.000  0.000   main flow gives at most 0.50
+p/k 0.3 axial           strain on crowd 2: -0.822 -0.822   main flow gives at most 1.00
+p/k 0.3 - axial         strain on crowd 2:  0.822  0.822   main flow gives at most 0.50
+p/k 0.3: over 24 gradients the largest feeding asked is 1.64 times the fastest squeezing
+p/k 0.5 shear, flow xy  strain on crowd 2: -0.716  0.716   main flow gives at most 0.50
+p/k 0.5 shear, flow xz  strain on crowd 2: -0.000 -0.000   main flow gives at most 0.50
+p/k 0.5 axial           strain on crowd 2: -0.294 -0.294   main flow gives at most 1.00
+p/k 0.5 - axial         strain on crowd 2:  0.294  0.294   main flow gives at most 0.50
+p/k 0.5: over 24 gradients the largest feeding asked is 1.62 times the fastest squeezing
+p/k 1.0 shear, flow xy  strain on crowd 2: -0.450  0.450   main flow gives at most 0.50
+p/k 1.0 shear, flow xz  strain on crowd 2: -0.000  0.000   main flow gives at most 0.50
+p/k 1.0 axial           strain on crowd 2:  1.300  1.300   main flow gives at most 1.00
+p/k 1.0 - axial         strain on crowd 2: -1.300 -1.300   main flow gives at most 0.50
+p/k 1.0: over 24 gradients the largest feeding asked is 1.94 times the fastest squeezing
+p/k 2.0 shear, flow xy  strain on crowd 2: -0.364  0.364   main flow gives at most 0.50
+p/k 2.0 shear, flow xz  strain on crowd 2: -0.000 -0.000   main flow gives at most 0.50
+p/k 2.0 axial           strain on crowd 2:  1.814  1.814   main flow gives at most 1.00
+p/k 2.0 - axial         strain on crowd 2: -1.814 -1.814   main flow gives at most 0.50
+p/k 2.0: over 24 gradients the largest feeding asked is 2.25 times the fastest squeezing
+p/k 3.0 shear, flow xy  strain on crowd 2: -0.359  0.359   main flow gives at most 0.50
+p/k 3.0 shear, flow xz  strain on crowd 2: -0.000  0.000   main flow gives at most 0.50
+p/k 3.0 axial           strain on crowd 2:  1.845  1.845   main flow gives at most 1.00
+p/k 3.0 - axial         strain on crowd 2: -1.845 -1.845   main flow gives at most 0.50
+p/k 3.0: over 24 gradients the largest feeding asked is 2.27 times the fastest squeezing
+p/k 6.0 shear, flow xy  strain on crowd 2: -0.357  0.357   main flow gives at most 0.50
+p/k 6.0 shear, flow xz  strain on crowd 2: -0.000  0.000   main flow gives at most 0.50
+p/k 6.0 axial           strain on crowd 2:  1.855  1.855   main flow gives at most 1.00
+p/k 6.0 - axial         strain on crowd 2: -1.855 -1.855   main flow gives at most 0.50
+p/k 6.0: over 24 gradients the largest feeding asked is 2.28 times the fastest squeezing

@@ -1,0 +1,22 @@
+"""What must crowd 2 (skew coupling to strangers with strength H/2) feel of the main flow, if crowd 1 is the ride with the main flow moved along?
+Exact (nudge at any time s, order S t^3) minus ride once; strain demanded on crowd 2's pieces over the fastest squeezing of the main flow."""
+from window import *
+def one(x,A,wt=W):
+    H,Q,_,an=need(k0,x*D,wt,A); _,Q1,_,an1=need(k0,x*D,wt,A,'ride',1); return H,Q,Q1,an,an1
+rng=np.random.default_rng(3); cases=[('shear, flow xy',np.array([[0,1.,0],[0,0,0],[0,0,0]])),('shear, flow xz',np.array([[0,0,1.],[0,0,0],[0,0,0]])),('axial',np.diag([.5,.5,-1])),('- axial',np.diag([-.5,-.5,1]))]
+for i in range(20):
+    B=rng.normal(size=(3,3)); cases.append(('random',B-np.eye(3)*np.trace(B)/3))
+# the ride's own demand uses H (whole); need() with ride f=1 subtracts whole H1,H0 but only half m: correct by hand
+def ride1(x,A,wt=W):
+    H0=Hs(k0,x*D,wt,A,0)/2; ep=1e-4; H1=(Hs(k0,x*D,wt,A,ep)-Hs(k0,x*D,wt,A,-ep))/4/ep
+    m=(nudge(k0,x*D,wt,ep*A,'ride')[2]-nudge(k0,x*D,wt,-ep*A,'ride')[2]).real/2/ep; L=-A+2*np.outer(k0,k0)@A
+    X=H0@L-H1-2*m; r=lambda y:p2.T@y@p2; return r(H0),r((X+X.T)/2-H1/2),r((X-X.T)/2)
+if __name__=="__main__":
+  for x in (.3,.5,1.0000001,2.,3.,6.):
+      lo=hi=0
+      for nm,A in cases:
+          lam=np.linalg.eigvalsh(-(A+A.T)/2); H,Q,_,_=need(k0,x*D,W,A); h1,q1,a1=ride1(x,A); H,Qx,_,ax=need(k0,x*D,W,A)
+          d=Q-q1; ev=sl.eigh((d+d.T)/2,H-h1)[0]; sc=max(-lam[0],lam[2]); top=ev.max()/lam[2]
+          hi=max(hi,top)
+          if nm!='random': print('p/k %.1f %-15s strain on crowd 2: %6.3f %6.3f   main flow gives at most %.2f'%(x,nm,*ev,lam[2]))
+      print('p/k %.1f: over %d gradients the largest feeding asked is %.2f times the fastest squeezing'%(x,len(cases),hi),flush=True)

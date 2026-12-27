@@ -1,0 +1,72 @@
+"""Second-order loss as a RATE (next form, linear answers inside) against the same loss as a MEMORY, given partners in simple shear.
+Sigma(t,s) = d/ds[M(t,s)] E(t,s): the only kernel that is right at second order for nudges at every s. Partners are a real process: linear motion
+from a round start times exp(-mu age). lam* = least rate for which exp(-lam a) Sigma is a possible average: then |G| <= exp(lam* a) for ANY strength."""
+import numpy as np, sys, kernel as K
+I=np.eye(3)
+def prop(k0,A,nu,T,n,sub=6):
+    dt=T/(n-1)/sub; k=k0.copy(); Y=I.copy(); ks=[k]; Ys=[Y]
+    f=lambda k,Y:(-A.T@k,K.L0(k,A,nu)@Y)
+    for i in range(n-1):
+        for _ in range(sub):
+            a=f(k,Y); b=f(k+dt/2*a[0],Y+dt/2*a[1]); c=f(k+dt/2*b[0],Y+dt/2*b[1]); d=f(k+dt*c[0],Y+dt*c[1])
+            k=k+dt/6*(a[0]+2*b[0]+2*c[0]+d[0]); Y=Y+dt/6*(a[1]+2*b[1]+2*c[1]+d[1])
+        ks.append(k); Ys.append(Y)
+    return np.array(ks),np.array(Ys)
+def two(Y): Yi=np.linalg.inv(Y); return np.einsum('tij,rjk->trik',Y,Yi)
+def case(k0,A,nu,mu,T,n,qs,wt):
+    dt=T/(n-1); a=np.arange(n)*dt; kt,Y=prop(k0,A,nu,T,n); E=two(Y); Ms=np.zeros((n,n,3,3)); MM=np.zeros((n,n,3,3))   # M[t,s] E(t,s)
+    for q0,w in zip(qs,wt):
+        for sg in (1,-1):
+            q=sg*q0; qt,Yq=prop(q,A,nu,T,n); g=Yq@K.pj(q); C=np.einsum('tij,rkj->trik',g,g)*np.exp(-mu*np.abs(a[:,None]-a[None]))[:,:,None,None]
+            mt=kt+qt; Gm=two(prop(k0+q,A,nu,T,n)[1])
+            for s in range(n-1):
+                P=K.pj(kt[s]); h,m=K.rates(kt[s:],qt[s:],mt[s:],(E[s:,s]@P).astype(complex),Gm[s:,s:].astype(complex),C[s:,s:].astype(complex),A,nu,dt)
+                MM[s:,s]+=w/2*(h+m).real
+    return a,kt,E,MM          # MM[t,s] = M(t,s) E(t,s) P
+def sigma(a,kt,E,MM):
+    n=len(a); dt=a[1]; Pk=np.array([K.pj(k) for k in kt]); N=np.einsum('tsij,sjk->tsik',MM,E[:,0]@Pk[0])   # M(t,s)E(t,0)
+    S=np.zeros_like(N)
+    for t in range(n): S[t,:t+1]=np.gradient(N[t,:t+1],dt,axis=0,edge_order=2) if t>1 else 0
+    S[1,:2]=(N[1,1]-N[1,0])/dt; S[0,0]=S[1,1]
+    Ei=np.linalg.inv(E[:,0]); S=np.einsum('tsij,sjk,skl->tsil',S,Ei,Pk); S=np.einsum('tij,tsjk->tsik',Pk,S); return S
+def lamstar(a,S):
+    n=len(a)
+    def me(l):
+        B=S*np.exp(-l*np.abs(a[:,None]-a[None]))[:,:,None,None]; B=np.tril(np.ones((n,n)))[:,:,None,None]*B; F=B.transpose(0,2,1,3).reshape(3*n,3*n)
+        for t in range(n): F[3*t:3*t+3,3*t:3*t+3]/=2
+        F=F+F.T; return np.linalg.eigvalsh(F)[0]/np.linalg.eigvalsh(F)[-1]
+    tol=-1e-4
+    if me(0)>tol: return 0.,me(0)
+    lo,hi=0,64.
+    if me(hi)<tol: return np.inf,me(0)
+    for _ in range(30):
+        m=(lo+hi)/2
+        if me(m)>tol: hi=m
+        else: lo=m
+    return hi,me(0)
+def march(a,kt,A,nu,S,g2):     # G' = L G - g2 int S G ; trapezoid, implicit in the diagonal, linear step by midpoint
+    n=len(a); dt=a[1]; G=[K.pj(kt[0])]; L=[K.L0(k,A,nu) for k in kt]; F=lambda i,G:L[i]@G[i]-g2*dt*(sum(S[i,j]@G[j] for j in range(1,i))+S[i,0]@G[0]/2)
+    for i in range(1,n):
+        f0=F(i-1,G)-(g2*dt*S[i-1,i-1]@G[i-1]/2 if i>1 else -0*G[0]+ (0 if i>1 else -g2*dt*S[0,0]@G[0]/2))
+        rhs=G[-1]+dt/2*f0-dt/2*g2*dt*(sum(S[i,j]@G[j] for j in range(1,i))+S[i,0]@G[0]/2)
+        G.append(np.linalg.solve(I-dt/2*L[i]+dt*dt/4*g2*S[i,i],rhs))
+    return np.array([np.linalg.norm(x,2) for x in G])
+def rate(a,kt,A,nu,E,MM,g2):   # G' = (L + g2 M) G exactly as a product of steps
+    n=len(a); dt=a[1]; G=K.pj(kt[0]); o=[1.]
+    M=[np.linalg.solve(E[t,0].T,MM[t,0].T).T for t in range(n)]
+    f=lambda i:K.L0(kt[i],A,nu)+g2*M[i]
+    from scipy.linalg import expm
+    for i in range(1,n): G=expm(dt*(f(i-1)+f(i))/2)@G; o.append(np.linalg.norm(G,2))
+    return np.array(o)
+def shells(rad,nd,seed=0):
+    r=np.random.default_rng(seed); i=np.arange(nd)+.5; z=1-2*i/nd; ph=np.pi*(1+5**.5)*i; d=np.stack([np.sqrt(1-z*z)*np.cos(ph),np.sqrt(1-z*z)*np.sin(ph),z],1)
+    d=d@np.linalg.qr(r.normal(size=(3,3)))[0]
+    return np.concatenate([x*d for x in rad]),np.repeat([w/nd for w in rad.values()],nd)
+if __name__=='__main__':
+    n=int(sys.argv[1]); nd=int(sys.argv[2]); T=2.; A=np.zeros((3,3)); A[0,1]=1.   # U = S y, S=1
+    qs,wt=shells({.6:.6,1.3:.4},nd)
+    print('n',n,'dirs',nd,' S=1, ages to 2; largest stretch over ages; strength g2 multiplies partner energy')
+    for k0 in ([.7,0,.7],[1,.3,.2],[.2,.3,1],[0,0,1.]):
+        for nu,mu in ((0,0),(0,1.),(.1,1.)):
+            k=np.array(k0,float); a,kt,E,MM=case(k,A,nu,mu,T,n,qs,wt); S=sigma(a,kt,E,MM); ls,m0=lamstar(a,S)
+            print(k0,'nu %.1f mu %.0f lam* %.2f (lowest at lam=0 %.3f)'%(nu,mu,ls,m0),'| linear %.2f'%rate(a,kt,A,nu,E,MM,0).max(),'| rate',' '.join('%.3g/%.3g'%(x.max(),x[-1]) for x in (rate(a,kt,A,nu,E,MM,g) for g in (1,10,100))),'| memory',' '.join('%.3g/%.3g'%(x.max(),x[-1]) for x in (march(a,kt,A,nu,S,g) for g in (1,10,100))),flush=True)

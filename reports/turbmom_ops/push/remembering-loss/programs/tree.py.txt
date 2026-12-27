@@ -1,0 +1,35 @@
+"""Form 1 without main flow, steady round made-up spectrum: G_k' = -nu k^2 G_k - int sig_k(a-b) G_k(b) db, sig_k(a) = int d3q U_q k^2 q^2 sin^4/m^2 G_q(a) G_m(a).
+Against the same loss as a rate with G_m=1 (Kaneda's equation). Reads: bound, lowest cosine transform over its largest, end, effect of a slow large partner."""
+import numpy as np, sys
+nk,na,dt=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3])
+K=np.geomspace(.5,64,nk); lk=np.log(K); gx,gw=np.polynomial.legendre.leggauss(16)
+U=lambda q,ex=0:(q>.5)*(q<64)*q**(-11/3.)*np.exp(-(q/40)**2)/(4*np.pi)
+def geo(extra=None):
+    out=[]
+    for k in K:
+        lq=np.linspace(np.log(.5),np.log(64),4*nk); q=np.exp(lq); dl=lq[1]-lq[0]; Q,C=np.meshgrid(q,gx,indexing='ij'); m=np.sqrt(k*k+Q*Q+2*k*Q*C)
+        w=U(Q)*2*np.pi*Q**3*dl*gw[None]*k*k*Q*Q*(1-C*C)**2/m**2; out.append((Q.ravel(),m.ravel(),w.ravel()))
+    return out
+def run(nu,mode,E=geo()):
+    G=np.ones((na,nk)); S=np.zeros((na,nk)); H=np.zeros(nk)
+    it=lambda g,x:np.interp(np.log(x),lk,g)
+    s=lambda g:np.array([ (w*it(g,Q)*(it(g,m) if mode=='memory' else 1)).sum() for Q,m,w in E])
+    S[0]=s(G[0]); v=nu*K*K
+    for n in range(1,na):
+        if mode=='rate': S[n-1]=s(G[n-1]); g=G[n-1]*np.exp(-dt*(v+H+S[n-1]*dt/2)); Sn=s(g); H1=H+dt*(S[n-1]+Sn)/2; G[n]=G[n-1]*np.exp(-dt*(v+(H+H1)/2)); H=H1
+        else:
+            conv=lambda n,Sn,g:dt*((S[n-1:0:-1]*G[1:n]).sum(0)+Sn*G[0]/2+S[0]*g/2)
+            f0=-dt*((S[n-2:0:-1]*G[1:n-1]).sum(0)+(S[n-1]*G[0]+S[0]*G[n-1])/2) if n>1 else 0*v
+            g=G[n-1]
+            for _ in range(3): Sn=s(g); g=(G[n-1]*(1-dt*v/2)+dt/2*(f0-conv(n,Sn,0)))/(1+dt*v/2+dt*dt/4*S[0])
+            G[n]=g; S[n]=s(g)
+    return G,S
+a=np.arange(na)*dt; tw=np.full(na,dt); tw[0]/=2; tw[-1]/=2
+for nu in (0.,.002):
+    R={}
+    for mode in ('rate','memory'):
+        G,S=run(nu,mode); R[mode]=G; j=[np.argmin(abs(K-x)) for x in (1,4,16)]
+        om=np.linspace(0,60,241); ct=np.array([(tw[:,None]*np.cos(o*a)[:,None]*G).sum(0) for o in om])
+        cs=np.array([(tw[:,None]*np.cos(o*a)[:,None]*S).sum(0) for o in om])
+        print('nu %.3f %-6s K~1,4,16: largest |G| %.4f  lowest G'%(nu,mode,np.abs(G).max()),np.round(G[:,j].min(0),3),' last',np.round(G[-1,j],4),' area',np.round((tw[:,None]*G).sum(0)[j],3),' lowest cos-transform/largest G %.1e loss %.1e'%((ct/ct.max(0))[:,j].min(),(cs/cs.max(0))[:,j].min()),flush=True)
+    print('   area memory/rate by size',np.round(((tw[:,None]*R['memory']).sum(0)/(tw[:,None]*R['rate']).sum(0))[::max(1,nk//8)],3))

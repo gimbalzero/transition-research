@@ -1,0 +1,14 @@
+"""No main flow, no viscosity, labels at the start: what pressure takes from the velocity part of the label field equals what turns up along the wave at other label waves
+(second order in the partners). Then: main flow feeding, the two ceilings at first order in age."""
+import numpy as np
+r=np.random.default_rng(5); n=12; k=r.normal(size=(n,3)); R=[]
+for x in k:
+    P=np.eye(3)-np.outer(x,x)/(x@x); H=r.normal(size=(3,3)); R.append(P@H@H.T@P)
+k=np.concatenate([k,-k]); R=R+R; loss=gain=0
+for a in range(2*n):
+    for b in range(2*n):
+        if (a-b)%n==0: continue
+        m=k[a]+k[b]; loss+=2*(k[a]@R[b]@k[a])*(k[b]@R[a]@k[b])/(m@m)                     # tr of 2 h-integral R, times t^2
+        L=np.linalg.cholesky(R[a]+1e-14*np.eye(3)); M=np.linalg.cholesky(R[b]+1e-14*np.eye(3)); ua,ub=L@r.normal(size=(3,20000)),M@r.normal(size=(3,20000))
+        l=2*(k[a]@ub)*(k[b]@ua)/np.sqrt(m@m); gain+=.5*(l*l).mean()                    # along-part, amplitude d/dt[(k.xi_q)(q.xi_k)]/|m|, each pair once
+print('loss of velocity part / gain along the wave, times t^2: %.3f %.3f (draws)'%(loss,gain))

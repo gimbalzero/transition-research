@@ -262,7 +262,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Swantje** | writes out the simple form between walls and what it gives up | keeps two columns: what is exact, what is lost | | done |
 | **Irmela** | inventor: a memory that surely ends and still keeps the exact demand | looks for the step where a sign was lost | | done |
 | **Rosvita** | judge: Irmela's derivations on a memory that ends | neutral | | done |
-| **Mechthild** | grower: a loss that remembers, read on paths | builds the made-up system first, then the equation | | at work |
+| **Mechthild** | grower: a loss that remembers, read on paths | builds the made-up system first, then the equation | | done |
+| **Kunegund** | judge: the label ceiling, and when a system stands behind an answer | neutral | | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | at work |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |

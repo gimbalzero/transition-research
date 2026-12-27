@@ -1,0 +1,23 @@
+"""Crowd 2 written out: w' = L w - V z, z' = l z + V^T w, V(t) and l from pair averages. Does ride once + crowd 2 give the exact S t^3, for a nudge at time s=0 and later, and is it bounded at any strength?"""
+from window import *
+from crowd2 import ride1
+from scipy.linalg import expm,sqrtm
+A=np.array([[0,1.,.4],[.2,0,0],[0,-.3,0]])
+for x in (.5,1.0000001,3.):
+    H,Q,_,an=need(k0,x*D,W,A); h1,q1,a1=ride1(x,A); H2=H-h1; Qd=Q-q1; An=an-a1
+    ep=1e-4; H1=p2.T@((Hs(k0,x*D,W,A,ep)-Hs(k0,x*D,W,A,-ep))/4/ep)@p2
+    V0=np.real(sqrtm(H2)); iV=np.linalg.inv(V0); l=iV@((Qd+Qd.T)/2)@iV; X=Qd+H1/2+An; V1=(X-V0@l@V0)@iV.T
+    L=p2.T@(-A)@p2
+    def coef(s,e=1.,h=2e-3):              # t^2 S part of the loss memory, checked as Sigma(t,r)=V(t)exp(l(t-r))V(r)^T against H0+sH1+(t-s)X
+        f=lambda t,r:(V0+t*V1*e)@expm(l*e*(t-r))@(V0+r*V1*e).T
+        d=lambda t,r:(f(t,r)-H2)/h
+        return d(s+h,s),((s+h)*X+s*(H1-X)) /h
+    a,b=coef(0.); c,d=coef(1e-3)
+    big=[]
+    for g in (1,10,100,1000):
+        Y=np.eye(4); m=1
+        for i in range(4000):
+            t=(i+.5)*5e-4; V=np.sqrt(g)*(V0+0*t*V1); Y=expm(5e-4*np.block([[L,-V],[V.T,l]]))@Y; m=max(m,np.linalg.norm(Y[:2,:2],2))
+        big.append(m)
+    lm=max(np.linalg.eigvalsh((L+L.T)/2).max(),np.linalg.eigvalsh(l).max())
+    print('p/k %.1f  S t^3 of crowd 2 against exact minus ride: miss %.1e (s=0) %.1e (later s) of %.2f | largest answer to age 2 at strength 1,10,100,1000:'%(x,abs(a-b).max(),abs(c-d).max(),abs(b).max()),np.round(big,2),' bound %.2f'%np.exp(2*lm))

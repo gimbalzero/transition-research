@@ -1,0 +1,30 @@
+"""Can partners that keep energy, plus the main flow acting on the piece while it is away, give the exact S t^3 for a nudge at ANY time s?
+Second order: dG/dt = L G - int Sigma(t,r) G(r) dr, Sigma(t,r) = V(t) E_away(t,r) V(r)^T with V skew coupling (needs Sigma positive but for what
+the main flow feeds the piece). First order in the gradient: Sigma = H0 + s H1 + (t-s)(H0 L - H1 - 2 m2).  Away strain demanded:
+Qd = sym(H0 L) - 1.5 H1 - 2 sym(m2) = V l V^T, so its eigenvalues relative to H0 must lie between those of -e."""
+from rides import *
+import scipy.linalg as sl
+k0=np.array([0,0,1.]); p2=np.eye(3)[:,:2]
+def Hs(k0,q0,wt,A,s):           # loss strength at time s, partners round at 0 moved linearly to s (first order in s A)
+    k=k0-s*A.T@k0; q=q0-s*q0@A; m=k+q; qq=(q0**2).sum(1)
+    Pq=np.eye(3)-np.einsum('qi,qj->qij',q0,q0)/qq[:,None,None]; Lq=-A+2*np.einsum('qi,qj,jl->qil',q0,q0,A)/qq[:,None,None]
+    Y=Pq+s*np.einsum('qij,qjl->qil',Lq,Pq); a=np.einsum('i,qia->qa',k,Y); a=(a*a).sum(1)
+    y=q-np.outer(q@k,k)/(k@k); g=np.einsum('qi,qj->qij',y,y)/(m*m).sum(1)[:,None,None]
+    return 2*np.einsum('q,q,qij->ij',wt,a,g)
+def need(k0,q0,wt,A,mode='tangent',f=1,ep=1e-4):
+    H0=Hs(k0,q0,wt,A,0); H1=(Hs(k0,q0,wt,A,ep)-Hs(k0,q0,wt,A,-ep))/2/ep
+    m=(f*(nudge(k0,q0,wt,ep*A,mode)[2]-nudge(k0,q0,wt,-ep*A,mode)[2]).real)/2/ep
+    m1=-f*nudge(k0,q0,wt,0*A,mode)[1].real
+    L=-A+2*np.outer(k0,k0)@A
+    X=H0@L-H1-2*m; S=lambda x:(x+x.T)/2
+    r=lambda x:p2.T@x@p2
+    return r(H0),r(S(X)-H1/2),r(m1),r((X-X.T)/2)
+if __name__=='__main__':
+    rng=np.random.default_rng(3); cases=[('shear xz',np.array([[0,0,1.],[0,0,0],[0,0,0]])),('shear xy',np.array([[0,1.,0],[0,0,0],[0,0,0]])),('strain x-y',np.diag([1.,-1,0])),('strain z',np.diag([.5,.5,-1])),('strain -z',np.diag([-.5,-.5,1]))]
+    for i in range(3):
+        B=rng.normal(size=(3,3)); cases.append(('random %d'%i,B-np.eye(3)*np.trace(B)/3))
+    for x in (.3,.5,1.0000001,2.,3.,6.):
+        for nm,A in cases:
+            H,Qd,m1,an=need(k0,x*D,W,A); lam=np.sort(np.linalg.eigvalsh(-(A+A.T)/2)); ev=sl.eigh(Qd,H)[0]
+            H,Qr,_,_=need(k0,x*D,W,A,'ride',2); er=sl.eigh(Qr,H)[0]
+            print('p/k %.1f %-10s H check %.0e | strain demanded on the piece away %6.3f %6.3f | allowed %6.3f..%6.3f %s | rides %6.3f %6.3f'%(x,nm,np.abs(H-m1).max(),*ev,lam[0],lam[2],'in ' if ev[0]>=lam[0] and ev[1]<=lam[2] else 'OUT',*er),flush=True)

@@ -1,0 +1,11 @@
+from strength import *
+def go(k0,A,nu,mu,T,n,nd,rad,tag,g=(1,10,100)):
+    qs,wt=shells(rad,nd); a,kt,E,MM=case(np.array(k0,float),A,nu,mu,T,n,qs,wt); S=sigma(a,kt,E,MM); ls,m0=lamstar(a,S)
+    f=lambda F:' '.join('%.3g/%.3g'%(x.max(),x[-1]) for x in F)
+    print(tag,k0,'nu %.1f mu %.1f T %.0f n %d dirs %d lam* %.2f (%.3f)'%(nu,mu,T,n,nd,ls,m0),'| linear %.2f'%rate(a,kt,A,nu,E,MM,0).max(),'| rate',f(rate(a,kt,A,nu,E,MM,x) for x in g),'| memory',f(march(a,kt,A,nu,S,x) for x in g),flush=True)
+O=np.zeros((3,3)); X=O.copy(); X[0,1]=1; r={.6:.6,1.3:.4}
+print('largest/last stretch at strengths 1, 10, 100')
+go([0,0,1],O,0,0,4,17,8,r,'no flow'); go([0,0,1],O,0,1,4,17,8,r,'no flow'); go([0,0,1],O,.1,0,4,17,8,r,'no flow'); go([0,0,1],O,.1,1,4,17,8,r,'no flow'); go([0,0,1],O,.3,0,4,17,8,r,'no flow')
+go([.7,0,.7],X,0,0,2,21,8,r,'steps  '); go([.7,0,.7],X,0,0,2,11,20,r,'dirs   '); go([.2,.3,1],X,0,1,2,21,8,r,'steps  ')
+for k in ([.7,0,.7],[1,.3,.2],[.2,.3,1],[.3,-1,.3],[1,1,0]): 
+    go(k,X,0,0,5,21,8,r,'later  ',(.1,1,10)); go(k,X,0,1,5,21,8,r,'later  ',(.1,1,10))
