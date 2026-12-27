@@ -1,0 +1,63 @@
+# moving-frame checks on made-up periodic 3-D fields (no flow run): (1) curvature identity; (2) F at second order in the coupling
+import numpy as np
+rng=np.random.default_rng(3); N=16; nu=0.3
+f=np.fft.fftfreq(N,1/N); K=np.array(np.meshgrid(f,f,f,indexing='ij')); K2=(K**2).sum(0); K2i=np.where(K2==0,1,K2)
+F=lambda a:np.fft.fftn(a,axes=(-3,-2,-1))/N**3; I=lambda a:np.fft.ifftn(a,axes=(-3,-2,-1)).real*N**3
+P=lambda h:h-K*(K*h).sum(0)/K2i*(K2>0)
+mask=(np.abs(K).max(0)<=5)
+def field(kmax=2):
+    h=F(rng.normal(size=(3,N,N,N)))*(K2<=kmax**2)*(K2>0); return P(h)*60
+grad=lambda h:np.array([I(1j*K[j]*h) for j in range(3)])   # d_j h_i  -> [j,i]
+def adv(uh,wh): u=I(uh); return F(np.einsum('jxyz,jixyz->ixyz',u,grad(wh)))
+def nl(uh): return -P(adv(uh,uh)*mask)
+x=2*np.pi*np.arange(N)/N; X0=np.array(np.meshgrid(x,x,x,indexing='ij')).reshape(3,-1)
+idx=np.argwhere(mask); Km=K[:,mask]
+def at(uh,Z): return (uh[:,mask]@np.exp(1j*(Km.T@Z))).real
+def run(uh,T,n):
+    uh=uh.copy(); Z=X0.copy(); dt=T/n; rhs=lambda h:nl(h)-nu*K2*h; out=[at(uh,Z)]
+    for _ in range(n):
+        k1=rhs(uh);z1=at(uh,Z);a=uh+dt/2*k1;k2=rhs(a);z2=at(a,Z+dt/2*z1);a=uh+dt/2*k2;k3=rhs(a);z3=at(a,Z+dt/2*z2);a=uh+dt*k3;k4=rhs(a);z4=at(a,Z+dt*z3)
+        uh=uh+dt/6*(k1+2*k2+2*k3+k4);Z=Z+dt/6*(z1+2*z2+2*z3+z4);out.append(at(uh,Z))
+    return out
+Pv=lambda v:P(F(v.reshape(3,N,N,N)))
+uh=field(); d=2e-3
+vp=run(uh,d,1)[1];vm=run(uh,-d,1)[1];v0=at(uh,X0); vpp=Pv((vp+vm-2*v0)/d**2)
+lhs=(vpp*uh.conj()).sum().real
+# pressure gradient etc by exact Fourier (wave numbers up to 4, products resolved in N=16)
+conv=adv(uh,uh); gp=-(conv-P(conv)); G=grad(uh); om=np.array([G[1,2]-G[2,1],G[2,0]-G[0,2],G[0,1]-G[1,0]]); S=.5*(G+G.transpose(1,0,2,3,4))
+prod=np.einsum('ixyz,ijxyz,jxyz->xyz',om,S,om).mean(); gp2=(abs(gp)**2).sum(); visc=nu**2*(K2**2*(abs(uh)**2).sum(0)).sum()
+print('sum_k v".u* =',lhs,'  -|grad p|^2-2nu wSw+nu^2|lap u|^2 =',-gp2-2*nu*prod+visc,' parts',-gp2,-2*nu*prod,visc)
+# Gaussian value of |grad p|^2 against the pair-only damping C_k[R]
+modes=[k for k in np.argwhere((K2<=2)&(K2>0))]; sh=[]; 
+for k in modes: sh.append(K[:,k[0],k[1],k[2]])
+r=lambda q:1/(1+q@q)
+PP=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+tot=0
+for k in sh:
+    C=np.zeros((3,3))
+    for p in sh:
+        s=k+p
+        if s@s<1e-9: continue
+        w=PP(k)@p; C+=2*r(p)*(k@PP(p)@k)*np.outer(w,w)/(s@s)
+    tot+=np.trace(C@PP(k))*r(k)
+acc=[]
+for _ in range(4000):
+    g=F(rng.normal(size=(3,N,N,N)))*np.sqrt(N**3)*((K2<=2)&(K2>0))*np.sqrt(1/(1+K2)); g=P(g)
+    c=adv(g,g); acc.append((abs(c-P(c))**2).sum())
+print('Gaussian <|grad p|^2> MC',np.mean(acc),'+-',np.std(acc)/len(acc)**.5,' pairs sum tr C R =',tot)
+# second-order F(tau)
+T=0.5;n=50;eps=2e-3
+a=[Pv(v) for v in run(eps*uh,T,n)[::25]]; b=[Pv(v) for v in run(-eps*uh,T,n)[::25]]
+m=[np.array(K[:,i[0],i[1],i[2]]) for i in np.argwhere((abs(uh).sum(0)>1e-12))]; U=[uh[:,int(k[0]),int(k[1]),int(k[2])] for k in m]
+rr=np.linspace(0,1,401)
+def Fk(k,p,q,t):
+    r=rr*t; ek=nu*(k@k);ep=nu*(p@p);eq=nu*(q@q); y=np.exp(-ep*r)*(np.exp(-ek*(t-r)-eq*r)-np.exp(-eq*t)); return np.trapezoid(y,r)
+for kk in [(1,1,2),(1,0,0),(3,1,0)]:
+    k=np.array(kk,float)
+    for j,t in ((1,.25),(2,.5)):
+        num=(a[j]+b[j])[:,kk[0],kk[1],kk[2]]/2/eps**2; s=0
+        for p,up in zip(m,U):
+            q=k-p; 
+            for q2,uq in zip(m,U):
+                if abs(q-q2).sum()<1e-9: s=s-PP(k)@uq*(up@q)*1j*Fk(k,p,q,t)
+        print(kk,t,'rel miss of F form',np.linalg.norm(num-s)/np.linalg.norm(num))

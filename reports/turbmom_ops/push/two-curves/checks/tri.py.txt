@@ -1,0 +1,28 @@
+# stirred triad (made-up): slope at age zero of C-GR is the transfer; second-order form D = int G J[T]
+import numpy as np
+rng=np.random.default_rng(1);M=400000
+A=np.array([1.,1.2,-2.2]);nu=np.array([.3,.6,1.5]);F=np.array([2.,.3,.3])
+def go(c,seed):
+    rng=np.random.default_rng(seed);dt=.01
+    u=rng.normal(size=(3,M));f=lambda u:np.stack([c*A[0]*u[1]*u[2],c*A[1]*u[2]*u[0],c*A[2]*u[0]*u[1]])-nu[:,None]*u
+    J=lambda u,w:np.stack([c*A[0]*(w[1]*u[2]+u[1]*w[2]),c*A[1]*(w[2]*u[0]+u[2]*w[0]),c*A[2]*(w[0]*u[1]+u[0]*w[1])])-nu[:,None]*w
+    sq=np.sqrt(F*dt)[:,None]
+    for _ in range(1000):
+        n=sq*rng.normal(size=u.shape);k=f(u);u=u+n+dt/2*(k+f(u+dt*k+n))
+    R=(u*u).mean(1);T=(u[0]*u[1]*u[2]).mean();W=c*A*T;u0=u.copy();w=[np.zeros_like(u) for _ in range(3)]
+    for i in range(3):w[i][i]=1
+    C=[R];G=[np.ones(3)]
+    for s in range(150):
+        n=sq*rng.normal(size=u.shape);k=f(u);us=u+dt*k+n
+        for i in range(3):
+            kw=J(u,w[i]);w[i]=w[i]+dt/2*(kw+J(us,w[i]+dt*kw))
+        u=u+n+dt/2*(k+f(us));C.append((u*u0).mean(1));G.append(np.array([w[i][i].mean() for i in range(3)]))
+    C=np.array(C);G=np.array(G);D=C-G*R;t=np.arange(151)*dt
+    print('c',c,'R',R.round(3),'transfer W',W.round(4),'sum',W.sum().round(6),'balance -> nu R-F/2',(nu*R-F/2).round(4))
+    print('  slope D(0+) from 5 steps, extrapolated',((4*D[5]-D[10])/(2*5*dt)).round(4))
+    for i in range(3):
+        a,b=[x for x in range(3) if x!=i];form=[]
+        for m in(50,150):
+            y=G[m::-1,i]*G[:m+1,a]*G[:m+1,b]*W[i];form.append((round(D[m,i],4),round(np.trapezoid(y,dx=dt),4)))
+        print('  leg',i,'D exact, D form at t .5,1.5:',form)
+for c in(.2,.5,1.):go(c,1)

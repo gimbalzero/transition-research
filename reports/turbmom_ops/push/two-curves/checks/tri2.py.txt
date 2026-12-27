@@ -1,0 +1,24 @@
+# weak coupling, sampling noise removed with a linear twin: D exact / D form -> 1 as c -> 0 ?
+import numpy as np
+M=400000;A=np.array([1.,1.2,-2.2]);nu=np.array([.3,.6,1.5]);F=np.array([2.,.3,.3]);dt=.02
+for c in(.05,.1,.2):
+    rng=np.random.default_rng(7);u=rng.normal(size=(3,M))*np.sqrt(F/2/nu)[:,None]
+    N=lambda u:np.stack([c*A[0]*u[1]*u[2],c*A[1]*u[2]*u[0],c*A[2]*u[0]*u[1]]);f=lambda u:N(u)-nu[:,None]*u
+    J=lambda u,w:np.stack([c*A[0]*(w[1]*u[2]+u[1]*w[2]),c*A[1]*(w[2]*u[0]+u[2]*w[0]),c*A[2]*(w[0]*u[1]+u[0]*w[1])])-nu[:,None]*w
+    sq=np.sqrt(F*dt)[:,None];lin=lambda z,n:z+n+dt/2*(-nu[:,None]*z-nu[:,None]*(z-dt*nu[:,None]*z+n))
+    z=u.copy();acc=0;nT=0
+    for s in range(700):
+        n=sq*rng.normal(size=u.shape);k=f(u);u=u+n+dt/2*(k+f(u+dt*k+n))
+    # transfer from balance is exact in the steady state; T by balance of leg 2 (R measured) and directly
+    u0=u.copy();z=u.copy();w=[np.eye(3)[i][:,None]*np.ones(M) for i in range(3)];wl=np.ones(3);R=(u*u).mean(1);T=(u[0]*u[1]*u[2])
+    D=[np.zeros(3)];G=[np.ones(3)];S=[np.zeros(3)]
+    for s in range(75):
+        n=sq*rng.normal(size=u.shape);k=f(u);us=u+dt*k+n
+        for i in range(3): kw=J(u,w[i]);w[i]=w[i]+dt/2*(kw+J(us,w[i]+dt*kw))
+        u=u+n+dt/2*(k+f(us));z=lin(z,n);wl=wl*(1-nu*dt+(nu*dt)**2/2)
+        dd=(u-z)*u0-np.stack([w[i][i]-wl[i] for i in range(3)])*R[:,None]
+        D.append(dd.mean(1));S.append(dd.std(1)/M**.5);G.append(np.array([w[i][i].mean() for i in range(3)]))
+    D=np.array(D);G=np.array(G);W=c*A*T.mean()
+    print('c',c,'T',T.mean(),'+-',T.std()/M**.5)
+    for i in range(3):
+        a,b=[x for x in range(3) if x!=i];print('  leg',i,[(round(m*dt,2),'%.2e +- %.0e'%(D[m,i],S[m][i]),'form %.2e'%np.trapezoid(G[m::-1,i]*G[:m+1,a]*G[:m+1,b]*W[i],dx=dt)) for m in(10,25,75)])

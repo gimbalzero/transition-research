@@ -889,3 +889,68 @@ The same test on box C (2 pi x pi) gives the same three words: r 1.30 +- 0.04, d
 
 **Unsure.** The cause. Whether the cap, the ages or the impossible averages have a part in it. What the trial states looked like at which net A failed before state 20.
 
+
+## 12-27, where does the gap between answer and two-time average come from? (Hadewych)
+**Question.** Form 1c writes C = G R. In developed turbulence the two differ. What exact term was thrown away, is it tied to the transfer, and can it be put back without a number?
+
+**Reasoning.** With S = -grad ln(density), integration by parts gives G = <u(t) S^H>, so
+
+    D = C - G R = <u(t) (u - R S)^H>                          zero for a Gaussian start, zero at equal times
+    fixed places:   D'(0) = <n u^H>                           the transfer itself; sums to zero over swirls
+    moving:         D'(0) = 0                                 the transfer is carrying, the rest a gradient
+                    sum tr D''(0) = -2 nu <w.S.w> - [<|grad p|²> - Gaussian value]       stirring terms aside
+
+The viscous part is a trio average, and the steady balance gives it from pairs. The pressure part is an average of four swirls. At second order in the coupling, with t(k|q) the energy k gets from swirl q through carrier p,
+
+    D_k = sum_q t(k|q) int_0^tau G_p(r) [G_k(tau-r) G_q(r) - G_q(tau)] dr       fixed-place leftover minus the carried part
+
+Guess (form 1B): eddy fading does to a bent swirl what viscosity does, D_k' = -l_k D_k + sum (l_q - l_k) Th_p G_q t(k|q).
+
+**Outcome.** `HINT`, by hand, small checks by the author only (`page.md`, `checks/`).
+- The curvature sum holds on one made-up field to 2e-5, the second-order form to 1e-4.
+- In the moving frame C = G R is right to the order 1c keeps, except for viscosity. The rest comes with terms 1c also drops.
+- 1B, first order, inertial range: area under C is -0.24 of that under G, which no settled average can have. Kaneda's constant would rise by 0.22 in ln.
+- Four cores with forms; which survive is for somebody else to test. "Can't be closed without a number" isn't shown.
+
+**Broke on.** 1B: the first-order gap is as large as G, so nothing small controls it. 1C (label time): goes below -1. Births white in time: wrong slope at age zero. Lasting births: exchange no longer sums to zero (known since DERIV_LRA_T 9.21).
+
+**Taught.**
+- Say the frame first. The gap is the transfer at fixed places and a four-swirl effect when moving.
+- With one tensor per trio, energy is safe for any D. Equal sharing isn't: D must vanish with the trios, so a fixed ratio C/G by size is excluded.
+- Two curves don't tell the sign of the repair: partners with independent strengths lower the transfer, partners with one strength raise it.
+- Test a proposed C for a non-negative area before anything else.
+
+**Unsure.** Which part of the curvature is larger at our speeds: single moments would tell. The stirring terms. Shear, walls. Whether the curvature sum is published.
+
+## 12-27, what does a weak shear change in a swirl's answer, exactly? (Ottilia)
+**Question.** In the stirred box no way of carrying a weak shear gave both the xy part and the direction reading. Which term of the exact equation is missing, and in which tensor does it act?
+
+**Reasoning.** On a round start G1 = S [A (n.e.n) P + B PeP + C (turning)]. Per S, over the unsheared area, K = t x unsheared answer:
+
+    xy = (-2A + 7B + 3K)/30      direction = (2A - B)/15      turning = (K + C)/6
+
+So direction isn't A alone. The first meeting of shear and forgetting, order S t³, needs pair averages only:
+
+    dG/dt = [L - h + M] G
+    h = 2 sum_p int_0^t ds (k(t).R_p(t,s).k(s)) (Pp)(Pp)^T/|k+p|²
+    M = t² sum_p P{ Q_(k+p)[(k.R.k) + (Rk)p^T] + (p.m)/m² Q_p (Rk)p^T }P,   m = k - p,  Q_q = 2 q q^T (grad U) P_q/q²
+
+1c has R_p(t) for R_p(t,s), and no M. Rate beyond "size", over sigma t² S, made-up spectrum, waves 2 to 8:
+
+    1c      A 1.43 to 1.44    B 1.60 to 1.82    C 0
+    exact   A 1.08 to 0.76    B 1.94 to 2.29    C 1
+
+- *Past instead of present partners:* A -0.78, B -0.09. They need time to turn lopsided.
+- *Shear's pressure at the waves a carried swirl is spread to:* B about +0.5, A +0.4 to +0.1, C +1.
+- One rate per size acts in A alone: the whole difference between "size" and "label".
+
+**Outcome.** *HINT, one hand.* The formula agrees with a series program without closure to 1e-9, and with a very large partner taken as a uniform gradient. So 1c without cap breaks an exact demand at order S t³, in all three tensors. Four cores follow: past partners; pressure at scattered waves; partners' own trios (parked); kept circulation (parked). The first two have the signs of both box readings, but **those were known beforehand and support nothing**. At all ages, on a made-up spectrum, they remove only part of the direction shortfall.
+**Broke on.** "The present partners stand for their past", the same choice that fails after a sudden addition; and "linear motion acts on the nudge at its own wave only".
+**Taught.**
+- Turn readings into tensors first. The flow has 1c's change of B and almost none of A; the readings hid that.
+- Expand a closure to the first order where its assumption meets the shear, and compare with the exact series. Minutes, no box.
+- Pure strain or added rotation can't test A or B: symmetry fixes them. Rotation moves C alone.
+- My first two formulas for the scattered part were wrong. Only a check with lopsided partners showed it, since for round ones the missing piece adds up to zero.
+
+**Unsure.** Late ages, where the scattered term's form is a guess. Walls. Whether the shortfall is partly the reading: from a Gaussian start the nudge's reading and the two-time average must agree exactly at first order in S, a known answer with shear and carrying together. Unseen and stored: the turning reading, zero for 1c, "size" and "label" at every age, negative for "fresh", positive for the scattered term.
+**Files.** `page.md`, `programs/`.
