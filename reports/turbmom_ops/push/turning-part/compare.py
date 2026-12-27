@@ -1,9 +1,9 @@
 """python compare.py DIR RIVALS_BOX.json : the checks on my own made-up boxes. Lines below were written before the runs. Prints differences and errors; the turning of the Gaussian box beyond lag 4 is NOT printed.
 linear  each nudge: turning column against exact linear motion for that nudge (nonzero, both signs). Pass: rms miss < 2% of rms value at the last lag, slope 0.98 to 1.02.
 carry   uniform flow added. Pass: change of every reading's area < 0.0003 (a fifth of the bar aimed at), in every field and size.
-start   Gaussian box, turning summed over lags 1 to 4 (t <= 0.19) against the paper's v sigma t^3/18. Pass: within 3 standard errors + the change from the paper's own next guess (form ii). 'Resolved' if the known value is > 3 standard errors.
+start   Gaussian box, turning summed over lags 1 to 2 (the sum plan.md uses) and 1 to 4 against the paper's v sigma t^3/18. Pass: within 3 standard errors + the change from the paper's own next guess (form ii). 'Resolved' if the known value is > 3 standard errors.
 same    Gaussian box: area of the direction reading, nudge's answer minus two-time average (equal at any age for a Gaussian start). Pass: within 3 standard errors.
-paired  half step, half S, N 128: largest mean change of the turning area over 4 fields; it widens every interval. Pass: < 0.0010."""
+paired  half step, half S, N 128: largest mean change of the turning area over 4 fields; it widens every interval. Pass: < 0.0010. For the sum over lags 1 to 2: < 10% of the paper's value."""
 import glob, json, sys
 import numpy as np
 D, J = sys.argv[1], json.load(open(sys.argv[2])); NM = ("2.5-5", "5-8", "8-12.7"); t = np.linspace(0, .48, 11); w = np.full(11, .048); w[[0, -1]] /= 2; bad = 0
@@ -18,8 +18,9 @@ print("        unsheared curve: largest change %.1e of its start" % e)
 z = load("gau"); n = len(z["G"]); V = z["LB"].mean(0) / z["LB"][:, 0].mean(0); K = z["B"].mean(0); beta = K / K[0] / V; se = lambda v: v.std(0, ddof=1) / n**.5
 T = z["G"][:, :, 3]; T1 = T - beta * (z["L"][:, :, 3] - J["exp"] * K[0] * np.array(J["one"])); K0 = K[0]
 for j in range(3):
-    c = J["box"][NM[j]]; s = slice(1, 5); v = V[:, j]; kn = (v * c["sigma"] * t**3 / 18)[s].sum(); g2 = np.array(c["ii"])[s].sum(); m = (T1[:, s, j].sum(1) / K0[j]); e = se(m); r = abs(m.mean() - kn)
-    say(r < 3 * e + abs(g2 - kn), "start   %-7s %d draws, sum over lags 1-4: known %.2e, next guess %.2e, standard error %.1e, miss %+.1f errors; %s " % (NM[j], n, kn, g2, e, (m.mean() - kn) / e, "resolved" if kn > 3 * e else "NOT resolved"))
+  for s in (slice(1, 3), slice(1, 5)):
+    c = J["box"][NM[j]]; v = V[:, j]; kn = (v * c["sigma"] * t**3 / 18)[s].sum(); g2 = np.array(c["ii"])[s].sum(); m = (T1[:, s, j].sum(1) / K0[j]); e = se(m); r = abs(m.mean() - kn)
+    say(r < 3 * e + abs(g2 - kn), "start   %-7s %d draws, sum over lags 1-%d: known %.2e, next guess %.2e, standard error %.1e, miss %+.1f errors; %s " % (NM[j], n, s.stop - 1, kn, g2, e, (m.mean() - kn) / e, "resolved" if kn > 3 * e else "NOT resolved"))
 Kq = z["QB"].mean(0)
 for j in range(3):
     A = lambda q, l, k: ((z[q][:, :, 1, j] - beta[:, j] * z[l][:, :, 1, j]) @ w) / (K[:, j] @ w)
@@ -31,4 +32,6 @@ b = load("base"); W = {}
 for k in ("step", "shear", "grid"):
     p = load(k); f = lambda x: np.einsum("nlj,l->nj", x["G"][:, :, 3], w) / (x["B"].transpose(0, 2, 1) @ w); d = f(p) - f(b)
     for j in range(3): m, e = d[:, j].mean(), d[:, j].std(ddof=1) / 2; W[NM[j]] = max(W.get(NM[j], 0), abs(m)); say(abs(m) < 1e-3, "paired  %-5s %-7s mean change of the turning area %.1e, its error %.1e " % (k, NM[j], abs(m), e))
+    f = lambda x: x["G"][:, 1:3, 3].sum(1) / x["B"][:, 0]; d = f(p) - f(b)
+    for j in range(3): m, kn = abs(d[:, j].mean()), J["box"][NM[j]]["sigma"] * (t[1:3]**3).sum() / 18; say(m < .1 * kn, "paired  %-5s %-7s mean change of the sum over lags 1-2 %.1e, a share %.3f of about %.1e " % (k, NM[j], m, m / kn, kn))
 json.dump(W, open("widen.json", "w"), indent=1); print("ALL PASS" if not bad else "%d FAILED" % bad)

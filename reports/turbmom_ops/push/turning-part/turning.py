@@ -6,7 +6,7 @@ import json, os, re, sys
 import numpy as np
 from nudge import *
 from sbox import SBox
-S, NB, LG = 0.5, 4000, 3; NAMES = ("2.5-5", "5-8", "8-12.7"); BOX = {"A": (96, .0169), "C": (128, .0118)}; T = np.linspace(0, .48, 11); W = np.full(11, .048); W[[0, -1]] /= 2
+S, NB, LG = 0.5, 4000, 2; NAMES = ("2.5-5", "5-8", "8-12.7"); BOX = {"A": (96, .0169), "C": (128, .0118)}; T = np.linspace(0, .48, 11); W = np.full(11, .048); W[[0, -1]] /= 2
 
 
 def groups(s, size=3): return [i[a:a + size] for c in np.unique(s) for i in [np.nonzero(s == c)[0]] for a in range(0, len(i), size)]
@@ -39,7 +39,7 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
     for j, n in enumerate(NAMES):
         R = riv[s][n]; val = {k: x[0] for k, x in R["values"].items()}; zero = min(val[k] for k in ("1c", "size", "label")); m = min(abs(val["fresh"]), val["ii bounded"]) / 2; mean = lambda X: np.array([X[i].mean(0) for i in q]); K = mean(base[:, :, j]); ci = lambda x: np.percentile(x[1:], [2.5, 97.5])
         A = K @ W; c, raw = mean(red[:, :, j]) @ W / A, mean(odd[:, :, j]) @ W / A; lo, hi = ci(c) + np.array([-1, 1]) * wide[n]; rl, rh = ci(raw) + np.array([-1, 1]) * wide[n]
-        kn = v[:, j] * R["sigma"] / R["clock"]**2 * T**3 / 18; a = mean(red[:, 1:LG + 1, j]).sum(1) / K[:, 0]; e = a[1:].std(); k0 = kn[1:LG + 1].sum(); k1 = sum(R["curve"]["ii"][1:LG + 1]); off = abs(a[0] - k0); st = "MISSED, measurement in doubt" if off > 3 * e + max(abs(k1 - k0), .5 * k0) else "met" if a[0] > 3 * e else "not contradicted, not resolved"
+        kn = v[:, j] * R["sigma"] / R["clock"]**2 * T**3 / 18; a = mean(red[:, 1:LG + 1, j]).sum(1) / K[:, 0]; e = a[1:].std(); k0 = kn[1:LG + 1].sum(); off = abs(a[0] - k0); st = "MISSED, measurement in doubt" if off > 3 * e + .5 * k0 else "met" if a[0] > 3 * e else "not contradicted, not resolved"
         wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3 and st[0] != "M"
         out[n] = dict(c=c[0], ci=[lo, hi], raw=raw[0], raw_ci=[rl, rh], word=wd if ok else "no word", word_raw=wr, start=a[0], start_known=k0, start_error=e, start_word=st, rivals=val, curve=(mean(red[:, :, j])[0] / K[0, 0]).tolist(), curve_error=(mean(red[:, :, j])[1:] / K[1:, :1]).std(0).tolist())
         say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lags 1 to %d): %.2e +- %.1e, known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {wd, wr} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
@@ -47,8 +47,8 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
 
 
 def main_line(R):
-    """one main line: the size 5 to 8, in both sets"""
-    w = [R[s]["5-8"]["word"] for s in "AC"]; return w[0] if w[0] == w[1] and w[0] != "no word" else "undecided"
+    """one main line: all three sizes in both sets say the same"""
+    w = {R[s][n]["word"] for s in "AC" for n in NAMES}; return w.pop() if len(w) == 1 and "no word" not in w else "undecided"
 
 
 def load(f):
@@ -61,4 +61,4 @@ if __name__ == "__main__":
     if os.path.realpath(d) == os.path.realpath(M_ := os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory-sheared")):
         if not (os.environ.get("GO") and os.path.exists(os.environ["GO"]) and "FROZEN" in open(os.environ["GO"]).read()): sys.exit("closed: needs GO=<the judge's gate file> and the coordinator's word")
     riv, wide = json.load(open(sys.argv[2])), json.load(open(sys.argv[3])); R = {s: read(s, *load("%s/set%s.npz" % (d, s)), riv, wide) for s in "AC"}
-    print("\nMAIN LINE (5 to 8, both sets): %s" % main_line(R)); json.dump(R, open(sys.argv[4], "w"), default=float)
+    print("\nMAIN LINE (three sizes, both sets): %s" % main_line(R)); json.dump(R, open(sys.argv[4], "w"), default=float)
