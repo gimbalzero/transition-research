@@ -19,3 +19,20 @@ is exact but for net, step and number of draws. The form gets the same partners.
 
 **Unsure.** Whether the slow settling is the equation's or this wave's; what waves near the edge do under shear.
 **Files.** `push/strong-shear-test/report.md`, `plan.md`, `run/`.
+
+## 12-27, strong shear against a true average, second setting (Gislind)
+
+**Question.** The same, at a wave where the form alone is first shown settled.
+
+**Reasoning.** One solve of the form gives all waves, so the flow stays and only the nudge changes. Order fixed beforehand: (0,0,1), (0,1,1), (1,0,0); four settling numbers, both averages. For untilted waves linear feeding makes the peak 10 to 15 times larger and can hide a miss (Hedda); a second measure without the fed entry was ready but not needed.
+
+**Outcome.** *TESTED, provisional: no decision, all checks met.* Only (1,0,0) settles, narrowly (.0488, line .05). E to 2 tau0: .257 to .306 with partners as given, .067 to .129 with C = G R; the lines are .5 and .25. At S = 0: upper ends .211 and .082.
+**Broke on.** Nothing broke. Partners as given put E between the lines; the two averages part at late age (.554 against .293, exact .271).
+**Taught.**
+- At both waves the exact average answer doesn't die in strong shear by 2 tau0. "Comes back where the truth dies" was the wrong picture; the question is how large the late part is. An answer with h alone does die, and misses for that reason.
+- Which two-time average the partners get matters as much as the scattered part itself at late age.
+- Choosing a wave because the form settles there leans towards forms that don't come back. Say so beside the word.
+- Untilted waves settle worse, in ages more than in waves.
+
+**Unsure.** Why C = G R lies nearer at this wave; one wave, no line was set for it. Waves with a streak's shape stay untested.
+**Files.** `push/strong-shear-test/report_second.md`, `second_setting.md`, `run/`.

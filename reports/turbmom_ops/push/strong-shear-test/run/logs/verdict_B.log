@@ -1,0 +1,85 @@
+## S = 0 at wave (1, 0, 0) pairs 100
+own lifetime: 1.408 tau0; S times it 11.26; last age over it 1.42
+exact, stretch [1.    0.986 0.951 0.898 0.832 0.758 0.683 0.611 0.546 0.489 0.437 0.388 0.344 0.308 0.278 0.242 0.209] 
+half trace [1.    0.986 0.951 0.897 0.829 0.754 0.679 0.606 0.538 0.479 0.426 0.379 0.336 0.297 0.262 0.228 0.193]
+  two strongest pairs move the mean by (over the peak) [0.    0.    0.    0.001 0.001 0.002 0.003 0.003 0.003 0.004 0.004 0.005 0.006 0.007 0.007 0.012 0.017]
+  halves apart [0.    0.001 0.003 0.006 0.009 0.013 0.016 0.019 0.024 0.031 0.033 0.028 0.027 0.045 0.065 0.081 0.09 ]
+  bar of that      [0.    0.001 0.004 0.009 0.014 0.021 0.025 0.031 0.036 0.04  0.045 0.052 0.059 0.068 0.085 0.104 0.131]
+  strongest 1% of pairs, share of the mean stretch [0.01  0.01  0.01  0.01  0.011 0.011 0.012 0.012 0.013 0.013 0.014 0.014 0.015 0.017 0.017 0.021 0.024]
+form's own error 1.4e-04 (line .05)
+E at S = 0  given              lower end 0.089 upper end 0.211 plain 0.176 | stretch [1.    0.986 0.95  0.895 0.824 0.742 0.653 0.561 0.471 0.387 0.31  0.243 0.186 0.139 0.102 0.072 0.051]
+E at S = 0  GR                 lower end -0.085 upper end 0.082 plain 0.029 | stretch [1.    0.986 0.951 0.899 0.836 0.765 0.693 0.622 0.554 0.491 0.433 0.381 0.334 0.292 0.256 0.223 0.195]
+E at S = 0  linear motion      lower end 0.699 upper end 0.829 plain 0.779 | stretch [1.    0.997 0.994 0.992 0.989 0.986 0.983 0.98  0.978 0.975 0.972 0.97  0.967 0.964 0.961 0.959 0.956]
+E at S = 0  h from (5), given  lower end 0.084 upper end 0.207 plain 0.171 | stretch [1.    0.986 0.95  0.896 0.826 0.744 0.655 0.565 0.476 0.392 0.316 0.249 0.192 0.144 0.106 0.077 0.054]
+E at S = 0  h from (5), GR     lower end -0.084 upper end 0.083 plain 0.029 | stretch [1.    0.986 0.951 0.9   0.837 0.767 0.694 0.623 0.556 0.493 0.435 0.383 0.336 0.294 0.257 0.225 0.196]
+E at S = 0  1c's h             lower end 0.084 upper end 0.207 plain 0.171 | stretch [1.    0.986 0.95  0.896 0.826 0.744 0.656 0.565 0.476 0.392 0.316 0.249 0.192 0.145 0.107 0.077 0.054]
+## wave (1, 0, 0)
+energy, x [0.326 0.446 0.658 0.812 0.909 0.964 0.991 1.001 1.005]
+energy, y [0.338 0.178 0.034 0.018 0.013 0.009 0.007 0.005 0.004]
+energy, z [0.336 0.375 0.316 0.179 0.089 0.037 0.014 0.006 0.004]
+reruns at finer steps {'B_MAIN': 0, 'B_NET32': 0, 'B_HALF': 0, 'B_S0': 0}
+fixed places, stretch [1.    0.989 0.936 0.796 0.587 0.343 0.142 0.14  0.143 0.138 0.122 0.098 0.073 0.05  0.032 0.019 0.01 ]
+  check form settled: cut 8 to 9, given                                met     4.88e-02 (line 0.05)
+  check form settled: cut 8 to 9, GR                                   met     1.17e-02 (line 0.05)
+  check form settled: cut 9 to 10, given                               met     1.66e-02 (line 0.05)
+  check form settled: cut 9 to 10, GR                                  met     9.48e-03 (line 0.05)
+  check form settled: 80 against 48 ages, given                        met     1.03e-02 (line 0.05)
+  check form settled: 80 against 48 ages, GR                           met     2.49e-03 (line 0.05)
+  check form settled: beyond linear against dead, given                met     6.97e-03 (line 0.05)
+  check form settled: beyond linear against dead, GR                   met     3.98e-03 (line 0.05)
+  check settings of every run as on the page (faults)                  met     0.00e+00 (line 0)
+  check half the step, pairs 0 to 7, largest entry                     met     6.58e-05 (line 0.01)
+  check known: no partners, linear motion                              met     1.00e-08 (line 1e-06)
+  check known: uniform wind, paths and fixed places                    met     3.80e-07 (line 1e-06)
+  check known: one pair, second order, three forms, 7 cases            met     5.90e-05 (line 0.0001)
+  check known: S = 0, nu = 0, dG/dt = -hG, 80 ages                     met     8.40e-05 (line 0.001)
+  check known: S t^3, three shells                                     met     2.00e-03 (line 0.01)
+  check known: reference case, 80 ages, both averages                  met     1.90e-05 (line 0.001)
+  check known: weak strength at this wave, both averages               met     1.00e-04 (line 0.01)
+  check reruns that never agree, B_MAIN                                met     0.00e+00 (line 0)
+  check reruns that never agree, B_NET32                               met     0.00e+00 (line 0)
+  check reruns that never agree, B_HALF                                met     0.00e+00 (line 0)
+  check reruns that never agree, B_S0                                  met     0.00e+00 (line 0)
+  check S = 0: form's own error (cut 5/4, ages 80/48)                  met     1.40e-04 (line 0.05)
+  two strongest pairs move the mean by (over the peak) [0.    0.    0.001 0.001 0.002 0.002 0.002 0.003 0.002 0.003 0.003 0.002 0.002 0.002 0.003 0.003 0.003]
+  halves apart [0.    0.001 0.003 0.008 0.015 0.022 0.028 0.032 0.035 0.043 0.048 0.044 0.043 0.045 0.045 0.042 0.037]
+  bar of that      [0.    0.001 0.008 0.017 0.024 0.03  0.033 0.037 0.042 0.046 0.052 0.056 0.065 0.07  0.076 0.078 0.089]
+  strongest 1% of pairs, share of the mean stretch [0.01  0.01  0.011 0.012 0.013 0.015 0.015 0.016 0.018 0.019 0.02  0.021 0.022 0.022 0.022 0.022 0.022]
+  check net check there (0 = yes)                                      met     0.00e+00 (line 0)
+  net error by age over the peak [0.    0.    0.    0.001 0.005 0.006 0.008 0.012 0.018 0.019 0.021 0.028 0.035 0.037 0.036 0.038 0.041]
+  ages that count [0.25  0.375 0.5   0.625 0.75  0.875 1.    1.125 1.25  1.375 1.5   1.625 1.75  1.875 2.   ]
+  check 1 tau0 of ages left (tau0 short)                               met     0.00e+00 (line 1e-09)
+  E: exact stretch [1.    0.977 0.872 0.709 0.552 0.423 0.338 0.296 0.277 0.259 0.232 0.203 0.207 0.222 0.238 0.255 0.271]
+  E: ends moved both ways by 0.090 = net 0.041 + form 0.049
+   given              stretch [1.    0.977 0.873 0.716 0.565 0.436 0.331 0.251 0.194 0.159 0.166 0.177 0.197 0.237 0.315 0.425 0.554] 
+      miss by age, over the peak [0.    0.    0.001 0.007 0.013 0.021 0.034 0.046 0.083 0.101 0.092 0.064 0.028 0.036 0.088 0.174 0.286] 
+      over the stretch then      [0.    0.    0.001 0.01  0.024 0.05  0.101 0.155 0.3   0.39  0.397 0.313 0.136 0.163 0.368 0.683 1.056]
+   GR                 stretch [1.    0.977 0.876 0.729 0.595 0.484 0.393 0.32  0.264 0.223 0.197 0.182 0.177 0.178 0.187 0.23  0.293] 
+      miss by age, over the peak [0.    0.    0.004 0.02  0.043 0.062 0.056 0.025 0.019 0.04  0.051 0.062 0.067 0.068 0.078 0.096 0.11 ] 
+      over the stretch then      [0.    0.    0.004 0.028 0.078 0.146 0.165 0.083 0.069 0.153 0.221 0.306 0.325 0.304 0.327 0.377 0.406]
+   linear motion      stretch [1.    0.996 0.987 0.967 0.931 0.877 0.803 0.711 0.605 0.492 0.38  0.278 0.191 0.123 0.073 0.04  0.02 ] 
+      miss by age, over the peak [0.    0.019 0.115 0.258 0.379 0.454 0.465 0.415 0.328 0.234 0.206 0.213 0.221 0.231 0.243 0.257 0.272] 
+      over the stretch then      [0.    0.02  0.132 0.364 0.687 1.074 1.378 1.403 1.184 0.9   0.885 1.049 1.067 1.039 1.021 1.01  1.004]
+   h from (5), given  stretch [1.    0.979 0.888 0.735 0.57  0.423 0.303 0.21  0.142 0.094 0.06  0.037 0.022 0.012 0.007 0.003 0.002] 
+      miss by age, over the peak [0.    0.002 0.022 0.062 0.105 0.14  0.161 0.172 0.182 0.193 0.203 0.212 0.22  0.23  0.243 0.257 0.272] 
+      over the stretch then      [0.    0.002 0.025 0.087 0.191 0.331 0.476 0.582 0.656 0.742 0.873 1.043 1.064 1.037 1.02  1.009 1.004]
+   1c's h             stretch [1.    0.973 0.841 0.643 0.462 0.321 0.219 0.147 0.097 0.063 0.039 0.024 0.014 0.008 0.005 0.002 0.001] 
+      miss by age, over the peak [0.    0.004 0.031 0.066 0.099 0.135 0.157 0.169 0.183 0.199 0.204 0.212 0.22  0.23  0.243 0.257 0.272] 
+      over the stretch then      [0.    0.004 0.035 0.094 0.18  0.32  0.465 0.573 0.661 0.768 0.88  1.043 1.063 1.036 1.019 1.009 1.004]
+   E to 2 tau0   given              lower end 0.257 upper end 0.306 | plain 0.286 two-half 0.285 | peak 1.000 / 1.000 | bar 0.024
+   E to 2 tau0   GR                 lower end 0.067 upper end 0.129 | plain 0.110 two-half 0.106 | peak 1.000 / 1.000 | bar 0.031
+   E to 2 tau0   linear motion      lower end 0.453 upper end 0.477 | plain 0.465 two-half 0.465 | peak 1.000 / 1.000 | bar 0.012
+   E to 2 tau0   h from (5), given  lower end 0.244 upper end 0.293 | plain 0.272 two-half 0.270 | peak 1.000 / 1.000 | bar 0.025
+   E to 2 tau0   1c's h             lower end 0.244 upper end 0.293 | plain 0.272 two-half 0.270 | peak 1.000 / 1.000 | bar 0.025
+   by the lines, ends moved too, E to 2 tau0: neither
+   E to 1.5 tau0 given              lower end 0.074 upper end 0.114 | plain 0.101 two-half 0.096 | peak 1.000 / 1.000 | bar 0.020
+   E to 1.5 tau0 GR                 lower end 0.020 upper end 0.087 | plain 0.067 two-half 0.057 | peak 1.000 / 1.000 | bar 0.033
+   E to 1.5 tau0 linear motion      lower end 0.453 upper end 0.477 | plain 0.465 two-half 0.465 | peak 1.000 / 1.000 | bar 0.012
+   E to 1.5 tau0 h from (5), given  lower end 0.189 upper end 0.236 | plain 0.220 two-half 0.216 | peak 1.000 / 1.000 | bar 0.024
+   E to 1.5 tau0 1c's h             lower end 0.183 upper end 0.236 | plain 0.220 two-half 0.215 | peak 1.000 / 1.000 | bar 0.026
+   by the lines, ends moved too, E to 1.5 tau0: at most .25
+  S = 0, upper ends: {'given': np.float64(0.211), 'GR': np.float64(0.082)}
+WORD: No decision. Reason: neither line is met
+The first setting, k = (1,0,1), ended with no decision. This is a second wave of the same flow, taken because the form settles there; lines .5 and .25 are our choice, made after a neighbouring case and the first setting's small cuts had been seen.
+OWN = 11.26
+exit 0
