@@ -1,0 +1,52 @@
+"""The printed form with nu = 0 and no main flow (then B = 0: only h and the exchange), its own partners C = G R, no cap, on any set of waves (cut net).
+R_k(t) from a possible Gaussian start. Heun steps, trapezoid memory. Second reading: h = h_fix (loss at fixed places) as a check that the result isn't h's."""
+import numpy as np, sys
+I=np.eye(3); pj=lambda k:I-np.outer(k,k)/(k@k)
+class Net:
+    def __init__(s,ws):
+        s.w=np.array(list(ws)+[-np.array(x) for x in ws],float); s.n=len(ws); W=s.w; N=len(W); s.P=np.array([pj(k) for k in W])
+        s.M=np.array([.5*(np.einsum('b,ac->abc',k,P)+np.einsum('c,ab->abc',k,P)) for k,P in zip(W,s.P)])
+        s.tr=[[(p,q) for p in range(N) for q in range(N) if np.allclose(W[p]+W[q],W[k],atol=1e-9)] for k in range(s.n)]
+        s.neg=[(i+s.n)%N for i in range(N)]
+    def full(s,x): return np.concatenate([x,x],0)                       # real averages: same for -k
+    def X(s,G,Rs,dt):                                                    # G (n,j,3,3), Rs (j,n,3,3)
+        j=G.shape[1]; out=np.zeros((s.n,3,3))
+        if j==1: return out
+        w=np.full(j,dt); w[0]=w[-1]=dt/2; G=s.full(G); R=s.full(Rs.transpose(1,0,2,3)); C=G@R
+        for k in range(s.n):
+            for p,q in s.tr[k]:
+                g=np.einsum('j,abc,jbx,jcy,dxy,jed->ae',w,s.M[k],C[p],C[q],s.M[k],G[k],optimize=True)*2
+                l=np.einsum('j,abc,jbx,xyd,jcy,jed->ae',w,s.M[k],G[p],s.M[p],C[q],C[k],optimize=True)*4
+                out[k]+=g-l
+        return out+out.transpose(0,2,1)
+    def h(s,G,Rs,dt):
+        n,j=G.shape[:2]; f=np.einsum('jqab,qjbc->jqac',np.concatenate([Rs,Rs],1),s.full(G).transpose(0,1,3,2)); out=np.zeros((n,j,3,3))
+        for k in range(n):
+            K=s.w[k]
+            for q in range(2*n):
+                m=K+s.w[q]; mm=m@m
+                if mm<1e-9 or not any(np.allclose(m,x,atol=1e-9) for x in s.w) and s.cut: continue
+                y=np.einsum('a,jab,b->j',K,f[:,q],K); c=np.zeros(j)
+                if j>1: c[:-1]=np.cumsum(((y[1:]+y[:-1])*dt/2)[::-1])[::-1]
+                a=s.P[k]@s.w[q]; out[k]+=2*c[:,None,None]*np.outer(a,a)/mm
+        return out
+    def run(s,R0,T,N,cut=True):
+        s.cut=cut; dt=T/N; P=s.P[:s.n]; R=np.array(R0,float); Rs=R[None]; G=P[:,None].copy(); X=s.X(G,Rs,dt); h=s.h(G,Rs,dt); H=[R]
+        for _ in range(N):
+            Gp=np.concatenate([G-dt*h@G,P[:,None]],1); Rp=R+dt*X; Rq=np.concatenate([Rs,Rp[None]]); hp=s.h(Gp,Rq,dt); Xp=s.X(Gp,Rq,dt)
+            G=np.concatenate([G-dt/2*(h@G+hp[:,:-1]@Gp[:,:-1]),P[:,None]],1); R=R+dt/2*(X+Xp); Rs=np.concatenate([Rs,R[None]]); X=s.X(G,Rs,dt); h=s.h(G,Rs,dt); H.append(R)
+        return np.array(H),G
+def low(s,H): return np.array([[np.linalg.eigvalsh(R[a]+99*(I-s.P[a]))[0] for a in range(s.n)] for R in H])
+if __name__=="__main__":
+    # 0. known: the committed trio, one-component start 1 (-.0430 of the total)
+    k=np.array([1.,0,0]);p=np.array([-.3,.9,.2]);ks=[k,p,-k-p]; rng=np.random.default_rng(1); st=[]
+    for sd in range(3): st.append([(lambda v: np.outer(v,v)*3/(v@v))(pj(w)@rng.normal(size=3)) for w in ks])
+    s=Net(ks); H,_=s.run(st[1],1.2,48); L=low(s,H); E=np.einsum('tkii->t',H); print('committed trio: lowest over total %.4f, drift %.0e'%(L.min()/E[0],abs(E/E[0]-1).max()),flush=True)
+    # 1. one-component wave k, partners q that no other energised wave completes: the gain is late
+    k=np.array([1.,0,0]); m=np.array([0,1.,0])
+    for name,qs in (('one pair',[(.3,.5,.4)]),('three pairs',[(.3,.5,.4),(.31,.62,.33),(.24,.47,.52)])):
+        qs=[np.array(q) for q in qs]; ws=[k]+qs+[k+q for q in qs]+[k-q for q in qs]; s=Net(ws)
+        v=[pj(q)@np.array([1.,.2,-.1]) for q in qs]; R0=[np.outer(m,m)]+[np.outer(x,x)/(x@x)*3/len(qs) for x in v]+[np.zeros((3,3))]*(2*len(qs))
+        for T,N in ((.1,20),(.2,20),(.2,40),(.4,40),(.8,80)):
+            H,G=s.run(R0,T,N); L=low(s,H)[:,0]; E=np.einsum('kii->',H[0]); R=H[-1][0]
+            print(name,'t',T,'steps',N,'lowest of k at t %.3e'%L[-1],' /t^4 %.4f'%(L[-1]/T**4),'| R_nn/t^4 %.4f, R_nm^2/R_mm/t^4 %.4f'%(R[2,2]/T**4,R[1,2]**2/R[1,1]/T**4),'| lowest so far over total %.1e'%(L.min()/E),flush=True)

@@ -1,0 +1,11 @@
+committed trio: lowest over total -0.0517, drift 2e-16
+one pair t 0.1 steps 20 lowest of k at t -4.345e-05  /t^4 -0.4345 | R_nn/t^4 0.2579, R_nm^2/R_mm/t^4 0.6925 | lowest so far over total -1.1e-05
+one pair t 0.2 steps 20 lowest of k at t -7.056e-04  /t^4 -0.4410 | R_nn/t^4 0.2529, R_nm^2/R_mm/t^4 0.6944 | lowest so far over total -1.8e-04
+one pair t 0.2 steps 40 lowest of k at t -7.088e-04  /t^4 -0.4430 | R_nn/t^4 0.2512, R_nm^2/R_mm/t^4 0.6947 | lowest so far over total -1.8e-04
+one pair t 0.4 steps 40 lowest of k at t -1.189e-02  /t^4 -0.4645 | R_nn/t^4 0.2320, R_nm^2/R_mm/t^4 0.7097 | lowest so far over total -3.0e-03
+one pair t 0.8 steps 80 lowest of k at t -1.165e-01  /t^4 -0.2845 | R_nn/t^4 0.1618, R_nm^2/R_mm/t^4 1.0654 | lowest so far over total -2.9e-02
+three pairs t 0.1 steps 20 lowest of k at t -6.347e-05  /t^4 -0.6347 | R_nn/t^4 0.1057, R_nm^2/R_mm/t^4 0.7405 | lowest so far over total -1.6e-05
+three pairs t 0.2 steps 20 lowest of k at t -1.037e-03  /t^4 -0.6479 | R_nn/t^4 0.1058, R_nm^2/R_mm/t^4 0.7546 | lowest so far over total -2.6e-04
+three pairs t 0.2 steps 40 lowest of k at t -1.039e-03  /t^4 -0.6495 | R_nn/t^4 0.1044, R_nm^2/R_mm/t^4 0.7548 | lowest so far over total -2.6e-04
+three pairs t 0.4 steps 40 lowest of k at t -1.810e-02  /t^4 -0.7069 | R_nn/t^4 0.1041, R_nm^2/R_mm/t^4 0.8347 | lowest so far over total -4.5e-03
+three pairs t 0.8 steps 80 lowest of k at t -2.378e-01  /t^4 -0.5807 | R_nn/t^4 0.0921, R_nm^2/R_mm/t^4 -9.3004 | lowest so far over total -5.9e-02

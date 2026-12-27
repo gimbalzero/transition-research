@@ -1,0 +1,6 @@
+committed trio start 0 lowest over total -0.0025
+committed trio start 1 lowest over total -0.0428
+committed trio start 2 lowest over total -0.0202
+partners 1 kap -1.744 h 1.588 R_nn/t^4 run 0.2851, hand: loss 0.0227 + gain 0.2569 | needed 0.7603 | fixed places (h=kap) would give 0.7638
+partners 2 kap -2.371 h 2.335 R_nn/t^4 run 0.2698, hand: loss 0.0071 + gain 0.2549 | needed 1.4056 | fixed places (h=kap) would give 1.1920
+partners 4 kap -1.672 h 1.552 R_nn/t^4 run 0.0801, hand: loss 0.0167 + gain 0.0600 | needed 0.6987 | fixed places (h=kap) would give 0.5258

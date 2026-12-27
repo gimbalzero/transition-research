@@ -1,0 +1,6 @@
+net 10 waves 10 steps 20 eps 0 lowest of k over total -0.0661 at t 0.95
+net 10 waves 10 steps 40 eps 0 lowest of k over total -0.0662 at t 0.95
+net 28 waves 28 steps 20 eps 0 lowest of k over total -0.0742 at t 1.00
+net 10 waves 10 steps 20 eps 0.01 lowest of k over total -0.0665 at t 0.95
+net 10 waves 10 steps 20 eps 0.03 lowest of k over total -0.0673 at t 0.95
+net 10 waves 10 steps 20 eps 0.1 lowest of k over total -0.0702 at t 0.95

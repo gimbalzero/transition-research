@@ -1,0 +1,23 @@
+import numpy as np; from short import *
+k=np.array([1.,0,0]);p=np.array([-.3,.9,.2]);ks=[k,p,-k-p]; rng=np.random.default_rng(1); st=[]
+for sd in range(3): st.append([(lambda v: np.outer(v,v)*3/(v@v))(pj(w)@rng.normal(size=3)) for w in ks])
+s=Net(ks)
+for i in range(3):
+    H,_=s.run(st[i],1.2,48,cut=False); L=low(s,H); print('committed trio start',i,'lowest over total %.4f'%(L.min()/np.einsum('kii->',H[0])))
+# t^4 coefficient against the hand formula  R_m*kap*(kap+h)/12 + gain - R_m kap^2/4
+m=np.array([0,1.,0]); rg=np.random.default_rng(2)
+for Q in (1,2,4):
+    qs=[np.array([.3,.55,.4])+.15*rg.normal(size=3)*(Q>1) for _ in range(Q)]; ws=[k]+qs+[k+q for q in qs]+[k-q for q in qs]; s=Net(ws)
+    v=[pj(q)@np.array([1.,.2,-.1]) for q in qs]; R0=[np.outer(m,m)]+[np.outer(x,x)/(x@x)*3/Q for x in v]+[np.zeros((3,3))]*(2*Q)
+    T,N=.05,16; H,G=s.run(R0,T,N); kap=-2*H[-1][0][1,2]/T**2; h=-2*G[0,0][2,1]/T**2; rnn=H[-1][0][2,2]/T**4
+    Rk=[H[-1][i]/T**2 for i in range(1+Q,1+3*Q)]                          # bent waves, R=t^2 F/2
+    sg=0
+    for i in range(1+Q,1+3*Q):
+        j=[a for a in range(2*s.n) if np.allclose(s.w[a]+s.w[i],k)][0]; sg+=2*2*np.einsum('abc,bx,cy,dxy->ad',s.M[0],Rk[i-1-Q],R0[j%s.n],s.M[0])[2,2]*2/12
+    print('partners',Q,'kap %.3f h %.3f'%(kap,h),'R_nn/t^4 run %.4f, hand: loss %.4f + gain %.4f'%(rnn,kap*(kap+h)/12,sg),'| needed %.4f'%(kap**2/4),'| fixed places (h=kap) would give %.4f'%(kap*kap/6+sg),flush=True)
+# two-time: exact flow, slow partner
+from truth import Box
+for K in (2,4):
+    B=Box(16,np.zeros((3,3)),0.,[K,0,0],.02,20); e=.02; q=np.array([0.,1,0]); a=np.array([[[e,0,0]],[[-e,0,0]]],complex)
+    p_,f,_=B.run([q],a,20); p_=p_[-1]@B.e; f=f[-1]@B.e; g=p_.mean(0); R=np.einsum('dij,dkj->ik',f,f.conj()).real/2
+    print('exact, wave',K,'slow partner 1: (1-G^2)/e^2',np.round((1-np.diag(g@g.conj().T).real)/e**2,3),'(1-R_k(t)/R_k(0))/e^2',np.round((1-np.diag(R))/e**2,3),flush=True)

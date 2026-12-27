@@ -1,0 +1,73 @@
+"""FEASIBILITY sketch. Exact answer to a nudge at k0 on GIVEN partners v = sum a_q(t) exp(i q(t).x), a_q moved linearly by a uniform gradient A.
+b: full linear response of the velocity; d: shift of the paths by the nudge; th = k(t).(path shift by v). Moving waves, spectral, viscosity by integrating factor, RK4.
+Read: P_k < exp(-i k0.y + i th) (b + d.grad v) >, i.e. along the nudged path, labelled at birth. Second reading: b at fixed (mean-moving) places."""
+import numpy as np, scipy.fft as sf
+from scipy.linalg import expm
+I=np.eye(3)
+def pjn(k): return I-np.einsum('...i,...j->...ij',k,k)/np.maximum((k*k).sum(-1),1e-30)[...,None,None]
+class Box:
+    def __init__(s,N,A,nu,k0,dt,nst,nu_s=0.):
+        s.N=N; s.A=A; s.nu=nu; s.dt=dt; s.nst=nst
+        f=np.fft.fftfreq(N,1/N); s.n=np.stack(np.meshgrid(f,f,f,indexing='ij'),-1); s.keep=(np.abs(s.n).max(-1)<N/3)
+        s.k0=np.array(k0,float); s.F=[expm(A*dt/2*j) for j in range(2*nst+1)]; s.K=[]; s.L=[]
+        for F in s.F:
+            K=s.n@np.linalg.inv(F); s.K.append(K); k2=np.maximum((K*K).sum(-1),1e-30); s.L.append(k2)
+        s.vis=[np.exp(-nu*(s.L[j]+s.L[j+1])/2*dt/2) for j in range(2*nst)]
+        x=2*np.pi*np.arange(N)/N; X=np.stack(np.meshgrid(x,x,x,indexing='ij'),-1); s.X=X
+        s.e=np.linalg.svd(s.k0[None])[2][1:]                 # two transverse directions
+    def inv(s,a): return sf.ifftn(a,axes=(-3,-2,-1))*s.N**3
+    def fwd(s,a): return sf.fftn(a,axes=(-3,-2,-1))/s.N**3
+    def lin(s,b,j):                                            # b (...,3,N,N,N): -A b + 2 k (k.A b)/k2
+        K,k2=s.K[j],s.L[j]; Ab=np.einsum('ij,...jxyz->...ixyz',s.A,b); kA=np.einsum('xyzi,...ixyz->...xyz',K,Ab)
+        return -Ab+2*np.einsum('xyzi,...xyz->...ixyz',K,kA/k2)
+    def partners(s,qs,amp):                                    # amp (nd,nq,3) -> list of v fields at half steps, (nd,3,N,N,N) spectral
+        nd=len(amp); out=[]; idx=[tuple(np.array(q,int)%s.N) for q in qs]; idm=[tuple((-np.array(q,int))%s.N) for q in qs]
+        Y=np.array([I]*len(qs)); q0=np.array(qs,float); h=s.dt/2; sub=4
+        def rate(Y,t):
+            q=q0@expm(-s.A*t); q2=(q*q).sum(-1); return -s.A@Y+2*np.einsum('qi,qj->qij',q,np.einsum('qj,qjk->qk',q@s.A,Y))/q2[:,None,None]-s.nu*q2[:,None,None]*Y
+        for j in range(2*s.nst+1):
+            v=np.zeros((nd,3)+(s.N,)*3,complex); a=np.einsum('qij,dqj->dqi',Y,amp)
+            for i in range(len(qs)): v[(slice(None),slice(None))+idx[i]]=a[:,i]; v[(slice(None),slice(None))+idm[i]]=a[:,i].conj()
+            out.append(v)
+            for r in range(sub):
+                t=(j+r/sub)*h; g=h/sub; k1=rate(Y,t); k2=rate(Y+g/2*k1,t+g/2); k3=rate(Y+g/2*k2,t+g/2); k4=rate(Y+g*k3,t+g); Y=Y+g/6*(k1+2*k2+2*k3+k4)
+        return out
+    def run(s,qs,amp,every,g=None):
+        nd=len(amp); N=s.N; V=s.partners(qs,amp)
+        if g is not None: V=[v*x for v,x in zip(V,g)]
+        sh=(N,)*3; c=2
+        b=np.zeros((nd,c,3)+sh,complex); i0=tuple(np.array(s.k0,int)%N)
+        for a in range(c): b[(slice(None),a,slice(None))+i0]=s.e[a]
+        d=np.zeros_like(b); th=np.zeros((nd,)+sh,complex); res=[]
+        def rhs(b,d,th,j):
+            K,k2,v=s.K[j],s.L[j],V[j]; kt=s.k0@np.linalg.inv(s.F[j]); vr=s.inv(v).real
+            br=s.inv(b); dr=s.inv(d); tr=s.inv(th).real; w=vr[:,None]
+            fl=s.fwd(vr*tr[:,None]); dth=np.einsum('i,dixyz->dxyz',kt,v)-1j*np.einsum('xyzi,dixyz->dxyz',K,fl)
+            nl=np.zeros_like(b); nd_=np.zeros_like(b); Kc=np.moveaxis(K,-1,0)
+            for i in range(3):
+                for jj in range(i,3):
+                    T=s.fwd(w[:,:,i]*br[:,:,jj]+w[:,:,jj]*br[:,:,i]) if i!=jj else s.fwd(2*w[:,:,i]*br[:,:,i])
+                    nl[:,:,i]-=1j*Kc[jj]*T
+                    if i!=jj:
+                        nl[:,:,jj]-=1j*Kc[i]*T
+                        W=s.fwd(w[:,:,jj]*dr[:,:,i]-w[:,:,i]*dr[:,:,jj]); nd_[:,:,i]-=1j*Kc[jj]*W; nd_[:,:,jj]+=1j*Kc[i]*W
+            nl-=Kc*(np.einsum('ixyz,dcixyz->dcxyz',Kc,nl)/k2)[:,:,None]
+            Ad=np.einsum('ij,dcjxyz->dcixyz',s.A,d)
+            return (s.lin(b,j)+nl)*s.keep,(Ad+nd_+b)*s.keep,dth*s.keep
+        def read(j):
+            K,v=s.K[j],V[j]; Kc=np.moveaxis(K,-1,0); kt=s.k0@np.linalg.inv(s.F[j]); P=pjn(kt)
+            ph=np.exp(-1j*(s.X@s.k0)+1j*s.inv(th).real); gv=s.inv(1j*Kc[None,:,None]*v[:,None]).real   # (nd,j,i)
+            W=s.inv(b)+np.einsum('dcjxyz,djixyz->dcixyz',s.inv(d),gv)
+            path=np.einsum('dcixyz,dxyz->dci',W,ph)/N**3; fix=b[(slice(None),slice(None),slice(None))+i0]
+            en=(np.abs(b)**2).sum((2)); tail=en[...,(np.abs(s.n).max(-1)>=N/3-1.01)&s.keep].sum(-1)/en.sum((-1,-2,-3))
+            return np.einsum('ij,dcj->dic',P,path),np.einsum('ij,dcj->dic',P,fix),tail.mean(1)
+        res.append(read(0)); h=s.dt
+        for n in range(s.nst):
+            j=2*n; E1=s.vis[j]; E2=s.vis[j+1]; E=E1*E2
+            a1,c1,t1=rhs(b,d,th,j)
+            a2,c2,t2=rhs(E1*(b+h/2*a1),d+h/2*c1,th+h/2*t1,j+1)
+            a3,c3,t3=rhs(E1*b+h/2*a2,d+h/2*c2,th+h/2*t2,j+1)
+            a4,c4,t4=rhs(E*b+h*E2*a3,d+h*c3,th+h*t3,j+2)
+            b=E*b+h/6*(E*a1+2*E2*(a2+a3)+a4); d=d+h/6*(c1+2*c2+2*c3+c4); th=th+h/6*(t1+2*t2+2*t3+t4)
+            if (n+1)%every==0: res.append(read(j+2))
+        return [np.array(x) for x in zip(*res)]              # (ages,draws,3,2),(same),(ages,draws)

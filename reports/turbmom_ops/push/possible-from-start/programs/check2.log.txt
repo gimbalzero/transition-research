@@ -1,0 +1,4 @@
+dR_k/(e t)^2: exact mm -1.0691 nm 0.3983 nn 1.6e-05 | form mm -1.0520 nm 0.3918 nn 1.5e-05
+answer to m /(e t)^2, on paths: exact m -0.2446 n -0.4892 | form -0.2430 -0.4860
+exact, wave 2 slow partner 1: (1-G^2)/e^2 [0.512 0.   ] (1-R_k(t)/R_k(0))/e^2 [0.768 1.28 ]
+exact, wave 4 slow partner 1: (1-G^2)/e^2 [0.602 0.   ] (1-R_k(t)/R_k(0))/e^2 [4.515 5.116]

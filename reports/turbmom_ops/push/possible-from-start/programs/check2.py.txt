@@ -1,0 +1,12 @@
+"""(a) the t^2 change of R_k and the t^2 answer in short.py against the exact equations; (b) the two-time demand with Eulerian R_k(t) isn't exact: a slow partner."""
+import numpy as np; from short import *; from truth import Box
+Z=np.zeros((3,3))
+k=np.array([1.,0,0]); q=np.array([1.,1,2]); m=np.array([0,1.,0]); a=pj(q)@np.array([1.,.2,-.1]); a/=np.linalg.norm(a); e=.05; T=.2
+B=Box(16,Z,0.,k,T/20,20); c=B.e@m
+p,f,_=B.run([q],np.array([[e*a],[-e*a]],complex),20); u=f[-1]@c; Rx=np.einsum('di,dj->ij',u,u.conj()).real/2; Gx=(p[-1]@c).mean(0).real
+s=Net([k,q,k+q,k-q]); H,G=s.run([np.outer(m,m),e*e*np.outer(a,a),Z,Z],T,20)
+print('dR_k/(e t)^2: exact mm %.4f nm %.4f nn %.1e | form mm %.4f nm %.4f nn %.1e'%tuple(x/(e*T)**2 for x in (Rx[1,1]-1,Rx[1,2],Rx[2,2],H[-1][0][1,1]-1,H[-1][0][1,2],H[-1][0][2,2])))
+print('answer to m /(e t)^2, on paths: exact m %.4f n %.4f | form %.4f %.4f'%tuple(x/(e*T)**2 for x in (Gx[1]-1,Gx[2],G[0,0][1,1]-1,G[0,0][2,1])))
+for K in (2,4):
+    B=Box(16,Z,0.,[K,0,0],.02,20); e=.02; p_,f,_=B.run([np.array([0.,1,0])],np.array([[[e,0,0]],[[-e,0,0]]],complex),20); p_=B.e@p_[-1]; f=B.e@f[-1]; g=p_.mean(0); R=np.einsum('dij,dkj->ik',f,f.conj()).real/2
+    print('exact, wave',K,'slow partner 1: (1-G^2)/e^2',np.round((1-np.diag(g@g.conj().T).real)/e**2,3),'(1-R_k(t)/R_k(0))/e^2',np.round((1-np.diag(R))/e**2,3),flush=True)
