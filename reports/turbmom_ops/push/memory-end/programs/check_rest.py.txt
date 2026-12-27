@@ -1,0 +1,63 @@
+"""(1) half grid and mirror against full grid; (2) against Kunhild's tiny.solve (shares, linear answers); (3) exchange against Gaussian draws; (4) cap against a second minimiser."""
+import numpy as np, age, tiny
+from scipy.linalg import expm
+ct=np.conj;H=age.H
+# 1: same net, full grid, no mirror
+for g in (True,False):
+    a=age.made('N1',guests=g);R=age.state(a,'II');o=age.march(a,R,1.5,12)
+    ix,un=age.NETS['N1'];b=age.Net(ix,un,3,32,.02,lambda y:3*(1-y*y)*(1+.3*y*y)-1.5,g,half=False)
+    S=np.diag([1.]*3+[-1.]*3);Rb={k:(R[k] if k in R else S@R[(k[0],-k[1])]@S) for k in b.nud};p=age.march(b,Rb,1.5,12)
+    ya=o['Y'][-1].sum(0);yb=p['Y'][-1].sum(0)
+    print('guests',g,'half against full grid',max(np.linalg.norm(ya[a.nud.index(k)]-yb[b.nud.index(k)]) for k in a.nud)/np.linalg.norm(yb),'mirror',np.linalg.norm(S@yb[b.nud.index((1,1))]@S-yb[b.nud.index((1,-1))])/np.linalg.norm(yb),'energy sum',o['esum'],p['esum'],'gap',o['log']['gap'],'capped',o['log']['capped'],flush=True)
+# 2
+J=12;dt=.1;kn=tiny.net33(3,24,.02,3.,dt,J,.5,1.);mi=age.Net([(0,1),(1,0),(1,1),(1,-1)],(.5,1.),3,24,.02,lambda y:3*(1-y*y)*(1+.3*y*y),False,half=False)
+rng=np.random.default_rng(1);R={}
+for k in mi.nud:x=(rng.normal(size=(6,6))+1j*rng.normal(size=(6,6)))*np.exp(-.3*np.tile(np.arange(3),2))[:,None];R[k]=x@H(x)*.05
+w,_=age.march(mi,R,J*dt,J,'full',cap=False,lin2=True)
+Q={k:np.einsum('ayi,y,ayj->ij',ct(kn.f[k]),kn.w,mi.f[k]) for k in mi.nud}            # his basis from mine
+cg={}
+for k in mi.nud:
+    n=6;C=np.zeros((13*n,13*n),complex);RR=Q[k]@R[k]@H(Q[k])
+    for a in range(13):
+        for b in range(a+1):c=expm(kn.L[k]*dt*(a-b))@RR;C[a*n:a*n+n,b*n:b*n+n]=c;C[b*n:b*n+n,a*n:a*n+n]=H(c)
+    cg[k]=C
+nl=tiny.solve(kn,{k:np.eye(6) for k in kn.half},'full',Gext=cg)
+NL0=None
+# rate from my march: second-order part by differences isn't needed, ask for the operator
+import types
+src=open('age.py').read().replace("    if lin2:return W2,G\n","    if lin2:return {k:Hl[k]@G[k][J]+re[k] for k in nud},G\n");m2=types.ModuleType('m2');exec(src,m2.__dict__)
+r,_=m2.march(mi,R,J*dt,J,'full',cap=False,lin2=True)
+print('against tiny.py, shares, rate at last age',[round(np.linalg.norm(Q[k]@r[k]@H(Q[k])-nl[k][0])/np.linalg.norm(nl[k][0]),12) for k in mi.nud],flush=True)
+# 3: d/dt <N u^H> for a Gaussian start = Y rate at age 0
+a=age.Net([(0,1),(0,2),(1,0),(1,1),(1,-1)],(.5,1.),3,24,.02,lambda y:0*y,False,half=False);R0=age.state(age.made('N1'),'II')
+S=np.diag([1.]*3+[-1.]*3);R={k:(R0[k] if k in R0 else S@R0[(k[0],-k[1])]@S) for k in a.nud}
+y0=age.march(a,R,.1,1,'off',cap=False)['y'][0].sum(0)
+nd=20000;acc=[]
+def Nf(u,v,k):
+    o=0
+    for p in a.ids:
+        q=(k[0]-p[0],k[1]-p[1])
+        if q in a.all and (k,p,q) in X:o=o-.5*np.einsum('abc,sb,sc->sa',X[(k,p,q)],u[p],v[q],optimize=True)
+    return o
+X={}
+for k in a.ids:
+    for p in a.ids:
+        q=(k[0]-p[0],k[1]-p[1])
+        if q in a.ids:X[(k,p,q)]=a.pr(k,a.pair(p,q))
+for b in range(12):
+    u={}
+    for k in a.nud:
+        A=np.linalg.cholesky(R[k]);u[k]=(rng.normal(size=(nd,6))+1j*rng.normal(size=(nd,6)))/2**.5@A.T;u[age.neg(k)]=ct(u[k])
+    N1={k:Nf(u,u,k) for k in a.ids}
+    acc.append([np.einsum('sa,sb->ab',2*Nf(u,N1,k),ct(u[k]))/nd+np.einsum('sa,sb->ab',N1[k],ct(N1[k]))/nd for k in a.nud])
+acc=np.array(acc);m=acc.mean(0);se=np.sqrt((abs(acc-m)**2).sum((1,2,3)).mean()/11)
+print('exchange at age 0 against draws: miss',np.linalg.norm(m-y0)/np.linalg.norm(y0),' sampling error',se/np.linalg.norm(y0),flush=True)
+# 4: cap, dual minimised over M by projected descent of tr E M + tr R M^-1 with scipy
+from scipy.optimize import minimize
+for s in range(3):
+    x=rng.normal(size=(4,4));R=x@x.T+.05*np.eye(4);A=np.linalg.cholesky(R);B=1.7*rng.normal(size=(4,4))@A
+    b,K,g,c=age.capK(B,A,None,1e-10);E=B@B.T
+    def F(v):                                         # M=(1+v v^T)^-1
+        L=v.reshape(4,4);P=np.eye(4)+L@L.T;return np.trace(E@np.linalg.inv(P))+np.trace(R@P)
+    best=min((minimize(F,rng.normal(size=16),method='BFGS',options=dict(maxiter=5000,gtol=1e-9)) for _ in range(4)),key=lambda r:r.fun);L=best.x.reshape(4,4);M=np.linalg.inv(np.eye(4)+L@L.T)
+    print('cap against dual: primal',np.linalg.norm(b-B)**2,'dual',np.trace(E)+np.trace(R)-best.fun,'answer differs',np.linalg.norm(M@B-b)/np.linalg.norm(b))

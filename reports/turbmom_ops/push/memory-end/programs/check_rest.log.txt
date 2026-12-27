@@ -1,0 +1,7 @@
+guests True half against full grid 4.197714563320801e-15 mirror 3.8203959729403667e-16 energy sum 9.60630329925703e-16 8.760050592929808e-16 gap 1.4623664618206799e-07 capped 4
+guests False half against full grid 2.776121043015175e-15 mirror 1.3958610144162299e-15 energy sum 9.238779822108674e-16 7.817993236211769e-16 gap 1.977669037232915e-07 capped 16
+against tiny.py, shares, rate at last age [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+exchange at age 0 against draws: miss 0.007843274718003215  sampling error 0.008415807815961069
+cap against dual: primal 124.56949362532582 dual 124.56949362532572 answer differs 4.437035739873629e-08
+cap against dual: primal 202.8264330755727 dual 202.82643307557262 answer differs 3.284471677314704e-08
+cap against dual: primal 156.0520490559108 dual 156.0520490559107 answer differs 3.918468374853795e-08

@@ -1,0 +1,2 @@
+d N2 III, same last age 61, J 488 c1 6.559e-03 c2 4.5133e-05 T_p e 9.844687058011908e-06
+d N2 III, same last age 61, J 976 c1 6.560e-03 c2 4.5137e-05 T_p e 9.84468705801215e-06

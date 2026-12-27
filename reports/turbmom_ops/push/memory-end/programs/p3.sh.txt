@@ -1,0 +1,6 @@
+while kill -0 21536 2>/dev/null; do sleep 2; done
+$PY run.py N1 guests II 96 a-h,a-S,a-Z,a-D,a-F,a-ZF,a-DS,c1-h,c1-S,c1-Z,c1-D,c1-F,c1-ZF,c1-DS,g > n1_drop_96.log 2>&1
+$PY run.py N1 guests I,II,III 96 a,b 4 40 > n1_4modes_96.log 2>&1
+$PY run.py N1 guests II 96 a 3 48 > n1_M48.log 2>&1
+$PY late.py N1 II a > late_N1_II.log 2>&1
+$PY late.py N1 III a > late_N1_III.log 2>&1

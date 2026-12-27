@@ -1,0 +1,5 @@
+$PY run.py N1 guests I,III 96 a,c1 > n1_I_III_96.log 2>&1
+$PY run.py N1 guests I,II,III 192 a,b,c1,c2,d,f1,f2 > n1_192.log 2>&1
+$PY run.py N1 guests I,II,III 96 f2 > n1_f2_96.log 2>&1
+$PY run.py N1 shares I,II,III 96 a,b,c1,c2,f2 > n1_sh_96.log 2>&1
+$PY run.py N1 shares I,II,III 192 a,b,c1,c2 > n1_sh_192.log 2>&1

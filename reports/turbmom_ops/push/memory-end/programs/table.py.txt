@@ -1,0 +1,27 @@
+"""Applies the lines to the logs."""
+import re,collections
+D={}
+for f in ('n1_cheap_96','n1_II_96','n1_I_III_96','n1_192','n1_f2_96','n1_sh_96','n1_sh_192','n2_96','n2_192','n2_sh_96','n2_sh_192'):
+    for l in open(f+'.log'):
+        m=re.match(r'(N\d) (\w+) (\w+) J=(\d+) T=\S+ N=3 form (\S+): s \d+  T_p (\S+)  e at T/8..T (\S+) (\S+) (\S+) (\S+)(  BROKEN)?',l)
+        if m:
+            key=(m[5],m[2],m[1],m[3]);h='h' if '192' in f else 'b';D.setdefault(key,{})[h]=dict(tp=float(m[6]),e6=float(m[9]),e12=float(m[10]),br=bool(m[11]));cur=D[key][h]
+        elif l.startswith('    all'):
+            cur['c']=[float(x) for x in re.findall(r'c[012] ([\d.]+)',l)]
+for w in ('guests','shares'):
+    for fo in ('a','b','c1','c2','d','f1','f2'):
+        for n in ('N1','N2'):
+            o=[]
+            for s in ('I','II','III'):
+                d=D.get((fo,w,n,s))
+                if not d or len(d)<2:
+                    if d:o.append(s+' one step'+(' broken' if d['b']['br'] else ' c2 %.4f'%d['b']['c'][2]))
+                    continue
+                b,h=d['b'],d['h']
+                if b['br'] and h['br']:o.append(s+" DOESN'T END (blow-up)");continue
+                if b['br']!=h['br']:o.append(s+' undecided (blow-up at one step)');continue
+                dying=lambda x:x['e12']<x['e6']/2 and 12<8*x['tp'];cb,ch=b['c'],h['c'];small=max(ch[1:]+cb[1:])<=.005
+                settle=ch[2]<=.05 and cb[2]<=.05 and (small or (ch[2]<=ch[1]/2 and cb[2]<=cb[1]/2 and abs(ch[2]-cb[2])<=ch[2]/3+5e-5))
+                bad=cb[2]>.05 and ch[2]>.05 and (fo=='f1' or not(dying(b) or dying(h)))
+                o.append(f"{s} {cb[2]:.4f}/{ch[2]:.4f} ({cb[1]:.4f}/{ch[1]:.4f}) "+('SETTLES' if settle else "DOESN'T END" if bad else 'undecided'))
+            if o:print(w,fo,n,' | '.join(o))

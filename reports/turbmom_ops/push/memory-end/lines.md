@@ -1,0 +1,23 @@
+# Lines for test 1: does the memory end between walls? (Isentraud, examiner, mode LINE; written before any program was run)
+**Known beforehand:** judge's `steady.py` (one partner, linear answers, no cap: a part at k_x = 0 stays); spread grows as age⁴, then age³. So I expect the forms without cap to fail. For the capped forms I don't know the outcome.
+
+**Object.** R_k and U given and held. G depends on age a only, C(a) = G(a) R. One march in age gives every last age at once. Y(T) = int_0^T [G G G sigma(R)] da for all waves, eq. (3). Full answers inside. Walls at ±1, no slip, U = 3 (1-y²)(1+.3y²), nu = .02, trace of R over all waves 6 (each velocity component about 1). Wall-normal modes (1-y²)² P_n, across (1-y²) P_n, 3 + 3 per wave; 4 + 4 once as a check. Height points 32, once 48.
+**Nets** (a,b) x (unit x, unit z), both signs: **N1** (0,1),(0,2),(1,0),(1,±1), units (.5, 1.0). **N2** the same and (1,±2), units (.6, 1.2). Both hold trios with all k_x = 0.
+**Open trios.** Main way, *guests*: every wave k meets every pair (q,-q); a bent swirl k±q outside the net, the plane average (0,0) included, is a guest: linear answer, no cap, never a partner. Then the judged kernel is used as it stands and no single trio needs a share. Second way, *shares* (Kunhild's, unconfirmed): only waves of the net. The exchange always uses net trios only. A verdict that changes between the two ways is NO DECISION.
+**States R** (possible, no slip, by formula; L' = viscous operator, largest size l): **I** k² exp(-k²/2) exp(.05 L'). **II** state I with waves k_x = 0 three times as strong, then sheared by U for .8: S R S^H, so <uv> has the producing sign. **III** exp(6.9 L'/l), wall-normal kind x .2 in amplitude: nearly empty motions.
+**Ages.** T = 12, read at 1.5, 3, 6, 12 (three doublings), 96 steps, half step 192. *Lifetime* T_p = first age at which partners' survivors e(a) = tr(G R G^H)/tr R, all waves, are below 1/e². Printed with each form.
+
+**Forms:** (a) full + cap; (b) linear + h + cap; (c1) a without cap; (c2) b without cap; (d) memory off (linear motion, no cap) to 8 of its own viscous lifetimes: **must pass**. **Must fail:** (f1) all three memories frozen at 1; (f2) form a without cap, partners' averages frozen at R, nu/100. If d fails or f1 or f2 passes, the test is void.
+
+**The line** (judge's, taken over). Change c1 = |Y(6)-Y(3)|/|Y(12)|, c2 = |Y(12)-Y(6)|/|Y(12)|, size summed over all waves and heights (energy norm).
+- **Settles:** c2 <= .05 and c2 <= c1/2, and half the step moves c2 by less than c2/3. *Added now:* if c1 and c2 are both <= .005, the two ratio tests are dropped (they would compare rounding).
+- **Doesn't end:** c2 > .05 at both steps, and either 12 >= 8 T_p or the survivors aren't dying: e(12) >= e(6)/2. A blow-up (size > 1e6 before age 12) at both steps counts here.
+- **Anything else decides nothing** (step not good enough; tail between; ages too short in lifetimes).
+- *Would it kill a working model?* A model with exponential memory (EDQNM, test-field) gives c2 = e^-4 or less at 8 lifetimes: settles. A tail a^-1.5 converges but has c2/c1 = .71: the judge's line wouldn't pass it. So that isn't counted as "doesn't end" unless c2 > .05; it decides nothing.
+- *Printed apart, with the same numbers, no veto by themselves but named in the report:* Y from trios with all k_x = 0, with one k_x = 0 wave, with none; the largest change inside the last doubling.
+
+**Per form:** PASS = settles in all 6 cells (2 nets x 3 states). STOPPED for these made-up states = the same state doesn't end on both nets. Else NO DECISION. This hits the form (second-order rate used at all ages, or the cap as the only end), never the core.
+
+**What ends it.** Budget of e(a): viscosity; mean shear; partners' terms; cap. The end is "made by" one of viscosity, partners' forgetting, cap if it takes over half of the sum of the losses until e = 1/e², "shared" if none does. Also: form with against without cap; late operator size in the R-measure, |R^-1/2 G R^1/2| (1 = the cap holds an answer up; a cap only bounds if it stays at 1 and e doesn't fall). Which term keeps it going: form without S, Z, D, F, h one at a time, on N1, state II, base step.
+**Printed:** largest k_x eta_x (root mean square over heights) at the last age and at T_p. Cap certified by a duality gap <= 1e-6 of tr R.
+**Checks before any reading:** my program against real particles moved in U + eps u (own second program, one partner pair): miss of the second-order part <= 2% and falling with the step; exchange against Gaussian draws, within 3 sampling errors; exchange energy sum <= 1e-10. If one fails, stop.

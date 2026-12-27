@@ -1,0 +1,5 @@
+N1 guests II J=96 T=12 N=3 form a: s 35  T_p 5.88  e at T/8..T 0.284 3.77e-01 1.26e-01 1.47e-01
+    budget to T_p (visc, shear, partners, cap) [-0.84  0.43  0.13 -0.59]  shares of loss [ 0.59 -0.   -0.    0.41]  capped 138 gap 2e-07 energy sum 2e-15  K at T/8..T [1. 1. 1. 1.]  k_x eta_x at T_p, end 4.74 11.59
+    all       |Y(T)| 4.114e-01  c0 0.2179 c1 0.0654 c2 0.0164  c2/c1 0.25  sup 0.0164
+    3 k_x=0   |Y(T)| 2.727e-01  c0 0.1648 c1 0.0688 c2 0.0233  c2/c1 0.34  sup 0.0233
+    1 k_x=0   |Y(T)| 2.484e-01  c0 0.3121 c1 0.0715 c2 0.0117  c2/c1 0.16  sup 0.0137

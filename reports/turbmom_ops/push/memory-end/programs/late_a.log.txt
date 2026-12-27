@@ -1,0 +1,35 @@
+N1 II a 24 192 32 .02 broken at 0.0 last 24.0 s 75
+   age   3 survivors 3.77e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.2179
+   age   6 survivors 1.26e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0654
+   age   9 survivors 1.57e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0287
+   age  12 survivors 1.47e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0164
+   age  15 survivors 2.29e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0236
+   age  18 survivors 2.11e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0477
+   age  21 survivors 3.58e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0656
+   age  24 survivors 3.98e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.1687
+N1 II a 24 192 56 .02 broken at 0.0 last 24.0 s 149
+   age   3 survivors 3.77e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.2179
+   age   6 survivors 1.26e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0654
+   age   9 survivors 1.57e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0287
+   age  12 survivors 1.47e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0164
+   age  15 survivors 2.29e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0236
+   age  18 survivors 2.11e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0477
+   age  21 survivors 3.58e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0633
+   age  24 survivors 3.98e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.1590
+N1 II a 24 384 32 .02 broken at 0.0 last 24.0 s 373
+   age   3 survivors 3.78e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.2151
+   age   6 survivors 1.34e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0670
+   age   9 survivors 1.63e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0302
+   age  12 survivors 1.36e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0176
+   age  15 survivors 2.27e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0228
+   age  18 survivors 2.31e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0488
+   age  21 survivors 3.29e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0988
+   age  24 survivors 4.42e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.1623
+N2 II a 24 192 32 .02 broken at 22.875 last 22.75 s 157
+   age   3 survivors 2.85e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.1852
+   age   6 survivors 6.99e-02 K 0.86  |Y(T)-Y(T/2)|/|Y(12)| 0.0287
+   age   9 survivors 1.69e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0113
+   age  12 survivors 2.82e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0212
+   age  15 survivors 2.14e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0775
+   age  18 survivors 2.96e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0675
+   age  21 survivors 3.34e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0774

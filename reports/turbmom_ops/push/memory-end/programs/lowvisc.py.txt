@@ -1,0 +1,8 @@
+"""Outside the lines: forms b and c2 with the viscosity of the marching divided by 100 (states R the same)."""
+import sys;sys.argv=["run.py","x","x","x","96","x"]
+import run,age
+for nn in ('N1','N2'):
+    for st in ('I','II','III'):
+        for fo in ('b','c2'):
+            n=age.made(nn,nu=.0002);R=age.state(age.made(nn),st);n.kxm=1
+            fm,cap=run.F[fo];o=age.march(n,R,12.,192,fm,cap);run.report(f"LOWVISC {nn} guests {st} J=192 form {fo}",o,n)

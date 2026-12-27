@@ -1,0 +1,6 @@
+lines.md finished Sun Dec 27 19:22:14 UTC 2026 sha256 e41c5e731ece92e21cdb616b82188eb3e9793fc3ffa9f9e49b0a8749d89e5c40
+checks passed (check_paths, check_rest), first reading starts Sun Dec 27 19:24:56 UTC 2026
+first readings seen Sun Dec 27 19:35:30 UTC 2026; further steps, second way, dropped terms, longer ages follow; lines unchanged
+coordinator's word on single-trio share came in Sun Dec 27 19:49:06 UTC 2026; lines unchanged
+lined cells complete Sun Dec 27 20:00:11 UTC 2026; outside the lines from here: age 48, b with small viscosity
+report written Sun Dec 27 20:23:38 UTC 2026; lines.md unchanged: e41c5e731ece92e2

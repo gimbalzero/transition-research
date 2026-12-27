@@ -1,0 +1,11 @@
+LATE N1 guests II J=384 T=48 form a: s 160  T_p 5.88  e at T/8..T 0.126 1.47e-01 3.98e-01 4.65e-01  BROKEN at age 31.62
+    budget to T_p (visc, shear, partners, cap) [-0.84  0.43  0.13 -0.59]  shares of loss [ 0.59 -0.   -0.    0.41]  capped 679 gap 2e-07 energy sum 2e-15  K at T/8..T [1. 1. 1. 1.]  k_x eta_x at T_p, end 4.74 41.30
+  age, survivors e, largest R-size K, |rate y|/|Y(48)|, change of Y in the last doubling
+    1.5 0.284 1.00 0.1617 0.0394
+    3.0 0.377 1.00 0.1400 0.1938
+    6.0 0.126 1.00 0.0138 0.0582
+   12.0 0.147 1.00 0.0060 0.0146
+   18.0 0.211 1.00 0.0086 0.0424
+   24.0 0.398 1.00 0.0821 0.1500
+   30.0 0.456 1.00 0.1244 0.3086
+  budget 24 to 48 (visc, shear, partners, cap) [-2.65330953e+08  2.65330953e+08  1.04141043e+10 -1.04141043e+10]

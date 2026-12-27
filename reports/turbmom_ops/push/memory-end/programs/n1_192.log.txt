@@ -1,0 +1,93 @@
+N1 guests I J=192 T=12 N=3 form a: s 104  T_p 1.44  e at T/8..T 0.130 8.56e-02 2.46e-02 3.46e-02
+    budget to T_p (visc, shear, partners, cap) [-0.28  0.04 -0.62 -0.  ]  shares of loss [ 0.31 -0.    0.69  0.  ]  capped 21 gap 2e-07 energy sum 8e-16  K at T/8..T [0.68 0.6  0.64 1.  ]  k_x eta_x at T_p, end 0.89 11.69
+    all       |Y(T)| 1.778e-01  c0 0.0593 c1 0.0113 c2 0.0038  c2/c1 0.33  sup 0.0038
+    3 k_x=0   |Y(T)| 3.078e-02  c0 0.0905 c1 0.0267 c2 0.0044  c2/c1 0.17  sup 0.0044
+    1 k_x=0   |Y(T)| 1.704e-01  c0 0.0566 c1 0.0114 c2 0.0038  c2/c1 0.34  sup 0.0038
+N1 guests I J=192 T=12 N=3 form b: s 1  T_p 1.69  e at T/8..T 0.160 2.65e-02 1.16e-03 5.78e-06
+    budget to T_p (visc, shear, partners, cap) [-0.3   0.06 -0.63 -0.  ]  shares of loss [ 0.32 -0.    0.67  0.  ]  capped 5 gap 2e-07 energy sum 7e-16  K at T/8..T [0.74 0.42 0.12 0.01]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 1.915e-01  c0 0.0236 c1 0.0011 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 3.436e-02  c0 0.0080 c1 0.0003 c2 0.0000  c2/c1 0.01  sup 0.0000
+    1 k_x=0   |Y(T)| 1.829e-01  c0 0.0247 c1 0.0012 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests I J=192 T=12 N=3 form c1: s 152  T_p 1.50  e at T/8..T 0.131 8.60e-02 2.47e-02 4.48e-01
+    budget to T_p (visc, shear, partners, cap) [-0.28  0.04 -0.63  0.  ]  shares of loss [ 0.31 -0.    0.69 -0.  ]  capped 0 gap 0e+00 energy sum 7e-16  K at T/8..T [0.68 0.61 0.64 8.92]  k_x eta_x at T_p, end 0.93 11.70
+    all       |Y(T)| 1.782e-01  c0 0.0598 c1 0.0114 c2 0.0058  c2/c1 0.51  sup 0.0058
+    3 k_x=0   |Y(T)| 3.100e-02  c0 0.0908 c1 0.0268 c2 0.0044  c2/c1 0.16  sup 0.0044
+    1 k_x=0   |Y(T)| 1.708e-01  c0 0.0571 c1 0.0114 c2 0.0060  c2/c1 0.52  sup 0.0060
+N1 guests I J=192 T=12 N=3 form c2: s 1  T_p 1.69  e at T/8..T 0.161 2.66e-02 1.16e-03 5.79e-06
+    budget to T_p (visc, shear, partners, cap) [-0.3   0.06 -0.63  0.  ]  shares of loss [ 0.32 -0.    0.68 -0.  ]  capped 0 gap 0e+00 energy sum 6e-16  K at T/8..T [0.74 0.42 0.12 0.01]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 1.922e-01  c0 0.0236 c1 0.0011 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 3.467e-02  c0 0.0080 c1 0.0003 c2 0.0000  c2/c1 0.01  sup 0.0000
+    1 k_x=0   |Y(T)| 1.835e-01  c0 0.0247 c1 0.0012 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests I J=1456 T=91 N=3 form d: s 2  T_p 11.31  e at T/8..T 0.132 8.81e-03 2.32e-04 4.04e-07
+    budget to T_p (visc, shear, partners, cap) [-2.32  1.45  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 6e-16  K at T/8..T [0.87 0.27 0.06 0.  ]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 8.854e-01  c0 0.0139 c1 0.0001 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 2.738e-01  c0 0.0206 c1 0.0001 c2 0.0000  c2/c1 0.00  sup 0.0000
+    1 k_x=0   |Y(T)| 7.523e-01  c0 0.0137 c1 0.0001 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests I J=192 T=12 N=3 form f1: s 0  T_p 11.31  e at T/8..T 0.739 6.97e-01 4.67e-01 1.13e-01
+    budget to T_p (visc, shear, partners, cap) [-2.32  1.45  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 8e-16  K at T/8..T [1.59 1.88 1.71 0.79]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 5.297e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    3 k_x=0   |Y(T)| 1.028e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    1 k_x=0   |Y(T)| 5.081e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+N1 guests I J=192 T=12 N=3 form f2: s 21  T_p inf  e at T/8..T 0.355 1.60e+00 0.00e+00 6.95e+09  BROKEN at age 5.75
+    budget to T_p (visc, shear, partners, cap) [-1.32185856e+06 -2.09134368e+07  6.96998762e+09  0.00000000e+00]  shares of loss [ 0.06  0.94 -0.   -0.  ]  capped 0 gap 0e+00 energy sum 5e-16  K at T/8..T [1.0100000e+00 2.7200000e+00 6.3592884e+05 6.3592884e+05]  k_x eta_x at T_p, end 7.69 7.69
+N1 guests II J=192 T=12 N=3 form a: s 93  T_p 6.00  e at T/8..T 0.278 3.78e-01 1.34e-01 1.36e-01
+    budget to T_p (visc, shear, partners, cap) [-0.84  0.42  0.19 -0.64]  shares of loss [ 0.57 -0.   -0.    0.43]  capped 283 gap 2e-07 energy sum 1e-15  K at T/8..T [1. 1. 1. 1.]  k_x eta_x at T_p, end 4.86 11.62
+    all       |Y(T)| 4.098e-01  c0 0.2151 c1 0.0670 c2 0.0176  c2/c1 0.26  sup 0.0176
+    3 k_x=0   |Y(T)| 2.723e-01  c0 0.1630 c1 0.0702 c2 0.0246  c2/c1 0.35  sup 0.0246
+    1 k_x=0   |Y(T)| 2.466e-01  c0 0.3088 c1 0.0727 c2 0.0126  c2/c1 0.17  sup 0.0126
+N1 guests II J=192 T=12 N=3 form b: s 1  T_p 2.12  e at T/8..T 0.231 6.14e-02 7.92e-03 2.71e-04
+    budget to T_p (visc, shear, partners, cap) [-0.39  0.25 -0.71 -0.03]  shares of loss [ 0.35 -0.    0.63  0.02]  capped 15 gap 2e-07 energy sum 1e-15  K at T/8..T [0.88 0.62 0.28 0.05]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 4.367e-01  c0 0.0215 c1 0.0019 c2 0.0000  c2/c1 0.02  sup 0.0000
+    3 k_x=0   |Y(T)| 2.716e-01  c0 0.0037 c1 0.0001 c2 0.0000  c2/c1 0.04  sup 0.0000
+    1 k_x=0   |Y(T)| 2.732e-01  c0 0.0342 c1 0.0030 c2 0.0000  c2/c1 0.02  sup 0.0000
+N1 guests II J=192 T=12 N=3 form c1: s 63  T_p 7.06  e at T/8..T 0.278 5.19e-01 1.90e-01 5.37e+08  BROKEN at age 10.38
+    budget to T_p (visc, shear, partners, cap) [-1.3   0.33  0.1   0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 5e-17  K at T/8..T [1.0200000e+00 1.5300000e+00 1.7100000e+00 5.2399366e+05]  k_x eta_x at T_p, end 6.55 11.47
+N1 guests II J=192 T=12 N=3 form c2: s 0  T_p 2.12  e at T/8..T 0.237 6.25e-02 8.00e-03 2.74e-04
+    budget to T_p (visc, shear, partners, cap) [-0.4   0.25 -0.72  0.  ]  shares of loss [ 0.36 -0.    0.64 -0.  ]  capped 0 gap 0e+00 energy sum 1e-15  K at T/8..T [0.88 0.63 0.28 0.05]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 4.459e-01  c0 0.0214 c1 0.0018 c2 0.0000  c2/c1 0.02  sup 0.0000
+    3 k_x=0   |Y(T)| 2.780e-01  c0 0.0039 c1 0.0001 c2 0.0000  c2/c1 0.04  sup 0.0000
+    1 k_x=0   |Y(T)| 2.781e-01  c0 0.0341 c1 0.0029 c2 0.0000  c2/c1 0.02  sup 0.0000
+N1 guests II J=1600 T=100 N=3 form d: s 2  T_p 12.44  e at T/8..T 0.132 8.96e-03 2.15e-04 2.07e-07
+    budget to T_p (visc, shear, partners, cap) [-3.1   2.24  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 1e-15  K at T/8..T [0.68 0.26 0.05 0.  ]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 1.830e+00  c0 0.0039 c1 0.0000 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 1.073e+00  c0 0.0034 c1 0.0000 c2 0.0000  c2/c1 0.00  sup 0.0000
+    1 k_x=0   |Y(T)| 1.287e+00  c0 0.0053 c1 0.0001 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests II J=192 T=12 N=3 form f1: s 0  T_p inf  e at T/8..T 0.972 9.12e-01 5.90e-01 1.49e-01
+    budget to T_p (visc, shear, partners, cap) [-3.08  2.23  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 1e-15  K at T/8..T [1.57 1.81 1.6  0.74]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 1.179e+01  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    3 k_x=0   |Y(T)| 7.541e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    1 k_x=0   |Y(T)| 7.052e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+N1 guests II J=192 T=12 N=3 form f2: s 26  T_p inf  e at T/8..T 0.574 2.66e+00 1.78e+04 1.93e+09  BROKEN at age 6.69
+    budget to T_p (visc, shear, partners, cap) [-2.92627400e+05 -5.63900678e+06  1.93381761e+09  0.00000000e+00]  shares of loss [ 0.05  0.95 -0.   -0.  ]  capped 0 gap 0e+00 energy sum 1e-15  K at T/8..T [1.4600000e+00 4.0500000e+00 1.4687300e+03 4.8351031e+05]  k_x eta_x at T_p, end 8.48 8.48
+N1 guests III J=192 T=12 N=3 form a: s 107  T_p 1.62  e at T/8..T 0.163 2.76e-02 1.63e-02 1.31e-02
+    budget to T_p (visc, shear, partners, cap) [-0.22 -0.   -0.64 -0.01]  shares of loss [0.25 0.01 0.73 0.01]  capped 571 gap 2e-07 energy sum 1e-15  K at T/8..T [1. 1. 1. 1.]  k_x eta_x at T_p, end 1.05 4.33
+    all       |Y(T)| 4.319e-01  c0 0.0247 c1 0.0068 c2 0.0066  c2/c1 0.97  sup 0.0066
+    3 k_x=0   |Y(T)| 5.255e-03  c0 0.0159 c1 0.0012 c2 0.0016  c2/c1 1.38  sup 0.0016
+    1 k_x=0   |Y(T)| 4.301e-01  c0 0.0248 c1 0.0068 c2 0.0066  c2/c1 0.97  sup 0.0066
+N1 guests III J=192 T=12 N=3 form b: s 4  T_p 1.81  e at T/8..T 0.213 1.60e-02 9.64e-05 5.25e-08
+    budget to T_p (visc, shear, partners, cap) [-0.24 -0.01 -0.62 -0.01]  shares of loss [0.27 0.01 0.71 0.01]  capped 113 gap 2e-07 energy sum 3e-14  K at T/8..T [1.   1.   0.28 0.01]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 4.562e-01  c0 0.0469 c1 0.0009 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 5.607e-03  c0 0.0404 c1 0.0005 c2 0.0000  c2/c1 0.00  sup 0.0000
+    1 k_x=0   |Y(T)| 4.543e-01  c0 0.0470 c1 0.0009 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests III J=192 T=12 N=3 form c1: s 94  T_p 1.62  e at T/8..T 0.163 3.62e-02 1.47e-01 1.54e+02
+    budget to T_p (visc, shear, partners, cap) [-0.22 -0.01 -0.65  0.  ]  shares of loss [ 0.25  0.01  0.74 -0.  ]  capped 0 gap 0e+00 energy sum 6e-16  K at T/8..T [ 3.25  5.78 12.15 65.84]  k_x eta_x at T_p, end 1.05 3.24
+    all       |Y(T)| 1.949e+01  c0 0.0005 c1 0.0004 c2 1.0021  c2/c1 2437.92  sup 1.0021
+    3 k_x=0   |Y(T)| 5.051e-03  c0 0.0182 c1 0.0038 c2 0.2673  c2/c1 70.26  sup 0.2673
+    1 k_x=0   |Y(T)| 1.949e+01  c0 0.0005 c1 0.0004 c2 1.0020  c2/c1 2437.80  sup 1.0020
+N1 guests III J=192 T=12 N=3 form c2: s 1  T_p 1.81  e at T/8..T 0.214 1.59e-02 9.19e-05 4.51e-08
+    budget to T_p (visc, shear, partners, cap) [-0.24 -0.01 -0.62  0.  ]  shares of loss [ 0.27  0.01  0.71 -0.  ]  capped 0 gap 0e+00 energy sum 3e-16  K at T/8..T [1.57 1.19 0.25 0.01]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 4.587e-01  c0 0.0459 c1 0.0008 c2 0.0000  c2/c1 0.00  sup 0.0000
+    3 k_x=0   |Y(T)| 5.597e-03  c0 0.0400 c1 0.0005 c2 0.0000  c2/c1 0.00  sup 0.0000
+    1 k_x=0   |Y(T)| 4.568e-01  c0 0.0460 c1 0.0008 c2 0.0000  c2/c1 0.00  sup 0.0000
+N1 guests III J=1160 T=72.5 N=3 form d: s 2  T_p 9.00  e at T/8..T 0.133 2.34e-02 1.23e-03 6.84e-06
+    budget to T_p (visc, shear, partners, cap) [-0.92  0.06  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 3e-16  K at T/8..T [0.78 0.31 0.08 0.01]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 1.153e+00  c0 0.0864 c1 0.0060 c2 0.0000  c2/c1 0.01  sup 0.0000
+    3 k_x=0   |Y(T)| 1.469e-02  c0 0.0119 c1 0.0001 c2 0.0000  c2/c1 0.00  sup 0.0000
+    1 k_x=0   |Y(T)| 1.146e+00  c0 0.0868 c1 0.0060 c2 0.0000  c2/c1 0.01  sup 0.0000
+N1 guests III J=192 T=12 N=3 form f1: s 0  T_p 9.00  e at T/8..T 0.707 5.06e-01 2.56e-01 7.38e-02
+    budget to T_p (visc, shear, partners, cap) [-0.92  0.06  0.    0.  ]  shares of loss [ 1. -0. -0. -0.]  capped 0 gap 0e+00 energy sum 3e-17  K at T/8..T [1.88 1.57 1.14 0.57]  k_x eta_x at T_p, end 0.00 0.00
+    all       |Y(T)| 7.731e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    3 k_x=0   |Y(T)| 9.907e-02  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+    1 k_x=0   |Y(T)| 7.696e+00  c0 0.1250 c1 0.2500 c2 0.5000  c2/c1 2.00  sup 0.5000
+N1 guests III J=192 T=12 N=3 form f2: s 83  T_p 2.06  e at T/8..T 0.274 1.24e-01 4.40e+02 4.20e+09  BROKEN at age 11.06
+    budget to T_p (visc, shear, partners, cap) [-0.   -0.01 -0.86  0.  ]  shares of loss [ 0.    0.01  0.98 -0.  ]  capped 0 gap 0e+00 energy sum 4e-16  K at T/8..T [3.3800000e+00 5.8300000e+00 2.0406600e+03 2.5128842e+05]  k_x eta_x at T_p, end 1.43 7.27

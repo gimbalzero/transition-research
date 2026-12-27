@@ -1,0 +1,9 @@
+N1 I a 24 192 32 .02 broken at 0.0 last 24.0 s 89
+   age   3 survivors 8.56e-02 K 0.61  |Y(T)-Y(T/2)|/|Y(12)| 0.0604
+   age   6 survivors 2.40e-02 K 0.62  |Y(T)-Y(T/2)|/|Y(12)| 0.0110
+   age   9 survivors 1.72e-02 K 0.54  |Y(T)-Y(T/2)|/|Y(12)| 0.0034
+   age  12 survivors 3.36e-02 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0030
+   age  15 survivors 4.43e-02 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0039
+   age  18 survivors 5.85e-02 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0040
+   age  21 survivors 2.00e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.0462
+   age  24 survivors 3.23e-01 K 1.00  |Y(T)-Y(T/2)|/|Y(12)| 0.1216

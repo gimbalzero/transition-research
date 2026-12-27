@@ -256,8 +256,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kunhild** | designs the test between walls: exact averages after a sudden start | asks what each rival would print before asking what we hope | | done |
 | **Walburgis** | second hand: the share of a single trio in the path kernel between walls | derives before reading anyone else's answer | | done |
 | **Hadwig** | judge: gate of the test between walls | neutral | | done |
-| **Isentraud** | examiner: does a swirl's memory end between walls when its partners last? | writes the line down, then looks | | at work |
+| **Isentraud** | examiner: does a swirl's memory end between walls when its partners last? | writes the line down, then looks | | done |
 | **Richlind** | judge: audit of rings and memory corrections in one integral | neutral | | done |
+| **Edelburg** | judge: audit of the end of memory between walls | neutral | | at work |
+| **Swantje** | writes out the simple form between walls and what it gives up | keeps two columns: what is exact, what is lost | | at work |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | done |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |

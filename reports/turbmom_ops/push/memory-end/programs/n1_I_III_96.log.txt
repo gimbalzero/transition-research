@@ -1,0 +1,20 @@
+N1 guests I J=96 T=12 N=3 form a: s 19  T_p 1.50  e at T/8..T 0.131 8.56e-02 2.40e-02 3.36e-02
+    budget to T_p (visc, shear, partners, cap) [-0.28  0.03 -0.62 -0.  ]  shares of loss [ 0.31 -0.    0.69  0.  ]  capped 10 gap 2e-07 energy sum 5e-16  K at T/8..T [0.68 0.61 0.62 1.  ]  k_x eta_x at T_p, end 0.93 11.72
+    all       |Y(T)| 1.780e-01  c0 0.0604 c1 0.0110 c2 0.0030  c2/c1 0.27  sup 0.0030
+    3 k_x=0   |Y(T)| 3.076e-02  c0 0.0915 c1 0.0266 c2 0.0038  c2/c1 0.14  sup 0.0038
+    1 k_x=0   |Y(T)| 1.706e-01  c0 0.0576 c1 0.0110 c2 0.0031  c2/c1 0.28  sup 0.0031
+N1 guests I J=96 T=12 N=3 form c1: s 22  T_p 1.50  e at T/8..T 0.131 8.58e-02 2.40e-02 1.39e-01
+    budget to T_p (visc, shear, partners, cap) [-0.28  0.03 -0.62  0.  ]  shares of loss [ 0.31 -0.    0.69 -0.  ]  capped 0 gap 0e+00 energy sum 7e-16  K at T/8..T [0.68 0.62 0.62 4.74]  k_x eta_x at T_p, end 0.93 11.73
+    all       |Y(T)| 1.781e-01  c0 0.0608 c1 0.0110 c2 0.0033  c2/c1 0.30  sup 0.0033
+    3 k_x=0   |Y(T)| 3.090e-02  c0 0.0918 c1 0.0266 c2 0.0038  c2/c1 0.14  sup 0.0038
+    1 k_x=0   |Y(T)| 1.707e-01  c0 0.0580 c1 0.0110 c2 0.0035  c2/c1 0.31  sup 0.0035
+N1 guests III J=96 T=12 N=3 form a: s 26  T_p 1.62  e at T/8..T 0.163 2.72e-02 1.69e-02 1.54e-02
+    budget to T_p (visc, shear, partners, cap) [-0.22 -0.01 -0.64 -0.01]  shares of loss [0.25 0.01 0.73 0.01]  capped 283 gap 2e-07 energy sum 2e-15  K at T/8..T [1. 1. 1. 1.]  k_x eta_x at T_p, end 1.05 4.35
+    all       |Y(T)| 4.320e-01  c0 0.0247 c1 0.0067 c2 0.0071  c2/c1 1.06  sup 0.0071
+    3 k_x=0   |Y(T)| 5.256e-03  c0 0.0160 c1 0.0011 c2 0.0016  c2/c1 1.50  sup 0.0016
+    1 k_x=0   |Y(T)| 4.302e-01  c0 0.0248 c1 0.0067 c2 0.0071  c2/c1 1.06  sup 0.0071
+N1 guests III J=96 T=12 N=3 form c1: s 24  T_p 1.62  e at T/8..T 0.163 3.62e-02 1.42e-01 1.86e+01
+    budget to T_p (visc, shear, partners, cap) [-0.22 -0.01 -0.64  0.  ]  shares of loss [ 0.25  0.01  0.73 -0.  ]  capped 0 gap 0e+00 energy sum 3e-16  K at T/8..T [ 3.27  5.75 11.48 33.42]  k_x eta_x at T_p, end 1.05 3.48
+    all       |Y(T)| 4.563e+00  c0 0.0023 c1 0.0017 c2 0.9985  c2/c1 577.74  sup 0.9985
+    3 k_x=0   |Y(T)| 5.203e-03  c0 0.0178 c1 0.0036 c2 0.0603  c2/c1 16.98  sup 0.0608
+    1 k_x=0   |Y(T)| 4.564e+00  c0 0.0023 c1 0.0017 c2 0.9984  c2/c1 577.72  sup 0.9984

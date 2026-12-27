@@ -1,0 +1,33 @@
+"""run.py net ways states J forms [N M]   prints one block per solve; keeps Y and logs in out/."""
+import numpy as np, age, sys, os
+os.makedirs('out',exist_ok=True)
+F={'a':('full',True),'b':('linh',True),'c1':('full',False),'c2':('linh',False),'d':('off',False),'f1':('off',False),'f2':('full',False),'g':('off',True)}
+nets,ways,states,J,forms=sys.argv[1:6];J=int(J);N=int(sys.argv[6]) if len(sys.argv)>6 else 3;M=int(sys.argv[7]) if len(sys.argv)>7 else 32
+def report(tag,o,net):
+    J=o['J'];T=o['T'];mu=o['mult'];Y=o['Y'];l=o['log'];br=o['broken'];last=J if not br else abs(br)-1
+    i=[J//8,J//4,J//2,J];e=l['e'];dt=T/J
+    tp=next((t*dt for t in range(last+1) if e[t]<np.exp(-2)),np.inf);jt=int(round(tp/dt)) if tp<1e9 else last
+    B=l['bud'][1:jt+1].sum(0);loss=-np.minimum(B[:4],0);sh=loss/loss.sum() if loss.sum() else loss
+    print(f"{tag}: s {o['sec']:.0f}  T_p {tp:.2f}  e at T/8..T {e[i[0]]:.3f} {e[i[1]]:.2e} {e[i[2]]:.2e} {e[last]:.2e}"+(f"  BROKEN at age {abs(br)*dt:.2f}" if br else ''))
+    print(f"    budget to T_p (visc, shear, partners, cap) {np.round(B[:4],2)}  shares of loss {np.round(sh,2)}  capped {l['capped']} gap {l['gap']:.0e} energy sum {o['esum']:.0e}  K at T/8..T {np.round(l['K'][[min(x,last) for x in i]],2)}  k_x eta_x at T_p, end {l['wx'][min(jt,last)]*net.kxm:.2f} {l['wx'][last]*net.kxm:.2f}")
+    if br:return
+    def c(Z,nm):
+        s=age.size(Z,mu);n=s[J] if nm=='all' else s[J]
+        if n==0:return
+        d=lambda a,b:age.size(Z[a]-Z[b],mu)/n
+        sup=max(d(j,J) for j in range(J//2,J))
+        print(f"    {nm:9s} |Y(T)| {n:.3e}  c0 {d(i[1],i[0]):.4f} c1 {d(i[2],i[1]):.4f} c2 {d(J,i[2]):.4f}  c2/c1 {d(J,i[2])/max(d(i[2],i[1]),1e-99):.2f}  sup {sup:.4f}")
+    c(Y.sum(1),'all');c(Y[:,2],'3 k_x=0');c(Y[:,1],'1 k_x=0');c(Y[:,0],'none');sys.stdout.flush()
+if __name__=='__main__':
+    for nn in nets.split(','):
+        for way in ways.split(','):
+            for st in states.split(','):
+                for fo in forms.split(','):
+                    fm,*dr=fo.split('-');dr=dr[0] if dr else '';form,cap=F[fm]
+                    net=age.made(nn,N,M,.02 if fm!='f2' else .0002,way=='guests');R=age.state(age.made(nn,N,M,.02,False),st);net.kxm=max(abs(net.k[i][0]) for i in net.ids)
+                    T,JJ=12.,J
+                    if fm=='d':
+                        o=age.march(net,R,480.,40*J,form,cap);e=o['log']['e'];tp=next(t for t in range(len(e)) if e[t]<np.exp(-2));JJ=8*(tp+1);T=JJ*12./J
+                    o=age.march(net,R,T,JJ,form,cap,drop=dr,frozenG=fm=='f1',frozenC=fm=='f2',tmax=1150)
+                    tag=f"{nn} {way} {st} J={JJ} T={T:g} N={N} form {fo}";report(tag,o,net)
+                    np.savez_compressed(f"out/{nn}_{way}_{st}_{J}_{N}_{M}_{fo}.npz",Y=o['Y'][::max(1,JJ//16)].astype(np.complex64),e=o['log']['e'],K=o['log']['K'],Hn=o['log']['Hn'],wx=o['log']['wx'],mult=o['mult'],y=age.size(o['y'].sum(1),o['mult']),ek=np.array([o['log']['ek'][k] for k in o['nud']]))

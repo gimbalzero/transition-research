@@ -1,0 +1,11 @@
+"""Outside the lines, after the readings: the same march to age 48. late.py net state form"""
+import sys,numpy as np;A=sys.argv;sys.argv=["run.py","x","x","x","96","x"];import run,age;sys.argv=A
+nn,st,fo=sys.argv[1:4];fm,cap=run.F[fo]
+net=age.made(nn);R=age.state(net,st);net.kxm=max(abs(net.k[i][0]) for i in net.ids);o=age.march(net,R,48.,384,fm,cap,tmax=1150)
+run.report(f"LATE {nn} guests {st} J=384 T=48 form {fo}",o,net);l=o['log'];ya=age.size(o['y'].sum(1),o['mult']);YT=age.size(o['Y'][-1].sum(0),o['mult'])
+print('  age, survivors e, largest R-size K, |rate y|/|Y(48)|, change of Y in the last doubling');
+for a in (1.5,3,6,12,18,24,30,36,42,48):
+    j=int(a*8)
+    if j<=(384 if not o['broken'] else abs(o['broken'])-1):print(f"  {a:5.1f} {l['e'][j]:.3f} {l['K'][j]:.2f} {ya[max(j-8,0):j+1].mean()/YT:.4f} {age.size((o['Y'][j]-o['Y'][j//2]).sum(0),o['mult'])/YT:.4f}")
+np.savez_compressed(f'out/late_{nn}_{st}_{fo}.npz',e=l['e'],K=l['K'],y=ya,bud=l['bud'],ek=np.array([l['ek'][k] for k in o['nud']]))
+print('  budget 24 to 48 (visc, shear, partners, cap)',np.round(l['bud'][193:385,:4].sum(0),3))
