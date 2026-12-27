@@ -103,7 +103,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
 | **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | done, idea parked |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
-| **Leander** (the second; name given twice by mistake) | runner: form 1c in real time, RT5 | keeps long runs alive | writes down exactly what happened | at work |
+| **Leander** (the second; name given twice by mistake) | runner: form 1c in real time, RT5 | keeps long runs alive | writes down exactly what happened | done |
 | **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
 | **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | done |
 | **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
@@ -151,7 +151,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | done |
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | done |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
-| **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
+| **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | done |
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | done |
 | **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
