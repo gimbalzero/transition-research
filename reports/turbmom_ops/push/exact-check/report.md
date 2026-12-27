@@ -1,6 +1,6 @@
 # Form 1c's exchange on one true flow between walls (Aurelio, 26 December 2026)
 > **Audits (Thibault, `judge/push_exact_check_box_D_audit.md`, 1eb77cc, and `.._box_C_audit.md`, 9a4a3a7, on the coordinator's branch): all six words upheld with limits**; their wordings bind.
-> **D: no longer provisional** by the audit's own list (the coordinator, 27 December): Marguerita repeated the words on another machine, bit for bit (b941598), and A's extended marks are read. **C: PROVISIONAL** until Wolfram's repeat has ended. Box A to t = 210 (truth library, 7598d08): M1, M2, M5, M6 pass, M3 fails at y+ 5, M4 undecided at y+ 5; A is settled, not converged.
+> **D: no longer provisional** by the audit's own list (the coordinator, 27 December): Marguerita repeated the words on another machine, bit for bit (b941598), and A's extended marks are read. **C: no longer provisional** (the coordinator, 27 December): Wolfram repeated box, sums, forms and words on another machine, bit for bit ([page](repeat_c/page.md)); the audit's limits stay. Box A to t = 210 (truth library, 7598d08): M1, M2, M5, M6 pass, M3 fails at y+ 5, M4 undecided at y+ 5; A is settled, not converged.
 > Plan: `plan.md`. Amendment: `amendment_F.md`. Numbers: `logs/D_word.log`, `logs/C_word.log`.
 
 **The answer in five lines**

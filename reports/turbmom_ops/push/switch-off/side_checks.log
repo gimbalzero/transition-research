@@ -1,0 +1,18 @@
+
+== Grid A ==
+heights with U' > 0 in every block: 25 of 25; blocks with U' <= 0: none
+r: those heights only 0.029; runs without such a block only 0.029; U'/mean in place of ln U' 0.028
+  as read                   SS shapes Q[0.21,0.36]; SWx can't tell Q[0.00,0.34]; SWc can't tell Q[0.00,0.18]; like_long can't tell Q[0.00,0.27]; like_fine small here Q[0.00,0.13]; far_x can't tell Q[0.00,0.15]; far_c small here Q[0.00,0.12]
+  no floor on blocks        SS shapes Q[0.21,0.36]; SWx can't tell Q[0.00,0.34]; SWc can't tell Q[0.00,0.18]; like_long can't tell Q[0.00,0.27]; like_fine small here Q[0.00,0.13]; far_x can't tell Q[0.00,0.15]; far_c small here Q[0.00,0.12]
+  heights with U' > 0 only  SS shapes Q[0.21,0.36]; SWx can't tell Q[0.00,0.34]; SWc can't tell Q[0.00,0.18]; like_long can't tell Q[0.00,0.27]; like_fine small here Q[0.00,0.13]; far_x can't tell Q[0.00,0.15]; far_c small here Q[0.00,0.12]
+  r = 0.2                   SS shapes Q[0.19,0.38]; SWx can't tell Q[0.00,0.36]; SWc can't tell Q[0.00,0.21]; like_long can't tell Q[0.00,0.28]; like_fine small here Q[0.00,0.14]; far_x can't tell Q[0.00,0.17]; far_c small here Q[0.00,0.13]
+  r = 0.4                   SS shapes Q[0.17,0.40]; SWx can't tell Q[0.00,0.39]; SWc can't tell Q[0.00,0.25]; like_long can't tell Q[0.00,0.31]; like_fine can't tell Q[0.00,0.16]; far_x can't tell Q[0.00,0.18]; far_c small here Q[0.00,0.15]
+
+== Grid B ==
+heights with U' > 0 in every block: 23 of 25; blocks with U' <= 0: SWx_0.7 block 12 at y+ 88, SWx_0.7 block 12 at y+ 100
+r: those heights only 0.000; runs without such a block only 0.000; U'/mean in place of ln U' 0.000
+  as read                   SS shapes Q[0.20,0.35]; SWx can't tell Q[0.00,0.54]; SWc strength only Q[0.00,0.13]; like_long can't tell Q[0.00,0.25]; like_fine small here Q[0.00,0.08]; far_x can't tell Q[0.00,0.13]; far_c can't tell Q[0.00,0.17]
+  no floor on blocks        SS shapes Q[0.20,0.35]; SWx can't tell Q[0.00,0.55]; SWc strength only Q[0.00,0.13]; like_long can't tell Q[0.00,0.25]; like_fine small here Q[0.00,0.08]; far_x can't tell Q[0.00,0.13]; far_c can't tell Q[0.00,0.17]
+  heights with U' > 0 only  SS shapes Q[0.21,0.36]; SWx can't tell Q[0.00,0.45]; SWc strength only Q[0.00,0.14]; like_long can't tell Q[0.00,0.24]; like_fine small here Q[0.00,0.08]; far_x can't tell Q[0.00,0.12]; far_c can't tell Q[0.00,0.13]
+  r = 0.2                   SS shapes Q[0.18,0.37]; SWx can't tell Q[0.00,0.57]; SWc can't tell Q[0.00,0.16]; like_long can't tell Q[0.00,0.27]; like_fine small here Q[0.00,0.10]; far_x can't tell Q[0.00,0.15]; far_c can't tell Q[0.00,0.18]
+  r = 0.4                   SS can't tell Q[0.15,0.40]; SWx can't tell Q[0.00,0.61]; SWc can't tell Q[0.00,0.19]; like_long can't tell Q[0.00,0.30]; like_fine small here Q[0.00,0.12]; far_x can't tell Q[0.00,0.18]; far_c can't tell Q[0.00,0.20]

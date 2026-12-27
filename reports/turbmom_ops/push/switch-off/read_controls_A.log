@@ -1,0 +1,23 @@
+== Controls on grid A (S from the short box) ==
+  class              strength X              shape Q               total R               word on this grid
+  edges_like_long    +0.346 [+0.269,+0.420]  +0.141 [+0.000,+0.242]  +0.376 [+0.295,+0.464]  can't tell
+  edges_far_x        +0.086 [-0.012,+0.178]  +0.037 [+0.000,+0.129]  +0.083 [+0.000,+0.199]  can't tell
+  long_SS            -0.007 [-0.063,+0.048]  +0.047 [+0.000,+0.082]  +0.037 [+0.000,+0.082]  small here
+  long_SWx           +0.608 [+0.516,+0.695]  +0.234 [+0.000,+0.381]  +0.654 [+0.550,+0.765]  can't tell
+  edges_like_long: can't tell; class on A: can't tell
+  edges_far_x: can't tell; class on A: can't tell
+  long_SS: small here; class on A: shapes  -> CHANGES: say 'for this box'
+  long_SWx: can't tell; class on A: can't tell
+  not run or not finished: []
+
+== Weight 0 and removals on grid A: ln(U' / U' of base); not a true flow; no word ==
+  y+                      5      8     14     22     37     61    100
+  SS_0                -0.01  -0.04  -0.14  -0.28  -0.09  +0.12  +0.10  bulk speed 0.94 of base
+  SWc_0               -0.02  -0.08  -0.12  +0.05  +0.38  +0.47  +0.36  bulk speed 1.04 of base
+  cut_fine            -0.03  -0.07  -0.12  -0.05  +0.12  +0.12  +0.10  bulk speed 0.97 of base
+  far_both_0          +0.00  +0.00  +0.00  +0.02  +0.02  -0.05  -0.02  bulk speed 1.00 of base
+  far_c_0             +0.00  +0.01  +0.01  +0.02  +0.06  +0.13  +0.12  bulk speed 1.02 of base
+  far_x_0             +0.00  -0.01  -0.02  +0.00  +0.09  +0.09  +0.05  bulk speed 1.01 of base
+  like_fine_0         -0.00  -0.01  -0.02  -0.00  +0.03  +0.05  -0.00  bulk speed 1.00 of base
+  like_long_0         +0.00  +0.01  +0.02  +0.02  -0.03  -0.32  -0.54  bulk speed 0.98 of base
+  noWWW_0             -0.00  +0.00  +0.02  +0.03  -0.04  -0.37  -0.61  bulk speed 0.98 of base

@@ -149,7 +149,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wilhelmina** | examiner: can swirls live on a wobbling mean? | tests | neutral | done |
 | **Anneliese** | twin box: program and run | spectral simulation | checks before speed | done |
 | **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | done |
-| **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | at work |
+| **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | done |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | done |
@@ -164,7 +164,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Casilda** | judge: gate, twin-box program | - | neutral | done |
 | **Benedetta** | judge: gate, measured memory | - | neutral | done; the same name also writes the second program in the exact-check team (my slip) |
 | **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
-| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
+| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | done |
 | **Florian**, **Gideona**, **Hyacinth** | bursts team: inventor; examiner; judge | - | - | done |
 | **Lucasta**, **Oriane**, **Cyprian**, **Wendeline** | large-motion team: inventor; examiner; prior art; judge | - | - | done |
 | **Fabrice** | judge: audit, twin-box result | - | neutral | done |
@@ -182,7 +182,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Theodric** | judge: the larger box on its own machine | - | - | done |
 | **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | done |
 | **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | done |
-| **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
+| **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | done |
 | **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |
 | **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | done |
 | **Theobald** | log layer: is the scale-free problem closed, on paper | | | done |
@@ -210,7 +210,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
 | **Anselma** | judge: the plan for the search in factors | neutral | | done |
 | **Thibault** | judge: the exact check's words on box D | neutral | | done |
-| **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | at work |
+| **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | done |
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
@@ -227,6 +227,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gislind** | lead: builds and runs the strong-shear test (current Opus: the form's program is new and unforgiving) | numerical analysis, random fields | trusts a program after it has met a known answer | at work |
 | **Hildburg** | inventor: which way of putting full answers in is singled out by a made-up system that obeys the equation exactly? (current Opus: hard) | stochastic models, realisability | asks for a system before believing an average | done |
 | **Reinhild** | judge: is there a made-up system behind the next form? | neutral | | done |
+| **Ferdinand** | judge: the switch-off report | neutral | | done |
+| **Hedda** | judge: gate of the second strong-shear setting | neutral | | done |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |
