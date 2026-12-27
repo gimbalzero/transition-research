@@ -1,0 +1,18 @@
+"""nudges remade (author's remake), turning under exact linear motion by my own integrator, against the stored known part. Opens name, spec only."""
+import sys; TP=sys.argv[1]; sys.path.insert(0,TP); import numpy as np
+from nudge import remake; from sbox import SBox
+from nudge import remake
+z=np.load(TP+"/../memory-sheared/setA.npz"); name,spec=z["name"],z["spec"].astype(float); c=np.load(TP+"/nudges_A.npz"); b=SBox(96,.0169)
+for i in (0,7,14,31):
+    _,sd,w=name[i].split("_"); d=remake(b,int(sd),int(w),spec[i]).astype(complex); a,q=((0,1),(1,2),(2,0))[int(w)%3]
+    N=96; f=np.fft.fftfreq(N,1/N); kz,ky,kx=np.meshgrid(f,f,np.arange(N//2+1),indexing="ij"); k0=np.stack([kx,ky,kz]); s=np.sqrt((k0**2).sum(0)); o=(s>=2.5)&(s<12.7); k0=k0[:,o]; s=s[o]; d=d[:,o]; wt=np.where(k0[0]==0,1,2.); j=np.digitize(s,[2.5,5,8,12.7])-1
+    tot={}
+    for S in(.5,-.5):
+        x=d.copy(); out=[]; n=200; h=.48/n
+        def F(x,t):
+            k=k0.copy(); k[q]-=S*t*k0[a]; k2=(k*k).sum(0); y=-.0169*k2*x+2*S*k*k[a]*x[q]/k2; y[a]-=S*x[q]; return y
+        for m in range(n+1):
+            if m%20==0: r=(np.conj(d[q])*x[a]-np.conj(d[a])*x[q]).real*wt; out.append([r[j==u].sum() for u in range(3)])
+            x=x+h*F(x+h/2*F(x,m*h),m*h+h/2)
+        tot[S]=np.array(out)
+    odd=tot[.5]-tot[-.5]; L=c["L"][i]; print(name[i],"largest miss / largest value %.1e"%(np.abs(odd-L).max()/np.abs(L).max()),"last lag",odd[-1],L[-1])

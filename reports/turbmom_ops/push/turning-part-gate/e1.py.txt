@@ -1,0 +1,11 @@
+"""lag-1 standard error, nudge's part out against left in, on made-up data right and swapped; and 1c's zero, from the theory files"""
+import sys; TP=sys.argv[1]; sys.argv=["x",TP,"0","0"]
+exec(open("mk.py").read().split('if __name__')[0])
+for s in "AC":
+    for sg in (1,-1):
+        name,odd,base,spec=make(s,.006); odd=sg*odd; red=reduce(s,name,odd,base,spec)[0]; e=lambda x:x[:,1].std(0,ddof=1)/len(x)**.5/base[:,0].mean(0); print(s,"right" if sg>0 else "swapped","out",e(red),"in",e(odd))
+    h=np.load(TP+"/../memory-sheared/theory/%s_2_1.0.npz"%s); print("1c, theory file:",[round(float(h["1cX_odd"][4+i,:,2]@W/(h["1cX_base"][4+i]@W)),6) for i in range(3)])
+# area that the exact start alone leaves, seen part (lags 1-4 times seen shares), over trace area, with rivals' g
+for s in "AC":
+    for b,q in zip(NAMES,((1.16,.84,.68,.55),(.92,.70,.54,.41),(.93,.61,.41,.28))):
+        R=riv[s][b]; g=np.array(R["curve"]["g"]); L,V=known_part(s,*Z[s]); v=(V.mean(0)/V[:,0].mean(0))[:,NAMES.index(b)]; k=v*R["sigma"]/R["clock"]**2*T**3/18; seen=np.zeros(11); seen[1:5]=k[1:5]*q; print(s,b,"seen in Gaussian boxes to age .19 only: c >= %.5f; held constant after: %.5f"%(seen@W/(g@W),(seen+np.where(T>.2,seen[4],0))@W/(g@W)), "m %.4f"%(min(abs(R["values"]["fresh"][0]),R["values"]["ii bounded"][0])/2))

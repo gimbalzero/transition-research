@@ -1,0 +1,17 @@
+"""made-up answers only, written to my own folder; uses name and spec of the stored sets"""
+import sys,os; TP=sys.argv[1]; sys.argv=["x",TP,"0","0"]
+exec(open("mk.py").read().split('if __name__')[0])
+def put(d,mod):
+    os.makedirs(d,exist_ok=True)
+    for s in "AC":
+        name,odd,base,spec=make(s,.006); n=len(name); G=np.zeros((2,n,11,4,7),np.float32)
+        if mod=="nonudge":
+            L,V=known_part(s,name,spec); K=base.mean(0); v=V.mean(0)/V[:,0].mean(0); odd=odd-K/K[0]/v*L
+        G[0,:,:,3,1:4]=.5*odd; G[1,:,:,3,1:4]=-.5*odd; G[:,:,:,0,1:4]=base
+        if mod=="swap": G=G[::-1]
+        if mod=="nan" and s=="C": G[0,3,4,3,2]=np.nan
+        if mod=="roll": G=np.roll(G,1,1)
+        kw=dict(Gp=G[0],Gm=G[1])
+        if s=="A": kw["G0"]=G.mean(0)
+        np.savez(d+"/set%s.npz"%s,name=name,spec=spec,**kw)
+for m in ("right","swap","nan","roll","nonudge"): put("mk_"+m,m)

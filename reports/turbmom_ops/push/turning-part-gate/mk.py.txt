@@ -1,0 +1,24 @@
+"""my made-up answers for the reader. opens name, spec only."""
+import sys, json, numpy as np
+sys.path.insert(0,sys.argv[1]); import turning; from turning import *
+turning.NB=500
+case=sys.argv[2]; nrep=int(sys.argv[3])
+TP=sys.argv[1]; riv=json.load(open(TP+"/rivals.json")); wide=json.load(open(TP+"/widen.json")); SC={"2.5-5":.0035,"5-8":.0042,"8-12.7":.0058}
+r=np.random.default_rng(5); Z={}
+for s in "AC":
+    z=np.load(TP+"/../memory-sheared/set%s.npz"%s); Z[s]=(z["name"],z["spec"].astype(float))
+def make(s,c0,startok=True,chain=0.3):
+    name,spec=Z[s]; L,V=known_part(s,name,spec); n=len(name); ch=np.array([x.split("_")[1] for x in name]); odd=np.zeros((n,11,3)); base=odd.copy()
+    for j,b in enumerate(NAMES):
+        g=np.exp(-T*(1.6+2*j)-(T*(1.5+j))**2/2); v=V.mean(0)[:,j]/V[:,0,j].mean(); base[:,:,j]=V[:,:1,j]*g*(1+.05*r.normal(size=(n,1))*T/.48)
+        st=v*riv[s][b]["sigma"]/riv[s][b]["clock"]**2*T**3/18; late=T**4*g; ramp=np.where(T<.15,1,0)*st if startok else 0*st
+        A=g@W; shape=ramp+late*((c0*A-ramp@W)/(late@W)); sh=T**2; sh=sh/(sh@W)*A*SC[b]
+        nz=np.sqrt(1-chain)*r.normal(size=n)+np.sqrt(chain)*np.repeat(r.normal(size=n//3+1),3)[:n]
+        K0=V[:,0,j].mean(); odd[:,:,j]=K0*(shape+nz[:,None]*sh)+g/v*L[:,:,j]
+    return name,odd,base,spec
+if __name__=="__main__":
+    from collections import Counter
+    c0=float(case); M=Counter(); six=Counter(); miss=0; signs=0
+    for q in range(nrep):
+        R={s:read(s,*make(s,c0),riv,wide,say=lambda*a:None) for s in "AC"}; w=[R[s][b]["word"] for s in "AC" for b in NAMES]; M[main_line(R)]+=1; six.update(w); miss+=sum(not R[s][b]["ci"][0]<=c0<=R[s][b]["ci"][1] for s in "AC" for b in NAMES); signs+=all(x.startswith("positive") for x in w)
+    print("c0 %+.4f main %s | words %s | miss %.1f%% | all six positive in sign %d/%d"%(c0,dict(M),dict(six),100*miss/nrep/6,signs,nrep),flush=True)

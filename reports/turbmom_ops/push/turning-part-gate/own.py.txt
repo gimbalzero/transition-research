@@ -1,0 +1,55 @@
+"""own code: rivals from the stored spec only. Partners as shells with exact counts, continuum angles (Gauss-Legendre), no lattice sums, no import of the author's programs."""
+import numpy as np, json, sys
+M="r/reports/turbmom_ops/push/memory-sheared"
+T=.48
+def shells(N):
+    K2=int((N/3)**2+1e-9); m=int(K2**.5); r=np.arange(-m,m+1); q=(r[:,None,None]**2+r[None,:,None]**2+r[None,None,:]**2).ravel(); return np.bincount(q[q<=K2],minlength=K2+1)
+def run(s,N,nu,lo,hi,clock,S=.5,nt=61):
+    z=np.load(f"{M}/set{s}.npz"); spec=z["spec"].mean(0).astype(float); cnt=shells(N); K2=len(cnt)-1; q=np.nonzero(cnt)[0]; q=q[q>0]; E=spec[q]; p=np.sqrt(q)
+    # radial grid for h
+    kg=np.unique(np.r_[np.linspace(1,p[-1],50),np.sqrt(np.arange(1,12))]); mu,wm=np.polynomial.legendre.leggauss(64)
+    def kern(k): # 2 * <(k P_p k)(tr P_k pp)/2 /|k+p|^2>
+        s2=1-mu**2; return ((k*k*p[:,None]**2*s2**2)/(k*k+p[:,None]**2+2*k*p[:,None]*mu)*wm/2).sum(1)
+    Kn=np.array([kern(k) for k in kg]); t=np.linspace(0,T,nt); dt=t[1]
+    U=E*clock**2; X=np.zeros_like(p); I=np.zeros_like(p); h=np.zeros_like(p); H=[0*kg]; f=U.copy()
+    for i in range(1,nt):
+        hn=h
+        for _ in range(4):
+            Xn=X+dt/2*(h+hn); fn=U*np.exp(-Xn-nu*q*t[i]); In=I+dt/2*(f+fn); hk=Kn@In; hn=np.interp(p,kg,hk)
+        X,I,f,h=Xn,In,fn,hn; H.append(hk)
+    H=np.array(H); cum=lambda y:np.concatenate([[0*y[0]],np.cumsum((y[1:]+y[:-1])/2*dt,0)])
+    o=(q>=lo*lo)&(q<hi*hi); kb=p[o]; w=E[o]/E[o].sum(); hb=np.array([np.interp(kb,kg,x) for x in H]); Xb=cum(hb); v=np.exp(-nu*q[o]*t[:,None]); g=v*np.exp(-Xb); W=np.full(nt,dt); W[[0,-1]]/=2; A=W@(g@w)
+    e=np.exp(-Xb); conv=np.array([np.trapezoid(e[:j+1]*e[j::-1],dx=dt,axis=0) if j else 0*e[0] for j in range(nt)])
+    ii=g*cum(Xb)/3; b=g*cum(1-np.exp(-2*Xb))/6; fp=v*(t[:,None]*e-conv)/6; ar=lambda x:W@(x@w)/A
+    sig=float((clock**-2*(np.array([np.interp(kb,kg,Kn@U)])@w))[0])
+    r={"2a":ar(ii),"2c":ar(b),"fresh-p":ar(fp),"sigma(clock1)":sig,"start lag1 (inviscid)":sig*.048**3/18,"g at end":float((g@w)[-1])}
+    # zero ways by exact linear motion with scalar fading, directions by quadrature
+    ct,wc=np.polynomial.legendre.leggauss(16); ph=(np.arange(32)+.5)*2*np.pi/32; st=np.sqrt(1-ct**2)
+    n=np.array([(st[:,None]*np.cos(ph)).ravel(),(st[:,None]*np.sin(ph)).ravel(),(ct[:,None]*np.ones(32)).ravel()]); wd=(wc[:,None]*np.ones(32)).ravel()/64
+    lab={}
+    for way in("label","size","linear only"):
+        tot={}
+        for sg in(S,-S):
+            acc=np.zeros((nt,2))
+            for ks,ws in zip(*coarse(kb,w)):
+                k0=ks*n; G=np.eye(3)[:,:,None]-n[:,None]*n[None]
+                def rhs(G,tt,ii):
+                    k=k0.copy(); k[1]-=sg*tt*k0[0]; k2=(k*k).sum(0); L=2*k[:,None]*k[0][None,None]*(sg*G[1])[None]/k2; L[0]-=sg*G[1]
+                    if way=="linear only": hh=0*k2
+                    else:
+                        x=ks+0*k2 if way=="label" else np.sqrt(k2); lohi=[np.interp(x,kg,H[j]) for j in ii]; hh=sum(lohi)/len(lohi)
+                    return L-(hh+nu*k2)*G
+                for i in range(nt):
+                    acc[i,0]+=ws*((G[0,0]+G[1,1]+G[2,2])@wd); acc[i,1]+=ws*((G[0,1]-G[1,0])@wd)
+                    if i<nt-1:
+                        a=rhs(G,t[i],[i]);bb=rhs(G+dt/2*a,t[i]+dt/2,[i,i+1]);c=rhs(G+dt/2*bb,t[i]+dt/2,[i,i+1]);d=rhs(G+dt*c,t[i+1],[i+1]);G=G+dt/6*(a+2*bb+2*c+d)
+            tot[sg]=acc
+        r[way]=float(W@(tot[S]-tot[-S])[:,1]/(2*S)/(W@(tot[S]+tot[-S])[:,0]/2))
+    return r
+def coarse(kb,w,n=6):
+    ix=np.array_split(np.arange(len(kb)),n); return [ (kb[i]@w[i])/w[i].sum() for i in ix],[w[i].sum() for i in ix]
+cl=json.load(open("r/reports/turbmom_ops/push/turning-part/rivals.json"))
+for s,N,nu in(("A",96,.0169),("C",128,.0118)):
+    for nme,lo,hi in(("2.5-5",2.5,5),("5-8",5,8),("8-12.7",8,12.7)):
+        NN=N if s=="A" else 96
+        c=cl[s][nme]["clock"]; r=run(s,NN,nu,lo,hi,c); print(s,nme,"clock %.3f"%c," ".join("%s %.3g"%x for x in r.items()),flush=True)

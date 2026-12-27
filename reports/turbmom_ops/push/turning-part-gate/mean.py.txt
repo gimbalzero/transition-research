@@ -1,0 +1,12 @@
+"""mean of a round nudge under exact linear motion: my continuum value against the constant (.000905,.000332,.0000622) by which the author's stored part differs from mine"""
+import numpy as np,sys
+TP=sys.argv[1]; z=np.load(TP+"/../memory-sheared/setA.npz"); E=z["spec"].mean(0).astype(float); V=np.load(TP+"/nudges_A.npz")["V"][:,0].mean(0)
+ct,wc=np.polynomial.legendre.leggauss(16); ph=(np.arange(32)+.5)*2*np.pi/32; st=np.sqrt(1-ct**2); n=np.array([(st[:,None]*np.cos(ph)).ravel(),(st[:,None]*np.sin(ph)).ravel(),(ct[:,None]*np.ones(32)).ravel()]); wd=(wc[:,None]*np.ones(32)).ravel()/64
+def turn(q,S,nt=100):
+    k0=np.sqrt(q)*n; G=np.eye(3)[:,:,None]-n[:,None]*n[None]; h=.48/nt
+    def F(G,t):
+        k=k0.copy(); k[1]-=S*t*k0[0]; k2=(k*k).sum(0); L=2*S*k[:,None]*k[0]*G[1][None]/k2-.0169*k2*G; L[0]-=S*G[1]; return L
+    for i in range(nt): G=G+h*F(G+h/2*F(G,i*h),i*h+h/2)
+    return (G[0,1]-G[1,0])@wd
+for a,b,v,c in ((2.5,5,V[0],.000905),(5,8,V[1],.000332),(8,12.7,V[2],.0000622)):
+    q=np.arange(len(E)); o=(q>=a*a)&(q<b*b)&(E>0); print("mine %.3g author's %.3g"%(sum(E[i]*(turn(i,.5)-turn(i,-.5)) for i in q[o])*v/(2*E[o].sum())*1.0,-c), "trace at birth over 2E", v/(2*E[o].sum()))
