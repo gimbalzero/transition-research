@@ -1,6 +1,6 @@
 # Repeat of the words of the exact check on box C (Wolfram)
 
-Status: box simulation at t = 112 of 210 (26 December, 23:30 UTC), expected end of the box about 00:50, of everything about 04:30 UTC on 27 December. Nothing odd.
+Status: box simulation at t = 146 of 210 (27 December, 00:00 UTC), expected end of the box about 00:50, of everything about 04:30 UTC. Nothing odd.
 
 ## Lines, committed before any word was printed here
 1. sha256 of the snapshots in order (`cat RUN/snap_*.npz | sha256sum`) against
