@@ -1,4 +1,15 @@
 # The next order with the three-swirl answer solved for, on our nets (Sieghild, 27 December 2026)
+**JUDGED (Gerhild, `judge/push_three_swirl_answer_derivation.md`, 27 December 2026): SOUND WITH LIMITS, for the paper work.** Equations and energy keeping are right. These corrections replace the text below:
+1. Section 1, "In words: *three swirls ... crossed order.*" -> "The first dropped graph has five vertices and is crossed; from seven vertices on, uncrossed ones are dropped too."
+2. Section 1, "time reversal with û shifted by du/dt is linear" -> "time reversal, u -> -u(-t), û -> û(-t) - u(-t)/F, is linear". After "Computed: 2e-4 at the second range" add "at 0.8 c0; 2e-3 at 1.5 c0".
+3. Section 1, "The proof fails if" -> "The proof needs no cut in frequency, and N summed over all trios of a swirl. It fails if".
+4. Section 1, "(c up to 2.5)" -> "(c up to 2.5, where my follower stopped; c = 4 was asked for)".
+5. Section 2, "at most four lines are crossed, and each line" -> "with bare corners at most four lines are crossed; with solved corners any number. Each line". And "So a four-swirl state lives" -> "So every such state lives".
+6. Section 2, "**No number is put in, but an assumption is:** while the four live they are strangers, apart from what (3) builds up again." -> "**No number is put in, but a choice is:** we stop after one loop. No physical reason for stopping there is known."
+7. Section 5, "**The solution ends** near c = 4.1 to 4.7 (memory about 0.2), while the pair closure still has one at 0.07. Whether that is a fold or my iteration isn't known." -> "My follower stopped near c = 4.1 to 4.2; with smaller steps the solution goes on to at least 4.98 (65 frequencies) and 4.38 (129)." Book, "Why one trio's solution ends near a memory of 0.2." -> strike.
+8. Section 6, "The order V² cancels, as it must; later orders don't." -> "At lowest order in the trio's own coupling V² cancels; V^4 doesn't. For strong carrying most of the hand-down is lost, as with pairs." Book, "Only the first order in the carrier's energy cancels." -> add "and only at lowest order in the trio's own coupling".
+9. Answer (d) and section 3: "about eleven powers of ten" -> "eleven powers of ten at 65 frequencies, twelve to thirteen at the 129 to 257 we ask for". Book likewise.
+
 Base c388f9e. **Label: HINT** (author's own numbers, screen-grade, three practice nets and one trio; the 40 not touched, no lines fixed).
 
 **Answer.** (a) No number: yes. (b) Energy: yes, proved. (c) Without the correction it is the pair closure with whole memories: yes. (d) A net of six: about a minute. A wall at Re_tau 180: out of reach by about eleven powers of ten as written.

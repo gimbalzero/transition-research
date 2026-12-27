@@ -1,0 +1,25 @@
+# trio (weak own coupling) carried by a STATIC gaussian swirl, speeds k_j V, sum k=0. exact hand-down ratio =1.
+import numpy as np
+k=np.array([1.,.7,-1.7]); n=np.array([1.,.8,1.2])
+def leg(n,kv,w,full):      # G,Gam on grid, continue from kv=0 in strength
+    s=n-1j*w; x=1/s; y=np.ones_like(x)
+    for q in np.linspace(0,1,max(2,int(abs(kv)*12)+2))[1:]*kv:
+        q2=q*q
+        for _ in range(40):
+            f1=x*(s+q2*x*y)-1; f2=(y-1+q2*y**3*x*x) if full else y-1
+            a=s+2*q2*x*y;b=q2*x*x; c=(2*q2*y**3*x) if full else 0*x; d=(1+3*q2*y*y*x*x) if full else 1+0*x
+            D=a*d-b*c; dx=(d*f1-b*f2)/D; dy=(a*f2-c*f1)/D; x=x-dx;y=y-dy
+            if max(abs(dx).max(),abs(dy).max())<1e-12: break
+    return x,y
+def h(v,full,W=40.,dw=.05,mode='form'):
+    M=int(W/dw); i=np.arange(-M,M+1); w=i*dw; i3=-(i[:,None]+i[None,:]); ok=abs(i3)<=M; i3=np.where(ok,i3,0)+M
+    L=[leg(n[j],k[j]*v,w,full) for j in range(3)]; B=[1/(n[j]-1j*w) for j in range(3)]
+    P=[(L[0][0]*(L[0][1] if full else 1))[:,None],(L[1][0]*(L[1][1] if full else 1))[None],(L[2][0]*(L[2][1] if full else 1))[i3]]
+    G=[L[0][0][:,None],L[1][0][None],L[2][0][i3]]
+    den=1+v*v*(k[0]*k[1]*P[0]*P[1]+k[0]*k[2]*P[0]*P[2]+k[1]*k[2]*P[1]*P[2]) if full else 1
+    I=(G[0]*G[1]*G[2]/den-B[0][:,None]*B[1][None]*B[2][i3])*ok
+    return 1+n.sum()*I.sum().real*(dw/2/np.pi)**2, abs(den).min() if full else 1
+print('v*<memory>: v=rms carrying speed (k=1), n_tot=3.  loss = 1 - h/h_exact')
+for v in (.1,.2,.3,.5,.7,1,1.5,2,3,5,8):
+    a=h(v,0)[0]; b,d=h(v,1); b2=h(v,1,80.,.1)[0]
+    print('v %.2f  k_rms v/n_tot %.3f  pairs loss %.5f   full loss %.5f (wider %.5f) loss/v^4 %.4f min|den| %.2f'%(v,v*np.sqrt((k**2).mean())/n.sum(),1-a,1-b,1-b2,(1-b)/v**4,d),flush=True)

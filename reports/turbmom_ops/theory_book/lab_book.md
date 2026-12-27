@@ -1563,3 +1563,19 @@ About a minute a solve on six swirls. A wall at Re_tau 180: counted at 3e11 core
 
 **Unsure.** Possible averages (no proof; none seen negative in a settled solve). Why one trio's solution ends near a memory of 0.2. Many rings with signs set by geometry: 10 to 28 swirls would tell, cheaply. How to read a vertex equation on the moving fluid.
 **Files.** `page.md`, `ring.py`, `ring.c`, `follow.py`, `t*.py`, `t*.log`, `cost.py`.
+
+## 12-27, ruling on the three-swirl answer (Gerhild, entered by Ada)
+**Question.** Are the equations of the entry above right?
+**Outcome.** `JUDGED`, sound with limits (`judge/push_three_swirl_answer_derivation.md`). The equations are exact through c^4 (checked on one trio and a net of six against the exact series); energy is kept by proof; equal feeding gives one temperature exactly, by the linear change
+
+    u -> -u(-t) ,   û -> û(-t) - u(-t)/F ,      since sum A_a u_a u_b u_c = 0
+
+(the reason printed before, a shift by du/dt, was wrong).
+**Corrects the entry above.**
+- Not only crossed meetings are left out. From seven vertices on, uncrossed ones are too. So stopping after one loop is a *choice*; no physical reason for it is known.
+- The solution of the one trio doesn't end near a memory of 0.2. The program had stopped; with smaller steps it goes on.
+- The wall is twelve to thirteen powers of ten out of reach at the number of frequencies we ask for, not eleven.
+- Slow carrying cancels at V² only at lowest order in the trio's own coupling. With x = carrying speed over loss rate, 6% of the hand-down is lost at x = 0.4, 22% at 0.8, 53% at 2 (pairs: 25, 47, 73%). In a fluid x is large for small swirls, so this form can't be used at fixed places.
+
+**Taught.** A program that stops isn't a solution that ends. Repeat with smaller steps before writing "no answer".
+**Unsure.** Possible averages: neither a failure nor a proof was found.
