@@ -1,0 +1,59 @@
+"""s^4 coefficients. exact: truncated power series in s along the motion + degree-5 Gaussian cubature (no draws).
+forms: coefficients derived by hand (q->0 of (3)-(8)), series solved with sympy."""
+import numpy as np, sympy as sp, itertools
+# ---- covariance <B_il B_jm>, u_i = B_il x_l: E q^2 = 1/2 ; R=E(1-qq)
+I=np.eye(3); 
+def cov4():
+    d=I; q4=(np.einsum('ij,lm->ijlm',d,d)+np.einsum('il,jm->ijlm',d,d)+np.einsum('im,jl->ijlm',d,d))/15
+    # <(d_ij - q_i q_j) q_l q_m>, normalised to <B:B>=1 -> factor 1/2
+    return .5*(np.einsum('ij,lm->iljm',d,d)/3-np.einsum('ijlm->iljm',q4))
+cv=cov4().reshape(9,9); w,V=np.linalg.eigh(cv); L=(V*np.sqrt(np.clip(w,0,None)))[:,w>1e-12]; n=L.shape[1]
+print('rank',n,'trace',np.trace(cv))
+# homogeneous degree-4 and -2 Gaussian means via points e_i, (e_i+-e_j)/sqrt2:  E x_i^4=3, E x_i^2x_j^2=1
+def mean4(P):
+    d=[P(L[:,i]) for i in range(n)]; t=0
+    s=sum(P((L[:,i]+sg*L[:,j])) for i in range(n) for j in range(i) for sg in (1,-1))  # = 2(xi^4+xj^4)+12 xi^2xj^2
+    # sum over pairs: 2(n-1) sum d + 12 sum c_ij ; E = 3 sum d + 1*sum(c_ij)  where c_ij coeff of xi^2xj^2 ; P(xi+xj)+P(xi-xj)=2a+2b+2c
+    c=(s-2*(n-1)*sum(d))/2; return 3*sum(d)+c
+def mean2(P): return sum(P(L[:,i]) for i in range(n))
+O=5
+def mul(a,b,f): return np.array([sum(f(a[i],b[j-i]) for i in range(j+1)) for j in range(O)])
+k0=np.array([0,0,1.]);P0=np.diag([1.,1,0])
+def coef(Bv,a,T=1.,N=40):
+    B=Bv.reshape(3,3); 
+    def rhs(k,u,d):
+        sh=lambda x:np.concatenate([0*x[:1],x[:-1]])
+        dk=-sh(k@B)                     # -(B^T k)
+        k2=mul(k,k,lambda x,y:x@y); inv=np.zeros(O);inv[0]=1/k2[0]
+        for j in range(1,O): inv[j]=-sum(k2[i]*inv[j-i] for i in range(1,j+1))/k2[0]
+        Bu=sh(np.einsum('ij,njl->nil',B,u)); kb=mul(k,Bu,lambda x,y:x@y); lam=mul(inv,kb,lambda x,y:x*y)
+        du=-Bu+2*mul(k,lam,np.outer)-a*mul(k2,u,lambda x,y:x*y)
+        return dk,du,u+sh(np.einsum('ij,njl->nil',B,d))
+    k=np.zeros((O,3));k[0]=k0;u=np.zeros((O,3,3));u[0]=P0;d=0*u;h=T/N
+    for _ in range(N):
+        y=(k,u,d);r1=rhs(*y);r2=rhs(*[p+h/2*q for p,q in zip(y,r1)]);r3=rhs(*[p+h/2*q for p,q in zip(y,r2)]);r4=rhs(*[p+h*q for p,q in zip(y,r3)])
+        k,u,d=[p+h/6*(x+2*yy+2*z+ww) for p,x,yy,z,ww in zip(y,r1,r2,r3,r4)]
+    Y=u+np.concatenate([0*d[:1],np.einsum('ij,njl->nil',B,d)[:-1]]); return .5*np.einsum('nij,ji->n',Y,P0)
+ex={}
+for a in (0,.5,1,2,.4925,.99,5):
+    ex[a]=[(mean2(lambda b:coef(b,a,N=N)[2]),mean4(lambda b:coef(b,a,N=N)[4])) for N in (20,40)]
+    print('exact a=%g  s2 %.6f  s4 %.6f   (half the steps: %.6f)'%(a,*ex[a][1],ex[a][0][1]),flush=True)
+t,r,x,a=sp.symbols('t r x a',positive=True); R=sp.Rational
+c0,al0,al1,ga0,ga1=R(4,15),-R(4,15),-R(2,15),-R(1,15),R(1,30)
+lg=lambda f:sp.expand(2*a*sp.diff(f,a))
+def J(f): return sp.integrate(sp.expand(f),(t,0,t)) if False else sp.simplify(sp.integrate(f.subs(t,x),(x,0,t)))
+g0=sp.exp(-a*t)
+def step(gm_ins_pairs,gh):          # source at next order
+    s=-c0*t*gh
+    for gm,ins in gm_ins_pairs:
+        Jg=J(gm); ker=lambda T:t*(al0*gm+al1*lg(gm)).subs(t,T)+(ga0*Jg+ga1*lg(Jg)).subs(t,T)
+        s+=a*sp.integrate(sp.expand(sp.expand(ker(t-r))*ins),(r,0,t))
+    return sp.simplify(sp.integrate(sp.expand(sp.exp(a*x)*s.subs(t,x)),(x,0,t))*sp.exp(-a*t))
+b0=g0.subs(t,r); g1=step([(g0,b0)],g0); i1=g1.subs(t,r)
+cb=sp.expand(g1*sp.exp(a*(t-r)))                               # carried back, linear
+cf=sp.expand(cb-g0*sp.exp(2*a*(t-r))*g1.subs(t,t-r))           # carried back, divided by full
+ch={'printed':[(g1,b0),(g0,i1)],'bent linear':[(g0,i1)],'k linear':[(g1,b0)],'both linear':[],'back/full':[(g1,b0),(g0,cf)],'back/linear':[(g1,b0),(g0,cb)],'back+bent lin':[(g0,cb)]}
+print('g1 =',sp.factor(g1))
+for nm,p in ch.items():
+    g2=step(p,g1); print('%-12s'%nm,[ '%.6f'%float(sp.N(sp.limit(g2,a,0).subs(t,1) if v==0 else g2.subs({t:1,a:v}))) for v in (0,.5,1,2,5)],flush=True)
+print('second order',[ '%.6f'%float(g1.subs({t:1,a:v})) for v in (.5,1,2)])

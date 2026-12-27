@@ -1,0 +1,8 @@
+from mine2 import *
+rng=np.random.default_rng(77); A=np.zeros((3,3)); A[0,1]=4.; gam=lambda t:0*t
+k=np.array([1.,0,1]); q=-k; a=pr(q)@(rng.normal(size=3)+1j*rng.normal(size=3))
+print('q=-k: exact %.1e form with 0/0 terms dropped %.1e'%(abs(exact(A,.02,k,q,a,.6,100,gam)).max(),abs(form2(A,.02,k,q,a,.6,20,gam)).max()))
+# zero wave as the NUDGED wave (needed for G_m at m=0): path reading, second order, k=0
+k=np.zeros(3); q=np.array([0.,1,-1]); a=pr(q)@(rng.normal(size=3)+1j*rng.normal(size=3))
+import mine2
+ex=exact(A,.02,k,q,a,.6,200,gam); print('k=0 nudge, exact second-order path answer max %.2e'%abs(ex).max())

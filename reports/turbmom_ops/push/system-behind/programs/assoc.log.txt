@@ -1,0 +1,7 @@
+t k V = [0, 0.25, 0.5, 1, 2, 4]
+4 random           associativity misfit 1.1e+00  [1.     0.757  0.4618 0.3296 0.1737 0.0633]
+4 unmixed, turned  associativity misfit 4.7e-16  [1. 1. 1. 1. 1. 1.]
+16 random           associativity misfit 1.3e+00  [ 1.      0.251   0.0326  0.0012 -0.001   0.0024]
+16 unmixed, turned  associativity misfit 6.0e-16  [1. 1. 1. 1. 1. 1.]
+48 random           associativity misfit 1.4e+00  [ 1.00e+00  1.98e-02 -1.60e-03 -1.00e-04 -2.00e-04  1.00e-04]
+48 unmixed, turned  associativity misfit 9.1e-16  [1. 1. 1. 1. 1. 1.]

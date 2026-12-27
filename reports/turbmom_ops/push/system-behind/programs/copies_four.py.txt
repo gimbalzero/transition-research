@@ -1,0 +1,12 @@
+"""Order s^4 at age 1 for the copies on paths in the uniform random gradient (same couplings at every s, sizes N and 2N)."""
+import numpy as np, uniform as U
+H=.25
+for kv in (0.,1.):
+    for N,M in ((30,12),(60,6)):
+        r=[]
+        for sd in range(M):
+            v=[]
+            for s in (0,H,2*H):
+                U.rng=np.random.default_rng(100+sd); v.append(U.copies(kv,1.,16,s,N,1)[0,-1])
+            r.append([(16*(v[1]-v[0])-(v[2]-v[0]))/(12*H**2),((v[2]-v[0])-4*(v[1]-v[0]))/(12*H**4)])
+        r=np.array(r);print('kap %.0f N=%d  s^2 %.5f(%.0e)  s^4 %.5f(%.0e)'%(kv,N,r[:,0].mean(),r[:,0].std()/M**.5,r[:,1].mean(),r[:,1].std()/M**.5),flush=True)

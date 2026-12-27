@@ -1,0 +1,73 @@
+# own full solve of (3)-(8)+gain, as printed: G_k, G_m full inside, all births; waves |n_i|<=M solved, beyond linear
+import numpy as np, itertools, sys, time
+from scipy.linalg import expm
+from mine2 import pr,L,I
+e=lambda *a: np.einsum(*a,optimize=True)
+def solve(S,nu,Q,eps,T,n,M,mode,gfun,gam,want,tol=1e-10):
+    A=np.zeros((3,3)); A[0,1]=S; h=T/n; N=n+1; t=np.arange(N)*h; g=gfun(t); ga=gam(t)
+    W3=np.zeros((N,N,N))                              # W3[s,t,r]: trapezoid from s to t
+    for s in range(N):
+        for x in range(s+1,N): W3[s,x,s:x+1]=h; W3[s,x,s]=W3[s,x,x]=h/2
+    J3=W3.transpose(2,1,0)                            # J3[r,t,r1] weight r..t -> build below
+    def wave(w): return w[None]-S*t[:,None]*w[0]*np.array([0,1.,0])
+    cacheY={}
+    def Y(w):
+        c=tuple(w)
+        if c not in cacheY:
+            y=I; out=[I]; sub=4; hh=h/sub; f=lambda x:L(w-S*x*w[0]*np.array([0,1.,0]),A,nu)
+            for i in range(n):
+                for r in range(sub):
+                    x=(i+r/sub)*h; a=f(x)@y; b=f(x+hh/2)@(y+hh/2*a); cc=f(x+hh/2)@(y+hh/2*b); d=f(x+hh)@(y+hh*cc); y=y+hh/6*(a+2*b+2*cc+d)
+                out.append(y)
+            cacheY[c]=np.array(out)
+        return cacheY[c]
+    low=(np.arange(N)[:,None]>=np.arange(N)[None])
+    def lin(w):
+        y=Y(w); P=np.array([pr(x) for x in wave(w)]); return e('tij,rjk,rkl->tril',y,np.linalg.inv(y),P)*low[...,None,None]
+    sol={w:lin(np.array(w,float)) for w in itertools.product(range(-M,M+1),repeat=3)}; key=lambda w: tuple(int(round(x)) for x in w)
+    linc={}
+    def G(w):
+        c=key(w)
+        if c in sol: return sol[c]
+        if c not in linc: linc[c]=lin(np.array(c,float))
+        return linc[c]
+    half=[w for w in sol if w>(0,0,0)]; signs=[s*np.array(q,float) for q in Q for s in (1,-1)]
+    def part(q):
+        y=Y(q)@pr(q); R=e('tij,tkj->tik',y,y)*eps*(g*g)[:,None,None]
+        if mode=='given': return e('tij,rkj->trik',y,y)*eps*(g[:,None]*g[None])[...,None,None]
+        c=e('trij,rjk->trik',G(q),R)*(g[:,None]/g[None])[...,None,None]; up=c.transpose(1,0,3,2); d=low&low.T
+        return c*low[...,None,None]+up*(low.T&~low)[...,None,None]
+    for it in range(60):
+        C={tuple(q):part(q) for q in signs}; new={}
+        for w0 in half:
+            w=np.array(w0,float); kt=wave(w); Gk=sol[w0]; F=np.zeros((N,N,3,3)); k2=(kt*kt).sum(1); Pk=np.array([pr(x) for x in kt]); tw=e('ij,tj,tk->tik',A.T-A,kt,kt)/k2[:,None,None]
+            for q in signs:
+                m0=w+q
+                if abs(m0).max()<1e-9: continue
+                qt=wave(q); mt=wave(m0); Cq=C[tuple(q)]; Gm=G(m0); m2=(mt*mt).sum(1); q2=(qt*qt).sum(1)
+                ck=e('raij,aj->rai',Cq,kt)                       # C(r,a)k(a)
+                c=e('sta,rai->stri',W3,ck)                       # c(t,r;s)=int_s^t
+                ctt=e('stti->sti',c); crt=e('sra,tai->stri',W3,ck) # c(r,t;s)=int_s^r C(t,a)k(a)
+                Pq=e('tij,tj->ti',Pk,qt); H=2*e('ti,sti,tj,tk->stjk',kt,ctt,Pq,Pq)/m2[None,:,None,None]
+                qG=e('rj,rsjk->rsk',qt,Gk); kc=e('ri,stri->str',kt,c)
+                N1=e('str,rsij->strij',kc,Gk)+e('stri,rsj->strij',c,qG)
+                Sg=e('str,trij,strjk->stik',W3,Gm,N1)
+                j=e('rta,arij,ai->trj',W3,Gm,qt)                 # int_r^t
+                N2=e('stri,rsj->strij',crt,qG)-e('trij,rj,trl,rslk->trsik',Cq,kt,j,Gk).transpose(2,0,1,3,4)-e('trij,trj,rsk->trsik',Cq,j,qG).transpose(2,0,1,3,4)
+                Zg=e('str,strij->stij',W3,N2)
+                Bm=2*e('ti,tj,jk->tik',mt,mt,A)/m2[:,None,None]-nu*(m2-k2)[:,None,None]*I+tw
+                Bq=2*e('ti,tj,jk->tik',qt,qt,A)/q2[:,None,None]-nu*(q2-k2)[:,None,None]*I+tw+ga[:,None,None]*I
+                F+=e('tij,tjk,stkl->stil',Pk,Bm,Sg)+e('tij,tjk,stkl->stil',Pk,Bq,Zg)-e('stij,tsjk->stik',H,Gk)
+            y=Y(w); yi=np.linalg.inv(y); D=e('str,rij,srjk->stik',W3,yi,F)
+            new[w0]=(e('tij,stjk->tsik',y,D)+lin(w))*low[...,None,None]
+        d=max(abs(new[w]-sol[w]).max() for w in half)
+        for w in half: sol[w]=new[w]; sol[tuple(-x for x in w)]=new[w]
+        if d<tol: break
+    return [G(np.array(w,float))[-1,0] for w in want]+[G(np.array(want[0],float))[-1,n//2]],it,d
+if __name__=="__main__":
+    Q=[(0,1,1),(1,-1,0)]; k=(1,1,1); g=lambda t:np.exp(-.4*t*t); ga=lambda t:-.8*t; t0=time.time(); np.set_printoptions(precision=5,suppress=True)
+    for mode in ('given','GR'):
+        r=[]
+        for n in (6,12,24):
+            x,it,d=solve(2.,.05,Q,.5,1.,n,1,mode,g,ga,[k]); r.append(np.array(x)); print(mode,n,'rounds',it,'%.0e'%d,'%.0fs'%(time.time()-t0),flush=True)
+        a=(4*r[1]-r[0])/3; b=(4*r[2]-r[1])/3; z=(16*b-a)/15; print('born 0:\n',z[0],'\nborn T/2:\n',z[1],'\nlast extrapolation moved',abs(z-b).max(),flush=True)

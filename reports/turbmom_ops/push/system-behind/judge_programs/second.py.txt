@@ -1,0 +1,78 @@
+"""Own check: path system at second order in one partner pair, graded algebra, against (3)-(8) by nested Gauss points."""
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import expm
+pj=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+Ls=lambda k,A,nu:-A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*np.eye(3)
+eps=np.zeros((3,3,3))
+for i,j,k in ((0,1,2),(1,2,0),(2,0,1)): eps[i,j,k]=1;eps[i,k,j]=-1
+G=[(0,1,0),(0,0,1),(1,0,0),(1,1,0),(1,0,1),(1,1,1)]     # (nudge, +q, -q)
+def system(k0,q0,A,nu,a,nud,T,quad):
+    w0={g:g[0]*k0+(g[1]-g[2])*q0 for g in G}
+    pairs={g:[(x,tuple(np.subtract(g,x))) for x in G if tuple(np.subtract(g,x)) in G] for g in G}
+    def K1(p,xi,r): return (1j*p@xi)*1j*r-1j*p*(xi@(1j*r))              # vector operator index i
+    def K2(p,x,q,y,r): return .5*(np.einsum('lab,icd,a,c,b,d,l->i',eps,eps,1j*p,x,1j*q,y,1j*r)+np.einsum('lab,icd,a,c,b,d,l->i',eps,eps,1j*q,y,1j*p,x,1j*r))
+    def rhs(t,Y):
+        E=expm(-A.T*t); W={g:E@w0[g] for g in G}; dW={g:-A.T@W[g] for g in G}
+        Y=Y.reshape(2,6,3);U=dict(zip(G,Y[0]));X=dict(zip(G,Y[1])); dX={g:U[g]+A@X[g] for g in G};dU={};lam={}
+        def D(f,g,skip=True):       # (D_i f)_g without the d_i part, f: dict scalars
+            o=sum((K1(W[x],X[x],W[y])*f[y] for x,y in pairs[g]),np.zeros(3,complex))
+            if quad and g==(1,1,1):
+                for z in G[:3]:
+                    x,y=[h for h in G[:3] if h!=z]; o=o+K2(W[x],X[x],W[y],X[y],W[z])*f[z]
+            return o
+        def DU(f,g): return np.array([D({h:f[h][j] for h in f},g) for j in range(3)]).T   # [i,j]
+        def con(W_,X_,U_,g):        # nonlinear part of D_i u_i
+            K=lambda p,x,r:(1j*p@x)*1j*r-1j*p*(x@(1j*r))
+            o=sum(K(W_[x],X_[x],W_[y])@U_[y] for x,y in pairs[g])
+            if quad and g==(1,1,1):
+                for z in G[:3]:
+                    x,y=[h for h in G[:3] if h!=z]; o=o+K2(W_[x],X_[x],W_[y],X_[y],W_[z])@U_[z]
+            return o
+        # W_j = D_j u, all grades
+        Du={}
+        for g in G: Du[g]=np.outer(1j*W[g],U[g])+DU({h:U[h] for h in G},g)
+        for g in G:                 # grades in rising order
+            f=-A@U[g]
+            if nu:
+                f=f+nu*(1j*W[g]@Du[g]+np.einsum('iij->j',np.array([[D({h:Du[h][m][j] for h in G},g) for j in range(3)] for m in range(3)]).transpose(0,2,1)))
+            f=f-D({h:lam.get(h,0) for h in G},g)
+            low=[h for h in G if h in dU]; Ud={h:dU.get(h,np.zeros(3,complex)) for h in G}; e=1e-3
+            z=lambda s:con({h:W[h]+s*dW[h] for h in G},{h:X[h]+s*dX[h] for h in G},{h:U[h]+s*Ud[h] for h in G},g)
+            c=(8*(z(e)-z(-e))-(z(2*e)-z(-2*e)))/(12*e)          # polynomial of degree <=6
+            lam[g]=(1j*W[g]@f+1j*dW[g]@U[g]+c)/(-(W[g]@W[g])); dU[g]=f-1j*W[g]*lam[g]
+        return np.concatenate([[dU[g] for g in G],[dX[g] for g in G]]).ravel()
+    y=np.zeros((2,6,3),complex);y[0,0]=a;y[0,1]=a.conj();y[0,2]=nud
+    s=solve_ivp(rhs,(0,T),y.ravel(),method='DOP853',rtol=1e-10,atol=1e-12); return pj(expm(-A.T*T)@k0)@s.y[:,-1].reshape(2,6,3)[0,5]
+def form(k0,q0,A,nu,a,nud,T,n):
+    x,w=np.polynomial.legendre.leggauss(n);x=(x+1)/2;w=w/2
+    wv=lambda w0,t:expm(-A.T*t)@w0
+    def prop(w0):
+        s=solve_ivp(lambda t,Y:(Ls(wv(w0,t),A,nu)@Y.reshape(3,3)).ravel(),(0,T),np.eye(3).ravel(),method='DOP853',rtol=1e-12,atol=1e-14,dense_output=True)
+        return lambda t:s.sol(t).reshape(3,3)
+    Fk=prop(k0);tot=np.zeros(3,complex)
+    for q,b in ((q0,a),(-q0,a.conj())):
+        Fq,Fm=prop(q),prop(k0+q); v=lambda t:Fq(t)@b
+        for t,wt in zip(x*T,w*T):
+            k,qt=wv(k0,t),wv(q,t);m=k+qt;P=pj(k)
+            sg=lambda T1:sum(T1*w[i]*(v(T1*x[i]).conj()@wv(k0,T1*x[i])) for i in range(n))   # int_0^T1 v* . k
+            B=lambda z:2*np.outer(z,z@A)/(z@z)-nu*(z@z-k@k)*np.eye(3)+np.outer((A.T-A)@k,k)/(k@k)
+            st=sg(t);ct=v(t)*st;S=np.zeros(3,complex);Z=0*S
+            for r,wr in zip(x*t,w*t):
+                kr,qr=wv(k0,r),wv(q,r);mr=kr+qr;Gmr=Fm(t)@np.linalg.solve(Fm(r),pj(mr));c=v(r)*st;gk=Fk(r)@nud
+                S+=wr*Gmr@((kr@c)*gk+c*(qr@gk))
+                j=0;Fi=np.linalg.solve(Fm(r),pj(mr))
+                for r1,w1 in zip(r+x*(t-r),w*(t-r)): j=j+w1*(wv(q,r1)@(Fm(r1)@Fi))
+                Cs=np.outer(v(t),v(r).conj()).conj(); crt=v(t)*sg(r)
+                Z+=wr*(crt.conj()*(qr@gk)-Cs@(kr*(j@gk)+j*(qr@gk)))
+            f=-2*(k@ct)*(P@qt)*((P@qt)@(Fk(t)@nud))/(m@m)+P@(B(m)@S+B(qt)@Z)
+            tot=tot+wt*(Fk(T)@np.linalg.solve(Fk(t),f))
+    return pj(wv(k0,T))@tot
+rg=np.random.default_rng(78)
+for c in range(3):
+    A=[None,rg.normal(size=(3,3))*.8,np.array([[0,3.,0],[0,0,0],[0,0,0]])][c]
+    if c==0:A=np.zeros((3,3))
+    A=A-np.trace(A)/3*np.eye(3);nu=[.15,.08,.05][c];T=[1.,1.2,.9][c]
+    k0,q0=rg.normal(size=3),rg.normal(size=3);a=pj(q0)@(rg.normal(size=3)+1j*rg.normal(size=3));nd=pj(k0)@rg.normal(size=3)
+    s1=system(k0,q0,A,nu,a,nd,T,False);s2=system(k0,q0,A,nu,a,nd,T,True);f=[form(k0,q0,A,nu,a,nd,T,n) for n in (9,14)]
+    N=np.linalg.norm;print('case',c,'size %.4f'%N(s1),'miss vs form %.1e'%(N(s1-f[1])/N(s1)),'form 9 vs 14 pts %.1e'%(N(f[0]-f[1])/N(s1)),'quadratic part of D in/out %.1e'%(N(s1-s2)/N(s1)),flush=True)

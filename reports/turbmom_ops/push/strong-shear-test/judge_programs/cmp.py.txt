@@ -1,0 +1,4 @@
+import numpy as np
+D={N:np.load(f) for N,f in ((24,'N_24_160_5.npy'),(32,'L_32_200_5.npy'),(40,'L_40_240_5.npy'))}
+for a,b in ((24,32),(24,40),(32,40)):
+    d=D[a]-D[b]; print(a,b,'worst of 4 pairs, ages .25..2',np.round(np.linalg.norm(d,2,(2,3)).max(1),3)[1:],'mean of 4',np.round(np.linalg.norm(d.mean(1),2,(1,2)),3)[1:],'rms pair',np.round(np.sqrt((np.linalg.norm(d,2,(2,3))**2).mean(1)),3)[1:])

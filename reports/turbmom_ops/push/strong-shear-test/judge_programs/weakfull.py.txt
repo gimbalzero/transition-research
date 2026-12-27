@@ -1,0 +1,8 @@
+from full import *; from mine2 import exact
+g=lambda t:np.exp(-.4*t*t); ga=lambda t:-.8*t; A=np.zeros((3,3)); A[0,1]=2.; k=np.array([1.,1,1]); q=np.array([0.,1,1])
+U=np.linalg.svd(q[None])[2][1:]; ex=sum(exact(A,.05,k,q,u+0j,1.,200,ga) for u in U).real
+for mode in ('given','GR'):
+    r=[]
+    for n in (12,24):
+        p,m=[solve(2.,.05,[(0,1,1)],x,1.,n,1,mode,g,ga,[(1,1,1)])[0][0] for x in (1e-3,-1e-3)]; r.append((p-m)/2e-3)
+    b=(4*r[1]-r[0])/3; print(mode,'second-order part of my full solver against exact, miss %.1e'%(abs(b-ex).max()/abs(ex).max()))

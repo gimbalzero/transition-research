@@ -1,0 +1,75 @@
+"""The path system  u' = -A u - D_i lam + nu D_j D_j u,  D.u = 0,  xi' = u + A xi,  D_i = d_i + (div xi) d_i - (d_i xi_l) d_l
+(only pairs multiply: what is of second order in xi inside D is LEFT OUT), at second order in one partner pair +-q, against
+the printed kernel (3)-(8) with linear answers. Random couplings give the same second order: one pairing, weight 1."""
+import numpy as np, sys
+from sieglinde_kernel import rates,pj,L0
+def K(p,x,r,f):                      # K_i[xi_p] f_r, returns index i first
+    f=np.asarray(f); return np.multiply.outer(-r*(p@x)+p*(r@x),f)
+def dcon(p,x,r,u,dp,dx,dr,du):       # K_i[xi_p]u_i and its time derivative
+    f=lambda p,x,r,u:-(r@u)*(p@x)+(p@u)*(r@x)
+    return f(p,x,r,u), f(dp,x,r,u)+f(p,dx,r,u)+f(p,x,dr,u)+f(p,x,r,du)
+def solve(w,dw,u,rhs,c1d):           # u'=rhs - i w lam with i w.u + c1 = 0 -> derivative
+    # i w.u' + i dw.u + c1d = 0
+    lam=(1j*w@rhs+1j*dw@u+c1d)/(-(w@w)); return rhs-1j*w*lam,lam
+def rhsall(y,k0,q0,A,nu,F):
+    k=F@k0;q=F@q0;m=k+q;n=k-q; dk,dq,dm,dn=[-A.T@w for w in (k,q,m,n)]
+    W={'k':k,'q':q,'b':-q,'m':m,'n':n}; dW={'k':dk,'q':dq,'b':-dq,'m':dm,'n':dn}
+    U={s:y[i] for i,s in enumerate('kqbmn2')}; X={s:y[6+i] for i,s in enumerate('kqbmn2')}
+    dU={};lam={};dX={s:U[s]+A@X[s] for s in 'kqbmn2'}
+    for s in 'kqb': dU[s],lam[s]=solve(W[s],dW[s],U[s],-A@U[s]-nu*(W[s]@W[s])*U[s],0)
+    def pair(a,b,w):                 # K[xi_a] on field b: force, constraint derivative
+        g=K(W[a],X[a],W[b],lam[b])
+        v=np.einsum('i,ij->j',1j*w,K(W[a],X[a],W[b],U[b]))+np.einsum('iij->j',K(W[a],X[a],W[b],np.multiply.outer(1j*W[b],U[b])))
+        c=dcon(W[a],X[a],W[b],U[b],dW[a],dX[a],dW[b],dU[b])[1]
+        return -g+nu*v,c
+    for s,z in (('m','q'),('n','b')):
+        f1,c1=pair(z,'k',W[s]);f2,c2=pair('k',z,W[s])
+        dU[s],lam[s]=solve(W[s],dW[s],U[s],-A@U[s]-nu*(W[s]@W[s])*U[s]+f1+f2,c1+c2)
+    f=-A@U['2']-nu*(k@k)*U['2'];c=0
+    for s,z in (('m','b'),('n','q')):
+        for a,b in ((z,s),(s,z)):
+            f1,c1=pair(a,b,k); f=f+f1;c=c+c1
+    for a,b,e in (('q','b','k'),('b','q','k'),('q','k','b'),('b','k','q'),('k','q','b'),('k','b','q')):
+        w=W[b]+W[e]; f=f+nu*np.einsum('iij->j',K(W[a],X[a],w,K(W[b],X[b],W[e],U[e])))
+    dU['2'],_=solve(k,dk,U['2'],f,c)
+    return np.array([dU[s] for s in 'kqbmn2']+[dX[s] for s in 'kqbmn2'])
+from scipy.linalg import expm
+def paths(k0,q0,A,nu,a,nud,T,n):
+    y=np.zeros((12,3),complex); y[0]=nud;y[1]=a;y[2]=a.conj()
+    m0,n0=k0+q0,k0-q0; h=T/n; E=expm(-A.T*h/2); F=np.eye(3); out=[0*nud]
+    for i in range(n):
+        F1=E@F;F2=E@F1
+        g=lambda y,F:rhsall(y,k0,q0,A,nu,F)
+        a1=g(y,F);a2=g(y+h/2*a1,F1);a3=g(y+h/2*a2,F1);a4=g(y+h*a3,F2)
+        y=y+h/6*(a1+2*a2+2*a3+a4);F=F2; out.append(pj(F@k0)@y[5])
+    return np.array(out)
+def bare(w0,A,nu,T,n):
+    h=T/n;E=expm(-A.T*h/2);F=np.eye(3);G=np.eye(3)-0;G=pj(w0);O=[G];w=[w0]
+    for i in range(n):
+        F1=E@F;F2=E@F1;L=[L0(X@w0,A,nu) for X in (F,F1,F2)]
+        a1=L[0]@G;a2=L[1]@(G+h/2*a1);a3=L[1]@(G+h/2*a2);a4=L[2]@(G+h*a3)
+        G=G+h/6*(a1+2*a2+2*a3+a4);F=F2;O.append(G);w.append(F@w0)
+    return np.array(w),np.array(O)
+def two(w0,A,nu,T,n):               # G(t,r) for all t>=r
+    w,_=bare(w0,A,nu,T,n);O=np.zeros((n+1,n+1,3,3))
+    for r in range(n+1):
+        if r==n: O[n,n]=pj(w[n]);continue
+        O[r:,r]=bare(w[r],A,nu,T*(n-r)/n,n-r)[1]
+    return w,O
+def form(k0,q0,A,nu,a,nud,T,n):
+    kt,Gk=bare(k0,A,nu,T,n);tot=0
+    for q,b in ((q0,a),(-q0,a.conj())):
+        qt,Gq=bare(q,A,nu,T,n);mt,Gm=two(k0+q,A,nu,T,n); v=Gq@b
+        C=np.einsum('ti,rj->trij',v,v.conj()); H,M=rates(kt,qt,mt,Gk.astype(complex),Gm,C,A,nu,T/n); tot=tot+H+M
+    g=np.zeros(3,complex);h=T/n;kt2,Gfull=two(k0,A,nu,T,n)
+    s=np.einsum('rij,rjl,l->ri',Gfull[n],tot,nud); return h*(s.sum(0)-.5*(s[0]+s[-1]))
+if __name__=='__main__':
+    rng=np.random.default_rng(3)
+    for c in range(6):
+        A=rng.normal(size=(3,3))*[0,1,1,2,1.5,3][c];A-=np.trace(A)/3*np.eye(3); nu=[.2,0,.1,.05,.1,.02][c]
+        if c==4:A=np.array([[0,2.,0],[0,0,0],[0,0,0]])
+        k0,q0=rng.normal(size=3),rng.normal(size=3); a=pj(q0)@(rng.normal(size=3)+1j*rng.normal(size=3)); nud=pj(k0)@rng.normal(size=3)
+        T=[1.,1.,1.,1.,1.,.3][c]
+        P=[paths(k0,q0,A,nu,a,nud,T,n)[-1] for n in (100,200)]; f=[form(k0,q0,A,nu,a,nud,T,n) for n in (20,40,80)]
+        r=[(4*f[i+1]-f[i])/3 for i in (0,1)]; rr=(16*r[1]-r[0])/15
+        s=np.linalg.norm(P[1]); print('|A|=%.1f nu=%.2f size %.3f  path system steps %.0e  form steps %.0e  MISS %.1e'%(np.linalg.norm(A),nu,s,np.linalg.norm(P[1]-P[0])/s,np.linalg.norm(rr-r[1])/s,np.linalg.norm(P[1]-rr)/s),flush=True)

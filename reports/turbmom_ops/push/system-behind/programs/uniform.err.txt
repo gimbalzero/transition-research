@@ -1,0 +1,18 @@
+/tmp/claude-0/s/755704392552/scratchpad/hildburg.P2c79x/programs/uniform.py:30: RuntimeWarning: overflow encountered in multiply
+  return s*s*K[:,0]*np.sum(w*ins*(t[i]*(co[1]*gm+co[2]*gl)[:,rv]+co[3]*r+(co[4]*J+co[5]*Jl)[:,rv]),1)
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1339: RuntimeWarning: invalid value encountered in multiply
+  out[tuple(slice1)] = a * f[tuple(slice2)] + b * f[tuple(slice3)] \
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1339: RuntimeWarning: invalid value encountered in add
+  out[tuple(slice1)] = a * f[tuple(slice2)] + b * f[tuple(slice3)] \
+/tmp/claude-0/s/755704392552/scratchpad/hildburg.P2c79x/programs/uniform.py:26: RuntimeWarning: invalid value encountered in divide
+  if 'back' in choice: ins=g[:,[i]]/g[:,:i+1][:,rv]
+/tmp/claude-0/s/755704392552/scratchpad/hildburg.P2c79x/programs/uniform.py:30: RuntimeWarning: invalid value encountered in add
+  return s*s*K[:,0]*np.sum(w*ins*(t[i]*(co[1]*gm+co[2]*gl)[:,rv]+co[3]*r+(co[4]*J+co[5]*Jl)[:,rv]),1)
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/tmp/claude-0/s/755704392552/scratchpad/hildburg.P2c79x/programs/uniform.py:26: RuntimeWarning: overflow encountered in divide
+  if 'back' in choice: ins=g[:,[i]]/g[:,:i+1][:,rv]
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/tmp/claude-0/s/755704392552/scratchpad/hildburg.P2c79x/programs/uniform.py:27: RuntimeWarning: overflow encountered in multiply
+  elif 'blin' in choice: ins=g[:,[i]]*np.exp(K*(t[i]-r))

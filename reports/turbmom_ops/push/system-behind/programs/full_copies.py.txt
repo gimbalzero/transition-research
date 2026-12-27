@@ -1,0 +1,48 @@
+"""Full path system, N copies, waves |n_i|<=1 (26, real fields), random symmetric couplings phi/sqrt N, shear A, viscosity.
+Checks: kinetic-energy balance (production - loss), D.u = 0. Uniform shifts have no wave and never enter D."""
+import numpy as np, itertools
+from assoc_tools import sym
+def build(N,seed):
+    r=np.random.default_rng(seed); W0=np.array([w for w in itertools.product((-1,0,1),repeat=3) if any(w)],float)
+    ix={tuple(w):i for i,w in enumerate(W0)}; neg=np.array([ix[tuple(-w)] for w in W0])
+    T=[(i,j,ix[tuple(W0[i]-W0[j])]) for i in range(26) for j in range(26) if tuple(W0[i]-W0[j]) in ix]
+    return r,W0,neg,np.array(T)
+class Sys:
+    def __init__(s,N,A,nu,seed,phi): s.N,s.A,s.nu=N,A,nu; s.r,s.W0,s.neg,s.T=build(N,seed); s.phi=phi
+    def W(s,F): return s.W0@F.T
+    def Dm(s,xi,W):                       # D_i as matrices (copy,wave)x(copy,wave): i r_i delta + phi K
+        N=s.N;D=np.zeros((3,N,26,N,26),complex); i,j,p=s.T.T
+        x=np.einsum('abc,bwl->acwl',s.phi,xi)            # a c wave l
+        P,R=W[p],W[j]; xx=x[:,:,p]                       # a c t l
+        val=-np.einsum('ti,actl,tl->iact',R,xx,P)+np.einsum('ti,actl,tl->iact',P,xx,R)
+        D[:,:,i,:,j]+=val.transpose(3,0,1,2)
+        for a in range(N): D[:,a,range(26),a,range(26)]+=1j*W.T
+        return D.reshape(3,26*N,26*N)
+    def rhs(s,xi,u,F,full=False):
+        N=s.N;W=s.W(F);dW=-W@s.A;D=s.Dm(xi,W);v=u.reshape(-1,3); xd=u+xi@s.A.T
+        f=-v@s.A.T
+        if s.nu: f=f+s.nu*sum(D[i]@(D[i]@v) for i in range(3))
+        e=1e-5                                            # time derivative of D (exact up to e^2; D is quadratic in (xi,W))
+        Dd=(s.Dm(xi+e*xd,W+e*dW)-s.Dm(xi-e*xd,W-e*dW))/(2*e)
+        b=sum(D[i]@f[:,i]+Dd[i]@v[:,i] for i in range(3)); L=sum(D[i]@D[i] for i in range(3)); lam=np.linalg.lstsq(L,b,rcond=1e-12)[0]
+        g=f-np.stack([D[i]@lam for i in range(3)],1); return xd,g.reshape(u.shape),D,v
+def go(N,A,nu,T,n,phi,amp,seed=5):
+    from scipy.linalg import expm
+    s=Sys(N,A,nu,seed,phi);W=s.W0;u=s.r.normal(size=(N,26,3))+1j*s.r.normal(size=(N,26,3)); u=(u+u[:,s.neg].conj())/2
+    u-=np.einsum('awj,wj,wi->awi',u,W,W/(W**2).sum(1)[:,None]);u*=amp;xi=0*u;h=T/n;E=expm(-A.T*h/2);F=np.eye(3);en=[];work=[]
+    def info(xi,u,F):
+        _,_,D,v=s.rhs(xi,u,F);return .5*np.sum(abs(v)**2),-np.real(np.sum(v.conj()*(v@A.T)))-nu*sum(np.sum(abs(D[i]@v)**2) for i in range(3)),np.linalg.norm(sum(D[i]@v[:,i] for i in range(3)))/np.linalg.norm(v)
+    e0,w0,_=info(xi,u,F);wk=0;wl=w0
+    for i in range(n):
+        F1=E@F;F2=E@F1;g=lambda x,u,F:s.rhs(x,u,F)[:2]
+        a=g(xi,u,F);b=g(xi+h/2*a[0],u+h/2*a[1],F1);c=g(xi+h/2*b[0],u+h/2*b[1],F1);d=g(xi+h*c[0],u+h*c[1],F2)
+        ws=[info(xi,u,F)[1],info(xi+h/2*a[0],u+h/2*a[1],F1)[1],info(xi+h/2*b[0],u+h/2*b[1],F1)[1],info(xi+h*c[0],u+h*c[1],F2)[1]]
+        xi=xi+h/6*(a[0]+2*b[0]+2*c[0]+d[0]);u=u+h/6*(a[1]+2*b[1]+2*c[1]+d[1]);F=F2;e,w,dv=info(xi,u,F);wk+=h/6*(ws[0]+2*ws[1]+2*ws[2]+ws[3])
+    W=s.W(F)
+    gx=np.sqrt(np.sum((W**2).sum(1)[None,:,None]*abs(xi)**2)/N)
+    print('N=%d |A|=%.1f nu=%.2f: E %.4f -> %.4f, balance miss %.1e, D.u %.1e | rms path gradient %.2f'%(N,np.linalg.norm(A),nu,e0/N,e/N,abs(e-e0-wk)/e0,dv,gx),flush=True)
+sh=np.array([[0,1.5,0],[0,0,0],[0,0,0]])
+for N in (1,4):
+    phi=sym(N,2) if N>1 else np.ones((1,1,1))
+    for A,nu in ((0*sh,0.),(sh,0.),(sh,.05)):
+        for n in (10,20,40): go(N,A,nu,1.,n,phi,.12)

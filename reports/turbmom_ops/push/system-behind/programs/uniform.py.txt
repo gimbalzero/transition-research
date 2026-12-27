@@ -1,0 +1,92 @@
+"""Partners so large that they are ONE random uniform gradient B, held in time, Gaussian, round, <B:B>=s^2. No main flow, viscosity nu, kap=nu k^2.
+exact: many draws. Forms: printed (3)-(8) and other ways of putting full answers in, partners given exactly (C constant in time).
+copies: the path system of page.md with X = random matrices of the same pair averages. Answer g = half the trace of G."""
+import numpy as np, sys
+rng=np.random.default_rng(11); k0=np.array([0,0,1.]); P0=np.diag([1.,1,0])
+th,wt=np.polynomial.legendre.leggauss(8); ph=np.arange(12)*np.pi/6+.1; eps=3e-3
+Q=[(eps*np.array([np.sqrt(1-c*c)*np.cos(f),np.sqrt(1-c*c)*np.sin(f),c]),w/24) for c,w in zip(th,wt) for f in ph]     # both signs are in it
+E=1/sum(w*2*eps**2 for q,w in Q)
+cov=np.zeros((9,9)); co=np.zeros(8)            # co: h, a0,a1, b0, c0,c1
+for q,w in Q:
+    R=E*(np.eye(3)-np.outer(q,q)/(q@q)); cov+=w*np.kron(R,np.outer(q,q)); m=k0+q; m2=m@m; Pm=np.eye(3)-np.outer(m,m)/m2; d=.5*np.log(m2); Rk=R@k0; q1=P0@q
+    tr=lambda M:.5*np.trace(P0@M@P0)
+    co[0]+=w*2*(k0@Rk)*tr(np.outer(q1,q1))/m2
+    a=-(m2-1)*tr(Pm@((k0@Rk)*np.eye(3)+np.outer(Rk,q))); Bq=1-q@q
+    b=Bq*tr(np.outer(Rk,q)); j=Pm@q; c=-Bq*tr(np.outer(Rk,j)+np.outer(R@j,q))
+    co[1:6]+=w*np.array([a,a*d,b,c,c*d])
+Lc=np.linalg.cholesky(cov+1e-13*np.eye(9))
+def form(kaps,T,n,s,choice):                      # kaps: grid uniform in ln kap, or [0]
+    h=T/n;t=np.arange(n+1)*h;nk=len(kaps);g=np.ones((nk,n+1));K=np.array(kaps)[:,None]
+    dl=(lambda f:0*f) if nk==1 else (lambda f:2*np.gradient(f,np.log(kaps),axis=0,edge_order=2))
+    lin=np.exp(-K*t); bent_lin='bl' in choice
+    def rate(i):
+        if i==0:return np.zeros(nk)
+        G=lin if bent_lin else g; gm=G[:,:i+1];gl=dl(gm); w=np.full(i+1,h);w[0]=w[-1]=h/2
+        J=np.concatenate([np.zeros((nk,1)),np.cumsum((gm[:,1:]+gm[:,:-1])/2*h,1)],1);Jl=dl(J); r=t[:i+1]; rv=slice(None,None,-1)
+        if 'back' in choice: ins=g[:,[i]]/g[:,:i+1][:,rv]
+        elif 'blin' in choice: ins=g[:,[i]]*np.exp(K*(t[i]-r))
+        elif 'kl' in choice: ins=lin[:,:i+1]
+        else: ins=g[:,:i+1]
+        return s*s*K[:,0]*np.sum(w*ins*(t[i]*(co[1]*gm+co[2]*gl)[:,rv]+co[3]*r+(co[4]*J+co[5]*Jl)[:,rv]),1)
+    f0=0*g[:,0]
+    for i in range(n):                            # exponential step for viscosity, trapezoid for the rest
+        e=np.exp(-K[:,0]*h); g[:,i+1]=e*(g[:,i]+h*f0); 
+        for _ in range(3):
+            f1=-s*s*co[0]*t[i+1]*g[:,i+1]+rate(i+1); g[:,i+1]=e*g[:,i]+h/2*(e*f0+f1)
+        f0=f1
+    return t,g
+def exact(kap,T,n,s,B):
+    h=T/n;N=len(B);B=s*B;k=np.tile(k0,(N,1));u=np.tile(P0[:,:2],(N,1,1));d=0*u
+    def f(k,u,d,I):                               # u = exp(-kap I) w, I = int k^2: no stiffness from viscosity
+        Bu=B@u;k2=(k*k).sum(1); return -np.einsum('nji,nj->ni',B,k),-Bu+2*k[:,:,None]*np.einsum('ni,nij->nj',k,Bu)[:,None,:]/k2[:,None,None],np.exp(-kap*I)[:,None,None]*u+B@d,k2
+    out=[np.ones(N)];I=np.zeros(N)
+    for i in range(n):
+        y=(k,u,d,I);a=f(*y);b=f(*[p+h/2*q for p,q in zip(y,a)]);c=f(*[p+h/2*q for p,q in zip(y,b)]);e=f(*[p+h*q for p,q in zip(y,c)])
+        k,u,d,I=[p+h/6*(q+2*r+2*v+w) for p,q,r,v,w in zip(y,a,b,c,e)]; Y=np.exp(-kap*I)[:,None,None]*u+B@d; out.append(.5*(Y[:,0,0]+Y[:,1,1]))
+    return np.array(out)
+def draws(N): B=rng.normal(size=(N//2,9))@Lc.T; B=np.concatenate([B,-B]);return B.reshape(-1,3,3)
+def copies(kap,T,n,s,N,M):
+    h=T/n;res=[]
+    for _ in range(M):
+        g=rng.normal(size=(9,N,N));g=(g+g.transpose(0,2,1))/np.sqrt(2*N);X=s*np.einsum('ab,bij->aij',Lc,g).reshape(3,3,N,N)   # X[i,l]=d_l v_i
+        kX=X[2]; I=np.eye(N); Xf=X.transpose(0,2,1,3).reshape(3*N,3*N); kXf=np.concatenate(list(kX),1)
+        def f(t,y,x):
+            n_=[k0[l]*I-t*kX[l] for l in range(3)]; nf=np.concatenate(n_,1); nn=sum(a@a for a in n_)
+            r=-kap*np.concatenate(np.split(y,3)and[nn@z for z in np.split(y,3)]) + kap*np.concatenate([n_[2]@z for z in np.split(Xf@x,3)])
+            lam=np.linalg.solve(nf@nf.T,2*kXf@y-nf@r); return r+nf.T@lam,y
+        y=np.zeros((3*N,2*N));y[:N,:N]=I;y[N:2*N,N:]=I;x=0*y;o=[1.]
+        for i in range(n):
+            t=i*h;a=f(t,y,x);b=f(t+h/2,y+h/2*a[0],x+h/2*a[1]);c=f(t+h/2,y+h/2*b[0],x+h/2*b[1]);d=f(t+h,y+h*c[0],x+h*c[1])
+            y=y+h/6*(a[0]+2*b[0]+2*c[0]+d[0]);x=x+h/6*(a[1]+2*b[1]+2*c[1]+d[1]);o.append(np.trace(y[:2*N])/(2*N))
+        res.append(o)
+    return np.array(res)
+CH={'printed':'','bent linear':'bl','k inside linear':'kl','both linear':'bl kl','carried back':'back','carried back, linear':'blin'}
+if __name__=='__main__':
+    print('coefficients',np.round(co[:6],5),' <B:B>=',np.trace(cov),' tr<BB>=%.1e'%np.einsum('ijji',cov.reshape(3,3,3,3)))
+    lk=np.exp(np.linspace(np.log(.02),np.log(12),65)); T=1.
+    pick=[np.argmin(abs(lk-v)) for v in (.5,1,2)]
+    B=draws(400000)
+    print('\nA. orders two and four in s at age 1 (coefficients of s^2, s^4)')
+    H=.25
+    def c24(F): g0,g1,g2=F(0),F(H),F(2*H); return (16*(g1-g0)-(g2-g0))/(12*H**2),((g2-g0)-4*(g1-g0))/(12*H**4)
+    tab={}
+    for nm,ch in CH.items():
+        G=[form(lk,T,60,s,ch)[1][:,-1] for s in (0,H,2*H)]; G0=[form([0.],T,60,s,ch)[1][0,-1] for s in (0,H,2*H)]
+        for kv,vals in [(0,G0)]+[(lk[p],[x[p] for x in G]) for p in pick]: tab[nm,kv]=c24(lambda s:vals[int(round(s/H))])
+    for kv in [0]+[lk[p] for p in pick]:
+        e=[exact(kv,T,30,s,B)[-1] for s in (0,H,2*H)]; e2,e4=c24(lambda s:e[int(round(s/H))]); pr=(e4[:200000]+e4[200000:])/2;p2=(e2[:200000]+e2[200000:])/2
+        cp=[copies(kv,T,20,s,40,1) for s in (0,)]
+        print('kap %.2f exact   %.5f(%.0e) %.5f(%.0e) |'%(kv,p2.mean(),p2.std()/447,pr.mean(),pr.std()/447),' '.join('%s %.5f %.5f;'%(nm,*tab[nm,kv]) for nm in CH),flush=True)
+    print('\nB. answers against age, s=1, ages 1 2 3 4 5 6 (exact: +-1 standard error, 99th percentile of draws, share of the strongest 1% of pairs)')
+    T=6.;st=[10,20,30,40,50,60]
+    for kv in (0,.25,1.):
+        e=exact(kv,T,240,1.,B[np.r_[0:20000,200000:220000]])[::4];pr=(e[:,:20000]+e[:,20000:])/2
+        print('kap %.2f exact'%kv,np.round(pr.mean(1)[st],4),'+-',np.round(pr.std(1)[st]/141,4))
+        print('   99% point',np.round(np.quantile(e,.99,axis=1)[st],3),' mean without strongest 1% each side',np.round([np.sort(p)[200:-200].mean() for p in pr[st]],4))
+        c=copies(kv,T,120,1.,40,6)[:,::2];print('   copies N=40',np.round(c.mean(0)[st],4),'+-',np.round(c.std(0)[st]/2.2,4)); c=copies(kv,T,120,1.,80,2)[:,::2];print('   copies N=80',np.round(c.mean(0)[st],4),flush=True)
+        for nm,ch in CH.items():
+            for n in (60,120):
+                if kv==0:g=form([0.],T,n,1.,ch)[1][0]
+                else:
+                    G=np.exp(np.log(kv)+np.linspace(-3,2.5,56)[:]*1.);p=np.argmin(abs(G-kv));g=form(G,T,n,1.,ch)[1][p]
+                print('   %-22s n=%d'%(nm,n),np.round(g[::n//60][st],4),flush=True)
