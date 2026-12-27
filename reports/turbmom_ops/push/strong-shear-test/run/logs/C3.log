@@ -8,3 +8,6 @@ block 4 done, 162 s, largest share at the net's edge 2.2e-02; reruns at finer st
 block 5 done, 159 s, largest share at the net's edge 5.8e-02; reruns at finer steps 0
 block 6 done, 172 s, largest share at the net's edge 2.3e-02; reruns at finer steps 0
 block 7 done, 165 s, largest share at the net's edge 5.1e-02; reruns at finer steps 0
+block 8 done, 91 s, largest share at the net's edge 2.3e-02; reruns at finer steps 0
+block 9 done, 84 s, largest share at the net's edge 1.8e-02; reruns at finer steps 0
+DONE exit 0
