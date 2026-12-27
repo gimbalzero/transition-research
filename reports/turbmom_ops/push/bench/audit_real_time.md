@@ -6,7 +6,7 @@
 Form 1c is a closed equation for the averages of swirls in turbulence, R, with a memory G: what swirls of an earlier time still do now. Here it is stepped in time between two walls at Re_tau 150, mean flow free, on a coarse net (8 x 8 waves, 28 modes) in a small box, from a made-up start. Question: do the swirls last? Equations: [bench.md](bench.md); program, runs, words and lines, all fixed before the runs: [real_time.md](real_time.md); what the terms mean exactly: [definitions.md](definitions.md).
 
 ## The claim, in the judge's words
-*27 December, 01:41 UTC: RT6, which drops nothing, has ended at t = 10 and agrees with neither cut run (largest <uv> off by up to 8.9% and 7.2%, line 5%). So the level in those ten units depends on the cut: [audit_whole_memory.md](audit_whole_memory.md), not judged yet.*
+*27 December: RT6, which keeps every birth, agrees with neither cut run to t = 10. Judged (Hartwig, `judge/push_bench_whole_memory_audit.md`). To be added to the wording below: "a run that keeps every birth, to t = 10 only, differs from this one by up to 8.9% in largest <uv>, so this one may not stand for the whole memory". Page: [audit_whole_memory.md](audit_whole_memory.md).*
 *Later the same day RT4x (memory cut at 3 units, to t = 20) gave the same word. The judge's joint wording for both runs is in [audit_window3.md](audit_window3.md) and is the one to quote.*
 > "Screen-grade, one start, one box, one coarse net: with its memory cut at 1.5 units, and with the bench's border and birth rule, form 1c keeps swirls alive for 20 units, from t = 10 on without a trend beyond 1% a unit. The exact equations on the same waves, averaged over 128 draws with one common mean flow and no plane-average swirl, also keep them alive; form 1c's energy ends about 28% higher. Half the step was tested to t = 8, twice the window and a finer border to t = 5; the later part, on which the word rests, has none of these checks. A window can make a state look steady; this is no steady state of form 1c."
 
@@ -54,7 +54,7 @@ There, step 0.04 let strongly stirred flows run away ([factor_search_plan.md](fa
 4. **One net, one box, one start.** Nothing was refined.
 5. **The same page behind two programs.** Anatole's second program agrees on four cases, but takes its definitions from mine; the big case only to t = 1.
 6. **"Lives" has soft lines:** 10% of the wall stress and slopes of 0.01 a unit, fixed before the runs. Over the last 5 units energy still moved 1.4% and <uv> 1.8%.
-7. **Step and window errors are of one size** (1.7% and 2.2%), and small against the line of 5%, but not against the 1.4% to 1.8% by which RT1 still moves at its end.
+7. ~~Step and window errors are of one size (1.7% and 2.2%), and small against the line of 5%~~ *(withdrawn, Hartwig, 27 December: against a run that keeps every birth the cut makes up to 8.9%)*. The step's 1.7% isn't small against the 1.4% to 1.8% by which RT1 still moves at its end.
 8. **Lost machine time isn't in it:** RT1, RT2, RT4 and RT5 each ran in one go; no saved state was loaded, so the danger with signs of the basis doesn't touch them.
 
 ## How to check it

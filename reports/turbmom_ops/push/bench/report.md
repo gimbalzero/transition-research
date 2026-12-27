@@ -5,7 +5,7 @@
 1. The bench works: it solves a channel, mean flow included, for a closure with fading or without; a second program from the page alone agrees within 0.05% in energy and 0.003% in bulk velocity.
 2. **There is no answer about form 1c on a wall yet.** Three searches for its steady state gave "didn't settle", "no answer" and "died" (the last by a line, not by reaching rest).
 3. Where it stops: a search changes its state in ways form 1c itself never would, and with the cap in, it stalls far from the first lines. Without the cap the same search nearly closes, with averages that stay negative.
-4. So form 1c was followed in real time. **RT1, with its memory cut at 1.5 units: "lives for 20 units"** ([rt1_reading.md](rt1_reading.md)), as the exact equations on the same waves do, but with about 28% more energy. Judged: upheld with limits ([audit_real_time.md](audit_real_time.md)); two checks reach the stretch that decides the word, t = 10 to 20, and give the same word: a finer border, RT5x (within 0.06%), and a window of 3 units, RT4x (within 3.0%, with larger swings; judged: upheld with limits, [audit_window3.md](audit_window3.md)). **But RT6, which drops nothing, agrees with neither to t = 10** (largest <uv> off by up to 8.9% and 7.2%, line 5%): the level depends on the cut ([audit_whole_memory.md](audit_whole_memory.md), not judged). Past t = 10 the whole memory is untested; going on to 20 takes about 42 hours ([rt6x_plan.md](rt6x_plan.md)). No steady state.
+4. So form 1c was followed in real time. **RT1, with its memory cut at 1.5 units: "lives for 20 units"** ([rt1_reading.md](rt1_reading.md)), as the exact equations on the same waves do, but with about 28% more energy. Judged: upheld with limits ([audit_real_time.md](audit_real_time.md)); two checks reach the stretch that decides the word, t = 10 to 20, and give the same word: a finer border, RT5x (within 0.06%), and a window of 3 units, RT4x (within 3.0%, with larger swings; judged: upheld with limits, [audit_window3.md](audit_window3.md)). **But RT6, which keeps every birth, agrees with neither to t = 10** (largest <uv> off by up to 8.9% and 7.2%, line 5%): the course of this one history depends on the cut (judged: upheld with limits, [audit_whole_memory.md](audit_whole_memory.md)). Past t = 10 that is untested; going on to 20 takes about 42 hours ([rt6x_plan.md](rt6x_plan.md)). No steady state.
 5. Nothing here speaks of friction, of version 1, of any row, or of whether 1c has a steady state.
 
 ## What was built
@@ -61,7 +61,7 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 | RT2 (half step), to t = 8 | read | ran to its end; within 1.7% of RT1 (line 5%) |
 | RT4x (window 3), to t = 20 | read, judged | "lives for 20 units"; within 3.0% of RT1 at any time from t = 2 |
 | RT5x (border 1e-8), to t = 20 | read | "lives for 20 units"; within 0.06% of RT1 |
-| RT6 (nothing dropped), to t = 10 | read, not judged | ran to its end; **RT1 and RT4x don't agree with it** (8.9%, 7.2%) |
+| RT6 (every birth kept), to t = 10 | read, judged | ran to its end; **RT1 and RT4x don't agree with it** (8.9%, 7.2%) |
 | [Late checks](late_checks.md) RT2x, RT1w | running | not read |
 | C-exact, the exact equations on the same waves | Cressida's, 128 draws | "lives for 20 units" |
 

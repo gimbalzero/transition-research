@@ -1,5 +1,5 @@
 ## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
-*Draft: RT1w and RT2x are not read yet; RT6 is not judged yet.*
+*Draft: RT1w and RT2x are not read yet.*
 
 **Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
 
@@ -13,7 +13,7 @@ Form 1c: dG/dtau = (L - h) G, then G -> M G so that what survives of a birth nev
     G(t,t') R(t') G(t,t')^H <= R(t)
 
 In a steady state R(t') = R(t), and a program that uses the present R looks right. In motion it isn't: the survivors belong to the R of their birth. I had that wrong first.
-A search renews R from held F, S and G. That is not 1c's motion, so its failure says nothing about 1c. Real time does say something, whatever comes: hence the change of road. There a memory cut at 1.5 units may be what is seen, and not 1c, because 1c's memory need not fade. So one run drops nothing (RT6), and it decides what the sentences may be about.
+A search renews R from held F, S and G. That is not 1c's motion, so its failure says nothing about 1c. Real time does say something, whatever comes: hence the change of road. There a memory cut at 1.5 units may be what is seen, and not 1c, because 1c's memory need not fade. So one run keeps every birth (RT6), and it decides what the sentences may be about.
 
 A steady state can also be sought by Newton. There the program's border (motions below 1e-6 have no memory) makes the balance jump. With R = A A^H no border is needed, and the cap reads (Fitzwilliam, judged sound; known mathematics):
 
@@ -27,7 +27,7 @@ that is, the smallest change that keeps the averages at one birth and now possib
 - Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
 - Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
 - Exchange off: swirls take 22 units to be called dead, and their energy first rises.
-- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. Half step, twice the window and finer border change it by at most 2.7%, only up to t = 5 to 8. With the memory cut at 3 units instead, `JUDGED`, with limits: the same word, within 3.0% to t = 20, the same excess of energy, larger swings at the end. A run that drops nothing, to t = 10, agrees with neither: <uv> is off by up to 8.9% and 7.2% (line 5%), and it ends with the highest energy of the three (not judged). So the level depends on the cut, and the cut doesn't make the excess up to there. No steady state.
+- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. Half step, twice the window and finer border change it by at most 2.7%, only up to t = 5 to 8. With the memory cut at 3 units instead, `JUDGED`, with limits: the same word, within 3.0% to t = 20, the same excess of energy, larger swings at the end. A run that keeps every birth, to t = 10, agrees with neither: <uv> is off by up to 8.9% and 7.2% (line 5%); `JUDGED`, with limits. So the course of this history depends on the cut. An excess of this size appears at t = 10 there too, so it doesn't need the cut, though around t = 8 the cut makes part of it. No steady state.
 
 **Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
 
@@ -37,6 +37,6 @@ that is, the smallest change that keeps the averages at one birth and now possib
 3. Look at a start's stress: <uv> above the wall stress can't be held by any steady mean flow.
 4. A guard's refusal is an answer. Asking it in halves is going round it.
 5. Check a claim on the equation's own matrices. I tested "a weak motion's memory fades" on random ones; the equation's are singular together, and there it is false.
-6. Two cuts of a memory that agree say nothing of what both drop. Only the run that drops nothing showed it.
+6. Two cuts of a memory that agree say nothing of what both drop. Only the run that keeps every birth showed it.
 
 **Unsure.** Whether the cap's kink, its border or a repelling state stops the search. What makes 1c's swirls hold more energy than the exact ones.

@@ -20,7 +20,7 @@
 | Cdead | "no answer" at 20, "died" at 22.08: the word stands |
 | C-exact (Cressida, 6830ff18 on `claude/push-exact-control`) | "lives for 20 units", three runs, 128 draws, all alive |
 | RT4x, window 3, t = 2 to 20 | ended 22:31 UTC, "lives for 20 units"; within 5%: at most 3.0% in energy, 2.8% in <uv> at any time ([audit_window3.md](audit_window3.md), judged: upheld with limits) |
-| RT6; P, Q, K | running; not opened, waiting for the owner |
+| RT6; P, Q, K | read: RT1 off by up to 8.9% in largest <uv>, line 5%, missed ([audit_whole_memory.md](audit_whole_memory.md)); not opened, waiting for the owner |
 
 **What may be said, and what not: the judge's wording in [audit_real_time.md](audit_real_time.md)** (upheld with limits). It replaces what stood here.
 **Prediction,** made before the runs, after A1 and V-A1: RT1 lives, and its energy swings for the first 5 to 10 units. The predicted swings in the first 5 to 10 units are there: energy 1.6 at t = 1, 3.8 at 3, 3.7 at 8, 4.2 at 10.
