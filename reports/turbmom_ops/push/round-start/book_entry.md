@@ -12,7 +12,7 @@ says nothing at short times. Only a run can tell: (3) to (8) with C = G R, stepp
 **Broke on.** The hope that only odd starts need a cap. Shear alone brings a round flow there within a lifetime, in its energised waves.
 **Taught.**
 - "Possible averages" is a demand the form must meet in everyday shear, by a cap or by better equations. At strong shear the cap is a large part of the form, so its assumption has to be judged as one.
-- 1c without its cap goes there too, so the scattered part isn't the cause.
+- 1c without its cap goes there too, so the scattered part isn't needed for it.
 - A symmetry used to save work must be enforced, or rounding breaks it; the energy sum showed it.
 - Test a borrowed piece in the corner where it will be used: the old cap map failed only for nearly empty averages.
 
