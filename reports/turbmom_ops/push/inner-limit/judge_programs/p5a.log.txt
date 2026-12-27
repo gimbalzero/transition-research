@@ -1,0 +1,1 @@
+steps 640 end 1.8353 rule 1 | lowest/total: 1.3e-04@1.84 4.3e-09@1.75 2.5e-06@1.57 -1.9e-07@1.67 -7.0e-10@1.74 1.2e-07@1.83 3.4e-08@1.26 | below 1e-6,1e-5,1e-4 first at t -1.000(g 0e+00) -1.000(0e+00) -1.000(0e+00) | answer>10 at 1.120 end 4e+05 | limit missed by 7e-02 (first>1e-9 at 0.956) | sum 3e-16

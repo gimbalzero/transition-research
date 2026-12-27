@@ -1,0 +1,18 @@
+import sys,os,subprocess; sys.path.insert(0,"a")
+from many import *
+z=np.load("a/net5.npz")
+def mine(T,J,r,esc=1): 
+    o=subprocess.run(["./wd","net5.txt","2",".05",str(T),str(J),str(r),"0","0","2","-1",str(esc)],capture_output=True,text=True).stdout.split("\n"); g={}
+    for l in o:
+        w=l.split()
+        if w and w[0] in("G0","X"): g[w[0]+w[1]]=np.array(list(map(float,w[2:]))).reshape(3,3)
+    print([l for l in o if l.startswith("steps")][0][:150])
+    return np.array([g["G0%d"%k] for k in range(7)]),np.array([g["X%d"%k] for k in range(7)])
+def th(T,J,**kw):
+    n=Net(z["w"]).run(z["R"],shear(2.),.05,T,J,dead=1,**kw); E=n.E
+    return np.array([np.einsum('xa,xy,yb->ab',E[k,-1],n.G0[k,-1],E[k,0]) for k in range(7)]),np.array([np.einsum('xa,xy,yb->ab',E[k,-1],n.X[-1,k],E[k,-1]) for k in range(7)])
+for T,J in ((.01,4),(.5,60),(1.,120)):
+  for r,kw in ((0,{}),(1,dict(xm=3)),(3,dict(cap=1))):
+    b=th(T,J,**kw)
+    for e in (1,.25):
+        a=mine(T,J,r,e); print(T,"rule",r,"esc",e,"X ratio of norms",np.linalg.norm(a[1])/np.linalg.norm(b[1]),"diff G",np.abs(a[0]-b[0]).max())

@@ -120,3 +120,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Never ask a session to search its own transcript (2026-12-23).** To list every number two idea growers had compared, a lead asked them to go through their session records. The app's safeguards
   read that as asking for internal reasoning and stopped both, several times, harmless later turns included. The need was real, the way was wrong: comparisons are logged by the script as they
   are made, and a list needed afterwards is drawn from committed files; what can't be shown counts as seen.
+- **Count what the program really uses (2026-12-27).** A net program looked waves up by rounded numbers; for random waves the rounded parts didn't add up to the rounded sum, and trios were dropped without a word: 27 of 40 test nets had no exchange at all. A program on a made-up net prints how many trios it found against how many it should.

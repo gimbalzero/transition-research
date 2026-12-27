@@ -56,7 +56,7 @@ It is a **second** assumption beside "a swirl meets the same partners only twice
 | Exact demand | next form | 1c with cap | next form with cap | A |
 |---|---|---|---|---|
 | energy per trio; linear motion with the exchange off [K] | kept | kept | kept | kept |
-| averages possible | **broken** | none broken in our runs | none broken in our runs | **broken** |
+| averages possible | **broken** | none broken in our runs [W] | none broken in our runs [W] | **broken** |
 | S t³ in the answer | kept | **broken** | kept where the cap is idle | kept in G, not in C |
 | sudden addition | kept | **broken** | broken in slope only where the cap acts (by hand) | **broken** in slope |
 | slow carrying among unequal waves | kept | cost | cost | cost, both ways |
@@ -65,6 +65,7 @@ It is a **second** assumption beside "a swirl meets the same partners only twice
 | first slope of the answer on paths, C' = L R [K] | kept | **broken** wherever exchange plus pushes take energy | **broken** wherever exchange plus pushes take energy | **broken** |
 
 By this count the next form with cap breaks fewer than A or 1c. That is a statement, not a choice. [K] Still so after the row on the first slope. But its lead over 1c is S t³ and sudden addition, and both are lost where the cap acts.
+[W: later judged, `judge/push_inner_limit_derivation.md`: on finite nets, with births whole and R(s) > 0 but for single moments, the cap keeps averages possible by proof, on the answer or on the inner legs alone.]
 [K]: changed by a later judge (Kunegund, `judge/push_remembering_loss_derivation.md`, 27 December 2026).
 
 ## Corrections in exact words

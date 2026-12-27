@@ -1,0 +1,8 @@
+QUAD net 5 J 60
+OVERFLOW at t 2.2500
+steps 45 end 2.2500 rule 1 | lowest/total: -3.8e+40@2.20 -6.6e+40@2.20 -4.2e-10@1.85 -1.6e+00@1.95 4.1e-14@2.20 -1.4e+27@2.20 7.9e-07@2.20 | below 1e-6,1e-5,1e-4 first at t 0.550(g 1e+00) 0.550(1e+00) 0.550(1e+00) | answer>10 at 1.150 end inf | limit missed by inf (first>1e-9 at 0.550) | sum -nan
+QUAD net 5 J 120
+steps 120 end 3.0000 rule 1 | lowest/total: -6.6e-06@3.00 -1.3e-02@2.98 -5.5e-09@1.82 -2.4e-04@2.92 7.3e-26@3.00 -3.4e-10@2.23 2.1e-09@3.00 | below 1e-6,1e-5,1e-4 first at t 1.350(g 5e+01) 1.350(5e+01) 2.750(3e+14) | answer>10 at 1.200 end 2e+17 | limit missed by 5e+00 (first>1e-9 at 1.350) | sum -2e-17
+QUAD net 18 J 60
+steps 60 end 3.0000 rule 1 | lowest/total: 7.0e-04@0.85 -2.6e+00@3.00 2.3e-05@2.90 5.2e-09@3.00 -2.0e+00@3.00 4.4e-06@3.00 1.7e-05@2.25 | below 1e-6,1e-5,1e-4 first at t 2.100(g 3e+00) 2.100(3e+00) 2.150(3e+00) | answer>10 at 1.300 end 1e+09 | limit missed by 5e+01 (first>1e-9 at 2.100) | sum -8e-17
+QUAD net 18 J 120

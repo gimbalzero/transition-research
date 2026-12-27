@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,"a")
+from many import *
+rg=np.random.default_rng(17); T=list(starts("trio",40)); P=list(starts("pairs",24))
+def cnt(w): n=Net(w); return int((n.xq>=0).sum())//6
+def full(w):
+    w=np.array(w); s=0
+    for i in range(len(w)):
+        for j in range(i):
+            for l in range(j):
+                for a in(1,-1):
+                    for b in (1,-1): s+=np.abs(w[i]+a*w[j]+b*w[l]).max()<1e-7
+    return s
+print("trio nets: trios the program sees", [cnt(w) for w,R in T], "there are",{full(w) for w,R in T}); print("pair nets: seen",[cnt(w) for w,R in P],"there are",{full(w) for w,R in P})
+rg=np.random.default_rng(3); a,b=rg.normal(size=(2,3)); c=rg.normal(size=3); ws=[a,b,a+b,a-b,c,a+c,a-c]; print("second.py",cnt(ws),full(ws))
+from own import net
+print("Sigrun net",cnt(net(Q3,v,full=.01)[0]),full(net(Q3,v,full=.01)[0]))

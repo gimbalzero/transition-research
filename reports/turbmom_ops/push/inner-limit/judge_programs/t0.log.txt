@@ -1,0 +1,7 @@
+t S/nu 0 0 rule 1 J 60 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 0 starts []
+t S/nu 0 0 rule 1 J 120 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 0 starts []
+t S/nu 0 0 rule 1 J 240 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 0 starts []
+t S/nu 0 0 rule 3 J 60 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 0 starts []
+t S/nu 0 0 rule 3 J 120 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 0 starts []
+t S/nu 0 0 rule 2 J 60 of 40 below -1e-4,-1e-5,-1e-6: [3, 3, 3] answer passes 10 in 0 starts [12, 26, 27]
+t S/nu 0 0 rule 2 J 120 of 40 below -1e-4,-1e-5,-1e-6: [2, 2, 2] answer passes 10 in 0 starts [12, 27]

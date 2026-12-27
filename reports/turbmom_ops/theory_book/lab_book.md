@@ -1877,3 +1877,13 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **Taught.** Guard and answer are separate jobs and can be separated in the equation. The guard is about the leg that ends now. What is left is one question, the outer answer's own bound: energy by label.
 
 **Unsure.** The two starts left over: lost digits, or a hole in the proof? What the limit costs carrying among unequal waves, now only in the inner legs. Whether least change is right. Whether couplings drawn afresh with past shapes (possible by construction, stretching missing at first order in S) hand over enough.
+
+## 12-27, averages that stay possible, by proof (Wiltrud's ruling on Adelinde; entered by the coordinator)
+**Question.** Does the proof hold, and what does it cost to free the outer answer? **Reasoning.** With R(t)v = 0 every leg that ends on the swirl now obeys w^H R(s) w <= v^H R(t) v = 0, so v^H X v = 0. The root has infinite slope at the edge, so R may reach zero in finite time; what closes the proof is taking X at the nearest possible R: then l' = 2 l v^H L v for every l <= 0.
+**Outcome.** JUDGED, sound with limits: on finite nets, births whole, R(s) > 0 but for single moments, a solution assumed, averages stay possible, with the limit on inner legs alone and also with the cap as used until now. Time steps dip by about dt². The two nets against it were a program's fault. First slope and second order of the answer are kept at fixed R > 0, not uniformly in nearly empty directions.
+- Table, rows "40 closed trios" and "24 nets": "**Withdrawn: the program dropped most trios of random nets (27 of 40 nets had no exchange).** A judge's counts with all trios replace them." The same at `second.py`.
+- Line 4 and below the table: "The two nets are a fault of the program: births with slightly negative averages, multiplied by a runaway answer, and lost digits. With both mended the dips go to zero with the step."
+- "Price": add "An inner leg whose outer answer grows stays at the edge for ever; lost memory returns when a swirl is refilled; where the limit acts the exchange jumps when strangers are added."
+- B2: add "where kap > h: larger partners; not for partners of like size or smaller."
+- D1: "- (k.Y)(k.Y')^H, Y' = <shift W'>."
+**Broke on.** (1) An inner leg whose outer answer grows is sqrt(R(t)/R(s)) for ever: memory doesn't end, and the inner memory is never shorter than with the cap on the answer. (2) A net program dropped trios because rounded waves didn't add up. Checked by reading: earlier programs with the same line ran on whole-number or one-decimal waves, where it does no harm. **Taught.** Possible averages and an end of memory are two problems, and only the first is solved. Count the trios a program really uses.

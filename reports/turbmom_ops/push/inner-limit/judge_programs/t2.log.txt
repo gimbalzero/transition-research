@@ -1,0 +1,7 @@
+t S/nu 2 .05 rule 1 J 60 of 40 below -1e-4,-1e-5,-1e-6: [2, 5, 6] answer passes 10 in 3 starts [4, 26, 34, 35, 38, 39]
+t S/nu 2 .05 rule 1 J 120 of 40 below -1e-4,-1e-5,-1e-6: [0, 1, 3] answer passes 10 in 2 starts [34, 38, 39]
+t S/nu 2 .05 rule 1 J 240 of 40 below -1e-4,-1e-5,-1e-6: [0, 0, 0] answer passes 10 in 2 starts []
+t S/nu 2 .05 rule 3 J 60 of 40 below -1e-4,-1e-5,-1e-6: [2, 3, 3] answer passes 10 in 0 starts [26, 35, 38]
+t S/nu 2 .05 rule 3 J 120 of 40 below -1e-4,-1e-5,-1e-6: [0, 1, 2] answer passes 10 in 0 starts [26, 38]
+t S/nu 2 .05 rule 2 J 60 of 40 below -1e-4,-1e-5,-1e-6: [22, 25, 27] answer passes 10 in 6 starts 
+t S/nu 2 .05 rule 2 J 120 of 40 below -1e-4,-1e-5,-1e-6: [21, 25, 27] answer passes 10 in 7 starts 

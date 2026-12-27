@@ -12,3 +12,4 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **Taught.** Guard and answer are separate jobs and can be separated in the equation. The guard is about the leg that ends now. What is left is one question, the outer answer's own bound: energy by label.
 
 **Unsure.** The two starts left over: lost digits, or a hole in the proof? What the limit costs carrying among unequal waves, now only in the inner legs. Whether least change is right. Whether couplings drawn afresh with past shapes (possible by construction, stretching missing at first order in S) hand over enough.
+**Judged after the entry (Wiltrud): sound with limits; the counts on random nets withdrawn.** The corrections stand at the top of `page.md`.

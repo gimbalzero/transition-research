@@ -1,0 +1,8 @@
+import sys; sys.path.insert(0,"a")
+from many import *
+rg=np.random.default_rng(17); T=list(starts("trio",40)); P=list(starts("pairs",24))
+wr=lambda f,W,R: open(f,"w").write("%d\n"%len(W)+"\n".join(" ".join("%.17g"%x for x in np.r_[a,b.ravel()]) for a,b in zip(W,R)))
+import os; os.makedirs("n",exist_ok=True)
+for i,(w,R) in enumerate(P):
+    wr(f"n/p{i}.txt",w,R); wr(f"n/q{i}.txt",np.round(w,9),R)      # q: as the author's program sees it
+for i,(w,R) in enumerate(T): wr(f"n/t{i}.txt",w,R); wr(f"n/u{i}.txt",np.round(w,9),R)

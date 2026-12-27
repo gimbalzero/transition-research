@@ -1,0 +1,5 @@
+exec(open("cmp2.py").read().split("def mine")[0])
+w=np.round(z["w"][:3],6); k,q,p=w; W=np.array([k,q,p,k+q,k-q,k+p,k-p]); R=np.array([pj(x)@r@pj(x) for x,r in zip(W,z["R"])])
+open("net5r.txt","w").write("7\n"+"\n".join(" ".join("%.17g"%x for x in np.r_[a,b.ravel()]) for a,b in zip(W,R)))
+z=dict(w=W,R=R)
+exec(open("cmp2.py").read().split("lib")[0].split("def mine")[1].join(["def mine",""]).replace("net5.txt","net5r.txt").replace("(1,.25)","(1,)"))

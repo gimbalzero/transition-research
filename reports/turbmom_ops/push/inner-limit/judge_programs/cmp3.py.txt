@@ -1,0 +1,6 @@
+exec(open("cmp2.py").read().split("for T,J")[0])
+np.set_printoptions(precision=5,linewidth=160)
+b=th(.01,16);a=mine(.01,16,0)
+for k in range(7): print(k,z["w"][k],np.linalg.norm(a[1][k])/np.linalg.norm(b[1][k]),(a[1][k]/b[1][k]).ravel(),np.abs(a[0][k]-b[0][k]).max())
+n=Net(z["w"]); print(n.kn,n.xq)
+print([np.abs(z["R"][k]@z["w"][k]).max() for k in range(7)])

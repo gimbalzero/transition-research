@@ -1,0 +1,5 @@
+LD net 5 J 120
+steps 120 end 3.0000 rule 1 | lowest/total: 1.3e-05@3.00 -1.1e-03@2.90 -5.5e-09@1.82 -1.8e-05@1.35 7.3e-26@3.00 -3.4e-10@2.23 2.1e-09@3.00 | below 1e-6,1e-5,1e-4 first at t 1.350(g 5e+01) 1.350(5e+01) 2.875(1e+15) | answer>10 at 1.200 end 3e+16 | limit missed by 6e+00 (first>1e-9 at 1.350) | sum 4e-17
+LD net 5 J 240
+steps 240 end 3.0000 rule 1 | lowest/total: 1.3e-05@3.00 -1.1e-04@2.88 -9.1e-10@1.82 -3.1e-06@1.35 7.3e-26@3.00 -1.2e-10@2.04 2.1e-09@3.00 | below 1e-6,1e-5,1e-4 first at t 1.350(g 4e+01) 2.650(1e+13) 2.875(5e+14) | answer>10 at 1.212 end 2e+16 | limit missed by 4e+00 (first>1e-9 at 1.350) | sum 9e-18
+LD net 5 J 480

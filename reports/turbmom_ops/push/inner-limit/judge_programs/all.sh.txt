@@ -1,0 +1,16 @@
+# nets with all their trios; count by rule and steps: lowest below -1e-4,-1e-5,-1e-6
+for kind in $K; do n=24; [ $kind = t ] && n=40
+for S in "$SS"; do for r in $RR; do for J in 60 120 240; do
+ [ $J = 240 ] && [ $r != 1 ] && continue
+ for ((i=0;i<n;i++)); do timeout 100 ./wd n/$kind$i.txt $S 3 $J $r 0 0 2 0; done > tmp.$K$TAG
+ python3 - "$kind S/nu $S rule $r J $J" tmp.$K$TAG <<'P'
+import sys,re
+v=[];o=0;g=0;c=[]
+for i,l in enumerate(open(sys.argv[2]).read().split("steps")[1:]):
+    a=[float(x.split("@")[0]) for x in l.split("total:")[1].split("|")[0].split()]; m=min(a) if all(x==x for x in a) else -9
+    if "end 3.0000" not in l: m=-9
+    v.append(m); g+= "answer>10 at -1" not in l
+    if m<-1e-6:c.append(i)
+print(sys.argv[1],"of",len(v),"below -1e-4,-1e-5,-1e-6:",[sum(x<-t for x in v) for t in(1e-4,1e-5,1e-6)],"answer passes 10 in",g,"starts",c if len(c)<9 else "",flush=True)
+P
+done;done;done;done

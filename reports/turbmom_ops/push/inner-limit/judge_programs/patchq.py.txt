@@ -1,0 +1,14 @@
+import re
+s=open("a/guard.c").read()
+i=s.index("static inline double capF"); j=s.index("/* sizes: E[nr][J1][6]")
+b=s[i:j]; q=b.replace("double","__float128").replace("capF","capFq").replace("cap2","cap2q")
+for f in("sqrt","fmax","fabs","cos","sin"): q=re.sub(r"\b%s\("%f,f+"q(",q)
+q=q.replace("1e-12*(hs+ds)","1e-29*(hs+ds)").replace("1e-14*(R[0]+R[2])","1e-28*(R[0]+R[2])").replace("1e-13","1e-28")
+s=s[:j]+q+s[j:]; s="#include <quadmath.h>\n"+s
+a=s.index("if(xm==3)for(int k=0"); e=s.index("REFRESH(i)\n",a)
+new="""if(xm==3)for(int k=0;k<nk;k++){const double*Ri=RR(k,i),*gi=GG(k,i);double*go=GC(k,i);__float128 R3[3]={Ri[0],Ri[1],Ri[3]};for(int s=0;s<i;s++){__float128 b[4],a[4],S[3],M[4];const double*r=RR(k,s);for(int e=0;e<4;e++)b[e]=gi[e*Jp+s];
+ __float128 t0=b[0]*r[0]+b[1]*r[2],t1=b[0]*r[1]+b[1]*r[3],t2=b[2]*r[0]+b[3]*r[2],t3=b[2]*r[1]+b[3]*r[3];S[0]=t0*b[0]+t1*b[1];S[1]=t0*b[2]+t1*b[3];S[2]=t2*b[2]+t3*b[3];
+ if(cap2q(S,R3,M)){a[0]=M[0]*b[0]+M[1]*b[2];a[1]=M[0]*b[1]+M[1]*b[3];a[2]=M[2]*b[0]+M[3]*b[2];a[3]=M[2]*b[1]+M[3]*b[3];for(int e=0;e<4;e++)b[e]=a[e];act[k*J1+i]++;}for(int e=0;e<4;e++)go[e*Jp+s]=(double)b[e];}}
+      """
+s=s[:a]+new+s[e:]
+open("aq/guard.c","w").write(s)

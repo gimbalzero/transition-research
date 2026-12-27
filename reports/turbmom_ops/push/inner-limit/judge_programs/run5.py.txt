@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,sys.argv[1]); d=sys.argv[1]
+from many import *
+rg=np.random.default_rng(17); list(starts("trio",40)); P=list(starts("pairs",24))
+for i,T,Js in ((5,2.2,(88,176,352)),(18,3.,(120,240,480))):
+  for J in Js:
+    n=Net(P[i][0]).run(P[i][1],shear(2.),.05,T,J,dead=1,xm=3); l=n.low.min(1); print(d,"net",i,"J",J,"lowest %.1e at t %.2f"%(l.min(),n.t[l.argmin()]),flush=True)

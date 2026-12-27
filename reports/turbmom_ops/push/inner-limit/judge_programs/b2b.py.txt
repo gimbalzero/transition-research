@@ -1,0 +1,14 @@
+import numpy as np, subprocess
+exec(open("b2.py").read().split("r=[]")[0]); rg=np.random.default_rng(4)
+for Q in (.2,1.5,3):
+    k=np.array([0,0,1.]); q=rg.normal(size=3); q*=Q/np.linalg.norm(q); u=np.array([1.,0,0]); V=P(q)@rg.normal(size=3); K,H=one(k,q,u,V)
+    while Q>1 and not 0<K<H*.8: V=P(q)@rg.normal(size=3); q=rg.normal(size=3); q*=Q/np.linalg.norm(q); V=P(q)@V; K,H=one(k,q,u,V)
+    W=[k,q,k+q,k-q]; Z=np.zeros((3,3)); R=[np.outer(u,u),np.outer(V,V),Z,Z]
+    open("b.txt","w").write("4\n"+"\n".join(" ".join("%.17g"%x for x in np.r_[a,b.ravel()]) for a,b in zip(W,R)))
+    t=.02/np.sqrt(K+H); o=subprocess.run(["./wl","b.txt","0","0","%.10g"%t,"40","0","0","0","3","1"],capture_output=True,text=True).stdout
+    o=subprocess.run(["./wl","b.txt","0","0","%.10g"%t,"40","0","0","0","3","-1"],capture_output=True,text=True).stdout
+    d={}
+    for l in o.split("\n"):
+        w=l.split()
+        if w and w[0] in("G0","X"): d[w[0]+w[1]]=np.array(list(map(float,w[2:]))).reshape(3,3)
+    g=u@d["G00"]@u; print("q/k",Q,"kap/h by hand %.4f"%(K/H),"| program: from exchange/energy and answer %.4f"%((-(u@d["X0"]@u)*t/2)/(1-g*g)))

@@ -1,0 +1,8 @@
+import sys
+s=open("a/guard.c").read()
+s=s.replace("int cap2(const double*S","""static void posR(const double*r,double*o){double h=(r[0]+r[3])/2,x=(r[0]-r[3])/2,y=(r[1]+r[2])/2,d=sqrt(x*x+y*y),l0=h+d,l1=h-d;if(l1<0)l1=0;if(l0<0)l0=0;double c=d>0?x/d:1,e=d>0?y/d:0;o[0]=(l0+l1)/2+(l0-l1)/2*c;o[3]=(l0+l1)/2-(l0-l1)/2*c;o[1]=o[2]=(l0-l1)/2*e;}
+int cap2(const double*S""",1)
+a=s.index("if(xm==3)for(int k=0"); e=s.index("REFRESH(i)\n",a); b=s[a:e]
+b=b.replace("m2(b,RR(k,s),t)","double rp[4];posR(RR(k,s),rp);m2(b,rp,t)"); s=s[:a]+b+s[e:]
+s=s.replace("const double*r=RR(k,s);for(int x=0;x<2;x++)for(int y=0;y<2;y++)c[","double r[4];posR(RR(k,s),r);for(int x=0;x<2;x++)for(int y=0;y<2;y++)c[")
+open("ap/guard.c","w").write(s)

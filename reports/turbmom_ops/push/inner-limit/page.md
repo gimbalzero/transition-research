@@ -1,4 +1,12 @@
 # Which leg must the limit hold? Possible averages without spoiling the answer (Adelinde, 27 December 2026)
+**JUDGED (Wiltrud, `judge/push_inner_limit_derivation.md`, 27 December 2026): SOUND WITH LIMITS for form A1 and its proof. B2 unsound as a general statement, D unsound as printed.** These words replace the text below, which stays as written:
+- Table, rows "40 closed trios" and "24 nets": "**Withdrawn: the program dropped most trios of random nets (27 of 40 nets had no exchange).** A judge's counts with all trios replace them." The same at `second.py`.
+- Line 4 and below the table: "The two nets are a fault of the program: births with slightly negative averages, multiplied by a runaway answer, and lost digits. With both mended the dips go to zero with the step."
+- "Price": add "An inner leg whose outer answer grows stays at the edge for ever; lost memory returns when a swirl is refilled; where the limit acts the exchange jumps when strangers are added."
+- B2: add "where kap > h: larger partners; not for partners of like size or smaller."
+- D1: "- (k.Y)(k.Y')^H, Y' = <shift W'>."
+- Not in the table: "sudden addition" is broken in value where the limit acts.
+
 **HINT: one hand, unjudged. Candidates, no evidence.** Read at b62136dc. Made-up averages, no flow solved, no energy or stress of a sheared case looked at. S main flow's gradient, a age, R_k(t) pair average by place, G(t,s) answer read on paths.
 
 **In six lines**

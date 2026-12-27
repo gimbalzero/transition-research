@@ -1,0 +1,1 @@
+steps 480 end 1.7928 rule 1 | lowest/total: 1.4e-04@1.79 1.2e-09@1.62 2.5e-06@1.57 -1.4e-07@1.79 -8.3e-10@1.75 2.3e-07@1.79 3.4e-08@1.26 | below 1e-6,1e-5,1e-4 first at t -1.000(g 0e+00) -1.000(0e+00) -1.000(0e+00) | answer>10 at 1.113 end 1e+05 | limit missed by 3e-02 (first>1e-9 at 0.957) | sum -3e-11

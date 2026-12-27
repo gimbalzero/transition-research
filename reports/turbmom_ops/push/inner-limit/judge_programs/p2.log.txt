@@ -1,0 +1,7 @@
+p S/nu 2 .05 rule 1 J 60 of 24 below -1e-4,-1e-5,-1e-6: [2, 4, 5] answer passes 10 in 4 starts [4, 5, 9, 11, 18]
+p S/nu 2 .05 rule 1 J 120 of 24 below -1e-4,-1e-5,-1e-6: [1, 2, 3] answer passes 10 in 4 starts [4, 5, 18]
+p S/nu 2 .05 rule 1 J 240 of 24 below -1e-4,-1e-5,-1e-6: [1, 1, 2] answer passes 10 in 4 starts [5, 18]
+p S/nu 2 .05 rule 3 J 60 of 24 below -1e-4,-1e-5,-1e-6: [3, 3, 4] answer passes 10 in 1 starts [4, 5, 9, 18]
+p S/nu 2 .05 rule 3 J 120 of 24 below -1e-4,-1e-5,-1e-6: [0, 1, 2] answer passes 10 in 0 starts [5, 18]
+p S/nu 2 .05 rule 2 J 60 of 24 below -1e-4,-1e-5,-1e-6: [14, 17, 19] answer passes 10 in 7 starts 
+p S/nu 2 .05 rule 2 J 120 of 24 below -1e-4,-1e-5,-1e-6: [14, 17, 19] answer passes 10 in 7 starts 

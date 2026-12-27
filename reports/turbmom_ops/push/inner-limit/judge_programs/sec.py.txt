@@ -1,0 +1,11 @@
+import subprocess,numpy as np
+def go(e,r,J=64,f="net5r.txt",S="1"):
+    o=subprocess.run(["./wd",f,S,".05","1",str(J),str(r),"0","0","2","-1",str(e)],capture_output=True,text=True).stdout; g=[];x=[]
+    for l in o.split("\n"):
+        w=l.split()
+        if w and w[0] in("G0","X"): (g if w[0]=="G0" else x).append(list(map(float,w[2:])))
+    return np.array(g),np.array(x)
+for e in (.1,.03,.01,.003,.001):
+    l,f=go(1e-12,0),go(e,0); o=[]
+    for r in(3,1): n=go(e,r); o.append("rule %d answer %.5f exchange %.4f"%(r,abs(n[0]-f[0]).max()/abs(f[0]-l[0]).max(),abs(n[1]-f[1]).max()/abs(f[1]).max()))
+    print("all 4 trios, S 1, e",e," | ".join(o))
