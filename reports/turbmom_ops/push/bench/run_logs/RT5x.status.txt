@@ -1,1 +1,1 @@
-2026-12-26T23:56:51Z running; at t 19.56 of 20 at 23:56 UTC; nothing odd
+2026-12-27T00:05:10Z RT5x ended by its own rule (t 20, seen 00:05 UTC on 27 December, exit 0); state and closed file kept on the machine; nothing odd

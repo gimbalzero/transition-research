@@ -147,3 +147,12 @@ RT5x t 19.20  energy 4.3378  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  bu
 RT5x t 19.30  energy 4.3385  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
 RT5x t 19.40  energy 4.3393  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
 RT5x t 19.50  energy 4.3400  share of <uv> 0.656  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT5x t 19.60  energy 4.3407  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT5x t 19.70  energy 4.3415  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT5x t 19.80  energy 4.3422  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT5x t 19.90  energy 4.3429  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+RT5x t 20.00  energy 4.3437  share of <uv> 0.657  lowest 0.0e+00 own 0.0e+00  budget miss of the last full unit -1.2e-06
+row guard: clear
+WORD RT5x: lives for 20 units (slopes of ln energy 0.0017, ln largest <uv> 0.0019 a unit)  at t = 20.00; lowest average -2.8e-04, of its own wave -5.1e-04; budget miss by unit, per cent: 0.03 0.00 -0.00 -0.01 -0.00 0.01 0.00 0.00 0.00 -0.00 -0.00 -0.00 0.00 0.00 0.00 -0.00 -0.00 -0.00 -0.00 -0.00
+end state: energy 4.3436676717729457, sha256 of R a144b83aa4acef91ff4596271e24696ec97048ff05d2b6e2489674db51fdfc93
+DONE exit 0
