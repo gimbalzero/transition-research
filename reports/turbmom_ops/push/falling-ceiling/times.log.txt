@@ -1,0 +1,9 @@
+lines.md finished 2026-12-27T20:58:36Z sha256 27a835d4af1fe48d70cfe3e8bb55b70d91f193d93e4a9c88af1b7540417c0b30
+first run 2026-12-27T20:59:15Z
+round start 2026-12-27T21:02:22Z
+inertial 2026-12-27T21:02:48Z
+message from the coordinator (audit of memory-end: 4+ motions, two numbers of motions, lifetimes) received 2026-12-27T21:04:11Z, after lines.md was hashed; lines unchanged
+second message (derivation ruling: show the bite in settled unsheared flow for each fair count, walls only for a survivor) read 2026-12-27T21:05:29Z; my rho and inertial numbers were in before it; lines unchanged
+known now by hand (written 2026-12-27T21:06:32Z, before the runs below): count "whole wave" (S) in a settled unsheared unstirred flow has F' = 2 nu k^2 R, and d(g^2)/da = -2 nu k^2 g^2 - 2 h g^2 <= -F' g^2/R, so it is idle there at all ages. Hence S is the count that goes to the walls; same lines; motions 3 (lined) and 4, 5 (extra).
+report finished 2026-12-27T21:46:30Z
+report corrected 2026-12-27T21:46:42Z

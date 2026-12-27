@@ -1,0 +1,12 @@
+N1 II .5 true old dt .125 | c24 0.0000 c48 0.0000 | e by wave at 24: 4e-38 1e-69 1e-33 8e-43; 48: 4e-75 5e-138 4e-66 2e-84; 96: 5e-149 8e-275 5e-131 1e-167 | first act [None, None, None, None] acts [0, 0, 0, 0] of 768 | low 0.0e+00 steps<-1% 0
+      sec 3
+N1 II .5 true S dt .125 | c24 0.0000 c48 0.0000 | e by wave at 24: 4e-38 4e-75 2e-33 1e-42; 48: 4e-75 2e-143 1e-65 3e-84; 96: 6e-149 3e-280 3e-130 3e-167 | first act [0.125, 0.125, 0.125, 0.125] acts [70, 59, 62, 56] of 768 | low -2.8e-01 steps<-1% 768 | births/2R least,most by wave 1.5,24 2.6,24 1.3,25 1.6,24 | rounds 1 left 0.0000
+      sec 63
+N1 II .5 true J dt .125 | c24 0.0000 c48 0.0000 | e by wave at 24: 4e-38 1e-69 1e-33 8e-43; 48: 4e-75 5e-138 4e-66 2e-84; 96: 5e-149 8e-275 5e-131 1e-167 | first act [None, None, None, None] acts [0, 0, 0, 0] of 768 | low 0.0e+00 steps<-1% 0
+      sec 5
+N1 II .5 true V dt .125 | c24 0.0000 c48 0.0000 | e by wave at 24: 4e-38 1e-69 1e-33 8e-43; 48: 4e-75 5e-138 4e-66 2e-84; 96: 5e-149 8e-275 5e-131 1e-167 | first act [None, None, None, None] acts [0, 0, 0, 0] of 768 | low 0.0e+00 steps<-1% 0 | births/2R least,most by wave 1.4e-08,0.22 6.9e-06,0.1 0.031,1.6 0.00012,0.25 | rounds 5 left 0.0023
+      sec 79
+N1 II .002 true old dt .125 | c24 0.4865 c48 0.0529 | e by wave at 24: 1e-02 9e-03 6e-01 6e-01; 48: 2e-03 4e-03 7e-01 7e-01; 96: 2e-05 7e-08 7e-01 7e-01 | first act [0.125, 0.125, 0.125, 0.125] acts [171, 18, 730, 707] of 768 | low 0.0e+00 steps<-1% 0
+      sec 5
+N1 II .002 true S dt .125 | c24 0.0237 c48 0.0056 | e by wave at 24: 9e-03 2e-03 1e-01 2e-01; 48: 5e-04 4e-04 1e-01 2e-01; 96: 2e-04 5e-06 7e-03 4e-02 | first act [0.125, 0.125, 0.125, 0.125] acts [27, 25, 737, 721] of 768 | low 0.0e+00 steps<-1% 0 | births/2R least,most by wave -3.1e-18,0.43 -1.7e-16,0.76 2.1e-17,0.18 -3.2e-17,0.43 | rounds 1 left 0.0000
+      sec 43

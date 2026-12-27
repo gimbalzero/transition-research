@@ -1,0 +1,137 @@
+"""Ingeburg. Linear motion + h with a ceiling. R, U held, one march in age. Net, coefficient tables: age.py (memory-end); true pressure: true_pressure.py (simple-form).
+The march with the ceiling, the births and their iteration are mine.
+reading: old (B = 0) | V (full trios, births F' iterated) | J (trios built since s) | S (state's own need) | W (V, positive part in the measure R) | none (no cap)"""
+import sys,os,numpy as np,time; sys.path.insert(0,os.path.dirname(__file__)); import age
+from scipy.linalg import expm
+ct=np.conj;H=age.H;neg=age.neg
+def herm(x):return (x+H(x))/2
+def posi(X,A=None):
+    """positive part; in the measure R = A A^H if A is given"""
+    if A is not None:
+        Ai=np.linalg.inv(A);return A@posi(herm(Ai@X@H(Ai)))@H(A)
+    e,v=np.linalg.eigh(herm(X));return (v*np.maximum(e,0)[...,None,:])@H(v)
+def under(B,Q,K0,tol=float(os.environ.get("CTOL","1e-7")),it=3000):
+    """nearest X to B with X X^H <= Q : X = Q^(1/2) K, |K| <= 1. returns X,K,acted,eig min of Q"""
+    e,v=np.linalg.eigh(herm(Q));lo=e[0];e=np.maximum(e,1e-13*max(e[-1],1e-30));s=np.sqrt(e);S=(v*s)@H(v)
+    K=((v/s)@H(v))@B
+    if np.linalg.norm(K,2)<=1+1e-10:return B,K,False,lo
+    def pj(X):
+        u,g,w=np.linalg.svd(X);return (u*np.minimum(g,1))@w
+    AA=(v*e)@H(v);AB=S@B;l=e[-1];nr=max(np.vdot(B,B).real,1e-300)
+    K=pj(K) if K0 is None else K0;Z=K;t=1.
+    for j in range(it):
+        Kn=pj(Z-(AA@Z-AB)/l)
+        if np.vdot(Z-Kn,Kn-K).real>0:t=1.
+        tn=(1+np.sqrt(1+4*t*t))/2;Z=Kn+(t-1)/tn*(Kn-K);d=np.linalg.norm(Kn-K);K=Kn;t=tn
+        if j%8==7:
+            g=AB-AA@K;gap=(np.linalg.norm(g,'nuc')-np.vdot(K,g).real)/nr
+            if gap<tol:break
+    return S@K,K,True,lo
+class March:
+    whole=False
+    def __init__(s,net,R,T,J):
+        s.net=net;s.n=net.n;s.dt=T/J;s.J=J;s.nud=net.nud;s.S=np.diag([1.]*net.N+[-1.]*net.N);s.R=s.full(R)
+        s.A={k:np.linalg.cholesky(R[k]) for k in s.nud}
+        s.qs=sorted({q for k in s.nud for q,_ in net.tri[k]})
+        s.mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(net.ids)) for k in s.nud])
+        s.trios={}                                           # unordered
+        for (k,p,q) in net.X:s.trios.setdefault((k,tuple(sorted((p,q)))),[]).append((k,p,q))
+        s.tl=list(s.trios)
+    def full(s,d):
+        o=dict(d)
+        for k in list(d):
+            m=(k[0],-k[1])
+            if m in s.net.all and m not in o:o[m]=s.S@d[k]@s.S
+        for k in list(o):o[neg(k)]=ct(o[k])
+        return o
+    def trio(s,G):
+        """exchange integrand at one age for every trio (both orders)"""
+        out=np.zeros((len(s.tl),s.n,s.n),complex)
+        CG={i:G[i]@s.R[i] for i in s.net.ids}
+        for j,t in enumerate(s.tl):
+            for (k,p,q) in s.trios[t]:
+                Nk,Np=s.net.X[(k,p,q)];cp=CG[p];cq=CG[q];ck=CG[k]
+                z=-np.tensordot(np.tensordot(np.tensordot(ct(G[k]),ct(Nk),(1,0)),cp,(1,1)),cq,(1,1))
+                w=np.tensordot(np.tensordot(np.tensordot(G[p],Np,(1,0)),ct(ck),(1,1)),cq,(1,1));z=z-2*w.transpose(1,0,2)
+                out[j]-=.5*np.tensordot(Nk,z,((1,2),(1,2)))
+        return out
+    def births(s,Yt,metric=False):
+        F={k:np.zeros((s.n,s.n),complex) for k in s.nud}
+        if s.whole:                                           # T: closure's own net, all partners first
+            for j,(k,_) in enumerate(s.tl):F[k]+=Yt[j]+H(Yt[j])
+            return {k:posi(F[k]) for k in s.nud}
+        for j,(k,_) in enumerate(s.tl):F[k]+=posi(Yt[j]+H(Yt[j]),s.A[k] if metric else None)
+        return F
+    def need(s):return {k:posi(-(s.net.L[k]@s.R[k]+s.R[k]@H(s.net.L[k]))) for k in s.nud}
+    def run(s,reading='old',F=None,keep=(),kind='simple'):
+        net=s.net;n=s.n;dt=s.dt;nud=s.nud;f=net.f;I=np.eye(n)+0j;R=s.R
+        def integrand(t,G,AA):
+            if kind=='1c':return {q:np.tensordot(ct(f[q]),AA[q]@R[q]@H(AA[q]),(2,1)) for q in s.qs}
+            return {q:np.tensordot(net.adv(ct(f[q]),-net.k[q][0],t*dt),G[q]@R[q],(2,1)) for q in s.qs}
+        def hh(E):return {k:sum(np.tensordot(net.Hk[(q,k)],E[q],3) for q,_ in net.tri[k])*net.mask[k] for k in nud}
+        G=s.full({k:I for k in nud});AA=G;E={q:0 for q in s.qs};g0=integrand(0,G,AA);h0={k:0*I for k in nud}
+        yo=s.trio(G);Yt=np.zeros_like(yo);hist={k:np.zeros((s.J+1,n,n),complex) for k in nud};Fh={k:np.zeros((s.J+1,n,n),complex) for k in nud}
+        for k in nud:hist[k][0]=I
+        if reading in('V','W','S'):
+            Rt={k:R[k]+.5*dt*F[k] for k in nud};At={k:np.linalg.cholesky(herm(Rt[k])) for k in nud};Q={k:Rt[k].copy() for k in nud}
+        else:At=s.A
+        K0={};low=0.;lowrun=0;lmax={k:np.linalg.eigvalsh(R[k])[-1] for k in nud};acts={k:0 for k in nud};first={k:None for k in nud}
+        e=[{k:1. for k in nud}];snap={};act0=0
+        for t in range(1,s.J+1):
+            E1={q:E[q]+dt*g0[q] for q in s.qs};h1=hh(E1)
+            if reading in('V','W','S'):Qt={k:Q[k]-dt*hist[k][t-1]@F[k]@H(hist[k][t-1]) for k in nud}
+            for it in range(2):
+                Hm={k:.5*(h0[k]+h1[k]) for k in nud};gn={};info={}
+                if reading=='J':
+                    if it==0:Fn=s.births(Yt+dt*yo)
+                    else:Fn=s.births(Yt+.5*dt*(yo+s.trio(Gn)))
+                    if it==0:
+                        Bj={k:dt*np.einsum('tab,tbc,tdc->ad',hist[k][t-1:0:-1],Fh[k][1:t],ct(hist[k][t-1:0:-1]),optimize=True) if t>1 else 0*I for k in nud}
+                    Qt={k:R[k]-Bj[k]-.5*dt*Fn[k] for k in nud}
+                for k in nud:
+                    g=expm(dt*(net.L[k]+Hm[k]))@hist[k][t-1]
+                    if reading!='none':
+                        X,K,c,lo=under(g@At[k],R[k] if reading=='old' else Qt[k],K0.get(k));info[k]=(c,lo/lmax[k])
+                        if c:K0[k]=K;g=np.linalg.solve(At[k].T,X.T).T*net.mask[k]
+                    gn[k]=g
+                Gn=s.full(gn);An=s.full({k:expm(.5*dt*(net.Lv[k]+Hm[k]))@AA[k] for k in nud}) if kind=='1c' else None
+                g1=integrand(t,Gn,An);En={q:E[q]+.5*dt*(g0[q]+g1[q]) for q in s.qs};h1=hh(En)
+            G,AA,E,g0,h0=Gn,An,En,g1,h1;y=s.trio(G);Yt=Yt+.5*dt*(yo+y);yo=y
+            bad=0
+            for k in nud:
+                hist[k][t]=gn[k]
+                if info:
+                    acts[k]+=info[k][0];low=min(low,info[k][1]);bad|=info[k][1]<-.01
+                    if info[k][0] and first[k] is None:first[k]=t*dt
+            lowrun+=bad
+            if reading=='J':
+                Fj=s.births(Yt)
+                for k in nud:Fh[k][t]=Fj[k]
+            if reading in('V','W','S'):Q=Qt
+            e.append({k:np.trace(gn[k]@R[k]@H(gn[k])).real/np.trace(R[k]).real for k in nud})
+            if t in keep:snap[t]=s.sumY(Yt)
+        return dict(Y=s.sumY(Yt),Yt=Yt,snap=snap,e=e,G=hist,low=low,lowrun=lowrun,acts=acts,first=first,h=h0,Fh=Fh)
+    def sumY(s,Yt):
+        Y=np.zeros((len(s.nud),s.n,s.n),complex)
+        for j,(k,_) in enumerate(s.tl):Y[s.nud.index(k)]+=Yt[j]
+        return Y
+    def solve(s,reading,keep=(),kind='simple',iters=30,tol=.01,F=None,verbose=False):
+        if reading in('old','none','J'):o=s.run(reading,keep=keep,kind=kind);o['it']=1;o['res']=0;return o
+        if reading=='S':o=s.run('S',s.need(),keep,kind);o['it']=1;o['res']=0;o['F']=s.need();return o
+        if reading=='T':s.whole=True;reading='V'
+        if F is None:F=s.births(s.run('S',s.need())['Yt'],reading=='W')
+        nm=lambda F:np.sqrt(sum(np.linalg.norm(F[k])**2 for k in s.nud));r=1
+        for i in range(iters):
+            o=s.run(reading,F,keep,kind);Fn=s.births(o['Yt'],reading=='W');r=nm({k:Fn[k]-F[k] for k in s.nud})/nm(Fn)
+            if verbose:print('     round',i,'births change',round(r,5),flush=True)
+            if r<tol/4:break
+            F={k:.4*F[k]+.6*Fn[k] for k in s.nud}
+        o['it']=i+1;o['res']=r;o['F']=F;return o
+def sz(Y,m):return np.sqrt(np.einsum('jab,j->',abs(Y)**2,m))
+def text(tag,s,o,j24):
+    m=s.mult;Y=o['snap'];a,b,c=Y[j24],Y[2*j24],Y[4*j24];n=sz(c,m);w=lambda j:' '.join(f"{o['e'][j][k]:.0e}" for k in s.nud)
+    ex=''
+    if 'F' in o:
+        lam=[np.linalg.eigvalsh(np.linalg.solve(s.A[k],np.linalg.solve(s.A[k],o['F'][k]).conj().T))/2 for k in s.nud]
+        ex=' | births/2R least,most by wave '+' '.join(f"{l[0]:.2g},{l[-1]:.2g}" for l in lam)+f" | rounds {o['it']} left {o['res']:.4f}"
+    print(f"{tag} | c24 {sz(b-a,m)/n:.4f} c48 {sz(c-b,m)/n:.4f} | e by wave at 24: {w(j24)}; 48: {w(2*j24)}; 96: {w(4*j24)} | first act {[o['first'][k] for k in s.nud]} acts {[o['acts'][k] for k in s.nud]} of {s.J} | low {o['low']:.1e} steps<-1% {o['lowrun']}{ex}",flush=True)

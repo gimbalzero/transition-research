@@ -264,7 +264,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Rosvita** | judge: Irmela's derivations on a memory that ends | neutral | | done |
 | **Mechthild** | grower: a loss that remembers, read on paths | builds the made-up system first, then the equation | | done |
 | **Kunegund** | judge: the label ceiling, and when a system stands behind an answer | neutral | | done |
-| **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | at work |
+| **Adelinde** | inventor: one system behind the answer and the energy, so that no cap is needed | does the energy budget first | | at work |
+| **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | done |

@@ -1,0 +1,7 @@
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from ctrl import *
+import cProfile,pstats
+s=mk('N1','II',.002,24.,96);t0=time.time();o=s.run('S',s.need());print('S sec',time.time()-t0)
+F=s.births(o['Yt'])
+for i in range(8):
+    t0=time.time();o=s.run('V',F);Fn=s.births(o['Yt']);d=sum(np.linalg.norm(Fn[k]-F[k]) for k in s.nud)/sum(np.linalg.norm(Fn[k]) for k in s.nud);F={k:.4*F[k]+.6*Fn[k] for k in s.nud};print(i,'V sec',round(time.time()-t0,1),'change',d,'low',o['low'],[f"{o['e'][-1][k]:.1e}" for k in s.nud],flush=True)
+p=cProfile.Profile();p.runcall(s.run,'V',F);pstats.Stats(p).sort_stats('cumtime').print_stats(8)

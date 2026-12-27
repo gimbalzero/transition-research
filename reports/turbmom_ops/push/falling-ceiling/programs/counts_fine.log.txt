@@ -1,0 +1,12 @@
+no ceiling: K 1.7232; sum of h rate 1.0420; nodes 19008
+at the first moment, trios young: gains wanted over what pressure frees, sum F_prime/(2 sigma) (above 1: bites): {'whole': 0.0, 'trio': 1.011, 'neighbour': 3.518, 'pair': 0.542, 'gross': 103793.328}
+whole     as a rate   | K moves -0.000, integral of memory +0.000 | births' rate/2 x lifetime 0.000 | cut at 0 of 200 ages, first None | least room 1-B 1.00 | rounds 6 left 7e-05
+trio      as a rate   | K moves +0.349, integral of memory -0.258 | births' rate/2 x lifetime 0.884 | cut at 137 of 200 ages, first 0.001 | least room 1-B 1.00 | rounds 8 left 8e-05
+neighbour as a rate   | K moves +0.616, integral of memory -0.431 | births' rate/2 x lifetime 0.995 | cut at 156 of 200 ages, first 0.001 | least room 1-B 1.00 | rounds 10 left 9e-05
+pair      as a rate   | K moves +0.171, integral of memory -0.134 | births' rate/2 x lifetime 0.681 | cut at 125 of 200 ages, first 0.001 | least room 1-B 1.00 | rounds 7 left 8e-05
+gross     as a rate   | K moves +56.811, integral of memory -1.000 | births' rate/2 x lifetime 0.996 | cut at 86 of 200 ages, first 0.001 | least room 1-B 1.00 | rounds 13 left 8e-05
+whole     since birth | K moves -0.000, integral of memory +0.000 | births' rate/2 x lifetime 0.000 | cut at 0 of 200 ages, first None | least room 1-B 1.00 | rounds 6 left 7e-05
+trio      since birth | K moves +0.178, integral of memory -0.428 | births' rate/2 x lifetime 0.742 | cut at 141 of 200 ages, first 0.001 | least room 1-B -0.21 | rounds 9 left 3e-05
+neighbour since birth | K moves +0.436, integral of memory -0.605 | births' rate/2 x lifetime 0.729 | cut at 136 of 200 ages, first 0.001 | least room 1-B -0.49 | rounds 9 left 4e-05
+pair      since birth | K moves +0.013, integral of memory -0.144 | births' rate/2 x lifetime 0.768 | cut at 5 of 200 ages, first 1.8290434807514881 | least room 1-B -0.20 | rounds 14 left 5e-05
+gross     since birth | K moves +52.396, integral of memory -1.000 | births' rate/2 x lifetime 0.746 | cut at 29 of 200 ages, first 0.001 | least room 1-B -382.44 | rounds 9 left 1e-04

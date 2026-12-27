@@ -1,0 +1,32 @@
+"""Where the ceiling acts at a round start: path rate K with K R + R K^H = sum [X(t)]_- (exact while it acts). Order S t^2 of K in A (n.e.n P), B (PeP), over sigma; against kernels.py (exact sum past+rapid)."""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from round import *;import kernels as kn
+A=kn.A;e=kn.e;Id=np.eye(3)
+def Lm(k):return -A+2*np.einsum('...i,...j->...ij',k,k@A)/np.sum(k*k,-1)[...,None,None]
+def X(k0,p0,rk,rp,rq,t):
+    """trio net at time t over t, first order in S t (integral over birth = value at half age)"""
+    s=t/2;mv=lambda k,t:k-t*k@A;q0=k0-p0;C={};F={}
+    for n,(w,r) in dict(k=(k0,rk),p=(p0,rp),q=(q0,rq)).items():
+        L=Lm(w);R0=pj(w)*r[...,None,None];Fs=Id+s*L;F[n]=Id+(t-s)*L;C[n]=F[n]@Fs@R0@Fs.swapaxes(-1,-2)
+    kt,pt,qt=mv(k0,t),mv(p0,t),mv(q0,t);ks,ps,qs=mv(k0,s),mv(p0,s),mv(q0,s);mt=mm(kt)
+    inn=np.einsum('...abc,...bd,...ce,...fde,...gf->...ag',mt,C['p'],C['q'],mm(ks),F['k'],optimize=True)
+    Kp=np.einsum('...abc,...bf,...fde,...ce,...gd->...ag',mt,F['p'],mm(ps),C['q'],C['k'],optimize=True)
+    Kq=np.einsum('...abc,...cf,...fde,...be,...gd->...ag',mt,F['q'],mm(qs),C['p'],C['k'],optimize=True)
+    Y=inn-Kp-Kq;return Y+Y.swapaxes(-1,-2)
+def neg(X):
+    v,u=np.linalg.eigh(X);return np.einsum('...ij,...j,...kj->...ik',u,np.maximum(-v,0),u)
+def case(nm,k,n=70,nc=16,m=12,tau=1e-3):
+    E=SP[nm];pg=np.geomspace(.03,60,n);d=np.log(pg[1]/pg[0]);p,w=nodes(k,pg,nc);f=2*np.pi*(np.arange(m)+.3)/m;c,s=np.cos(f),np.sin(f)
+    P=np.stack([p[...,0,None]*c,p[...,0,None]*s,np.broadcast_to(p[...,2,None],p.shape[:2]+(m,))],-1);W=np.broadcast_to((w*pg[:,None]*d)[...,None]/m,P.shape[:-1])
+    K=np.broadcast_to([0,0,k*1.],P.shape);r=lambda x:E(x)/(4*np.pi*x*x);rk=r(k);a=(np.full(W.shape,rk),r(np.linalg.norm(P,axis=-1)),r(np.linalg.norm(K-P,axis=-1)))
+    D=lambda t:np.einsum('abc,abcij->ij',W,neg(X(K,P,*a,t)));k0=np.array([0,0,k*1.]);P0=pj(k0);d0=D(0.);d1=(D(tau)-D(-tau))/(2*tau);L=Lm(k0)
+    sg=sum(sigshell(k,pg,E))*d;K2=P0@(d1/rk-d0/rk@(L+L.T)/2-(L+L.T)@d0/rk/2)@P0/2
+    T=[k0@e@k0/k**2*P0,P0@e@P0];B=np.array([x.ravel() for x in T]).T;co,*_=np.linalg.lstsq(B,(-K2).ravel(),rcond=None);res=abs(B@co+K2.ravel()).max()/abs(K2).max()
+    S=0;Q=0
+    for q in np.geomspace(.03,60,41):
+        s0,o=kn.pieces(q/k);we=q*E(q);S+=we*s0;Q=Q+we*(o['past']+o['rapid'])
+    print(f"{nm} k {k} | t^2: ceiling asks {np.trace(d0)/2/rk/2/sg:.3f} sigma | S t^3 rate: A,B under the ceiling {co/sg} (misfit {res:.0e}), exact {(Q/S)[:2]}",flush=True)
+if __name__=='__main__':
+    rng=np.random.default_rng(2);k,p=rng.normal(size=(2,3));q=k-p;a=[np.array(z) for z in (.7,1.3,.4)];tr=np.trace
+    x=[tr(X(k,p,*a,.01)),tr(X(p,k,a[1],a[0],a[2],.01)),tr(X(q,k,a[2],a[0],a[1],.01))];print('trio energy sum with shear',sum(x),'of',x)
+    for nm,k in (('E1',16),('E2',8),('E3',1.5)):case(nm,k)
+    case('E2',8,110,24,16)

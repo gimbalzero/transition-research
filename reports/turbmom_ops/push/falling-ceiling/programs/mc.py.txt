@@ -1,0 +1,23 @@
+"""Second way for rho: trio matrix from Navier-Stokes amplitudes themselves (second-order series of one trio, random Gaussian amplitudes), then plain random points for the sum over partners."""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from round import *
+rng=np.random.default_rng(11)
+def basis(k):
+    a=np.cross(k,[.3,.5,.8]);a/=np.linalg.norm(a);return np.stack([a,np.cross(k,a)/np.linalg.norm(k)],1)
+def N(k,a,b,p,q):                                              # du_k/dt from pair (a at p, b at q)
+    v=-1j*((a*q).sum(-1)[...,None]*b+(b*p).sum(-1)[...,None]*a);return v-k*((v*k).sum(-1)[...,None])/(k@k)
+def direct(k,p,r,n=400000):
+    q=k-p;K=[k,p,q];U=[]
+    for w,x in zip(K,r):
+        z=(rng.normal(size=(n,2))+1j*rng.normal(size=(n,2)))*np.sqrt(x/2);U.append(z@basis(w).T)
+    uk,up,uq=U;c=np.conj
+    d=[N(k,up,uq,p,q),N(p,uk,c(uq),k,-q),N(q,uk,c(up),k,-p)]
+    dd=N(k,d[1],uq,p,q)+N(k,up,d[2],p,q)
+    X=lambda a,b:np.einsum('ni,nj->ij',a,c(b))/n
+    return 2*X(d[0],d[0])+X(dd,uk)+X(uk,dd)
+for i in range(3):
+    k,p=rng.normal(size=(2,3));r=rng.uniform(.3,1.5,3);a=direct(k,p,r);b=trio(k,p,*[np.array(x) for x in r]);print('trio matrix, amplitudes against formula: miss',np.linalg.norm(a-b)/np.linalg.norm(b))
+def mc(k,E,n=600000,seed=1):
+    g=np.random.default_rng(seed);k3=np.array([0,0,k*1.]);l=g.uniform(np.log(.01),np.log(60),n);p=np.exp(l);c=g.uniform(-1,1,n);f=g.uniform(0,2*np.pi,n);s=np.sqrt(1-c*c)
+    P=np.stack([p*s*np.cos(f),p*s*np.sin(f),p*c],-1);w=4*np.pi*p**3*(np.log(60)-np.log(.01))/n;K=np.broadcast_to(k3,P.shape);q=np.linalg.norm(K-P,axis=-1);r=lambda x:E(x)/(4*np.pi*x*x)
+    e=np.linalg.eigvalsh(trio(K,P,np.full(n,r(k)),r(p),r(q)));D=.5*(np.maximum(-e,0).sum(-1)/2*w).sum()/r(k);return D/(2*(sigk(K,P)*r(p)*w).sum())
+for nm,k in (('E1',4),('E1',16),('E2',8),('E3',1.5)):print(nm,k,'rho by random points',[round(mc(k,SP[nm],seed=s),3) for s in (1,2)],'by shells',round(rho(k,SP[nm])[0],3),flush=True)

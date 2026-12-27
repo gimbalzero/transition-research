@@ -1,0 +1,16 @@
+"""full.py net nu step T N reading : full kernel (age.py, memory-end) with the ceiling of count S in place of the cap; true pressure in h."""
+import sys,os,time;sys.path.insert(0,os.path.dirname(__file__));from ctrl import *
+src=open(os.path.dirname(__file__)+'/age.py').read()
+src=src.replace("twoC=None):","twoC=None,F=None):",1)
+a="            b,K,gap,c=capK(g@A[k],A[k],K0.get(k));log['gap']=max(log['gap'],gap)\n"
+assert src.count(a)==1
+src=src.replace(a,"            if F is None:b,K,gap,c=capK(g@A[k],A[k],K0.get(k));log['gap']=max(log['gap'],gap);Au=A[k]\n            else:Au=At[k];b,K,c,_=under(g@Au,Qt[k],K0.get(k))\n").replace("np.linalg.solve(A[k].T,b.T).T*net.mask[k]","np.linalg.solve(Au.T,b.T).T*net.mask[k]")
+b="        G0={k:G[k][t-1].copy() for k in nud}\n";assert src.count(b)==1
+src=src.replace(b,b+"        if F is not None:\n            if t==1:At={k:np.linalg.cholesky(R[k]+.5*dt*F[k]) for k in nud};Qt={k:R[k]+.5*dt*F[k] for k in nud}\n            Qt={k:Qt[k]-dt*G0[k]@F[k]@H(G0[k]) for k in nud}\n")
+import types;ag=types.ModuleType('agec');ag.under=under;exec(compile(src,'agec','exec'),ag.__dict__)
+nm,nu,dt,T,N,rd=sys.argv[1:7];nu,dt,T,N=float(nu),float(dt),float(T),int(N);J=int(round(T/dt));s=mk(nm,'II',nu,T,J,N=N);R0={k:s.R[k] for k in s.nud}
+o=ag.march(s.net,R0,T,J,'full',True,F=s.need() if rd=='S' else None,tmax=840);l=o['log'];last=J if not o['broken'] else abs(o['broken'])-1;Y=o['Y'].sum(1)
+print(f"full {nm} II {nu:g} true {rd} N{N} dt {dt} | broken at {abs(o['broken'])*dt} last {last*dt} sec {o['sec']:.0f}")
+for a in (6,12,24,48,96):
+    j=int(round(a/dt))
+    if j<=last:print(f"   age {a}: |Y(T)-Y(T/2)|/|Y(T)| {age.size(Y[j]-Y[j//2],o['mult'])/age.size(Y[j],o['mult']):.4f} e by wave "+' '.join(f"{l['ek'][k][j]:.0e}" for k in s.nud),flush=True)

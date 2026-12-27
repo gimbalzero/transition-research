@@ -1,0 +1,6 @@
+sum of h rate per s^2 1.0529878446662466 nodes 17280
+free rounds 9 left 1e-05 | K 1.7246 | integral of g (s units) 1.5578, (eps^1/3 k^2/3 units) 1.1862 | F'/r x integral 0.000, rate at age 0 over inverse lifetime 0.000 | net/gains -0.0002 | cut at 0 of 320 ages | least 1-B 0
+V    rounds 9 left 1e-05 | K 2.3316 | integral of g (s units) 1.3410, (eps^1/3 k^2/3 units) 0.8782 | F'/r x integral 1.773, rate at age 0 over inverse lifetime 0.887 | net/gains -0.0002 | cut at 232 of 320 ages | least 1-B 0
+   V: K moves +0.352, integral (physical units) -0.260; g at s=.25,.5,1,2,4 free [0.97  0.891 0.667 0.272 0.025] with [0.848 0.719 0.516 0.241 0.031]
+J    rounds 11 left 1e-05 | K 2.0369 | integral of g (s units) 0.9636, (eps^1/3 k^2/3 units) 0.6752 | F'/r x integral 1.483, rate at age 0 over inverse lifetime 0.741 | net/gains -0.0002 | cut at 237 of 320 ages | least 1-B -0.22
+   J: K moves +0.181, integral (physical units) -0.431; g at s=.25,.5,1,2,4 free [0.97  0.891 0.667 0.272 0.025] with [0.968 0.875 0.533 0.    0.   ]

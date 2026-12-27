@@ -1,0 +1,66 @@
+"""Steady inertial range again, own second quadrature (|p|,|q| as coordinates, whole space), every fair count of net births, arriving as a rate or built by trios since the birth of the memory.
+whole: all partners summed first; trio: per trio (matrix); neighbour: per partner q, sent by p minus taken (split of the gain as in the judge's two.py); pair: the same with q and -q added first; gross: no loss taken off."""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from round import *
+ng,ns=int(sys.argv[1]),int(sys.argv[2]);e=lambda k:k**(-11/3.)/(4*np.pi)
+x0,w0=np.polynomial.legendre.leggauss(ng)
+def pan(a,b):return (a+b)/2+(b-a)/2*x0,(b-a)/2*w0
+ed=np.r_[-np.geomspace(1e-7,.5,14)[::-1]];lo=[(np.log(a),np.log(b)) for a,b in zip(np.r_[np.geomspace(1e-8,.5,13)[:-1]],np.geomspace(1e-8,.5,13)[1:])]
+d=np.r_[.5,.2,.07,.02,.005,.001,1e-4,1e-6];lo+=[(np.log(1-a),np.log(1-b)) for a,b in zip(d[:-1],d[1:])]+[(np.log(1+b),np.log(1+a)) for a,b in zip(d[:-1],d[1:])][::-1]
+hi=np.geomspace(1.5,400,8);lo+=[(np.log(a),np.log(b)) for a,b in zip(hi[:-1],hi[1:])]
+Q=[];WQ=[]
+for a,b in lo:
+    y,w=pan(a,b);Q.append(np.exp(y));WQ.append(w*np.exp(y))
+Q=np.concatenate(Q);WQ=np.concatenate(WQ)
+# p between |1-q| and 1+q, symmetric point sqrt(1+q^2) where q <-> -q ; crowded at the small end
+q=[];p=[];w=[];mate=[];c=0
+for a,b in zip(Q,WQ):
+    P0,P1=abs(1-a),1+a;c0=0.;xx,ww=np.polynomial.legendre.leggauss(2*ng);z=(xx+1)/2;cs=1-z**3;wc=ww/2*3*z**2      # cos from 0 to 1, crowded at 1
+    cc=np.r_[cs,-cs];q.append(np.full(len(cc),a));p.append(np.sqrt(np.maximum(1+a*a-2*a*cc,1e-30)));w.append(2*np.pi*a*a*b*np.r_[wc,wc]);n=len(cs);mate.append(c+np.r_[np.arange(n)+n,np.arange(n)]);c+=2*n
+q,p,w,mate=map(np.concatenate,(q,p,w,mate));cosq=np.clip((1+q*q-p*p)/(2*q),-1,1);qv=np.stack([q*np.sqrt(1-cosq**2),0*q,q*cosq],-1);kv=np.broadcast_to([0,0,1.],qv.shape);pv=kv-qv
+m=mm(kv);Pp,Pq=pj(pv),pj(qv);inn=2*np.einsum('...abc,...bd,...ce,...fde->...af',m,Pp,Pq,m,optimize=True)
+Lq=np.einsum('...abc,...bde,...ce->...ad',m,mm(pv),Pq,optimize=True)@pj(kv);Lq=Lq+Lq.swapaxes(-1,-2);Lp=np.einsum('...abc,...cde,...be->...ad',m,mm(qv),Pp,optimize=True)@pj(kv);Lp=Lp+Lp.swapaxes(-1,-2)
+ek=e(1.);tr=lambda M:np.einsum('...ii',M);dg=lambda M:np.stack([M[...,0,0],M[...,1,1]],-1)
+X=dg(inn)*(e(p)*e(q))[:,None]-dg(Lq)*(ek*e(q))[:,None]-dg(Lp)*(ek*e(p))[:,None];W2=w/ek/2          # /2: per direction
+xt=np.maximum(X,0).sum(-1)*W2/2;xn=X.sum(-1)*W2/2;xg=tr(inn)*e(p)*e(q)*W2/2;xq=tr(Lq)*e(q)*(e(p)-ek)*W2
+sg=(sigk(kv,qv)*e(q)*w)
+s=np.concatenate([[0],np.geomspace(1e-3,30,ns)]);ds=np.diff(s);cu=lambda G:np.concatenate([0*G[:1],np.cumsum((G[1:]+G[:-1])/2*ds.reshape((-1,)+(1,)*(G.ndim-1)),0)])
+# h: bins over ln q
+lb=np.linspace(np.log(1e-8),np.log(450),240);ix=np.digitize(np.log(q),lb);hb=np.bincount(ix,sg,242);qb=np.bincount(ix,sg*q**(2/3),242)/np.maximum(hb,1e-300);on=hb>0;hb=hb[on];qb=qb[on]
+def free(g):
+    cg=cu(g);H=np.zeros(len(s))
+    for a,x in zip(hb,qb):H+=a*np.interp(s*x,s,cg)/x
+    return np.exp(-cu(H))
+def TH(g):
+    f=lambda x:np.interp(np.outer(s,x),s,g,right=0);return cu(f(q**(2/3))*f(p**(2/3))*g[:,None])
+def F(count,th):
+    if count=='trio':return th@xt
+    if count=='gross':return th@xg
+    if count=='whole':return np.maximum(th@xn,0)
+    f=th*xq
+    if count=='neighbour':return np.maximum(f,0).sum(1)
+    return np.maximum((f+f[:,mate])/2,0).sum(1)
+def cut(gf,Fc,mem):
+    g=np.ones(len(s));B=0.;n=0;mi=1.;first=None
+    for j in range(1,len(s)):
+        x=g[j-1]*gf[j]/max(gf[j-1],1e-300);d=ds[j-1]
+        if mem:
+            c=s[:j+1];gl=np.interp(s[j]-c,s[:j],g[:j]);fn=gl**2*Fc[:j+1];lim=1-np.sum((fn[1:]+fn[:-1])/2*ds[:j]);mi=min(mi,lim);L=max(lim,0)
+        else:b=B+.5*d*Fc[-1]*g[j-1]**2;L=max(1-b,0)/(1+.5*d*Fc[-1])
+        if x*x>L*(1+1e-9):x=np.sqrt(L);n+=1;first=first or s[j]
+        g[j]=x
+        if not mem:B=b+.5*d*Fc[-1]*x*x
+    return g,n,mi,first
+def solve(count,mem=False):
+    g=np.exp(-s*s/2)
+    for it in range(40):
+        gf=free(g);th=TH(g);n=0;mi=1;fi=None;Fc=None
+        if count:Fc=F(count,th);gn,n,mi,fi=cut(gf,Fc,mem)
+        else:gn=gf
+        dd=abs(gn-g).max();g=.3*g+.7*gn
+        if dd<1e-4:break
+    th=TH(g);I=-(th[-1]*xn*np.log(np.maximum(1,np.maximum(p,q)))).sum();K=I**(-2/3);T=cu(g)[-1];return dict(K=K,T=T/K**.5,Ts=T,g=g,n=n,mi=mi,fi=fi,it=it+1,F=Fc,d=dd)
+f0=solve(None);sig=sg.sum();print(f"no ceiling: K {f0['K']:.4f}; sum of h rate {sig:.4f}; nodes {len(q)}")
+print('at the first moment, trios young: gains wanted over what pressure frees, sum F_prime/(2 sigma) (above 1: bites):',{c:round(float({'trio':xt.sum(),'gross':xg.sum(),'whole':max(xn.sum(),0),'neighbour':np.maximum(xq,0).sum(),'pair':np.maximum((xq+xq[mate])/2,0).sum()}[c]/(2*sig)),3) for c in('whole','trio','neighbour','pair','gross')})
+for mem in(False,True):
+    for c in('whole','trio','neighbour','pair','gross'):
+        o=solve(c,mem);print(f"{c:9s} {'since birth' if mem else 'as a rate  '} | K moves {o['K']/f0['K']-1:+.3f}, integral of memory {o['T']/f0['T']-1:+.3f} | births' rate/2 x lifetime {o['F'][-1]/2*o['Ts']:.3f} | cut at {o['n']} of {ns} ages, first {o['fi']} | least room 1-B {o['mi']:.2f} | rounds {o['it']} left {o['d']:.0e}",flush=True)

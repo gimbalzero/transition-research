@@ -1,0 +1,56 @@
+"""Steady inertial range, k = 1, E = K p^(-5/3) (eps = 1), time s = K^(1/2) a, g_p(s) = g(p^(2/3) s). dg/ds = -g int dp p^(-5/3) C(p) int_0^s g_p.
+Ceiling V: g^2 <= 1 - int g^2 F' ; J: g^2 <= 1 - int g(s-c)^2 F'(c) dc. K = I^(-2/3), I = - int S ln max(1,p,q)."""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from round import *
+np1,nc,ns=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]);pmin=float(sys.argv[4]) if len(sys.argv)>4 else 1e-6
+E=lambda p:p**(-5/3)
+s=np.concatenate([[0],np.geomspace(1e-4,40,ns)]);ds=np.diff(s);trap=lambda f:np.concatenate([[0],np.cumsum((f[1:]+f[:-1])/2*ds)])
+# trios: p<=q; ln p grid in u=p^(1/3) for small p
+u=np.linspace(pmin**(1/3),300**(1/3),np1);pg=u**3;du=np.full(np1,u[1]-u[0]);du[[0,-1]]/=2;wl=3*du/u                 # d ln p
+# around p=1/2 the angular limit changes: midpoints are fine at this order
+po,ne,net,(p,w,q,pm,l)=shells(1.,pg,E,nc);r1=1/(4*np.pi);wt=w*(wl*pg)[:,None];Xp=np.maximum(l,0).sum(-1)/2*wt/r1;Xm=np.maximum(-l,0).sum(-1)/2*wt/r1;Xn=l.sum(-1)/2*wt/r1
+Sln=-Xn*np.log(np.maximum(1,q))                               # transfer T(k=1)=E*net, E(1)=1
+# memory
+v=np.linspace(np.log(1e-4),np.log(3e3),260);pv=np.exp(v);dv=v[1]-v[0];sv=sigshell(1.,pv,E,64)*dv*1.;ir=np.exp(v[0])            # h rate per ln p
+i=np.arange(len(s));P=(pm**(2/3)).ravel();Qv=(q**(2/3)).ravel()
+def cum_at(g):return trap(g)
+def hrate(g):
+    cg=trap(g);tot=cg[-1];H0=np.zeros(len(s))
+    for a,x in zip(sv,pv**(2/3)):H0+=a*np.interp(s*x,s,cg)/x
+    return trap(H0)
+def ceiling_V(gf,F):
+    # step by step: ln-derivative of the free memory, then cut
+    g=np.ones(len(s));B=0.;n=0
+    for j in range(1,len(s)):
+        x=g[j-1]*gf[j]/max(gf[j-1],1e-300);d=ds[j-1];b=B+.5*d*F*g[j-1]**2;lim=max(1-b,0)/(1+.5*d*F)
+        if x*x>lim:x=np.sqrt(lim);n+=1
+        g[j]=x;B=b+.5*d*F*x*x
+    return g,n
+def ceiling_J(gf,Fc):
+    g=np.ones(len(s));n=0;m=0.
+    for j in range(1,len(s)):
+        x=g[j-1]*gf[j]/max(gf[j-1],1e-300);c=s[:j+1];gl=np.interp(s[j]-c,s[:j],g[:j]);fn=gl**2*Fc[:j+1];lim=1-np.sum((fn[1:]+fn[:-1])/2*ds[:j]);m=min(m,lim)
+        if x*x>max(lim,0):x=np.sqrt(max(lim,0));n+=1
+        g[j]=x
+    return g,n,m
+def theta(g,cum=False):
+    G=np.interp(np.outer(s,P),s,g,right=0)*np.interp(np.outer(s,Qv),s,g,right=0)*g[:,None]
+    if cum:return np.concatenate([np.zeros((1,G.shape[1])),np.cumsum((G[1:]+G[:-1])/2*ds[:,None],0)])
+    return ((G[1:]+G[:-1])/2*ds[:,None]).sum(0)
+def go(mode):
+    g=np.exp(-np.minimum(s*s,200));K=0
+    for it in range(60):
+        gf=np.exp(-hrate(g));n=m=0;F=0
+        th=theta(g).reshape(q.shape)
+        if mode=='V':F=(Xp*th).sum();gn,n=ceiling_V(gf,F)
+        elif mode=='J':Fc=theta(g,True)@Xp.ravel();F=Fc[-1];gn,n,m=ceiling_J(gf,Fc)
+        else:gn=gf
+        d=abs(gn-g).max();g=.3*g+.7*gn
+        if d<2e-5:break
+    th=theta(g).reshape(q.shape);I=(Sln*th).sum();K=I**(-2/3);T=np.trapezoid(g,s);bal=(Xn*th).sum()/(Xp*th).sum()
+    act=(g<gf*np.r_[1,g[:-1]/np.maximum(gf[:-1],1e-300)]*(1-1e-9))
+    print(f"{mode:4s} rounds {it+1} left {d:.0e} | K {K:.4f} | integral of g (s units) {T:.4f}, (eps^1/3 k^2/3 units) {T/K**.5:.4f} | F'/r x integral {F*T:.3f}, rate at age 0 over inverse lifetime {F/2*T:.3f} | net/gains {bal:+.4f} | cut at {n} of {len(s)-1} ages | least 1-B {m:.2g}",flush=True)
+    return g,K,T
+print('sum of h rate per s^2',sv.sum(),'nodes',Xn.size)
+g0,K0,T0=go('free')
+for md in ('V','J'):
+    g,K,T=go(md);print(f"   {md}: K moves {K/K0-1:+.3f}, integral (physical units) {T/K**.5/(T0/K0**.5)-1:+.3f}; g at s=.25,.5,1,2,4 free",np.round(np.interp([.25,.5,1,2,4],s,g0),3),'with',np.round(np.interp([.25,.5,1,2,4],s,g),3),flush=True)

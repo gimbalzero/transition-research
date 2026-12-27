@@ -1,0 +1,10 @@
+0.5 3.9496835316263 None
+0.02 19.748417658131498 None
+0.002 62.44997998398399 None
+0.0002 197.48417658131498 None
+row guard, ingeburg made-up states: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard
+0.5 3.9496835316263 True
+0.02 19.748417658131498 True
+0.002 62.44997998398399 True
+0.0002 197.48417658131498 True
+row guard, ingeburg made-up states: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard

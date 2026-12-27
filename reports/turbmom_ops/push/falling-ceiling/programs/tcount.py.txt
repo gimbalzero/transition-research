@@ -1,0 +1,7 @@
+"""count T: births = positive part of the closure's own net, all partners first; iterated from count S's march."""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from ctrl import *
+s=mk(sys.argv[1],'II',float(sys.argv[2]),96.,384);t0=time.time();o=s.run('S',s.need());s.whole=True;F=s.births(o['Yt']);nm=lambda A:sum(np.linalg.norm(A[k]) for k in s.nud)
+for i in range(12):
+    o=s.run('V',F,keep=(96,192,384));Fn=s.births(o['Yt']);d=nm({k:Fn[k]-F[k] for k in s.nud})/nm(Fn);o['F']=F;o['it']=i+1;o['res']=d
+    text(f"{sys.argv[1]} II {sys.argv[2]} true T round {i} dt .25",s,o,96);F={k:.4*F[k]+.6*Fn[k] for k in s.nud}
+    if d<.01 or time.time()-t0>400:break

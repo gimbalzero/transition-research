@@ -1,0 +1,7 @@
+trio matrix, amplitudes against formula: miss 0.006743426246759109
+trio matrix, amplitudes against formula: miss 0.009294335371946304
+trio matrix, amplitudes against formula: miss 0.006382822898196671
+E1 4 rho by random points [np.float64(0.694), np.float64(0.691)] by shells 0.694
+E1 16 rho by random points [np.float64(1.406), np.float64(1.375)] by shells 1.392
+E2 8 rho by random points [np.float64(1.571), np.float64(1.548)] by shells 1.571
+E3 1.5 rho by random points [np.float64(1.185), np.float64(1.202)] by shells 1.197

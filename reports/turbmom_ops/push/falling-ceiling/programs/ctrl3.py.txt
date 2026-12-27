@@ -1,0 +1,7 @@
+import sys,os,time;sys.path.insert(0,os.path.dirname(__file__));from ceil3 import *;from true_pressure import true
+def mk(nm,st,nu,T,J,press='true',N=3):
+    M={3:32,4:32,5:36,6:40}[N];net=true(nm,N,M,nu) if press=='true' else age.made(nm,N=N,M=M,nu=nu);R=age.state(age.made(nm,N=N,M=M,nu=.02,guests=False),st);return March(net,R,T,J)
+if __name__=='__main__':
+    t0=time.time();s=mk('N1','II',.002,24.,192);o=s.solve('old',keep=(48,96,192));m=s.mult;Y=o['snap'];n=sz(Y[192],m)
+    print('old cap, N1 II .002 true, last age 24: change 6-12, 12-24',round(sz(Y[96]-Y[48],m)/n,4),round(sz(Y[192]-Y[96],m)/n,4),'(printed .161 .312)',[f"{o['e'][192][k]:.1e}" for k in s.nud],'printed 1e-2 9e-3 6e-1 6e-1')
+    tr=np.array([np.trace(x).real*2 for x in o['Y']]);print('energy sum over waves / sum of sizes',(m*tr).sum()/(m*abs(tr)).sum(),'sec',round(time.time()-t0))

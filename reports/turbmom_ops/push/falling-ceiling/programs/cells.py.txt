@@ -1,0 +1,12 @@
+"""cells.py nets states nus press readings step T : one line per cell"""
+import sys,os;sys.path.insert(0,os.path.dirname(__file__));from ctrl import *
+nets,sts,nus,press,rds,dt,T=sys.argv[1:8];N=int(sys.argv[8]) if len(sys.argv)>8 else 3;T=float(T);J=int(round(T/float(dt)))
+for nm in nets.split(','):
+    for st in sts.split(','):
+        for nu in nus.split(','):
+            s=mk(nm,st,float(nu),T,J,press,N)
+            for r in rds.split(','):
+                kind='1c' if r.startswith('1c') else 'simple';rr=r.replace('1c','') or 'old';t0=time.time()
+                try:o=s.solve(rr,keep=(J//4,J//2,J),kind=kind)
+                except Exception as ex:print(nm,st,nu,press,r,'stopped',type(ex).__name__,str(ex)[:80],flush=True);continue
+                text(f"{nm} {st} {nu} {press} {r} N{N} dt {dt}",s,o,J//4);print('      sec',round(time.time()-t0),flush=True)

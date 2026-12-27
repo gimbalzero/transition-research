@@ -1,0 +1,251 @@
+"""Isentraud. Steady partners, one march in age. Kernel (4)-(9) of push/candidate/page.md, full answers inside, R and U given.
+From Kunhild's tiny.py: the splitting of S, Z, D, F over single trios and the idea of the cap's iteration. Own: stationary form, recursions,
+guests, exponential step for the local terms, half grid by parity, budget, duality gap."""
+import numpy as np, time, sys
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm
+ct=np.conj; H=lambda a: ct(a).swapaxes(-1,-2)
+neg=lambda i:(-i[0],-i[1])
+class Net:
+    def __init__(s,idx,unit,N,M,nu,Ufun,guests=True,half=True,Lover=None):
+        s.N=N;s.n=n=2*N;s.nu=nu;y,w=Lg.leggauss(M);V=Lg.legvander(y,M-1)
+        dV=np.stack([Lg.legval(y,Lg.legder(np.eye(M)[i])) for i in range(M)],1);s.D=dV@np.linalg.inv(V)
+        s.y=y;s.w=w;s.U=Ufun(y);s.U1=s.D@s.U;s.U2=s.D@s.U1
+        ids=set(idx)|{neg(i) for i in idx};s.ids=sorted(ids);s.all=set(ids)
+        s.nud=[i for i in s.ids if i>(0,0) and (i[1]>=0 or (i[0],-i[1]) not in ids or not half)]     # the rest by mirror z -> -z and by conjugation
+        s.tri={k:[(q,(k[0]+q[0],k[1]+q[1])) for q in s.ids] for k in s.nud}
+        if not guests: s.tri={k:[(q,m) for q,m in v if m in ids] for k,v in s.tri.items()}
+        for v in s.tri.values(): s.all|={m for _,m in v}
+        s.k={i:(unit[0]*i[0],unit[1]*i[1]) for i in s.all}
+        s.f={};s.L={};s.Lv={};s.cls={};s.G1={};s.G2={};s.H1={};s.H2={}
+        for i in s.all: s.wave(i,(Lover or {}).get(i))
+        s.Nm={};s.Hk={};s.X={}
+        for k in s.nud:
+            for q,m in s.tri[k]:
+                fld=s.pair(q,k);c=s.pr(m,fld);s.Nm[(q,k)]=c;r=s.gr(fld-np.tensordot(s.f[m],c,(2,0)),m)         # (i,a,y,c,b)
+                s.Hk[(q,k)]=np.einsum('ayd,iaycb->dbiyc',ct(s.f[k])*w[None,:,None],r)
+            for p in s.ids:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in ids: s.X[(k,p,q)]=(s.pr(k,s.pair(p,q)),s.pr(p,s.pair(k,neg(q))))
+        if half:                                              # U even, R even: upper half is enough; wrong classes masked
+            h=slice(M//2,M);s.y=y[h];s.w=2*w[h];s.U=s.U[h];s.U1=s.U1[h];s.U2=s.U2[h]
+            for d in (s.f,):
+                for i in d:d[i]=d[i][:,h]
+            for d in (s.G1,s.H1):
+                for i in d:d[i]=d[i][:,:,h].copy()
+            for d in (s.G2,s.H2):
+                for i in d:d[i]=d[i][:,:,:,h].copy()
+            for i in s.Hk:s.Hk[i]=2*s.Hk[i][:,:,:,h].copy()
+        s.M=len(s.y);s.half=half
+        s.mask={i:(s.cls[i][:,None]==s.cls[i][None,:]) if half else np.ones((n,n),bool) for i in s.all}
+    def gr(s,f,i):
+        kx,kz=s.k[i];return np.stack([1j*kx*f,np.tensordot(s.D,f,(1,1)).swapaxes(0,1),1j*kz*f])
+    def pair(s,p,q):return np.einsum('iyc,iayb->aycb',s.f[p],s.G1[q])+np.einsum('iyb,iayc->aycb',s.f[q],s.G1[p])
+    def pr(s,i,g):return np.tensordot(ct(s.f[i])*s.w[None,:,None],g,((0,1),(0,1)))
+    def wave(s,i,Lov):
+        kx,kz=s.k[i];k2=kx*kx+kz*kz;y=s.y;z=0*y;A=[];B=[];cl=[]
+        for n in range(s.N):
+            p=Lg.legval(y,np.eye(n+1)[n]);e=(1-y*y)*p
+            if k2: v=(1-y*y)**2*p;dv=s.D@v;A.append([1j*kx*dv/k2,v+0j,1j*kz*dv/k2]);B.append([-1j*kz*e,0j*z,1j*kx*e])
+            else: A.append([e+0j,0j*z,0j*z]);B.append([0j*z,0j*z,e+0j])
+        def on(F):                                             # real Gram, so mirror and conjugation carry over
+            F=np.array(F);g=np.einsum('nay,may,y->nm',ct(F),F,s.w).real;return np.einsum('nm,may->nay',np.linalg.inv(np.linalg.cholesky(g)),F)
+        f=np.concatenate([on(A),on(B)]).transpose(1,2,0);s.f[i]=f
+        s.cls[i]=np.array([(n+(1 if k2 else 0))%2 for n in range(s.N)]+[n%2 for n in range(s.N)])
+        vis=s.nu*(np.einsum('yz,azc->ayc',s.D@s.D,f)-k2*f);g=vis-1j*kx*s.U[None,:,None]*f;g[0]-=s.U1[:,None]*f[1]
+        s.Lv[i]=s.pr(i,vis);s.L[i]=s.pr(i,g) if Lov is None else Lov
+        h=np.tensordot(f,s.L[i],(2,0))+1j*kx*s.U[None,:,None]*f
+        s.G1[i]=s.gr(f,i);s.H1[i]=s.gr(h,i)
+        dd=lambda G:np.stack([1j*kx*G,np.einsum('yz,iazc->iayc',s.D,G),1j*kz*G]);s.G2[i]=dd(s.G1[i]);s.H2[i]=dd(s.H1[i])
+    def adv(s,a,kx,t):                                        # carried by U for time t (component first, then y)
+        sh=(s.M,)+(1,)*(a.ndim-2);o=a*np.exp(-1j*kx*s.U*t).reshape(sh) if kx else a.copy();o[0]+=t*s.U1.reshape(sh)*o[1];return o
+def capK(B,A,K0,tol=2e-7,it=20000):
+    """least |A K - B|, |K|<=1 (R = A A^H, A square). Returns A K, K, gap/|A|^2 (gap: duality, an upper bound of the energy missed)."""
+    K=np.linalg.solve(A,B)
+    if np.linalg.norm(K,2)<=1+1e-12:return B,K,0.,False
+    def pj(X):
+        u,sg,v=np.linalg.svd(X);return (u*np.minimum(sg,1))@v
+    AA=H(A)@A;AB=H(A)@B;l=np.linalg.eigvalsh(AA)[-1];nrm=np.trace(AA).real
+    K=pj(K) if K0 is None else K0;Z=K;t=1.
+    for j in range(it):
+        Kn=pj(Z-(AA@Z-AB)/l)
+        if np.vdot(Z-Kn,Kn-K).real>0:t=1.                      # restart
+        tn=(1+np.sqrt(1+4*t*t))/2;Z=Kn+(t-1)/tn*(Kn-K);K=Kn;t=tn
+        if j%10==9:
+            W=AB-AA@K;gap=(np.linalg.norm(W,'nuc')-np.vdot(K,W).real)/nrm
+            if gap<tol:break
+    return A@K,K,gap,True
+def march(net,R,T,J,form='full',cap=True,drop='',lin2=False,frozenC=False,frozenG=False,tmax=1e9,twoC=None):
+    """form full | linh | off.  lin2: linear answers inside, returns the second-order part of the reading as well (check)."""
+    n=net.n;dt=T/J;I=np.eye(n);nud=net.nud;t0=time.time();S=np.diag([1.]*net.N+[-1.]*net.N);U1=net.U1;U2=net.U2;M=net.M;f=net.f
+    path=form=='full';mem=form!='off'
+    sr={};srs=[]
+    for k in net.ids:
+        if k in R:continue
+    def full(d):                                              # to all waves of the net
+        o=dict(d)
+        for k in list(d):
+            m=(k[0],-k[1])
+            if net.half and m in net.all and m not in o:o[m]=S@d[k]@S
+        for k in list(o):o[neg(k)]=ct(o[k])
+        return o
+    R=full(R);lingu={i:np.stack([expm(net.L[i]*dt*a) for a in range(J+1)]) for i in net.all if i not in net.ids or lin2}
+    G={i:(lingu[i] if i in lingu else np.zeros((J+1,n,n),complex)) for i in net.all}
+    C={i:np.zeros((J+1,n,n),complex) for i in net.ids}         # C(a)=G(a)R
+    A={};
+    if cap:
+        for k in nud:
+            ev,V=np.linalg.eigh(R[k]);A[k]=(V*np.sqrt(ev))@H(V)
+    G2=[{k:np.zeros((n,n),complex)} for k in nud] ;W2={k:np.zeros((J+1,n,n),complex) for k in nud}
+    qs=[q for q in net.ids if any(p in (q,neg(q)) for k in nud for p,_ in net.tri[k])] if mem else []
+    qh=[q for q in qs if q>=(0,0)]                              # the rest by conjugation
+    ES={};TS={};DS={};EC={};ECn={};gE={};ep={};epo={};ZA={};ZB={};JF={}
+    if path:
+        for q in qs:JF[q]=np.stack([net.adv(f[q],net.k[q][0],a*dt) for a in range(J+1)])
+    FF={}
+    if path and 'F' not in drop:
+        for q in qs:
+            c0=R[q];z=np.einsum('jyc,ijayc->iay',np.tensordot(ct(f[q]),c0,(2,1)),net.G2[q]);FF[q]=z+np.einsum('ijyc,jayc->iay',np.tensordot(net.G1[q],c0,(3,0)),ct(net.G1[q]))
+    log=dict(e=np.zeros(J+1),K=np.zeros(J+1),wx=np.zeros(J+1),bud=np.zeros((J+1,5)),gap=0.,capped=0,Hn=np.zeros(J+1),ek={k:np.zeros(J+1) for k in nud})
+    def setC(a,g):
+        fg=full(g)
+        for i in net.ids:
+            if i not in lingu:G[i][a]=fg[i]
+            C[i][a]=R[i] if frozenC else G[i][a]@R[i]
+    P=np.zeros
+    def evaluate(t):
+        """local operator Hl and the rest at age t, given G up to t; moves the states to t."""
+        w=np.full(t+1,dt);w[0]*=.5;w[t]*=.5
+        if t==0:w[:]=0
+        Tq={};dq={}
+        for q in qh:
+            g=np.tensordot(net.adv(ct(f[q]),-net.k[q][0],t*dt),C[q][t],(2,1))                        # <u_q(t) conj J u_q(0)>, sum over second index
+            ECn[q]=(ECn[q]+.5*dt*(g+gE[q])) if t else 0*g;gE[q]=g
+        for q in qh:ECn[neg(q)]=ct(ECn[q])
+        if path:
+            for q in qh:
+                new=np.zeros((3,M,t+1,n),complex)              # EC(t;h,c)=<u_q(h)_c conj eta_q(t)_i>
+                cfq=ct(f[q])
+                src=lambda a:np.stack([np.tensordot(cfq,H(C[q][a-h]),(2,1)) for h in range(a+1)],2)       # C(h,a)=C(a-h)^H, second index contracted
+                if t:
+                    new[:,:,:t]=net.adv(EC[q]+.5*dt*gS[q],-net.k[q][0],dt);s1=src(t);new+=.5*dt*s1;new[:,:,t]=ECn[q];gS[q]=s1
+                else:gS[q]=src(0)
+                EC[q]=new;EC[neg(q)]=ct(new)
+                eu=np.einsum('iyc,jyc->ijy',ECn[q],f[q])
+                if t:
+                    a=TS[q][0]+.5*dt*TS[q][1];a[0]+=dt*U1*a[1];a[:,0]+=dt*U1*a[:,1];Tn=a+.5*dt*eu
+                else:Tn=0*eu
+                ds=np.einsum('iyc,iayc->ay',ECn[q],net.G1[q]);ds[0]+=U2*Tn[1,1]
+                dn=net.adv(DS[q][0]+.5*dt*DS[q][1],0,dt)+.5*dt*ds if t else 0*ds
+                TS[q]=(Tn,eu);DS[q]=(dn,ds)
+            log['wx'][t]=np.sqrt(max(0,2*sum(np.einsum('y,y->',net.w,TS[q][0][0,0].real) for q in qh)*2/2))       # rms over heights: sum over q and -q of 2 T_xx, times 1/2 of the gap
+        Hl={};rest={}
+        for k in nud:
+            g=G[k][t];Hl[k]=np.zeros((n,n),complex);rest[k]=np.zeros((n,n),complex);kx=net.k[k][0]
+            if 'h' not in drop:
+                for q,m in net.tri[k]:Hl[k]+=np.tensordot(net.Hk[(q,k)],ECn[q],3)
+            if not path:Hl[k]*=net.mask[k];continue
+            gy=np.tensordot(f[k],g,(2,0))
+            if t:ep[k]=net.adv(ep[k]+.5*dt*epo[k],kx,dt)+.5*dt*gy
+            else:ep[k]=0*gy
+            epo[k]=gy;e=ep[k];gg=np.tensordot(net.G1[k],g,(3,0));Lk=net.L[k]
+            if 'D' not in drop:
+                Tt=sum((TS[q][0] if q in TS else ct(TS[neg(q)][0])) for q,_ in net.tri[k]);dd=sum((DS[q][0] if q in DS else ct(DS[neg(q)][0])) for q,_ in net.tri[k])
+                x=np.einsum('ijy,ijayb->ayb',Tt,net.G2[k])+np.einsum('iy,iayb->ayb',dd,net.G1[k]);xh=np.einsum('ijy,ijayb->ayb',Tt,net.H2[k])+np.einsum('iy,iayb->ayb',dd,net.H1[k])
+                Hl[k]+=net.pr(k,xh-1j*kx*net.U[None,:,None]*x)-Lk@net.pr(k,x)
+            Hl[k]*=net.mask[k];Xs=P((3,M,n),complex);Xh=P((3,M,n),complex);fld=P((3,M,n),complex)
+            for q,m in net.tri[k]:
+                Nm=net.Nm[(q,k)];NG=np.tensordot(Nm,G[k][:t+1],(2,1))                         # (m,c,h,b)
+                V=-np.matmul(G[m][t::-1],NG.transpose(2,0,1,3).reshape(t+1,n,n*n)).reshape(t+1,n,n,n)*w[:,None,None,None]   # (h,m,c,b)
+                Vh=V.transpose(1,0,2,3).reshape(n,(t+1)*n,n)
+                if 'S' not in drop:
+                    z=np.tensordot(EC[q].reshape(3,M,(t+1)*n),Vh,(2,1))                          # (i,y,m,b)
+                    Xs+=np.einsum('iaym,iymb->ayb',net.G1[m],z);Xh+=np.einsum('iaym,iymb->ayb',net.H1[m],z)
+                if 'F' not in drop:fld+=np.einsum('iyb,iay->ayb',e,FF[q])
+                if 'Z' in drop:continue
+                sA=np.tensordot(f[m],Vh,(2,0)).reshape(3,M,t+1,n,n)
+                if t:sA[:,:,t]+=np.einsum('iyb,iayc->aycb',e,net.G1[q])
+                ce=(ct(JF[q][t::-1])*w[:,None,None,None]).transpose(1,2,0,3).reshape(3,M,(t+1)*n)           # conj eta_q(t) as a sum over u_q(h)
+                sB=np.einsum('iyh,iayb->ayhb',ce,gg,optimize=False);sB[0]+=U2[:,None,None]*ce[1][:,:,None]*e[1][:,None,:];sB=sB.reshape(3,M,t+1,n,n)
+                km=net.k[m][0];kq=kx-net.k[q][0];An=.5*dt*sA;Bn=.5*dt*sB
+                if t:An[:,:,:t]+=net.adv(ZA[(k,q)],km,dt);Bn[:,:,:t]+=net.adv(ZB[(k,q)],kq,dt)
+                else:An*=0;Bn*=0
+                ZA[(k,q)]=An+.5*dt*sA;ZB[(k,q)]=Bn+.5*dt*sB
+                Cb=C[q][t::-1]                                                                    # C(t,h), h=0..t : (h,c,h')
+                cA=np.tensordot(An,ct(Cb),((2,3),(0,2)))                                          # <A conj u_q(t)_c>: C(h,t)_{c'' c}=conj C(t,h)_{c c''} -> (a,y,b,c)
+                cB=np.tensordot(Bn,Cb,((2,3),(0,2)))
+                cE=np.einsum('iyb,jyc->ijybc',e,ECn[q])
+                for O,g1,g2 in ((Xs,net.G1[q],net.G2[q]),(Xh,net.H1[q],net.H2[q])):
+                    O+=np.einsum('iybc,iayc->ayb',cA,ct(g1))+np.einsum('iybc,iayc->ayb',cB,g1)+np.einsum('ijybc,ijayc->ayb',cE,g2,optimize=False)
+            rest[k]=(net.pr(k,Xh-1j*kx*net.U[None,:,None]*Xs+fld)-Lk@net.pr(k,Xs))*net.mask[k]
+        return Hl,rest
+    gS={}
+    # exchange at one age
+    kinds=[];
+    for (k,p,q) in net.X:
+        z=[i[0]==0 for i in (k,p,q)];kinds.append(((k,p,q),2 if all(z) else 1 if any(z) else 0))
+    y=np.zeros((J+1,3,len(nud),n,n),complex);small=np.zeros(J+1)
+    def exch(t):
+        for (k,p,q),c in kinds:
+            Nk,Np=net.X[(k,p,q)];a=0 if frozenG else t;gk=G[k][a];gp=G[p][a];cp=C[p][a];cq=C[q][a];ck=C[k][a]
+            z=np.tensordot(np.tensordot(np.tensordot(ct(gk),ct(Nk),(1,0)),cp,(1,1)),cq,(1,1));acc=-z
+            z=np.tensordot(np.tensordot(np.tensordot(gp,Np,(1,0)),ct(ck),(1,1)),cq,(1,1));acc=acc-2*z.transpose(1,0,2)
+            v=-.5*np.tensordot(Nk,acc,((1,2),(1,2)));y[t,c,nud.index(k)]+=v;small[t]+=abs(np.trace(v))
+    mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])} & set(net.ids)) if net.half else 2 for k in nud])
+    trR=sum(m*np.trace(R[k]).real for m,k in zip(mult,nud))
+    Ri={k:np.linalg.inv(np.linalg.cholesky(R[k])) for k in nud} if not lin2 else {}
+    Rc={k:np.linalg.cholesky(R[k]) for k in nud} if not lin2 else {}
+    def note(t,g):
+        for j,k in enumerate(nud):
+            v=np.trace(g[k]@R[k]@H(g[k])).real*mult[j]/trR;log['e'][t]+=v;log['ek'][k][t]=v/mult[j]*trR/np.trace(R[k]).real
+            log['K'][t]=max(log['K'][t],np.linalg.norm(Ri[k]@g[k]@Rc[k],2))
+    setC(0,{k:I+0j for k in nud});exch(0)
+    if not lin2:note(0,{k:I for k in nud})
+    Hl,re=evaluate(0) if mem else ({k:0*I for k in nud},{k:0*I for k in nud});K0={};broken=0
+    for t in range(1,J+1):
+        if lin2:
+            setC(t,{k:G[k][t] for k in nud});NL0={k:Hl[k]@G[k][t-1]+re[k] for k in nud};Hl,re=evaluate(t)
+            for k in nud:W2[k][t]=expm(net.L[k]*dt)@(W2[k][t-1]+.5*dt*NL0[k])+.5*dt*(Hl[k]@G[k][t]+re[k])
+            continue
+        def fin(g,k,book):
+            if not cap:return g
+            b,K,gap,c=capK(g@A[k],A[k],K0.get(k));log['gap']=max(log['gap'],gap)
+            if c:
+                K0[k]=K;log['capped']+=book;return np.linalg.solve(A[k].T,b.T).T*net.mask[k]
+            return g
+        G0={k:G[k][t-1].copy() for k in nud}
+        try:
+            gp={k:fin(expm(dt*(net.L[k]+Hl[k]))@(G0[k]+dt*re[k]),k,0) for k in nud}
+            setC(t,gp);H0,r0=Hl,re
+            if mem:Hl,re=evaluate(t)
+            gn={}
+            for j,k in enumerate(nud):
+                Hm=.5*(H0[k]+Hl[k]);u=expm(dt*(net.L[k]+Hm))@(G0[k]+.5*dt*r0[k])+.5*dt*re[k];gn[k]=fin(u,k,1)
+                if not np.isfinite(u).all() or abs(u).max()>1e6:raise FloatingPointError
+                en=lambda g:np.trace(g@R[k]@H(g)).real*mult[j]/trR
+                l1=expm(dt*net.L[k])@G0[k];lam=net.L[k]-net.Lv[k]
+                gm=.5*(G0[k]+u);vis=2*dt*np.trace(net.Lv[k]@gm@R[k]@H(gm)).real*mult[j]/trR
+                log['bud'][t]+=[vis,en(l1)-en(G0[k])-vis,en(u)-en(l1),en(gn[k])-en(u),0]
+        except (FloatingPointError,ValueError,np.linalg.LinAlgError,OverflowError):broken=t;break
+        setC(t,gn);exch(t);note(t,gn);log['Hn'][t]=max(np.linalg.norm(Hl[k],2) for k in nud)
+        if time.time()-t0>tmax:broken=-t;break
+    if lin2:return W2,G
+    Y=np.zeros_like(y);Y[1:]=np.cumsum(.5*dt*(y[1:]+y[:-1]),0)
+    return dict(Y=Y,y=y,log=log,broken=broken,mult=mult,nud=nud,esum=abs(np.einsum('tcjaa,j->t',y,mult).real)[1:].max()/small.max(),J=J,T=T,sec=time.time()-t0,G={k:G[k] for k in net.nud},Hl=Hl)
+def size(Y,mult):return np.sqrt(np.einsum('...jab,j->...',abs(Y)**2,mult))
+# ---- the made-up case of lines.md
+NETS={'N1':([(0,1),(0,2),(1,0),(1,1),(1,-1)],(.5,1.)),'N2':([(0,1),(0,2),(1,0),(1,1),(1,-1),(1,2),(1,-2)],(.6,1.2))}
+def made(name,N=3,M=32,nu=.02,guests=True,U0=3.):
+    ix,un=NETS[name];return Net(ix,un,N,M,nu,lambda y:U0*(1-y*y)*(1+.3*y*y)-U0/2,guests)          # uniform part taken off: drops out
+def state(net,which,E=6.):
+    R={};N=net.N
+    for k in net.nud:
+        kx,kz=net.k[k];k2=kx*kx+kz*kz;Lp=net.Lv[k]/net.nu;Lp=(Lp+H(Lp))/2
+        if which in ('I','II'):r=k2*np.exp(-k2/2)*expm(.05*Lp)
+        if which=='II':
+            r=r*(3 if kx==0 else 1);Sh=expm(.8*(net.L[k]-net.Lv[k]));r=Sh@r@H(Sh)
+        if which=='III':
+            l=abs(np.linalg.eigvalsh(Lp)).max();s=np.diag([.2]*N+[1.]*N);r=s@expm(6.9*Lp/l)@s
+        R[k]=(r+H(r))/2*net.mask[k]
+    m=[len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(net.ids)) for k in net.nud];tr=sum(a*np.trace(R[k]).real for a,k in zip(m,net.nud))
+    return {k:R[k]*E/tr for k in R}

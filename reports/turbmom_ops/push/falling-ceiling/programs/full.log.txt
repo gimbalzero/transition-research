@@ -1,0 +1,18 @@
+full N1 II 0.002 true S N3 dt 0.25 | broken at 32.5 last 32.25 sec 51
+   age 6: |Y(T)-Y(T/2)|/|Y(T)| 0.0931 e by wave 2e-01 1e-01 1e-01 1e-01
+   age 12: |Y(T)-Y(T/2)|/|Y(T)| 0.0474 e by wave 1e-01 9e-03 2e-01 6e-02
+   age 24: |Y(T)-Y(T/2)|/|Y(T)| 0.0406 e by wave 4e-02 9e-04 2e-01 7e-02
+full N1 II 0.02 true S N3 dt 0.25 | broken at 32.75 last 32.5 sec 89
+   age 6: |Y(T)-Y(T/2)|/|Y(T)| 0.0299 e by wave 2e-02 1e-02 6e-03 1e-02
+   age 12: |Y(T)-Y(T/2)|/|Y(T)| 0.0005 e by wave 6e-04 4e-04 2e-03 6e-04
+   age 24: |Y(T)-Y(T/2)|/|Y(T)| 0.0003 e by wave 9e-04 4e-02 6e-02 1e-03
+full N1 II 0.0002 true S N3 dt 0.25 | broken at 60.0 last 59.75 sec 162
+   age 6: |Y(T)-Y(T/2)|/|Y(T)| 0.0939 e by wave 3e-01 2e-01 2e-01 2e-01
+   age 12: |Y(T)-Y(T/2)|/|Y(T)| 0.1045 e by wave 2e-01 1e-02 2e-01 9e-02
+   age 24: |Y(T)-Y(T/2)|/|Y(T)| 0.1357 e by wave 9e-02 3e-02 2e-01 1e-01
+   age 48: |Y(T)-Y(T/2)|/|Y(T)| 0.1364 e by wave 2e-02 3e-05 3e-01 5e-03
+full N1 II 0.002 true S N3 dt 0.125 | broken at 33.375 last 33.25 sec 201
+   age 6: |Y(T)-Y(T/2)|/|Y(T)| 0.1023 e by wave 2e-01 1e-01 1e-01 1e-01
+   age 12: |Y(T)-Y(T/2)|/|Y(T)| 0.0607 e by wave 1e-01 8e-03 1e-01 6e-02
+   age 24: |Y(T)-Y(T/2)|/|Y(T)| 0.0401 e by wave 6e-02 1e-02 2e-01 2e-01
+remaining full-kernel runs stopped (step .125 at .0002, .02; 4 motions): the marches break off near age 33

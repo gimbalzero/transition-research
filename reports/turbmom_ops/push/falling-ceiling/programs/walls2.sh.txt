@@ -1,0 +1,9 @@
+cd /tmp/claude-0/s/755704392552/scratchpad/ingeburg.3g6SYW; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+timeout 850  /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .002,.0002 true old,S .125 96 3 >> walls_lined.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .002,.0002 true S .0625 96 3 >> walls_half.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .002,.0002 true S .125 96 4 >> walls_N4.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .002,.0002 true S .125 96 5 >> walls_N5.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .02 true S .125 96 3 >> walls_lined.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 II .02,.002,.0002 leftover S .125 96 4 >> walls_leftover.log 2>&1
+timeout 850 /home/user/transition-research/.venv/bin/python -B prog/cells.py N1,N2 I .02,.002,.0002 true S .125 96 4 >> walls_I.log 2>&1
+echo done >> walls_I.log

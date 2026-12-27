@@ -1,0 +1,5 @@
+trio energy sum with shear 0.00037744067749478916 of [np.float64(1.2750407517571358), np.float64(-8.702446336184035), np.float64(7.427783025104395)]
+E1 k 16 | t^2: ceiling asks 1.391 sigma | S t^3 rate: A,B under the ceiling [ 2.71772803 -0.87742473] (misfit 5e-06), exact [1.27814251 2.488743  ]
+E2 k 8 | t^2: ceiling asks 1.571 sigma | S t^3 rate: A,B under the ceiling [ 3.24233279 -0.83476544] (misfit 7e-07), exact [1.0276685 2.5889326]
+E3 k 1.5 | t^2: ceiling asks 1.197 sigma | S t^3 rate: A,B under the ceiling [ 2.74420001 -0.93280029] (misfit 7e-07), exact [1.377681  2.4489276]
+E2 k 8 | t^2: ceiling asks 1.571 sigma | S t^3 rate: A,B under the ceiling [ 3.24562204 -0.83946516] (misfit 2e-06), exact [1.0276685 2.5889326]
