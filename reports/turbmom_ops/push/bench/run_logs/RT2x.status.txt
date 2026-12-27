@@ -1,1 +1,1 @@
-2026-12-27T08:20:14Z RT2x: reached t = 17.31 of 20 (clock ends it 08:20 UTC 27 Dec); odd: nothing; ENDED, guard lines present; state 518774577 bytes
+2026-12-27T08:21:00Z RT2x: ended by its clock at t = 17.31 (08:20 UTC 27 Dec), guard lines present; two machine restarts (about 23:15 and 02:17 UTC), same command each time; state 518774577 bytes sha256 27d7ab289196b70cb7472e6af819dc25c25da857423b7cffb4a7d82e8953a2c1, kept on the run machine
