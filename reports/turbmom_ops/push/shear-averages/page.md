@@ -55,6 +55,8 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Second code for (1) to (8), typed from the page in 3x3 matrices by me, trios dropped, all seven forms, net of 26 waves, S = 1.7, made-up start | `logs/check_second.log` | see log: the gap falls with the square of the step. *I had read `joined.c` before, so it isn't blind* |
 | Partners off against an adaptive integrator (line: 1e-6), and the closures' linear steps; energy made by partners; partners' part against a direct sum over trios; order of the steps | `logs/check_draws.log` | see log |
 | Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | met: at most 7e-13 in all 216 solves, all finite |
+| **Exchange sum, short-age closures of start II (for C8)** | `logs/early_closures_II.log`, `logs/check_sum.log` | **MISSED at S tau0 = 4: 2.1e-12 (candidate, 24 ages), line 1e-12.** At S = 0: 9.9e-13. By C8 this stops everything; no draw of start II was made |
+| Half step, start I: other numbers than at full step? | `logs/check_half_I.log` | yes in all 20; change of the mean at most 4e-5 (line .01) |
 | **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. C8, first set: missed by noise (.023 against .02), M .019.** Stands as a miss. Second set: section 4 |
 | C8, second set (16000 pairs), S = 0, start I | `logs/early_read_I_0_c8.log` | met: M .027 for candidate and 1c, half width .010 |
 | C8 at S tau0 = 4, start I (16000 pairs) | `logs/early_read_I_4_c8.log` | met: M .021 for candidate and 1c, half width .013 |
@@ -66,6 +68,10 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 **Settling, all cells** (`logs/settle_*.log`): every form, start, net, shear and age is settled by ages (largest change .0016, line .03). Label changes at d = 2 (print only): at S = 0 all <= .03. In shear the candidate is above .03 in 7 of 8 cells: start I .036, .055 (S tau0 = 2, at 1 and 1.5 tau0), .052, .108 (S tau0 = 4); start II .028, .040, .038, .081. In those seven "the cut flow isn't settled there, so this isn't a statement on an uncut flow."
 
 **Count before the cost** (`logs/count.log`): all eight d = 2 cells are settled, so four misses across both starts and both shears are possible: exact draws in shear go on.
+
+**The exchange sum of start II, what is known** (closures only): the measure is the largest |sum of tr X| over the ages, over the largest sum of |tr X|; that choice is mine, the gate doesn't name one. Start II, S tau0 = 4, candidate: 1.5e-12 (12 ages) and 2.1e-12 (24) to .125 tau0, 3.7e-14 over 1.5 tau0 with 48 ages. Over the sum of all |X| entries it is 1.2e-12, still a miss. It grows as the step gets shorter, which is how rounding behaves; that it is rounding is likely, not shown. The line isn't changed and nothing is rerun here.
+
+**Start I is complete** (`logs/cells_I.log`), read before start II's short-age closures were solved.
 
 **A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. The folder was deleted (nothing had been saved) and the set was made after the push; the seed fixes the draws.
 

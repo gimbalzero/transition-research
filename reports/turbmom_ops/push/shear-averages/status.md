@@ -1,3 +1,3 @@
-How far: closures done; exact draws of start I running, 20 of 20 sets done (`run/logs/draws_I.log`), all finite.
-Expected end: draws about 19:30 UTC, report after that.
-Odd: C8 at S = 0, start I, first set: missed by noise (.023 against .02), M .019. Second set under the addendum: met (M .027, half width .010).
+How far: closures done; start I complete and read (`run/logs/cells_I.log`). STOPPED before any draw of start II.
+Expected end: open, waits for a ruling; then about 1 hour for start II, then the report.
+Odd: exchange sum of start II's short-age closures at S tau0 = 4 is 2.1e-12 (line 1e-12, C8 "a miss stops everything"); looks like rounding, not shown. Earlier: C8 at S = 0, start I, first set missed by noise, second set met.
