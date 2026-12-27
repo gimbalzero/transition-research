@@ -1,3 +1,4 @@
+WORD VOID: cut check left out. The main line's word is NO DECISION (failed check: the form is not settled in its wave cut). Text below as printed.
 ## MAIN tau0 1.1261 S 7.1042 pairs 200 reruns 0 imaginary part of the mean at most 0.011
 ages/tau0             [0.    0.125 0.25  0.375 0.5   0.625 0.75  0.875 1.    1.125 1.25  1.375 1.5   1.625 1.75  1.875 2.   ]
 exact, stretch        [1.    1.232 1.212 1.042 0.849 0.691 0.582 0.514 0.481 0.464 0.445 0.423 0.408 0.406 0.414 0.431 0.453]
