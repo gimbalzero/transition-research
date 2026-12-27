@@ -1,0 +1,8 @@
+import numpy as np,glob
+D={f:np.load(f) for f in sorted(glob.glob('N_*.npy'))}
+for f,x in D.items():
+    m=x.shape[1]; bar=1.96*np.sqrt((abs(x-x.mean(1,keepdims=True))**2).sum((2,3)).mean(1)/m); print(f,x.shape,'95pc size of the noise matrix, scaled to 200 pairs',np.round(bar*np.sqrt(m/200),3),'\n  largest single pair',np.round(np.linalg.norm(x,2,(2,3)).max(1),2),'\n  share of spread^2 from top pair',np.round(((abs(x-x.mean(1,keepdims=True))**2).sum((2,3)).max(1)/np.maximum((abs(x-x.mean(1,keepdims=True))**2).sum((1,2,3)),1e-30)),2))
+def cmp(a,b,n):
+    if a in D and b in D:
+        m=min(D[a].shape[1],D[b].shape[1]); d=D[a][:,:m]-D[b][:,:m]; print(n,m,'pairs: mean',np.round(np.linalg.norm(d.mean(1),2,(1,2)),3),'worst pair',np.round(np.linalg.norm(d,2,(2,3)).max(1),3))
+cmp('N_16_160_5.npy','N_24_160_5.npy','net 16-24'); cmp('N_16_160_5.npy','N_16_320_5.npy','step')

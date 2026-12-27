@@ -1,0 +1,16 @@
+# noise, net, step at S=8 on ANOTHER wave k=(1,1,1), 40 pairs, held. Prints only bars, tails, differences; never the answer itself.
+import sys,time; from truth import *; from feas import strength,draws
+from scipy.linalg import expm
+import itertools
+N,n,nd,seed=map(int,sys.argv[1:5]); S=8.; T=2.; nu=.02; k=np.array([1.,1,1])
+Q=[np.array(x,float) for x in itertools.product(range(-2,3),repeat=3) if 0<sum(y*y for y in x)<=6 and x>(0,0,0)]; assert len(Q)==40
+e=strength(k,Q); A=np.zeros((3,3)); A[0,1]=S; B=Box(N,A,nu,k,T/n,n)
+one=np.zeros((1,40,3),complex); en=0
+for i in range(2):
+    a=np.array([np.linalg.svd(q[None])[2][1+i] for q in Q])[None]+0j; en=en+np.array([(abs(v)**2).sum() for v in B.partners(Q,a)])
+g=(en/en[0])**-.5
+a=draws(np.random.default_rng(seed),Q,e,nd//2); out=[]; t0=time.time(); tl=[]
+for i in range(0,nd//2,4):
+    s=np.r_[a[i:i+4],a[nd//2+i:nd//2+i+4]]; p,f,t=B.run(Q,s,n//8,g=g); m=len(s)//2; out.append((p[:,:m]+p[:,m:])/2@B.e); tl.append(t)
+    np.save('N_%d_%d_%d.npy'%(N,n,seed),np.concatenate(out,1))
+print(N,n,'s/draw %.1f'%((time.time()-t0)/nd),'edge share mean',np.round(np.concatenate(tl,1).mean(1),3),'g',np.round(g[::n//4],2),flush=True)

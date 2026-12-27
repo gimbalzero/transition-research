@@ -1,0 +1,68 @@
+# own check: exact second order (Eulerian displacement fields) vs the page's (3)-(8) + gain, one pair
+import numpy as np
+from scipy.linalg import expm
+I=np.eye(3)
+def pr(w): w2=w@w; return I-np.outer(w,w)/w2 if w2>1e-12 else I.copy()
+def L(w,A,nu): w2=w@w; return -A+(2*np.outer(w,w@A)/w2 if w2>1e-12 else 0)-nu*w2*I
+def exact(A,nu,k,q,a,T,n,gam,bend=1):
+    F=lambda t: expm(-A.T*t); h=T/n; Ks=[F(j*h/2)@k for j in range(2*n+1)]; Qs=[F(j*h/2)@q for j in range(2*n+1)]
+    out=np.zeros((3,3),complex)
+    # y: v+, b0(3col), b+, b-, b2, th+, d0, d+, d-
+    def f(y,j,t):
+        kk,qq=Ks[j],Qs[j]; vp,b0,bp,bm,b2,thp,d0,dp,dm=y; vm=vp.conj(); thm=np.conj(thp) # theta real field
+        adv=lambda v,wb,b: 1j*(v@wb)*b
+        def non(v,qv,b,wb): return adv(v,wb,b)+bend*1j*np.outer(v,qv@b)       # v.grad b + b.grad v
+        m,p=kk+qq,kk-qq
+        return [L(qq,A,nu)@vp+gam(t)*vp, L(kk,A,nu)@b0, L(m,A,nu)@bp-pr(m)@non(vp,qq,b0,kk), L(p,A,nu)@bm-pr(p)@non(vm,-qq,b0,kk),
+          L(kk,A,nu)@b2-pr(kk)@(non(vm,-qq,bp,m)+non(vp,qq,bm,p)), kk@vp,
+          A@d0+b0, A@dp+bp-adv(vp,kk,d0)+1j*np.outer(vp,qq@d0), A@dm+bm-adv(vm,kk,d0)+1j*np.outer(vm,-qq@d0)]
+    z=np.zeros((3,3),complex); y=[a.astype(complex),pr(k)+0j,z,z,z,0j,z,z,z]
+    ad=lambda y,c,k_: [u+c*w for u,w in zip(y,k_)]
+    for i in range(n):
+        t=i*h; k1=f(y,2*i,t); k2=f(ad(y,h/2,k1),2*i+1,t+h/2); k3=f(ad(y,h/2,k2),2*i+1,t+h/2); k4=f(ad(y,h,k3),2*i+2,t+h)
+        y=[u+h/6*(p+2*q_+2*r+s) for u,p,q_,r,s in zip(y,k1,k2,k3,k4)]
+    vp,b0,bp,bm,b2,thp,d0,dp,dm=y; vm=vp.conj(); thm=np.conj(thp); kk,qq=Ks[-1],Qs[-1]
+    W=b2+1j*thm*bp+1j*thp*bm-thp*thm*b0+1j*np.outer(vm,-qq@dp)+1j*np.outer(vp,qq@dm)+1j*thm*1j*np.outer(vp,qq@d0)+1j*thp*1j*np.outer(vm,-qq@d0)
+    return pr(kk)@W
+def form2(A,nu,k,q,a,T,n,gam,useg=1):
+    h=T/n; t=np.arange(n+1)*h; N=n+1
+    def prop(w):
+        ws=np.array([expm(-A.T*x/2)@w for x in np.arange(2*n+1)*h]); Y=[I]
+        for i in range(n):
+            y=Y[-1]; a1=L(ws[2*i],A,nu)@y;a2=L(ws[2*i+1],A,nu)@(y+h/2*a1);a3=L(ws[2*i+1],A,nu)@(y+h/2*a2);a4=L(ws[2*i+2],A,nu)@(y+h*a3); Y.append(y+h/6*(a1+2*a2+2*a3+a4))
+        return ws[::2],np.array(Y)
+    from numpy import einsum as e
+    gg=np.exp([sum(gam(x*u)*w*x for u,w in zip(*(lambda p:((p[0]+1)/2,p[1]/2))(np.polynomial.legendre.leggauss(8)))) for x in t])
+    kt,Yk=prop(k); G=Yk@pr(k); X=np.zeros((N,3,3),complex)
+    for s in (1,-1):
+        qt,Yq=prop(s*q); mt,Ym=prop(k+s*q); am=a if s>0 else a.conj(); v=e('tij,j->ti',Yq,am)*gg[:,None]; C=e('ti,rj->trij',v,v.conj())*np.where(np.arange(N)[:,None]>=np.arange(N)[None],gg[None]/gg[:,None],gg[:,None]/gg[None])[...,None,None]
+        iY=np.linalg.inv(Ym); Gm=e('tij,rjk,rkl->tril',Ym,iY,np.array([pr(x) for x in mt]))
+        for i in range(N):
+            w=np.full(i+1,h); w[0]=w[-1]=h/2
+            if i==0: w[:]=0
+            kk,qq,mm=kt[i],qt[i],mt[i]; P=pr(kk); m2=mm@mm
+            ct=e('r,arij,rj->ai',w,C[:,:i+1],kt[:i+1])             # c(t,a), upper limit t
+            Pq=P@qq
+            if m2>1e-12: X[i]+=-2*(kk@ct[i])*np.outer(Pq,Pq)/m2@G[i]
+            Sg=0;Zg=0
+            for r in range(i+1):
+                w1=np.full(r+1,h); w1[0]=w1[-1]=h/2
+                if r==0: w1[:]=0
+                crt=e('a,aij,aj->i',w1,C[i,:r+1],kt[:r+1])
+                w2=np.full(i-r+1,h); w2[0]=w2[-1]=h/2
+                if r==i: w2[:]=0
+                j=e('a,aij,ai->j',w2,Gm[r:i+1,r],qt[r:i+1])
+                Sg=Sg+w[r]*Gm[i,r]@((kt[r]@ct[r])*I+np.outer(ct[r],qt[r]))@G[r]
+                Zg=Zg+w[r]*(np.outer(crt.conj(),qt[r])-C[i,r].conj()@(np.outer(kt[r],j)+np.outer(j,qt[r])))@G[r]
+            tw=(A.T-A)@np.outer(kk,kk)/(kk@kk)
+            B=lambda x:(2*np.outer(x,x@A)/(x@x) if x@x>1e-12 else 0)-nu*(x@x-kk@kk)*I+tw
+            X[i]+=P@(B(mm)@Sg+(B(qq)+useg*gam(t[i])*I)@Zg)
+    U=np.linalg.inv(Yk)@X; w=np.full(N,h); w[0]=w[-1]=h/2
+    return Yk[-1]@e('t,tij->ij',w,U)
+if __name__=="__main__":
+    rng=np.random.default_rng(77); A=np.zeros((3,3)); A[0,1]=4.; gam=lambda t:.6-1.1*t+.4*t*t
+    for lab,k,q in (('generic',np.array([1.,0,1]),np.array([0.,1,-1])),('q=-k, m=0',np.array([1.,0,1]),np.array([-1.,0,-1])),('q=(1,-1,1)',np.array([1.,0,1]),np.array([1.,-1,1]))):
+        a=pr(q)@(rng.normal(size=3)+1j*rng.normal(size=3)); T=.6; ex=exact(A,.02,k,q,a,T,200,gam); ex2=exact(A,.02,k,q,a,T,200,gam,bend=0)
+        for g in (1,0):
+            f=[form2(A,.02,k,q,a,T,n,gam,g) for n in (10,20,40)]; r1=[(4*f[1]-f[0])/3,(4*f[2]-f[1])/3]; r=(16*r1[1]-r1[0])/15
+            print(lab,'gain term',g,'miss %.1e'%(abs(r-ex).max()/abs(ex).max()),'(if b.grad v is left out of the exact side: %.1e)'%(abs(r-ex2).max()/abs(ex2).max()),flush=True)

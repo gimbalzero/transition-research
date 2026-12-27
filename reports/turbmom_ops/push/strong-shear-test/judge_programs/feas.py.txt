@@ -1,0 +1,22 @@
+import time,sys; from truth import *
+def strength(k,Q,sig=2.):            # partner variance e: R_q=e P_q, so that the first loss without shear is exp(-sig t^2/2)
+    s=0
+    for q in Q:
+        for x in (q,-q): m=k+x; mm=m@m; s+=0 if mm<1e-9 else (k@pjn(x)@k)*(x@pjn(k)@x)/mm
+    return sig/s
+def draws(rng,Q,e,nd):                # antithetic pairs v,-v
+    z=(rng.normal(size=(nd,len(Q),3))+1j*rng.normal(size=(nd,len(Q),3)))/np.sqrt(2); a=np.sqrt(e)*np.einsum('qij,dqj->dqi',pjn(np.array(Q)),z); return np.concatenate([a,-a])
+if __name__=="__main__":
+    k=np.array([1.,1,1]); Q=[np.array(x,float) for x in ((0,1,1),(0,1,-1),(1,0,1),(1,0,-1),(1,1,0),(1,-1,0))]; e=strength(k,Q); print('e',e)
+    for S,N,n,nd,T in ((0,16,40,40,2.),(3.,16,60,60,2.),(3.,24,60,60,2.),(3.,16,120,60,2.)):
+        A=np.zeros((3,3)); A[0,1]=S; nu=.03; t0=time.time(); B=Box(N,A,nu,k,T/n,n); rng=np.random.default_rng(1); a=draws(rng,Q,e,nd//2); P=[];Fx=[];Tl=[]
+        for i in range(0,nd,10):
+            p,f,tl=B.run(Q,a[i:i+10],n//4); P.append(p);Fx.append(f);Tl.append(tl)
+        P,Fx=np.concatenate(P,1)@B.e,np.concatenate(Fx,1)@B.e; tl=np.concatenate(Tl,1); L=B.run(Q,0*a[:1],n//4)[0][:,0]@B.e
+        w=time.time()-t0; pr=(P[:,:nd//2]+P[:,nd//2:])/2
+        for name,X in (('path',pr),('fixed',(Fx[:,:nd//2]+Fx[:,nd//2:])/2)):
+            print('S',S,'N',N,'n',n,name,'mean stretch',np.round(np.linalg.norm(X.mean(1),2,(1,2)),3),'bar(rms per entry-sum)',np.round(np.sqrt((np.abs(X-X.mean(1,keepdims=True))**2).sum((2,3)).mean(1)/len(X[0])),3))
+        print('   linear',np.round(np.linalg.norm(L,2,(1,2)),3),'share at net edge',np.round(tl.mean(1),4),'max',np.round(tl.max(1),3),'s per draw %.2f'%(w/nd),flush=True)
+        np.save('P_%g_%d_%d.npy'%(S,N,n),pr)
+    a,b,c=[np.load(x) for x in ('P_3_16_60.npy','P_3_24_60.npy','P_3_16_120.npy')]
+    print('mean, net 16-24',np.round(np.linalg.norm((a-b).mean(1),2,(1,2)),4),'step',np.round(np.linalg.norm((a-c).mean(1),2,(1,2)),4),'single draws, net',np.round(np.abs(a-b).max((1,2,3)),3))

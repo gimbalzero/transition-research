@@ -1,0 +1,17 @@
+# how far noise pushes "largest stretch of the miss" and what a two-half reading does. Synthetic centre, spread taken from my k=(1,1,1) S=8 pairs
+import numpy as np
+x=np.load('N_24_160_5.npy').real; x=np.concatenate([x,-x],1); x=x-x.mean(1,keepdims=True); rng=np.random.default_rng(0); ages=range(1,9)
+# gaussian noise with the pairs' own covariance over ages and entries
+X=x[1:].transpose(1,0,2,3).reshape(x.shape[1],-1); U=np.linalg.svd(X/np.sqrt(x.shape[1]),full_matrices=False); L=U[1][:,None]*U[2]
+def samp(m,c): return (rng.normal(size=(m,len(L)))@L).reshape(m,8,3,3)+c
+def plain(z): return np.linalg.norm(z.mean(0),2,(1,2)).max()
+def cross(z):
+    a,b=z[::2].mean(0),z[1::2].mean(0); r=[]
+    for p,q in ((a,b),(b,a)):
+        u,s,v=np.linalg.svd(p); i=s[:,0].argmax(); r.append(u[i,:,0]@q[i]@v[i,0])
+    return np.mean(r)
+for true in (0,.25,.5,1.):
+    c=np.zeros((8,3,3)); c[4,0,2]=true
+    for m in (80,200):
+        P,K=np.array([[plain(z),cross(z)] for z in (samp(m,c) for _ in range(400))]).T
+        print('true',true,'pairs',m,'plain mean %.3f'%P.mean(),'two-half mean %.3f sd %.3f'%(K.mean(),K.std()))
