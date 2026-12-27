@@ -1,0 +1,11 @@
+"""Lowest energy of any motion over the total, to t = 1.2, and k's averages against the exact ones at t = .8 (judge's draws: .197 .077 .155 there from the filled or empty start as he states)."""
+from places import *
+import warnings; warnings.filterwarnings('ignore')
+S=[('judged, empty',lambda:start()),('judged, all filled 1%',lambda:start(fill=.01)),('judged, all filled 10%',lambda:start(fill=.1)),('his second start, 1%',lambda:start(MINE,(.3,1,.5),.01)),('committed trio',trio)]
+for nm,f in S:
+    for way in ('path','places','placeG','follow','later'):
+        o=[]
+        for N in (24,48,96):
+            net,R0=f(); t,R,l=net.run(R0,1.2,N,way); E=np.einsum('twii->t',R)
+            with np.errstate(all='ignore'): o.append("%+.4f"%(l.min()/E[0]))
+        j=2*N//3; print("%-24s %-7s lowest/total, 24 48 96 steps: %s  at t=%.2f  drift %.0e  | mm mn nn at .8: %s"%(nm,way,' '.join(o),t[l.min(1).argmin()],abs(E/E[0]-1).max(),np.round(nn(net,R[j]),3) if 'trio' not in nm else '-'),flush=True)

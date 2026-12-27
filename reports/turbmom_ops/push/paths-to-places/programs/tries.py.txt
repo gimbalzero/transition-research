@@ -1,0 +1,16 @@
+"""(1) Slow partner: nine waves k0 + j s with the same round energy, one slow partner s (|s|=.1, |k0|=1). Two-time average of the middle wave over its energy, and its answer, at k v t = 1.
+(2) Twelve random one-direction starts, all waves filled by 1%: lowest over the total at two step sizes."""
+from places import *
+import warnings; warnings.filterwarnings('ignore')
+k0=np.array([1.,0,0]); s=np.array([.02,.09,.04]); ws=[k0+j*s for j in range(-4,5)]+[s]
+for way in ('path','places','follow','later'):
+    net=Net(ws); R0=np.array([.01*Id]*9+[1.*Id]); kv=np.sqrt(2*(k0@k0-(k0@s)**2/(s@s))); T=1/kv
+    t,R,l=net.run(R0,T,24,way); print("slow partner, %-7s two-time average %.4f, answer %.4f, energy kept %.4f (age where k v t = 1)"%(way,np.trace(net.C[24,0,4])/2/.01,np.trace(net.G[24,0,4])/2,np.trace(R[-1,4])/.02),flush=True)
+rng=np.random.default_rng(7); res={w:[] for w in ('path','places','follow','later')}
+for i in range(12):
+    n=rng.integers(1,4); v=rng.normal(size=3); qs=rng.normal(size=(n,3)); qs*=(rng.uniform(.4,1.2,n)/np.linalg.norm(qs,axis=1))[:,None]; q=[tuple(x) for x in qs]
+    for way in res:
+        o=[]
+        for N in (24,48): net,R0=start(q,tuple(v+1e-3),.01); t,R,l=net.run(R0,1.5,N,way); o.append(l.min()/np.trace(R0.sum(0)))
+        res[way].append(o)
+for w,x in res.items(): x=np.array(x); print("%-7s lowest of 12: %+.4f (24) %+.4f (48); below -1e-6 in %d and %d; largest change by step %.0e"%(w,*x.min(0),*(x<-1e-6).sum(0),np.abs(x[:,0]-x[:,1]).max()),flush=True)

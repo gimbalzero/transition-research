@@ -1,0 +1,9 @@
+turning off, against places.py: 1e-17
+Om 2 path    lowest of 8: -0.0043 (48) -0.0042 (96); below -1e-4 in 3 and 3
+Om 2 places  lowest of 8: +0.0022 (48) +0.0022 (96); below -1e-4 in 0 and 0
+Om 2 follow  lowest of 8: +0.0020 (48) +0.0020 (96); below -1e-4 in 0 and 0
+Om 2 later   lowest of 8: +0.0019 (48) +0.0019 (96); below -1e-4 in 0 and 0
+Om 6 path    lowest of 8: -0.0029 (48) +0.0007 (96); below -1e-4 in 4 and 0
+Om 6 places  lowest of 8: -0.0010 (48) +0.0021 (96); below -1e-4 in 3 and 0
+Om 6 follow  lowest of 8: -0.0376 (48) +0.0022 (96); below -1e-4 in 3 and 0
+Om 6 later   lowest of 8: -0.0015 (48) +0.0019 (96); below -1e-4 in 2 and 0

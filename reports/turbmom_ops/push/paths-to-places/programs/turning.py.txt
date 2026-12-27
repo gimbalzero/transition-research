@@ -1,0 +1,105 @@
+"""The judged start (and filled ones): five ways to give the exchange its two-time averages. No main flow, no viscosity. 2x2 blocks across each wave.
+  eta(t,r) = 4 sum M_k G_p C_q M_p,   F(t,r) = 2 sum M_k C_p C_q M_k,   W(t) = - int eta(t,r) C(r,t) dr + int F(t,r) G(t,r)^T dr,   dR/dt = W + W^T
+ways: path   C = G R(s)                                      the next form as it stands
+      places G,C each with their own equation at places      (Kraichnan's direct interaction)
+      placeG C = G_places R(s), path G elsewhere             only the first missing part
+      follow C = E R(s)^1/2 r R(s)^1/2, dE/dt = W R^-1 E, dr/dt = -(U^T h U) r
+      follow+h  the same with h acting on the left as it stands (dC/dt = (W R^-1 - h) C)
+      later  C = R(t) G^T                                    label at the later time"""
+import numpy as np, sys
+from scipy.linalg import expm
+def basis(k):
+    r=np.array([1.,0,0]) if abs(k[0])<.7*np.linalg.norm(k) else np.array([0,1.,0]); a=np.cross(k,r); a/=np.linalg.norm(a); b=np.cross(k,a); return np.stack([a,b/np.linalg.norm(b)],-1)
+T_=lambda x: np.swapaxes(x,-1,-2)
+def sq(R): w,v=np.linalg.eigh(R); return (v*np.sqrt(np.maximum(w,0))[...,None,:])@T_(v)
+def inv(R):                                              # inverse in range; motions below 1e-15 of the largest energy are left alone
+    w,v=np.linalg.eigh(R); s=np.abs(w)>TINY; return (v*np.where(s,1/np.where(s,w,1),0)[...,None,:])@T_(v)
+TINY=1e-15; Id=np.eye(2)
+class Net:
+    def __init__(s,ws):
+        s.K=np.array(list(ws)+[-np.array(w) for w in ws],float); s.n=n=len(ws); W=2*n; s.B=np.array([basis(k) for k in s.K[:n]]*2)
+        ix={tuple(np.round(k,6)+0.):i for i,k in enumerate(s.K)}; s.tri=np.array([(a,b,ix[c]) for a in range(W) for b in range(W) if (c:=tuple(np.round(s.K[a]-s.K[b],6)+0.)) in ix])
+        a,b,c=s.tri.T; s.a,s.b,s.c=a,b,c; o=lambda x,y: np.einsum('tji,tjl->til',s.B[x],s.B[y])
+        def M(x,y,z): kx=s.K[x]; return .5*(np.einsum('tij,tl->tijl',o(x,y),np.einsum('tj,tjl->tl',kx,s.B[z]))+np.einsum('til,tj->tijl',o(x,z),np.einsum('tj,tjl->tl',kx,s.B[y])))
+        s.Ma=M(a,b,c); s.Mb=M(b,a,c)
+        kk=s.K[:,None]+s.K[None]; m2=(kk**2).sum(-1); ok=m2>1e-9; q1=np.einsum('aji,pj->api',s.B,s.K); s.H=2*np.einsum('api,apj->apij',q1,q1)/np.where(ok,m2,1)[...,None,None]*ok[...,None,None]; s.kB=np.einsum('ai,pij->apj',s.K,s.B); s.L=np.zeros((W,2,2))
+    def turn(s,Om): s.L=np.array([-2*(k@np.array(Om))/np.linalg.norm(k)*np.array([[0,-1.],[1,0]])*np.sign(np.linalg.det(np.column_stack([b,k]))) for k,b in zip(s.K,s.B)]); return s
+    def add(s,x): o=np.zeros((x.shape[0],2*s.n,2,2)); np.add.at(o.transpose(1,0,2,3),s.a,x.transpose(1,0,2,3)); return o
+    def etaF(s,G,C):                                     # rows of one t: [r,wave]
+        return (s.add(4*np.einsum('tijl,rtjx,rtlz,txyz->rtiy',s.Ma,G[:,s.b],C[:,s.c],s.Mb,optimize=True)), s.add(2*np.einsum('tijl,rtjx,rtly,tdxy->rtid',s.Ma,C[:,s.b],C[:,s.c],s.Ma,optimize=True)))
+    def run(s,R0,T,N,way,it=4):
+        W=2*s.n; dt=T/N; sh=(N+1,N+1,W,2,2); G=np.zeros(sh); C=np.zeros(sh); Gp=np.zeros(sh); Cp=np.zeros(sh); Q=np.zeros(sh); r_=np.zeros(sh); R=np.zeros((N+1,W,2,2)); Ws=np.zeros_like(R)
+        R[0]=np.concatenate([R0,R0]); et=np.zeros(sh); FF=np.zeros(sh); E1=np.broadcast_to(Id,(W,2,2))
+        wt=lambda j:(np.zeros(1) if j==0 else dt*np.r_[.5,np.ones(j-1),.5])
+        def new(j): G[j,j]=Gp[j,j]=Q[j,j]=r_[j,j]=E1; C[j,j]=Cp[j,j]=R[j]
+        def slope(j): et[j,:j+1],FF[j,:j+1]=s.etaF(G[j,:j+1],C[j,:j+1]); w=wt(j); return -np.einsum('r,rwij,rwlj->wil',w,et[j,:j+1],C[j,:j+1])+np.einsum('r,rwij,rwlj->wil',w,FF[j,:j+1],G[j,:j+1])
+        def hh(j):                                       # path loss h(t,s), partners C = Gp R(r)
+            f=np.einsum('api,rpij,apj->rap',s.kB,np.einsum('rpij,rpjl->rpil',Gp[j,:j+1],R[:j+1]),s.kB); c=np.zeros_like(f)
+            if j: c[:-1]=np.cumsum(((f[1:]+f[:-1])*dt/2)[::-1],0)[::-1]
+            return np.einsum('rap,apij->raij',c,s.H)
+        def rate(j,X,cc):                                # place equations for G (cc=0) and C (cc=1), all s<=j
+            o=np.zeros((j+1,W,2,2)); full=np.zeros((j+1,j+1,W,2,2))
+            for a in range(j+1):
+                if cc: full[a,:a+1]=X[a,:a+1]; full[:a,a]=T_(X[a,:a])
+                else: full[a,:a+1]=X[a,:a+1]
+            for b in range(j+1):
+                lo=0 if cc else b; w=wt(j-lo); o[b]=-np.einsum('r,rwij,rwjl->wil',w,et[j,lo:j+1],full[lo:j+1,b])
+                if cc: o[b]+=np.einsum('r,rwij,rwlj->wil',wt(b),FF[j,:b+1],G[b,:b+1])
+            return o+s.L@X[j,:j+1]
+        new(0); LL=s.L; ph=lambda j,a: np.array([expm(l*dt*(j-a)) for l in LL]); PH=[ph(j,0) for j in range(N+1)] if np.abs(LL).max()>0 else None
+        XX=lambda W_,R_: W_+LL@R_+T_(W_+LL@R_); Ws[0]=slope(0); low=[]
+        for j in range(N):
+            h0=hh(j); W0=Ws[j]; g0=rate(j,G,0) if way in('places','placeG') and way=='places' else None; c0=rate(j,C,1) if way=='places' else None; p0=rate(j,C_pg,0) if way=='placeG' and j else None
+            if way=='placeG' and j==0: C_pg=np.zeros(sh); C_pg[0,0]=E1; p0=rate(0,C_pg,0)
+            B0=W0@inv(R[j]); u=R[j]+dt*XX(W0,R[j]); B0=B0+LL; h0=h0-LL
+            for i in range(it+1):
+                R[j+1]=u; 
+                if i==0: 
+                    for X in (G,C,Gp): X[j+1,:j+1]=X[j,:j+1]
+                    h1=h0; W1=W0
+                new(j+1); h1=h1-LL if i else h0
+                A=dt/2; Gp[j+1,:j+1]=np.linalg.solve(Id+A*h1[:j+1],(Id-A*h0)@Gp[j,:j+1])
+                B1=W1@inv(u)+LL; step=np.linalg.solve(Id-A*B1,Id+A*B0)
+                if way=='places':
+                    if i==0: G[j+1,:j+1]=G[j,:j+1]+dt*g0; C[j+1,:j+1]=C[j,:j+1]+dt*c0
+                    else: G[j+1,:j+1]=G[j,:j+1]+A*(g0+rate(j+1,G,0)[:-1]); C[j+1,:j+1]=C[j,:j+1]+A*(c0+rate(j+1,C,1)[:-1])
+                else: G[j+1,:j+1]=Gp[j+1,:j+1]
+                if way=='path': C[j+1,:j+1]=Gp[j+1,:j+1]@R[:j+1]
+                if way=='later': C[j+1,:j+1]=u@T_(Gp[j+1,:j+1]) if PH is None else np.array([u@PH[j+1-a]@T_(T_(PH[j+1-a])@Gp[j+1,a]) for a in range(j+1)])
+                if way=='placeG':
+                    C_pg[j+1,j+1]=E1; C_pg[j+1,:j+1]=C_pg[j,:j+1]+(dt*p0 if i==0 else A*(p0+rate(j+1,C_pg,0)[:-1])); C[j+1,:j+1]=C_pg[j+1,:j+1]@R[:j+1]
+                if way=='follow+h': C[j+1,:j+1]=np.linalg.solve(Id-A*(B1-LL-h1[:j+1]),(Id+A*(B0-LL-h0))@C[j,:j+1])
+                if way=='follow':
+                    Q[j+1,:j+1]=step@Q[j,:j+1]; hr=sq(R[:j+1]); f=lambda jj: polar(Q[jj,:j+1]@hr)
+                    U0,U1=f(j),f(j+1); r_[j+1,:j+1]=np.linalg.solve(Id+A*T_(U1)@(h1[:j+1]+LL)@U1,(Id-A*T_(U0)@(h0+LL)@U0)@r_[j,:j+1]); C[j+1,:j+1]=Q[j+1,:j+1]@hr@r_[j+1,:j+1]@hr
+                C[j+1,j+1]=R[j+1]; h1=hh(j+1); W1=slope(j+1); un=R[j]+A*(XX(W0,R[j])+XX(W1,u)); d=np.abs(un-u).max(); u=un
+            R[j+1]=u; C[j+1,j+1]=u; Ws[j+1]=W1
+        s.G,s.C,s.miss=G,C,d; return np.linspace(0,T,N+1),R[:,:s.n],np.linalg.eigvalsh(R[:,:s.n])[...,0]
+def polar(A): u,w,v=np.linalg.svd(A); return u@v
+Q3=((.3,.5,.4),(.31,.62,.33),(.24,.47,.52)); V=(1,.2,-.1); MINE=((.45,-.6,.35),(-.2,.55,.5),(.5,-.4,.62))
+def start(qs=Q3,v=V,fill=0.):
+    k=np.array([1.,0,0]); qs=[np.array(q) for q in qs]; ws=[k]+qs+[k+q for q in qs]+[k-q for q in qs]; net=Net(ws); R=np.zeros((len(ws),3,3)); R[0]=np.diag([0,1.,0])
+    for i,q in enumerate(qs): x=np.array(v)-q*(q@np.array(v))/(q@q); R[1+i]=np.outer(x,x)/(x@x)
+    B=net.B[:net.n]; return net,T_(B)@R@B+fill*Id
+def nn(net,R): b=net.B[0]; X=b@R[0]@b.T; return X[1,1],X[1,2],X[2,2]
+def trio():
+    k=np.array([1.,0,0]);p=np.array([-.3,.9,.2]);ks=[k,p,-k-p]; rng=np.random.default_rng(1); pj=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+    for _ in range(2): R0=[(lambda v: np.outer(v,v)*3/(v@v))(pj(w)@rng.normal(size=3)) for w in ks]
+    net=Net(ks); B=net.B[:3]; return net,T_(B)@np.array(R0)@B
+
+"""Try to break the ways: the same starts in a TURNING frame (force -2 Om x u), no walls. The scattered part of the path answer is left out here (B isn't derived with turning),
+so this tests the exchange's positivity, not the full form."""
+if __name__=="__main__":
+    import warnings; warnings.filterwarnings('ignore')
+    net,R0=start(fill=.01); a=net.run(R0,.6,24,'follow')[1]
+    import places; n2,R1=places.start(fill=.01); print("turning off, against places.py: %.0e"%np.abs(a-n2.run(R1,.6,24,'follow')[1]).max())
+    rng=np.random.default_rng(3)
+    for Om in (2.,6.):
+        res={}
+        for i in range(8):
+            n=rng.integers(1,4); v=rng.normal(size=3); qs=rng.normal(size=(n,3)); qs*=(rng.uniform(.4,1.2,n)/np.linalg.norm(qs,axis=1))[:,None]; d=rng.normal(size=3); d*=Om/np.linalg.norm(d)
+            for way in ('path','places','follow','later'):
+                o=[]
+                for N in (48,96): net,R0=start([tuple(x) for x in qs],tuple(v),.01); t,R,l=net.turn(d).run(R0,1.5,N,way); o.append(l.min()/np.trace(R0.sum(0)))
+                res.setdefault(way,[]).append(o)
+        for w,x in res.items(): x=np.array(x); print("Om %.0f %-7s lowest of 8: %+.4f (48) %+.4f (96); below -1e-4 in %d and %d"%(Om,w,*x.min(0),*(x<-1e-4).sum(0)),flush=True)

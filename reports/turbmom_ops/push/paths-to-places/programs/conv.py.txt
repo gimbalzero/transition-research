@@ -1,0 +1,9 @@
+"""Convergence of R_nn/t^4 on the judged start, with every wave filled by a tiny amount so that no motion is exactly empty."""
+from places import *
+for way in ('follow','follow+h'):
+    for fill in (0,1e-9,1e-7):
+        for T in (.1,.2):
+            o=[]
+            for N in (8,16,32,64):
+                net,R0=start(fill=fill); t,R,l=net.run(R0,T,N,way); o.append(nn(net,R[-1])[2]/T**4)
+            print("%-9s fill %.0e t %.2f, steps 8 16 32 64:"%(way,fill,T),np.round(o,4),"lowest %.1e"%l.min(),flush=True)

@@ -1,0 +1,8 @@
+slow partner, path    two-time average 0.9939, answer 0.9939, energy kept 1.0099 (age where k v t = 1)
+slow partner, places  two-time average 0.5804, answer 0.5804, energy kept 1.0085 (age where k v t = 1)
+slow partner, follow  two-time average 0.9988, answer 0.9939, energy kept 1.0099 (age where k v t = 1)
+slow partner, later   two-time average 1.0037, answer 0.9939, energy kept 1.0099 (age where k v t = 1)
+path    lowest of 12: -0.0935 (24) -0.0931 (48); below -1e-6 in 10 and 10; largest change by step 4e-04
+places  lowest of 12: +0.0020 (24) +0.0020 (48); below -1e-6 in 0 and 0; largest change by step 3e-06
+follow  lowest of 12: +0.0019 (24) +0.0019 (48); below -1e-6 in 0 and 0; largest change by step 5e-06
+later   lowest of 12: +0.0019 (24) +0.0019 (48); below -1e-6 in 0 and 0; largest change by step 2e-06
