@@ -1,2 +1,11 @@
 commit 0f54cc1a; cmd: python run_exact.py C1 1 0 1 3 7.1042 2.2522 24 96 200 8013; env: OMP_NUM_THREADS=1 
 # C1 k (1, 0, 1) pairs of waves 13 e 0.118943 S 7.1042 T 2.2522 net 24 steps 96 pairs 200 seed 8013 held 1 fixed size 0 labels 16 full equations for v 0
+block 0 done, 91 s, largest share at the net's edge 5.2e-03; reruns at finer steps 0
+block 1 done, 81 s, largest share at the net's edge 5.4e-03; reruns at finer steps 0
+block 2 done, 81 s, largest share at the net's edge 4.1e-03; reruns at finer steps 0
+block 3 done, 80 s, largest share at the net's edge 5.3e-03; reruns at finer steps 0
+block 4 done, 81 s, largest share at the net's edge 5.8e-03; reruns at finer steps 0
+block 5 done, 82 s, largest share at the net's edge 7.5e-01; reruns at finer steps 0
+block 6 done, 82 s, largest share at the net's edge 6.2e-03; reruns at finer steps 0
+Terminated
+DONE exit 143

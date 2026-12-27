@@ -41,8 +41,8 @@ class Form:
         cum=np.zeros((len(s.qn),J1,3,3))
         for i in range(J): x=w[:,i*fq:(i+1)*fq+1]; cum[:,i+1]=cum[:,i]+hf/3*(x[:,0]+4*x[:,1:-1:2].sum(1)+2*x[:,2:-1:2].sum(1)+x[:,-1])
         s.M0=np.ascontiguousarray(np.reshape(e,(-1,1,1,1,1))*np.einsum('qtij,qxjl->qtxil',Vc,cum)); s.Rq=np.ascontiguousarray(np.einsum('qttij->qtij',s.C0))
-    def run(s,Gk=1,GmS=1,Gmj=1,pS=0,ph=0,sc=1,h=1,Rk=None,ev=2,full=False):
-        G=s.GL.copy(); f=np.array([Gk,GmS,Gmj,pS,ph,sc,h,Rk is not None,ev],np.int32); Rk=np.zeros(1) if Rk is None else np.ascontiguousarray(Rk,float)
+    def run(s,Gk=1,GmS=1,Gmj=1,pS=0,ph=0,sc=1,h=1,Rk=None,ev=2,full=False,dead=0):
+        G=s.GL.copy(); f=np.array([Gk,GmS,Gmj,pS,ph,sc,h,Rk is not None,ev,dead],np.int32); Rk=np.zeros(1) if Rk is None else np.ascontiguousarray(Rk,float)
         s.ncap=F.solve(s.ns,s.nk,len(s.qn),s.J,D(s.dt),D(s.nu),dp(s.A),dp(s.wn),dp(s.qf),ip(s.sm),ip(s.sq),dp(s.Kt),dp(s.gd),dp(s.gg),dp(s.Yst),dp(s.GL),dp(G),dp(s.C0),dp(s.M0),dp(s.Rq),dp(Rk),ip(f),s.nth)
         return G if full else G[0,:,:,0].reshape(-1,3,3)
 class Loose(Form):

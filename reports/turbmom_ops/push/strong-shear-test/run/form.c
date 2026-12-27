@@ -3,7 +3,7 @@
    Slots: ns waves (one of n,-n), the first nk are solved, the others move linearly. Matrices row-major. t index i, births s<=i.
    G[slot][i][9][s] (J1 = J+1 births). gin: which answer stands inside (1 full, 0 linear): f[0] G_k in S and Z, f[1] G_m in S, f[2] G_m in j,
    f[3] partners in S and Z (1 = g(t)/g(r) G_q(t,r) R_q(r): the force that holds the energy moves the partner's own swirl too; 0 as given), f[4] partners in h (same), f[5] scattered part (1 on, 0 off, 2 carried back without history, 3 fixed places),
-   f[6] h: 1 from (5), 2 form 1c's (present averages), 0 none; f[7] cap; f[8] evaluations per step. */
+   f[6] h: 1 from (5), 2 form 1c's (present averages), 0 none; f[7] cap; f[8] evaluations per step, f[9]: 1 = waves beyond the solved ones are dead (their answer 0 in S and j) instead of moving linearly. */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,13 +35,14 @@ long solve(int ns,int nk,int nq,int J,double dt,double nu,const double*A,const d
   double*NN=calloc((size_t)nk*9*J1,8),*NO=calloc((size_t)nk*9*J1,8),*jj=calloc((size_t)nk*nq*J1*3,8),*j0=calloc((size_t)nk*nq*J1*3,8);
   double*C1=0,*M1=0; if(f[3]||f[4]){C1=calloc((size_t)nq*J1*J1*9,8);M1=calloc((size_t)nq*J1*J1*9,8);}
   #define AT(T,q,r,x) ((T)+9*(((size_t)(q)*J1+(r))*J1+(x)))
-  for(int k=0;k<ns;k++)for(int a=0;a<9;a++)G[k*blk+a*J1]=GL[k*blk+a*J1];
+  int nlive=f[9]?nk:ns; if(f[9])memset(G+nk*blk,0,(size_t)(ns-nk)*blk*8);
+  for(int k=0;k<nlive;k++)for(int a=0;a<9;a++)G[k*blk+a*J1]=GL[k*blk+a*J1];
   if(C1)for(int q=0;q<nq;q++)memcpy(AT(C1,q,0,0),Rq+(size_t)q*J1*9,72);
   int nev=f[8]>0?f[8]:2;
   for(int i=1;i<=J;i++){
     memcpy(NO,NN,(size_t)nk*9*J1*8); memcpy(j0,jj,(size_t)nk*nq*J1*3*8);
     #pragma omp parallel for
-    for(int k=0;k<ns;k++)for(int a=0;a<9;a++)G[k*blk+i*row+a*J1+i]=GL[k*blk+i*row+a*J1+i];
+    for(int k=0;k<nlive;k++)for(int a=0;a<9;a++)G[k*blk+i*row+a*J1+i]=GL[k*blk+i*row+a*J1+i];
     for(int ev=0;ev<=nev;ev++){
       /* new G: predictor (ev=0) or trapezoid */
       #pragma omp parallel for reduction(+:ncap)
