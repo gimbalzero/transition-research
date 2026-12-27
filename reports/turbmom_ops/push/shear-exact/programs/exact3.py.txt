@@ -1,0 +1,84 @@
+"""Exact order S t^3 (and t^2) coefficient of the averaged answer along nudged paths, inviscid, one pair (p,-p) of a random field.
+Series in (S, t), multilinear in nudge a and field amplitudes c1 (at p), c2 (at -p). No closure. Then the four ways, same series."""
+import numpy as np, itertools
+NT=5
+def mul(x,y):                      # truncated product in S (first two axes: S order, t order)
+    o=np.zeros((2,NT)+np.broadcast_shapes(x.shape[2:],y.shape[2:]),complex)
+    for s in range(2):
+        for r in range(2-s):
+            for i in range(NT):
+                for j in range(NT-i): o[s+r,i+j]+=x[s,i]*y[r,j]
+    return o
+def c(v,s=0,i=0): o=np.zeros((2,NT)+np.shape(v),complex); o[s,i]=v; return o
+def integ(x): o=np.zeros_like(x); o[:,1:]=x[:,:-1]/np.arange(1,NT).reshape((1,-1)+(1,)*(x.ndim-2)); return o
+def inv(x):                        # 1/x for scalar series, x[0,0] != 0
+    y=c(1/x[0,0]); 
+    for _ in range(4): y=2*y-mul(mul(y,y),x)
+    return y
+def mv(M,v):                       # matrix series times vector series
+    return sum(mul(M[:,:,:,j,None],v[:,:,None,j])[:,:, :,0][:,:,:,None] for j in range(3))[:,:,:,0]
+def dot(x,y): return sum(mul(x[:,:,j],y[:,:,j]) for j in range(3))
+def sv(s,v): return mul(s[:,:,None],v)
+def run(k,p,a,c1,c2,A):
+    I=np.eye(3); Q=c(I)+c(-A,1,1)          # F^-1 to first order in S
+    AA=c(A,1,0); W={}                       # present wave Q^T k0
+    wave=lambda n: mv(np.swapaxes(Q,2,3),c(n[0]*k+n[1]*p))
+    def press(n,s):                         # P_k s   (projection on present wave)
+        w=wave(n); return s-sv(mul(inv(dot(w,w)),dot(w,s)),w)
+    def lin(n,u): 
+        w=wave(n); Au=mv(AA,u); return -Au+sv(2*mul(inv(dot(w,w)),dot(w,Au)),w)
+    Z=np.zeros((2,NT,3),complex); a=np.array(a,complex)
+    u={(0,1):c(c1),(0,-1):c(c2)}; v={(1,0,0):c(a)}
+    # nudge fields keyed by (nk, np, which) with which = set of used amplitudes
+    U={((0,1),1):c(c1),((0,-1),2):c(c2)}; V={((1,0),0):c(a)}; V.update({((1,1),1):Z,((1,-1),2):Z,((1,0),3):Z}); V0={q:x[0:1,0:1].copy() for q,x in V.items()}
+    U0={q:np.array(x) for q,x in U.items()}; Vi={q:np.array(x) for q,x in V.items()}
+    def adv(x,m,y): # (x.grad) y with y at wave m, x any
+        return sv(1j*dot(x,wave(m)),y)
+    for _ in range(NT+3):
+        U={q:U0[q]+integ(lin(q[0],x)) for q,x in U.items()}
+        N={q:lin(q[0],x) for q,x in V.items()}
+        for (m,b),x in V.items():
+            for (n,d),y in U.items():
+                if b&d: continue
+                t=((m[0]+n[0],m[1]+n[1]),b|d); N[t]=N[t]-press(t[0],adv(x,n,y)+adv(y,m,x))
+        V={q:Vi[q]+integ(N[q]) for q in V}
+    # paths in moving coordinates zeta: X+eta, d eta/dt = Q u(X+eta); nudge displacement xi
+    g=lambda n: (n[0]*k+n[1]*p)
+    def comp(f,E,order2=True):   # f(X+E(X)) : f dict of vectors, E dict of displacements; keep multilinear
+        o={}
+        add=lambda t,x: o.__setitem__(t,o.get(t,0)+x)
+        for (m,b),x in f.items():
+            add((m,b),x)
+            for (n,d),e in E.items():
+                if b&d: continue
+                x1=sv(1j*dot(e,c(g(m))),x); add(((m[0]+n[0],m[1]+n[1]),b|d),x1)
+                for (n2,d2),e2 in E.items():
+                    if (b|d)&d2: continue
+                    add(((m[0]+n[0]+n2[0],m[1]+n[1]+n2[1]),b|d|d2),0.5*sv(1j*dot(e2,c(g(m))),x1))
+        return o
+    B4=4 # nudge flag
+    Uf={(m,b):x for (m,b),x in U.items()}; Vf={(m,b|B4):x for (m,b),x in V.items()}
+    ALL={**Uf,**Vf}; E={}
+    for _ in range(NT+2):
+        w=comp(ALL,E); E={q:integ(mv(Q,x)) for q,x in w.items()}
+    w=comp(ALL,E); 
+    lab=((1,0),3|B4)
+    d2=w[lab]; d0=w[((1,0),B4)]
+    pr=lambda x: x-sv(mul(inv(dot(wave((1,0)),wave((1,0)))),dot(wave((1,0)),x)),wave((1,0)))
+    return pr(d0),pr(d2)
+def exact(k,p,A,R):
+    """G series from pair <u_p u_p^H> = R (3x3) at p (sum over p of a full set includes -p itself)"""
+    P=np.eye(3)-np.outer(k,k)/k@k if False else np.eye(3)-np.outer(k,k)/(k@k)
+    w,vec=np.linalg.eigh(R); G=np.zeros((2,NT,3,3),complex)
+    for x,e in zip(w,vec.T):
+        if x<1e-13: continue
+        for j in range(3): 
+            _,d=run(k,p,P[:,j],e*np.sqrt(x),np.conj(e)*np.sqrt(x),A); G[...,j]+=d
+    return G
+if __name__=="__main__":
+    rng=np.random.default_rng(1); k=rng.normal(size=3); p=rng.normal(size=3); Pp=np.eye(3)-np.outer(p,p)/(p@p); Pk=np.eye(3)-np.outer(k,k)/(k@k)
+    H=rng.normal(size=(3,3)); R=Pp@H@H.T@Pp; A=rng.normal(size=(3,3)); A-=np.eye(3)*np.trace(A)/3
+    G=exact(k,p,A,R)
+    # (p,-p) pair counts each unordered pair once: field c1 e^{ipx}+c2 e^{-ipx}; the sum over all p of C has both p and -p
+    C=lambda q: 2*(k@R@k)*np.outer(Pk@q,Pk@q)/((k+q)@(k+q))
+    print("t^2 exact vs -(1/2)(C_p+C_-p):",np.abs(G[0,2]+0.5*(C(p)+C(-p))).max(),np.abs(G[0,2]).max(),"t^0,1:",abs(G[0,:2]).max(),abs(G[1,:3]).max())

@@ -1,0 +1,24 @@
+"""Very large partner = a uniform gradient a that itself obeys linear motion. No series, no path expansion in waves: independent of exact3.py. Coefficient of S a^2 t^3 of the averaged answer."""
+import numpy as np
+from kernels import A,P,k,Bm,pieces
+from formula import pj,Lm
+I=np.eye(3)
+def G(S,b0,p0):
+    # state: kt, p, b, v(3x3 columns), xi
+    def f(y):
+        K,p,b=y[0],y[1],y[2]; v,xi=y[3:6],y[6:9]; B=S*A; a=np.outer(b,p); T=B+a
+        D=v+a@xi
+        return np.concatenate([[-T.T@K],[-B.T@p],[Lm(p,B)@b],-T@v+2*np.outer(K,K@T@v)/(K@K),D+B@xi])
+    y=np.concatenate([[k],[p0],[b0],P,0*P]); n=12; h=1/n
+    for _ in range(n): a1=f(y); a2=f(y+h/2*a1); a3=f(y+h/2*a2); a4=f(y+h*a3); y=y+h/6*(a1+2*a2+2*a3+a4)
+    km=np.linalg.inv(I+S*A+S*S*A@A/2+S**3*A@A@A/6).T@k; return pj(km)@(y[3:6]+np.outer(y[2],y[1])@y[6:9])
+def odd2(p0,b,e=.02,S=.02): h=lambda s:(G(s,e*b,p0)+G(s,-e*b,p0)-2*G(s,0*b,p0))/2/e**2; return (h(S)-h(-S))/2/S
+g,w=np.polynomial.legendre.leggauss(6); X=0
+for c,wi in zip(g,w):
+    for f in 2*np.pi*np.arange(6)/6:
+        s=np.sqrt(1-c*c); p=np.array([s*np.cos(f),s*np.sin(f),c]); q=np.array([-np.sin(f),np.cos(f),0]); r=np.cross(p,q)
+        for b in (q,r): X=X+wi/12*odd2(p,b)
+X=P@X@P; fit=np.linalg.lstsq(Bm,X.ravel(),rcond=None)[0]
+s,r=pieces(.02); s1=s/.02**2; L=-(s1/2)*np.array([0,-1,-1])
+print("large partner, exact gradient motion: A,B,C of S a^2 t^3 ",np.round(fit,4)); 
+for nm,q in (("exact formula",r['past']+r['rapid']+r['long']),("1c",r['present']),("size",r['size']),("label",r['label'])): print("%-14s"%nm,np.round(L+q/.02**2/3,4))

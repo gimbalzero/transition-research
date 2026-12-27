@@ -1,0 +1,39 @@
+"""Angle sums over round partners at p = x k: what each piece of the order S t^3 rate does to A (n.e.n P), B (PeP), C (PwP). grad U = e + w, S = 1.
+Units: sigma(x) = the unsheared rate from the same shell. Rate = L - t sigma - t^2 h1 + t^2 M ; printed: -h1 or +M over sigma."""
+import numpy as np
+from formula import *
+k=np.array([0,0,1.]); P=pj(k); rng=np.random.default_rng(5)
+A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; e=(A+A.T)/2; w=(A-A.T)/2; T=[k@e@k*P,P@e@P,P@w@P]; Bm=np.array([t.ravel() for t in T]).T
+def fit(X): c,res,_,_=np.linalg.lstsq(Bm,(P@X@P).ravel(),rcond=None); assert np.abs(Bm@c-(P@X@P).ravel()).max()<1e-5*(1+np.abs(X).max()),np.abs(Bm@c-(P@X@P).ravel()).max(); return c
+def shell(x,n=40,m=8):
+    g,wt=np.polynomial.legendre.leggauss(n); v=(g+1)/2; c=-1+2*v**2; wt=wt*2*v    # crowd points at p=-k
+    o=dict(sig=0,past=0,present=0,round_=0,rapid=0,long=0)
+    for ci,wi in zip(c,wt):
+        s=np.sqrt(1-ci*ci)
+        for f in 2*np.pi*(np.arange(m)+.3)/m:
+            p=x*np.array([s*np.cos(f),s*np.sin(f),ci]); R=pj(p); W=wi/m/2
+            o['sig']+=W*Cc(k,p,R); o['past']-=W*slow1(k,p,R,A,True); o['present']-=W*slow1(k,p,R,A,False)
+            o['rapid']+=W*M(k,p,R,A,'rapid'); o['long']+=W*M(k,p,R,A,'long')
+    return o
+def sigma(x): return np.trace(shell(x)['sig'])/2
+def pieces(x):
+    o=shell(x); s=np.trace(o['sig'])/2; r={q:fit(o[q]) for q in ('past','present','rapid','long')}; h=1e-3   # partners round, rate at present size: sigma(k,p)=k^2 f(x)
+    # shell of fixed p (label), k moves: sigma = 2 k^2 r * f(p/k); dsigma/dlnk
+    def sk(kk): 
+        q=shell(x/kk); return kk**2*np.trace(q['sig'])/2*1.0
+    ds=(sk(1+h)-sk(1-h))/(2*h); r['size']=np.array([ds,0,0]); r['label']=np.zeros(3)
+    return s,r
+if __name__=="__main__":
+    xs=np.array([.1,.2,.35,.5,.7,.85,1.,1.2,1.5,2,3,5,10]); T={}
+    print("x=p/k  sigma |  each: A B C, over sigma")
+    for x in xs:
+        s,r=pieces(x); T[x]=(s,r); print("%5.2f %7.4f"%(x,s),"  ".join("%s %s"%(q,np.round(r[q]/s,3)) for q in ('size','present','past','rapid','long')))
+    # made-up spectra: E(p) ; R = r P, sum_p -> E(p) dp (energy) ; weight of a shell E(p) dp
+    print("\nmade-up spectrum E ~ p^4/(1+p^2)^(17/6) exp(-0.05 p): sum over shells, over sigma")
+    g=np.geomspace(.03,30,41); 
+    for K in (2.,4.,8.):
+        S=0; Q={}
+        for x in g:
+            s,r=pieces(x); p=x*K; W=p*p**4/(1+p*p)**(17/6)*np.exp(-.05*p); S+=W*s
+            for q in r: Q[q]=Q.get(q,0)+W*r[q]
+        print("k=%g"%K,"  ".join("%s %s"%(q,np.round(Q[q]/S,3)) for q in ('size','label','present','past','rapid','long')),"  1c-size:",np.round((Q['present']-Q['size'])/S,3),"exact-size:",np.round((Q['past']+Q['rapid']+Q['long']-Q['size'])/S,3))

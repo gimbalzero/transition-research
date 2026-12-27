@@ -1,0 +1,38 @@
+"""Paper formula for order S t^3 against the series program, for any lopsided pair average R, and the four ways' pieces on one pair."""
+import numpy as np
+from exact3 import exact
+I=np.eye(3)
+def pj(k): return I-np.outer(k,k)/(k@k)
+def Lm(k,A): return -A+2*np.outer(k,k@A)/(k@k)
+def d1(f,k,p,R,A,eps=1e-5):   # derivative along the linear motion: k'=-A^T k, R'=LR+RL^T
+    Lp=Lm(p,A); return (f(k-eps*A.T@k,p-eps*A.T@p,R+eps*(Lp@R+R@Lp.T))-f(k+eps*A.T@k,p+eps*A.T@p,R-eps*(Lp@R+R@Lp.T)))/(2*eps)
+def Cc(k,p,R,kk=None): 
+    q=pj(k)@p; return 2*(k@R@(k if kk is None else kk))*np.outer(q,q)/((k+p)@(k+p))
+def slow1(k,p,R,A,past=True):
+    """S t^2 part of the rate h: present averages and waves give d1 of C; with the stirrers' past, R(t,s)k(s) replaces R(t)k(t)"""
+    full=d1(Cc,k,p,R,A)
+    if not past: return full
+    Lp=Lm(p,A); g=lambda ko,pp,RR: 0
+    # k(t).R(t,s).k(s), R(t,s)=(1+tL)R(1+sL^T): t-part + s-part(half after the integral over s)
+    q=pj(k)@p; ks=-A.T@k; s_part=k@R@Lp.T@k+k@R@ks
+    return full-0.5*2*s_part*np.outer(q,q)/((k+p)@(k+p))
+def M(k,p,R,A,part='all'):
+    """rapid pressure felt at the scattered waves, coefficient of S t^2; R=<u_p u_p^H>, wave p (sum over p and -p outside)"""
+    P=pj(k); q=k+p; Rq=2*np.outer(q,q@A)/(q@q)@pj(q); a=(k@R@k)*Rq+np.outer(Rq@(R@k),p)
+    m=k-p; Rp=2*np.outer(p,p@A)/(p@p); b=np.outer(Rp@(R@k),p)*(p@m)/(m@m)   # i(p.xi_{k-p}), xi=-i t^2 m (k.u_-p)(p.D)/m^2
+    # part of the path answer that lies along k: outside the reading, but the shear turns it back into it
+    a0=(k@R@k)*pj(q)+np.outer(pj(q)@R@k,p); b0=np.outer(R@k,p)*(p@m)/(m@m); n=np.outer(k,k)/(k@k)
+    return (P@(a+b)@P if part!='long' else 0)+(P@((A.T-A)@n@(a0+b0))@P if part!='rapid' else 0)
+def total(k,p,R,A,past=True,rapid=True):
+    P=pj(k); o=0
+    for q in (p,-p):
+        C0=Cc(k,q,R); h1=slow1(k,q,R,A,past); L=Lm(k,A)
+        # G'=(L-tC0-t^2 h1+t^2 M)G ; order S t^3
+        o=o+(-h1+(M(k,q,R,A) if rapid else 0))/3 - (C0@L)/3 - (L@C0)/6   # t C0 (tL) -> /3 ; L(-t^2 C0/2) -> /3*1/2
+    return P@o@P
+if __name__=="__main__":
+    rng=np.random.default_rng(3)
+    for i in range(4):
+        k,p=rng.normal(size=(2,3)); H=rng.normal(size=(3,3)); R=pj(p)@H@H.T@pj(p); A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; P=pj(k)
+        e=P@exact(k,p,A,R)[1,3]@P; f=lambda **o: np.abs(total(k,p,R,A,**o)-e).max()/np.abs(e).max()
+        print("relative miss: formula %.1e | without rapid part %.2f | present averages %.2f | neither (1c) %.2f"%(f(),f(rapid=False),f(past=False),f(past=False,rapid=False)))

@@ -1,0 +1,38 @@
+"""First order in S at all ages up to T on a MADE-UP spectrum (not the box's): the ways and the forms. Partners change by linear motion only; their exchange is left out, as is the cap.
+Readings per unit S, area over the unsheared area: xy, direction (both seen kinds) and turning (not seen)."""
+import numpy as np
+from formula import *
+from kernels import shell,fit,pieces
+nt=49; TT=.48; t=np.linspace(0,TT,nt); dt=t[1]; nu=.0169
+ps=np.geomspace(.6,32,22); dl=np.log(ps[1]/ps[0]); E=ps**4/(1+(ps/2)**2)**(17/6)*np.exp(-.1*ps); E*=1.5/np.sum(E*ps*dl); W=E*ps*dl      # shell energy; R = r P, tr = 2r => sum r = W
+cum=lambda f: np.concatenate([[0],np.cumsum((f[1:]+f[:-1])/2*dt)])
+xs=np.geomspace(.6/32,32/.6,45); K0=[pieces(x) for x in xs]
+sig=lambda x: np.interp(np.log(x),np.log(xs),[s for s,_ in K0])
+def pk(q,i): v=[r[q][i] for _,r in K0]; return lambda x: np.interp(np.log(x),np.log(xs),v)
+KK={q:[pk(q,i) for i in range(3)] for q in ('present','past','rapid','size')}
+# unsheared memory g_p(t) of every shell (Kaneda): g' = -(nu p^2 + k^2 sum W sigma(x) I0_p(t)) g
+g=np.ones((len(ps),nt)); S=np.array([k*k*W*sig(ps/k) for k in ps])
+for it in range(30):
+    I0=np.array([cum(x) for x in g]); g=np.array([np.exp(-nu*k*k*t-cum(S[i]@I0)) for i,k in enumerate(ps)])
+def ways(k,g=g):
+    s=k*k*W*sig(ps/k); I0=np.array([cum(x) for x in g]); I1=np.array([cum(t*x) for x in g]); G=np.exp(-nu*k*k*t-cum(s@I0)); v=lambda q,i: k*k*W*KK[q][i](ps/k)
+    sp=np.array([v('past',i)-v('present',i) for i in range(3)])*2     # s-part taken out at full weight
+    tI=t*I0; sI=t*I0-I1; Y=2*(t*I0-I1); out={}
+    for nm in ('size','label','1c','past only','rapid only','both','both, bounded','fresh'):
+        r=np.zeros((3,nt)); r[0]=2*nu*k*k*t
+        for i in range(3):
+            if nm in('size',): r[i]+=v('size',i)@tI
+            if nm in('1c','rapid only'): r[i]+=v('present',i)@tI
+            if nm in('past only','both','both, bounded'): r[i]+=v('present',i)@tI+sp[i]@(tI-sI)
+            if nm in('rapid only','both'): r[i]+=v('rapid',i)@Y
+            if nm=='both, bounded': z=s@Y; r[i]+=(v('rapid',i)@Y)*(1-np.exp(-z))/np.maximum(z,1e-12)
+        lin=np.array([0,-1,-1.])[:,None]
+        c=G*np.array([cum(x) for x in r+lin])
+        if nm=='fresh': conv=np.array([np.trapezoid(G[:j+1]*G[j::-1],dx=dt) if j else 0 for j in range(nt)]); c=np.array([G*nu*k*k*t*t,-conv,-conv])
+        K=t*G; a=np.trapezoid; n=a(G,dx=dt); A_,B_,C_=c
+        out[nm]=[a((-2*A_+7*B_+3*K)/30,dx=dt)/n,a((2*A_-B_)/15,dx=dt)/n,a((K+C_)/6,dx=dt)/n]
+    return out
+if __name__=="__main__":
+    for k in (3.5,6.3,10.):
+        print("k = %g      xy      direction   turning"%k)
+        for q,x in ways(k).items(): print("  %-14s %+.4f  %+.4f  %+.4f"%(q,*x))

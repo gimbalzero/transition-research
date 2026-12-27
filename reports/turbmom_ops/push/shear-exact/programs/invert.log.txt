@@ -1,0 +1,6 @@
+A 2.5-5   minus size (A, B): fluid +0.009 +0.058 | label -0.040 -0.000 | 1c +0.034 +0.042
+A 5-8     minus size (A, B): fluid +0.011 +0.072 | label -0.031 +0.000 | 1c +0.042 +0.058
+A 8-12.7  minus size (A, B): fluid +0.012 +0.062 | label -0.019 -0.000 | 1c +0.042 +0.062
+C 2.5-5   minus size (A, B): fluid +0.004 +0.055 | label -0.049 +0.000 | 1c +0.037 +0.046
+C 5-8     minus size (A, B): fluid -0.000 +0.069 | label -0.043 -0.000 | 1c +0.047 +0.064
+C 8-12.7  minus size (A, B): fluid +0.014 +0.068 | label -0.029 +0.000 | 1c +0.048 +0.072

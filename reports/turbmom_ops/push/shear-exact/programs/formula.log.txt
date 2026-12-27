@@ -1,0 +1,4 @@
+relative miss: formula 4.7e-11 | without rapid part 0.33 | present averages 0.11 | neither (1c) 0.44
+relative miss: formula 3.5e-10 | without rapid part 0.21 | present averages 0.08 | neither (1c) 0.20
+relative miss: formula 6.9e-10 | without rapid part 0.47 | present averages 0.05 | neither (1c) 0.50
+relative miss: formula 4.9e-10 | without rapid part 0.72 | present averages 0.13 | neither (1c) 0.63
