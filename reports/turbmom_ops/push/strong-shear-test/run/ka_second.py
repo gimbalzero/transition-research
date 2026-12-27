@@ -1,20 +1,22 @@
 """Known answer 1. Second-order part of the exact answer (one draw, amplitude eps, Richardson) summed over pairs, against each choice of the form at small strength."""
 import sys,time; from exact import *; from form import *
+EPS=(.3,.2,.1); CO=np.linalg.solve(np.array([[x**(2*p) for x in EPS] for p in range(3)]),[1,0,0])   # towards amplitude zero, fourth and sixth order removed
 S=lambda x: np.linalg.norm(x,2,axis=(-2,-1))
 def exact2(k,qn,A,nu,T,nrec,nst,N,held,e):
     """sum over pairs and two polarisations: G2 with R_q = e P_q"""
-    s=Setup(k,qn,A,nu,T,nst,nrec,N,held); L,Lf,_,_=s.draw(np.zeros((len(qn),3),complex)); o=0*L; of=0*L; ix={tuple(q):i for i,q in enumerate(qn)}
+    s=Setup(k,qn,A,nu,T,nst,nrec,N,held,M=16); L,Lf,_,_=s.draw(np.zeros((len(qn),3),complex)); o=0*L; of=0*L; ix={tuple(q):i for i,q in enumerate(qn)}
     for i,q in enumerate(qn):
         j=ix[tuple(-q)]
         if j<i: continue
         for E in cross2(q):
             r=[]
-            for eps in (.02,.01): a=np.zeros((len(qn),3),complex); a[i]=a[j]=eps*E; G,Fx,_,_=s.draw(a); r.append(((G-L)/eps**2,(Fx-Lf)/eps**2))
-            o=o+e*(4*r[1][0]-r[0][0])/3; of=of+e*(4*r[1][1]-r[0][1])/3
+            for eps in EPS: a=np.zeros((len(qn),3),complex); a[i]=a[j]=eps*E; G,Fx,_,_=s.draw(a); r.append(((G-L)/eps**2,(Fx-Lf)/eps**2))
+            o=o+e*sum(c*x[0] for c,x in zip(CO,r)); of=of+e*sum(c*x[1] for c,x in zip(CO,r))
     return L.real,o,of
 A3=np.array([[.5,2,-.3],[.7,-.9,.4],[.1,.6,.4]])
 if __name__=="__main__":
-    for nm,k,q,A,nu,T in (("one pair, S=3",(1,1,1),(0,1,-1),shear(3.),.03,1.5),("one pair, S=6",(1,0,2),(1,-1,1),shear(6.),.05,1.),("one pair, any gradient",(1,1,0),(0,1,2),A3,.05,1.),("one pair, no flow, viscous",(1,1,1),(1,0,1),shear(0.),.1,1.5)):
+    todo=(("one pair, S=3",(1,1,1),(0,1,-1),shear(3.),.03,1.5),("one pair, S=6",(1,0,2),(1,-1,1),shear(6.),.05,1.),("one pair, any gradient",(1,1,0),(0,1,2),A3,.05,1.),("one pair, no flow, viscous",(1,1,1),(1,0,1),shear(0.),.1,1.5))
+    for nm,k,q,A,nu,T in todo[int(sys.argv[1])::4] if len(sys.argv)>1 else todo:
         qn=np.array([q,-np.array(q)])
         for held in ((True,False) if A.any() else (False,)):
             L,o,of=exact2(k,qn,A,nu,T,4,96,12,held,1.); d=1e-5; res=[]

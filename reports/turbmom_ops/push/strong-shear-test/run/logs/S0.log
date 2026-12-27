@@ -1,0 +1,6 @@
+# S0 k (1, 0, 1) pairs of waves 40 e 0.030604 S 0.0 T 2.5 net 24 steps 100 pairs 100 seed 20261227 held 1 fixed size 0 labels 16
+block 0 done, 64 s, largest share at the net's edge 9.5e-03; reruns at finer steps 0
+block 1 done, 116 s, largest share at the net's edge 8.8e-03; reruns at finer steps 0
+block 2 done, 93 s, largest share at the net's edge 9.6e-03; reruns at finer steps 0
+block 3 done, 83 s, largest share at the net's edge 9.0e-03; reruns at finer steps 0
+block 4 done, 63 s, largest share at the net's edge 8.1e-03; reruns at finer steps 0

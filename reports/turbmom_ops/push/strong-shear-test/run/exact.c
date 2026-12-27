@@ -114,10 +114,10 @@ static void readout(const Par*p,const R*Fi,const R*vq,C*S,VG*g,C*t,int jn,R*out,
 
 /* ---- reading on true paths: labels a = grid of M^3 points with a shift a0 drawn per draw, so that what the label net can't hold averages to zero.
    Per label: z = xi - a (3 real), D (3 complex per nudge): dz/dt = w(xi), dD/dt = F^-1 b(xi) + D.grad_xi w.  b (and v in mode 1) off the grid by a
-   gridding kernel exp(be(sqrt(1-x^2)-1)), KW points a side, on a net of 2N points. */
+   gridding kernel exp(be(sqrt(1-x^2)-1)), KW points a side, on a finer net. */
 #ifndef KW
-#define KW 6
-#define BE 2.5
+#define KW 8
+#define BE 2.3
 #endif
 typedef struct { int M,nl,nn; R*a,*z,*d; } Lab;             /* z[3][nl]; d[nn*6][nl] */
 static __thread R corr[64]; static __thread int corrN; static const R be=BE*KW;

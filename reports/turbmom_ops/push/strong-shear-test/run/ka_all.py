@@ -1,13 +1,13 @@
 """Known answer 1, second half: all partners, 1/16 strength and less, S tau0 = 8 kind of shear, every choice; second-order part against the exact program. args: kx ky kz S T"""
 import sys; from ka_second import *; from multiprocessing import Pool
 def one(a):
-    k,W,Sx,T,js,N,nst=a; s=Setup(k,W,shear(Sx),.02,T,nst,4,N,True); L,Lf,_,_=s.draw(np.zeros((len(W),3),complex)); o=0*L;of=0*L; ix={tuple(q):i for i,q in enumerate(W)}
+    k,W,Sx,T,js,N,nst=a; s=Setup(k,W,shear(Sx),.02,T,nst,4,N,True,M=16); L,Lf,_,_=s.draw(np.zeros((len(W),3),complex)); o=0*L;of=0*L; ix={tuple(q):i for i,q in enumerate(W)}
     for i in js:
         j=ix[tuple(-W[i])]
         for E in cross2(W[i]):
             r=[]
-            for eps in (.02,.01): x=np.zeros((len(W),3),complex); x[i]=x[j]=eps*E; G,Fx,_,_=s.draw(x); r.append(((G-L)/eps**2,(Fx-Lf)/eps**2))
-            o=o+(4*r[1][0]-r[0][0])/3; of=of+(4*r[1][1]-r[0][1])/3
+            for eps in EPS: x=np.zeros((len(W),3),complex); x[i]=x[j]=eps*E; G,Fx,_,_=s.draw(x); r.append(((G-L)/eps**2,(Fx-Lf)/eps**2))
+            o=o+sum(c*y[0] for c,y in zip(CO,r)); of=of+sum(c*y[1] for c,y in zip(CO,r))
     return o,of
 if __name__=="__main__":
     k=tuple(int(x) for x in sys.argv[1:4]); Sx,T=map(float,sys.argv[4:6]); W=waves(6); e=strength((1,0,1),W); hf=[i for i in range(len(W)) if tuple(W[i])>(0,0,0)]
