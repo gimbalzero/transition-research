@@ -1,0 +1,4 @@
+import numpy as np
+def sym(N,seed):                          # fully symmetric Gaussian couplings, variance 1/N off the diagonals
+    a=np.random.default_rng(seed).normal(size=(N,)*3)
+    return sum(a.transpose(s) for s in [(0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)])/np.sqrt(6*N)

@@ -1,0 +1,25 @@
+"""Random couplings phi_abc (fully symmetric) between N copies, fixed places. Each copy has its own uniform speed V^b.
+A trio started by phi evolves by tau -> exp(-i H t) tau, H = k.Psi on leg 1 + p.Psi on leg 2 + q.Psi on leg 3, Psi_ac = sum_b phi_abc V^b.
+Prints <phi|exp(-iHt)|phi>/<phi|phi>, averaged over V: 1 = carrying harmless. And the misfit of (x o y) o z = x o (y o z)."""
+import numpy as np
+rng=np.random.default_rng(1)
+k=np.array([1.,0,0]);p=np.array([-.3,.8,0]);q=-k-p
+def sym(N):
+    a=rng.normal(size=(N,)*3); return sum(a.transpose(s) for s in [(0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)])/np.sqrt(6)/np.sqrt(N)
+def unmixed(N):                       # N separate fluids, seen in turned copies
+    O=np.linalg.qr(rng.normal(size=(N,N)))[0]; return np.einsum('ia,ib,ic->abc',O,O,O)*np.sqrt(N)
+def run(f,ts,nV=60):
+    N=len(f); out=np.zeros(len(ts))
+    for _ in range(nV):
+        V=rng.normal(size=(N,3)); us=[]
+        Es=[np.linalg.eigh(np.einsum('abc,b->ac',f,V@w)) for w in (k,p,q)]
+        g=np.einsum('abc,ai,bj,cl->ijl',f,*[e[1] for e in Es],optimize=True)
+        w=Es[0][0][:,None,None]+Es[1][0][None,:,None]+Es[2][0][None,None,:]
+        out+=[np.sum(g**2*np.cos(w*t)) for t in ts]
+    return out/nV/np.sum(f**2)
+ts=[0,.25,.5,1,2,4]
+print('t k V =',ts)
+for N in (4,16,48):
+    for name,f in (('random',sym(N)),('unmixed, turned',unmixed(N)/np.sqrt(N))):
+        L=np.einsum('abe,ecd->abcd',f,f); mis=np.sqrt(np.sum((L-L.transpose(2,1,0,3))**2)/np.sum(L**2))
+        print(N,'%-16s'%name,'associativity misfit %.1e '%mis,np.round(run(f,ts),4))

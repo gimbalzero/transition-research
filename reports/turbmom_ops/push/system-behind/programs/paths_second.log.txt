@@ -1,0 +1,6 @@
+|A|=0.0 nu=0.20 size 0.088  path system steps 9e-09  form steps 9e-08  MISS 6.8e-09
+|A|=2.6 nu=0.00 size 0.798  path system steps 9e-08  form steps 4e-08  MISS 5.8e-09
+|A|=1.8 nu=0.10 size 2.937  path system steps 4e-09  form steps 6e-08  MISS 1.7e-09
+|A|=4.8 nu=0.05 size 0.347  path system steps 4e-07  form steps 2e-05  MISS 7.0e-06
+|A|=2.0 nu=0.10 size 1.725  path system steps 3e-10  form steps 2e-09  MISS 1.9e-11
+|A|=8.1 nu=0.02 size 0.003  path system steps 2e-08  form steps 2e-07  MISS 1.2e-09
