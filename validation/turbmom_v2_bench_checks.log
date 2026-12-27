@@ -1,3 +1,6 @@
 C1  fast against plain sums, all 8 waves: push F, return S, fading h: within the line 1e-10
 C2  energy made by the exchange over what it moves: within the line 1e-12
 C2  lowest eigenvalue of h below zero, over its largest: within the line 1e-12
+C3  Orszag's least stable wave: within the line 1e-06
+C3  without swirls: laminar profile: within the line 1e-10
+C4  equal energy in every motion: exchange over its gain: within the line 1e-12
