@@ -191,3 +191,8 @@ RT2x t 17.10  energy 4.3391  share of <uv> 0.651  lowest -9.7e-11 own -9.7e-11  
 RT2x t 17.15  energy 4.3403  share of <uv> 0.652  lowest -3.8e-11 own -9.6e-11  budget miss of the last full unit -4.2e-07
 RT2x t 17.20  energy 4.3414  share of <uv> 0.652  lowest -3.4e-12 own -1.1e-10  budget miss of the last full unit -4.2e-07
 RT2x t 17.25  energy 4.3425  share of <uv> 0.652  lowest -3.6e-12 own -3.4e-10  budget miss of the last full unit -4.2e-07
+RT2x t 17.30  energy 4.3437  share of <uv> 0.653  lowest -4.6e-12 own -7.0e-10  budget miss of the last full unit -4.2e-07
+row guard: clear
+WORD RT2x: stopped by the clock  at t = 17.31; lowest average -1.8e-04, of its own wave -5.2e-04; budget miss by unit, per cent: 0.01 0.00 -0.00 -0.00 -0.00 0.00 0.00 0.00 0.00 -0.00 -0.00 -0.00 0.00 0.00 -0.00 -0.00 -0.00
+end state: energy 4.3438791138093205, sha256 of R d4320bf90eb3a63cf4eb1d955707fc08fe17f817b8ab8ce908ccd3f45e82e05f
+DONE exit 0
