@@ -21,9 +21,9 @@ Before a word is read, the ends move by .090 both ways (net .041, form .049). A 
 | form, C = G R | .595 | .264 | .197 | .177 | .187 | .293 |
 | h from (5), as given | .570 | .142 | .060 | .022 | .007 | .002 |
 
-**What the table shows, without a word attached.** The exact answer doesn't die by 2 tau0: it stays at .20 to .27 and turns up slightly. The h-only answers do die. With partners as given the form's late rise is about twice the exact stretch at the last age; its miss there, .286 of the peak, is as large as the exact stretch then.
+**What the table shows, without a word attached.** The exact answer doesn't die by 2 tau0: from 1.25 tau0 on it stays at .20 to .27 and turns up slightly. The h-only answers do die. With partners as given the form's late rise is about twice the exact stretch at the last age; its miss there, .286 of the peak, is as large as the exact stretch then.
 
-**Checks.** 22 lines, all met: settling (largest .0488, line .05: narrow), settings of all runs, half step 6.6e-5, no reruns, known answers, S = 0 with the form's own error 1.4e-4, tails, net (.041 at most), all ages count.
+**Checks.** 24 lines, all met: settling (largest .0488, line .05: narrow), settings of all runs, half step 6.6e-5, no reruns, known answers, S = 0 with the form's own error 1.4e-4, tails, net (.041 at most), all ages count.
 
 **May not be said:** a leaning either way; that two undecided settings add up to anything; anything on (1,0,1), on other choices, the cap or walls. The form's wave was taken because it settles there, which favours forms that don't come back.
 
