@@ -224,11 +224,12 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eberhard** | judge: derivation of the next form | neutral | | done |
 | **Gudrun** | designs the test most likely to kill the next form: strong shear, given stirrers, exact draws | neutral | | done |
 | **Osgood** | judge: gate of the strong-shear test | neutral | | done |
-| **Gislind** | lead: builds and runs the strong-shear test (current Opus: the form's program is new and unforgiving) | numerical analysis, random fields | trusts a program after it has met a known answer | at work |
+| **Gislind** | lead: builds and runs the strong-shear test (current Opus: the form's program is new and unforgiving) | numerical analysis, random fields | trusts a program after it has met a known answer | done |
 | **Hildburg** | inventor: which way of putting full answers in is singled out by a made-up system that obeys the equation exactly? (current Opus: hard) | stochastic models, realisability | asks for a system before believing an average | done |
 | **Reinhild** | judge: is there a made-up system behind the next form? | neutral | | done |
 | **Ferdinand** | judge: the switch-off report | neutral | | done |
 | **Hedda** | judge: gate of the second strong-shear setting | neutral | | done |
+| **Mathilda** | judge: audit of the two strong-shear settings | neutral | | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |

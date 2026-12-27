@@ -1,0 +1,24 @@
+right                                        nk                       as it should be
+a .6 miss, net 0                             miss                     as it should be
+the same, net .1                             none                     as it should be
+fed case: wrong by .9 where shear doesn't feed none                     as it should be
+fed case, form right                         nk                       as it should be
+bar above .15                                none                     as it should be
+late ages lost by tails, form right before   nk                       as it should be
+steps that never agree                       none                     as it should be
+a known answer absent                        none                     as it should be
+wrong e                                      none                     as it should be
+S = 0 absent, good form                      none                     as it should be
+S = 0, form not settled there                none                     as it should be
+linear motion passes                         none                     as it should be
+h alone passes                               nk                       as it should be
+miss, S = 0 misses too                       miss at this strength    as it should be
+right, S = 0 misses                          nk                       as it should be
+wrong only after 1.5 tau0                    miss                     as it should be
+wrong by .4                                  none                     as it should be
+form not settled                             none                     as it should be
+one settling number absent                   none                     as it should be
+no net check                                 none                     as it should be
+half step missed                             none                     as it should be
+half step absent                             none                     as it should be
+23 of 23 as they should be
