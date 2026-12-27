@@ -1,0 +1,2 @@
+commit fb5e7b32; cmd: python run_exact.py NET32 1 0 1 6 7.1042 2.2522 32 96 20 8001 M=24; env: OMP_NUM_THREADS=1 
+# NET32 k (1, 0, 1) pairs of waves 40 e 0.030604 S 7.1042 T 2.2522 net 32 steps 96 pairs 20 seed 8001 held 1 fixed size 0 labels 24 full equations for v 0
