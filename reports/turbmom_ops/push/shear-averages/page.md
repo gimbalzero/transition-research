@@ -55,6 +55,7 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Second code for (1) to (8), typed from the page in 3x3 matrices by me, trios dropped, all seven forms, net of 26 waves, S = 1.7, made-up start | `logs/check_second.log` | see log: the gap falls with the square of the step. *I had read `joined.c` before, so it isn't blind* |
 | Partners off against an adaptive integrator (line: 1e-6), and the closures' linear steps; energy made by partners; partners' part against a direct sum over trios; order of the steps | `logs/check_draws.log` | see log |
 | Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | met: at most 7e-13 in all 216 solves, all finite |
+| C8, start II (16000 pairs, closures on all waves), S = 0 and S tau0 = 4 | `logs/early_read_II_0_c8.log`, `logs/early_read_II_4_c8.log` | met: M .019, half width .014; M .021, half width .016 (candidate and 1c alike) |
 | **Exchange sum, short-age closures of start II (for C8)** | `logs/early_closures_II.log`, `logs/check_sum.log` | **MISSED at S tau0 = 4: 2.1e-12 (candidate, 24 ages), line 1e-12.** At S = 0: 9.9e-13. By C8 this stops everything; no draw of start II was made |
 | Half step, start I: other numbers than at full step? | `logs/check_half_I.log` | yes in all 20; change of the mean at most 4e-5 (line .01) |
 | **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. C8, first set: missed by noise (.023 against .02), M .019.** Stands as a miss. Second set: section 4 |
