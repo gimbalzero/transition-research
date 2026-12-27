@@ -1,0 +1,23 @@
+"""The count of page section 2. Counted from timed parts of form 1c (push/fast-sum/report.md section 4), no run."""
+K,Ny,J0=224,64,24           # stored waves, heights, ages of the timed round
+sum_age=105/J0              # core s, one partner sum at one age (102 and 108 s for 24)
+rest0=(130+12.5+60)         # fading, rest of memory, cap at 24 ages
+ren0=(939+1297)/2           # renewal at 24 ages
+nb=Ny                       # one mirror block: 64 unknowns; two blocks
+for J in (24,60):
+    pairs=J*(J+1)/2; s=J/J0
+    mm=K*2*pairs*3*8*nb**3/5e10*4   # 3 complex products n^3 a pair and block, 5e10 op/s on 4 cores -> core s
+    e1=(105+rest0)*s; ren=ren0*s
+    print(f"J={J}: pairs {pairs:.0f}; 1c evaluation {e1/3600:.2f} h, renewal {ren/3600:.2f} h, matrix products {mm/3600:.3f} h")
+    for nm,np_ in (("all pairs",pairs),("8 points in the older age",J*8 if J*8<pairs else pairs)):
+        lo,hi=[(c*np_*sum_age+mm)/3600 for c in (2,3)]
+        r=[(e1+ren)/3600+x for x in (lo,hi)]
+        print(f"   {nm:26s} new sums {lo:.2f} to {hi:.2f} h; a round {r[0]:.2f} to {r[1]:.2f}; 10 rounds {10*r[0]:.0f} to {10*r[1]:.0f}; 22 rounds {22*r[0]:.0f} to {22*r[1]:.0f}; rounds inside 30 h {30/r[1]:.0f} to {30/r[0]:.0f}")
+    gb=lambda n: K*n*2*nb**2*16/1e9
+    print(f"   stored: R {gb(1):.3f} GB; G at all ages {gb(J):.2f} GB; in time, G for pairs {gb(pairs):.1f} GB, R at births {gb(J):.2f}")
+    print(f"   in time: one step {2*pairs*sum_age/3600:.2f} to {3*pairs*sum_age/3600:.2f} core h; 1000 steps {2*pairs*sum_age/3.6:.0f} to {3*pairs*sum_age/3.6:.0f}")
+print("unknowns: R per wave 2 blocks 64x64 Hermitian =",2*nb*nb,"real; all waves",K*2*nb*nb,"; G at 24 / 60 ages",K*2*nb*nb*2*24,K*2*nb*nb*2*60,"real; U",Ny//2)
+print("small net, tests: one sum .17 s at 8x8 waves, 28 modes (handover)")
+f=lambda k,n:.17*(k*k/64)*(n/28)**2
+print(f" T1 8x8, 28, 48 then 96 ages: {3*48*49/2*.17/60:.0f} and {3*96*97/2*.17/60:.0f} min")
+print(f" 3x3, 12 modes, sum {f(3,12):.4f} s; in time 60 steps, J^3/6 = {60**3/6:.0f} triples x 3 sums: {60**3/6*3*f(3,12)/60:.0f} min; 40 steps {40**3/6*3*f(3,12)/60:.1f} min")
