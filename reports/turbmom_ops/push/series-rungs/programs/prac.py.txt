@@ -1,0 +1,45 @@
+import sys,time,json; from chk2 import *
+def vsolve(N,c,K,x1,tag='VG'):
+    nv=N.nv; w1=np.exp(x1[nv:])*N.n
+    for s in (1,1.5,2,3,.5):
+        x=x1.copy(); x[nv:]=np.log(np.maximum(N.n+s*(w1-N.n),.3*N.n)/N.n); r,E=resid(N,c,x,K,tag); f=np.linalg.norm(r)
+        for it in range(40):
+            J=np.array([(resid(N,c,x+1e-6*u,K,tag)[0]-r)/1e-6 for u in np.eye(2*nv)]).T
+            try: d=-np.linalg.solve(J,r)
+            except np.linalg.LinAlgError: break
+            d*=min(1,.5/abs(d).max()); t=1.
+            while t>.02:
+                r2,E2=resid(N,c,x+t*d,K,tag); 
+                if np.linalg.norm(r2)<f: break
+                t/=2
+            else: break
+            x=x+t*d;r=r2;E=E2;f=np.linalg.norm(r)
+            if f<1e-10: return dict(ok=bool((E>0).all()),E=E,s=s)
+    return dict(ok=False,s=0)
+def pade22(a):   # a: coefficients of y^0..y^4 ; value at y=1
+    M=np.array([[a[2],a[1]],[a[3],a[2]]]); b=np.linalg.solve(M,-np.array([a[3],a[4]])); p0=a[0];p1=a[1]+b[0]*a[0];p2=a[2]+b[0]*a[1]+b[1]*a[0]; return (p0+p1+p2)/(1+b.sum())
+def hf(N): wk=N.F<N.F.max(); return lambda E: float((N.n*(E-N.F))[wk].sum())
+def ladder(N,c,forms=('OG','OP','SG','SP'),V=True,**k):
+    h=hf(N); out={}
+    for fm in forms:
+        o=[]
+        for K in (2,4,6,8):
+            t=time.time(); f=follow(N,c,K,fm,**k); 
+            o.append(dict(ok=bool(f['ok'] and h(f['E'])>0),s=f['s'],h=h(f['E']) if f['ok'] else None,E=[float(e) for e in f['E']] if f['ok'] else None,cons=float((N.n*(f['E']-N.F)).sum()/abs(N.n*(f['E']-N.F)).sum()),t=time.time()-t))
+            if K==2 and fm=='OG': x1=f['x'] if f['ok'] else None
+        out[fm]=o
+    if V and x1 is not None:
+        out['VG']=[]
+        for K in (2,4,6,8): f=vsolve(N,c,K,x1); out['VG'].append(dict(ok=bool(f['ok'] and h(f['E'])>0),h=h(f['E']) if f['ok'] else None,s=float(f['s'])))
+    b=bare(N,8,c); a=np.array([h(N.F+b[:,2*i]) for i in range(5)]); a[0]=0; out['bare']=[float(v) for v in np.cumsum(a)[1:]]; out['pade']=float(pade22(a)); return out
+def show(o,ht):
+    for fm in o:
+        if fm=='bare': print('   bare',*['%.3f'%np.log(v/ht) if v>0 else 'neg' for v in o['bare']],end=' ')
+        elif fm=='pade': print('pade','%.3f'%np.log(o['pade']/ht) if o['pade']>0 else 'neg')
+        else: print('  ',fm,*['%.3f'%np.log(f['h']/ht) if f['ok'] else 'none(%.2f)'%f['s'] for f in o[fm]],end=' ')
+if __name__=='__main__':
+    for sd in range(5001,5007):
+        A,n,F,t0,c0=six(sd); N=Net(6,TR,A,n,F); ch=half(N,t0,10); h=hf(N)
+        for x in (.35,.7,1.):
+            c=ch*x; E=full(N,c,14)[0]; E2=full(N,c,12)[0]; print(sd,'c/c_half',x,'h %.4f (12 against 14: %.0e)'%(h(E),abs(h(E2)/h(E)-1))); show(ladder(N,c),h(E)); sys.stdout.flush()
+        if sd==5001: o=ladder(N,ch,V=False,h0=.05,hmin=1e-4); print('small steps:'); show(o,h(E))

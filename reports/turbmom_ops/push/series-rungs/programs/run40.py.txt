@@ -1,0 +1,11 @@
+import csv,os; from prac import *
+done={}
+if os.path.exists('forty.jsonl'):
+    for l in open('forty.jsonl'): r=json.loads(l); done[r['net']]=1
+for row in csv.DictReader(open('table.csv')):
+    sd=int(row['net']); 
+    if sd in done: continue
+    A,n,F,t0,c0=six(sd); c=float(row['c']); t=time.time(); o={}
+    for k,X in (('p',A),('m',flip(A,t0))): o[k]=ladder(Net(6,TR,X,n,F),c)
+    json.dump(dict(net=sd,c=c,t0=t0,hp=float(row['run_hp']),hm=float(row['run_hm']),D=float(row['run_D']),se=float(row['run_se']),out=o,time=time.time()-t),open('tmp.json','w'))
+    open('forty.jsonl','a').write(open('tmp.json').read()+'\n'); print(sd,'%.0fs'%(time.time()-t)); show(o['p'],float(row['run_hp'])); show(o['m'],float(row['run_hm'])); sys.stdout.flush()

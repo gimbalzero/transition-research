@@ -243,7 +243,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kreszentia** | runs the candidate and its relatives against exact averages in shear (own session, current Opus: the definitions are subtle and one slip voids the run) | numerical experiments | checks what must come out before looking at what might | at work |
 | **Notburga** | a look from outside: which foundation next | mathematical physics of many interacting parts | asks what would make the problem small | done |
 | **Ludmilla** | judge: what the exact laws demand of pair averages (A to C) | neutral | | done |
-| **Edeltraud** | examiner: does the whole series close in, on six-swirl nets | neutral | | at work |
+| **Edeltraud** | examiner: does the whole series close in, on six-swirl nets | neutral | | done |
+| **Rosalinde** | judge: do the rungs close in on small nets | neutral | | at work |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |

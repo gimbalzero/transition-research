@@ -1,0 +1,12 @@
+# after the 40: (1) trio against own random run, (2) Osmund's h against own high-degree solve, (3) one more rungs on trios at weaker pushing, (4) practice nets against strength
+import series; from prac import *
+series.NM.update({10:9,12:10,14:11,16:13}); PR=lambda *a:print(*a,flush=True)
+def mc(N,c,T,M=4000,dt=.01,seed=3):
+    r=np.random.default_rng(seed); x=r.normal(size=(3,M))*np.sqrt(N.F)[:,None]; a=np.exp(-N.n*dt)[:,None]; b=np.sqrt(N.F[:,None]*(1-a*a)); A=c*N.A[0]
+    f=lambda x: np.array([A[0]*x[1]*x[2],A[1]*x[2]*x[0],A[2]*x[0]*x[1]]); S=[];acc=0;ns=int(T/dt)
+    for i in range(ns):
+        k1=f(x);k2=f(x+dt/2*k1);k3=f(x+dt/2*k2);k4=f(x+dt*k3); x=x+dt/6*(k1+2*k2+2*k3+k4)
+        if i>ns//5: acc=acc+(x*x).mean(1)
+        x=a*x+b*r.normal(size=x.shape)
+        if i>ns//5: acc=acc+(x*x).mean(1); S.append((x*x).mean(1))
+    S=np.array(S); B=S[:len(S)//20*20].reshape(20,-1,3).mean(1); return acc/2/len(S),B.std(0,ddof=1)/20**.5
