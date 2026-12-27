@@ -1,0 +1,21 @@
+"""per swirl: ring part of dlnE_a/share, by length rank (thirds); and other point spacings"""
+from ring4 import *; import ring4
+def swirl(N,r,dirs,dmin):
+    ring4.points.__defaults__=(dmin,); P0=ring4.points
+    P=P0(r,N); K_=None
+    I=np.array(list(itertools.combinations(range(N),4))); ed=np.array(list(itertools.combinations(range(N),2))); ix=np.zeros((N,N),int); ix[ed[:,0],ed[:,1]]=np.arange(len(ed)); K=P[ed[:,1]]-P[ed[:,0]]; k=np.linalg.norm(K,axis=1); z=r.normal(size=K.shape); z-=(z*K).sum(1,keepdims=True)*K/(k**2)[:,None]; e1=z/np.linalg.norm(z,axis=1,keepdims=True); e=np.stack([e1,np.cross(K,e1)/k[:,None]]); n=k**(2/3); F=np.full(len(k),.1); F[np.argsort(k)[:len(k)//3]]=1.
+    TI=np.array(list(itertools.combinations(range(N),3))); te=[ix[TI[:,0],TI[:,1]],ix[TI[:,1],TI[:,2]],ix[TI[:,0],TI[:,2]]]; g2=np.zeros(len(k)); ex=np.zeros(len(k))
+    for s in itertools.product(range(dirs),repeat=3):
+        A=coup([K[x] for x in te],[e[s[i]][te[i]] for i in range(3)]); T=sum(A[i]*F[te[(i+1)%3]]*F[te[(i+2)%3]] for i in range(3))/sum(n[x] for x in te)
+        for i in range(3): b,g=(i+1)%3,(i+2)%3; np.add.at(g2,te[i],A[i]*T); np.add.at(ex,te[i],-A[i]*(A[b]*F[te[g]]+A[g]*F[te[b]])/(n[te[b]]+n[te[g]]))
+    q=[ix[I[:,a],I[:,b]] for a,b in ED]; g4=np.zeros(len(k))
+    for s in itertools.product(range(dirs),repeat=6):
+        Al=[coup([K[q[x]] for x in f],[e[s[x]][q[x]] for x in f]) for f in FE]; T1,T3=ringT(Al,[n[x] for x in q],[F[x] for x in q])
+        for t in range(4):
+            for i in range(3): np.add.at(g4,q[FE[t][i]],Al[t][i]*T3[t])
+    sh=(ex/n/dirs).mean(); w=F<1; o=np.argsort(k); th=np.array_split(o,6)
+    return [-(g4[w].sum()/g2[w].sum())/sh]+[-(g4[x].sum()/np.abs(g2[x]).sum())/sh for x in th]+[k.max()/k.min()]
+if __name__=='__main__':
+    r=np.random.default_rng(7)
+    for N,m,D,dm in ((16,200,1,.5),(24,100,1,.5),(12,300,1,.25),(24,100,1,.25),(40,20,1,.25),(24,100,1,.1),(40,20,1,.1),(24,15,2,.5),(24,15,2,.1)):
+        X=np.array([swirl(N,r,D,dm) for _ in range(m)]); print('N %d dirs %d dmin %.2f size ratio %.0f | h: %+.4f(%.4f) | sixths by k:'%(N,D,dm,X[:,-1].mean(),X[:,0].mean(),X[:,0].std()/m**.5),*['%+.3f(%.3f)'%(a,b) for a,b in zip(X[:,1:7].mean(0),X[:,1:7].std(0)/m**.5)],flush=True)

@@ -1,4 +1,13 @@
 EXAMINER REPORT  mode=EXAMINE  commit=b7c4d40ab1a0ae57e9f7c9173210263ccfdbe0e4
+**AUDITED (Wendelin, `judge/push_three_swirl_answer_test_audit.md`): UPHELD WITH LIMITS.** A stands. In B the reading "rings cancel" was too strong. These corrections replace the text below (5 to 7 are in the lab book):
+1. Report, verdict B: "rings CANCEL on these nets. The error of pairs falls like one over the number of partners that count, no slower than with signs drawn at random." -> "CANCEL by the line: up to 24 points the pairs' error falls about like one over the number of partners that count. The line can't see a small ring part of opposite sign. One is there: -0.0024 ± 0.0010 at share 0.5, -0.0057 ± 0.0008 at 0.65, not falling between 16 and 24 points (judge)."
+2. Report, B: "**What is left at large size isn't rings.** It is there with random signs too" -> "**What is left at large size is mostly not rings at share 0.5; at 0.65 rings take off about a quarter.** Most of it is there with random signs too".
+3. Report, form in B: add "On the one net tried, the same-trio triangle alone already does most of this, so it isn't evidence about rings."
+4. Report, header: after "No line was changed." add "Lines and results were committed together; the order rests on my own time list."
+5. Book, (B): "Rings cancel." -> "Rings nearly cancel in the total hand-down."
+6. Book, Taught 1: "geometry gives rings no common sign that survives the sum: with many partners the pair closure with *whole memories* gets better by itself, by about 0.2/N_eff here. What is left there comes with random signs too (my reading: repeats of the same trio)." -> "geometry leaves rings a small common part in the total hand-down: about 0.5% of it at shares 0.65 to 0.8, not falling between 16 and 24 points; with both directions perhaps twice that. The larger part of the pairs' error, about 0.2/N_eff, comes with random signs too and falls with partners (reading: repeats of the same trio)."
+7. Book, Taught 2: "So on these nets rings are no reason to give up pairs in a flow with many like-sized partners." -> "So on these nets, up to share 0.8, rings cost pairs about half a percent in the total hand-down, and a few percent for the shortest waves. That alone is no reason to give up pairs; a flow is not tested."
+
 # The three-swirl answer (full vertex), tested (Waltraud)
 Lines: `lines.md`, sha256 8d35a39f..., 12:43 UTC, before any test net was solved; two addenda, hashes in `lines.sha.txt`. No line was changed.
 

@@ -1,0 +1,14 @@
+"""my own random run: numpy, 2048 walkers, midpoint rule for the trios, exact linear+noise step, own couplings from ring4.coup"""
+import sys,json,gzip,itertools,time; sys.path.insert(0,'b'); import numpy as np
+from own import waves; from ring4 import coup
+B={(d['N'],d['seed'],d['s']):d for d in map(json.loads,gzip.open('b/outB.jsonl.gz','rt'))}
+for N,sd,steps in ((4,1,60000),(6,5,60000)):
+    d=B[N,sd,.5]; TR,A0,n,F,K,e=waves(sd,N); A=np.array([coup([K[x] for x in t],[e[x] for x in t]) for t in TR]); print('couplings differ by at most',abs(A-A0).max())
+    r=np.random.default_rng(99+N); m=len(n); W=2048; x=r.normal(size=(m,W))*np.sqrt(F)[:,None]; dt=.025; g=np.exp(-n*dt/2)[:,None]; s=np.sqrt(F[:,None]*(1-g*g)); c=d['c']; T=np.array(TR); ia=T.ravel(); ib=T[:,[1,2,0]].ravel(); ic=T[:,[2,0,1]].ravel(); M=np.zeros((m,len(ia))); M[ia,range(len(ia))]=c*A.ravel()
+    f=lambda x:M@(x[ib]*x[ic]); w=F<1; E=[];R=[];t0=time.time(); a=b=0; bl=steps//100
+    for j in range(steps+1500):
+        x=g*x+s*r.normal(size=x.shape); y=x+dt/2*f(x); x=x+dt*f(y); x=g*x+s*r.normal(size=x.shape)
+        if j>=1500 and j%4==0: a=a+(x*x).mean(1); b=b+(x*f(x)).mean(1)
+        if j>=1500 and (j-1499)%bl==0: k=bl/4; E.append(a/k);R.append(b/k);a=b=0
+    E=np.array(E);R=np.array(R); q=n*(E-F); H=q[:,w].sum(1); Z=np.c_[q.sum(1),H-R[:,w].sum(1)]; Zc=Z-Z.mean(0); co=np.linalg.lstsq(Zc,H-H.mean(),rcond=None)[0]; hb=H-Z@co
+    print(N,sd,'mine %.5f +- %.5f  stored %.5f +- %.5f  ln ratio %+.4f'%(hb.mean(),hb.std(ddof=1)/len(hb)**.5,d['runs'][0]['h'],d['runs'][0]['se'],np.log(hb.mean()/d['runs'][0]['h'])),'pair err there',d['runs'][0]['e'],'%.0fs'%(time.time()-t0),flush=True)

@@ -99,4 +99,4 @@ Second: nothing protects possible averages. Third: only three nets, one ring eac
 
 **Files:** `ring.py`, `ring.c` (solver), `follow.py`, `t1.py` to `t10.py` with logs, `cost.py`. `net.py`, `lib2.py`, `mc2.c` are Osmund's, unchanged. No closed file opened; repository untouched; nothing refused.
 
-**Status (coordinator, 27 December 2026):** a hint, stored word for word. Waltraud (examiner) sets the lines and tests it on the 40 nets.
+**Status (coordinator, 27 December 2026):** tested by Waltraud and audited by Wendelin (`test/report.md`).

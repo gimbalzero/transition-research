@@ -1,0 +1,65 @@
+"""own: ring part of the hand-down at the first order where it enters (c^4 in h), all rings of a net, from the moment equations.
+T1_t = c B_t/(sum n); 4-cycle moments Q(p,q,r,s) at c^2 ; T3_t = c sum_a A_a^{t'} Q / sum n.  Also same for two directions per wave."""
+import numpy as np, itertools, sys
+ED=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; EI={e:i for i,e in enumerate(ED)}; FA=[(0,1,2),(0,1,3),(0,2,3),(1,2,3)]
+FE=[(EI[f[0],f[1]],EI[f[1],f[2]],EI[f[0],f[2]]) for f in FA]   # k3=k1+k2
+def coup(k,e):   # own derivation: u = sum -2 a e sin(k.x); a_l' = coefficient of mode l in P[-(u.grad)u]
+    # u=i a e at +k, -i a e at -k. du(k3) = -i sum k3.u(p) u(q); etc
+    k1,k2,k3=k; e1,e2,e3=e; d=lambda x,y:(x*y).sum(-1)
+    # k3=k1+k2: i a3' e3 = -i[(k3.u1)u2+(k3.u2)u1], u=i a e -> a3' = -(i)(i)[..] = +[...]
+    A3=d(k3,e1)*d(e2,e3)+d(k3,e2)*d(e1,e3)
+    # k1=k3-k2: u(-k2)=-i a2 e2 -> i a1' = -i (i)(-i)[..] -> a1' = -[...]
+    A1=-(d(k1,e3)*d(e2,e1)+d(k1,e2)*d(e3,e1)); A2=-(d(k2,e3)*d(e1,e2)+d(k2,e1)*d(e3,e2))
+    return A1,A2,A3
+def ringT(A,n,E):
+    """A[f][leg] arrays, n,E [6] arrays -> ring part of T3_t for 4 faces, c=1 ; E=F at this order"""
+    T1=[sum(A[t][i]*E[FE[t][(i+1)%3]]*E[FE[t][(i+2)%3]] for i in range(3))/sum(n[a] for a in FE[t]) for t in range(4)]
+    fac={frozenset(FE[t]):t for t in range(4)}
+    of={(a,b):t for t in range(4) for a in FE[t] for b in FE[t] if a!=b}
+    opp={0:5,5:0,1:4,4:1,2:3,3:2}
+    Qc={}
+    for d1 in (0,1,2):       # cycle = all edges but d1 and its opposite
+        cyc=[x for x in range(6) if x not in (d1,opp[d1])]; qq={d1:0,opp[d1]:0}
+        for p in cyc:
+            for g in (d1,opp[d1]):         # face p,g,x with x in cycle: <x g . rest> , rest contains x -> E_x <g, two others>
+                t=of[p,g]; x=[z for z in FE[t] if z not in (p,g)][0]; r=[z for z in cyc if z not in (p,x)]
+                t2=fac[frozenset([g]+r)]; qq[g]=qq[g]+A[t][FE[t].index(p)]*E[x]*T1[t2]
+        den=sum(n[a] for a in cyc); Qc[d1]=qq[opp[d1]]/den; Qc[opp[d1]]=qq[d1]/den   # keep only the two faces that share the opposite edge
+    out=[]
+    for t in range(4):
+        s=0
+        for a in FE[t]:
+            t2=[u for u in range(4) if u!=t and a in FE[u]][0]; s=s+A[t2][FE[t2].index(a)]*Qc[a]
+        out.append(s/sum(n[a] for a in FE[t]))
+    return T1,out
+def points(r,N,dmin=.5):
+    P=[]
+    while len(P)<N:
+        P=[]
+        for _ in range(40000):
+            q=r.uniform(-1,1,3)
+            if q@q<=1 and all(((q-p)**2).sum()>=dmin**2 for p in P): P.append(q)
+            if len(P)==N: break
+    return np.array(P)
+def net(N,r,dirs=1,frac=True):
+    P=points(r,N); I=np.array(list(itertools.combinations(range(N),4))); ix=np.zeros((N,N),int); ed=np.array(list(itertools.combinations(range(N),2))); ix[ed[:,0],ed[:,1]]=np.arange(len(ed)); K=P[ed[:,1]]-P[ed[:,0]]; k=np.linalg.norm(K,axis=1)
+    z=r.normal(size=K.shape); z-=(z*K).sum(1,keepdims=True)*K/(k**2)[:,None]; e1=z/np.linalg.norm(z,axis=1,keepdims=True); e2=np.cross(K,e1)/k[:,None]; e=np.stack([e1,e2])
+    n=k**(2/3); F=np.full(len(k),.1); F[np.argsort(k)[:len(k)//3]]=1.; w=F<1
+    # trios: c^2 hand-down and share
+    TI=np.array(list(itertools.combinations(range(N),3))); te=[ix[TI[:,0],TI[:,1]],ix[TI[:,1],TI[:,2]],ix[TI[:,0],TI[:,2]]]
+    h2=0; ex=np.zeros((dirs,len(k)))
+    for s in itertools.product(range(dirs),repeat=3):
+        A=coup([K[x] for x in te],[e[s[i]][te[i]] for i in range(3)]); T=sum(A[i]*F[te[(i+1)%3]]*F[te[(i+2)%3]] for i in range(3))/sum(n[x] for x in te)
+        h2+=sum((A[i]*T*w[te[i]]).sum() for i in range(3))
+        for i in range(3): b,g=(i+1)%3,(i+2)%3; np.add.at(ex[s[i]],te[i],-A[i]*(A[b]*F[te[g]]+A[g]*F[te[b]])/(n[te[b]]+n[te[g]]))
+    share=(ex/n).mean()
+    q=[ix[I[:,a],I[:,b]] for a,b in ED]; h4=0; ab=0; sgn=[0,0]
+    for s in itertools.product(range(dirs),repeat=6):
+        Al=[coup([K[q[x]] for x in f],[e[s[x]][q[x]] for x in f]) for f in FE]; T1,T3=ringT(Al,[n[x] for x in q],[F[x] for x in q])
+        g=sum(Al[t][i]*T3[t]*w[q[FE[t][i]]] for t in range(4) for i in range(3)); h4+=g.sum(); ab+=np.abs(g).sum()
+    return h4/h2,share,ab/h2       # per c^2: relative ring part of h; share
+if __name__=='__main__':
+    r=np.random.default_rng(12345); D=int(sys.argv[1])
+    for a in sys.argv[2:]:
+        N,m=map(int,a.split(':')); X=np.array([net(N,r,D) for _ in range(m)]); y=-X[:,0]/X[:,1]; z=X[:,2]/X[:,1]
+        print('dirs %d N %2d nets %3d  ring part of pair error / share: %+.4f +- %.4f  scatter %.4f  | sum of sizes/share %.3f'%(D,N,m,y.mean(),y.std(ddof=1)/m**.5,y.std(ddof=1),z.mean()),flush=True)

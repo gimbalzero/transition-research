@@ -1,0 +1,4 @@
+couplings differ by at most 5.551115123125783e-17
+4 1 mine 0.31199 +- 0.00020  stored 0.31287 +- 0.00031  ln ratio -0.0028 pair err there 0.06794093465095262 45s
+couplings differ by at most 2.220446049250313e-16
+6 5 mine 0.29033 +- 0.00021  stored 0.29073 +- 0.00041  ln ratio -0.0014 pair err there 0.0009012793637049873 168s

@@ -1600,3 +1600,20 @@ The form at least halves the pairs' error on 12 of 13 such nets.
 3. The full vertex is a good yardstick at few partners. 4. Narrow frequency ranges can mislead badly where h is tiny (range 10 off by 1.2 in ln h on net 30).
 
 **Unsure.** Share near 1; swirls of very unlike size; both directions across a wave (coherent rings count about twice, my estimate); preferred ring shapes in a real flow; the size of the dropped crossed graphs; possible averages in time.
+
+## 12-27, audit of the ring test (Wendelin, entered by Ada)
+**Question.** Does the entry above show that rings cancel?
+**Reasoning.** With N partners of share s/N each, the pair closure's error at fourth order is
+
+    e = b s/N (same trio)  +  s K (mean ring product, N rings of s/N each)  +  a random rest
+
+K needn't fall with N. The size of the error can't show it; the *signed* mean of (geometric minus scrambled signs) can.
+**Outcome.** `AUDITED`, upheld with limits (`judge/push_three_swirl_answer_test_audit.md`). The test on the 40 nets stands. On wave nets a ring part stays: in ln h, -0.0024 ± 0.0010 at share 0.5, -0.0057 ± 0.0008 at 0.65, about -0.006 at 0.8, not falling between 16 and 24 points (the judge's new nets are screen-grade).
+**Corrects the entry above.**
+- "Rings cancel" becomes: rings nearly cancel in the total hand-down.
+- Taught 1 becomes: geometry leaves rings a small common part in the total hand-down: about 0.5% of it at shares 0.65 to 0.8, not falling between 16 and 24 points; with both directions perhaps twice that. The larger part of the pairs' error, about 0.2/N_eff, comes with random signs too and falls with partners (reading: repeats of the same trio).
+- Taught 2 becomes: so on these nets, up to share 0.8, rings cost pairs about half a percent in the total hand-down, and a few percent for the shortest waves. That alone is no reason to give up pairs; a flow is not tested.
+- The gain of the three-swirl answer on wave nets is no evidence about rings: the same trio alone gives most of it on the one net tried.
+
+**Taught.** Two errors of opposite sign make the size of an error look better than it is. Fix the statistic from the theory of the error, not from its size.
+**Next.** The part that stays, for endless partners and strong coupling, computed directly (Ludgera).

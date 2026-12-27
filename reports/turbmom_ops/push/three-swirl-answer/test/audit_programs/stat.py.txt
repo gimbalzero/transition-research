@@ -1,0 +1,22 @@
+import json,gzip,numpy as np
+D=[json.loads(l) for l in gzip.open('b/outB.jsonl.gz','rt')]
+print(len(D),'order',[(d['N'],d['seed'],d['s']) for d in D][:14])
+g=np.random.default_rng(1)
+for s in (.5,.65):
+    print('share',s); X=[]
+    for N in sorted({d['N'] for d in D if d['s']==s}):
+        a=np.array([[d['Neff']]+[x['e'] for x in d['runs']] for d in D if d['s']==s and d['N']==N]); d_=a[:,1]-a[:,2:].mean(1); m=len(a)
+        # variance within scrambles -> noise of d expected if geometry were one more random draw
+        vs=a[:,2:].var(1,ddof=1).mean(); 
+        rank=[(a[i,1]<a[i,2:]).sum() for i in range(m)]
+        X.append((a[:,0].mean(),N-2,m,d_.mean(),d_.std(ddof=1)/m**.5,(vs*4/3/m)**.5,a[:,1].mean(),a[:,1].std(ddof=1)/m**.5,a[:,2:].mean()))
+        print(N,m,'d %+.4f +- %.4f (net scatter) %.4f (if a random draw); below n of 3 scr: %d of %d | mean geo %.4f scr %.4f'%(*X[-1][3:6],sum(rank),3*m,X[-1][6],X[-1][8]))
+    X=np.array(X)
+    for lo in (0,1,2,3):
+        Y=X[lo:]
+        if len(Y)<2: continue
+        for nm,e in (('scatter',Y[:,4]),('random-draw',Y[:,5])):
+            w=1/e**2; mu=(w*Y[:,3]).sum()/w.sum(); print(' from N>=%d pooled d constant %+.4f +- %.4f  chi2 %.1f/%d [%s]'%(Y[0,1]+2,mu,w.sum()**-.5,(w*(Y[:,3]-mu)**2).sum(),len(Y)-1,nm))
+    # geo mean e = a + b/Neff, d=a+b/Neff
+    for nm,y,e in (('mean geo',X[:,6],np.maximum(X[:,7],.001)),('d',X[:,3],X[:,5])):
+        A=np.c_[np.ones(len(X)),1/X[:,0]]/e[:,None]; cov=np.linalg.inv(A.T@A); b=cov@A.T@(y/e); print(' fit',nm,'= %.4f(%.4f) + %.3f(%.3f)/Neff'%(b[0],cov[0,0]**.5,b[1],cov[1,1]**.5))

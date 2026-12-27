@@ -248,7 +248,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Friederun** | prior art: the next form, the series, what exact laws demand | turbulence theory and statistical physics, published | reads before claiming | done |
 | **Sieghild** | the next order with the three-swirl answer solved for, on small nets | many-body theory | writes the cost beside the equation | done |
 | **Waltraud** | examiner: the three-swirl answer on the 40 nets | neutral | | done |
-| **Wendelin** | judge: audit of the ring test on nets | neutral | | at work |
+| **Wendelin** | judge: audit of the ring test on nets | neutral | | done |
 | **Ludgera** | examiner: what is left of rings when partners are very many and coupling is strong | neutral | | at work |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |

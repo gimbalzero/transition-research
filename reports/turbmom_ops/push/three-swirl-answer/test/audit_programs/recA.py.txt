@@ -1,0 +1,15 @@
+import json,gzip,csv,numpy as np
+T={int(r['net']):r for r in csv.DictReader(open('src/table.csv'))}; O={}
+for i in (0,1):
+    for l in gzip.open('a/outA_%d.jsonl.gz'%i,'rt'): d=json.loads(l); assert (d['net'],d['tw']) not in O; O[d['net'],d['tw']]=d
+print(len(O),{k:0 for k in list(O.values())[0]}.keys())
+R={d['net']:d for d in map(json.loads,gzip.open('src/forty_arc.jsonl.gz','rt'))}
+print('c equal',all(O[k]['c']==R[k[0]]['c'] for k in O))
+ef={};ep={}
+for (s,t),d in O.items(): h=float(T[s]['run_h'+t]); ef[s,t]=np.log(d['r40']['h']/h); ep[s,t]=np.log(d['pair']['h']/h)
+W=lambda e:np.array([max(abs(e[s,'p']),abs(e[s,'m'])) for s in range(1,41)]); wf,wp=W(ef),W(ep)
+print('medians',np.median(wf),np.median(wp),'nearer',(wf<wp).sum(),'ratio',np.median(wf/wp),'max',wf.max(),wp.max())
+k=[x for x in O if abs(ef[x])>=abs(ep[x])]; print('single twins where pairs nearer:',[(x,round(ep[x],4),round(ef[x],4)) for x in k],'median single',np.median(np.abs(list(ef.values()))),np.median(np.abs(list(ep.values()))))
+D=np.array([float(T[s]['run_D']) for s in range(1,41)]); DF=np.array([np.log(O[s,'p']['r40']['h']/O[s,'m']['r40']['h']) for s in range(1,41)]); b=abs(D)>.03; print('sign',(D*DF>0)[b].sum(),b.sum(),(D*DF>0)[~b].sum()); 
+print('all E: full nearer in rms lnE? n/a; moves20-40 >1%:',[(k,round(np.log(d['r40']['h']/d['r20']['h']),4)) for k,d in O.items() if abs(np.log(d['r40']['h']/d['r20']['h']))>.01],'10-40>1%',sum(abs(np.log(max(d['r40']['h'],1e-9)/max(d['r10']['h'],1e-9)))>.01 for d in O.values()))
+print('err max',max(d['r40']['err'] for d in O.values()),'balance/h max',sorted([(d['r40']['bal']/d['r40']['h'],k) for k,d in O.items()])[-3:]); print('big ring slope DF/D',(DF*D)[b].sum()/(D*D)[b].sum(), 'bias of full',np.mean(list(ef.values())))
