@@ -1,0 +1,8 @@
+no shear: 1c's single answers = Dashiell's program for Kaneda's memory                   6.6e-06  limit 3e-03  pass
+no shear: trio answer L = Dashiell's program, start included                             1.2e-05  limit 5e-03  pass
+no shear: trio answer M = Dashiell's program, start included                             1.4e-05  limit 5e-03  pass
+no shear: trio answer E = Dashiell's program, start included                             1.5e-05  limit 5e-03  pass
+1c: first order in S, age step halved, relative to its largest                           3.9e-03  limit 2e-02  pass
+size: first order in S, age step halved, relative to its largest                         1.3e-03  limit 2e-02  pass
+linear motion: wall-normal part follows v k^2 = constant                                 4.2e-06  limit 1e-04  pass
+ALL PASS

@@ -193,7 +193,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eustace** | log layer: helper of Honorine | | | done |
 | **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | done |
 | **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | done |
-| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
+| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | done |
 | **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
 | **Severine** | judge: does the cap keep a memory alive | neutral | | done |
 | **Rosmarin** | runner: form 1c in real time with full memory, RT6 | long runs | strict about what was checked | at work |
@@ -214,6 +214,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
+| **Ghislaine** | judge: memory under shear, measured (called by Clothilde) | neutral | | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |

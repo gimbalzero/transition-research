@@ -1,0 +1,37 @@
+trio L energy    S t 0.00: box +1.0618 +- 0.0309, exact linear +1.0000, +2.0 sd
+trio L energy    S t 0.16: box +0.4238 +- 0.0132, exact linear +0.3953, +2.2 sd
+trio L energy    S t 0.32: box +0.1763 +- 0.0059, exact linear +0.1629, +2.3 sd
+trio L direction S t 0.16: box +0.0216 +- 0.0020, exact linear +0.0205, +0.6 sd
+trio L direction S t 0.32: box +0.0216 +- 0.0019, exact linear +0.0202, +0.7 sd
+trio L tensor    S t 0.16: box -0.0058 +- 0.0033, exact linear -0.0031, -0.8 sd
+trio L tensor    S t 0.32: box -0.0091 +- 0.0030, exact linear -0.0059, -1.1 sd
+trio M energy    S t 0.00: box +0.9969 +- 0.0170, exact linear +1.0000, -0.2 sd
+trio M energy    S t 0.16: box +0.3677 +- 0.0067, exact linear +0.3681, -0.1 sd
+trio M energy    S t 0.32: box +0.1410 +- 0.0027, exact linear +0.1413, -0.1 sd
+trio M direction S t 0.16: box +0.0180 +- 0.0005, exact linear +0.0180, +0.0 sd
+trio M direction S t 0.32: box +0.0170 +- 0.0004, exact linear +0.0168, +0.4 sd
+trio M tensor    S t 0.16: box -0.0012 +- 0.0005, exact linear -0.0009, -0.7 sd
+trio M tensor    S t 0.32: box -0.0038 +- 0.0004, exact linear -0.0034, -0.9 sd
+trio E energy    S t 0.00: box +1.0039 +- 0.0141, exact linear +1.0000, +0.3 sd
+trio E energy    S t 0.16: box +0.2852 +- 0.0044, exact linear +0.2830, +0.5 sd
+trio E energy    S t 0.32: box +0.0852 +- 0.0015, exact linear +0.0843, +0.6 sd
+trio E direction S t 0.16: box +0.0137 +- 0.0003, exact linear +0.0134, +0.9 sd
+trio E direction S t 0.32: box +0.0103 +- 0.0002, exact linear +0.0100, +1.1 sd
+trio E tensor    S t 0.16: box -0.0008 +- 0.0004, exact linear -0.0006, -0.6 sd
+trio E tensor    S t 0.32: box -0.0025 +- 0.0002, exact linear -0.0023, -0.8 sd
+trio S energy    S t 0.00: box +1.0039 +- 0.0114, exact linear +1.0000, +0.3 sd
+trio S energy    S t 0.16: box +0.0140 +- 0.0002, exact linear +0.0140, +0.2 sd
+trio S energy    S t 0.32: box +0.0003 +- 0.0000, exact linear +0.0003, +0.1 sd
+trio S direction S t 0.16: box +0.0021 +- 0.0000, exact linear +0.0020, +0.1 sd
+trio S direction S t 0.32: box +0.0001 +- 0.0000, exact linear +0.0001, -0.4 sd
+trio S tensor    S t 0.16: box -0.0005 +- 0.0001, exact linear -0.0004, -0.7 sd
+trio S tensor    S t 0.32: box -0.0000 +- 0.0000, exact linear -0.0000, -0.1 sd
+single 5.0 to 8.0 energy   : box +0.6175 +- 0.0032, exact linear +0.6172, +0.1 sd
+single 5.0 to 8.0 direction: box +0.0241 +- 0.0002, exact linear +0.0242, -0.6 sd
+single 5.0 to 8.0 tensor   : box -0.0317 +- 0.0005, exact linear -0.0323, +1.5 sd
+single 5.0 to 8.0 turning  : box -0.0005 +- 0.0005, exact linear -0.0007, +0.6 sd
+single 8.0 to 12.7 energy   : box +0.3020 +- 0.0012, exact linear +0.3023, -0.2 sd
+single 8.0 to 12.7 direction: box +0.0202 +- 0.0001, exact linear +0.0203, -1.1 sd
+single 8.0 to 12.7 tensor   : box -0.0197 +- 0.0002, exact linear -0.0201, +2.7 sd
+single 8.0 to 12.7 turning  : box -0.0003 +- 0.0001, exact linear -0.0003, +0.1 sd
+0 of 36 beyond 3 sd (limit 1): pass
