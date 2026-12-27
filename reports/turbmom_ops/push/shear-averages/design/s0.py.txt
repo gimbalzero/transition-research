@@ -1,0 +1,11 @@
+# S = 0 ONLY: tau0 of the two planned starts and cost of the closures; no exact draws. d = net density, waves n/d
+import sys,time,numpy as np; from joined import *
+class DBox(Box):
+    def __init__(s,W,d): s.d=d; super().__init__(W); 
+d,W,J,T,which=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),sys.argv[5]
+b=Box(W); k=b.kn/d; k2=(k*k).sum(1); f=np.where(k2<=4.001,k2*np.exp(-k2),0); D=np.diag([1,1,1.]) if which=='A' else np.diag([.5,1.5,1.])
+P=np.eye(3)-np.einsum('ni,nj->nij',k,k)/k2[:,None,None]; R0=f[:,None,None]*(P@D@P); R0*=3/(2*(b.mult*np.trace(R0,axis1=1,axis2=2)).sum())
+# labels are integers n = d k: in label units nu -> nu/d^2 and speeds -> 1/d (k.u unchanged when u is scaled by 1/d)
+t0=time.time(); b.run(R0/d**2,shear(0),.08/d**2,T,J,cap=1); el=time.time()-t0
+w=b.mult*np.trace(R0,axis1=1,axis2=2); g=(w[:,None]*np.linalg.svd(b.G0,compute_uv=False)[...,0]).sum(0)/w.sum(); i=np.argmax(g<=np.exp(-1)); t=b.t[i-1]+(g[i-1]-np.exp(-1))/(g[i-1]-g[i])*(b.t[i]-b.t[i-1]) if g.min()<=np.exp(-1) else np.nan
+print('start',which,'d',d,'W',W,'waves',int(2*b.mult.sum()),'ages',J,'%.0f s; tau0 %.3f'%(el,t),'(end %.2f)'%T,flush=True)

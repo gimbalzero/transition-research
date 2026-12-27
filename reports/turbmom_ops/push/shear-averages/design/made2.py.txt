@@ -1,0 +1,12 @@
+# made-up, NOT a test case: flat start (26 equal waves), nu .1; closures only, no exact draws. kind strain|shear, rate. Distances between closures over the partners' effect.
+import sys,time,numpy as np; from joined import *
+kind,a,W,J,T=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]); b=Box(W); A=np.diag([a,-a,0.]) if kind=='strain' else shear(a)
+R0=np.array([(np.eye(3)-np.outer(k,k)/(k@k))*(k@k<=3.01) for k in b.kn])*3/52
+def go(f=1.,**o): t=time.time(); b.run(R0*f,A,.1,T,J,**o); return b.R3()/f,time.time()-t,b.low.min()
+O={n:go(**o) for n,o in dict(lin=dict(f=1e-12,sc=0),cand_cap=dict(cap=1),cand=dict(),onec_cap=dict(cap=1,sc=0,fade=2),h_cap=dict(cap=1,sc=0),kaneda_cap=dict(cap=1,sc=0,round_=1)).items()}
+c,l=O['cand_cap'][0],O['lin'][0]; on=(b.kn**2).sum(1)<=3.01; mu=b.mult[:,None,None]
+tr=lambda X:np.trace(X,axis1=1,axis2=2)
+def D(R,i,s,per=0):                              # s: which waves; per: each wave weighted by its own size (weak waves count alike)
+    x,y=(R-c)[s,i],(c-l)[s,i]; w=mu[s]/(tr(c[s,i])[:,None,None]**2+1e-30) if per else mu[s]; return np.sqrt((w*x*x).sum()/(w*y*y).sum())
+al=np.ones(len(on),bool); print(kind,a,'W',W,'ages',J,'nu .1; cand_cap: energy left over linear %.2f'%((b.mult*tr(c[:,-1])).sum()/(b.mult*tr(l[:,-1])).sum()))
+for n,(R,t,lo) in O.items(): print(' %-10s %5.1f s low %.4f'%(n,t,lo),*('| t %.2f all %.3f start waves %.3f empty waves %.3f each alike %.3f'%(b.t[i],D(R,i,al),D(R,i,on),D(R,i,~on),D(R,i,al,1)) for i in (J//2,J)))

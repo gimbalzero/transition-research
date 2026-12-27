@@ -1,0 +1,4 @@
+# size of N at the start's own speeds, by hand formula; no dynamics. N(T)=k^2/3 <|eta(x)-eta(x+r)|^2>, r = pi/k apart, wander with memory tau0: <eta^2> per direction = 2 v^2 tau^2 (T/tau-1+exp(-T/tau))
+import numpy as np
+k=np.sqrt(2.); r=np.pi/k; q=np.linspace(.02,2,400); E=q**4*np.exp(-q*q); E/=E.sum(); c=(E*np.sin(q*r)/(q*r)).sum()   # f ~ q^2 exp(-q^2), shell area q^2
+for x in (.5,1,1.5): tau=1.6; print('T/tau0',x,'N %.1f'%(k*k*2*(1-c)*2*tau**2*(x-1+np.exp(-x))/1.),'correlation at half a wave %.2f'%c)

@@ -1,0 +1,12 @@
+# same made-up cases, closures only: how far apart are the ANSWERS G(t,0)? largest entry of the 2x2 difference to cand_cap; also |cand|, |linear|
+import sys,numpy as np; from joined import *
+a,W,J,T,nu=float(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]); b=Box(W); A=shear(a)
+R0=np.array([(np.eye(3)-np.outer(k,k)/(k@k))*(k@k<=3.01) for k in b.kn])*3/52
+O={}
+for n,o in dict(lin=dict(f=1e-12,sc=0),cand_cap=dict(cap=1),cand=dict(),onec_cap=dict(cap=1,sc=0,fade=2),h_cap=dict(cap=1,sc=0),kaneda_cap=dict(cap=1,sc=0,round_=1)).items():
+    f=o.pop('f',1.); b.run(R0*f,A,nu,T,J,**o); O[n]=b.G0.copy()
+print('shear',a,'W',W,'ages',J,'nu',nu); nn=lambda x:np.linalg.svd(x,compute_uv=False)[...,0]
+for w in ((1,0,0),(0,0,1),(0,1,0),(1,1,0),(1,-1,0),(1,0,1),(1,1,1),(1,-1,1),(2,0,0),(2,0,1),(2,2,1)):
+    i=[j for j,k in enumerate(b.kn) if tuple(k)==tuple(map(float,w)) or tuple(-k)==tuple(map(float,w))]
+    if not i: continue
+    i=i[0]; print(' wave',w,*('| t %.1f size cand %.2f lin %.2f; off by: cand no cap %.2f 1c %.2f h %.2f kaneda %.2f'%(b.t[j],nn(O['cand_cap'][i,j]),nn(O['lin'][i,j]),*(nn(O[n][i,j]-O['cand_cap'][i,j]) for n in ('cand','onec_cap','h_cap','kaneda_cap'))) for j in (J//4,J//2,3*J//4,J)))
