@@ -1163,3 +1163,11 @@ holds for that box only. Trios of neighbouring bands with a wave under 35 wall u
 
 **Closed.** Nothing by my word. The test names no class an equation must have or may leave out, and it speaks for one box at Re_tau 150.
 **Unsure.** Whether SS returns with a class set by wavelength in a longer box; whether SWx and like_long change shape at all, or only strength.
+
+## 12-27, box C's words, repeated (Wolfram; entered by Ada)
+
+**Question.** Do the words of the exact check on the flow in C come out again on another machine?
+
+**Outcome.** `TESTED`: yes. Snapshots, all 51 sum and form files and the word file match bit for bit, across a restart and two processor models. C is no longer provisional; the audit's limits stay. A repeat with the same programs says nothing on whether the programs or the label are right.
+
+**Taught.** Restarting a long job from its last finished file kept every bit.

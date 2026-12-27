@@ -164,7 +164,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Casilda** | judge: gate, twin-box program | - | neutral | done |
 | **Benedetta** | judge: gate, measured memory | - | neutral | done; the same name also writes the second program in the exact-check team (my slip) |
 | **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
-| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
+| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | done |
 | **Florian**, **Gideona**, **Hyacinth** | bursts team: inventor; examiner; judge | - | - | done |
 | **Lucasta**, **Oriane**, **Cyprian**, **Wendeline** | large-motion team: inventor; examiner; prior art; judge | - | - | done |
 | **Fabrice** | judge: audit, twin-box result | - | neutral | done |
@@ -210,7 +210,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
 | **Anselma** | judge: the plan for the search in factors | neutral | | done |
 | **Thibault** | judge: the exact check's words on box D | neutral | | done |
-| **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | at work |
+| **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | done |
 | **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
