@@ -1,4 +1,12 @@
 # A loss that remembers, read on paths: when is there a system behind it? (Mechthild, 27 December 2026)
+**JUDGED (Kunegund, `judge/push_remembering_loss_derivation.md`, 27 December 2026): SOUND WITH LIMITS.** The ceiling by label is exact for any start; as a cap for the exchange it is unsound. Form 1 is the known direct-interaction loss with Kaneda's path factor. Form 2 is incomplete as printed and its l is matched, not derived. These words replace the text below, which stays as written:
+- Line 1: "Taken bare, with linear answers inside, the one remembering loss that is right at second order grows with strong partners (11 to 33 at S a = 5, strength 10, by set-up)."
+- Line 4 and "It says of the cap": "The exact answer passes R(t) by -(X + F)a wherever exchange plus strangers' pushes take energy: in fed swirls, and in decay without any main flow."
+- Section 1: "Its strain half passes only where it takes in every direction; in simple shear it fails for both signs of S."
+- Section 1: "The system is a family of motions; an equation with finite coefficients needs more."
+- Form 2: "V must also turn in time; the exact turning fixes how."
+- Form 3: "The label ceiling doesn't keep averages by place possible, so it can't replace the cap in the exchange."
+
 **HINT: one hand, unjudged. Candidates, no evidence. Made-up partners, no flow solved, no energy or stress of a sheared closure computed, no line fixed beforehand.** Read at a453913c. S = main flow's gradient, a = age.
 
 **In five lines**

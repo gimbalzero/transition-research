@@ -1,0 +1,12 @@
+"""Form 2 as printed: V V^T = H/2, l = symmetric strain. Nothing says how V turns in time. Take V the symmetric root: is the turning at S t^3 still right? And lopsided partners: size of l."""
+import sys; sys.path.insert(0,'rep'); from window import *; from crowd2 import ride1; from scipy.linalg import sqrtm,solve_sylvester
+A=np.array([[0,1.,.4],[.2,0,0],[0,-.3,0]])
+for x in (.5,1.0000001,3.):
+    H,Q,_,an=need(k0,x*D,W,A); h1,q1,a1=ride1(x,A); H2=H-h1; An=an-a1; ep=1e-4; H1=p2.T@((Hs(k0,x*D,W,A,ep)-Hs(k0,x*D,W,A,-ep))/4/ep)@p2
+    V0=np.real(sqrtm(H2)); V1=solve_sylvester(V0,V0,H1); l=np.linalg.inv(V0)@((Q-q1+(Q-q1).T)/2)@np.linalg.inv(V0)
+    got=V1@V0+V0@l@V0; want=(Q-q1)+H1/2+An; w=(p2.T@(A-A.T)@p2/2)[0,1]
+    print('p/k %.1f  missing in Sigma/(t-s):'%x,np.round(want-got,4).tolist(),' missing turning over sigma*w (exact C term = 2 in this unit): %.3f'%((want-got)[0,1]/H[0,0]/w))
+# print where V's own turning is mentioned? none on the page.  lopsided partners (weights by direction)
+def l_of(wt,x,A):
+    # crowd 1 = half, exact = whole, stationary in H1 dropped (partners not round: only the size of V^-1 matters)
+    return np.linalg.eigvalsh(Hs(k0,x*D,wt,0*A,0)[:2,:2])

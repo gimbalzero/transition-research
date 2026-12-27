@@ -1,0 +1,43 @@
+"""Fact B and form-2 checks (own)."""
+import sys,os; sys.path.insert(0,'rep'); import numpy as np
+n=60; a=np.linspace(0,1.2,n); d=a[:,None]-a[None]
+def low(F,lam=0,m=2):         # F(t-s) for t>=s, blocks; completed by its mirror image
+    B=np.zeros((m*n,m*n))
+    for i in range(n):
+        for j in range(i+1):
+            x=np.exp(-lam*(a[i]-a[j]))*F(a[i]-a[j]); B[m*i:m*i+m,m*j:m*j+m]=x; B[m*j:m*j+m,m*i:m*i+m]=x.T
+        B[m*i:m*i+m,m*i:m*i+m]=(F(0)+F(0).T)/2
+    w=np.linalg.eigvalsh(B); return w[0]/w[-1]
+from scipy.linalg import expm
+w=np.array([[0,1.],[-1,0]]); H=np.diag([1.,.4]); h=np.sqrt(H); I2=np.eye(2)
+f=lambda X:(lambda t:h@expm(t*np.linalg.inv(h)@X@np.linalg.inv(h))@h)
+print('Sigma = H + (t-s)X completed as an exponential; lowest eigenvalue over largest, lam=0')
+for nm,X in (('turning',w),('turning, other sign',-w),('strain, takes in all directions',-np.diag([1,.3])),('strain, feeds in all directions',np.diag([1,.3])),('strain of both signs',np.diag([1.,-1])),('the same with S -> -S',np.diag([-1.,1]))):
+    print('  %-34s %.1e'%(nm,low(f(X))),'| with lam = .5 / 1 x largest feeding: %.1e %.1e'%tuple(low(f(X),c*max(0,np.linalg.eigvalsh(np.linalg.inv(h)@X@np.linalg.inv(h)).max() if nm[0]!='t' else 0)) for c in (.5,1)))
+# random contraction system -> test B necessary: products of random non-commuting steps
+rng=np.random.default_rng(0); m=5; bad=0
+for tr in range(200):
+    lam=1.; Y=[np.eye(m)]; st=[]; N=10; dt=.1; av=0
+    B=np.zeros((2*N,2*N)); 
+    for dr in range(4):
+        V=[]
+        for i in range(N-1):
+            Z=rng.normal(size=(m,m))*3; Z=(Z-Z.T)/2; e=rng.normal(size=(m,m)); e=(e+e.T)/2; e=e/np.linalg.eigvalsh(e).max()*lam; V.append(expm(dt*(Z+e)))
+        for j in range(N):
+            P=np.eye(m)
+            for i in range(j,N):
+                if i>j: P=V[i-1]@P
+                x=np.exp(-lam*dt*(i-j))*P[:2,:2]/4; B[2*i:2*i+2,2*j:2*j+2]+=x
+                if i>j: B[2*j:2*j+2,2*i:2*i+2]+=x.T
+    bad=min(bad,np.linalg.eigvalsh(B)[0])
+print('200 random feeding systems (energy rate at most lam), average answer: lowest eigenvalue of the completed kernel %.1e'%bad)
+# kink: G=exp(L a), lam>L : V(t) of the proof is not differentiable
+for dt in (.1,.05,.025,.0125): 
+    k=np.exp(-(1.-.2)*dt); print('  step %.4f |V(t+dt)-V(t)|/dt for G=exp(.2a), lam=1: %.2f'%(dt,np.sqrt(2-2*k)/dt),end=';')
+print()
+# strong partners, bare loss H(1+c a): growth rate
+for c in (.5,1.16,1.86):
+    print('  Sigma=g(1+c a): growth rate at g=10,100,1000:',[round(np.roots([1,0,g,g*c]).real.max(),2) for g in (10,100,1000)],' c/2 = %.2f'%(c/2))
+from crowd2 import *
+for x in (.5,1.0000001,3.):
+    A=np.array([[0,1.,.4],[.2,0,0],[0,-.3,0]]); H_,Q,_,an=need(k0,x*D,W,A); h1,q1,a1=ride1(x,A); print('  p/k %.1f antisymmetric part exact %.4f, of rides %.4f; half of H %.4f %.4f'%(x,an[0,1],a1[0,1],h1[0,0],H_[0,0]/2))

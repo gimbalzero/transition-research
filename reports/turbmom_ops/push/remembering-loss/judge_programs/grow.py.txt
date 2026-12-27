@@ -1,0 +1,25 @@
+"""Does the growth (22 at S a=5, strength 10) survive: other marching (mine), more directions, other rotation, partners' energy held?  uses the judged kernel (3)-(8)."""
+import sys; sys.path.insert(0,'rep'); import os; os.chdir(os.path.dirname(os.path.abspath(__file__)))
+from strength import *; import kernel as K
+X=np.zeros((3,3)); X[0,1]=1
+def mycase(k0,T,n,nd,seed,held):
+    qs,wt=shells({.6:.6,1.3:.4},nd,seed); dt=T/(n-1); a=np.arange(n)*dt; kt,Y=prop(k0,X,0,T,n); E=two(Y)
+    pr=[(w,)+prop(sg*q,X,0,T,n)+(sg*q,) for q,w in zip(qs,wt) for sg in (1,-1)]
+    en=np.array([sum(w/2*np.linalg.norm(Yq[t]@K.pj(q))**2 for w,qt,Yq,q in pr)/2 for t in range(n)]); f=1/np.sqrt(en) if held else np.ones(n)
+    MM=np.zeros((n,n,3,3))
+    for w,qt,Yq,q in pr:
+        g=(Yq@K.pj(q))*f[:,None,None]; C=np.einsum('tij,rkj->trik',g,g); Gm=two(prop(k0+q,X,0,T,n)[1])
+        for s in range(n-1):
+            h,m=K.rates(kt[s:],qt[s:],(kt+qt)[s:],(E[s:,s]@K.pj(kt[s])).astype(complex),Gm[s:,s:].astype(complex),C[s:,s:].astype(complex),X,0,dt); MM[s:,s]+=w/2*(h+m).real
+    return a,kt,E,MM,en
+def mymarch(a,kt,E,S,g):   # own: integral form u(t)=E(t,0)-int E(t,r) g int Sigma u ; Picard per step, trapezoid (no operator splitting)
+    n=len(a); dt=a[1]; G=[K.pj(kt[0])]; f=[0*I]
+    for i in range(1,n):
+        x=E[i,0]@G[0]-dt*sum(E[i,j]@f[j] for j in range(1,i)); base=dt*(S[i,0]@G[0]/2+sum(S[i,j]@G[j] for j in range(1,i)))
+        A_=I+g*dt*dt/4*S[i,i]; y=np.linalg.solve(A_,x-dt/2*g*base); f.append(g*(base+dt/2*S[i,i]@y)); G.append(y)
+    return np.array([np.linalg.norm(v,2) for v in G])
+k0=np.array([.7,0,.7])
+for n,nd,seed,held in ((16,8,0,0),(26,8,0,0),(16,20,0,0),(16,20,3,0),(16,20,0,1)):
+    a,kt,E,MM,en=mycase(k0,5.,n,nd,seed,held); S=sigma(a,kt,E,MM); s=[mymarch(a,kt,E,S,g) for g in (1,10,100)]; r=[rate(a,kt,X,0,E,MM,g) for g in (1,10)]
+    i2=np.argmin(abs(a-2))
+    print('n',n,'dirs',nd,'rot',seed,'partner energy',('held' if held else 'grows to %.1f'%en[-1]),'| memory, largest to age 2:',np.round([x[:i2+1].max() for x in s],2),' to 5:',np.round([x.max() for x in s],1),'| their march at 10: %.1f'%march(a,kt,X,0,S,10).max(),'| rate to 5',np.round([x.max() for x in r],2),flush=True)

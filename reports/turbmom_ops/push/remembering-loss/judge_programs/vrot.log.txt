@@ -1,0 +1,3 @@
+p/k 0.5  missing in Sigma/(t-s): [[0.0, -0.0239], [0.0239, -0.0]]  missing turning over sigma*w (exact C term = 2 in this unit): -0.500
+p/k 1.0  missing in Sigma/(t-s): [[-0.0, -0.0667], [0.0667, 0.0]]  missing turning over sigma*w (exact C term = 2 in this unit): -0.500
+p/k 3.0  missing in Sigma/(t-s): [[0.0, -0.1017], [0.1017, -0.0]]  missing turning over sigma*w (exact C term = 2 in this unit): -0.500

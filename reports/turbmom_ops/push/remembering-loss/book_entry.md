@@ -23,3 +23,4 @@ A linear system with energy growth at most exp(2 lam a) has G as its average ans
 
 **Unsure.** Kaneda's constant for the tree; lopsided partners and later ages for the strangers' strain; viscosity in both; whether the label ceiling makes memory end; whether R stays possible; walls.
 **Files.** `page.md`; `window`, `crowd2`, `both`, `strength`, `more`, `fine`, `tree`, `shares` (.py, .log).
+**Judged after the entry (Kunegund): sound with limits.** The corrections stand at the top of `page.md`.

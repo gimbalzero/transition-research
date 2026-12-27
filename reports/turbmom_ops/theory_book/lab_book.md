@@ -1837,3 +1837,14 @@ A linear system with energy growth at most exp(2 lam a) has G as its average ans
 
 **Unsure.** Kaneda's constant for the tree; lopsided partners and later ages for the strangers' strain; viscosity in both; whether the label ceiling makes memory end; whether R stays possible; walls.
 **Files.** `page.md`; `window`, `crowd2`, `both`, `strength`, `more`, `fine`, `tree`, `shares` (.py, .log).
+
+## 12-27, what the cap is for, and what it isn't (Kunegund's ruling on Mechthild; entered by the coordinator)
+**Question.** Is R(t), the energy now found at a swirl's size, an exact limit for an answer read on paths? **Reasoning.** W_k the marked velocity by label: C' = L R and Q' = L R + R L^H at age zero for any start, but by place R' = L R + R L^H + X, with F more from strangers' white pushes. So C R^-1 C^H - R(t) = -(X + F) a + O(a²), while C R^-1 C^H <= Q always (Schwarz).
+**Outcome.** JUDGED, sound with limits. The exact answer passes R(t) from age zero wherever exchange plus pushes take energy: in fed swirls, and in decay without main flow. Exact draws in a small two-dimensional box: 1.012 +- .002 at age .04 fed, 1.011 +- .001 decaying, below 1 with white pushes; against Q never above 1. The label ceiling can't replace the cap in the exchange: at Sigrun's start it is met and the averages still go negative.
+- Line 1: "Taken bare, with linear answers inside, the one remembering loss that is right at second order grows with strong partners (11 to 33 at S a = 5, strength 10, by set-up)."
+- Line 4 and "It says of the cap": "The exact answer passes R(t) by -(X + F)a wherever exchange plus strangers' pushes take energy: in fed swirls, and in decay without any main flow."
+- Section 1: "Its strain half passes only where it takes in every direction; in simple shear it fails for both signs of S."
+- Section 1: "The system is a family of motions; an equation with finite coefficients needs more."
+- Form 2: "V must also turn in time; the exact turning fixes how."
+- Form 3: "The label ceiling doesn't keep averages by place possible, so it can't replace the cap in the exchange."
+**Broke on.** One sentence was made to do two jobs: to bound the answer (which follows marked fluid) and to keep averages possible in the exchange (which counts energy by place). **Taught.** Ask which energy, by label or by place, before writing an inequality. Keep the two jobs apart. A loss matched to a known series is algebra, not mechanism.

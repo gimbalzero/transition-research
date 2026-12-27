@@ -49,19 +49,23 @@
 **8. The cap's sentence: NOT exact as worded.** Exact at places is C R(s)^-1 C^H <= R(t): a limit set by what energy is there *now*. What was lost and refilled doesn't show in it. Allowed, as an assumption:
 > "A swirl can't remember more of its past than its present energy allows. At fixed places this is exact; we ask it of answers read on paths too, and take the least change that meets it."
 
+[K] On paths it isn't merely unproved: the exact answer breaks it at small age wherever the exchange takes more than strangers bring.
+
 It is a **second** assumption beside "a swirl meets the same partners only twice", not the one.
 
 | Exact demand | next form | 1c with cap | next form with cap | A |
 |---|---|---|---|---|
-| energy per trio; linear motion | kept | kept | kept | kept |
+| energy per trio; linear motion with the exchange off [K] | kept | kept | kept | kept |
 | averages possible | **broken** | none broken in our runs | none broken in our runs | **broken** |
 | S t³ in the answer | kept | **broken** | kept where the cap is idle | kept in G, not in C |
 | sudden addition | kept | **broken** | broken in slope only where the cap acts (by hand) | **broken** in slope |
 | slow carrying among unequal waves | kept | cost | cost | cost, both ways |
 | two-time limit at places | broken | kept | kept | kept while h >= 0 and R > 0 |
-| viscosity in a fed swirl's memory | kept on paths | kept | kept | **dropped** |
+| viscosity in a fed swirl's memory | kept on paths | kept only where the cap is idle [K] | kept only where the cap is idle [K] | **dropped** |
+| first slope of the answer on paths, C' = L R [K] | kept | **broken** wherever exchange plus pushes take energy | **broken** wherever exchange plus pushes take energy | **broken** |
 
-By this count the next form with cap breaks fewer than A or 1c. That is a statement, not a choice.
+By this count the next form with cap breaks fewer than A or 1c. That is a statement, not a choice. [K] Still so after the row on the first slope. But its lead over 1c is S t³ and sudden addition, and both are lost where the cap acts.
+[K]: changed by a later judge (Kunegund, `judge/push_remembering_loss_derivation.md`, 27 December 2026).
 
 ## Corrections in exact words
 - Line 4 of the answer: "No negative average on the starts we tried up to t = 1.5. Single trios followed longer give them with A and B, without flow; the gain is negative there."
