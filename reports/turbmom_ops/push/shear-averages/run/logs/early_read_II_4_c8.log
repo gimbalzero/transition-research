@@ -1,0 +1,2 @@
+C8 start II d 1 S tau0 4 age .125 tau0 pairs 16000 candidate  M 0.021 [0.000, 0.031] half width 0.0155 closure change 12 to 24 ages 0.0009 | M <= .05 and half width <= .02: yes
+C8 start II d 1 S tau0 4 age .125 tau0 pairs 16000 1c         M 0.021 [0.000, 0.031] half width 0.0156 closure change 12 to 24 ages 0.0009 | M <= .05 and half width <= .02: yes

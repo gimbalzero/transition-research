@@ -1,0 +1,6 @@
+d 1 S tau0 0 net points 15 | partners off, relative miss: adaptive integrator 1.9e-13, closures' linear steps 1.8e-14 | energy made by partners, relative 3.3e-17
+d 1 S tau0 4 net points 15 | partners off, relative miss: adaptive integrator 4.6e-13, closures' linear steps 3.6e-12 | energy made by partners, relative 3.3e-17
+d 2 S tau0 2 net points 25 | partners off, relative miss: adaptive integrator 1.4e-12, closures' linear steps 2.7e-12 | energy made by partners, relative 2.7e-17
+d 2 S tau0 4 net points 25 | partners off, relative miss: adaptive integrator 3.4e-12, closures' linear steps 3.6e-12 | energy made by partners, relative 2.8e-17
+partners' part against a direct sum over trios inside the net: 4.2e-16
+one draw, S = 0, steps 24, 48, 96: ratio of changes 16.4 (fourth order: 16), last change 1.1e-06

@@ -1,0 +1,18 @@
+import numpy as np,ctypes,itertools,sys,time
+F=ctypes.CDLL('./libown.so');dp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_double));ip=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_int));D=ctypes.c_double
+W=4;NU=.08;S=1.2461;TAU=1.605
+wv=np.array([w for w in itertools.product(range(-W,W+1),repeat=3) if w>(0,0,0)],float)
+def table():
+    id=-np.ones((9,9,9),np.int32)
+    for i,w in enumerate(wv.astype(int)): id[tuple(w+W)]=i; id[tuple(-w+W)]=i
+    return np.ascontiguousarray(id)
+def start():       # start I, D=1, all of |k|^2<=4 lies in the net; sum over all waves 3
+    k2=(wv**2).sum(1);f=np.where(k2<=4,k2*np.exp(-k2),0);P=np.eye(3)-wv[:,:,None]*wv[:,None,:]/k2[:,None,None];return P*(f*3/(2*2*f.sum()))[:,None,None]
+def closure(J,opt,S=S):
+    J1=J+1;R=np.zeros((len(wv),J1,3,3));R[:,0]=start();Rl=np.zeros_like(R);A=np.zeros((3,3));A[0,1]=S;s=np.zeros(1);o=np.array(opt,np.int32);id=table();n=wv.copy()
+    F.run(len(wv),W,dp(n),ip(id),J,D(TAU),D(NU),dp(A),ip(o),dp(R),dp(Rl),dp(s));return R[:,-1]-Rl[:,-1],s[0]
+FORMS={'candidate':(1,1,1,0),'linear+h':(1,1,0,0),'memory off, cap':(1,0,0,0),'memory off, no cap':(0,0,0,0)}
+if __name__=='__main__':
+    for f in FORMS:
+        for J in (12,24):
+            t=time.time();Y,s=closure(J,FORMS[f]);np.save(f"c_{f.replace(' ','').replace(',','-')}_{J}.npy",Y);print(f,J,'finite',np.isfinite(Y).all(),'exchange sum %.1e'%s,'%.0f s'%(time.time()-t),flush=True)

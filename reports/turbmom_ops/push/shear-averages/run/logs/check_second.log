@@ -1,0 +1,7 @@
+candidate, cap   capped   224 | R: joined-second at ages [8, 16]: 4.0e-03 9.0e-04, extrapolated 1.2e-04 | answers: 6.8e-03 1.7e-03, extrapolated 1.3e-04 | for scale: this form against memory off (no cap), R: 4.6e-02
+linear+h, cap    capped   256 | R: joined-second at ages [8, 16]: 4.0e-03 9.2e-04, extrapolated 1.2e-04 | answers: 4.4e-03 1.0e-03, extrapolated 3.5e-04 | for scale: this form against memory off (no cap), R: 4.1e-02
+memory off       capped     0 | R: joined-second at ages [8, 16]: 5.2e-03 1.3e-03, extrapolated 1.3e-04 | answers: 3.0e-03 7.5e-04, extrapolated 7.0e-05 | for scale: this form against memory off (no cap), R: 0.0e+00
+candidate        capped     0 | R: joined-second at ages [8, 16]: 4.1e-03 9.1e-04, extrapolated 1.3e-04 | answers: 6.8e-03 1.7e-03, extrapolated 1.2e-04 | for scale: this form against memory off (no cap), R: 4.4e-02
+round, cap       capped   818 | R: joined-second at ages [8, 16]: 3.7e-03 8.7e-04, extrapolated 1.1e-04 | answers: 2.8e-03 7.9e-04, extrapolated 4.2e-04 | for scale: this form against memory off (no cap), R: 1.2e-01
+1c, cap          capped   255 | R: joined-second at ages [8, 16]: 4.0e-03 9.1e-04, extrapolated 1.2e-04 | answers: 3.9e-03 8.8e-04, extrapolated 3.3e-04 | for scale: this form against memory off (no cap), R: 4.1e-02
+memory off, cap  capped   781 | R: joined-second at ages [8, 16]: 4.6e-03 1.1e-03, extrapolated 1.2e-04 | answers: 2.7e-03 9.7e-04, extrapolated 1.2e-03 | for scale: this form against memory off (no cap), R: 1.4e-02

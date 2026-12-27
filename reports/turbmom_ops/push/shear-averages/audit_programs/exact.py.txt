@@ -1,0 +1,41 @@
+# own exact draws, d=1, start I, S tau0=2, to 1 tau0: plain fourth-order steps on the whole equation (shear, pressure, viscosity explicit), single precision
+import numpy as np,scipy.fft as sf,sys,time
+from own import *
+seed,nb,steps=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]);m=25;Ng=15
+full=np.array([w for w in itertools.product(range(-W,W+1),range(-W,W+1),range(0,W+1)) if any(w)],float);ix=tuple((full.astype(int)%Ng).T)
+half=np.array([np.where((full==w).all(1))[0][0] if w[2]>=0 else np.where((full==-w).all(1))[0][0] for w in wv]) # rep of each wv (averages same for -k)
+h=TAU/steps
+def wave(t): k=full.copy();k[:,1]-=S*t*full[:,0];return k
+ks=[wave(i*h/2) for i in range(2*steps+1)];k2=[(k*k).sum(1) for k in ks];kf=[k.astype('f4').T for k in ks];i2=[(1/q).astype('f4') for q in k2];vis=[(NU*q).astype('f4') for q in k2]
+def rhs(u,i,on=1):   # u[3,draw,wave]
+    k=kf[i][:,None,:];f=np.zeros_like(u);
+    if on:
+        g=np.zeros((3,u.shape[1],Ng,Ng,Ng//2+1),'c8');g[(slice(None),slice(None))+ix]=u;v=sf.irfftn(g,s=(Ng,)*3,axes=(-3,-2,-1))*np.float32(Ng**3)
+        for a in range(3):
+            for b in range(3):
+                if b<a: continue
+                p=sf.rfftn(v[a]*v[b],axes=(-3,-2,-1))[(slice(None),)+ix]/np.float32(Ng**3);f[a]-=1j*k[b]*p
+                if a!=b:f[b]-=1j*k[a]*p
+    f[0]-=np.float32(S)*u[1]                       # -A u ; pressure from div: k.f + dk/dt.u = 0, dk2/dt = -S k1
+    div=(k*f).sum(0)-np.float32(S)*k[0]*u[1]; f-=k*(div*i2[i]); f-=vis[i]*u; return f.astype('c8')
+def go(u,on=1):
+    hh=np.float32(h)
+    for j in range(steps):
+        a=rhs(u,2*j,on);b=rhs(u+hh/2*a,2*j+1,on);c=rhs(u+hh/2*b,2*j+1,on);d=rhs(u+hh*c,2*j+2,on);u=u+hh/6*(a+2*b+2*c+d)
+    return u
+r0=start();amp=np.zeros(len(full));P=np.zeros((len(full),3,3))
+K2=(full**2).sum(1);f=np.where(K2<=4,K2*np.exp(-K2),0);wf=np.where((wv**2).sum(1)<=4,(wv**2).sum(1)*np.exp(-(wv**2).sum(1)),0);amp=np.sqrt(f*3/(4*wf.sum()));P=np.eye(3)-full[:,:,None]*full[:,None,:]/K2[:,None,None]
+neg={tuple(w):i for i,w in enumerate(full.astype(int))}
+if __name__=='__main__':
+    rg=np.random.default_rng([777,seed]);out=[];t0=time.time()
+    for b in range(nb):
+        z=(rg.normal(size=(3,m,len(full)))+1j*rg.normal(size=(3,m,len(full))))/np.sqrt(2)
+        for i,w in enumerate(full.astype(int)):
+            if w[2]==0:
+                j=neg[tuple(-w)]
+                if j>i: z[:,:,j]=z[:,:,i].conj()
+        u=np.einsum('nab,bmn->amn',P,z)*amp;u=u.astype('c8');lin=go(u,0);y=0
+        for sg in (1,-1): e=go(sg*u);y=y+.5*np.einsum('amn,bmn->mnab',e[:,:,half],e[:,:,half].conj()).real
+        y=y-np.einsum('amn,bmn->mnab',lin[:,:,half],lin[:,:,half].conj()).real; out.append(y.astype('f4'))
+        if b%20==0: print(b,'finite',np.isfinite(y).all(),'%.0f s'%(time.time()-t0),flush=True)
+    np.save(f'e_{seed}.npy',np.concatenate(out).reshape(-1,len(wv),9)[:,:,[0,1,2,4,5,8]])

@@ -240,7 +240,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Walpurga** | judge: the spread of paths between walls | neutral | | done |
 | **Ortrud** | plans the test of the candidate against exact averages in shear | tests that separate rivals | writes the line before the number | done |
 | **Gundula** | judge: may the averages of the exact flow in shear be run | neutral | | done |
-| **Kreszentia** | runs the candidate and its relatives against exact averages in shear (own session, current Opus: the definitions are subtle and one slip voids the run) | numerical experiments | checks what must come out before looking at what might | at work |
+| **Kreszentia** | runs the candidate and its relatives against exact averages in shear (own session, current Opus: the definitions are subtle and one slip voids the run) | numerical experiments | checks what must come out before looking at what might | done |
 | **Notburga** | a look from outside: which foundation next | mathematical physics of many interacting parts | asks what would make the problem small | done |
 | **Ludmilla** | judge: what the exact laws demand of pair averages (A to C) | neutral | | done |
 | **Edeltraud** | examiner: does the whole series close in, on six-swirl nets | neutral | | done |
@@ -252,7 +252,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ludgera** | examiner: what is left of rings when partners are very many and coupling is strong | neutral | | done |
 | **Irmengard** | judge: audit of the staying ring part | neutral | | done |
 | **Hiltrud** | examiner: rings and carrying together over a wide range of sizes | neutral | | at work |
-| **Osanna** | judge: audit of averages in shear | neutral | | at work |
+| **Osanna** | judge: audit of averages in shear | neutral | | done |
 | **Kunhild** | designs the test between walls: exact averages after a sudden start | asks what each rival would print before asking what we hope | | at work |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | at work |

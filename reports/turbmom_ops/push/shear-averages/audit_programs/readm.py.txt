@@ -1,0 +1,18 @@
+import numpy as np
+W6=np.array([1,2,2,1,2,1.]);six=lambda y:y.reshape(len(y),9)[:,[0,1,2,4,5,8]]
+Z=np.load('e_1.npy').astype(float);n=len(Z);m=Z.mean(0);V=Z.var(0,ddof=1)/n;nm='candidate linear+h memoryoff-cap memoryoff-nocap'.split()
+Y={f:[six(np.load(f'c_{f}_{J}.npy')) for J in (12,24)] for f in nm}
+for f in nm: a,b=Y[f];Y[f]=(4*b-a)/3; print(f,'change 12->24 ages %.4f'%np.sqrt((W6*(a-b)**2).sum()/(W6*b*b).sum()))
+g0=slice(None)
+def M(X,w=W6): return np.sqrt(max((w*((X-m)**2-V)).sum(),0)/(w*(m*m-V)).sum())
+rg=np.random.default_rng(5);p={'candidate':.121,'linear+h':.126,'memoryoff-cap':.247,'memoryoff-nocap':.458}
+bs={f:[] for f in nm}
+for _ in range(400):
+    i=rg.integers(0,n,n);c=np.bincount(i,minlength=n)/n;mb=np.tensordot(c,Z,1)
+    for f in nm: bs[f].append((W6*((Y[f]-mb)**2-2*V)).sum()/(W6*(mb*mb-2*V)).sum())
+for f in nm: q=np.sqrt(np.maximum(np.percentile(bs[f],[2.5,97.5]),0));print('d 1 start I S tau0 2 age 1: %-16s own M %.3f [%.3f, %.3f] printed %.3f'%(f,M(Y[f]),*q,p[f]))
+d=lambda a,b:np.sqrt((W6*(Y[a]-Y[b])**2).sum()/(W6*Y['candidate']**2).sum())
+print('distance between two forms over |Y|: candidate-linear+h %.3f, candidate-memory off cap %.3f'%(d('candidate','linear+h'),d('candidate','memoryoff-cap')))
+X=Y['candidate'];one=lambda s:M(X,W6*s)
+ent=[one(np.eye(6)[e]) for e in range(6)];y2=(W6*(m*m-V)).sum(1);o=np.argsort(y2);weak=np.zeros((len(m),1));cs=np.cumsum(np.maximum(y2[o],0))/np.maximum(y2,0).sum();weak[o[:len(m)//2]]=1
+print('yes/no: some entry has more than 1.5 M:',max(ent)>1.5*M(X),'| more than .25:',max(ent)>.25,'| the half of the waves with least exchange, together, above .25:',one(weak)>.25,'| they hold under 5% of |Y|^2:',cs[len(m)//2-1]<.05,'| under 10%:',cs[len(m)//2-1]<.1)

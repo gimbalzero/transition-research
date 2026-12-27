@@ -1,0 +1,2 @@
+d 2 S 1.2461 ages 12 linear+h         from the candidate 0.019 exchange sum 7e-13 85 s
+d 2 S 1.2461 ages 12 memory off, cap  from the candidate 0.188 exchange sum 7e-13 59 s

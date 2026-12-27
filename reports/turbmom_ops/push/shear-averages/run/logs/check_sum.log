@@ -1,0 +1,12 @@
+start I S tau0 0 to .125 tau0 ages 12 | a 5.6e-15 worst age 10 | b 3.6e-15 | c 6.4e-01
+start I S tau0 0 to .125 tau0 ages 24 | a 5.5e-15 worst age 24 | b 3.5e-15 | c 6.4e-01
+start I S tau0 0 to 1.5 tau0 ages 48 | a 6.9e-15 worst age 9 | b 4.4e-15 | c 6.5e-01
+start I S tau0 4 to .125 tau0 ages 12 | a 1.7e-13 worst age 10 | b 1.0e-13 | c 6.0e-01
+start I S tau0 4 to .125 tau0 ages 24 | a 4.7e-13 worst age 21 | b 2.9e-13 | c 6.0e-01
+start I S tau0 4 to 1.5 tau0 ages 48 | a 9.9e-14 worst age 4 | b 5.9e-14 | c 6.0e-01
+start II S tau0 0 to .125 tau0 ages 12 | a 7.4e-13 worst age 9 | b 4.7e-13 | c 6.4e-01
+start II S tau0 0 to .125 tau0 ages 24 | a 9.9e-13 worst age 24 | b 6.3e-13 | c 6.4e-01
+start II S tau0 0 to 1.5 tau0 ages 48 | a 1.5e-13 worst age 22 | b 9.9e-14 | c 6.4e-01
+start II S tau0 4 to .125 tau0 ages 12 | a 1.5e-12 worst age 12 | b 8.8e-13 | c 5.8e-01
+start II S tau0 4 to .125 tau0 ages 24 | a 2.1e-12 worst age 24 | b 1.2e-12 | c 5.8e-01
+start II S tau0 4 to 1.5 tau0 ages 48 | a 3.7e-14 worst age 4 | b 2.6e-14 | c 7.0e-01

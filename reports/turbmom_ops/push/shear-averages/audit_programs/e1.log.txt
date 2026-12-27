@@ -1,0 +1,6 @@
+0 finite True 2 s
+20 finite True 38 s
+40 finite True 83 s
+60 finite True 130 s
+80 finite True 168 s
+100 finite True 202 s
