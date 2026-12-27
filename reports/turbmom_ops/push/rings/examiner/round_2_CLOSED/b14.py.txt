@@ -1,0 +1,65 @@
+# B1 for F4: in time by its own rule, E and T from the draws; fourth averages as the form uses them. fresh cases
+import sys; from b1 import *; from f4 import *; import b1
+OFF=3000
+def go4(A,trs,n,F,c,E,T,tol=1e-8,full=False,budget=30000):
+    N=Net4(A,trs,n,F); M=N.m; te=8/(n.min() if (F>0).all() else np.median(n)); E0=np.maximum(E,1e-12); tot=max(E.sum(),F.sum()); cnt=[0]
+    class Bud(Exception): pass
+    def f(t,y):
+        cnt[0]+=1
+        if cnt[0]>budget: raise Bud
+        return N.rhs(y,c)
+    y0=np.r_[np.log(E0)/2,np.where(E.min()>=0,T,0)/np.sqrt(N.P(E0))]; ev=[lambda t,y:y[:M].min()+200,lambda t,y:1e9-abs(y[M:]).max()]
+    for e in ev: e.terminal=True
+    try: s=solve_ivp(f,(0,te),y0,method='LSODA',rtol=tol,atol=tol,events=ev)
+    except Bud: return dict(status='budget',Emin=0.,ratio=9.,steady=False,floor=None,t=0.,late=[0,0,0],first=[0,0,0],end=None,fourth=None)
+    except np.linalg.LinAlgError: return dict(status='algebra',Emin=0.,ratio=9.,steady=False,floor=None,t=0.,late=[0,0,0],first=[0,0,0],end=None,fourth=None)
+    Y=s.y; Ex=np.exp(2*Y[:M]); o=dict(status='ok',t=float(s.t[-1]/te))
+    if not np.isfinite(Y).all() or s.status<0: o['status']='stopped'
+    if len(s.t_events[1]): o['status']='runs away'
+    fl=np.where(F>0,F*n/n.sum(),0); o['Emin']=float(Ex.min()/tot); o['ratio']=float((Ex/np.minimum(E0,fl)[:,None]).min()) if (F>0).all() else 9.
+    m=[]
+    for y in Y.T[np.unique(np.linspace(0,Y.shape[1]-1,60).astype(int))]:
+        if np.isfinite(y).all(): N.z=N.zz(np.exp(2*y[:M]),y[M:],c); N.r=y[M:]; m.append(fourth(N))
+    m=np.array(m); bad_=m<-1e-8; held=np.cumsum(~bad_,0)>0; o['late']=[int((bad_&held)[:,k].any()) for k in range(3)]; o['first']=[int(x) for x in bad_[0]]; o['fourth']=m.min(0).tolist(); o['latemin']=np.where(held,m,9).min(0).tolist()
+    e=Ex[:,-1]; o['steady']=bool(o['t']>.999 and abs(N.rhs(Y[:,-1],c)).max()<1e-5); o['end']=m[-1].tolist() if o['steady'] else None
+    o['floor']=float((n*(1-np.divide(F,e,out=np.zeros(M),where=F>0))).sum()/n.sum()) if o['steady'] else None
+    return o
+NM=('<x²y²>','T²','Q')
+def bad4(o):
+    v=[]
+    if o['Emin']<-1e-8: v.append('negative energy')
+    if o['floor'] is not None and o['floor']<-1e-6: v.append('floor')
+    if o['status'] not in('ok','budget'): v.append(o['status'])
+    if o['end']: v+=['steady '+NM[k] for k in range(3) if o['end'][k]<-1e-8]
+    v+=['later '+NM[k] for k in range(3) if o['late'][k]]
+    return v
+def one4(a): i,lg=a; return i,lg,go4(*case(i,lg))
+def walk4(a):
+    i,lg,k=a; A,trs,n,F,c,E,T=case(i,lg); M=len(n); nt=len(trs); u0=np.zeros(1+2*M+2*nt); best=[9e9,None]
+    def mk(u):
+        Am=A.copy(); Am[:,:2]*=np.exp(np.clip(u[1+2*M:].reshape(nt,2),-1,1)); Am[:,2]=-Am[:,0]-Am[:,1]; q=np.exp(np.clip(u[:1+2*M],-4,4)); return Am,trs,n,F*q[1:1+M],min(c*q[0],100*c+1),E*q[1+M:],T*np.sqrt(np.prod(q[1+M:][np.array(trs)],axis=1))
+    def ob(u):
+        o=go4(*mk(u),tol=1e-7,budget=8000)
+        if o['status']!='ok': return 9.
+        v=o['ratio'] if k==0 else o['latemin'][k-1]
+        if v<best[0]: best[:]=[v,u.copy()]
+        return v
+    minimize(ob,u0,method='Nelder-Mead',options=dict(maxfev=200,initial_simplex=np.vstack([u0,u0+.4*np.eye(len(u0))])))
+    return (i,k,None) if best[1] is None else (i,k,go4(*mk(best[1]),tol=1e-10))
+if __name__=='__main__':
+    nn=int(sys.argv[1]); fn='res/b1_F4.json'; J=[(OFF+i,False) for i in range(nn)]+[(OFF+i,True) for i in range(nn//10)]; R=json.load(open(fn)) if os.path.exists(fn) else []; done={(r[0],r[1]) for r in R}
+    with Pool(4) as p:
+        for k,r in enumerate(p.imap_unordered(one4,[j for j in J if j not in done],chunksize=2)):
+            R.append(r)
+            if k%100==99: json.dump(R,open(fn,'w'))
+        json.dump(R,open(fn,'w')); V={}
+        for i,lg,o in R:
+            for v in bad4(o): V.setdefault(v,[]).append((i,lg))
+        O=[o for *_,o in R]; print('F4 tries',len(R),'steady',sum(o['steady'] for o in O),'not finished',sum(o['status']=='budget' for o in O),'smallest E/total %.1e'%min(o['Emin'] for o in O),'E over floor or start %.2e'%min(o['ratio'] for o in O),'worst floor',min(o['floor'] for o in O if o['floor'] is not None),'broken at the start',np.sum([o['first'] for o in O],0),'violations',{k:(len(v),v[:4]) for k,v in V.items()},flush=True)
+        print('lowest steady margins',np.min([o['end'] for o in O if o['end']],0),flush=True)
+        for k,v in V.items(): print('  ',k,'tighter:',[bad4(go4(*case(*x),tol=1e-10)) for x in v[:4]],flush=True)
+        S=[x for x in R if x[2]['status']=='ok' and not x[1]]; W=[(i,lg,0) for i,lg,o in sorted(S,key=lambda x:x[2]['ratio'])[:8]]
+        for k in (1,2,3): W+=[(i,lg,k) for i,lg,o in sorted(S,key=lambda x:x[2]['latemin'][k-1])[:4]]
+        w=[]
+        for r in p.imap_unordered(walk4,W): w.append(r); json.dump(w,open('res/b1walk_F4.json','w'))
+        print('walks',len(w),[(i,k,bad4(o)) for i,k,o in w if o and bad4(o)],'lowest ratio %.2e'%min(o['ratio'] for i,k,o in w if o))

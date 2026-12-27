@@ -1,0 +1,4 @@
+from net import *; from io_net import dump
+for s in(1001,1002,1003):
+    for k in('i','ii'):
+        z=bedS(s); q=z.scaled(1.); q.Lshear=z.Lshear; q.labels(.05,15,6); dump('a3_%d_%s.bin'%(s,k),[(q,'S %d %s'%(s,k),[startS(k,3)])])

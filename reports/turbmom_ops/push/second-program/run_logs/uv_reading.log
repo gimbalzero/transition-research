@@ -1,0 +1,13 @@
+S: 26 own points, <uv> has degree 30: read exactly no; at the start -0.055%
+   S_dt0.005_b1e-06 at t = 1.875: +0.0321%
+   S_dt0.01_b1e-06 at t = 1.600: +0.0350%
+   S_dt0.01_b1e-08 at t = 1.640: +0.0345%
+N: 26 own points, <uv> has degree 30: read exactly no; at the start -0.055%
+   N_dt0.0025_b1e-06 at t = 1.970: +0.0013%
+   N_dt0.005_b1e-06 at t = 1.840: -0.0022%
+   N_dt0.01_b1e-06 at t = 1.710: -0.0027%
+   N_dt0.01_b1e-08 at t = 1.960: +0.0013%
+D: 26 own points, <uv> has degree 30: read exactly no; at the start +0.099%
+B: 50 own points, <uv> has degree 62: read exactly no; at the start -0.017%
+   B_dt0.01_b1e-06 at t = 0.990: +0.0312%
+   B_dt0.02_b1e-06 at t = 1.000: +0.0323%

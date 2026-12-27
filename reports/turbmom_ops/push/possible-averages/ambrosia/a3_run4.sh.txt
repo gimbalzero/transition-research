@@ -1,0 +1,7 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia
+while pgrep -x proc >/dev/null; do sleep 2; done
+r(){ ./proc a3_$1_$2.bin $3 $4 $5 $6 $7 300$((${1}-1000)) $8 p_$1_$2_W$3_M$4_h$6_n$8.out; echo "done $*" >> a3_prog.log; }
+r 1001 ii 1 24 768 0.0125 5 1; r 1001 ii 0 24 768 0.0125 5 1; r 1002 i 1 24 768 0.0125 5 1; r 1003 i 1 24 768 0.0125 5 1; r 1002 i 0 24 768 0.0125 5 1
+for l in g p; do rm -f q_$l.out; LAW=$l ./proc_law a3_1001_i.bin 1 24 768 .025 5 3001 1 q_$l.out; done; echo ALL >> a3_prog.log
+./eng_a2 a2_S.bin 1 adapt 400 1e-7 1 0 5 "" 1 >> a2_S_1.log
+./eng_a2 a2_S.bin 1 adapt 60 1e-7 1 1 2 "" 1 >> a2_S60_1.log; echo DONE1 >> a3_prog.log

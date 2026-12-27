@@ -1,0 +1,14 @@
+0.500 F3up counted 35 nets moved by over d/2, worst twin 18, lesser twin 17, mean of twins 18 median move of ln h +0.0325 nets within 5% of the line 3
+0.500 F3dn counted 35 nets moved by over d/2, worst twin 18, lesser twin 17, mean of twins 18 median move of ln h -0.0324 nets within 5% of the line 1
+0.333 F3up counted 40 nets moved by over d/2, worst twin 22, lesser twin 20, mean of twins 20 median move of ln h +0.0376 nets within 5% of the line 2
+0.333 F3dn counted 40 nets moved by over d/2, worst twin 22, lesser twin 20, mean of twins 20 median move of ln h -0.0396 nets within 5% of the line 1
+0.500 F3up count with d moved by -2, 0, +2 of its errors {-2: np.int64(19), 0: np.int64(18), 2: np.int64(18)}
+0.500 F3dn count with d moved by -2, 0, +2 of its errors {-2: np.int64(18), 0: np.int64(18), 2: np.int64(18)}
+0.333 F3up count with d moved by -2, 0, +2 of its errors {-2: np.int64(22), 0: np.int64(22), 2: np.int64(22)}
+0.333 F3dn count with d moved by -2, 0, +2 of its errors {-2: np.int64(22), 0: np.int64(22), 2: np.int64(22)}
+F1 0.500 counted 35 sign right 34 err<=d/2 17 err>=d 12 | settled 58 W<d/2 6 W>=bar 44 nets with W<0.05: 7, over 0.10: 46
+F1 0.333 counted 40 sign right 38 err<=d/2 21 err>=d 13 | settled 57 W<d/2 1 W>=bar 47 nets with W<0.05: 0, over 0.10: 51
+F2 0.500 counted 35 sign right 21 err<=d/2 5 err>=d 17 | settled 58 W<d/2 0 W>=bar 58 nets with W<0.05: 0, over 0.10: 58
+F2 0.333 counted 40 sign right 25 err<=d/2 6 err>=d 17 | settled 57 W<d/2 0 W>=bar 57 nets with W<0.05: 0, over 0.10: 57
+F3 0.500 counted 35 sign right 34 err<=d/2 24 err>=d 3 | settled 58 W<d/2 14 W>=bar 1 nets with W<0.05: 38, over 0.10: 10
+F3 0.333 counted 40 sign right 39 err<=d/2 24 err>=d 2 | settled 57 W<d/2 22 W>=bar 3 nets with W<0.05: 32, over 0.10: 15

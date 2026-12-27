@@ -1,0 +1,23 @@
+from ph import *
+print("Q5a: weak motion e, r->0; S full rank fixed vs S=E R E^H (what the equation itself has at the first age)")
+def show(name,mk):
+    print(name)
+    for r in (1e-2,1e-4,1e-6,1e-8):
+        R,S=mk(r); M=cap(R,S,1e-3*min(r,1e-3)*1e-2); K=np.linalg.pinv(np.linalg.cholesky(R))@M@np.linalg.cholesky(sy(S)+0*R)
+        gap=(fval(R,S,M)-gval(np.linalg.cholesky(R),np.linalg.cholesky(S),clip(K)))
+        n=len(R); print("  r %.0e  S_ee %.3f S_ee/r %.0e | free part 1/(S^-1)_ee over r %.2e | |M e| %.4f, /sqrt(r) %.2f  M_ee %.4f | gap/r %.0e low(R-MSM)/r %.0e"%(r,S[-1,-1].real,S[-1,-1].real/r,1/np.linalg.inv(S)[-1,-1].real/r,np.linalg.norm(M[:,-1]),np.linalg.norm(M[:,-1])/r**.5,M[-1,-1].real,gap/r,np.linalg.eigvalsh(R-M@S@M)[0]/r))
+D=lambda r:np.diag([1,r])+0j
+show("(i) S fixed, full rank",lambda r:(D(r),np.array([[2.25,.6],[.6,.5]])+0j))
+E1=np.array([[1.5,0],[.7,.9]]); show("(ii) E=[[1.5,0],[.7,.9]], S=E R E^H: fed strongly by motion 1",lambda r:(D(r),E1@D(r)@H(E1)))
+E2=np.array([[.9,0],[.7,.9]]); show("(iii) same, motion 1 only decays (.9)",lambda r:(D(r),E2@D(r)@H(E2)))
+E3=np.array([[1.5,0],[0,2]]); show("(iv) unfed, E diagonal",lambda r:(D(r),E3@D(r)@H(E3)))
+print("Is the limit dependent on the path?  steady: S=E R E^H, A=A0+eps Z")
+rng=np.random.default_rng(5); c=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/2**.5
+for n,k in ((3,1),(4,2)):
+    E=np.eye(n)+.6*c(n,n); A0=c(n,n); A0[n-k:]=0
+    for eps in (1e-2,1e-3,1e-4):
+        G=[]; T=[]
+        for p in range(3):
+            Z=np.random.default_rng(100+p); Z=Z.normal(size=(n,n))+1j*Z.normal(size=(n,n)); A=A0+eps*Z; R=A@H(A);S=E@R@H(E)
+            M=cap(R,S,1e-5*eps**2); G.append(M@E); T.append(M@E@A)
+        print("  n=%d, empty %d, eps %.0e: max difference between 3 paths  M G: %.3f   survivors M G A: %.1e ; |MG e| %.3f"%(n,k,eps,max(np.linalg.norm(a-b) for a in G for b in G),max(np.linalg.norm(a-b) for a in T for b in T),np.linalg.norm(G[0][:,-1])))

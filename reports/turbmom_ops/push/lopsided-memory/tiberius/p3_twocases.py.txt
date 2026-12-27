@@ -1,0 +1,66 @@
+"""Check 3. Explicit ensembles of exact, steady, forced Navier-Stokes flows with the same pair averages.
+Flow: u = lam*(A sin z + C cos y, B sin x + A cos z, C sin y + B cos x), curl u = u, held by the force nu*u. Any orientation Q
+(uniform on the sphere), both hands. Energy of the wave along n_i = Q e_i: lam^2 (1 + s n_i.S.n_i).
+Kick a exp(ik.x); path response G_k(tau) = mean over the space of exp(-ik.x) dv(x|tau), across k. Stepped in age:
+ d(du)/dt = -P[(u.grad)du+(du.grad)u]+nu lap du;  d(xi)/dt = -(u.grad)xi+du+(xi.grad)u  (path shift);  d(psi)/dt=-(u.grad)psi (label wave)
+ G = mean of psi*(du + (xi.grad)u). G = G0 P + s (U1 PSP + U2 (n.S.n) P)."""
+import numpy as np, sys
+NU=0.1; K=2.0
+def waves(A,B,C):
+    w={}
+    def put(ax,s,vsin,vcos):
+        for sg in (1,-1):
+            w[(ax,sg)]=(np.array(vsin)*(-0.5j*sg)+np.array(vcos)*0.5).astype(complex)
+    put(2,1,(A,0,0),(0,A,0)); put(0,1,(0,B,0),(0,0,B)); put(1,1,(0,0,C),(C,0,0)); return w
+def shift(f,ax,sg):                       # multiply by exp(i sg x_ax); last three axes = wave offset, cut at the edge
+    g=np.zeros_like(f); a=f.ndim-3+ax; s1=[slice(None)]*f.ndim; s2=list(s1)
+    if sg>0: s1[a]=slice(1,None); s2[a]=slice(None,-1)
+    else: s1[a]=slice(None,-1); s2[a]=slice(1,None)
+    g[tuple(s1)]=f[tuple(s2)]; return g
+def series(k,amp,nu,N,T,nt,order=6):
+    """k (nd,3). returns G_ia at ages 0, T/nt, ..., T: (nt+1, nd,3,3). Steps in age, each a Taylor step of given order"""
+    nd=len(k); n=np.arange(-N,N+1); off=np.stack(np.meshgrid(n,n,n,indexing='ij'))
+    q=k.T.reshape(3,nd,1,1,1,1)+off[:,None,None]; q=q.astype(float)          # waves of du, xi
+    qm=-k.T.reshape(3,nd,1,1,1,1)+off[:,None,None]                          # waves of psi
+    q2=(q**2).sum(0); w=waves(*amp); M=2*N+1; h=T/nt
+    kk=k/np.linalg.norm(k,axis=1)[:,None]; Pk=np.eye(3)-kk[:,:,None]*kk[:,None,:]
+    d=np.zeros((3,nd,3,M,M,M),complex); d[:,:,:,N,N,N]=Pk.transpose(1,0,2)
+    xi=np.zeros_like(d); psi=np.zeros((1,nd,1,M,M,M),complex); psi[...,N,N,N]=1
+    qv={key:np.einsum('i,i...->...',v,q)[None] for key,v in w.items()}; qmv={key:np.einsum('i,i...->...',v,qm)[None] for key,v in w.items()}
+    def advect(f,Q):                    # (u.grad) f ; u_i d_i with the wave of f before the shift
+        o=0
+        for (ax,sg),v in w.items(): o=o+shift(1j*Q[(ax,sg)]*f,ax,sg)
+        return o
+    def gradu(f):                       # (f.grad) u
+        o=0
+        for (ax,sg),v in w.items(): o=o+shift(1j*sg*f[ax][None]*v.reshape(3,1,1,1,1,1),ax,sg)
+        return o
+    def G(): return ((d+gradu(xi))*psi[0,:,:,::-1,::-1,::-1][None]).sum((-1,-2,-3)).transpose(1,0,2)
+    out=[G()]
+    for step in range(nt):
+        a,x,s=d,xi,psi
+        for m in range(1,order+1):
+            r=-(advect(a,qv)+gradu(a)); r=r-q*(q*r).sum(0)[None]/q2[None]-nu*q2[None]*a
+            a,x,s=r*h/m,(-advect(x,qv)+a+gradu(x))*h/m,-advect(s,qmv)*h/m
+            d=d+a; xi=xi+x; psi=psi+s
+        out.append(G())
+    return np.einsum('dij,mdjl,dlo->mdio',Pk,np.array(out),Pk)
+def answer(lam,nu,N,T,nt,nmu,nph,h=0.02):
+    x,wx=np.polynomial.legendre.leggauss(nmu); mu=(1+x)/2; ph=2*np.pi*(np.arange(nph)+.5)/nph
+    mu,ph=[z.ravel() for z in np.meshgrid(mu,ph,indexing='ij')]; W=np.repeat(wx/2,nph)/nph
+    e=np.stack([np.sqrt(1-mu**2)*np.cos(ph),np.sqrt(1-mu**2)*np.sin(ph),mu],1); k=K*e
+    P=np.eye(3)-e[:,:,None]*e[:,None,:]
+    G0=np.einsum('d,mdii->m',W,series(k,(lam,)*3,nu,N,T,nt)).real/2
+    I1=0;I2=0
+    for i,name in enumerate(((0,1,0),(0,0,1),(1,0,0))):       # B: wave along x, C: along y, A: along z
+        a=lam*np.sqrt(1+h*np.array(name)); b=lam*np.sqrt(1-h*np.array(name))
+        dG=(series(k,a,nu,N,T,nt)-series(k,b,nu,N,T,nt)).real/(2*h)
+        Mi=-np.eye(3)/3; Mi[i,i]+=1
+        I1=I1+np.einsum('d,mdij,dij->m',W,dG,np.einsum('dij,jl,dlo->dio',P,Mi,P)); I2=I2+np.einsum('d,mdii,d->m',W,dG,np.einsum('di,ij,dj->d',e,Mi,e))
+    U=np.linalg.solve(np.array([[7/3,-2/3],[-2/3,4/3]]),np.stack([I1,I2]))
+    return G0,U[0],U[1]
+if __name__=="__main__":
+    N,nt,nmu,nph=[int(v) for v in sys.argv[1:5]]; T=2.4; lams=(0.5,1.0)
+    r=np.array([answer(l,NU,N,T,nt,nmu,nph) for l in lams]); np.save(f"p3_{N}_{nt}_{nmu}.npy",r)
+    print("cut N, steps, directions",N,nt,nmu,nph)
+    for t in range(0,nt+1,nt//8): print(f" age {t*T/nt:.1f}  G0 {r[0,0,t]:+.4f} {r[1,0,t]:+.4f} | U1 {r[0,1,t]:+.5f} {r[1,1,t]:+.5f} | U2 {r[0,2,t]:+.5f} {r[1,2,t]:+.5f}   (weak, strong)")

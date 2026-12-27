@@ -1,0 +1,11 @@
+# do the programs work? nets outside the marked sets (3001 to 3003). My F1,F2,F3 against the author's script; DIA weak limit, step, balance
+import time
+from fl import *; from net import net,TR,Bt; import cordula_forms as cf
+for s in (3001,3002,3003):
+    A,n,F=net(s); N=Net(A,TR,n,F); c0=1/np.sqrt(abs(A).max()*abs(Bt(A,F)).max()/n.mean()**2)
+    for g in (.5,2,8):
+        for f in ('F1','F2','F3'):
+            t=time.time(); x=steady(N,g*c0,f); t1=time.time()-t; t=time.time(); E,T=cf.solve(A,TR,n,F,g*c0,f); print(s,g,f,'mine against script: E %.0e T %.0e'%(abs(x[0]/E-1).max(),abs(x[1]-T).max()),'%.2fs %.2fs'%(t1,time.time()-t))
+        for k in (1,.5): t=time.time(); E,T,st,S_,mn=dia(N,g*c0,k,True); print(s,g,'DIA steps',S_,'unsteady %.0e'%st,'balance %.0e'%(N.n@(E-F)/hh(N,E)),'h %.5f'%hh(N,E),'T from E %.0e'%abs(n*(E-F)-g*c0*N.Gm@T).max(),'%.1fs'%(time.time()-t))
+        x=steady(N,g*c0,'Edw'); y=steady(N,g*c0,'fixed'); print('  Edwards',x and round(hh(N,x[0]),5),'fixed',round(hh(N,y[0]),5),flush=True)
+    c=.02*c0; a=[hh(N,dia(N,c)[0]),hh(N,steady(N,c,'Edw')[0]),hh(N,steady(N,c,'fixed')[0])]; print('weak, over fixed memory',np.array(a)/a[2])

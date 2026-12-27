@@ -1,0 +1,29 @@
+"""k_x = 0 only: L = lift-up alone (no phases), all real. Two motions lasting with top(mu)<0?  constrained search."""
+import sys
+from lib import *
+from scipy.optimize import minimize
+import time
+n,nu=int(sys.argv[1]),int(sys.argv[2]); rng=np.random.default_rng(int(sys.argv[3])); r=2; tl=np.tril_indices(n); m=len(tl[0]); nv=n-nu
+def un(v):
+    c=np.zeros((n,n));c[tl]=v[:m];R=c@c.T+.05*np.eye(n); d=np.zeros((n,n));d[tl]=v[m:2*m];h=d@d.T+.05*np.eye(n); L=np.zeros((n,n));L[:nu,nu:]=v[2*m:2*m+nu*nv].reshape(nu,nv)
+    o=2*m+nu*nv; G=v[o:o+2*n].reshape(n,2); l=np.array([[v[o+2*n],0],[v[o+2*n+1],v[o+2*n+2]]]); w=v[o+2*n+3]; return L,h,R,G,l@l.T,np.array([[0,w],[-w,0]])
+dim=2*m+nu*nv+2*n+4
+def eq(v):
+    L,h,R,G,l,K=un(v); N=np.linalg.solve(R,G); X=G.T@N; return np.concatenate([((L-h)@G-G@K-N@l).ravel(),[X[0,0]-1,X[0,1],X[1,1]-1]])
+def ob(v):
+    L,h,R,*_=un(v);A=L-h; s=max(np.linalg.eigvalsh(A@R+R@A.T)[-1]/2,1e-9);mus=np.concatenate([[0],np.geomspace(1e-4,1,50)*s])
+    x=np.linalg.eigvals(A[None]-mus[:,None,None]*np.linalg.inv(R)).real.max(-1); b=60.; return (x.max()+np.log(np.exp(b*(x-x.max())).sum())/b)+1e-4*(v@v)
+t0=time.time();best=9
+while time.time()-t0<float(sys.argv[4]):
+    s=minimize(ob,rng.normal(size=dim)*1.5,method='SLSQP',constraints={'type':'eq','fun':eq},options={'maxiter':250})
+    if np.abs(eq(s.x)).max()>1e-8: continue
+    L,h,R,G,l,K=un(s.x); tt=top(L-h,R,2000)
+    if tt[1]<best: 
+        best=tt[1];print(n,nu,'best',tt,'turning',K[0,1],'lam',np.linalg.eigvalsh(l),flush=True); np.savez(f'lift_{n}{nu}.npz',L=L,h=h,R=R,G=G)
+    if best<-.05:break
+if best<0:
+    print('eig h',np.linalg.eigvalsh(h),'E',L[:nu,nu:])
+    q=np.linalg.qr(rng.normal(size=(n,n)))[0][:2]
+    for lab,W in(('G=1',None),('state',G@q)):
+        for dt in(.05,.025):
+            o,_,_=march(L if W is None else L-h,R,150,dt,W=W,h=h if W is None else None);print(lab,dt,'size 75,150',o[len(o)//2-1]**.5,o[-1]**.5,flush=True)

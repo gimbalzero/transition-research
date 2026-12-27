@@ -1,0 +1,12 @@
+cube |n|<=1                waves 26, complete quartets 90, curl 3e-16, rule miss 1e-15, spin quartets with extra patterns 324
+    sign per wave trio:      trios    22  keep the rule 2^10  renamings 2^10
+    sign per wave+spin trio: trios   176  keep the rule 2^23  renamings 2^23
+ball |k|<2.05              waves 34, complete quartets 157, curl 3e-16, rule miss 1e-15, spin quartets with extra patterns 396
+    sign per wave trio:      trios    41  keep the rule 2^14  renamings 2^14
+    sign per wave+spin trio: trios   328  keep the rule 2^31  renamings 2^31
+shell 1.3<|k|<2.1          waves 30, complete quartets 17, curl 3e-16, rule miss 6e-16, spin quartets with extra patterns 0
+    sign per wave trio:      trios    17  keep the rule 2^15  renamings 2^12
+    sign per wave+spin trio: trios   136  keep the rule 2^99  renamings 2^27
+thin shell 1.35<|k|<1.8    waves 16, complete quartets 8, curl 2e-16, rule miss 0e+00, spin quartets with extra patterns 0
+    sign per wave trio:      trios     2  keep the rule 2^2  renamings 2^2
+    sign per wave+spin trio: trios    16  keep the rule 2^16  renamings 2^7

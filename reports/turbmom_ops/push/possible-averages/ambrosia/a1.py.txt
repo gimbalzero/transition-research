@@ -1,0 +1,38 @@
+from net import *; from io_net import dump; from wall import bedW,stateW; import subprocess,os; from scipy.optimize import minimize
+S5='i ii iii iv v'.split(); rng=np.random.default_rng(2100)
+def cedge(z,Rs,f,nm):
+    dump('a1.bin',[(z,nm,Rs)]); subprocess.run(['./eng','a1.bin',str(f),'rhs','0','0','1','0','1','a1.out'],check=True); o=np.fromfile('a1.out',complex if nm=='W' else float).reshape((len(Rs),z.N,z.n,z.n)); Lb=z.L
+    res=[]
+    for R,x in zip(Rs,o):
+        l=Lb@R+R@H(Lb); N=x-l; res.append(np.nan if abs(N).max()<1e-9*abs(l).max() else edge(R,N))   # N zero up to rounding (at most one swirl of a trio filled): no answer
+    return np.array(res)
+def rnd(z,nm):
+    n=z.n; R=np.zeros((z.N,n,n),complex); M=4 if nm=='W' else z.N
+    for i in range(M):
+        r=rng.integers(0,n) if rng.random()<.8 else n; s=np.exp(rng.normal()*2)
+        A=rng.normal(size=(n,r))+(1j*rng.normal(size=(n,r)) if nm=='W' else 0); R[i]=s*A@H(A)
+    if nm=='W': R[4:]=R[:4].conj()
+    t=np.einsum('aii->',R).real; return R/t if t>0 else rnd(z,nm)
+for nm in('S','S+','W'):
+    nets=[bedW()] if nm=='W' else [bedS((1001 if nm=='S' else 1101)+s,nm=='S+') for s in range(5)]
+    for f in(0,1):
+        lo=[];cnt=0
+        for z in nets:
+            z.labels(.02,300 if nm=='W' else 100,14); st=stateW if nm=='W' else (lambda z,s:startS(s,z.N)); a=cedge(z,[st(z,s) for s in('ii','iii','iv')],f,nm); b=cedge(z,[rnd(z,nm) for _ in range(1000//len(nets))],f,nm); x=np.r_[a,b]; cnt+=np.isfinite(x).sum(); lo.append(np.nanmin(x))
+        print('A1 %-2s W%d least over largest: starts and 1000 random: %.2e  (%d with a kernel)'%(nm,f,min(lo),cnt),flush=True)
+# search downhill on S (edge direction of leg a, b, c rank-one or empty)
+rng=np.random.default_rng(2101); z=bedS(1001); z.labels(.02,60,8)
+for f in('W0','W1'):
+    best=[]
+    for q in range(20):
+        e=int(rng.integers(0,3))
+        def fun(p):
+            v=p.reshape(3,2,2).copy(); v[e,:,1]=0; R=(v@np.swapaxes(v,1,2)).astype(complex); R/=np.einsum('aii->',R).real+1e-300; x=edge(R,z.Nf(R,f)); return x if np.isfinite(x) else 1.
+        r=minimize(fun,rng.normal(size=12),method='Nelder-Mead',options=dict(maxfev=250)); best.append(r.fun)
+    print('A1 search',f,'worst of 20: %.2e'%min(best),flush=True)
+# fail control: settled rule with linear memory only
+def N2(z,g,R):
+    I=np.eye(2); L=[l for l in z.L]; K=np.linalg.inv(-(np.kron(np.kron(L[0],I),I)+np.kron(np.kron(I,L[1]),I)+np.kron(np.kron(I,I),L[2]))); t=[g*x for x in z.ts[0]]
+    s=ein('mno,jn,lo->mjl',t[0],R[1],R[2])+ein('mno,im,lo->inl',t[1],R[0],R[2])+ein('mno,im,jn->ijo',t[2],R[0],R[1]); X=(K@s.ravel()).reshape(2,2,2)
+    o=[ein('ijl,mjl->im',t[0],X),ein('ijl,inl->jn',t[1],X),ein('ijl,ijo->lo',t[2],X)]; return np.array([q+q.T for q in o])
+print('A1 fail control (settled, no damping of trios): ',' '.join('%.2f'%min(edge(startS(k,3).real,N2(bedS(s),1.,startS(k,3).real)) for k in('ii','iii','iv')) for s in range(1001,1006)))

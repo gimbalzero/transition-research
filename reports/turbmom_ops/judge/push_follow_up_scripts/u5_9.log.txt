@@ -1,0 +1,28 @@
+c 9.0 laminar: largest growth -0.923
+E 0.0100 q +0.0011 rate 1e-03 rounds 1 moved 0.0% <uv> 0.000 lowest all 0e+00 own 0e+00 cuts 0 maps 0 0s
+E 0.0130 q +0.0014 rate 9e-06 rounds 2 moved 0.0% <uv> 0.000 lowest all 0e+00 own 0e+00 cuts 0 maps 0 2s
+E 0.0169 q +0.0018 rate 1e-06 rounds 2 moved 0.0% <uv> 0.001 lowest all 0e+00 own 0e+00 cuts 0 maps 0 3s
+E 0.0220 q +0.0024 rate 2e-06 rounds 2 moved 0.0% <uv> 0.001 lowest all 0e+00 own 0e+00 cuts 0 maps 0 4s
+E 0.0286 q +0.0031 rate 3e-06 rounds 2 moved 0.0% <uv> 0.001 lowest all 0e+00 own 0e+00 cuts 0 maps 0 6s
+E 0.0371 q +0.0041 rate 5e-06 rounds 2 moved 0.0% <uv> 0.001 lowest all 0e+00 own 0e+00 cuts 0 maps 1 8s
+E 0.0483 q +0.0053 rate 8e-06 rounds 2 moved 0.0% <uv> 0.002 lowest all 0e+00 own 0e+00 cuts 0 maps 1 9s
+E 0.0627 q +0.0069 rate 1e-05 rounds 2 moved 0.0% <uv> 0.002 lowest all 0e+00 own 0e+00 cuts 0 maps 1 10s
+E 0.0816 q +0.0090 rate 2e-05 rounds 2 moved 0.1% <uv> 0.003 lowest all 0e+00 own 0e+00 cuts 1 maps 2 12s
+E 0.1060 q +0.0117 rate 4e-05 rounds 2 moved 0.1% <uv> 0.004 lowest all 0e+00 own 0e+00 cuts 1 maps 3 13s
+E 0.1379 q +0.0153 rate 7e-05 rounds 2 moved 0.1% <uv> 0.005 lowest all 0e+00 own 0e+00 cuts 1 maps 7 15s
+E 0.1792 q +0.0200 rate 1e-04 rounds 2 moved 0.1% <uv> 0.007 lowest all 0e+00 own 0e+00 cuts 1 maps 9 17s
+E 0.2330 q +0.0261 rate 2e-04 rounds 2 moved 0.2% <uv> 0.009 lowest all 0e+00 own 0e+00 cuts 1 maps 14 18s
+E 0.3029 q +0.0342 rate 4e-04 rounds 2 moved 0.2% <uv> 0.011 lowest all 0e+00 own 0e+00 cuts 1 maps 18 20s
+E 0.3937 q +0.0450 rate 7e-04 rounds 2 moved 0.3% <uv> 0.015 lowest all 0e+00 own 0e+00 cuts 1 maps 20 22s
+E 0.5119 q +0.0593 rate 2e-06 rounds 3 moved 0.4% <uv> 0.019 lowest all 0e+00 own 0e+00 cuts 1 maps 29 26s
+same branch, now the stirring given and E free
+q 0.1009 E 0.8348 <uv> 0.032 moved 38.5% rate 3e-04 lowest own -4e-13
+q 0.1715 E 1.3237 <uv> 0.053 moved 36.7% rate 1e-03 lowest own -2e-12
+q 0.2916 E 2.0084 <uv> 0.087 moved 33.7% rate 6e-05 lowest own 0e+00
+q 0.4956 E 2.8368 <uv> 0.138 moved 28.8% rate 2e-04 lowest own 0e+00
+q 0.8426 E 3.6158 <uv> 0.210 moved 21.1% rate 6e-04 lowest own -8e-10
+q 1.4324 E 4.0813 <uv> 0.293 moved 12.1% rate 5e-05 lowest own 0e+00
+q 2.4351 E 4.1136 <uv> 0.373 moved 14.2% rate 1e-04 lowest own 0e+00
+q 4.1397 E 3.8538 <uv> 0.453 moved 29.2% rate 5e-04 lowest own 0e+00
+q 7.0374 E 3.6359 <uv> 0.517 moved 45.1% rate 8e-04 lowest own 0e+00
+   q 11.964 refused 

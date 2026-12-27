@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia
+./eng_a2 a2_W.bin 1 traj 400 0.1 5 0 1 >> a2_W_1.log
+for p in 0 1 2 3 4; do for f in 0 1; do ./eng_a2 a2_S.bin $f adapt 400 1e-7 1 $p 5 "" 1 >> a2_S_$f.log; done; done
+./eng_a2 a2_W.bin 1 traj 400 0.05 5 0 1 >> a2_W_1.log; echo DONE >> a2_W_1.log

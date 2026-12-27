@@ -1,0 +1,48 @@
+"""F4 (Cordula): F1 with the loss of four-swirl states taken from the couplings themselves. No fitted number.
+   X = N4/2 + ( N4^2/4 + c^2 S/2 )^(1/2),   S = W W' + V'V     (matrices on the four-swirl states)
+   W: trio -> four swirls (as F1), V: four -> five swirls by the same rule. Theta=X^-1 replaces th=1/N4 in F1.
+   Gam0 = N3 + c^2[ W'Theta W + (b'Theta W - W'Theta b)/2 ],  G = b'Theta b/4,  L0=Gam0^-1,  r=c(L0+c^2 L0'G L0)beta
+   ONE assumption: the step four->five has the same strength and memory as the step three->four (rungs alike); arrow: + root."""
+import numpy as np
+from collections import Counter, defaultdict
+from forms import Net, _energies
+class Net2(Net):
+    def __init__(o,A,trios):
+        super().__init__(A,trios); by=defaultdict(list)
+        for s,S in enumerate(o.tr):
+            for p,i in enumerate(S): by[i].append((s,p))
+        key={}; e=[]
+        for k,K in enumerate(o.states):
+            m=Counter(K)
+            for i in m:
+                for s,p in by[i]:
+                    q=Counter(m); f=np.sqrt(m[i]); q[i]-=1
+                    for y,x in enumerate(o.tr[s]):
+                        if y!=p: q[x]+=1; f*=np.sqrt(q[x])
+                    Q=tuple(sorted(q.elements())); e.append((key.setdefault(Q,len(key)),k,s,p,f))
+        o.nq=len(key); a=np.array(e); o.q2,o.k2,o.s2,o.p2=a[:,:4].astype(int).T; o.f2=a[:,4]
+    def S(o,al,be,W,up=.5,down=.5):
+        V=np.zeros((o.nq,o.nk)); np.add.at(V,(o.q2,o.k2),o.f2*(al[o.s2,o.p2]-be[o.s2]/2)); return down*(W@W.T)+up*(V.T@V),V
+def theta(N4,S2,c):
+    M=np.diag(N4**2/4)+c*c*S2; w,U=np.linalg.eigh((M+M.T)/2); return np.linalg.inv(np.diag(N4/2)+(U*np.sqrt(np.maximum(w,0)))@U.T)
+def L(net,E,n,c,up=.5,down=.5):
+    P,al,be,W,b,N4=net.WbN(E,n); S2,V=net.S(al,be,W,up,down); Th=theta(N4,S2,c); n3=n[net.TR].sum(1)
+    X=W.T@Th@b; L0=np.linalg.inv(np.diag(n3)+c*c*(W.T@Th@W+(X.T-X)/2)); return P,be,L0+c*c*L0.T@(b.T@Th@b/4)@L0
+def solve_F4(A,trios,n,F,c,net=None,up=.5,down=.5):
+    """up=down=1/2 is the form; other values only show what the assumption decides"""
+    n=np.asarray(n,float);F=np.asarray(F,float);net=net or Net2(A,trios)
+    def T(E,cc): P,be,M=L(net,E,n,cc,up,down); return cc*np.sqrt(P)*(M@be)
+    E,i=_energies(net,n,F,T,c,tol=1e-11)
+    if not i['ok']: E,i=_energies(net,n,F,T,c,tol=1e-9)      # rounding floor when some n are tiny
+    return E,T(E,c*i['reached']),i
+def solve(A,trios,n,F,c):
+    E,T,i=solve_F4(A,trios,n,F,c)
+    if not i['ok']: raise RuntimeError('not solved, reached %.3f of c'%i['reached'])
+    return E,T
+def rhs(net,n,F,c):
+    """in time, y=(e=ln(E)/2, r): de=-n+nF/E+c sum alpha r ;  dr=c beta - L^-1 r"""
+    N=len(n)
+    def f(t,y):
+        E=np.exp(2*y[:N]); P,al,be=net.ab(E); de=-n+n*F/E; np.add.at(de,net.TR,c*al*y[N:,None]); M=L(net,E,n,c)[2]
+        return np.concatenate([de,c*be-np.linalg.solve(M,y[N:])])
+    return f

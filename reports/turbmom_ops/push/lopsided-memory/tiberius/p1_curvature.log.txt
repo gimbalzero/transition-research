@@ -1,0 +1,2 @@
+3 waves (one trio): largest relative difference 4.1e-16;  control, formula at half size: 0.50;  uniform velocity of size 100 added changes it by 1.9e-16
+6 waves: largest relative difference 5.7e-16;  control, formula at half size: 0.50;  uniform velocity of size 100 added changes it by 1.6e-16

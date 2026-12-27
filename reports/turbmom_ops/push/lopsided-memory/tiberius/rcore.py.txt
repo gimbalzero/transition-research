@@ -1,0 +1,56 @@
+"""Path response of a small kick exp(ik.x) in a FROZEN flow u = sum of waves (any divergence-free u is an exact steady solution under the
+steady force f = P(u.grad u) - nu lap u). Same three linear equations as p3, on a lattice of any basis of flow waves."""
+import numpy as np
+NU=0.1; KM=2.0
+def shift(f,o):
+    g=np.zeros_like(f); s1=[slice(None)]*f.ndim; s2=list(s1); d=len(o)
+    for i,m in enumerate(o):
+        a=f.ndim-d+i
+        if m>0: s1[a]=slice(m,None); s2[a]=slice(None,-m)
+        elif m<0: s1[a]=slice(None,m); s2[a]=slice(-m,None)
+    g[tuple(s1)]=f[tuple(s2)]; return g
+class Kick:
+    def __init__(s,basis,w,e,N,nu=NU,K=KM):          # w {offset: amplitude}; e (nd,3) unit kick directions
+        b=np.array(basis,float); d=len(b); nd=len(e); k=K*e; s.d=d; s.w=w; s.nu=nu
+        off=np.stack(np.meshgrid(*[np.arange(-N,N+1)]*d,indexing='ij')); o=np.tensordot(b.T,off,1)
+        one=(1,)*d; s.q=k.T.reshape((3,nd,1)+one)+o[:,None,None]; s.qm=-k.T.reshape((3,nd,1)+one)+o[:,None,None]; s.q2=(s.q**2).sum(0)
+        s.uq={m:np.einsum('i,i...->...',v,s.q)[None] for m,v in w.items()}; s.uqm={m:np.einsum('i,i...->...',v,s.qm)[None] for m,v in w.items()}
+        s.b={m:np.array(m)@b for m in w}; s.P=np.eye(3)-e[:,:,None]*e[:,None,:]
+        M=(2*N+1,)*d; c=(N,)*d; dd=np.zeros((3,nd,3)+M,complex); dd[(slice(None),)*3+c]=s.P.transpose(1,0,2)
+        ps=np.zeros((1,nd,1)+M,complex); ps[(slice(None),)*3+c]=1; s.y=(dd,np.zeros_like(dd),ps)
+    def adv(s,f,Q): return sum(shift(1j*Q[m]*f,m) for m in s.w)
+    def gu(s,f): return sum(shift(1j*np.tensordot(s.b[m],f,1)[None]*v.reshape((3,)+(1,)*(f.ndim-1)),m) for m,v in s.w.items())
+    def L(s,y):
+        a,x,p=y; r=-(s.adv(a,s.uq)+s.gu(a)); r=r-s.q*(s.q*r).sum(0)[None]/s.q2[None]-s.nu*s.q2[None]*a
+        return r,-s.adv(x,s.uq)+a+s.gu(x),-s.adv(p,s.uqm)
+    def out(s,dv,ps):
+        fl=ps[0][(slice(None),slice(None))+(slice(None,None,-1),)*s.d]
+        return np.einsum('dij,djl,dlo->dio',s.P,(dv*fl[None]).sum(tuple(range(-s.d,0))).transpose(1,0,2),s.P)
+    def run(s,T,nt,order=6):
+        y=s.y; h=T/nt; G=[s.out(y[0]+s.gu(y[1]),y[2])]
+        for _ in range(nt):
+            z=y
+            for m in range(1,order+1): z=tuple(q*h/m for q in s.L(z)); y=tuple(p+q for p,q in zip(y,z))
+            G.append(s.out(y[0]+s.gu(y[1]),y[2]))
+        return np.array(G)
+    def coef(s,n):                                      # exact age coefficients 0..n (needs N>=n)
+        y=s.y; D=[];S=[]
+        for m in range(n+1):
+            if m: y=tuple(q/m for q in s.L(y))
+            D.append(y[0]+s.gu(y[1])); S.append(y[2])
+        return np.array([sum(s.out(D[b],S[a-b]) for b in range(a+1)) for a in range(n+1)])
+def sphere(nmu,nph):
+    x,w=np.polynomial.legendre.leggauss(nmu); ph=2*np.pi*(np.arange(nph)+.5)/nph; m,p=[z.ravel() for z in np.meshgrid(x,ph,indexing='ij')]
+    r=np.sqrt(1-m**2); return np.stack([r*np.cos(p),r*np.sin(p),m],1),np.repeat(w/2,nph)/nph
+def U(G,m,e,W):                                         # orientation mean of G (m:S), as (U1,U2) of U1 PSP + U2 (n.S.n)P
+    m=m-np.eye(3)*np.trace(m)/3; P=np.eye(3)-e[:,:,None]*e[:,None,:]
+    I1=np.einsum('d,tdij,dij->t',W,G.real,np.einsum('dij,jl,dlo->dio',P,m,P)); I2=np.einsum('d,tdii,d->t',W,G.real,np.einsum('di,ij,dj->d',e,m,e))
+    return np.linalg.solve(np.array([[7/3,-2/3],[-2/3,4/3]]),np.stack([I1,I2]))
+def tint(t,y): return np.concatenate([np.zeros(y.shape[:-1]+(1,)),np.cumsum((y[...,1:]+y[...,:-1])/2*np.diff(t),-1)],-1)
+def readings(t,G0,A,B):                                 # D5 new: time integrals to the ages where G0 = .6,.45,.3
+    a,b=tint(t,A),tint(t,B); r=[]
+    for g in (.6,.45,.3):
+        if G0.min()>g: r.append((g,None)); continue
+        i=np.argmax(G0<g); f=(G0[i-1]-g)/(G0[i-1]-G0[i]); x=a[:,i-1]*(1-f)+a[:,i]*f; y=b[:,i-1]*(1-f)+b[:,i]*f
+        r.append((g,round(t[i-1]+f*(t[i]-t[i-1]),2),x.round(4).tolist(),y.round(4).tolist(),round(float(np.linalg.norm(x-y)/max(np.linalg.norm(x),np.linalg.norm(y))),3)))
+    return r

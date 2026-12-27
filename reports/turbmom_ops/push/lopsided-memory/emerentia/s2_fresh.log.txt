@@ -1,0 +1,3 @@
+net 3 ordered trios 12 worst miss 1.2e-14 half source misses by at least 0.50
+net 6 ordered trios 48 worst miss 4.0e-14 half source misses by at least 0.50
+net 13 ordered trios 264 worst miss 2.5e-14 half source misses by at least 0.50

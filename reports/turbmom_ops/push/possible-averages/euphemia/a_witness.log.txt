@@ -1,0 +1,16 @@
+door: least f'Nf / largest eigenvalue, 1000 border states: 0.00e+00   energy of the trio: 2.6e-16
+smooth at R_a=0 (finite strength): slope from step 1e-3,1e-4,1e-5: [138.5008, 138.5009, 138.5009] one-sided [138.4411, 138.495, 138.5003]
+weak settled flow, all legs stirred: worst |N-N2|/|N2| over 20 nets at e=1e-4..1e-14: 3.7e+00 5.7e-01 9.0e-04 9.0e-07 9.0e-10 9.0e-13
+weak settled flow, leg a not stirred: worst |N-N2|/|N2| over 20 nets at e=1e-4..1e-14: 0.0e+00 1.7e-01 3.3e-03 4.3e-04 4.4e-05 4.4e-06
+g=0.1, 12 starts to t=20 (S reversed at 10), BDF tol 1e-07: finished 12, least eigenvalue/trace -1.4e-17, end traces [355.203 350.994 367.081 144.91   18.218  23.231  19.11   14.443  25.549
+  86.801 106.949  20.671]
+g=0.1, 12 starts to t=20 (S reversed at 10), BDF tol 1e-09: finished 12, least eigenvalue/trace -1.4e-17, end traces [355.203 350.994 367.081 144.91   18.218  23.231  19.11   14.443  25.549
+  86.801 106.949  20.671]
+g=0.1, 12 starts to t=20 (S reversed at 10), Radau tol 1e-07: finished 12, least eigenvalue/trace -1.4e-17, end traces [355.203 350.994 367.081 144.91   18.218  23.231  19.11   14.443  25.549
+  86.801 106.949  20.671]
+g=1, 12 starts to t=20 (S reversed at 10), BDF tol 1e-07: finished 12, least eigenvalue/trace -1.4e-17, end traces [21.361 44.803 38.331 16.165  2.119  3.5    2.335  2.058  2.454  2.356
+  1.998  2.202]
+g=1, 12 starts to t=20 (S reversed at 10), BDF tol 1e-09: finished 12, least eigenvalue/trace -1.4e-17, end traces [21.361 44.803 38.331 16.165  2.119  3.5    2.335  2.058  2.454  2.356
+  1.998  2.202]
+g=1, 12 starts to t=20 (S reversed at 10), Radau tol 1e-07: finished 12, least eigenvalue/trace -1.4e-17, end traces [21.361 44.803 38.331 16.165  2.119  3.5    2.335  2.058  2.454  2.356
+  1.998  2.202]

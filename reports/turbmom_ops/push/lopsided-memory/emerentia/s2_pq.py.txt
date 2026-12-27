@@ -1,0 +1,67 @@
+# one plane wave u=a x cos z, kick |k|=2. Way 1: grid in z, RK4. Way 2: wave amplitudes, matrix exponential. phi exact.
+import numpy as np, sys
+from scipy.linalg import expm
+def frames(nt,nf):
+    x,w=np.polynomial.legendre.leggauss(nt); return [(np.array([(1-c*c)**.5*np.cos(f),(1-c*c)**.5*np.sin(f),c]),wi/2/nf) for c,wi in zip(x,w) for f in (np.arange(nf)+.37)*2*np.pi/nf]
+def way1(a,nu,ks,T,N,sub):  # batch over kicks; T uniform ages
+    z=np.arange(N)*2*np.pi/N; m=np.fft.fftfreq(N,1/N); nk=len(ks); c,s=a*np.cos(z),-a*np.sin(z)
+    K=np.empty((nk,3,N)); K[:,0]=ks[:,:1];K[:,1]=ks[:,1:2];K[:,2]=ks[:,2:]+m; K2=(K**2).sum(1)
+    n=ks/np.linalg.norm(ks,axis=1)[:,None]; P=np.eye(3)-n[:,:,None]*n[:,None,:]
+    w=np.repeat(P.transpose(0,2,1)[:,:,:,None],N,3).astype(complex); e=np.zeros_like(w) # (k, kick, comp, z)
+    ik=1j*ks[:,0][:,None,None,None]
+    def f(w,e):
+        A=-ik*c*w; A[:,:,0]-=w[:,:,2]*s; h=np.fft.fft(A); d=np.einsum('kiz,kciz->kcz',K,h)/K2[:,None]; h=h-K[:,None]*d[:,:,None]-nu*K2[:,None,None]*np.fft.fft(w)
+        B=-ik*c*e+w; B[:,:,0]+=e[:,:,2]*s; return np.fft.ifft(h),B
+    out=[];dt=(T[1]-T[0])/sub; t=0
+    for _ in T[1:]:
+        for _ in range(sub):
+            a1=f(w,e);a2=f(w+dt/2*a1[0],e+dt/2*a1[1]);a3=f(w+dt/2*a2[0],e+dt/2*a2[1]);a4=f(w+dt*a3[0],e+dt*a3[1])
+            w=w+dt/6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);e=e+dt/6*(a1[1]+2*a2[1]+2*a3[1]+a4[1]);t+=dt
+        V=w.copy();V[:,:,0]+=e[:,:,2]*s; ph=np.exp(1j*ks[:,0][:,None]*c*t); g=np.einsum('kz,kciz->kic',ph,V)/N; out.append(np.einsum('kij,kjc->kic',P,g))
+    return np.concatenate([P[:,None],np.array(out).transpose(1,0,2,3)],1).real  # k,age,i,c
+def way2(a,nu,ks,T,M,sub=None):
+    n_=2*M+1; ms=np.arange(-M,M+1); C=(np.eye(n_,k=1)+np.eye(n_,k=-1))/2*a; D=(np.eye(n_,k=-1)-np.eye(n_,k=1))/(2j)*(-a) # cos, du_x/dz=-a sin
+    out=[]
+    for k in ks:
+        A=np.zeros((6*n_,6*n_),complex); b=lambda i:slice(i*n_,(i+1)*n_); I=np.eye(n_)
+        L=np.zeros((3*n_,3*n_),complex)
+        for i in range(3): L[b(i),b(i)]=-1j*k[0]*C
+        L[b(0),b(2)]-=D; Kv=[k[0]*np.ones(n_),k[1]*np.ones(n_),k[2]+ms]; q=sum(v*v for v in Kv)
+        Pm=np.block([[ (i==j)*I-np.diag(Kv[i]*Kv[j]/q) for j in range(3)] for i in range(3)])
+        A[:3*n_,:3*n_]=Pm@L-nu*np.diag(np.tile(q,3)); A[3*n_:,:3*n_]=np.eye(3*n_)
+        E=np.zeros((3*n_,3*n_),complex)
+        for i in range(3):E[b(i),b(i)]=-1j*k[0]*C
+        E[b(0),b(2)]+=D; A[3*n_:,3*n_:]=E
+        P=np.eye(3)-np.outer(k,k)/(k@k); y=np.zeros((6*n_,3),complex)
+        for i in range(3): y[i*n_+M]=P[i]
+        U=expm(A*(T[1]-T[0])); r=[P.astype(complex)]; zz=np.arange(64)*2*np.pi/64
+        for t in T[1:]:
+            y=U@y; ph=np.exp(1j*k[0]*a*np.cos(zz)*t); pm=np.array([(ph*np.exp(1j*m*zz)).mean() for m in ms]) # mean of phi e^{imz}
+            V=[y[b(i)] for i in range(3)]; V[0]=V[0]+D@y[3*n_:][b(2)]; r.append(P@np.array([pm@v for v in V]))
+        out.append(np.array(r))
+    return np.array(out).real
+def answers(way,a,nu,fr,T,res,sub,h=1e-3):
+    ks=2*np.array([f[0] for f in fr]);wt=np.array([f[1] for f in fr]); g=way(a,nu,ks,T,res,sub); dg=(way(a*(1+h),nu,ks,T,res,sub)-way(a*(1-h),nu,ks,T,res,sub))/(4*h)  # d/dln a^2
+    n=ks/2; P=np.eye(3)-n[:,:,None]*n[:,None,:]; R=np.einsum('k,ktii->t',wt,g)/2; o={}
+    for nm,(al,be) in dict(B=(0,1),A=(4,1)).items():
+        M=np.diag([al,0,be])-np.eye(3)*(al+be)/3; PMP=P@M@P; nMn=np.einsum('ki,ij,kj->k',n,M,n)
+        for c,G in(('P',g),('Q',dg)):
+            q=np.stack([np.einsum('k,ktij,kij->t',wt,G,PMP),np.einsum('k,ktii,k->t',wt,G,nMn)]); o[nm+c]=np.linalg.solve([[7/3,-2/3],[-2/3,4/3]],q)
+    return R,o
+def report(R,o,T,tag):
+    from scipy.interpolate import CubicSpline as CS
+    tt=np.linspace(0,T[-1],6001); r=CS(T,R)(tt)
+    for x in(.6,.45,.3):
+        if not (r<x).any(): print(tag,'round',x,'not reached');continue
+        i=np.argmax(r<x); s=tag+' round %.2f age %.3f '%(x,tt[i])
+        for nm in 'BA':
+            I=[np.array([CS(T,y).integrate(0,tt[i]) for y in o[nm+c]]) for c in 'PQ']; s+='| %s: P %.4f %.4f Q %.4f %.4f distance %.4f '%(nm,*I[0],*I[1],np.hypot(*(I[0]-I[1]))/max(np.hypot(*I[0]),np.hypot(*I[1])))
+        print(s,flush=True)
+if __name__=='__main__':
+    a=6**.5
+    T=np.linspace(0,2,41)
+    for tag,way,fr,res,sub in(('grid RK4, 24 pts, 10x16',way1,frames(10,16),24,4),('grid RK4, 40 pts, 16x24',way1,frames(16,24),40,8),('matrix, 10 waves, 10x20',way2,frames(10,20),10,None),('matrix, 14 waves, 14x16',way2,frames(14,16),14,None)):
+        R,o=answers(way,a,.1,fr,T,res,sub); report(R,o,T,tag)
+        t=T[1:6]; print('   early: U/age^2 at age 0:',{c:[round(float(np.polyfit(t,o[c][j][1:6]/t**2,4)[-1]),4) for j in(0,1)] for c in o})
+    for aa,nu in((1.,.1),(2.,.1),(6.,.1),(6**.5,0.)):
+        T2=np.linspace(0,min(3.6,5/aa),61); R,o=answers(way1,aa,nu,frames(10,16),T2,40,6); report(R,o,T2,'other strength a^2=%.0f nu=%.1f:'%(aa*aa,nu))

@@ -1,0 +1,8 @@
+net: d 0.14 step 0.7 to 60.0, heights 149; directions 7, dp 0.1, far 0.09, fine 0.75, viscous wave number 6.0
+ky   7.94, 160 vertical wave numbers: energy off -1.47e-10  viscous loss off +5.88e-08  (viscous loss 6.235007e-03; share from vertical/k > 3: 0.000)
+ky   7.94, 240 vertical wave numbers: energy off -1.47e-10  viscous loss off +5.88e-08  (viscous loss 6.235007e-03; share from vertical/k > 3: 0.000)
+ky  15.90, 160 vertical wave numbers: energy off +2.54e-13  viscous loss off +1.10e-09  (viscous loss 3.285296e-04; share from vertical/k > 3: 0.000)
+ky  15.90, 240 vertical wave numbers: energy off +2.55e-13  viscous loss off +1.10e-09  (viscous loss 3.285296e-04; share from vertical/k > 3: 0.000)
+ky  16.90, 160 vertical wave numbers: energy off +2.83e-13  viscous loss off +7.19e-10  (viscous loss 2.196304e-04; share from vertical/k > 3: 0.000)
+ky  16.90, 240 vertical wave numbers: energy off +2.84e-13  viscous loss off +7.19e-10  (viscous loss 2.196304e-04; share from vertical/k > 3: 0.000)
+# 9 s, peak 0.39 GB, exit 0

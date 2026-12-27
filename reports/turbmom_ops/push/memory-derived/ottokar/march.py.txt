@@ -1,0 +1,36 @@
+import sys
+from finite import *
+# direct time marching of the switched-on shear with the same kernels: checks the Laplace route
+s=Fin(.006,.0002,3.,.2,.2,.7,4,8,taumax=5500.,log=lambda *a,**k:None); s.round(); s.prep()
+T=2/.0319
+for ns in (100,200):
+    dt=T/ns; n2=2*s.n; r2=np.concatenate([s.r,s.r]); k2=np.concatenate([s.k,s.k])**2; a=np.zeros((ns+1,n2)); lin=np.concatenate([-s.r,s.lam*s.r])/r2
+    D=s.Dsig/r2[None,:,None]; DL=s.Dleg/r2[None,:,None]; kin=s.kin/r2
+    def X(i):
+        t=i*dt; hist=lambda tt: np.stack([np.interp(tt,dt*np.arange(i+1),a[:i+1,j],left=0.) for j in range(n2)],1)
+        x=np.einsum('tij,tj->i',D,hist(t-s.t))+np.minimum(s.t,t)@kin
+        J=int(np.searchsorted(s.t,400.))
+        H=np.zeros((s.nt,n2))
+        for j in range(J):
+            tj=s.t[j]; g,w=GL; # substitute tau1 = tau - y, y in 0..min(tau,t)
+            Y=min(tj,t); y=Y*(g+1)/2; t1=tj-y; h=hist(t-y)
+            u=(np.log(np.maximum(t1,s.t[0]))-s.u[0])/(s.u[1]-s.u[0]); i0=np.clip(u.astype(int)-2,0,s.nt-6); 
+            Wt=np.ones((len(y),6)); z=u-i0
+            for p in range(6):
+                for q in range(6):
+                    if p!=q: Wt[:,p]*=(z-q)/(p-q)
+            al=np.einsum('ym,ymij->yij',Wt,s.al[i0[:,None]+np.arange(6)]); H[j]=np.einsum('y,yij,yj->i',w*Y/2,al,h)
+            mv=np.stack([Wt[m]@s.mvrate[:,i0[m]:i0[m]+6].T for m in range(len(y))])*np.minimum(y,t)[:,None]
+            # y between t and tau: shear acted only over t
+            H[j,s.n:]+=(w*Y/2)@mv
+            if tj>t: # rest with m=t
+                H[j,s.n:]+=t*np.array([np.interp(tj-t,s.t,cr,left=0) for cr in CR])
+        return x+np.einsum('tij,tj->i',DL,H)
+    GL=np.polynomial.legendre.leggauss(12); CR=s.mvrate@s.C.T
+    e=np.exp(-2*k2*dt); p1=-np.expm1(-2*k2*dt)/(2*k2); p2=(dt-p1)/(2*k2)/dt
+    f0=X(0)+lin
+    for i in range(ns):
+        a[i+1]=a[i]*e+p1*f0
+        for c in range(3): f1=X(i+1)+lin; a[i+1]=a[i]*e+p1*f0+p2*(f1-f0)
+        f0=f1
+    c=s.C12(a[-1]*r2); print('march steps',ns,s.at(c[0],KSET).mean(),s.at(c[1],KSET).mean(),flush=True)

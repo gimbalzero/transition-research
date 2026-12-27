@@ -1,0 +1,31 @@
+# copy taken 2026-12-26T18:40:26Z while box C's chain runs; launches (runs/exact/Csums.log.runs):
+# launch 2026-12-26T18:21:37Z commit 92a3279 mode fresh: tools/exact_check_chain.sh runs/exact/C runs/exact/Csums 210 EVERYTHING-IS-CLEARED
+# launch 2026-12-26T18:28:08Z commit 92a3279 mode resume: tools/exact_check_chain.sh runs/exact/C runs/exact/Csums 210 EVERYTHING-IS-CLEARED
+# log so far (runs/exact/Csums.log):
+commit 92a3279; cmd: tools/exact_check_chain.sh runs/exact/C runs/exact/Csums 210 EVERYTHING-IS-CLEARED; env: OMP_NUM_THREADS=1 
+commit 92a3279 2026-12-26T18:21:37Z
+block 0: 40 snapshots
+block 1: 40 snapshots
+block 2: 40 snapshots
+block 3: 40 snapshots
+block 4: 40 snapshots
+block 5: 40 snapshots
+block 6: 40 snapshots
+commit 92a3279 2026-12-26T18:28:08Z
+block 8: 40 snapshots
+block 7: 40 snapshots
+block 10: 40 snapshots
+block 9: 40 snapshots
+block 12: 40 snapshots
+block 11: 40 snapshots
+block 14: 40 snapshots
+block 13: 40 snapshots
+block 16: 40 snapshots
+block 15: 40 snapshots
+block 18: 40 snapshots
+block 17: 40 snapshots
+block 19: 40 snapshots
+block 1: 40 snapshots
+block 0: 40 snapshots
+block 3: 40 snapshots
+block 2: 40 snapshots

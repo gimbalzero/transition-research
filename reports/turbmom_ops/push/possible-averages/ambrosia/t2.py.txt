@@ -1,0 +1,4 @@
+import subprocess; from net import *; from io_net import dump
+zs=bedS(1001); g=zs.scaled(1.); g.Lshear=zs.Lshear; g.labels(.02,60,12); R0=startS('i',3)
+for a in(1,30,100,150,200,300,500,1000):
+    R=a*R0; dump('t2.bin',[(g,'S',[R])]); subprocess.run(['./eng','t2.bin','0','rhs','0','0','1','0','1','t2.out'],check=True); o=np.fromfile('t2.out',float).reshape(3,2,2); L=g.L; y=L@R+R@H(L)+g.Nf(R,'W0'); print(a,abs(o-y).max()/abs(y).max(),abs(y).max(),abs(o).max()); A=g.memory(R); print('   A norms by label',[float('%.2g'%np.linalg.norm(A[i,0])) for i in range(12)])

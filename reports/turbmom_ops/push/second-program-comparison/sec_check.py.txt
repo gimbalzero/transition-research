@@ -1,0 +1,13 @@
+import csv
+D="/tmp/claude-0/s/755704392552/scratchpad/casimira.ewf0bo/sec/"
+rd=lambda f:{round(float(r["t"]),3):r for r in csv.DictReader(open(D+f))}
+for c in "SN":
+    a,b=rd(f"{c}_dt0.01_b1e-06.csv"),rd(f"{c}_dt0.01_b1e-08.csv")
+    keys=["energy","largest_uv"]+[k for k in a[1.0] if k[0]=="E"]
+    for k in ("energy","largest_uv","waves"):
+        ks=keys[2:] if k=="waves" else [k]
+        print(c,"border",k,"max %.4f%%"%max(100*abs(float(b[t][q])/float(a[t][q])-1) for t in (0.2,0.4,1,1.5,2) if t in b for q in ks if not q.startswith("E") or float(a[t][q])>0.01*float(a[t]["energy"])))
+    for st in ("0.01","0.005","0.0025"):
+        try: a=rd(f"{c}_dt{st}_b1e-06.csv")
+        except FileNotFoundError: continue
+        print(c,st,"budget%",{t:round(100*float(a[t]["budget_miss_over_work"]),2) for t in (0.2,0.4,1,1.5,2) if t in a},"nocert",max(int(float(r["caps_without_certificate"])) for r in a.values()),"cap miss max",max(float(r["cap_miss"]) for r in a.values()))

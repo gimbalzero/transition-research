@@ -1,0 +1,63 @@
+"""Same rules with time memory: dF/dtau = -int K F, K built from the memories themselves; fixed point by iteration."""
+from ko import *
+import sys,time
+def solve(rule,beta=1.,strict=False,nx=300,X=36.,npair=110,nd=8,iters=40):
+    x=np.linspace(0,X,nx+1); h=x[1]; lm=np.log(MU); nm=len(MU)
+    mus=[nm-1] if rule=='runa' else range(nm)
+    P={}
+    for i in mus:
+        mu=MU[i]; lo=1.0 if rule=='runa' else beta*mu
+        P[i]=None if (rule=='form2' and (lo>1 or (strict and mu>=1/beta-1e-12))) else pairs(max(lo,3e-4),npair,nd,hi=1e3)
+    Om=np.array([np.sqrt(P[i][2].sum()) if P.get(i) is not None else 0 for i in range(nm)])
+    if rule=='runa': Om[:]=Om[-1]
+    F=np.tile(np.exp(-x*x/(2+x)),(nm,1))
+    for i in range(nm):
+        if Om[i]==0: F[i]=1
+    def look(mu,tau):   # F(level mu, time tau), bilinear
+        j=np.clip(np.searchsorted(lm,np.log(mu))-1,0,nm-2); t=np.clip((np.log(mu)-lm[j])/(lm[j+1]-lm[j]),0,1)
+        out=0
+        for J,wt in ((j,1-t),(j+1,t)):
+            xx=tau*Om[J]/h; k=np.minimum(xx.astype(int),nx-1); f=xx-k
+            val=F[J,k]*(1-f)+F[J,k+1]*f
+            val=np.where(xx>=nx,0 if True else 1,val); val=np.where(Om[J]==0,1.,val)
+            out=out+wt*val
+        return out
+    for it in range(iters):
+        New=F.copy()
+        for i in mus:
+            if P[i] is None: continue
+            v,w,c=P[i]; _,mp,mq=lev(v,w)
+            if rule=='runa': mp=mq=np.ones_like(v)
+            tau=x/Om[i]; K=np.zeros(nx+1)
+            for s in range(0,len(v),200):
+                S=slice(s,s+200)
+                Kp=look(mp[S][:,None]*np.ones((1,nx+1)),np.outer(v[S]**(2/3),tau))
+                Kq=look(mq[S][:,None]*np.ones((1,nx+1)),np.outer(w[S]**(2/3),tau))
+                K+=c[S]@(Kp*Kq)
+            k=K/Om[i]**2
+            y=np.zeros(nx+1); y[0]=1; d=np.zeros(nx+1)
+            for n in range(1,nx+1):
+                conv=h*(np.dot(k[1:n][::-1],y[1:n]) if n>1 else 0)+h*.5*k[n]*y[0]
+                y[n]=(y[n-1]+.5*h*(d[n-1]-conv))/(1+.25*h*h*k[0]); d[n]=-(conv+h*.5*k[0]*y[n])
+            New[i]=y
+        if rule=='runa': New[:]=New[-1]
+        err=np.abs(New-F).max(); F=.6*New+.4*F
+        if err<2e-3: break
+    def theta(a,d,ny=600,Y=60.):
+        m,mp,mq=lev(a,d)
+        if rule=='runa': m=mp=mq=np.ones_like(a)
+        om=lambda mu: np.interp(np.log(mu),lm,Om)
+        R=np.maximum.reduce([om(m),om(mp)*a**(2/3),om(mq)*d**(2/3),np.full_like(a,.05)])
+        y=np.linspace(0,Y,ny+1); out=np.zeros_like(a)
+        for s in range(0,len(a),200):
+            S=slice(s,s+200); tau=y[None,:]/R[S][:,None]
+            G=look(m[S][:,None]*np.ones((1,ny+1)),tau)*look(mp[S][:,None]*np.ones((1,ny+1)),tau*a[S][:,None]**(2/3))*look(mq[S][:,None]*np.ones((1,ny+1)),tau*d[S][:,None]**(2/3))
+            out[S]=np.trapezoid(G,y,axis=1)/R[S]
+        return out
+    K,Pi=flux_Ko(theta,n=220,nd=12,lo=1e-4,hi=1e3)
+    return K,Pi,err,it
+cases={'runa':('runa',1,False),'form2':('form2',1,False),'form2_down':('form2',2/3,False),'form2_literal':('form2',1,True)}
+name=sys.argv[1]; fine=len(sys.argv)>2
+t=time.time()
+r=solve(*cases[name],**(dict(nx=450,X=45.,npair=160,nd=10) if fine else {}))
+print("%-14s %s Ko %.3f flux %.4f  change left %.1e after %d rounds (%.0f s)"%(name,'fine  ' if fine else 'coarse',r[0],r[1],r[2],r[3]+1,time.time()-t))

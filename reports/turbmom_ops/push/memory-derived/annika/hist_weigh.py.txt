@@ -1,0 +1,9 @@
+"""second route for (ii) on the bench: archive step response y(t) (eighth.py, time marching; its linear part doesn't depend on S), weighted: int chi G_q = int y(t) (-dG_q/dt) dt"""
+import numpy as np; from scipy.interpolate import CubicSpline as CS
+d=np.load('arch_hist.npz'); a=np.load('arch_coarse.npz'); t,y,k,r=d['times'],d['y'],d['k'],d['r']; n=len(k); w=4*np.pi*k**2*k**(7/3)/15*r
+tt=np.linspace(0,t[-1],70001); 
+yt=CS(np.log(t[1:]),y[1:])(np.log(np.maximum(tt,t[1]))); sm=tt<t[1]; yt[sm]=y[1]*(tt[sm]/t[1])[:,None]
+x=np.arange(4,17,2)*4.3e-3
+for q in (.0016,.003,.006):
+    lP=CS(np.log(a['k']),np.log(a['Phi'][:,1:]))(np.log(q)); G=np.exp(-np.interp(tt,np.r_[0,a['t'][1:]],np.r_[0,np.exp(lP)])); Y=-(np.diff(G)[:,None]*(yt[1:]+yt[:-1])/2).sum(0)+G[-1]*yt[-1]
+    c1,c2=-w*(7*Y[:n]-Y[n:]),-w*(Y[n:]-Y[:n]); f=lambda v:CS(np.log(k),v)(np.log(x)); print('q',q,'G left %.1e'%G[-1],'\n C1',f(c1).round(4),'\n C2',f(c2).round(4),'\n own',(f(c2)/f(c1)).round(4))

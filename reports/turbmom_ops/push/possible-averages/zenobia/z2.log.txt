@@ -1,0 +1,8 @@
+claim 3: int|J1(2x)/x|^3 = 0.69435 (three equally fast legs); one leg across V, other two at kV: 0.8488/(kV)
+   series of g'=-g*g at x=.4: 0.92210512  formula 0.92210512
+claim 4: tr R[X,[X,R]] 6452.929557  |[X,R]|^2 6452.929557 ; carrier form X=g^2 1: 0.0e+00 although |[A^H A,R]|=80.33
+question c: one trio, one number per leg                  goes negative in 0 of 20; first at t -
+question c: two trios sharing a leg, one number per leg   goes negative in 8 of 20; first at t 2.14 to 47.27
+question c: one trio, two shapes per leg, no shear        goes negative in 19 of 20; first at t 1.94 to 28.71
+question c: one trio, two shapes per leg, shear           goes negative in 20 of 20; first at t 1.27 to 6.14
+bound: a=bc, c=+-b: <abc>^2 = 8.99, Ra Rb Rc = 3.00, Ra<b^2c^2> = 8.99

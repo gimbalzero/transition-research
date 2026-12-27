@@ -1,0 +1,21 @@
+step 1: energy sum with three different strengths on the three legs, 200 random cases: 4.2e-15 of the terms
+step 2: Gam=1/(C_b C_c), C swept bell curves: largest Gam 4.3e+15; least eig of Gam itself -4.4e+15; of the noise Gam C_b C_c -1.7e-14
+step 3: own march, 4000 steps: max gap to J1(2x)/x 1.5e-05; int|g|^3 to 40 = 0.69436
+step 3: own march, 8000 steps: max gap to J1(2x)/x 3.8e-06; int|g|^3 to 40 = 0.69435
+        quadrature of |J1(2x)/x|^3 piecewise to 628: 0.69435 ; signed: 0.69116
+memory of like-size trio, int g^3 dt times 3 nu k^2 (1 = untouched). kV in units of nu k^2
+      kV     frozen     moving Gam at age 1
+    0.01     1.0000     1.0000    1.000e+00
+     0.1     0.9967     0.9967    9.990e-01
+     0.3     0.9722     0.9724    9.734e-01
+       1     0.8055     0.8290    3.679e-01
+       3     0.4716     0.7738    1.880e-12
+      10     0.1833     0.9091    0.000e+00
+      30     0.0663     0.9677    0.000e+00
+     100     0.0205     0.9901    0.000e+00
+check of the short-kernel limit at kV=6 (lam=216): march 0.8590, limit 0.8571
+size ratio 30 -> 300 at kV=10, energy fixed: frozen: change of memory
+  r=30 frozen 0.817 moving 9.09e-02
+  r=300 frozen 0.817 moving 9.99e-04
+  r=3000 frozen 0.817 moving 1.00e-05
+process, 300 copies, kV=2, lam=8, no viscosity: max gap to pair equation 0.004; energy kept per draw to 1e-14

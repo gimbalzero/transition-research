@@ -1,0 +1,32 @@
+// A3: the process W itself on bed S (one trio, real, 2 shapes). usage: proc net.bin form M draws h Tend seed noisefactor out ; writes per draw R at the checkpoints
+#define NOMAIN
+#include "eng.cpp"
+#include <immintrin.h>
+typedef Net<D,2> Z;
+int main(int c,char**v){ FILE*f=fopen(v[1],"rb"); int nn; if(fread(&nn,4,1,f)!=1)return 1; int form=atoi(v[2]),M=atoi(v[3]),nd=atoi(v[4]); D h=atof(v[5]),T=atof(v[6]); long seed=atol(v[7]); D nf=atof(v[8]); FILE*o=fopen(v[9],"ab"); int first=c>10?atoi(v[10]):0;
+  Z z; z.form=form; z.load(f); char tag[64]; int nst; if(fread(tag,1,64,f)!=64||fread(&nst,4,1,f)!=1)return 2; vector<D> R0(12); for(auto&x:R0){D a[2];if(fread(a,8,2,f)!=2)return 3;x=a[0];}
+  int S=z.S,ns=lround(T/h); vector<D> cp={2,5,10}; vector<unsigned char> bits; vector<float> J((size_t)M*M*M*S);
+  for(int d=first;d<nd;d++){ mt19937_64 g(seed*1000003L+d); normal_distribution<D> G; vector<D> u(3*M*2);   // u[x][copy][shape]
+    for(int x=0;x<3;x++){ D a=R0[x*4],b=R0[x*4+1],e=R0[x*4+3],l0=sqrt(max(a,0.)),l1=l0>0?b/l0:0,l2=sqrt(max(e-l1*l1,0.)); for(int i=0;i<M;i++){D p=G(g),q=G(g);u[(x*M+i)*2]=l0*p;u[(x*M+i)*2+1]=l1*p+l2*q;} }
+    vector<D> R(12),Al; auto avg=[&](const vector<D>&w){fill(R.begin(),R.end(),0);for(int x=0;x<3;x++)for(int i=0;i<M;i++)for(int a=0;a<2;a++)for(int b=0;b<2;b++)R[x*4+a*2+b]+=w[(x*M+i)*2+a]*w[(x*M+i)*2+b]/M;};
+    size_t kp=0; vector<D> W(24*S),p(u.size()),k1(u.size()),k2(u.size()),V(M*M*2),Y(M*M*2);
+    for(int n=0;n<ns;n++){ avg(u); z.memory(&R[0],Al); for(int s=0;s<S;s++)z.dressed(0,&Al[(size_t)s*12],&W[24*s],&W[24*s+8],&W[24*s+16]);
+      // same law with fewer numbers: principal combinations of the labels (Gram matrix, Jacobi); combinations of pushes that sum to zero sum to zero
+      int Sr=S; { vector<D> Gm(S*S),Q(S*S,0); for(int a=0;a<S;a++){for(int i=0;i<24;i++)W[24*a+i]*=sqrt(z.ws[a]);Q[a*S+a]=1;} for(int a=0;a<S;a++)for(int b=0;b<S;b++){D x=0;for(int i=0;i<24;i++)x+=W[24*a+i]*W[24*b+i];Gm[a*S+b]=x;}
+        for(int sw=0;sw<20;sw++)for(int p_=0;p_<S;p_++)for(int q_=p_+1;q_<S;q_++){D g0=Gm[p_*S+q_];if(fabs(g0)<1e-18)continue;D th=(Gm[q_*S+q_]-Gm[p_*S+p_])/(2*g0),t=(th>=0?1:-1)/(fabs(th)+sqrt(th*th+1)),c_=1/sqrt(t*t+1),s_=t*c_;for(int k=0;k<S;k++){D a=Gm[k*S+p_],b=Gm[k*S+q_];Gm[k*S+p_]=c_*a-s_*b;Gm[k*S+q_]=s_*a+c_*b;a=Q[k*S+p_];b=Q[k*S+q_];Q[k*S+p_]=c_*a-s_*b;Q[k*S+q_]=s_*a+c_*b;}for(int k=0;k<S;k++){D a=Gm[p_*S+k],b=Gm[q_*S+k];Gm[p_*S+k]=c_*a-s_*b;Gm[q_*S+k]=s_*a+c_*b;}}
+        vector<int> id(S);for(int i=0;i<S;i++)id[i]=i;sort(id.begin(),id.end(),[&](int a,int b){return Gm[a*S+a]>Gm[b*S+b];}); vector<D> W2(24*S,0); Sr=0; for(int e:id){if(Gm[e*S+e]<1e-6*Gm[id[0]*S+id[0]])break;for(int a=0;a<S;a++)for(int i=0;i<24;i++)W2[24*Sr+i]+=Q[a*S+e]*W[24*a+i];Sr++;} W=W2; }
+      { size_t tot=(size_t)M*M*M*Sr; size_t i=0; static const char*law=getenv("LAW"); if(law&&law[0]=='g'){for(;i<tot;i++)J[i]=G(g);} else if(law&&law[0]=='p'){uniform_real_distribution<D> U(0,6.283185307179586);for(;i<tot;i++)J[i]=1.4142135623730951*cos(U(g));} while(i<tot){ uint64_t r=g(); for(int b=0;b<64&&i<tot;b++,i++)J[i]=(r>>b&1)?1.f:-1.f; } }
+      D sh=1; // steady L
+      auto inc=[&](const vector<D>&w,vector<D>&k){ for(int x=0;x<3;x++){D q[4];for(int i=0;i<4;i++)q[i]=(z.L0[x*4+i]+z.Ls[x*4+i]*sh)*h; for(int i=0;i<M;i++){D*a=&k[(x*M+i)*2];const D*b=&w[(x*M+i)*2];a[0]=q[0]*b[0]+q[1]*b[1];a[1]=q[2]*b[0]+q[3]*b[1];}}
+        const D*A=&w[0],*B=&w[2*M],*C_=&w[4*M]; D *ka=&k[0],*kb=&k[2*M],*kc=&k[4*M]; vector<float> c0(M),c1(M),q0(M),q1(M); for(int l=0;l<M;l++){c0[l]=C_[2*l];c1[l]=C_[2*l+1];}
+        for(int s=0;s<Sr;s++){ D am=sqrt(2*h)/M*nf; const D*wa=&W[24*s],*wb=wa+8,*wc=wa+16; fill(q0.begin(),q0.end(),0);fill(q1.begin(),q1.end(),0);
+          for(int i=0;i<M;i++)for(int j=0;j<M;j++){ const float*r=&J[((size_t)s*M+i)*M*M+(size_t)j*M]; const D*a=A+2*i,*b=B+2*j; float y0=0,y1=0; for(int x=0;x<2;x++)for(int y=0;y<2;y++){y0+=wc[(x*2+y)*2]*a[x]*b[y];y1+=wc[(x*2+y)*2+1]*a[x]*b[y];}
+            float v0=0,v1=0; const float*p0=&c0[0],*p1=&c1[0]; float*z0=&q0[0],*z1=&q1[0]; 
+            #pragma GCC ivdep
+            for(int l=0;l<M;l++){v0+=r[l]*p0[l];v1+=r[l]*p1[l];z0[l]+=r[l]*y0;z1[l]+=r[l]*y1;}
+            for(int x=0;x<2;x++)for(int y=0;y<2;y++){D ta=wa[(x*2+y)*2]*v0+wa[(x*2+y)*2+1]*v1,tb=wb[(x*2+y)*2]*v0+wb[(x*2+y)*2+1]*v1; ka[2*i+x]+=am*ta*b[y]; kb[2*j+y]+=am*tb*a[x];} }
+          for(int l=0;l<M;l++){kc[2*l]+=am*q0[l];kc[2*l+1]+=am*q1[l];} } };
+      p=u; for(int it=0;it<25;it++){ inc(p,k1); D ch=0,nr=0; for(size_t i=0;i<u.size();i++){D q=u[i]+.5*k1[i];ch=max(ch,fabs(q-p[i]));nr=max(nr,fabs(q));p[i]=q;} if(ch<3e-5*nr)break; } for(size_t i=0;i<u.size();i++)u[i]+=k1[i];   // implicit midpoint: Stratonovich, keeps the energy of the couplings
+      if(kp<cp.size()&&fabs((n+1)*h-cp[kp])<h/4){avg(u);fwrite(&R[0],8,12,o);kp++;} }
+    fflush(o); }
+}

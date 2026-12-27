@@ -1,0 +1,62 @@
+"""Theorem C and the seventh form with its OWN fading h_s, periodic box, lopsided states (own code).
+Memory: dA_k/ds=-1/2 P(h+nu k^2)P A, h_k=1/2 sum_p int_0^s <C^H C>, C[a]v=grad Q(2 d_i a_j d_j v_i)
+ for waves: h_k(s)=int_0^s sum_p 2 (P_k p)(P_k p)^T (k.A_p R_p A_p^H.k)/|k+p|^2."""
+import numpy as np, sys
+I=np.eye(3); P=lambda k:I-np.outer(k,k)/(k@k)
+ks=np.array([[a,b,c] for a in range(-2,3) for b in range(-2,3) for c in range(-2,3) if 0<a*a+b*b+c*c<=6],float)
+def state(seed,kind):
+    r=np.random.default_rng(seed); s=r.normal(size=(3,3)); s=s@s.T; s/=np.trace(s); dirn=r.normal(size=(3,3)); dirn=dirn@dirn.T; dirn/=np.trace(dirn)
+    if kind=="axis": s=np.diag([.1,.1,.8]); dirn=np.diag([.45,.45,.1])
+    if kind=="round": s=I/3; dirn=I/3
+    f=lambda p:(p@p)**(-11/6)*(.2+3*(p@dirn@p)/(p@p))
+    n=sum(np.trace(P(p)@s@P(p))*f(p) for p in ks); return lambda p:P(p)@s@P(p)*f(p)/n
+def run(seed,kind,nu,carrier,ratios=(30,300,3000),ds=.02,T=16.):
+    R=state(seed,kind); Rp=np.array([R(p) for p in ks]); q0=np.array([1.,.7,-.4]); k=np.array([1.,1.,0]) if kind!="k2" else None
+    e=np.random.default_rng(seed+9).normal(size=(4,3)); e/=np.linalg.norm(e,axis=1)[:,None]
+    ext=[k]+[sg*x*np.linalg.norm(k)/rt for rt in ratios for x in e for sg in(1,-1)]; ext+= [k-q for q in ext[1:]]; ext=np.array(ext)
+    al=np.vstack([ks,ext]); n=len(ks); Pk=np.array([P(x) for x in al]); A=Pk.copy(); h=np.zeros_like(A)
+    pp=np.einsum('kij,pj->kpi',Pk,ks); q2=((al[:,None]+ks[None])**2).sum(2); iq=np.where(q2>1e-9,1/np.maximum(q2,1e-9),0); k2=(al**2).sum(1)
+    def hd(A): 
+        X=np.einsum('pij,pjl,pml->pim',A[:n],Rp,A[:n]); w=np.einsum('ki,pij,kj->kp',al,X,al)*iq*2; return np.einsum('kp,kpi,kpj->kij',w,pp,pp)
+    lims=np.zeros((3,3)); big=[np.zeros((3,3),complex) for _ in ratios]; sc=0; V=[sum(P(x)/2/8 for x in ext[1:9])]; Rk=R(k); ownN=np.zeros((3,3)); tt=0
+    Nq=8; Rx=[R(x) for x in ext]
+    steps=int(T/ds)
+    def geff(A,i,ir):
+        """noise+loss for trio k=p+q; forms T_x[i,j,l] on conj(k_i) p_j q_l"""
+        tot=np.zeros((3,3),complex)
+        for m in range(Nq):
+            iq_=1+ir*Nq+m; q=ext[iq_]; ip=1+len(ratios)*Nq+ir*Nq+m; p=ext[ip]
+            Ak,Ap,Aq=A[n],A[n+ip],A[n+iq_]; Pq=Pk[n+iq_]
+            if carrier: # W1: three pieces, operator on the carrier only, number on the carried
+                num=lambda X:np.sqrt(np.trace(X@X.T)/2); gk,gp,gq=num(Ak),num(Ap),num(Aq)
+                cq=-1j*np.einsum('l,ij->ijl',k@Aq,I)*gk*gp; cp=-1j*np.einsum('j,il->ijl',k@Ap,I)*gk*gq; ck=1j*np.einsum('i,jl->ijl',p@Ak,I)*gp*gq
+                Ts=[cq+cp,-cq+ck,-cp-ck]; Ts=[np.einsum('ijl,ia,jb,lc->abc',x,Pk[n],Pk[n+ip],Pq) for x in Ts]
+            else:
+                cq=-1j*np.einsum('l,ij->ijl',k,I); cp=-1j*np.einsum('j,il->ijl',k,I); ck=1j*np.einsum('i,jl->ijl',p,I)
+                Ts=[np.einsum('ijl,ia,jb,lc->abc',x,Ak,Ap,Aq) for x in(cq+cp,-cq+ck,-cp-ck)]
+            a,b,g=Ts; RQ=Pq/2/Nq; RP=Rx[ip]
+            gain=np.einsum('ijl,mno,jn,lo->im',a,a.conj(),RP,RQ)
+            Z=.5*(np.einsum('ijl,mjo,lo->im',a,b.conj(),RQ)+np.einsum('ijl,mnl,jn->im',a,g.conj(),RP))
+            tot=tot+gain+Z@Rk+Rk@Z.conj().T
+        return tot
+    scal=0; aniso=0
+    for j in range(steps):
+        h0=hd(A); vis=nu*k2[:,None,None]*I
+        A1=A-ds/4*np.einsum('kij,kjl->kil',Pk@(h+vis)@Pk,A); h1=h+ds/2*h0
+        hm=hd(A1); A2=A-ds/2*np.einsum('kij,kjl->kil',Pk@(h1+vis)@Pk,A1)
+        # midpoint sample
+        for ir in range(len(ratios)):
+            if j%5==2: big[ir]=big[ir]+5*ds*geff(A1,0,ir)
+        X=A1[n].T@A1[n]; c=lambda a,b:a@b-b@a
+        kv=k@V[0]@k if False else sum((k@P(x)@k)/2/Nq for x in ext[1:9])
+        if j%5==2: lims=lims-5*ds*.5*kv*c(X,c(X,Rk)); scal+=5*ds*kv*np.trace(X)/2
+        A=A2; h=h+ds*hm
+    Af=0
+    N=np.linalg.norm; return [N(b)/N(Rk)/scal for b in big],N(lims)/N(Rk)/scal,N(c(h[n]/np.trace(h[n]),Rk))/N(Rk),N(big[-1]-lims)/max(N(lims),1e-30),N(A[n])
+if __name__=="__main__":
+  print("effect of long swirls (fixed energy = that of the box) on R_k, over k^2V^2 (memory) R_k; own h_s. fall = effect(30)/effect(300)")
+  for form,car in(("seventh form",0),("W1",1)):
+    for kind,seeds in(("round",(1201,)),("axis",(1201,)),("general",(1201,1202,1203,1204,1205))):
+      for s in seeds:
+        o,l,cm,g,left=run(s,kind,.05,car); print("%-12s %-8s %d  r=30,300,3000: %.2e %.2e %.2e fall %.3g | commutator formula %.2e (gap to r=3000 %.0e) | [h,R] %.1e | memory left %.0e"%(form,kind,s,*o,o[0]/o[1],l,g,cm,left),flush=True)
+  print("half step, 1201 general:",["%.3e"%x for x in run(1201,"general",.05,0,ds=.01)[0]])

@@ -1,0 +1,17 @@
+# second program on net 2101 (six corners), theta 1/2, loud and quiet pattern: numpy, energy-keeping one-trio steps. Agreement only.
+from lib import *; import time
+o=json.load(open('out/large_2101.json')); q=o['res']['0.500']; c=q['c']; n=np.array(o['n']); F=np.array(o['F']); A=np.array(o['A']); trs=o['trios']; W=20000; dt=.025; t9=time.time(); hh=[]
+R={(r['pattern'],r['dt']):r for r in q['runs']}
+def trio(x,T,a,h):
+    i,j,k=T; p,q_,r=x[i].copy(),x[j].copy(),x[k].copy(); P,Q,S=p,q_,r
+    for _ in range(3): u,v,w=(p+P)/2,(q_+Q)/2,(r+S)/2; P,Q,S=p+h*c*a[0]*v*w,q_+h*c*a[1]*u*w,r+h*c*a[2]*u*v
+    x[i],x[j],x[k]=P,Q,S
+for i,pt in enumerate(('loud','quiet')):
+    B=A*np.array(o['signs'][pt])[:,None]; g=np.random.Generator(np.random.SFC64(9)); x=np.sqrt(F)[:,None]*g.standard_normal((len(n),W)); e=np.exp(-n*dt/2)[:,None]; s=np.sqrt(F[:,None]*(1-e*e)); a=0;m=0;st=0;w=F<1
+    while time.time()-t9<280*(i+1):
+        x=e*x+s*g.standard_normal(x.shape)
+        for t in range(len(trs)): trio(x,trs[t],B[t],dt/2)
+        for t in range(len(trs)-1,-1,-1): trio(x,trs[t],B[t],dt/2)
+        x=e*x+s*g.standard_normal(x.shape); st+=1
+        if st*dt>10 and st%8==0: a=a+(n[w,None]*(x[w]**2-F[w,None])).sum(0); m+=1
+    a=a/m; h=a.mean(); sh=a.std()/W**.5; h0=(4*R[pt,.02]['h']-R[pt,.04]['h'])/3; hh.append((h,sh,h0)); print(pt,'second program against random run: %.1f sigma, ln %.4f +- %.4f'%((h-h0)/sh,np.log(h/h0),sh/h),flush=True)

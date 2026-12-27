@@ -1,0 +1,77 @@
+import ctypes as C, numpy as np, itertools, json, os, math
+from collections import Counter
+H=os.path.dirname(os.path.abspath(__file__)); so=C.CDLL(H+'/f.so'); dp=C.POINTER(C.c_double); ip=C.POINTER(C.c_int)
+D=lambda a:a.ctypes.data_as(dp); I=lambda a:a.ctypes.data_as(ip)
+class S(C.Structure): _fields_=[('m',C.c_int),('nt',C.c_int),('ne',C.c_int),('nk',C.c_int),('nr',C.c_int),('tr',ip),('A',dp),('ek',ip),('et',ip),('es',ip),('ep',ip),('ef',dp),('n4',dp),('sz',ip),('rg',ip),('n',dp)]
+class Net:
+    """own tables, from the card's words"""
+    def __init__(o,A,trios,n,F):
+        o.A=np.array(A,float); o.tr=np.array(trios,np.int32); o.n=np.array(n,float); o.F=np.array(F,float); o.m=len(n); o.nt=len(o.tr); ts=[tuple(map(int,t)) for t in o.tr]
+        ks={};en=[]
+        for t,T in enumerate(ts):
+            for i in T:
+                for s,Q in enumerate(ts):
+                    if i in Q:
+                        K=[x for x in T if x!=i]+[x for x in Q if x!=i]; K=tuple(sorted(K)); en.append((ks.setdefault(K,len(ks)),t,s,Q.index(i),math.sqrt(math.prod(math.factorial(v) for v in Counter(K).values()))))
+        o.K=list(ks); e=np.array(en); o.ek,o.et,o.es,o.ep=[np.array(e[:,j],np.int32) for j in range(4)]; o.ef=e[:,4].copy(); o.n4=np.array([o.n[list(k)].sum() for k in o.K]); 
+        o.sz=np.array([len({x[1] for x in en if x[0]==k}) for k in range(len(o.K))],np.int32); rg=[]
+        for q in itertools.combinations(range(o.nt),4) if o.nt<=60 else []:
+            c=Counter(x for t in q for x in ts[t])
+            if len(c)==6 and set(c.values())=={2} and all(len(set(ts[a])&set(ts[b]))==1 for a,b in itertools.combinations(q,2)):
+                for t,s in itertools.permutations(q,2): u,v=[x for x in q if x not in(t,s)]; i=(set(ts[t])&set(ts[s])).pop(); rg.append((t,s,ts[s].index(i),u,v))
+        o.rg=np.array(rg,np.int32).reshape(-1,5).copy(); o.s=S(o.m,o.nt,len(en),len(o.K),len(o.rg),I(o.tr),D(o.A),I(o.ek),I(o.et),I(o.es),I(o.ep),D(o.ef),D(o.n4),I(o.sz),I(o.rg),D(o.n)); o.p=C.byref(o.s)
+        o.r=np.zeros(o.nt);o.lam=np.zeros(len(o.K));o.z=np.zeros(len(o.K));o.b=np.zeros(o.nt)
+        o.Gm=np.zeros((o.m,o.nt)); 
+        for t,T in enumerate(ts):
+            for i in range(3): o.Gm[T[i],t]+=o.A[t,i]
+    def P(o,E): return np.prod(E[o.tr],axis=1)
+    def T(o,E,c,form,g=1.):
+        E=np.ascontiguousarray(E,float)
+        if form in('F1','F3','F1plain'):
+            k=so.F13(o.p,D(E),C.c_double(c),C.c_double(0. if form!='F3' else g),int(form=='F1plain'),D(o.r),D(o.lam),D(o.z)); 
+            return np.full(o.nt,np.nan) if k<0 else np.sqrt(o.P(E))*o.r
+        k=so.ED(o.p,D(E),C.c_double(c),int(form=='fixed'),D(o.r),D(o.b)); return np.full(o.nt,np.nan) if k<0 else c*o.r*o.b
+    def res(o,y,c,form,kw):
+        E=np.exp(y); return (o.n*(E-o.F)-c*o.Gm@o.T(E,c,form,**kw))/(o.n*E)
+    def F2(o,z,c,sp=1/3):
+        out=np.zeros(o.m+o.nt); so.F2r(o.p,D(o.F),D(np.ascontiguousarray(z)),C.c_double(c),C.c_double(sp),D(out)); return out
+def newton(f,x,c,steps=10,tol=1e-11,h=1e-6,lim=.5):
+    """follow the solution of f(x,c)=0 from c=0"""
+    cc=0.;dc=c/steps;M=len(x);xo=None
+    while cc<c*(1-1e-14):
+        c1=min(c,cc+dc); z=x.copy(); ok=False
+        for it in range(30):
+            R=f(z,c1)
+            if not np.isfinite(R).all(): break
+            if abs(R).max()<tol: ok=True;break
+            J=np.array([(f(z+h*e,c1)-f(z-h*e,c1))/(2*h) for e in np.eye(M)]).T
+            if not np.isfinite(J).all(): break
+            try: d=np.linalg.solve(J,-R)
+            except np.linalg.LinAlgError: break
+            z=z+d*min(1,lim/max(abs(d).max(),1e-300))
+        if ok: x=z;cc=c1;dc*=1.5
+        else:
+            dc/=2
+            if dc<c*1e-6: return None
+    return x
+def steady(net,c,form,**kw):
+    """E,T from the branch that starts at c=0; None if lost"""
+    if form=='F2':
+        z=newton(lambda z,q:net.F2(z,q,**kw),np.r_[np.log(net.F)/2,np.zeros(net.nt)],c,lim=.3)
+        if z is None: return None
+        E=np.exp(2*z[:net.m]); return E,z[net.m:]*np.sqrt(net.P(E))
+    if form=='DIA': return dia(net,c)
+    tol=1e-9 if form in('F3','Edw') else 1e-11
+    y=newton(lambda y,q:net.res(y,q,form,kw),np.log(net.F),c,tol=tol)
+    if y is None: return None
+    E=np.exp(y); return E,net.T(E,c,form,**kw)
+def dia(net,c,k=1.,full=False):
+    Tm=7/net.n.min(); dt=k*min(.08,.35/max(c*abs(net.A).max(),1e-9)); s=int(math.ceil(Tm/dt/4))*4
+    if s>900: s=900
+    out=np.zeros(2*net.m+net.nt+1); so.DIA(net.p,D(net.F),C.c_double(c),C.c_double(Tm/s),s,D(out)); m=net.m
+    E,E2,T,mn=out[:m],out[m:2*m],out[2*m:-1],out[-1]
+    if full: return E,T,abs(E/E2-1).max(),s,mn
+    if not np.isfinite(out).all() or abs(E/E2-1).max()>1e-2: return None
+    return E,T
+def hh(net,E):
+    w=net.F<net.F.max(); return float((net.n*(E-net.F))[w].sum())

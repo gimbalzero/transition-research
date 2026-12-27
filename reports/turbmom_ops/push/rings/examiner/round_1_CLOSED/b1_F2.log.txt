@@ -1,0 +1,2 @@
+F2 tries 2200 steady 1120 smallest E/total 0.0e+00 smallest E over its floor or start 1.07e-04 worst floor -2.396953171624384e-08 not finished (40000 calls) 330 violations {}
+  walks 20 violations [] lowest ratio 6.57e-06

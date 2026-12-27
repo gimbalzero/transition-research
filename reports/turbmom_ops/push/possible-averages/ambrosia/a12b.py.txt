@@ -1,0 +1,21 @@
+"""A12 on the committed bed B (seeds 1201-1205) with the form's own h_s. Partner wave -k-q (no bed wave) gets the state of its bed neighbour -k, projected, slope -11/3 (gap, G8 extended; written before the run)."""
+from net import *; import sys
+b=bedB(); nu=.05; nq=5; rat=(10,30,100,300,1000,3000); nr=np.linalg.norm
+def one(seed,mirror):
+    R0=stateB(b,seed,mirror); rng=np.random.default_rng(4200+seed); d=rng.normal(size=(nq,3)); d/=nr(d,axis=1)[:,None]; d=np.r_[d,-d]; M=len(d); N=b.N; out={}
+    kbar=np.sqrt((np.einsum('nii->n',R0).real*(b.k**2).sum(1)).sum())
+    for r in (None,)+rat:
+        q=d*kbar/(r or 30.); Eq=np.array([fluidbasis(x) for x in q]); K3=(-b.k[:,None]-q[None]).reshape(-1,3); E3=np.array([fluidbasis(x) for x in K3]); Rx=np.repeat(R0[b.mir],M,0); Ex=np.repeat(b.E[b.mir],M,0); S=ein('nai,nac->nic',E3,Ex); am=(nr(K3,axis=1)/nr(np.repeat(b.k,M,0),axis=1))**(-11/3.)
+        R3=(S@Rx@H(S))*am[:,None,None]; Rq=np.array([np.eye(2)/2/M*(r is not None)]*M)+0j; K=np.r_[b.k,q,K3]; E=np.r_[b.E,Eq,E3]; Ns=N+M; X,Y=[a.ravel() for a in np.meshgrid(np.arange(len(K)),np.arange(Ns),indexing='ij')]
+        V=nu*(K*K).sum(1)[:,None,None]*np.eye(2); z=Net(-V,V,np.zeros((0,3)),*[np.zeros((0,2,2,2))]*3,X,Y,fadeJ(K[X],K[Y],E[X],E[Y])); z.labels(.02,60,16); src=np.concatenate([R0,Rq,0*R3]); A=z.memory(src); R=np.concatenate([R0,Rq,R3])
+        ia=np.repeat(np.arange(N),M); iq=N+np.tile(np.arange(M),N); i3=N+M+np.arange(N*M); t=np.stack([ia,iq,i3],1); y=Net(-V,V,t,*pieces(K[ia],K[iq],K[i3],E[ia],E[iq],E[i3]),[],[],np.zeros((0,2,2,2,2))); y.s=z.s; y.ws=z.ws; b.s,b.ws=z.s,z.ws
+        num=np.sqrt(ein('snij,snij->sn',A,A.conj()).real/2)[...,None,None]*np.eye(2)
+        for f in('num','W0','W1'):
+            B=num if f=='num' else A; g='W0' if f=='num' else f; like=b.exch(R0,B[:,:N],g); D=y.exch(R,B,g,split=True)[0].reshape(N,M,2,2).sum(1) if r else 0*like; out[f,r]=(like,D)
+        if r is None: H2=A[:,:N]; w=np.linalg.eigvalsh(H(H2)@H2); j=9; out['an']=(w[j,:,0]/w[j,:,1]).min(),z.s[j]
+    return out
+for seed in range(1201,1206):
+    for mir in((seed%2==0),):
+        o=one(seed,mir); print('bed B seed',seed,'mirror' if mir else 'helical','worst eigenvalue ratio of A^H A at s=%.2f: %.2f'%(o['an'][1],o['an'][0]))
+        for f in('num','W0','W1'):
+            l0=o[f,None][0]; T=[nr(sum(o[f,r])-l0)/nr(l0) for r in rat]; print('  %-3s effect/|N| r=10..3000: '%f+' '.join('%.2e'%x for x in T)+' | fall 30->300 %.3g | 100->1000 %.3g'%(T[1]/T[3],T[2]/T[4]),flush=True)

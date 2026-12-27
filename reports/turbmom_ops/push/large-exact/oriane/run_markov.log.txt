@@ -1,0 +1,7 @@
+control EDQNM 0.36: Ko 1.389 (card 1.389)
+  quadrature check  : Ko 1.389
+Runa S-M: Ko 1.409 (card 1.41)  eta 0.318 err 3e-09
+form2 Markov beta 1 (>=)                Ko 2.546  flux 0.2462  eta(mu=.01,.1,.5,1)= [6.297 2.454 0.725 0.178] err 6e-05
+form2 Markov beta 2/3                   Ko 2.941  flux 0.1982  eta(mu=.01,.1,.5,1)= [6.651 2.571 0.853 0.327] err 8e-05
+form2 Markov beta 1.5                   Ko 0.000  flux 4225350970100130.5000  eta(mu=.01,.1,.5,1)= [2.20355313e+16 2.17509353e+16 1.27605598e+16 0.00000000e+00] err 7e-01
+form2 Markov literal '>' text, beta 1   Ko 2.608  flux 0.2374  eta(mu=.01,.1,.5,1)= [6.344 2.544 0.858 0.   ] err 6e-05

@@ -1,0 +1,62 @@
+"""Own check: exponent of the unforced first-order lopsided answer when the round memory is scalar, fixed, ~k^(2/3).
+R1 = k^(-11/3-x) (2A P S P + B (n.S.n) P); exchange linearised, memory held. det(2x2)=0. x=2/3 is the forced exponent."""
+import numpy as np
+from scipy.optimize import brentq
+I=np.eye(3); g=2/3
+def grids(lo,hi,nu,nm):
+    # p<=q half: u=ln p ; mu by Gauss
+    e=np.linspace(np.log(lo),np.log(hi),nu+1); x,w=np.polynomial.legendre.leggauss(4)
+    u=(e[:-1,None]+e[1:,None])/2+np.diff(e)[:,None]/2*x; wu=np.diff(e)[:,None]/2*w
+    return u.ravel(),wu.ravel(),nm
+def ops(x,theta,G,iso=False,dth=None):
+    u,wu,nm=G; k=np.array([0,0,1.]); mx,mw=np.polynomial.legendre.leggauss(nm); ph=(np.arange(8)+.5)*np.pi/4
+    p=np.exp(u)
+    top=np.where(p>.5,np.minimum(1,.5/p),1.) # q>=p  <=> mu<=1/(2p)
+    mu=(top[:,None]-1)/2+(top[:,None]+1)/2*mx; w=(top[:,None]+1)/2*mw*(wu*p**3)[:,None]
+    P_,F=np.meshgrid(np.arange(p.size*nm),ph,indexing='ij'); mu=mu.ravel()[P_].ravel(); pp=np.repeat(p,nm)[P_].ravel(); W=(w.ravel()[P_]*np.pi/4).ravel(); F=F.ravel()
+    s=np.sqrt(np.maximum(0,1-mu**2)); pv=pp[:,None]*np.stack([s*np.cos(F),s*np.sin(F),mu],1); qv=k-pv
+    kv=np.broadcast_to(k,pv.shape); n=lambda v:np.sqrt((v*v).sum(1))
+    Pr=lambda v:I-v[:,:,None]*v[:,None,:]/(v*v).sum(1)[:,None,None]
+    M=lambda v,Pv:np.einsum('ij,m->ijm',I,np.zeros(3))[None]+Pv[:,:,:,None]*v[:,None,None,:]+Pv[:,:,None,:]*v[:,None,:,None]
+    Pk,Pp,Pq=Pr(kv),Pr(pv),Pr(qv); Mk,Mp,Mq=M(kv,Pk),M(pv,Pp),M(qv,Pq)
+    th=theta(1.,n(pv)**g,n(qv)**g)*W*2     # 2: the half p>q
+    r0=lambda v,Pv:(n(v)**(-11/3))[:,None,None]*Pv
+    def r1(v,Pv,S,c):
+        ss=np.einsum('ni,ij,nj->n',v,S,v)/n(v)**2
+        return (n(v)**(-11/3-x))[:,None,None]*(2*c[0]*Pv@S@Pv+c[1]*ss[:,None,None]*Pv)
+    def X(Ak,Ap,Aq,Bk,Bp,Bq):
+        o=0
+        for (a_p,a_q,a_k) in ((Ap,Bq,None),):
+            pass
+        gain=lambda Rp,Rq:np.einsum('n,nijm,nlab,nja,nmb->il',th,Mk,Mk,Rp,Rq,optimize=True)
+        los=lambda Mv,Ro,Rk:np.einsum('n,nijm,njab,nmb,nal->il',th/2,Mk,Mv,Ro,Rk,optimize=True)
+        return gain,los
+    gain,los=X(*[None]*6)
+    R=(r0(kv,Pk),r0(pv,Pp),r0(qv,Pq))
+    def lin(S,c):
+        d=(r1(kv,Pk,S,c),r1(pv,Pp,S,c),r1(qv,Pq,S,c)); Z=gain(d[1],R[2])+gain(R[1],d[2])
+        L=los(Mp,d[2],R[0])+los(Mp,R[2],d[0])+los(Mq,d[1],R[0])+los(Mq,R[1],d[0]); o=Z-L-L.T
+        if dth:   # rate ~ k^(5/2) sqrt(tr R_k), direction by direction: d rate/rate = tr R1 / (2 tr R0)
+            f=lambda v,D:np.einsum('nii',D)/(4*n(v)**(-11/3))
+            q_=dth(1.,n(pv)**g,n(qv)**g,f(kv,d[0]),f(pv,d[1]),f(qv,d[2]))
+            gn=np.einsum('n,nijm,nlab,nja,nmb->il',th*q_,Mk,Mk,R[1],R[2],optimize=True)
+            l=np.einsum('n,nijm,njab,nmb,nal->il',th*q_/2,Mk,Mp,R[2],R[0],optimize=True)+np.einsum('n,nijm,njab,nmb,nal->il',th*q_/2,Mk,Mq,R[1],R[0],optimize=True)
+            o=o+gn-l-l.T
+        return o
+    if iso:
+        L=los(Mp,R[2],R[0])+los(Mq,R[1],R[0]); return np.trace(gain(R[1],R[2])-L-L.T),np.trace(gain(R[1],R[2]))
+    S1=np.diag([1.,-1,0]); S2=np.diag([-.5,-.5,1.]); O=np.zeros((2,2))
+    for j,c in enumerate(np.eye(2)):
+        a=lin(S1,c); al=(a[0,0]-a[1,1])/4; b=lin(S2,c); O[:,j]=al,(b[0,0]+b[1,1])/2+al
+    return O
+ex=lambda a,b,c:1/(a+b+c); ga=lambda a,b,c:np.sqrt(np.pi)/2/np.sqrt(a*a+b*b+c*c)
+de=lambda a,b,c,x,y,z:-(a*x+b*y+c*z)/(a+b+c); dg=lambda a,b,c,x,y,z:-(a*a*x+b*b*y+c*c*z)/(a*a+b*b+c*c)
+if __name__=='__main__':
+    for lo,hi,nu,nm in ((1e-4,1e3,28,12),(1e-5,1e4,45,20)):
+        G=grids(lo,hi,nu,nm)
+        for nam,th,dt in (('exponential, rate held',ex,None),('bell, rate held',ga,None),('exponential, rate follows R by direction',ex,de),('bell, rate follows R by direction',ga,dg)):
+            t,gn=ops(0,th,G,iso=True)
+            d=lambda x:np.linalg.det(ops(x,th,G,dth=dt)); xs=(0.,.2,.4,.5,.6,.667,.75,.9)
+            v=[d(x) for x in xs]; z=[brentq(d,xs[i],xs[i+1],xtol=1e-5) for i in range(len(xs)-1) if v[i]*v[i+1]<0]
+            O=ops(z[0],th,G,dth=dt) if z else None; c=np.linalg.svd(O)[2][-1] if z else None
+            print((lo,hi,nu,nm),nam,'round balance/gain %.1e'%(t/gn),'det at x=0 %.4g, 2/3 %.4g'%(v[0],v[5]),'zeros x',np.round(z,4),'zeta=2/3+x',np.round(np.array(z)+2/3,4),'C2/C1 %.3f'%((c[1]-c[0])/(7*c[0]-c[1])) if z else '',flush=True)

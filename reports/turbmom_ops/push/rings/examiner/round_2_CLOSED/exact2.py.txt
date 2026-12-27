@@ -1,0 +1,52 @@
+# exact answers, round 2: random runs only. prints states, never a value
+import sys,time; sys.path.insert(0,'..'); from lib import *; from second import one,step; from multiprocessing import Pool; import large as LG
+def six(a):
+    seed=a; fn='out/six_%d.json'%seed
+    o=json.load(open(fn)) if os.path.exists(fn) else None; A,n,F=net(seed); nt=np.array([n[list(T)].sum() for T in TR]); b=abs(Bt(A,F)); t0=int((b*abs(A).max(1)/nt).argmax()); c0=float(1/np.sqrt(abs(A).max()*b.max()/n.mean()**2)); f=F<1; tt=time.time()
+    if o is None: o=dict(seed=seed,A=A.tolist(),n=n.tolist(),F=F.tolist(),flipped_trio=t0,c0=c0,res={})
+    c=.1*c0; P=[]; S0=np.array([np.sign(Bt(x,F)[t0]) for x in (A,flip(A,t0))]); th9=1.; msg=[]
+    for g in ('0.500','0.333'):
+        G=float(g)
+        if g in o['res']: c=o['res'][g].get('c',c); P=[(c,G)]; continue
+        st='not reached'
+        for it in range(80):
+            z=one(seed+it,A,n,F,c,t0,step(c),3e5,40); th=z['theta']; keep=all(np.sign(Bt(x,np.array(e))[t0])==s for x,e,s in zip((A,flip(A,t0)),z['E'],S0))
+            if not keep or not np.isfinite(th): break
+            if th<G:
+                z=one(seed+100+it,A,n,F,c,t0,step(c),3e6,40); th=z['theta']
+                if th<G: P.append((c,th)); st='crossed'; break
+            P.append((c,th)); c*=1.15
+            if c>100*c0: break
+        if st!='crossed': o['res'][g]=dict(status='not reached'); msg.append('not reached'); json.dump(o,open(fn,'w')); continue
+        q=[p for p in P if p[0]<c*(1-1e-9) and p[1]>G]; c1,t1=q[-1] if q else (c*.8,P[-1][1]*1.15); c2,t2=P[-1]; sl=np.log(t2/t1)/np.log(c2/c1); sl=min(sl,-.15); cc=float(c2*np.exp(np.log(G/t2)/sl)); hist=[]
+        for tr in range(6):
+            z=one(seed+200+tr,A,n,F,cc,t0,step(cc),2e6,40); hist.append((cc,z['theta']))
+            if abs(z['theta']/G-1)<.004: break
+            if len(hist)>1 and abs(np.log(hist[-1][0]/hist[-2][0]))>.01: s2=np.log(hist[-1][1]/hist[-2][1])/np.log(hist[-1][0]/hist[-2][0]); sl=s2 if -2<s2<-.1 else sl
+            cc*=float(np.exp(np.clip(np.log(G/z['theta'])/sl,-.3,.3)))
+        for tr in range(3):
+            ds=step(cc); a=one(seed,A,n,F,cc,t0,ds,8e6*ds/.02)
+            if abs(a['theta']/G-1)<.01: break
+            cc*=float(np.exp(np.log(G/a['theta'])/sl))
+        b_=one(seed,A,n,F,cc,t0,2*ds,4e6*ds/.02,U=a['u']); h=[(4*x-y)/3 for x,y in zip(a['h'],b_['h'])]; sh=[float(np.hypot(4*x,y)/3) for x,y in zip(a['sh'],b_['sh'])]; d=float(np.log(h[0]/h[1])) if min(h)>0 else float('nan'); sd=float(np.hypot(4*a['sd'],b_['sd'])/3)
+        E=(4*np.array(a['E'])-np.array(b_['E']))/3; ex=float(np.mean(h)/(n*F)[f].sum()); ok=bool(sd<.005 and abs(a['theta']/G-1)<.01 and np.isfinite(d) and np.isfinite(E).all())
+        o['res'][g]=dict(status='settled' if ok else 'unsettled',c=cc,theta=a['theta'],h=h,sh=sh,d=d if np.isfinite(d) else None,sd=sd if np.isfinite(sd) else None,E=E.tolist(),T=((4*np.array(a['T'])-np.array(b_['T']))/3).tolist(),step=ds,step_change=float(max(abs(np.log(np.array(h)/a['h'])))),exchange_share=ex,counted=bool(ok and ex>=.05 and abs(d)>=.02 and abs(d)>=4*sd),floor=float((n*(1-F/E)).sum(1).min()/n.sum()))
+        json.dump(o,open(fn,'w')); msg.append('%s theta off %.4f derr %.0e steps %.0e'%(o['res'][g]['status'],a['theta']/G-1,sd,o['res'][g]['step_change'])); c=cc; P=[(cc,a['theta'])]
+    return seed,msg,'%.0fs'%(time.time()-tt)
+def hard(seed):
+    fn='out/hard_%d.json'%seed
+    if os.path.exists(fn): return seed,'on file'
+    A,n,F0=net(seed); b=abs(Bt(A,F0)); nt=np.array([n[list(T)].sum() for T in TR]); t0=int((b*abs(A).max(1)/nt).argmax()); c=float(10/np.sqrt(abs(A).max()*b.max()/n.mean()**2)); F=np.full(6,1e-3); F[n.argmin()]=1.; o=dict(seed=seed,c=c,F=F.tolist(),busiest=t0,runs=[]); ds=min(.01,step(c))
+    for dt,tm in ((ds,8e6*ds/.01),(2*ds,8e6*ds/.01)):
+        z=dict(dt=dt,E=[],sE=[])
+        for x in (A,flip(A,t0)): E,T,Q=mc(TR,x,n,F,c,dt,tm,200,seed); z['E'].append(E.mean(0).tolist()); z['sE'].append((E.std(0)/200**.5).tolist())
+        o['runs'].append(z)
+    json.dump(o,open(fn,'w')); a,b_=o['runs']; return seed,'hard, finite',bool(np.isfinite(a['E']).all() and np.isfinite(b_['E']).all()),'two steps apart ln E %.0e'%abs(np.log(np.array(a['E'])/b_['E'])).max()
+def big1(j):
+    LG.NETS=[(6,2105),(6,2106),(6,2107),(6,2108),(7,2203),(7,2204)]; LG.run(j); return j,'larger done'
+def job(a): return globals()[a[0]](a[1])
+if __name__=='__main__':
+    J=dict(six=[('six',s) for s in range(2061,2121)],hard=[('hard',s) for s in range(2061,2069)],large=[('big1',j) for j in (4,5,0,1,2,3)])
+    with Pool(int(sys.argv[2])) as p:
+        for r in p.imap_unordered(job,sum((J[k] for k in sys.argv[1].split(',')),[])): print(*r,flush=True)
+    print('DONE part')

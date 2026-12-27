@@ -1,0 +1,8 @@
+from lib import *
+A,n,F=net(3001); c=3/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2); w=F<F.max(); ref=None
+for dt in (.08,.04,.02,.01):
+    E,T,Q=mc(TR,A,n,F,c,dt,6e6,200,1); r=n*(E-F); G=np.zeros_like(E)
+    for t,q in enumerate(TR):
+        for i in range(3): G[:,q[i]]+=c*A[t,i]*T[:,t]
+    f=lambda y:'%.1e+-%.0e'%(y.mean(),y.std()/200**.5)
+    s=r[:,w].sum(1).mean(); print(dt,'total balance/h',f(r.sum(1)/s),'weak balance/h',f((r-G)[:,w].sum(1)/s),'kurt %.1f'%(Q.mean(0)/E.mean(0)**2).max(), 'lag of batches',np.round(np.corrcoef(r[:-1,w].sum(1),r[1:,w].sum(1))[0,1],2),flush=True)

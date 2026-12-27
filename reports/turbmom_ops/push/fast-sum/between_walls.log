@@ -1,0 +1,8 @@
+12 ages to 1.30, 81 waves, 9 unknowns a block, energy 5.0: gain over net exchange, by waves, median 2.0, largest 1571
+energy 5.0, memory held: distance from the steady state after each evaluation, %: [5.839 1.007 0.471 0.141 0.062 0.016] inner sums [3, 5, 7, 3, 9] wall 44 s
+energy 5.0, F and S held: distance from the steady state after each evaluation, %: [5.839 3.069 1.359 0.935 0.854 0.774 0.713 0.65  0.592 0.535 0.481 0.429
+ 0.38  0.336] inner sums [] wall 43 s
+12 ages to 1.30, 81 waves, 9 unknowns a block, energy 20.0: gain over net exchange, by waves, median 2.1, largest 89
+energy 20.0, memory held: distance from the steady state after each evaluation, %: [5.839 1.135 0.641 0.348 0.246 0.078] inner sums [3, 5, 7, 6, 17] wall 56 s
+energy 20.0, F and S held: distance from the steady state after each evaluation, %: [5.839 3.182 1.611 1.116 1.029 0.931 0.884 0.825 0.782 0.733 0.689 0.643
+ 0.6   0.558] inner sums [] wall 47 s

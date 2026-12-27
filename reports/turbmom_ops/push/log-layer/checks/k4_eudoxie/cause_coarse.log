@@ -1,0 +1,21 @@
+# TOP1=1
+net: d 0.14 step 0.7 to 40.0, heights 112; directions 7, dp 0.1, far 0.09, fine 0.8, viscous wave number 6.0
+partner sizes 90, ratios 212
+ky  15.69 vertical/k 0.0: gain off 8.95e-04  loss off 9.57e-04  h off 1.85e-04  gain+loss*Q off 3.43e-04 of gain;  reference 40/16 against 54/20: 5.2e-06
+ky  15.69 vertical/k 0.5: gain off 8.37e-04  loss off 1.38e-03  h off 1.19e-04  gain+loss*Q off 1.60e-04 of gain;  reference 40/16 against 54/20: 3.1e-06
+ky  15.69 vertical/k 1.0: gain off 5.68e-04  loss off 2.16e-03  h off 2.26e-04  gain+loss*Q off 1.19e-04 of gain;  reference 40/16 against 54/20: 2.1e-05
+# 15 s, peak 1.07 GB, exit 0
+# ANSTOP=120
+net: d 0.14 step 0.7 to 40.0, heights 112; directions 7, dp 0.1, far 0.09, fine 0.8, viscous wave number 6.0
+partner sizes 90, ratios 212
+ky  15.69 vertical/k 0.0: gain off 8.95e-04  loss off 6.62e-03  h off 1.85e-04  gain+loss*Q off 2.93e-03 of gain;  reference 40/16 against 54/20: 5.2e-06
+ky  15.69 vertical/k 0.5: gain off 8.37e-04  loss off 7.96e-03  h off 1.19e-04  gain+loss*Q off 3.21e-03 of gain;  reference 40/16 against 54/20: 3.1e-06
+ky  15.69 vertical/k 1.0: gain off 5.68e-04  loss off 9.84e-03  h off 2.26e-04  gain+loss*Q off 3.53e-03 of gain;  reference 40/16 against 54/20: 2.1e-05
+# 15 s, peak 1.07 GB, exit 0
+# TOP1=1 ANSTOP=120
+net: d 0.14 step 0.7 to 40.0, heights 112; directions 7, dp 0.1, far 0.09, fine 0.8, viscous wave number 6.0
+partner sizes 90, ratios 212
+ky  15.69 vertical/k 0.0: gain off 8.95e-04  loss off 5.19e-04  h off 1.85e-04  gain+loss*Q off 5.96e-04 of gain;  reference 40/16 against 54/20: 5.2e-06
+ky  15.69 vertical/k 0.5: gain off 8.37e-04  loss off 4.94e-04  h off 1.19e-04  gain+loss*Q off 5.99e-04 of gain;  reference 40/16 against 54/20: 3.1e-06
+ky  15.69 vertical/k 1.0: gain off 5.68e-04  loss off 6.97e-05  h off 2.26e-04  gain+loss*Q off 2.79e-04 of gain;  reference 40/16 against 54/20: 2.1e-05
+# 15 s, peak 1.07 GB, exit 0

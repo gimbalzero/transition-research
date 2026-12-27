@@ -1,0 +1,5 @@
+# author's own script on the carrier net, one case each at turning 10
+import cordula_forms as cf, time; from rest import *
+for s in (2301,2304):
+    A,n,F,kap,build=cnet(s); o=X['complex'][str(s)]; trs,B=build(A); c=o['c']; t=time.time(); E0,T0,i0=cf.solve_F3(B[:16],trs[:16],np.r_[n,n],np.r_[F,F],c); FU=(10*n.mean()/(c*np.sqrt((kap**2).mean())))**2
+    E,T,i=cf.solve_F3(B,trs,np.r_[n,n,.01*n.mean()],np.r_[F,F,FU],c); print(s,i,'author script: E moves %.1e'%abs(E[:12]/E0-1).max(),'%.0fs'%(time.time()-t),flush=True)

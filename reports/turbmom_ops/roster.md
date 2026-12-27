@@ -103,6 +103,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bastian** | judge: form W, its zeros and its origin (parts 15 and 16) | judge | neutral | done |
 | **Noemi** (second of that name; the first was in idea round two) | grower: solve the like-sized group instead of closing it | embedding methods for strongly coupled matter | asks first what the group must give back to its surroundings | done, idea parked |
 | **Leander** | prior art for the like-sized group and for the counting demand | literature | neutral | done |
+| **Leander** (the second; name given twice by mistake) | runner: form 1c in real time, RT5 | keeps long runs alive | writes down exactly what happened | at work |
 | **Philomena** | judge: gate on the six rough-wall shape files | judge | neutral; opens no row values | done |
 | **Isolde** | reads all seeds and cards of round three and proposes what to grow next (stronger model: weighs many failed routes against each other) | neutral reader | has made none of the ideas | done |
 | **Marguerite** | examiner: do streaks feed waves, exact motion against two closures (stronger model: the closures must be written out for a state with a streak) | linear dynamics and closures | neutral | done |
@@ -146,17 +147,75 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Philomene** | judge: gate on the twin-box plan | - | neutral | done |
 | **Osric** | can a swirl's own flattening of the shear set its strength? | self-limiting waves, plasmas and fluids | one mechanism in full, exact balances first | done |
 | **Wilhelmina** | examiner: can swirls live on a wobbling mean? | tests | neutral | done |
-| **Anneliese** | twin box: program and run | spectral simulation | checks before speed | at work |
+| **Anneliese** | twin box: program and run | spectral simulation | checks before speed | done |
 | **Bertrand** | truth library: exact small channel | wall turbulence simulation | trusts a budget that closes | at work |
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | at work |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
 | **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | at work |
-| **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | at work |
-| **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | at work |
-| **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | at work |
-| **Marcellus** | idea team: memory derived | turbulence closure theory | distrusts elegant answers | at work |
-| **Odette** | idea team: a proof against pair equations | mathematical physics | looks for the missing premise | at work |
+| **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
+| **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
+| **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | done |
+| **Marcellus** | idea team: memory derived | turbulence closure theory | distrusts elegant answers | done |
+| **Odette** | idea team: a proof against pair equations | mathematical physics | looks for the missing premise | done |
+| **Lorcan** | judge: gate, form 1c on a channel | - | neutral | done |
+| **Evadne** | judge: gate, switching interactions off | - | neutral | done |
+| **Desmond** | judge: gate, truth library | - | neutral | done |
+| **Casilda** | judge: gate, twin-box program | - | neutral | done |
+| **Benedetta** | judge: gate, measured memory | - | neutral | done; the same name also writes the second program in the exact-check team (my slip) |
+| **Perdita**, **Lysander** | no-go team: proofs; examiner | - | - | done |
+| **Aurelio** | lead: form 1c's exchange on true averages | wall turbulence, numerical linear algebra | checks an identity on the data before trusting either | at work |
+| **Florian**, **Gideona**, **Hyacinth** | bursts team: inventor; examiner; judge | - | - | done |
+| **Lucasta**, **Oriane**, **Cyprian**, **Wendeline** | large-motion team: inventor; examiner; prior art; judge | - | - | done |
+| **Fabrice** | judge: audit, twin-box result | - | neutral | done |
+| **Matthias** | judge: gate, exact check | - | neutral | done |
+| **Roswitha**, **Lothar**, **Annika**, **Ottokar**, **Rainer**, **Adelheid** | derived-memory team: inventor; marks; examiner; second code; prior art; judge | - | - | done |
+| **Isaura** | lead: a swirl's memory and its direction | statistical theory of anisotropic turbulence | asks what symmetry alone already decides | done |
+| **Aldous** | judge: the bench's momentum line and its net without a box | - | - | done |
+| **Leopoldine** | judge: a search that keeps every state possible | - | - | done |
+| **Nikodem**, **Walburga**, **Evangeline**, **Tiberius**, **Emerentia**, **Radegund** | a swirl's memory and its direction: librarian; prior art; lines; inventor; examiner; judge | - | - | done |
+| **Eglantine** | judge: form 1c in real time | - | - | done |
+| **Cressida** | lead: exact motion on few waves, a control | direct simulation of wall turbulence | says what a run can't show before starting it | done, machine kept for its end states |
+| **Philibert**, **Evariste**, **Mirabel** | runners of form 1c in real time: RT1 with its dead control; RT2; RT4 and RT5 (branches `claude/push-rt1`, `-rt2`, `-rt45`) | long computations | change nothing, interpret nothing | at work |
+| **Lavinia** | judge: the exact control | - | - | done |
+| **Gawain** | judge: the route by following | - | - | done |
+| **Theodric** | judge: the larger box on its own machine | - | - | done |
+| **Marisol** | runner of box E, the larger channel (branch `claude/push-box-e`) | large flow simulations | knows how full the disk will be before beginning | at work |
+| **Osmund** | checker: the table of 40 nets of six swirls, by random runs | independent repeats | trusts a table once another method gives the same numbers | done |
+| **Ludovic** | runner of the 19 switch-off controls (branch `claude/push-switch-off-second`) | flow simulations | empties a queue in the order it was written | at work |
+| **Serafina** | lead: averages possible by construction | random processes | trusts an average only when its random motion can be named | done |
+| **Honorine** | lead: the log layer in one solve | similarity solutions | looks for the variable in which a problem stands still | done |
+| **Theobald** | log layer: is the scale-free problem closed, on paper | | | done |
+| **Auberon** | log layer: reasons why it couldn't be solved | | | done |
+| **Philippine** | log layer: third check of both papers | | | done |
+| **Rosalba** | log layer: the program | | | done |
+| **Leocadie** | log layer: the second hand's program | | | done |
+| **Eustace** | log layer: helper of Honorine | | | done |
+| **Eudoxie** | check K4 of the log-layer program on its own net, for Honorine | numerical analysis | changes one thing at a time | done |
+| **Anatole** | lead: a second program for form 1c | numerical analysis | pleased when two programs disagree | done |
+| **Clothilde** | lead: memory of trios under shear, measured (current Opus: a new measuring method has to be derived) | response theory, simulation | thinks in symmetries before computing | at work |
+| **Octavian** | judge: gate on solving a closure once in the scale-free layer | neutral | | done |
+| **Severine** | judge: does the cap keep a memory alive | neutral | | done |
+| **Rosmarin** | runner: form 1c in real time with full memory, RT6 | long runs | strict about what was checked | at work |
+| **Casimira** | verifier: do two programs for form 1c give the same numbers | neutral | | done |
+| **Eluned** | judge: what a blown-up removal run means | neutral | | done |
+| **Valerian, Melisande, Euphemia, Ambrosia, Crispin, Zenobia** | Serafina's team: inventor, lines, two examiners, prior art, judge | | | done |
+| **Corisande** | judge: rings, round 2 | neutral | | done |
+| **Aveline** | judge: Clothilde's plan | neutral | | done |
+| **Sidonie** | judge: the direct search for a steady state | neutral | | done |
+| **Hildegund** | judge: the exact control | neutral | | done |
+| **Alaric** | judge: which box and which heights the exact check may use | neutral | | done |
+| **Philiberta** | judge: the cap as a nearest point | neutral | | done |
+| **Annelise** | judge: how long trios remember, the reading in the moving frame (called by Dashiell) | neutral | | done |
+| **Hedwig** | judge: the log-layer report (called by Honorine) | neutral | | done |
+| **Anselma** | judge: the plan for the search in factors | neutral | | done |
+| **Thibault** | judge: the exact check's words on box D | neutral | | done |
+| **Wolfram** | repeats box C's words from the start on another machine | replay | distrusts a number that has only one home | at work |
+| **Ermengard** | judge: gate on the diagnosis runs on box D | neutral | | done |
+| **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
+| **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
+| **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
+| **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

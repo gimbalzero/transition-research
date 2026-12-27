@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia
+while pgrep -f "eng_a2 a2_S.bin 0 adapt 400" >/dev/null; do sleep 2; done
+./eng_a2 a2_S.bin 0 adapt 60 1e-7 1 1 2 "" 1 >> a2_S60_0.log
+timeout 700 ./eng_a2 a2_W.bin 1 traj 400 0.05 5 0 1 >> a2_W_1.log; echo DONE0 >> a3_prog.log

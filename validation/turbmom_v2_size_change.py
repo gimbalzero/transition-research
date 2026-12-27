@@ -61,6 +61,9 @@ k, p = np.array([1.0, 2.0]), np.array([1.5, -3.0])
 lk, uk, dk, le = modes(*k)
 lq, uq, _, _ = modes(*(k + p))
 lp, ap, _, _ = modes(*p)
+# a computed mode's sign is free and changes with the processor, and the stirrer below adds two modes: signs fixed so that the streamwise part times -i is positive next to the lower wall.
+# The word of demand (2) hangs on this choice: with the other relative sign it holds instead of failing
+ap = ap * np.sign(ap[0, :, 0].imag)[None, :, None]
 print("(0) vorticity modes right:", bool(np.abs(le[:60] / (k @ k + (np.arange(1, 61) * np.pi / 2) ** 2) - 1).max() < 1e-6))
 om = curl(uk, dk, k)
 

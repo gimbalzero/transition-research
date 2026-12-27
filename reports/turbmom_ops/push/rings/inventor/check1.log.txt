@@ -1,0 +1,6 @@
+1001 nk 15 rings 1 order of E error F1,F3,F2 [5.87 5.82 3.98] twin gap/exact at .04 [ 1.017  1.015 -2.45 ] at .08 [ 1.065  1.053 -2.421]
+1002 nk 15 rings 1 order of E error F1,F3,F2 [5.89 5.84 3.98] twin gap/exact at .04 [1.    0.997 0.493] at .08 [1.001 0.989 0.505]
+1003 nk 15 rings 1 order of E error F1,F3,F2 [5.94 5.89 3.99] twin gap/exact at .04 [0.999 0.997 0.484] at .08 [0.996 0.989 0.489]
+1004 nk 15 rings 1 order of E error F1,F3,F2 [5.93 5.9  3.99] twin gap/exact at .04 [ 1.004  1.002 -0.684] at .08 [ 1.017  1.006 -0.68 ]
+1005 nk 15 rings 1 order of E error F1,F3,F2 [5.94 5.35 3.99] twin gap/exact at .04 [1.005 1.016 0.351] at .08 [1.019 1.042 0.354]
+1006 nk 15 rings 1 order of E error F1,F3,F2 [5.64 5.5  3.76] twin gap/exact at .04 [1.004 0.999 0.243] at .08 [1.015 0.998 0.24 ]

@@ -1,0 +1,12 @@
+from setup import *
+a={}
+for m in ('F1','F3','Edw','DIA'):
+    e=[]
+    for s in range(2001,2009):
+        q=X['hard'][str(s)]; o=X['six'][str(s)]; A=np.array(o['A']); n=np.array(o['n']); F=np.array(q['F']); v=[]
+        for i,x in enumerate((A,flip(A,q['busiest']))):
+            E=(4*np.array(q['runs'][0]['E'][i])-np.array(q['runs'][1]['E'][i]))/3; y=steady(Net(x,TR,n,F),q['c'],m) if not(m=='DIA' and q['c']>12) else None; w=F<1; v.append(np.nan if y is None else np.log((n*(y[0]-F))[w].sum()/(n*(E-F))[w].sum()))
+        e.append(v)
+    a[m]=np.array(e); W=abs(a[m]).max(1); print(m,'W per net at 10 scales, one fed',W.round(3),'median %.3f'%np.nanmedian(W),flush=True)
+print('F3 worse than F1 on',int((abs(a['F3']).max(1)>abs(a['F1']).max(1)).sum()),'of 8')
+f=[s for s in range(2001,2061) for g in G if 0]

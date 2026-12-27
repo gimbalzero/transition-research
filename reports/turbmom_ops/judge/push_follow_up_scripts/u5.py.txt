@@ -1,0 +1,29 @@
+# a small flow that can keep itself alive by its mean shear, made by hand: the swirls feel c times the mean flow.  Way up as in up.py.  Re_tau 20
+import sys,warnings; warnings.filterwarnings("ignore"); from com3 import *
+c=float(sys.argv[1]); lim=float(sys.argv[2]); T=time.time(); L0=ch.linear(0*ch.mu); lin=ch.linear; ch.linear=lambda U:L0+c*(lin(U)-L0)
+F=Follow(ch,B.Form1c(),s,w,Q1,sway=.3); norm=lambda A:np.sqrt((ch.mult*(abs(A)**2).sum((0,-1,-2))).sum())
+U=ch.push(0*Q1)/(ch.nu*ch.mu); print("c",c,"laminar: largest growth %.3f"%np.linalg.eigvals(ch.linear(U)[:,1:]).real.max()); R=B.answer(ch,U,Q1,0.0); q=.01/ch.total(R); R=R*q; E=[];QQ=[];h=0;st=[]
+while time.time()-T<lim and (not E or E[-1]<24):
+    r=1.3**(.5**h) if E else 1.; e=E[-1]*r if E else .01; g=r
+    if len(E)>1: g=(QQ[-1]+(QQ[-1]-QQ[-2])/np.log(E[-1]/E[-2])*np.log(r))/QQ[-1]
+    U1,R1,q1,m,ok=solve(U,R*r,q*g,e,F=F)
+    mv=norm(R1-R*r)/norm(R1) if ok is True and E else 0
+    if ok=="refused": print("guard: no such flow"); break
+    if ok is True and mv<=.2:
+        U,R,q=U1,R1,q1; E.append(e);QQ.append(q); st.append((U,R,q)); h=max(h-1,0); print("E %.4f q %+.4f rate %.0e rounds %d moved %.1f%% <uv> %.3f lowest all %.0e own %.0e cuts %d maps %d %.0fs"%(e,q,m["rate"],m["n"]+1,100*mv,m["share"],m["lowest_all"],m["lowest"],m["cuts"],m["maps"],time.time()-T),flush=True)
+        if len(QQ)>1 and (QQ[-1]<=0)!=(QQ[-2]<=0):
+            j=-1 if abs(QQ[-1])<abs(QQ[-2]) else -2; z=solve(*st[j][:2],0.,None,1e-4,F=F); print("   q=0 from E %.3f:"%E[j],z[4],"E %.4f lowest own %.0e %s"%(z[3]["energy"],z[3]["lowest"],z[3]["why"]),flush=True)
+    else:
+        print("   step to %.4f"%e,"jump %.0f%%"%(100*mv) if ok is True else "failed "+m["why"],flush=True)
+        if h==4: print("stopped"); break
+        h+=1
+
+
+print("same branch, now the stirring given and E free")
+q0=q
+for k in range(40):
+    if time.time()-T>lim+75: break
+    f=1.7; z=solve(U,R,q*f,None,F=F)
+    if z[4] is not True: print("   q %.3f"%(q*f),z[4], z[3]["why"] if z[3] else ""); break
+    mv=norm(z[1]-R)/norm(z[1]); U,R,q,m,_=z; print("q %.4f E %.4f <uv> %.3f moved %.1f%% rate %.0e lowest own %.0e"%(q,m["energy"],m["share"],100*mv,m["rate"],m["lowest"]),flush=True)
+guard.close()

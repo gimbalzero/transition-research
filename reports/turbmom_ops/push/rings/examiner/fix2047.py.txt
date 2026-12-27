@@ -1,0 +1,4 @@
+# net 2047 at theta 1/3 blew up in the step; again with c times step at most 0.02
+import second; from second import *
+old=second.step; second.step=lambda c: old(c)/4 if c*old(c)>.04 else old(c)/2
+f='out/rand_2047_0.333.json'; r=json.load(open(f)); print('c',np.isfinite(r['c']),[np.isfinite(x['E']).all() for x in r['runs']]); os.rename(f,'out/blown_2047_0.333.json'); second.run(2047,'0.333',True)

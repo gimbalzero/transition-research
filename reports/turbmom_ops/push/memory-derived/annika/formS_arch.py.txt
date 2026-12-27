@@ -1,0 +1,17 @@
+"""M, g, kappa of Form S from the archive's geometry and triad sums (second code)"""
+import sys; sys.path[:0]=['archive_copy','/home/user/transition-research/validation','/home/user/transition-research/src']
+import numpy as np, turbmom_v2_memory_bench as mb
+from turbmom_v2_lra_box import Lagrangian
+N=-np.array([[7.,-1.],[-1.,1.]])/15
+class W(mb.Endless):
+    def __init__(s,r,nk): Lagrangian.__init__(s,4e-5,nk,20,10,20,top=1e5); s.rule,s.visc=r,0.
+rule=mb.Plain(); 
+for nk in (80,110):
+    b=W(rule,nk); E=b.k**(-5/3); rule.memory(b,E); b.balance(np.log(E),rule.theta(b)); h=len(b.k)//2; kap=(-np.trapezoid((b.T*b.k)[:h],np.log(b.k[:h])))**-.5
+    sh=mb.Shear(b); n=len(b.k); j=int(np.argmin(abs(np.log(b.k))))
+    f,Mm,r=sh.respond(E,rule)
+    class R3: theta=staticmethod(lambda b:rule.theta(b)**1.5); age=staticmethod(lambda b:0*rule.theta(b))
+    f1=sh.respond(E,R3,(2/3*b.k**(2/3),np.zeros((n,2*n))))[0]; f0=sh.respond(E,R3)[0]
+    B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=b.k**(-2/3); m=(Mm@B)[[j,j+n]]; y0=f0[[j,j+n]]; ph=(f+f1-f0)[[j,j+n]]-y0
+    M=-N@m@np.linalg.inv(N)*b.k[j]**0; g=N@ph; s=N@y0; r1=np.linalg.solve(M,s)[0]; g1=np.linalg.solve(M,g)[0]; q=(1/9-g1)/r1; lam=(kap*q)**(2/3); Ko=kap*lam**.5
+    print(nk,'kmid',b.k[j],'kappa',kap,'M',M.round(4).tolist(),'g',g.round(4),'r1,g1',r1,g1,'lam',lam,'Ko',Ko,'thin C2',.8*Ko/9/lam,'own',np.linalg.solve(M,lam*s+Ko/lam*g),flush=True)

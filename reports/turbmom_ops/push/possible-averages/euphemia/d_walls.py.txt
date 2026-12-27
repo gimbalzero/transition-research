@@ -1,0 +1,31 @@
+"""Own check of the between-walls table: velocity-pressure collocation, laminar operators only, no turbulent solve."""
+import sys; sys.path.insert(0,"/home/user/transition-research/tools")
+import numpy as np, scipy.linalg as sl
+from b1d_row_guard import RowGuard
+g=RowGuard("euphemia laminar operators")
+print("guard: Couette Re 300:",g.check("couette",Re_c=300.)," Poiseuille Re 1000:",g.check("plane",Re_tau=np.sqrt(2000.),Re_b=2000/3)); g.close()
+def grid(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1.)**np.arange(N+1); X=x[:,None]-x[None]+np.eye(N+1)
+    D=np.outer(c,1/c)/X; D-=np.diag(D.sum(1)); V=np.polynomial.chebyshev.chebvander(x,N); m=np.array([0 if j%2 else 2/(1-j*j) for j in range(N+1)]); return x,D,np.linalg.solve(V.T,m)
+def A(k,Re,U,D):
+    a,b=k; n=len(U); I=np.eye(n); Z=0*I; H=np.diag(-1j*a*U)+(D@D-(a*a+b*b)*I)/Re; dU=np.diag(D@U)
+    M=np.block([[H,-dU,Z,-1j*a*I],[Z,H,Z,-D],[Z,Z,H,-1j*b*I],[1j*a*I,D,1j*b*I,Z]]).astype(complex); E=np.zeros((4*n,4*n)); E[:3*n,:3*n]=np.eye(3*n)
+    for c in range(3):
+        for j in(0,n-1): M[c*n+j]=0; M[c*n+j,c*n+j]=1; E[c*n+j]=0
+    return M,E
+def modes(k,Re,U,D,m=2):
+    M,E=A(k,Re,U,D); l,v=sl.eig(M,E); ok=np.isfinite(l)&(abs(l)<1e3); l=l[ok];v=v[:,ok]; i=np.argsort(-l.real)[:m]; return [(l[j],v[:3*len(U),j].reshape(3,-1)) for j in i]
+def trio(kb,mb,kc,mc,Re,U,D,w):
+    n=len(U); (lb,ub),(lc,uc)=mb,mc; adv=lambda x,m,z:x[0]*1j*m[0]*z+x[1]*(z@D.T)+x[2]*1j*m[1]*z
+    f=-(adv(ub,kc,uc)+adv(uc,kb,ub)); ka=(kb[0]+kc[0],kb[1]+kc[1]); M,E=A(ka,Re,U,D)
+    rhs=np.r_[f.ravel(),np.zeros(n)]; rhs[[c*n+j for c in range(3) for j in(0,n-1)]]=0
+    T=np.linalg.lstsq(-(M+(lb+lc)*E),rhs,rcond=None)[0][:3*n].reshape(3,n)
+    k2=ka[0]**2+ka[1]**2; Pm=D@D-k2*np.eye(n); r=1j*ka[0]*f[0]+D@f[1]+1j*ka[1]*f[2]; Pm[0]=D[0];Pm[-1]=D[-1]; r[0]=f[1][0]; r[-1]=f[1][-1]
+    ph=np.linalg.solve(Pm.astype(complex),r); e=f-np.array([1j*ka[0]*ph,D@ph,1j*ka[1]*ph]); ip=lambda p,q:(w*(p.conj()*q).sum(0)).sum()
+    te=ip(T,e); s=np.sqrt(ip(e,e).real*ip(T,T).real-te.imag**2); return (te.real-s)/(te.real+s)
+for name,Uf,Re in(("Couette 300",lambda y:y,300.),("Poiseuille 1000",lambda y:1-y*y,1000.),("no flow 300",lambda y:0*y,300.)):
+  for N in(40,56):
+    y,D,w=grid(N); U=Uf(y); o=[]
+    for kb,kc in(((1.,1.),(-1.,1.)),((1.,.5),(.5,1.5)),((.5,2.),(-1.,-1.))):
+        mb,mc=modes(kb,Re,U,D),modes(kc,Re,U,D); o.append("/".join("%.4f"%trio(kb,p,kc,q,Re,U,D,w) for p in mb for q in mc)+" [%.4f %.4f|%.4f %.4f]"%(*(m[0].real for m in mb),*(m[0].real for m in mc)))
+    print(name,"N=%d"%N,"\n   ".join(["  partners 11/12/21/22, [growth]"]+o),flush=True)

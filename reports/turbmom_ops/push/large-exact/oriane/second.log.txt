@@ -1,0 +1,4 @@
+second code, form2 beta 1.000 quad (160, 12): Ko 1.868 (change left 7e-04, 19 rounds)
+second code, form2 beta 1.000 quad (240, 20): Ko 1.856 (change left 9e-04, 16 rounds)
+second code, form2 beta 0.667 quad (160, 12): Ko 2.177 (change left 8e-04, 16 rounds)
+second code, form2 beta 0.667 quad (240, 20): Ko 2.185 (change left 1e-03, 19 rounds)

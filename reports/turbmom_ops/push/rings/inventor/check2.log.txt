@@ -1,0 +1,26 @@
+F1 c/c0 0.3 not solved 0 of 60; min E/bound 4.63 max|r| 0.278 budget 9e-14 twin |ln h ratio| median 0.003 max 0.172  1s
+F1 c/c0 1 not solved 0 of 60; min E/bound 4.53 max|r| 0.422 budget 2e-13 twin |ln h ratio| median 0.011 max 0.583  1s
+F1 c/c0 3 not solved 0 of 60; min E/bound 3.88 max|r| 0.351 budget 1e-14 twin |ln h ratio| median 0.049 max 0.820  1s
+F1 c/c0 10 not solved 0 of 60; min E/bound 3.79 max|r| 0.131 budget 4e-13 twin |ln h ratio| median 0.079 max 0.877  1s
+F3 c/c0 0.3 not solved 0 of 60; min E/bound 4.60 max|r| 0.278 budget 1e-11 twin |ln h ratio| median 0.002 max 0.132  14s
+F3 c/c0 1 not solved 0 of 60; min E/bound 4.28 max|r| 0.434 budget 5e-12 twin |ln h ratio| median 0.014 max 0.485  18s
+F3 c/c0 3 not solved 0 of 60; min E/bound 3.00 max|r| 0.421 budget 3e-11 twin |ln h ratio| median 0.025 max 0.839  21s
+F3 c/c0 10 not solved 0 of 60; min E/bound 2.46 max|r| 0.236 budget 2e-11 twin |ln h ratio| median 0.038 max 0.521  38s
+F2 c/c0 0.3 not solved 0 of 60; min E/bound 4.55 max|r| 0.3 budget 1e-13 twin |ln h ratio| median 0.000 max 0.009  1s
+F2 c/c0 1 not solved 0 of 60; min E/bound 3.39 max|r| 0.657 budget 2e-12 twin |ln h ratio| median 0.008 max 0.124  1s
+F2 c/c0 3 not solved 0 of 60; min E/bound 2.40 max|r| 0.656 budget 4e-12 twin |ln h ratio| median 0.010 max 0.238  1s
+F2 c/c0 10 not solved 0 of 60; min E/bound 1.97 max|r| 0.683 budget 3e-12 twin |ln h ratio| median 0.004 max 0.096  1s
+plain c/c0 0.3 not solved 0 of 60; min E/bound 4.63 max|r| 0.284 budget 9e-14 twin |ln h ratio| median 0.003 max 0.172  1s
+plain c/c0 1 not solved 0 of 60; min E/bound 4.43 max|r| 0.462 budget 2e-13 twin |ln h ratio| median 0.016 max 0.593  1s
+plain c/c0 3 not solved 0 of 60; min E/bound 3.82 max|r| 0.395 budget 2e-13 twin |ln h ratio| median 0.053 max 0.834  2s
+plain c/c0 10 not solved 0 of 60; min E/bound 3.74 max|r| 0.175 budget 4e-13 twin |ln h ratio| median 0.074 max 0.887  2s
+F1 two flips 0.0 equal feeding 0.0
+F2 two flips 0.0 equal feeding 0.0
+F3 two flips 0.0 equal feeding 0.0
+F3 hand-down against the ratio g (four-swirl rate / three-swirl rate), outside loss of four-states set to 0
+1003 1 entropy made/c [3.86682 4.73587 5.80023] exponent in g 0.500
+1003 10 entropy made/c [3.86682 4.73587 5.80023] exponent in g 0.500
+1003 100 entropy made/c [3.86682 4.73587 5.80023] exponent in g 0.500
+1005 1 entropy made/c [1.13956 1.39567 1.70933] exponent in g 0.500
+1005 10 entropy made/c [1.13956 1.39567 1.70933] exponent in g 0.500
+1005 100 entropy made/c [1.13956 1.39567 1.70933] exponent in g 0.500

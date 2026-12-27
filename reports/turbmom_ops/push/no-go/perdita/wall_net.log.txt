@@ -1,0 +1,36 @@
+P= 0.7 formula Sc=12.204915  numeric: signs(-,-) 12.204915 (+,+) 21.829053 ; mixed: growth at S=1,1e2,1e4: [np.float64(-1.0), np.float64(-1.0), np.float64(-0.999998)]
+P= 1.0 formula Sc=7.500000  numeric: signs(-,-) 7.500000 (+,+) 11.358629 ; mixed: growth at S=1,1e2,1e4: [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)]
+P= 3.0 formula Sc=4.339506  numeric: signs(-,-) 4.339506 (+,+) 4.787723 ; mixed: growth at S=1,1e2,1e4: [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)]
+P=30.0 formula Sc=4.003334  numeric: signs(-,-) 4.003334 (+,+) 4.008869 ; mixed: growth at S=1,1e2,1e4: [np.float64(-1.0), np.float64(-1.0), np.float64(-1.0)]
+signs (-1, -1) start 0 laminar S 50.0 late S mean 7.50000 min 7.50000 max 7.50000 energy 6.375
+signs (-1, -1) start 1 laminar S 50.0 late S mean 7.50000 min 7.50000 max 7.50000 energy 6.375
+signs (1, 1) start 0 laminar S 50.0 late S mean 11.34626 min 11.06714 max 11.62605 energy 8.768
+signs (1, 1) start 1 laminar S 50.0 late S mean 11.34607 min 11.06714 max 11.62605 energy 8.773
+signs (1, -1) start 0 laminar S 50.0 late S mean 50.00000 min 50.00000 max 50.00000 energy 2.528e-41
+signs (1, -1) start 1 laminar S 50.0 late S mean 50.00000 min 50.00000 max 50.00000 energy 1.264e-55
+signs (-1, 1) start 0 laminar S 50.0 late S mean 50.00000 min 50.00000 max 50.00000 energy 2.649e-57
+signs (-1, 1) start 1 laminar S 50.0 late S mean 50.00000 min 50.00000 max 50.00000 energy 1.291e-53
+one chain P 0.1 S(-),S(+) [10402.999999999955, 29613.84937232739] ratio 2.846664363388207
+one chain P 1.0 S(-),S(+) [8.00000000000001, 14.48791074245619] ratio 1.8109888428070213
+one chain P 30.0 S(-),S(+) [3.004445679012346, 4.008888910715462] ratio 1.3343189856017992
+critical S when stirrers forget at rate D (memory 1/D), push P=1
+  D   0.001  (-,-) 7.5103 (+,+) 11.3729 mixed 263.4506  half-spread |ln|/2 1.779
+  D   0.010  (-,-) 7.6029 (+,+) 11.5017 mixed 84.3320  half-spread |ln|/2 1.203
+  D   0.100  (-,-) 8.5394 (+,+) 12.7873 mixed 30.0271  half-spread |ln|/2 0.629
+  D   0.300  (-,-) 10.6633 (+,+) 15.5948 mixed 22.1287  half-spread |ln|/2 0.365
+  D   1.000  (-,-) 18.2190 (+,+) 24.7619 mixed 24.1378  half-spread |ln|/2 0.153
+  D   3.000  (-,-) 42.8063 (+,+) 51.9065 mixed 47.6434  half-spread |ln|/2 0.096
+  D  10.000  (-,-) 188.6855 (+,+) 204.8209 mixed 196.6302  half-spread |ln|/2 0.041
+  D  30.000  (-,-) 1143.9419 (+,+) 1180.0033 mixed 1161.8369  half-spread |ln|/2 0.016
+  D 100.000  (-,-) 10786.5463 (+,+) 10892.5666 mixed 10839.4272  half-spread |ln|/2 0.005
+same with P^2/D=1
+  D     0.1  (-,-) 107.1802 (+,+) 253.1117 mixed 359.3062  half-spread 0.605
+  D     1.0  (-,-) 18.2190 (+,+) 24.7619 mixed 24.1378  half-spread 0.153
+  D    10.0  (-,-) 16.4037 (+,+) 16.9872 mixed 16.7174  half-spread 0.017
+  D   100.0  (-,-) 17.5165 (+,+) 17.5846 mixed 17.5506  half-spread 0.002
+  D  1000.0  (-,-) 17.7235 (+,+) 17.7305 mixed 17.7270  half-spread 0.000
+sign of XY from squares alone, misses: 0 of 100000
+
+real	0m8.167s
+user	0m8.120s
+sys	0m0.045s

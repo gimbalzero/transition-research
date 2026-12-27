@@ -1,0 +1,49 @@
+import csv, sys, numpy as np, subprocess, io
+D="/tmp/claude-0/s/755704392552/scratchpad/casimira.ewf0bo"
+def read(path):
+    return {round(float(r["t"]),3): r for r in csv.DictReader(open(path))}
+T=[0.2,0.4,1.0,1.5,2.0]; nodes=[f"E{m}{n}" for m in range(3) for n in range(3) if m+n]
+sec={}
+for c in "NS":
+    for st in ("0.01","0.005","0.0025"):
+        for b in ("1e-06","1e-08"):
+            p=f"{D}/sec/{c}_dt{st}_b{b}.csv"
+            try: sec[c,st,b]=read(p)
+            except FileNotFoundError: pass
+def zero(c,t,q,fine):
+    if fine and c=="N" and t in sec["N","0.0025","1e-06"]: a,b="0.005","0.0025"
+    else: a,b="0.01","0.005"
+    x,y=float(sec[c,a,"1e-06"][t][q]),float(sec[c,b,"1e-06"][t][q])
+    return y+(y-x)/3, f"{a}/{b}"
+def judge(prefix,c,fine,out):
+    h1,h2=read(f"{D}/{prefix}_{c}_0.01.csv"),read(f"{D}/{prefix}_{c}_0.02.csv")
+    res=[]
+    for t in [t for t in T if t in h1 and t in h2]:
+        counts = fine or float(sec[c,"0.01","1e-06"][t]["budget_miss_over_work"]).__abs__()<=0.01
+        en=zero(c,t,"energy",fine)[0]
+        for q in ["energy","largest_uv"]+nodes:
+            z,steps=zero(c,t,q,fine)
+            if q in nodes and z<=0.01*en: continue
+            a,b=float(h1[t][q]),float(h2[t][q]); ends=sorted([a+(a-b)/3, a+(a-b)])
+            d=max(ends[0]-z,z-ends[1],0)/abs(z); width=(ends[1]-ends[0])/abs(z)
+            line={"energy":0.002,"largest_uv":0.004}.get(q,0.005); wl={"energy":0.005,"largest_uv":0.01}.get(q)
+            word="disagree" if d>5*line else "open" if d>line or (wl and width>wl) else "agree"
+            res.append(dict(set=prefix,case=c,reading="finer" if fine else "strict",t=t,q=q,sec_zero=z,sec_steps=steps,first_02=b,first_01=a,lo=ends[0],hi=ends[1],dist_pct=100*d,width_pct=100*width,line_pct=100*line,word=word if counts else "not counted",word_if_counted=word))
+    out+=res
+    return res
+if __name__=="__main__":
+    out=[]
+    for p in sys.argv[1:]:
+        for c in "NS":
+            for fine in (False,True):
+                r=judge(p,c,fine,out)
+                use=[x for x in r if x["word"]!="not counted"]
+                w=[x["word"] for x in use]
+                word="disagree" if "disagree" in w else "open" if "open" in w else "agree"
+                print(p,c,"finer" if fine else "strict","->",word,"| counted times",sorted({x["t"] for x in use}),"| agree/open/disagree",w.count("agree"),w.count("open"),w.count("disagree"))
+                for k,sel in (("energy",lambda q:q=="energy"),("uv",lambda q:q=="largest_uv"),("waves",lambda q:q.startswith("E"))):
+                    m=max((x for x in use if sel(x["q"])),key=lambda x:x["dist_pct"]); mw=max(x["width_pct"] for x in use if sel(x["q"]))
+                    n=max((x for x in r if sel(x["q"])),key=lambda x:x["dist_pct"])
+                    print(f"    {k}: largest distance {m['dist_pct']:.4f}% ({m['q']}, t={m['t']}; line {m['line_pct']}%), largest width {mw:.3f}%   [all times incl. not counted: {n['dist_pct']:.4f}% at t={n['t']}]")
+    with open(f"{D}/judged_{'_'.join(sys.argv[1:])}.csv","w") as f:
+        w=csv.DictWriter(f,fieldnames=out[0].keys()); w.writeheader(); w.writerows(out)

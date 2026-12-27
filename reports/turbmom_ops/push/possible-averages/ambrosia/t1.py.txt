@@ -1,0 +1,8 @@
+import subprocess,time; from net import *; from io_net import dump; from wall import bedW,stateW
+def rhs(z,R): L=z.L; return L@R+R@H(L)
+zs=bedS(1001); g=zs.scaled(1.); g.Lshear=zs.Lshear; g.labels(.01,60,16); w=bedW(); w.labels(.02,400,14); b=bedB(3); b.labels(.02,60,12)
+for nm,z,Rs in(('S',g,[startS('i',3),startS('ii',3)]),('W',w,[stateW(w,'i'),stateW(w,'iii')]),('B',b,[stateB(b,1201,False)])):
+    dump('t1.bin',[(z,nm,Rs)])
+    for fi,f in enumerate(('W0','W1')):
+        t=time.time(); subprocess.run(['./eng','t1.bin',str(fi),'rhs','0','0','1','0','1','t1.out'],check=True); t=time.time()-t; o=np.fromfile('t1.out',float if nm=='S' else complex).reshape((len(Rs),z.N,z.n,z.n))
+        for R,x in zip(Rs,o): y=rhs(z,R)+z.Nf(R,f); print(nm,f,'C++ vs python',abs(x-y).max()/abs(y).max(),'N share',abs(y-rhs(z,R)).max()/abs(y).max(),'%.3fs'%t)

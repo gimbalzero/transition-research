@@ -1,0 +1,7 @@
+trios 16 sum over trio 5.551115123125783e-17
+without U True [0.08578 0.82485 1.11854 0.10492 0.11723 0.14902]
+F1 change 1.1102230246251565e-16
+F4 cos/sin energy ratio -1 3.3306690738754696e-16
+states kept per group of four waves [((2, 5), 12), ((4, 8), 3)]
+examples [((1, 1, 3, 3), [(2, 2, 7, 7), (2, 3, 6, 7), (3, 3, 6, 6), (2, 2, 6, 6), (3, 3, 7, 7)])]
+W r on U-states 9.020562075079397e-17 S W r on U-states 3.400058012914542e-16 like 0.2523410326342306

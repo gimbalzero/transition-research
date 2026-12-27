@@ -1,0 +1,12 @@
+# reading 2 for case C: inside h_k(t,tau) the stirrer's memory A_p(r) sees the lopsided state of its own past moment t-r+r'
+from finite import *
+for g in (dict(dk=.2,dt=.2,h=.7,nx=4,nmu=8),dict(dk=.15,dt=.16,h=.6,nx=4,nmu=10)):
+    s=Fin(.006,.0002,3.,taumax=5500.,**g); s.round(); s.prep(); T=2/.0319; L=np.log(2)/T; W2=np.exp(np.vstack([s.lW,s.lW])).T; g2=np.exp(-np.vstack([s.G,s.G])).T
+    f=0
+    for j,V in enumerate(stehfest(12),1):
+        z=j*L; Cz=cum(s.t,z); al=s.EK.copy()
+        for it in range(60):
+            q=np.tensordot(s.C,g2[:,:,None]*np.tensordot(Cz,al,(1,0)),(1,0))/W2[:,:,None]; new=s.EK-np.matmul(s.EK,q); d=np.abs(new-al).max(); al=new
+            if d<1e-13*np.abs(al).max(): break
+        s.al=al; f=f+V*L*s.shear(z)/z
+    c=s.C12(f); print('reading 2',s.at(c[0],KSET).mean(),s.at(c[1],KSET).mean(),flush=True)

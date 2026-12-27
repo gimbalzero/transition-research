@@ -1,0 +1,61 @@
+Seeds of the twin box (written by twin_box.py seeds; the program refuses to run if this page isn't the one it would write)
+Noise: numpy default_rng([20261226, run, draw, piece]).standard_normal((steps, stirred waves, 4)); piece: 4 time units, from 0; draws from 0.
+Signs: coin j - 1 of blake2b(labels, key = "kind net name") belongs to sign draw j.  Draws belong to sign draws in equal parts, in order.
+Resampling: numpy default_rng([20261226, 0, number of the reading]), 2000 times.  Time trial: runs 9000 and up.  Checks: 7777 and up.
+
+run box net   Re signs    coupling draws sign-draws step
+  1  A  1      4 true            1   128          1 0.04
+  2  A  1      4 true          0.8   128          1 0.04
+  3  A  1      4 true         1.25   128          1 0.04
+  4  A  1      4 guarded         1   256         16 0.04
+  5  A  1      8 true            1   512          1 0.04
+  6  A  1      8 true          0.8   512          1 0.04
+  7  A  1      8 true         1.25   512          1 0.04
+  8  A  1      8 guarded         1   512         16 0.04
+  9  A  1     16 true            1   512          1 0.04
+ 10  A  1     16 true          0.8   512          1 0.04
+ 11  A  1     16 true         1.25   512          1 0.04
+ 12  A  1     16 guarded         1   512         16 0.04
+ 13  A  1      8 plain           1   256         16 0.04
+ 14  A  2      4 true            1   128          1 0.04
+ 15  A  2      4 true          0.8   128          1 0.04
+ 16  A  2      4 true         1.25   128          1 0.04
+ 17  A  2      4 guarded         1   256         16 0.04
+ 18  A  2      8 true            1   128          1 0.04
+ 19  A  2      8 true          0.8   128          1 0.04
+ 20  A  2      8 true         1.25   128          1 0.04
+ 21  A  2      8 guarded         1   256         16 0.04
+ 22  A  2     16 true            1   128          1 0.04
+ 23  A  2     16 true          0.8   128          1 0.04
+ 24  A  2     16 true         1.25   128          1 0.04
+ 25  A  2     16 guarded         1   256         16 0.04
+ 26  A  2      8 plain           1   256         16 0.04
+ 27  A  side   8 true            1   128          1 0.04
+ 28  A  side   8 true          0.8   128          1 0.04
+ 29  A  side   8 true         1.25   128          1 0.04
+ 30  A  side   8 guarded         1   256         16 0.04
+ 31  A  1      8 renamed         1   256         16 0.04
+ 32  A  1      8 true            1   512          1 0.02
+ 33  A  1      8 guarded         1   512         16 0.02
+ 34  A  1     16 true            1   512          1 0.02
+ 35  A  1     16 guarded         1   512         16 0.02
+ 36  B  1      8 true            1   512          1 0.04
+ 37  B  1      8 plain           1   512         32 0.04
+ 38  B  1      8 true          0.8   256          1 0.04
+ 39  B  1      8 true         1.25   256          1 0.04
+ 40  B  2      8 true            1   512          1 0.04
+ 41  B  2      8 plain           1   512         32 0.04
+ 42  B  2      8 true          0.8   256          1 0.04
+ 43  B  2      8 true         1.25   256          1 0.04
+ 44  B  1      8 true            1   512          1 0.02
+ 45  B  1      8 plain           1   512         32 0.02
+
+Fingerprints of the signs (sha256 of the packed table, trios in the program's order, 32 sign draws; B: the tables of all 55 periods in a row)
+A  net 1    guarded  5f0e75d007c8cbc7c5e33c82837d28e7179a077ac87299c48b2b18128d7d5d3e
+A  net 2    guarded  c3ded6e3152fbb9c5da5a3a5a5b7aca3265f45da5f23625c2dd2e922e3fdf42f
+A  net side guarded  c5462d6064f31123675990d132bdcb174493962cdc7b6d0508533887dc2c76e9
+A  net 1    plain    0b6b56792f730b13ec53d0d9d3b0a9ef5a14600583e0de632ee7a98082d89b9c
+A  net 2    plain    ebd3489f77ec613bb9bb647cd0e40c3e479aa0a765288ba63fdeba8d5209ef36
+A  net 1    renamed  266f9095849453d9e58b8ba11504d3e4f069bcdf9c9532a0ed1ad9d3a913c5b0
+B  net 1    plain    1eb7ec71fec525c5a78010f65e11af1d8ecd243d28351e8c2cc16a80bef8c95b
+B  net 2    plain    c4ff352c3f20231e6e11c3e7621f6048847b3e9b6b1b0c59cbcf71c39356249e

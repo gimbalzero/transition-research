@@ -1,0 +1,28 @@
+import os,sys
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np
+D="/tmp/claude-0/s/755704392552/scratchpad/leontyne.pb2F3z/code/"; sys.path[:0]=[D+"src",D+"tools"]
+from turbmom import v2_bench as B, v2_bench_run as Go, v2_bench_cap
+from b1d_row_guard import RowGuard
+v2_bench_cap.one=Go.cap_tight
+out=[]
+def stir(ch,q):  # definitions.md, Q6 written out
+    y,w=ch.y,ch.w; n=ch.n; Q=np.zeros((2,ch.nw,n,n),complex)
+    g=[(1-y**2)**2,y*(1-y**2)**2]; dg=[-4*y*(1-y**2),(1-y**2)**2-4*y*y*(1-y**2)]; e=[1-y**2,y*(1-y**2)]
+    for i in range(1,ch.nw):
+        kx,kz,k2=ch.kx[i],ch.kz[i],ch.k2[i]
+        F=[np.stack([1j*kx*d/k2,a+0j,1j*kz*d/k2]) for a,d in zip(g,dg)]+[np.stack([-1j*kz*a,0j*a,1j*kx*a])/k2**.5 for a in e]
+        for s in(0,1):
+            par=(1-2*s)*np.array([1,-1,1.])[:,None,None]; h=ch.f[s,i]; full=np.concatenate([h,(par*h)[:,::-1]],1)
+            for f in F:
+                c=np.einsum("iya,iy,y->a",full.conj(),f,w); Q[s,i]+=q*np.outer(c,c.conj())
+    return Q
+g=RowGuard("audit rest",log=lambda *a:None)
+for dt in(.04,.02,.01):
+    with g.solve("plane",Re_tau=20.0) as sv:
+        ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),12,1/20,threads=1); r=Go.RealTime(ch,*Go.start(ch,60.),dt,.4,Q=stir(ch,2.5))
+        while r.m.t<3-1e-9: r.step()
+        sv.result(Re_tau=20.0,Re_b=20*r.track[-1][1])
+    q=np.array(r.track); out.append((dt,)+tuple(q[np.argmin(abs(q[:,0]-t)),2] for t in(.4,1,2,3))+(q[-1,3],r.bad))
+g.close(); print("row guard: clear")
+for o in out: print("step %g energy at .4,1,2,3: %.4f %.4f %.4f %.4f  uv %.5f  bad %d"%o)

@@ -1,0 +1,14 @@
+Written BEFORE any run of the first program on cases S/N and before any difference was looked at (only RTcheck had run).
+Cases: Re_tau 20, waves 0..2 x 0..2 (SIZES["test"]), box pi x pi/2, N=12; start Go.start(ch,60): U=16(1-y^8), R by the Q8 recipe, scaled to energy 60; no past.
+S: Q = validation stirring(ch,2.5). N: Q = 0. Window 1.5, border 1e-6, steps 0.02 and 0.01, to t=2. Cap solver cap_tight, fading fades(), as the program. Row guard around each run as in real_time().
+Readings at t = 0, 0.2, 0.4, 1, 1.5, 2 (state after the step ending there):
+ energy  = ch.total(R) = (1/2) sum over kept waves, all signs, of int_-1^1 tr R(y,y) dy.  Theirs: Channel.energy, same formula (Q5). Checked below against a direct quadrature.
+ uv      = max |ch.stress(R)| at the positive Gauss points of the 24-point rule (odd in y). Theirs: max |uv| at all 24 Gauss points, interpolated. Same sign convention (e_u conj e_v). 
+ lowest  = smallest eigenvalue of R over all waves and blocks / largest over all, NOT clipped at 0 (the first program's track clips it at 0). Theirs: March.lowest, same.
+ E(m,n)  = (mult/2) * sum over both mirror blocks of tr R at node (ix=m, iz=n), kx=2m, kz=4n, mult = number of signs (2 or 4). Theirs: waves(), columns E{m}{n}, same ordering (i = x index).
+Start: their t=0 row has energy, uv, lowest and the eight E; compared directly.
+No friction, bulk velocity or mean profile is printed or saved.
+Judging (agreement.md): mine = their step zero y+(y-x)/3 from steps 0.01 (x), 0.005 (y). Hers = [h01+(h01-h02)/3, h01+(h01-h02)], sorted. distance = gap from mine to interval / |mine|. Width = interval length / |mine|.
+ lines: energy 0.2%, uv 0.4%, wave (holding >1% of mine's energy at that time) 0.5%; disagree > 5x line; else open. Width >0.5% (energy) / >1% (uv) => open unless disagree; no width line for single waves (page gives none).
+ strict reading: a time at which their step-0.01 budget misses by >1% does not count (S t=0.2; N t=0.2, 0.4, 1).
+ finer-step reading: those times count; for N, theirs is step zero from 0.005 and 0.0025 (all times their 0.0025 run has), elsewhere 0.01/0.005.

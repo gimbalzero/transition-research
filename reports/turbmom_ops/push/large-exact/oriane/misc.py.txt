@@ -1,0 +1,19 @@
+from ko import *
+# (1) line 1.3 on form 2: flux share of trios whose smallest wave is below a carrier's wave (upper bound of its effect through memory)
+eta,err=eta_markov('form2'); th=th_markov(eta,'form2')
+a,d,W=quad(1e-6,1e4,300,16); T=th(a,d); f=lambda v,w:b_(1,v,w)/(v*w)*w**(-5/3)*(v**(-5/3)-v*v)
+c=-(1/3)*W*T*(f(a,d)+f(d,a))*np.log(a*d); s=lambda K:c[a<K].sum()/c.sum()
+print("form2 flux share of trios with smallest wave < 1/30: %.4f, < 1/300: %.5f, ratio %.1f (line: >=10)"%(s(1/30),s(1/300),s(1/30)/s(1/300)))
+# (2) form 3 cost: the card's count with its stated choice r=4, against the r=2 its script used
+import math
+one=48**3*530*3*100*500/1e9/3600
+for r in (2,4):
+    for re in (180,700,5000):
+        L=max(1,math.ceil(math.log(re/25)/math.log(r))); print("form3 r=%d Re %5d: levels %d, %.0f core hours"%(r,re,L,3*one*L*(L+1)/2))
+# (3) run B/C: size of the bill force a_m w_m against N_m as wave m is made weak (bounded by |N_m| by Schwarz)
+rng=np.random.default_rng(7)
+for eps in (1,1e-2,1e-4):
+    w=rng.normal(size=400)*eps; N=rng.normal(size=400); a=(w@N)/(w@w)
+    print("weak wave %.0e: a %.2e  |a w|/|N| %.3f  turning rate |N-aw|/|w| %.1e"%(eps,a,np.linalg.norm(a*w)/np.linalg.norm(N),np.linalg.norm(N-a*w)/np.linalg.norm(w)))
+# (4) form 1 start: old motion with l+ above this can only be laminar (energy bound, shear <= 1 in wall units)
+print("old motion laminar for l+ > %.3f, horizontal wavelength below %.1f wall units"%(math.sqrt(.5),2*math.pi/math.sqrt(.5)))

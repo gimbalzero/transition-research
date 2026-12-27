@@ -1,0 +1,11 @@
+{'ok': 1.0, 'eps': 1.0006, 'R': 62452.4044, 'S': 0.6097, 'T': 0.0006}
+k/kf 5 k eta 1e-05 slope -1.6878 compensated 1.7363
+k/kf 10 k eta 2e-05 slope -1.6702 compensated 1.7246
+k/kf 25 k eta 5e-05 slope -1.6670 compensated 1.7225
+k/kf 50 k eta 1e-04 slope -1.6667 compensated 1.7224
+k/kf 100 k eta 2e-04 slope -1.6667 compensated 1.7223
+k/kf 250 k eta 5e-04 slope -1.6667 compensated 1.7223
+k/kf 500 k eta 1e-03 slope -1.6669 compensated 1.7221
+k/kf 1000 k eta 2e-03 slope -1.6672 compensated 1.7217
+k/kf 2500 k eta 5e-03 slope -1.6689 compensated 1.7198
+42s

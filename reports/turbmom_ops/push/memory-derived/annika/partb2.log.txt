@@ -1,0 +1,22 @@
+(3) mean and largest relative error over 200 random k,q,u
+  q/k 0.100 uncentred mean 1.56e-01 max 7.22e-01  mean/(q/k) 1.563
+  q/k 0.100 centred   mean 6.98e-02 max 2.07e-01  mean/(q/k) 0.698
+  q/k 0.030 uncentred mean 4.70e-02 max 1.45e-01  mean/(q/k) 1.567
+  q/k 0.030 centred   mean 2.08e-02 max 5.71e-02  mean/(q/k) 0.692
+  q/k 0.010 uncentred mean 1.62e-02 max 6.00e-02  mean/(q/k) 1.617
+  q/k 0.010 centred   mean 7.30e-03 max 1.94e-02  mean/(q/k) 0.730
+  q/k 0.003 uncentred mean 4.86e-03 max 1.42e-02  mean/(q/k) 1.619
+  q/k 0.003 centred   mean 2.13e-03 max 5.81e-03  mean/(q/k) 0.709
+(5) u=c(t) e exp(iq.x)+c.c., c=c0 cos wt+c1 sin wt Gaussian, inviscid small waves from round k^(-11/3); time 1, rms gradient a=q sqrt(2<|c|^2>), w=0.5
+  a.age 0.40 q/k 0.010 error ['0.0311', '0.0182']
+  a.age 0.20 q/k 0.010 error ['0.0133', '0.0074']
+  a.age 0.10 q/k 0.010 error ['0.0113', '0.0061']
+  a.age 0.05 q/k 0.010 error ['0.0111', '0.0060']
+  a.age 0.10 q/k 0.100 error ['0.1107', '0.0601']
+  a.age 0.10 q/k 0.030 error ['0.0333', '0.0181']
+  a.age 0.10 q/k 0.003 error ['0.0038', '0.0021']
+  a.age 0.20 q/k 0.100 error ['0.1109', '0.0603']
+  a.age 0.20 q/k 0.030 error ['0.0341', '0.0186']
+  a.age 0.01 q/k 0.010 error ['0.0111', '0.0060']
+  a.age 1.00 q/k 0.100 error ['0.2036', '0.1108']
+  a.age 1.00 q/k 0.030 error ['0.1810', '0.1007']

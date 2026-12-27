@@ -1,0 +1,12 @@
+# WIDTH=0.6, coarse
+ky   7.93 vertical/k 0.0: G = 6.6697e-01  off; plane waves to 40: in-plane 2.40e-02 across 2.30e-03; plane waves to 80: in-plane 2.40e-02 across 8.79e-04; plane waves to 160: in-plane 2.40e-02 across 8.74e-04
+# WIDTH=0.6, fine
+ky   8.05 vertical/k 0.0: G = 6.6345e-01  off; plane waves to 40: in-plane 2.27e-02 across 3.86e-04; plane waves to 80: in-plane 2.27e-02 across 5.53e-04; plane waves to 160: in-plane 2.27e-02 across 4.43e-04
+# WIDTH=0.75, coarse
+ky   7.93 vertical/k 0.0: G = 6.6697e-01  off; plane waves to 40: in-plane 9.90e-03 across 2.56e-03; plane waves to 80: in-plane 9.84e-03 across 4.99e-04; plane waves to 160: in-plane 9.84e-03 across 4.92e-04
+# WIDTH=0.75, fine
+ky   8.05 vertical/k 0.0: G = 6.6345e-01  off; plane waves to 40: in-plane 9.19e-03 across 5.30e-04; plane waves to 80: in-plane 9.18e-03 across 2.08e-04; plane waves to 160: in-plane 9.18e-03 across 3.19e-05
+# WIDTH=0.85, coarse
+ky   7.93 vertical/k 0.0: G = 6.6697e-01  off; plane waves to 40: in-plane 5.62e-03 across 1.24e-03; plane waves to 80: in-plane 5.60e-03 across 3.51e-04; plane waves to 160: in-plane 5.60e-03 across 3.43e-04
+# WIDTH=0.85, fine
+ky   8.05 vertical/k 0.0: G = 6.6345e-01  off; plane waves to 40: in-plane 5.17e-03 across 4.21e-04; plane waves to 80: in-plane 5.18e-03 across 1.33e-04; plane waves to 160: in-plane 5.18e-03 across 2.12e-05

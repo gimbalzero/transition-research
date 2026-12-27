@@ -1,0 +1,9 @@
+import sympy as sp
+a,b,S,g,th,ph=sp.symbols('a b S gamma theta phi',real=True)
+n=sp.Matrix([sp.sin(th)*sp.cos(ph),sp.sin(th)*sp.sin(ph),sp.cos(th)]);P=sp.eye(3)-n*n.T
+e=sp.Matrix([[0,S/2,0],[S/2,0,0],[0,0,0]])
+J=2*a*P*e*P+b*(n.T*e*n)[0]*P
+av=lambda f:sp.simplify(sp.integrate(sp.integrate(sp.expand(f*sp.sin(th)),(ph,0,2*sp.pi)),(th,0,sp.pi))/(4*sp.pi))
+k=sp.Matrix([0,sp.cos(g),sp.sin(g)]);t=sp.Matrix([0,sp.sin(g),-sp.cos(g)])
+print('uv mean:',sp.factor(av(J[0,1])))
+print('h_u,phi:',sp.factor(av(n[0]*(n.T*t)[0]*(k.T*J*k)[0])))

@@ -1,0 +1,7 @@
+net: d 0.14 step 0.7 to 40.0, heights 112, directions 7, partner sizes 90, ratios 212; viscous wave number 6.0
+ky   5.16 vertical/k 0.0: gain 3.6647e-05 off 5.9e-04  loss -8.4681e-01 off 5.4e-03  fading 1.3217e-01 off 2.7e-04   gain + loss*Q -9.776e-06 off 7.4e-03 of the gain  (the integrals themselves: 5e-04)
+ky   5.16 vertical/k 0.5: gain 3.9001e-05 off 1.2e-03  loss -1.1165e+00 off 3.0e-03  fading 1.5415e-01 off 2.8e-04   gain + loss*Q -9.360e-06 off 4.8e-03 of the gain  (the integrals themselves: 4e-04)
+ky   5.16 vertical/k 1.0: gain 3.9010e-05 off 2.3e-03  loss -1.8995e+00 off 1.8e-04  fading 2.0524e-01 off 2.0e-04   gain + loss*Q -2.225e-06 off 1.5e-03 of the gain  (the integrals themselves: 4e-04)
+ky  10.17 vertical/k 0.0: gain 2.5645e-05 off 2.7e-04  loss -4.8355e+00 off 4.1e-04  fading 3.2597e-01 off 1.2e-04   gain + loss*Q +1.561e-06 off 6.6e-04 of the gain  (the integrals themselves: 2e-04)
+ky  10.17 vertical/k 0.5: gain 1.9273e-05 off 6.0e-04  loss -6.0330e+00 off 5.3e-04  fading 3.4488e-01 off 6.9e-04   gain + loss*Q +3.405e-06 off 8.2e-04 of the gain  (the integrals themselves: 6e-04)
+ky  10.17 vertical/k 1.0: gain 7.8327e-06 off 1.7e-03  loss -9.2787e+00 off 2.3e-03  fading 3.7969e-01 off 1.5e-03   gain + loss*Q +2.964e-06 off 1.2e-03 of the gain  (the integrals themselves: 1e-03)

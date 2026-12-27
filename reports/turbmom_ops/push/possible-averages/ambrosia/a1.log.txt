@@ -1,0 +1,9 @@
+A1 S  W0 least over largest: starts and 1000 random: -2.05e-14  (692 with a kernel)
+A1 S  W1 least over largest: starts and 1000 random: -8.45e-14  (704 with a kernel)
+A1 S+ W0 least over largest: starts and 1000 random: -1.98e-12  (838 with a kernel)
+A1 S+ W1 least over largest: starts and 1000 random: -9.75e-14  (824 with a kernel)
+A1 W  W0 least over largest: starts and 1000 random: -5.44e-14  (984 with a kernel)
+A1 W  W1 least over largest: starts and 1000 random: -1.70e-13  (979 with a kernel)
+A1 search W0 worst of 20: 7.73e-06
+A1 search W1 worst of 20: 9.15e-06
+A1 fail control (settled, no damping of trios):  -0.48 -0.58 -0.53 -0.37 -1.00

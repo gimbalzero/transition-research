@@ -1,0 +1,7 @@
+alpha,beta 0 1 {'uu': 'lopsided 8.3e-03, P-Q 8.3e-17, (Q-0)/(P-0) 1.000', 'fu': 'lopsided 8.3e-04, P-Q 1.4e-17, (Q-0)/(P-0) 1.000', 'ff': 'lopsided 8.3e-05, P-Q 8.7e-19, (Q-0)/(P-0) 1.000', '4 swirls <(u.x)^4>': 'lopsided 2.1e-02, P-Q 2.0e-02, (Q-0)/(P-0) 1.968'}
+   R1 shape miss 2.8e-17
+alpha,beta 4 1 {'uu': 'lopsided 3.3e-02, P-Q 1.1e-16, (Q-0)/(P-0) 1.000', 'fu': 'lopsided 3.3e-03, P-Q 1.4e-17, (Q-0)/(P-0) 1.000', 'ff': 'lopsided 3.3e-04, P-Q 4.3e-19, (Q-0)/(P-0) 1.000', '4 swirls <(u.x)^4>': 'lopsided 1.5e-01, P-Q 1.6e-01, (Q-0)/(P-0) 2.123'}
+   R1 shape miss 1.1e-16
+stays steady: residual 2.2e-12
+particles [[(0.05573+0j), (-0.50806-0j), (0.45233-0j)], [(0.13541+0j), (-0.23854-0j), (0.10313+0j)]] 
+shear program [[0.05573, -0.50806, 0.45233], [0.13541, -0.23854, 0.10313]] real parts differ 3.9e-07

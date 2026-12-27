@@ -1,0 +1,33 @@
+== 7: symmetric channel, walls at rest, G=1, viscosity; U' changes sign, t/U' finite. finite sizes, two populations, same U and t
+  profile 1, sizes 2..59: worst miss 2.9e-16; bursts per time 0.722, mean size 0.638
+  profile 1, sizes 4..59: worst miss 2.9e-16; bursts per time 0.722, mean size 0.638
+  profile 1, sizes 2..6: worst miss 4.2e-16; bursts per time 166, mean size 0.099
+  profile 2, sizes 2..59: worst miss 4.5e-16; bursts per time 1.85, mean size 0.559
+  profile 2, sizes 4..59: worst miss 4.5e-16; bursts per time 1.85, mean size 0.559
+  profile 2, sizes 2..6: worst miss 5.1e-16; bursts per time 515, mean size 0.099
+== 8: share alpha goes 0->a by pure levelling, swirl energy e0+W1 alpha(2-alpha), uv at its limit; T against M a/(e0+W_net)
+  e0 0.01 a 0.5: T    2.44   bound with net W    0.66   with largest W on the way   0.66
+  e0 0.01 a 1.0: T    2.98   bound with net W    0.99   with largest W on the way   0.99
+  e0 0.01 a 1.5: T    3.53   bound with net W    1.97   with largest W on the way   1.49
+  e0 0.01 a 1.9: T    4.43   bound with net W    9.50   with largest W on the way   1.88
+  e0 0.01 a 2.0: T    5.97   bound with net W  200.00   with largest W on the way   1.98
+  e0 0.1 a 0.5: T    1.29   bound with net W    0.59   with largest W on the way   0.59
+  e0 0.1 a 1.0: T    1.78   bound with net W    0.91   with largest W on the way   0.91
+  e0 0.1 a 1.5: T    2.28   bound with net W    1.76   with largest W on the way   1.36
+  e0 0.1 a 1.9: T    3.01   bound with net W    6.55   with largest W on the way   1.73
+  e0 0.1 a 2.0: T    3.56   bound with net W   20.00   with largest W on the way   1.82
+== 10: linear inviscid, isotropic start, exact series
+  <v2>/<v0^2> = 1 - 4*x**2/35   <w2>/<w0^2> = 8*x**2/35 + 1
+== 13: ladder of sizes l<=1 in one even shear, seed law depends on the size ratio only, WHOLE wiping at any touch
+  seeds 4, ln-size shift +0.7, cut 0.01   : miss 4e-13  wiping rate at l=.05 .2 .8:   0.3292   0.4093   0.7299   N at the cut / largest N 2.7e-05
+  seeds 4, ln-size shift +0.7, cut 0.001  : miss 3e-12  wiping rate at l=.05 .2 .8:   0.3932   0.4968   0.9115   N at the cut / largest N 1.2e-07
+  seeds 4, ln-size shift +0.7, cut 0.0001 : miss 9e-12  wiping rate at l=.05 .2 .8:   0.4198   0.5348   0.9948   N at the cut / largest N 3.1e-10
+  seeds 4, ln-size shift +0.3, cut 0.01   : miss 2e-12  wiping rate at l=.05 .2 .8:   1.3962   3.7379  13.1048   N at the cut / largest N 2.8e-01
+  seeds 4, ln-size shift +0.3, cut 0.001  : miss 4e-13  wiping rate at l=.05 .2 .8:   8.6679  32.8153 129.4100   N at the cut / largest N 2.8e-01
+  seeds 4, ln-size shift +0.3, cut 0.0001 : miss 4e-12  wiping rate at l=.05 .2 .8:  83.6553 332.6690 1328.7792   N at the cut / largest N 2.8e-01
+  seeds 4, ln-size shift +0.0, cut 0.01   : miss 4e-13  wiping rate at l=.05 .2 .8:   1.8642   5.7302  21.1950   N at the cut / largest N 8.1e-01
+  seeds 4, ln-size shift +0.0, cut 0.001  : miss 5e-12  wiping rate at l=.05 .2 .8:  13.8697  53.7368 213.2142   N at the cut / largest N 8.1e-01
+  seeds 4, ln-size shift +0.0, cut 0.0001 : miss 2e+02  wiping rate at l=.05 .2 .8: 116.8009 465.3503 1859.6254   N at the cut / largest N 7.1e-01
+  seeds 4, ln-size shift -0.3, cut 0.01   : miss 7e-13  wiping rate at l=.05 .2 .8:   1.6326   5.2355  19.6481   N at the cut / largest N 1.0e+00
+  seeds 4, ln-size shift -0.3, cut 0.001  : miss 2e-12  wiping rate at l=.05 .2 .8:  12.8212  49.9757 198.6021   N at the cut / largest N 1.0e+00
+  seeds 4, ln-size shift -0.3, cut 0.0001 : miss 2e+02  wiping rate at l=.05 .2 .8: 117.4349 468.2657 1871.6668   N at the cut / largest N 9.9e-01

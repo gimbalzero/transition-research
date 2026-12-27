@@ -1,0 +1,11 @@
+PLAN for the random runs, written 2026-12-26T08:55:30Z before the 40-net run (after definition checks on nets 1, 27, 30 and controls; see check.log).
+Strength c: the table's own, recovered by rerunning its linear program (out_table/); checked against base2.log for all 40.
+Program: mc2.c (the examiner's mc.c plus one output block). h = mean of exact stationary expressions (swirl balance of the weak four,
+  of the strong two, transfer sum, identity <L(x_a x_b x_c)>=0), combined by regression on their zero-mean differences.
+Time step 0.02 (RK4 + exact loss/feeding). Warm-up 12/n_min per walker.
+Independent runs: 2 per net (different seeds), each 64 walkers, total time 8e6 per twin, 200 batches. Twins share the seed; SE of D from paired batches.
+Accepted standard error in D (two runs combined): 0.005. Any net above it gets two further runs 10 times longer (decided on SE only, never on D);
+  if it is still above 0.005 it is reported as not good enough.
+Half step: dt 0.01, nets 1, 18 (strongest pushing), 22 (largest D), 27, 30 (weakest pushing), same lengths, other seeds.
+Pass: |D(0.01)-D(0.02)| below 3 combined SE, or below 0.002.
+Differences from the table: |table - run| > 3 SE (SE of the run); amounts given.

@@ -1,0 +1,4 @@
+import subprocess,os; from a3 import *
+R=pair(1001,'i','W1')
+for h in(.1,.05,.025,.0125):
+    fn='s_%g.out'%h; os.path.exists(fn) and os.remove(fn); subprocess.run(['./proc','a3_1001_i.bin','1','8','1000',str(h),'5','3001','1',fn],check=True); o,n=stat(fn,R,2); print('M 8 h',h,[('%.3f [%.3f,%.3f]'%q[:3],q[3].round(3).tolist()) for q in o],flush=True)

@@ -530,3 +530,12 @@ Cause, reproduced with the emulation: on AVX2 the downward sweep on 400 cells st
 Ro 0 (at Ro 0.35 u 0.0242 instead of 0.0484). At Ro 0 that state gives different friction on two equal walls (0.0277 and 0.0514), so it isn't the wanted answer. On AVX2 both sweeps on 800 cells give the
 normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 to 0.45); all printed table values come from 800 cells and agree on both classes. No time limit or load is involved.
 `turbmom_screen_rot.x86v3-haswell.log` is the emulated run; it equals GitHub's own output (artifact `replay-diffs-pool6`) byte for byte. The tolerance is unchanged.
+
+### Version 2 screens whose numbers hung on the free sign of computed modes (CI run 51902735325, pool3 and pool5, 2026-12-26)
+`turbmom_v2_plain_carrying.py` gave 1.2777 on AVX2 where the log has 0.1186. Not rounding: its test swirl is "mode 4 + half mode 5", and the relative sign of two computed modes is free, so the
+processor chose between two different swirls (the judge of that form had said so in D-form 4). **Scripts repaired:** both signs are now fixed by a stated rule that keeps the committed logs. Repeated here, native and emulated
+AVX2 give the logs exactly. `turbmom_v2_size_change.py` has the same swirl and the same repair. There even the word changed: demand (2), "settles within 2%", FAILS with the logged sign and holds with the
+other. So that word says nothing by itself; the pages carry a note.
+`turbmom_v2_plane_checks2.py` draws random fields in computed modes, so a changed sign gives another draw: 1.2 standard errors instead of 1.0, every word the same. It has a class reference,
+`turbmom_v2_plane_checks2.x86v3-haswell.log`, taken from GitHub's own output; the emulation here equals it. No tolerance was changed.
+The same run had 18 tests of `test_b1d_v1_free.py` red: `b1d/versions.md` said "M so far: about 5303" where the page program reads a bare number. The page is repaired, not the program.

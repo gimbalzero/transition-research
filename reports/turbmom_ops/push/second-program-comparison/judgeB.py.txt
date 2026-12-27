@@ -1,0 +1,19 @@
+import csv
+rd=lambda f:{round(float(r["t"]),3):r for r in csv.DictReader(open(f))}
+a1,a2,h2,h1=rd("secB/B_0.02.csv"),rd("secB/B_0.01.csv"),rd("RT1_to1.csv"),rd("RT2_to1.csv")
+print("t=0 first uv",h2[0.0]["largest_uv"],h1[0.0]["largest_uv"],"second",a1[0.0]["largest_uv"],a2[0.0]["largest_uv"],"energy",a2[0.0]["energy"])
+out=[]
+for t in (0.2,0.4,0.6,0.8,1.0):
+    for q,L,D in (("energy",1.0,3.0),("largest_uv",2.0,6.0)):
+        s02,s01=float(a1[t][q]),float(a2[t][q]); f02,f01=float(h2[t][q]),float(h1[t][q]); z=s01+(s01-s02)/3
+        g2=100*abs(f02-s02)/s02; g1=100*abs(f01-s01)/s01
+        lo,hi=sorted([f01+(f01-f02)/3,f01+(f01-f02)]); d=100*max(lo-z,z-hi,0)/z
+        shrink=g1<=0.7*g2 or g1<0.2
+        word="disagree" if d>D else "agree" if d<=L and shrink else "open"
+        word02="disagree" if g2>D else "agree" if g2<=L else "open"
+        out.append(dict(t=t,q=q,first_02=f02,first_01=f01,second_02=s02,second_01=s01,second_zero=z,lo=lo,hi=hi,dist_pct=d,gap02_pct=g2,gap01_pct=g1,ratio=g1/g2,shrink=shrink,word=word,word_step002_only=word02,second_budget01=float(a2[t]["budget_miss_over_work"]),second_nocert=int(float(a2[t]["caps_without_certificate"]))))
+w=csv.DictWriter(open("judged_B.csv","w"),fieldnames=out[0].keys()); w.writeheader(); w.writerows(out)
+for x in out: print(x["t"],x["q"],"dist %.3f gap02 %.3f gap01 %.3f ratio %.2f width %.3f"%(x["dist_pct"],x["gap02_pct"],x["gap01_pct"],x["ratio"],100*(x["hi"]-x["lo"])/x["second_zero"]),x["word"],"| 0.02 only:",x["word_step002_only"],"| budget %.2f%%"%(100*abs(x["second_budget01"])),x["second_nocert"],"| values %.6g %.6g %.6g %.6g"%(x["first_02"],x["first_01"],x["second_02"],x["second_01"]))
+for n,d in (("0.02",a1),("0.01",a2)): print("second",n,"max nocert",max(int(float(r["caps_without_certificate"])) for r in d.values()))
+for n,d in (("RT1",h2),("RT2",h1)): print(n,"lowest at read times",[(t,d[t]["lowest"],d[t]["lowest_own"]) for t in (0.2,0.4,0.6,0.8,1.0)])
+for n,d in (("0.02",a1),("0.01",a2)): print("second",n,"lowest",[(t,d[t]["lowest_over_largest"]) for t in (0.2,0.4,0.6,0.8,1.0)])

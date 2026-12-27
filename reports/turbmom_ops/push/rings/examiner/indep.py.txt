@@ -1,0 +1,16 @@
+# third opinion on net 2009, theta 1/2: other generator, other stepping (numpy, energy-keeping rotations, one trio at a time). Prints agreement only.
+from lib import *; import time
+o=json.load(open('out/six_2009.json')); q=o['res']['0.500']; r=json.load(open('out/rand_2009_0.500.json')); A,n,F=net(2009); c=q['c']; W=20000; dt=.02; t9=time.time()
+def trio(x,T,a,h): # midpoint rule, solved by repetition: keeps every quadratic invariant of the trio
+    i,j,k=T; X=x[[i,j,k]]; Y=X.copy()
+    for _ in range(4): M=(X+Y)/2; Y=X+h*c*np.array([a[0]*M[1]*M[2],a[1]*M[0]*M[2],a[2]*M[0]*M[1]])
+    x[[i,j,k]]=Y
+for i,sg in enumerate((A,flip(A,o['busiest']))):
+    g=np.random.Generator(np.random.SFC64(5)); x=np.sqrt(F)[:,None]*g.standard_normal((6,W)); e=np.exp(-n*dt/2)[:,None]; s=np.sqrt(F[:,None]*(1-e*e)); acc=[]; st=0
+    while time.time()-t9<250*(i+1):
+        x=e*x+s*g.standard_normal(x.shape)
+        for t in range(4): trio(x,TR[t],sg[t],dt/2)
+        for t in range(3,-1,-1): trio(x,TR[t],sg[t],dt/2)
+        x=e*x+s*g.standard_normal(x.shape); st+=1
+        if st*dt>12 and st%10==0: acc.append((n[F<1,None]*(x[F<1]**2-F[F<1,None])).sum(0))
+    a=np.mean(acc,0); h=a.mean(); sh=a.std()/W**.5; print('twin',i,'third opinion against random run: %.1f sigma, ln %.4f; against linear: %.1f sigma, ln %.4f'%((h-r['h'][i])/sh,np.log(h/r['h'][i]),(h-q['h'][i])/sh,np.log(h/q['h'][i])),flush=True)

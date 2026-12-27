@@ -1,0 +1,12 @@
+(66, 110, 100000.0) K0 Ko 1.7230 exponent above k^(-2/3): 0.0547 its C2/C1 -0.557 | similarity answer A,B [-0.216   0.5848] C1 1.7564 C2 -0.6709 ratio -0.3819
+(66, 110, 100000.0) K05 Ko 1.7230 exponent above k^(-2/3): 0.0863 its C2/C1 -0.566 | similarity answer A,B [-0.1205  0.0112] C1 0.7159 C2 -0.1103 ratio -0.1541
+(66, 110, 100000.0) K1 Ko 1.7230 exponent above k^(-2/3): 0.1185 its C2/C1 -0.576 | similarity answer A,B [-0.1052 -0.0656] C1 0.5622 C2 -0.0332 ratio -0.0591
+(66, 110, 100000.0) 1c Ko 1.7230 exponent above k^(-2/3): 0.1185 its C2/C1 -0.576 | similarity answer A,B [-0.1179  0.0764] C1 0.7556 C2 -0.1628 ratio -0.2155
+(100, 180, 100000.0) K0 Ko 1.7224 exponent above k^(-2/3): 0.0546 its C2/C1 -0.557 | similarity answer A,B [-0.2162  0.5861] C1 1.7589 C2 -0.6722 ratio -0.3821
+(100, 180, 100000.0) K05 Ko 1.7224 exponent above k^(-2/3): 0.0862 its C2/C1 -0.566 | similarity answer A,B [-0.1205  0.0114] C1 0.7161 C2 -0.1105 ratio -0.1543
+(100, 180, 100000.0) K1 Ko 1.7224 exponent above k^(-2/3): 0.1184 its C2/C1 -0.576 | similarity answer A,B [-0.1052 -0.0655] C1 0.5622 C2 -0.0333 ratio -0.0592
+(100, 180, 100000.0) 1c Ko 1.7224 exponent above k^(-2/3): 0.1184 its C2/C1 -0.576 | similarity answer A,B [-0.1179  0.0765] C1 0.7556 C2 -0.1629 ratio -0.2155
+(80, 140, 1000000.0) K0 Ko 1.7230 exponent above k^(-2/3): 0.0549 its C2/C1 -0.557 | similarity answer A,B [-0.2155  0.582 ] C1 1.7514 C2 -0.6681 ratio -0.3815
+(80, 140, 1000000.0) K05 Ko 1.7230 exponent above k^(-2/3): 0.0864 its C2/C1 -0.566 | similarity answer A,B [-0.1204  0.0108] C1 0.7150 C2 -0.1099 ratio -0.1537
+(80, 140, 1000000.0) K1 Ko 1.7230 exponent above k^(-2/3): 0.1185 its C2/C1 -0.576 | similarity answer A,B [-0.1052 -0.0657] C1 0.5618 C2 -0.0331 ratio -0.0588
+(80, 140, 1000000.0) 1c Ko 1.7230 exponent above k^(-2/3): 0.1185 its C2/C1 -0.576 | similarity answer A,B [-0.1178  0.076 ] C1 0.7548 C2 -0.1624 ratio -0.2152

@@ -24,3 +24,5 @@ After the miss, a diagnosis without a demand: the share of the m-th mode falls a
 **Open:** symmetry turning about the wall-normal axis and rigid turning by a large swirl checked by argument only; Kolmogorov constant 20 to 40% above the measured range; strong shear; the y² law at the wall. Rafael argues that law is too strong a demand, because breaking it changes only a higher-order coefficient at the wall and not −uv ~ y³: for a judge.
 
 **Next:** put this rate into the second form with the repaired sign, state it as one equation, test strong shear without walls, then a judge.
+
+**Note, 2026-12-26.** The test swirl "mode 4 + half mode 5" has a free relative sign. With the other sign the change from 80 to 160 modes is within 2% instead of 7.6%: held instead of missed. The sign is now fixed in the script; the word hangs on that choice (`nightly_drift.md`).

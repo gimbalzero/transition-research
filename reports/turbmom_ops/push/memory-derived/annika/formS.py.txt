@@ -1,0 +1,18 @@
+"""d1: Form S in the k^(-5/3) range, unit rate lam=1: pure numbers M, g, kappa; root of (16); homogeneous exponent"""
+from prog2 import *; from scipy.optimize import brentq
+N=-np.array([[7.,-1.],[-1.,1.]])/15
+def unit(nk,nt,span,**kw):
+    z=Closure(1/span,span,nk,nt,**kw); z.geo(); z.lr=np.log(z.k**(-11/3)/(4*np.pi)); z.t=np.geomspace(1e-3*span**(-2/3),60*span**(2/3),nt); x=np.log(z.t); an=CubicSpline(x,np.eye(nt)).antiderivative(); z.C=an(x)*z.t; z.C[:,0]+=z.t[0]; z.wt=z.C[-1]
+    z.P=z.k[:,None]**(2/3)*z.t; pi1=z.flux_mid(z.lr,z.theta()); z.kap=pi1**-.5; z.assemble(z.lr); return z
+def pieces(z):
+    A,f=z.solve('S',0.,want=True); n=z.n; j=n//2; B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=z.k**(-2/3); y0=np.array([-1,-11/3]); m=-(A@B)[[j,j+n]]*1.; ph=f[[j,j+n]]-y0
+    M=-N@m@np.linalg.inv(N); g=N@ph; return M,g,N@y0
+if __name__=='__main__':
+    for nk,nt,sp,kw in ((58,110,1e5,{}),(90,180,1e5,dict(ns=6,ng=10)),(80,150,1e6,{})):
+        z=unit(nk,nt,sp,**kw); M,g,s=pieces(z); r1=np.linalg.solve(M,s)[0]; g1=np.linalg.solve(M,g)[0]; q=(1/9-g1)/r1
+        print((nk,nt,sp),'source',s,'kappa %.4f'%z.kap,'M',M.round(4).tolist(),'det %.4f cond %.1f'%(np.linalg.det(M),np.linalg.cond(M)),'g',g.round(4),'r1 %.4f g1 %.4f (1/9-g1)/r1 %.4f'%(r1,g1,q))
+        if q>0:
+            lam=(z.kap*q)**(2/3); Ko=z.kap*lam**.5; own=np.linalg.solve(M,lam*s+Ko/lam*g); print('   lambda %.4f Ko %.4f | thin C1 %.4f C2 %.4f | own C1 %.4f C2 %.4f | C1 Ko/(kappa^2/9) %.4f'%(lam,Ko,Ko/9/lam,.8*Ko/9/lam,*own,own[0]*Ko/(z.kap**2/9)))
+        A,f=z.solve('S',0.,want=True); n=z.n;j=n//2
+        def D(e): B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=(z.k/z.k[j])**(-2/3+e); return np.linalg.det((A@B)[[j,j+n]])
+        x=np.linspace(-.45,1,59); d=np.array([D(e) for e in x]); i=np.where(d[1:]*d[:-1]<0)[0]; print('   homogeneous exponents',[round(brentq(D,x[a],x[a+1]),4) for a in i],flush=True)

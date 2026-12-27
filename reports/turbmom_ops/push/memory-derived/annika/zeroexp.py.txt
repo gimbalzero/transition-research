@@ -1,0 +1,9 @@
+"""homogeneous settled answers y ~ k^(-2/3+sg): where the 2x2 determinant of the middle size vanishes, and their C2/C1"""
+from prog2 import *; from scipy.optimize import brentq; import sys
+for nk,nt,ns,ng,span in ((66,110,4,8,1e5),(100,180,5,10,1e5),(80,140,4,8,1e6)):
+    z=endless(nk,nt,span,ns=ns,ng=ng); z.assemble(z.lr); z.fading(z.r); n=z.n; j=n//2
+    for kd in ('K0','K05','K1','1c'):
+        A,f=z.solve(kd,0.,want=True)
+        def M(s): B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=(z.k/z.k[j])**(-2/3+s); return (A@B)[[j,j+n]]
+        s=brentq(lambda s:np.linalg.det(M(s)),-.4,.9); v=np.linalg.svd(M(s))[2][-1]; ab=z.similar(kd)
+        print((nk,nt,span),kd,'Ko %.4f'%z.Ko,'exponent above k^(-2/3): %.4f'%s,'its C2/C1 %.3f'%((v[1]-v[0])/(7*v[0]-v[1])),'| similarity answer A,B',ab.round(4),'C1 %.4f C2 %.4f ratio %.4f'%(-4*np.pi/15*(7*ab[0]-ab[1]),-4*np.pi/15*(ab[1]-ab[0]),(ab[1]-ab[0])/(7*ab[0]-ab[1])),flush=True)

@@ -1,0 +1,9 @@
+cd /tmp/claude-0/s/109650734244/scratchpad/ambrosia
+r(){ ./proc a3_$1_$2.bin $3 $4 $5 $6 $7 300$((${1}-1000)) $8 p_$1_$2_W$3_M$4_h$6_n$8.out; echo "done $*" >> a3_prog.log; }
+# hold at small M: all nets, starts, forms
+for net in 1001 1002 1003; do for k in i ii; do for f in 1 0; do r $net $k $f 8 2304 0.05 5 1; done; done; done
+r 1001 i 1 8 2304 0.1 2 1; r 1001 i 1 8 2304 0.025 5 1; r 1001 i 1 1 18432 0.05 5 1; r 1001 i 1 8 2304 0.05 5 1.41421356
+for f in 1 0; do for k in i ii; do r 1001 $k $f 24 768 0.05 5 1; r 1001 $k $f 24 768 0.025 5 1; done; done
+for net in 1002 1003; do for f in 1 0; do r $net i $f 24 768 0.05 5 1; done; done
+r 1001 i 1 72 256 0.05 5 1; r 1001 i 0 72 256 0.05 5 1; r 1001 ii 1 72 256 0.05 5 1; r 1001 i 1 72 256 0.025 5 1; r 1001 ii 0 72 256 0.05 5 1; r 1001 i 1 24 768 0.0125 10 1
+echo ALL >> a3_prog.log

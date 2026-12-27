@@ -1,0 +1,1 @@
+6 24 waves 428 trios 4854 quartets full 47957 cut 761884 keep the rule 2^211 renamings 2^211 9 s

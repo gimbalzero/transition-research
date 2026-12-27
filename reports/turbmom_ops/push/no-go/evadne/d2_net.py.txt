@@ -1,0 +1,31 @@
+# Claim 5: map of where the steady state with motion (S=S_c) is unstable; and the nonlinear net there: does S settle at S_c, what is its late average?
+import numpy as np
+def lin(n,P,S,s1=-1,s2=-1):
+    M=-n*np.eye(8);
+    def a(i,j,x):M[i,j]+=x
+    a(0,1,P);a(0,4,P);a(0,7,-S)
+    for o,g in((1,s1),(4,s2)):
+        a(o,0,-P);a(o,o+1,P);a(o+1,o,-P);a(o+1,o+2,P);a(o+2,o+1,-P);a(o+2,7,g*P);a(7,o+2,-g*P)
+    return M
+Sc=lambda n,P:n*(n*n+2*P*P)*(n*n+4*P*P)/(2*P**4)
+def fix(n,P,nu,r):
+    sc=Sc(n,P);A=lin(n,P,sc);w,V=np.linalg.eig(A);z=V[:,np.argmin(abs(w))].real;return z*np.sqrt((nu*sc-r*nu*sc)/(z[0]*z[7])),A,sc
+def grow(n,P,nu,r):
+    z,A,sc=fix(n,P,nu,r);J=np.zeros((9,9));J[:8,:8]=A;J[0,8]=-z[7];J[8,0]=z[7];J[8,7]=z[0];J[8,8]=-nu;return np.linalg.eigvals(J).real.max()
+print("growth rate at S_c, n=1; rows nu, columns f/(nu S_c)");R=(1.05,3,10,30,100,300,1000,10000)
+for P in(.5,1,2,3,5,10):
+    for nu in(.001,.01,.1,1):print("P %4g nu %5g "%(P,nu)," ".join("%8.4f"%grow(1,P,nu,r) for r in R))
+def run(P,nu,r,z0,t1,dt):
+    f=r*nu*Sc(1,P);M0=lin(1,P,0)
+    def F(x):
+        d=np.empty(9);d[:8]=M0@x[:8];d[0]-=x[8]*x[7];d[8]=f-nu*x[8]+x[0]*x[7];return d
+    x=z0;h=[]
+    for i in range(int(t1/dt)):
+        a=F(x);b=F(x+dt/2*a);c=F(x+dt/2*b);d=F(x+dt*c);x=x+dt/6*(a+2*b+2*c+d)
+        if i*dt>t1*.6:h.append(x[8])
+    return np.mean(h)/Sc(1,P),min(h)/Sc(1,P),max(h)/Sc(1,P)
+rng=np.random.default_rng(0)
+for P,nu,r in((1,.01,100),(1,1.,100),(3,.01,100),(3,.01,300),(2,.01,1000)):
+    for amp in(1e-2,1.):
+        z,_,sc=fix(1,P,nu,r);x=np.r_[z*(1+amp*rng.normal(size=8)),sc]
+        q=run(P,nu,r,x,400,.004 if r<=100 else .002);print("P %g nu %g f/(nu Sc) %g start off by %g: late S/S_c mean %.4f min %.4f max %.4f; ln(f/nu/mean) against ln(f/(nu Sc)): %.3f, %.3f"%(P,nu,r,amp,*q,np.log(r/q[0]),np.log(r)),flush=True)

@@ -1,0 +1,12 @@
+C2|short largest shift from rest 1.0e+00; lowest floor sum -7.6e+01
+C2|fixed largest shift from rest 8.4e-15; lowest floor sum 0.0e+00
+C1|F4 largest sum over largest gain 8.9e-15
+C2|F4 largest shift from rest 1.3e-16; lowest floor sum 0.0e+00
+F1b|F4 speed-up x7 6e-16, size x7 7e-16, relabel and sign 6e-16, origin 6e-16
+D1|F4 turning 1 solved 20 of 20 largest change of h 0.000377 E 0.000301 T 0.0342
+D1|F4 turning 10 solved 20 of 20 largest change of h 9.05e-05 E 0.000108 T 0.0269
+D1|F4 turning 30 solved 20 of 20 largest change of h 8.67e-05 E 0.00011 T 0.0106
+
+real	0m25.071s
+user	1m27.518s
+sys	0m4.909s

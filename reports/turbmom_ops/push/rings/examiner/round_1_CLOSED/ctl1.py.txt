@@ -1,0 +1,34 @@
+# controls and bars on six-swirl and larger nets: Edwards, DIA, fixed memory, plain cut set (degrees 3 and 4), exact answer by new random runs (other seeds, half the step)
+import sys; from setup import *; from multiprocessing import Pool; from lib import mc,hbest
+from second import step
+B={N:Basis(N) for N in (3,4)}
+def cut(N,A,n,F,c):
+    f=lambda W:B[N].solve(A,n,F,c,W)[0]; W=F.copy(); hist=None
+    for q in np.linspace(.1,1,10): # raise c, width = own E
+        for it in range(300):
+            try: E=B[N].solve(A,n,F,c*q,W)[0]
+            except Exception: return None
+            if not (np.isfinite(E).all() and (E>0).all()): return None
+            if abs(E/W-1).max()<1e-9: break
+            W=np.sqrt(W*E)
+        else: return None
+    return E
+def one(j):
+    kind,s,g,nm=j; r={}
+    if kind=='six':
+        As,n,F,o=six(s); c=o['res'][g].get('c'); As=dict(zip('+-',As)); trs=TR
+        if c is None: return j,None
+    else: As,trs,n,F,o=big_(s); c=o['res'][g]['c']
+    for k,A in As.items():
+        if nm=='mc': dt=step(c)/2; tm=2.5e6*dt/.01; E,T,Q=mc(trs,A,n,F,c,dt,tm,100,s*31+5 if kind=='six' else int(s)*31+5); h,_,_=hbest(E,T,trs,A,n,F,c); r[k]=dict(h=float(h.mean()),sh=float(h.std()/10)); continue
+        if nm.startswith('cut'): E=cut(int(nm[3]),A,n,F,c); r[k]=None if E is None else dict(h=float((n*(E-F))[F<1].sum()),E=E.tolist()); continue
+        N=Net(A,trs,n,F); x=steady(N,c,nm); r[k]=None if x is None else dict(h=hh(N,x[0]),E=x[0].tolist(),T=x[1].tolist())
+    return j,r
+if __name__=='__main__':
+    names=sys.argv[2:]; fn='res/%s.json'%sys.argv[1]; J=[('six',s,g,m) for m in names for g in G for s in range(2001,2061)]+[('large',s,g,m) for m in names if m[:3]!='cut' for g in G for s in X['large']]
+    R={}
+    with Pool(4) as p:
+        for i,(j,r) in enumerate(p.imap_unordered(one,J)):
+            R['|'.join(map(str,j))]=r
+            if i%60==0: json.dump(R,open(fn,'w'))
+    json.dump(R,open(fn,'w')); print(len(R),'done, no answer:',{m:sum(1 for k,v in R.items() if k.endswith(m) and v is not None and any(q is None for q in v.values())) for m in names})

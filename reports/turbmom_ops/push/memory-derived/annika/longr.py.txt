@@ -1,0 +1,14 @@
+import sys,time; from bench2 import *
+np.set_printoptions(precision=3,suppress=True,linewidth=220)
+kf,nk,nt=float(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); wd=float(sys.argv[4]) if len(sys.argv)>4 else .3
+z=bench(kmin=kf/4,kmax=6.,nk=nk,nt=nt,kf=kf,width=wd); print('stirred, kf',kf,nk,nt,'width',wd,{k:float(v) for k,v in z.num.items()},flush=True); z.assemble(z.lr); z.fading(z.r)
+r=np.geomspace(3*kf,.1,16); lx=np.log(r); f=lambda v:CubicSpline(z.L,v)(lx); s=f(z.slope); rho=(-1-s)/(7+s)
+E=4*np.pi*z.k**2*z.r; print('k/kf ',r/kf); print('slope',s); print('rho  ',rho); print('Ko   ',f(E*z.k**(5/3)))
+P=z.P
+def I(q=None):   # int G_k^2 G_q per size k, q=ratio
+    if q is None: g=2*P
+    else: g=2*P+np.exp(CubicSpline(z.L,np.log(P))(np.clip(np.log(z.k*q),z.L[0],None)))
+    return np.exp(-np.minimum(g,700))@z.wt
+for kd in ('1c','K1','K05','K0'):
+    y=z.solve(kd,0.); c=z.numbers(y); th=E*z.k**(7/3)*(7+z.slope)/15*I()
+    print(kd,'\n   C1  ',f(c[0]),'\n   C2  ',f(c[1]),'\n   own ',f(c[1])/f(c[0]),'\n   own-work/thin-work',f(c[0]/th),flush=True)

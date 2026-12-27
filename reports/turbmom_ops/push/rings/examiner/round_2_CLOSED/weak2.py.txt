@@ -1,0 +1,1 @@
+exec(open('../weak.py').read().replace('range(2001,2061)','range(2061,2121)').replace("o['busiest']","o['flipped_trio']"))

@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/755704392552/scratchpad/casimira.ewf0bo; export OPENBLAS_NUM_THREADS=1
+for j in "N 0.02" "S 0.02" "N 0.01" "S 0.01"; do set -- $j; /home/user/transition-research/.venv/bin/python -I run.py $PWD/fault $1 $2 fault_$1_$2.csv > fault_$1_$2.log 2>&1; done

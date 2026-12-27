@@ -1,0 +1,54 @@
+"""(3): exact trio rate against a uniform gradient, on random waves.  (5): small waves in a given slow Gaussian long swirl, exact against first-order formula"""
+import numpy as np; from scipy.linalg import expm
+rng=np.random.default_rng(12); P=lambda k:np.eye(3)-np.outer(k,k)/(k@k); s=-11/3; r=lambda k:(k@k)**(s/2)
+def uni(k,A):    # d/dt of R at fixed k by U=Ax (complex allowed), moving waves by closed derivative of r and P
+    n=k@k; dk=-A.T@k; L=-A+2*np.outer(k,k@A)/n; dP=-(np.outer(dk,k)+np.outer(k,dk))/n+2*np.outer(k,k)*(k@dk)/n**2
+    dR=r(k)*(s*(k@dk)/n*P(k)+dP); return L@P(k)*r(k)+r(k)*P(k)@L.T-dR
+def op(k,kf,u):  # du_k = op v_{kf}, k=kf+-q
+    return -1j*P(k)@((u@kf)*np.eye(3)+np.outer(u,k-kf)) if False else -1j*P(k)@((k@u)*np.eye(3)+np.outer(u,kf*0+k))   # (u.grad)v + (v.grad)u = div(uv+vu) : i k.(...)
+print('(3) mean and largest relative error over 200 random k,q,u')
+prev=None
+for e in (.1,.03,.01,.003):
+    for cen in (0,1):
+        m=[]
+        for _ in range(200):
+            k=rng.normal(size=3);k/=np.linalg.norm(k);q=rng.normal(size=3);q*=e/np.linalg.norm(q);u=P(q)@(rng.normal(size=3)+1j*rng.normal(size=3))
+            k1,k2=(k+q/2,k-q/2) if cen else (k+q,k)
+            # <v_k1 v_k2^*>: k1 gets u v_k2 ; v_k2^* gets u v_k1^* (wave -k2 = q - k1)
+            F=op(k1,k2,u)@(r(k2)*P(k2))+(r(k1)*P(k1))@op(-k2,-k1,u).T
+            g=uni(k,1j*np.outer(u,q)); m.append(np.linalg.norm(F-g)/np.linalg.norm(g))
+        print('  q/k %.3f %s mean %.2e max %.2e  mean/(q/k) %.3f'%(e,'centred  ' if cen else 'uncentred',np.mean(m),np.max(m),np.mean(m)/e))
+print('(5) u=c(t) e exp(iq.x)+c.c., c=c0 cos wt+c1 sin wt Gaussian, inviscid small waves from round k^(-11/3); time 1, rms gradient a=q sqrt(2<|c|^2>), w=0.5')
+lx,lw=np.polynomial.laguerre.laggauss(6); hx,hw=np.polynomial.hermite.hermgauss(6); hw=hw/np.sqrt(np.pi)
+from scipy.sparse import csr_matrix
+def five(a,e,K,qh,eh,w=.5,nt=8):
+    """rows of the chain's propagator only, Taylor series of each exponential"""
+    s2=(a/e)**2/2; Nn=int(8+5*a/e); ns=np.arange(-Nn,Nn)+.5; q=e*qh; ks=[K+n*q for n in ns]; m=len(ns); D=3*m
+    Up=np.zeros((D,D),complex); Dn=np.zeros((D,D),complex); R0=np.zeros((D,D),complex)
+    for i,k in enumerate(ks):
+        R0[3*i:3*i+3,3*i:3*i+3]=r(k)*P(k)
+        if i>0: Up[3*i:3*i+3,3*i-3:3*i]=op(k,ks[i-1],eh)
+        if i<m-1: Dn[3*i:3*i+3,3*i+3:3*i+6]=op(k,ks[i+1],eh)
+    i1=np.where(ns==.5)[0][0]; T=np.zeros((3,3),complex); t=(np.arange(nt)+.5)/nt; UT,DT=csr_matrix(Up.T),csr_matrix(Dn.T); sel=np.zeros((D,6),complex); sel[3*i1:3*i1+3,3:]=np.eye(3); sel[3*i1-3:3*i1,:3]=np.eye(3)
+    for x,wx in zip(lx,lw):
+        c0=np.sqrt(s2*x)
+        for h1,w1 in zip(hx,hw):
+            for h2,w2 in zip(hx,hw):
+                if wx*w1*w2<1e-9: continue
+                c1=np.sqrt(s2)*(h1+1j*h2); X=sel
+                for tt in t[::-1]:
+                    c=c0*np.cos(w*tt)+c1*np.sin(w*tt); sub=int(1+abs(c)*2/nt/2)
+                    for _ in range(sub):
+                        Y=X; 
+                        for n in range(1,60):
+                            Y=(c*(UT@Y)+np.conj(c)*(DT@Y))/nt/sub/n; X=X+Y
+                            if np.abs(Y).max()<1e-14: break
+                ce=c0*np.cos(w)+c1*np.sin(w); T+=wx*w1*w2*(X[:,3:].T@R0@X[:,:3].conj())*np.conj(ce)
+    F=uni(K,1j*np.outer(eh,q))*s2*np.sin(w)/w
+    return np.linalg.norm(T-F)/np.linalg.norm(F)
+Ks=[];
+for _ in range(2):
+    K=rng.normal(size=3);K/=np.linalg.norm(K);qh=rng.normal(size=3);qh/=np.linalg.norm(qh);eh=P(qh)@rng.normal(size=3);eh/=np.linalg.norm(eh); Ks.append((K,qh,eh))
+import sys
+for a,e in ((.4,.01),(.2,.01),(.1,.01),(.05,.01),(.1,.1),(.1,.03),(.1,.003),(.2,.1),(.2,.03),(.01,.01),(1.,.1),(1.,.03)):
+    print('  a.age %.2f q/k %.3f error %s'%(a,e,['%.4f'%five(a,e,*x) for x in Ks]),flush=True)

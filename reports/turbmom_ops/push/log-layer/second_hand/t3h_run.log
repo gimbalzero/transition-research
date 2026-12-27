@@ -1,0 +1,20 @@
+J done
+ref 0.1 partners 4186 Ny 330 modes 112 pmax 767 sec 88.13213968276978
+ref 0.8 partners 4186 Ny 330 modes 112 pmax 767 sec 88.7397050857544
+ref 1.5 partners 4186 Ny 330 modes 112 pmax 767 sec 89.73335385322571
+J done
+N48 0.1 partners 4186 Ny 330 modes 87 pmax 767 sec 51.01222014427185
+N48 0.8 partners 4186 Ny 330 modes 87 pmax 767 sec 49.76436495780945
+N48 1.5 partners 4186 Ny 330 modes 87 pmax 767 sec 50.75343728065491
+J done
+th 0.1 partners 2918 Ny 330 modes 112 pmax 767 sec 62.720946311950684
+th 0.8 partners 2918 Ny 330 modes 112 pmax 767 sec 61.7549786567688
+th 1.5 partners 2918 Ny 330 modes 112 pmax 767 sec 59.83726668357849
+J done
+y 0.1 partners 4186 Ny 585 modes 112 pmax 767 sec 151.48280549049377
+y 0.8 partners 4186 Ny 585 modes 112 pmax 767 sec 148.88721990585327
+y 1.5 partners 4186 Ny 585 modes 112 pmax 767 sec 163.69973611831665
+J done
+rad 0.1 partners 3102 Ny 330 modes 112 pmax 505 sec 64.74269676208496
+rad 0.8 partners 3102 Ny 330 modes 112 pmax 505 sec 69.89239072799683
+rad 1.5 partners 3102 Ny 330 modes 112 pmax 505 sec 67.78169703483582

@@ -1,0 +1,10 @@
+Lorenz, r=2, sigma=10, b=8/3
+  state [1.632993 1.632993 1.      ] smallest/largest singular value 0.070 free directions 0
+  state [-1.632993 -1.632993  1.      ] smallest/largest singular value 0.070 free directions 0
+  state [0. 0. 0.] smallest/largest singular value 0.049 free directions 0
+  C7: start x1.1: distance after 20 units 5.9e-12
+  C7: start x0.9: distance after 20 units 6.9e-12
+Stirring population, rate free: unknown n and U', conditions momentum
+  200 unknowns, rank 40, free 160
+  300 unknowns, rank 60, free 240
+Hand-set size and rate: C4 K*c/K1 = [1.0, 1.0]   C2: x 1.5 1.225

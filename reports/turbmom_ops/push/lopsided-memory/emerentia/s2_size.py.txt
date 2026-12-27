@@ -1,0 +1,19 @@
+# size at finite age of the odd part (<u^2>=3, nu=.1, |k|=2). argv: part nparts N ntheta nphi
+import numpy as np, sys, warnings; warnings.filterwarnings('ignore')
+src=open('s2_three.py').read().split("S0=Net(NX")[0].replace('sys.argv[1]','"0"').replace('sys.argv[2]','"2"'); exec(src)
+part,npt,N,nt,nf=map(int,sys.argv[1:6]); T=np.round(np.arange(.1,1.61,.1),10); z,w=np.polynomial.legendre.leggauss(nt); Q3=np.linalg.qr(np.random.default_rng(0).normal(size=(3,3)))[0]
+Oa=np.zeros((80,len(T),2));Ea=np.zeros_like(Oa);R=np.zeros(len(T)); c=0
+for zz,ww in zip(z,w):
+    if zz<0: continue
+    for f in range(nf):
+        c+=1
+        if c%npt!=part: continue
+        ff=2*np.pi*f/nf;n=Q3@np.array([(1-zz*zz)**.5*np.cos(ff),(1-zz*zz)**.5*np.sin(ff),zz]);S=Net(N,2*n);P=S.P;W0=ww/nf*(1 if zz>1e-9 else .5)
+        for m,am in enumerate(ams):
+            g=[]
+            for sg in(1,-1):
+                am_=[sg*a/2**.5 for a in am]; u=field(S,W,am_); d,_,_=dflow(S,F(u.astype(complex)),nu,None); g.append(run(S,u,nu,T,.05,steady=True).real)
+            e=(g[0]+g[1])/2;o=(g[0]-g[1])/2; R+=W0*2*np.einsum('tii->t',e)/2/16*1.
+            for h,H in enumerate(Hs):
+                for X,A in((o,Oa),(e,Ea)): A[5*m+h]+=2*W0*0.5*2*np.stack([np.einsum('tij,ij->t',X,P@H@P),np.einsum('tii->t',X)*(n@H@n)],1)/2
+        np.savez(f's2_size_{N}_{part}.npz',O=Oa,E=Ea,R=R,T=T)

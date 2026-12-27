@@ -1,0 +1,10 @@
+# program check on a net outside every set (seed 3001): prints agreement in sigmas only, no value of an answer
+import time; from lib import *
+A,n,F=net(3001); c=1.5/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+ex=Basis(18).solve(A,n,F,c,np.full(6,.5)); e2=Basis(14).solve(A,n,F,c,np.full(6,.5))
+print('linear residual %.0e, 14 to 18 change %.0e'%(ex[2],abs(ex[0]-e2[0]).max()))
+for dt in (.04,.02):
+    t=time.time(); E,T,Q=mc(TR,A,n,F,c,dt,4e6,200,1); s=E.std(0)/200**.5
+    print('dt',dt,'%.1fs'%(time.time()-t),'E off in sigma',((E.mean(0)-ex[0])/s).round(1),'rel sigma %.0e'%(s/ex[0]).max(),'T',((T.mean(0)-ex[1])/(T.std(0)/200**.5)).round(1))
+    # exact check: c=0 gives F
+E,T,Q=mc(TR,A,n,F,0.,.04,1e6,100,2); print('no pushing, E/F in sigma',((E.mean(0)-F)/(E.std(0)/10)).round(1),'kurtosis',(Q.mean(0)/F**2).round(2))

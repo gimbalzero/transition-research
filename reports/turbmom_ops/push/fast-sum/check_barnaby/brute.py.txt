@@ -1,0 +1,25 @@
+import numpy as np, sys, time
+from common import *
+from turbmom.pair_sum import Axis
+x,w=np.polynomial.legendre.leggauss(int(sys.argv[1]))
+def quad(c,npan,L=60.0,s=0.4):
+    U=np.arcsinh((L+25)/s); e=s*np.sinh(np.linspace(-U,U,npan))
+    ed=np.unique(np.clip(np.r_[e,e+c,c/2],-L,L))
+    h=np.diff(ed)/2
+    return (ed[:-1,None]+h[:,None]*(1+x)).ravel(),(h[:,None]*w).ravel()
+def brute(names,Efun,ages,npan,k,Gf=G):
+    n=len(k); J=np.zeros((len(names),len(ages),n,n))
+    for i,kx in enumerate(k):
+        for j,kz in enumerate(k):
+            k2=kx*kx+kz*kz
+            if k2==0 or k2>=625: continue
+            px,wx=quad(kx,npan); pz,wz=quad(kz,npan)
+            PX,PZ=px[:,None],pz[None,:]; QX,QZ=kx-PX,kz-PZ
+            W=(wx[:,None]*wz[None,:])*(kx*PZ-kz*PX)**2/k2
+            gq=[Gf(QX,QZ,t) for t in ages]; gp=[Gf(PX,PZ,t) for t in ages]; gk=[Gf(kx,kz,t) for t in ages]
+            for a,nm in enumerate(names):
+                ep=Efun[nm](PX,PZ)*W; eq=Efun[nm](QX,QZ); ek=Efun[nm](kx,kz)
+                for b,t in enumerate(ages):
+                    cp=ep*gp[b]
+                    J[a,b,i,j]=np.sum(cp*gq[b]*(eq*gk[b]-ek*gk[b]))   # C_q G_k - G_q C_k, C=E*G
+    return J

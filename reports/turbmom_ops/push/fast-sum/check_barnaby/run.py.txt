@@ -1,0 +1,18 @@
+import numpy as np, sys, time
+from common import *
+from fast import *
+from brute import brute
+r=int(sys.argv[1]); t0=time.time()
+ax=Axis(14,50.0,r); print('axis build %.1f s, strain %.0f'%(time.time()-t0,ax.strain))
+k=ax.k; names=list(E)
+names_b=[n for n in names if n!='A4 drift']
+ref=np.load('ref.npy'); ref=np.concatenate([ref[:3],ref[:1],ref[3:]])   # A4 = A1 once the common phase is removed
+Fd=fast(ax,names,E,AGES,np.float64,drift=DRIFT)
+Fs=fast(ax,names,E,AGES,np.float32,drift=DRIFT)
+print('r=%d  err %% per third (small mid large), ages summed: double | single | single-double diff | worst single age>=.03 | worst age<.03'%r)
+for a,nm in enumerate(names):
+    T=ref[a].sum(0); d=err(Fd[a].sum(0),T,k); s=err(Fs[a].sum(0),T,k); df=err(Fs[a].sum(0),Fd[a].sum(0),k)
+    late=max(max(err(Fd[a,b],ref[a,b],k)) for b,t in enumerate(AGES) if t>=0.03)
+    early=max(max(err(Fd[a,b],ref[a,b],k)) for b,t in enumerate(AGES) if t<0.03)
+    f=lambda v:' '.join('%.3f'%(100*x) for x in v)
+    print('%-14s %s | %s | %.3f | %.3f | %.3f'%(nm,f(d),f(s),100*max(df),100*late,100*early))

@@ -1,0 +1,48 @@
+"""Hyacinth: 7 (counts at finite size), 8 (overturning), 10 (series), 13 (whole wiping that forgets the cut)."""
+import numpy as np, sympy as sp
+from scipy.optimize import nnls
+print("== 7: symmetric channel, walls at rest, G=1, viscosity; U' changes sign, t/U' finite. finite sizes, two populations, same U and t")
+N=60;H=1.;dy=H/N;y=(np.arange(N)+.5)*dy; f=np.arange(1,N)*dy; nu=.004
+tot=.5-f; 
+for name,nut in (("profile 1",.03*(1-(2*f-1)**2)**3+.0),("profile 2",.1*(1-(2*f-1)**2)**3)):
+    Up=tot/(nu+nut); t=nut*Up; U=np.r_[0,np.cumsum(Up*dy)]; U+=(.5*dy)*(.5/nu)
+    for sizes in (range(2,60),range(4,60),(2,3,4,5,6)):
+        A=[]
+        for l in sizes:
+            for s in range(N-l+1): V=U[s:s+l]; F=np.zeros(N+1); F[s+1:s+l+1]=-np.cumsum(V-V.mean())*dy; A.append(F[1:N])
+        A=np.array(A).T; n,r=nnls(A,t,maxiter=20000); szs=np.concatenate([[l]*(N-l+1) for l in sizes]); print(f"  {name}, sizes {min(sizes)}..{max(sizes)}: worst miss {np.abs(A@n-t).max()/t.max():.1e}; bursts per time {n.sum():.3g}, mean size {(n*szs).sum()/n.sum()*dy:.3f}")
+print("== 8: share alpha goes 0->a by pure levelling, swirl energy e0+W1 alpha(2-alpha), uv at its limit; T against M a/(e0+W_net)")
+W1=1.;M=1.
+for e0 in (.01,.1):
+    for a in (.5,1.,1.5,1.9,2.):
+        x=np.linspace(0,a,200001); T=np.trapezoid(M/(e0+W1*x*(2-x)),x); print(f"  e0 {e0} a {a}: T {T:7.2f}   bound with net W {M*a/(e0+W1*a*(2-a)):7.2f}   with largest W on the way {M*a/(e0+W1*(a*(2-a) if a<1 else 1)):6.2f}")
+print("== 10: linear inviscid, isotropic start, exact series")
+x,a,b,c=sp.symbols('x a b c'); n=(a,b,c); k2=1-2*x*a*b+x**2*a**2     # k=(a,b-xa,c), |n|=1
+v=sp.series(1/k2,x,0,3).removeO(); dw=sp.series(2*a*c*v/k2,x,0,2).removeO(); w=sp.integrate(dw,x)      # w = w0 + w*v0
+P=lambda i,j:(1 if i==j else 0)-n[i]*n[j]
+def av(e):
+    r=0
+    for (i,j,k),co in sp.Poly(sp.expand(e),a,b,c).terms():
+        if i%2 or j%2 or k%2: continue
+        df=lambda m: sp.factorial2(m-1) if m>0 else 1
+        r+=co*df(i)*df(j)*df(k)/sp.factorial2(i+j+k+1)
+    return r
+tr=lambda e:sum(sp.expand(e).coeff(x,i)*x**i for i in range(3))
+print("  <v2>/<v0^2> =",av(tr(P(1,1)*v**2))*sp.Rational(3,2),"  <w2>/<w0^2> =",sp.expand(av(tr(P(2,2)+2*w*P(1,2)+w**2*P(1,1)))*sp.Rational(3,2)))
+print("== 13: ladder of sizes l<=1 in one even shear, seed law depends on the size ratio only, WHOLE wiping at any touch")
+def pop(cut,m,bias,sig=.5,q=1.,per=12):
+    K=int(round(np.log(1/cut)*per)); X=-(np.arange(K)+.5)/per; l=np.exp(X); d=1/per      # N=n*l per ln l
+    k=m*np.exp(-(X[:,None]-X[None]-bias)**2/2/sig**2)/sig/np.sqrt(2*np.pi)*d; hh=(l[:,None]/l[None]+1)*l[None]*d*1.   # h=int n(l+l')dl' = int N (l+l') dlnl /1
+    # n per height and size: h=int n (l+l') dl' = int N(l')(l+l') dln l'
+    hh=(l[:,None]+l[None])*d; u=np.full(K,-1.)
+    f=lambda u:np.log(k@np.exp(u))-q*(hh@np.exp(u))-u
+    dt=.05;F=f(u)
+    for it in range(4000):
+        E=np.exp(u); J=k*E/(k@E)[:,None]-q*hh*E-np.eye(K); s=np.linalg.solve(np.eye(K)/dt-J,F); b=np.abs(s).max()
+        if b>1: dt*=.5; continue
+        u=u+s; F=f(u); dt=min(dt*1.3,1e8)
+        if np.abs(F).max()<1e-11: break
+    N=np.exp(u); h=hh@N; at=lambda L:np.interp(np.log(L),X[::-1],h[::-1]); return np.abs(F).max(),[at(L) for L in (.05,.2,.8)],N
+for m,bias in ((4.,.7),(4.,.3),(4.,0.),(4.,-.3)):
+    for cut in (.01,.001,.0001):
+        r,h,N=pop(cut,m,bias); print(f"  seeds {m:.0f}, ln-size shift {bias:+.1f}, cut {cut:<7}: miss {r:.0e}  wiping rate at l=.05 .2 .8: "+" ".join(f"{z:8.4f}" for z in h)+f"   N at the cut / largest N {N[-1]/N.max():.1e}")

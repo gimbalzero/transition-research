@@ -1,0 +1,3 @@
+F1 marked nets, author script against my program: 118 solves, E apart at most 1e-11; larger net 2e-16
+F2 marked nets, author script against my program: 118 solves, E apart at most 1e-11; larger net 4e-16
+F3 marked nets, author script against my program: 40 solves, E apart at most 9e-10; larger net 9e-10

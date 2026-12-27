@@ -1,0 +1,16 @@
+stirred, width 0.7 in ln k, dx 0.2, last 30  D/h  0.207  z/h  0.434  h  0.7785  largest D/h  0.219 at k =  0.60   g_k(last) 8.15e-11   change/round 2e-04 (248), exchange sum -0.053
+linear feed, width 0.7, dx 0.2, last 30      D/h  0.192  z/h  0.902  h  5.0466  largest D/h  0.336 at k =  0.50   g_k(last) 3.41e-53   change/round 3e-03 (300), exchange sum +0.198
+stirred, width 0.7 in ln k, dx 0.14, last 30 D/h  0.212  z/h  0.417  h  0.6112  largest D/h  0.219 at k =  0.62   g_k(last) 1.32e-08   change/round 2e-04 (247), exchange sum -0.018
+linear feed, width 0.7, dx 0.14, last 30     D/h  0.231  z/h  0.833  h  4.2545  largest D/h  0.333 at k =  0.47   g_k(last) 8.60e-43   change/round 2e-03 (300), exchange sum +0.130
+stirred, width 0.35 in ln k, dx 0.1, last 30 D/h  0.215  z/h  0.454  h  0.6228  largest D/h  0.217 at k =  1.09   g_k(last) 8.84e-09   change/round 2e-04 (94), exchange sum -0.013
+linear feed, width 0.35, dx 0.1, last 30     D/h  0.319  z/h  0.722  h  3.0393  largest D/h  0.350 at k =  0.81   g_k(last) 3.41e-27   change/round 2e-04 (240), exchange sum +0.066
+stirred, width 0.35 in ln k, dx 0.1, last 60 D/h  0.215  z/h  0.454  h  0.6228  largest D/h  0.217 at k =  1.09   g_k(last) 2.85e-17   change/round 2e-04 (94), exchange sum -0.013
+linear feed, width 0.35, dx 0.1, last 60     D/h  0.322  z/h  0.727  h  3.0177  largest D/h  0.353 at k =  0.81   g_k(last) 1.36e-53   change/round 2e-04 (247), exchange sum +0.066
+stirred, width 0.18 in ln k, dx 0.1, last 30 D/h  0.279  z/h  0.474  h  0.5444  largest D/h  0.282 at k =  1.09   g_k(last) 1.04e-07   change/round 2e-04 (95), exchange sum -0.015
+linear feed, width 0.18, dx 0.1, last 30     D/h  0.417  z/h  0.685  h  2.3232  largest D/h  0.417 at k =  0.99   g_k(last) 6.51e-18   change/round 2e-04 (225), exchange sum +0.037
+stirred, width 0.1 in ln k, dx 0.07, last 30 D/h  0.347  z/h  0.483  h  0.4688  largest D/h  0.347 at k =  1.00   g_k(last) 1.03e-06   change/round 2e-04 (104), exchange sum -0.014
+linear feed, width 0.1, dx 0.07, last 30     D/h  0.507  z/h  0.674  h  1.9134  largest D/h  0.507 at k =  1.00   g_k(last) 1.38e-12   change/round 2e-04 (214), exchange sum -0.011
+
+real	0m45.452s
+user	0m22.651s
+sys	0m11.180s

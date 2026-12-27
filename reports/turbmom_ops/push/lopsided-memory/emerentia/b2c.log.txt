@@ -1,0 +1,22 @@
+===== C 12^3, 56 dirs
+round 0.60 age 0.841 base (1,1) int U1 -0.01169 U2 0.00160 pointwise -0.0334 0.0044
+     (5, 0) int U1 -0.01310 U2 0.00251 pointwise U1 -0.0406 U2 0.0089 D5: |int diff| 0.126, int|diff| 0.126, at that age 0.204
+     (-6, 2.75) int U1 -0.00924 U2 -0.00000 pointwise U1 -0.0209 U2 -0.0036 D5: |int diff| 0.248, int|diff| 0.248, at that age 0.441
+     (-25, 7.5) int U1 -0.00259 U2 -0.00435 pointwise U1 0.0133 U2 -0.0251 D5: |int diff| 0.922, int|diff| 0.922, at that age 1.637
+round 0.45 age 1.161 base (1,1) int U1 -0.02420 U2 0.00311 pointwise -0.0435 0.0048
+     (5, 0) int U1 -0.02953 U2 0.00638 pointwise U1 -0.0615 U2 0.0153 D5: |int diff| 0.207, int|diff| 0.207, at that age 0.329
+     (-6, 2.75) int U1 -0.01489 U2 -0.00262 pointwise U1 -0.0118 U2 -0.0135 D5: |int diff| 0.448, int|diff| 0.448, at that age 0.836
+     (-25, 7.5) int U1 0.01039 U2 -0.01816 pointwise U1 0.0740 U2 -0.0633 D5: |int diff| 1.664, int|diff| 1.557, at that age 1.394
+round 0.43 age 1.208 base (1,1) int U1 -0.02627 U2 0.00333 pointwise -0.0443 0.0047
+     (5, 0) int U1 -0.03248 U2 0.00712 pointwise U1 -0.0643 U2 0.0162 D5: |int diff| 0.219, int|diff| 0.219, at that age 0.348
+     (-6, 2.75) int U1 -0.01539 U2 -0.00330 pointwise U1 -0.0093 U2 -0.0153 D5: |int diff| 0.481, int|diff| 0.481, at that age 0.906
+     (-25, 7.5) int U1 0.01414 U2 -0.02128 pointwise U1 0.0858 U2 -0.0697 D5: |int diff| 1.787, int|diff| 1.528, at that age 1.356
+round 0.30 age 1.540 base (1,1) int U1 -0.04138 U2 0.00475 pointwise -0.0456 0.0036
+     (5, 0) int U1 -0.05663 U2 0.01348 pointwise U1 -0.0801 U2 0.0219 D5: |int diff| 0.302, int|diff| 0.302, at that age 0.470
+     (-6, 2.75) int U1 -0.01469 U2 -0.01052 pointwise U1 0.0147 U2 -0.0283 D5: |int diff| 0.738, int|diff| 0.738, at that age 1.492
+     (-25, 7.5) int U1 0.05775 U2 -0.05198 pointwise U1 0.1785 U2 -0.1150 D5: |int diff| 1.470, int|diff| 1.355, at that age 1.194
+ b3: U/age^2 at .1,.2 per lam^2, extrapolated: {'0.5': (np.float64(-0.14449), np.float64(0.01609)), '1.0': (np.float64(-0.14446), np.float64(0.01606))}
+ P1 in I: one class alone, U/s at equal round memory of that class (lam*age):
+   round 0.6 [('0.5', (np.float64(0.502), -0.0207, 0.0049)), ('1.0', (np.float64(0.736), -0.044, 0.005))]
+   round 0.45 [('0.5', (np.float64(0.711), -0.0301, 0.008)), ('1.0', (np.float64(0.991), -0.0579, 0.0048))]
+   round 0.3 [('0.5', None), ('1.0', (np.float64(1.281), -0.0631, 0.0022))]

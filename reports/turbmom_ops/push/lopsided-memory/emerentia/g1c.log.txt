@@ -1,0 +1,6 @@
+trio ((1, 0, 0), (0, 1, 1)) |k| 3.0 grid 6 12 | round: size 1.11605, not fixed by exchange 1.4e-03 | lopsided (2 shapes): size [3.33971 1.50613] not fixed by lopsided exchange [0.56215 0.56235]
+trio ((1, 0, 0), (0, 1, 1)) |k| 0.6 grid 6 12 | round: size 0.04654, not fixed by exchange 1.8e-05 | lopsided (2 shapes): size [0.78123 0.34522] not fixed by lopsided exchange [0.01798 0.01796]
+trio ((1, 0, 0), (0, 1, 1)) |k| 3.0 grid 8 16 | round: size 1.11508, not fixed by exchange 5.3e-05 | lopsided (2 shapes): size [3.33918 1.50652] not fixed by lopsided exchange [0.56213 0.56214]
+trio ((1, 0, 0), (0, 1, 1)) |k| 0.6 grid 8 16 | round: size 0.04656, not fixed by exchange 3.1e-06 | lopsided (2 shapes): size [0.78124 0.34525] not fixed by lopsided exchange [0.01797 0.01796]
+trio ((2, 1, 0), (-1, 0, 1)) |k| 0.8 grid 6 12 | round: size 0.09341, not fixed by exchange 7.1e-05 | lopsided (2 shapes): size [1.85284 0.81245] not fixed by lopsided exchange [0.03979 0.03976]
+trio ((2, 1, 0), (-1, 0, 1)) |k| 0.8 grid 8 16 | round: size 0.09347, not fixed by exchange 4.8e-06 | lopsided (2 shapes): size [1.85284 0.81249] not fixed by lopsided exchange [0.03976 0.03976]

@@ -1,0 +1,21 @@
+energy: peak at ky = 5.435; above half the peak from 2.75 to 9.54
+viscous loss: peak at ky = 7.940; above half the peak from 4.24 to 13.36
+turbulent loss: ky   1.50  1.9425e-04
+turbulent loss: ky   1.78  2.8189e-04
+turbulent loss: ky   2.12  4.1309e-04
+turbulent loss: ky   2.52  6.1343e-04
+turbulent loss: ky   3.00  9.2574e-04
+turbulent loss: ky   3.57  1.4179e-03
+turbulent loss: ky   4.24  2.1780e-03
+turbulent loss: ky   5.05  3.2640e-03
+turbulent loss: ky   6.00  4.5789e-03
+turbulent loss: ky   7.14  5.7533e-03
+turbulent loss: ky   8.49  6.2404e-03
+turbulent loss: ky  10.09  5.6902e-03
+turbulent loss: ky  12.00  4.2720e-03
+turbulent loss: ky  14.27  2.5796e-03
+turbulent loss: ky  16.97  1.2118e-03
+turbulent loss: ky  20.18  4.2216e-04
+turbulent loss: ky  24.00  1.0202e-04
+turbulent loss: peak at ky = 8.44
+# 16 s, peak 0.33 GB, exit 0

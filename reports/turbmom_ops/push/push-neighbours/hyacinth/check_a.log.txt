@@ -1,0 +1,9 @@
+== 3 and 4: between walls at rest, push G, viscosity, random cycles, shares differ from burst to burst in (0,2)
+  statement 3: largest relative miss 4.1e-06;  4 with own share per burst: largest work/sum[2a/(2-a) B^2] 1.0000 (must be <=1); negative work 0 times
+== 5: ring, even shear 1, a=1, no viscosity. each burst drawn independently of all earlier ones, but the MIX changes with the clock
+  same mix at all times, rate constant: work/(a sum B^2) = 1.000
+  row A in odd halves, row B in even halves of a clock, Poisson count 1 per half: 0.754
+  row A in odd halves, row B in even halves of a clock, Poisson count 4 per half: 0.698
+  row A in odd halves, row B in even halves of a clock, Poisson count 20 per half: 0.299
+  bricks on a fixed timetable (nothing random, so nothing depends on earlier bursts): 1.515 ; shear found at the patch MIDDLE / U' = 10.00 (statement 6 needs the parabola-weighted shear)
+== 1: levelling where V isn't rising: int Phi = -82.5  -> second moment of the shear changes by twice that: spread SHRINKS (algebraic)

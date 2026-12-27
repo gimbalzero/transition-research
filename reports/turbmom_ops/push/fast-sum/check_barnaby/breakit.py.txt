@@ -1,0 +1,34 @@
+import numpy as np, sys, time
+from common import *
+from fast import *
+from brute import brute
+from turbmom.pair_sum import Axis
+def pk(x,z,x0,z0,sx,sz):  # log-Gaussian in |kz|, Lorentzian in kx: a streak spectrum
+    return np.exp(-(0.5*np.log((z*z+1e-12)/z0**2))**2/(2*sz*sz))*(1+(x/x0)**2)**(-sx)*cut(x*x+z*z)
+def ring(k2,k0,w): return lg(k2,k0,w)*cut(k2)
+Eb={
+'streak kz=6 kx~1':   lambda x,z:pk(x,z,1.0,6.0,1.5,0.5),
+'streak kz=6 kx~0.3': lambda x,z:pk(x,z,0.3,6.0,1.5,0.5),
+'streak kz=15 kx~1':  lambda x,z:pk(x,z,1.0,15.0,1.5,0.5),
+'kx stretch 16':      lambda x,z:(2.25+256*x*x+z*z)**(-4/3)*cut(x*x+z*z),
+'ring k=5 s=.35':     lambda x,z:ring(x*x+z*z,5,0.35),
+'ring k=5 s=.15':     lambda x,z:ring(x*x+z*z,5,0.15),
+'ring k=20 s=.35':    lambda x,z:ring(x*x+z*z,20,0.35),
+'oblique (4,4) w1.5': lambda x,z:np.exp(-((np.abs(x)-4)**2+(np.abs(z)-4)**2)/(2*1.5**2))+np.exp(-((np.abs(x)+4)**2+(np.abs(z)-4)**2)/(2*1.5**2))+np.exp(-((np.abs(x)-4)**2+(np.abs(z)+4)**2)/(2*1.5**2))+np.exp(-((np.abs(x)+4)**2+(np.abs(z)+4)**2)/(2*1.5**2)),
+'sharp cut k=10':     lambda x,z:(1+x*x+z*z)**(-4/3)*np.exp(-((x*x+z*z)/100.)**4),
+'small core k0=.3':   lambda x,z:(0.09+x*x+z*z)**(-4/3)*cut(x*x+z*z),
+}
+npan,tag=int(sys.argv[2]),sys.argv[3]
+k=Axis(14,50.0,28).k if tag=='x' else np.sinh(np.linspace(0,np.arcsinh(50),14))
+if tag in ('lo','hi'):
+    np.save('b_%s.npy'%tag,brute(list(Eb),Eb,AGES,npan,k)); sys.exit()
+ref=np.load('b_hi.npy'); lo=np.load('b_lo.npy')
+for r in (28,36):
+    ax=Axis(14,50.0,r); F=fast(ax,list(Eb),Eb,AGES,np.float64)
+    print('r=%d: err%% per third summed | single | worst single age; brute check'%r)
+    for a,n in enumerate(Eb):
+        s=err(F[a].sum(0),ref[a].sum(0),ax.k)
+        w=max(max(err(F[a,b],ref[a,b],ax.k)) for b in range(6))
+        c=max(err(lo[a].sum(0),ref[a].sum(0),ax.k))
+        sp=fast(ax,[n],Eb,AGES,np.float32)
+        print('%-20s %s | %.2f | %.2f ; %.4f'%(n,' '.join('%.2f'%(100*v) for v in s),100*max(err(sp[0].sum(0),ref[a].sum(0),ax.k)),100*w,100*c))

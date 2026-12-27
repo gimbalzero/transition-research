@@ -1,0 +1,13 @@
+from lib import *
+L=np.array([[0,-4.],[0,0]]);h=np.array([[1,.1],[.1,1]]);R=np.array([[2,-1.3],[-1.3,1]]);A=L-h
+print('eig A',np.linalg.eigvals(A),'AR sym eig',np.linalg.eigvalsh(A@R+R@A.T)/2,'top',top(A,R))
+print('2x2 closed form: tr(AR)',np.trace(A@R),'>= 2sqrt(detA detR)',2*np.sqrt(np.linalg.det(A)*np.linalg.det(R)))
+for dt in(.1,.05,.025):
+    o,W,Lam=march(L,R,60,dt,h=h); f,_,_=march(L,R,60,dt,h=h,capon=False); n=int(30/dt)-1
+    C=(W@H(W)).real; print(dt,'size(norm) 30,60',o[n]**.5,o[-1]**.5,'nocap',f[n]**.5,f[-1]**.5)
+print('C',C.round(4).tolist(),'Lam',Lam.real.round(4).tolist(),'|Lam(R-C)|',np.linalg.norm(Lam@(R-C)),'residual (A-Lam)C',np.linalg.norm((A-Lam)@C))
+# which fixed points does (T) give
+Ri=np.linalg.inv(R);p=np.poly1d([1/np.linalg.det(R),-np.trace(A@R)/np.linalg.det(R),np.linalg.det(A)]);print('mu roots',p.roots)
+# from smaller starts
+for a in(.9,.5,.3,.2,.1,.03):
+    o,W,_=march(A,R,60,.05,W=a*np.array(sqrtm(R)));print('start',a,'R^1/2 -> size',o[-1]**.5)

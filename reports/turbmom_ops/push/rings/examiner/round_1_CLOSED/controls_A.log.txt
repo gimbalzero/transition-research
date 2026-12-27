@@ -1,0 +1,22 @@
+bar: {'0.500': 'DIA', '0.333': 'DIA'}
+mc       0.500 A1 right 1.00 | A2 err<=d/2 1.00, err>=d 0.00 | A3 W<d/2 0.93, not below bar 0.00, worse in both 0.00 | W median 0.0008 90% 0.0024 | mean err -0.0001 | no answer 0
+    larger: W [0.0004, 0.0007, 0.0011, 0.0007, 0.0001, 0.0012] bar [0.0574, 0.0667, 0.0714, 0.0819, 0.0847, 0.0891] below on 6 E3 ratio 0.88 E2 [(0.0495, 0.0496, 'sign ok', 'err/d 0.00'), (0.0618, 0.0601, 'sign ok', 'err/d 0.03')]
+mc       0.333 A1 right 1.00 | A2 err<=d/2 1.00, err>=d 0.00 | A3 W<d/2 0.96, not below bar 0.00, worse in both 0.00 | W median 0.0008 90% 0.0017 | mean err -0.0003 | no answer 0
+    larger: W [0.0005, 0.0008, 0.0012, 0.0013, 0.0005, 0.0017] bar [0.0951, 0.0823, 0.0613, 0.0829, 0.0926, 0.0959] below on 6 E3 ratio 1.22 E2 [(-0.0336, -0.0339, 'sign ok', 'err/d 0.01'), (0.0746, 0.0745, 'sign ok', 'err/d 0.00'), (0.0581, 0.0567, 'sign ok', 'err/d 0.02')]
+Edw      0.500 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 0.88, worse in both 0.81 | W median 0.1458 90% 0.2419 | mean err +0.1362 | no answer 0
+    larger: W [0.0775, 0.0951, 0.0955, 0.0884, 0.0999, 0.0845] bar [0.0574, 0.0667, 0.0714, 0.0819, 0.0847, 0.0891] below on 1 E3 ratio 0.63 E2 [(0.0495, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0618, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+Edw      0.333 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 0.91, worse in both 0.86 | W median 0.1529 90% 0.2606 | mean err +0.1240 | no answer 0
+    larger: W [0.1418, 0.0896, 0.0597, 0.0757, 0.1031, 0.0778] bar [0.0951, 0.0823, 0.0613, 0.0829, 0.0926, 0.0959] below on 3 E3 ratio 0.55 E2 [(-0.0336, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0746, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0581, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+DIA      0.500 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 0.00 | W median 0.0900 90% 0.1898 | mean err +0.0819 | no answer 0
+    larger: W [0.0574, 0.0667, 0.0714, 0.0819, 0.0847, 0.0891] bar [0.0574, 0.0667, 0.0714, 0.0819, 0.0847, 0.0891] below on 0 E3 ratio 0.85 E2 [(0.0495, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0618, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+DIA      0.333 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 0.00 | W median 0.1148 90% 0.2268 | mean err +0.0816 | no answer 0
+    larger: W [0.0951, 0.0823, 0.0613, 0.0829, 0.0926, 0.0959] bar [0.0951, 0.0823, 0.0613, 0.0829, 0.0926, 0.0959] below on 0 E3 ratio 0.76 E2 [(-0.0336, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0746, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0581, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+fixed    0.500 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 1.00 | W median 0.3205 90% 0.5799 | mean err +0.3148 | no answer 0
+    larger: W [0.2517, 0.2889, 0.3319, 0.2865, 0.3322, 0.3552] bar [0.0574, 0.0667, 0.0714, 0.0819, 0.0847, 0.0891] below on 0 E3 ratio 0.97 E2 [(0.0495, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0618, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+fixed    0.333 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 1.00 | W median 0.3836 90% 0.6329 | mean err +0.3503 | no answer 0
+    larger: W [0.3372, 0.3682, 0.3872, 0.3644, 0.4063, 0.4381] bar [0.0951, 0.0823, 0.0613, 0.0829, 0.0926, 0.0959] below on 0 E3 ratio 0.98 E2 [(-0.0336, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0746, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00'), (0.0581, 0.0, 'SIGN WRONG/BLIND', 'err/d 1.00')]
+cut3     0.500 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 1.00 | W median 0.3205 90% 0.5799 | mean err +0.3148 | no answer 0
+cut3     0.333 A1 right 0.00 | A2 err<=d/2 0.00, err>=d 1.00 | A3 W<d/2 0.00, not below bar 1.00, worse in both 1.00 | W median 0.3836 90% 0.6329 | mean err +0.3503 | no answer 0
+cut4     0.500 A1 right 1.00 | A2 err<=d/2 0.31, err>=d 0.43 | A3 W<d/2 0.07, not below bar 0.74, worse in both 0.71 | W median 0.1778 90% 0.3601 | mean err -0.1601 | no answer 0
+cut4     0.333 A1 right 0.97 | A2 err<=d/2 0.40, err>=d 0.40 | A3 W<d/2 0.11, not below bar 0.74, worse in both 0.72 | W median 0.3084 90% 0.5012 | mean err -0.2617 | no answer 0
+A0 hold: linear program at 0.01 over algebra, 60 nets: 0.9755 to 1.0022; within 5%: 60. A0 fail: turned sign gives -1 on all 60 by construction

@@ -1,0 +1,12 @@
+one field N 12 age3 coeff / (round age2)^1.5: 0.029438  sum with u->-u: 0.0e+00
+one field N 16 age3 coeff / (round age2)^1.5: 0.029438  sum with u->-u: 0.0e+00
+  control, no closed trio: 8.5e-17
+one field N 12 age3 coeff / (round age2)^1.5: 0.008313  sum with u->-u: 0.0e+00
+one field N 16 age3 coeff / (round age2)^1.5: 0.008313  sum with u->-u: 0.0e+00
+  control, no closed trio: 7.4e-17
+one field N 12 age3 coeff / (round age2)^1.5: 0.335105  sum with u->-u: 0.0e+00
+one field N 16 age3 coeff / (round age2)^1.5: 0.335105  sum with u->-u: 0.0e+00
+  control, no closed trio: 1.8e-16
+trio average: 16 real numbers; the exchanges of all three waves fix 7
+|k|=1 direction-averaged age3 coefficient: norm 0.2552; part not fixed by the exchanges 0.0001
+|k|=2 direction-averaged age3 coefficient: norm 0.8932; part not fixed by the exchanges 0.0003

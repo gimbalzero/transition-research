@@ -1,0 +1,28 @@
+"""A14 endless range, own solve: E = Ko k^(-5/3), eps=1. J from net.fadeJ's formula; triad coefficients from the trio formula of W0/W1."""
+import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+from net import *; from w1table import table; import sys
+def run(fac,ng,nt,form,strength=1.):
+    g,w=np.polynomial.legendre.leggauss(ng); e=np.r_[0,1e-7*fac**np.arange(200)]; e=np.r_[e[e<2.],2.]; h=np.diff(e)/2; m1=((e[1:]+e[:-1])[:,None]/2+h[:,None]*g).ravel(); wm=(h[:,None]*w).ravel(); mu=m1-1
+    # round fading: trace/2 of h_k per E(p): 2 (k.P_p.k)(1/2 p^2 (1-mu^2))/|k+p|^2, times E/(4 pi p^2) d3p
+    J=lambda y:np.array([((1-mu**2)**2*2*Y*Y/((1-Y)**2+2*Y*m1)*.5*.5*wm).sum() for Y in y])                      # k=1, p=Y : h_k = int dp E(p) J  (per unit E)
+    # self similar: E=k^(-5/3) (Ko scales out), P(x), x=k^(2/3) t : P''(x)= int dy y^(-5/3) J(y) G(y^(2/3) x)
+    ly=np.concatenate([-np.log(fac)*np.arange(0,40/np.log(fac)*.6)[::-1]*1.]); near=np.array([.3*.3**i for i in range(12)]); c=np.unique(np.r_[np.arange(-14,14.01,np.log(fac)/2),near,-near,0]); hh=np.diff(c)/2; l=((c[1:]+c[:-1])[:,None]/2+hh[:,None]*g).ravel(); wl=(hh[:,None]*w).ravel(); y=np.exp(l); ker=J(y)*y**(-2/3)*wl
+    x=np.r_[0,np.geomspace(1e-5,40,nt)]; lx=np.log(x[1:]); from scipy.interpolate import CubicSpline as CS
+    P=.5*ker.sum()*x**2*np.exp(-x)+x*0
+    P=np.minimum(.5*x**2*ker.sum(),3*x)+1e-300*(x>0)
+    for it in range(200):
+        lP=CS(lx,np.log(P[1:])); ev=lambda X:np.exp(-np.minimum(np.exp(np.where(X<x[1],np.log(P[1])+2*np.log(X/x[1]),np.where(X>x[-1],np.log(P[-1])+np.log(X/x[-1]),lP(np.log(np.clip(X,x[1],x[-1])))))),700))
+        r=np.r_[ker.sum(),ev(x[1:,None]*y[None]**(2/3))@ker]; ip=CS(x,r); h1=ip.antiderivative(); Pn=h1.antiderivative()(x); d=abs(np.exp(-Pn)-np.exp(-P)).max(); P=np.maximum(.5*(P+Pn),1e-300)
+        if d<1e-10: break
+    # flux: triads k=1.. scale-free: Pi = - int S(1|p,q) ln(max(1,p,q)) type sum, S from table
+    A_,wa=[],[]; e=np.r_[0,1e-5*fac**np.arange(100)]; ea=np.r_[e[e<2e4],2e4]; eb=np.r_[e[e<1],1.]; pn=lambda e:(lambda h:(((e[1:]+e[:-1])[:,None]/2+h[:,None]*g).ravel(),(h[:,None]*w).ravel()))(np.diff(e)/2)
+    a,wa=pn(ea); b,wb=pn(eb); u=1+a[:,None]; v=1-b[None]; p=((u+v)/2).ravel(); q=((u-v)/2).ravel(); W=(wa[:,None]*wb[None]).ravel(); iso=table(np.ones(len(p)),p,q,form,nphi=4)[0] if len(p)<4000 else np.concatenate([table(np.ones(len(p[s:s+3000])),p[s:s+3000],q[s:s+3000],form,nphi=4)[0] for s in range(0,len(p),3000)],-1)
+    gx=np.exp(-P); lP=CS(lx,np.log(P[1:])); ev=lambda X:np.exp(np.where(X<x[1],np.log(P[1])+2*np.log(X/x[1]),np.where(X>x[-1],np.log(P[-1])+np.log(X/x[-1]),lP(np.log(np.clip(X,x[1],x[-1]))))))
+    xx=np.r_[0,np.geomspace(1e-5,40,400)]; wx=np.r_[np.diff(xx),0]/2+np.r_[0,np.diff(xx)]/2; Px=np.r_[0,ev(xx[1:])]; th=np.zeros(len(p))
+    for s in range(0,len(p),4000): i=slice(s,s+4000); L=Px[None]+np.c_[np.zeros(len(p[i])),ev(xx[1:]*p[i][:,None]**(2/3))]+np.c_[np.zeros(len(p[i])),ev(xx[1:]*q[i][:,None]**(2/3))]; th[i]=np.exp(-np.minimum(L,700))@wx
+    f=lambda k:k**(-11/3)/(4*np.pi); S=4*np.pi*2*np.pi*p*q*th*(iso[0]*f(p)*f(q)+iso[1]*f(q)*f(1.)+iso[2]*f(p)*f(1.))*W*strength           # T(1) density; k^2*4pi with k=1; half (u,v) x 1/2 dp dq x 2 = 1
+    # flux through K: Pi = - int_0^K T dk; S(k|p,q) homogeneous of degree -3 in triad; triads split between below/above K: Pi = - int S ln(max(1,p,q)) over triads
+    Pi=-(S*np.log(np.maximum(p,1.))).sum(); I=S.sum(); return Pi**(-2/3),I/abs(S).sum(),it,len(p)
+for form in('W0','W1'):
+    for fac,ng,nt in((3.,3,120),(2.5,4,180)): r=run(fac,ng,nt,form); print('A14',form,'grid',fac,ng,'Ko %.4f'%r[0],'| transfer at one size over its parts %.1e'%r[1],'iterations',r[2],'triads',r[3],flush=True)
+r=run(3.,3,120,'W1',.5); print('literal reading of the card (noise variance ds, N_aa as printed): Ko %.4f'%r[0])

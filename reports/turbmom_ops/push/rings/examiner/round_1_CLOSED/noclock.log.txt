@@ -1,0 +1,13 @@
+2 c 64 does not settle, best mismatch 2.9e-05 E [5.62700e-02 1.81500e-02 1.35479e+00 5.62100e-02 7.50000e-04 1.72800e-02]
+23 c 18 does not settle, best mismatch 1.2e-04 E [0.03073 0.78349 0.09948 0.11079 0.03717 0.09337]
+83 c 42 settles with heavy damping E [0.30079 1.41139 0.0342  0.75418 0.02388 0.0332 ]
+76 c 47 does not settle, best mismatch 1.6e-05 E [5.300e-04 4.860e-03 1.572e-02 1.090e-03 1.270e-03 9.034e-01]
+129 c 14 does not settle, best mismatch 1.1e-05 E [1.4856  2.22268 0.01264 0.72239 0.90742 1.09765]
+225 c 106 settles with heavy damping E [0.07916 0.00189 0.23182 0.00166 0.36318 0.00141]
+229 c 61 settles with heavy damping E [2.2000e-04 1.5520e-02 2.4428e-01 4.4000e-04 2.3000e-04 2.2300e-03]
+339 c 90 settles with heavy damping E [1.06832e+00 6.30000e-04 6.40700e-02 5.00000e-04 1.38000e-03 1.03000e-03]
+349 c 210 does not settle, best mismatch 5.4e-05 E [0.2689  0.0558  0.36958 0.08268 1.32267 0.25214]
+359 c 85 settles with heavy damping E [5.00000e-04 5.00000e-04 3.00000e-05 2.12832e+00 2.33000e-03 6.00000e-04]
+389 c 160 does not settle, best mismatch 4.0e-05 E [0.02642 0.10734 1.90038 0.05431 0.00854 0.13372]
+403 c 136 does not settle, best mismatch 2.6e-05 E [0.0853  0.06175 0.10821 1.01907 0.1225  0.     ]
+states without clock looked at 12 solution found on 5

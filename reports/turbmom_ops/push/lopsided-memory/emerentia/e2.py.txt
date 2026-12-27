@@ -1,0 +1,75 @@
+# share of the memory's part of X1 that comes from early ages; endless range, nu=0, k=1. usage e2.py nq ntheta
+import numpy as np, sys
+nq,nt=int(sys.argv[1]),int(sys.argv[2])
+S=np.array([[.5,.4,-.3],[.4,-.8,.6],[-.3,.6,.3]]); k=np.array([0,0,1.]); Pk=np.diag([1.,1,0]); I3=np.eye(3)
+r=lambda p:p**(-11/3)
+# kernel of the loss per ln p : (alpha,beta) of R at p -> (V1,V2) at k ; h = 2 sum (k.R.k) pp/K^2
+lp=np.linspace(np.log(1e-5),np.log(1e4),nq*3); dl=lp[1]-lp[0]; y,wy=np.polynomial.legendre.leggauss(80); y=(y+1)/2*np.pi**.5; wy=wy/2*np.pi**.5; th=np.pi-y*y; wth=2*y*wy
+ph=np.arange(12)*2*np.pi/12; TH,PH=np.meshgrid(th,ph,indexing='ij'); nv=np.stack([np.sin(TH)*np.cos(PH),np.sin(TH)*np.sin(PH),np.cos(TH)]); w2=(wth[:,None]*np.sin(TH)*2*np.pi/12)
+Pkk=k[:,None,None]-nv*nv[2]; kSk=np.einsum('iab,ij,jab->ab',Pkk,S,Pkk); kPk=1-nv[2]**2; nSn=np.einsum('iab,ij,jab->ab',nv,S,nv)
+basis=np.stack([(Pk@S@Pk)[:2,:2].ravel(),(S[2,2]*np.eye(2)).ravel()],1); pin=np.linalg.pinv(basis)
+K0=np.zeros(len(lp));K1=np.zeros((len(lp),2,2))
+for i,l in enumerate(lp):
+    p=np.exp(l);f=2*r(p)*p**5/(1+p*p+2*p*np.cos(TH))*w2*dl
+    K0[i]=np.einsum('ab,ab,ab->',nv[0]**2,kPk,f)
+    for j,q in enumerate((kSk,nSn*kPk)): K1[i,:,j]=pin@np.einsum('iab,jab,ab,ab->ij',nv[:2],nv[:2],q,f).ravel()
+C0=K0.sum(); w0=C0**.5; s=np.linspace(0,14,1401)/w0; ds=s[1]; P23=np.exp(lp*2/3)
+cum=lambda f: np.concatenate([np.zeros((1,)+f.shape[1:]),np.cumsum((f[1:]+f[:-1])/2*ds,0)])
+# 1c's own round curve
+g=np.exp(-(w0*s)**2/2)
+at=lambda f,x: np.interp(x,s,f,right=f[-1])
+for it in range(200):
+    J=cum(g); h=sum(c*at(J,q*s)/q for c,q in zip(K0,P23)); gn=np.exp(-cum(h)); e=np.abs(gn-g).max(); g=.5*g+.5*gn
+    if e<1e-10: break
+own=g; bell=np.exp(-(w0*s)**2/2); expo=np.exp(-w0*s)
+def D_of(curve,x,src): # lopsided part of the memory of wave k=1, shapes (PSP, nSn P); src=(2A,B)
+    if curve!='own':
+        U=np.einsum('iab,i,b->a',K1,np.exp(-x*lp),np.array(src)); return (-(s**2/2)[:,None]*U*bell[:,None]) if curve=='bell' else (-(s/w0/2)[:,None]*U*expo[:,None])
+    V=np.zeros((len(s),2))
+    for it in range(300):
+        H=cum(V); Q=cum(own[:,None]*(np.array(src)-H))   # int_0 g (source - own answer of the stirrer's memory)
+        Vn=np.zeros_like(V)
+        for i,q in enumerate(P23):
+            z=np.stack([at(Q[:,0],q*s),at(Q[:,1],q*s)],1)/q*np.exp(-x*lp[i]); Vn+=z@K1[i].T
+        e=np.abs(Vn-V).max(); V=.5*V+.5*Vn
+        if e<1e-9*np.abs(V).max(): break
+    return -own[:,None]*cum(V)
+# trios: q the smaller partner, k+p+q=0
+lq=np.linspace(np.log(1e-5),np.log(1e3),nq); xg,wg=np.polynomial.legendre.leggauss(nt); T_=[]
+def beta(k,P): return np.einsum('a,dc->dac',k,P)+np.einsum('c,da->dac',k,P)
+for l in lq:
+    q=np.exp(l); lo=max(-1.,-1/(2*q)); c=lo+(1-lo)*(xg+1)/2; wc=(1-lo)/2*wg
+    for ci,wi in zip(c,wc):
+        acc=np.zeros((3,2,2))
+        for f in ph:
+            st=(1-ci*ci)**.5; qv=q*np.array([st*np.cos(f),st*np.sin(f),ci]); pv=-k-qv; p=np.linalg.norm(pv); Pp=I3-np.outer(pv,pv)/p**2; Pq=I3-np.outer(qv,qv)/q**2
+            Rk,Rp,Rq=Pk,r(p)*Pp,r(q)*Pq; bk,bp,bq=beta(k,Pk),beta(pv,Pp),beta(qv,Pq)
+            sg=2*(np.einsum('ade,bd,ce->abc',bk,Rp,Rq,optimize=True)+np.einsum('bde,cd,ae->abc',bp,Rq,Rk,optimize=True)+np.einsum('cde,ad,be->abc',bq,Rk,Rp,optimize=True))/4
+            for leg,(v,PP) in enumerate(((k,Pk),(pv,Pp),(qv,Pq))):
+                vh=v/np.linalg.norm(v)
+                for j,m in enumerate((PP@S@PP,(vh@S@vh)*PP)):
+                    X=np.einsum(('xabc->xabc'),sg[None])[0]
+                    X=np.einsum('ax,xbc->abc',m,X) if leg==0 else np.einsum('bx,axc->abc',m,X) if leg==1 else np.einsum('cx,abx->abc',m,X)
+                    Y=np.einsum('dbc,abc->ad',bk,X); Y=Y+Y.T; acc[leg,j]+=pin@Y[:2,:2].ravel()
+        T_.append((q,(1+q*q+2*q*ci)**.5,2*wi*q**3*(lq[1]-lq[0])*2*np.pi/12*acc))  # 2: ordered pairs
+qq=np.array([t[0] for t in T_]);pp=np.array([t[1] for t in T_]);W=np.array([t[2] for t in T_]) # (trio,leg,shape,out)
+y25=[float(v) for v in sys.argv[3].split(',')] if len(sys.argv)>3 else [.6,.9]
+ks=np.stack([np.ones_like(pp),pp,qq],1)
+for name,cv in(('bell',bell),('expo',expo),('own',own)):
+  if name=='own': print('1c own round curve: memory at w0*age 0.5,1,2:',np.interp([.5,1,2],w0*s,own).round(4),' bell',np.interp([.5,1,2],w0*s,bell).round(4))
+  for x in(0,1/3,2/3):
+    for lab,src in(('A',(2,0)),('B',(0,1))):
+      D=D_of(name,x,src); tot=np.zeros((2,len(qq)));ear=np.zeros_like(tot);rd=np.zeros((len(y25),2,len(qq)))
+      for i in range(len(qq)):
+        smax=min(14/w0,14/w0/max(ks[i])**(2/3)*3) ; t=np.linspace(0,smax,500); dt=t[1]; gs=[at(cv,kk**(2/3)*t) for kk in ks[i]]
+        gg=gs[0]*gs[1]*gs[2]; cg=np.r_[0,np.cumsum((gg[1:]+gg[:-1])/2*dt)]; t10=np.interp(.1*cg[-1],cg,t)
+        for leg in range(3):
+            kk=ks[i,leg]; o=[gs[m] for m in range(3) if m!=leg]; Dl=np.stack([at(D[:,j],kk**(2/3)*t) for j in(0,1)],1)*kk**(-x)*(o[0]*o[1])[:,None]
+            c=np.r_[np.zeros((1,2)),np.cumsum((Dl[1:]+Dl[:-1])/2*dt,0)]; f=lambda T: np.array([np.interp(T,t,c[:,j]) for j in(0,1)])
+            tot[:,i]+=c[-1]@W[i,leg]; ear[:,i]+=f(t10)@W[i,leg]
+            for m,yy in enumerate(y25): rd[m,:,i]+=f(yy/w0/kk**(2/3))@W[i,leg]
+      cum_=np.abs(tot).sum(0); 
+      sh=ear.sum(1)/tot.sum(1); q_by=[np.abs(tot[:,(qq>a)&(qq<=b)].sum(1)/tot.sum(1)).round(2).tolist() for a,b in((0,1e-3),(1e-3,.1),(.1,10),(10,1e9))]
+      # partner window: middle 80% of the memory's part by partner size (cumulative of the norm of the shell sums)
+      us=np.unique(qq); shell=np.array([np.linalg.norm(tot[:,qq==u].sum(1)) for u in us]); cs=np.cumsum(shell)/shell.sum(); win=np.isin(qq,us[(cs>.1)&(cs<.9)])
+      print('%-5s x=%.2f %s mem part of X1 %s | share below window %s ; norm %.5f; in partner window %.5f | second reading'%(name,x,lab,tot.sum(1).round(4),sh.round(5),np.linalg.norm(ear.sum(1))/np.linalg.norm(tot.sum(1)),np.linalg.norm(ear[:,win].sum(1))/np.linalg.norm(tot[:,win].sum(1))),[(yy,round(float(np.linalg.norm(rd[m].sum(1))/np.linalg.norm(tot.sum(1))),3)) for m,yy in enumerate(y25)],flush=True)

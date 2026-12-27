@@ -1,0 +1,12 @@
+"""second code for the drift of the settled answer: the archive's own programs on a longer stirred range (settings changed in a copy, no formula)"""
+import sys; sys.path[:0]=['archive_copy','/home/user/transition-research/validation','/home/user/transition-research/src']
+import numpy as np, turbmom_v2_memory_bench as mb, shear as sm
+from scipy.interpolate import CubicSpline as CS
+np.set_printoptions(precision=3,suppress=True,linewidth=200); kf=float(sys.argv[1]); mb.GRIDS['long']=(int(sys.argv[2]),7,7)
+rule=mb.Kaneda(); b=mb.Bench(rule,'long',low=kf/4); b.nt=140; b.stir(kf); b.steady(); print('ok',b.ok,b.numbers()['R'],flush=True)
+rule.memory(b,b.E); sh=mb.Shear(b); X1,_=sm.insert_terms(sh); f,M,r=sh.respond(b.E,sm.NoAge(rule)); n=len(b.k); x=np.geomspace(3*kf,.1,16)
+sl=CS(np.log(b.k),np.log(r))(np.log(x),1)
+for nm,kind in (('K0',None),('K1','Kaneda'),('K05','printed')):
+    dc,dM=sm.assemble(b,b.E,rule,kind,sh,X1,np.eye(2*n)) if kind else (0,0)
+    y=np.linalg.solve(M+dM,-(f+dc)); w=4*np.pi*b.k**2*b.k**(7/3)/15*r; A,B=y[:n],y[n:]; g=lambda v:CS(np.log(b.k),v)(np.log(x)); c1,c2=g(-w*(7*A-B)),g(-w*(B-A))
+    print(nm,'\n  k/kf',x/kf,'\n  C1 ',c1,'\n  C2 ',c2,'\n  own',c2/c1,'\n rho',(-1-sl)/(7+sl),flush=True)

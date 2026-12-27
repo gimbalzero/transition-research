@@ -1,0 +1,6 @@
+(a) even net: my form against the bench's, relative 5.8e-15
+(b) waves 14 points 28: fading 0.4 s an age; lowest eigenvalue over highest 3.1e-04
+(b) waves 14 points 36: fading 0.5 s an age; lowest eigenvalue over highest 3.1e-04
+(b) waves 27 points 54: fading 2.7 s an age; lowest eigenvalue over highest 7.7e-05
+(14, 28) against (27, 54), %: rows made-up motions, columns small to large waves [[0.04, 0.03, 0.05], [0.03, 0.03, 0.06], [0.02, 0.03, 0.06], [0.01, 0.01, 0.04]] | at the last wave, 50: 0.3%
+(14, 36) against (27, 54), %: rows made-up motions, columns small to large waves [[0.02, 0.03, 0.03], [0.01, 0.02, 0.04], [0.01, 0.04, 0.05], [0.01, 0.01, 0.03]] | at the last wave, 50: 0.2%

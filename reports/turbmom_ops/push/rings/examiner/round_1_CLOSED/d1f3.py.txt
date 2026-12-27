@@ -1,0 +1,6 @@
+import time; from rest import *
+A,n,F,kap,build=cnet(2301); o=X['complex']['2301']; trs,B=build(A); c=o['c']
+N0=Net(B[:16],trs[:16],np.r_[n,n],np.r_[F,F]); t=time.time(); x0=steady(N0,c,'F3'); print('no U: %.1fs'%(time.time()-t)); E0=x0[0]; T0=N0.T(E0,c,'F3').copy()
+for rate in (1,10,30):
+    FU=(rate*n.mean()/(c*np.sqrt((kap**2).mean())))**2; N=Net(B,trs,np.r_[n,n,.01*n.mean()],np.r_[F,F,FU]); E=np.r_[E0,FU]
+    k=so.F13(N.p,D(E),C.c_double(c),C.c_double(1.),0,D(N.r),D(N.lam),D(N.z)); T=np.sqrt(N.P(E))*N.r; print(rate,'iterations',k,'at the energies without U: T moves by %.2e, U-trios T %.1e, lam largest %.2e'%(abs(T[:16]/T0-1)[abs(T0)>1e-3*abs(T0).max()].max(),abs(T[16:]).max(),N.lam.max()))

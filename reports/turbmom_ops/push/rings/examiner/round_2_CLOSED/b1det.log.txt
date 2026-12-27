@@ -1,0 +1,3 @@
+start inside all bounds 792 runs; later broken (x²y², T², Q) [124 229 204] any 258 lowest margins [ -3.67  -5.98 -15.05] median of the broken [-0.593, -0.763, -0.889]
+same, all fed, no emptied swirl 306 runs; later broken (x²y², T², Q) [14 35 35] any 44 lowest margins [-1.52 -1.53 -9.65] median of the broken [-0.4, -0.413, -0.898]
+extra, T = 0 at the start: 557 runs; broken [31 59 75] any 92 lowest [-0.834 -1.509 -9.764]

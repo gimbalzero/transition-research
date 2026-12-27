@@ -1,0 +1,28 @@
+import numpy as np
+def gl(a,b,n): x,w=np.polynomial.legendre.leggauss(n); return (b-a)/2*x+(a+b)/2,(b-a)/2*w
+def C(x,A,B,S,n,mode):  # k=z, |k|=1. returns 2x2 loss
+    k=np.array([0,0,1.]); out=np.zeros((3,3)); L=60
+    segs=[(-L,-8),(-8,-2),(-2,-.3),(-.3,0),(0,.3),(.3,2),(2,8),(8,L)]
+    ph=np.arange(24)*2*np.pi/24
+    for a,b in segs:
+        s,ws=gl(a,b,n)
+        # angle: t from pi (p=-k) as t=pi-y^2.. to resolve the corner
+        y,wy=gl(0,np.pi**.5,2*n); th=np.pi-y**2; wt=2*y*wy
+        SS,TH,PH=np.meshgrid(s,th,ph,indexing='ij'); W=ws[:,None,None]*wt[None,:,None]*(2*np.pi/24)*np.ones_like(SS)
+        p=np.exp(SS); n_=np.stack([np.sin(TH)*np.cos(PH),np.sin(TH)*np.sin(PH),np.cos(TH)]); st=np.sin(TH)
+        nz=n_[2]; nSn=np.einsum('i...,ij,j...->...',n_,S,n_); Pk=k[:,None,None,None]-n_*nz
+        kSk=np.einsum('i...,ij,j...->...',Pk,S,Pk); kPk=1-nz**2
+        if mode==0: kRk=kPk
+        else: kRk=p**(-x)*(2*A*kSk+B*nSn*kPk)
+        r=p**(-11/3); K2=1+p*p+2*p*nz
+        base=2*r*kRk/K2*p**2*p**3*st*W
+        out[:2,:2]+=np.einsum('iabc,jabc,abc->ij',n_[:2],n_[:2],base)
+    return out
+rng=np.random.default_rng(1); S=rng.normal(size=(3,3)); S=S+S.T; S-=np.eye(3)*np.trace(S)/3; P=np.diag([1.,1,0]); PSP=P@S@P; nn=S[2,2]
+for n in(24,40):
+  c0=C(0,0,0,S,n,0)[0,0]
+  for x in(0,1/3,2/3):
+    r=[]
+    for A,B in((1,0),(0,1)):
+      c=C(x,A,B,S,n,1)/c0; M=np.stack([PSP.ravel(),(nn*P).ravel()],1); sol,res,_,_=np.linalg.lstsq(M,c.ravel(),rcond=None); r+=[*sol,np.abs(M@sol-c.ravel()).max()]
+    print(n,'x=%.2f'%x,'A: U1 %.4f U2 %.4f  B: U1 %.4f U2 %.4f  fit resid %.0e'%(r[0],r[1],r[3],r[4],max(r[2],r[5])))

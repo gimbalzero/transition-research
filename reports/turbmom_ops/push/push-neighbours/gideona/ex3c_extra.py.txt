@@ -1,0 +1,6 @@
+"""After ex3: information only, no line. Stronger upward bias of seed size, and how far 'h*' = h/S is one number."""
+s=open('ex3_form1.py').read(); exec(s[:s.index("b0=[")])
+for kw in (dict(),dict(bias=.7),dict(bias=1.2),dict(bias=1.2,R=7.5),dict(bias=1.2,q=3.)):
+    p=setup(**kw); x,r,_=solve(p); show(str(kw),p,x,r); f,n,S0,U,_=parts(p,x); hs=(p['ov']@n)/S0; mid=abs(p['Y']-.35)<.05
+    print("      h/S at heights .3 to .4, by size:",*(f"{a:.2f}:{hs[mid&(p['L']==a)].mean():.2f}" for a in p['sizes'] if (mid&(p['L']==a)).any()))
+print(f"time {time.time()-T0:.0f} s")

@@ -1,0 +1,8 @@
+"""diagnostic, unmarked: settled answer of size k when all swirls larger than X times k are kept round (they don't answer)"""
+from prog2 import *
+z=endless(66,115,1e5); z.assemble(z.lr); z.fading(z.r); n=z.n; j=n//2
+for kd in ('1c','K1','K05'):
+    A,f=z.solve(kd,0.,want=True); o=[]
+    for X in (3,10,30,100,300,1000,1e4):
+        keep=np.tile(z.k>=z.k[j]/X,2); y=np.zeros(2*n); y[keep]=np.linalg.solve(A[np.ix_(keep,keep)],f[keep]); c=z.numbers(y); o.append((X,c[0][j],c[1][j],c[1][j]/c[0][j]))
+    print(kd,'X, C1, C2, ratio\n',np.array(o).round(4),flush=True)

@@ -1,0 +1,28 @@
+# second way: the full nonlinear equations with a small finite kick, real fluid particles in the kicked and the unkicked flow. No linearisation, no Bloch form.
+import numpy as np, time, warnings; warnings.filterwarnings('ignore')
+from core import *
+N=16;nu=.1;h=1e-4; S=Net(N,(.3,.2,.1)); X,Y,Z=S.x; m=sf.fftfreq(N,1./N)
+def flow(E): b=np.sqrt(E); return np.stack([b[2]*np.sin(Z)+b[1]*np.cos(Y), b[0]*np.sin(X)+b[2]*np.cos(Z), b[1]*np.sin(Y)+b[0]*np.cos(X)])
+def at(uh,x): # exact trigonometric interpolation, x (3,M)
+    e=[np.exp(1j*np.outer(m,x[i])) for i in range(3)]
+    a=np.tensordot(uh/N**3,e[2],(3,0)) # c,kx,ky,M
+    a=np.einsum('cabM,bM->caM',a,e[1]); return np.einsum('caM,aM->cM',a,e[0]).real
+def go(u0,fh,T,dt,x):
+    uh=F(u0.astype(complex)); x=x.copy()
+    f=lambda uh,x:(dflow(S,uh,nu,fh)[0],at(uh,x))
+    out=[]; n=int(round(T[-1]/dt))
+    for i in range(1,n+1):
+        a=f(uh,x);b=f(uh+dt/2*a[0],x+dt/2*a[1]);c=f(uh+dt/2*b[0],x+dt/2*b[1]);d=f(uh+dt*c[0],x+dt*c[1])
+        uh=uh+dt/6*(a[0]+2*b[0]+2*c[0]+d[0]); x=x+dt/6*(a[1]+2*b[1]+2*c[1]+d[1])
+        if any(abs(i*dt-t)<1e-9 for t in T): out.append(at(uh,x))
+    return np.array(out)
+xl=np.arange(18)*2*np.pi/18; lab=np.stack(np.meshgrid(xl,xl,xl,indexing='ij')).reshape(3,-1)+.13
+T=[.6,1.2]
+for E,k in(((1,1,1),(2,0,0)),((1.3,.8,1),(1,1,1)),((.25,.25,.25),(2,1,0))):
+    k=np.array(k,float); u0=flow(np.array(E,float)); fh=nu*F(u0.astype(complex)); S2=Net(N,k); q2=(S2.Kp**2).sum(0); S2.ip=np.where(q2<1e-20,0,1/np.where(q2<1e-20,1,q2)); G=run(S2,u0,nu,T,.05,steady=True)
+    e=S2.e[0]; res=0
+    for ph,c in((0,1),(np.pi/2,1j)):   # cos and sin kick
+        ck=np.cos(np.einsum('i,ixyz->xyz',k,S.x)-ph)*e[:,None,None,None]*h
+        d=(go(u0+ck,fh,T,.05,lab)-go(u0-ck,fh,T,.05,lab))/(2*h); res=res+c*d
+    g=(res*np.exp(-1j*(k@lab))).mean(-1); g=g@S2.P
+    print('E',E,'k',k,'particles',[x.round(5).tolist() for x in g],'\n   linear Bloch',[(M@e).round(5).tolist() for M in G],'difference',np.abs(g-np.array([M@e for M in G])).max(),flush=True)

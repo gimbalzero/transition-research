@@ -1,0 +1,6 @@
+net 0.24 1.2 0.03 20 3 0.14 0.2 0.35 8 20 1 1 0.3 30 1 1: heights 45, partner sizes 66, ratios 98, ages 19, clock 28   [1 s]
+round 0, cap off: I 1.963497 energy 57.47966 | off E1: 1.66e+01 of production, 3.63e+00 of a wave's gain, sum +1.3e+00 | lowest/largest R +1.5e-12, left at last age 4.1e-08, taken by cap 0.000, uncertified 0, h off 9.5e-04   [258 s]
+   gain and loss together: right side down to 2.6e-01 in 12 exchanges, 471 s   [471 s]
+round 1, cap off: I 3.597298 energy 69.29542 | off E1: 3.55e+00 of production, 5.25e-01 of a wave's gain, sum +1.5e+00 | lowest/largest R -3.8e-01, left at last age 1.5e-12, taken by cap 0.000, uncertified 0, h off 6.8e-04   [753 s]
+   gain and loss together: right side down to 6.9e-01 in 12 exchanges, 516 s   [987 s]
+round 2, cap off: I 3.671322 energy 68.99620 | off E1: 1.87e+00 of production, 3.75e-02 of a wave's gain, sum +8.7e-01 | lowest/largest R -3.8e-01, left at last age 2.9e-12, taken by cap 0.000, uncertified 0, h off 6.5e-04   [1231 s]

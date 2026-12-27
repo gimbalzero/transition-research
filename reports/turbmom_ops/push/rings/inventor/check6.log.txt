@@ -1,0 +1,18 @@
+1051 eps 0.1 c 1.0 ok True True clock/(c sqrt Emean) 0.94 to 7.58 dln h/dln g 0.0436 dln(spread)/dln g -0.002 spread F3 4.4370 F4 4.4331
+1051 eps 0.1 c 10.0 ok True True clock/(c sqrt Emean) 0.74 to 36.37 dln h/dln g 0.3425 dln(spread)/dln g -0.056 spread F3 3.6957 F4 3.3942
+1051 eps 0.1 c 100.0 ok True True clock/(c sqrt Emean) 0.92 to 4.60 dln h/dln g 0.1648 dln(spread)/dln g -0.309 spread F3 0.7904 F4 0.6812
+1051 eps 0.001 c 1.0 ok True True clock/(c sqrt Emean) 0.58 to 314.38 dln h/dln g 0.0534 dln(spread)/dln g -0.001 spread F3 4.5476 F4 4.5428
+1051 eps 0.001 c 10.0 ok True True clock/(c sqrt Emean) 0.75 to 119.72 dln h/dln g 0.4782 dln(spread)/dln g -0.061 spread F3 3.9249 F4 3.3615
+1051 eps 0.001 c 100.0 ok True True clock/(c sqrt Emean) 0.86 to 4.46 dln h/dln g 0.1487 dln(spread)/dln g -0.299 spread F3 0.7155 F4 0.6141
+1051 eps 1e-05 c 1.0 ok True True clock/(c sqrt Emean) 0.55 to 194.47 dln h/dln g 0.0528 dln(spread)/dln g -0.001 spread F3 4.5516 F4 4.5466
+1051 eps 1e-05 c 10.0 ok True False clock/(c sqrt Emean) 0.75 to 121.60 dln h/dln g 0.4806 dln(spread)/dln g -0.061 spread F3 3.9280 F4 4.3489
+1051 eps 1e-05 c 100.0 ok False False clock/(c sqrt Emean) 0.76 to 44.36 dln h/dln g 0.2522 dln(spread)/dln g -0.029 spread F3 3.2874 F4 4.3042
+1052 eps 0.1 c 1.0 ok True True clock/(c sqrt Emean) 1.92 to 6.52 dln h/dln g 0.1176 dln(spread)/dln g -0.032 spread F3 3.1691 F4 3.0350
+1052 eps 0.1 c 10.0 ok True True clock/(c sqrt Emean) 0.67 to 5.76 dln h/dln g 0.0963 dln(spread)/dln g -0.094 spread F3 1.2519 F4 1.2199
+1052 eps 0.1 c 100.0 ok True True clock/(c sqrt Emean) 1.34 to 66.54 dln h/dln g 0.0671 dln(spread)/dln g -0.117 spread F3 0.8188 F4 0.7865
+1052 eps 0.001 c 1.0 ok True True clock/(c sqrt Emean) 0.75 to 33.29 dln h/dln g 0.2079 dln(spread)/dln g -0.059 spread F3 2.9880 F4 2.8327
+1052 eps 0.001 c 10.0 ok True True clock/(c sqrt Emean) 0.50 to 45.78 dln h/dln g 0.0885 dln(spread)/dln g -0.098 spread F3 1.1406 F4 1.0934
+1052 eps 0.001 c 100.0 ok True True clock/(c sqrt Emean) 1.34 to 6517.46 dln h/dln g 0.0713 dln(spread)/dln g -0.149 spread F3 0.6992 F4 0.6600
+1052 eps 1e-05 c 1.0 ok True False clock/(c sqrt Emean) 0.57 to 12.79 dln h/dln g 0.2120 dln(spread)/dln g -0.058 spread F3 3.0108 F4 4.0000
+1052 eps 1e-05 c 10.0 ok True False clock/(c sqrt Emean) 0.50 to 49.34 dln h/dln g 0.0881 dln(spread)/dln g -0.098 spread F3 1.1391 F4 3.8844
+stopped by hand after the lines above

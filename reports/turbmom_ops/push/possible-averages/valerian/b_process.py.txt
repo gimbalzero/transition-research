@@ -1,0 +1,64 @@
+"""Process W on a made-up net: one trio, each leg a real vector of 3 components (stand-in for heights), non-normal L,
+conserving couplings, white random numbers per triple of copies, three labels s with operator memories M_x(s).
+Checks: energy of couplings zero per draw; pair equation = average of copies, from a SINGULAR start; never negative.
+The unprotected settled rule N2 (exact linear memory) from the same start goes negative at once (theorem A)."""
+import numpy as np
+rng=np.random.default_rng(7); n=3
+t=rng.normal(size=(3,n,n,n)); t-=t.mean(0)                          # t[x][i,j,l]: push on leg x; sum over x = 0
+L=[-.3*np.eye(n)+.9*np.triu(rng.normal(size=(n,n)),1) for _ in range(3)]
+Q=[.3*np.outer(v,v) for v in rng.normal(size=(3,n))]                # stirring, rank one
+S=3; Ms=[[(.75**s)*(np.eye(n)+.5*s*rng.normal(size=(n,n))) for _ in range(3)] for s in range(S)]
+C=[.5*np.einsum('xijl,ia,jb,lc->xabc',t,*Ms[s]) for s in range(S)]  # M^H B(M.,M.)
+print("sum over legs of the dressed couplings:",max(abs(c.sum(0)).max() for c in C))
+def N(R):
+    out=[np.zeros((n,n)) for _ in range(3)]
+    for c in C:
+        a,b,g=c; Ra,Rb,Rc=R
+        out[0]+=np.einsum('ijl,mno,jn,lo->im',a,a,Rb,Rc); out[1]+=np.einsum('ijl,mno,im,lo->jn',b,b,Ra,Rc); out[2]+=np.einsum('ijl,mno,im,jn->lo',g,g,Ra,Rb)
+        A=[.5*(np.einsum('ijl,mjo,lo->im',a,b,Rc)+np.einsum('ijl,mnl,jn->im',a,g,Rb)),
+           .5*(np.einsum('ijl,ino,lo->jn',b,a,Rc)+np.einsum('ijl,mnl,im->jn',b,g,Ra)),
+           .5*(np.einsum('ijl,ino,jn->lo',g,a,Rb)+np.einsum('ijl,mjo,im->lo',g,b,Ra))]
+        for x in range(3): out[x]+=A[x]@R[x]+R[x]@A[x].T
+    return out
+def F(R,NN): 
+    q=NN(R); return [L[x]@R[x]+R[x]@L[x].T+Q[x]+q[x] for x in range(3)]
+def solve(R,NN,T,dt):
+    low=0.; 
+    for _ in range(round(T/dt)):
+        k1=F(R,NN);k2=F([r+dt/2*k for r,k in zip(R,k1)],NN);k3=F([r+dt/2*k for r,k in zip(R,k2)],NN);k4=F([r+dt*k for r,k in zip(R,k3)],NN)
+        R=[r+dt/6*(a+2*b+2*c+d) for r,a,b,c,d in zip(R,k1,k2,k3,k4)]; low=min(low,min(np.linalg.eigvalsh(r)[0]/np.trace(r) for r in R if np.trace(r)>0))
+    return R,low
+v=[np.zeros(n),np.array([1.,.5,0]),np.array([.3,1.,-.7])]; R0=[np.outer(x,x) for x in v]
+R=[rng.normal(size=(n,2)) for _ in range(3)]; R=[r@r.T for r in R]
+print("energy of N, random singular state: %.1e"%sum(np.trace(q) for q in N(R)))
+T=1.
+for dt in(.01,.005): RT,low=solve(R0,N,T,dt); print("pair equation dt",dt,"traces",[round(np.trace(r),4) for r in RT],"R_b12 %.4f R_c13 %.4f lowest %.1e"%(RT[1][0,1],RT[2][0,2],low))
+def copies(M,draws,dt):
+    g=[np.linalg.cholesky(q+1e-14*np.eye(n)) for q in Q]; acc=[np.zeros((n,n)) for _ in range(3)]; ex=[];one=[]
+    for d in range(draws):
+        u=[np.outer(rng.choice([-1,1],M),x)*1. for x in v]          # law with these pair averages
+        for _ in range(round(T/dt)):
+            Js=[rng.normal(size=(M,M,M))*np.sqrt(dt)/M for _ in C]; st=[rng.normal(size=(M,n))@g[x].T*np.sqrt(dt) for x in range(3)]
+            def inc(w):
+                o=[w[x]@L[x].T*dt for x in range(3)]
+                for c,J in zip(C,Js):
+                    Jc=np.einsum('abc,cl->abl',J,w[2],optimize=True)
+                    X=np.einsum('abl,bj->ajl',Jc,w[1],optimize=True); o[0]=o[0]+np.einsum('ajl,ijl->ai',X,c[0])
+                    Y=np.einsum('abl,ai->bil',Jc,w[0],optimize=True); o[1]=o[1]+np.einsum('bil,ijl->bj',Y,c[1])
+                    Z=np.einsum('abc,ai->ibc',J,w[0],optimize=True); Z=np.einsum('ibc,bj->cij',Z,w[1],optimize=True); o[2]=o[2]+np.einsum('cij,ijl->cl',Z,c[2])
+                return o
+            a=inc(u); p=[x+y+z for x,y,z in zip(u,a,st)]; b=inc(p); u=[x+.5*(y+z)+s for x,y,z,s in zip(u,a,b,st)]
+        r=[x.T@x/M for x in u]; one.append([np.trace(q) for q in r]); acc=[A+q/draws for A,q in zip(acc,r)]
+    return acc,np.std(one,0)/np.sqrt(draws),np.std(one,0)
+for M,dr,dt in((8,300,.02),(24,60,.02),(24,60,.01)):
+    a,se,sd=copies(M,dr,dt); print("copies M=%d dt=%g"%(M,dt),"traces",[round(np.trace(r),3) for r in a],"+-",se.round(3),"R_b12 %.3f R_c13 %.3f"%(a[1][0,1],a[2][0,2]),"spread of one draw",sd.round(3))
+# the exact settled rule: T = int e^{Ls}x3 sigma(R); N2 = coupling with T. Same start, same coupling strength.
+I=np.eye(n); K=np.linalg.inv(-(np.kron(np.kron(L[0],I),I)+np.kron(np.kron(I,L[1]),I)+np.kron(np.kron(I,I),L[2])))
+t0=.5*t
+def N2(R):
+    s=np.einsum('mno,jn,lo->mjl',t0[0],R[1],R[2])+np.einsum('mno,im,lo->inl',t0[1],R[0],R[2])+np.einsum('mno,im,jn->ijo',t0[2],R[0],R[1])
+    X=(K@s.ravel()).reshape(n,n,n); o=[np.einsum('ijl,mjl->im',t0[0],X),np.einsum('ijl,inl->jn',t0[1],X),np.einsum('ijl,ijo->lo',t0[2],X)]
+    return [q+q.T for q in o]
+q=N2(R); print("settled rule: energy of N2 %.1e; at the start, eigenvalues of N2_aa"%sum(np.trace(x) for x in q),np.linalg.eigvalsh(N2(R0)[0]).round(4))
+Q[0]=0*Q[0]
+print("without stirring of leg a: lowest eigenvalue/trace, settled rule to t=0.05: %.3f ; process W: %.1e"%(solve(R0,N2,.05,.001)[1],solve(R0,N,.05,.001)[1]))

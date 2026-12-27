@@ -1,0 +1,9 @@
+growth per energy at E=0: 5.384; linear in E: miss 1.2e-14; single root Ed=0.05704
+slope formula 2*int(rho-mean)^2/nu * dy-norm: 94.39875408177352 94.39808142950724
+energy made by N (relative) 4.62093863573543e-15 ; lowest eigenvalue after a step -3.593242161736281e-16
+steady miss at the true state 4.035690775921822e-17
+start 0 E/Ed 0.9999999995347483 shape miss 2.7755575615628914e-17 steps 5850
+start 1 E/Ed 0.999999997687759 shape miss 1.3877787807814457e-17 steps 6050
+start 2 E/Ed 0.999999999990118 shape miss 2.7755575615628914e-17 steps 5750
+start 3 E/Ed 0.9999999987057677 shape miss 3.469446951953614e-17 steps 5850
+pairs same: 0.0  N(u)+N(-u): 0.0 of 38.03432212234458

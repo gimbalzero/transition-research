@@ -1,0 +1,14 @@
+# strong pushing, one swirl fed: six-swirl nets 2001 to 2008, c = 10 scales, F = 1 on the longest wave, 0.001 on the rest. States only.
+from lib import *
+for seed in range(2001,2009):
+    fn='out/hard_%d.json'%seed
+    if os.path.exists(fn): continue
+    A,n,F0=net(seed); b=abs(Bt(A,F0)); nt=np.array([n[list(T)].sum() for T in TR]); t0=int((b*abs(A).max(1)/nt).argmax()); c=10/np.sqrt(abs(A).max()*b.max()/n.mean()**2)
+    F=np.full(6,1e-3); F[n.argmin()]=1.; o=dict(seed=seed,c=float(c),F=F.tolist(),busiest=t0,runs=[])
+    for dt in (.01,.02):
+        z=dict(dt=dt,E=[],sE=[],T=[],sT=[])
+        for x in (A,flip(A,t0)):
+            E,T,Q=mc(TR,x,n,F,c,dt,1e7,200,seed); z['E'].append(E.mean(0).tolist()); z['sE'].append((E.std(0)/200**.5).tolist()); z['T'].append(T.mean(0).tolist()); z['sT'].append((T.std(0)/200**.5).tolist())
+        o['runs'].append(z)
+    json.dump(o,open(fn,'w')); a,b_=o['runs']; E=np.array(a['E'])
+    fl=(n*(1-F/E)).sum(1)/n.sum(); print(seed,'rel error E %.0e'%(np.array(a['sE'])/E).max(),'two steps apart %.1f sigma'%(abs(E-b_['E'])/np.hypot(a['sE'],b_['sE'])).max(),'floor rule kept' if fl.min()>=0 else 'FLOOR BROKEN',flush=True)

@@ -1,0 +1,7 @@
+Thorvald's loop, 24 and 100: 188 us a transform, 62 us a product; 81 transforms and 54 products 18.6 ms per pair and age
+waves 24 points 100 float64: 7.853 ms per pair and age (chunk 8; [8.406, 7.853, 8.727, 8.557]), products in numpy 13.946; transforms 9.6e+07 operations, all at 12e9/s; faster than the old way 2 times
+waves 24 points 100 float32: 3.712 ms per pair and age (chunk 4; [3.712, 3.855, 4.111, 4.451]), products in numpy 4.882; transforms 9.6e+07 operations, all at 26e9/s; faster than the old way 5 times
+waves 14 points 36 float64: 0.711 ms per pair and age (chunk 4; [0.711, 0.729, 0.847, 1.053]), products in numpy 1.029; transforms 8.2e+06 operations, all at 11e9/s; faster than the old way 26 times
+waves 14 points 36 float32: 0.418 ms per pair and age (chunk 8; [0.513, 0.418, 0.43, 0.498]), products in numpy 0.502; transforms 8.2e+06 operations, all at 20e9/s; faster than the old way 44 times
+waves 14 points 28 float64: 0.481 ms per pair and age (chunk 8; [0.531, 0.481, 0.503, 0.567]), products in numpy 0.624; transforms 5.3e+06 operations, all at 11e9/s; faster than the old way 39 times
+waves 14 points 28 float32: 0.299 ms per pair and age (chunk 16; [0.394, 0.316, 0.299, 0.3]), products in numpy 0.349; transforms 5.3e+06 operations, all at 18e9/s; faster than the old way 62 times

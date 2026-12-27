@@ -1,0 +1,4 @@
+sets 396 rule residual 1.7329358687335868e-15   XY from squares residual 8.603132275294376e-16
+sets with all three channels alive 390 ; smallest violation when whole trios are flipped 0.013614392119633998 median 0.35411825093162064
+T4 chain sign 1 commutator of stirrers, largest entry 1.0  u-row: [0. 0. 1. 0. 0.]
+T4 chain sign -1 commutator of stirrers, largest entry 1.0  u-row: [0. 0. 1. 0. 0.]

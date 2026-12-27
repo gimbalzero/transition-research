@@ -1,0 +1,21 @@
+# Claim 5: S_c by symbols, and is the steady state with motion stable? (eigenvalues of the full 9-variable net at it)
+import sympy as s, numpy as np
+n,P,S=s.symbols('n P S',positive=True)
+def lin(s1,s2): # order u,A1,A2,A3,B1,B2,B3,v
+    M=-n*s.eye(8)
+    def a(i,j,x):M[i,j]+=x
+    a(0,1,P);a(0,4,P);a(0,7,-S)
+    for o,sg in((1,s1),(4,s2)):
+        a(o,0,-P);a(o,o+1,P);a(o+1,o,-P);a(o+1,o+2,P);a(o+2,o+1,-P);a(o+2,7,sg*P);a(7,o+2,-sg*P)
+    return M
+for sg in((-1,-1),(1,1),(1,-1),(-1,1)):
+    d=s.factor(lin(*sg).det());r=s.solve(d,S);print(sg,"det",d," zero at S =",[s.factor(x) for x in r])
+Sc=n*(n**2+2*P**2)*(n**2+4*P**2)/(2*P**4)
+print("formula - root:",s.simplify(s.solve(lin(-1,-1).det(),S)[0]-Sc))
+for nn,pp in((1,1),(1,3),(1,.4),(1,10)):
+    for r in(1.05,2,10,100):
+        for nu in(.01,1.):
+            sc=float(Sc.subs({n:nn,P:pp}));f=r*nu*sc;A=np.array(lin(-1,-1).subs({n:nn,P:pp,S:sc})).astype(float)
+            w,V=np.linalg.eig(A);z=V[:,np.argmin(abs(w))].real;uv=z[0]*z[7];z=z*np.sqrt((nu*sc-f)/uv)
+            J=np.zeros((9,9));J[:8,:8]=A;J[0,8]=-z[7];J[8,0]=z[7];J[8,7]=z[0];J[8,8]=-nu
+            e=np.linalg.eigvals(J).real.max();print("n %g P %g f/(nu Sc) %g nu %g  uv<0 %s  largest growth rate %.4f"%(nn,pp,r,nu,uv<0,e))

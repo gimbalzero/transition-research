@@ -76,7 +76,12 @@ def walls(a, n):
     return (np.log(b.lq)[:, None] - np.log(b.lk)[None, :n]) / 2 * M
 
 
-c = walls(b.ap[:, 3] + 0.5 * b.ap[:, 4], 10)[:, [0, 4, 9]]
+def signed(m):
+    # a computed mode's sign is free and changes with the processor; fixed here: streamwise part times -i is positive next to the lower wall.  The other relative sign gives 2.3% below, not 6.4%
+    return m * np.sign(m[0, 0].imag)
+
+
+c = walls(signed(b.ap[:, 3]) + 0.5 * signed(b.ap[:, 4]), 10)[:, [0, 4, 9]]
 S = np.array([(np.abs(c[:n]) ** 2).sum(0) for n in (40, 80, 160, 320)])
 for i, j in enumerate((1, 5, 10)):
     print("(5) between walls, u-mode %2d, 40, 80, 160, 320 result modes: " % j + " ".join("%8.4f" % v for v in S[:, i]))

@@ -1,0 +1,21 @@
+import sys, os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+root=sys.argv[1]; sys.path[:0]=[root+"/src"]
+import numpy as np
+from numpy.polynomial import legendre as L
+from turbmom.v2_second_form1c import Channel
+ch=Channel(20,np.pi,np.pi/2,2,2,6,7,threads=1)
+U0=ch.phi.T@(ch.wy*16*(1-ch.y**8)); R=ch.stirred(U0,5.0)[0]; R=[r*60/ch.energy(R) for r in R]
+u=ch.uv(R); at=L.leggauss(24)[0]; ng=len(ch.y)
+to=L.legvander(at,ng-1)@np.linalg.inv(L.legvander(ch.y,ng-1))
+print("her heights",ng,"energy",ch.energy(R),"uv interpolated (her number)",np.abs(to@u).max())
+# the same averages at the 24 points evaluated directly, degree of the product checked on a larger quadrature
+for extra in (40,60):
+    ch2=Channel(20,np.pi,np.pi/2,2,2,6,7,threads=1)
+    break
+fit=lambda d: np.abs(u-L.legval(ch.y,L.legfit(ch.y,u,d))).max()
+print("max uv on her own heights",np.abs(u).max())
+import inspect
+print(inspect.getsource(Channel.__init__))
+ex = sum(np.einsum("m,mya,mab,myb->y", ch.w, np.einsum("zy,mya->mza",to,ch.e[s][:,0]), R[s], np.einsum("zy,myb->mzb",to,ch.e[s][:,1]).conj(), optimize=True).real for s in (0,1))
+print("EXACT uv of her R at the 24 points (functions interpolated, then multiplied):", np.abs(ex).max())

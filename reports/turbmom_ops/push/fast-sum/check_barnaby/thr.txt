@@ -1,0 +1,10 @@
+r=28 streak kx0=0.45  summed 1.19 1.92 0.37
+r=28 streak kx0=0.60  summed 0.10 0.16 0.14
+r=28 streak kx0=0.80  summed 0.05 0.10 0.14
+r=28 ring k=5 s=0.20  summed 3.12 3.30 2.08
+r=28 ring k=5 s=0.25  summed 0.33 1.49 1.13
+r=36 streak kx0=0.45  summed 0.48 0.68 0.22
+r=36 streak kx0=0.60  summed 0.03 0.09 0.19
+r=36 streak kx0=0.80  summed 0.01 0.09 0.21
+r=36 ring k=5 s=0.20  summed 2.33 1.31 1.16
+r=36 ring k=5 s=0.25  summed 0.12 0.32 0.49

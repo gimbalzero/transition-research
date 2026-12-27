@@ -1,0 +1,11 @@
+form2 flux share of trios with smallest wave < 1/30: 0.0053, < 1/300: 0.00015, ratio 35.2 (line: >=10)
+form3 r=2 Re   180: levels 3, 44 core hours
+form3 r=2 Re   700: levels 5, 110 core hours
+form3 r=2 Re  5000: levels 8, 264 core hours
+form3 r=4 Re   180: levels 2, 22 core hours
+form3 r=4 Re   700: levels 3, 44 core hours
+form3 r=4 Re  5000: levels 4, 73 core hours
+weak wave 1e+00: a -3.74e-02  |a w|/|N| 0.036  turning rate |N-aw|/|w| 1.0e+00
+weak wave 1e-02: a 9.34e+00  |a w|/|N| 0.084  turning rate |N-aw|/|w| 1.1e+02
+weak wave 1e-04: a 7.39e+02  |a w|/|N| 0.071  turning rate |N-aw|/|w| 1.0e+04
+old motion laminar for l+ > 0.707, horizontal wavelength below 8.9 wall units

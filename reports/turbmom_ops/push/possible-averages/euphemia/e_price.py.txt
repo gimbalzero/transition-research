@@ -1,0 +1,10 @@
+"""What giving up D1(b) costs on bed S: N of white closures whose memory holds only decay (number 1/(3d), viscosity only) against the exact weak N2, settled states, all legs stirred. Mean over S/d. Also uv-part (12) of N."""
+import numpy as np, scipy.linalg as sl
+from a_net import *
+print("S/d: median (min,max over 20 nets) of |N_noshear-N2|/|N2|; share of nets where the roll-streak part of N has the wrong sign (legs counted singly)")
+for Sd in(.03,.1,.3,1,3,10,20):
+    LL=L(Sd*d); K=K3([LL]*3); w=[];sg=[]
+    for s in range(1001,1021):
+        B=net(s); rr=np.random.default_rng(s); Q=[(lambda A:A@A.T)(rr.normal(size=(2,2))) for _ in range(3)]
+        R=[sl.solve_continuous_lyapunov(LL,-q) for q in Q]; a=N2(B,R,K); b=con(B,sig(B,R)/(3*d)); w.append(np.sqrt(sum(((p-q)**2).sum() for p,q in zip(a,b))/sum((p**2).sum() for p in a))); sg+=[p[0,1]*q[0,1]<0 for p,q in zip(a,b)]
+    print("%5g  %.3f (%.3f, %.3f)   %.2f"%(Sd,np.median(w),min(w),max(w),np.mean(sg)))

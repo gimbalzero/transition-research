@@ -1,0 +1,63 @@
+"""Second code for the form-2 box constant: midpoint rule in ln(a) (not Gauss), own level grid and time grid (tau mu^-1/3, common),
+explicit predictor-corrector for the memories, and the other flux formula:
+Pi = int T(1,a,d) * ( [max(a,d)<1](-ln max) - [min(a,d)>1] ln min ) da dd."""
+import numpy as np,sys
+def b(p,q):
+    x=(p*p+q*q-1)/(2*p*q); y=(1+q*q-p*p)/(2*q); z=(1+p*p-q*q)/(2*p); return p*(x*y+z**3)
+def shapes(lo,hi,n,nd):
+    e=np.log(lo)+(np.arange(n)+.5)*np.log(hi/lo)/n; V=[];W=[];C=[]
+    for a in np.exp(e):
+        l=abs(1-a); u=1+a; h=(u-l)/nd
+        for j in range(nd):
+            d=l+(j+.5)*h
+            if d>=lo: V.append(a);W.append(d);C.append(a*np.log(hi/lo)/n*h)   # ordered pairs (v,w), whole triangle
+    return np.array(V),np.array(W),np.array(C)
+MU=np.geomspace(1e-3,1,30); ny,Y=500,30.
+y=np.linspace(0,Y,ny+1)**1.0; h=Y/ny
+def run(beta,nq=(200,16)):
+    F=np.tile(np.exp(-y),(len(MU),1))
+    lm=np.log(MU)
+    def look(mu,tau):
+        t=np.interp(np.log(mu),lm,np.arange(len(MU))); j=np.minimum(t.astype(int),len(MU)-2); f=t-j
+        out=0
+        for J,wt in ((j,1-f),(j+1,f)):
+            z=np.minimum(tau/MU[J]**(1/3)/h,ny-1e-9); k=z.astype(int); g=z-k
+            out=out+wt*(F[J,k]*(1-g)+F[J,k+1]*g)*np.where(z>=ny-1e-6,0,1)
+        return out
+    V,W,C=shapes(1e-3,3e2,*nq)
+    m=np.minimum(1,np.minimum(V,W))
+    for it in range(40):
+        New=F.copy()
+        for i,mu in enumerate(MU):
+            s=m>=max(beta*mu,1e-3)*(1-1e-9)
+            if not s.any(): New[i]=1; continue
+            v,w=V[s],W[s]; c=C[s]*.5*v/w*b(v,w)*w**(-5/3); mm=m[s]
+            tau=y*mu**(1/3); K=np.zeros(ny+1)
+            for q in range(0,len(v),250):
+                S=slice(q,q+250)
+                K+=c[S]@(look((mm[S]/v[S])[:,None]+0*tau,v[S][:,None]**(2/3)*tau)*look((mm[S]/w[S])[:,None]+0*tau,w[S][:,None]**(2/3)*tau))
+            K*=mu**(2/3)                                   # dF/dy = -mu^(2/3) int K F dy
+            G=np.zeros(ny+1);G[0]=1;d0=0
+            for n in range(1,ny+1):
+                Gp=G[n-1]+h*d0
+                conv=h*(np.dot(K[1:n][::-1],G[1:n])+.5*K[n]*G[0]+.5*K[0]*Gp)
+                G[n]=G[n-1]+.5*h*(d0-conv); d0=-(conv+.5*h*K[0]*(G[n]-Gp))
+            New[i]=G
+        err=np.abs(New-F).max(); F=.6*New+.4*F
+        if err<1e-3: break
+    # theta and flux
+    s=((np.maximum(V,W)<1)|(np.minimum(V,W)>1)); v,w,c,mm=V[s],W[s],C[s],m[s]
+    th=np.zeros(len(v)); Z=np.linspace(0,1,801)
+    for q in range(0,len(v),250):
+        S=slice(q,q+250)
+        rate=np.maximum(mm[S]**(-1/3),np.maximum(v[S],w[S])**(2/3))
+        T=(Z**2*40)[None,:]/rate[:,None]
+        th[S]=np.trapezoid(look(mm[S][:,None]+0*T,T)*look((mm[S]/v[S])[:,None]+0*T,T*v[S][:,None]**(2/3))*look((mm[S]/w[S])[:,None]+0*T,T*w[S][:,None]**(2/3)),T,axis=1)
+    f=lambda p,q: b(p,q)/(p*q)*q**(-5/3)*(p**(-5/3)-p*p)
+    T=th*.5*(f(v,w)+f(w,v))
+    geo=np.where(np.maximum(v,w)<1,-np.log(np.maximum(v,w)),-np.log(np.minimum(v,w)))
+    Pi=np.sum(c*T*geo)
+    return Pi**(-2/3),err,it+1
+for beta in (1.0,2/3):
+    for nq in ((160,12),(240,20)):
+        print("second code, form2 beta %.3f quad %s: Ko %.3f (change left %.0e, %d rounds)"%((beta,nq)+run(beta,nq)),flush=True)

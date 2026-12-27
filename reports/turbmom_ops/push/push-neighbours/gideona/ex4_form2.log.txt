@@ -1,0 +1,16 @@
+columns: outcome, time reached, bursts, bursts with nothing to take, bursts per patch height and time, taken/given by mean
+as written (burst when e >= W, however small W):
+   ('stuck: event limit', 0.13999999999999999, 60000, 59999, None, None)
+with an extra rule that is NOT on the card (no burst below 5% of the uniform-shear take), only to test sharing and energy:
+  copies of every patch 1 ('ran to the end', 400.0099999997812, 1344, 0, 0.4229025699146446, np.float64(0.9999994247386862))
+  copies of every patch 2 ('ran to the end', 400.0099999997812, 1105, 0, 0.3470717642747773, np.float64(0.9999984004152067))
+  copies of every patch 4 ('ran to the end', 400.0099999997812, 951, 0, 0.29790673644233584, np.float64(0.9999987626413049))
+  floor 0.02 ('ran to the end', 400.0099999997812, 1344, 0, 0.4229025699146446, np.float64(0.9999994247386862))
+  floor 0.2 ('ran to the end', 400.0099999997812, 1344, 0, 0.4229025699146446, np.float64(0.9999994247386862))
+other reading: burst only when e GROWS up to W (crossing from below), no floor
+  copies 1 ('ran to the end', 400.0099999997812, 1241, 0, 0.3866537782076751, np.float64(0.9998943301319178))
+  copies 2 ('ran to the end', 400.0099999997812, 1050, 0, 0.33040565314513615, np.float64(1.0003116753085683))
+  copies 4 ('ran to the end', 400.0099999997812, 886, 0, 0.28207393086917676, np.float64(0.9996289540813217))
+  patches every 4 cells ('ran to the end', 400.0099999997812, 1241, 0, 0.3866537782076751, np.float64(0.9998943301319178))
+  patches every 2 cells ('ran to the end', 400.0099999997812, 1061, 0, 0.3358221392622695, np.float64(1.000004946838348))
+card: work of the mean = (1-f) x taken; column: work = taken. With f = 0.3 the card's line is off by 30% of what bursts take

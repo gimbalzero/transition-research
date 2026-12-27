@@ -1,0 +1,14 @@
+zz=open('check8.py').read(); exec(zz[:zz.index("print('F1 change'")]); exec(zz[zz.index('# invariance defect'):])
+m=len(tr); nn=np.append(n,.01)
+u=v
+for j in range(4): u=S2@u; print('power',j+1,'U part/like',abs(u[hasU]).max()/abs(u[~hasU]).max())
+Th=Z.theta(N4,S2,c); q=Th@v; print('Theta W r U part',abs(q[hasU]).max()/abs(q).max())
+P1,be1,M1=Z.L(nu,E,nn,c); r1=M1@be1; P0,be0,M0=Z.L(nt:=Z.Net2(A,tr),E0,n,c); r0=M0@be0
+print('r of U trios',abs(r1[m:]).max(),'change of like r',abs(r1[:m]-r0).max(),'of',abs(r0).max())
+print('beta of U trios',abs(be1[m:]).max(),'N4 ok',N4.min())
+w=np.concatenate([(b.T@(Th@v))[m:]]); print("b'Theta W r on U trios",abs(w).max(), "W'Theta W r on U trios",abs((W.T@q)[m:]).max(), "W'Theta b r on U trios",abs((W.T@(Th@(b@r)))[m:]).max(),'b r on U states',abs((b@r)[hasU]).max())
+# which five-swirl groups are only partly linked back
+from collections import Counter
+orb={}
+for K in nu.states: orb.setdefault(tuple(sorted(x//2 for x in K)),[]).append(K)
+print({(k):len(v_) for k,v_ in list(orb.items()) if 6 in k and len(set(k))<4}.__repr__()[:300])

@@ -1,0 +1,10 @@
+A5 S 1001 steady gap at t=2,10,40  W0 6.43 0.37 0.63   W1 6.43 0.37 0.63
+A5 S 1001 reversed gap at t=2,10,40  W0 6.43 0.37 0.05   W1 6.43 0.37 0.05
+A5 S 1001 off/on gap at t=2,10,40  W0 6.41 1.26 0.58   W1 6.41 1.26 0.58
+A5 S 1002 steady gap at t=2,10,40  W0 13.18 0.85 0.70   W1 13.18 0.85 0.70
+A5 S 1002 reversed gap at t=2,10,40  W0 13.18 0.85 0.03   W1 13.18 0.85 0.03
+A5 S 1002 off/on gap at t=2,10,40  W0 6.41 3.82 0.66   W1 6.41 3.82 0.66
+early: exact g^2 part grows by 3.955918213093459 per doubling (4 = t^2); gaps (np.float64(698.405483875456), np.float64(698.405483875456))
+A5 W 0 steady gap at t=2,10,40  W0 14.76 4.37 0.79   W1 16.18 4.56 0.86
+A5 W 0 reversed gap at t=2,10,40  W0 14.76 4.37 0.71   W1 16.18 4.56 0.66
+A5 W 0 off/on gap at t=2,10,40  W0 11.47 5.39 1.14   W1 13.20 5.43 1.10

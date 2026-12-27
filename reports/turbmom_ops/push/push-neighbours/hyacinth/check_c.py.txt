@@ -1,0 +1,7 @@
+"""Hyacinth: 12. Gideona's (1a)-(1c) solver, three seed laws on a second height grid; unevenness of yU' over .1-.5 and with halved viscous size."""
+src=open('rerun/ex3_form1.py').read(); exec(src[:src.index("b0=[")])
+for M,sizes in ((60,(3,5,7,11,17,25,37)),(100,(4,6,9,14,21,31,46,69))):
+    for b in (0.,.3,-.3):
+        for R in (30.,) if M==100 else (30.,7.5):
+            p=setup(M=M,sizes=sizes,bias=b,R=R); x,r,J=solve(p); Up=parts(p,x)[3]; f=p['f']; z=(f*Up)[(f>=.1-1e-9)&(f<=.5+1e-9)]
+            show(f"M {M} bias {b:+.1f} R {R}",p,x,r); print(f"      yU' over .1-.5: largest/smallest {z.max()/z.min():.2f}",flush=True)

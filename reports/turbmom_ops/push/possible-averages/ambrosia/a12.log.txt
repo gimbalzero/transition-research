@@ -1,0 +1,21 @@
+lopsidedness 1.0 quadrature 240
+seed 4101 ratio of the two eigenvalues of A^H A at s=0.63: 0.998
+  num total effect/|N_like| at r=10..3000: 9.10e-02 1.03e-02 9.27e-04 1.03e-04 9.27e-06 1.03e-06 | fall 30->300 total 99.8, direct 99.8 | 100->1000 100
+  W0  total effect/|N_like| at r=10..3000: 9.22e-02 1.04e-02 9.41e-04 1.07e-04 1.24e-05 5.04e-06 | fall 30->300 total 97.5, direct 97.7 | 100->1000 76
+  W1  total effect/|N_like| at r=10..3000: 9.14e-02 1.03e-02 9.30e-04 1.03e-04 9.30e-06 1.03e-06 | fall 30->300 total 99.8, direct 99.7 | 100->1000 100
+  second way, W0 limit from the commutator 4.381e-06, from the sum at 3000 5.119e-06
+seed 4102 ratio of the two eigenvalues of A^H A at s=0.63: 0.998
+  num total effect/|N_like| at r=10..3000: 9.72e-02 1.13e-02 1.02e-03 1.13e-04 1.02e-05 1.13e-06 | fall 30->300 total 99.4, direct 99.4 | 100->1000 99.9
+  W0  total effect/|N_like| at r=10..3000: 9.70e-02 1.12e-02 1.02e-03 1.13e-04 1.02e-05 3.05e-06 | fall 30->300 total 99.8, direct 99.8 | 100->1000 99.5
+  W1  total effect/|N_like| at r=10..3000: 9.55e-02 1.11e-02 1.00e-03 1.11e-04 1.00e-05 1.11e-06 | fall 30->300 total 99.5, direct 99.4 | 100->1000 100
+  second way, W0 limit from the commutator 2.988e-06, from the sum at 3000 3.040e-06
+seed 4103 ratio of the two eigenvalues of A^H A at s=0.63: 0.994
+  num total effect/|N_like| at r=10..3000: 1.12e-01 1.27e-02 1.14e-03 1.27e-04 1.14e-05 1.27e-06 | fall 30->300 total 99.7, direct 99.6 | 100->1000 100
+  W0  total effect/|N_like| at r=10..3000: 1.15e-01 1.30e-02 1.17e-03 1.62e-04 1.03e-04 1.03e-04 | fall 30->300 total 80.1, direct 82.6 | 100->1000 11.4
+  W1  total effect/|N_like| at r=10..3000: 1.10e-01 1.25e-02 1.13e-03 1.26e-04 1.13e-05 1.26e-06 | fall 30->300 total 99.7, direct 99.6 | 100->1000 100
+  second way, W0 limit from the commutator 1.029e-04, from the sum at 3000 1.029e-04
+seed 4104 ratio of the two eigenvalues of A^H A at s=0.63: 0.994
+  num total effect/|N_like| at r=10..3000: 6.41e-02 7.47e-03 6.76e-04 7.51e-05 6.76e-06 7.52e-07 | fall 30->300 total 99.4, direct 99.3 | 100->1000 99.9
+  W0  total effect/|N_like| at r=10..3000: 6.15e-02 7.10e-03 6.32e-04 1.22e-04 1.12e-04 1.13e-04 | fall 30->300 total 58.4, direct 60.4 | 100->1000 5.63
+  W1  total effect/|N_like| at r=10..3000: 6.37e-02 7.42e-03 6.72e-04 7.47e-05 6.72e-06 7.47e-07 | fall 30->300 total 99.4, direct 99.3 | 100->1000 99.9
+  second way, W0 limit from the commutator 1.133e-04, from the sum at 3000 1.131e-04

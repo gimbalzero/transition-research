@@ -1,0 +1,24 @@
+tiny: heights 33, directions 3, partner sizes 37, ratios 92, ages 14, clock 19, workers 1: set up;  wall 0 s, cpu 0 s, peak so far 0.11 GB
+h, repetition 1: off its own equation by 1.0e+00;  wall 3 s, cpu 3 s, peak so far 0.38 GB
+h, repetition 2: off its own equation by 1.1e+01;  wall 3 s, cpu 3 s, peak so far 0.39 GB
+h, repetition 3: off its own equation by 3.4e+00;  wall 3 s, cpu 3 s, peak so far 0.39 GB
+h, repetition 4: off its own equation by 7.5e-01;  wall 3 s, cpu 3 s, peak so far 0.40 GB
+h done, last gap 7.5e-01;  wall 0 s, cpu 0 s, peak so far 0.40 GB
+march with cap done, problems without certificate 0;  wall 4 s, cpu 4 s, peak so far 0.40 GB
+gain and loss done;  wall 2 s, cpu 2 s, peak so far 0.40 GB
+whole evaluation: wall 0.3 min
+tiny: heights 33, directions 3, partner sizes 37, ratios 92, ages 14, clock 19, workers 1: set up;  wall 0 s, cpu 0 s, peak so far 0.11 GB
+h, repetition 1: off its own equation by 1.0e+00;  wall 3 s, cpu 3 s, peak so far 0.38 GB
+h, repetition 2: off its own equation by 1.1e+01;  wall 3 s, cpu 3 s, peak so far 0.39 GB
+h done, last gap 1.1e+01;  wall 0 s, cpu 0 s, peak so far 0.39 GB
+march with cap done, problems without certificate 0;  wall 4 s, cpu 4 s, peak so far 0.39 GB
+gain and loss done;  wall 2 s, cpu 2 s, peak so far 0.39 GB
+whole evaluation: wall 0.2 min
+tiny: heights 33, directions 3, partner sizes 37, ratios 92, ages 14, clock 19, workers 1: set up;  wall 0 s, cpu 0 s, peak so far 0.11 GB
+h, repetition 1: off its own equation by 3.4e+00 (counted from repetition 3);  wall 3 s, cpu 3 s, peak so far 0.38 GB
+h, repetition 2: off its own equation by 7.5e-01 (counted from repetition 3);  wall 3 s, cpu 3 s, peak so far 0.39 GB
+h done, last gap 7.5e-01;  wall 0 s, cpu 0 s, peak so far 0.39 GB
+march with cap done, problems without certificate 0;  wall 4 s, cpu 4 s, peak so far 0.39 GB
+gain and loss done;  wall 2 s, cpu 2 s, peak so far 0.39 GB
+whole evaluation: wall 0.2 min
+h after 4 repetitions, at once against 2 + 2 resumed: bit-identical True (14, 3, 66, 66)

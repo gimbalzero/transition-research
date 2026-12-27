@@ -1,0 +1,44 @@
+# The rule of Theorem 2 on made-up matrices: energy, possible averages, steady answer. Discrete plane layer.
+import numpy as np
+rng=np.random.default_rng(1);m=40;H=1.;y=np.linspace(0,H,m+2)[1:-1];dy=y[1]-y[0];nu=.01;G=1.
+# state = (u,v) at m heights, no-slip implied; L = shear on u + diffusion (a stand-in for the true L; the proof needs only its energy law)
+D2=(np.diag(-2*np.ones(m))+np.diag(np.ones(m-1),1)+np.diag(np.ones(m-1),-1))/dy**2
+def dU(E,rho): # U' at heights from nu U''=-G+E rho' with U=0 at both walls
+    s=-G*(y-H/2)+E*(rho-rho.sum()*dy/H); return s/nu
+def L(Up): return np.block([[nu*D2,-np.diag(Up)],[np.zeros((m,m)),nu*D2]])
+def rho_of(R): return np.diag(R[:m,m:])/dy
+def P(R,Up): return 2*np.trace(L(Up)@R)
+# made-up "true" shape: average of draws with u,v correlated against the laminar shear, any amplitude
+w=np.sin(np.pi*y)**2; X=[]
+for i in range(300):
+    c=sum(rng.normal()*np.sin((k+1)*np.pi*y) for k in range(3))
+    v=c*w; u=-np.sign(H/2-y)*v+.3*w*rng.normal()*np.sin(rng.integers(1,4)*np.pi*y); X.append(np.r_[u,v])
+X=np.array(X);Rh=X.T@X;Rh/=np.trace(Rh);rho=rho_of(Rh)
+g=lambda E:P(Rh,dU(E,rho))
+E1=g(0)/(g(0)-g(1)); print("growth per energy at E=0: %.3f; linear in E: miss %.1e; single root Ed=%.5f"%(g(0),abs(g(2)-2*g(1)+g(0)),E1))
+print("slope formula 2*int(rho-mean)^2/nu * dy-norm:",g(0)-g(1),2*((rho-rho.sum()*dy)**2).sum()*dy/nu)
+def rule(R,Up,om=1.):
+    l=L(Up);E=np.trace(R);p=P(R,Up);iT=om+abs(p)/E
+    return -(l@R+R@l.T)-iT*(R-E*Rh)+p*Rh
+bad=0;tr=0
+for i in range(200):
+    B=rng.normal(size=(2*m,rng.integers(1,2*m)));R=B@B.T;R*=rng.uniform(.1,3)*E1/np.trace(R);Up=dU(np.trace(R),rho)*rng.uniform(.2,2)
+    N=rule(R,Up);l=L(Up);tr=max(tr,abs(np.trace(N))/np.abs(np.diag(N)).sum())
+    h=1e-6;bad=min(bad,np.linalg.eigvalsh(R+h*(l@R+R@l.T+N)).min()/np.trace(R))
+print("energy made by N (relative)",tr,"; lowest eigenvalue after a step",bad)
+R=E1*Rh;Up=dU(E1,rho);l=L(Up);print("steady miss at the true state",np.abs(l@R+R@l.T+rule(R,Up)).max()/np.abs(l@R).max())
+# quasi-steady mean: relax from random starts
+for i in range(4):
+    B=rng.normal(size=(2*m,5));R=B@B.T;R*=rng.uniform(.01,5)*E1/np.trace(R)
+    for k in range(60000):
+        r=rho_of(R);s=(-G*(y-H/2)+(r-r.sum()*dy))/nu;l=L(s);p=2*np.trace(l@R);E=np.trace(R);iT=1+abs(p)/E;h=min(.02/iT,.02)
+        R=R+h*(-iT*(R-E*Rh)+p*Rh)
+        if k%50==0 and np.abs(R-E1*Rh).max()<1e-10*E1:break
+    print("start",i,"E/Ed",np.trace(R)/E1,"shape miss",np.abs(R/np.trace(R)-Rh).max(),"steps",k)
+# Theorem 1: draws u and -u
+X=X*np.sqrt(E1/(X**2).sum());c=rng.normal(size=(2*m,2*m,2*m))
+b=lambda x:np.einsum('ijk,j,k->i',c,x,x)
+S3=rng.normal(size=(200,2*m));S3=S3+.3*(S3**2-1);S3-=S3.mean(0)
+def third(Z):
+    B=np.array([b(x) for x in Z]);B-=B.mean(0);q=B.T@Z/len(Z);return q+q.T
+print("pairs same:",np.abs(S3.T@S3-(-S3).T@(-S3)).max()," N(u)+N(-u):",np.abs(third(S3)+third(-S3)).max(),"of",np.abs(third(S3)).max())

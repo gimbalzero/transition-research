@@ -1,0 +1,23 @@
+ok   all alive                                      alive 128  lives for 20 units
+ok   48 of 128 alive, evenly spread                 alive  48  lives for 20 units, on average only: no answer for table E
+ok   8 of 128 alive (judge)                         alive   8  didn't count (lines between the runs)
+ok   8 alive, wide scatter (judge)                  alive   8  didn't count (lines between the runs)
+ok   E0 barely fading beside slow falls (judge)     alive 128  didn't count (the control E0)
+ok   E0 fading well below the others                alive 128  lives for 20 units  [the control hadn't died by 20 units]
+ok   E0 blows up                                    alive 128  didn't count (the control E0)
+ok   one run grows by 0.7% more a unit              alive 128  alive, no single word
+ok   all grow                                       alive 128  still growing
+ok   all fade                                       alive 128  still fading
+ok   all die                                        alive 128  died
+ok   one run 20% higher                             alive 128  didn't count (lines between the runs)
+ok   a run is missing                               alive 128  not finished
+to t = 30
+ok   all alive                                      may be read
+ok   dies after 22                                  no answer past 20 units
+ok   48 alive, evenly spread                        no answer past 20 units
+ok   not a number in one draw                       no answer past 20 units
+ok   one run ends at 25                             no answer past 20 units
+ok   on average only at 20                          no answer past 20 units
+ok   still fading at 20                             no answer past 20 units
+ok   alive, no single word at 20                    may be read
+ALL WORDS AS THEY SHOULD BE

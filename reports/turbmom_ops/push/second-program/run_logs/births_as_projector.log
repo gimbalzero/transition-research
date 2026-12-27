@@ -1,0 +1,18 @@
+S_dt0.02_b1e-06_birthcut t 0.200 energy 25.26197277 largest uv 2.33789669 lowest -2.77e-05 budget 4.94e-02 cap miss 4e-08 without certificate 0 cut 3
+S_dt0.02_b1e-06_birthcut t 0.400 energy 18.99297137 largest uv 1.73643175 lowest -1.10e-05 budget 3.06e-02 cap miss 4e-08 without certificate 0 cut 3
+row guard: clear.  0.1 min
+S_dt0.01_b1e-06_birthcut t 0.200 energy 25.24764169 largest uv 2.35519756 lowest -4.45e-06 budget 1.35e-02 cap miss 5e-09 without certificate 0 cut 3
+S_dt0.01_b1e-06_birthcut t 0.400 energy 19.01569464 largest uv 1.74854994 lowest -1.62e-06 budget 8.32e-03 cap miss 5e-09 without certificate 0 cut 3
+row guard: clear.  0.3 min
+S_dt0.01_b1e-08_birthcut t 0.200 energy 25.23503558 largest uv 2.35646552 lowest -1.12e-06 budget 1.53e-02 cap miss 6e-09 without certificate 0 cut 4
+S_dt0.01_b1e-08_birthcut t 0.400 energy 19.01417856 largest uv 1.74855255 lowest -6.60e-07 budget 9.33e-03 cap miss 6e-09 without certificate 0 cut 4
+row guard: clear.  0.3 min
+N_dt0.02_b1e-06_birthcut t 0.200 energy 16.60622712 largest uv 2.13913154 lowest -3.75e-05 budget 1.50e-01 cap miss 5e-09 without certificate 0 cut 3
+N_dt0.02_b1e-06_birthcut t 0.400 energy 6.73208428 largest uv 1.15204835 lowest -2.14e-05 budget 8.66e-02 cap miss 3e-08 without certificate 0 cut 4
+row guard: clear.  0.1 min
+N_dt0.01_b1e-06_birthcut t 0.200 energy 16.57808871 largest uv 2.14909997 lowest -6.47e-06 budget 4.27e-02 cap miss 5e-09 without certificate 0 cut 4
+N_dt0.01_b1e-06_birthcut t 0.400 energy 6.74072910 largest uv 1.15601265 lowest -3.05e-06 budget 2.45e-02 cap miss 6e-09 without certificate 0 cut 5
+row guard: clear.  0.4 min
+N_dt0.01_b1e-08_birthcut t 0.200 energy 16.56793059 largest uv 2.15011735 lowest -1.15e-06 budget 4.82e-02 cap miss 1e-08 without certificate 0 cut 4
+N_dt0.01_b1e-08_birthcut t 0.400 energy 6.74009473 largest uv 1.15539364 lowest -5.41e-07 budget 2.76e-02 cap miss 1e-08 without certificate 0 cut 5
+row guard: clear.  0.4 min

@@ -1,0 +1,9 @@
+net: d 0.1 step 0.5 to 40.0, heights 157; directions 10, dp 0.07, far 0.064, fine 0.8, viscous wave number 6.0
+partner sizes 129, ratios 285
+ky   8.04 vertical/k 0.0: gain off 5.73e-04  loss off 5.16e-05  h off 7.93e-05  gain+loss*Q off 5.13e-04 of gain;  reference 40/16 against 54/20: 3.1e-04
+ky   8.04 vertical/k 0.5: gain off 8.82e-04  loss off 1.79e-04  h off 6.56e-05  gain+loss*Q off 7.44e-04 of gain;  reference 40/16 against 54/20: 7.3e-04
+ky   8.04 vertical/k 1.0: gain off 1.98e-03  loss off 6.76e-04  h off 4.62e-04  gain+loss*Q off 1.85e-03 of gain;  reference 40/16 against 54/20: 9.4e-04
+ky  16.07 vertical/k 0.0: gain off 1.11e-03  loss off 7.32e-03  h off 1.23e-04  gain+loss*Q off 3.00e-03 of gain;  reference 40/16 against 54/20: 3.3e-06
+ky  16.07 vertical/k 0.5: gain off 1.04e-03  loss off 8.63e-03  h off 8.45e-05  gain+loss*Q off 3.24e-03 of gain;  reference 40/16 against 54/20: 1.5e-05
+ky  16.07 vertical/k 1.0: gain off 8.28e-04  loss off 1.04e-02  h off 1.07e-04  gain+loss*Q off 3.31e-03 of gain;  reference 40/16 against 54/20: 7.1e-05
+# 43 s, peak 2.72 GB, exit 0

@@ -1,0 +1,9 @@
+shapes  g_rms(5) g_top(5)  slowest rate   exchange W1   exchange W2
+2x3     0.3444   0.4728    0.2997         3.9649e+01    5.3222e+01
+2x5     0.2778   0.4737    0.2989         3.5308e+01    5.9189e+01
+2x7     0.2364   0.4739    0.2987         2.9214e+01    5.9531e+01
+2x10    0.1980   0.4739    0.2987         2.3195e+01    5.9725e+01
+2x14    0.1674   0.4739    0.2987         1.8825e+01    5.9840e+01
+2x20    0.1400   0.4739    0.2987         1.5961e+01    5.9942e+01
+identity tr(R[X,[X,R]]) = |[X,R]|^2: 283.4373579073 283.4373579073
+largest ratio error after/before the nearest possible point, free and with energy held: [1. 1.]

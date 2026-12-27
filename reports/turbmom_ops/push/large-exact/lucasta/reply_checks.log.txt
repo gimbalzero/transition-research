@@ -1,0 +1,12 @@
+lam: 2000 of 2000 settings have one root above 1 and none in 0..1; smallest 1.001 largest 102.6
+   own supply f = 1.000: lam = 1.56
+   own supply f = 0.100: lam = 4.22
+   own supply f = 0.010: lam = 13.72
+   own supply f = 0.001: lam = 44.25
+very long carrier: |legs + cross| / legs at most 3e-16, legs alone 1
+r=4  Re    180 levels 2  22 core hours 
+r=4  Re    700 levels 3  44 core hours growth 0.51
+r=4  Re   1000 levels 3  44 core hours growth 0.00
+r=4  Re   5000 levels 4  73 core hours growth 0.32
+r=4  Re  50000 levels 6  154 core hours growth 0.32
+shortest length that can live on the mean alone: 8.9 wall units

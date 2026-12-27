@@ -1,0 +1,42 @@
+import numpy as np, sys
+sys.argv=['x','5']
+from common import *
+from fast import *
+from brute import brute, quad
+from turbmom.pair_sum import Axis
+k=np.sinh(np.linspace(0,np.arcsinh(50),14)); n=14
+def br(nm,al,npan=64):
+    J=np.zeros((6,n,n),complex)
+    for i,kx in enumerate(k):
+      for j,kz in enumerate(k):
+        k2=kx*kx+kz*kz
+        if k2==0 or k2>=625: continue
+        px,wx=quad(kx,npan); pz,wz=quad(kz,npan); PX,PZ=px[:,None],pz[None,:]; QX,QZ=kx-PX,kz-PZ
+        W=(wx[:,None]*wz[None,:])*(kx*PZ-kz*PX)**2/k2
+        ep=E[nm](PX,PZ)*W; eq=E[nm](QX,QZ); ek=E[nm](kx,kz)
+        for b,t in enumerate(AGES):
+            X=15*t; Xg=al*X
+            cp=ep*G(PX,PZ,t)*np.exp(-1j*PX*X)
+            gain=np.sum(cp*eq*G(QX,QZ,t)*np.exp(-1j*QX*X))*G(kx,kz,t)*np.exp(-1j*kx*Xg)
+            loss=np.sum(cp*G(QX,QZ,t)*np.exp(-1j*QX*Xg))*ek*G(kx,kz,t)*np.exp(-1j*kx*X)
+            J[b,i,j]=gain-loss
+    return J
+def fs(ax,nm,al,sh):
+    ps=PairSum(ax); KX,KZ=np.meshgrid(ax.k,ax.k,indexing='ij'); K2=KX**2+KZ**2
+    C=np.zeros((9,n,6,n),complex); g=np.zeros((18,n,6,n),complex); X=15*np.array(AGES); Ck=[]; Gk=[]
+    for b,t in enumerate(AGES):
+        c=E[nm](KX,KZ)*G(KX,KZ,t)*np.exp(-1j*KX*X[b]); gg=G(KX,KZ,t)*np.exp(-1j*KX*X[b]*al)
+        for idx,f in ((0,KZ**2),(8,KX**2),(2,KX*KZ),(6,KX*KZ),(4,1)): C[idx][:,b]=c*f
+        g[6][:,b]=gg; g[8][:,b]=gg; Ck.append(c); Gk.append(gg)
+    gain,loss=vector_sum(ps,C,g,shift=X*sh)
+    J=[]
+    for b in range(6):
+        gn=KX*KX*gain[21][:,b]+KZ*KZ*gain[35][:,b]-2*KX*KZ*gain[23][:,b]
+        ls=(KX*KX*loss[9][:,b]+KZ*KZ*loss[17][:,b]-2*KX*KZ*loss[11][:,b])/2
+        J.append((Gk[b]*gn-Ck[b]*ls)/np.where(K2==0,1,K2))
+    return np.array(J)
+ax=Axis(14,50.0,28)
+for nm in ('A1 round','A2 streaks'):
+    for al,sh,lab in ((1,1,'G drifts as C, shift=X'),(1,0,'same, NO shift'),(0.8,1,'G at 0.8 X, shift=X'),(0.8,0.9,'G at 0.8 X, shift=0.9X')):
+        T=br(nm,al); F=fs(ax,nm,al,sh)
+        print('%-11s %-24s summed %s | per age (worst third) %s'%(nm,lab,' '.join('%.2f'%(100*v) for v in err(F.sum(0),T.sum(0),ax.k)),' '.join('%.1f'%(100*max(err(F[b],T[b],ax.k))) for b in range(6))))

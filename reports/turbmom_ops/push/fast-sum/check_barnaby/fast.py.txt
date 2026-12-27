@@ -1,0 +1,35 @@
+import numpy as np, sys, time, warnings
+from common import *
+from turbmom.pair_sum import Axis, PairSum, vector_sum
+
+def fast(ax,names,Efun,ages,dtype,Gf=G,drift={},shiftscale=1.0):
+    ps=PairSum(ax,dtype=dtype); k=ax.k; n=len(k)
+    KX,KZ=np.meshgrid(k,k,indexing='ij'); K2=KX**2+KZ**2
+    M=len(names)*len(ages)
+    cplx=np.complex64 if dtype==np.float32 else np.complex128
+    C=np.zeros((9,n,M,n),cplx); g=np.zeros((18,n,M,n),cplx); X=np.zeros(M)
+    Ck=np.zeros((M,n,n),cplx); Gk=np.zeros((M,n,n),cplx)
+    for a,nm in enumerate(names):
+        for b,t in enumerate(ages):
+            m=a*len(ages)+b; X[m]=drift.get(nm,0)*t
+            ph=np.exp(-1j*KX*X[m]); gg=(Gf(KX,KZ,t)*ph).astype(cplx); c=(Efun[nm](KX,KZ)*Gf(KX,KZ,t)*ph).astype(cplx)
+            for idx,f in ((0,KZ**2),(8,KX**2),(2,KX*KZ),(6,KX*KZ),(4,1)):
+                C[idx][:,m]=c*np.asarray(f,dtype=c.real.dtype)
+            g[6][:,m]=gg; g[8][:,m]=gg; Ck[m]=c; Gk[m]=gg
+    gain,loss=vector_sum(ps,C,g,shift=X*shiftscale if drift else None)
+    out=np.zeros((len(names),len(ages),n,n),cplx)
+    K2s=np.where(K2==0,1,K2).astype(Ck.real.dtype); kx=KX.astype(Ck.real.dtype); kz=KZ.astype(Ck.real.dtype)
+    for m in range(M):
+        gn=kx*kx*gain[21][:,m]+kz*kz*gain[35][:,m]-2*kx*kz*gain[23][:,m]
+        ls=(kx*kx*loss[9][:,m]+kz*kz*loss[17][:,m]-2*kx*kz*loss[11][:,m])*np.float32(0.5) if dtype==np.float32 else (kx*kx*loss[9][:,m]+kz*kz*loss[17][:,m]-2*kx*kz*loss[11][:,m])*0.5
+        J=(Gk[m]*gn-Ck[m]*ls)/K2s
+        J*=np.exp(2j*KX*X[m]).astype(cplx)   # true J carries exp(-2 i kx X)
+        out[m//len(ages),m%len(ages)]=J
+    return out
+
+def bands(k):
+    KX,KZ=np.meshgrid(k,k,indexing='ij'); K=np.hypot(KX,KZ)
+    ok=(K>0)&(K<25); lo=K[ok].min(); e=lo*(25/lo)**(np.arange(4)/3); e[0]*=0.999; e[-1]=25
+    return [ok&(K>=e[i])&(K<(e[i+1] if i<2 else 25)) for i in range(3)]
+def err(F,T,k):
+    return [np.sqrt(np.mean(np.abs(F[m]-T[m])**2)/np.mean(np.abs(T[m])**2)) for m in bands(k)]

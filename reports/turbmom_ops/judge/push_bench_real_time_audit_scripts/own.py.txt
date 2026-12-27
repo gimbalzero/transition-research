@@ -1,0 +1,195 @@
+"""Own one-step program for form 1c on all signed waves, no parity blocks, no transforms; compared with RealTime from the same state."""
+import os,sys,json
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, scipy.linalg as sl
+from numpy.polynomial import legendre as Lg
+D="/tmp/claude-0/s/755704392552/scratchpad/leontyne.pb2F3z/code/"; sys.path[:0]=[D+"src",D+"tools"]
+from turbmom import v2_bench as B, v2_bench_run as Go, v2_bench_cap
+from b1d_row_guard import RowGuard
+v2_bench_cap.one=Go.cap_tight
+H=lambda a:np.conj(np.swapaxes(a,-1,-2))
+Re,E0,dt,win,nst=float(sys.argv[1]),float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5])
+N=12; nu=1/Re
+class Own:
+    def __init__(s,ch):
+        s.ch=ch; y,w=Lg.leggauss(40); s.y,s.w=y,w; V=lambda j,d=0:Lg.legval(y,Lg.legder(np.eye(20)[j],d) if d else np.eye(20)[j])
+        def poly(c): # legendre coefs -> values, 1st, 2nd derivs
+            return [Lg.legval(y,Lg.legder(c,d) if d else c) for d in(0,1,2,3)]
+        g1=Lg.poly2leg([1,0,-1]); g2=Lg.legmul(g1,g1)
+        vs=[poly(Lg.legmul(g2,np.eye(N)[j])) for j in range(N)]; es=[poly(Lg.legmul(g1,np.eye(N+2)[j])) for j in range(N+2)]
+        s.B,s.dB,s.T={}, {}, {}
+        yp,nh=ch.y,ch.nh; toy=Lg.legvander(y,15)@np.linalg.pinv(Lg.legvander(yp,15))
+        nx=ch.net.nx; s.canon={}
+        for m in range(0,nx):
+            for n in range(-(ch.net.nz-1),ch.net.nz):
+                if m==0 and n<=0: continue
+                kx,kz=ch.net.kx[m],np.sign(n)*ch.net.kz[abs(n)]; k2=kx*kx+kz*kz
+                f=[np.stack([1j*kx*a[1]/k2,a[0]+0j,1j*kz*a[1]/k2]) for a in vs]+[np.stack([-1j*kz*a[0],0j*y,1j*kx*a[0]]) for a in es]
+                df=[np.stack([1j*kx*a[2]/k2,a[1]+0j,1j*kz*a[2]/k2]) for a in vs]+[np.stack([-1j*kz*a[1],0j*y,1j*kx*a[1]]) for a in es]
+                f,df=np.array(f),np.array(df); Gm=np.einsum("aiy,biy,y->ab",f.conj(),f,w); X=np.linalg.inv(np.linalg.cholesky(Gm)).conj()  # f'=X f
+                f,df=np.einsum("ab,biy->aiy",X,f),np.einsum("ab,biy->aiy",X,df)
+                iw=abs(n)*nx+m
+                P=[]
+                for b in(0,1):
+                    h=ch.f[b,iw]; par=(1-2*b)*np.array([1,-1,1.])[:,None,None]
+                    full=np.concatenate([h,(par*h)[:,::-1]],1)
+                    if n<0: full=full*np.array([1,1,-1.])[:,None,None]
+                    P.append(np.einsum("yz,izb->iyb",toy,full))
+                P=np.concatenate(P,2); T=np.einsum("aiy,iyb,y->ab",f.conj(),P,w)
+                s.uni=max(getattr(s,"uni",0),np.abs(T@H(T)-np.eye(2*N+2)).max())
+                s.B[m,n],s.dB[m,n],s.T[m,n]=f,df,T; s.B[-m,-n],s.dB[-m,-n]=f.conj(),df.conj()
+        s.K=sorted(s.B); s.kk={k:(k[0]*ch.net.kx[1],k[1]*ch.net.kz[1]) for k in s.K}
+        # U span
+        e=np.array([a[0] for a in es]); de=np.array([a[1] for a in es]); X=np.linalg.inv(np.linalg.cholesky((e*w)@e.T)); s.ph,s.dph=X@e,X@de
+        s.TU=(s.ph*w)@(toy@ch.phi); s.uniU=np.abs(s.TU@s.TU.T-np.eye(N+2)).max()
+        # triads
+        s.tri={}
+        for k in s.K:
+            for p in s.K:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in s.B:
+                    adv=lambda a,b:np.einsum("ay,by,ciy->abciy",s.B[a][:,0],np.ones((1,40)),s.B[b]) 
+                    def con(a,b): # (u_a . grad) u_b : [a,b,i,y]
+                        kb=s.kk[b]; Ga=s.B[a]; 
+                        g=1j*kb[0]*Ga[:,0]+1j*kb[1]*Ga[:,2]
+                        return np.einsum("ay,biy->abiy",g,s.B[b])+np.einsum("ay,biy->abiy",Ga[:,1],s.dB[b])
+                    Z=con(p,q)+np.swapaxes(con(q,p),0,1)
+                    s.tri.setdefault(k,[]).append((p,q,-.5*np.einsum("aiy,bciy,y->abc",s.B[k].conj(),Z,w,optimize=True)))
+        # Neumann functions
+        P0=Lg.legvander(y,N+3); P1=np.stack([Lg.legval(y,Lg.legder(np.eye(N+4)[j])) if j else 0*y for j in range(N+4)],1); P2=np.stack([Lg.legval(y,Lg.legder(np.eye(N+4)[j],2)) if j>1 else 0*y for j in range(N+4)],1)
+        mu,X=sl.eigh((P1.T*w)@P1,(P0.T*w)@P0); s.mu=np.maximum(mu,0); s.P=[(p@X).T for p in(P0,P1,P2)]
+        s.pr={}
+        for k in s.K:
+            for p in s.K:
+                qx,qz=s.kk[k][0]-s.kk[p][0],s.kk[k][1]-s.kk[p][1]; a,b=s.B[k].conj(),s.B[p]
+                h1=lambda f:1j*qx*f[:,0]+1j*qz*f[:,2]
+                W=np.einsum("ay,cy,ny,y->nac",h1(a),h1(b),s.P[0],w,optimize=True)+np.einsum("ay,cy,ny,y->nac",h1(a),b[:,1],s.P[1],w,optimize=True)+np.einsum("ay,cy,ny,y->nac",a[:,1],h1(b),s.P[1],w,optimize=True)+np.einsum("ay,cy,ny,y->nac",a[:,1],b[:,1],s.P[2],w,optimize=True)
+                d=s.mu+qx*qx+qz*qz; g=np.where(d>1e-7,1/np.maximum(d,1e-12),0)
+                s.pr[k,p]=W*np.sqrt(g)[:,None,None]
+    def take(s,X):
+        out={}
+        for (m,n),T in s.T.items():
+            iw=abs(n)*s.ch.net.nx+m; A=T@sl.block_diag(X[0,iw],X[1,iw])@H(T); out[m,n]=A; out[-m,-n]=A.conj()
+        return out
+    def back(s,d):
+        n=s.ch.n; X=np.zeros((2,s.ch.nw,n,n),complex)
+        for (m,q),T in s.T.items():
+            if q>=0: A=H(T)@d[m,q]@T; X[0,q*s.ch.net.nx+m]=A[:n,:n]; X[1,q*s.ch.net.nx+m]=A[n:,n:]
+        return X
+    def lin(s,U):
+        u,du=U@s.ph,U@s.dph; out={}
+        for k in s.K:
+            f,df=s.B[k],s.dB[k]; kx,kz=s.kk[k]
+            out[k]=-1j*kx*np.einsum("aiy,biy,y->ab",f.conj(),f,s.w*u)-np.einsum("ay,by,y->ab",f[:,0].conj(),f[:,1],s.w*du)-s.vis(k)
+        return out
+    def vis(s,k):
+        f,df=s.B[k],s.dB[k]; kx,kz=s.kk[k]; return nu*((kx*kx+kz*kz)*np.eye(len(f))+np.einsum("aiy,biy,y->ab",df.conj(),df,s.w))
+    def uv(s,R): return sum(np.einsum("ay,ab,by->y",s.B[k][:,0],R[k],s.B[k][:,1].conj()).real for k in s.K)
+    def push(s,R): return s.ph@s.w+s.dph@(s.w*s.uv(R))
+    def pair(s,G,Ro,G2=None):
+        """Y of one age"""
+        C={k:G[k]@Ro[k] for k in s.K}; Y={}
+        for k in s.K:
+            F=S=0
+            for p,q,T in s.tri[k]:
+                F=F+2*np.einsum("abc,bd,ce,fde->af",T,C[p],C[q],T.conj(),optimize=True)
+                # response of p: p = k + (-q)
+                Tp=next(t for a,b,t in s.tri[p] if a==(-q[0],-q[1]))      # [b', c'(-q), d(k)]
+                S=S+4*np.einsum("abc,bg,ged,ce->ad",T,G[p],Tp,C[q],optimize=True)
+            Y[k]=(F+S@Ro[k])@H(G[k])
+        return Y
+    def tot(s,X): return .5*sum(np.trace(X[k]).real for k in s.K)
+    def fade(s,J): return {k:(lambda h:(h+H(h))/2)(2*sum(np.einsum("nac,cd,nbd->ab",s.pr[k,p],J[p],s.pr[k,p].conj(),optimize=True) for p in s.K)) for k in s.K}
+    def fades(s,R,n):
+        I=np.eye(2*N+2)+0j; A={k:I for k in s.K}; J={k:0*I for k in s.K}; out=[]
+        for _ in range(n):
+            h=s.fade({k:J[k]+dt/2*A[k]@R[k]@H(A[k]) for k in s.K}); 
+            for k in s.K:
+                e=sl.expm(-dt/4*(h[k]+s.vis(k))); mid=e@A[k]; J[k]=J[k]+dt*mid@R[k]@H(mid); A[k]=e@mid
+            out.append(h)
+        return out
+    def cap(s,R,G,Ro,stat):
+        """blocks from T; M from the bench's solver, but accepted only on my own conditions of a convex problem"""
+        n=s.ch.n; out={}
+        for (m,q),T in s.T.items():
+            r,g,ro=(H(T)@x[m,q]@T for x in(R,G,Ro)); new=np.zeros_like(g)
+            for b in(slice(0,n),slice(n,None)):
+                e,v=np.linalg.eigh(r[b,b]); k=e>1e-6*e[-1]; v,e=v[:,k],e[k]; X=H(v)@g[b,b]; S=X@ro[b,b]@H(X); q_=1/np.sqrt(e)
+                if np.linalg.eigvalsh(q_[:,None]*S*q_)[-1]>1+1e-9:
+                    M,ok,_=Go.cap_tight((e/e[-1],(S+H(S))/2/e[-1],1e-6)); L=np.diag(e)-M@S@M; w,U=np.linalg.eigh(M)
+                    stat["n"]+=1; stat["low"]=min(stat["low"],np.linalg.eigvalsh((L+H(L))/2)[0]/e[-1]); stat["M"]=max(stat["M"],w[-1]-1); stat["Mlow"]=min(stat["Mlow"],w[0])
+                    stat["gap"]=max(stat["gap"],abs(np.trace(L@(np.linalg.inv(M)-np.eye(len(e)))))/e[-1]); stat["over"]=max(stat["over"],np.linalg.eigvalsh(q_[:,None]*(M@S@M)*q_)[-1]-1); stat["was"]=max(stat["was"],np.linalg.eigvalsh(q_[:,None]*S*q_)[-1])
+                    if stat["n"]%40==1: stat["jobs"].append((e/e[-1],(S+H(S))/2/e[-1],M))
+                    X=M@X
+                new[b,b]=v@X
+            A=T@new@H(T); out[m,q]=A; out[-m,-q]=A.conj()
+        return out
+    def birth(s,R):
+        n=s.ch.n; out={}
+        for (m,q),T in s.T.items():
+            r=H(T)@R[m,q]@T; P=np.zeros_like(r)
+            for b in(slice(0,n),slice(n,None)):
+                e,v=np.linalg.eigh(r[b,b]); v=v[:,e>1e-6*e[-1]]; P[b,b]=v@H(v)
+            A=T@P@H(T); out[m,q]=A; out[-m,-q]=A.conj()
+        return out
+    def exch(s,R,G,old,net=None):
+        G,old=[s.birth(R)]+G,[R]+old; w=np.full(len(G),dt); w[0]/=2; w[-1]/=2
+        if len(G)==1: return {k:0*R[k] for k in s.K}
+        X={k:0 for k in s.K}
+        for g,o,c in zip(G,old,w):
+            Y=s.pair(g,o); 
+            if net is not None: net.append(abs(s.tot(Y))/(.5*sum(np.abs(np.trace(Y[k])) for k in s.K)))
+            for k in s.K: X[k]=X[k]+c*(Y[k]+H(Y[k]))
+        return X
+    def step(s,U,R,G,old,J,stat,net):
+        X=s.exch(R,G,old,net); f=s.push(R)-nu*(s.dph*s.w)@(s.dph.T@U); L=s.lin(U+dt/2*f); h=s.fades(R,min(J,len(G)+1)); I=np.eye(2*N+2)+0j
+        G=([{k:I for k in s.K}]+G)[:J]; old=([R]+old)[:J]; G=[{k:sl.expm(dt*(L[k]-h[j][k]))@g[k] for k in s.K} for j,g in enumerate(G)]
+        def go(X):
+            o={}
+            for k in s.K:
+                n=len(I); E=sl.expm(dt*np.block([[-L[k],X[k]],[0*I,H(L[k])]])); e=H(E[n:,n:]); o[k]=e@R[k]@H(e)+e@E[:n,n:]
+            return o
+        R1=go(X); Gc=[s.cap(R1,g,o,stat) for g,o in zip(G,old)]; X1=s.exch(R1,Gc,old,net); Rn=go({k:(X[k]+X1[k])/2 for k in s.K})
+        K=nu*(s.dph*s.w)@s.dph.T; A=np.eye(N+2)
+        Un=np.linalg.solve(A+dt/2*K,(A-dt/2*K)@U+dt/2*(s.push(R)+s.push(Rn)))
+        return Un,Rn,[s.cap(Rn,g,o,stat) for g,o in zip(G,old)],old,h,X
+def main():
+    ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),N,nu,threads=1); r=Go.RealTime(ch,*Go.start(ch,E0),dt,win)
+    for _ in range(nst): r.step()
+    o=Own(ch); print("same span: unitary to %.1e, mean flow %.1e; waves %d"%(o.uni,o.uniU,len(o.K)))
+    m=r.m; U,R,G,old=o.TU@m.U,o.take(m.R),[o.take(g) for g in m.G],[o.take(q) for q in m.old]
+    rel=lambda a,b:max(np.abs(a[k]-b[k]).max() for k in o.K)/max(np.abs(b[k]).max() for k in o.K)
+    Lp=o.take(ch.linear(m.U)); print("ages",len(G),"L %.1e  energy %.1e  max uv %.1e"%(rel(o.lin(U),Lp),abs(o.tot(R)/ch.total(m.R)-1),abs(np.abs(sum(np.einsum('ay,ab,by->y',o.B[k][:,0],R[k],o.B[k][:,1].conj()).real for k in o.K)).max()/np.abs(ch.stress(m.R)).max()-1)))
+    stat=dict(n=0,low=0,M=-1,Mlow=1,gap=0,over=-1,was=0,jobs=[]); net=[]
+    Xp=o.take(m.exchange(m.R,m.G,m.old)); hp=[o.take(h) for h in Go.fades(ch,m.R,dt*np.arange(min(m.J,len(m.G)+1)+1))]
+    Un,Rn,Gn,_,h,X=o.step(U,R,G,old,m.J,stat,net)
+    print("exchange %.1e  fading, all ages %.1e"%(rel(X,Xp),max(rel(a,b) for a,b in zip(h,hp))))
+    was=(m.U.copy(),m.R.copy()); r.step()
+    print("one step, own against bench: R %.1e of its largest; change over the step %.1e of the change; U %.1e; memory, all ages %.1e"%(rel(Rn,o.take(m.R)),max(np.abs(Rn[k]-o.take(m.R)[k]).max() for k in o.K)/max(np.abs(o.take(m.R)[k]-R[k]).max() for k in o.K),np.abs(Un-o.TU@m.U).max()/np.abs(U).max(),max(rel(a,o.take(b)) for a,b in zip(Gn,m.G))))
+    print("net energy given by the exchange at an age, over what it moves: at most %.1e"%max(net))
+    jobs=stat.pop("jobs"); print("cap, own conditions:",{k:(v if k=="n" else float("%.2e"%v)) for k,v in stat.items()})
+    # own solver: nearest A K to B, |K|<=1, accelerated projected gradient
+    worst=0
+    for e,S,M in jobs[:12]:
+        w,V=np.linalg.eigh(S); Bm=V*np.sqrt(np.maximum(w,0)); A=np.diag(np.sqrt(e)); 
+        def pr(K):
+            a,s_,b=np.linalg.svd(K,full_matrices=False); return (a*np.minimum(s_,1))@b
+        K=Z=np.zeros_like(Bm); t=1
+        for _ in range(4000):
+            Kn=pr(Z-A@(A@Z-Bm)); tn=(1+(1+4*t*t)**.5)/2; Z=Kn+(t-1)/tn*(Kn-K); K,t=Kn,tn
+        worst=max(worst,np.linalg.norm(A@K-M@Bm)/np.linalg.norm(Bm))
+    print("cap, survivors by own projected gradient against the bench, %d cases: %.1e of the survivors"%(len(jobs[:12]),worst))
+    # budget over the step, own quantities
+    e=lambda U,R:.5*U@U+o.tot(R); net_=lambda U,R:(o.ph@o.w)@U-nu*((U@o.dph)**2)@o.w-2*o.tot({k:o.vis(k)@R[k] for k in o.K}); wk=(o.ph@o.w)@(U+Un)/2*dt
+    print("budget of this step, own: %.2e of the work; bench's own line for it %.2e"%((e(Un,Rn)-e(U,R)-dt/2*(net_(U,R)+net_(Un,Rn)))/wk,r.leak(len(r.track)-2,len(r.track)-1)))
+    # can the budget see a wrong cap?  same state, survivors halved / not capped
+    for name,g2 in(("memory halved",[{k:.5*g[k] for k in o.K} for g in G]),("oldest half of the ages dropped",G[:max(1,len(G)//2)])):
+        nn=[]; X2=o.exch(R,g2,old[:len(g2)],nn); print("%-32s exchange changes by %.0f%%, net energy still %.1e"%(name,100*rel(X2,X),max(nn)))
+    return ch,r
+g=RowGuard("audit own step",log=lambda *a:None)
+import io,contextlib
+buf=io.StringIO()
+with g.solve("plane",Re_tau=Re) as sv:
+    with contextlib.redirect_stdout(buf): ch,r=main()
+    sv.result(Re_tau=Re,Re_b=Re*r.track[-1][1])
+g.close(); print("row guard: clear"); print(buf.getvalue())

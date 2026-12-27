@@ -1,0 +1,9 @@
+import csv,json,os,numpy as np
+R=list(csv.DictReader(open('../table.csv')))
+for x in R:
+    fn='mcout/theta_%02d.json'%int(x['net']); o=os.path.exists(fn) and json.load(open(fn))
+    x['c_over_c_at_half']=('%.6g'%(o['c_half']/o['c_table'])) if o else ''; x['D_at_run_half']=('%.6g'%o['D']) if o else ''; x['se_at_run_half']=('%.3g'%o['se']) if o else ''
+with open('../table.csv','w') as f:
+    w=csv.DictWriter(f,fieldnames=list(R[0])); w.writeheader(); w.writerows(R)
+D=np.abs([float(x['D_at_run_half'] or x['run_D']) for x in R]); ok=np.array([x['table_status']=='ok' for x in R])
+for nm,d in (('38',D[ok]),('40',D)): print(nm,(d<=.05).sum(),(d>=.2).sum(),np.median(d),np.quantile(d,.9),d.max())

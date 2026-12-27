@@ -1,0 +1,29 @@
+import sys, os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+D=sys.argv[1]; sys.path[:0]=[D+"/first/src"]
+import numpy as np
+from numpy.polynomial import legendre as L
+from turbmom import v2_bench as B, v2_bench_run as Go
+import turbmom, importlib.util
+turbmom.__path__.append(D+"/second/src/turbmom")
+from turbmom.v2_second_form1c import Channel
+ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),12,1/20); Um,R=Go.start(ch,60.0)
+h=Channel(20,np.pi,np.pi/2,2,2,6,7,threads=1)
+U0=h.phi.T@(h.wy*16*(1-h.y**8)); Rh=h.stirred(U0,5.0)[0]; Rh=[r*60/h.energy(Rh) for r in Rh]
+y=np.linspace(-1,0,201)
+def interp(vals,pts,at,deg): return L.legvander(at,deg)@np.linalg.solve(L.legvander(pts,deg),vals) if len(pts)==deg+1 else None
+# first program: exact uv polynomial from its functions (lower half heights ch.y[:nh])
+nh=ch.nh; y24=ch.y
+uvf=None
+full=[]
+for s in (0,1):
+    sg=(1-2*s)*B.RY
+    full.append(np.concatenate([ch.f[s],(sg[None,:,None,None]*ch.f[s])[:,:,::-1]],2))
+def ev(at):
+    T=L.legvander(at,23)@np.linalg.inv(L.legvander(y24,23))
+    return sum(np.einsum("w,wya,wab,wyb->y",ch.mult,np.einsum("zy,wya->wza",T,full[s][:,0]),R[s],np.einsum("zy,wyb->wzb",T,full[s][:,1]).conj(),optimize=True).real for s in (0,1))
+y26=h.y; at=L.leggauss(24)[0]
+a=ev(y26); b=h.uv(Rh)
+down=L.legvander(at,25)@np.linalg.inv(L.legvander(y26,25))
+print("max |uv first - uv hers| at her 26 heights",np.abs(a-b).max(),"of",np.abs(b).max())
+print("interpolant of first:",np.abs(down@a).max(),"of hers:",np.abs(down@b).max(),"exact:",np.abs(ev(at)).max())

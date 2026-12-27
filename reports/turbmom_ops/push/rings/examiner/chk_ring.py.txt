@@ -1,0 +1,25 @@
+# is the c^4 difference between sign patterns on a five-corner net the sum of its five tetrahedra's ring terms? prints the miss only
+from large import *
+trs,A,n,F,ed,m=big(5,3101); R,inc=rings(5,trs,A,n,F,ed); r=np.random.default_rng(0); weak=F<F.max()
+def full(A):
+    M=len(n)
+    @lru_cache(None)
+    def mo(m,o):
+        if o<0 or min(m)<0: return 0.
+        if sum(m)==0: return float(o==0)
+        s=0.
+        for a in range(M):
+            if not m[a]: continue
+            for t,T in enumerate(trs):
+                if a in T:
+                    k=list(m);k[a]-=1
+                    for b in T:
+                        if b!=a:k[b]+=1
+                    s+=m[a]*A[t][T.index(a)]*mo(tuple(k),o-1)
+            if m[a]>1: k=list(m);k[a]-=2;s+=n[a]*F[a]*m[a]*(m[a]-1)*mo(tuple(k),o)
+        return s/float(np.dot(m,n))
+    return sum(n[a]*mo(tuple(2*(b==a) for b in range(M)),4) for a in range(M) if weak[a])
+b=full(A)
+for _ in range(3):
+    s=r.choice([-1,1],len(trs)); got=full(A*s[:,None])-b; want=(R*(np.prod(s[inc],axis=1)-1)).sum()
+    print('miss relative to ring terms %.1e'%(abs(got-want)/abs(R).sum()), 'signs changed on',int((np.prod(s[inc],axis=1)<0).sum()),'rings')

@@ -1,0 +1,38 @@
+import numpy as np
+rd=lambda n:np.loadtxt(f"csv/{n}.csv",delimiter=",",skiprows=1)
+a,b,c,d,cd,cd3=[rd(x) for x in("RT1","RT2","RT4","RT5","Cdead","Cdead30")]
+for n,x in zip(("RT1","RT2","RT4","RT5","Cdead","Cd30"),(a,b,c,d,cd,cd3)):
+    dt=np.diff(x[:,0]); print(n,len(x),x[-1],"dt",dt.min(),dt.max(),"finite",np.isfinite(x).all(),"min uv t>1",x[x[:,0]>=1][:,2].min(),"lowest t>1",x[x[:,0]>1][:,3].min(),x[x[:,0]>1][:,4].min(), "min", x[:,3].min(),x[:,4].min(),"at",x[x[:,3].argmin(),0], "steps<-1e-12",(x[:,3]<-1e-12).sum())
+print("RT1 whole t");
+for t in range(0,21): 
+    r=a[np.argmin(abs(a[:,0]-t))]; print(t,"%.4f %.4f"%(r[1],r[2]))
+def sl(x,t0,t1,k): 
+    m=(x[:,0]>=t0-1e-9)&(x[:,0]<=t1+1e-9); return np.polyfit(x[m,0],np.log(x[m,k]),1)[0]
+for w in((10,20),(5,20),(8,20),(12,20),(15,20),(10,15),(10,12),(12,14),(14,16),(16,18),(18,20),(19,20)): print("slope",w,"E %.5f uv %.5f"%(sl(a,*w,1),sl(a,*w,2)))
+m=a[a[:,0]>=10-1e-9]; print("last10 E range",m[:,1].min(),m[:,1].max(),"uv",m[:,2].min(),m[:,2].max()); m=a[a[:,0]>=15-1e-9]; print("last5 band",m[:,1].max()/m[:,1].min()-1,m[:,2].max()/m[:,2].min()-1)
+# any window of 10 units ending earlier
+print("windows ending T: ",[(T,round(sl(a,T-10,T,1),4),round(sl(a,T-10,T,2),4)) for T in range(11,21)])
+print("Cdead 10-20",sl(cd,10,20,1),sl(cd,10,20,2),"8-18")
+for n,x,t0 in(("RT2",b,1),("RT4",c,2),("RT5",d,1)):
+    T=a[(a[:,0]>=t0-1e-9)&(a[:,0]<=x[-1,0]+1e-9)]; y=np.array([x[np.argmin(abs(x[:,0]-t))] for t in T[:,0]])
+    assert abs(y[:,0]-T[:,0]).max()<1e-6
+    for k in(1,2):
+        e=100*(y[:,k]/T[:,k]-1); i=abs(e).argmax(); print(n,"EUV"[k-1],"max any time %.3f at %.2f"%(e[i],T[i,0]),"last",[round(float(e[np.argmin(abs(T[:,0]-t))]),2) for t in np.arange(t0,x[-1,0]+.01,.5)])
+    T0=a[(a[:,0]<=t0)]; y=np.array([x[np.argmin(abs(x[:,0]-t))] for t in T0[:,0]]); print(n,"before",t0,"max E,uv %",100*abs(y[:,1]/T0[:,1]-1).max(),100*abs(y[:,2]/T0[:,2]-1).max())
+# time shift RT2
+from scipy.optimize import minimize_scalar
+for t0,t1 in((3,6),(5,8)):
+    T=b[(b[:,0]>=t0)&(b[:,0]<=t1)]
+    f=lambda s:((np.interp(T[:,0]+s,a[:,0],a[:,1])/T[:,1]-1)**2).mean()
+    r=minimize_scalar(f,bounds=(-.3,.3),method="bounded"); print("shift",t0,t1,r.x,"rms left %",100*r.fun**.5, "rms unshifted",100*f(0)**.5)
+# extrapolation: fit E = A + B exp(-rt)
+from scipy.optimize import curve_fit
+for k in(1,2):
+  for t0 in(10,12,14):
+    m=a[a[:,0]>=t0-1e-9]
+    try:
+      p,_=curve_fit(lambda t,A,B,r:A+B*np.exp(-r*(t-t0)),m[:,0],m[:,k],p0=(m[-1,k]*1.02,-.1,.2),maxfev=20000); print("fit",k,t0,p,"at40",p[0]+p[1]*np.exp(-p[2]*(40-t0)),"rms",np.std(m[:,k]-(p[0]+p[1]*np.exp(-p[2]*(m[:,0]-t0)))))
+    except Exception as e: print(e)
+i=np.where(cd3[:,2]<0.01)[0][0]; print("Cdead30 <1% at",cd3[i]); 
+for T in(3,5,10,15): print("Cdead uv at",T,cd[np.argmin(abs(cd[:,0]-T))])
+print("same Cdead",abs(cd3[:1001]-cd).max())

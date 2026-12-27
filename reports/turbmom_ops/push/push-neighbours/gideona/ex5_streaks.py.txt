@@ -1,0 +1,26 @@
+"""Section 4: exact stream-averaged vorticity, growth, short-time signs. Own derivation."""
+import sympy as sp, numpy as np
+y,z,k,M,U,D,Dp,t0,tp,A,x=sp.symbols('y z',real=True)+sp.symbols('k M U D Dp t0 tp A x',positive=True); e=sp.Symbol('e')
+def lin(f): return sp.simplify(sp.diff(f,e).subs(e,0))
+for nm,us in (("streak even in y",A*sp.cos(k*z)),("streak cos(My)",A*sp.cos(k*z)*sp.cos(M*y))):
+    V=U*y+e*us; Vy,Vz=sp.diff(V,y),sp.diff(V,z); g=sp.sqrt(Vy**2+Vz**2); Del=D+Dp*(g-U); n=(Vy/g,Vz/g)
+    vw=Del*n[0]*n[1]; an=Del*(n[0]**2-n[1]**2)
+    feed=lin(sp.diff(vw,z,2)-sp.diff(vw,y,2)+sp.diff(an,y,z)); print(nm,": roll feed =",sp.factor(feed))
+    t=t0+tp*(g-U); du=lin(sp.diff(t*n[0],y)+sp.diff(t*n[1],z)); print("   same assumption, momentum stress t along grad V: du/dt gets",sp.factor(du))
+print("growth s: (s + nT k^2)(s + nR k^2) = -Delta k^2, nT = t/U' from the line above, nR = what swirls do to the roll itself (not on the card)")
+f=lambda q,nT,nR,De:max(np.roots([1,(nT+nR)*q*q,nT*nR*q**4+De*q*q]).real)
+for q in (.2,.5,1,2): print(f"   k={q}: Delta=-0.3: card {np.sqrt(.3)*q:.3f}; with nT=1 {f(q,1,0,-.3):+.3f}; with nT=nR=1 {f(q,1,1,-.3):+.3f}")
+# linear motion from a round start: Kelvin waves k(t)=(k1,k2-x k1,k3); integrate over directions
+n=400; mu,wm=np.polynomial.legendre.leggauss(n); ph=(np.arange(n)+.5)*2*np.pi/n
+c,p=np.meshgrid(mu,ph,indexing='ij'); st=np.sqrt(1-c*c); k1,k3,k2=st*np.cos(p),st*np.sin(p),c; W=wm[:,None]/2/n
+def rk(X,N):
+    # evolve matrix acting on initial u (three unit starts projected), RK4
+    P=np.array([[ (i==j)-a*b for j,b in enumerate((k1,k2,k3))] for i,a in enumerate((k1,k2,k3))],float); v=P.copy(); h=X/N
+    def r(v,x):
+        q=k2-x*k1; K=k1**2+q*q+k3**2; o=np.empty_like(v); o[0]=-v[1]+2*k1*k1*v[1]/K; o[1]=2*k1*q*v[1]/K; o[2]=2*k1*k3*v[1]/K; return o
+    for i in range(N):
+        s=i*h; a=r(v,s); b=r(v+h/2*a,s+h/2); cc=r(v+h/2*b,s+h/2); d=r(v+h*cc,s+h); v=v+h/6*(a+2*b+2*cc+d)
+    return [(v[i]**2).sum(0) for i in range(3)]
+R=lambda X,N=40:[(W*q).sum()/(2/3) for q in rk(X,N)]
+for X in (.05,.1): u2,v2,w2=R(X); print(f"x={X}: (1-v2)/x^2 = {(1-v2)/X**2:.5f} (4/35 = {4/35:.5f}), (w2-1)/x^2 = {(w2-1)/X**2:.5f} (8/35 = {8/35:.5f})")
+for X in (1,2,4,8): u2,v2,w2=R(X,60*X); print(f"x={X}: v2 {v2:.3f} w2 {w2:.3f}  Delta/start {v2-w2:+.3f}")

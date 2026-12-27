@@ -1,0 +1,32 @@
+"""P5 with the fluid's own couplings and both spins (triply periodic). C(a,b,c)=phi_a.(phi_b x phi_c); rule: sum over inner m of lam_m C C =0."""
+import numpy as np
+r=np.random.default_rng(0)
+def hel(k,s):
+    k=np.array(k,float); K=np.linalg.norm(k); e=np.cross(k,[.3,.5,.81]); e/=np.linalg.norm(e); return (e-0+1j*s*np.cross(k/K,e))/np.sqrt(2), s*K   # curl: i k x phi = lam phi
+k=np.array([1.,2,3]);ph,la=hel(k,1);assert np.allclose(1j*np.cross(k,ph),la*ph)
+bad=0;res=0;sig=0;tot=0;tw=0;nz=[]
+for t in range(400):
+    k,p,q=r.integers(-4,5,(3,3)); l=-(k+p+q)
+    if min(np.linalg.norm(x) for x in(k,p,q,l,k+p,q+k,p+q))==0: continue
+    s=r.choice([-1,1],4); W=[hel(x,y)[0] for x,y in zip((k,p,q,l),s)]
+    def ch(a,b,c,d,ka,kb):  # inner wave m carries ka+kb: sum_m lam_m [a,b,m*][m,c,d], split by spin
+        out=[]
+        for sp in(1,-1):
+            f,lam=hel(ka+kb,sp); out.append(lam*np.dot(np.cross(a,b),f.conj())*np.dot(np.cross(c,d),f))
+        return np.array(out)
+    a,b,c,d=W; X=ch(a,b,c,d,k,p); Y=ch(b,c,a,d,p,q); Z=ch(c,a,b,d,q,k)
+    x,y,z=X.sum(),Y.sum(),Z.sum(); m=abs(x)+abs(y)+abs(z)
+    if m<1e-9: continue
+    tot+=1; res=max(res,abs(x+y+z)/m); sig=max(sig,abs(x*y-(z*z-x*x-y*y)/2)/m**2)
+    if min(abs(x),abs(y),abs(z))/m>1e-6:
+        tw+=1
+        # flip one channel's product of two whole trios: is the rule still met?
+        bad=max(bad,0) ; nz.append(min(abs(x+y-z),abs(x-y+z),abs(-x+y+z))/m)
+    # are spins separately enough?  share of cross-spin product in X^2
+print('sets',tot,'rule residual',res,'  XY from squares residual',sig)
+print('sets with all three channels alive',tw,'; smallest violation when whole trios are flipped',min(nz),'median',np.median(nz))
+# the T4 net: stirrers p,q as matrices; the rule asks [Mp,Mq]=M_[p,q], =0 as the net has no wave p+q
+for s in(1,-1):
+    Mp=np.zeros((5,5));Mq=np.zeros((5,5)) # u,A1,A2,A3,v
+    Mp[0,1]=1;Mp[1,0]=-1;Mp[2,3]=1;Mp[3,2]=-1; Mq[1,2]=1;Mq[2,1]=-1;Mq[3,4]=s;Mq[4,3]=-s
+    print('T4 chain sign',s,'commutator of stirrers, largest entry',np.abs(Mp@Mq-Mq@Mp).max(),' u-row:',(Mp@Mq-Mq@Mp)[0])

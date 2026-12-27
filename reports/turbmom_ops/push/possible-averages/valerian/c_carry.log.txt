@@ -1,0 +1,10 @@
+x=0.5  random matrix 0.8802   J1(2x)/x 0.8801   true carrying of one draw: modulus 1
+x=1  random matrix 0.5771   J1(2x)/x 0.5767   true carrying of one draw: modulus 1
+x=2  random matrix -0.0328   J1(2x)/x -0.0330   true carrying of one draw: modulus 1
+x=4  random matrix 0.0596   J1(2x)/x 0.0587   true carrying of one draw: modulus 1
+integral |J1(2x)/x|^3 dx = 0.6943, so like-size memory <= that/(kV)
+scalar    effect on R_k / (k^2 V^2 R_k) at ratio 10,30,300,3000: 1.73e-02 1.89e-03 1.88e-05 1.88e-07   fall 30->300: 100
+all legs  effect on R_k / (k^2 V^2 R_k) at ratio 10,30,300,3000: 2.00e-03 2.87e-04 1.28e-04 1.27e-04   fall 30->300: 2.24
+carrier   effect on R_k / (k^2 V^2 R_k) at ratio 10,30,300,3000: 7.08e-03 7.61e-04 7.58e-06 7.58e-08   fall 30->300: 100
+sum of the three forms: 1.6653345369377348e-16
+heights: uniform velocity, height-dependent memory on carried legs: 0.053 of R; number: 0.0e+00

@@ -1,0 +1,10 @@
+triads 27543 95s
+kernels 95s
+round state read in: transfer sum 0.0022 of stirring; worst imbalance over (nu k^2 + rate) 0.004; theta*...ok
+own W0 memory held KEPT C1 0.1835 C2 0.2148 | settled 0.3059 0.1297 95s
+own W0 full KEPT C1 0.1770 C2 0.2052 | settled 0.3107 0.1108 97s
+own W1 full KEPT C1 0.2019 C2 0.2094 | settled 0.3257 0.1168 98s
+own W0 STOPPED steps 20 C1 0.2200 C2 0.1473 | K 0.525 eps 0.576 128s
+own W0 STOPPED steps 40 C1 0.2200 C2 0.1473 | K 0.525 eps 0.576 188s
+own W1 STOPPED steps 20 C1 0.2306 C2 0.1522 | K 0.525 eps 0.576 214s
+own W1 STOPPED steps 40 C1 0.2307 C2 0.1522 | K 0.525 eps 0.576 263s

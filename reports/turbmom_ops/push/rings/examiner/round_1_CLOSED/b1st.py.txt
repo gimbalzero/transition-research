@@ -1,0 +1,11 @@
+import sys; from b1 import *
+form=sys.argv[1]; R=json.load(open('res/b1_%s.json'%form)); 
+for lab,fed in (('all fed',True),('some unfed',False)):
+    q=[]; 
+    for i,lg,o in R:
+        a=case(i,lg)
+        if ((a[3]>0).all())==fed and o['steady'] and o.get('fourth_end'): q.append((i,lg,o['fourth_end'],a))
+    m=np.array([x[2] for x in q]); print(form,lab,'steady ends',len(q),'negative <x²y²> %d, T² too large %d, Q too large %d'%tuple((m<-1e-8).sum(0)),'worst',m.min(0).round(3))
+    for k in range(3):
+        j=int(m[:,k].argmin()); i,lg,_,a=q[j]; 
+        if m[j,k]<-1e-8: print('   worst for',k,'case',i,lg,'c %.1f'%a[4],'n',np.round(a[2],3),'F',a[3])

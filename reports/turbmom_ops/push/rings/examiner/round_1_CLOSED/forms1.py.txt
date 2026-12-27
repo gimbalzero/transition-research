@@ -1,0 +1,15 @@
+import sys; from setup import *; from multiprocessing import Pool
+V={'F1':('F1',{}),'F2':('F2',{}),'F3':('F3',{}),'F1plain':('F1plain',{}),'F3up':('F3',dict(g=1.5)),'F3dn':('F3',dict(g=1/1.5)),'F2up':('F2',dict(sp=.5)),'F2dn':('F2',dict(sp=1/4.5))}
+def one(j):
+    kind,s,g,nm=j; r={}; f,kw=V[nm]
+    if kind=='six': As,n,F,o=six(s); As=dict(zip('+-',As)); trs=TR
+    else: As,trs,n,F,o=big_(s)
+    c=o['res'][g].get('c') if g in G else float(g)*o['c0']
+    if c is None: return j,None
+    for k,A in As.items(): N=Net(A,trs,n,F); x=steady(N,c,f,**kw); r[k]=None if x is None else dict(h=hh(N,x[0]) if g in G else float(c*(N.Gm@x[1])[F<1].sum()),E=x[0].tolist(),T=x[1].tolist())
+    return j,r
+if __name__=='__main__':
+    J=[('six',s,g,m) for m in V for g in G+('0.02','0.01') for s in range(2001,2061) if g in G or m in('F1','F2','F3','F1plain')]+[('large',s,g,m) for m in V for g in G for s in X['large']]; R={}
+    with Pool(4) as p:
+        for j,r in p.imap_unordered(one,J,chunksize=4): R['|'.join(map(str,j))]=r
+    json.dump(R,open('res/forms.json','w')); print(len(R))

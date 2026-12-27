@@ -1,0 +1,2 @@
+A15 R_lambda 100: -S from T 0.6072, from viscous loss less stirring 0.6072, ok True
+A15 R_lambda 284: -S from T 0.6096, from viscous loss less stirring 0.6096, ok True

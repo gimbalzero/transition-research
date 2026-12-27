@@ -1,0 +1,28 @@
+"""Switches for the dropped piece N on a random periodic field (one instant, nothing stepped).
+N = wave-wave-wave part (all three kx nonzero). pay(kx) = <u_kx . N_kx>; checks: sum of payments = 0;
+'bill cancelled' N - a u has zero payment at every kx; 'bill only' a u has the same payment as N and no energy in total."""
+import numpy as np
+n=24; rng=np.random.default_rng(1)
+k=np.fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,k,indexing='ij')); k2=(K**2).sum(0); k2i=np.where(k2>0,1/np.maximum(k2,1),0)
+mask=(np.abs(K)<n/3).all(0)
+P=lambda f: (f-K*(K*f).sum(0)*k2i)*mask
+F=lambda f: np.fft.fftn(f,axes=(1,2,3))/n**3
+I=lambda f: np.real(np.fft.ifftn(f,axes=(1,2,3)))*n**3
+def field():
+    w=F(rng.normal(size=(3,n,n,n))); return P(w*np.where(k2>0,np.maximum(k2,1.)**(-11/12),0))
+def adv(a,b):   # -P (a.grad) b
+    A=I(a); out=np.zeros((3,n,n,n))
+    for j in range(3): out+=A[j]*I(1j*K[j]*b)
+    return -P(F(out))
+kx=np.rint(K[0]).astype(int); lab=np.abs(kx)
+for s in range(3):
+    u=field(); w=u*(lab>0); N=adv(w,w)*(lab>0)
+    inn=lambda a,b: np.array([np.real((np.conj(a)*b*(lab==m)).sum()) for m in range(1,n//3)])
+    pay=inn(w,N); E=inn(w,w); a=pay/E
+    am=np.zeros(n); am[1:n//3]=a; A=am[np.minimum(lab,n-1)]
+    canc=N-A*w; only=A*w
+    print("draw",s,"pay/|traffic|",np.round(pay/np.abs(pay).sum(),3),"sum %.1e"%(pay.sum()/np.abs(pay).sum()))
+    print("   bill cancelled: largest payment left %.1e;  its size against N %.3f"%(np.abs(inn(w,canc)).max()/np.abs(pay).sum(),np.sqrt((abs(canc)**2).sum()/(abs(N)**2).sum())))
+    print("   bill only: total energy put in %.1e"%(inn(w,only).sum()/np.abs(pay).sum()))
+    # one kept kx: N is zero on it, exactly
+    one=u*(lab==3); print("   one kept |kx|: N on it %.1e"%np.abs(adv(one,one)*(lab==3)).max())

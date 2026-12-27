@@ -1,0 +1,30 @@
+(0.5, 0.3, 1, 1) net program 0.34755+0.00000j second 0.34397+0.00000j off 1.0e-02 of the net, 4.6e-04 of the single terms gain off 4.9e-03 loss off 4.4e-03
+(0.5, 0.3, 2, 2) net program -44.82225+0.00000j second -44.91350+0.00000j off 2.0e-03 of the net, 2.6e-04 of the single terms gain off 2.0e-05 loss off 2.6e-04
+(0.5, 0.3, 3, 3) net program 0.01426+0.00000j second 0.01498+0.00000j off 4.8e-02 of the net, 4.8e-04 of the single terms gain off 3.2e-03 loss off 3.7e-03
+(0.5, 0.3, 1, 3) net program -0.16958+0.12018j second -0.16952+0.11974j off 2.1e-03 of the net, 2.4e-04 of the single terms 
+(0.5, 0.3, 2, 3) net program -1.41106-0.88710j second -1.41347-0.89255j off 3.6e-03 of the net, 7.5e-04 of the single terms 
+(0.5, 0.9, 1, 1) net program -1.00989+0.00000j second -1.00046+0.00000j off 9.4e-03 of the net, 4.2e-04 of the single terms gain off 1.9e-03 loss off 2.2e-03
+(0.5, 0.9, 2, 2) net program -41.19394+0.00000j second -41.26500+0.00000j off 1.7e-03 of the net, 2.5e-04 of the single terms gain off 1.7e-05 loss off 2.5e-04
+(0.5, 0.9, 3, 3) net program -0.35980+0.00000j second -0.35784+0.00000j off 5.5e-03 of the net, 3.9e-04 of the single terms gain off 1.3e-03 loss off 1.6e-03
+(0.5, 0.9, 1, 3) net program -0.91874+0.29234j second -0.91442+0.29158j off 4.6e-03 of the net, 4.8e-04 of the single terms 
+(0.5, 0.9, 2, 3) net program -2.11595-1.14650j second -2.11519-1.15366j off 3.0e-03 of the net, 5.4e-04 of the single terms 
+(0.5, 1.4, 1, 1) net program -1.86539+0.00000j second -1.85994+0.00000j off 2.9e-03 of the net, 1.5e-04 of the single terms gain off 3.3e-03 loss off 3.0e-03
+(0.5, 1.4, 2, 2) net program -14.67031+0.00000j second -14.67870+0.00000j off 5.7e-04 of the net, 5.4e-05 of the single terms gain off 2.5e-05 loss off 7.4e-05
+(0.5, 1.4, 3, 3) net program -0.55160+0.00000j second -0.55153+0.00000j off 1.3e-04 of the net, 1.0e-05 of the single terms gain off 3.1e-03 loss off 2.9e-03
+(0.5, 1.4, 1, 3) net program -1.37593+0.10380j second -1.37501+0.10476j off 9.6e-04 of the net, 9.3e-05 of the single terms 
+(0.5, 1.4, 2, 3) net program -1.50707-0.17644j second -1.50981-0.17546j off 1.9e-03 of the net, 5.3e-04 of the single terms 
+(2.0, 0.3, 1, 1) net program -0.00568+0.00000j second -0.00510+0.00000j off 1.1e-01 of the net, 3.1e-03 of the single terms gain off 1.7e-03 loss off 1.4e-03
+(2.0, 0.3, 2, 2) net program 1.18092+0.00000j second 1.18467+0.00000j off 3.2e-03 of the net, 2.7e-04 of the single terms gain off 4.2e-05 loss off 2.3e-04
+(2.0, 0.3, 3, 3) net program -0.00095+0.00000j second -0.00095+0.00000j off 4.8e-03 of the net, 1.1e-03 of the single terms gain off 1.3e-02 loss off 1.5e-02
+(2.0, 0.3, 1, 3) net program 0.00077+0.00151j second 0.00078+0.00146j off 2.9e-02 of the net, 5.5e-03 of the single terms 
+(2.0, 0.3, 2, 3) net program 0.03702+0.02259j second 0.03684+0.02277j off 6.0e-03 of the net, 1.9e-03 of the single terms 
+(2.0, 0.9, 1, 1) net program 0.09949+0.00000j second 0.10017+0.00000j off 6.8e-03 of the net, 1.7e-03 of the single terms gain off 4.0e-03 loss off 6.9e-03
+(2.0, 0.9, 2, 2) net program 0.73404+0.00000j second 0.73310+0.00000j off 1.3e-03 of the net, 4.8e-05 of the single terms gain off 3.6e-05 loss off 8.3e-05
+(2.0, 0.9, 3, 3) net program 0.01544+0.00000j second 0.01561+0.00000j off 1.1e-02 of the net, 1.8e-03 of the single terms gain off 2.0e-03 loss off 4.2e-03
+(2.0, 0.9, 1, 3) net program 0.03714+0.01240j second 0.03757+0.01245j off 1.1e-02 of the net, 2.8e-03 of the single terms 
+(2.0, 0.9, 2, 3) net program 0.05207+0.12019j second 0.05213+0.12039j off 1.6e-03 of the net, 3.2e-04 of the single terms 
+(2.0, 1.4, 1, 1) net program 0.31889+0.00000j second 0.31866+0.00000j off 7.1e-04 of the net, 6.1e-05 of the single terms gain off 2.8e-03 loss off 2.9e-03
+(2.0, 1.4, 2, 2) net program -0.62190+0.00000j second -0.62603+0.00000j off 6.6e-03 of the net, 2.2e-04 of the single terms gain off 4.3e-05 loss off 2.5e-04
+(2.0, 1.4, 3, 3) net program 0.05626+0.00000j second 0.05627+0.00000j off 1.6e-04 of the net, 1.3e-05 of the single terms gain off 2.5e-03 loss off 2.7e-03
+(2.0, 1.4, 1, 3) net program 0.11224+0.02271j second 0.11226+0.02271j off 1.5e-04 of the net, 1.2e-05 of the single terms 
+(2.0, 1.4, 2, 3) net program -0.00657+0.07911j second -0.00626+0.07911j off 3.9e-03 of the net, 4.7e-04 of the single terms 

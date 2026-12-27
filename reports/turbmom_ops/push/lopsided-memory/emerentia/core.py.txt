@@ -1,0 +1,90 @@
+# Own code. Fields of a kick exp(ik.x) a along fluid paths, all Eulerian and spectral:
+#  u : flow;  w : fixed-place change of velocity;  eta : shift of the path that is now at y;  phi = exp(-ik.label(y))
+#  dv = w + eta.grad u ;  G a = P_k <phi dv>.   Bloch form: w=e^{ikx}w^, eta=e^{ikx}eta^, phi=e^{-ikx}phi^
+import numpy as np, scipy.fft as sf
+F=lambda a: sf.fftn(a,axes=(-3,-2,-1)); I=lambda a: sf.ifftn(a,axes=(-3,-2,-1))
+class Net:
+    def __init__(s,N,k,L=1.0):
+        s.N=N; s.k=np.asarray(k,float); m=sf.fftfreq(N,1.0/N)*L
+        s.K0=np.stack(np.meshgrid(m,m,m,indexing='ij')); kk=s.k[:,None,None,None]
+        s.Kp=s.K0+kk; s.Km=s.K0-kk
+        x=np.arange(N)*2*np.pi/N/L; s.x=np.stack(np.meshgrid(x,x,x,indexing='ij'))
+        s.i0=1/np.where((q:=(s.K0**2).sum(0))==0,np.inf,q); s.ip=1/(s.Kp**2).sum(0)
+        n=s.k/np.linalg.norm(s.k); s.P=np.eye(3)-np.outer(n,n)
+        e=np.linalg.svd(s.P)[0][:,:2].T; s.e=e   # two directions across k
+        s.q0=q; s.qp=(s.Kp**2).sum(0)
+    def grad(s,fh,K): # fh (...,N,N,N) -> (3,...,)
+        return I(1j*K.reshape((3,)+(1,)*(fh.ndim-3)+K.shape[1:])*fh)
+    def proj(s,fh,K,iq): # vector index just before space
+        d=(K*fh).sum(-4)*iq; return fh-K*d[...,None,:,:,:]
+    def start(s):
+        N=s.N; w=np.zeros((2,3,N,N,N),complex); w[...]=s.e[:,:,None,None,None]
+        return F(w),np.zeros_like(w),F(np.ones((N,N,N),complex))
+    def adv(s,u,g): # u (3,xyz), g(3,...)
+        return np.einsum('jxyz,j...xyz->...xyz',u,g)
+def dkick(S,u,gu,wh,eh,ph,nu):  # u, gu[j,i]=d_j u_i in space
+    w=I(wh); e=I(eh)
+    str_=lambda v: np.einsum('cjxyz,jixyz->cixyz',v,gu)
+    a=-S.adv(u,S.grad(wh,S.Kp))-str_(w)
+    dw=S.proj(F(a),S.Kp,S.ip)-nu*S.qp*wh
+    de=F(-S.adv(u,S.grad(eh,S.Kp))+w+str_(e))
+    dp=F(-S.adv(u,S.grad(ph,S.Km)))
+    return dw,de,dp
+def Gout(S,gu,wh,eh,ph):
+    V=I(wh)+np.einsum('cjxyz,jixyz->cixyz',I(eh),gu)
+    m=(I(ph)*V).mean((-3,-2,-1))      # (c,i): response i to kick e_c
+    return S.P@(m.T@S.e)              # G_ij full 3x3
+def dflow(S,uh,nu,fh):
+    u=I(uh).real; g=S.grad(uh,S.K0).real
+    a=F(-S.adv(u,g)); r=S.proj(a,S.K0,S.i0)-nu*S.q0*uh
+    return (r if fh is None else r+fh),u,g
+def run(S,u0,nu,ages,dt,force=None,steady=False):
+    """force(tstep index,t)->fh or None. returns G at ages"""
+    uh=F(u0.astype(complex)); wh,eh,ph=S.start(); out=[]; t=0; n=0
+    if steady: u=u0; gu=S.grad(uh,S.K0).real
+    def rhs(uh,wh,eh,ph,fh):
+        if steady: return (0,)+dkick(S,u,gu,wh,eh,ph,nu)
+        d,uu,gg=dflow(S,uh,nu,fh); return (d,)+dkick(S,uu,gg,wh,eh,ph,nu)
+    for A in ages:
+        while t<A-1e-12:
+            y=(uh,wh,eh,ph); fn=(lambda c: None) if force is None else (lambda c: force(n,t+c*dt))
+            k1=rhs(*y,fn(0)); k2=rhs(*[a+dt/2*b for a,b in zip(y,k1)],fn(.5))
+            k3=rhs(*[a+dt/2*b for a,b in zip(y,k2)],fn(.5)); k4=rhs(*[a+dt*b for a,b in zip(y,k3)],fn(1))
+            uh,wh,eh,ph=[a+dt/6*(b+2*c+2*d+e) for a,b,c,d,e in zip(y,k1,k2,k3,k4)]; t+=dt; n+=1
+        g=gu if steady else S.grad(uh,S.K0).real
+        out.append(Gout(S,g,wh,eh,ph))
+    return np.array(out)
+def taylor(S,u0,nu,order,fh=None):
+    """exact time-Taylor coefficients of G at birth (steady force fh)"""
+    us=[F(u0.astype(complex))]; w,e,p=S.start(); ws=[w];es=[e];ps=[p]
+    U=[];GU=[];W=[];GW=[];E=[];GE=[];GP=[];PH=[]
+    for n in range(order+1):
+        U.append(I(us[n]).real);GU.append(S.grad(us[n],S.K0).real);W.append(I(ws[n]));GW.append(S.grad(ws[n],S.Kp))
+        E.append(I(es[n]));GE.append(S.grad(es[n],S.Kp));GP.append(S.grad(ps[n],S.Km));PH.append(I(ps[n]))
+        st=lambda v,g: np.einsum('cjxyz,jixyz->cixyz',v,g)
+        au=sum(-S.adv(U[j],GU[n-j]) for j in range(n+1))
+        aw=sum(-S.adv(U[j],GW[n-j])-st(W[n-j],GU[j]) for j in range(n+1))
+        ae=sum(-S.adv(U[j],GE[n-j])+st(E[n-j],GU[j]) for j in range(n+1))+W[n]
+        ap=sum(-S.adv(U[j],GP[n-j]) for j in range(n+1))
+        nu_=S.proj(F(au),S.K0,S.i0)-nu*S.q0*us[n]
+        if n==0 and fh is not None: nu_=nu_+fh
+        us.append(nu_/(n+1)); ws.append((S.proj(F(aw),S.Kp,S.ip)-nu*S.qp*ws[n])/(n+1)); es.append(F(ae)/(n+1)); ps.append(F(ap)/(n+1))
+    V=[W[n]+sum(np.einsum('cjxyz,jixyz->cixyz',E[j],GU[n-j]) for j in range(n+1)) for n in range(order+1)]
+    out=[]
+    for n in range(order+1):
+        m=sum((PH[j]*V[n-j]).mean((-3,-2,-1)) for j in range(n+1)); out.append(S.P@(m.T@S.e))
+    return np.array(out)
+def C2(k,waves,amps,half=False):
+    """formula (2): sum over +-p with one-field u_p u_p^H"""
+    k=np.asarray(k,float); n=k/np.linalg.norm(k); P=np.eye(3)-np.outer(n,n); C=np.zeros((3,3))
+    for p,a in zip(waves,amps):
+        for sg in(1,-1):
+            pp=sg*np.asarray(p,float); v=P@pp; C+=2*abs(k@a)**2*np.outer(v,v)/((k+pp)@(k+pp))
+    return C*(.5 if half else 1)
+def field(S,waves,amps):
+    u=np.zeros((3,)+S.x.shape[1:])
+    for p,a in zip(waves,amps):
+        ph=np.exp(1j*np.einsum('i,ixyz->xyz',np.asarray(p,float),S.x)); u+=2*(a[:,None,None,None]*ph).real
+    return u
+def ramp(p,rng,s=1.0):
+    p=np.asarray(p,float); a=(rng.normal(size=3)+1j*rng.normal(size=3))*s*np.exp(rng.normal()*.8); return a-p*(p@a)/(p@p)

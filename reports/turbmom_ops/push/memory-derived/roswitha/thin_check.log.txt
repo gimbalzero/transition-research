@@ -1,0 +1,20 @@
+1  q/k, largest relative difference finite trio against uniform gradient
+     0.100 2.00e-01
+     0.030 6.61e-02
+     0.010 2.05e-02
+     0.003 6.32e-03
+     0.001 1.93e-03
+2  shell sums per E(k): 0.222222 0.177778   (2/9=0.222222, 8/45=0.177778)  ratio 0.800000
+   slope -3.000: 0.26667 0.13333 ratio 0.5000, (7+s)/15=0.26667, -(4s... ) b*15=2.0000
+   slope -3.667: 0.22222 0.17778 ratio 0.8000, (7+s)/15=0.22222, -(4s... ) b*15=2.6667
+   slope -4.333: 0.17778 0.22222 ratio 1.2500, (7+s)/15=0.17778, -(4s... ) b*15=3.3333
+   slope -5.000: 0.13333 0.26667 ratio 2.0000, (7+s)/15=0.13333, -(4s... ) b*15=4.0000
+3  ratio with common memory curves, then with two rates 1 (stretching shape), 3 (direction shape)
+   exp     0.800000
+   bell    0.800000
+   late    0.800000
+   wiggle  0.800000
+   two rates 0.173913
+4  shell rate 0.021850 = work + d(flux in)/dk 0.021850 ;  flux in 0.035683 = -C2 0.035683
+4  shell rate 0.368239 = work + d(flux in)/dk 0.368239 ;  flux in -0.006711 = -C2 -0.006711
+4  shell rate 0.193952 = work + d(flux in)/dk 0.193952 ;  flux in 0.075252 = -C2 0.075252

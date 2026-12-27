@@ -1,0 +1,5 @@
+import cordula_forms as cf; from setup import *
+for s in range(2001,2009):
+    q=X['hard'][str(s)]; o=X['six'][str(s)]; A=np.array(o['A']); r=[]
+    for x in (A,flip(A,q['busiest'])): E,T,i=cf.solve_F2(x,TR,np.array(o['n']),np.array(q['F']),q['c']); r.append((i['ok'],round(i['reached'],3)))
+    print(s,'author script, F2, 10 scales one fed: solved, share of c reached',r,flush=True)

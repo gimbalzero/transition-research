@@ -1,0 +1,21 @@
+"""d1, second route: (10),(11) stepped in time for a given fixed rate lam k^(2/3), trio by trio (no memory integrals), implicit steps growing with time; lam from route one"""
+from formS import *
+import sys; z=unit(58,90,1e4); M,g,s=pieces(z); r1,g1=np.linalg.solve(M,s)[0],np.linalg.solve(M,g)[0]; lam=(z.kap*(1/9-g1)/r1)**(2/3); Ko=z.kap*lam**.5; own=np.linalg.solve(M,lam*s+Ko/lam*g)
+lr=z.lr+np.log(Ko); m=lam*z.k**(2/3); mu=m[z.i]+lam*(z.p**(2/3)+z.q**(2/3)); n=z.n
+rk,rp,rq=z.amps(lr); r=np.exp(lr); am=[rp*rq,rk*rq,rk*rp]; g_=z.w/r[z.i]; sl=-11/3; mp=[2/3*m[z.i],2/3*lam*z.p**(2/3),2/3*lam*z.q**(2/3)]
+cR=np.zeros((2,2,3,len(z.i))); c0=np.zeros((2,len(z.i)))
+for mm in range(3):
+    for j in range(3):
+        if mm in IN[j]: cR[:,0,mm]+=2*z.cR[:,mm,j]*am[j]; cR[:,1,mm]+=z.cs[:,mm,j]*am[j]; c0+=z.cs[:,mm,j]*am[j]*sl/mu
+        c0-=z.cs[:,mm,j]*am[j]*mp[mm]/mu**2
+c0+=sum(z.c0[:,j]*am[j] for j in range(3))/mu; cR*=g_; c0*=g_; add=lambda x:np.add.reduceat(x,z.row[:-1],0); jj=n//2
+Z=np.zeros((2,len(z.i))); y=np.zeros(2*n); z.r=r; y0=np.r_[-np.ones(n),sl*np.ones(n)]; t=0.; print('lam %.4f Ko %.4f similarity answer (14): C1 %.4f C2 %.4f'%(lam,Ko,*own))
+for it,T in enumerate(np.geomspace(1e-3,1e6,240)):
+    h=T-t; t=T; d=1/(1+h*mu); A=np.eye(2*n)/h; b=y/h+y0
+    for a in range(2):
+        b[a*n:(a+1)*n]+=add((Z[a]+h*c0[a])*d)
+        for q in range(2): A[a*n:(a+1)*n,q*n:(q+1)*n]-=add((cR[a,q,1]*h*d)[:,None]*z.Yp+(cR[a,q,2]*h*d)[:,None]*z.Yq)+np.diag(add(cR[a,q,0]*h*d))
+    y=np.linalg.solve(A,b)
+    for a in range(2): Z[a]=(Z[a]+h*(c0[a]+sum(cR[a,q,0]*y[q*n:(q+1)*n][z.i]+cR[a,q,1]*(z.Yp@y[q*n:(q+1)*n])+cR[a,q,2]*(z.Yq@y[q*n:(q+1)*n]) for q in range(2))))*d
+    if it%16==0 or it==239: c=z.numbers(y); print('t %.3g  C1 %.4f C2 %.4f'%(t,c[0][jj],c[1][jj]),flush=True)
+c=z.numbers(y); z.lr=lr; print('last state over sizes: log10k',np.log10(z.k[::6]).round(1),'\n C1',c[0][::6].round(3),'\n C2',c[1][::6].round(3))

@@ -1,0 +1,3 @@
+hand 1 round memory 0.339755, mirror-odd (imaginary) round part -0.035740
+hand -1 round memory 0.339755, mirror-odd (imaginary) round part 0.035740
+G of the other hand = conj: 4.8323804253902894e-17

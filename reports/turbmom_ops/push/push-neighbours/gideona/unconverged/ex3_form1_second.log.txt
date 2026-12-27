@@ -1,0 +1,15 @@
+seed size bias +0.0                res 3e+00 | y U' at .1 .2 .3 .5: 5.268 11.984 15.013 25.714 | size/y: 1.41 0.86 0.62 0.37 | stress by size: 0.02 0.08 0.22 0.27 0.25 0.13 0.03 0.00 | sv 4e-15
+    second start: res 3e+03, largest change of U' 3.0e+01, of counts 2.9e+02
+seed size bias +0.3                res 4e+00 | y U' at .1 .2 .3 .5: 3.634 8.633 5.119 8.017 | size/y: 2.46 1.78 1.44 0.97 | stress by size: 0.00 0.01 0.05 0.06 0.14 0.26 0.31 0.18 | sv 1e-19
+    second start: res 3e+03, largest change of U' 1.2e+02, of counts 2.0e+02
+seed size bias -0.3                res 2e-01 | y U' at .1 .2 .3 .5: 6.526 17.648 26.657 42.576 | size/y: 0.83 0.45 0.31 0.18 | stress by size: 0.15 0.29 0.33 0.17 0.05 0.01 0.00 0.00 | sv 2e-18
+    second start: res 2e+03, largest change of U' 3.0e+02, of counts 3.0e+02
+viscous size halved                res 3e+00 | y U' at .1 .2 .3 .5: 5.240 12.283 15.726 26.851 | size/y: 1.37 0.82 0.59 0.35 | stress by size: 0.02 0.09 0.23 0.27 0.24 0.12 0.03 0.00
+one size smaller allowed           res 1e-01 | y U' at .1 .2 .3 .5: 7.348 15.492 22.034 36.644 | size/y: 0.95 0.59 0.43 0.26 | stress by size: 0.04 0.06 0.16 0.28 0.26 0.15 0.04 0.01 0.00
+size steps finer                   res 2e+00 | y U' at .1 .2 .3 .5: 2.871 10.410 13.064 22.333 | size/y: 1.50 0.94 0.69 0.43 | stress by size: 0.01 0.02 0.03 0.05 0.10 0.10 0.12 0.15 0.14 0.12 0.09 0.05 0.03 0.01 0.00 0.00
+C1 second grid, 60 heights         res 5e-01 | y U' at .1 .2 .3 .5: 8.684 10.313 15.880 26.880 | size/y: 1.12 0.79 0.58 0.35 | stress by size: 0.08 0.10 0.19 0.26 0.23 0.11 0.02 0.00 | sv 4e-16
+    C3 halves: U' changes by 2.2e-01
+q x1.5                             res 3e+00 | y U' at .1 .2 .3 .5: 6.505 14.698 18.659 31.868 | size/y: 1.37 0.84 0.61 0.36 | stress by size: 0.02 0.08 0.22 0.27 0.25 0.13 0.03 0.00
+seeds land nearer                  res 5e+00 | y U' at .1 .2 .3 .5: 4.743 11.746 15.327 25.374 | size/y: 1.36 0.85 0.61 0.37 | stress by size: 0.02 0.08 0.22 0.26 0.25 0.13 0.03 0.00
+C6 stress falls to zero            res 5e+00 | y U' at .1 .2 .3 .5: 5.205 10.758 12.353 17.791 | size/y: 1.40 0.87 0.63 0.38 | stress by size: 0.02 0.07 0.23 0.26 0.25 0.13 0.03 0.00
+time 34 s

@@ -1,0 +1,16 @@
+"""reads process draws, compares with the pair equation (same labels). D^2 from two halves; 95% by resampling draws 2000 times"""
+import numpy as np, sys
+from net import *
+from scipy.integrate import solve_ivp
+def pair(net,kind,form,ts=(2,5,10)):
+    z0=bedS(net); z=z0.scaled(1.); z.labels(.05,15,6); L=z0.L; f=lambda t,y:(lambda R:(L@R+R@H(L)+z.Nf(R,form)).real.ravel())(((lambda q:(q+np.swapaxes(q,1,2))/2)(y.reshape(3,2,2)))+0j)
+    s=solve_ivp(f,(0,ts[-1]),startS(kind,3).real.ravel(),method='RK45',rtol=1e-7,atol=1e-9,t_eval=ts); return s.y.T.reshape(len(ts),3,2,2)
+def stat(fn,Rp,ncp,seed=5):
+    x=np.fromfile(fn).reshape(-1,ncp,3,2,2); rng=np.random.default_rng(seed); out=[]
+    for c in range(ncp):
+        a=x[:,c].reshape(len(x),-1); r=Rp[c].ravel(); n=len(a); d=a-r; nn=r@r
+        def D2(i): w=d[i]; m=w.sum(0); return ((m@m-(w*w).sum())/(n*(n-1)))/nn          # all pairs of different draws: average of every split in halves
+        v=D2(np.arange(n)); b=np.array([D2(rng.integers(0,n,n)) for _ in range(2000)]); 
+        # resampling repeats draws: correct the pair estimate for equal pairs
+        v2=(d*d).sum(1).mean()/n/nn; b=b-v2; sq=lambda q:np.sign(q)*np.sqrt(abs(q)); out.append((sq(v),sq(np.quantile(b,.025)),sq(np.quantile(b,.975)),d.mean(0).reshape(3,2,2).trace(axis1=1,axis2=2)/r.reshape(3,2,2).trace(axis1=1,axis2=2)))
+    return out,len(x)

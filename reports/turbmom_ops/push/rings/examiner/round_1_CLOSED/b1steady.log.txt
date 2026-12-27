@@ -1,0 +1,6 @@
+F1 all fed steady ends 1596 negative <x²y²> 0, T² too large 0, Q too large 24 worst [ 0.234  0.219 -2.781]
+   worst for 2 case 575 False c 262.7 n [1.125 1.046 0.951 1.044 1.187 0.013] F [1.    0.001 0.001 0.001 0.001 0.001]
+F1 some unfed steady ends 5 negative <x²y²> 0, T² too large 0, Q too large 1 worst [ 0.575  0.556 -0.822]
+   worst for 2 case 1078 False c 9.1 n [0.859 1.052 1.104 1.331 1.061 0.896] F [1. 0. 0. 0. 0. 0.]
+F3 all fed steady ends 1439 negative <x²y²> 0, T² too large 0, Q too large 0 worst [0.665 0.474 0.533]
+F3 some unfed steady ends 38 negative <x²y²> 0, T² too large 0, Q too large 0 worst [0.629 0.582 0.555]

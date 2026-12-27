@@ -1,0 +1,47 @@
+"""Slow carrying. (1) Frozen random couplings: response to a held uniform velocity shared through random signs = J1(2x)/x, x=kVt,
+and the like-size memory integral falls as 1/(kV). (2) True fluid trios without walls: effect on R_k of swirls 10,30,300 times larger, fixed
+energy, for one white coupling per trio, three kinds of memory: scalar; matrix on all three legs (7th form's kind); matrix on the carrier
+only. Lopsided smooth R. Memory matrices are made up. No closure is solved."""
+import numpy as np
+from scipy.special import j1
+from scipy.integrate import quad
+rng=np.random.default_rng(3); M=1500
+H=rng.normal(size=(M,M))+1j*rng.normal(size=(M,M)); H=(H+H.conj().T)/2/np.sqrt(M); lam=np.linalg.eigvalsh(H)
+for x in(.5,1,2,4): print("x=%g  random matrix %.4f   J1(2x)/x %.4f   true carrying of one draw: modulus 1"%(x,np.cos(lam*x).mean(),j1(2*x)/x))
+print("integral |J1(2x)/x|^3 dx = %.4f, so like-size memory <= that/(kV)"%quad(lambda x:abs(j1(2*x)/x)**3,0,200,limit=2000)[0])
+P=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+def basis(k):
+    u=np.linalg.svd(P(k))[0][:,:2]; return u
+sh=rng.normal(size=(3,3)); sh=sh@sh.T; sh/=np.trace(sh)
+def R(p): return P(p)@(np.eye(3)/3+sh)@P(p)*(p@p)**(-11/6)
+G0=rng.normal(size=(3,3)); G0=.5*(G0+G0.T); G0/=np.linalg.norm(G0,2)
+def Mm(p,kind): return P(p)@(np.eye(3)+.5*G0*(kind!='scalar'))@P(p)
+def forms(k,p,q,kind):
+    """T[x]_{ijl} acts on conj(a_k)_i a_p_j a_q_l; x = k,p,q; sum over x is zero."""
+    I=np.eye(3); Cq,Cp,Ck=[Mm(z,kind) if kind=='carrier' else P(z) for z in(q,p,k)]
+    cq=-1j*np.einsum('l,ij->ijl',k@Cq,I); cp=-1j*np.einsum('j,il->ijl',k@Cp,I); ck=1j*np.einsum('i,jl->ijl',p@Ck,I)
+    T=[cq+cp,-cq+ck,-cp-ck]
+    if kind=='all legs': T=[np.einsum('ijl,ia,jb,lc->abc',x,Mm(k,kind),Mm(p,kind),Mm(q,kind)) for x in T]
+    return [np.einsum('ijl,ia,jb,lc->abc',x,P(k),P(p),P(q)) for x in T]
+def Nk(k,p,q,Rq,kind):
+    a,b,g=forms(k,p,q,kind); Rk,Rp=R(k),R(p)
+    gain=np.einsum('ijl,mno,jn,lo->im',a,a.conj(),Rp,Rq)
+    A=.5*(np.einsum('ijl,mjo,lo->im',a,b.conj(),Rq)+np.einsum('ijl,mnl,jn->im',a,g.conj(),Rp))
+    return gain+A@Rk+Rk@A.conj().T
+k=np.array([1.,.4,-.3]); dirs=rng.normal(size=(12,3)); dirs/=np.linalg.norm(dirs,axis=1)[:,None]
+scale=None
+for kind in('scalar','all legs','carrier'):
+    r=[]
+    for ratio in(10,30,300,3000):
+        tot=0
+        for d in dirs:
+            for s in(1,-1):
+                q=s*d*np.linalg.norm(k)/ratio; Rq=P(q)/2/24        # fixed energy, whatever the size
+                tot=tot+Nk(k,k-q,q,Rq,kind)
+        r.append(np.linalg.norm(tot)/(np.linalg.norm(R(k))*(k@k)))
+    print("%-9s effect on R_k / (k^2 V^2 R_k) at ratio 10,30,300,3000:"%kind," ".join("%.2e"%x for x in r),"  fall 30->300: %.3g"%(r[1]/r[2]))
+p=np.array([.7,-.5,.2]);print("sum of the three forms:",max(abs(sum(forms(k,p,k-p,x))).max() for x in('scalar','all legs','carrier')))
+# (3) heights: uniform velocity V, carried legs with memory X=M^H M: rate -(kV)^2/2 [X,[X,R]]; zero for all R only if X is a number
+X=np.diag(np.linspace(.3,1,6)); W=rng.normal(size=(6,3)); W=W@W.T
+c=lambda a,b:a@b-b@a
+print("heights: uniform velocity, height-dependent memory on carried legs: %.3f of R; number: %.1e"%(np.linalg.norm(.5*c(X,c(X,W)))/np.linalg.norm(W),np.linalg.norm(c(np.eye(6)*.6,c(np.eye(6)*.6,W)))))

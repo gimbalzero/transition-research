@@ -1,0 +1,21 @@
+# F4 and its moved choices, F3 and F3 moved, F1, on the new nets
+import sys; from setup import *; from f4 import steady4,Net4; from multiprocessing import Pool
+V={'F4':{},'F4up':dict(rho=1.5),'F4dn':dict(rho=1/1.5),'F4w6':dict(w=(.4,.6)),'F4w4':dict(w=(.6,.4)),'F3':{},'F3up':dict(g=1.5),'F3dn':dict(g=1/1.5),'F1':{}}
+def one(j):
+    kind,s,g,nm=j; r={}; kw=V[nm]
+    if kind=='six': As,n,F,o=six(s); As=dict(zip('+-',As)); trs=TR
+    else: As,trs,n,F,o=big_(s)
+    c=o['res'].get(g,{}).get('c') if g in G else float(g)*o['c0']
+    if c is None: return j,None
+    for k,A in As.items():
+        x=steady4(A,trs,n,F,c,**kw) if nm[:2]=='F4' else steady(Net(A,trs,n,F),c,nm[:2],**kw)
+        if x is None: r[k]=None; continue
+        N=Net(A,trs,n,F); r[k]=dict(h=hh(N,x[0]) if g in G else float(c*(N.Gm@x[1])[F<1].sum()),E=x[0].tolist(),T=x[1].tolist())
+    return j,r
+if __name__=='__main__':
+    J=[('six',s,g,m) for m in V for g in G+(('0.02','0.01') if m in('F4','F3','F1') else ()) for s in range(2061,2121)]+[('large',s,g,m) for m in V if not(len(sys.argv)>1) for g in G for s in X['large']]; R={}
+    with Pool(4) as p:
+        for i,(j,r) in enumerate(p.imap_unordered(one,J)):
+            R['|'.join(map(str,j))]=r
+            if i%50==0: json.dump(R,open('res/forms4.json','w'))
+    json.dump(R,open('res/forms4.json','w')); print(len(R),'no answer',sum(v is not None and any(q is None for q in v.values()) for v in R.values()))

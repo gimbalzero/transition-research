@@ -1,0 +1,13 @@
+# D1 for F4 in detail: which averages move, author's script on the worst, and why (is it the U energy or only its presence?)
+from rest import *; import forms2 as c2
+w=[]
+for s in range(2306,2311):
+    A0,n,F,kap,build=cnet(s); o=X['complex'][str(s)]
+    for sg in (0,1):
+        A=A0 if sg==0 else flip(A0,o['busiest']); trs,B=build(A); c=o['c']; E0,T0=steady4(B[:16],trs[:16],np.r_[n,n],np.r_[F,F],c)
+        for rate in (.01,.1,1,10,30):
+            FU=(rate*n.mean()/(c*np.sqrt((kap**2).mean())))**2; E,T=steady4(B,trs,np.r_[n,n,.01*n.mean()],np.r_[F,F,FU],c); d=abs(T[:16]-T0); r=d/abs(T0); k=int(np.where(abs(T0)>1e-3*abs(T0).max(),r,0).argmax()); w.append((s,sg,rate,abs(E[:12]/E0-1).max(),r[k],abs(T0[k])/abs(T0).max(),d.max()/abs(T0).max(),r.max()))
+w=np.array(w)
+for q in (.01,.1,1,10,30): z=w[w[:,2]==q]; i=z[:,4].argmax(); print('turning',q,'E moves at most %.1e; T: worst relative %.1e on a trio average that is %.1e of the largest (net %d); worst change over the largest T %.1e'%(z[:,3].max(),z[i,4],z[i,5],z[i,0],z[:,6].max()),'counting even smaller ones %.1e'%z[:,7].max())
+i=w[w[:,2]==1][:,4].argmax(); s,sg=int(w[w[:,2]==1][i,0]),int(w[w[:,2]==1][i,1]); A,n,F,kap,build=cnet(s); o=X['complex'][str(s)]; A=A if sg==0 else flip(A,o['busiest']); trs,B=build(A); c=o['c']; FU=(n.mean()/(c*np.sqrt((kap**2).mean())))**2
+E0,T0=c2.solve(B[:16],trs[:16],np.r_[n,n],np.r_[F,F],c); E,T=c2.solve(B,trs,np.r_[n,n,.01*n.mean()],np.r_[F,F,FU],c); g=abs(T0)>1e-3*abs(T0).max(); print('author script, net',s,'E %.1e T %.1e'%(abs(E[:12]/E0-1).max(),abs(T[:16]/T0-1)[g].max()))

@@ -1,0 +1,14 @@
+import numpy as np, sys
+sys.argv=['x','5']
+from common import *
+from fast import *
+from brute import brute
+from turbmom.pair_sum import Axis
+def st(x0): return lambda x,z:np.exp(-(0.5*np.log((z*z+1e-12)/36))**2/(2*.25))*(1+(x/x0)**2)**(-1.5)*cut(x*x+z*z)
+Eb={'streak kx0=%.2f'%v:st(v) for v in (0.45,0.6,0.8)}
+Eb.update({'ring k=5 s=%.2f'%s:(lambda s:lambda x,z:lg(x*x+z*z,5,s)*cut(x*x+z*z))(s) for s in (0.2,0.25)})
+k=np.sinh(np.linspace(0,np.arcsinh(50),14))
+ref=brute(list(Eb),Eb,AGES,48,k)
+for r in (28,36):
+    ax=Axis(14,50.0,r); F=fast(ax,list(Eb),Eb,AGES,np.float64)
+    for a,n in enumerate(Eb): print('r=%d %-16s summed %s'%(r,n,' '.join('%.2f'%(100*v) for v in err(F[a].sum(0),ref[a].sum(0),ax.k))))

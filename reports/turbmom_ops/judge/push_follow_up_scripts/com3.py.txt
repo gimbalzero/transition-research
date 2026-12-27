@@ -1,0 +1,30 @@
+import os,sys,time; os.environ["OPENBLAS_NUM_THREADS"]="1"
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[H+"/co3/"+p for p in("src","tools","validation")]
+import numpy as np
+from b1d_row_guard import RowGuard,NearRow,Incomplete
+from turbmom import v2_bench as B,v2_bench_cap as K,v2_bench_run as Go
+from turbmom.pair_sum_bench import cap_one
+from turbmom.v2_follow import Follow,sym
+K.one=cap_one; Kx,Kz,box,Nv=Go.SIZES["test"]
+ch=B.Channel(B.Even(Kx,Kz,np.pi,np.pi/2),Nv,1/20.,threads=1); s=B.ages(*Go.AGES["plan"]); w=B.weights(s); Q1=Go.start_stirring(ch); Q1=Q1/ch.total(Q1)
+closed=open(H+"/t/guard_%d.closed"%os.getpid(),"a"); guard=RowGuard("gawain",log=lambda *a:print(*a,file=closed,flush=True))
+def solve(U,R,q,E,line=1e-3,cap=True,F=None,most=25,border=1e-6):
+    F=F or Follow(ch,B.Form1c(cap=cap,border=border),s,w,Q1)
+    with guard.solve("plane",Re_tau=20.) as g:
+        U1,R1,q1,m,ok=F.settle(U,R,q,E,line,most)
+        try:
+            if ok: g.result(Re_tau=20.,Re_b=float(ch.w@(ch.phi@U1)/2*20))
+            else: g.failed("no")
+        except Incomplete: g.failed("refused"); return None,None,None,None,"refused"
+    return U1,R1,q1,m,ok
+def own(U,R,q,cap=True,border=1e-6):
+    """own residual: bench's evaluation, each energy budget by its own route"""
+    ev=B.evaluate(ch,B.Form1c(cap=cap,border=border),U,R,s); dR,dU=B.residual(ch,ev,U,R,q*Q1); dR[:,0]=0
+    make=float(-2*(ch.w[:ch.nh]*ch.stress(R)*(ch.dphi@U)[:ch.nh]).sum()); stir=q*ch.total(Q1)
+    rate=float((ch.mult*np.abs(np.linalg.eigvalsh(dR)).sum((0,-1))).sum()/2)/(abs(make)+abs(stir))
+    loss=2*ch.total(ch.visc@R)*ch.nu if False else 2*ch.total(ch.visc@R)
+    return rate, float(np.abs(dU).max()), (make+stir-loss)/(abs(make)+abs(stir)), float(ch.total(B.exchange(ev,R)))/(abs(make)+abs(stir))
+def stirred(E=6.):
+    U,R=Go.start(ch,E); q=float(ch.total(ch.visc@R))*2
+    U,R,q,m,ok=solve(U,R,q,E,cap=False); assert ok is True,ok
+    return solve(U,R,q,E)

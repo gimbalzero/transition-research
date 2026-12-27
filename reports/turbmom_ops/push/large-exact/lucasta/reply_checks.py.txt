@@ -1,0 +1,36 @@
+"""Checks for the reply. (1) form 3: does lam exist? linear one-variable parent; (2) three swirls carried by a longer one: legs + cross terms;
+(3) form 3 operation count with r = 4 (same assumptions as count.py)."""
+import numpy as np, math
+rng=np.random.default_rng(3)
+# (1) dG = -(a + lam c) G dt - e dt + sqrt(2f) dW ,  e = replayed remainder: variance s2, forgetting rate b, unrelated to G's past.
+def state(lam,a,c,f,s2,b):
+    A=np.array([[-(a+lam*c),-1.],[0.,-b]]); Q=np.diag([2*f,2*b*s2]); I=np.eye(2)
+    return np.linalg.solve(np.kron(A,I)+np.kron(I,A),-Q.ravel()).reshape(2,2)
+def gap(lam,p):                       # band's loss through T minus next band's take ( = c<GG>, exact for least squares on the same record)
+    a,c,f,s2,b=p; S=state(lam,*p); return lam*c*S[0,0]+S[0,1]-c*S[0,0]
+ok=0; lo=9; hi=0; n=2000
+for _ in range(n):
+    p=np.exp(rng.normal(size=5)); g=np.array([gap(l,p) for l in np.linspace(0,1,11)])
+    a,c,f,s2,b=p; h=lambda l:c*(l-1)*f-s2*(a+c)/(a+l*c+b)
+    l1=1; l2=2
+    while h(l2)<0: l2*=2
+    for _ in range(80):
+        m=(l1+l2)/2
+        if h(m)<0: l1=m
+        else: l2=m
+    ok+=(abs(gap(l2,p))<1e-8*(1+c*state(l2,*p)[0,0])) and (g<0).all(); lo=min(lo,l2); hi=max(hi,l2)
+print("lam: %d of %d settings have one root above 1 and none in 0..1; smallest %.3f largest %.1f"%(ok,n,lo,hi))
+for f in (1,.1,.01,.001):
+    p=(1,1,f,1,1); L=np.linspace(1,1e4,1)
+    a,c,_,s2,b=p; r=np.roots([c*c*f, c*f*(a+b)-c*c*f, -c*f*(a+b)-s2*(a+c)]); print("   own supply f = %5.3f: lam = %.2f"%(f,max(r.real)))
+# (2) loss of <u_k u_p u_q> by a longer wave P with velocity along v (v.P=0): legs -(1/2) sum (j.v)^2, cross - sum_{i<j} (i.v)(j.v)  (T taken smooth on the scale P)
+r=[]
+for _ in range(1000):
+    k,p=rng.normal(size=(2,3)); q=-k-p; v=rng.normal(size=3); x=np.array([k@v,p@v,q@v]); legs=(x**2).sum()/2; cross=x[0]*x[1]+x[0]*x[2]+x[1]*x[2]; r.append(abs(legs+cross)/legs)
+print("very long carrier: |legs + cross| / legs at most %.0e, legs alone 1"%max(r))
+# (3)
+one=48**3*530*3*100*500/1e9/3600; prev=None
+for re in (180,700,1000,5000,50000):
+    L=max(1,math.ceil(math.log(re/25)/math.log(4))); c=3*one*L*(L+1)/2
+    print("r=4  Re %6d levels %d  %.0f core hours"%(re,L,c), "" if prev is None else "growth %.2f"%(math.log(c/prev[1])/math.log(re/prev[0]))); prev=(re,c)
+print("shortest length that can live on the mean alone: %.1f wall units"%(2*math.pi/math.sqrt(.5)))

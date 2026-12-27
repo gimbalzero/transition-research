@@ -1,0 +1,2 @@
+T=1.0 l^2/(pi^2 nu): left -0.006384 right -0.006384; middle t/(nu U') 2.49; S before / U': middle 1.86, weighted with moved momentum 1.39
+T=0.3 l^2/(pi^2 nu): left -0.000971 right -0.000970; middle t/(nu U') 30.91; S before / U': middle 3.45, weighted with moved momentum 1.50

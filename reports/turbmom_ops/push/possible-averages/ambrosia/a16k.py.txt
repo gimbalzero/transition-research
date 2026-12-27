@@ -1,0 +1,50 @@
+"""A16 way 2: Annika's program (round state, memory, fading of lopsided stirrers) with my table for the legs; present state everywhere, no straining in the trio.
+usage: a16.py nk nt label [ns ng]"""
+import sys,time,pickle,os; import prog2; from prog2 import *; import w1table
+nk,nt=int(sys.argv[1]),int(sys.argv[2]); ns,ng=(int(x) for x in sys.argv[3:5]) if len(sys.argv)>3 else (4,8); t0=time.time()
+z=Closure(.0015,6.,nk,nt,ns=ns,ng=ng,visc=1.); z.geo(); T7=[]
+for a in range(0,0):
+    s=slice(a,a+4000); T7.append(w1table.table(z.k[z.i[s]],z.p[s],z.q[s],'W1')[1])
+cG0=z.cG.copy(); print('table',len(z.i),'%.0fs'%(time.time()-t0),flush=True)
+kf=.0063
+for it in range(6):
+    z.steady(kf,.3)
+    if abs(z.num['R']/285-1)<.003: break
+    kf*=(z.num['R']/285)**1.5
+print({a:round(float(b),5) for a,b in z.num.items()},'kf %.5f'%kf,'%.0fs'%(time.time()-t0),flush=True); lr0=z.lr.copy()
+n=z.n; fF=np.exp(-.5*(np.log(z.k/kf)/.3)**2); fF/=z.quad@fF; fr=fF/(4*np.pi*z.k**2)
+if nk==60: np.savez('round.npz',k=z.k,lr=lr0,fr=np.maximum(fr,1e-300))
+def system(form,change=True,exch=True):
+    """dy/dt = f - A y with the present round state z.lr"""
+    f=np.concatenate([-np.ones(n),z.slope]); M=np.zeros((2*n,2*n))
+    if exch:
+        if change:
+            r=z.r; G=np.exp(-z.P); I=G@z.C.T; j=np.arange(n); eA=np.zeros((n,z.nt,2*n)); eB=eA.copy(); eA[j,:,j]=2*r[:,None]*I; eB[j,:,j+n]=r[:,None]*I; L=[0*eA,0*eA]
+            op=lambda M_,x:(M_@x.transpose(1,0,2).reshape(z.nt,-1)).reshape(z.nt,n,-1).transpose(1,0,2); mul=lambda K,x:(K@x.reshape(n,-1)).reshape(x.shape)
+            for it in range(200):
+                a=eA-r[:,None,None]*op(z.C,G[:,:,None]*L[0]); b=eB-r[:,None,None]*op(z.C,G[:,:,None]*L[1]); new=[op(z.C,mul(z.K[1],a)+mul(z.K[2],b)),op(z.C,mul(z.K[3],a)+mul(z.K[4],b))]
+                off=max(np.abs((x-y)*G[:,:,None]).max() for x,y in zip(new,L))/max(np.abs(x*G[:,:,None]).max() for x in new); L=new
+                if off<1e-8: break
+        for a in range(2):
+            for b in range(2):
+                M[a*n:(a+1)*n,b*n:(b+1)*n]+=z.Y[a,b]@z.wt
+                if change: M[a*n:(a+1)*n]+=np.einsum('ijt,jtm->im',z.V[a,b]*z.wt,L[b],optimize=True)
+    return f,np.diag(2*z.visc*np.tile(z.k**2,2))-M
+def window(y):
+    x=np.arange(4,17)*4.30e-3; c=z.numbers(y); return [float(CubicSpline(z.L,v)(np.log(x)).mean()) for v in c]
+def setform(form): z.cG=cG1 if form=='W1' else cG0
+from scipy.linalg import expm
+S=.0319; T=2/S
+def kept(form,T,**kw):
+    f,A=system(form,**kw); B=np.zeros((2*n+1,2*n+1)); B[:2*n,:2*n]=-A*T; B[:2*n,2*n]=f*T; return window(expm(B)[:2*n,2*n]),window(np.linalg.solve(A,f)),np.linalg.eigvals(-A).real.max()
+def stopped(steps,st):
+    lr=lr0.copy(); y=np.zeros(2*n); dt=T/steps
+    for i in range(steps):
+        z.memory(np.exp(lr)); th=z.theta(); X,J=z.transfer(lr,th,True); r=np.exp(lr); g0=X/r-2*z.k**2; A_=J/r[:,None]-np.diag(X/r)
+        lrm=lr+np.linalg.solve(np.eye(n)*2/dt-A_,g0); z.memory(np.exp(lrm)); X,J=z.transfer(lrm,z.theta(),True); r=np.exp(lrm); gm=X/r-2*z.k**2; A_=J/r[:,None]-np.diag(X/r)
+        lrn=lr+np.linalg.solve(np.eye(n)/dt-A_/2,gm-A_@(lrm-lr)); z.assemble(lrm); A,f=z.solve(st,0.,want=True); A=A+np.diag(np.tile((lrn-lr)/dt,2)); y=np.linalg.solve(np.eye(2*n)+dt/2*A,(np.eye(2*n)-dt/2*A)@y+dt*f); lr=lrn
+    z.r=np.exp(lr); eps=2*z.quad@(z.k**4*4*np.pi*np.exp(lr)); c=window(y); return c,eps
+for st in('K1','K05'):
+    z.memory(np.exp(lr0)); z.assemble(lr0); A,f=z.solve(st,0.,want=True); B=np.zeros((2*n+1,2*n+1)); B[:2*n,:2*n]=-A*T; B[:2*n,2*n]=f*T; print('Kaneda (own equations, present state, shear in the memory at every age)',st,'KEPT C1 %.4f C2 %.4f'%tuple(window(expm(B)[:2*n,2*n])),flush=True)
+    c,e=stopped(20,st); print('Kaneda',st,'STOPPED C1 %.4f C2 %.4f (scaled with final eps %.4f %.4f)'%(*c,c[0]/e**(1/3),c[1]/e**(1/3)),flush=True)
+z.memory(np.exp(lr0)); z.assemble(lr0); z.fading(z.r); print('control 1c settled',window(z.solve('1c',0.)))

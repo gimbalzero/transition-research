@@ -1,0 +1,8 @@
+# F4: my program against the author's, outside seeds 3001 to 3004 and a six-corner net; rhs too
+import time; from f4 import *; from net import net,TR,Bt; from lib import big; import forms2 as c2
+for s in (3001,3002,3003,3004,'big'):
+    if s=='big': trs,A,n,F,ed,m=big(6,5001); c0=.8
+    else: A,n,F=net(s); trs=TR; c0=1/np.sqrt(abs(A).max()*abs(Bt(A,F)).max()/n.mean()**2)
+    for g in (.5,2,8):
+        t=time.time(); x=steady4(A,trs,n,F,g*c0); t1=time.time()-t; t=time.time(); E,T=c2.solve(A,trs,n,F,g*c0); N=Net4(A,trs,n,F); y=np.r_[np.log(E)/2+.1*np.sin(np.arange(len(n))),.2*np.cos(np.arange(len(trs)))]
+        a,b=N.rhs(y,g*c0),c2.rhs(c2.Net2(A,trs),n,F,g*c0)(0,y); print(s,g,'E %.0e T %.0e rhs %.0e'%(abs(x[0]/E-1).max(),abs(x[1]-T).max(),abs(a-b).max()),'%.1fs %.1fs'%(t1,time.time()-t),flush=True)

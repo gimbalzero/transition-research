@@ -1,0 +1,4 @@
+commit 6ce4e8f; cmd: tools/exact_check_chain.sh runs/exact/D runs/exact/Dsums 310 EVERYTHING-IS-CLEARED; env: OMP_NUM_THREADS=1 
+commit 6ce4e8f 2026-12-26T14:59:58Z
+tools/exact_check_chain.sh: line 15:  3438 Killed                  $t sample "$RUN" "$OUT" --Nv $Nv --t0 10 --t1 "$T1" --blocks 20 --share $i 4
+DONE exit 137

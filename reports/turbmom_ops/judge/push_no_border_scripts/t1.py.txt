@@ -1,0 +1,17 @@
+from ph import *
+rng=np.random.default_rng(77); c=lambda *s:(rng.normal(size=s)+1j*rng.normal(size=s))/2**.5
+print("Q1: n,m A(n x m), rankB | cut | gap (f-g)/f | |K|-1 | |MB-T_proj|/|B| | formula on Q")
+for n,m,rb,low in [(3,3,3,.1),(4,4,4,1e-2),(4,7,4,1e-1),(5,5,2,1e-2),(5,5,1,1e-1),(6,6,6,1e-3),(6,6,3,1e-3),(4,6,2,1e-2)]:
+    for sc in (.8,1.6,4):
+        D=np.sqrt(np.geomspace(1,low,n)); A=D[:,None]*c(n,m)/m**.5; B=sc*D[:,None]**.5*c(n,rb)/rb**.5
+        # B n x rb ; K m x rb
+        R,S=A@H(A),B@H(B); M=cap(R,S); K=np.linalg.pinv(A)@M@B; gap=(fval(R,S,M)-gval(A,B,clip(K)))/fval(R,S,M)
+        e,U=np.linalg.eigh(M);Q=U[:,e<1-1e-6]; T=A@near(A,B)
+        m_=H(Q)@M@Q; q=np.abs(m_@H(Q)@S@Q@m_-H(Q)@R@Q).max() if Q.shape[1] else 0
+        print(n,m,rb,"|",Q.shape[1],"| %.0e | %.0e | %.0e | %.0e"%(gap,np.linalg.norm(K,2)-1,np.linalg.norm(M@B-T)/np.linalg.norm(B),q))
+print("ties: S=R on a subspace (r s =1 exactly), commuting: M should be 1 there")
+R=np.diag([1,.5,.1])+0j;S=np.diag([4,.5,.05])+0j;print(np.round(np.diag(cap(R,S)).real,6), "exact .5 1 1")
+print("singular R as limit: R=diag(R1,0), generic full-rank S; and MB vs T at A singular")
+A0=c(4,4);A0[3]=0;B=2*c(4,4);T0=A0@near(A0,B)
+for d in (1e-2,1e-4,1e-6):
+    M=cap(A0@H(A0)+d*np.eye(4),B@H(B)); print("  delta %.0e |MB-T0|/|B| %.1e"%(d,np.linalg.norm(M@B-T0)/np.linalg.norm(B)))

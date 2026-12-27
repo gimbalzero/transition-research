@@ -1,0 +1,9 @@
+grid (60, 60, 30)  round coefficient C0/(r k^(16/3)) = 13.27953
+  x=0.00  U1 = +0.1641 A +0.4180 B ;  U2 = +1.5898 A -0.0449 B
+  x=0.33  U1 = +0.1459 A +0.3648 B ;  U2 = +1.3863 A -0.0365 B
+  x=0.67  U1 = +0.1641 A +0.4180 B ;  U2 = +1.5898 A -0.0449 B
+grid (120, 120, 40)  round coefficient C0/(r k^(16/3)) = 13.27953
+  x=0.00  U1 = +0.1641 A +0.4180 B ;  U2 = +1.5898 A -0.0449 B
+  x=0.33  U1 = +0.1459 A +0.3648 B ;  U2 = +1.3863 A -0.0365 B
+  x=0.67  U1 = +0.1641 A +0.4180 B ;  U2 = +1.5898 A -0.0449 B
+own-energy rate (squared rate ~ tr R_k), any x:  U1 = 0 ; U2 = -1 A +1 B.   held: 0.  half: half of the above.

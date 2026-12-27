@@ -1,0 +1,39 @@
+P/E at E=0 24.9769; straight line miss 2.1e-16; slope -7.839804 against -2 int(rho-mean)^2/nu -7.839804; root E_d 3.1859e+00
+energy made by N 6.4e-17; lowest eigenvalue after a step -2.1e-19; steady miss at (R_d,U_d) 0.0e+00
+(-1, -1) det n*(2*P**2 + n**2)*(-2*P**4*S + 8*P**4*n + 6*P**2*n**3 + n**5)  zero at S = [n*(2*P**2 + n**2)*(4*P**2 + n**2)/(2*P**4)]
+(1, 1) det n*(2*P**2 + n**2)*(2*P**4*S + 8*P**4*n + 6*P**2*n**3 + n**5)  zero at S = []
+(1, -1) det (2*P**4 + 4*P**2*n**2 + n**4)**2  zero at S = []
+(-1, 1) det (2*P**4 + 4*P**2*n**2 + n**4)**2  zero at S = []
+formula - root: 0
+n 1 P 1 f/(nu Sc) 1.05 nu 0.01  uv<0 True  largest growth rate -0.0050
+n 1 P 1 f/(nu Sc) 1.05 nu 1  uv<0 True  largest growth rate -0.0511
+n 1 P 1 f/(nu Sc) 2 nu 0.01  uv<0 True  largest growth rate -0.0048
+n 1 P 1 f/(nu Sc) 2 nu 1  uv<0 True  largest growth rate -0.3853
+n 1 P 1 f/(nu Sc) 10 nu 0.01  uv<0 True  largest growth rate -0.0032
+n 1 P 1 f/(nu Sc) 10 nu 1  uv<0 True  largest growth rate -0.2798
+n 1 P 1 f/(nu Sc) 100 nu 0.01  uv<0 True  largest growth rate -0.0096
+n 1 P 1 f/(nu Sc) 100 nu 1  uv<0 True  largest growth rate -0.2905
+n 1 P 3 f/(nu Sc) 1.05 nu 0.01  uv<0 True  largest growth rate -0.0050
+n 1 P 3 f/(nu Sc) 1.05 nu 1  uv<0 True  largest growth rate -0.0956
+n 1 P 3 f/(nu Sc) 2 nu 0.01  uv<0 True  largest growth rate -0.0048
+n 1 P 3 f/(nu Sc) 2 nu 1  uv<0 True  largest growth rate -0.4571
+n 1 P 3 f/(nu Sc) 10 nu 0.01  uv<0 True  largest growth rate -0.0034
+n 1 P 3 f/(nu Sc) 10 nu 1  uv<0 True  largest growth rate -0.2834
+n 1 P 3 f/(nu Sc) 100 nu 0.01  uv<0 True  largest growth rate 0.0098
+n 1 P 3 f/(nu Sc) 100 nu 1  uv<0 True  largest growth rate -0.2835
+n 1 P 0.4 f/(nu Sc) 1.05 nu 0.01  uv<0 True  largest growth rate -0.0050
+n 1 P 0.4 f/(nu Sc) 1.05 nu 1  uv<0 True  largest growth rate -0.0276
+n 1 P 0.4 f/(nu Sc) 2 nu 0.01  uv<0 True  largest growth rate -0.0049
+n 1 P 0.4 f/(nu Sc) 2 nu 1  uv<0 True  largest growth rate -0.3447
+n 1 P 0.4 f/(nu Sc) 10 nu 0.01  uv<0 True  largest growth rate -0.0046
+n 1 P 0.4 f/(nu Sc) 10 nu 1  uv<0 True  largest growth rate -0.2794
+n 1 P 0.4 f/(nu Sc) 100 nu 0.01  uv<0 True  largest growth rate -0.0373
+n 1 P 0.4 f/(nu Sc) 100 nu 1  uv<0 True  largest growth rate -0.2911
+n 1 P 10 f/(nu Sc) 1.05 nu 0.01  uv<0 True  largest growth rate -0.0050
+n 1 P 10 f/(nu Sc) 1.05 nu 1  uv<0 True  largest growth rate -0.1108
+n 1 P 10 f/(nu Sc) 2 nu 0.01  uv<0 True  largest growth rate -0.0050
+n 1 P 10 f/(nu Sc) 2 nu 1  uv<0 True  largest growth rate -0.4951
+n 1 P 10 f/(nu Sc) 10 nu 0.01  uv<0 True  largest growth rate -0.0048
+n 1 P 10 f/(nu Sc) 10 nu 1  uv<0 True  largest growth rate -0.4563
+n 1 P 10 f/(nu Sc) 100 nu 0.01  uv<0 True  largest growth rate -0.0026
+n 1 P 10 f/(nu Sc) 100 nu 1  uv<0 True  largest growth rate -0.1872

@@ -1,0 +1,21 @@
+from net import *
+z0=bedS(1001); z=z0.scaled(1.); z.labels(.02,60,12); L=z.L; f=lambda R:L@R+R@H(L)+z.Nf(R,'W0')
+R=startS('i',3); t=0; h=.02
+from numpy.linalg import eigvalsh
+while t<11.5: 
+    k1=f(R);k2=f(R+h/2*k1);k3=f(R+h/2*k2);k4=f(R+h*k3); R=R+h/6*(k1+2*k2+2*k3+k4); t+=h
+    if abs(t/1-round(t))<1e-9: print('%.2f'%t,'trace',np.einsum('aii->a',R).real.round(3),'lmin',eigvalsh(R)[:,0].round(4))
+# Jacobian spectrum at this state
+R=(R+H(R)).real/2; idx=[(a,i,j) for a in range(3) for i,j in((0,0),(0,1),(1,1))]
+def vec(M): return np.array([M[i].real for i in idx])
+def mat(v):
+    M=np.zeros((3,2,2),complex)
+    for x,(a,i,j) in zip(v,idx): M[a,i,j]=x;M[a,j,i]=x
+    return M
+v=vec(R); J=np.array([(vec(f(mat(v+1e-5*e)))-vec(f(mat(v-1e-5*e))))/2e-5 for e in np.eye(9)]).T; print('t',t,'Jacobian eigenvalues',np.sort_complex(np.linalg.eigvals(J)).round(2))
+for m in(12,24,48,96): z.labels(.02 if m<48 else .002,60,m); N=z.Nf(R+0j,'W0'); print('labels',m,'N',np.linalg.norm(N))
+from scipy.integrate import solve_ivp
+import time
+for m,s0 in((12,.02),):
+    z.labels(s0,60,m); t0=time.time(); s=solve_ivp(lambda t,y:vec(f(mat(y))),(0,13.5),vec(startS('i',3)),method='LSODA',rtol=1e-6,atol=1e-8,t_eval=[5,10,11,11.5,12,12.5,13,13.5]); print(s.message,s.nfev,'%.1fs'%(time.time()-t0))
+    for t,y in zip(s.t,s.y.T): M=mat(y).real; A=z.memory(M+0j); print(t,'trace %.5g'%np.einsum('aii->',M),'lmin/trace %.3e'%(eigvalsh(M).min()/np.einsum('aii->',M)),'max h rate',np.linalg.norm(z.hrate(A[0],M+0j)).round(1))

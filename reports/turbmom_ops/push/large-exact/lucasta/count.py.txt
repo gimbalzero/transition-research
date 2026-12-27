@@ -1,0 +1,18 @@
+"""Published numbers put side by side, border bound, and operation counts. Arithmetic only."""
+from math import log,exp
+print("height where the restricted line crosses 2.5 ln y+ + 5.1:")
+for n,k,C in (("all waves",.77,14.),("one wave",.53,6.6)): print("  ",n,"ln y+ = %.2f, y+ = %.0f"%((C-5.1)/(2.5-1/k),exp((C-5.1)/(2.5-1/k))))
+for n,l,re in (("Bretheim kx 7",7,180),("Bretheim kx 10.5",10.5,260),("Bretheim kx 14",14,340),("Farrell kx 12",12,970.2),("Farrell longest kx 2",2,882.4)): print("  ",n,"length in wall units %.0f"%(6.28319/l*re))
+print("payment share, Couette R 600 (Nikolaidis): %.2f of all losses; take %.4f, losses %.4f"%(.0386/(.0386+.0646),.0985,.0386+.0646))
+print("border bound at Re_tau 700, sizes h to 10 wall units: steps of 1.5 = %.1f, times 0.019 = %.2f"%(log(70)/log(1.5),.019*log(70)/log(1.5)))
+print("Form 2, core hours: 1c without cap (middle 15 at 180, 90 of which 70 no cap at 1000, 560 at 5000) + memory step x 24 levels")
+for re,nc,full in ((180,15,21),(1000,70,90),(5000,560,610)):
+    mem=.01*full*24; print("   Re %5d: %.0f (no cap) .. %.0f (cap)"%(re,nc+mem,full+mem))
+print("Form 3: tile 48^3, 530 ops x 3 stages, 100 steps a turnover, 500 turnovers, 3 rounds; tiles = L(L+1)/2, sizes h/2^n down to 25 wall units")
+import math
+pts=48**3; one=pts*530*3*100*500/1e9/3600
+prev=None
+for re in (180,700,1000,5000,50000):
+    L=max(1,math.ceil(log(re/25)/log(2))); t=L*(L+1)/2; c=3*one*t
+    g="" if prev is None else " local growth %.2f"%(log(c/prev[1])/log(re/prev[0])); prev=(re,c)
+    print("   Re %6d levels %d tiles %d  %.0f core hours (one tile, one round %.1f)%s"%(re,L,t,c,one,g))

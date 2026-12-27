@@ -1,0 +1,131 @@
+"""Florian, checks for card.md. Made-up bursts on a line; no flow solved, no slope or friction.
+Units: mean shear U'=1. Column = cells on a ring; V = y + r(y), r periodic. A burst replaces V by its mean on an interval."""
+import numpy as np, sympy as sp, time
+T0 = time.time()
+def head(s): print("\n== " + s)
+
+# ---------------------------------------------------------------- 1
+head("1  one burst on a made-up profile: identities (exact)")
+rng = np.random.default_rng(1)
+n, dy = 400, 1/400
+y = (np.arange(n)+.5)*dy - .5
+V = np.cumsum(rng.exponential(size=n)**3); V = V/V[-1]
+dV = V.mean()-V
+Phi_edge = np.concatenate([[0], np.cumsum(dV)*dy])           # Phi' = dV, Phi = 0 at both ends
+M = (Phi_edge[1:]+Phi_edge[:-1]).sum()*dy/2
+W = .5*((V-V.mean())**2).sum()*dy
+SPhi = 12*M
+print("int Phi = %.6f, int yV = %.6f, Phi at far end %.1e" % (M, (y*V).sum()*dy, Phi_edge[-1]))
+print("W = %.6f >= S_Phi^2 l^3/24 = %.6f ; W <= dV^2 l/8 = %.6f" % (W, SPhi**2/24, 1/8))
+Y = sp.symbols('y'); print("uniform shear: W =", sp.integrate(Y**2, (Y,-sp.S.Half,sp.S.Half))/2, " central step, same velocity difference: W =", sp.Rational(1,2)*sp.Rational(1,4))
+
+# ---------------------------------------------------------------- 2
+class Ring:
+    def __init__(s, N, dy): s.N, s.dy, s.r = N, dy, np.zeros(N); s.reset()
+    def reset(s): s.m=s.m2=s.w=s.k=s.wt=s.step=0.; s.e0=.5*(s.r**2).sum()*s.dy
+    def moment(s, a, L):
+        i = (a+np.arange(L)) % s.N; yy = (np.arange(L)-(L-1)/2)*s.dy
+        return i, yy, yy+s.r[i]
+    def burst(s, a, L, frac=1.):
+        i, yy, v = s.moment(a, L); l = L*s.dy; vb = v.mean()
+        M = (yy*v).sum()*s.dy; S = M/((yy**2).sum()*s.dy)     # shear found (weighted), discrete l^3/12
+        s.r[i] += frac*(vb-v)
+        I = (yy**2).sum()*s.dy
+        s.k += 1; s.wt += I; s.m += I*S; s.m2 += I*S*S; s.w += .5*((v-vb)**2).sum()*s.dy*frac*(2-frac); s.step += frac*M
+        return S
+    def report(s, name):
+        e1 = .5*(s.r**2).sum()*s.dy
+        print("%-46s eta=<S>/U' %.3f  <S^2>/(2U'<S>) %.3f  sum W/(U' sum M) %.4f  with stored energy %.6f"
+              % (name, s.m/s.wt, s.m2/2/s.m, s.w/s.step, (s.w+e1-s.e0)/s.step))
+head("2  populations in uniform mean shear, no viscosity: does shear come back, and how much is found?")
+L, N = 40, 1600
+def run(name, pick, nb, frac=1., warm=None):
+    R = Ring(N, 1/L); 
+    for j in range(nb):
+        if j == (warm or nb//4): R.reset()
+        a, LL = pick(j, R); R.burst(a, LL, frac)
+    R.report(name); return R
+nc = N//L
+run("bricks (two rows, shifted by half)", lambda j,R: (((j % nc)*L + (j//nc % 2)*L//2) % N, L), 4000)
+for sd in (1,2):
+    g = np.random.default_rng(sd); run("strangers, one size, seed %d" % sd, lambda j,R: (g.integers(N), L), 60000)
+g = np.random.default_rng(3); run("strangers, sizes 1/4 to 1", lambda j,R: (g.integers(N), int(g.choice([10,20,40]))), 60000)
+g = np.random.default_rng(4); run("strangers, half emptied (bound 4/3)", lambda j,R: (g.integers(N), L), 60000, .5)
+def fullest(j, R):
+    yy = np.arange(L)-(L-1)/2; ext = np.concatenate([R.r, R.r[:L-1]])
+    return int(np.argmax(np.correlate(ext, yy, 'valid')+1e-9*g.random(N))), L
+g = np.random.default_rng(5); run("always where most shear lies", fullest, 30000)
+g = np.random.default_rng(6); hot = lambda j,R: ((g.integers(N)//L)*L, L)
+R = Ring(N, 1/L); first = [R.burst(c*L, L) for c in range(nc)]; again = [R.burst(c*L, L) for c in range(nc)]
+print("same places for ever, no overlap: shear found %.3f the first time, %.1e the second: edges reload only a burst that overlaps them" % (np.mean(first), np.abs(again).max()))
+print("viscosity on, nu in U' l^2 (bound: eta <= 2; tax = part of U' sum M that viscosity takes):")
+def visc(name, pick, nu, th, nb):
+    R = Ring(N, 1/L); kk = 2*np.pi*np.fft.rfftfreq(N, 1/L); E = np.exp(-nu*kk**2*th); tax = 0.
+    for j in range(nb):
+        if j == nb//2: R.reset(); tax = 0.
+        for a in pick(j): R.burst(a, L)
+        e = .5*(R.r**2).sum()*R.dy; R.r = np.fft.irfft(np.fft.rfft(R.r)*E, N); tax += e-.5*(R.r**2).sum()*R.dy
+    e1 = .5*(R.r**2).sum()*R.dy
+    print("  %-34s nu %.3f gap %4.1f  eta %.3f  tax %.3f  sum of the account %.6f" % (name, nu, th, R.m/R.wt, tax/R.step, (R.w+tax+e1-R.e0)/R.step))
+g = np.random.default_rng(7)
+for nu, th in ((.02,1.),(.02,10.),(.002,1.)):
+    visc("same places", lambda j: [c*L for c in range(nc)], nu, th, 2000)
+    visc("strangers, same rate", lambda j: g.integers(N, size=nc), nu, th, 2000)
+
+# ---------------------------------------------------------------- 3
+head("3  the rate and the size stay open: bricks of any size l and any period th are steady")
+for LL in (20, 40, 80):
+    R = Ring(N, 1/40); c = N//LL; l = LL/40
+    for j in range(40*c):
+        if j == 20*c: R.reset()
+        R.burst(((j % c)*LL + (j//c % 2)*LL//2) % N, LL)
+    rows = 20
+    print("l = %.1f : S_found/U' %.3f, momentum moved per row / (U' l^2) %.4f (1/8 on paper) ; stress = that x U' l^2/th for EVERY th" % (l, R.m/R.wt, R.step/rows/(N/40)/l**2))
+
+# ---------------------------------------------------------------- 4
+head("4  lineages: each burst leaves m seeds; a seed is ripe after tilt q; a burst on its patch wipes it")
+def lineage(m, q, reach, seed, nb=12000, L=20, cells=80, feel=True):
+    """reach: seeds land within +-reach*l of the parent; None = anywhere. feel: clock runs on the shear in the patch"""
+    N = L*cells; g = np.random.default_rng(seed); R = Ring(N, 1/L); yy = np.arange(L)-(L-1)/2; I = (yy**2).sum()
+    a = g.integers(N, size=4*cells); left = q*g.random(a.size); t = 0.; t0 = 0.; idx = (np.arange(L))
+    for j in range(nb):
+        if a.size == 0: return None
+        if j == nb//3: R.reset(); t0 = t
+        S = (1 + ((R.r[(a[:,None]+idx) % N]*yy).sum(1)*L/I)) if feel else np.ones(a.size)
+        S = np.maximum(S, 1e-9)
+        k = np.argmin(left/S); dt = left[k]/S[k]; t += dt; left = left - S*dt
+        p = a[k]; R.burst(p, L)
+        d = (a-p+N//2) % N - N//2; keep = np.abs(d) >= L; a, left = a[keep], left[keep]
+        k = int(m) + (g.random() < m-int(m))
+        new = g.integers(N, size=k) if reach is None else (p + g.integers(-int(reach*L), int(reach*L)+1, size=k)) % N
+        a = np.concatenate([a, new]); left = np.concatenate([left, q*np.ones(k)])
+    rate = (nb-nb//3)/(t-t0)/cells               # per height l and time
+    return 2*rate, R.m/R.wt, R.step/(t-t0)/cells
+print("exact for strangers with the clock on the mean shear: h >= (1-1/m)/q (union bound); ln m/q if bursts were a Poisson process")
+print("h = wiping rate of a patch in units U' ; 'Poisson' = ln m / q ; stress/(U' l)^2 = eta h/24")
+for m,q,reach,feel in ((2,2,None,False),(4,2,None,False),(4,4,None,False),(2,2,None,True),(4,2,None,True),(4,4,None,True),(4,2,3,True),(4,2,1.5,True),(4,2,1,True),(8,2,1,True)):
+    out = [lineage(m,q,reach,s,feel=feel) for s in (1,2)]
+    tag = "m %g q %g reach %-4s clock on %s" % (m,q,reach, "patch" if feel else "mean ")
+    if any(o is None for o in out): print(tag, " died out"); continue
+    print("%s  h %.3f %.3f (floor %.3f, Poisson %.3f)  eta %.3f %.3f  stress %.4f %.4f" % (tag, out[0][0],out[1][0],(1-1/m)/q,np.log(m)/q,out[0][1],out[1][1],out[0][2],out[1][2]))
+
+# ---------------------------------------------------------------- 5
+head("5  streaks feed rolls: stress that turns with the local gradient (paper algebra)")
+z,k,mm,eps,D,U,x = sp.symbols('z k m epsilon Delta U x', positive=True); Dl = sp.Symbol('Delta1')
+u = eps*sp.cos(k*z)*sp.cos(mm*Y); Vy, Vz = U+sp.diff(u,Y), sp.diff(u,z); g2 = sp.sqrt(Vy**2+Vz**2)
+Del = D + Dl*(g2-U)                                            # <v_n^2> - <v_b^2>, a function of the local gradient
+vw, vv_ww = Del*Vy*Vz/g2**2, Del*(Vy**2-Vz**2)/g2**2
+src = sp.diff(vw,z,2)-sp.diff(vw,Y,2)+sp.diff(vv_ww,Y,z)       # source of w_y - v_z
+lin = sp.simplify(sp.diff(src,eps).subs(eps,0)); print("source of streamwise vorticity, first order in the streak:", sp.factor(lin))
+print("tall streak (m=0):", sp.simplify(lin.subs(mm,0)), " -> v_t = (Delta k^2/U) u, u_t = -U v, growth^2 = -Delta k^2")
+# sign of Delta: isotropic start, linear inviscid waves in shear, second order in x = S t, by angle averages
+th,ph = sp.symbols('theta phi'); n1,n2,n3 = sp.sin(th)*sp.cos(ph), sp.cos(th), sp.sin(th)*sp.sin(ph)
+s = sp.symbols('s', positive=True); q2 = lambda t: n1**2+(n2-n1*t)**2+n3**2
+vfac = sp.series(1/(1-2*n1*n2*x+n1**2*x**2),x,0,3).removeO()
+wint = sp.integrate(sp.series(2*n1*n3/(1-2*n1*n2*s+n1**2*s**2)**2,s,0,2).removeO(),(s,0,x))  # w = w0 + wint*v0
+avg = lambda f: sp.simplify(sp.integrate(sp.integrate(sp.expand(f)*sp.sin(th),(ph,0,2*sp.pi)),(th,0,sp.pi))/(4*sp.pi))
+P22,P33,P23 = 1-n2**2, 1-n3**2, -n2*n3
+trunc = lambda f: sum(sp.expand(f).coeff(x,i)*x**i for i in range(3))
+v2 = avg(trunc(vfac**2*P22)); w2 = avg(trunc(P33+2*wint*P23+wint**2*P22))
+print("<v^2>/<v0^2> =", sp.expand(v2/sp.Rational(2,3)), "  <w^2>/<w0^2> =", sp.expand(w2/sp.Rational(2,3)))
+print("\ntime %.0f s" % (time.time()-T0))

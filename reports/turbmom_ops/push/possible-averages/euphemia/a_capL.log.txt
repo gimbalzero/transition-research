@@ -1,0 +1,9 @@
+streak/roll S/d=20   step 0.05 states 6: cap acts in 6; largest survivors/present 1.005; ages with cap up to 7.00; change of N_aa median 9.25e-06 max 9.03e-04
+streak/roll S/d=20   step 0.03 states 6: cap acts in 6; largest survivors/present 1.005; ages with cap up to 7.03; change of N_aa median 9.25e-06 max 9.03e-04
+turning, 2x2         step 0.05 states 6: cap acts in 6; largest survivors/present 1.548; ages with cap up to 2.40; change of N_aa median 1.86e-02 max 1.86e-02
+turning, 2x2         step 0.03 states 6: cap acts in 6; largest survivors/present 1.548; ages with cap up to 2.43; change of N_aa median 1.86e-02 max 1.86e-02
+two loss rates       step 0.05 states 6: cap acts in 6; largest survivors/present 1.194; ages with cap up to 3.40; change of N_aa median 3.33e-04 max 1.53e-03
+two loss rates       step 0.03 states 6: cap acts in 6; largest survivors/present 1.194; ages with cap up to 3.40; change of N_aa median 3.33e-04 max 1.53e-03
+two rates+shear      step 0.05 states 6: cap acts in 6; largest survivors/present 1.194; ages with cap up to 3.40; change of N_aa median 2.99e-04 max 5.66e-03
+two rates+shear      step 0.03 states 6: cap acts in 6; largest survivors/present 1.194; ages with cap up to 3.40; change of N_aa median 2.99e-04 max 5.65e-03
+Q>0: worst survivors/present over 200 random L,Q: 0.9999999999765229

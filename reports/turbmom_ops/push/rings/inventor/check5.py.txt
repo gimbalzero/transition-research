@@ -1,0 +1,42 @@
+import sys,itertools; sys.path.insert(0,'ex')
+import net as X, numpy as np
+from math import factorial
+from forms import *; import forms2 as Z
+from scipy.integrate import solve_ivp
+def c0f(A,n,F): return 1/np.sqrt(abs(A).max()*abs(X.Bt(A,F)).max()/n.mean()**2)
+rng=np.random.default_rng(1050); A=rng.normal(size=(4,3)); A-=A.mean(1)[:,None]; E=rng.uniform(.3,2,6); nt=Z.Net2(A,X.TR); P,al,be,W,b,_=nt.WbN(E,np.ones(6)); V=nt.S(al,be,W)[1]
+g,w=np.polynomial.hermite_e.hermegauss(6); w=w/w.sum(); pts=np.array(list(itertools.product(g,repeat=6))); wt=np.prod(np.array(list(itertools.product(w,repeat=6))),axis=1); z=pts*np.sqrt(E)
+v=np.zeros_like(z)
+for t,S in enumerate(X.TR):
+    for q in range(3): v[:,S[q]]+=A[t,q]*z[:,S[(q+1)%3]]*z[:,S[(q+2)%3]]
+phi=sum(be[t]*np.prod(pts[:,list(S)],axis=1) for t,S in enumerate(X.TR))
+He=lambda k,x:np.polynomial.hermite_e.hermeval(x,[0]*k+[1])/np.sqrt(factorial(k))
+def h(K):
+    m=[Counter(K)[a] for a in range(6)]; H=[He(k,pts[:,a]) for a,k in enumerate(m)]; dH=[(np.sqrt(k)*He(k-1,pts[:,a])/np.sqrt(E[a]) if k else 0*pts[:,a]) for a,k in enumerate(m)]
+    return np.prod(H,axis=0),sum(v[:,a]*np.prod([dH[j] if j==a else H[j] for j in range(6)],axis=0) for a in range(6))
+inv={}
+for q,k,s,p in zip(nt.q2,nt.k2,nt.s2,nt.p2):
+    K=list(nt.states[k]); K.remove(X.TR[s][p]); inv[q]=tuple(sorted(K+[x for y,x in enumerate(X.TR[s]) if y!=p]))
+hk=[h(K) for K in nt.states]; hk=[d-phi*a/2 for a,d in hk]
+print('five-swirl states',nt.nq,'miss of V',max(abs(wt@(h(inv[q])[0]*hk[k])-V[q,k]) for q in range(nt.nq) for k in range(nt.nk)),flush=True)
+B=X.Basis(10)
+for sd in range(1001,1007):
+    A,n,F=X.net(sd); c0=c0f(A,n,F); e=[];d=[]
+    for x in (.04,.08):
+        Y=(A,X.flip(A,0)); ex=[B.solve(y,n,F,x*c0,F.copy())[0] for y in Y]; q=[Z.solve(y,X.TR,n,F,x*c0)[0] for y in Y]; e.append(abs(q[0]-ex[0]).max())
+        f=F<1; d.append(((n*(q[0]-q[1]))[f].sum())/((n*(ex[0]-ex[1]))[f].sum()))
+    print(sd,'order %.2f'%np.log2(e[1]/e[0]),'twin gap in h over exact',np.round(d,3),flush=True)
+for x in (.3,1,3,10,100):
+    out=[];bad=0;mn=9
+    for sd in range(1001,1016):
+        A,n,F=X.net(sd); c=x*c0f(A,n,F); f=F<1; H=[]; nt=Z.Net2(A,X.TR)
+        for kw in ({},dict(up=1,down=0),dict(up=0,down=1)):
+            q=Z.solve_F4(A,X.TR,n,F,c,nt,**kw); bad+=not q[2]['ok']; mn=min(mn,(q[0]*n.sum()/(n*F)).min()); H.append((n*(q[0]-F))[f].sum())
+            if not kw: E=q[0]
+        E3=solve_F3(A,X.TR,n,F,c)[0]; H+=[(n*(E3-F))[f].sum(),((n*F).sum()/n.sum()-.1)*n[f].sum()]
+        P,al,be,W,b,N4=nt.WbN(E,n); r=Z.L(nt,E,n,c)[2]@be; k=W@r; V=nt.S(al,be,W)[1]; a1=k@k/(r@r); a2=(V@k)@(V@k)/(k@k)
+        out.append([np.log(H[3]/H[0]),np.log(H[1]/H[0]),np.log(H[2]/H[0]),H[0]/H[4],a2/a1])
+    o=np.median(out,axis=0); a=[q[4] for q in out]; print('c/c0',x,'unsolved',bad,'min E/floor %.2f'%mn,'median ln(F3/F4) %.3f  ln(up only/F4) %.3f  ln(down only/F4) %.3f  h/h_equal %.3f  a2/a1 %.2f (%.2f to %.2f)'%(*o,min(a),max(a)),flush=True)
+for sd in (1001,1002,1003):
+    A,n,F=X.net(sd); c=3*c0f(A,n,F); nt=Z.Net2(A,X.TR); E=Z.solve(A,X.TR,n,F,c)[0]
+    y=solve_ivp(Z.rhs(nt,n,F,c),(0,40),np.concatenate([np.log(rng.uniform(.05,1,6))/2,rng.normal(size=4)*.5]),method='LSODA',rtol=1e-8,atol=1e-10); print(sd,'time run: miss to steady E',abs(np.exp(2*y.y[:6,-1])-E).max(),'max |r| on the way %.2f'%abs(y.y[6:]).max(),flush=True)

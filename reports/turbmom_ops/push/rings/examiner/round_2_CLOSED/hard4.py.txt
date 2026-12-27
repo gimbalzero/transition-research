@@ -1,0 +1,10 @@
+from setup import *; from f4 import steady4
+res={}
+for m in ('F1','F3','F4','DIA'):
+    a=[]
+    for s in range(2061,2069):
+        q=X['hard'][str(s)]; A=np.array(X['six'][str(s)]['A']); n=np.array(X['six'][str(s)]['n']); F=np.array(q['F']); E=(4*np.array(q['runs'][0]['E'])-np.array(q['runs'][1]['E']))/3; w=F<1; v=[]
+        for i,x in enumerate((A,flip(A,q['busiest']))): y=steady4(x,TR,n,F,q['c']) if m=='F4' else steady(Net(x,TR,n,F),q['c'],m); v.append(np.nan if y is None else np.log((n*(y[0]-F))[w].sum()/(n*(E[i]-F))[w].sum()))
+        a.append(v)
+    a=np.array(a); res[m]=a; W=abs(a).max(1); print(m,'W',W.round(3),'median %.3f'%np.nanmedian(W),'mean err',a.mean(1).round(3),flush=True)
+hi=(res['F3']>0).all(1); print('F3 too high in both twins on',hi.sum(),'nets; there F4 miss larger on',int((abs(res['F4']).max(1)>abs(res['F3']).max(1))[hi].sum())); print('c times size of A',[round(X['hard'][str(s)]['c'],1) for s in range(2061,2069)])

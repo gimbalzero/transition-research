@@ -1,0 +1,4 @@
+from second import *
+o=json.load(open('out/six_2047.json')); A,n,F=net(2047); t0=o['busiest']; c5=json.load(open('out/rand_2047_0.500.json'))['c']; print({k:v for k,v in o['res']['0.333'].items() if k in('c','c_try','status')},'c half',c5,'c0',o['c0'],o.get('stop'))
+for f in (1,1.5,2,3,4.5,6.5,9,13):
+    c=c5*f; z=one(1,A,n,F,c,t0,min(.02,.04/c),4e5,40); print('c/c_half',f,'theta/target %.3f'%(z['theta']*3),'B sign kept',[bool(np.sign(Bt(x,np.array(e))[t0])==np.sign(Bt(x,F)[t0])) for x,e in zip((A,flip(A,t0)),z['E'])],flush=True)

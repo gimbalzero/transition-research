@@ -1,0 +1,20 @@
+unknown weights 40 conditions 24 rank 24 free 16
+odd part, free laws: largest age^1,2,3,4 coefficient ['0.0e+00', '0.0e+00', '1.0e-03', '2.5e-04']
+round coefficients [ 1.     -0.4    -0.3834  0.0407  0.3648]
+age^3, second set of directions: largest change 5.2e-06
+condition residual 4.336808689942018e-17 ; age^3 coefficient (U1,U2) of this law: [-0.001   0.0025]  even part age^2: [-0.1364 -0.0052]
+grid 4 15 6 10
+    G0=0.6 age 0.7  law + [-0.0098, -0.0002]  law - [-0.0098, -0.0004]  distance 0.019
+    G0=0.45 age 0.96  law + [-0.0195, -0.0008]  law - [-0.0196, -0.0013]  distance 0.027
+    G0=0.3 age 1.26  law + [-0.0325, -0.0021]  law - [-0.0329, -0.0032]  distance 0.036
+grid 5 20 8 12
+    G0=0.6 age 0.7  law + [-0.0098, -0.0002]  law - [-0.0098, -0.0004]  distance 0.019
+    G0=0.45 age 0.96  law + [-0.0195, -0.0008]  law - [-0.0196, -0.0013]  distance 0.026
+    G0=0.3 age 1.26  law + [-0.0328, -0.0024]  law - [-0.0332, -0.0035]  distance 0.035
+difference of uu between the laws, over size of its parts: 0.0e+00
+difference of ff between the laws, over size of its parts: 5.8e-17
+difference of fu between the laws, over size of its parts: 6.5e-17
+
+real	1m29.802s
+user	1m27.218s
+sys	0m2.511s

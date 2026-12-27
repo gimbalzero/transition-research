@@ -1,0 +1,8 @@
+from tab import *; R=load('forms')
+for g in G:
+    for w in ('F3up','F3dn'):
+        a=[];sg=[]
+        for s in range(2001,2061):
+            o=X['six'][str(s)]['res'][g]
+            if o['counted']: x,y=np.array(getter(R,'F3')(s,g)),np.array(getter(R,w)(s,g)); v=np.log(y/x); a.append((abs(v).max(),abs(v).min(),abs(v.mean()),abs(o['d'])/2)); sg.append(v.mean())
+        a=np.array(a); print(g,w,'counted',len(a),'nets moved by over d/2, worst twin %d, lesser twin %d, mean of twins %d'%tuple((a[:,j]>a[:,3]).sum() for j in range(3)),'median move of ln h %+.4f'%np.median(sg),'nets within 5%% of the line %d'%((abs(a[:,0]/a[:,3]-1)<.05).sum()))

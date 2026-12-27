@@ -1,0 +1,26 @@
+--- c1, c4: classes lam=1,1.5,2, a=(1,-.8889,.25)
+a [ 1.         -0.88888889  0.25      ]
+ sum a lam^2 = -0.000000
+ sum a lam^3 = 0.000000
+ sum a lam^4 = 0.500000
+ sum a lam^-1 = 0.532407
+ sum a lam^-2 = 0.667438
+ sum a lam^-3 = 0.767876
+ sum a lam^-5 = 0.890757
+ white force <ff>~lam^3, lasting force <ff>~lam^4, input ~lam^3 : lam^4 sum is not zero -> three classes serve white stirring only
+ four classes a [ 1.         -1.33333333  0.75       -0.16      ] residual 1.7763568394002505e-15 sum a/lam 0.4221111111111122
+--- c2: hold lam^2 F(lam t) at all t: singular values of the matrix [lam^2 F(lam t)] over t; a free direction needs a zero
+  exp(-t) [0.994863 0.100612 0.011197]
+  bell [0.990362 0.136105 0.025649]
+  constant (steady flows, proof I) [1. 0. 0.]
+--- P1 for II: g_m(t)=s_m g(lam_m t). ratio read at equal round memory in one class: independent of lam (any curve)
+[[np.float64(-0.340568234313), np.float64(-0.340568234313), np.float64(-0.340568234313)], [np.float64(-0.415750150497), np.float64(-0.415750150497), np.float64(-0.415750150497)], [np.float64(-0.477879214163), np.float64(-0.477879214163), np.float64(-0.477879214163)]]
+--- P2: fourth cumulant of a mixture of Gaussians of strength lam (0 for one Gaussian)
+  excess kurtosis 1.08
+  excess kurtosis 0.7776456599286572
+--- a5: 1c (4),(5) expanded: share phi of the pair loss -> h'(0)=4 phi sum (k.R.k)pp/K^2; phi=1/2 is choice 4
+  1c, phi=1/2                            rel. distance of the age^2 loss from (2):  [0.0235  0.0118  0.00591] limit 3e-05
+  choice 7 undone (R changes in age)     rel. distance of the age^2 loss from (2):  [0.00252 0.00137 0.00071] limit 6e-05
+  choice 8 undone (stirrers sheared)     rel. distance of the age^2 loss from (2):  [0.03561 0.01796 0.00902] limit 8e-05
+  choice 4 changed: phi=0.6              rel. distance of the age^2 loss from (2):  [0.17179 0.18584 0.1929 ] limit 0.19997
+  phi=1                                  rel. distance of the age^2 loss from (2):  [0.95285 0.97636 0.98816] limit 0.99997

@@ -1,0 +1,7 @@
+from net import *; from io_net import dump; from wall import bedW,stateW
+S='i ii iii iv v'.split(); cs=[]
+for g in(.1,1.):
+    for seed,p in [(s,False) for s in range(1001,1021)]+[(s,True) for s in range(1101,1106)]:
+        z=bedS(seed,p); q=z.scaled(g); q.Lshear=z.Lshear; q.labels(.03,60,12); cs.append((q,'%s %d g %g'%('S+' if p else 'S',seed,g),[startS(s,z.N) for s in S]))
+dump('a2_S.bin',cs)
+w=bedW(); w.labels(.05,300,10); dump('a2_W.bin',[(w,'W',[stateW(w,s) for s in S])])

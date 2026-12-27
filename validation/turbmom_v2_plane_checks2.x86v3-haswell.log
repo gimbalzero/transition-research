@@ -1,0 +1,7 @@
+(a) weight against the Navier-Stokes term, 14 waves: largest deviation 1.2 standard errors: holds
+    control, weight times 0.5: 52 standard errors rejected
+    control, weight times 2.0: 107 standard errors rejected
+(b) same in a moving frame: holds
+(c) turning by 90 degrees about the wall-normal axis: holds
+(d) energy budget, error for dt = 2.5e-4, 1.25e-4, 6.25e-5: 1.1e-03 5.7e-04 2.9e-04: holds
+(e) time step, difference to the finest: 6.6e-03 3.0e-03 1.3e-03: holds

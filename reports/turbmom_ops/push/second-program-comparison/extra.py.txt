@@ -1,0 +1,27 @@
+import csv
+D="."
+J=list(csv.DictReader(open("judged_orig.csv")))
+for c in "NS":
+    for rd in ("strict","finer"):
+        w=[x for x in J if x["case"]==c and x["reading"]==rd and x["word"]!="not counted" and x["q"][0]=="E" and x["q"][1:].isdigit() and float(x["width_pct"])>0.5]
+        print(c,rd,"waves with interval wider than 0.5%:",[(x["q"],x["t"],round(float(x["width_pct"]),2),round(100*float(x["sec_zero"])/[float(y["sec_zero"]) for y in J if y["case"]==c and y["reading"]==rd and y["t"]==x["t"] and y["q"]=="energy"][0],1)) for x in w])
+# all numbers, long form
+with open("all_numbers.csv","w") as f:
+    w=csv.writer(f); w.writerow(["source","case","step","t","quantity","value"])
+    for p,src in (("orig","first"),("fault","first_with_fault"),("sec","second")):
+        for c in "NS":
+            for st in ("0.02","0.01","0.005","0.0025"):
+                path=f"sec/{c}_dt{st}_b1e-06.csv" if p=="sec" else f"{p}_{c}_{st}.csv"
+                try: rows=list(csv.DictReader(open(path)))
+                except FileNotFoundError: continue
+                for r in rows:
+                    if round(float(r["t"]),3) not in (0,0.2,0.4,1,1.5,2): continue
+                    for k,v in r.items():
+                        if k!="t": w.writerow([src,c,st,round(float(r["t"]),3),k,v])
+    for c in "SN":
+        for l in open(f"uvlike_{c}.csv.uv") if False else []: pass
+for c in "NS":
+    for st in ("0.02","0.01"):
+        a={round(float(r["t"]),3):r for r in csv.DictReader(open(f"orig_{c}_{st}.csv"))}
+        b={round(float(r["t"]),3):r for r in csv.DictReader(open(f"sec/{c}_dt{st}_b1e-06.csv"))}
+        print(c,st,"lowest first / second:",{t:("%.1e"%float(a[t]["lowest"]),"%.1e"%float(b[t]["lowest_over_largest"])) for t in (0.2,0.4,1,1.5,2)})

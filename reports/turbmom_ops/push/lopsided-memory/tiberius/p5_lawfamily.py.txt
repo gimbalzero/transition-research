@@ -1,0 +1,41 @@
+"""Check 5. Pair laws with one real positive number theta per trio: T = theta * sigma (equation page, (1),(3)), theta even in the waves.
+theta = theta0(sizes) * [1 + beta * lop], lop = sum over legs of the lopsided part of tr R / round part. The round law has no beta."""
+import numpy as np, itertools
+rng=np.random.default_rng(3); W=[w for w in itertools.product((-1,0,1),repeat=3) if any(w)]
+def proj(k): k=np.array(k,float); return np.eye(3)-np.outer(k,k)/(k@k)
+def b(k):
+    P=proj(k); k=np.array(k,float); return .5j*(np.einsum('b,dc->dbc',k,P)+np.einsum('c,db->dbc',k,P))
+Bk={k:b(k) for k in W}
+def sig(k,p,q,R):
+    c=np.conj
+    return 2*(np.einsum('ade,bd,ce->abc',c(Bk[k]),R[p],R[q])+np.einsum('bde,cd,ae->abc',c(Bk[p]),R[q],R[k])+np.einsum('cde,ad,be->abc',c(Bk[q]),R[k],R[p]))
+def exch(R,beta,lop):
+    X={};E=0
+    for k in W:
+        Y=np.zeros((3,3),complex)
+        for p in W:
+            q=tuple(-np.add(k,p))
+            if q not in Bk: continue
+            th=1/sum(np.linalg.norm(v) for v in (k,p,q))*max(0.,1+beta*(lop[k]+lop[p]+lop[q]))
+            Y+=np.einsum('dbc,abc->ad',Bk[k],th*sig(k,p,q,R))
+        X[k]=Y+Y.conj().T; E+=np.trace(X[k]).real
+    return X,E
+S=np.array([[1,.5,.3],[.5,-.2,.7],[.3,.7,-.8]]); r0=lambda k: np.dot(k,k)**(-11/6)
+def state(e,A=.4,B=1.,Q=np.eye(3)):
+    s=Q@S@Q.T; R={};l={}
+    for k in W:
+        P=proj(k);n=np.array(k)/np.linalg.norm(k);s1=n@s@n;R[k]=r0(k)*(P+e*(2*A*P@s@P+B*s1*P)).astype(complex);l[k]=e*(B-A)*s1
+    return R,l
+e=1e-3; res={}
+for beta in (-1,0,.5,1):
+    Rp,lp=state(e);Rm,lm=state(-e); Xp,E1=exch(Rp,beta,lp);Xm,_=exch(Rm,beta,lm)
+    res[beta]={k:(Xp[k]-Xm[k])/(2*e) for k in W}; X0,E0=exch(state(0)[0],beta,{k:0 for k in W})
+    if beta==-1: Xr=X0
+    # smallest eigenvalue flow at a state with an empty direction
+    R,l=state(.3); k=(1,0,0); f=np.array([0,.6,.8]); v=np.array([0,-.8,.6]); R[k]=np.outer(v,v).astype(complex); R[(-1,0,0)]=R[k]
+    X,E=exch(R,beta,l); Qr=np.array([[0,-1,0],[1,0,0],[0,0,1.]]); Xa,_=exch(state(.1)[0],beta,state(.1)[1]); Xb,_=exch(state(.1,Q=Qr)[0],beta,state(.1,Q=Qr)[1])
+    turn=max(np.abs(Qr@Xa[k]@Qr.T-Xb[tuple((Qr@np.array(k)).astype(int))]).max() for k in W)
+    print(f"beta {beta:+.1f}: energy sum {E:.0e}; inflow into empty direction {(f@X[k]@f).real:+.3f}; turning {turn:.0e}; round part differs by {max(np.abs(X0[k]-Xr[k]).max() for k in W):.0e}")
+n=lambda D: np.sqrt(sum(np.abs(v).__pow__(2).sum() for v in D.values()))
+base={k:res[1][k]-res[0][k] for k in W}
+for beta in (-1,.5,1): print(f"  memory part of the lopsided exchange, beta {beta:+.1f}: size/size(beta=1) = {n({k:res[beta][k]-res[0][k] for k in W})/n(base):.3f}, share of it in all of X1: {n(base)/n(res[1]):.2f}")

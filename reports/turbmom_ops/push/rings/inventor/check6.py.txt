@@ -1,0 +1,21 @@
+# many swirls, next to no loss of their own: five corners, 10 swirls; 2 fed, 2 drain, 6 with loss eps. No exact answer.
+import itertools, numpy as np, forms as Q, forms2 as Z
+from forms import *
+ed=list(itertools.combinations(range(5),2)); tr=[tuple(ed.index(e) for e in itertools.combinations(f,2)) for f in itertools.combinations(range(5),3)]
+def clock(net,E,n,c,g=1.):
+    inc=np.zeros((net.nk,net.nt)); inc[net.k,net.t]=1; sz=inc.sum(1); P,al,be,W,b,N4=net.WbN(E,n); lam=N4*0; n3=n[net.TR].sum(1)
+    for it in range(600):
+        th=1/(N4+lam); r=Q._L(W,b,th,n3,be,c); y=th*(W@r)**2/sz; new=g*c*c*(inc@(inc.T@y))/(inc@(r*r)); d=abs(new-lam).max(); lam=(lam+new)/2
+        if d<1e-13*lam.max(): break
+    return lam
+for sd in (1051,1052,1053):
+    rng=np.random.default_rng(sd); A=rng.normal(size=(10,3)); A-=A.mean(1)[:,None]; net=Z.Net2(A,tr)
+    for eps in (1e-1,1e-3,1e-5):
+        n=np.full(10,eps); n[:2]=1; n[-2:]=1; F=np.full(10,.1); F[:2]=1; F[-2:]=.01
+        for c in (1.,10.,100.):
+            R=[]
+            for g in (1/1.5,1,1.5):
+                E,T,i=solve_F3(A,tr,n,F,c,net,g); R.append((E,i['ok']))
+            E=R[1][0]; h=[(n*(e-F))[-2:].sum() for e,_ in R]; sp=[np.log(e[:2].mean()/e[-2:].mean()) for e,_ in R]; lam=clock(net,E,n,c)
+            E4,_,i4=Z.solve_F4(A,tr,n,F,c,net)
+            print(sd,'eps',eps,'c',c,'ok',all(q[1] for q in R),i4['ok'],'clock/(c sqrt Emean) %.2f to %.2f'%tuple(np.percentile(lam/c/np.sqrt(E.mean()),(10,90))),'dln h/dln g %.4f'%(np.log(h[2]/h[0])/np.log(2.25)),'dln(spread)/dln g %.3f'%(np.log(sp[2]/sp[0])/np.log(2.25)),'spread F3 %.4f F4 %.4f'%(sp[1],np.log(E4[:2].mean()/E4[-2:].mean())),flush=True)

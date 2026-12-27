@@ -1,0 +1,16 @@
+T3 c 0.15 degree 8 gap [ 0.094557  0.094557 -0.189114] over formula [0.9456 0.9456 0.9456]
+T3 c 0.15 degree 12 gap [ 0.094557  0.094557 -0.189113] over formula [0.9456 0.9456 0.9456]
+T3 c 0.075 degree 8 gap [ 0.049281  0.049281 -0.098563] over formula [0.9856 0.9856 0.9856]
+T3 c 0.075 degree 12 gap [ 0.049282  0.049282 -0.098563] over formula [0.9856 0.9856 0.9856]
+T3 c 0.0375 degree 8 gap [ 0.024909  0.024909 -0.049818] over formula [0.9964 0.9964 0.9964]
+T3 c 0.0375 degree 12 gap [ 0.024909  0.024909 -0.049818] over formula [0.9964 0.9964 0.9964]
+sec 6 Re 200 bump 1% in rho: E, relative change of slope at y=0.1: [ 0.9962 -0.034 ]  stress/viscous part 5.5  check eps=0 [ 1. -0.]
+sec 6 Re 200 tilt 1% in rho: E, relative change of slope at y=0.1: [ 0.9968 -0.0264]  stress/viscous part 5.5  check eps=0 [ 1. -0.]
+sec 6 Re 1000 bump 1% in rho: E, relative change of slope at y=0.1: [ 0.9955 -0.255 ]  stress/viscous part 46.6  check eps=0 [ 1. -0.]
+sec 6 Re 1000 tilt 1% in rho: E, relative change of slope at y=0.1: [ 0.9955 -0.1623]  stress/viscous part 46.6  check eps=0 [ 1. -0.]
+sec 6 Re 5000 bump 1% in rho: E, relative change of slope at y=0.1: [ 0.9955 -1.3015]  stress/viscous part 236.7  check eps=0 [ 1. -0.]
+sec 6 Re 5000 tilt 1% in rho: E, relative change of slope at y=0.1: [ 0.9951 -0.7352]  stress/viscous part 236.7  check eps=0 [ 1. -0.]
+T2 root E 6.616499625963361
+  start 0 E/Ed 1.0000000000000302 U miss 9.945477447752384e-15
+  start 1 E/Ed 1.000000000000092 U miss 3.850810479770023e-14
+  start 2 E/Ed 1.000000000000016 U miss 3.0375349840425414e-14

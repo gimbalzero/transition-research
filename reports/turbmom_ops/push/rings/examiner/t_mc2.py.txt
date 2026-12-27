@@ -1,0 +1,9 @@
+# net 3001 again (outside every set): is the gap the random run's or the linear program's width?
+import time; from lib import *
+A,n,F=net(3001); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+for g in (.5,1.5):
+    E,T,Q=mc(TR,A,n,F,g*c0,.02,4e6,200,1); s=E.std(0)/200**.5; m=E.mean(0)
+    print('strength',g,'kurtosis largest',(Q.mean(0)/m**2).max().round(2),'three h routes, worst sigma',hbest(E,T,TR,A,n,F,g*c0)[1])
+    for name,w in (('.5',np.full(6,.5)),('E^.9',m**.9),('E^.75',m**.75),('E^.6',m**.6)):
+        x=[Basis(N).solve(A,n,F,g*c0,w) for N in (14,18)]
+        print('  width',name,'res %.0e'%x[1][2],'14-18 %.0e'%abs(x[0][0]-x[1][0]).max(),'E sigma',((m-x[1][0])/s).round(1),flush=True)

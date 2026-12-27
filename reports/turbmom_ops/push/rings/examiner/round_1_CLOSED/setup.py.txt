@@ -1,0 +1,27 @@
+from fl import *; from net import TR,Bt,flip,Basis
+X=json.load(open(H+'/../exact_answers.json')); G=('0.500','0.333')
+def six(s): o=X['six'][str(s)]; A=np.array(o['A']); return (A,flip(A,o['flipped_trio'])),np.array(o['n']),np.array(o['F']),o
+def big_(s): o=X['large'][s]; A=np.array(o['A']); return {k:A*np.array(v)[:,None] for k,v in o['signs'].items()},o['trios'],np.array(o['n']),np.array(o['F']),o
+def score(name,get):
+    """get(seed,strength)-> (h+,h-) or None. A1,A2,A3 against the lines; returns table"""
+    out={}
+    for g in G:
+        r=[]
+        for s in range(2001,2061):
+            q=X['six'][str(s)]['res'][g]
+            if q['status']!='settled' or q['exchange_share']<.05: continue
+            v=get(s,g); d=q['d']
+            if v is None or not np.isfinite(v).all() or min(v)<=0: r.append((s,q['counted'],d,np.nan,np.nan,np.nan,np.nan)); continue
+            e=np.log(np.array(v)/q['h']); r.append((s,q['counted'],d,e[0]-e[1]+d,abs(e).max(),e[0],e[1]))
+        r=np.array(r,float); out[g]=r
+    return out
+def line(out,bar=None):
+    t={}
+    for g,r in out.items():
+        c=r[r[:,1]==1]; d,df=c[:,2],c[:,3]; ok=np.isfinite(df); W=np.where(np.isfinite(r[:,4]),r[:,4],np.inf); L=dict(no_answer=int((~np.isfinite(r[:,4])).sum()))
+        L['A1_right']=float(((np.sign(d)==np.sign(df))&ok&(np.abs(df)>1e-7)).mean()); er=np.where(ok,abs(df-d),np.inf); L['A2_half']=float((er<=abs(d)/2+1e-12).mean()); L['A2_worse']=float((er>=abs(d)*(1-1e-9)).mean())
+        L['A3_beats_any_squares']=float((W<abs(r[:,2])/2).mean()); L['W_median'],L['W_90']=float(np.quantile(W,.5,method='lower')),float(np.quantile(W,.9,method='higher')); L['mean_err_median']=float(np.nanmedian((r[:,5]+r[:,6])/2))
+        if bar is not None:
+            b=bar[g]; assert (b[:,0]==r[:,0]).all(); Wb=np.where(np.isfinite(b[:,4]),b[:,4],np.inf); L['A3_not_below_bar']=float((W>=Wb).mean()); L['A3_worse_both']=float(((np.abs(np.nan_to_num(r[:,5],nan=9e9))>np.abs(b[:,5]))&(np.abs(np.nan_to_num(r[:,6],nan=9e9))>np.abs(b[:,6]))).mean())
+        t[g]=L
+    return t

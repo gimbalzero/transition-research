@@ -1,0 +1,23 @@
+import sys,pickle,time
+from finite import *
+case,kf,grid=sys.argv[1],float(sys.argv[2]),sys.argv[3]
+g={'c':dict(dk=.2,dt=.2,h=.7,nx=4,nmu=8),'m':dict(dk=.15,dt=.16,h=.6,nx=4,nmu=10),'f':dict(dk=.11,dt=.12,h=.5,nx=5,nmu=12)}[grid]
+kmin=float(sys.argv[4]) if len(sys.argv)>4 else kf/30; kmax=float(sys.argv[5]) if len(sys.argv)>5 else 3.
+t0=time.time()
+s=Fin(kf,kmin,kmax,taumax=60*kf**(-2/3)*3,**g); s.round(); print('t',time.time()-t0,flush=True)
+s.prep(); print('h1 iterations',s.h1it,'t',time.time()-t0,flush=True)
+ab=s.shear(0.); c=s.C12(ab); np.savez(f'out_{case}_{kf}_{grid}_{kmin/kf:.4f}_{kmax}.npz',k=s.k,E=s.E,C1=c[0],C2=c[1],ab=ab,r=s.r)
+print('settled residual',s.lastres)
+if case=='B':
+    kq=np.array([q for q in(3,10,30,100,300,1000,3000) if q*kf<.03])*kf
+    print('settled k/kf',np.round(kq/kf,3)); print(' C1',s.at(c[0],kq));print(' C2',s.at(c[1],kq)); print(' compensated E',s.at(s.E*s.k**(5/3),kq))
+else:
+    print('settled means',s.at(c[0],KSET).mean(),s.at(c[1],KSET).mean())
+    for T in ((2/.0319,) if case!='L' else (2/.0319,1.)):
+        for N in(8,10,12,14):
+            a=np.log(2)/T; f=0
+            for j,V in enumerate(stehfest(N),1): f=f+V*a*s.shear(j*a)/(j*a)
+            c=s.C12(f); c1,c2=s.at(c[0],KSET),s.at(c[1],KSET); print('t=',T,'Stehfest',N,'means',c1.mean(),c2.mean(),'C1 ends',c1[0],c1[-1],'C2 ends',c2[0],c2[-1],flush=True)
+        if case=='L': # short time: exact linear answer without X, per t
+            E=s.at(s.E,KSET); print('  linear check: C1/lin',c1/(2/9*E*KSET**(7/3)*T), 'needs local slope -5/3 only')
+print('t',time.time()-t0)

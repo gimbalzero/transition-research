@@ -1,0 +1,37 @@
+"""Does 'all lengths -> least shear' follow without the one-parameter family? Toy: shear S(y)=lam - sum E_k s_k(y) on H heights,
+growth g_k = s_k.S - d_k (stress taken from the mean = energy given to wave k). Steady state: E>=0, g<=0, E g=0."""
+import numpy as np, itertools
+def steady(s,d,lam):
+    n=len(d); A=s@s.T; q=s@lam-d
+    for r in range(n+1):
+        for act in itertools.combinations(range(n),r):
+            E=np.zeros(n); I=list(act)
+            if I:
+                try: E[I]=np.linalg.solve(A[np.ix_(I,I)],q[I])
+                except np.linalg.LinAlgError: continue
+            if (E>=-1e-12).all() and (q-A@E<=1e-9).all(): return E,lam-E@s
+def ode(s,d,lam,T=4000,h=.02):
+    E=np.full(len(d),.1)
+    for _ in range(int(T/h)): E=E*np.exp(h*(s@(lam-E@s)-d))
+    return lam-E@s
+for H in (1,2,5):
+    rng=np.random.default_rng(3); tot=less=norm=0; many=[]; first=None
+    for t in range(3000):
+        s=rng.random((5,H)); d=.15*rng.random(5)*H; lam=np.ones(H)
+        E,S=steady(s,d,lam)
+        live=np.flatnonzero(E>1e-9)
+        if len(live)==0: continue
+        k=live[np.argmax(E[live])]; E1,S1=steady(s[[k]],d[[k]],lam)
+        tot+=1; many.append(len(live))
+        if (S1<S-1e-9).any():
+            less+=1
+            if first is None: first=(s,d,lam,S,S1,k)
+        if ((S-lam)**2).sum()<((S1-lam)**2).sum()-1e-9: norm+=1
+    print("heights %d: cases %d, lengths alive mean %.2f max %d; one length has LESS shear than all at some height: %.1f%%; L2 distance from laminar ordered the other way: %d"%(H,tot,np.mean(many),max(many),100*less/tot,norm))
+    if first and H==2:
+        s,d,lam,S,S1,k=first
+        print("   example all: LCP",np.round(S,4),"ODE",np.round(ode(s,d,lam),4)," one wave: LCP",np.round(S1,4),"ODE",np.round(ode(s[[k]],d[[k]],lam),4))
+from math import log
+print("published fits U+ = ln(y+)/kappa + C (one-wave C=6.6 is the card's, not in the repo)")
+for y in (30,100,300):
+    print("  y+ %4d  all %.1f  one %.1f  full %.1f"%(y,log(y)/.77+14,log(y)/.53+6.6,log(y)/.40+5.1))

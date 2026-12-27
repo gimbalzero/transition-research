@@ -1,0 +1,11 @@
+table 21024 89s
+{'ok': 1.0, 'eps': 1.00024, 'R': 285.30842, 'S': 0.60972, 'T': 0.00024} kf 0.00602 91s
+W0 memory held KEPT St=2: C1 0.1842 C2 0.2156 | settled 0.3074 0.1300 | largest growth rate -3.16e-03
+W0 full KEPT St=2: C1 0.1776 C2 0.2061 | settled 0.3122 0.1111 | largest growth rate -3.16e-03
+W0 KEPT, S/2 at the same S t = 2: C1 0.2538 C2 0.1482
+W1 memory held KEPT St=2: C1 0.1842 C2 0.2156 | settled 0.3074 0.1300 | largest growth rate -3.16e-03
+W1 full KEPT St=2: C1 0.2026 C2 0.2102 | settled 0.3272 0.1170 | largest growth rate -3.16e-03
+W1 KEPT, S/2 at the same S t = 2: C1 0.2714 C2 0.1548
+no exchange KEPT: C1 2.4640 C2 2.0012
+W0 STOPPED St=2, steps 30: C1 0.2210 C2 0.1481 (scaled with eps at the end: 0.2657 0.1780) | K 0.526 eps 0.576 of start | 175s
+W1 STOPPED St=2, steps 30: C1 0.2317 C2 0.1530 (scaled with eps at the end: 0.2785 0.1839) | K 0.526 eps 0.576 of start | 258s

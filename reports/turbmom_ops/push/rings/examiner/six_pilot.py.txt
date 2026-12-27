@@ -1,0 +1,59 @@
+# Exact answers, six-swirl nets. Search for c and width rule follow Isidora's run.py (reused in rewritten form); prints states only, never a value.
+import sys,os,json,time; from lib import *
+from multiprocessing import Pool
+B={N:Basis(N) for N in (10,14,18)}; SS=(.1,.25,.4); TG=(.5,1/3)
+def ev(N,X,n,F,c,w,t0,nt):
+    r=[B[N].solve(x,n,F,c,w) for x in X]; b=[float(Bt(x,q[0])[t0]) for x,q in zip(X,r)]; f=F<F.max()
+    h=[float((n*(q[0]-F))[f].sum()) for q in r]
+    return dict(th=float(np.mean([q[1][t0]/c/bb*nt[t0] for q,bb in zip(r,b)])),b=b,h=h,E=[q[0].tolist() for q in r],T=[q[1].tolist() for q in r],res=float(max(q[2] for q in r)),d=float(np.log(h[0]/h[1])) if min(h)>0 else None)
+def run(seed):
+    fn='out/pilot_%d.json'%seed
+    if os.path.exists(fn): return seed,'on file'
+    tt=time.time(); A,n,F=net(seed); nt=np.array([n[list(T)].sum() for T in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax())
+    c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2); X=(A,flip(A,t0)); s0=np.sign([Bt(x,F)[t0] for x in X])
+    out=dict(seed=seed,busiest=t0,c0=float(c0),A=A.tolist(),n=n.tolist(),F=F.tolist(),res={})
+    cl=lambda W:np.clip(W,.02,1.5)
+    def e10(c,W):
+        for _ in range(8):
+            r=ev(10,X,n,F,c,cl(W)**.75,t0,nt); Wn=np.mean(r['E'],0)
+            if not (Wn>0).all(): return r,W,False
+            if abs(Wn-W).max()<1e-3: break
+            W=Wn
+        return r,Wn,True
+    hist=[]; W=F.copy(); c=.1*c0
+    while c<100*c0:
+        r,W,ok=e10(c,W); hist.append((c,r['th'],W.copy()))
+        if (np.sign(r['b'])!=s0).any() or not 0<r['th']<1.2 or not ok: out['stop']='degree 10 lost at c/c0 %.2f'%(c/c0); break
+        if r['th']<min(TG)*.93: break
+        c*=1.25
+    for g in TG:
+        o=dict(status='not reached'); out['res']['%.3f'%g]=o; k=next((i for i,x in enumerate(hist) if i and 0<x[1]<g),None)
+        if k is None: continue
+        (c1,t1,_),(c2,t2,W2)=hist[k-1],hist[k]; sl=np.log(t2/t1)/np.log(c2/c1); c=c1*np.exp(np.log(g/t1)/sl); _,W,_=e10(c,W2); f=[]
+        for s in SS:
+            w=cl(W)**(1-s); f.append((np.abs(np.array(ev(10,X,n,F,c,w,t0,nt)['E'])-ev(14,X,n,F,c,w,t0,nt)['E']).max(),s))
+        o['status']='unsettled'
+        for _,s in sorted(f):
+            w=cl(W)**(1-s); cc=c; pts=[]
+            for it in range(6):
+                q=ev(18,X,n,F,cc,w,t0,nt)
+                if q['res']>1e-6 or not q['th']>0 or q['d'] is None: break
+                pts.append((np.log(cc),np.log(q['th'])))
+                if abs(q['th']/g-1)<2e-4 or it==5: break
+                e=sl if len(pts)<2 else (pts[-1][1]-pts[-2][1])/(pts[-1][0]-pts[-2][0]); cc*=np.exp(np.clip((np.log(g)-pts[-1][1])/e,-.4,.4))
+            if q['res']>1e-6 or q['d'] is None or not abs(q['th']/g-1)<2e-3: continue
+            p=ev(14,X,n,F,cc,w,t0,nt)
+            if p['d'] is None: continue
+            dd=abs(p['d']-q['d']); dh=max(abs(np.log(np.array(p['h'])/q['h']))); ok=dd<=.005 and dh<=.01 and min(map(min,q['E']))>0
+            rec=dict(status='settled' if ok else 'unsettled',c=float(cc),width=s,change_d=dd,change_lnh=float(dh),change_E=float(np.abs(np.array(p['E'])-q['E']).max()),**{k:q[k] for k in ('th','h','d','E','T','res')})
+            if ok or 'c' not in o or dh<o['change_lnh']: o.clear(); o.update(rec)
+            if ok:
+                s2=[x for _,x in sorted(f) if x!=s][0]; q2=ev(18,X,n,F,cc,cl(W)**(1-s2),t0,nt)
+                o['second_width']=dict(s=s2,res=q2['res'],d=q2['d'],h=q2['h']); break
+        if 'c' not in o: o['c_try']=float(c)
+    out['time']=time.time()-tt; json.dump(out,open(fn+'.tmp','w')); os.replace(fn+'.tmp',fn)
+    return seed,{k:v['status'] for k,v in out['res'].items()},out.get('stop',''),'%.0fs'%out['time']
+if __name__=='__main__':
+    a,b,p=map(int,sys.argv[1:4]); os.environ['OPENBLAS_NUM_THREADS']='1'
+    with Pool(p) as P:
+        for r in P.imap_unordered(run,range(a,b+1)): print(*r,flush=True)

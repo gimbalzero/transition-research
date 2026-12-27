@@ -1,0 +1,6 @@
+grid coarse past 1 cut 1 move 1 ages 90 steps 40 St 2 S 0.5 : C1 0.2464 C2 0.1322 (at St 1.02: 0.1927 0.1879)
+grid coarse past 1 cut 1 move 1 ages 90 steps 60 St 2 S 0.02 : C1 0.4082 C2 0.0349 (at St 1.00: 0.4080 0.0351)
+
+real	0m52.512s
+user	1m37.622s
+sys	0m1.510s

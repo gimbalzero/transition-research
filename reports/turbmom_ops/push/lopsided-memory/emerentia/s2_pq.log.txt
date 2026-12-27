@@ -1,0 +1,28 @@
+grid RK4, 24 pts, 10x16 round 0.60 age 0.765 | B: P -0.0130 0.0016 Q -0.0100 0.0002 distance 0.2532 | A: P -0.0045 -0.0552 Q -0.0036 -0.0402 distance 0.2712 
+grid RK4, 24 pts, 10x16 round 0.45 age 1.060 | B: P -0.0258 0.0027 Q -0.0166 -0.0013 distance 0.3866 | A: P -0.0090 -0.1141 Q -0.0063 -0.0685 distance 0.3988 
+grid RK4, 24 pts, 10x16 round 0.30 age 1.420 | B: P -0.0431 0.0032 Q -0.0224 -0.0055 distance 0.5184 | A: P -0.0157 -0.1998 Q -0.0097 -0.0939 distance 0.5295 
+   early: U/age^2 at age 0: {'BP': [-0.1492, 0.0147], 'BQ': [-0.1492, 0.0147], 'AP': [-0.0599, -0.5669], 'AQ': [-0.0599, -0.5668]}
+grid RK4, 40 pts, 16x24 round 0.60 age 0.765 | B: P -0.0130 0.0016 Q -0.0100 0.0002 distance 0.2532 | A: P -0.0045 -0.0552 Q -0.0036 -0.0402 distance 0.2712 
+grid RK4, 40 pts, 16x24 round 0.45 age 1.060 | B: P -0.0258 0.0027 Q -0.0166 -0.0013 distance 0.3866 | A: P -0.0089 -0.1141 Q -0.0063 -0.0685 distance 0.3988 
+grid RK4, 40 pts, 16x24 round 0.30 age 1.420 | B: P -0.0431 0.0032 Q -0.0224 -0.0054 distance 0.5183 | A: P -0.0157 -0.1998 Q -0.0097 -0.0939 distance 0.5294 
+   early: U/age^2 at age 0: {'BP': [-0.1492, 0.0147], 'BQ': [-0.1492, 0.0147], 'AP': [-0.0599, -0.5669], 'AQ': [-0.0599, -0.5668]}
+matrix, 10 waves, 10x20 round 0.60 age 0.765 | B: P -0.0130 0.0016 Q -0.0100 0.0002 distance 0.2532 | A: P -0.0045 -0.0552 Q -0.0036 -0.0402 distance 0.2712 
+matrix, 10 waves, 10x20 round 0.45 age 1.060 | B: P -0.0258 0.0027 Q -0.0166 -0.0013 distance 0.3866 | A: P -0.0090 -0.1141 Q -0.0063 -0.0685 distance 0.3988 
+matrix, 10 waves, 10x20 round 0.30 age 1.420 | B: P -0.0431 0.0032 Q -0.0224 -0.0055 distance 0.5184 | A: P -0.0157 -0.1998 Q -0.0097 -0.0939 distance 0.5294 
+   early: U/age^2 at age 0: {'BP': [-0.1492, 0.0147], 'BQ': [-0.1492, 0.0147], 'AP': [-0.0599, -0.5669], 'AQ': [-0.0599, -0.5668]}
+matrix, 14 waves, 14x16 round 0.60 age 0.765 | B: P -0.0130 0.0016 Q -0.0100 0.0002 distance 0.2532 | A: P -0.0045 -0.0552 Q -0.0036 -0.0402 distance 0.2712 
+matrix, 14 waves, 14x16 round 0.45 age 1.060 | B: P -0.0258 0.0027 Q -0.0166 -0.0013 distance 0.3866 | A: P -0.0089 -0.1141 Q -0.0063 -0.0685 distance 0.3988 
+matrix, 14 waves, 14x16 round 0.30 age 1.420 | B: P -0.0431 0.0032 Q -0.0224 -0.0054 distance 0.5183 | A: P -0.0157 -0.1998 Q -0.0097 -0.0938 distance 0.5295 
+   early: U/age^2 at age 0: {'BP': [-0.1492, 0.0147], 'BQ': [-0.1492, 0.0147], 'AP': [-0.0599, -0.5669], 'AQ': [-0.0599, -0.5668]}
+other strength a^2=1 nu=0.1: round 0.60 age 1.074 | B: P -0.0064 0.0014 Q -0.0058 0.0011 distance 0.1040 | A: P -0.0021 -0.0298 Q -0.0019 -0.0266 distance 0.1072 
+other strength a^2=1 nu=0.1: round 0.45 age 1.560 | B: P -0.0152 0.0040 Q -0.0125 0.0025 distance 0.1987 | A: P -0.0048 -0.0758 Q -0.0042 -0.0611 distance 0.1946 
+other strength a^2=1 nu=0.1: round 0.30 age 2.166 | B: P -0.0289 0.0087 Q -0.0208 0.0033 distance 0.3245 | A: P -0.0098 -0.1560 Q -0.0086 -0.1085 distance 0.3044 
+other strength a^2=4 nu=0.1: round 0.60 age 0.842 | B: P -0.0118 0.0018 Q -0.0094 0.0006 distance 0.2177 | A: P -0.0040 -0.0513 Q -0.0033 -0.0395 distance 0.2306 
+other strength a^2=4 nu=0.1: round 0.45 age 1.176 | B: P -0.0241 0.0035 Q -0.0165 -0.0002 distance 0.3482 | A: P -0.0082 -0.1102 Q -0.0062 -0.0712 distance 0.3533 
+other strength a^2=4 nu=0.1: round 0.30 age 1.583 | B: P -0.0412 0.0052 Q -0.0231 -0.0035 distance 0.4828 | A: P -0.0150 -0.1986 Q -0.0104 -0.1029 distance 0.4811 
+other strength a^2=36 nu=0.1: round 0.60 age 0.449 | B: P -0.0143 -0.0000 Q -0.0091 -0.0018 distance 0.3808 | A: P -0.0054 -0.0535 Q -0.0035 -0.0301 distance 0.4374 
+other strength a^2=36 nu=0.1: round 0.45 age 0.615 | B: P -0.0263 -0.0017 Q -0.0133 -0.0049 distance 0.5110 | A: P -0.0096 -0.0991 Q -0.0044 -0.0416 distance 0.5797 
+other strength a^2=36 nu=0.1: round 0.30 age 0.826 | B: P -0.0422 -0.0054 Q -0.0156 -0.0091 distance 0.6318 | A: P -0.0143 -0.1615 Q -0.0024 -0.0454 distance 0.7200 
+other strength a^2=6 nu=0.0: round 0.60 age 1.940 | B: P -0.1384 -0.0367 Q -0.0625 -0.0405 distance 0.5309 | A: P -0.0538 -0.3572 Q -0.0133 -0.0730 distance 0.7948 
+other strength a^2=6 nu=0.0: round 0.45 not reached
+other strength a^2=6 nu=0.0: round 0.3 not reached

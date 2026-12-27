@@ -1,0 +1,13 @@
+# control 'must hold': exact answers by other seeds and half the step, on 12 six-swirl nets and two larger ones
+import ctl1; from ctl1 import *
+if __name__=='__main__':
+    J=[('six',s,g,'mc') for s in range(2061,2121,5) for g in G]+[('large',s,g,'mc') for s in ('2105','2204') for g in G]; R={}; a=[];b=[]
+    with Pool(4) as p:
+        for j,r in p.imap_unordered(one,J):
+            if r is None: continue
+            R['|'.join(map(str,j))]=r; q=(X['six'][str(j[1])]['res'][j[2]] if j[0]=='six' else X['large'][j[1]]['res'][j[2]])
+            if j[0]=='six':
+                if q['status']!='settled' or q['exchange_share']<.05: continue
+                e=[np.log(r[k]['h']/h) for k,h in zip('+-',q['h'])]; a.append((max(map(abs,e)),abs(e[0]-e[1])))
+            else: b.append(max(abs(np.log(r[k]['h']/q['patterns'][k]['h'])) for k in r))
+    json.dump(R,open('res/mcchk.json','w')); a=np.array(a); print('second route: six-swirl',len(a),'answers, ln h apart median %.4f largest %.4f, d apart at most %.4f; larger at most %.4f'%(np.median(a[:,0]),a[:,0].max(),a[:,1].max(),max(b)))

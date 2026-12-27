@@ -1,0 +1,5 @@
+pair equation at t=1 [0.1631 0.3928 0.2496]
+M=6 mean [0.144 0.39  0.272] +- [0.003 0.006 0.005]  rms error of one draw 0.299, times sqrt M 0.73; energy step error 3e-07
+M=12 mean [0.152 0.388 0.26 ] +- [0.003 0.006 0.005]  rms error of one draw 0.201, times sqrt M 0.70; energy step error 3e-08
+M=24 mean [0.16  0.39  0.254] +- [0.003 0.006 0.005]  rms error of one draw 0.147, times sqrt M 0.72; energy step error 7e-09
+M=48 mean [0.16  0.406 0.262] +- [0.005 0.009 0.01 ]  rms error of one draw 0.112, times sqrt M 0.77; energy step error 2e-09

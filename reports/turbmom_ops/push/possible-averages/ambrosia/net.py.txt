@@ -1,0 +1,119 @@
+"""Own engine for the card's pair equation, any net whose swirls all have n shapes.  G1..G7 of gaps.md."""
+import os
+os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+import numpy as np
+H=lambda x:np.conj(np.swapaxes(x,-1,-2)); ein=lambda *a:np.einsum(*a,optimize=True)
+class Net:
+    """L [N,n,n] ; V [N,n,n] ; tri [T,3] ; Xa,Xb,Xc [T,n,n,n] order (a,b,c): 'a carries b,c' etc.  ; fade: px,pp [P], J[P,n,n,n,n] with h_x[i,j]+=J[i,j,k,l] S_p[l,k]"""
+    def __init__(z,L,V,tri,Xa,Xb,Xc,px,pp,J):
+        z.L,z.V=np.array(L),np.array(V); z.tri=np.array(tri,int); z.X=[np.array(x) for x in(Xa,Xb,Xc)]; z.px,z.pp,z.J=np.array(px,int),np.array(pp,int),np.array(J)
+        z.N,z.n=z.L.shape[:2]; z.I=np.eye(z.n); z.s=None
+    def scaled(z,g): return Net(z.L,z.V,z.tri,*[g*x for x in z.X],z.px,z.pp,g*g*z.J)
+    def labels(z,s0,s1,m): z.s=np.r_[0,np.geomspace(s0,s1,m-1)]; d=np.diff(z.s); z.ws=np.r_[d,0]/2+np.r_[0,d]/2
+    def hrate(z,A,R):                       # dh/ds
+        S=A@R@H(A); o=np.zeros((z.N,z.n,z.n),complex); np.add.at(o,z.px,ein('pijkl,plk->pij',z.J,S[z.pp])); return o
+    @staticmethod
+    def ex(Hm,ds): w,U=np.linalg.eigh((Hm+H(Hm))/2); return (U*np.exp(-.5*ds*w)[...,None,:])@H(U)
+    def memory(z,R,sub=1):
+        A=np.broadcast_to(z.I.astype(complex),(z.N,z.n,z.n)).copy(); h=0*A; out=[A]; r=z.hrate(A,R)
+        for a,b in zip(z.s[:-1],z.s[1:]):
+            for _ in range(sub):
+                d=(b-a)/sub; B=z.ex(h+z.V+d*r/2,d)@A
+                for _ in range(2):
+                    r1=z.hrate(B,R); h1=h+d*(r+r1)/2; B=z.ex((h+h1)/2+z.V,d)@A
+                A,h,r=B,h1,z.hrate(B,R)
+            out.append(A)
+        return np.array(out)                # [S,N,n,n]
+    def dressed(z,A,form):                  # pushes (wa,wb,wc) each order (i,j,l), for one label
+        ia,ib,ic=z.tri.T; Aa,Ab,Ac=A[ia],A[ib],A[ic]; Xa,Xb,Xc=z.X
+        if form=='W0':
+            f=lambda t:ein('tijl,tia,tjb,tlc->tabc',t,Aa,Ab,Ac)
+            return f(Xc-Xb),f(Xa-Xc),f(Xb-Xa)
+        g=np.sqrt(np.real(ein('nij,nij->n',A,np.conj(A)))/z.n)
+        ga,gb,gc=(g[i][:,None,None,None] for i in(ia,ib,ic))
+        Pc=ga*gb*ein('tijl,tlc->tijc',Xc,Ac); Pa=gb*gc*ein('tijl,tia->tajl',Xa,Aa); Pb=ga*gc*ein('tijl,tjb->tibl',Xb,Ab)
+        return Pc-Pb,Pa-Pc,Pb-Pa
+    def exch(z,R,A,form,split=False,only=None):
+        """N summed over trios; split: per trio, per leg"""
+        ia,ib,ic=z.tri.T; Ra,Rb,Rc=R[ia],R[ib],R[ic]; tot=[0,0,0]
+        for s in range(len(A)):
+            if z.ws[s]==0: continue
+            wa,wb,wc=z.dressed(A[s],form); c=2*z.ws[s]                      # G1
+            def leg(w,v,u,Rx,Ry,Rz):       # w: push on x (x,y,z order), v: push on y (same order), u: push on z
+                g=ein('tijl,tmno,tnj,tol->tim',w.conj(),w,Ry,Rz)
+                D=.5*(ein('tijl,tmjo,tol->tim',w.conj(),v,Rz)+ein('tijl,tmnl,tnj->tim',w.conj(),u,Ry)); m=D@Rx; return g+m+H(m)
+            tr=lambda t,*p:np.transpose(t,(0,)+p)
+            tot[0]=tot[0]+c*leg(wa,wb,wc,Ra,Rb,Rc)
+            tot[1]=tot[1]+c*leg(tr(wb,2,1,3),tr(wa,2,1,3),tr(wc,2,1,3),Rb,Ra,Rc)
+            tot[2]=tot[2]+c*leg(tr(wc,3,2,1),tr(wb,3,2,1),tr(wa,3,2,1),Rc,Rb,Ra)
+        if split: return tot
+        o=np.zeros((z.N,z.n,z.n),complex)
+        for i,t in zip((ia,ib,ic),tot): np.add.at(o,i,t)
+        return o
+    def Nf(z,R,form,sub=1): return z.exch(R,z.memory(R,sub),form)
+# ---------------------------------------------------------------- beds
+def bedS(seed,plus=False,S=1.,d=.05):
+    """returns net at rms 1 (scale by g), L parts"""
+    rng=np.random.default_rng(seed); n=2; ns=5 if plus else 3; tri=[(0,1,2)]+([(0,3,4)] if plus else []); Xs=[[],[],[]]; ts=[]
+    for _ in tri:
+        t=rng.normal(size=(3,2,2,2)); t-=t.mean(0); ts.append(t)
+    # rms of the nonlinear push at trace R = 1, R = unit/dim
+    R=1/(n*ns); rms=np.sqrt(sum((t**2).sum() for t in ts)*R*R); ts=[t/rms for t in ts]
+    for t in ts:
+        Xs[2].append((t[0]-t[1])/3); Xs[0].append((t[1]-t[2])/3); Xs[1].append((t[2]-t[0])/3)
+    px,pp,J=[],[],[]
+    for T,t in zip(tri,ts):
+        for x in range(3):
+            for p in range(3):
+                if p==x: continue
+                b=3-x-p; C=np.moveaxis(t[b],(b,p,x),(0,1,2))      # C[g,beta,alpha]
+                px.append(T[x]); pp.append(T[p]); J.append(np.einsum('gkj,gli->ijkl',C,C).transpose(0,1,3,2))
+    L=np.array([[[-d,0],[S,-d]]]*ns); V=np.array([d*np.eye(2)]*ns); z=Net(L,V,tri,*Xs,px,pp,J); z.ts=ts; z.Lshear=np.array([[[0,0],[S,0]]]*ns); return z
+def startS(kind,ns,seed=None,n=2):
+    rng=np.random.default_rng(seed or 2000+'i ii iii iv v'.split().index(kind)+1); D=ns*n
+    def block(M): return np.array([M[n*a:n*a+n,n*a:n*a+n] for a in range(ns)])
+    if kind=='i': A=rng.normal(size=(D,D)); R=block(A@A.T)
+    elif kind=='ii' or kind=='v': v=rng.normal(size=D); R=block(np.outer(v,v))
+    elif kind=='iii': v=rng.normal(size=D); v[1::2]=0; R=block(np.outer(v,v))
+    else: A=rng.normal(size=(D,D)); R=block(A@A.T); R[0]=0
+    R=R/np.einsum('aii->',R)
+    if kind=='v': R=R+1e-8*np.eye(n)
+    return R.astype(complex)
+def fluidbasis(k):
+    k=np.asarray(k,float); u=np.linalg.svd(np.eye(3)-np.outer(k,k)/(k@k))[0][:,:2]; return u
+def bedB(kmax2=6,nu=.05,extra0=False):
+    m=int(np.sqrt(kmax2)); K=[(a,b,c) for a in range(-m,m+1) for b in range(-m,m+1) for c in range(-m,m+1) if 0<a*a+b*b+c*c<=kmax2]
+    ix={k:i for i,k in enumerate(K)}; kk=np.array(K,float); E=[]
+    for k in K:
+        kp=max(k,tuple(-x for x in k)); E.append(fluidbasis(kp))      # same real basis for k and -k
+    E=np.array(E); tri=[]
+    for i,a in enumerate(K):
+        for j,b in enumerate(K):
+            if j<=i: continue
+            c=tuple(-x-y for x,y in zip(a,b)); l=ix.get(c,-1)
+            if l>j: tri.append((i,j,l))
+    tri=np.array(tri); return fluidnet(kk,E,tri,nu)
+def pieces(ka,kb,kc,ea,eb,ec):
+    """X_c[i,j,l] = -i (e_c.kb) (e_a.e_b): push on a is +X_c, on b -X_c ; cyc."""
+    Xc=-1j*np.einsum('...ml,...m,...qi,...qj->...ijl',ec,kb,ea,eb); Xa=-1j*np.einsum('...mi,...m,...qj,...ql->...ijl',ea,kc,eb,ec); Xb=-1j*np.einsum('...mj,...m,...ql,...qi->...ijl',eb,ka,ec,ea); return Xa,Xb,Xc
+def fadeJ(k,p,ek,ep):
+    """h_k = 1/2 int <C^H C>, C v = 2 i(k+p)(p.v)(k.a)/|k+p|^2"""
+    q=k+p; q2=(q*q).sum(-1); f=np.where(q2>1e-12,2/np.where(q2>1e-12,q2,1),0); a=np.einsum('...mi,...m->...i',ek,p); b=np.einsum('...mk,...m->...k',ep,k)
+    return f[...,None,None,None,None]*np.einsum('...i,...j,...k,...l->...ijkl',a,a,b,b)
+def fluidnet(kk,E,tri,nu):
+    N=len(kk); a,b,c=tri.T; X=pieces(kk[a],kk[b],kk[c],E[a],E[b],E[c]); px,pp=[x.ravel() for x in np.meshgrid(range(N),range(N),indexing='ij')]
+    J=fadeJ(kk[px],kk[pp],E[px],E[pp]); V=nu*(kk*kk).sum(1)[:,None,None]*np.eye(2); z=Net(-V,V,tri,*X,px,pp,J); z.k,z.E=kk,E
+    z.mir=np.array([int(np.where((kk==-x).all(1))[0][0]) for x in kk]); return z
+def stateB(z,seed,mirror):
+    rng=np.random.default_rng(seed); R=np.zeros((z.N,2,2),complex)
+    for i in range(z.N):
+        j=z.mir[i]
+        if i<j:
+            A=rng.normal(size=(2,2))+(0 if mirror else 1j)*rng.normal(size=(2,2)); R[i]=A@H(A)*(z.k[i]@z.k[i])**(-11/6); R[j]=R[i].conj()
+    return R/np.einsum('aii->',R).real
+def edge(R,N):                              # A1: least f^H N f over the kernel of R / largest |N|
+    big=np.abs(np.linalg.eigvalsh(N)).max(); low=np.inf
+    for r,m in zip(R,N):
+        w,U=np.linalg.eigh(r); K=U[:,w<1e-12*max(np.trace(r).real,1e-300)] if np.trace(r).real>0 else np.eye(len(r))
+        if K.shape[1]: low=min(low,np.linalg.eigvalsh(H(K)@m@K)[0])
+    return low/big if np.isfinite(low) else np.nan

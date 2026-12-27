@@ -1,0 +1,7 @@
+table 15328 8s
+{'ok': 1.0, 'eps': 1.00045, 'R': 285.31029, 'S': 0.6098, 'T': 0.00045} kf 0.00602 10s
+Kaneda (own equations, present state, shear in the memory at every age) K1 KEPT C1 0.2678 C2 0.1470
+Kaneda K1 STOPPED C1 0.2658 C2 0.1111 (scaled with final eps 0.3196 0.1336)
+Kaneda (own equations, present state, shear in the memory at every age) K05 KEPT C1 0.2692 C2 0.1548
+Kaneda K05 STOPPED C1 0.2676 C2 0.1163 (scaled with final eps 0.3217 0.1398)
+control 1c settled [0.4053788771686086, 0.036058782161169596]

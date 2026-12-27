@@ -1,0 +1,6 @@
+import os; os.environ['OPENBLAS_NUM_THREADS']='1'
+from prog2 import *; import time; t=time.time()
+z=Closure(5e-7,6.,96,150,ns=4,ng=8,visc=1.); z.geo()
+z.steady(2e-6,.3); print({a:round(float(b),4) for a,b in z.num.items()}); E=4*np.pi*z.k**2*np.exp(z.lr); s=CubicSpline(z.L,np.log(E))(z.L,1)
+for kk in(1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3): print('k/kf %.0f k eta %.0e slope %.4f compensated %.4f'%(kk/2e-6,kk,np.interp(np.log(kk),z.L,s),np.exp(np.interp(np.log(kk),z.L,np.log(E*z.k**(5/3))))))
+print('%.0fs'%(time.time()-t))

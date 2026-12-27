@@ -1,0 +1,20 @@
+general        sizes of three doors ['0.941', '0.681', '0.497']  rule exactly zero: True
+one line       sizes of three doors ['0.0903', '0.0504', '0.104']  rule exactly zero: True
+equal          sizes of three doors ['0.0126', '0.00441', '0.00964']  rule exactly zero: True
+k,-k,q         sizes of three doors ['0.182', '0.137', '0.21']  rule exactly zero: True
+k,-k,k         sizes of three doors ['0.407', '0.43', '0.0287']  rule exactly zero: True
+mean,k,q       sizes of three doors ['0.804', '0.203', '0.601']  rule exactly zero: True
+mean,k,-k      sizes of three doors ['1.47', '0', '1.47']  rule exactly zero: True
+spanwise line  sizes of three doors ['0.614', '0.327', '0.767']  rule exactly zero: True
+plan net K=2: trios 26, sign sets that keep the rule 2^10, renamings 2^10
+plan net K=3: trios 104, sign sets that keep the rule 2^22, renamings 2^22
+plan net K=4: trios 296, sign sets that keep the rule 2^38, renamings 2^38
+Phases instead of signs: are doors 1 and 2 independent as fields (needed for phases)?
+  general        True
+  one line       True
+  equal          True
+  k,-k,q         True
+  k,-k,k         True
+  mean,k,q       True
+  mean,k,-k      False
+  spanwise line  True

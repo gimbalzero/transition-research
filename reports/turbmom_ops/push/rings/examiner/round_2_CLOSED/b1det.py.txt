@@ -1,0 +1,12 @@
+# how firm is B1's kill in time? starts inside all bounds, no emptied swirl, all fed; and (extra) the mildest start: T = 0, E as drawn
+from b14 import *
+def g(i): A,trs,n,F,c,E,T=case(i); return go4(A,trs,n,F,c,np.maximum(E,1e-3),0*T)
+if __name__=='__main__':
+    R=json.load(open('res/b1_F4.json')); S=[]
+    for i,lg,o in R:
+        if o['status']!='ok' or any(o['first']): continue
+        a=case(i,lg); S.append((o,(a[3]>0).all() and a[5].min()>0,a[4]))
+    for nm,Q in (('start inside all bounds',S),('same, all fed, no emptied swirl',[s for s in S if s[1]])):
+        l=np.array([s[0]['late'] for s in Q]); m=np.array([s[0]['latemin'] for s in Q]); print(nm,len(Q),'runs; later broken (x²y², T², Q)',l.sum(0),'any',int(l.any(1).sum()),'lowest margins',m.min(0).round(2),'median of the broken',[round(float(np.median(m[l[:,k]>0,k])),3) if l[:,k].any() else None for k in range(3)])
+    with Pool(4) as p: O=p.map(g,range(3000,3600))
+    O=[o for o in O if o['status']=='ok']; l=np.array([o['late'] for o in O]); print('extra, T = 0 at the start:',len(O),'runs; broken',l.sum(0),'any',int(l.any(1).sum()),'lowest',np.min([o['latemin'] for o in O],0).round(3))

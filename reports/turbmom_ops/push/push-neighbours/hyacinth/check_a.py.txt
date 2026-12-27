@@ -1,0 +1,66 @@
+"""Hyacinth: statements 1,3,4,5,6. Own code, exact time integrals (eigenmodes of the discrete Laplacian). Made-up levellings only."""
+import numpy as np
+g=np.random.default_rng(5)
+def lap(N,wall):
+    A=2*np.eye(N)-np.eye(N,k=1)-np.eye(N,k=-1)
+    if wall: A[0,0]=A[-1,-1]=3          # no slip half a cell outside
+    else: A[0,-1]-=1;A[-1,0]-=1
+    return A
+def cycle(N,ev,tau,a,nu,G,wall=True,shear=0.):
+    """V=shear*y+v. event j levels share a[j] on ev[j]=(s,m), then waits tau[j]. returns periodic state data."""
+    lam,Q=np.linalg.eigh(nu*lap(N,wall)); lam=np.clip(lam,0,None)
+    P=[]
+    for (s,m),aj in zip(ev,a):
+        i=np.arange(s,s+m)%N; L=np.zeros((N,N)); L[np.ix_(i,i)]=np.eye(m)-1/m
+        r=np.zeros(N); r[i]=shear*(np.arange(m)-(m-1)/2); P.append((i,np.eye(N)-aj*L,-aj*r))
+    g1=np.where(lam>1e-12,1,0)
+    def prop(t):
+        e=np.exp(-lam*t); f=np.where(lam>1e-12,(1-e)/np.where(lam>1e-12,lam,1),t)
+        return (Q*e)@Q.T,(Q*f)@Q.T@(G*np.ones(N))
+    M=np.eye(N);c=np.zeros(N)
+    for (i,p,r),t in zip(P,tau): E,f=prop(t); M=E@p@M; c=E@(p@c+r)+f
+    v=np.linalg.lstsq(np.eye(N)-M,c,rcond=None)[0]; T=sum(tau); before=[];coef=[]
+    for (i,p,r),t in zip(P,tau): before.append(v); w=p@v+r; coef.append(w); E,f=prop(t); v=E@w+f
+    steady=np.where(lam>1e-12,(Q.T@(G*np.ones(N)))/np.where(lam>1e-12,lam,1),0)
+    U=np.zeros(N)
+    for w,t in zip(coef,tau):
+        k=Q.T@w-steady; I=np.where(lam>1e-12,(1-np.exp(-lam*t))/np.where(lam>1e-12,lam,1),t); U+=steady*t+k*I
+    U/=T; dis=0
+    for w,t in zip(coef,tau):
+        k=Q.T@w-steady; d=steady-U; I=np.where(lam>1e-12,(1-np.exp(-lam*t))/np.where(lam>1e-12,lam,1),t); I2=np.where(lam>1e-12,(1-np.exp(-2*lam*t))/np.where(lam>1e-12,2*lam,1),t)
+        dis+=(lam*(d*d*t+2*d*k*I+k*k*I2)).sum()
+    U=Q@U; left=half=work=B2=bnd=0; SB=[]
+    for (i,p,r),b,aj in zip(P,before,a):
+        yy=shear*(np.arange(len(i))-(len(i)-1)/2); d=(p@b+r-b)[i]          # = Phi'
+        left+=-(b-U)[i]@d; half+=.5*d@d; work+=-(U[i]+yy)@d; z=U[i]+yy; z=z-z.mean(); B2+=z@z; bnd+=2*aj/(2-aj)*(z@z)
+    return left,half-dis,work,B2,bnd,U
+print("== 3 and 4: between walls at rest, push G, viscosity, random cycles, shares differ from burst to burst in (0,2)")
+e=0;top=0;neg=0;amax=0
+for k in range(3000):
+    N=24;m=int(g.integers(2,7)); ev=[]
+    for _ in range(m): l=int(g.integers(3,17)); ev.append((int(g.integers(0,N-l+1)),l))
+    a=g.uniform(.05,1.95,m); nu=10**g.uniform(-3,0); l,h,w,B,b,U=cycle(N,ev,g.exponential(1,m)+1e-3,a,nu,1.)
+    if B<1e-9: continue
+    e=max(e,abs(l-h)/(abs(l)+abs(h)+1e-30) if abs(h)>1e-6*w else 0); top=max(top,w/b); neg+=w<0
+print(f"  statement 3: largest relative miss {e:.1e};  4 with own share per burst: largest work/sum[2a/(2-a) B^2] {top:.4f} (must be <=1); negative work {neg} times")
+print("== 5: ring, even shear 1, a=1, no viscosity. each burst drawn independently of all earlier ones, but the MIX changes with the clock")
+def ring(mode,K,N=40,l=10,n=60000):
+    v=np.zeros(N); y=np.arange(l)-(l-1)/2; W=0;B=0;c=0; sumv=np.zeros(N)
+    while c<n:
+        for half in (0,1):
+            for _ in range(g.poisson(K)):
+                s=(g.integers(N//l)*l+half*l//2)%N if mode=='rows' else g.integers(N)
+                i=(s+np.arange(l))%N; V=v[i]+y; d=V-V.mean(); v[i]-=d; W+=y@d; B+=y@y; c+=1
+    return W/B
+print("  same mix at all times, rate constant: work/(a sum B^2) =",f"{ring('any',20):.3f}")
+for K in (1,4,20): print(f"  row A in odd halves, row B in even halves of a clock, Poisson count {K} per half: {ring('rows',K):.3f}")
+def bricks(N=40,l=10,R=400):
+    v=np.zeros(N); y=np.arange(l)-(l-1)/2; W=B=0; mid=[];
+    for r in range(R):
+        for j in range(N//l):
+            i=(j*l+(r%2)*l//2+np.arange(l))%N; V=v[i]+y; d=V-V.mean(); v[i]-=d
+            if r>50: W+=y@d;B+=y@y; mid.append(V[l//2]-V[l//2-1])
+    return W/B,np.mean(mid)
+print("  bricks on a fixed timetable (nothing random, so nothing depends on earlier bursts): %.3f ; shear found at the patch MIDDLE / U' = %.2f (statement 6 needs the parabola-weighted shear)"%bricks())
+print("== 1: levelling where V isn't rising: int Phi =",end=" ")
+V=-np.arange(10.); d=V.mean()-V; print(f"{np.cumsum(d)[:-1].sum():.1f}  -> second moment of the shear changes by twice that: spread SHRINKS (algebraic)")

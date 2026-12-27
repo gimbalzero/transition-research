@@ -1,0 +1,38 @@
+# properties only; no exact answer computed here. seeds 1001-1030, both twins, strengths c/c0 = .3,1,3,10
+import sys; sys.path.insert(0,'ex')
+import net as X, numpy as np, forms as Q, time
+from forms import *
+def plain(A,trios,n,F,c,net):   # the same four-swirl closure without the completion: Gamma=N3-c^2 D th U
+    n3=n[net.TR].sum(1)
+    def T(E,cc):
+        P,al,be,W,b,N4=net.WbN(E,n); D=W+b/2; U=-W+b/2; return cc*np.sqrt(P)*np.linalg.solve(np.diag(n3)-cc*cc*(D.T/N4)@U,be)
+    E,i=Q._energies(net,n,F,T,c); return E,T(E,c*i['reached']),i
+FN=dict(F1=solve_F1,F3=solve_F3,F2=solve_F2,plain=plain)
+for name,fn in FN.items():
+    for x in (.3,1,3,10):
+        t0=time.time(); fail=0; mE=[];mr=[];gap=[];bud=[];Hk=[];rea=[]
+        for sd in range(1001,1031):
+            A,n,F=X.net(sd); bt=X.Bt(A,F); c=x/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2); h=[]
+            for Y in (A,X.flip(A,0)):
+                nt=Net(Y,X.TR); E,T,i=fn(Y,X.TR,n,F,c,nt)
+                if not i['ok']: fail+=1; rea.append(i['reached']); continue
+                mE.append((E/(n*F/n.sum())).min()); r=T/np.sqrt(np.prod(E[nt.TR],axis=1)); mr.append(abs(r).max())
+                g=np.zeros(6); np.add.at(g,nt.TR,c*nt.A*T[:,None]); bud.append(abs(n*(E-F)-g).max()); h.append((n*(E-F))[F<1].sum())
+            if len(h)==2: gap.append(abs(np.log(abs(h[0]/h[1]))))
+        print(name,'c/c0',x,'not solved',fail,'of 60; min E/bound %.2f'%min(mE),'max|r| %.3g'%max(mr),'budget %.0e'%max(bud),'twin |ln h ratio| median %.3f max %.3f'%(np.median(gap),max(gap)),'stopped at %.2f'%min(rea) if rea else '','%.0fs'%(time.time()-t0),flush=True)
+A,n,F=X.net(1003); bt=X.Bt(A,F); c=1/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2)
+for k in ('F1','F2','F3'):
+    a=FN[k](A,X.TR,n,F,c); b=FN[k](X.flip(A,0,2),X.TR,n,F,c); e=FN[k](A,X.TR,n,np.ones(6),c)
+    print(k,'two flips',abs(a[0]-b[0]).max(),'equal feeding',abs(e[0]-1).max())
+print('F3 hand-down against the ratio g (four-swirl rate / three-swirl rate), outside loss of four-states set to 0')
+for sd in (1003,1005):
+    A,n,F=X.net(sd); nt=Net(A,X.TR); bt=X.Bt(A,F); c0=1/np.sqrt(abs(A).max()*abs(bt).max()/n.mean()**2)
+    for x in (1,10,100):
+        # fixed energies, vanishing losses: T alone
+        E=F; P,al,be,W,b,N4=nt.WbN(E,n); out=[]
+        for g in (1/1.5,1,1.5):
+            inc=np.zeros((nt.nk,nt.nt)); inc[nt.k,nt.t]=1; sz=inc.sum(1); lam=np.ones(nt.nk)
+            for it in range(3000):
+                th=1/lam; r=Q._L(W,b,th,1e-9*np.ones(4),be,x*c0); y=th*(W@r)**2/sz; new=g*(x*c0)**2*(inc@(inc.T@y))/(inc@(r*r)); lam=np.sqrt(lam*new)
+            out.append(float(be@r))
+        print(sd,x,'entropy made/c',np.round(out,5),'exponent in g %.3f'%(np.log(out[2]/out[0])/np.log(2.25)))

@@ -1,0 +1,4 @@
+run(){ python bench2.py "$1" "$2" > "c4_$1.log" 2>&1; }
+export -f run
+KF=$1
+printf '%s\n' "fine|dict(nk=60,nt=180,ns=6,ng=10)" "irx2|dict(kmin=.00075,nk=48,kf=$KF)" "uvx2|dict(kmax=12.,nk=48,kf=$KF)" "size1.5|dict(kf=$KF/1.5,kmin=.001,nk=47)" "size1.5up|dict(kf=$KF*1.5)" "width1.5|dict(kf=$KF,width=.45)" "nu.5|dict(kf=$KF,visc=.5,kmax=12.,nk=48)" "width1.5ir|dict(kf=$KF,width=.45,kmin=.00075,nk=48)" | xargs -P4 -I{} bash -c 'x="{}"; run "${x%%|*}" "${x#*|}"'

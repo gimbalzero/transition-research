@@ -1,0 +1,3 @@
+bed S: same couplings, pieces moved by one common tensor of their own size: N moves W0 2.5e-16, W1 [np.float64(0.045), np.float64(0.02), np.float64(0.047), np.float64(0.014), np.float64(0.025)]
+bed B, al = 0.33: like-size N of W1 moves by 0.012
+bed B, al = -0.33: like-size N of W1 moves by 0.012

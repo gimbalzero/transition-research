@@ -1,0 +1,45 @@
+"""A12: fixed energy in swirls r times larger; the form's OWN fading h_s; lopsided smooth band 0.5<k<2.5 (G8).
+direct = trios (k,q,-k-q); indirect = change of like-sized trios through the memory. Hold control: 'num' (memory a number on all legs, = Kaneda/round rule)."""
+from net import *; import sys
+nu=.02; aniso=float(sys.argv[1]) if len(sys.argv)>1 else 1.; nr,nmu,nph=int(sys.argv[2]) if len(sys.argv)>2 else 4,6,10
+gx,gw=np.polynomial.legendre.leggauss(nr); mx,mw=np.polynomial.legendre.leggauss(nmu); lk=np.log(.5)+(gx+1)/2*np.log(5); wk=gw/2*np.log(5); ph=2*np.pi*(np.arange(nph)+.5)/nph
+P0=np.array([[np.exp(l)*np.sqrt(1-m*m)*np.cos(f),np.exp(l)*np.sqrt(1-m*m)*np.sin(f),np.exp(l)*m] for l in lk for m in mx for f in ph]); W0=np.array([np.exp(3*l)*a*b*2*np.pi/nph for l,a in zip(lk,wk) for b in mw for f in ph])
+def basis(K): return np.array([fluidbasis(k) for k in K])
+def Rf(K,E,sh):
+    k=np.linalg.norm(K,axis=1); amp=np.where((k>.45)&(k<2.8),k**(-11/3.),0); return ein('nai,ab,nbj->nij',E,np.eye(3)/3+sh,E)*amp[:,None,None]+0j
+class Mem(Net):
+    pass
+def study(seed,k0,ratios,dirs):
+    rng=np.random.default_rng(seed); s=rng.normal(size=(3,3)); s=s@s.T; s=aniso*(s/np.trace(s)); k0=np.array(k0,float); kn=np.linalg.norm(k0)
+    third=-k0-P0; EP,ET,E0=basis(P0),basis(third),basis(k0[None]); RP,RT,R0=Rf(P0,EP,s),Rf(third,ET,s),Rf(k0[None],E0,s); Ew=ein('n,nii->',W0,RP).real; scl=1.5/Ew; RP,RT,R0=RP*scl,RT*scl,R0*scl; res={}
+    d=rng.normal(size=(dirs,3)); d/=np.linalg.norm(d,axis=1)[:,None]; d=np.r_[d,-d]
+    for r in [None]+list(ratios):
+        q=d*kn/(r or 30.); Eq=basis(q); t2=-k0-q; E2=basis(t2); Rq=np.array([np.eye(2)/2*1.5/len(q)*(r is not None)]*len(q))+0j; 
+        K=np.concatenate([P0,q,k0[None],third,t2]); E=np.concatenate([EP,Eq,E0,ET,E2]); n1,n2,n3=len(P0),len(P0)+len(q),len(P0)+len(q)+1; Ns=n2
+        X,Y=[a.ravel() for a in np.meshgrid(np.arange(len(K)),np.arange(Ns),indexing='ij')]; wt=np.r_[W0,np.ones(len(q))]
+        J=fadeJ(K[X],K[Y],E[X],E[Y])*wt[Y][:,None,None,None,None]; V=nu*(K*K).sum(1)[:,None,None]*np.eye(2); R=np.concatenate([RP,Rq,R0,RT,0*Rf(t2,E2,s)]) ; R[n3+len(P0):]=Rf(t2,E2,s)*scl
+        z=Net(-V,V,np.zeros((0,3)),*[np.zeros((0,2,2,2))]*3,X,Y,J); z.labels(.01,40,18)
+        src=R.copy(); src[n2:]=0; A=z.memory(src)
+        def trios(ib,ic,w,form):       # leg a = k0 ; push on a only
+            t=np.stack([np.full(len(ib),n2),ib,ic],1); y=Net(-V,V,t,*pieces(K[t[:,0]],K[ib],K[ic],E[t[:,0]],E[ib],E[ic]),[],[],np.zeros((0,2,2,2,2))); y.s,y.ws=z.s,z.ws
+            B=A if form!='num' else np.sqrt(ein('snij,snij->sn',A,A.conj()).real/2)[...,None,None]*np.eye(2)
+            return ein('t,tij->ij',w,y.exch(R,B,'W0' if form=='num' else form,split=True)[0])
+        for f in('num','W0','W1'):
+            like=trios(np.arange(n1),n3+np.arange(n1),W0/2,f); dire=trios(n1+np.arange(len(q)),n3+n1+np.arange(len(q)),np.ones(len(q)),f) if r else 0*like
+            res[f,r]=(like,dire)
+        if r==ratios[-1]:              # second way: q->0 limit, double commutator with the form's own A_k
+            Ak=A[:,n2]; Rk=R[n2]; D=0
+            for s_ in range(len(Ak)):
+                Xk=H(Ak[s_])@Ak[s_]; D=D+2*z.ws[s_]*(Xk@Rk@H(Xk)-.5*(Xk@Xk@Rk+Rk@Xk@Xk))
+            V2=sum((k0@fluidbasis(x)@np.eye(2)/2*1.5/len(q)@fluidbasis(x).T@k0) for x in q); res['lim']=D*V2
+        if r is None: an=np.linalg.eigvalsh(H(A[9,n2])@A[9,n2]); res['an']=(an[0]/an[1],z.s[9])
+    return res
+if __name__=='__main__':
+    rat=(10,30,100,300,1000,3000); print('lopsidedness',aniso,'quadrature',len(P0))
+    for seed,k0 in((4101,(1.,.4,-.3)),(4102,(.2,-.9,.6)),(4103,(.5,.5,1.1)),(4104,(-1.2,.1,.3))):
+        o=study(seed,k0,rat,6); nr=np.linalg.norm
+        print('seed',seed,'ratio of the two eigenvalues of A^H A at s=%.2f: %.3f'%(o['an'][1],o['an'][0]))
+        for f in('num','W0','W1'):
+            b=o[f,None][0]; T=[nr(sum(o[f,r])-b)/nr(b) for r in rat]; Dd=[nr(o[f,r][1])/nr(b) for r in rat]
+            print('  %-3s total effect/|N_like| at r=10..3000: '%f+' '.join('%.2e'%x for x in T)+' | fall 30->300 total %.3g, direct %.3g | 100->1000 %.3g'%(T[1]/T[3],Dd[1]/Dd[3],T[2]/T[4]),flush=True)
+        print('  second way, W0 limit from the commutator %.3e, from the sum at 3000 %.3e'%(nr(o['lim'])/nr(o['W0',None][0]),nr(o['W0',3000][1])/nr(o['W0',None][0])))

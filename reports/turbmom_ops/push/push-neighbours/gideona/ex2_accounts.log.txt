@@ -1,0 +1,23 @@
+uniform mean shear: eta weighted with l^3 | plain average over bursts | account (E)
+  strangers                                  0.997  0.997  1.000000
+  strangers, viscosity                       1.003  1.003  1.000000
+  bricks (fixed timetable, blind to shear)   1.503  1.503  1.000000
+  most shear first                           1.781  1.781  1.000000
+  most shear first, viscosity                1.770  1.770  1.000000
+  most shear, jittered                       1.704  1.704  1.000000
+  most shear, a=0.5 (bound 1.333)            1.266  1.266  1.000000
+  most shear, a=1.5 (turns over; bound 4)    3.425  3.425  1.000000
+  most shear, a=1.8 (bound 10)               8.734  8.734  1.000000
+  sizes 4 and 40, most shear first           1.800  1.800  1.000000
+  small bursts on steps left by large ones   1.386  4.053  1.000000
+mean shear that varies: cycles of levellings on a ring, eta = sum yV / sum yU, U = own time mean (time in each state free)
+  best found eta = 9.600, cycle (start,size) [(10, 18), (4, 18), (3, 3), (22, 5), (4, 18)]; mean shear between cells runs from 0.00 to 23.56
+  its energy: taken 377.018182, given by the mean 377.018182
+section 2.3: counts for a given profile at finite sizes; stress t = (1-y) y^2/(y^2+0.0025) for both profiles
+  U'=1/(0.25y)+..  smallest burst 3 cells: rms miss 0.0e+00, smallest count 0.0e+00
+  U'=1/(0.25y)+..  smallest burst 2 cells: rms miss 0.0e+00, smallest count 0.0e+00
+  U'=1/(1.0y)+..   smallest burst 3 cells: rms miss 0.0e+00, smallest count 0.0e+00
+  U'=1/(1.0y)+..   smallest burst 2 cells: rms miss 0.0e+00, smallest count 0.0e+00
+  U'=5 even        smallest burst 3 cells: rms miss 0.0e+00, smallest count 0.0e+00
+  U'=5 even        smallest burst 2 cells: rms miss 0.0e+00, smallest count 0.0e+00
+time 5 s

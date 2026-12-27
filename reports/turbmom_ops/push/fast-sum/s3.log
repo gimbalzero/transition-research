@@ -1,0 +1,10 @@
+S1's own      reference itself 0.000 | r 28 double 0.06 (by age [0.  0.  0.  0.1 0.3 0.2]) | r 28 single 0.06 | r 36 double 0.03 (by age [0.  0.  0.  0.  0.1 0.1]) | r 36 single 0.03
+slope 5/3     reference itself 0.000 | r 28 double 0.03 (by age [0.1 0.  0.  0.1 0.1 0.2]) | r 28 single 0.03 | r 36 double 0.03 (by age [0.1 0.  0.  0.  0.  0. ]) | r 36 single 0.03
+slope 4       reference itself 0.000 | r 28 double 0.13 (by age [0.1 0.1 0.1 0.1 0.3 2.2]) | r 28 single 0.13 | r 36 double 0.03 (by age [0.  0.  0.  0.  0.1 0.2]) | r 36 single 0.03
+streaks only  reference itself 0.001 | r 28 double 0.39 (by age [0.5 0.5 0.5 0.4 1.8 3.6]) | r 28 single 0.39 | r 36 double 0.40 (by age [0.4 0.4 0.4 0.5 1.4 2.7]) | r 36 single 0.40
+early cut     reference itself 0.000 | r 28 double 0.10 (by age [0.1 0.1 0.1 0.1 0.2 0.3]) | r 28 single 0.10 | r 36 double 0.03 (by age [0.  0.  0.  0.  0.1 0.1]) | r 36 single 0.03
+late cut      reference itself 0.000 | r 28 double 0.14 (by age [0.2 0.1 0.  0.1 0.  0.3]) | r 28 single 0.14 | r 36 double 0.13 (by age [0.2 0.1 0.  0.  0.  0.1]) | r 36 single 0.13
+peak at 3     reference itself 0.000 | r 28 double 0.02 (by age [0.  0.  0.  0.  0.  0.2]) | r 28 single 0.02 | r 36 double 0.03 (by age [0. 0. 0. 0. 0. 0.]) | r 36 single 0.03
+with phases   reference itself 0.000 | r 28 double 0.04 (by age [0.  0.  0.  0.1 0.1 0.5]) | r 28 single 0.04 | r 36 double 0.04 (by age [0.  0.  0.  0.  0.1 0.3]) | r 36 single 0.04
+wobbly        reference itself 0.000 | r 28 double 0.20 (by age [0.2 0.2 0.1 0.2 0.4 2. ]) | r 28 single 0.20 | r 36 double 0.05 (by age [0.1 0.1 0.1 0.  0.1 0.3]) | r 36 single 0.05
+n 14: worst of the eight, %: {(28, 'double'): np.float64(0.39), (28, 'single'): np.float64(0.39), (36, 'double'): np.float64(0.4), (36, 'single'): np.float64(0.4)}

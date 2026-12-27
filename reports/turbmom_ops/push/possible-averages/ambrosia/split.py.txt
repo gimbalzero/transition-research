@@ -1,0 +1,9 @@
+from net import *
+r=np.random.default_rng(4300); m=[]
+for s in range(5):
+    z=bedS(1001+s); z.labels(.02,60,16); R=startS('i',3); A=z.memory(R); Y=r.normal(size=(1,2,2,2)); Y*=np.linalg.norm(z.X[0])/np.linalg.norm(Y); q=Net(z.L,z.V,z.tri,*[x+Y for x in z.X],z.px,z.pp,z.J); q.s,q.ws=z.s,z.ws
+    m.append([np.linalg.norm(q.exch(R,A,f)-z.exch(R,A,f))/np.linalg.norm(z.exch(R,A,f)) for f in('W0','W1')])
+print('bed S: same couplings, pieces moved by one common tensor of their own size: N moves W0 %.1e, W1 %s'%(max(x[0] for x in m),[round(x[1],3) for x in m]))
+# fluid: common tensor al*(Xa+Xb+Xc) (one gradient, turns with the legs): uniform carrying decides al
+b=bedB(); b.labels(.02,60,16); R=stateB(b,1202,True); A=b.memory(R); n=b.exch(R,A,'W1')
+for al in(.33,-.33): q=Net(b.L,b.V,b.tri,*[x+al*sum(b.X) for x in b.X],b.px,b.pp,b.J); q.s,q.ws=b.s,b.ws; print('bed B, al = %.2f: like-size N of W1 moves by %.3f'%(al,np.linalg.norm(q.exch(R,A,'W1')-n)/np.linalg.norm(n)))

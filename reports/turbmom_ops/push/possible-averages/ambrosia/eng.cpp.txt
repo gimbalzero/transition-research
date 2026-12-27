@@ -1,0 +1,98 @@
+// Second engine (C++): same pair equation, written from the formula with all loops explicit; long runs and the copies process.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <complex>
+#include <vector>
+#include <random>
+#include <algorithm>
+using namespace std; typedef double D; typedef complex<D> C;
+static inline D cj(D x){return x;} static inline C cj(C x){return conj(x);} static inline D re(D x){return x;} static inline D re(C x){return x.real();}
+static inline D abs2(D x){return x*x;} static inline D abs2(C x){return norm(x);}
+template<class T,int n> struct Net{
+  int N,Tn,P,S; vector<T> L0,Ls,V,Xa,Xb,Xc; vector<int> tri,px,pp; vector<T> J; vector<D> s,ws; int form; vector<int> act,mir; bool half;
+  typedef vector<T> St;                                   // N*n*n
+  void load(FILE*f){ auto rd=[&](vector<T>&v,size_t m){v.resize(m); for(auto&x:v){D a[2]; if(fread(a,8,2,f)!=2)exit(3); x=mk(a);} }; auto ri=[&](vector<int>&v,size_t m){v.resize(m); if(fread(v.data(),4,m,f)!=m)exit(3);};
+    int h[6]; if(fread(h,4,6,f)!=6)exit(3); N=h[0];Tn=h[2];P=h[3];S=h[4];half=h[5]&1; if(h[1]!=n)exit(4); size_t n2=n*n,n3=n2*n;
+    rd(L0,N*n2);rd(Ls,N*n2);rd(V,N*n2);rd(Xa,Tn*n3);rd(Xb,Tn*n3);rd(Xc,Tn*n3);ri(tri,3*Tn);ri(px,P);ri(pp,P);rd(J,P*n2*n2);ri(mir,N); s.resize(S);ws.resize(S); if(fread(s.data(),8,S,f)!=(size_t)S)exit(3); if(fread(ws.data(),8,S,f)!=(size_t)S)exit(3);
+  }
+  static T mk(D*a); 
+  static void mm(const T*a,const T*b,T*c){ for(int i=0;i<n;i++)for(int j=0;j<n;j++){T x=0;for(int k=0;k<n;k++)x+=a[i*n+k]*b[k*n+j];c[i*n+j]=x;} }
+  static void hh(const T*a,T*b){for(int i=0;i<n;i++)for(int j=0;j<n;j++)b[i*n+j]=cj(a[j*n+i]);}
+  static void sand(const T*A,const T*R,T*o){T t[n*n],h[n*n];mm(A,R,t);hh(A,h);mm(t,h,o);}
+  static void exph(const T*M,D ds,T*E){ // exp(-ds/2 M), M hermitian
+    D nm=0; for(int i=0;i<n;i++){D r=0;for(int j=0;j<n;j++)r+=sqrt(abs2(M[i*n+j]));nm=max(nm,r);} nm*=.5*ds; int q=0; if(!(nm<1e15)){for(int i=0;i<n*n;i++)E[i]=0;return;} while(nm>.25){nm/=2;q++;} D f=-.5*ds/ldexp(1.,q);
+    T X[n*n],Y[n*n]; for(int i=0;i<n*n;i++)E[i]=0; for(int i=0;i<n;i++)E[i*n+i]=1; for(int m=10;m>=1;m--){mm(M,E,X);for(int i=0;i<n*n;i++)E[i]=X[i]*(f/m);for(int i=0;i<n;i++)E[i*n+i]+=1;}
+    for(;q>0;q--){mm(E,E,Y);memcpy((void*)E,(void*)Y,sizeof(Y));} }
+  void hrate(const T*A,const T*R,T*o){ int n2=n*n; vector<T> Sg(N*n2); for(int p=0;p<N;p++){T t[n*n];sand(A+p*n2,R+p*n2,t);for(int k=0;k<n;k++)for(int l=0;l<n;l++)Sg[p*n2+k*n+l]=t[l*n+k];} // S[l,k] flattened (k,l)
+    for(int i=0;i<N*n2;i++)o[i]=0;
+    for(int q=0;q<P;q++){ if(half&&px[q]>=N/2)continue; const T*j=&J[(size_t)q*n2*n2],*sg=&Sg[pp[q]*n2]; T*h=o+px[q]*n2; for(int a=0;a<n2;a++){T x=0;for(int b=0;b<n2;b++)x+=j[a*n2+b]*sg[b];h[a]+=x;} }
+    if(half)for(int x=0;x<N/2;x++)for(int a=0;a<n2;a++)o[mir[x]*n2+a]=cj(o[x*n2+a]); }
+  void memory(const T*R,vector<T>&Al){ int n2=n*n,m=N*n2; Al.assign((size_t)S*m,0); for(int x=0;x<N;x++)for(int i=0;i<n;i++)Al[x*n2+i*n+i]=1; vector<T> h(m,0),r(m),r1(m),h1(m),B(m); hrate(&Al[0],R,&r[0]);
+    for(int g=0;g+1<S;g++){ D d=s[g+1]-s[g]; T*A=&Al[(size_t)g*m]; T M[n*n],E[n*n];
+      for(int pass=0;pass<3;pass++){ for(int x=0;x<N;x++){ if(half&&x>=N/2){for(int i=0;i<n2;i++)B[x*n2+i]=cj(B[(x-N/2)*n2+i]);continue;} for(int i=0;i<n2;i++)M[i]=V[x*n2+i]+(pass?(h[x*n2+i]+h1[x*n2+i])*.5:h[x*n2+i]+r[x*n2+i]*(d/2)); 
+            for(int i=0;i<n;i++)for(int j=i;j<n;j++){T a=(M[i*n+j]+cj(M[j*n+i]))*.5;M[i*n+j]=a;M[j*n+i]=cj(a);} exph(M,d,E); mm(E,A+x*n2,&B[x*n2]); }
+        hrate(&B[0],R,&r1[0]); if(pass<2)for(int i=0;i<m;i++)h1[i]=h[i]+(r[i]+r1[i])*(d/2); }
+      h=h1; r=r1; copy(B.begin(),B.end(),Al.begin()+(size_t)(g+1)*m); } }
+  // three pushes of one trio at one label, each order (i,j,l)
+  void dressed(int t,const T*A,T*wa,T*wb,T*wc){ int n2=n*n,n3=n2*n; const T*Aa=A+tri[3*t]*n2,*Ab=A+tri[3*t+1]*n2,*Ac=A+tri[3*t+2]*n2,*xa=&Xa[t*n3],*xb=&Xb[t*n3],*xc=&Xc[t*n3];
+    if(form==0){ T u[n*n*n],v[n*n*n]; T*w[3]={wa,wb,wc}; for(int q=0;q<3;q++){ for(int i=0;i<n3;i++)u[i]= q==0?xc[i]-xb[i]:q==1?xa[i]-xc[i]:xb[i]-xa[i]; d3(u,Aa,v); d2(v,Ab,u); d1(u,Ac,w[q]); } }
+    else { D g[3]; for(int q=0;q<3;q++){const T*B=A+tri[3*t+q]*n2;D x=0;for(int i=0;i<n2;i++)x+=abs2(B[i]);g[q]=sqrt(x/n);} T pa[n*n*n],pb[n*n*n],pc[n*n*n]; d3(xa,Aa,pa);d2(xb,Ab,pb);d1(xc,Ac,pc);
+      for(int i=0;i<n3;i++){T a=pa[i]*(g[1]*g[2]),b=pb[i]*(g[0]*g[2]),c=pc[i]*(g[0]*g[1]);wa[i]=c-b;wb[i]=a-c;wc[i]=b-a;} } }
+  static void d3(const T*u,const T*A,T*o){for(int i=0;i<n*n*n;i++)o[i]=0;for(int i=0;i<n;i++)for(int a=0;a<n;a++){T c=A[i*n+a];for(int r=0;r<n*n;r++)o[a*n*n+r]+=u[i*n*n+r]*c;}}
+  static void d2(const T*u,const T*A,T*o){for(int i=0;i<n*n*n;i++)o[i]=0;for(int p=0;p<n;p++)for(int j=0;j<n;j++)for(int a=0;a<n;a++){T c=A[j*n+a];for(int l=0;l<n;l++)o[(p*n+a)*n+l]+=u[(p*n+j)*n+l]*c;}}
+  static void d1(const T*u,const T*A,T*o){for(int q=0;q<n*n;q++)for(int a=0;a<n;a++){T x=0;for(int l=0;l<n;l++)x+=u[q*n+l]*A[l*n+a];o[q*n+a]=x;}}
+  static inline int ix(int leg,int x,int y,int z){ return leg==0?(x*n+y)*n+z: leg==1?(y*n+x)*n+z:(z*n+y)*n+x; }  // leg order: 0:(a;b,c) 1:(b;a,c) 2:(c;b,a)
+  void exch(const T*R,const vector<T>&Al,T*o){ int n2=n*n,n3=n2*n,m=N*n2; for(int i=0;i<m;i++)o[i]=0; T w[3][n*n*n]; static const int oth[3][2]={{1,2},{0,2},{1,0}};
+    for(int t=0;t<Tn;t++){ T acc[3][n*n]; for(auto&q:acc)for(auto&x:q)x=0;
+      for(int g=0;g<S;g++){ dressed(t,&Al[(size_t)g*m],w[0],w[1],w[2]); D c=2*ws[g];
+        for(int leg=0;leg<3;leg++){ int y=oth[leg][0],z=oth[leg][1]; const T*Rx=R+tri[3*t+leg]*n2,*Ry=R+tri[3*t+y]*n2,*Rz=R+tri[3*t+z]*n2;
+          // wz(i,j,l)=sum_o conj(w[i,j,o']) R.. : F1 = conj(w)[i,j,l] Rz[o,l] -> (i,j,o);  F2 = conj(w)[i,j,l] Ry[n,j] -> (i,n,l)
+          T cw[n*n*n],vy[n*n*n],vz[n*n*n],wx[n*n*n],F1[n*n*n],F2[n*n*n],G[n*n*n]; for(int i=0;i<n;i++)for(int j=0;j<n;j++)for(int l=0;l<n;l++){int a=(i*n+j)*n+l,b=ix(leg,i,j,l);wx[a]=w[leg][b];cw[a]=cj(wx[a]);vy[a]=w[y][b];vz[a]=w[z][b];}
+          for(int q=0;q<n2;q++)for(int oo=0;oo<n;oo++){T x=0;for(int l=0;l<n;l++)x+=cw[q*n+l]*Rz[oo*n+l];F1[q*n+oo]=x;}
+          for(int i=0;i<n;i++)for(int nn=0;nn<n;nn++)for(int l=0;l<n;l++){T x=0,y2=0;for(int j=0;j<n;j++){x+=cw[(i*n+j)*n+l]*Ry[nn*n+j];y2+=F1[(i*n+j)*n+l]*Ry[nn*n+j];}F2[(i*n+nn)*n+l]=x;G[(i*n+nn)*n+l]=y2;}
+          T gn[n*n],Dm[n*n],K[n*n]; for(int i=0;i<n;i++)for(int k=0;k<n;k++){T a=0,b=0; for(int q=0;q<n2;q++)a+=G[i*n2+q]*wx[k*n2+q]; for(int j=0;j<n;j++)for(int l=0;l<n;l++){b+=F1[(i*n+j)*n+l]*vy[(k*n+j)*n+l]+F2[(i*n+j)*n+l]*vz[(k*n+j)*n+l];} gn[i*n+k]=a;Dm[i*n+k]=b*.5;}
+          mm(Dm,Rx,K); for(int i=0;i<n;i++)for(int k=0;k<n;k++)acc[leg][i*n+k]+=c*(gn[i*n+k]+K[i*n+k]+cj(K[k*n+i])); } }
+      for(int leg=0;leg<3;leg++)for(int i=0;i<n2;i++){o[tri[3*t+leg]*n2+i]+=acc[leg][i]; if(half)o[mir[tri[3*t+leg]]*n2+i]+=cj(acc[leg][i]);} }
+  }
+  D sg(int lt,D t){ return lt==0?1:lt==1?((int)floor(t/10+1e-9)%2?-1:1):(t<5-1e-9?0:1); }
+  vector<T> Al; vector<D> s_,ws_; bool scal=false;
+  void rescale(const T*R){ if(s_.empty()){s_=s;ws_=ws;} vector<T> I(N*n*n,0),o(N*n*n); for(int x=0;x<N;x++)for(int i=0;i<n;i++)I[x*n*n+i*n+i]=1; hrate(&I[0],R,&o[0]); D a=0; for(auto&x:o)a+=abs2(x); D q=1/sqrt(1+sqrt(a)); for(int g=0;g<S;g++){s[g]=s_[g]*q;ws[g]=ws_[g]*q;} }
+  void rhs(const St&R,D shear,St&o,bool nl=true){ int n2=n*n; o.assign(N*n2,0); if(nl){if(scal)rescale(&R[0]); memory(&R[0],Al); exch(&R[0],Al,&o[0]);} T M[n*n],K[n*n]; for(int x=0;x<N;x++){for(int i=0;i<n2;i++)M[i]=L0[x*n2+i]+Ls[x*n2+i]*shear; mm(M,&R[x*n2],K); for(int i=0;i<n;i++)for(int j=0;j<n;j++)o[x*n2+i*n+j]+=K[i*n+j]+cj(K[j*n+i]); for(int i=0;i<n;i++)for(int j=i;j<n;j++){T a=(o[x*n2+i*n+j]+cj(o[x*n2+j*n+i]))*.5;o[x*n2+i*n+j]=a;o[x*n2+j*n+i]=cj(a);} } }
+  static D lmin(const T*R){ if(n==2){D a=re(R[0]),d=re(R[3]);D b=abs2((R[1]+cj(R[2]))*.5);return .5*(a+d)-sqrt(.25*(a-d)*(a-d)+b);} // Jacobi, real embedding
+    const int m=2*n; static thread_local D A[2*n][2*n]; for(int i=0;i<n;i++)for(int j=0;j<n;j++){C z=C(R[i*n+j]);C w=C(cj(R[j*n+i]));z=(z+w)*.5;A[i][j]=A[i+n][j+n]=z.real();A[i][j+n]=-z.imag();A[i+n][j]=z.imag();}
+    for(int sw=0;sw<30;sw++){D off=0,di=0;for(int i=0;i<m;i++){di+=A[i][i]*A[i][i];for(int j=0;j<i;j++)off+=A[i][j]*A[i][j];} if(off<1e-32*di)break; for(int p=0;p<m;p++)for(int q=p+1;q<m;q++){ if(A[p][q]==0)continue; D th=(A[q][q]-A[p][p])/(2*A[p][q]),t=(th>=0?1:-1)/(fabs(th)+sqrt(th*th+1)),c=1/sqrt(t*t+1),s=t*c; for(int k=0;k<m;k++){D a=A[k][p],b=A[k][q];A[k][p]=c*a-s*b;A[k][q]=s*a+c*b;} for(int k=0;k<m;k++){D a=A[p][k],b=A[q][k];A[p][k]=c*a-s*b;A[q][k]=s*a+c*b;} } }
+    D x=1e300;for(int i=0;i<m;i++)x=min(x,A[i][i]);return x; }
+  // Dormand-Prince 5(4), adaptive, stops at every jump of L(t) (multiples of 5)
+  void adapt(St R,int lt,D Tend,D tol,const char*tag,FILE*out){ int m=R.size(),n2=n*n; static const D c[7]={0,.2,.3,.8,8./9,1,1}, a[7][6]={{0},{.2},{3./40,9./40},{44./45,-56./15,32./9},{19372./6561,-25360./2187,64448./6561,-212./729},{9017./3168,-355./33,46732./5247,49./176,-5103./18656},{35./384,0,500./1113,125./192,-2187./6784,11./84}}, e[7]={71./57600,0,-71./16695,71./1920,-17253./339200,22./525,-1./40};
+    St k[7],q(m); D t=0,h=1e-3,low=1e300,tlow=0,trm=0,tt=0; long ns=0,rej=0; auto chk=[&](){tt=0;for(int x=0;x<N;x++)for(int i=0;i<n;i++)tt+=re(R[x*n2+i*n+i]);D l=1e300;for(int x=0;x<N;x++)l=min(l,lmin(&R[x*n2])/tt);if(l<low){low=l;tlow=t;}trm=max(trm,tt);}; chk();
+    while(t<Tend-1e-9&&ns<4000000){ D stop=(floor(t/5+1e-9)+1)*5; D hh=min(h,stop-t); D sh=sg(lt,t+1e-7);
+      for(int i=0;i<7;i++){ q=R; for(int j=0;j<i;j++)if(a[i][j]!=0)for(int x=0;x<m;x++)q[x]+=k[j][x]*(hh*a[i][j]); rhs(q,sh,k[i]); }
+      D er=0,nr=0; for(int x=0;x<m;x++){T z=0;for(int i=0;i<7;i++)z+=k[i][x]*e[i];er=max(er,sqrt(abs2(z))*hh);nr=max(nr,sqrt(abs2(R[x])));} er/=tol*nr; if(!(er<1e30))er=1e30;
+      if(er<=1){ D kn=0;for(auto&x:k[6])kn=max(kn,sqrt(abs2(x))); R=q;t+=hh; if(lt!=1&&t>30&&kn<1e-7*nr){t=Tend;chk();ns++;break;}if(fabs(t-stop)<1e-9)t=stop;chk();ns++; D f=min(3.,.9*pow(max(er,1e-10),-.2)); if(hh==h||f<1)h=hh*f;} else {rej++;h=hh*max(.2,.9*pow(er,-.2));} if(h<1e-12)break; }
+    fprintf(out,"%s lt %d tol %g m %.3e at t %.3f trace end %.6g max %.4g steps %ld rej %ld %s\n",tag,lt,tol,low,tlow,tt,trm,ns,rej,t>=Tend-1e-9?"done":"UNFINISHED");fflush(out); }
+  // integrate; returns m, prints checkpoints
+  void traj(St R,int lt,D Tend,D h,int every,const char*tag,FILE*out,vector<D> keep,FILE*dump){ int m=R.size(),n2=n*n; St k1,k2,k3,k4,q(m); D low=1e300,tlow=0,tr0=0,trm=0; int ns=lround(Tend/h); D E=0; size_t kp=0; bool bad=false;
+    auto chk=[&](D t){ D tt=0;for(int x=0;x<N;x++)for(int i=0;i<n;i++)tt+=re(R[x*n2+i*n+i]); D l=1e300;for(int x=0;x<N;x++)l=min(l,lmin(&R[x*n2])/tt); if(l<low){low=l;tlow=t;} trm=max(trm,tt); E=tt; if(!(tt<1e12))bad=true; };
+    chk(0);
+    for(int i=0;i<ns&&!bad;i++){ D t=i*h,a=sg(lt,t+1e-6*h),b=sg(lt,t+h/2),c=sg(lt,t+h*(1-1e-6)); 
+      if(kp<keep.size()&&fabs(t-keep[kp])<h/4){fwrite(&R[0],sizeof(T),m,dump);kp++;}
+      rhs(R,a,k1);for(int j=0;j<m;j++)q[j]=R[j]+k1[j]*(h/2);rhs(q,b,k2);for(int j=0;j<m;j++)q[j]=R[j]+k2[j]*(h/2);rhs(q,b,k3);for(int j=0;j<m;j++)q[j]=R[j]+k3[j]*h;rhs(q,c,k4);
+      for(int j=0;j<m;j++)R[j]+=(k1[j]+k2[j]*2.+k3[j]*2.+k4[j])*(h/6); if(i%every==0||t<20)chk(t+h); }
+    if(kp<keep.size()&&!bad){fwrite(&R[0],sizeof(T),m,dump);}
+    fprintf(out,"%s lt %d h %g m %.3e at t %.2f trace end %.6g max %.4g %s\n",tag,lt,h,low,tlow,E,trm,bad?"UNFINISHED":"done"); fflush(out); }
+};
+template<> D Net<D,2>::mk(D*a){return a[0];} template<> C Net<C,6>::mk(D*a){return C(a[0],a[1]);} template<> C Net<C,2>::mk(D*a){return C(a[0],a[1]);}
+#ifndef NOMAIN
+template<class T,int n> int go(int argc,char**argv){ // file form mode ...
+  FILE*f=fopen(argv[1],"rb"); int hd[1]; if(fread(hd,4,1,f)!=1)return 1; int nnet=hd[0]; int form=atoi(argv[2]); string mode=argv[3];
+  D Tend=argc>4?atof(argv[4]):0,h=argc>5?atof(argv[5]):0; int every=argc>6?atoi(argv[6]):1; int part=argc>7?atoi(argv[7]):0,parts=argc>8?atoi(argv[8]):1; FILE*dump=argc>9?fopen(argv[9],"wb"):0; int scal=argc>10?atoi(argv[10]):0;
+  for(int c=0;c<nnet;c++){ Net<T,n> z; z.form=form; z.scal=scal; z.load(f); char tag[64]; int nst; if(fread(tag,1,64,f)!=64||fread(&nst,4,1,f)!=1)return 2;
+    for(int q=0;q<nst;q++){ typename Net<T,n>::St R; z.L0.size(); R.resize(z.N*n*n); for(auto&x:R){D a[2];if(fread(a,8,2,f)!=2)return 3;x=Net<T,n>::mk(a);} if(c%parts!=part)continue;
+      if(mode=="rhs"){ typename Net<T,n>::St o; z.rhs(R,1,o); fwrite(&o[0],sizeof(T),o.size(),dump); }
+      else if(mode=="adapt")for(int lt=0;lt<3;lt++){char tg[96];snprintf(tg,96,"W%d %s start %d",form,tag,q);z.adapt(R,lt,Tend,h,tg,stdout);}
+      else for(int lt=0;lt<3;lt++){ char tg[96]; snprintf(tg,96,"W%d %s start %d",form,tag,q); z.traj(R,lt,Tend,h,every,tg,stdout,dump?vector<D>{1,5,20}:vector<D>{},dump); } } }
+  if(dump)fclose(dump); return 0; }
+int main(int argc,char**argv){ FILE*f=fopen(argv[1],"rb"); int h[8]; if(!f||fread(h,4,8,f)!=8)return 9; fclose(f); int n=h[2]; if(n==6)return go<C,6>(argc,argv); return h[6]&2? go<C,2>(argc,argv):go<D,2>(argc,argv); }
+#endif

@@ -1,0 +1,23 @@
+"""Hidden number between walls: number of shapes per plan wave. Same physical state (rank few, low shapes), more shapes allowed. Also: strangers inside one swirl."""
+from net import *; from wall import bedW
+print("bed W, state in the lowest shapes, same for all; N projected on them. nv=ne:")
+ref={}
+base=bedW(3,3); rng=np.random.default_rng(2205); n0=3; A0=[(rng.normal(size=(6,6))+1j*rng.normal(size=(6,6)))*np.array([1,.5,.2,1,.5,.2])[:,None] for _ in range(4)]
+def emb(z,m,base):
+    # overlap of the base shapes with the net's shapes (phases of eigenvectors differ)
+    O=ein('iamy,ibmy,y->iab',z.F.conj(),base.F,z.wy); R=np.zeros((8,2*m,2*m),complex)
+    for i in range(4): B=O[i]@A0[i]; R[i]=B@H(B); R[i+4]=R[i].conj()
+    return R/np.einsum('aii->',R).real,O
+for amp in(1e-2,1.):
+  for m in(3,5,7,10,14,20):
+    z=bedW(m,m,big=30,ny=64) if m>3 else bedW(3,3,big=30,ny=64); b3=bedW(3,3,big=30,ny=64) if m==3 else b3; z.labels(.02,400,24); R,O=emb(z,m,b3); R=amp*R; A=z.memory(R)
+    out=[]
+    for f in('W0','W1'): N=z.exch(R,A,f); P=H(O)@N@O; out.append(P)
+    g=np.sqrt(np.real(ein('sij,sij->s',A[:,0],A[:,0].conj()))/(2*m)); d=[(np.linalg.norm(x-y)/np.linalg.norm(y) if ref.get(amp) else 0) for x,y in zip(out,ref.get(amp,out))]; ref[amp]=out
+    print('trace R %g shapes 2x%-2d |N| W0 %.4e (moved %.1f%%)  W1 %.4e (moved %.1f%%)   g at s=%.2f, %.2f, %.1f: %.3f %.3f %.3f'%(amp,m,np.linalg.norm(out[0]),100*d[0],np.linalg.norm(out[1]),100*d[1],*z.s[[4,10,16]],*g[[4,10,16]]),flush=True)
+# strangers inside one swirl: two uncoupled nets in the same blocks (n = 4)
+z=bedS(1001); y=bedS(1002); lab=(.02,100,14); R=startS('i',3); Q=startS('i',3,2300)*3
+def bl(a,b): o=np.zeros(a.shape[:1]+(4,)*(a.ndim-1),complex); s=(slice(None),); o[s+(slice(0,2),)*(a.ndim-1)]=a; o[s+(slice(2,4),)*(a.ndim-1)]=b; return o
+q=Net(bl(z.L,y.L),bl(z.V,y.V),z.tri,*[bl(a,b) for a,b in zip(z.X,y.X)],z.px,z.pp,bl(z.J,y.J))
+for w in(q,z): w.labels(*lab)
+for f in('W0','W1'): N=z.Nf(R,f); print('two strangers inside the same three swirls',f,'N of the first moves by %.1e'%(abs(q.Nf(bl(R,Q),f)[:,:2,:2]-N).max()/abs(N).max()))

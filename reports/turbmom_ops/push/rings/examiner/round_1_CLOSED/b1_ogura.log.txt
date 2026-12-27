@@ -1,0 +1,2 @@
+ogura tries 2200 steady 1567 smallest E/total -1.0e-03 smallest E over its floor or start -5.52e+12 worst floor -2.3006302745825468e-08 not finished (40000 calls) 67 violations {'negative energy': (535, [(0, False), (2, False), (3, False), (4, False)])}
+   negative energy again at tighter tolerance: [['negative energy'], ['negative energy'], ['negative energy'], ['negative energy'], ['negative energy']]

@@ -1,0 +1,10 @@
+E0  no answer; energy at t = 20 over its start 0.115; slopes of ln energy -0.0960, of ln largest <uv> -0.1766; band of the last 5 units 156.0%; alive 125 of 128
+E1  lives for 20 units; energy at t = 20 over its start 0.573; slopes of ln energy +0.0008, of ln largest <uv> +0.0003; band of the last 5 units 7.0%; alive 128 of 128
+E2  lives for 20 units; energy at t = 20 over its start 0.559; slopes of ln energy -0.0014, of ln largest <uv> -0.0023; band of the last 5 units 7.5%; alive 128 of 128
+E3  lives for 20 units; energy at t = 20 over its start 0.559; slopes of ln energy -0.0003, of ln largest <uv> +0.0003; band of the last 5 units 6.2%; alive 128 of 128
+E1 against E2: largest difference in energy 3.4% to t = 20, 2.7% from 20 to 30; in the largest <uv> 4.8% and 4.1%; lines hold: True, True
+E1 against E3: largest difference in energy 3.6% to t = 20, 2.4% from 20 to 30; in the largest <uv> 2.4% and 2.3%; lines hold: True, True
+E0 below half of the lowest of the others at t = 20: True
+WORD of C-exact: lives for 20 units
+to t = 30: largest <uv> above 10% of the wall stress from t = 10 on in all three: True; lines hold: True; alive at 30: [128, 128, 128]
+AS COMMITTED

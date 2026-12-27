@@ -1,0 +1,212 @@
+"""Program 2 (Annika).  Pair/trio closure with multiplying memories, first order in a weak, slowly or suddenly varying gradient.  Own code: nothing imported from the archive.
+Method: the answer y(k,x) to a brief gradient delta(t) is solved in the frequency domain, yhat(w)=int chi e^{-iwx}dx, one linear system over sizes per w.
+settled = yhat(0);  weighted with a long swirl's memory: (1/pi) int_0^inf Re yhat(w) * 2 int G_q cos(w tau) dtau dw.
+R1 = r (2 yA PSP + yB s P), s=n.S.n; leg memory G (P - L1 PSP - L2 s P).
+Kinds: '1c' (equation.md 1-5, no cap) | 'K1','K05' (Kaneda, shear in the memory, pressure fading's first-order part at strength 1 or 1/2) | 'S' (fixed rate lam k^(2/3), shear moves T exactly)"""
+import numpy as np
+from scipy.interpolate import CubicSpline
+GL=np.polynomial.legendre.leggauss
+AX,PL=np.diag([-.5,-.5,1.]),np.diag([1.,-1.,0.])
+def proj(k): return np.eye(3)-k[...,:,None]*k[...,None,:]/(k*k).sum(-1)[...,None,None]
+def beta(k):                      # b = (i/2) beta,  beta_dbc = P_dc k_b + P_db k_c
+    P=proj(k); return np.einsum('...dc,...b->...dbc',P,k)+np.einsum('...db,...c->...dbc',P,k)
+def sources(W,R):                 # three products of the Gaussian source (times 2*conj(b) -> beta); R = 3 matrices
+    B=[beta(w) for w in W]
+    return [np.einsum('nade,nbd,nce->nabc',B[0],R[1],R[2],optimize=True),np.einsum('nbde,ncd,nae->nabc',B[1],R[2],R[0],optimize=True),np.einsum('ncde,nad,nbe->nabc',B[2],R[0],R[1],optimize=True)]
+def push(B0,T):                   # X_k = Y+Y^T, Y_ad = 1/2 beta_dbc T_abc
+    Y=.5*np.einsum('ndbc,nabc->nad',B0,T); return Y+Y.transpose(0,2,1)
+LEG=['naz,nzbc->nabc','nbz,nazc->nabc','ncz,nabz->nabc']
+IN=[(1,2),(0,2),(0,1)]            # legs whose R enter product j
+
+def geometry(k,p,q,nphi=8):
+    """per triad (sides), averaged over the angle around k: coefficient tables"""
+    n=len(k); mu=np.clip((q*q-k*k-p*p)/(2*k*p),-1,1); sn=np.sqrt(1-mu*mu); f=2*np.pi*(np.arange(nphi)+.5)/nphi
+    pv=np.stack([np.outer(p*sn,np.cos(f)),np.outer(p*sn,np.sin(f)),np.repeat((p*mu)[:,None],nphi,1)],-1).reshape(-1,3)
+    kv=np.zeros_like(pv); kv[:,2]=np.repeat(k,nphi); W=[kv,pv,-kv-pv]; P=[proj(w) for w in W]; B0=beta(kv)
+    av=lambda x:x.reshape(n,nphi).mean(1); tr=lambda X:X[:,0,0]+X[:,1,1]; df=lambda X:X[:,0,0]-X[:,1,1]
+    base=sources(W,P); iso=np.array([av(tr(push(B0,t)))/2 for t in base])      # rate of r
+    o={}
+    for name,S in (('ax',AX),('pl',PL)):
+        ch=tr if name=='ax' else df
+        PS=[x@S@x for x in P]; s=[np.einsum('ni,ij,nj->n',w,S,w)/(w*w).sum(1) for w in W]
+        bs=[ch(push(B0,t)) for t in base]
+        cRs=np.zeros((3,3,n)); cR=np.zeros((3,3,n)); cG=np.zeros((3,3,n)); cs=np.zeros((3,3,n))
+        for m in range(3):
+            R=list(P); R[m]=PS[m]; t=sources(W,R)
+            for j in range(3):
+                if m in IN[j]: cR[m,j]=av(ch(push(B0,t[j])))
+                cG[m,j]=av(ch(push(B0,np.einsum(LEG[m],PS[m],base[j])))); cs[m,j]=av(bs[j]*s[m])
+        # exact linear motion of the trio by a brief gradient S: earlier waves k0=(1+eS)k, motions (1+eL)
+        e=1e-4; c0=np.zeros((3,n))
+        for sg in (1,-1):
+            W0=[w@(np.eye(3)+sg*e*S) for w in W]; P0=[proj(w) for w in W0]; t=sources(W0,P0)
+            L=[np.eye(3)-sg*e*(np.eye(3)-2*w[:,:,None]*w[:,None,:]/(w*w).sum(1)[:,None,None])@S for w in W0]
+            for j in range(3):
+                x=t[j]
+                for m in range(3): x=np.einsum(LEG[m],L[m],x)
+                c0[j]+=sg*av(ch(push(B0,x)))/(2*e)
+        o[name]=(cR,cG,cs,c0)
+    # channels -> (a,b): X = 2a PSP + b s P : plane 4a, axial -2a+2b
+    ab=lambda i:np.array([o['pl'][i]/4,o['ax'][i]/2+o['pl'][i]/4])
+    return iso,ab(0),ab(1),ab(2),ab(3)
+
+class Closure:
+    def __init__(z,kmin,kmax,nk,nt,ns=4,ng=8,visc=0.,pan=.7,near=5.):
+        z.k=np.geomspace(kmin,kmax,nk); z.L=np.log(z.k); z.n=nk; z.nt=nt; z.visc=visc
+        I=[];p=[];q=[];w=[]; gx,gw=GL(ns); mx,mw=GL(ng)
+        for i,a in enumerate(z.k):
+            c=np.log(a/2); far=1.6*pan
+            cuts=np.concatenate([[c],c+pan*np.arange(1,near),c-pan*np.arange(1,near)]); hi,lo=cuts.max(),cuts.min()
+            cuts=np.concatenate([cuts,np.arange(hi+far,z.L[-1],far),np.arange(lo-far,z.L[0],-far),[z.L[0],z.L[-1]]])
+            cuts=np.unique(np.clip(cuts,z.L[0],z.L[-1])); cuts=cuts[np.r_[True,np.diff(cuts)>1e-9]]
+            h=np.diff(cuts)/2; s=np.exp((cuts[1:]+cuts[:-1])[:,None]/2+h[:,None]*gx).ravel(); ws=(h[:,None]*gw).ravel()*s
+            g0=np.maximum(s,np.abs(a-s)); g1=np.minimum(a+s,z.k[-1]); ok=g1>g0*(1+1e-13); s,ws,g0,g1=s[ok],ws[ok],g0[ok],g1[ok]
+            H=(g1-g0)/2; g=(g1+g0)[:,None]/2+H[:,None]*mx; W=ws[:,None]*H[:,None]*mw
+            I.append(np.full(g.size,i)); p.append(np.repeat(s,ng)); q.append(g.ravel()); w.append((2*2*np.pi*s[:,None]*g/a*W).ravel())
+        z.i,z.p,z.q,z.w=map(np.concatenate,(I,p,q,w)); z.row=np.searchsorted(z.i,np.arange(nk+1))
+        sp=CubicSpline(z.L,np.eye(nk)); z.sp=sp; z.Sp=sp(np.log(z.p)); z.Sq=sp(np.log(z.q)); z.Dk=sp(z.L,1)
+        c=z.k**(2/3); z.Yp=z.Sp*c/(z.p[:,None]**(2/3)); z.Yq=z.Sq*c/(z.q[:,None]**(2/3))
+        z.iso=None; z.quad=CubicSpline(z.L,np.eye(nk)).integrate(z.L[0],z.L[-1])*z.k
+        z.kernels()
+    def geo(z):
+        out=[geometry(z.k[z.i[a:a+3000]],z.p[a:a+3000],z.q[a:a+3000]) for a in range(0,len(z.i),3000)]
+        z.iso,z.cR,z.cG,z.cs,z.c0=(np.concatenate([o[j] for o in out],-1) for j in range(5))
+    def kernels(z):
+        """h_k = k^2 int dlnp p^3 F(p/k) f(p):  columns iso, and (H1,H2) from PSP- and sP-shaped stirring"""
+        g,gw=GL(24); e=np.concatenate([[0],2.*.25**np.arange(9,-1,-1)]); h=np.diff(e)/2       # 1+mu panels, fine near mu=-1
+        m1=((e[1:]+e[:-1])[:,None]/2+h[:,None]*g).ravel(); wm=(h[:,None]*gw).ravel(); mu=m1-1
+        f=2*np.pi*(np.arange(8)+.5)/8; s=np.sqrt(np.maximum(1-mu*mu,0)); nv=np.stack([np.outer(s,np.cos(f)),np.outer(s,np.sin(f)),np.repeat(mu[:,None],8,1)],-1)
+        P=proj(nv); D=[]
+        def ang(zMz,ax): # (P_k n)(P_k n)^T zMz -> per mu
+            a,b=nv[...,0]**2,nv[...,1]**2; return (zMz*(a+b)).mean(1)*2*np.pi if ax else (zMz*(a-b)).mean(1)*2*np.pi
+        A=[]
+        for S,ax in ((AX,True),(PL,False)):
+            sn=np.einsum('...i,ij,...j',nv,S,nv); A.append((ang((P@S@P)[...,2,2],ax),ang(sn*P[...,2,2],ax)))
+        i0=ang(P[...,2,2],True)/2                                   # iso: h = 1/2 trace
+        H1=[A[1][t]/2 for t in (0,1)]; H2=[A[0][t]/2+H1[t]/2 for t in (0,1)]
+        rows=np.array([i0,H1[0],H1[1],H2[0],H2[1]])                 # times 2 x^2/|k+p|^2
+        z.K=np.zeros((5,z.n,z.n)); x6,w6=GL(6); cm=z.k**(13/3)
+        for i,a in enumerate(z.k):
+            nr=np.concatenate([z.L[i]+sg*.4*.3**np.arange(7) for sg in (1,-1)])
+            cu=np.concatenate([np.linspace(z.L[0],z.L[-1],max(25,z.n//2)),nr,[z.L[i]]]); cu=np.unique(np.clip(cu,z.L[0],z.L[-1]))
+            hh=np.diff(cu)/2; lp=((cu[1:]+cu[:-1])[:,None]/2+hh[:,None]*x6).ravel(); wp=(hh[:,None]*w6).ravel(); x=np.exp(lp)/a
+            F=2*x*x*((rows*wm)[:,:,None]/((1-x)**2+2*x*m1[:,None])[None]).sum(1)
+            z.K[:,i]=(F*wp*a*a*np.exp(lp)**(3-13/3))@(z.sp(lp)*cm)
+    # ---- ages
+    def ages(z,r):
+        rate=np.sqrt(np.maximum(z.K[0]@r,0)); fast=max(rate.max(),z.visc*z.k[-1]**2); slow=(rate+z.visc*z.k**2).min()
+        z.t=np.geomspace(.004/fast,16/slow,z.nt); x=np.log(z.t); an=CubicSpline(x,np.eye(z.nt)).antiderivative()
+        z.C=an(x)*z.t; z.C[:,0]+=z.t[0]; z.wt=z.C[-1]
+    def memory(z,r,strength=1.):
+        z.ages(r); v=z.visc*z.k[:,None]**2*z.t; h0=(z.K[0]@r)[:,None]
+        P=v+.5*h0*z.t**2/(1+np.sqrt(h0)*z.t)
+        for it in range(400):
+            h=z.K[0]@(r[:,None]*(np.exp(-P)@z.C.T)); new=v+h@z.C.T; off=np.abs(np.exp(-new)-np.exp(-P)).max(); P=.5*(P+new)
+            if off<1e-11: break
+        assert off<1e-8,off
+        z.P=np.maximum(P,1e-300); return z.P
+    def weight(z,c):
+        lP=np.log(z.P); return np.exp(-np.minimum(z.P[z.i[c]]+np.exp(z.Sp[c]@lP)+np.exp(z.Sq[c]@lP),700))
+    def theta(z): return np.concatenate([z.weight(slice(a,a+4000))@z.wt for a in range(0,len(z.i),4000)])
+    def amps(z,lr): rk,rp,rq=np.exp(lr)[z.i],np.exp(z.Sp@lr),np.exp(z.Sq@lr); return rk,rp,rq
+    def transfer(z,lr,th,jac=False):
+        rk,rp,rq=z.amps(lr); g=z.w*th; T=[g*z.iso[0]*rp*rq,g*z.iso[1]*rk*rq,g*z.iso[2]*rk*rp]; add=lambda x:np.add.reduceat(x,z.row[:-1],0)
+        X=add(sum(T))
+        if not jac: return X
+        return X,add((T[0]+T[2])[:,None]*z.Sp+(T[0]+T[1])[:,None]*z.Sq)+np.diag(add(T[1]+T[2]))
+    def steady(z,kf,width,verbose=False):
+        f=np.exp(-.5*(np.log(z.k/kf)/width)**2); f/=z.quad@f; fr=f/(4*np.pi*z.k**2)
+        E=1.7*z.k**(-5/3)*np.exp(-5*z.k*z.visc**.75)*np.minimum(1,(z.k/kf)**4)+1e-60; lr=np.log(E/(4*np.pi*z.k**2)); dt=.1
+        for turn in range(150):
+            z.memory(np.exp(lr)); th=z.theta(); old=lr.copy()
+            for it in range(60):
+                X,J=z.transfer(lr,th,True); r=np.exp(lr); res=(X+fr)/r-2*z.visc*z.k**2; A=J/r[:,None]-np.diag((X+fr)/r); sc=z.k**(2/3)
+                st=np.linalg.solve(np.eye(z.n)/dt-A/sc[:,None],res/sc); st*=min(1,.7/np.abs(st).max()); lr=lr+st; dt=min(3*dt,1e9)
+                if np.abs(st).max()<1e-8 and dt>1e3: break
+            mv=np.abs(lr-old).max()
+            if mv<1e-6: break
+            dt=1e3
+        z.ok=mv<1e-6; z.lr=lr; z.memory(np.exp(lr)); E=4*np.pi*z.k**2*np.exp(lr); eps=2*z.visc*z.quad@(z.k**2*E)
+        z.num=dict(ok=z.ok,eps=eps,R=2/3*(z.quad@E)*np.sqrt(15/(eps*z.visc)),S=6*np.sqrt(30)/14*(z.quad@(z.k**4*E))*z.visc**1.5/(z.visc*z.quad@(z.k**2*E))**1.5,T=z.quad@(4*np.pi*z.k**2*z.transfer(lr,z.theta())))
+        return z.num
+    def flux_mid(z,lr,th,cut=None):
+        """hand-down through the middle size, similarity form: Pi = -int S(1|p,q) ln max(1,p,q); optional share with min/max < cut"""
+        j=z.n//2; c=slice(z.row[j],z.row[j+1]); rk,rp,rq=z.amps(lr); k=z.k[j]; r=[rk[c],rp[c],rq[c]]
+        S=4*np.pi*k**3*(z.w*th)[c]*(z.iso[0][c]*r[1]*r[2]+z.iso[1][c]*r[0]*r[2]+z.iso[2][c]*r[0]*r[1]); mx=np.maximum(k,z.q[c]); mn=np.minimum(k,z.p[c])
+        v=-S*np.log(mx/k); return v.sum() if cut is None else np.array([v[mn/mx<x].sum() for x in cut])
+    # ---- first order
+    def assemble(z,lr):
+        n=z.n; rk,rp,rq=z.amps(lr); r=np.exp(lr); am=[rp*rq,rk*rq,rk*rp]; sl=CubicSpline(z.L,lr)(z.L,1); z.slope=sl; S=[sl[z.i],z.Sp@sl,z.Sq@sl]
+        g=z.w/r[z.i]; z.r=r
+        # inputs yA (R1=2PSP), yB (sP)
+        cR=np.zeros((2,2,3,len(z.i))); cV=np.zeros_like(cR); c0=np.zeros((2,len(z.i)))
+        for m in range(3):
+            for j in range(3):
+                if m in IN[j]: cR[:,0,m]+=2*z.cR[:,m,j]*am[j]; cR[:,1,m]+=z.cs[:,m,j]*am[j]; c0+=z.cs[:,m,j]*am[j]*S[m]
+                cV[:,0,m]-=z.cG[:,m,j]*am[j]; cV[:,1,m]-=z.cs[:,m,j]*am[j]
+        c0+=sum(z.c0[:,j]*am[j] for j in range(3)); cR*=g; cV*=g; c0*=g; nt=len(z.t)
+        z.Y=np.zeros((2,2,n,n,nt)); z.V=np.zeros((2,2,n,n,nt)); z.N=np.zeros((2,n,nt))
+        for i in range(n):
+            c=slice(z.row[i],z.row[i+1]); W=z.weight(c)
+            z.N[:,i]=c0[:,c]@W
+            for a in range(2):
+                for b in range(2):
+                    for co,O in ((cR,z.Y),(cV,z.V)):
+                        O[a,b,i]=z.Yp[c].T@(co[a,b,1,c][:,None]*W)+z.Yq[c].T@(co[a,b,2,c][:,None]*W); O[a,b,i,i]+=co[a,b,0,c]@W
+        # fading along the moved wave
+        z.F=z.P*(z.Dk@np.log(z.P))
+    def fading(z,r):
+        """1c: h1(tau) [y], stirrers with the present state; arrays n x nt x 2n for the PSP and the sP part"""
+        n,nt=z.n,len(z.t); G=np.exp(-z.P); I=G@z.C.T; H=[np.zeros((n,nt,2*n)) for _ in 'ab']; eA=np.zeros((n,nt,2*n)); eB=eA.copy(); j=np.arange(n)
+        eA[j,:,j]=2*r[:,None]*I; eB[j,:,j+n]=r[:,None]*I; cum=lambda x:np.einsum('ab,ibm->iam',z.C,x,optimize=True); mul=lambda K,x:(K@x.reshape(n,-1)).reshape(x.shape)
+        for it in range(200):
+            a=eA-r[:,None,None]*cum(G[:,:,None]*cum(H[0])); b=eB-r[:,None,None]*cum(G[:,:,None]*cum(H[1]))
+            new=[mul(z.K[1],a)+mul(z.K[2],b),mul(z.K[3],a)+mul(z.K[4],b)]
+            live=G[:,:,None]; off=max(np.abs((x-y)*live).max()/np.abs(x*live).max() for x,y in zip(new,H)); H=new
+            if off<1e-9: break
+        assert off<1e-6,off; z.H=H
+    def solve(z,kind,w,sel=None,want=False):
+        """yhat at real w>=0 (or w=-1j*x: real exponential weight e^{-x tau}).  returns (2n,)"""
+        n,t,nt=z.n,z.t,len(z.t); iw=1j*w; real=(np.iscomplexobj(w) or w==0); 
+        if real: iw=float(np.real(iw))
+        ph=np.exp(-iw*t); one=t if iw==0 else -np.expm1(-iw*t)/iw if real else (1-ph)/iw
+        if real: # int_0^tau H(v) e^{-x(tau-v)} dv, no overflow
+            ex=np.exp(-np.maximum(t[:,None]-t[None],-200/max(iw,1e-300))*iw) if iw>0 else 1.; E=z.C*ex
+            if iw>0: E=np.where(t[None]>t[:,None]*1.0000001,z.C*np.exp(np.minimum((t[None]-t[:,None])*iw,50)),E)
+        else: E=ph[:,None]*z.C*np.exp(iw*t)[None]
+        ty=float if real else complex; r=z.r; L=[None,None]
+        if kind=='1c':
+            L=[np.zeros((n,nt,2*n+1),ty) for _ in 'ab']
+            for u in (0,1): L[u][:,:,:2*n]=(E@z.H[u].transpose(1,0,2).reshape(nt,-1)).reshape(nt,n,2*n).transpose(1,0,2)
+            L[1][:,:,2*n]+=z.F@E.T
+        elif kind=='S': L=[np.zeros((n,nt,2*n+1),ty) for _ in 'ab']; L[1][:,:,2*n]=z.F@E.T
+        elif kind=='noT': L=[np.zeros((n,nt,2*n+1),ty) for _ in 'ab']
+        else:
+            st=dict(K1=1.,K05=.5,K0=0.)[kind]; G=np.exp(-z.P); I=(G*ph)@z.C.T; j=np.arange(n); eA=np.zeros((n,nt,2*n+1),ty); eB=eA.copy(); eA[j,:,j]=2*r[:,None]*I; eB[j,:,j+n]=r[:,None]*I
+            f=np.zeros((n,nt,2*n+1),ty); f[:,:,2*n]=one
+            if st==0: f[:]=0
+            op=lambda M,x:(M@x.transpose(1,0,2).reshape(nt,-1)).reshape(nt,n,-1).transpose(1,0,2); mul=lambda K,x:(K@x.reshape(n,-1)).reshape(x.shape); L=[f,0*f]
+            for it in range(200):
+                if st==0: break
+                a=eA-r[:,None,None]*op(z.C,G[:,:,None]*L[0]); b=eB-r[:,None,None]*op(z.C,G[:,:,None]*L[1])
+                new=[f+st*op(E,mul(z.K[1],a)+mul(z.K[2],b)),st*op(E,mul(z.K[3],a)+mul(z.K[4],b))]
+                off=max(np.abs((x-y)*G[:,:,None]).max() for x,y in zip(new,L))/max(np.abs(x*G[:,:,None]).max() for x in new); L=new
+                if off<1e-9: break
+        M=np.zeros((2*n,2*n+1),ty)
+        for a in range(2):
+            for b in range(2):
+                M[a*n:(a+1)*n,b*n:(b+1)*n]+=z.Y[a,b]@(ph*z.wt)
+                M[a*n:(a+1)*n]+=np.einsum('ijt,jtm->im',z.V[a,b]*z.wt,L[b],optimize=True)
+        if kind in('1c','S'): M[:n,2*n]+=z.N[0]@(z.wt*one); M[n:,2*n]+=z.N[1]@(z.wt*one)
+        y0=np.concatenate([-np.ones(n),z.slope]); f=y0+M[:,2*n]; A=np.diag(iw+2*z.visc*np.tile(z.k**2,2))-M[:,:2*n]
+        if want: return A,f
+        return np.linalg.solve(A,f)
+    def numbers(z,y):
+        n=z.n; c=4*np.pi*z.k**2*z.r*z.k**(7/3)/15; return -c*(7*y[:n]-y[n:]),-c*(y[n:]-y[:n])
+    def similar(z,kind):
+        """endless range, settled, y = k^(-2/3)(A,B): the two equations of the middle size only"""
+        A,f=z.solve(kind,0.,want=True); n=z.n; j=n//2; B=np.zeros((2*n,2)); B[:n,0]=B[n:,1]=z.k**(-2/3); ab=np.linalg.solve((A@B)[[j,j+n]],f[[j,j+n]])
+        return ab*z.r[j]*z.k[j]**(11/3)
+def endless(nk,nt,span,**kw):
+    z=Closure(1/span,span,nk,nt,**kw); z.geo(); lr=np.log(z.k**(-11/3)/(4*np.pi)); z.memory(np.exp(lr)); fl=z.flux_mid(lr,z.theta()); z.Ko=fl**(-2/3)
+    z.lr=lr+np.log(z.Ko); z.memory(np.exp(z.lr)); return z

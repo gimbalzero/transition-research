@@ -1,0 +1,31 @@
+"""Own program, from the rule: W'=nearest to W with W'W'^H<=R.  Solved in the DUAL (W'=(1+Lam)^-1 W, Lam>=0, accelerated ascent)."""
+import numpy as np
+from scipy.linalg import expm, sqrtm
+H=lambda a:a.conj().T
+def psd(X):
+    e,v=np.linalg.eigh((X+H(X))/2); return (v*np.maximum(e,0))@H(v)
+def cap(W,R,Lam,tol=1e-10,most=4000):
+    # scale by R: use constraint Ri W'W'^H Ri <=1 for conditioning?  keep plain energy metric
+    n=len(R); I=np.eye(n); t=0.5/np.linalg.norm(W@H(W),2); Z=Lam; s=1.
+    if np.linalg.eigvalsh(R-W@H(W))[0]>=0: return W,0*Lam
+    for i in range(most):
+        Wp=np.linalg.solve(I+Z,W); N=psd(Z+t*(Wp@H(Wp)-R)); 
+        if np.linalg.norm(N-Lam)<tol*(1e-3+np.linalg.norm(N)) and i>3: Lam=N;break
+        s2=(1+np.sqrt(1+4*s*s))/2
+        if np.real(np.vdot(Z-N,N-Lam))>0: s2=1.;Z=N
+        else: Z=N+(s-1)/s2*(N-Lam)
+        Lam=N;s=s2
+    return np.linalg.solve(I+Lam,W),Lam
+def march(A,R,T,dt,W=None,capon=True,h=None):
+    """A constant, or A=L-h(1-e^-t) if h given (A then is L)"""
+    W=np.array(sqrtm(R)) if W is None else W; W=W.astype(complex); Lam=0*W; out=[]; E=expm(dt*A)
+    for i in range(int(round(T/dt))):
+        if h is not None: E=expm(dt*(A-(1-np.exp(-(i+.5)*dt))*h))
+        W=E@W
+        if capon: W,Lam=cap(W,R,Lam)
+        out.append(np.linalg.norm(W)**2/np.trace(R).real)
+    return np.array(out),W,Lam/dt
+def top(A,R,nm=400):
+    Ri=np.linalg.inv(R); s=max(np.linalg.eigvalsh(A@R+R@H(A))[-1]/2,0)
+    mus=np.concatenate([[0],np.geomspace(1e-6,1,nm)*s*1.0001])
+    v=np.linalg.eigvals(A[None]-mus[:,None,None]*Ri).real.max(-1); return v[0],v.max(),mus[v.argmax()]

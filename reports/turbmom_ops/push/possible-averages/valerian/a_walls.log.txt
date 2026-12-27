@@ -1,0 +1,6 @@
+Couette N=48 least/greatest: -0.326(least growth b,c -0.181 -0.181) -0.025(least growth b,c -0.179 -0.118) -0.220(least growth b,c -0.124 -0.181)
+Couette N=64 least/greatest: -0.326(least growth b,c -0.181 -0.181) -0.001(least growth b,c -0.179 -0.118) -0.220(least growth b,c -0.124 -0.181)
+Poiseuille N=48 least/greatest: -0.726(least growth b,c -0.024 -0.024) -0.370(least growth b,c -0.024 -0.018) -0.461(least growth b,c -0.020 -0.024)
+Poiseuille N=64 least/greatest: -0.726(least growth b,c -0.024 -0.024) -0.370(least growth b,c -0.024 -0.018) -0.461(least growth b,c -0.020 -0.024)
+no main flow N=48 least/greatest: -0.028(least growth b,c -0.015 -0.015) -0.033(least growth b,c -0.012 -0.017) -0.036(least growth b,c -0.022 -0.015)
+no main flow N=64 least/greatest: -0.028(least growth b,c -0.015 -0.015) -0.033(least growth b,c -0.012 -0.017) -0.036(least growth b,c -0.022 -0.015)

@@ -1,0 +1,31 @@
+"""A5: bell-curve start, order g^2. Exact: T' = (L+L+L)T + sigma(R0(t)), N = push*T. Form at order g^2: one-time N with A = exp(-V s/2). Beds S (nets 1001-3) and W; t = 2,10,40; three L(t).
+Gap of the g^2 part of R(t). Second way: small-t series (R2 exact ~ t^2, form ~ t). Fail control: held memory white couplings; hold: identity."""
+from net import *; import sys; from wall import bedW,stateW
+def sg(lt,t): return 1. if lt==0 else (-1. if int(t//10+1e-9)%2 else 1.) if lt==1 else (0. if t<5-1e-9 else 1.)
+def run(z,R0,Ls,h,ts):
+    L0=z.L-Ls; ia,ib,ic=z.tri.T; Xa,Xb,Xc=z.X; t=[Xc-Xb,Xa-Xc,Xb-Xa]; A=np.array([Net.ex(np.broadcast_to(z.V,z.V.shape),2*0+s) if s else np.broadcast_to(z.I+0j,z.V.shape) for s in z.s])
+    res={}
+    for lt in range(3):
+        def rhs(y,L):
+            R,T,R2,F0,F1=y; Lh=lambda M:L@M+M@H(L)
+            # T_{ijl} = <a_i b_j c_l>:  a gets conj(t_a) b* c*, so source <..>
+            s=ein('tijl,tnj,tol->tino',t[0].conj(),R[ib],R[ic])+ein('tijl,tmi,tol->tmjo',t[1].conj(),R[ia],R[ic])+ein('tijl,tmi,tnj->tmnl',t[2].conj(),R[ia],R[ib])
+            dT=ein('tia,tajl->tijl',L[ia],T)+ein('tja,tial->tijl',L[ib],T)+ein('tla,tija->tijl',L[ic],T)+s
+            N=0*R; 
+            for x,(e1,e2) in enumerate((('tijl,tmjl->tim',ia),('tijl,tinl->tjn',ib),('tijl,tijo->tlo',ic))):
+                c=ein(e1,t[x].conj(),T.conj()); np.add.at(N,e2,c+H(c)) # <da a^H> = conj(t_a) <b* c* a*>
+            return [Lh(R),dT,Lh(R2)+N,Lh(F0)+z.exch(R,A,'W0'),Lh(F1)+z.exch(R,A,'W1')]
+        y=[R0.copy(),np.zeros((len(z.tri),z.n,z.n,z.n),complex),0*R0,0*R0,0*R0]; tt=0; out=[]
+        for T in ts:
+            while tt<T-1e-9:
+                q=sg(lt,tt+1e-6); L=L0+q*Ls; ad=lambda a,b,c:[u+c*v for u,v in zip(a,b)]
+                k1=rhs(y,L);k2=rhs(ad(y,k1,h/2),L);k3=rhs(ad(y,k2,h/2),L);k4=rhs(ad(y,k3,h),L); y=[u+h/6*(a+2*b+2*c+d) for u,a,b,c,d in zip(y,k1,k2,k3,k4)]; tt+=h
+            n=np.linalg.norm; out.append((n(y[3]-y[2])/n(y[2]),n(y[4]-y[2])/n(y[2]),n(y[2])))
+        res[lt]=out
+    return res
+nm3=('steady','reversed','off/on')
+for nm in sys.argv[1]:
+    for s in((1001,1002) if nm=='S' else (0,)):
+        z=bedS(s) if nm=='S' else bedW(); Ls=z.Lshear if nm=='S' else z.Ls; z.labels(.05,150 if nm=='S' else 600,12); R0=startS('i',3) if nm=='S' else stateW(z,'i'); o=run(z,R0,Ls,.1 if nm=='S' else .5,(2,10,40))
+        for lt in range(3): print('A5',nm,s,nm3[lt],'gap at t=2,10,40  W0 '+' '.join('%.2f'%x[0] for x in o[lt])+'   W1 '+' '.join('%.2f'%x[1] for x in o[lt]),flush=True)
+if sys.argv[1]=='S': z=bedS(1001); z.labels(.05,150,16); o=[run(z,startS('i',3),z.Lshear,t/10,(t,))[0][0] for t in(.02,.04)]; print('early: exact g^2 part grows by',o[1][2]/o[0][2],'per doubling (4 = t^2); gaps',o[0][:2])

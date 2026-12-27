@@ -1,0 +1,12 @@
+C2|short largest shift from rest 1.0e+00; lowest floor sum -2.7e+02
+C2|fixed largest shift from rest 1.2e-14; lowest floor sum -4.4e-17
+C1|nofeed largest sum over largest gain 2.4e+00
+C1|fixed largest sum over largest gain 4.1e-16
+D1|Edw turning 1 solved 20 of 20 largest change of h 0.0512 E 0.0408 T 0.521
+D1|Edw turning 10 solved 20 of 20 largest change of h 1.02 E 0.487 T 1.86
+D1|Edw turning 30 solved 20 of 20 largest change of h 2 E 0.717 T 1.23
+D1|fixed turning 1 solved 20 of 20 largest change of h 2.22e-16 E 6.66e-16 T 2.08e-14
+D1|fixed turning 10 solved 20 of 20 largest change of h 4.44e-16 E 6.66e-16 T 1.62e-14
+D1|fixed turning 30 solved 20 of 20 largest change of h 2.22e-16 E 4.44e-16 T 2.08e-14
+F1b|fixed speed-up x7 4e-16, size x7 4e-16, relabel and sign 4e-16, origin 2e-16
+D1 also held by the random run of the exact net (../log/carry.log), 0.18% at most

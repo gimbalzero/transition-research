@@ -1,0 +1,8 @@
+trios 16 sum over trio 5.551115123125783e-17
+without U True [0.08578 0.82485 1.11854 0.10492 0.11723 0.14902]
+U energy 1.0 loss 0.01 ok True largest change of E 4.4e-05 of T 5.3e-05 1s
+U energy 1.0 loss 1.0 ok True largest change of E 4.4e-05 of T 5.3e-05 1s
+U energy 100.0 loss 0.01 ok True largest change of E 4.5e-06 of T 3.2e-06 1s
+U energy 100.0 loss 1.0 ok True largest change of E 4.5e-06 of T 3.2e-06 1s
+U energy 1000.0 loss 0.01 ok True largest change of E 7.0e-07 of T 4.6e-07 1s
+U energy 1000.0 loss 1.0 ok True largest change of E 7.0e-07 of T 4.6e-07 1s

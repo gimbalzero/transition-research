@@ -1,0 +1,12 @@
+2105 0.500 steps [132, 184, 260] bar W [0.10293 0.10128 0.1004 ] to step zero 0.09951 F4 W 0.06260 exact error 5e-04 F4 below
+2106 0.500 steps [96, 136, 188] bar W [0.03428 0.03179 0.03058] to step zero 0.02926 F4 W 0.04365 exact error 6e-04 F4 NOT below
+2107 0.500 steps [104, 148, 208] bar W [0.10147 0.10002 0.09929] to step zero 0.09855 F4 W 0.06077 exact error 6e-04 F4 below
+2108 0.500 steps [104, 148, 208] bar W [0.07609 0.07443 0.0736 ] to step zero 0.07275 F4 W 0.05260 exact error 8e-04 F4 below
+2203 0.500 steps [92, 132, 184] bar W [0.11012 0.10744 0.1062 ] to step zero 0.10487 F4 W 0.07445 exact error 4e-04 F4 below
+2204 0.500 steps [116, 164, 232] bar W [0.05465 0.0523  0.05112] to step zero 0.04993 F4 W 0.05057 exact error 5e-04 F4 NOT below
+2105 0.333 steps [132, 184, 260] bar W [0.11455 0.11107 0.10923] to step zero 0.10739 F4 W 0.06973 exact error 4e-04 F4 below
+2106 0.333 steps [128, 180, 252] bar W [0.02115 0.0178  0.01612] to step zero 0.01436 F4 W 0.04558 exact error 5e-04 F4 NOT below
+2107 0.333 steps [136, 192, 272] bar W [0.13057 0.1283  0.12714] to step zero 0.12600 F4 W 0.07175 exact error 5e-04 F4 below
+2108 0.333 steps [104, 148, 208] bar W [0.07204 0.06917 0.06777] to step zero 0.06633 F4 W 0.07942 exact error 6e-04 F4 NOT below
+2203 0.333 steps [144, 208, 288] bar W [0.10373 0.10106 0.0999 ] to step zero 0.09863 F4 W 0.06999 exact error 3e-04 F4 below
+2204 0.333 steps [116, 164, 232] bar W [0.06824 0.06269 0.05991] to step zero 0.05713 F4 W 0.07064 exact error 3e-04 F4 NOT below

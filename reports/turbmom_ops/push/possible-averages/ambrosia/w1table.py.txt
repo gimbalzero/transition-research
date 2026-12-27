@@ -1,0 +1,30 @@
+"""First-order change of the push on R_k when one leg's memory is A = a(P - e/2 PSP) (that is A^2 = G(P - e PSP)); W0 and W1, from net.py's own trio formula in 3 components. Round state."""
+from net import *
+AX,PL=np.diag([-.5,-.5,1.]),np.diag([1.,-1.,0.])
+class T3(Net):
+    def dressed(z,A,form):
+        if form=='W0': return Net.dressed(z,A,form)
+        ia,ib,ic=z.tri.T; Aa,Ab,Ac=A[ia],A[ib],A[ic]; Xa,Xb,Xc=z.X; g=np.sqrt(np.real(ein('nij,nij->n',A,np.conj(A)))/2); ga,gb,gc=(g[i][:,None,None,None] for i in(ia,ib,ic))
+        Pc=ga*gb*ein('tijl,tlc->tijc',Xc,Ac); Pa=gb*gc*ein('tijl,tia->tajl',Xa,Aa); Pb=ga*gc*ein('tijl,tjb->tibl',Xb,Ab); return Pc-Pb,Pa-Pc,Pb-Pa
+def table(k,p,q,form,nphi=8,e=1e-3):
+    """returns iso[3], cG[2 (ax: trace, pl: xx-yy),3 legs,3 products]; normalised to prog2's push (factor fixed on iso)"""
+    n=len(k); mu=np.clip((q*q-k*k-p*p)/(2*k*p),-1,1); sn=np.sqrt(1-mu*mu); f=2*np.pi*(np.arange(nphi)+.5)/nphi
+    pv=np.stack([np.outer(p*sn,np.cos(f)),np.outer(p*sn,np.sin(f)),np.repeat((p*mu)[:,None],nphi,1)],-1).reshape(-1,3); kv=np.zeros_like(pv); kv[:,2]=np.repeat(k,nphi); W=[kv,pv,-kv-pv]; m=len(kv)
+    P=[np.eye(3)-w[:,:,None]*w[:,None,:]/(w*w).sum(1)[:,None,None] for w in W]; K=np.concatenate(W); Pr=np.concatenate(P); tri=np.arange(3*m).reshape(3,m).T
+    z=T3(np.zeros((3*m,3,3)),np.zeros((3*m,3,3)),tri,*pieces(*W,*P),[],[],np.zeros((0,3,3,3,3))); z.s=np.zeros(1); z.ws=np.array([.5])
+    def ex(A,j):
+        R=Pr.astype(complex).copy(); R[j*m:(j+1)*m]=0          # product j leaves out the pair average of leg j
+        return z.exch(R,A[None],form,split=True)[0].real
+    av=lambda x:x.reshape(n,nphi).mean(1); tr=lambda X:X[:,0,0]+X[:,1,1]; df=lambda X:X[:,0,0]-X[:,1,1]
+    iso=np.array([av(tr(ex(Pr+0j,j)))/2 for j in range(3)]); cG=np.zeros((2,3,3,n))
+    for c,(S,ch) in enumerate(((AX,tr),(PL,df))):
+        for l in range(3):
+            d=np.zeros_like(Pr); s=slice(l*m,(l+1)*m); d[s]=Pr[s]@S@Pr[s]
+            for j in range(3): cG[c,l,j]=av(ch(ex(Pr-.5*e*d+0j,j)-ex(Pr+.5*e*d+0j,j)))/(-2*e)        # their sign: T changes by -L1 * cG
+    return iso,cG
+if __name__=='__main__':
+    import prog2
+    r=np.random.default_rng(1); k=np.ones(6); p=r.uniform(.3,2,6); q=np.array([r.uniform(abs(1-a)+.05,1+a-.05) for a in p]); iso,cR,cG,cs,c0=prog2.geometry(k,p,q)
+    i0,g0=table(k,p,q,'W0'); i1,g1=table(k,p,q,'W1'); print('iso ratio mine/prog2',(i0/iso).round(6),'\nW1/W0 iso',abs(i1/i0-1).max())
+    # prog2 cG returned as (a,b); rebuild its channels from ab: pl=4a, ax=-2a+2b
+    c=i0[0,0]/iso[0,0]; pl=4*cG[0]; ax=-2*cG[0]+2*cG[1]; print('W0 table against prog2:',abs(g0[1]/c-pl).max(),abs(g0[0]/c-ax).max(),'scale',abs(pl).max(),abs(ax).max()); print('W1-W0 relative size',abs(g1-g0).max()/abs(g0).max())

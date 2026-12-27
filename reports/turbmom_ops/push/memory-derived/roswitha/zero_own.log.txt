@@ -1,0 +1,8 @@
+(0.0001, 1000.0, 28, 12) exponential, rate held round balance/gain -1.0e-06 det at x=0 16.17, 2/3 -4.167 zeros x [0.6021] zeta=2/3+x [1.2688] C2/C1 -0.558
+(0.0001, 1000.0, 28, 12) bell, rate held round balance/gain -1.2e-06 det at x=0 35.25, 2/3 -6.476 zeros x [0.6177] zeta=2/3+x [1.2844] C2/C1 -0.556
+(0.0001, 1000.0, 28, 12) exponential, rate follows R by direction round balance/gain -1.0e-06 det at x=0 18.33, 2/3 0.8577 zeros x [0.6798] zeta=2/3+x [1.3465] C2/C1 -0.521
+(0.0001, 1000.0, 28, 12) bell, rate follows R by direction round balance/gain -1.2e-06 det at x=0 40.47, 2/3 3.84 zeros x [0.6945] zeta=2/3+x [1.3612] C2/C1 -0.511
+(1e-05, 10000.0, 45, 20) exponential, rate held round balance/gain -8.7e-08 det at x=0 16.14, 2/3 -4.298 zeros x [0.6006] zeta=2/3+x [1.2673] C2/C1 -0.558
+(1e-05, 10000.0, 45, 20) bell, rate held round balance/gain -1.0e-07 det at x=0 35.19, 2/3 -6.731 zeros x [0.6162] zeta=2/3+x [1.2829] C2/C1 -0.556
+(1e-05, 10000.0, 45, 20) exponential, rate follows R by direction round balance/gain -8.7e-08 det at x=0 18.31, 2/3 0.7438 zeros x [0.678] zeta=2/3+x [1.3447] C2/C1 -0.521
+(1e-05, 10000.0, 45, 20) bell, rate follows R by direction round balance/gain -1.0e-07 det at x=0 40.43, 2/3 3.62 zeros x [0.6927] zeta=2/3+x [1.3593] C2/C1 -0.511

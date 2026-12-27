@@ -1,0 +1,28 @@
+"""Form 2 as written, uniform mean shear, no viscosity, made-up f and g. A stirring toy, no flow."""
+import numpy as np
+def run(copies,f=.3,g=.5,m=16,L=128,step=4,T=400,floor=0.,seed=1,maxev=60000,cross=False):
+    r=np.random.default_rng(seed); st=np.arange(0,L,step); P=len(st)*copies; pos=np.tile(st,copies); y=np.arange(m)-(m-1)/2; I=(m**3-m)/12
+    ix=(pos[:,None]+np.arange(m))%L; dist=np.abs((pos[:,None]-pos[None]+L//2)%L-L//2); ov=dist<m; Wu=I/2
+    u=np.zeros(L); e=Wu*np.exp(-5*r.random(P)); t=0.; ev=[]; tiny=0; work=W=old=0.; dt=.01; armed=np.ones(P,bool)
+    while t<T and len(ev)<maxev:
+        V=u[ix]+y; V=V-V.mean(1)[:,None]; S=V@y/I; Wp=(V*V).sum(1)/2
+        can=(e>=Wp)&(Wp>=floor*Wu)
+        if cross: can=can&armed
+        if can.any():
+            i=int(r.choice(np.flatnonzero(can))); J=ov[i]
+            if Wp[i]<1e-9*Wu: tiny+=1
+            if t>T/4: work+=y@V[i]; W+=Wp[i]; old+=e[J].sum()-e[i]
+            u[ix[i]]-=V[i]; e[J]=f*Wp[i]/J.sum(); ev.append(t); armed[:]=False
+        else:
+            armed=e<Wp; e=e*np.exp(2*g*np.clip(S,-50,50)*dt); t+=dt
+        if e.max()<1e-200: return "swirls dead",t,len(ev),tiny,None,None
+    n=sum(1 for q in ev if q>T/4); return ("ran to the end" if t>=T else "stuck: event limit"),t,len(ev),tiny,(n*m/L/(t-T/4) if t>T/4 else None),(W/work if work else None)
+print("columns: outcome, time reached, bursts, bursts with nothing to take, bursts per patch height and time, taken/given by mean")
+print("as written (burst when e >= W, however small W):"); print("  ",run(1))
+print("with an extra rule that is NOT on the card (no burst below 5% of the uniform-shear take), only to test sharing and energy:")
+for c in (1,2,4): print("  copies of every patch",c,run(c,floor=.05))
+for fl in (.02,.2): print("  floor",fl,run(1,floor=fl))
+print("other reading: burst only when e GROWS up to W (crossing from below), no floor")
+for c in (1,2,4): print("  copies",c,run(c,cross=True))
+for st in (4,2): print("  patches every",st,"cells",run(1,cross=True,step=st))
+print("card: work of the mean = (1-f) x taken; column: work = taken. With f = 0.3 the card's line is off by 30% of what bursts take")

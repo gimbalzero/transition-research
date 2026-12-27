@@ -1,0 +1,16 @@
+"""(ii): own answer weighted with the long swirl's memory, against the thin route, same k.  weigh.py setting kind nw"""
+import sys,time; from bench2 import *
+np.set_printoptions(precision=4,suppress=True,linewidth=220)
+st,kd,nw=sys.argv[1],sys.argv[2],int(sys.argv[3]); fine=len(sys.argv)>4; rat=np.array([.3,.1,.03,.01,.003,.001,.0003]); t0=time.time()
+if st=='endless': z=endless(80 if fine else 58,170 if fine else 115,1e5); qs=[.03]
+elif st=='long': kf=6e-6; z=bench(kmin=kf/4,kmax=6.,nk=96 if fine else 80,nt=200 if fine else 140,kf=kf); qs=[1e-4,3e-5]
+else: z=bench(kf=.006019567820756923,nk=60 if fine else 44,nt=180 if fine else 90); qs=[.0016,.003,.006]
+z.assemble(z.lr); z.fading(z.r); E=4*np.pi*z.k**2*z.r; f=lambda v,k:CubicSpline(z.L,v)(np.log(k))
+A,fv=z.solve(kd,0.,want=True); y0=np.linalg.solve(A,fv); c0=z.numbers(y0)
+for q in qs:
+    y,one,T=weighted(z,kd,q,nw); c=z.numbers(y); Pq=np.exp(CubicSpline(z.L,np.log(z.P))(np.log(q))); W=np.exp(-np.minimum(2*z.P+Pq,700))
+    I=W@z.wt; th=E*z.k**(7/3)*I/15; k=q/rat
+    if st=='bench': k=np.arange(4,17,2)*4.3e-3
+    k=k[k<(.08 if st!='endless' else 3e3)]; s=f(z.slope,k); rho=(-1-s)/(7+s); C1,C2=f(c[0],k),f(c[1],k)
+    print(st,kd,'nw',nw,'fine',fine,'q %.4g'%q,'G_q(0) back %.5f'%one,'t_q %.3g'%T,'%.0fs'%(time.time()-t0)); print(np.array2string(np.array([q/k,s,rho,C1,C2,C2/C1,C2/C1-rho,f(th,k)*(7+s),f(th,k)*(-1-s),C1/(f(th,k)*(7+s)),f(c0[1],k)/f(c0[0],k)]).T),flush=True)
+print('columns: q/k slope rho | own C1 C2 ratio gap | thin C1 C2 | own/thin work | settled own ratio')

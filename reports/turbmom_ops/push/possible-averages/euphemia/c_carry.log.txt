@@ -1,0 +1,16 @@
+effect of long swirls (fixed energy = that of the box) on R_k, over k^2V^2 (memory) R_k; own h_s. fall = effect(30)/effect(300)
+seventh form round    1201  r=30,300,3000: 2.04e-04 2.04e-06 2.04e-08 fall 100 | commutator formula 0.00e+00 (gap to r=3000 5e+20) | [h,R] 0.0e+00 | memory left 5e-03
+seventh form axis     1201  r=30,300,3000: 6.71e-04 6.72e-06 6.72e-08 fall 99.8 | commutator formula 1.30e-20 (gap to r=3000 5e+12) | [h,R] 1.4e-18 | memory left 1e-01
+seventh form general  1201  r=30,300,3000: 1.08e-02 9.88e-03 9.87e-03 fall 1.09 | commutator formula 9.87e-03 (gap to r=3000 1e-05) | [h,R] 1.4e-01 | memory left 2e-02
+seventh form general  1202  r=30,300,3000: 3.64e-03 3.77e-03 3.77e-03 fall 0.965 | commutator formula 3.77e-03 (gap to r=3000 6e-05) | [h,R] 1.1e-02 | memory left 9e-04
+seventh form general  1203  r=30,300,3000: 1.09e-02 1.14e-02 1.15e-02 fall 0.95 | commutator formula 1.15e-02 (gap to r=3000 1e-05) | [h,R] 2.3e-01 | memory left 2e-02
+seventh form general  1204  r=30,300,3000: 3.42e-03 6.72e-05 6.44e-05 fall 50.8 | commutator formula 6.44e-05 (gap to r=3000 5e-03) | [h,R] 5.2e-03 | memory left 1e-02
+seventh form general  1205  r=30,300,3000: 8.19e-03 7.91e-03 7.90e-03 fall 1.04 | commutator formula 7.90e-03 (gap to r=3000 5e-06) | [h,R] 9.5e-02 | memory left 2e-03
+W1           round    1201  r=30,300,3000: 2.06e-04 2.06e-06 2.06e-08 fall 100 | commutator formula 0.00e+00 (gap to r=3000 5e+20) | [h,R] 0.0e+00 | memory left 5e-03
+W1           axis     1201  r=30,300,3000: 6.68e-04 6.69e-06 6.69e-08 fall 99.8 | commutator formula 1.30e-20 (gap to r=3000 5e+12) | [h,R] 1.4e-18 | memory left 1e-01
+W1           general  1201  r=30,300,3000: 1.26e-03 1.27e-05 1.27e-07 fall 99.5 | commutator formula 9.87e-03 (gap to r=3000 1e+00) | [h,R] 1.4e-01 | memory left 2e-02
+W1           general  1202  r=30,300,3000: 2.03e-03 2.03e-05 2.03e-07 fall 99.9 | commutator formula 3.77e-03 (gap to r=3000 1e+00) | [h,R] 1.1e-02 | memory left 9e-04
+W1           general  1203  r=30,300,3000: 1.40e-03 1.40e-05 1.40e-07 fall 99.8 | commutator formula 1.15e-02 (gap to r=3000 1e+00) | [h,R] 2.3e-01 | memory left 2e-02
+W1           general  1204  r=30,300,3000: 3.45e-03 3.45e-05 3.45e-07 fall 100 | commutator formula 6.44e-05 (gap to r=3000 1e+00) | [h,R] 5.2e-03 | memory left 1e-02
+W1           general  1205  r=30,300,3000: 4.44e-04 4.44e-06 4.44e-08 fall 100 | commutator formula 7.90e-03 (gap to r=3000 1e+00) | [h,R] 9.5e-02 | memory left 2e-03
+half step, 1201 general: ['1.078e-02', '9.876e-03', '9.868e-03']

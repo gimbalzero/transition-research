@@ -1,0 +1,32 @@
+import sys; from setup import *
+def load(*f):
+    R={}
+    for q in f: R.update(json.load(open('res/%s.json'%q)))
+    return R
+def getter(R,m): 
+    def g(s,k):
+        r=R.get('six|%d|%s|%s'%(s,k,m)); return None if r is None or any(v is None for v in r.values()) else (r['+']['h'],r['-']['h'])
+    return g
+def bars(R):
+    b={}
+    for g in G:
+        q={m:(score(m,getter(R,m))[g]) for m in ('Edw','DIA')}; w={m:np.median(np.where(np.isfinite(v[:,4]),v[:,4],np.inf)) for m,v in q.items()}; k=min(w,key=w.get); b[g]=(k,q[k])
+    return {g:v[1] for g,v in b.items()},{g:v[0] for g,v in b.items()}
+def large(R,m,barname=None):
+    out={}
+    for g in G:
+        W=[];E2=[];wb=[]
+        for s,o in X['large'].items():
+            q=o['res'][g]; r=R['large|%s|%s|%s'%(s,g,m)]; ok=r is not None and all(v is not None and v['h']>0 for v in r.values())
+            W.append(max(abs(np.log(r[k]['h']/q['patterns'][k]['h'])) for k in r) if ok else np.inf)
+            if barname: rb=R['large|%s|%s|%s'%(s,g,barname[g])]; wb.append(max(abs(np.log(rb[k]['h']/q['patterns'][k]['h'])) for k in rb))
+            if q['counted']: d=q['d_loud_quiet']; df=np.log(r['loud']['h']/r['quiet']['h']) if ok else np.nan; E2.append((round(d,4),round(float(df),4),'sign ok' if d*df>0 else 'SIGN WRONG/BLIND','err/d %.2f'%(abs(df-d)/abs(d))))
+        out[g]=dict(W=[round(float(x),4) for x in W],median=float(np.median(W)),bar=[round(float(x),4) for x in wb],below=int(sum(a<b for a,b in zip(W,wb))) if wb else None,E2=E2)
+    return out
+def show(R,names,cutrow=True):
+    b,bn=bars(R); print('bar:',bn)
+    for m in names:
+        L=line(score(m,getter(R,m)),b); lg=large(R,m,bn) if 'large|2101|0.500|%s'%m in R else None
+        for g in G:
+            q=L[g]; print('%-8s %s A1 right %.2f | A2 err<=d/2 %.2f, err>=d %.2f | A3 W<d/2 %.2f, not below bar %.2f, worse in both %.2f | W median %.4f 90%% %.4f | mean err %+.4f | no answer %d'%(m,g,q['A1_right'],q['A2_half'],q['A2_worse'],q['A3_beats_any_squares'],q['A3_not_below_bar'],q['A3_worse_both'],q['W_median'],q['W_90'],q['mean_err_median'],q['no_answer']))
+            if lg: z=lg[g]; print('    larger: W',z['W'],'bar',z['bar'],'below on',z['below'],'E3 ratio %.2f'%(z['median']/q['W_median']),'E2',z['E2'])

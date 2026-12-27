@@ -1,0 +1,4 @@
+D=/tmp/claude-0/s/755704392552/scratchpad/casimira.ewf0bo
+export OPENBLAS_NUM_THREADS=1
+cd $D; R=$1; O=$2
+xargs -P 3 -n 2 sh -c '/home/user/transition-research/.venv/bin/python -I run.py '"$R"' "$0" "$1" "'"$O"'_$0_$1.csv" > "'"$O"'_$0_$1.log" 2>&1' < jobs.txt

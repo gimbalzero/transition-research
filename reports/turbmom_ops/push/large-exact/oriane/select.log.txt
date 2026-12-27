@@ -1,0 +1,8 @@
+heights 1: cases 3000, lengths alive mean 1.00 max 1; one length has LESS shear than all at some height: 0.0%; L2 distance from laminar ordered the other way: 0
+heights 2: cases 3000, lengths alive mean 1.61 max 2; one length has LESS shear than all at some height: 60.5%; L2 distance from laminar ordered the other way: 0
+   example all: LCP [-0.0712  0.2629] ODE [-0.0712  0.2629]  one wave: LCP [-0.1858  0.6365] ODE [-0.1858  0.6365]
+heights 5: cases 3000, lengths alive mean 2.44 max 5; one length has LESS shear than all at some height: 90.3%; L2 distance from laminar ordered the other way: 0
+published fits U+ = ln(y+)/kappa + C (one-wave C=6.6 is the card's, not in the repo)
+  y+   30  all 18.4  one 13.0  full 13.6
+  y+  100  all 20.0  one 15.3  full 16.6
+  y+  300  all 21.4  one 17.4  full 19.4
