@@ -1,2 +1,2 @@
 # Status (Gislind)
-Known answers all met; main line (S tau0 = 8, 200 pairs) started 04:18 UTC, saved every 20 pairs, expected end about 04:45. Then S = 0, net check, half step, C3, C1. Nothing odd.
+Main line read. Word by the plan: NO DECISION, by a failed check: the form is not settled in its own wave cut (5 against 4: .93 and .43 of the peak; line .05). The words "dead"/"Dead at this setting" printed in logs/verdict_MAIN.log are wrong: the reading program left this check out. Net, step, tails of the exact side are fine. Now: wider cuts (after the fact, numerics only), then C3, C1.

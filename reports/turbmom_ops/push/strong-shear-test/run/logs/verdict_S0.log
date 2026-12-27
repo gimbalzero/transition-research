@@ -11,3 +11,28 @@ partners' energy over its start, mean over draws, total [1.    1.    1.    0.999
   bar of that      [0.    0.002 0.007 0.015 0.023 0.029 0.033 0.036 0.039 0.041 0.045 0.051 0.06  0.07  0.083 0.098 0.114]
   strongest 1% of pairs, share of the mean stretch [0.01  0.01  0.01  0.011 0.011 0.012 0.013 0.013 0.014 0.015 0.016 0.02  0.021 0.02  0.021 0.022 0.024]
 ages that count, by tails: [0.25  0.375 0.5   0.625 0.75  0.875 1.    1.125 1.25  1.375 1.5   1.625 1.75  1.875 2.   ]
+form printed, C as given  stretch [1.    0.975 0.913 0.822 0.71  0.589 0.469 0.358 0.262 0.184 0.124 0.08  0.049 0.029 0.016 0.009 0.005] 
+     miss by age, over the peak [0.    0.001 0.003 0.008 0.019 0.037 0.061 0.087 0.113 0.133 0.146 0.151 0.156 0.16  0.152 0.137 0.133]
+form printed, C=[g/g]G R  stretch [1.    0.975 0.915 0.828 0.728 0.623 0.522 0.431 0.351 0.283 0.227 0.18  0.143 0.113 0.089 0.07  0.054] 
+     miss by age, over the peak [0.    0.001 0.001 0.004 0.007 0.008 0.008 0.015 0.025 0.034 0.044 0.051 0.062 0.077 0.08  0.077 0.083]
+form h from (5) only      stretch [1.    0.975 0.914 0.823 0.713 0.594 0.476 0.367 0.272 0.194 0.133 0.088 0.056 0.034 0.02  0.011 0.006] 
+     miss by age, over the peak [0.    0.001 0.002 0.007 0.016 0.032 0.054 0.079 0.103 0.123 0.137 0.143 0.149 0.155 0.148 0.134 0.131]
+form 1c's h               stretch [1.    0.975 0.914 0.823 0.714 0.595 0.477 0.368 0.273 0.195 0.134 0.088 0.056 0.034 0.02  0.012 0.006] 
+     miss by age, over the peak [0.    0.001 0.002 0.007 0.016 0.031 0.053 0.078 0.103 0.123 0.137 0.142 0.149 0.155 0.148 0.134 0.131]
+form linear motion        stretch [1.    0.994 0.989 0.983 0.978 0.972 0.967 0.961 0.956 0.951 0.945 0.94  0.935 0.929 0.924 0.919 0.914] 
+     miss by age, over the peak [0.    0.019 0.075 0.159 0.257 0.358 0.45  0.53  0.595 0.647 0.687 0.723 0.759 0.791 0.82  0.844 0.855]
+form's own error over the peak, printed, C as given: waves 5 against 4 0.0001, 80 against 48 ages 0.0002
+form's own error over the peak, printed, C=[g/g]G R: waves 5 against 4 0.0002, 80 against 48 ages 0.0003
+E to 2 tau0         printed, C as given  lower end 0.090 upper end 0.189 | plain 0.160 two-half 0.119 | exact peak plain 1.000 two-half 1.000 | bar 0.049
+E to 2 tau0         printed, C=[g/g]G R  lower end -0.004 upper end 0.128 | plain 0.083 two-half 0.056 | exact peak plain 1.000 two-half 1.000 | bar 0.066
+E to 2 tau0         h from (5) only      lower end 0.084 upper end 0.184 | plain 0.155 two-half 0.114 | exact peak plain 1.000 two-half 1.000 | bar 0.050
+E to 2 tau0         1c's h               lower end 0.084 upper end 0.184 | plain 0.155 two-half 0.114 | exact peak plain 1.000 two-half 1.000 | bar 0.050
+E to 2 tau0         linear motion        lower end 0.771 upper end 0.895 | plain 0.855 two-half 0.828 | exact peak plain 1.000 two-half 1.000 | bar 0.062
+WORD to 2 tau0: Not killed here.
+E to 1.5 tau0 (C4)  printed, C as given  lower end 0.112 upper end 0.180 | plain 0.156 two-half 0.133 | exact peak plain 1.000 two-half 1.000 | bar 0.034
+E to 1.5 tau0 (C4)  printed, C=[g/g]G R  lower end 0.010 upper end 0.087 | plain 0.062 two-half 0.034 | exact peak plain 1.000 two-half 1.000 | bar 0.038
+E to 1.5 tau0 (C4)  h from (5) only      lower end 0.104 upper end 0.173 | plain 0.149 two-half 0.125 | exact peak plain 1.000 two-half 1.000 | bar 0.034
+E to 1.5 tau0 (C4)  1c's h               lower end 0.104 upper end 0.173 | plain 0.149 two-half 0.124 | exact peak plain 1.000 two-half 1.000 | bar 0.035
+E to 1.5 tau0 (C4)  linear motion        lower end 0.708 upper end 0.781 | plain 0.759 two-half 0.728 | exact peak plain 1.000 two-half 1.000 | bar 0.036
+WORD to 1.5 tau0 (C4): Not killed here.
+The lines .5 and .25 are our choice, made after a neighbouring case had been seen.

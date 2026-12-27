@@ -45,10 +45,10 @@ if __name__=="__main__":
     G=forms(k,W,S,2*t0,e,ages,MAIN|BESIDE); G4=forms(k,W,S,2*t0,e,ages,MAIN,Wn=4); GJ=forms(k,W,S,2*t0,e,ages,MAIN,J=48)
     for n,x in G.items(): print("form %-20s"%n,"stretch",r3(st(x)),"\n     miss by age, over the peak",r3(st(x-m)/pk))
     for n in MAIN: print("form's own error over the peak, %s: waves 5 against 4 %.4f, 80 against 48 ages %.4f"%(n,st(G[n]-G4[n]).max()/pk,st(G[n]-GJ[n]).max()/pk))
-    res={}
+    own=max(max(st(G[n]-G4[n]).max(),st(G[n]-GJ[n]).max())/pk for n in MAIN); res={}      # known answer 4 of the plan: .05. Left out of the first version by mistake; added after the main reading had been seen
     for lim,lab in ((2.001,"to 2 tau0"),(1.501,"to 1.5 tau0 (C4)")):
         q=num&(ages<=lim*t0)
         for n,x in G.items(): r=res[n,lab]=reading(P,x,ages,q,ok); print("E %-17s %-20s lower end %.3f upper end %.3f | plain %.3f two-half %.3f | exact peak plain %.3f two-half %.3f | bar %.3f"%(lab,n,r['lo'],r['up'],r['plain'],r['two'],r['peak'],r['peak2'],(r['up']-r['lo'])/2),flush=True)
-        print("WORD",lab+":",word([res[n,lab] for n in MAIN],q,ages,t0))
+        w=word([res[n,lab] for n in MAIN],q,ages,t0); print("WORD",lab+":",w if own<=.05 else "No decision. (failed check: the form's own error %.2f, line .05; the lines alone would say: %s)"%(own,w))
     np.savez(HERE+f"/logs/verdict_{nm}.npz",ages=ages,mean=m,**{n.replace(' ','_').replace('/','_'):x for n,x in G.items()})
     print("The lines .5 and .25 are our choice, made after a neighbouring case had been seen.")
