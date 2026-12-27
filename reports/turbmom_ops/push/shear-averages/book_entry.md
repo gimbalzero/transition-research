@@ -13,7 +13,7 @@ The cut is no error of M: form and exact equations live on the same waves, and a
 
 **Outcome.** *Go on*, for the equations cut to these waves, with none entering. Eight cells (two starts, S tau0 = 2 and 4, 1 and 1.5 lifetimes): seven follow, none misses, one reads "averages near, memory not tested". M of the candidate is .09 to .15, at S = 0 .15 to .20. In four of the seven the cap alone would do it. In seven of the eight the cut flow isn't settled, so this isn't a statement on an uncut flow there. 1c and linear + h earn the same words. The answer rests on two addenda; under the first text there would be none.
 
-**Broke on.** Nothing in the form at these lines. Two check lines were missed: noise at short age, and the exchange sum (2.1e-12 against 1e-12), which is rounding in the cap. Both repeats met their lines.
+**Broke on.** Nothing at these lines, but (7) has the wrong sign for lone trios; found afterwards by a second hand. Two check lines were missed: noise at short age, and the exchange sum (2.1e-12 against 1e-12), which is rounding in the cap. Both repeats met their lines.
 
 **Taught.**
 - At S tau0 = 4 a memory without partners, once capped, comes within .05 of the full one at 1 lifetime (the full one is still nearer) and hardly differs from it at 1.5 (lower ends .004 and -.005). A test of the memory needs the capped rival beside it; the uncapped one flatters.

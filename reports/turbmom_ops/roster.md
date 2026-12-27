@@ -261,7 +261,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Edelburg** | judge: audit of the end of memory between walls | neutral | | at work |
 | **Swantje** | writes out the simple form between walls and what it gives up | keeps two columns: what is exact, what is lost | | done |
 | **Irmela** | inventor: a memory that surely ends and still keeps the exact demand | looks for the step where a sign was lost | | at work |
-| **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | at work |
+| **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | done |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |

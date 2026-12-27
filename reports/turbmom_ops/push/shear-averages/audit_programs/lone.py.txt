@@ -1,0 +1,38 @@
+# one lone trio (k; partner q; m=k+q), cut equations taken to second order in the partner, no closure: u_q = Phi w, <w w^T>=R real. Everything linear in w is kept as a tensor [.,w].
+# reading V = v_k + i(k.eta*)v_m - 1/2|k.eta|^2 v_k - i(q.d_eta_m)u_q*, d_eta_m from v_m, and the piece b=(q.v_k)(k.eta_q)u_q* as it stands (+) or taken from the mirror trio (-)
+import numpy as np
+rg=np.random.default_rng(2);A=np.zeros((3,3));A[0,1]=1.7;nu=.1;T=.8;I=np.eye(3)
+n,q0=np.array([1.,.4,-.6]),np.array([.3,-1.1,.7]);w=lambda n,t:np.array([n[0],n[1]-A[0,1]*t*n[0],n[2]])
+def L(k): return -A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I
+def P(k): return I-np.outer(k,k)/(k@k)
+def B(a,k): return 2*np.outer(a,a@A)/(a@a)-nu*(a@a-k@k)*I+(A.T-A)@np.outer(k,k)/(k@k)
+x=rg.normal(size=(3,3));R=P(q0)@x@x.T@P(q0)
+def full(sgn,pair,N):
+    # state: g (3x3), Fq (3x3), Fm, per sign s of partner: vm[3,w,a]/(-i), e[w]=k.eta, z[w,a]=int q.vm/(-i), y[w,a]=int (q.g)_a e_w, v2[3,a] Euler second order, F (3) second order pieces are done by its own time integral
+    sg=(1,-1) if pair else (1,)
+    def rhs(t,s):
+        k=w(n,t);g,F=s[0],s[1];o=[L(k)@g,L(w(q0,t))@F];i=2
+        for sq in sg:
+            q=sq*w(q0,t);m=k+q;vm,e,z,y,v2=s[i:i+5];kF=k@F
+            o+=[np.einsum('ij,jwa->iwa',L(m),vm)+np.einsum('ij,jwa->iwa',P(m),np.einsum('w,ia->iwa',kF,g)+np.einsum('a,iw->iwa',q@g,F)),kF,np.einsum('i,iwa->wa',q,vm),np.einsum('a,w->wa',q@g,e),
+                L(k)@v2-P(k)@(np.einsum('iwa,wx,x->ia',vm,R,kF)+np.einsum('ix,xw,i2,i2wa->ia'.replace('i2','j'),F,R,k,vm))];i+=5
+        return o
+    s=[P(n),P(q0)]
+    for _ in sg: s+=[np.zeros((3,3,3)),np.zeros(3),np.zeros((3,3)),np.zeros((3,3)),np.zeros((3,3))]
+    H=np.zeros((3,3));h=T/N                                 # H: second-order part of (3): dH=L H - h g + P[B_m S + B_q Z]
+    def form(t,s):
+        k=w(n,t);g,F=s[0],s[1];o=np.zeros((3,3));i=2
+        for sq in sg:
+            q=sq*w(q0,t);m=k+q;vm,e,z,y,v2=s[i:i+5];i+=5;S=np.einsum('iwa,wx,x->ia',vm,R,e);Z=sgn*F@R@y-F@R@z;pq=P(k)@q;hh=2*((k@F)@R@e)*np.outer(pq,pq)/(m@m);o+=-hh@g+P(k)@(B(m,k)@S+B(q,k)@Z)
+        return o
+    ad=lambda s,d,c:[a+c*b for a,b in zip(s,d)]
+    t=0.
+    for j in range(N):
+        a=rhs(t,s);fa=form(t,s)+L(w(n,t))@H;s1=ad(s,a,h/2);H1=H+h/2*fa;b=rhs(t+h/2,s1);fb=form(t+h/2,s1)+L(w(n,t+h/2))@H1;s2=ad(s,b,h/2);H2=H+h/2*fb;c=rhs(t+h/2,s2);fc=form(t+h/2,s2)+L(w(n,t+h/2))@H2;s3=ad(s,c,h);H3=H+h*fc;d=rhs(t+h,s3);fd=form(t+h,s3)+L(w(n,t+h))@H3
+        s=[x+h/6*(p+2*q_+2*r+u) for x,p,q_,r,u in zip(s,a,b,c,d)];H=H+h/6*(fa+2*fb+2*fc+fd);t+=h
+    k=w(n,t);g,F=s[0],s[1];V=np.zeros((3,3));i=2
+    for sq in sg:
+        q=sq*w(q0,t);vm,e,z,y,v2=s[i:i+5];i+=5;V+=v2+P(k)@(np.einsum('iwa,wx,x->ia',vm,R,e)-.5*(e@R@e)*g-F@R@z+sgn*F@R@y)
+    return np.abs(V-H).max()/np.abs(V).max()
+for pair in (0,1):
+    for sgn in (1,-1): print('pair (k,q),(k,-q)' if pair else 'lone trio (k,q)  ','first term of Z %+d: cut equations read on paths against (3), miss'%sgn,*('%.1e'%full(sgn,pair,N) for N in (20,40)))

@@ -51,3 +51,5 @@ The expansion agrees with the cut equations solved at finite strength (1e-9 to 4
 
 ## Not checked
 How far P and K part on a real net with sums over many partners; full answers or the cap inside a share between walls; tiny.py; which share lies nearer to exact averages; the box at d = 2 beyond one coarse run. The box effect uses the audit's engine, not a program of mine.
+
+**Withheld (coordinator, 27 December):** `where.log` printed a closure's exchange wave by wave in shear, which C1 (`push_12_26.md`) forbids. It was pushed for about an hour (50810414) and is taken out; it stays in the history. Nobody opens or quotes it.

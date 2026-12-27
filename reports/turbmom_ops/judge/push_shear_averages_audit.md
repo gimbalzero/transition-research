@@ -17,7 +17,7 @@ JUDGE REPORT  mode=AUDIT  item=push/shear-averages (reading A)  commit=962e8770 
 - *Under the first text:* C8's miss "stops everything", so **no whole answer**. Had C8 been met, seven cells fail the label line for the candidate; in the eighth (start II, S tau0 = 2, 1 tau0) memory off fails it (.0302, .0313). So **no follows and "no decision"**. "Go on" couldn't have come out.
 - *Second addendum.* Without it start II ends, again with no whole answer. The runner knew start I (four follows) when asking. That is a flaw of order, not of result: the line stayed 1e-12, the repeat couldn't be steered, and it moved Y by 2e-13. Pages and status at b949af80 name the reading as done but not its outcome. That the question itself was silent rests on the runner's word.
 
-**2. Programs: right.** All 16 hashes match. After start I was read, `read.py` changed only in C8's file name for start II. By reading: same cut, no aliasing, pairs (u, -u), linear motion of the same draw; the draws take from the closures only the start and the wave list. I derived the exchange factors (2 and -4) again.
+**2. Programs: the page's equations; the page's (7) is wrong for lone trios (corrected by the judge's addendum).** All 16 hashes match. After start I was read, `read.py` changed only in C8's file name for start II. By reading: same cut, no aliasing, pairs (u, -u), linear motion of the same draw; the draws take from the closures only the start and the wave list. I derived the exchange factors (2 and -4) again.
 *Replay:* own C code for (1) to (8) in 3x3 matrices, all waves, own cap; own exact draws (plain fourth-order steps on the whole equation, own seed, 3000 pairs). d = 1, start I, S tau0 = 2, 1 tau0:
 
 | M | mine | printed |

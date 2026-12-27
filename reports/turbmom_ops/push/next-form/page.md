@@ -1,5 +1,5 @@
 # One truncation for forgetting and scattering, with the main flow in the zeroth order (Sieglinde, 27 December 2026)
-**NOTE (27 December, hint, one hand: Walburgis, `push/wall-averages/second_hand/report.md`; a judge is asked): (7) holds for the trios (k,q) and (k,-q) together. On a cut net that keeps only one of them, the first term of Z must be -c_q(r,t) q^T, also with real averages.**
+**CORRECTION to (7), judged (Osanna, `judge/push_shear_averages_audit_addendum.md`):** "Right only for (k,q) and (k,-q) together. Where a cut keeps one of them, the first term is - c_q(r,t) q^T, also with real averages." First seen by Walburgis (`push/wall-averages/second_hand/report.md`).
 
 **JUDGED (Eberhard, `judge/push_next_form_derivation.md`, 27 December 2026): sound with limits. Equations (3) to (8) are right as printed. Corrections, entered by the coordinator; the text below is as written:**
 - *More choices than three* are equally exact at second order; with full answers the form is a closure, not a consequence. "They agree through S t³" fails for reading at fixed places.

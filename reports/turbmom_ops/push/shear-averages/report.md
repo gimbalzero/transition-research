@@ -1,10 +1,10 @@
 # Second order on paths against exact averages in shear (Kreszentia, 27 December 2026)
 > **AUDITED (Osanna, `judge/push_shear_averages_audit.md`): UPHELD WITH LIMITS.** The six corrections of the audit are in the text. Rules: `frozen.md`, `judge/push_shear_averages_gate.md`, `.._addendum.md`, `.._addendum_2.md`. Equations and checks: `page.md`. All cells: `cells.md`.
 
-> **NOTE (27 December, hint, a judge is asked):** the candidate's term Z was wrong for trios whose partner (k,-q) lies outside the net: 70% of the kept trios, 4% by start energy at d = 1 (`push/wall-averages/second_hand/report.md`). Where it could be told, the averages move by .0002 to .007 against lines of .05 and .25; at S tau0 = 4 and 1.5 lifetimes it can't be told. 1c, linear + h and memory off don't use Z.
+> **ADDENDUM to the audit (`judge/push_shear_averages_audit_addendum.md`):** "go on" stands for the printed form; for the corrected form it is likely, not shown (six follows, just enough, two cells open).
 
 **The answer in five lines**
-1. **Go on**, by the frozen lines: of eight cells seven follow, none misses, one reads "averages near, memory not tested".
+1. **Go on**, by the frozen lines: of eight cells seven follow, none misses, one reads "averages near, memory not tested". Tested is (7) as printed, whose first term has the wrong sign for trios kept without their partner (k,-q). At d = 1 the right sign moves the averages by at most .001 in six of the eight cells' settings; at S tau0 = 4, 1.5 tau0 the corrected form isn't settled in steps and has no word.
 2. "In these boxes, to 1.5 lifetimes, the averages follow the exact ones within a quarter, and better than without memory", for the equations cut to these waves, with none entering. By the printed ends 1c and linear + h earn the same words, and memory off with cap six follows and no miss (their lower net wasn't read). So 'go on' is no support for the candidate's own terms.
 3. In four of the seven the cap alone would do it: memory off with the cap isn't .05 worse. Only three cells, all at S tau0 = 2, show at least .05 more than the cap; at S tau0 = 4, 1 tau0 the gain is real but smaller (lower ends .046 and .025).
 4. In seven of the eight the cut flow isn't settled, so there this isn't a statement on an uncut flow.
@@ -65,7 +65,7 @@ The exchange-sum miss is rounding in the cap: the same program in long double gi
 - *My choices, ruled sound or right:* the measure of the exchange sum; readings 2 to 6 in `page.md` section 4. My reading 1 was ruled wrong and changed.
 
 ## Not checked
-- Another person's repeat; `joined.c` line by line; a blind second code.
+- Another person's repeat; `joined.c` line by line; a blind second code (the second one was typed from the same (7), so it couldn't see the sign).
 - Wider nets than labels 8, more waves than d = 2, ages past 1.5 tau0, other viscosities or starts.
 - The likely route of the rounding (loss of mirror symmetry where n3 = 0) wasn't isolated in the plan's own cells.
 
