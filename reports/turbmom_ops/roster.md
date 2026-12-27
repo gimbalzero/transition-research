@@ -215,7 +215,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
 | **Ghislaine** | judge: memory under shear, measured (called by Clothilde) | neutral | | done |
-| **Wigburg** | judge: the channel simulations A to E, averaging program first | neutral | | at work |
+| **Wigburg** | judge: the channel simulations A to E, averaging program first | neutral | | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
