@@ -1,0 +1,96 @@
+"""Steadily kicked partners between walls, linear answers inside, second order in the partners. Four readings of the same answer.
+Nothing is taken from a rate equation: the answer at fixed places (g2) and the path shifts are integrated, then put together.
+  places  g2
+  paths   g2 + P(S+D+Z)          the judged reading, nudged paths            (check: must repeat steady.log)
+  way 1   g2 + P(S+D+Z-N)        N = eta'_y dV/dy, V = <(eta.grad)u>: the displaced average drift taken off
+  way 2   g2 + P(S+D)            the change of velocity met on the paths as they are WITHOUT the nudge
+Q: the no-slip projection nearest in velocity gradients (Stokes) instead of P (nearest in velocity)."""
+import numpy as np, sys
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm
+Uc=np.array([2.,.3,-2.,-.3]); nu=1/8
+class Sp:
+    def __init__(s,kap,N,G):
+        y,w,D,U,U1,U2=G; a,b=kap; K2=a*a+b*b; M=len(y); s.k=kap; rows=[]
+        for n in range(N):
+            p=Lg.legval(y,np.eye(N)[n]); v=(1-y*y)**2*p; dv=D@v
+            rows.append(np.r_[1j*a*dv/K2,v,1j*b*dv/K2]); z=(1-y*y)*p; rows.append(np.r_[-1j*b*z,0*y,1j*a*z])
+        s.w3=np.tile(w,3); A=np.array(rows).T*np.sqrt(s.w3)[:,None]; A=A/np.linalg.norm(A,axis=0)
+        s.Q=np.linalg.qr(A)[0]/np.sqrt(s.w3)[:,None]; f=s.Q.reshape(3,M,-1); s.M=M
+        lap=np.einsum('ml,cln->cmn',D@D,f)-K2*f; g=-1j*a*U[:,None]*f+nu*lap; g[0]-=U1[:,None]*f[1]
+        s.L=s.Q.conj().T@(s.w3[:,None]*g.reshape(3*M,-1)); K=-s.Q.conj().T@(s.w3[:,None]*lap.reshape(3*M,-1))
+        s.St=-np.linalg.solve(K,(lap.reshape(3*M,-1).conj().T*s.w3))      # Stokes projection of a field that vanishes on the walls
+    def pr(s,g): return (g.reshape(g.shape[:-2]+(-1,))*s.w3)@s.Q.conj()
+    def stokes(s,g): return g.reshape(g.shape[:-2]+(-1,))@s.St.T
+    def f(s,c): return (c@s.Q.T).reshape(c.shape[:-1]+(3,s.M))
+def run(N,M,kv,qs,T,h,every=1.,start=None,pre=16,db=.25):
+    y,w=Lg.leggauss(M); V=Lg.legvander(y,M-1); inv=(V*w[:,None]).T*((2*np.arange(M)+1)/2)[:,None]
+    D=np.array([Lg.legval(y,Lg.legder(np.eye(M)[i])) if i else 0*y for i in range(M)]).T@inv
+    U,U1,U2=[Lg.legval(y,Lg.legder(Uc,m)) if m else Lg.legval(y,Uc) for m in (0,1,2)]; G=(y,w,D,U,U1,U2); kv=np.array(kv)
+    S0=Sp(kv,N,G); rng=np.random.default_rng(4); n0=12
+    def r():
+        z=np.zeros(2*N,complex); z[:n0]=(rng.normal(size=n0)+1j*rng.normal(size=n0))*np.exp(-.25*np.arange(n0)); return z
+    def grad(f,k): return np.stack([1j*k[0]*f,f@D.T,1j*k[1]*f],axis=-3)            # (...,i,c,m)
+    def adv(a,f,k): return np.einsum('...im,...icm->...cm',a,grad(f,k))
+    def br(a,ka,b,kb): return adv(a,b,kb)+adv(b,a,ka)
+    def hess(a,b,f,k):
+        g=grad(f,k); H=np.stack([1j*k[0]*g,g@D.T,1j*k[1]*g],axis=-4); return np.einsum('...im,...jm,...ijcm->...cm',a,b,H)
+    def ex(a): z=np.zeros(a.shape[:-1]+(3,M),complex); z[...,0,:]=a; return z
+    mv=lambda a,k: -1j*k[0]*U*a+ex(U1*a[...,1,:])
+    n=int(round(T/h)); tot={}; f=None
+    for iq,q in enumerate(qs):
+        q=np.array(q); Sq=Sp(q,N,G); SS={1:Sp(kv+q,N,G),-1:Sp(kv-q,N,G)}
+        if iq==0: c=expm(Sq.L*.1)@r(); c=c/np.linalg.norm(c); cf=Sq.f(c)
+        else: c=Sq.pr(cf*np.array([1,1,-1])[:,None])                    # second partner: the first one's mirror image in z
+        if f is None: f=expm(S0.L*.1)@r(); f/=np.linalg.norm(f)
+        tb=[-(j+.5)*db for j in range(pre)]+[(j+.5)*db for j in range(int(T/db))]; B=len(tb)
+        cu=np.array([expm(-Sq.L*t)@c if t<0 else 0*c for t in tb]); born={int(round(t/h)):j for j,t in enumerate(tb) if t>0}
+        g0=f.copy(); v={s:np.zeros((B,2*N),complex) for s in (1,-1)}; g2=np.zeros((B,2*N),complex); z=np.zeros((B,3,M),complex)
+        eta=z; ep=np.zeros((3,M),complex); e1={1:z,-1:z}; d=z
+        E=lambda sp,t:expm(sp.L*t).T; Eh={'q':E(Sq,h/2),'0':E(S0,h/2),1:E(SS[1],h/2),-1:E(SS[-1],h/2)}
+        def lin(st): cu,g0,v,g2,*o=st; return [cu@Eh['q'],g0@Eh['0'],{s:v[s]@Eh[s] for s in v},g2@Eh['0']]+o
+        def rhs(st):
+            cu,g0,v,g2,eta,ep,e1,d=st; u={1:Sq.f(cu)};u[-1]=u[1].conj(); et={1:eta,-1:eta.conj()}; gf=np.broadcast_to(S0.f(g0),u[1].shape); epb=np.broadcast_to(ep,gf.shape)
+            dv={};de={};dd=ex(U1*d[:,1]);G2=0
+            for s in (1,-1):
+                dv[s]=-SS[s].pr(br(u[s],s*q,gf,kv)); vf=SS[s].f(v[s])
+                de[s]=mv(e1[s],kv+s*q)+vf+adv(et[s],gf,kv)+adv(epb,u[s],s*q)+ex(epb[:,1]*et[s][:,1]*U2)
+                dd=dd+adv(et[-s],u[s],s*q)+ex(.5*et[s][:,1]*et[-s][:,1]*U2); G2=G2-S0.pr(br(u[-s],-s*q,vf,kv+s*q))
+            return [0*cu,0*g0,dv,G2,mv(eta,q)+u[1],mv(ep,kv)+S0.f(g0),de,dd]
+        add=lambda a,k,x:[{s:a[i][s]+x*k[i][s] for s in a[i]} if isinstance(a[i],dict) else a[i]+x*k[i] for i in range(8)]
+        def read(st):
+            cu,g0,v,g2,eta,ep,e1,d=st; u={1:Sq.f(cu)};u[-1]=u[1].conj(); et={1:eta,-1:eta.conj()}; gf=np.broadcast_to(S0.f(g0),u[1].shape); epb=np.broadcast_to(ep,gf.shape)
+            S=Z=Vm=0; Dd=adv(d,gf,kv)
+            for s in (1,-1):
+                S=S+adv(et[-s],SS[s].f(v[s]),kv+s*q); Z=Z+adv(e1[s],u[-s],-s*q)+hess(epb,et[s],u[-s],-s*q)
+                Dd=Dd+.5*hess(et[s],et[-s],gf,kv); Vm=Vm+adv(et[-s],u[s],s*q)
+            H=0; cc=d
+            for s in (1,-1):                                           # way 3: exponent of the average map, B+B summed over births
+                b=et[s][:,1,:,None]*D+1j*np.einsum('bm,mn->bmn',et[s][:,0]*kv[0]+et[s][:,2]*kv[1],np.eye(M)); b=b*np.sqrt(w)[:,None]/np.sqrt(w); H=H-db*np.einsum('bmi,bmj->ij',b.conj(),b,optimize=True); cc=cc-.5*adv(et[-s],et[s],s*q)
+            su=lambda a: db*a.sum(0); return dict(H=H,c=su(cc),g2=su(g2),S=su(S),D=su(Dd),Z=su(Z),V=su(Vm),ep=ep,g0=g0,dV=su(Vm)@D.T,Kyy=su(2*np.real(eta[:,1]*u[-1][:,1])))
+        st=[cu,g0,v,g2,eta,ep,e1,d]
+        for i in range(n+1):
+            if i in born: st[0]=st[0].copy(); st[0][born[i]]=c
+            if i%int(round(every/h))==0:
+                o=read(st); t=tot.setdefault(round(i*h,3),{})
+                for a in o: t[a]=o[a] if a in('ep','g0') else t.get(a,0)+o[a]
+            k1=rhs(st); s2=lin(st); k1l=lin(k1); k2=rhs(add(s2,k1l,h/2)); k3=rhs(add(s2,k2,h/2)); k4=rhs(add(lin(s2),lin(k3),h))
+            st=add(lin(add(add(add(s2,k1l,h/6),k2,h/3),k3,h/3)),k4,h/6)
+    return S0,G,tot
+def table(S0,tot):
+    nn=np.linalg.norm; print("  age  linear   places   paths    way 1    way 2  | with Q: paths  way 1   way 2 | sizes S, D, Z, N, Z-N")
+    for t,o in sorted(tot.items()):
+        Nn=o['ep'][1]*o['dV']; X={'p':o['S']+o['D']+o['Z'],'1':o['S']+o['D']+o['Z']-Nn,'2':o['S']+o['D']}
+        P=[nn(o['g2'])]+[nn(o['g2']+S0.pr(X[a])) for a in 'p12']; Q=[nn(o['g2']+S0.stokes(X[a])) for a in 'p12']
+        print(f"  {t:4.1f} {nn(o['g0']):.1e} "+" ".join(f"{a:8.4f}" for a in P)+"  |  "+" ".join(f"{a:8.4f}" for a in Q)+"  | "+" ".join(f"{nn(S0.pr(a)):.3f}" for a in (o['S'],o['D'],o['Z'],Nn,o['Z']-Nn)),flush=True)
+def third(S0,G,tot,e):
+    y,w,*_=G; sw=np.sqrt(w); nn=np.linalg.norm; k=S0.k; print(f"  way 3 at partners' strength eps={e}: age, then size over the linear answer at birth: linear, way 2 at face value, way 3")
+    for t,o in sorted(tot.items()):
+        g=S0.f(o['g0']); ge=S0.f(o['g2']); c=o['c'].real; X=lambda a: S0.pr(a)
+        MM=expm(e*e*(.5*o['H']+np.diag(1j*(c[0]*k[0]+c[2]*k[1])))); m=lambda a:((a*sw)@MM.T)/sw
+        print(f"  {t:4.1f} {nn(o['g0']):.2e} {nn(X(g+e*e*(ge+o['S']+o['D']))):.2e} {nn(X(m(g+e*e*(ge+o['S'])))):.2e}",flush=True)
+if __name__=='__main__':
+    if len(sys.argv)>6: nu=1/float(sys.argv[6])
+    N,M,h,T=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]); qs=[(1.1,-.6)] if sys.argv[5]=='one' else [(1.1,-.6),(1.1,.6)]
+    for kx in (0.,1.):
+        print(f"N={N} M={M} step {h} partners {sys.argv[5]} kx={kx}"); S0,G,tot=run(N,M,(kx,1.5),qs,T,h,every=2. if T>10 else 1.); table(S0,tot); third(S0,G,tot,.2)

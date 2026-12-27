@@ -1,0 +1,27 @@
+"""The rate equations of ways 1 and 2 as printed on the page, against the time derivative (differences) of the readings. The judge's paths.py supplies the state."""
+import numpy as np
+from paths import case
+kv=np.array((1.,.7));qv=np.array((.6,-1.1))
+for N,h in ((10,.005),(10,.0025),(14,.0025)):
+    n=int(round(.6/h)); C=case(N,1/40,[2.5,.6,-2.5,-.6],kv,qv,.6+2*h,5,0,1e-4,n+2,every=1); out=C['page'](); S=C['S'];S0=S[0];Sq=C['Sq'];y,w,inv,D,U,U1,U2=C['G'];M=len(y)
+    grad=lambda f,k:np.array([1j*k[0]*f,f@D.T,1j*k[1]*f]); adv=lambda a,f,k:np.einsum('im,icm->cm',a,grad(f,k)); br=lambda a,ka,b,kb:adv(a,b,kb)+adv(b,a,ka)
+    def hess(a,b,f,k):
+        g=grad(f,k);H=np.array([1j*k[0]*g,np.einsum('icl,ml->icm',g,D),1j*k[1]*g]);return np.einsum('im,jm,ijcm->cm',a,b,H)
+    Lam=lambda sp,c: sp.f(sp.L@c)+1j*sp.kap[0]*U*sp.f(c); ks={1:kv+qv,-1:kv-qv}
+    def bits(o,rate=False):
+        t,st,(Sx,Zx,Dx)=o; cu,g0,v,eta,ep,e1,d,g2=st; u={1:Sq.f(cu)};u[-1]=u[1].conj(); et={1:eta,-1:eta.conj()}; gf=S0.f(g0)
+        V=sum(adv(et[-s],u[s],s*qv) for s in (1,-1)); Nn=ep[1]*(V@D.T); W=g2.sum(0); W1=W-S0.pr(Nn); W2=W-S0.pr(Zx)
+        if not rate: return W1,W2
+        lu={1:Lam(Sq,cu)};lu[-1]=lu[1].conj(); lg=Lam(S0,g0); B=lambda x,xh:S0.pr(xh-1j*kv[0]*U*x)-S0.L@S0.pr(x)
+        Sh=Zh=E=hg=st2=v1u=0; Dh=adv(d,lg,kv)
+        for s in (1,-1):
+            nn_=br(u[s],s*qv,gf,kv); Sh=Sh+adv(et[-s],Lam(S[s],v[s]),ks[s]); Zh=Zh+adv(e1[s],lu[-s],-s*qv)+hess(ep,et[s],lu[-s],-s*qv)
+            Dh=Dh+.5*hess(et[s],et[-s],lg,kv); E=E+adv(et[-s],lu[s],s*qv); hg=hg-S0.pr(adv(et[-s],nn_-S[s].f(S[s].pr(nn_)),ks[s]))
+            st2=st2+S0.pr(adv(et[-s],adv(gf,u[s],s*qv),ks[s])); v1u=v1u+S0.pr(adv(S[s].f(v[s]),u[-s],-s*qv))
+        F=sum(adv(u[-s],u[s],s*qv) for s in (1,-1))
+        r1=S0.L@W1-hg+B(Sx,Sh)+B(Dx,Dh)+B(Zx,Zh)-S0.pr(gf[1]*(V@D.T)+ep[1]*(E@D.T)-1j*kv[0]*U*Nn)+S0.L@S0.pr(Nn)
+        r2=S0.L@W2-hg+B(Sx,Sh)+B(Dx,Dh)-st2-v1u
+        return r1,r2,W1,W2
+    a,b=bits(out[n-2]),bits(out[n]); r1,r2,_,_=bits(out[n-1],True)
+    for nm,x,r in (('way 1',0,r1),('way 2',1,r2)):
+        dd=(b[x]-a[x])/(2*h); print(f"N={N} step {h} {nm}: rate by differences {np.linalg.norm(dd):.5f}, as printed {np.linalg.norm(r):.5f}, miss {np.linalg.norm(dd-r)/np.linalg.norm(dd):.1e}",flush=True)

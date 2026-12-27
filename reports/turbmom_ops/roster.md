@@ -234,7 +234,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Swanhild** | judge: from paths to places, forms A to C | neutral | | done |
 | **Dietlind** | the working candidate written in full for a plane channel | closures between walls | defines every symbol once, counts the cost | done |
 | **Irmtraud** | judge: the candidate's equations between walls | neutral | | done |
-| **Ragnhild** | how to read a swirl's memory between walls | moving frames, averages along paths | asks first what a real particle would do | at work |
+| **Ragnhild** | how to read a swirl's memory between walls | moving frames, averages along paths | asks first what a real particle would do | done |
+| **Adelgund** | judge: four ways to read the memory between walls | neutral | | at work |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |
 | **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | at work |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |

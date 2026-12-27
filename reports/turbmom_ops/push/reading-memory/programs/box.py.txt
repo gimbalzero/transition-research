@@ -1,0 +1,34 @@
+"""No walls, uniform gradient S (U = S y e_x), waves move with it. One linear partner pair +-q, linear answers, second order in the partners.
+Same readings as walls.py. In a box V doesn't vary with height, so way 1 IS the judged reading. Averages over random directions of q and a.
+Column = size of the second-order answer / (|k| |a| t)^2 ; harmless carrying alone gives .5 x <cos^2> at places."""
+import numpy as np, sys
+PR=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+def pair(k0,q0,a,f,S,nu,T,n):
+    A=np.zeros((3,3)); A[0,1]=S; K=lambda t,w:w-t*A.T@w; I=1j
+    def L(w): return -A+2*np.outer(w,w)@A/(w@w)-nu*(w@w)*np.eye(3)
+    def adv(b,kc,c): return I*(b@kc)*c
+    def rhs(t,st):
+        u,g,vp,vm,eta,ep,ep1,em1,d,g2=st; k=K(t,k0);q=K(t,q0); us={1:u,-1:u.conj()}; es={1:eta,-1:eta.conj()}; o=[L(q)@u,L(k)@g]; v={1:vp,-1:vm}; e1={1:ep1,-1:em1}; de=[];dd=A@d;G2=L(k)@g2
+        for s in (1,-1):
+            m=k+s*q; o.append(L(m)@v[s]-PR(m)@(adv(us[s],k,g)+adv(g,s*q,us[s])))
+            de.append(A@e1[s]+v[s]+adv(es[s],k,g)+adv(ep,s*q,us[s]))
+            dd=dd+adv(es[-s],s*q,us[s]); G2=G2-PR(k)@(adv(us[-s],m,v[s])+adv(v[s],-s*q,us[-s]))
+        return o+[A@eta+u,A@ep+g]+de+[dd,G2]
+    z=np.zeros(3,complex); st=[a+0j,f+0j,z,z,z,z,z,z,z,z]; h=T/n; ad=lambda s,k,x:[i+x*j for i,j in zip(s,k)]
+    for i in range(n):
+        t=i*h;k1=rhs(t,st);k2=rhs(t+h/2,ad(st,k1,h/2));k3=rhs(t+h/2,ad(st,k2,h/2));k4=rhs(t+h,ad(st,k3,h)); st=[x+h/6*(p+2*q+2*r+s) for x,p,q,r,s in zip(st,k1,k2,k3,k4)]
+    u,g,vp,vm,eta,ep,ep1,em1,d,g2=st; k=K(T,k0);q=K(T,q0); X=adv(d,k,g); Z=0
+    for s,v,e1 in ((1,vp,ep1),(-1,vm,em1)):
+        us=u if s==1 else u.conj(); es=eta if s==1 else eta.conj(); m=k+s*q
+        X=X+adv(es.conj(),m,v)-.5*(es@k)*(es.conj()@k)*g; Z=Z+adv(e1,-s*q,us.conj())-(ep@q)*(es@q)*us.conj()
+    return g2,g2+PR(k)@(X+Z),g2+PR(k)@X
+rng=np.random.default_rng(1)
+for S,nu in ((0.,0.),(2.,0.)):
+    T=.5; k=np.array([.6,.3,.7]); k/=np.linalg.norm(k); f=PR(k)@np.array([.3,1,-.2]); f/=np.linalg.norm(f)
+    print(f"S={S} age {T}\n   q/k    places    judged = way 1    way 2     way 2 - judged")
+    for r in (.0125,.05,.2,.5,1,2,4,8,16):
+        acc=np.zeros((3,3),complex); nd=200
+        for j in range(nd):
+            q=rng.normal(size=3); q*=r/np.linalg.norm(q); a=PR(q)@rng.normal(size=3); a/=np.linalg.norm(a)
+            acc+=np.array(pair(k,q,a,f,S,nu,T,24))/nd
+        x=np.linalg.norm(np.vstack([acc,acc[2]-acc[1]]),axis=1)/T**2; print(f"  {r:6.4f} "+"  ".join(f"{b:10.2e}" for b in x),flush=True)

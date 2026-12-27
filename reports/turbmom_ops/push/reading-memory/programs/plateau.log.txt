@@ -1,0 +1,9 @@
+late drift gradient: along stream 2.086, wall-normal 0.580, across 9.8e-15
+no wave varies along the stream; drift along the stream only: rms energy rate of one leg 0.00e+00, of the three together 0.0e+00
+no wave varies along the stream; both drifts: rms energy rate of one leg 2.06e-01, of the three together 9.1e-09
+waves vary along the stream; drift along the stream only: rms energy rate of one leg 2.34e+00, of the three together 6.3e-09
+waves vary along the stream; both drifts: rms energy rate of one leg 2.28e+00, of the three together 1.1e-08
+with the mean flow's tilting exp(-i k_x U t), waves varying along the stream, both drifts
+  t=2: one leg 2.73e+00, three together 5.3e-06
+  t=4: one leg 2.80e+00, three together 5.3e-04
+  t=8: one leg 2.07e+00, three together 9.5e-02

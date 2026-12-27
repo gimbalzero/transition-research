@@ -1,0 +1,30 @@
+"""What the never-fading part feeds. Three waves k1+k2+k3=0 between walls, each leg at its late value P(eta'_y dV/dy) for a made-up nudge; V from walls.py (partners and their mirror images).
+Energy handed to leg k per unit time: E_k = -Re int [ (a_p.grad)a_q + (a_q.grad)a_p ].a_k*. """
+import numpy as np
+from walls import run
+S0,G,tot=run(9,84,(0.,1.5),[(1.1,-.6),(1.1,.6)],8.,.025,every=8.); y,w,D,U,U1,U2=G; dV=tot[8.]['dV'].real; M=len(y)
+nm=lambda f:np.sqrt((w*np.abs(f)**2).sum())
+print("late drift gradient: along stream %.3f, wall-normal %.3f, across %.1e"%tuple(nm(dV[i]) for i in range(3)))
+def P(X,k):
+    K2=k@k; E=np.array([(y+1)**0*0+0]) # weak form: X - grad phi over all Legendre phi
+    from numpy.polynomial import legendre as Lg
+    B=Lg.legvander(y,56); Bg=np.stack([1j*k[0]*B,D@B,1j*k[1]*B]); A=np.einsum('m,cmi,cmj->ij',w,Bg.conj(),Bg); b=np.einsum('m,cmi,cm->i',w,Bg.conj(),X); return X-np.einsum('cmi,i->cm',Bg,np.linalg.lstsq(A,b,rcond=None)[0])
+rng=np.random.default_rng(3)
+def one(ks,which,t):
+    a=[]
+    for k in ks:
+        e=(1-y*y)**2*((rng.normal(size=3)+1j*rng.normal(size=3))@np.array([1+0*y,y,y*y])); e/=nm(e); X=np.zeros((3,M),complex)
+        ph=np.exp(-1j*k[0]*U*t)
+        for i in which: X[i]=e*dV[i]*ph
+        a.append(P(X,k))
+    grad=lambda f,k:np.array([1j*k[0]*f,f@D.T,1j*k[1]*f]); adv=lambda b,f,k:np.einsum('im,icm->cm',b,grad(f,k)); E=[]
+    for i in range(3):
+        j,l=(i+1)%3,(i+2)%3; E.append(-np.real((w*(adv(a[j],a[l],ks[l])+adv(a[l],a[j],ks[j]))*a[i]).sum()))
+    return np.array(E)
+for name,ks in (("no wave varies along the stream",[(0,1.5),(0,1.),(0,-2.5)]),("waves vary along the stream",[(1,1.5),(.5,-1.),(-1.5,-.5)])):
+    ks=[np.array(k,float) for k in ks]
+    for lab,which in (("drift along the stream only",(0,)),("both drifts",(0,1))):
+        E=np.array([one(ks,which,0.) for _ in range(200)]); print(f"{name}; {lab}: rms energy rate of one leg {np.sqrt((E**2).mean()):.2e}, of the three together {np.sqrt((E.sum(1)**2).mean()):.1e}")
+print("with the mean flow's tilting exp(-i k_x U t), waves varying along the stream, both drifts")
+for t in (2.,4.,8.):
+    E=np.array([one(ks,(0,1),t) for _ in range(200)]); print(f"  t={t:.0f}: one leg {np.sqrt((E**2).mean()):.2e}, three together {np.sqrt((E.sum(1)**2).mean()):.1e}")

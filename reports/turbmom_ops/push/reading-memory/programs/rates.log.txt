@@ -1,0 +1,6 @@
+N=10 step 0.005 way 1: rate by differences 1.90014, as printed 1.90026, miss 8.9e-05
+N=10 step 0.005 way 2: rate by differences 1.13219, as printed 1.13227, miss 1.0e-04
+N=10 step 0.0025 way 1: rate by differences 1.90023, as printed 1.90026, miss 2.2e-05
+N=10 step 0.0025 way 2: rate by differences 1.13225, as printed 1.13227, miss 2.5e-05
+N=14 step 0.0025 way 1: rate by differences 1.78573, as printed 1.78575, miss 2.0e-05
+N=14 step 0.0025 way 2: rate by differences 1.71820, as printed 1.71822, miss 2.0e-05
