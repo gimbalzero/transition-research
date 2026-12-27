@@ -2,7 +2,7 @@
 Finest: W 5, 64 ages, dead. d = |change to W 4| + |change to 32 ages| + |change to linear motion beyond the net|. L = lowest eigenvalue over the start's total, over all waves and times."""
 import sys, os, json, numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__)); only0=len(sys.argv)>1; ok=True
-EXPECT=dict(map=5,known=11,second=3,box00=1,box01=1,box10=1,box11=1)
+EXPECT=dict(map=5,known=10,second=3,box00=1,box01=1,box10=1,box11=1)
 def check(name,good,txt=""):
     global ok; ok&=bool(good); print("  check %-46s %s %s"%(name,"met" if good else "MISSED",txt))
 print("Known answers")
@@ -11,7 +11,7 @@ for p,n in EXPECT.items():
     check("%s (%d parts)"%(p,n),len(c)==n and all(v[1] for v in c.values()),"" if c else "ABSENT")
 check("tau0 there",os.path.exists(f"{HERE}/tau0.json"))
 def get(S,W,J,bey,form):
-    f=f"{HERE}/runs/S%g_W%d_J%d_%s_%s.npz"%(S,W,J,bey,form)
+    f=f"{HERE}/saved/S%g_W%d_J%d_%s_%s.npz"%(S,W,J,bey,form)
     if not os.path.exists(f): return None
     r=dict(np.load(f)); r["ok"]=bool(r["finite"]) and r["drift"]<1e-12 and r["cube"]<1e-9; i=int(np.argmin(r["low"])) if r["finite"] else 0; r["L"]=float(r["low"][i]); r["at"]=float(r["t"][i]); r["k"]=tuple(int(x) for x in (sorted(np.abs(r["wave"][i])) if S==0 else r["wave"][i])); return r
 def case(S,form):

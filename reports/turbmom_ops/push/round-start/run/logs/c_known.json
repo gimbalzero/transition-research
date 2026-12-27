@@ -3,12 +3,16 @@
   -0.04296862457416368,
   true
  ],
- "  exchange sum": [
-  1.655813290817942e-16,
+ "  exchange sum, trio": [
+  5.857880866068828e-16,
   true
  ],
  "section 1's start (-.0662)": [
   -0.066235758726659,
+  true
+ ],
+ "  exchange sum, section 1's start": [
+  1.655813290817942e-16,
   true
  ],
  "filled 1%, S 1, nu .05 (-.0468)": [

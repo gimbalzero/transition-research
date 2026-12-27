@@ -7,8 +7,8 @@ def say(name,val,ok): out[name]=[float(val),bool(ok)]; print("%-62s %.5g  %s"%(n
 near=lambda x,y,r=.02,a=0: abs(x-y)<=r*abs(y)+a
 def drift(n): w=np.trace(n.X,axis1=2,axis2=3)[1:]; return np.max(np.abs((w*n.mult).sum(1))/np.abs(w*n.mult).sum(1))
 if part=="known":
-    n=Net(trio(1)[0]).run(trio(1)[1],Z,0.,1.2,48,dead=0); x=n.low.min(); say("committed trio (-.0430)",x,near(x,-.0430)); say("  exchange sum",drift(n),drift(n)<1e-12)
-    ws,R0=net(Q3,v); n=Net(ws).run(R0,Z,0.,1.2,48,dead=0); x=n.low.min(); say("section 1's start (-.0662)",x,near(x,-.0662)); say("  exchange sum",drift(n),drift(n)<1e-12)
+    n=Net(trio(1)[0]).run(trio(1)[1],Z,0.,1.2,48,dead=0); x=n.low.min(); say("committed trio (-.0430)",x,near(x,-.0430)); say("  exchange sum, trio",drift(n),drift(n)<1e-12)
+    ws,R0=net(Q3,v); n=Net(ws).run(R0,Z,0.,1.2,48,dead=0); x=n.low.min(); say("section 1's start (-.0662)",x,near(x,-.0662)); say("  exchange sum, section 1's start",drift(n),drift(n)<1e-12)
     A=shear(1.); ws,R0=net(Q3,v,full=.01)
     x=Net(ws).run(R0,A,.05,1.2,48,dead=0).low.min(); say("filled 1%, S 1, nu .05 (-.0468)",x,near(x,-.0468))
     # with the cap; printed values have two digits, so half a last digit is allowed on top of 2%
