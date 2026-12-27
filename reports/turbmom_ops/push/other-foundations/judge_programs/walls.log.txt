@@ -1,0 +1,8 @@
+walls, 3-D waves: n=16 pairs=136 laws left=13; smallest kept/null sv 1.1e-01/2.3e-15; energy -9.3e-15; max|div B| 3.4e-16
+walls, 3-D waves: n=32 pairs=528 laws left=1; smallest kept/null sv 1.4e-01/9.0e-16; energy 5.7e-14; max|div B| 8.9e-15
+walls, 3-D waves + fluctuating plane mean: n=18 pairs=171 laws left=7; smallest kept/null sv 9.0e-02/1.3e-15; energy 5.2e-15; max|div B| 9.9e-16
+walls, streamwise-constant kx=0: n=16 pairs=136 laws left=2; smallest kept/null sv 6.8e-02/5.4e-16; energy -1.3e-14; max|div B| 3.6e-16
+walls, spanwise-constant kz=0, no w: n=12 pairs=78 laws left=1; smallest kept/null sv 8.1e-03/1.7e-15; energy 3.6e-14; max|div B| 3.1e-15
+helicity, no-slip net ny=1: cut rate -4.706e-01, size 5.14e+01; uncut (om.(u x om)) -1.1e-17
+helicity, no-slip net ny=2: cut rate -6.081e-01, size 5.73e+02; uncut (om.(u x om)) -2.2e-17
+helicity, no-slip net ny=3: cut rate 9.930e+00, size 2.22e+03; uncut (om.(u x om)) 2.8e-15

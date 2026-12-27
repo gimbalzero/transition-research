@@ -1,0 +1,65 @@
+# exchange range on wall nets: null space {Q sym : x.Q B(x) == 0}, and div B
+import numpy as np, itertools, sys
+from numpy.polynomial import legendre as Lg, polynomial as Po
+def build(waves,ny,kinds=("P","T"),means=False):
+    # real div-free no-slip fields on y in[-1,1], x,z in [0,2pi); return values and gradients on a quadrature grid
+    nx=nz=8; yq,wy=Lg.leggauss(4*ny+14)
+    X=np.arange(nx)*2*np.pi/nx; Z=np.arange(nz)*2*np.pi/nz
+    x,y,z=np.meshgrid(X,yq,Z,indexing='ij'); W=np.broadcast_to(wy[None,:,None],x.shape).ravel()/(nx*nz)
+    F=[];lab=[]
+    def ev(p,d): return Po.polyval(yq,Po.polyder(p,d) if d else p)[None,:,None]
+    for (a,c) in waves:
+        th=a*x+c*z; k2=a*a+c*c
+        for ph in (0,1):
+            C0=np.cos(th) if ph==0 else np.sin(th); S0=-np.sin(th) if ph==0 else np.cos(th)  # S0=dC0/dth
+            for m in range(ny):
+                base=np.zeros(m+1); base[m]=1
+                if "P" in kinds:   # v=f C, u=(a/k2) f' S0, w=(c/k2) f' S0 ; (d/dth S0=-C0)
+                    f=Po.polymul(Po.polypow([1,0,-1],2),base)
+                    f0,f1,f2=ev(f,0),ev(f,1),ev(f,2)
+                    u=np.array([a/k2*f1*S0,f0*C0,c/k2*f1*S0])
+                    g=np.array([[a/k2*f1*(-C0)*a,a/k2*f2*S0,a/k2*f1*(-C0)*c],
+                                [f0*S0*a,f1*C0,f0*S0*c],
+                                [c/k2*f1*(-C0)*a,c/k2*f2*S0,c/k2*f1*(-C0)*c]]); F.append((u,g)); lab.append(("P",a,c,m))
+                if "T" in kinds:   # u=c h C, w=-a h C
+                    h=Po.polymul([1,0,-1],base); h0,h1=ev(h,0),ev(h,1)
+                    o=0*x
+                    u=np.array([c*h0*C0,o,-a*h0*C0])
+                    g=np.array([[c*h0*S0*a,c*h1*C0,c*h0*S0*c],[o,o,o],[-a*h0*S0*a,-a*h1*C0,-a*h0*S0*c]]); F.append((u,g)); lab.append(("T",a,c,m))
+    if means:
+        for comp in (0,2):
+            for m in range(ny):
+                base=np.zeros(m+1); base[m]=1; h=Po.polymul([1,0,-1],base); u=np.zeros((3,)+x.shape); g=np.zeros((3,3)+x.shape)
+                u[comp]=ev(h,0); g[comp,1]=ev(h,1); F.append((u,g)); lab.append(("M%d"%comp,0,0,m))
+    U=np.array([f[0].reshape(3,-1) for f in F]); G=np.array([f[1].reshape(3,3,-1) for f in F])
+    assert abs(np.einsum('naap->np',G)).max()<1e-10
+    Gm=np.einsum('iap,jap,p->ij',U,U,W); w,V=np.linalg.eigh(Gm); assert w.min()>1e-9*w.max(),w
+    T=(V/np.sqrt(w)).T; U=np.einsum('ij,jap->iap',T,U); G=np.einsum('ij,jabp->iabp',T,G)
+    n=len(U); B=np.zeros((n,n,n))
+    for j in range(n):
+        adv=np.einsum('bp,kabp->kap',U[j],G)   # (u_j.grad)u_k
+        B[:,j]=-np.einsum('iap,kap,p->ik',U,adv,W)
+    B=(B+B.transpose(0,2,1))/2
+    om=np.array([G[:,2,1]-G[:,1,2],G[:,0,2]-G[:,2,0],G[:,1,0]-G[:,0,1]]).transpose(1,0,2)
+    H=np.einsum('iap,jap,p->ij',U,om,W)
+    return B,H,U,G,W,lab,T
+def null(B):
+    n=len(B); prs=list(itertools.combinations_with_replacement(range(n),2))
+    def cub(Q):
+        C=np.einsum('ai,ijk->ajk',Q,B); return (C+C.transpose(1,0,2)+C.transpose(2,1,0))/3
+    # normal matrix, using random rotation-free sampling of cubic: evaluate on random x
+    rng=np.random.default_rng(0); m=3*len(prs); X=rng.normal(size=(n,m)); X/=np.linalg.norm(X,axis=0); f=np.einsum('ijk,jm,km->im',B,X,X)
+    M=np.array([X[i]*f[j]+X[j]*f[i] if i!=j else X[i]*f[i] for i,j in prs]).T
+    s=np.linalg.svd(M,compute_uv=False); return len(prs),s
+if __name__=="__main__":
+    full=[(1,0),(0,1),(1,1),(1,-1)]
+    for name,wv,ny,ki,me in [("walls, 3-D waves",full,1,("P","T"),0),("walls, 3-D waves",full,2,("P","T"),0),("walls, 3-D waves + fluctuating plane mean",full,1,("P","T"),1),
+        ("walls, streamwise-constant kx=0",[(0,1),(0,2)],2,("P","T"),0),("walls, spanwise-constant kz=0, no w",[(1,0),(2,0)],3,("P",),0)]:
+        B,H,*_=build(wv,ny,ki,bool(me)); n=len(B); N,s=null(B); k=(s>1e-9*s[0]).sum()
+        x=np.random.default_rng(3).normal(size=n); e=x@np.einsum('ijk,j,k',B,x,x)
+        print(f"{name}: n={n} pairs={N} laws left={N-k}; smallest kept/null sv {s[k-1]/s[0]:.1e}/{(s[k]/s[0] if k<N else 0):.1e}; energy {e:.1e}; max|div B| {abs(2*np.einsum('iik->k',B)).max():.1e}")
+    # helicity rate with no-slip walls: full equation (no cut) against the net's cut
+    for ny in (1,2,3):
+        B,H,U,G,W,lab,T=build(full,ny); x=np.random.default_rng(1).normal(size=len(B)); u=np.einsum('i,iap->ap',x,U); g=np.einsum('i,iabp->abp',x,G)
+        om=np.array([g[2,1]-g[1,2],g[0,2]-g[2,0],g[1,0]-g[0,1]]); cr=np.cross(u.T,om.T).T
+        print("helicity, no-slip net ny=%d: cut rate %.3e, size %.2e; uncut (om.(u x om)) %.1e"%(ny,2*x@H@np.einsum('ijk,j,k',B,x,x),np.sqrt((om**2).sum(0)@W*((cr**2).sum(0)@W)),(om*cr).sum(0)@W))

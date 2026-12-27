@@ -1460,3 +1460,35 @@ Two bounded rates, equal at second order: (1) M = exp{(1/2)<X²>+c.grad} on S, Z
 
 So there is nothing small near a wall, with any label or blur. In a round box k v T is about 1 too, and there the same kind of theory does well; so this is no refutation. It says that second order is a closure, which only a test against exact averages can support.
 **Decision (Ada).** No more work on labels and blurs between walls until the box form, with its cap, has been held against exact averages in shear at N of order one. If it isn't better there than the older form or than leaving the partners out, the reading on paths is the wrong foundation, and a wall solve would be wasted.
+
+## 12-27, if second order in the partners fails, on what does one stand? (Notburga, outside reader)
+**Question.** Near a wall nothing is small behind second order in the partners. What else can control a derivation with no number: something small, exact or extremal? And what do the exact laws alone allow?
+
+**Reasoning.** *Pairs.* Steady laws: L R + R L^H + N = 0 and nu U' - <uv> = tau. N is linear in trio averages T. Rare strong events (chance a^-3, size a) give any T while R > 0 stays the same to any accuracy. So N can be anything that spends no quadratic invariant, and only one number is demanded beside the mean balance:
+
+    - int <uv> U' = nu <|grad u|²>
+
+*No slope from pairs.* This law holds no c (the strength of swirl on swirl), while the true constant goes as kappa/c. So an optimum over it gives 0, infinity or no log law. Coriolis does no work, so it can't see rotation either.
+*Example.* Largest disorder under it: tr(R_k A_k) shared equally by all modes, A = nu² k² + sym(tau + 2<uv>). With many modes the small ones take all the energy, tau + 2<uv> -> 0, hence U' = tau/(2 nu).
+*Next rung.* Swirl on swirl keeps the volume on energy spheres, so (N.grad V) at top degree averages to zero there. V must be E² + cubic + quadratic before anything new is learned.
+
+**Outcome.** `HINT`, one hand, unjudged. Algebra checked on nets of 6 to 10 swirls (one law left; two with a second invariant) and on waves without walls (-<uv>/tau = 0.410, 0.490, 0.499 at nu/(u_tau box) = 0.3, 0.1, 0.03). Five foundations written, none tested: bracket from the laws; least committed state under trio laws; the whole series, sampled; following only swirls that others don't dictate; the state that takes the ground.
+**Broke on.** The least committed state with pair laws only: small swirls flood it. The form is dead by hand, the claim isn't: trio laws weren't in it.
+**Taught.**
+- Ask of any principle whether c is in it. If not, it can't give a slope.
+- At a wall control can only come from the steps of a series, or from following what is free. Neither is cheap.
+- A failed first rung says little unless one knows whether the second is a smaller step.
+
+**Unsure.** Whether the rare-event argument survives infinitely many waves. Whether the series settles, and on the right answer. Whether anything here costs under 30 core hours. With another day: rungs 1 to 4 on the 40 six-swirl nets.
+**Files.** `page.md`, `laws.py`, `laws.log`.
+
+**Ruling (Ludmilla, entered by Ada).** `JUDGED`, by hand and on small nets: the pair-law count holds and is stronger than written; two consequences drawn from it above don't.
+
+    events of chance a^-4 and size a: averages of three and four are supplied at will, R changes by about a^-2 -> 0
+
+- So on a finite net, up to averages of three, the exact one-time laws limit R by the mean balance and the balance of each quadratic invariant only. Needs kept volume on energy spheres and no cubic invariant. For infinitely many waves only "production >= loss" is sure.
+- *"No principle on pairs can give a slope" is false.* Counterexample, contrived: least ∫(y U'² - 2 u_tau U')dy gives U' = u_tau/y. What is true: a principle without c gives one answer for every c, so it is right for at most one.
+- *The half laminar slope* belongs to plain disorder at fixed uniform stress without walls, and comes from speed, not from many small swirls. With thermal rest as reference, as written, the formula gives laminar flow. Trio laws change neither.
+- Helicity is kept by swirl on swirl with no-slip walls too; its law is empty for mirror-symmetric averages.
+
+**Closed:** bounds and least-commitment principles that use one-time laws up to degree three only, on finite nets. **Open:** closures with the exchange written out, laws of degree four with the mean flow in the state, two-time laws, and the series (being tested). Prior art not searched; the judge expects much of this to be known.

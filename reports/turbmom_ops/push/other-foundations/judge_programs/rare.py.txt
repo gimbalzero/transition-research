@@ -1,0 +1,48 @@
+# all laws <L phi>=0 for phi of degree 1,2,3: Gaussian obeying ONLY the energy law + rare strong events. Net n=6, div B=0, only energy conserved.
+import numpy as np, itertools
+from scipy.optimize import nnls
+rng=np.random.default_rng(5); n=6
+B=np.zeros((n,n,n))
+for t in itertools.combinations(range(n),3):
+    a=rng.normal(size=3); a-=a.mean()
+    for q in range(3):
+        i,j,k=t[q],t[(q+1)%3],t[(q+2)%3]; B[i,j,k]+=a[q]/2; B[i,k,j]+=a[q]/2
+A=rng.normal(size=(n,n)); A=(A-A.T)/2
+g=np.array([.7,.4,-.3,-.6,-.9,-1.2]); L=np.diag(g)+A; R=np.diag([1.,1,1,1,1,1]); R[0,0]=-(g[1:].sum())/g[0]
+print("energy rates",g,"R diag",np.diag(R).round(2),"energy law",(g*np.diag(R)).sum().round(12),"first-moment law",abs(np.einsum('ijk,jk->i',B,R)).max())
+mons=[m for d in (1,2,3) for m in itertools.combinations_with_replacement(range(n),d)]
+def rates(X):     # L phi at points X (n,m)
+    f=L@X+np.einsum('ijk,jm,km->im',B,X,X); out=[]
+    for m in mons:
+        g=0
+        for q in range(len(m)):
+            p=f[m[q]].copy()
+            for r_ in range(len(m)):
+                if r_!=q: p*=X[m[r_]]
+            g=g+p
+        out.append(g)
+    return np.array(out)
+def G4(R):       # exact Gaussian averages of L phi
+    b=[]
+    E=lambda *i: 0 if len(i)%2 else (R[i[0],i[1]] if len(i)==2 else R[i[0],i[1]]*R[i[2],i[3]]+R[i[0],i[2]]*R[i[1],i[3]]+R[i[0],i[3]]*R[i[1],i[2]])
+    for m in mons:
+        s=0
+        for q in range(len(m)):
+            o=[m[r_] for r_ in range(len(m)) if r_!=q]
+            for j in range(n):
+                s+=L[m[q],j]*E(j,*o) if (1+len(o))%2==0 else 0
+                if (2+len(o))%2==0:
+                    for k in range(n):
+                        if B[m[q],j,k]!=0: s+=B[m[q],j,k]*E(j,k,*o)
+        b.append(s)
+    return np.array(b,float)
+b=G4(R); print("laws:",len(mons)," Gaussian alone misses them by (norm)",np.linalg.norm(b).round(3))
+v=rng.normal(size=(n,1500)); v/=np.linalg.norm(v,axis=0)
+for a in (10,30,100,300,1000,3000):
+    # two families: size a (chance ~a^-3) for pairs, size a^1.25 for trios
+    X=np.hstack([a*v,a**1.25*v]); K=rates(X); K=K-b[:,None]     # mixture (1-sum w) base + events
+    row=np.array([np.abs(b).max()]*len(b)); col=np.linalg.norm(K/row[:,None],axis=0)
+    wt,res=nnls(K/row[:,None]/col,-b/row,maxiter=20000); wt/=col
+    s=np.linalg.norm(X,axis=0); left=np.abs(K@wt+b).max()
+    dR=(X*wt)@X.T
+    print(f"  a={a:5d}: worst law left {left:.1e}  chance {wt.sum():.1e}  added energy tr dR {np.trace(dR):.2e}  relative-entropy cost <= {(wt*(s**2/2/np.linalg.eigvalsh(R)[0]+np.abs(np.log(np.maximum(wt,1e-300))))).sum():.2e}  added <|x|^4> {(wt*s**4).sum():.1e}")

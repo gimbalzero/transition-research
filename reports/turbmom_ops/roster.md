@@ -241,7 +241,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ortrud** | plans the test of the candidate against exact averages in shear | tests that separate rivals | writes the line before the number | done |
 | **Gundula** | judge: may the averages of the exact flow in shear be run | neutral | | at work |
 | **Notburga** | a look from outside: which foundation next | mathematical physics of many interacting parts | asks what would make the problem small | done |
-| **Ludmilla** | judge: what the exact laws demand of pair averages (A to C) | neutral | | at work |
+| **Ludmilla** | judge: what the exact laws demand of pair averages (A to C) | neutral | | done |
 | **Edeltraud** | examiner: does the whole series close in, on six-swirl nets | neutral | | at work |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |

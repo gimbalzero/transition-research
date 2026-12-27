@@ -1,0 +1,35 @@
+# F2, box: exact bracket (1-sig*)/2 < u < 1/2, sig*=2 nu^2 (k_min=1) ; and the effect of the thermal reference p_th
+import numpy as np, itertools
+from scipy.optimize import brentq, minimize
+def setup(K):
+    k=np.array([v for v in itertools.product(range(-K,K+1),repeat=3) if 0<sum(c*c for c in v)<=K*K],float); k2=(k**2).sum(1)
+    H=np.zeros((3,3)); H[0,1]=H[1,0]=.5
+    P=np.eye(3)-k[:,:,None]*k[:,None,:]/k2[:,None,None]; S=P@H@P; w=np.linalg.eigvalsh(S)
+    # eigenvalues in the plane normal to k: drop the one belonging to k (zero)
+    ev=np.array([np.delete(x,np.argmin(abs(x))) for x in w]); return k2,ev
+k2,ev=setup(4)
+print("largest sig allowed / nu^2 =",(k2/abs(ev).max(1)).min())
+for nu in (.3,.1,.03):
+    # reference exp(-E/theta): R^-1 = 1/theta + 2 lam (nu^2 k2 + sig ev); u=(1-sig)/2=-tr(S R), energy law u(1-u)=nu^2 sum k2 R
+    for th in (np.inf,1e2,1,1e-2,1e-4):
+        nc=1.0
+        def R(lam,sig): return nc/((0 if np.isinf(th) else 1/th)+2*lam*(nu**2*k2[:,None]+sig*ev))
+        smax=(nu**2*k2/abs(ev).max(1)).min()
+        # for free u: stationarity of KL w.r.t. R with g(R)=u(1-u)-nu^2 sum k2 R = 0 (no agitation) gives sig=1-2u
+        def G(lam):      # solve sig for given lam
+            top=smax+(0 if np.isinf(th) else 1/th/(2*lam))/abs(ev).max()*0
+            smx=np.min(((0 if np.isinf(th) else 1/(2*lam*th))+nu**2*k2)/abs(ev).max(1))
+            f=lambda s:(-(ev*R(lam,s)).sum())-(1-s)/2
+            hi=min(smx*(1-1e-13),1.0)
+            if f(1e-14)>0 or f(hi)<0: return None
+            return brentq(f,1e-14,hi,xtol=1e-16)
+        best=[]; ls=np.logspace(-3,8,600); pv=None
+        for l in ls:
+            s=G(l)
+            if s is None: pv=None; continue
+            u=(1-s)/2; h=u*(1-u)-nu**2*(k2[:,None]*R(l,s)).sum()
+            if pv is not None and pv[1]*h<0:
+                r=R(l,s); kl=(-np.log(r/th)/2+r/th/2-.5).sum() if not np.isinf(th) else np.nan
+                best.append((round(u,4),float(kl)))
+            pv=(l,h)
+        print(f"nu={nu} theta={th}: stationary -uv/tau, distance from rest (relative entropy per half-modes): {best}")

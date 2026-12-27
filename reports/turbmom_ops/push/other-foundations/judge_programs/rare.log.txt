@@ -1,0 +1,8 @@
+energy rates [ 0.7  0.4 -0.3 -0.6 -0.9 -1.2] R diag [3.71 1.   1.   1.   1.   1.  ] energy law -0.0 first-moment law 0.0
+laws: 83  Gaussian alone misses them by (norm) 9.549
+  a=   10: worst law left 2.5e-14  chance 1.0e-01  added energy tr dR 1.05e+01  relative-entropy cost <= 5.89e+00  added <|x|^4> 1.2e+03
+  a=   30: worst law left 5.8e-14  chance 2.9e-03  added energy tr dR 2.67e+00  relative-entropy cost <= 1.36e+00  added <|x|^4> 2.8e+03
+  a=  100: worst law left 2.2e-13  chance 8.2e-05  added energy tr dR 8.37e-01  relative-entropy cost <= 4.20e-01  added <|x|^4> 1.0e+04
+  a=  300: worst law left 6.0e-13  chance 3.4e-06  added energy tr dR 3.09e-01  relative-entropy cost <= 1.54e-01  added <|x|^4> 3.2e+04
+  a= 1000: worst law left 1.8e-12  chance 6.7e-08  added energy tr dR 6.74e-02  relative-entropy cost <= 3.37e-02  added <|x|^4> 9.1e+04
+  a= 3000: worst law left 4.5e-12  chance 2.8e-09  added energy tr dR 2.52e-02  relative-entropy cost <= 1.26e-02  added <|x|^4> 2.8e+05

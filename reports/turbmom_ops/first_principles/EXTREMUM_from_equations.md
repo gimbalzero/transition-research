@@ -69,6 +69,8 @@ number, but its ingredients (entropy rate, Lyapunov spectrum of the full flow) a
 solution itself. It is the honest form of "the fourth principle": typicality, not optimality.
 
 ## 5. What this means for the project
+
+*Correction (27 December 2026, `reports/turbmom_ops/judge/push_exact_laws_pairs_derivation.md`): adding component budgets doesn't tighten the bound; their trio terms are free.*
 - An extremum principle cannot be derived as the missing closure. Any use of one (maximum growth in LOOP2 to
   LOOP12 included) is a hypothesis and must be labelled so.
 - What can be derived are **inequalities with more of the equations kept**: each exact constraint added to step 5

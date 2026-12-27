@@ -1,4 +1,13 @@
 # If second order fails, what next? (Notburga, 27 December 2026)
+**JUDGED (Ludmilla, `judge/push_exact_laws_pairs_derivation.md`, 27 December 2026): UNSOUND as a set. A and C sound with limits; B and the pair-law result of F2 must be read as rewritten here. The planned test of F2 with trio laws would test nothing new.** These words replace the text below:
+- **A.** "On a finite net, any R > 0 that obeys the mean balance and the balance of each quadratic invariant of that net (usually energy alone) meets all steady one-time pair laws with some trio averages; rare strong events supply them. If volume is kept and there is no cubic invariant, the trio laws can be met too, with R changed as little as we like. Such states aren't stationary. For infinitely many waves this isn't shown."
+- **B.** "A principle over pair averages in which c doesn't appear gives one answer for every c, so it can be right for at most one, and can't say why. If its ranking also stays the same under u' -> s u' at fixed U, it has no finite log slope, provided slope and viscous and outer layers are independent."
+- **C.** "Where swirl on swirl keeps energy and volume on a finite net, a polynomial V can bound a quantity of degree two only if its top part is an invariant. Without a cubic invariant degree three adds nothing. With the mean flow in the state, E² + cubic + quadratic is the lowest polynomial that can."
+- **F2.** "Greatest plain disorder (no thermal reference) at fixed uniform stress in a box without walls, under the energy and mean balances, gives (tau - sigma*)/2 < -<uv> < tau/2, so U' -> tau/(2 nu) at high speed. With thermal rest as reference it gives laminar flow. Trio laws change neither."
+- Strike "*Without walls also helicity*"; write "also helicity in the full equations, walls or not; empty for mirror-symmetric averages".
+
+**May not be said:** "no optimum over pairs can have a log slope"; "pair averages can't work"; "exact laws leave everything free"; "F2 waits for its trio laws"; that this explains the published bounds.
+
 **HINT: one hand, unjudged; paper and small algebra (`laws.py`, `laws.log`, 3 s). No flow solved, no foundation tested.** Read at db288363.
 
 1. No small number is known at a wall. Exact laws exist but choose nothing. An optimum can choose, but only if its laws contain the strength of swirl on swirl.
@@ -101,4 +110,4 @@ A short equation right to a few per cent on every flow: well under 1 in 100. Tha
 
 **Not checked:** A to C by a second hand; A with infinitely many waves; F2's half slope between walls; every cost guess; the papers (search summaries only). *Archive searched for:* bounds, sum of squares, maximum entropy, Malkus, periodic orbits, slaved, synchronisation, nudging, resummation, Edwards, thermal noise, instanton, front, Maxwell.
 
-**Status (coordinator, 27 December 2026):** hints, stored word for word. A to C go to a judge (Ludmilla) before they are used; no foundation is chosen.
+**Status (coordinator, 27 December 2026):** hints, stored word for word. A to C and F2 judged (top); F1, F3 to F5 unjudged; no foundation is chosen.
