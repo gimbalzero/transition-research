@@ -1,0 +1,1 @@
+for p in -4. -10/3.; do $PY prod.py s0${p//\//_} 0 1 40 3e5 $p 1; $PY prod.py s1${p//\//_} 1 1 40 3e5 $p 1; done

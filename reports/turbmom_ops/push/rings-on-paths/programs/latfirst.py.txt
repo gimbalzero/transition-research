@@ -1,0 +1,13 @@
+"""first-order sums on the box's own waves with the run's energies; usage: file nu tmax J samples"""
+import os,sys; os.environ['KERN']='kern2.so'; from clos import *; import k as K
+f,nu,tm,J,ns=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]),int(float(sys.argv[5]));cuts=(1.5,2,3,4);kw,E,T=load(f);b=Box(kw);Eo=b.mean(E.mean(0));To=b.mean(T.mean(0));n=nu*b.k2;Hr=np.array([(To*b.mult*2)[np.sqrt(b.k2)>c].sum() for c in cuts])
+b.prepM(1);G,C,_,_=b.M(Eo,n,tm,J);_,HM,_=b.transfer(G,C,tm/(J-1),cuts);am=1/((G.sum(1)-.5)*tm/(J-1)); GP,CP,_,_=b.P(Eo,n,tm,J);_,HP,_=b.transfer(GP,CP,tm/(J-1),cuts);ap=1/((GP.sum(1)-.5)*tm/(J-1))
+nq=int(b.k2.max())+2; av=lambda x:np.bincount(b.k2.astype(int),x*b.mult,minlength=nq)/np.maximum(1,np.bincount(b.k2.astype(int),b.mult,minlength=nq))
+# pair closure with exponentials, for the pair term
+v=np.ascontiguousarray(b.full); NB=20
+for nm,rt,HH in (('rates of M',am,HM),('rates of P',ap,HP)):
+    tE=av(Eo);tm_=av(rt); K.lib.settab(nq,K.pp(tE),K.pp(tm_)); print(f,nm,'closure H',HH.round(4),'run',Hr.round(4))
+    for ic,c in enumerate(cuts):
+        K.setmem([1.],[1.],-11/3.,kc=c); K.seed(5+ic); o=[]
+        for i in range(NB): r=np.zeros(4);K.lib.lat(K.ct.c_long(ns//NB),len(v),K.pp(v),K.pp(r));o.append(r)
+        o=np.array(o);m=o.mean(0);e=o.std(0,ddof=1)/NB**.5; d=o[:,1]+o[:,2]-o[:,3]; m[0]*=1;print('  cut %.1f pair term (|a|^2 units) %.4f+-%.4f ring/pair %.3f+-%.3f place %.3f path %.3f  (exact-M)/pair %.3f+-%.3f'%(c,m[0],e[0],m[1]/m[0],e[1]/m[0],m[2]/m[0],m[3]/m[0],d.mean()/m[0],d.std(ddof=1)/NB**.5/m[0]),' closure/pair %.3f  first order ln(1+(exact-M)/closure) %.3f  ln(run/closure) %.3f'%(HH[ic]/m[0],np.log(max(1e-3,1+d.mean()/HH[ic])),np.log(Hr[ic]/HH[ic])),flush=True)

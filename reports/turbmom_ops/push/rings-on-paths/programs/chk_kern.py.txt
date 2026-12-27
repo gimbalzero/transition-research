@@ -1,0 +1,28 @@
+import numpy as np, sys, subprocess, time; from k import *; import ref
+r=np.random.default_rng(5); P=-11/3.
+setmem([1.],[1.3],P); w=lambda k:np.log(k)
+for i in range(4):
+    a,b,z=r.normal(size=(3,3)); K=ref.waves(a,b,z); k={i:np.linalg.norm(v) for i,v in K.items()}; E={i:k[i]**P for i in k}; m={i:1.3*k[i]**(2/3.) for i in k}
+    g=ref.allgraphs(K,E,m); W=np.array([w(k[i]) for i in 'abc']); print('kernel/reference -1:',one(a,b,z)/np.array([x@W for x in g])-1)
+# several exponentials: splitting one exponential in three equal ones changes nothing
+a,b,z=r.normal(size=(3,3)); o1=one(a,b,z); setmem([.2,.5,.3],[1.3]*3,P); print('split',(one(a,b,z)/o1-1)[:3])
+# real mixture against direct sum over exponential nets is only linear for the ring; legs: numerical double time integral
+c=np.array([1.7,-.7]);l=np.array([1.,2.2]); setmem(c,l,P); o=one(a,b,z)
+import itertools
+tot=np.zeros(2)
+K=ref.waves(a,b,z);k={i:np.linalg.norm(v) for i,v in K.items()};E={i:k[i]**P for i in k};mm={i:k[i]**(2/3.) for i in k};W=np.array([w(k[i]) for i in 'abc'])
+C3=[ref.coup(K[p],K[q],K[s]) for p,q,s in (('a','b','c'),('a','x','y'),('b','z','x'),('c','z','y'))]
+for cmb in itertools.product((0,1),repeat=6):
+    m={i:mm[i]*l[j] for i,j in zip('abcxyz',cmb)}; T=ref.ring(*C3,E,m); tot[0]+=np.prod(c[list(cmb)])*sum(W[j]*(C3[0][j]*T).sum() for j in range(3))
+# legs by brute time integration: C change = int int over all times
+G=lambda t,k:sum(ci*np.exp(-li*k*np.maximum(t,0)) for ci,li in zip(c,l))*(t>=0); Cf=lambda t,k:sum(ci*np.exp(-li*k*abs(t)) for ci,li in zip(c,l))
+def leg(j,A,u,v,n=700,T=14.):
+    h=T/n; tt=(np.arange(-3*n//2,n)+.5)*h; m=mm['abc'[j]]; S,N=ref.SN(A,E[u],E[v]); Sg=lambda t:G(t,mm[u])*G(t,mm[v]); Ng=lambda t:Cf(t,mm[u])*Cf(t,mm[v])
+    d=tt[:,None]-tt[None]; SG=Sg(d); np.fill_diagonal(SG,.5); NG=Ng(d); t=np.arange(0,n)*h; gt=G(t[:,None]-tt[None],m); ct_=Cf(t[:,None]-tt[None],m); g0=G(-tt,m); c0=Cf(tt,m)
+    dG=(gt@SG@(G(tt,m)))*h*h; a1=(gt@SG@c0)*h*h; a2=(ct_@SG.T@g0)*h*h; a3=(gt@NG@g0)*h*h; o_=[i for i in range(3) if i!=j]; ab=['abc'[i] for i in o_]; oth=G(t,mm[ab[0]])*G(t,mm[ab[1]]); 
+    Ej=E['abc'[j]]; sub=lambda f:f-f[0]*Cf(t,m); w_=np.full(n,h);w_[0]/=2; I=lambda f:(f*oth*w_).sum()
+    A0=C3[0]; V=A0[j]*E[ab[0]]*E[ab[1]]; Q=A0[o_[0]]*E[ab[1]]+A0[o_[1]]*E[ab[0]]; s=['lk,kbc->lbc','lk,akc->alc','lk,abk->abl'][j]
+    T=np.einsum(s,S,V)*I(dG)+np.einsum(s,S*Ej*(1.)*1,Q)*I(sub(a1+a2))+np.einsum(s,N,Q)*I(sub(a3)); return .5*sum(W[i]*(A0[i]*T).sum() for i in range(3))
+for n in (400,800): print('n',n,'ring mix %.9g kernel %.9g ; legs by brute time sums %.7g kernel %.9g'%(tot[0],o[1],sum(leg(j,A,u,v,n) for j,(A,u,v) in enumerate(((C3[1],'x','y'),(C3[2],'z','x'),(C3[3],'z','y')))),o[2]))
+t=time.time();seed(1);setmem([1.],[1.],P);run(0,20000);print('us per group of 6: one exp',(time.time()-t)/.02)
+setmem([.4,.3,.3],[1.,1.+.5j,1.-.5j],P);t=time.time();run(0,20000);print('three',(time.time()-t)/.02)

@@ -1,0 +1,41 @@
+"""Hiltrud. Reference (slow, numpy) version of every graph for one ring shape, tensors in the two flow directions.
+trio (1,2,3): k3=k1+k2. outer (a,b,c); inner (a,x,y),(b,z,x),(c,z,y). Memories exp(-m t), energies E given as the exact ones."""
+import numpy as np
+def basis(k):
+    h=k/np.linalg.norm(k); t=np.array([0,0,1.]) if abs(h[2])<.7 else np.array([1.,0,0]); e=np.cross(h,t); e/=np.linalg.norm(e); return np.array([e,np.cross(h,e)])
+def coup(k1,k2,k3):
+    e1,e2,e3=map(basis,(k1,k2,k3)); d=lambda p,q:p@q.T
+    A1=-(np.einsum('m,ln->lmn',e2@k1,d(e1,e3))+np.einsum('n,lm->lmn',e3@k1,d(e1,e2)))
+    A2=-(np.einsum('l,mn->lmn',e1@k2,d(e2,e3))+np.einsum('n,lm->lmn',e3@k2,d(e1,e2)))
+    A3=np.einsum('l,mn->lmn',e1@k3,d(e2,e3))+np.einsum('m,ln->lmn',e2@k3,d(e1,e3)); return A1,A2,A3
+def D(A,E,m): return (A[0]*E[1]*E[2]+A[1]*E[0]*E[2]+A[2]*E[0]*E[1])/sum(m)
+def ring(A0,Aa,Ab,Ac,E,m):
+    g=lambda s:sum(m[i] for i in s); e=np.einsum
+    dA=D(Aa,[E[i] for i in 'axy'],[m[i] for i in 'axy']); dB=D(Ab,[E[i] for i in 'bzx'],[m[i] for i in 'bzx']); dC=D(Ac,[E[i] for i in 'czy'],[m[i] for i in 'czy'])
+    Qa=(e('bzx,czy->xybc',Ab[2]*E['b']+Ab[0]*E['x'],dC)+e('czy,bzx->xybc',Ac[2]*E['c']+Ac[0]*E['y'],dB))/g('xybc')
+    Qb=(e('axy,czy->xzac',Aa[1]*E['a']+Aa[0]*E['x'],dC)+e('czy,axy->xzac',Ac[1]*E['c']+Ac[0]*E['z'],dA))/g('xzac')
+    Qc=(e('axy,bzx->yzab',Aa[2]*E['a']+Aa[0]*E['y'],dB)+e('bzx,axy->yzab',Ab[1]*E['b']+Ab[0]*E['z'],dA))/g('yzab')
+    return (e('axy,xybc->abc',Aa[0],Qa)+e('bzx,xzac->abc',Ab[0],Qb)+e('czy,yzab->abc',Ac[0],Qc))/g('abc')
+def SN(A,E2,E3):  # leg = index 1 of A, partners 2,3
+    return np.einsum('lmn,kmn->lk',A[0],A[1]*E3+A[2]*E2), np.einsum('lmn,kmn->lk',A[0],A[0])*E2*E3
+def leg_place(A0,j,A,E0,m0,E2,E3,s):
+    """third average through the c^2 change of the memory of outer leg j at a fixed place, exact energies held; s=rate2+rate3"""
+    M=sum(m0); mj=m0[j]; mo=M-mj; S,N=SN(A,E2,E3); o=[i for i in range(3) if i!=j]
+    g=S/M**2/(s+mo); c=(S*E0[j]/(M*(s+mo))+(S*E0[j]+N)/((s+mj)*(s+mo)))/M
+    V=A0[j]*E0[o[0]]*E0[o[1]]; W=A0[o[0]]*E0[o[1]]+A0[o[1]]*E0[o[0]]; sub=['lk,kbc->lbc','lk,akc->alc','lk,abk->abl'][j]
+    return np.einsum(sub,g,V)+np.einsum(sub,c,W)
+def leg_path(A0,j,k,q,E0,m0,Eq,mq):
+    """the same for the memory read on paths (next-form (3),(5) without main flow and viscosity), round average over the flow direction; q any partner, full sum over q"""
+    M=sum(m0); k2=k@k; q2=q@q; kq=k@q; s2=k2*q2-kq*kq; H=Eq*s2/q2*(s2/k2)/((k+q)@(k+q)); return -D(A0,E0,m0)*M*H/M**2/(M+mq)
+def waves(a,b,z): c=a+b; return dict(a=a,b=b,c=c,z=z,x=b+z,y=c+z)
+def allgraphs(K,E,m):
+    A0=coup(K['a'],K['b'],K['c']);Aa=coup(K['a'],K['x'],K['y']);Ab=coup(K['b'],K['z'],K['x']);Ac=coup(K['c'],K['z'],K['y'])
+    E0=[E[i] for i in 'abc'];m0=[m[i] for i in 'abc']; gv=lambda T:np.array([(A*T).sum() for A in A0])
+    T2=D(A0,E0,m0);TR=ring(A0,Aa,Ab,Ac,E,m); TP=0;TM=0
+    for j,(A,u,v) in enumerate(((Aa,'x','y'),(Ab,'z','x'),(Ac,'z','y'))):
+        TP=TP+.5*leg_place(A0,j,A,E0,m0,E[u],E[v],m[u]+m[v])
+        kj=K['abc'[j]]
+        for w,o in ((u,v),(v,u)):
+            q=K[w] if np.allclose(abs((kj+K[w])@(kj+K[w])),K[o]@K[o]) else -K[w]
+            TM=TM+.5*leg_path(A0,j,kj,q,E0,m0,E[w],m[w])
+    return gv(T2),gv(TR),gv(TP),gv(TM)

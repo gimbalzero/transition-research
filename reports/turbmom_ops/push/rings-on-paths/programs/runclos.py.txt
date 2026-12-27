@@ -1,0 +1,10 @@
+import sys; from clos import *
+f=sys.argv[1];nu=float(sys.argv[2]);tm=float(sys.argv[3]);J=int(sys.argv[4]);cuts=(1.5,2,3,4)
+k,E,T=load(f);b=Box(k);n=nu*b.k2;Eo=b.mean(E.mean(0));To=b.mean(T.mean(0)); H=lambda T:np.array([(T*b.mult*2)[np.sqrt(b.k2)>c].sum() for c in cuts])
+Hr=H(To); Hb=np.array([H(b.mean(T[i])) for i in range(len(T))]); print(f,'waves',2*len(k),'orbits',b.no,'trios',len(b.T[0]),'run H',Hr.round(4),'+-',(Hb.std(0,ddof=1)/max(1,len(T))**.5).round(4) if len(T)>1 else '')
+print(' balance above cut: 2nE',H(2*n*Eo).round(4),' share (loss by partners/whole) by k:',end=' ')
+G,C,it,d=b.P(Eo,n,tm,J);TP,HP,LP=b.transfer(G,C,tm/(J-1),cuts); area=(G.sum(1)-.5)*tm/(J-1)
+for u,v in ((1,1.5),(1.5,2.5),(2.5,4),(4,9)): w=(np.sqrt(b.k2)>=u)&(np.sqrt(b.k2)<v); print('%.2f'%(1-(n*area)[w].mean()),end=' ')
+print('\n P it',it,'d %.1e'%d,'G end %.1e C end %.1e'%(abs(G[:,-1]).max(),abs(C[:,-1]/Eo).max()),'H',HP.round(4),'ln(run/P)',np.log(Hr/HP).round(4),flush=True)
+for ib in (0,1):
+    b.prepM(ib);G,C,it,d=b.M(Eo,n,tm,J);TM,HM,_=b.transfer(G,C,tm/(J-1),cuts);print(' M band' if ib else ' M all ','it',it,'d %.1e'%d,'H',HM.round(4),'ln(run/M)',np.log(Hr/HM).round(4))

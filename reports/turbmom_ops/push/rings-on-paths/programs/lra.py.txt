@@ -1,0 +1,41 @@
+"""Check of the closure (M): solve its own memory in the endless range and find the constant (published theory: 1.72). Also the self-consistent exponential rate."""
+import numpy as np, sys; from ref import *
+def outer(nu,L=300.):
+    # triangles 1,b,c: b=e^{..}; log grid in elliptic-like coordinates, soft corners resolved
+    s,ws=np.polynomial.legendre.leggauss(nu); lo,hi=np.log(1/L),np.log(L); x=(s+1)/2*(hi-lo)+lo; wx=ws*(hi-lo)/2
+    mu,wm=np.polynomial.legendre.leggauss(nu); return np.exp(x),wx,mu,wm
+def geo(nu,L=300.):
+    """b=vector from the end of a, |b|=q; angle cos=mu; 2 pi q^2 dq dmu. region |b|<|c| only, by symmetry b<->c doubled"""
+    q,wq,mu,wm=outer(nu,L); o=[]
+    for Q,W in zip(q,wq):
+        for u,w in zip(mu,wm):
+            lo=max(-1.,-1/(2*Q)); uu=lo+(u+1)/2*(1-lo)      # c^2=1+q^2+2 q mu > q^2
+            c=np.sqrt(1+Q*Q+2*Q*uu); o.append((Q,c,uu,2*2*np.pi*Q**3*W*w*(1-lo)/2))
+    return np.array(o)
+def run(nu=48,p=-11/3.):
+    r=(p+5)/2; g=geo(nu); N=len(g); X=np.zeros((N,3,3))
+    for i,(Q,c,u,w) in enumerate(g):
+        A=coup(np.array([0,0,1.]),Q*np.array([np.sqrt(1-u*u),0,u]),np.array([0,0,1.])+Q*np.array([np.sqrt(1-u*u),0,u])); X[i]=[[ (A[l]*A[j]).sum() for j in range(3)] for l in range(3)]
+    k=np.stack([np.ones(N),g[:,0],g[:,1]]); E=k**p; EE=np.stack([E[1]*E[2],E[0]*E[2],E[0]*E[1]]); be=8+2*p-r
+    wt=np.log(k) if abs(be)<1e-9 else -k**-be/be
+    F=4*np.pi/6*g[:,3]*np.einsum('nlj,jn,ln->n',X,EE,wt)         # flux = K^2 sum F * memory of the trio
+    # path rate: h(t)=K sum_q H(q) int_0^t G_q ; all q: use both b and c as partner (region |b|<|c|: q=b, other=c and q=c, other=b), doubling already in weight -> half each
+    s2=g[:,0]**2*(1-g[:,2]**2); HB=s2**2*E[1]/g[:,0]**2/g[:,1]**2*g[:,3]/2; HC=s2**2*E[2]/g[:,1]**2/g[:,0]**2*g[:,3]/2
+    m2=0; # exponential: m(1)=a; a^2 = K sum H/(k_q^r) /(1+k_q^r) *... area condition a = K sum H/(a(1+q^r))
+    a2=(HB/(1+g[:,0]**r)+HC/(1+g[:,1]**r)).sum(); a=a2**.5; I2exp=(F/(a*(k**r).sum(0))).sum()
+    # late rate instead: a=K sum H/(a q^r)
+    a_late=((HB/g[:,0]**r+HC/g[:,1]**r).sum())**.5
+    # own memory: G(tau), tau=k^r t (K=1). iterate
+    t=np.concatenate([[0],np.geomspace(1e-5,60,900)])/a; G=np.exp(-a*t)
+    cum=lambda y:np.concatenate([[0],np.cumsum((y[1:]+y[:-1])/2*np.diff(t))])
+    for it in range(60):
+        IG=cum(G); h=np.array([(HB*np.interp(g[:,0]**r*T,t,IG)/g[:,0]**r+HC*np.interp(g[:,1]**r*T,t,IG)/g[:,1]**r).sum() for T in t]); Gn=np.exp(-cum(h)); d=abs(Gn-G).max(); G=.5*G+.5*Gn
+        if d<1e-7: break
+    lG=np.log(np.maximum(G,1e-300)); Gi=lambda x:np.exp(np.interp(x,t,lG)); th=np.zeros(N); f0=1.
+    v=[Gi(k[0]**r*T)*Gi(k[1]**r*T)*Gi(k[2]**r*T) for T in t]; 
+    for i in range(1,len(t)): th+=(v[i]+v[i-1])/2*(t[i]-t[i-1])
+    I2=(F*th).sum(); area=cum(G)[-1]
+    print('nu',nu,'p %.3f'%p,'rate^2/K: area %.5f late %.5f'%(a2,a_late**2),' flux/K^1.5 exp %.4f own memory %.4f'%(I2exp,I2),'C: exp %.4f own %.4f'%(4*np.pi*I2exp**(-2/3.),4*np.pi*I2**(-2/3.)),'area*rate %.4f'%(area*a),'iter',it,flush=True); return a2
+if __name__=='__main__':
+    for nu in (32,64,96): run(nu)
+    for p in (-4.,-10/3.): run(64,p); run(96,p)

@@ -1,0 +1,1 @@
+$PY prod.py m01 0 1 40 1.2e5 -11/3. 3; $PY prod.py m11 1 1 40 1.2e5 -11/3. 3;$PY prod.py m02 0 2 40 1.2e5 -11/3. 3; $PY prod.py m12 1 2 40 1.2e5 -11/3. 3

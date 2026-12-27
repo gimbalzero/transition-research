@@ -1,0 +1,9 @@
+import numpy as np, ctypes as ct, os
+lib=ct.CDLL(os.path.dirname(os.path.abspath(__file__))+'/'+os.environ.get('KERN','kern.so')); D=ct.c_double; PD=ct.POINTER(D); pp=lambda a:a.ctypes.data_as(PD)
+def setmem(c,l,p,r=None,be=None,k1=0.,k2=1e300,kc=0.):
+    r=(p+5)/2 if r is None else r; be=8+2*p-r if be is None else be; c=np.asarray(c,complex);l=np.asarray(l,complex); a=np.stack([c.real,c.imag],1).ravel().copy();b=np.stack([l.real,l.imag],1).ravel().copy(); lib.setmem(len(c),pp(a),pp(b),D(p),D(r),D(be),D(k1),D(k2),D(kc))
+def one(a,b,z): o=np.zeros(4);lib.one(pp(np.array(a,float)),pp(np.array(b,float)),pp(np.array(z,float)),pp(o));return o
+def seed(s): lib.seed(ct.c_uint64(s))
+def run(way,n): o=np.zeros(55);lib.run(way,ct.c_long(n),pp(o));return o.reshape(5,11)
+def band(n): o=np.zeros(8);lib.band(ct.c_long(n),pp(o));return o
+RB=[1,2,3,4,6,8,16,32,64,128,256]

@@ -1,0 +1,44 @@
+/* Hiltrud. All waves 1<=|k|<=K of a unit periodic box, both flow directions. a1'=A1 a2* a3, a2'=A2 a1* a3, a3'=A3 a1 a2 (k3=k1+k2, all in one half space), loss n, white feed.
+   usage: box K nu kf steps dt seed signs(0 true,1 random) blocks out ; writes per block: E per wave, transfer per wave (mean over the two directions) */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include <stdint.h>
+typedef double V3[3];
+#define W 8 /* copies run side by side */
+typedef double vd __attribute__((vector_size(64)));
+#define dt3(a,b) ((a)[0]*(b)[0]+(a)[1]*(b)[1]+(a)[2]*(b)[2])
+static uint64_t s_[4];static inline uint64_t rl(uint64_t x,int k){return(x<<k)|(x>>(64-k));}
+static double U(){uint64_t r=rl(s_[1]*5,7)*9,t=s_[1]<<17;s_[2]^=s_[0];s_[3]^=s_[1];s_[1]^=s_[2];s_[0]^=s_[3];s_[2]^=t;s_[3]=rl(s_[3],45);return((r>>11)+.5)*0x1p-53;}
+static double gs(){return sqrt(-2*log(U()))*cos(2*M_PI*U());}
+static void sd(uint64_t s){for(int i=0;i<4;i++){s+=0x9e3779b97f4a7c15ULL;uint64_t z=s;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s_[i]=z^(z>>31);}}
+static void basis(const double*k,V3 e[2]){double n=sqrt(dt3(k,k)),h[3]={k[0]/n,k[1]/n,k[2]/n},t[3]={0,0,0};t[fabs(h[2])<.7?2:0]=1;double c[3]={h[1]*t[2]-h[2]*t[1],h[2]*t[0]-h[0]*t[2],h[0]*t[1]-h[1]*t[0]};n=sqrt(dt3(c,c));for(int i=0;i<3;i++)e[0][i]=c[i]/n;
+ e[1][0]=h[1]*e[0][2]-h[2]*e[0][1];e[1][1]=h[2]*e[0][0]-h[0]*e[0][2];e[1][2]=h[0]*e[0][1]-h[1]*e[0][0];}
+static int N,T;static V3*k,(*e)[2];static int(*tr)[3];static float(*A)[3][8];
+static void rhs(const vd*x,vd*f){ /* x[4*w+2*dir+re/im] */ memset(f,0,4*N*sizeof(vd));
+ for(int t=0;t<T;t++){const vd*a=x+4*tr[t][0],*b=x+4*tr[t][1],*c=x+4*tr[t][2];vd*fa=f+4*tr[t][0],*fb=f+4*tr[t][1],*fc=f+4*tr[t][2];
+  for(int l=0;l<2;l++)for(int m=0;m<2;m++){vd ar=a[2*l],ai=a[2*l+1],br=b[2*m],bi=b[2*m+1],pr=ar*br-ai*bi,pi=ar*bi+ai*br;
+   for(int n=0;n<2;n++){int q=4*l+2*m+n;double c0=A[t][0][q],c1=A[t][1][q],c2=A[t][2][q];vd cr=c[2*n],ci=c[2*n+1];
+    fa[2*l]+=c0*(br*cr+bi*ci);fa[2*l+1]+=c0*(br*ci-bi*cr);fb[2*m]+=c1*(ar*cr+ai*ci);fb[2*m+1]+=c1*(ar*ci-ai*cr);fc[2*n]+=c2*pr;fc[2*n+1]+=c2*pi;}}}}
+int main(int c,char**v){double K=atof(v[1]),nu=atof(v[2]),kf=atof(v[3]);long S=atol(v[4]);double h=atof(v[5]);int seed=atoi(v[6]),sg=atoi(v[7]),B=atoi(v[8]);int M=(int)K;
+ int G=2*M+1;int*id=malloc(G*G*G*sizeof(int));k=malloc(G*G*G*sizeof(V3));
+ #define ID(x,y,z) id[((x)+M)*G*G+((y)+M)*G+(z)+M]
+ for(int x=-M;x<=M;x++)for(int y=-M;y<=M;y++)for(int z=-M;z<=M;z++){ID(x,y,z)=-1;int r=x*x+y*y+z*z;if(r==0||r>K*K+1e-9)continue;if(!(x>0||(x==0&&(y>0||(y==0&&z>0)))))continue;ID(x,y,z)=N;k[N][0]=x;k[N][1]=y;k[N][2]=z;N++;}
+ e=malloc(N*sizeof*e);for(int i=0;i<N;i++)basis(k[i],e[i]);
+ for(int pass=0;pass<2;pass++){if(pass){tr=malloc(T*sizeof*tr);A=malloc(T*sizeof*A);}T=0;sd(777+seed);for(int i=0;i<N;i++)for(int j=i+1;j<N;j++){int s[3];double r=0;for(int q=0;q<3;q++){s[q]=lround(k[i][q]+k[j][q]);r+=s[q]*s[q];}if(r>K*K+1e-9)continue;
+   if(pass){int m=ID(s[0],s[1],s[2]);tr[T][0]=i;tr[T][1]=j;tr[T][2]=m;double sn=sg?(U()<.5?-1:1):1;double*k1=k[i],*k2=k[j],*k3=k[m];for(int l=0;l<2;l++)for(int p=0;p<2;p++)for(int n=0;n<2;n++){double d12=dt3(e[i][l],e[j][p]),d13=dt3(e[i][l],e[m][n]),d23=dt3(e[j][p],e[m][n]);int q=4*l+2*p+n;
+     A[T][0][q]=-sn*(dt3(k1,e[j][p])*d13+dt3(k1,e[m][n])*d12);A[T][1][q]=-sn*(dt3(k2,e[i][l])*d23+dt3(k2,e[m][n])*d12);A[T][2][q]=sn*(dt3(k3,e[i][l])*d23+dt3(k3,e[j][p])*d13);}}T++;}}
+ int n4=4*N;vd*x=aligned_alloc(64,64*n4),*y=aligned_alloc(64,64*n4),*f1=aligned_alloc(64,64*n4),*f2=aligned_alloc(64,64*n4),*f3=aligned_alloc(64,64*n4),*f4=aligned_alloc(64,64*n4);double*eh=malloc(8*N),*sn=malloc(8*N),*E=malloc(8*N),*Tt=malloc(8*N);int nf=0;
+ for(int i=0;i<N;i++)if(sqrt(dt3(k[i],k[i]))<=kf)nf++;
+ /* feed: total energy input rate (sum of |a|^2 over half space = energy per volume) is 1 */
+ for(int i=0;i<N;i++){double q=dt3(k[i],k[i]),n=nu*q;eh[i]=exp(-n*h/2);double F=sqrt(q)<=kf?1./nf/2:0;/* d<|a|^2>/dt per direction */sn[i]=sqrt(F/2*(1-exp(-2*n*h))/(2*n));}
+ sd(4242+1000*seed+sg);for(int i=0;i<N;i++)for(int j=0;j<4;j++)for(int w=0;w<W;w++)x[4*i+j][w]=gs()*.3/pow(dt3(k[i],k[i]),.9);
+ FILE*o=fopen(v[9],"wb");int hd[2]={N,T};fwrite(hd,4,2,o);fwrite(k,8,3*N,o);long skip=S/10;fprintf(stderr,"N %d T %d\n",N,T);double um=0;
+ for(int b=-1;b<B;b++){long ns=b<0?skip:S/B;memset(E,0,8*N);memset(Tt,0,8*N);long cnt=0;
+  for(long s=0;s<ns;s++){rhs(x,f1);if(s%4==0){cnt++;for(int i=0;i<N;i++){double q=0,t=0;for(int j=0;j<4;j++)for(int w=0;w<W;w++){q+=x[4*i+j][w]*x[4*i+j][w]/W;t+=2*x[4*i+j][w]*f1[4*i+j][w]/W;}E[i]+=q/2;Tt[i]+=t/2;}}
+   for(int i=0;i<n4;i++)y[i]=eh[i/4]*(x[i]+h/2*f1[i]);rhs(y,f2);for(int i=0;i<n4;i++)y[i]=eh[i/4]*x[i]+h/2*f2[i];rhs(y,f3);for(int i=0;i<n4;i++)y[i]=eh[i/4]*(eh[i/4]*x[i]+h*f3[i]);rhs(y,f4);
+   for(int i=0;i<n4;i++){double g=eh[i/4];x[i]=g*g*x[i]+h/6*(g*g*f1[i]+2*g*(f2[i]+f3[i])+f4[i]);if(sn[i/4]>0)for(int w=0;w<W;w++)x[i][w]+=sn[i/4]*gs();}}
+  double t=0;for(int i=0;i<n4;i++)for(int w=0;w<W;w++)t+=x[i][w]*x[i][w];if(!(t<1e6)){fprintf(stderr,"BLOWN\n");return 1;}
+  if(b>=0){for(int i=0;i<N;i++){E[i]/=cnt;Tt[i]/=cnt;}fwrite(E,8,N,o);fwrite(Tt,8,N,o);fflush(o);}}
+ fclose(o);return 0;}

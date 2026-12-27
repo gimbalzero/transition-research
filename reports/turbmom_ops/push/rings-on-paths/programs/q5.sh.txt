@@ -1,0 +1,6 @@
+while pgrep -f "q4.sh" >/dev/null; do sleep 2; done
+$PY latfirst.py t6_2.bin .05 12 300 3e7
+$PY latfirst.py p6_0.02.bin .02 12 300 1.5e7
+while ! grep -q "t8l.bin" q3.log; do sleep 5; done
+$PY latfirst.py t8_1.bin .05 12 400 3e7
+$PY latfirst.py t8l.bin .03 12 400 3e7

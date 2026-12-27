@@ -1,0 +1,45 @@
+"""exact c-series of small nets against the graphs: legs and ring, energies held at their exact values"""
+import numpy as np; from functools import lru_cache; from ref import *
+def series(TR,A,n,F,al,K):
+    @lru_cache(None)
+    def M(al,k):
+        if min(al)<0: return 0.
+        if sum(al)==0: return 1.*(k==0)
+        L=sum(a*x for a,x in zip(al,n)); r=0.
+        def mv(*q):
+            b=list(al)
+            for i,z in q:b[i]+=z
+            return tuple(b)
+        for a in range(len(n)):
+            if al[a]>1: r+=n[a]*F[a]*al[a]*(al[a]-1)*M(mv((a,-2)),k)
+        if k:
+            for q,t in enumerate(TR):
+                for i in range(3):
+                    if al[t[i]]: r+=A[q][i]*al[t[i]]*M(mv((t[i],-1),(t[(i+1)%3],1),(t[(i+2)%3],1)),k-1)
+        return r/L
+    return M(tuple(al),K)
+r=np.random.default_rng(3); ten=lambda v:[np.array([[[u]]]) for u in v]
+for rep in range(3):
+    A=r.normal(size=(4,3));A-=A.mean(1,keepdims=True);n=r.uniform(.5,1.5,6);F=r.uniform(.2,1,6);e=np.eye(6,dtype=int)
+    # 0..5 = a b c x y z ; inner trios one at a time
+    inner=[(0,3,4),(1,5,3),(2,5,4)]; T=lambda tr,a:series(tr,a,n,F,(1,1,1,0,0,0),3); base=T([(0,1,2)],[A[0]])
+    for j,t in enumerate(inner):
+        a=A[j+1]; ex=T([(0,1,2),t],[A[0],a])-base; dE=series([t],[a],n,F,2*e[j],2); E0=[F[0],F[1],F[2]]; E1=list(E0);E1[j]+=dE
+        A0=ten(A[0]); lin=(D(A0,E1,n[:3])-D(A0,E0,n[:3])).item(); L=leg_place(A0,j,ten(a),E0,list(n[:3]),F[t[1]],F[t[2]],n[t[1]]+n[t[2]]).item()
+        print('leg',j,'exact %.12f graph %.12f off %.1e'%(ex-lin,L,ex-lin-L))
+    TR=[(0,1,2)]+inner; B=A.copy();B[1]*=-1; ex=.5*(T(TR,A)-T(TR,B)); E=dict(zip('abcxyz',F));m=dict(zip('abcxyz',n))
+    R=ring(*[ten(a) for a in A],E,m).item(); print('ring exact %.12f graph %.12f off %.1e'%(ex,R,ex-R))
+# fluid: energy per trio, slow waves cancel in ring + place legs, and path legs vanish
+P=lambda K:{i:np.linalg.norm(v) for i,v in K.items()}
+a,b,d=r.normal(size=(3,3)); print('soft wave: sums over the three corners and +-d; energy 1e6 in the slow wave')
+for eps in (1e-1,1e-2,1e-3):
+    tot=np.zeros((4,3)); 
+    P1=np.zeros(3);P2=a;P3=a+b
+    for c in (P1,P2,P3):
+        for s in (1,-1):
+            K=waves(a,b,c+s*eps*d-P3);k=P(K);E={i:k[i]**(-11/3.) for i in k};m={i:k[i]**(2/3.) for i in k}
+            for i in k:
+                if k[i]<.3: E[i]=1e6
+            tot+=np.array(allgraphs(K,E,m))
+    tot[1:]/=1e6
+    print(eps,'pair',tot[0]/6,'ring',tot[1],'place legs',tot[2],'sum',tot[1]+tot[2],'path legs',tot[3],'balance %.0e'%abs(tot.sum(1)).max())

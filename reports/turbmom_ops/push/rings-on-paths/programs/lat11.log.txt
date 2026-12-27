@@ -1,0 +1,10 @@
+t11.bin rates of M closure H [1.0987 1.04   0.9167 0.7472] run [0.8467 0.7949 0.6114 0.4798]
+  cut 1.5 pair term (|a|^2 units) 0.7362+-0.0167 ring/pair -0.054+-0.095 place -0.489 path -0.270  (exact-M)/pair -0.273+-0.080  closure/pair 1.492  first order ln(1+(exact-M)/closure) -0.202  ln(run/closure) -0.261
+  cut 2.0 pair term (|a|^2 units) 0.7108+-0.0136 ring/pair 0.002+-0.156 place -1.021 path -0.527  (exact-M)/pair -0.492+-0.160  closure/pair 1.463  first order ln(1+(exact-M)/closure) -0.410  ln(run/closure) -0.269
+  cut 3.0 pair term (|a|^2 units) 0.6191+-0.0048 ring/pair 0.667+-0.201 place -1.461 path -0.430  (exact-M)/pair -0.363+-0.190  closure/pair 1.481  first order ln(1+(exact-M)/closure) -0.281  ln(run/closure) -0.405
+  cut 4.0 pair term (|a|^2 units) 0.5158+-0.0025 ring/pair 0.699+-0.089 place -1.695 path -0.374  (exact-M)/pair -0.622+-0.097  closure/pair 1.449  first order ln(1+(exact-M)/closure) -0.561  ln(run/closure) -0.443
+t11.bin rates of P closure H [0.8385 0.7628 0.5597 0.4065] run [0.8467 0.7949 0.6114 0.4798]
+  cut 1.5 pair term (|a|^2 units) 0.5607+-0.0154 ring/pair -0.089+-0.060 place -0.131 path -0.110  (exact-M)/pair -0.110+-0.049  closure/pair 1.496  first order ln(1+(exact-M)/closure) -0.076  ln(run/closure) 0.010
+  cut 2.0 pair term (|a|^2 units) 0.4787+-0.0107 ring/pair -0.082+-0.091 place -0.479 path -0.288  (exact-M)/pair -0.273+-0.126  closure/pair 1.594  first order ln(1+(exact-M)/closure) -0.188  ln(run/closure) 0.041
+  cut 3.0 pair term (|a|^2 units) 0.3113+-0.0027 ring/pair 0.207+-0.089 place -0.356 path -0.121  (exact-M)/pair -0.027+-0.089  closure/pair 1.798  first order ln(1+(exact-M)/closure) -0.015  ln(run/closure) 0.088
+  cut 4.0 pair term (|a|^2 units) 0.2234+-0.0012 ring/pair 0.125+-0.026 place -0.308 path -0.076  (exact-M)/pair -0.108+-0.029  closure/pair 1.819  first order ln(1+(exact-M)/closure) -0.061  ln(run/closure) 0.166

@@ -1,0 +1,11 @@
+## 2026-12-27: Rings and memory corrections in one integral (Hiltrud, examiner)
+**Question.** Over a wide range of sizes, how far is a pair closure with memories read on paths from the exact answer, at the first order where rings enter? Is a cut between carrying and rings needed?
+**Reasoning.** With exact energies held, the exact fourth order is ring + corrections to the three memories at fixed places. The path closure's own fourth order is its legs, -G int h. The subtraction of the zeroth rate is common and drops out:
+
+    exact - M = RING + sum legs(places) - sum legs(paths),     exact - P = RING
+
+All sit on the same four points. A slow wave gives squares (legs) and cross terms (rings) of (k_a + k_b - k_c).V = 0, so carrying cancels when the three corners and ±d are added; what is left goes as d².
+**Outcome.** `HINT` (own programs, not judged). No cut is needed with exponential memory. For k^(-11/3): -0.183 ± .001 of the pair term, -11 to -17% of the closure's hand-over depending on where the rate is placed; k^(-4): -.37; k^(-10/3): +.01. About two thirds come from outer trios within a factor 3. Exact runs in full boxes (bands 1..6 to 1..11, steep spectra) hand over 23 to 36% less than the path closure says with the run's own energies. By the lines as written the outcome is "can't tell", because the memory named to decide failed; the usable reading is "matters".
+**Broke on.** (1) The assumption that any zeroth memory will do: only one exponential has G(t1+t2) = G(t1)G(t2), and only then does carrying cancel at this order. (2) In the closure: that what the path reading leaves out of a swirl's forgetting is harmless carrying. Among like sizes it isn't.
+**Taught.** The earlier "sign depends on the cut" came from leaving the legs out. The ring alone is the wrong quantity for a closure on paths; it is right only for one at fixed places, and there it has no finite value over endless sizes. A swirl's loss at a fixed label isn't finite either; the speed of extra energy towards small sizes is.
+**Unsure.** Whether higher orders undo the 11 to 17%; the published constant of the path closure suggests some of it. Random-sign test in the boxes 3 to 4% off at the far cuts. The closure's viscous part in the boxes.

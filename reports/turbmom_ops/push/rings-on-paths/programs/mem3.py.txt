@@ -1,0 +1,14 @@
+import json,re
+import numpy as np
+src=open('fit.py').read().replace("        print(nm,","        if nm=='three': OUT[repr(round(p,4))]=dict(c=[[np.real(x),np.imag(x)] for x in c],l=[[np.real(x),np.imag(x)] for x in l]);CT(p,c,l,F,k,r)\n        print(nm,")
+OUT={}
+def CT(p,c,l,F,k,r):
+    # back-subtraction of G0's own rate, all three legs: Laplace of -G0*G0' at m' is P(1-m'P)
+    tot=0;pair=0
+    for j in range(3):
+        o=[i for i in range(3) if i!=j]
+        for c1,l1 in zip(c,l):
+            for c2,l2 in zip(c,l):
+                mp=l1*k[o[0]]**r+l2*k[o[1]]**r; P=sum(ci/(li*k[j]**r+mp) for ci,li in zip(c,l)); tot+=c1*c2*(F*P*(1-mp*P)).sum(); pair+=c1*c2*(F*P).sum()/3
+    print('BACK p %.3f pair %.4f back-subtraction %.4f ratio %.5f'%(p,pair.real,tot.real,(tot/pair).real))
+exec(src); json.dump(OUT,open('mem3.json','w'))

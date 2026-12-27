@@ -1,0 +1,19 @@
+"""own memory of (M) as a sum of few exponentials, K=1"""
+import numpy as np, re
+src=open('lra.py').read().split("if __name__")[0].replace("return a2\n","return t,G,g,F,k,r,HB,HC\n"); exec(src)
+from scipy.optimize import least_squares
+for p in (-11/3.,-4.,-10/3.):
+    t,G,g,F,k,r,HB,HC=run(64,p); tt=np.linspace(0,2.2,1200);y=np.interp(tt,t,G); 
+    i=[np.interp(q,G[::-1],t[::-1]) for q in (.9,.5,.1,.01)]; print('p',p,'times to .9 .5 .1 .01',np.round(i,4))
+    def two(P): # c1 e^-l1 + (1-c1) e^-l2
+        return P[2]*np.exp(-P[0]*tt)+(1-P[2])*np.exp(-P[1]*tt)
+    def cpl(P): return np.exp(-P[0]*tt)*(np.cos(P[1]*tt)+P[2]*np.sin(P[1]*tt))
+    def three(P): return P[3]*np.exp(-P[0]*tt)+np.exp(-P[1]*tt)*((1-P[3])*np.cos(P[2]*tt)+P[4]*np.sin(P[2]*tt))
+    for nm,f,x0 in (('two',two,[3,7,2.]),('complex pair',cpl,[4,1.,3.]),('three',three,[3.,5.,4.,1.5,0.])):
+        s=least_squares(lambda P:f(P)-y,x0,max_nfev=4000,xtol=1e-14,ftol=1e-14); P=s.x
+        c,l={'two':lambda:([P[2],1-P[2]],[P[0],P[1]]),'complex pair':lambda:([.5-.5j*P[2],.5+.5j*P[2]],[P[0]-1j*P[1],P[0]+1j*P[1]]),'three':lambda:([P[3],(1-P[3])/2-.5j*P[4],(1-P[3])/2+.5j*P[4]],[P[0],P[1]-1j*P[2],P[1]+1j*P[2]])}[nm]()
+        th=0
+        for c1,l1 in zip(c,l):
+            for c2,l2 in zip(c,l):
+                for c3,l3 in zip(c,l): th=th+c1*c2*c3/(l1*k[0]**r+l2*k[1]**r+l3*k[2]**r)
+        print(nm,'max miss %.4f'%abs(s.fun).max(),'flux %.4f'%(F*th).sum().real,'c',np.round(c,5),'rate',np.round(l,5),'area %.5f'%np.real(sum(np.array(c)/np.array(l))))

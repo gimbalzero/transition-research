@@ -1,0 +1,2 @@
+for s in 1 2; do $PY prod.py e0$s 0 $s 40 5e5 -11/3. 1; $PY prod.py e1$s 1 $s 40 5e5 -11/3. 1; done
+$PY prod.py w0b 0 7 40 5e5 -11/3. 1 .8 .8

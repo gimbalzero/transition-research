@@ -1,0 +1,85 @@
+"""Pair closures on the waves of the box, the run's own energies put in. P: whole memories at fixed places. M: memories on paths (h only; viscous scattering not in; run with visc=1 adds it)."""
+import numpy as np, sys, scipy.sparse as sp
+def load(f):
+    d=open(f,'rb').read();N,T=np.frombuffer(d[:8],np.int32);k=np.frombuffer(d[8:8+24*N]).reshape(N,3);r=np.frombuffer(d[8+24*N:]).reshape(-1,2,N);return k,r[:,0],r[:,1]
+def bas(k):
+    h=k/np.linalg.norm(k,axis=1)[:,None]; t=np.where(abs(h[:,2:3])<.7,[[0,0,1.]],[[1.,0,0]]); e=np.cross(h,t); e/=np.linalg.norm(e,axis=1)[:,None]; return np.stack([e,np.cross(h,e)],1)
+class Box:
+    def __init__(s,k):
+        s.k=k;N=len(k);q=np.round((k**2).sum(1)).astype(int); key=np.sort(abs(k),1); u,s.o=np.unique(np.c_[q,key],axis=0,return_inverse=True); s.o=s.o.ravel(); s.no=len(u); s.k2=u[:,0].astype(float); s.mult=np.bincount(s.o)
+        M=int(abs(k).max());ix={tuple(np.round(v).astype(int)):i for i,v in enumerate(k)}; e=bas(k); L=[]
+        full=np.concatenate([k,-k]); s.full=full; s.fo=np.concatenate([s.o,s.o])
+        G=2*M+1; id_=-np.ones((4*M+1,)*3,int); c=np.round(k).astype(int)+2*M; id_[c[:,0],c[:,1],c[:,2]]=np.arange(N)
+        W={}; 
+        I,J=np.triu_indices(N,1); m=np.round(k[I]+k[J]).astype(int)+2*M; K3=id_[m[:,0],m[:,1],m[:,2]]; w=K3>=0; I,J,K3=I[w],J[w],K3[w]; s.T=(I,J,K3)
+        k1,k2,k3=k[I],k[J],k[K3];e1,e2,e3=e[I],e[J],e[K3]; v=lambda a,b:np.einsum('ti,tli->tl',a,b); d=lambda a,b:np.einsum('tli,tmi->tlm',a,b); d12,d13,d23=d(e1,e2),d(e1,e3),d(e2,e3)
+        A1=-(np.einsum('tm,tln->tlmn',v(k1,e2),d13)+np.einsum('tn,tlm->tlmn',v(k1,e3),d12));A2=-(np.einsum('tl,tmn->tlmn',v(k2,e1),d23)+np.einsum('tn,tlm->tlmn',v(k2,e3),d12));A3=np.einsum('tl,tmn->tlmn',v(k3,e1),d23)+np.einsum('tm,tln->tlmn',v(k3,e2),d13)
+        A=[A1,A2,A3]; D=lambda i,j:(A[i]*A[j]).sum((1,2,3)); no=s.no; R=[];C=[];V=[];R2=[];C2=[];V2=[]; idx=[s.o[I],s.o[J],s.o[K3]]
+        # S_o(tau)=sum WS[o; g,c] G_g C_c ; N_o=sum WN[o;p,q] C_p C_q ; mean over the two directions and over the orbit
+        for j in range(3):
+            for p in range(3):
+                if p==j: continue
+                q=3-j-p; R.append(idx[j]);C.append(idx[p]*no+idx[q]);V.append(D(j,p)/2/s.mult[idx[j]])
+            p,q=[x for x in range(3) if x!=j]; R2.append(idx[j]);C2.append(idx[p]*no+idx[q]);V2.append(D(j,j)/2/s.mult[idx[j]])
+        cc=np.concatenate; s.WS=sp.csr_matrix((cc(V),(cc(R),cc(C))),(no,no*no)); s.WN=sp.csr_matrix((cc(V2),(cc(R2),cc(C2))),(no,no*no))
+    def mean(s,x): return np.bincount(s.o,x)/s.mult
+    def prod(s,X,Y): return (X[:,None,:]*Y[None,:,:]).reshape(s.no*s.no,-1)
+    def SN(s,G,C):
+        out=[[],[]]
+        for a in range(0,G.shape[1],64): out[0].append(s.WS@s.prod(G[:,a:a+64],C[:,a:a+64]));out[1].append(s.WN@s.prod(C[:,a:a+64],C[:,a:a+64]))
+        return np.concatenate(out[0],1),np.concatenate(out[1],1)
+    def transfer(s,G,C,dt,cuts):
+        S,N=s.SN(G,C); f=S*C+N*G; T=2*dt*(f.sum(1)-f[:,0]/2)       # d<|a|^2>/dt per direction, mean over the orbit
+        return T,np.array([(T*s.mult*2)[np.sqrt(s.k2)>c].sum() for c in cuts]),2*dt*((S*C).sum(1)-S[:,0]*C[:,0]/2)
+    def grid(s,n,tmax,J): return np.arange(J)*tmax/(J-1)
+    def P(s,E,n,tmax,J,tol=1e-6,itmax=300,om=.5):
+        dt=tmax/(J-1);t=np.arange(J)*dt; G=np.exp(-n[:,None]*t);C=E[:,None]*G; hist=[]
+        for it in range(itmax):
+            S,N=s.SN(G,C); 
+            # f_i = int_0^inf [S(t+r)C(r)+N(t+r)G(r)]dr by fft correlation
+            Z=2*J; w=np.ones(J);w[0]=.5; F=np.fft.rfft; cor=lambda X,Y:np.fft.irfft(F(X,Z,axis=1)*np.conj(F(Y*w,Z,axis=1)),Z,axis=1)[:,:J]*dt
+            src=cor(S,C)+cor(N,G); e=np.exp(-n*dt); Gn=np.zeros_like(G);Cn=np.zeros_like(C);Gn[:,0]=1;Cn[:,0]=E; gp=np.zeros_like(n);cp=np.zeros_like(n)+src[:,0]
+            for i in range(1,J):
+                # trapezoid in time with exact decay; convolution trapezoid, implicit end S0*y_i/2
+                cg=(S[:,i]*Gn[:,0]/2+(S[:,i-1:0:-1]*Gn[:,1:i]).sum(1))*dt; cc=(S[:,i]*Cn[:,0]/2+(S[:,i-1:0:-1]*Cn[:,1:i]).sum(1))*dt+src[:,i]
+                den=1-dt*dt/4*S[:,0]; Gn[:,i]=(e*(Gn[:,i-1]+dt/2*gp)+dt/2*cg)/den; Cn[:,i]=(e*(Cn[:,i-1]+dt/2*cp)+dt/2*cc)/den; gp=cg+dt/2*S[:,0]*Gn[:,i]; cp=cc+dt/2*S[:,0]*Cn[:,i]
+            d=max(abs(Gn-G).max(),abs((Cn-C)/E[:,None]).max()); G=(1-om)*G+om*Gn;C=(1-om)*C+om*Cn
+            if d<tol: break
+        return G,C,it,d
+    def prepM(s,inband):
+        # h_o(t)=sum_q WH[o,q] E_q int_0^t G_q : over all waves q, one representative per orbit
+        no=s.no; s.WH=np.zeros((no,no)); rep=[np.where(s.o==i)[0][0] for i in range(no)]; K2=s.k2.max(); q=s.full; q2=(q**2).sum(1)
+        for i,a in enumerate(rep):
+            k=s.k[a]; k2=k@k; kq=q@k; m2=k2+q2+2*kq; w=m2>1e-9
+            if inband: w&=m2<=K2+1e-6
+            s2=k2*q2-kq**2; g=np.zeros(len(q)); g[w]=(s2**2/q2/k2)[w]/m2[w]; s.WH[i]=np.bincount(s.fo,g,minlength=no)
+    def M(s,E,n,tmax,J,tol=1e-7):
+        dt=tmax/(J-1);t=np.arange(J)*dt; G=np.exp(-n[:,None]*t); cum=lambda y:np.concatenate([np.zeros((len(y),1)),np.cumsum((y[:,1:]+y[:,:-1])/2,1)*dt],1)
+        for it in range(200):
+            h=s.WH@(E[:,None]*cum(G)); Gn=np.exp(-n[:,None]*t-cum(h)); d=abs(Gn-G).max(); G=.5*(G+Gn)
+            if d<tol: break
+        return G,E[:,None]*G,it,d
+def prepV(s):
+    """viscous scattered part of next-form (6)-(8) without main flow, traces over the flow directions; loss nu k^2 (nu taken out); bent wave inside the band"""
+    no=s.no; s.V=np.zeros((3,no,no,no)); q=s.full; q2=(q**2).sum(1); K2=s.k2.max(); I=np.eye(3)
+    for i in range(no):
+        k=s.k[np.where(s.o==i)[0][0]]; k2=k@k; m=q+k; m2=(m**2).sum(1); w=(m2>1e-9)&(m2<=K2+1e-6); Q=q[w];Mv=m[w];mm=m2[w];qq=q2[w]
+        ix=np.array([s.lab[tuple(np.sort(abs(np.round(v)).astype(int)))] for v in Mv]); oq=s.fo[w]; pr=lambda v,n,n2:v-n*((v*n).sum(1)/n2)[:,None]
+        kk=np.broadcast_to(k,Q.shape); u=pr(kk,Q,qq); Pkq=pr(Q,kk,np.full(len(Q),k2)); ku=(kk*u).sum(1); c2=(Mv@k)**2/mm/k2
+        gS=.5*(ku*(1+c2)+(Pkq*pr(u,Mv,mm)).sum(1)); Pmq=pr(Q,Mv,mm); Pku=pr(u,kk,np.full(len(Q),k2)); gZ1=.5*(Q*Pku).sum(1); gZ2=.5*((Pmq*Pku).sum(1)+(Pkq*pr(Pmq,Q,qq)).sum(1))
+        Bm=-(mm-k2);Bq=-(qq-k2)
+        for a,g in enumerate((Bm*gS,Bq*gZ1,-Bq*gZ2)): np.add.at(s.V[a,i],(oq,ix),g)
+def Mv(s,E,nu,tmax,J,tol=1e-5,visc=1,itmax=60):
+    n=nu*s.k2; dt=tmax/(J-1);t=np.arange(J)*dt; cum=lambda y:np.concatenate([np.zeros((len(y),1)),np.cumsum((y[:,1:]+y[:,:-1])/2,1)*dt],1); G=s.M(E,n,tmax,J)[0]
+    for it in range(itmax):
+        I=cum(G); h=s.WH@(E[:,None]*I); D=np.zeros_like(G)
+        for j in range(1,J if visc else 1):
+            r=np.arange(j+1); w=np.full(j+1,dt);w[0]=w[-1]=dt/2; Am=G[:,j-r]; Phi=I[:,r]+I[:,j-r]; Psi=I[:,[j]]-I[:,j-r]; Gq=G[:,j-r]; Jm=I[:,j-r]; EE=E[:,None]
+            X1=EE*Phi; X2=EE*Psi; X3=EE*Gq
+            # sum over q,m of V[a,k,q,m] X_q(r) Y_m(r), then over r with G_k(r)
+            for a,X,Y in ((0,X1,Am),(1,X2,None),(2,X3,Jm)):
+                if Y is None: D[:,j]+=(s.V[a].sum(2)@X*G[:,r]*w).sum(1)
+                else: D[:,j]+=(np.einsum('kqr,qr->kr',s.V[a]@Y,X)*G[:,r]*w).sum(1)
+        D*=nu; e=np.concatenate([np.zeros((s.no,1)),np.cumsum((h[:,1:]+h[:,:-1])/2,1)*dt],1)+n[:,None]*t; Gn=np.exp(-e)*(1+cum(D*np.exp(np.minimum(e,60)))); d=abs(Gn-G).max(); G=.5*(G+Gn)
+        if d<tol: break
+    return G,E[:,None]*G,it,d

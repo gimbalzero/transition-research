@@ -1,0 +1,17 @@
+import sys; from k import *
+BACK={}
+import re,os
+for ln in open('back.log'):
+    if ln.startswith('BACK'): w=ln.split(); BACK[w[2]]=(float(w[4]),float(w[6]))
+def ana(tags,p='-3.667',mem=3,pr=1):
+    o=np.concatenate([np.load('o_%s.npy'%t) for t in tags]); n=len(o); m=o.mean(0); e=o.std(0,ddof=1)/n**.5
+    p2=o[:,0].sum(1); pair=p2.mean(); pq=BACK[p][0] if mem==3 else None
+    base=pq if pq else pair
+    tot=o[:,1]+o[:,2]-(o[:,3] if mem==1 else 0); X=tot.sum(1)/base+(BACK[p][1]/base if mem==3 else 0)
+    if pr:
+        print(tags,'batches',n,'pair MC %.3f +- %.3f'%(pair,p2.std(ddof=1)/n**.5),'quadrature',pq)
+        print('  R from :',RB); f=lambda v:np.array2string(v,precision=4,suppress_small=True,max_line_width=200)
+        for nm,v in (('ring',o[:,1]),('place legs',o[:,2]),('sum',o[:,1]+o[:,2]))+((('path legs',o[:,3]),('exact-M',tot)) if mem==1 else ()): print('  %-10s'%nm,f(v.mean(0)/base),'+-',f(v.std(0,ddof=1)/n**.5/base))
+        print('  exact order by side (d below, between, above)',f(m[4,:3]/base),' path',f(m[4,3:6]/base))
+    print('  X = %.4f +- %.4f'%(X.mean(),X.std(ddof=1)/n**.5),flush=True); return X
+if __name__=='__main__': ana(sys.argv[3].split(','),sys.argv[1],int(sys.argv[2]))

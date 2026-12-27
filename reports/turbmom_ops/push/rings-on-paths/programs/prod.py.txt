@@ -1,0 +1,13 @@
+import sys,json,time; from k import *
+# usage prod.py tag way seed nbatch size p mem [AL GA]
+MEM={(-11/3.,3):([4.70382,-1.85191+.12763j,-1.85191-.12763j],[4.74149,6.16014-2.07553j,6.16014+2.07553j])}
+tag,way,sd,nb,n,p,mem=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(float(sys.argv[5])),eval(sys.argv[6]),int(sys.argv[7])
+a2={-11/3.:5.2870,-4.:5.7912,-10/3.:5.3261}[p]
+f=json.load(open('mem3.json'))[repr(round(p,4))] if mem==3 else None
+c,l=([1.],[a2**.5]) if mem==1 else ([complex(*x) for x in f['c']],[complex(*x) for x in f['l']])
+if len(sys.argv)>8: lib.setdens(D(float(sys.argv[8])),D(float(sys.argv[9])),D(1e4))
+setmem(c,l,p); seed(1000*way+sd); o=[];t=time.time()
+for i in range(nb):
+    o.append(run(way,n))
+    if i%5==4 or i==nb-1: np.save('o_%s.npy'%tag,np.array(o))
+print(tag,'%.0fs'%(time.time()-t))

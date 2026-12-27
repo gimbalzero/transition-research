@@ -1,0 +1,5 @@
+import sys; from clos import *
+f,nu,tm,J=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]);cuts=(1.5,2,3,4);k,E,T=load(f);b=Box(k);Eo=b.mean(E.mean(0));To=b.mean(T.mean(0));Hr=np.array([(To*b.mult*2)[np.sqrt(b.k2)>c].sum() for c in cuts])
+b.lab={tuple(np.sort(abs(np.round(v)).astype(int))):o for v,o in zip(b.k,b.o)}; b.prepM(1); prepV(b)
+for v in (0,1):
+    G,C,it,d=Mv(b,Eo,nu,tm,J,visc=v); _,H,_=b.transfer(G,C,tm/(J-1),cuts); print(f,'viscous part',v,'it',it,'d %.0e'%d,'ln(run/M band)',np.log(Hr/H).round(4),'lowest G %.4f'%G.min(),'areas',((G.sum(1)-.5)*tm/(J-1))[[0,3,10,20,40]].round(4),flush=True)

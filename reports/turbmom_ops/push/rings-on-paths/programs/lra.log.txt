@@ -1,0 +1,7 @@
+nu 32 p -3.667 rate^2/K: area 5.28342 late 13.04116  flux/K^1.5 exp 12.8841 own memory 19.4319 C: exp 2.2865 own 1.7386 area*rate 1.0106 iter 21
+nu 64 p -3.667 rate^2/K: area 5.28648 late 13.05084  flux/K^1.5 exp 13.0558 own memory 19.7023 C: exp 2.2664 own 1.7227 area*rate 1.0106 iter 21
+nu 96 p -3.667 rate^2/K: area 5.28723 late 13.05276  flux/K^1.5 exp 13.0441 own memory 19.6846 C: exp 2.2678 own 1.7237 area*rate 1.0106 iter 21
+nu 64 p -4.000 rate^2/K: area 5.79047 late 15.26521  flux/K^1.5 exp 16.0908 own memory 25.3892 C: exp 1.9716 own 1.4547 area*rate 1.0187 iter 22
+nu 96 p -4.000 rate^2/K: area 5.79137 late 15.26736  flux/K^1.5 exp 16.0753 own memory 25.3644 C: exp 1.9729 own 1.4557 area*rate 1.0187 iter 22
+nu 64 p -3.333 rate^2/K: area 5.32556 late 11.92612  flux/K^1.5 exp 11.0593 own memory 15.8471 C: exp 2.5316 own 1.9918 area*rate 1.0041 iter 20
+nu 96 p -3.333 rate^2/K: area 5.32619 late 11.92784  flux/K^1.5 exp 11.0509 own memory 15.8352 C: exp 2.5329 own 1.9928 area*rate 1.0041 iter 20

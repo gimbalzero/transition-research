@@ -1,0 +1,9 @@
+"""narrow bands: first order at rates k^(2/3); g = (.)/pair / share, share = mean pair loss/rate with EXPONENTIAL memory at that rate"""
+from k import *
+P=-11/3.
+for nm,k2,kc,st in (('1..2 k^-11/3',2,1.5,0),('1..3 k^-11/3',3,2.,0),('1..4 k^-11/3',4,2.4,0),('1..3 energy 1/.1',3,2.,1)):
+    lib.setstep(st); setmem([1.],[1.],P,k1=1.,k2=k2,kc=kc)
+    for s in (1,2):
+        seed(s); o=np.array([band(100000) for _ in range(20)]); m=o.mean(0); e=lambda x,b:x.mean()/b,
+        er=lambda x:x.std(ddof=1)/20**.5; h,l=m[0],m[4]; sh=l; q=o[:,1]+o[:,2]-o[:,3]; ql=o[:,5]+o[:,6]-o[:,7]
+        print('%-17s seed %d share(rate 1) %.4f | hand-down g: ring %.3f+-%.3f place %.3f path %.3f exact-M %.3f+-%.3f | plain loss g: ring %.3f place %.3f path %.3f exact-M %.3f+-%.3f'%(nm,s,sh,m[1]/h/sh,er(o[:,1])/abs(h*sh),m[2]/h/sh,m[3]/h/sh,q.mean()/h/sh,er(q)/abs(h*sh),m[5]/l/sh,m[6]/l/sh,m[7]/l/sh,ql.mean()/l/sh,er(ql)/l/sh),' at endless rate^2 5.287: X %.3f share %.2f'%(q.mean()/h/5.287,sh/5.287) if not st else '',flush=True)
