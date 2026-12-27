@@ -111,3 +111,6 @@ RT2x t 13.20  energy 4.2702  share of <uv> 0.643  lowest -1.7e-12 own -5.4e-11  
 RT2x t 13.25  energy 4.2706  share of <uv> 0.643  lowest -1.6e-12 own -5.3e-11  budget miss of the last full unit 4.7e-07
 RT2x t 13.30  energy 4.2711  share of <uv> 0.643  lowest -1.6e-12 own -5.1e-11  budget miss of the last full unit 4.7e-07
 RT2x t 13.35  energy 4.2718  share of <uv> 0.643  lowest -1.5e-12 own -4.9e-11  budget miss of the last full unit 4.7e-07
+RT2x t 13.40  energy 4.2725  share of <uv> 0.643  lowest -2.1e-12 own -4.6e-11  budget miss of the last full unit 4.7e-07
+resumed at t = 13.41
+basis: the same at all 150 births held
