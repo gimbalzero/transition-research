@@ -30,7 +30,7 @@ def reduce(s, name, odd, base, spec):
 
 def word(lo, hi, zero, m):
     """zero: the lowest value of the ways without a turning (cubic rest of S = 0.5); m: half the smallest value a rival with a turning gives"""
-    return "positive" if lo > 0 else "negative" if hi < zero else "small" if lo > -m and hi < m else "undecided"
+    a = lo > -m and hi < m; return ("positive" if lo > 0 else "negative" if hi < zero else "") + (", " if a and (lo > 0 or hi < zero) else "") + ("small" if a else "") or "undecided"
 
 
 def read(s, name, odd, base, spec, riv, wide, say=print):
@@ -40,7 +40,7 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
         R = riv[s][n]; val = {k: x[0] for k, x in R["values"].items()}; zero = min(val[k] for k in ("1c", "size", "label")); m = min(abs(val["fresh"]), val["ii bounded"]) / 2; mean = lambda X: np.array([X[i].mean(0) for i in q]); K = mean(base[:, :, j]); ci = lambda x: np.percentile(x[1:], [2.5, 97.5])
         A = K @ W; c, raw = mean(red[:, :, j]) @ W / A, mean(odd[:, :, j]) @ W / A; lo, hi = ci(c) + np.array([-1, 1]) * wide[n]; rl, rh = ci(raw) + np.array([-1, 1]) * wide[n]
         kn = v[:, j] * R["sigma"] / R["clock"]**2 * T**3 / 18; a = mean(red[:, 1:LG + 1, j]).sum(1) / K[:, 0]; e = a[1:].std(); k0 = kn[1:LG + 1].sum(); off = abs(a[0] - k0); st = "MISSED, measurement in doubt" if off > 3 * e + .5 * k0 else "met" if a[0] > 3 * e else "not contradicted, not resolved"
-        wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3 and st[0] != "M"
+        wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3
         out[n] = dict(c=c[0], ci=[lo, hi], raw=raw[0], raw_ci=[rl, rh], word=wd if ok else "no word", word_raw=wr, start=a[0], start_known=k0, start_error=e, start_word=st, rivals=val, curve=(mean(red[:, :, j])[0] / K[0, 0]).tolist(), curve_error=(mean(red[:, :, j])[1:] / K[1:, :1]).std(0).tolist())
         say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lags 1 to %d): %.2e +- %.1e, known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {wd, wr} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
     return out
@@ -48,7 +48,8 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
 
 def main_line(R):
     """one main line: all three sizes in both sets say the same"""
-    w = {R[s][n]["word"] for s in "AC" for n in NAMES}; return w.pop() if len(w) == 1 and "no word" not in w else "undecided"
+    c = [R[s][n] for s in "AC" for n in NAMES]; w = {x["word"] for x in c}; m = w.pop() if len(w) == 1 and "no word" not in w else "undecided"
+    return m + (" | START MISSED in %d of 6: measurement in doubt, no row of section 5" % k if (k := sum(x["start_word"][0] == "M" for x in c)) else "")
 
 
 def load(f):

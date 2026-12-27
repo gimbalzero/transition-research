@@ -18,9 +18,18 @@ Positive = with the turning of the main flow's paths. By symmetry the strain can
 **One thing is new: the nudge's own unevenness is taken out.** A random nudge isn't exactly round, so linear motion alone gives each window a turning that averages to zero. Every nudge can be made again from its seed and the stored spectrum (`nudge.py`; remade ones match the stored `specd` to 2e-7). Its exact linear answer, faded like the unsheared trace, is subtracted, minus the mean for a round nudge. This can't move the mean, only narrow the interval. The reading without it is printed beside.
 
 ## 3. What each rival gives
-The box's own spectra at birth, the clocks of the judged reading, S = 0.5 (`rivals.py`, `rivals.log`). In brackets: the change from the next coarser age step.
+The box's own spectra at birth, the clocks of the judged reading, S = 0.5 (`rivals.py`, `rivals.log`). The next coarser age step changes them by 0.00003 or less.
 
-RIVALTABLE
+| Set, waves | 1c | size | label, fresh as coded | fresh-p | core 2, bounded (2c) | core 2 (2a) | start, sum of lags 1 and 2 |
+|---|---|---|---|---|---|---|---|
+| A, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0037 | +0.0056 | +0.0072 | 3.3e-04 |
+| A, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0047 | +0.0065 | +0.0091 | 5.1e-04 |
+| A, 8 to 12.7 | -0.0001 | -0.0001 | -0.0001 | -0.0048 | +0.0063 | +0.0092 | 6.5e-04 |
+| C, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0041 | +0.0062 | +0.0081 | 4.0e-04 |
+| C, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0054 | +0.0073 | +0.0106 | 6.4e-04 |
+| C, 8 to 12.7 | -0.0000 | -0.0001 | -0.0001 | -0.0057 | +0.0071 | +0.0111 | 8.7e-04 |
+
+The start is given before viscous fading (v), at the box's own clock 1.
 
 - **1c, size, label** come from the judged programs' files, not from Ottilia's table. What they give isn't quite zero because S is finite.
 - **"Fresh" needs a correction.** As coded in `sheory.fresh` it gives zero. But that answer sticks out along its own moved wave, which no flow without divergence can do. Kept perpendicular, the same words give the negative number (`check_fresh.log`). So "fresh" as the box defines it gives zero (the judge says the same) and joins the three zero ways. The perpendicular version is a rival of its own, called fresh-p here. In xy the slip is 0.002, away from 1c; no judged word changes.
@@ -34,12 +43,12 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 |---|---|
 | **positive** | whole interval above 0 |
 | **negative** | whole interval below the lowest of 1c, size and label (about -0.0002) |
-| **small** | none of these, and whole interval within half the smallest value of a rival with a turning (about 0.002) |
+| **small** | whole interval within half the smallest value of a rival with a turning (0.0019 to 0.0028). Added to positive or negative where both hold: "positive, small" |
 | **undecided** | all else |
 
 - **Main line, one only:** all three sizes in both sets say the same word. Otherwise the main word is "undecided" and the six are printed one by one. The three sizes share their windows, so this is two independent sets, not six tests.
 - **Start line, a check on the measurement.** The sum over lags 1 and 2 (ages 0.048 and 0.096) over the trace at birth, against v sigma t³/18 (v = viscous fading). *Missed:* off by more than 3 standard errors plus half the known value. Half, because averages of three swirls at birth enter at S t⁴ and I can't bound them well. *Met:* not missed, and above 3 standard errors. *Else:* not resolved.
-- **A missed start accuses the measurement, not a theory:** that size gets "no word". It could accuse the paper only if the ruling on order S t³ fell; then the start line is dropped before the reading and the words stand alone.
+- **A missed start accuses the measurement, not a theory:** its word is printed but marked "measurement in doubt", and the main word then enters no row of section 5. It could accuse the paper only if the ruling on order S t³ fell; then the start line is dropped before the reading and the words stand alone.
 - "Hangs on it" is printed if taking out the nudge's part turns positive into negative or back.
 
 ## 5. What a word would and wouldn't mean
@@ -47,6 +56,7 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 |---|---|---|
 | positive | in this box the answer is turned the way the flow turns; 1c without cap, size and label are incomplete for a single swirl's answer at first order; fresh-p has the wrong sign | that core 2 is right or the cause; that 1c's transfer or stress is wrong, or by how much; which of 2a and 2c |
 | negative | the same three are incomplete; core 2 is refuted as the leading part at these ages | that fresh-p is right |
+| "positive, small" | a turning is there, no larger than its exact start alone could leave; nothing is shown for later ages | any support for core 2 |
 | small | no turning as large as half of what any rival with one asks; core 2 and fresh-p fail in size here | that it is zero, or that 1c is right |
 | undecided | the six words, one by one | any joint reading |
 
