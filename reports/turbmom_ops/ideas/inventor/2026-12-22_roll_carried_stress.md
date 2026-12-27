@@ -49,7 +49,7 @@ Families.
 - F3 rotating pipe: exactly zero for axisymmetric modes (Rayleigh-stable).
 - F4 (on paper only), F5, F6, F7, F8: zero, no rotation or curvature. No harm by construction.
 
-Ceiling. At large Ra this tends to the neutral core. R28 already imposed U' >= 2 Om on a mixing-length base and got unstable-wall errors of -6% to +19% in Re_tau (roughly twice that in C_f) for Ro <= 0.9. A perfect roll model does not remove the wall-layer error.
+Ceiling. At large Ra this tends to the neutral core. R28 already imposed U' >= 2 Om on a mixing-length base and got unstable-wall errors of -6% to +19% (corrected 2026-12-27: -1% to +19% where the solve converges, 8 of 14 cells) in Re_tau (roughly twice that in C_f) for Ro <= 0.9. A perfect roll model does not remove the wall-layer error.
 
 Differences from ledger negatives.
 - #105/#106: there, marginality set the whole nu_t from Tollmien-Schlichting or energy modes. Here it only sets the roll amplitude. But S-A below shows the same weakness: observed means are not marginal under the assumed operator.

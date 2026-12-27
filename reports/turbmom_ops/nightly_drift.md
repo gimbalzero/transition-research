@@ -531,22 +531,21 @@ Ro 0 (at Ro 0.35 u 0.0242 instead of 0.0484). At Ro 0 that state gives different
 normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 to 0.45); all printed table values come from 800 cells and agree on both classes. No time limit or load is involved.
 `turbmom_screen_rot.x86v3-haswell.log` is the emulated run; it equals GitHub's own output (artifact `replay-diffs-pool6`) byte for byte. The tolerance is unchanged.
 
-### Three repairs after main's run 51504277234 and the nightly 51563015536 (2026-12-24)
-- `turbmom_b1d_ke_old_states.py` reads source files from an older commit; the nightly replay checked out without history. It now fetches it, as the main CI does.
-- `turbmom_midlayer_budget_trends.py` took every Hoyas-Jimenez budget file in the folder; the Re_tau 180 set added on 2026-12-22 changed its output. It now names the three
-  cases its page reports (550, 950, 2000). The log is unchanged.
-- `turbmom_hst_dns_resume.py` ended before its second kill on a fast runner. It now saves every 1.8 s and kills 1 s after a save (6 s and 3 s before). The run compared, and the
-  bit-identical demand, are the same.
-- Main's pool 4 was cancelled at the 340-minute limit; splitting `turbmom_b1d_solver_sinkfloor.py` is under way.
+### Version 2 screens whose numbers hung on the free sign of computed modes (CI run 51902735325, pool3 and pool5, 2026-12-26)
+`turbmom_v2_plain_carrying.py` gave 1.2777 on AVX2 where the log has 0.1186. Not rounding: its test swirl is "mode 4 + half mode 5", and the relative sign of two computed modes is free, so the
+processor chose between two different swirls (the judge of that form had said so in D-form 4). **Scripts repaired:** both signs are now fixed by a stated rule that keeps the committed logs. Repeated here, native and emulated
+AVX2 give the logs exactly. `turbmom_v2_size_change.py` has the same swirl and the same repair. There even the word changed: demand (2), "settles within 2%", FAILS with the logged sign and holds with the
+other. So that word says nothing by itself; the pages carry a note.
+`turbmom_v2_plane_checks2.py` draws random fields in computed modes, so a changed sign gives another draw: 1.2 standard errors instead of 1.0, every word the same. It has a class reference,
+`turbmom_v2_plane_checks2.x86v3-haswell.log`, taken from GitHub's own output; the emulation here equals it. No tolerance was changed.
+The same run had 18 tests of `test_b1d_v1_free.py` red: `b1d/versions.md` said "M so far: about 5303" where the page program reads a bare number. The page is repaired, not the program.
 
-### Rough channel at 3200 intervals, Newton steps after acceptance (class reference, coordinator approval, 2026-12-24)
-`turbmom_b1d_solver_residual_rt8.py` takes five more Newton steps from an accepted state to see when rounding takes over. At 3200 intervals, smooth start, those steps amplify rounding on
-every machine, and the last one gives 19.140 on AVX-512 and 19.286 on AVX2 (run 51495927399, pool 2; emulation gives the same digits). The accepted state (19.31671919), every status and the
-grids to 1600 agree. The judge had named this script as likely to differ ([report](judge/b1d_class_logs_ke_residual_d.md)). `turbmom_b1d_solver_residual_rt8.x86v3-haswell.log` is the emulated run.
-
-### Result 106, configuration R5, two S-A solves that never settle (class reference, coordinator approval, 2026-12-25)
-The nightly 51769717408 (lane R5, AMD EPYC 9V74, AVX2) failed on three lines of `turbmom_r106_R5.log`: S-A plane wake 0.2704 instead of 0.1561, and the last spread of the S-A
-plane wake (0.311 instead of 0.598) and of the round jet (0.170 instead of 0.0578). Both solves end at the cap of 40000 iterations without meeting the stop test, so where they stop depends on rounding.
-Shown by running the two alone: AVX-512 gives the committed digits, the AVX2 emulation gives GitHub's. The log already marks both rows "[stop test not met]"; neither number is a result.
-`turbmom_r106_R5.x86v3-haswell.log` is the full emulated run. It differs beyond the tolerance from the committed log in those three lines only, and there it equals GitHub's printed lines. The run
-was resumed once after a container restart, from finished jobs saved whole; no job was continued half way. The tolerance, the committed log and the JSON are unchanged.
+### Result 28's variant solves that never met their conditions; Result 106, configuration R0 (coordinator approval, 2026-12-27)
+The nightly 52092783840 failed on AVX2 in two lanes. No code change is behind either; both outputs were reproduced here with the emulation.
+- `turbmom_rotating_channel.py` (pool7, one line): the last `fsolve` of 36 variant solves fails on each class and the script never checked it, so those printed numbers were no solutions. It now asks both
+  conditions to 1e-8, retries with scaled least squares, and prints "not converged" where that fails too. The published log was made again (the main-model columns are unchanged), R28's diagnostic lines are
+  corrected and say so, and `turbmom_rotating_channel.x86v3-haswell.log` is the emulated run: it differs in one cell (Re_b 5000, Ro 1.50, Ri+marginal), which converges on AVX-512 only.
+- `turbmom_r106_R0.py` (three lines): both S-A jets stop at the cap of 4000 iterations, already marked NOT CONVERGED where quoted, and one k-omega row differs by 1.3e-9 against the script's own 1e-9. It gets a
+  class reference from a full emulated run, as R5 did; until that is in, the R0 lane fails on AVX2 runners.
+The tolerance is unchanged in both.
+The reference is in (2026-12-27): `turbmom_r106_R0.x86v3-haswell.log` is the full emulated run, resumable from finished jobs saved whole; its three lines beyond the tolerance (the S-A plane-wake loop line and the k-omega and S-A comparison lines) equal those GitHub printed in that nightly.

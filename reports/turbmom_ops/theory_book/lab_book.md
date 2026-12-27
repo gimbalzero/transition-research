@@ -1523,3 +1523,150 @@ Core PARKED (judge); the four forms are closed on six-swirl nets at half memory.
 **Files.** `lines.md`, `report.md`, `series.py`, `redo.py`, `run40arc.py`, `anal_arc.log`, `toy.log`.
 
 **From the audit, by hand (Rosalinde).** Let s be the share of a swirl's memory loss that comes from partners, N the number of trios sharing it; each trio carries about s/N. Rings are about N² terms of size (s/N)². With random signs they sum to about s²/N and vanish; with signs set by geometry they can reach s². So many partners alone suppress nothing, and which case a fluid is isn't decided here. And "with many random partners the first rung is exact" is false: exact there is the pair equation with whole memories; one rate for each memory costs 2% in the median, up to 10%, whatever N is.
+
+## 12-27, what is in print on the candidate, the cap, the exact laws and the series (Friederun; entered by Ada)
+**Question.** Are these ours, and what do others already know that we should use?
+**Outcome.** `READ`, shallow: mostly abstracts and parts (`prior_art_reports/push_27_december.md`, with ratings). Nearest to the candidate: Ariki 2019, who treats the main flow as a small disturbance; ours keeps it whole. Nearest to the cap: Bowman, Krommes and Ottaviani 1993. They already say that C = G R alone doesn't keep averages possible.
+**Taught.**
+- *Their cure is stronger in time.* It makes the averages of all times possible together; ours only each birth with the present. It pays with a memory made of rates.
+- *The next order has been worked out with whole memories for small systems.* For stellar orbits (Flores and Fouvry 2025), expanding in the bare coupling gets worse at late age; expanding with the three-swirl answer solved for as well cuts the largest error from about .15 to .03, at 62 hours on 128 cores a round. Our rungs swung and grew in the same way, and used the bare coupling.
+- *Whether rings add or cancel in a fluid with very many partners isn't known.* In a one-dimensional cousin (noisy Burgers) single terms reach 100% and the sum changes by less than 5%, unexplained.
+- A dressed series can settle on a wrong answer; steps that shrink prove nothing.
+
+**Unsure.** Nearly all of it was read in part. Kraichnan 1964 and 1972 and Leslie 1973 aren't opened and could lower the rating of the candidate.
+**Next.** The same nets with the three-swirl answer solved for (Sieghild, on paper first).
+
+## 12-27, the three-swirl answer solved for, on nets of six (Sieghild)
+**Question.** The self-chosen series in the bare coupling swings and grows. In print the next order gets good once the three-swirl answer is solved for. Can that be written for our swirls with no number, with energy kept, and can we pay for it?
+
+**Reasoning.** Let û mark a nudge. Each swirl has C = <u u> and G = <u û>; each trio has a full vertex Γ with u or û on each leg.
+
+    G = 1/(-i w + n - S) ,   C = |G|² (2 n F + N)
+    S, N = c A x ( D_b D_c Γ )                      one bare and one full vertex, whole memories
+    Γ = γ + ∫ Γ Γ Γ D D D                           the ring of three, solved for
+    n_a (E_a - F_a) = c sum A_a T ,   T = D_a D_b D_c Γ at equal times
+
+Without the triangle this is the pair closure with whole memories. All of it follows from one functional, so T is one number for all three legs, and sum A = 0 keeps the energy. All index types of Γ are needed: without the noise types equal feeding and energy both fail.
+Four swirls live as long as their own memories multiplied. No number goes in, but a sentence does: crossed meetings are left out.
+In a steady state one triangle is one frequency integral, so a round costs (points)³ and not (ages)^5.
+
+**Outcome.** `HINT` (author's own word; three practice nets, one trio; no lines, the 40 not touched; `page.md`, `t8.log`). Larger twin error in ln h at half memory: 0.004, 0.075, 0.020, against 0.084, 0.251, 0.078 for whole-memory pairs. At a third: 0.013, 0.112, 0.020 against 0.105, 0.265, 0.116. The twin gap has the right sign on all, its size off by 14 to 49% on the two nets where it matters.
+About a minute a solve on six swirls. A wall at Re_tau 180: counted at 3e11 core hours a round, eleven powers of ten over the mark.
+
+**Broke on.** Slow carrying. One slow swirl carrying a trio must change nothing. At the strongest carrying tried the hand-down falls by 20% (pairs: 46%). Only the first order in the carrier's energy cancels.
+
+**Taught.**
+- A ring's lifetime can come from inside if two times are kept. The forms at one time had to be given it.
+- A coarse frequency range flatters: 65 points halved the error on the hardest net. Quote nothing below 129 against 257.
+- Follow the solution up from weak coupling. Cold starts blew up on cases that have an answer.
+- For real waves the same trio used three times adds nothing: its wave directions can't be matched. Only true rings remain.
+
+**Unsure.** Possible averages (no proof; none seen negative in a settled solve). Why one trio's solution ends near a memory of 0.2. Many rings with signs set by geometry: 10 to 28 swirls would tell, cheaply. How to read a vertex equation on the moving fluid.
+**Files.** `page.md`, `ring.py`, `ring.c`, `follow.py`, `t*.py`, `t*.log`, `cost.py`.
+
+## 12-27, ruling on the three-swirl answer (Gerhild, entered by Ada)
+**Question.** Are the equations of the entry above right?
+**Outcome.** `JUDGED`, sound with limits (`judge/push_three_swirl_answer_derivation.md`). The equations are exact through c^4 (checked on one trio and a net of six against the exact series); energy is kept by proof; equal feeding gives one temperature exactly, by the linear change
+
+    u -> -u(-t) ,   û -> û(-t) - u(-t)/F ,      since sum A_a u_a u_b u_c = 0
+
+(the reason printed before, a shift by du/dt, was wrong).
+**Corrects the entry above.**
+- Not only crossed meetings are left out. From seven vertices on, uncrossed ones are too. So stopping after one loop is a *choice*; no physical reason for it is known.
+- The solution of the one trio doesn't end near a memory of 0.2. The program had stopped; with smaller steps it goes on.
+- The wall is twelve to thirteen powers of ten out of reach at the number of frequencies we ask for, not eleven.
+- Slow carrying cancels at V² only at lowest order in the trio's own coupling. With x = carrying speed over loss rate, 6% of the hand-down is lost at x = 0.4, 22% at 0.8, 53% at 2 (pairs: 25, 47, 73%). In a fluid x is large for small swirls, so this form can't be used at fixed places.
+
+**Taught.** A program that stops isn't a solution that ends. Repeat with smaller steps before writing "no answer".
+**Unsure.** Possible averages: neither a failure nor a proof was found.
+
+## 27 December 2026: the three-swirl answer tested; do rings cancel among many partners? (Waltraud, examiner)
+**Question.** (A) Is the next order, with the full three-swirl answer solved for, clearly nearer than the pair closure on Osmund's 40 nets, and does it see the ring's sign? (B) With many rings whose signs come from geometry, do rings add up or cancel?
+
+**Reasoning.** Net: du_a/dt = -n_a u_a + c Σ_t A^t_a u_b u_c + f_a, Σ_a A^t_a = 0. Pairs: S_a = c² Σ A_a (A_b G_b C_c + A_c G_c C_b), blind to signs. Full vertex: S and N from Γ_t, with Γ_t = γ_t + (triangles of three Γ).
+With memory share s from partners and N equal partners, one trio carries c²A² ~ s/N. Repeats of the same trio then err by ~ s/N. Each trio sits in about N rings of size s/N: together ~ s if their signs agree (the error stays), ~ s/√N at random, and far less in the summed hand-down.
+So the error of pairs against N, at fixed s, decides it. Test nets: N points in space, wave k = p_j - p_i for each pair, flow odd in x, one direction e across k; trio k3 = k1 + k2:
+A_3 = (k3·e1)(e2·e3) + (k3·e2)(e1·e3), and likewise for A_1, A_2 with k1 = k3 - k2, k2 = k3 - k1; ΣA = 0. Every four points make a ring. Control: one random sign per trio, which leaves the pair closure untouched.
+
+**Outcome.** *Label: computed, examiner's lines fixed beforehand, on made-up nets only.*
+(A) ALIVE. Nearer on 40 of 40; median error of the worse twin 1.3% (pairs 9.6%, rung 2 6.6%); ring sign right on 22 of 22; an answer on all 40; C(w) and E positive throughout.
+(B) Rings cancel. At s = 0.5 the pairs' error falls 0.102, 0.070, 0.053, 0.037, 0.028, 0.019 for 2, 4, 6, 10, 14, 22 partners: as N_eff^-0.92 (0.82 to 1.01), scrambled signs -0.96 (0.85 to 1.04). At s = 0.65 the same outcome.
+The form at least halves the pairs' error on 12 of 13 such nets.
+
+**Broke on.** Nothing by the lines. Weak spots: large ring effects come out too small (-0.34 found as -0.26, -0.30 as -0.19); slow carrying, by the author's own test.
+
+**Taught.** 1. On like-sized waves, geometry gives rings no common sign that survives the sum: with many partners the pair closure with *whole memories* gets better by itself, by about 0.2/N_eff here. What is left there comes with random signs too (my reading: repeats of the same trio).
+2. So on these nets rings are no reason to give up pairs in a flow with many like-sized partners. If pairs fail there, look first at carrying by large swirls, at the share near 1, or at rates put for memories.
+3. The full vertex is a good yardstick at few partners. 4. Narrow frequency ranges can mislead badly where h is tiny (range 10 off by 1.2 in ln h on net 30).
+
+**Unsure.** Share near 1; swirls of very unlike size; both directions across a wave (coherent rings count about twice, my estimate); preferred ring shapes in a real flow; the size of the dropped crossed graphs; possible averages in time.
+
+## 12-27, audit of the ring test (Wendelin, entered by Ada)
+**Question.** Does the entry above show that rings cancel?
+**Reasoning.** With N partners of share s/N each, the pair closure's error at fourth order is
+
+    e = b s/N (same trio)  +  s K (mean ring product, N rings of s/N each)  +  a random rest
+
+K needn't fall with N. The size of the error can't show it; the *signed* mean of (geometric minus scrambled signs) can.
+**Outcome.** `AUDITED`, upheld with limits (`judge/push_three_swirl_answer_test_audit.md`). The test on the 40 nets stands. On wave nets a ring part stays: in ln h, -0.0024 ± 0.0010 at share 0.5, -0.0057 ± 0.0008 at 0.65, about -0.006 at 0.8, not falling between 16 and 24 points (the judge's new nets are screen-grade).
+**Corrects the entry above.**
+- "Rings cancel" becomes: rings nearly cancel in the total hand-down.
+- Taught 1 becomes: geometry leaves rings a small common part in the total hand-down: about 0.5% of it at shares 0.65 to 0.8, not falling between 16 and 24 points; with both directions perhaps twice that. The larger part of the pairs' error, about 0.2/N_eff, comes with random signs too and falls with partners (reading: repeats of the same trio).
+- Taught 2 becomes: so on these nets, up to share 0.8, rings cost pairs about half a percent in the total hand-down, and a few percent for the shortest waves. That alone is no reason to give up pairs; a flow is not tested.
+- The gain of the three-swirl answer on wave nets is no evidence about rings: the same trio alone gives most of it on the one net tried.
+
+**Taught.** Two errors of opposite sign make the size of an error look better than it is. Fix the statistic from the theory of the error, not from its size.
+**Next.** The part that stays, for endless partners and strong coupling, computed directly (Ludgera).
+
+## 2026-12-27: What is left of the rings when partners are infinitely many (Ludgera, examiner)
+**Question.** Pairs get better with more partners. Does their error go to zero, or does a part stay?
+**Reasoning.** Each partner trio's square goes like s/N, but N rings run through each trio, one for every choice of the fourth corner. At first order, with energies E and rates m,
+
+    T_ring(abc) = c^3 [A1_a Q(xy|bc) + A2_b Q(xz|ac) + A3_c Q(yz|ab)]/(m_a+m_b+m_c),   ring gain of k = 1/2 c Int d3p Int d3l A.T_ring
+
+which is all the exact fourth-order series has beyond pairs. The l-integral stays when N grows; repeats of one trio go like 1/N. Ring over pair hand-down is g s for given energies. A slow wave carries all three legs: its rings are equal and opposite to the memory loss in the pairs, so they must not be counted when memory is read on the moving fluid.
+**Outcome.** `TESTED` (exact random runs in boxes, both flow directions, 27 to 342 partner trios; not judged). Like-sized swirls: a part stays, -3.3% at share .85 and -2.1% at .9, up to about -5% at share .5; with random signs it is gone. Pairs hand over too much. The first-order integral foretells every box within 1.2 points. `HINT`: over an endless range of sizes the first ring term is of order one, and its sign depends on the cut between carrying and rings: can't tell.
+**Broke on.** Nothing broke for like sizes. The split "ring or carrying" broke at size ratios of 3 and up: it is exact only for a wave slow against both legs it links.
+**Taught.** (1) The earlier fall with 1/N was the repeats; its nets were too weak in rings by a factor of about four to show the rest. (2) At high share judge a closure with the true energies put in: with the same feed the supply fixes the hand-down and hides the fault. (3) More share doesn't mean more ring error, since energies even out, and at equal sharing rings vanish.
+**Unsure.** Steeper spectra at high share (first order says 8 to 14% in a narrow band); whether a pair closure on the moving fluid leaves a ring part of order one in a real cascade. One integral with the rings and the pair's own memory correction together would tell without a cut.
+
+## 12-27, audit of what is left of the rings (Irmengard, entered by Ada)
+**Question.** Does a part of the pair closure's error stay when partners are infinitely many, and how large is it?
+**Outcome.** `AUDITED`, upheld with limits (`judge/push_endless_partners_audit.md`). A part stays: the first-order integral is already the infinite box and isn't zero, and the boxes carry it to shares .85 and .9. The formula, the count and the smallest box were met by the judge's own programs.
+**Corrects the entry above.**
+- Like-sized swirls (within a factor 3), true energies put in: a part stays, 2 to 5%, pairs too strong; about 3.9% at share .85 (net B) and 2.5% at .9 (net A). With the same feed the miss is 0.3 to 0.7% there. With random signs under 1% is left. The first-order sum gives only about half for net A at high share.
+- A uniform slow flow turns all three legs alike: at first order its rings are equal and opposite to the memory loss in fixed-point pairs. What a closure on the moving fluid leaves out was not computed.
+- First order missed its trust line for net A.
+- Most of the earlier fall with 1/N was the repeats; a small staying part was there too.
+- More share doesn't mean more relative ring error, since energies even out. It doesn't go to zero at equal sharing.
+- Narrow bands with steep spectra: first order gives 8 to 14% for 1..2, 3 to 6% for 1..3.
+
+**Taught.** Give a staying part with the spread of the ways to read it, not with the noise of one way. "Small for like sizes" holds for memory read at a fixed point; for memory read on the moving fluid it isn't known.
+**Next.** The complete fourth order minus the closure on the moving fluid, in one integral without a cut (Hiltrud).
+
+## 12-27, does second order on fluid paths give the exact exchange in a sudden shear? (Kreszentia; rules by Gundula; AUDITED by Osanna, upheld with limits; the audit's corrections are in the text)
+**Question.** Put a box of swirls suddenly in uniform shear. Does the exchange among them, computed to second order along the sheared paths, with 1c's cap, stay near the exact one? And does its memory matter?
+
+**Reasoning.**
+
+    du_k/dt = L_k(t) u_k - i P_k(t) [k_j(t) (u_j u)_k],   k(t) moves with the shear     exact, cut to fixed labels, none entering
+    Y_k = R_k - (linear motion of the same start)                                    what partners have handed over
+    M^2 = |Y_form - Y_exact|^2 / |Y_exact|^2,  noise taken out by halves of the draws
+    form: R from C = G R along the paths, G answering with h, S and Z                  page.md (3) to (8)
+    memory off: h = S = Z = 0, G is linear motion alone
+
+The cut is no error of M: form and exact equations live on the same waves, and a trio counts only with all three inside. So a miss would be the form's own. "Near" says little by itself, since the linear motion feeds the exchange too; hence the rival without memory, with and without the cap. Lines fixed first: a miss is M >= .50 (lower end), follows is M <= .25 (upper end) and .05 better than memory off.
+
+**Outcome.** *Go on*, for the equations cut to these waves, with none entering. Eight cells (two starts, S tau0 = 2 and 4, 1 and 1.5 lifetimes): seven follow, none misses, one reads "averages near, memory not tested". M of the candidate is .09 to .15, at S = 0 .15 to .20. In four of the seven the cap alone would do it. In seven of the eight the cut flow isn't settled, so this isn't a statement on an uncut flow there. 1c and linear + h earn the same words. The answer rests on two addenda; under the first text there would be none.
+
+**Broke on.** Nothing in the form at these lines. Two check lines were missed: noise at short age, and the exchange sum (2.1e-12 against 1e-12), which is rounding in the cap. Both repeats met their lines.
+
+**Taught.**
+- At S tau0 = 4 a memory without partners, once capped, comes within .05 of the full one at 1 lifetime (the full one is still nearer) and hardly differs from it at 1.5 (lower ends .004 and -.005). A test of the memory needs the capped rival beside it; the uncapped one flatters.
+- Averages can't tell the candidate from 1c or linear + h here: they lie within .02 of each other in every counted cell. That is blindness, not equality: S and Z move these averages by about 2%.
+- Exact equations cut to the form's own waves make the cut harmless for the test, but not for the claim.
+- The cap's search for a direction breaks the mirror symmetry of waves that are their own image. Solving on all waves removes it.
+
+**Lessons of the gate** (Gundula, Osanna). A wave net that isn't settled is an error of the flow, not of the comparison, when form and exact flow are cut alike: test it on the distance itself. Write the repeat rule for a noisy check before the check. A closure's distance ruled by strong waves sets no limit on the momentum handed over. Print the rivals' words beside the candidate's: here they were the same.
+**Closed.** Nothing by my word. **Unsure.** Whether it holds with waves entering, later than 1.5 lifetimes, or at walls; whether S and Z help anywhere; at S tau0 = 2 h alone does as well.
+**Files.** `push/shear-averages/` (frozen, page, report, cells, logs).
