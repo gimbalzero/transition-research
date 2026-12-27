@@ -1,0 +1,28 @@
+from rides import *
+def h(k0,q0,wt,A):   # 2 sum (k.u)(k.eta)(Pq)(Pq)^T/m^2, all at time t
+    Q=len(q0); k=wave(np.tile(k0,(Q,1)),A); q=wave(q0,A); m=k+q; Lq=Lop(q,A)
+    P0=np.eye(3)-np.einsum('qi,qj->qij',q0,q0)/np.einsum('qi,qi->q',q0,q0)[:,None,None]
+    Eu=solve(lambda x:mul(Lq,x,'qij,qja->qia'),P0.astype(complex))
+    eta=solve(lambda x:Eu+np.einsum('ij,tqja->tqia',A,x),0*Eu[0])
+    a=mul(mul(Eu,k,'qia,qi->qa'),mul(eta,k,'qia,qi->qa'),'qa,qa->q'); y=mul(P(k),q,'qij,qj->qi')
+    a=mul(a,inv(mul(m,m,'qi,qi->q')),'q,q->q'); Y=mul(mul(y,y,'qi,qj->qij'),a,'qij,q->qij')
+    return -2*np.einsum('q,tqij->tij',wt,Y)
+k0=np.array([0,0,1.]); s=1e-3; rng=np.random.default_rng(1); p=np.diag([1,1,0.])
+def d(f,B): return p@((f(s*B)[2]-f(-s*B)[2]).real/(2*s))@p
+for r in (.5,1.0000001,3.):
+    for case in ('shear','strain','turn'):
+        B=rng.normal(size=(3,3)); B-=np.eye(3)*np.trace(B)/3
+        if case=='strain': B=B+B.T
+        if case=='turn': B=B-B.T
+        T=lambda A:nudge(k0,r*D,W,A,'tangent'); R=lambda A:nudge(k0,r*D,W,A,'ride'); H=lambda A:h(k0,r*D,W,A)
+        sg=-T(0*B)[1][0,0].real; t,ri,hh=d(T,B)/sg,d(R,B)/sg,d(H,B)/sg
+        print('%.1f %-7s exact %.3f | ride once + h/2: %.1e | ride twice %.3f | h alone %.3f'%(r,case,np.abs(t).max(),np.abs(t-ri-hh/2).max(),np.abs(t-2*ri).max(),np.abs(t-hh).max()))
+# lopsided partners: one direction of partner set, weights not round
+print('lopsided partner set (half of the shell weighted), rounds of one uneven crowd')
+for r in (.5,1.0000001,3.):
+    for nm,B in (('no flow',np.zeros((3,3))),('strain',None),('shear',np.array([[0,1.,.3],[0,0,.7],[0,0,0]]))):
+        if B is None: B=np.diag([1.,-2.,1.])+.3*(np.ones((3,3))-np.eye(3))
+        w2=W*(1+2*(D[:,0]*D[:,2]>0)+D[:,1]**2)
+        T=nudge(k0,r*D,w2,B,'tangent').real; R=nudge(k0,r*D,w2,B,'ride').real; H=h(k0,r*D,w2,B).real
+        n=lambda M:np.abs(p@M@p).max()
+        print('%.1f %-8s t1 miss %.1e  t2 miss %.1e of %.2e  t3 miss %.1e of %.2e'%(r,nm,n((T-R-H/2)[1]),n((T-R-H/2)[2]),n(T[2]),n((T-R-H/2)[3]),n(T[3])))

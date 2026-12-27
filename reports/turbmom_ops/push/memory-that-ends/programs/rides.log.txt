@@ -1,0 +1,7 @@
+judged exact: .5 (.418,2.833,1)  1 (2,2.2,1)  3 (3.088,1.765,1)
+0.5 tangent sigma 0.11945 A B C [0.4182 2.8327 1.    ] left 2.2e-15
+0.5 ride sigma 0.11945 A B C [-0.6237  3.8495  2.    ] left 1.9e-15
+1.0 tangent sigma 0.33333 A B C [2.  2.2 1. ] left 8.3e-16
+1.0 ride sigma 0.33333 A B C [1.25 3.1  2.  ] left 1.2e-15
+3.0 tangent sigma 0.50825 A B C [3.0883 1.7647 1.    ] left 8.7e-16
+3.0 ride sigma 0.50825 A B C [2.5901 2.564  2.    ] left 1.5e-15

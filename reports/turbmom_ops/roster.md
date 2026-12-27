@@ -260,7 +260,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Richlind** | judge: audit of rings and memory corrections in one integral | neutral | | done |
 | **Edelburg** | judge: audit of the end of memory between walls | neutral | | at work |
 | **Swantje** | writes out the simple form between walls and what it gives up | keeps two columns: what is exact, what is lost | | done |
-| **Irmela** | inventor: a memory that surely ends and still keeps the exact demand | looks for the step where a sign was lost | | at work |
+| **Irmela** | inventor: a memory that surely ends and still keeps the exact demand | looks for the step where a sign was lost | | done |
+| **Rosvita** | judge: Irmela's derivations on a memory that ends | neutral | | at work |
+| **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | at work |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | done |

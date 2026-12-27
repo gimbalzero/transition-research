@@ -1,0 +1,73 @@
+# second-order answer on paths, round partners on a shell, weak gradient A: tangent (exact) against energy-keeping "ride" (passive)
+import os; os.environ["OMP_NUM_THREADS"]="1"; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np
+N=5 # powers of t
+def mul(a,b,s):
+    r=None
+    for i in range(N):
+        for j in range(N-i):
+            c=np.einsum(s,a[i],b[j])
+            if r is None: r=np.zeros((N,)+c.shape,complex)
+            r[i+j]+=c
+    return r
+def inv(d):
+    r=np.zeros_like(d); r[0]=1/d[0]
+    for n in range(1,N): r[n]=-sum(d[i]*r[n-i] for i in range(1,n+1))/d[0]
+    return r
+def fac(f): return np.arange(1,N).reshape((-1,)+(1,)*(f.ndim-1))
+def integ(f,i0): r=np.zeros_like(f); r[0]=i0; r[1:]=f[:-1]/fac(f); return r
+def solve(rhs,i0):
+    x=np.zeros((N,)+i0.shape,complex); x[0]=i0
+    for _ in range(N): x=integ(rhs(x),i0)
+    return x
+def dt(f): r=np.zeros_like(f); r[:-1]=f[1:]*fac(f); return r
+def wave(k0,A): return solve(lambda k:-np.einsum('ji,tqj->tqi',A,k),k0.astype(complex))
+def kk(k): i=inv(mul(k,k,'qi,qi->q')); return mul(mul(k,k,'qi,qj->qij'),i,'qij,q->qij')
+def Lop(k,A): r=2*np.einsum('tqij,jl->tqil',kk(k),A); r[0]-=A; return r
+def P(k): r=-kk(k); r[0]+=np.eye(3); return r
+def nudge(k0,q0,wt,A,mode):
+    Q=len(q0); K=np.tile(k0,(Q,1)); k=wave(K,A); q=wave(q0,A); m=k+q
+    Lk,Lq,Lm,Pk,Pm=Lop(k,A),Lop(q,A),Lop(m,A),P(k),P(m)
+    I=np.tile(np.eye(3),(Q,1,1)).astype(complex)
+    E=solve(lambda x:mul(Lk,x,'qij,qjl->qil'),I)
+    Pq0=np.eye(3)-np.einsum('qi,qj->qij',q0,q0)/np.einsum('qi,qi->q',q0,q0)[:,None,None]
+    Eu=solve(lambda x:mul(Lq,x,'qij,qja->qia'),Pq0.astype(complex))
+    eta=solve(lambda x:Eu+np.einsum('ij,tqja->tqia',A,x),0*Eu[0])
+    g=E; T=(mode=='tangent')
+    uk=mul(Eu,k,'qia,qi->qa'); um=mul(Eu,m,'qia,qi->qa'); ek=mul(eta,k,'qia,qi->qa'); em=mul(eta,m,'qia,qi->qa')
+    src=mul(uk,g,'qa,qif->qiaf')
+    if T: gq=mul(g,q,'qif,qi->qf'); src=src+mul(gq,Eu,'qf,qia->qiaf')
+    src=-1j*mul(Pm,src,'qij,qjaf->qiaf')
+    v=solve(lambda x:mul(Lm,x,'qij,qjaf->qiaf')+src,0*src[0])
+    s2=mul(um,v,'qa,qiaf->qif')
+    if T: s2=s2-mul(mul(v,q,'qiaf,qi->qaf'),Eu,'qaf,qia->qif')
+    s2=-1j*mul(Pk,s2,'qij,qjf->qif')
+    w=solve(lambda x:mul(Lk,x,'qij,qjf->qif')+s2,0*s2[0])
+    W=w+1j*mul(em,v,'qa,qiaf->qif')-.5*mul(mul(ek,ek,'qa,qa->q'),g,'q,qif->qif')
+    if T:
+        e0=solve(lambda x:g+np.einsum('ij,tqjf->tqif',A,x),0*g[0]); e0q=mul(e0,q,'qif,qi->qf')
+        r=v+1j*mul(ek,g,'qa,qif->qiaf')+1j*mul(e0q,Eu,'qf,qia->qiaf')
+        e1=solve(lambda x:r+np.einsum('ij,tqjaf->tqiaf',A,x),0*r[0])
+        W=W-1j*mul(mul(e1,q,'qiaf,qi->qaf'),Eu,'qaf,qia->qif')
+    W=mul(Pk,W,'qij,qjf->qif'); G2=np.einsum('q,tqif->tif',wt,W)[:,None]; E1=E[:,:1]; L1=Lk[:,:1]
+    X=dt(G2)-mul(L1,G2,'qij,qjf->qif')
+    Ei=np.zeros_like(E1); Ei[0]=np.eye(3)
+    for n in range(1,N): Ei[n]=-sum(np.einsum('qij,qjl->qil',E1[i],Ei[n-i]) for i in range(1,n+1))
+    return mul(X,Ei,'qij,qjl->qil')[:,0]
+nq=20
+x,w=np.polynomial.legendre.leggauss(nq); ph=(np.arange(12)+.3)*2*np.pi/12
+D=np.array([[np.sqrt(1-c*c)*np.cos(f),np.sqrt(1-c*c)*np.sin(f),c] for c in x for f in ph]); W=np.repeat(w/2,12)/12
+if __name__=='__main__':
+    k0=np.array([0,0,1.]); s=1e-3; rng=np.random.default_rng(1); B=rng.normal(size=(3,3)); B-=np.eye(3)*np.trace(B)/3
+    e=(B+B.T)/2; o=(B-B.T)/2; p=np.diag([1,1,0.])
+    basis=np.stack([(e[2,2]*p).ravel(),(p@e@p).ravel(),(p@o@p).ravel()],1)
+    print('judged exact: .5 (.418,2.833,1)  1 (2,2.2,1)  3 (3.088,1.765,1)')
+    for r in (.5,1.,3.):
+        for mode in ('tangent','ride'):
+            f=2 if mode=='ride' else 1
+            q=r*D
+            if r==1: q=q*1.0000001
+            z=f*nudge(k0,q,W,0*B,mode); sig=-z[1][0,0].real
+            d=f*(nudge(k0,q,W,s*B,mode)[2]-nudge(k0,q,W,-s*B,mode)[2]).real/(2*s); d=p@d@p
+            c=np.linalg.lstsq(basis,d.ravel(),rcond=None)[0]
+            print(r,mode,'sigma %.5f'%sig,'A B C',np.round(c/sig,4),'left %.1e'%(np.abs(basis@c-d.ravel()).max()/sig),flush=True)

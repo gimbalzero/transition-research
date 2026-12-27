@@ -1,0 +1,19 @@
+0.5 shear   exact 1.744 | ride once + h/2: 9.4e-02 | ride twice 1.307 | h alone 1.251
+0.5 strain  exact 2.006 | ride once + h/2: 2.2e-01 | ride twice 1.205 | h alone 0.762
+0.5 turn    exact 0.018 | ride once + h/2: 2.6e-15 | ride twice 0.018 | h alone 0.018
+1.0 shear   exact 3.517 | ride once + h/2: 6.4e-01 | ride twice 2.001 | h alone 1.535
+1.0 strain  exact 3.386 | ride once + h/2: 7.6e-01 | ride twice 1.878 | h alone 0.770
+1.0 turn    exact 0.558 | ride once + h/2: 1.2e-15 | ride twice 0.558 | h alone 0.558
+3.0 shear   exact 3.050 | ride once + h/2: 5.7e-01 | ride twice 1.328 | h alone 0.726
+3.0 strain  exact 3.658 | ride once + h/2: 5.1e-01 | ride twice 1.640 | h alone 0.751
+3.0 turn    exact 0.144 | ride once + h/2: 3.1e-15 | ride twice 0.144 | h alone 0.144
+lopsided partner set (half of the shell weighted), rounds of one uneven crowd
+0.5 no flow  t1 miss 4.2e-16  t2 miss 0.0e+00 of 0.00e+00  t3 miss 0.0e+00 of 0.00e+00
+0.5 strain   t1 miss 4.2e-16  t2 miss 1.7e-01 of 1.63e+00  t3 miss 7.3e-01 of 2.38e+00
+0.5 shear    t1 miss 4.2e-16  t2 miss 3.7e-02 of 4.95e-01  t3 miss 4.0e-02 of 3.60e-01
+1.0 no flow  t1 miss 8.3e-16  t2 miss 0.0e+00 of 0.00e+00  t3 miss 0.0e+00 of 0.00e+00
+1.0 strain   t1 miss 8.3e-16  t2 miss 8.0e-01 of 3.10e+00  t3 miss 2.0e+00 of 3.60e+00
+1.0 shear    t1 miss 8.3e-16  t2 miss 9.6e-02 of 1.08e+00  t3 miss 2.5e-01 of 4.79e-01
+3.0 no flow  t1 miss 8.9e-16  t2 miss 0.0e+00 of 0.00e+00  t3 miss 0.0e+00 of 0.00e+00
+3.0 strain   t1 miss 8.9e-16  t2 miss 1.4e+00 of 5.31e+00  t3 miss 7.8e-01 of 7.35e+00
+3.0 shear    t1 miss 8.9e-16  t2 miss 2.9e-01 of 1.11e+00  t3 miss 5.2e-01 of 8.44e-01

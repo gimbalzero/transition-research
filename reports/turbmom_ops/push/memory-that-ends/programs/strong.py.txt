@@ -1,0 +1,44 @@
+# all ages, simple shear S=1, given round partners moving linearly (never forget), viscosity nu: does the half that isn't a ride only take?
+import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, sys
+from rides import D,W
+A=np.zeros((3,3)); A[0,1]=1.
+es=np.einsum
+def pr(k): return np.eye(3)-es('...i,...j->...ij',k,k)/es('...i,...i',k,k)[...,None,None]
+def lo(k,nu): k2=es('...i,...i',k,k)[...,None,None]; return -A+2*es('...i,...j,jl->...il',k,k,A)/k2-nu*k2*np.eye(3)
+def run(k0,q0,wt,nu,T,n,mode):
+    Q=len(q0); tan=mode=='tangent'; dtt=T/n
+    y=[np.eye(3), pr(q0).copy()]+[np.zeros((Q,3,3))]+[np.zeros((Q,3,3,3)),np.zeros((Q,3,3)),np.zeros((3,3)),np.zeros((Q,3,3,3))]
+    # g, u(q,i,a), eta, V(q,i,a,f), w(q,i,f), e0(i,f), e1(q,i,a,f)
+    def wv(t): M=np.eye(3)-A.T*t; k=M@k0; q=q0@M.T; return k,q,k+q
+    def f(t,y):
+        g,u,et,V,w,e0,e1=y; k,q,m=wv(t); uk=es('qia,i->qa',u,k); um=es('qia,qi->qa',u,m)
+        src=es('qa,if->qiaf',uk,g); 
+        if tan: src=src+es('qf,qia->qiaf',es('if,qi->qf',g,q),u)
+        s2=es('qa,qiaf->qif',um,V)
+        if tan: s2=s2-es('qaf,qia->qif',es('qiaf,qi->qaf',V,q),u)
+        r=0*V
+        if tan: r=es('ij,qjaf->qiaf',A,e1)+V-es('qa,if->qiaf',es('qia,i->qa',et,k),g)-es('qf,qia->qiaf',es('if,qi->qf',e0,q),u)
+        return [lo(k,nu)@g, lo(q,nu)@u, u+es('ij,qja->qia',A,et), es('qij,qjaf->qiaf',lo(m,nu),V)+es('qij,qjaf->qiaf',pr(m),src),
+                es('ij,qjf->qif',lo(k,nu),w)-es('ij,qjf->qif',pr(k),s2), g+A@e0, r]
+    ts=np.linspace(0,T,n+1); G2=[];E=[];L=[]
+    for i,t in enumerate(ts):
+        g,u,et,V,w,e0,e1=y; k,q,m=wv(t); ek=es('qia,i->qa',et,k); em=es('qia,qi->qa',et,m)
+        X=w+es('qa,qiaf->qif',em,V)-.5*es('qa,qa,if->qif',ek,ek,g)
+        if tan: X=X-es('qaf,qia->qif',es('qiaf,qi->qaf',e1,q),u)
+        G2.append(pr(k)@es('q,qif->if',wt,X)); E.append(g); L.append(lo(k,nu))
+        if i==n: break
+        a=f(t,y); b=f(t+dtt/2,[p+dtt/2*z for p,z in zip(y,a)]); c=f(t+dtt/2,[p+dtt/2*z for p,z in zip(y,b)]); d=f(t+dtt,[p+dtt*z for p,z in zip(y,c)])
+        y=[p+dtt/6*(z1+2*z2+2*z3+z4) for p,z1,z2,z3,z4 in zip(y,a,b,c,d)]
+    G2=np.array(G2);E=np.array(E);L=np.array(L); X=np.gradient(G2,dtt,axis=0,edge_order=2)-L@G2
+    Y=np.swapaxes(E,1,2)@X; J=np.concatenate([np.zeros((1,3,3)),np.cumsum((Y[1:]+Y[:-1])/2*dtt,0)]); return ts,J
+if __name__=='__main__':
+    n=int(sys.argv[1]) if len(sys.argv)>1 else 48; sub=slice(None)
+    for nu in (0.,.05):
+      for r in (.5,1.0000001,3.):
+        for k0 in ([1,0,0],[0,0,1.],[.7,0,.7],[.7,.7,0],[.6,-.5,.6]):
+            k0=np.array(k0,float); o=[]
+            tm=run(k0,r*D,W,nu,4.,n,'tangent')[1]; ri=run(k0,r*D,W,nu,4.,n,'ride')[1]
+            b=np.linalg.svd(pr(k0))[0][:,:2]
+            ev=lambda M:np.linalg.eigvalsh(b.T@(M+M.T)@b/2)
+            print(nu,'%.1f'%r,k0,' '.join('St=%g exact(%.2g %.2g) ride(%.2g %.2g) rest(%.2g %.2g) |'%((n*4/n*i/4*1,)+tuple(ev(tm[i*n//4]))+tuple(ev(ri[i*n//4]))+tuple(ev((tm-ri)[i*n//4]))) for i in (1,2,4)),flush=True)

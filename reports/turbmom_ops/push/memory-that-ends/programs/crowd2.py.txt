@@ -1,0 +1,20 @@
+# can the other half (exact minus one ride) be a pure loss -O(t)^T c(t), c = what O has gathered, with a stretching s of the gathered part?
+from rides import *
+def half(k0,q0,wt,A,s):
+    Q=len(q0); k=wave(np.tile(k0,(Q,1)),A); q=wave(q0,A); m=k+q; Lq=Lop(q,A); Lk=Lop(k,A)
+    P0=np.eye(3)-np.einsum('qi,qj->qij',q0,q0)/np.einsum('qi,qi->q',q0,q0)[:,None,None]
+    Eu=solve(lambda x:mul(Lq,x,'qij,qja->qia'),P0.astype(complex))
+    im=inv(mul(m,m,'qi,qi->q')); st=mul(mul(m,np.einsum('ij,tqj->tqi',(A+A.T)/2,m),'qi,qi->q'),im,'q,q->q')  # m.e.m/m^2
+    uk=mul(Eu,k,'qia,qi->qa'); O=mul(uk,mul(P(k),q,'qij,qj->qi'),'qa,qi->qai')   # without 1/|m|, put 1/m^2 symmetrically: O' = O/|m|
+    # |m| handled through b=|m| c :  c'=-c L_k + s st c + O/|m|  => b'= -b L_k + (s-1) st b + O   (d|m|/dt=-st|m|)
+    b=solve(lambda x:-mul(x,Lk,'qai,qij->qaj')+(s-1)*mul(st,x,'q,qai->qai')+O,0*O[0])
+    return -np.einsum('q,tqij->tij',wt,mul(mul(O,b,'qai,qaj->qij'),im,'qij,q->qij'))
+k0=np.array([0,0,1.]); s0=1e-3; rng=np.random.default_rng(4); p=np.diag([1,1,0.])
+def d(f,B): return p@((f(s0*B)[2]-f(-s0*B)[2]).real/(2*s0))@p
+for r in (.5,1.0000001,3.):
+    B=rng.normal(size=(3,3)); B-=np.eye(3)*np.trace(B)/3
+    sg=-nudge(k0,r*D,W,0*B,'tangent')[1][0,0].real
+    rest=d(lambda A:nudge(k0,r*D,W,A,'tangent')-nudge(k0,r*D,W,A,'ride'),B)/sg
+    h0=d(lambda A:half(k0,r*D,W,A,0),B)/sg; h1=d(lambda A:half(k0,r*D,W,A,1),B)/sg-h0
+    s=(h1*(rest-h0)).sum()/(h1*h1).sum()
+    print('%.1f rest %.3f best s %.4f left %.1e | s=0 %.1e'%(r,np.abs(rest).max(),s,np.abs(rest-h0-s*h1).max(),np.abs(rest-h0).max()))
