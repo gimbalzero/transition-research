@@ -52,8 +52,12 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Second code for (1) to (8), typed from the page in 3x3 matrices by me, trios dropped, all seven forms, net of 26 waves, S = 1.7, made-up start | `logs/check_second.log` | see log: the gap falls with the square of the step. *I had read `joined.c` before, so it isn't blind* |
 | Partners off against an adaptive integrator (line: 1e-6), and the closures' linear steps; energy made by partners; partners' part against a direct sum over trios; order of the steps | `logs/check_draws.log` | see log |
 | Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | see log |
-| **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. MISS, by noise. Nothing exact goes on until the coordinator decides** |
+| **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. MISS, by noise. Nothing exact goes on until the coordinator decides** (told 11:09 UTC, with the judge since; this first outcome stays here whatever is ruled) |
 | C8 at S tau0 = 4 | - | not run |
+
+**Reading program tried on made-up draws** (a closure's Y plus noise, never exact ones), d = 1, start I: the words and the whole-answer logic come out as frozen. In that trial I saw M of the closures against the candidate in one cell in shear (S tau0 = 2, 1 tau0); not saved, not in any log.
+
+**Settling, d = 1, start I** (`logs/settle_I_1.log`): steps are fine everywhere (.002 or less). Labels 3 against 4 are fine at S = 0; in shear they are over .03 at 1.5 tau0 for all forms but the trivial one, and at S tau0 = 4, 1 tau0 for memory off only.
 
 ## 6. Hashes
 See `run/HASHES`, written at each push of the programs.

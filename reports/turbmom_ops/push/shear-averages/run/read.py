@@ -1,4 +1,4 @@
-"""M as in C7, its errors and the words of C9. Reads local files, prints M (three groups), errors, yes/no. usage: read.py early start | settle start | cells start | whole"""
+"""M as in C7, its errors and the words of C9. Reads local files, prints M (three groups), errors, yes/no. usage: read.py early start [shears] | settle start [d] | cells start | whole"""
 import sys, json, numpy as np
 from cells import *
 import closures as cl, draws as dr
@@ -19,7 +19,7 @@ FS=['candidate','1c','linear+h','round','memory off, cap','memory off, no cap','
 def settle(which,d,sh,form):                                 # changes of Y over |Y| (labels, ages) at 1 and 1.5 tau0; waves missing in the smaller net count as empty
     kn,mu,Y=clos(which,d,sh,form,NET[d],48); _,_,Y72=clos(which,d,sh,form,NET[d],72); kl,_,Yl=clos(which,d,sh,form,NET_LOW[d],48); ix={tuple(k):i for i,k in enumerate(kn)}; F=np.zeros_like(Y); F[:,[ix[tuple(k)] for k in kl]]=Yl
     w=mu[:,None]*W6; nz=lambda y:np.sqrt((w*y*y).sum((1,2))); return nz(Y-F)/nz(Y),nz(Y72-Y)/nz(Y72)
-def show(r): return '%.3f [%.3f, %.3f]'%r
+def show(r): return '%.3f [%.3f, %.3f]'%(r[0],max(r[1],0),r[2])
 if __name__=='__main__':
     what=sys.argv[1]
     if what=='early':                                       # C8
@@ -31,7 +31,7 @@ if __name__=='__main__':
             for f in Y: m,l,u=ends(o[f],0.); print('C8 start',which,'d 1 S tau0',sh,'age .125 tau0 %-10s'%f,'M',show((m,l,u)),'half width %.3f'%((u-l)/2),'closure change 12 to 24 ages %.4f'%ch[f],'| M <= .05 and half width <= .02:','yes' if m<=.05 and (u-l)/2<=.02 else 'NO',flush=True)
     if what=='settle':
         which=sys.argv[2]
-        for d in (1,2):
+        for d in ([int(sys.argv[3])] if len(sys.argv)>3 else (1,2)):
             for sh in (0,2,4):
                 for f in FS:
                     if sh==0 and f in ('round','trivial'): continue
