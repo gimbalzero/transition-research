@@ -1,4 +1,9 @@
 # Strong shear against a true average: second setting (Gislind, 27 December 2026)
+**Audited: upheld with limits (Mathilda, `judge/push_strong_shear_audit.md`, 27 December). Where the text below says more, these words hold:**
+- *Read on paths,* with given partners that move linearly, never forget and have their energy held, the exact average answer still has a stretch of .45 at (1,0,1) and .27 at (1,0,0) at 2 tau0 (draws ± .04 and ± .02, net at most .04). Linear motion and the answers with h alone are below .04 there. The same draws read at fixed places fall to .014 and .010. Looked at afterwards; a property of this set-up, not of a real flow.
+- At (1,0,0) the form's answers with the two partner averages differ by .26 at 2 tau0; the exact stretch is .27. No line was set. C = G R only looks like a match there: its miss at 2 tau0 is .110.
+- Nothing here speaks for or against the form, at either wave.
+
 **Word: No decision.** Every check is met; neither line is. PROVISIONAL until audited.
 *The first setting, k = (1,0,1), ended with no decision. This is a second wave of the same flow, taken because the form settles there; lines .5 and .25 are our choice, made after a neighbouring case and the first setting's small cuts had been seen.*
 

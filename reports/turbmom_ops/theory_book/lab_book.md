@@ -1190,3 +1190,26 @@ holds for that box only. Trios of neighbouring bands with a wave under 35 wall u
 - Code every frozen check, and print no word if one is missing.
 
 **Unsure.** Everything about the form in strong shear. A second setting is planned, form alone first.
+
+## 12-27, the next form in strong shear, second setting (Gislind's run, Hedda's gate, Mathilda's audit; entered by Ada)
+
+**Question.** The same as in the first setting, at a wave where the form alone is first shown settled.
+
+**Reasoning.** One solve of the form gives the answers of all waves, so the flow stays and only the nudge changes. The order (0,0,1), (0,1,1), (1,0,0) was fixed beforehand. For the two waves that shear doesn't tilt, linear motion alone makes the peak 10 to 15 times larger, on both sides, and can hide a miss; a second measure on the part shear doesn't feed was ready for them.
+
+**Outcome.** `JUDGED`, upheld with limits: **no decision, all checks met.** Only (1,0,0) settles, narrowly. The miss E to 2 tau0 is .26 to .31 with the partners' averages as given and .07 to .13 with C = G R; "dead" asked for .5 or more from both, "not killed" for .25 or less from both. The two settings are never pooled, and nothing in them speaks for or against the form.
+
+*Looked at afterwards, no line:*
+- Read on paths, with given partners that move linearly, never forget and have their energy held, the exact average answer still has a stretch of .45 and .27 at 2 tau0 at the two waves. Linear motion and the answers with h alone are below .04 there. At fixed places the same draws fall to about .01.
+- The form's answers with the two partner averages differ by .26 at 2 tau0, where the exact stretch is .27.
+- Partners of fixed size instead of Gaussian gave no difference we could see at (1,0,1) (upper end .084 of the peak). That isn't "pair averages are enough".
+
+**Broke on.** The picture behind the test, "the form comes back where the truth dies". In this set-up the truth read on paths doesn't die, so the question is how large the late part is.
+
+**Taught.**
+- Choosing a wave because the form settles there leans towards forms that don't come back. Say so beside the word.
+- Ask what linear motion alone does to a measure before using it.
+- Two readings of one flow, on paths and at places, can differ thirtyfold at late age. Name the reading in every sentence.
+- Given partners that never forget are a set-up of our own. A flow whose partners fade by the form's own rule is the next test, not a third wave of this one.
+
+**Unsure.** Why one partner average gives the smaller E at this wave; waves with a streak's shape; everything about walls.

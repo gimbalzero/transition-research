@@ -1,3 +1,5 @@
+> **As handed in. The audit corrected eight sentences (`judge/push_strong_shear_audit.md`, point 7); the lab book holds the corrected version.**
+
 ## 12-27, strong shear against a true average, first setting (Gislind)
 
 **Question.** Does the next form's scattered part come back at S tau0 = 8 where the exact average answer dies?

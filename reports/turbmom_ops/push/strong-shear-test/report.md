@@ -1,4 +1,8 @@
 # Strong shear against a true average: first setting (Gislind, 27 December 2026)
+**Audited: upheld with limits (Mathilda, `judge/push_strong_shear_audit.md`, 27 December). Where the text below says more, these words hold:**
+- *Read on paths,* with given partners that move linearly, never forget and have their energy held, the exact average answer still has a stretch of .45 at (1,0,1) and .27 at (1,0,0) at 2 tau0 (draws ± .04 and ± .02, net at most .04). Linear motion and the answers with h alone are below .04 there. The same draws read at fixed places fall to .014 and .010. Looked at afterwards; a property of this set-up, not of a real flow.
+- At (1,0,1), partners of fixed size gave no difference we could see: .028 of the peak, upper end .084, net error apart. No sentence follows about pair averages being enough.
+
 **Word: NO DECISION, final for this setting.** PROVISIONAL until audited. *The lines .5 and .25 are our choice, made after a neighbouring case had been seen.*
 
 **Question.** Does the scattered part of the next form ((3) to (8), full answers, no cap) come back at S tau0 = 8 where the exact answer dies?
