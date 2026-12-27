@@ -1,11 +1,11 @@
 # A test bench for pair-average closures on a plane channel: report (Emmeline)
-**DRAFT, 26 December, 22:38 UTC.** RT6 and the late checks of RT1 (RT2x, RT5x, RT1w) aren't read. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
+**Final, 27 December, 08:23 UTC.** Every run is read. Judged: RT1, RT2, RT4, RT5, RT4x, RT6, births; **not judged yet:** the late checks RT5x, RT1w, RT2x. Everything on form 1c is screen-grade: one coarse net, one small box, Re_tau 150.
 
 ## The answer in five lines
 1. The bench works: it solves a channel, mean flow included, for a closure with fading or without; a second program from the page alone agrees within 0.05% in energy and 0.003% in bulk velocity.
 2. **There is no answer about form 1c on a wall yet.** Three searches for its steady state gave "didn't settle", "no answer" and "died" (the last by a line, not by reaching rest).
 3. Where it stops: a search changes its state in ways form 1c itself never would, and with the cap in, it stalls far from the first lines. Without the cap the same search nearly closes, with averages that stay negative.
-4. So form 1c was followed in real time. **RT1, with its memory cut at 1.5 units: "lives for 20 units"** ([rt1_reading.md](rt1_reading.md)), as the exact equations on the same waves do, but with about 28% more energy. Judged: upheld with limits ([audit_real_time.md](audit_real_time.md)); of the checks only the longer window reaches the stretch that decides the word, t = 10 to 20: with 3 units, RT4x, the word is the same (within 3.0%, with larger swings; judged: upheld with limits, [audit_window3.md](audit_window3.md)). No steady state, and nothing about form 1c with its whole memory: RT6 drops nothing but ends at t = 10; going on to 20 takes about 42 hours ([rt6x_plan.md](rt6x_plan.md)).
+4. So form 1c was followed in real time. **With its memory cut at 1.5 units: "lives for 20 units"** (RT1), as the exact equations on the same waves do, but with about 28% more energy ([audit_real_time.md](audit_real_time.md)). A cut at 3 units (RT4x), a finer border and births whole give the same word; half the step, to t = 17 only, stays within 2.6%. **But RT6, which keeps every birth, agrees with neither cut to t = 10** (largest <uv> off by up to 8.9% and 7.2%, line 5%): the course of this one history depends on the cut ([audit_whole_memory.md](audit_whole_memory.md)). Past t = 10 that is untested, and by decision stays so ([rt6x_plan.md](rt6x_plan.md)). No steady state.
 5. Nothing here speaks of friction, of version 1, of any row, or of whether 1c has a steady state.
 
 ## What was built
@@ -60,7 +60,10 @@ A1 and N differ only in the cap. Whether its kink, the border or a state that re
 | RT4 (window 3), RT5 (border 1e-8), to t = 5 | read | ran to their end; within 2.2% and 0.05% of RT1 |
 | RT2 (half step), to t = 8 | read | ran to its end; within 1.7% of RT1 (line 5%) |
 | RT4x (window 3), to t = 20 | read, judged | "lives for 20 units"; within 3.0% of RT1 at any time from t = 2 |
-| RT6 (nothing dropped), to t = 10; [late checks](late_checks.md) RT2x, RT5x, RT1w | running | not read |
+| RT5x (border 1e-8), to t = 20 | read | "lives for 20 units"; within 0.06% of RT1 |
+| RT6 (every birth kept), to t = 10 | read, judged | ran to its end; **RT1 and RT4x don't agree with it** (8.9%, 7.2%) |
+| RT1w (births whole, as form 1c is written), to t = 20 | read | "lives for 20 units"; within 0.06% of RT1; no average below zero; with RT5x: [audit_late_checks.md](audit_late_checks.md) |
+| RT2x (half step), to t = 17.3, stopped by the clock | read | none of its own; within 2.6% of RT1, from t = 10 on 2.2%: [audit_half_step.md](audit_half_step.md) |
 | C-exact, the exact equations on the same waves | Cressida's, 128 draws | "lives for 20 units" |
 
 What the control taught: swirls that nothing keeps up take 22 units to be called "died", and their energy rises for a while. **"No answer" at t = 20 must not be read as "not dying".**
@@ -81,7 +84,7 @@ One evaluation of 1c in a search: about 10 s (28 modes, 7 x 7 waves). One step i
 - "Possible steps" was run once (V-A1) before a judge found that it makes energy.
 - I called a momentum line impossible on 28 modes; that was overstated. I also said a log was pushed when git was ignoring its folder.
 
-## For whoever goes on
+## For whoever goes on: [handover.md](handover.md)
 1. Start a search from a real-time state, not from a made-up one, and with births whole.
 2. Test the search in factors on a hard state first ([hard_state.md](hard_state.md)). Real-time states have averages slightly below zero; raising them by hand throws those motions far out of balance.
 3. Keep the basis with every saved state: its signs depend on the processor type (`tools/v2_bench_basis.py`).

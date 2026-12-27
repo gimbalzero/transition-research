@@ -1,5 +1,7 @@
 # For a gate: RT6x, form 1c with nothing dropped, on from t = 10 to 20 (Emmeline, 26 December)
-**Nothing is started or built. RT6 stays as frozen and gets its word at t = 10 first.** Written with RT1 and RT4x read, and no word or value of RT6.
+**NOT RUN, decided 27 December by the coordinator,** neither this (42 h) nor a restart with births whole (60 h). *Reason:* form 1c without its cap breaks an exact demand under shear at its own order (`judge/push_shear_exact_derivation.md`), a next form is being tested, and the answer would be about an equation that is being left. "Lives for 20 units" stays said of the cut runs only. The page is kept as written:
+
+**Nothing is started or built. RT6 stays as frozen and gets its word at t = 10 first.** Written with RT1 and RT4x read, and no word or value of RT6. *Since then (27 December, 01:41 UTC): RT6 ended at 01:39 with guard, WORD line and "ran to its end", so the launch condition is met; it agrees with neither cut run ([audit_whole_memory.md](audit_whole_memory.md)). **The lines below can't be used as they are** (Hartwig, `judge/push_bench_whole_memory_audit.md`, section 7): RT4x is already 5.6% off at t = 10, so "lives, within the lines of both" can't happen; that section lists what a new plan needs. Not rewritten before the coordinator decides, after RT1w.*
 
 **Why.** "Lives for 20 units" is read from t = 10 to 20, and RT6 ends at 10 (audit of RT4x). So no run says whether swirls last there with the whole memory.
 
@@ -33,7 +35,7 @@ A copy of RT6's state goes on: same program, step 0.02, border 1e-6, birth rule;
 
 ## What the judge and the coordinator must settle
 1. **Does RT6x need the closed figures?** It drops nothing, so P has nothing to measure for its own word: section 4a's first point asks P only of RT1 and RT4x. But the same section now ends "nothing is said of form 1c itself" until the owner has answered. I don't read my way round that: it needs a ruling, and the owner's answer counts first.
-2. **The birth rule.** If RT1w "depends on the birth rule", 42 hours with the bench's rule are badly spent, and the run nearer to form 1c would start again from t = 0: about 60 hours. RT1w is due about 03:00 UTC, an hour after RT6. **I advise to wait for it before a launch.**
+2. **The birth rule.** If RT1w "depends on the birth rule", 42 hours with the bench's rule are badly spent, and the run nearer to form 1c would start again from t = 0: about 60 hours. RT1w is due about 03:00 UTC, an hour after RT6. **I advise to wait for it before a launch.** *(27 December, 03:01 UTC: RT1w gives the same word, within 0.06% of RT1, with the memory cut at 1.5. So this reason against going on from RT6's state falls away; the half step, RT2x, is still open.)*
 3. **May a run go past the push's clock?**
 
 **My advice:** worth it only if "form 1c with its whole memory lives" is needed for a decision. It would say nothing on why the energy is 26 to 30% too high, which is the larger open question.

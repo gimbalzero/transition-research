@@ -51,4 +51,29 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 | RT2x | Evariste | 19:12:26 | 038a5f57 | first launch; RTcheck matched; basis the same at all 150 births held |
 | RT5x | Leander | 19:12:00 | 038a5f57 | the same; basis the same at all 75 births held |
 | RT1w | Philibert | 19:12:11 | 038a5f57 | the same; from the start, no state loaded |
-| RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; from the message of Evariste, the new log lines not pushed yet |
+| RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; seen in the log (70714d51) |
+| RT2x, third | Evariste | 02:17:18, 27 December | 038a5f57 | the container restarted about 02:17 and stopped the run at t = 13.41; same command, resumed there; basis the same at all 150 births held; seen in the log (64883ac0) |
+
+## Results, each entered after its guard line and WORD line were seen
+**RT5x, border 1e-8, to t = 20** (0ca0963c on `claude/push-rt5`; ended 00:05 UTC on 27 December, one launch, no restart; read 00:06). Row guard clear. **Word: "lives for 20 units"**, as RT1.
+| Against RT1 | Energy | Largest <uv> | Line |
+|---|---|---|---|
+| any time, t = 1 to 10 | 0.06% | 0.05% | within 5% |
+| any time, t = 10 to 20 | 0.04% | 0.04% | within 5% |
+| slopes, t = 10 to 20, a unit | +0.0017 (RT1 +0.0016) | +0.0019 (+0.0019) | within 0.01 |
+
+**Outcome by the table:** the sentence on RT1 now says "a finer border was tested to t = 20, with the memory cut at 1.5 only" (last words: Hartwig, 27 December). Budget missed by at most 0.03% in any unit; no negative averages after t = 1, where RT1 had at most -1.9e-8 of the largest: those were the border's. **It says nothing on step, births or window,** and the word hangs on the end time as RT1's does. [Numbers](run_logs/late_compare.log).
+
+**RT1w, births whole, to t = 20** (400d633 on `claude/push-rt1`; ended about 03:00 UTC on 27 December, one launch, no restart; read 03:01). Row guard clear. **Word: "lives for 20 units"; RT1's, beside it as condition 6 asks: "lives for 20 units".**
+| Against RT1 | Energy | Largest <uv> | Line |
+|---|---|---|---|
+| any time, t = 1 to 10 | 0.06% | 0.04% | within 5% |
+| any time, t = 10 to 20 | 0.04% | 0.04% | within 5% |
+| slopes, t = 10 to 20, a unit | +0.0017 (RT1 +0.0016) | +0.0019 (+0.0019) | within 0.01 |
+
+**Outcome by condition 6:** "births whole gives the same word to t = 20", with the memory cut at 1.5 only. Budget missed by at most 0.03% in any unit. **No average goes below zero at any step** (lowest -2e-17, rounding), where RT1 had -4e-4 in the first steps: as in the small cases of [births.md](births.md), the negative averages came from the bench's rule for births.
+**RT5x and RT1w aren't two independent checks.** They move RT1 by nearly the same amount, and differ from each other by at most 0.02% from t = 1: both reduce what the border takes from a birth. RT1w itself has no half step, finer border or longer window. **It says nothing on step or window.**
+
+**RT2x, half the step, to t = 17.31** (64883ac0 on `claude/push-rt2`; stopped by its clock at 08:20 UTC on 27 December; two restarts, listed above; read 08:22). Row guard clear. **Word: "stopped by the clock", no word of its own.** From t = 10 to 17 at most 2.2% in energy and 0.5% in <uv> off RT1; slopes 0.0007 and 0.0004 apart. **Outcome by condition 4:** "tested at half step to t = 17; from 17 to 20 at step 0.02 only". Before t = 10 at most 2.6% and 1.7%. Page: [audit_half_step.md](audit_half_step.md).
+
+**All three checks hold.**
