@@ -1,0 +1,37 @@
+commit 334b0713b09f6bdc584dbbe6d23d9beaa91f5dab | changed files here: ['??', 'reports/turbmom_ops/push/turning-part/reading.log']
+
+SET A: 60 windows in 20 groups; nudges remade, trace at birth within 1.2e-07 (limit 1e-3): ok
+2.5-5   c +0.0029 [+0.0017, +0.0041] -> positive   | nudge's part left in: +0.0027 [+0.0009, +0.0046] positive
+        rivals: 1c -0.0001, size -0.0002, label -0.0002, fresh (as coded) -0.0002, fresh -0.0037, ii +0.0072, ii bounded +0.0056
+        start (lag 1): 2.85e-05 +- 8.2e-06 (nudge's part left in +- 1.2e-04: smaller, ok), known 3.65e-05: met
+        curve, 1e-4:    0.0    0.3    2.0    5.9   11.1   17.7   23.6   34.3   44.2   52.6   60.2
+        error, 1e-4:    0.0    0.1    0.4    1.0    2.0    3.0    4.5    6.0    7.5    8.1   10.7
+5-8     c +0.0025 [+0.0009, +0.0042] -> positive   | nudge's part left in: +0.0027 [+0.0011, +0.0043] positive
+        rivals: 1c -0.0001, size -0.0002, label -0.0002, fresh (as coded) -0.0002, fresh -0.0047, ii +0.0091, ii bounded +0.0065
+        start (lag 1): 4.28e-05 +- 7.4e-06 (nudge's part left in +- 5.7e-05: smaller, ok), known 5.48e-05: met
+        curve, 1e-4:    0.0    0.4    2.8    7.3   12.8   18.5   23.0   26.5   28.8   29.3   30.5
+        error, 1e-4:    0.0    0.1    0.4    0.9    1.7    2.9    4.2    5.7    8.3   10.9   13.2
+8-12.7  c +0.0026 [+0.0012, +0.0039] -> positive   | nudge's part left in: +0.0027 [+0.0012, +0.0040] positive
+        rivals: 1c -0.0001, size -0.0001, label -0.0001, fresh (as coded) -0.0001, fresh -0.0048, ii +0.0092, ii bounded +0.0063
+        start (lag 1): 6.01e-05 +- 5.5e-06 (nudge's part left in +- 3.4e-05: smaller, ok), known 6.68e-05: met
+        curve, 1e-4:    0.0    0.6    3.2    7.3   11.5   15.2   17.1   18.2   21.5   23.1   28.8
+        error, 1e-4:    0.0    0.1    0.3    0.7    1.4    2.4    3.9    5.6    7.8    9.6   10.5
+
+SET C: 40 windows in 16 groups; nudges remade, trace at birth within 1.4e-07 (limit 1e-3): ok
+2.5-5   c +0.0040 [+0.0027, +0.0052] -> positive   | nudge's part left in: +0.0041 [+0.0024, +0.0055] positive
+        rivals: 1c -0.0001, size -0.0002, label -0.0002, fresh (as coded) -0.0002, fresh -0.0041, ii +0.0081, ii bounded +0.0062
+        start (lag 1): 5.82e-05 +- 1.1e-05 (nudge's part left in +- 1.5e-04: smaller, ok), known 4.36e-05: met
+        curve, 1e-4:    0.0    0.6    3.5    9.0   17.7   27.8   38.6   46.2   53.2   66.4   79.9
+        error, 1e-4:    0.0    0.1    0.4    1.2    2.0    3.2    4.3    5.8    7.7    9.5   11.4
+5-8     c +0.0015 [-0.0001, +0.0030] -> undecided   | nudge's part left in: +0.0019 [+0.0001, +0.0036] positive
+        rivals: 1c -0.0001, size -0.0002, label -0.0002, fresh (as coded) -0.0002, fresh -0.0054, ii +0.0106, ii bounded +0.0073
+        start (lag 1): 6.71e-05 +- 8.2e-06 (nudge's part left in +- 8.0e-05: smaller, ok), known 7.00e-05: met
+        curve, 1e-4:    0.0    0.7    3.9    9.5   15.8   19.5   18.3   15.7    9.5    2.3   -0.6
+        error, 1e-4:    0.0    0.1    0.5    1.3    2.3    3.6    4.6    5.2    6.8    9.4   13.5
+8-12.7  c +0.0021 [+0.0001, +0.0039] -> positive   | nudge's part left in: +0.0021 [+0.0001, +0.0040] positive
+        rivals: 1c -0.0000, size -0.0001, label -0.0001, fresh (as coded) -0.0001, fresh -0.0057, ii +0.0111, ii bounded +0.0071
+        start (lag 1): 8.90e-05 +- 6.3e-06 (nudge's part left in +- 4.4e-05: smaller, ok), known 9.18e-05: met
+        curve, 1e-4:    0.0    0.9    4.7    9.9   13.7   15.8   16.5   15.3   14.0   12.5   12.3
+        error, 1e-4:    0.0    0.1    0.3    0.9    1.7    2.9    4.8    7.6   11.3   14.4   18.9
+
+MAIN LINE (three sizes, both sets): undecided
