@@ -1,0 +1,43 @@
+# steps of 1/0.85
+laminar flow and its linear response; lowest average 0e+00
+energy 0.0539 stirring +0.16302 | solved in 2, rate 4.4e-04, lowest average -1e-10, cuts 0 | 2 evaluations, 6 sums, 2 s
+energy 0.0634 stirring +0.19250 | solved in 2, rate 2.9e-05, lowest average 0e+00, cuts 0 | 4 evaluations, 12 sums, 4 s
+energy 0.0746 stirring +0.22740 | solved in 2, rate 3.9e-05, lowest average 0e+00, cuts 0 | 6 evaluations, 18 sums, 6 s
+energy 0.0877 stirring +0.26880 | solved in 2, rate 5.4e-05, lowest average 0e+00, cuts 0 | 8 evaluations, 24 sums, 8 s
+energy 0.1032 stirring +0.31802 | solved in 2, rate 7.4e-05, lowest average 0e+00, cuts 0 | 10 evaluations, 30 sums, 10 s
+energy 0.1214 stirring +0.37661 | solved in 2, rate 1.0e-04, lowest average -1e-12, cuts 0 | 12 evaluations, 36 sums, 12 s
+energy 0.1428 stirring +0.44650 | solved in 2, rate 1.4e-04, lowest average -8e-12, cuts 0 | 14 evaluations, 42 sums, 14 s
+energy 0.1680 stirring +0.53007 | solved in 2, rate 1.9e-04, lowest average -2e-11, cuts 0 | 16 evaluations, 48 sums, 16 s
+energy 0.1977 stirring +0.63025 | solved in 2, rate 2.7e-04, lowest average -3e-11, cuts 1 | 18 evaluations, 55 sums, 18 s
+energy 0.2326 stirring +0.75071 | solved in 2, rate 3.7e-04, lowest average -4e-11, cuts 1 | 20 evaluations, 62 sums, 20 s
+energy 0.2736 stirring +0.89603 | solved in 2, rate 5.1e-04, lowest average -7e-11, cuts 1 | 22 evaluations, 69 sums, 22 s
+energy 0.3219 stirring +1.07199 | solved in 2, rate 6.9e-04, lowest average -1e-10, cuts 1 | 24 evaluations, 76 sums, 25 s
+energy 0.3787 stirring +1.28588 | solved in 2, rate 9.5e-04, lowest average -2e-10, cuts 1 | 26 evaluations, 83 sums, 27 s
+energy 0.4455 stirring +1.54803 | solved in 3, rate 8.4e-06, lowest average 0e+00, cuts 1 | 29 evaluations, 97 sums, 31 s
+energy 0.5241 stirring +1.86844 | solved in 3, rate 1.4e-05, lowest average 0e+00, cuts 1 | 32 evaluations, 112 sums, 36 s
+energy 0.6166 stirring +2.26250 | solved in 3, rate 2.6e-05, lowest average 0e+00, cuts 1 | 35 evaluations, 127 sums, 40 s
+energy 0.7254 stirring +2.74840 | solved in 3, rate 4.4e-05, lowest average 0e+00, cuts 1 | 38 evaluations, 144 sums, 45 s
+energy 0.8535 stirring +3.34833 | solved in 3, rate 7.0e-05, lowest average 0e+00, cuts 1 | 41 evaluations, 161 sums, 51 s
+energy 1.0041 stirring +4.08875 | solved in 3, rate 1.0e-04, lowest average 0e+00, cuts 1 | 44 evaluations, 178 sums, 56 s
+energy 1.1812 stirring +5.00062 | solved in 3, rate 1.4e-04, lowest average 0e+00, cuts 1 | 47 evaluations, 195 sums, 64 s
+energy 1.3897 stirring +6.11953 | solved in 3, rate 1.7e-04, lowest average 0e+00, cuts 1 | 50 evaluations, 214 sums, 71 s
+energy 1.6349 stirring +7.48644 | solved in 3, rate 1.6e-04, lowest average 0e+00, cuts 1 | 53 evaluations, 235 sums, 79 s
+energy 1.9235 stirring +9.14814 | solved in 3, rate 1.7e-04, lowest average 0e+00, cuts 1 | 56 evaluations, 256 sums, 87 s
+energy 2.2629 stirring +11.15923 | solved in 3, rate 1.6e-04, lowest average 0e+00, cuts 1 | 59 evaluations, 277 sums, 95 s
+energy 2.6622 stirring +13.58390 | solved in 3, rate 2.8e-04, lowest average 0e+00, cuts 1 | 62 evaluations, 299 sums, 103 s
+energy 3.1320 stirring +16.50023 | solved in 3, rate 1.5e-04, lowest average 0e+00, cuts 1 | 65 evaluations, 324 sums, 112 s
+energy 3.6847 stirring +19.99993 | solved in 3, rate 1.5e-04, lowest average 0e+00, cuts 1 | 68 evaluations, 349 sums, 121 s
+energy 4.3350 stirring +24.19607 | solved in 3, rate 1.4e-04, lowest average 0e+00, cuts 1 | 71 evaluations, 374 sums, 130 s
+energy 5.1000 stirring +29.22649 | solved in 3, rate 2.2e-04, lowest average 0e+00, cuts 1 | 74 evaluations, 402 sums, 141 s
+energy 6.0000 stirring +35.25695 | solved in 3, rate 6.6e-04, lowest average 0e+00, cuts 1 | 77 evaluations, 431 sums, 151 s
+# steps of 1.916
+laminar flow and its linear response; lowest average 0e+00
+energy 0.0539 stirring +0.16302 | solved in 2, rate 4.4e-04, lowest average -1e-10, cuts 0 | 2 evaluations, 6 sums, 2 s
+energy 0.1032 stirring +0.31800 | solved in 2, rate 4.4e-04, lowest average -2e-10, cuts 0 | 4 evaluations, 12 sums, 4 s
+energy 0.1977 stirring +0.63059 | solved in 3, rate 5.2e-06, lowest average 0e+00, cuts 1 | 7 evaluations, 25 sums, 8 s
+energy 0.3789 stirring +1.28734 | solved in 3, rate 7.3e-05, lowest average 0e+00, cuts 1 | 10 evaluations, 38 sums, 12 s
+energy 0.7259 stirring +2.75083 | solved in 3, rate 4.3e-04, lowest average 0e+00, cuts 1 | 13 evaluations, 55 sums, 17 s
+energy 1.3908 stirring +6.12572 | solved in 4, rate 5.6e-05, lowest average 0e+00, cuts 1 | 17 evaluations, 82 sums, 25 s
+energy 2.6649 stirring +13.60022 | solved in 4, rate 7.4e-05, lowest average 0e+00, cuts 1 | 21 evaluations, 114 sums, 35 s
+energy 5.1059 stirring +29.26628 | solved in 4, rate 2.6e-04, lowest average 0e+00, cuts 1 | 25 evaluations, 156 sums, 47 s
+energy 6.0000 stirring +35.25981 | solved in 3, rate 2.1e-04, lowest average 0e+00, cuts 1 | 28 evaluations, 185 sums, 56 s

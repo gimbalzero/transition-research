@@ -1,0 +1,23 @@
+import sys; R="/tmp/claude-0/s/907839068124/scratchpad/chk"; sys.path[:0]=[R+"/src",R+"/tools",R+"/validation"]
+import numpy as np, pickle, types
+from pathlib import Path
+from turbmom import v2_bench_factor_newton as FN
+n=FN.Newton.__new__(FN.Newton)
+w=np.full((2,3),1e-6); base=dict(rate=1e-5,budget=1e-5,momentum=1e-4,own_momentum=1e-5,energy=1.,share=.4,own_size=1e-3,lines=True,weakest=w)
+last=dict(length=1,left=.05,moved=1e-4); N=lambda **k: dict(dict(last=last,weak=[w,w,w,w],why=None),**k); low=w.copy(); low[1,2]=5e-13; fell=w.copy(); fell[0,1]=9e-8
+for name,m,s in (("all met",base,N()),("weak swirls",dict(base,share=.05),N()),("laminar",dict(base,share=.005),N()),("own size 2e-2 (lines False)",dict(base,lines=False),N(why="step")),("last step not full",base,N(last=dict(last,length=.5),why="steps used up")),("moved 0.2%",base,N(last=dict(last,moved=2e-3),why="clock")),("block below 1e-12, else met",dict(base,weakest=low),N(why="steps used up")),("fell 11 times in three steps",dict(base,weakest=fell),N(why="step")),("the same, lines not met",dict(base,weakest=fell,lines=False),N(why="linear solve")),("fell 11 times, four steps ago",dict(base,weakest=fell),N(weak=[fell,fell,fell,fell])),("nan",dict(base,rate=np.nan),N())): print(f"{name}: {n.word(m,s)}")
+# the lines themselves
+from turbmom.v2_bench_run import Run
+r=Run.__new__(Run); ok=dict(rate=9e-4,budget=4.9e-4,momentum=4.9e-3,own_momentum=4.9e-4)
+print("lines, all just inside:",r.close(ok) and r.close(ok,.1)); [print("  just outside",k,":",r.close(dict(ok,**{k:v}),.1) and r.close(dict(ok,**{k:v}))) for k,v in (("rate",1.1e-3),("budget",5.1e-4),("momentum",5.1e-3),("own_momentum",5.1e-4))]
+print("STEPS",FN.Newton.STEPS,"OWN",FN.Newton.OWN,"LINEAR",FN.Newton.LINEAR,"MOST",FN.Newton.MOST,"HALVE",FN.Newton.HALVE,"REACH",FN.Newton.REACH)
+# a refusal by the guard in S1, then the same command again
+import v2_bench_factor_search as D, tempfile
+f=Path(tempfile.mkdtemp(dir="/tmp/claude-0/s/907839068124/scratchpad")); calls=[]
+D.LADDER=[(20,2.5)]; D.HARD=1
+def guarded(ch,name,folder,solve): calls.append(name); return ("near a row",None)
+D.guarded=guarded; ch=D.small(20); U=np.ones(3); A=np.stack([np.stack([np.eye(ch.n)+0j]*ch.nw)]*2)
+D.begin=lambda *a: ("clear",[(U,A),(U,A)]); D.save(f/"ladder.pkl",{(20,2.5):"hard"})
+class P: 
+    def map(self,*a): return map(*a)
+for i in (1,2): print("command given, time",i); D.part_a(f,P()); print("   solves asked of the guard:",calls)

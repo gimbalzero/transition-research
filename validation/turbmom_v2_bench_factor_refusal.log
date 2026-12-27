@@ -1,0 +1,22 @@
+refused in S1:
+  start: Re_tau 20, strength 10: no state: cannot convert float NaN to integer at t = 0.44 (ValueError)
+  WORD S1: row guard 'no such flow'; nothing of it is given
+  (a) ended: guard, not held (in S1)
+ the same command again, guard no longer refusing:
+  (a) ended: guard, not held (in S1); not solved again
+  solves asked for: 0
+refused in S2, after a good S1:
+  WORD S1: converged
+  WORD S2_from_t2: row guard 'near a row'; nothing of it is given
+  (a) ended: guard, not held (in S2_from_t2)
+ the same command again, guard no longer refusing:
+  (a) ended: guard, not held (in S2_from_t2); not solved again
+  solves asked for: 0
+condition 6: a refusal ends (a) as 'guard', and stands
+LinAlgError (Eigenvalues did not converge): no state: eigenvalues did not converge at t = 0.08 (LinAlgError)
+LinAlgError (Singular matrix): no state: singular matrix at t = 0.08 (LinAlgError)
+ValueError (array must not contain infs or NaNs): no state: array must not contain infs or NaNs at t = 0.08 (ValueError)
+ValueError (operands could not be broadcast): the program ends with ValueError
+KeyError ('U'): the program ends with KeyError
+energy above the limit: blew up: energy above 1e4 or not finite, at t = 0.12
+a state that isn't finite: blew up: energy above 1e4 or not finite, at t = 0.12

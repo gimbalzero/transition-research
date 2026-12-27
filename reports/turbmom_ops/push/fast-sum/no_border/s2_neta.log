@@ -1,0 +1,5 @@
+net A's kept state 015, energy 0.243: 126 blocks, 19 with an average not above zero (no A)
+   weakest r 1e-12 to 1e-14: certified 12 of 12 maps
+   weakest r at least 1e-12: certified 408 of 408 maps
+   weakest r under 1e-14: certified 8 of 8 maps
+   worst of the certified: k 4e-10, slack 8e-09, gap 4e-06; ways {'finish': 33, 'present': 389, 'inside': 6}; 17 s

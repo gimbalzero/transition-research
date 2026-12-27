@@ -152,7 +152,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Calliope** | switching interactions off in the channel | design of numerical experiments | asks what else could give the same picture | at work |
 | **Dashiell** | measured memory of swirls | response theory | patient with noise, strict with error bars | at work |
 | **Emmeline** | the test bench, form 1c on a wall | solvers for large coupled equations | simplest case first | at work |
-| **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | at work |
+| **Fitzwilliam** | the fast sum over partner swirls | fast transforms, quadrature | times everything | done |
 | **Gwendolyn** | idea team: rings computed | statistical mechanics | counts signs twice | done |
 | **Horatio** | idea team: neighbouring bursts | fluid dynamics of coherent motion | draws the mechanism before the equation | done |
 | **Imogen** | idea team: large motions exact | reduced models of fluids | wants every cut justified | done |
@@ -215,6 +215,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Lisbet** | judge: the single-swirl memory curves (called by Dashiell) | neutral | | done |
 | **Aldegund** | judge: why the steady search on net A stalled | neutral | | done |
 | **Ghislaine** | judge: memory under shear, measured (called by Clothilde) | neutral | | done |
+| **Wigburg** | judge: the channel simulations A to E, averaging program first | neutral | | at work |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |

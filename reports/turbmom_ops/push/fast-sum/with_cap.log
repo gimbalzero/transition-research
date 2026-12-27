@@ -1,0 +1,9 @@
+# with the cap (memory held n=9 at energy 5 and 1; F and S held, pseudo step 0.1)
+energy 5.0, memory held, ['cap', 'n=9']: distance from the steady state after each evaluation, %: [ 5.839  1.167  2.762  4.65   7.597  7.531  9.729 12.904 21.19 ] what is left of the balance, %: [2.18 0.91 1.31 2.01 3.46 5.18 6.36 9.53] energy over the state's: [1.047 1.011 1.014 1.024 1.039 1.042 1.055 1.072] inner sums [3, 4, 2, 2, 2, 2, 2, 1] wall 82 s
+--
+energy 5.0, F and S held, ['cap', 'dt=.1', 'n=20']: distance from the steady state after each evaluation, %: [ 5.839  5.017  5.067  5.496  6.194  7.038  8.007  9.032 10.038 11.002
+ 11.936 12.854 13.768 14.684 15.6   16.507 17.389 18.234] what is left of the balance, %: [2.18 1.88 1.99 2.13 2.24 2.36 2.47 2.48 2.45 2.4  2.34 2.29 2.23 2.17
+ 2.1  2.03 1.95] energy over the state's: [1.047 1.044 1.037 1.031 1.024 1.018 1.012 1.006 1.002 0.999 0.997 0.995
+ 0.994 0.993 0.992 0.991 0.991] inner sums [] wall 100 s
+--
+energy 1.0, memory held, ['cap', 'n=9']: distance from the steady state after each evaluation, %: [5.839 1.103 0.766 1.124 1.495 1.852 1.774 1.89  3.331] what is left of the balance, %: [1.03 0.25 0.18 0.19 0.35 0.49 0.43 0.4 ] energy over the state's: [1.047 1.01  1.001 1.001 1.003 1.008 1.009 1.01 ] inner sums [2, 4, 2, 3, 2, 3, 3, 2] wall 99 s

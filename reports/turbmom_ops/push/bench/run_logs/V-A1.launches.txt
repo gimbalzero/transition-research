@@ -1,0 +1,1 @@
+# launch 2026-12-26T07:14:31Z commit dcb58c1b mode fresh: python tools/v2_bench_channel.py V-A1 /root/bench_states

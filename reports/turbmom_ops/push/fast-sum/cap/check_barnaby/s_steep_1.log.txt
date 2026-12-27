@@ -1,0 +1,21 @@
+start steep energy 1.0 dist from Z2 89.1 %
+ it 0 nocap balance 109 % dist 89.1 % 9s
+   inner 14 waves step-limited 58 low after solve -0.67
+ it 1 nocap balance 795 % dist 98.7 % 51s
+   inner 15 waves step-limited 88 low after solve 0.0022
+ it 2 nocap balance 109 % dist 17.6 % 94s
+   inner 11 waves step-limited 0 low after solve 0.0016
+ it 3 nocap balance 7.76 % dist 1.14 % 126s
+   inner 11 waves step-limited 0 low after solve 0.0016
+ it 4 nocap balance 0.412 % dist 1.2 % 159s
+ cap on
+ it 5 cap balance 5.76 % dist 1.2 % 166s
+   inner 9 waves step-limited 0 low after solve 0.0016
+ it 6 cap balance 0.534 % dist 0.0759 % 191s
+   inner 9 waves step-limited 0 low after solve 0.0016
+ it 7 cap balance 0.0435 % dist 0.00631 % 220s
+   inner 9 waves step-limited 0 low after solve 0.0016
+ it 8 cap balance 0.00435 % dist 0.000945 % 246s
+   inner 9 waves step-limited 0 low after solve 0.0016
+ it 9 cap balance 0.000367 % dist 6.8e-05 % 275s
+ end dist from Z2 6.8e-05 %, evaluations 10, wall 275s

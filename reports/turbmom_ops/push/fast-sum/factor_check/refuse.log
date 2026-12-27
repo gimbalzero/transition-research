@@ -1,0 +1,22 @@
+== refusal of kind near
+17:48:35 WORD S1: row guard 'near a row'; nothing of it is given
+17:48:35 (a) ended: guard, not held (in S1)
+  time 1 : guard ['asked', 'closed'] ; kept: ['S1.refused']
+17:48:35 (a) ended: guard, not held (in S1); not solved again
+  time 2 : guard [] ; kept: ['S1.refused']
+== refusal of kind none
+17:48:35 WORD S1: row guard 'no such flow'; nothing of it is given
+17:48:35 (a) ended: guard, not held (in S1)
+  time 1 : guard ['asked', 'closed'] ; kept: ['S1.refused']
+17:48:35 (a) ended: guard, not held (in S1); not solved again
+  time 2 : guard [] ; kept: ['S1.refused']
+== refusal of kind other
+  ended by RuntimeError
+  time 1 : guard ['asked', 'closed'] ; kept: []
+17:48:35 WORD S1: converged; steps 1, directions 1, trials given up for an uncertified cap 0
+  time 2 : guard ['asked', 'closed'] ; kept: []
+== refusal of kind crash
+  ended by ZeroDivisionError
+  time 1 : guard ['asked', 'closed'] ; kept: []
+  ended by ZeroDivisionError
+  time 2 : guard ['asked', 'closed'] ; kept: []

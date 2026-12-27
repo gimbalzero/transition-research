@@ -1,0 +1,12 @@
+condition 1: 10% off: word 'converged'; 5 steps, 0 uncertified trials
+condition 5: uncertified, first: word 'didn't count' (a map of the first evaluation has no certificate); 0 steps, 0 uncertified trials
+condition 5: uncertified, in a difference: word 'stopped: uncertified caps'; 0 steps, 1 uncertified trials
+condition 5: uncertified, in all trials: word 'stopped: uncertified caps'; 0 steps, 7 uncertified trials
+condition 5: linear solve: word 'stopped: linear solve'; 0 steps, 0 uncertified trials
+condition 1: clock: word 'stopped: clock'; 1 steps, 0 uncertified trials
+condition 5: stirring taken away: word 'stopped: step'; 0 steps, 0 uncertified trials
+condition 1: G1  C7's state again from 10% off: energy, largest <uv>, mean flow: within the line 1e-03
+condition 5: G2  derivative at 1e-5 and 1e-7 against 1e-6: within the line 1e-02
+condition 1: G3  stop and resume bit-identical: True
+condition 2: G4  weakest motion of every block 100 times weaker: energy lines met: True; own size of the balance 1e4; all lines met: False
+condition 7: G5  smallest r over the largest, block by block, at the state found: 1e-6 1e-6 1e-5 1e-6 1e-6 1e-5 1e-5 1e-6 1e-6 1e-6 1e-6 1e-6 1e-6 1e-6 1e-6 1e-6

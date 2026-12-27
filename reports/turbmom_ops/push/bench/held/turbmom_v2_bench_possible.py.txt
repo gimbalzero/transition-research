@@ -1,0 +1,49 @@
+"""The renewal of reports/turbmom_ops/push/bench/possible_steps.md on the bench's first user (Re_tau 20, stirred, no channel of its own): tests T1 to T3, lines fixed there.
+Plain steps that keep every state possible, no mixing, against the answers of the bench's own search."""
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+import numpy as np  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")]
+import turbmom_v2_bench_first as first  # noqa: E402
+import turbmom_v2_bench_form1c as form  # noqa: E402
+from b1d_row_guard import RowGuard  # noqa: E402
+from turbmom import v2_bench as B  # noqa: E402
+from turbmom import v2_bench_run as Go  # noqa: E402
+from turbmom_v2_bench_checks import line, stirring  # noqa: E402
+
+
+def walk(job):
+    name, energy = job
+    ch = form.channel()
+    memory = B.memory_rate(first.RATE) if name == "one loss rate" else B.Form1c()
+    run = Go.Possible(ch, memory, B.ages(*form.AGES), Go.Possible.fresh(*Go.start(ch, energy)), stirring(ch, 2.5), tell=lambda t: None)
+    held = 0
+    for _ in range(run.MOST):
+        m = run.round()
+        held += m["held"] > 0
+        if m["rate"] < 1e-6 and m["own_momentum"] < 1e-6:
+            break
+    return dict(n=run.st["n"], rate=m["rate"], own=m["own_momentum"], held=held, last=m["held"], added=m["held_energy"] / m["energy"], low=run.st["floor_of_all"], at=run.st["track"][-1])
+
+
+if __name__ == "__main__":
+    guard = RowGuard("bench, possible steps", log=lambda *a: None)
+    jobs = [(n, e) for n in ("one loss rate", "form 1c") for e in (6.0, 60.0)]
+    with ProcessPoolExecutor(4) as ex:
+        a, c = ex.submit(first.solve, (1, 12, *form.AGES[:2], 10, 0.5, 2.5)), ex.submit(form.solve, (6.0, 0.2))
+        got = list(ex.map(walk, jobs))
+        a, c = a.result()[0], c.result()[0]
+    ref = {"one loss rate": a, "form 1c": c}
+    for (name, energy), o in zip(jobs, got):
+        with guard.solve("plane", Re_tau=20) as s:
+            s.result(Re_tau=20, Re_b=20 * o["at"][0])
+        print("%s, start energy %g: %d rounds, rate %.0e, mean flow's own residual %.0e; rounds in which a motion was held %d, held in the last %d, their energy over the total %.0e" % (name, energy, o["n"], o["rate"], o["own"], o["held"], o["last"], o["added"]))
+        line("T1" if name == "one loss rate" else "T2", "bulk velocity, energy, largest <uv> against the bench", [abs(x / ref[name][k] - 1) for x, k in zip(o["at"], ("bulk", "energy", "uv"))], 1e-3, True)
+    line("T3", "lowest average in any round, below zero over the largest", [max(0.0, -o["low"]) for o in got], 1e-12)
+    guard.close()

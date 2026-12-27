@@ -1,0 +1,14 @@
+  n, weakest r, seed, age | cut | room, price, gap | steps, s | present cap: certified, M B and M G apart
+met 0 of 0
+size  4, weakest r 1e-04: certified inside 6, present 6 of 6; M B apart 9e-13, M G 6e-13
+size  4, weakest r 1e-08: certified inside 6, present 6 of 6; M B apart 6e-10, M G 6e-10
+size  4, weakest r 1e-12: certified inside 6, present 6 of 6; M B apart 2e-06, M G 2e-06
+size  8, weakest r 1e-04: certified inside 6, present 6 of 6; M B apart 4e-11, M G 7e-12
+size  8, weakest r 1e-08: certified inside 6, present 6 of 6; M B apart 7e-11, M G 6e-11
+size  8, weakest r 1e-12: certified inside 6, present 6 of 6; M B apart 1e-07, M G 4e-07
+size 16, weakest r 1e-04: certified inside 6, present 6 of 6; M B apart 8e-11, M G 2e-11
+size 16, weakest r 1e-08: certified inside 6, present 6 of 6; M B apart 6e-10, M G 1e-11
+size 16, weakest r 1e-12: certified inside 6, present 6 of 6; M B apart 1e-07, M G 8e-08
+size 29, weakest r 1e-04: certified inside 6, present 6 of 6; M B apart 6e-11, M G 2e-11
+size 29, weakest r 1e-08: certified inside 5, present 6 of 6; M B apart 2e-06, M G 2e-06
+size 29, weakest r 1e-12: certified inside 6, present 6 of 6; M B apart 2e-07, M G 2e-07

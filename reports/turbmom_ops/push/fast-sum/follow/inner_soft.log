@@ -1,0 +1,7 @@
+commit 9ffbbec2 | energy 0.2289 | cases 
+cap off, ages 'plan': linear(d) over the wave's own part of it 0.0014, along that part +0.0001; over d 1.63e-05
+cap off, ages 'half': linear(d) over the wave's own part of it 0.0273, along that part +0.0033; over d 3.21e-04
+cap off, ages 'twice': linear(d) over the wave's own part of it 0.0030, along that part -0.0002; over d 3.51e-05
+cap on , ages 'plan': linear(d) over the wave's own part of it 0.8201, along that part +0.6801; over d 9.48e-03
+cap on , ages 'half': linear(d) over the wave's own part of it 0.8333, along that part +0.6962; over d 9.64e-03
+cap on , ages 'twice': linear(d) over the wave's own part of it 0.8186, along that part +0.6788; over d 9.45e-03

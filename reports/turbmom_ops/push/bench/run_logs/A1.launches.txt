@@ -1,0 +1,2 @@
+# launch 2026-12-26T06:11:25Z commit af40105f mode fresh: python tools/v2_bench_channel.py A1 /root/bench_states
+# launch 2026-12-26T06:31:34Z commit d46fd593 mode resume: python tools/v2_bench_channel.py A1 /root/bench_states

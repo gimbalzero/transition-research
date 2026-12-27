@@ -1,0 +1,28 @@
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | return 2; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known); not a solution of form 1c (negative averages) 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known); reached through states that aren't form 1c's 
+ok   return 1: no answer there 
+ok   one net saw no return to zero stirring on this branch up to energy 24; not repeated 
+ok   one net saw no return to zero stirring on this branch up to energy 24; not repeated; it came within 3.0% of zero, which the ages or the net could decide 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | return 2; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known); between it and the return before, stirring came within 2.0% of zero, which the ages or the net could decide 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | return 2; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | the path doubled back 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | not finished 
+ok   not finished 
+ok   the search stopped 
+ok   the search stopped, at a jump 
+ok   the first state without stirring met on the way up; not called turbulence; not known to last; energy 2, largest <uv> 0.5 (error of the ages not known) | stopped by the guard 
+ok   no word: the path didn't reach its end 
+ok   the same state again: {'energy': 2.018, 'share': 0.4955} True
+ok   the same state again: {'energy': 2.03, 'share': 0.5} False
+ok   the same state again: {'energy': 2.0, 'share': 0.51} False
+ok   negative averages at states () of three on the way: False
+ok   negative averages at states (0,) of three on the way: True
+ok   negative averages at states (1,) of three on the way: True
+ok   negative averages at states (2,) of three on the way: True
+ok   looked at again more closely: (3, 1, 2) True
+ok   looked at again more closely: (3, 2, 1) False
+ok   looked at again more closely: (3, -1, 2) False
+ok   looked at again more closely: (-3, -1, -2) True
+ok   looked at again more closely: (1, 2, 1) False

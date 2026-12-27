@@ -1,0 +1,7 @@
+commit d39a977f | turn
+state at the largest stirring: settled True, energy 0.6580, stirring 2.16164
+joint, two-sided: 4 inner steps, 8 sums; believed left 2.5e-03, really left 2.5e-03 (of the joint system's right side), length missed by 6.0e-06; change of stirring +0.24629, size of change 0.2452 | 6 s
+joint, step 1e-6: 4 inner steps, 4 sums; believed left 2.5e-03, really left 2.5e-03 (of the joint system's right side), length missed by 6.0e-06; change of stirring +0.24629, size of change 0.2452 | 7 s
+joint, step 1e-3: 4 inner steps, 4 sums; believed left 2.5e-03, really left 2.4e-03 (of the joint system's right side), length missed by 6.0e-06; change of stirring +0.24632, size of change 0.2452 | 8 s
+old, two-sided: 6 inner steps, 12 sums; believed left 9.5e-03, really left 1.8e-03 (of the joint system's right side), length missed by 2.2e-16; change of stirring +0.24681, size of change 0.2451 | 11 s
+old, step 1e-3: 6 inner steps, 6 sums; believed left 9.5e-03, really left 1.9e-03 (of the joint system's right side), length missed by 2.2e-16; change of stirring +0.24686, size of change 0.2451 | 12 s

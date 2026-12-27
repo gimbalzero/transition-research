@@ -1,0 +1,20 @@
+from common import *
+D=ch.flip.astype(float)  if hasattr(ch,'flip') else None
+nx=ch.net.nx
+for n in ("Z0","Z2","Z3"):
+    Z,Q=load(n); t=time.time(); info=[]
+    res=balance(Z,Q,AGES[n],True,info)
+    e=np.linalg.eigvalsh(Z[:,1:]); eq=np.linalg.eigvalsh(Q[:,1:])
+    print(n,"balance %.3g %%"%(100*rate(res)/rate(Q)),"caps",info[0],"uncert",BAD[0],"minR/top %.2g"%(e[...,0]/e[...,-1]).min(),"minQ %.2g"%(eq[...,0].min()/eq.max()),"herm %.1g"%abs(Z-H(Z)).max(),"%.1fs"%(time.time()-t),flush=True)
+    for name,sel,cj in (("kz0",np.arange(1,nx),False),("kx0",np.arange(nx,ch.nw,nx),True)):
+        for s in (0,1):
+            d=D[s][:,None]*D[s]; A=Z[s,sel]; T=d*(A.conj() if cj else A)
+            print("   sym",name,s,"%.1g"%(abs(A-T).max()/abs(A).max()),end=";")
+    print()
+    res=balance(Z,Q,AGES[n],False,info); print("   same state, no cap: %.3g %%"%(100*rate(res)/rate(Q)),flush=True)
+# against each other, and on other age grids
+S={n:load(n) for n in AGES}
+for n in ("Z0","Z3"): print("state dist %s-Z2 %.3g %%, stirring diff %.3g %%"%(n,100*far(S[n][0],S["Z2"][0]),100*far(S[n][1],S["Z2"][1])))
+Z,Q=S["Z2"]
+for lab,s in (("0.025 to 1.4",np.linspace(0,1.4,57)),("0.05 to 2.1",np.linspace(0,2.1,43)),("0.05 to 2.8",np.linspace(0,2.8,57))):
+    print("Z2 on ages",lab,"balance %.3g %%"%(100*rate(balance(Z,Q,s))/rate(Q)),flush=True)

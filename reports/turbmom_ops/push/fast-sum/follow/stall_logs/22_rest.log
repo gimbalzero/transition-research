@@ -1,0 +1,16 @@
+commit 4d3065e2 | energy 0.2492 | cases 
+case rest | held: [] | info {'emptiest': -0.015068271824105325, 'maps': 545, 'uncertified': 0, 'cuts': 10, 'kept': 29}
+carried motions a block: 8 to 29 of 29; blocks with an impossible one 25
+   right side: (0,4) 1 0.59, (0,4) 0 0.18, (4,4) 0 0.08, (4,0) 0 0.04, (4,4) 1 0.03, (4,0) 1 0.02; first four 0.89 | pairs: both carried 0.55, one 0.45, both empty 0.00; touching an impossible motion 0.06
+guide, own motion with its loss: closest to not decaying, over the block's middle value: (4,4) 1 1.6e-04 (largest growth +1.2e-02), (6,4) 0 1.2e-03 (largest growth +2.5e-03), (4,4) 0 1.6e-03 (largest growth +6.0e-03), (4,0) 1 2.1e-03 (largest growth -6.5e-04), (2,4) 1 4.9e-03 (largest growth +1.9e-03); blocks that grow 6
+   step 5: left 2.67e-01, guide's own miss so far 7.4e-01 | 228 s
+   step 10: left 2.04e-01, guide's own miss so far 8.2e-01 | 429 s
+   left at step 10: (0,4) 1 0.33, (0,4) 0 0.26, (4,0) 0 0.10, (4,4) 0 0.09, (4,4) 1 0.07, (4,0) 1 0.05; first four 0.78 | pairs: both carried 0.59, one 0.41, both empty 0.00; touching an impossible motion 0.05
+      the answer: (0,4) 0 0.70, (0,4) 1 0.29, (0,8) 0 0.01, (0,8) 1 0.00, (4,4) 0 0.00, (4,4) 1 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+   step 15: left 1.54e-01, guide's own miss so far 8.2e-01 | 646 s
+   step 20: left 1.07e-01, guide's own miss so far 8.2e-01 | 858 s
+   step 25: left 9.09e-02, guide's own miss so far 8.2e-01 | 1058 s
+   step 30: left 5.72e-03, guide's own miss so far 8.2e-01 | 1243 s
+   left at step 30: (0,4) 0 0.14, (0,4) 1 0.12, (4,4) 0 0.09, (4,0) 0 0.09, (4,4) 1 0.09, (6,4) 0 0.07; first four 0.44 | pairs: both carried 0.79, one 0.21, both empty 0.00; touching an impossible motion 0.07
+      the answer: (0,4) 0 0.99, (0,8) 0 0.00, (0,4) 1 0.00, (0,8) 1 0.00, (4,4) 1 0.00, (4,4) 0 0.00; first four 1.00 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+(ended by hand after step 30: the direct guide gives the same)

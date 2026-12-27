@@ -1,0 +1,23 @@
+commit e16b04cb | energy 0.2289 | cases linear as_run two_sided no_cap no_mean no_gain no_loss as_run_rest two_sided_rest
+additive, one-sided as run: off by 1.6e-07 of the sum's size; sign turned: off by 7.4e-04 | first direction in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00; second in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00
+additive, two-sided: off by 3.8e-10 of the sum's size; sign turned: off by 5.1e-10 | first direction in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00; second in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00
+   as_run step 5: left 3.7e-01 | 346 s
+   as_run step 10: left 9.2e-02 | 514 s
+   as_run step 15: left 8.6e-03 | 691 s
+   as_run step 20: left 7.9e-04 | 867 s
+as_run: steps to 0.1 10, to 0.01 15, at step 30 7.9e-04, end 7.9e-04; what the answer really leaves 2.3e-02
+   guided system: smallest stretches [0.0394 0.0733 0.1372 0.1757 0.2592 0.3931], middle 0.881, largest 10.52; values nearest zero [0.07 +0.j 0.127+0.j 0.15 +0.j 0.253+0.j 0.394+0.j]
+   softest direction sits in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00; R itself in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00
+   softest direction with ages 'plan': linear(d) over d 1.26e-04; guide's answer to it over d 7.69e-01
+   softest direction with ages 'half': linear(d) over d 3.51e-04; guide's answer to it over d 7.73e-01
+   softest direction with ages 'twice': linear(d) over d 2.04e-04; guide's answer to it over d 7.70e-01
+   two_sided step 5: left 3.7e-01 | 1308 s
+   two_sided step 10: left 9.3e-02 | 1518 s
+   two_sided step 15: left 8.6e-03 | 1734 s
+   two_sided step 20: left 7.8e-04 | 1950 s
+two_sided: steps to 0.1 10, to 0.01 15, at step 30 7.8e-04, end 7.8e-04; what the answer really leaves 7.8e-04
+   guided system: smallest stretches [0.0392 0.0736 0.1375 0.1757 0.2595 0.3933], middle 0.881, largest 10.51; values nearest zero [0.07 +0.j 0.127+0.j 0.15 +0.j 0.253+0.j 0.394+0.j]
+   softest direction sits in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00; R itself in (0, 4) 1.00, (0, 8) 0.00, (0, 12) 0.00, (0, 16) 0.00
+   softest direction with ages 'plan': linear(d) over d 1.26e-04; guide's answer to it over d 7.68e-01
+   softest direction with ages 'half': linear(d) over d 3.52e-04; guide's answer to it over d 7.72e-01
+   softest direction with ages 'twice': linear(d) over d 2.04e-04; guide's answer to it over d 7.69e-01

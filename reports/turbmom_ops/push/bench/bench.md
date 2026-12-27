@@ -14,7 +14,9 @@ The third term of the source is the second with p and q exchanged; hence 2 and 4
 
 **Form 1c:** dG/dtau = [L - h(tau)] G, G -> M G at every age with M the least change that keeps G R G^H <= R, and
 
-    h_k(tau) = 2 sum_p  D_ij D*_i'j' g_{k+p}(y,y')  int_0^tau dr [A_p(r) R_p A_p(r)^H]_jj'(y,y'),    dA/dr = -(1/2)(h(r) + Stokes) A     (E3)
+    h_k(tau) = 2 sum_p  D_ij D*_i'j' g_{k-p}(y,y')  int_0^tau dr [A_p(r) R_p A_p(r)^H]_jj'(y,y'),    dA/dr = -(1/2)(h(r) + Stokes) A     (E3)
+
+*(Corrected 2026-12-26: this said g_{k+p}. Beside R_p(y,y') the pressure belongs to wave k-p; k+p goes with its complex conjugate. Found by Aurelio's second program. `v2_bench.py` had it right, check C1 included, so no result changes.)*
 
 g_q is the inverse of -Laplacian with zero normal gradient, D_ij its second derivatives. This equals the h of walls.md after two partial integrations; a and v vanish at the walls, so nothing is left there. q = 0 (pressure that depends on y only) is kept, as the equation says "all p".
 

@@ -1,0 +1,25 @@
+all met: ('converged', '')
+weak swirls: ('converged, weak swirls', '')
+laminar: ('laminar', '')
+own size 2e-2 (lines False): ('stopped: step', '')
+last step not full: ('stopped: steps used up', '')
+moved 0.2%: ('stopped: clock', '')
+block below 1e-12, else met: ('not settled there', 'blocks (mirror half, wave) (1, 3); all other lines met; ended by: steps used up')
+fell 11 times in three steps: ('not settled there', 'blocks (mirror half, wave) (0, 2); all other lines met; ended by: step')
+the same, lines not met: ('not settled there', 'blocks (mirror half, wave) (0, 2); all other lines NOT met; ended by: linear solve')
+fell 11 times, four steps ago: ('converged', '')
+nan: ("didn't count", '')
+lines, all just inside: True
+  just outside rate : False
+  just outside budget : False
+  just outside momentum : False
+  just outside own_momentum : False
+STEPS 30 OWN 0.01 LINEAR 0.1 MOST 40 HALVE 6 REACH 0.5
+command given, time 1
+17:35:56 WORD S1: row guard 'near a row'; nothing of it is given
+17:35:56 (a) DOESN'T HOLD: S1 didn't converge, or row guard
+   solves asked of the guard: ['S1']
+command given, time 2
+17:35:57 WORD S1: row guard 'near a row'; nothing of it is given
+17:35:57 (a) DOESN'T HOLD: S1 didn't converge, or row guard
+   solves asked of the guard: ['S1', 'S1']
