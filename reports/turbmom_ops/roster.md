@@ -221,7 +221,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ottilia** | inventor: under weak shear, what makes the memory's direction part fall short of form 1c? (current Opus: hard) | continuum mechanics, tensor algebra | writes the exact first-order equation and compares term by term | done |
 | **Radomir** | judge: the exact first-order equation of a swirl's answer under shear | neutral | | done |
 | **Sieglinde** | derives the next form: one stated assumption, exact at first meeting of shear and forgetting, valid at all ages (current Opus: hard) | renormalised perturbation theory, Lagrangian methods | trusts an expansion only when it knows what was dropped | done |
-| **Eberhard** | judge: derivation of the next form | neutral | | at work |
+| **Eberhard** | judge: derivation of the next form | neutral | | done |
 | **Gudrun** | designs the test most likely to kill the next form: strong shear, given stirrers, exact draws | neutral | | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |

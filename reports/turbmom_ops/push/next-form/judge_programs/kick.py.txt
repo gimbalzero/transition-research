@@ -1,0 +1,20 @@
+# partner switched on by an independent kick at t1=.5 (nothing before): exact vs the page's (3)-(8), trapezoid with the jump in mid-cell
+import sys;sys.path.insert(0,'a')
+import numpy as np, ek
+from kernel import rates
+from exact import P,prop
+rng=np.random.default_rng(3)
+for sc,nu in ((0,0),(0,.1),(1.5,0),(1.5,.1)):
+    A=rng.normal(size=(3,3));A-=np.trace(A)/3*np.eye(3);A*=sc/np.linalg.norm(A);k0,q0=rng.normal(size=(2,3));a=rng.normal(size=3)+1j*rng.normal(size=3)
+    E=np.array([ek.exact(A,nu,k0,q0,a,P(k0)[:,c],1.,N=1000)[0] for c in range(3)]).T;o=[]
+    for n in (21,63):
+        ts=np.arange(n+1)/n;K=prop(k0,A,nu,ts);kt=np.array([z[0] for z in K]);Y=np.array([z[1] for z in K]);Gk=Y@P(k0);tot=0
+        for s in (1,-1):
+            Q=prop(s*q0,A,nu,ts);M=prop(k0+s*q0,A,nu,ts);qt=np.array([z[0] for z in Q]);F=np.array([z[1] for z in Q]);mt=np.array([z[0] for z in M]);Fm=np.array([z[1] for z in M])
+            qh=prop(s*q0,A,nu,[.5])[0];b=P(qh[0])@(a if s>0 else a.conj());u=F@np.linalg.solve(qh[1],b);u[ts<.5]=0
+            C=np.einsum('ti,rj->trij',u,u.conj());Gm=np.array([[Fm[i]@np.linalg.inv(Fm[j])@P(mt[j]) for j in range(n+1)] for i in range(n+1)])
+            H,Mm=rates(kt,qt,mt,Gk.astype(complex),Gm,C,A,nu,1/n);tot=tot+H+Mm
+        w=np.full(n+1,1/n);w[0]=w[-1]=.5/n
+        o.append(Y[-1]@sum(w[i]*np.linalg.solve(Y[i],tot[i]) for i in range(n+1)))
+    m=lambda x:np.linalg.norm(x-E)/np.linalg.norm(E)
+    print("|A| %.1f nu %.1f miss 21 steps %.1e, 63 steps %.1e, extrapolated %.1e"%(sc,nu,m(o[0]),m(o[1]),m((9*o[1]-o[0])/8)))

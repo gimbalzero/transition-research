@@ -1077,3 +1077,19 @@ S: the bent swirl, brought back by the same path shift. Z: the nudge shifts the 
 
 **Unsure.** Whether growth in strong shear is real or the truncation's; test it first, on given stirrers with exact draws. Our earlier wall form of this family diverged there. The solved box constant, walls, momentum in weak shear.
 **Files.** `page.md`, `programs/`.
+
+## 12-27, the next form's derivation, judged (Eberhard's ruling, entered by Ada)
+
+**Question.** Are Sieglinde's equations (3) to (8) exact at second order, and is the form unique?
+
+**Reasoning.** A second hand's perturbation of the Navier-Stokes equations for given Gaussian partners, no closure, answer read along the nudged path, against the printed formulas typed in anew. Ages .3 to 2, any traceless gradient, viscosity, lopsided complex averages.
+
+**Outcome.** *Judged, sound with limits.* Miss 1e-14 to 1e-6: exact at second order as printed. Not unique: more than three ways of putting full answers in are equally exact there, and they differ later.
+
+**Broke on.** "Three choices remain." And the frightening number at strong shear (14.7) came mostly from made-up partners whose own energy grows 27 times.
+
+**Taught.**
+- In a test with given stirrers, print the stirrers' own energy beside the answer.
+- Exact at one order says nothing on which full form to take. A physical reason or a further exact demand has to choose.
+
+**Unsure.** Strong shear against a true average; possible averages; the solved constant; walls; cost.

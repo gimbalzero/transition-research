@@ -1,4 +1,10 @@
 # One truncation for forgetting and scattering, with the main flow in the zeroth order (Sieglinde, 27 December 2026)
+**JUDGED (Eberhard, `judge/push_next_form_derivation.md`, 27 December 2026): sound with limits. Equations (3) to (8) are right as printed. Corrections, entered by the coordinator; the text below is as written:**
+- *More choices than three* are equally exact at second order; with full answers the form is a closure, not a consequence. "They agree through S t³" fails for reading at fixed places.
+- *Strong shear:* the 14.7 at S = 8 is mostly the set-up: the made-up partners' own energy grows 27 times there. With it held the last value is .2 to .64, with peaks of about 1.4. "Nothing bounds it" is right only without the cap.
+- *Possible averages* aren't shown, with or without the cap; the one-trio run doesn't test the scattered part.
+- *The turning numbers* aren't numbers for the box; the choices alone move them by 5 to 42%.
+
 Blocker: form 1c breaks the exact demand at S t³. Read at commit eb57970a. **HINT: one hand, unjudged, a candidate and no evidence.** All numbers screen-grade, spectra made up.
 
 ## Answer in five lines
@@ -103,4 +109,4 @@ Numbers to be met are **to be fixed by somebody else beforehand**.
 - **Sources:** Yoshida, Ishihara & Kaneda 2003, [open copy](https://tsukuba.repo.nii.ac.jp/record/17368/files/PF_15-8.pdf): through our own pages, the copy didn't open for me today. Kaneda's 1.72: [Yoshida's slides](https://www.u.tsukuba.ac.jp/~yoshida.kyo.fu/presentation/warwick060719.pdf), search summary only. Label against measuring time: [Frederiksen, Kitsios & O'Kane 2024](https://arxiv.org/abs/2407.10085), search summary only. Kraichnan and Kaneda 1981 from memory. Whether (3) to (8) are in print I don't know.
 - **Programs** (`programs/`, logs beside them): `kernel.py` (3)-(8); `check_bare.py`; `printed.py`; `core.c`, `sheared.py`, `check_core.py`, `runs.py` (section 6); `triad.py`; `strong.py`, `strong_step.py`; `fades.py`, `falls.py`, `below_zero.py`; `gap.py`. Build: `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC core.c -o core.so`.
 
-**Status (coordinator, 27 December 2026):** a hint, stored word for word; not judged. Order of events: the page's file was finished at 02:35 UTC, the blind turning reading was pushed at 02:36:36 (`claude/push-turning-part`), this page was first committed at 02:36:58, 22 seconds later. The commits alone therefore don't prove that section 6 came first; an earlier version of this line said so, wrongly.
+**Status (coordinator, 27 December 2026):** a hint, stored word for word; judged later, see the top. Order of events: the page's file was finished at 02:35 UTC, the blind turning reading was pushed at 02:36:36 (`claude/push-turning-part`), this page was first committed at 02:36:58, 22 seconds later. The commits alone therefore don't prove that section 6 came first; an earlier version of this line said so, wrongly.

@@ -1,0 +1,107 @@
+import numpy as np, sys
+from numpy.polynomial import legendre as Lg
+I3=np.eye(3)
+P=lambda k:I3-np.outer(k,k)/(k@k)
+Lop=lambda k,A,nu:-A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I3
+# ---------- road 1: Navier-Stokes perturbation, no closure, path read exactly to 2nd order
+def exact(A,nu,k0,q0,a,n,t,N=400):
+    """partner u=a e^{iqx}+cc, nudge n e^{ikx} at 0; wave-k part at 2nd order of reading on nudged path"""
+    dot=lambda x,y:x@y
+    y0=np.zeros((17,3),complex); y0[0]=k0;y0[1]=q0;y0[2]=a;y0[4]=n
+    def terms(y):
+        k=y[0].real;q=y[1].real
+        S=[]
+        for s,iu,ie,iv,idl in ((1,2,3,6,8),(-1,2,3,7,9)):
+            u=y[iu] if s>0 else y[iu].conj(); e=y[ie] if s>0 else y[ie].conj()
+            S.append((s*q,u,e,y[iv],y[idl]))
+        return k,q,S
+    def f(y):
+        k,q,S=terms(y);d=np.zeros_like(y);Lk=Lop(k,A,nu)
+        d[0]=-A.T@k;d[1]=-A.T@q;d[2]=Lop(q,A,nu)@y[2];d[3]=A@y[3]+y[2]
+        v0=y[4];d0=y[5];d[4]=Lk@v0;d[5]=A@d0+v0
+        v2=y[10];d[10]=Lk@v2;d[11]=A@y[11]
+        for j,(Q,u,e,v1,dl) in enumerate(S):
+            ub=S[1-j][1];eb=S[1-j][2];m=k+Q
+            d[6+j]=Lop(m,A,nu)@v1-P(m)@(1j*dot(u,k)*v0+1j*dot(v0,Q)*u)
+            w1=v1+1j*dot(e,k)*v0+1j*dot(d0,Q)*u
+            d[8+j]=A@dl+w1
+            d[10]-=P(k)@(1j*dot(ub,m)*v1-1j*dot(v1,Q)*ub)
+            d[11]+=-1j*dot(e,Q)*ub
+        return d
+    h=t/N;y=y0
+    for _ in range(N):
+        a1=f(y);a2=f(y+h/2*a1);a3=f(y+h/2*a2);a4=f(y+h*a3);y=y+h/6*(a1+2*a2+2*a3+a4)
+    k,q,S=terms(y);v0=y[4];d0=y[5]
+    w=y[10]+1j*dot(y[11],k)*v0
+    for j,(Q,u,e,v1,dl) in enumerate(S):
+        ub=S[1-j][1];eb=S[1-j][2];m=k+Q
+        w=w+1j*dot(eb,m)*v1-0.5*dot(e,k)*dot(eb,k)*v0-1j*dot(dl,Q)*ub-dot(d0,Q)*dot(eb,Q)*u
+    return P(k)@w, w
+# ---------- road 2: page's (3)-(8) as printed, linear answers inside
+def prop(k0,A,nu,ts,N=1200):
+    # wave and propagator from 0 at sorted ts
+    out=[];k=k0.astype(float);F=np.eye(3);t=0
+    f=lambda k,F:(-A.T@k,Lop(k,A,nu)@F)
+    for T in ts:
+        n=max(4,int(abs(T-t)*N/1.0)+1);h=(T-t)/n
+        for _ in range(n):
+            a1=f(k,F);a2=f(k+h/2*a1[0],F+h/2*a1[1]);a3=f(k+h/2*a2[0],F+h/2*a2[1]);a4=f(k+h*a3[0],F+h*a3[1])
+            k=k+h/6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);F=F+h/6*(a1[1]+2*a2[1]+2*a3[1]+a4[1])
+        t=T;out.append((k,F))
+    return out
+def B(w,k,A,nu): return 2*np.outer(w,w@A)/(w@w)-nu*(w@w-k@k)*I3+(A.T-A)@np.outer(k,k)/(k@k)
+def intmat(x):  # rows i: weights for int_{-1}^{x_i}
+    n=len(x);V=Lg.legvander(x,n-1);W=np.zeros((n,n))
+    for j in range(n):
+        c=np.zeros(n);c[j]=1;W[:,j]=Lg.legval(x,Lg.legint(c,lbnd=-1))
+    return W@np.linalg.inv(V)
+def rhs(A,nu,k0,q0,R0,t,M=20):
+    x,wt=Lg.leggauss(M);r=t*(x+1)/2;wt=wt*t/2;IM=intmat(x)*t/2
+    out=np.zeros((3,3),complex);ts=list(r)+[t]
+    K=prop(k0,A,nu,ts);kt,Fk=K[-1]
+    for s in (1,-1):
+        R=R0 if s>0 else R0.conj()
+        Q=prop(s*q0,A,nu,ts);Mm=prop(k0+s*q0,A,nu,ts)
+        q=[z[0] for z in Q];FQ=[z[1] for z in Q];iQ=[np.linalg.inv(z) for z in FQ]
+        m=[z[0] for z in Mm];Fm=[z[1] for z in Mm];iM=[np.linalg.inv(z) for z in Fm]
+        Rt=[F@R@F.conj().T for F in FQ]
+        def C(i,j): return FQ[i]@iQ[j]@Rt[j] if i>=j else (FQ[j]@iQ[i]@Rt[i]).conj().T
+        # smooth branches
+        lo=lambda i,j:FQ[i]@iQ[j]@Rt[j]          # valid for j earlier
+        hi=lambda i,j:(FQ[j]@iQ[i]@Rt[i]).conj().T # valid for j later
+        def c(i): # c_q(t,r_i)
+            if i==M: return sum(wt[j]*lo(M,j)@K[j][0] for j in range(M))
+            return sum(IM[i,j]*lo(i,j)@K[j][0]+(wt[j]-IM[i,j])*hi(i,j)@K[j][0] for j in range(M))
+        def crt(i): # c_q(r_i,t)=int_s^{r_i} dr' C_q(t,r') k(r')
+            return sum(IM[i,j]*lo(M,j)@K[j][0] for j in range(M))
+        Pk=P(kt);pq=Pk@q[M]
+        h=2*(kt@c(M))*np.outer(pq,pq)/(m[M]@m[M])
+        S=np.zeros((3,3),complex);Z=np.zeros((3,3),complex)
+        for i in range(M):
+            Gk=K[i][1]@P(k0)
+            Gm=Fm[M]@iM[i]@P(m[i]);ci=c(i);kr=K[i][0]
+            S+=wt[i]*Gm@((kr@ci)*I3+np.outer(ci,q[i]))@Gk
+            j=sum((wt[l]-IM[i,l])*(Fm[l]@iM[i]@P(m[i])).T@q[l] for l in range(M))
+            Z+=wt[i]*(np.outer(crt(i).conj(),q[i])-lo(M,i).conj()@(np.outer(kr,j)+np.outer(j,q[i])))@Gk
+        out+=-h@Fk@P(k0)+Pk@(B(m[M],kt,A,nu)@S+B(q[M],kt,A,nu)@Z)
+    return out
+def page(A,nu,k0,q0,R0,t,M=20,Mo=16):
+    x,wt=Lg.leggauss(Mo);tt=t*(x+1)/2;K=prop(k0,A,nu,list(tt)+[t]);F=K[-1][1];tot=0
+    for i in range(Mo): tot=tot+wt[i]*t/2*F@np.linalg.inv(K[i][1])@rhs(A,nu,k0,q0,R0,tt[i],M)
+    return tot
+if __name__=="__main__":
+    rng=np.random.default_rng(5)
+    for case in range(9):
+        A=rng.normal(size=(3,3));A-=np.trace(A)/3*I3;A*=[1,0,1,1.5,2.5,1,1,1,0][case]
+        if case==5:A=np.array([[0,1.7,0],[0,0,0],[0,0,0.]])
+        if case==6:A=A-A.T
+        nu=[0,.1,.05,.1,.02,0,.05,.3,0][case]
+        k0=rng.normal(size=3);q0=rng.normal(size=3);
+        a=[P(q0)@(rng.normal(size=3)+1j*rng.normal(size=3)) for _ in range(2)]
+        R0=sum(np.outer(z,z.conj()) for z in a)
+        for t in (.3,1.,2.):
+            E=np.zeros((3,3),complex)
+            for z in a:
+                for c in range(3): E[:,c]+=exact(A,nu,k0,q0,z,P(k0)[:,c],t)[0]
+            G=page(A,nu,k0,q0,R0,t,24,20)
+            print(case,"nu",nu,"|A| %.2f"%np.linalg.norm(A),"t",t,"|exact| %.4g  rel miss %.2e"%(np.linalg.norm(E),np.linalg.norm(G-E)/np.linalg.norm(E)),flush=True)

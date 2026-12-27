@@ -1,0 +1,17 @@
+import numpy as np, turn2
+class N(turn2.S):
+    def __init__(s,top,nk,nt,nmu):
+        super().__init__(nt=nt,nk=12,nmu=nmu); p=s.p=np.geomspace(.6,top,nk);dl=np.log(p[1]/p[0])
+        E=p**4/(1+(p/2)**2)**(17/6)*np.exp(-.1*p);E*=1.5/np.sum(E*p*dl);s.W=E*p*dl
+        s.g=np.exp(-s.nu*p[:,None]**2*s.t-.2*p[:,None]**2*s.t**2/(1+p[:,None]*s.t));s.X=-s.t*s.g
+for top,nk,nt in ((32,12,13),(64,14,13),(64,14,25),(128,17,25)):
+    s=N(top,nk,nt,10)
+    for i in range(12):
+        gn=[]
+        for ik in range(nk):
+            (h,_),(M,_)=s.M(ik,0.);l=s.nu*s.p[ik]**2+h;e=np.concatenate([[0],np.cumsum((l[1:]+l[:-1])/2*s.dt)])
+            y=[1.]
+            for a in range(nt-1): r=np.exp(e[a]-e[a+1]);y.append(r*(y[-1]+s.dt/2*M[a])+s.dt/2*M[a+1])
+            gn.append(y)
+        gn=np.array(gn);d=np.abs(gn-s.g).max();s.g=.5*(gn+s.g) if i<3 else gn
+    lo=s.g.min(1);j=lo.argmin();print("net to %d, %d shells, %d steps: miss %.0e lowest %.4f at k=%.0f age %.2f; lowest per shell above 8:"%(top,nk,nt-1,d,lo[j],s.p[j],s.t[s.g[j].argmin()]),[(int(a),round(b,4)) for a,b in zip(s.p,lo) if a>8],flush=True)

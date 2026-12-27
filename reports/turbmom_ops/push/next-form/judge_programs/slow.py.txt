@@ -1,0 +1,10 @@
+# slow large partner: real and complex (handed) averages, my typing of (3)-(8), linear answers; plus exact
+import numpy as np; from exact import *
+rng=np.random.default_rng(1);A=rng.normal(size=(3,3));A-=np.trace(A)/3*I3;A/=np.linalg.norm(A)
+k=np.array([0,0,1.]);d=rng.normal(size=3);d/=np.linalg.norm(d);e1=np.cross(d,[1,0,0.]);e1/=np.linalg.norm(e1);e2=np.cross(d,e1)
+for nm,a in (("real",e1),("fully handed",(e1+1j*e2)/2**.5)):
+    for AA,nu,l in ((A,0.,"gradient"),(0*A,.3,"viscosity")):
+        o=[]
+        for x in (.2,.1,.05,.025):
+            o.append(np.abs(rhs(AA,nu,k,x*d,np.outer(a,a.conj()),1.)).max())
+        print(nm,l,"|dG| second order at q/k .2 .1 .05 .025:",*["%.3e"%z for z in o],"local power",np.round(np.log2(np.array(o[:-1])/np.array(o[1:])),2))
