@@ -70,3 +70,11 @@ Round box, no main flow, no walls, few waves, Gaussian start, partners far from 
 
 ## Not checked
 Full answers or the cap inside any way; way 4, beyond "a uniform speed drops out" (right by hand); way 3 as a rate; costs; way 2's constant and S t³; `walls.py` and `slow.log` (read, not replayed); the 1981 paper itself; novelty. That the pushed leg is un-nudged is by hand only. I briefly ran four processes instead of three and stopped one. One public paper copy beside the 2003 one was fetched and deleted. No closed file opened, nothing refused, repository unchanged.
+
+---
+**Changed by a later ruling (Ermelind, `judge/push_pushed_leg_ruling.md`, 27 December 2026), entered by the coordinator; the report above stays as it was written:**
+- In place of "In (3) only the pushed leg may be un-nudged; the other two are C": "In (3) the choice of legs is a convention at the order kept. C = G R with the nudged answer holds for two-time averages; it doesn't settle a trio's legs."
+- In place of "un-nudged answers in all three legs and in C is wrong": "un-nudged answers in C are wrong; in the three legs they are another closure."
+- "Un-nudged for the pushed leg only is allowed at that order; it loses equal sharing unless the three memories agree."
+- "The one test that separates way 1 from way 2": withdrawn, that average can't name the leg.
+- In place of "It fits the pushed leg of a trio, not the two-time average": "it isn't the two-time average; in a trio it is one allowed choice."

@@ -1,0 +1,56 @@
+
+equilateral q/k=0.00625: legs summed: places 767970.0007  un-nudged(A) 17.9999  nudged(N) 23.9996 | J: 18.3741 (crossed at places -767951.6266; left on paths +0.3742)
+   kick on leg 1: loss of energy given to leg 1,2,3:    43.998    43.998    43.998
+   kick on leg 2: loss of energy given to leg 1,2,3:    43.998    43.998    43.998
+   kick on leg 3: loss of energy given to leg 1,2,3:    43.998    43.998    43.998
+   R~k^-11/3: whole kick, leg 1,2,3:    no start    no start    no start
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    43.998    43.998    43.998
+
+equilateral q/k=160.0: legs summed: places 0.0005  un-nudged(A) 0.0012  nudged(N) 0.0009 | J: 0.3754 (crossed at places 0.3749; left on paths +0.3742)
+   kick on leg 1: loss of energy given to leg 1,2,3:    -7.999    -7.999    -7.999
+   kick on leg 2: loss of energy given to leg 1,2,3:    -7.999    -7.999    -7.999
+   kick on leg 3: loss of energy given to leg 1,2,3:    -7.999    -7.999    -7.999
+   R~k^-11/3: whole kick, leg 1,2,3:    no start    no start    no start
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    -7.999    -7.999    -7.999
+
+1:1:1.41 q/k=0.00625: legs summed: places 1023970.0006  un-nudged(A) 17.9999  nudged(N) 23.9997 | J: 17.9994 (crossed at places -1023952.0012; left on paths -0.0005)
+   kick on leg 1: loss of energy given to leg 1,2,3:    30.998    27.998    33.999
+   kick on leg 2: loss of energy given to leg 1,2,3:    27.998    30.998    33.999
+   kick on leg 3: loss of energy given to leg 1,2,3:    33.999    33.999    33.999
+   R~k^-11/3: whole kick, leg 1,2,3:    33.999    33.999    33.999
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    30.998    27.998    33.999
+
+1:1:1.41 q/k=160.0: legs summed: places 0.0006  un-nudged(A) 0.0016  nudged(N) 0.0012 | J: 0.0006 (crossed at places -0.0000; left on paths -0.0009)
+   kick on leg 1: loss of energy given to leg 1,2,3:    -7.999    -8.001    -7.998
+   kick on leg 2: loss of energy given to leg 1,2,3:    -8.001    -7.999    -7.998
+   kick on leg 3: loss of energy given to leg 1,2,3:    -7.998    -7.998    -7.998
+   R~k^-11/3: whole kick, leg 1,2,3:    -7.998    -7.998    -7.998
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    -7.999    -8.001    -7.998
+
+3:4:5 q/k=0.00625: legs summed: places 1422192.2227  un-nudged(A) 17.9999  nudged(N) 23.9997 | J: 17.9996 (crossed at places -1422174.2231; left on paths -0.0004)
+   kick on leg 1: loss of energy given to leg 1,2,3:    38.043    26.318    58.887
+   kick on leg 2: loss of energy given to leg 1,2,3:    29.678    23.484    20.000
+   kick on leg 3: loss of energy given to leg 1,2,3:    52.914    21.890    29.347
+   R~k^-11/3: whole kick, leg 1,2,3:    44.164    20.085    32.598
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    38.043    26.318    58.887
+
+3:4:5 q/k=160.0: legs summed: places 0.0009  un-nudged(A) 0.0022  nudged(N) 0.0017 | J: 0.0009 (crossed at places 0.0000; left on paths -0.0013)
+   kick on leg 1: loss of energy given to leg 1,2,3:    -7.999    -8.001    -7.996
+   kick on leg 2: loss of energy given to leg 1,2,3:    -8.001    -7.999    -7.998
+   kick on leg 3: loss of energy given to leg 1,2,3:    -7.994    -7.999    -7.998
+   R~k^-11/3: whole kick, leg 1,2,3:    -7.997    -7.998    -7.998
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    -7.999    -8.001    -7.996
+
+flat q/k=0.00625: legs summed: places 1436145.3042  un-nudged(A) 17.9999  nudged(N) 23.9997 | J: 15.8206 (crossed at places -1436129.4836; left on paths -2.1793)
+   kick on leg 1: loss of energy given to leg 1,2,3:    -5.725   -16.643    17.901
+   kick on leg 2: loss of energy given to leg 1,2,3:   -16.643    -5.726    17.899
+   kick on leg 3: loss of energy given to leg 1,2,3:    17.901    17.899    17.900
+   R~k^-11/3: whole kick, leg 1,2,3:    17.901    17.900    17.900
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    -5.725   -16.643    17.901
+
+flat q/k=160.0: legs summed: places 0.0009  un-nudged(A) 0.0022  nudged(N) 0.0018 | J: -2.1780 (crossed at places -2.1789; left on paths -2.1802)
+   kick on leg 1: loss of energy given to leg 1,2,3:    -8.001    -8.003    -7.997
+   kick on leg 2: loss of energy given to leg 1,2,3:    -8.003    -8.001    -7.997
+   kick on leg 3: loss of energy given to leg 1,2,3:    -7.997    -7.997    -7.997
+   R~k^-11/3: whole kick, leg 1,2,3:    -7.997    -7.997    -7.997
+   equal R + 10% on leg 1: whole kick, leg 1,2,3:    -8.001    -8.003    -7.997

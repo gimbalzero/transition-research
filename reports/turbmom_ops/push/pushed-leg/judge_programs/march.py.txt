@@ -1,0 +1,30 @@
+"""Second road for very slow partners: the sea is a uniform gradient A (all directions), exact wave and amplitude laws marched in time (RK4), no expansion.
+W from [M(t)+M(-t)-2M(0)]/t^2. Same starts and weights as w.py."""
+import numpy as np
+from w import TR,kick,phi,app,quad,pols,P
+def go(k,A,t,n=8):
+    h=t/n; y=np.concatenate([k[:,None],np.eye(3)],1)
+    def f(y):
+        k=y[:,0]; return np.concatenate([(-A.T@k)[:,None],-A@y[:,1:]+2*np.outer(k,(k@A)@y[:,1:])/(k@k)],1)
+    for _ in range(n):
+        a=f(y);b=f(y+h/2*a);c=f(y+h/2*b);d=f(y+h*c); y=y+h/6*(a+2*b+2*c+d)
+    return y[:,0],y[:,1:]
+def run(ks,T0,t,n=8):
+    c=1/15; J=0; E=np.zeros((3,3)); s=np.array([[np.sum(phi(ks,l)*T0[p]) for l in range(3)] for p in range(3)])
+    for h,g in quad(n):
+        for v in pols(h):
+            for ph in (0,np.pi/2):
+                A=2*np.sqrt(.5)*np.cos(ph+.3)*np.outer(v,h)
+                for sg in (1,-1):
+                    r=[go(k,A*sg,t) for k in ks]; kk=np.array([a for a,b in r])
+                    J+=g/4*(np.prod([np.trace(P(k)@b)/2 for k,(a,b) in zip(ks,r)])-1)
+                    for p in range(3):
+                        T=T0[p]
+                        for i in range(3): T=app(T,i,r[i][1])
+                        for l in range(3): E[p,l]+=g/4*(np.sum(phi(kk,l)*T)-s[p,l]).imag if abs(s[p,l].imag)>1e-9 else g/4*(np.sum(phi(kk,l)*T)-s[p,l]).real
+    ss=np.where(abs(s.imag)>1e-9,s.imag,s.real)
+    return -2*J*1/t**2/c/1, -2*E/np.where(abs(ss)>1e-9,ss,np.nan)/t**2/c
+for nm,t0 in TR.items():
+    ks=np.array(t0,float); T0=[kick(ks,p) for p in range(3)]
+    for t in (.1,.05):
+        J,E=run(ks,T0,t); print(nm,'t',t,'J %.3f'%J,'E',np.round(E,2).tolist(),flush=True)

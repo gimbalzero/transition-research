@@ -1,0 +1,32 @@
+"""The nudge of the OLD swirl a pulls its own path. Closure keeps only 'own' = <(xi.grad)w> on leg 1 with legs 2,3 untouched. Everything the pull of a
+does to the trio's product summed over space, at order t^2 in the sea (unit c, second derivative, polarisation average, same weight as J)."""
+import numpy as np
+from w import TR,L,P,quad,pols
+def basis(k): return pols(k/np.linalg.norm(k))
+def one(ks,x,n=12):
+    k0=np.linalg.norm(ks[0]); c=(x*k0)**2/15; o=np.zeros(4)
+    for h,g in quad(n):
+        e0=x*k0*h
+        for v in pols(h):
+            w=v*np.sqrt(.5); 
+            for s in (1,-1):
+                e=s*e0                      # first action at e, second at -e
+                for q in (0,1,2):            # pulling leg q; average over the three
+                  i,j,l=q,(q+1)%3,(q+2)%3
+                  for a in basis(ks[i]):
+                    X=L(ks[i],e,w)@a+1j*(a@e)*w-1j*(w@ks[i])*a      # xi at k_i+e, 2nd derivative
+                    d=lambda v,k: 1j*(v@k)
+                    sa=lambda u:u@a
+                    own=sa(w)*d(X,-e)
+                    for b in basis(ks[j]):
+                      for cc in basis(ks[l]):
+                        Lb=L(ks[j],e,w)@b; Lc=L(ks[l],e,w)@cc; B=Lb@b; C=Lc@cc
+                        o[0]+=g*own.real/8
+                        o[1]+=g*(2*d(a,-e)*sa(w)*(B+C)).real/8
+                        o[2]+=g*(sa(w)*(d(X,ks[j])+d(X,ks[l]))).real/8
+                        o[3]+=g*(2*sa(w)*(d(a,ks[j]+e)*B+d(a,ks[l])*B+d(a,ks[l]+e)*C+d(a,ks[j])*C)).real/8
+    return -o/c
+for nm,t in TR.items():
+    for x in (.00625,160.):
+        o=one(np.array(t,float),x)
+        print(f'{nm:12s} q/k={x}: own pull (kept by nudged legs) {o[0]:.4f}; own pull while a neighbour is bent {o[1]:.4f}; pull on the two others {o[2]:.4f}; same, while one is bent {o[3]:.4f}; SUM {o.sum():.1e}')

@@ -1,0 +1,72 @@
+"""Own program (Ermelind). Marked trio a,b,c (k1+k2+k3=0) moved linearly by a steady sea pair (e,w)+(−e,w*). Second time derivative of
+sum over final waves of Phi(k1',k2',k3')[a,b,c], for a start tensor T0. Unit c=|e|^2 K/15, K=1. Loss W=-second derivative/start.
+Weights: 'J' polarisation average (the plan's), 'E_l' energy given to leg l by the other two. Starts: kick on leg p, energies equal.
+Legs read on places / un-nudged paths / nudged paths are computed directly from the path expansion, not from the hand kernels."""
+import numpy as np, sys
+P=lambda v: np.eye(3)-np.outer(v,v)/(v@v)
+L=lambda k,e,w: -1j*P(k+e)@((w@k)*np.eye(3)+np.outer(w,e))
+def kick(ks,p):
+    q,r=[i for i in range(3) if i!=p]; Pp,Pq,Pr=P(ks[p]),P(ks[q]),P(ks[r])
+    t=1j*(np.einsum('j,il->ijl',Pq@ks[r],Pp@Pr)+np.einsum('l,ij->ijl',Pr@ks[q],Pp@Pq))   # order p,q,r
+    return np.transpose(t,np.argsort([p,q,r]))
+def phi(ks,l):   # energy per time given to l:  -conj-free form  -i u_l.[(u_q.k_r)u_r+(u_r.k_q)u_q]
+    q,r=[i for i in range(3) if i!=l]
+    t=-1j*(np.einsum('j,il->ijl',ks[r],np.eye(3))+np.einsum('l,ij->ijl',ks[q],np.eye(3)))
+    return np.transpose(t,np.argsort([l,q,r]))
+def app(T,i,A): return np.moveaxis(np.tensordot(A,T,(1,i)),0,i)
+def quad(n):
+    mu,wm=np.polynomial.legendre.leggauss(n); ph=2*np.pi*(np.arange(2*n)+.5)/(2*n)
+    for u,wu in zip(mu,wm):
+        for f in ph: 
+            s=np.sqrt(1-u*u); yield np.array([s*np.cos(f),s*np.sin(f),u]),wu/2/(2*n)
+def pols(h):
+    t=np.cross(h,[1,0,0] if abs(h[0])<.7 else [0,1,0]); t/=np.linalg.norm(t); return t,np.cross(h,t)
+def W(ks,x,n):
+    k0=np.linalg.norm(ks[0]); c=(x*k0)**2/15; T0=[kick(ks,p) for p in range(3)]; out={}; 
+    s0={('E%d'%l,p):np.sum(phi(ks,l)*T0[p]) for l in range(3) for p in range(3)}
+    acc={k:np.zeros(2,complex) for k in s0}; J=np.zeros(2); legs=np.zeros((3,3))  # places, un-nudged, nudged
+    for h,g in quad(n):
+        e=x*k0*h
+        for v in pols(h):
+            w=v*np.sqrt(.5); Lp=[L(k,e,w) for k in ks]; Lm=[L(k,-e,w) for k in ks]
+            S=[L(k+e,-e,w)@Lp[i]+L(k-e,e,w)@Lm[i] for i,k in enumerate(ks)]
+            for i,k in enumerate(ks):
+                Pk=P(k); I=np.eye(3); un=S[i]-2*(w@k)**2*I        # places + 2<(w.grad)g1> + <ww>:grad grad
+                nud=np.zeros((3,3),complex)
+                for sg,Lx in ((1,Lp[i]),(-1,Lm[i])):
+                    un=un+2*1j*(w@(k+sg*e))*Lx
+                    xi=Lx+1j*(w@k)*I+1j*np.outer(w,sg*e)            # path shift by nudge, 2nd derivative
+                    nud=nud+np.outer(w,(-1j*sg*e)@xi)
+                legs[i]+=g*np.array([np.trace(Pk@m@Pk).real/2 for m in (S[i],un,un+nud)])
+                J[0]+=g*np.trace(Pk@S[i]).real/2
+            for (i,j) in ((0,1),(0,2),(1,2)):
+                J[1]+=2*g/4*sum((np.trace(P(ks[i])@A)*np.trace(P(ks[j])@B)).real for A,B in ((Lp[i],Lm[j]),(Lm[i],Lp[j])))
+            for p in range(3):
+                Tself=sum(app(T0[p],i,S[i]) for i in range(3))
+                for l in range(3): acc['E%d'%l,p][0]+=g*np.sum(phi(ks,l)*Tself)
+                for (i,j) in ((0,1),(0,2),(1,2)):
+                    for s,A,B in ((1,Lp[i],Lm[j]),(-1,Lm[i],Lp[j])):
+                        T=app(app(T0[p],i,A),j,B); kk=ks.copy(); kk[i]=kk[i]+s*e; kk[j]=kk[j]-s*e
+                        for l in range(3): acc['E%d'%l,p][1]+=2*g*np.sum(phi(kk,l)*T)
+    return -legs/c, -J/c, acc, s0, c
+s3=np.sqrt(3)
+TR={'equilateral':[(1,0,0),(-.5,s3/2,0),(-.5,-s3/2,0)],'1:1:1.41':[(1,0,0),(0,1,0),(-1,-1,0)],'3:4:5':[(1,0,0),(0,4/3,0),(-1,-4/3,0)],'flat':[(1,0,0),(.805,.5933,0),(-1.805,-.5933,0)]}
+if __name__=='__main__':
+    xs=[float(a) for a in sys.argv[2:]]; n=int(sys.argv[1])
+    for nm,t in TR.items():
+        ks=np.array(t,float)
+        for x in xs:
+            lg,J,acc,s0,c=W(ks,x,n); A,N=lg[:,1].sum(),lg[:,2].sum()
+            print(f'\n{nm} q/k={x}: legs summed: places {lg[:,0].sum():.4f}  un-nudged(A) {A:.4f}  nudged(N) {N:.4f} | J: {J.sum():.4f} (crossed at places {J[1]:.4f}; left on paths {J.sum()-A:+.4f})')
+            for p in range(3):
+                r=[]
+                for l in range(3):
+                    s=s0['E%d'%l,p]
+                    r.append(f'{(-acc["E%d"%l,p].sum()/s/c).real:9.3f}' if abs(s)>1e-9 else '   no start')
+                print(f'   kick on leg {p+1}: loss of energy given to leg 1,2,3:',*r)
+            for nmR,r in (('R~k^-11/3',np.linalg.norm(ks,axis=1)**(-11/3)),('equal R + 10% on leg 1',np.array([1.1,1,1]))):
+                f=[np.prod(np.delete(r,p)) for p in range(3)]; o=[]
+                for l in range(3):
+                    s=sum(f[p]*s0['E%d'%l,p] for p in range(3)); d=sum(f[p]*acc['E%d'%l,p].sum() for p in range(3))
+                    o.append(f'{(-d/s/c).real:9.3f}' if abs(s)>1e-9 else '   no start')
+                print(f'   {nmR}: whole kick, leg 1,2,3:',*o)

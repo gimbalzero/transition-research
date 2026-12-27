@@ -1,0 +1,8 @@
+equilateral  q/k=0.00625: own pull (kept by nudged legs) 5.9997; own pull while a neighbour is bent -0.7499; pull on the two others -5.9997; same, while one is bent 0.7499; SUM -1.2e-11
+equilateral  q/k=160.0: own pull (kept by nudged legs) -0.0002; own pull while a neighbour is bent -0.7499; pull on the two others 0.0002; same, while one is bent 0.7499; SUM 2.2e-16
+1:1:1.41     q/k=0.00625: own pull (kept by nudged legs) 5.9997; own pull while a neighbour is bent 0.0000; pull on the two others -5.9997; same, while one is bent -0.0000; SUM -1.4e-12
+1:1:1.41     q/k=160.0: own pull (kept by nudged legs) -0.0003; own pull while a neighbour is bent -0.0000; pull on the two others 0.0003; same, while one is bent 0.0000; SUM -2.2e-16
+3:4:5        q/k=0.00625: own pull (kept by nudged legs) 5.9998; own pull while a neighbour is bent 0.0000; pull on the two others -5.9998; same, while one is bent -0.0000; SUM -8.4e-13
+3:4:5        q/k=160.0: own pull (kept by nudged legs) -0.0004; own pull while a neighbour is bent -0.0001; pull on the two others 0.0004; same, while one is bent 0.0001; SUM 4.6e-17
+flat         q/k=0.00625: own pull (kept by nudged legs) 5.9998; own pull while a neighbour is bent 4.3587; pull on the two others -5.9998; same, while one is bent -4.3587; SUM 2.8e-12
+flat         q/k=160.0: own pull (kept by nudged legs) -0.0004; own pull while a neighbour is bent 4.3582; pull on the two others 0.0004; same, while one is bent -4.3582; SUM 0.0e+00

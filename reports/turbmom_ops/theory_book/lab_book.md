@@ -1381,3 +1381,20 @@ The spread D grows as a power of age because an average over positions was cut a
 
 and Kaneda's theory uses the nudged answer, whose loss at birth gives his constant; the un-nudged loss is 3/4 of it for slow partners and 5/4 for fast ones. So reading 1 keeps the judged box form and reading 2 is another quantity: it fits the one leg of a trio that was pushed, not the two that are averages. Reading 3's M can't enlarge energy, but the reading made with it can, and with Q the bound is lost. Second order ends at age about (k_x² U'² <vv> T)^(-1/3), T the partners' memory time; partners' fading and the cap don't end D's growth.
 **Taught, besides.** A trio's memory isn't three alike: one leg was pushed, two are averages. That was hidden as long as one letter stood for both.
+
+## 12-27, whose path does a trio's leg follow? (Gerlinde's plan, Ermelind's ruling; entered by Ada)
+
+**Question.** A judge had written that in a trio only the pushed leg is read on un-nudged paths and the other two are two-time averages. Can a test tell?
+
+**Reasoning.** The exact average of three swirls first shows the difference at t³, where trios that hang together, crossed pairings and reading at places enter too. By parts over the Gaussian start, the old swirl's own pull on the path is one part of a total divergence,
+
+    div( xi u g2 g3 ),    zero when summed over space:   6.000 from its own leg, -6.000 from the other two.
+
+**Outcome.** `JUDGED`: **a convention, not a fact about the flow.** Nudged or un-nudged legs move one piece between "product of three legs" and "rest"; the exact average doesn't contain it. C = G R needs the nudged answer; that doesn't settle a trio's legs. The test was ruled not worth keeping and never run; a control also refused the judge's own run at those settings, and it was dropped.
+**Broke on.** The entry above this one: "one leg was pushed, two are averages" is one allowed way of sorting, not a finding.
+**Taught.**
+- One common memory per trio keeps equal sharing (thermal balance); a memory that depends on which leg was pushed loses it in general.
+- For slow partners three separate memories of any of these kinds miss the first loss of the energy transfer by more than they differ from each other. So the product of three memories, not the path, is the coarser step there.
+- Ask what a quantity weighs before testing on it: with averaged polarisations one choice wins, with real kicks and the energy transfer another.
+
+**Unsure.** Partners of like size; whether a memory for the trio as one can be had at a price we can pay.

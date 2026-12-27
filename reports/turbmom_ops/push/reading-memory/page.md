@@ -1,4 +1,11 @@
 # Reading the answer between walls (Ragnhild, 27 December 2026)
+**Changed by a later ruling (Ermelind, `judge/push_pushed_leg_ruling.md`, 27 December 2026):**
+- In place of "In (3) only the pushed leg may be un-nudged; the other two are C": "In (3) the choice of legs is a convention at the order kept. C = G R with the nudged answer holds for two-time averages; it doesn't settle a trio's legs."
+- In place of "un-nudged answers in all three legs and in C is wrong": "un-nudged answers in C are wrong; in the three legs they are another closure."
+- "Un-nudged for the pushed leg only is allowed at that order; it loses equal sharing unless the three memories agree."
+- "The one test that separates way 1 from way 2": withdrawn, that average can't name the leg.
+- In place of "It fits the pushed leg of a trio, not the two-time average": "it isn't the two-time average; in a trio it is one allowed choice."
+
 **JUDGED (Adelgund, `judge/push_reading_memory_derivation.md`, 27 December 2026): SOUND WITH LIMITS as a hint; not ready to freeze or to program.** These words replace the text below where they differ:
 - Section 1, add: "C = G R holds for the nudged answer only. On un-nudged paths C = G R + P Z R. In (3) only the pushed leg may be un-nudged; the other two are C."
 - Way 2, first lines: "when v is gone in every draw, so is the reading".

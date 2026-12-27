@@ -1,4 +1,11 @@
 # Which path does the pushed leg use? Test design (Gerlinde, 27 December 2026)
+**JUDGED (Ermelind, `judge/push_pushed_leg_ruling.md`, 27 December 2026): section 1 sound with limits; the test is NO GO, not run and withdrawn.** These words replace the text below where they differ:
+- Section 1: "N, U and A are three ways of sorting one exact term. Which is nearest depends on what is weighed: A for J with slow partners, N for the energy given to a leg in the equilateral and 1:1:1.41 trios."
+- Table: "Crossed pairings, slow: -.4 to 3c for J; with real kicks and the energy transfer from about -26c to +35c in the four trios tried."
+- Section 2, add: "J sums over all trios the marked one is scattered into, with averaged polarisation and no gradient. It isn't the memory in the exchange."
+- Section 6, A: "J falls as three un-nudged legs would; nothing about how fast N forgets in the exchange."
+- Sections 5 and 7: "Not run; withdrawn by ruling."
+
 Read at a3d9575a. A design, one hand, unjudged. **The reading at q/k = 1/4 and 4 was not run.**
 
 ## 1. By hand: the whole average can't tell N from U

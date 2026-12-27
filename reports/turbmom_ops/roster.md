@@ -238,7 +238,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Adelgund** | judge: four ways to read the memory between walls | neutral | | done |
 | **Hedwiga** | a bounded rate for the spread of paths between walls | averages over random paths, resummation | asks what the exact average can't do | at work |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
-| **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | at work |
+| **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |
 | **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | at work |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |
