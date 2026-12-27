@@ -40,3 +40,4 @@ Started 08:50 at commit cfd8419, 4 threads, nothing beside it. No flow value rea
 - 22:57: t = 45.251 of 50, 1.402 s/step, expected end about 00:26 on 27 Dec, 49 GB free, slow steps.
 - 23:27: t = 46.751 of 50, 1.401 s/step, expected end about 00:27 on 27 Dec, 49 GB free, slow steps.
 - 23:56: t = 48.501 of 50, 1.397 s/step, expected end about 00:24 on 27 Dec, 48 GB free, nothing odd.
+- 00:23 (27 Dec): run ended at t = 50.000, step 40057, exit 0, 1.396 s/step, 200 snapshots on this machine (9.4 GB), 48 GB free. Nothing of the flow read.
