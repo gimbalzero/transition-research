@@ -1,6 +1,8 @@
 # For the audit: RT4x, form 1c with its memory cut at 3 units instead of 1.5 (Emmeline, 26 December; first committed 22:33 UTC)
 **JUDGED: word upheld, sentence upheld with limits** (Theodelind, `judge/push_bench_window3_audit.md`, on a2bf3230; branch `claude/upbeat-ptolemy-prz23u`). The judge's wording and four small corrections are entered. Read by the frozen lines of [real_time.md](real_time.md) sections 3 and 4a; the slopes beside the 5% as in condition 3 of [late_checks.md](late_checks.md). The page stands without RT6. **The reader wasn't blind:** I knew RT1, RT2, RT4 to t = 5, their audit, and RT3's dropped numbers. The slope program was written after RT4x's log was read; it decides no word.
 
+*27 December, 01:45 UTC: RT6, which drops nothing, has ended at t = 10 and agrees with neither cut run (largest <uv> off by up to 8.9% and 7.2%, line 5%). So "memory older than 3 units is dropped in both and untested" is overtaken for those ten units: [audit_whole_memory.md](audit_whole_memory.md), not judged yet.*
+
 ## The answer
 **Word: "lives for 20 units"**, the same as RT1's. Row guard clear, WORD line there, ended normally (2f0ea131 on `claude/push-rt45`, program bde046e6; same machine as RT4, no restart; basis checked once, at t = 11.2: "same basis throughout"; it took 11.4 hours, planned were 9). RT1 and RT4x agree within the 5% line up to t = 20. Twice the memory changes energy by at most 3.0% and largest <uv> by at most 2.8% at any time.
 

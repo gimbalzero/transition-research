@@ -1,5 +1,5 @@
 # For a gate: RT6x, form 1c with nothing dropped, on from t = 10 to 20 (Emmeline, 26 December)
-**Nothing is started or built. RT6 stays as frozen and gets its word at t = 10 first.** Written with RT1 and RT4x read, and no word or value of RT6.
+**Nothing is started or built. RT6 stays as frozen and gets its word at t = 10 first.** Written with RT1 and RT4x read, and no word or value of RT6. *Since then (27 December, 01:45 UTC): RT6 ended at 01:39 with guard, WORD line and "ran to its end", so the launch condition is met; it agrees with neither cut run ([audit_whole_memory.md](audit_whole_memory.md)). The lines below are unchanged.*
 
 **Why.** "Lives for 20 units" is read from t = 10 to 20, and RT6 ends at 10 (audit of RT4x). So no run says whether swirls last there with the whole memory.
 

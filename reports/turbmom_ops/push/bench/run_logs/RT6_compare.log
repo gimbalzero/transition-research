@@ -1,0 +1,59 @@
+# RT1.csv, RT4x.csv and RT6.csv of this folder; python tools/v2_bench_channel.py RTwindows FOLDER
+RT1 against RT6 at t = 2, per cent: energy 0.00, largest <uv> 0.01
+RT1 against RT6 at t = 3, per cent: energy 0.30, largest <uv> 0.51
+RT1 against RT6 at t = 4, per cent: energy 1.85, largest <uv> 2.41
+RT1 against RT6 at t = 5, per cent: energy 1.93, largest <uv> 2.70
+RT1 against RT6 at t = 6, per cent: energy 2.35, largest <uv> 2.58
+RT1 against RT6 at t = 7, per cent: energy 3.90, largest <uv> 4.31
+RT1 against RT6 at t = 8, per cent: energy 5.33, largest <uv> 7.42
+RT1 against RT6 at t = 9, per cent: energy 3.18, largest <uv> 8.89
+RT1 against RT6 at t = 10, per cent: energy -4.38, largest <uv> 4.69
+RT1 and RT6 DON'T AGREE (at most 8.9%)
+RT4x against RT6 at t = 2, per cent: energy 0.00, largest <uv> 0.00
+RT4x against RT6 at t = 3, per cent: energy 0.00, largest <uv> 0.00
+RT4x against RT6 at t = 4, per cent: energy 0.05, largest <uv> 0.14
+RT4x against RT6 at t = 5, per cent: energy 0.94, largest <uv> 1.14
+RT4x against RT6 at t = 6, per cent: energy 1.95, largest <uv> 2.31
+RT4x against RT6 at t = 7, per cent: energy 3.19, largest <uv> 4.15
+RT4x against RT6 at t = 8, per cent: energy 3.53, largest <uv> 5.80
+RT4x against RT6 at t = 9, per cent: energy 2.54, largest <uv> 7.17
+RT4x against RT6 at t = 10, per cent: energy -2.08, largest <uv> 5.58
+RT4x and RT6 DON'T AGREE (at most 7.2%)
+RT1 against RT4x at t = 2, per cent: energy 0.00, largest <uv> 0.01
+RT1 against RT4x at t = 3, per cent: energy 0.30, largest <uv> 0.51
+RT1 against RT4x at t = 4, per cent: energy 1.80, largest <uv> 2.27
+RT1 against RT4x at t = 5, per cent: energy 0.99, largest <uv> 1.54
+RT1 against RT4x at t = 6, per cent: energy 0.40, largest <uv> 0.26
+RT1 against RT4x at t = 7, per cent: energy 0.69, largest <uv> 0.16
+RT1 against RT4x at t = 8, per cent: energy 1.74, largest <uv> 1.53
+RT1 against RT4x at t = 9, per cent: energy 0.63, largest <uv> 1.60
+RT1 against RT4x at t = 10, per cent: energy -2.36, largest <uv> -0.84
+RT1 against RT4x at t = 11, per cent: energy -2.42, largest <uv> -2.68
+RT1 against RT4x at t = 12, per cent: energy -0.23, largest <uv> -1.38
+RT1 against RT4x at t = 13, per cent: energy -0.26, largest <uv> 0.21
+RT1 against RT4x at t = 14, per cent: energy -1.54, largest <uv> -0.23
+RT1 against RT4x at t = 15, per cent: energy -1.00, largest <uv> -0.77
+RT1 against RT4x at t = 16, per cent: energy 0.09, largest <uv> 0.06
+RT1 against RT4x at t = 17, per cent: energy -0.62, largest <uv> 0.58
+RT1 against RT4x at t = 18, per cent: energy -1.67, largest <uv> -0.06
+RT1 against RT4x at t = 19, per cent: energy -1.23, largest <uv> -0.51
+RT1 against RT4x at t = 20, per cent: energy -0.43, largest <uv> -0.07
+RT1 and RT4x agree up to t = 20
+# python tools/v2_bench_whole_memory.py FOLDER
+RT1 over RT6, t = 2 to 5, at any time, per cent: energy at most +2.14 (t = 4.46), largest <uv> +3.26 (t = 4.48)
+RT1 over RT6, t = 5 to 10, at any time, per cent: energy at most +5.34 (t = 8.08), largest <uv> +8.96 (t = 8.84)
+RT1 off RT6 by over 1e-06% first at t: energy 1.70 <uv> 1.68
+RT1 off RT6 by over 1% first at t: energy 3.48 <uv> 3.26
+RT1 off RT6 by over 5% first at t: energy 7.64 <uv> 7.24
+RT4x over RT6, t = 2 to 5, at any time, per cent: energy at most +0.94 (t = 5.00), largest <uv> +1.14 (t = 5.00)
+RT4x over RT6, t = 5 to 10, at any time, per cent: energy at most +3.56 (t = 7.74), largest <uv> +7.22 (t = 9.16)
+RT4x off RT6 by over 1e-06% first at t: energy 3.36 <uv> 3.28
+RT4x off RT6 by over 1% first at t: energy 5.08 <uv> 4.88
+RT4x off RT6 by over 5% first at t: energy never <uv> 7.50
+RT1, last unit to t = 10: ln energy +0.049, ln <uv> +0.020 a unit; t = 5 to 10: energy least 3.377 at t = 6.14, <uv> least 0.614 at t = 7.50
+RT1 at t = 1, 2, 4, 6, 8, 10: energy 1.61 2.35 4.45 3.38 3.73 4.21 ; <uv> 0.414 0.464 0.792 0.646 0.616 0.640
+RT4x, last unit to t = 10: ln energy +0.081, ln <uv> +0.045 a unit; t = 5 to 10: energy least 3.364 at t = 6.14, <uv> least 0.606 at t = 8.02
+RT4x at t = 1, 2, 4, 6, 8, 10: energy 1.61 2.35 4.37 3.37 3.67 4.31 ; <uv> 0.414 0.463 0.775 0.645 0.606 0.646
+RT6, last unit to t = 10: ln energy +0.127, ln <uv> +0.060 a unit; t = 5 to 10: energy least 3.292 at t = 6.26, <uv> least 0.571 at t = 8.40
+RT6 at t = 1, 2, 4, 6, 8, 10: energy 1.61 2.35 4.37 3.30 3.55 4.40 ; <uv> 0.414 0.463 0.773 0.630 0.573 0.611
+RT6 averages after t = 1: lowest -1.8e-08 of the largest, -8.9e-08 of their own wave's; energy at most 6.00; <uv> least from t = 1: 0.403
