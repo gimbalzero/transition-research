@@ -245,7 +245,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ludmilla** | judge: what the exact laws demand of pair averages (A to C) | neutral | | done |
 | **Edeltraud** | examiner: does the whole series close in, on six-swirl nets | neutral | | done |
 | **Rosalinde** | judge: do the rungs close in on small nets | neutral | | done |
-| **Friederun** | prior art: the next form, the series, what exact laws demand | turbulence theory and statistical physics, published | reads before claiming | at work |
+| **Friederun** | prior art: the next form, the series, what exact laws demand | turbulence theory and statistical physics, published | reads before claiming | done |
+| **Sieghild** | the next order with the three-swirl answer solved for, on small nets | many-body theory | writes the cost beside the equation | at work |
 | **Gerlinde** | test: is a trio's pushed leg read on nudged or un-nudged paths? | exact draws of small nets | writes the line before the number | done |
 | **Ermelind** | judge: how the three legs of a trio remember; the plan of the test | neutral | | done |
 | **Leopoldina** | judge: audit of the three late checks of the real-time runs | neutral | | done |

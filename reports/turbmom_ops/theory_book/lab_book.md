@@ -1523,3 +1523,15 @@ Core PARKED (judge); the four forms are closed on six-swirl nets at half memory.
 **Files.** `lines.md`, `report.md`, `series.py`, `redo.py`, `run40arc.py`, `anal_arc.log`, `toy.log`.
 
 **From the audit, by hand (Rosalinde).** Let s be the share of a swirl's memory loss that comes from partners, N the number of trios sharing it; each trio carries about s/N. Rings are about N² terms of size (s/N)². With random signs they sum to about s²/N and vanish; with signs set by geometry they can reach s². So many partners alone suppress nothing, and which case a fluid is isn't decided here. And "with many random partners the first rung is exact" is false: exact there is the pair equation with whole memories; one rate for each memory costs 2% in the median, up to 10%, whatever N is.
+
+## 12-27, what is in print on the candidate, the cap, the exact laws and the series (Friederun; entered by Ada)
+**Question.** Are these ours, and what do others already know that we should use?
+**Outcome.** `READ`, shallow: mostly abstracts and parts (`prior_art_reports/push_27_december.md`, with ratings). Nearest to the candidate: Ariki 2019, who treats the main flow as a small disturbance; ours keeps it whole. Nearest to the cap: Bowman, Krommes and Ottaviani 1993. They already say that C = G R alone doesn't keep averages possible.
+**Taught.**
+- *Their cure is stronger in time.* It makes the averages of all times possible together; ours only each birth with the present. It pays with a memory made of rates.
+- *The next order has been worked out with whole memories for small systems.* For stellar orbits (Flores and Fouvry 2025), expanding in the bare coupling gets worse at late age; expanding with the three-swirl answer solved for as well cuts the largest error from about .15 to .03, at 62 hours on 128 cores a round. Our rungs swung and grew in the same way, and used the bare coupling.
+- *Whether rings add or cancel in a fluid with very many partners isn't known.* In a one-dimensional cousin (noisy Burgers) single terms reach 100% and the sum changes by less than 5%, unexplained.
+- A dressed series can settle on a wrong answer; steps that shrink prove nothing.
+
+**Unsure.** Nearly all of it was read in part. Kraichnan 1964 and 1972 and Leslie 1973 aren't opened and could lower the rating of the candidate.
+**Next.** The same nets with the three-swirl answer solved for (Sieghild, on paper first).
