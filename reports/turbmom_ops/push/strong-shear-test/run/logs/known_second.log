@@ -1,0 +1,7 @@
+one pair, S=3                held 1  imag 2e-12 | linear inside 2.0e-03  printed 2.0e-03  GR 2.0e-03 | fixed places 1.1e-05 | no extrapolation 1.9e-03
+one pair, S=3                held 0  imag 3e-11 | linear inside 7.8e-04  printed 7.8e-04  GR 7.8e-04 | fixed places 3.8e-05 | no extrapolation 7.3e-04
+one pair, S=6                held 1  imag 2e-12 | linear inside 8.4e-04  printed 8.4e-04  GR 8.4e-04 | fixed places 4.4e-06 | no extrapolation 8.2e-04
+one pair, S=6                held 0  imag 2e-12 | linear inside 1.1e-03  printed 1.1e-03  GR 1.1e-03 | fixed places 1.0e-06 | no extrapolation 9.6e-04
+one pair, any gradient       held 1  imag 7e-09 | linear inside 2.2e-02  printed 2.2e-02  GR 2.2e-02 | fixed places 3.9e-07 | no extrapolation 2.2e-02
+one pair, any gradient       held 0  imag 6e-08 | linear inside 1.7e-02  printed 1.7e-02  GR 1.7e-02 | fixed places 8.0e-07 | no extrapolation 1.7e-02
+one pair, no flow, viscous   held 0  imag 8e-13 | linear inside 1.5e-03  printed 1.5e-03  GR 1.5e-03 | fixed places 5.0e-06 | no extrapolation 1.5e-03

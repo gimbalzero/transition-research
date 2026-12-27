@@ -4,8 +4,8 @@ from base import *
 F=lib("form"); F.solve.restype=ctypes.c_long; D=ctypes.c_double
 dp=lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_double)); ip=lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_int))
 class Form:
-    def __init__(s,n0,qn,A,nu,T,J,e,W=5,held=True,nth=4):
-        s.A=np.ascontiguousarray(A,float); s.nu=nu; s.J=J; s.dt=T/J; s.t=np.linspace(0,T,J+1); s.e=e; s.nth=nth; s.qn=np.array(qn,np.int32); s.W=W; n0=np.array(n0,int)
+    def __init__(s,n0,qn,A,nu,T,J,e,W=5,held=True,nth=4,gfun=None):
+        s.gfun=gfun; s.A=np.ascontiguousarray(A,float); s.nu=nu; s.J=J; s.dt=T/J; s.t=np.linspace(0,T,J+1); s.e=e; s.nth=nth; s.qn=np.array(qn,np.int32); s.W=W; n0=np.array(n0,int)
         r=range(-W,W+1); half=lambda n: tuple(n) if tuple(n)>(0,0,0) else tuple(-np.array(n)); net=[half(n0)]+[n for n in itertools.product(r,r,r) if n>(0,0,0) and n!=half(n0)]
         ix={n:i for i,n in enumerate(net)}; s.nk=len(net); sm=np.empty((s.nk,len(qn)),np.int32)
         for k in range(s.nk):
@@ -34,7 +34,9 @@ class Form:
             if i: g=np.einsum('nab,nsbc->nsac',s.Yst[:,i-1],g)
             g[:,i]=P[:,i]; s.GL[:,i,:,:i+1]=g[:,:i+1].reshape(s.ns,i+1,9).transpose(0,2,1)
         # partners as given: C_q(t,r) = g(t)g(r) Y(t) e P Y(r)^T; cumulated C K-matrix on a fine grid
-        fq=8; tf=np.linspace(0,T,J*fq+1); gf,_=gain(s.qn,A,nu,tf,held); s.gg,s.gd=gain(s.qn,A,nu,s.t,held); V=Y(s.qn,A,nu,tf)@pj(s.qn)[:,None]*gf[None,:,None,None]; Vc=V[:,::fq]
+        fq=8; tf=np.linspace(0,T,J*fq+1); gf,_=gain(s.qn,A,nu,tf,held); s.gg,s.gd=gain(s.qn,A,nu,s.t,held)
+        if s.gfun: gf=s.gfun(tf)[0]; s.gg,s.gd=s.gfun(s.t)
+        V=Y(s.qn,A,nu,tf)@pj(s.qn)[:,None]*gf[None,:,None,None]; Vc=V[:,::fq]
         s.C0=np.ascontiguousarray(np.reshape(e,(-1,1,1,1,1))*np.einsum('qtij,qrkj->qtrik',Vc,Vc)); Kf=Finv(A,tf).transpose(0,2,1); w=np.einsum('qrkj,rkl->qrjl',V,Kf); hf=tf[1]
         cum=np.zeros((len(s.qn),J1,3,3))
         for i in range(J): x=w[:,i*fq:(i+1)*fq+1]; cum[:,i+1]=cum[:,i]+hf/3*(x[:,0]+4*x[:,1:-1:2].sum(1)+2*x[:,2:-1:2].sum(1)+x[:,-1])
@@ -46,7 +48,7 @@ class Form:
 class Loose(Form):
     """any partners (not on the box), one solved wave; bent swirls move linearly. For checks at second order"""
     def __init__(s,k0,q,A,nu,T,J,e,held=False,nth=4):
-        q=np.array(q,float); s.A=np.ascontiguousarray(A,float); s.nu=nu; s.J=J; s.dt=T/J; s.t=np.linspace(0,T,J+1); s.e=np.asarray(e,float); s.nth=nth; s.qn=q; s.nk=1; s.ns=1+2*len(q)
+        q=np.array(q,float); s.gfun=None; s.A=np.ascontiguousarray(A,float); s.nu=nu; s.J=J; s.dt=T/J; s.t=np.linspace(0,T,J+1); s.e=np.asarray(e,float); s.nth=nth; s.qn=q; s.nk=1; s.ns=1+2*len(q)
         s.wn=np.concatenate([[k0],k0+q,q]); s.sm=np.arange(1,1+len(q),dtype=np.int32)[None].copy(); s.sq=np.arange(1+len(q),1+2*len(q),dtype=np.int32)
         z=np.abs(k0+q).max(1)<1e-9; s.sm[0,z]=-1; s.wn[1:1+len(q)][z]=1; s.prep(held)
 CH={"".join(map(str,c)):dict(Gk=c[0],GmS=c[1],Gmj=c[2],pS=c[3]) for c in itertools.product((1,0),repeat=4)}   # G_k inside, G_m in S, G_m in j, partners in S,Z
