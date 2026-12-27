@@ -1002,3 +1002,19 @@ it agrees to 1e-15. The term was in the author's program and not on the page. It
 - An identity that any consistent map obeys can't clear a measurement.
 
 **Unsure.** Whether this explains the box's direction shortfall: nothing said. Everything beyond S t³ is closure. Cap on paper only.
+
+## 12-27, nothing dropped from memory, to t = 10 (Emmeline's reading, Hartwig's ruling, entered by Ada)
+
+**Question.** Two runs with the memory cut at 1.5 and at 3 units agree within 3%. Does that show that older memory is small?
+
+**Reasoning.** A run that keeps every birth equals each cut run in every printed digit until births start to be dropped. After that the cut is the only difference, so any gap is the cut's.
+
+**Outcome.** *Judged, upheld with limits; screen-grade, one start, box, net, step and border.* No. By the frozen line of 5% neither cut run agrees with it between t = 2 and 10: largest <uv> off by up to 8.9% and 7.2%, first past the line at t = 7.2 and 7.5. The dip is deeper with every birth kept, so it isn't a shift in time. At t = 10 the energy is 28 to 31% above the exact equations on the same waves, in the middle of a rise.
+
+**Broke on.** "Two cuts that agree have converged." Both drop the same old births.
+
+**Taught.**
+- Agreement of two approximations that share an omission says nothing about the omission.
+- An excess read at one moment of a swing isn't a level: around t = 8 the cut runs' excess was about twice that of this run, at t = 10 it is alike.
+
+**Unsure.** Which old births matter. Whether the difference keeps its size at half step or a finer border. Everything after t = 10.
