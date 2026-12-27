@@ -1,0 +1,11 @@
+from follow import *; from t3 import mc
+TRR=[(0,1,2)]; A=np.array([[1.,-1.8,.8]]); n=np.array([1.,.8,1.2]); F=np.array([.1,1.,.1]); w=F<1
+P={}
+for c in (1.5,2.,3.,4.,8.):
+    E,T=mc(TRR,A,n,F,c,4e6,78); Em=E.mean(0); h=(n*(E-F))[:,w].sum(1); B=(A[0]*np.array([Em[1]*Em[2],Em[0]*Em[2],Em[0]*Em[1]])).sum()
+    print('TRIO c %.1f theta %.3f exact h %.5f(%.5f)'%(c,T.mean()/c/B*n.sum(),h.mean(),h.std()/10))
+    for nm,r_ in (('pair',0),('bare',2),('full',1)):
+        if P.get(nm,99)<c: print('  ',nm,'ended at c=',P[nm]); continue
+        N=Net(TRR,A,n,F,Om=20. if r_ else 10.); r,x=follow(N,c,r_)
+        if x<c*.999: P[nm]=x
+        print('   %-4s reached c %.3f ln err h %+.4f E'%(nm,x,np.log(r['h']/h.mean())),np.log(r['E']/Em).round(4),'Cmin %.0e bal %.0e'%(r['Cmin'],r['bal']),flush=True)

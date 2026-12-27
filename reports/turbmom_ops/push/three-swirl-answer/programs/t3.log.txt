@@ -1,0 +1,33 @@
+TRIO c 0.5 theta 1.068 exact h 0.02779(0.00021)
+  pair  Om 10 ln err h -0.0342  E [-0.0048 -0.0004 -0.0029] ok True Cmin 2e-06 bal 5e-08 it 6 sec 0.0
+  bare  Om 10 ln err h +0.0035  E [ 0.0002 -0.0017  0.0006] ok True Cmin 2e-06 bal 2e-06 it 6 sec 0.1
+  full  Om 10 ln err h +0.0002  E [-0.0003 -0.0016  0.0003] ok True Cmin 2e-06 bal 2e-06 it 8 sec 0.1
+  full  Om 20 ln err h +0.0001  E [-0.0003 -0.0016  0.0003] ok True Cmin 2e-06 bal 3e-07 it 8 sec 0.7
+TRIO c 1.0 theta 0.958 exact h 0.11059(0.00036)
+  pair  Om 10 ln err h +0.0821  E [ 0.0322 -0.0157  0.0244] ok True Cmin 1e-06 bal 2e-07 it 9 sec 0.0
+  bare  Om 10 ln err h +0.0774  E [ 0.0303 -0.0148  0.023 ] ok True Cmin 1e-06 bal 3e-05 it 11 sec 0.2
+  full  Om 10 ln err h +0.0112  E [ 0.0044 -0.0036  0.0031] ok True Cmin 1e-06 bal 3e-05 it 14 sec 0.3
+  full  Om 20 ln err h +0.0107  E [ 0.0042 -0.0036  0.003 ] ok True Cmin 1e-06 bal 4e-06 it 14 sec 1.5
+TRIO c 2.0 theta 0.538 exact h 0.23846(0.00039)
+  pair  Om 10 ln err h +0.1719  E [ 0.1011 -0.085   0.0847] ok True Cmin 8e-07 bal 1e-06 it 29 sec 0.1
+  bare  Om 10 ln err h -0.0257  E [-0.015   0.0095 -0.0115] ok True Cmin 1e-06 bal 4e-04 it 34 sec 0.7
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2765: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:76: RuntimeWarning: invalid value encountered in scalar divide
+  r=pk(S1,N1,D1)-x; e=np.linalg.norm(r)/np.linalg.norm(x+r)
+  full  Om 10 ln err h +nan  E [-3.6142 -2.6502 -3.232 ] ok False Cmin -9e-04 bal 1e+50 it 38 sec 0.9
+  full  Om 20 ln err h +nan  E [-4.3785 -3.277  -3.9091] ok False Cmin -8e-01 bal 8e+45 it 32 sec 4.1
+TRIO c 4.0 theta 0.219 exact h 0.32359(0.00041)
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/t3.py:13: RuntimeWarning: invalid value encountered in log
+  r=Net(TRR,A,n,F,Om=Om).solve(c,r_,maxit=80); print('  %-5s Om %2.0f ln err h %+.4f  E'%(nm,Om,np.log(r['h']/hx) if r['h']>0 else np.nan),np.log(r['E']/Em).round(4),'ok',r['ok'],'Cmin %.0e bal %.0e it %d sec %.1f'%(r['Cmin'],r['bal'],r['it'],r['sec']),flush=True)
+  pair  Om 10 ln err h +nan  E [-0.5188 -0.2365     nan] ok False Cmin -1e+01 bal 3e-01 it 79 sec 0.3
+  bare  Om 10 ln err h +2.3224  E [ 2.0119 -0.4491  1.6891] ok False Cmin -5e-01 bal 5e+01 it 79 sec 1.4
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:67: RuntimeWarning: invalid value encountered in divide
+  pk=lambda S,N,De: np.concatenate([S.ravel()[:]/s.M**.5,N.ravel()/s.M**.5]+([De.ravel()/s.K] if ring else []))
+  full  Om 10 ln err h +nan  E [-3.8083 -2.485  -3.3904] ok False Cmin -2e-12 bal 7e+52 it 35 sec 0.6
+  full  Om 20 ln err h +nan  E [-2.035  -3.3006     nan] ok False Cmin -2e+00 bal 8e+32 it 37 sec 3.2
+TRIO c 8.0 theta 0.071 exact h 0.36360(0.00038)
+  pair  Om 10 ln err h +0.1926  E [ 0.1329 -0.1959  0.1149] ok True Cmin 2e-06 bal 3e-05 it 45 sec 0.2
+  bare  Om 10 ln err h +0.2985  E [-0.127  -0.5     0.4555] ok False Cmin -7e-01 bal 5e+00 it 79 sec 1.9
+  full  Om 10 ln err h +nan  E [-3.8314 -2.3638 -3.3729] ok False Cmin -4e-07 bal 1e+57 it 37 sec 0.7
+  full  Om 20 ln err h +nan  E [-4.81   -3.0957 -4.0713] ok False Cmin -4e-01 bal 2e+48 it 37 sec 3.7

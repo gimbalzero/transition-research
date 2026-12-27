@@ -1,0 +1,22 @@
+"""B, full vertex on the geometric nets. job = N:seed:Om,Om,..[:same]. Couplings and truths from outB.jsonl (s=0.5)."""
+from bnet import *; import json,os,resource
+fn='outF.jsonl'
+for j in sys.argv[1:]:
+    q=j.split(':'); N_,sd=int(q[0]),int(q[1]); Oms=[float(x) for x in q[2].split(',')]; only=q[3] if len(q)>3 else None; tag=only or 'full'
+    if os.path.exists(fn) and any(d['N']==N_ and d['seed']==sd and d['tag']==tag and d['Oms'][:len(Oms)]==Oms for d in map(json.loads,open(fn))): continue
+    b=[d for d in map(json.loads,open('outB.jsonl')) if d['N']==N_ and d['seed']==sd and d['s']==.5][0]; c=b['c']; TR,A,n,F,K,e=waves(sd,N_); t=time.time()
+    o=dict(N=N_,seed=sd,tag=tag,Oms=Oms,ok=False,r={})
+    for st in ((.5,.7,.85,1.),(.25,.35,.45,.55,.65,.75,.85,.93,1.)):
+        N=mk(TR,A,n,F,Om=Oms[0],only=only); r=None; ok=True
+        for f in st:
+            r=N.solve(c*f,1,x0=r,tol=1e-5 if f<1 else 3e-6,maxit=40,m=8 if N_<12 else 4); ok=r['err']<2e-4
+            if not ok: break
+        if not ok: o['fail']='Om %g f %g err %.1e'%(Oms[0],f,r['err']); continue
+        z=lambda r:dict(h=r['h'],E=r['E'].tolist(),err=r['err'],bal=r['bal'],Cmin=r['Cmin'],it=r['it'])
+        o['r']['%g'%Oms[0]]=z(r)
+        for Om in Oms[1:]:
+            N2=mk(TR,A,n,F,Om=Om,only=only); r=N2.solve(c,1,x0=embed(r,N.J,N2.J),maxit=25,m=4,tol=2e-5); N=N2; o['r']['%g'%Om]=z(r); ok=r['err']<2e-4
+            if not ok: o['fail']='Om %g err %.1e'%(Om,r['err']); break
+        if ok: o['ok']=True; break
+    o['sec']=time.time()-t; o['GB']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6; open(fn,'a').write(json.dumps(o)+'\n')
+    print(N_,sd,tag,'ok',o['ok'],o.get('fail',''),'pair %+.4f'%b['runs'][0]['e'],'scr',*['%+.4f'%x['e'] for x in b['runs'][1:]],{k:(round(float(np.log(v['h']/b['runs'][0]['h'])),4),v['it'],'%.0e'%v['bal'],'%.0e'%v['Cmin']) for k,v in o['r'].items()},'%.0fs %.1fGB'%(o['sec'],o['GB']),flush=True)

@@ -1,0 +1,24 @@
+# check ring4 on one tetrahedron against a brute-force moment series is costly; check by flipping one face in the exact weak hierarchy
+import numpy as np, itertools
+from ring4 import *
+from collections import defaultdict
+r=np.random.default_rng(3); P=points(r,4); K=np.array([P[b]-P[a] for a,b in ED]); k=np.linalg.norm(K,axis=1); e=r.normal(size=K.shape); e-=(e*K).sum(1,keepdims=True)*K/(k**2)[:,None]; e/=np.linalg.norm(e,axis=1,keepdims=True); n=k**(2/3); F=np.array([1,.1,.1,1,.1,.1])
+A=[[float(x) for x in coup([K[x] for x in f],[e[x] for x in f])] for f in FE]; print('sum A',[sum(a) for a in A])
+from functools import lru_cache
+def series(A):
+    @lru_cache(None)
+    def M(m,o):   # moment of multiset m (tuple of powers) at order c^o
+        if min(m)<0: return 0.
+        if sum(m)==0: return 1. if o==0 else 0.
+        s=0.
+        for a in range(6):
+            if m[a]>1: q=list(m); q[a]-=2; s+=n[a]*F[a]*m[a]*(m[a]-1)*M(tuple(q),o)
+        if o>0:
+            for t in range(4):
+                for i in range(3):
+                    a,b,g=FE[t][i],FE[t][(i+1)%3],FE[t][(i+2)%3]
+                    if m[a]: q=list(m); q[a]-=1;q[b]+=1;q[g]+=1; s+=m[a]*A[t][i]*M(tuple(q),o-1)
+        return s/sum(x*y for x,y in zip(m,n))
+    return [M(tuple(int(x in FE[t]) for x in range(6)),3) for t in range(4)]
+a=np.array(series(A)); B=[list(x) for x in A]; B[0]=[-x for x in B[0]]; b=np.array(series(B)); b[0]*=-1
+print('exact (net-flipped)/2',(a-b)/2); print('ring4',np.array(ringT(A,n,F)[1]))

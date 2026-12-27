@@ -1,0 +1,33 @@
+import json,glob,gzip,numpy as np,csv
+T={int(r['net']):r for r in csv.DictReader(open('../src/table.csv'))}; O={}
+for f in glob.glob('outA_[01].jsonl'):
+    for l in open(f): d=json.loads(l); O[d['net'],d['tw']]=d
+R={d['net']:d for d in map(json.loads,gzip.open('../src/forty_arc.jsonl.gz','rt'))}
+def good(d,h):
+    if not d['ok']: return False,'not reached/settled'
+    b=d['r40']['bal']; m=abs(np.log(d['r40']['h']/d['r20']['h'])) if d['r20']['h']>0<d['r40']['h'] else 9
+    if b>(1e-4 if h<.01 else .01*h): return False,'balance %.0e'%b
+    if m>.03: return False,'range move %.3f'%m
+    return True,'%.4f'%m
+nets=sorted({k[0] for k in O if (k[0],'p') in O and (k[0],'m') in O}); rows=[]
+for s in nets:
+    ht={'p':float(T[s]['run_hp']),'m':float(T[s]['run_hm'])}; D=float(T[s]['run_D']); e={};q=[];why=[]
+    P={};F={}
+    for tw in 'pm':
+        d=O[s,tw]; g,w=good(d,ht[tw]); P[tw]=np.log(d['pair']['h']/ht[tw]); F[tw]=np.log(d['r40']['h']/ht[tw]) if g else np.nan; why.append(w)
+        if 'r40' in d: q.append(min(d['r40']['Cmin'],d['r20']['Cmin'],*[x/9 for x in d['r40']['E']]))
+    r=[]
+    for k in (0,1):
+        x=[R[s]['out'][tw]['OG'][k] for tw in 'pm']; r.append(max(abs(np.log(y['h']/ht[tw])) for y,tw in zip(x,'pm')) if all(y['ok'] for y in x) else np.inf)
+    wf=max(abs(F['p']),abs(F['m'])); wf=np.inf if np.isnan(wf) else wf
+    rows.append((s,D,max(abs(P['p']),abs(P['m'])),wf,r[0],r[1],F['p']-F['m']+D if np.isfinite(wf) else np.nan,min(q) if q else np.nan,P['p'],P['m'],F['p'],F['m'],float(T[s]['run_se']),*why))
+if __name__=='__main__':
+    print('net  D_true  D_full  W_pair  W_full  W_r1  W_r2 | e pair +,- | e full +,- | min C/E | move of range')
+    for r in rows: print('%2d %+.4f %+.4f %.4f %.4f %.4f %.4f | %+.4f %+.4f | %+.4f %+.4f | %.0e | %s %s'%(r[0],r[1],r[6],r[2],r[3],r[4],r[5],*r[8:12],r[7],r[13],r[14]))
+    a=np.array([r[:8] for r in rows],float); D,WP,WF,W1,W2,DF=a[:,1],a[:,2],a[:,3],a[:,4],a[:,5],a[:,6]; ra=WF/WP
+    g=np.random.default_rng(0); bs=lambda x:np.percentile([np.median(g.choice(x,len(x))) for _ in range(4000)],[5,95])
+    print('nets',len(a),'A1 nearer',(WF<WP).sum(),'median ratio %.3f'%np.median(ra),bs(ra),'ratio<=1/4 on',(ra<=.25).sum())
+    print('medians pair %.4f full %.4f r1 %.4f r2 %.4f'%tuple(np.median(x) for x in (WP,WF,W1,W2)),'worst pair %.3f full %.3f'%(WP.max(),WF[np.isfinite(WF)].max()))
+    for nm,W in (('rung1',W1),('rung2',W2)): print('against',nm,'nearer on',(WF<W).sum(),'median ratio %.3f'%np.median(np.where(np.isfinite(W),WF/np.where(np.isfinite(W),W,1),0)))
+    b=abs(D)>.03; print('A2 big gap nets',b.sum(),'sign right',(DF*D>0)[b].sum(),'size within half',(abs(DF-D)<=abs(D)/2)[b].sum(),'median |DF-D|/|D| %.3f'%np.nanmedian((abs(DF-D)/abs(D))[b]),'| small-gap sign right',(DF*D>0)[~b].sum(),'of',(~b).sum())
+    print('A3 nets with a miss',(~np.isfinite(WF)).sum(),'| lowest C/E',np.nanmin(a[:,7]))

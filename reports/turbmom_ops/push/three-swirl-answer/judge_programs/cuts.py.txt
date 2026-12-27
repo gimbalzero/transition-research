@@ -1,0 +1,29 @@
+# how many swirls can be alive at once? largest number of lines between "earlier" and "later" meetings,
+# keeping only orders where every earlier meeting has an answer line forward (causal). K4 = bare ring; prism = ring with ONE corner solved once.
+import itertools
+def m(ed,N):
+    best=0
+    for k in range(1,N):
+        for S in itertools.combinations(range(N),k):
+            S=set(S); best=max(best,sum((a in S)!=(b in S) for a,b in ed))
+    return best
+def dress(ed,N,v):
+    e=[];new=[v,N,N+1];j=0
+    for a,b in ed:
+        if a==v:a=new[j];j+=1
+        elif b==v:b=new[j];j+=1
+        e.append((a,b))
+    return e+[(v,N),(v,N+1),(N,N+1)],N+2
+def girth3(ed,N):
+    s=set(map(frozenset,ed)); return any(all(frozenset(p) in s for p in itertools.combinations(t,2)) for t in itertools.combinations(range(N),3))
+def cyc3(ed,N): # is there a cut of 3 or fewer lines with loops on both sides (=> already contained)
+    for k in range(3,N-2):
+        for S in itertools.combinations(range(N),k):
+            S=set(S); c=sum((a in S)!=(b in S) for a,b in ed); i=sum(a in S and b in S for a,b in ed); o=len(ed)-c-i
+            if c<=3 and i>=len(S) and o>=N-len(S): return True
+    return False
+K4=[p for p in itertools.combinations(range(4),2)]; P,n=dress(K4,4,0); K33=[(a,b) for a in range(3) for b in range(3,6)]
+cube=[(a,a^(1<<b)) for a in range(8) for b in range(3) if a<a^(1<<b)]
+for nm,e,N in (('K4 ring',K4,4),('ring, one corner solved',P,n),('K33 (5 vertices, crossed)',K33,6),('cube (7 vertices, planar)',cube,8)): print(nm,'vertices',N,'largest cut',m(e,N),'already contained:',cyc3(e,N))
+import networkx as nx
+print('planar: K33',nx.check_planarity(nx.Graph(K33))[0],'cube',nx.check_planarity(nx.Graph(cube))[0])

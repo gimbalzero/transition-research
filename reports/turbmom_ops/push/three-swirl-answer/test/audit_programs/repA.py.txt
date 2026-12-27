@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'a'); from follow import *; from net import net,flip,TR
+import json,gzip,time
+S={d['net']:(d['c'],d['t0']) for d in map(json.loads,gzip.open('src/forty_arc.jsonl.gz','rt'))}; O={}
+for i in (0,1):
+    for l in gzip.open('a/outA_%d.jsonl.gz'%i,'rt'): d=json.loads(l); O[d['net'],d['tw']]=d
+for sd,tw in ((38,'m'),(27,'m'),(12,'p')):
+    t=time.time(); A,n,F=net(sd); c,t0=S[sd]; X=A if tw=='p' else flip(A,t0); p=Net(TR,X,n,F,Om=10.).solve(c,0,tol=1e-9); p3=Net(TR,X,n,F,Om=10.,P=40.,M=16384).solve(c,0,tol=1e-9)
+    N=Net(TR,X,n,F,Om=10.); r,x=follow(N,c,1,c0=c/2,step=1.42); h=[r['h']]
+    for Om in (20.,40.): N2=Net(TR,X,n,F,Om=Om); r=N2.solve(c,1,x0=embed(r,N.J,N2.J),maxit=30,m=5,tol=2e-5); N=N2; h.append(r['h'])
+    d=O[sd,tw]; print(sd,tw,'pair',p['h'],'period 40, step half',p3['h'],'stored',d['pair']['h'],'full',h,'stored',[d[k]['h'] for k in ('r10','r20','r40')],'%.0fs'%(time.time()-t),flush=True)

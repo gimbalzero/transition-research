@@ -1,0 +1,11 @@
+# (a) where does the trio's solution end, at two frequency ranges? (b) unfed swirls: is the noise self-energy N(w) of a swirl ever negative?
+from follow import *; from t3 import mc
+TRR=[(0,1,2)]; A=np.array([[1.,-1.8,.8]]); n=np.array([1.,.8,1.2]); F=np.array([.1,1.,.1])
+for Om in ():
+    r,x=follow(Net(TRR,A,n,F,Om=Om),8.,1,c0=2.,step=1.2,minstep=1.01); G=1/(-1j*Net(TRR,A,n,F).W+n[:,None]-r['S'])
+    print('end, Om',Om,'c',round(x,3),'E',r['E'].round(4),'h',(n*(r['E']-F))[[0,2]].sum(),'bal %.0e'%r['bal'],'widest spectrum half-width',flush=True)
+F=np.array([0.,1.,.1])
+for c in (.5,1.,2.,4.):
+    E,T=mc(TRR,A,n,F,c,2e6,79); E=E.mean(0)
+    r,x=follow(Net(TRR,A,n,F,Om=10.),c,1); J=np.abs(np.arange(4096)-0)
+    s=[r['N'][i]/r['N'][i].max() for i in range(3)]; print('unfed trio c',c,'reached',round(x,3),'E',r['E'].round(5),'exact',E.round(5),'min N(w)/max N',[float('%.2g'%q.min()) for q in s],'at w',[float('%.3g'%Net(TRR,A,n,F).W[q.argmin()]) for q in s],flush=True)

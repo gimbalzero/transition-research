@@ -1,0 +1,11 @@
+import warnings; warnings.filterwarnings('ignore')
+from follow import *
+A=[[1.,-1.8,.8]];n=[1.,.8,1.2];F=[.1,1.,.1]; N=Net([(0,1,2)],A,n,F,Om=20.)
+N1=Net([(0,1,2)],A,n,F,Om=10.); r,x=follow(N1,3.8,1,c0=.5); r=N.solve(3.8,1,x0=embed(r,N1.J,N.J),maxit=60,m=12); print(r['ok'],r['h']); q=None; c=3.8; st=.15; H=[]
+while st>.0015:
+    z=dict(r) 
+    if q is not None: u=st/(c-qc); z={k:r[k]+u*(r[k]-q[k]) for k in ('S','N','De')}
+    s=N.solve(c+st,1,x0=z,maxit=60,m=12,tol=1e-8)
+    if s['ok'] and (s['E']>0).all() and abs(s['h']/r['h']-1)<.05:
+        q,qc,r,c=r,c,s,c+st; H.append((c,r['h'],r['E'][0])); print('c %.4f h %.6f slope %.5f Cmin %.0e bal %.0e it %d'%(c,r['h'],(r['h']-q['h'])/(c-qc),r['Cmin'],r['bal'],s['it']),flush=True)
+    else: st/=2

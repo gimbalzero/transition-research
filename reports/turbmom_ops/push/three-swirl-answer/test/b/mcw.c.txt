@@ -1,0 +1,29 @@
+// Waltraud's own random run of any net: dx_a = c sum A x_b x_c - n x + noise(2nF). Symmetric splitting: exact linear+noise half, RK4 for the trios.
+// in: m nt c / n F / a b c Aa Ab Ac.  args dt time nbatch seed. Prints per batch: E_a (m), then transfer R_a = c<x_a sum A x x> (m)
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#define W 64
+#define MM 320
+#define MT 4200
+static int m,nt,T[MT][3]; static double A[MT][3],n[MM],F[MM],c; typedef double X[MM][W]; static X x,y,k,s;
+static uint64_t q0[W],q1[W];
+static uint64_t mix(uint64_t*z){uint64_t v=(*z+=0x9e3779b97f4a7c15ULL);v=(v^(v>>30))*0xbf58476d1ce4e5b9ULL;v=(v^(v>>27))*0x94d049bb133111ebULL;return v^(v>>31);}
+static inline void un(double*restrict u){for(int i=0;i<W;i++){uint64_t a=q0[i],b=q1[i];uint64_t r=a+b;q0[i]=b;a^=a<<23;q1[i]=a^b^(a>>18)^(b>>5);u[i]=((r>>12)+0.5)*0x1p-52;}}
+static void noise(double dt){double u[W],v[W];for(int a=0;a<m;a+=2){un(u);un(v);double e=exp(-n[a]*dt),g=sqrt(F[a]*(1-e*e));double*restrict p=x[a];
+  for(int i=0;i<W;i++){double r=sqrt(-2*log(u[i]));p[i]=e*p[i]+g*r*cos(6.283185307179586*v[i]);}
+  if(a+1<m){e=exp(-n[a+1]*dt);g=sqrt(F[a+1]*(1-e*e));p=x[a+1];for(int i=0;i<W;i++){double r=sqrt(-2*log(u[i]));p[i]=e*p[i]+g*r*sin(6.283185307179586*v[i]);}}}}
+static void f(X z,X d){for(int a=0;a<m;a++)for(int i=0;i<W;i++)d[a][i]=0;for(int t=0;t<nt;t++){double*restrict p=z[T[t][0]],*restrict q=z[T[t][1]],*restrict r=z[T[t][2]],*restrict P=d[T[t][0]],*restrict Q=d[T[t][1]],*restrict R=d[T[t][2]];
+  double a=c*A[t][0],b=c*A[t][1],g=c*A[t][2];for(int i=0;i<W;i++){P[i]+=a*q[i]*r[i];Q[i]+=b*p[i]*r[i];R[i]+=g*p[i]*q[i];}}}
+static void trio(double dt){double w[4]={1/6.,1/3.,1/3.,1/6.},h[4]={0,.5,.5,1};for(int a=0;a<m;a++)for(int i=0;i<W;i++){s[a][i]=0;y[a][i]=x[a][i];}
+  for(int j=0;j<4;j++){f(y,k);for(int a=0;a<m;a++)for(int i=0;i<W;i++){s[a][i]+=w[j]*k[a][i];if(j<3)y[a][i]=x[a][i]+dt*h[j+1]*k[a][i];}}
+  for(int a=0;a<m;a++)for(int i=0;i<W;i++)x[a][i]+=dt*s[a][i];}
+int main(int ac,char**av){double dt=atof(av[1]),tm=atof(av[2]);int nb=atoi(av[3]);uint64_t z=atoll(av[4])*7919+13;if(scanf("%d %d %lf",&m,&nt,&c)!=3||m>MM||nt>MT)return 1;
+  for(int a=0;a<m;a++)if(scanf("%lf %lf",n+a,F+a)!=2)return 1;for(int t=0;t<nt;t++)if(scanf("%d %d %d %lf %lf %lf",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;
+  for(int i=0;i<W;i++){q0[i]=mix(&z);q1[i]=mix(&z);} for(int j=0;j<20;j++){double u[W];un(u);} noise(50);
+  double nm=1e9;for(int a=0;a<m;a++)if(n[a]<nm)nm=n[a];int M=5;long warm=15/nm/(M*dt),N=tm/(M*dt*W*nb);
+  for(int b=-1;b<nb;b++){static double E[MM],R[MM];for(int a=0;a<m;a++)E[a]=R[a]=0;long K=b<0?warm:N;
+    for(long j=0;j<K;j++){noise(dt/2);for(int q=0;q<M;q++){trio(dt);noise(q<M-1?dt:dt/2);}if(b<0)continue;f(x,k);for(int a=0;a<m;a++){double u=0,v=0;for(int i=0;i<W;i++){u+=x[a][i]*x[a][i];v+=x[a][i]*k[a][i];}E[a]+=u;R[a]+=v;}}
+    if(b<0)continue;for(int a=0;a<m;a++)printf("%.9g ",E[a]/(K*(double)W));for(int a=0;a<m;a++)printf("%.9g ",R[a]/(K*(double)W));printf("\n");}
+  return 0;}

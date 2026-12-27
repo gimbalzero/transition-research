@@ -1,0 +1,12 @@
+from bnet import *; import net as nn
+# triangle list against the author's on six swirls
+S=Net(nn.TR,*nn.net(7001)); assert sorted(S.tri)==sorted(tris(nn.TR)); print('triangle list agrees')
+for N_ in (4,5,6,8,12,16,24):
+    TR,A,n,F,K,e=waves(800,N_); m=len(n); t=time.time(); 
+    c,r,s=setc(TR,A,n,F,.5); t1=time.time()-t; ne=neff(TR,A,n,F,c,r,m)
+    ts=time.time(); N=mk(TR,A,n,F); T=len(N.tri)
+    eq=(n*F).sum()/n.sum(); w=F<1; heq=(n*(eq-F))[w].sum()
+    out='N %d swirls %d trios %d triangles %d c %.3f pair h %.4f (equal sharing %.4f) share %.2f..%.2f Neff %.1f %.1fs'%(N_,m,len(TR),T,c,r['h'],heq,s.min(),s.max(),ne,t1)
+    t=time.time(); q=mc(TR,A,n,F,c,.02,1e5,50,3); q2=mc(TR,A,n,F,c,.01,1e5,50,4); o=' true %.4f(%.4f) half step %.4f  ln pair/true %+.4f mc %.0fs'%(q['h'],q['se'],q2['h'],np.log(r['h']/q['h']),(time.time()-t)/3)
+    g=np.random.default_rng(1).choice([-1,1],len(TR)); q=mc(TR,A*g[:,None],n,F,c,.02,1e5,50,5); o+=' scrambled %.4f ln %+.4f'%(q['h'],np.log(r['h']/q['h']))
+    print(out+o,flush=True)

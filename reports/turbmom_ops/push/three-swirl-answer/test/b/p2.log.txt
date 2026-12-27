@@ -1,0 +1,1 @@
+N 5 reached 1.00 pair +0.0578 | full10 -0.0363 it 24 Cmin 1e-06 bal 4e-03 27s | full20 -0.0035 err 2e-05 it 17 40s | full40 -0.0030 err 1e-05 it 11 150s mem GB 2.1

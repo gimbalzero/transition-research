@@ -1,0 +1,12 @@
+# counts for one round of the vertex equation (floating-point operations; 1e10 a second a core)
+def show(n,ops,byte): print('%-46s ops %.0e  core h/round %.0e  stored bytes %.0e'%(n,ops,ops/1e10/3600,byte))
+K3=lambda J:3*J*J*2*J*.75/2   # hexagon of two frequencies, loop range, half by reality (rough)
+J=32; f2=3*J*J/2; k3=f2*2*J*.75
+# net on p points: trios p(p-1)(p-2)/6, triangles about p-2 each, 500 operations per point
+for p in (4,8,24):
+    t=p*(p-1)*(p-2)/6; show('points %d: swirls %d trios %d'%(p,p*(p-1)/2,t),t*(p-2)*500*2*k3,t*2*f2*8*16*2)
+# round box: 1000 triangle shapes, 4000 loop waves, legs with 2 spins x 2 types
+show('round box, one frequency range',1e3*4e3*2*4**5*8*k3,1e3*64*f2*16)
+# wall: 224 waves; trios of waves /6; loop waves 450; legs 64 heights x 2 fields x 2 types
+tr=224*450/6
+for nm,d,fr in (('wall Re_tau 180, whole memories',256,k3),('wall, rates (no ages)',256,1.),('wall, rates, 30 shapes a leg',60,1.)): show(nm,tr*450*2*d**5*8*fr,tr*d**3*16*(f2 if fr>1 else 1))

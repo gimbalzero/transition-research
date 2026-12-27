@@ -1,0 +1,11 @@
+# three frequency ranges 10, 20, 40 on all three practice nets
+from follow import *; from net import *
+for seed,fs in ((9002,(1.551,2.376)),(9003,(None,2.825)),(9001,(1.605,3.013))):
+    A,n,F=net(seed); nt=np.array([n[list(t)].sum() for t in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax()); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    for f in fs:
+        if f is None: f=float([l for l in open('t2.log') if l.startswith('NET 9003 theta target 0.500')][0].split('c/c0')[1].split()[0])
+        for tw,X in enumerate((A,flip(A,t0))):
+            t=time.time(); N=Net(TR,X,n,F,Om=10.); r,x=follow(N,f*c0,c0=f*c0/2,step=1.42); out='%d %.3f twin %d reached %.3f h10 %.5f'%(seed,f,tw,x/c0,r['h'])
+            for Om in (20.,40.):
+                N2=Net(TR,X,n,F,Om=Om); r=N2.solve(x,1,x0=embed(r,N.J,N2.J),maxit=25,m=5,tol=2e-5); N=N2; out+=' h%d %.5f %s bal %.0e im %.0e'%(Om,r['h'],r['err']<2e-4,r['bal'],r['im'])
+            print(out,'Emin %.3f Cmin %.0e %.0fs'%(r['E'].min(),r['Cmin'],time.time()-t),flush=True)

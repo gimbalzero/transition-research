@@ -1,0 +1,8 @@
+triangle list agrees
+N 4 swirls 6 trios 4 triangles 8 c 9.179 pair h 0.3418 (equal sharing 0.9593) share -0.03..0.80 Neff 1.6 0.7s true 0.2941(0.0012) half step 0.2985  ln pair/true +0.1504 mc 0s scrambled 0.3100 ln +0.0979
+N 5 swirls 10 trios 10 triangles 30 c 3.769 pair h 0.2601 (equal sharing 1.4209) share 0.02..0.86 Neff 2.0 1.2s true 0.2468(0.0010) half step 0.2465  ln pair/true +0.0524 mc 0s scrambled 0.2438 ln +0.0645
+N 6 swirls 15 trios 20 triangles 80 c 3.504 pair h 0.7605 (equal sharing 2.5719) share 0.08..0.79 Neff 2.7 1.7s true 0.6876(0.0019) half step 0.6873  ln pair/true +0.1008 mc 1s scrambled 0.6974 ln +0.0866
+N 8 swirls 28 trios 56 triangles 336 c 2.857 pair h 0.9501 (equal sharing 5.0489) share 0.07..0.76 Neff 3.4 3.5s true 0.8913(0.0022) half step 0.8907  ln pair/true +0.0639 mc 2s scrambled 0.9158 ln +0.0367
+N 12 swirls 66 trios 220 triangles 2200 c 2.206 pair h 2.5934 (equal sharing 12.2184) share 0.10..0.80 Neff 4.9 9.7s true 2.4887(0.0029) half step 2.4891  ln pair/true +0.0412 mc 11s scrambled 2.5349 ln +0.0228
+N 16 swirls 120 trios 560 triangles 7840 c 1.779 pair h 5.5595 (equal sharing 21.7446) share 0.07..0.70 Neff 6.4 20.7s true 5.4344(0.0046) half step 5.4215  ln pair/true +0.0228 mc 20s scrambled 5.4037 ln +0.0284
+N 24 swirls 276 trios 2024 triangles 44528 c 1.343 pair h 11.5223 (equal sharing 50.1369) share 0.14..0.74 Neff 9.6 48.2s true 11.3394(0.0066) half step 11.3456  ln pair/true +0.0160 mc 72s scrambled 11.2499 ln +0.0239

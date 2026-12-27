@@ -1,0 +1,29 @@
+import time,json,sys; from ros import *; from net import net as mk,TR,flip
+rec={r['net']:r for r in map(json.loads,open('forty_arc.jsonl'))}
+# trio: definition of trio seed 2 copied from chk2 tri()
+def tri(seed):
+    r=np.random.default_rng(seed)
+    while True:
+        k=np.sort(r.uniform(.5,1.5,3))
+        if k[2]<.95*(k[0]+k[1]): break
+    m=k*r.choice([-1,1],3); s=k.sum()/2; f=abs(m.sum())*4*np.sqrt(s*(s-k[0])*(s-k[1])*(s-k[2]))/(2*k.prod()); A=f*np.array([[m[2]-m[1],m[0]-m[2],m[1]-m[0]]])
+    F=np.full(3,.1);F[0]=1.; return (3,((0,1,2),),A,k**(2/3),F)
+if sys.argv[1]=='trio':
+    for sd,c in ((2,4.088),(8,5.020)):
+        T=tri(sd); print(sd,'A',T[2],'n',T[3])
+        # exact: sum rule by high-degree truncated moments, own matrices
+        S=Sector(3,T[1],50,None); 
+        import scipy.sparse.linalg as sla
+        for D in (34,50):
+            keep=S.deg<=D; s=1.0; w=T[4]**.6; sc=np.exp(-(S.e@np.log(w))/2-np.array([sum(np.log(np.arange(1,int(v)+1)).sum()/2 for v in e) for e in S.L])*1.0)
+            break
+        for f in ('OG','SG','OP','SP'):
+            for K in (2,4,6,8): e,x,E,w=follow(T,c,K,f); print(sd,f,K//2,e,round(x,3),None if E is None else hw(T,E),flush=True)
+else:
+    for sd in map(int,sys.argv[2].split(',')):
+        A,n,F=mk(sd); r=rec[sd]
+        for tw in 'pm':
+            X=A if tw=='p' else flip(A,r['t0']); N=(6,tuple(TR),X,n,F)
+            for f in sys.argv[3].split(','):
+                for K in map(int,sys.argv[4].split(',')):
+                    t=time.time(); e,x,E,w=follow(N,r['c'],K,f); o=r['out'][tw][f][K//2-1]; print(sd,tw,f,'rung',K//2,e,'%.4f'%x,'mine',None if E is None else '%.8f'%hw(N,E),'theirs',o['end'],'%.4f'%o['s'],o['h'],'lnerr',None if E is None else '%.4f'%np.log(hw(N,E)/r['h'+tw]),'%.0fs'%(time.time()-t),flush=True)

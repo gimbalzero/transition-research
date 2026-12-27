@@ -1,0 +1,10 @@
+from bnet import *
+import resource
+for N_ in (5,6,8):
+    TR,A,n,F,K,e=waves(800,N_); c,r,s=setc(TR,A,n,F,.5)
+    true=mc(TR,A,n,F,c,.02,1e6,100,3)['h']; N=mk(TR,A,n,F,Om=10.)
+    t=time.time(); q,x=follow(N,c,1,c0=c/2,step=1.42); o='N %d reached %.2f pair %+.4f | full10 %+.4f it %d Cmin %.0e bal %.0e %.0fs'%(N_,x/c,np.log(r['h']/true),np.log(q['h']/true),q['it'],q['Cmin'],q['bal'],time.time()-t)
+    if x==c:
+        for Om in ((20.,) if N_>6 else (20.,40.)):
+            t=time.time(); N2=mk(TR,A,n,F,Om=Om); q=N2.solve(c,1,x0=embed(q,N.J,N2.J),maxit=25,m=4,tol=2e-5); N=N2; o+=' | full%.0f %+.4f err %.0e it %d %.0fs'%(Om,np.log(q['h']/true),q['err'],q['it'],time.time()-t)
+    print(o,'mem GB %.1f'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6),flush=True)

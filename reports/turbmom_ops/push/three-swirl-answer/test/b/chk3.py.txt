@@ -1,0 +1,13 @@
+# weak-coupling slopes on two nets of six (seeds 7001, 7002), exact by Osmund's linear program, degree 12
+import sys; sys.path.insert(0,'../a'); import numpy as np
+from follow import *; from net import *
+b=Basis(12)
+for sd in (7001,7002):
+    A,n,F=net(sd); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    for tw,X in (('+',A),('-',flip(A,0))):
+        L=[]
+        for f in (.2,.3,.45,.65):
+            c=f*c0; w=np.clip(F,.15,1)
+            for _ in range(4): q=b.solve(X,n,F,c,w); w=np.clip(q[0],.05,1)
+            hx=(n*(q[0]-F))[F<1].sum(); N=Net(TR,X,n,F,Om=20.); p=N.solve(c,0,tol=1e-10); r=N.solve(c,1,tol=1e-9); L.append((f,np.log(p['h']/hx),np.log(r['h']/hx)))
+        L=np.array(L); print(sd,tw,L.round(6).tolist(),'slopes pair',np.diff(np.log(abs(L[:,1])))/np.diff(np.log(L[:,0])),'full',np.diff(np.log(abs(L[:,2])))/np.diff(np.log(L[:,0])),flush=True)

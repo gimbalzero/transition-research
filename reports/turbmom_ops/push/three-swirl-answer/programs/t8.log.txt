@@ -1,0 +1,12 @@
+9002 1.551 twin 0 reached 1.551 h10 0.39016 h20 0.39019 True bal 1e-04 im 1e-01 h40 0.38995 True bal 1e-05 im 1e-01 Emin 0.151 Cmin 1e-06 43s
+9002 1.551 twin 1 reached 1.551 h10 0.34369 h20 0.34717 True bal 2e-04 im 7e-02 h40 0.34733 True bal 2e-05 im 7e-02 Emin 0.151 Cmin 1e-06 43s
+9002 2.376 twin 0 reached 2.376 h10 0.51321 h20 0.52286 True bal 1e-04 im 2e-01 h40 0.52249 True bal 5e-05 im 2e-01 Emin 0.182 Cmin 1e-06 80s
+9002 2.376 twin 1 reached 2.376 h10 0.46335 h20 0.48940 True bal 9e-04 im 1e-01 h40 0.49031 True bal 9e-05 im 1e-01 Emin 0.185 Cmin 1e-06 68s
+9003 1.551 twin 0 reached 1.551 h10 0.25418 h20 0.25436 True bal 1e-05 im 2e-02 h40 0.25438 True bal 6e-06 im 2e-02 Emin 0.112 Cmin 1e-06 29s
+9003 1.551 twin 1 reached 1.551 h10 0.23942 h20 0.23932 True bal 6e-06 im 1e-02 h40 0.23930 True bal 4e-06 im 1e-02 Emin 0.110 Cmin 2e-06 27s
+9003 2.825 twin 0 reached 2.825 h10 0.44381 h20 0.44576 True bal 1e-04 im 9e-02 h40 0.44584 True bal 1e-05 im 9e-02 Emin 0.144 Cmin 1e-06 44s
+9003 2.825 twin 1 reached 2.825 h10 0.39760 h20 0.39630 True bal 3e-05 im 4e-02 h40 0.39609 True bal 7e-06 im 4e-02 Emin 0.134 Cmin 2e-06 40s
+9001 1.605 twin 0 reached 1.605 h10 0.32202 h20 0.32202 True bal 8e-06 im 1e-02 h40 0.32202 True bal 3e-06 im 1e-02 Emin 0.108 Cmin 1e-06 28s
+9001 1.605 twin 1 reached 1.605 h10 0.31978 h20 0.31984 True bal 9e-06 im 8e-03 h40 0.31984 True bal 4e-06 im 8e-03 Emin 0.109 Cmin 1e-06 27s
+9001 3.013 twin 0 reached 3.013 h10 0.53999 h20 0.54025 True bal 6e-05 im 4e-02 h40 0.54021 True bal 7e-06 im 4e-02 Emin 0.134 Cmin 1e-06 40s
+9001 3.013 twin 1 reached 3.013 h10 0.53921 h20 0.53970 True bal 7e-05 im 3e-02 h40 0.53965 True bal 1e-05 im 3e-02 Emin 0.135 Cmin 1e-06 35s

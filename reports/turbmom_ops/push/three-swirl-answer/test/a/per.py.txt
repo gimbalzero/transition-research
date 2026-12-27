@@ -1,0 +1,10 @@
+# period 20 against 30 at the same range (20), six solves chosen beforehand: nets 5, 15, 25, both twins
+from follow import *; from net import *; import json,gzip
+S={d['net']:(d['c'],d['t0']) for d in map(json.loads,gzip.open('../src/forty_arc.jsonl.gz','rt'))}
+for sd in (5,15,25):
+    A,n,F=net(sd); c,t0=S[sd]
+    for X in (A,flip(A,t0)):
+        h=[]
+        for P in (20.,30.):
+            N=Net(TR,X,n,F,Om=10.,P=P,M=4096 if P==20 else 6144); r,x=follow(N,c,1,c0=c/2,step=1.42); N2=Net(TR,X,n,F,Om=20.,P=P,M=N.M); r=N2.solve(c,1,x0=embed(r,N.J,N2.J),maxit=30,m=5,tol=1e-5); h.append((x/c,r['h'],r['err']))
+        print(sd,h,'ln ratio %.5f'%np.log(h[1][1]/h[0][1]),flush=True)

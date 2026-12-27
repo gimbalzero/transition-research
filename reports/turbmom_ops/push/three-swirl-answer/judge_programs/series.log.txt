@@ -1,0 +1,14 @@
+trio triangles 1 c^2: exact-form 1.0977546996415732e-18
+  exact c^4 minus pairs, as trio averages [8.e-06] (sum of balance 5.8e-20)
+  triangle graph [8.e-06] uuu/largest 5.5e-03
+  triangle graph [8.e-06] uuu/largest 2.8e-03
+  triangle graph [8.e-06] uuu/largest 1.4e-03
+  extrapolated   [8.e-06]
+  equal feeding: E2,E4 1.933507284842886e-17 5.8054596546899514e-18
+six triangles 8 c^2: exact-form 1.0061396160665481e-16
+  exact c^4 minus pairs, as trio averages [ 0.001335 -0.004491 -0.000617 -0.00461 ] (sum of balance 7.2e-17)
+  triangle graph [ 0.001335 -0.004501 -0.00061  -0.004616] uuu/largest 9.8e-02
+  triangle graph [ 0.001335 -0.004493 -0.000616 -0.004611] uuu/largest 4.9e-02
+  triangle graph [ 0.001335 -0.004492 -0.000617 -0.00461 ] uuu/largest 2.5e-02
+  extrapolated   [ 0.001335 -0.004492 -0.000617 -0.00461 ]
+  equal feeding: E2,E4 3.672246041457918e-17 4.8484138365506275e-17

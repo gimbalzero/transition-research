@@ -1,0 +1,10 @@
+"""my own extra nets (seeds 101 on, not the examiner's): e with geometric signs minus mean of 2 scrambled draws. args: N share first last T"""
+import sys,json,time,os; sys.path[:0]=[os.path.abspath('a'),os.path.abspath('b')]; os.chdir('b'); from bnet import *
+N_,s0,a,b,T=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5])
+for sd in range(a,b+1):
+    t=time.time(); TR,A,n,F,K,e=waves(sd,N_)
+    try: c,r,s=setc(TR,A,n,F,s0)
+    except Exception as x: print(N_,sd,s0,'no pair solution',x,flush=True); continue
+    g=np.random.default_rng([91,N_,sd]); q=[mc(TR,A*(np.ones(len(TR)) if k==0 else g.choice([-1,1],len(TR)))[:,None],n,F,c,.02,T,50,7000*sd+k) for k in range(3)]
+    open('../sweep.jsonl','a').write(json.dumps(dict(N=N_,seed=sd,s=s0,c=c,T=T,smax=float(s.max()),e=[float(np.log(r['h']/x['h'])) for x in q],se=[x['se']/x['h'] for x in q],EP=np.round(r['E'],6).tolist(),lE=[np.round(np.log(r['E']/x['E']),5).tolist() for x in q],k=np.linalg.norm(K,axis=1).round(4).tolist()))+'\n')
+    print(N_,sd,s0,[round(float(np.log(r['h']/x['h'])),4) for x in q],'%.0fs'%(time.time()-t),flush=True)

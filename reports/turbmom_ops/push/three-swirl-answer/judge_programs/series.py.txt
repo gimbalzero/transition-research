@@ -1,0 +1,108 @@
+# exact c-series of energies by moments; pair closure's own c^4 by sums of exponentials; the rest must be the bare triangle graph
+import numpy as np, itertools
+from functools import lru_cache
+def exact(TR,A,n,F,K=4):
+    m=len(n)
+    @lru_cache(None)
+    def M(al,k):
+        if min(al)<0 : return 0.
+        s=sum(al)
+        if s==0: return 1.*(k==0)
+        L=sum(a*x for a,x in zip(al,n)); r=0
+        for a in range(m):
+            if al[a]>1:
+                b=list(al);b[a]-=2; r+=n[a]*F[a]*al[a]*(al[a]-1)*M(tuple(b),k)
+        if k:
+            for q,t in enumerate(TR):
+                for i in range(3):
+                    if al[t[i]]:
+                        b=list(al);b[t[i]]-=1;b[t[(i+1)%3]]+=1;b[t[(i+2)%3]]+=1; r+=A[q][i]*al[t[i]]*M(tuple(b),k-1)
+        return r/L
+    e=np.eye(m,dtype=int); return [np.array([M(tuple(2*e[a]),k) for a in range(m)]) for k in range(0,K+1,2)], [np.array([M(tuple(sum(e[j] for j in t)),k) for t in TR]) for k in range(1,K,2)]
+# exp sums: dict (p,lam)->coef
+def add(*x):
+    o={}
+    for d in x:
+        for k,v in d.items(): o[k]=o.get(k,0)+v
+    return o
+def sc(s,d): return {k:s*v for k,v in d.items()}
+def mul(x,y):
+    o={}
+    for (p,l),a in x.items():
+        for (q,m),b in y.items():
+            k=(p+q,round(l+m,13)); o[k]=o.get(k,0)+a*b
+    return o
+from math import factorial
+def integ(x): return sum(v*factorial(p)/l**(p+1) for (p,l),v in x.items())
+def ode(l,y0,R):  # y'=-l y+R, R with p=0 only
+    o={(0,l):y0}
+    for (p,m),v in R.items():
+        assert p==0
+        if abs(m-l)<1e-9: o=add(o,{(1,l):v})
+        else: o=add(o,{(0,m):v/(l-m),(0,l):-v/(l-m)})
+    return o
+def corr(x,y): # int_0^inf x(t+s) y(s) ds, x with p=0
+    o={}
+    for (p,m),v in x.items():
+        assert p==0; o[(0,m)]=o.get((0,m),0)+v*integ(mul({(0,m):1},y))
+    return o
+def pair4(TR,A,n,F):
+    N=len(n); G0=[{(0,x):1.} for x in n]; C0=[{(0,x):f} for x,f in zip(n,F)]
+    def SN(X,Y,Z): # sum of S,N for list of (Gb set,Cg set)
+        S=[{} for _ in n];Q=[{} for _ in n]
+        for q,t in enumerate(TR):
+            for i in range(3):
+                a,b,g=t[i],t[(i+1)%3],t[(i+2)%3]; Aa,Ab,Ag=A[q][i],A[q][(i+1)%3],A[q][(i+2)%3]
+                for (GG,CC) in X: S[a]=add(S[a],sc(Aa*Ab,mul(GG[b],CC[g])),sc(Aa*Ag,mul(GG[g],CC[b])))
+                for (C1,C2) in Y: Q[a]=add(Q[a],sc(Aa*Aa,mul(C1[b],C2[g])))
+        return S,Q
+    S2,N2=SN([(G0,C0)],[(C0,C0)],0)
+    E2=np.array([(integ(mul(S2[a],C0[a]))+integ(mul(N2[a],G0[a])))/n[a] for a in range(N)])
+    G2=[];C2=[]
+    for a in range(N):
+        cv=lambda S,l,f: sc(f,add(*[ode(l,0.,{k:v}) for k,v in S.items()]))
+        G2.append(ode(n[a],0.,cv(S2[a],n[a],1.)))
+        C2.append(ode(n[a],E2[a],add(cv(S2[a],n[a],F[a]),corr(S2[a],C0[a]),corr(N2[a],G0[a]))))
+    S4,N4=SN([(G2,C0),(G0,C2)],[(C2,C0),(C0,C2)],0)
+    E4=np.array([(integ(mul(S4[a],C0[a]))+integ(mul(S2[a],C2[a]))+integ(mul(N4[a],G0[a]))+integ(mul(N2[a],G2[a])))/n[a] for a in range(N)])
+    return E2,E4
+def tris(TR):
+    o=[]
+    for q,(a,b,c) in enumerate(TR):
+        for P in itertools.product(range(len(TR)),repeat=3):
+            for x,y,z in itertools.product(range(6),repeat=3):
+                if set(TR[P[0]])=={a,x,y} and set(TR[P[1]])=={b,x,z} and set(TR[P[2]])=={c,y,z}: o.append((q,P,x,y,z))
+    return o
+def ring(TR,A,n,F,Om,dw=2*np.pi/20):
+    # my sign: vertex argument = frequency of the field it multiplies; line <phi_p(q) phi_p'(-q)>
+    J=int(round(Om/dw)); i=np.arange(-J,J+1); w=i*dw; K=len(w)
+    D=np.zeros((len(n),2,2,K),complex)
+    for a in range(len(n)): G=1/(n[a]-1j*w); D[a,0,0]=2*n[a]*F[a]*abs(G)**2; D[a,0,1]=G; D[a,1,0]=G.conj()
+    def g(P,legs): # bare vertex tensor
+        T=np.zeros((2,2,2)); t=TR[P]
+        for j,l in enumerate(legs): ix=[0,0,0]; ix[j]=1; T[tuple(ix)]=A[P][t.index(l)]
+        return T
+    out=np.zeros(len(TR)); kk=lambda m:(np.where(abs(m)<=J,m,0)+J,abs(m)<=J); I1,I2=np.meshgrid(i,i,indexing='ij'); i3,ok3=kk(-I1-I2); UUU=0
+    for q,P,x,y,z in tris(TR):
+        a,b,c=TR[q]; gA,gB,gC=g(P[0],(a,x,y)),g(P[1],(b,x,z)),g(P[2],(c,y,z)); V=np.zeros((2,2,2,K,K),complex)
+        # vertex a: incoming w1 =-(q)-(r): legs args w1, q (on x), -w1-q (on y); at b: w2,-q, q-w2 (z); at c: w3, w1+q (y), w2-q (z)
+        for qi in i:
+            Dx=D[x,:,:,qi+J]; k,o=kk(-i-qi); Dy=D[y][:,:,k]*o; k2,o2=kk(qi-i); Dz=D[z][:,:,k2]*o2
+            U=np.einsum('apr,pP,rRm->aPRm',gA,Dx,Dy); W=np.einsum('bPs,sSk->bPSk',gB,Dz); UW=np.einsum('aPRm,bPSk->abRSmk',U,W); V+=np.einsum('abRSmk,cRS->abcmk',UW,gC)*dw/2/np.pi
+        V*=ok3; UUU=max(UUU,abs(V[0,0,0]).max()/abs(V).max())
+        out[q]+=np.einsum('amx,bmy,cmy2->' if 0 else 'aij,bij,cij,abcij->',D[a][0][:,J-I1],D[b][0][:,J-I2],D[c][0][:,2*J-i3]*ok3,V).real*(dw/2/np.pi)**2
+    return out,UUU
+if __name__=='__main__':
+    r=np.random.default_rng(5); E=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]; T6=[tuple(E.index(e) for e in (f[:2],f[1:],(f[0],f[2]))) for f in itertools.combinations(range(4),3)]
+    for nm,TR,m in (('trio',[(0,1,2)],3),('six',T6,6)):
+        A=r.normal(size=(len(TR),3)); A-=A.mean(1,keepdims=True); n=r.uniform(.6,1.4,m).round(3); F=r.uniform(.1,1,m).round(3)
+        Ex,Tx=exact(TR,A,n,F,4); E2,E4=pair4(TR,A,n,F); print(nm,'triangles',len(tris(TR)),'c^2: exact-form',abs(Ex[1]-E2).max())
+        need=n*(Ex[2]-E4)       # must equal sum_t A_a T4ring
+        X=np.zeros((m,len(TR)))
+        for q,t in enumerate(TR):
+            for j in range(3): X[t[j],q]=A[q][j]
+        Tn=np.linalg.lstsq(X,need,rcond=None)[0]; print('  exact c^4 minus pairs, as trio averages',Tn.round(6),'(sum of balance %.1e)'%abs(X@Tn-need).max())
+        S=[ring(TR,A,n,F,O) for O in (5*np.pi/2,5*np.pi,10*np.pi)]
+        for s,u in S: print('  triangle graph',s.round(6),'uuu/largest %.1e'%u,flush=True)
+        a,b,c=[s for s,_ in S]; print('  extrapolated  ',(c+(c-b)*(c-b)/((b-a)-(c-b))).round(6)); 
+        cc=exact(TR,A[:,:]*1,n,np.full(m,.7),4)[0]; print('  equal feeding: E2,E4',abs(cc[1]).max(),abs(cc[2]).max())

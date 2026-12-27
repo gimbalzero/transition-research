@@ -1,0 +1,10 @@
+import json,gzip,numpy as np
+D=[json.loads(l) for l in open('sweep.jsonl')]
+for N,s in sorted({(d['N'],d['s']) for d in D}):
+    a=[d for d in D if (d['N'],d['s'])==(N,s)]; e=np.array([d['e'] for d in a]); m=len(a); x=e[:,0]-e[:,1:].mean(1); vs=((e[:,1]-e[:,2])**2/2).mean()
+    # transfer by sixths of length: missing/|true| ; n(E-F)
+    G=[]
+    for d in a:
+        k=np.array(d['k']); n=k**(2/3); F=np.full(len(k),.1); o=np.argsort(k); F[o[:len(k)//3]]=1.; E=np.array(d['EP']); Et=[E*np.exp(-np.array(z)) for z in d['lE']]; dg=n*((Et[1]+Et[2])/2-Et[0]); g=n*(E-F)   # scrambled truth - geometric truth = error(geo)-error(scr)
+        G.append([dg[q].sum()/np.abs(g[q]).sum() for q in np.array_split(o,6)])
+    G=np.array(G); print('N %d share %.2f nets %d | geo %.4f scr %.4f | d %+.4f +- %.4f (scatter) %.4f (as random draw) | sixths'%(N,s,m,e[:,0].mean(),e[:,1:].mean(),x.mean(),x.std(ddof=1)/m**.5,(vs*1.5/m)**.5),*['%+.3f(%.3f)'%(u,v) for u,v in zip(G.mean(0),G.std(0,ddof=1)/m**.5)])

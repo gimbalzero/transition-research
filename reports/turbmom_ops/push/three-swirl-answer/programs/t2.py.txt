@@ -1,0 +1,22 @@
+import sys; from ring import *; from net import *; from lib2 import run,Dof
+def th0(A,n,r,c,t0): return r['T'][t0]/(c*Bt(A,r['E'])[t0])*n[list(TR[t0])].sum()
+for seed in (9001,9002,9003):
+    A,n,F=net(seed); w=F<F.max(); nt=np.array([n[list(t)].sum() for t in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax()); X=(A,flip(A,t0))
+    c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    c=.8*c0; pr=[None,None]; hist=[]
+    for tg in (.5,1/3):
+        c*=1.0 if tg==.5 else 1.6
+        for k in range(9):
+            rr=[Net(TR,x,n,F).solve(c,1,x0=p,maxit=60) for x,p in zip(X,pr)]; ok=all(r['ok'] for r in rr); th=np.mean([th0(x,n,r,c,t0) for x,r in zip(X,rr)]); hist.append((c,th))
+            if not ok: print(seed,tg,'no solution at c/c0',c/c0,[r['err'] for r in rr],'th',th); break
+            pr=rr
+            if abs(th/tg-1)<.01: break
+            if len(hist)>1 and abs(hist[-1][1]-hist[-2][1])>1e-6: (a,u),(b,v)=hist[-2:]; g=np.log(tg/v)*np.log(b/a)/np.log(v/u); c*=np.exp(np.clip(g,-.4,.4))
+            else: c*=1.3 if th>tg else .8
+        T=time.time(); ms=[run(x,n,F,c,.02,1.5e6,200,seed+i,w) for i,x in enumerate(X)]; tm=time.time()-T
+        print('NET %d theta target %.3f c/c0 %.3f theta %.3f exact h %.5f(%.5f) %.5f(%.5f) mc %.0fs'%(seed,tg,c/c0,th,ms[0]['h'],ms[0]['se'],ms[1]['h'],ms[1]['se'],tm),flush=True)
+        for nm,ring,Om in (('pair',0,10.),('bare',2,10.),('full',1,10.),('full',1,20.)):
+            if ring==1 and Om==10.: R=rr
+            else: R=[Net(TR,x,n,F,Om=Om).solve(c,ring,maxit=60) for x in X]
+            e=[np.log(r['h']/m['h']) if r['h']>0 else np.nan for r,m in zip(R,ms)]; D=np.log(R[0]['h']/R[1]['h'])
+            print('  %-5s Om %2.0f ln err %+.4f %+.4f  D %+.4f (exact %+.4f) ok %s bal %.0e Cmin %.0e maxE err %.4f it %s sec %.0f'%(nm,Om,*e,D,Dof(*ms)[0],[r['ok'] for r in R],max(r['bal'] for r in R),min(r['Cmin'] for r in R),max(abs(np.log(r['E']/m['E'])).max() for r,m in zip(R,ms)),[r['it'] for r in R],sum(r['sec'] for r in R)),flush=True)

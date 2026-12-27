@@ -1,0 +1,6 @@
+9002 1.551 reached 1.551 h10 0.39016 h20 0.39020 ok True bal 1e-04 sec 12 hP40 0.39014 reached 1.551 sec 15
+9002 1.551 reached 1.551 h10 0.34369 h20 0.34716 ok True bal 2e-04 sec 13 hP40 0.34355 reached 1.551 sec 17
+9002 2.376 reached 2.376 h10 0.51321 h20 0.52291 ok True bal 1e-04 sec 18 hP40 0.51318 reached 2.376 sec 17
+9002 2.376 reached 2.376 h10 0.46336 h20 0.48938 ok True bal 9e-04 sec 24 hP40 0.46271 reached 2.376 sec 23
+9003 2.825 reached 2.825 h10 0.44381 h20 0.44577 ok True bal 1e-04 sec 12 hP40 0.44373 reached 2.825 sec 14
+9003 2.825 reached 2.825 h10 0.39760 h20 0.39628 ok True bal 3e-05 sec 12 hP40 0.39763 reached 2.825 sec 13

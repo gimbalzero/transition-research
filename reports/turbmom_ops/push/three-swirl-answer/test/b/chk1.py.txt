@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,'../a'); from own import *; import time
+# 1. couplings against (v.grad)v evaluated in space on integer waves
+r=np.random.default_rng(1); k1=np.array([1,2,-1]);k2=np.array([2,-1,1]);k3=k1+k2; q=[]
+for k in (k1,k2,k3): e=r.normal(size=3);e-=e@k*k/(k@k);q.append(e/np.linalg.norm(e))
+a=np.array([.7,-1.1,.4]); g=np.arange(16)*2*np.pi/16; X=np.stack(np.meshgrid(g,g,g,indexing='ij'),-1)
+v=0;gr=0
+for k,e,am in zip((k1,k2,k3),q,a): ph=X@k; v=v-2*am*e*np.sin(ph)[...,None]; gr=gr-2*am*np.cos(ph)[...,None,None]*k[:,None]*e
+nl=-(v[...,:,None]*gr).sum(-2); A=np.array(coup(k1,k2,k3,*q))
+num=[(nl@e*np.sin(X@k)).mean()/(-1) for k,e in zip((k1,k2,k3),q)]   # component on -2 e sin : <f.e sin>/(-2<sin^2>)
+print('space',num,'formula',[A[0]*a[1]*a[2],A[1]*a[0]*a[2],A[2]*a[0]*a[1]],'sum A',A.sum())
+# 2. own pair closure against the author's, one net of six and one of 10
+from ring import Net; import net as nn
+for name,(TR,A,n,F) in (('net 7001',(nn.TR,)+nn.net(7001)),('waves N=5',waves(900,5)[:4])):
+    c=1.5/np.abs(A).max(); t=time.time(); p=[pair(TR,A,n,F,c,dt=d) for d in (.08,.04)]; hh=[h(x['E'],n,F) for x in p]; t1=time.time()-t
+    S=Net.__new__(Net); 
+    if len(TR)>4: import itertools as it; Net_tri=None
+    S=Net(TR,A,n,F,Om=10.); o=S.solve(c,0)
+    print(name,'own h',hh,'extrap',(4*hh[1]-hh[0])/3,'author',o['h'],'share',p[1]['share'].round(3),'sec',t1, o['sec'])

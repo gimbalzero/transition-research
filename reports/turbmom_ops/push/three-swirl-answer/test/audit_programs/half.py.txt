@@ -1,0 +1,5 @@
+import sys,os; sys.path[:0]=[os.path.abspath('a'),os.path.abspath('b')]; os.chdir('b'); from bnet import *; import json
+c=[d for d in map(json.loads,open('../sweep.jsonl')) if d['N']==16 and d['s']==.8 and d['seed'] in (101,102)]
+for d in c:
+    TR,A,n,F,K,e=waves(d['seed'],16); g=np.random.default_rng([91,16,d['seed']]).choice([-1,1],len(TR))
+    print([[round(float(np.log(x['h'])),4),round(x['se']/x['h'],4)] for dt in (.02,.01) for S in (1,g) for x in [mc(TR,A*(np.ones(len(TR))*S)[:,None],n,F,d['c'],dt,5e4,50,31)]],flush=True)
