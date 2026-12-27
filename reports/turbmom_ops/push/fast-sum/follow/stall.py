@@ -1,5 +1,5 @@
 """Why net A stalled: its inner linear system at a KEPT state, taken apart (stall.md beside this file). No state is solved or changed. One process, one thread.
-usage: stall.py <copy of the state's .one file> <closed file for the guard> <case> [hold=<b:w,b:w,...>] [steps=<n>]
+usage: stall.py <copy of the state's .one file> <closed file for the guard> <case> [hold=<b:w,b:w,...>] [steps=<n>] [times=half|twice]
 case: as_run | rest | two_sided | no_cap | no_cap_two_sided | exact | exact_rest (the guide's own equation solved directly, block by block)"""
 import os; os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import runpy, sys
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 opt = dict(a.split("=") for a in sys.argv[4:]); case = sys.argv[3]; most = int(opt.get("steps", 60)); sys.argv = sys.argv[:3]
 m = runpy.run_path(str(Path(__file__).with_name("inner_look.py"))); ch, R, Q1, h, System, solve_waves = (m[k] for k in ("ch", "R", "Q1", "h", "System", "solve_waves")); BORDER = 1e-6
-S = System("no_cap" not in case, "plan"); two = "two_sided" in case; nw = R.shape[1]; name = lambda b, w: f"({ch.kx[w]:.0f},{ch.kz[w]:.0f}) {b}"
+S = System("no_cap" not in case, opt.get("times", "plan")); two = "two_sided" in case; nw = R.shape[1]; name = lambda b, w: f"({ch.kx[w]:.0f},{ch.kz[w]:.0f}) {b}"
 P = np.ones((2, nw, 1, 1)); P[:, 0] = 0
 for x in filter(None, opt.get("hold", "").split(",")): b, w = map(int, x.split(":")); P[b, w] = 0
 print("case", case, "| held:", [name(*map(int, x.split(":"))) for x in filter(None, opt.get("hold", "").split(","))], "| info", {k: (v if np.ndim(v) == 0 else max(v)) for k, v in S.ev["info"].items()}, flush=True)

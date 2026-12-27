@@ -1,0 +1,6 @@
+commit f48b305a | energy 0.2462 | cases 
+case exact | held: [] | info {'emptiest': -1.9895086788224192, 'maps': 564, 'uncertified': 0, 'cuts': 10, 'kept': 29}
+own equation of a block, smallest stretch over its middle one: (0,4) 1 2.6e-07 (growth -1.1e-02), (0,4) 0 3.1e-07 (growth -8.8e-03), (0,8) 0 2.6e-06 (growth -2.3e-02), (0,8) 1 2.7e-06 (growth -2.6e-02), (0,12) 0 1.4e-05 (growth -4.4e-02), (0,12) 1 1.4e-05 (growth -4.3e-02), (0,16) 0 5.2e-05 (growth -6.7e-02), (0,16) 1 5.2e-05 (growth -6.5e-02); blocks that grow 0:  | 219 s
+carried motions a block: 8 to 29 of 29; blocks with an impossible one 15
+   right side: (2,4) 1 0.01, (4,4) 1 0.01, (14,28) 1 0.01, (14,28) 0 0.01, (12,28) 1 0.01, (12,28) 0 0.01; first four 0.05 | pairs: both carried 1.00, one 0.00, both empty 0.00; touching an impossible motion 0.00
+guide, own motion with its loss: closest to not decaying, over the block's middle value: (4,4) 0 1.5e-04 (largest growth +9.0e-03), (4,4) 1 8.3e-04 (largest growth +1.2e-02), (6,4) 0 1.5e-03 (largest growth +2.5e-03), (2,4) 1 5.2e-03 (largest growth +2.0e-03), (6,4) 1 6.1e-03 (largest growth -2.1e-03); blocks that grow 6

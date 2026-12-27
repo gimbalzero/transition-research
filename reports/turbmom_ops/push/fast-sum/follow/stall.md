@@ -48,3 +48,10 @@ The trial showed: at state 15, where the solve works, the guide already leaves 0
 |---|---|
 | **3c. My first guess held**: waves (4, 0) and (4, 4), all halves | cause there: 15 steps or fewer |
 | **11. The softest directions by relative size**: change in a block over the block's own energy | a loop between waves if at least two different waves outside (0, 4) have a relative change as large as (0, 4)'s own |
+
+## Added after tests 3c, 5, 6, 9 and 11, before its runs
+**Seen:** waves (4, 0) and (4, 4) held: 10 steps and no negative value, as at state 15. Negative values: none at state 15, two at 18 and 19, four from 20 on.
+
+| Test | Line |
+|---|---|
+| **12. Is the passage through zero the ages' doing?** State 23's whole system with half the age step, and with twice the last age | not the ages' doing if both have at least one negative value and need over 15 steps; the ages' doing if either has none |
