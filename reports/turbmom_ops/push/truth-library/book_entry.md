@@ -10,9 +10,9 @@
 
 A replaceable u x omega with a weight for each class of trios keeps the energy exactly, if the weight doesn't depend on the order of the three.
 
-**Outcome.** `TESTED`, marks computed by a judged script, result not judged (`push/truth-library/report.md`). 200 time units: stress line 0.14%, budgets 0.3%; 28 of 30 quantities within 2% of a published case, two undecided at y+ 5. Two resolutions disagree by 3 to 7% at y+ 5: **not converged** by our own line. Usable from y+ 30 up.
+**Outcome.** `TESTED`, marks computed by a judged script, result not judged (`push/truth-library/report.md`). 200 time units: stress line 0.14%, budgets 0.3%; 28 of 30 quantities within 2% of a published case, two undecided at y+ 5. Two resolutions disagree by 3 to 7% at y+ 5: **not converged** by our own line; twice the averaging time left the misses standing, so it is the net and not chance. Usable from y+ 30 up. A box twice as long and wide, 40 time units: undecided (22 of 30 averages not seen to matter, 8 undecided, none moved for certain). Small boxes differ much: a quarter box has rms v at y+ 5 17% lower.
 
-**Broke on.** The plan, three times. The coarse grid was too coarse next to the wall: v's spectrum falls only 20 times there. The finer run was too short to answer. The cost was off by almost two.
+**Broke on.** The plan, four times. "The small box is honest near the wall": its v and w are most off just there. The coarse grid was too coarse next to the wall: v's spectrum falls only 20 times there. The finer run was too short to answer. The cost was off by almost two.
 
 **Taught.**
 - Work out the error bar of a check run before fixing its length. A run too short to pass or fail is no check.
@@ -22,4 +22,4 @@ A replaceable u x omega with a weight for each class of trios keeps the energy e
 - Leaving the momentary cross-stream mean out of the production spoilt the ww budget by 2.8%. Budgets with nothing taken as a difference find such slips.
 - Trios (small, small, large) hold straining and plain carrying together. Switching them off removes both.
 
-**Unsure.** Whether A itself is right below y+ 30. With another day: a run with half as many waves again, long enough for 2% bars.
+**Unsure.** Whether A itself is right below y+ 30, and how much of the small box's distance is the box and how much the grid. With another day: a run with half as many waves again, long enough for 2% bars.

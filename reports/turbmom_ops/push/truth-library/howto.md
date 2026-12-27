@@ -10,7 +10,7 @@ after a comparison is a new idea, says that it has seen these data, and can't us
 - Every use prints: "A: not converged, not settled; near-wall values open (M3 fail and M4 undecided at y+ 5)". **For the files to t 210:** "A: settled, not converged; near-wall values open (M3 fail, M4 undecided at y+ 5)". Answers already given keep the old label.
 - Comparisons count only from y+ 30 up. Below that a comparison is "open" and gives no answer either way.
 - A miss must exceed the error bars and the A-to-B difference together (last column of the marks table: its size plus its interval). For budgets, spectra and pairs take it from `data/B_*.npz`, waves both runs have; **B's files are there for this difference only.**
-- After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B and E: not yet.
+- After the extension to t 210 the marks are read again as frozen; answers already given aren't redone. B only for the A-to-B difference; E not at all (`data/E_*.npz` were read once against A).
 
 **C and D are released since 26 December, 17:35 UTC**, on Alaric's terms (`judge/push_truth_library_CD_release.md`); neither drifts and both pass M1 and M2 ([lines](data/steady_CD.txt)):
 - "C and D may be used, each only against itself: same box, waves, degree, push, step rule and averaging rules. Never against A, B, E, each other's numbers, published data or a real channel; the table of distances is the one exception. An equation is compared with D only if it is given D's box and D's waves. The allowed use above holds unchanged. A's two rules (y+ 30 and up; the A-to-B difference) are for A and don't apply here."
@@ -82,4 +82,4 @@ takes the pressure out. For a force with a gradient in y write its amplitudes at
 ## Limits
 - One speed, plane channel. Boxes repeat in x and z: nothing longer than the box exists, and the small box holds about two streaks at the wall; its v and w are 14 to 17% too weak at y+ 5.
 - `-march=native`: the same machine type gives the same bits, another one the same averages. Turbulence forgets its start, so runs on two machine types part after some time units.
-- Results, checks and averages: [report.md](report.md) when they are in; [status.md](status.md) until then.
+- Results, checks and averages: [report.md](report.md).
