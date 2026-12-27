@@ -1,0 +1,4 @@
+"""No main flow, the made-up spectrum: does the viscous scattered part take the answer below zero? Lowest answer of any size, before clipping."""
+from sheared import *
+for nt in (13,25):
+    s=Net(nt=nt,nk=12,nmu=10,naz=3).solve0(9); new=np.array([np.einsum('tii->t',s.eval(i,0*I,0,0)[0])/2 for i in range(12)]); i,j=np.unravel_index(new.argmin(),new.shape); print("steps %d: lowest answer %+.4f at k=%.1f, age %.2f"%(nt-1,new.min(),s.ps[i],s.t[j]),flush=True)

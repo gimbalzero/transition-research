@@ -1,0 +1,29 @@
+"""Strong simple shear, MADE-UP partners: 40 pairs round at birth, |q| = .5 to 2, given energy; partners and scattered waves move linearly and
+fade as exp(-(t/tf)^2) (given, not solved). Largest singular value of the answer of k: linear motion alone | with fading | with fading and scattered part."""
+import numpy as np
+from sheared import core,pj,I
+from check_bare import prop,two
+from kernel import L0
+from scipy.linalg import expm
+rng=np.random.default_rng(8); Q=rng.normal(size=(40,3)); Q*=(.5*4**rng.random(40)/np.linalg.norm(Q,axis=1))[:,None]; Q=np.concatenate([Q,-Q])
+def run(S,k0,tf,e,T=3.,n=61,parts=True):
+    A=np.zeros((3,3)); A[0,1]=S; dt=T/(n-1); t=np.linspace(0,T,n); fa=np.exp(-((t[:,None]-t[None])/tf)**2); nu=.02
+    kt,Yk=prop(k0,A,nu,T,n-1); qt=[];mt=[];C=[];Gm=[]
+    for q in Q:
+        a,Y=prop(q,A,nu,T,n-1); qt.append(a); g=Y@pj(q); C.append(np.einsum('tij,rkj->trik',g,g)*fa[...,None,None]*e/len(Q))
+        b,Y=prop(k0+q,A,nu,T,n-1); mt.append(b); Gm.append(two(b,Y)*fa[...,None,None])
+    qt,mt,C,Gm=map(np.array,(qt,mt,C,Gm)); G=Yk@pj(k0); lin=G.copy(); out=[lin]
+    for on in (0,1):
+        G=lin*fa[:,0,None,None]
+        for it in range(60):
+            h,M=core(np.ones(len(Q)),kt,qt,mt,np.array(np.broadcast_to(G[None],(n,n,3,3))),Gm,C,A,nu,dt); G2=[pj(k0)]
+            for i in range(n-1):
+                E=expm(((L0(kt[i],A,nu)-h[i])+(L0(kt[i+1],A,nu)-h[i+1]))/2*dt); G2.append(E@(G2[-1]+on*dt/2*M[i])+on*dt/2*M[i+1])
+            G2=np.array(G2); d=np.abs(G2-G).max(); G=G2
+            if d<1e-8: break
+        out.append(G)
+    return t,[np.linalg.norm(x,2,axis=(1,2)) for x in out],d
+if __name__=="__main__":
+    for S in (1.,4.,8.):
+        for k0 in (np.array([0,0,1.]),np.array([.7,0,.7]),np.array([.7,.7,.2])):
+            t,o,d=run(S,k0,1.,3.); print("S %.0f k %s (miss %.0e)"%(S,k0,d)," age .5,1,2,3:  "," | ".join(str(np.round(x[[10,20,40,60]],2)) for x in o),flush=True)

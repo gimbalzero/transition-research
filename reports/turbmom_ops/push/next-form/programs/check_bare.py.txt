@@ -1,0 +1,64 @@
+"""All ages, any gradient, viscosity on: exact second-order answer along the nudged path from the exact equations (no closure, own ODEs)
+against the printed kernel with linear answers inside. One partner pair (q,-q), lopsided complex average R."""
+import numpy as np, sys
+from scipy.linalg import expm
+from kernel import *
+def exact(k,q,A,nu,R,T,n):
+    w,v=np.linalg.eigh(R); out=0; dt=T/n
+    F=[expm(A*dt/2*j) for j in range(2*n+1)]; Fi=[np.linalg.inv(x) for x in F]
+    lab={'0':k,'p':k+q,'m':k-q,'+':q,'-':-q}
+    names=['+','-','0','p','m','2','e+','e-','d0','dp','dm']; ix={s:i for i,s in enumerate(names)}
+    def rhs(y,j):
+        W={s:Fi[j].T@x for s,x in lab.items()}; W['2']=W['0']; g=lambda s:y[ix[s]]; d=np.zeros_like(y); f=Fi[j]
+        ad=lambda a,wb,b: 1j*np.einsum('i,ic->c',wb,a)*b if b.ndim==2 and a.ndim==2 else None
+        def adv(a,wb,b): return 1j*(wb@a)*b                       # each 3 x ncol, columnwise
+        for s in '+-0pm2': d[ix[s]]=L0(W[s],A,nu)@g(s)
+        P=lambda s: pj(W[s])
+        d[ix['p']]-=P('p')@(adv(g('+'),W['0'],g('0'))+adv(g('0'),W['+'],g('+')))
+        d[ix['m']]-=P('m')@(adv(g('-'),W['0'],g('0'))+adv(g('0'),W['-'],g('-')))
+        d[ix['2']]-=P('0')@(adv(g('-'),W['p'],g('p'))+adv(g('p'),W['-'],g('-'))+adv(g('+'),W['m'],g('m'))+adv(g('m'),W['+'],g('+')))
+        d[ix['e+']]=f@g('+'); d[ix['e-']]=f@g('-'); d[ix['d0']]=f@g('0')
+        d[ix['dp']]=f@(g('p')+adv(g('e+'),k,g('0'))+adv(g('d0'),q,g('+')))
+        d[ix['dm']]=f@(g('m')+adv(g('e-'),k,g('0'))+adv(g('d0'),-q,g('-')))
+        return d
+    P0=pj(k)
+    for lam,e in zip(w,v.T):
+        if lam<1e-13: continue
+        y=np.zeros((11,3,3),complex); y[0]=np.sqrt(lam)*e[:,None]; y[1]=np.sqrt(lam)*e.conj()[:,None]; y[2]=P0
+        for i in range(n):
+            j=2*i; a=rhs(y,j); b=rhs(y+dt/2*a,j+1); c=rhs(y+dt/2*b,j+1); d=rhs(y+dt*c,j+2); y=y+dt/6*(a+2*b+2*c+d)
+        g=lambda s:y[ix[s]]; ad=lambda a,wb,b:1j*(wb@a)*b
+        W2=g('2')+ad(g('e-'),k+q,g('p'))+ad(g('e+'),k-q,g('m'))+ad(g('dp'),-q,g('-'))+ad(g('dm'),q,g('+'))-(k@g('e+'))*(k@g('e-'))*g('0')
+        kt=Fi[-1].T@k; out=out+pj(kt)@W2
+    return out
+def prop(x,A,nu,T,n):                       # linear motion: matrix Phi(t) of L on R^3, waves
+    dt=T/n; W=[expm(-A.T*dt/2*j)@x for j in range(2*n+1)]; Y=[I.copy()]
+    for i in range(n):
+        y=Y[-1]; f=lambda z,j: L0(W[j],A,nu)@z
+        a=f(y,2*i); b=f(y+dt/2*a,2*i+1); c=f(y+dt/2*b,2*i+1); d=f(y+dt*c,2*i+2); Y.append(y+dt/6*(a+2*b+2*c+d))
+    return np.array(W[::2]),np.array(Y)
+def two(W,Y): 
+    n=len(W); Yi=np.linalg.inv(Y); return np.array([[Y[t]@Yi[r]@pj(W[r]) if t>=r else np.zeros((3,3)) for r in range(n)] for t in range(n)])
+def formula(k,q,A,nu,R,T,n):
+    dt=T/n; kt,Yk=prop(k,A,nu,T,n); Gk=Yk@pj(k); S=0; HH=0
+    for qq,Rq in ((q,R),(-q,R.conj())):
+        qt,Yq=prop(qq,A,nu,T,n); mt,Ym=prop(k+qq,A,nu,T,n); Gm=two(mt,Ym); gq=Yq@pj(qq); C=np.einsum('tij,jk,rlk->tril',gq,Rq,gq.conj())
+        H,M=rates(kt,qt,mt,Gk,Gm,C,A,nu,dt); S=S+H+M; HH=HH+H
+    Yi=np.linalg.inv(Yk); f=lambda X: Yk[-1]@tr(np.einsum('tij,tjk->tik',Yi,X),dt)
+    # 1c: present partner average for the past one, half-rate viscosity only
+    J=0; t=np.arange(n+1)*dt
+    for qq,Rq in ((q,R),(-q,R.conj())):
+        qt,Yq=prop(qq,A,nu,T,n); x=0; Q=[]
+        for i in range(n+1):
+            Rt=Yq[i]@Rq@Yq[i].T; k_,q_=kt[i],qt[i]; v=nu*(q_@q_); th=(1-np.exp(-v*t[i]))/v if v>0 else t[i]
+            q1=pj(k_)@q_; Q.append(-2*(k_@Rt@k_)*th*np.outer(q1,q1)/((k_+q_)@(k_+q_))@Gk[i])
+        J=J+np.array(Q)
+    return f(S),f(HH),f(J)
+if __name__=="__main__":
+    rng=np.random.default_rng(11); m=lambda a,b: np.abs(a-b).max()/np.abs(b).max()
+    print("relative distance from the exact second-order answer; S T=|A|T, form with n steps, 2n, extrapolated | past partners only | 1c")
+    for i,(sc,nu,cx) in enumerate([(.3,0,0),(1.,0,1),(1.,.05,1),(2.,.1,1),(2.,.1,0),(0.,.1,1),(0.,0,1)]):
+        k,q=rng.normal(size=(2,3)); H=rng.normal(size=(3,3))+1j*cx*rng.normal(size=(3,3)); R=pj(q)@H@H.conj().T@pj(q)
+        A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; A*=sc/np.linalg.norm(A)
+        e=exact(k,q,A,nu,R,1.,60); a=formula(k,q,A,nu,R,1.,20); b=formula(k,q,A,nu,R,1.,40)
+        print("|A|T=%.1f nu=%.2f complex=%d :  %.1e  %.1e  %.1e | %.2f | %.2f"%(sc,nu,cx,m(a[0],e),m(b[0],e),m((4*b[0]-a[0])/3,e),m(b[1],e),m(b[2],e))); sys.stdout.flush()

@@ -1,0 +1,18 @@
+"""Two-time average against answer: the first-order path reading of k made by a trio (q,m) that already hangs together at the start (T(s) not 0).
+It is the only way C - G R can appear at second order. Exact equations against: rate = P i(kq.eta..)B u, zero without main flow and viscosity."""
+import numpy as np
+from scipy.linalg import expm
+from kernel import *; from check_bare import prop
+def both(q,m,A,nu,uq,um,T,n):
+    dt=T/n; k=q+m; qt,Yq=prop(q,A,nu,T,n); mt,Ym=prop(m,A,nu,T,n); kt,Yk=prop(k,A,nu,T,n); t=np.arange(n+1)*dt; F=[expm(A*x) for x in t]
+    Uq=Yq@uq; Um=Ym@um; cs=lambda f: np.concatenate([0*f[:1],np.cumsum((f[1:]+f[:-1])/2*dt,0)])
+    eq=cs(np.array([np.linalg.solve(f,x) for f,x in zip(F,Uq)])); em=cs(np.array([np.linalg.solve(f,x) for f,x in zip(F,Um)]))
+    Yi=np.linalg.inv(Yk); N=np.array([-1j*pj(kk)@((a@mm)*b+(b@qq)*a) for kk,mm,qq,a,b in zip(kt,mt,qt,Uq,Um)]); u1=np.einsum('tij,tj->ti',Yk,cs(np.einsum('tij,tj->ti',Yi,N)))
+    ex=np.array([pj(kk)@(a+1j*(m@x)*b+1j*(q@y)*c) for kk,a,x,b,y,c in zip(kt,u1,eq,Um,em,Uq)])
+    B=lambda w,kk: pj(kk)@(2*np.outer(w,w@A)/(w@w)-nu*(w@w-kk@kk)*I+(A.T-A)@np.outer(kk,kk)/(kk@kk))
+    r=np.array([1j*(kk@F[i].T.T@x)*(B(mm,kk)@b)+1j*(kk@F[i]@y)*(B(qq,kk)@c) for i,(kk,mm,qq,x,b,y,c) in enumerate(zip(kt,mt,qt,eq,Um,em,Uq))])
+    fo=np.einsum('tij,tj->ti',Yk,cs(np.einsum('tij,tj->ti',Yi,r))); return ex[-1],fo[-1],np.abs(u1[-1]).max()
+if __name__=="__main__":
+    rng=np.random.default_rng(4); q,m=rng.normal(size=(2,3)); uq=pj(q)@(rng.normal(size=3)+0j); um=pj(m)@(rng.normal(size=3)+0j); A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; A/=np.linalg.norm(A)
+    for nm,a,nu in (("no main flow, no viscosity",0,0),("viscosity",0,.1),("main flow",1,0),("both",1,.1)):
+        x=both(q,m,a*A,nu,uq,um,1.,200); print("%-28s moving reading %.2e of the fixed-place one, formula off by %.1e of it"%(nm,np.abs(x[0]).max()/x[2],np.abs(x[0]-x[1]).max()/x[2]))

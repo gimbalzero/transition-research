@@ -1,0 +1,20 @@
+"""C loops against kernel.rates (lopsided, any gradient); and the S t^2 rate for round shells against the judge's own numbers."""
+from sheared import *; import kernel as K; from check_bare import prop,two
+rng=np.random.default_rng(2); k,q=rng.normal(size=(2,3)); H=rng.normal(size=(3,3)); R=K.pj(q)@H@H.T@K.pj(q); A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; n=9
+kt,Y=prop(k,A,.05,.5,n-1); Gk=Y@K.pj(k); qt,Yq=prop(q,A,.05,.5,n-1); mt,Ym=prop(k+q,A,.05,.5,n-1); g=Yq@K.pj(q); C=np.einsum('tij,jk,rlk->tril',g,R,g); Gm=two(mt,Ym)
+H1,M1=K.rates(kt,qt,mt,Gk,Gm,C,A,.05,.5/(n-1)); h,M=core(np.ones(1),kt,qt[None],mt[None],np.array(np.broadcast_to(Gk[None],(n,n,3,3))),Gm[None],C[None],A,.05,.5/(n-1))
+print("C loops against python: h %.1e  M %.1e"%(np.abs(-np.einsum('tij,tjk->tik',h,Gk)-H1).max(),np.abs(M-M1).max()))
+# round shells, limit of small age: (A,B,C) of [-h G + M] beyond -t sigma L-motion, over sigma
+P=pj(np.array([0,0,1.])); e=(A0+A0.T)/2; w=(A0-A0.T)/2; Bm=np.array([(e[2,2]*P).ravel(),(P@e@P).ravel(),(P@w@P).ravel()]).T
+g,wt=np.polynomial.legendre.leggauss(40); v=(g+1)/2; mu=-1+2*v*v; wt=wt*v; want={.5:(.418,2.833,1),1.:(2.0,2.2,1),3.:(3.088,1.765,1)}
+for x in (.5,1.,3.):
+    out=[]
+    for ep in (1e-3,-1e-3):
+        A=ep*A0; T=.02; n=9; dt=T/(n-1); k0=np.array([0,0,1.]); hs=0; Ms=0; kt,Y=prop(k0,A,0,T,n-1); Gk=Y@P
+        for m_,w_ in zip(mu,wt):
+            for f in 2*np.pi*(np.arange(6)+.3)/6:
+                q=x*np.array([np.sqrt(1-m_*m_)*np.cos(f),np.sqrt(1-m_*m_)*np.sin(f),m_]); qt,Yq=prop(q,A,0,T,n-1); mt,Ym=prop(k0+q,A,0,T,n-1); gq=Yq@pj(q); C=np.einsum('tij,rkj->trik',gq,gq)
+                h,M=core(np.ones(1)*w_/6,kt,qt[None],mt[None],np.array(np.broadcast_to(Gk[None],(n,n,3,3))),two(mt,Ym)[None],C[None],A,0.,dt); hs=hs+h; Ms=Ms+M
+        out.append((hs,Ms))
+    s0=np.trace((out[0][0]+out[1][0])[-1])/4/T; X=(-(out[0][0]-out[1][0])[-1]+(out[0][1]-out[1][1])[-1])/2e-3/T**2/s0
+    print("p/k=%.1f  sigma %.4f  A,B,C ="%(x,s0),np.round(np.linalg.lstsq(Bm,(P@X@P).ravel(),rcond=None)[0],3)," judge:",want[x])

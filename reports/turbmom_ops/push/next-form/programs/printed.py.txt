@@ -1,0 +1,25 @@
+"""Page equations (3) to (8) typed again from the page, plain loops, against the exact second-order answer (check_bare.exact) with linear answers inside."""
+import numpy as np
+from check_bare import exact,prop,two
+from kernel import I,pj,L0
+def G2(k0,q0,R0,A,nu,T,n):
+    dt=T/n; k,Yk=prop(k0,A,nu,T,n); Gk=Yk@pj(k0); L=[L0(x,A,nu) for x in k]; rate=np.zeros((n+1,3,3),complex)
+    w=lambda a,b: np.array([0.]) if a==b else dt*np.r_[.5,np.ones(b-a-1),.5]
+    for q0_,R in ((q0,R0),(-q0,R0.conj())):
+        q,Yq=prop(q0_,A,nu,T,n); m,Ym=prop(k0+q0_,A,nu,T,n); g=Yq@pj(q0_); Gm=two(m,Ym)
+        C=lambda a,b: g[a]@R@g[b].conj().T
+        c=lambda t,r: sum(x*C(r,z)@k[z] for x,z in zip(w(0,t),range(t+1)))                                  # (4)
+        for t in range(n+1):
+            P=pj(k[t]); kk=k[t]@k[t]; a=P@q[t]
+            h=2*(k[t]@c(t,t))*np.outer(a,a)/(m[t]@m[t])                                                       # (5)
+            j=lambda r: sum(x*Gm[z,r].T@q[z] for x,z in zip(w(r,t),range(r,t+1)))                             # (7), second line
+            S=sum(x*Gm[t,r]@((k[r]@c(t,r))*I+np.outer(c(t,r),q[r]))@Gk[r] for x,r in zip(w(0,t),range(t+1)))   # (6)
+            Z=sum(x*(np.outer(c(r,t).conj(),q[r])-C(t,r).conj()@(np.outer(k[r],j(r))+np.outer(j(r),q[r])))@Gk[r] for x,r in zip(w(0,t),range(t+1)))   # (7)
+            B=lambda v: 2*np.outer(v,v)@A/(v@v)-nu*(v@v-kk)*I+(A.T-A)@np.outer(k[t],k[t])/kk                   # (8)
+            rate[t]+=-h@Gk[t]+P@(B(m[t])@S+B(q[t])@Z)                                                         # (3), order u^2
+    Yi=np.linalg.inv(Yk); return Yk[-1]@sum(x*Yi[t]@rate[t] for x,t in zip(w(0,n),range(n+1)))
+rng=np.random.default_rng(21)
+for sc,nu in ((1.,0.),(2.,.1),(0.,.1)):
+    k,q=rng.normal(size=(2,3)); H=rng.normal(size=(3,3))+1j*rng.normal(size=(3,3)); R=pj(q)@H@H.conj().T@pj(q); A=rng.normal(size=(3,3)); A-=I*np.trace(A)/3; A*=sc/np.linalg.norm(A)
+    e=exact(k,q,A,nu,R,1.,60); a=G2(k,q,R,A,nu,1.,10); b=G2(k,q,R,A,nu,1.,20); m=lambda x: np.abs(x-e).max()/np.abs(e).max()
+    print("printed equations, |A|T=%.0f nu=%.1f: miss with 10 steps %.1e, 20 %.1e, both extrapolated %.1e"%(sc,nu,m(a),m(b),m((4*b-a)/3)))

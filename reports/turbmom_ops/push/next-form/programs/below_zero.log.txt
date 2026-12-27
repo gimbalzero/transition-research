@@ -1,0 +1,2 @@
+steps 12: lowest answer -0.0059 at k=32.0, age 0.36
+steps 24: lowest answer -0.0054 at k=32.0, age 0.38

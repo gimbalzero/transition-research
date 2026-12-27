@@ -1,0 +1,17 @@
+"""Made-up spectrum only: the form, two nets, and the other ways of putting full answers into the same second-order series."""
+from sheared import *; import time
+K=(3.5,6.3,10.); t0=time.time()
+def go(name,var,**o):
+    s=Net(var=var,**o).solve0(); 
+    for i in range(10):
+        s.solve1(it=1)
+        if s.res1<2e-5: break
+    print("%-22s zero-order miss %.0e first-order miss %.0e fit %.0e  (%d s)"%(name,s.res0,s.res1,s.fit,time.time()-t0))
+    for k in K: g,r,a=s.read(k); print("   k=%4.1f  xy %+.4f  direction %+.4f  turning %+.4f"%(k,*a),"| turning by age (.12 .24 .36 .48):",np.round(r[2][(s.nt-1)//4::(s.nt-1)//4],5)," g",np.round(g[(s.nt-1)//4::(s.nt-1)//4],3)); sys.stdout.flush()
+    return s
+which=sys.argv[1]
+if which=='a':
+    go('form, nt 13','place',nt=13,nk=12,nmu=10,naz=6); go('form, nt 25','place',nt=25,nk=12,nmu=10,naz=6)
+if which=='b':
+    go('form, finer waves','place',nt=13,nk=16,nmu=14,naz=6)
+    go('no scattered part','h only',nt=13,nk=12,nmu=10,naz=6); go('scattered not fading','midbare',nt=13,nk=12,nmu=10,naz=6); go('answer carried back','carried',nt=13,nk=12,nmu=10,naz=6)

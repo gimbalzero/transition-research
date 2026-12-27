@@ -1,0 +1,14 @@
+"""(1) How a slow large partner's effect fades: h and scattered part against q/k (linear answers, one shell, unit shear and viscosity on/off).
+(2) No main flow: the viscous scattered term on a -5/3 spectrum, against the fading h, as viscosity falls."""
+from sheared import *; from check_bare import prop,two
+P0=pj(np.array([0,0,1.])); g_,wt=np.polynomial.legendre.leggauss(16); v=(g_+1)/2; mu=-1+2*v*v; wt=wt*v*2/2
+def shell(x,A,nu,T=1.,n=13,naz=6):
+    k0=np.array([0,0,1.]); kt,Y=prop(k0,A,nu,T,n-1); Gk=Y@P0; hs=0; Ms=0
+    for m_,w_ in zip(mu,wt):
+        for f in 2*np.pi*(np.arange(naz)+.3)/naz:
+            s=np.sqrt(1-m_*m_); q=x*np.array([s*np.cos(f),s*np.sin(f),m_]); qt,Yq=prop(q,A,nu,T,n-1); mt,Ym=prop(k0+q,A,nu,T,n-1); gq=Yq@pj(q); C=np.einsum('tij,rkj->trik',gq,gq)
+            h,M=core(np.ones(1)*w_/naz,kt,qt[None],mt[None],np.array(np.broadcast_to(Gk[None],(n,n,3,3))),two(mt,Ym)[None],C[None],A,nu,T/(n-1)); hs=hs+h; Ms=Ms+M
+    return np.abs(hs[-1]).max(),np.abs(Ms[-1]).max()
+if __name__=="__main__":
+    print("q/k      h(T)       scattered, |A|T=1, no viscosity     scattered, viscosity only")
+    for x in (.4,.2,.1,.05,.025): a=shell(x,A0,0.); b=shell(x,0*A0,.3); print("%.3f  %.3e  %.3e  %.3e"%(x,*a,b[1]))

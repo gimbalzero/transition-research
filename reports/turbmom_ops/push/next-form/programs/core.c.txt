@@ -1,0 +1,25 @@
+/* triple time loops of kernel.rates, real arithmetic, summed over partners with weights; var bit1: G_k(r) replaced by argument Gk2[t,r] */
+#include <string.h>
+#define F3 for(int i=0;i<3;i++)for(int j=0;j<3;j++)
+static double dot(const double*a,const double*b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+void core(int N,int n,const double*w,const double*kt,const double*qt,const double*mt,const double*GG,const double*Gm,const double*C,const double*A,double nu,double dt,double*h,double*M){
+#pragma omp parallel for schedule(static) reduction(+:h[:9*n],M[:9*n])
+ for(int a=0;a<N;a++){
+  const double*Q=qt+3*n*(long)a,*MM=mt+3*n*(long)a,*gm=Gm+9L*n*n*a,*cc=C+9L*n*n*a; double c[n][n][3]; double qG[n][n][3];
+  for(int r=0;r<n;r++){ double s[3]={0,0,0},pv[3]; for(int x=0;x<n;x++){ const double*m=cc+9*(r*n+x); double v[3]; for(int i=0;i<3;i++)v[i]=dot(m+3*i,kt+3*x);
+     if(x)for(int i=0;i<3;i++)s[i]+=.5*dt*(v[i]+pv[i]); memcpy(pv,v,24); memcpy(c[x][r],s,24);} }
+  for(int x=0;x<n;x++)for(int r=0;r<=x;r++){const double*g=gm+9*(x*n+r); for(int j=0;j<3;j++)qG[x][r][j]=Q[3*x]*g[j]+Q[3*x+1]*g[3+j]+Q[3*x+2]*g[6+j];}
+  double J[n][3]; memset(J,0,sizeof J);
+  for(int t=0;t<n;t++){ const double*k=kt+3*t,*q=Q+3*t,*m=MM+3*t; double k2=dot(k,k),q2=dot(q,q),m2=dot(m,m),kq=dot(k,q),q1[3]; for(int i=0;i<3;i++)q1[i]=q[i]-k[i]*kq/k2;
+   double f=2*w[a]*dot(k,c[t][t])/m2; F3 h[9*t+3*i+j]+=f*q1[i]*q1[j];
+   if(t)for(int r=0;r<t;r++)for(int j=0;j<3;j++)J[r][j]+=.5*dt*(qG[t][r][j]+qG[t-1][r][j]);
+   double T1[9]={0},T2[9]={0};
+   if(t)for(int r=0;r<=t;r++){ double W=(r==0||r==t)?.5*dt:dt; const double*G=GG+9*(t*n+r),*kr=kt+3*r,*qr=Q+3*r,*g=gm+9*(t*n+r),*ct=c[t][r],*C1=cc+9*(t*n+r); double K[3],NN[9],JG[3],Ck[3],CJ[3]; double kc=dot(kr,ct);
+     for(int j=0;j<3;j++){K[j]=qr[0]*G[j]+qr[1]*G[3+j]+qr[2]*G[6+j]; JG[j]=J[r][0]*G[j]+J[r][1]*G[3+j]+J[r][2]*G[6+j]; Ck[j]=dot(C1+3*j,kr); CJ[j]=dot(C1+3*j,J[r]);}
+     F3 NN[3*i+j]=kc*G[3*i+j]+ct[i]*K[j];
+     F3 {T1[3*i+j]+=W*(g[3*i]*NN[j]+g[3*i+1]*NN[3+j]+g[3*i+2]*NN[6+j]); T2[3*i+j]+=W*((c[r][t][i]-CJ[i])*K[j]-Ck[i]*JG[j]);} }
+   double kA[3],mA[3],qA[3]; for(int j=0;j<3;j++){kA[j]=k[0]*A[j]+k[1]*A[3+j]+k[2]*A[6+j]; mA[j]=m[0]*A[j]+m[1]*A[3+j]+m[2]*A[6+j]; qA[j]=q[0]*A[j]+q[1]*A[3+j]+q[2]*A[6+j];}
+   double Ak[3]; for(int i=0;i<3;i++)Ak[i]=dot(A+3*i,k);
+   double X[9]; for(int j=0;j<3;j++){ double a1=0,a2=0,l=0; for(int i=0;i<3;i++){a1+=mA[i]*T1[3*i+j];a2+=qA[i]*T2[3*i+j];l+=k[i]*(T1[3*i+j]+T2[3*i+j]);}
+     for(int i=0;i<3;i++)X[3*i+j]=2*m[i]*a1/m2+2*q[i]*a2/q2-nu*((m2-k2)*T1[3*i+j]+(q2-k2)*T2[3*i+j])+(kA[i]-Ak[i])*l/k2; }
+   for(int j=0;j<3;j++){double l=(k[0]*X[j]+k[1]*X[3+j]+k[2]*X[6+j])/k2; for(int i=0;i<3;i++)M[9*t+3*i+j]+=w[a]*(X[3*i+j]-k[i]*l);} } } }

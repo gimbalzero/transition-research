@@ -1,0 +1,8 @@
+relative distance from the exact second-order answer; S T=|A|T, form with n steps, 2n, extrapolated | past partners only | 1c
+|A|T=0.3 nu=0.00 complex=0 :  1.9e-04  4.9e-05  1.8e-09 | 0.03 | 0.05
+|A|T=1.0 nu=0.00 complex=1 :  2.5e-03  6.3e-04  2.7e-07 | 0.56 | 0.50
+|A|T=1.0 nu=0.05 complex=1 :  1.4e-03  3.6e-04  1.7e-07 | 0.18 | 0.23
+|A|T=2.0 nu=0.10 complex=1 :  4.1e-03  1.0e-03  1.7e-06 | 0.67 | 0.81
+|A|T=2.0 nu=0.10 complex=0 :  4.4e-03  1.1e-03  4.8e-07 | 0.47 | 0.18
+|A|T=0.0 nu=0.10 complex=1 :  9.8e-05  2.4e-05  4.0e-10 | 0.12 | 0.14
+|A|T=0.0 nu=0.00 complex=1 :  8.9e-15  8.9e-15  8.7e-15 | 0.00 | 0.00

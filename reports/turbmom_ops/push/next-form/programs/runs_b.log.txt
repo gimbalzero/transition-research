@@ -1,0 +1,16 @@
+form, finer waves      zero-order miss 6e-03 first-order miss 1e-05 fit 6e-09  (439 s)
+   k= 3.5  xy -0.0206  direction +0.0233  turning +0.0059 | turning by age (.12 .24 .36 .48): [0.00055 0.0033  0.00814 0.01372]  g [0.931 0.799 0.642 0.492]
+   k= 6.3  xy -0.0096  direction +0.0227  turning +0.0095 | turning by age (.12 .24 .36 .48): [0.00104 0.00514 0.01002 0.01281]  g [0.835 0.58  0.347 0.183]
+   k=10.0  xy -0.0040  direction +0.0182  turning +0.0096 | turning by age (.12 .24 .36 .48): [0.00131 0.00494 0.00682 0.00565]  g [0.693 0.348 0.129 0.031]
+no scattered part      zero-order miss 1e-16 first-order miss 2e-07 fit 4e-09  (551 s)
+   k= 3.5  xy -0.0215  direction +0.0226  turning +0.0000 | turning by age (.12 .24 .36 .48): [0. 0. 0. 0.]  g [0.932 0.805 0.655 0.511]
+   k= 6.3  xy -0.0117  direction +0.0236  turning +0.0000 | turning by age (.12 .24 .36 .48): [0. 0. 0. 0.]  g [0.839 0.602 0.387 0.231]
+   k=10.0  xy -0.0063  direction +0.0227  turning +0.0000 | turning by age (.12 .24 .36 .48): [0. 0. 0. 0.]  g [0.706 0.396 0.19  0.083]
+scattered not fading   zero-order miss 2e-02 first-order miss 4e-06 fit 7e-09  (690 s)
+   k= 3.5  xy -0.0206  direction +0.0234  turning +0.0068 | turning by age (.12 .24 .36 .48): [0.00056 0.00353 0.0093  0.01692]  g [0.931 0.798 0.64  0.486]
+   k= 6.3  xy -0.0082  direction +0.0221  turning +0.0120 | turning by age (.12 .24 .36 .48): [0.00107 0.00569 0.01237 0.01805]  g [0.834 0.577 0.334 0.152]
+   k=10.0  xy +0.0013  direction +0.0134  turning +0.0138 | turning by age (.12 .24 .36 .48): [0.00137 0.00577 0.00958 0.012  ]  g [0.692 0.338 0.099 0.007]
+answer carried back    zero-order miss 2e-02 first-order miss 2e+05 fit 1e+03  (892 s)
+   k= 3.5  xy +0.2277  direction -0.2100  turning -0.0026 | turning by age (.12 .24 .36 .48): [ 0.00055  0.00318  0.00613 -0.15359]  g [0.931 0.799 0.643 0.494]
+   k= 6.3  xy +7.2065  direction -7.3640  turning -0.2337 | turning by age (.12 .24 .36 .48): [ 1.02000e-03  4.74000e-03 -2.93600e-02 -3.60488e+00]  g [0.835 0.582 0.352 0.193]
+   k=10.0  xy -32.8854  direction +34.5097  turning +1.1350 | turning by age (.12 .24 .36 .48): [1.270000e-03 4.260000e-03 1.351400e-01 1.203769e+01]  g [0.693 0.353 0.142 0.05 ]

@@ -1,0 +1,14 @@
+"""No main flow: does the viscous scattered part die out as viscosity falls? Wave 2, age 0.6, spectrum 1.7 k^-5/3 with an end at kd, GIVEN fading
+g = exp(-nu q^2 t - .3 q^(4/3) t^2/(1+q^(2/3) t)) (not solved). One evaluation each: loss by the scattered part over loss by h."""
+import numpy as np
+from sheared import core,pj,I
+def go(kd,n,T=.6,nmu=10):
+    nu=kd**(-4/3); t=np.linspace(0,T,n); dt=t[1]; g=lambda q,x: np.exp(-nu*q**2*x-.3*q**(4/3)*x*x/(1+q**(2/3)*x)); k=np.array([0,0,2.]); kt=np.repeat(k[None],n,0)
+    v,wt=np.polynomial.legendre.leggauss(nmu); v=(v+1)/2; mu=-1+2*v*v; wt=wt*v; ps=np.geomspace(.3,1.5*kd,int(6*np.log(5*kd))); dl=np.log(ps[1]/ps[0]); W=1.7*ps**(-2/3)*np.exp(-3*ps/kd)*dl/(1+(.6/ps)**4); lag=np.abs(t[:,None]-t[None])
+    G=g(2.,t)[:,None,None]*pj(k); H=0;M=0
+    for p,w in zip(ps,W):
+        q=p*np.stack([np.sqrt(1-mu**2),0*mu,mu],-1); m=k+q; f=lambda x: np.repeat(x[:,None],n,1)
+        Gm=g(np.linalg.norm(m,axis=1)[:,None,None],lag[None])[...,None,None]*pj(m)[:,None,None]; C=g(p,lag)[None,:,:,None,None]*pj(q)[:,None,None]
+        a,b=core(w*wt,kt,f(q),f(m),np.array(np.broadcast_to(G[None],(n,n,3,3))),Gm,C,np.zeros((3,3)),nu,dt); H=H+a;M=M+b
+    tr=lambda x: np.trace(x[-1]); return -tr(M)/tr(np.einsum('tij,tjk->tik',H,G))
+for kd in (20,40,80,160,320): print("kd %3d: scattered over fading, 40 / 80 / 120 steps "%kd,*["%.4f"%go(float(kd),n) for n in (41,81,121)],flush=True)

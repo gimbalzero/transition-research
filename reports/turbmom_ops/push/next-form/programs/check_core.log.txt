@@ -1,0 +1,4 @@
+C loops against python: h 3.5e-18  M 5.6e-17
+p/k=0.5  sigma 0.1195  A,B,C = [0.418 2.833 1.   ]  judge: (0.418, 2.833, 1)
+p/k=1.0  sigma 0.3333  A,B,C = [2.  2.2 1. ]  judge: (2.0, 2.2, 1)
+p/k=3.0  sigma 0.5083  A,B,C = [3.088 1.765 1.   ]  judge: (3.088, 1.765, 1)

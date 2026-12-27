@@ -1,0 +1,73 @@
+"""The closed memory equation at first order in a weak gradient, round steady flow, on a MADE-UP spectrum (the one of shear-exact/ages.py).
+Shear starts at time 0. Answers of all waves are written G(t,r) = P_t [ g(k,tau) + X ] P_r, X = GA (n.e.n) + GB e + GC w, linear in the birth time r."""
+import numpy as np, ctypes, sys
+from numpy.ctypeslib import ndpointer as nd
+from scipy.linalg import expm
+from scipy.interpolate import CubicSpline
+import os; lib=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'core.so')); D=nd(np.float64,flags='C'); lib.core.argtypes=[ctypes.c_int]*2+[D]*8+[ctypes.c_double]*2+[D]*2
+I=np.eye(3); rng=np.random.default_rng(5); A0=rng.normal(size=(3,3)); A0-=I*np.trace(A0)/3; A0/=np.linalg.norm(A0)
+pj=lambda k: I-k[...,:,None]*k[...,None,:]/(k*k).sum(-1)[...,None,None]
+def core(w,kt,qt,mt,GG,Gm,C,A,nu,dt):
+    N,n=qt.shape[:2]; h=np.zeros((n,3,3)); M=np.zeros((n,3,3)); c=np.ascontiguousarray
+    lib.core(N,n,c(w),c(kt),c(qt),c(mt),c(GG),c(Gm),c(C),c(A,float),nu,dt,h,M); return h,M
+class Net:
+    def __init__(s,nt=17,T=.48,nk=16,nmu=12,naz=6,nu=.0169,W=None,ps=None,var='place'):
+        s.nt,s.T,s.nu,s.var=nt,T,nu,var; s.t=np.linspace(0,T,nt); s.dt=s.t[1]
+        s.ps=np.geomspace(.6,32,nk) if ps is None else ps; dl=np.log(s.ps[1]/s.ps[0]); p=s.ps
+        if W is None: E=p**4/(1+(p/2)**2)**(17/6)*np.exp(-.1*p); E*=1.5/np.sum(E*p*dl); W=E*p*dl
+        s.W=W; g,wt=np.polynomial.legendre.leggauss(nmu); v=(g+1)/2; mu=-1+2*v**2; wt=wt*2*v/2; f=2*np.pi*(np.arange(naz)+.3)/naz; sn=np.sqrt(1-mu**2)
+        s.dir=np.stack([np.outer(sn,np.cos(f)),np.outer(sn,np.sin(f)),np.repeat(mu[:,None],naz,1)],-1).reshape(-1,3); s.dw=np.repeat(wt/naz,naz)
+        s.g=np.exp(-nu*p[:,None]**2*s.t-.5*.4*p[:,None]**2*s.t**2/(1+p[:,None]*s.t)); s.X=np.zeros((2,3,nk,nt))        # X[r0=0 or T][A,B,C][k][tau]
+        E0=CubicSpline(np.log(p),np.log(W/(p**3*dl)),bc_type='natural'); s.dens=lambda q: np.exp(E0(np.log(q)))/(4*np.pi)                                  # r(q) d3q density
+    def ans(s,wv,A,eps,r0,bare=False):                           # wv (N,nt,3) waves; returns G(t,r) (N,nt,nt,3,3), t>=r
+        N,n=wv.shape[:2]; lk=np.log(np.clip(np.linalg.norm(wv,axis=-1),s.ps[0],s.ps[-1])); q=np.exp(lk); P=pj(wv); nn=wv/np.linalg.norm(wv,axis=-1)[...,None]
+        ti=np.arange(n)[:,None]-np.arange(n)[None]; lo=ti>=0; ti=ti*lo
+        gg=CubicSpline(np.log(s.ps),np.log(s.g/np.exp(-s.nu*s.ps[:,None]**2*s.t)))(lk)                     # (N,r,tau)
+        vis=np.exp(-s.nu*np.linalg.norm(wv,axis=-1)[...,None]**2*s.t); gg=np.exp(gg)*vis if not bare else vis
+        R=np.arange(n); g=gg[:,R[None,:],ti]                      # (N,t,r)
+        out=g[...,None,None]*I
+        if eps:
+            e=(A+A.T)/2; w=(A-A.T)/2; ben=np.einsum('nri,ij,nrj->nr',nn,e,nn)
+            if bare: x=[2*s.nu*q[...,None]**2*s.t**2*vis/1,-s.t*vis,-s.t*vis]   # linear motion only
+            else:
+                b=np.array([CubicSpline(np.log(s.ps),s.X[i].transpose(1,0,2))(lk) for i in (0,1)])                # (2,N,r,3,tau)
+                rr=((r0+s.t)/s.T)[None,:,None,None]; b=b[0]+rr*(b[1]-b[0]); x=[b[:,:,i] for i in range(3)]
+            # viscous size change inside linear motion is carried by GA
+            y=[z[:,R[None,:],ti][...,None,None] for z in x]
+            out=out+y[0]*ben[:,None,:,None,None]*I+y[1]*e+y[2]*w
+        return np.einsum('ntij,ntrjk,nrkl->ntril',P,out*lo[None,:,:,None,None],P)
+    def eval(s,ik,A,eps,r0):
+        n=s.nt; k0=np.array([0,0,s.ps[ik]]); Fk=np.array([expm(-A.T*x) for x in s.t]); kt=k0@Fk.transpose(0,2,1)
+        q0=(s.ps[:,None,None]*s.dir[None]).reshape(-1,3); w=(s.W[:,None]*s.dw[None]).ravel()
+        qt=np.einsum('tij,aj->ati',Fk,q0); mt=kt[None]+qt; Gm=s.ans(mt,A,eps,r0,bare=(s.var=='midbare')); Gq=s.ans(qt,A,eps,r0)
+        # partner averages at absolute time r0+r: round at 0, then linear motion (viscous loss balanced); exchange left out
+        q=qt; q2=(q*q).sum(-1); qa=q+(r0+s.t)[None,:,None]*(q@A); Pq=pj(q)                    # q at shear start
+        r=s.dens(np.linalg.norm(qa,axis=-1))/s.dens(np.linalg.norm(q0,axis=-1))[:,None]
+        R=np.einsum('nrij,rjk->nrik',Pq,I-(r0+s.t)[:,None,None]*(A+A.T))@Pq*r[...,None,None]
+        C=np.einsum('ntrij,nrjk->ntrik',Gq,R); lo=np.tril(np.ones((n,n)))[None,:,:,None,None]; up=C.transpose(0,2,1,4,3); C=C*lo+up*(1-lo)
+        Gk=s.ans(kt[None],A,eps,r0)[0]; GG=np.broadcast_to(Gk[None,:,0],(n,n,3,3))
+        if s.var=='carried':                                      # G(r,0) -> G(t,r)^-1 G(t,0), pseudo-inverse on the plane
+            Gi=np.linalg.pinv(Gk,rcond=1e-9); GG=np.einsum('trij,tjk->trik',Gi,Gk[:,0])
+        h,M=core(w,kt,qt,mt,np.array(GG),Gm,C,A,s.nu,s.dt)
+        if s.var=='h only': M=M*0
+        # integrate dG/dt=(L-h)G+M
+        L=np.array([-A+2*np.outer(k,k@A)/(k@k)-s.nu*(k@k)*I for k in kt]); G=[pj(k0)]
+        for i in range(n-1):
+            K1=(L[i]-h[i]); K2=(L[i+1]-h[i+1]); E=expm((K1+K2)/2*s.dt); G.append(E@(G[-1]+s.dt/2*M[i])+s.dt/2*M[i+1])
+        return np.array(G),h,M
+    def solve0(s,it=14):
+        for j in range(it):
+            new=np.array([np.einsum('tii->t',s.eval(i,0*I,0,0)[0])/2 for i in range(len(s.ps))]); d=np.abs(new-s.g).max(); s.g=np.maximum(new,1e-12) if j>2 else np.maximum(.5*(new+s.g),1e-12)
+        s.res0=d; s.g_neg=new.min(); return s
+    def solve1(s,it=9,eps=1e-3):
+        P=pj(np.array([0,0,1.])); e=(A0+A0.T)/2; w=(A0-A0.T)/2; Bm=np.array([(e[2,2]*P).ravel(),(P@e@P).ravel(),(P@w@P).ravel()]).T
+        for j in range(it):
+            X=np.zeros_like(s.X); s.fit=0
+            for a,r0 in enumerate((0.,s.T)):
+                for i in range(len(s.ps)):
+                    dG=(s.eval(i,eps*A0,eps,r0)[0]-s.eval(i,-eps*A0,-eps,r0)[0])/(2*eps); Y=(P@dG@P).reshape(s.nt,9); c,_,_,_=np.linalg.lstsq(Bm,Y.T,rcond=None); X[a,:,i]=c; s.fit=max(s.fit,np.abs(Bm@c-Y.T).max())
+            s.res1=np.abs(X-s.X).max(); s.X=X
+        return s
+    def read(s,k):                                               # areas over unsheared area: xy, direction, turning (and G itself)
+        f=lambda y: CubicSpline(np.log(s.ps),y)(np.log(k)); g=f(s.g); A,B,C=[f(s.X[0,i]) for i in range(3)]; K=s.t*g; a=lambda y: np.trapezoid(y,dx=s.dt)
+        r=np.array([(-2*A+7*B+3*K)/30,(2*A-B)/15,(K+C)/6]); return g,r,np.array([a(x) for x in r])/a(g)

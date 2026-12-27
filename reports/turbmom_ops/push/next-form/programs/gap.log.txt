@@ -1,0 +1,4 @@
+no main flow, no viscosity   moving reading 5.22e-16 of the fixed-place one, formula off by 5.2e-16 of it
+viscosity                    moving reading 1.57e-01 of the fixed-place one, formula off by 2.7e-08 of it
+main flow                    moving reading 1.84e-01 of the fixed-place one, formula off by 4.7e-06 of it
+both                         moving reading 1.50e-01 of the fixed-place one, formula off by 4.3e-06 of it

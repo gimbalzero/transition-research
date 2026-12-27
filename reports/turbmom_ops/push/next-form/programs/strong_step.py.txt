@@ -1,0 +1,4 @@
+"""Step and strength check of strong.py."""
+from strong import *
+for n,e in ((61,3.),(121,3.),(61,.5)):
+    t,o,d=run(8.,np.array([.7,0,.7]),1.,e,n=n); j=(n-1)//6; print("step check S 8 k (.7,0,.7) steps",n-1,"energy",e," ages .5,1,2,3:"," | ".join(str(np.round(x[[j,2*j,4*j,6*j]],2)) for x in o),"miss %.0e"%d,flush=True)

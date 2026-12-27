@@ -1,0 +1,3 @@
+printed equations, |A|T=1 nu=0.0: miss with 10 steps 2.8e-03, 20 7.0e-04, both extrapolated 3.7e-07
+printed equations, |A|T=2 nu=0.1: miss with 10 steps 7.6e-03, 20 1.9e-03, both extrapolated 3.9e-06
+printed equations, |A|T=0 nu=0.1: miss with 10 steps 9.1e-04, 20 2.3e-04, both extrapolated 3.1e-09

@@ -1,0 +1,5 @@
+kd  20: scattered over fading, 40 / 80 / 120 steps  0.0564 0.0564 0.0564
+kd  40: scattered over fading, 40 / 80 / 120 steps  0.0284 0.0284 0.0284
+kd  80: scattered over fading, 40 / 80 / 120 steps  0.0152 0.0152 0.0152
+kd 160: scattered over fading, 40 / 80 / 120 steps  0.0084 0.0084 0.0084
+kd 320: scattered over fading, 40 / 80 / 120 steps  0.0047 0.0047 0.0047

@@ -1,0 +1,33 @@
+"""Do averages stay possible by themselves? One trio of waves, no main flow, viscosity or stirring: the scattered part is zero, so the form is
+dR/dt = exchange from T = int [GGG] sigma(R(t')), fading from the partners' past. Real 3x3 averages, midpoint-type steps; no cap."""
+import numpy as np, sys
+pj=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+def run(ks,R0,T,dt):
+    W=np.array(list(ks)+[-k for k in ks]); P=np.array([pj(k) for k in W]); N=int(round(T/dt)); I=np.eye(3)
+    b=[np.array([[[.5*(P[a]@(W[a][i]*I[c]+W[a][c]*I[i]))[d] for c in range(3)] for i in range(3)] for d in range(3)]) for a in range(3)]
+    s=W[:,None]+W[None]; s2=(s*s).sum(-1); ok=s2>1e-9; qa=np.einsum('aij,pj->api',P,W); TT=2*np.einsum('api,apj->apij',qa,qa)/np.where(ok,s2,1)[...,None,None]*ok[...,None,None]
+    sig=lambda R: -2*np.einsum('ade,bd,ce->abc',b[0],R[1],R[2])-2*np.einsum('bde,cd,ae->abc',b[1],R[2],R[0])-2*np.einsum('cde,ad,be->abc',b[2],R[0],R[1])
+    dup=lambda R: np.concatenate([R,R])
+    def rate(G,S):
+        n=len(S); w=np.full(n,dt); w[0]=w[-1]=dt/2
+        if n==1: return np.zeros((3,3,3))
+        T3=np.einsum('j,jai,jbk,jcl,jikl->abc',w,G[:,0],G[:,1],G[:,2],S,optimize=True); Y=np.array([-2*np.einsum('dbc,abc->ad',b[0],T3),-2*np.einsum('dca,abc->bd',b[1],T3),-2*np.einsum('dab,abc->cd',b[2],T3)]); return Y+Y.transpose(0,2,1)
+    def fade(G,Rs):                                              # h for every birth j: 2 sum_p int_j^now k.C_p(now,r')k
+        f=np.einsum('ai,jpik,jpkl,al->jap',W,G,np.concatenate([Rs,Rs],1),W); n=len(f); c=np.zeros_like(f)
+        if n>1: c[:-1]=np.cumsum(((f[1:]+f[:-1])*dt/2)[::-1],0)[::-1]
+        return np.einsum('jap,apik->jaik',c,TT)
+    R=np.array(R0); Rs=R[None]; G=P[None].copy(); S=sig(R)[None]; h=fade(G,Rs); X=rate(G,S); low=[]; E=[]
+    for m in range(N):
+        A=h*dt; Gp=np.concatenate([G-A@G+A@A@G/2,P[None]]); Rp=R+dt*X; Rq=np.concatenate([Rs,Rp[None]]); hp=fade(Gp,Rq)
+        A=(h+hp[:-1])*dt/2; G=np.concatenate([G-A@G+A@A@G/2,P[None]]); Xp=rate(G,np.concatenate([S,sig(Rp)[None]])); R=R+dt/2*(X+Xp)
+        Rs=np.concatenate([Rs,R[None]]); S=np.concatenate([S,sig(R)[None]]); X=rate(G,S); h=fade(G,Rs)
+        low.append(min(np.linalg.eigvalsh(R[a]+9*(I-P[a]))[0] for a in range(3))); E.append(np.trace(R.sum(0)))
+    return np.array(low),np.array(E)
+if __name__=="__main__":
+    k=np.array([1.,0,0]);p=np.array([-.3,.9,.2]);ks=[k,p,-k-p]; rng=np.random.default_rng(1); T=6.
+    print("lowest energy of any motion over the total; drift of the total")
+    cases=[(n,[x*pj(w) for x,w in zip(a,ks)]) for n,a in (("round, equal",(1,1,1)),("round 1:.3:.1",(1,.3,.1)),("round 3:0:.3",(3,0,.3)))]
+    for sd in range(3): cases.append(("one-component %d"%sd,[(lambda v: np.outer(v,v)*3/(v@v))(pj(w)@rng.normal(size=3)) for w in ks]))
+    for nm,R0 in cases:
+        for dt in (.05,.025,.0125):
+            l,E=run(ks,R0,T,dt); E0=sum(np.trace(x) for x in R0); print("%-16s dt %.4f lowest %+.4f at t=%.2f, below zero in %d of %d steps, drift %.1e"%(nm,dt,l.min()/E0,(l.argmin()+1)*dt,(l<-1e-9).sum(),len(l),abs(E/E0-1).max()),flush=True)

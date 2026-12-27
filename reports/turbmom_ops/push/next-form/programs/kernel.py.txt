@@ -1,0 +1,32 @@
+"""The memory equation of page.md section 3 for ONE partner wave q (all formulas as printed there).
+Arrays on a uniform time grid 0..n-1 from the birth s=0: waves kt,qt,mt (n,3); Gk (n,3,3); Gm[t,r] (n,n,3,3), t>=r;
+C[t,r]=<u_q(t)u_q(r)^H> (n,n,3,3), all t,r.  Returns F[t] = (h-part, scattered part) of dG/dt - L G, before nothing is dropped."""
+import numpy as np
+I=np.eye(3)
+def pj(k): return I-np.outer(k,k)/(k@k)
+def L0(k,A,nu): return -A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I
+def tr(f,dt):                                   # trapezoid over first axis
+    return dt*(f.sum(0)-.5*(f[0]+f[-1])) if len(f)>1 else 0*f[0]
+def rates(kt,qt,mt,Gk,Gm,C,A,nu,dt):
+    n=len(kt); H=np.zeros((n,3,3),complex); M=np.zeros((n,3,3),complex)
+    W=np.full(n,dt)
+    # c[t,r] = int_0^t dr' C(r,r') k(r')
+    f=np.einsum('raij,aj->rai',C,kt); c=np.zeros((n,n,3),complex)
+    c[1:]=np.cumsum((f[:,1:]+f[:,:-1])/2*dt,axis=1).transpose(1,0,2)
+    Kk=np.einsum('ri,rij->rj',qt,Gk)            # q(r).G_k(r)
+    qG=np.einsum('ai,arij->arj',qt,Gm)          # q(r1).G_m(r1,r)
+    for t in range(n):
+        k,q,m=kt[t],qt[t],mt[t]; P=pj(k); q1=P@q
+        H[t]=-2*(k@c[t,t])*np.outer(q1,q1)/(m@m)@Gk[t]
+        lg=(A.T-A)@np.outer(k,k)/(k@k)
+        Bm=2*np.outer(m,m@A)/(m@m)-nu*(m@m-k@k)*I+lg
+        Bq=2*np.outer(q,q@A)/(q@q)-nu*(q@q-k@k)*I+lg
+        r=slice(0,t+1); ct=c[t,r]
+        N=np.einsum('ri,ri->r',kt[r],ct)[:,None,None]*Gk[r]+np.einsum('ri,rj->rij',ct,Kk[r])
+        T1=tr(np.einsum('rij,rjl->ril',Gm[t,r],N),dt)
+        J=np.array([tr(qG[a:t+1,a],dt) for a in range(t+1)])
+        T2=np.einsum('ri,rj->rij',c[r,t].conj(),Kk[r])
+        T2=T2-np.einsum('ri,rj->rij',np.einsum('rij,rj->ri',C[t,r].conj(),kt[r]),np.einsum('ri,rij->rj',J,Gk[r]))
+        T2=T2-np.einsum('ri,rj->rij',np.einsum('rij,rj->ri',C[t,r].conj(),J),Kk[r])
+        M[t]=P@(Bm@T1+Bq@tr(T2,dt))
+    return H,M
