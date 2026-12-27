@@ -1,0 +1,79 @@
+"""Swantje. Steady partners, R and U made up and held, one march in age: the simple form (linear motion + h + cap) against form 1c AS DERIVED.
+h g = -P<(eta.grad)(1-P)[u,g]>.   simple: <eta u^H> = int J G(r) R          (partners: full answer, U included, capped; one-sided)
+                                  1c:     <eta u^H> = int A(r) R A(r)^H     (dA/dr = (1/2)(viscosity - h_q)A, no main flow, no cap)
+Net, projection, coefficient tables and cap: age.py (memory-end, Isentraud). The march and the 1c side are mine."""
+import sys,numpy as np,time; sys.path.insert(0,'prog'); import age
+from scipy.linalg import expm
+ct=np.conj;H=age.H;neg=age.neg
+def march(net,R,T,J,kind,cap=True,keep=()):
+    snap=[]
+    n=net.n;dt=T/J;I=np.eye(n)+0j;nud=net.nud;S=np.diag([1.]*net.N+[-1.]*net.N);f=net.f
+    def full(d):
+        o=dict(d)
+        for k in list(d):
+            m=(k[0],-k[1])
+            if m in net.all and m not in o:o[m]=S@d[k]@S
+        for k in list(o):o[neg(k)]=ct(o[k])
+        return o
+    R=full(R);A={}
+    for k in nud:
+        ev,V=np.linalg.eigh(R[k]);A[k]=(V*np.sqrt(ev))@H(V)
+    qs=sorted({q for k in nud for q,_ in net.tri[k]})
+    def integrand(t,G,AA):
+        if kind=='simple':return {q:np.tensordot(net.adv(ct(f[q]),-net.k[q][0],t*dt),G[q]@R[q],(2,1)) for q in qs}
+        one=lambda q:np.tensordot(ct(f[q]),AA[q]@R[q]@H(AA[q]),(2,1));two=lambda q:np.tensordot(net.adv(ct(f[q]),-net.k[q][0],t*dt),G[q]@R[q],(2,1))
+        if kind=='1c':return {q:one(q) for q in qs}
+        return {q:(one(q) if (q[0]==0)==(kind=='streak partners as 1c') else two(q)) for q in qs}
+    def h(E):return {k:sum(np.tensordot(net.Hk[(q,k)],E[q],3) for q,_ in net.tri[k])*net.mask[k] for k in nud}
+    G=full({k:I for k in nud});AA=full({k:I for k in nud});E={q:0 for q in qs};g0=integrand(0,G,AA);h0={k:0*I for k in nud}
+    mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(net.ids)) for k in nud]);trR=sum(m*np.trace(R[k]).real for m,k in zip(mult,nud))
+    Y=np.zeros((len(nud),n,n),complex);yo=None;log=[];K0={}
+    def exch():
+        y=np.zeros_like(Y)
+        for (k,p,q),(Nk,Np) in net.X.items():
+            cp=G[p]@R[p];cq=G[q]@R[q];ck=G[k]@R[k]
+            z=-np.tensordot(np.tensordot(np.tensordot(ct(G[k]),ct(Nk),(1,0)),cp,(1,1)),cq,(1,1))
+            w=np.tensordot(np.tensordot(np.tensordot(G[p],Np,(1,0)),ct(ck),(1,1)),cq,(1,1));z=z-2*w.transpose(1,0,2)
+            y[nud.index(k)]+=-.5*np.tensordot(Nk,z,((1,2),(1,2)))
+        return y
+    def fin(g,k):
+        if not cap:return g,0
+        b,K,gap,c=age.capK(g@A[k],A[k],K0.get(k))
+        if c:K0[k]=K;return np.linalg.solve(A[k].T,b.T).T*net.mask[k],1
+        return g,0
+    yo=exch();gs=[{k:I for k in nud}];Hs=[h0];cuts=0
+    for t in range(1,J+1):
+        E1={q:E[q]+dt*g0[q] for q in qs};hh=h(E1)
+        for it in range(2):                                    # predictor, corrector
+            Hm={k:.5*(h0[k]+hh[k]) for k in nud}
+            gn={};c=0
+            for k in nud:gn[k],ci=fin(expm(dt*(net.L[k]+Hm[k]))@G[k],k);c+=ci
+            Gn=full(gn);An=full({k:expm(.5*dt*(net.Lv[k]+Hm[k]))@AA[k] for k in nud})
+            g1=integrand(t,Gn,An);En={q:E[q]+.5*dt*(g0[q]+g1[q]) for q in qs};hh=h(En)
+        G,AA,E,g0,h0=Gn,An,En,g1,hh;cuts+=c;y=exch();Y+=.5*dt*(yo+y);yo=y;gs.append(gn);Hs.append(hh)
+        if t in keep:snap.append(Y.copy())
+        e=sum(m*np.trace(gn[k]@R[k]@H(gn[k])).real for m,k in zip(mult,nud))/trR;log.append(e)
+    return dict(Y=Y,G=gs,H=Hs,e=np.array([1]+log),mult=mult,nud=nud,cuts=cuts,dt=dt,E=E,qs=qs,R=R,snap=snap)
+def sz(Y,m):return np.sqrt(np.einsum('jab,j->',abs(Y)**2,m))
+if __name__=='__main__':
+    t0=time.time();T=8.;J=64
+    from true_pressure import true
+    TP=sys.argv[1]=='true'
+    print('Y: exchange at last age 8; distances over the size of the simple form\'s; J=64 steps. S T_p = rms shear x lifetime')
+    print('net state U0 nu | T_p simple,1c | h size at T_p simple/1c | dist Y (cap) , no cap | dist in energy by wave | dist G at T_p | h feeds: simple, 1c (share of eigenvalue sum of the feeding side) | cuts')
+    for nm,U0,nu in (('N1',0.,.02),('N1',3.,.02),('N1',6.,.02),('N2',3.,.02),('N1',3.,.002)):
+        net=true(nm,3,32,nu,U0) if TP else age.made(nm,nu=nu,U0=U0,guests=True)
+        for st in ('I','II','III'):
+            R=age.state(age.made(nm,nu=.02,U0=U0,guests=False),st)
+            a=march(net,R,T,J,'simple');b=march(net,R,T,J,'1c');a0=march(net,R,T,J,'simple',False);b0=march(net,R,T,J,'1c',False);m=a['mult']
+            tp=lambda o:next((i for i,e in enumerate(o['e']) if e<np.exp(-2)),J);i=tp(a)
+            Hh=lambda o,i:np.stack([o['H'][i][k] for k in o['nud']]);Gg=lambda o,i:np.stack([o['G'][i][k] for k in o['nud']])
+            def feed(o):
+                p=n_=0
+                for k,mm in zip(o['nud'],m):
+                    ev=np.linalg.eigvalsh((o['H'][i][k]+H(o['H'][i][k]))/2);p+=mm*ev[ev>0].sum();n_+=mm*abs(ev).sum()
+                return p/n_
+            tr=lambda o:np.array([2*np.trace(x).real for x in o['Y']])
+            sh=np.sqrt(np.sum(net.w*net.U1**2)/net.w.sum())
+            print(f"{nm} {st:3s} {U0:g} {nu:g} S T_p {sh*i*a['dt']:.1f} | {i*a['dt']:.2f} {tp(b)*b['dt']:.2f} | {sz(Hh(a,i),m)/sz(Hh(b,i),m):.2f} | {sz(a['Y']-b['Y'],m)/sz(a['Y'],m):.3f} , {sz(a0['Y']-b0['Y'],m)/sz(a0['Y'],m):.3f} | {np.sqrt((m*(tr(a)-tr(b))**2).sum()/(m*tr(a)**2).sum()):.3f} | {sz(Gg(a,i)-Gg(b,i),m)/sz(Gg(a,i),m):.2f} | {feed(a):.3f} {feed(b):.1e} | {a['cuts']} {b['cuts']} of {J*len(m)}",flush=True)
+    print('sec',round(time.time()-t0))

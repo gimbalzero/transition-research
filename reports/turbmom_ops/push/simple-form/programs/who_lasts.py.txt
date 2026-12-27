@@ -1,0 +1,19 @@
+"""Swantje. With the true pressure and small viscosity the simple form's memory lasts in the sheared state: which wave, which motion, is it the step, the number of motions, linear growth, or the sign of h? Form 1c as derived beside it."""
+import sys,numpy as np,time; sys.path.insert(0,'prog'); import age,two_h;from true_pressure import true
+H=age.H
+def row(nm,st,N,M,nu,J,kind,cap,T=24.,tag=''):
+    net=true(nm,N,M,nu);R=age.state(age.made(nm,nu=.02,N=N,M=M,guests=False),st);t0=time.time()
+    o=two_h.march(net,R,T,J,kind,cap,keep=(J//4,J//2));f=lambda a,b:two_h.sz(a-b,o['mult'])/two_h.sz(o['Y'],o['mult']);Y=o['snap']+[o['Y']]
+    el=lambda k,i:np.trace(o['G'][i][k]@o['R'][k]@H(o['G'][i][k])).real/np.trace(o['R'][k]).real
+    gr=max(np.linalg.eigvals(net.L[k]).real.max() for k in net.nud)
+    def feed(i):
+        return max(np.linalg.eigvalsh((o['H'][i][k]+H(o['H'][i][k]))/2).max() for k in net.nud)
+    k=max(net.nud,key=lambda k:el(k,-1))
+    print(f"{nm} {st} N {N} nu {nu:g} J {J} {kind:6s} cap {int(cap)} | Y {f(Y[1],Y[0]):.3f} {f(Y[2],Y[1]):.3f} | e(T/4,T/2,T) {o['e'][J//4]:.1e} {o['e'][J//2]:.1e} {o['e'][J]:.1e} | by wave "+' '.join(f"{kk}:{el(kk,-1):.0e}" for kk in net.nud)+f" | linear growth {gr:.3f} | largest feeding rate of h at T/4, T {feed(J//4):.3f} {feed(J):.3f} | cuts {o['cuts']} | {time.time()-t0:.0f} s",flush=True)
+import sys
+L1=[('N1','II',3,32,.002,192,'simple',True),('N1','II',3,32,.002,384,'simple',True),('N1','II',4,32,.002,192,'simple',True),('N1','II',5,36,.002,192,'simple',True),('N1','II',3,32,.002,192,'simple',False),
+ ('N1','II',3,32,.002,192,'1c',True),('N1','II',4,32,.002,192,'1c',True),('N1','II',5,36,.002,192,'1c',True),('N1','II',3,32,.002,192,'1c',False),('N2','II',3,32,.002,192,'1c',True),('N1','II',3,32,.0002,192,'1c',True),('N1','I',3,32,.0002,192,'1c',True),
+ ('N1','II',3,32,.002,192,'streak partners as 1c',True),('N1','II',3,32,.002,192,'other partners as 1c',True),('N1','II',3,32,.002,384,'simple',True,48.),('N1','II',3,32,.02,384,'simple',True,48.)]
+for a in L1:
+    try:row(*a)
+    except Exception as e:print(a,'stopped:',type(e).__name__,str(e)[:60],flush=True)

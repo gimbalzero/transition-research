@@ -1,0 +1,16 @@
+(a) wave (0,1), sum over partners that do NOT vary along x: |h| on rolls (v,w) 2.763e+00, on streaks u 0.0e+00, mixing 0.0e+00 0.0e+00
+    partners that vary along x:                          |h| on rolls 6.742e-01, on streaks 1.508e-01, streak->roll 7.830e-02, roll->streak 4.755e-02
+(b) M=32 wall value over rms: before P (x,y,z) [0. 0. 0.]   h g after P [0.32  0.    0.441] ;  <f,h g> 23.549597+9.583956i  = half the pressure pairing 23.549597+9.583956i (f slips along the wall)
+(b) M=48 wall value over rms: before P (x,y,z) [0. 0. 0.]   h g after P [0.32  0.    0.441] ;  <f,h g> 23.549597+9.583956i  = half the pressure pairing 23.549597+9.583956i (f slips along the wall)
+(c) wave (0, 2) motion packed within 0.4 of the wall (100% inside): h 0.024, viscosity 5.507
+(c) wave (0, 2) motion packed within 0.2 of the wall (100% inside): h 0.010, viscosity 9.827
+(c) wave (0, 2) motion packed within 0.1 of the wall (96% inside): h 0.004, viscosity 15.761
+(c) wave (1, 1) motion packed within 0.4 of the wall (100% inside): h 0.049, viscosity 5.452
+(c) wave (1, 1) motion packed within 0.2 of the wall (100% inside): h 0.021, viscosity 9.772
+(c) wave (1, 1) motion packed within 0.1 of the wall (96% inside): h 0.010, viscosity 15.706
+(d) uniform speed 8.5 added: Y moves by 3.4e-15
+(e) |Y| mine 0.4397, memory-end form b 0.4367, distance 0.0071
+(f) leftover against true pressure, wave (1,1), partners given linear answers of 3+3 motions, h on the first motion of each kind (real part of the loss), 3, 6, 10 motions kept:
+    3 [20.5602  3.3407 20.6866  2.7068]
+    6 [20.8844  2.747  20.6866  2.7068]
+    10 [20.7789  2.726  20.6866  2.7068]
