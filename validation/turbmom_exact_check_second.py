@@ -78,11 +78,16 @@ def run(Nv, first, ratio, last, memory):
     return dict(T=np.array([T[1], T[2], T[3]]), total=float((ch.mult * T).sum()), B=B, m=m, cuts=cuts, energy=ch.total(R))
 
 
+def row(v):
+    """fixed digits: numpy drops trailing zeros, and the replay then sees another line on another machine"""
+    return "[" + " ".join(f"{x:.5f}" for x in v) + "]"
+
+
 if __name__ == "__main__":
     for name, make in (("with M", ec.Form1c), ("without M", Uncut)):
         for set_ in ((16, 0.004, 1.15, 6.0), (24, 0.004, 1.15, 6.0), (36, 0.004, 1.15, 6.0), (16, 0.002, 1.07, 6.0), (16, 0.004, 1.15, 9.0), (64, 0.002, 1.07, 3.0)):
             o = run(*set_, make())
-            print(f"{name:9} {set_}: T {np.array2string(o['T'], precision=5)}  sum {o['total']:.1e}  B {np.array2string(o['B'], precision=5)}  moments {o['m'][0]:.5f} {o['m'][1]:.5f}  cuts {o['cuts']}", flush=True)
+            print(f"{name:9} {set_}: T {row(o['T'])}  sum {o['total']:.1e}  B {row(o['B'])}  moments {o['m'][0]:.5f} {o['m'][1]:.5f}  cuts {o['cuts']}", flush=True)
         for way in ("k-p", "k+p"):                                       # the last, finest set against the second program; lines of the page
             t, b, m = map(np.array, SECOND[way, name])
             miss = np.abs(o["T"] - t).max() / np.abs(t).max(), np.abs(o["B"] - b).max() / np.abs(b).max(), np.abs(np.array(o["m"]) / m - 1).max()
