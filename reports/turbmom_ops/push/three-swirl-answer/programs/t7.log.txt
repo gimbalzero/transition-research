@@ -1,0 +1,7 @@
+end, Om 10.0 c 4.203 E [0.2743 0.6029 0.2163] h 0.3138708256801277 bal 3e-03 widest spectrum half-width
+end, Om 20.0 c 4.108 E [0.2698 0.6185 0.2132] h 0.30562325325664197 bal 2e-04 widest spectrum half-width
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:88: RuntimeWarning: invalid value encountered in divide
+  return dict(E=E,T=TT,h=float((s.n*(E-s.F))[s.F<s.F.max()].sum()),ok=bool(e<tol*30),err=float(e),it=it,bal=float(abs(bal).max()),Cmin=float((C/C.max(1)[:,None]).min()),im=s.im,S=S,N=N,De=De,Gt=Gt,Ct=Ct,sec=time.time()-t0,Tr=Tr)
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:76: RuntimeWarning: invalid value encountered in scalar divide
+  r=pk(S1,N1,D1)-x; e=np.linalg.norm(r)/np.linalg.norm(x+r)
+Terminated

@@ -1,0 +1,11 @@
+# grid checks: wider range (Om 20, 30), longer period (P 40); net 9002 both twins at the two strengths; trio beyond c=4
+from follow import *; from net import *; import time
+c0s={}
+for seed,fs in ((9002,(1.551,2.376)),(9003,(2.825,))):
+    A,n,F=net(seed); nt=np.array([n[list(t)].sum() for t in TR]); t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax()); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    for f in fs:
+        for X in (A,flip(A,t0)):
+            N=Net(TR,X,n,F,Om=10.); r,x=follow(N,f*c0); out='%d %.3f reached %.3f h10 %.5f'%(seed,f,x/c0,r['h'])
+            N2=Net(TR,X,n,F,Om=20.); r2=N2.solve(x,1,x0=embed(r,N.J,N2.J),maxit=40); out+=' h20 %.5f ok %s bal %.0e sec %.0f'%(r2['h'],r2['ok'],r2['bal'],r2['sec'])
+            N3=Net(TR,X,n,F,Om=10.,P=40.,M=8192); r3,x3=follow(N3,f*c0,c0=f*c0/2,step=1.5); out+=' hP40 %.5f reached %.3f sec %.0f'%(r3['h'],x3/c0,r3['sec'])
+            print(out,flush=True)

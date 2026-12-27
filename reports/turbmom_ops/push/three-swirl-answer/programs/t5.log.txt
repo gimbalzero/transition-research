@@ -1,0 +1,14 @@
+TRIO c 1.5 theta 0.718 exact h 0.18631(0.00027)
+   pair reached c 1.500 ln err h +0.1649 E [ 0.087  -0.0552  0.0709] Cmin 8e-07 bal 6e-07
+   bare reached c 1.500 ln err h +0.0411 E [ 0.0209 -0.012   0.0173] Cmin 1e-06 bal 2e-05
+   full reached c 1.500 ln err h -0.0118 E [-0.0062  0.0044 -0.0046] Cmin 1e-06 bal 1e-05
+TRIO c 2.0 theta 0.538 exact h 0.23743(0.00028)
+   pair reached c 2.000 ln err h +0.1762 E [ 0.1035 -0.0839  0.0867] Cmin 8e-07 bal 1e-06
+   bare reached c 2.000 ln err h -0.0234 E [-0.0137  0.0107 -0.0105] Cmin 1e-06 bal 5e-05
+   full reached c 2.000 ln err h -0.0279 E [-0.0162  0.0125 -0.0125] Cmin 9e-07 bal 3e-05
+TRIO c 3.0 theta 0.328 exact h 0.29417(0.00027)
+   pair reached c 3.000 ln err h +0.1768 E [ 0.1132 -0.1184  0.0962] Cmin 9e-07 bal 3e-06
+   bare reached c 3.000 ln err h -0.1477 E [-0.0892  0.0782 -0.0742] Cmin 1e-06 bal 2e-04
+   full reached c 3.000 ln err h -0.0465 E [-0.0287  0.0273 -0.0239] Cmin 9e-07 bal 1e-04
+TRIO c 4.0 theta 0.218 exact h 0.32331(0.00028)
+   pair reached c 4.000 ln err h +0.1774 E [ 0.1173 -0.1423  0.1008] Cmin 1e-06 bal 6e-06

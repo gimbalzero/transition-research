@@ -1,0 +1,40 @@
+NET 9001 theta target 0.500 c/c0 1.605 theta 0.499 exact h 0.32251(0.00021) 0.32114(0.00018) mc 7s
+  pair  Om 10 ln err +0.0794 +0.0837  D +0.0000 (exact +0.0043) ok [True, True] bal 3e-06 Cmin 1e-06 maxE err 0.0554 it [11, 11] sec 0
+  bare  Om 10 ln err -0.0381 -0.0696  D +0.0357 (exact +0.0043) ok [True, True] bal 1e-04 Cmin 1e-06 maxE err 0.0741 it [13, 14] sec 3
+  full  Om 10 ln err -0.0013 -0.0040  D +0.0070 (exact +0.0043) ok [True, True] bal 1e-04 Cmin 1e-06 maxE err 0.0073 it [13, 13] sec 3
+  full  Om 20 ln err -0.0013 -0.0038  D +0.0068 (exact +0.0043) ok [True, True] bal 9e-06 Cmin 1e-06 maxE err 0.0070 it [16, 16] sec 20
+NET 9001 theta target 0.333 c/c0 3.013 theta 0.331 exact h 0.54734(0.00027) 0.54668(0.00024) mc 6s
+  pair  Om 10 ln err +0.1036 +0.1048  D +0.0000 (exact +0.0012) ok [True, True] bal 9e-06 Cmin 9e-07 maxE err 0.0921 it [17, 17] sec 0
+  bare  Om 10 ln err -0.0932 -0.1365  D +0.0445 (exact +0.0012) ok [True, True] bal 2e-03 Cmin 1e-06 maxE err 0.1382 it [23, 22] sec 4
+  full  Om 10 ln err -0.0135 -0.0138  D +0.0014 (exact +0.0012) ok [True, True] bal 2e-03 Cmin 1e-06 maxE err 0.0219 it [21, 20] sec 4
+  full  Om 20 ln err -0.0130 -0.0128  D +0.0010 (exact +0.0012) ok [True, True] bal 6e-05 Cmin 1e-06 maxE err 0.0206 it [32, 28] sec 40
+NET 9002 theta target 0.500 c/c0 1.551 theta 0.498 exact h 0.36874(0.00034) 0.32233(0.00033) mc 7s
+  pair  Om 10 ln err +0.1161 +0.2506  D +0.0000 (exact +0.1345) ok [True, True] bal 9e-06 Cmin 1e-06 maxE err 0.2166 it [59, 59] sec 1
+  bare  Om 10 ln err +0.1058 -0.1114  D +0.3516 (exact +0.1345) ok [False, False] bal 3e-02 Cmin 2e-06 maxE err 0.2908 it [59, 59] sec 15
+  full  Om 10 ln err +0.0567 +0.0645  D +0.1268 (exact +0.1345) ok [True, True] bal 2e-03 Cmin 1e-06 maxE err 0.0918 it [24, 27] sec 5
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2765: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:76: RuntimeWarning: invalid value encountered in scalar divide
+  r=pk(S1,N1,D1)-x; e=np.linalg.norm(r)/np.linalg.norm(x+r)
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/t2.py:22: RuntimeWarning: invalid value encountered in log
+  print('  %-5s Om %2.0f ln err %+.4f %+.4f  D %+.4f (exact %+.4f) ok %s bal %.0e Cmin %.0e maxE err %.4f it %s sec %.0f'%(nm,Om,*e,D,Dof(*ms)[0],[r['ok'] for r in R],max(r['bal'] for r in R),min(r['Cmin'] for r in R),max(abs(np.log(r['E']/m['E'])).max() for r,m in zip(R,ms)),[r['it'] for r in R],sum(r['sec'] for r in R)),flush=True)
+  full  Om 20 ln err +nan +nan  D +0.0054 (exact +0.1345) ok [False, False] bal 2e+44 Cmin -2e+01 maxE err nan it [39, 41] sec 53
+NET 9002 theta target 0.333 c/c0 2.376 theta 0.333 exact h 0.49419(0.00033) 0.43854(0.00036) mc 6s
+  pair  Om 10 ln err +0.1451 +0.2646  D +0.0000 (exact +0.1195) ok [True, True] bal 3e-05 Cmin 1e-06 maxE err 0.2331 it [38, 38] sec 1
+  bare  Om 10 ln err -0.0060 -0.1144  D +0.2279 (exact +0.1195) ok [False, False] bal 2e-02 Cmin -7e-01 maxE err 0.5261 it [59, 59] sec 11
+  full  Om 10 ln err +0.0378 +0.0551  D +0.1022 (exact +0.1195) ok [True, True] bal 2e-02 Cmin 1e-06 maxE err 0.1183 it [25, 32] sec 7
+  full  Om 20 ln err +nan +nan  D +0.0030 (exact +0.1195) ok [False, False] bal 1e+55 Cmin -7e+00 maxE err 4.2036 it [37, 37] sec 45
+NET 9003 theta target 0.500 c/c0 1.551 theta 0.499 exact h 0.25445(0.00019) 0.24423(0.00018) mc 7s
+  pair  Om 10 ln err +0.0373 +0.0783  D +0.0000 (exact +0.0410) ok [True, True] bal 4e-06 Cmin 2e-06 maxE err 0.0854 it [11, 11] sec 0
+  bare  Om 10 ln err -0.1319 -0.1484  D +0.0575 (exact +0.0410) ok [True, True] bal 1e-04 Cmin 1e-06 maxE err 0.1338 it [15, 15] sec 3
+  full  Om 10 ln err -0.0007 -0.0196  D +0.0599 (exact +0.0410) ok [True, True] bal 2e-04 Cmin 1e-06 maxE err 0.0191 it [17, 15] sec 3
+  full  Om 20 ln err -0.0000 -0.0200  D +0.0610 (exact +0.0410) ok [True, True] bal 9e-06 Cmin 1e-06 maxE err 0.0196 it [18, 16] sec 23
+NET 9003 theta target 0.333 c/c0 2.825 theta 0.333 exact h 0.44415(0.00025) 0.40416(0.00028) mc 7s
+  pair  Om 10 ln err +0.0212 +0.1155  D +0.0000 (exact +0.0944) ok [True, True] bal 1e-05 Cmin 2e-06 maxE err 0.2179 it [17, 17] sec 0
+  bare  Om 10 ln err +4.9772 -0.3790  D +5.4505 (exact +0.0944) ok [False, True] bal 2e+02 Cmin -1e+00 maxE err 5.8328 it [59, 24] sec 8
+  full  Om 10 ln err -0.0007 -0.0163  D +0.1099 (exact +0.0944) ok [True, True] bal 3e-03 Cmin 1e-06 maxE err 0.0298 it [22, 21] sec 5
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/ring.py:67: RuntimeWarning: invalid value encountered in divide
+  pk=lambda S,N,De: np.concatenate([S.ravel()[:]/s.M**.5,N.ravel()/s.M**.5]+([De.ravel()/s.K] if ring else []))
+/tmp/claude-0/s/755704392552/scratchpad/sieghild.vIRnNo/t2.py:21: RuntimeWarning: invalid value encountered in log
+  e=[np.log(r['h']/m['h']) if r['h']>0 else np.nan for r,m in zip(R,ms)]; D=np.log(R[0]['h']/R[1]['h'])
+  full  Om 20 ln err +nan -0.0196  D +nan (exact +0.0944) ok [False, True] bal 1e+54 Cmin -5e-01 maxE err 4.3477 it [32, 31] sec 39

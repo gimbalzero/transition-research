@@ -1,0 +1,13 @@
+# one trio: exact by a long random run; also curves of memory
+from ring import *; import subprocess
+def mc(TRR,A,n,F,c,T,seed,nb=100,dt=.02):
+    s='%d %d %.17g\n'%(len(n),len(TRR),c)+''.join('%.17g %.17g\n'%q for q in zip(n,F))+''.join('%d %d %d %.17g %.17g %.17g\n'%(*t,*a) for t,a in zip(TRR,A))
+    o=subprocess.run(['./mc2',repr(dt),repr(T),str(nb),str(seed)],input=s,capture_output=True,text=True,check=True).stdout
+    d=np.array([[float(v) for v in l.split()] for l in o.splitlines()]); return d[:,:len(n)],d[:,len(n):len(n)+len(TRR)]
+if __name__=='__main__':
+    TRR=[(0,1,2)]; A=np.array([[1.,-1.8,.8]]); n=np.array([1.,.8,1.2]); F=np.array([.1,1.,.1])
+    for c in (.5,1.,2.,4.,8.):
+        E,T=mc(TRR,A,n,F,c,2e6,77); w=F<1; h=(n*(E-F))[:,w].sum(1); hx=h.mean(); se=h.std()/10; Em=E.mean(0)
+        B=(A[0]*np.array([Em[1]*Em[2],Em[0]*Em[2],Em[0]*Em[1]])).sum(); print('TRIO c %.1f theta %.3f exact h %.5f(%.5f)'%(c,T.mean()/c/B*n.sum(),hx,se))
+        for nm,r_,Om in (('pair',0,10.),('bare',2,10.),('full',1,10.),('full',1,20.)):
+            r=Net(TRR,A,n,F,Om=Om).solve(c,r_,maxit=80); print('  %-5s Om %2.0f ln err h %+.4f  E'%(nm,Om,np.log(r['h']/hx) if r['h']>0 else np.nan),np.log(r['E']/Em).round(4),'ok',r['ok'],'Cmin %.0e bal %.0e it %d sec %.1f'%(r['Cmin'],r['bal'],r['it'],r['sec']),flush=True)

@@ -1,0 +1,6 @@
+equal feeding, c/c0 .8, Om 10.0 all types E/F-1 [-0.0028  0.0001 -0.0001  0.0008  0.0002 -0.0023] balance 6e-04 True
+equal feeding, c/c0 .8, Om 10.0 noise types left out E/F-1 [-0.0499 -0.0855 -0.0412 -0.0678 -0.0036 -0.0592] balance 4e-02 True
+equal feeding, c/c0 .8, Om 20.0 all types E/F-1 [-0.0002  0.      0.      0.0001  0.     -0.0002] balance 2e-05 True
+equal feeding, c/c0 .8, Om 20.0 noise types left out E/F-1 [-0.0504 -0.086  -0.0424 -0.0687 -0.0039 -0.0592] balance 4e-02 True
+as fed all types h 0.18037271344049063 balance 1e-04 True
+as fed noise types left out h 0.16820929026143974 balance 1e-02 True

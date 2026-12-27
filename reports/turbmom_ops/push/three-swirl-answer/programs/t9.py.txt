@@ -1,0 +1,17 @@
+# (a) equal feeding with all vertex types, and with the noise types left out; (b) is the summed noise self-energy real?
+from follow import *; from net import *
+A,n,F=net(9002); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+r,x=follow(Net(TR,A,n,F,Om=20.),1.551*c0,1,c0=.8*c0,step=1.4); N=Net(TR,A,n,F,Om=20.)
+G,C,_,_=N.curves(r['S'],r['N']); K=N.K; J=N.J; I=np.arange(K); Gk=G[:,N.ix]; Ck=C[:,N.ix]; tot=np.zeros((6,K),complex)
+for t,q in enumerate(N.TR):
+    for i in range(3):
+        a,b,g=q[i],q[(i+1)%3],q[(i+2)%3]; X=N.perm(r['De'][t],t,(a,b,g))[::-1]; k=I[:,None]-I[None,:]+J; ok=(k>=0)&(k<K); k=np.where(ok,k,0); L=[Ck[b][None],Gk[b][None]]; R=[Ck[g][k],Gk[g][k]]
+        tot[a]+=sum((ok*L[y]*R[z]*X[:,:,4+2*y+z]).sum(1) for y in (0,1) for z in (0,1))*N.dw/2/np.pi*x*A[t,i]
+print('summed ring noise term: largest imaginary part / largest real part',abs(tot.imag).max()/abs(tot.real).max())
+F1=np.full(6,.5)
+for Om in (10.,20.):
+    r,_=follow(Net(TR,A,n,F1,Om=Om),1.5*c0,1,step=1.5); print('equal feeding, all types: E/F-1',(r['E']/.5-1).round(5))
+v=Net.vertex
+def cut(s,Fu,G,C): o=v(s,Fu,G,C); o[...,[3,5,6,7]]=0; return o
+Net.vertex=cut; r,xx=follow(Net(TR,A,n,F1,Om=10.),1.5*c0,1,step=1.5); print('equal feeding, noise types left out: E/F-1',(r['E']/.5-1).round(4),'reached',xx/c0,'balance %.0e'%r['bal'])
+r,xx=follow(Net(TR,A,n,F,Om=10.),1.551*c0,1,step=1.4); print('as fed, noise types left out: h',(n*(r['E']-F))[F<1].sum(),'reached',xx/c0,'balance %.0e'%r['bal'])

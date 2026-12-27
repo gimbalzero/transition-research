@@ -1,0 +1,4 @@
+V 0.00 exact h 0.2846(0.0008)  pair 0.2990 reached 1.000  full 0.2990 reached 1.000 2s
+V 0.50 exact h 0.2847(0.0007)  pair 0.2795 reached 1.000  full 0.2972 reached 1.000 10s
+V 1.00 exact h 0.2844(0.0008)  pair 0.2361 reached 1.000  full 0.2851 reached 1.000 14s
+V 2.00 exact h 0.2834(0.0008)  pair 0.1615 reached 1.000  full 0.2378 reached 1.000 22s

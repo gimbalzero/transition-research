@@ -1,0 +1,8 @@
+from follow import *; from net import *
+A,n,F=net(9002); c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2); F1=np.full(6,.5); v=Net.vertex
+def cut(s,Fu,G,C): o=v(s,Fu,G,C); o[...,[3,5,6,7]]=0; return o
+for Om in (10.,20.):
+    for nm,f in (('all types',v),('noise types left out',cut)):
+        Net.vertex=f; r=Net(TR,A,n,F1,Om=Om).solve(.8*c0,1,maxit=25,tol=1e-5); print('equal feeding, c/c0 .8, Om',Om,nm,'E/F-1',(r['E']/.5-1).round(4),'balance %.0e'%r['bal'],r['ok'],flush=True)
+for nm,f in (('all types',v),('noise types left out',cut)):
+    Net.vertex=f; r=Net(TR,A,n,F,Om=10.).solve(.8*c0,1,maxit=25,tol=1e-5); print('as fed',nm,'h',(n*(r['E']-F))[F<1].sum(),'balance %.0e'%r['bal'],r['ok'],flush=True)
