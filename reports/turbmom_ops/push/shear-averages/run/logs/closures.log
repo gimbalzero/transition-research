@@ -111,3 +111,17 @@ start I d 2 S tau0 0 candidate          labels 8 ages 48 | finite yes | exchange
 395 s /home/user/ta_local/closure_I_2_0_candidate_8_48.npz
 start I d 2 S tau0 0 candidate          labels 6 ages 48 | finite yes | exchange sum 2e-14 
 65 s /home/user/ta_local/closure_I_2_0_candidate_6_48.npz
+start I d 2 S tau0 0 candidate          labels 8 ages 72 | finite yes | exchange sum 2e-14 
+954 s /home/user/ta_local/closure_I_2_0_candidate_8_72.npz
+start I d 2 S tau0 0 1c                 labels 8 ages 48 | finite yes | exchange sum 7e-15 
+87 s /home/user/ta_local/closure_I_2_0_1c_8_48.npz
+start I d 2 S tau0 0 1c                 labels 6 ages 48 | finite yes | exchange sum 1e-14 
+18 s /home/user/ta_local/closure_I_2_0_1c_6_48.npz
+start I d 2 S tau0 0 1c                 labels 8 ages 72 | finite yes | exchange sum 2e-14 
+189 s /home/user/ta_local/closure_I_2_0_1c_8_72.npz
+start I d 2 S tau0 0 linear+h           labels 8 ages 48 | finite yes | exchange sum 1e-14 
+89 s /home/user/ta_local/closure_I_2_0_linearph_8_48.npz
+start I d 2 S tau0 0 linear+h           labels 6 ages 48 | finite yes | exchange sum 2e-14 
+18 s /home/user/ta_local/closure_I_2_0_linearph_6_48.npz
+start I d 2 S tau0 0 linear+h           labels 8 ages 72 | finite yes | exchange sum 1e-14 
+193 s /home/user/ta_local/closure_I_2_0_linearph_8_72.npz
