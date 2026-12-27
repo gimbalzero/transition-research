@@ -1,0 +1,15 @@
+no partners: miss path 2.2e-07 fixed 2.2e-07
+no partners: miss path 5.4e-08 fixed 5.4e-08
+uniform wind: path miss 2.5e-08, fixed miss 2.1e-11
+pairs 40
+strength for k=(1,1,1), n2<=2 (Gudrun's log .21226): 0.16544117647058823
+16 60 s 0.32 stretch [1.    1.149 0.608 0.57  1.173] edge [0.000e+00 2.294e-05 4.018e-04 8.729e-04 2.735e-03]
+24 60 s 1.53 stretch [1.    1.149 0.61  0.503 1.064] edge [0.000e+00 5.228e-09 2.077e-06 5.843e-06 7.742e-06]
+24 120 s 3.13 stretch [1.    1.149 0.61  0.503 1.064] edge [0.000e+00 5.222e-09 2.077e-06 5.843e-06 7.743e-06]
+one pair, S=3                held 1  imag 1e-15 | linear inside 1.8e-06  printed 6.0e-06  GR 1.8e-06 | fixed places 1.1e-05 | no extrapolation 1.3e-04
+one pair, S=3                held 0  imag 4e-15 | linear inside 4.6e-06  printed 1.4e-05  GR 4.6e-06 | fixed places 3.8e-05 | no extrapolation 2.2e-04
+one pair, S=6                held 1  imag 5e-15 | linear inside 2.8e-06  printed 6.0e-06  GR 2.8e-06 | fixed places 4.4e-06 | no extrapolation 9.2e-05
+one pair, S=6                held 0  imag 3e-15 | linear inside 1.4e-06  printed 3.0e-06  GR 1.4e-06 | fixed places 1.0e-06 | no extrapolation 1.2e-04
+one pair, any gradient       held 1  imag 2e-15 | linear inside 5.6e-07  printed 3.7e-07  GR 5.7e-07 | fixed places 3.8e-07 | no extrapolation 1.2e-04
+one pair, any gradient       held 0  imag 4e-15 | linear inside 1.0e-06  printed 6.9e-07  GR 1.0e-06 | fixed places 7.9e-07 | no extrapolation 1.1e-04
+one pair, no flow, viscous   held 0  imag 6e-16 | linear inside 6.2e-06  printed 6.1e-06  GR 6.2e-06 | fixed places 5.0e-06 | no extrapolation 2.0e-05
