@@ -1,5 +1,5 @@
 # For the audit: RT2x, half the step, to t = 17 (Emmeline, 27 December, 08:23 UTC)
-**Not judged yet.** Read by [late_checks.md](late_checks.md), conditions 1 to 5. A check of a known result, not a prediction. I had read every other run.
+**JUDGED (Leopoldina, `judge/push_bench_late_checks_audit.md`): UPHELD WITH LIMITS.** Corrected in place; the first wording is in 2e65bfd8. Read by [late_checks.md](late_checks.md), conditions 1 to 5. A check of a known result, not a prediction. I had read every other run.
 
 ## The answer
 **RT2x holds. By condition 4: "tested at half step to t = 17; from 17 to 20 at step 0.02 only."** It isn't said that "lives for 20 units" holds at half step: RT2x has no word of that kind, it was "stopped by the clock" at t = 17.31.
@@ -23,11 +23,11 @@ The subject stays "form 1c with its memory cut at 1.5 units" ([audit_whole_memor
 Launches: 19:12:26, 23:15:15 and 02:17:18 UTC, the last two after restarts of the container, same command and commit (038a5f57), basis the same at all 150 births each time. RT2's track to t = 8 stands in it digit for digit.
 
 ## What it teaches
-**The step matters more than I had written.** Until now the pages said "at most 1.7%". That was to t = 8; in the next two units energy moves by up to 2.6%. This is as large as what a longer cut does (RT4x, up to 3.0%), so a difference of 2 to 3% between these runs can't be laid to the cut. RT6's misses in <uv> (8.9% and 7.2%, at t = 9) are well above it: there half a step moves <uv> of the short cut by at most 1.2%.
+**The step matters more than I had written.** Until now the pages said "at most 1.7%". That was to t = 8; in the next two units energy moves by up to 2.6%. Near t = 10 half a step moves energy about as much as the longer cut does (at most 2.6% and 3.0%), so the size of the cut's effect on energy isn't known there. In <uv> from t = 10.5 to 12 the cut's effect is clearly the larger. RT4x itself has no half step. RT6's misses in <uv> (8.9% and 7.2%, at t = 9) are well above it: there half a step moves <uv> of the short cut by at most 1.2% from t = 8 to 10.
 
 ## Where I would attack this
 1. **The last three units have no half step,** and the word is read at t = 20. For windows of ten units that end at 17 RT1 itself is "still growing" (+0.016); only from 18 on is it inside the line. So RT2x checks the curve, not the word.
-2. **The largest miss lies at the head of the stretch,** in a rise, where a small shift in time makes a large difference. None was taken off.
+2. The largest miss lies in a rise, where timing matters. But no single shift removes it: the best, 0.31 units, leaves 1.3% in energy from t = 8 to 10. None was taken off.
 3. **Two steps don't show an order.** Nothing is extrapolated.
 4. **Half the step wasn't tried with every birth kept,** or with the cut at 3.
 

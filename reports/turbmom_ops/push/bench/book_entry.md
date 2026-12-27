@@ -1,5 +1,5 @@
 ## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
-*Final, 27 December. The late checks (half step after t = 8, finer border after t = 5, births whole) are not judged yet.*
+*Final, 27 December. The late checks are judged, with limits.*
 
 **Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
 
@@ -27,7 +27,7 @@ that is, the smallest change that keeps the averages at one birth and now possib
 - Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
 - Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
 - Exchange off: swirls take 22 units to be called dead, and their energy first rises.
-- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. Half step changes it by at most 2.6%, to t = 17; a finer border and births entering whole by at most 0.06%, to t = 20. With the memory cut at 3 units instead, `JUDGED`, with limits: the same word, within 3.0% to t = 20, the same excess of energy, larger swings at the end. A run that keeps every birth, to t = 10, agrees with neither: <uv> is off by up to 8.9% and 7.2% (line 5%); `JUDGED`, with limits. So the course of this history depends on the cut. An excess of this size appears at t = 10 there too, so it doesn't need the cut, though around t = 8 the cut makes part of it. No steady state.
+- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. From t = 1, half the step changes it by at most 2.6% in energy and 1.7% in largest <uv>, to t = 17 only; a finer border and births entering whole, two checks that aren't independent, by at most 0.06%, to t = 20, with the same word. With the memory cut at 3 units instead, `JUDGED`, with limits: the same word, within 3.0% to t = 20, the same excess of energy, larger swings at the end; near t = 10 half a step moves energy about as much as this cut does. A run that keeps every birth, to t = 10, agrees with neither: <uv> is off by up to 8.9% and 7.2% (line 5%); `JUDGED`, with limits. So the course of this history depends on the cut. An excess of this size appears at t = 10 there too, so it doesn't need the cut, though around t = 8 the cut makes part of it. No steady state.
 
 **Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
 

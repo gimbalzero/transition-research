@@ -74,3 +74,5 @@ In energy RT4x never passes 5%, RT1 only from t = 7.64 to 8.46.
 `run_logs/RT6.log` and `.csv`; all numbers above but the exact runs': [RT6_compare.log](run_logs/RT6_compare.log). Exact runs: `push/exact-control/tracks/` on `claude/push-exact-control`.
 
 **Not claimed:** friction, a profile, a real channel, any row, version 1; right or wrong.
+
+**Added 27 December after the late checks (Leopoldina, `judge/push_bench_late_checks_audit.md`; the ruling above stays as it was written):** "past t = 8 at step 0.02 only" now reads "all at step 0.02; half a step was tried with the cut at 1.5 only". The step's effect with the cut at 1.5 is at most 1.7% to t = 8, 2.6% (energy) at t = 9.56, and at most 0.6% from t = 12 to 17: it swells in the rise and falls back.

@@ -62,3 +62,5 @@
 `run_logs/RT4x.log` and `.csv`; the numbers above: [RT4x_compare.log](run_logs/RT4x_compare.log), made by `v2_bench_channel.py RTwindows` (frozen) and `tools/v2_bench_window_slopes.py` from RT1.csv, RT4.csv, RT4x.csv and RT4x.log in one folder. Exact runs: `push/exact-control/` on `claude/push-exact-control`. No figure of the memory was opened or asked for.
 
 **Not claimed:** friction, a profile, a real channel, any row, version 1; right or wrong.
+
+**Added 27 December after the late checks (Leopoldina, `judge/push_bench_late_checks_audit.md`; the ruling above stays as it was written):** Near t = 10 half a step moves energy about as much as the longer cut does (at most 2.6% and 3.0%), so the size of the cut's effect on energy isn't known there. In <uv> from t = 10.5 to 12 the cut's effect is clearly the larger. RT4x itself has no half step.
