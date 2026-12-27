@@ -1,0 +1,11 @@
+start II d 1 S tau0 0 candidate all waves 364 ages 12 to .125 tau0 | finite yes | exchange sum overall 2.4e-16, by age 2.6e-16 | both <= 1e-12: yes
+start II d 1 S tau0 0 candidate all waves 364 ages 24 to .125 tau0 | finite yes | exchange sum overall 3.2e-16, by age 4.7e-16 | both <= 1e-12: yes
+start II d 1 S tau0 0 1c        all waves 364 ages 12 to .125 tau0 | finite yes | exchange sum overall 2.0e-16, by age 2.3e-16 | both <= 1e-12: yes
+start II d 1 S tau0 0 1c        all waves 364 ages 24 to .125 tau0 | finite yes | exchange sum overall 2.3e-16, by age 3.4e-16 | both <= 1e-12: yes
+start II d 1 S tau0 4 candidate all waves 364 ages 12 to .125 tau0 | finite yes | exchange sum overall 1.4e-16, by age 2.7e-16 | both <= 1e-12: yes
+start II d 1 S tau0 4 candidate all waves 364 ages 24 to .125 tau0 | finite yes | exchange sum overall 1.6e-16, by age 2.3e-16 | both <= 1e-12: yes
+start II d 1 S tau0 4 1c        all waves 364 ages 12 to .125 tau0 | finite yes | exchange sum overall 2.2e-16, by age 2.4e-16 | both <= 1e-12: yes
+start II d 1 S tau0 4 1c        all waves 364 ages 24 to .125 tau0 | finite yes | exchange sum overall 1.9e-16, by age 2.2e-16 | both <= 1e-12: yes
+start II d 1 S tau0 4 candidate all waves 364 ages 48 to 1.5 tau0 | finite yes | exchange sum overall 1.0e-15, by age 1.1e-15 | both <= 1e-12: yes
+start II d 1 S tau0 4 candidate ages 48 | change of Y, all waves against mirror, at 1 and 1.5 tau0: 9.1e-14 5.0e-14 | <= 1e-6: yes
+start II ALL LINES MET: yes

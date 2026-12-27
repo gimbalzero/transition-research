@@ -1,3 +1,3 @@
-How far: closures done; start I complete and read (`run/logs/cells_I.log`). STOPPED before any draw of start II.
-Expected end: open, waits for a ruling; then about 1 hour for start II, then the report.
-Odd: exchange sum of start II's short-age closures at S tau0 = 4 is 2.1e-12 (line 1e-12). Now shown to be rounding in the cap (long double: 2e-18; `run/logs/check_long.log`). Ruling asked. Earlier: C8 at S = 0, start I, first set missed by noise, second set met.
+How far: closures and start I done; start II allowed by the second addendum, its checks on all waves met. Now: C8 of start II, then its draws.
+Expected end: draws about 18:40 UTC, report about 19:15 UTC.
+Odd: exchange sum of start II's short-age mirror closures missed (2.1e-12, line 1e-12), stays recorded; rounding in the cap. Earlier: C8 at S = 0, start I, first set missed by noise, second set met.
