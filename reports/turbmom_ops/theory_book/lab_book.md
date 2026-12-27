@@ -670,3 +670,758 @@ The entry stands with these changes (`judge/push_exact_control_audit.md`, upheld
 **Reasoning.** Our wall programs store the flow as coefficients in functions that come from an eigenvector routine. An eigenvector is only fixed up to its sign, and another class of processor may give the other sign: phi_n -> -phi_n. Energies don't change, but <uv> joins two functions, so the coefficients then describe another flow. Nothing in the program notices.
 **Outcome.** `TESTED` for one run (RT6, restarted once at t = 4.60): no jump in six quantities; of 30 single sign changes tried on a copy, 28 would have been seen and the other two carry under a millionth of the energy. The run is kept. Tried one sign at a time, on a later state.
 **Taught.** "Resume is bit-identical" had been shown on one machine only. A saved state should carry a fingerprint of its basis and be refused where it differs, or fix the signs by a rule. The same seed also draws another, equally good sample on another class.
+
+## 12-26, can form 1c's steady equation be written without the border? (Emmeline and Fitzwilliam; judged by Philiberta)
+**Question.** Our programs give motions below a border no memory. Honorine's rounds and Emmeline's direct search both stuck there: a motion crossing the border switches its memory on or off. Is the border needed?
+**Reasoning.** Store R as A A^H. The cap is the M with the least tr(S M) + tr(R M^-1), 0 < M <= 1, S = B B^H. For every allowed M and every |K| <= 1 that sum is at least tr R + tr S - |B - A K|^2, and at the least M the two are equal. So M B = A K is the point nearest to B in a closed convex set. That set moves continuously with A, also when A is singular, so the survivors do too: |T - T'| <= d + 2 sqrt(d |B - T| + d^2), d = |A - A'|.
+**Outcome.** The nearest-point sentence `JUDGED`, sound. The page as a whole was ruled unsound because of one section, on the weakest motions.
+**What broke.** The assumption that S keeps a motion's energy apart from the others while R empties it. In the steady equation S = E R E^H is singular whenever R is, and then a fed motion can keep a memory of order one (0.667 at r = 1e-4, 1e-6 and 1e-8 in a case of two motions). The check had drawn S at random with full rank, which the equation never has there.
+**Taught.** Test a claim on matrices built the way the equation builds them, not on random ones. "No negative average" comes from writing A A^H, not from the equation: a search that used to go negative may now stall near an empty motion instead. The next program must certify every cap in each motion's own size.
+
+*Correction to the entry above, 26 December 16:45 UTC (Hedwig's audit of the log-layer report, on `claude/push-log-layer`):* "Honorine's rounds stuck there" isn't shown. With the cap the swing was dying when it was stopped at 15 of the 60 rounds the plan allows; without it one run came to 0.59%, not to its line of 0.5%, and with averages down to -4.5%. Whether the cap or the dropped motions drive the swing is open. The reason to do without the border is Emmeline's two checks alone.
+
+## 12-26, can a pair closure be solved once, where height is the only size? (Honorine's team: Theobald, Auberon, Philippine, Rosalba, Leocadie, Eudoxie, Eustace; judges Octavian, Severine, Hedwig)
+**Question.** In the layer with U' = 1/(kappa y) nothing but height has a size. Can form 1c be solved there once, so that kappa comes out at a cost without speed in it?
+
+**Reasoning.** Measure velocity in V = u_tau/kappa. The mean flow is then given, and kappa is read off at the end.
+
+    U = ln y,   R_k = k^-2 r(theta; ky, ky'),   nu = y/B:      kappa² = I + 1/B,   I = - int d²k <uv>
+    far:   stress beyond ky = K falls as K^-1.2 (estimate)
+    near:  int dtau S_p u = 0 for p -> 0 has the solutions 1 and ln y (first order);  partner sums converge only for u -> const
+    cap:   (L - h - N - mu R^-1) g = i s g, mu > 0:  one motion that would fade without the cap can last with it
+
+A larger wave's slip forgets a no-slip wall only as 1/ln(y/y_v), to first order. So kappa may reach its limit as slowly as that.
+
+**Outcome.** The problem is closed on paper: `HINT` for the whole (two routes, one check). Memory pages: `JUDGED`, sound with limits. Report: `JUDGED`, upheld with limits twice, the first version and the corrected one (`judge/log_layer_report_audit.md`, `..._2.md`; their wordings bind). **1c was not solved, no kappa was computed:** four of the seven checks set before the solve miss. On one made-up, pushed case the rounds find a state without the cap and return to it from 30% off, but it holds negative averages, so it isn't a possible one; with the cap they find none in 60 rounds. Whether the cap or the dropping of negative motions does it is open.
+
+**Broke on.** My rounds held gain and loss too, against the plan I had frozen. My known state needed a push that takes energy out. My cut of slow partners pushed on uniform slips. I scored the energy check on another line than the frozen one, and blamed the cap for what our handling of negative motions may do. The judge found the last two. And a push computed while another was still switched on came out as zero: ten minutes of a forbidden solve.
+**Taught.**
+- A made-up steady state is only as good as its push. Look at the push's sign first; if it takes out what it gave, choose another state.
+- When averages go negative, look where. Ours did so first where the net was known to be wrong; a better net made it less, not nothing.
+- Test a cut on what must cost nothing, not only on energy.
+- Before saying "it is A", check that nothing else was switched on together with A.
+- Reread the frozen plan before writing the solver, and its lines before writing the table.
+- Follow a swing as long as the plan allows before giving it a word: ours shrank for 15 rounds, then grew and shrank by turns to the end.
+- Let a script refuse what the plan forbids. Ours printed the zero push and ran on.
+- When two programs differ, give one step's input as a formula and compare that step alone. It took an hour and cleared three steps; the gap itself stayed.
+- Two programs that agree after slips were found by comparing them are no blind agreement. Say so.
+- A colleague's page had two of our faults already. Read the neighbours first.
+
+**Closed.** Nothing about 1c. The cut q(py) q(py') on all three legs as harmless. **Unsure.** Whether a scale-free state of 1c exists; whether its memory ends; the 1/ln term; whether the cap or the dropping of negative motions makes the search hard; what leaks when there is no cut.
+**Files.** `push/log-layer/` (report, notes, plan, derivation, nogo, check, ages, drain, program, settings, checks/, second_hand/).
+
+## 12-26, form 1c's exchange on the true averages of a small wall-bounded flow (Aurelio; second program Benedetta; judges Alaric, Thibault)
+**Question.** Before anybody pays for a wall solve: does form 1c hand energy between swirls as the exact equations do, when it is given a flow's true averages?
+**Reasoning.** In a steady flow N = -(L R + R L^H). An exact simulation gives R, U and, from its triple products, N itself. Put R and U into the form's N and compare: r = sum(N_f N_x)/sum(N_x^2), d = sum|N_f - N_x|/sum|N_x|, by wave (Q1), by wave and height (Q2), and for what feeds -uv (Q3). Lines fixed beforehand: r in 0.8 to 1.25, d at most 0.25.
+**Outcome.** `JUDGED`, with limits, provisional, about the flow in box D only: Q1 misses (d), Q2 misses (r and d), Q3 not shown wrong, on its line. The written prediction was the other way round: Q3 was expected to miss with r above 1.25.
+**What broke.** Not known which part. The cap is active there, but no run without it exists; fading, births and the closing of trios aren't separated either.
+**Taught.** A form can be near on what feeds the momentum and off on how energy is shared between sizes, so a test on momentum alone would have said too little. The exact side must be taken with and without the wobble of the plane average: it moves d by 0.06 to 0.09, as much as the interval. Without a second form on the same flow there is no scale for "how bad". Print the numbers with their words, and say when your own prediction failed.
+
+## 12-26, do form 1c's swirls last between walls? (Emmeline; runs Philibert, Evariste, Mirabel, Leander; exact control Cressida; second program Anatole; judge Theodelind)
+**Question.** Searches for a steady state failed for reasons of the program. So step the equation in time from a made-up start: do the swirls die where the exact equations keep them?
+**Reasoning.** dR/dt = L R + R L^H + N[R, G], G the memory with its cap, mean flow free, Re_tau 150, 8 x 8 waves. Every age of the memory costs, so ages over 1.5 units are dropped. Words and lines fixed before the runs; half step, double window and a finer border as twins; exchange off as the control that must not live; the exact equations on the same waves as the other control.
+**Outcome.** `JUDGED`, with limits, screen-grade: "lives for 20 units" with the memory cut. The half step agrees within 1.7% to t = 8. Form 1c's energy ends about 28% above the exact runs on the same waves. No steady state is claimed.
+**What broke.** Nothing in the runs. In the reading: the page didn't give the 28%, and leaned on the energy budget for what it can't show.
+**Taught.** A balance that holds by construction tests nothing: the exchange's net energy is zero with half the memory thrown away. Twins must reach into the stretch the word is read from; ours stop before it. A word like "died" that comes at 22 units even with no exchange at all can't be the test by 20; the level and slope of <uv> are.
+
+## 12-26, the same check on box C, and box D made again (Aurelio, Marguerita; judge Thibault)
+**Question.** Do D's three words come out again, and what does the form do in a second small flow with a longer box and a finer net?
+**Reasoning.** As in the entry on box D; the same lines, frozen before either word was read; C's chain was started before D's word.
+**Outcome.** D made again from nothing on another machine: bit for bit the same. C: `JUDGED`, with limits, provisional: Q1 and Q2 miss, Q3 not shown wrong, d inside its line also with the wobble counted. The written prediction (Q3 misses) failed here too. In both flows, each against its own exact exchange, the form takes more from the streaks and gives more to the longest swirls at y+ 10 to 30.
+**What broke.** Not known which part of the form. The run without the cap, on D, is under way.
+**Taught.** The fault that shows in two flows is in how energy is shared between sizes near the wall, not in what feeds the momentum. A possible misreading of form 1c shared by both programs is still open: a second program written from the first author's page doesn't exclude it.
+
+## 12-26, is the programmed equation the derived one? (judge Kunigunde)
+**Question.** All programs of form 1c agree, but each was written from pages by the people who programmed it first. Did all share one misreading?
+**Reasoning.** Write the equation from the derivation alone, with a time stamp, build a small program from that sheet, and only then open pages and programs. Compare term by term on made-up averages; see how far rival readings (h doubled, halved, partners fading in full, no cap) lie.
+**Outcome.** `JUDGED`: the same equation with declared choices. Linear motion, exchange and h agree to rounding, the cap's survivors to 1e-8, the whole N to a step error that falls as the square. Rival readings lie at least ten times further off. One misprint (k+p for k-p) stood on two pages and never reached a program.
+**What broke.** Nothing.
+**Taught.** Agreement between programs is worth as much as the distance between their sources. With the cap busy, doubling the fading changes N by only 1%, on that small made-up case, while leaving the cap out changes it by 41 to 48%: where the cap is busy it can hide a wrong fading, so test the fading where the cap is idle.
+
+## 12-26, the same with the memory cut at 3 units; and a search that didn't finish (Emmeline, Mirabel; Fitzwilliam; judge Theodelind)
+**Question.** Does the cut at 1.5 units make the swirls last? And does a steady state exist, followed down from a stirred one as the stirring goes to zero?
+**Reasoning.** Same start, net and step, window doubled, to t = 20. For the search: energy as the coordinate along the path, stirring q read off, until q = 0.
+**Outcome.** Window: `JUDGED`, with limits: "lives for 20 units" again, within 3% of the shorter cut; energy still 27 to 30% above the exact runs. Search on net A: "not finished" after 12 hours at energy 0.249 with q at 1% of the supply; no answer in either direction; the inner linear solve stalled, cause being looked for; no repeats.
+**What broke.** The search: its linear solve near the end of the path.
+**Taught.** Two cuts that agree say nothing of what both cut off. The word hangs on the end time in both runs: read a few units earlier it would be "still growing". A run that drops nothing but ends at t = 10 can't free the word at 20 from the cut; that has to be planned before the start.
+
+## 12-26, form 1c without its cut on box D (Aurelio; judge Ermengard)
+**Question.** How do r and d change when the cut that keeps averages possible is left out?
+**Reasoning.** The same evaluation with the least change M replaced by 1, once, with paired intervals from the same left-out fifths. An older closure as a scale was struck at the gate: it would have been a ranking on data that may not rank.
+**Outcome.** `JUDGED`, with limits: r +0.083 +- 0.020 on energy by wave, -0.018 +- 0.011 on what feeds -uv; every other change below its bar. Without the cut all 966 blocks hold impossible two-time averages at the first age and none after age 1.1.
+**What broke.** A guess of the coordinator: that the cut does most of the work, taken from a made-up case where leaving it out changes the exchange by 41 to 48%. That is another quantity on another flow; the two can't be compared, in either direction.
+**Taught.** r and d are overlaps with the exact answer; they can stay while the exchange changes a lot. If the question is how much a part of the equation does, print the change of the exchange itself, and plan it before the run.
+
+## 12-26, does form 1c exchange the right amounts when it is given a true flow? (Aurelio; second program by Benedetta; both audited by Thibault; D repeated bit for bit by Marguerita; PROVISIONAL)
+**Question.** In a steady flow the exchange among swirls is known without a guess, from averages alone. Give form 1c the true averages. Does it return that exchange?
+
+**Reasoning.**
+
+    dR/dt = 0   ->   N_x = -(L[U] R + R L[U]^H)                          exact, wave by wave, both heights
+    also        N_x = <n c^H> + h.c.,   n the simulation's own products    exact, the second route
+    form 1c     N_f = Y + Y^H,   Y = int_0^inf dtau [ F(tau) + S(tau) R ] G(tau)^H
+                dG/dtau = (L - h(tau)) G,  then cut so that G R G^H <= R      h: fading made from R alone
+
+A small simulated box is itself a closed set of exact equations, so the form can be given all its waves and no others: no trio is missing on either side. U, R, geometry and viscosity go in; everything over time is the form's. Nothing is solved.
+r is the slope of N_f on N_x, d the summed distance over the summed size. Lines fixed first: r outside 0.8 to 1.25, or d above 0.25, with the whole interval.
+
+**Outcome.** `JUDGED` with limits (`judge/push_exact_check_box_D_audit.md`, `.._box_C_audit.md`; their wordings bind), provisional until A's extended marks and, for C, a repeat are in. Flow in box D (pi x pi/2, Re_tau 150, one resolution, a flow of its own): the energy each wave gets misses (r 1.27 +- 0.04, d 0.51 +- 0.09), by height more so (r 1.50 +- 0.07, d 0.63 +- 0.07). What feeds -uv isn't shown wrong (r 1.09 +- 0.04, d 0.25 +- 0.04): undecided at the line, a difference is known, no support.
+The step from the miss to the steady state needs the wobble w of the plane average, which the form doesn't have: d against -(L R + R L^H) >= (d - w)/(1 + w) = 0.42 and 0.51. So D's averages aren't a steady state of form 1c on D's waves. Nothing follows for a channel, for the form's own solution or for pair equations. A diagnosis: true R and U stand where the form should predict them.
+The same test on box C (2 pi x pi) gives the same three words: r 1.30 +- 0.04, d 0.40 +- 0.03; r 1.46 +- 0.05, d 0.54 +- 0.03; uv r 0.98 +- 0.02, d 0.18 +- 0.02, a difference is known, no support. Each flow is held against its own exact exchange; neither confirms the other. In C, Q1 rests on d; r passes its line by 0.008 only.
+**Broke on.** The exchange as a whole; which assumption (one fading for all, the cut, products of independent swirls) isn't known from this.
+**Taught.**
+- A small box, taken with all its waves, tests an exchange exactly. A wide box with a few saved waves can't.
+- Two routes to the exact side and two controls with known answers (one right, one wrong) make the word worth reading.
+- The main prediction, a miss on the uv part, failed in both boxes. Undecided at the line isn't agreement.
+
+**Closed.** Nothing by my word. **Unsure.** The cause; how bad another form would be.
+**Whoever changes the form with this table in view** has a new idea and can't test it on D or C.
+**Files.** `push/exact-check/` (plan, amendment, report, logs, second program; `uncut.md`: form 1c without its cut on D, a diagnosis that settles nothing about the cut).
+
+## 12-27, how far the cut's own solver can be trusted (Aurelio)
+**Question.** Why does the made-up case give another fifth digit on another processor?
+**Outcome.** Only numbers with the cut move. The solver of the least change stops at a line of 1e-9, and rounding decides where inside it: the heights' numbers move by 3e-5, with a line 100 times tighter by 4e-8. Not judged. Moving that line 10 times each way had changed no r or d of box D by more than 0.001.
+**Decided** (coordinator). The programs of this push keep their line: runs under way and judged words rest on it. The next program or plan that uses the cut takes the tighter line and shows its cost.
+**Taught.** An inner solver's stopping line sets how many digits may be printed.
+
+## 12-27, does shear change how long swirls remember, or only where they point? (Clothilde; judged plan by Aveline)
+**Question.** In a stirred box with a weak uniform shear, how does the memory of swirls and trios differ from the same box without shear, and does form 1c's way of carrying shear give that?
+
+**Reasoning.** Two things are mixed in the question: shear during a swirl's life, and lopsidedness at its birth. Switching the shear on at the nudge leaves the first alone. On a round start
+
+    G1 = S [ A (n.e.n) P + B P e P + C (turning) ]      its average over directions is zero: no longer, no shorter
+    size:   G1(t) = G0(t) x linear motion               1c with its partners kept round
+    label:  forgetting by the size at birth             partners round too, a third answer
+    fresh:  G1(t) = int ds G0(t-s) L G0(s)              partners round too, another answer
+    1c:     the partners' averages turn lopsided and forget by direction
+    chi = (c fluid - c size)/(c 1c - c size)            c: area of the xy + yx part over the unsheared area
+
+**Outcome.** *Measured in a small box, provisional; audit: upheld with limits.* Single swirls, three sizes, two low speeds: the first-order change of the xy part lies on 1c's side of all three round-partner ways (chi 1.10 to 1.71, lowest end 0.69). In the direction reading the fluid lies below 1c and "size", on the side away from 1c. No way tried gives both. Whether the size of the xy change is 1c's is undecided. Area up to age 0.48 at S = 0.5: 0.2% smaller. Trios: no answer.
+**Broke on.** The trio reading: a large swirl carries the signed nudge to waves with other signs, and that was counted as forgetting. For single swirls: no way tried gives both readings. "Label" (forgetting by the size at birth) meets the direction reading in four of six and fails in the xy part; 1c is nearest in the xy part, without being shown to match it, and is off in direction.
+**Taught.**
+- At first order shear can't change the average length, by symmetry; at S = 0.5 the second-order change was 0.2% up to age 0.48.
+- "Linear motion alone" isn't one answer once swirls also forget. Ask what a piece made by the shear forgets with: the old swirl's age or its own.
+- The direction reading hardly tells 1c from "size", but it tells both from "label" and from the fluid. Print every rival in every reading.
+- A closure with one term dropped (the partners' exchange) isn't that closure.
+- A test that passes on nothing is no test: count the cases.
+- A check with the carrying flow switched off can't show a fault of carrying. Test a reading with the largest rival effect switched on.
+- Fix the number of draws of a gate from its scatter first. Mine had lines finer than six draws can reach.
+**Closed.** In this box, single swirls, weak shear: that the xy part of the answers is the round answer carried by linear motion, in the three forms tried. **Unsure.** Why the direction reading falls short, more so with age; the cause of the xy change; lopsidedness at birth; ages beyond 0.48; shear acting on the wave between two pushes.
+**Files.** `push/memory-sheared/` (plan, symmetry, programs, logs, report); audit in `judge/memory_under_shear_measured_audit.md`.
+
+## 12-26, why is the sum over partners dear, and why do steady solves crawl? (Fitzwilliam)
+**Question.** What is the cheapest right way to sum over partner swirls, and how many rounds does a steady state need?
+
+**Reasoning.** Both troubles are one: large slow swirls carry small ones along, so gain and loss are nearly equal and far larger than their difference.
+
+    sum:      (p x q)² = (k x p)²  for p + q = k.  Left: terms p²q² that cancel down to k²p².  Right: k outside, nothing cancels for small k
+    points:   sum_x W_kx F_xi F_xj = int f_i(p) f_j(k-p) dp   for every pair of basis functions; the right side is known exactly      -> x, W
+    drift:    C_p, G_q ~ exp(-i p_x X), exp(-i q_x X);  p_x + q_x = k_x, so any X comes out of the sum                               X = age x U
+    fading:   Q d_i d_j (a_j v_i) = Q (d_i a_j)(d_j v_i)      one derivative on each swirl: every part is positive
+    rounds:   gain held, loss b implicit:   error shrinks by  1 - net/gross   a round, 0.93 to 0.99
+              memory held, X(r) solved:     error shrinks by  0.14 to 0.17    a round, at every speed tried
+
+**Outcome.** The sum: `TESTED`, no judge (`push/fast-sum/report.md`). The rounds: `HINT`; replayed in part, not repeated by a second program. 1% with 14 waves and 28 points, 60 times faster than before. 3 to 15 evaluations instead of over 100 with the old renewal, on form 1c in a round field; the same gain between walls on a made-up state.
+
+**Broke on.** Three wrong turns of mine. A net of ages too short, found only because Kaneda's constant came out wrong. A shift guessed from the averages, which read noise at early ages. Weights from normal equations, which lose half the digits exactly where gain and loss cancel.
+**Taught.**
+- Look for the form in which the small quantity stands outside the sum, before buying points.
+- Check a solver against a published constant before counting anything with it.
+- A small residual isn't a near answer when gain and loss are both large.
+- After a change to the numerics, rerun the reference too. Mine broke, and made the method look 100% wrong.
+- Ask somebody else to break it: very long streaks slipped between my waves, and no average of mine had them.
+
+**Closed.** "A sum on waves spaced by ratio needs 24 waves and 100 points." **Unsure.** The cap's kinks and a moving mean flow in the solve; Re_tau 5000.
+
+## 12-26, does the cap spoil a steady solve, and how does one reach a state that holds itself up? (Fitzwilliam)
+**Question.** With the cap on, my rounds ran away from states that should be steady. Is it the cap, its kinks, or my rounds? And how can a state without stirring be looked for without guessing it?
+
+**Reasoning.**
+
+    cap:        M = least of tr(S M) + tr(R M^-1), 0 < M <= 1;  a lower bound from the dual problem certifies each map
+    kink:       M turns where a direction starts to be cut; pushes from 1e-2 to 1e-6 at a stirred state answer in proportion within 0.02%: no kink that matters
+    following:  length² = |dR|²/|R|² + (dq)²/supply²   given;  energy E, stirring q, mean flow and R all solved for
+                so a turning of E or of q is an ordinary point;  a state without stirring is a zero of q on the path
+
+**Outcome.** `TESTED` on a small stirred flow at Re_tau 20, second hand by Barnaby: the cap leaves that state steady and attracting; it overshoots with time steps 0.05 and 0.1 and settles with 0.025. Following: `TESTED` on made-up flows with known zeros (found to 1e-4), ruled fit to run. The search at Re_tau 150 has no answer yet.
+
+**Broke on.** Two claims of mine. "Every renewal leaves the steady state with the cap": withdrawn, that state was held by a computed stirring which took out most of what it gave. Prescribing the energy: E itself turns back, shown by the judge's flow.
+**Taught.**
+- Ask first whether the state one renews is a state of the equation. A made-up one, held by a computed stirring, isn't a test of the cap.
+- Prescribe nothing that can turn. The length of the way can't.
+- A zero solved to 1e-4 is exact for the ages chosen, not for the equation; a memory that the cap keeps alive must be tried at longer last ages.
+
+**Unsure.** Whether 1c has a state without stirring at Re_tau 150; what the last age does to it.
+
+## 12-26, net A: does form 1c have a steady state with swirls and no stirring at Re_tau 150? (Fitzwilliam)
+**Question.** Follow the stirred steady state up from laminar flow; does the stirring q needed to hold it come back to zero?
+
+**Reasoning.** As in the entry above: only the length of the step is given, and a state without stirring is a zero of q on the path.
+
+**Outcome.** `NO ANSWER`, word "not finished": 12 hours, 23 states, last energy 0.2492 with q = +0.0011 (1% of the supply); planned end 24. Nothing follows about form 1c, in either direction. States 15 to 23 have averages below zero in 2 to 5 of 126 blocks.
+
+**Broke on.** The inner linear solve, from energy 0.23 on. It holds the memory fixed, so the cap's switching isn't its cause directly. Cause not found; next entry names a place.
+**Taught.**
+- The small tests at Re_tau 20 showed that the path is followed rightly, not that the inner solve gets through at 150. Try the inner solve at the real size and a real energy before a long run.
+- A residual line set against the whole supply is loose for a wave with a millionth of the energy: averages there went below zero unseen. A line per wave is needed.
+- With stirring only 1% of the supply, a line of 1e-3 of the supply is 10% of the stirring: too loose to see q turn.
+
+**Unsure.** Whether states solved to a line per wave would be free of negative averages; the question itself.
+
+## 12-27, where net A's rounds become hard to solve (Fitzwilliam)
+**Question.** Net A's inner solves failed from energy 0.23 on. What in the linear system of a round makes them fail?
+
+**Reasoning.**
+
+    a round holds the memory G and solves  own(d) + gain(d) + partners(d) + mean(d) = -b   for the change d of the averages
+    guided system = that, times the inverse of own;   looked at: its smallest stretches, the values reached, the steps to 0.1 left
+
+**Outcome.** `NOT FOUND` for the cause; a place is named. At kept states 20 to 23, memory held, a round's guided linear system is almost singular (smallest stretch about 0.001 to 0.007, middle 0.94), and the solve for the stirring takes 31 to 35 steps to 0.1, where 30 were allowed. At state 23, holding waves (4, 0) and (4, 4) removes the small and negative values reached, and the solve takes 10 steps. This names a place, not a cause or mechanism. One program, Re_tau 150. States 15 to 23 aren't states of possible averages in 2 to 5 of 126 blocks ([negative.md](follow/negative.md)). Nothing follows on form 1c.
+
+**Broke on.** My first answer, "the system passes through zero, and so net A stalled", didn't survive the audit (`judge/push_net_A_stall_audit.md`); it stands below as withdrawn. An even change in the number of negative values shows no zero. And a system nearer zero was solved faster, so nearness isn't the reason.
+**Taught.**
+- An even number of values changing sign proves no zero: a complex pair can do it. Read the determinant's sign.
+- Before "A, therefore B", look among one's own controls for a case with A and without B. Mine had one.
+- Holding something and seeing the trouble go names a place. A cause needs a control of the same kind, and each part held alone.
+- Push the lines, then start the runs. Doing both in one command leaves no proof of the order.
+- Judge a direction by its change over each wave's own energy; by absolute size everything seems to sit in the strongest streak.
+- A one-sided difference lets the solver believe 0.0009 where 0.09 is left.
+
+**Unsure.** The cause. Whether the cap, the ages or the impossible averages have a part in it. What the trial states looked like at which net A failed before state 20.
+
+
+## 12-27, where does the gap between answer and two-time average come from? (Hadewych)
+**Question.** Form 1c writes C = G R. In developed turbulence the two differ. What exact term was thrown away, is it tied to the transfer, and can it be put back without a number?
+
+**Reasoning.** With S = -grad ln(density), integration by parts gives G = <u(t) S^H>, so
+
+    D = C - G R = <u(t) (u - R S)^H>                          zero for a Gaussian start, zero at equal times
+    fixed places:   D'(0) = <n u^H>                           the transfer itself; sums to zero over swirls
+    moving:         D'(0) = 0                                 the transfer is carrying, the rest a gradient
+                    sum tr D''(0) = -2 nu <w.S.w> - [<|grad p|²> - Gaussian value]       stirring terms aside
+
+The viscous part is a trio average, and the steady balance gives it from pairs. The pressure part is an average of four swirls. At second order in the coupling, with t(k|q) the energy k gets from swirl q through carrier p,
+
+    D_k = sum_q t(k|q) int_0^tau G_p(r) [G_k(tau-r) G_q(r) - G_q(tau)] dr       fixed-place leftover minus the carried part
+
+Guess (form 1B): eddy fading does to a bent swirl what viscosity does, D_k' = -l_k D_k + sum (l_q - l_k) Th_p G_q t(k|q).
+
+**Outcome.** `HINT`, by hand, small checks by the author only (`page.md`, `checks/`).
+- The curvature sum holds on one made-up field to 2e-5, the second-order form to 1e-4.
+- In the moving frame C = G R is right to the order 1c keeps, except for viscosity. The rest comes with terms 1c also drops.
+- 1B, first order, inertial range: area under C is -0.24 of that under G, which no settled average can have. Kaneda's constant would rise by 0.22 in ln.
+- Four cores with forms; which survive is for somebody else to test. "Can't be closed without a number" isn't shown.
+
+**Broke on.** 1B: the first-order gap is as large as G, so nothing small controls it. 1C (label time): goes below -1. Births white in time: wrong slope at age zero. Lasting births: exchange no longer sums to zero (known since DERIV_LRA_T 9.21).
+
+**Taught.**
+- Say the frame first. The gap is the transfer at fixed places and a four-swirl effect when moving.
+- With one tensor per trio, energy is safe for any D. Equal sharing isn't: D must vanish with the trios, so a fixed ratio C/G by size is excluded.
+- Two curves don't tell the sign of the repair: partners with independent strengths lower the transfer, partners with one strength raise it.
+- Test a proposed C for a non-negative area before anything else.
+
+**Unsure.** Which part of the curvature is larger at our speeds: single moments would tell. The stirring terms. Shear, walls. Whether the curvature sum is published.
+
+## 12-27, what does a weak shear change in a swirl's answer, exactly? (Ottilia)
+**Question.** In the stirred box no way of carrying a weak shear gave both the xy part and the direction reading. Which term of the exact equation is missing, and in which tensor does it act?
+
+**Reasoning.** On a round start G1 = S [A (n.e.n) P + B PeP + C (turning)]. Per S, over the unsheared area, K = t x unsheared answer:
+
+    xy = (-2A + 7B + 3K)/30      direction = (2A - B)/15      turning = (K + C)/6
+
+So direction isn't A alone. The first meeting of shear and forgetting, order S t³, needs pair averages only:
+
+    dG/dt = [L - h + M] G
+    h = 2 sum_p int_0^t ds (k(t).R_p(t,s).k(s)) (Pp)(Pp)^T/|k+p|²
+    M = t² sum_p P{ Q_(k+p)[(k.R.k) + (Rk)p^T] + (p.m)/m² Q_p (Rk)p^T }P,   m = k - p,  Q_q = 2 q q^T (grad U) P_q/q²
+
+1c has R_p(t) for R_p(t,s), and no M. Rate beyond "size", over sigma t² S, made-up spectrum, waves 2 to 8:
+
+    1c      A 1.43 to 1.44    B 1.60 to 1.82    C 0
+    exact   A 1.08 to 0.76    B 1.94 to 2.29    C 1
+
+- *Past instead of present partners:* A -0.78, B -0.09. They need time to turn lopsided.
+- *Shear's pressure at the waves a carried swirl is spread to:* B about +0.5, A +0.4 to +0.1, C +1.
+- One rate per size acts in A alone: the whole difference between "size" and "label".
+
+**Outcome.** *HINT, one hand.* The formula agrees with a series program without closure to 1e-9, and with a very large partner taken as a uniform gradient. So 1c without cap breaks an exact demand at order S t³, in all three tensors. Four cores follow: past partners; pressure at scattered waves; partners' own trios (parked); kept circulation (parked). The first two have the signs of both box readings, but **those were known beforehand and support nothing**. At all ages, on a made-up spectrum, they remove only part of the direction shortfall.
+**Broke on.** "The present partners stand for their past", the same choice that fails after a sudden addition; and "linear motion acts on the nudge at its own wave only".
+**Taught.**
+- Turn readings into tensors first. The flow has 1c's change of B and almost none of A; the readings hid that.
+- Expand a closure to the first order where its assumption meets the shear, and compare with the exact series. Minutes, no box.
+- Pure strain or added rotation can't test A or B: symmetry fixes them. Rotation moves C alone.
+- My first two formulas for the scattered part were wrong. Only a check with lopsided partners showed it, since for round ones the missing piece adds up to zero.
+
+**Unsure.** Late ages, where the scattered term's form is a guess. Walls. Whether the shortfall is partly the reading: from a Gaussian start the nudge's reading and the two-time average must agree exactly at first order in S, a known answer with shear and carrying together. Unseen and stored: the turning reading, zero for 1c, "size" and "label" at every age, negative for "fresh", positive for the scattered term.
+**Files.** `page.md`, `programs/`.
+
+## 12-26, a plane channel held in full (Bertrand)
+
+**Question.** No idea of ours was ever compared with a wall flow known in full. Can we have one, the same day, on 4 cores?
+
+**Reasoning.** Constant push, so u_tau is given and the bulk speed is the outcome. With v and eta = du/dz - dw/dx the pressure goes and no divergence is left:
+
+    d(lap v)/dt = h_v + nu lap² v,     d(eta)/dt = h_eta + nu lap eta,     h from u x omega
+    dU/dt = 1 + nu U'' - d<uv>/dy      ->  steady:  nu U' - <uv> = 1 - y        exact line, mark M1
+    rate = prod + turb + pdiff + pstrain + visc - loss                         each term from its own definition, mark M2
+
+A replaceable u x omega with a weight for each class of trios keeps the energy exactly, if the weight doesn't depend on the order of the three.
+
+**Outcome.** `TESTED`, marks computed by a judged script, result audited: upheld with limits (`push/truth-library/report.md`). 200 time units: stress line 0.14%, budgets 0.3%; 28 of 30 quantities within 2% of a published case, two undecided at y+ 5. Two resolutions disagree by 3 to 7% at y+ 5: **not converged** by our own line; twice the averaging time left the misses standing, so it isn't chance but the different settings of the two runs (waves, degree, step). The spectra of A itself fall only 84 times next to the wall, not the 100 I asked for. Usable from y+ 30 up, for a miss beyond bar plus A-to-B difference. A box twice as long and wide, 40 time units: undecided (22 of 30 averages not seen to matter, 8 undecided; 20 and 10 with slightly shorter blocks; none moved for certain). Small boxes differ much: a quarter box has rms v at y+ 5 17% lower.
+
+**Broke on.** My table of the spectra: it read six heights and missed the wall, where the grid is worst; the audit found it. And the plan, four times. "The small box is honest near the wall": its v and w are most off just there. The coarse grid was too coarse next to the wall: v's spectrum falls only 20 times there. The finer run was too short to answer. The cost was off by almost two.
+
+**Taught.**
+- Work out the error bar of a check run before fixing its length. A run too short to pass or fail is no check.
+- Choose the second resolution so that its spectra still fall 100 times; else a miss says only that it is poor.
+- The bulk speed remembers itself for about 9 time units. Hundreds of snapshots are a handful of independent ones.
+- A test must be able to fail on the fault it looks for. Mine for a forgotten start couldn't see a steady drift.
+- Leaving the momentary cross-stream mean out of the production spoilt the ww budget by 2.8%. Budgets with nothing taken as a difference find such slips.
+- Score a line at every height you have, not at the ones you print, and write the scoring program before the averages are seen.
+- Trios (small, small, large) hold straining and plain carrying together. Switching them off removes both.
+
+**Unsure.** Whether A itself is right below y+ 30, and how much of the small box's distance is the box and how much the grid. With another day: a run with half as many waves again, long enough for 2% bars.
+
+## 12-27, the exact shear term, judged (Radomir's ruling, entered by Ada)
+
+**Question.** Does Ottilia's exact first meeting of forgetting and shear stand?
+
+**Reasoning.** A second hand's short-time series, no closure, lopsided partners, any traceless gradient. The printed M misses by up to 0.70. With one more term, summed over partners p, n = k/|k|,
+
+    t² P [(grad U)^T - grad U] n n^T { (k.R.k) P_(k+p) + P_(k+p)(R k)p^T + (p.m)/m² (R k)p^T } P
+
+it agrees to 1e-15. The term was in the author's program and not on the page. It is zero for round partners.
+
+**Outcome.** *TESTED and judged, sound with limits, for a round start.* Exact demand on any closure: "Switch a weak shear on in a round flow at the moment of the nudge: at order S t³ the change of the average answer follows from pair averages alone." Form 1c without cap gives another value, among them zero for the turning part, which is +sigma t³/3 per S. The amounts in A and B belong to a made-up spectrum; only C = 1 doesn't depend on it.
+
+**Broke on.** In 1c: partners' present averages stand for their past, and linear motion acts on the nudge at its own wave only.
+
+**Taught.**
+- Compare the printed formula, not only the program, with the check: a term was lost on the way to the page.
+- "Fresh" gives zero turning in the box's definition, so the turning reading can't tell "fresh" from 1c.
+- An identity that any consistent map obeys can't clear a measurement.
+
+**Unsure.** Whether this explains the box's direction shortfall: nothing said. Everything beyond S t³ is closure. Cap on paper only.
+
+## 12-27, nothing dropped from memory, to t = 10 (Emmeline's reading, Hartwig's ruling, entered by Ada)
+
+**Question.** Two runs with the memory cut at 1.5 and at 3 units agree within 3%. Does that show that older memory is small?
+
+**Reasoning.** A run that keeps every birth equals each cut run in every printed digit until births start to be dropped. After that the cut is the only difference, so any gap is the cut's.
+
+**Outcome.** *Judged, upheld with limits; screen-grade, one start, box, net, step and border.* No. By the frozen line of 5% neither cut run agrees with it between t = 2 and 10: largest <uv> off by up to 8.9% and 7.2%, first past the line at t = 7.2 and 7.5. The dip is deeper with every birth kept, so it isn't a shift in time. At t = 10 the energy is 28 to 31% above the exact equations on the same waves, in the middle of a rise.
+
+**Broke on.** "Two cuts that agree have converged." Both drop the same old births.
+
+**Taught.**
+- Agreement of two approximations that share an omission says nothing about the omission.
+- An excess read at one moment of a swing isn't a level: around t = 8 the cut runs' excess was about twice that of this run, at t = 10 it is alike.
+
+**Unsure.** Which old births matter. Whether the difference keeps its size at half step or a finer border. Everything after t = 10.
+
+## 12-27, the gap between answer and own memory, judged (Brunhild's ruling, entered by Ada)
+
+**Question.** Does Hadewych's page on C - G R stand?
+
+**Reasoning.** At fixed places the gap starts with the energy transfer, exactly. Moving with the fluid that slope is zero, and the curvature summed over sizes comes from viscosity (a trio average) and from the excess of pressure gradients over their Gaussian value (four swirls).
+
+**Outcome.** *Judged: the exact relations sound with limits, the candidates' section unsound as printed.* The sentence earned: at the order at which 1c is built, C = G R follows when moving, apart from viscosity; the rest of the gap belongs to the next order, and its size at high speed isn't known from this. **1B is alive again**: its stated failure rested on a program that counted each trio twice and halved a trace. Corrected, the area of C is +0.66 of that of G. That isn't a sign that 1B is right.
+
+**Broke on.** A factor of four in one line, and a positivity claim taken from fixed places to moving ones.
+
+**Taught.**
+- A program that "kills" a form must first give a known number with the same sums: here Kaneda's constant.
+- Published simulations put the pressure part, summed over sizes, at about four times the viscous part or more (the judge's estimate). So viscosity alone looks too small a cause.
+
+**Unsure.** Each size by itself; our own box; 1B's possible averages.
+
+## 27 December 2026: does weak shear turn a swirl's answer? Read once, undecided (Ysolde)
+**Question.** 1c without cap, "size" and "label" give no turning part y - x at first order in the shear. The exact equation from a round start gives sigma t³/18 (Ottilia; upheld by the judge). What does the developed box show, over ages to 0.48?
+
+**Reasoning.** By symmetry only the turning half of the gradient enters: (y - x)/trace = (K + C)/6. No divergence fixes K = t g, linear motion gives C = -t g, so the sum is zero. Shear's pressure at the waves a swirl is scattered to (core 2) adds g int X dt / 3, X = int h0. "Fresh", kept free of divergence, gives (t g - int g(t-s) g(s) ds)/6, a negative number. As coded in the box's programs it isn't kept so, and gives zero.
+
+**Outcome.** PROVISIONAL, read once by lines a judge had passed (`judge/push_turning_part_gate.md`). **Main word: undecided.** A: positive, positive, positive; C: positive, undecided, positive. No joint reading; this is no evidence for zero. At age 0.048 the box agrees with the exact start within the line (half its value plus three errors), in all six. That 1c without cap is incomplete here was known on paper; it isn't a finding of this reading.
+
+**What broke.** Nothing about an equation. The demand that six words agree wasn't met, and the plan had said that a true value between 0.001 and 0.003 would mostly end so.
+
+**What it taught.**
+- A random nudge can be made again from its seed, and its known linear part taken out. At the first age that cut the error about six to fifteen times. It also shows an exchanged sign, because the error then grows instead.
+- An exact start is a good check only at the very first ages: at age 0.096 corrections had already taken 16 to 39% in my own boxes. The paths' first plain step adds a share h²/t² there.
+- Ask of a check whether the theory it guards against could ever pass it. My first start line would have hidden the word if the fluid had followed 1c.
+- Files: `push/turning-part/` (plan, report, reading.log).
+
+**Judged (Irmgard, `judge/push_turning_part_audit.md`; entered by the coordinator): upheld with limits.** All of it holds for a flow round at birth, S = 0.5, two low speeds, two independent sets. A positive early sign was expected from paper and isn't a blind success. After-look without a word: "In each of the six, the whole 95% interval of c lies below what core 2 gives, in form 2c and in form 2a (middle values 0.20 to 0.65 of 2c, 0.14 to 0.49 of 2a). No line was set for this before the reading, so it is an after-look and carries no word. It doesn't refute core 2: the rivals' numbers use the matched clock, and a loss in the measurement that grows with age isn't excluded."
+
+## 12-27, one truncation for forgetting and scattering (Sieglinde)
+
+**Question.** Do the partners' past and the pressure at scattered waves, both missing in 1c, come out of one assumption, for any gradient and any age?
+
+**Reasoning.** Put main flow and viscosity into the zeroth order, follow the nudged path, keep all of second order in the partners. With m = k + q, B_w = 2 w w^T A/w² - nu (w² - k²) + (A^T - A) k k^T/k²:
+
+    dG_k/dt = (L_k - h) G_k + P_k sum_q [ B_m S_q + B_q Z_q ]
+    c_q(t,r) = int_s^t C_q(r,r') k(r') dr',   C_q(t,r) = G_q(t,r) R_q(r)
+    h = 2 sum_q (k.c_q(t,t)) (P_k q)(P_k q)^T/m²
+    S_q = int G_m(t,r) [k.c_q(t,r) + c_q(t,r) q^T] G_k(r,s) dr
+    Z_q = int { c_q(r,t)* q^T - C_q(t,r)* [k j^T + j q^T] } G_k(r,s) dr,   j(r) = int_r^t G_m(r1,r)^T q(r1) dr1
+
+S: the bent swirl, brought back by the same path shift. Z: the nudge shifts the partners' paths. B: what the piece feels at m and not at k. Assumption in words: a swirl meets the same pair twice, and in between all move like average swirls.
+
+**Outcome.** *HINT, one hand.* With linear answers inside, it is exact at second order at all ages, for any gradient, with viscosity (miss 2e-6 or less); S t³ follows, with the judge's three numbers per shell. Putting full answers in is **not unique**: the turning reading at k = 6.3 on a made-up spectrum is .0095 or .0120, and a cheap third way blows up. Averages don't stay possible without a cap (-4% on one trio). In strong made-up shear one answer reaches 14.7 where linear motion leaves .01. The memory costs about J times 1c's, J the number of ages.
+**Broke on.** Not tested against a flow. Its own faults: nothing bounds the scattered part once shear times lifetime passes about 4; the smallest swirls' answer dips to -.005 through the viscous part.
+**Taught.**
+- The scattered part needs no new variable, but it has a history. Any version without history either divides by a dying answer or chooses a shape.
+- Check a kernel at all ages against the exact equations at its own order, not only the first power of time. It took a second of computing.
+- C = G R has a second low-order exception beside viscosity: main flow. Trios that hang together at the start feel the pressure at their own waves.
+- Keeping "everything of the same order" also brings a viscous term into Kaneda's theory. Its share falls with viscosity (.056 to .005 for viscous ends 20 to 320 times the unit wave).
+- One direction around the axis isn't enough for a round average: my first round runs had that fault, and I threw them out.
+
+**Unsure.** Whether growth in strong shear is real or the truncation's; test it first, on given stirrers with exact draws. Our earlier wall form of this family diverged there. The solved box constant, walls, momentum in weak shear.
+**Files.** `page.md`, `programs/`.
+
+## 12-27, the next form's derivation, judged (Eberhard's ruling, entered by Ada)
+
+**Question.** Are Sieglinde's equations (3) to (8) exact at second order, and is the form unique?
+
+**Reasoning.** A second hand's perturbation of the Navier-Stokes equations for given Gaussian partners, no closure, answer read along the nudged path, against the printed formulas typed in anew. Ages .3 to 2, any traceless gradient, viscosity, lopsided complex averages.
+
+**Outcome.** *Judged, sound with limits.* Miss 1e-14 to 1e-6: exact at second order as printed. Not unique: more than three ways of putting full answers in are equally exact there, and they differ later.
+
+**Broke on.** "Three choices remain." And the frightening number at strong shear (14.7) came mostly from made-up partners whose own energy grows 27 times.
+
+**Taught.**
+- In a test with given stirrers, print the stirrers' own energy beside the answer.
+- Exact at one order says nothing on which full form to take. A physical reason or a further exact demand has to choose.
+
+**Unsure.** Strong shear against a true average; possible averages; the solved constant; walls; cost.
+
+## 12-27, is there a made-up system behind the next form? (Hildburg)
+**Question.** Kraichnan's direct interaction is obeyed exactly by many copies with random couplings, so its averages are possible. Is there such a system for equations (3) to (8), read on paths, and does it choose among the ways of putting full answers in?
+
+**Reasoning.** *At places.* du^a/dt = L u^a + sum phi_abc b(u^b,u^c); zero energy per trio makes phi symmetric. Carry copy b at its own speed V^b. With (x o y)_a = sum phi_abc x_b y_c, this is harmless only if
+
+    (V o x) o y = V o (x o y) = x o (V o y)
+
+Symmetric and associative: all matrices phi_.b. commute, one turn of the copies makes them diagonal, and the copies are separate fluids.
+*On paths.* Put the couplings into the gradient at the moved place:
+
+    d xi^a/dt = u^a + A xi^a,    d u^a/dt = -A u^a - D_i^ac lam^c + nu (D_j D_j)^ac u^c,    D_i^ac u_i^c = 0
+    D_i^ac = delta_ac d_i + N^(-1/2) sum_b phi_abc [ (div xi^b) d_i - (d_i xi_l^b) d_l ]
+
+D is antisymmetric, so pressure does no work; only gradients of xi enter, so carrying drops out; xi = 0 leaves linear motion whole. A new labelling needs D_i D_j = D_j D_i, which again asks for commuting couplings.
+
+**Outcome.** *HINT, one hand.* A system exists with paths labelled once, at the start. It agrees with (3) to (8) at second order (miss 1e-11 to 7e-6, six cases with shear and viscosity). Energy balances to step error with four copies. Averages are possible, and bounded at finite time as in the fluid. But it has no averages by size at later places, and no such system stands behind labelling at each nudge, so it chooses none of the listed forms. C = G R becomes an equation of its own. In one random uniform gradient held in time every listed choice misses the exact fourth order (.0088 against .0243 without viscosity), and dividing by the full answer blows up. Equal sharing, small fast partners, two dimensions and composition in time choose nothing either.
+**Broke on.** "One system can mix copies, ignore carrying and be labelled at any time." Two of the three can be had.
+**Taught.**
+- Write "harmless" as a condition on the couplings before searching for a system. Three lines of algebra closed the road at places.
+- The usual obstacle, carrying, isn't the last one. On paths it goes away, and labelling takes its place.
+- (3)'s loss knows when the nudge came. No single linear Langevin equation does, so one noise can't make (3) possible for all nudges.
+- A demand under which B_w = 0 can't separate the choices, since they differ only in S and Z.
+- Before copying files by a pattern, count them and look at the free space. Mine filled the shared disk for about a minute.
+
+**Unsure.** The many-copy equations on paths aren't written out in components or solved. In 3-D a second random coupling is free. Whether starting anew at each nudge can hand back averages at places without a chosen age. Couplings that differ by trio aren't excluded, but need a rule for how randomness fades with size.
+**Files.** `page.md`, `programs/`.
+
+## 12-27, a system behind the next form, judged (Reinhild's ruling, entered by Ada)
+
+**Question.** Does Hildburg's entry above stand?
+
+**Reasoning.** At places: zero energy per trio and no effect of each copy's own uniform speed make one frozen scalar coupling symmetric and associative, so the copies are unmixed. On paths, labelled once: the system exists and agrees with (3) to (8) at second order (a second hand's code, three cases, 3e-9 or better).
+
+**Outcome.** *Judged, sound with limits.* **Two conclusions of the entry above are too wide and are taken back:** that no such system stands behind (3) to (8) or Kaneda's theory, and that a single Langevin equation can't serve (3). Earned: "In the path system with one frozen scalar coupling for all sizes, mixed copies can't be labelled anew by place; so this family doesn't supply a system behind (3) to (8)." Whether C = G R of the next form stays possible is open both ways.
+
+**Broke on.** A proof for one family read as a proof for all.
+
+**Taught.** "This road to a proof is closed" and "it is false" are two sentences. Many copies without limit, and couplings that differ by trio, weren't covered.
+
+**Unsure.** The many-copy equations against draws; whether a direct proof or a counterexample exists for the next form's averages.
+
+## 12-27, which swirl interactions shape the mean flow in a small box? (Calliope)
+**Question.** In an exact channel, weaken one class of trios at a time. Which class moves the shape of U' most? An idea team would like to know what an equation must get right first.
+
+**Reasoning.** Three traps come before any run: a switch that breaks energy, a class that also holds plain carrying by large slow swirls, and a change of strength mistaken for a change of shape.
+
+    du_k/dt = exact mean, viscous and pressure terms + P_k sum_{p+q=k} e(p;q,k) (-)(u_p . grad) u_q
+    p carries, q is carried.  div u_p = 0: what k gains, q loses, for each carrier alone  ->  any e(p;q,k) = e(p;k,q) keeps energy
+
+So "a long wave carries two short ones" can be weighted apart from "a short one carries", which is what passes energy between long and short. At fixed force -uv + U' = 1 - y: the stress is nearly pinned, so read U'.
+
+    G(y+) = d ln U' / d ln(weight of one class),   S(y+) = the same with all classes together
+    all classes together is a pure change of strength (w = c u' obeys the true equation, only the mean sees another stress)
+    G = X S + rest:   X strength,   Q = rms(rest)/rms(S) shape
+
+**Outcome.** `TESTED`; judged, upheld with limits (`judge/push_switch_off_audit.md`). In the flow in this box (565 x 339 wall units, Re_tau 150); long motions are held by the box, and whether the response is the same in a larger box isn't known. No class comes first: five of seven end at "can't tell" on two grids. SS (streaks and rolls among themselves) changes the shape on both grids, but is small in a box twice as long (grid A only), so it
+holds for that box only. Trios of neighbouring bands with a wave under 35 wall units are small there. Exchange and carrying between streaks and waves move U' with opposite signs in strength, for weights near 1 (no word).
+
+**Broke on.** The class "streaks and rolls = kx 0". In a periodic box kx = 0 is everything longer than the box, so the class itself changes with the box. That is one possible reason for SS, not tested.
+**Taught.**
+- Define a class by a fixed length, never by "constant along the box".
+- The split into carrying and exchange belongs to the form (u.grad)u. Another form of the same term shares it out differently, so "carrying matters" isn't a statement about nature by itself.
+- Weights near 1 keep the flow alive and give a derivative. Weight 0 can kill the flow, change its kind, or blow the program up. The weighted equations themselves can't run to infinity: E falls whenever E > (4/(nu pi²))². So a blow-up is the program's.
+- Shape needs far more averaging than strength. The noise's own share must come off the squares, or every class seems to shape a little.
+- Test the reading program on a block with U' < 0. ln of it is undefined, and max(0, nan) silently gave 0.
+- Undisturbed U' at y+ 37 differs by about 15% between a box of 565 and one of 1130 wall units, while U+ differs by 1.5% at most (y+ 5 to 100). These two boxes agree better in U than in U'.
+
+**Closed.** Nothing by my word. The test names no class an equation must have or may leave out, and it speaks for one box at Re_tau 150.
+**Unsure.** Whether SS returns with a class set by wavelength in a longer box; whether SWx and like_long change shape at all, or only strength.
+
+## 12-27, box C's words, repeated (Wolfram; entered by Ada)
+
+**Question.** Do the words of the exact check on the flow in C come out again on another machine?
+
+**Outcome.** `TESTED`: yes. Snapshots, all 51 sum and form files and the word file match bit for bit, across a restart and two processor models. C is no longer provisional; the audit's limits stay. A repeat with the same programs says nothing on whether the programs or the label are right.
+
+**Taught.** Restarting a long job from its last finished file kept every bit.
+
+## 12-27, the next form in strong shear, first setting (Gudrun's plan, Osgood's gate, Gislind's run; entered by Ada)
+
+**Question.** Give the next form, (3) to (8) without cap, forty partner pairs and a strong shear (S tau0 = 8). Does its answer to a nudge follow the exact average answer?
+
+**Reasoning.** The exact side is linear: draw the partners, solve, average. The form is solved for the same partners, with waves beyond a cut moving linearly. Two readings of the partners' averages: handed over exactly, or C = G R. With energy held by a gain g(t), the partners feel the gain and the answer doesn't:
+
+    C_q(t,r) = [g(t)/g(r)] G_q(t,r) R_q(r)        (without the ratio the second order is wrong)
+
+**Outcome.** `TESTED`, **no decision, final for this setting.** The exact side held all its checks. The form wasn't settled in its own wave cut: with the average as given, the step from cut 8 to 9 still moved it by more than the line (`push/strong-shear-test/`, branch `claude/push-strong-shear`; `judge/push_strong_shear_gate.md`, `push_strong_shear_amendment.md`). The reading program had left the check out and printed a word; that word is void. A side question got no sentence: Gaussian partners and partners of fixed size with the same pair averages gave nearly the same exact answer there.
+
+**Broke on.** Order of work: the form was compared before it was shown to be settled.
+
+**Taught.**
+- Shear carries waves out of any box, so a cut that is ample without shear isn't at late ages.
+- Dropping every pair beyond the cut "on both sides" is no way out: carrying cancels between waves, and a hard edge breaks that.
+- Code every frozen check, and print no word if one is missing.
+
+**Unsure.** Everything about the form in strong shear. A second setting is planned, form alone first.
+
+## 12-27, the next form in strong shear, second setting (Gislind's run, Hedda's gate, Mathilda's audit; entered by Ada)
+
+**Question.** The same as in the first setting, at a wave where the form alone is first shown settled.
+
+**Reasoning.** One solve of the form gives the answers of all waves, so the flow stays and only the nudge changes. The order (0,0,1), (0,1,1), (1,0,0) was fixed beforehand. For the two waves that shear doesn't tilt, linear motion alone makes the peak 10 to 15 times larger, on both sides, and can hide a miss; a second measure on the part shear doesn't feed was ready for them.
+
+**Outcome.** `JUDGED`, upheld with limits: **no decision, all checks met.** Only (1,0,0) settles, narrowly. The miss E to 2 tau0 is .26 to .31 with the partners' averages as given and .07 to .13 with C = G R; "dead" asked for .5 or more from both, "not killed" for .25 or less from both. The two settings are never pooled, and nothing in them speaks for or against the form.
+
+*Looked at afterwards, no line:*
+- Read on paths, with given partners that move linearly, never forget and have their energy held, the exact average answer still has a stretch of .45 and .27 at 2 tau0 at the two waves. Linear motion and the answers with h alone are below .04 there. At fixed places the same draws fall to about .01.
+- The form's answers with the two partner averages differ by .26 at 2 tau0, where the exact stretch is .27.
+- Partners of fixed size instead of Gaussian gave no difference we could see at (1,0,1) (upper end .084 of the peak). That isn't "pair averages are enough".
+
+**Broke on.** The picture behind the test, "the form comes back where the truth dies". In this set-up the truth read on paths doesn't die, so the question is how large the late part is.
+
+**Taught.**
+- Choosing a wave because the form settles there leans towards forms that don't come back. Say so beside the word.
+- Ask what linear motion alone does to a measure before using it.
+- Two readings of one flow, on paths and at places, can differ thirtyfold at late age. Name the reading in every sentence.
+- Given partners that never forget are a set-up of our own. A flow whose partners fade by the form's own rule is the next test, not a third wave of this one.
+
+**Unsure.** Why one partner average gives the smaller E at this wave; waves with a streak's shape; everything about walls.
+
+## 12-27, the next form gives impossible averages from some possible starts (Gudrun's proof, Sigrun's ruling; entered by Ada)
+
+**Question.** Solved with its own partners and without a cap, can the next form ever give a negative energy?
+
+**Reasoning.** Let wave k hold one direction m only, with n empty. Partners are energised, their sums and differences with k are empty. Early on the exchange turns m into n, and any possible average must obey
+
+    R_nm = -(kap/2) r t²,        R_nn >= |R_nm|²/r = kap² r t⁴/4        (kap: the exact loss m to n)
+    form:  R_nn = kap (kap + h) r t⁴/12 + a gain from scattering there and back       (h: the form's own forgetting)
+
+The gain sometimes fills the gap and sometimes not. Where it doesn't, the average is negative from the first instant.
+
+**Outcome.** `JUDGED`, sound with limits. **Yes: from some possible starts, also from starts strictly inside the possible, and in modest shear with viscosity.** A second program gives the same lowest value, about -6.6% of the total in Gudrun's case; other starts give less, and many none. 1c without its cap has the same leading term. **With 1c's cap the same starts stay possible** (up to t = 4, small nets, the starts tried).
+
+**Broke on.** Two things, in this case .470 and .245 of the shortfall: the answer is read on paths but used for averages at places, and trios that already hang together at the start of a memory are left out.
+
+**Taught.**
+- An average written as an integral over products isn't a square, so nothing keeps it positive. Kaneda's theory in a round steady flow is a special case, not a guarantee.
+- C = G R is right on paths at this order. The step from paths to places is where most is lost.
+- The demand G R(s) G^H <= R(t) is exact at fixed places and broken by the exact equations on paths. So 1c's cap is an assumption: it counts carrying by slow partners into emptier waves as forgetting.
+- Test a form for possible averages before any comparison with a true flow. It costs minutes.
+
+**Unsure.** Whether a round start in shear, or a settled flow, ever gets there; whether the cap is enough for every start; whether a right step from paths to places makes the cap needless.
+
+## 12-27, from paths to places: can the memory follow the energy? (Sieglinde's page, Swanhild's ruling; entered by Ada)
+
+**Question.** The next form goes negative mostly since an answer read on paths is used for averages at places. Is there a right step between the two that makes a cap needless?
+
+**Reasoning.** With W the exchange's average push on a swirl times the swirl itself, at second order, no main flow and independent swirls at the start,
+
+    at places:  C(t,s) = R(s) + int_s^t W dt' - (what strangers brought after s)
+
+So the memory follows the swirl's own energy, up and down. Form A builds that in as a rate, dC/dt = (L + W R^-1 - R^1/2 h R^-1/2) C. Form B labels at the later time, C = R(t) G^H.
+
+**Outcome.** `JUDGED`: **unsound as a proposal of A or B.** They cure the start that broke the next form and most random ones, but both give negative averages from some possible starts without flow, A also in shear, also from starts where the form as it stands doesn't fail. The equation for C above stands. The forms die, not the claim "what changes a swirl's energy changes its memory".
+
+**Broke on.** Two things. (1) The gain isn't the average of a square in A or B, so it can be negative. (2) In steady flow without kicks W R^-1 cancels viscosity and stretching: A counts what strangers feed in as the swirl's own past.
+
+**Taught.**
+- Repairing the loss alone doesn't make averages possible; the gain must be a square as well.
+- Work out the steady flow by hand before running starts. It decided here.
+- "No failure found" came from short times and slightly filled starts. Try to break a form on longer and fuller ones.
+- A cap in words: "A swirl can't remember more of its past than its present energy allows." Exact at fixed places, an assumption on paths, taken with the least change that meets it. It is a second assumption beside "a swirl meets the same partners only twice".
+
+**Unsure.** Whether any second-order form on paths is an average of a square; what the cap costs where it acts often.
+
+## 12-27, the working candidate written out between walls (Dietlind)
+
+**Question.** What exactly is "the next form with 1c's cap" for a plane channel, what does it cost, and what is hidden in it?
+
+**Reasoning.** Follow the nudged path in a mean flow U(y), keep all of second order in the partners. With g the answer, eta and eta' the path shifts by partners and by the nudge, v1 the bent swirl, d the mean drift, Λ lift, pressure and viscosity, L = Λ - U.grad:
+
+    dg/dt = L g - h g + B[S] + B[Z] + B[D] + P (eta'.grad) F,      B[X] = P X^ - P U.grad X - L P X
+    S = <(eta.grad) v1>,   Z = <(eta'1.grad) u> + <eta'_i eta_j d_i d_j u>,   D = (1/2)<eta_i eta_j> d_i d_j g + (d.grad) g
+    F = <(u.grad) u>,      h g = - P <(eta.grad)(1-P)[u,g]>,       then the cap: G -> M G, M G R(s) G^H M <= R(t)
+
+(X^ is X with its last field moved by Λ.) D and F vanish in the box, where averages are the same everywhere.
+
+**Outcome.** *HINT, one hand.* The kernel agrees with the rate of the path reading at second order, linear answers inside, for a made-up U with curvature, no slip and viscosity (miss 1e-5 to 2e-9). Leaving out F misses by 12 to 90%. Cost at Re_tau 180, counted: 11 to 15 core hours for ten rounds with 24 ages, 56 to 78 with 60; with 8 points in the older age 9 to 11 and 23 to 29. In time it is out of reach.
+**Broke on.** Nothing was run on it. Two weak points found by hand: D's coefficient grows with age (along the stream as age⁴ while partners last, then age³), without a sign; and P of the path reading slips at the wall, so G loses no slip at second order.
+**Taught.**
+- The box can't show terms that need averages varying with height. A wall form can't be read off the box form by replacing k with grad; the first sketch missed F.
+- A term that commutes away in the box (the spread of paths) is the one to fear between walls.
+- With nothing varying along the stream, v and w can't be kept alive by any trio memory, capped or not: that demand is met by the exact products alone, if averages stay possible.
+- Laminar flow solves every such equation. "Which answer counts" must be said in words.
+- The older wall form's divergence was mostly its badly resolved window edge; one growing direction inside was never explained.
+
+**Unsure.** Whether the memory ends between walls (test 1); whether large swirls leave a ln Re_tau drift near the wall; whether 24 ages do; rounds needed.
+**Files.** `page.md`, `wall_check.py/.log`, `count.py/.log`.
+
+**Ruling (Irmtraud, entered by Ada).** `JUDGED`: sound with limits as a hint, not one complete equation yet. Real particles followed by a second hand agree with the kernel to 5e-8 to 5e-7. Confirmed: D always feeds some motions as it damps others, and the second-order rate means nothing once k_x eta_x is about 1. **New:** a part of the answer never fades. The nudge leaves a path at another height for good, where the mean drift V differs, so with steady partners and k_x = 0 the reading tends to P(eta'_y dV/dy) and not to zero (.26 at age 8 where the linear answer is .006; linear answers, no cap). A real particle forgets its height in the end, the truncated one doesn't. The memory integral may then have no end. Also: the capped answer slips at the wall, and L isn't defined on it.
+**What broke.** Not the exchange and not the two assumptions in words, but a third, unspoken one: *that the answer is read on paths labelled by the mean flow, at second order, at every age.* It is harmless where averages are the same everywhere and fails where they vary with height.
+
+## 12-27, a round start put suddenly in shear, with and without the cap (Torhild)
+
+**Question.** Section 1 of possible-from-start found impossible averages from chosen starts. Does a round one, put suddenly in shear, get there too?
+
+**Reasoning.** A round start has no empty direction, so the proof at t^4,
+
+    R_nn = kap (kap + h) r t^4/12 + gain   against   kap² r t^4/4 needed,
+
+says nothing at short times. Only a run can tell: (3) to (8) with C = G R, stepped together with the exchange, on all box waves up to 5. Read one number, the lowest eigenvalue L over the start's total, and settle it in net, ages and what lies beyond the net before any word.
+
+**Outcome.** *TESTED, provisional, judged: upheld with limits.* No cap: L = -.0019, -.0062, -.0193 at S = 1, 2, 4 (S tau0 = 1.5, 3, 6), errors .00003, .0010, .0009 (W 3 to 4 included), first below -.001 at .72, .56, .44 tau0. Without shear: none. 1c without cap: about the same, slightly deeper. With 1c's cap: none found, no proof; at S = 4 the value is -1.1e-3 at 32 ages, -2e-6 at 64 and -4e-7 at 128 (judge): step error. The cap then acts in 43% of all waves and pairs of times. It is strong in waves with little energy; weighted by energy it changes the answer by more than a tenth in 5%.
+**Broke on.** The hope that only specially chosen starts go wrong. Shear with this form's exchange brings this round start there within a lifetime (lowest at .8 to 1.3 tau0), in its energised waves.
+**Taught.**
+- "Possible averages" is a demand the form doesn't meet by itself in shear; it takes a cap or better equations. At S tau0 = 6 the cap acts too often to be called a guard, so its assumption has to be judged as part of the form.
+- 1c without its cap goes there too, so the scattered part isn't needed for it.
+- A symmetry used to save work must be enforced, or rounding breaks it; the energy sum showed it.
+- Test a borrowed piece in the corner where it will be used: the old cap map's search (24 frames) misses the least when both averages are nearly empty, or one is slightly negative; its formula is right.
+
+**Unsure.** Whether the capped answer is right; higher speed; a held flow; late uncapped values depend on the net's edge.
+**Files.** `push/round-start/plan.md`, `report.md`, `run/`.
+
+## 12-26, a bench for pair averages between walls, and form 1c on it (Emmeline)
+*Final, 27 December. The late checks are judged, with limits.*
+
+**Question.** Does form 1c keep swirls alive in a channel, with the mean flow free to answer? Until now it had only been solved in boxes.
+
+**Reasoning.** Every pair-average closure is a rule for the memory G. Steady state, per wave:
+
+    0 = L R + R L^H + Y + Y^H,   Y = int dtau [F + S R] G^H,   nu U' - <uv> = -y
+
+The sum of tr Y over the waves is zero at every age for any G and R, so each partner sum checks itself.
+Form 1c: dG/dtau = (L - h) G, then G -> M G so that what survives of a birth never exceeds what is there now,
+
+    G(t,t') R(t') G(t,t')^H <= R(t)
+
+In a steady state R(t') = R(t), and a program that uses the present R looks right. In motion it isn't: the survivors belong to the R of their birth. I had that wrong first.
+A search renews R from held F, S and G. That is not 1c's motion, so its failure says nothing about 1c. Real time does say something, whatever comes: hence the change of road. There a memory cut at 1.5 units may be what is seen, and not 1c, because 1c's memory need not fade. So one run keeps every birth (RT6), and it decides what the sentences may be about.
+
+A steady state can also be sought by Newton. There the program's border (motions below 1e-6 have no memory) makes the balance jump. With R = A A^H no border is needed, and the cap reads (Fitzwilliam, judged sound; known mathematics):
+
+    survivors = the point A K, |K| <= 1, nearest to what linear motion and fading left
+
+that is, the smallest change that keeps the averages at one birth and now possible together. For several births together it says nothing.
+
+**Outcome.** Screen-grade, one coarse net and box, Re_tau 150 (`push/bench/report.md`).
+- The bench agrees with a second program within 0.05% on a closure without fading and cap.
+- No steady state of 1c was found: "didn't settle", "no answer", "died" by a line. **No answer about 1c.**
+- Without the cap (the eighth form) the same search nearly closed, with averages steadily negative. Not settled, so not a result.
+- Newton without a border finds a known stirred state in 37 s. On a hard state it wasn't tested: none was made, my time step was too coarse. Never run on the wall.
+- Exchange off: swirls take 22 units to be called dead, and their energy first rises.
+- Real time of 1c with its memory cut at 1.5 units: `JUDGED`, with limits: swirls last for 20 units, as in the exact equations on the same waves (128 draws on average, one mean flow), but at about 28% more energy. From t = 1, half the step changes it by at most 2.6% in energy and 1.7% in largest <uv>, to t = 17 only; a finer border and births entering whole, two checks that aren't independent, by at most 0.06%, to t = 20, with the same word. With the memory cut at 3 units instead, `JUDGED`, with limits: the same word, within 3.0% to t = 20, the same excess of energy, larger swings at the end; near t = 10 half a step moves energy about as much as this cut does. A run that keeps every birth, to t = 10, agrees with neither: <uv> is off by up to 8.9% and 7.2% (line 5%); `JUDGED`, with limits. So the course of this history depends on the cut. An excess of this size appears at t = 10 there too, so it doesn't need the cut, though around t = 8 the cut makes part of it. No steady state.
+
+**Broke on.** The belief that a steady state can be reached by any road that ends in one. With the cap the road matters. Also: a hold that keeps averages possible by changing R makes energy.
+
+**Taught.**
+1. Test a real-time program on states that change; a steady test can't see a wrong birth time.
+2. Run the dead control first. It showed that "no answer" and "not dying" are different.
+3. Look at a start's stress: <uv> above the wall stress can't be held by any steady mean flow.
+4. A guard's refusal is an answer. Asking it in halves is going round it.
+5. Check a claim on the equation's own matrices. I tested "a weak motion's memory fades" on random ones; the equation's are singular together, and there it is false.
+6. Two cuts of a memory that agree say nothing of what both drop. Only the run that keeps every birth showed it.
+
+**Unsure.** Whether the cap's kink, its border or a repelling state stops the search. What makes 1c's swirls hold more energy than the exact ones.
+
+## 12-27, reading the answer between walls (Ragnhild)
+
+**Question.** Is there a reading of the answer to a nudge between walls that doesn't count carrying as forgetting, fades, keeps no slip and needs no number?
+
+**Reasoning.** The part that never fades is P(eta'.grad)V, V(y) the mean drift of paths: the nudge moves the path to another height. It comes from the nudge's own shift eta'. A trio's product, summed over space, doesn't change if all three legs are moved by one volume-keeping shift. Three nudges give three different shifts; the un-nudged path is the same for all three. So either take off the mean of the new height,
+
+    reading 1 = judged reading - P( eta'_y dV/dy ),
+
+or read the change of velocity v on un-nudged paths,
+
+    reading 2 = <v(X)>,   dg/dt = L g - h g + B[S] + B[D] - P<(eta.grad)(g.grad)u> - P<(v1.grad)u>.
+
+The spread D grows as a power of age because an average over positions was cut at its first term. The whole average, M = exp{ .5<(eta.grad)²> + c.grad }, can't enlarge anything. Slip: replace P by Q, the nearest no-slip field in velocity gradients.
+
+**Outcome.** *HINT, one hand.* Steadily kicked partners, nu 1/8, age 8: judged .46 / .31, reading 1 .045 / .033, reading 2 .040 / .030 (k_x = 0 / 1). Carrying costs (q/k)² in a box. Rates agree with differences to 2e-5. Real particles agree with reading 2 at second order.
+**Broke on.** At nu 1/40 D swamps both readings (12 at age 20, linear answer .003). M bounds it but isn't accurate at strong partners, and as a reading it costs carrying from fourth order. Reading 2 isn't the judged form in a box (up to 29% apart). Reading 1 rests on two terms cancelling.
+**Taught.**
+- The leftover does feed single waves; it cancels only over three legs. Exactly harmless: drift along the stream in waves that don't vary along it.
+- Two troubles were mixed: the leftover (from eta') and the powers of age (from D). They need separate cures.
+- Vorticity or momentum carried by labels never forgets without viscosity: useless as a memory.
+- A frame moving with one marker can't serve a single leg.
+
+**Unsure.** Full answers inside; reading 2's S t³ and constant; the rate form of M; how strong the wander is at real walls.
+**Files.** `page.md`, `walls.py`, `slow.log`, `box.py`, `rates.py`, `late3.py`, `plateau.py`, logs.
+
+**Ruling (Adelgund, entered by Ada).** `JUDGED`: sound with limits as a hint. Both rates are exact at second order, two hands. Two statements decide what may be built:
+
+    C(t,s) = G R(s)  holds for the NUDGED answer only (for a Gaussian start C is the derivative of u(X(t)) by u(s), and that moves the path);  un-nudged: C = G R + P Z R
+
+and Kaneda's theory uses the nudged answer, whose loss at birth gives his constant; the un-nudged loss is 3/4 of it for slow partners and 5/4 for fast ones. So reading 1 keeps the judged box form and reading 2 is another quantity: it fits the one leg of a trio that was pushed, not the two that are averages. Reading 3's M can't enlarge energy, but the reading made with it can, and with Q the bound is lost. Second order ends at age about (k_x² U'² <vv> T)^(-1/3), T the partners' memory time; partners' fading and the cap don't end D's growth.
+**Taught, besides.** A trio's memory isn't three alike: one leg was pushed, two are averages. That was hidden as long as one letter stood for both.
+
+## 12-27, whose path does a trio's leg follow? (Gerlinde's plan, Ermelind's ruling; entered by Ada)
+
+**Question.** A judge had written that in a trio only the pushed leg is read on un-nudged paths and the other two are two-time averages. Can a test tell?
+
+**Reasoning.** The exact average of three swirls first shows the difference at t³, where trios that hang together, crossed pairings and reading at places enter too. By parts over the Gaussian start, the old swirl's own pull on the path is one part of a total divergence,
+
+    div( xi u g2 g3 ),    zero when summed over space:   6.000 from its own leg, -6.000 from the other two.
+
+**Outcome.** `JUDGED`: **a convention, not a fact about the flow.** Nudged or un-nudged legs move one piece between "product of three legs" and "rest"; the exact average doesn't contain it. C = G R needs the nudged answer; that doesn't settle a trio's legs. The test was ruled not worth keeping and never run; a control also refused the judge's own run at those settings, and it was dropped.
+**Broke on.** The entry above this one: "one leg was pushed, two are averages" is one allowed way of sorting, not a finding.
+**Taught.**
+- One common memory per trio keeps equal sharing (thermal balance); a memory that depends on which leg was pushed loses it in general.
+- For slow partners three separate memories of any of these kinds miss the first loss of the energy transfer by more than they differ from each other. So the product of three memories, not the path, is the coarser step there.
+- Ask what a quantity weighs before testing on it: with averaged polarisations one choice wins, with real kicks and the energy transfer another.
+
+**Unsure.** Partners of like size; whether a memory for the trio as one can be had at a price we can pay.
+
+## 12-27, is the memory in form 1c the fluid's memory, and does it depend on the partner's size? (Dashiell)
+**Question.** In round, steady turbulence form 1c's memory is Kaneda's theory: one curve G_k for each size, and a trio remembers G_k G_p G_q. Does a stirred box without mean flow show that memory, moving with the fluid? Is it as good for like-sized partners as for much larger ones?
+
+**Reasoning.** Nudge one class of swirls, each trio with its own random sign, and read the answer with the same signs. What one trio hands to another averages out; what is left is the trio's own memory. In the theory
+
+    answer(t) = sum over the class of  coupling x energies x G_k(t) G_p(t) G_q(t)
+    G_k(t) = exp(-nu k² t) g_k(t/f)          f = 1 is the theory, f < 1: the fluid forgets faster
+
+G solved on the box's own waves with its measured spectrum. The signs must be read moving with the fluid: at fixed points a trio that is only carried loses its sign too, and carrying is counted as forgetting.
+Single swirls: the theory sets the answer to a nudge equal to the two-time average, as for a Gaussian field. In developed turbulence no law asks for that.
+
+**Outcome.** `JUDGED`, upheld with limits, twice (`push/memory-measured/report.md`, `singles.md`). R_lambda 42 and 53.
+- Single swirls, waves 2.5 to 12.7: the answer is the theory's within 15%. The two-time average is shorter, more so at smaller sizes.
+- Trios, waves 5 to 12.7: the eddy part of forgetting runs about 1.3 times faster than in the theory; the whole memory is about 15% shorter.
+- The miss is nearly the same for like-sized trios and for those with a partner 2 to 13 times larger (difference in ln f -0.06 and -0.05, line 0.14).
+- From a Gaussian start the same program gives the theory's value at early lags. So for these waves the developed flow makes the difference, not the method.
+
+Expected beforehand from the single swirls; no blind prediction.
+**Broke on.** One curve for answer and average, in developed turbulence. And my first way of reading trios, at fixed points: the trio numbers of three sets were thrown away.
+**Taught.**
+- Test a reading in a flow that only carries, before production. That check came after the runs.
+- A known answer with all sizes at work exists: a Gaussian start. Use it as the gate. Both judges found it, I didn't.
+- With a much larger partner, that partner's own memory hardly enters the trio: never forgetting would move f only to 1.08. "Alike" says that like-sized company brings no large extra error, and nothing on the large swirl's memory.
+- Two classes that differ in partner must share the size that is read. Ours at small waves didn't, and gave no word.
+
+**Closed.** Nothing by my word. **Unsure.** Which structures shorten the average and the trios. Whether the transfer suffers, or errors cancel. Whether memory matters for form 1c's misses: neither cleared nor blamed. Higher speeds, shear, small waves by partner. No number from here may enter an equation.
