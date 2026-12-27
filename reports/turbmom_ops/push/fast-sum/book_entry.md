@@ -49,7 +49,7 @@
 
 **Outcome.** `NO ANSWER`, word "not finished": 12 hours, 23 states, last energy 0.2492 with q = +0.0011 (1% of the supply); planned end 24. Nothing follows about form 1c, in either direction. States 15 to 23 have averages below zero in 2 to 5 of 126 blocks.
 
-**Broke on.** The inner linear solve, from energy 0.23 on. It holds the memory fixed, so the cap's switching isn't its cause directly. Cause: next entry.
+**Broke on.** The inner linear solve, from energy 0.23 on. It holds the memory fixed, so the cap's switching isn't its cause directly. Cause not found; next entry names a place.
 **Taught.**
 - The small tests at Re_tau 20 showed that the path is followed rightly, not that the inner solve gets through at 150. Try the inner solve at the real size and a real energy before a long run.
 - A residual line set against the whole supply is loose for a wave with a millionth of the energy: averages there went below zero unseen. A line per wave is needed.
@@ -57,22 +57,44 @@
 
 **Unsure.** Whether states solved to a line per wave would be free of negative averages; the question itself.
 
-## 12-27, why net A stalled: the held system passes through zero (Fitzwilliam)
-**Question.** Net A's inner solves failed from energy 0.23 on. Is that the program, or something in the equation it solves?
+## 12-27, where net A's rounds become hard to solve (Fitzwilliam)
+**Question.** Net A's inner solves failed from energy 0.23 on. What in the linear system of a round makes them fail?
 
 **Reasoning.**
 
     a round holds the memory G and solves  own(d) + gain(d) + partners(d) + mean(d) = -b   for the change d of the averages
-    own:       L d + (loss S) d, brought back to 1;    partners: the change of S that d makes, times R
-    stiffness of a direction = 1 + gain + partners + mean;  zero means the round has no answer there
+    guided system = that, times the inverse of own;   looked at: its smallest stretches, the values reached, the steps to 0.1 left
 
-**Outcome.** `TESTED` on net A's kept states, one program, memory held. Partners comes to -1.06 and -1.12 in the two softest directions, gain and mean flow to under 0.02. Negative values: none at energy 0.229, two from 0.243, four at 0.249; the same with half the age step and twice the last age. With waves (4, 0) and (4, 4) held the system is as easy as before the passage. The guide, the cap and rounding aren't the cause.
+**Outcome.** `NOT FOUND` for the cause; a place is named. At kept states 20 to 23, memory held, a round's guided linear system is almost singular (smallest stretch about 0.001 to 0.007, middle 0.94), and the solve for the stirring takes 31 to 35 steps to 0.1, where 30 were allowed. At state 23, holding waves (4, 0) and (4, 4) removes the small and negative values reached, and the solve takes 10 steps. This names a place, not a cause or mechanism. One program, Re_tau 150. States 15 to 23 aren't states of possible averages in 2 to 5 of 126 blocks ([negative.md](follow/negative.md)). Nothing follows on form 1c.
 
-**Broke on.** The assumption that a round with the memory held stays solvable along the path.
+**Broke on.** My first answer, "the system passes through zero, and so net A stalled", didn't survive the audit (`judge/push_net_A_stall_audit.md`); it stands below as withdrawn. An even change in the number of negative values shows no zero. And a system nearer zero was solved faster, so nearness isn't the reason.
 **Taught.**
-- Judge a direction by its change over each wave's own energy. By absolute size everything seems to sit in the strongest streak.
-- Look at the system where it fails, not at the last state where it works.
-- Count the signs of the values nearest zero at every kept state; the count told more than the steps.
-- A form in factors sees the same directions, so it meets the same zero.
+- An even number of values changing sign proves no zero: a complex pair can do it. Read the determinant's sign.
+- Before "A, therefore B", look among one's own controls for a case with A and without B. Mine had one.
+- Holding something and seeing the trouble go names a place. A cause needs a control of the same kind, and each part held alone.
+- Push the lines, then start the runs. Doing both in one command leaves no proof of the order.
+- Judge a direction by its change over each wave's own energy; by absolute size everything seems to sit in the strongest streak.
+- A one-sided difference lets the solver believe 0.0009 where 0.09 is left.
 
-**Unsure.** Whether the full equation, with the memory moving, is singular there too: then swirls of wave 4 along the flow, living on the streak, may start a branch of their own. Whether the averages below zero in the same waves come from the passage.
+**Unsure.** The cause. Whether the cap, the ages or the impossible averages have a part in it. What the trial states looked like at which net A failed before state 20.
+
+### Withdrawn entry (not upheld; not to be entered)
+> **12-27, why net A stalled: the held system passes through zero (Fitzwilliam)**
+> **Question.** Net A's inner solves failed from energy 0.23 on. Is that the program, or something in the equation it solves?
+>
+> **Reasoning.**
+>
+>     a round holds the memory G and solves  own(d) + gain(d) + partners(d) + mean(d) = -b   for the change d of the averages
+>     own:       L d + (loss S) d, brought back to 1;    partners: the change of S that d makes, times R
+>     stiffness of a direction = 1 + gain + partners + mean;  zero means the round has no answer there
+>
+> **Outcome.** `TESTED` on net A's kept states, one program, memory held. Partners comes to -1.06 and -1.12 in the two softest directions, gain and mean flow to under 0.02. Negative values: none at energy 0.229, two from 0.243, four at 0.249; the same with half the age step and twice the last age. With waves (4, 0) and (4, 4) held the system is as easy as before the passage. The guide, the cap and rounding aren't the cause.
+>
+> **Broke on.** The assumption that a round with the memory held stays solvable along the path.
+> **Taught.**
+> - Judge a direction by its change over each wave's own energy. By absolute size everything seems to sit in the strongest streak.
+> - Look at the system where it fails, not at the last state where it works.
+> - Count the signs of the values nearest zero at every kept state; the count told more than the steps.
+> - A form in factors sees the same directions, so it meets the same zero.
+>
+> **Unsure.** Whether the full equation, with the memory moving, is singular there too: then swirls of wave 4 along the flow, living on the streak, may start a branch of their own. Whether the averages below zero in the same waves come from the passage.

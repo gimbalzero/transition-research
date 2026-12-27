@@ -1,5 +1,5 @@
 # Why does the inner linear solve fail near state 15 of net A? (Fitzwilliam, 2026-12-26)
-**Later (27 December): the cause is found, at the states after 15: [stall.md](stall.md).**
+**Later (27 December): a look at the states after 15 names a place, not a cause: [stall.md](stall.md).** ~~The cause is found.~~ (withdrawn after the audit)
 **Seen before net A's word. Changes no line, touches no run.** Allowed by Ada: a copy, one process, state 15 only, no state solved or continued, row guard as it is. A better guide found here isn't put into net A.
 
 ## Written before anything was computed
