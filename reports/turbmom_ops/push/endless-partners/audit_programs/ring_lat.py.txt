@@ -1,0 +1,36 @@
+# first-order ring sum on the L=1 box, own couplings, every ring; energies and rates as stored by the examiner
+import numpy as np,json
+from net import build,tensor
+K,wv,ph,gr=build(1);A=tensor(ph,gr);nw=len(K);q=(K*K).sum(1);ix=[np.flatnonzero(wv==i) for i in range(nw)]
+key={tuple(k):i for i,k in enumerate(K)};key.update({tuple(-k):i for i,k in enumerate(K)});nb=[]
+for i in range(nw): nb.append(sorted({(j,key[t]) for j in range(nw) for s in (1,-1) for t in [tuple(K[i]+s*K[j])] if t in key and len({i,j,key[t]})==3}))
+S=[set(x) for x in nb];bl={};dc={}
+def B(a,b,c):
+    if (a,b,c) not in bl: bl[a,b,c]=A[np.ix_(ix[a],ix[b],ix[c])]
+    return bl[a,b,c]
+rs=[r for r in map(json.loads,open('boxes.jsonl')) if r['L']==1];E=[];m=[]
+for r in rs:
+    d={int(round(k*k)):(e,u) for k,e,u in zip(r['kap'],r['E'],r['mu'])};E.append([d[v][0] for v in q]);m.append([d[v][1] for v in q])
+E=np.array(E);m=np.array(m);c2=np.array([r['c']**2 for r in rs]);weak=q>=4;f=lambda v:v[:,None,None,None]
+# couplings as tensors with legs ordered (a,b,c): output leg first, second or third
+o1=lambda a,b,c:B(a,b,c);o2=lambda a,b,c:B(b,a,c).transpose(1,0,2);o3=lambda a,b,c:B(c,a,b).transpose(1,2,0)
+def D(a,b,c):
+    if (a,b,c) not in dc: dc[a,b,c]=(f(E[:,b]*E[:,c])*o1(a,b,c)+f(E[:,a]*E[:,c])*o2(a,b,c)+f(E[:,a]*E[:,b])*o3(a,b,c))/f(m[:,a]+m[:,b]+m[:,c])
+    return dc[a,b,c]
+es=lambda s,*o:np.einsum(s,*o,optimize=True);inv=lambda *i:1/sum(m[:,j] for j in i)
+pair=np.zeros(len(rs));coh=pair.copy();rep=pair.copy();cnt=0
+for (a,b,c) in sorted({tuple(sorted((i,)+t)) for i in range(nw) for t in nb[i]}):
+    g=weak[a]*o1(a,b,c)+weak[b]*o2(a,b,c)+weak[c]*o3(a,b,c);pair+=es('abc,sabc->s',g,D(a,b,c))
+    for (x,y) in nb[a]:
+        for (x2,z) in nb[b]:
+            if x2!=x or (y,z) not in S[c]: continue
+            cnt+=1;dA,dB,dC=D(a,x,y),D(b,x,z),D(c,y,z)
+            Qa=es('sbxz,scyz->sxybc',f(E[:,b])*o2(b,x,z)+f(E[:,x])*o1(b,x,z),dC)+es('scyz,sbxz->sxybc',f(E[:,c])*o2(c,y,z)+f(E[:,y])*o1(c,y,z),dB)
+            Qb=es('saxy,scyz->sxzac',f(E[:,a])*o2(a,x,y)+f(E[:,x])*o1(a,x,y),dC)+es('scyz,saxy->sxzac',f(E[:,c])*o3(c,y,z)+f(E[:,z])*o1(c,y,z),dA)
+            Qc=es('saxy,sbxz->syzab',f(E[:,a])*o3(a,x,y)+f(E[:,y])*o1(a,x,y),dB)+es('sbxz,saxy->syzab',f(E[:,b])*o3(b,x,z)+f(E[:,z])*o1(b,x,z),dA)
+            T=es('axy,sxybc,s->sabc',B(a,x,y),Qa,inv(x,y,b,c))+es('bxz,sxzac,s->sabc',B(b,x,z),Qb,inv(x,z,a,c))+es('cyz,syzab,s->sabc',B(c,y,z),Qc,inv(y,z,a,b))
+            h=es('abc,sabc,s->s',g,T,inv(a,b,c));t=[tuple(sorted(u)) for u in ((a,b,c),(a,x,y),(b,x,z),(c,y,z))]
+            if (t[0]==t[1] and t[2]==t[3]) or (t[0]==t[2] and t[1]==t[3]) or (t[0]==t[3] and t[1]==t[2]): rep+=h
+            else: coh+=h
+print('rings',cnt)
+for i,r in enumerate(rs): print(r['net'],r['s'],'coherent %+.4f repeats %+.4f'%(c2[i]*coh[i]/pair[i],c2[i]*rep[i]/pair[i]))

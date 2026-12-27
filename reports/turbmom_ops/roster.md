@@ -250,8 +250,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Waltraud** | examiner: the three-swirl answer on the 40 nets | neutral | | done |
 | **Wendelin** | judge: audit of the ring test on nets | neutral | | done |
 | **Ludgera** | examiner: what is left of rings when partners are very many and coupling is strong | neutral | | done |
-| **Irmengard** | judge: audit of the staying ring part | neutral | | at work |
+| **Irmengard** | judge: audit of the staying ring part | neutral | | done |
 | **Hiltrud** | examiner: rings and carrying together over a wide range of sizes | neutral | | at work |
+| **Osanna** | judge: audit of averages in shear | neutral | | at work |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |
 | **Gotelind** | helper: class reference for Result 106, configuration R0 | patient with machines | | at work |
 | **Gerhild** | judge: the equations with the three-swirl answer | neutral | | done |

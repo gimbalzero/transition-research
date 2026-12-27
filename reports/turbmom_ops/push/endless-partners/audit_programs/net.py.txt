@@ -1,0 +1,23 @@
+# own box: real flow patterns sqrt2 e cos(k.x), sqrt2 e sin(k.x); couplings by averaging -phi_a.[(phi_b.grad)phi_c+(phi_c.grad)phi_b] over a grid.
+import numpy as np
+def build(L=1):
+    R=int(3*L+1e-9);g=np.arange(-R,R+1);K=np.array(np.meshgrid(g,g,g,indexing='ij')).reshape(3,-1).T;q=(K*K).sum(1)
+    K=K[(q>=L*L-1e-9)&(q<=9*L*L+1e-9)];K=np.array([k for k in K if tuple(k)>(0,0,0)])
+    M=3*R+1;x=np.arange(M)*2*np.pi/M;X=np.array(np.meshgrid(x,x,x,indexing='ij')).reshape(3,-1).T
+    rng=np.random.default_rng(3);ph=[];gr=[];wv=[]
+    for i,k in enumerate(K):
+        v=rng.normal(size=3);e1=np.cross(k,v);e1/=np.linalg.norm(e1);e2=np.cross(k,e1);e2/=np.linalg.norm(e2);a=X@k
+        for e in (e1,e2):
+            for f,df in ((np.cos(a),-np.sin(a)),(np.sin(a),np.cos(a))):
+                ph.append(2**.5*f[:,None]*e);gr.append((2**.5*df,e,k/L));wv.append(i)
+    return K,np.array(wv),np.array(ph),gr
+def tensor(ph,gr):
+    m=len(ph);G=ph.shape[1];A=np.zeros((m,m,m))
+    df=np.array([g[0] for g in gr]);e=np.array([g[1] for g in gr]);k=np.array([g[2] for g in gr])
+    for b in range(m):
+        adv=(ph[b]@k.T).T*df
+        A[:,b,:]=-sum((ph[:,:,j]@adv.T)*e[None,:,j] for j in range(3))/G
+    A=A+A.transpose(0,2,1);A[abs(A)<1e-12]=0;return A
+if __name__=='__main__':
+    K,wv,ph,gr=build(1);A=tensor(ph,gr);print('waves',2*len(K),'real swirls',len(wv),'energy',abs(A+A.transpose(1,0,2)+A.transpose(2,1,0)).max())
+    print('trios',np.count_nonzero(abs(A)+abs(A.transpose(1,0,2))+abs(A.transpose(2,1,0)))/6)

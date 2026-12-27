@@ -1,0 +1,24 @@
+// own random run on real swirls: dx_a=-n x_a + c sum A x x + noise. exact damping+noise half steps, RK4 between. 
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#define W 16
+typedef double V[W];
+static int m,nt,(*T)[3];static double(*A)[3],*n,*F,c;static V*x,*k,*y,*s;
+static unsigned long long st;static double U(){st^=st<<13;st^=st>>7;st^=st<<17;return ((st*2685821657736338717ULL)>>12)*0x1p-52+1e-17;}
+static double nr(){static int h=0;static double g;if(h){h=0;return g;}double a=sqrt(-2*log(U())),b=2*M_PI*U();h=1;g=a*sin(b);return a*cos(b);}
+static void f(V*z,V*d){memset(d,0,m*sizeof(V));for(int t=0;t<nt;t++){double*p=z[T[t][0]],*q=z[T[t][1]],*r=z[T[t][2]],*u=d[T[t][0]],*v=d[T[t][1]],*w=d[T[t][2]],a=c*A[t][0],b=c*A[t][1],e=c*A[t][2];for(int i=0;i<W;i++){double P=p[i],Q=q[i],R=r[i];u[i]+=a*Q*R;v[i]+=b*P*R;w[i]+=e*P*Q;}}}
+static void ou(double h){for(int a=0;a<m;a++){double e=exp(-n[a]*h),g=sqrt(F[a]*(1-e*e));for(int i=0;i<W;i++)x[a][i]=e*x[a][i]+(g>0?g*nr():0);}}
+int main(int ac,char**v){double dt=atof(v[1]),tm=atof(v[2]);int nb=atoi(v[3]);st=atoll(v[4])*1000003ULL+88172645463325252ULL;double wm=atof(v[5]);
+ if(scanf("%d %d %lf",&m,&nt,&c)!=3)return 1;n=malloc(8*m);F=malloc(8*m);T=malloc(12L*nt);A=malloc(24L*nt);for(int a=0;a<m;a++)if(scanf("%lf %lf",n+a,F+a)!=2)return 1;
+ for(int t=0;t<nt;t++)if(scanf("%d %d %d %lf %lf %lf",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;
+ x=calloc(m,sizeof(V));k=calloc(m,sizeof(V));y=calloc(m,sizeof(V));s=calloc(m,sizeof(V));for(int i=0;i<1000;i++)U();ou(60);
+ long N=tm/(dt*W*nb);double*E=malloc(8*m),*R=malloc(8*m);
+ for(int b=-1;b<nb;b++){long J=b<0?(long)(wm/dt):N,cn=0;for(int a=0;a<m;a++)E[a]=R[a]=0;
+  for(long j=0;j<J;j++){if(b>=0&&j%4==0){f(x,k);cn++;for(int a=0;a<m;a++)for(int i=0;i<W;i++){E[a]+=x[a][i]*x[a][i];R[a]+=x[a][i]*k[a][i];}}ou(dt/2);
+   static const double w[4]={1/6.,1/3.,1/3.,1/6.},h[4]={.5,.5,1,0};memcpy(y,x,m*sizeof(V));memset(s,0,m*sizeof(V));
+   for(int q=0;q<4;q++){f(y,k);for(int a=0;a<m;a++)for(int i=0;i<W;i++){s[a][i]+=w[q]*k[a][i];y[a][i]=x[a][i]+dt*h[q]*k[a][i];}}
+   for(int a=0;a<m;a++)for(int i=0;i<W;i++)x[a][i]+=dt*s[a][i];ou(dt/2);}
+  if(b>=0){for(int a=0;a<m;a++)printf("%.8g ",E[a]/(cn*W));for(int a=0;a<m;a++)printf("%.8g ",R[a]/(cn*W));printf("\n");}}
+ return 0;}

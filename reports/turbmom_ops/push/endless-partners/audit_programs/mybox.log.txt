@@ -1,0 +1,10 @@
+fed pair h own 18.6981 theirs 18.6979 res 5e-10
+B 0.5 draw 0 dt 0.0098 time 6000 Q1 -0.0208(0.0005) Q2 -0.0396(0.0010) pinned res 2e-10 102s
+fed pair h own 18.6981 theirs 18.6979 res 5e-10
+B 0.5 draw 1 dt 0.0098 time 6000 Q1 -0.0069(0.0004) Q2 -0.0135(0.0009) pinned res 1e-10 85s
+fed pair h own 18.6981 theirs 18.6979 res 5e-10
+B 0.5 draw 2 dt 0.0098 time 6000 Q1 -0.0045(0.0005) Q2 -0.0096(0.0008) pinned res 1e-10 108s
+fed pair h own 18.6981 theirs 18.6979 res 5e-10
+B 0.5 draw 0 dt 0.0039 time 4000 Q1 -0.0224(0.0006) Q2 -0.0432(0.0012) pinned res 2e-10 142s
+fed pair h own 18.6981 theirs 18.6979 res 5e-10
+B 0.5 draw 1 dt 0.0039 time 4000 Q1 -0.0062(0.0005) Q2 -0.0125(0.0010) pinned res 1e-10 151s

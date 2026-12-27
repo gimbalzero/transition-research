@@ -1,0 +1,43 @@
+# own check of the first-order ring formula: exact moment series of a six-swirl net (4 trios closing one ring),
+# part odd in the sign of one trio = coherent ring (pairs are even in every trio's sign). No pair closure needed.
+import numpy as np
+from collections import defaultdict
+r=np.random.default_rng(77)
+TR=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]   # abc, axy, bxz, cyz
+A=r.normal(size=(4,3));A-=A.mean(1,keepdims=True)*1.0
+n=r.uniform(.5,2,6);F=r.uniform(.1,1.2,6)
+def third(A,order,want):
+    memo={}
+    def M(al,k):   # stationary moment <prod x^al> coefficient of c^k ; 0 = L-equation
+        if min(al)<0: return 0.
+        if sum(al)==0: return float(k==0)
+        if (sum(al)+k)%2: return 0.
+        key=(al,k)
+        if key in memo: return memo[key]
+        v=0.
+        for i in range(6):
+            if al[i]>=2: b=list(al);b[i]-=2;v+=al[i]*(al[i]-1)*n[i]*F[i]*M(tuple(b),k)
+        if k:
+            for t,T in enumerate(TR):
+                for j in range(3):
+                    i=T[j]
+                    if al[i]:
+                        b=list(al);b[i]-=1
+                        for q in range(3):
+                            if q!=j:b[T[q]]+=1
+                        v+=al[i]*A[t][j]*M(tuple(b),k-1)
+        v/=sum(a*x for a,x in zip(al,n));memo[key]=v;return v
+    al=[0]*6
+    for i in want: al[i]=1
+    return M(tuple(al),order)
+B=A.copy();B[3]*=-1
+odd=lambda k:(third(A,k,(0,1,2))-third(B,k,(0,1,2)))/2
+def D(a,E,m): return (a[0]*E[1]*E[2]+a[1]*E[0]*E[2]+a[2]*E[0]*E[1])/sum(m)
+def ring(A):
+    a,b,c,x,y,z=range(6);A0,A1,A2,A3=A;E=F;m=n
+    d=lambda q:D(A[q],E[list(TR[q])],m[list(TR[q])])
+    Q1=((A2[1]*E[b]+A2[0]*E[x])*d(3)+(A3[1]*E[c]+A3[0]*E[y])*d(2))/(m[x]+m[y]+m[b]+m[c])
+    Q2=((A1[1]*E[a]+A1[0]*E[x])*d(3)+(A3[2]*E[c]+A3[0]*E[z])*d(1))/(m[x]+m[z]+m[a]+m[c])
+    Q3=((A1[2]*E[a]+A1[0]*E[y])*d(2)+(A2[2]*E[b]+A2[0]*E[z])*d(1))/(m[y]+m[z]+m[a]+m[b])
+    return (A1[0]*Q1+A2[0]*Q2+A3[0]*Q3)/(m[a]+m[b]+m[c])
+print('c^1',third(A,1,(0,1,2)),D(A[0],F[:3],n[:3]));print('ring, exact odd part',odd(3),'formula',ring(A))

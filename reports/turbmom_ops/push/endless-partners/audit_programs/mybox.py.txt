@@ -1,0 +1,56 @@
+# own replay of the smallest box: usage mybox.py net share draw(0 true, >0 scrambled) dt_factor time seed
+import numpy as np,json,subprocess,sys,time
+from net import build,tensor
+net,sh,dr,df,tm,seed=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),int(sys.argv[6])
+r=[r for r in map(json.loads,open('boxes.jsonl')) if r['L']==1 and r['net']==net and r['s']==sh and not r['half']][0];c=r['c']
+K,wv,ph,gr=build(1);A=tensor(ph,gr);q=(K*K).sum(1);sq,si=np.unique(q[wv],return_inverse=True);kap=np.sqrt(sq);Q=len(sq);cnt=np.bincount(si)
+n=kap**(2/3) if net=='A' else kap**2;F=np.where(sq<4,1.,.1 if net=='A' else 0.);weak=sq>=4
+sel=np.eye(Q)[si]/cnt[si][:,None]     # swirl->shell mean
+Wg=np.einsum('abc,ah,bi,cj->hij',A*A.transpose(1,0,2),sel,np.eye(Q)[si],np.eye(Q)[si],optimize=True);Wn=.5*np.einsum('abc,ah,bi,cj->hij',A*A,sel,np.eye(Q)[si],np.eye(Q)[si],optimize=True)
+def pair(E,M,T,it=400,start=None):
+    """whole-memory pair closure; E pinned, or None = fed by F"""
+    dt=T/M;t=np.arange(M+1)*dt;w=np.ones(M+1);w[0]=w[-1]=.5;E0=F if E is None else E;G=np.exp(-np.outer(n,t));C=E0[:,None]*G
+    if start is not None:G,C=start
+    fr=lambda z:np.fft.rfft(z,2*M+2,axis=1);X=[];D=[]
+    for i in range(it):
+        S=c*c*np.einsum('hij,it,jt->ht',Wg,G,C,optimize=True);N=c*c*np.einsum('hij,it,jt->ht',Wn,C,C,optimize=True) # S<0: loss
+        R=((S*C+N*G)*w).sum(1)*dt;Es=F+R/n if E is None else E
+        co=lambda a,b:np.fft.irfft(fr(a)*fr(b*w).conj(),2*M+2,axis=1)[:,:M+1]*dt
+        src=co(S,C)+co(N,G)
+        g=np.zeros((Q,M+1));y=np.zeros((Q,M+1));g[:,0]=1;y[:,0]=Es;e=np.exp(-n*dt)
+        def conv(j,z): return dt*((S[:,j:0:-1]*z[:,:j]).sum(1)-.5*S[:,j]*z[:,0])   # without the end point z[j]
+        pg=np.zeros(Q);py=src[:,0]
+        for j in range(1,M+1):   # integrating factor, trapezoid
+            cg=conv(j,g);cy=conv(j,y)+src[:,j];den=1-dt*dt/4*S[:,0]
+            g[:,j]=(e*(g[:,j-1]+dt/2*pg)+dt/2*cg)/den;y[:,j]=(e*(y[:,j-1]+dt/2*py)+dt/2*cy)/den
+            pg=cg+dt/2*S[:,0]*g[:,j];py=cy+dt/2*S[:,0]*y[:,j]
+        x=np.r_[G.ravel(),C.ravel()];d=np.r_[g.ravel(),y.ravel()]-x;er=np.linalg.norm(d)/np.linalg.norm(x)
+        if er<1e-9:break
+        X.append(x);D.append(d);X=X[-9:];D=D[-9:]
+        if len(X)>2:
+            dD=np.diff(D,axis=0);dX=np.diff(X,axis=0);al=np.linalg.lstsq(dD.T,d,rcond=1e-10)[0];x=x+.7*d-al@(dX+.7*dD)
+        else:x=x+.4*d
+        G,C=x.reshape(2,Q,M+1)
+    return float((cnt*R)[weak].sum()),er,(G,C),Es
+def pairx(E,T):
+    a,ea,s,_=pair(E,400,T);b,eb,_,Es=pair(E,800,T,start=None);return b+(b-a)/3,max(ea,eb),b
+mu=np.array(r['mu']);T=16/min(mu.min(),2*n.min()+mu.min()) if sh>.6 else 9.
+hx,ex,_=pairx(None,T);out=['fed pair h own %.4f theirs %.4f res %.0e'%(hx/2,r['h'],ex)]   # real swirls: 4 per +-pair = per direction, both signs => sum over k of E per dir = half the real sum
+print(out[0],flush=True)
+# trios
+a,b,d=np.nonzero(abs(A)+abs(A.transpose(1,0,2))+abs(A.transpose(2,1,0)));o=(a<b)&(b<d);a,b,d=a[o],b[o],d[o];g=np.stack([A[a,b,d],A[b,a,d],A[d,a,b]],1)
+if dr: 
+    rg=np.random.default_rng([99,dr]);u,iv=np.unique(np.stack([wv[a],wv[b],wv[d]],1),axis=0,return_inverse=True);iv=iv.ravel()
+    # one sign per wave trio; two different trios may share the same three lines only if signs differ: impossible for non-zero sums
+    g=g*rg.choice([-1.,1.],len(u))[iv][:,None]
+E=np.array(r['E']);u=c*3*np.sqrt(2*(np.array(r['mult'])*E).sum());dt=.3*df/u
+inp='%d %d %.17g\n'%(len(si),len(a),c)+'\n'.join('%.17g %.17g'%(n[i],F[i]) for i in si)+'\n'+'\n'.join('%d %d %d %.17g %.17g %.17g'%(*t,*z) for t,z in zip(zip(a,b,d),g))
+t0=time.time();nb=20;Z=np.array([[float(v) for v in l.split()] for l in subprocess.run(['./run',repr(float(dt)),repr(tm),str(nb),str(seed),'5'],input=inp,capture_output=True,text=True,check=True).stdout.splitlines()])
+m=len(si);sb=lambda z:np.stack([np.bincount(si,v,Q) for v in z]);Eb=sb(Z[:,:m])/cnt;Rb=sb(Z[:,m:]);hb=(cnt*n*(Eb-F))[:,weak].sum(1);bal=(cnt*n*(Eb-F))-Rb
+
+Y=np.stack([bal[:,weak].sum(1),bal[:,~weak].sum(1)]);Em=Eb.mean(0)
+J=[];h0=pair(Em,400,T)[0]
+for i in range(Q): e2=Em.copy();e2[i]*=1.02;J.append(np.log(pair(e2,400,T)[0]/h0)/np.log(1.02))
+def ctl(y): X=np.c_[np.ones(nb),Y.T];p=np.linalg.lstsq(X,y,rcond=1e-10)[0];w=y-X@p;return p[0],(w@w/(nb-3)/nb)**.5   # value at zero imbalance
+hp,ep,_=pairx(Em,T);h1,s1=ctl(hb/hx);q2,s2=ctl(np.log(hb/hp)-np.log(Eb/Em)@np.array(J))
+print(net,sh,'draw',dr,'dt %.4f time %g'%(dt,tm),'Q1 %+.4f(%.4f) Q2 %+.4f(%.4f) pinned res %.0e'%(np.log(h1),s1,q2,s2,ep),'%.0fs'%(time.time()-t0),flush=True)

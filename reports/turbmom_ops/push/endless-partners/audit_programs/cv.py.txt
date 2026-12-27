@@ -1,0 +1,14 @@
+# D per box, minus the ring sum on the box's own waves, plus the first-order integral of the infinite box (stored numbers only)
+import json,numpy as np
+R={('A',1.,.5):-.0053,('B',1.,.5):-.0261,('A',1.,.7):.0028,('B',1.,.7):-.0209,('A',1.,.85):.0150,('A',1.,.9):.0188,('B',1.,.85):-.0054,('A',1.5,.5):-.0271,('A',1.5,.7):-.0223,('B',1.5,.5):-.0583,('B',1.5,.7):-.0541,('A',1.5,.85):-.0114,('A',1.5,.9):-.0059,('A',2.,.5):-.0265,('B',2.,.5):-.0484,('B',1.5,.85):-.0331,('A',2.,.9):-.0078,('B',2.,.85):-.0297,('A',2.5,.9):-.0147,('B',2.5,.85):-.0382,('A',2.,.85):-.0125,('A',2.,.7):-.0224}
+I={('A',.5):-.0314,('A',.7):-.0297,('A',.85):-.0208,('A',.9):-.0165,('B',.5):-.0516,('B',.7):-.0518,('B',.85):-.0376}
+S={}
+for d in map(json.loads,open('boxes.jsonl')):
+    if d['half']: continue
+    r=d['runs'];sc=np.array([x['Q2'] for x in r[1:]]);D=r[0]['Q2']-sc.mean();sp=max(sc.std(ddof=1),np.sqrt(np.mean([x['se2']**2 for x in r[1:]])))/len(sc)**.5;e=np.hypot(r[0]['se2'],sp);k=(d['net'],d['L'],d['s'])
+    q=[x['Q1'] for x in r];S.setdefault((d['net'],d['s']),[]).append((d['L'],D,e,D-R[k]+I[k[0],k[2]],q[0]-np.mean(q[1:]),R[k]))
+for k in sorted(S):
+    print(k,'infinite first order',I[k])
+    for t in sorted(S[k]): print('   L %.1f D %+.4f(%.4f) own-box ring %+.4f ratio D/ring %.2f | corrected to infinite box %+.4f | Q1 D %+.4f'%(t[0],t[1],t[2],t[5],t[1]/t[5],t[3],t[4]))
+    b=[t for t in S[k] if t[0]>=1.5]; print('   L>=1.5 corrected mean %+.4f, spread %.4f'%(np.mean([t[3] for t in b]),np.ptp([t[3] for t in b])))
+a=[(.0330,.0010),(.0385,.0011)];print('B .85 two ways apart by',(a[1][0]-a[0][0])/np.hypot(a[0][1],a[1][1]),'errors')

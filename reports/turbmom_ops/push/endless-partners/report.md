@@ -1,4 +1,17 @@
 EXAMINER REPORT  mode=EXAMINE  commit=fd0566572d892caceb8c4448eac5f0695a5251ae
+**AUDITED (Irmengard, `judge/push_endless_partners_audit.md`): UPHELD WITH LIMITS.** These corrections replace the text below:
+1. Report, Answer 2, first sentence -> "**Among swirls within a factor 3 in size**, with the true energies put in, about -3.9% at share .85 (net B; 3 to 4.5%) and -2.5% at .9 (net A; 2 to 3%): below the 5% line there. Fed like the flow, the closure misses by 0.7% and 0.5% or less."
+2. Report, section 2, after "(raw -0.06, +0.03, +0.11)" add "Cuts 1 and 2 give -0.74 and -1.22 for 1..3: for memory read on the moving fluid the like-sized part isn't known either."
+3. Report, section 3, "**First order holds far beyond its due:**" -> "**First order is good for net B; for net A at high share it gives about half:**"
+4. Report, section 3, "fits, so it couldn't see the staying part" -> "fits at share .5. At .65 to .8 the audit found -0.6 ± 0.1%, more than this count gives."
+5. Report, section 4, "at equal sharing all of this vanishes" -> "at equal sharing the hand-down itself vanishes; the rings' part of it falls to 1 to 3% per share at first order, not to zero".
+6. Book, Reasoning, last sentence -> "A uniform slow flow turns all three legs alike: at first order its rings are equal and opposite to the memory loss in fixed-point pairs. What a closure on the moving fluid leaves out was not computed."
+7. Book, Outcome, from "Like-sized swirls" to "within 1.2 points." -> "Like-sized swirls (within a factor 3), true energies put in: a part stays, 2 to 5%, pairs too strong; about 3.9% at share .85 (net B) and 2.5% at .9 (net A). With the same feed the miss is 0.3 to 0.7% there. With random signs under 1% is left. The first-order sum on each box's own waves is within 1.2 points of every box, but gives only about half for net A at high share." Also "not judged" -> "judged, upheld with limits".
+8. Book, Broke on, "Nothing broke for like sizes." -> "First order missed its trust line for net A."
+9. Book, Taught (1) -> "(1) Most of the earlier fall with 1/N was the repeats; a small staying part was there too (audit)."
+10. Book, Taught (3) -> "(3) More share doesn't mean more relative ring error, since energies even out. It doesn't go to zero at equal sharing."
+11. Book, Unsure, "Steeper spectra at high share (first order says 8 to 14% in a narrow band)" -> "Narrow bands with steep spectra (first order: 8 to 14% for 1..2, 3 to 6% for 1..3)".
+
 # What a pair closure still gets wrong with infinitely many partners (Ludgera)
 Lines: `lines.md`, sha256 9ace6594..., 15:50:45 UTC, before any ring integral or production box. Two addenda, hashes in `lines.sha`. No line was changed.
 
@@ -80,4 +93,4 @@ Like-sized rings are no reason by themselves to leave pairs: they cost 2 to 5% o
 - Not checked: a second program for the boxes (only its pair closure against random-sign runs, and energy balance); the loss rate inside the boxes; the second carrying cut with a second seed; true whole memories in the ring integral (exponential ones used); other shapes of feed. No closed file opened, repository only read.
 
 
-**Status (coordinator, 27 December 2026):** stored word for word; not judged yet (Irmengard audits).
+**Status (coordinator, 27 December 2026):** stored word for word; audited, see the top.

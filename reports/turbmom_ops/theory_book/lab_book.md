@@ -1629,3 +1629,17 @@ which is all the exact fourth-order series has beyond pairs. The l-integral stay
 **Broke on.** Nothing broke for like sizes. The split "ring or carrying" broke at size ratios of 3 and up: it is exact only for a wave slow against both legs it links.
 **Taught.** (1) The earlier fall with 1/N was the repeats; its nets were too weak in rings by a factor of about four to show the rest. (2) At high share judge a closure with the true energies put in: with the same feed the supply fixes the hand-down and hides the fault. (3) More share doesn't mean more ring error, since energies even out, and at equal sharing rings vanish.
 **Unsure.** Steeper spectra at high share (first order says 8 to 14% in a narrow band); whether a pair closure on the moving fluid leaves a ring part of order one in a real cascade. One integral with the rings and the pair's own memory correction together would tell without a cut.
+
+## 12-27, audit of what is left of the rings (Irmengard, entered by Ada)
+**Question.** Does a part of the pair closure's error stay when partners are infinitely many, and how large is it?
+**Outcome.** `AUDITED`, upheld with limits (`judge/push_endless_partners_audit.md`). A part stays: the first-order integral is already the infinite box and isn't zero, and the boxes carry it to shares .85 and .9. The formula, the count and the smallest box were met by the judge's own programs.
+**Corrects the entry above.**
+- Like-sized swirls (within a factor 3), true energies put in: a part stays, 2 to 5%, pairs too strong; about 3.9% at share .85 (net B) and 2.5% at .9 (net A). With the same feed the miss is 0.3 to 0.7% there. With random signs under 1% is left. The first-order sum gives only about half for net A at high share.
+- A uniform slow flow turns all three legs alike: at first order its rings are equal and opposite to the memory loss in fixed-point pairs. What a closure on the moving fluid leaves out was not computed.
+- First order missed its trust line for net A.
+- Most of the earlier fall with 1/N was the repeats; a small staying part was there too.
+- More share doesn't mean more relative ring error, since energies even out. It doesn't go to zero at equal sharing.
+- Narrow bands with steep spectra: first order gives 8 to 14% for 1..2, 3 to 6% for 1..3.
+
+**Taught.** Give a staying part with the spread of the ways to read it, not with the noise of one way. "Small for like sizes" holds for memory read at a fixed point; for memory read on the moving fluid it isn't known.
+**Next.** The complete fourth order minus the closure on the moving fluid, in one integral without a cut (Hiltrud).
