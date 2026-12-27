@@ -11,7 +11,7 @@
 
 *(The part on the run that keeps every birth: Hartwig's, 27 December; it replaces "and untested".)* *Since then (27 December, by the outcome table of [late_checks.md](late_checks.md)):* "a finer border to t = 5" reads "a finer border to t = 20": RT5x gave the same word, within 0.06% of RT1, with the memory cut at 1.5 only.
 
-**Forbidden** (the judge; since RT6 the first two are contradicted for <uv>, not only untested): "form 1c" without the cut as subject; "the memory hardly matters", "3 units is enough", "converged in the window"; that memory fades or lasts. **Also after them:** a steady state; a real channel, friction, a row; that cap or fading keeps the swirls alive; two independent confirmations.
+**Forbidden** (the judge; since RT6 "hardly matters" and "3 units is enough" are contradicted for <uv>, not only untested): "form 1c" without the cut as subject; "the memory hardly matters", "3 units is enough", "converged in the window"; that memory fades or lasts. **Also after them:** a steady state; a real channel, friction, a row; that cap or fading keeps the swirls alive; two independent confirmations.
 
 ## The lines
 | Line (section 3) | RT4x | Fires? |

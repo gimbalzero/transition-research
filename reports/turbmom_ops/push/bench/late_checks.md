@@ -51,7 +51,8 @@ RT1's word was given by its frozen rules and stays on its page. What changes is 
 | RT2x | Evariste | 19:12:26 | 038a5f57 | first launch; RTcheck matched; basis the same at all 150 births held |
 | RT5x | Leander | 19:12:00 | 038a5f57 | the same; basis the same at all 75 births held |
 | RT1w | Philibert | 19:12:11 | 038a5f57 | the same; from the start, no state loaded |
-| RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; from the message of Evariste, the new log lines not pushed yet |
+| RT2x, again | Evariste | 23:15:15 | 038a5f57 | the container restarted about 23:15 and stopped the run at t = 10.84; same command, resumed there; basis the same at all 150 births held; seen in the log (70714d51) |
+| RT2x, third | Evariste | 02:17:18, 27 December | 038a5f57 | the container restarted about 02:17 and stopped the run at t = 13.41; same command, resumed there; basis the same at all 150 births held; from the message of Evariste, log lines not pushed yet |
 
 ## Results, each entered after its guard line and WORD line were seen
 **RT5x, border 1e-8, to t = 20** (0ca0963c on `claude/push-rt5`; ended 00:05 UTC on 27 December, one launch, no restart; read 00:06). Row guard clear. **Word: "lives for 20 units"**, as RT1.
