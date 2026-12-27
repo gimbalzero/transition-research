@@ -1,0 +1,12 @@
+## noU2
+2
+case a N=7 steps=100: |second-order part, real paths|=0.44359; page (5)=0.44552; miss 9.42e-03; scaling eps vs eps/2 3.5e-04; zeroth order 1.8e-09
+    left out: {'h': np.float64(0.525), 'S': np.float64(0.187), 'Z': np.float64(0.27), 'D': np.float64(0.136), 'F': np.float64(0.58)}
+## noZlast
+1
+case a N=7 steps=100: |second-order part, real paths|=0.44359; page (5)=0.39266; miss 2.44e-01; scaling eps vs eps/2 3.5e-04; zeroth order 1.8e-09
+    left out: {'h': np.float64(0.58), 'S': np.float64(0.207), 'Z': np.float64(0.271), 'D': np.float64(0.295), 'F': np.float64(0.768)}
+## noZpart
+1
+case a N=7 steps=100: |second-order part, real paths|=0.44359; page (5)=0.43093; miss 1.00e-01; scaling eps vs eps/2 3.5e-04; zeroth order 1.8e-09
+    left out: {'h': np.float64(0.523), 'S': np.float64(0.154), 'Z': np.float64(0.271), 'D': np.float64(0.171), 'F': np.float64(0.642)}

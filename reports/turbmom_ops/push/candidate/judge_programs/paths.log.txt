@@ -1,0 +1,8 @@
+case a N=7 steps=100: |second-order part, real paths|=0.44359; page (5)=0.44359; miss 4.96e-08; scaling eps vs eps/2 3.5e-04; zeroth order 1.8e-09
+    left out: {'h': np.float64(0.528), 'S': np.float64(0.19), 'Z': np.float64(0.271), 'D': np.float64(0.134), 'F': np.float64(0.583)}
+case a N=10 steps=200: |second-order part, real paths|=0.44485; page (5)=0.44485; miss 5.13e-07; scaling eps vs eps/2 1.3e-03; zeroth order 1.0e-09
+    left out: {'h': np.float64(0.145), 'S': np.float64(0.281), 'Z': np.float64(0.458), 'D': np.float64(0.304), 'F': np.float64(0.682)}
+case b N=8 steps=200: |second-order part, real paths|=0.34681; page (5)=0.34681; miss 8.27e-08; scaling eps vs eps/2 4.6e-04; zeroth order 2.4e-09
+    left out: {'h': np.float64(0.376), 'S': np.float64(0.52), 'Z': np.float64(0.481), 'D': np.float64(0.409), 'F': np.float64(0.396)}
+case c N=8 steps=120: |second-order part, real paths|=0.11000; page (5)=0.11000; miss 3.29e-07; scaling eps vs eps/2 4.9e-04; zeroth order 5.2e-10
+    left out: {'h': np.float64(0.716), 'S': np.float64(0.703), 'Z': np.float64(0.268), 'D': np.float64(0.589), 'F': np.float64(0.495)}

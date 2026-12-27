@@ -233,7 +233,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigrun** | judge: can the next form give impossible averages from a possible start? | neutral | | done |
 | **Swanhild** | judge: from paths to places, forms A to C | neutral | | done |
 | **Dietlind** | the working candidate written in full for a plane channel | closures between walls | defines every symbol once, counts the cost | done |
-| **Irmtraud** | judge: the candidate's equations between walls | neutral | | at work |
+| **Irmtraud** | judge: the candidate's equations between walls | neutral | | done |
+| **Ragnhild** | how to read a swirl's memory between walls | moving frames, averages along paths | asks first what a real particle would do | at work |
+| **Mirela** | judge: audit of the measured memory of trios (called by Dashiell) | neutral | | at work |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |
 | **Alfhild** | judge: audit of the round start in shear | neutral | | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |

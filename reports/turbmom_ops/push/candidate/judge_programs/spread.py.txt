@@ -1,0 +1,15 @@
+"""B[D] for the spread along the stream: = [A,L], A = P a(y) P, a = -kx^2 <eta_x^2>/2. Its symmetric part has trace zero, so it feeds as much as it damps.
+Made-up <vv> = A0 (1-y^2)^4... , U made up; partners last / forget after tau. Largest growth rate of the operator L - hbar + [A,L] by age."""
+import sys; sys.argv=['x','0','0','a']; import numpy as np
+from paths import setup,Space
+for N in (10,16,24):
+    NU=1/50; kv=(1.,.7); G=setup(N,NU,[2.5,.6,-2.5,-.6],kv,kv,2*N+22); y,w,inv,D,U,U1,U2=G; S=Space(kv,N,NU,G)
+    vv=.05*(1-y*y)**4*(1+.3*y); tau=.5; hb=2.0
+    for t in (.5,1,2,4,8):
+        if t<=0: continue
+        last=vv*U1**2*t**4/4; forg=2*vv*U1**2*np.trapezoid(np.outer(np.exp(-np.linspace(0,t,801)/tau),np.ones(1))[:,0]*np.array([ (2*t**3-3*t*t*a+a**3)/6 for a in np.linspace(0,t,801)]),np.linspace(0,t,801))
+        o=[]
+        for s in (last,forg):
+            a=-.5*kv[0]**2*s; A=S.Q.conj().T@(S.w3[:,None]*(np.tile(a,3)[:,None]*S.Q)); C=A@S.L-S.L@A
+            H=(C+C.conj().T)/2; o+=[a.min(),np.linalg.eigvalsh(H).min(),np.linalg.eigvalsh(H).max(),abs(np.trace(H)),np.linalg.eigvals(S.L-hb*np.eye(2*N)+C).real.max()]
+        print(f"N={N} age {t}: partners last a_min {o[0]:.3g}, B[D] sym part {o[1]:.3g} to {o[2]:.3g} (trace {o[3]:.0e}), fastest rate {o[4]:.3g} | forget {o[5]:.3g}, {o[6]:.3g} to {o[7]:.3g}, fastest rate {o[9]:.3g}")

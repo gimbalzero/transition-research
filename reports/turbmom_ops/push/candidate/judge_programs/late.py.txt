@@ -1,0 +1,13 @@
+"""Late age. Real paths at finite eps against eps^2 * second order; what grows. Slowly fading partner (small nu)."""
+import sys; sys.argv=['x','0','0','a']; import numpy as np
+from paths import case
+N,T,steps=10,6.,1200
+C=case(N,1/150,[1.0,.0,-1.0],(1.,.7),(.3,-1.1),T,5,.0,1e-4,steps,every=100)
+S0=C['S'][0];nn=np.linalg.norm;y,w,inv,D,U,U1,U2=C['G'];pg=C['page']()
+runs={e:C['real'](e) for e in (0.,.05,.2)}
+print("age  |g0|  2nd-order/|g0|: page, real eps .05, real eps .2 | parts |PD|,|PZ|,|PS| over |g0| | max <eta_x^2>, max <eta_y^2> | exact path reading eps .2 over eps 0")
+ex=[]
+for i,(t,st,(Sx,Zx,Dx)) in enumerate(pg):
+    g0=nn(st[1]); W0=S0.pr(runs[0.][i][1]); a=[nn(S0.pr(runs[e][i][1])-W0)/e**2/g0 for e in (.05,.2)]
+    e2=2*abs(st[3])**2; ex.append((t,e2[0].max(),nn(S0.pr(Dx))/g0))
+    print(f"{t:.1f} {g0:.3f} | {nn(st[7].sum(0))/g0:.3f} {a[0]:.3f} {a[1]:.3f} | {nn(S0.pr(Dx))/g0:.3f} {nn(S0.pr(Zx))/g0:.3f} {nn(S0.pr(Sx))/g0:.3f} | {e2[0].max():.3f} {e2[1].max():.3f} | {nn(S0.pr(runs[.2][i][1]))/nn(W0):.3f}",flush=True)

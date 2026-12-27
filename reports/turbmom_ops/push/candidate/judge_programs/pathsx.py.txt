@@ -1,0 +1,114 @@
+"""Irmtraud. Real paths against the page's (4)-(8). Real fluid particles are moved in U + eps*u +- del*v; nothing is expanded on that side.
+Other side: the page's (4) to (8) typed from the page, linear answers inside, (5) integrated to g2."""
+import numpy as np, sys
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm
+def setup(N,NU,Uc,kv,qv,M):
+    y,w=Lg.leggauss(M); V=Lg.legvander(y,M-1); inv=(V*w[:,None]).T*((2*np.arange(M)+1)/2)[:,None]
+    dV=np.array([Lg.legval(y,Lg.legder(np.eye(M)[i])) if i else 0*y for i in range(M)]).T; D=dV@inv
+    return y,w,inv,D,Lg.legval(y,Uc),Lg.legval(y,Lg.legder(Uc)),Lg.legval(y,Lg.legder(Uc,2))
+class Space:
+    def __init__(s,kap,N,NU,G):
+        y,w,inv,D,U,U1,U2=G; a,b=kap; K2=a*a+b*b; s.kap=kap; rows=[]
+        for n in range(N):
+            p=Lg.legval(y,np.eye(N)[n]); v=(1-y*y)**2*p; dv=D@v
+            rows.append(np.r_[1j*a*dv/K2,v,1j*b*dv/K2]); z=(1-y*y)*p; rows.append(np.r_[-1j*b*z,0*y,1j*a*z])
+        s.w3=np.tile(w,3); A=np.array(rows).T*np.sqrt(s.w3)[:,None]; A/=np.linalg.norm(A,axis=0)
+        s.Q=np.linalg.qr(A)[0]/np.sqrt(s.w3)[:,None]          # columns: fields at nodes
+        s.n=2*N; M=len(y); s.leg=np.einsum('jm,cmn->cjn',inv,s.Q.reshape(3,M,-1)) # Legendre coefficients
+        f=s.Q.reshape(3,M,-1); g=-1j*a*U[:,None]*f+NU*(np.einsum('ml,cln->cmn',D@D,f)-K2*f); g[0]-=U1[:,None]*f[1]
+        s.L=s.Q.conj().T@(s.w3[:,None]*g.reshape(3*M,-1)); s.M=M
+    def pr(s,g): return s.Q.conj().T@(s.w3*g.reshape(-1))
+    def f(s,c): return (s.Q@c).reshape(3,s.M)
+    def at(s,c,Vy): return np.einsum('pj,cj->cp',Vy,s.leg@c)
+def case(N,NU,Uc,kv,qv,T,seed,eps,dele,steps,M=None,verbose=True,every=None):
+    kv=np.array(kv);qv=np.array(qv); M=M or 2*N+22; G=setup(N,NU,Uc,kv,qv,M); y,w,inv,D,U,U1,U2=G
+    S={n:Space(kv+n*qv,N,NU,G) for n in (-2,-1,0,1,2)}; Sq=Space(qv,N,NU,G)
+    rng=np.random.default_rng(seed); r=lambda: (rng.normal(size=2*N)+1j*rng.normal(size=2*N))*np.exp(-.25*np.arange(2*N))
+    c0=expm(Sq.L*.15)@r(); f0=expm(S[0].L*.15)@r(); c0/=np.linalg.norm(c0); f0/=np.linalg.norm(f0)
+    Us=np.array(Uc)
+    def grad(f,k): return np.array([1j*k[0]*f,f@D.T,1j*k[1]*f])
+    def adv(a,f,k): return np.einsum('im,icm->cm',a,grad(f,k))
+    def br(a,ka,b,kb): return adv(a,b,kb)+adv(b,a,ka)
+    def hess(a,b,f,k):
+        g=grad(f,k); H=np.array([1j*k[0]*g,np.einsum('icl,ml->icm',g,D),1j*k[1]*g]); return np.einsum('im,jm,ijcm->cm',a,b,H)
+    # ---------- real particles
+    nk,nq=4,8; pk=2*np.pi*np.arange(nk)/nk+.1; pq=2*np.pi*np.arange(nq)/nq+.2
+    PK,PQ,Y0=[a.ravel() for a in np.meshgrid(pk,pq,y,indexing='ij')]
+    def vel(X,cu,cv,e,d):
+        fk,fq,Y=X; Vy=Lg.legvander(Y,M-1); up=2*e*np.real(Sq.at(cu,Vy)*np.exp(1j*fq))
+        vv=0
+        for n in cv: vv=vv+np.real(S[n].at(cv[n],Vy)*np.exp(1j*(fk+n*fq)))
+        return up+d*vv, Lg.legval(Y,Us)
+    def dX(X,cu,cv,e,d):
+        a,Ux=vel(X,cu,cv,e,d); t=a[0]+Ux; return np.array([kv[0]*t+kv[1]*a[2],qv[0]*t+qv[1]*a[2],a[1]])
+    pus=Sq
+    def dyn(cu,cv,e):
+        up=Sq.f(cu); um=up.conj(); fv={n:S[n].f(cv[n]) for n in cv}; o={}
+        for n in cv:
+            z=S[n].L@cv[n]
+            if e:
+                if n-1 in cv: z=z-e*S[n].pr(br(up,qv,fv[n-1],S[n-1].kap))
+                if n+1 in cv: z=z-e*S[n].pr(br(um,-qv,fv[n+1],S[n+1].kap))
+            o[n]=z
+        return Sq.L@cu,o
+    def real(e):
+        cu=c0.copy(); cv={n:(f0.copy() if n==0 else np.zeros(2*N,complex)) for n in S}
+        X=[np.array([PK,PQ,Y0]) for _ in (0,1)]; h=T/steps; out=[]
+        ds=(dele,-dele)
+        def F(st):
+            cu,cv,X=st; a,b=dyn(cu,cv,e); return a,b,[dX(X[i],cu,cv,e,ds[i]) for i in (0,1)]
+        def add(st,k,h): return st[0]+h*k[0],{n:st[1][n]+h*k[1][n] for n in st[1]},[st[2][i]+h*k[2][i] for i in (0,1)]
+        st=(cu,cv,X)
+        def read(st,t):
+            a=[vel(st[2][i],st[0],st[1],e,ds[i])[0] for i in (0,1)]; wv=(a[0]-a[1])/(2*dele)
+            ph=np.exp(-1j*(PK+kv[0]*Lg.legval(Y0,Us)*t)); W=2*(wv*ph).reshape(3,nk*nq,M).mean(1); return W, st[1][0]
+        for i in range(steps):
+            k1=F(st);k2=F(add(st,k1,h/2));k3=F(add(st,k2,h/2));k4=F(add(st,k3,h))
+            k=(k1[0]+2*k2[0]+2*k3[0]+k4[0],{n:k1[1][n]+2*k2[1][n]+2*k3[1][n]+k4[1][n] for n in S},[k1[2][j]+2*k2[2][j]+2*k3[2][j]+k4[2][j] for j in (0,1)])
+            st=add(st,k,h/6)
+            if every and (i+1)%every==0: out.append(((i+1)*h,)+read(st,(i+1)*h))
+        return out if every else read(st,T)
+    # ---------- the page
+    ks={1:kv+qv,-1:kv-qv}
+    def ex(a): z=np.zeros((3,M),complex); z[0]=a; return z
+    names=['h','S','Z','D','F']
+    def page_rhs(st):
+        cu,g0,v,eta,ep,e1,d,g2=st; u={1:Sq.f(cu)};u[-1]=u[1].conj(); et={1:eta,-1:eta.conj()}; gf=S[0].f(g0)
+        mv=lambda a,k: -1j*k[0]*U*a+ex(U1*a[1])        # what J does
+        dv={};de1={};F0=0;dd=ex(U1*d[1])
+        Lam=lambda sp,c: sp.f(sp.L@c)+1j*sp.kap[0]*U*sp.f(c)
+        lu={1:Lam(Sq,cu)};lu[-1]=lu[1].conj(); lg=Lam(S[0],g0)
+        hh=0;Sx=Sh=Zx=Zh=Dx=Dh=0
+        for s in (1,-1):
+            sp=S[s]; n=br(u[s],s*qv,gf,kv); dv[s]=sp.L@v[s]-sp.pr(n); vf=sp.f(v[s])
+            de1[s]=mv(e1[s],ks[s])+vf+adv(et[s],gf,kv)+adv(ep,u[s],s*qv)+ex(ep[1]*et[s][1]*U2)
+            dd=dd+adv(et[-s],u[s],s*qv)+ex(.5*et[s][1]*et[-s][1]*U2); F0=F0+adv(u[-s],u[s],s*qv)
+            hh=hh-S[0].pr(adv(et[-s],n-sp.f(sp.pr(n)),ks[s]))
+            Sx=Sx+adv(et[-s],vf,ks[s]); Sh=Sh+adv(et[-s],Lam(sp,v[s]),ks[s])
+            z=lambda q_: adv(e1[s],q_[-s],-s*qv)+hess(ep,et[s],q_[-s],-s*qv)
+            Zx=Zx+z(u);Zh=Zh+z(lu)
+            Dx=Dx+.5*hess(et[s],et[-s],gf,kv);Dh=Dh+.5*hess(et[s],et[-s],lg,kv)
+        Dx=Dx+adv(d,gf,kv);Dh=Dh+adv(d,lg,kv)
+        B=lambda x,xh: S[0].pr(xh-1j*kv[0]*U*x)-S[0].L@S[0].pr(x)
+        src=[-hh,B(Sx,Sh),B(Zx,Zh),B(Dx,Dh),S[0].pr(adv(ep,F0,(0,0)))]
+        return [Sq.L@cu,S[0].L@g0,dv,mv(eta,qv)+u[1],mv(ep,kv)+gf,de1,dd,g2@S[0].L.T+np.array(src)],(Sx,Zx,Dx)
+    def page():
+        z=np.zeros((3,M),complex); st=[c0,f0,{1:0*c0,-1:0*c0},z,z,{1:z,-1:z},z,np.zeros((5,2*N),complex)]; h=T/steps; out=[]
+        add=lambda a,k,h:[{n:a[i][n]+h*k[i][n] for n in a[i]} if isinstance(a[i],dict) else a[i]+h*k[i] for i in range(8)]
+        for i in range(steps):
+            k1=page_rhs(st)[0];k2=page_rhs(add(st,k1,h/2))[0];k3=page_rhs(add(st,k2,h/2))[0];k4=page_rhs(add(st,k3,h))[0]
+            for c,k in ((1,k1),(2,k2),(2,k3),(1,k4)): st=add(st,k,c*h/6)
+            if every and (i+1)%every==0: out.append(((i+1)*h,st,page_rhs(st)[1]))
+        return out if every else (st,page_rhs(st)[1])
+    return dict(rhs=page_rhs,S=S,Sq=Sq,G=G,real=real,page=page,names=names,D=D)
+if __name__=='__main__':
+    N=int(sys.argv[1]); steps=int(sys.argv[2]); which=sys.argv[3]
+    A=dict(a=(1/40,[2.5,.6,-2.5,-.6],(1.,.7),(.6,-1.1),.6,5),b=(1/25,[.5,3.,1.,-1.2,-.7],(.8,-.5),(-1.3,.9),.8,11),c=(1/40,[0.,0.],(1.,.7),(.6,-1.1),.6,5))[which]
+    NU,Uc,kv,qv,T,seed=A
+    e=.04;C=case(N,NU,Uc,kv,qv,T,seed,e,1e-4,steps); S0=C['S'][0]
+    R=[C['real'](x)[0] for x in (0,e,e/2)]
+    a,b=[(R[i]-R[0])/x**2 for i,x in ((1,e),(2,e/2))]; W2=S0.pr((4*b-a)/3); st,_=C['page'](); g=st[7]
+    nn=np.linalg.norm
+    print(f"case {which} N={N} steps={steps}: |second-order part, real paths|={nn(W2):.5f}; page (5)={nn(g.sum(0)):.5f}; miss {nn(W2-g.sum(0))/nn(W2):.2e}; scaling eps vs eps/2 {nn(S0.pr(a-b))/nn(W2):.1e}; zeroth order {nn(S0.pr(R[0])-st[1]):.1e}")
+    print("    left out:",{n:round(nn(W2-g.sum(0)+g[i])/nn(W2),3) for i,n in enumerate(C['names'])},flush=True)

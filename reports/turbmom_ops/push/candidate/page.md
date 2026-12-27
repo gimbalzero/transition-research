@@ -1,4 +1,12 @@
 # The working candidate written out for a plane channel (Dietlind, 27 December 2026)
+**JUDGED (Irmtraud, `judge/push_candidate_walls_derivation.md`, 27 December 2026): SOUND WITH LIMITS as a hint; not ready to freeze or to program.** (4) to (8) are right at second order between walls with linear answers inside (two hands). These words replace the text below where they differ:
+- Line 1: "It can be written on one page except for: L on fields that slip, the cap at empty motions and for small steps, the last age, and which solution counts."
+- Line 3, add: "With steady partners the answer also keeps a part that doesn't fade, because the nudged path ends at another height."
+- Walls: "With linear answers eta = eta' = 0 on the walls. With full answers only their wall-normal parts vanish."
+- D: "At every moment it feeds some motions as it damps others; in our list only reading at fixed places is known to remove it."
+- Cheaper road, add: "for 22 rounds 19 to 25 and 50 to 63".
+- The two sentences don't cover all that is assumed: six more statements and eight gaps are listed in the ruling (points 4 and 5).
+
 **HINT: one hand, unjudged, no evidence for or against.** Read at f4acecec, the bench's handover at `origin/claude/push-bench`. Nothing was solved for a flow.
 [NF] = `push/next-form/page.md`, judged with limits. [1c] = form 1c, `pieces/exact_motion/equation.md` and `walls.md` at 6cd3a875; its cap `judge/exact_motion_form_1c_derivation.md`, `push/bench/no_border.md`. **NEW** = first written here.
 

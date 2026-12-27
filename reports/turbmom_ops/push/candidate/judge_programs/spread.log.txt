@@ -1,0 +1,15 @@
+N=10 age 0.5: partners last a_min -0.0027, B[D] sym part -0.00098 to 0.00098 (trace 8e-19), fastest rate -2.24 | forget -0.00211, -0.000765 to 0.000765, fastest rate -2.24
+N=10 age 1: partners last a_min -0.0432, B[D] sym part -0.0157 to 0.0157 (trace 1e-17), fastest rate -2.24 | forget -0.0272, -0.00988 to 0.00988, fastest rate -2.24
+N=10 age 2: partners last a_min -0.692, B[D] sym part -0.251 to 0.251 (trace 2e-16), fastest rate -2.29 | forget -0.308, -0.112 to 0.112, fastest rate -2.25
+N=10 age 4: partners last a_min -11.1, B[D] sym part -4.01 to 4.01 (trace 3e-15), fastest rate -1.98 | forget -3.02, -1.09 to 1.09, fastest rate -2.36
+N=10 age 8: partners last a_min -177, B[D] sym part -64.2 to 64.2 (trace 5e-14), fastest rate 16.3 | forget -26.8, -9.71 to 9.71, fastest rate -0.512
+N=16 age 0.5: partners last a_min -0.00272, B[D] sym part -0.000963 to 0.000963 (trace 9e-19), fastest rate -2.24 | forget -0.00212, -0.000752 to 0.000752, fastest rate -2.24
+N=16 age 1: partners last a_min -0.0435, B[D] sym part -0.0154 to 0.0154 (trace 1e-17), fastest rate -2.24 | forget -0.0274, -0.00971 to 0.00971, fastest rate -2.24
+N=16 age 2: partners last a_min -0.696, B[D] sym part -0.247 to 0.247 (trace 2e-16), fastest rate -2.29 | forget -0.31, -0.11 to 0.11, fastest rate -2.25
+N=16 age 4: partners last a_min -11.1, B[D] sym part -3.94 to 3.94 (trace 4e-15), fastest rate -2.33 | forget -3.04, -1.08 to 1.08, fastest rate -2.32
+N=16 age 8: partners last a_min -178, B[D] sym part -63.1 to 63.1 (trace 6e-14), fastest rate 4.1 | forget -27, -9.54 to 9.54, fastest rate -3.6
+N=24 age 0.5: partners last a_min -0.00273, B[D] sym part -0.000966 to 0.000966 (trace 2e-19), fastest rate -2.24 | forget -0.00213, -0.000754 to 0.000754, fastest rate -2.24
+N=24 age 1: partners last a_min -0.0436, B[D] sym part -0.0155 to 0.0155 (trace 3e-18), fastest rate -2.24 | forget -0.0275, -0.00974 to 0.00974, fastest rate -2.24
+N=24 age 2: partners last a_min -0.698, B[D] sym part -0.247 to 0.247 (trace 4e-17), fastest rate -2.29 | forget -0.311, -0.11 to 0.11, fastest rate -2.25
+N=24 age 4: partners last a_min -11.2, B[D] sym part -3.96 to 3.96 (trace 7e-16), fastest rate -4.14 | forget -3.05, -1.08 to 1.08, fastest rate -2.44
+N=24 age 8: partners last a_min -179, B[D] sym part -63.3 to 63.3 (trace 1e-14), fastest rate 2.18 | forget -27, -9.57 to 9.57, fastest rate -5.12

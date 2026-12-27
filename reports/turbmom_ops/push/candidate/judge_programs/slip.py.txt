@@ -1,0 +1,13 @@
+import sys; sys.argv=['x','0','0','a']; import numpy as np
+from paths import case
+from numpy.polynomial import legendre as Lg
+kv=np.array((1.,.7));K2=kv@kv
+for N,st in ((7,100),(10,200),(14,400)):
+    C=case(N,1/40,[2.5,.6,-2.5,-.6],kv,(.6,-1.1),.6,5,0,1e-4,st); s,(Sx,Zx,Dx)=C['page'](); y,w,inv,D,*_=C['G']; X=Sx+Zx+Dx; S0=C['S'][0]
+    # continuous P: X - grad phi, phi' = X_y at the walls (Legendre-tau)
+    M=len(y);E=np.array([[1,-1]]).T; end=lambda x: Lg.legvander(np.array([x]),M-1)@inv
+    div=1j*kv[0]*X[0]+X[1]@D.T+1j*kv[1]*X[2]
+    A=np.vstack([D@D-K2*np.eye(M),1e3*end(1.)@D,1e3*end(-1.)@D]);b=np.r_[div,1e3*end(1.)@X[1],1e3*end(-1.)@X[1]]
+    phi=np.linalg.lstsq(A,b,rcond=None)[0]; PX=X-np.array([1j*kv[0]*phi,phi@D.T,1j*kv[1]*phi])
+    wall=lambda f:[float(np.abs(end(x)@f[i])[0]) for x in (-1.,1.) for i in range(3)]
+    print(N,"X at walls",np.round(wall(X),7),"P X at walls (x,y,z low; x,y,z up)",np.round(wall(PX),5),"|PX|",round(float(np.sqrt((w*abs(PX)**2).sum())),4),"| no-slip projection differs from it by",round(float(np.sqrt((w*abs(PX-S0.f(S0.pr(X)))**2).sum()/(w*abs(PX)**2).sum())),4),"| size of L P X in the modes",round(float(np.linalg.norm(S0.L@S0.pr(X))),3))

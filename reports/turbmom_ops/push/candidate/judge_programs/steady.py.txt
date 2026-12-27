@@ -1,0 +1,31 @@
+"""Steadily and independently kicked partners (sum over birth times), linear answers, page's (4)-(8). Does the second-order answer die when the nudge has died?"""
+import sys; sys.argv=['x','0','0','a']; import numpy as np
+from pathsx import case
+N=6; kv=(float(0),1.5); nu=1/8
+def run(T,h,kx,parts=False):
+    C=case(N,nu,[2.,.3,-2.,-.3],(kx,1.5),(1.1,-.6),1,3,0,0,1); S0=C['S'][0]; Lq=C['Sq'].L; rhs=C['rhs']; y,w,inv,D,U,U1,U2=C['G']; M=len(y)
+    rng=np.random.default_rng(4); r=lambda:(rng.normal(size=2*N)+1j*rng.normal(size=2*N))*np.exp(-.25*np.arange(2*N))
+    from scipy.linalg import expm
+    c=expm(Lq*.1)@r(); c/=np.linalg.norm(c); f=expm(S0.L*.1)@r(); f/=np.linalg.norm(f)
+    z=np.zeros((3,M),complex); n=int(round(T/h)); db=.25; m=int(round(db/h)); tot={}
+    add=lambda a,k,hh:[{q:a[i][q]+hh*k[i][q] for q in a[i]} if isinstance(a[i],dict) else a[i]+hh*k[i] for i in range(8)]
+    def go(st,i0):
+        for i in range(i0,n+1):
+            if i%int(round(1/h))==0: tot.setdefault(i,0); tot[i]=tot[i]+db*st[7].sum(0); G0[i]=st[1]; EP[i]=st[4]
+            k1=rhs(st)[0];k2=rhs(add(st,k1,h/2))[0];k3=rhs(add(st,k2,h/2))[0];k4=rhs(add(st,k3,h))[0]
+            for q,k in ((1,k1),(2,k2),(2,k3),(1,k4)): st=add(st,k,q*h/6)
+    G0={};EP={}; e0=np.zeros((5,2*N),complex)
+    for j in range(16): go([expm(Lq*db*(j+.5))@c,f,{1:0*c,-1:0*c},z,z,{1:z,-1:z},z,e0],0)      # born before the nudge
+    # nudge alone first, then births later
+    st=[0*c,f,{1:0*c,-1:0*c},z,z,{1:z,-1:z},z,e0]
+    mids={}
+    for i in range(n+1):
+        if (i-m//2)%m==0 and i>=m//2: mids[i]=(st[1].copy(),st[4].copy())
+        k1=rhs(st)[0];k2=rhs(add(st,k1,h/2))[0];k3=rhs(add(st,k2,h/2))[0];k4=rhs(add(st,k3,h))[0]
+        for q,k in ((1,k1),(2,k2),(2,k3),(1,k4)): st=add(st,k,q*h/6)
+    for i,(g,ep) in mids.items(): go([c,g,{1:0*c,-1:0*c},z,ep,{1:z,-1:z},z,e0],i)
+    # by hand: P eta'_y dV/dy, V = int <eta.grad u> of the partners, steady
+    V=0; cu=c.copy(); et=z; dt=h
+    print(f"kx={kx} step {h}: age, |g0|, second-order answer")
+    for i in sorted(tot): print(f"   {i*h:.0f}  {np.linalg.norm(G0[i]):.2e}  {np.linalg.norm(tot[i]):.4e}")
+for kx in (0.,1.): run(8,.025,kx)
