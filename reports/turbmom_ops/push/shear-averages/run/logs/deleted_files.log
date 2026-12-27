@@ -1,0 +1,54 @@
+Local files with averages (R, Y) of this item, deleted after the audit (C1). One line per folder: sha256 of the sorted list of 'sha256  name' of its files, joined by newlines.
+bdd2ee1aab7ec492e3b81b7930e6c355e5e97784ca36ee241180a18e4497e9f1     24 files  data: (top) boot
+d4ff05b4df315818c00732bc476b22595134914e3829f08aad890c650bfc99f0    240 files  data: (top) closure
+6a2468082e7add6479e4e7a1bc5efca58907f507525b75922466c66fb3a04749     16 files  data: (top) early
+5f8a76346a7a16413b6e0d7bf578047ed6d302830f0847972fc135e45fbb5d24     16 files  data: (top) earlyall
+a5f6f4791e7a602bc0814ccc0f551d976f1f661b50a47b80af328475085646e1    640 files  data: draws_II_1_0_1_0.125_c8
+737435e07b7edc70ba88ea81a50dfc262abe88cea0ba773b0535cc7b1d4a0b84    160 files  data: draws_II_1_0_1_1.5
+8752808cb7531b430d799292e00ca0d3867cfefbbca3b9be45f314f0066999e3      4 files  data: draws_II_1_0_2_1.5
+13c6998690507c890e615ee6b1c92b4b3fe1fab29738bf01514c166e7850ebee    160 files  data: draws_II_1_2_1_1.5
+69c05251c64113c5126887d4577a2ad030e2ae6b05441f677087ebe4c3143e53    160 files  data: draws_II_1_2_1_1.5_low
+b16c5504400fc8a4203bd1bc84a0f88b3c962e9d0e07ff0e9f068d9d870a12f9      4 files  data: draws_II_1_2_2_1.5
+c22712dc67d142f294d05ea520cebacf6b350fff7da57a99cf789ceb56c35004      4 files  data: draws_II_1_2_2_1.5_low
+97e3821fbd4398be8cd2087671cac1ac41577b3d4f1f4dc1eeffaaf6e1a1c577    640 files  data: draws_II_1_4_1_0.125_c8
+a207603e12627b2291e5f95edd4522c9448d091f79338de4ed0f7374e0aba2ea    160 files  data: draws_II_1_4_1_1.5
+93984dafa2092a36916e829cd6341979c8d295a0b219332d57517932eff65b7e    160 files  data: draws_II_1_4_1_1.5_low
+de18b8fe77e4c9ae9a9cd4a6ff3871aa3c0574955655209cb4a70848beb51ca8      4 files  data: draws_II_1_4_2_1.5
+aad450bd89d651d0b198579b565e5b34ce382083fac6402476819643dbf9bab7      4 files  data: draws_II_1_4_2_1.5_low
+408af93e40ba3e1df1e6515d900fa5e88fdfe3eddb1872ae5188983ed9ad49aa     80 files  data: draws_II_2_0_1_1.5
+47b00c2dd9cb6328abdaa169bae49e6cfa93d58d2f9df0bf31ebe9ec67c622dd      4 files  data: draws_II_2_0_2_1.5
+e00630085cdb358075a026fa62aa7619bf698e653651546a4f8434b9a6b779d8     80 files  data: draws_II_2_2_1_1.5
+465ca9f9a8e50c01c1baf65b516a53ca04af12e804029c23815e84b23cad9bfa     80 files  data: draws_II_2_2_1_1.5_low
+d06ec6d9609fe0e063406754af52b81d91a462d345590fdf539fbc3523a9faf6      4 files  data: draws_II_2_2_2_1.5
+870221180031567dcda542e3da9b4d797abbc4b014575eef3aa780c04194d647      4 files  data: draws_II_2_2_2_1.5_low
+4e8bbc48705177afe10a10b0ce17422e6d68667dd62be79b5077cdc886ff9f75     80 files  data: draws_II_2_4_1_1.5
+18b1a88b0020700b444f9734443079e408f46d66b142fb4a0ce7dc7e98c7cac3     80 files  data: draws_II_2_4_1_1.5_low
+5439f22bdf40c95d8939302b800af264ff9c31fb835720002cad5b436c472609      4 files  data: draws_II_2_4_2_1.5
+40f47a867ee33374376a7af0dbc6b11c56cbf86c484766d7ecc973a5569418ce      4 files  data: draws_II_2_4_2_1.5_low
+cd8422e0ec900b2ae5ec591cc4d64ac4b402472d60325d7e53e0ef1e93e00ad8    160 files  data: draws_I_1_0_1_0.125
+4f6bee10e1deec4965629cfce4f45281f93dd988d09ac47d129b1c7303844e21    640 files  data: draws_I_1_0_1_0.125_c8
+b2dce8f033d16114abae8681b3ad77810099853e5da3e94d3a5b1d64780c5924    160 files  data: draws_I_1_0_1_1.5
+e5d4957c8eed5427c17cb546130a5ba6d875f6e6294461d8378a12d5d7686c09      4 files  data: draws_I_1_0_2_1.5
+d3422fbd6dc7955abb7c591149491273f049f66d05683d58b6bd1a470dcf73e8    160 files  data: draws_I_1_2_1_1.5
+d3b7898ca3f39ac2fcfa1cd8ab5a636b35d1c7699ff844cba90067b9d3397820    160 files  data: draws_I_1_2_1_1.5_low
+dd2b4e7ea12bf93b638feed78c0826451c0d70255ad01826b7846a808650d3f4      4 files  data: draws_I_1_2_2_1.5
+9404580bb7481efa397c57668fb321ffb176eb9e0fa2bfb39be945bc04057019      4 files  data: draws_I_1_2_2_1.5_low
+2b82b4c873375183927a0f454022579bbefedda9d705ad8034d004181e093a83    640 files  data: draws_I_1_4_1_0.125_c8
+7ec27b8eaa1205d2203c75590046e308c55e26383b9fba40f477c13d620557e0    160 files  data: draws_I_1_4_1_1.5
+8e1d4f37dd4491f67d2a4d2c1549ca99a8c9b782d62b21a689ec6c3626cdd911    160 files  data: draws_I_1_4_1_1.5_low
+cef9f4fac2d85c607c1f2c3085e0373aec052105f2362e108372d3de6ffbd3fd      4 files  data: draws_I_1_4_2_1.5
+f5fff91e7c2497637024cb1c099435cbcc0c0ddcb592dbb899c581ae98a9c409      4 files  data: draws_I_1_4_2_1.5_low
+6c64382fc0c12765ee4bb9663b7e93ad612de5767cdd9dc0ce1a3de1f133a89d     80 files  data: draws_I_2_0_1_1.5
+56a1b10f160c1a89a086fcf418b7754244780dd3cf893997e9fdb43c79970204      4 files  data: draws_I_2_0_2_1.5
+7aff2777f7c6ada77a86fa737e80c7cc064bffdfb24796b180baca49ea26bee7     80 files  data: draws_I_2_2_1_1.5
+79200f1af32e702ad3fc303af9680c3246cc677faa2fc710f59a1681b4f7fdb5     80 files  data: draws_I_2_2_1_1.5_low
+4c67d4a85a30eb91d126a062126bb11fc368052807e3c0beec6c560b36006649      4 files  data: draws_I_2_2_2_1.5
+3bc5fc057bb8c053b5597ea81f4406e399aee5d5116be896752bb90ada6034b4      4 files  data: draws_I_2_2_2_1.5_low
+c5e46d537aff8924147ca29959001f4bd7e3d19fa3a8d1fb8b866c80ca93b631     80 files  data: draws_I_2_4_1_1.5
+13f6e34481077f10a06f30cfec326fb4ea4da11f5df01c74eb695d071c7cbcdf     80 files  data: draws_I_2_4_1_1.5_low
+a458191d74a2897618d8d169c0bca76f5c5b8d85be52dbf9ba6ae92e6f402ff7      4 files  data: draws_I_2_4_2_1.5
+a1afb9c34b7132614ed15dc71b63652cba07c894b70a0d8135d701bdb3c29f2b      4 files  data: draws_I_2_4_2_1.5_low
+2872eadd6734f4663b35fc3851e0606a52f64eddb7da52a5bd60c1e38d196018      8 files  scratch: trial
+ce54d9d46731667e64903a5b2e82f336d76f88652718cefa9ea0dc358aedc142    160 files  scratch: trial/draws_I_1_0_1_0.125
+6e0801c9f2c67d00da3d5b29628eb28a0a333bfafd426b41e925b098a7e225ae      8 files  scratch: trial/draws_I_2_0_1_0.125
+all: 5672 files, 5333622f3afbe6f83c61ad438d4b2265aa16f1f9173f9f8c3a20cb1ebbe6fee9
