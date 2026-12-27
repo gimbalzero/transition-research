@@ -548,3 +548,4 @@ The nightly 52092783840 failed on AVX2 in two lanes. No code change is behind ei
 - `turbmom_r106_R0.py` (three lines): both S-A jets stop at the cap of 4000 iterations, already marked NOT CONVERGED where quoted, and one k-omega row differs by 1.3e-9 against the script's own 1e-9. It gets a
   class reference from a full emulated run, as R5 did; until that is in, the R0 lane fails on AVX2 runners.
 The tolerance is unchanged in both.
+The reference is in (2026-12-27): `turbmom_r106_R0.x86v3-haswell.log` is the full emulated run, resumable from finished jobs saved whole; its three lines beyond the tolerance (the S-A plane-wake loop line and the k-omega and S-A comparison lines) equal those GitHub printed in that nightly.
