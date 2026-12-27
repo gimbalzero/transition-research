@@ -1,0 +1,8 @@
+pairs 5 S 2.0 all legs | 120: -2e+17 first at t 0.93 | 240: -5e+71 first at t 1.11 | 480: -3e+84 first at t 1.11 12s
+pairs 18 S 2.0 all legs | 120: -5e+53 first at t 2.25 | 240: -3e+21 first at t 2.58 | 480: -3e+87 first at t 2.66 27s
+trio 4 S 2.0 all legs | 120: -3e-05 first at t 1.83 | 240: -1e-06 first at t 1.83 | 480: 2e-07 first at t 0.00 34s
+pairs 2 S 2.0 afresh | 120: -6e+01 first at t 2.70 | 240: 3e-08 first at t 0.00 | 480: 3e-08 first at t 0.00 46s
+pairs 5 S 2.0 afresh | 120: -1e+109 first at t 0.62 | 240: -2e-04 first at t 1.46 | 480: 7e-26 first at t 0.00 52s
+pairs 18 S 2.0 afresh | 120: -5e+95 first at t 2.12 | 240: 5e-09 first at t 0.00 | 480: 5e-09 first at t 0.00 59s
+trio 12 S 2.0 afresh | 120: -1e+150 first at t 2.60 | 240: 6e-05 first at t 0.00 | 480: 6e-05 first at t 0.00 62s
+trio 33 S 2.0 afresh | 120: -inf first at t 2.48 | 240: 1e-03 first at t 0.00 | 480: 1e-03 first at t 0.00 66s

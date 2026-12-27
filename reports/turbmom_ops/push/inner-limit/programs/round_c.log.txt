@@ -1,0 +1,25 @@
+W 2 S 1 no limit                       J  48  1e-03: yes, t 1.18 | 1e-04: yes, t 1.00 | 1e-06: yes, t 1.00 | push limit 0 of 48, sum 3e-16, 2 s
+W 2 S 1 no limit                       J  96  1e-03: yes, t 1.15 | 1e-04: yes, t 1.00 | 1e-06: yes, t 1.00 | push limit 0 of 96, sum 3e-16, 7 s
+W 2 S 1 1c cap (answer too)            J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 3e-16, 1 s
+W 2 S 1 1c cap (answer too)            J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 3e-16, 5 s
+W 2 S 1 average legs                   J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 1 average legs                   J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 4e-16, 6 s
+W 2 S 1 all legs                       J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 1 all legs                       J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 3e-16, 5 s
+W 2 S 1 all legs + push if gain takes  J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 1 all legs + push if gain takes  J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 3e-16, 6 s
+W 2 S 1 average + push if gain takes   J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 1 average + push if gain takes   J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 4e-16, 6 s
+W 2 S 1 afresh, past shapes            J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-15, 1 s
+W 2 S 1 afresh, past shapes            J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 2e-15, 5 s
+W 2 S 2 no limit                       J  48  1e-03: yes, t 1.75 | 1e-04: yes, t 1.62 | 1e-06: yes, t 1.62 | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 2 no limit                       J  96  1e-03: yes, t 1.68 | 1e-04: yes, t 1.62 | 1e-06: yes, t 1.56 | push limit 0 of 96, sum 3e-16, 5 s
+W 2 S 2 1c cap (answer too)            J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 2e-16, 1 s
+W 2 S 2 1c cap (answer too)            J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 4e-16, 5 s
+W 2 S 2 average legs                   J  48  1e-03: no | 1e-04: no | 1e-06: yes, t 4.99 | push limit 0 of 48, sum 4e-16, 1 s
+W 2 S 2 average legs                   J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 5.30 | push limit 0 of 96, sum 3e-16, 5 s
+W 2 S 2 all legs                       J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 4e-16, 1 s
+W 2 S 2 all legs                       J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 5e-16, 5 s
+W 2 S 2 all legs + push if gain takes  J  48  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 48, sum 4e-16, 2 s
+W 2 S 2 all legs + push if gain takes  J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 5e-16, 7 s
+W 2 S 2 average + push if gain takes   J  48  1e-03: no | 1e-04: yes, t 5.49 | 1e-06: yes, t 4.99 | push limit 3 of 48, sum 3e-16, 2 s

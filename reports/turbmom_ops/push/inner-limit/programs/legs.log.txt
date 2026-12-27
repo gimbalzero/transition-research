@@ -1,0 +1,4 @@
+r 1e-02  average leg/sqrt r: max 1.000 (bound 1) | answer leg/sqrt r: max 3.16 (bound 1/sqrt(least of R(s)) <= 3.16) | uncapped answer leg/sqrt r: median 12
+r 1e-04  average leg/sqrt r: max 1.000 (bound 1) | answer leg/sqrt r: max 3.16 (bound 1/sqrt(least of R(s)) <= 3.16) | uncapped answer leg/sqrt r: median 119
+r 1e-06  average leg/sqrt r: max 1.000 (bound 1) | answer leg/sqrt r: max 3.16 (bound 1/sqrt(least of R(s)) <= 3.16) | uncapped answer leg/sqrt r: median 1191
+r 1e-08  average leg/sqrt r: max 1.005 (bound 1) | answer leg/sqrt r: max 3.16 (bound 1/sqrt(least of R(s)) <= 3.16) | uncapped answer leg/sqrt r: median 11905

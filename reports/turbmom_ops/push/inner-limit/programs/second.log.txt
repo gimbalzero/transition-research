@@ -1,0 +1,4 @@
+e 0.30  1c cap on all: answer 0.2345, exchange 0.0789 | inner legs only: answer 0.0120, exchange 0.0829 | exchange legs only: answer 0.0013, exchange 0.0834
+e 0.10  1c cap on all: answer 0.1950, exchange 0.0692 | inner legs only: answer 0.0044, exchange 0.0719 | exchange legs only: answer 0.0002, exchange 0.0722
+e 0.03  1c cap on all: answer 0.1651, exchange 0.0339 | inner legs only: answer 0.0016, exchange 0.0349 | exchange legs only: answer 0.0000, exchange 0.0350
+e 0.01  1c cap on all: answer 0.1550, exchange 0.0132 | inner legs only: answer 0.0006, exchange 0.0136 | exchange legs only: answer 0.0000, exchange 0.0136

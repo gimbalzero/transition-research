@@ -1,0 +1,9 @@
+"""The two starts left over (5 and 18, S t to 6): size of the runaway outer answer when R first goes below -1e-6 / -1e-4 of the total"""
+from many import *
+rg=np.random.default_rng(17); list(starts("trio",40)); pa=list(starts("pairs",24))
+for i in (5,18):
+    for J in (240,480,960):
+        n=Net(pa[i][0]).run(pa[i][1],shear(2.),.05,3.,J,dead=1,xm=3); g=np.abs(n.G0).max((0,2,3)); l=np.nan_to_num(n.low.min(1),nan=-9); o=[]
+        for x in (1e-6,1e-4):
+            j=np.argmax(l<-x); o.append("below -%.0e: %s"%(x,"S t %.2f, outer answer there 1e%.0f"%(2*n.t[j],np.log10(g[j])) if (l<-x).any() else "never"))
+        k=np.argmax(g>10); print("start",i,"J",J," | ".join(o),"| answer passes 10 at S t %.2f, end 1e%.0f"%(2*n.t[k],np.log10(g[-1])),flush=True)

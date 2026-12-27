@@ -1,0 +1,14 @@
+"""Round start (26 equal waves, n2<=3, nu .05) put suddenly in shear; net |n_i|<=W, dead beyond. Only: below zero or not, and at what S t."""
+import sys,time
+from small import *
+NU=.05; T=2*1.49648
+def start(b): return np.array([(np.eye(3)-np.outer(k,k)/(k@k))*(k@k<=3.01) for k in b.kn])*3/52
+R3={"no limit":{}, "1c cap (answer too)":dict(cap=1),"average legs":dict(xm=2),"all legs":dict(xm=1),"all legs + push if gain takes":dict(xm=1,pg=2),"average + push if gain takes":dict(xm=2,pg=2),"afresh, past shapes":dict(wh=1)}
+if __name__=="__main__":
+    W=int(sys.argv[1]); Js=[int(x) for x in sys.argv[2].split(",")]; Ss=[float(x) for x in sys.argv[3].split(",")]; pick=sys.argv[4].split(";") if len(sys.argv)>4 else list(R3)
+    b=Full(W)
+    for S in Ss:
+        for r in pick:
+            for J in Js:
+                t0=time.time(); n=b.run(start(b),shear(S),NU,T,J,dead=1,**R3[r]); a=n.act[:,1:].sum()/(n.nk*J*(J+1)/2.)
+                print("W %d S %g %-30s J %3d  %s | push limit %d of %d, sum %.0e, %.0f s"%(W,S,r,J,word(n,S if S else 1),n.nact2,J,drift(n),time.time()-t0),flush=True)

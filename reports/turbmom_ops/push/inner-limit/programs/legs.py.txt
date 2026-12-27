@@ -1,0 +1,9 @@
+"""The step of the proof: v the emptying direction of R(t), r its share. For the capped answer leg MG and the average leg MG R(s):
+size of (MG)^T v and R(s)^(1/2)(MG)^T v against sqrt(r). R(s) well filled. Largest over 4000 random pairs."""
+import numpy as np
+from own import capM
+rg=np.random.default_rng(5); n=4000
+G=rg.normal(size=(n,2,2)); H=rg.normal(size=(n,2,2)); Rs=H@H.transpose(0,2,1)+.1*np.eye(2); th=rg.uniform(0,np.pi,n); v=np.stack([np.cos(th),np.sin(th)],-1); u=np.stack([-np.sin(th),np.cos(th)],-1)
+for r in (1e-2,1e-4,1e-6,1e-8):
+    Rt=u[:,:,None]*u[:,None,:]+r*v[:,:,None]*v[:,None,:]; S=G@Rs@G.transpose(0,2,1); M=capM(S,Rt); g=np.einsum('nij,nj->ni',(M@G).transpose(0,2,1),v); g0=np.einsum('nij,nj->ni',G.transpose(0,2,1),v)
+    a=np.sqrt(np.einsum('ni,nij,nj->n',g,Rs,g)); print("r %.0e  average leg/sqrt r: max %.3f (bound 1) | answer leg/sqrt r: max %.2f (bound 1/sqrt(least of R(s)) <= 3.16) | uncapped answer leg/sqrt r: median %.0f"%(r,(a/np.sqrt(r)).max(),(np.linalg.norm(g,axis=1)/np.sqrt(r)).max(),np.median(np.linalg.norm(g0,axis=1)/np.sqrt(r))),flush=True)

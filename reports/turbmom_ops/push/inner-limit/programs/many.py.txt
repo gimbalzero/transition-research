@@ -1,0 +1,21 @@
+"""Random possible starts, R>0 everywhere (filled 1% of the mean): closed trios, and k with two partner pairs; count of starts that go below -1e-4 / -1e-5 of the total by t=3."""
+import sys
+from small import *
+rg=np.random.default_rng(17)
+def starts(kind,n):
+    for _ in range(n):
+        a,b=rg.normal(size=(2,3)); ws=[a,b,a+b] if kind=="trio" else (lambda k,q,p:[k,q,p,k+q,k-q,k+p,k-p])(a,b,rg.normal(size=3))
+        R=[]
+        for i,w in enumerate(ws):
+            x=pj(w)@rg.normal(size=3); R.append((np.outer(x,x) if (kind=="trio" or i<3) else np.zeros((3,3)))+.01*pj(w))
+        yield ws,np.array(R)
+RR={"no limit":{},"limit on answer too (1c cap)":dict(cap=1),"average legs":dict(xm=2),"all legs":dict(xm=1),"average + push if gain takes":dict(xm=2,pg=2),"afresh":dict(wh=1)}
+if __name__=="__main__":
+  for kind,n in (("trio",40),("pairs",24)):
+      st=list(starts(kind,n))
+      for S,nu in ((0,0.),(2.,.05)):
+          for r,kw in RR.items():
+              o=[]
+              for J in (60,120):
+                  L=[Net(w).run(R,shear(S),nu,3.,J,dead=1,**kw).low.min() for w,R in st]; L=np.nan_to_num(np.array(L),nan=-9); o.append("%d steps: %d, %d"%(J,(L<-1e-4).sum(),(L<-1e-5).sum()))
+              print("%s S %g  %-30s of %d below -1e-4, -1e-5 |  %s"%(kind,S,r,n," | ".join(o)),flush=True)

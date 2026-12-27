@@ -1,0 +1,9 @@
+"""The two starts whose answer runs away when only the exchange is limited; largest stretch of any answer to a nudge at 0 reaches 10, 1000? and is R ever below zero?"""
+from many import *
+rg=np.random.default_rng(17); trio=list(starts("trio",40)); pairs=list(starts("pairs",24)); st=pairs
+Q={"no limit":{},"all legs of exchange only":dict(xm=1),"all but the outer answer":dict(xm=3),"1c cap":dict(cap=1)}
+for i in (5,18):
+    for r,kw in Q.items():
+        for J in (120,240):
+            w,R=st[i]; n=Net(w).run(R,shear(2.),.05,3.,J,dead=1,**kw); g=np.nan_to_num(np.abs(n.G0).max((0,2,3)),nan=1e99); f=lambda x:"t %.2f"%n.t[np.argmax(g>x)] if (g>x).any() else "never"
+            l=np.nan_to_num(n.low.min(1),nan=-9); print("pairs",i,"%-28s J %d  answer over 10: %s, over 1000: %s | below -1e-6: %s | sum %.0e"%(r,J,f(10),f(1e3),"t %.2f"%n.t[np.argmax(l<-1e-6)] if (l<-1e-6).any() else "never",drift(n)),flush=True)

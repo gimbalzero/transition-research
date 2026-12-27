@@ -1,0 +1,24 @@
+trio S 0  no limit                       of 40 below -1e-4, -1e-5 |  60 steps: 6, 6 | 120 steps: 6, 6
+trio S 0  limit on answer too (1c cap)   of 40 below -1e-4, -1e-5 |  60 steps: 0, 0 | 120 steps: 0, 0
+trio S 0  average legs                   of 40 below -1e-4, -1e-5 |  60 steps: 2, 2 | 120 steps: 2, 2
+trio S 0  all legs                       of 40 below -1e-4, -1e-5 |  60 steps: 0, 0 | 120 steps: 0, 0
+trio S 0  average + push if gain takes   of 40 below -1e-4, -1e-5 |  60 steps: 1, 2 | 120 steps: 0, 2
+trio S 0  afresh                         of 40 below -1e-4, -1e-5 |  60 steps: 0, 0 | 120 steps: 0, 0
+trio S 2  no limit                       of 40 below -1e-4, -1e-5 |  60 steps: 8, 9 | 120 steps: 8, 9
+trio S 2  limit on answer too (1c cap)   of 40 below -1e-4, -1e-5 |  60 steps: 0, 0 | 120 steps: 0, 0
+trio S 2  average legs                   of 40 below -1e-4, -1e-5 |  60 steps: 7, 9 | 120 steps: 7, 9
+trio S 2  all legs                       of 40 below -1e-4, -1e-5 |  60 steps: 1, 2 | 120 steps: 0, 1
+trio S 2  average + push if gain takes   of 40 below -1e-4, -1e-5 |  60 steps: 6, 7 | 120 steps: 5, 7
+trio S 2  afresh                         of 40 below -1e-4, -1e-5 |  60 steps: 4, 4 | 120 steps: 2, 2
+pairs S 0  no limit                       of 24 below -1e-4, -1e-5 |  60 steps: 12, 12 | 120 steps: 12, 12
+pairs S 0  limit on answer too (1c cap)   of 24 below -1e-4, -1e-5 |  60 steps: 0, 0 | 120 steps: 0, 0
+pairs S 0  average legs                   of 24 below -1e-4, -1e-5 |  60 steps: 2, 2 | 120 steps: 2, 2
+pairs S 0  all legs                       of 24 below -1e-4, -1e-5 |  60 steps: 1, 1 | 120 steps: 1, 1
+pairs S 0  average + push if gain takes   of 24 below -1e-4, -1e-5 |  60 steps: 2, 2 | 120 steps: 2, 2
+pairs S 0  afresh                         of 24 below -1e-4, -1e-5 |  60 steps: 2, 2 | 120 steps: 0, 0
+pairs S 2  no limit                       of 24 below -1e-4, -1e-5 |  60 steps: 17, 17 | 120 steps: 17, 17
+pairs S 2  limit on answer too (1c cap)   of 24 below -1e-4, -1e-5 |  60 steps: 3, 3 | 120 steps: 1, 1
+pairs S 2  average legs                   of 24 below -1e-4, -1e-5 |  60 steps: 11, 13 | 120 steps: 10, 11
+pairs S 2  all legs                       of 24 below -1e-4, -1e-5 |  60 steps: 2, 3 | 120 steps: 2, 2
+pairs S 2  average + push if gain takes   of 24 below -1e-4, -1e-5 |  60 steps: 8, 8 | 120 steps: 6, 8
+pairs S 2  afresh                         of 24 below -1e-4, -1e-5 |  60 steps: 3, 3 | 120 steps: 3, 3

@@ -1,0 +1,20 @@
+"""Form 1b (xm=3): every leg inside is limited, the outer answer G_k(t,s) of (3) is free. Sigrun's start, the 64 random starts of many.py, one round start in shear. Lowest value over total only as a yes/no at three sizes, by step."""
+import sys
+from many import *
+from roundst import start as rstart,T
+K=dict(xm=3)
+if sys.argv[1]=="a":
+    for name,full,A,nu in (("Sigrun, empty direction",0,Z,0.),("Sigrun, filled 1%",.01,Z,0.),("Sigrun, filled 1%, S 1, nu .05",.01,shear(1.),.05)):
+        for J in (48,96,192):
+            ws,R0=net(Q3,v,full=full); n=Net(ws).run(R0,A,nu,2.,J,dead=1,**K); print("%-34s J %3d  %s  sum %.0e"%(name,J,word(n),drift(n)),flush=True)
+    rg=np.random.default_rng(17); tr=list(starts("trio",40)); pa=list(starts("pairs",24))
+    for S,nu in ((0,0.),(2.,.05)):
+        for nm,st in (("trio",tr),("pairs",pa)):
+            B=[]
+            for J in (60,120,240):
+                L=np.nan_to_num(np.array([Net(w).run(R,shear(S),nu,3.,J,dead=1,**K).low.min() for w,R in st]),nan=-9); print("%-6s S %g  J %3d  below -1e-3, -1e-4, -1e-5, -1e-6: %s of %d"%(nm,S,J,", ".join(str((L<-x).sum()) for x in (1e-3,1e-4,1e-5,1e-6)),len(st)),flush=True)
+else:
+    b=Full(2)
+    for S in (1.,2.,4.):
+        for J in (48,96)+((192,) if S==4 else ()):
+            n=b.run(rstart(b),shear(S),.05,T,J,dead=1,**K); print("round start W 2 S %g J %3d  %s  sum %.0e"%(S,J,word(n,S),drift(n)),flush=True)

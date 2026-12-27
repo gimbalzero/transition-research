@@ -1,0 +1,16 @@
+pairs 5 no limit                     J 120  answer over 10: t 1.23, over 1000: t 1.62 | below -1e-6: t 0.23 | sum nan
+pairs 5 no limit                     J 240  answer over 10: t 1.23, over 1000: t 1.62 | below -1e-6: t 0.21 | sum nan
+pairs 5 all legs of exchange only    J 120  answer over 10: t 1.23, over 1000: t 1.62 | below -1e-6: t 0.93 | sum nan
+pairs 5 all legs of exchange only    J 240  answer over 10: t 1.23, over 1000: t 1.62 | below -1e-6: t 1.11 | sum nan
+pairs 5 all but the outer answer     J 120  answer over 10: t 1.23, over 1000: t 1.62 | below -1e-6: t 1.35 | sum 8e-15
+pairs 5 all but the outer answer     J 240  answer over 10: t 1.21, over 1000: t 1.59 | below -1e-6: t 1.35 | sum 2e-14
+pairs 5 1c cap                       J 120  answer over 10: never, over 1000: never | below -1e-6: never | sum 7e-15
+pairs 5 1c cap                       J 240  answer over 10: never, over 1000: never | below -1e-6: never | sum 1e-14
+pairs 18 no limit                     J 120  answer over 10: t 2.43, over 1000: t 2.60 | below -1e-6: t 0.58 | sum nan
+pairs 18 no limit                     J 240  answer over 10: t 2.45, over 1000: t 2.64 | below -1e-6: t 0.58 | sum nan
+pairs 18 all legs of exchange only    J 120  answer over 10: t 2.43, over 1000: t 2.60 | below -1e-6: t 2.25 | sum nan
+pairs 18 all legs of exchange only    J 240  answer over 10: t 2.45, over 1000: t 2.64 | below -1e-6: t 2.58 | sum nan
+pairs 18 all but the outer answer     J 120  answer over 10: t 2.33, over 1000: t 2.80 | below -1e-6: t 2.30 | sum 1e-14
+pairs 18 all but the outer answer     J 240  answer over 10: t 2.33, over 1000: t 2.81 | below -1e-6: t 2.60 | sum 3e-14
+pairs 18 1c cap                       J 120  answer over 10: never, over 1000: never | below -1e-6: t 2.23 | sum 2e-14
+pairs 18 1c cap                       J 240  answer over 10: never, over 1000: never | below -1e-6: t 2.21 | sum 4e-14

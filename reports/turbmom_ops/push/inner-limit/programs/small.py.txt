@@ -1,0 +1,23 @@
+"""Sigrun's start (three partner pairs) under each rule: does the smallest eigenvalue go below zero, and when. Prints no energies."""
+import numpy as np, sys
+from guardnet import *
+from own import net,pj
+
+try:
+    from a_nets import Q3,v
+except Exception as e: print("own Q3",e); v=[1.,1.,1.]
+Z=np.zeros((3,3))
+RULES={"no limit":{}, "limit on answer too (1c cap)":dict(cap=1), "limit in exchange, all legs":dict(xm=1), "limit in exchange, average legs":dict(xm=2),"push limit only":dict(pg=1),
+ "average legs + push limit":dict(xm=2,pg=1),"all legs + push limit":dict(xm=1,pg=1),"afresh, squares of past shapes":dict(wh=1)}
+def drift(n): w=np.trace(n.X,axis1=2,axis2=3)[1:]; return np.max(np.abs((w*n.mult).sum(1))/np.abs(w*n.mult).sum(1))
+def word(n,S=1.):
+    l=n.low.min(1); o=[]
+    for th in (1e-3,1e-4,1e-6):
+        i=np.argmax(l<-th); o.append("%.0e: %s"%(th,"no" if l[i]>=-th else "yes, t %.2f"%(n.t[i]*S)))
+    return " | ".join(o)
+if __name__=="__main__":
+    for name,full,A,nu in (("empty direction",0,Z,0.),("filled 1%",.01,Z,0.),("filled 1%, S 1, nu .05",.01,shear(1.),.05)):
+        print("==",name)
+        for r,kw in RULES.items():
+            for J in (48,96):
+                ws,R0=net(Q3,v,full=full); n=Net(ws).run(R0,A,nu,2.,J,dead=1,**kw); print("%-34s J %3d  below -x of the total:  %s   exchange sum %.0e  push limit acted %d"%(r,J,word(n),drift(n),n.nact2),flush=True)

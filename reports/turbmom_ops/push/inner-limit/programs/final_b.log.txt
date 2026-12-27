@@ -1,0 +1,7 @@
+round start W 2 S 1 J  48  1e-03: no | 1e-04: no | 1e-06: no  sum 3e-16
+round start W 2 S 1 J  96  1e-03: no | 1e-04: no | 1e-06: no  sum 2e-16
+round start W 2 S 2 J  48  1e-03: no | 1e-04: no | 1e-06: no  sum 3e-16
+round start W 2 S 2 J  96  1e-03: no | 1e-04: no | 1e-06: no  sum 3e-16
+round start W 2 S 4 J  48  1e-03: no | 1e-04: no | 1e-06: yes, t 7.98  sum 4e-16
+round start W 2 S 4 J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 9.98  sum 4e-16
+round start W 2 S 4 J 192  1e-03: no | 1e-04: no | 1e-06: no  sum 4e-16

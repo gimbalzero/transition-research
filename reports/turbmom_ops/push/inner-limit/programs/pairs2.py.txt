@@ -1,0 +1,4 @@
+from many import *
+rg=np.random.default_rng(17); list(starts("trio",40)); pa=list(starts("pairs",24)); left=range(24)
+for J in (60,120,240,480):
+    L={i:np.nan_to_num(Net(pa[i][0]).run(pa[i][1],shear(2.),.05,3.,J,dead=1,xm=3).low.min(),nan=-9) for i in left}; print("pairs S 2, inner legs limited, J %d: below -1e-3, -1e-4, -1e-5, -1e-6: %s of %d tried"%(J,[sum(x<-t for x in L.values()) for t in (1e-3,1e-4,1e-5,1e-6)],len(L)),"starts",[i for i in L if L[i]<-1e-6],flush=True); left=[i for i in L if L[i]<-1e-6]

@@ -1,0 +1,52 @@
+s=open('guard.c').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)>=1,(a[:60],s.count(a)); s=s.replace(a,b,n)
+# opt[5]: xm 0 as before; 1 limit on every leg of the exchange only (answers free); 2 limit on the average legs only;  opt[6]=1: second limit (push) ; opt[7]=1: coupling drawn afresh, squares of past shapes
+rep("no=nr-nk;","no=nr-nk,xm=opt[5],pg=opt[6],wh=opt[7];")
+rep("*MN=now?AAL((size_t)nk*6*Jp):0;","*MN=now?AAL((size_t)nk*6*Jp):0,*gx=(xm||wh)?AAL(nk*row):0,*cx=(xm||wh)?AAL(nk*row):0,*Cg=AAL(nk*4),*Gam=AAL(nk*4),*Fb=AAL(nk*4),*yl=wh?AAL(nk*row):0; long nact2=0;")
+# at each evaluation, before the exchange: exchange copies of legs
+rep("      const double*Kti=Kt+9*i; const int CH=16;","""      if(xm&&!wh)for(int k=0;k<nk;k++){const double*Ri=RR(k,i),*gi=GG(k,i);double R3[3]={Ri[0],Ri[1],Ri[3]};for(int s=0;s<=i;s++){double b[4],a[4],t[4],S[4],Mm[4]={1,0,0,1};for(int e=0;e<4;e++)b[e]=gi[e*Jp+s];
+          double bt[4]={b[0],b[2],b[1],b[3]};if(s<i){m2(b,RR(k,s),t);m2(t,bt,S);double S3[3]={S[0],(S[1]+S[2])/2,S[3]};if(!cap2(S3,R3,Mm)){Mm[0]=Mm[3]=1;Mm[1]=Mm[2]=0;}else act[k*J1+i]++;}
+          m2(Mm,b,a);for(int e=0;e<4;e++)gx[k*row+e*Jp+s]=xm==1?a[e]:b[e];m2(a,RR(k,s),t);for(int e=0;e<4;e++)cx[k*row+e*Jp+s]=t[e];}}
+      if(wh)for(int k=0;k<nk;k++){double*y=yl+k*row;const double*gi=GG(k,i),*Y=Yst+4*((size_t)k*J+i-1);if(ev==0){for(int s=0;s<i;s++){double a[4],b[4];for(int e=0;e<4;e++)a[e]=s==i-1?(e==0||e==3):y[e*Jp+s];m2(Y,a,b);for(int e=0;e<4;e++)y[e*Jp+s]=b[e];}y[i]=y[3*Jp+i]=1;y[Jp+i]=y[2*Jp+i]=0;}
+          for(int s=0;s<=i;s++){double c=y[s]+y[3*Jp+s],d=y[2*Jp+s]-y[Jp+s],n=sqrt(c*c+d*d);c/=n;d/=n; /* nearest turning [c -d; d c] */ gx[k*row+s]=c;gx[k*row+Jp+s]=-d;gx[k*row+2*Jp+s]=d;gx[k*row+3*Jp+s]=c;
+            cx[k*row+s]=fmin(1,fmax(0,.5*(c*gi[s]-d*gi[Jp+s]+d*gi[2*Jp+s]+c*gi[3*Jp+s])));}}
+      const double*Kti=Kt+9*i; const int CH=16;""")
+# take exchange out of the k loop into its own passes
+a=s.index("          /* exchange, trapezoid over births */"); b=s.index("          X[4*k]=2*Y4[0]"); e=s.index("X[4*k+1]=X[4*k+2]=Y4[1]+Y4[2]; }",b)+len("X[4*k+1]=X[4*k+2]=Y4[1]+Y4[2]; }")
+ex=s[a:e]; s=s[:a]+"        }"+s[e:]
+ex=ex.replace("const double*Ek=EE(k,i);mv(Kti,kn+3*k,kt[0]);","const double*Ek=EE(k,i);mv(Kti,kn+3*k,kt[0]);double Ga[4]={0},Ff[4]={0};")
+ex=ex.replace("cp[e]=c1[pr*row+e*Jp+r];cq[e]=c1[qq*row+e*Jp+r];gp[e]=GG(pr,i)[e*Jp+r];ck[e]=c1[k*row+e*Jp+r];gk[e]=GG(k,i)[e*Jp+r];}",
+ "cp[e]=Cs[pr*row+e*Jp+r];cq[e]=Cs[qq*row+e*Jp+r];gp[e]=xm?gx[pr*row+e*Jp+r]:GG(pr,i)[e*Jp+r];ck[e]=Cs[k*row+e*Jp+r];gk[e]=xm?gx[k*row+e*Jp+r]:GG(k,i)[e*Jp+r];}\n              if(pass){double z[4];m2(Cg+4*pr,gp,z);memcpy(gp,z,32);m2(Cg+4*k,gk,z);memcpy(gk,z,32);}")
+# white branch: turned vertices, equal-time averages
+ex=ex.replace("              if(r==i)memcpy(V,Vr,sizeof V);","""              if(wh){double Qk[4],Qp[4],Qq[4];for(int e=0;e<4;e++){Qk[e]=gx[k*row+e*Jp+r];Qp[e]=gx[pr*row+e*Jp+r];Qq[e]=gx[qq*row+e*Jp+r];}
+                double fp=(qf[p]?-1.:1.),fq=(qf[q]?-1.:1.);(void)fp;(void)fq; double a1[2][2][2],a2[2][2][2];
+                for(int d=0;d<2;d++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){double u=0,v=0;for(int D=0;D<2;D++)for(int Yy=0;Yy<2;Yy++)for(int Z=0;Z<2;Z++){u+=Qk[2*d+D]*Qp[2*y+Yy]*Qq[2*z+Z]*Vr[D][Yy][Z];v+=Qp[2*d+D]*Qk[2*y+Yy]*Qq[2*z+Z]*U[D][Yy][Z];}a1[d][y][z]=u;a2[d][y][z]=v;}
+                double wj=w*cx[k*row+r]*cx[pr*row+r]*cx[qq*row+r];const double*Rp=RR(pr,i),*Rq=RR(qq,i),*Rk=RR(k,i);
+                for(int b=0;b<2;b++)for(int c=0;c<2;c++)for(int e=0;e<2;e++){double x=0,y=0;for(int f=0;f<2;f++)for(int z=0;z<2;z++){x+=Rp[2*b+f]*Rq[2*c+z]*a1[e][f][z];for(int g_=0;g_<2;g_++)if(1)y+=(f==0?1:0)*a2[b][g_][z]*Rk[2*e+g_]*Rq[2*c+z];}
+                  for(int a=0;a<2;a++)Y4[2*a+e]+=wj*a1[a][b][c]*(2*x-4*y);}
+                continue;}
+              if(r==i)memcpy(V,Vr,sizeof V);""")
+ex=ex.replace("            for(int a=0;a<2;a++)for(int e=0;e<2;e++)for(int b=0;b<2;b++)for(int c=0;c<2;c++)Y4[2*a+e]+=","""            if(wh)continue;
+            if(pg&&!pass)for(int a=0;a<2;a++)for(int e=0;e<2;e++)for(int b=0;b<2;b++)for(int c=0;c<2;c++){Ga[2*a+e]+=2*V[a][b][c]*sg[b][c][e];double x=0;for(int f=0;f<2;f++)for(int z=0;z<2;z++)x+=RR(pr,i)[2*b+f]*RR(qq,i)[2*c+z]*V[e][f][z];Ff[2*a+e]+=2*V[a][b][c]*x;}
+            for(int a=0;a<2;a++)for(int e=0;e<2;e++)for(int b=0;b<2;b++)for(int c=0;c<2;c++)Y4[2*a+e]+=""")
+ex=ex.replace("          X[4*k]=2*Y4[0]","          if(pg&&!pass){memcpy(Gam+4*k,Ga,32);memcpy(Fb+4*k,Ff,32);}\n          X[4*k]=2*Y4[0]")
+drv="""      const double*Cs=(xm&&!wh)?cx:c1; for(int pass=0;pass<=(pg&&!wh);pass++){
+        for(int k=0;k<nk;k++){
+"""+ex+"""
+        if(pg&&!pass){int any=0;for(int k=0;k<nk;k++)any|=limit2(Gam+4*k,Fb+4*k,RR(k,i),Cg+4*k);if(any&&ev==nev-1)nact2++;}}
+"""
+p=s.index("        free(acc);free(H);"); q=s.index("}\n",s.index("free(ls); }",p))  # end of chunk loop
+q=s.index("free(ls); }",p)+len("free(ls); }"); s=s[:q]+"\n"+drv+s[q:]
+s=s.replace("int solve(int nk","""/* second limit: c with (G c^T) obeying  c D c^T <= 1 in the swirl's own frame, D = A^-1 G^T F^-1 G A^-T, R = A A^T */
+static void sy(const double*R,double*l,double*v){double h=(R[0]+R[3])/2,x=(R[0]-R[3])/2,y=(R[1]+R[2])/2,d=sqrt(x*x+y*y),t=.5*atan2(y,x);l[0]=h+d;l[1]=h-d;v[0]=cos(t);v[1]=-sin(t);v[2]=sin(t);v[3]=cos(t);}
+static void fn(const double*R,int f,double*o){double l[2],v[4];sy(R,l,v);double t=1e-13*fabs(l[0])+1e-300,z[2];for(int i=0;i<2;i++){double q=fmax(l[i],t);z[i]=f==0?sqrt(q):f==1?1/sqrt(q):f==2?1/q:(l[i]>1?1/sqrt(l[i]):1);}
+  for(int a=0;a<2;a++)for(int b=0;b<2;b++)o[2*a+b]=v[2*a]*z[0]*v[2*b]+v[2*a+1]*z[1]*v[2*b+1];}
+static int limit2(const double*G,const double*F,const double*R,double*C){double A[4],B[4],Fi[4],Gt[4]={G[0],G[2],G[1],G[3]},x[4],y[4],D[4],l[2],v[4],m[4];C[0]=C[3]=1;C[1]=C[2]=0;if(F[0]+F[3]<=0||R[0]+R[3]<=0)return 0;fn(R,0,A);fn(R,1,B);fn(F,2,Fi);m2(Gt,Fi,x);m2(x,G,y);m2(B,y,x);m2(x,B,D);sy(D,l,v);if(l[0]<=1+1e-6)return 0;fn(D,3,m);m2(A,m,x);m2(x,B,C);return 1;}
+int solve(int nk""",1)
+s=s.replace("free(MN); return 0; }","free(MN); return (int)nact2; }")
+open('guard.c','w').write(s)
+s=s.replace("any|=limit2(Gam+4*k,Fb+4*k,RR(k,i),Cg+4*k)","any|=(pg==1||takes(Gam+4*k))?limit2(Gam+4*k,Fb+4*k,RR(k,i),Cg+4*k):unit(Cg+4*k)").replace("int solve(int nk","static int takes(const double*G){double h=(G[0]+G[3])/2,x=(G[0]-G[3])/2,y=(G[1]+G[2])/2,d=sqrt(x*x+y*y);return h-d<-1e-12*(fabs(h)+d);}\nstatic int unit(double*C){C[0]=C[3]=1;C[1]=C[2]=0;return 0;}\nint solve(int nk",1); open("guard.c","w").write(s)
+j=open('joined.py').read().replace("joined.so","libg.so").replace("joined.c","guard.c").replace("fade=1,nth=4","fade=1,nth=1,xm=0,pg=0,wh=0").replace("[cap,dead,sc,ev,fade]","[cap,dead,sc,ev,fade,xm,pg,wh]").replace("        F.solve(","        s.nact2=F.solve(").replace('"/tmp"','HERE')
+open('guardnet.py','w').write(j)

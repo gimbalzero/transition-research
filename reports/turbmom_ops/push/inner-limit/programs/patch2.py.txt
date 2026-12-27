@@ -1,0 +1,20 @@
+# xm=3: every leg inside (partners' averages, bent answers, exchange legs) limited; only the outer answer G_k in (3) is free
+s=open('guard.c').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)>=1,a[:70]; s=s.replace(a,b,n)
+rep("long nact2=0;","long nact2=0; double*gc=xm==3?AAL(nk*J1*row):g;")
+rep("  #define MM(r,k)","  #define GC(k,i) (gc+((size_t)(k)*J1+(i))*row)\n  #define MM(r,k)")
+rep("GG(k,i)[0*Jp+i]=1;GG(k,i)[3*Jp+i]=1;}","GG(k,i)[0*Jp+i]=1;GG(k,i)[3*Jp+i]=1;GC(k,i)[0*Jp+i]=1;GC(k,i)[3*Jp+i]=1;}")
+rep("*gi=GG(k,i),*Mi=MM(i,k);","*gi=GC(k,i),*Mi=MM(i,k);")
+rep("*gp=GG(k,(i)-1);","*gp=GC(k,(i)-1);")
+rep("      REFRESH(i)\n","""      if(xm==3)for(int k=0;k<nk;k++){const double*Ri=RR(k,i),*gi=GG(k,i);double*go=GC(k,i);double R3[3]={Ri[0],Ri[1],Ri[3]};for(int s=0;s<i;s++){double b[4],a[4],t[4],S[4],Mm[4];for(int e=0;e<4;e++)b[e]=gi[e*Jp+s];
+          double bt[4]={b[0],b[2],b[1],b[3]};m2(b,RR(k,s),t);m2(t,bt,S);double S3[3]={S[0],(S[1]+S[2])/2,S[3]};if(cap2(S3,R3,Mm)){m2(Mm,b,a);memcpy(b,a,32);if(fabs(Mm[0]-1)>1e-6||fabs(Mm[3]-1)>1e-6||fabs(Mm[1])>1e-6)act[k*J1+i]++;}for(int e=0;e<4;e++)go[e*Jp+s]=b[e];}}
+      REFRESH(i)
+""")
+rep("const double*gs=m<nk?GG(m,i)","const double*gs=m<nk?GC(m,i)")
+rep("if(xm&&!wh)for(int k=0","if(xm&&xm<3&&!wh)for(int k=0")
+rep("const double*Cs=(xm&&!wh)?cx:c1;","const double*Cs=(xm&&xm<3&&!wh)?cx:c1;")
+rep("gp[e]=xm?gx[pr*row+e*Jp+r]:GG(pr,i)[e*Jp+r];","gp[e]=xm&&xm<3?gx[pr*row+e*Jp+r]:GC(pr,i)[e*Jp+r];")
+rep("gk[e]=xm?gx[k*row+e*Jp+r]:GG(k,i)[e*Jp+r];","gk[e]=xm&&xm<3?gx[k*row+e*Jp+r]:GC(k,i)[e*Jp+r];")
+open('guard.c','w').write(s)

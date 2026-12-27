@@ -1,0 +1,14 @@
+"""The starts of many.py that stay below zero at 120 steps, with finer steps: does the lowest value (over the total) go to zero with the step?"""
+from many import *
+rg=np.random.default_rng(17); trio=list(starts("trio",40)); pairs=list(starts("pairs",24))
+import time; t0=time.time()
+for S,nu in ((2.,.05),):
+    for r in ("all legs","afresh"):
+        for nm,st in (("pairs",pairs),("trio",trio)):
+            for i,(w,R) in enumerate(st):
+                n=Net(w).run(R,shear(S),nu,3.,120,dead=1,**RR[r]); x=n.low.min()
+                if x<-1e-5 or not np.isfinite(x):
+                    o=[]
+                    for J in (120,240,480):
+                        m=Net(w).run(R,shear(S),nu,3.,J,dead=1,**RR[r]); l=m.low.min(1); j=np.argmax(~(l>-1e-6)); o.append("%d: %.0e first at t %.2f"%(J,np.nanmin(l),m.t[j]))
+                    print(nm,i,"S",S,r,"|"," | ".join(o),"%.0fs"%(time.time()-t0),flush=True)

@@ -1,0 +1,10 @@
+"""All averages scaled by e, main flow (S 1, nu .05) held. Departure of the outer answer, and of the exchange, from the form without any limit, relative to the part the partners make. Should fall with e if the form keeps second order."""
+from small import *
+rg=np.random.default_rng(3); a,b=rg.normal(size=(2,3)); c=rg.normal(size=3); ws=[a,b,a+b,a-b,c,a+c,a-c]; H=rg.normal(size=(7,3,3)); R=np.array([pj(w)@(h@h.T)@pj(w)/3 for w,h in zip(ws,H)])
+A=shear(1.); go=lambda e,**k: Net(ws).run(e*R,A,.05,1.,64,dead=1,**k)
+g0=go(0.) if False else None
+for e in (.3,.1,.03,.01):
+    l=go(1e-9); f=go(e); o=[]
+    for nm,kw in (("1c cap on all",dict(cap=1)),("inner legs only",dict(xm=3)),("exchange legs only",dict(xm=1))):
+        n=go(e,**kw); o.append("%s: answer %.4f, exchange %.4f"%(nm,np.abs(n.G0-f.G0).max()/np.abs(f.G0-l.G0).max(),np.abs(n.X-f.X).max()/np.abs(f.X).max()))
+    print("e %.2f  "%e+" | ".join(o),flush=True)

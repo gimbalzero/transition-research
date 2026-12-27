@@ -1,0 +1,5 @@
+W 2 S 4 average legs                   J 192  1e-03: no | 1e-04: yes, t 9.10 | 1e-06: yes, t 6.73 | push limit 0 of 192, sum 4e-16, 31 s
+W 2 S 4 average legs                   J 384  1e-03: no | 1e-04: yes, t 10.01 | 1e-06: yes, t 7.33 | push limit 0 of 384, sum 6e-16, 173 s
+W 2 S 4 average + push if gain takes   J 192  1e-03: no | 1e-04: yes, t 8.42 | 1e-06: yes, t 6.73 | push limit 62 of 192, sum 4e-16, 34 s
+W 2 S 4 all legs + push if gain takes  J 192  1e-03: no | 1e-04: no | 1e-06: yes, t 9.35 | push limit 52 of 192, sum 5e-16, 39 s
+W 2 S 4 afresh, past shapes            J 192  1e-03: yes, t 10.54 | 1e-04: yes, t 10.35 | 1e-06: yes, t 10.04 | push limit 0 of 192, sum nan, 33 s

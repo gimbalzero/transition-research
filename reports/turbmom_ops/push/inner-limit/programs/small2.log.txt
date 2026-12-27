@@ -1,0 +1,38 @@
+== empty direction
+average legs                         J  96  1e-03: no | 1e-04: yes, t 0.60 | 1e-06: yes, t 0.25 | times the push limit acted 0 of 96, sum 1e-15
+average legs                         J 192  1e-03: no | 1e-04: yes, t 0.59 | 1e-06: yes, t 0.25 | times the push limit acted 0 of 192, sum 9e-16
+average legs                         J 384  1e-03: no | 1e-04: yes, t 0.59 | 1e-06: yes, t 0.24 | times the push limit acted 0 of 384, sum 1e-15
+average + push limit                 J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 96 of 96, sum 7e-14
+average + push limit                 J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 192 of 192, sum 2e-13
+average + push limit                 J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 384 of 384, sum 1e-12
+average + push limit if gain takes   J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 0.94 | times the push limit acted 46 of 96, sum 4e-14
+average + push limit if gain takes   J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 101 of 192, sum 1e-13
+average + push limit if gain takes   J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 202 of 384, sum 4e-13
+all legs                             J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 96, sum 6e-16
+all legs                             J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 192, sum 1e-15
+all legs                             J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 384, sum 9e-16
+all legs + push limit                J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 1.77 | times the push limit acted 96 of 96, sum 1e-13
+all legs + push limit                J 192  1e-03: no | 1e-04: no | 1e-06: yes, t 1.80 | times the push limit acted 192 of 192, sum 1e-12
+all legs + push limit                J 384  1e-03: no | 1e-04: no | 1e-06: yes, t 1.82 | times the push limit acted 384 of 384, sum 1e-12
+all legs + push limit if gain takes  J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 42 of 96, sum 8e-15
+all legs + push limit if gain takes  J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 90 of 192, sum 5e-13
+all legs + push limit if gain takes  J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 176 of 384, sum 3e-13
+== filled 1%, S 1, nu .05
+average legs                         J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 96, sum 2e-15
+average legs                         J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 192, sum 2e-15
+average legs                         J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 384, sum 3e-15
+average + push limit                 J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 0.83 | times the push limit acted 74 of 96, sum 3e-16
+average + push limit                 J 192  1e-03: no | 1e-04: no | 1e-06: yes, t 0.83 | times the push limit acted 148 of 192, sum 5e-16
+average + push limit                 J 384  1e-03: no | 1e-04: no | 1e-06: yes, t 0.83 | times the push limit acted 295 of 384, sum 3e-16
+average + push limit if gain takes   J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 96, sum 2e-15
+average + push limit if gain takes   J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 192, sum 2e-15
+average + push limit if gain takes   J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 384, sum 3e-15
+all legs                             J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 96, sum 1e-15
+all legs                             J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 192, sum 1e-15
+all legs                             J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 384, sum 2e-15
+all legs + push limit                J  96  1e-03: no | 1e-04: yes, t 1.60 | 1e-06: yes, t 0.81 | times the push limit acted 70 of 96, sum 2e-16
+all legs + push limit                J 192  1e-03: no | 1e-04: no | 1e-06: yes, t 0.82 | times the push limit acted 140 of 192, sum 4e-16
+all legs + push limit                J 384  1e-03: no | 1e-04: no | 1e-06: yes, t 0.82 | times the push limit acted 280 of 384, sum 3e-16
+all legs + push limit if gain takes  J  96  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 96, sum 1e-15
+all legs + push limit if gain takes  J 192  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 192, sum 1e-15
+all legs + push limit if gain takes  J 384  1e-03: no | 1e-04: no | 1e-06: no | times the push limit acted 0 of 384, sum 2e-15

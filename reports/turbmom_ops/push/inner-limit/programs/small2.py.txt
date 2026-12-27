@@ -1,0 +1,7 @@
+from small import *
+R2={"average legs":dict(xm=2),"average + push limit":dict(xm=2,pg=1),"average + push limit if gain takes":dict(xm=2,pg=2),"all legs":dict(xm=1),"all legs + push limit":dict(xm=1,pg=1),"all legs + push limit if gain takes":dict(xm=1,pg=2)}
+for name,full,A,nu in (("empty direction",0,Z,0.),("filled 1%, S 1, nu .05",.01,shear(1.),.05)):
+    print("==",name)
+    for r,kw in R2.items():
+        for J in (96,192,384):
+            ws,R0=net(Q3,v,full=full); n=Net(ws).run(R0,A,nu,2.,J,dead=1,**kw); print("%-36s J %3d  %s | times the push limit acted %d of %d, sum %.0e"%(r,J,word(n),n.nact2,J,drift(n)),flush=True)

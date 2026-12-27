@@ -1,0 +1,17 @@
+Sigrun, empty direction            J  48  1e-03: no | 1e-04: no | 1e-06: no  sum 5e-16
+Sigrun, empty direction            J  96  1e-03: no | 1e-04: no | 1e-06: no  sum 9e-16
+Sigrun, empty direction            J 192  1e-03: no | 1e-04: no | 1e-06: no  sum 9e-16
+Sigrun, filled 1%                  J  48  1e-03: no | 1e-04: no | 1e-06: no  sum 7e-16
+Sigrun, filled 1%                  J  96  1e-03: no | 1e-04: no | 1e-06: no  sum 8e-16
+Sigrun, filled 1%                  J 192  1e-03: no | 1e-04: no | 1e-06: no  sum 8e-16
+Sigrun, filled 1%, S 1, nu .05     J  48  1e-03: no | 1e-04: no | 1e-06: no  sum 2e-15
+Sigrun, filled 1%, S 1, nu .05     J  96  1e-03: no | 1e-04: no | 1e-06: no  sum 2e-15
+Sigrun, filled 1%, S 1, nu .05     J 192  1e-03: no | 1e-04: no | 1e-06: no  sum 2e-15
+trio   S 0  J  60  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 0, 0 of 40
+trio   S 0  J 120  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 0, 0 of 40
+trio   S 0  J 240  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 0, 0 of 40
+pairs  S 0  J  60  below -1e-3, -1e-4, -1e-5, -1e-6: 1, 1, 1, 1 of 24
+pairs  S 0  J 120  below -1e-3, -1e-4, -1e-5, -1e-6: 1, 1, 1, 1 of 24
+pairs  S 0  J 240  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 0, 0 of 24
+trio   S 2  J  60  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 1, 2 of 40
+trio   S 2  J 120  below -1e-3, -1e-4, -1e-5, -1e-6: 0, 0, 0, 1 of 40

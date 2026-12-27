@@ -1,0 +1,18 @@
+W 2 S 4 no limit                       J  48  1e-03: yes, t 2.74 | 1e-04: yes, t 2.74 | 1e-06: yes, t 2.74 | push limit 0 of 48, sum 4e-16, 2 s
+W 2 S 4 no limit                       J  96  1e-03: yes, t 2.74 | 1e-04: yes, t 2.62 | 1e-06: yes, t 2.62 | push limit 0 of 96, sum 5e-16, 5 s
+W 2 S 4 1c cap (answer too)            J  48  1e-03: no | 1e-04: no | 1e-06: yes, t 9.73 | push limit 0 of 48, sum 3e-16, 2 s
+W 2 S 4 1c cap (answer too)            J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 6e-16, 8 s
+W 2 S 4 average legs                   J  48  1e-03: yes, t 7.98 | 1e-04: yes, t 6.48 | 1e-06: yes, t 3.99 | push limit 0 of 48, sum 3e-16, 2 s
+W 2 S 4 average legs                   J  96  1e-03: no | 1e-04: yes, t 8.11 | 1e-06: yes, t 6.24 | push limit 0 of 96, sum 5e-16, 7 s
+W 2 S 4 all legs                       J  48  1e-03: no | 1e-04: no | 1e-06: yes, t 7.73 | push limit 0 of 48, sum 3e-16, 2 s
+W 2 S 4 all legs                       J  96  1e-03: no | 1e-04: no | 1e-06: no | push limit 0 of 96, sum 3e-16, 6 s
+W 2 S 4 all legs + push if gain takes  J  48  1e-03: no | 1e-04: yes, t 9.48 | 1e-06: yes, t 7.73 | push limit 19 of 48, sum 4e-16, 2 s
+W 2 S 4 all legs + push if gain takes  J  96  1e-03: no | 1e-04: no | 1e-06: yes, t 9.35 | push limit 26 of 96, sum 6e-16, 8 s
+W 2 S 4 average + push if gain takes   J  48  1e-03: yes, t 7.98 | 1e-04: yes, t 6.48 | 1e-06: yes, t 3.99 | push limit 18 of 48, sum 5e-16, 2 s
+W 2 S 4 average + push if gain takes   J  96  1e-03: yes, t 8.98 | 1e-04: yes, t 8.11 | 1e-06: yes, t 6.24 | push limit 40 of 96, sum 4e-16, 9 s
+W 2 S 4 afresh, past shapes            J  48  1e-03: yes, t 5.99 | 1e-04: yes, t 5.74 | 1e-06: yes, t 5.24 | push limit 0 of 48, sum nan, 2 s
+/tmp/claude-0/s/755704392552/scratchpad/adelinde.GXftgO/guardnet.py:61: RuntimeWarning: overflow encountered in square
+  a,b,c=R[...,0,0],R[...,0,1],R[...,1,1]; s.low=((a+c)/2-np.sqrt((a-c)**2/4+b*b)).T/s.total         # [time, wave]
+/tmp/claude-0/s/755704392552/scratchpad/adelinde.GXftgO/guardnet.py:61: RuntimeWarning: overflow encountered in multiply
+  a,b,c=R[...,0,0],R[...,0,1],R[...,1,1]; s.low=((a+c)/2-np.sqrt((a-c)**2/4+b*b)).T/s.total         # [time, wave]
+W 2 S 4 afresh, past shapes            J  96  1e-03: yes, t 7.98 | 1e-04: yes, t 7.86 | 1e-06: yes, t 7.48 | push limit 0 of 96, sum nan, 6 s

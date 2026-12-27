@@ -1,0 +1,5 @@
+start 5 J 240 below -1e-06: S t 2.70, outer answer there 1e2 | below -1e-04: S t 4.35, outer answer there 1e7 | answer passes 10 at S t 2.43, end 1e8
+start 5 J 480 below -1e-06: S t 2.70, outer answer there 1e2 | below -1e-04: S t 4.11, outer answer there 1e6 | answer passes 10 at S t 2.41, end 1e9
+start 5 J 960 below -1e-06: S t 3.98, outer answer there 1e6 | below -1e-04: S t 4.27, outer answer there 1e7 | answer passes 10 at S t 2.41, end 1enan
+start 18 J 240 below -1e-06: S t 5.20, outer answer there 1e2 | below -1e-04: S t 5.62, outer answer there 1e3 | answer passes 10 at S t 4.65, end 1e4
+start 18 J 480 below -1e-06: S t 5.21, outer answer there 1e2 | below -1e-04: never | answer passes 10 at S t 4.65, end 1e4

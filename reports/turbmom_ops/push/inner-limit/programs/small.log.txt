@@ -1,0 +1,51 @@
+== empty direction
+no limit                           J  48  below -x of the total:  1e-03: yes, t 0.29 | 1e-04: yes, t 0.17 | 1e-06: yes, t 0.08   exchange sum 3e-16  push limit acted 0
+no limit                           J  96  below -x of the total:  1e-03: yes, t 0.29 | 1e-04: yes, t 0.17 | 1e-06: yes, t 0.06   exchange sum 5e-16  push limit acted 0
+limit on answer too (1c cap)       J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 3e-16  push limit acted 0
+limit on answer too (1c cap)       J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 3e-16  push limit acted 0
+limit in exchange, all legs        J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 8e-16  push limit acted 0
+limit in exchange, all legs        J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 7e-16  push limit acted 0
+limit in exchange, average legs    J  48  below -x of the total:  1e-03: no | 1e-04: yes, t 0.62 | 1e-06: yes, t 0.29   exchange sum 8e-16  push limit acted 0
+limit in exchange, average legs    J  96  below -x of the total:  1e-03: no | 1e-04: yes, t 0.60 | 1e-06: yes, t 0.25   exchange sum 7e-16  push limit acted 0
+push limit only                    J  48  below -x of the total:  1e-03: yes, t 0.29 | 1e-04: yes, t 0.08 | 1e-06: yes, t 0.04   exchange sum 1e-13  push limit acted 48
+push limit only                    J  96  below -x of the total:  1e-03: yes, t 1.31 | 1e-04: yes, t 0.69 | 1e-06: yes, t 0.02   exchange sum 9e-14  push limit acted 96
+average legs + push limit          J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-14  push limit acted 48
+average legs + push limit          J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 7e-14  push limit acted 96
+all legs + push limit              J  48  below -x of the total:  1e-03: no | 1e-04: yes, t 1.75 | 1e-06: yes, t 1.71   exchange sum 8e-14  push limit acted 48
+all legs + push limit              J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: yes, t 1.77   exchange sum 1e-14  push limit acted 96
+afresh, squares of past shapes     J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 2e-15  push limit acted 0
+afresh, squares of past shapes     J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 2e-15  push limit acted 0
+== filled 1%
+no limit                           J  48  below -x of the total:  1e-03: yes, t 0.42 | 1e-04: yes, t 0.38 | 1e-06: yes, t 0.38   exchange sum 3e-16  push limit acted 0
+no limit                           J  96  below -x of the total:  1e-03: yes, t 0.40 | 1e-04: yes, t 0.38 | 1e-06: yes, t 0.35   exchange sum 6e-16  push limit acted 0
+limit on answer too (1c cap)       J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 2e-16  push limit acted 0
+limit on answer too (1c cap)       J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 3e-16  push limit acted 0
+limit in exchange, all legs        J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 7e-16  push limit acted 0
+limit in exchange, all legs        J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+limit in exchange, average legs    J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 6e-16  push limit acted 0
+limit in exchange, average legs    J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+push limit only                    J  48  below -x of the total:  1e-03: yes, t 0.58 | 1e-04: yes, t 0.42 | 1e-06: yes, t 0.42   exchange sum 2e-16  push limit acted 43
+push limit only                    J  96  below -x of the total:  1e-03: yes, t 0.56 | 1e-04: yes, t 0.42 | 1e-06: yes, t 0.42   exchange sum 2e-16  push limit acted 86
+average legs + push limit          J  48  below -x of the total:  1e-03: no | 1e-04: yes, t 0.96 | 1e-06: yes, t 0.92   exchange sum 1e-15  push limit acted 37
+average legs + push limit          J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: yes, t 0.92   exchange sum 5e-16  push limit acted 73
+all legs + push limit              J  48  below -x of the total:  1e-03: no | 1e-04: yes, t 0.96 | 1e-06: yes, t 0.92   exchange sum 4e-16  push limit acted 34
+all legs + push limit              J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: yes, t 0.92   exchange sum 5e-16  push limit acted 68
+afresh, squares of past shapes     J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 3e-15  push limit acted 0
+afresh, squares of past shapes     J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 4e-15  push limit acted 0
+== filled 1%, S 1, nu .05
+no limit                           J  48  below -x of the total:  1e-03: yes, t 0.42 | 1e-04: yes, t 0.38 | 1e-06: yes, t 0.38   exchange sum 5e-16  push limit acted 0
+no limit                           J  96  below -x of the total:  1e-03: yes, t 0.40 | 1e-04: yes, t 0.38 | 1e-06: yes, t 0.38   exchange sum 2e-15  push limit acted 0
+limit on answer too (1c cap)       J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 9e-16  push limit acted 0
+limit on answer too (1c cap)       J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+limit in exchange, all legs        J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+limit in exchange, all legs        J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+limit in exchange, average legs    J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 1e-15  push limit acted 0
+limit in exchange, average legs    J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 2e-15  push limit acted 0
+push limit only                    J  48  below -x of the total:  1e-03: yes, t 1.17 | 1e-04: yes, t 0.46 | 1e-06: yes, t 0.46   exchange sum 2e-16  push limit acted 35
+push limit only                    J  96  below -x of the total:  1e-03: yes, t 1.17 | 1e-04: yes, t 0.44 | 1e-06: yes, t 0.44   exchange sum 2e-16  push limit acted 68
+average legs + push limit          J  48  below -x of the total:  1e-03: yes, t 1.88 | 1e-04: yes, t 0.83 | 1e-06: yes, t 0.79   exchange sum 2e-16  push limit acted 37
+average legs + push limit          J  96  below -x of the total:  1e-03: yes, t 1.77 | 1e-04: yes, t 1.71 | 1e-06: yes, t 0.83   exchange sum 3e-16  push limit acted 74
+all legs + push limit              J  48  below -x of the total:  1e-03: yes, t 1.88 | 1e-04: yes, t 0.79 | 1e-06: yes, t 0.79   exchange sum 2e-16  push limit acted 35
+all legs + push limit              J  96  below -x of the total:  1e-03: no | 1e-04: yes, t 1.50 | 1e-06: yes, t 0.81   exchange sum 2e-16  push limit acted 70
+afresh, squares of past shapes     J  48  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 2e-14  push limit acted 0
+afresh, squares of past shapes     J  96  below -x of the total:  1e-03: no | 1e-04: no | 1e-06: no   exchange sum 3e-14  push limit acted 0
