@@ -1,0 +1,2 @@
+commit be101320; cmd: python run_exact.py B_S0 1 0 0 6 0 2.2522 24 96 100 9000 e=0.030604; env: OMP_NUM_THREADS=1 
+# B_S0 k (1, 0, 0) pairs of waves 40 e 0.030604 S 0.0 T 2.2522 net 24 steps 96 pairs 100 seed 9000 held 1 fixed size 0 labels 16 full equations for v 0
