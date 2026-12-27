@@ -6,4 +6,5 @@ CASE flipped   truth in 6 of 6 intervals; words ['negative', 'negative', 'negati
 CASE late0     truth in 6 of 6 intervals; words ['small', 'small', 'positive', 'small', 'small', 'small']; start ['met', 'met', 'met', 'met', 'met', 'met']; main line undecided: FAIL
 CASE lateneg   truth in 6 of 6 intervals; words ['negative', 'negative', 'negative', 'negative', 'negative', 'negative']; start ['met', 'met', 'met', 'met', 'met', 'met']; main line negative: pass
 CASE drift     truth in 6 of 6 intervals; words ['positive', 'positive', 'positive', 'positive', 'positive', 'positive']; start ['MIS', 'MIS', 'MIS', 'MIS', 'MIS', 'MIS']; main line positive | START MISSED in 6 of 6: measurement in doubt, no row of section 5: pass
-CASE shuffled  truth in 5 of 6 intervals; words ['no word', 'no word', 'no word', 'no word', 'no word', 'no word']; start ['not', 'not', 'not', 'not', 'not', 'not']; main line undecided: pass
+CASE shuffled  truth in 5 of 6 intervals; words ['no word', 'no word', 'no word', 'no word', 'no word', 'no word']; start ['not', 'not', 'not', 'not', 'not', 'not']; main line no main word: pass
+CASE exchanged truth in 0 of 6 intervals; words ['no word', 'no word', 'no word', 'no word', 'no word', 'no word']; start ['not', 'not', 'not', 'not', 'not', 'not']; main line no main word: pass

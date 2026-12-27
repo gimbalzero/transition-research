@@ -40,16 +40,28 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
         R = riv[s][n]; val = {k: x[0] for k, x in R["values"].items()}; zero = min(val[k] for k in ("1c", "size", "label")); m = min(abs(val["fresh"]), val["ii bounded"]) / 2; mean = lambda X: np.array([X[i].mean(0) for i in q]); K = mean(base[:, :, j]); ci = lambda x: np.percentile(x[1:], [2.5, 97.5])
         A = K @ W; c, raw = mean(red[:, :, j]) @ W / A, mean(odd[:, :, j]) @ W / A; lo, hi = ci(c) + np.array([-1, 1]) * wide[n]; rl, rh = ci(raw) + np.array([-1, 1]) * wide[n]
         kn = v[:, j] * R["sigma"] / R["clock"]**2 * T**3 / 18; a = mean(red[:, 1:LG + 1, j]).sum(1) / K[:, 0]; e = a[1:].std(); k0 = kn[1:LG + 1].sum(); off = abs(a[0] - k0); st = "MISSED, measurement in doubt" if off > 3 * e + .5 * k0 else "met" if a[0] > 3 * e else "not contradicted, not resolved"
-        wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3
-        out[n] = dict(c=c[0], ci=[lo, hi], raw=raw[0], raw_ci=[rl, rh], word=wd if ok else "no word", word_raw=wr, start=a[0], start_known=k0, start_error=e, start_word=st, rivals=val, curve=(mean(red[:, :, j])[0] / K[0, 0]).tolist(), curve_error=(mean(red[:, :, j])[1:] / K[1:, :1]).std(0).tolist())
-        say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lag %d): %.2e +- %.1e, known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {wd, wr} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
+        wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3; e_in = (mean(odd[:, 1:LG + 1, j]).sum(1) / K[:, 0])[1:].std(); ok &= bool(e < e_in)
+        out[n] = dict(c=c[0], ci=[lo, hi], raw=raw[0], raw_ci=[rl, rh], word=wd if ok else "no word", word_raw=wr, start=a[0], start_known=k0, start_error=e, start_error_left_in=e_in, start_word=st, rivals=val, curve=(mean(red[:, :, j])[0] / K[0, 0]).tolist(), curve_error=(mean(red[:, :, j])[1:] / K[1:, :1]).std(0).tolist())
+        say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lag %d): %.2e +- %.1e (nudge's part left in +- %.1e: %s), known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {sign(wd), sign(wr)} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, e_in, "smaller, ok" if e < e_in else "WRONG SIGN OR WRONG NUDGES, no word", k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
     return out
 
 
+sign = lambda w: w.split(",")[0] if w.split(",")[0] in ("positive", "negative") else ""
+
+
 def main_line(R):
-    """one main line: all three sizes in both sets say the same"""
-    c = [R[s][n] for s in "AC" for n in NAMES]; w = {x["word"] for x in c}; m = w.pop() if len(w) == 1 and "no word" not in w else "undecided"
-    return m + (" | START MISSED in %d of 6: measurement in doubt, no row of section 5" % k if (k := sum(x["start_word"][0] == "M" for x in c)) else "")
+    """C1: sign and size judged apart, all six alike. C2: no main word if one of the six has none. C3: marks of the start"""
+    c = [R[s][n] for s in "AC" for n in NAMES]; w = [x["word"] for x in c]
+    if "no word" in w: return "no main word"
+    g = {sign(x) for x in w}; g = g.pop() if len(g) == 1 else ""; small = all(x.endswith("small") for x in w); m = ", ".join([g] * bool(g) + ["small"] * small) or "undecided"; k, u = (sum(x["start_word"][:3] == q for x in c) for q in ("MIS", "not"))
+    if k: return m + " | START MISSED in %d of 6: measurement in doubt, no row of section 5" % k
+    return m + (" | start not resolved in %d of 6%s" % (u, "" if m == "undecided" or g == "positive" else ", no row of section 5") if u else "")
+
+
+def gate_ok(f):
+    """the judge's report on this plan, by its first line and its verdict line"""
+    if not os.path.isfile(f): return False
+    x = open(f).read().splitlines(); return x[0] == "JUDGE REPORT  mode=GATE  item=`push/turning-part/plan.md`  commit=04f4aade  (Irmgard)" and sum(q.startswith("**VERDICT: GO WITH CONDITIONS (frozen with limits).**") for q in x) == 1
 
 
 def load(f):
@@ -60,6 +72,8 @@ def load(f):
 if __name__ == "__main__":
     d = sys.argv[1]
     if os.path.realpath(d) == os.path.realpath(M_ := os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "memory-sheared")):
-        if not (os.environ.get("GO") and os.path.exists(os.environ["GO"]) and "FROZEN" in open(os.environ["GO"]).read()): sys.exit("closed: needs GO=<the judge's gate file> and the coordinator's word")
+        if not gate_ok(os.environ.get("GO", "")): sys.exit("closed: needs GO=<the judge's gate file> and the coordinator's word")
+    if os.path.exists(sys.argv[4]): sys.exit("the output exists: the reading is made once")
+    print("commit", os.popen("git rev-parse HEAD").read().strip(), "| changed files here:", os.popen("git status --porcelain -- .").read().split() or "none")
     riv, wide = json.load(open(sys.argv[2])), json.load(open(sys.argv[3])); R = {s: read(s, *load("%s/set%s.npz" % (d, s)), riv, wide) for s in "AC"}
     print("\nMAIN LINE (three sizes, both sets): %s" % main_line(R)); json.dump(R, open(sys.argv[4], "w"), default=float)

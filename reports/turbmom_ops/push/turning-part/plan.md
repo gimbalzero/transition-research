@@ -1,5 +1,5 @@
 # The turning part of a swirl's answer under weak shear: plan (Ysolde, 27 December 2026)
-**State:** for the judge. **Nobody has opened, printed or plotted the fourth column of `Gp`, `Gm`, `G0`.** I haven't loaded those arrays at all. From the stored sets I used `name`, `spec`, `specd`.
+**State:** GO WITH CONDITIONS (`judge/push_turning_part_gate.md`); C1 to C6 are in the text, marked, and in the programs. **Nobody has opened, printed or plotted the fourth column of `Gp`, `Gm`, `G0`.** I haven't loaded those arrays at all. From the stored sets I used `name`, `spec`, `specd`.
 **Decides:** whether the stored box shows a turning, and with which sign. No new box run. No measured number enters, chooses or adjusts an equation.
 
 ## 1. The question, and what is wrong with it
@@ -46,21 +46,25 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 | **small** | whole interval within half the smallest value of a rival with a turning (0.0019 to 0.0028). Added to positive or negative where both hold: "positive, small" |
 | **undecided** | all else |
 
-- **Main line, one only:** all three sizes in both sets say the same word. Otherwise the main word is "undecided" and the six are printed one by one. The three sizes share their windows, so this is two independent sets, not six tests.
+- **Main line, one only (C1).** Sign and size are judged apart. Main sign: positive (negative) if all six words begin with positive (negative). Main size: 'small' is added if all six carry 'small'. All six 'small' without a common sign: 'small'. Else undecided. The six are printed one by one in any case. The three sizes share their windows, so this is two independent sets, not six tests.
 - **Start line, a check on the measurement.** The value at lag 1 (age 0.048) over the trace at birth, against v sigma t³/18 (v = viscous fading). *Missed:* off by more than 3 standard errors plus half the known value. Half, because averages of three swirls at birth enter at S t⁴ and I can't bound them, and the first step of the paths adds about 0.06 to 0.11 of the value. Lag 1 only, because in my own boxes corrections already take 16 to 39% at lag 2. *Met:* not missed, and above 3 standard errors. *Else:* not resolved.
-- **A missed start accuses the measurement, not a theory:** its word is printed but marked "measurement in doubt", and the main word then enters no row of section 5. It could accuse the paper only if the ruling on order S t³ fell; then the start line is dropped before the reading and the words stand alone.
+- **A missed start accuses the measurement, not a theory:** its word is printed but marked "measurement in doubt", and the main word then enters no row of section 5.
+- **(C2)** At lag 1 the standard error with the nudge's part taken out must be smaller than with it left in, in each of the six. If not: 'wrong sign or wrong nudges, no word', and no main word. Both errors are printed.
+- **(C3)** If the start is missed in one or more of the six, the main word enters no row of section 5. If none is missed but not all six are met, the main word is marked 'start not resolved'; then 'negative' and 'small' enter no row, and 'positive' enters with the mark. The ruling on order S t³ stands, so the start line stays.
 - "Hangs on it" is printed if taking out the nudge's part turns positive into negative or back.
 
-## 5. What a word would and wouldn't mean
-| Main word | Says | Doesn't say |
-|---|---|---|
-| positive | in this box the answer is turned the way the flow turns; 1c without cap, size and label are incomplete for a single swirl's answer at first order; fresh-p has the wrong sign | that core 2 is right or the cause; that 1c's transfer or stress is wrong, or by how much; which of 2a and 2c |
-| negative | the same three are incomplete; core 2 is refuted as the leading part at these ages | that fresh-p is right |
-| "positive, small" | a turning is there, no larger than its exact start alone could leave; nothing is shown for later ages | any support for core 2 |
-| small | no turning as large as half of what any rival with one asks; core 2 and fresh-p fail in size here | that it is zero, or that 1c is right |
-| undecided | the six words, one by one | any joint reading |
+## 5. What a word would and wouldn't mean (C4: the judge's sentences)
+All with: "in this box, round flow at birth, S = 0.5, ages to 0.48, two low speeds, two independent sets".
+- **Positive:** "The first-order answer of single swirls is turned the way the flow turns, over the ages measured together. This agrees in sign with the exact start and with core 2. It shows neither the cause nor at which ages the turning arises."
+- **Positive, small:** the same, plus "and it is less than half of what core 2 gives in either form."
+- **Negative:** "The turning is against the flow's, though the start is met. Core 2 is refuted as the leading part at these ages, unless the measurement has a fault that grows with age."
+- **Negative, small:** "A small turning against the flow's; core 2 fails in sign and size", with the same reservation.
+- **Small:** "No turning as large as half of core 2's or fresh-p's. Zero isn't shown, and 1c isn't supported", with the same reservation.
+- **Undecided:** the six words, one by one, and "no joint reading; this is no evidence for zero".
+- **Start met in all six:** "At age 0.048 the box agrees with the exact start within the line (half its value plus three errors)."
+- **Not allowed:** "derived", "predicted" or "blind" for the positive sign; that core 2 is right; 2a against 2c; that 1c's stress or transfer is wrong; six independent tests; any use of c in an equation.
 
-The sizes of 2a and 2c are printed beside c without a word. For all outcomes: round flow at birth, S = 0.5, ages to 0.48, two low speeds, one box. Nothing on trios, stress, lasting shear or walls.
+That 1c without cap, 'size' and 'label' are incomplete is known on paper and isn't a finding of this reading. A positive sign at early ages was expected from paper and from my Gaussian boxes; it isn't a blind success. Blind are c in developed flow and all ages after 0.19.
 
 ## 6. Expected error bar, without the turning values
 One window's area scatters by 0.0023 to 0.0039 in my own Gaussian boxes with the nudge's part out, 0.0036 to 0.0051 with it in (`scatter_box.log`, 144 draws). The box's xy part scattered more than mine, so I use 1.5 times that. **Expected 95% half width of c: 0.001 to 0.002**, widening included. The rivals with a turning give 0.004 to 0.011.
@@ -76,7 +80,7 @@ With that noise, 60 made-up readings each (`rates.log`): both forms of core 2 gi
 | **shear and carrying by swirls, known nonzero answer:** Gaussian box against the exact start | see below |
 | Gaussian start: direction of the nudge's answer = that of the two-time average | equal within 0.0003 (`compare.log`). It doesn't clear the measurement: a fault shared by field and nudge passes unseen |
 | paired, 4 Gaussian fields, N 96, set A's step: half step, half S, N 128 | change of the area at most 0.00028, 0.00047, 0.00007 in the three sizes; these widen the intervals (`widen.json`) |
-| the reader on nine made-up cases, wrong ones included | eight pass, **one fails** (`check_turning.log`): the start followed by nothing says "positive" in one size of six. The truth there is a tiny positive (0.0007) and lies in the interval; hence `rates.py` |
+| the reader on ten made-up cases, wrong ones included ("exchanged" added for C2) | nine pass, **one fails** (`check_turning.log`): the start followed by nothing says "positive" in one size of six. The truth there is a tiny positive (0.0007) and lies in the interval; hence `rates.py` |
 
 **What was covered before.** `check_srun.py linear` met the turning of exact linear motion in two of the three sizes, at S = 0.8. There the paths stood still and swirls didn't act on swirls, so it says nothing on carrying.
 
@@ -87,7 +91,7 @@ With that noise, 60 made-up readings each (`rates.log`): both forms of core 2 gi
 **What I have seen.** My own Gaussian boxes show a positive turning up to age 0.19, below form 2a's (at age 0.19 it is 0.55, 0.41 and 0.28 of v sigma t³/18). They aren't the closed data and aren't developed turbulence, but they are a hint of what the box may show. I printed nothing of them beyond that age.
 
 ## 8. How it is run
-Once, by me, after the judge's go and the coordinator's word: `GO=<gate file> python turning.py ../memory-sheared rivals.json widen.json reading.json`. Without `GO` it refuses the true sets. All it prints is pushed, whatever the words are. No sum over sizes is formed; no energy, -uv or stress ratio; no trio reading.
+Once, by me, after the judge's go and the coordinator's word: `GO=<gate file> python turning.py ../memory-sheared rivals.json widen.json reading.json`. Without the judge's report as `GO` it refuses the true sets, and it refuses if the output exists. **(C6)** `turning.py` carries C1 to C3. All cases of `check_turning.py` are run again and pushed before the reading; "late0" may fail as declared. The reading is run once, from a pushed commit named in its log, with this report as the gate file. All it prints is pushed, whatever the words are. No sum over sizes is formed; no energy, -uv or stress ratio; no trio reading.
 
 ## 9. What stays open
-(a) The tail beyond age 0.48. (b) Two low speeds; these sizes feel viscosity. (c) 16 to 20 groups make the intervals somewhat too narrow. (d) Second order in S cancels in odd; third order is covered by the half-S check only. (e) A loss that grows with age and hits nudge and two-time average alike would pass every check but "carry" and "start". (f) That the paired checks use Gaussian fields, not developed ones. (g) I have not derived order S t³ myself; my boxes meet it at the start.
+(a) The tail beyond age 0.48. (b) Two low speeds; these sizes feel viscosity. (c) 16 to 20 groups make the intervals somewhat too narrow. (d) Second order in S cancels in odd; third order is covered by the half-S check only. (e) A loss that grows with age and hits nudge and two-time average alike would pass every check but "carry" and "start". (f) That the paired checks use Gaussian fields, not developed ones. (g) I have not derived order S t³ myself; my boxes meet it at the start. (h) A true c between about 0.001 and 0.003 mostly ends as undecided. (i) The start line can't see a loss below about half, nor one that grows with age.
