@@ -1,0 +1,96 @@
+"""Own wall program. Space of no-slip fields without divergence = null space of (div, wall values) on Legendre polynomials.
+particles(): partner amplitude eps, waves k+nq for |n|<=W (no small-eps step), REAL particles not nudged, change read on them.
+rate(): way 2's rate typed from the page's sentence, linear answers inside, integrated in time."""
+import numpy as np
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import null_space, expm
+class Net:
+    def __init__(s,P,Uc,nu):
+        s.P=P; M=int(1.5*P)+8; s.M=M; y,w=Lg.leggauss(M); s.y=y;s.w=w; s.V=Lg.legvander(y,P-1); I=np.eye(P)
+        s.dc=np.array([np.r_[Lg.legder(I[i]),np.zeros(P)][:P] if i else np.zeros(P) for i in range(P)]).T
+        s.D=Lg.legvander(y,M-1)@np.array([np.r_[Lg.legder(np.eye(M)[i]),np.zeros(M)][:M] if i else np.zeros(M) for i in range(M)]).T@((Lg.legvander(y,M-1)*w[:,None]).T*((2*np.arange(M)+1)/2)[:,None])
+        s.U=Lg.legval(y,Uc);s.U1=Lg.legval(y,Lg.legder(Uc));s.U2=Lg.legval(y,Lg.legder(Uc,2)); s.Uc=np.array(Uc,float); s.nu=nu
+class Sp:
+    def __init__(s,n,k):
+        P=n.P;s.net=n;s.k=np.array(k,float); a,b=k; O=np.zeros((P,P)); I=np.eye(P)
+        div=np.hstack([1j*a*I,n.dc,1j*b*I]); e1=np.ones(P);e2=(-1.)**np.arange(P); bc=np.array([np.r_[(np.zeros(P*c)),e,np.zeros(P*(2-c))] for e in (e1,e2) for c in range(3)])
+        nrm=np.sqrt(2/(2*np.arange(P)+1)); Z=null_space(np.vstack([div,bc])@np.diag(np.tile(1/nrm,3))); s.c=np.tile(1/nrm,3)[:,None]*Z    # orthonormal in energy
+        s.B=np.einsum('mp,cpn->cmn',n.V,s.c.reshape(3,P,-1)); s.n=s.B.shape[2]; s.B2=s.B.reshape(3*n.M,-1); s.w3=np.tile(n.w,3)
+        f=s.B; lap=np.einsum('ml,cln->cmn',n.D@n.D,f)-(a*a+b*b)*f; g=-1j*a*n.U[:,None]*f+n.nu*lap; g[0]-=n.U1[:,None]*f[1]; s.L=s.B2.conj().T@(s.w3[:,None]*g.reshape(3*n.M,-1))
+        s.K=-s.B2.conj().T@(s.w3[:,None]*lap.reshape(3*n.M,-1)); s.lap=lap.reshape(3*n.M,-1)
+    def pr(s,g): return s.B2.conj().T@(s.w3*g.reshape(-1))
+    def st(s,g): return -np.linalg.solve(s.K,s.lap.conj().T@(s.w3*g.reshape(-1)))      # Q: nearest in gradients, field vanishing on the walls
+    def f(s,c): return (s.B2@c).reshape(3,-1)
+def tools(n):
+    D=n.D
+    gr=lambda f,k: np.array([1j*k[0]*f,f@D.T,1j*k[1]*f]); adv=lambda a,f,k: np.einsum('im,icm->cm',a,gr(f,k))
+    br=lambda a,ka,b,kb: adv(a,b,kb)+adv(b,a,ka)
+    def hs(a,b,f,k):
+        g=gr(f,k);H=np.array([1j*k[0]*g,g@D.T,1j*k[1]*g]); return np.einsum('im,jm,ijcm->cm',a,b,H)
+    return gr,adv,br,hs
+def start(n,S,seed,scale):
+    r=np.random.default_rng(seed); y=n.y; e=np.array([sum((r.normal()+1j*r.normal())*y**j for j in range(4))*(1-y*y)**2 for _ in range(3)]); c=S.pr(e); c=expm(S.L*scale)@c; return c/np.linalg.norm(c)
+def particles(n,kv,qv,T,h,epss,W,seeds=(5,6),nph=16,out=None):
+    S={j:Sp(n,np.array(kv)+j*np.array(qv)) for j in range(-W,W+1)}; Sq=Sp(n,qv); c0=start(n,Sq,seeds[0],.15); f0=start(n,S[0],seeds[1],.15)
+    gr,adv,br,hs=tools(n); steps=int(round(T/h)); qv=np.array(qv);kv=np.array(kv); Eq=expm(Sq.L*h/2); Uc=n.Uc; res={}
+    cs=[c0]
+    for _ in range(2*steps): cs.append(Eq@cs[-1])
+    uf=[Sq.f(c) for c in cs]; EL={j:expm(S[j].L*h/2) for j in S}
+    pol=lambda c: c.reshape(3,n.P)
+    uc=[pol(Sq.c@c) for c in cs]
+    for e in epss:
+        v={j:(f0.astype(complex) if j==0 else np.zeros(S[j].n,complex)) for j in S}
+        ph0,Y0=[a.ravel() for a in np.meshgrid(2*np.pi*np.arange(nph)/nph,n.y,indexing='ij')]; X=np.array([ph0*0,ph0*0,Y0]) # shift of (k-phase, q-phase) from the mean flow's path, height
+        U0=Lg.legval(Y0,Uc); r=[]
+        def dv(v,i):
+            u=uf[i];um=u.conj(); F={j:S[j].f(v[j]) for j in S}; o={}
+            for j in S:
+                z=0
+                if j-1 in S: z=z-S[j].pr(br(u,qv,F[j-1],S[j-1].k))
+                if j+1 in S: z=z-S[j].pr(br(um,-qv,F[j+1],S[j+1].k))
+                o[j]=e*z if e else np.zeros(S[j].n,complex)
+            return o
+        def dX(X,i,t):
+            fq=ph0+qv[0]*U0*t+X[1]; V=Lg.legvander(X[2],n.P-1); u=2*e*np.real((V@uc[i].T).T*np.exp(1j*fq)); a=u[0]+Lg.legval(X[2],Uc)-U0
+            return np.array([kv[0]*a+kv[1]*u[2],qv[0]*a+qv[1]*u[2],u[1]])
+        E=lambda v:{j:EL[j]@v[j] for j in v}; add=lambda a,b,x:{j:a[j]+x*b[j] for j in a}
+        def read(t):
+            V=Lg.legvander(X[2],n.P-1); w=0
+            for j in S: w=w+(V@pol(S[j].c@v[j]).T).T*np.exp(1j*(X[0]+j*(ph0+qv[0]*U0*t+X[1])))
+            return w.reshape(3,nph,n.M).mean(1)*np.exp(-1j*0)
+        for i in range(steps):
+            t=i*h; k1=dv(v,2*i); a=E(add(v,k1,h/2)); k2=dv(a,2*i+1); Ev=E(v); a=add(Ev,k2,h/2); k3=dv(a,2*i+1); a=E(add(Ev,k3,h)); k4=dv(a,2*i+2)
+            Ek=E(E(k1)); s=E(Ev); K2=E(k2);K3=E(k3); v={j:s[j]+h/6*(Ek[j]+2*K2[j]+2*K3[j]+k4[j]) for j in v}
+            x1=dX(X,2*i,t);x2=dX(X+h/2*x1,2*i+1,t+h/2);x3=dX(X+h/2*x2,2*i+1,t+h/2);x4=dX(X+h*x3,2*i+2,t+h); X=X+h/6*(x1+2*x2+2*x3+x4)
+            if out and (i+1)%out==0: r.append(((i+1)*h,read((i+1)*h)*np.exp(-0j),v[0].copy(),np.sqrt(sum(np.linalg.norm(v[j])**2 for j in v)),np.linalg.norm(v[W])+np.linalg.norm(v[-W])))
+        res[e]=r if out else (read(T),v[0])
+    # reading is v e^{i(k-phase shift)}: fields use e^{ikx} with x the mean-flow place, so nothing else to remove
+    return res,S,Sq,c0,f0
+def deriv(n,S,Sq,kv,qv):
+    """right-hand side of: c, g, v1(+-), eta, eta', eta'1(+-), d, g2 at places, way-2 reading by its rate"""
+    gr,adv,br,hs=tools(n); kv=np.array(kv);qv=np.array(qv); U,U1,U2=n.U,n.U1,n.U2
+    ex=lambda a: np.array([a,0*a,0*a]); mv=lambda a,k:-1j*k[0]*U*a+ex(U1*a[1]); Lam=lambda s,c:s.f(s.L@c)+1j*s.k[0]*U*s.f(c); S0=S[0]
+    def parts(st):
+        c,g,v,et,ep,e1,d,g2,W=st; u={1:Sq.f(c)};u[-1]=u[1].conj();e={1:et,-1:et.conj()};gf=S0.f(g); lu={1:Lam(Sq,c)};lu[-1]=lu[1].conj();lg=Lam(S0,g)
+        q=lambda s:s*qv; m=lambda s:kv+s*qv; o=dict(S=0,Sh=0,Z=0,Zh=0,V=0,h=0,s2=0,vu=0,uv=0); o['D']=adv(d,gf,kv);o['Dh']=adv(d,lg,kv)
+        for s in (1,-1):
+            b=br(u[s],q(s),gf,kv); vf=S[s].f(v[s]); o['h']+=-adv(e[-s],b-S[s].f(S[s].pr(b)),m(s)); o['S']+=adv(e[-s],vf,m(s)); o['Sh']+=adv(e[-s],Lam(S[s],v[s]),m(s))
+            o['Z']+=adv(e1[s],u[-s],q(-s))+hs(ep,e[s],u[-s],q(-s)); o['Zh']+=adv(e1[s],lu[-s],q(-s))+hs(ep,e[s],lu[-s],q(-s))
+            o['D']+=.5*hs(e[s],e[-s],gf,kv);o['Dh']+=.5*hs(e[s],e[-s],lg,kv);o['V']+=adv(e[-s],u[s],q(s))
+            o['s2']+=adv(e[-s],adv(gf,u[s],q(s)),m(s)); o['vu']+=adv(vf,u[-s],q(-s)); o['uv']+=adv(u[-s],vf,m(s))
+        o['F']=sum(adv(u[-s],u[s],q(s)) for s in (1,-1)); o['E']=sum(adv(e[-s],lu[s],q(s)) for s in (1,-1)); o['gf']=gf; return o
+    def B(x,xh,Pj): return Pj(xh-1j*kv[0]*U*x)-S0.L@Pj(x)
+    def rhs(st):
+        c,g,v,et,ep,e1,d,g2,W=st; o=parts(st); u={1:Sq.f(c)};u[-1]=u[1].conj();e={1:et,-1:et.conj()};gf=o['gf']; P=S0.pr; dv={};de={}; dd=ex(U1*d[1]); G=0
+        for s in (1,-1):
+            dv[s]=S[s].L@v[s]-S[s].pr(br(u[s],s*qv,gf,kv)); de[s]=mv(e1[s],kv+s*qv)+S[s].f(v[s])+adv(e[s],gf,kv)+adv(ep,u[s],s*qv)+ex(ep[1]*e[s][1]*U2)
+            dd=dd+adv(e[-s],u[s],s*qv)+ex(.5*e[s][1]*e[-s][1]*U2)
+        return [Sq.L@c,S0.L@g,dv,mv(et,qv)+u[1],mv(ep,kv)+gf,de,dd,S0.L@g2-P(o['uv']+o['vu']),S0.L@W-P(o['h'])+B(o['S'],o['Sh'],P)+B(o['D'],o['Dh'],P)-P(o['s2'])-P(o['vu'])]
+    return rhs,parts,B,adv
+def march(rhs,st,h,steps):
+    ad=lambda a,k,x:[{i:a[j][i]+x*k[j][i] for i in a[j]} if isinstance(a[j],dict) else a[j]+x*k[j] for j in range(len(a))]
+    for _ in range(steps):
+        k1=rhs(st);k2=rhs(ad(st,k1,h/2));k3=rhs(ad(st,k2,h/2));k4=rhs(ad(st,k3,h)); st=ad(ad(ad(ad(st,k1,h/6),k2,h/3),k3,h/3),k4,h/6)
+    return st
+def zero(n,S,c0,f0):
+    z=np.zeros((3,n.M),complex); return [c0+0j,f0+0j,{1:np.zeros(S[1].n,complex),-1:np.zeros(S[-1].n,complex)},z,z,{1:z,-1:z},z,np.zeros(S[0].n,complex),np.zeros(S[0].n,complex)]

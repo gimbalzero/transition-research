@@ -1,0 +1,10 @@
+"""Can Q (nearest no-slip field in gradients) enlarge energy? Largest factor over fields X that vanish on the walls (polynomials), and for D's wander in x: X = -(phi^2(y)/2) g. P never exceeds 1."""
+from wall import *
+for k in ((1.,1.5),(0.,1.5)):
+    for P in (12,18,24,32):
+        n=Net(P,[1.,0,-1.],.02); s=Sp(n,k); B0=n.V[:,:P-2]*(1-n.y**2)[:,None]; q=np.linalg.qr(np.sqrt(n.w)[:,None]*B0)[0]/np.sqrt(n.w)[:,None]
+        X=np.array([np.kron(np.eye(3)[c],q[:,j]) for c in range(3) for j in range(q.shape[1])])
+        A=-np.linalg.solve(s.K,s.lap.conj().T@(s.w3[:,None]*X.T)); Pm=s.B2.conj().T@(s.w3[:,None]*X.T)
+        u,sv,vh=np.linalg.svd(A); 
+        gcon=sv[0]; g=start(n,s,3,.1)
+        print(f"k={k} modes {s.n}: largest energy factor of Q {gcon**2:.2f}, of P {np.linalg.norm(Pm,2)**2:.3f}")

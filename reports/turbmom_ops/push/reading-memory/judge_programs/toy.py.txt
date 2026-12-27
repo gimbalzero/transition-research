@@ -1,0 +1,28 @@
+"""Does C = G R hold on un-nudged paths? Frozen Gaussian field, no dynamics at all (velocity at a place never changes), so everything is a statement on paths.
+u=sum over K of 2Re(a_K e^{iKx}), Gaussian. C(t)=<u(X(t)).u_k0* e^{-ik x0}>, against G R with answers by differences: nudged (all of du(X)) or un-nudged (e^{ik(X-x0)} only)."""
+import numpy as np
+rng=np.random.default_rng(2); Ks=np.array([[1,0,0],[0,1,0],[0,0,1],[1,1,0],[0,1,-1],[1,0,1]],float); k=0
+def run(n,T,h=.05):
+    a=(rng.normal(size=(n,6,3))+1j*rng.normal(size=(n,6,3)))*.35;
+    K2=(Ks**2).sum(1); a=a-np.einsum('nki,ki->nk',a,Ks)[...,None]*Ks/K2[None,:,None]
+    x0=rng.uniform(0,2*np.pi,(n,3)); e=np.array([0,1.,0]); d=1e-5
+    def vel(x,a): return 2*np.real(np.einsum('nk,nki->ni',np.exp(1j*x@Ks.T),a))
+    def path(a):
+        x=x0.copy()
+        for _ in range(int(round(T/h))):
+            k1=vel(x,a);k2=vel(x+h/2*k1,a);k3=vel(x+h/2*k2,a);k4=vel(x+h*k3,a); x=x+h/6*(k1+2*k2+2*k3+k4)
+        return x
+    X=path(a); ph=np.exp(-1j*x0@Ks[k]); R=.35**2*2
+    C=vel(X,a)[:,1]*ph*np.conj(a[:,k,1])/R
+    un=np.exp(1j*(X-x0)@Ks[k])                                    # change at a place read on un-nudged path
+    # nudge a_k by d e and by i d e:  complex-linear part of the answer
+    ds=[]
+    for z in (1,1j):
+        r=[]
+        for s in (1,-1):
+            b=a.copy(); b[:,k]+=s*d*z*e; r.append(vel(path(b),b)[:,1])
+        ds.append((r[0]-r[1])/(2*d))
+    nu=.5*(ds[0]-1j*ds[1])*ph
+    return [np.array([x.real.mean(),x.real.std()/np.sqrt(n)]) for x in (C,nu,un)]
+for T in (.5,1.,1.5): 
+    c,g,u=run(400000,T); print(f"age {T}: C/R {c[0]:.4f}+-{c[1]:.4f}  nudged answer {g[0]:.4f}+-{g[1]:.4f}  un-nudged {u[0]:.4f}+-{u[1]:.4f}",flush=True)

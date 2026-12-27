@@ -1,0 +1,16 @@
+S=0.0 q/k=0.2: <(k.wander)^2>=0.93  loss, un-nudged paths 0.0104   fixed places 0.351
+S=0.0 q/k=0.1: <(k.wander)^2>=0.93  loss, un-nudged paths 0.0027   fixed places 0.360
+S=0.0 q/k=0.05: <(k.wander)^2>=0.93  loss, un-nudged paths 0.0007   fixed places 0.362
+S=0.0 q/k=0.025: <(k.wander)^2>=0.93  loss, un-nudged paths 0.0002   fixed places 0.362
+S=0.0 q/k=0.2: <(k.wander)^2>=3.72  loss, un-nudged paths 0.0372   fixed places 0.782
+S=0.0 q/k=0.1: <(k.wander)^2>=3.72  loss, un-nudged paths 0.0104   fixed places 0.790
+S=0.0 q/k=0.05: <(k.wander)^2>=3.72  loss, un-nudged paths 0.0027   fixed places 0.792
+S=0.0 q/k=0.025: <(k.wander)^2>=3.72  loss, un-nudged paths 0.0007   fixed places 0.793
+S=2.0 q/k=0.2: <(k.wander)^2>=0.21  loss, un-nudged paths 0.0117   fixed places 0.087
+S=2.0 q/k=0.1: <(k.wander)^2>=0.21  loss, un-nudged paths 0.0032   fixed places 0.096
+S=2.0 q/k=0.05: <(k.wander)^2>=0.21  loss, un-nudged paths 0.0008   fixed places 0.098
+S=2.0 q/k=0.025: <(k.wander)^2>=0.21  loss, un-nudged paths 0.0002   fixed places 0.099
+S=2.0 q/k=0.2: <(k.wander)^2>=0.84  loss, un-nudged paths 0.0389   fixed places 0.302
+S=2.0 q/k=0.1: <(k.wander)^2>=0.84  loss, un-nudged paths 0.0121   fixed places 0.326
+S=2.0 q/k=0.05: <(k.wander)^2>=0.84  loss, un-nudged paths 0.0033   fixed places 0.332
+S=2.0 q/k=0.025: <(k.wander)^2>=0.84  loss, un-nudged paths 0.0008   fixed places 0.333

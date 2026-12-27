@@ -1,0 +1,9 @@
+"""Round steady flow, no viscosity, no main flow: curvature at birth of the answer, nudged against un-nudged paths (my hand formulas), x=q/k.
+nudged J=int(1-m^2)^2 x^2/(1+x^2+2xm); un-nudged J-E, E=int(1-m^2)(x^2+xm)xm/(1+x^2+2xm)."""
+import numpy as np
+m,w=np.polynomial.legendre.leggauss(400)
+def JE(x): d=1+x*x+2*x*m; return (w*(1-m*m)**2*x*x/d).sum(),(w*(1-m*m)*(x*x+x*m)*x*m/d).sum()
+for x in (.0125,.05,.2,.5,1,2,4,16,100): J,E=JE(x); print(x,"nudged %.4f  un-nudged %.4f ratio %.3f"%(J,J-E,(J-E)/J))
+# steady -5/3 range: int dx x^2 x^(-11/3) (..)
+t=np.linspace(np.log(1e-5),np.log(1e5),6001); xs=np.exp(t); a=np.array([JE(x) for x in xs]); f=xs**(-2/3)
+j,e=[np.trapezoid(f*a[:,i],t) for i in (0,1)]; print("inertial range, whole curvature: un-nudged/nudged = %.4f"%((j-e)/j))

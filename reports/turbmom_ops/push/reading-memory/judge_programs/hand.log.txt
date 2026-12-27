@@ -1,0 +1,10 @@
+0.0125 nudged 0.0002  un-nudged 0.0001 ratio 0.750
+0.05 nudged 0.0027  un-nudged 0.0020 ratio 0.751
+0.2 nudged 0.0419  un-nudged 0.0318 ratio 0.759
+0.5 nudged 0.2389  un-nudged 0.1926 ratio 0.806
+1 nudged 0.6667  un-nudged 0.6667 ratio 1.000
+2 nudged 0.9556  un-nudged 1.1407 ratio 1.194
+4 nudged 1.0383  un-nudged 1.2838 ratio 1.236
+16 nudged 1.0649  un-nudged 1.3302 ratio 1.249
+100 nudged 1.0666  un-nudged 1.3333 ratio 1.250
+inertial range, whole curvature: un-nudged/nudged = 1.0833

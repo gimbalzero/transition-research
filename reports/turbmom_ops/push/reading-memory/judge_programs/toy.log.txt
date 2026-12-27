@@ -1,0 +1,3 @@
+age 0.5: C/R 0.7892+-0.0035  nudged answer 0.7887+-0.0007  un-nudged 0.7926+-0.0004
+age 1.0: C/R 0.4006+-0.0035  nudged answer 0.4048+-0.0017  un-nudged 0.4342+-0.0009
+age 1.5: C/R 0.1311+-0.0035  nudged answer 0.1356+-0.0031  un-nudged 0.1957+-0.0011

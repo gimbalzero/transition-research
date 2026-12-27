@@ -1,4 +1,12 @@
 # Reading the answer between walls (Ragnhild, 27 December 2026)
+**JUDGED (Adelgund, `judge/push_reading_memory_derivation.md`, 27 December 2026): SOUND WITH LIMITS as a hint; not ready to freeze or to program.** These words replace the text below where they differ:
+- Section 1, add: "C = G R holds for the nudged answer only. On un-nudged paths C = G R + P Z R. In (3) only the pushed leg may be un-nudged; the other two are C."
+- Way 2, first lines: "when v is gone in every draw, so is the reading".
+- Way 2, (d): "Kaneda's answer is the nudged one, so way 2 isn't his theory. Losses at birth, round flow: 3/4 of his for slow partners, 5/4 for fast ones."
+- Way 3: "M can't enlarge energy, at any age, with no number. The reading M[g + g2 + S] has no such bound, and with Q in place of P the bound is lost."
+- Way 3's table: "At eps .5 the runs keep too few waves and one fixed strength; an answer of zero misses less (1.79)."
+- Q: "a term (Q-P)<(u.grad)v1> stays, and for the judged reading and way 1 also (Q-P)<(v1.grad)u>."
+
 **HINT: one hand, unjudged, candidates and no evidence.** Read at 2e1f1472. Made-up flows, screen-grade. Signs as in `push/candidate/page.md`: g the average answer, u the partners, eta / eta' the path shift by partners / by the nudge, v1 the bent swirl, B[.], S, Z, D its (7) and (8).
 
 **In five lines**

@@ -1,0 +1,20 @@
+modes 42 W 14 step 0.01; Laguerre nodes [0.26356032 1.41340306 3.59642577 7.08581001], dropped weight 2.3e-05
+rate steps per 2 units 400
+age 2: |linear| 0.804; top-wave share at eps .5: 4.4e-07; <(k.wander)^2> at eps .5, largest 2.3
+     |v| at places over linear at eps 0,.5: 1.00 1.17
+   eps 0.2 fixed   : size 0.95; miss: nothing 0.078  way 2 0.009  way 3 0.040  zero 0.949
+   eps 0.2 Gaussian: size 0.95; miss: nothing 0.073  way 2 0.015  way 3 0.039  zero 0.950
+   eps 0.5 fixed   : size 0.77; miss: nothing 0.380  way 2 0.231  way 3 0.194  zero 0.766
+   eps 0.5 Gaussian: size 0.79; miss: nothing 0.326  way 2 0.286  way 3 0.204  zero 0.788
+age 4: |linear| 0.708; top-wave share at eps .5: 1.8e-04; <(k.wander)^2> at eps .5, largest 8.4
+     |v| at places over linear at eps 0,.5: 1.00 2.04
+   eps 0.2 fixed   : size 0.89; miss: nothing 0.314  way 2 0.154  way 3 0.210  zero 0.885
+   eps 0.2 Gaussian: size 0.88; miss: nothing 0.276  way 2 0.203  way 3 0.190  zero 0.884
+   eps 0.5 fixed   : size 0.99; miss: nothing 1.172  way 2 2.050  way 3 0.767  zero 0.990
+   eps 0.5 Gaussian: size 0.74; miss: nothing 0.810  way 2 2.063  way 3 0.526  zero 0.740
+age 6: |linear| 0.587; top-wave share at eps .5: 4.8e-04; <(k.wander)^2> at eps .5, largest 17.2
+     |v| at places over linear at eps 0,.5: 1.00 4.07
+   eps 0.2 fixed   : size 0.97; miss: nothing 0.747  way 2 0.714  way 3 0.448  zero 0.971
+   eps 0.2 Gaussian: size 0.89; miss: nothing 0.591  way 2 0.797  way 3 0.335  zero 0.888
+   eps 0.5 fixed   : size 1.44; miss: nothing 1.721  way 2 7.081  way 3 1.427  zero 1.437
+   eps 0.5 Gaussian: size 1.04; miss: nothing 1.183  way 2 6.884  way 3 0.839  zero 1.041

@@ -1,0 +1,35 @@
+case a modes 26 step 0.01: real 0.74914 rate 0.74914 miss 1.6e-06; reading assembled from pieces 1.6e-06; plain check eps0 2e-10
+    way judged with P: miss as described 6.5e-06, with (Q-P)<(v1.grad)u> added 6.5e-06
+    way judged with Q: miss as described 4.0e-02, with (Q-P)<(v1.grad)u> added 6.5e-06
+    way 1 with P: miss as described 6.8e-06, with (Q-P)<(v1.grad)u> added 6.8e-06
+    way 1 with Q: miss as described 3.8e-02, with (Q-P)<(v1.grad)u> added 6.7e-06
+    way 2 with P: miss as described 5.7e-06, with (Q-P)<(v1.grad)u> added 5.7e-06
+    way 2 with Q: miss as described 5.6e-06, with (Q-P)<(v1.grad)u> added 5.6e-06
+case a modes 34 step 0.005: real 0.74916 rate 0.74916 miss 1.7e-06; reading assembled from pieces 1.7e-06; plain check eps0 1e-11
+    way judged with P: miss as described 6.5e-06, with (Q-P)<(v1.grad)u> added 6.5e-06
+    way judged with Q: miss as described 4.0e-02, with (Q-P)<(v1.grad)u> added 6.5e-06
+    way 1 with P: miss as described 6.8e-06, with (Q-P)<(v1.grad)u> added 6.8e-06
+    way 1 with Q: miss as described 3.8e-02, with (Q-P)<(v1.grad)u> added 6.7e-06
+    way 2 with P: miss as described 5.7e-06, with (Q-P)<(v1.grad)u> added 5.7e-06
+    way 2 with Q: miss as described 5.6e-06, with (Q-P)<(v1.grad)u> added 5.6e-06
+case b modes 26 step 0.01: real 0.62036 rate 0.62036 miss 4.6e-06; reading assembled from pieces 4.6e-06; plain check eps0 8e-12
+    way judged with P: miss as described 1.9e-06, with (Q-P)<(v1.grad)u> added 1.9e-06
+    way judged with Q: miss as described 2.1e-02, with (Q-P)<(v1.grad)u> added 1.9e-06
+    way 1 with P: miss as described 3.1e-06, with (Q-P)<(v1.grad)u> added 3.1e-06
+    way 1 with Q: miss as described 4.0e-02, with (Q-P)<(v1.grad)u> added 3.1e-06
+    way 2 with P: miss as described 3.2e-06, with (Q-P)<(v1.grad)u> added 3.2e-06
+    way 2 with Q: miss as described 3.1e-06, with (Q-P)<(v1.grad)u> added 3.1e-06
+case c modes 26 step 0.01: real 0.74159 rate 0.74159 miss 1.7e-06; reading assembled from pieces 1.7e-06; plain check eps0 5e-12
+    way judged with P: miss as described 4.8e-07, with (Q-P)<(v1.grad)u> added 4.8e-07
+    way judged with Q: miss as described 2.4e-02, with (Q-P)<(v1.grad)u> added 4.7e-07
+    way 1 with P: miss as described 4.9e-07, with (Q-P)<(v1.grad)u> added 4.9e-07
+    way 1 with Q: miss as described 2.4e-02, with (Q-P)<(v1.grad)u> added 4.8e-07
+    way 2 with P: miss as described 7.0e-07, with (Q-P)<(v1.grad)u> added 7.0e-07
+    way 2 with Q: miss as described 7.0e-07, with (Q-P)<(v1.grad)u> added 7.0e-07
+case d kx=0 modes 26 step 0.01: real 0.69805 rate 0.69805 miss 4.5e-07; reading assembled from pieces 4.5e-07; plain check eps0 5e-12
+    way judged with P: miss as described 6.9e-07, with (Q-P)<(v1.grad)u> added 6.9e-07
+    way judged with Q: miss as described 6.8e-02, with (Q-P)<(v1.grad)u> added 7.2e-07
+    way 1 with P: miss as described 6.5e-07, with (Q-P)<(v1.grad)u> added 6.5e-07
+    way 1 with Q: miss as described 6.8e-02, with (Q-P)<(v1.grad)u> added 6.7e-07
+    way 2 with P: miss as described 8.0e-07, with (Q-P)<(v1.grad)u> added 8.0e-07
+    way 2 with Q: miss as described 7.8e-07, with (Q-P)<(v1.grad)u> added 7.8e-07

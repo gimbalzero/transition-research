@@ -1,0 +1,27 @@
+"""Point 2: way 2's rate against real particles without the nudge, second order from eps=0,e/2,e. And the rates with Q (point 7), by differences."""
+from wall import *
+nn=np.linalg.norm
+for name,Uc,nu,kv,qv,T,Pn,h in (('a',[1.2,.8,-1.2,-.8],1/30,(1.2,-.5),(.7,1.),.8,16,.01),('a',[1.2,.8,-1.2,-.8],1/30,(1.2,-.5),(.7,1.),.8,20,.005),('b',[.3,2.5,-.3,-1.],1/20,(-.6,1.4),(1.,.4),1.2,16,.01),('c',[0,0.],1/30,(1.2,-.5),(.7,1.),1.,16,.01),('d kx=0',[1.5,0,-1.5],1/20,(0.,1.5),(1.1,-.6),1.2,16,.01)):
+    n=Net(Pn,Uc,nu); e=.04; r,S,Sq,c0,f0=particles(n,kv,qv,T,h,(0.,e/2,e),1); P=S[0].pr; R=[P(r[x][0]) for x in (0.,e/2,e)]
+    a=(R[1]-R[0])/(e/2)**2; b=(R[2]-R[0])/e**2; w=(4*a-b)/3
+    rhs,parts,B,adv=deriv(n,S,Sq,kv,qv); st=march(rhs,zero(n,S,c0,f0),h/2,int(round(2*T/h))); o=parts(st); W=st[8]; W0=st[7]+P(o['S']+o['D'])
+    print(f"case {name} modes {S[0].n} step {h}: real {nn(w):.5f} rate {nn(W):.5f} miss {nn(w-W)/nn(w):.1e}; reading assembled from pieces {nn(w-W0)/nn(w):.1e}; plain check eps0 {nn(R[0]-st[1]):.0e}",flush=True)
+    # rates with Q
+    d=2e-3; stm=march(rhs,st,-d,1); stp=march(rhs,st,d,1); S0=S[0]; U=n.U;k=np.array(kv)
+    def rd(st,Pj,way):
+        o=parts(st); X=o['S']+o['D']; Nn=st[4][1]*(o['V']@n.D.T)
+        if way!='2': X=X+o['Z']
+        if way=='1': X=X-Nn
+        return st[7]+Pj(X)
+    for way in ('judged','1','2'):
+        for lab,Pj in (('P',S0.pr),('Q',S0.st)):
+            num=(rd(stp,Pj,way)-rd(stm,Pj,way))/(2*d); g=o['gf']; ep=st[4]; r0=S0.L@rd(st,Pj,way)-Pj(o['h'])+B(o['S'],o['Sh'],Pj)+B(o['D'],o['Dh'],Pj)
+            dif=lambda x: Pj(x)-S0.pr(x)
+            r0=r0+dif(o['uv'])
+            if way=='2': r0=r0-Pj(o['s2'])-S0.pr(o['vu']); extra=0
+            else:
+                r0=r0+B(o['Z'],o['Zh'],Pj); extra=dif(o['vu']); adF=Pj(ep[1]*(o['F']@n.D.T))
+                if way=='judged': r0=r0+adF
+                else:
+                    Nn=ep[1]*(o['V']@n.D.T); r0=r0-Pj(g[1]*(o['V']@n.D.T)+ep[1]*(o['E']@n.D.T)-1j*k[0]*U*Nn)+S0.L@Pj(Nn)
+            print(f"    way {way} with {lab}: miss as described {nn(num-r0)/nn(num):.1e}, with (Q-P)<(v1.grad)u> added {nn(num-r0-extra)/nn(num):.1e}")

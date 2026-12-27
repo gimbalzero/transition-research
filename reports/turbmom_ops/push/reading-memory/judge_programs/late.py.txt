@@ -1,0 +1,21 @@
+"""One lasting partner between walls, U=1-P2, nu 1/150, k=(1,.7), q=(.3,-1.1), to age 6. Real particles not nudged; W = waves k+nq kept each side.
+'fixed': one partner of fixed strength eps. 'Gaussian': strength drawn (|a|^2 exponential, mean eps^2), as an average over turbulence would have, by Gauss-Laguerre."""
+from wall import *
+import sys
+P,W,h,nph=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]); nn=np.linalg.norm
+n=Net(P,[1.,0,-1.],1/150); kv=(1.,.7);qv=(.3,-1.1); T=6.; ev=int(round(2/h)); x,wt=np.polynomial.laguerre.laggauss(5); x,wt=x[:4],wt[:4]
+gs=(.2,.5); eps=sorted({0.,.2,.5}|{float(e*np.sqrt(a)) for e in gs for a in x})
+r,S,Sq,c0,f0=particles(n,kv,qv,T,h,eps,W,nph=nph,out=ev); rhs,parts,B,adv=deriv(n,S,Sq,kv,qv); st=zero(n,S,c0,f0); S0=S[0]; sw=np.sqrt(n.w); PR=S0.pr
+print(f"modes {S0.n} W {W} step {h}; Laguerre nodes {x}, dropped weight {1-wt.sum():.1e}")
+ns=max(400,int(1.0*max(np.linalg.norm(S[j].L,2) for j in (-1,0,1)))); print("rate steps per 2 units",ns)
+for i in range(3):
+    st=march(rhs,st,2/ns,ns); o=parts(st); g=st[1]; ng=nn(g); et={1:st[3],-1:st[3].conj()}; H=0; c=st[6].copy(); k=np.array(kv)
+    for s in (1,-1):
+        b=np.diag(1j*(et[s][0]*k[0]+et[s][2]*k[1]))+et[s][1][:,None]*n.D; b=b*sw[:,None]/sw; H=H-b.conj().T@b; c=c-.5*adv(et[-s],et[s],s*np.array(qv))
+    c=c.real; MM=lambda e:expm(e*e*(.5*H+np.diag(1j*(c[0]*k[0]+c[2]*k[1]))))
+    rd={e:PR(r[e][i][1]) for e in eps}; print(f"age {2*(i+1)}: |linear| {ng:.3f}; top-wave share at eps .5: {r[.5][i][4]/r[.5][i][3]:.1e}; <(k.wander)^2> at eps .5, largest {2*.25*(abs(et[1][0]*k[0]+et[1][2]*k[1])**2).max():.1f}")
+    print(f"     |v| at places over linear at eps 0,.5: {r[0.][i][3]/ng:.2f} {r[.5][i][3]/ng:.2f}")
+    for e in gs:
+        w2=g+e*e*(st[7]+PR(o['S']+o['D'])); X=S0.f(g)+e*e*(S0.f(st[7])+o['S']); w3=PR(((X*sw)@MM(e).T)/sw); pl=None
+        ga=sum(a*rd[float(e*np.sqrt(b))] for a,b in zip(wt,x))/wt.sum()
+        for lab,real in (('fixed   ',rd[e]),('Gaussian',ga)): print(f"   eps {e} {lab}: size {nn(real)/ng:.2f}; miss: nothing {nn(real-g)/ng:.3f}  way 2 {nn(real-w2)/ng:.3f}  way 3 {nn(real-w3)/ng:.3f}  zero {nn(real)/ng:.3f}",flush=True)
