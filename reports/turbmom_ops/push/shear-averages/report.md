@@ -1,6 +1,8 @@
 # Second order on paths against exact averages in shear (Kreszentia, 27 December 2026)
 > **AUDITED (Osanna, `judge/push_shear_averages_audit.md`): UPHELD WITH LIMITS.** The six corrections of the audit are in the text. Rules: `frozen.md`, `judge/push_shear_averages_gate.md`, `.._addendum.md`, `.._addendum_2.md`. Equations and checks: `page.md`. All cells: `cells.md`.
 
+> **NOTE (27 December, hint, a judge is asked):** the candidate's term Z was wrong for trios whose partner (k,-q) lies outside the net: 70% of the kept trios, 4% by start energy at d = 1 (`push/wall-averages/second_hand/report.md`). Where it could be told, the averages move by .0002 to .007 against lines of .05 and .25; at S tau0 = 4 and 1.5 lifetimes it can't be told. 1c, linear + h and memory off don't use Z.
+
 **The answer in five lines**
 1. **Go on**, by the frozen lines: of eight cells seven follow, none misses, one reads "averages near, memory not tested".
 2. "In these boxes, to 1.5 lifetimes, the averages follow the exact ones within a quarter, and better than without memory", for the equations cut to these waves, with none entering. By the printed ends 1c and linear + h earn the same words, and memory off with cap six follows and no miss (their lower net wasn't read). So 'go on' is no support for the candidate's own terms.

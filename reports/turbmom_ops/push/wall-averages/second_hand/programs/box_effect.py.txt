@@ -1,0 +1,19 @@
+"""Closures only: the box form as printed (Z of each kept q by itself) against the same with one trio's right share (sign of the partner-path term).
+Engine: the box audit's own.c with one added option (box_own.c, opt 2 = 2). No exact flow, no reading. usage: box_effect.py steps W cap starts age d Stau0"""
+import numpy as np,ctypes,itertools,sys,time
+F=ctypes.CDLL('./libbox.so');dp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_double));ip=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_int));D=ctypes.c_double
+J,W,cap=map(int,sys.argv[1:4]);starts=sys.argv[4].split(',');TAU=1.605*float(sys.argv[5]);d=int(sys.argv[6]);SS=[float(x) for x in sys.argv[7].split(',')]
+wv=np.array([w for w in itertools.product(range(-W,W+1),repeat=3) if w>(0,0,0)],float);id=-np.ones((2*W+1,)*3,np.int32)
+for i,w in enumerate(wv.astype(int)): id[tuple(w+W)]=i;id[tuple(-w+W)]=i
+id=np.ascontiguousarray(id);k2=(wv**2).sum(1)/d**2;P=np.eye(3)-wv[:,:,None]*wv[:,None,:]/(d*d*k2)[:,None,None]
+al=np.concatenate([wv,-wv]);ins=lambda x:(np.abs(x).max(-1)<=W)&(np.abs(x).sum(-1)>0)
+a=ins(wv[:,None]+al[None]);b=ins(wv[:,None]-al[None]);f=np.where(k2<=4.001,k2*np.exp(-k2),0);w=f[:,None]*np.concatenate([f,f])
+print(f"net {W}: of the kept trios (k,q), {100*(a&~b).sum()/a.sum():.0f}% have no partner (k,-q); of k and q inside the start's energy: {100*(w*(a&~b)).sum()/(w*a).sum():.0f}% by energy")
+def run(st,S,o,T):
+    Dm=np.eye(3) if st=='I' else np.diag([.5,1.5,1.]);f=np.where(k2<=4.001,k2*np.exp(-k2),0);R=np.zeros((len(wv),J+1,3,3));R[:,0]=P@Dm@P*f[:,None,None];R[:,0]*=3/d**2/(2*np.trace(R[:,0],axis1=1,axis2=2).sum())
+    A=np.zeros((3,3));A[0,1]=S;Rl=np.zeros_like(R);s=np.zeros(1);n=wv.copy();F.run(len(wv),W,dp(n),ip(id),J,D(T),D(.08/d**2),dp(A),ip(np.array(o,np.int32)),dp(R),dp(Rl),dp(s));return R[:,-1]-Rl[:,-1]
+no=np.linalg.norm
+for st in starts:
+  for S in [x*.62305 for x in SS]:
+    t=time.time();y=[run(st,S,(cap,1,sc,0),TAU) for sc in (1,2,0)];n=no(y[0]);uv=[2*x[:,0,1].sum() for x in y]
+    print(f"start {st} S tau0 {S*1.605:.0f} age {TAU/1.605:g} d {d} steps {J} net {W} cap {cap}: averages, printed vs right share {no(y[0]-y[1])/n:.4f} | for scale S and Z left out: from printed {no(y[0]-y[2])/n:.4f}, from right {no(y[1]-y[2])/n:.4f} | largest entry's change over largest entry {abs(y[0]-y[1]).max()/abs(y[0]).max():.4f} | summed uv part {abs(uv[0]-uv[1])/max(abs(uv[0]),1e-9) if S else 0:.4f} | {time.time()-t:.0f} s",flush=True)

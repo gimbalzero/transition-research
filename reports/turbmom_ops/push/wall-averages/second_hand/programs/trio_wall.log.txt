@@ -1,0 +1,61 @@
+N=8 U0=4.0 T=0.5 seed=1 slip=0.0  rhs calls 221, 0 s
+second-order answer, expansion against finite strength of the exact cut equations: miss 3.4e-09
+size of g 9.09e-01, of w2 1.80e-01, of P's second-order reading 3.03e-01
+  P  pressure only (mine)    miss 8.9e-09  | with its bare products 8.9e-09 | reading differs from P by 0.00 of P's
+  K  design.md, time order   miss 1.2e-08  | with its bare products 1.2e-08 | reading differs from P by 0.47 of P's
+  W  partner path by wave    miss 7.3e-01  | with its bare products 8.7e-09 | reading differs from P by 1.49 of P's
+  half of D                  miss 1.2e-01  | with its bare products 9.4e-09 | reading differs from P by 0.12 of P's
+  R  paths of both signs     miss 3.1e-01  | with its bare products 9.8e-09 | reading differs from P by 0.98 of P's
+judged kernel, both signs, against the exact pair: 1.0e-08
+P(q)+P(-q) against judged 6.1e-16;  K: 8.5e-16;  2P(q) alone against judged 0.83
+at the wall: X 2.9e-10 2.4e-11 2.2e-10 | true P X 6.4e-02 9.4e-14 3.5e-02 (x, y, z) | largest X 3.4e-01
+
+N=12 U0=4.0 T=0.5 seed=1 slip=0.0  rhs calls 293, 0 s
+second-order answer, expansion against finite strength of the exact cut equations: miss 3.8e-09
+size of g 9.09e-01, of w2 1.80e-01, of P's second-order reading 3.05e-01
+  P  pressure only (mine)    miss 8.7e-09  | with its bare products 8.7e-09 | reading differs from P by 0.00 of P's
+  K  design.md, time order   miss 1.1e-08  | with its bare products 1.1e-08 | reading differs from P by 0.47 of P's
+  W  partner path by wave    miss 7.4e-01  | with its bare products 8.4e-09 | reading differs from P by 1.48 of P's
+  half of D                  miss 1.1e-01  | with its bare products 9.2e-09 | reading differs from P by 0.12 of P's
+  R  paths of both signs     miss 3.0e-01  | with its bare products 9.4e-09 | reading differs from P by 0.98 of P's
+judged kernel, both signs, against the exact pair: 9.6e-09
+P(q)+P(-q) against judged 6.9e-16;  K: 6.6e-16;  2P(q) alone against judged 0.78
+at the wall: X 2.8e-13 5.8e-14 2.3e-13 | true P X 6.4e-02 7.5e-14 3.5e-02 (x, y, z) | largest X 3.4e-01
+
+N=12 U0=4.0 T=0.5 seed=1 slip=3.0  rhs calls 353, 0 s
+second-order answer, expansion against finite strength of the exact cut equations: miss 1.7e-08
+size of g 9.09e-01, of w2 1.80e-01, of P's second-order reading 3.05e-01
+  P  pressure only (mine)    miss 7.5e-08  | with its bare products 7.5e-08 | reading differs from P by 0.00 of P's
+  K  design.md, time order   miss 8.8e-08  | with its bare products 8.8e-08 | reading differs from P by 0.47 of P's
+  W  partner path by wave    miss 7.4e-01  | with its bare products 7.4e-08 | reading differs from P by 1.48 of P's
+  half of D                  miss 1.1e-01  | with its bare products 7.8e-08 | reading differs from P by 0.12 of P's
+  R  paths of both signs     miss 3.0e-01  | with its bare products 8.2e-08 | reading differs from P by 0.98 of P's
+judged kernel, both signs, against the exact pair: 8.4e-08
+P(q)+P(-q) against judged 3.7e-15;  K: 3.9e-15;  2P(q) alone against judged 0.78
+at the wall: X 2.8e-13 5.4e-14 2.3e-13 | true P X 6.4e-02 7.0e-14 3.5e-02 (x, y, z) | largest X 3.4e-01
+uniform slip: share's rate, its phase taken out, against no slip: 1.4e-11
+
+N=12 U0=0.0 T=0.5 seed=2 slip=0.0  rhs calls 257, 0 s
+second-order answer, expansion against finite strength of the exact cut equations: miss 9.1e-10
+size of g 8.48e-01, of w2 1.24e-01, of P's second-order reading 1.39e-01
+  P  pressure only (mine)    miss 2.0e-09  | with its bare products 2.0e-09 | reading differs from P by 0.00 of P's
+  K  design.md, time order   miss 2.6e-09  | with its bare products 2.6e-09 | reading differs from P by 0.69 of P's
+  W  partner path by wave    miss 4.8e-01  | with its bare products 1.1e-09 | reading differs from P by 2.32 of P's
+  half of D                  miss 1.5e-01  | with its bare products 1.9e-09 | reading differs from P by 0.23 of P's
+  R  paths of both signs     miss 5.9e-01  | with its bare products 1.2e-09 | reading differs from P by 1.91 of P's
+judged kernel, both signs, against the exact pair: 2.8e-09
+P(q)+P(-q) against judged 7.5e-16;  K: 1.0e-15;  2P(q) alone against judged 0.99
+at the wall: X 5.2e-14 3.0e-15 3.2e-14 | true P X 5.1e-02 1.6e-13 2.8e-02 (x, y, z) | largest X 2.3e-01
+
+N=12 U0=9.0 T=0.8 seed=3 slip=0.0  rhs calls 608, 0 s
+second-order answer, expansion against finite strength of the exact cut equations: miss 4.2e-08
+size of g 6.74e-01, of w2 4.65e-01, of P's second-order reading 1.08e+00
+  P  pressure only (mine)    miss 8.6e-08  | with its bare products 8.6e-08 | reading differs from P by 0.00 of P's
+  K  design.md, time order   miss 8.6e-08  | with its bare products 8.6e-08 | reading differs from P by 0.29 of P's
+  W  partner path by wave    miss 7.0e-01  | with its bare products 1.1e-07 | reading differs from P by 1.91 of P's
+  half of D                  miss 9.9e-02  | with its bare products 8.6e-08 | reading differs from P by 0.19 of P's
+  R  paths of both signs     miss 5.6e-01  | with its bare products 1.1e-07 | reading differs from P by 1.34 of P's
+judged kernel, both signs, against the exact pair: 5.8e-08
+P(q)+P(-q) against judged 2.6e-15;  K: 2.6e-15;  2P(q) alone against judged 2.47
+at the wall: X 9.3e-07 7.9e-08 1.1e-07 | true P X 1.3e-01 3.3e-13 7.0e-02 (x, y, z) | largest X 1.7e+00
+

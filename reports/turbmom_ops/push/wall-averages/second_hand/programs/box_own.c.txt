@@ -1,0 +1,89 @@
+/* own replay of (1)-(8), plain 3x3 matrices, all waves (one of +-k), one thread */
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+typedef double M3[9];
+#define F3(i) for(int i=0;i<3;i++)
+static inline void mm(const double*a,const double*b,double*o){F3(i)F3(j)o[3*i+j]=a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j];}
+static inline void mmt(const double*a,const double*b,double*o){F3(i)F3(j)o[3*i+j]=a[3*i]*b[3*j]+a[3*i+1]*b[3*j+1]+a[3*i+2]*b[3*j+2];}
+static inline void mv(const double*a,const double*v,double*o){F3(i)o[i]=a[3*i]*v[0]+a[3*i+1]*v[1]+a[3*i+2]*v[2];}
+static inline void vm(const double*v,const double*a,double*o){F3(i)o[i]=v[0]*a[i]+v[1]*a[3+i]+v[2]*a[6+i];}
+static inline double dt3(const double*a,const double*b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+static void Lm(const double*A,const double*k,double nu,double*L){double k2=dt3(k,k),v[3];vm(k,A,v);F3(i)F3(j)L[3*i+j]=-A[3*i+j]+2*k[i]*v[j]/k2-(i==j?nu*k2:0);}
+/* cap: S=G Rs G^T, R: least M with MSM<=R, own version: T=S^-1/2 (S^1/2 R S^1/2)^1/2 S^-1/2, else one direction by dense scan + Newton-free ternary */
+static double gap(double th,const double*S,const double*R){double c=cos(th),s=sin(th);double a=c*c*S[0]+2*c*s*S[1]+s*s*S[2],b=c*c*R[0]+2*c*s*R[1]+s*s*R[2];return sqrt(a>0?a:0)-sqrt(b>0?b:0);}
+static int cap(const double*S,const double*R,double*M){double a=R[0]-S[0],b=R[1]-S[1],c=R[2]-S[2];if(a+c>=0&&a*c-b*b>=0)return 0;
+ double dS=S[0]*S[2]-S[1]*S[1],dR=R[0]*R[2]-R[1]*R[1];
+ if(dS>1e-24*(S[0]+S[2])*(S[0]+S[2])&&dR>0){ /* T = (geometric mean of S^-1 and R) = (S^-1 sqrt(det) stuff): for 2x2 mean(A,B)=sqrt(ab)/sqrt(det(A/a+B/b)) (A/a+B/b), a=sqrt det A */
+  double al=1/sqrt(dS),be=sqrt(dR),A0=S[2]/dS/al,A1=-S[1]/dS/al,A2=S[0]/dS/al,Q0=A0+R[0]/be,Q1=A1+R[1]/be,Q2=A2+R[2]/be,f=sqrt(al*be/(Q0*Q2-Q1*Q1));
+  Q0*=f;Q1*=f;Q2*=f;if((Q0+Q2)/2+sqrt((Q0-Q2)*(Q0-Q2)/4+Q1*Q1)<=1){M[0]=Q0;M[1]=M[2]=Q1;M[3]=Q2;return 1;}}
+ int n=90,bi=0;double bf=-1e300;for(int i=0;i<n;i++){double g=gap(i*M_PI/n,S,R);if(g>bf){bf=g;bi=i;}}
+ double lo=(bi-1)*M_PI/n,hi=(bi+1)*M_PI/n;for(int i=0;i<45;i++){double x=lo+(hi-lo)/3,y=hi-(hi-lo)/3;if(gap(x,S,R)<gap(y,S,R))lo=x;else hi=y;}
+ double th=(lo+hi)/2,co=cos(th),si=sin(th),p=co*co*S[0]+2*co*si*S[1]+si*si*S[2],q=co*co*R[0]+2*co*si*R[1]+si*si*R[2],mu=gap(th,S,R)>1e-13?sqrt((q>0?q:0)/p):1;
+ M[0]=1+(mu-1)*co*co;M[3]=1+(mu-1)*si*si;M[1]=M[2]=(mu-1)*co*si;return 1;}
+/* nw reps n[nw][3]; id[(2W+1)^3] -> rep or -1; opt: 0 cap 1 h 2 scattered 3 onec */
+int run(int nw,int W,const double*n,const int*id,int J,double T,double nu,const double*A,const int*opt,double*Rout,double*Rlin,double*sumtr){
+ int J1=J+1,D=2*W+1;double dt=T/J;
+ double*G=calloc((size_t)nw*J1*J1*9,8),*C=calloc((size_t)nw*J1*J1*9,8),*I=calloc((size_t)nw*J1*J1*9,8),*JM=calloc((size_t)nw*J1*9,8),*Kt=calloc(J1*9,8),*K=calloc((size_t)nw*J1*3,8),*Ph=calloc((size_t)nw*J1*9,8);
+ double*R=calloc((size_t)nw*J1*9,8),*X=calloc((size_t)nw*J1*9,8),*N=calloc((size_t)nw*J1*9,8),*No=calloc((size_t)nw*J1*9,8);
+ #define g_(k,t,s) (G+(((size_t)(k)*J1+(t))*J1+(s))*9)
+ #define c_(k,t,s) (C+(((size_t)(k)*J1+(t))*J1+(s))*9)
+ #define i_(k,t,s) (I+(((size_t)(k)*J1+(t))*J1+(s))*9)
+ #define r_(k,t) (R+((size_t)(k)*J1+(t))*9)
+ double S0=A[1];
+ for(int t=0;t<J1;t++){F3(a)Kt[9*t+4*a]=1;Kt[9*t+3]=-S0*t*dt;for(int k=0;k<nw;k++)mv(Kt+9*t,n+3*k,K+((size_t)k*J1+t)*3);}
+ #define k_(k,t) (K+((size_t)(k)*J1+(t))*3)
+ for(int k=0;k<nw;k++)for(int t=0;t<J;t++){int fs=40;double h=dt/fs;M3 y={1,0,0,0,1,0,0,0,1};for(int f=0;f<fs;f++){M3 L,k1,k2,k3,k4,z;double q[3],tt=t*dt+f*h;
+   #define KK(x) q[0]=n[3*k];q[1]=n[3*k+1]-S0*(x)*n[3*k];q[2]=n[3*k+2];Lm(A,q,nu,L);
+   KK(tt)mm(L,y,k1);KK(tt+h/2)for(int e=0;e<9;e++)z[e]=y[e]+h/2*k1[e];mm(L,z,k2);for(int e=0;e<9;e++)z[e]=y[e]+h/2*k2[e];mm(L,z,k3);KK(tt+h)for(int e=0;e<9;e++)z[e]=y[e]+h*k3[e];mm(L,z,k4);
+   for(int e=0;e<9;e++)y[e]+=h/6*(k1[e]+2*k2[e]+2*k3[e]+k4[e]);}memcpy(Ph+((size_t)k*J1+t)*9,y,72);}
+ #define PROJ(k,t,P) {const double*q_=k_(k,t);double q2_=dt3(q_,q_);F3(a)F3(b)P[3*a+b]=(a==b)-q_[a]*q_[b]/q2_;}
+ for(int k=0;k<nw;k++){PROJ(k,0,g_(k,0,0))memcpy(r_(k,0),Rout+(size_t)k*J1*9,72);memcpy(Rlin+(size_t)k*J1*9,r_(k,0),72);}
+ for(int i=0;i<=J;i++){int nev=i?2:0;memcpy(No,N,(size_t)nw*J1*72);
+  for(int ev=0;ev<=nev;ev++){
+   for(int k=0;k<nw;k++){if(!i)continue;const double*F=Ph+((size_t)k*J1+i-1)*9;M3 a,b,P;double w=ev?dt/2:dt;const double*X0=X+((size_t)k*J1+i-1)*9,*X1=X+((size_t)k*J1+i)*9;
+     for(int e=0;e<9;e++)a[e]=r_(k,i-1)[e]+w*X0[e];mm(F,a,b);mmt(b,F,a);for(int e=0;e<9;e++)r_(k,i)[e]=a[e]+(ev?dt/2*X1[e]:0);
+     if(!ev){mm(F,Rlin+((size_t)k*J1+i-1)*9,b);mmt(b,F,Rlin+((size_t)k*J1+i)*9);}
+     PROJ(k,i,P)memcpy(g_(k,i,i),P,72);
+     double*kk=k_(k,i),e1[3],e2[3],l=sqrt(dt3(kk,kk));int ax=0;F3(x)if(fabs(kk[x])<fabs(kk[ax]))ax=x;double u=0;F3(x)e1[x]=P[3*x+ax];u=sqrt(dt3(e1,e1));F3(x)e1[x]/=u;F3(x)e2[x]=(kk[(x+1)%3]*e1[(x+2)%3]-kk[(x+2)%3]*e1[(x+1)%3])/l;
+     #define SY(M_,o){double v_[3];mv(M_,e1,v_);o[0]=dt3(e1,v_);o[1]=dt3(e2,v_);mv(M_,e2,v_);o[2]=dt3(e2,v_);}
+     double r2[3];SY(r_(k,i),r2)
+     for(int s=0;s<i;s++){for(int e=0;e<9;e++)a[e]=g_(k,i-1,s)[e]+w*No[((size_t)k*J1+s)*9+e];mm(F,a,b);if(ev)for(int e=0;e<9;e++)b[e]+=dt/2*N[((size_t)k*J1+s)*9+e];
+       if(opt[0]){M3 z,S;double s2[3],m[4];mm(b,r_(k,s),z);mmt(z,b,S);SY(S,s2)if(cap(s2,r2,m)){M3 Q;F3(x)F3(y)Q[3*x+y]=m[0]*e1[x]*e1[y]+m[1]*(e1[x]*e2[y]+e2[x]*e1[y])+m[3]*e2[x]*e2[y];mm(Q,b,z);memcpy(b,z,72);}}
+       memcpy(g_(k,i,s),b,72);}
+     for(int s=0;s<=i;s++){mm(g_(k,i,s),r_(k,s),c_(k,i,s));F3(x)F3(y)c_(k,s,i)[3*x+y]=c_(k,i,s)[3*y+x];}
+   }
+   if(ev==nev&&i)break;
+   if(opt[1]||opt[2])for(int k=0;k<nw;k++){for(int r=0;r<=i;r++){M3 p,q;memset(i_(k,r,0),0,72);mm(c_(k,r,0),Kt,p);for(int s=1;s<=i;s++){mm(c_(k,r,s),Kt+9*s,q);for(int e=0;e<9;e++){i_(k,r,s)[e]=i_(k,r,s-1)[e]+dt/2*(p[e]+q[e]);p[e]=q[e];}}
+      double*o=JM+((size_t)k*J1+r)*9;memset(o,0,72);for(int t=r;t<=i;t++){double w=(t==r||t==i)?dt/2:dt;if(r==i)w=0;const double*g=g_(k,t,r),*Q=Kt+9*t;F3(x)F3(y)F3(z)o[3*x+y]+=w*g[3*z+x]*Q[3*z+y];}}}
+   for(int k=0;k<nw;k++){ int k0=lrint(n[3*k]),k1=lrint(n[3*k+1]),k2=lrint(n[3*k+2]);const double*kt=k_(k,i),*nk=n+3*k;double kk=dt3(kt,kt);M3 P;PROJ(k,i,P)
+     static double Wk[64][64][9],hh[64][9];memset(hh,0,sizeof hh);for(int r=0;r<=i;r++)memset(Wk[r],0,(i+1)*72);
+     M3 Yx;memset(Yx,0,72);M3 As;{double v[3];F3(x){v[x]=0;F3(z)v[x]+=(A[3*z+x]-A[3*x+z])*kt[z];}F3(x)F3(y)As[3*x+y]=v[x]*kt[y]/kk;}
+     for(int a=-W;a<=W;a++)for(int b=-W;b<=W;b++)for(int c=-W;c<=W;c++){if(!a&&!b&&!c)continue;int q=id[((a+W)*D+b+W)*D+c+W];double nq[3]={a,b,c};
+       int ma=k0+a,mb=k1+b,mc=k2+c;
+       if((opt[1]||opt[2])&&abs(ma)<=W&&abs(mb)<=W&&abs(mc)<=W&&(ma||mb||mc)){int m=id[((ma+W)*D+mb+W)*D+mc+W];double qi[3],mi[3];mv(Kt+9*i,nq,qi);F3(x)mi[x]=kt[x]+qi[x];double m2=dt3(mi,mi),q2=dt3(qi,qi),pq[3];mv(P,qi,pq);
+         if(opt[1])for(int s=0;s<=i;s++){double d=0;
+            if(opt[3]){for(int r=s;r<=i;r++){double w=(r==s||r==i)?dt/2:dt;if(s==i)w=0;M3 z;mm(g_(q,i,r),r_(q,i),z);
+                 /* 1c: G_q(t,r)R_q(t): G maps from the plane of q(r); R_q(t) read in frames there -> skipped here */ (void)z;(void)w;}}
+            else{M3 z;for(int e=0;e<9;e++)z[e]=i_(q,i,i)[e]-i_(q,i,s)[e];double v[3];mv(z,nk,v);d=dt3(kt,v);}
+            F3(x)F3(y)hh[s][3*x+y]+=2*d*pq[x]*pq[y]/m2;}
+         if(opt[2]){M3 Bm,Bq;double mA[3],qA[3];vm(mi,A,mA);vm(qi,A,qA);F3(x)F3(y){Bm[3*x+y]=2*mi[x]*mA[y]/m2-(x==y)*nu*(m2-kk)+As[3*x+y];Bq[3*x+y]=2*qi[x]*qA[y]/q2-(x==y)*nu*(q2-kk)+As[3*x+y];}
+           M3 t;mm(P,Bm,t);memcpy(Bm,t,72);mm(P,Bq,t);memcpy(Bq,t,72);double ci[3];
+           for(int r=0;r<=i;r++){M3 a_,bc,cst;double kr[3],qr[3],v[3],jj[3],y0[3],y1[3];mv(Kt+9*r,nk,kr);mv(Kt+9*r,nq,qr);mm(Bm,g_(m,i,r),a_);mm(Bq,c_(q,i,r),bc);mv(JM+((size_t)m*J1+r)*9,nq,jj);
+             mv(bc,kr,y0);mv(bc,jj,y1);mv(i_(q,r,i),nk,v);mv(i_(q,i,r),nk,ci);if(opt[2]==2)F3(z_)ci[z_]=-ci[z_];double ac[3],bi[3];mv(a_,v,ac);mv(Bq,ci,bi);double kv=dt3(kr,v);
+             F3(x)F3(y)cst[3*x+y]=a_[3*x+y]*kv+(ac[x]+bi[x]-y1[x])*qr[y]-y0[x]*jj[y];
+             for(int s=0;s<=r;s++){double u[3],z[3],au[3],bz[3],*o=Wk[r][s];mv(i_(q,r,s),nk,u);mv(i_(q,i,s),nk,z);if(opt[2]==2)F3(z_)z[z_]=-z[z_];double ku=dt3(kr,u);mv(a_,u,au);mv(Bq,z,bz);F3(x)F3(y)o[3*x+y]+=cst[3*x+y]-a_[3*x+y]*ku-(au[x]+bz[x])*qr[y];}}}}
+       /* exchange: p=(a,b,c), q'=k-p */
+       int qa=k0-a,qb=k1-b,qc=k2-c;if(abs(qa)>W||abs(qb)>W||abs(qc)>W||(!qa&&!qb&&!qc))continue;int p=q,qq=id[((qa+W)*D+qb+W)*D+qc+W];
+       for(int r=0;r<=i&&i>0;r++){double w=(r==0||r==i)?dt/2:dt;const double*U=c_(p,i,r),*V=c_(qq,i,r),*Gp=g_(p,i,r),*Gk=g_(k,i,r),*Ck=c_(k,i,r);double kr[3],pr[3],x[3],y[3],kV[3],kU[3];mv(Kt+9*r,nk,kr);mv(Kt+9*r,nq,pr);
+         mv(U,kr,x);mv(V,kr,y);vm(kt,V,kV);vm(kt,U,kU);double ky=dt3(kt,y),kx=dt3(kt,x);M3 B,t;F3(e)F3(f)B[3*e+f]=.5*(U[3*e+f]*ky+x[e]*kV[f]+y[e]*kU[f]+V[3*e+f]*kx);mmt(B,Gk,t);
+         M3 GC;double Wp[3],Cp[3],kG[3],g1[3],g2[3],kGC[3];mmt(Gp,Ck,GC);mv(V,pr,Wp);mv(Ck,pr,Cp);double kW=dt3(kt,Wp);mv(Gp,kV,g1); /* Gp V^T k: V^T k = kV */ vm(kt,Gp,kG);mv(V,kG,g2);vm(kt,GC,kGC);
+         F3(e)F3(f)Yx[3*e+f]+=w*(t[3*e+f]-(GC[3*e+f]*kW+(g1[e]+g2[e])*Cp[f]+Wp[e]*kGC[f]));}
+     }
+     M3 t;mm(P,Yx,t);F3(x)F3(y)X[((size_t)k*J1+i)*9+3*x+y]=t[3*x+y]+t[3*y+x];
+     for(int s=0;s<=i;s++){double*o=N+((size_t)k*J1+s)*9;M3 z;mm(hh[s],g_(k,i,s),z);for(int e=0;e<9;e++)o[e]=-z[e];
+       if(opt[2])for(int r=s;r<=i;r++){double w=(r==s||r==i)?dt/2:dt;if(s==i)w=0;mm(Wk[r][s],g_(k,r,s),z);for(int e=0;e<9;e++)o[e]+=w*z[e];}}
+   }
+   if(i){double s=0,as=0;for(int k=0;k<nw;k++){double*x=X+((size_t)k*J1+i)*9,t=x[0]+x[4]+x[8];s+=t;as+=fabs(t);}double v=fabs(s)/as;if(v>*sumtr)*sumtr=v;}
+  }}
+ memcpy(Rout,R,(size_t)nw*J1*72);free(G);free(C);free(I);free(JM);free(Kt);free(K);free(Ph);free(R);free(X);free(N);free(No);return 0;}

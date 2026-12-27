@@ -1,0 +1,15 @@
+miss over the size of the second-order rate | P: my share; W: [NF] (7) as printed, one q
+  no gradient, nu 0                P 4e-14 | W as printed 0.83, with bare term 8e-15 | printed kernel as the rate of P's reading: 0.000 | Zb: |P+W|/|P| 1.8e-16
+  no gradient, nu 0                P 7e-13 | W as printed 1.02, with bare term 4e-14 | printed kernel as the rate of P's reading: 0.000 | Zb: |P+W|/|P| 1.4e-14
+  no gradient, nu .1               P 2e-11 | W as printed 1.01, with bare term 1e-11 | printed kernel as the rate of P's reading: 0.199 | Zb: |P+W|/|P| 5.4e-16
+  no gradient, nu .1               P 6e-11 | W as printed 2.99, with bare term 6e-10 | printed kernel as the rate of P's reading: 1.751 | Zb: |P+W|/|P| 3.1e-15
+  shear 1.7, nu 0                  P 3e-09 | W as printed 1.10, with bare term 3e-09 | printed kernel as the rate of P's reading: 3.050 | Zb: |P+W|/|P| 2.9e-13
+  shear 1.7, nu 0                  P 2e-10 | W as printed 1.02, with bare term 1e-10 | printed kernel as the rate of P's reading: 0.408 | Zb: |P+W|/|P| 1.3e-12
+  shear 1.7, nu .1                 P 2e-09 | W as printed 1.35, with bare term 3e-09 | printed kernel as the rate of P's reading: 2.343 | Zb: |P+W|/|P| 2.7e-13
+  shear 1.7, nu .1                 P 3e-09 | W as printed 0.88, with bare term 5e-09 | printed kernel as the rate of P's reading: 0.569 | Zb: |P+W|/|P| 2.8e-12
+  any gradient, nu .1, complex C   P 2e-09 | W as printed 0.82, with bare term 2e-09 | printed kernel as the rate of P's reading: 1.168 | Zb: |P+W|/|P| 2.3e-02
+  any gradient, nu .1, complex C   P 7e-09 | W as printed 1.50, with bare term 4e-08 | printed kernel as the rate of P's reading: 2.430 | Zb: |P+W|/|P| 2.7e-01
+carried by a large swirl, q -> 0, no gradient: w2, S, D_m along g, their sum (0 = free of carrying)
+  q/k scale 0.100: -0.1705 0.3426 -0.1777  sum -5.7e-03   (paths of both signs would add -0.1777)
+  q/k scale 0.010: -0.1777 0.3555 -0.1777  sum 9.7e-05   (paths of both signs would add -0.1777)
+  q/k scale 0.001: -0.1777 0.3555 -0.1777  sum 1.7e-05   (paths of both signs would add -0.1777)

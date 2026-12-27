@@ -1,0 +1,39 @@
+net 4: of the kept trios (k,q), 70% have no partner (k,-q); of k and q inside the start's energy: 4% by energy
+J 24 distance by age (tau0): 0.38:1.3e-05 0.50:3.7e-05 0.62:9.4e-05 0.75:2.1e-04 0.88:3.9e-04 1.00:6.4e-04 1.12:9.1e-04 1.25:1.1e-03 1.38:1.3e-03 1.50:5.1e+10
+  wave [ 4 -3  4] now |k| 27.6 nu k^2 dt 6.11 change/size of all 3.5e+10 exchange energy printed 3.0e-14 right 1.5e+10
+  wave [ 3 -2  4] now |k| 20.6 nu k^2 dt 3.41 change/size of all 3.1e+10 exchange energy printed 1.0e-11 right -1.1e+10
+  wave [ 1 -1  0] now |k| 7.1 nu k^2 dt 0.40 change/size of all 1.8e+10 exchange energy printed 2.9e-05 right -7.0e+09
+  wave [ 3 -3  3] now |k| 21.4 nu k^2 dt 3.68 change/size of all 6.5e+09 exchange energy printed 1.8e-12 right -2.3e+08
+  wave [ 3 -4  4] now |k| 22.6 nu k^2 dt 4.08 change/size of all 4.3e+09 exchange energy printed 5.3e-13 right 1.8e+09
+  wave [ 3 -2  2] now |k| 20.3 nu k^2 dt 3.31 change/size of all 3.4e+09 exchange energy printed 5.8e-12 right 1.4e+09
+  wave [ 4 -4  3] now |k| 28.4 nu k^2 dt 6.49 change/size of all 2.3e+09 exchange energy printed 2.0e-14 right -9.1e+08
+  wave [ 2 -3  4] now |k| 15.7 nu k^2 dt 1.97 change/size of all 2.3e+09 exchange energy printed 2.3e-09 right 6.8e+08
+  waves with |k| now below 3: distance 291123446.9389
+  waves with |k| now below 5: distance 322167525.3766
+  waves with |k| now below 8: distance 18380579737.6592
+net 4: of the kept trios (k,q), 70% have no partner (k,-q); of k and q inside the start's energy: 4% by energy
+J 32 distance by age (tau0): 0.38:1.2e-05 0.47:2.7e-05 0.56:5.5e-05 0.66:1.1e-04 0.75:1.9e-04 0.84:3.2e-04 0.94:4.9e-04 1.03:6.8e-04 1.12:8.8e-04 1.22:1.1e-03 1.31:1.2e-03 1.41:1.3e-03 1.50:1.3e-03
+  wave [0 0 1] now |k| 1.0 nu k^2 dt 0.01 change/size of all 1.2e-03 exchange energy printed -2.4e-01 right -2.4e-01
+  wave [0 0 2] now |k| 2.0 nu k^2 dt 0.02 change/size of all 2.3e-04 exchange energy printed -7.3e-02 right -7.3e-02
+  wave [0 1 1] now |k| 1.4 nu k^2 dt 0.01 change/size of all 1.9e-04 exchange energy printed -1.7e-01 right -1.7e-01
+  wave [ 0  1 -1] now |k| 1.4 nu k^2 dt 0.01 change/size of all 1.9e-04 exchange energy printed -1.7e-01 right -1.7e-01
+  wave [0 1 2] now |k| 2.2 nu k^2 dt 0.03 change/size of all 1.9e-04 exchange energy printed 3.4e-02 right 3.4e-02
+  wave [ 0  1 -2] now |k| 2.2 nu k^2 dt 0.03 change/size of all 1.9e-04 exchange energy printed 3.4e-02 right 3.4e-02
+  wave [0 1 0] now |k| 1.0 nu k^2 dt 0.01 change/size of all 1.2e-04 exchange energy printed 2.4e-01 right 2.4e-01
+  wave [1 1 3] now |k| 5.9 nu k^2 dt 0.21 change/size of all 1.2e-04 exchange energy printed 3.7e-04 right 4.2e-04
+  waves with |k| now below 3: distance 0.0013
+  waves with |k| now below 5: distance 0.0013
+  waves with |k| now below 8: distance 0.0013
+net 4: of the kept trios (k,q), 70% have no partner (k,-q); of k and q inside the start's energy: 4% by energy
+J 40 distance by age (tau0): 0.38:1.1e-05 0.49:3.0e-05 0.60:7.0e-05 0.71:1.5e-04 0.82:2.9e-04 0.94:4.8e-04 1.05:7.1e-04 1.16:9.5e-04 1.27:1.1e-03 1.39:1.2e-03 1.50:2.4e-02
+  wave [ 4 -3  4] now |k| 27.6 nu k^2 dt 3.66 change/size of all 1.9e-02 exchange energy printed 1.5e-15 right -8.7e-03
+  wave [ 4 -2  4] now |k| 26.6 nu k^2 dt 3.41 change/size of all 1.5e-02 exchange energy printed -1.1e-14 right 7.1e-03
+  wave [ 4 -3  3] now |k| 27.5 nu k^2 dt 3.63 change/size of all 2.2e-03 exchange energy printed 3.6e-15 right 9.8e-04
+  wave [ 4 -2  3] now |k| 26.5 nu k^2 dt 3.38 change/size of all 2.1e-03 exchange energy printed 1.2e-12 right 9.3e-04
+  wave [0 0 1] now |k| 1.0 nu k^2 dt 0.00 change/size of all 1.1e-03 exchange energy printed -2.4e-01 right -2.4e-01
+  wave [0 1 0] now |k| 1.0 nu k^2 dt 0.00 change/size of all 8.0e-04 exchange energy printed 2.4e-01 right 2.4e-01
+  wave [ 0  1 -1] now |k| 1.4 nu k^2 dt 0.01 change/size of all 4.4e-04 exchange energy printed -1.7e-01 right -1.7e-01
+  wave [0 0 2] now |k| 2.0 nu k^2 dt 0.02 change/size of all 2.3e-04 exchange energy printed -7.3e-02 right -7.3e-02
+  waves with |k| now below 3: distance 0.0015
+  waves with |k| now below 5: distance 0.0015
+  waves with |k| now below 8: distance 0.0015

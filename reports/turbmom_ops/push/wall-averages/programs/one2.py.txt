@@ -1,3 +1,4 @@
+# NOTE: the design's formula is mode c. Mode b, named below, is not (second_hand/report.md).
 """Second-order wall kernel when, of the two trios (k,q,k+q) and (k,-q,k-q), only the first is kept. MODE a: plane averages shared half and half.
 MODE b: kept trio's own time-ordered share. Partner averaged over NS random starts. Args: N U MODE NS T"""
 import sys

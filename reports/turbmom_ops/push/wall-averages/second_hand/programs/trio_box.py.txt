@@ -1,0 +1,42 @@
+"""One trio k+q=m in a uniform gradient, no walls: next-form (3)-(8) for this q alone, its Z as printed (+c_q(r,t)^* q^T) and with my sign (-c_q(r,t) q^T),
+against the exact cut equations. Real C: average over u = a and u = i a does it (rank two, real)."""
+import numpy as np
+from scipy.integrate import solve_ivp
+no=np.linalg.norm;I=np.eye(3)
+def one(A,nu,T,seed,qs=1.,cplx=0,mode='check'):
+    rg=np.random.default_rng(seed);k0=rg.normal(size=3);q0=rg.normal(size=3)*qs;P=lambda k:I-np.outer(k,k)/(k@k)
+    L=lambda k:-A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I
+    B=lambda w,k:2*np.outer(w,w@A)/(w@w)-nu*(w@w-k@k)*I+np.outer((A.T-A)@k,k)/(k@k)
+    from scipy.linalg import expm
+    kt=lambda t:(expm(-A.T*t)@k0,expm(-A.T*t)@q0)
+    us=[P(q0)@(rg.normal(size=3)+(1j*rg.normal(size=3) if cplx else 0))+0j for _ in range(3)];g0=P(k0)@(rg.normal(size=3)+0j)
+    def rhs(t,v):
+        u,g,w1,w2,e,p,al,be,bw=v[:27].reshape(9,3);k,q=kt(t);m=k+q;uc=u.conj();ec=e.conj()
+        return np.concatenate([L(q)@u,L(k)@g,L(m)@w1-P(m)@(1j*((u@k)*g+(g@q)*u)),L(k)@w2-P(k)@(1j*((uc@m)*w1-(w1@q)*uc)),u+A@e,g+A@p,w1+A@al,
+            1j*(ec@k)*g-1j*(p@q)*uc+A@be,1j*(e@k)*g+1j*(p@q)*u+A@bw,[(ec@k)*(u@k)]])
+    h=.004;ts=T+h*np.arange(-2,3);tot={};N=0
+    for u0 in us:
+        v=np.concatenate([u0,g0,np.zeros(22)]).astype(complex);Y=solve_ivp(rhs,(0,ts[-1]),v,method='DOP853',t_eval=ts,rtol=1e-12,atol=1e-14).y.T
+        def bits(v,t):
+            u,g,w1,w2,e,p,al,be,bw=v[:27].reshape(9,3);k,q=kt(t);m=k+q;S=1j*(e.conj()@m)*w1;Za=-1j*(al@q)*u.conj()
+            return k,q,m,u,g,w2,e,S,Za,1j*(be@q)*u,-1j*(bw@q)*u.conj(),-v[27]*g
+        def A_(v,t,s): k,q,m,u,g,w2,e,S,Za,Zp,Zw,Dm=bits(v,t);return w2+P(k)@(S+Za+(Zp if s=='P' else Zw)+Dm)
+        k,q,m,u,g,w2,e,S,Za,Zp,Zw,Dm=bits(Y[2],T)
+        hg=2*(k@u)*(k@e.conj())*(P(k)@q)*(q@g)/(m@m)
+        bare=P(k)@(-(e@k)*(-(q@g))*u.conj()+(e.conj()@k)*(q@g)*u)            # (eta_q.grad)(g.grad)u_-q - (eta_-q.grad)(g.grad)u_q
+        for s in 'PW':
+            a=[A_(y_,t,s) for y_,t in zip(Y,ts)];r=(a[0]-8*a[1]+8*a[3]-a[4])/(12*h)-L(k)@a[2]
+            K=P(k)@(B(m,k)@S+B(q,k)@(Za+(Zp if s=='P' else Zw)))-hg
+            tot[s]=tot.get(s,0)+np.array([r,K,K+(bare if s=='W' else 0)])
+        tot['hg']=tot.get('hg',0)+hg;tot['Z']=tot.get('Z',0)+np.array([Zp,Zw,Za,S]);tot['sweep']=tot.get('sweep',0)+np.array([w2,S,Dm]);tot['g']=g
+    return tot
+if __name__=='__main__':
+    rg=np.random.default_rng(9);G=rg.normal(size=(3,3));G-=np.trace(G)/3*I;sh=np.zeros((3,3));sh[0,1]=1.7
+    print("miss over the size of the second-order rate | P: my share; W: [NF] (7) as printed, one q")
+    for nm,A,nu,c in (('no gradient, nu 0',0*sh,0,0),('no gradient, nu .1',0*sh,.1,0),('shear 1.7, nu 0',sh,0,0),('shear 1.7, nu .1',sh,.1,0),('any gradient, nu .1, complex C',G,.1,1)):
+        for sd in (1,2):
+            t=one(A,nu,.8,sd,cplx=c);f=lambda s,j:no(t[s][0]-t[s][j])/no(t[s][0]);Zp,Zw,Za,S=t['Z']
+            print("  %-32s P %.0e | W as printed %.2f, with bare term %.0e | printed kernel as the rate of P's reading: %.3f | Zb: |P+W|/|P| %.1e"%(nm,f('P',1),f('W',1),f('W',2),no(t['P'][0]-t['W'][1])/no(t['P'][0]),no(Zp+Zw)/no(Zp)))
+    print("carried by a large swirl, q -> 0, no gradient: w2, S, D_m along g, their sum (0 = free of carrying)")
+    for qs in (.1,.01,.001):
+        t=one(0*sh,0,.8,1,qs);a=[(x@t['g'].conj()).real/no(t['g'])**2 for x in t['sweep']];print("  q/k scale %.3f: %.4f %.4f %.4f  sum %.1e   (paths of both signs would add %.4f)"%(qs,*a,sum(a),a[2]))

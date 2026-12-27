@@ -1,0 +1,129 @@
+"""One trio k+q=m between no-slip walls: each share of the path-read kernel against the exact cut equations. Written from derivation.md.
+Partner average taken over the phase of u_q (rank-one C_q; the kernel is linear in C_q, so this is enough). usage: trio_wall.py N U0 T seed [Ushift]"""
+import sys, numpy as np, time
+from numpy.polynomial import legendre as Lg
+from scipy.integrate import solve_ivp
+from scipy.linalg import expm
+N=int(sys.argv[1]);U0=float(sys.argv[2]);T=float(sys.argv[3]);seed=int(sys.argv[4]);CS=float(sys.argv[5]) if len(sys.argv)>5 else 0.
+nu=.03;M=2*N+22;y,wt=Lg.leggauss(M);V=Lg.legvander(y,M-1)
+D=np.array([Lg.legval(y,Lg.legder(e)) for e in np.eye(M)]).T@np.linalg.inv(V)
+U=U0*(1-y**2)*(1+.4*y+.3*y**2)+CS;U1=D@U;U2=D@U1
+def gr(f,k): return np.stack([1j*k[0]*f,f@D.T,1j*k[1]*f])            # [i] = d_i f, f any shape (...,M)
+def ad(a,f,k): return np.einsum('iy,iay->ay',a,gr(f,k))              # (a.grad)f
+def sec(E,f,k): return np.einsum('ijy,ijay->ay',E,gr(gr(f,k),k))     # E_ij d_i d_j f
+def br(a,ka,b,kb): return ad(a,b,kb)+ad(b,a,ka)
+W3=np.tile(wt,3)
+class Wave:
+    def __init__(s,k):
+        s.k=np.array(k,float);kx,kz=k;B=[]
+        for n in range(N):
+            p=Lg.legval(y,np.eye(N)[n]);v=(1-y*y)**2*p;B.append(np.stack([1j*kx*(D@v),(kx*kx+kz*kz)*v+0j,1j*kz*(D@v)]))
+            e=(1-y*y)*p;B.append(np.stack([1j*kz*e,0j*e,-1j*kx*e]))
+        Q=np.linalg.qr((np.array(B).reshape(2*N,-1)*np.sqrt(W3)).T)[0];s.B=Q.T/np.sqrt(W3)
+        s.L=np.array([s.pr(s.lam(f.reshape(3,M))-1j*kx*U*f.reshape(3,M)) for f in s.B]).T
+    def lam(s,f):                                                    # -(f.grad)U + viscosity, pressure apart
+        g=nu*(f@(D@D).T-(s.k@s.k)*f);g[0]=g[0]-U1*f[1];return g
+    def pr(s,f): return s.B.conj()@(W3*f.reshape(-1))
+    def fl(s,c): return (c@s.B).reshape(3,M)
+    def La(s,c): return s.fl(s.L@c)+1j*s.k[0]*U*s.fl(c)              # Lambda with pressure = D0 of the field
+k=np.array([1.1,.6]);q=np.array([.7,-1.3]);o=np.zeros(2)
+K=Wave(k);Q=Wave(q);m={1:Wave(k+q),-1:Wave(k-q)}
+rg=np.random.default_rng(seed)
+def start(w): c=np.zeros(2*N,complex);c[:8]=(rg.normal(size=8)+1j*rg.normal(size=8))*.6**np.arange(8);c=expm((w.L+1j*w.k[0]*CS*np.eye(2*N))*.3)@c;return c/np.linalg.norm(c)
+u0=start(Q);g0=start(K)
+F=(3,M);S=(3,3,M);n2=(2*N,)
+names=[('cu',n2),('g',n2),('e',F),('p',F)]+[(x+s,z) for s in '+-' for x,z in (('w1',n2),('w2',n2),('al',F),('be',F),('ka',F),('kb',F),('E',S),('d',F))]
+def pack(d): return np.concatenate([np.ravel(d[n]) for n,_ in names])
+def unpack(v):
+    d={};i=0
+    for n,z in names: l=int(np.prod(z));d[n]=v[i:i+l].reshape(z);i+=l
+    return d
+def carry(a,kx): r=-1j*kx*U*a;r[0]=r[0]+U1*a[1];return r             # J's generator: D0 a = a_y U' e_x + source
+def rhs(t,v):
+    d=unpack(v);r={};uq=Q.fl(d['cu']);g=K.fl(d['g']);r['cu']=Q.L@d['cu'];r['g']=K.L@d['g']
+    r['e']=uq+carry(d['e'],q[0]);r['p']=g+carry(d['p'],k[0])
+    for s,sg in (('+',1),('-',-1)):
+        u=uq if sg>0 else uq.conj();us=u.conj();es=d['e'].conj() if sg>0 else d['e'];qs=sg*q;w=m[sg]
+        w1=w.fl(d['w1'+s]);r['w1'+s]=w.L@d['w1'+s]-w.pr(br(u,qs,g,k));r['w2'+s]=K.L@d['w2'+s]-K.pr(br(us,-qs,w1,w.k))
+        cu=np.zeros(F,complex);cu[0]=U2*d['p'][1]*es[1];km=k-qs         # terms with eta_-q live at wave k-qs
+        r['al'+s]=w1+carry(d['al'+s],w.k[0]);r['be'+s]=ad(es,g,k)+ad(d['p'],us,-qs)+cu+carry(d['be'+s],km[0])
+        r['ka'+s]=w1+ad(d['p'],u,qs)+carry(d['ka'+s],w.k[0]);r['kb'+s]=ad(es,g,k)+cu+carry(d['kb'+s],km[0])
+        E=d['E'+s];x=np.einsum('iy,jy->ijy',es,u);x[0]+=U1*E[1];x[:,0]+=U1*E[:,1];r['E'+s]=x
+        dd=ad(es,u,qs)+carry(d['d'+s],0.);dd[0]=dd[0]+U2*E[1,1];r['d'+s]=dd
+    return pack(r)
+# a share = list of pieces (first factors, last field, wave) for the leg s; hat: last field replaced by its Lambda
+def pieces(d,s,kind,hat=False):
+    sg=1 if s=='+' else -1;t='-' if s=='+' else '+'
+    f=(lambda w,c:w.La(c)) if hat else (lambda w,c:w.fl(c))
+    uq=f(Q,d['cu']);u=uq if sg>0 else uq.conj();us=u.conj();es=d['e'].conj() if sg>0 else d['e'];ep=es.conj();qs=sg*q;g=f(K,d['g']);p=d['p']
+    P2=lambda a,b:np.einsum('iy,jy->ijy',a,b)
+    SS=ad(es,f(m[sg],d['w1'+s]),m[sg].k);Za=ad(d['al'+s],us,-qs)
+    Zb=lambda s_,e_,u_,q_:ad(d['be'+s_],u_,q_)+sec(P2(p,e_),u_,q_)
+    Dm=lambda s_:sec(d['E'+s_],g,k)+ad(d['d'+s_],g,k)
+    if kind=='P': return SS+Za+Zb(s,es,u,qs)+Dm(s)
+    if kind=='K': return SS+ad(d['ka'+s],us,-qs)+ad(d['kb'+s],u,qs)+sec(P2(p,es),u,qs)+Dm(s)
+    if kind=='W': return SS+Za+Zb(t,ep,us,-qs)+Dm(s)
+    if kind=='half': return SS+Za+Zb(s,es,u,qs)+.5*(Dm(s)+Dm(t))
+    if kind=='R': return SS+Za+Zb(s,es,u,qs)+Zb(t,ep,us,-qs)+Dm(s)+Dm(t)
+def now(d,s,kind,bare):
+    """h, F and, if asked, the bare products the kind leaves over"""
+    sg=1 if s=='+' else -1;uq=Q.fl(d['cu']);u=uq if sg>0 else uq.conj();us=u.conj();es=d['e'].conj() if sg>0 else d['e'];ep=es.conj();qs=sg*q;g=K.fl(d['g']);p=d['p'];w=m[sg]
+    n=br(u,qs,g,k);out=ad(es,n-w.fl(w.pr(n)),w.k)
+    Fm=lambda a,b,qb:ad(a,b,qb)                                       # (a.grad)b
+    if kind=='K':                                                    # design: eta'_i <u*_j d_i d_j u + (d_i u_j) d_j u*>
+        out=out+sec(np.einsum('iy,jy->ijy',p,us),u,qs)+ad(ad(p,u,qs),us,-qs)
+    elif kind=='R': out=out+ad(p,Fm(us,u,qs)+Fm(u,us,-qs),o)
+    elif kind=='W': out=out+ad(p,Fm(u,us,-qs) ,o)
+    else: out=out+ad(p,Fm(us,u,qs),o)
+    if bare:
+        x1=lambda e_,u_,q_:ad(e_,ad(g,u_,q_),k+q_)                      # (e.grad)(g.grad)u
+        x2=lambda e_,u_,q_:ad(e_,ad(u_,g,k),k+q_)                       # (e.grad)(u.grad)g
+        if kind=='W': out=out+x1(ep,us,-qs)-x1(es,u,qs)
+        if kind=='half': out=out+.5*(x2(ep,us,-qs)-x2(es,u,qs))
+        if kind=='R': out=out+x1(ep,us,-qs)+x2(ep,us,-qs)
+    return K.pr(out)
+def reading(d,s,kind): return d['w2'+s]+K.pr(pieces(d,s,kind))
+def kernel(d,s,kind,bare=False):                                     # second-order part of dA/dt beyond L A
+    X=pieces(d,s,kind);return K.pr(pieces(d,s,kind,True)-1j*k[0]*U*X)-K.L@K.pr(X)+now(d,s,kind,bare)
+z={n:np.zeros(s,complex) for n,s in names};z['cu']=u0;z['g']=g0
+h=.004;ts=T+h*np.array([-2,-1,0,1,2]);t0=time.time()
+sol=solve_ivp(rhs,(0,ts[-1]),pack(z),method='DOP853',t_eval=ts,rtol=1e-11,atol=1e-13);H=[unpack(v) for v in sol.y.T]
+def rate(f): a=[f(d) for d in H];return (a[0]-8*a[1]+8*a[3]-a[4])/(12*h)-K.L@a[2]
+no=np.linalg.norm;c=H[2]
+print(f"N={N} U0={U0} T={T} seed={seed} slip={CS}  rhs calls {sol.nfev}, {time.time()-t0:.0f} s")
+# w2 of the cut equations from finite strength
+def cut(eps):
+    def f(t,v):
+        cu,a,b=v.reshape(3,-1);uu=eps*Q.fl(cu);A=K.fl(a);Bf=m[1].fl(b)
+        return np.concatenate([Q.L@cu,K.L@a-K.pr(br(uu.conj(),-q,Bf,k+q)),m[1].L@b-m[1].pr(br(uu,q,A,k))])
+    return solve_ivp(f,(0,T),np.concatenate([u0,g0,0*g0]),method='DOP853',rtol=1e-11,atol=1e-14).y[:,-1].reshape(3,-1)[1]
+e1=.02;a0,a1,a2=cut(0),cut(e1),cut(2*e1);dif=(16*(a1-a0)-(a2-a0))/(12*e1**2)
+print(f"second-order answer, expansion against finite strength of the exact cut equations: miss {no(dif-c['w2+'])/no(dif):.1e}")
+X={kd:reading(c,'+',kd) for kd in ('P','K','W','half','R')}
+print("size of g %.2e, of w2 %.2e, of P's second-order reading %.2e"%(no(c['g']),no(c['w2+']),no(X['P'])))
+for kd,nm in (('P','P  pressure only (mine)'),('K','K  design.md, time order'),('W','W  partner path by wave'),('half','half of D'),('R','R  paths of both signs')):
+    r=rate(lambda d:reading(d,'+',kd));print("  %-26s miss %.1e  | with its bare products %.1e | reading differs from P by %.2f of P's"%(nm,no(r-kernel(c,'+',kd))/no(r),no(r-kernel(c,'+',kd,True))/no(r),no(X[kd]-X['P'])/no(X['P'])))
+# judged kernel, both signs, typed from page.md (6)-(8)
+def judged(d):
+    def X(hat):
+        f=(lambda w,c_:w.La(c_)) if hat else (lambda w,c_:w.fl(c_));tot=0;g=f(K,d['g'])
+        for s,sg in (('+',1),('-',-1)):
+            t='-' if sg>0 else '+';uq=f(Q,d['cu']);us=uq.conj() if sg>0 else uq;eta=d['e'] if sg>0 else d['e'].conj()
+            e1_=d['al'+s]+d['be'+t]                                   # the page's eta'1 at wave k+sq
+            tot=tot+ad(eta.conj(),f(m[sg],d['w1'+s]),m[sg].k)+ad(e1_,us,-sg*q)+sec(np.einsum('iy,jy->ijy',d['p'],eta),us,-sg*q)
+            tot=tot+.5*sec(np.einsum('iy,jy->ijy',eta,eta.conj()),g,k)
+        return tot+ad(d['d+']+d['d-'],g,k)
+    x=X(0);r=K.pr(X(1)-1j*k[0]*U*x)-K.L@K.pr(x);uq=Q.fl(d['cu']);g=K.fl(d['g']);Fo=ad(uq,uq.conj(),-q)+ad(uq.conj(),uq,q)
+    for sg in (1,-1):
+        u=uq if sg>0 else uq.conj();es=d['e'].conj() if sg>0 else d['e'];n=br(u,sg*q,g,k);r=r+K.pr(ad(es,n-m[sg].fl(m[sg].pr(n)),m[sg].k))
+    return r+K.pr(ad(d['p'],Fo,o)),d['w2+']+d['w2-']+K.pr(x)
+J=judged(c)[0]
+print("judged kernel, both signs, against the exact pair: %.1e"%(no(rate(lambda d:judged(d)[1])-J)/no(J)))
+print("P(q)+P(-q) against judged %.1e;  K: %.1e;  2P(q) alone against judged %.2f"%(no(kernel(c,'+','P')+kernel(c,'-','P')-J)/no(J),no(kernel(c,'+','K')+kernel(c,'-','K')-J)/no(J),no(2*kernel(c,'+','P')-J)/no(J)))
+x=pieces(c,'+','P');k2=k@k                                        # true P (pressure solved), not the no-slip modes
+A_=(D@D-k2*np.eye(M)).astype(complex);bw=np.array([Lg.legval(y_,np.linalg.solve(V,np.eye(M))) for y_ in (-1,1)])    # values at the walls
+A_=np.vstack([A_,30*bw@D]);rh=np.concatenate([1j*k[0]*x[0]+D@x[1]+1j*k[1]*x[2],30*bw@x[1]]);ph_=np.linalg.lstsq(A_,rh,rcond=None)[0];px=x-gr(ph_,k)
+ex=lambda f:abs(f@bw.T).max(1);print("at the wall: X",' '.join('%.1e'%v for v in ex(x)),"| true P X",' '.join('%.1e'%v for v in ex(px)),"(x, y, z) | largest X %.1e"%abs(x).max())
+ph=np.exp(1j*k[0]*CS*T);np.save(f'k_{CS:g}.npy',kernel(c,'+','P')*ph)
+if CS:
+    b=np.load('k_0.npy');print("uniform slip: share's rate, its phase taken out, against no slip: %.1e"%(no(np.load(f'k_{CS:g}.npy')-b)/no(b)))

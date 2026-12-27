@@ -1,0 +1,8 @@
+"""Where the two forms part at S tau0 4 (start I, net 4, d 1, cap on): waves with the largest change, by time, and with the rim taken out."""
+import sys,numpy as np
+J=int(sys.argv[1]);sys.argv=['x',str(J),'4','1','none','1.5','1','4'];src=open('box_effect.py').read().split("no=np.linalg.norm")[0].replace("starts=","starts_=");exec(src.replace("return R[:,-1]-Rl[:,-1]","return R-Rl"))
+S=2.4922;y=[run('I',S,(1,1,sc,0),TAU) for sc in (1,2)];d=np.sqrt(((y[0]-y[1])**2).sum((2,3)));n=np.sqrt((y[0]**2).sum((0,2,3)))
+print("J",J,"distance by age (tau0):",' '.join('%.2f:%.1e'%(1.5*i/J,np.sqrt((d[:,i]**2).sum())/n[i]) for i in range(J//4,J+1,max(1,J//12))))
+o=np.argsort(-d[:,-1])[:8];tr=lambda Y,k:np.trace(Y[k,-1])
+for k in o: kt=wv[k]-np.array([0,S*TAU*wv[k][0],0]);print("  wave",wv[k].astype(int),"now |k| %.1f"%np.linalg.norm(kt),"nu k^2 dt %.2f"%(.08*kt@kt*TAU/J),"change/size of all %.1e"%(d[k,-1]/n[-1]),"exchange energy printed %.1e right %.1e"%(tr(y[0],k),tr(y[1],k)))
+for c in (3,5,8): b=np.linalg.norm(wv-np.outer(np.full(len(wv),S*TAU)*wv[:,0],[0,1,0]),axis=1)<c;print("  waves with |k| now below %d: distance %.4f"%(c,np.sqrt((d[b,-1]**2).sum())/np.sqrt((y[0][b,-1]**2).sum())))
