@@ -17,7 +17,7 @@ if __name__=="__main__":
     with Pool(4) as p: r=p.map(one,[(k,W,Sx,T,hf[j::8],12,nst) for j in range(8)])
     o=e*sum(x[0] for x in r); of=e*sum(x[1] for x in r); print("k",k,"S",Sx,"T",T,"steps",nst,"largest second-order part, paths %.2f fixed %.2f"%(abs(o).max(),abs(of).max()),flush=True)
     fs=[Form(k,W,shear(Sx),.02,T,J,e,W=3) for J in (40,80)]; todo={**{"mix "+c:v for c,v in CH.items()},"printed, C=GR all":dict(pS=1,ph=1),"carried back":dict(sc=2),"fixed places":dict(sc=3)}
-    if len(sys.argv)>6: a,b=map(int,sys.argv[6].split(':')); todo=dict(list(todo.items())[a:b])
+    if len(sys.argv)>6: todo=dict([list(todo.items())[int(i)] for i in sys.argv[6].split(',')]) if ',' in sys.argv[6] else dict(list(todo.items())[slice(*map(int,sys.argv[6].split(':')))])
     for nm,c in todo.items():
         r=[]
         for f in fs:

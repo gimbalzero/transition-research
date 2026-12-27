@@ -1,2 +1,2 @@
 # Status (Gislind)
-First setting: NO DECISION, final (../report.md). Second setting (../second_setting.md): form alone is being solved, prints changes only, end about 06:35 UTC. Then gate, then exact draws. No draw of the second setting exists.
+Second setting: wave (1,0,0) taken (settles; the other two do not). S = 0 run and weak-strength check now, end about 06:10 UTC; then commit, then the main line once, end about 06:35; net check and half step after it.

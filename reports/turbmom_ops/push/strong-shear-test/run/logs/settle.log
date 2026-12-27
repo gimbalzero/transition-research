@@ -1,0 +1,30 @@
+wave (0, 0, 1) largest change over ages 0 to 2 tau0, in units of the answer at birth (1; the exact peak can't be smaller)
+  given  cut 8 to 9                  0.0819  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.007 0.024 0.055 0.082 0.081 0.067 0.082]
+  given  cut 9 to 10                 0.0700  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.004 0.017 0.047 0.07  0.068 0.069]
+  given  80 against 48 ages          0.1663  MISSED | by age [0.    0.    0.001 0.003 0.003 0.004 0.005 0.005 0.007 0.01  0.014 0.02  0.03  0.047 0.076 0.116 0.166]
+  given  beyond linear against dead  0.0152  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.005 0.008 0.01  0.012 0.012 0.015]
+  GR     cut 8 to 9                  0.0827  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.009 0.026 0.053 0.079 0.083 0.064]
+  GR     cut 9 to 10                 0.1024  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.001 0.003 0.014 0.041 0.076 0.102]
+  GR     80 against 48 ages          0.1708  MISSED | by age [0.    0.    0.001 0.003 0.004 0.004 0.005 0.006 0.007 0.009 0.013 0.019 0.029 0.045 0.069 0.109 0.171]
+  GR     beyond linear against dead  0.0229  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.002 0.005 0.007 0.008 0.012 0.023]
+  NOT SETTLED
+wave (0, 1, 1) largest change over ages 0 to 2 tau0, in units of the answer at birth (1; the exact peak can't be smaller)
+  given  cut 8 to 9                  0.0833  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.005 0.016 0.035 0.054 0.055 0.048 0.083]
+  given  cut 9 to 10                 0.0636  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.005 0.017 0.035 0.052 0.059 0.064]
+  given  80 against 48 ages          0.1101  MISSED | by age [0.    0.    0.001 0.002 0.002 0.002 0.002 0.002 0.003 0.005 0.007 0.011 0.017 0.028 0.047 0.074 0.11 ]
+  given  beyond linear against dead  0.0229  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.003 0.006 0.01  0.015 0.02  0.023]
+  GR     cut 8 to 9                  0.0616  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.007 0.019 0.037 0.054 0.062 0.054]
+  GR     cut 9 to 10                 0.0818  MISSED | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.004 0.015 0.035 0.059 0.082]
+  GR     80 against 48 ages          0.1091  MISSED | by age [0.    0.    0.001 0.002 0.003 0.003 0.003 0.003 0.004 0.005 0.007 0.011 0.018 0.028 0.044 0.07  0.109]
+  GR     beyond linear against dead  0.0208  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.002 0.004 0.005 0.007 0.012 0.021]
+  NOT SETTLED
+wave (1, 0, 0) largest change over ages 0 to 2 tau0, in units of the answer at birth (1; the exact peak can't be smaller)
+  given  cut 8 to 9                  0.0488  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.005 0.014 0.018 0.004 0.011 0.02  0.049]
+  given  cut 9 to 10                 0.0166  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.001 0.    0.009 0.013 0.004 0.006 0.017]
+  given  80 against 48 ages          0.0103  met | by age [0.    0.    0.    0.001 0.001 0.001 0.002 0.002 0.002 0.002 0.003 0.003 0.003 0.005 0.005 0.003 0.01 ]
+  given  beyond linear against dead  0.0070  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.002 0.003 0.002 0.002 0.003 0.003 0.007]
+  GR     cut 8 to 9                  0.0117  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.003 0.008 0.012 0.008 0.003 0.011]
+  GR     cut 9 to 10                 0.0095  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.001 0.    0.004 0.009 0.009 0.004]
+  GR     80 against 48 ages          0.0025  met | by age [0.    0.    0.    0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.001 0.002 0.002 0.002 0.002 0.002 0.002]
+  GR     beyond linear against dead  0.0040  met | by age [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.002 0.002 0.    0.003 0.004]
+  SETTLED
