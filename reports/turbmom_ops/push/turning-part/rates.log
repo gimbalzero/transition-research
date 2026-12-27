@@ -1,0 +1,4 @@
+bounded  60 draws: main word {'positive': 60}; single words {'positive': 360}; intervals missing the truth 5.6%
+ii       60 draws: main word {'positive': 60}; single words {'positive': 360}; intervals missing the truth 3.6%
+late0    60 draws: main word {'undecided': 52, 'small': 8}; single words {'small': 275, 'undecided': 62, 'positive': 21, 'negative': 1, 'positive, small': 1}; intervals missing the truth 3.1%
+size     60 draws: main word {'undecided': 42, 'small': 18}; single words {'small': 299, 'positive': 5, 'undecided': 51, 'positive, small': 1, 'negative, small': 1, 'negative': 3}; intervals missing the truth 3.6%

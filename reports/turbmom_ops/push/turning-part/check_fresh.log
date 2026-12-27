@@ -1,0 +1,8 @@
+S +0.05: largest part of the coded answer along its wave, over S: 4.6e-02
+S -0.05: largest part of the coded answer along its wave, over S: 4.6e-02
+as coded        2.5 to  5.0: direction +0.0211, xy -0.0342, turning -0.0000
+as coded        5.0 to  8.0: direction +0.0218, xy -0.0327, turning -0.0000
+as coded        8.0 to 12.1: direction +0.0245, xy -0.0323, turning -0.0000
+perpendicular   2.5 to  5.0: direction +0.0211, xy -0.0359, turning -0.0028
+perpendicular   5.0 to  8.0: direction +0.0218, xy -0.0348, turning -0.0035
+perpendicular   8.0 to 12.1: direction +0.0245, xy -0.0344, turning -0.0034

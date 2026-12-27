@@ -225,7 +225,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gudrun** | designs the test most likely to kill the next form: strong shear, given stirrers, exact draws | neutral | | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |
 | **Irmgard** | judge: gate of the blind test on the turning part | neutral | | done |
-| **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | at work |
+| **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |

@@ -1034,3 +1034,46 @@ it agrees to 1e-15. The term was in the author's program and not on the page. It
 - Published simulations put the pressure part, summed over sizes, at about four times the viscous part or more (the judge's estimate). So viscosity alone looks too small a cause.
 
 **Unsure.** Each size by itself; our own box; 1B's possible averages.
+
+## 27 December 2026: does weak shear turn a swirl's answer? Read once, undecided (Ysolde)
+**Question.** 1c without cap, "size" and "label" give no turning part y - x at first order in the shear. The exact equation from a round start gives sigma t³/18 (Ottilia; upheld by the judge). What does the developed box show, over ages to 0.48?
+
+**Reasoning.** By symmetry only the turning half of the gradient enters: (y - x)/trace = (K + C)/6. No divergence fixes K = t g, linear motion gives C = -t g, so the sum is zero. Shear's pressure at the waves a swirl is scattered to (core 2) adds g int X dt / 3, X = int h0. "Fresh", kept free of divergence, gives (t g - int g(t-s) g(s) ds)/6, a negative number. As coded in the box's programs it isn't kept so, and gives zero.
+
+**Outcome.** PROVISIONAL, read once by lines a judge had passed (`judge/push_turning_part_gate.md`). **Main word: undecided.** A: positive, positive, positive; C: positive, undecided, positive. No joint reading; this is no evidence for zero. At age 0.048 the box agrees with the exact start within the line (half its value plus three errors), in all six. That 1c without cap is incomplete here was known on paper; it isn't a finding of this reading.
+
+**What broke.** Nothing about an equation. The demand that six words agree wasn't met, and the plan had said that a true value between 0.001 and 0.003 would mostly end so.
+
+**What it taught.**
+- A random nudge can be made again from its seed, and its known linear part taken out. At the first age that cut the error about six to fifteen times. It also shows an exchanged sign, because the error then grows instead.
+- An exact start is a good check only at the very first ages: at age 0.096 corrections had already taken 16 to 39% in my own boxes. The paths' first plain step adds a share h²/t² there.
+- Ask of a check whether the theory it guards against could ever pass it. My first start line would have hidden the word if the fluid had followed 1c.
+- Files: `push/turning-part/` (plan, report, reading.log).
+
+**Judged (Irmgard, `judge/push_turning_part_audit.md`; entered by the coordinator): upheld with limits.** All of it holds for a flow round at birth, S = 0.5, two low speeds, two independent sets. A positive early sign was expected from paper and isn't a blind success. After-look without a word: "In each of the six, the whole 95% interval of c lies below what core 2 gives, in form 2c and in form 2a (middle values 0.20 to 0.65 of 2c, 0.14 to 0.49 of 2a). No line was set for this before the reading, so it is an after-look and carries no word. It doesn't refute core 2: the rivals' numbers use the matched clock, and a loss in the measurement that grows with age isn't excluded."
+
+## 12-27, one truncation for forgetting and scattering (Sieglinde)
+
+**Question.** Do the partners' past and the pressure at scattered waves, both missing in 1c, come out of one assumption, for any gradient and any age?
+
+**Reasoning.** Put main flow and viscosity into the zeroth order, follow the nudged path, keep all of second order in the partners. With m = k + q, B_w = 2 w w^T A/w² - nu (w² - k²) + (A^T - A) k k^T/k²:
+
+    dG_k/dt = (L_k - h) G_k + P_k sum_q [ B_m S_q + B_q Z_q ]
+    c_q(t,r) = int_s^t C_q(r,r') k(r') dr',   C_q(t,r) = G_q(t,r) R_q(r)
+    h = 2 sum_q (k.c_q(t,t)) (P_k q)(P_k q)^T/m²
+    S_q = int G_m(t,r) [k.c_q(t,r) + c_q(t,r) q^T] G_k(r,s) dr
+    Z_q = int { c_q(r,t)* q^T - C_q(t,r)* [k j^T + j q^T] } G_k(r,s) dr,   j(r) = int_r^t G_m(r1,r)^T q(r1) dr1
+
+S: the bent swirl, brought back by the same path shift. Z: the nudge shifts the partners' paths. B: what the piece feels at m and not at k. Assumption in words: a swirl meets the same pair twice, and in between all move like average swirls.
+
+**Outcome.** *HINT, one hand.* With linear answers inside, it is exact at second order at all ages, for any gradient, with viscosity (miss 2e-6 or less); S t³ follows, with the judge's three numbers per shell. Putting full answers in is **not unique**: the turning reading at k = 6.3 on a made-up spectrum is .0095 or .0120, and a cheap third way blows up. Averages don't stay possible without a cap (-4% on one trio). In strong made-up shear one answer reaches 14.7 where linear motion leaves .01. The memory costs about J times 1c's, J the number of ages.
+**Broke on.** Not tested against a flow. Its own faults: nothing bounds the scattered part once shear times lifetime passes about 4; the smallest swirls' answer dips to -.005 through the viscous part.
+**Taught.**
+- The scattered part needs no new variable, but it has a history. Any version without history either divides by a dying answer or chooses a shape.
+- Check a kernel at all ages against the exact equations at its own order, not only the first power of time. It took a second of computing.
+- C = G R has a second low-order exception beside viscosity: main flow. Trios that hang together at the start feel the pressure at their own waves.
+- Keeping "everything of the same order" also brings a viscous term into Kaneda's theory. Its share falls with viscosity (.056 to .005 for viscous ends 20 to 320 times the unit wave).
+- One direction around the axis isn't enough for a round average: my first round runs had that fault, and I threw them out.
+
+**Unsure.** Whether growth in strong shear is real or the truncation's; test it first, on given stirrers with exact draws. Our earlier wall form of this family diverged there. The solved box constant, walls, momentum in weak shear.
+**Files.** `page.md`, `programs/`.

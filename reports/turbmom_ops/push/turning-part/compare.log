@@ -1,0 +1,39 @@
+linear  2.5-5   6 nudges, 2 with a positive turning: slope 1.0000, rms miss 6.2e-07  pass
+linear  5-8     6 nudges, 3 with a positive turning: slope 1.0000, rms miss 1.9e-06  pass
+linear  8-12.7  6 nudges, 3 with a positive turning: slope 1.0002, rms miss 7.3e-04  pass
+carry   2.5-5   4 fields, largest change of the area: direction 3.4e-05, xy 1.0e-04, turning 1.3e-04  pass
+carry   5-8     4 fields, largest change of the area: direction 1.2e-04, xy 2.7e-04, turning 8.7e-05  pass
+carry   8-12.7  4 fields, largest change of the area: direction 3.7e-04, xy 6.8e-04, turning 6.7e-04  FAIL
+        unsheared curve: largest change 2.0e-03 of its start
+start   2.5-5   144 draws, sum over lags 1-2: known 3.84e-04, next guess 3.79e-04, standard error 2.0e-05, miss -2.9 errors; resolved  pass
+start   2.5-5   144 draws, sum over lags 1-4: known 4.17e-03, next guess 3.61e-03, standard error 1.3e-04, miss -12.8 errors; resolved  FAIL
+start   5-8     144 draws, sum over lags 1-2: known 6.94e-04, next guess 6.65e-04, standard error 2.0e-05, miss -9.7 errors; resolved  FAIL
+start   5-8     144 draws, sum over lags 1-4: known 7.25e-03, next guess 5.72e-03, standard error 1.3e-04, miss -30.3 errors; resolved  FAIL
+start   8-12.7  144 draws, sum over lags 1-2: known 9.58e-04, next guess 8.88e-04, standard error 1.9e-05, miss -17.8 errors; resolved  FAIL
+start   8-12.7  144 draws, sum over lags 1-4: known 9.13e-03, next guess 6.54e-03, standard error 1.3e-04, miss -46.4 errors; resolved  FAIL
+same    2.5-5   direction: nudge minus two-time -0.0001 +- 0.0002; unsheared area +0.002 +- 0.005  pass
+same    5-8     direction: nudge minus two-time +0.0001 +- 0.0002; unsheared area -0.001 +- 0.003  pass
+same    8-12.7  direction: nudge minus two-time -0.0003 +- 0.0003; unsheared area -0.001 +- 0.002  pass
+scatter of one draw of the area, turning: as read / nudge's known part taken out;  xy as read (pilot of set A: .0098 .0050 .0034)
+        2.5-5   0.0051 / 0.0023;  xy 0.0061 / 0.0028
+        5-8     0.0036 / 0.0028;  xy 0.0037 / 0.0032
+        8-12.7  0.0040 / 0.0039;  xy 0.0041 / 0.0040
+paired  step  2.5-5   mean change of the turning area 9.5e-07, its error 4.0e-06  pass
+paired  step  5-8     mean change of the turning area 4.2e-06, its error 2.5e-06  pass
+paired  step  8-12.7  mean change of the turning area 4.7e-07, its error 4.9e-06  pass
+paired  step  2.5-5   mean change of the sum over lags 1-2 6.8e-06, a share 0.017 of about 3.9e-04  pass
+paired  step  5-8     mean change of the sum over lags 1-2 2.0e-05, a share 0.027 of about 7.5e-04  pass
+paired  step  8-12.7  mean change of the sum over lags 1-2 1.7e-05, a share 0.015 of about 1.1e-03  pass
+paired  shear 2.5-5   mean change of the turning area 2.8e-04, its error 5.8e-05  pass
+paired  shear 5-8     mean change of the turning area 1.9e-04, its error 1.1e-04  pass
+paired  shear 8-12.7  mean change of the turning area 6.7e-05, its error 9.3e-05  pass
+paired  shear 2.5-5   mean change of the sum over lags 1-2 7.3e-06, a share 0.019 of about 3.9e-04  pass
+paired  shear 5-8     mean change of the sum over lags 1-2 6.2e-06, a share 0.008 of about 7.5e-04  pass
+paired  shear 8-12.7  mean change of the sum over lags 1-2 5.7e-06, a share 0.005 of about 1.1e-03  pass
+paired  grid  2.5-5   mean change of the turning area 1.2e-04, its error 1.5e-04  pass
+paired  grid  5-8     mean change of the turning area 4.7e-04, its error 2.2e-04  pass
+paired  grid  8-12.7  mean change of the turning area 6.3e-05, its error 3.4e-04  pass
+paired  grid  2.5-5   mean change of the sum over lags 1-2 3.4e-06, a share 0.009 of about 3.9e-04  pass
+paired  grid  5-8     mean change of the sum over lags 1-2 7.1e-06, a share 0.010 of about 7.5e-04  pass
+paired  grid  8-12.7  mean change of the sum over lags 1-2 7.7e-06, a share 0.007 of about 1.1e-03  pass
+6 FAILED
