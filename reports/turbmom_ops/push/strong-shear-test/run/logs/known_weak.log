@@ -1,0 +1,5 @@
+k (1, 0, 1) S 7.1042 T 2.2522 steps 128 largest second-order part, paths 6.74 fixed 2.60
+mix 1111             miss 0.0001   with 80 ages alone 0.0025, 40 ages 0.0100
+mix 1110             miss 0.0001   with 80 ages alone 0.0026, 40 ages 0.0104
+mix 1101             miss 0.0001   with 80 ages alone 0.0025, 40 ages 0.0100
+mix 1100             miss 0.0001   with 80 ages alone 0.0026, 40 ages 0.0104

@@ -1,7 +1,9 @@
 """Known answer 1, second half: all partners, 1/16 strength and less, S tau0 = 8 kind of shear, every choice; second-order part against the exact program. args: kx ky kz S T"""
 import sys; from ka_second import *; from multiprocessing import Pool
+EPS=(.1,.05,.025)   # .3,.2,.1 left 1.3% at S tau0 = 8, the same for every choice (log known_weak_first.log)
+CO=np.linalg.solve(np.array([[x**(2*p) for x in EPS] for p in range(3)]),[1,0,0])
 def one(a):
-    k,W,Sx,T,js,N,nst=a; s=Setup(k,W,shear(Sx),.02,T,nst,4,N,True,M=16); L,Lf,_,_=s.draw(np.zeros((len(W),3),complex)); o=0*L;of=0*L; ix={tuple(q):i for i,q in enumerate(W)}
+    k,W,Sx,T,js,N,nst=a; s=Setup(k,W,shear(Sx),.02,T,nst,4,N,True,M=10); L,Lf,_,_=s.draw(np.zeros((len(W),3),complex)); o=0*L;of=0*L; ix={tuple(q):i for i,q in enumerate(W)}
     for i in js:
         j=ix[tuple(-W[i])]
         for E in cross2(W[i]):
