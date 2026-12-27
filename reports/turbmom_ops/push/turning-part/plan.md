@@ -20,21 +20,21 @@ Positive = with the turning of the main flow's paths. By symmetry the strain can
 ## 3. What each rival gives
 The box's own spectra at birth, the clocks of the judged reading, S = 0.5 (`rivals.py`, `rivals.log`). The next coarser age step changes them by 0.00003 or less.
 
-| Set, waves | 1c | size | label, fresh as coded | fresh-p | core 2, bounded (2c) | core 2 (2a) | start, sum of lags 1 and 2 |
+| Set, waves | 1c | size | label, fresh as coded | fresh-p | core 2, bounded (2c) | core 2 (2a) | start at lag 1 |
 |---|---|---|---|---|---|---|---|
-| A, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0037 | +0.0056 | +0.0072 | 3.3e-04 |
-| A, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0047 | +0.0065 | +0.0091 | 5.1e-04 |
-| A, 8 to 12.7 | -0.0001 | -0.0001 | -0.0001 | -0.0048 | +0.0063 | +0.0092 | 6.5e-04 |
-| C, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0041 | +0.0062 | +0.0081 | 4.0e-04 |
-| C, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0054 | +0.0073 | +0.0106 | 6.4e-04 |
-| C, 8 to 12.7 | -0.0000 | -0.0001 | -0.0001 | -0.0057 | +0.0071 | +0.0111 | 8.7e-04 |
+| A, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0037 | +0.0056 | +0.0072 | 3.7e-05 |
+| A, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0047 | +0.0065 | +0.0091 | 5.6e-05 |
+| A, 8 to 12.7 | -0.0001 | -0.0001 | -0.0001 | -0.0048 | +0.0063 | +0.0092 | 7.2e-05 |
+| C, 2.5 to 5 | -0.0001 | -0.0002 | -0.0002 | -0.0041 | +0.0062 | +0.0081 | 4.4e-05 |
+| C, 5 to 8 | -0.0001 | -0.0002 | -0.0002 | -0.0054 | +0.0073 | +0.0106 | 7.2e-05 |
+| C, 8 to 12.7 | -0.0000 | -0.0001 | -0.0001 | -0.0057 | +0.0071 | +0.0111 | 9.7e-05 |
 
 The start is given before viscous fading (v), at the box's own clock 1.
 
 - **1c, size, label** come from the judged programs' files, not from Ottilia's table. What they give isn't quite zero because S is finite.
 - **"Fresh" needs a correction.** As coded in `sheory.fresh` it gives zero. But that answer sticks out along its own moved wave, which no flow without divergence can do. Kept perpendicular, the same words give the negative number (`check_fresh.log`). So "fresh" as the box defines it gives zero (the judge says the same) and joins the three zero ways. The perpendicular version is a rival of its own, called fresh-p here. In xy the slip is 0.002, away from 1c; no judged word changes.
 - **Core 2** (the shear's pressure at scattered waves), forms 2a and 2c. For this reading they need only the judged unsheared rate: turning = g int X / 3 with X = int h0; 2c has 1 - exp(-2X) for 2X. 2c's shape is a choice. Core 1 gives zero.
-- **The exact start:** (y - x) / trace at birth = sigma t³ / 18, with sigma from the spectrum before the shear. It is tiny: 4e-5 to 9e-5 at the first lag. Linear motion alone leaves about -0.038 S² t³ in the same half difference (the judge's number), at S = 0.5 some 2% of the start, far inside the line below.
+- **The exact start:** (y - x) / trace at birth = sigma t³ / 18, with sigma from the spectrum before the shear. It is tiny at the first lag, as the table shows. Linear motion alone leaves about -0.038 S² t³ in the same half difference (the judge's number), at S = 0.5 some 2% of the start, far inside the line below.
 
 ## 4. Lines, fixed now
 Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, then moved outward by the largest mean change among my paired checks. That is the judged reading's way.
@@ -47,7 +47,7 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 | **undecided** | all else |
 
 - **Main line, one only:** all three sizes in both sets say the same word. Otherwise the main word is "undecided" and the six are printed one by one. The three sizes share their windows, so this is two independent sets, not six tests.
-- **Start line, a check on the measurement.** The sum over lags 1 and 2 (ages 0.048 and 0.096) over the trace at birth, against v sigma t³/18 (v = viscous fading). *Missed:* off by more than 3 standard errors plus half the known value. Half, because averages of three swirls at birth enter at S t⁴ and I can't bound them well. *Met:* not missed, and above 3 standard errors. *Else:* not resolved.
+- **Start line, a check on the measurement.** The value at lag 1 (age 0.048) over the trace at birth, against v sigma t³/18 (v = viscous fading). *Missed:* off by more than 3 standard errors plus half the known value. Half, because averages of three swirls at birth enter at S t⁴ and I can't bound them, and the first step of the paths adds about 0.06 to 0.11 of the value. Lag 1 only, because in my own boxes corrections already take 16 to 39% at lag 2. *Met:* not missed, and above 3 standard errors. *Else:* not resolved.
 - **A missed start accuses the measurement, not a theory:** its word is printed but marked "measurement in doubt", and the main word then enters no row of section 5. It could accuse the paper only if the ruling on order S t³ fell; then the start line is dropped before the reading and the words stand alone.
 - "Hangs on it" is printed if taking out the nudge's part turns positive into negative or back.
 
@@ -63,13 +63,31 @@ Intervals: 95%, groups of three successive windows of a chain, 4000 resamples, t
 The sizes of 2a and 2c are printed beside c without a word. For all outcomes: round flow at birth, S = 0.5, ages to 0.48, two low speeds, one box. Nothing on trios, stress, lasting shear or walls.
 
 ## 6. Expected error bar, without the turning values
-SCATTER
+One window's area scatters by 0.0023 to 0.0039 in my own Gaussian boxes with the nudge's part out, 0.0036 to 0.0051 with it in (`scatter_box.log`, 144 draws). The box's xy part scattered more than mine, so I use 1.5 times that. **Expected 95% half width of c: 0.001 to 0.002**, widening included. The rivals with a turning give 0.004 to 0.011.
+
+With that noise, 60 made-up readings each (`rates.log`): both forms of core 2 give the main word "positive" every time. A true zero, or the exact start followed by nothing, never does: it gives "undecided" in 42 and 52 of 60, else "small". So "small" is hard to win. 3 to 6% of the intervals miss the truth.
 
 ## 7. Checks
-CHECKS
+| Check | Result |
+|---|---|
+| nudges remade from their seeds against the stored `specd` (all of A, 7 of C) | 2e-7; a wrong window number is off by more than 1 (`check_remake.log`) |
+| turning column of each single nudge against exact linear motion, both signs, three sizes | slope 1.0000 to 1.0002, miss below 0.1% (`compare.log`). This fixes sign and size |
+| **shear and carrying together, known answer:** a uniform flow of about 3 swirl speeds added; it can't change anything along the paths, swirls on swirls included | first run: **missed** in the smallest size (0.0007, line 0.0003). At half the step 0.0001, passed: a step error, falling 6 to 8 times (`compare2.log`) |
+| **shear and carrying by swirls, known nonzero answer:** Gaussian box against the exact start | see below |
+| Gaussian start: direction of the nudge's answer = that of the two-time average | equal within 0.0003 (`compare.log`). It doesn't clear the measurement: a fault shared by field and nudge passes unseen |
+| paired, 4 Gaussian fields, N 96, set A's step: half step, half S, N 128 | change of the area at most 0.00028, 0.00047, 0.00007 in the three sizes; these widen the intervals (`widen.json`) |
+| the reader on nine made-up cases, wrong ones included | eight pass, **one fails** (`check_turning.log`): the start followed by nothing says "positive" in one size of six. The truth there is a tiny positive (0.0007) and lies in the interval; hence `rates.py` |
+
+**What was covered before.** `check_srun.py linear` met the turning of exact linear motion in two of the three sizes, at S = 0.8. There the paths stood still and swirls didn't act on swirls, so it says nothing on carrying.
+
+**The start in my own boxes, failures included.** (1) The first comparison missed in five of six lines: the values lay 15 to 35% below v sigma t³/18 over lags 1 and 2. (2) Without viscosity and at smaller ages it still missed in two sizes, with a bad fit. (3) Cause named beforehand: the paths' first step is a plain Euler step, a share h²/t² of the start. At half the step the first age fell as said; one of those three lines failed at its edge (-0.300 +- 0.081, asked above -0.30). Taken to step 0 and age 0, value over exact start = **0.97 +- 0.07, 1.01 +- 0.04, 0.94 +- 0.03**, by the line fixed before that run (`compare3.log`). So reading and paper agree at the start, in programs that share nothing with the paper's. This took three tries, each with its line written before its run.
+
+**Changes to the reader before this version**, all made on made-up data: a missed start marks the word instead of hiding it; "small" was added beside a sign; the start is read at lag 1, not over lags 1 and 2.
+
+**What I have seen.** My own Gaussian boxes show a positive turning up to age 0.19, below form 2a's (at age 0.19 it is 0.55, 0.41 and 0.28 of v sigma t³/18). They aren't the closed data and aren't developed turbulence, but they are a hint of what the box may show. I printed nothing of them beyond that age.
 
 ## 8. How it is run
 Once, by me, after the judge's go and the coordinator's word: `GO=<gate file> python turning.py ../memory-sheared rivals.json widen.json reading.json`. Without `GO` it refuses the true sets. All it prints is pushed, whatever the words are. No sum over sizes is formed; no energy, -uv or stress ratio; no trio reading.
 
 ## 9. What stays open
-(a) The tail beyond age 0.48. (b) Two low speeds; these sizes feel viscosity. (c) 16 to 20 groups make the intervals somewhat too narrow. (d) Second order in S cancels in odd; third order is covered by the half-S check only. (e) A loss that grows with age and hits nudge and two-time average alike would pass every check but "carry" and "start". (f) That the paired checks use Gaussian fields, not developed ones. (g) I have not derived order S t³ myself; my boxes test it.
+(a) The tail beyond age 0.48. (b) Two low speeds; these sizes feel viscosity. (c) 16 to 20 groups make the intervals somewhat too narrow. (d) Second order in S cancels in odd; third order is covered by the half-S check only. (e) A loss that grows with age and hits nudge and two-time average alike would pass every check but "carry" and "start". (f) That the paired checks use Gaussian fields, not developed ones. (g) I have not derived order S t³ myself; my boxes meet it at the start.

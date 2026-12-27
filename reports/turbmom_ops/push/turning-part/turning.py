@@ -1,12 +1,12 @@
 """python turning.py SETS_DIR RIVALS.json WIDEN.json OUT.json : the one reading of plan.md. SETS_DIR holds setA.npz and setC.npz. It opens the fourth column, so it refuses to run on the true sets unless GO names the judge's file.
 c     = area over ages 0 to 0.48 of the first-order turning part, [(y - x) at +S minus (y - x) at -S] / 2S, over the area of the unsheared trace. The known part of every nudge's own unevenness is taken out (nudge.py).
-start = the same summed over lags 1 to LG only, over the trace at birth, against v sigma t^3 / 18.
+start = the same at lag 1 only (LG = 1), over the trace at birth, against v sigma t^3 / 18.
 Groups of three successive windows of a chain, 4000 resamples, percentiles 2.5 and 97.5, then moved outward by the paired checks' largest mean change: as in the judged reading."""
 import json, os, re, sys
 import numpy as np
 from nudge import *
 from sbox import SBox
-S, NB, LG = 0.5, 4000, 2; NAMES = ("2.5-5", "5-8", "8-12.7"); BOX = {"A": (96, .0169), "C": (128, .0118)}; T = np.linspace(0, .48, 11); W = np.full(11, .048); W[[0, -1]] /= 2
+S, NB, LG = 0.5, 4000, 1; NAMES = ("2.5-5", "5-8", "8-12.7"); BOX = {"A": (96, .0169), "C": (128, .0118)}; T = np.linspace(0, .48, 11); W = np.full(11, .048); W[[0, -1]] /= 2
 
 
 def groups(s, size=3): return [i[a:a + size] for c in np.unique(s) for i in [np.nonzero(s == c)[0]] for a in range(0, len(i), size)]
@@ -42,7 +42,7 @@ def read(s, name, odd, base, spec, riv, wide, say=print):
         kn = v[:, j] * R["sigma"] / R["clock"]**2 * T**3 / 18; a = mean(red[:, 1:LG + 1, j]).sum(1) / K[:, 0]; e = a[1:].std(); k0 = kn[1:LG + 1].sum(); off = abs(a[0] - k0); st = "MISSED, measurement in doubt" if off > 3 * e + .5 * k0 else "met" if a[0] > 3 * e else "not contradicted, not resolved"
         wd, wr = word(lo, hi, zero, m), word(rl, rh, zero, m); ok = miss < 1e-3
         out[n] = dict(c=c[0], ci=[lo, hi], raw=raw[0], raw_ci=[rl, rh], word=wd if ok else "no word", word_raw=wr, start=a[0], start_known=k0, start_error=e, start_word=st, rivals=val, curve=(mean(red[:, :, j])[0] / K[0, 0]).tolist(), curve_error=(mean(red[:, :, j])[1:] / K[1:, :1]).std(0).tolist())
-        say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lags 1 to %d): %.2e +- %.1e, known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {wd, wr} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
+        say("%-7s c %+.4f [%+.4f, %+.4f] -> %s   | nudge's part left in: %+.4f [%+.4f, %+.4f] %s%s\n        rivals: %s\n        start (lag %d): %.2e +- %.1e, known %.2e: %s\n        curve, 1e-4: %s\n        error, 1e-4: %s" % (n, c[0], lo, hi, out[n]["word"], raw[0], rl, rh, wr, " (HANGS ON IT)" if {wd, wr} == {"positive", "negative"} else "", ", ".join("%s %+.4f" % x for x in val.items()), LG, a[0], e, k0, st, " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve"]), " ".join("%6.1f" % (1e4 * x) for x in out[n]["curve_error"])))
     return out
 
 
