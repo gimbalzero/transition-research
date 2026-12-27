@@ -1,3 +1,3 @@
-**How far (27 December, 03:08 UTC):** set 6 complete, 48 windows, saved before reading (`set6.npz`); set 5 running. Set 4 read, `set4.log`: no word before set 6 confirms the resolution and set 5 the second speed. Single swirls upheld with limits (`singles.md`).
-**Expected end:** set 5 about 08:00 to 09:00 UTC. A page on what stands by 08:30 UTC.
+**How far (27 December, 03:57 UTC):** page on what stands: `report.md` (interim). Trios at the first speed read and confirmed by the finer grid; set 5, the second speed, running. Single swirls upheld with limits (`singles.md`).
+**Expected end:** set 5 about 08:00 to 09:00 UTC.
 **Odd:** the machine restarted about 02:22 UTC; set 6 resumed from its saved states, minutes lost, no window. No word on partners can come from the small-partner class: it differs from the like-sized one in wave size too. Trio numbers of sets 1 to 3 are void.
