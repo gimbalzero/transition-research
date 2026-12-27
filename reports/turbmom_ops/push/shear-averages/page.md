@@ -54,14 +54,18 @@ M² = <Y_X - Y_a, Y_X - Y_b>/<Y_a, Y_b>, <,> over the waves of the group and nin
 | Design's made-up case replayed with these programs, design's settings | `logs/check_replay.log` | every printed figure of `seen.log` compared is met |
 | Second code for (1) to (8), typed from the page in 3x3 matrices by me, trios dropped, all seven forms, net of 26 waves, S = 1.7, made-up start | `logs/check_second.log` | see log: the gap falls with the square of the step. *I had read `joined.c` before, so it isn't blind* |
 | Partners off against an adaptive integrator (line: 1e-6), and the closures' linear steps; energy made by partners; partners' part against a direct sum over trios; order of the steps | `logs/check_draws.log` | see log |
-| Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | see log |
+| Exchange sum (line: 1e-12) | `logs/closures.log`, each solve | met: at most 7e-13 in all 216 solves, all finite |
 | **C8 at S = 0, start I** | `logs/early_read_I_0.log` | **M .019 (<= .05), but half width .023: over the line of .02. C8, first set: missed by noise (.023 against .02), M .019.** Stands as a miss. Second set: section 4 |
 | C8, second set (16000 pairs), S = 0, start I | `logs/early_read_I_0_c8.log` | met: M .027 for candidate and 1c, half width .010 |
-| C8 at S tau0 = 4 | - | not run; waits for all closures at d = 2 and the count of settled cells |
+| C8 at S tau0 = 4, start I | - | not run yet |
 
 **Reading program tried on made-up draws** (a closure's Y plus noise, never exact ones), d = 1, start I: the words and the whole-answer logic come out as frozen. In that trial I saw M of the closures against the candidate in one cell in shear (S tau0 = 2, 1 tau0); not saved, not in any log.
 
 **Settling, d = 1, start I** (`logs/settle_I_1.log`): steps are fine everywhere (.002 or less). Labels 3 against 4 are fine at S = 0; in shear they are over .03 at 1.5 tau0 for all forms but the trivial one, and at S tau0 = 4, 1 tau0 for memory off only. This was seen before the addendum was written.
+
+**Settling, all cells** (`logs/settle_*.log`): every form, start, net, shear and age is settled by ages (largest change .0016, line .03). Label changes at d = 2 (print only): at S = 0 all <= .03. In shear the candidate is above .03 in 7 of 8 cells: start I .036, .055 (S tau0 = 2, at 1 and 1.5 tau0), .052, .108 (S tau0 = 4); start II .028, .040, .038, .081. In those seven "the cut flow isn't settled there, so this isn't a statement on an uncut flow."
+
+**Count before the cost** (`logs/count.log`): all eight d = 2 cells are settled, so four misses across both starts and both shears are possible: exact draws in shear go on.
 
 **A slip in the order (mine):** while trying the changed programs I started the S = 0 set with seed 901 once, before these hashes were pushed, in a scratch folder. No value of it was read or printed. The folder was deleted (nothing had been saved) and the set was made after the push; the seed fixes the draws.
 
