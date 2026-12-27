@@ -231,7 +231,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hedda** | judge: gate of the second strong-shear setting | neutral | | done |
 | **Mathilda** | judge: audit of the two strong-shear settings | neutral | | done |
 | **Sigrun** | judge: can the next form give impossible averages from a possible start? | neutral | | done |
-| **Swanhild** | judge: from paths to places, forms A to C | neutral | | at work |
+| **Swanhild** | judge: from paths to places, forms A to C | neutral | | done |
 | **Torhild** | runs the round start in shear, with and without the cap (branch `claude/push-round-start`) | numerical closure solvers | shows a program settled before reading it | done |
 | **Alfhild** | judge: audit of the round start in shear | neutral | | at work |
 | **Hartwig** | judge: the run with nothing dropped from memory (RT6) | neutral | | done |

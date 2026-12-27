@@ -1,0 +1,9 @@
+from eng import *
+import warnings; warnings.filterwarnings('ignore')
+src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+for fill in (.3,1.):
+    rng=np.random.default_rng(77); K,R0=nets(fill,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1); lb=np.linalg.eigvalsh(R0)[...,1].min(1)/E
+    e=Eng(K,0); R,lo=e.run(R0,4.,80,'A'); l=lo.min(2)/E; bad=np.where((l<-1e-5).any(0)|np.isfinite(e.dead))[0]; o=[]
+    for N in (160,320):
+        e=Eng(K[bad],0); R,lo=e.run(R0[bad],4.,N,'A'); m=lo.min(2)/E[bad]; o.append([round(4/N*float(np.argmax(m[:,b]<0)),2) if (m[:,b]<0).any() else 'never' for b in range(len(bad))])
+    print('A, one trio, fill',fill,'smallest share at start',np.round(lb[bad],3),'first below zero at 80 steps',[round(4/80*float(np.argmax(l[:,b]<0)),2) for b in bad],'160',o[0],'320',o[1],flush=True)

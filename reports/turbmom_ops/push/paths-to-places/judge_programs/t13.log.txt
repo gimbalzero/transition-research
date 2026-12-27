@@ -1,0 +1,12 @@
+even path answer 0.995 energy left 1.010 memory C/R(s) 0.995
+even A answer 0.995 energy left 1.010 memory C/R(s) 1.000
+even B answer 0.995 energy left 1.010 memory C/R(s) 1.005
+slope k^-11/3 path answer 0.995 energy left 0.994 memory C/R(s) 0.995
+slope k^-11/3 A answer 0.995 energy left 0.994 memory C/R(s) 0.992
+slope k^-11/3 B answer 0.995 energy left 0.995 memory C/R(s) 0.990
+peak: neighbours 1/10 path answer 0.995 energy left 0.310 memory C/R(s) 0.995
+peak: neighbours 1/10 A answer 0.995 energy left 0.440 memory C/R(s) 0.660
+peak: neighbours 1/10 B answer 0.995 energy left 0.524 memory C/R(s) 0.521
+trough: neighbours 10 path answer 0.995 energy left 8.012 memory C/R(s) 0.995
+trough: neighbours 10 A answer 0.995 energy left 6.935 memory C/R(s) 2.619
+trough: neighbours 10 B answer 0.995 energy left 5.870 memory C/R(s) 5.840

@@ -1,0 +1,11 @@
+from eng import *
+import warnings; warnings.filterwarnings('ignore')
+import types; src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+rng=np.random.default_rng(5); K,R0=nets(.01,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1)
+def st(way,ids,T,Ns,every):
+    for i in ids:
+        for N in Ns:
+            e=Eng(K[i:i+1],0); R,lo=e.run(R0[i:i+1],T,N,way,it=6); l=lo[:,0].min(-1)/E[i]; f=np.argmax(l<0) if (l<0).any() else -1
+            j=np.arange(0,N+1,N//every); print(way,'net',i,'steps/unit %.0f'%(N/T),'first below 0 at t=%s'%('%.3f'%(f*T/N) if f>0 else 'never'),'dead %.2f'%e.dead[0],'lowest/total at even times',np.round(l[j],5),flush=True)
+st('B',(19,109,22),5,(64,128,256),10)
+st('A',(7,13,22,19),5,(64,128,256),10)

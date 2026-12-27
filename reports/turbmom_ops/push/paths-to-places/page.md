@@ -1,4 +1,13 @@
 # From paths to places: what the exchange should be fed with (Sieglinde, 27 December 2026)
+**JUDGED (Swanhild, `judge/push_paths_to_places_derivation.md`, 27 December 2026): UNSOUND as a proposal of A or B. Section 1 and the no-flow numbers stand, with limits.** These words replace the text below where they differ:
+- Line 4: "No negative average on the starts we tried up to t = 1.5. Single trios followed longer give them with A and B, without flow; the gain is negative there."
+- Section 4: "in A the exchange's own C meets the cap's bound while rho does; G in the path equation doesn't."
+- Section 5: "turning is contained in (8), with an antisymmetric gradient; we didn't use it."
+- Section 7: "the S t³ demand on G is kept; two of the exchange's three legs lose the scattered part."
+- Table: "true harm: none, on paths; at places the true average is about .61."
+- Steady flows: A takes viscosity and stretching out of the memory, which is wrong for a swirl fed by partners with short memory. B has no use left as a form.
+- The cap's sentence, as an assumption: "A swirl can't remember more of its past than its present energy allows. At fixed places this is exact; we ask it of answers read on paths too, and take the least change that meets it."
+
 Read at commit 714232af. **HINT: one hand, unjudged, candidates and no evidence.** No main flow or viscosity in any number here; nothing was run with shear.
 
 ## Answer in six lines

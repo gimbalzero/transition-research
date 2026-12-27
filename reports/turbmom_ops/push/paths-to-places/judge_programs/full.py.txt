@@ -1,0 +1,112 @@
+"""Sigrun's own program: page.md (1)-(8), own partners C=GR, any uniform gradient A, viscosity nu, optional 1c cap. Real averages.
+Iterated trapezoid. Waves outside the set: linear motion inside S,Z (only used when A or nu nonzero)."""
+import numpy as np
+from scipy.linalg import expm
+I=np.eye(3)
+def pj(k): return I-k[...,:,None]*k[...,None,:]/(k*k).sum(-1)[...,None,None]
+def Lin(k,A,nu):
+    k2=(k*k).sum(-1)[...,None,None]; return -A+2*k[...,:,None]*(k@A)[...,None,:]/k2-nu*k2*I
+def basis(k):
+    r=np.where(np.abs(k[...,:1])<.7*np.linalg.norm(k,axis=-1,keepdims=True),np.array([1.,0,0]),np.array([0,1.,0]))
+    a=np.cross(k,r); a/=np.linalg.norm(a,axis=-1,keepdims=True); b=np.cross(k,a); b/=np.linalg.norm(b,axis=-1,keepdims=True); return np.stack([a,b],-1)
+def sq(R):
+    w,v=np.linalg.eigh(R); return (v*np.sqrt(np.maximum(w,0))[...,None,:])@np.swapaxes(v,-1,-2)
+TH=np.linspace(0,np.pi,181)[:-1]
+def capM(S,R):
+    """min over 0<M<=1 of tr SM + tr R M^-1 (2x2, batch). Either M=1, or 1 on f and mu on e, or the free map if it is <=1."""
+    w,v=np.linalg.eigh(R); R=(v*np.maximum(w,0)[...,None,:])@np.swapaxes(v,-1,-2)
+    def f(t):
+        c,s=np.cos(t),np.sin(t); q=lambda X:np.maximum(c*c*X[...,0,0]+2*c*s*X[...,0,1]+s*s*X[...,1,1],0); a,b=q(S),q(R); return np.sqrt(a)-np.sqrt(b),a,b
+    F=np.stack([f(t)[0] for t in TH],-1); t=TH[F.argmax(-1)]; d=TH[1]
+    lo,hi=t-d,t+d; g=(np.sqrt(5)-1)/2
+    for _ in range(40):
+        x1=hi-g*(hi-lo); x2=lo+g*(hi-lo); L=f(x1)[0]>f(x2)[0]; hi=np.where(L,x2,hi); lo=np.where(L,lo,x1)
+    t=(lo+hi)/2; F0,a,b=f(t); e=np.stack([np.cos(t),np.sin(t)],-1); mu=np.where(F0>1e-13,np.sqrt(b/np.maximum(a,1e-300)),1.)
+    M=np.eye(2)+(mu-1)[...,None,None]*e[...,:,None]*e[...,None,:]
+    # free map T: TST=R
+    s=sq(S); w,v=np.linalg.eigh(S); ok=w[...,0]>1e-12*np.maximum(w[...,1],1e-300)
+    isq=(v/np.sqrt(np.maximum(w,1e-300))[...,None,:])@np.swapaxes(v,-1,-2)
+    with np.errstate(all='ignore'): T=isq@sq(s@R@s)@isq
+    T=np.where(ok[...,None,None],T,2*np.eye(2)); ok&=np.linalg.eigvalsh(T)[...,1]<=1+1e-12
+    return np.where(ok[...,None,None],T,M)
+class Form:
+    def __init__(s,ws,A=np.zeros((3,3)),nu=0.):
+        s.n=len(ws); s.K0=np.concatenate([np.array(ws,float),-np.array(ws,float)]); s.A=np.array(A,float); s.nu=nu; W=len(s.K0)
+        find=lambda x: next((i for i,y in enumerate(s.K0) if np.abs(x-y).max()<1e-9),-1)
+        s.tri=np.array([(a,b,c) for a in range(s.n) for b in range(W) for c in range(W) if np.abs(s.K0[b]+s.K0[c]-s.K0[a]).max()<1e-9]).reshape(-1,3)
+        s.pr=[(k,q) for k in range(s.n) for q in range(W) if np.linalg.norm(s.K0[k]+s.K0[q])>1e-9]; s.pr=np.array(s.pr); s.mi=np.array([find(s.K0[k]+s.K0[q]) for k,q in s.pr])
+        s.lin=bool(np.abs(s.A).max()>0 or nu>0)
+    def run(s,R0,T,N,cap=False,it=3,now=False,A=False):
+        n=s.n; dt=T/N; W=2*n; t=np.arange(N+1)*dt; Fi=np.array([expm(-s.A.T*x) for x in t]); K=np.einsum('tij,wj->twi',Fi,s.K0); P=pj(K); L=Lin(K,s.A,s.nu); Bz=basis(K)
+        Mt=.5*(np.einsum('twl,twij->twijl',K,P)+np.einsum('twj,twil->twijl',K,P))
+        G=np.zeros((N+1,N+1,W,3,3)); R=np.zeros((N+1,W,3,3)); C=np.zeros_like(G); D=np.zeros_like(G)
+        R[0]=np.concatenate([R0,R0]); G[0,0]=P[0]; C[0,0]=R[0]; D[0,0]=R[0]; ta,tb,tc=s.tri.T; pk,pq=s.pr.T
+        kk,qq=K[:,pk],K[:,pq]; mm=kk+qq
+        if s.lin:                                                                        # linear answers for waves outside
+            Y=np.zeros((N+1,len(pk),3,3)); Y[0]=I; f=lambda x,y: Lin(np.einsum('ij,wj->wi',expm(-s.A.T*x),mm[0]),s.A,s.nu)@y
+            for j in range(N):
+                y=Y[j]; g=dt/2
+                for r in range(2):
+                    x=t[j]+r*g; k1=f(x,y); k2=f(x+g/2,y+g/2*k1); k3=f(x+g/2,y+g/2*k2); k4=f(x+g,y+g*k3); y=y+g/6*(k1+2*k2+2*k3+k4)
+                Y[j+1]=y
+            GL=np.einsum('twij,rwjl,rwlm->trwim',Y,np.linalg.inv(Y),pj(mm)); out=s.mi<0
+        def wts(j): w=np.full(j+1,dt); w[0]=w[-1]=dt/2; return w if j else np.zeros(1)
+        def X(j):
+            if j==0 or len(ta)==0: return np.zeros((W,3,3))
+            w=wts(j); g=G[j,:j+1]; c=D[j,:j+1]
+            gn=2*np.einsum('r,wijl,rwjx,rwly,rwdxy,rwed->wie',w,Mt[j][ta],c[:,tb],c[:,tc],Mt[:j+1][:,ta],g[:,ta],optimize=True)
+            ls=-4*np.einsum('r,wijl,rwjx,rwxyz,rwey,rwlz->wie',w,Mt[j][ta],g[:,tb],Mt[:j+1][:,tb],c[:,ta],c[:,tc],optimize=True)
+            Yy=np.zeros((n,3,3)); np.add.at(Yy,ta,gn+ls); s.W=Yy; Yy=Yy+Yy.transpose(0,2,1); return np.concatenate([Yy,Yy])
+        def dG(j):                                                                        # rates of G[j,s], s=0..j
+            g=G[j,:j+1,:n]; res=np.einsum('wij,swjl->swil',L[j,:n],g)
+            m2=(mm[j]**2).sum(-1); q1=np.einsum('wij,wj->wi',P[j][pk],qq[j]); cq=C[j,:j+1][:,pq] if not now else G[j,:j+1][:,pq]@R[j][pq]; f=np.einsum("wi,rwij,rwj->rw",kk[j],cq,kk[:j+1]); c=np.zeros_like(f)
+            if j: c[:-1]=np.cumsum(((f[1:]+f[:-1])*dt/2)[::-1],0)[::-1]
+            h=np.zeros((j+1,n,3,3)); np.add.at(h.transpose(1,0,2,3),pk,np.einsum('sw,wi,wl,w->wsil',c,q1,q1,2/m2)); s.h=h; res-=h@g
+            if s.lin and j:
+                J=j+1; Cq=np.zeros((J,J,len(pq),3,3))                                      # C_q(r,r') both orders
+                Cx=C[:J,:J][:,:,pq]; lo=np.tril(np.ones((J,J),bool)); Cq=np.where(lo[:,:,None,None,None],Cx,Cx.transpose(1,0,2,4,3))
+                f=np.einsum('raWij,aWj->raWi',Cq,kk[:J]); cc=np.zeros_like(f); cc[:,:-1]=np.cumsum(((f[:,1:]+f[:,:-1])*dt/2)[:,::-1],1)[:,::-1]   # cc[r,s]=int_s^t C_q(r,r')k(r')
+                Gm=np.where(out[None,None,:,None,None],GL[:J,:J],G[:J,:J][:,:,s.mi]); Gm=np.where(lo[:,:,None,None,None],Gm,0)
+                f=np.einsum('arWij,aWi->arWj',Gm,qq[:J]); jj=np.zeros((J,len(pq),3))
+                for r in range(J-1): jj[r]=np.einsum('a,aWj->Wj',wts(j-r),f[r:,r])
+                Gk=np.where(lo[:,:,None,None,None],G[:J,:J][:,:,pk],0); qG=np.einsum('rWi,rsWij->rsWj',qq[:J],Gk); jG=np.einsum('rWi,rsWij->rsWj',jj,Gk)
+                w=np.zeros((J,J))
+                for a in range(J): w[a:,a]=wts(j-a)
+                kc=np.einsum('rWi,rsWi->rsW',kk[:J],cc)
+                Sq=np.einsum('rs,rWij,rsW,rsWjl->sWil',w,Gm[j],kc,Gk,optimize=True)+np.einsum('rs,rWij,rsWj,rsWl->sWil',w,Gm[j],cc,qG,optimize=True)
+                Ct=Cq[j]                                                                   # C_q(t,r)
+                a1=np.einsum('rWij,rWj->rWi',Ct,kk[:J]); a2=np.einsum('rWij,rWj->rWi',Ct,jj)
+                Zq=np.einsum('rs,rsWi,rsWl->sWil',w,cc,qG,optimize=True)-np.einsum('rs,rWi,rsWl->sWil',w,a1,jG,optimize=True)-np.einsum('rs,rWi,rsWl->sWil',w,a2,qG,optimize=True)
+                k=kk[j]; k2=(k*k).sum(-1); 
+                def B(v): v2=(v*v).sum(-1); return 2*np.einsum('Wi,Wj->Wij',v,v@s.A)/v2[:,None,None]-(s.nu*(v2-k2))[:,None,None]*I+np.einsum('ij,Wj,Wl->Wil',s.A.T-s.A,k,k)/k2[:,None,None]
+                tot=np.einsum('Wab,Wbi,sWil->sWal',P[j][pk],B(mm[j]),Sq,optimize=True)+np.einsum('Wab,Wbi,sWil->sWal',P[j][pk],B(qq[j]),Zq,optimize=True)
+                ad=np.zeros((n,J,3,3)); np.add.at(ad,pk,tot.transpose(1,0,2,3)); res=res+ad.transpose(1,0,2,3)
+            return res
+        def docap(j):
+            b=Bz[j,:n]; r2=np.einsum('wia,wij,wjb->wab',b,R[j,:n],b); g=G[j,:j,:n]; S=np.einsum('wia,swij,swjl,swkl,wkb->swab',b,g,np.array(R[:j,:n]),g,b,optimize=True)
+            M=capM(S,np.broadcast_to(r2,S.shape)); G[j,:j,:n]=np.einsum('wia,swab,wjb,swjl->swil',b,M,b,g,optimize=True); return np.abs(M-np.eye(2)).max()
+        low=np.zeros((N+1,n)); low[0]=np.linalg.eigvalsh(np.einsum('wia,wij,wjb->wab',Bz[0,:n],R[0,:n],Bz[0,:n]))[:,0]; act=0
+        def MM(j,h,W_):
+            nn_=K[j,:n]/np.linalg.norm(K[j,:n],axis=-1,keepdims=True); tr=np.einsum('wii->w',np.abs(R[j,:n]))[:,None,None]; w,v=np.linalg.eigh((R[j,:n]+R[j,:n].transpose(0,2,1))/2+3*tr*nn_[:,:,None]*nn_[:,None,:]); w=np.maximum(w,1e-13*tr[:,0]); f=lambda y:P[j,:n]@((v*y[:,None,:])@v.transpose(0,2,1))@P[j,:n]
+            return L[j,:n]+W_@f(1/w)-f(np.sqrt(w))@h@f(1/np.sqrt(w))
+        for j in range(N):
+            d0=dG(j); h0=s.h; X(j); m0=MM(j,h0,s.W if j else np.zeros((n,3,3))); x0=X(j)+np.einsum('wij,wjl->wil',L[j],R[j]); x0=x0+0; LR=np.einsum('wij,wjl->wil',L[j],R[j]); x0=X(j)+LR+LR.transpose(0,2,1)
+            for i in range(it+1):
+                if i==0: g1=G[j,:j+1,:n]+dt*d0; r1=R[j]+dt*x0
+                else:
+                    d1=dG(j+1)[:-1]; h1=s.h[:-1]; LR=np.einsum('wij,wjl->wil',L[j+1],R[j+1]); g1=G[j,:j+1,:n]+dt/2*(d0+d1); r1=R[j]+dt/2*(x0+X(j+1)+LR+LR.transpose(0,2,1))
+                R[j+1]=r1; g1=np.einsum('wij,swjl->swil',P[j+1,:n],g1); G[j+1,:j+1]=np.concatenate([g1,g1],1); G[j+1,j+1]=P[j+1]
+                if cap: act=max(act,docap(j+1)); G[j+1,:j+1,n:]=G[j+1,:j+1,:n]
+                C[j+1,:j+2]=np.einsum('swij,swjl->swil',G[j+1,:j+2],R[:j+2])
+                if not A: D[j+1,:j+2]=C[j+1,:j+2]
+                else:
+                    if i==0: h1=h0; w1=s.W if j else np.zeros((n,3,3))
+                    else: w1=s.W
+                    m1=MM(j+1,h1,w1); y=P[j+1,:n]@np.linalg.solve(I-dt/2*m1,(I+dt/2*m0)@D[j,:j+1,:n]); D[j+1,:j+1]=np.concatenate([y,y],1); D[j+1,j+1]=R[j+1]
+            low[j+1]=np.linalg.eigvalsh(np.einsum('wia,wij,wjb->wab',Bz[j+1,:n],R[j+1,:n],Bz[j+1,:n]))[:,0]
+        s.G=G; s.D=D; s.C=C; s.act=act
+        return t,R[:,:n],low
+def net(qs,v,r=1.,eq=1.,eps=0.,full=0.):
+    k=np.array([1.,0,0]); qs=[np.array(q,float) for q in qs]; ws=[k]+qs+[k+q for q in qs]+[k-q for q in qs]; W=np.array(ws); P=pj(W)
+    R=[np.diag([0,r,eps])]+[eq*np.outer(x,x)/(x@x) for x in (pj(q)@np.array(v,float) for q in qs)]+[np.zeros((3,3))]*(2*len(qs))
+    return ws,np.array(R)+full*P

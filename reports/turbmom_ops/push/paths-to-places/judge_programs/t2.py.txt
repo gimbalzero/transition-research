@@ -1,0 +1,22 @@
+from eng import *
+import sys, warnings; warnings.filterwarnings('ignore')
+rng=np.random.default_rng(5); B=150
+def flow(kind,s):
+    if kind=='none': return np.zeros((3,3))
+    if kind=='turn': w=rng.normal(size=3); w*=s/np.linalg.norm(w); return np.array([[0,-w[2],w[1]],[w[2],0,-w[0]],[-w[1],w[0],0]])
+    a=rng.normal(size=3);a/=np.linalg.norm(a);b=np.cross(a,rng.normal(size=3));b/=np.linalg.norm(b); return s*np.outer(a,b)
+def nets(fill,amp):
+    K=np.zeros((B,3,3));R=np.zeros((B,3,3,3))
+    for b in range(B):
+        k=rng.normal(size=3);k/=np.linalg.norm(k);q=rng.normal(size=3)*rng.uniform(.3,1.5);K[b]=k,q,-k-q; P=pj(K[b])
+        for i in range(3): x=P[i]@rng.normal(size=3); e=1. if i<2 else rng.choice([0,1.]); R[b,i]=e*np.outer(x,x)/(x@x)+fill*P[i]
+    return K,R*amp
+WAY=sys.argv[1]; 
+for kind,s,nu,T,amp,fill in (('none',0,0,5,1,.01),('none',0,0,2,1,1e-3),('none',0,.1,3,1,.01),('turn',2,0,2,1,.01),('turn',6,0,2,1,.01),('turn',10,0,1.5,.1,1e-3),('shear',2,0,1.5,1,.01),('shear',4,.05,1.2,1,.01),('shear',8,.05,.8,1,.01),('shear',8,.05,1.,.1,1e-3)):
+    if WAY=='B' and (kind!='none' or nu): continue
+    K,R0=nets(fill,amp); A=np.array([flow(kind,s) for _ in range(B)]); o=[]; E=np.trace(R0,axis1=-1,axis2=-2).sum(-1)
+    de=[]
+    for N in (32,64):
+        e=Eng(K,0,A,nu); R,lo=e.run(R0,T,N,WAY); de.append(e.dead); Et=np.trace(R,axis1=-1,axis2=-2).sum(-1); o.append((lo/np.maximum(Et,E)[:,:,None]).min((0,2)))
+    o=[np.where(np.isfinite(d),-.5,x) for d,x in zip(de,o)]; bad=(o[1]<-1e-4); w=np.argsort(np.where(np.isfinite(o[1]),o[1],-9))[:6]
+    print(WAY,kind,s,'nu',nu,'T',T,'amp',amp,'fill',fill,'| lowest/total %.5f %.5f'%(np.nanmin(o[0]),np.nanmin(o[1])),'below -1e-4: %d %d of %d'%((o[0]<-1e-4).sum(),bad.sum(),B),'blown %d %d'%tuple(np.isfinite(d).sum() for d in de),'worst',[(int(i),'%.4f'%o[0][i],'%.4f'%o[1][i]) for i in w],flush=True)

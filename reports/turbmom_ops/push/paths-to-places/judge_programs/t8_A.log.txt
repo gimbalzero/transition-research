@@ -1,0 +1,5 @@
+A all waves n^2<=2 (9 waves, 10 trios), one-direction starts filled 1% below zero: [0, 0] of 40 | first times by steps [] lowest []
+A all waves n^2<=3 (13 waves, 22 trios), one-direction starts filled 1% below zero: [0, 0] of 24 | first times by steps [] lowest []
+A k with 1 partners and sums below zero: [15, 15] of 60 | first times by steps [[3.9, 3.85], [4.9, 0.85], [3.1, 3.05], [4.3, 4.2], [2.2, 2.15], [3.2, 3.2]] lowest [['-0.0006', '-0.0003'], ['-0.0371', '-0.0113'], ['-0.0119', '-0.0041'], ['-0.0098', '-0.0020'], ['-0.0017', '-0.0005'], ['-0.0062', '-0.0052']]
+A k with 2 partners and sums below zero: [6, 5] of 40 | first times by steps [[2.5, 2.5], [1.5, 1.45], [1.7, 1.2], [1.8, 1.7], [0.9, 0.85]] lowest [['-0.0002', '-0.0001'], ['-0.0034', '-0.0017'], ['-0.0007', '-0.0015'], ['-0.0000', '-0.0000'], ['-0.0095', '-0.0037']]
+A k with 4 partners and sums below zero: [4, 3] of 20 | first times by steps [[1.3, 4.6], [4.7, 4.25], [2.2, 1.45]] lowest [['-0.0006', '-0.0002'], ['-0.0001', '-0.0000'], ['-0.0045', '-0.0010']]

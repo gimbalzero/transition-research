@@ -1,0 +1,14 @@
+from eng import *
+import warnings; warnings.filterwarnings('ignore')
+src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+import places
+rng=np.random.default_rng(5); K,R0=nets(.01,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1)
+print('AUTHOR\'S program places.py on my starts (one closed trio, all waves filled by 1%, no flow, no viscosity)')
+for way,i,T in (('later',109,3.),('later',19,4.),('follow',19,1.9),('follow',7,3.9),('path',109,3.),('places',109,3.),('places',19,4.),('places',7,3.9)):
+    for N in ((48,96) if way!='places' else (48,)):
+        n=places.Net(list(K[i])); Bz=n.B[:3]
+        try:
+            t,R,l=n.run(places.T_(Bz)@R0[i]@Bz,T,N,way); l=l.min(1)/E[i]; f=np.argmax(l<0); print(way,'net',i,'N',N,'first below 0 at','%.3f'%t[f] if (l<0).any() else 'never','lowest %.4f'%l.min(),'last six',np.round(l[-6:],4),flush=True)
+        except Exception as x: print(way,i,N,'stopped',type(x).__name__,flush=True)
+np.set_printoptions(precision=4,suppress=True)
+for i in (19,109,7): print('net',i,'waves',K[i].tolist(),'\nR0',[np.linalg.eigh(R0[i,w])[1][:,-1].round(4).tolist() for w in range(3)],'sizes',[round(np.trace(R0[i,w]),3) for w in range(3)])

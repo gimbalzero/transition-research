@@ -1,0 +1,28 @@
+"""Fuller nets: does A or B still fail when swirls have many partners in many directions?"""
+from eng import *
+import sys, itertools, warnings; warnings.filterwarnings('ignore')
+rng=np.random.default_rng(int(sys.argv[2])); way=sys.argv[1]
+def lattice(cut):
+    W=[w for w in itertools.product((-1,0,1),repeat=3) if w>(0,0,0) and sum(x*x for x in w)<=cut]; ix={w:i for i,w in enumerate(W)}; tr=[]
+    for a,b in itertools.combinations(range(len(W)),2):
+        for sb in (1,-1):
+            c=tuple(-(x+sb*y) for x,y in zip(W[a],W[b])); 
+            for sc in (1,-1):
+                d=tuple(sc*x for x in c)
+                if d in ix and ix[d]>b: tr.append((a,b,sb,ix[d],sc))
+    return np.array(W,float),tr
+def rep(tag,K,R0,n,T,Ns,A=None,nu=0.):
+    E=np.trace(R0,axis1=-1,axis2=-2).sum(-1); o=[]
+    for N in Ns:
+        e=Eng(K,n,A,nu); R,lo=e.run(R0,T,N,way,it=4); l=lo.min(2)/E; tm=np.linspace(0,T,N+1); o.append((l.min(0),[tm[np.argmax(l[:,b]<0)] if (l[:,b]<0).any() else 99 for b in range(len(K))],e.dead))
+    bad=[i for i in range(len(K)) if o[-1][0][i]<-1e-5]
+    print(way,tag,'below zero:',[int((x[0]<-1e-5).sum()) for x in o],'of',len(K),'| first times by steps',[[round(float(x[1][i]),2) for x in o] for i in bad[:6]],'lowest',[['%.4f'%x[0][i] for x in o] for i in bad[:6]],flush=True)
+for cut,B,T,N in ((2,40,4.,(40,80)),(3,24,4.,(40,80))):
+    W,tr=lattice(cut); n=(len(W),tr); K=np.repeat(W[None],B,0); x=es('wij,bwj->bwi',pj(W),rng.normal(size=(B,len(W),3))); R=x[...,None]*x[...,None,:]/(x**2).sum(-1)[...,None,None]
+    on=rng.random((B,len(W)))<rng.uniform(.15,1,B)[:,None]; R=R*on[...,None,None]; R0=(R+.01*pj(W))/np.sqrt(np.maximum(on.sum(1),1))[:,None,None,None]*1.4
+    rep('all waves n^2<=%d (%d waves, %d trios), one-direction starts filled 1%%'%(cut,len(W),len(tr)),K,R0,n,T,N)
+for n,B in ((1,60),(2,40),(4,20)):
+    Ks,Rs=[],[]
+    for b in range(B):
+        qs=rng.normal(size=(n,3)); qs*=(rng.uniform(.4,1.4,n)/np.linalg.norm(qs,axis=1))[:,None]; K,R0=start(rng.normal(size=3),qs,rng.normal(size=(n,3)),rng.normal(size=3),.01); Ks.append(K);Rs.append(R0)
+    rep('k with %d partners and sums'%n,np.array(Ks),np.array(Rs),n,5.,(50,100))

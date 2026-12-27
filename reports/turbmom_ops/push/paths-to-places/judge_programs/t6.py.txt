@@ -1,0 +1,12 @@
+import sys, warnings; warnings.filterwarnings('ignore')
+import eng; from eng import *
+src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+import own
+rng=np.random.default_rng(5); K,R0=nets(.01,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1)
+import time
+ids=[19,109,7,13,22,89]+[i for i in range(0,40) if i not in(19,7,13,22)]
+for m,i in enumerate(ids[int(sys.argv[1])::2]):
+    o=[]
+    for N in ((40,80) if i in (19,109,7,13,22,89) else (40,)):
+        a=time.time(); t,R,l=own.Form(list(K[i])).run(R0[i],4.,N,cap=True); o.append('%+.5f at %.2f'%(l.min()/E[i],t[l.min(1).argmin()]))
+    print('next form WITH 1c cap, net',i,o,'%.0fs'%(time.time()-a),flush=True)

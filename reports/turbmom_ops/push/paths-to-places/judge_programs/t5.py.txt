@@ -1,0 +1,8 @@
+"""Approach to zero in A: lowest over total just before the crossing, and the gain/loss of the lowest motion."""
+from eng import *
+import warnings; warnings.filterwarnings('ignore')
+src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+rng=np.random.default_rng(5); K,R0=nets(.01,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1)
+for i,T,ts in ((19,2.,(1.5,1.6,1.65,1.7,1.75,1.8)),(7,3.9,(3.2,3.4,3.5,3.6,3.7,3.75)),(13,4.1,(3.4,3.6,3.7,3.8,3.9,3.95))):
+    for N in (100,200):
+        e=Eng(K[i:i+1],0); R,lo=e.run(R0[i:i+1],T,N,'A',it=6); l=lo[:,0].min(-1)/E[i]; print('A net',i,'step %.3f'%(T/N),'stops at %.3f'%e.dead[0],'lowest/total at',ts,np.round([l[int(round(x/T*N))] for x in ts],5),'drift before %.0e'%abs(np.trace(R[:int(ts[-2]/T*N),0],axis1=-1,axis2=-2).sum(-1)/E[i]-1).max(),flush=True)

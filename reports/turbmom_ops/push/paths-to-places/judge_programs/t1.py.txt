@@ -1,0 +1,20 @@
+from eng import *
+Q3=np.array(((.3,.5,.4),(.31,.62,.33),(.24,.47,.52))); V=np.array((1,.2,-.1)); k=np.array([1.,0,0]); m=np.array([0,1.,0])
+for fill in (.01,.1):
+  K,R0=start(k,Q3,V,m,fill)
+  for way in ('path','A','B'):
+    o=[]
+    for N in (24,48):
+        R,lo=Eng(K[None],3).run(R0[None],1.2,N,way); E=np.trace(R[:,0],axis1=-1,axis2=-2).sum(-1); o.append('%+.4f'%(lo.min()/E[0])); j=2*N//3
+    X=R[j,0,0]; print('judged start fill',fill,way,'lowest/total 24,48 steps',o,'drift %.0e'%abs(E/E[0]-1).max(),'mm mn nn at .8',np.round([X[1,1],X[1,2],X[2,2]],3),flush=True)
+for way in ('path','A','B'):
+    K,R0=start(k,Q3,V,m,1e-7); R,lo=Eng(K[None],3).run(R0[None],.1,16,way); print('t^4',way,'%.3f'%(R[-1,0,0][2,2]/1e-4))
+rng=np.random.default_rng(123)
+for n in (1,2,3,4):
+    Ks,Rs=[],[]
+    for b in range(12):
+        qs=rng.normal(size=(n,3)); qs*=(rng.uniform(.4,1.4,n)/np.linalg.norm(qs,axis=1))[:,None]; v=rng.normal(size=(n,3)) if b%2 else rng.normal(size=3); K,R0=start(k,qs,v,rng.normal(size=3),.01); Ks.append(K);Rs.append(R0)
+    Ks,Rs=np.array(Ks),np.array(Rs); E=np.trace(Rs,axis1=-1,axis2=-2).sum(-1)
+    for way in ('path','A','B'):
+        o=[(Eng(Ks,n).run(Rs,2.,N,way)[1].min((0,2))/E) for N in (24,48)]
+        print(n,'partners, 12 starts filled 1%, to t=2',way,'lowest %.4f %.4f'%(o[0].min(),o[1].min()),'below -1e-5 in',(o[0]<-1e-5).sum(),(o[1]<-1e-5).sum(),'step change %.0e'%abs(o[0]-o[1]).max(),flush=True)

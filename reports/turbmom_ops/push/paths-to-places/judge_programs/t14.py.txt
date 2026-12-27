@@ -1,0 +1,18 @@
+"""1c's cap (Sigrun's program) on the starts where A fails: single trios filled 30% and evenly; nine-wave nets in shear 4 and 8 (S,Z on)."""
+import sys, numpy as np, warnings; warnings.filterwarnings('ignore')
+import own; from eng import *
+src=open('t2.py').read().split("WAY=sys")[0]; exec(src)
+for fill,bad in ((.3,None),(1.,None)):
+    rng=np.random.default_rng(77); K,R0=nets(fill,1.); E=np.trace(R0,axis1=-1,axis2=-2).sum(-1); e=Eng(K,0); R,lo=e.run(R0,4.,80,'A'); l=lo.min(2)/E; bad=np.where((l<-1e-5).any(0)|np.isfinite(e.dead))[0]
+    o=[own.Form(list(K[i])).run(R0[i],4.,40,cap=True)[2].min()/E[i] for i in bad]; print('fill',fill,'starts where A fails:',len(bad),'with cap lowest/total',np.round(min(o),5),flush=True)
+sys.argv=['x','A','3']; src=open('t9.py').read(); cases={}
+def grab(tag,K,R0,n,T,Ns,A=None,nu=0.):
+    if '9 waves' in tag: cases[tag]=(K,R0,A,nu,T,n)
+src=src.replace("    rep(","    grab("); exec(src)
+for tag,(K,R0,A,nu,T,n) in cases.items():
+    if 'shear' in tag:
+        E=np.trace(R0,axis1=-1,axis2=-2).sum(-1); e=Eng(K,n,A,nu); R,lo=e.run(R0,T,48,'A'); l=lo.min(2)/E; bad=np.argsort(l.min(0))[:3]
+        for i in bad:
+            o=[]
+            for N in (16,32): t,Rr,l2=own.Form(list(K[i]),A[i],nu).run(R0[i],T,N,cap=True); o.append('%+.5f at %.2f'%(l2.min()/E[i],t[l2.min(1).argmin()]))
+            print(tag,'net',i,'A lowest %.2g'%l.min(0)[i],'| next form with cap',o,flush=True)

@@ -1,0 +1,9 @@
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 14 h only: zero at 2.31 | full, A steps 24 first below 0 at 2.41 values [ 1.60000000e-03  1.40000000e-03  1.30000000e-03  1.10000000e-03
+  4.00000000e-04  2.00000000e-04 -1.33707569e+10]
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 14 h only: zero at 2.31 | full, as it stands steps 24 first below 0 at 2.51 values [ 0.0012  0.0007  0.0006  0.0009  0.0013  0.0014 -0.001 ]
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% 14 True 48 stopped LinAlgError
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 14 h only: zero at 2.31 | full, as it stands steps 48 first below 0 at 2.46 values [ 0.0012  0.0007  0.0006  0.0008  0.0011  0.0012 -0.001 ]
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% 1 True 24 stopped LinAlgError
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% net 1 h only: zero at 1.31 | full, as it stands steps 24 first below 0 at 1.12 values [ 0.0072  0.0074  0.0049 -0.002  -0.006  -0.0065 -0.0053]
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% 1 True 48 stopped LinAlgError
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% net 1 h only: zero at 1.31 | full, as it stands steps 48 first below 0 at 1.09 values [ 0.0072  0.0074  0.0047 -0.0024 -0.0064 -0.0067 -0.0054]

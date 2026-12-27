@@ -1,0 +1,19 @@
+"""The 9-wave nets where A failed in shear: once more with the FULL path answer (S,Z on; waves outside the net by linear motion)."""
+import sys, numpy as np, warnings; warnings.filterwarnings('ignore')
+import full
+sys.argv=['x','A','3']; src=open('t9.py').read(); cases={}
+def grab(tag,K,R0,n,T,Ns,A=None,nu=0.):
+    if '9 waves' in tag: cases[tag]=(K,R0,A,nu,T,n)
+src=src.replace("    rep(","    grab(").replace("for kind,s,nu","_g=1\nfor kind,s,nu"); src=src.replace("def grab","def _")
+exec(src)
+from eng import Eng
+for tag,(K,R0,A,nu,T,n) in cases.items():
+    if 'shear 1' in tag or 'shear 4' in tag:
+        E=np.trace(R0,axis1=-1,axis2=-2).sum(-1); e=Eng(K,n,A,nu); R,lo=e.run(R0,T,48,'A'); l=(lo.min(2)/E); i=int(np.argmin(l.min(0))); f=np.argmax(l[:,i]<0)*T/48
+        t0=min(T,f+.2)
+        for sz in (True,):
+            for N in (24,48):
+                F=full.Form(list(K[i]),A[i],nu); 
+                for way in (True,False):
+                    try: t,R,l=F.run(R0[i],t0,N,A=way); l=l.min(1)/E[i]; print(tag,'net',i,'h only: zero at %.2f |'%f,'full,','A' if way else 'as it stands','steps',N,'first below 0 at',round(float(t[np.argmax(l<0)]),2) if (l<0).any() else 'never','values',np.round(l[N//2::N//12],4),flush=True)
+                    except Exception as x: print(tag,i,way,N,'stopped',type(x).__name__,flush=True)

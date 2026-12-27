@@ -1,0 +1,8 @@
+"""Slow partner s (|s|=.1) sweeping a chain k0+j s: middle wave's memory in A when the chain is even, peaked, or a trough. Age k v t=1."""
+from eng import *
+k0=np.array([1.,0,0]); s_=np.array([.02,.09,.04]); W=np.array([k0+j*s_ for j in range(-6,7)]+[s_]); m=13; tr=[(j,j+1,-1,m,1) for j in range(12)]; n=(14,tr); P=pj(W)
+T=1/np.sqrt(2*(k0@k0-(k0@s_)**2/(s_@s_)))
+for tag,e in (('even',lambda j:1.),('slope k^-11/3',lambda j:np.linalg.norm(k0+j*s_)**(-11/3)),('peak: neighbours 1/10',lambda j:1. if j==0 else .1),('trough: neighbours 10',lambda j:1. if j==0 else 10.)):
+    R0=np.array([1e-4*e(j)*P[j+6] for j in range(-6,7)]+[P[m]])
+    for way in ('path','A','B'):
+        E=Eng(W[None],n); R,lo=E.run(R0[None],T,32,way); r=np.trace(R[-1,0,6])/np.trace(R0[6]); c=np.trace(E.C[-1,0,0,6])/np.trace(R0[6]); print(tag,way,'answer %.3f'%(np.trace(E.G[-1,0,0,6])/2),'energy left %.3f'%r,'memory C/R(s) %.3f'%c,flush=True)

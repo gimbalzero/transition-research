@@ -1,0 +1,53 @@
+B net 19 steps/unit 13 first below 0 at t=3.203 dead inf lowest/total at even times [ 0.00327  0.00594  0.01249  0.01471  0.01143  0.00717  0.00289 -0.00169
+ -0.01024 -0.02147 -0.04628]
+B net 19 steps/unit 26 first below 0 at t=3.164 dead inf lowest/total at even times [ 0.00327  0.00592  0.0125   0.01471  0.01142  0.00716  0.00288 -0.00172
+ -0.01028 -0.02157 -0.04641]
+B net 19 steps/unit 51 first below 0 at t=3.145 dead inf lowest/total at even times [ 0.00327  0.00619  0.01289  0.01443  0.01073  0.00625  0.00184 -0.00413
+ -0.01332 -0.03063 -0.05735]
+B net 109 steps/unit 13 first below 0 at t=2.500 dead inf lowest/total at even times [ 0.00485  0.00515  0.0069   0.00851  0.00675  0.00153 -0.00616 -0.01559
+ -0.02628 -0.0378  -0.04976]
+B net 109 steps/unit 26 first below 0 at t=2.461 dead inf lowest/total at even times [ 0.00485  0.00514  0.0069   0.00852  0.00675  0.00151 -0.0062  -0.01565
+ -0.02636 -0.03791 -0.04989]
+B net 109 steps/unit 51 first below 0 at t=2.461 dead inf lowest/total at even times [ 4.850e-03  5.170e-03  7.110e-03  8.520e-03  6.080e-03  7.000e-05
+ -8.430e-03 -1.867e-02 -3.015e-02 -4.240e-02 -5.496e-02]
+B net 22 steps/unit 13 first below 0 at t=0.391 dead 0.62 lowest/total at even times [ 4.85000000e-03 -5.70952000e+00 -3.29210800e+01 -1.29800617e+03
+ -8.22585370e+02  4.90000000e-04  4.90000000e-04  4.90000000e-04
+  4.90000000e-04  4.90000000e-04  4.90000000e-04]
+B net 22 steps/unit 26 first below 0 at t=0.859 dead 1.05 lowest/total at even times [ 4.850000e-03  5.490000e-03 -2.322988e+01  4.900000e-04  4.900000e-04
+  4.900000e-04  4.900000e-04  4.900000e-04  4.900000e-04  4.900000e-04
+  4.900000e-04]
+B net 22 steps/unit 51 first below 0 at t=1.660 dead 1.82 lowest/total at even times [0.00485 0.0056  0.01209 0.02312 0.00049 0.00049 0.00049 0.00049 0.00049
+ 0.00049 0.00049]
+A net 7 steps/unit 13 first below 0 at t=3.750 dead 3.83 lowest/total at even times [ 3.2700000e-03  3.3100000e-03  3.8100000e-03  5.5200000e-03
+  8.6200000e-03  1.2160000e-02  1.4000000e-02  1.0380000e-02
+ -2.7000000e-04 -6.3537675e+02 -6.3537675e+02]
+A net 7 steps/unit 26 first below 0 at t=3.789 dead 3.87 lowest/total at even times [ 3.27000000e-03  3.31000000e-03  3.81000000e-03  5.52000000e-03
+  8.63000000e-03  1.21600000e-02  1.40000000e-02  1.03800000e-02
+  2.60000000e-04 -4.36109556e+03 -4.36109556e+03]
+A net 7 steps/unit 51 first below 0 at t=3.789 dead 3.83 lowest/total at even times [ 3.270000e-03  3.310000e-03  3.900000e-03  5.840000e-03  9.230000e-03
+  1.278000e-02  1.380000e-02  7.660000e-03 -5.569036e+01 -4.548117e+01
+ -3.901359e+01]
+A net 13 steps/unit 13 first below 0 at t=4.062 dead 4.22 lowest/total at even times [ 3.27000000e-03  3.17000000e-03  2.97000000e-03  2.98000000e-03
+  3.72000000e-03  5.81000000e-03  9.05000000e-03  1.04200000e-02
+  9.23000000e-03 -1.13521757e+03 -3.62503917e+03]
+A net 13 steps/unit 26 first below 0 at t=4.023 dead 4.10 lowest/total at even times [ 3.2700000e-03  3.1700000e-03  2.9700000e-03  2.9800000e-03
+  3.7200000e-03  5.8100000e-03  9.0600000e-03  1.0420000e-02
+  9.2100000e-03 -6.5610941e+02 -7.4626454e+02]
+A net 13 steps/unit 51 first below 0 at t=4.004 dead 4.04 lowest/total at even times [ 3.2700000e-03  3.1700000e-03  2.9600000e-03  3.0200000e-03
+  3.9500000e-03  6.4500000e-03  9.7100000e-03  1.0230000e-02
+  8.5800000e-03 -2.1328897e+02 -2.1669051e+02]
+A net 22 steps/unit 13 first below 0 at t=0.703 dead 0.78 lowest/total at even times [ 0.00485  0.00608 -0.01581  0.00826 -0.042    0.01392  0.01904  0.0204
+  0.02113  0.0292   0.03445]
+A net 22 steps/unit 26 first below 0 at t=0.664 dead 0.70 lowest/total at even times [0.00485 0.00604 0.00049 0.00049 0.00049 0.00049 0.00049 0.00049 0.00049
+ 0.00049 0.00049]
+A net 22 steps/unit 51 first below 0 at t=0.645 dead 0.68 lowest/total at even times [ 4.85000000e-03  6.27000000e-03 -1.04744337e+03 -1.04744337e+03
+ -1.04744337e+03 -1.04744337e+03 -1.04744337e+03 -1.04744337e+03
+ -1.04744337e+03 -1.04744337e+03 -1.04744337e+03]
+A net 19 steps/unit 13 first below 0 at t=1.797 dead 1.88 lowest/total at even times [ 3.270e-03  5.540e-03  1.321e-02  1.617e-02 -5.500e-03 -3.520e-03
+ -1.720e-03 -8.000e-05  1.149e-02  2.062e-02  1.300e-02]
+A net 19 steps/unit 26 first below 0 at t=1.797 dead 1.84 lowest/total at even times [ 3.27000000e-03  5.50000000e-03  1.31600000e-02  1.61000000e-02
+ -3.10000000e-03 -9.50235500e+02 -2.38075622e+03 -2.38075622e+03
+ -2.38075622e+03 -2.38075622e+03 -2.38075622e+03]
+A net 19 steps/unit 51 first below 0 at t=1.777 dead 1.82 lowest/total at even times [ 3.2700000e-03  5.7100000e-03  1.3930000e-02  1.4720000e-02
+ -6.1409820e+01 -8.9245200e+01 -1.3170504e+02 -1.6871919e+02
+ -2.0131391e+02 -2.3037558e+02 -2.5655574e+02]

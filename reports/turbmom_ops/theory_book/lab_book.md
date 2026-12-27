@@ -1236,3 +1236,25 @@ The gain sometimes fills the gap and sometimes not. Where it doesn't, the averag
 - Test a form for possible averages before any comparison with a true flow. It costs minutes.
 
 **Unsure.** Whether a round start in shear, or a settled flow, ever gets there; whether the cap is enough for every start; whether a right step from paths to places makes the cap needless.
+
+## 12-27, from paths to places: can the memory follow the energy? (Sieglinde's page, Swanhild's ruling; entered by Ada)
+
+**Question.** The next form goes negative mostly since an answer read on paths is used for averages at places. Is there a right step between the two that makes a cap needless?
+
+**Reasoning.** With W the exchange's average push on a swirl times the swirl itself, at second order, no main flow and independent swirls at the start,
+
+    at places:  C(t,s) = R(s) + int_s^t W dt' - (what strangers brought after s)
+
+So the memory follows the swirl's own energy, up and down. Form A builds that in as a rate, dC/dt = (L + W R^-1 - R^1/2 h R^-1/2) C. Form B labels at the later time, C = R(t) G^H.
+
+**Outcome.** `JUDGED`: **unsound as a proposal of A or B.** They cure the start that broke the next form and most random ones, but both give negative averages from some possible starts without flow, A also in shear, also from starts where the form as it stands doesn't fail. The equation for C above stands. The forms die, not the claim "what changes a swirl's energy changes its memory".
+
+**Broke on.** Two things. (1) The gain isn't the average of a square in A or B, so it can be negative. (2) In steady flow without kicks W R^-1 cancels viscosity and stretching: A counts what strangers feed in as the swirl's own past.
+
+**Taught.**
+- Repairing the loss alone doesn't make averages possible; the gain must be a square as well.
+- Work out the steady flow by hand before running starts. It decided here.
+- "No failure found" came from short times and slightly filled starts. Try to break a form on longer and fuller ones.
+- A cap in words: "A swirl can't remember more of its past than its present energy allows." Exact at fixed places, an assumption on paths, taken with the least change that meets it. It is a second assumption beside "a swirl meets the same partners only twice".
+
+**Unsure.** Whether any second-order form on paths is an average of a square; what the cap costs where it acts often.

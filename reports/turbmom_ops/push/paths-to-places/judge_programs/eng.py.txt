@@ -1,0 +1,85 @@
+"""Swanhild's own program, batched over nets of one shape, real 3x3 averages, any uniform gradient A (antisymmetric A = turning), viscosity nu.
+Exchange per trio k+p+q=0, T^k[a,b]=(k.b)P a+(k.a)P b:  W_k = int T^k Cp Cq T^k G_k^T + T^k (G_p T^p) Cq C_k^T + same with p,q swapped.
+Path answer G: dG/dt=(L-h)G, h of the next form with partners' past, partners C=G R(s). (S,Z not here; see full.py.)
+A in one line (my reduction of (4),(5)): dC/dt = (L + W R^-1 - R^1/2 h R^-1/2) C.   B: C=R(t)G^T (no main flow only)."""
+import numpy as np
+from scipy.linalg import expm
+I=np.eye(3); es=lambda s,*a: np.einsum(s,*a,optimize=True); T_=lambda x:np.swapaxes(x,-1,-2)
+def shape(n):
+    if isinstance(n,tuple): return n
+                           # waves k, q_i, k+q_i, k-q_i ; trios a+sb b+sc c=0
+    if n==0: return 3,[(0,1,1,2,1)]
+    return 1+3*n,[x for i in range(n) for x in ((0,1+i,1,1+n+i,-1),(0,1+i,-1,1+2*n+i,-1))]
+def sol(a,b):
+    try: return np.linalg.solve(a,b)
+    except np.linalg.LinAlgError: return np.linalg.solve(np.nan_to_num(a)+1e-9*np.array([[.3,.1,.7],[.2,.9,.4],[.5,.8,.6]]),np.nan_to_num(b))
+class Eng:
+    def __init__(s,K0,n,A=None,nu=0.):
+        s.nw,tr=shape(n); s.K0=K0; s.A=np.zeros((len(K0),3,3)) if A is None else A; s.nu=nu
+        L=[]                         # for each member as "k": (k,sk,p,sp,q,sq)
+        for a,b,sb,c,sc in tr: L+=[(a,1,b,sb,c,sc),(b,sb,a,1,c,sc),(c,sc,a,1,b,sb)]
+        s.t=np.array(L)
+    def run(s,R0,T,N,way,it=4,hfac=1.):
+        B,nw=len(R0),s.nw; dt=T/N; Ks=np.stack([es('bij,bwj->bwi',np.array([expm(-a.T*j*dt) for a in s.A]),s.K0) for j in range(N+1)])
+        k2=(Ks**2).sum(-1); P=I-Ks[...,None]*Ks[...,None,:]/k2[...,None,None]
+        L=-s.A[None,:,None]+2*Ks[...,None]*es('jbwi,bil->jbwl',Ks,s.A)[...,None,:]/k2[...,None,None]-s.nu*k2[...,None,None]*I
+        def Lat(t):
+            Kt=es('bij,bwj->bwi',np.array([expm(-a.T*t) for a in s.A]),s.K0); kk=(Kt**2).sum(-1)[...,None,None]; return -s.A[:,None]+2*Kt[...,None]*es('bwi,bil->bwl',Kt,s.A)[...,None,:]/kk-s.nu*kk*I
+        g=[]; ns=4; hh=dt/ns         # exact linear step (RK4 inside)
+        for j in range(N):
+            y=np.broadcast_to(I,(B,nw,3,3)).copy()
+            for r in range(ns):
+                x=(j+r/ns)*dt; a,b_,c_=Lat(x),Lat(x+hh/2),Lat(x+hh); k1=a@y;k22=b_@(y+hh/2*k1);k3=b_@(y+hh/2*k22);k4=c_@(y+hh*k3); y=y+hh/6*(k1+2*k22+2*k3+k4)
+            g.append(P[j+1]@y@P[j])
+        s.dead=np.full(B,np.inf)
+        k,sk,p,sp,q,sq=s.t.T; nt=len(k)
+        def Tn(w,sg,o1,o2): K=Ks[:,:,w]*sg[:,None]; Pw=P[:,:,w]; x=es('jbtl,jbtim->jbtiml',K,Pw); return x+T_(x)      # T_{i;m l}
+        TT=Tn(k,sk,0,0)              # own-wave coefficient, symmetric in its two partners
+        # for loss need T^p with partners (k,q): it is the entry whose "k" is p in the same trio: same formula with wave p
+        Tp=Tn(p,sp,0,0); Tq=Tn(q,sq,0,0)
+        G=np.zeros((N+1,N+1,B,nw,3,3)); C=np.zeros_like(G); R=np.zeros((N+1,B,nw,3,3)); R[0]=R0
+        wt=lambda j: np.zeros(1) if j==0 else dt*np.r_[.5,np.ones(j-1),.5]
+        def Wf(j):
+            w=wt(j); g=G[j,:j+1]; c=C[j,:j+1]; Tk=TT[j]
+            X=es('r,btiml,rbtmx,rbtly,rbtzxy,rbtez->btie',w,Tk,c[:,:,p],c[:,:,q],TT[:j+1],g[:,:,k])
+            X+=es('r,btiml,rbtmx,rbtxzy,rbtly,rbtez->btie',w,Tk,g[:,:,p],Tp[:j+1],c[:,:,q],c[:,:,k])
+            X+=es('r,btiml,rbtlx,rbtxzy,rbtmy,rbtez->btie',w,Tk,g[:,:,q],Tq[:j+1],c[:,:,p],c[:,:,k])
+            o=np.zeros((B,nw,3,3)); np.add.at(o.transpose(1,0,2,3),k,X.transpose(1,0,2,3)); return o
+        def hf(j):                   # h(t_j,s) for s<=j : [s,b,w]
+            Kj=Ks[j]; Cq=G[j,:j+1]@R[:j+1]
+            f=es('bwi,rbqij,rbwj->rbwq',Kj,Cq,Ks[:j+1]); c=np.zeros_like(f)
+            if j: c[:-1]=np.cumsum(((f[1:]+f[:-1])*dt/2)[::-1],0)[::-1]
+            q1=es('bwij,bqj->bwqi',P[j],Kj); H=0
+            for sg in (1,-1):
+                m2=((Kj[:,:,None]+sg*Kj[:,None])**2).sum(-1); f=np.where(np.eye(nw,dtype=bool),0,1)/np.where(m2<1e-12,1,m2); H=H+es('sbwq,bwq,bwqi,bwqj->sbwij',c,2*f,q1,q1)
+            return H*hfac
+        def root(X,j):               # R^-1, R^1/2, R^-1/2 across k
+            n=Ks[j]/np.sqrt(k2[j])[...,None]; big=np.trace(X,axis1=-2,axis2=-1)[...,None,None]+1e-300
+            w,v=np.linalg.eigh((X+T_(X))/2+3*big*n[...,None]*n[...,None,:]); w=np.maximum(w,1e-14*big[...,0]); f=lambda y: P[j]@((v*y[...,None,:])@T_(v))@P[j]
+            return f(1/w),f(np.sqrt(w)),f(1/np.sqrt(w))
+        def low(X,j):
+            n=Ks[j]/np.sqrt(k2[j])[...,None]; big=np.abs(X).sum((-1,-2))[...,None,None]; return np.linalg.eigvalsh((X+T_(X))/2+3*big*n[...,None]*n[...,None,:])[...,0]
+        def Mg(j,W,h):
+            if way!='A': return None
+            a,b,c=root(R[j],j); return np.clip(np.nan_to_num(W@a-b@h@c),-1e7,1e7)*(1+1.23e-13)
+        G[0,0]=P[0]; C[0,0]=R[0]; lo=np.zeros((N+1,B,nw)); lo[0]=low(R[0],0); rho=0
+        W0=Wf(0); h0=hf(0); d2=dt/2
+        for j in range(N):
+            M0=Mg(j,W0,h0); gg=g[j]; w0=W0+T_(W0); Rl=gg@(R[j]+d2*w0)@T_(gg); R[j+1]=gg@(R[j]+dt*w0)@T_(gg); G[j+1,j+1]=P[j+1]; h1=np.concatenate([h0,h0[-1:]*0]); W1=W0
+            for i in range(it):
+                G[j+1,:j+1]=P[j+1]@sol(I+d2*h1[:j+1],gg@((I-d2*h0)@G[j,:j+1]))
+                if way=='A': M1=Mg(j+1,W1,h1[:j+1]); C[j+1,:j+1]=P[j+1]@sol(I-d2*M1,gg@((I+d2*M0)@C[j,:j+1]))
+                elif way=='B': C[j+1,:j+1]=R[j+1]@T_(G[j+1,:j+1])
+                else: C[j+1,:j+1]=G[j+1,:j+1]@R[:j+1]
+                C[j+1,j+1]=R[j+1]; W1=Wf(j+1); h1=hf(j+1); R[j+1]=P[j+1]@(Rl+d2*(W1+T_(W1)))@P[j+1]
+                bad=~(np.isfinite(R[j+1]).all((1,2,3))&np.isfinite(h1).all((0,2,3,4))&(np.abs(R[j+1]).max((1,2,3))<1e4*np.abs(R[0]).max((1,2,3))*(1+np.abs(gg).max()**2)))
+                bad|=~np.isfinite(C[j+1,:j+1]).all((0,2,3,4))|(np.abs(C[j+1,:j+1]).max((0,2,3,4))>1e6)
+                if bad.any():
+                    s.dead[bad]=np.minimum(s.dead[bad],(j+1)*dt); R[j+1][bad]=P[j+1][bad]*1e-3; W1[bad]=0; h1[:,bad]=0; G[:,:,bad]=0; C[:,:,bad]=0
+            C[j+1,j+1]=R[j+1]; W0,h0=W1,h1; lo[j+1]=low(R[j+1],j+1)
+        s.G,s.C,s.K=G,C,Ks; return R,lo
+def pj(k): return I-k[...,:,None]*k[...,None,:]/(k*k).sum(-1)[...,None,None]
+def start(k,qs,v,m,fill,rpart=1):    # one-direction start; k along m, partners along v
+    K=np.array([k]+list(qs)+[k+q for q in qs]+[k-q for q in qs]); P=pj(K); R=np.zeros((len(K),3,3))
+    for i in range(1+len(qs)): x=P[i]@(m if i==0 else v[i-1] if np.ndim(v)==2 else v); R[i]=np.outer(x,x)/(x@x)
+    return K,R+fill*P

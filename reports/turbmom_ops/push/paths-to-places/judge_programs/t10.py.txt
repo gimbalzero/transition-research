@@ -1,0 +1,20 @@
+"""Full next form (S,Z included, judged program of Sigrun) with form A's memory in the exchange."""
+import sys,warnings; warnings.filterwarnings('ignore')
+import full, numpy as np
+from eng import *
+full.Q3=((.3,.5,.4),(.31,.62,.33),(.24,.47,.52)); full.v=(1,.2,-.1)
+rng=np.random.default_rng(11)
+for N in (24,48):
+    ws,R0=full.net(full.Q3,full.v,full=.01); t,R,l=full.Form(ws).run(R0,1.2,N,A=True); print('no flow, judged start 1%%, A: lowest %.4f (page .0023); mm mn nn at .8'%(l.min()/np.trace(R0.sum(0))),np.round([R[2*N//3,0,1,1],R[2*N//3,0,1,2],R[2*N//3,0,2,2]],3),flush=True)
+def flow(kind,s):
+    w=rng.normal(size=3); w*=s/np.linalg.norm(w)
+    if kind=='turn': return np.array([[0,-w[2],w[1]],[w[2],0,-w[0]],[-w[1],w[0],0]])
+    b=np.cross(w,rng.normal(size=3)); return np.outer(w,b/np.linalg.norm(b))
+for kind,s,nu,T in (('turn',2,.02,1.5),('turn',6,.02,1.),('shear',1,.05,1.5),('shear',3,.05,1.)):
+    for b in range(6):
+        qs=rng.normal(size=(2,3)); qs*=(rng.uniform(.4,1.4,2)/np.linalg.norm(qs,axis=1))[:,None]; ws,R0=full.net(qs,rng.normal(size=3),full=.01); A=flow(kind,s); E=np.trace(R0.sum(0)); o=[]
+        for way in (False,True):
+            for N in ((16,32) if b<3 else (32,)):
+                try: t,R,l=full.Form(ws,A,nu).run(R0,T,N,A=way); o.append('%+.4f'%(l.min()/E))
+                except Exception as x: o.append(type(x).__name__)
+        print(kind,s,'nu',nu,'T',T,'start',b,'as it stands',o[:len(o)//2],'A',o[len(o)//2:],flush=True)

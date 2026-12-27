@@ -1,0 +1,11 @@
+fill 0.3 starts where A fails: 13 with cap lowest/total 0.05557
+fill 1.0 starts where A fails: 11 with cap lowest/total 0.10343
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 14 A lowest -0.00015 | next form with cap ['+0.00111 at 1.69', '+0.00113 at 1.59']
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 8 A lowest 0.0011 | next form with cap ['+0.00109 at 0.00', '+0.00109 at 0.00']
+shear 1 nu 0.02 T 3, 9 waves 10 trios filled 1% net 0 A lowest 0.0011 | next form with cap ['+0.00109 at 0.00', '+0.00109 at 0.00']
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% net 1 A lowest -0.017 | next form with cap ['+0.00114 at 0.09', '+0.00108 at 0.09']
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% net 0 A lowest 0.00037 | next form with cap ['-0.00032 at 0.84', '+0.00022 at 0.75']
+shear 4 nu 0.02 T 1.5, 9 waves 10 trios filled 1% net 9 A lowest 0.00052 | next form with cap ['+0.00048 at 0.66', '+0.00051 at 0.61']
+shear 8 nu 0.02 T 1, 9 waves 10 trios filled 1% net 2 A lowest -2.4e+03 | next form with cap ['+0.00063 at 0.38', '+0.00050 at 0.38']
+shear 8 nu 0.02 T 1, 9 waves 10 trios filled 1% net 22 A lowest -6.8e+02 | next form with cap ['-0.00217 at 0.31', '+0.00021 at 0.22']
+shear 8 nu 0.02 T 1, 9 waves 10 trios filled 1% net 14 A lowest -3.7e+02 | next form with cap ['-0.00124 at 0.31', '+0.00031 at 0.38']

@@ -1,0 +1,21 @@
+next form WITH 1c cap, net 109 ['+0.00483 at 0.20', '+0.00482 at 0.25'] 2s
+next form WITH 1c cap, net 13 ['+0.00263 at 1.60', '+0.00263 at 1.55'] 2s
+next form WITH 1c cap, net 89 ['+0.00327 at 0.00', '+0.00327 at 0.00'] 2s
+next form WITH 1c cap, net 1 ['+0.00372 at 1.70'] 1s
+next form WITH 1c cap, net 3 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 5 ['+0.00459 at 4.00'] 1s
+next form WITH 1c cap, net 8 ['+0.00300 at 3.00'] 1s
+next form WITH 1c cap, net 10 ['+0.00408 at 4.00'] 1s
+next form WITH 1c cap, net 12 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 15 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 17 ['+0.00279 at 2.90'] 1s
+next form WITH 1c cap, net 20 ['+0.00482 at 0.40'] 1s
+next form WITH 1c cap, net 23 ['+0.00392 at 1.60'] 1s
+next form WITH 1c cap, net 25 ['+0.00485 at 0.00'] 1s
+next form WITH 1c cap, net 27 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 29 ['+0.00311 at 2.90'] 1s
+next form WITH 1c cap, net 31 ['+0.00473 at 0.50'] 1s
+next form WITH 1c cap, net 33 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 35 ['+0.00342 at 4.00'] 1s
+next form WITH 1c cap, net 37 ['+0.00327 at 0.00'] 1s
+next form WITH 1c cap, net 39 ['+0.00485 at 0.00'] 1s

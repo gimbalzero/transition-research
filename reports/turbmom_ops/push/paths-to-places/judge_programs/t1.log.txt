@@ -1,0 +1,21 @@
+judged start fill 0.01 path lowest/total 24,48 steps ['-0.0599', '-0.0600'] drift 4e-16 mm mn nn at .8 [0.023 0.253 0.051]
+judged start fill 0.01 A lowest/total 24,48 steps ['+0.0023', '+0.0023'] drift 4e-16 mm mn nn at .8 [0.213 0.123 0.146]
+judged start fill 0.01 B lowest/total 24,48 steps ['+0.0023', '+0.0023'] drift 4e-16 mm mn nn at .8 [0.325 0.108 0.084]
+judged start fill 0.1 path lowest/total 24,48 steps ['-0.0232', '-0.0235'] drift 4e-16 mm mn nn at .8 [0.108 0.27  0.177]
+judged start fill 0.1 A lowest/total 24,48 steps ['+0.0158', '+0.0158'] drift 6e-16 mm mn nn at .8 [0.294 0.147 0.263]
+judged start fill 0.1 B lowest/total 24,48 steps ['+0.0159', '+0.0159'] drift 8e-16 mm mn nn at .8 [0.414 0.125 0.198]
+t^4 path 0.105
+t^4 A 0.853
+t^4 B 0.961
+1 partners, 12 starts filled 1%, to t=2 path lowest -0.1541 -0.1544 below -1e-5 in 10 10 step change 6e-04
+1 partners, 12 starts filled 1%, to t=2 A lowest 0.0032 0.0032 below -1e-5 in 0 0 step change 6e-06
+1 partners, 12 starts filled 1%, to t=2 B lowest 0.0035 0.0035 below -1e-5 in 0 0 step change 4e-06
+2 partners, 12 starts filled 1%, to t=2 path lowest -0.0758 -0.0756 below -1e-5 in 11 11 step change 6e-04
+2 partners, 12 starts filled 1%, to t=2 A lowest 0.0027 0.0027 below -1e-5 in 0 0 step change 6e-06
+2 partners, 12 starts filled 1%, to t=2 B lowest 0.0026 0.0026 below -1e-5 in 0 0 step change 2e-06
+3 partners, 12 starts filled 1%, to t=2 path lowest -0.0851 -0.0856 below -1e-5 in 10 10 step change 4e-04
+3 partners, 12 starts filled 1%, to t=2 A lowest 0.0019 0.0019 below -1e-5 in 0 0 step change 4e-06
+3 partners, 12 starts filled 1%, to t=2 B lowest 0.0020 0.0020 below -1e-5 in 0 0 step change 2e-06
+4 partners, 12 starts filled 1%, to t=2 path lowest -0.0494 -0.0495 below -1e-5 in 10 10 step change 4e-04
+4 partners, 12 starts filled 1%, to t=2 A lowest 0.0010 0.0010 below -1e-5 in 0 0 step change 9e-06
+4 partners, 12 starts filled 1%, to t=2 B lowest 0.0015 0.0015 below -1e-5 in 0 0 step change 2e-06
