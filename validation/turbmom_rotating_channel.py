@@ -11,7 +11,7 @@ symmetric (Re_tau^u = Re_tau^s).
 import sys
 from pathlib import Path
 import numpy as np
-from scipy.optimize import fsolve
+from scipy.optimize import fsolve, least_squares
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom.principle import CONST
 from turbmom.data import _numeric_rows
@@ -40,7 +40,13 @@ def solve(Re_b, Ro, beta, n=2000, outer=200, marginal=False):
     tw0 = (0.09 * (2 * Re_b) ** 0.88 / Re_b) ** 2
     x = np.array([tw0, tw0])
     for it in range(outer):
-        x = fsolve(lambda z: [profile(*z, F)[0][-1] * 10, np.trapezoid(profile(*z, F)[0], y) / 2 - 1], x, xtol=1e-12)
+        res = lambda z: [profile(*z, F)[0][-1] * 10, np.trapezoid(profile(*z, F)[0], y) / 2 - 1]
+        x = fsolve(res, x, xtol=1e-12)
+        if np.max(np.abs(res(x))) > 1e-8:     # fsolve stalled: try scaled least squares, keep it only if it meets 1e-8
+            x0 = np.maximum(np.abs(x), 1e-12)
+            z = least_squares(lambda q: res(q * x0), np.ones(2), xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=400).x * x0
+            if np.max(np.abs(res(z))) <= 1e-8:
+                x = z
         U, g = profile(*x, F)
         if beta == 0 or Ro == 0:
             break
@@ -49,6 +55,8 @@ def solve(Re_b, Ro, beta, n=2000, outer=200, marginal=False):
         if np.max(np.abs(Fn - F)) < 1e-6:
             break
         F = 0.8 * F + 0.2 * Fn
+    if np.max(np.abs(res(x))) > 1e-8:          # the two conditions are not met: no number is printed
+        return np.nan, np.nan, it + 1
     return np.sqrt(abs(x[0])) * Re_b, np.sqrt(abs(x[1])) * Re_b, it + 1
 
 
@@ -62,7 +70,7 @@ for Reb, Ro, Rt, Ru, Rs in T:
     extra = ""
     for k_, kw in list(VARIANTS.items())[1:]:
         a_, b_, _ = solve(Reb, Ro, **kw)
-        extra += f" | {k_}: u {100*(a_/Ru-1):+6.1f}% s {100*(b_/Rs-1):+6.1f}% ratio {a_/b_:.2f}"
+        extra += f" | {k_}: not converged" if np.isnan(a_) else f" | {k_}: u {100*(a_/Ru-1):+6.1f}% s {100*(b_/Rs-1):+6.1f}% ratio {a_/b_:.2f}"
     lines.append(f"{Reb:6.0f} {Ro:4.2f} | {Ru:5.0f} {u:7.1f} {100*(u/Ru-1):+6.1f}% | {Rs:5.0f} {s:7.1f} {100*(s/Rs-1):+6.1f}% | "
                  f"{Rt:5.0f} {rt:7.1f} {100*(rt/Rt-1):+6.1f}% | {Ru/Rs:.2f} {u/s:.2f} | {100*(rt0/Rt-1):+6.1f}%" + (" (F not converged)" if its >= 200 else "") + extra)
     print(lines[-1], flush=True)

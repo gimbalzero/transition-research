@@ -539,3 +539,12 @@ other. So that word says nothing by itself; the pages carry a note.
 `turbmom_v2_plane_checks2.py` draws random fields in computed modes, so a changed sign gives another draw: 1.2 standard errors instead of 1.0, every word the same. It has a class reference,
 `turbmom_v2_plane_checks2.x86v3-haswell.log`, taken from GitHub's own output; the emulation here equals it. No tolerance was changed.
 The same run had 18 tests of `test_b1d_v1_free.py` red: `b1d/versions.md` said "M so far: about 5303" where the page program reads a bare number. The page is repaired, not the program.
+
+### Result 28's variant solves that never met their conditions; Result 106, configuration R0 (coordinator approval, 2026-12-27)
+The nightly 52092783840 failed on AVX2 in two lanes. No code change is behind either; both outputs were reproduced here with the emulation.
+- `turbmom_rotating_channel.py` (pool7, one line): the last `fsolve` of 36 variant solves fails on each class and the script never checked it, so those printed numbers were no solutions. It now asks both
+  conditions to 1e-8, retries with scaled least squares, and prints "not converged" where that fails too. The published log was made again (the main-model columns are unchanged), R28's diagnostic lines are
+  corrected and say so, and `turbmom_rotating_channel.x86v3-haswell.log` is the emulated run: it differs in one cell (Re_b 5000, Ro 1.50, Ri+marginal), which converges on AVX-512 only.
+- `turbmom_r106_R0.py` (three lines): both S-A jets stop at the cap of 4000 iterations, already marked NOT CONVERGED where quoted, and one k-omega row differs by 1.3e-9 against the script's own 1e-9. It gets a
+  class reference from a full emulated run, as R5 did; until that is in, the R0 lane fails on AVX2 runners.
+The tolerance is unchanged in both.
