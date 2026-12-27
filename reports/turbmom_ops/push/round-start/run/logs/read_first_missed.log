@@ -1,0 +1,20 @@
+Known answers
+  check map (5 parts)                                  met 
+  check known (10 parts)                               met 
+  check second (3 parts)                               met 
+  check box00 (1 parts)                                met 
+  check box01 (1 parts)                                met 
+  check box10 (1 parts)                                met 
+  check box11 (1 parts)                                met 
+  check tau0 there                                     met 
+  check S 0 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 1 free: finite, exchange sum, cube           met largest sum 8e-16
+  check S 2 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 4 free: finite, exchange sum, cube           met largest sum 1e-15
+  check S 0 cap: finite, exchange sum, cube            met largest sum 1e-15
+  check S 1 cap: finite, exchange sum, cube            met largest sum 2e-13
+  check S 2 cap: finite, exchange sum, cube            met largest sum 2e-13
+  check S 4 cap: finite, exchange sum, cube            MISSED largest sum 1e-09
+S = 0, no cap
+  check control (a): L >= -d, with d <= .001           met 
+A check is missed or absent. NO WORD.

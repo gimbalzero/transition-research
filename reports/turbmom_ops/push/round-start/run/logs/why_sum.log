@@ -1,0 +1,19 @@
+S1_W3_J64_dead_cap largest sum 5.0e-14
+S1_W4_J64_dead_cap largest sum 5.0e-14
+S1_W5_J32_dead_cap largest sum 4.3e-16
+S1_W5_J64_dead_cap largest sum 4.3e-14
+S1_W5_J64_lin_cap largest sum 2.2e-13
+S2_W3_J64_dead_cap largest sum 3.1e-15
+S2_W4_J64_dead_cap largest sum 6.2e-16
+S2_W5_J32_dead_cap largest sum 1.8e-13
+S2_W5_J64_dead_cap largest sum 1.1e-15
+S2_W5_J64_lin_cap largest sum 2.3e-15
+S4_W3_J64_dead_cap largest sum 8.2e-11
+S4_W4_J64_dead_cap largest sum 1.1e-10
+S4_W5_J32_dead_cap largest sum 1.4e-09
+S4_W5_J64_dead_cap largest sum 4.9e-11
+S4_W5_J64_lin_cap largest sum 1.6e-10
+W 3 cap 0: sum over net size, at steps 8..64 7e-17 4e-17 2e-17 3e-17 3e-16 2e-16 2e-16 6e-16 | largest stretch of G(t,0): waves empty at the start 2e+00 2e+00 1e+00 8e-01 1e+00 1e+00 2e+00 2e+00 | energised 2e+00 2e+00 3e+00 3e+00 3e+00 3e+00 3e+00 3e+00
+W 3 cap 1: sum over net size, at steps 8..64 2e-17 1e-16 6e-17 2e-16 2e-16 3e-13 1e-12 8e-11 | largest stretch of G(t,0): waves empty at the start 2e+00 2e+00 1e+00 1e+00 1e+00 2e+00 2e+00 2e+00 | energised 2e+00 2e+00 3e+00 4e+00 5e+00 6e+00 7e+00 8e+00
+W 4 cap 0: sum over net size, at steps 8..64 2e-16 2e-17 1e-16 2e-16 7e-16 7e-16 8e-17 6e-17 | largest stretch of G(t,0): waves empty at the start 2e+00 2e+00 1e+00 7e-01 1e+00 1e+00 2e+00 4e+00 | energised 2e+00 2e+00 3e+00 3e+00 3e+00 3e+00 4e+00 4e+00
+W 4 cap 1: sum over net size, at steps 8..64 4e-17 3e-16 1e-16 8e-17 1e-16 1e-14 6e-13 1e-10 | largest stretch of G(t,0): waves empty at the start 2e+00 2e+00 1e+00 8e-01 1e+00 2e+00 2e+00 2e+00 | energised 2e+00 2e+00 3e+00 4e+00 5e+00 6e+00 8e+00 9e+00

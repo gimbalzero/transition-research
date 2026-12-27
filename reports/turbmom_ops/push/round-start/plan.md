@@ -22,3 +22,5 @@ The plan is section 3 of [possible-from-start](../possible-from-start/plan.md), 
 
 **Seen before this was written:** the known answers, tau0, that the program runs. L at S = 0 wasn't read, nothing was run at S > 0 from this start.
 **Found on the way:** `form.c`'s own cap map isn't the least one where an average is nearly empty (one known answer missed because of it). Replaced here by the judge's construction. Whoever uses that option in `form.c` should know.
+
+**Amendment, 07:46 UTC, before any L at S > 0 was printed.** The first reading gave no word: at S = 4 with the cap the exchange sum was 5e-11 to 1e-9, line 1e-12 (`logs/read_first_missed.log`). Cause (`why_sum*.log`): waves with n3 = 0 are their own mirror image; rounding gives them a forbidden part, which grows late in these runs, and the sum over mirrored pairs then no longer cancels. On all waves, without the mirror, the sum is 6e-16 to 9e-16 and the averages differ by at most 1e-8 of the total (W 3 and 4). So these five runs are repeated on all waves. Equations, start, nets, lines and the 1e-12 stay. The first five are kept in `saved/missed/`.
