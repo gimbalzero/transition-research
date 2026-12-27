@@ -40,3 +40,4 @@
 2026-12-27T00:47:31Z t=9.6 of 10; running; disk 56G free, memory 9953 MB available; nothing odd
 2026-12-27T01:17:26Z t=9.8 of 10; running; disk 56G free, memory 9662 MB available; nothing odd
 2026-12-27T01:39:55Z ENDED about 01:39 UTC 27 Dec at t=10 of 10, exit code 0; log holds both 'row guard: clear' and 'WORD RT6' (counted, not read out). RT6_figures.closed kept closed on the machine, not pushed: sha256 4b4ec7c28b6df1665c4c666683402af83c53e4ee067f7a7c1e9f7804f6c02bcc, 31626 bytes. RT6.state: sha256 9074fe2dc8cb453fc5a482adf1dc6f398f432c1d4293458dea27985431ebb29f, 1724235074 bytes. One restart (13:17 UTC 26 Dec). Disk 56G free
+2026-12-27T02:59:45Z machine restarted after the run ended (noticed 02:59 UTC 27 Dec); RT6.state present, same size (1724235074 bytes), not opened. Processor changed: now Intel family 6 model 167 stepping 1 (was model 106 stepping 6). Nothing running.
