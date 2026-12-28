@@ -1,0 +1,9 @@
+balance LR+RL^T+W+W^T over LR       0.008792100417881041
+Omega R: symmetric part / whole     0.020933695816586047
+Omega - L over L                    0.9652841474778828   trace W 3.73600733476538e-15
+Phi(0) read from C against <nn>-W R^-1 W^T 0.049851851606841455   against <nn> 0.7807891234625569
+lowest/highest of block matrix, ages to 0.64: C 1.5e-07  Phi -9.1e-04
+lowest/highest of block matrix, ages to 1.28: C 7.9e-08  Phi -7.9e-04
+lowest/highest of block matrix, ages to 1.92: C 5.4e-08  Phi -7.5e-04
+|C|/|R| at last age 0.7626866676284584  |Phi| at last age 0.024430036301396906
+kernel at zero if L is put for Omega: slope of C misses by 4.767799039093499

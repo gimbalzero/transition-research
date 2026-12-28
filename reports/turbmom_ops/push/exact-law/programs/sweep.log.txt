@@ -1,0 +1,7 @@
+age 0.5 exact 0.882 law P 0.880
+age 1 exact 0.607 law P 0.577
+age 2 exact 0.135 law P -0.033
+age 3 exact 0.011 law P -0.092
+age 5 exact 0.000 law P 0.009
+age 10 exact 0.000 law P 0.007
+area: exact 1.253 law P 1.002 ; three legs multiplied (like-sized) 0.691 ; true trio memory never ends

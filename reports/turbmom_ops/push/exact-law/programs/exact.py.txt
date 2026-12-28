@@ -1,0 +1,53 @@
+# The projected law on a made-up driven, damped, chaotic system (6 numbers, energy-keeping products, constant push, shear-like L)
+import os
+os.environ['OMP_NUM_THREADS']='1'
+import numpy as np
+rng=np.random.default_rng(3); n=6
+X=rng.normal(size=(n,n,n)); X=(X+X.transpose(0,2,1))/2
+B=X-(X+X.transpose(1,2,0)+X.transpose(2,0,1))/3            # B_ijk+B_jki+B_kij=0
+A=-np.diag([.3,.5,.8,1.,1.5,2.]); A[0,3]+=1.0; A[1,4]+=1.0  # not normal
+f=np.array([6.,4,0,0,0,0])
+Bm=B.reshape(n,n*n)
+def rhs(u): return (u[:,:,None]*u[:,None,:]).reshape(len(u),-1)@Bm.T+u@A.T+f
+E=3000; dt=.004; u=rng.normal(size=(E,n)); sk=4
+def step(u):
+    k1=rhs(u);k2=rhs(u+dt/2*k1);k3=rhs(u+dt/2*k2);k4=rhs(u+dt*k3); return u+dt/6*(k1+2*k2+2*k3+k4)
+for i in range(4000): u=step(u)
+NT=3500; S=np.empty((NT,E,n),dtype=np.float32)
+for i in range(NT*sk):
+    if i%sk==0: S[i//sk]=u
+    u=step(u)
+h=dt*sk
+U=S.reshape(-1,n).astype(float).mean(0); S=S.astype(float)-U
+L=A+2*np.einsum('ijk,k->ij',B,U)
+fl=S.reshape(-1,n); R=fl.T@fl/len(fl)
+nl=(fl[:,:,None]*fl[:,None,:]).reshape(len(fl),-1)@Bm.T; nl-=nl.mean(0)
+W=nl.T@fl/len(fl); NN=nl.T@nl/len(fl)
+Om=(L@R+W)@np.linalg.inv(R)
+s=lambda M:np.abs(M).max()
+print('balance LR+RL^T+W+W^T over LR      ',s(L@R+R@L.T+W+W.T)/s(L@R))
+print('Omega R: symmetric part / whole    ',s(Om@R+(Om@R).T)/2/s(Om@R))
+print('Omega - L over L                   ',s(Om-L)/s(L), '  trace W',np.trace(W)/s(W))
+# two-time average
+J=130; na=NT-J
+C=np.array([np.einsum('tei,tej->ij',S[j:j+na:3],S[0:na:3])/(E*len(range(0,na,3))) for j in range(J)])
+R0=C[0]; Ri=np.linalg.inv(R0)
+Phi0=NN-W@np.linalg.solve(R,W.T)
+# memory from C: C' = Om C - int K C ; differentiate once: C'' = Om C' - K(a)R - int_0^a K(b) C'(a-b) db
+C1=np.gradient(C,h,axis=0,edge_order=2); C1[0]=Om@R0
+C2=np.gradient(C1,h,axis=0,edge_order=2)
+Ph=np.zeros((J,n,n))
+for j in range(J):
+    g=C2[j]-Om@C1[j]
+    if j: 
+        I=h*sum((.5 if b==0 else 1.)*Ph[b]@Ri@C1[j-b] for b in range(j))
+        Ph[j]=-(g+I)@np.linalg.inv(np.eye(n)+h/2*Ri@C1[0])
+    else: Ph[0]=-g
+print('Phi(0) read from C against <nn>-W R^-1 W^T',s(Ph[0]-Phi0)/s(Phi0),'  against <nn>',s(Ph[0]-NN)/s(NN))
+def low(P,m):
+    T=np.block([[P[i-j] if i>=j else P[j-i].T for j in range(m)] for i in range(m)]); w=np.linalg.eigvalsh((T+T.T)/2); return w[0]/w[-1]
+for m in (40,80,120): print('lowest/highest of block matrix, ages to %.2f: C %.1e  Phi %.1e'%(m*h,low(C,m),low(Ph,m)))
+print('|C|/|R| at last age',s(C[-1])/s(R), ' |Phi| at last age',s(Ph[-1])/s(Ph[0]))
+# L_only: use L in place of Omega and see that no possible kernel does it
+g=C2[0]-L@(Om@R0); 
+print('kernel at zero if L is put for Omega: slope of C misses by',s(L@R0-Om@R0)/s(Om@R0))

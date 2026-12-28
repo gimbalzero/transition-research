@@ -1,0 +1,12 @@
+# Uniform random speed V (Gaussian, frozen): exact C at fixed places exp(-a^2/2) (unit k V), law P there; exact trio memory stays 1.
+import numpy as np
+da=.01;n=3000;c=np.ones(n+1)
+for j in range(1,n+1):   # c' = -int c(b) c(a-b) db : the force is speed (never fades) times the swirl itself
+    if j==1: f=0.; 
+    x=c[j-1]+da*f
+    for _ in range(3):
+        g=-da*((c[1:j]*c[j-1:0:-1]).sum()+x); x=c[j-1]+da/2*(f+g)
+    c[j]=x; f=g
+a=np.arange(n+1)*da; e=np.exp(-a*a/2)
+for t in (.5,1,2,3,5,10): print('age',t,'exact %.3f law P %.3f'%(e[int(t/da)],c[int(t/da)]))
+print('area: exact %.3f law P %.3f ; three legs multiplied (like-sized) %.3f ; true trio memory never ends'%(np.trapezoid(e,dx=da),np.trapezoid(c,dx=da),np.trapezoid(c**3,dx=da)))

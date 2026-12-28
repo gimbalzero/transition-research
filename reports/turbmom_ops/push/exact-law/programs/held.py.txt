@@ -1,0 +1,46 @@
+# 1. Can a lasting trio exchange in law P? One trio k,p,q with 3 motions each, random energy-keeping couplings, given random averages R
+#    and random turning Omega; the first motion of each wave is a dye (pushes nothing, nothing pushes it) in case 'dye'.
+# 2. carrying: uniform random speed (Gaussian): exact C, law P at fixed places
+import numpy as np
+rng=np.random.default_rng(5); n=3
+def net(kind,turn):
+    v=[rng.normal(size=(n,n,n)) for _ in 'kpq']; m=sum(v)/3; v=[a-m for a in v]      # v[k][a,b,c]: push on k_a by p_b q_c; same index order for all
+    if kind=='dye':
+        for a in v: a[0,0,0]=0; a[0,:,:]=0; a[:,0,:]=0; a[:,:,0]=0
+        if kind=='dye': v[0][0,0,1]=1; v[1][0,0,1]=-1                                   # q's motion 1 carries the dye between k and p
+    R=[]; O=[]
+    for i in range(3):
+        a=rng.normal(size=(n,n)); 
+        if kind=='dye': a[0,1:]=a[1:,0]=0
+        r=a@a.T+.3*np.eye(n); w=rng.normal(size=(n,n)); w=turn*(w-w.T)
+        if kind=='dye': w[0,1:]=w[1:,0]=0
+        R.append(r); O.append(w@np.linalg.inv(r))
+    return v,R,O
+def push(v,a,b,c): # sum v v on the three waves
+    return [np.einsum('abc,def,be,cf->ad',v[0],v[0],b,c,optimize=True),np.einsum('abc,def,ad,cf->be',v[1],v[1],a,c,optimize=True),np.einsum('abc,def,ad,be->cf',v[2],v[2],a,b,optimize=True)]
+def solve(v,R,O,da,N):
+    Ri=[np.linalg.inv(r) for r in R]; C=np.zeros((3,N+1,n,n)); P=np.zeros_like(C); C[:,0]=R; P[:,0]=push(v,*R); K=[O[i]@R[i] for i in range(3)]
+    fo=[O[i]@R[i] for i in range(3)]
+    for j in range(1,N+1):
+        z=[np.einsum('rab,bc,rcd->ad',P[i,1:j],Ri[i],C[i,j-1:0:-1],optimize=True) if j>1 else 0 for i in range(3)]
+        for i in range(3): C[i,j]=C[i,j-1]+da*fo[i]
+        for _ in range(3):
+            P[:,j]=push(v,*C[:,j])
+            f=[O[i]@C[i,j]-da*(z[i]+.5*P[i,0]@Ri[i]@C[i,j]+.5*P[i,j]) for i in range(3)]
+            for i in range(3): C[i,j]=C[i,j-1]+da/2*(fo[i]+f[i])
+        fo=f
+    # rate at which a trio still exchanges at age a: source at birth times three legs
+    c=[np.einsum('jab,bc->jac',C[i],Ri[i]) for i in range(3)]
+    s=np.einsum('abc,bx,cy->axy',v[0],R[1],R[2])+np.einsum('abc,ax,cy->xby',v[1],R[0],R[2])+np.einsum('abc,ax,by->xyc',v[2],R[0],R[1])
+    t=np.einsum('jax,jby,jcz,xyz->jabc',*c,s,optimize=True)
+    W=np.array([np.einsum('abc,jabc->j',x,t) for x in v])
+    ov=max(np.linalg.eigvalsh(C[i,j]@Ri[i]@C[i,j].T-R[i])[-1]/np.trace(R[i]) for i in range(3) for j in range(N+1))
+    return C,W,ov
+for kind,turn in (('all',0),('all',1),('dye',0),('dye',1)):
+  for da,N in ((.04,1000),(.02,2000)):
+    o=[]
+    for _ in range(4):
+        rng=np.random.default_rng(100+_); C,W,ov=solve(*net(kind,turn),da,N)
+        I=np.cumsum(W,1)*da; q=I[:,N//2:]; lg=max(abs(C[i,N-N//10:]).max()/abs(C[i,0]).max() for i in range(3))
+        o.append((lg,abs(W[:,N-N//10:]).max()/abs(W).max(),(q.max(1)-q.min(1)).max()/abs(I).max(),ov))
+    print(kind,'turning',turn,'da',da,'to age 40, worst of 4: |C| left %.1e, exchange rate left %.1e, exchange integral moves after age 20 by %.1e, passes C R^-1 C^T<=R by %.1e'%tuple(np.array(o).max(0)),flush=True)

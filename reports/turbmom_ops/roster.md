@@ -279,7 +279,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermintrud** | judge of Roswin's page on wrinkles | judge | neutral | done |
 | **Hildrun** | derives a system whose swirls are followed whole, so that memory is never cut (on the current Opus: hard) | statistical field theory, random couplings | wants a real system behind every average | done: hint filed |
 | **Ermlind** | judge of Hildrun's page on followed swirls | judge | neutral | at work |
-| **Volkrun** | derives the exact law of memory from the fluid's equations and looks for the single place where one must assume (on the current Opus: hard) | projection methods, non-equilibrium steady states | keeps the exact part exact | at work |
+| **Volkrun** | derives the exact law of memory from the fluid's equations and looks for the single place where one must assume (on the current Opus: hard) | projection methods, non-equilibrium steady states | keeps the exact part exact | done: hint filed |
+| **Hildburg** | judge of Volkrun's page on the exact law of memory | judge | neutral | at work |
+| **Aldegund** | looks for a memory of whole trios that large passing swirls don't disturb (on the current Opus: hard) | symmetry under moving frames, statistical theory of trios | asks which quantity doesn't notice the ride | at work |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |

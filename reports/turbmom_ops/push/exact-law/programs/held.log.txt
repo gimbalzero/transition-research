@@ -1,0 +1,8 @@
+all turning 0 da 0.04 to age 40, worst of 4: |C| left 1.4e-01, exchange rate left 5.3e-12, exchange integral moves after age 20 by 1.3e-07, passes C R^-1 C^T<=R by 2.2e-16
+all turning 0 da 0.02 to age 40, worst of 4: |C| left 1.5e-01, exchange rate left 5.7e-12, exchange integral moves after age 20 by 1.9e-07, passes C R^-1 C^T<=R by 2.2e-16
+all turning 1 da 0.04 to age 40, worst of 4: |C| left 2.2e-02, exchange rate left 1.2e-17, exchange integral moves after age 20 by 4.8e-12, passes C R^-1 C^T<=R by 2.2e-16
+all turning 1 da 0.02 to age 40, worst of 4: |C| left 2.2e-02, exchange rate left 2.5e-19, exchange integral moves after age 20 by 2.0e-11, passes C R^-1 C^T<=R by 2.2e-16
+dye turning 0 da 0.04 to age 40, worst of 4: |C| left 1.0e+00, exchange rate left 2.7e-05, exchange integral moves after age 20 by 3.3e-03, passes C R^-1 C^T<=R by 3.2e-16
+dye turning 0 da 0.02 to age 40, worst of 4: |C| left 1.0e+00, exchange rate left 2.3e-05, exchange integral moves after age 20 by 3.3e-03, passes C R^-1 C^T<=R by 3.2e-16
+dye turning 1 da 0.04 to age 40, worst of 4: |C| left 1.0e+00, exchange rate left 3.5e-06, exchange integral moves after age 20 by 1.6e-03, passes C R^-1 C^T<=R by 3.2e-16
+dye turning 1 da 0.02 to age 40, worst of 4: |C| left 1.0e+00, exchange rate left 3.6e-06, exchange integral moves after age 20 by 1.7e-03, passes C R^-1 C^T<=R by 3.2e-16

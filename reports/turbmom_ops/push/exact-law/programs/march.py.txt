@@ -1,0 +1,48 @@
+# Same sheared copies, followed in time from a Gaussian start: law P (projected law, one curve) against the
+# pair equations that are exact there for N -> infinity (Kraichnan's direct interaction: C and answer G).
+import numpy as np
+I=np.eye(2); tr=lambda A:np.trace(A,axis1=-2,axis2=-1); T=lambda A:np.swapaxes(A,-1,-2)
+def run(L,R0,g,dt,n,law):
+    C=np.zeros((n+1,n+1,2,2)); G=np.zeros_like(C); C[0,0]=R0; G[0,0]=I
+    def w(m):                                       # trapezoid on m+1 points
+        a=np.full(m+1,dt); a[0]=a[-1]=dt/2; return a if m else np.zeros(1)
+    def rates(t):                                   # d/dt of C[t,s], G[t,s] for s<=t, and of R
+        q=w(t); R=C[t,t]; Ct=C[t,:t+1]; Ci=np.zeros((t+1,t+1,2,2))
+        for s in range(t+1): Ci[s:,s]=C[s:t+1,s]; Ci[s,s:]=T(C[s:t+1,s])     # C[r,s], both orders
+        if law=='D':
+            Gt=G[t,:t+1]; F=g*tr(Ct)**2; Sg=g*tr(Gt)*tr(Ct)
+            gain=np.array([np.einsum('r,rij->ji',w(s)*F[:s+1],G[s,:s+1]) for s in range(t+1)])
+            dC=L@Ct+gain-np.einsum('r,rsij->sij',q*Sg,Ci)
+            dG=np.array([L@Gt[s]-np.einsum('r,rij->ij',w(t-s)*Sg[s:],G[s:t+1,s]) for s in range(t+1)])
+            dR=dC[t]+dC[t].T
+        else:
+            Ri=np.linalg.inv(C[np.arange(t+1),np.arange(t+1)]); c=Ct@Ri
+            W=np.einsum('r,rij->ji',q*g*tr(Ct)**2,c)-np.einsum('r,rij->ji',q*g*tr(c)*tr(Ct),Ct)
+            Om=L+W@Ri[t]; Ph=g*tr(Ct)**2
+            dC=np.array([Om@Ct[s]-np.einsum('r,rij,rjk->ik',w(t-s)*Ph[s:],Ri[s:],C[s:t+1,s]) for s in range(t+1)])
+            dG=dC*0; dR=L@R+W; dR=dR+dR.T
+        return dC,dG,dR
+    for t in range(n):
+        a=rates(t); 
+        def put(x,h): 
+            C[t+1,:t+1]=C[t,:t+1]+h*x[0]; G[t+1,:t+1]=G[t,:t+1]+h*x[1]; C[t+1,t+1]=C[t,t]+h*x[2]; G[t+1,t+1]=I
+        put(a,dt)
+        for _ in range(2):
+            b=rates(t+1); put([(a[0]+b[0][:t+1])/2,(a[1]+b[1][:t+1])/2,(a[2]+b[2])/2],dt)
+    return C,G
+def block(C,k):
+    m=len(C); ix=range(0,m,k); B=np.block([[C[i,j] if i>=j else C[j,i].T for j in ix] for i in ix]); return np.linalg.eigvalsh(B)[0]/max(tr(C[i,i]) for i in ix)
+if __name__=='__main__':
+    L=np.array([[-.3,2.],[0,-.6]]); R0=np.array([[1.,-.2],[-.2,.6]])
+    print('A. difference of law P and the exact pair equations, C(t,s) up to t=1; second order kept if it falls 100-fold')
+    for g in (1e-1,1e-2,1e-3):
+        P,_=run(L,R0,g,.05,20,'P'); D,_=run(L,R0,g,.05,20,'D'); Z,_=run(L,R0,0,.05,20,'D')
+        print('g %.0e  P-D %.2e   D-linear %.2e'%(g,abs(P-D).max(),abs(D-Z).max()),flush=True)
+    print('B. strong exchange')
+    for (S,a,b) in ((1.,.3,.3),(2.,1.,1.),(2.,.3,.6)):
+      L=np.array([[-a,S],[0,-b]])
+      for dt,n in ((.1,100),(.05,200)):
+        o={}
+        for law in 'PD':
+            C,G=run(L,R0,1.,dt,n,law); o[law]=C; R=C[n,n]; k=int(round(.5/dt)); c=tr(C[n,:])[::-1]/tr(R)
+            print('S',S,'loss',a,b,'dt',dt,law,'t=10: uu %.3f vv %.3f uv %.3f (at t=8: %.3f)'%(R[0,0],R[1,1],R[0,1],C[int(.8*n),int(.8*n)][0,1]),'area %.3f'%(np.trapezoid(c,dx=dt)),'lowest R %.1e'%min(np.linalg.eigvalsh(C[i,i])[0] for i in range(n+1)),'lowest two-time %.1e'%block(C,max(1,n//100)),flush=True)

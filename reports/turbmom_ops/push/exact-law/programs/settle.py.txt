@@ -1,0 +1,9 @@
+# march.py carried on until settled
+from march import *
+import sys
+for (S,a,b,dt,n) in ((2.,.3,.6,.1,300),(2.,.3,.6,.0667,450),(1.,.1,.1,.1,400)):
+    L=np.array([[-a,S],[0,-b]])
+    for law in 'PD':
+        C,G=run(L,np.array([[2.,.7],[.7,1.3]]),1.,dt,n,law); R=C[n,n]; Q=C[int(.8*n),int(.8*n)]; c=tr(C[n,:])[::-1]/tr(R)
+        j=lambda x:c[int(round(x/dt))]
+        print('S',S,'loss',a,b,'dt',dt,law,'end: uu %.3f vv %.3f uv %.3f; uv at .8 of the time %.3f'%(R[0,0],R[1,1],R[0,1],Q[0,1]),'area %.3f'%np.trapezoid(c,dx=dt),'c at .4 .8 1.6: %.3f %.3f %.3f'%(j(.4),j(.8),j(1.6)),'c at the oldest age %.0e'%c[-1],'lowest two-time %.0e'%block(C,max(1,n//100)),flush=True)

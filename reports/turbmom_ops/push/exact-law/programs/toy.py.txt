@@ -1,0 +1,66 @@
+# N copies of a two-component swirl in shear, random energy-keeping couplings (large N: only pair terms count).
+# law P: C' = Om C - int Phi R^-1 C,  Phi = g (tr C)^2 1,  Om R = L R + W,  W = trio integral with legs c = C R^-1
+# law D: Kraichnan's direct interaction with a separate answer G
+import os,sys,time
+os.environ['OMP_NUM_THREADS']='1'
+import numpy as np
+S=float(sys.argv[1]); d=np.array([float(sys.argv[2]),float(sys.argv[3])]); g=1.
+L=np.array([[-d[0],S],[0,-d[1]]]); I=np.eye(2)
+def ruleP(da,T,its=3000,tol=1e-9,R=None):
+    n=int(round(T/da))+1; R=np.array([[1.,.3],[.3,.5]]) if R is None else R; W=np.zeros((2,2)); w=np.ones(n)*da; w[0]/=2
+    for it in range(its):
+        Ri=np.linalg.inv(R); X=L@R+W; Om=(X-X.T)/2@Ri
+        C=np.zeros((n,2,2)); C[0]=R; ph=np.zeros(n); ph[0]=g*np.trace(R)**2
+        def mem(j): 
+            z=(ph[1:j,None,None]*C[j-1:0:-1]).sum(0) if j>1 else 0
+            return da*(z+.5*ph[0]*C[j]+.5*ph[j]*C[0])
+        RiC=None
+        fo=Om@C[0]
+        for j in range(1,n):
+            C[j]=C[j-1]+da*fo
+            for _ in range(3):
+                ph[j]=g*np.trace(C[j])**2
+                z=(ph[1:j,None,None]*(Ri@C[j-1:0:-1])).sum(0) if j>1 else 0
+                fn=Om@C[j]-da*(z+.5*ph[0]*Ri@C[j]+.5*ph[j]*I)
+                C[j]=C[j-1]+da/2*(fo+fn)
+            fo=fn
+        c=C@Ri; tC=np.trace(C,axis1=1,axis2=2); tc=np.trace(c,axis1=1,axis2=2)
+        Wn=g*np.einsum('a,a,aij->ji',w,tC**2,c)-g*np.einsum('a,a,aij->ji',w,tc*tC,C)
+        W=Wn; dR=L@R+W; dR=dR+dR.T
+        st=.25/max(1,np.sqrt(ph[0]/np.trace(R)*2)); Rn=R+st*dR
+        if np.linalg.eigvalsh(Rn)[0]<=0: Rn=R+st*.1*dR
+        e=abs(dR).max()/abs(R).max(); R=Rn
+        if e<tol or np.trace(R)<1e-4: break
+    return R,C,W,it,e
+def sim(N,E,dt,Tr,seed,ages,k):
+    rng=np.random.default_rng(seed); M=2*N
+    X=rng.normal(size=(M,M,M)).astype(np.float32); X=X+X.transpose(0,2,1); X=X-(X+X.transpose(1,2,0)+X.transpose(2,0,1))/3
+    X*=np.sqrt(4*g/(2*(X**2).sum()/M))  # g = 2 s N^2, a row sums 4 N^2 squares
+    Am=X.reshape(M,M*M).T.copy(); del X
+    Lt=np.kron(L.T,np.eye(N)).astype(np.float32)                # comps blocked
+    f=lambda u:(u[:,:,None]*u[:,None,:]).reshape(E,-1)@Am+u@Lt
+    u=rng.normal(size=(E,M)).astype(np.float32)*.6
+    ns=int(Tr/dt); keep=[]; t0=time.time()
+    for i in range(ns):
+        k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+        if i>ns//4 and i%k==0: keep.append(u.reshape(E,2,N).copy())
+    Z=np.array(keep); m=len(Z); Z=Z-Z.mean((0,1))
+    Cs=np.array([np.einsum('teim,tejm->ij',Z[j:],Z[:m-j])/((m-j)*E*N) for j in range(ages)])
+    q=m//2; h1=np.einsum('teim,tejm->ij',Z[:q],Z[:q])/(q*E*N); h2=np.einsum('teim,tejm->ij',Z[q:],Z[q:])/((m-q)*E*N)
+    return Cs,h1,h2,dt*k,time.time()-t0
+fm=lambda R:'uu %.4f vv %.4f uv %.4f'%(R[0,0],R[1,1],R[0,1])
+if __name__=='__main__':
+    print('S',S,'losses',d)
+    for da,T in ((.1,20),(.05,20)):
+        R,C,W,it,e=ruleP(da,T); n=len(C)
+        ar=np.trapezoid(np.trace(C,axis1=1,axis2=2),dx=da)/np.trace(R)
+        m=80; Tt=np.block([[C[i-j] if i>=j else C[j-i].T for j in range(m)] for i in range(m)])
+        print('law P da',da,fm(R),'area of memory %.3f'%ar,'its',it,'left %.0e'%e,'last age %.1e'%abs(C[-1]).max(),'lowest eig %.1e'%(np.linalg.eigvalsh(Tt)[0]/np.trace(R)),flush=True)
+    np.save('P_%s.npy'%S,C)
+    for N,E,Tr,sd in ((16,48,300,1),(16,48,300,2),(32,12,160,1)):
+        Cs,h1,h2,h,tm=sim(N,E,.02,Tr,sd,80,5)
+        tr=np.trace(Cs,axis1=1,axis2=2)
+        print('exact N',N,'net',sd,fm(Cs[0]),'halves',fm(h1),'|',fm(h2),'area to age 8 %.3f'%(np.trapezoid(tr,dx=h)/tr[0]),'%.0fs'%tm,flush=True)
+    c=np.trace(C,axis1=1,axis2=2)/np.trace(R)
+    print('age   law P   exact N=32'); 
+    for a in (.5,1,2,3,5): print(a,'%.3f'%c[int(round(a/da))],'%.3f'%(tr[int(round(a/h))]/tr[0]))

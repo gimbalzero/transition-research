@@ -1,0 +1,17 @@
+A. difference of law P and the exact pair equations, C(t,s) up to t=1; second order kept if it falls 100-fold
+g 1e-01  P-D 3.65e-03   D-linear 5.84e-02
+g 1e-02  P-D 4.37e-05   D-linear 6.15e-03
+g 1e-03  P-D 3.85e-07   D-linear 6.18e-04
+B. strong exchange
+S 1.0 loss 0.3 0.3 dt 0.1 P t=10: uu 0.252 vv 0.146 uv 0.109 (at t=8: 0.119) area 1.527 lowest R 7.8e-02 lowest two-time -3.1e-04
+S 1.0 loss 0.3 0.3 dt 0.1 D t=10: uu 0.294 vv 0.160 uv 0.124 (at t=8: 0.136) area 1.288 lowest R 8.6e-02 lowest two-time -3.2e-04
+S 1.0 loss 0.3 0.3 dt 0.05 P t=10: uu 0.253 vv 0.147 uv 0.109 (at t=8: 0.120) area 1.524 lowest R 7.8e-02 lowest two-time -6.0e-05
+S 1.0 loss 0.3 0.3 dt 0.05 D t=10: uu 0.295 vv 0.160 uv 0.124 (at t=8: 0.137) area 1.285 lowest R 8.6e-02 lowest two-time -6.1e-05
+S 2.0 loss 1.0 1.0 dt 0.1 P t=10: uu 0.000 vv 0.000 uv 0.000 (at t=8: 0.000) area 352.807 lowest R 1.6e-10 lowest two-time -1.9e-03
+S 2.0 loss 1.0 1.0 dt 0.1 D t=10: uu 0.000 vv 0.000 uv 0.000 (at t=8: 0.000) area 143.836 lowest R 1.0e-08 lowest two-time -1.8e-03
+S 2.0 loss 1.0 1.0 dt 0.05 P t=10: uu 0.000 vv 0.000 uv 0.000 (at t=8: 0.000) area 347.984 lowest R 2.7e-10 lowest two-time -3.0e-04
+S 2.0 loss 1.0 1.0 dt 0.05 D t=10: uu 0.000 vv 0.000 uv 0.000 (at t=8: 0.000) area 141.698 lowest R 1.1e-08 lowest two-time -3.0e-04
+S 2.0 loss 0.3 0.6 dt 0.1 P t=10: uu 1.974 vv 1.254 uv 0.691 (at t=8: 0.670) area 0.511 lowest R 2.1e-01 lowest two-time -3.0e-04
+S 2.0 loss 0.3 0.6 dt 0.1 D t=10: uu 2.522 vv 1.504 uv 0.864 (at t=8: 0.812) area 0.426 lowest R 2.1e-01 lowest two-time -2.5e-04
+S 2.0 loss 0.3 0.6 dt 0.05 P t=10: uu 2.020 vv 1.285 uv 0.704 (at t=8: 0.681) area 0.503 lowest R 2.2e-01 lowest two-time -5.5e-05
+S 2.0 loss 0.3 0.6 dt 0.05 D t=10: uu 2.563 vv 1.531 uv 0.878 (at t=8: 0.823) area 0.420 lowest R 2.1e-01 lowest two-time -4.5e-05

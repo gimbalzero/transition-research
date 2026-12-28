@@ -1,0 +1,10 @@
+S 2.0 loss 0.3 0.6 dt 0.1 P end: uu 2.058 vv 1.328 uv 0.714; uv at .8 of the time 0.714 area 0.497 c at .4 .8 1.6: 0.566 0.114 0.025 c at the oldest age 1e-26 lowest two-time 3e-03
+S 2.0 loss 0.3 0.6 dt 0.1 D end: uu 2.787 vv 1.722 uv 0.938; uv at .8 of the time 0.938 area 0.400 c at .4 .8 1.6: 0.512 0.032 -0.009 c at the oldest age 2e-43 lowest two-time 2e-03
+S 2.0 loss 0.3 0.6 dt 0.0667 P end: uu 2.100 vv 1.359 uv 0.724; uv at .8 of the time 0.724 area 0.489 c at .4 .8 1.6: 0.553 0.109 0.024 c at the oldest age -2e-27 lowest two-time 1e-03
+S 2.0 loss 0.3 0.6 dt 0.0667 D end: uu 2.830 vv 1.755 uv 0.952; uv at .8 of the time 0.952 area 0.395 c at .4 .8 1.6: 0.498 0.027 -0.007 c at the oldest age -3e-45 lowest two-time 1e-03
+S 1.0 loss 0.1 0.1 dt 0.1 P end: uu 2.754 vv 2.611 uv 0.547; uv at .8 of the time 0.544 area 0.360 c at .4 .8 1.6: 0.429 -0.011 0.001 c at the oldest age 1e-49 lowest two-time 3e-02
+S 1.0 loss 0.1 0.1 dt 0.1 D end: uu 4.252 vv 3.988 uv 0.843; uv at .8 of the time 0.835 area 0.288 c at .4 .8 1.6: 0.280 -0.052 0.002 c at the oldest age -1e-65 lowest two-time 2e-02
+
+real	0m43.986s
+user	0m43.652s
+sys	0m0.164s

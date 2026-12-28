@@ -2010,3 +2010,12 @@ so couplings commute, up to the damage, for any number of copies. A common speed
 **Unsure.** Couplings that vary in time; whether B settles; a law for a shared gradient.
 **Files.** `page.md`, four programs, logs.
 (`push/followed-swirls/page.md`; goes to a judge.)
+
+## Memory kept whole: the exact two-time law (Volkrun, 28 December 2026)
+**Question.** Can swirls and memory be treated exactly in a driven steady flow between walls, with no limiter?
+**Reasoning.** In a steady state the time derivative is antisymmetric under the average, so C' = Om C - int K C, with Om R = L R + W pure turning and K R a force's average with itself. Any such K gives a possible C. K from products of two C, and the exchange from three legs C R^-1, keep energy per trio. A lasting part is one the force doesn't touch, so held trios exchange nothing.
+**Outcome.** The law is exact but holds for any R: it renames memory and fixes no stress. Form P needs no limiter; in sheared copies with random couplings it is exact at second order and 23 to 35% low when settled. Kraichnan's pair of curves needs no limiter either.
+**Label.** HINT, one hand, unjudged, made-up systems.
+**What broke.** "The projected law needs equilibrium." "Om equals L." The hope that whole memory also fixes the exchange. Still broken: carrying, now located in the exchange.
+**What it taught.** (1) In P no limiter and no last age for held trios are needed, because forgetting isn't written as a rate. (2) At fixed places C may forget by carrying and be right; the trio may not. (3) Marked fluid keeps the law exact and moves the price to "the same at every place".
+(`push/exact-law/page.md`; goes to a judge.)
