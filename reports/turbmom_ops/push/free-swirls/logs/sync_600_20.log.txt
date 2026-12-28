@@ -1,0 +1,4 @@
+# Re 600 K 20 dt 0.1 seed 3: ln(distance/first distance), every 10 units
+twins, full equations minus linear growth over 60 units: relative -4.14e-07 (growth ln 4.350)
+B30 followed 28 end -0.25 late rate 0.0009 does not 0.0 -0.0 -0.5 -0.8 -0.4 -0.8 -0.6 -0.4 -0.4 -0.5 -0.3
+B120 followed 122 end -15.50 late rate -0.0313 closes in 0.0 -1.6 -3.1 -4.9 -6.3 -8.2 -10.2 -11.6 -12.7 -14.6 -15.5

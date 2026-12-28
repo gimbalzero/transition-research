@@ -1,0 +1,2 @@
+Re=$1; K=$2; T=$3; h=$4; tag=$5; shift 5
+i=0; for fam in "$@"; do i=$((i+1)); nohup python run.py lam $Re $K 1 $T $h rank_${Re}_$K.npz lam_${Re}_${K}_${tag}_$i.txt $fam > lam_${Re}_${K}_${tag}_$i.out 2>&1 & done; wait

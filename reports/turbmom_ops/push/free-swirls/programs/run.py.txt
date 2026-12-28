@@ -1,0 +1,97 @@
+"""python run.py rank Re K seed T dt out        -> spectra from a separate start (energy, dissipation, freely growing disturbance)
+   python run.py lam  Re K seed T dt rank.npz out cut cut ...   cut = A3 (|kx| index<=3), B60, C60, D60 (first 60 real numbers), Z0 (nothing), H0 (all but >.9K)
+   Saved after every block (10 blocks); a restart goes on from the last one."""
+import sys,os,time,numpy as np
+from net import *
+from net2 import Net
+mode,Re,K,seed,T,h=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6])
+s=Net(Re,K);rng=np.random.default_rng(seed);per=int(round(1/h));NB=10;SKIP=100;TB=int(round(T/NB))
+swirl=((s.kx!=0)|(s.kz!=0))&s.mask
+sp=lambda a:s.wt*(abs(a)**2).sum(-4)
+def sym(E):  # both signs of kx together
+    r=np.r_[0,np.arange(2*s.mx,0,-1)];return (E+E[:,r])/2
+def spin():
+    a=.6*s.lam()+.35*s.rand(rng)
+    for i in range(SKIP*per):a=s.step(a,h)
+    return a
+def real(d):  # keep kz=0 a real field: its round-off part decays only by viscosity and would hide faster decay
+    r=np.r_[0,np.arange(2*s.mx,0,-1)];d[...,0]=(d[...,0]+d[...,r,0].conj())/2;return d
+alive=lambda a:(sp(a)*(s.kx!=0)).sum()>1e-5
+def order(R,fam):
+    if fam=='A':key=np.broadcast_to(abs(s.kx),s.mask.shape)
+    elif fam=='B':key=np.sqrt(s.k2)
+    else:key=-sym(R['E' if fam=='C' else 'G' if fam=='D' else 'W'])/np.where(s.dof>0,s.dof,1)
+    key=np.round(key,12) if fam in 'AB' else key
+    return key
+def followed(R,cut):
+    fam,N=cut[0],int(cut[1:])
+    if fam=='Z':return np.zeros(s.mask.shape,bool)
+    if fam=='H':return s.mask&(s.k2<=(.9*K)**2)
+    if fam=='A':return s.mask&(abs(s.kx)<=(N+.5)*s.al)
+    key=order(R,fam);v,inv=np.unique(np.where(s.mask,key,np.inf),return_inverse=True);inv=inv.reshape(s.mask.shape)
+    c=np.cumsum(np.bincount(inv.ravel(),weights=s.dof.ravel(),minlength=len(v)));g=int(np.argmin(abs(c-N)[:np.isfinite(v).sum()]))
+    return s.mask&(inv<=g)
+if __name__=='__main__' and mode=='rank':
+    a=spin();d=s.rand(rng,1);one=s.mask[None]*1.;E=0;G=0;t0=time.time()
+    for i in range(int(T)*per):
+        a,d=s.step2(a,d,one,h)
+        if (i+1)%per==0:
+            d/=np.sqrt(s.norm2(d))[:,None,None,None,None]
+            if i>=50*per:E=E+sp(a);G=G+sp(d[0])
+    assert alive(a),'died'
+    W=np.where(swirl,E*s.k2,0);np.savez(sys.argv[7],E=E,G=G,W=W)
+    o=np.argsort(order(dict(W=W),'W')[s.mask],kind='stable');dd=s.dof[s.mask][o];ww=sym(W)[s.mask][o]
+    n99=int(np.cumsum(dd)[np.searchsorted(np.cumsum(ww)/ww.sum(),.99)])
+    print('Re %g K %g seed %d: real numbers %d, N_99 %d; wall %.0f s'%(Re,K,seed,s.ndof,n99,time.time()-t0))
+def both(a,B,fo,h):   # truth a and copies B (Q,...) whose followed part is the truth's at every stage
+    def f(a,B):
+        k=s.rhs(a);L=np.stack([s.rhs(x) for x in B]);return k,np.where(fo[:,None],k[None],L)
+    k1,l1=f(a,B);k2,l2=f(a+h/2*k1,B+h/2*l1);k3,l3=f(a+h/2*k2,B+h/2*l2);k4,l4=f(a+h*k3,B+h*l3)
+    return a+h/6*(k1+2*k2+2*k3+k4),B+h/6*(l1+2*l2+2*l3+l4)
+if __name__=='__main__' and mode=='sync':   # Re K seed T dt rank.npz out cuts: first cut must be Z0 (twin test)
+    R=dict(np.load(sys.argv[7]));cuts=sys.argv[9:];a=spin();c=spin();assert alive(a) and alive(c)
+    fo=np.array([followed(R,x) for x in cuts]);one=s.mask[None]*1.;d=s.rand(rng,1)
+    for i in range(50*per):
+        a,d=s.step2(a,d,one,h);c=s.step(c,h)
+        if i%per==0:d/=np.sqrt(s.norm2(d))[:,None,None,None,None]
+    B=np.where(fo[:,None],a[None],c[None]);d/=np.sqrt(s.norm2(d))[:,None,None,None,None];B[0]=a+1e-7*d[0]
+    n0=np.sqrt(s.norm2(B-a));log=[np.log(n0)];lin=[0.]
+    for i in range(int(T)*per):
+        at=a;a,B=both(a,B,fo,h)
+        if i<60*per:_,d=s.step2(at,d,one,h)
+        if (i+1)%(10*per)==0:
+            log.append(np.log(np.sqrt(s.norm2(B-a))+1e-300))
+            if i<60*per:lin.append(np.log(np.sqrt(s.norm2(d))[0]))
+    assert alive(a);L=np.array(log)-log[0];lin=np.array(lin)
+    with open(sys.argv[8],'w') as f:
+        print('# Re %g K %g dt %g seed %d: ln(distance/first distance), every 10 units'%(Re,K,h,seed),file=f)
+        print('twins, full equations minus linear growth over 60 units: relative %.2e (growth ln %.3f)'%((L[6,0]-lin[6])/lin[6],lin[6]),file=f)
+        for q in range(1,len(cuts)):
+            m=(L[:,q]>-22);m[:len(m)//4]=False;t=10.*np.arange(len(m));g=np.polyfit(t[m],L[m,q],1)[0] if m.sum()>2 else np.nan
+            print(cuts[q],'followed %d'%round((fo[q]*s.dof).sum()),'end %.2f'%L[-1,q],'late rate %.4f'%g,'closes in' if L[-1,q]<-7 else 'does not',' '.join('%.1f'%x for x in L[::5,q]),file=f)
+if __name__=='__main__' and mode=='lam':
+    R=dict(np.load(sys.argv[7]));out=sys.argv[8];cuts=sys.argv[9:];Q=len(cuts)
+    fo=np.array([followed(R,c) for c in cuts]);rest=np.where(fo,0.,1.)*s.mask;nq=[int(round((f*s.dof).sum())) for f in fo]
+    ck=out+'.npz';t0=time.time();acc=np.zeros((Q,NB));Es=0;b0=0
+    if os.path.exists(ck):
+        z=np.load(ck);assert list(z['cuts'])==cuts;a,d,acc,Es,b0=z['a'],z['d'],z['acc'],z['Es'],int(z['b0'])
+    else:
+        for tr in range(5):
+            a=spin()
+            if alive(a):break
+        d=s.rand(rng,Q)*rest[:,None]
+        for i in range(SKIP*per):
+            a,d=s.step2(a,d,rest,h)
+            if (i+1)%per==0:d=real(d);d/=np.sqrt(s.norm2(d))[:,None,None,None,None]
+    for b in range(b0,NB):
+        for i in range(TB*per):
+            a,d=s.step2(a,d,rest,h)
+            if (i+1)%per==0:
+                d=real(d);n=np.sqrt(s.norm2(d));acc[:,b]+=np.log(n);d/=n[:,None,None,None,None];Es=Es+sp(a)
+        if not alive(a):print('died in block',b);sys.exit(1)
+        np.savez(ck+'.tmp.npz',a=a,d=d,acc=acc,Es=Es,b0=b+1,cuts=np.array(cuts));os.replace(ck+'.tmp.npz',ck)
+        print('block',b+1,'of',NB,'wall %.0f'%(time.time()-t0),file=sys.stderr,flush=True)
+    r=acc/TB;m=r.mean(1);se=r.std(1,ddof=1)/np.sqrt(NB);Ew=np.where(swirl,Es,0)
+    with open(out,'w') as f:
+        print('# Re %g K %g dt %g T %d seed %d real numbers %d\n# cut N_q lambda se first_half share_swirl_energy'%(Re,K,h,TB*NB,seed,s.ndof),file=f)
+        for q in range(Q):print(cuts[q],nq[q],'%.5f %.5f %.5f %.3f'%(m[q],se[q],r[q,:NB//2].mean(),Ew[fo[q]].sum()/Ew.sum()),file=f)

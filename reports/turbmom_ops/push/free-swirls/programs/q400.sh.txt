@@ -1,0 +1,2 @@
+python run.py sync 400 16 3 800 .1 rank_400_16.npz sync_400_16.txt Z0 B30 B60 B120 C120 > sync_400.out 2>&1
+python run.py lam 400 16 2 1000 .1 rank_400_16.npz lam_400_16_r_1.txt B40 C84 D84 > lam_400_16_r_1.out 2>&1

@@ -1,0 +1,4 @@
+# live.sh tag Re K T dt cuts... : tries starts 21..24 until one lives
+tag=$1;Re=$2;K=$3;T=$4;h=$5;shift 5
+for sd in 21 22 23 24; do rm -f lam_${Re}_${K}_$tag.txt.npz
+ python run.py lam $Re $K $sd $T $h rank_${Re}_$K.npz lam_${Re}_${K}_$tag.txt "$@" > lam_${Re}_${K}_$tag.sd$sd.out 2>&1 && break; done

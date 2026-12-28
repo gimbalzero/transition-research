@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/880784028903/scratchpad/fs/run.py", line 38, in <module>
+    assert alive(a),'died'
+           ~~~~~^^^
+AssertionError: died

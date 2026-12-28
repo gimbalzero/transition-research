@@ -1,0 +1,6 @@
+import time,numpy as np,net,net2
+for Re,K in ((400,16),(900,26)):
+    A=net.Net(Re,K);B=net2.Net(Re,K);r=np.random.default_rng(0);a=A.lam()*.6+.3*A.rand(r);d=A.rand(r,4);rest=np.ones((4,)+A.mask.shape)
+    x=A.rhs2(a,d,rest);y=B.rhs2(a,d,rest);print('same',abs(x[0]-y[0]).max(),abs(x[1]-y[1]).max())
+    for S in (A,B):
+        t=time.time();[S.rhs2(a,d,rest) for _ in range(10)];print(Re,type(S).__module__,'%.2f ms per disturbance'%((time.time()-t)/50*1e3))
