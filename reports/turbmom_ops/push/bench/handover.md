@@ -52,4 +52,4 @@ So real time with such a kernel is out of reach on one machine at this size; a 3
 ## Open, for whoever wants them
 - What makes 1c's energy 22 to 31% too high at late times: not border or birth rule at a cut of 1.5; the cut makes part of it around t = 8 and isn't needed for it at t = 10.
 - Why the search for 1c's steady state stalls: kink of the cap, border or a repelling state.
-- The memory figures P, Q, K: **closed for good; the owner said no to publishing them (28 December).** RT6's state and figures are on Rosmarin's machine.
+- The memory figures P, Q, K: **closed for good; the owner said no to publishing them (28 December).** RT6's state and figures were on Rosmarin's machine, closed on 28 December with the owner's yes: RT6 can't be resumed.
