@@ -1,0 +1,170 @@
+"""The one reading, lines of twin_lines.md.  read.py.txt        (after every run of phase prod is finished)"""
+import itertools, json
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+
+MEASURES = ("d", "A", "Au", "Av", "Aw")
+SPLITS = [s for s in itertools.combinations(range(12), 6) if 0 in s]            # 462 unordered splits; the first is the true one
+assert len(SPLITS) == 462 and SPLITS[0] == tuple(range(6))
+
+
+def measures(X, Y, P, y, wy):
+    """X, Y, P: group averages (dict Ub, dU, uu, vv, ww) on the points y in (0, 1) with weights wy"""
+    return np.array([(X["Ub"] - Y["Ub"]) / P["Ub"], np.sum(wy * y * np.abs(X["dU"] - Y["dU"])) / P["Ub"]] +
+                    [np.sum(wy * np.abs(X[q] - Y[q])) / np.sum(wy * P[q]) for q in ("uu", "vv", "ww")])
+
+
+def mean(runs):
+    return {k: np.mean([r[k] for r in runs], axis=0) for k in ("Ub", "dU", "uu", "vv", "ww")}
+
+
+def test(X, Y, y, wy):
+    """X, Y: six run records each -> measures of the true split (d signed), V (95th percentile, of abs), whether it is the largest"""
+    runs = list(X) + list(Y); assert len(runs) == 12
+    P = mean(runs)
+    m = np.array([measures(mean([runs[i] for i in s]), mean([runs[i] for i in range(12) if i not in s]), P, y, wy) for s in SPLITS])
+    am = np.abs(m)
+    return dict(value=m[0], V=np.percentile(am, 95, axis=0), largest=np.all(am[0] > am[1:], axis=0))
+
+
+def deaths(group):
+    return sum(r is None for r in group)
+
+
+def read(data, y, wy):
+    """data[net][group] = six records (None: a death); a missing net: stopped or out.  -> report lines and the words"""
+    out, words, res = [], {}, {}
+    say = out.append
+    pct = lambda v: ", ".join("%s %+.3f%%" % (n, 100 * x) if n == "d" else "%s %.3f%%" % (n, 100 * x) for n, x in zip(MEASURES, v))
+
+    def pair(name, net_x, gx, net_y, gy):
+        X, Y = data.get(net_x, {}).get(gx), data.get(net_y, {}).get(gy)
+        if X is None or Y is None:
+            say("%s: not run or net stopped" % name); return None
+        if deaths(X) or deaths(Y):
+            say("%s: deaths %d of 6 and %d of 6: counts only" % (name, deaths(X), deaths(Y))); return None
+        t = res[name] = test(X, Y, y, wy)
+        say("%s: %s" % (name, pct(t["value"])))
+        say("%s: V %s; true split largest: %s" % (name, ", ".join("%.3f%%" % (100 * v) for v in t["V"]),
+                                                  " ".join("%s=%s" % (n, "yes" if b else "no") for n, b in zip(MEASURES, t["largest"]))))
+        return t
+
+    for net in ("5", "7", "9", "D"):
+        say("--- net %s" % net)
+        g = data.get(net)
+        if g is None:
+            say("stopped, out or not run"); continue
+        say("deaths: " + ", ".join("%s %d/6" % (k, deaths(v)) for k, v in g.items()))
+        if any(deaths(g[k]) for k in ("E1", "E2") if k in g):
+            say("the exact flow dies on this net: the net is out"); continue
+        ctl = "7" if net == "D" else net                         # D has no E2 and F5 of its own: those of 7x7 (choice 1)
+        passed = pair("%s E2-E1 (must pass)" % net, net, "E2", net, "E1") if net != "D" else res.get("7 E2-E1 (must pass)")
+        failed = None
+        if net != "5":
+            failed = pair("%s F5-E1 (must fail)" % net, net, "F5", net, "E1") if net != "D" else res.get("7 F5-E1 (must fail)")
+        t = pair("%s T-E1" % net, net, "T", net, "E1")
+        if t is None:
+            continue
+        for i, m in enumerate(MEASURES):
+            if passed is None or passed["largest"][i]:
+                word = "void (must pass failed or not run)"
+            elif net == "5":
+                word = "no word (no F5 on 5x5; choice 2)"
+            elif failed is None or not failed["largest"][i]:
+                word = "no word (must fail not met)"
+            elif t["largest"][i]:
+                word = "differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%, with D 4.3%)"
+            else:
+                word = "can't tell (never 'no difference'), V %.3f%%" % (100 * t["V"][i])
+                if m in ("d", "A") and t["V"][i] > .01:
+                    word += ": too blunt"
+            words[(net, m)] = word
+            say("WORD %s %s: %s" % (net, m, word))
+    say("--- the twin, over 7x7, 9x9 and D")
+    for i, m in enumerate(MEASURES):
+        ok = all(words.get((n, m), "").startswith("differs") for n in ("7", "9", "D"))
+        if ok and m == "d":
+            ok = len({np.sign(res["%s T-E1" % n]["value"][0]) for n in ("7", "9", "D")}) == 1
+        words[("all", m)] = "twin differs" if ok else "can't tell"
+        say("WORD %s: %s" % (m, words[("all", m)]))
+    say("--- reported, no words")
+    for net in ("7", "9"):
+        pair("%s F10-E1" % net, net, "F10", net, "E1")
+    say("--- n: each net's E1 against the fine exact run N")
+    for net in ("5", "7", "9"):
+        t = pair("%s E1-N" % net, net, "E1", "N", "E1")
+        if t is not None:
+            v = np.abs(t["value"])
+            words[(net, "n")] = "net adequate" if v[0] <= .01 and v[1] <= .02 and max(v[2:]) <= .10 else "on this net"
+            say("WORD n %s: %s" % (net, words[(net, "n")]))
+    say("--- motions, box")
+    t = pair("D-7 E1 (motions)", "D", "E1", "7", "E1")
+    if t is not None:
+        ok = abs(t["value"][0]) <= .0025 or abs(t["value"][0]) <= t["V"][0]
+        words["motions"] = "d within the line" if ok else "d moves with the motions"
+        say("WORD motions: " + words["motions"])
+    t = pair("B-7 E1 (box)", "B", "E1", "7", "E1")
+    if t is not None:
+        words["box"] = "in this box only" if abs(t["value"][0]) > .005 else "d holds at twice the width (.5%)"
+        say("WORD box: " + words["box"])
+    return out, words
+
+
+def reported(data, y, wy, band):
+    """signed change of T against E1 by band of y+ (its parts of d, and of the energies), and the share of -<uv> by kx"""
+    out = []
+    names = ["y+ 0-5", "5-15", "15-30", "30-60", "60-middle"]
+    for net in ("5", "7", "9", "D"):
+        g = data.get(net, {})
+        if "T" not in g or "E1" not in g or any(r is None for r in g["T"] + g["E1"]):
+            continue
+        X, Y = mean(g["T"]), mean(g["E1"]); P = mean(g["T"] + g["E1"])
+        out.append("%s T-E1 parts of d: %s" % (net, "  ".join("%s %+.3f%%" % (n, -100 * np.sum((wy * y * (X["dU"] - Y["dU"]))[band == i]) / P["Ub"])
+                                                        for i, n in enumerate(names))))
+        for q in ("uu", "vv", "ww"):
+            out.append("%s T-E1 change of %s: %s" % (net, q, "  ".join("%s %+.3f%%" % (n, 100 * np.sum((wy * (X[q] - Y[q]))[band == i]) / np.sum(wy * P[q]))
+                                                                 for i, n in enumerate(names))))
+        for gr in ("E1", "T"):
+            s = np.mean([r["uv"] for r in g[gr]], axis=0) @ wy
+            out.append("%s %s share of -<uv> by kx index 0..: %s" % (net, gr, " ".join("%.3f" % v for v in s / s.sum())))
+    return out
+
+
+def load():
+    data = {}
+    length = json.loads((w.jdir() / "length.json").read_text())
+    for net in w.NETS:
+        if (w.OUT / ("stop_" + net)).exists() or length.get(net, {}).get("out"):
+            continue
+        sim = w.channel(net); data[net] = {}
+        for g in w.GROUPS[net]:
+            data[net][g] = []
+            for i in range(6):
+                name = w.tag("prod", net, g, i)
+                if (w.OUT / (name + ".done")).read_text().strip() == "died":
+                    data[net][g].append(None); continue
+                with np.load(w.OUT / (name + ".npz.sums.npz")) as z:
+                    data[net][g].append(w.profiles(sim, z["Usum"] / int(z["n"]), z["Rsum"] / int(z["n"])))
+    return data
+
+
+def main():
+    w.cleared()
+    if (w.OUT / "read.done").exists():
+        raise SystemExit("read already: one reading")
+    length = json.loads((w.jdir() / "length.json").read_text())
+    for net in w.NETS:                                            # nothing is opened before all runs are in
+        if not (w.OUT / ("stop_" + net)).exists() and not length.get(net, {}).get("out"):
+            for g in w.GROUPS[net]:
+                for i in range(6):
+                    if not (w.OUT / (w.tag("prod", net, g, i) + ".done")).exists():
+                        raise SystemExit("not finished: " + w.tag("prod", net, g, i))
+    y, wy, band = w.quadrature(w.RE)
+    data = load()
+    out, _ = read(data, y, wy)
+    text = "\n".join(out + reported(data, y, wy, band)) + "\n"
+    (w.OUT / "reading.txt").write_text(text); (w.OUT / "read.done").write_text("read\n")
+    print(text if w.RE == 120 or w.SHORT == 1 else "dry run: the reading ran; its numbers stay in the run directory")
+
+
+if __name__ == "__main__":
+    main()

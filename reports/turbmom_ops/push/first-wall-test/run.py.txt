@@ -1,0 +1,95 @@
+"""One run: run.py.txt phase net group index.  Saves its whole state as it goes; called again it goes on bit for bit.  Prints only
+'done', 'died' or 'GUARD STOP'; every flow number stays in the sealed directory.  spin: the states of the step test; pilot; prod."""
+import sys, os, json, time, argparse
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+from b1d_row_guard import RowGuard, NearRow, Incomplete
+
+SAMPLE = .5                                                      # time units between samples
+SAVE = 10.0                                                      # time units between saves
+
+
+def lengths(phase, net):
+    """h, the end time and where the averaging starts"""
+    if phase == "spin":
+        return .0025, 100. * w.SHORT, 50. * w.SHORT
+    h = json.loads((w.jdir() / "step.json").read_text())[net]
+    if phase == "pilot":
+        return h, 300. * w.SHORT, 150. * w.SHORT
+    L = json.loads((w.jdir() / "length.json").read_text())[net]
+    return h, (L["settle"] + L["T"]) * w.SHORT, L["settle"] * w.SHORT
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("phase", choices=w.PHASES); ap.add_argument("net", choices=list(w.NETS)); ap.add_argument("group"); ap.add_argument("i", type=int)
+    ap.add_argument("--stop-at", type=float, default=None)       # for the resume check only
+    a = ap.parse_args()
+    w.cleared()
+    w.OUT.mkdir(parents=True, exist_ok=True)
+    name = w.tag(a.phase, a.net, a.group, a.i)
+    state = w.OUT / (name + ".npz"); done = w.OUT / (name + ".done"); stopped = w.OUT / ("stop_" + a.net)
+    if stopped.exists():
+        print(name, "not run: this net is stopped"); return
+    if done.exists():
+        print(name, done.read_text().strip()); return
+    if a.phase == "prod" and json.loads((w.jdir() / "length.json").read_text()).get(a.net, {}).get("out", False):
+        print(name, "not run: the exact flow died on this net in the pilot"); return
+    h, end, begin = lengths(a.phase, a.net)
+    every = int(round(SAMPLE / h)); assert abs(every * h - SAMPLE) < 1e-12
+    nsample = int(round(end / SAMPLE)); nbegin = int(round(begin / SAMPLE)); nsave = max(1, int(round(SAVE / SAMPLE)))
+    sim = w.channel(a.net)
+    term = w.set_group(sim, a.group, w.seed("signs", a.phase, a.net, a.i))
+    series = []                                                  # bulk speed at every sample
+    n = 0; Usum = np.zeros(sim.ne); Rsum = 0; dead = False
+    if state.exists():
+        sim.load(state.as_posix())
+        with np.load(str(state) + ".sums.npz") as z:
+            series = list(z["series"]); n = int(z["n"]); Usum = z["Usum"]; Rsum = z["Rsum"]; dead = bool(z["dead"])
+            assert int(z["steps"]) == sim.steps, "state and sums are from different saves"
+    else:
+        w.start(sim, w.KIND[a.i], w.seed("start", a.phase, a.net, a.group, a.i))
+
+    def save():
+        with open(str(state) + ".sums.tmp", "wb") as f:
+            np.savez(f, series=np.array(series), n=n, Usum=Usum, Rsum=Rsum, dead=dead, steps=sim.steps)
+        sim.save(str(state) + ".new")
+        os.replace(str(state) + ".sums.tmp", str(state) + ".sums.npz")
+        os.replace(str(state) + ".new", state)
+
+    glog = open(w.OUT / (name + ".guard"), "a")                   # the guard's lines carry Re_b: sealed
+    guard = RowGuard("wall-twin", log=lambda *x: print(*x, file=glog, flush=True))
+    try:
+        with guard.solve("plane", Re_tau=w.RE) as s:
+            while not dead and len(series) < nsample:
+                for _ in range(every):
+                    sim.step(dt=h, nonlinear=term)
+                E = w.energy(sim)
+                series.append(w.bulk(sim))
+                dead = not (np.isfinite(E) and .1 <= E < 1e6)
+                if len(series) > nbegin and not dead:
+                    n += 1; Usum = Usum + sim.U; Rsum = Rsum + w.outer_products(sim)
+                if len(series) % nsave == 0 or dead or len(series) == nsample:
+                    save()
+                if a.stop_at is not None and sim.t >= a.stop_at - 1e-9:
+                    save(); s.failed("stopped for the resume check"); guard.close(); return
+            if dead:
+                s.failed("died")
+            else:
+                s.result(Re_tau=w.RE, Re_b=float(np.mean(series[nbegin:])) * w.RE)
+        guard.close()
+    except (NearRow, Incomplete) as e:                           # the message may carry Re_b: to the sealed file only
+        print(type(e).__name__, e, file=glog, flush=True)
+        try:
+            guard.close(dropped="the net gives no numbers; its state is deleted")
+        except (NearRow, Incomplete) as again:
+            print(type(again).__name__, again, file=glog, flush=True)
+        stopped.write_text(name + "\n")
+        for f in (state, Path(str(state) + ".sums.npz")):
+            f.unlink(missing_ok=True)
+        print(name, "GUARD STOP (%s): net %s gives no numbers" % (type(e).__name__, a.net)); return
+    word = "died" if dead else "done"
+    done.write_text(word + "\n")
+    print(name, word)
+
+
+main()

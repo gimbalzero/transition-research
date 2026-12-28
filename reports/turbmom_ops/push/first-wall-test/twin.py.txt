@@ -1,0 +1,230 @@
+"""Adalheid: what every program of the twin run shares (lines: twin_lines.md).  Nets, groups, the signed term, starts, sums, profiles."""
+import os, sys, ctypes as ct, hashlib, json, subprocess, tempfile
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[_v] = "1"
+sys.dont_write_bytecode = True
+from pathlib import Path
+import numpy as np
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "tools"))
+from turbmom.chdns import Channel
+
+RE = float(os.environ.get("WT_RE", 90))                          # 120 only after the judge's check (see cleared() below)
+OUT = Path(os.environ.get("WT_DIR", "/home/user/wall-twin-sealed")) / ("Re%g" % RE)
+SHORT = float(os.environ.get("WT_SHORT", 1))                     # dry runs only: every duration is multiplied by this
+FRAME = 10.0
+# name: Kx, Kz, N (v motions N-3 = 16 or 24, eta motions N-2), Lz/pi
+NETS = {"5": (2, 2, 19, .5), "7": (3, 3, 19, .5), "9": (4, 4, 19, .5), "D": (3, 3, 27, .5), "N": (10, 10, 27, .5), "B": (3, 6, 19, 1.)}
+GROUPS = {"5": ("E1", "E2", "T"), "7": ("E1", "E2", "T", "F5", "F10"), "9": ("E1", "E2", "T", "F5", "F10"), "D": ("E1", "T"), "N": ("E1",), "B": ("E1",)}
+FACTOR = {"F5": 1.05, "F10": 1.1}
+KIND = ("random", "random", "rolls", "rolls", "blunted", "blunted")
+PHASES = ("spin", "pilot", "prod")
+
+
+def cleared():
+    """no run at Re_tau 120 without the file the coordinator's word puts here: the digest of hashes.txt"""
+    if RE != 120:
+        return
+    f = HERE / "cleared.txt"
+    if SHORT != 1 or not f.exists() or f.read_text().split()[0] != hashlib.sha256((HERE / "hashes.txt").read_bytes()).hexdigest():
+        raise SystemExit("Re_tau 120 isn't cleared for this program (cleared.txt)")
+    import hashes
+    hashes.check()
+
+
+def jdir():
+    """where step.json and length.json live: beside the program at 120 (they are pushed), in the run directory otherwise"""
+    return HERE if RE == 120 else OUT
+
+
+def seed(*words):
+    return int.from_bytes(hashlib.sha256(":".join(map(str, ("wall-twin",) + words)).encode()).digest()[:8], "little")
+
+
+def channel(net):
+    Kx, Kz, N, lz = NETS[net]
+    return Channel(RE, np.pi, lz * np.pi, Kx, Kz, N, frame=FRAME)
+
+
+# ---------------------------------------------------------------- the signed term
+_LIB = None
+
+
+def library():
+    global _LIB
+    if _LIB is None:
+        src = (HERE / "signed.c.txt").read_bytes()
+        build = Path(os.environ.get("WT_BUILD", Path(tempfile.gettempdir()) / "wall_twin_build")); build.mkdir(parents=True, exist_ok=True)
+        so = build / ("signed_%s.so" % hashlib.sha256(src).hexdigest()[:12])
+        if not so.exists():
+            tmp = "%s.%d" % (so, os.getpid())
+            subprocess.run(["gcc", "-O3", "-march=native", "-fPIC", "-shared", "-x", "c", "-", "-o", tmp], input=src, check=True)
+            os.replace(tmp, so)
+        _LIB = ct.CDLL(str(so))
+        _LIB.signed_cross.restype = None
+    return _LIB
+
+
+def waves(Kx, Kz):
+    return [(i, j) for i in range(-Kx, Kx + 1) for j in range(-Kz, Kz + 1)]
+
+
+def trio_key(a, b, c):
+    """the same for the trio and its mirror image (all three waves negated), whatever the order"""
+    legs = (a, b, c)
+    return min(tuple(sorted(legs)), tuple(sorted((-x, -y) for x, y in legs)))
+
+
+def draw(sign_seed):
+    """one random sign a trio, drawn when first met"""
+    rng = np.random.default_rng(sign_seed); table = {}
+
+    def f(key):
+        if key not in table:
+            table[key] = 1.0 if rng.integers(2) else -1.0
+        return table[key]
+    return f
+
+
+def hook(Kx, Kz, factor):
+    """nonlinear= for Channel.step.  factor(trio key) multiplies every trio of three swirls; a trio with the mean as a leg keeps 1."""
+    S = waves(Kx, Kz); at = {w: n for n, w in enumerate(S)}
+    p_, q_, s_, pos = [], [], [], [0]
+    for l in range(2 * Kz + 1):                                   # the stored waves, in chdns' order [l, m]
+        for m in range(Kx + 1):
+            j = l if l <= Kz else l - 2 * Kz - 1
+            for p in S:
+                q = (m - p[0], j - p[1])
+                if q not in at:
+                    continue
+                legs = ((-m, -j), p, q)
+                p_.append(at[p]); q_.append(at[q]); s_.append(1.0 if (0, 0) in legs else factor(trio_key(*legs)))
+            pos.append(len(p_))
+    p_, q_ = np.array(p_, np.int32), np.array(q_, np.int32)
+    s_, pos = np.array(s_), np.array(pos, np.int64)
+    gi = np.array([((j if i >= 0 else -j) % (2 * Kz + 1)) * (Kx + 1) + abs(i) for i, j in S], np.int32)
+    neg = np.array([i < 0 for i, j in S], np.int32)
+    lib = library(); work = {}
+    P = lambda a: a.ctypes.data_as(ct.c_void_p)
+
+    def fn(sim, uh, oh, H):
+        if sim.nq not in work:
+            work[sim.nq] = np.empty(12 * len(S) * sim.nq)
+        assert uh.shape == (3, sim.nq, 2 * Kz + 1, Kx + 1) and uh.flags.c_contiguous and H.flags.c_contiguous
+        lib.signed_cross(ct.c_long(len(S)), ct.c_long(sim.nq), ct.c_long(sim.nz * sim.nx), P(uh), P(oh), P(H), P(gi), P(neg), P(pos),
+                         P(p_), P(q_), P(s_), P(work[sim.nq]))
+    return fn
+
+
+def set_group(sim, group, sign_seed):
+    """the nonlinear= of a group: exact and F by chdns' own kernel (F: its class weights), T by the signed sum"""
+    if group == "T":
+        return hook(sim.Kx, sim.Kz, draw(sign_seed))
+    if group in FACTOR:
+        cls = np.where(sim.k2 == 0, 0, 1)
+        w = np.ones((2, 2, 2)); w[1, 1, 1] = FACTOR[group]
+        sim.set_classes(cls, w)
+    return None
+
+
+# ---------------------------------------------------------------- starts
+def start(sim, kind, s):
+    """A random in all motions of all waves, E = 10; B rolls (kx = 0, wall-normal) with a little noise, E = 3; C random, E = 30, with a
+    blunted made-up mean.  E = int over the gap of <u_i u_i>.  Mean laminar unless said."""
+    r = np.random.default_rng(s); Kz = sim.Kz
+    for c in (sim.a, sim.b):
+        x = (r.standard_normal(c.shape) + 1j * r.standard_normal(c.shape)) * np.exp(-np.arange(len(c)) / 3.)[:, None, None]
+        if kind == "rolls":
+            y = .01 * x
+            if c is sim.a:
+                y[:2, :, 0] += x[:2, :, 0]
+            x = y
+        x[:, 0, 0] = 0
+        x[:, :Kz:-1, 0] = np.conj(x[:, 1:Kz + 1, 0])
+        c[:] = x
+    E = {"random": 10., "rolls": 3., "blunted": 30.}[kind]
+    f = np.sqrt(E / energy(sim))
+    sim.a *= f; sim.b *= f
+    if kind == "blunted":
+        sim.set_mean(lambda y: .3 * RE / 2 * (1 - y ** 8))
+    else:
+        sim.set_mean(lambda y: RE / 2 * (1 - y ** 2))
+
+
+def energy_by_wave(sim):
+    """int over the gap of <u_i u_i>, wave by wave, the mean left out"""
+    e = 4 * sim.weight * sim.energy_by_wave()[0]
+    e[0, 0] = 0
+    return e
+
+
+def energy(sim):
+    return float(energy_by_wave(sim).sum())
+
+
+def outer(sim):
+    """the energy of the outermost waves of the net"""
+    e = energy_by_wave(sim)
+    mask = np.zeros(e.shape, bool); mask[:, sim.Kx] = True; mask[np.abs(sim.l) == sim.Kz, :] = True
+    return float(e[mask].sum())
+
+
+def bulk(sim):
+    return float(.5 * sim.basis.int_chi @ sim.U)
+
+
+# ---------------------------------------------------------------- sums and profiles
+def outer_products(sim):
+    """[l, m, j, j']: c c^H of every wave, c = (a, b): every second moment at every height follows from their average"""
+    c = np.concatenate([sim.a, sim.b], 0).transpose(1, 2, 0)
+    R = c[:, :, :, None] * np.conj(c[:, :, None, :])
+    R[0, 0] = 0
+    return R
+
+
+BANDS = (0, 5, 15, 30, 60, None)                                 # y+, the last one ends at the middle
+
+
+def quadrature(Re, n=60):
+    """points y in (0, 1), weights and the band of each point: Gauss rules band by band (y+ = Re (1 - y))"""
+    g, w = np.polynomial.legendre.leggauss(n)
+    edges = [1 - (Re if b is None else b) / Re for b in BANDS]
+    y, wy, band = [], [], []
+    for i in range(len(edges) - 1):
+        lo, hi = edges[i + 1], edges[i]
+        y.append(lo + (hi - lo) * (g + 1) / 2); wy.append(w * (hi - lo) / 2); band.append(np.full(n, i))
+    return np.concatenate(y), np.concatenate(wy), np.concatenate(band)
+
+
+def profiles(sim, U, R):
+    """from the average mean coefficients U and average outer products R: folded on y > 0: dU/dy, <u^2>, <v^2>, <w^2>, -<uv> by kx"""
+    y, _, _ = quadrature(RE)
+    out = {}
+    for sign in (1, -1):
+        psi, dpsi, _, chi, dchi = sim.basis.at(sign * y)
+        nv, ne = sim.nv, sim.ne
+        k2 = np.where(sim.k2 == 0, 1, sim.k2)
+        kx = sim.kx[None, :] * np.ones((sim.nz, 1)); kz = sim.kz[:, None] * np.ones((1, sim.nx))
+        uu, vv, ww = (np.zeros(len(y)) for _ in range(3)); uv = np.zeros((sim.nx, len(y)))
+        for l in range(sim.nz):
+            for m in range(sim.nx):
+                if l == 0 and m == 0:
+                    continue
+                # rows: the point; columns: the coefficients (a, b)
+                Fu = np.concatenate([1j * kx[l, m] * dpsi, -1j * kz[l, m] * chi], 1) / k2[l, m]
+                Fv = np.concatenate([psi, np.zeros((len(y), ne))], 1)
+                Fw = np.concatenate([1j * kz[l, m] * dpsi, 1j * kx[l, m] * chi], 1) / k2[l, m]
+                G = R[l, m]; wt = sim.weight[0, m]
+                Gu = Fu @ G
+                uu += wt * np.real(np.einsum("qj,qj->q", Gu, Fu.conj()))
+                uv[m] -= wt * np.real(np.einsum("qj,qj->q", Gu, Fv.conj()))
+                vv += wt * np.real(np.einsum("qj,qj->q", Fv @ G, Fv.conj()))
+                ww += wt * np.real(np.einsum("qj,qj->q", Fw @ G, Fw.conj()))
+        out[sign] = (dchi @ U, uu, vv, ww, uv)
+    a, b = out[1], out[-1]
+    return dict(Ub=float(.5 * sim.basis.int_chi @ U), dU=(a[0] - b[0]) / 2, uu=(a[1] + b[1]) / 2, vv=(a[2] + b[2]) / 2,
+                ww=(a[3] + b[3]) / 2, uv=(a[4] - b[4]) / 2)
+
+
+def tag(phase, net, group, i):
+    return "%s_%s_%s_%d" % (phase, net, group, i)
