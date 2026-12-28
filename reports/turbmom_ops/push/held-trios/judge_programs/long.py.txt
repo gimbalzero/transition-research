@@ -1,0 +1,19 @@
+"""long.py file dt T cap [Lm]: R held, own march; kinds held, exchange, split by trio, swing"""
+from prog import *
+a=sys.argv;fn,dt,T,kd=a[1],float(a[2]),float(a[3]),a[4];Lm=int(a[5]) if len(a)>5 else 32;name=a[6] if len(a)>6 else 'S5'
+R=np.load(fn)['R'];s=Net(name,6,.005,Lm=Lm,Mf=1200 if Lm==32 else 1600);s.nu0=.005;F=stir(s);J=int(round(T/dt/8))*8;t0=time.time();o=march(s,R,T,J,kd,keep=2);Y=o['Y'];f=lambda v:' '.join('%.2g'%x for x in np.atleast_1d(v))
+np.savez(a[-1],G=o['G'][::8],h=o['h'][-1],Y=Y[::4],dt=dt)
+J=len(Y)-1;print(fn.split('/')[-1],'step',dt,'to age',J*o['dt'],'cap',kd,'L',Lm,'sec',round(time.time()-t0));p,w=kinds(s,o['G'],R);m=(len(p)-1)//8
+for i in (1,2,4,6,8):print('  age %.0f in-plane'%(i*T/8),f(p[i*m]),'| spanwise',f(w[i*m]),'| residual %.1e'%resid(s,R,Y[i*J//8],F))
+for x,y in ((1,2),(2,4),(4,8)):
+    r=read(s,Y[x*J//8:y*J//8+1]);print('  exchange departs over %.0f-%.0f: %.2e, by wave'%(x*T/8,y*T/8,r[0]),f(r[1]))
+print('  capped share of steps',f(o['act']),'| growth of blocks',[(k,'%.3f %.3f'%tuple(np.linalg.eigvals((s.L[j]+o['h'][-1][j])[b,b]).real.max() for b in (slice(0,6),slice(6,12)))) for j,k in enumerate(s.nud) if k[1]==0])
+# swing: sum over late stretch of largest element
+for k in ((1,0),(2,0),(3,0)):
+    if k not in s.nud:continue
+    j=s.nud.index(k);d=np.diff(Y[J//2:,j],axis=0).reshape(J-J//2,-1)/o['dt'];i=abs(d).mean(0).argmax();c=d[:,i];z=np.fft.fft(c*np.hanning(len(c)),8*len(c));fr=np.fft.fftfreq(8*len(c),o['dt'])*2*np.pi;b=abs(d);print('  ',k,'rate swings at %.3f'%fr[abs(z).argmax()],'element',(i//12,i%12),'amplitude in four quarters',f([abs(c[q*len(c)//4:(q+1)*len(c)//4]).mean() for q in range(4)]),'share of rate in spanwise-spanwise block %.6f'%np.sqrt((abs(d.reshape(-1,12,12)[:,6:,6:])**2).sum()/(b**2).sum()))
+g,l=s.exch(o['G'][-1],R,split=True);v={}
+for t,(j,pp,q) in enumerate(s.tr):
+    K=tuple(sorted(s.nud[s.ix[i][0]] for i in (s.nud[j],pp,q)));v[K]=v.get(K,0)+(abs(g[t]+l[t])**2).sum()
+print('  largest trios left',[(K,'%.1e'%np.sqrt(x)) for K,x in sorted(v.items(),key=lambda u:-u[1])[:3]],'|Y|','%.3g'%s.nm(Y[-1]))
+

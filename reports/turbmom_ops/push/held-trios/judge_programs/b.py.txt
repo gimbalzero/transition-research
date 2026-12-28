@@ -1,0 +1,17 @@
+"""Question B from the item's saved states: exchange X=-(LR+RL^H)-F with my own L and F, floor x f against x 1 at the same step; and step-to-zero estimates"""
+from prog import *
+NETS['N1']=([(0,1),(0,2),(1,0),(1,1),(1,-1)],(.5,1.));NETS['N2']=([(0,1),(0,2),(1,0),(1,1),(1,-1),(1,2),(1,-2)],(.6,1.2))
+D='/tmp/claude-0/s/755704392552/scratchpad/adelgard.vu3CmP/out/'
+for nm,N,nu in (('N1',5,.005),('N1',6,.002),('N2',5,.005)):
+    s=Net(nm,N,nu,Lm=4);s.nu0=nu;F=stir(s)
+    def X(R):
+        l=s.L@R;return -(l+H(l))-F
+    for K in ('B','BP'):
+        d={}
+        for sd in '12':
+            g=lambda f:np.load(D+f'{K}_{nm}_{N}_{nu:g}_{f}_{sd}.npz')['R']
+            for f in ('0.5','2'):
+                try:a,b=X(g('1')),X(g(f))
+                except FileNotFoundError:continue
+                d[sd,f]=s.nm(b-a)/s.nm(a);print(nm,N,nu,K,'step/'+sd,'floor x',f,'%.4f worst %.4f'%(d[sd,f],(s.wn(b-a)/s.wn(a)).max()))
+        if ('2','2') in d:a,b=d['1','2'],d['2','2'];print('    step to zero: first order %.4f, second order %.4f'%(2*b-a,(4*b-a)/3))

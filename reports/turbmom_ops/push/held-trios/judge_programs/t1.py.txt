@@ -1,0 +1,5 @@
+from prog import *
+t0=time.time();z=np.load('/tmp/claude-0/s/755704392552/scratchpad/adelgard.vu3CmP/out/F_S5_6_0.005_0.3_I_1.npz');R=z['R'];print({k:(z[k].shape,float(z[k]) if z[k].ndim==0 else '') for k in z.files})
+s=Net('S5',6,.005);s.nu0=.005;print(s.nud,'build',time.time()-t0,'herm',abs(R-H(R)).max(),'least',min(np.linalg.eigvalsh(r)[0]/np.linalg.eigvalsh(r)[-1] for r in R))
+F=stir(s);ga,lo=s.exch(np.broadcast_to(np.eye(12)+0j,R.shape),R);y=ga+lo;t=np.einsum('kii->k',y).real;print('energy per trio sum',abs((s.mult*t).sum())/(s.mult*abs(t)).sum())
+t0=time.time();o=march(s,R,30,240);print('sec',time.time()-t0,'residual at 30',resid(s,R,o['Y'][-1],F),'e',kinds(s,o['G'][-1],R))

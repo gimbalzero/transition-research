@@ -2044,3 +2044,11 @@ so couplings commute, up to the damage, for any number of copies. A common speed
 **What broke.** "Pairs alone, harmless carrying, exact first slope: two of three" holds for frozen copies, not for averages with a trio memory. "Forgetting is a force's average with itself": a slaved swirl then gets a third.
 **What it taught.** (1) Possible R needs a sign on the trio's memory, not a system behind it. (2) Slow riding cancels only among neighbouring trios. (3) The proof and the slaved swirl pull at one term, X(b.X).
 (`push/trio-memory/page.md`; goes to a judge.)
+
+## Audit of the held trios (Ortlind, judge, 28 December 2026)
+**Question.** Is the swing of the exchange with the last age real, and on how many nets?
+**Reasoning.** Own program, own solutions at half step and with a cap in another measure: the in-plane motion of wave (2,0) stays held at about .15 beside a spanwise one, and the exchange swings by .07 to .1% (worst wave .3 to .5%) to age 176.
+**Outcome.** *Audited.* Real on one net. The entry of 28 December said two nets; the second isn't settled late, so it is withdrawn as a second case. Over 99.9% of the late swing is spanwise with spanwise.
+**What broke.** "On two nets." "Pressure forgetting always settles when the partner varies along the stream": no decision.
+**What it taught.** A cap leaves a small, lasting trace that no last age removes: one more reason to look for a memory without one.
+(`judge/push_held_trios_audit.md`)

@@ -1,4 +1,4 @@
-**Status (coordinator, 28 December 2026):** stored word for word. Question A: readings, no lined verdict (the author's own control went wrong). Question B: by lines fixed first. One hand, small nets, unjudged; audit asked of Ortlind.
+**Status (coordinator, 28 December 2026):** stored word for word. Question A: readings, no lined verdict (the author's own control went wrong). Question B: by lines fixed first. **AUDITED (Ortlind, [report](../../judge/push_held_trios_audit.md), whose wordings bind): upheld with limits.** Holds on one net (S5), not two; "h settles" is no decision; 1B as printed is a reading, not a verdict.
 
 EXAMINER REPORT  mode=LINE, then EXAMINE  commit=8d2c70eb0e84e5e409ef9c476ceb261ad7180485
 # Does the exchange exist without a last age where whole trios can be held? And does 1B rest on its floor? (Adelgard, 28 December 2026)

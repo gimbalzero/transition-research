@@ -1,0 +1,12 @@
+"""three spanwise legs: coefficients; h with held partners from the saved late answers: height grid against moments; frequencies against k_x U(centre)"""
+from prog import *
+s=Net('S5',6,.005);N=6;mx=lambda A:abs(A).max();o={}
+for t,(j,p,q) in enumerate(s.tr):
+    if s.nud[j][1]==0 and p[1]==0 and q[1]==0:
+        A,B=s.Nk[t],s.Np[t];o[s.nud[j],p,q]=[mx(A[N:,N:,N:]),mx(B[N:,N:,N:]),mx(A[:N,N:,N:]),mx(A[N:,:N,N:]),mx(A[:N,:N,:N]),mx(A[N:,:N,:N])]
+for k,v in o.items():print(k,'www %.0e (partner %.0e), plane from ww %.0e, w from plane x w %.2g, plane x3 %.2g, w from plane x plane %.0e'%tuple(v))
+z=np.load('a1.npz');R=np.load('/tmp/claude-0/s/755704392552/scratchpad/adelgard.vu3CmP/out/F_S5_6_0.005_0.3_I_1.npz')['R'];G=z['G'];da=float(z['dt'])*16
+for k in ((1,0),(2,0)):
+    j=s.nud.index(k);A,B=G[-9:-1,j]@R[j],G[-8:,j]@R[j]
+    for nm,b in (('plane',slice(0,N)),('spanwise',slice(N,None))):
+        c=np.array([np.vdot(x[b],y[b])/np.sqrt(np.vdot(x[b],x[b]).real*np.vdot(y[b],y[b]).real) for x,y in zip(A,B)]);print(k,nm,'phase over',da,np.round(np.angle(c),3),'match',np.round(abs(c),4),'| k_x U centre %.3f'%(s.K(k)[0]*3))

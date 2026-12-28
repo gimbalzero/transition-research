@@ -1,0 +1,8 @@
+round 0 residual 2.69e-03 moved 0.0000 sec 114
+round 1 residual 2.29e-03 moved 0.0024 sec 139
+round 2 residual 1.49e-03 moved 0.0030 sec 123
+round 3 residual 1.05e-03 moved 0.0040 sec 127
+round 4 residual 8.44e-04 moved 0.0045 sec 114
+round 5 residual 7.00e-04 moved 0.0050 sec 142
+round 6 residual 5.78e-04 moved 0.0055 sec 135
+round 7 residual 4.45e-04 moved 0.0057 sec 112

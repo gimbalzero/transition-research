@@ -1,0 +1,13 @@
+s5R2.npz step 0.125 to age 176.0 cap R L 32 sec 231
+  age 22 in-plane 3.5e-07 1.3e-07 0.0063 9e-07 3.3e-08 0.058 0.0049 | spanwise 2.8e-05 3.2e-05 0.027 1.8e-05 2.4e-06 0.02 0.0072 | residual 1.1e-04
+  age 44 in-plane 4.5e-11 1.2e-10 0.0025 5.4e-09 8.7e-13 0.14 0.013 | spanwise 6.4e-09 1.7e-08 0.04 8.5e-08 8.3e-11 0.02 0.073 | residual 1.1e-04
+  age 88 in-plane 2.6e-18 6.4e-17 0.00072 2.9e-14 3.1e-21 0.15 0.01 | spanwise 3.4e-16 8.4e-15 0.04 3e-13 2.7e-19 0.02 0.074 | residual 1.2e-04
+  age 132 in-plane 1.4e-25 2.5e-23 0.00032 1.8e-19 5.8e-30 0.15 0.012 | spanwise 1.8e-23 3e-21 0.04 1.6e-18 5e-28 0.02 0.078 | residual 1.2e-04
+  age 176 in-plane 5.4e-33 7.2e-30 0.00023 7.4e-25 1.1e-38 0.15 0.012 | spanwise 8.2e-31 1e-27 0.04 7.4e-24 9.9e-37 0.02 0.077 | residual 1.1e-04
+  exchange departs over 22-44: 7.61e-04, by wave 0.00011 0.00014 0.0035 6.7e-05 7.8e-07 0.00042 0.00012
+  exchange departs over 44-88: 7.09e-04, by wave 1.9e-06 3.9e-06 0.0032 7.9e-06 8.9e-10 0.00018 6.7e-06
+  exchange departs over 88-176: 7.03e-04, by wave 5.2e-10 1.9e-09 0.0032 1.4e-08 3e-17 0.00011 1.3e-08
+  capped share of steps 0.012 0.0078 0.96 0.0092 0.0078 0.96 0.91 | growth of blocks [((1, 0), '-0.002 0.359'), ((2, 0), '0.167 1.235')]
+   (1, 0) rate swings at 0.419 element (np.int64(8), np.int64(6)) amplitude in four quarters 8e-06 7.9e-06 7.8e-06 7.8e-06 share of rate in spanwise-spanwise block 1.000000
+   (2, 0) rate swings at 0.527 element (np.int64(7), np.int64(7)) amplitude in four quarters 2.4e-07 1.9e-07 1.6e-07 1.5e-07 share of rate in spanwise-spanwise block 1.000000
+  largest trios left [(((1, 0), (1, 0), (2, 0)), '2.4e-05'), (((1, 0), (1, 1), (2, 1)), '3.1e-15'), (((0, 2), (2, 1), (2, 1)), '6.4e-17')] |Y| 0.219

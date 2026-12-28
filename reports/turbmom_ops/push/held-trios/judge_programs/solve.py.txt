@@ -1,0 +1,17 @@
+"""solve.py in dt T rounds out name cap: own implicit steps on 0=LR+RL^H+X+F"""
+from prog import *
+from scipy.linalg import solve_continuous_lyapunov as ly
+a=sys.argv;R=np.load(a[1])['R'];dt=float(a[2]);T=float(a[3]);s=Net(a[6],6,.005);s.nu0=.005;F=stir(s);R0=R;J=int(round(T/dt));tau=20.;XS=[];FS=[];kd=a[7] if len(a)>7 else 'energy';w=np.sqrt(s.mult)[:,None,None];best=9
+for r in range(int(a[4])):
+    t0=time.time();o=march(s,R,T,J,kd,keep=J);e=resid(s,R,o['Y'][-1],F);print('round',r,'residual %.2e'%e,'moved %.4f'%(s.nm(R-R0)/s.nm(R0)),'sec',round(time.time()-t0),flush=True)
+    if e<best:best=e;np.savez(a[5],R=R,res=e)
+    if e<2e-5:break
+    N=np.empty_like(R)
+    for j in range(s.nk):
+        S=o['Yg'][j]+H(o['Yg'][j])+F[j];D=o['Yl'][j]@np.linalg.inv(R[j]);N[j]=ly(s.L[j]+D-np.eye(s.n)/(2*tau),-(S+R[j]/tau))
+    N=(N+H(N))/2;XS.append(N*w);FS.append((N-R)*w);XS=XS[-5:];FS=FS[-5:];Q=N
+    if len(FS)>1:
+        d=np.array([(FS[-1]-x).ravel() for x in FS[:-1]]).T;x=np.array([(XS[-1]-x).ravel() for x in XS[:-1]]).T;ri=lambda v:np.r_[v.real,v.imag]
+        c=np.linalg.lstsq(ri(d),ri(FS[-1].ravel()),rcond=1e-8)[0];Q=(XS[-1].ravel()-x@c).reshape(R.shape)/w;Q=(Q+H(Q))/2
+        if min(np.linalg.eigvalsh(q)[0] for q in Q)<=0:Q=N
+    R=Q

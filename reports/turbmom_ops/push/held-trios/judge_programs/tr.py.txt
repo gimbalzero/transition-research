@@ -1,0 +1,10 @@
+"""does the swinging exchange move energy, or in-plane motion? last answers of a1"""
+from prog import *
+z=np.load(sys.argv[1]);R=np.load(sys.argv[2])['R'];s=Net('S5',6,.005,Lm=4);
+for i in (-12,-6,-1):
+    g,l=s.exch(z['G'][i],R);y=g+l
+    for k in ((1,0),(2,0)):
+        j=s.nud.index(k);x=y[j];x=x+H(x);print(i,k,'|rate| %.1e'%np.linalg.norm(x),'trace over size %.1e'%(abs(np.trace(x))/np.linalg.norm(x)),'in-plane part over size %.1e'%(np.linalg.norm(x[:6,:6])/np.linalg.norm(x)),'spanwise trace/size %.1e'%(abs(np.trace(x[6:,6:]))/np.linalg.norm(x)))
+Y=z['Y'];dt=float(z['dt'])*4;n=len(Y)//2;X=Y+H(Y);d=X[n:]-X[-1];print('swing over late half: energy handed (trace) over size of swing, by wave',[('%.1e'%(abs(np.einsum('tii->t',d[:,j])).max()/np.sqrt((abs(d[:,j])**2).sum((1,2))).max())) for j in range(s.nk)])
+# does it weaken? size of swing in windows of 22
+w=int(round(22/dt));j=2;print('peak-to-mean of (1,0) by windows of 22:',['%.2e'%(np.sqrt((abs(Y[a:a+w,j]-Y[a:a+w,j].mean(0))**2).sum((1,2))).max()/np.linalg.norm(Y[-1,j])) for a in range(2*w,len(Y)-w+1,w)])

@@ -1,0 +1,10 @@
+"""control F1 with my program: made-up state II on S1, 4 motions, nu .005, extra growth g on (1,0),(2,0),(3,0)"""
+from prog import *
+from scipy.linalg import expm
+b=Net('S1',4,.02,Lm=4);R=[]
+for j,k in enumerate(b.nud):
+    kx,kz=b.K(k);k2=kx*kx+kz*kz;l=b.Lv[j]/.02;l=(l+H(l))/2;r=k2*np.exp(-k2/2)*expm(.05*l)*(3 if kx==0 else 1);S=expm(.8*(b.L[j]-b.Lv[j]));R.append(S@r@H(S))
+R=np.array(R);R=(R+H(R))/2;R*=6/(b.mult*np.einsum('kii->k',R).real).sum()
+s=Net('S1',4,.005);L0=s.L.copy()
+for g,T,J in ((1.,64,640),(3.,64,1280)):
+    s.L=L0+np.array([g*(k[1]==0)*np.eye(8) for k in s.nud]);t0=time.time();o=march(s,R,T,J,keep=J);r=read(s,o['Y'][J//2:]);p,w=kinds(s,o['G'][-1],R);print('growth',g,'exchange departs over 32-64: %.4f, worst wave %.4f'%(r[0],r[1].max()),'survivors',[(k,'plane %.1e span %.1e'%(p[j],w[j])) for j,k in enumerate(s.nud) if k[1]==0],'sec',round(time.time()-t0),flush=True)
