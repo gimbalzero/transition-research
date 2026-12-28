@@ -1,0 +1,38 @@
+import numpy as np, itertools, sys
+sys.path.insert(0,'rep')
+# 1 alternating part of strengths falling as 1/m
+def bot(f,l,end):
+    th=end
+    for a,b in zip(f[::-1],l[::-1]): th=1/(b+a*th)
+    return th
+for c in(0,.5,-.5):
+    print("f=m(1+c(-1)^m/m), c",c,[(M,round(bot(f:=np.array([m+c*(-1)**m for m in range(3,3+M)]),0*f,1/np.sqrt(f[-1])),4)) for M in(4,5,64,65,1024,1025,16384)])
+print("alternating by fixed share .2:",[(M,round(bot(f:=np.array([m*(1+.2*(-1)**m) for m in range(3,3+M)]),0*f,1/np.sqrt(f[-1])),6)) for M in(4,16,64,256)])
+# with loss: any end ratio converges
+for lam in(.1,.03): print("loss",lam,"end ratio 1, 4/3, 10:",[(M,[round(bot(np.arange(3,3+M)*1.,lam*np.arange(3,3+M),np.sqrt(r/(M+2)))/bot(np.arange(3,9000)*1.,lam*np.arange(3,9000),0),4) for r in(1,4/3,10)]) for M in(4,16,64,256)])
+# 2 degrees reached from one trio: n.grad on He1He1He1 and on He_m, energies unequal, whitened coeff be_i
+import itertools
+def act(p,be): # p dict (n1,n2,n3)->coef in orthonormal-less He basis
+    o={}
+    for n,cf in p.items():
+        for i in range(3):
+            if n[i]==0: continue
+            j,k=[x for x in range(3) if x!=i]
+            for dj,cj in((1,1),(-1,n[j])):
+                for dk,ck in((1,1),(-1,n[k])):
+                    m=list(n);m[i]-=1;m[j]+=dj;m[k]+=dk
+                    if min(m)<0: continue
+                    o[tuple(m)]=o.get(tuple(m),0)+cf*n[i]*cj*ck*be[i]
+    return {k:v for k,v in o.items() if abs(v)>1e-12}
+for be in((.5,.7,-1.2),(.9,.7,-1.2)):
+    o=act({(1,1,1):1.},be);print("sum be",sum(be),"X ->",o); q=act({k:v for k,v in o.items() if sum(k)==4},be);print("   fours ->",{d:round(sum(abs(v) for k,v in q.items() if sum(k)==d),3) for d in(1,3,5)})
+# 3 asymmetry of f on page's nets
+from importlib import import_module
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): B=import_module('budget')
+rng=np.random.default_rng(7);as_=[];both=0
+for s in range(400):
+    A=[]
+    for t in B.TET: a=rng.normal(size=3);a-=a.mean();A.append(a)
+    E=np.exp(rng.normal(size=6)*1.);b,m,f,om=B.one(A,E,B.TET,B.X6,B.W6);as_.append(np.abs(f-f.T).max()/np.abs(f).max())
+print("f asymmetry, median, max, nets above 1%:",np.median(as_),max(as_),(np.array(as_)>.01).sum())

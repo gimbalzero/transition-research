@@ -1,5 +1,6 @@
 # How long a disturbance remembers, and which demands go together (Irmtrud, 28 December 2026)
-Read at c3aaf3c1. **One hand, screen-grade, made-up nets, unjudged.** No scored flow, no measured number, nothing fitted.
+Read at c3aaf3c1. **JUDGED (Adelswind, [report](../../judge/push_disturbers_derivation.md), whose wordings bind): (1) sound with limits; the ladder (2) sound only where no energy is exchanged; L, G1, G, H are hints. Unsound as worded: "any three of four" (two triples are shown), G1's proof beyond one trio, G1's accuracy row (run with rho = 0).**
+**Before the ruling: one hand, screen-grade, made-up nets.** No scored flow, no measured number, nothing fitted.
 
 ## In five lines
 1. **The ratio isn't one number, and no finite count of exact Gaussian averages can give it.** Exact cases: 1.556 (equal strangers), without limit (disturbers that forget fast), irrelevant or 2 (slaved swirl, by form).

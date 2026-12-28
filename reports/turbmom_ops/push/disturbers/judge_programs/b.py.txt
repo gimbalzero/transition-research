@@ -1,0 +1,40 @@
+# own march of form B, one trio. f=-8(A1A2E3+..), S=sum A_iE_jE_k polynomials, so nothing is singular at E=0.
+# V1 f at birth of the disturbance (page) V2 f at birth of the trio V3 whole memory frozen at birth values V4 as V1, disturbance memory whitened
+import numpy as np, sys
+def f(A,E): return -8*(A[0]*A[1]*E[2]+A[0]*A[2]*E[1]+A[1]*A[2]*E[0])
+def S(A,E): return A[0]*E[1]*E[2]+A[1]*E[0]*E[2]+A[2]*E[0]*E[1]
+def march(A,E0,d,T,h,v,stop=True):
+    n=int(round(T/h));D=d.sum();th=np.zeros((n+1,n+1));E=np.zeros((n+1,3));E[0]=E0;s=np.zeros(n+1);ff=np.zeros(n+1);Tt=np.zeros(n+1);G=np.zeros((n+1,n+1))
+    th[0,0]=1;s[0]=S(A,E0);ff[0]=f(A,E0);w=np.zeros(n+1)
+    for i in range(1,n+1):
+        # trapezoid in t, implicit by iteration (4 sweeps); convolution trapezoid in r
+        E[i]=E[i-1];th[i,:i]=th[i-1,:i];th[i,i]=1
+        for it in range(5):
+            s[i]=S(A,E[i]);ff[i]=f(A,E[i])
+            P=np.abs(E[:i+1].prod(1)); q=np.sqrt(P/P[-1]) if v==4 else np.ones(i+1)
+            row=th[i,:i+1]*q
+            if v in(1,4): row=row*ff[:i+1]
+            c=h*(row@th[:i+1,:i+1]) - h/2*(row*np.diag(th)[:i+1]) - h/2*row[i]*th[i,:i+1]
+            if v in(2,3): c=c*ff[:i+1]
+            c[i]=0;G[i,:i+1]=-D*th[i,:i+1]-c
+            th[i,:i]=th[i-1,:i]+h/2*(G[i-1,:i]+G[i,:i]);
+            Tt[i]=h*(th[i,:i+1]@s[:i+1]-.5*th[i,0]*s[0]-.5*s[i])
+            E[i]=E[i-1]+h/2*(-2*d*(E[i-1]+E[i])+2*A*(Tt[i-1]+Tt[i]))
+        if stop and (E[i].min()<=0 or not np.isfinite(E[i]).all()):
+            k=E[i].argmin();return h*(i-1+E[i-1,k]/(E[i-1,k]-E[i,k])),E[:i+1],Tt[:i+1],k
+    return None,E,Tt,E.min(0).argmin()
+def draws(A,E0,d,T,h=.01,N=50000,seed=77):
+    r=np.random.default_rng(seed);u=r.normal(size=(3,N))*np.sqrt(E0)[:,None];o=[(u*u).mean(1)]
+    g=lambda u:np.stack([A[0]*u[1]*u[2],A[1]*u[2]*u[0],A[2]*u[0]*u[1]])-d[:,None]*u
+    for i in range(int(round(T/h))):
+        a=g(u);b=g(u+h/2*a);c=g(u+h/2*b);e=g(u+h*c);u=u+h/6*(a+2*b+2*c+e);o.append((u*u).mean(1))
+    return np.array(o)
+A=np.array([-0.25096018,1.,-0.74903982]);A-=A.mean();E0=np.array([0.17797541,2.75250668,0.06951791]);d=np.array([0.34681815,0.00129467,0.23089102])
+if __name__=='__main__':
+    o=draws(A,E0,d,40,N=20000,h=.02);print("draws min energy to 5,10,40",o[:251].min(),o[:501].min(),o.min(0),"E at 2.6",o[130])
+    for v in(1,2,4):
+        for h in(.05,.025,.0125,.00625):
+            r=march(A,E0,d,5,h,v);print("V",v,"h",h,"zero at",r[0],"swirl",r[3],"minE",r[1].min(),"T end",r[2][-1],"f start,end",f(A,E0),f(A,r[1][-1]))
+    r=march(A,E0,d,5,.0125,1,stop=False);print("V1 past zero: t,E,T",[(t,np.round(r[1][int(t/.0125)],3),round(r[2][int(t/.0125)],3)) for t in(1,2,2.5,2.75,3,3.5,4,5)])
+    print("draws E same t",[(t,np.round(o[int(t/.02)],3)) for t in(1,2,2.5,3,4,5)])
+    r=march(A,E0,0*d,8,.025,1);print("same start no loss: zero",r[0],"min",r[1].min(0))

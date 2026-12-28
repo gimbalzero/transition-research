@@ -2097,3 +2097,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "As long as the trio" as a law at rung three. "B probably keeps R possible." The least-told density at rung four, at once.
 **What it taught.** (1) The ratio is an output. (2) A slaved swirl belongs to a leg, energy to the trio; that is where the demands pull apart. (3) Energy keeping gives a weaker sign than positive type, and it is true for one trio.
 (`push/disturbers/page.md`; goes to a judge.)
+
+## Ruling on a trio's disturbers (Adelswind, judge, 28 December 2026)
+**Question.** Is the ladder exact, does form L remove the hidden number, and does form B empty a swirl?
+**Reasoning.** The two-neighbour chain Theta_m = 1/(l_m + f_m Theta_{m+1}) needs sum beta_i = 0 in every trio, and then b = 0: nothing is exchanged. Otherwise rung m is also tied to rung m-3, and the rungs are matrices. B at the page's start, second program: zero at t = 2.597 to 2.594 for four steps; draws keep the swirl at 1.25.
+**Outcome.** *Judged.* The order budget (1) and the bounds with loss stand. Form L is a hint without an equation for exchange; its step count is a numerical limit only with loss or once smooth growth is shown, and an odd-even swing spoils it. B's zero is real for one reading of "as long as the trio" in a changing flow; another reading has no zero there, but has one at other starts. So B, marched, doesn't guarantee possible energies; nothing is earned about settled B.
+**What broke.** "Any three of four": two triples are shown. "One number per rung."
+**What it taught.** (1) A closure written for a steady state isn't yet one for a changing flow: the step between is a choice. (2) A ladder shown where nothing is exchanged says nothing yet about exchange.
+(`judge/push_disturbers_derivation.md`)

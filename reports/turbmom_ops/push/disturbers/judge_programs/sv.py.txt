@@ -1,0 +1,25 @@
+import numpy as np,time,warnings;warnings.filterwarnings('ignore')
+from b import march,draws
+t0=time.time()
+# page's own 24+24 starts: miss, both readings
+r=np.random.default_rng(11);te=np.linspace(0,5,101)
+for loss in(0.,.3):
+    er={1:[],4:[]};z={1:[],4:[]}
+    for k in range(24):
+        A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E0=np.exp(r.normal(size=3));E0*=3/E0.sum();d=loss*r.uniform(0,2,3)
+        tr=draws(A,E0,d,5,h=.05,N=20000)
+        for v in er:
+            q,E,T,_=march(A,E0,d,5,.05,v);n=len(E);
+            if q:z[v].append((k,round(q,2)))
+            er[v].append(np.sqrt(((E-tr[:n])**2).sum(1).mean()/((tr[:n]-E0*np.exp(-2*np.outer(te[:n],d)))**2).sum(1).mean()))
+    print("page starts loss",loss,{v:(round(np.median(er[v]),3),round(max(er[v]),2),z[v]) for v in er},flush=True)
+r=np.random.default_rng(4321)
+for loss in(0.,.3,1.):
+    c={1:0,4:0};ex=[];N=120
+    for k in range(N):
+        A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E0=np.exp(r.normal(size=3));E0*=3/E0.sum();d=loss*r.uniform(0,2,3)
+        for v in c:
+            q=march(A,E0,d,6,.05,v)[0]
+            if q:
+                q2=march(A,E0,d,q+.4,.02,v)[0]; c[v]+=q2 is not None; ex.append((v,k,round(q,3),q2 and round(q2,3)))
+    print("new starts",N,"loss",loss,"zeros",c,ex,"%.0fs"%(time.time()-t0),flush=True)
