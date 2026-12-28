@@ -28,7 +28,7 @@
 
 **So:** equal energies themselves ask nothing (exchange is zero for any g); weak exchange at leading order asks nothing; the next order near equal energies asks for a different number in each trio. The number is free or wrong, never derived. `page.md` stands, and its "made-up rates only" is mended in part: this uses real couplings, for strengths, not for r.
 
-**Checks.** Uniform energies give no exchange (1e-17). A slow disturber's whole strength falls as d² (.1165, .0293, .0073, .0018 at d = .2 to .025), its self part stays at 2.01: carrying cancels. Self part against the known loss k² b: **my 2% line was missed by sampling** (.966, then .948, .929, 1.045, each ± .08). Done afterwards without sampling: exact at 2000 points, and what scattered cancels exactly on turning about the wave (4e-16 to 3e-15).
+**Checks.** Uniform energies give no exchange (1e-17). A slow disturber's whole strength falls as d² (.1165, .0293, .0073, .0018 at d = .2 to .025), its self part stays at 2.01: carrying cancels. Self part against the known loss k² b: **my 2% line was missed by sampling** (.966, then .948, .929, 1.045, each ± .08). Done afterwards without sampling: exact at 2000 points, and what scattered cancels exactly on turning about the wave (to 3e-15).
 
 **Limits.** Many cells with delta = k² or k⁴ at Kc = 4 are too noisy to quote; all are in the log. A sharp ball of waves; one hand; first slope, or weak exchange with equal losses, not k² losses. After a first run was stopped for time I cut the sampling from 60000 to 8000 points, having seen only A.
 
