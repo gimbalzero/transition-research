@@ -1,0 +1,21 @@
+import sys,time,numpy as np
+from net import *
+Re,K,seed=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]);T=float(sys.argv[4]);h=.1
+s=Net(Re,K);rng=np.random.default_rng(seed)
+# checks: energy of the exchange, divergence, tangent
+a=.6*s.lam()+.3*s.rand(rng);P=s.phys(a);N=s.back(s.cross(P,P))
+ip=lambda a,c:(s.wt*(a.conj()*c).real.sum(0)).sum()
+d=s.rand(rng,1);one=np.ones((1,)+s.mask.shape);e=1e-6
+J=s.rhs2(a,d,one)[1][0];Jf=(s.rhs(a+e*d[0])-s.rhs(a-e*d[0]))/2/e
+print('dof',s.ndof,'grid',s.Nx,s.Ny,s.Nz,'energy err %.1e'%(ip(a,N)/np.sqrt(ip(a,a)*ip(N,N))),'div %.1e'%abs(1j*s.kx*a[0]+s.ky*a[1]+1j*s.kz*a[2]).max(),'tangent err %.1e'%(np.sqrt(s.norm2(J-Jf)/s.norm2(J))),'laminar rhs %.1e'%abs(s.rhs(s.lam())).max(),flush=True)
+t0=time.time();n=int(T/h);D=0;c=0;wave=(s.kx!=0)
+for i in range(n):
+    a=s.step(a,h)
+    if i%50==0:
+        x3=(s.wt*(abs(a)**2).sum(0)*wave).sum()
+        if x3<1e-5:print('died at t=%.0f'%(i*h));sys.exit()
+        if i*h>150:D=D+s.wt*(abs(a)**2).sum(0)*s.k2;c+=1
+sh=np.sqrt(s.k2)
+D/=D.sum();top=D[(sh>.9*K)].sum()
+eta=(s.nu**2/1)**.25 # not printed
+print('alive to %.0f; wall %.0f s; share of k^2-weighted spectrum above .9K: %.1e; above K/2: %.1e'%(T,time.time()-t0,top,D[sh>.5*K].sum()))

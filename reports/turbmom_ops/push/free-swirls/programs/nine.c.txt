@@ -1,0 +1,43 @@
+/* nine-wave model. nine box Re dt Tchaos seed mode ; mode 0: lifetimes only. mode 1: growth rate for all 512 followed sets.
+   State: a' = V0/Re*e_1 - V a/Re + Q a a.  Set bit i = wave i+1 followed. lambda(q) = top exponent of J restricted to the rest along the true path. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include "nine.h"
+typedef double v9[9];
+static int box;static double nu;
+static void rhs(const double*a,double*f){const double*V=box?V1:V0;for(int i=0;i<9;i++)f[i]=-nu*V[i]*a[i];f[0]+=nu*V[0];
+ int n=box?NT1:NT0;for(int t=0;t<n;t++){if(box)f[T1[t].i]+=T1[t].c*a[T1[t].j]*a[T1[t].k];else f[T0[t].i]+=T0[t].c*a[T0[t].j]*a[T0[t].k];}}
+static void jac(const double*a,double J[9][9]){const double*V=box?V1:V0;memset(J,0,81*8);for(int i=0;i<9;i++)J[i][i]=-nu*V[i];
+ int n=box?NT1:NT0;for(int t=0;t<n;t++){int i=box?T1[t].i:T0[t].i,j=box?T1[t].j:T0[t].j,k=box?T1[t].k:T0[t].k;double c=box?T1[t].c:T0[t].c;J[i][j]+=c*a[k];J[i][k]+=c*a[j];}}
+static void stages(double*a,double h,v9 s[4]){v9 k1,k2,k3,k4;memcpy(s[0],a,72);rhs(a,k1);for(int i=0;i<9;i++)s[1][i]=a[i]+h/2*k1[i];rhs(s[1],k2);
+ for(int i=0;i<9;i++)s[2][i]=a[i]+h/2*k2[i];rhs(s[2],k3);for(int i=0;i<9;i++)s[3][i]=a[i]+h*k3[i];rhs(s[3],k4);for(int i=0;i<9;i++)a[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);}
+static double fl(const double*a){double e=0;for(int i=1;i<8;i++)e+=a[i]*a[i];return e;}
+static double wv(const double*a){double e=0;for(int i=3;i<8;i++)e+=a[i]*a[i];return e;}
+static unsigned long long sd;static double U(void){sd^=sd<<13;sd^=sd>>7;sd^=sd<<17;return (sd>>11)/9007199254740992.0;}
+static void start(double*a){double e=0;for(int i=0;i<9;i++)a[i]=2*U()-1;e=fl(a);for(int i=0;i<9;i++)a[i]*=sqrt(.3/e);a[0]=.3+.2*U();a[8]*=.2;}
+#define B 20
+int main(int c,char**v){box=atoi(v[1]);double Re=atof(v[2]),h=atof(v[3]),Tc=atof(v[4]);sd=88172645463325252ULL+1000003ULL*atoi(v[5]);int mode=atoi(v[6]);nu=1/Re;for(int i=0;i<20;i++)U();
+ const double SKIP=200,TAIL=300;v9 a,s[4];
+ if(!mode){double L[200];int n=100,cen=0;double Tm=Tc;for(int r=0;r<n;r++){start(a);long i,N=Tm/h;for(i=0;i<N;i++){stages(a,h,s);if(wv(a)<1e-6)break;}L[r]=i*h;if(i==N)cen++;}
+  for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if(L[j]<L[i]){double t=L[i];L[i]=L[j];L[j]=t;}printf("box %d Re %g: lifetime quartiles %.0f %.0f %.0f, still alive at %.0f: %d of %d\n",box,Re,L[25],L[50],L[75],Tm,cen,n);return 0;}
+ static double d[512][9],acc[512][B],tb[B],en[9];memset(acc,0,sizeof acc);double tot=0;int seg=0,died=0;
+ long per=lround(1/h);
+ while(tot<Tc){start(a);v9 a0;memcpy(a0,a,72);double left=Tc-tot;long N=(left+SKIP+TAIL)/h,i;for(i=0;i<N;i++){stages(a,h,s);if(wv(a)<1e-6)break;}
+  if(i<N)died++;double use=i*h-SKIP-TAIL;if(use<200){if(++seg>100000){printf("no answer: too short lived\n");return 0;}continue;}
+  use=floor(use/1.0);memcpy(a,a0,72);for(int q=0;q<512;q++){double n=0;for(int j=0;j<9;j++){d[q][j]=(q>>j&1)?0:U()-.5;n+=d[q][j]*d[q][j];}for(int j=0;j<9;j++)d[q][j]/=n>0?sqrt(n):1;}
+  long n0=lround(SKIP/h),n1=n0+lround(use/h);seg++;
+  for(i=0;i<n1;i++){stages(a,h,s);double J[4][9][9];for(int m=0;m<4;m++)jac(s[m],J[m]);
+   for(int q=0;q<511;q++){int id[9],n=0;for(int j=0;j<9;j++)if(!(q>>j&1))id[n++]=j;double x[9],k[4][9],y[9];for(int m=0;m<n;m++)x[m]=y[m]=d[q][id[m]];
+    for(int m=0;m<4;m++){for(int r=0;r<n;r++){double z=0;for(int p=0;p<n;p++)z+=J[m][id[r]][id[p]]*y[p];k[m][r]=z;}double g=m==2?h:h/2;if(m<3)for(int r=0;r<n;r++)y[r]=x[r]+g*k[m][r];}
+    for(int r=0;r<n;r++)d[q][id[r]]=x[r]+h/6*(k[0][r]+2*k[1][r]+2*k[2][r]+k[3][r]);}
+   if((i+1)%per==0){int b=(int)(tot/Tc*B);if(b>=B)b=B-1;for(int q=0;q<511;q++){double n=0;for(int j=0;j<9;j++)n+=d[q][j]*d[q][j];n=sqrt(n);for(int j=0;j<9;j++)d[q][j]/=n;if(i>=n0)acc[q][b]+=log(n);}
+    if(i>=n0){tb[b]+=1;tot+=1;for(int j=0;j<9;j++)en[j]+=a[j]*a[j];}}}
+ }
+ double ef=0;for(int j=1;j<8;j++)ef+=en[j];
+ printf("# box %d Re %g dt %g T %.0f segments %d died %d\n# set lambda se share_of_fluct_energy lambda_first_half\n",box,Re,h,tot,seg,died);
+ for(int q=0;q<511;q++){double m=0,t=0,s2=0,mh=0,th=0;int nb=0;for(int b=0;b<B;b++){m+=acc[q][b];t+=tb[b];if(b<B/2){mh+=acc[q][b];th+=tb[b];}}m/=t;
+  for(int b=0;b<B;b++)if(tb[b]>0){double e=(acc[q][b]/tb[b]-m)*tb[b]/(t/B);s2+=e*e;nb++;}double e=0;for(int j=1;j<8;j++)if(q>>j&1)e+=en[j];
+  printf("%d %.6f %.6f %.4f %.6f\n",q,m,sqrt(s2/(nb-1.)/nb),e/ef,mh/th);}
+}
