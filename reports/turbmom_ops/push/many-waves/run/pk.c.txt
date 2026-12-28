@@ -1,0 +1,32 @@
+/* pair sums over ages. G,C: [2K][9][na] (re,im apart). for each ordered pair p+q=k:
+   Sig_k,ij += 4 A_ibc G_p,bb' C_q,cc' B_b'c'j      D_k,ij += 2 A_ibc C_p,bb' C_q,cc' conj(A_jb'c') */
+#include <string.h>
+#include <stdlib.h>
+static void one(int na,const double*restrict Ar,const double*restrict Ai,const double*restrict Fr,const double*restrict Fi,
+  const double*restrict Cr,const double*restrict Ci,const double*restrict Br,const double*restrict Bi,double f,
+  double*restrict Or,double*restrict Oi,double*restrict Yr,double*restrict Yi,double*restrict Xr,double*restrict Xi){
+ memset(Yr,0,27L*na*8);memset(Yi,0,27L*na*8);memset(Xr,0,27L*na*8);memset(Xi,0,27L*na*8);
+ /* Y[i,b',c] = sum_b A[i,b,c] F[b,b'] */
+ for(int i=0;i<3;i++)for(int b=0;b<3;b++)for(int c=0;c<3;c++){double ar=Ar[i*9+b*3+c],ai=Ai[i*9+b*3+c];if(ar==0&&ai==0)continue;
+  for(int d=0;d<3;d++){double*yr=Yr+(long)(i*9+d*3+c)*na,*yi=Yi+(long)(i*9+d*3+c)*na;const double*gr=Fr+(long)(b*3+d)*na,*gi=Fi+(long)(b*3+d)*na;
+   #pragma GCC ivdep
+   for(int a=0;a<na;a++){yr[a]+=ar*gr[a]-ai*gi[a];yi[a]+=ar*gi[a]+ai*gr[a];}}}
+ /* X[i,b',c'] = sum_c Y[i,b',c] C[c,c'] */
+ for(int i=0;i<3;i++)for(int d=0;d<3;d++)for(int c=0;c<3;c++)for(int e=0;e<3;e++){
+  double*xr=Xr+(long)(i*9+d*3+e)*na,*xi=Xi+(long)(i*9+d*3+e)*na;const double*yr=Yr+(long)(i*9+d*3+c)*na,*yi=Yi+(long)(i*9+d*3+c)*na,*cr=Cr+(long)(c*3+e)*na,*ci=Ci+(long)(c*3+e)*na;
+  #pragma GCC ivdep
+  for(int a=0;a<na;a++){xr[a]+=yr[a]*cr[a]-yi[a]*ci[a];xi[a]+=yr[a]*ci[a]+yi[a]*cr[a];}}
+ /* O[i,j] += f X[i,b',c'] B[b',c',j] */
+ for(int i=0;i<3;i++)for(int d=0;d<3;d++)for(int e=0;e<3;e++)for(int j=0;j<3;j++){double br=f*Br[d*9+e*3+j],bi=f*Bi[d*9+e*3+j];if(br==0&&bi==0)continue;
+  double*orr=Or+(long)(i*3+j)*na,*oi=Oi+(long)(i*3+j)*na;const double*xr=Xr+(long)(i*9+d*3+e)*na,*xi=Xi+(long)(i*9+d*3+e)*na;
+  #pragma GCC ivdep
+  for(int a=0;a<na;a++){orr[a]+=xr[a]*br-xi[a]*bi;oi[a]+=xr[a]*bi+xi[a]*br;}}
+}
+/* A,B: [n][27]; k,p,q: [n]. Bm for D: B2[b',c',j] = conj(A[j,b',c']) */
+void pairsum(int n,int na,const int*k,const int*p,const int*q,const double*Ar,const double*Ai,const double*Br,const double*Bi,
+  const double*Gr,const double*Gi,const double*Cr,const double*Ci,double*Sr,double*Si,double*Dr,double*Di){
+ double*Yr=malloc(27L*na*8),*Yi=malloc(27L*na*8),*Xr=malloc(27L*na*8),*Xi=malloc(27L*na*8);long s=9L*na;
+ for(int e=0;e<n;e++){double Hr[27],Hi[27];for(int d=0;d<3;d++)for(int f=0;f<3;f++)for(int j=0;j<3;j++){Hr[d*9+f*3+j]=Ar[27L*e+j*9+d*3+f];Hi[d*9+f*3+j]=-Ai[27L*e+j*9+d*3+f];}
+  one(na,Ar+27L*e,Ai+27L*e,Gr+p[e]*s,Gi+p[e]*s,Cr+q[e]*s,Ci+q[e]*s,Br+27L*e,Bi+27L*e,4.,Sr+k[e]*s,Si+k[e]*s,Yr,Yi,Xr,Xi);
+  one(na,Ar+27L*e,Ai+27L*e,Cr+p[e]*s,Ci+p[e]*s,Cr+q[e]*s,Ci+q[e]*s,Hr,Hi,2.,Dr+k[e]*s,Di+k[e]*s,Yr,Yi,Xr,Xi);}
+ free(Yr);free(Yi);free(Xr);free(Xi);}

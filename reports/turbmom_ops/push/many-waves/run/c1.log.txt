@@ -1,0 +1,12 @@
+S6 1 sgn None waves 6 ordered 30 trios 6 brute 6 missing 0 extra 0 repeated 2 leak 2.7e-16 sym 0.0e+00 A_vs_grid 5.2e-15
+S 4 sgn None waves 20 ordered 258 trios 44 brute 44 missing 0 extra 0 repeated 2 leak 2.0e-16 sym 0.0e+00 A_vs_grid 5.1e-15
+S 4 sgn 1 waves 20 ordered 258 trios 44 brute 44 missing 0 extra 0 repeated 2 leak 1.6e-16 sym 0.0e+00
+S 10 sgn None waves 50 ordered 1392 trios 234 brute 234 missing 0 extra 0 repeated 4 leak 4.0e-16 sym 0.0e+00 A_vs_grid 8.9e-15
+S 10 sgn 1 waves 50 ordered 1392 trios 234 brute 234 missing 0 extra 0 repeated 4 leak 3.0e-16 sym 0.0e+00
+S 20 sgn None waves 94 ordered 4632 trios 774 brute 774 missing 0 extra 0 repeated 4 leak 4.1e-16 sym 0.0e+00
+S 40 sgn None waves 192 ordered 19740 trios 3292 brute 3292 missing 0 extra 0 repeated 4 leak 4.4e-16 sym 0.0e+00
+S 40 sgn 1 waves 192 ordered 19740 trios 3292 brute 3292 missing 0 extra 0 repeated 4 leak 3.7e-16 sym 0.0e+00
+A 0 sgn None waves 50 ordered 1416 trios 238 brute 238 missing 0 extra 0 repeated 4 leak 2.7e-16 sym 0.0e+00 A_vs_grid 6.0e-15
+R1 4 sgn None waves 39 ordered 1032 trios 173 brute 173 missing 0 extra 0 repeated 2 leak 2.7e-15 sym 0.0e+00 A_vs_grid 6.8e-15
+R1 36 sgn None waves 115 ordered 7698 trios 1284 brute 1284 missing 0 extra 0 repeated 2 leak 3.4e-15 sym 0.0e+00
+G 4 sgn None waves 20 ordered 258 trios 44 brute 44 missing 0 extra 0 repeated 2 leak 2.3e-16 sym 0.0e+00 A_vs_grid 8.5e-15

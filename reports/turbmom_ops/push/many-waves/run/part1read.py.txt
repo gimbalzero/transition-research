@@ -1,0 +1,44 @@
+"""readings of part one, from the draws alone: accepted-draws checks, the noise part of s of ring^2 (condition 5),
+Dx for stress, energy and strength, and the frozen line: |Dx(40)|>=.06 and >=.7|Dx(20)|, same sign, each with 2s."""
+import num, exact, numpy as np, json, hashlib, sys
+def flow(name,size,tw,step=None):
+    o={}
+    for h in 'ab':
+        st=step or num.HSTEP(name)
+        n,c,tri,R,W,N2,X=exact.read(name,size,tw,num.seed(name,size,tw,h,step),st)
+        s=exact.stats(n,c,R,W,N2);J=np.array([tri.HP(x)[0] for x in X])
+        o[h]=dict(uv=s['uv'],E=s['E'],Om=s['Om'],bal=s['bal'],J=J,batch_Om=np.sqrt(N2.sum((1,2))/np.real(np.einsum('tkaa->t',R))))
+    r={}
+    for q in ('uv','E','batch_Om'):
+        x=np.concatenate([o['a'][q],o['b'][q]]);r[q]=(float(x.mean()),float(x.std(ddof=1)/len(x)**.5))
+    r['Om']=(float((o['a']['Om']+o['b']['Om'])/2),r.pop('batch_Om')[1])
+    r['balance']=float(max(abs(o['a']['bal']),abs(o['b']['bal'])));r['two_s_uv']=abs(2*r['uv'][1]/r['uv'][0])
+    ea=o['a']['J']-o['a']['J'].mean(0);eb=o['b']['J']-o['b']['J'].mean(0);na,nb=len(ea),len(eb)
+    cross=ea.reshape(na,-1)@eb.reshape(nb,-1).T                    # E[(eps_a . eps_b)^2], halves independent
+    var=np.sum(cross**2)/(na*(na-1)*nb*(nb-1))
+    r['noise_d2']=float(np.sqrt(var)/abs(np.sum(o['a']['J'].mean(0)*o['b']['J'].mean(0))))
+    return r
+def Dx(T,X,q):
+    xm=np.array([x[q][0] for x in X]);t,st=T[q];v=xm.mean()/t-1
+    s=np.hypot(xm.std(ddof=1)/len(xm)**.5/t,st*xm.mean()/t**2)
+    return float(v),float(abs(s))
+if __name__=="__main__":
+    out={}
+    for name in ('S','U'):
+        for size in (4,10,20,40):
+            T=flow(name,size,0);X=[flow(name,size,k) for k in range(1,num.NTWIN[size]+1)]
+            noise=float(np.sqrt(T['noise_d2']**2+sum(x['noise_d2']**2 for x in X)/len(X)**2))
+            c=dict(flow=T,twins=X,noise_ring2=noise,Dx={q:Dx(T,X,q) for q in ('uv','E','Om')})
+            out[f'{name}_{size}']=c
+            print(f"{name} {size:2d}: uv {T['uv'][0]:.5f} ({100*T['two_s_uv']:.2f}% 2s) E {T['E'][0]:.4f} Om {T['Om'][0]:.3f} | twins uv {np.mean([x['uv'][0] for x in X]):.5f} | "
+                  +' '.join(f"Dx_{q} {v:+.4f} s {s:.4f}" for q,(v,s) in c['Dx'].items())
+                  +f" | noise of ring2 {noise:.5f} | worst balance {max([T['balance']]+[x['balance'] for x in X]):.1e}, worst twin 2s {100*max(x['two_s_uv'] for x in X):.2f}%",flush=True)
+        a,sa=out[f'{name}_40']['Dx']['uv'];b,sb=out[f'{name}_20']['Dx']['uv']
+        big=abs(a)-2*sa>=.06;keep=a*b>0 and abs(a)-.7*abs(b)>=2*np.hypot(sa,.7*sb)
+        small=abs(a)+2*sa<.06 or a*b<0 or .7*abs(b)-abs(a)>=2*np.hypot(sa,.7*sb)
+        out[name+'_line']=dict(met=bool(big and keep),word='met' if big and keep else 'not met' if small else 'not decided with 2s')
+        st=flow(name,10,0,step=num.HSTEP(name)/2);base=out[f'{name}_10']['flow']
+        out[name+'_step_joint_s']=float((st['uv'][0]-base['uv'][0])/np.hypot(st['uv'][1],base['uv'][1]))
+        out[name+'_noise_ok']=out[f'{name}_40']['noise_ring2']<=num.NOISE_MAX
+        print(name,'line',out[name+'_line'],'| two time steps at size 10: %.2f joint s'%out[name+'_step_joint_s'],'| noise condition',out[name+'_noise_ok'],flush=True)
+    json.dump(out,open('part1.json','w'),indent=1)

@@ -1,0 +1,10 @@
+S  4: uv -0.81043 (0.27% 2s) E 14.9857 Om 1.435 | twins uv -0.83787 | Dx_uv +0.0339 s 0.0121 Dx_E +0.0312 s 0.0108 Dx_Om +0.0132 s 0.0043 | noise of ring2 0.00008 | worst balance 2.5e-04, worst twin 2s 0.44%
+S 10: uv -0.80348 (0.28% 2s) E 14.0256 Om 1.324 | twins uv -0.82937 | Dx_uv +0.0322 s 0.0028 Dx_E +0.0297 s 0.0025 Dx_Om +0.0128 s 0.0010 | noise of ring2 0.00020 | worst balance 2.9e-04, worst twin 2s 0.46%
+S 20: uv -0.73241 (0.39% 2s) E 12.9967 Om 1.230 | twins uv -0.77388 | Dx_uv +0.0566 s 0.0028 Dx_E +0.0516 s 0.0027 Dx_Om +0.0211 s 0.0013 | noise of ring2 0.00050 | worst balance 5.9e-04, worst twin 2s 0.86%
+S 40: uv -0.76365 (0.24% 2s) E 13.4449 Om 1.266 | twins uv -0.80037 | Dx_uv +0.0481 s 0.0014 Dx_E +0.0436 s 0.0013 Dx_Om +0.0176 s 0.0006 | noise of ring2 0.00044 | worst balance 5.8e-04, worst twin 2s 0.46%
+S line {'met': False, 'word': 'not met'} | two time steps at size 10: -0.74 joint s | noise condition True
+U  4: uv -0.69766 (0.25% 2s) E 12.0637 Om 1.298 | twins uv -0.72900 | Dx_uv +0.0449 s 0.0154 Dx_E +0.0444 s 0.0147 Dx_Om +0.0185 s 0.0060 | noise of ring2 0.00007 | worst balance 5.4e-05, worst twin 2s 0.42%
+U 10: uv -0.68986 (0.38% 2s) E 11.2676 Om 1.193 | twins uv -0.72011 | Dx_uv +0.0439 s 0.0025 Dx_E +0.0431 s 0.0025 Dx_Om +0.0188 s 0.0013 | noise of ring2 0.00015 | worst balance 8.0e-05, worst twin 2s 0.42%
+U 20: uv -0.60066 (0.56% 2s) E 9.9652 Om 1.084 | twins uv -0.64607 | Dx_uv +0.0756 s 0.0036 Dx_E +0.0738 s 0.0036 Dx_Om +0.0307 s 0.0016 | noise of ring2 0.00035 | worst balance 2.4e-04, worst twin 2s 0.94%
+U 40: uv -0.64514 (0.29% 2s) E 10.6241 Om 1.131 | twins uv -0.68585 | Dx_uv +0.0631 s 0.0016 Dx_E +0.0616 s 0.0016 Dx_Om +0.0254 s 0.0008 | noise of ring2 0.00030 | worst balance 1.7e-04, worst twin 2s 0.47%
+U line {'met': False, 'word': 'not decided with 2s'} | two time steps at size 10: -0.03 joint s | noise condition True

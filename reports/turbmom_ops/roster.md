@@ -293,7 +293,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hiltrun** | is Ingunde's statement already in print? | literature | reads the source before naming it | done |
 | **Swintha** | one trio followed whole in a random sea that doesn't answer, then the answer back (on the current Opus: hard) | embedding methods in disordered systems | solves the hard small problem fully before averaging | done: hint filed |
 | **Alberada** | designs the test of many: does what pairs get wrong fade as each wave belongs to more trios (on the current Opus: hard design) | discriminating experiments | writes the lines before any number | done: plan and lines frozen |
-| **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | at work |
+| **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | done: run finished |
+| **Wiborada** | judge (audit) of the test of many waves | judge | neutral | at work |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |
 | **Walrada** | pairs that ride along with large swirls, without a cap, from a start that already rides (on the current Opus: hard) | waves in moving media | asks what an observer carried along would see | done: hint filed |
 | **Hadburg** | judge of Walrada's no-go on the ride | judge | neutral | done |

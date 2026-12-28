@@ -1,0 +1,2 @@
+S6_1_closed level 0 base: turns 57 d 9e-07 early 3e-05 bal 1e-04 ok 7s | start2: turns 32 d 8e-07 early 3e-05 bal 1e-04 ok 3s | start3: turns 408 d 1e+08 early 1e+08 bal 9e+00 REFUSED runs away 47s | step: turns 16 d 7e-07 early 7e-06 bal 3e-05 ok 3s | window: turns 8 d 2e-07 early 3e-05 bal 1e-04 ok 2s
+{'r': 0.01369, 'sr': 0.00587, 'd2e': 0.04724, 's2e': 0.00108, 'de': 0.21736, 'beta': 0.94508, 'sbeta': 0.00605, 'd2s': 0.01309, 's2s': 0.00092, 'ds': 0.11443, 'beta_P': 0.96029, 'sbeta_P': 0.00698} passed True

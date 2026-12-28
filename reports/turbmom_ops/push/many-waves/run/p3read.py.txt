@@ -1,0 +1,135 @@
+"""words of lines.md as amended by addendum.md, from part one (draws), part two and three (pairs).
+Definitions (condition 4): de, ds, ring are square roots of d2 and ring2; lines and 2s are tested on the squares; a negative
+square counts as 0 in ratios. Ring in the lines from H; from P reported. beta from H; from P reported.
+M in the jackknife (condition 9): fixed within a half; its error added in quadrature as |d2(swapped M) - d2| / 2.
+  python p3read.py [--controls-met]"""
+import num, part1read, part2, part2read, p3, exact, mw, numpy as np, json, os, sys
+def d2(Ja,Ma,Jb,Mb): return float(np.sum((Ja-Ma)*(Jb-Mb))/np.sum(Ja*Jb))
+def pick(tag,full):
+    """the answer read: base of the highest level that passed; else any accepted one, and then no word"""
+    chosen=None;good=False;acc=[]
+    for L in range(num.MAXDOUBLE+1):
+        for k in ('base','start2','step','window'):
+            a=part2.answer(tag,k,L)
+            if a is not None and a['info']['ok']: acc.append((k,L,a))
+        if p3.passed(tag,L,full): chosen=(L,part2.main(tag,L));good=True
+    if chosen is None: return (acc[0][2] if acc else None),False,acc,None
+    return chosen[1],good,acc,chosen[0]
+def cell(name,size,tw,mode='given'):
+    J={};M={};valid=True;notes=[];uv=[]
+    for h in 'ab':
+        n,c,tri,R,W,N2,X=exact.read(name,size,tw,num.seed(name,size,tw,h),num.HSTEP(name))
+        x=[tri.HP(y)[:2] for y in X];J[h]=(np.array([u for u,v in x]),np.array([v for u,v in x]))
+        tag=p3.tagof(name,size,tw,h,mode);full=tw<=1
+        a,good,acc,L=pick(tag,full)
+        if a is None: return dict(valid=False,notes=[f'{h}: no accepted answer'])
+        M[h]=a
+        if not good: valid=False;notes.append(f'{h}: checks not passed')
+        elif full:
+            mv=p3.moved(tag,L,[J[h][0].mean(0),J[h][1].mean(0)])
+            if mv>=.01: valid=False;notes.append(f'{h}: a check moves de or ds by {mv:.3f}')
+            s2=part2.answer(tag,'start2',0)
+            if s2 is not None and s2['info']['ok']:
+                for q,m in ((0,'H'),(1,'P')):
+                    f=lambda Mx:np.sqrt(np.sum((J[h][q].mean(0)-Mx)**2)/np.sum(J[h][q].mean(0)**2))
+                    if abs(f(s2[m])-f(a[m]))>.02: valid=False;notes.append(f'{h}: accepted answers differ by over .02: no decision')
+    o=dict(valid=valid,notes=notes)
+    for q,key,m,bk in ((0,'e','H','beta'),(1,'s','P','beta_P')):
+        Ma,Mb=M['a'][m],M['b'][m]
+        Ja,Jb=J['a'][q],J['b'][q]
+        # beta = sum J^a.M^b / sum M^a.M^b
+        def vals(a,b): return np.array([d2(a,Ma,b,Mb),np.sum(a*Mb)/np.sum(Ma*Mb)])
+        v=vals(Ja.mean(0),Jb.mean(0));var=0.
+        for hh,Jx in enumerate((Ja,Jb)):
+            nn=len(Jx);t=np.array([vals((Jx.sum(0)-Jx[i])/(nn-1),Jb.mean(0)) if hh==0 else vals(Ja.mean(0),(Jx.sum(0)-Jx[i])/(nn-1)) for i in range(nn)])
+            var=var+(nn-1)/nn*((t-t.mean(0))**2).sum(0)
+        sm=abs(d2(Ja.mean(0),Mb,Jb.mean(0),Ma)-v[0])/2
+        o['d2'+key]=float(v[0]);o['s2'+key]=float(np.hypot(np.sqrt(var[0]),sm));o[bk]=float(v[1]);o['s'+bk]=float(np.sqrt(var[1]))
+    ex={}
+    for h in 'ab':
+        fn=os.path.join(p3.RES,p3.tagof(name,size,tw,h,mode)+'_extra.npz')
+        if os.path.exists(fn):
+            z=np.load(fn);ex[h]=dict(Qmin=float(z['Qmin'].min()),Qmax=float(z['Qmax'].max()),q=float(z['q'].max()),worst_neg_share_C=float(z['neg'].max()),
+                                     by_wave=dict(Qmin=z['Qmin'].tolist(),Qmax=z['Qmax'].tolist(),neg=z['neg'].tolist()))
+    o['Q']=ex;return o
+ge=lambda x,sx,y,sy,f: x-f*f*max(y,0)>=2*np.hypot(sx,f*f*sy)        # sqrt(x) >= f sqrt(y), with two errors
+le=lambda x,sx,y,sy,f: f*f*max(y,0)-x>=2*np.hypot(sx,f*f*sy)
+def family(name,cells,part1,p2,controls):
+    T={s:cells[s][0] for s in cells};X={s:cells[s][1:] for s in cells};w=dict(sizes={})
+    bad=[f'{name}_{s}_x{i}: {x["notes"]}' for s in cells for i,x in enumerate(cells[s]) if not x['valid']]
+    w['not passed']=bad
+    if any('d2e' not in T[s] for s in (4,10,20,40)) or any('d2e' not in x for s in X for x in X[s]): w['word']='NO DECISION (missing answers)';return w
+    tw={}
+    for s in (4,10,20,40):
+        o={}
+        for key in ('e','s'):
+            v=np.array([x['d2'+key] for x in X[s]]);mean=v.mean();smean=np.sqrt(np.mean([x['s2'+key]**2 for x in X[s]])/len(v)+v.var(ddof=1)/len(v))
+            r2=T[s]['d2'+key]-mean;o[key]=(float(mean),float(smean),float(r2),float(np.hypot(T[s]['s2'+key],smean)))
+        tw[s]=o;t=T[s];sq=part2.sq
+        w['sizes'][s]=dict(de=sq(t['d2e']),ds=sq(t['d2s']),de_X=sq(o['e'][0]),ds_X=sq(o['s'][0]),beta=t['beta'],beta_P=t['beta_P'],ring_H=sq(o['e'][2]),ring_P=sq(o['s'][2]),
+              d2e=t['d2e'],s2e=t['s2e'],d2s=t['d2s'],s2s=t['s2s'],d2eX=o['e'][0],s2eX=o['e'][1],ring2=o['e'][2],sring2=o['e'][3])
+    t4,t40=T[4],T[40];dX4,sX4=tw[4]['e'][:2];dX40,sX40=tw[40]['e'][:2];ring={s:tw[s]['e'][2:] for s in tw}
+    Om={s:part1[f'{name}_{s}']['flow']['Om'][0] for s in (4,40)}
+    w['1 scaling']=bool(abs(Om[40]/Om[4]-1)<=.25)
+    w['2 known answer']=bool(le(dX40,sX40,dX4,sX4,.5) or dX40+2*sX40<=.03**2)
+    w['3 controls']=controls
+    w['4 de(4)>=.05 (blocks FADES only)']=bool(t4['d2e']-2*t4['s2e']>=.05**2)
+    w['5 noise']=bool(part1[f'{name}_40']['noise_ring2']<=num.NOISE_MAX)
+    fades=(w['4 de(4)>=.05 (blocks FADES only)'] and w['5 noise'] and le(t40['d2e'],t40['s2e'],t4['d2e'],t4['s2e'],.5) and t40['d2e']+2*t40['s2e']<=.10**2
+           and t40['d2s']+2*t40['s2s']<=.15**2 and ring[40][0]+2*ring[40][1]<=.05**2)
+    grows=ge(t40['d2e'],t40['s2e'],t4['d2e'],t4['s2e'],1.3)
+    settles=w['5 noise'] and ring[40][0]-2*ring[40][1]>=.05**2 and all(ge(ring[40][0],ring[40][1],ring[s][0],ring[s][1],.7) for s in (20,10))
+    c40=p2[part2.tagof(name,40,None if name=='S' else .00005)]
+    r40=c40.get('flow',{}).get('r');s40=c40.get('flow',{}).get('sr')
+    energ=abs(t40['beta']-1)<=.03 and (t40['d2s']-2*t40['s2s']>.15**2 or (r40 is not None and abs(r40)-2*s40>.05))
+    ok=w['1 scaling'] and w['2 known answer'] and controls and not bad
+    w['raw']=dict(fades=bool(fades),grows=bool(grows),settles=bool(settles),energies_only=bool(energ))
+    w['word']=('GROWS' if grows else 'SETTLES' if settles else 'FADES' if fades else 'NO DECISION') if ok else 'NO DECISION'
+    return w
+def loop(name,p2):
+    """r at 4,10,20,40 by the rules (condition 7 for U), and the words"""
+    o={};q=None if name=='S' else .00005
+    for s in (4,10,20,40):
+        c=p2.get(part2.tagof(name,s,q))
+        if not c or 'flow' not in c: o[s]=None;continue
+        good=c['passed'] and c['one_answer']
+        if name=='U':
+            d=p2.get(part2.tagof(name,s,.0002));good=good and d and d['passed'] and abs(d['flow']['r']-c['flow']['r'])<.01
+        o[s]=dict(r=c['flow']['r'],sr=c['flow']['sr'],accepted=bool(good),d2e=c['flow']['d2e'],s2e=c['flow']['s2e'])
+    w=dict(values=o);a,b,m=o[4],o[40],o[20]
+    if not (b and b['accepted']): w['word']='no accepted answer';w['fails']=False;return w
+    r,sr=b['r'],b['sr']
+    if abs(r)+2*sr<=.03: w['word']='r fades'
+    elif m and m['accepted'] and abs(r)-2*sr>=.05 and r*m['r']>0 and abs(r)-.7*abs(m['r'])>=2*np.hypot(sr,.7*m['sr']): w['word']='r stays'
+    else: w['word']='no decision'
+    w['fails']=bool(abs(r)-2*sr>.03 or (a and a['accepted'] and ge(b['d2e'],b['s2e'],a['d2e'],a['s2e'],.5)))
+    return w
+if __name__=="__main__":
+    controls='--controls-met' in sys.argv
+    part1=json.load(open('part1.json'))
+    p2={}
+    for name in ('S','U'):
+        for s in (4,10,20,40):
+            for q in part2.STIR[name]:
+                if os.path.exists(os.path.join(p3.RES,part2.tagof(name,s,q)+'_base_L0.npz')): p2[part2.tagof(name,s,q)]=part2read.cell(name,s,q)
+    out={'controls met (stated)':controls,'closed':p2}
+    for name in ('S','U'):
+        cells={s:[cell(name,s,t) for t in range(num.NTWIN[s]+1)] for s in (4,10,20,40)}
+        rides={s:cell(name,s,0,'ride') for s in (4,40)}
+        f=family(name,cells,part1,p2,controls);lp=loop(name,p2);f['loop closed']=lp
+        if all('beta' in rides[s] for s in (4,40)) and all('beta' in cells[s][0] for s in (4,40)):
+            six=[];df={}
+            for s in (4,40):
+                a,b=rides[s],cells[s][0];ratio=a['beta']/b['beta'];sr=ratio*np.hypot(a['sbeta']/a['beta'],b['sbeta']/b['beta'])
+                six.append(bool(ratio-2*sr>=1.10));df[s]=(a['beta']-b['beta'],float(np.hypot(a['sbeta'],b['sbeta'])))
+                f.setdefault('ride',{})[s]=dict(beta_ride=a['beta'],beta=b['beta'],ratio=ratio,s=float(sr),valid=a['valid'])
+            f['6 must fail']=all(six) and all(rides[s]['valid'] for s in (4,40))
+            f['7 ride does not fade']=bool(df[40][0]-.7*df[4][0]>=2*np.hypot(df[40][1],.7*df[4][1]))
+        else: f['6 must fail']=False
+        if not f['6 must fail'] and f['word']!='NO DECISION': f['word_without_line_6']=f['word'];f['word']='NO DECISION (line 6 not met: no word at all)'
+        if f['word'] in('SETTLES','GROWS') and not lp['fails']: f['word']+=" at the flow's R only"
+        out[name]=f;out['cells_'+name]={s:cells[s] for s in cells};out['ride_'+name]=rides
+    w=[out['S']['word'],out['U']['word']]
+    out['claim']='dead as worded' if any(x in('SETTLES','GROWS') for x in w) else 'no decision'+(' (S+ not run, so it cannot hold)')
+    json.dump(out,open('part3.json','w'),indent=1,default=float)
+    print(json.dumps({k:{kk:vv for kk,vv in out[k].items()} for k in ('S','U')},indent=1,default=float));print('claim:',out['claim'])

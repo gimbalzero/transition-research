@@ -1,0 +1,68 @@
+S_4_closed passed True | r of every accepted {'start2_L0': 0.0827, 'step_L0': 0.0827, 'window_L0': 0.0827, 'ref': 0.0827}
+   flow       r +0.0827 sr +0.0014 d2e +0.0119 de +0.1089 beta +0.9262 d2s +0.0115 ds +0.1073 beta_P +0.9068
+   twin1      r +0.0640 sr +0.0018 d2e +0.0118 de +0.1087 beta +0.9424 d2s +0.0061 ds +0.0779 beta_P +0.9368
+   twins_mean r +0.0475 d2e +0.0105 d2s +0.0041 beta +0.9602 beta_P +0.9524
+   ring(H) +0.0375 (ring2 +0.00141 s 0.00094)  ring(P) +0.0862 (ring2 +0.00744 s 0.00122)
+S_40_closed passed True | r of every accepted {'start2_L0': 0.0534, 'step_L0': 0.0533, 'window_L0': 0.0534}
+   flow       r +0.0534 sr +0.0013 d2e +0.0058 de +0.0762 beta +0.9565 d2s +0.0059 ds +0.0768 beta_P +0.9316
+   twin1      r +0.0069 sr +0.0015 d2e +0.0002 de +0.0134 beta +0.9958 d2s -0.0001 ds -0.0093 beta_P +0.9931
+   twins_mean r +0.0051 d2e +0.0012 d2s +0.0001 beta +0.9971 beta_P +0.9945
+   ring(H) +0.0676 (ring2 +0.00457 s 0.00062)  ring(P) +0.0762 (ring2 +0.00580 s 0.00024)
+U_4_closed_q0.0002 passed True | r of every accepted {'start2_L0': 0.1226, 'step_L0': 0.1226, 'window_L0': 0.1226, 'ref': 0.1226}
+   flow       r +0.1226 sr +0.0014 d2e +0.0197 de +0.1403 beta +0.8928 d2s +0.0298 ds +0.1726 beta_P +0.8551
+   twin1      r +0.0980 sr +0.0023 d2e +0.0161 de +0.1269 beta +0.9180 d2s +0.0157 ds +0.1253 beta_P +0.8931
+   twins_mean r +0.0748 d2e +0.0135 d2s +0.0105 beta +0.9387 beta_P +0.9149
+   ring(H) +0.0785 (ring2 +0.00616 s 0.00139)  ring(P) +0.1389 (ring2 +0.01928 s 0.00318)
+U_4_closed_q5e-05 passed True | r of every accepted {'start2_L0': 0.1165, 'step_L0': 0.1165, 'window_L0': 0.1165, 'ref': 0.1165}
+   flow       r +0.1165 sr +0.0014 d2e +0.0183 de +0.1353 beta +0.8974 d2s +0.0259 ds +0.1609 beta_P +0.8639
+   twin1      r +0.0921 sr +0.0023 d2e +0.0151 de +0.1228 beta +0.9228 d2s +0.0131 ds +0.1143 beta_P +0.9023
+   twins_mean r +0.0690 d2e +0.0128 d2s +0.0085 beta +0.9436 beta_P +0.9243
+   ring(H) +0.0743 (ring2 +0.00552 s 0.00125)  ring(P) +0.1318 (ring2 +0.01736 s 0.00277)
+U_4_closed_q0 passed True | r of every accepted {'start2_L0': 0.1144, 'step_L0': 0.1144, 'window_L0': 0.1144}
+   flow       r +0.1144 sr +0.0014 d2e +0.0179 de +0.1337 beta +0.8990 d2s +0.0246 ds +0.1570 beta_P +0.8669
+   twin1      r +0.0901 sr +0.0023 d2e +0.0148 de +0.1215 beta +0.9244 d2s +0.0123 ds +0.1107 beta_P +0.9055
+   twins_mean r +0.0670 d2e +0.0126 d2s +0.0079 beta +0.9452 beta_P +0.9276
+   ring(H) +0.0728 (ring2 +0.00531 s 0.00121)  ring(P) +0.1293 (ring2 +0.01673 s 0.00263)
+U_40_closed_q0.0002 passed True | r of every accepted {'start2_L0': 0.0825, 'step_L0': 0.0823, 'window_L0': 0.0825}
+   flow       r +0.0825 sr +0.0016 d2e +0.0094 de +0.0970 beta +0.9308 d2s +0.0172 ds +0.1312 beta_P +0.8861
+   twin1      r +0.0173 sr +0.0021 d2e +0.0016 de +0.0398 beta +0.9847 d2s +0.0008 ds +0.0288 beta_P +0.9734
+   twins_mean r +0.0182 d2e +0.0018 d2s +0.0009 beta +0.9841 beta_P +0.9726
+   ring(H) +0.0874 (ring2 +0.00763 s 0.00052)  ring(P) +0.1278 (ring2 +0.01633 s 0.00061)
+U_40_closed_q5e-05 passed True | r of every accepted {'start2_L0': 0.0747, 'step_L0': 0.0746, 'window_L0': 0.0747}
+   flow       r +0.0747 sr +0.0016 d2e +0.0084 de +0.0917 beta +0.9370 d2s +0.0136 ds +0.1167 beta_P +0.8978
+   twin1      r +0.0101 sr +0.0021 d2e +0.0014 de +0.0377 beta +0.9912 d2s +0.0003 ds +0.0165 beta_P +0.9863
+   twins_mean r +0.0110 d2e +0.0016 d2s +0.0003 beta +0.9906 beta_P +0.9854
+   ring(H) +0.0825 (ring2 +0.00681 s 0.00050)  ring(P) +0.1153 (ring2 +0.01330 s 0.00053)
+U_40_closed_q0 passed True | r of every accepted {'start2_L0': 0.0722, 'step_L0': 0.072, 'window_L0': 0.0722}
+   flow       r +0.0722 sr +0.0016 d2e +0.0081 de +0.0900 beta +0.9390 d2s +0.0125 ds +0.1119 beta_P +0.9018
+   twin1      r +0.0076 sr +0.0020 d2e +0.0014 de +0.0373 beta +0.9934 d2s +0.0002 ds +0.0129 beta_P +0.9906
+   twins_mean r +0.0085 d2e +0.0016 d2s +0.0002 beta +0.9928 beta_P +0.9898
+   ring(H) +0.0809 (ring2 +0.00654 s 0.00049)  ring(P) +0.1110 (ring2 +0.01232 s 0.00051)
+{
+ "S": {
+  "r4": 0.08265505783614824,
+  "r40": 0.05339573581946766,
+  "s_r40": 0.001261240989943322,
+  "r_word": "r not faded (|r40|>.03)",
+  "de4": 0.10894894819121617,
+  "de40": 0.076204251396063,
+  "de_over_half": true,
+  "twin_nearer": {
+   "r": true,
+   "de": true
+  }
+ },
+ "U": {
+  "r4": 0.116498237007296,
+  "r40": 0.07474604375000093,
+  "s_r40": 0.0015569831229113255,
+  "r_word": "r not faded (|r40|>.03)",
+  "de4": 0.1353482979609584,
+  "de40": 0.09167843051288765,
+  "de_over_half": true,
+  "twin_nearer": {
+   "r": true,
+   "de": true
+  }
+ }
+}

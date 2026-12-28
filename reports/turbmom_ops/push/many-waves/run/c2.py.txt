@@ -1,0 +1,12 @@
+"""control 2a: draws of the six-wave cells with known answers."""
+import exact, mw, numpy as np, time
+for name,T,h,known in (('S6',20000,.02,-.3607),('U1',20000,.01,-1.121)):
+    t=time.time();uv=[];X_all=[];chk=[]
+    for half,seed in (('a',1),('b',2)):
+        exact.run(name,1,0,seed,h,T/2,nb=8)
+        n,c,tri,R,W,N2,X=exact.read(name,1,0,seed,h)
+        s=exact.stats(n,c,R,W,N2);uv+=list(s['uv'])
+        H,P,Ws=tri.HP(X.mean(0));chk.append(np.abs(Ws-W.mean(0)).max()/np.abs(W.mean(0)).max())
+        print(name,half,'uv %.5f Om %.3f balance %+.2e of supply'%(s['uv'].mean(),s['Om'],s['bal']),'| trios sum against W %.1e'%chk[-1])
+    uv=np.array(uv);se=uv.std(ddof=1)/len(uv)**.5
+    print(name,'uv %.5f s %.5f 2s %.2f%% known %.4f off %.1f s  %.0fs'%(uv.mean(),se,200*se/abs(uv.mean()),known,(uv.mean()-known)/se,time.time()-t),flush=True)

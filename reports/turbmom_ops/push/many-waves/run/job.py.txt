@@ -1,0 +1,92 @@
+"""one job: draws NAME SIZE TWIN SEED H T  |  pairs NAME SIZE TWIN MODE (given, ride, closed). All saved, all resumable."""
+import mw, pairs, exact, num, numpy as np, sys, os, time, json
+D=os.path.dirname(os.path.abspath(__file__));RES=os.path.join(D,'res')
+SEED={'a':1,'b':2}
+def cellid(name,size,twin): return f'{name}_{size}_x{twin}'
+def half(name,size,twin,h,step=None):
+    """exact averages of one half: per batch J (H,P), R, uv, E; and Om, balance"""
+    step=step or num.HSTEP(name)
+    n,c,tri,R,W,N2,X=exact.read(name,size,twin,SEED[h] if step==num.HSTEP(name) else SEED[h]+2,step,nb=num.NB)
+    s=exact.stats(n,c,R,W,N2)
+    return n,c,tri,R,X,s
+def diag(P,G,C,info,Q=None):
+    d=dict(info);d['early']=info.get('early')
+    return d
+def save(fn,**kw):
+    np.savez(fn+'.tmp.npz',**kw);os.replace(fn+'.tmp.npz',fn)
+def solve(P,tri,G,C,tag,R=None,Q=None):
+    """one accepted-or-not answer; saved when done"""
+    fn=os.path.join(RES,tag+'.npz')
+    if os.path.exists(fn):
+        z=np.load(fn,allow_pickle=False);return (z['G'] if 'G' in z else None),(z['C'] if 'C' in z else None),json.loads(str(z['info']))
+    ck=fn+'.ck.npz';t=time.time()
+    G1,C1,Qo,info=P.solve(G,C,R=R,Q=Q,tol=num.TOL,itmax=num.ITMAX,save=ck)
+    info['sec']=time.time()-t
+    info['ok']=bool(G1 is not None and info['d']<num.TOL and info['early']<num.EARLY)
+    if G1 is None: save(fn,info=json.dumps(info))
+    else:
+        r=C1[:,0];r=(r+r.conj().transpose(0,2,1))/2
+        H,Pp,_=tri.HP(P.trio_X(G1,C1))
+        info['uv']=mw.uv_of(tri.n,r)
+        ev=np.linalg.eigvalsh(Qo);info['minQ']=float(ev.min());info['maxQ']=float(ev.max())
+        if Q is not None:
+            W=P.W(G1,C1);lin=2*np.real(np.einsum('kab,kba->',P.L,r));stir=float(np.einsum('kaa->',Q).real)
+            res=lin+2*np.real(np.einsum('kaa->',W))+stir
+            vis=sum(tri.n.K2[k]@np.real(np.diag(r[k])) for k in range(P.K))*float(P.nu)
+            info['balance']=float(res/(stir+max(lin+2*vis,0)));info['ok']=bool(info['ok'] and abs(info['balance'])<=.01)
+        big=dict(G=G1,C=C1) if ('base' in tag or 'start' in tag) else {}
+        save(fn,info=json.dumps(info),H=H,P=Pp,**big)
+    if os.path.exists(ck): os.remove(ck)
+    return G1,C1,info
+def make(tri,nu,da,nage,nfft,ride=0.):
+    P=pairs.Pairs(tri,da=da,nage=nage,nfft=nfft,gam=num.GAM,ride=ride);P.nu=nu;return P
+def refine(X,a0,a1):
+    """carry a settled answer to other ages, as a start: linear in age, nothing beyond the old last age"""
+    K,na=X.shape[:2];o=np.zeros((K,len(a1),3,3),complex);inside=a1<=a0[-1]+1e-9
+    for k in range(K):
+        for i in range(3):
+            for j in range(3): o[k,inside,i,j]=np.interp(a1[inside],a0,X[k,:,i,j].real)+1j*np.interp(a1[inside],a0,X[k,:,i,j].imag)
+    return o
+def three(tri,nu,tag,G0,C0,R=None,Q=None,ride=0.,start_b=None,start_c=None):
+    """base, step halved, ages doubled (and other starts at base)"""
+    da,na,nf=num.DA,num.NAGE,num.NFFT
+    P=make(tri,nu,da,na,nf,ride);G,C,i=solve(P,tri,G0(P),C0(P),tag+'_base',R=R,Q=Q)
+    out={'base':i}
+    for nm,s in (('start2',start_b),('start3',start_c)):
+        if s is not None: out[nm]=solve(P,tri,s[0](P),s[1](P),f'{tag}_{nm}',R=R,Q=Q)[2]
+    for nm,d2,n2,f2 in (('step',da/2,na*2,nf*2),('ages',da,na*2,nf*2)):
+        P2=make(tri,nu,d2,n2,f2,ride)
+        if G is None: g,c=G0(P2),C0(P2)
+        else: g,c=refine(G,P.a,P2.a),refine(C,P.a,P2.a)
+        out[nm]=solve(P2,tri,g,c,f'{tag}_{nm}',R=R,Q=Q)[2]
+    print(tag,' | '.join(f"{k}: turns {v.get('it')} d {v.get('d'):.0e} early {v.get('early'):.0e} {'ok' if v.get('ok') else 'NOT ACCEPTED '+v.get('why','')} {v.get('sec',0):.0f}s" for k,v in out.items()),flush=True)
+def expG(P,R): return P.start(R,'GR')
+def pairs_job(name,size,twin,mode):
+    os.makedirs(RES,exist_ok=True);cid=cellid(name,size,twin)
+    hs={h:half(name,size,twin,h) for h in 'ab'}
+    if mode in('given','ride'):
+        for h in 'ab':
+            n,c,tri,Rb,X,s=hs[h];R=Rb.mean(0);R=(R+R.conj().transpose(0,2,1))/2
+            V2=0.
+            if mode=='ride':
+                E=mw.E_of(R);kx=np.array([w[0]*n.al for w in n.hv]);V2=s['Om']**2/(np.sum(E*kx**2)/E.sum())
+            G0=lambda P:P.start(R,'GR')[0];C0=lambda P:P.start(R,'GR')[1]
+            b=(G0,lambda P:P.start(R,'decay',s['Om'])[1]) if mode=='given' else None
+            three(tri,c['nu'],f'{cid}_{mode}_{h}',G0,C0,R=R,ride=V2,start_b=b)
+    else:
+        n,c,tri=hs['a'][:3];R=(hs['a'][3].mean(0)+hs['b'][3].mean(0))/2;R=(R+R.conj().transpose(0,2,1))/2
+        Om=(hs['a'][5]['Om']+hs['b'][5]['Om'])/2
+        stir=[None]
+        if name=='U': stir=[.0002,.00005,0.]
+        prev=None
+        for j,q in enumerate(stir):
+            Q=(n.q*n.keep if q is None else np.full((tri.K,3),q/np.sqrt(c['mx2']*c['mz2'])))[:,:,None]*np.eye(3,dtype=complex)
+            tag=f'{cid}_closed'+('' if q is None else f'_q{q:g}')
+            G0=lambda P,R=R:P.start(R,'GR')[0];C0=lambda P,R=R:P.start(R,'GR')[1]
+            b=(G0,lambda P:P.start(R,'decay',Om)[1]);cc=(lambda P:P.start(2*R,'GR')[0],lambda P:P.start(2*R,'GR')[1])
+            if q is None or q==0: three(tri,c['nu'],tag,G0,C0,Q=Q,start_b=b,start_c=cc)
+            else: three(tri,c['nu'],tag,G0,C0,Q=Q)
+if __name__=="__main__":
+    a=sys.argv[1:]
+    if a[0]=='draws': exact.run(a[1],int(a[2]),int(a[3]),int(a[4]),float(a[5]),float(a[6]),nb=num.NB);print(' '.join(a),'done',flush=True)
+    else: pairs_job(a[1],int(a[2]),int(a[3]),a[4])

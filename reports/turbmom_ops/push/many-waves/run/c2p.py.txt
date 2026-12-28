@@ -1,0 +1,28 @@
+"""control 2b: pairs, loop closed, on S6: +2.2 +- .5 % (judge), and equal to real-waves' pairs.py within .2 %."""
+import sys, time, numpy as np
+import mw, pairs, exact
+sys.path.insert(1,'rw')
+import importlib.util
+spec=importlib.util.spec_from_file_location('old','rw/pairs.py');old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
+from core import wavenet
+ex=np.concatenate([exact.stats(*[x for i,x in enumerate(exact.read('S6',1,0,s,.02)) if i in (0,1,3,4,5)])['uv'] for s in (1,2)]).mean()
+n,c=mw.cell('S6',1);tri=mw.Tri(n);Q=n.q[:,:,None]*np.eye(3)
+import scipy.linalg as sl
+E=None
+def closed(da,nage,nfft,gam):
+    P=pairs.Pairs(tri,da=da,nage=nage,nfft=nfft,gam=gam)
+    R0=np.array([sl.solve_continuous_lyapunov(P.L[k],-Q[k]) for k in range(tri.K)])
+    G,C=P.start(R0);t=time.time();G,C,_,i=P.solve(G,C,Q=Q,itmax=600,verbose=False)
+    if G is None: print("no answer",gam,da,nage,i);return None
+    r=C[:,0];r=(r+r.conj().transpose(0,2,1))/2
+    W=P.W(G,C);res=np.array([P.L[k]@r[k]+r[k]@P.L[k].conj().T+W[k]+W[k].conj().T+Q[k] for k in range(tri.K)])
+    uv=mw.uv_of(n,r)
+    print(f'S6 pairs gam {gam} da {da} ages {da*nage:g} nfft {nfft}: uv {uv:.6f} miss {100*(uv/ex-1):+.3f}% turns {i["it"]} d {i["d"]:.1e} g early {i["early"]:.1e} left at end {i["end"]:.1e} | balance by trace {np.einsum("kaa->",res).real/np.einsum("kaa->",Q).real:+.2e} of stirring, largest entry {np.abs(res).max()/np.abs(Q).max():.2e} {time.time()-t:.0f}s {i["why"]}',flush=True)
+    return uv
+print('exact uv (my draws) %.5f'%ex)
+for gam in (1.0,0.0): closed(.05,256,4096,gam)
+closed(.025,512,4096,1.0);closed(.05,512,8192,1.0);closed(.05,2048,32768,1.0);closed(.05,2048,32768,0.0)
+net=wavenet([(1,0),(0,1),(1,1),(1,-1),(2,0),(0,2)],1,1.0,.03);I=np.eye(net.N)*.002
+for da,m in ((.05,4096),(.025,8192)):
+    r,i,_=old.pairs(net,I.astype(complex),da,m,tol=1e-7,itmax=600)
+    uv=float(np.real(np.sum(net.uv*r)));print(f'pairs.py (real-waves) da {da} ages {da*m:g}: uv {uv:.6f} miss {100*(uv/ex-1):+.3f}%',flush=True)

@@ -1,0 +1,7 @@
+"""part three's solve and cell reading on the control cell S6 only (draws of p2smoke.py)."""
+import num, job, part2, p3, p3read, os
+num.HSTEP=lambda name:.02
+job.RES=p3.RES=os.path.join(job.D,'res_smoke3'); os.makedirs(p3.RES,exist_ok=True)
+for h in 'ab': p3.one('S6',1,0,h); p3.one('S6',1,0,h,ride=True)
+for m in ('given','ride'):
+    o=p3read.cell('S6',1,0,m); o.pop('Q',None); print(m,o)

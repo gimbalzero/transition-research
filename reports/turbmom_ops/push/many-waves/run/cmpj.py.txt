@@ -1,0 +1,21 @@
+"""compare with the judge's pair program (pr.py, not changed): loop closed on S6 from its own start, and on S and U size 4
+(U stirring .00005) started from this run's answer. Its ages: products to 25.6, transform window 819."""
+import numpy as np, mw, num, part2, pr, os
+def judge(n,Q,start=None):
+    s=pr.Pr(n,da=.05,nk=512,N=8192)
+    G=C=None
+    if start is not None:
+        G=np.zeros((s.K,s.N,3,3),complex);C=G.copy();m=start[0].shape[1];G[:,:m]=start[0];C[:,:m]=start[1]
+    G,C,Qo=s.solve(Q=Q,G=G,C=C,tol=1e-6,it=300)
+    R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
+    return pr.uv(n,R),s.d,s.it,s.early
+def mine(tag):
+    z=np.load(f'res/{tag}.npz');import json;return json.loads(str(z['info']))['uv'],(z['G'],z['C'])
+n,c=mw.cell('S6',1);u,d,it,e=judge(n,n.q[:,:,None]*np.eye(3,dtype=complex))
+m=mine_s6=None
+z=np.load('res_smoke2/S6_1_closed_base_L0.npz');import json;m=json.loads(str(z['info']))['uv']
+print(f'S6: judge uv {u:.6f} (turns {it}, change {d:.0e}, early {e:.0e}) | mine {m:.6f} | difference {100*(u/m-1):+.3f}%',flush=True)
+for name,q,tag in (('S',None,'S_4_closed_start2_L0'),('U',.00005,'U_4_closed_q5e-05_start2_L0')):
+    n,c=mw.cell(name,4);tri=mw.Tri(n);Q=part2.stirring(n,c,tri,q);m,st=mine(tag)
+    u,d,it,e=judge(n,Q,st)
+    print(f'{name} size 4: judge uv {u:.6f} (turns {it}, change {d:.0e}, early {e:.0e}) | mine {m:.6f} | difference {100*(u/m-1):+.3f}%',flush=True)

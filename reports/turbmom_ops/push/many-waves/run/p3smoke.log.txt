@@ -1,0 +1,8 @@
+S6_1_x0_given_a level 0 base: turns 18 ok 2s | start2: turns 17 ok 2s | step: turns 8 ok 2s | window: turns 8 ok 2s checks move 0.0002
+S6_1_x0_ride_a level 0 base: turns 75 REFUSED runs away 9s | step: turns 70 REFUSED runs away 16s | window: turns 64 ok 15s 
+S6_1_x0_ride_a level 1 base: turns 64 ok 15s | step: turns 27 ok 14s | window: turns 1 ok 0s checks move 0.0002
+S6_1_x0_given_b level 0 base: turns 18 ok 2s | start2: turns 17 ok 2s | step: turns 8 ok 2s | window: turns 8 ok 2s checks move 0.0002
+S6_1_x0_ride_b level 0 base: turns 62 REFUSED runs away 7s | step: turns 69 REFUSED runs away 16s | window: turns 64 ok 15s 
+S6_1_x0_ride_b level 1 base: turns 64 ok 15s | step: turns 27 ok 13s | window: turns 1 ok 0s checks move 0.0002
+given {'valid': True, 'notes': [], 'd2e': 0.09536542272115832, 's2e': 0.0018475913835211866, 'beta': 0.9214982039148243, 'sbeta': 0.009402799356378498, 'd2s': 0.014994649733020018, 's2s': 0.0006528315301878992, 'beta_P': 1.0204525248466885, 'sbeta_P': 0.011149673054896288}
+ride {'valid': True, 'notes': [], 'd2e': 0.11501182305444897, 's2e': 0.0023476902409566795, 'beta': 1.2500771884190542, 'sbeta': 0.01273299451841979, 'd2s': 0.05455631789763289, 's2s': 0.0016221639709268188, 'beta_P': 1.1360088649127467, 'sbeta_P': 0.012479599093046263}

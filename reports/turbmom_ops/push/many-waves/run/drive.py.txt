@@ -1,0 +1,42 @@
+"""run all jobs in the plan's order on 4 cores; a job waits for the draws it needs; done jobs are skipped."""
+import num, subprocess, sys, os, time, job
+D=os.path.dirname(os.path.abspath(__file__))
+def plan():
+    J=[];
+    def draws(name,size,twin,h,step=None):
+        st=step or num.HSTEP(name);seed=job.SEED[h]+(2 if step else 0);T=num.T(name,size,twin)
+        key=f'draws_{name}_{size}_x{twin}_s{seed}_h{st:g}';J.append((key,['draws',name,size,twin,seed,st,T],[]));return key
+    def cell(name,size,twin,modes):
+        need=[draws(name,size,twin,h) for h in 'ab']
+        for m in modes: J.append((f'pairs_{name}_{size}_x{twin}_{m}',['pairs',name,size,twin,m],need))
+    for block in num.ORDER:
+        if block=='ride':
+            for name in ('S','U'):
+                for size in num.SIZES[name]: J.append((f'pairs_{name}_{size}_x0_ride',['pairs',name,size,0,'ride'],[f'draws_{name}_{size}_x0_s{s}_h{num.HSTEP(name):g}' for s in (1,2)]))
+            continue
+        for size in num.SIZES[block]:
+            for twin in range(num.TWINS[block]+1):
+                modes=['given']+(['closed'] if twin==0 and block in('S','U') else [])
+                cell(block,size,twin,modes)
+        if block in('S','U'):
+            for h in 'ab': draws(block,10,0,h,step=num.HSTEP(block)/2)
+    return J
+def done(key): return os.path.exists(os.path.join(D,'done',key))
+if __name__=="__main__":
+    J=plan();os.makedirs(os.path.join(D,'done'),exist_ok=True);os.makedirs(os.path.join(D,'logs'),exist_ok=True)
+    if '--list' in sys.argv: print(len(J),'jobs');print(chr(10).join(k for k,_,_ in J));sys.exit()
+    run={};failed=set();t0=time.time()
+    while True:
+        for k,(p,f) in list(run.items()):
+            if p.poll() is not None:
+                f.close();del run[k]
+                if p.returncode==0: open(os.path.join(D,'done',k),'w').close();print('%6.0fs done %s'%(time.time()-t0,k),flush=True)
+                else: failed.add(k);print('FAILED',k,p.returncode,flush=True)
+        for k,a,need in J:
+            if len(run)>=4: break
+            if done(k) or k in run or k in failed or not all(done(x) for x in need): continue
+            f=open(os.path.join(D,'logs',k+'.log'),'a')
+            run[k]=(subprocess.Popen([sys.executable,os.path.join(D,'job.py')]+[str(x) for x in a],stdout=f,stderr=subprocess.STDOUT,cwd=D),f)
+        if not run: break
+        time.sleep(2)
+    print('left',[k for k,_,_ in J if not done(k)],flush=True)

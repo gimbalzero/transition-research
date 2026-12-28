@@ -1,0 +1,6 @@
+S6 a uv -0.35948 Om 0.882 balance +6.49e-04 of supply | trios sum against W 4.3e-16
+S6 b uv -0.35984 Om 0.885 balance +2.88e-04 of supply | trios sum against W 7.4e-16
+S6 uv -0.35966 s 0.00167 2s 0.93% known -0.3607 off 0.6 s  11s
+U1 a uv -1.11186 Om 2.016 balance +1.43e-04 of supply | trios sum against W 1.1e-15
+U1 b uv -1.11326 Om 2.018 balance +2.99e-05 of supply | trios sum against W 1.7e-15
+U1 uv -1.11256 s 0.00520 2s 0.94% known -1.1210 off 1.6 s  16s

@@ -2252,3 +2252,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Pairs can't ride." The search of our own pages had missed form B of `push/followed-swirls/`.
 **What it taught.** (1) The tie rests on the exact first slope. (2) Whoever claims a no-go checks it against every form in our record first. (3) The part of a large swirl's strain is of the same order as what is kept, and nobody has it.
 (`judge/push_riding_pairs_derivation.md`)
+
+## A test of many waves, run (Amalswind, 28 December 2026)
+**Question.** Does what pairs get wrong fade as each wave belongs to more and weaker trios?
+**Reasoning.** Flow and twin have the same pair equations and exchange (couplings enter squared). By 192 waves the twin's miss per trio falls from .12 to .04 while the flow's stays near .095, and ring² = d²(flow) - d²(twins) does not fall (.087, .089).
+**Outcome.** S and U SETTLE with ENERGIES ONLY; claim "dead as worded". Loop closed the stress is 5% (S) and 7% (U) high at 192 waves. One gradient, one box shape, up to 192 waves.
+**Label.** PROVISIONAL: words of frozen lines, not yet judged.
+**What broke.** "Small nets exaggerate the pairs' miss, which fades with many weak trios", on this family.
+**What it taught.** A miss per trio stayed that the twin does not have, while energies and each trio's mean stress transfer came close.
+(`push/many-waves/run/report.md`; goes to a judge.)
