@@ -2435,3 +2435,6 @@ Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local 
 **Label.** PROVISIONAL, judged with limits, two hands (`judge/push_rival_displacement_derivation.md`).
 **What broke.** "Three legs forget independently, at one rate for all ages, and the answer fades like the average." Which of the three is open. And one rate mixing feeding with forgetting.
 **What it taught.** (1) No constant in print means a chosen age shape. (2) An average's memory isn't an answer's memory: fed swirls borrow their feeders'. (3) Riding rightly isn't enough: in this flow pairs, which don't ride, are far nearer without ride.
+
+## Copies between walls: the last runs (Adelind, 28 December 2026)
+At Re_tau 90 on 5x5 waves with 16+16 motions the copies (M = 4) survive 1000 h/u_tau from all three starts, the true flow 300 from all three. At 60 with 16+16 both die from all three. A death can come after t = 200, so the watch must be long. Not checked: motions beyond 16+16, waves beyond 7x7, box and sign draws by the author. HINT, added after the audit (`push/walls-by-copies/page.md`).

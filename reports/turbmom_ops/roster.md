@@ -302,7 +302,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gunnhild** | judge (gate) of the rivals' exam | judge | neutral | done: cleared with 8 conditions |
 | **Richenza** | machine-class reference for Result 106 R1 (own session) | reproducible runs | patient and exact | at work |
 | **Wiborgis** | judge comparing the four rivals | judge | neutral | done |
-| **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | at work |
+| **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | done |
 | **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
 | **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done; judge at work |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
