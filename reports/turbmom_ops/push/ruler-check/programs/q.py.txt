@@ -1,0 +1,13 @@
+"""queue: q.py slots file ; each line a command, started when a slot is free. Lines of the form 'after X Y' wait until out/X exists or 900 s"""
+import sys,subprocess,time,os
+n=int(sys.argv[1]);todo=[l.strip() for l in open(sys.argv[2]) if l.strip()];run=[];t0=time.time()
+while todo or run:
+    run=[p for p in run if p.poll() is None]
+    for l in list(todo):
+        if len(run)>=n:break
+        need,cmd,log=l.split('|');need=need.strip()
+        if need and not all(os.path.exists('out/'+x) for x in need.split()):continue
+        todo.remove(l);run.append(subprocess.Popen(cmd.split(),stdout=open('logs/'+log.strip(),'w'),stderr=subprocess.STDOUT))
+    if not run and todo:print('nothing can start:',todo);break
+    time.sleep(1)
+print('done',round(time.time()-t0))

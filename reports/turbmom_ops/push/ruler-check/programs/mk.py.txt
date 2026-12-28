@@ -1,0 +1,7 @@
+"""write the queue for cells given as net,N,nu"""
+import sys
+for c in sys.argv[1:]:
+    nm,N,nu=c.split(',');f=lambda r,sd:f"{nm}_{N}_{float(nu):g}_{r}_{sd}.npz";g=lambda r,sd:f"{nm}_{N}_{float(nu):g}_{r}_{sd}.log"
+    for r in ('1','1.0','.5','F'):
+        print(f"{'' if r=='1' else f('1',1)} | python cell.py {nm} {N} {nu} .3 {r} 1 | {g(r,1)}")
+    for r in ('1','1.0','.5','F'):print(f"{f(r,1)} | python cell.py {nm} {N} {nu} .3 {r} 2 | {g(r,2)}")
