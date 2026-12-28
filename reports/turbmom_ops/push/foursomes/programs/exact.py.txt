@@ -1,0 +1,131 @@
+# Exact settled series of the trio averages at GIVEN energies E (own losses n, coupling c), by hand-ladder of connected averages:
+#  N_m k_m = c sum over legs i, trios s∋i: A_si [ k_{m+1}(j,k,rest) + sum over ways to split (j|S1)(k|S2), S1+S2=rest, k k ]
+# every history of the c^5 term is classified.
+import numpy as np
+from lib import TR
+from collections import defaultdict
+IN=[[s for s,t in enumerate(TR) if i in t] for i in range(6)]
+def oth(s,i): return [x for x in TR[s] if x!=i]
+def T1(A,n,E,t):
+    tr=TR[t]; return sum(A[t,i]*np.prod([E[x] for x in oth(t,i)]) for i in tr)/n[list(tr)].sum()
+def trio(tup):
+    s=tuple(sorted(tup))
+    return TR.index(s) if s in TR else -1
+class G:                                      # history: legs=(swirl,tag line id), vertices list of line ids
+    pass
+def hist5(A,n,E,t):
+    """all histories of c^5 at given E: yields (value, foursome-class, graph-class)"""
+    lid=[0]; out=[]
+    def new(): lid[0]+=1; return lid[0]
+    T1s=[T1(A,n,E,x) for x in range(4)]
+    def splits(legs):
+        for p,(i,l) in enumerate(legs):
+            rest=legs[:p]+legs[p+1:]
+            for s in IN[i]:
+                j,k=oth(s,i); lj,lk=new(),new()
+                yield p,A[s,i],(j,lj),(k,lk),rest,(l,lj,lk)
+    def loss(legs): return sum(n[i] for i,_ in legs)
+    def base(legs):                            # T1 = one vertex, k_3 at order c
+        s=trio([i for i,_ in legs])
+        if s<0: return None
+        # T1's graph: one vertex joined to the three legs (the two other legs are R lines), for any choice of the split leg
+        return T1s[s],tuple(l for _,l in legs)
+    legs0=[(i,new()) for i in TR[t]]; ext=[l for _,l in legs0]
+    N3=loss(legs0)
+    for p,a,J,K,rest,v1 in splits(legs0):
+        four=[J,K]+rest; n4=loss(four)
+        for p2,a2,J2,K2,rest2,v2 in splits(four):
+            five=[J2,K2]+rest2; n5=loss(five)
+            for p3,a3,J3,K3,rest3,v3 in splits(five):
+                pre=a*a2*a3/(N3*n4*n5)
+                # (a) R(j3,b) k4(k3,rest)
+                for X,Y in ((J3,K3),(K3,J3)):
+                    for q,bq in enumerate(rest3):
+                        if bq[0]!=X[0]: continue
+                        r4=rest3[:q]+rest3[q+1:]; f2=[Y]+r4; n42=loss(f2)
+                        isnew=[p3 in (0,1), (bq is J2) or (bq is K2)]
+                        cls=['three','pair','one'][sum(isnew)]
+                        for p4,a4,J4,K4,rest4,v4 in splits(f2):
+                            for X4,Y4 in ((J4,K4),(K4,J4)):
+                                for q4,b4 in enumerate(rest4):
+                                    if b4[0]!=X4[0]: continue
+                                    b=base([Y4]+rest4[:q4]+rest4[q4+1:])
+                                    if b is None: continue
+                                    val=pre*E[X[0]]*a4*E[X4[0]]/n42*b[0]
+                                    out.append((val,cls,gcls(ext,[v1,v2,v3,v4,b[1]],[(X[1],bq[1]),(X4[1],b4[1])])))
+                # (b) k3 k3
+                for c1 in [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]:
+                    s1=[rest3[x] for x in c1]; s2=[rest3[x] for x in range(4) if x not in c1]
+                    b1=base([J3]+s1); b2=base([K3]+s2)
+                    if b1 is None or b2 is None: continue
+                    out.append((pre*b1[0]*b2[0],'meet',gcls(ext,[v1,v2,v3,b1[1],b2[1]],[])))
+    return out
+def gcls(ext,vs,join):
+    rep={}
+    for x,y in join: rep[y]=x
+    f=lambda l: rep.get(l,l)
+    V=[[f(l) for l in v] for v in vs]+[[f(l) for l in ext]]
+    adj=np.zeros((6,6),int)
+    own=defaultdict(list)
+    for i,v in enumerate(V):
+        for l in v: own[l].append(i)
+    for l,o in own.items():
+        assert len(o)==2,(V,own)
+        adj[o[0],o[1]]+=1
+        if o[0]!=o[1]: adj[o[1],o[0]]+=1
+    if adj.max()>1 or np.trace(adj): return 'self'
+    return 'crossed' if np.trace(adj@adj@adj)==0 else 'nested'
+def hist3(A,n,E,t):
+    s=0; N3=n[list(TR[t])].sum()
+    for i in TR[t]:
+        for sp in IN[i]:
+            j,k=oth(sp,i); four=[j,k]+oth(t,i); n4=n[four].sum()
+            for p,i2 in enumerate(four):
+                r=four[:p]+four[p+1:]
+                for s2 in IN[i2]:
+                    j2,k2=oth(s2,i2)
+                    for x,y in((j2,k2),(k2,j2)):
+                        for q in range(3):
+                            if r[q]!=x: continue
+                            z=trio([y]+r[:q]+r[q+1:])
+                            if z>=0: s+=A[sp,i]*A[s2,i2]*E[x]*T1(A,n,E,z)/(N3*n4)
+    return s
+def given(A,n,E,K,Nmax):
+    """independent check: series at given E from Hermite moments about E, with R's own balance"""
+    from lib import system,basis
+    M,m1,D,(pt,pe)=system(A,n,E,Nmax); al=basis(Nmax); ix={a:i for i,a in enumerate(al)}
+    s=np.sqrt(E); q=np.array([s[a]*s[b]*s[c] for a,b,c in TR])
+    import scipy.sparse as sp
+    P=[]
+    for i in range(6):
+        r=[];c=[];v=[]
+        for k,a in enumerate(al):
+            if a[i]>=2:
+                b=list(a); b[i]-=2; j=ix.get(tuple(b))
+                if j is not None: r.append(k);c.append(j);v.append(a[i]*(a[i]-1.))
+        P.append(sp.csr_matrix((v,(r,c)),shape=M.shape))
+    co=[None,m1/D]; co[1][pe]=0; w=[None,None]
+    for k in range(2,K+1):
+        w.append((A.T@(co[k-1][pt]*q))/E)      # w_i at order k = (A^T T_{k-1})_i/E_i
+        rhs=M@co[k-1]
+        for kk in range(2,k):                  # w_kk * m_{k-kk}
+            for i in range(6): rhs=rhs-w[kk][i]*(P[i]@co[k-kk])
+        x=rhs/D; 
+        x[pe]=0; co.append(x)
+    return np.array([0*q]+[c[pt]*q for c in co[1:]])
+def own(A,n,E,t,T):
+    """the judged term: -(1/n4) foursome by foursome acting on trio averages T (without N3)"""
+    s=0
+    for i in TR[t]:
+        for sp in IN[i]:
+            j,k=oth(sp,i); four=[j,k]+oth(t,i); n4=n[four].sum()
+            for p,i2 in enumerate(four):
+                r=four[:p]+four[p+1:]
+                for s2 in IN[i2]:
+                    j2,k2=oth(s2,i2)
+                    for x,y in((j2,k2),(k2,j2)):
+                        for q in range(3):
+                            if r[q]!=x: continue
+                            z=trio([y]+r[:q]+r[q+1:])
+                            if z>=0: s+=A[sp,i]*A[s2,i2]*E[x]*T[z]/n4
+    return s

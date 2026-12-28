@@ -1,0 +1,12 @@
+# pairs with their own two-time average (ring=0) and the full vertex, one loop (ring=1, the three-swirl answer), at GIVEN equal-time energies
+import numpy as np
+from ring import *; from follow import follow; from lib import TR
+class Given(Net):
+    def curves(s,S,N):
+        E=s.Eg; F=s.F; s.F=0*F; a=Net.curves(s,S,N)[3][:,0]; s.F=0*F+1; b=Net.curves(s,S,N)[3][:,0]
+        s.F=(E-a)/(b-a); return Net.curves(s,S,N)
+def run(A,E,n,c,ring,Om,P,c0=None):
+    A3=np.array([[A[t,i] for i in TR[t]] for t in range(4)])
+    N=Given(TR,A3,n,E.copy(),Om=Om,P=P,M=4096); N.Eg=E.copy()
+    r,x=follow(N,c,ring,c0=c0 or c/3,step=1.5,maxit=40)
+    return (r['T'],x,r) if x>=c*(1-1e-9) else (None,x,r)

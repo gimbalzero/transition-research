@@ -1,0 +1,28 @@
+# legs: a foursome forgets as four single swirls do, each with its own answer G_a from the pair closure (whole memories) at given E
+import numpy as np
+from forms import *
+def answers(A,E,n,c,dt=.02,Tm=40.):
+    """G_a(s), C_a=E_a G_a in the partners (closed on the answers alone at given E); second order in step"""
+    M=int(Tm/dt)+1; G=np.zeros((6,M)); G[:,0]=1; Sg=np.zeros((6,M))
+    lst=[(a,A[t,a]*A[t,p]*E[q]+A[t,a]*A[t,q]*E[p],p,q) for t in range(4) for a in TR[t] for p,q in [oth(t,a)]]
+    def sig(k):
+        for a in range(6): Sg[a,k]=0
+        for a,v,p,q in lst: Sg[a,k]+=c*c*v*G[p,k]*G[q,k]
+    sig(0); I=np.zeros(6)
+    for k in range(M-1):
+        d0=-n*G[:,k]+I; G[:,k+1]=G[:,k]+dt*d0
+        for _ in range(3):
+            sig(k+1); f=(Sg[:,1:k+1]*G[:,k:0:-1]).sum(1)+.5*(Sg[:,0]*G[:,k+1]+Sg[:,k+1]*G[:,0]); I1=dt*f
+            G[:,k+1]=G[:,k]+.5*dt*(d0-n*G[:,k+1]+I1)
+        I=I1
+    return G
+def legs(A,E,n,c,dt=.02,Tm=40.):
+    def run(dt):
+        G=answers(A,E,n,c,dt,Tm); wt=np.full(G.shape[1],dt); wt[0]=wt[-1]=dt/2
+        L=[];D={}
+        for h in PA:
+            m=tuple(sorted(h[8]))
+            if m not in D: D[m]=1/((G[m[0]]*G[m[1]]*G[m[2]]*G[m[3]])@wt)
+            L.append(D[m])
+        return lin(A,E,n,c,L)
+    a,b=run(2*dt),run(dt); return (4*b-a)/3

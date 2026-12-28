@@ -289,7 +289,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerlind** | writes the next rung for swirls that do exchange energy, so that it can be tested (on the current Opus: hard) | moment hierarchies and their convergence | wants to see the answer stop moving | done: hint filed |
 | **Hiltgund** | own session, branch `claude/push-where-miss`: takes form B's miss on six swirls apart, trio by trio | numerical experiments | distrusts the first explanation | done: hint filed |
 | **Hadeline** | judge of Hiltgund's account of form B's miss | judge | neutral | done |
-| **Irmburg** | builds a rule for the trio memory in which each foursome lives its own life (on the current Opus: hard) | renormalised perturbation theory | starts from the case that is exactly known | at work |
+| **Irmburg** | builds a rule for the trio memory in which each foursome lives its own life (on the current Opus: hard) | renormalised perturbation theory | starts from the case that is exactly known | done: hint filed |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | done: form alive by its lines, screen |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |

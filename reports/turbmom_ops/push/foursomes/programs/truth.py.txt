@@ -1,0 +1,15 @@
+# reference T and E: draws of push/where-miss (committed log, b22748ff); E from the exact balance E = F + c A^T T/n.  c=.25: moments, converged.
+import re,subprocess,numpy as np
+from lib import *
+L=subprocess.run(['git','-C','/home/user/transition-research','show','b22748ff69855ad766556da7722853922ba7d32c:reports/turbmom_ops/push/where-miss/logs/truth.log.txt'],capture_output=True,text=True).stdout
+DR={}
+for l in L.splitlines():
+    m=re.match(r'(\d+) ([\d.]+) h',l)
+    if m:
+        b=re.findall(r'\[([^\]]*)\]',l); DR[int(m[1]),float(m[2])]=(np.array(b[0].split(),float),np.array(b[1].split(),float))
+def truth(s,c):
+    A,n,F=case(s)
+    if (s,c) in DR: T,se=DR[s,c]
+    else:
+        T,_=galerkin(system(A,n,F,12),F,c); T2,_=galerkin(system(A,n,F,10),F,c); se=abs(T-T2)
+    return T,se,F+c*(A.T@T)/n

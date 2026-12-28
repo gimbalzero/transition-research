@@ -1,0 +1,17 @@
+import sys,time; from truth import *; from fv import run; from forms import *; from t2b import legs
+np.set_printoptions(precision=4,suppress=True,linewidth=150)
+c=float(sys.argv[1]); nets=[int(x) for x in sys.argv[2].split(',')]; full=int(sys.argv[3])
+for s in nets:
+    A,n,F=case(s); T,se,E=truth(s,c); w=np.abs(A).sum(1)
+    def show(name,X,extra=''):
+        if X is None: print("  %-9s none %s"%(name,extra),flush=True); return
+        d=X-T; print("  %-9s eT %6.2f%%  each %% %s %s"%(name,100*(w@abs(d))/(w@abs(T)),np.round(100*d/abs(T),1),extra),flush=True)
+    print("net",s,"c",c,"T",T,"se/T %",np.round(100*se/abs(T),1),"weighted se %.2f%%"%(100*(w@se)/(w@abs(T))),"cS/(N T)",np.round(c*SS(A,E)/N3(n)/T,2))
+    if full==0:
+        show('B',TB(A,E,n,c)); show('own4',own4(A,E,n,c)); show('own5',solve_own5(A,E,n,c)); show('legs',legs(A,E,n,c,.01))
+        for k in('diag','turn'):
+            r=glue(A,E,n,c,k); show('glue-'+k,r[0],'' if r[0] is not None else 'stopped at c=%.2f, least w4 %.2f'%(r[1],r[2]))
+        show('pairs',run(A,E,n,c,0,10,40)[0])
+    else:
+        for P in (20,40):
+            r=run(A,E,n,c,1,10,P); show('full v.',r[0],'P=%d reached %.2f'%(P,r[1]))

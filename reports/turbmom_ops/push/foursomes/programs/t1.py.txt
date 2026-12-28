@@ -1,0 +1,12 @@
+import numpy as np, time
+from lib import *; from exact import *
+tot={}
+for s in (0,11,12,13,14,15,16):
+    A,n,F=case(s); E=F
+    g=given(A,n,E,5,7)
+    a3=np.array([hist3(A,n,E,t) for t in range(4)])
+    H=[hist5(A,n,E,t) for t in range(4)]
+    irr=np.array([sum(h[0] for h in hh) for hh in H]); a5=irr+np.array([own(A,n,E,t,g[3]) for t in range(4)])/N3(n)
+    print("net",s,"c3 diff %.1e c5 diff %.1e"%(abs(a3-g[3]).max(),abs(a5-g[5]).max()), "T5",np.round(g[5],6),"irreducible",np.round(irr,6))
+    for k,names in ((1,('one','pair','three','meet')),(2,('self','nested','crossed'))):
+        for nm in names: print("   %8s"%nm, np.round([sum(h[0] for h in hh if h[k]==nm) for hh in H],6))

@@ -1,0 +1,17 @@
+# weak limit: c^5 term beyond own-loss foursomes, form by form, from the forms themselves
+import numpy as np; from forms import *; from exact import *
+from t2b import legs as _l
+legs=lambda A,E,n,c:_l(A,E,n,c,.01)
+for s in (11,12,13,14,15):
+    A,n,F=case(s);E=F; H=[hist5(A,n,E,t) for t in range(4)]
+    ex=np.array([sum(h[0] for h in hh) for hh in H]); g=lambda k,m:np.array([sum(h[0] for h in hh if h[k]==m) for hh in H])
+    def co(f):
+        r=[(f(c)-own4(A,E,n,c))/c**5 for c in (.02,.03)]; return (r[0]*9-r[1]*4)/5
+    N=N3(n);S=SS(A,E);R3=np.array([E[list(t)].prod() for t in TR])
+    c=1e-3; e3=[(f(c)-own4(A,E,n,c))/c**3 for f in (lambda c:TB(A,E,n,c),lambda c:glue(A,E,n,c,'diag',3)[0],lambda c:glue(A,E,n,c,'turn',3)[0],lambda c:solve_own5(A,E,n,c),lambda c:legs(A,E,n,c))]
+    print("net",s,"c^3 miss: B %.1e glue-d %.1e glue-t %.1e own5 %.1e legs %.1e"%tuple(abs(x).max() for x in e3))
+    print("   exact beyond own4",ex.round(4)); print("   one/pair/three/meet share %",[ (100*np.abs(g(1,m)).sum()/sum(np.abs(g(1,q)).sum() for q in('one','pair','three','meet'))).round(0) for m in('one','pair','three','meet')], "self/nested/crossed %",[(100*np.abs(g(2,m)).sum()/sum(np.abs(g(2,q)).sum() for q in('self','nested','crossed'))).round(0) for m in ('self','nested','crossed')])
+    m=lambda x: "%s miss %.0f%%"%(x.round(4),100*abs(x-ex).sum()/abs(ex).sum())
+    print("   own5  ",m(co(lambda c:solve_own5(A,E,n,c)))); print("   legs  ",m(co(lambda c:legs(A,E,n,c))),"  'one' itself",g(1,'one').round(4))
+    print("   glue-d",m(co(lambda c:glue(A,E,n,c,'diag',4)[0]))); print("   glue-t",m(co(lambda c:glue(A,E,n,c,'turn',4)[0])))
+    print("   full vertex (self+nested)",m(g(2,'self')+g(2,'nested')))

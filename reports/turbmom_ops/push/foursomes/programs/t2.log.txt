@@ -1,0 +1,40 @@
+net 11 c^3 miss: B 4.2e-01 glue-d 9.4e-07 glue-t 1.5e-06 own5 9.2e-07 legs 2.3e-07
+   exact beyond own4 [-0.1666 -0.9236 -0.8371 -0.0211]
+   one/pair/three/meet share % [np.float64(16.0), np.float64(32.0), np.float64(24.0), np.float64(27.0)] self/nested/crossed % [np.float64(55.0), np.float64(31.0), np.float64(14.0)]
+   own5   [-0.1666 -0.9236 -0.8371 -0.0211] miss 0%
+   legs   [-0.0222 -0.231  -0.0802 -0.0215] miss 82%   'one' itself [-0.0222 -0.231  -0.0802 -0.0215]
+   glue-d [-0.1041 -0.9362 -0.0017 -0.2263] miss 57%
+   glue-t [-0.1976 -1.5288  0.379  -0.1992] miss 104%
+   full vertex (self+nested) [-0.1336 -0.8303 -0.7075  0.0135] miss 15%
+net 12 c^3 miss: B 1.0e-01 glue-d 3.8e-07 glue-t 5.3e-07 own5 3.4e-07 legs 1.1e-07
+   exact beyond own4 [-0.3373  0.0758 -0.1874  0.1361]
+   one/pair/three/meet share % [np.float64(25.0), np.float64(36.0), np.float64(34.0), np.float64(4.0)] self/nested/crossed % [np.float64(63.0), np.float64(27.0), np.float64(10.0)]
+   own5   [-0.3373  0.0758 -0.1874  0.1361] miss 0%
+   legs   [-0.1084  0.0195 -0.0371  0.0272] miss 74%   'one' itself [-0.1084  0.0195 -0.0371  0.0272]
+   glue-d [-0.377   0.0812 -0.1695  0.1713] miss 13%
+   glue-t [-0.529   0.1649 -0.2824  0.2654] miss 69%
+   full vertex (self+nested) [-0.2976  0.077  -0.164   0.1251] miss 10%
+net 13 c^3 miss: B 2.2e-01 glue-d 2.1e-06 glue-t 2.8e-06 own5 2.1e-06 legs 3.9e-07
+   exact beyond own4 [ 1.6771 -0.0404  0.1375 -2.1335]
+   one/pair/three/meet share % [np.float64(19.0), np.float64(46.0), np.float64(26.0), np.float64(9.0)] self/nested/crossed % [np.float64(48.0), np.float64(30.0), np.float64(22.0)]
+   own5   [ 1.6771 -0.0404  0.1375 -2.1335] miss 0%
+   legs   [ 0.391  -0.0031 -0.0149 -0.3661] miss 81%   'one' itself [ 0.391  -0.0031 -0.0149 -0.3661]
+   glue-d [ 2.0461 -0.0164  0.0045 -2.1398] miss 13%
+   glue-t [ 2.3268  0.0102 -0.0714 -2.8337] miss 40%
+   full vertex (self+nested) [ 1.2418 -0.0113  0.2145 -1.7763] miss 23%
+net 14 c^3 miss: B 2.6e-01 glue-d 2.3e-06 glue-t 3.7e-06 own5 2.4e-06 legs 5.6e-07
+   exact beyond own4 [-1.459   0.3403 -0.1555  2.4422]
+   one/pair/three/meet share % [np.float64(23.0), np.float64(42.0), np.float64(31.0), np.float64(4.0)] self/nested/crossed % [np.float64(55.0), np.float64(31.0), np.float64(15.0)]
+   own5   [-1.459   0.3403 -0.1555  2.4421] miss 0%
+   legs   [-0.3867  0.0634 -0.0225  0.5589] miss 77%   'one' itself [-0.3867  0.0634 -0.0225  0.5589]
+   glue-d [-1.947   0.2795 -0.0623  2.3251] miss 17%
+   glue-t [-2.6294  0.4939 -0.2191  3.7039] miss 60%
+   full vertex (self+nested) [-1.2378  0.2947 -0.1288  2.0974] miss 15%
+net 15 c^3 miss: B 5.2e-01 glue-d 3.4e-06 glue-t 5.5e-06 own5 3.5e-06 legs 5.8e-07
+   exact beyond own4 [1.3312 1.1804 3.5383 1.044 ]
+   one/pair/three/meet share % [np.float64(17.0), np.float64(43.0), np.float64(27.0), np.float64(13.0)] self/nested/crossed % [np.float64(46.0), np.float64(37.0), np.float64(17.0)]
+   own5   [1.3311 1.1804 3.5383 1.044 ] miss 0%
+   legs   [-0.1891  0.1073  0.5818  0.3882] miss 87%   'one' itself [-0.1891  0.1073  0.5819  0.3882]
+   glue-d [-0.6896  0.5118  3.4463  1.4402] miss 45%
+   glue-t [0.1889 0.7986 5.463  1.716 ] miss 58%
+   full vertex (self+nested) [0.8096 0.9359 3.0111 1.0414] miss 18%

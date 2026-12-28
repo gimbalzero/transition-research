@@ -2140,3 +2140,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Ratio 1" as a mere gap: it is a shown error. "Each trio has its own ratio": each foursome and source trio has.
 **What it taught.** (1) The disturbance has to be carried foursome by foursome, not as one lump per trio. (2) A balance that feeds back makes a bad exchange look good.
 (`judge/push_where_miss_audit.md`)
+
+## What makes a foursome forget (Irmburg, 28 December 2026)
+**Question.** Once exchange is strong, what ends the memory of the four swirls that disturb a trio, beyond their own losses?
+**Reasoning.** With R given, n4 k4 = c[VR T + V k5], n5 k5 = c[VR k4 + V(T,T)] to the next order. Each history can be sorted by what it does to the foursome.
+**Outcome.** One swirl alone, two together, one splitting while two merge, and two trios meeting, which feeds. The first is the smallest forgetting. Glue, w_K = w_t + w_s - w_ii, closes on pairs and trios and is exact in the weak limit, but not at the next order; at the strongest exchange it is mostly worse than B at given energies.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Four single swirls": a fifth of the exact term. "One more exact order helps at strong exchange": O5 is worse than O4 on all five nets at c = 3. A loss that belongs to the birth: it notices a slow rider.
+**What it taught.** (1) Exact at weak exchange says little about strong. (2) One loss per foursome is forced by the slow ride. (3) A trio's own rate counts the ride as forgetting; that is the next thing to mend.
+(`push/foursomes/page.md`)

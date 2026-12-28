@@ -1,0 +1,97 @@
+# Forms for the settled trio averages at GIVEN energies E, own losses n, coupling c.
+import numpy as np, itertools
+from scipy.optimize import root
+from lib import *; from exact import IN,oth,trio
+# --- foursome histories: T_t <- leg i split by trio sp <- four <- leg i2 split by s2, partner x paired off, glue swirl y <- T_z
+def paths():
+    o=[]
+    for t in range(4):
+        for i in TR[t]:
+            for sp in IN[i]:
+                j,k=oth(sp,i); four=[j,k]+oth(t,i)
+                for p,i2 in enumerate(four):
+                    r=four[:p]+four[p+1:]
+                    for s2 in IN[i2]:
+                        for x,y in (oth(s2,i2),oth(s2,i2)[::-1]):
+                            for q in range(3):
+                                if r[q]!=x: continue
+                                z=trio([y]+r[:q]+r[q+1:])
+                                if z>=0: o.append((t,sp,i,s2,i2,x,y,z,tuple(four),p,q))
+    return o
+PA=paths()
+def SS(A,E): return np.array([sum(A[t,i]*np.prod([E[x] for x in oth(t,i)]) for i in TR[t]) for t in range(4)])
+def kern(A,E,w4):                      # matrix: disturbance of t fed by T_z, foursome by foursome, w4(path) its loss
+    K=np.zeros((4,4))
+    for h,(t,sp,i,s2,i2,x,y,z,four,p,q) in enumerate(PA): K[t,z]-=A[sp,i]*A[s2,i2]*E[x]/w4[h]
+    return K
+def lin(A,E,n,c,w4): return np.linalg.solve(np.diag(N3(n))+c*c*kern(A,E,w4),c*SS(A,E))
+def own4(A,E,n,c): return lin(A,E,n,c,[n[list(h[8])].sum() for h in PA])
+# --- own5: fours and fives followed, fives die at their own losses, six swirls share nothing new (connected averages)
+def own5(A,E,n,c):
+    cl=lambda l:tuple(sorted(l)); par=lambda l:np.bincount(l,minlength=6)%2
+    span={tuple(sum(np.array([v in t for v in range(6)],int)*k for t,k in zip(TR,ks))%2) for ks in itertools.product((0,1),repeat=4)}
+    f4=[m for m in itertools.combinations_with_replacement(range(6),4) if tuple(par(m)) in span]; ix={m:a for a,m in enumerate(f4)}
+    f5=[m for m in itertools.combinations_with_replacement(range(6),5) if tuple(par(m)) in span]; i5={m:a for a,m in enumerate(f5)}
+    U43=np.zeros((len(f4),4)); U34=np.zeros((4,len(f4))); U45=np.zeros((len(f4),len(f5))); U54=np.zeros((len(f5),len(f4))); TT=np.zeros((len(f5),4,4))
+    def low(m,put):
+        for p,i in enumerate(m):
+            r=list(m[:p]+m[p+1:])
+            for s in IN[i]:
+                for x,y in (oth(s,i),oth(s,i)[::-1]):
+                    for q in range(len(r)):
+                        if r[q]==x: put([y]+r[:q]+r[q+1:],A[s,i]*E[x])
+    for t in range(4):
+        for i in TR[t]:
+            for s in IN[i]: U34[t,ix[cl(oth(s,i)+oth(t,i))]]+=A[s,i]
+    for a,m in enumerate(f4):
+        def put(l,v):
+            z=trio(l)
+            if z>=0: U43[a,z]+=v
+        low(m,put)
+        for p,i in enumerate(m):
+            for s in IN[i]: U45[a,i5[cl(oth(s,i)+list(m[:p]+m[p+1:]))]]+=A[s,i]
+    for a,m in enumerate(f5):
+        def put(l,v): U54[a,ix[cl(l)]]+=v
+        low(m,put)
+        for p,i in enumerate(m):
+            r=list(m[:p]+m[p+1:])
+            for s in IN[i]:
+                j,k=oth(s,i)
+                for c1 in itertools.combinations(range(4),2):
+                    z1=trio([j]+[r[v] for v in c1]); z2=trio([k]+[r[v] for v in range(4) if v not in c1])
+                    if z1>=0 and z2>=0: TT[a,z1,z2]+=A[s,i]
+    N4=np.array([n[list(m)].sum() for m in f4]); N5=np.array([n[list(m)].sum() for m in f5]); H=np.linalg.inv(np.diag(N4)-c*c*(U45/N5)@U54)
+    S=SS(A,E)
+    def res(T):
+        k4=H@(c*U43@T+c*c*(U45/N5)@np.einsum('azw,z,w->a',TT,T,T)); return N3(n)*T-c*S-c*U34@k4
+    return res
+def solve_own5(A,E,n,c):
+    T=0*E[:4]
+    for cc in np.linspace(c/10,c,10):
+        so=root(own5(A,E,n,cc),T,options=dict(xtol=1e-13)); T=so.x
+        if abs(so.fun).max()>1e-9: return None
+    return T
+# --- glue: a foursome forgets as the two trios it was glued from, less the pair they share.  w4 = w_s2 + w_z - w_yy
+def glue(A,E,n,c,kind,steps=40):
+    N=N3(n); S=SS(A,E); T=None; w=N.copy(); v=2*n
+    def pairrate(w):
+        v=2*n.copy()
+        for t in range(4):
+            for a in TR[t]:
+                p,q=oth(t,a); v[a]-=2*cc*cc*A[t,a]*(A[t,p]*E[q]+A[t,q]*E[p])/w[t]
+        return v
+    def step(w,v):
+        w4=np.array([w[h[3]]+w[h[7]]-v[h[6]] for h in PA]); K=kern(A,E,w4); return w4,K
+    z=np.concatenate([w,v]); lowest=np.inf
+    for cc in np.linspace(c/steps,c,steps):
+        def f(z):
+            w,v=z[:4],z[4:]; w4,K=step(w,v)
+            if kind=='diag': return np.concatenate([N+cc*cc*np.diag(K)-w, pairrate(w)-v])
+            T=cc*S/w                                          # turnover: w_t T_t = c S_t ; pair: v_a E_a = 2 n_a F_a
+            return np.concatenate([(N*T+cc*cc*K@T)/T-w, 2*n-2*cc*(A.T@T)/E-v])
+        so=root(f,z,options=dict(xtol=1e-12)); 
+        w4,K=step(so.x[:4],so.x[4:])
+        if abs(so.fun).max()>1e-8 or w4.min()<=0 or so.x[:4].min()<=0: return None,cc,w4.min()
+        z=so.x; lowest=min(lowest,w4.min())
+    if kind=='diag': return np.linalg.solve(np.diag(N)+c*c*K,c*S),c,lowest
+    return c*S/z[:4],c,lowest

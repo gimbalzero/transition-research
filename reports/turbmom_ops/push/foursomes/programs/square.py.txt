@@ -1,0 +1,36 @@
+# the square frame of push/rings/inventor/card.md (F1): one loss per foursome K; energies possible by its lemma if every loss is positive.
+import math; from forms import *
+def ways():
+    d={}
+    for t in range(4):
+        for i in TR[t]:
+            for s in IN[i]:
+                d.setdefault(tuple(sorted(oth(t,i)+oth(s,i))),[]).append((t,s,i))
+    return d
+WAY=ways(); KS=list(WAY)
+def frame(A,E):
+    P=np.array([np.prod(E[list(t)]) for t in TR]); al=A*np.sqrt(P)[:,None]/E; be=al.sum(1)
+    W=np.zeros((len(KS),4)); b=np.zeros_like(W)
+    for k,K in enumerate(KS):
+        f=math.sqrt(np.prod([math.factorial(m) for m in np.bincount(K)]))
+        for t,s,i in WAY[K]: W[k,t]+=f*(al[s,i]-be[s]/2); b[k,t]+=f*be[s]
+    return P,be,W,b
+def square(A,E,n,c,wK):
+    P,be,W,b=frame(A,E); th=(1/np.asarray(wK))[:,None]; g=W.T@(th*W)+(b.T@(th*W)-W.T@(th*b))/2; G=b.T@(th*b)/4
+    L=np.linalg.inv(np.diag(N3(n))+c*c*g); return np.sqrt(P)*(c*(L+c*c*L.T@G@L)@be)
+def f1(A,E,n,c): return square(A,E,n,c,[n[list(K)].sum() for K in KS])
+def glueS(A,E,n,c,steps=40):
+    """w_K = mean over the ways K was glued of w_t + w_s - w_ii; w_t, w_ii as in glue 'diag'"""
+    N=N3(n); z=np.concatenate([N,2*n]); ix={K:k for k,K in enumerate(KS)}; low=np.inf
+    for cc in np.linspace(c/steps,c,steps):
+        def wk(z): return np.array([np.mean([z[t]+z[s]-z[4+i] for t,s,i in WAY[K]]) for K in KS])
+        def f(z):
+            w=wk(z); K=kern(A,E,[w[ix[tuple(sorted(h[8]))]] for h in PA]); v=2*n
+            for t in range(4):
+                for a in TR[t]:
+                    p,q=oth(t,a); v[a]-=2*cc*cc*A[t,a]*(A[t,p]*E[q]+A[t,q]*E[p])/z[t]
+            return np.concatenate([N+cc*cc*np.diag(K)-z[:4],v-z[4:]])
+        so=root(f,z,options=dict(xtol=1e-12)); low=min(low,wk(so.x).min())
+        if abs(so.fun).max()>1e-8 or low<=0: return None,cc,low
+        z=so.x
+    return square(A,E,n,c,wk(z)),c,low

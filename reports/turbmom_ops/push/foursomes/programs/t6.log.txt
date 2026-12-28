@@ -1,0 +1,29 @@
+ways per foursome [((1, 2, 3, 4), 4), ((0, 2, 3, 5), 4), ((0, 1, 4, 5), 4)] 15
+11 c^3 miss F1 3.4e-07 glueS 1.3e-06
+   c 0.25 F1   0.43% glueS   0.25% least w_K 1.27 own4   0.51%
+   c 1.0 F1  12.77% glueS   7.70% least w_K 1.27 own4  13.65%
+   c 3.0 F1  53.37% glueS  27.62% least w_K 1.29 own4  53.49%
+12 c^3 miss F1 9.0e-09 glueS 3.6e-07
+   c 0.25 F1   0.54% glueS   0.06% least w_K 0.99 own4   0.54%
+   c 1.0 F1  16.63% glueS   1.90% least w_K 0.99 own4  16.50%
+   c 3.0 F1  48.63% glueS  18.52% least w_K 1.01 own4  48.50%
+13 c^3 miss F1 1.3e-06 glueS 2.0e-06
+   c 0.25 F1   1.30% glueS   0.19% least w_K 1.33 own4   1.08%
+   c 1.0 F1  24.71% glueS   4.60% least w_K 1.33 own4  24.09%
+   c 3.0 F1  60.82% glueS  25.42% least w_K 1.36 own4  60.73%
+14 c^3 miss F1 5.5e-08 glueS 2.3e-06
+   c 0.25 F1   1.47% glueS   0.19% least w_K 1.27 own4   1.44%
+   c 1.0 F1  30.01% glueS   2.69% least w_K 1.27 own4  29.95%
+   c 3.0 F1  71.21% glueS   7.45% least w_K 1.29 own4  71.21%
+15 c^3 miss F1 4.2e-06 glueS 1.4e-06
+   c 0.25 F1   1.00% glueS   0.37% least w_K 1.37 own4   0.78%
+   c 1.0 F1  21.76% glueS   5.95% least w_K 1.37 own4  20.93%
+   c 3.0 F1  59.50% glueS  24.29% least w_K 1.40 own4  59.09%
+own energies 11 1.0 B hand -0.3 T 3.4 Emax 0.7 | own4 hand -6.5 T 8.6 Emax 3.1 | F1 hand -8.0 T 8.0 Emax 3.7 | glue-d hand +4.7 T 4.9 Emax 1.5 | glueS hand +4.2 T 4.1 Emax 1.8 | own5 hand +1.1 T 3.9 Emax 1.0
+own energies 11 3.0 B hand +1.6 T 6.7 Emax 2.7 | own4 hand -24.3 T 27.3 Emax 16.0 | F1 hand -25.5 T 28.1 Emax 16.6 | glue-d hand +5.8 T 4.9 Emax 3.9 | glueS hand +5.7 T 4.9 Emax 4.0 | own5 hand +10.5 T 16.0 Emax 8.2
+own energies 12 1.0 B hand -2.7 T 2.8 Emax 0.8 | own4 hand -10.4 T 10.7 Emax 2.6 | F1 hand -10.5 T 10.8 Emax 2.6 | glue-d hand +1.1 T 1.3 Emax 0.1 | glueS hand +1.2 T 1.2 Emax 0.1 | own5 hand +4.5 T 4.6 Emax 1.0
+own energies 12 3.0 B hand +2.8 T 3.4 Emax 0.8 | own4 hand -30.8 T 30.3 Emax 11.0 | F1 hand -31.0 T 30.7 Emax 11.1 | glue-d hand +7.5 T 8.0 Emax 1.9 | glueS hand +7.9 T 8.2 Emax 2.0 | own5 hand +17.0 T 16.0 Emax 4.1
+own energies 13 1.0 B hand -4.1 T 4.8 Emax 1.6 | own4 hand -13.5 T 18.9 Emax 6.1 | F1 hand -14.3 T 19.6 Emax 6.5 | glue-d hand +2.0 T 2.9 Emax 1.3 | glueS hand +1.8 T 2.7 Emax 1.2 | own5 hand +5.8 T 8.4 Emax 2.8
+own energies 13 3.0 B hand +1.7 T 3.5 Emax 2.4 | own4 hand -27.5 T 44.7 Emax 14.0 | F1 hand -28.0 T 45.1 Emax 14.3 | glue-d hand +6.9 T 10.9 Emax 5.1 | glueS hand +6.9 T 10.8 Emax 5.1 | own5 hand +12.1 T 35.2 Emax 7.3
+own energies 14 1.0 B hand -3.3 T 4.0 Emax 1.5 | own4 hand -16.0 T 23.1 Emax 7.5 | F1 hand -16.2 T 23.2 Emax 7.5 | glue-d hand +1.1 T 1.4 Emax 0.3 | glueS hand +1.1 T 1.4 Emax 0.3 | own5 hand +7.8 T 12.3 Emax 4.0
+own energies 14 3.0 B hand -2.2 T 3.0 Emax 1.4 | own4 hand -35.8 T 46.8 Emax 20.0 | F1 hand -35.9 T 46.8 Emax 20.0 | glue-d hand +0.5 T 2.4 Emax 0.6 | glueS hand +0.5 T 2.5 Emax 0.6 | own5 hand +16.6 T 41.9 Emax 9.9

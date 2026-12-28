@@ -1,0 +1,22 @@
+from ring import *
+def follow(N,c,ring=1,c0=None,step=1.25,minstep=1.004,verbose=0,**k):
+    """raise the coupling in steps, starting each solve from the last; returns (last solution, coupling reached)"""
+    x=c0 or c/8; s=step; p=None; pc=None; q=None
+    while True:
+        st=p
+        if q is not None:       # straight-line guess in ln c
+            u=np.log(x/pc)/np.log(pc/qc); st={z:p[z]+u*(p[z]-q[z]) for z in ('S','N','De')}
+        r=N.solve(x,ring,x0=st,maxit=k.get('maxit',40),m=10)
+        good=r['ok'] and r['Cmin']>-1e-3 and (r['E']>0).all()
+        if verbose: print('   ',round(x,4),good,'%.1e'%r['err'],r['it'],r['E'].round(4),flush=True)
+        if good:
+            if x>=c*(1-1e-12): return r,x
+            q,qc,p,pc=p,pc,r,x; x=min(c,x*s)
+        else:
+            if p is None: x/=2; 
+            else:
+                s=s**.5
+                if s<minstep: return p,pc
+                x=min(c,pc*s)
+def embed(r,J1,J2):          # carry a solution to a wider frequency range, same spacing
+    a=J2-J1; K=2*J2+1; D=np.zeros((len(r['De']),K,K,8),complex); D[:,a:K-a,a:K-a]=r['De']; return dict(S=r['S'],N=r['N'],De=D)

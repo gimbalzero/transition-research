@@ -1,0 +1,26 @@
+# (a) a swirl with NEGATIVE own loss, unstirred (feeding stands for a mean gradient); (b) an unstirred, strongly damped (slaved) swirl. Draws with error, then forms at the draws' energies.
+import sys,time; from truth import *; from fv import run; from forms import *; from t2b import legs
+np.set_printoptions(precision=4,suppress=True,linewidth=150)
+def draws(A,n,Q,c,dt,seed=5,M=3000,T0=60.,T1=260.):  # Q = 2 n F noise strength; half linear+noise, exchange by RK4, half linear+noise
+    r=np.random.default_rng(seed); u=r.normal(size=(M,6))*.5; e=np.exp(-n*dt/2); sg=np.sqrt(Q*np.where(abs(n)>0,(1-e*e)/(2*n),dt/2))
+    f=lambda u:c*push(A,u); X=np.zeros((M,4));V=np.zeros((M,6));k=0
+    for i in range(int(T1/dt)):
+        u=u*e+sg*r.normal(size=u.shape); a=f(u);b=f(u+dt/2*a);g=f(u+dt/2*b);h=f(u+dt*g); u=u+dt/6*(a+2*b+2*g+h); u=u*e+sg*r.normal(size=u.shape)
+        if i*dt>T0 and i%5==0: X+=Xf(u);V+=u*u;k+=1
+    X/=k;V/=k; return X.mean(0),X.std(0)/M**.5,V.mean(0)
+which=sys.argv[1]
+for s in (11,12):
+    A,n,F=case(s); Q=2*n*F; c=1.
+    if which=='fed': n=n.copy(); n[0]=-.1; Q[0]=0
+    else: n=n.copy(); n[0]=10.; Q[0]=0
+    dt=.02
+    t0=time.time(); T,se,E=draws(A,n,Q,c,dt); T2,se2,E2=draws(A,n,Q,c,2*dt,seed=6); w=np.abs(A).sum(1)
+    print(which,"net",s,"n",n.round(3),"E",E.round(4),"T",T,"se",se,"twice the step",T2,"| balance miss",np.abs(Q-2*n*E+2*c*A.T@T).max().round(4),"least own n4 %.2f"%min(n[list(h[8])].sum() for h in PA),"N3",N3(n).round(2),"%.0fs"%(time.time()-t0))
+    def show(nm,X,ex=''):
+        print("  %-9s"%nm,"none "+ex if X is None else "eT %6.2f%% each %% %s %s"%(100*(w@abs(X-T))/(w@abs(T)),np.round(100*(X-T)/abs(T),1),ex),flush=True)
+    show('B',TB(A,E,n,c));show('own4',own4(A,E,n,c));show('own5',solve_own5(A,E,n,c))
+    try: show('legs',legs(A,E,n,c,.005))
+    except Exception as x: show('legs',None,str(x))
+    for k in('diag','turn'):
+        r=glue(A,E,n,c,k); show('glue-'+k,r[0],'' if r[0] is not None else 'stopped at c=%.2f least w4 %.2f'%(r[1],r[2]))
+print("histories",len(PA),"foursomes",len({tuple(sorted(h[8])) for h in PA}))
