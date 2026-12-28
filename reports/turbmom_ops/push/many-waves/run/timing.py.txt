@@ -1,0 +1,15 @@
+"""timing only: one turn of the pairs at size 40 with made-up averages (nothing is compared); draws' speed per size."""
+import mw, pairs, exact, numpy as np, time, resource, os
+n,c=mw.cell('S',40);tri=mw.Tri(n)
+R=np.array([np.eye(3)*.05]*tri.K,complex)
+for nage,nfft in ((256,4096),(512,8192)):
+    t=time.time();P=pairs.Pairs(tri,da=.05,nage=nage,nfft=nfft);t1=time.time()-t
+    G,C=P.start(R,kind='decay',om=1.2);t=time.time();P.sums(G,C);ts=time.time()-t
+    t=time.time();P.turn(G,C,R=R);tt=time.time()-t
+    t=time.time();P.trio_X(G,C);tx=time.time()-t
+    print(f'size 40 ages {nage*.05:g} nfft {nfft}: set-up {t1:.0f}s | one turn (given R) {tt:.1f}s, of it pair sums {ts:.1f}s | third moments {tx:.0f}s | peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6:.1f} GB',flush=True)
+for size,h in ((4,.02),(10,.02),(20,.02),(40,.02)):
+    n,c=mw.cell('S',size);T=dict(((4,80.),(10,40.),(20,20.),(40,8.)))[size]
+    t=time.time();exact.run('S',size,0,9,h,T,nb=1,tag='raw/timing');el=time.time()-t
+    print(f'draws size {size}: {(100+T)/h/el:.0f} steps/s (16 flows)',flush=True)
+    for f in ('in','out','out.state'): os.remove('raw/timing.'+f)

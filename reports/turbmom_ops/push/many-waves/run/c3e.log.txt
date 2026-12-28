@@ -1,0 +1,4 @@
+couplings x 0.01: turns 16 X off 34.4936% worst trio 39.4015% 108s
+couplings x 0.003: turns 13 X off 4.7063% worst trio 5.4216% 86s
+couplings x 0.001: turns 10 X off 0.5434% worst trio 0.6264% 68s
+couplings x 0.0003: turns 8 X off 0.0492% worst trio 0.0566% 55s

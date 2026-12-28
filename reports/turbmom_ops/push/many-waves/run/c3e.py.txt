@@ -1,0 +1,10 @@
+"""control 3, second part: the gap must fall as eps^2 (self-damping of the pairs against viscosity)."""
+exec(open('c3.py').read().split('for da,nage')[0])
+full=eps
+for e in (.01,.003,.001,.0003):
+    eps=e;Xl=linear();t=time.time()
+    P=pairs.Pairs(tri,da=.05,nage=16000,nfft=65536,gam=0.,eps=e)
+    G,C=P.start(R);G,C,Q,i=P.solve(G,C,R=R,tol=1e-9,itmax=60)
+    X=P.trio_X(G,C)
+    each=np.array([np.linalg.norm(X[j]-Xl[j])/np.linalg.norm(Xl[j]) for j in range(len(Xl))])
+    print(f'couplings x {e}: turns {i["it"]} X off {100*np.linalg.norm(X-Xl)/np.linalg.norm(Xl):.4f}% worst trio {100*each.max():.4f}% {time.time()-t:.0f}s',flush=True)

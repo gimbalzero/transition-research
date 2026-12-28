@@ -20,3 +20,15 @@ The points are numerical. All numbers are on the control cell S6 (six waves, kno
 **Proposed, before anything is frozen:** (a) subtract `(1 + a) e^{(L-1)a}` and the average it makes from the same stirring: same value and slope at age 0 as G, same equations, same answer as the plain form at a long transform; (b) products to 25.6, transform 8192; the two checks then are step .025 and ages 51.2; (c) a cell that fails a check at 25.6 is doubled again.
 
 Also open in the plan, my choice unless told otherwise: "time per flow" is taken as the time of *each* half (more time, about 4 to 5 core hours for draws).
+
+## Added after controls 3 and the timing
+
+3. **Control 3 does not pass as worded** (`c3.log.txt`, `c3e.log.txt`). Size 4, given R made up (random, about .5 per swirl). At couplings x .01 the pairs' third moments are 34% from the linear solve, at both age steps and both subtractions. With G and C left uncoupled, the third-moment formula and the linear solve agree to .002%. The gap is the pairs' own damping: it is not small against a viscosity of .02 on the streamwise-uniform waves. It falls as the square of the coupling:
+
+| couplings x | .01 | .003 | .001 | .0003 |
+|---|---|---|---|---|
+| X off | 34% | 4.7% | .54% | .049% |
+
+   How large it is at x .01 depends on the size of R, which the plan doesn't fix. **Proposed:** run control 3 at x .0003 (ages to 800, transform 65536).
+
+Timing, one thread, size 40, made-up averages: one turn 2.6 s with products to 12.8, 5.5 s with 25.6 (under the plan's 10 s); peak memory .7 GB. Draws with third moments: 18600, 4300, 1400, 350 steps a second at sizes 4, 10, 20, 40. Cut-and-resume is bit-identical for draws and pairs (`resume.log.txt`).

@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28): stage 1, controls 1 and 2 hold; control 3 and timing running next; about 30 minutes to stage-1 end. Odd: the plan's age cut and subtraction fail on S6, see stage1_note.md.
+Status (Amalswind, 2026-12-28): stage 1 done except the run driver and readings (about 30 minutes); waiting for the gate. Odd: three of the plan's numerics need a condition, see stage1_note.md.

@@ -1,0 +1,30 @@
+"""control 3: couplings x .01, size 4, made-up given R: pairs' third moments against the linear trio solve
+(L1+L2+L3) X = -(2 A R R on each leg). No draws. Ages long, since viscosity alone ends the integral here."""
+import mw, pairs, numpy as np, time, sys
+n,c=mw.cell('S',4);tri=mw.Tri(n);eps=.01;K=tri.K
+rng=np.random.default_rng(3);R=[]
+for k in range(K):
+    a=rng.normal(size=(3,3))+1j*rng.normal(size=(3,3));R.append(.1*(a@a.conj().T+np.eye(3)))
+R=np.array(R);Rf=np.concatenate([R,R.conj()])
+def linear():
+    I=np.eye(3);X=np.zeros((len(tri.trios),3,3,3),complex)
+    Lf=np.concatenate([n.L,n.L.conj()])
+    for e,t in enumerate(tri.trios):
+        M=(np.einsum('ij,kl,mn->ikmjln',Lf[t[0]],I,I)+np.einsum('ij,kl,mn->ikmjln',I,Lf[t[1]],I)+np.einsum('ij,kl,mn->ikmjln',I,I,Lf[t[2]])).reshape(27,27)
+        rhs=np.zeros((3,3,3),complex)
+        for l in range(3):
+            m,nn=[x for x in range(3) if x!=l]
+            A=tri.A.get((t[l],tri.neg(t[m]),tri.neg(t[nn])))
+            if A is None: continue
+            y=2*np.einsum('ade,bd,ce->abc',eps*A,Rf[t[m]],Rf[t[nn]])
+            rhs+=np.transpose(y,np.argsort((l,m,nn)))
+        X[e]=np.linalg.solve(M,-rhs.ravel()).reshape(3,3,3)
+    return X
+Xl=linear()
+for da,nage,nfft,gam in ((.05,16000,65536,0.),(.05,16000,65536,1.),(.025,32000,131072,0.)):
+    t=time.time();P=pairs.Pairs(tri,da=da,nage=nage,nfft=nfft,gam=gam,eps=eps)
+    G,C=P.start(R);G,C,Q,i=P.solve(G,C,R=R,tol=1e-9,itmax=60)
+    X=P.trio_X(G,C);tot=np.linalg.norm(X-Xl)/np.linalg.norm(Xl)
+    each=np.array([np.linalg.norm(X[e]-Xl[e])/np.linalg.norm(Xl[e]) for e in range(len(Xl))])
+    H,_,_=tri.HP(X);Hl,_,_=tri.HP(Xl)   # exchange with full couplings; same factor both sides
+    print(f'da {da} ages {da*nage:g} gam {gam}: turns {i["it"]} change {i["d"]:.1e} | C(0)-R {np.abs(C[:,0]-R).max()/np.abs(R).max():.1e} | X off {100*tot:.4f}% worst trio {100*each.max():.4f}% | exchange H off {100*np.linalg.norm(H-Hl)/np.linalg.norm(Hl):.4f}% {time.time()-t:.0f}s',flush=True)

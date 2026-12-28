@@ -1,0 +1,10 @@
+exec(open('c3.py').read().split('for da,nage')[0])
+import scipy.linalg as sl
+da,nage=.05,16000
+P=pairs.Pairs(tri,da=da,nage=nage,nfft=65536,gam=0.,eps=eps)
+G,C=P.start(R)     # analytic e^{La}, e^{La}R
+X=P.trio_X(G,C)
+print('analytic G,C: X off %.4f%%'%(100*np.linalg.norm(X-Xl)/np.linalg.norm(Xl)))
+G1,C1,Q,i=P.solve(G,C,R=R,tol=1e-9,itmax=60)
+for k in (0,1,5,12):
+    print('wave',tri.n.hv[k],'G off %.1e  C off %.1e'%(np.abs(G1[k]-G[k]).max(),np.abs(C1[k]-C[k]).max()/np.abs(R[k]).max()),'at age',np.argmax(np.abs(C1[k]-C[k]).max((1,2)))*da,'max Re eig L',np.linalg.eigvals(n.L[k]).real.max())
