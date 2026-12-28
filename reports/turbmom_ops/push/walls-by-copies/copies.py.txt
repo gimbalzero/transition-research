@@ -1,0 +1,191 @@
+"""Adelind: the copies process.  Builds the cases (walls: Wulfhild's basis, walls.py.txt, a copy of theirs; or the size 4 case of
+push/many-waves), the signs, and drives copies.c.txt."""
+import os, sys, ctypes as ct, subprocess, tempfile, shutil
+for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
+import numpy as np
+from pathlib import Path
+from importlib.machinery import SourceFileLoader
+import importlib.util
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / 'src')); sys.path.insert(0, str(ROOT / 'tools'))
+BUILD = Path(os.environ.get('CB_BUILD', Path(tempfile.gettempdir()) / 'copies_build')); BUILD.mkdir(parents=True, exist_ok=True)
+
+
+def load(name, path):
+    loader = SourceFileLoader(name, str(path))
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
+    sys.modules[name] = m; loader.exec_module(m)
+    return m
+
+
+def library():
+    import hashlib
+    src = (HERE / 'copies.c.txt').read_bytes()
+    so = BUILD / ('copies_%s.so' % hashlib.sha256(src).hexdigest()[:12])
+    if not so.exists():
+        tmp = str(so) + '.%d' % os.getpid()
+        subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fno-finite-math-only', '-shared', '-fPIC', '-x', 'c', '-', '-o', tmp, '-lm'], input=src, check=True)
+        os.replace(tmp, so)
+    return ct.CDLL(str(so))
+
+
+D = ct.POINTER(ct.c_double); I = ct.POINTER(ct.c_int)
+
+
+class P(ct.Structure):
+    _fields_ = [('M', ct.c_int), ('K', ct.c_int), ('d', ct.c_int), ('nt', ct.c_int), ('nm', ct.c_int), ('tk', I), ('tp', I), ('tq', I)] + \
+               [(n, D) for n in ('Cr', 'Ci', 'sg', 'L0r', 'L0i', 'Ar', 'Ai', 'Xr', 'Xi', 'Zr', 'Zi', 'kx', 'kz', 'mult', 'Minv', 'f')] + \
+               [('nu', ct.c_double), ('Nr', D), ('Ni', D)]
+
+
+class Case:
+    """K half waves (sig: signed wave labels, 2K), d motions, trios [(k, jp, jq, C[n,u,v])] (coefficient doubled for jp != jq),
+    L0 [K,d,d]; optional mean: nm, Adv/Lx/Lz [K,nm,d,d], Minv, f; kx, kz [K]; Q [K,d,d] white noise; S [K,d,d] stress weight."""
+
+    def __init__(s, K, d, sig, trios, L0, kx, kz, nm=0, Adv=None, Lx=None, Lz=None, Minv=None, f=None, nu=0., Q=None, S=None, ub=None):
+        s.K, s.d, s.sig, s.trios, s.L0, s.kx, s.kz, s.nm, s.nu = K, d, sig, trios, L0, kx, kz, nm, nu
+        z = np.zeros((K, max(nm, 1), d, d), complex)
+        s.Adv, s.Lx, s.Lz = (z if a is None else a for a in (Adv, Lx, Lz))
+        s.Minv = np.zeros((max(nm, 1),) * 2) if Minv is None else Minv
+        s.f = np.zeros(max(nm, 1)) if f is None else f
+        s.Q = None if Q is None else Q
+        s.S = np.zeros((K, d, d), complex) if S is None else S
+        s.ub = np.zeros(max(nm, 1)) if ub is None else ub
+
+
+class Sim:
+    """signs: 'true' (the flow's own coupling, M = 1 only) or an integer seed of the random signs"""
+
+    def __init__(s, case, M, signs, seed=1):
+        s.case, s.M, c = case, M, case
+        K, d, nt = c.K, c.d, len(c.trios)
+        M2 = M * M
+        if signs == 'true':
+            assert M == 1
+            sg = np.ones((nt, 1, 1))
+        else:
+            rng = np.random.default_rng([signs, M]); table = {}
+            neg = lambda j: (j + K) % (2 * K)
+            sg = np.empty((nt, M, M2))
+            for t, (k, jp, jq, _) in enumerate(c.trios):
+                for g in range(M):
+                    for a in range(M):
+                        for b in range(M):
+                            legs = ((neg(k), g), (jp, a), (jq, b))
+                            x = tuple(sorted(legs)); y = tuple(sorted((neg(j), h) for j, h in legs))
+                            key = min(x, y)
+                            if key not in table: table[key] = 1.0 if rng.integers(2) else -1.0
+                            sg[t, g, a * M + b] = table[key]
+        C = np.array([x[3] for x in c.trios]).transpose(0, 2, 1, 3)            # [t,u,n,v]
+        if c.Q is not None:
+            w, v = np.linalg.eigh(c.Q); assert w.min() > -1e-12
+            noise = v * np.sqrt(np.clip(w, 0, None))[:, None, :]
+        else: noise = np.zeros((K, d, d), complex)
+        ca = lambda x: np.ascontiguousarray(x, float)
+        keep = dict(tk=np.array([x[0] for x in c.trios], np.int32), tp=np.array([x[1] for x in c.trios], np.int32), tq=np.array([x[2] for x in c.trios], np.int32),
+                    Cr=ca(C.real), Ci=ca(C.imag), sg=ca(sg), L0r=ca(c.L0.real), L0i=ca(c.L0.imag), Ar=ca(c.Adv.real), Ai=ca(c.Adv.imag),
+                    Xr=ca(c.Lx.real), Xi=ca(c.Lx.imag), Zr=ca(c.Lz.real), Zi=ca(c.Lz.imag), kx=ca(c.kx), kz=ca(c.kz), mult=np.ones(K),
+                    Minv=ca(c.Minv), f=ca(c.f), Nr=ca(noise.real), Ni=ca(noise.imag))
+        s.keep = keep
+        s.p = P(M=M, K=K, d=d, nt=nt, nm=c.nm, nu=c.nu, **{n: a.ctypes.data_as(I if a.dtype == np.int32 else D) for n, a in keep.items()})
+        s.lib = library(); s.lib.run.restype = ct.c_long
+        s.sz = K * d * M
+        s.y = np.zeros(2 * s.sz + 2 * c.nm)
+        s.rng = np.array(np.random.default_rng([seed, 99]).integers(1, 2**63, 4), np.uint64)
+        s.noisy = c.Q is not None
+        s.t = 0.0
+        s.reset_averages()
+
+    # ---- state
+    @property
+    def a(s): return (s.y[:s.sz] + 1j * s.y[s.sz:2 * s.sz]).reshape(s.case.K, s.case.d, s.M)
+
+    def set_a(s, a): s.y[:s.sz] = a.real.ravel(); s.y[s.sz:2 * s.sz] = a.imag.ravel()
+
+    @property
+    def c(s): return s.y[2 * s.sz:2 * s.sz + s.case.nm]
+
+    @property
+    def cw(s): return s.y[2 * s.sz + s.case.nm:]
+
+    def reset_averages(s):
+        K, d, nm = s.case.K, s.case.d, s.case.nm
+        s.accR = np.zeros((K, d, d)); s.accI = s.accR.copy(); s.accc = np.zeros(max(2 * nm, 1)); s.n = 0
+
+    def averages(s):
+        return (s.accR + 1j * s.accI) / s.n, s.accc[:s.case.nm] / s.n
+
+    def rhs(s, exchange=False):
+        o = np.zeros_like(s.y)
+        (s.lib.one_exchange if exchange else s.lib.one_rhs)(ct.byref(s.p), s.y.ctypes.data_as(D), o.ctypes.data_as(D))
+        return o
+
+    def run(s, nsteps, h, every):
+        out = np.zeros((nsteps // every + 1, 4))
+        d = lambda a: a.ctypes.data_as(D)
+        rows = s.lib.run(ct.byref(s.p), d(s.y), s.rng.ctypes.data_as(ct.c_void_p), ct.c_long(nsteps), ct.c_double(h), ct.c_long(every), ct.c_int(s.noisy),
+                         d(np.ascontiguousarray(s.case.S.real)), d(np.ascontiguousarray(s.case.S.imag)), d(s.case.ub), d(out), d(s.accR), d(s.accI), d(s.accc))
+        s.n += rows; s.t += nsteps * h
+        return out[:rows]
+
+
+# ---------------------------------------------------------------- walls
+walls = None
+
+
+def wall_case(Re, Mx, Mz, nv, ne, a=1.0, b=2.0, cut=2.0, nm=None, stir=0.0):
+    """nu = 1/Re, push 1, half gap 1.  Waves of walls.Net; stir: Wulfhild's made-up noise q exp(-k^2/8) on every motion."""
+    global walls
+    walls = walls or load('walls', HERE / 'walls.py.txt')
+    from turbmom.chdns import Basis
+    deg = max(nv + 3, ne + 1)
+    nm = nm or deg + 3
+    net = walls.Net(a, b, Mx, Mz, nv, ne, cut=cut, nqL=max(2 * deg + 3, deg + nm // 2 + 3))
+    nu = 1.0 / Re; K, d = net.K, net.d
+    B = Basis(nm + 2, 2 * (3 * (nm + 2) // 2 + 4))
+    at = B.at(net.yL); chi, dchi = at[3][:, :nm], at[4][:, :nm]
+    w = net.wL
+    L0 = np.empty((K, d, d), complex); Adv = np.empty((K, nm, d, d), complex); Lx = Adv.copy(); Lz = Adv.copy()
+    for k in range(K):
+        f, g = net.phiL[k], net.gradL[k]
+        L0[k] = -nu * np.einsum('ijma,ijna,a->mn', g.conj(), g, w, optimize=True)
+        Adv[k] = np.einsum('ima,ina,aj,a->jmn', f.conj(), f, chi, w, optimize=True)
+        Lx[k] = np.einsum('ma,na,aj,a->jmn', f[0].conj(), f[1], dchi, w, optimize=True)
+        Lz[k] = np.einsum('ma,na,aj,a->jmn', f[2].conj(), f[1], dchi, w, optimize=True)
+    Mm = (chi * w[:, None]).T @ chi
+    assert np.abs((dchi * w[:, None]).T @ dchi - np.eye(nm)).max() < 1e-10
+    one = w @ chi
+    trios = []
+    for k, (i, j) in enumerate(net.hv):
+        for jp, (i1, j1) in enumerate(net.sig):
+            jq = net.at.get((i - i1, j - j1))
+            if jq is None or jq < jp: continue
+            C = net.tensor(k, jp, jq)
+            if jq != jp: C = C + net.tensor(k, jq, jp).transpose(0, 2, 1)
+            trios.append((k, jp, jq, C))
+    Q = None
+    if stir: Q = np.array([stir * np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(d) for k in range(K)], complex)
+    c = Case(K, d, net.sig, trios, L0, net.kx, net.kz, nm=nm, Adv=Adv, Lx=Lx, Lz=Lz, Minv=np.linalg.inv(Mm), f=one, nu=nu, Q=Q, ub=0.5 * one)
+    c.net, c.chi, c.dchi, c.Re = net, chi, dchi, Re
+    return c
+
+
+def set_mean(sim, fun):
+    c = sim.case; w = c.net.wL
+    sim.c[:] = np.linalg.solve((c.chi * w[:, None]).T @ c.chi, (c.chi * w[:, None]).T @ fun(c.net.yL))
+
+
+# ---------------------------------------------------------------- size 4 case of push/many-waves
+def box_case(name):
+    """S or U, size 4: push/many-waves/programs/build.py.txt, unchanged"""
+    b = load('build', HERE.parent / 'many-waves' / 'programs' / 'build.py.txt')
+    q = {'S': .004, 'U': 0.}[name]
+    n = b.make(4, 4, .02, 1.0, q)
+    K = len(n.hv)
+    sig = list(n.hv) + [(-x, -y) for x, y in n.hv]
+    trios = [(int(i), int(jp), int(jq), C) for (i, jp, jq), C in zip(n.P, n.C)]
+    Q = np.array([np.diag(n.q[k] * n.keep[k]) for k in range(K)], complex)
+    # <uv> = sum_k 2 Re sum_ab uv_ab R_ab
+    c = Case(K, 3, sig, trios, n.L.copy(), np.ones(K), np.ones(K), Q=Q, S=n.uv)
+    return c

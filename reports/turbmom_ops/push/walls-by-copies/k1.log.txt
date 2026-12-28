@@ -1,0 +1,8 @@
+K1 M=1 signs true: swirls among themselves 3.7e-17 of the sum of absolute terms
+     with the mean: swirls -7.051693e+01  mean +7.051693e+01  sum 1.2e-14 of either
+K1 M=1 signs 1: swirls among themselves 3.3e-17 of the sum of absolute terms
+     with the mean: swirls -7.051693e+01  mean +7.051693e+01  sum 6.0e-15 of either
+K1 M=4 signs 1: swirls among themselves 6.7e-18 of the sum of absolute terms
+     with the mean: swirls -3.839283e+01  mean +3.839283e+01  sum 4.8e-15 of either
+K1 M=8 signs 2: swirls among themselves 8.0e-17 of the sum of absolute terms
+     with the mean: swirls -2.819132e+01  mean +2.819132e+01  sum 6.1e-14 of either

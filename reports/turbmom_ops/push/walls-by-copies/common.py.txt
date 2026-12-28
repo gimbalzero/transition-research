@@ -1,0 +1,7 @@
+from pathlib import Path
+from importlib.machinery import SourceFileLoader
+import importlib.util, sys
+def _load():
+    loader = SourceFileLoader('copies', str(Path(__file__).resolve().parent / 'copies.py.txt'))
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader('copies', loader)); sys.modules['copies'] = m; loader.exec_module(m); return m
+cp = _load()
