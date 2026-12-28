@@ -6,7 +6,7 @@
 2. It means *a trio's life over its disturbers' life*. In solvable cases the equations give it, with *different* values. No constant is right.
 3. Working out the whole trio's motion fixes how strongly it is disturbed, not r, and loses the sign the proof needs.
 4. **Between walls this kind fails for any r:** a process white in time can't have right energies and right cross-averages, even at weak exchange.
-5. No form stands, a number is left over, so I stop. Kill test not run.
+5. A number is left over, so I stop. No form stands; kill test not run.
 
 ## 1. The process
 In each trio t = (a,b,c) the true coupling phi (energy sum zero) acts between M copies, with signs drawn afresh at every moment:
@@ -57,7 +57,7 @@ Without viscosity X = sqrt(S/r): exchange at given R goes as sqrt(r). So, shear 
     one rate:   1/theta = S/(1/T + 2S/(2/T + 3S/(3/T + ...)))       r from 1 (S T² -> 0) to pi/2
     very many:  1/theta = S/(1/T +  S/(2/T +  S/(3/T + ...)))       r from 1/2 to 1
 
-S is what pair averages supply; r needs the density at zero. **So the demands of section 2 leave r free, and "given motion is treated exactly" fixes it case by case, differently.** *Limit:* the rates are made up; I haven't found fluid couplings for each row.
+S is what pair averages supply; r needs the density at zero. **So the demands of section 2 leave r free, and "given motion is treated exactly" fixes it case by case, differently.** *Limit:* made-up rates, no fluid couplings found for them.
 
 ## 4. The whole trio instead of a helper field
 Let D be the disturbance on the vector of all trios. A uniform ride gives D phi = 0 exactly, and
@@ -84,13 +84,13 @@ For losses 1 and 16, partners 2 together: .70.
 - **Streak:** as given flow the same clash; as a swirl, allowed.
 - *Scope:* rates singular in weak motion escape; (7) weakens where X far exceeds viscous losses.
 
-**Lasting signs** repair (6), but then draining and forgetting share one memory and the ride harms (N1, `judge/push_riding_pairs_derivation.md`, its scope). Of *possible averages, harmless ride, right cross-averages between walls*, each kind of copies I know keeps two. No theorem for all processes.
+**Lasting signs** repair (6), but then draining and forgetting share one memory and the ride harms (N1, `judge/push_riding_pairs_derivation.md`, its scope). Of *possible averages, harmless ride, right cross-averages between walls*, each kind I know keeps two; no general theorem.
 
 **A finite ride's strain:** exact in R through trios holding the slow swirl; its turning of other trios is lost.
 
 **Kill test.** Positive energies and the uniform ride pass by proof. The third line, stress against the draws, depends on r: running it would mean choosing r by a flow.
 
-**Memory.** Kept: R and one number per trio. Given up: each swirl's two-time average, and the trio's turning by L. White signs force that; only the wish for ride and proof together asks for white signs.
+**Memory.** Kept: R and one number per trio. Given up: each swirl's two-time average, and the trio's turning by L. White signs force that; only the wish for ride and proof together asks for them.
 
 **Cost, Re_tau 180, by hand:** (5) per trio of motions: 2e6 wave trios x 288 x 64^4 = 1e16 a round, about 8e4 core hours (line 30). Helper field, as pairs: 4 to 18.
 
