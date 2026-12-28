@@ -1,0 +1,27 @@
+"""Reads the nine-wave logs: smallest followed number, energy share, agreements, controls."""
+import numpy as np,glob,os,sys
+from itertools import combinations
+def rd(f):
+    L=open(f).read().split('\n');d=np.array([[float(x) for x in l.split()] for l in L if l and l[0]!='#']);return (L[0] if L else ''),d
+V={0:None,1:None}
+for b in (0,1):
+    import re
+    t=open('nine.h').read();V[b]=np.array([float(x) for x in re.search(r'V%d\[9\]=\{(.*?)\}'%b,t).group(1).split(',')])
+cnt=np.array([bin(q).count('1') for q in range(512)])
+for b in (0,1):
+    for R in (300,600,1200):
+        f='nine_%d_%d_.05.log'%(b,R);g='nine_%d_%d_.025.log'%(b,R)
+        if not os.path.exists(f):continue
+        H,d=rd(f)
+        if len(d)<511:print(H or 'running',b,R);continue
+        lam,se,en,hf=d[:,1:].T;neg=lam+2*se<0;pos=lam-2*se>0
+        print(H[2:]);print('  nothing followed: %.5f +- %.5f'%(lam[0],se[0]),' eight followed, worst relative error of -nu V: %.1e'%max(abs(lam[511-(1<<i)]*R/V[b][i]+1) if i<9 else 0 for i in range(9)))
+        print('  followed: sets with lambda<0 / unclear / >0:',' '.join('%d: %d/%d/%d'%(n,(neg&(cnt[:511]==n)).sum(),(~neg&~pos&(cnt[:511]==n)).sum(),(pos&(cnt[:511]==n)).sum()) for n in range(9)))
+        nm=min(cnt[:511][neg]);best=[q for q in range(511) if neg[q] and cnt[q]==nm]
+        print('  n = %d;'%nm,'; '.join('waves %s lambda %.5f +- %.5f energy share %.2f'%(','.join(str(i+1) for i in range(9) if q>>i&1),lam[q],se[q],en[q]) for q in sorted(best,key=lambda q:lam[q])[:4]),'; least energy share with lambda<0: %.2f'%en[neg].min())
+        if os.path.exists(g):
+            H2,e=rd(g)
+            if len(e)==511:
+                l2,s2=e[:,1],e[:,2];ok=(abs(l2-lam)<=.02*abs(lam))|(abs(l2-lam)<=2*np.hypot(se,s2)+1e-9);n2=min(cnt[:511][l2+2*s2<0])
+                ok2=(abs(hf-lam)<=.02*abs(lam))|(abs(hf-lam)<=2*se+1e-9)
+                print('  half step: n = %d; agree %d of 511; nothing followed %.5f +- %.5f; first half agrees %d of 511; best set there %.5f +- %.5f, first half %.5f'%(n2,ok.sum(),l2[0],s2[0],ok2.sum(),l2[best[0]],s2[best[0]],hf[best[0]]))

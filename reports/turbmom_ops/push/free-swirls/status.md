@@ -1,0 +1,1 @@
+**Status, 28 December, 03:35 UTC:** nine waves done at the first step, half step running; net at Re 400 running, 600 and 900 queued. Expected end about 06:00. Odd: nothing. Growth rates are read against [lines.md](lines.md), committed first.

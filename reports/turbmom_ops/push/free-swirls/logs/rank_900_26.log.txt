@@ -1,0 +1,1 @@
+Re 900 K 26 seed 11: real numbers 24590, N_99 12010; wall 250 s
