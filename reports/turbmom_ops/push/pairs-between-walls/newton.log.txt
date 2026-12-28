@@ -48,3 +48,10 @@ row guard, pairs-between-walls-newton: before plane Re_tau 60: CAN'T TELL YET: o
      Krylov 60 vectors, linear residual 0.25, step size 6.93e-01
      taken 0.25 of it
    step 4: largest change 5.40e-01  norm 4.081e+00  q 3.94544e-06  U_bulk 19.9919  turns so far 205  862s
+     Krylov 60 vectors, linear residual 0.30, step size 5.04e-01
+     taken 0.25 of it
+   step 5: largest change 4.44e-01  norm 3.963e+00  q 3.40902e-06  U_bulk 19.9921  turns so far 269  1156s
+     Krylov 60 vectors, linear residual 0.27, step size 9.50e-01
+     taken 0.10 of it
+   step 6: largest change 3.96e-01  norm 3.686e+00  q 3.43041e-06  U_bulk 19.9921  turns so far 334  1392s
+(stopped by hand after step 6: not found)

@@ -174,7 +174,7 @@ Re_tau 60 only, net 8 rows (waves 0 to 2 by -2 to 2), 12 motions, stirring shape
 |---|---|
 | E = .01 held | settles; stirring needed is .90 of that without exchange (the exchange helps a little) |
 | E = .012 held | no settling: turns, mixing with memory 40, q held instead, every age, 960 nodes, half age step (`stall_variants.log`) |
-| Newton-Krylov, E = .012, .02 | linear part solved, no step lowers the residual (`newton.log`) |
+| Newton-Krylov, E = .012, .02, .05 | E .012, .02: no step lowers the residual. E .05: stopped after 334 turns, largest change still .4 (`newton.log`) |
 | growth of a small departure per turn, about the E = .01 state (`lam.log`) | **.001, .059, 1.0** at .001, .1, 1 times the stirring; about 1.1 per turn, swinging, at 1.2 |
 
 Where the growing departure lives: the streak wave (0, 2) and (1, 1), ages 2 to 30. It keeps the mirror symmetry. **Reading (HINT):** the steady pair equations come close to singular there: a fold, a second branch, or a state that stops being steady. Which, isn't known. A pseudo-arclength continuation would tell a fold; a march in real time (not built) would tell the last.
