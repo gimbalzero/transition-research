@@ -1,0 +1,13 @@
+"""controls on MADE-UP states only. C1: made-up state II, N1, nu .002, 3 motions, averages held, limit busy. C2: the same state made a steady state of ruler 1 by a made-up stirring F* = -(L R + R L^H + X), then solved anew with R^1/2 and R through the whole pipeline."""
+from rulers_solve import *
+for hv in (1,2):
+    t0=time.time();T=12.;J=96*hv;s=Rul('N1',3,.002);R0=s.start('II');o={}
+    for r in ('1','.5','1.0'):s.ruler=r;o[r]=s.run(R0,T,J)
+    X={r:Xof(o[r]) for r in o};s.F=-(s.rate0(R0)+X['1'])
+    print(f"step {T/J:.4g} C1 (averages held): exchange against ruler 1, all and worst wave: R^.5 {rel(s,X['.5'],X['1'])[0]:.3f} {rel(s,X['.5'],X['1'])[1]:.3f} | R {rel(s,X['1.0'],X['1'])[0]:.3f} {rel(s,X['1.0'],X['1'])[1]:.3f} | survivors 1: {f2(o['1']['e'][-1])} R: {f2(o['1.0']['e'][-1])} | least eigenvalues of F* by wave {f2(np.linalg.eigvalsh(s.F).min(1))}",flush=True)
+    s.ruler='1';print('   C2 residual of the made-up state with its F*, ruler 1:',f"{s.resid(R0,o['1']['Yg']+o['1']['Yl']):.1e}")
+    for r in ('.5','1.0'):
+        s.ruler=r;i=s.iterate(R0,T,J,tol=1e-5,itmax=60,tmax=250,tau=1.);
+        if 'o' in i:print(f"   C2 ruler {r}: solved {i['ok']} res {i['res']:.1e} rounds {i['n']} | R moved {rel(s,i['R'],R0)[0]:.3f} worst {rel(s,i['R'],R0)[1]:.3f} | exchange moved {rel(s,Xof(i['o']),X['1'])[0]:.3f} {rel(s,Xof(i['o']),X['1'])[1]:.3f}",flush=True)
+        else:print(f"   C2 ruler {r}: not solved, best residual {i['res']:.1e} {i.get('why')} rounds {i['n']}; R there is off by {rel(s,i['R'],R0)[0]:.3f}",flush=True)
+    print('   sec',round(time.time()-t0))

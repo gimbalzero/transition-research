@@ -1,0 +1,8 @@
+"""C3: MADE-UP problem: N1, nu .005, 3 motions with an extra growth g put into L of wave(s) so that the limit has to hold them; solved anew with rulers 1 and R. ctrl2.py g waves stepdiv"""
+from rulers_solve import *
+g,wv,sd=float(sys.argv[1]),eval(sys.argv[2]),int(sys.argv[3]);t0=time.time();S={}
+for r in ('1','1.0'):
+    s=Rul('N1',3,.005);s.ruler=r;x=np.array([g if k in wv else 0. for k in s.nud])[:,None,None]*np.eye(s.n);s.L=s.L+x
+    T,J=24.,192*sd;i=s.iterate(s.start('I') if r=='1' else S['1'][0],T,J,tol=1e-5,itmax=60,tmax=25*sd,tau=2.);o=s.run(i['R'],2*T,2*J);S[r]=(i['R'],Xof(o))
+    print(f"g {g:g} on {wv} step {T/J:.3g} ruler {r}: solved {i['ok']} res {i['res']:.1e} rounds {i['n']} | residual at 2T {s.resid(i['R'],o['Yg']+o['Yl']):.1e} | survivors at T {f2(o['e'][J])} 2T {f2(o['e'][-1])}",flush=True)
+a,b=S['1'],S['1.0'];d=rel(s,b[0],a[0]);e=rel(s,b[1],a[1]);print(f"g {g:g} on {wv} step {T/J:.3g}: R against 1: averages moved {d[0]:.3f} worst {d[1]:.3f} | exchange {e[0]:.3f} worst {e[1]:.3f} | sec {time.time()-t0:.0f}")

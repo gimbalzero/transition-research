@@ -1,0 +1,33 @@
+"""read.py net,N,nu ...: changes between rulers, both steps, and the class by lines.md"""
+from rulers_solve import *
+import itertools
+RU=('1','.5','1.0','F');NM={'1':'1','.5':'R^1/2','1.0':'R','F':'F'}
+for c in sys.argv[1:]:
+    nm,N,nu=c.split(',');N=int(N);nu=float(nu);s=None;cl=[];num=[];print(f"== {nm} {N} motions nu {nu:g}")
+    class S:pass
+    for sd in (1,2):
+        z={}
+        for r in RU:
+            f=f"out/{nm}_{N}_{nu:g}_{r}_{sd}.npz"
+            if os.path.exists(f):
+                q=np.load(f)
+                if q['res'][0]<=1e-4 and q['res'][1]<=1e-3:z[r]=q
+                else:print(f"  step {sd} ruler {r}: NO STATE by the lines, residuals {f2(q['res'])}")
+        if '1' not in z:continue
+        if s is None:
+            s=object.__new__(Rul);s.nud=[k for k in {(-a if a<0 else a,b) for a,b in ()}];net=__import__('age').NETS[nm];ids=set(net[0])|{(-a,-b) for a,b in net[0]};ids|={(a,-b) for a,b in ids}
+            y=Rul.__new__(Rul);n0=age.made(nm,N=N,M=32,nu=.02,guests=False);s.nud=n0.nud;s.mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(n0.ids)) for k in s.nud])
+        b=z['1'];out={}
+        for A,B in itertools.combinations(z,2):
+            v=[]
+            for w in ('X','R'):
+                D=z[A][w]-z[B][w];v+=[s.sz(D)/s.sz(b[w]),(s.wn(D)/s.wn(b[w])).max()]
+            out[A,B]=v
+        m=np.array(list(out.values()));M=m.max(0) if len(m) else np.zeros(4)
+        cls='one ruler only' if len(z)<2 else 'SHOWS' if M[0]>.05 or M[2]>.05 or M[1]>.1 or M[3]>.1 else "DOESN'T SHOW" if M[0]<=.02 and M[2]<=.02 and M[1]<=.05 and M[3]<=.05 else 'between';cl.append((cls,len(z)));num.append(M)
+        print(f"  step x 1/{sd}: rulers {[NM[r] for r in z]} | largest over pairs: dX {M[0]:.4f} worst wave {M[1]:.4f} | dR {M[2]:.4f} worst wave {M[3]:.4f} -> {cls}")
+        for (A,B),v in out.items():print(f"     {NM[A]:5s} against {NM[B]:5s}: dX {v[0]:.4f} {v[1]:.4f} dR {v[2]:.4f} {v[3]:.4f}")
+        for r in z:
+            t=np.einsum('kii->k',z[r]['R']).real;t0=np.einsum('kii->k',b['R']).real;e=z[r]['e'];h=(e[2]>.01)&(e[2]>=.5*e[1])
+            print(f"     {NM[r]:5s} energy by wave against ruler 1 {' '.join(f'{x:+.3f}' for x in t/t0-1)} | e at 4T {f2(e[2])} | held {[k for k,x in zip(s.nud,h) if x]} | growth {f2(z[r]['growth'])} | residuals {f2(z[r]['res'])}")
+    if len(num)==2:print(f"  change of the four numbers with the step: {f2(num[1]-num[0])} | CELL: {cl[0][0] if cl[0][0]==cl[1][0] and min(c[1] for c in cl)>1 else 'NO DECISION'}")

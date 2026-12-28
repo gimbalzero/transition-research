@@ -1,0 +1,56 @@
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:15: RuntimeWarning: overflow encountered in matmul
+  for _ in range(m):X=X@X
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:15: RuntimeWarning: invalid value encountered in matmul
+  for _ in range(m):X=X@X
+/tmp/claude-0/s/397464893813/scratchpad/prog/mine.py:92: RuntimeWarning: invalid value encountered in matmul
+  g=bexpm(dt*X)@G;gi=g;c=np.zeros(nk,bool)
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/ctrl2.py", line 6, in <module>
+    T,J=24.,192*sd;i=s.iterate(s.start('I') if r=='1' else S['1'][0],T,J,tol=1e-5,itmax=60,tmax=25*sd,tau=2.);o=s.run(i['R'],2*T,2*J);S[r]=(i['R'],Xof(o))
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py", line 139, in iterate
+    o=s.march(R,T,J,rec=False,inner=inner,capped=capped);n+=1
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/rulers_solve.py", line 53, in march
+    o=s.run(R,T,J)
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/rulers_solve.py", line 51, in run
+    o=My.run(s,R,T,J,kind,**k);return o
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/mine.py", line 92, in run
+    g=bexpm(dt*X)@G;gi=g;c=np.zeros(nk,bool)
+      ~~~~~^^^^^^
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py", line 13, in bexpm
+    m=max(0,int(np.ceil(np.log2(max(r,1e-30)/.25))));B=A/2**m;I=np.eye(A.shape[-1]);X=I+B/8
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:15: RuntimeWarning: overflow encountered in matmul
+  for _ in range(m):X=X@X
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:15: RuntimeWarning: invalid value encountered in matmul
+  for _ in range(m):X=X@X
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/ctrl2.py", line 6, in <module>
+    T,J=24.,192*sd;i=s.iterate(s.start('I') if r=='1' else S['1'][0],T,J,tol=1e-5,itmax=60,tmax=25*sd,tau=2.);o=s.run(i['R'],2*T,2*J);S[r]=(i['R'],Xof(o))
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py", line 139, in iterate
+    o=s.march(R,T,J,rec=False,inner=inner,capped=capped);n+=1
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/rulers_solve.py", line 53, in march
+    o=s.run(R,T,J)
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/rulers_solve.py", line 51, in run
+    o=My.run(s,R,T,J,kind,**k);return o
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/mine.py", line 92, in run
+    g=bexpm(dt*X)@G;gi=g;c=np.zeros(nk,bool)
+      ~~~~~^^^^^^
+  File "/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py", line 13, in bexpm
+    m=max(0,int(np.ceil(np.log2(max(r,1e-30)/.25))));B=A/2**m;I=np.eye(A.shape[-1]);X=I+B/8
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+g 1.2 on [(1, 1)] step 0.125 ruler 1: solved False res 1.0e+00 rounds 51 | residual at 2T 1.0e+00 | survivors at T 0 0 0 0 2T 0 0 0 0
+g 1.2 on [(1, 1)] step 0.125 ruler 1.0: solved False res 1.0e+00 rounds 1 | residual at 2T 1.0e+00 | survivors at T 0 0 0 0 2T 0 0 0 0
+g 1.2 on [(1, 1)] step 0.125: R against 1: averages moved 0.000 worst 0.000 | exchange 0.000 worst 0.000 | sec 10
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:20: RuntimeWarning: overflow encountered in square
+  act=np.where((abs(K)**2).sum((1,2))>1)[0];hit=np.zeros(len(B),bool)
+/tmp/claude-0/s/397464893813/scratchpad/prog/solved.py:27: RuntimeWarning: overflow encountered in square
+  AA=((v*e[:,None])@H(v))[act];AB=(S@B)[act];l=e[act,-1][:,None,None];nr=(abs(B[act])**2).sum((1,2))
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+g 1.2 on [(0, 1)] step 0.125 ruler 1: solved False res 4.3e-01 rounds 13 | residual at 2T 4.3e-01 | survivors at T 0.44 2.1e-06 0.51 0.64 2T 0.43 1.3e-12 0.51 0.84
+g 1.2 on [(0, 1)] step 0.125 ruler 1.0: solved False res 3.2e-01 rounds 60 | residual at 2T 3.2e-01 | survivors at T 1.1e-98 7e-149 7.9e-284 3.5e-289 2T 1.9e-196 8.9e-297 0 0
+g 1.2 on [(0, 1)] step 0.125: R against 1: averages moved 88.617 worst 317.093 | exchange 48.950 worst 344.765 | sec 39

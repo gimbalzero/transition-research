@@ -1,0 +1,10 @@
+step 0.125 C1 (averages held): exchange against ruler 1, all and worst wave: R^.5 0.096 0.103 | R 0.165 0.184 | survivors 1: 0.057 0.011 0.6 0.31 R: 0.049 0.0098 0.52 0.15 | least eigenvalues of F* by wave -0.43 -0.14 -0.24 -0.13
+   C2 residual of the made-up state with its F*, ruler 1: 0.0e+00
+   C2 ruler .5: not solved, best residual 1.0e-01 no possible step rounds 7; R there is off by 0.075
+   C2 ruler 1.0: not solved, best residual 6.0e-01 no possible step rounds 6; R there is off by 0.154
+   sec 8
+step 0.0625 C1 (averages held): exchange against ruler 1, all and worst wave: R^.5 0.094 0.102 | R 0.158 0.179 | survivors 1: 0.057 0.011 0.6 0.31 R: 0.049 0.0099 0.52 0.15 | least eigenvalues of F* by wave -0.43 -0.14 -0.24 -0.13
+   C2 residual of the made-up state with its F*, ruler 1: 0.0e+00
+   C2 ruler .5: not solved, best residual 9.2e-02 no possible step rounds 8; R there is off by 0.076
+   C2 ruler 1.0: not solved, best residual 4.9e-01 no possible step rounds 7; R there is off by 0.121
+   sec 11

@@ -1,0 +1,15 @@
+"""fixed.py net,N,nu stepdiv: the energy ruler's solved averages held, marched with each ruler"""
+from rulers_solve import *
+import itertools
+nm,N,nu=sys.argv[1].split(',');N=int(N);nu=float(nu);sd=int(sys.argv[2]);z=np.load(f"out/{nm}_{N}_{nu:g}_1_{sd}.npz");s=Rul(nm,N,nu);R=z['R'];T=float(z['T']);J=int(round(T/float(z['dt'])));X={};t0=time.time();e={}
+for r in ('1','.5','1.0','F'):
+    s.ruler=r
+    if r=='F':s.gain=z['gain']
+    for t in range(12 if r=='F' else 1):
+        o=s.march(R,T,J)
+        if o['broken']:break
+        if r=='F' and s.lag<1e-4:break
+    if o['broken']:print(nm,N,nu,'ruler',r,'averages held: memory blows up');continue
+    X[r]=Xof(o);e[r]=o['e'][-1]
+v={(a,b):(s.sz(X[a]-X[b])/s.sz(X['1']),(s.wn(X[a]-X[b])/s.wn(X['1'])).max()) for a,b in itertools.combinations(X,2)}
+print(f"{nm} N{N} nu {nu:g} step x 1/{sd}, averages held: dXh largest {max(x[0] for x in v.values()):.4f} worst wave {max(x[1] for x in v.values()):.4f} | "+' ; '.join(f"{a}-{b} {x[0]:.4f} {x[1]:.4f}" for (a,b),x in v.items())+" | e at T "+' ; '.join(f"{r}: {f2(e[r])}" for r in e)+f" | lag of F {s.lag:.0e} sec {time.time()-t0:.0f}")

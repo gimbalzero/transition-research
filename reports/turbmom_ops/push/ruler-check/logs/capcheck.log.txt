@@ -1,0 +1,10 @@
+ruler 1     cut 40/40 same set True | largest |R^-1/2 X| - 1 2.2e-15 | best allowed rival, change in distance 1.1e-06 (must be >= 0) | two routines differ 2.1e-07 | second: W - (1+Q Lam)X 4.0e-15, Lam(R-XX^H) 1.0e-09
+ruler R^.5  cut 40/40 same set True | largest |R^-1/2 X| - 1 2.7e-15 | best allowed rival, change in distance 6.0e-07 (must be >= 0) | two routines differ 8.0e-08 | second: W - (1+Q Lam)X 3.5e-15, Lam(R-XX^H) 3.0e-10
+ruler R     cut 40/40 same set True | largest |R^-1/2 X| - 1 3.6e-15 | best allowed rival, change in distance 1.0e-06 (must be >= 0) | two routines differ 6.4e-11 | second: W - (1+Q Lam)X 4.3e-15, Lam(R-XX^H) 2.6e-10
+ruler F     cut 40/40 same set True | largest |R^-1/2 X| - 1 4.0e-15 | best allowed rival, change in distance 1.4e-06 (must be >= 0) | two routines differ 1.2e-06 | second: W - (1+Q Lam)X 3.9e-15, Lam(R-XX^H) 6.8e-09
+small steps, ruler 1    : Q^-1 x (removed rate) is hermitian to 0.067 0.0069 0.0061 at dt 1e-2,1e-3,1e-4; least/largest eigenvalue -2.2e-04
+small steps, ruler R^.5 : Q^-1 x (removed rate) is hermitian to 0.068 0.0069 0.0019 at dt 1e-2,1e-3,1e-4; least/largest eigenvalue -5.4e-05
+small steps, ruler R    : Q^-1 x (removed rate) is hermitian to 0.065 0.0065 0.00065 at dt 1e-2,1e-3,1e-4; least/largest eigenvalue -5.3e-08
+small steps, ruler F    : Q^-1 x (removed rate) is hermitian to 0.062 0.0063 0.0053 at dt 1e-2,1e-3,1e-4; least/largest eigenvalue -1.4e-04
+wrong ruler (1 judged by R): beaten by 5.2e-02 to 5.9e-01 of the distance (must be > 0)
+wrong ruler (R judged by 1): beaten by 6.1e-02 to 7.7e-01 of the distance (must be > 0)

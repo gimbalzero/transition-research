@@ -1,0 +1,27 @@
+"""cell.py net N nu P ruler stepdiv [start] [tag] [second]: one solved state with one ruler. Starts from the energy ruler's saved state if there is one and no start is named."""
+from rulers_solve import *
+a=sys.argv;nm,N,nu,P,r,sd=a[1],int(a[2]),float(a[3]),float(a[4]),a[5],int(a[6]);st=a[7] if len(a)>7 else '-';tag=a[8] if len(a)>8 else '';t0=time.time();lim=float(os.environ.get('LIM','500'))
+s=Rul(nm,N,nu,P=P);s.ruler=r;s.second=len(a)>9;fn=lambda r,sd,tag='':f"out/{nm}_{N}_{nu:g}_{r}_{sd}{tag}.npz";n=0
+def held(e,J):return (e[4*J]>.01)&(e[4*J]>=.5*e[2*J])
+def steps(l):return min(.125,l[np.isfinite(l)].min()/16)
+try:
+    src=fn(r,1,tag) if sd>1 else fn('1',1)
+    if sd>1 or (st=='-' and r!='1'):z=np.load(src);R=z['R'];T=float(z['T']);dt=float(z['dt'])/(sd if sd>1 else 1);s.gain=z['gain'] if r=='F' else None
+    else:R=s.start('I' if st=='-' else st);T=12.;dt=.125
+    for look in range(6):
+        J=int(round(T/dt/4))*4;fin=False
+        for again in range(4 if r=='F' else 1):
+            i=s.iterate(R,T,J,tol=1e-5 if (sd>1 or look) else 1e-3,itmax=80,tmax=lim,tau=20. if (sd>1 or look) else 2.);n+=i['n'];R=i['R']
+            if r!='F' or s.lag<1e-4:break
+        o=s.run(R,4*T,4*J);n+=1
+        if o['broken']:print('blow-up at',o['broken']);sys.exit()
+        e=o['e'];l=s.life(o);h=held(e,J);f=l[~h&np.isfinite(l)];T1=(16 if h.any() else 8)*f.max();d1=steps(l)
+        print(f"  look {look}: T {T:.3g} step {T/J:.3g} res {i['res']:.1e} {i.get('why')} lifetimes {f2(l)} held {[k for k,x in zip(s.nud,h) if x]} sec {time.time()-t0:.0f}",flush=True)
+        if sd>1 or (look and T1<=1.1*T and dt<=1.1*d1):break
+        T=max(T,T1) if look else T1;dt=min(dt,d1) if look else d1
+    Y=lambda o:o['Yg']+o['Yl'];o1=s.run(R,T,J);r1=s.resid(R,Y(o1));r4=s.resid(R,Y(o));mf,ms=s.mainflow(R);X=Xof(o1)
+    np.savez(fn(r,sd,tag),R=R,T=T,dt=T/J,X=X,gain=o1['Yg'],e=np.array([e[J],e[2*J],e[4*J]]),growth=s.growth(o['h']),res=np.array([r1,r4]))
+    ac=o1['acts'];w=lambda z:', '.join(f"{(np.where(z[:,j])[0]).max()*T/J/l[j]:.2g}" if z[:,j].any() and np.isfinite(l[j]) else ('-' if not z[:,j].any() else 'always') for j in range(s.nk))
+    print(f"{nm} N{N} nu {nu:g} ruler {r} {tag} step {T/J:.4g} T {T:.4g} | residual T {r1:.1e} 4T {r4:.1e} | least eig R {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in R):.1e} energy sum {s.esum(Y(o1)):.0e} | main flow larger in sum {ms}"+(f" | ruler F: lag {s.lag:.0e}, least/largest eig {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in s.Q(R)):.1e}" if r=='F' else ''))
+    print(f"  waves {s.nud} | e at 4T {f2(e[4*J])} | held {[k for k,x in zip(s.nud,h) if x]} | growth {f2(s.growth(o['h']))} | share of ages with the limit at work, by wave {f2(ac.mean(0))}, last such age in lifetimes {w(ac)} | marches {n} sec {time.time()-t0:.0f}",flush=True)
+except ValueError as x:print('STOPPED:',x)
