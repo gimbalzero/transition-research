@@ -82,9 +82,11 @@ Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
 | S flow | +0.0104 | −0.0013 | +0.0116 |
 | S twin 1 | −0.0156 | −0.0013 | −0.0143 |
 | S twin 2 | −0.0025 | −0.0013 | −0.0012 |
-| U | running | | |
+| U flow | +0.0072 | −0.0024 | +0.0096 |
+| U twin 1 | −0.0182 | −0.0024 | −0.0157 |
+| U twin 2 | −0.0032 | −0.0024 | −0.0008 |
 
-The squared members are small; the answer is in the rings. Over random signs the ring part averages to zero, and the flow's own ring part (+0.012 in S) is no larger than one twin draw's (−0.014), with the opposite sign to what is wanted.
+The squared members are small; the answer is in the rings. Over random signs the ring part averages to zero, and the flow's own ring part (+0.012 in S, +0.010 in U) is no larger than one twin draw's (−0.014), with the opposite sign to what is wanted.
 
 ## 5. Is the series settling?
 Small nets with exact answers (six swirls, four trios; `small.log.txt`; the older program; error in ln of the hand-down, twin/twin):
