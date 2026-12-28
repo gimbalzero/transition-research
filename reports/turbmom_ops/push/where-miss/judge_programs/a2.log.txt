@@ -1,0 +1,3 @@
+12 own h 0.09844 +- 0.00073 | moments (their program) 0.09859 7s
+12 own h 0.09818 +- 0.00069 | moments (their program) 0.09859 5s
+14 own h 0.12183 +- 0.00086 | moments (their program) 0.12075 5s

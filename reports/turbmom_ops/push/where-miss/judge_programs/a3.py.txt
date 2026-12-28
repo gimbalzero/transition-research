@@ -1,0 +1,12 @@
+# the earlier judge's own scheme (Heun, dt .01, t 25..60, M 4000), new seeds
+import numpy as np, time
+from lib import case,push
+A,n,F=case(12); xs=[]; t=time.time()
+for seed in range(101,125):
+    r=np.random.default_rng(seed); M=4000; dt=.01; u=r.normal(size=(M,6))*np.sqrt(F); e=np.exp(-n*dt); q=np.sqrt(F*(1-e*e)); acc=[]
+    for s in range(6000):
+        k=push(A,u); v=(u+dt*k)*e; u=u*e+dt/2*(k*e+push(A,v))+q*r.normal(size=u.shape)
+        if s*dt>25 and s%20==0: acc.append((u*u).mean(0))
+    xs.append(np.abs(n*(F-np.mean(acc,0))).sum()/2)
+    if time.time()-t>150: break
+print(len(xs),np.round(xs,4),"mean %.5f se %.5f sd %.5f"%(np.mean(xs),np.std(xs,ddof=1)/len(xs)**.5,np.std(xs,ddof=1)))

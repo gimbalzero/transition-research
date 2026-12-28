@@ -2132,3 +2132,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What it taught.** The rest is settled by a few long waves, so freedom is not where F4's cost lies. With C = 0 the form *is* the full flow: it unifies nothing and saves nothing until the settled rest can be had cheaply, or a small spread has a bound.
 **Unsure.** Walls with no slip and high Re; how much faster than linear the spread can grow in bursts; whether an equation for q without p exists. Two pairs of step sizes differ by just over 2 se (not the deciding cuts).
 (`push/free-swirls/report.md`, lines in `lines.md`.)
+
+## Ruling on form B's miss (Hadeline, judge, 28 December 2026)
+**Question.** Is B wrong at weak exchange, and do cancelling errors hide it?
+**Reasoning.** Split the disturbance of trio t by foursomes m. Stirring touches only pair averages, so a four-swirl average beyond Gaussian dies at n4(m), the sum of its own four losses: N_t T_t = c S_t - c² sum Phi^m_tt' T_t' / (R3_t' n4(m)). B has N_t', the losses of the trio the foursome came from.
+**Outcome.** *Judged.* Exact to 5e-11 on nine nets; nothing else enters at that order. The numbers on cancelling stand, the reading doesn't: the pair balance passes on only .19 to .48 of any error in T at the strongest exchange. The probe with measured lifetimes fails even where lifetimes are the whole reason, so it acquits nothing. The earlier ruling's truth for net 12 was 4 to 4.5% too low: pairs miss by about 6 to 15%, not 16.
+**What broke.** "Ratio 1" as a mere gap: it is a shown error. "Each trio has its own ratio": each foursome and source trio has.
+**What it taught.** (1) The disturbance has to be carried foursome by foursome, not as one lump per trio. (2) A balance that feeds back makes a bad exchange look good.
+(`judge/push_where_miss_audit.md`)

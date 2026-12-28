@@ -1,0 +1,30 @@
+# exact c^3 coefficient of N T - cS(E) vs per-quartet formula, own code (Gaussian moments by quadrature from lib), plus B
+import numpy as np
+from lib import *
+print("range n4/N_source and formula check")
+def monos(A,t): # Y_t terms: (coef, tuple of 4 swirl idx)
+    o=[]
+    for p in TR[t]:
+        rest=[x for x in TR[t] if x!=p]
+        for s,ts in enumerate(TR):
+            if p in ts: o.append((A[s,p],tuple(rest+[x for x in ts if x!=p]),s))
+    return o
+for s in (0,1,2,11,12,13,14,15,16):
+    A,n,F=case(s); N=N3(n); u=Z*np.sqrt(F); x=Xf(u); Y=Yf(A,u); S=W@Y; R3=np.array([F[a]*F[b]*F[c] for a,b,c in TR]); b=S/R3
+    Yq=Y-Q@(PROJ@Y); G=Yq-x*(x@b)[:,None]
+    T1=S/N; ex=np.zeros(4); eB=np.zeros(4); eBl=np.zeros(4); rat=[]; own=np.zeros(4); chk=0
+    for t in range(4):
+        for a,ix,src in monos(A,t):
+            m=np.prod(u[:,ix],axis=1); m=m-Q@(PROJ@m); n4=n[list(ix)].sum()
+            phi=a*(W*m)@G   # by source trio t'
+            ex[t]-=(phi*T1/R3).sum()/n4; eB[t]-=(phi*T1/R3/N).sum(); eBl[t]-=(phi*T1/R3).sum()/N[t]
+            rat+=[n4/N[k] for k in range(4) if abs(phi[k])>1e-12]
+    ex/=N; eB/=N
+    # exact series, T coefficient c^3 less S(F+c^2 E2)/N shift
+    Tc,Ec=series(system(A,n,F,8),F,4); e=1e-4
+    dS=(parts(A,F+e*Ec[1])[1]-parts(A,F-e*Ec[1])[1])/(2*e)
+    num=Tc[2]-dS/N
+    c=1e-3; TBc=(TB(A,F,n,c)-c*S/N)/c**3
+    # r wanted as c->0 : B/r = ex
+    print(s,"exact c^3 at given R",np.round(num,7),"| quartet formula",np.round(ex,7),"maxdiff %.1e"%abs(num-ex).max(),"| B",np.round(eB,6),"num",np.round(TBc,6))
+    print("    r wanted",np.round(eB/ex,4)," n4/N_source range %.3f..%.3f"%(min(rat),max(rat)),"n4mean", "| shift part/closure part",np.round(dS/N/ex,2))

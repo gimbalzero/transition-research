@@ -1,5 +1,6 @@
 # A memory of whole trios that doesn't notice the ride (Walthild, 28 December 2026)
 Read at 3cef2c01, with the two rulings of 1c1162d3. **JUDGED (Ermenhild, [report](../../judge/push_trio_memory_derivation.md), whose wordings bind): (1) to (4) sound with limits; F, B, J are hints, not ready to freeze. Unsound as worded: the proof for a fed flow, F "where L3 only damps", J's second order, the comparison with pairs (their own two-time average misses by 6 to 16%, not 15 to 22%).**
+**Corrections (Hadeline, [audit](../../judge/push_where_miss_audit.md)):** the truth used for the ruling's net 12 at c = 1 was 4 to 4.5% too low: there B is about 3% under, pairs about 11% over, and the top of the pairs' range is about 15%. B's "second order" is in time after a start, not in the exchange of a settled state.
 **Before the ruling: one hand, screen-grade, made-up nets.** No scored flow, no measured number, nothing fitted.
 
 ## In five lines
@@ -89,7 +90,7 @@ Draws' error about .4 to 4%. **Weak evidence:** few trios, no ride, no main flow
 | Slow large ride | only if trios are kept together | same | with weights smooth over waves |
 | End of memory | one damped trio: yes, at worst as a^-3/2 | not shown | not shown |
 
-For all: uniform ride, first slope, and second order with L are exact; motions and Y stay in no-slip fields; C isn't used, and any possible force put in the exact law gives a possible one.
+For all: uniform ride, first slope, and second order with L (in time after a start, not of the settled forms) are exact; motions and Y stay in no-slip fields; C isn't used, and any possible force put in the exact law gives a possible one.
 
 **End.** With feeding, (5) and (6) can have a solution while the memory it stands for grows. Such a solution means nothing and must be refused.
 

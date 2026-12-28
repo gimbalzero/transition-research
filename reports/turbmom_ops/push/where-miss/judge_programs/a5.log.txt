@@ -1,0 +1,6 @@
+1.0 0 uniform error in T passes into h by x0.46/0.51 | random +-10% by trio: median |dh| given E 8.9%, own 4.4% | r=1->2: given E +27%, own +11%
+1.0 1 uniform error in T passes into h by x0.61/0.66 | random +-10% by trio: median |dh| given E 8.5%, own 5.7% | r=1->2: given E +18%, own +11%
+1.0 2 uniform error in T passes into h by x0.57/0.62 | random +-10% by trio: median |dh| given E 0.2%, own 0.1% | r=1->2: given E +19%, own +11%
+1.0 11 uniform error in T passes into h by x0.58/0.63 | random +-10% by trio: median |dh| given E 3.8%, own 3.1% | r=1->2: given E +18%, own +10%
+1.0 12 uniform error in T passes into h by x0.68/0.72 | random +-10% by trio: median |dh| given E 7.7%, own 5.8% | r=1->2: given E +19%, own +11%
+1.0 13 uniform error in T passes into h by x0.51/0.56 | random +-10% by trio: median |dh| given E 7.5%, own 4.1% | r=1->2: given E +21%, own +10%

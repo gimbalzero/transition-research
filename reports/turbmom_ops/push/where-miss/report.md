@@ -1,4 +1,5 @@
 # Where form B's miss comes from (Hiltgund, 28 December 2026)
+**JUDGED (Hadeline, [audit](../../judge/push_where_miss_audit.md), whose wordings bind): upheld with limits. The weak-exchange result is exact. Not upheld as worded: that cancelling errors cause the small miss (the pair balance damps any error in the exchange), and that the flow's lifetime ratio isn't what is missing.**
 Made-up nets of six only; one hand, unjudged, screen-grade. Lines: [lines.md](lines.md), pushed before any comparison. Logs in `logs/`.
 
 ## Result first

@@ -1,0 +1,25 @@
+# (c) is the small own-R miss "cancelling", or does the pair balance damp ANY error in T? B with T multiplied by 1+d (uniform) and by random trio factors: change in h at given R against change at own R
+import numpy as np
+from lib import *
+from scipy.optimize import root
+def solve(A,n,F,c,fac):
+    y=np.log(F)
+    for cc in np.linspace(c/8,c,8):
+        def g(y):
+            T=TB(A,np.exp(y),n,cc); return np.ones(6)*1e3 if T is None else n*(np.exp(y)-F)-cc*A.T@(T*fac)
+        so=root(g,y,options=dict(xtol=1e-12)); y=so.x
+        if np.abs(so.fun).max()>1e-7: return None
+    return np.exp(y)
+rng=np.random.default_rng(5)
+for c in (3.,):
+    for s in (0,1,2,11,12,13,14,15,16):
+        A,n,F=case(s); E0=solve(A,n,F,c,np.ones(4)); T0=TB(A,E0,n,c); h=lambda E:np.abs(n*(F-E)).sum()/2; h0=h(E0); o=[]
+        for d in (.1,-.1):
+            E=solve(A,n,F,c,np.ones(4)*(1+d)); o.append((h(E)/h0-1)/d)
+        w=np.abs(A).sum(1)/2; q=[]; q2=[]
+        for k in range(0):
+            z=rng.choice([-1,1],4)*.1; E=solve(A,n,F,c,1+z)
+            if E is None: continue
+            q.append(abs(h(E)/h0-1)); q2.append(abs(hand(A,T0*(1+z),c)/hand(A,T0,c)-1))
+        E2=None; r2,_=solveB(A,n,F,c,2.); hg=hand(A,TB(A,E0,n,c,2.),c)/h0-1
+        print(c,s,"uniform error in T passes into h by x%.2f/%.2f"%tuple(o),"| r=1->2: given E %+.0f%%, own %s"%(100*hg,"none" if r2 is None else "%+.0f%%"%(100*(h(r2)/h0-1))),flush=True)

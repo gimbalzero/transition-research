@@ -1,0 +1,18 @@
+# (e) own integrator: OU half step, RK4 of the exchange, OU half step (second order weakly); time averages, control-free
+import numpy as np, sys, time
+from lib import case,push,N3,TR,system,galerkin
+def sim(A,n,F,c,seed,M,dt,t0,t1):
+    r=np.random.default_rng(seed); u=r.normal(size=(M,6))*np.sqrt(F); e=np.exp(-n*dt); q=np.sqrt(F*(1-e*e)); g=lambda v:c*push(A,v)
+    acc=0;k=0; T=0
+    e2=np.exp(-n*dt/2); q2=np.sqrt(F*(1-e2*e2)); u=u*e2+q2*r.normal(size=u.shape); N=int(round(t1/dt))
+    for s in range(N):
+        k1=g(u);k2=g(u+dt/2*k1);k3=g(u+dt/2*k2);k4=g(u+dt*k3); w=u+dt/6*(k1+2*k2+2*k3+k4)
+        if s*dt>=t0: # mid point of OU step = proper stationary point by symmetry: take average of h estimator from energy change by exchange
+            acc=acc+(w*w-u*u); k+=1
+        u=w*e+q*r.normal(size=u.shape)
+    return acc/k/dt/2   # rate of energy given to each swirl by the exchange, per member
+for s,M in ((12,12000),(12,12001-1),(14,12000)):
+    A,n,F=case(s); t=time.time(); D=sim(A,n,F,1.,int(time.time())%100000,M,.05,15,75); g=D.reshape(20,-1,6).mean(1); m=g.mean(0)
+    sg=np.sign(m); h=(sg*m).sum()/2; se=(g@sg/2).std(ddof=1)/20**.5
+    Tm,Em=galerkin(system(A,n,F,14),F,1.); hm=np.abs(n*(Em-F)).sum()/2
+    print(s,"own h %.5f +- %.5f"%(h,se),"| moments (their program) %.5f"%hm,"%.0fs"%(time.time()-t),flush=True)

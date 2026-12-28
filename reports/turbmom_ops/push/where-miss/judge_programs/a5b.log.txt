@@ -1,0 +1,9 @@
+3.0 0 uniform error in T passes into h by x0.19/0.22 | r=1->2: given E +36%, own +6%
+3.0 1 uniform error in T passes into h by x0.32/0.36 | r=1->2: given E +33%, own +9%
+3.0 2 uniform error in T passes into h by x0.24/0.27 | r=1->2: given E +34%, own +7%
+3.0 11 uniform error in T passes into h by x0.26/0.30 | r=1->2: given E +32%, own +7%
+3.0 12 uniform error in T passes into h by x0.42/0.47 | r=1->2: given E +31%, own +11%
+3.0 13 uniform error in T passes into h by x0.26/0.29 | r=1->2: given E +33%, own +7%
+3.0 14 uniform error in T passes into h by x0.28/0.32 | r=1->2: given E +34%, own +8%
+3.0 15 uniform error in T passes into h by x0.30/0.34 | r=1->2: given E +33%, own +9%
+3.0 16 uniform error in T passes into h by x0.43/0.48 | r=1->2: given E +36%, own +14%

@@ -1,0 +1,35 @@
+import numpy as np, re
+from lib import *
+NETS=(0,1,2,11,12,13,14,15,16)
+arr=lambda s:np.array([float(x) for x in s.split()])
+def lifes(f):
+    o={}
+    for m in re.finditer(r"net (\d+) c .*?\n.*?area \[(.*?)\] se \[.*?\] \| e-fold \[(.*?)\] se",open('logs/'+f).read()): o[int(m[1])]=(arr(m[2]),arr(m[3]))
+    return o
+def TBv(A,E,n,c,r): # per-source-trio ratio: f_tt'/r_t'
+    R3,S,Phi=parts(A,E); q=np.sqrt(R3); Th=theta(c*c*Phi/np.outer(q,q)/r[None,:],N3(n)); return None if Th is None else c*q*(Th@(S/q))
+def eT(A,T,X): w=np.abs(A).sum(1)/2; return 100*w@np.abs(X-T)/(w@np.abs(T))
+print("== weak exchange c=.1: truth from exact series; does the flow's MEASURED ratio repair B where the reason is known?")
+L=lifes('life_c01')
+for s in NETS:
+    A,n,F=case(s); sy=system(A,n,F,12); T,E=galerkin(sy,F,.1); a,e=L[s]
+    print(s,"miss eT%%: r=1 %.3f | measured mean e-fold %.3f | per trio e-fold %.3f, area %.3f"%(eT(A,T,TB(A,E,n,.1)),eT(A,T,TB(A,E,n,.1,e.mean())),eT(A,T,TBv(A,E,n,.1,e)),eT(A,T,TBv(A,E,n,.1,a))))
+from scipy.optimize import minimize_scalar
+for c,f in ((1.,'analyze_c1'),(3.,'analyze_c3')):
+    print("== c",c); L=lifes('life_c%d'%c); txt=open('logs/'+f).read(); w1=w2=0
+    tr={}
+    for line in open('logs/truth'):
+        m=re.match(r"(\d+) (\S+) h (\S+) .*?T \[(.*?)\]",line)
+        if m and float(m[2])==c: tr[int(m[1])]=arr(m[4])
+    for m in re.finditer(r"== net (\d+) c .*?\| E \[(.*?)\]",txt):
+        s=int(m[1]); E=arr(m[2]); T=tr[s]; A,n,F=case(s); a,e=L[s]
+        f1=lambda lr:(lambda x:1e3 if x is None else eT(A,T,x))(TB(A,E,n,c,np.exp(lr)))
+        g=np.linspace(np.log(.3),np.log(6),40); v=[f1(x) for x in g]; i=int(np.argmin(v)); o=minimize_scalar(f1,bounds=(g[max(i-1,0)],g[min(i+1,39)]),method='bounded')
+        b,mn,pt=f1(0.),f1(np.log(e.mean())),eT(A,T,TBv(A,E,n,c,e)); pa=TBv(A,E,n,c,a); pa=np.nan if pa is None else eT(A,T,pa)
+        w1+=mn>b; w2+=pt>b
+        print(s,"eT r=1 %.1f | least eT %.1f at r=%.2f | mean e-fold %.1f, per trio %.1f, area %.1f"%(b,o.fun,np.exp(o.x),mn,pt,pa))
+    print("worse than r=1: mean",w1,"per trio",w2)
+print("== c=1 truth from moments (nets where N12, N14 agree to .1%): no draws")
+for s in (0,12,13,14,15):
+    A,n,F=case(s); r_=[galerkin(system(A,n,F,N),F,1.) for N in (12,14)]; T,E=r_[1]; x=TB(A,E,n,1.)
+    print(s,"N12-N14 max rel T %.4f"%np.abs(r_[0][0]/T-1).max(),"eT given R %.2f"%eT(A,T,x),"by trio %",np.round(100*(x-T)/abs(T),2),"T",np.round(T,5))
