@@ -1,0 +1,5 @@
+Typed over from the screen; not run again after the message limiting us to size 4.
+t4 (box 4 x mz2 = 16, 64, 256; slow wave d; loss .5; carry, middle order; miss of block, slope): all waves .129 (1.07), .063 (1.02), .036 (1.01); inner waves .082 (1.04), .035 (1.01), .017 (1.01)
+t4 whole, middle: all .102 (1.06), .050 (1.02), .031 (1.01); inner .050 (1.04), .011 (1.01), .007 (1.01)
+t5 at size 10 (carry, middle; carrier over smaller partner <.8, .8-1.25, >1.25): loss .5: miss 2.83, 1.32, 1.79; slope 2.22, .62, -.12. loss 1.5: 3.46, 2.05, 3.07; slope 3.20, 1.10, .08
+t6 (size 4 couplings, loss 1.5 added, stirring .5; T less first order on third order): flow energy slope .58 corr .74 (noise .56 of the miss); stress slope .66 corr .99 (noise .14). Twin stopped.

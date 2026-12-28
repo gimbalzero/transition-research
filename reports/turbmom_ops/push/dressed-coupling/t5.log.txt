@@ -1,0 +1,58 @@
+size 4 loss 0.5 carrier over smaller partner <.8 {('carry', 'mid'): 'miss 2.68 slope +1.90', ('carry', 'left'): 'miss 2.84 slope +1.56', ('carry', 'right'): 'miss 2.75 slope +2.24', ('whole', 'mid'): 'miss 2.82 slope +2.31', ('whole', 'left'): 'miss 2.82 slope +1.86', ('whole', 'right'): 'miss 3.12 slope +2.77'}
+size 4 loss 0.5 carrier over smaller partner .8-1.25 {('carry', 'mid'): 'miss 2.35 slope -0.57', ('carry', 'left'): 'miss 1.91 slope -0.47', ('carry', 'right'): 'miss 3.15 slope -0.66', ('whole', 'mid'): 'miss 3.15 slope -0.55', ('whole', 'left'): 'miss 2.85 slope -0.66', ('whole', 'right'): 'miss 4.09 slope -0.44'}
+size 4 loss 0.5 carrier over smaller partner >1.25 {('carry', 'mid'): 'miss 1.29 slope -0.26', ('carry', 'left'): 'miss 1.27 slope -0.25', ('carry', 'right'): 'miss 1.31 slope -0.28', ('whole', 'mid'): 'miss 2.57 slope -1.45', ('whole', 'left'): 'miss 2.80 slope -1.66', ('whole', 'right'): 'miss 2.36 slope -1.24'}
+size 4 loss 1.5 carrier over smaller partner <.8 {('carry', 'mid'): 'miss 3.62 slope +3.59', ('carry', 'left'): 'miss 3.69 slope +3.46', ('carry', 'right'): 'miss 3.65 slope +3.71', ('whole', 'mid'): 'miss 3.68 slope +3.53', ('whole', 'left'): 'miss 3.63 slope +3.33', ('whole', 'right'): 'miss 3.93 slope +3.73'}
+size 4 loss 1.5 carrier over smaller partner .8-1.25 {('carry', 'mid'): 'miss 1.90 slope +0.34', ('carry', 'left'): 'miss 1.70 slope +0.05', ('carry', 'right'): 'miss 2.53 slope +0.63', ('whole', 'mid'): 'miss 2.59 slope +0.38', ('whole', 'left'): 'miss 2.38 slope -0.12', ('whole', 'right'): 'miss 3.43 slope +0.88'}
+size 4 loss 1.5 carrier over smaller partner >1.25 {('carry', 'mid'): 'miss 1.39 slope -0.25', ('carry', 'left'): 'miss 1.38 slope -0.23', ('carry', 'right'): 'miss 1.41 slope -0.27', ('whole', 'mid'): 'miss 2.77 slope -1.55', ('whole', 'left'): 'miss 3.03 slope -1.83', ('whole', 'right'): 'miss 2.57 slope -1.27'}
+S own averages extra loss 0.5: |T1|,|uncrossed|,|crossed blind|,|ring| energy 0.159 0.403 0.0253 0.058 stress 0.192 0.224 0.00883 0.0245
+    mid carry energy | to crossed size 1.51 slope +0.83 corr +0.55 | to blind size 4.02 slope +1.38 corr +0.34 | to ring size 1.75 slope +0.87 corr +0.50 | ring share seen (slope less blind)
+    mid carry stress | to crossed size 2.41 slope -0.68 corr -0.28 | to blind size 7.93 slope -1.64 corr -0.21 | to ring size 2.86 slope -0.74 corr -0.26 | ring share seen (slope less blind)
+    left carry energy | to crossed size 1.42 slope +0.88 corr +0.62 | to blind size 3.79 slope +1.32 corr +0.35 | to ring size 1.65 slope +0.93 corr +0.57 | ring share seen (slope less blind)
+    left carry stress | to crossed size 1.33 slope -0.16 corr -0.12 | to blind size 4.39 slope -0.47 corr -0.11 | to ring size 1.58 slope -0.16 corr -0.10 | ring share seen (slope less blind)
+    right carry energy | to crossed size 1.80 slope +0.79 corr +0.44 | to blind size 4.82 slope +1.44 corr +0.30 | to ring size 2.10 slope +0.80 corr +0.38 | ring share seen (slope less blind)
+    right carry stress | to crossed size 3.63 slope -1.21 corr -0.33 | to blind size 11.93 slope -2.82 corr -0.24 | to ring size 4.30 slope -1.33 corr -0.31 | ring share seen (slope less blind)
+    mid whole energy | to crossed size 2.26 slope +1.02 corr +0.45 | to blind size 6.03 slope +1.91 corr +0.32 | to ring size 2.63 slope +1.02 corr +0.39 | ring share seen (slope less blind)
+    mid whole stress | to crossed size 4.22 slope -1.14 corr -0.27 | to blind size 13.88 slope -2.82 corr -0.20 | to ring size 5.01 slope -1.24 corr -0.25 | ring share seen (slope less blind)
+    left whole energy | to crossed size 1.42 slope +0.80 corr +0.56 | to blind size 3.80 slope +1.19 corr +0.31 | to ring size 1.66 slope +0.86 corr +0.52 | ring share seen (slope less blind)
+    left whole stress | to crossed size 1.46 slope -0.15 corr -0.10 | to blind size 4.79 slope -0.62 corr -0.13 | to ring size 1.73 slope -0.13 corr -0.08 | ring share seen (slope less blind)
+    right whole energy | to crossed size 3.40 slope +1.23 corr +0.36 | to blind size 9.08 slope +2.62 corr +0.29 | to ring size 3.96 slope +1.17 corr +0.30 | ring share seen (slope less blind)
+    right whole stress | to crossed size 7.26 slope -2.13 corr -0.29 | to blind size 23.86 slope -5.02 corr -0.21 | to ring size 8.60 slope -2.34 corr -0.27 | ring share seen (slope less blind)
+S own averages extra loss 1.5: |T1|,|uncrossed|,|crossed blind|,|ring| energy 0.049 0.0151 0.000932 0.00226 stress 0.0836 0.0198 0.000211 0.000893
+    mid carry energy | to crossed size 1.60 slope +0.45 corr +0.28 | to blind size 4.50 slope +1.03 corr +0.23 | to ring size 1.85 slope +0.43 corr +0.23 | ring share seen (slope less blind)
+    mid carry stress | to crossed size 7.08 slope -2.70 corr -0.38 | to blind size 32.05 slope -7.73 corr -0.24 | to ring size 7.57 slope -2.65 corr -0.35 | ring share seen (slope less blind)
+    left carry energy | to crossed size 1.51 slope +0.76 corr +0.50 | to blind size 4.22 slope +1.47 corr +0.35 | to ring size 1.74 slope +0.76 corr +0.44 | ring share seen (slope less blind)
+    left carry stress | to crossed size 4.86 slope -1.69 corr -0.35 | to blind size 21.99 slope -5.39 corr -0.25 | to ring size 5.19 slope -1.62 corr -0.31 | ring share seen (slope less blind)
+    right carry energy | to crossed size 2.18 slope +0.14 corr +0.06 | to blind size 6.12 slope +0.59 corr +0.10 | to ring size 2.52 slope +0.09 corr +0.04 | ring share seen (slope less blind)
+    right carry stress | to crossed size 9.35 slope -3.71 corr -0.40 | to blind size 42.32 slope -10.06 corr -0.24 | to ring size 9.99 slope -3.67 corr -0.37 | ring share seen (slope less blind)
+    mid whole energy | to crossed size 2.96 slope +0.52 corr +0.18 | to blind size 8.30 slope +1.80 corr +0.22 | to ring size 3.42 slope +0.39 corr +0.11 | ring share seen (slope less blind)
+    mid whole stress | to crossed size 13.40 slope -5.08 corr -0.38 | to blind size 60.60 slope -13.91 corr -0.23 | to ring size 14.31 slope -5.02 corr -0.35 | ring share seen (slope less blind)
+    left whole energy | to crossed size 1.57 slope +0.81 corr +0.52 | to blind size 4.41 slope +1.55 corr +0.35 | to ring size 1.82 slope +0.82 corr +0.45 | ring share seen (slope less blind)
+    left whole stress | to crossed size 5.13 slope -1.87 corr -0.36 | to blind size 23.21 slope -6.02 corr -0.26 | to ring size 5.48 slope -1.80 corr -0.33 | ring share seen (slope less blind)
+    right whole energy | to crossed size 4.89 slope +0.23 corr +0.05 | to blind size 13.70 slope +2.05 corr +0.15 | to ring size 5.65 slope -0.04 corr -0.01 | ring share seen (slope less blind)
+    right whole stress | to crossed size 21.76 slope -8.28 corr -0.38 | to blind size 98.45 slope -21.81 corr -0.22 | to ring size 23.25 slope -8.24 corr -0.35 | ring share seen (slope less blind)
+U own averages extra loss 0.5: |T1|,|uncrossed|,|crossed blind|,|ring| energy 0.118 0.238 0.0153 0.0347 stress 0.13 0.127 0.00521 0.0139
+    mid carry energy | to crossed size 1.49 slope +0.81 corr +0.54 | to blind size 3.93 slope +1.33 corr +0.34 | to ring size 1.73 slope +0.83 corr +0.48 | ring share seen (slope less blind)
+    mid carry stress | to crossed size 2.36 slope -0.74 corr -0.31 | to blind size 7.46 slope -1.59 corr -0.21 | to ring size 2.80 slope -0.81 corr -0.29 | ring share seen (slope less blind)
+    left carry energy | to crossed size 1.44 slope +0.89 corr +0.62 | to blind size 3.79 slope +1.32 corr +0.35 | to ring size 1.67 slope +0.94 corr +0.56 | ring share seen (slope less blind)
+    left carry stress | to crossed size 1.34 slope -0.19 corr -0.14 | to blind size 4.23 slope -0.49 corr -0.12 | to ring size 1.59 slope -0.20 corr -0.13 | ring share seen (slope less blind)
+    right carry energy | to crossed size 1.76 slope +0.73 corr +0.41 | to blind size 4.62 slope +1.34 corr +0.29 | to ring size 2.04 slope +0.72 corr +0.35 | ring share seen (slope less blind)
+    right carry stress | to crossed size 3.53 slope -1.28 corr -0.36 | to blind size 11.16 slope -2.68 corr -0.24 | to ring size 4.18 slope -1.42 corr -0.34 | ring share seen (slope less blind)
+    mid whole energy | to crossed size 2.27 slope +1.02 corr +0.45 | to blind size 5.97 slope +1.92 corr +0.32 | to ring size 2.63 slope +1.00 corr +0.38 | ring share seen (slope less blind)
+    mid whole stress | to crossed size 4.15 slope -1.26 corr -0.30 | to blind size 13.12 slope -2.82 corr -0.21 | to ring size 4.92 slope -1.37 corr -0.28 | ring share seen (slope less blind)
+    left whole energy | to crossed size 1.43 slope +0.82 corr +0.57 | to blind size 3.75 slope +1.22 corr +0.32 | to ring size 1.65 slope +0.87 corr +0.52 | ring share seen (slope less blind)
+    left whole stress | to crossed size 1.50 slope -0.20 corr -0.13 | to blind size 4.75 slope -0.67 corr -0.14 | to ring size 1.78 slope -0.19 corr -0.11 | ring share seen (slope less blind)
+    right whole energy | to crossed size 3.37 slope +1.22 corr +0.36 | to blind size 8.89 slope +2.61 corr +0.29 | to ring size 3.91 slope +1.13 corr +0.29 | ring share seen (slope less blind)
+    right whole stress | to crossed size 7.07 slope -2.32 corr -0.33 | to blind size 22.34 slope -4.96 corr -0.22 | to ring size 8.37 slope -2.56 corr -0.31 | ring share seen (slope less blind)
+U own averages extra loss 1.5: |T1|,|uncrossed|,|crossed blind|,|ring| energy 0.0365 0.00898 0.000577 0.00137 stress 0.0564 0.0108 0.000125 0.000498
+    mid carry energy | to crossed size 1.59 slope +0.40 corr +0.25 | to blind size 4.36 slope +0.97 corr +0.22 | to ring size 1.84 slope +0.36 corr +0.20 | ring share seen (slope less blind)
+    mid carry stress | to crossed size 6.90 slope -2.83 corr -0.41 | to blind size 29.47 slope -7.59 corr -0.26 | to ring size 7.37 slope -2.75 corr -0.37 | ring share seen (slope less blind)
+    left carry energy | to crossed size 1.51 slope +0.74 corr +0.49 | to blind size 4.16 slope +1.47 corr +0.35 | to ring size 1.75 slope +0.73 corr +0.42 | ring share seen (slope less blind)
+    left carry stress | to crossed size 4.72 slope -1.75 corr -0.37 | to blind size 20.18 slope -5.37 corr -0.27 | to ring size 5.05 slope -1.67 corr -0.33 | ring share seen (slope less blind)
+    right carry energy | to crossed size 2.15 slope +0.06 corr +0.03 | to blind size 5.91 slope +0.46 corr +0.08 | to ring size 2.49 slope -0.01 corr -0.00 | ring share seen (slope less blind)
+    right carry stress | to crossed size 9.13 slope -3.90 corr -0.43 | to blind size 38.99 slope -9.80 corr -0.25 | to ring size 9.75 slope -3.84 corr -0.39 | ring share seen (slope less blind)
+    mid whole energy | to crossed size 2.91 slope +0.48 corr +0.16 | to blind size 8.00 slope +1.70 corr +0.21 | to ring size 3.37 slope +0.34 corr +0.10 | ring share seen (slope less blind)
+    mid whole stress | to crossed size 13.07 slope -5.33 corr -0.41 | to blind size 55.84 slope -13.81 corr -0.25 | to ring size 13.97 slope -5.23 corr -0.37 | ring share seen (slope less blind)
+    left whole energy | to crossed size 1.58 slope +0.80 corr +0.51 | to blind size 4.34 slope +1.57 corr +0.36 | to ring size 1.83 slope +0.80 corr +0.44 | ring share seen (slope less blind)
+    left whole stress | to crossed size 5.06 slope -1.98 corr -0.39 | to blind size 21.63 slope -6.08 corr -0.28 | to ring size 5.41 slope -1.88 corr -0.35 | ring share seen (slope less blind)
+    right whole energy | to crossed size 4.78 slope +0.15 corr +0.03 | to blind size 13.13 slope +1.84 corr +0.14 | to ring size 5.53 slope -0.12 corr -0.02 | ring share seen (slope less blind)
+    right whole stress | to crossed size 21.19 slope -8.69 corr -0.41 | to blind size 90.52 slope -21.54 corr -0.24 | to ring size 22.64 slope -8.57 corr -0.38 | ring share seen (slope less blind)

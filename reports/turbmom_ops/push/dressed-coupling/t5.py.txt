@@ -1,0 +1,23 @@
+"""like-sized: block check at size 4 (and 10), by size of carrier over the smaller partner; then T on the flows' own averages"""
+from ord4 import *;from t2 import split;from t4 import blocks;from t3 import go
+import exact,os
+for size in(4,):   # size 10 was also run once, before the message that limits us to size 4
+  for mu in(.5,1.5):
+    n=split(build.make(size,size,.02,1.,.004),1e-4);K=len(n.hv);
+    for k in range(K): n.L[k]-=mu*np.eye(3)
+    R=lyap(n);s=Net4(n,R);s.idx={w:i for i,w in enumerate(s.sig)};al=n.al
+    acc={}
+    sz=lambda k:np.hypot(*s.sig[k])*al
+    for (k1,p,q) in list(s.A):
+        if k1>=K: continue
+        r=sz(q)/min(sz(k1),sz(p));b=0 if r<.8 else 1 if r<1.25 else 2
+        ex,f=blocks(s,k1,s.neg(p),s.neg(q))
+        a=acc.setdefault(b,dict(e=0.,m=defaultdict(float),s=defaultdict(float)));
+        a['e']+=np.sum(abs(ex)**2)
+        for nm in f:
+            for o,x in zip(('mid','left','right'),f[nm]): a['m'][nm,o]+=np.sum(abs(x-ex)**2);a['s'][nm,o]+=np.vdot(ex,x).real
+    for b in sorted(acc): print('size',size,'loss',mu,'carrier over smaller partner',('<.8','.8-1.25','>1.25')[b],{k:'miss %.2f slope %+.2f'%((acc[b]['m'][k]/acc[b]['e'])**.5,acc[b]['s'][k]/acc[b]['e']) for k in acc[b]['m']},flush=True)
+import contextlib,io
+for nm in('S','U'):
+    n,c,tri,Rb,W,N2,X=exact.read(nm,4,0,1,.02);R=Rb.mean(0);R=(R+R.conj().transpose(0,2,1))/2
+    go(nm+' own averages',split(n,1e-4),R,[.5,1.5])

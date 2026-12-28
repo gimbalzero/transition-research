@@ -1,0 +1,6 @@
+two waves | gap to exact: least 0.0005 (step error 0.0003) pairs 0.1825 | largest |G| past age 1: 0.607, at the end 0.000 | lowest spectrum -0.0000, top 1.254
+three in a row, 1 and 1 | gap to exact: least 0.2401 (step error 0.1193) pairs 0.4998 | largest |G| past age 1: 0.676, at the end 0.676 | lowest spectrum -1.4198, top 6.697
+three in a row, 1 and 2 | gap to exact: least 0.9113 (step error 1.2557) pairs 0.3786 | largest |G| past age 1: 1.711, at the end 1.711 | lowest spectrum -4.4535, top 12.180
+star, one with four of .5 | gap to exact: least 0.3599 (step error 0.0263) pairs 0.7283 | largest |G| past age 1: 0.893, at the end 0.791 | lowest spectrum -1.8824, top 9.272
+closed row of twelve (a uniform ride) | gap to exact: least 0.1959 (step error 0.0003) pairs 0.3752 | largest |G| past age 1: 0.613, at the end 0.000 | lowest spectrum -0.0000, top 1.267
+open row of twelve | gap to exact: least 0.2124 (step error 0.0031) pairs 0.4079 | largest |G| past age 1: 0.795, at the end 0.230 | lowest spectrum -0.0773, top 4.204

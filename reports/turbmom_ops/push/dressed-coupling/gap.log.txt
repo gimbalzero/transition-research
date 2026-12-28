@@ -1,0 +1,22 @@
+S 0 stress -0.8159 +- 0.0030
+S 1 stress -0.8200 +- 0.0024
+S 2 stress -0.8262 +- 0.0024
+S 3 stress -0.8567 +- 0.0027
+S gap flow less twins: energy 0.094 of flow, noise 0.044, twin scatter 0.056; stress 0.048, 0.013, 0.027
+  loss 0.0 energy corr of gap with ring +0.06, with least -0.00; least on ring: size 0.59 slope -0.42 corr -0.71
+  loss 0.0 stress corr of gap with ring -0.10, with least -0.13; least on ring: size 0.26 slope +0.23 corr +0.90
+  loss 0.5 energy corr of gap with ring +0.23, with least +0.27; least on ring: size 1.75 slope +0.87 corr +0.50
+  loss 0.5 stress corr of gap with ring -0.02, with least +0.79; least on ring: size 2.86 slope -0.74 corr -0.26
+  loss 1.5 energy corr of gap with ring +0.27, with least +0.26; least on ring: size 1.85 slope +0.43 corr +0.23
+  loss 1.5 stress corr of gap with ring +0.05, with least +0.74; least on ring: size 7.57 slope -2.65 corr -0.35
+U 0 stress -0.6936 +- 0.0031
+U 1 stress -0.7066 +- 0.0037
+U 2 stress -0.7209 +- 0.0032
+U 3 stress -0.7468 +- 0.0040
+U gap flow less twins: energy 0.103 of flow, noise 0.040, twin scatter 0.054; stress 0.078, 0.013, 0.031
+  loss 0.0 energy corr of gap with ring -0.03, with least +0.20; least on ring: size 0.59 slope -0.42 corr -0.72
+  loss 0.0 stress corr of gap with ring -0.15, with least -0.17; least on ring: size 0.27 slope +0.25 corr +0.93
+  loss 0.5 energy corr of gap with ring +0.41, with least +0.39; least on ring: size 1.73 slope +0.83 corr +0.48
+  loss 0.5 stress corr of gap with ring -0.20, with least +0.90; least on ring: size 2.80 slope -0.81 corr -0.29
+  loss 1.5 energy corr of gap with ring +0.43, with least +0.42; least on ring: size 1.84 slope +0.36 corr +0.20
+  loss 1.5 stress corr of gap with ring -0.17, with least +0.90; least on ring: size 7.37 slope -2.75 corr -0.37
