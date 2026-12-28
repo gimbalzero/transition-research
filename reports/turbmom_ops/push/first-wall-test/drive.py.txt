@@ -1,0 +1,49 @@
+"""drive.py.txt phase [--jobs 4]: every run of the phase (spin, pilot, prod), a few at once; finished ones are skipped, unfinished go on.
+Start it through tools/run_resumable.sh."""
+import sys, subprocess, argparse
+from concurrent.futures import ThreadPoolExecutor
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+
+
+def jobs(phase):
+    both = lambda n: ("E1", "T") if n in w.TWIN else ("E1",)
+    if phase == "spin":                                           # index 0, and the next start for as long as one dies
+        return [(n, g, 0) for n in w.NETS for g in both(n)]
+    if phase == "pilot":
+        return [(n, g, i) for n in w.NETS for g in both(n) for i in range(6)]
+    return [(n, g, i) for n in w.NETS for g in w.GROUPS[n] for i in range(6)]
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=w.PHASES); ap.add_argument("--jobs", type=int, default=4)
+    a = ap.parse_args()
+    w.cleared()
+    bad = []
+
+    def one(j):
+        for i in range(j[2], 6 if a.phase == "spin" else j[2] + 1):
+            if launch((j[0], j[1], i)) != "died":
+                break
+
+    def launch(j):
+        if w.blown():
+            return "blown"
+        r = subprocess.run([sys.executable, "-B", str(w.HERE / "run.py.txt"), a.phase, j[0], j[1], str(j[2])], capture_output=True, text=True)
+        if r.returncode:                                          # a crash: the message stays sealed
+            (w.OUT / (w.tag(a.phase, *j) + ".err")).write_text(r.stdout + r.stderr)
+            bad.append(j); print(w.tag(a.phase, *j), "CRASHED (see .err)", flush=True); return "crashed"
+        last = r.stdout.strip().splitlines()[-1]
+        print(last, flush=True)
+        return last.split()[-1]
+
+    w.OUT.mkdir(parents=True, exist_ok=True)
+    todo = sorted(jobs(a.phase), key=lambda j: (j[0] == "N", j[0] == "D"))
+    with ThreadPoolExecutor(a.jobs) as pool:
+        list(pool.map(one, todo))
+    print("%d jobs of phase %s, %d crashed" % (len(todo), a.phase, len(bad)))
+    if w.blown():
+        print("BLEW UP: the phase stops and goes to the judge")
+    sys.exit(1 if bad or w.blown() else 0)
+
+
+main()

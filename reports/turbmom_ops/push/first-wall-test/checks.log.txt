@@ -1,0 +1,123 @@
+guard, plane Re_tau 90 before anything: None
+== lived: the word on lived time (D) on made-up lifetimes
+made up: all live, can't tell (wrong words)                     0.000e+00  line < 1e+00  PASS
+made up: the twin dies sooner                                   0.000e+00  line < 1e+00  PASS
+made up: the twin lives longer                                  0.000e+00  line < 1e+00  PASS
+made up: the twin lives longer, E2 like E1                      0.000e+00  line < 1e+00  PASS
+made up: E2 against E1 is the largest too: void, 7 and D        0.000e+00  line < 1e+00  PASS
+made up: one twin death alone is can't tell                     0.000e+00  line < 1e+00  PASS
+made up: deaths in both, no clear side, can't tell              0.000e+00  line < 1e+00  PASS
+made up: word given on a net that a death puts out (misses)     0.000e+00  line < 1e+00  PASS
+== blowup: a forced blow-up is "BLEW UP" and not a death, stops the phase
+forced blow: the run says 'BLEW UP' (misses)                    0.000e+00  line < 1e+00  PASS
+forced blow: phase marker set (misses)                          0.000e+00  line < 1e+00  PASS
+forced blow: the next run is not started (misses)               0.000e+00  line < 1e+00  PASS
+forced die: the run says 'died' (misses)                        0.000e+00  line < 1e+00  PASS
+forced die: phase marker not set (misses)                       0.000e+00  line < 1e+00  PASS
+forced die: the next run is run (misses)                        0.000e+00  line < 1e+00  PASS
+half-made save: both deleted, run starts again and ends (misses)  0.000e+00  line < 1e+00  PASS
+== starts: every kind of start on every net and group lasts its first 50 units at Re_tau 90, step x carrying speed as at 120
+start survives: net 5 E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 5 E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 5 E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 T  random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 T  rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 T  blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 F5 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 F5 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 7 F5 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 T  random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 T  rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 T  blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 F5 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 F5 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net 9 F5 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D T  random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D T  rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net D T  blunted h 0.0017857 (died at 23)       1.000e+00  line < 1e+00  FAIL
+  the same start at half the step: died at 22.5
+start survives: net N E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net N E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net N E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net B E1 random  h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net B E1 rolls   h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+start survives: net B E1 blunted h 0.0017857 (alive at 50)      0.000e+00  line < 1e+00  PASS
+must fail: net N random  at h 0.0071429 blows up (BLEW UP at 0.5)  1.000e+00  line > 5e-01  PASS
+must fail: net 9 random  at h 0.0071429 blows up (BLEW UP at 0.5)  1.000e+00  line > 5e-01  PASS
+== builtin: all signs +1 equals the built-in term
+all signs +1 = built-in, net 5                                  6.451e-16  line < 1e-12  PASS
+all signs +1 = built-in, net 7                                  3.696e-15  line < 1e-12  PASS
+all signs +1 = built-in, net 9                                  7.589e-15  line < 1e-12  PASS
+all signs +1 = built-in, net D                                  2.774e-15  line < 1e-12  PASS
+all signs +1 = built-in, net N                                  5.302e-14  line < 1e-12  PASS
+all signs +1 = built-in, net B                                  6.638e-16  line < 1e-12  PASS
+must fail: drawn signs differ from built-in, net 5              1.042e-01  line > 1e-02  PASS
+== exchange: exchange among swirls: the mean taken out of the field, sum over swirls of <u . H> against the sum of its absolute terms
+exchange among swirls, T, net 5                                 8.250e-18  line < 1e-12  PASS
+exchange among swirls, T, net 7                                 1.129e-17  line < 1e-12  PASS
+exchange among swirls, T, net 9                                 3.313e-17  line < 1e-12  PASS
+exchange among swirls, T, net D                                 5.727e-18  line < 1e-12  PASS
+exchange among swirls, T, net N                                 1.465e-18  line < 1e-12  PASS
+exchange among swirls, T, net B                                 1.190e-17  line < 1e-12  PASS
+== factor: F by chdns' class weights equals the signed sum with factor 1.05 on every trio of three swirls
+F5 class weights = factor 1.05 trio by trio, net 7              2.222e-15  line < 1e-12  PASS
+must fail: F5 differs from exact, net 7                         4.388e-03  line > 1e-04  PASS
+F5 class weights = factor 1.05 trio by trio, net 9              5.029e-15  line < 1e-12  PASS
+must fail: F5 differs from exact, net 9                         2.045e-03  line > 1e-04  PASS
+== profiles: profiles from the outer products equal the ones from synth() on a state
+profiles from sums = from the state, net 7                      2.311e-15  line < 1e-12  PASS
+U_b = -int_0^1 y U' dy (folded), net 7                          2.887e-15  line < 1e-10  PASS
+profiles from sums = from the state, net 9                      1.256e-15  line < 1e-12  PASS
+U_b = -int_0^1 y U' dy (folded), net 9                          2.665e-15  line < 1e-10  PASS
+== copies: 5x5 twin with drawn signs equals the copies program (walls-by-copies, M = 1, the same signs, the same Galerkin space) at t = 1
+same start: copies energy = chdns energy                        9.104e-15  line < 1e-10  PASS
+  h = 0.001: total energy gap 5.780e-03
+  h = 0.001: energy wave by wave gap 1.746e-02
+  h = 0.001: mean profile gap 3.971e-02
+  h = 0.001: the whole state gap 4.419e-01
+  h = 0.0005: total energy gap 8.287e-04
+  h = 0.0005: energy wave by wave gap 2.922e-03
+  h = 0.0005: mean profile gap 5.627e-03
+  h = 0.0005: the whole state gap 5.664e-02
+  h = 0.00025: total energy gap 9.878e-05
+  h = 0.00025: energy wave by wave gap 3.417e-04
+  h = 0.00025: mean profile gap 7.076e-04
+  h = 0.00025: the whole state gap 7.157e-03
+twin = copies, t = 1, h = 0.000125: total energy                1.222e-05  line < 1e-03  PASS
+twin = copies, t = 1, h = 0.000125: energy wave by wave         4.224e-05  line < 1e-03  PASS
+twin = copies, t = 1, h = 0.000125: mean profile                8.854e-05  line < 1e-03  PASS
+twin = copies, t = 1, h = 0.000125: the whole state             8.961e-04  line < 1e-03  PASS
+gap falls as the step is halved (worst ratio of state gaps)     1.282e-01  line < 6e-01  PASS
+must fail: another draw of signs, total state                   1.409e+00  line > 1e-02  PASS
+== resume: run.py stopped at t = 2 and called again gives the same bits as run through
+resume bit for bit, T: entries that differ of 21                0.000e+00  line < 1e+00  PASS
+resume bit for bit, E1: entries that differ of 21               0.000e+00  line < 1e+00  PASS
+resume bit for bit, F5: entries that differ of 21               0.000e+00  line < 1e+00  PASS
+== reading: the reading and the pilot's rule on made-up records
+made up: a twin 2% slower differs on 7, 9, D in d and A (misses)  0.000e+00  line < 1e+00  PASS
+made up: ... and 'twin differs' in d                            0.000e+00  line < 5e-01  PASS
+made up: an unchanged measure (v) is can't tell (misses)        0.000e+00  line < 1e+00  PASS
+made up: net adequate, motions, box all pass (misses)           0.000e+00  line < 1e+00  PASS
+made up: a twin like the exact flow never 'differs'             0.000e+00  line < 1e+00  PASS
+made up MUST FAIL not met: no word on 7 and D (words given)     0.000e+00  line < 1e+00  PASS
+made up MUST PASS broken: that measure void (misses)            0.000e+00  line < 1e+00  PASS
+made up: one death, no words for that net                       0.000e+00  line < 1e+00  PASS
+made up: ... and no 'twin differs'                              0.000e+00  line < 1e+00  PASS
+made up: an exact death puts the net out                        0.000e+00  line < 1e+00  PASS
+made up: box, motions, net lines trip (misses)                  0.000e+00  line < 1e+00  PASS
+made up: parts of d by band add up to d (-2%)                   3.648e-02  line < 2e-01  PASS
+swapped groups: same sizes, d flips                             1.128e-16  line < 1e-12  PASS
+null made-up data: share of false 'differs' in d (.2% expected)  1.000e-03  line < 8e-03  PASS
+pilot, made up, starts agree from 50: settle - 50               0.000e+00  line < 1e+00  PASS
+pilot, made up, starts differ until t = 75: settle - 100        0.000e+00  line < 1e+00  PASS
+pilot, made up: length rule                                     0.000e+00  line < 1e+00  PASS
+1 failed: start survives: net D T  blunted h 0.0017857 (died at 23)

@@ -1,0 +1,27 @@
+"""hashes.py.txt        writes hashes.txt: the programs and what they stand on.  hashes.py.txt check: compares."""
+import hashlib, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+FILES = ["twin_lines.md", "signed.c.txt", "twin.py.txt", "common.py.txt", "hashes.py.txt", "run.py.txt", "drive.py.txt", "step.py.txt",
+         "pilot.py.txt", "read.py.txt", "checks.py.txt"]
+OUTSIDE = ["src/turbmom/chdns.py", "src/turbmom/_chdns.cpp", "tools/b1d_row_guard.py", "tools/run_resumable.sh"]
+
+
+def lines():
+    out = []
+    for p in [HERE / f for f in FILES] + [ROOT / f for f in OUTSIDE]:
+        out.append("%s  %s" % (hashlib.sha256(p.read_bytes()).hexdigest(), p.relative_to(ROOT)))
+    return "\n".join(out) + "\n"
+
+
+def check():
+    if (HERE / "hashes.txt").read_text() != lines():
+        raise SystemExit("the program differs from hashes.txt")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["check"]:
+        check(); print("hashes agree")
+    else:
+        (HERE / "hashes.txt").write_text(lines()); print(lines(), end="")

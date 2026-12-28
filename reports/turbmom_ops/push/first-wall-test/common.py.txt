@@ -1,0 +1,17 @@
+# loads twin.py.txt as the module `w` (the files are .txt so that nothing imports them by accident)
+import sys as _s, importlib.util as _u
+from importlib.machinery import SourceFileLoader as _L
+from pathlib import Path
+_s.dont_write_bytecode = True
+_d = Path(__file__).resolve().parent
+
+
+def _load(name):
+    if name not in _s.modules:
+        ld = _L(name, str(_d / (name + ".py.txt")))
+        m = _u.module_from_spec(_u.spec_from_loader(name, ld)); _s.modules[name] = m; ld.exec_module(m)
+    return _s.modules[name]
+
+
+_load("hashes"); w = _load("twin")
+import numpy as np

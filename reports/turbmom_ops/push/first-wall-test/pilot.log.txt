@@ -1,0 +1,39 @@
+net 5
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.376%
+  settle 50, T 760
+net 7
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  T: 0 of 6 died
+  T: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.263%
+  T: scatter of one run over 250 time units: 0.252%
+  settle 50, T 500
+net 9
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  T: 0 of 6 died
+  T: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.120%
+  T: scatter of one run over 250 time units: 0.300%
+  settle 50, T 500
+net D
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  T: 0 of 6 died
+  T: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.311%
+  T: scatter of one run over 250 time units: 0.678%
+  settle 50, T 1490
+net N
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.187%
+  settle 50, T 500
+net B
+  E1: 0 of 6 died
+  E1: kinds of start agree after dropping 50: yes
+  E1: scatter of one run over 250 time units: 0.051%
+  settle 50, T 500

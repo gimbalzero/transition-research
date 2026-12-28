@@ -1,0 +1,399 @@
+"""Checks before anything at Re_tau 120; all made-up fields at Re_tau 90 and made-up numbers.  checks.py.txt [name ...]
+builtin, exchange, factor, profiles, copies, resume, reading, lived, blowup, starts"""
+import os, sys, subprocess, tempfile, shutil, json
+os.environ["WT_RE"] = "90"; os.environ.pop("WT_SHORT", None)
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+from b1d_row_guard import RowGuard
+
+FAILS = []
+
+
+def line(name, value, limit, above=False):
+    ok = value > limit if above else value < limit
+    if not ok:
+        FAILS.append(name)
+    print("%-62s %10.3e  line %s %.0e  %s" % (name, value, ">" if above else "<", limit, "PASS" if ok else "FAIL"), flush=True)
+
+
+def made_up(net, s=1):
+    """a made-up field, every wave filled, a made-up mean; three tiny steps"""
+    sim = w.channel(net)
+    w.start(sim, "random", w.seed("check", net, s))
+    for _ in range(2):
+        sim.step(dt=1e-4)
+    return sim
+
+
+def rhs(sim, term):
+    sim.synth()
+    H = np.zeros_like(sim.H)
+    (term(sim, sim.uh, sim.oh, H) if term else sim.cross(sim.uh, sim.oh, H))
+    out = [np.zeros_like(sim.a), np.zeros_like(sim.b)]
+    f = sim.project(H, out)
+    return out, f
+
+
+def rel(x, y):
+    (pa, fa), (pb, fb) = x, y
+    return max([np.abs(p - q).max() / np.abs(p).max() for p, q in zip(pa, pb)] + [np.abs(p - q).max() / np.abs(p).max() for p, q in zip(fa, fb)])
+
+
+def check_builtin():
+    """all signs +1 equals the built-in term"""
+    for net in w.NETS:
+        sim = made_up(net)
+        line("all signs +1 = built-in, net %s" % net, rel(rhs(sim, None), rhs(sim, w.hook(sim.Kx, sim.Kz, lambda k: 1.0))), 1e-12)
+    sim = made_up("5")
+    line("must fail: drawn signs differ from built-in, net 5", rel(rhs(sim, None), rhs(sim, w.hook(2, 2, w.draw(1)))), 1e-2, above=True)
+
+
+def check_exchange():
+    """exchange among swirls: the mean taken out of the field, sum over swirls of <u . H> against the sum of its absolute terms"""
+    for net in w.NETS:
+        sim = made_up(net, 2)
+        sim.frame = 0.0; sim.U[:] = 0; sim.W[:] = 0; sim.a[:, 0, 0] = 0; sim.b[:, 0, 0] = 0
+        terms = {"T": w.hook(sim.Kx, sim.Kz, w.draw(7))}
+        for name, term in terms.items():
+            sim.synth()
+            H = np.zeros_like(sim.H); term(sim, sim.uh, sim.oh, H)
+            d = (sim.uh.conj() * H).real * sim.weight[None, None] * sim.w[None, :, None, None]
+            d[:, :, 0, 0] = 0
+            line("exchange among swirls, %s, net %s" % (name, net), abs(d.sum()) / np.abs(d).sum(), 1e-12)
+
+
+def check_factor():
+    """F by chdns' class weights equals the signed sum with factor 1.05 on every trio of three swirls"""
+    for net in ("7", "9"):
+        for g in w.FACTOR:
+            sim = made_up(net, 3)
+            b = rhs(sim, w.hook(sim.Kx, sim.Kz, lambda k: w.FACTOR[g]))
+            w.set_group(sim, g, 0)
+            line("%s class weights = factor %g trio by trio, net %s" % (g, w.FACTOR[g], net), rel(b, rhs(sim, None)), 1e-12)
+            sim.set_classes()
+            line("must fail: %s differs from exact, net %s" % (g, net), rel(b, rhs(sim, None)), 1e-4, above=True)
+
+
+def check_profiles():
+    """profiles from the outer products equal the ones from synth() on a state"""
+    for net in ("7", "9"):
+        sim = made_up(net, 4)
+        p = w.profiles(sim, sim.U, w.outer_products(sim))
+        y, _, _ = w.quadrature(w.RE)
+        psi, dpsi, _, chi, dchi = (f for f in sim.basis.at(y))
+        both = []
+        for sign in (1, -1):
+            psi, dpsi, _, chi, dchi = sim.basis.at(sign * y)
+            k2 = np.where(sim.k2 == 0, 1, sim.k2)
+            v = np.einsum("qj,jlm->qlm", psi, sim.a); dv = np.einsum("qj,jlm->qlm", dpsi, sim.a); eta = np.einsum("qj,jlm->qlm", chi, sim.b)
+            u = 1j * (sim.kx[None, :] * dv - sim.kz[:, None] * eta) / k2; ww = 1j * (sim.kz[:, None] * dv + sim.kx[None, :] * eta) / k2
+            for f in (u, v, ww):
+                f[:, 0, 0] = 0
+            q = lambda f, g: (sim.weight * (f * g.conj()).real)
+            both.append((q(u, u).sum((1, 2)), q(v, v).sum((1, 2)), q(ww, ww).sum((1, 2)), -q(u, v).sum(1).T, dchi @ sim.U))
+        ref = [(a + b) / 2 for a, b in zip(both[0][:3], both[1][:3])]
+        uv = (both[0][3] - both[1][3]) / 2; dU = (both[0][4] - both[1][4]) / 2
+        err = max([np.abs(p[n] - r).max() / np.abs(r).max() for n, r in zip(("uu", "vv", "ww"), ref)] +
+                  [np.abs(p["uv"] - uv).max() / np.abs(uv).max(), np.abs(p["dU"] - dU).max() / np.abs(dU).max()])
+        line("profiles from sums = from the state, net %s" % net, err, 1e-12)
+        # U_b = -(1/2) int y U' dy
+        _, wy, _ = w.quadrature(w.RE)
+        line("U_b = -int_0^1 y U' dy (folded), net %s" % net, abs(-np.sum(wy * y * p["dU"]) / p["Ub"] - 1), 1e-10)
+
+
+def check_copies():
+    """5x5 twin with drawn signs equals the copies program (walls-by-copies, M = 1, the same signs, the same Galerkin space) at t = 1"""
+    from importlib.machinery import SourceFileLoader
+    import importlib.util
+    path = w.HERE.parent / "walls-by-copies" / "copies.py.txt"
+    ld = SourceFileLoader("copies", str(path)); cp = importlib.util.module_from_spec(importlib.util.spec_from_loader("copies", ld))
+    sys.modules["copies"] = cp; ld.exec_module(cp)
+    case = cp.wall_case(w.RE, 2, 2, 16, 17, a=2.0, b=4.0, nm=17)       # chdns at N = 19: 16 v motions, 17 eta motions, 17 for the mean
+    net = case.net
+    K, d = case.K, case.d
+
+    def to_copies(s):
+        a = np.empty((K, d, 1), complex)
+        off = np.exp(-1j * s.kx * s.offset)                             # from the moving frame to the walls'
+        for k, (i, j) in enumerate(net.hv):
+            raw = np.r_[s.a[:, j % s.nz, i], s.b[:, j % s.nz, i]] * off[i]
+            a[k, :, 0] = np.linalg.solve(net.T[k], raw)
+        return a
+
+    def energy_c(a):
+        return (np.abs(a[:, :, 0]) ** 2).sum(1)
+
+    def signs_of(cs, seed):
+        """the copies' signs of this seed, as a table by trio of signed waves"""
+        table = {}
+        neg = lambda j: net.sig[(j + K) % (2 * K)]
+        sg = cs.keep["sg"].reshape(len(case.trios))
+        for (k, jp, jq, _), s in zip(case.trios, sg):
+            key = w.trio_key(neg(k), net.sig[jp], net.sig[jq])
+            assert table.setdefault(key, s) == s
+        return table
+
+    T_END = 1.0
+    res = {}
+    base = w.channel("5")
+    w.start(base, "random", w.seed("check-copies"))
+    E = w.energy(base)
+    mine = to_copies(base)
+    line("same start: copies energy = chdns energy", abs(2 * energy_c(mine).sum() / E - 1), 1e-10)
+    guard = RowGuard("wall-twin-checks", log=lambda *x: None)
+    cs = cp.Sim(case, 1, 11)
+    table = signs_of(cs, 11)
+    HS = (.001, .0005, .00025, .000125)          # chdns' RK3 error at t = 1 falls with the step: the line holds at the smallest
+    for h in HS:
+        cs = cp.Sim(case, 1, 11)
+        cs.set_a(to_copies(base)); cs.c[:] = base.U; cs.cw[:] = base.W
+        n = int(round(T_END / h))
+        cs.run(n, h, n)
+        for name, factor in (("same", table.__getitem__), ("other", w.draw(12))):
+            s = w.channel("5")
+            s.a[:] = base.a; s.b[:] = base.b; s.U[:] = base.U
+            term = w.hook(2, 2, factor)
+            with guard.solve("plane", Re_tau=w.RE) as g:
+                for _ in range(n):
+                    s.step(dt=h, nonlinear=term)
+                g.failed("a code check over one time unit, not a flow result")
+            x, y = to_copies(s), cs.a
+            res[name, h] = dict(state=np.linalg.norm(x - y) / np.linalg.norm(y),
+                                waves=np.abs(energy_c(x) - energy_c(y)).max() / energy_c(y).sum(),
+                                total=abs(energy_c(x).sum() / energy_c(y).sum() - 1),
+                                mean=np.abs(s.U - cs.c).max() / np.abs(cs.c).max())
+    guard.close()
+    for h in HS:
+        for q, label in (("total", "total energy"), ("waves", "energy wave by wave"), ("mean", "mean profile"), ("state", "the whole state")):
+            if h == HS[-1]:
+                line("twin = copies, t = 1, h = %g: %s" % (h, label), res["same", h][q], 1e-3)
+            else:
+                print("  h = %g: %s gap %.3e" % (h, label, res["same", h][q]))
+    line("gap falls as the step is halved (worst ratio of state gaps)", max(res["same", b]["state"] / res["same", a]["state"] for a, b in zip(HS, HS[1:])), .6)
+    line("must fail: another draw of signs, total state", res["other", HS[-1]]["state"], 1e-2, above=True)
+
+
+def check_resume():
+    """run.py stopped at t = 2 and called again gives the same bits as run through; exact, F and twin"""
+    d = tempfile.mkdtemp()
+    for g in ("T", "E1", "F5"):
+        files = {}
+        for how in ("through", "stopped"):
+            out = os.path.join(d, how)
+            env = dict(os.environ, WT_DIR=out, WT_SHORT="0.04", WT_RE="90")       # 12 time units for a pilot
+            os.makedirs(os.path.join(out, "Re90"), exist_ok=True)
+            with open(os.path.join(out, "Re90", "step.json"), "w") as f:
+                json.dump({"7": .005}, f)
+            cmd = [sys.executable, "-B", str(w.HERE / "run.py.txt"), "pilot", "7", g, "0"]
+            if how == "stopped":
+                subprocess.run(cmd + ["--stop-at", "11"], env=env, check=True, capture_output=True)
+                assert not os.path.exists(os.path.join(out, "Re90", "pilot_7_%s_0.done" % g))
+            r = subprocess.run(cmd, env=env, check=True, capture_output=True, text=True)
+            assert r.stdout.split()[-1] == "done", r.stdout
+            p = os.path.join(out, "Re90", "pilot_7_%s_0.npz" % g)
+            with np.load(p) as a, np.load(p + ".sums.npz") as b:
+                files[how] = {**{k: a[k].copy() for k in a.files}, **{k: b[k].copy() for k in b.files}}
+        diff = sum(files["through"][k].tobytes() != files["stopped"][k].tobytes() for k in files["through"])
+        line("resume bit for bit, %s: entries that differ of %d" % (g, len(files["through"])), diff, 1)
+    shutil.rmtree(d)
+
+
+def check_reading():
+    """the reading and the pilot's rule on made-up records"""
+    ld = w.HERE
+    from importlib.machinery import SourceFileLoader
+    import importlib.util
+    mods = {}
+    for n in ("read", "pilot"):
+        ldr = SourceFileLoader(n + "_mod", str(ld / (n + ".py.txt")))
+        m = importlib.util.module_from_spec(importlib.util.spec_from_loader(n + "_mod", ldr)); ldr.exec_module(m); mods[n] = m
+    R, P = mods["read"], mods["pilot"]
+    y, wy, band = w.quadrature(90.0)
+    rng = np.random.default_rng(5)
+
+    def rec(Ub=1.0, ou=1.0, ov=1.0):
+        n = 1 + rng.normal(0, .001)
+        base = 1 - y ** 2
+        return dict(Ub=15 * Ub * n, dU=-45 * y * Ub * n + rng.normal(0, .002), uu=ou * (4 * base + .1) * (1 + rng.normal(0, .01)),
+                    vv=ov * (base + .1) * (1 + rng.normal(0, .01)), ww=ov * (2 * base + .1) * (1 + rng.normal(0, .01)), uv=np.outer([.1, .6, .3], y) * (1 + rng.normal(0, .01)))
+    six = lambda **k: [rec(**k) for _ in range(6)]
+
+    def world(over={}):
+        data = {}
+        for net in ("5", "7", "9", "D", "N", "B"):
+            data[net] = {g: six() for g in w.GROUPS[net]}
+            if "F5" in data[net]:
+                data[net]["F5"] = six(Ub=1.02, ou=1.1, ov=1.1)
+            if "T" in data[net]:
+                data[net]["T"] = six(Ub=.98, ou=1.15)
+        for (net, g), v in dict(over).items():
+            data[net][g] = v
+        return data
+
+    def words(data):
+        return R.read(data, y, wy)[1]
+    n_of = lambda cond: float(not cond)
+    ws = words(world())
+    line("made up: a twin 2% slower differs on 7, 9, D in d and A (misses)", sum(not ws[(n, m)].startswith("differs") for n in ("7", "9", "D") for m in ("d", "A")), 1)
+    line("made up: ... and 'twin differs' in d", n_of(ws[("all", "d")] == "twin differs"), .5)
+    line("made up: an unchanged measure (v) is can't tell (misses)", sum(not ws[(n, "Av")].startswith("can't tell") for n in ("7", "9", "D")), 1)
+    line("made up: net adequate, motions, box all pass (misses)", sum([ws[("7", "n")] != "net adequate", ws["motions"] != "d within the line", not ws["box"].startswith("d holds")]), 1)
+    ws = words(world({("7", "T"): six(), ("9", "T"): six(), ("D", "T"): six()}))
+    line("made up: a twin like the exact flow never 'differs'", sum(v.startswith("differs") or v == "twin differs" for v in ws.values()), 1)
+    ws = words(world({("7", "F5"): six()}))
+    line("made up MUST FAIL not met: no word on 7 and D (words given)", sum(not ws[(n, m)].startswith("no word") for n in ("7", "D") for m in R.MEASURES), 1)
+    ws = words(world({("9", "E2"): six(Ub=1.02, ou=1.15)}))
+    line("made up MUST PASS broken: that measure void (misses)", sum(not ws[("9", m)].startswith("void") for m in ("d", "A", "Au")), 1)
+    one_dead = six(Ub=.98); one_dead[3] = None
+    ws = words(world({("9", "T"): one_dead}))
+    line("made up: one death, no words for that net", sum((n, m) in ws for n in ("9",) for m in R.MEASURES), 1)
+    line("made up: ... and no 'twin differs'", sum(v == "twin differs" for v in ws.values()), 1)
+    dead_exact = six(); dead_exact[0] = None
+    ws = words(world({("7", "E2"): dead_exact}))
+    line("made up: an exact death puts the net out", sum((n, m) in ws for n in ("7",) for m in R.MEASURES), 1)
+    ws = words(world({("B", "E1"): six(Ub=1.02), ("D", "E1"): six(Ub=1.02), ("N", "E1"): six(Ub=1.05)}))
+    line("made up: box, motions, net lines trip (misses)", sum([ws["box"] != "in this box only", ws["motions"] == "d within the line", ws[("7", "n")] != "on this net"]), 1)
+    rep = R.reported(world(), y, wy, band)
+    X = world()
+    d = -100 * sum(np.sum((wy * y * (R.mean(X["7"]["T"])["dU"] - R.mean(X["7"]["E1"])["dU"]))[band == i]) for i in range(5)) / R.mean(X["7"]["T"] + X["7"]["E1"])["Ub"]
+    line("made up: parts of d by band add up to d (-2%)", abs(d + 2.0), .2)
+    # swapping the groups only flips the sign of d
+    a, b = six(), six(Ub=.99)
+    t1, t2 = R.test(a, b, y, wy), R.test(b, a, y, wy)
+    line("swapped groups: same sizes, d flips", float(np.abs(t1["value"] + t2["value"] * np.array([1, -1, -1, -1, -1])).max() + np.abs(t1["V"] - t2["V"]).max()), 1e-12)
+    # false-alarm rate on made-up null data
+    hits = sum(R.test(six(), six(), y, wy)["largest"][0] for _ in range(1000))
+    line("null made-up data: share of false 'differs' in d (.2% expected)", hits / 1000, .008)
+
+    # the pilot's rule
+    def series(off, sd, n=600):
+        return [15 * (1 + rng.normal(0, sd)) + off[k] * (np.arange(n) * .5 < 75) + rng.normal(0, .01, n) for k in range(6)]
+    kinds = w.KIND
+    s, T, _ = P.settle_and_length({"E1": series([0] * 6, .003), "T": series([0] * 6, .003)}, kinds)
+    line("pilot, made up, starts agree from 50: settle - 50", abs(s - 50), 1)
+    s, T, _ = P.settle_and_length({"E1": series([3, 3, 0, 0, -3, -3], .001), "T": series([0] * 6, .001)}, kinds)
+    line("pilot, made up, starts differ until t = 75: settle - 100", abs(s - 100), 1)
+    a, b = series([0] * 6, .006), series([0] * 6, .006)
+    va = [np.var([x[100:].mean() for x in g], ddof=1) / np.mean([x[100:].mean() for x in g]) ** 2 for g in (a, b)]
+    s, T, _ = P.settle_and_length({"E1": a, "T": b}, kinds)
+    want = min(1500, max(500, np.ceil((300 - s) * sum(va) / 6 * 800 ** 2 / 10) * 10))
+    line("pilot, made up: length rule", abs(T - want) if s == 50 else 0, 1)
+
+
+def load_mod(n):
+    from importlib.machinery import SourceFileLoader
+    import importlib.util
+    ldr = SourceFileLoader(n + "_mod", str(w.HERE / (n + ".py.txt")))
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader(n + "_mod", ldr)); ldr.exec_module(m)
+    return m
+
+
+def check_lived():
+    """the word on lived time (D) on made-up lifetimes; a line is met when the number of wrong words is below 1"""
+    R = load_mod("read")
+    full = [3400] * 6
+    short = [200, 250, 300, 350, 400, 450]
+
+    def words(**over):
+        lived = {n: {g: list(full) for g in w.GROUPS[n]} for n in ("5", "7", "9", "D")}
+        for k, v in over.items():
+            net, g = k.split("_")
+            lived[net[1:]][g] = v
+        return R.lived_words(lived, lambda s: None)
+    wrong = lambda ws, want: sum(not ws[n].startswith(x) for n, x in want.items())
+    every = lambda x: {"7": x, "9": x, "D": x}
+    line("made up: all live, can't tell (wrong words)", wrong(words(), every("can't tell")), 1)
+    line("made up: the twin dies sooner", wrong(words(n7_T=short, n9_T=short, nD_T=short), every("the twin dies sooner on this net, in this box")), 1)
+    line("made up: the twin lives longer", wrong(words(n7_E1=short, n9_E1=short, nD_E1=short, n7_E2=short, n9_E2=short), every("the twin lives longer on this net, in this box")), 1)
+    mixed = [200, 3400, 250, 3400, 300, 3400]
+    line("made up: the twin lives longer, E2 like E1", wrong(words(n7_E1=short, n7_E2=short[::-1], n7_T=full), {"7": "the twin lives longer"}), 1)
+    line("made up: E2 against E1 is the largest too: void, 7 and D", wrong(words(n7_E2=short, n7_T=short, nD_T=short), {"7": "can't tell (void", "D": "can't tell (void"}), 1)
+    line("made up: one twin death alone is can't tell", wrong(words(n9_T=[100] + full[1:]), {"9": "can't tell"}), 1)
+    line("made up: deaths in both, no clear side, can't tell", wrong(words(n9_T=mixed, n9_E1=mixed[::-1]), {"9": "can't tell"}), 1)
+    # given where a death puts the net out: the reading with a dead exact run still says the word
+    y, wy, _ = w.quadrature(90.0)
+    one = dict(Ub=15., dU=-45 * y, uu=1 + 0 * y, vv=1 + 0 * y, ww=1 + 0 * y)
+    data = {"7": {g: [one] * 6 for g in w.GROUPS["7"]}}
+    data["7"]["E1"] = [None] + [one] * 5
+    lived = {"7": {g: list(full) for g in w.GROUPS["7"]}}
+    lived["7"]["T"] = short
+    ws = R.read(data, y, wy, lived)[1]
+    line("made up: word given on a net that a death puts out (misses)", float(not ws.get(("7", "lived"), "").startswith("the twin dies sooner")) + float(("7", "d") in ws), 1)
+
+
+def check_blowup():
+    """a forced blow-up is "BLEW UP" and not a death, stops the phase; a forced death is one; a half-made save starts the run again"""
+    d = tempfile.mkdtemp()
+
+    def go(out, i, *more):
+        env = dict(os.environ, WT_DIR=out, WT_SHORT="0.04", WT_RE="90")
+        os.makedirs(os.path.join(out, "Re90"), exist_ok=True)
+        with open(os.path.join(out, "Re90", "step.json"), "w") as f:
+            json.dump({"7": .005}, f)
+        r = subprocess.run([sys.executable, "-B", str(w.HERE / "run.py.txt"), "pilot", "7", "E1", str(i), *more], env=env, check=True, capture_output=True, text=True)
+        return r.stdout.strip()
+
+    for how, factor, want in (("blow", 1e4, "BLEW UP"), ("die", 1e-6, "died")):
+        out = os.path.join(d, how)
+        go(out, 0, "--stop-at", "2.5")
+        p = os.path.join(out, "Re90", "pilot_7_E1_0.npz")
+        with np.load(p) as z:
+            st = {k: z[k].copy() for k in z.files}
+        st["a"] *= factor; st["b"] *= factor
+        np.savez(p, **st)
+        said = go(out, 0)
+        line("forced %s: the run says '%s' (misses)" % (how, want), float(not said.endswith(want)), 1)
+        marked = os.path.exists(os.path.join(out, "Re90", "blown"))
+        line("forced %s: phase marker %s (misses)" % (how, "set" if how == "blow" else "not set"), float(marked != (how == "blow")), 1)
+        nxt = go(out, 1)
+        line("forced %s: the next run is %s (misses)" % (how, "not started" if how == "blow" else "run"), float(("not run" in nxt) != (how == "blow")), 1)
+    out = os.path.join(d, "half")
+    go(out, 0, "--stop-at", "2.5")
+    os.unlink(os.path.join(out, "Re90", "pilot_7_E1_0.npz"))
+    line("half-made save: both deleted, run starts again and ends (misses)", float(not go(out, 0).endswith("done")), 1)
+    shutil.rmtree(d)
+
+
+# one step x carrying speed as at 120: the laminar mean at mid-channel less the frame is 60 - 10 = 50 there, 45 - 10 = 35 at 90
+SCALE = 50 / 35
+
+
+def one_start(job):
+    net, group, i, h = job
+    sim = w.channel(net)
+    term = w.set_group(sim, group, w.seed("signs", "check-starts", net, i))
+    w.start(sim, w.KIND[i], w.seed("start", "check-starts", net, group, i))
+    for n in range(int(w.WARM / .5)):
+        for _ in range(int(round(.5 / h))):
+            sim.step(dt=h, nonlinear=term)
+        word = w.status(w.energy(sim))
+        if word != "alive":
+            return word, (n + 1) * .5
+    return "alive", w.WARM
+
+
+def check_starts():
+    """every kind of start on every net and group lasts its first 50 units at Re_tau 90, step x carrying speed as at 120"""
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    w.library()
+    h = w.H_START * SCALE
+    jobs = [(n, g, i, h) for n in w.NETS for g in ("E1",) + (("T",) if n in w.TWIN else ()) + (("F5",) if "F5" in w.GROUPS[n] else ())
+            for i in (0, 2, 4)]
+    must_fail = [("N", "E1", 0, .005 * SCALE), ("9", "E1", 0, .005 * SCALE)]     # a laminar-mean start: the blunted one is carried slowly
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork")) as pool:
+        got = list(pool.map(one_start, jobs + must_fail))
+    for job, (word, t) in zip(jobs, got):
+        line("start survives: net %s %-2s %-7s h %.5g (%s at %g)" % (job[0], job[1], w.KIND[job[2]], job[3], word, t), float(word != "alive"), 1)
+        if word == "died":                                         # the step's doing, or the field's?
+            again = one_start(job[:3] + (job[3] / 2,))
+            print("  the same start at half the step: %s at %g" % again, flush=True)
+    for job, (word, t) in zip(must_fail, got[len(jobs):]):
+        line("must fail: net %s %-7s at h %.5g blows up (%s at %g)" % (job[0], w.KIND[job[2]], job[3], word, t), float(word == "BLEW UP"), .5, above=True)
+
+
+ALL = dict(lived=check_lived, blowup=check_blowup, starts=check_starts, builtin=check_builtin, exchange=check_exchange, factor=check_factor, profiles=check_profiles, copies=check_copies, resume=check_resume, reading=check_reading)
+print("guard, plane Re_tau 90 before anything:", RowGuard("wall-twin-checks", log=lambda *x: None).check("plane", Re_tau=90))
+for n in sys.argv[1:] or ALL:
+    print("== " + n + ": " + ALL[n].__doc__.split(";")[0].strip(), flush=True)
+    ALL[n]()
+print("%d failed%s" % (len(FAILS), (": " + ", ".join(FAILS)) if FAILS else ""))
