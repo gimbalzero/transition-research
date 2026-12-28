@@ -1974,3 +1974,12 @@ No system: in random couplings the loss of memory by a large partner and the exc
 (5) An exchange that only swings has a mean. Whether many waves cancel the swing is a question no small net answers.
 (6) A program can differ from its page: 1B did, in the clock and in the floor's partners.
 (`push/held-trios/report.md`; not judged. Next: Ortlind audits; Wunhild tests whether the solved exchange depends on the ruler of the cap.)
+
+## Viscosity on the wrinkles of a carried swirl (Roswin, 28 December 2026)
+**Question.** How does viscosity act on a carried swirl's wrinkles, with no chosen factor, exact shear, and an end that can be shown?
+**Reasoning.** Old ink keeps F = <exp(i k.delta)>, delta the parting of a path and a shaken walker followed back. A partner stretches the parting there was when it was met: (2) of the page. In waves, the old piece hops from k to k+q and viscosity kills it at nu k². Pressure's loss is 2 c_q M_q, 0 <= M_q <= 1, with the same c_q.
+**Outcome.** Second order agrees with exact walkers for three memories, with and without shear. At full strength all forms forget too early when partners last. The end recedes as ln(1/nu) on a net with a smallest partner; in form 1 it settles when partners reach down to viscosity.
+**Label.** HINT, one hand, unjudged.
+**What broke.** Any fixed factor. Gaussian parting in shear at thick viscosity. "Wrinkles only take". "No flux" at a wall. The hope that wrinkles surely beat a feeding h.
+**What it taught.** Ask what the parting was at the meeting. A net without small partners can't show an end at high speed.
+(`push/wrinkles/page.md`; not judged. Next: Ermintrud, judge; then the held wave between walls by somebody else, line first.)

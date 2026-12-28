@@ -1,0 +1,22 @@
+"""How the end moves with viscosity.  (a) smooth partners (8 waves, A .05, T 1, no main flow): age at which F of wave (1,0) falls to 1/2, walkers and forms.
+(b) round range, partners E = q^(-5/3) from q = .01 to 1/nu^(3/4), memory exp(-(q^(2/3) tau)^2/2) (made-up shape, units of the swirl k = 1): age at which 1/2 k.D.k = ln 2, form 1."""
+from forms import *
+def half(x,y): j=np.argmax(np.array(y)<.5);return x[j-1]+(y[j-1]-.5)/(y[j-1]-y[j])*(x[j]-x[j-1]) if min(y)<.5 else np.inf
+print('smooth: nu, half age: walkers, form1, form3 (lattice K, 2K/3)')
+for nu,a,K in((.05,12,12),(.01,16,18),(.002,20,30),(.0004,26,36)):
+    n=int(a*10);mc=draws([(1,0),(0,1)],nu,0.,1.,.05,a,n,4000,7,every=5).mean(1)
+    r,D,_=spread(nu,0.,1.,.05,a,n);o=[]
+    for k in(K,2*K//3): rr,F=hops(nu,0.,1.,.05,min(a,18),int(min(a,18)*8),k);o.append(half(rr,[f[k+1,k] for f in F]))
+    print(nu,'%.2f | %.2f | %.2f %.2f'%(half(np.r_[0,r[5::5]],np.r_[1,mc]),half(r,np.exp(-.5*D[:,0,0])),*o),flush=True)
+print('range: nu, half age at two resolutions; and with partners stopped at q = 2')
+def rng(nu,qm,nq,n,a=6.):
+    q=np.exp(np.linspace(np.log(.01),np.log(qm),nq));dq=np.gradient(q);h=a/n;r=np.arange(n+1)*h;D=np.zeros(n+1);w=2/3*q**(-5/3)*dq
+    g=np.exp(-(q[:,None]**(2/3)*r[None])**2/2);cg=np.c_[np.zeros(nq),np.cumsum((g[:,1:]+g[:,:-1])/2*h,1)]  # exact mean of c over each step
+    def rate(m):
+        x=q[:,None]**2*D[None,:m+1];X=x[:,-1:];b=1-np.exp(-x/2)-np.exp(-X/2)+np.exp(-(X-x)/2);b=(b[:,1:]+b[:,:-1])/2
+        dc=(cg[:,m:0:-1]-cg[:,m-1::-1][:,:m]) if m else np.zeros((nq,0));return 2*nu+2*(w*(b*dc).sum(1)).sum()
+    r0=rate(0)
+    for m in range(n):
+        D[m+1]=D[m]+h*r0;D[m+1]=D[m]+h/2*(r0+rate(m+1));r0=rate(m+1)
+    return half(r,np.exp(-.5*D))
+for nu in(1e-1,1e-2,1e-3,1e-4,1e-5): print(nu,'%.3f %.3f | %.3f'%(rng(nu,nu**-.75*1.0001,60,300),rng(nu,nu**-.75*1.0001,90,600),rng(nu,2.,40,900,18.)),flush=True)

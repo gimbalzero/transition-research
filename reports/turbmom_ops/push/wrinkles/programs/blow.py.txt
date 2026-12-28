@@ -1,0 +1,5 @@
+"""Form 2 without main flow: is its late blow-up real or the step? wave (1,0), nu .02, T 1, A .05"""
+from forms import *
+for K,n in((3,40),(3,80),(3,160),(6,80),(6,160)):
+    for own in(False,True):
+        r,F=di(.02,1.,.05,4.,n,K,own);print(K,n,'own' if own else 'bare',' '.join('%.4g'%F[i*n//8][K+1,K] for i in range(1,9)),'| largest on net at 4: %.3g'%abs(F[-1]).max(),flush=True)

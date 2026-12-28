@@ -1,0 +1,7 @@
+nt 160 m 24 nx 160: without 1.724 | with form 1 1.799 (+4.3%), memory -13.9%, spread per direction over eps a^3 0.215, rounds 10
+
+real	0m0.159s
+user	0m0.495s
+sys	0m0.013s
+nt 240 m 32 nx 320: without 1.721 | with form 1 1.804 (+4.8%), memory -15.1%, spread per direction over eps a^3 0.245, rounds 10
+nt 240 m 32 nx 640: without 1.721 | with form 1 1.806 (+5.0%), memory -15.4%, spread per direction over eps a^3 0.252, rounds 10

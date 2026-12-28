@@ -1,0 +1,97 @@
+"""Factor F_k(rho) = < exp(i k.delta) >: two walkers followed back from one point over rho = t - r, one with the fluid, one also shaken by viscosity nu.
+Everything in the labels of the mean flow (wave k and partner waves q are whole numbers and do not drift; U = S y).  Two dimensions, partners given by a stream
+function: k.C_q(r,r').k = (k x q)^2 A c(rho-rho'),  c = exp(-|.|/T).  V(rho) = F^-1 F^-T, the viscous metric of the mean flow at rho (start of the walk = present time t)."""
+import numpy as np
+Q=[(1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)]
+def metric(S,x): return np.array([[1+S*S*x*x,-S*x],[-S*x,1.]])      # x = r - s = t_end - rho
+def setup(nu,S,T,A,a,n):
+    h=a/n;rho=np.arange(n+1)*h;V=np.array([metric(S,a-r) for r in rho]);D0=np.zeros((n+1,2,2))
+    D0[1:]=np.cumsum((V[1:]+V[:-1])/2*h,0)*2*nu
+    c=lambda x:np.ones_like(x) if np.isinf(T) else np.exp(-x/T)
+    return h,rho,V,D0,c
+def tr(h,m): w=np.full(m+1,h);w[0]=w[-1]=h/2;return w if m else np.zeros(1)
+def spread(nu,S,T,A,a,n,mode='mem'):
+    """Form 1, eq (3) of the page. mode 'mem': as printed there. 'old2','old4': who-pays 3A with factor 2 or 4."""
+    h,rho,V,D0,c=setup(nu,S,T,A,a,n);D=np.zeros((n+1,2,2))
+    def rate(m):
+        R=2*nu*V[m];w=tr(h,m)*c(rho[m]-rho[:m+1])
+        for q in Q:
+            q=np.array(q,float);p=np.array([q[1],-q[0]]);x=np.einsum('i,mij,j->m',q,D[:m+1],q);X=x[-1]
+            if mode=='mem': b=1-np.exp(-x/2)-np.exp(-X/2)+np.exp(-(X-x)/2)
+            else: b=(1 if mode=='old2' else 2)*(1-np.exp(-X/2))*np.ones(m+1)
+            R=R+2*A*np.outer(p,p)*(w*b).sum()
+        return R
+    r0=rate(0)
+    for m in range(n):
+        D[m+1]=D[m]+h*r0;r1=rate(m+1);D[m+1]=D[m]+h/2*(r0+r1);r0=rate(m+1)
+    return rho,D,D0
+def second(k,nu,S,T,A,a,n):
+    """exact second-order part of ln F_k at the end of the walk, eq (2) (Brownian zeroth order, tilted by the wave itself)"""
+    h,rho,V,D0,c=setup(nu,S,T,A,a,n);k=np.array(k,float);out=0;L=lambda p,M:np.einsum('i,...ij,j->...',p,M,p)
+    for q in Q:
+        q=np.array(q,float);kx=(k[0]*q[1]-k[1]*q[0])**2*A
+        if kx==0: continue
+        x=L(q,D0);y=np.einsum('i,mij,j->m',k,D0,q);J=0
+        for m in range(1,n+1):
+            w=tr(h,m)*c(rho[m]-rho[:m+1]);X,Y=x[m],y[m]
+            J+=(h if m<n else h/2)*(w*(1-np.exp(-X/2-Y)-np.exp(-x[:m+1]/2+y[:m+1])+np.exp(-(X-x[:m+1])/2-(Y-y[:m+1])))).sum()
+        out-=kx*J
+    return out
+def lattice(K): 
+    g=np.arange(-K,K+1);return np.stack(np.meshgrid(g,g,indexing='ij'),-1).astype(float)
+def shift(F,q,K):   # F_{k+q}, zero outside the net
+    G=np.zeros_like(F);n=2*K+1;a,b=q
+    G[max(0,-a):n-max(0,a),max(0,-b):n-max(0,b)]=F[max(0,a):n-max(0,-a),max(0,b):n-max(0,-b)];return G
+def hops(nu,S,T,A,a,n,K,full=False,markov=False):
+    """Form 3, eq (5): dF_k/drho = -nu k.V.k F_k - 2 sum_q g_q(rho) (k x q)^2 [F_k - F_{k+q}],  g_q = int c(rho-rho') (q.D0(rho').q)/(q.D0(rho).q) A.  Exponential (positive) steps."""
+    h,rho,V,D0,c=setup(nu,S,T,A,a,n);k=lattice(K);F=np.ones(k.shape[:2]);o=[F.copy()]
+    for m in range(1,n+1):
+        mid=(m-.5)*h;Vm=metric(S,a-mid);vis=nu*np.einsum('abi,ij,abj->ab',k,Vm,k);g=[]
+        D=(D0[m]+D0[m-1])/2;w=np.r_[np.full(m-1,h),h/2] if m>1 else np.array([h/2])   # midpoints rho'
+        rp=np.r_[(np.arange(1,m)-.5)*h,(m-.75)*h] if m>1 else np.array([h/4])
+        for q in Q:
+            qq=np.array(q,float);xs=np.interp(rp,rho,np.einsum('i,mij,j->m',qq,D0,qq));X=qq@D@qq
+            g.append(A*(w*c(mid-rp)*(1 if markov else xs/X)).sum())
+        rate=[2*gg*(k[...,0]*q[1]-k[...,1]*q[0])**2 for gg,q in zip(g,Q)];tot=vis+sum(rate)
+        sub=max(1,int(np.ceil(h*tot[K+3 if K>3 else K,K+3 if K>3 else K])));sub=max(sub,int(np.ceil(h*sum(rate).max()/8)));e=h/sub;E=np.exp(-tot*e);W=(1-E)/np.where(tot>0,tot,1);W[tot==0]=0;E[tot==0]=1
+        for _ in range(sub):
+            F1=E*F+W*sum(r*shift(F,q,K) for r,q in zip(rate,Q))
+            F=E*F+W*sum(r*shift((F+F1)/2,q,K) for r,q in zip(rate,Q))
+        o.append(F.copy())
+    return rho,o
+def di(nu,T,A,a,n,K,own=True):
+    """Form 2, eq (4), no main flow: memory of the walk kept, increments answered by F itself (own) or by viscosity alone."""
+    h=a/n;rho=np.arange(n+1)*h;k=lattice(K);k2=(k**2).sum(-1);c=(lambda x:np.ones_like(x)) if np.isinf(T) else (lambda x:np.exp(-x/T))
+    F=np.ones((n+1,)+k2.shape);Ev=np.exp(-nu*k2*h);B=[(k[...,0]*q[1]-k[...,1]*q[0])**2*A for q in Q]
+    def coll(m):
+        w=tr(h,m)*c(rho[m]-rho[:m+1]);H=F[:m+1][::-1] if own else np.exp(-nu*k2*(rho[m]-rho[:m+1])[:,None,None]);out=0;w_=w[:,None,None]
+        for q,b in zip(Q,B):
+            mq=(-q[0],-q[1]);Hs=np.array([shift(x,q,K) for x in H]);Fs=np.array([shift(x,mq,K) for x in F[:m+1]])
+            out=out-b*((F[m]-shift(F[m],q,K))*w.sum()-(w_*H*Fs).sum(0)+(w_*Hs*F[:m+1]).sum(0))
+        return out
+    c0=coll(0)
+    for m in range(n):
+        F[m+1]=Ev*(F[m]+h*c0);c1=coll(m+1);F[m+1]=Ev*F[m]+h/2*(Ev*c0+c1);c0=coll(m+1)
+    return rho,F
+def draws(ks,nu,S,T,A,a,n,N,seed,anti=False,every=None):
+    """exact walkers.  Real stream function sum_4 a cos + b sin, <a a> = 2A."""
+    r=np.random.default_rng(seed);h=a/n;half=np.array(Q[::2],float);sg=np.sqrt(2*A);am=r.normal(size=(N,4))*sg;bm=r.normal(size=(N,4))*sg
+    e=0 if np.isinf(T) else 1
+    if e: f=np.exp(-h/T);sn=np.sqrt(1-f*f)*sg
+    s=[1,-1] if anti else [1];x=[r.uniform(0,2*np.pi,(N,2)) for _ in s];x=[x[0].copy() for _ in s] if anti else x;y=[v.copy() for v in x];B0=np.zeros((N,2));out=[]
+    def vel(p,a_,b_): 
+        ph=p@half.T;d=-a_*np.sin(ph)+b_*np.cos(ph);return np.stack([d@half[:,1],-d@half[:,0]],-1)
+    for m in range(n):
+        if e: a1=f*am+sn*r.normal(size=(N,4));b1=f*bm+sn*r.normal(size=(N,4))
+        else: a1,b1=am,bm
+        xx=a-(m+.5)*h;z=r.normal(size=(N,2))*np.sqrt(2*nu*h);dB=np.stack([z[:,0]-S*xx*z[:,1],z[:,1]],-1);B0+=dB
+        for i,g in enumerate(s):
+            for P,noise in((x,0),(y,1)):
+                p=P[i]+(dB/2 if noise else 0);v=vel(p,am*g,bm*g);v2=vel(p+h*v,a1*g,b1*g);P[i]=p+h/2*(v+v2)+(dB/2 if noise else 0)
+        am,bm=a1,b1
+        if every and (m+1)%every==0: out.append([np.mean([np.cos((y[i]-x[i])@np.array(k,float)).mean() for i in range(len(s))]) for k in ks])
+    if every: return np.array(out)
+    res=[]
+    for k in ks:
+        k=np.array(k,float);d=np.mean([np.cos((y[i]-x[i])@k) for i in range(len(s))],0)-np.cos(B0@k);f0=np.cos(B0@k).mean();res.append((d.mean()/f0,d.std()/N**.5/f0))
+    return res

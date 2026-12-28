@@ -1,0 +1,5 @@
+"""Form 2 at the ages of strong.py, step refined (no main flow, nu .02)."""
+from forms import *
+for T,K,n in((1.,6,160),(1.,8,240),(1e5,6,160),(1e5,8,240)):
+    for own in(False,True):
+        r,F=di(.02,T,.05,8.,n,K,own);print('T',T,'net',K,n,'own' if own else 'bare',' '.join('%.3f'%F[i*n//4][K+1,K] for i in range(1,5)),'| largest, smallest on net at 8: %.3g %.3g'%(F[-1].max(),F[-1].min()),flush=True)

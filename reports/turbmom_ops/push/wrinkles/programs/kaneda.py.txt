@@ -1,0 +1,38 @@
+"""Settled round range without main flow or viscosity: linear + h + form 1, D(a) = d a^3 (per direction, units K^(1/2) eps^(1/3) = 1). Consequence only.
+h as in the judge's kan.py (who-pays/judge_programs), flux from standard triads (same source); form 1 written here:
+3 d = 2 (2/3) int dq q^(-5/3) int_0^1 dx g(q^(2/3)(1-x)) [1 - e(d) - e(d x^3) + e(d(1-x^3))],  e(z) = exp(-q^2 z/2)."""
+import numpy as np,sys
+nt,m,nx=map(int,sys.argv[1:4]);s=np.r_[0,np.geomspace(1e-3,60,nt)];cum=lambda f:np.r_[0,np.cumsum((f[1:]+f[:-1])/2*np.diff(s))]
+x,w=np.polynomial.legendre.leggauss(48);q=np.exp(np.linspace(np.log(1e-4),np.log(1e4),400));dl=np.log(q[1]/q[0])
+ker=np.array([.5*Q**2*Q**(-5/3)*Q*np.sum(w*(1-x*x)**2/(1+Q*Q+2*Q*x)) for Q in q])*dl
+def rate(g):
+    I=cum(g);h=np.zeros(len(s))
+    for a,Q in zip(ker,q**(2/3)):h+=a*np.interp(s*Q,s,I)/Q
+    return cum(h)
+z=np.exp(np.linspace(np.log(1e-5),np.log(1e5),nx));dz=np.log(z[1]/z[0])*z
+y0,wy0=np.polynomial.legendre.leggauss(40)
+def spread(g,d):
+    I=cum(g);J=cum(s*g);B=np.unique(np.r_[0,1-np.geomspace(1e-9,1,nx//8)]);xm=(B[1:]+B[:-1])/2     # exact mean of g on each x-cell through its integral
+    cell=(np.interp(np.outer(z**(2/3),1-B[:-1]),s,I)-np.interp(np.outer(z**(2/3),1-B[1:]),s,I))/z[:,None]**(2/3)
+    for _ in range(400):
+        E=lambda c:np.exp(-np.minimum(z[:,None]**2*c/2,700));b=1-E(d)-E(d*xm[None]**3)+E(d*(1-xm[None]**3));n=(4/9)*np.sum(dz*z**(-5/3)*(cell*b).sum(1))
+        if abs(n/d-1)<1e-8:break
+        d=n
+    return d
+y,wy=np.polynomial.legendre.leggauss(m);y=(y+1)/2;wy=wy/2;v=y[:,None]**3*np.ones(m);lo=np.maximum(v,1-v);ww=lo+(1-lo)*y[None];jac=3*y[:,None]**2*wy[:,None]*(1-lo)*wy[None]
+En=lambda p:p**(-5/3)
+def S(k,p,q):
+    X=(p*p+q*q-k*k)/(2*p*q);Y=(k*k+q*q-p*p)/(2*k*q);Z=(k*k+p*p-q*q)/(2*k*p);b=(p/k)*(X*Y+Z**3);b2=(q/k)*(X*Z+Y**3)
+    return k/(p*q)*(b*(k*k*En(p)*En(q)-p*p*En(k)*En(q))+b2*(k*k*En(p)*En(q)-q*q*En(k)*En(p)))
+Fx=(S(v,1.,ww)*np.log(v)+S(ww,1.,v)*np.log(ww))*jac
+def flux(g):
+    G=lambda a:np.interp(np.outer(s,(a**(2/3)).ravel()),s,g,right=0);f=G(v)*G(ww)*g[:,None];return (Fx*((f[1:]+f[:-1])/2*np.diff(s)[:,None]).sum(0).reshape(v.shape)).sum()
+def solve(on):
+    g=np.exp(-s*s/2);d=0
+    for it in range(100):
+        gn=np.exp(-np.minimum(rate(g),600))
+        if on:d=spread(g,d or 1.);gn=gn*np.exp(-np.minimum(.5*d*s**3,600))
+        e=abs(gn-g).max();g=.4*g+.6*gn
+        if e<1e-6:break
+    k=abs(flux(g))**(-2/3);return k,np.trapezoid(g,s)/k**.5,d*k**1.5,it
+a=solve(0);b=solve(1);print('nt %d m %d nx %d: without %.3f | with form 1 %.3f (%+.1f%%), memory %+.1f%%, spread per direction over eps a^3 %.3f, rounds %d'%(nt,m,nx,a[0],b[0],100*(b[0]/a[0]-1),100*(b[1]/a[1]-1),b[2],b[3]))

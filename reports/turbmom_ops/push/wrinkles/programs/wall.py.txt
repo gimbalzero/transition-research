@@ -1,0 +1,25 @@
+"""The held kind of wave: g = cos(pi y/2) exp(i x), spanwise velocity, uniform across the span, between no-slip walls y = -1, 1. Its viscous part is ink that is zero on the walls
+(no pressure from the linear motion). Exact walkers, made-up flow: U = 2 y, stream function (1-y^2)^2 sum_q=1..3 OU(T=1) waves; walker lost at a wall. No pressure forgetting here.
+Prints m(age) = < g(label)* g(walker's origin) > / <|g|^2>."""
+import numpy as np,sys
+def run(nu,amp,a,h,N,seed,ev):
+    r=np.random.default_rng(seed);q=np.array([1.,2.,3.]);n=round(a/h);f=np.exp(-h);sn=np.sqrt(1-f*f);A=amp*r.normal(size=(N,3,2))
+    x=np.zeros(N);y=r.uniform(-1,1,N);xw,yw=x.copy(),y.copy();x+=0;ph=r.uniform(0,2*np.pi,(N,1));al=np.ones(N,bool);g=lambda y:np.cos(np.pi*y/2);o=[]
+    def vel(x,y,A):
+        p=q*x[:,None]+ph;c,s=np.cos(p),np.sin(p);psi=(A[...,0]*c+A[...,1]*s).sum(1);px=(q*(-A[...,0]*s+A[...,1]*c)).sum(1);b=1-y*y
+        return 2*y-4*y*b*psi,-b*b*px
+    for m in range(1,n+1):
+        B=f*A+sn*amp*r.normal(size=A.shape)
+        z=r.normal(size=(2,N))*np.sqrt(2*nu*h)
+        for w in(0,1):
+            X,Y=(xw,yw) if w else (x,y);u,v=vel(X,Y,A);X1,Y1=X-h*u,np.clip(Y-h*v,-1,1);u1,v1=vel(X1,Y1,B);X=X-h/2*(u+u1);Y=np.clip(Y-h/2*(v+v1),-1,1)
+            if w:
+                Yn=Y+z[1];hit=(abs(Yn)>=1)|(r.random(N)<np.exp(-np.maximum(1-abs(Y),0)*np.maximum(1-abs(Yn),0)/(nu*h)));al&=~hit;xw,yw=X+z[0],np.clip(Yn,-1,1)
+            else:x,y=X,Y
+        A=B
+        if m%round(ev/h)==0:d=g(y)*g(yw)*np.cos(xw-x)*al;o.append((d.mean()/.5,d.std()/N**.5/.5))
+    return o
+for nu in(2e-2,2e-3,2e-4):
+    for amp,h in((0.,.02),(.15,.04),(.15,.02)):
+        o=run(nu,amp,16.,h,12000,3,2.);v=[max(p[0],1e-9) for p in o]
+        print('nu %g partners %g step %g:'%(nu,amp,h),' '.join('%.3f'%p[0] for p in o),'(+-%.3f)'%o[-1][1],'| loss per unit age, 2-6: %.3f, 6-12: %.3f'%(np.log(v[0]/v[2])/4,np.log(v[2]/v[5])/6),flush=True)

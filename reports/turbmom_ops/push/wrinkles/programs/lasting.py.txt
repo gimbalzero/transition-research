@@ -1,0 +1,4 @@
+"""Form 2 with partners that last: is the blow-up the step?"""
+from forms import *
+for K,n in((3,160),(3,640),(5,320),(5,640)):
+    r,F=di(.02,np.inf,.05,8.,n,K,True);print(K,n,' '.join('%.4g'%F[i*n//8][K+1,K] for i in range(1,9)),'smallest %.3g'%F.min(),flush=True)

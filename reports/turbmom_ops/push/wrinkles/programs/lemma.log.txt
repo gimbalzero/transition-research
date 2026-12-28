@@ -1,0 +1,8 @@
+largest M 1.0000, largest M/min(1,q2) 1.0000
+k.D.k 0.1 largest ratio to the bound 0.9996
+k.D.k 1 largest ratio to the bound 0.9979
+k.D.k 4 largest ratio to the bound 0.9977
+k.D.k 16 largest ratio to the bound 0.9998
+(1, 0) 12.000
+(1, 1) 6.000
+(1, -1) 24.000
