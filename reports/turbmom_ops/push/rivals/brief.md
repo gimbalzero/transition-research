@@ -34,7 +34,7 @@ The judge found none of the four a candidate and named doors not gone through. T
 
 Route 6 asks what must be imitated; its cost bars it as it stands. The exam's folder stays closed to both.
 
-## Third round (28 December, 20:25 UTC, before any result of it)
+## Third round (28 December, 20:00 UTC, before any result of it)
 From Ortrun's page ([routes-left](../routes-left/page.md), unjudged): an average at *one* time doesn't feel a uniform ride at all, so a closure whose trios forget only as their three places drift *apart* gets the uniform ride right by construction. Pairs fail there by a factor 2.6 in a small model flow (`../../judge/push_pairs_ride_tests_audit.md`).
 
 **The gap, sharper than before:** how long do three swirls remember each other, when a common ride must not count, a difference in ride must, shear and pressure act on them, and no number may be put in?
