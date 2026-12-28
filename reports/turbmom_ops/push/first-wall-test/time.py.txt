@@ -1,0 +1,20 @@
+# timing only: made-up tiny swirls at Re_tau 60, laminar mean, a few steps; prints seconds, no flow number
+import sys,os,time; D=os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode=True
+os.environ['CB_BUILD']=D+'/build'; os.environ['TURBMOM_BUILD_DIR']=D+'/build'; os.environ['OMP_NUM_THREADS']='1'
+sys.path.insert(0,D)
+from importlib.machinery import SourceFileLoader as S
+import numpy as np
+cp=S('copies',D+'/copies.py.txt').load_module()
+sys.path.insert(0,D)
+from turbmom.chdns import Channel
+for Mx,nv in ((2,16),(3,16),(4,16),(3,24)):
+    t=time.time(); c=cp.wall_case(60.,Mx,Mx,nv,nv,a=2.,b=4.); s=cp.Sim(c,1,1); b=time.time()-t
+    r=np.random.default_rng(0); s.set_a(1e-6*(r.standard_normal((c.K,c.d,1))+1j*r.standard_normal((c.K,c.d,1))))
+    n=60; t=time.time(); s.run(n,.001,n); x=(time.time()-t)/n
+    print('twin',2*Mx+1,'waves',c.K,'motions',nv,'build %.0f s'%b,'s a step %.5f'%x,'h per 1000 time units at .005: %.2f'%(x*2e5/3600),flush=True)
+for K,N in ((2,19),(3,19),(4,19),(3,27),(10,27)):
+    s=Channel(60.,np.pi,np.pi/2,K,K,N,frame=10.); s.set_mean(lambda y:30*(1-y*y)); s.add_noise(1e-6,1)
+    for i in range(3): s.step(dt=.001)
+    n=60; t=time.time(); 
+    for i in range(n): s.step(dt=.001)
+    x=(time.time()-t)/n; print('exact',2*K+1,N,'s a step %.5f'%x,'h per 1000 at .005: %.2f'%(x*2e5/3600),flush=True)

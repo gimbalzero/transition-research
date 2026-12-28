@@ -1,0 +1,55 @@
+# can the twin run inside chdns?  signed trios summed at each height.  made-up field, Re_tau 60: check against cross(), energy, time. No flow number.
+import sys,os,time; D=os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode=True
+os.environ['TURBMOM_BUILD_DIR']=D+'/build'; os.environ['OMP_NUM_THREADS']='1'; os.environ['OPENBLAS_NUM_THREADS']='1'
+sys.path.insert(0,D); import numpy as np
+from turbmom.chdns import Channel
+def hook(Kx,Kz,seed):
+    S=[(i,j) for i in range(-Kx,Kx+1) for j in range(-Kz,Kz+1)]; at={w:n for n,w in enumerate(S)}
+    rng=np.random.default_rng(seed); tab={}; k_=[];p_=[];q_=[];s_=[];pos=[]
+    for l in range(2*Kz+1):
+        for m in range(Kx+1):
+            j=l if l<=Kz else l-2*Kz-1; k=(m,j); st=len(p_)
+            for p in S:
+                q=(m-p[0],j-p[1])
+                if q not in at: continue
+                legs=[(-m,-j),p,q]
+                if (0,0) in legs or seed is None: x=1.
+                else:
+                    key=min(tuple(sorted(legs)),tuple(sorted((-a,-b) for a,b in legs)))
+                    if key not in tab: tab[key]=1. if rng.integers(2) else -1.
+                    x=tab[key]
+                p_.append(at[p]);q_.append(at[q]);s_.append(x)
+            pos.append(st)
+    p_,q_,s_=map(np.array,(p_,q_,s_))
+    I=np.array([(j if i>=0 else -j)%(2*Kz+1) for i,j in S]); J=np.array([abs(i) for i,j in S]); neg=np.array([i<0 for i,j in S])
+    def fn(sim,uh,oh,H):
+        f=lambda X:(lambda Y:np.where(neg,Y.conj(),Y))(X[:,:,I,J])
+        u=f(uh)[:,:,p_]*s_; o=f(oh)[:,:,q_]
+        for c,(a,b) in enumerate(((1,2),(2,0),(0,1))):
+            H[c]=np.add.reduceat(u[a]*o[b]-u[b]*o[a],pos,axis=1).reshape(H.shape[1:])
+        return None
+    return fn
+for K,N in ((2,19),(3,19),(4,19),(3,27)):
+    s=Channel(60.,np.pi,np.pi/2,K,K,N,frame=10.); s.set_mean(lambda y:30*(1-y*y)); s.add_noise(1.,1); s.step(dt=1e-4); s.synth()
+    A=np.zeros_like(s.H);B=A.copy(); s.cross(s.uh,s.oh,A); hook(K,K,None)(s,s.uh,s.oh,B)
+    def pr(H):
+        out=[np.zeros_like(s.a),np.zeros_like(s.b)]; s.project(H,out); return out
+    pa,pb=pr(A),pr(B); err=max(np.abs(x-y).max()/np.abs(x).max() for x,y in zip(pa,pb))
+    n=1; cls=np.zeros((s.nz,s.nx),int)
+    for m in range(K+1):
+        for l in range(s.nz):
+            if (l,m)==(0,0) or (m==0 and l>K): continue
+            cls[l,m]=n; n+=1
+    for l in range(1,K+1): cls[-l,0]=cls[l,0]
+    r=np.random.default_rng(3); w=np.ones((n,n,n))
+    for a in range(1,n):
+        for b in range(a,n):
+            for c in range(b,n):
+                v=1. if r.integers(2) else -1.
+                for t in ((a,b,c),(a,c,b),(b,a,c),(b,c,a),(c,a,b),(c,b,a)): w[t]=v
+    s.set_classes(cls,w); t=time.time()
+    for _ in range(3): s.step(dt=.0005)
+    tc=(time.time()-t)/3; s.set_classes(None)
+    h=hook(K,K,1); t=time.time(); n=20
+    for _ in range(n): s.step(dt=.0005,nonlinear=h)
+    x=(time.time()-t)/n; print('classes: s a step %.4f'%tc,2*K+1,N,'against cross %.1e'%err,'s a step %.4f'%x,'h per 1000 at .005 %.2f'%(x*2e5/3600),flush=True)
