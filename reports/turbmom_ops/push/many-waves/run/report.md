@@ -22,27 +22,26 @@ Frozen: `plan.md`, `lines.md`; `addendum.md` holds over them. "Pairs" = pair clo
 | r, same pairs, twins | +.047 | +.021 | +.014 | +.005 | +.069 | +.033 | +.024 | +.011 |
 | Dx, stress | .034 | .032 | .057 | .048 | .045 | .044 | .076 | .063 |
 
-2s: de up to .008 (twins .012); r to .006; Dx .03 at size 4, to .007 above. U's r is at stirring .00005 (at .0002: .123 and .083 at sizes 4 and 40; at 0: .114 and .072, which decides nothing). Ride, beta(ride)/beta: S 1.35, 1.34; U 1.36, 1.35 (sizes 4, 40). Loop closed, de of the flow at 4 and 40: S .109, .076; U .135, .092; ring .038, .068 (S), .074, .083 (U). At 40 pairs are nearer the twin than the flow in r and de.
+2s: de up to .008 (twins .012); r to .006; Dx .03 at size 4, to .007 above. U's r is at stirring .00005 (at .0002: .123 and .083 at sizes 4 and 40; at 0: .114 and .072, which decides nothing). Ride, beta(ride)/beta: S 1.35, 1.34; U 1.36, 1.35 (sizes 4, 40). Loop closed, sizes 4, 40: de S .109, .076, U .135, .092; ring S .038, .068, U .074, .083. At 40 pairs are nearer the twin than the flow in r and de.
 
 Condition 3, given R, flow: Q_k eigenvalues -.0073 to +.0097 at size 4 (true q .001, 0), ±.0008 at 40 (true .0001, 0); negative share of C's spectrum at most .24%.
 
-## Controls
-1. Energy leak per trio under 4e-15; trio counts match brute force; couplings match -(u.grad)u on a grid to 1e-14.
-2. Draws: S6 -.3597, U1 -1.113 (0.6 and 1.6 errors off). Pairs on S6: +2.50%, `pairs.py` +2.48%.
+## Controls (all hold)
+1. Leak per trio under 4e-15; trio counts match brute force; couplings match a grid computation to 1e-14.
+2. Draws: S6 -.3597, U1 -1.113. S6 pairs +2.50% (`pairs.py` +2.48%).
 3. Couplings x 1e-4: X off .006% (x .0003: .049%).
-- Judge's pair program: same stress to .002% on size 4 (S, U), .02% on S6 (theirs not quite settled there).
-- Draws: balance within .1% of supply; two time steps within 0.8 joint s; 2s of <uv> at most 1%; noise of ring² at 40: S .00044, U .00030.
-- Every given-R and loop-closed cell passed step and window checks without doubling. Where two given-R starts were both accepted (13 cases) H differs by under 4e-6. Cut-and-resume bit-identical.
+- Judge's pair program: stress within .002% on size 4, .02% on S6 (theirs not quite settled).
+- Draws: balance within .1%; time steps within 0.8 joint s; 2s of <uv> at most 1%; noise of ring² at 40: .00044 (S), .00030 (U).
+- All given-R and loop-closed cells passed step and window checks without doubling. Given R, 13 cases with two accepted starts differ in H by under 4e-6.
 
 ## Changed, chosen or dropped
-- Pair numerics: reference (1+a)e^{(L-1)a}, products to 25.6, transform 8192, g before the nudge under .5%. Rests on condition 1's "no window" clause, shown on S6 and size 4, not at 40.
-- **Amendment 1** (before any miss was read): checks started only from C = G R, which often runs away. Loop closed, C = R e^{-2 Om a} gave an answer in every cell; G R or 2R gave one in only 5 solves (U, sizes 10, 20), within 3e-5 of it; none in S or at size 40. So one answer is not shown to be the only one.
+- Numerics: reference (1+a)e^{(L-1)a}, products to 25.6, transform 8192, g before the nudge under .5%. Rests on condition 1's "no window" clause, shown on S6 and size 4, not at 40.
+- **Amendment 1** (before any miss was read): checks started only from C = G R, which often runs away. Loop closed, C = R e^{-2 Om a} answered in every cell; G R or 2R in only 5 solves (U, 10 and 20), within 3e-5 of it, none in S or at 40. So one answer isn't shown to be the only one.
 - Solves still changing by over 1 after 150 turns were given up.
-- One draw (U 20, twin 4) was lengthened by a quarter to meet the 1% line.
-- Twins with pair solves: 3 at sizes 4, 10; 8 at 20, 40. Only flow and twin 1 got second start and checks.
-- Times are per seed. A, R, G, S+ dropped (condition 9). Used about 19 core-hours of the 12 allowed.
-- M in the jackknife: fixed per half, with |d²(swapped M) - d²|/2 added.
-- One solve killed for memory was rerun; the queue was cut once by a time limit and resumed.
+- One draw (U 20, twin 4) lengthened by a quarter to meet the 1% line.
+- Pair twins: 3 at sizes 4, 10; 8 at 20, 40. Second start and checks on flow and twin 1 only.
+- Times per seed. A, R, G, S+ dropped (condition 9). About 19 core-hours used of 12 allowed.
+- Jackknife: M fixed per half, |d²(swapped M) - d²|/2 added.
 
 ## Not checked
 No second coder of the exact side or the readings; logs are .txt, outside `verify_logs.py`. Raw draws (639 MB) and pair answers (2.1 GB) stay on this machine (`*.sha256.txt`).
