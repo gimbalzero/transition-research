@@ -1,0 +1,22 @@
+"""One late age, made-up matrices. L-h with births B=-( (L-h)R + mirror ). Which rule surely ends?"""
+import numpy as np
+H=lambda a:a.conj().T;rng=np.random.default_rng(3);ev=lambda K:np.linalg.eigvals(K).real.max()
+def rt(R):
+    e,v=np.linalg.eigh(R);return (v*e**.5)@H(v),(v*e**-.5)@H(v)
+def pos(X):
+    e,v=np.linalg.eigh((X+H(X))/2);return (v*np.maximum(e,0))@H(v)
+for n in (1,2,3,5):
+    res=[];idn=0
+    for c in range(400):
+        z=lambda:rng.standard_normal((n,n))+1j*rng.standard_normal((n,n))
+        a=z();R=a@H(a)+.05*np.eye(n);S,Si=rt(R);K=z()-1.*np.eye(n)*n**.5*.5
+        if ev(K)<=0:continue
+        lam,V=np.linalg.eig(H(K));j=(lam.real).argmax();l=V[:,j:j+1];B=-(K@R+H(K@R));idn=max(idn,abs((H(l)@B@l+2*lam[j].real*H(l)@R@l)[0,0])/abs((H(l)@R@l)[0,0]))
+        b=Si@B@Si;b=(b+H(b))/2;h0=z();h0=.2*h0@H(h0)/n+.02*np.eye(n)
+        m1=.5*pos(-b);m2=.5*pos(2*h0-b);k1=K-S@m1@Si;k2=K-S@m2@Si
+        # motion by motion: only growing left motions
+        lam,X=np.linalg.eig(K);Y=np.linalg.inv(X);N=S@h0@S;m3=0
+        for i in range(n):
+            y=Y[i:i+1];f=(y@N@H(y)).real[0,0]/(y@R@H(y)).real[0,0];m3=m3+max(0,lam[i].real+f)*X[:,i:i+1]@y
+        res.append([ev(K),ev(k1),ev(k2)+np.linalg.eigvalsh(h0)[0],ev(K-m3),np.linalg.norm(m2),np.linalg.norm(m3),np.linalg.cond(X)])
+    r=np.array(res);print(f"{n} motions, {len(r)} growing cases: identity off {idn:.0e} | growth largest: none {r[:,0].max():.2f}; least change to births>=0 {r[:,1].max():.1e} (median {np.median(r[:,1]):.2g}); with floor, growth+least floor {r[:,2].max():.1e}; motion by motion {r[:,3].max():.1e} | median size of change {np.median(r[:,4]):.2f} {np.median(r[:,5]):.2f}, worst condition {r[:,6].max():.0f}")

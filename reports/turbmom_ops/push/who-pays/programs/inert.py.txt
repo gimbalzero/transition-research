@@ -1,0 +1,21 @@
+"""Settled round inertial range, no main flow: does the wrinkle factor move Kaneda's memory and constant? Functions of falling-ceiling inertial.py."""
+import sys,io,contextlib;sys.path.insert(0,'/tmp/claude-0/s/755704392552/scratchpad/notgard.cigZg6/lib')
+sys.argv=['x','160','24','160']
+src=open(sys.path[0]+'/inertial.py').read().split("print('sum of h rate")[0];__file__=sys.path[0]+'/inertial.py';exec(src)
+def spread(g,c):
+    z=np.exp(np.linspace(np.log(1e-5),np.log(1e5),2000));cg=trap(g);I=np.interp(z**(2/3),s,cg);dz=np.gradient(z)
+    for _ in range(200):
+        n=(8/9)*np.sum(dz*z**(-7/3)*(1-np.exp(-z*z*c/2))*I)
+        if abs(n/c-1)<1e-8:break
+        c=n
+    return c
+def go2(w,fac=1.):
+    g=np.exp(-np.minimum(s*s,200));c=.5
+    for it in range(80):
+        gn=np.exp(-hrate(g))
+        if w:c=spread(g,c);gn=gn*np.exp(-np.minimum(.5*fac*c*s**3,300))
+        d=abs(gn-g).max();g=.3*g+.7*gn
+        if d<1e-5:break
+    th=theta(g).reshape(q.shape);I=(Sln*th).sum();K=I**(-2/3);T=np.trapezoid(g,s);return K,T,c*K**1.5
+K0,T0,_=go2(0);K1,T1,g=go2(1)
+print(f"no wrinkle K {K0:.3f} (published 1.72); with wrinkles K {K1:.3f} ({K1/K0-1:+.1%}), memory integral (physical units) {T1/K1**.5/(T0/K0**.5)-1:+.1%}; spread per direction / (eps a^3) = {g:.3f}")

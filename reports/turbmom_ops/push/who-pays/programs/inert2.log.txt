@@ -1,0 +1,1 @@
+no wrinkle K 1.725 (published 1.72); with wrinkles K 2.039 (+18.2%), memory integral (physical units) -38.0%; spread per direction / (eps a^3) = 1.655

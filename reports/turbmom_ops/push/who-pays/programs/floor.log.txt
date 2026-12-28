@@ -1,0 +1,14 @@
+N1 B floor x 1.0 | exchange differs from 1B by 0.000
+N1 B floor x 0.5 | exchange differs from 1B by 0.121
+N1 B floor x 2.0 | exchange differs from 1B by 0.119
+N1 A floor x 1.0 | exchange differs from 1B by 0.100
+N1 A floor x 0.5 | exchange differs from 1B by 0.085
+N1 S floor x 1.0 | exchange differs from 1B by 0.161
+N1 cap floor x 1.0 | exchange differs from 1B by 0.558
+N2 B floor x 1.0 | exchange differs from 1B by 0.000
+N2 B floor x 0.5 | exchange differs from 1B by 0.075
+N2 B floor x 2.0 | exchange differs from 1B by 0.093
+N2 A floor x 1.0 | exchange differs from 1B by 0.084
+N2 A floor x 0.5 | exchange differs from 1B by 0.066
+N2 S floor x 1.0 | exchange differs from 1B by 0.080
+N2 cap floor x 1.0 | exchange differs from 1B by 0.133

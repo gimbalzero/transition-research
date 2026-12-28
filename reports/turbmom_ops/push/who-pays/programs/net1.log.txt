@@ -1,0 +1,7 @@
+N1 3 0.002 steps 768 free | blows up at 9.3 | 15s
+N1 3 0.002 steps 768 cap | largest survivor at T/4, T/2, T 6.0e-01 6.2e-01 8.2e-01 | change of exchange 2.5e-01 5.5e-01 | growth of L-h-m +23.63 | lowest eigenvalue of 1c loss 0.0e+00 | 71s
+N1 3 0.002 steps 768 A | largest survivor at T/4, T/2, T 3.4e-03 1.9e-05 4.9e-10 | change of exchange 1.9e-07 8.4e-11 | growth of L-h-m -0.22 | lowest eigenvalue of 1c loss 0.0e+00 | 74s
+N1 3 0.002 steps 768 B | largest survivor at T/4, T/2, T 3.6e-03 2.0e-05 6.2e-10 | change of exchange 9.4e-07 2.0e-11 | growth of L-h-m -0.22 | lowest eigenvalue of 1c loss 0.0e+00 | 66s
+N1 3 0.002 steps 768 S | largest survivor at T/4, T/2, T 2.3e-02 2.6e-04 5.1e-08 | change of exchange 4.9e-05 2.9e-08 | growth of L-h-m -0.17 | lowest eigenvalue of 1c loss 0.0e+00 | 62s
+N1 3 0.002 steps 1536 A | largest survivor at T/4, T/2, T 3.5e-03 1.9e-05 5.1e-10 | change of exchange 1.9e-07 8.6e-11 | growth of L-h-m -0.22 | lowest eigenvalue of 1c loss 0.0e+00 | 130s
+N1 3 0.002 steps 1536 B | largest survivor at T/4, T/2, T 3.6e-03 2.1e-05 6.3e-10 | change of exchange 9.5e-07 2.1e-11 | growth of L-h-m -0.22 | lowest eigenvalue of 1c loss 0.0e+00 | 153s

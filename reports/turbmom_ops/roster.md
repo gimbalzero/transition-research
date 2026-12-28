@@ -268,7 +268,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wiltrud** | judge: the limit on inner legs, its proof and the two nets against it | neutral | | done |
 | **Heilwig** | examiner: does the memory end when the averages solve the equation? | distrusts made-up states | | done |
 | **Kordula** | judge: the end of memory with solved averages | neutral | | at work |
-| **Notgard** | inventor: a memory whose end follows from the energy balance | asks first who pays, and to whom | | at work |
+| **Notgard** | inventor: a memory whose end follows from the energy balance | asks first who pays, and to whom | | done |
+| **Adelgard** | examiner: can a whole trio be held, and does the floor show? | reads the exchange, not the memory | | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |

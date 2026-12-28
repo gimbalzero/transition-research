@@ -1,0 +1,22 @@
+"""Does the late rule leave second order alone at fixed age? One wave, 3 motions, made-up h, h1c, X of size e (partners' strength), L fixed. Departure of G at age 1 over e."""
+import numpy as np
+from scipy.linalg import expm
+H=lambda a:a.conj().T;rng=np.random.default_rng(5);z=lambda:rng.standard_normal((3,3))+1j*rng.standard_normal((3,3))
+def ev(X):
+    e,v=np.linalg.eigh((X+H(X))/2);return e,v
+def f(X,g):e,v=ev(X);return (v*g(e))@H(v)
+a=z();R=a@H(a)+.3*np.eye(3);S=f(R,np.sqrt);Si=np.linalg.inv(S);L=z()-1.5*np.eye(3);h0=z();q=z();q=q@H(q)/4+.1*np.eye(3);X=z();X=-(X@H(X))+z();X=(X+H(X))/2
+for e in (.1,.03,.01,.003,.001):
+    d=[]
+    for form in 'AB':
+        n=400;dt=1/n;G=np.eye(3)+0j;D=G;P=G
+        for i in range(n):
+            t=(i+.5)*dt;h=e*h0*t;qq=e*q*t;D=expm(-dt*qq)@D;c=1-np.trace(D@R@H(D)).real/np.trace(R).real
+            if form=='A':
+                b=Si@(e*X)@Si;eta=Si@h@S;m=S@(.5*f(2*qq-b-eta-H(eta),lambda x:np.maximum(x,0)))@Si
+            else:
+                l,V=np.linalg.eig(L-h);Y=np.linalg.inv(V);m=0
+                for j in range(3):y=Y[j:j+1];m=m+max(0,(y@(S@qq@S-.5*(e*X+h@R+R@H(h)))@H(y)).real[0,0]/(y@R@H(y)).real[0,0])*V[:,j:j+1]@y
+            G=expm(dt*(L-h-c*m))@G;P=expm(dt*(L-h))@P
+        d.append(np.linalg.norm(G-P)/e)
+    print(f"strength {e:g}: departure over strength, all directions {d[0]:.2e}, motion by motion {d[1]:.2e} (fastest growth of L alone {np.linalg.eigvals(L).real.max():+.2f})")

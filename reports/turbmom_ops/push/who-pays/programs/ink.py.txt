@@ -1,0 +1,12 @@
+"""Ink that a source of rate gam makes grow, carried by a smooth random flow (white in time, 2-D, volume kept), diffusion kap.
+Exact on paths: wave k of the ink by label, old part = e^{gam a} < exp(-1/2 k.S.k) >, S spread of the noisy return path. R by place is steady if births or cascade hold it."""
+import numpy as np
+rng=np.random.default_rng(1);N=20000;dt=.01;gam=.15
+for kap in (1e-2,1e-4,1e-6):
+    S=np.zeros((N,2,2));g=[];a=[];amp=np.sqrt(dt)
+    for t in range(1,6001):
+        z=rng.standard_normal((N,3));s=np.empty((N,2,2));s[:,0,0]=z[:,0];s[:,1,1]=-z[:,0];s[:,0,1]=(z[:,1]+1.414*z[:,2])*1.;s[:,1,0]=(z[:,1]-1.414*z[:,2])
+        A=np.eye(2)+s*amp;A/=np.sqrt(abs(np.linalg.det(A)))[:,None,None]
+        S=A@S@A.swapaxes(1,2)+2*kap*dt*np.eye(2)
+        if t%100==0:a.append(t*dt);g.append(np.exp(gam*t*dt)*np.exp(-.5*S[:,0,0]).mean())
+    g=np.array(g);j=g.argmax();print(f"diffusion {kap:g}: old part of wave 1 by label: largest {g[j]:.2f} at age {a[j]:.0f}, at 60: {g[-1]:.3f}")

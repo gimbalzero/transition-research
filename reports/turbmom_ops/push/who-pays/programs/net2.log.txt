@@ -1,0 +1,12 @@
+N1 5 0.002 steps 384 cap | largest survivor at T/4, T/2, T 3.1e-01 5.6e-01 7.1e-01 | change of exchange 3.0e-01 1.5e-01 | growth of L-h-m +16.14 | lowest eigenvalue of 1c loss 0.0e+00 | 93s
+N1 5 0.002 steps 384 A | largest survivor at T/4, T/2, T 3.7e-02 1.6e-03 4.8e-06 | change of exchange 1.5e-04 1.6e-07 | growth of L-h-m -0.18 | lowest eigenvalue of 1c loss 0.0e+00 | 50s
+N1 5 0.002 steps 384 B | largest survivor at T/4, T/2, T 2.3e-02 9.9e-04 1.9e-06 | change of exchange 2.3e-05 6.8e-08 | growth of L-h-m -0.20 | lowest eigenvalue of 1c loss 0.0e+00 | 55s
+N1 5 0.002 steps 384 S | largest survivor at T/4, T/2, T 1.0e-01 5.3e-03 1.6e-05 | change of exchange 1.4e-03 7.2e-06 | growth of L-h-m -0.17 | lowest eigenvalue of 1c loss 0.0e+00 | 53s
+N2 3 0.002 steps 384 cap | largest survivor at T/4, T/2, T 3.3e-01 5.6e-01 6.0e-01 | change of exchange 1.1e-01 2.6e-02 | growth of L-h-m +3.87 | lowest eigenvalue of 1c loss 0.0e+00 | 45s
+N2 3 0.002 steps 384 A | largest survivor at T/4, T/2, T 4.8e-03 3.6e-05 1.7e-09 | change of exchange 1.5e-06 1.3e-10 | growth of L-h-m -0.31 | lowest eigenvalue of 1c loss 0.0e+00 | 41s
+N2 3 0.002 steps 384 B | largest survivor at T/4, T/2, T 5.9e-03 4.8e-05 3.3e-09 | change of exchange 9.5e-07 1.7e-11 | growth of L-h-m -0.30 | lowest eigenvalue of 1c loss 0.0e+00 | 44s
+N2 3 0.002 steps 384 S | largest survivor at T/4, T/2, T 3.4e-02 5.9e-04 2.8e-07 | change of exchange 3.4e-05 3.1e-08 | growth of L-h-m -0.23 | lowest eigenvalue of 1c loss 0.0e+00 | 40s
+N1 3 0.0002 steps 768 cap | largest survivor at T/4, T/2, T 3.6e-01 6.2e-01 8.1e-01 | change of exchange 3.0e-01 6.4e-01 | growth of L-h-m +24.24 | lowest eigenvalue of 1c loss 0.0e+00 | 87s
+N1 3 0.0002 steps 768 A | largest survivor at T/4, T/2, T 2.3e-02 8.4e-04 9.6e-07 | change of exchange 2.9e-05 6.9e-08 | growth of L-h-m -0.21 | lowest eigenvalue of 1c loss 0.0e+00 | 76s
+N1 3 0.0002 steps 768 B | largest survivor at T/4, T/2, T 2.8e-02 6.3e-04 4.0e-07 | change of exchange 4.2e-05 2.1e-08 | growth of L-h-m -0.23 | lowest eigenvalue of 1c loss 0.0e+00 | 65s
+N1 3 0.0002 steps 768 S | largest survivor at T/4, T/2, T 1.4e-01 1.1e-02 7.5e-05 | change of exchange 1.5e-03 1.9e-05 | growth of L-h-m -0.13 | lowest eigenvalue of 1c loss 0.0e+00 | 78s
