@@ -78,7 +78,7 @@ White in time, a gain is a sum of squares: |G_ij|² <= G_ii G_jj. With rates bou
     |G_ij|/exact  <=  2 sqrt(theta_i theta_j)/(theta_i + theta_j)  <  1   unless m_i = m_j               (7)
 
 For losses 1 and 16, partners 2 together: .70.
-- **Box, no gradient:** one loss per wave, no clash. That is why the kind works there.
+- **Box, no gradient:** one loss per wave, no clash.
 - **No-slip walls:** many motions per wave with different losses, so it bites without shear. uv at a height contains such cross terms.
 - **Shear:** the push isn't one decaying motion of L; the gain has a negative eigenvalue (judged claims 1, 2). Theta must be cut to numbers, in a basis nothing singles out.
 - **Streak:** as given flow the same clash; as a swirl, allowed.
