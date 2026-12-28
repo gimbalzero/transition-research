@@ -46,4 +46,5 @@ Lines: [twin_lines.md](twin_lines.md). Hashes: [hashes.txt](hashes.txt). Check l
 - **The step will likely be below .005** (dry runs at other speeds: .0025 to .000625); the gate expects small nets to pass at .005 to .0025.
 - **The check against the copies** passes at h = .000125 (1e-5 to 9e-4). At h = .001 the gap is .44 in the whole state and .04 in the mean: the step error of `chdns` over one time unit, falling at least 8 times a halving.
 - **Dry run of the whole chain** (Re_tau 75, durations cut to 1/50, its numbers unopened): every phase and the reading ran; no crash. In its 34-unit production some runs died on every small net, exact ones too. The real pilot is 300 units and production up to 1700, so a net can pass the pilot and still be lost to one exact death in production; the lines then give counts only.
+- **Dry run of the changed chain** (same settings, numbers unopened): spin, step, pilot, length, production and reading all ran; no crash, no blow-up, no guard stop.
 - **Cost** is well under the first estimate of 70 core hours with the N twins gone; not re-timed.
