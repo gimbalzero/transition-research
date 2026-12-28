@@ -1,5 +1,5 @@
 # Gain kept apart from loss (Mildred, rival 10, 28 December 2026)
-**HINT, one hand, unjudged, screen-grade, made-up nets.** Derivation and [lines](lines.md) were pushed before any program ran (8dbdbc3); sections 1 and 2 are unchanged since. No flow was solved.
+**HINT, one hand, unjudged, screen-grade, made-up nets.** Derivation and [lines](lines.md) were pushed before any program ran (8dbdbc3); sections 1 and 2 are unchanged since, but for the table of choices. No flow was solved.
 
 **In five lines**
 1. The two accounts can be written from the equations, and at weak exchange both are forced. The neighbours' push is in.
@@ -66,7 +66,7 @@ No number is left over in the set. *Memory kept:* linear motion whole, on two, t
 - *The harder search* (`c4x`, written after the line had passed): starting energies spread wider (ln spread 1.5, not 1), t to 12. 120 single trios with ln spread 2 gave none, so it takes several trios.
 - *Carried on past zero* (`c4y`, to t = 6): the least energy reaches -.005 to -1.27 of the largest; 5 of the 14 run off.
 - *Outside loss on every swirl* (`c4z`): .03 and .1 leave 14 of 24, .3 leaves 6.
-- *Repair by the equations alone, the next rung* (P5 followed, sixes left out; its weak series is right one order further): 20 of 24 go negative, 14 run off. One step size only.
+- *Repair by the equations alone, the next rung* (P5 followed, sixes left out; its weak series is right one order further): 20 of 24 go negative, 16 run off. One step size only.
 - I expected 4 to fail, and it did, though not where I had put the line.
 
 **Slip.** For 3b my first solver, simple repetition, found no answer in all nine cases. T solved whole and Newton for R (`c3b2`) finds one; at loss 5 marching in time from two starts ends on it. Both logs are kept. The line didn't change.
