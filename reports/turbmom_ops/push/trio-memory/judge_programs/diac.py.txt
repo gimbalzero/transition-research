@@ -1,0 +1,6 @@
+from nets import *
+# checks of my pair program: energy balance, step, last age, and exact third/T start
+for s in range(3):
+    A,r=net(s); n=np.ones(6)*.5; F=np.array([2.,.3,.3,1.,.3,.3])
+    for h,tm in((.04,14.),(.02,10.)):
+        E,d=dia(A,n,F,1.,tm,h); print(s,h,"h %.5f"%hf(E,F,n),"sum n(F-E) %.1e"%(n*(F-E)).sum(),"drift %.0e"%d,flush=True)

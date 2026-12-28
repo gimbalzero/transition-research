@@ -1,0 +1,6 @@
+11 h 0.2377 +- 1.0% ['force -9.1', 'start +0.1', 'pairs own C +6.3']
+12 h 0.0942 +- 0.7% ['force -0.0', 'start +1.5', 'pairs own C +16.0']
+13 h 0.1605 +- 0.8% ['force -6.8', 'start -3.0', 'pairs own C +6.8']
+14 h 0.1201 +- 1.2% ['force -4.4', 'start -3.4', 'pairs own C +7.5']
+15 h 0.4830 +- 0.1% ['force -9.7', 'start -3.0', 'pairs own C +9.4']
+16 h 0.2894 +- 0.7% ['force -9.0', 'start -3.7', 'pairs own C +14.1']

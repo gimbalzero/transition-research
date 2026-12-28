@@ -282,7 +282,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Volkrun** | derives the exact law of memory from the fluid's equations and looks for the single place where one must assume (on the current Opus: hard) | projection methods, non-equilibrium steady states | keeps the exact part exact | done: hint filed |
 | **Ermgard** | judge of Volkrun's page on the exact law of memory | judge | neutral | done |
 | **Walthild** | looks for a memory of whole trios that large passing swirls don't disturb (on the current Opus: hard) | symmetry under moving frames, statistical theory of trios | asks which quantity doesn't notice the ride | done: hint filed |
-| **Ermenhild** | judge of Walthild's page on a memory of whole trios | judge | neutral | at work |
+| **Ermenhild** | judge of Walthild's page on a memory of whole trios | judge | neutral | done |
+| **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | at work |
+| **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | at work |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |

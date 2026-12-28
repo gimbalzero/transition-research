@@ -1,0 +1,47 @@
+import sys
+from damped import *
+def dia(A,n,F,c,tm=14.,h=.04):
+    N=int(tm/h)+1; G=np.zeros((6,N,N)); C=np.zeros((6,N,N)); E0=F.copy()
+    lamt=[(t,x,[y for y in tr if y!=x]) for t,tr in enumerate(TR) for x in tr]
+    C[:,0,0]=E0; G[:,0,0]=1
+    def rates(j): # d/dt of G(j,s), C(j,s) s<=j
+        g=G[:,j,:j+1]; cc=C[:,j,:j+1]; Sg=np.zeros((6,j+1)); D=np.zeros((6,j+1))
+        for t,x,(y,z) in lamt:
+            Sg[x]-=c*c*A[t,x]*(A[t,y]*g[y]*cc[z]+A[t,z]*g[z]*cc[y]); D[x]+=c*c*A[t,x]**2*cc[y]*cc[z]
+        w=np.ones(j+1)*h; w[0]=w[-1]=h/2
+        if j==0: w[:]=0
+        rG=np.zeros((6,j+1)); rC=np.zeros((6,j+1))
+        for a in range(6):
+            Ga=G[a,:j+1,:j+1]; Ca=C[a,:j+1,:j+1]
+            # int_s^t Sg(t,r)G(r,s): lower-triangular, endpoint weights half
+            I=h*(Sg[a]@Ga)-h/2*(Sg[a]*np.diag(Ga)+Sg[a,-1]*Ga[-1]); I[-1]=0
+            rG[a]=-n[a]*g[a]-I
+            rC[a]=-n[a]*cc[a]-(Sg[a]*w)@Ca
+            J=h*(Ga@D[a])-h/2*(Ga[:,0]*D[a,0]+np.diag(Ga)*D[a]); J[0]=0; rC[a]+=J
+        return rG,rC
+    for j in range(N-1):
+        k=rates(j)
+        for it in range(3):
+            if it==0: a,b=k
+            else:
+                q=rates(j+1); a=(k[0]+q[0][:,:j+1])/2; b=(k[1]+q[1][:,:j+1])/2
+            G[:,j+1,:j+1]=G[:,j,:j+1]+h*a; G[:,j+1,j+1]=1
+            C[:,j+1,:j+1]=C[:,j,:j+1]+h*b; C[:,:j+1,j+1]=C[:,j+1,:j+1]
+            e1=2*k[1][:,-1] ; e2=e1 if it==0 else 2*q[1][:,-1]
+            C[:,j+1,j+1]=C[:,j,j]+h*((e1+e2)/2+2*n*F)
+            if it==0: pass
+    d=np.array([C[a].diagonal() for a in range(6)]); return d[:,-1],abs(d[:,-1]-d[:,int(.8*N)]).max()
+hf=lambda E,F,n:np.abs(n*(F-E)).sum()/2
+if __name__=="__main__":
+    c=float(sys.argv[1]); mode=sys.argv[3]
+    for s in map(int,sys.argv[2].split(',')):
+        t=time.time(); A,r=net(s); n=np.ones(6)*.5; F=np.array([2.,.3,.3,1.,.3,.3])
+        if mode=='new': F=np.exp(r.uniform(-1.5,1,6)); n=np.exp(r.uniform(-1.8,0,6))
+        xs=[hf(sim(A,n,n*F,c,1000*s+k,M=1500,dt=.01/max(1,c/2),t0=15,t1=32),F,n) for k in range(2)]; x=np.mean(xs); o=[]
+        for k in('force','start'):
+            E,cc=solve(A,n,F,n*F,c,lambda *x,k=k:law(*x,k)); 
+            o.append("%s %+.1f%%"%(k,100*(hf(E,F,n)/x-1)) if E is not None else k+" none c=%.1f"%cc)
+        E,cc=solve(A,n,F,n*F,c,lambda *x:transfer(*x,'none')); o.append("none %+.0f%%"%(100*(hf(E,F,n)/x-1)) if E is not None else "none -")
+        E,cc=solve(A,n,F,n*F,c,lambda *x:pairsT(*x,h=.05/c**.5,na=140)[0]); o.append("pairs C=GR %+.1f%%"%(100*(hf(E,F,n)/x-1)) if E is not None else "pairs -")
+        E,dr=dia(A,n,F,c,h=.04 if c<2 else .03); o.append("pairs with own C %+.1f%% (drift %.0e)"%(100*(hf(E,F,n)/x-1),dr))
+        print(mode,"net",s,"c",c,"h %.4f (halves differ %.1f%%)"%(x,100*(xs[0]-xs[1])/x),", ".join(o),"%.0fs"%(time.time()-t),flush=True)

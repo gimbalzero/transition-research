@@ -1,0 +1,70 @@
+import numpy as np, itertools
+from fresh import *
+from settle import root
+print("== 1. third derivative with linear mixing motion L on each leg (block trio 3x2 comps)")
+d=2; gx,gw=np.polynomial.hermite_e.hermegauss(6); gw=gw/gw.sum()
+Z6=np.array(list(itertools.product(gx,repeat=6))); W6=np.prod(np.array(list(itertools.product(gw,repeat=6))),1)
+for seed in range(3):
+    r=np.random.default_rng(seed+50); V=r.normal(size=(3,d,d,d)); V-=V.mean(0); Ls=[r.normal(size=(2,2))-.5*np.eye(2) for _ in range(3)]
+    R=[ (lambda a:a@a.T+.3*np.eye(2))(r.normal(size=(2,2))) for _ in range(3)]
+    u0=[Z6[:,2*i:2*i+2]@np.linalg.cholesky(R[i]).T for i in range(3)]
+    def nl(a,b,c,a2,b2,c2): # du1=V0 u2 u3 ...
+        return [np.einsum('ajk,nj,nk->na',V[0],b,c2),np.einsum('iak,ni,nk->na',V[1],a,c2),np.einsum('ija,ni,nj->na',V[2],a,b2)]
+    ser=[u0]
+    for m in range(3):
+        nx=[u@L.T for u,L in zip(ser[m],Ls)]
+        for i in range(m+1):
+            q=nl(*ser[i],*ser[m-i]); nx=[x+y for x,y in zip(nx,q)]
+        ser.append([x/(m+1) for x in nx])
+    X=lambda a,b,c:np.einsum('ni,nj,nk->nijk',a,b,c).reshape(len(a),-1)
+    ex=sum(6*(W6@X(ser[i][0],ser[j][1],ser[3-i-j][2])) for i in range(4) for j in range(4-i))
+    I=np.eye(2); k3=lambda a,b,c:np.kron(a,np.kron(b,c)); L3=k3(Ls[0],I,I)+k3(I,Ls[1],I)+k3(I,I,Ls[2])
+    def S(R): return sum(np.einsum(s,V[m],R[p],R[q]) for m,(s,p,q) in enumerate((('ajk,jb,kc->abc',1,2),('iak,ib,kc->bac',0,2),('ija,ib,jc->bca',0,1)))) .reshape(-1)
+    # S = V0_ajk <u2u2><u3u3> R... : leg a of V0 free: T_abc with a from du1
+    n=nl(*u0,*u0); Y=X(n[0],u0[1],u0[2])+X(u0[0],n[1],u0[2])+X(u0[0],u0[1],n[2]); S0=W6@Y
+    assert abs(S0-S(R)).max()<1e-10
+    q=np.concatenate([np.ones((len(Z6),1))]+[ (Z6[:,i]*Z6[:,j])[:,None] for i in range(6) for j in range(i,6)],1); g=(q*W6[:,None]).T
+    Y=Y-q@np.linalg.solve(g@q,g@Y); x=X(*u0); R3=k3(*R); b=np.linalg.solve(R3,S0); bx=x@b
+    Phi=(Y*W6[:,None]).T@(Y-x*bx[:,None]); M=(Y*W6[:,None]).T@Y
+    W=lambda T:[np.einsum(s,V[m],T.reshape(2,2,2)) for m,s in enumerate(('ajk,bjk->ab','iak,ibk->ab','ija,ijb->ab'))]
+    def Rt(t): # R(t) to 2nd order; W(t)=t W(S0)
+        o=[]
+        for Ri,L,w in zip(R,Ls,W(S0)):
+            R1=L@Ri+Ri@L.T; R2=L@R1+R1@L.T+w+w.T; o.append(Ri+t*R1+t*t/2*R2)
+        return o
+    h=1e-3; Sp=(S(Rt(h))-S(Rt(-h)))/(2*h); Spp=(S(Rt(h))-2*S0+S(Rt(-h)))/h**2
+    f=lambda P:Spp+L3@Sp+L3@L3@S0-P@b
+    print(seed,"max|exact| %.4f  miss (1)-(3) %.1e   miss if X(bX) dropped (F) %.3f"%(abs(ex).max(),abs(ex-f(Phi)).max(),abs(ex-f(M)).max()))
+print("== 2. can exact K be of positive type? need dR3/dt >= L3R3+h.c.; nets of six, no L: early dlnR3/dt per t for each trio; eig of sym f, of f")
+for s in range(3):
+    A,r=net(s);E=r.uniform(.5,2,6);R3,S1,P=stat(A,E)
+    dE=2*A.T@S1; print(s,"dlnR3/dt /t",np.round([sum(dE[a]/E[a] for a in t) for t in TR],2), "sum over swirls dlnE",round((dE/E).sum(),2))
+    u=Z*np.sqrt(E); n=bil(A,u,u); x=X_=globals()['X'](u) if False else np.stack([u[:,a]*u[:,b_]*u[:,c] for a,b_,c in TR],1)
+    Y=np.stack([n[:,a]*u[:,b_]*u[:,c]+u[:,a]*n[:,b_]*u[:,c]+u[:,a]*u[:,b_]*n[:,c] for a,b_,c in TR],1)
+    q=np.stack([np.ones(len(u))]+[u[:,i]*u[:,j] for i in range(6) for j in range(i,6)],1); g=(q*Wt[:,None]).T; Y=Y-q@np.linalg.solve(g@q,g@Y)
+    f=((Y*Wt[:,None]).T@(Y-x*(x@(S1/R3))[:,None]))/np.sqrt(np.outer(R3,R3)); print("   eig f",np.round(np.linalg.eigvals(f),2)," eig sym f",np.round(np.linalg.eigvalsh((f+f.T)/2),2))
+print("== 3. L only damps (diag -1,-10) but R correlated .9: sym part of -L3 in units R3^1/2; worst b.T/|b|R3^.5|^2 at weak exchange, energy-keeping V")
+L=np.diag([-1.,-10.]); R=np.array([[1,.9],[.9,1.]]); I=np.eye(2); k3=lambda a,b,c:np.kron(a,np.kron(b,c)); L3=k3(L,I,I)+k3(I,L,I)+k3(I,I,L); R3=k3(R,R,R)
+q=root(R3); A_=-np.linalg.inv(q)@L3@q; print("least eig sym(-L3)",np.linalg.eigvalsh((A_+A_.T)/2)[0].round(3)); Th=np.linalg.inv(A_); print("least eig sym Theta (weak)",np.linalg.eigvalsh((Th+Th.T)/2)[0].round(4))
+Ri=np.linalg.inv(R); rng=np.random.default_rng(0); w=9
+B=[]  # linear map V(0),V(1) -> b, V2=-V0-V1
+for i in range(16):
+    v=np.zeros(16);v[i]=1;V0,V1=v[:8].reshape(2,2,2),v[8:].reshape(2,2,2);V2=-V0-V1
+    B.append((np.einsum('ajk,ia->ijk',V0,Ri)+np.einsum('iak,ja->ijk',V1,Ri)+np.einsum('ija,ka->ijk',V2,Ri)).reshape(-1))
+B=q@np.array(B).T; H=B.T@(Th+Th.T)@B/2; print("least b.T over |V|=1:",np.linalg.eigvalsh(H)[0].round(4),"largest",np.linalg.eigvalsh(H)[-1].round(3))
+for mu in(1.,10.,100.):
+    m=root(mu*np.eye(8)); t=Th
+    for _ in range(3000): t=.5*t+.5*np.linalg.inv(A_+mu*t)
+    H=B.T@(t+t.T)@B/2; print("  with (5), m=%g: least b.T %.4f"%(mu,np.linalg.eigvalsh(H)[0]))
+print("== 4. J: two trios with one common J, losses 1 and 3, equal weight: exact .5(1+1/3)=%.4f; J force: %.4f; J start 1/th=2-th: 1.0; plain mean loss .5"%(2/3,(-2+np.sqrt(8))/2))
+print("== 5. no outside loss: area of a trio's memory, disturbers live as eps^p")
+for p in(.5,1,2):
+    h=.005;n=6000;K=np.ones(n)
+    for j in range(1,n):
+        K[j]=K[j-1]
+        for it in range(2):
+            v=np.sign(K[:j+1])*np.abs(K[:j+1])**p*K[j::-1]; D1=-h*(v.sum()-.5*(v[0]+v[-1])); 
+            if j==1 and it==0: D0=0.
+            K[j]=K[j-1]+h/2*(D0+D1)
+        D0=D1
+    print(p,"area",round(np.trapezoid(K,dx=h),3),"left at the end",round(abs(K[-500:]).max(),4))

@@ -1,0 +1,8 @@
+from nets import *
+for s in (11,12,13,14,15,16):
+    A,r=net(s); F=np.exp(r.uniform(-1.5,1,6)); n=np.exp(r.uniform(-1.8,0,6)); c=1.
+    xs=[hf(sim(A,n,n*F,c,7000*s+k,M=4000,dt=.01,t0=25,t1=60),F,n) for k in range(3)]; x=np.mean(xs); o=[]
+    for k in('force','start'):
+        E,_=solve(A,n,F,n*F,c,lambda *x,k=k:law(*x,k)); o.append("%s %+.1f"%(k,100*(hf(E,F,n)/x-1)))
+    E,_=dia(A,n,F,c,tm=16.,h=.05); o.append("pairs own C %+.1f"%(100*(hf(E,F,n)/x-1)))
+    print(s,"h %.4f +- %.1f%%"%(x,100*np.std(xs,ddof=1)/3**.5/x),o,flush=True)

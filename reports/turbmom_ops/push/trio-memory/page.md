@@ -1,5 +1,6 @@
 # A memory of whole trios that doesn't notice the ride (Walthild, 28 December 2026)
-Read at 3cef2c01, with the two rulings of 1c1162d3. **HINT: one hand, unjudged, screen-grade, made-up nets.** No scored flow, no measured number, nothing fitted.
+Read at 3cef2c01, with the two rulings of 1c1162d3. **JUDGED (Ermenhild, [report](../../judge/push_trio_memory_derivation.md), whose wordings bind): (1) to (4) sound with limits; F, B, J are hints, not ready to freeze. Unsound as worded: the proof for a fed flow, F "where L3 only damps", J's second order, the comparison with pairs (their own two-time average misses by 6 to 16%, not 15 to 22%).**
+**Before the ruling: one hand, screen-grade, made-up nets.** No scored flow, no measured number, nothing fitted.
 
 ## In five lines
 1. In an exact law the exchange comes from the two-time memory of whole trios. Single swirls' memories don't enter, so a uniform ride drops out before anything is assumed.

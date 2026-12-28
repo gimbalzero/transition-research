@@ -1,0 +1,16 @@
+from damped import *
+law0=law
+def law(*a):
+    try: return law0(*a)
+    except np.linalg.LinAlgError: return np.full(4,np.nan)
+r0=np.random.default_rng(5); cnt=neg=nos=bad=0; ex=None; nosF=0
+for i in range(300):
+    A,_=net(i); E=np.exp(r0.uniform(-2.5,2.5,6)); R3,S,P,Ex=parts(A,E); q=np.sqrt(R3); f=(P-Ex)/np.outer(q,q); cnt+=1
+    lo=np.linalg.eigvalsh((f+f.T)/2)[0]; neg+= lo<0; real=np.linalg.eigvals(f); 
+    if (real.real<0).any(): bad+=1
+    n=np.ones(6)*.5
+    T=law(A,E,n,3.,'start'); T1=law(A,E,n,3.,'force')
+    if np.isnan(T).any(): nos+=1
+    elif (T@(S/R3))<0: ex=(i,T@(S/R3))
+    nosF+=np.isnan(T1).any()
+print("random energies (e^+-2.5):",cnt,"f with a negative direction",neg,"f with an eigenvalue of negative real part",bad,"(6) iteration no answer at c=3, n=.5:",nos,"(5) none:",nosF,"last b.T<0 case in B:",ex)

@@ -2074,3 +2074,17 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 
 **Unsure.** More motions and waves; a mean flow that answers; rulers outside these four; which ruler, if any, has a reason.
 **Files.** `push/ruler-check/` (`lines.md`, `report.md`, programs, logs).
+
+## Ruling on the memory of whole trios (Ermenhild, judge, 28 December 2026)
+**Question.** Is the exact trio law right, does the proof for possible energies hold, and what do the forms earn?
+**Reasoning.** Second hand: from a Gaussian start T = int K b is exact, linear motion included, up to T's third derivative. With K(s,s) = R3 and first slope L3 R3, positive type demands dR3/dt >= L3 R3 + R3 L3^H, so exchange could never lower a trio's R3; in the exact flow it does. On six new settled nets, unequal losses, energy handed over against draws, miss in %:
+
+| F | -9 | 0 | -7 | -4 | -10 | -9 |
+|---|---|---|---|---|---|---|
+| B | 0 | +2 | -3 | -3 | -3 | -4 |
+| pairs, own two-time average | +6 | +16 | +7 | +8 | +9 | +14 |
+
+**Outcome.** *Judged.* The law stands. Form B is the best closure on these nets, weak evidence. It has no proof for possible energies and can be without a steady memory. F loses its proof between walls and, when fed, its first slope.
+**What broke.** "A force's average with itself" as the road to possible energies: the exact memory isn't of that kind. "No number is hidden": "as long as the trio" sets a ratio of two lifetimes to 1.
+**What it taught.** (1) The exact flow keeps energies possible by an inequality on the whole integral, int b^H T >= 0, not by a sign of its memory. (2) Compare with a rival at its best: half of the first gap was the rival's shortcut C = G R. (3) A word like "as long as" can hide a number.
+(`judge/push_trio_memory_derivation.md`)

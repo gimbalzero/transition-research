@@ -1,0 +1,6 @@
+new net 11 c 1.0 h 0.2320 (halves differ 0.9%) force -6.9%, start +2.5%, none +34%, pairs C=GR +17.0%, pairs with own C +8.8% (drift 1e-05) 14s
+new net 12 c 1.0 h 0.1120 (halves differ 8.2%) force -15.9%, start -14.6%, none +14%, pairs C=GR +4.0%, pairs with own C -2.5% (drift 4e-05) 14s
+new net 13 c 1.0 h 0.1659 (halves differ 0.6%) force -9.9%, start -6.2%, none +24%, pairs C=GR +11.3%, pairs with own C +3.3% (drift 2e-04) 15s
+new net 14 c 1.0 h 0.1217 (halves differ 0.6%) force -5.7%, start -4.7%, none +36%, pairs C=GR +15.8%, pairs with own C +6.0% (drift 2e-05) 16s
+new net 15 c 1.0 h 0.4856 (halves differ -0.4%) force -10.2%, start -3.5%, none +33%, pairs C=GR +16.7%, pairs with own C +8.8% (drift 1e-05) 16s
+new net 16 c 1.0 h 0.2859 (halves differ 1.5%) force -7.9%, start -2.5%, none +73%, pairs C=GR +24.1%, pairs with own C +15.4% (drift 4e-04) 16s
