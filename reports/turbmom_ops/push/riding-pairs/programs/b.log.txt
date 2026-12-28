@@ -1,0 +1,50 @@
+
+x0b: nu 0.15 q 0.01 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -0.0266; slow energy 0.000; like-trio H size 0.0021 noise in H 0.064
+  B age 4.0: like trios miss H 0.077 exact/form 0.934 | miss P 0.092 ex/form 0.921 | net stress push 0.0022 exact 0.0021
+  B age 8.0: like trios miss H 0.098 exact/form 0.914 | miss P 0.077 ex/form 0.938 | net stress push 0.0022 exact 0.0021
+     last/first size of tau 0.001; 2s
+
+x4b: nu 0.15 q 0.01 V2 4 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.0228; slow energy 3.695; like-trio H size 0.0016 noise in H 0.027
+  B age 4.0: like trios miss H 0.150 exact/form 0.987 | miss P 0.216 ex/form 1.138 | net stress push 0.0020 exact 0.0023 || with slow: miss H 0.879 drain -0.0311 exact -0.0316
+  B age 8.0: like trios miss H 0.154 exact/form 0.984 | miss P 0.223 ex/form 1.149 | net stress push 0.0020 exact 0.0023 || with slow: miss H 0.994 drain -0.0328 exact -0.0316
+     last/first size of tau 0.012; 2s
+
+x16b: nu 0.15 q 0.01 V2 16 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.0219; slow energy 14.613; like-trio H size 0.0015 noise in H 0.025
+  B age 4.0: like trios miss H 0.459 exact/form 1.051 | miss P 0.318 ex/form 1.293 | net stress push 0.0021 exact 0.0029 || with slow: miss H 0.947 drain -0.0840 exact -0.1125
+  B age 8.0: like trios miss H 0.458 exact/form 1.051 | miss P 0.317 ex/form 1.309 | net stress push 0.0021 exact 0.0029 || with slow: miss H 0.948 drain -0.0848 exact -0.1125
+     last/first size of tau 0.001; 2s
+
+w0b: nu 0.05 q 0.01 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -0.2046; slow energy 0.000; like-trio H size 0.0298 noise in H 0.071
+  B age 4.0: like trios miss H 0.731 exact/form 0.587 | miss P 0.516 ex/form 0.669 | net stress push 0.0921 exact 0.0728
+  B age 8.0: like trios miss H 0.742 exact/form 0.583 | miss P 0.504 ex/form 0.674 | net stress push 0.0916 exact 0.0728
+     last/first size of tau 0.001; 1s
+
+w1b: nu 0.05 q 0.01 V2 1 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.2374; slow energy 0.514; like-trio H size 0.0318 noise in H 0.075
+  B age 4.0: like trios miss H 0.695 exact/form 0.601 | miss P 0.502 ex/form 0.682 | net stress push 0.1184 exact 0.0962 || with slow: miss H 0.450 drain -0.0494 exact -0.0487
+  B age 8.0: like trios miss H 0.700 exact/form 0.599 | miss P 0.497 ex/form 0.685 | net stress push 0.1179 exact 0.0962 || with slow: miss H 0.476 drain -0.0509 exact -0.0487
+     last/first size of tau 0.002; 2s
+
+w4b: nu 0.05 q 0.01 V2 4 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.3147; slow energy 1.829; like-trio H size 0.0399 noise in H 0.061
+  B age 4.0: like trios miss H 0.591 exact/form 0.664 | miss P 0.409 ex/form 0.750 | net stress push 0.1832 exact 0.1593 || with slow: miss H 0.485 drain -0.2009 exact -0.2186
+  B age 8.0: like trios miss H 0.591 exact/form 0.664 | miss P 0.408 ex/form 0.751 | net stress push 0.1830 exact 0.1593 || with slow: miss H 0.493 drain -0.2043 exact -0.2186
+     last/first size of tau 0.003; 3s
+
+w16b: nu 0.05 q 0.01 V2 16 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.5676; slow energy 5.721; like-trio H size 0.1094 noise in H 0.068
+  B age 4.0: like trios miss H 0.563 exact/form 0.817 | miss P 0.260 ex/form 0.939 | net stress push 0.4605 exact 0.4621 || with slow: miss H 0.537 drain -0.7741 exact -0.9978
+  B age 8.0: like trios miss H 0.563 exact/form 0.817 | miss P 0.260 ex/form 0.939 | net stress push 0.4605 exact 0.4621 || with slow: miss H 0.538 drain -0.7764 exact -0.9978
+     last/first size of tau 0.000; 2s
+
+s0b: nu 0.02 q 0.004 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -1.1826; slow energy 0.000; like-trio H size 0.1865 noise in H 0.150
+  B age 4.0: like trios miss H 0.769 exact/form 0.571 | miss P 0.367 ex/form 0.746 | net stress push 2.1160 exact 1.7088
+  B age 8.0: like trios miss H 0.769 exact/form 0.571 | miss P 0.367 ex/form 0.746 | net stress push 2.1160 exact 1.7088
+     last/first size of tau 0.000; 1s
+
+s4b: nu 0.02 q 0.004 V2 4 c 1.0 slow wave 0.25; waves 20 trios 59; stress -1.3586; slow energy 1.147; like-trio H size 0.2014 noise in H 0.140
+  B age 4.0: like trios miss H 0.699 exact/form 0.599 | miss P 0.357 ex/form 0.751 | net stress push 2.7450 exact 2.2160 || with slow: miss H 0.544 drain -0.2872 exact -0.2873
+  B age 8.0: like trios miss H 0.699 exact/form 0.599 | miss P 0.357 ex/form 0.751 | net stress push 2.7450 exact 2.2160 || with slow: miss H 0.544 drain -0.2872 exact -0.2873
+     last/first size of tau 0.000; 2s
+
+s16b: nu 0.02 q 0.004 V2 16 c 1.0 slow wave 0.25; waves 20 trios 59; stress -1.8135; slow energy 3.230; like-trio H size 0.3201 noise in H 0.092
+  B age 4.0: like trios miss H 0.614 exact/form 0.675 | miss P 0.347 ex/form 0.756 | net stress push 4.7495 exact 3.7767 || with slow: miss H 0.322 drain -1.2298 exact -1.2906
+  B age 8.0: like trios miss H 0.614 exact/form 0.675 | miss P 0.347 ex/form 0.756 | net stress push 4.7495 exact 3.7767 || with slow: miss H 0.322 drain -1.2298 exact -1.2906
+     last/first size of tau 0.000; 3s

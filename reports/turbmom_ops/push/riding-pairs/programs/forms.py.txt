@@ -1,0 +1,75 @@
+from net import *
+from scipy.linalg import expm
+import time
+lib=ctypes.CDLL(D+'/lad.so')
+def ptr(a): return a.ctypes.data_as(ctypes.c_void_p)
+def kernel(n,g,C,tau,cross=1):
+    o=np.zeros((len(n.can),27),complex);tau=np.ascontiguousarray(tau)
+    lib.kern(n.N,len(n.can),ptr(n.can),ptr(n.sub),ptr(n.aid),ptr(n.A2),ptr(n.tid),ptr(np.ascontiguousarray(g)),ptr(np.ascontiguousarray(C)),ptr(tau),ptr(o),cross)
+    return o.reshape(-1,3,3,3)
+def act(m,k,x): return np.einsum('tax,tby,tcz,txyz->tabc',m[k[:,0]],m[k[:,1]],m[k[:,2]],x,optimize=True)
+def lin(L,k,x): return np.einsum('tax,txbc->tabc',L[k[:,0]],x)+np.einsum('tby,taybc->tabc'.replace('taybc','tayc'),L[k[:,1]],x)+np.einsum('tcz,tabz->tabc',L[k[:,2]],x)
+def signed(R): return np.concatenate([R,R.conj()])
+def sig_pairs(n,g,C):
+    N,K=n.N,n.K;S=np.zeros((N,3,3),complex)
+    for k in range(N):
+        for d in range(N):
+            md=(d+K)%N;k2=n.sub[k,md]
+            if k2<0 or n.aid[k,md]<0: continue
+            e=n.aid[k2,d]
+            if e<0: continue
+            S[k]+=np.einsum('amc,mn,cx,xne->ae',n.A2[n.aid[k,md]],C[md],g[k2],n.A2[e])
+    return S
+def solve(n,R,mode,da=.05,amax=6.,ride=0.):
+    """returns ages, T(a) integrand list for canonical trios, legs"""
+    Rs=signed(R);S0=source(n,Rs);k=n.can;Lf=n.Lf;N=n.N;m=int(round(amax/da));E1=np.array([expm(x*da) for x in Lf])
+    if mode=='P':
+        kz2=ride**2*np.array([w[1]**2*n.ga**2 for w in n.hv]*2)[:,None,None]   # uniform random speed along z, frozen
+        sig_=lambda n,g_,C_: sig_pairs(n,g_,C_)-kz2*g_
+        g=[np.tile(np.eye(3,dtype=complex),(N,1,1))];S=[sig_(n,g[0],Rs)];f=[Lf@g[0]]
+        for a in range(m):
+            def rhs(j,gj,Sj):  # trapezoid convolution at age j
+                G=g+[gj] if j==len(g) else g;Q=S+[Sj] if j==len(S) else S
+                if j==0: return Lf@gj
+                w=np.ones(j+1);w[0]=w[-1]=.5
+                return Lf@gj+da*sum(w[s]*Q[j-s]@G[s] for s in range(j+1))
+            gp=g[a]+da*f[a]
+            for _ in range(3):
+                Sp=sig_(n,gp,gp@Rs);fp=rhs(a+1,gp,Sp);gp=g[a]+da/2*(f[a]+fp)
+            Sp=sig_(n,gp,gp@Rs);f.append(rhs(a+1,gp,Sp));g.append(gp);S.append(Sp)
+        tau=[act(x,k,S0) for x in g];return tau,None,g
+    if mode=='B':                                   # riding legs read at birth: one number h_k(a) per swirl; T = int hhh E3 S
+        sl=n.slow;Ri=np.zeros_like(Rs)
+        for i in range(N): Ri[i]=np.diag([1/Rs[i][0,0],0,0]) if sl is not None and i%n.K==sl else np.linalg.inv(Rs[i])
+        b=act(Ri,k,S0);w=np.real(np.sum(b.conj()*S0,(1,2,3)));kk=k%n.K;M=np.zeros((n.K,n.K))
+        for t in range(len(k)):
+            for i in set(kk[t]):
+                for j in kk[t]: M[i,j]+=w[t]
+        sp=spread(n,S0);hh=lambda x:np.concatenate([x,x])[:,None,None]
+        def sig(g):
+            q=np.real(np.sum(b.conj()*kernel(n,g,g@Rs,sp),(1,2,3)));y=np.zeros(n.K)
+            for t in range(len(k)):
+                for i in set(kk[t]): y[i]+=q[t]
+            return np.linalg.lstsq(M,y,rcond=1e-9)[0]
+        E=[np.tile(np.eye(3,dtype=complex),(N,1,1))];h=[np.ones(n.K)];g0=[sig(E[0])];f=[np.zeros(n.K)]
+        for a in range(m):
+            E.append(E1@E[-1]);hp=h[a]+da*f[a]
+            for _ in range(3):
+                sp_=sig(hh(hp)*E[-1]);fp=da*sum((.5 if s in(0,a+1) else 1.)*(sp_ if s==0 else g0[a+1-s])*(hp if s==a+1 else h[s]) for s in range(a+2));hp=h[a]+da/2*(f[a]+fp)
+            if abs(hp).max()>1e3 or not np.all(np.isfinite(hp)): print('   grows out of bounds at age',(a+1)*da);break
+            h.append(hp);f.append(fp);g0.append(sig(hh(hp)*E[-1]))
+        return [act(hh(x)*e,k,S0) for x,e in zip(h,E)],h,M
+    # trios ride together: tau' = L3 tau + int second cumulant (all nine leg pairs) tau.  Foursome legs: '1' linear motion only, '2' legs of P
+    if mode=='1':
+        G=[np.tile(np.eye(3,dtype=complex),(N,1,1))]
+        for a in range(m): G.append(E1@G[-1])
+    else: G=solve(n,R,'P',da,amax,ride=ride)[2]
+    tau=[S0.copy()];sp=[spread(n,S0)];f=[np.zeros_like(S0)];C=[x@Rs for x in G]
+    for a in range(m):
+        base=da*sum((.5 if s==0 else 1.)*kernel(n,G[a+1-s],C[a+1-s],sp[s]) for s in range(a+1))
+        tp=act(E1,k,tau[a]+da*f[a])
+        for _ in range(2): Q=base+da/2*kernel(n,G[0],C[0],spread(n,tp));tp=act(E1,k,tau[a]+da/2*f[a])+da/2*Q
+        if not np.all(np.isfinite(tp)) or abs(tp).max()>1e3*abs(S0).max(): print('   grows out of bounds at age',(a+1)*da);break
+        f.append(Q);tau.append(tp);sp.append(spread(n,tp))
+    return tau,None
+def cum(tau,da): x=np.array(tau);return da*np.concatenate([np.zeros_like(x[:1]),np.cumsum((x[1:]+x[:-1])/2,0)])

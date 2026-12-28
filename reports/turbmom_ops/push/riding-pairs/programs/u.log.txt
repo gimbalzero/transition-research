@@ -1,0 +1,50 @@
+
+u: nu 0.05 q 0.01 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -0.2046; slow energy 0.000; like-trio H size 0.0298 noise in H 0.071
+  P age 4.0: like trios miss H 0.530 exact/form 0.672 | miss P 0.320 ex/form 0.777 | net stress push 0.0808 exact 0.0728
+  P age 8.0: like trios miss H 0.528 exact/form 0.673 | miss P 0.323 ex/form 0.775 | net stress push 0.0809 exact 0.0728
+     last/first size of tau 0.000; 2s
+  P2 age 4.0: like trios miss H 0.614 exact/form 2.307 | miss P 0.645 ex/form 2.570 | net stress push 0.0302 exact 0.0728
+  P2 age 8.0: like trios miss H 0.614 exact/form 2.305 | miss P 0.645 ex/form 2.570 | net stress push 0.0302 exact 0.0728
+     last/first size of tau 0.000; 2s
+  P8 age 4.0: like trios miss H 0.000 exact/form nan | miss P 0.000 ex/form nan | net stress push nan exact 0.0728
+  P8 age 8.0: like trios miss H 0.000 exact/form nan | miss P 0.000 ex/form nan | net stress push nan exact 0.0728
+     last/first size of tau nan; 2s
+  2 age 4.0: like trios miss H 0.354 exact/form 0.778 | miss P 0.374 ex/form 0.748 | net stress push 0.0819 exact 0.0728
+  2 age 8.0: like trios miss H 0.343 exact/form 0.779 | miss P 0.368 ex/form 0.751 | net stress push 0.0817 exact 0.0728
+     last/first size of tau 0.002; 14s
+  22 age 4.0: like trios miss H 1.564 exact/form 0.381 | miss P 0.919 ex/form 0.522 | net stress push 0.1131 exact 0.0728
+  22 age 8.0: like trios miss H 1.843 exact/form 0.340 | miss P 0.863 ex/form 0.538 | net stress push 0.1120 exact 0.0728
+     last/first size of tau 0.027; 13s
+   grows out of bounds at age 0.7000000000000001
+  28 age 4.0: none
+  28 age 8.0: none
+     last/first size of tau 8.662; 2s
+
+ux: nu 0.15 q 0.01 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -0.0266; slow energy 0.000; like-trio H size 0.0021 noise in H 0.064
+  P age 4.0: like trios miss H 0.040 exact/form 0.967 | miss P 0.056 ex/form 0.953 | net stress push 0.0022 exact 0.0021
+  P age 8.0: like trios miss H 0.050 exact/form 0.953 | miss P 0.049 ex/form 0.964 | net stress push 0.0021 exact 0.0021
+     last/first size of tau 0.001; 3s
+  P2 age 4.0: like trios miss H 0.717 exact/form 2.684 | miss P 0.713 ex/form 3.410 | net stress push 0.0007 exact 0.0021
+  P2 age 8.0: like trios miss H 0.717 exact/form 2.684 | miss P 0.713 ex/form 3.410 | net stress push 0.0007 exact 0.0021
+     last/first size of tau 0.000; 4s
+forms_b.py:35: RuntimeWarning: overflow encountered in matmul
+  return Lf@gj+da*sum(w[s]*Q[j-s]@G[s] for s in range(j+1))
+forms_b.py:35: RuntimeWarning: invalid value encountered in matmul
+  return Lf@gj+da*sum(w[s]*Q[j-s]@G[s] for s in range(j+1))
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/_core/einsumfunc.py:1215: RuntimeWarning: overflow encountered in matmul
+  ab = matmul(a, b, **kwargs)
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/_core/einsumfunc.py:1215: RuntimeWarning: invalid value encountered in matmul
+  ab = matmul(a, b, **kwargs)
+  P8 age 4.0: like trios miss H 0.000 exact/form nan | miss P 0.000 ex/form nan | net stress push nan exact 0.0021
+  P8 age 8.0: like trios miss H 0.000 exact/form nan | miss P 0.000 ex/form nan | net stress push nan exact 0.0021
+     last/first size of tau nan; 4s
+  2 age 4.0: like trios miss H 0.032 exact/form 0.963 | miss P 0.073 ex/form 0.935 | net stress push 0.0022 exact 0.0021
+  2 age 8.0: like trios miss H 0.047 exact/form 0.950 | miss P 0.069 ex/form 0.939 | net stress push 0.0022 exact 0.0021
+     last/first size of tau 0.001; 22s
+  22 age 4.0: like trios miss H 0.113 exact/form 0.904 | miss P 0.116 ex/form 0.899 | net stress push 0.0023 exact 0.0021
+  22 age 8.0: like trios miss H 0.144 exact/form 0.878 | miss P 0.098 ex/form 0.916 | net stress push 0.0023 exact 0.0021
+     last/first size of tau 0.001; 17s
+   grows out of bounds at age 0.8
+  28 age 4.0: none
+  28 age 8.0: none
+     last/first size of tau 78.839; 2s

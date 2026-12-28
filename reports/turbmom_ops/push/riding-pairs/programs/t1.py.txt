@@ -1,0 +1,7 @@
+from forms_h import *
+# known answers: energy per trio; uniform ride (a slow wave of tiny wavenumber is out of the net) ; tiny exchange = linear trio solve
+n=setup(make(1,16,.05,1.,.01));R,W,X=draw(n,.02,60,300,8,1,.3,'t1');r=R.mean(0)
+for md in 'PKH':
+    t=time.time();tau,h=solve(n,r*1e-6,md,.1,3.);print(md,time.time()-t)
+    k=n.can;E3=np.array([expm(x*3.) for x in n.Lf]);S0=tau[0];print(' against linear motion',abs(tau[-1]-act(E3,k,S0)).max()/abs(S0).max())
+    H,P,_=handover(n,cum(tau,.1)[-1]);print(' leak',abs(H.sum(1)).max()/abs(H).max())

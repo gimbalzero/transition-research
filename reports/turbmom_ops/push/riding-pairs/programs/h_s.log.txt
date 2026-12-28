@@ -1,0 +1,46 @@
+
+s0: nu 0.02 q 0.004 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -1.1826; slow energy 0.000; noise in H 0.150
+  P age 4.0: like trios miss H 0.609 exact/form 0.632 | miss P 0.239 ex/form 0.834 | net stress push 1.9289 exact 1.7088
+  P age 8.0: like trios miss H 0.609 exact/form 0.632 | miss P 0.239 ex/form 0.834 | net stress push 1.9289 exact 1.7088
+     last/first size of tau 0.000; 3s
+forms.py:61: RuntimeWarning: overflow encountered in exp
+  Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+forms.py:61: RuntimeWarning: invalid value encountered in multiply
+  Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+forms.py:55: RuntimeWarning: invalid value encountered in matmul
+  kr=lambda a,taua,Ga:da*sum((.5 if s in(0,a) else 1.)*kernel(n,(G[a-s] if s else Ga),(G[a-s] if s else Ga)@Rs,(sp[s] if s<a else spread(n,taua)),cr) for s in range(a+1))
+   no answer beyond age 0.7000000000000001
+  S age 4.0: none
+  S age 8.0: none
+     last/first size of tau 0.190; 0s
+   no answer beyond age 0.6000000000000001
+  K age 4.0: none
+  K age 8.0: none
+     last/first size of tau 0.333; 0s
+forms.py:57: RuntimeWarning: overflow encountered in exp
+  E.append(E1@E[-1]);hp=h[a]*np.exp(-da*r[a]);e3=lambda x:act(E1,k,x);T0=act(E[-1],k,S0)
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+Traceback (most recent call last):
+  File "run.py", line 28, in <module>
+    for V in (0,4,16): cell(f's{V}',.02,.004,V)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "run.py", line 14, in cell
+    t=time.time();tau,h=solve(n,r,md,da,amax);c=cum(tau,da);
+                        ~~~~~^^^^^^^^^^^^^^^^
+  File "forms.py", line 61, in solve
+    Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+                                                    ~~~~~^^^^^^
+  File "forms.py", line 52, in rates
+    return np.linalg.lstsq(M,y,rcond=1e-10)[0]
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2539, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

@@ -1,0 +1,34 @@
+/* march in age. nw signed waves (k, -k = k+K mod 2K). trios canonical nT; table src for lookups.
+ modes: 0 pairs at places (P): each leg alone, g'=Lg+int Sig g ; T = ggg S
+        1 ladder (K): tau' = L3 tau + int sum_{i,j} (second cumulant), foursome legs = E h, h read from tau
+        2 product (H): the same with tau replaced by hhh E3 S */
+#include <complex.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+typedef double complex Z;
+/* apply 3x3 matrix m on leg l of tensor x[27] */
+static void leg(const Z*m,int l,const Z*x,Z*y){int st=l==0?9:l==1?3:1;for(int i=0;i<27;i++){int a=(i/st)%3,b=i-a*st;y[i]=m[a*3]*x[b]+m[a*3+1]*x[b+st]+m[a*3+2]*x[b+2*st];}}
+/* kernel contribution on trio t at (a,s): out += . A2[k][d] block index: 2A^{k}(d,k-d) [a][m][c], -1 if absent.
+  idx[k*N+d]: index of wave k-d or -1 ; tid[k1*N+k2] trio index (ordered, all), trk list */
+void kern(int N,int nT,const int*T,const int*sub,const int*aid,const Z*A2,const int*tid,
+  const Z*g,const Z*C,const Z*tau,Z*out,int cross){
+ /* g[k][9] foursome leg over b, C[d][9]=<u_d(a) u_{-d}(s)>, tau[ordered][27] at s */
+ for(int t=0;t<nT;t++){const int*k=T+3*t;Z*o=out+27*t;
+  for(int d=0;d<N;d++){int md=(d+N/2)%N;            /* leg gets u_d at s, u_{-d} at a */
+   for(int i=0;i<3;i++){                             /* k_i <- (-d, k_i+d) */
+    int ki2=sub[k[i]*N+md]; if(ki2<0)continue; int e2=aid[k[i]*N+md]; if(e2<0)continue;
+    Z IM[3][27];memset(IM,0,sizeof IM);int any=0;
+    for(int j=0;j<3;j++){ if(j!=i&&!cross)continue;
+     int kk[3]={k[0],k[1],k[2]};kk[i]=ki2;           /* intermediate legs */
+     int src=sub[kk[j]*N+d]; if(src<0)continue; int e1=aid[kk[j]*N+d]; if(e1<0)continue; /* kk_j <- (d, kk_j-d) */
+     int ks[3]={kk[0],kk[1],kk[2]};ks[j]=src; int tt=tid[ks[0]*N+ks[1]]; if(tt<0)continue;
+     const Z*x=tau+27*tt;const Z*B=A2+27*e1;any=1;
+     for(int n=0;n<3;n++){Z m[9],y[27];double z=0;for(int a=0;a<3;a++)for(int c=0;c<3;c++){m[a*3+c]=B[a*9+n*3+c];z+=cabs(m[a*3+c]);}if(z==0)continue;leg(m,j,x,y);for(int q=0;q<27;q++)IM[n][q]+=y[q];}
+    }
+    if(!any)continue;
+    int kk[3]={k[0],k[1],k[2]};kk[i]=ki2;
+    for(int m=0;m<3;m++){Z y[27],y2[27];Z*B=(Z*)A2+27*e2;Z M[9];double z=0;for(int a=0;a<3;a++)for(int c=0;c<3;c++){M[a*3+c]=B[a*9+m*3+c];z+=cabs(M[a*3+c]);}if(z==0)continue;
+     for(int q=0;q<27;q++)y[q]=C[md*9+m*3]*IM[0][q]+C[md*9+m*3+1]*IM[1][q]+C[md*9+m*3+2]*IM[2][q];
+     leg(g+9*kk[0],0,y,y2);leg(g+9*kk[1],1,y2,y);leg(g+9*kk[2],2,y,y2);leg(M,i,y2,y);for(int q=0;q<27;q++)o[q]+=y[q];}
+   }}}}

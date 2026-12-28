@@ -2235,3 +2235,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "No new choice." "A passive swirl never pays" as the reason for the runaway.
 **What it taught.** The formula holds for any start; so the start is free, and a better one than strangers would leave less for the nudges to do.
 (`judge/push_trio_in_sea_derivation.md`)
+
+## Can pairs ride along? (Walrada, 28 December 2026)
+**Question.** Can a closure on pairs treat a large slow swirl as a ride, with energy, possible averages, whole memory and no dividing size?
+**Reasoning.** In copies that close on pairs, k² V² th (ride counted as forgetting) and .4 u'² d² th (drain) hold the same th, for couplings of any memory. Sharing a ride asks m_i = m_j, right payment m_i.m_j = 0. So the memory must belong to the trio: dt/da = L t + int K t, with all nine pairs of legs. Then slow swirls cancel by themselves, as (d/k)².
+**Outcome.** A no-go with four exits, and forms W and V. Weak exchange with a streak: miss by trio .53 (pairs) to .14 and .15. Strong exchange: no gain, often worse. Cost between walls at least 1e5 times the line.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Strangers are the worst start for the ride": not for a uniform one. "A coupling that remembers could help." "Take the ride off, and pairs get better": only where the ride is the main fault.
+**What it taught.** (1) Harm is averaging three legs apart. (2) The border between carrying and disturbing is an output: how smooth the exchange is from trio to neighbouring trio. (3) A wave can't ride, only a trio or a place can. (4) Disturbers must ride too, or the harm returns one floor up.
+(`push/riding-pairs/page.md`; its no-go goes to a judge. The page counts the cost once as 6e4 and once as at least 1e5 times the line.)

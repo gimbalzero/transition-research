@@ -1,0 +1,4 @@
+self against pair loss 4.280486059795915e-16
+10 [ 0 19 21] draws/kernel projection 0.9509138933044666 self only 0.9941611232236187
+2 [ 0  6 30] draws/kernel projection 1.02915272903943 self only 1.8920320720715356
+7 [ 0 11 35] draws/kernel projection 1.0064215410974198 self only 1.74946192128148

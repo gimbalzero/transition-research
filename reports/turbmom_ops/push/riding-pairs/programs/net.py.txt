@@ -1,0 +1,77 @@
+import os
+for v in("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"):os.environ[v]="1"
+import numpy as np,subprocess,ctypes,itertools
+from build import make,write
+D=os.path.dirname(os.path.abspath(__file__))
+def setup(n):
+    K=len(n.hv);N=2*K;sig=n.hv+[(-a,-g) for a,g in n.hv];n.N=N;n.K=K
+    neg=lambda j:(j+K)%N
+    L=np.concatenate([n.L,n.L.conj()]);n.Lf=L
+    sub=-np.ones((N,N),'i4');aid=-np.ones((N,N),'i4');A2=[]
+    for k in range(N):
+        for d in range(N):
+            j=n.idx.get((sig[k][0]-sig[d][0],sig[k][1]-sig[d][1]))
+            if j is not None: sub[k,d]=j
+    for (i,p,q),C in zip(n.P,n.C):
+        for a,b,c in ((p,q,C),(q,p,C.transpose(0,2,1))):
+            c2=c*(2 if p==q else 1)           # 2A for ordered pair
+            if aid[i,a]<0:
+                aid[i,a]=len(A2);A2.append(c2);aid[neg(i),neg(a)]=len(A2);A2.append(c2.conj())
+    n.sub,n.aid,n.A2=sub,aid,np.array(A2,complex)
+    # ordered trios summing to zero
+    tid=-np.ones((N,N),'i4');Tr=[]
+    for a in range(N):
+        for b in range(N):
+            c=n.idx.get((-sig[a][0]-sig[b][0],-sig[a][1]-sig[b][1]))
+            if c is not None: tid[a,b]=len(Tr);Tr.append((a,b,c))
+    n.tid,n.Tr=tid,np.array(Tr,'i4')
+    can={};n.can=[];n.maps=[]                 # canonical: representatives under permutation and conjugation
+    for t,(a,b,c) in enumerate(Tr):
+        s=tuple(sorted((a,b,c)));sm=tuple(sorted((neg(a),neg(b),neg(c))))
+        key=min(s,sm)
+        if key not in can: can[key]=len(n.can);n.can.append(key)
+        i=can[key];tgt=(a,b,c);base=key if s==key else tuple(neg(x) for x in key);cj=s!=key
+        pm=[]; used=set()
+        for x in tgt:
+            j=next(j for j in range(3) if base[j]==x and j not in used);used.add(j);pm.append(j)
+        n.maps.append((i,cj,tuple(pm)))
+    n.can=np.array(n.can,'i4')
+    g={}
+    for t,(i,cj,pm) in enumerate(n.maps): g.setdefault((cj,pm),([],[]));g[(cj,pm)][0].append(t);g[(cj,pm)][1].append(i)
+    n.grp=[(cj,pm,np.array(a),np.array(b)) for (cj,pm),(a,b) in g.items()]
+    return n
+def spread(n,tc):
+    o=np.zeros((len(n.Tr),3,3,3),complex)
+    for cj,pm,a,b in n.grp:
+        x=tc[b].transpose((0,)+tuple(1+p for p in pm));o[a]=x.conj() if cj else x
+    return o
+def source(n,R):
+    """canonical trios: 2A R R on each leg; R[signed]=<u_k u_k^H>, <u_k,a u_-k,b>=R_k,ab"""
+    o=np.zeros((len(n.can),3,3,3),complex);K,N=n.K,n.N
+    for t,k in enumerate(n.can):
+        for i in range(3):
+            j,l=[x for x in range(3) if x!=i];mj,ml=(k[j]+K)%N,(k[l]+K)%N;e=n.aid[k[i],mj]
+            if e<0: continue
+            y=np.einsum('abc,bx,cy->axy',n.A2[e],R[mj],R[ml])
+            o[t]+=np.moveaxis(y,(0,1,2),(i,j,l))
+    return o
+def handover(n,T):
+    """W_k=<n_k u_k^H> per canonical trio and leg -> energy rate per leg and stress rate per leg"""
+    H=np.zeros((len(n.can),3));P=H.copy();K,N=n.K,n.N;uv=np.concatenate([n.uv,n.uv.conj()]);W=np.zeros((K,3,3),complex)
+    for t,k in enumerate(n.can):
+        for i in range(3):
+            j,l=[x for x in range(3) if x!=i];mj,ml=(k[j]+K)%N,(k[l]+K)%N;ki=(k[i]+K)%N;e=n.aid[ki,k[j]]
+            if e<0: continue
+            X=np.moveaxis(T[t],(i,j,l),(0,1,2))      # <u_k1,x u_k2,b u_k3,c>, n_{-k1,a}=2A(-k1;k2,k3)
+            w=np.einsum('abc,xbc->ax',n.A2[e],X)*(.5 if k[j]==k[l] else 1.)*(.5 if k[i] in (k[j],k[l]) else 1.)
+            H[t,i]+=4*np.real(np.trace(w));P[t,i]+=2*np.real(np.sum(uv[ki]*(w+w.conj().T)))
+            if ki<K: W[ki]+=w
+            else: W[ki-K]+=w.conj()
+    return H,P,W
+def draw(n,h,burn,T,nb,seed,amp,tag):
+    write(n,tag+'.in');c=np.array(n.can,'i4')
+    with open(tag+'.pl','wb') as f: np.array([len(c)],'i4').tofile(f);c.tofile(f)
+    subprocess.run([D+'/ext',tag+'.in',str(h),str(burn),str(T),str(nb),str(seed),str(max(1,int(.25/h))),tag+'.out',str(amp),tag+'.pl',tag+'.tr'],check=True)
+    z=np.fromfile(tag+'.out')[:-81].reshape(nb,-1);K=n.K;m=z[:,:36*K].reshape(nb,K,3,3,2,2)
+    X=np.fromfile(tag+'.tr').reshape(nb,-1,3,3,3,2);[os.remove(tag+e) for e in('.in','.out','.pl','.tr')]
+    return m[...,0,0]+1j*m[...,0,1],m[...,1,0]+1j*m[...,1,1],X[...,0]+1j*X[...,1]

@@ -1,0 +1,8 @@
+"""Two laws of a uniform ride, same variance; same pair averages at places for every swirl; different exchange.
+c1=exp(-(w a)^2/2), ride = Gaussian (1-e)V^2 plus +-sqrt(e)V ; ride 2 = Gaussian V^2, c2=c1 chi1/chi2. equal-sided trio k=1."""
+import numpy as np
+a=np.linspace(0,40,400001);w=1.
+for e,V in ((.5,1.),(.9,1.),(.9,1.05)):
+    x=V*a;chi1=np.exp(-(1-e)*x*x/2)*np.cos(e**.5*x);c1=np.exp(-w*w*a*a/2);c2=np.exp(-(w*w-e*V*V)*a*a/2)*np.cos(e**.5*x);chi2=np.exp(-x*x/2)
+    f=np.fft.rfft(np.concatenate([c2,c2[1:][::-1]])).real
+    for lam in (.2,): print(e,V,'largest difference of the pair averages',abs(c1*chi1-c2*chi2).max(),'lowest of spectrum/top',f.min()/f.max(),'exchange',np.trapezoid(np.exp(-lam*a)*c1*c1,a),np.trapezoid(np.exp(-lam*a)*c2*c2,a))

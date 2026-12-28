@@ -1,0 +1,37 @@
+from forms_b import *
+import sys
+def cell(name,nu,q,V2,mz=16,dr=(0,1),T=900,da=.1,amax=8.,modes=('P','1','2'),seed=1,cs=1.):
+    sl=(dr[0],dr[1],.05*V2) if V2 else None;n=make(1,mz,nu,1.,q,slow=sl)
+    if sl: n.L[n.slow][0,0]=-.05
+    n.C=n.C*cs;setup(n);o=[draw(n,.02 if V2<9 else .01,80,T,8,seed+i,.3,name) for i in (0,1)]
+    R=np.concatenate([x[0] for x in o]);X=np.concatenate([x[2] for x in o]);r=R.mean(0);k=n.can
+    big=np.array([bool(sl) and (n.slow in t%n.K) for t in k]);ha=[handover(n,x[2].mean(0)) for x in o]
+    H=(ha[0][0]+ha[1][0])/2;P=(ha[0][1]+ha[1][1])/2;om=(sum(np.sum(abs(ha[0][2])**2) for _ in [0]))
+    def miss(J,Ja,Jb,s): 
+        den=np.sum(Ja[s]*Jb[s]);return np.sqrt(max(0,np.sum((Ja[s]-J[s])*(Jb[s]-J[s]))/den)),np.sum(((Ja+Jb)/2)[s]*J[s])/np.sum(J[s]**2)
+    print(f"\n{name}: nu {nu} q {q} V2 {V2} c {cs} slow wave {dr[1]/mz**.5}; waves {n.K} trios {len(k)}; stress {2*np.real(np.sum(n.uv*r)):.4f}; slow energy {2*r[n.slow][0,0].real if sl else 0:.3f}; like-trio H size {np.sqrt(np.sum(H[~big]**2)):.4f} noise in H {np.sqrt(np.sum((ha[0][0]-ha[1][0])**2)/np.sum(H**2))/2:.3f}",flush=True)
+    Hs={}
+    for md in modes:
+        t=time.time();tau=solve(n,r,md[0],da,amax,ride=float(md[1:] or 0))[0];c=cum(tau,da);
+        for a in (amax/2,amax):
+            i=int(round(a/da))
+            if i>=len(c): print(f"  {md} age {a}: none");continue
+            Hm,Pm,_=handover(n,c[i]);s0=~big;Hs[md]=Hm
+            t_=f"  {md} age {a}: like trios miss H {miss(Hm,ha[0][0],ha[1][0],s0)[0]:.3f} exact/form {miss(Hm,ha[0][0],ha[1][0],s0)[1]:.3f} | miss P {miss(Pm,ha[0][1],ha[1][1],s0)[0]:.3f} ex/form {miss(Pm,ha[0][1],ha[1][1],s0)[1]:.3f} | net stress push {Pm[s0].sum():.4f} exact {P[s0].sum():.4f}"
+            if sl: t_+=f" || with slow: miss H {miss(Hm,ha[0][0],ha[1][0],big)[0]:.3f} drain {Hm[big].dot((k[0]*0+1)) .sum() if 0 else sum(Hm[t][k[t]%n.K==n.slow].sum() for t in np.where(big)[0]):.4f} exact {sum(H[t][k[t]%n.K==n.slow].sum() for t in np.where(big)[0]):.4f}"
+            print(t_)
+        print(f"     last/first size of tau {np.sum(abs(tau[-1])**2)**.5/np.sum(abs(tau[0])**2)**.5:.3f}; {time.time()-t:.0f}s",flush=True)
+if __name__=='__main__':
+    a=sys.argv[1]
+    if a=='w':
+        for V in (0,1,4,16): cell(f'w{V}',.05,.01,V)
+    if a=='s':
+        for V in (0,4,16): cell(f's{V}',.02,.004,V)
+    if a=='x':                                       # weaker exchange: more viscosity, little stirring
+        for V in (0,4,16): cell(f'x{V}',.15,.01,V,T=1500)
+    if a=='u': cell('u',.05,.01,0,modes=('P','P2','P8','2','22','28'));cell('ux',.15,.01,0,T=1500,modes=('P','P2','P8','2','22','28'))
+    if a=='b':
+        for V,nm in ((0,'x0'),(4,'x4'),(16,'x16')): cell(nm+'b',.15,.01,V,T=1500,modes=('B',))
+        for V in (0,1,4,16): cell(f'w{V}b',.05,.01,V,modes=('B',))
+        for V in (0,4,16): cell(f's{V}b',.02,.004,V,modes=('B',))
+    if a=='d': cell('x4d',.15,.01,4,T=1500,da=.05,amax=8.,modes=('P','2','B'));cell('w4d',.05,.01,4,da=.05,amax=8.,modes=('P','2','B'))

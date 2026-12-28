@@ -1,0 +1,39 @@
+from forms_h import *
+n=setup(make(1,16,.05,1.,.01,slow=(0,1,.2)));n.L[n.slow][0,0]=-.05;setup(n)
+R,W,X=draw(n,.02,60,100,4,1,.3,'t2');r=R.mean(0);Rs=signed(r);S0=source(n,Rs);k=n.can;N=n.N;I=np.tile(np.eye(3,dtype=complex),(N,1,1))
+sp=spread(n,S0);full=kernel(n,I,Rs,sp,1);selfk=kernel(n,I,Rs,sp,0);print('self against pair loss',abs(selfk-lin(sig_pairs(n,I,Rs),k,S0)).max()/abs(selfk).max())
+# foursome sum by sampling the sea: Lambda3 (Lambda3 S) , quads built on all ordered k-triples via one swirl draw
+def once(tauq,u):  # tauq: dict (k1,k2,k3)->27, u signed waves; returns dict with one leg changed
+    o={}
+    for ks,x in tauq.items():
+        for j in range(3):
+            for d in range(N):
+                for k2 in out[ks[j]].get(d,()):
+                    m=np.einsum('amc,m->ac',n.A2[n.aid[k2,d]],u[d]);y=np.moveaxis(np.tensordot(m,x,(1,j)),0,j);kk=list(ks);kk[j]=k2;kk=tuple(kk);o[kk]=o.get(kk,0)+y
+    return o
+out=[{} for _ in range(N)]
+for k2 in range(N):
+    for d in range(N):
+        s=n.sub[k2,d]
+        if s>=0 and n.aid[k2,d]>=0: out[s].setdefault(d,[]).append(k2)
+rng=np.random.default_rng(3);sl=n.slow;pick=[t for t in range(len(k)) if sl in k[t]%n.K][:1]+[2,7]
+# exact pairing by basis: sum over sea modes instead of draws
+ch={i:(np.linalg.cholesky(r[i]) if i!=sl else np.diag([np.sqrt(r[i][0,0].real),0,0]).astype(complex)) for i in range(n.K)}
+tot={t:0 for t in pick};M=40
+base={tuple(t):sp[i] for i,t in enumerate(n.Tr)}
+for s in range(M):
+    z=(rng.standard_normal((n.K,3))+1j*rng.standard_normal((n.K,3)))/2**.5;u=np.array([ch[i]@z[i] for i in range(n.K)]);u=np.concatenate([u,u.conj()])
+    o1=once(base,u)
+    for t in pick:
+        # last step only into trio t
+        kt=tuple(k[t]);acc=0
+        for j in range(3):
+            for d in range(N):
+                s2=n.sub[kt[j],d]
+                if s2<0 or n.aid[kt[j],d]<0: continue
+                kk=list(kt);kk[j]=s2;x=o1.get(tuple(kk))
+                if x is None: continue
+                m=np.einsum('amc,m->ac',n.A2[n.aid[kt[j],d]],u[d]);acc=acc+np.moveaxis(np.tensordot(m,x,(1,j)),0,j)
+        tot[t]=tot[t]+acc
+for t in pick: 
+    a=tot[t]/M;print(t,k[t],'draws/kernel projection',np.vdot(full[t],a).real/np.vdot(full[t],full[t]).real,'self only',np.vdot(full[t],selfk[t]).real/np.vdot(full[t],full[t]).real)

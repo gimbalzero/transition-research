@@ -1,0 +1,63 @@
+
+w0: nu 0.05 q 0.01 V2 0 c 1.0 slow wave 0.25; waves 19 trios 43; stress -0.2046; slow energy 0.000; noise in H 0.071
+  P age 4.0: like trios miss H 0.530 exact/form 0.672 | miss P 0.320 ex/form 0.777 | net stress push 0.0808 exact 0.0728
+  P age 8.0: like trios miss H 0.528 exact/form 0.673 | miss P 0.323 ex/form 0.775 | net stress push 0.0809 exact 0.0728
+     last/first size of tau 0.000; 3s
+forms.py:61: RuntimeWarning: overflow encountered in exp
+  Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+forms.py:61: RuntimeWarning: invalid value encountered in multiply
+  Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+forms.py:55: RuntimeWarning: invalid value encountered in matmul
+  kr=lambda a,taua,Ga:da*sum((.5 if s in(0,a) else 1.)*kernel(n,(G[a-s] if s else Ga),(G[a-s] if s else Ga)@Rs,(sp[s] if s<a else spread(n,taua)),cr) for s in range(a+1))
+   no answer beyond age 2.3000000000000003
+  S age 4.0: none
+  S age 8.0: none
+     last/first size of tau 0.082; 2s
+   no answer beyond age 2.1
+  K age 4.0: none
+  K age 8.0: none
+     last/first size of tau 0.181; 2s
+   no answer beyond age 2.0
+  H age 4.0: none
+  H age 8.0: none
+     last/first size of tau 0.127; 2s
+
+w1: nu 0.05 q 0.01 V2 1 c 1.0 slow wave 0.25; waves 20 trios 59; stress -0.2374; slow energy 0.514; noise in H 0.075
+  P age 4.0: like trios miss H 0.242 exact/form 0.867 | miss P 0.204 ex/form 0.947 | net stress push 0.0906 exact 0.0962 || with slow: miss H 0.292 drain -0.0309 exact -0.0487
+  P age 8.0: like trios miss H 0.242 exact/form 0.867 | miss P 0.204 ex/form 0.947 | net stress push 0.0906 exact 0.0962 || with slow: miss H 0.292 drain -0.0309 exact -0.0487
+     last/first size of tau 0.000; 3s
+   no answer beyond age 1.4000000000000001
+  S age 4.0: none
+  S age 8.0: none
+     last/first size of tau 0.165; 2s
+   no answer beyond age 1.6
+  K age 4.0: none
+  K age 8.0: none
+     last/first size of tau 0.324; 2s
+/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+forms.py:46: RuntimeWarning: invalid value encountered in multiply
+  w=np.real(np.sum(b.conj()*tau,(1,2,3)));q=np.real(np.sum(b.conj()*Q,(1,2,3)));M=np.zeros((n.K,n.K));y=np.zeros(n.K)
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+Traceback (most recent call last):
+  File "run.py", line 26, in <module>
+    for V in (0,1,4,16): cell(f'w{V}',.05,.01,V)
+                         ~~~~^^^^^^^^^^^^^^^^^^^
+  File "run.py", line 14, in cell
+    t=time.time();tau,h=solve(n,r,md,da,amax);c=cum(tau,da);
+                        ~~~~~^^^^^^^^^^^^^^^^
+  File "forms.py", line 61, in solve
+    Ga=hh(hp)[:,None,None]*E[-1];Q=kr(a+1,tp,Ga);rp=rates(tp,Q);hp=h[a]*np.exp(-da/2*(r[a]+rp))
+                                                    ~~~~~^^^^^^
+  File "forms.py", line 52, in rates
+    return np.linalg.lstsq(M,y,rcond=1e-10)[0]
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2539, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/transition-research/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
