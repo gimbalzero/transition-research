@@ -1,0 +1,15 @@
+from pr import *
+import time
+def ramp(n,Q,es=(.1,.2,.35,.5,.7,.85,1.),G=None,C=None,**k):
+    for e in es:
+        s=Pr(n,eps=e,**k);t=time.time();G,C,Qo=s.solve(Q=Q,G=G,C=C,it=150,mix=.4)
+        print('  eps',e,'d %.1e it %d early %.1e uv %.4f %.0fs'%(s.d,s.it,s.early,uv(n,C[:,0]),time.time()-t),flush=True)
+        if not s.d<1e-3: return s,None,None
+    return s,G,C
+if __name__=='__main__':
+    n=make(1,1,.03,1.,.002);Q=np.array([.002*np.eye(3)+0j]*6)
+    s,G,C=ramp(n,Q)
+    if G is not None:
+        R=C[:,0];print('S6 %+.4f'%(uv(n,R)/-.3607-1))
+        bal=[2*np.real(np.trace(n.L[k]@R[k]))+np.trace(Q[k]).real for k in range(s.K)];h=s.rows(G,C);bw=np.zeros(s.K);np.add.at(bw,n.P[:,0],h)
+        print(np.round(bw,5),np.round(-np.array(bal),5),'%.1e'%h.sum());np.savez('S6.npz',G=G,C=C)

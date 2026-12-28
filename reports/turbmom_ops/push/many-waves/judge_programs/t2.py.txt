@@ -1,0 +1,7 @@
+from pilot import *
+import sys
+def go(m,q,T,h,sg,nu=.02,nb=16,seed=11):
+    n=make(m,m,nu,1.,q,sgn=sg);o=run(n,h,100,T,nb,seed,.3/m**.5);R=o[0]
+    uv=2*np.real(np.einsum('kab,tkab->t',n.uv,R));E=2*np.real(np.einsum('tkaa->t',R));Om=(o[2].sum((1,2)).mean()/(E.mean()/2))**.5
+    print(f"m2={m} q={q} sg={sg} T={T} h={h} E {E.mean():.3f} min/max batch {E.min():.3f} {E.max():.3f} uv {uv.mean():.4f} s {uv.std(ddof=1)/nb**.5:.4f} Om {Om:.3f} sps {o[4]:.0f}",flush=True)
+for a in eval(sys.argv[1]): go(*a)

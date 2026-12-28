@@ -1,0 +1,14 @@
+from pr import *
+import time,sys
+n=make(1,1,.03,1.,.002);Q=np.array([.002*np.eye(3)+0j]*6);Rx=np.load('S6x.npy')
+z=np.load('S6.npz')
+def go(nk,N,da,G,C,mix=.4,it=200,tol=1e-5):
+    s=Pr(n,da=da,nk=nk,N=N);t=time.time()
+    if G is None: f=np.exp(-.89*s.t)[None,:,None,None];G=s.Gr*f;C=np.einsum('kaij,kjl->kail',G,Rx)
+    elif G.shape[1]<N: p=N-G.shape[1];G=np.pad(G,((0,0),(0,p),(0,0),(0,0)));C=np.pad(C,((0,0),(0,p),(0,0),(0,0)))
+    G,C,Qo=s.solve(Q=Q,G=G,C=C,it=it,mix=mix,tol=tol)
+    print(nk,N,da,'d %.1e it %d early %.1e uv %.4f %+.4f |G| at age 12.8, 50: %.3f %.3f  %.0fs'%(s.d,s.it,s.early,uv(n,C[:,0]),uv(n,C[:,0])/-.3607-1,abs(G[:,int(12.8/da)]).max(),abs(G[:,int(50/da)]).max(),time.time()-t),flush=True)
+    return s,G,C
+s,G,C=go(256,2048,.05,z['G'],z['C'],it=60)
+s,G,C=go(512,2048,.05,G,C,it=100);np.savez('S6b.npz',G=G,C=C)
+s,G,C=go(1024,4096,.05,G,C,it=80);np.savez('S6c.npz',G=G,C=C)

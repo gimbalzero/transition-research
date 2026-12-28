@@ -1,0 +1,10 @@
+from pilot import *
+def J(n,h,burn,T,nb,seed,amp):
+    write(n,'z.in');rw=np.array([i for i,C in enumerate(n.C) for _ in range(np.count_nonzero(C))],'i4')
+    with open('rows.bin','wb') as f: np.array([len(n.P)],'i4').tofile(f);rw.tofile(f)
+    subprocess.run(['./exh','z.in',str(h),str(burn),str(T),str(nb),str(seed),str(int(.5/h)),'z.out',str(amp)],check=True)
+    return np.fromfile('h.out').reshape(nb,len(n.P))
+for m,q,T,sg in ((4,.004,2000,None),(20,.004,120,None),(40,.004,100,None),(40,.004,100,1),(40,0.,100,None)):
+    t=time.time();n=make(m,m,.02,1.,q,sgn=sg);h=J(n,.02,60,T,8,7,.3/m**.5)
+    a,b=h[::2].mean(0),h[1::2].mean(0);s2=(a*b).sum();no=((a-b)**2).sum()/2;j=np.sort(h.mean(0)**2)[::-1];c=np.cumsum(j)/j.sum()
+    print(m,q,sg,'rows',len(a),'noise^2/signal^2 of a half of time',T/2,'x16: %.3f'%(no/s2),'rows holding half of sum J2:',np.searchsorted(c,.5)+1,'%.0fs'%(time.time()-t),flush=True)

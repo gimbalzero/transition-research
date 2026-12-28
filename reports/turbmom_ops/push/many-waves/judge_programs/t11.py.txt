@@ -1,0 +1,7 @@
+import re
+src=open('t10.py').read().split('for m,q,T,sg')[0];exec(src)
+for m,q,T,sg,TT in ((40,.004,160,None,2000),(20,.004,160,None,5000)):
+    n=make(m,m,.02,1.,q,sgn=sg);h=J(n,.02,40,T,8,9,.3/m**.5);a,b=h[::2].mean(0),h[1::2].mean(0);sig=(a*b).sum()
+    c=[(h[2*i]-h[2*i+1])/2**.5 for i in range(4)];pr=[(c[i]*c[j]).sum() for i in range(4) for j in range(i)]
+    v=np.mean([(x*x).sum() for x in c]);f=(T/8)/TT
+    print(m,'half',TT,'noise/signal %.3f'%(v*f/sig),'s of d^2 from noise alone %.5f'%(np.sqrt(np.mean(np.square(pr)))*f/sig),'independent-row value %.5f'%(v*f/sig/np.sqrt((sum(np.square(x) for x in c)/4).sum()**2/np.square(sum(np.square(x) for x in c)/4).sum())),flush=True)

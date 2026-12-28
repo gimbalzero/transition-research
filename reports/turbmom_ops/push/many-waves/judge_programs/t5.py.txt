@@ -1,0 +1,12 @@
+from pr import *
+from pilot import run
+import time
+n=make(1,1,.03,1.,.002);o=run(n,.02,200,20000,16,5,.2,'q');Rs=o[0];Rx=Rs.mean(0);Rx=(Rx+Rx.conj().transpose(0,2,1))/2;Om=(o[2].sum((1,2)).mean()/(np.einsum('kaa->',Rx).real))**.5
+u=[uv(n,r) for r in Rs];print('draws',uv(n,Rx),np.std(u,ddof=1)/4,'Om',Om,flush=True);np.save('S6x.npy',Rx)
+for nk,N,da in ((256,2048,.05),):
+    s=Pr(n,da=da,nk=nk,N=N);Q=np.array([.002*np.eye(3)+0j]*6)
+    f=np.exp(-Om*s.t)[None,:,None,None];G=s.Gr*f;C=np.einsum('kaij,kjl->kail',G,Rx)
+    for mix,it in ((.2,60),(.4,250)):
+        t=time.time();G,C,Qo=s.solve(Q=Q,G=G,C=C,it=it,mix=mix,verb=True);print(nk,N,da,mix,'d %.1e it %d early %.1e uv %.4f %+.4f %.0fs'%(s.d,s.it,s.early,uv(n,C[:,0]),uv(n,C[:,0])/-.3607-1,time.time()-t),flush=True)
+        if not s.d<1: break
+np.savez('S6.npz',G=G,C=C)

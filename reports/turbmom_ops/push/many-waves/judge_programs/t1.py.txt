@@ -1,0 +1,21 @@
+from build import *
+# own check: energy per trio leg-by-leg; brute count; symmetry; twin
+def rowsum(n,u):
+    K=len(n.hv);U=np.concatenate([u,u.conj()]);d={}
+    sig=n.hv+[(-a,-g) for a,g in n.hv]
+    for P,C in zip(n.P,n.C):
+        h=2*np.real(np.einsum('abc,a,b,c',C,U[P[0]].conj(),U[P[1]],U[P[2]]))
+        k=sig[P[0]];t=tuple(sorted([(-k[0],-k[1]),sig[P[1]],sig[P[2]]]));t=min(t,tuple(sorted((-a,-b) for a,b in t)))
+        d.setdefault(t,[]).append((h,P[0],P[1]==P[2]))
+    return d
+r=np.random.default_rng(3)
+for m,sg in ((1,None),(4,None),(4,5),(10,None),(20,None),(40,None)):
+    n=make(m,m,.02,1.,.004,sgn=sg);K=len(n.hv);u=r.normal(size=(K,3))+1j*r.normal(size=(K,3));d=rowsum(n,u)
+    worst=max(abs(sum(x[0] for x in v))/max(max(abs(x[0]) for x in v),1e-9) for v in d.values() if max(abs(x[0]) for x in v)>1e-9)
+    s=set(n.hv)|{(-a,-g) for a,g in n.hv}
+    bf=set()
+    for a in s:
+        for b in s:
+            c=(-a[0]-b[0],-a[1]-b[1])
+            if c in s: t=tuple(sorted([a,b,c]));bf.add(min(t,tuple(sorted((-x,-y) for x,y in t))))
+    print(m,sg,'waves',K,'trios',len(d),'brute',len(bf),'legs per trio',sorted(set(len(v) for v in d.values())),'selfpair',sum(any(x[2] for x in v) for v in d.values()),'leak %.1e'%worst,'share kx=0 %.2f'%np.mean([a==0 for a,g in n.hv]),'min kx>0 %.2f'%(n.al*min(a for a,g in n.hv if a>0)),'slowest loss of L %.4f'%-max(np.linalg.eigvals(L).real.max() for L in n.L))

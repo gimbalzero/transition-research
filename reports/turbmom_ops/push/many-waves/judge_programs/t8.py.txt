@@ -1,0 +1,26 @@
+from pr import *
+import scipy.linalg as sl
+print('uncoupled answer |e^(La)| max entry')
+for m,nu in ((4,.02),(10,.02),(40,.02),(40,.015),(4,.03)):
+    n=make(m,m,nu,0. if (m,nu)==(4,.03) else 1.,0.)
+    f=lambda a:max(abs(sl.expm(L*a)).max() for L in n.L)
+    print(m,nu,[ (a,'%.1e'%f(a)) for a in (12.8,102.4,204.8,409.6,819.2)])
+# control 3 : linear trio solve vs age integral, size 4, any R (take LR+RL^H=-q)
+n=make(4,4,.02,1.,.004);s=Pr(n,N=16);K=s.K
+R=np.array([s.lyap(k,.004*np.eye(3)+0j) for k in range(K)]);Rf=np.concatenate([R,R.conj()]);Lf=np.concatenate([n.L,n.L.conj()]);cj=s.cj
+def X(l,mode,da=.05,A=12.8):
+    # stationary: X=<uuu>; source Sx = 2A RR on each leg; (L1+L2+L3)X=-Sx
+    Sx=0
+    for (i,j,m),sub in (((0,1,2),'abc'),((1,2,0),'bca'),((2,0,1),'cab')):
+        a,b,c=l[i],l[j],l[m];Sx=Sx+2*np.einsum('%syz,%sy,%sz->abc'%tuple(sub),s.A[a,cj(b)],Rf[b],Rf[c])
+    I=np.eye(3);M=np.kron(np.kron(Lf[l[0]],I),I)+np.kron(np.kron(I,Lf[l[1]]),I)+np.kron(np.kron(I,I),Lf[l[2]])
+    if mode==0: return np.linalg.solve(M,-Sx.reshape(27)).reshape(3,3,3)
+    e,V=np.linalg.eig(M);c=np.linalg.solve(V,Sx.reshape(27));nst=int(round(A/da));t=np.arange(nst+1)*da;w=np.ones(nst+1)*da;w[0]/=2;w[-1]/=2
+    return (V@(c*(np.exp(np.outer(t,e)).T@w))).reshape(3,3,3)
+def tot(mode,**k):
+    o=[]
+    for P,C in zip(n.P,n.C): o.append(2*np.real(np.einsum('abc,abc',C,X((cj(P[0]),P[1],P[2]),mode,**k))))
+    return np.array(o)
+ex=tot(0)
+for A,da in ((12.8,.05),(25.6,.05),(102.4,.05),(300,.05),(300,.025)):
+    a=tot(1,A=A,da=da);print('control 3 ages to',A,'step',da,'rms miss of exchange %.4f'%(np.linalg.norm(a-ex)/np.linalg.norm(ex)),flush=True)

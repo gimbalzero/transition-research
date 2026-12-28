@@ -1,0 +1,83 @@
+# own pair solver on build.py nets. frequency turns. stored c = 2A (p!=q), A (p==q): one row per unordered pair
+from build import *
+class Pr:
+    def __init__(s,n,da=.05,nk=256,N=2048,eps=1.,V=0.):
+        s.n=n;s.da=da;s.nk=nk;s.N=N;s.M=2*N;s.K=len(n.hv);s.V=V
+        s.om=2*np.pi*np.fft.fftfreq(s.M,da);sig=n.hv+[(-a,-g) for a,g in n.hv];s.idx={w:i for i,w in enumerate(sig)};s.sig=sig
+        K=s.K;nw=2*K;s.A=np.zeros((nw,nw,3,3,3),complex);s.has=np.zeros((nw,nw),bool)   # A[k,p] with q=k-p, symmetric form
+        cj=lambda i:(i+K)%nw
+        s.cj=cj
+        for P,C in zip(n.P,n.C):
+            k,p,q=P;a=eps*(C if p==q else C/2)
+            for kk,pp,qq,aa in ((k,p,q,a),(cj(k),cj(p),cj(q),a.conj())):
+                s.A[kk,pp]=aa;s.has[kk,pp]=True
+                if p!=q: s.A[kk,qq]=aa.transpose(0,2,1);s.has[kk,qq]=True
+        s.q=lambda k,p:s.idx[(sig[k][0]-sig[p][0],sig[k][1]-sig[p][1])]
+        t=np.arange(N)*da;s.t=t;s.L=n.L
+        s.Gr=np.zeros((K,N,3,3),complex)
+        for k in range(K):
+            e,Vv=np.linalg.eig(n.L[k]);s.Gr[k]=np.einsum('ij,aj,jk->aik',Vv,np.exp(np.outer(t,e)),np.linalg.inv(Vv))
+        s.Gh=np.linalg.inv(-1j*s.om[None,:,None,None]*np.eye(3)-n.L[:,None])
+        # Lyapunov op per k: L X + X L^H
+        s.Ly=[np.kron(n.L[k],np.eye(3))+np.kron(np.eye(3),n.L[k].conj()) for k in range(K)]
+    def lyap(s,k,Q): return np.linalg.solve(s.Ly[k],-Q.reshape(9)).reshape(3,3)
+    def ft(s,f):
+        w=np.concatenate([f,np.zeros((s.M-len(f),3,3))]);return (np.fft.ifft(w,axis=0)*s.M-.5*f[0])*s.da
+    def turn(s,G,C,R=None,Q=None):
+        K=s.K;nk=s.nk;Gf=np.concatenate([G[:,:nk],G[:,:nk].conj()]);Cf=np.concatenate([C[:,:nk],C[:,:nk].conj()])
+        Gn=np.zeros_like(G);Cn=np.zeros_like(C);Qo=np.zeros((K,3,3),complex);W=np.zeros((K,3,3),complex);s.early=0;s.neg=0;s.negarea=np.zeros(K)
+        for k in range(K):
+            S=np.zeros((nk,3,3),complex);D=S.copy()
+            for p in range(2*K):
+                if not s.has[k,p]: continue
+                q=s.q(k,p);A=s.A[k,p]
+                X=np.einsum('ibc,abd,ace->aide',A,Cf[p],Cf[q],optimize=True)
+                D+=2*np.einsum('aide,jde->aij',X,A.conj(),optimize=True)
+                A2=s.A[p,s.cj(q)]                      # A^p(-q,k)
+                S+=4*np.einsum('ibc,abd,ace,dej->aij',A,Gf[p],Cf[q],A2,optimize=True)
+            if s.V:
+                v=(s.V*s.sig[k][0]*s.n.al)**2
+                Sx=np.zeros((s.N,3,3),complex);Sx[:nk]=S;S=Sx-v*G[k];Dx=np.zeros((s.N,3,3),complex);Dx[:nk]=D;D=Dx+v*C[k]
+            Sh=s.ft(S);Dh=s.ft(D);Dh=Dh+Dh.conj().transpose(0,2,1)
+            g=np.linalg.inv(-1j*s.om[:,None,None]*np.eye(3)-s.L[k]-Sh);gH=g.conj().transpose(0,2,1);dw=1/(s.M*s.da)
+            if Q is None:
+                # int g Q g^H = known tail: use Gr part exactly:  X0(Q)=lyap ; rest numeric
+                cD=(g@Dh@gH).sum(0)*dw
+                T=np.einsum('wia,wjb->ijab',g,g.conj(),optimize=True)*dw-np.einsum('wia,wjb->ijab',s.Gh[k],s.Gh[k].conj(),optimize=True)*dw
+                T=T.reshape(9,9)+np.linalg.solve(s.Ly[k],-np.eye(9))
+                q_=np.linalg.solve(T,(R[k]-cD).reshape(9)).reshape(3,3);q_=(q_+q_.conj().T)/2
+            else: q_=Q[k]
+            Qo[k]=q_;c=g@(q_+Dh)@gH
+            ev=np.linalg.eigvalsh((c+c.conj().transpose(0,2,1))/2);s.negarea[k]=-np.minimum(ev,0).sum()/abs(ev).sum()
+            gi=np.fft.fft(g-s.Gh[k],axis=0)*dw;s.early=max(s.early,abs(gi[s.N+s.N//2:]).max());Gn[k]=s.Gr[k]+gi[:s.N]
+            R0=s.lyap(k,q_);c0=s.Gh[k]@q_@s.Gh[k].conj().transpose(0,2,1)
+            Cn[k]=s.Gr[k]@R0+(np.fft.fft(c-c0,axis=0)*dw)[:s.N]
+        return Gn,Cn,Qo
+    def solve(s,R=None,Q=None,G=None,C=None,tol=1e-7,it=300,mix=.5,keep=7,verb=False):
+        if G is None:
+            G=s.Gr.copy();RR=R if R is not None else np.array([s.lyap(k,Q[k]) for k in range(s.K)]);C=np.einsum('kaij,kjl->kail',G,RR)
+        h=[]
+        for i in range(it):
+            Gn,Cn,Qo=s.turn(G,C,R,Q);sc=abs(C[:,0]).max((1,2))[:,None,None,None]+1e-12
+            d=max(abs(Gn-G).max(),(abs(Cn-C)/sc).max())
+            if verb and i%10==0: print(i,'%.2e'%d,flush=True)
+            if d<tol or not np.isfinite(d) or d>1e4: break
+            x=np.concatenate([G.ravel(),(C/sc).ravel()]);f=np.concatenate([Gn.ravel(),(Cn/sc).ravel()])-x;sc0=sc
+            h.append((x,f));h=h[-keep:]
+            if len(h)>1 and i>4 and d<.5:
+                dF=np.array([f-a[1] for a in h[:-1]]);dX=np.array([x-a[0] for a in h[:-1]]);Mx=np.real(dF.conj()@dF.T);gm=np.linalg.solve(Mx+1e-12*np.trace(Mx)*np.eye(len(Mx)),np.real(dF.conj()@f));xn=x+mix*f-gm@(dX+mix*dF)
+            else: xn=x+mix*f
+            z=G.size;G=xn[:z].reshape(G.shape);C=xn[z:].reshape(C.shape)*sc0
+        s.d=d;s.it=i;return G,C,Qo
+    def rows(s,G,C):
+        "exchange on wave k from each stored row, 2Re sum c <up uq uk*>, by the plan's X with cyclic legs"
+        nk=s.nk;w=np.ones(nk)*s.da;w[0]/=2;Gf=np.concatenate([G[:,:nk],G[:,:nk].conj()]);Cf=np.concatenate([C[:,:nk],C[:,:nk].conj()]);o=[];cj=s.cj
+        for P,Cc in zip(s.n.P,s.n.C):
+            k,p,q=P;l=(cj(k),p,q);X=0          # X_abc=<u_-k,a u_p,b u_q,c>
+            for (i,j,m),sub in (((0,1,2),'abc'),((1,2,0),'bca'),((2,0,1),'cab')):
+                a,b,c=l[i],l[j],l[m]
+                X=X+2*np.einsum('t,t%sx,xyz,t%sy,t%sz->abc'%tuple(sub),w,Gf[a],s.A[a,cj(b)],Cf[b],Cf[c],optimize=True)
+            o.append(2*np.real(np.einsum('abc,abc',s.eps_(Cc),X)))
+        return np.array(o)
+    def eps_(s,c): return c
+def uv(n,R): return 2*np.real(np.einsum('kab,kab',n.uv,R))
