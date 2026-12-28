@@ -1,0 +1,6 @@
+# collect3.sh.txt SCRATCH : 16+16 runs (st3, st5), the watches to 1000 (st4, st6) into runs3.log.txt; guard lines into guard3.log.txt
+S=$1
+{ echo "# 16+16 runs and the watches to 1000: every run's own log.  Truncated true flow: lives/dies only.  Guard lines: guard3.log.txt"
+  for f in $S/st3/*.log $S/st4/*.log $S/st5/*.log $S/st6/*.log; do [ -f $f ] || continue; echo "== $(basename $(dirname $f)) $(basename $f .log)"; grep -v '^row guard' $f | awk -v t="$f" '{ if (t ~ /_true_/) { if ($1=="trace") next; sub(/; over the second half.*/, "") } print }'; done; } > runs3.log.txt
+{ echo "# the row guard's lines of these runs, bulk Reynolds numbers blanked (--)"
+  cat $S/st[3-6]/*.guard 2>/dev/null | sed -E 's/Re_b [0-9.eE+-]+,/Re_b --,/'; } > guard3.log.txt
