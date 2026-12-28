@@ -1,0 +1,11 @@
+"""checks.py FLOW: at V = 4, 8 step halved and last age doubled; starts 'lin' and 'flat'; V=16 (S)"""
+import sys,testA
+f=sys.argv[1]
+def go(V,start,fd,fa,prev,tag):
+    i=testA.main(f,V,start,fd,fa,prev,tag=tag);testA.show(f,i)
+for V in (4,8):
+    p=f'V{V}_up_d1_a1'
+    go(V,'flat',2.,1.,p,f'V{V}_flat_d2_a1'); go(V,'flat',1.,2.,p,f'V{V}_flat_d1_a2')
+for V in (1,4,8): go(V,'lin',1.,1.,'V0_base_d1_a1',f'V{V}_lin_d1_a1')
+for V,p in ((1,'V0_base_d1_a1'),(2,'V1_up_d1_a1')): go(V,'flat',1.,1.,p,f'V{V}_flat_d1_a1')
+if f=='S': go(16,'up',1.,1.,'V8_up_d1_a1','V16_up_d1_a1')

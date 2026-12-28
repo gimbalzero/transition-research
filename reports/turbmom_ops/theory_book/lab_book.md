@@ -2340,3 +2340,12 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 - **What broke.** The reading "alive from 50" at 8+8 motions: at 12+12 Re_tau 60 is no longer sure.
 - **What it taught.** A living state with no stirring is there at 90; the resolution across the channel moves where it begins.
 (`push/walls-by-copies/page.md`; goes to a judge.)
+
+## A given ride and a uniform slip in the pair closure (Frauke, 28 December 2026)
+**Question.** Does the pair closure change its answer under a ride that changes nothing, and does it push on a uniform slip?
+**Reasoning.** A ride k_i k_j V_ij drops out of the linear balance identically, so it acts only by cutting the exchange; if the stress is then held by exchange of size R^2/V, R ∝ V. A slip: d<u u^H> = i(p.a) int(C G^H - G C^H).
+**Outcome.** Stress and energy grow as V^.96 (exact: V^0); exact flow unchanged. No net force on a slip; a local false force ∝ cos 2y, zero unsheared.
+**Label.** PROVISIONAL, one hand, size 4, made-up stirring.
+**What broke.** "A given ride may leave this model's answers nearly alone."
+**What it taught.** (1) The balance's stress ∝ V holds, with fixed viscosity. (2) The closure has a second, near-linear answer in stirred flow, so "which solution" is a live choice. (3) Momentum protects the total force, not the local one.
+(`push/pairs-ride-tests/page.md`; goes back to the judge of `push/pairs-high-speed/`.)

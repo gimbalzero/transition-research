@@ -1,0 +1,9 @@
+import mw,numpy as np,scipy.linalg as sl
+for name in ('S','U'):
+    n,c=mw.cell(name,4)
+    qs=[None] if name=='S' else [5e-5,2e-4]
+    for q in qs:
+        v=n.q*n.keep if q is None else np.full((len(n.hv),3),q/np.sqrt(16))
+        R=np.array([sl.solve_continuous_lyapunov(n.L[k],-np.diag(v[k]).astype(complex)) for k in range(len(n.hv))])
+        print(name,q,'linear uv',mw.uv_of(n,R),'E',mw.E_of(R).sum(),'max Re eig',max(np.linalg.eigvals(n.L[k]).real.max() for k in range(len(n.hv))))
+print([ (a*n.al,g*n.ga) for a,g in n.hv])

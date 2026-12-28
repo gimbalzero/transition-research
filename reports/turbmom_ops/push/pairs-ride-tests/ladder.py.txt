@@ -1,0 +1,7 @@
+"""ladder.py FLOW: V = 1,2,4,8 continued upward (start 'up'), each also with step halved and last age doubled"""
+import sys,testA
+f=sys.argv[1];prev='V0_base_d1_a1'
+for V in (1,2,4,8):
+    tag=f'V{V}_up_d1_a1';i=testA.main(f,V,'up',1.,1.,prev);testA.show(f,i)
+    if 'uv' not in i: break
+    prev=tag

@@ -1,0 +1,90 @@
+"""test 0: does the pair closure put a force on a uniform slip? State: pairs' own settled G, C (loop closed, size 4).
+(1) by the formula: du_p = -i(p.a) int G_p u_p  =>  d<u_p u_p^H> = i (p.a) M_p,  M_p = int (C G^H - G C^H) da.
+    d<u_i u_j>(y) = sum_p 2 Re[...], force on the slip f_i(y) = -d/dy d<u_i v>.
+(2) through Sig of a very long wave kappa: 4 sum_p A^kappa(p,kappa-p) G_p C_{kappa-p} A^p(p-kappa,kappa), with C_{kappa-p} -> C_{-p}
+    (the sea taken smooth in wave number), couplings at the true wave numbers. Entry [m, uniform slip], m = cos(m y).
+  test0.py TAG S da_factor"""
+import sys,os,json,numpy as np
+from math import pi,sqrt
+import mw,build,ride,testA
+tag,S,fd=sys.argv[1],float(sys.argv[2]),float(sys.argv[3])
+n=build.make(4,4,.02,S,.004);tri=mw.Tri(n);K=tri.K;Q=n.q[:,:,None]*np.eye(3,dtype=complex)
+da,age,N=.05/fd,25.6,int(8192*fd);na=int(round(age/da))
+P=ride.Ride(tri,da=da,nage=na,nfft=N,gam=1.0);R0=np.array([np.eye(3)*.125]*K,complex)
+fn=f'res/t0_{tag}.npz'
+if os.path.exists(fn): z=np.load(fn);G,C=z['G'],z['C']
+else:
+    G0,C0=P.start(R0,'decay',1.4);G,C,_,i=P.solve(G0,C0,Q=Q,tol=1e-7,itmax=600,save=fn+'.ck.npz')
+    assert G is not None,i;np.savez(fn,G=G,C=C);print('solve',i['it'],'turns, change %.1e, early %.1e'%(i['d'],i['early']))
+r=C[:,0];uv=mw.uv_of(n,(r+r.conj().transpose(0,2,1))/2);E=float(mw.E_of(r).sum());urms=sqrt(E)
+print(f'tag {tag} S {S} da {da} : <uv> {uv:.5f}  E {E:.4f}')
+wt=np.full(P.na,da);wt[0]*=.5;wt[-1]*=.5
+GH=G.conj().transpose(0,1,3,2);CH=C.conj().transpose(0,1,3,2)
+M=np.einsum('a,kaij->kij',wt,C@GH-G@CH)
+kv=np.array([(a*n.al,g*n.ga) for a,g in n.hv])
+print('max |M| %.4f  (M = 0 if C = G R)'%abs(M).max(),' max |M|/(max|int C G^H|) %.3f'%(abs(M).max()/abs(np.einsum('a,kaij->kij',wt,C@GH)).max()))
+# (1) flux change on a fine y grid, per unit slip
+ys=np.linspace(0,pi,65)
+Yg,Wg=build.Y.copy(),build.WT.copy()
+def shapes_at(y,kx,kz):
+    """the three swirls of wave k on grid y, normalised as in build.py (mean of |f|^2 over 0..pi is 1)"""
+    kk=kx*kx+kz*kz;k=sqrt(kk);f=np.zeros((3,3,len(y)),complex);d=f.copy()
+    for a,m in ((0,0),(1,1)):
+        c,s=np.cos(m*y),np.sin(m*y);nn=1 if m==0 else sqrt(2)
+        f[a,0]=kz/k*c*nn;f[a,2]=-kx/k*c*nn;d[a,0]=-m*kz/k*s*nn;d[a,2]=m*kx/k*s*nn
+    c,s=np.cos(y),np.sin(y);q=1j/kk;nn=1/sqrt((1+1/kk)/2)
+    f[2,1]=s*nn;d[2,1]=c*nn;f[2,0]=q*kx*c*nn;f[2,2]=q*kz*c*nn;d[2,0]=-q*kx*s*nn;d[2,2]=-q*kz*s*nn
+    return f,d
+assert abs(shapes_at(Yg,.5,1.)[0]-build.shapes(.5,1.)[0]).max()<1e-12
+def dtau(ax,az,y):
+    T=np.zeros((3,3,len(y)));T0=np.zeros((3,3,len(y)));D=np.zeros((3,len(y)))
+    for k,(kx,kz) in enumerate(kv):
+        f,d=shapes_at(y,kx,kz);pa=kx*ax+kz*az;X=1j*pa*M[k]
+        T+=2*np.real(np.einsum('biy,bc,cjy->ijy',f,X,f.conj()))
+        D+=2*np.real(np.einsum('biy,bc,cy->iy',d,X,f[:,1].conj())+np.einsum('biy,bc,cy->iy',f,X,d[:,1].conj()))  # d/dy <u_i v>
+        rk=(r[k]+r[k].conj().T)/2;T0+=2*np.real(np.einsum('biy,bc,cjy->ijy',f,rk,f.conj()))
+    return T,-D,T0
+for name,a in (('x',(1,0)),('z',(0,1))):
+    T,F,T0=dtau(*a,ys);i=0 if name=='x' else 2
+    print(f'slip along {name}: at y/pi = 0, 1/8, 1/4, 3/8, 1/2, 3/4')
+    j=[0,8,16,24,32,48]
+    print('   mean <uv>(y)              ',' '.join('%+.4f'%T0[0,1,m] for m in j))
+    print(f'   d<u_{name} v>(y) per unit slip',' '.join('%+.4f'%T[i,1,m] for m in j))
+    print(f'   force on the slip f_{name}(y)  ',' '.join('%+.4f'%F[i,m] for m in j))
+    print('   net force (mean of f over the height) %.2e   max|d<uv>|*u_rms/|<uv>| %.3f   max|f| %.4f'%(
+        (F[i,:-1].mean()+F[i,1:].mean())/2, abs(T[i,1]).max()*urms/abs(uv), abs(F[i]).max()))
+    print('   largest change of <u_i u_j> over the height per unit slip: '+', '.join(f'{"uvw"[p]}{"uvw"[q]} {abs(T[p,q]).max():.4f}' for p,q in ((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))))
+# (2) long wave through Sig
+def coup(Fi,p,q):
+    """A_i,bc (symmetric) of -(u.grad)u projected on Fi; p,q = (f,d,k)"""
+    def half(a,b):
+        fp,dp,_=a;fq,dq,kq=b;g=1j*(kq[0]*fp[:,0]+kq[1]*fp[:,2])
+        return -np.einsum('y,acy,by,ecy->abe',Wg,Fi.conj(),g,fq)-np.einsum('y,acy,by,ecy->abe',Wg,Fi.conj(),fp[:,1],dq)
+    return (half(p,q)+half(q,p).transpose(0,2,1))/2
+def longshapes(kap):
+    e=np.array([kap[1],0,-kap[0]])/np.hypot(*kap);f=np.zeros((5,3,16),complex);d=f.copy()
+    for m in range(5):
+        nn=1 if m==0 else sqrt(2)
+        f[m]=np.outer(e,np.cos(m*Yg))*nn;d[m]=-np.outer(e,m*np.sin(m*Yg))*nn
+    return f,d,e
+def rates(kap):
+    f,d,e=longshapes(kap);Sig=np.zeros((5,P.na),complex)
+    slip=(f[:1],d[:1],kap)
+    for k,pk in enumerate(kv):
+        for sg in (1,-1):
+            p=sg*pk;q=kap-p
+            fp,dp=shapes_at(Yg,*pk);
+            if sg<0: fp,dp=fp.conj(),dp.conj()
+            fm,dm=shapes_at(Yg,*(sg*(pk-sg*kap)))            # basis of -q = p-kappa, continuous with the sea wave p
+            if sg<0: fm,dm=shapes_at(Yg,*(pk+kap));fm,dm=fm.conj(),dm.conj()
+            Ak=coup(f,(fp,dp,p),(fm.conj(),dm.conj(),q))      # long wave receives (p, q)
+            B=coup(fp,(fm,dm,-q),slip)                        # wave p receives (-q, slip)
+            Gp=G[k] if sg>0 else G[k].conj();Cq=C[k].conj() if sg>0 else C[k]
+            Sig+=4*np.einsum('mbc,abh,acg,hgj->ma',Ak,Gp,Cq,B,optimize=True)
+    return Sig@wt,e
+for direction in ((0.,1.),(1.,0.),(1.,1.)):
+    for size in (.02,.01,.005):
+        kap=np.array(direction)/np.linalg.norm(direction)*size;s,e=rates(kap)
+        T,F,_=dtau(e[0],e[2],ys)
+        proj=[np.trapezoid((e[0]*F[0]+e[2]*F[2])*np.cos(m*ys)*(1 if m==0 else sqrt(2)),ys)/pi for m in range(5)]
+        print(f'kappa dir {direction} size {size}: rate into cos(my), m=0..4 '+' '.join('%+.5f%+.5fi'%(z.real,z.imag) for z in s)+' | formula '+' '.join('%+.5f'%v for v in proj))

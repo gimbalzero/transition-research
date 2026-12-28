@@ -1,0 +1,57 @@
+"""test A: given ride, loop closed. testA.py FLOW TAG V [start] [da_factor] [age_factor]
+FLOW S (q=.004), U5 (stirring .00005), U0 (none). size 4. V = rms of the ride vector (x,z; V_x^2=V_z^2=V^2/2) in units of
+sqrt(<|u|^2>) of the V=0 pair answer of that flow. start: up (R of the previous V times V/Vprev), flat (R of previous V), lin."""
+import os,sys,json,time
+import mw,ride,numpy as np,scipy.linalg as sl
+Q_={'S':('S',None),'U5':('U',5e-5),'U0':('U',0.)}
+def setup(flow):
+    name,q=Q_[flow];n,c=mw.cell(name,4);tri=mw.Tri(n)
+    v=n.q*n.keep if q is None else np.full((tri.K,3),q/4)
+    return n,c,tri,v[:,:,None]*np.eye(3,dtype=complex)
+def numerics(V,E0,fd,fa):
+    if V==0: da,age,pad=.05,25.6,16
+    else:
+        sig=V*np.sqrt(E0*2); da=.05
+        while da*sig>.4: da/=2
+        age,pad=12.8,16
+    da/=fd; age*=fa; na=int(round(age/da)); N=1
+    while N<pad*na: N*=2
+    return da,na,N
+def res(flow,tag): return f'res/{flow}_{tag}.npz'
+def main(flow,V,start,fd=1.,fa=1.,prev=None,tag=None,maxsec=None):
+    os.makedirs('res',exist_ok=True);tag=tag or f'V{V:g}_{start}_d{fd:g}_a{fa:g}';fn=res(flow,tag)
+    if os.path.exists(fn): return json.loads(str(np.load(fn)['info']))
+    n,c,tri,Q=setup(flow);K=tri.K
+    E0=None if V==0 else json.loads(str(np.load(res(flow,'V0_base_d1_a1'))['info']))['E']
+    da,na,N=numerics(V,E0,fd,fa);V2=0. if V==0 else V*V*E0/2
+    P=ride.Ride(tri,Vx2=V2,Vz2=V2,da=da,nage=na,nfft=N,gam=1.0)
+    ck=fn+'.ck.npz'
+    if prev:
+        z=np.load(res(flow,prev));R0=z['R'];Vp=json.loads(str(z['info']))['V']
+    else: R0=None
+    if V==0:
+        R=np.array([np.eye(3)*.125]*K,complex) if R0 is None else R0; G,C=P.start(R,'decay',1.4)[0],P.start(R,'decay',1.4)[1]
+    else:
+        if start=='lin': R=np.array([sl.solve_continuous_lyapunov(n.L[k],-Q[k]) for k in range(K)])
+        else: R=R0*(V/max(Vp,1.) if start=='up' else 1.)
+        G,C=P.start_from(R)
+    t=time.time();G1,C1,Qo,i=P.solve(G,C,Q=Q,tol=1e-6,itmax=600,save=ck,keep_every=120.,maxsec=maxsec,verbose=bool(os.environ.get('VERB')))
+    i.update(V=V,da=da,na=na,nfft=N,sec=time.time()-t,start=start)
+    if G1 is None:
+        if i['why']!='paused': np.savez(fn,info=json.dumps(i))
+        return i
+    r=C1[:,0];r=(r+r.conj().transpose(0,2,1))/2
+    H,Pp,_=tri.HP(P.trio_X(G1,C1))
+    lin=2*np.real(np.einsum('kab,kba->',n.L,r));vis=sum(n.K2[k]@np.real(np.diag(r[k])) for k in range(K))*c['nu']
+    stir=float(np.einsum('kaa->',Q).real);W=P.W(G1,C1);prod=lin+2*vis
+    i.update(uv=mw.uv_of(n,r),E=float(mw.E_of(r).sum()),prod=float(prod),stir=stir,
+             balance=float((lin+2*np.real(np.einsum('kaa->',W))+stir)/(stir+max(prod,0))),
+             sumH=float(abs(H.sum(1)).max()/max(abs(H).max(),1e-30)))
+    i['fed_held']=(i['prod']+stir)/i['E']
+    np.savez(fn,info=json.dumps(i),R=r,**({'G':G1,'C':C1} if V==0 else {}))
+    if os.path.exists(ck): os.remove(ck)
+    return i
+def show(flow,i): print(flow,' '.join(f'{k} {v:.5g}' if isinstance(v,float) else f'{k} {v}' for k,v in i.items()),flush=True)
+if __name__=="__main__":
+    a=sys.argv[1:];flow=a[0];V=float(a[1]);start=a[2];fd=float(a[3]);fa=float(a[4]);prev=a[5] if len(a)>5 else None
+    show(flow,main(flow,V,start,fd,fa,prev))

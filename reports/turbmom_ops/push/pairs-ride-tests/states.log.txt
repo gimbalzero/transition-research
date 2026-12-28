@@ -1,0 +1,51 @@
+S_V0_base_d1_a1        V  0 da 0.05      uv -0.87744 E 16.1222 fed/held 0.058146 balance +5.1e-04 exchange-sum 6e-16 min eig R/max +0.3349
+S_V16_up_d1_a1         V 16 da 0.003125  uv -28.77210 E 492.9909 fed/held 0.058484 balance +6.6e-04 exchange-sum 7e-16 min eig R/max +0.2816
+S_V1_flat_d1_a1        V  1 da 0.05      uv -2.24992 E 39.4801 fed/held 0.058508 balance +2.7e-03 exchange-sum 8e-16 min eig R/max +0.3048
+S_V1_lin_d1_a1 no answer: given up: change above 1 after 150 turns
+S_V1_up_d1_a1          V  1 da 0.05      uv -2.24992 E 39.4801 fed/held 0.058508 balance +2.7e-03 exchange-sum 8e-16 min eig R/max +0.3048
+S_V2_flat_d1_a1        V  2 da 0.025     uv -3.98800 E 69.2226 fed/held 0.058478 balance +1.4e-03 exchange-sum 7e-16 min eig R/max +0.2935
+S_V2_up_d1_a1          V  2 da 0.025     uv -3.98799 E 69.2225 fed/held 0.058478 balance +1.4e-03 exchange-sum 8e-16 min eig R/max +0.2935
+S_V4_flat_d1_a2        V  4 da 0.0125    uv -7.51470 E 129.5325 fed/held 0.058477 balance +9.7e-04 exchange-sum 7e-16 min eig R/max +0.2870
+S_V4_flat_d2_a1        V  4 da 0.00625   uv -7.50832 E 129.5229 fed/held 0.058432 balance +1.4e-04 exchange-sum 7e-16 min eig R/max +0.2869
+S_V4_lin_d1_a1         V  4 da 0.0125    uv -0.38364 E 16.1198 fed/held 0.027521 balance +2.2e-05 exchange-sum 5e-16 min eig R/max -0.0036
+S_V4_up_d1_a1          V  4 da 0.0125    uv -7.51467 E 129.5313 fed/held 0.058477 balance +9.7e-04 exchange-sum 7e-16 min eig R/max +0.2870
+S_V8_flat_d1_a2        V  8 da 0.00625   uv -14.59573 E 250.6068 fed/held 0.058481 balance +7.6e-04 exchange-sum 6e-16 min eig R/max +0.2834
+S_V8_flat_d2_a1        V  8 da 0.003125  uv -14.58255 E 250.5313 fed/held 0.058446 balance +1.1e-04 exchange-sum 5e-16 min eig R/max +0.2833
+S_V8_lin_d1_a1 no answer: given up: change above 1 after 150 turns
+S_V8_up_d1_a1          V  8 da 0.00625   uv -14.59566 E 250.6047 fed/held 0.058481 balance +7.6e-04 exchange-sum 6e-16 min eig R/max +0.2834
+U0_V0_base_d1_a1       V  0 da 0.05      uv -0.77750 E 13.4233 fed/held 0.057921 balance +3.9e-04 exchange-sum 6e-16 min eig R/max +0.3072
+U0_V1_up_d1_a1         V  1 da 0.05      uv -2.03631 E 34.8700 fed/held 0.058397 balance +2.2e-03 exchange-sum 7e-16 min eig R/max +0.2944
+U0_V2_up_d1_a1         V  2 da 0.025     uv -3.62156 E 61.9966 fed/held 0.058415 balance +1.2e-03 exchange-sum 6e-16 min eig R/max +0.2876
+U0_V4_flat_d1_a2       V  4 da 0.0125    uv -6.83880 E 117.0203 fed/held 0.058441 balance +7.6e-04 exchange-sum 7e-16 min eig R/max +0.2838
+U0_V4_flat_d2_a1       V  4 da 0.00625   uv -6.83346 E 116.9995 fed/held 0.058406 balance +1.1e-04 exchange-sum 7e-16 min eig R/max +0.2837
+U0_V4_up_d1_a1         V  4 da 0.0125    uv -6.83877 E 117.0192 fed/held 0.058441 balance +7.7e-04 exchange-sum 8e-16 min eig R/max +0.2838
+U0_V8_flat_d1_a2       V  8 da 0.00625   uv -13.29876 E 227.4887 fed/held 0.058459 balance +5.9e-04 exchange-sum 7e-16 min eig R/max +0.2818
+U0_V8_flat_d2_a1       V  8 da 0.003125  uv -13.28800 E 227.4102 fed/held 0.058432 balance +8.5e-05 exchange-sum 7e-16 min eig R/max +0.2816
+U0_V8_up_d1_a1         V  8 da 0.00625   uv -13.29871 E 227.4870 fed/held 0.058459 balance +6.0e-04 exchange-sum 7e-16 min eig R/max +0.2818
+U5_V0_base_d1_a1       V  0 da 0.05      uv -0.77894 E 13.4604 fed/held 0.057925 balance +3.8e-04 exchange-sum 6e-16 min eig R/max +0.3076
+U5_V1_flat_d1_a1       V  1 da 0.05      uv -2.03931 E 34.9333 fed/held 0.058399 balance +2.2e-03 exchange-sum 6e-16 min eig R/max +0.2945
+U5_V1_lin_d1_a1        V  1 da 0.05      uv -0.00378 E 0.1487 fed/held 0.030499 balance +3.8e-06 exchange-sum 6e-16 min eig R/max +0.0007
+U5_V1_up_d1_a1         V  1 da 0.05      uv -2.03931 E 34.9333 fed/held 0.058399 balance +2.2e-03 exchange-sum 6e-16 min eig R/max +0.2945
+U5_V2_flat_d1_a1       V  2 da 0.025     uv -3.62675 E 62.0974 fed/held 0.058416 balance +1.2e-03 exchange-sum 7e-16 min eig R/max +0.2877
+U5_V2_up_d1_a1         V  2 da 0.025     uv -3.62675 E 62.0974 fed/held 0.058416 balance +1.2e-03 exchange-sum 7e-16 min eig R/max +0.2877
+U5_V4_flat_d1_a2       V  4 da 0.0125    uv -6.84844 E 117.1970 fed/held 0.058442 balance +7.7e-04 exchange-sum 6e-16 min eig R/max +0.2838
+U5_V4_flat_d2_a1       V  4 da 0.00625   uv -6.84308 E 117.1763 fed/held 0.058406 balance +1.1e-04 exchange-sum 7e-16 min eig R/max +0.2838
+U5_V4_lin_d1_a1        V  4 da 0.0125    uv -0.00380 E 0.1514 fed/held 0.030050 balance +5.3e-07 exchange-sum 5e-16 min eig R/max +0.0007
+U5_V4_up_d1_a1         V  4 da 0.0125    uv -6.84840 E 117.1959 fed/held 0.058442 balance +7.7e-04 exchange-sum 6e-16 min eig R/max +0.2838
+U5_V8_flat_d1_a2       V  8 da 0.00625   uv -13.31732 E 227.8180 fed/held 0.058459 balance +5.9e-04 exchange-sum 6e-16 min eig R/max +0.2818
+U5_V8_flat_d2_a1       V  8 da 0.003125  uv -13.30653 E 227.7394 fed/held 0.058432 balance +8.5e-05 exchange-sum 7e-16 min eig R/max +0.2816
+U5_V8_lin_d1_a1        V  8 da 0.00625   uv -0.00380 E 0.1518 fed/held 0.029988 balance +2.3e-07 exchange-sum 3e-16 min eig R/max +0.0007
+U5_V8_up_d1_a1         V  8 da 0.00625   uv -13.31727 E 227.8162 fed/held 0.058459 balance +6.0e-04 exchange-sum 6e-16 min eig R/max +0.2818
+p 4->8 S up_d1_a1: stress 0.9578 energy 0.9521 fed/held +0.0001
+p 4->8 S flat_d2_a1: stress 0.9577 energy 0.9518 fed/held +0.0003
+p 4->8 S flat_d1_a2: stress 0.9578 energy 0.9521 fed/held +0.0001
+S local p 1-2,2-4,4-8: 0.826 0.914 0.958
+p 4->8 U5 up_d1_a1: stress 0.9595 energy 0.9589 fed/held +0.0004
+p 4->8 U5 flat_d2_a1: stress 0.9594 energy 0.9587 fed/held +0.0006
+p 4->8 U5 flat_d1_a2: stress 0.9595 energy 0.9589 fed/held +0.0004
+U5 local p 1-2,2-4,4-8: 0.831 0.917 0.959
+p 4->8 U0 up_d1_a1: stress 0.9595 energy 0.9590 fed/held +0.0004
+p 4->8 U0 flat_d2_a1: stress 0.9594 energy 0.9588 fed/held +0.0006
+p 4->8 U0 flat_d1_a2: stress 0.9595 energy 0.9590 fed/held +0.0004
+U0 local p 1-2,2-4,4-8: 0.831 0.917 0.959
+p 8->16 S: stress 0.9791 energy 0.9761

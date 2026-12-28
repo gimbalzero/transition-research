@@ -1,0 +1,12 @@
+"""ctrl.py V h T: draws of S, size 4, with ride rms V*sqrt(E) (E of the pair answer at V=0); same noise seed for every V"""
+import sys,os,subprocess,json,numpy as np,mw,exact
+V,h,T=map(float,sys.argv[1:4]);n,c=mw.cell('S',4);tri=mw.Tri(n)
+E0=json.loads(str(np.load('res/S_V0_base_d1_a1.npz')['info']))['E']
+rng=np.random.default_rng(77);vx,vz=rng.standard_normal((2,16))*V*np.sqrt(E0/2)
+w=np.array([a*n.al*vx+g*n.ga*vz for a,g in n.hv]);w=np.repeat(w,3,axis=0)
+os.makedirs('dr',exist_ok=True);p=f'dr/S_V{V:g}_h{h:g}'
+tri.write(p+'.in');w.astype('f8').tofile(p+'.w')
+subprocess.run(['./exride',p+'.in',str(h),'100',str(T),'8','4711',str(int(round(.5/h))),p+'.out','%g'%(.3/2),'8',p+'.w'],check=True,stdout=subprocess.DEVNULL)
+_,_,_,R,W,N2,X=exact.read('S',4,0,0,h,tag=p);s=exact.stats(n,c,R,W,N2)
+se=lambda x:2*x.std(ddof=1)/np.sqrt(len(x))
+print(f'V {V:g} h {h:g} T {T:g} rms ride {np.sqrt((vx**2+vz**2).mean()):.3f} uv {s["uv"].mean():.5f} +-{se(s["uv"]):.5f} E {s["E"].mean():.4f} +-{se(s["E"]):.4f} balance {s["bal"]:.1e}',flush=True)

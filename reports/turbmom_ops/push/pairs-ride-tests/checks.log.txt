@@ -1,0 +1,35 @@
+S it 19 d 7.3303e-07 early 0.00011822 why  end 3.5057e-05 V 4 da 0.00625 na 2048 nfft 32768 sec 122.74 start flat uv -7.5083 E 129.52 prod 7.5083 stir 0.06 balance 0.00014041 sumH 6.5432e-16 fed_held 0.058432
+S it 19 d 7.19e-07 early 0.00047622 why  end 5.8883e-06 V 4 da 0.0125 na 2048 nfft 32768 sec 136.58 start flat uv -7.5147 E 129.53 prod 7.5147 stir 0.06 balance 0.00096654 sumH 6.5369e-16 fed_held 0.058477
+S it 20 d 5.2922e-07 early 0.00011894 why  end 1.205e-05 V 8 da 0.003125 na 4096 nfft 65536 sec 274.5 start flat uv -14.583 E 250.53 prod 14.583 stir 0.06 balance 0.00010625 sumH 5.3763e-16 fed_held 0.058446
+S it 20 d 5.1948e-07 early 0.00047921 why  end 2.6992e-06 V 8 da 0.00625 na 4096 nfft 65536 sec 278.15 start flat uv -14.596 E 250.61 prod 14.596 stir 0.06 balance 0.00075837 sumH 6.0426e-16 fed_held 0.058481
+S it 154 d 1.0216 early 0.00046595 why given up: change above 1 after 150 turns V 1 da 0.05 na 256 nfft 4096 sec 103.78 start lin
+S it 151 d 9.5553e-07 early 0.00048026 why  end 0.00017691 V 4 da 0.0125 na 1024 nfft 16384 sec 371.5 start lin uv -0.38364 E 16.12 prod 0.38364 stir 0.06 balance 2.1852e-05 sumH 4.7486e-16 fed_held 0.027521
+S it 158 d 1.1631 early 0.00048122 why given up: change above 1 after 150 turns V 8 da 0.00625 na 2048 nfft 32768 sec 892.15 start lin
+S it 26 d 5.0457e-07 early 0.00044648 why  end 5.0461e-05 V 1 da 0.05 na 256 nfft 4096 sec 15.541 start flat uv -2.2499 E 39.48 prod 2.2499 stir 0.06 balance 0.0027144 sumH 8.3196e-16 fed_held 0.058508
+S it 24 d 3.4375e-07 early 0.00046856 why  end 0.00011024 V 2 da 0.025 na 512 nfft 8192 sec 33.198 start flat uv -3.988 E 69.223 prod 3.988 stir 0.06 balance 0.0014468 sumH 7.4307e-16 fed_held 0.058478
+S it 20 d 7.8079e-07 early 0.00048049 why  end 7.8445e-06 V 16 da 0.003125 na 4096 nfft 65536 sec 250.5 start up uv -28.772 E 492.99 prod 28.772 stir 0.06 balance 0.0006632 sumH 7.1438e-16 fed_held 0.058484
+U5 it 19 d 6.6488e-07 early 9.8553e-05 why  end 4.525e-05 V 4 da 0.00625 na 2048 nfft 32768 sec 124.35 start flat uv -6.8431 E 117.18 prod 6.8431 stir 0.00075 balance 0.00011344 sumH 6.8266e-16 fed_held 0.058406
+U5 it 19 d 6.5502e-07 early 0.0003965 why  end 7.181e-06 V 4 da 0.0125 na 2048 nfft 32768 sec 129.14 start flat uv -6.8484 E 117.2 prod 6.8484 stir 0.00075 balance 0.00076573 sumH 5.7437e-16 fed_held 0.058442
+U5 it 20 d 5.3674e-07 early 9.9218e-05 why  end 2.065e-05 V 8 da 0.003125 na 4096 nfft 65536 sec 285.3 start flat uv -13.307 E 227.74 prod 13.307 stir 0.00075 balance 8.4872e-05 sumH 7.3689e-16 fed_held 0.058432
+U5 it 20 d 5.2448e-07 early 0.00039925 why  end 3.4958e-06 V 8 da 0.00625 na 4096 nfft 65536 sec 274.49 start flat uv -13.317 E 227.82 prod 13.317 stir 0.00075 balance 0.00059373 sumH 5.8901e-16 fed_held 0.058459
+U5 it 10 d 8.9761e-07 early 0.00043708 why  end 0.0013624 V 1 da 0.05 na 256 nfft 4096 sec 5.5252 start lin uv -0.0037837 E 0.14865 prod 0.0037837 stir 0.00075 balance 3.7677e-06 sumH 6.2254e-16 fed_held 0.030499
+U5 it 8 d 9.0402e-07 early 0.00040031 why  end 0.00029006 V 4 da 0.0125 na 1024 nfft 16384 sec 19.554 start lin uv -0.003801 E 0.15145 prod 0.003801 stir 0.00075 balance 5.2725e-07 sumH 5.3034e-16 fed_held 0.03005
+U5 it 8 d 5.6201e-08 early 0.00040109 why  end 5.8479e-05 V 8 da 0.00625 na 2048 nfft 32768 sec 46.656 start lin uv -0.0038017 E 0.15178 prod 0.0038017 stir 0.00075 balance 2.2963e-07 sumH 2.9953e-16 fed_held 0.029988
+U5 it 25 d 4.2606e-07 early 0.00036872 why  end 0.00011823 V 1 da 0.05 na 256 nfft 4096 sec 22.001 start flat uv -2.0393 E 34.933 prod 2.0393 stir 0.00075 balance 0.0021632 sumH 6.1215e-16 fed_held 0.058399
+U5 it 24 d 3.3737e-07 early 0.0003894 why  end 0.00013596 V 2 da 0.025 na 512 nfft 8192 sec 27.349 start flat uv -3.6268 E 62.097 prod 3.6268 stir 0.00075 balance 0.001156 sumH 6.8172e-16 fed_held 0.058416
+U0 it 19 d 6.6397e-07 early 9.8279e-05 why  end 2.5511e-05 V 4 da 0.00625 na 2048 nfft 32768 sec 120.58 start flat uv -6.8335 E 117 prod 6.8335 stir 0 balance 0.00011308 sumH 7.1961e-16 fed_held 0.058406
+U0 it 19 d 6.5415e-07 early 0.0003954 why  end 7.4445e-07 V 4 da 0.0125 na 2048 nfft 32768 sec 126.82 start flat uv -6.8388 E 117.02 prod 6.8388 stir 0 balance 0.00076306 sumH 7.1898e-16 fed_held 0.058441
+U0 it 20 d 5.3679e-07 early 9.8943e-05 why  end 3.3689e-05 V 8 da 0.003125 na 4096 nfft 65536 sec 267.86 start flat uv -13.288 E 227.41 prod 13.288 stir 0 balance 8.4586e-05 sumH 6.6414e-16 fed_held 0.058432
+U0 it 20 d 5.2451e-07 early 0.00039814 why  end 3.4746e-06 V 8 da 0.00625 na 4096 nfft 65536 sec 281.3 start flat uv -13.299 E 227.49 prod 13.299 stir 0 balance 0.00059154 sumH 7.373e-16 fed_held 0.058459
+testA.py:48: RuntimeWarning: invalid value encountered in scalar divide
+  balance=float((lin+2*np.real(np.einsum('kaa->',W))+stir)/(stir+max(prod,0))),
+Traceback (most recent call last):
+  File "checks.py", line 9, in <module>
+    for V in (1,4,8): go(V,'lin',1.,1.,'V0_base_d1_a1',f'V{V}_lin_d1_a1')
+                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "checks.py", line 5, in go
+    i=testA.main(f,V,start,fd,fa,prev,tag=tag);testA.show(f,i)
+  File "testA.py", line 50, in main
+    i['fed_held']=(i['prod']+stir)/i['E']
+                  ~~~~~~~~~~~~~~~~^~~~~~~
+ZeroDivisionError: float division by zero
