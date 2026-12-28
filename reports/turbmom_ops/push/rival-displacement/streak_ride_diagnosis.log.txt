@@ -1,0 +1,82 @@
+S .25 .02 100 1 1 t   10.0 uv -1.87622 E 22.0635 leak -3.2e-16 mineig/max +1.10e-01 eta(real) -0.215..1.924 cond(F) 8.8e+00 max 1.0e+01 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   20.0 uv -2.08339 E 31.6420 leak -3.9e-16 mineig/max +2.69e-01 eta(real) 0.232..2.276 cond(F) 3.8e+00 max 8.7e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   30.0 uv -2.23592 E 36.4407 leak -3.3e-16 mineig/max +3.03e-01 eta(real) 0.354..2.428 cond(F) 3.4e+00 max 3.8e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   40.0 uv -2.32287 E 39.1944 leak -2.8e-16 mineig/max +3.19e-01 eta(real) 0.417..2.511 cond(F) 3.2e+00 max 3.4e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   50.0 uv -2.37188 E 40.7660 leak -5.0e-16 mineig/max +3.27e-01 eta(real) 0.451..2.556 cond(F) 3.1e+00 max 3.2e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   60.0 uv -2.39946 E 41.6576 leak -5.3e-16 mineig/max +3.31e-01 eta(real) 0.470..2.582 cond(F) 3.1e+00 max 3.1e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   70.0 uv -2.41498 E 42.1618 leak -4.2e-16 mineig/max +3.34e-01 eta(real) 0.480..2.596 cond(F) 3.0e+00 max 3.1e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   80.0 uv -2.42371 E 42.4461 leak -3.3e-16 mineig/max +3.35e-01 eta(real) 0.486..2.604 cond(F) 3.0e+00 max 3.0e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t   90.0 uv -2.42862 E 42.6064 leak -4.4e-16 mineig/max +3.36e-01 eta(real) 0.489..2.609 cond(F) 3.0e+00 max 3.0e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 t  100.0 uv -2.43139 E 42.6966 leak -2.8e-16 mineig/max +3.36e-01 eta(real) 0.491..2.611 cond(F) 3.0e+00 max 3.0e+00 ride N_F 0.0e+00
+S .25 .02 100 1 1 worst min-eig/max 4.967e-02 at t=3.42
+S .25 .02 100 1 1 RESULT uv -2.431387  over exact 3.0001  E 42.6966  drift last quarter 3.16e-03  worst mineig/max 4.97e-02 at 3.42
+U0 .25 .02 100 1 1 t   10.0 uv -1.64123 E 19.8192 leak -2.5e-16 mineig/max +1.55e-01 eta(real) -0.117..1.903 cond(F) 7.5e+00 max 8.7e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   20.0 uv -1.86796 E 27.5481 leak -4.4e-16 mineig/max +2.56e-01 eta(real) 0.194..2.195 cond(F) 4.0e+00 max 7.4e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   30.0 uv -2.01814 E 31.9188 leak -2.2e-16 mineig/max +2.89e-01 eta(real) 0.311..2.339 cond(F) 3.5e+00 max 4.0e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   40.0 uv -2.10767 E 34.5553 leak -4.2e-16 mineig/max +3.06e-01 eta(real) 0.374..2.422 cond(F) 3.3e+00 max 3.5e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   50.0 uv -2.16041 E 36.1323 leak -5.0e-16 mineig/max +3.15e-01 eta(real) 0.410..2.470 cond(F) 3.2e+00 max 3.3e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   60.0 uv -2.19140 E 37.0684 leak -3.3e-16 mineig/max +3.20e-01 eta(real) 0.431..2.497 cond(F) 3.2e+00 max 3.2e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   70.0 uv -2.20959 E 37.6213 leak -3.9e-16 mineig/max +3.23e-01 eta(real) 0.443..2.514 cond(F) 3.1e+00 max 3.2e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   80.0 uv -2.22027 E 37.9468 leak -3.3e-16 mineig/max +3.24e-01 eta(real) 0.449..2.523 cond(F) 3.1e+00 max 3.1e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t   90.0 uv -2.22653 E 38.1382 leak -4.7e-16 mineig/max +3.25e-01 eta(real) 0.454..2.529 cond(F) 3.1e+00 max 3.1e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 t  100.0 uv -2.23020 E 38.2505 leak -3.1e-16 mineig/max +3.26e-01 eta(real) 0.456..2.532 cond(F) 3.1e+00 max 3.1e+00 ride N_F 0.0e+00
+U0 .25 .02 100 1 1 worst min-eig/max 1.038e-01 at t=2.68
+U0 .25 .02 100 1 1 RESULT uv -2.230196  over exact 3.1967  E 38.2505  drift last quarter 4.45e-03  worst mineig/max 1.04e-01 at 2.68
+R0 0 .02 150 t   15.0 uv -1.52907 E 25.2460 leak -2.8e-16 mineig/max +0.00e+00 eta(real) -0.000..2.434 cond(F) 5.2e+00 max 4.8e+02 ride N_F 0.0e+00
+R0 0 .02 150 t   30.0 uv -1.61850 E 27.4048 leak -2.5e-16 mineig/max +0.00e+00 eta(real) -0.000..2.506 cond(F) 4.9e+00 max 5.2e+00 ride N_F 0.0e+00
+R0 0 .02 150 t   45.0 uv -1.66784 E 28.6254 leak -2.9e-16 mineig/max +0.00e+00 eta(real) -0.000..2.546 cond(F) 4.7e+00 max 4.9e+00 ride N_F 0.0e+00
+R0 0 .02 150 t   60.0 uv -1.69478 E 29.3007 leak -2.5e-16 mineig/max +0.00e+00 eta(real) -0.000..2.568 cond(F) 4.6e+00 max 4.7e+00 ride N_F 0.0e+00
+R0 0 .02 150 t   75.0 uv -1.70941 E 29.6700 leak -1.9e-16 mineig/max +0.00e+00 eta(real) -0.000..2.580 cond(F) 4.5e+00 max 4.6e+00 ride N_F 0.0e+00
+R0 0 .02 150 t   90.0 uv -1.71733 E 29.8706 leak -2.7e-16 mineig/max +0.00e+00 eta(real) -0.000..2.586 cond(F) 4.5e+00 max 4.5e+00 ride N_F 0.0e+00
+R0 0 .02 150 t  105.0 uv -1.72162 E 29.9793 leak -2.0e-16 mineig/max +0.00e+00 eta(real) -0.000..2.589 cond(F) 4.5e+00 max 4.5e+00 ride N_F 0.0e+00
+R0 0 .02 150 t  120.0 uv -1.72393 E 30.0381 leak -3.4e-16 mineig/max +0.00e+00 eta(real) -0.000..2.591 cond(F) 4.5e+00 max 4.5e+00 ride N_F 0.0e+00
+R0 0 .02 150 t  135.0 uv -1.72518 E 30.0698 leak -3.4e-16 mineig/max +0.00e+00 eta(real) -0.000..2.592 cond(F) 4.5e+00 max 4.5e+00 ride N_F 0.0e+00
+R0 0 .02 150 t  150.0 uv -1.72585 E 30.0869 leak -2.8e-16 mineig/max +0.00e+00 eta(real) -0.000..2.593 cond(F) 4.5e+00 max 4.5e+00 ride N_F 0.0e+00
+R0 0 .02 150 worst min-eig/max 0.000e+00 at t=0.02
+R0 0 .02 150 RESULT uv -1.725850  over exact nan  E 30.0869  drift last quarter 1.11e-03  worst mineig/max 0.00e+00 at 0.02
+R1 0 .02 150 t   15.0 uv -1.82543 E 39.7876 leak -1.7e-16 mineig/max +0.00e+00 eta(real) -0.000..2.384 cond(F) 7.1e+00 max 4.4e+02 ride N_F 0.0e+00
+R1 0 .02 150 t   30.0 uv -2.16130 E 48.6562 leak -3.3e-16 mineig/max +0.00e+00 eta(real) -0.000..2.710 cond(F) 5.8e+00 max 7.1e+00 ride N_F 0.0e+00
+R1 0 .02 150 t   45.0 uv -2.31764 E 53.0316 leak -2.2e-16 mineig/max +0.00e+00 eta(real) -0.000..2.866 cond(F) 5.2e+00 max 5.8e+00 ride N_F 0.0e+00
+R1 0 .02 150 t   60.0 uv -2.38757 E 55.0668 leak -2.2e-16 mineig/max +0.00e+00 eta(real) -0.000..2.933 cond(F) 5.0e+00 max 5.2e+00 ride N_F 0.0e+00
+R1 0 .02 150 t   75.0 uv -2.41868 E 55.9879 leak -1.1e-16 mineig/max +0.00e+00 eta(real) -0.000..2.963 cond(F) 4.9e+00 max 5.0e+00 ride N_F 0.0e+00
+R1 0 .02 150 t   90.0 uv -2.43248 E 56.3999 leak -3.3e-16 mineig/max +0.00e+00 eta(real) -0.000..2.976 cond(F) 4.9e+00 max 4.9e+00 ride N_F 0.0e+00
+R1 0 .02 150 t  105.0 uv -2.43861 E 56.5833 leak -3.3e-16 mineig/max +0.00e+00 eta(real) -0.000..2.982 cond(F) 4.8e+00 max 4.9e+00 ride N_F 0.0e+00
+R1 0 .02 150 t  120.0 uv -2.44132 E 56.6647 leak -5.6e-16 mineig/max +0.00e+00 eta(real) -0.000..2.985 cond(F) 4.8e+00 max 4.8e+00 ride N_F 0.0e+00
+R1 0 .02 150 t  135.0 uv -2.44253 E 56.7008 leak -3.3e-16 mineig/max +0.00e+00 eta(real) -0.000..2.986 cond(F) 4.8e+00 max 4.8e+00 ride N_F 0.0e+00
+R1 0 .02 150 t  150.0 uv -2.44306 E 56.7169 leak -2.2e-16 mineig/max +0.00e+00 eta(real) -0.000..2.986 cond(F) 4.8e+00 max 4.8e+00 ride N_F 0.0e+00
+R1 0 .02 150 worst min-eig/max 0.000e+00 at t=0.02
+R1 0 .02 150 RESULT uv -2.443062  over exact nan  E 56.7169  drift last quarter 7.11e-04  worst mineig/max 0.00e+00 at 0.02
+S seed 1 t 24 uv -0.7816 E 14.501 F time tr(FJ)/tr R 0.5950 eta: energy mean of trace/3 1.3218, range 0.583..2.887 F balance residual/|N_F| 0.052
+S seed 1 t 36 uv -0.7921 E 14.587 F time tr(FJ)/tr R 0.5968 eta: energy mean of trace/3 1.3285, range 0.572..2.529 F balance residual/|N_F| 0.032
+S seed 1 t 48 uv -0.8010 E 14.717 F time tr(FJ)/tr R 0.5940 eta: energy mean of trace/3 1.3158, range 0.584..2.690 F balance residual/|N_F| 0.023
+S seed 2 t 24 uv -0.7936 E 14.775 F time tr(FJ)/tr R 0.5910 eta: energy mean of trace/3 1.3352, range 0.542..2.958 F balance residual/|N_F| 0.054
+S seed 2 t 36 uv -0.7952 E 14.715 F time tr(FJ)/tr R 0.5892 eta: energy mean of trace/3 1.3158, range 0.577..2.562 F balance residual/|N_F| 0.030
+S seed 2 t 48 uv -0.8011 E 14.791 F time tr(FJ)/tr R 0.5952 eta: energy mean of trace/3 1.3073, range 0.591..2.517 F balance residual/|N_F| 0.022
+U seed 1 t 24 uv -0.7023 E 12.120 F time tr(FJ)/tr R 0.6612 eta: energy mean of trace/3 1.1489, range 0.481..2.297 F balance residual/|N_F| 0.048
+U seed 1 t 36 uv -0.7047 E 12.139 F time tr(FJ)/tr R 0.6531 eta: energy mean of trace/3 1.1501, range 0.407..2.143 F balance residual/|N_F| 0.029
+U seed 1 t 48 uv -0.7076 E 12.184 F time tr(FJ)/tr R 0.6474 eta: energy mean of trace/3 1.1533, range 0.444..2.383 F balance residual/|N_F| 0.022
+U seed 2 t 24 uv -0.7089 E 12.215 F time tr(FJ)/tr R 0.6327 eta: energy mean of trace/3 1.1822, range 0.510..2.514 F balance residual/|N_F| 0.052
+U seed 2 t 36 uv -0.7035 E 12.215 F time tr(FJ)/tr R 0.6368 eta: energy mean of trace/3 1.1916, range 0.515..2.647 F balance residual/|N_F| 0.030
+U seed 2 t 48 uv -0.6994 E 12.160 F time tr(FJ)/tr R 0.6424 eta: energy mean of trace/3 1.1767, range 0.487..2.769 F balance residual/|N_F| 0.022
+S closure : F time 0.583  eta trace/3 (energy mean) 1.592  range 0.557..2.503
+S exact   : F time 0.595  eta trace/3 (energy mean) 1.311  range 0.594..2.548 uv -0.8010
+S exact R, F, eta put in: N_F of closure on exact N_F: share 0.685 miss 0.420
+S    exchange on R: share 0.581 miss 0.464
+S R marched with the exact eta t   40.0 uv -1.43970 E 26.0849 leak -2.8e-16 mineig/max +3.19e-01 eta(real) 0.594..2.548 cond(F) 4.7e+00 max 4.7e+00 ride N_F 0.0e+00
+S R marched with the exact eta t   80.0 uv -1.43190 E 25.6214 leak -2.4e-16 mineig/max +3.13e-01 eta(real) 0.594..2.548 cond(F) 4.7e+00 max 4.7e+00 ride N_F 0.0e+00
+S R marched with the exact eta t  120.0 uv -1.43165 E 25.6065 leak -2.2e-16 mineig/max +3.13e-01 eta(real) 0.594..2.548 cond(F) 4.7e+00 max 4.7e+00 ride N_F 0.0e+00
+S R marched with the exact eta worst min-eig/max 3.130e-01 at t=120.00
+U0 closure : F time 0.609  eta trace/3 (energy mean) 1.504  range 0.504..2.414
+U0 exact   : F time 0.645  eta trace/3 (energy mean) 1.166  range 0.487..2.564 uv -0.7035
+U0 exact R, F, eta put in: N_F of closure on exact N_F: share 0.711 miss 0.423
+U0    exchange on R: share 0.602 miss 0.454
+U0 R marched with the exact eta t   40.0 uv -1.26735 E 22.2279 leak -3.3e-16 mineig/max +3.05e-01 eta(real) 0.487..2.564 cond(F) 5.9e+00 max 5.9e+00 ride N_F 0.0e+00
+U0 R marched with the exact eta t   80.0 uv -1.25731 E 21.6503 leak -1.9e-16 mineig/max +2.96e-01 eta(real) 0.487..2.564 cond(F) 5.9e+00 max 5.9e+00 ride N_F 0.0e+00
+U0 R marched with the exact eta t  120.0 uv -1.25696 E 21.6308 leak -1.8e-16 mineig/max +2.96e-01 eta(real) 0.487..2.564 cond(F) 5.9e+00 max 5.9e+00 ride N_F 0.0e+00
+U0 R marched with the exact eta worst min-eig/max 2.960e-01 at t=120.00
+R0 4 0 71 .01 2000 58s
+R1 4 0 72 .01 2000 86s
+R0 exact uv -0.8066 +- 0.0047 E 14.749 balance 1.5e-04
+R1 exact uv -1.4352 +- 0.0065 E 39.484 balance 2.5e-04
+R0 {'it': 30, 'd': 6.644731638140441e-07, 'early': 4.256222770213427e-05, 'why': '', 'end': 0.006745443819010705} pairs uv -0.8842748441285628
+R1 {'it': 70, 'd': 8.870846526877055e-07, 'early': 0.00016981586118119455, 'why': '', 'end': 0.009865500259734804} pairs uv -1.7930582875401524
