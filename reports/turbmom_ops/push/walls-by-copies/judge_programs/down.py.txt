@@ -1,0 +1,18 @@
+"""down.py M signseed startseed Re1 Re2 T : live at Re1 to t=60, then viscosity of Re2 at once"""
+import os,sys
+src=open('cell.py').read().split("v=sys.argv")[0]; exec(src)
+M,sg,sd=map(int,sys.argv[1:4]);R1,R2,T=map(float,sys.argv[4:7]); assert max(R1,R2)<100
+c1=cp.wall_case(R1,2,2,8,8);c2=cp.wall_case(R2,2,2,8,8);s1=cp.Sim(c1,M,sg);s2=cp.Sim(c2,M,sg)
+r=np.random.default_rng([4242,sd]);x=(r.standard_normal((c1.K,c1.d,M))+1j*r.standard_normal((c1.K,c1.d,M)))*np.exp(-np.r_[np.arange(8),np.arange(8)]/3.)[None,:,None]
+x*=np.sqrt(10/(2*(abs(x)**2).sum()/M));s1.set_a(x);cp.set_mean(s1,lambda y:R1/2*(1-y*y))
+g=RowGuard('audit',log=lambda *x:None)
+with g.solve('plane',Re_tau=R1) as s:
+    q=s1.run(6000,.01,50);s.result(Re_tau=R1,Re_b=float(q[-60:,3].mean())*R1)
+s2.y[:]=s1.y;S=[]
+with g.solve('plane',Re_tau=R2) as s:
+    while s2.t<T-1e-9:
+        S.append(s2.run(1000,.01,50))
+        if S[-1][-1,0]<1e-5: break
+    Q=np.vstack(S);s.result(Re_tau=R2,Re_b=float(Q[len(Q)//2:,3].mean())*R2)
+g.close();E=Q[:,0];lo=np.where(E<.1)[0]
+print('down',*sys.argv[1:],': alive before',q[-1,0]>.1,'| after:','first E<.1 at %s'%(.5*(lo[0]+1) if len(lo) else None),'watched %g'%s2.t,'end E %.2g'%E[-1],flush=True)

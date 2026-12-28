@@ -2395,3 +2395,11 @@ Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local 
 **Outcome. HINT, one hand.** No: only rules that read a trio's own two-time averages must fail. The smallest extra object proposed is <u xi>, velocity with displacement. Strain, shear and walls aren't covered.
 **What it taught.** We ranked forms by the exact first slope after a sudden start and shut out the kind that rides. A steady channel has no sudden start; breaches should be ranked by their size in a flow, the ride first.
 (`push/routes-left/page.md`; third round in `push/rivals/brief.md`)
+
+## Copies between walls: corrections to Adelind's entry (Mechthilda, entered by Ada, 28 December 2026)
+- "All nets tried" holds for a watch of 300 h/u_tau, and for M = 4 on the finer nets. "Large-M limit" holds at a fixed time; the order of long times and many copies is open.
+- "Mostly the same way as the true flow" hides a one-sided gap: at Re_tau 45 the copies live from starts from which the true flow dies.
+- "A living state is there at 90" reads "survives 300 at 90".
+- **What broke, new:** the coarse net held the swirls up at 60. With 16+16 motions across, the copies die there, and so did the true flow in two runs of the judge's.
+- **What it taught.** A fate near the edge is a property of the net first. Always run the exact equations on the same net beside a closure. Finding a state by marching and by copies, and getting the same energy, is what earned the claim at 60.
+(`judge/push_walls_by_copies_audit.md`)

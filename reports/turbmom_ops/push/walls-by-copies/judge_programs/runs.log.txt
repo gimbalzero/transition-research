@@ -1,0 +1,45 @@
+40 2 8 4 11 11 A 10 300 : dies first E<.1 37.5 watched 70 min E 7.12e-07 2nd half E mean 0.017 sd 0.0366 43s
+40 2 8 4 11 11 B 3 300 : dies first E<.1 32.5 watched 60 min E 2.81e-06 2nd half E mean 0.0208 sd 0.0459 26s
+40 2 8 4 11 11 C 30 300 : dies first E<.1 15.5 watched 40 min E 5.34e-06 2nd half E mean 0.00196 sd 0.00343 18s
+40 2 8 4 12 12 A 10 300 : dies first E<.1 42.0 watched 70 min E 1.03e-06 2nd half E mean 0.0621 sd 0.13 33s
+40 2 8 4 12 12 B 3 300 : dies first E<.1 40.0 watched 70 min E 2.8e-06 2nd half E mean 0.0489 sd 0.12 46s
+40 2 8 4 12 12 C 30 300 : dies first E<.1 14.5 watched 40 min E 7.57e-06 2nd half E mean 0.00154 sd 0.00259 45s
+60 2 8 4 11 11 A 10 300 : lives first E<.1 None watched 300 min E 4.58 2nd half E mean 6.44 sd 0.736 329s
+60 2 8 4 11 11 B 3 300 : lives first E<.1 None watched 300 min E 4.76 2nd half E mean 6.42 sd 0.713 307s
+40 2 8 1 true 21 A 10 300 : dies first E<.1 19.5 watched 50 min E 2.22e-06  14s
+45 2 8 1 true 21 A 10 300 : dies first E<.1 18.5 watched 50 min E 6.84e-06  10s
+60 2 12 1 true 21 A 10 300 : lives first E<.1 None watched 300 min E 1.99  332s
+90 2 12 1 true 21 A 10 300 : lives first E<.1 None watched 300 min E 3.66  463s
+45 2 8 4 21 21 A 10 300 : lives first E<.1 None watched 300 min E 2.28 2nd half E mean 4.42 sd 1.01 185s
+45 2 8 4 21 21 B 3 300 : lives first E<.1 None watched 300 min E 2.43 2nd half E mean 4.38 sd 0.962 336s
+45 2 8 4 21 21 C 30 300 : dies first E<.1 18.5 watched 50 min E 1.25e-06 2nd half E mean 0.000983 sd 0.00188 49s
+45 2 8 4 22 22 A 10 300 : lives first E<.1 None watched 300 min E 2.4 2nd half E mean 4.4 sd 0.921 298s
+60 2 8 4 11 11 C 30 300 : lives first E<.1 None watched 300 min E 2.77 2nd half E mean 6.43 sd 0.771 344s
+90 2 8 4 11 11 A 10 300 : lives first E<.1 None watched 300 min E 6.78 2nd half E mean 8.8 sd 0.704 200s
+90 2 8 4 11 11 B 3 300 : lives first E<.1 None watched 300 min E 6.97 2nd half E mean 8.88 sd 0.717 158s
+90 2 8 4 11 11 C 30 300 : lives first E<.1 None watched 300 min E 5.71 2nd half E mean 8.81 sd 0.731 113s
+45 2 8 1 true 22 A 10 300 : dies first E<.1 36.0 watched 70 min E 9.93e-07  17s
+45 2 8 1 true 22 B 3 300 : dies first E<.1 58.0 watched 90 min E 9.32e-07  30s
+45 2 8 1 true 23 A 10 300 : dies first E<.1 31.5 watched 60 min E 6.44e-06  25s
+45 2 8 1 true 23 B 3 300 : dies first E<.1 62.0 watched 80 min E 2.59e-06  34s
+45 2 8 1 true 24 A 10 300 : dies first E<.1 52.0 watched 90 min E 6.84e-07  56s
+60 2 12 1 true 21 C 30 300 : dies first E<.1 26.5 watched 60 min E 6.05e-06  96s
+60 2 12 1 true 22 A 10 300 : lives first E<.1 None watched 300 min E 2.06  292s
+60 2 12 1 true 22 C 30 300 : dies first E<.1 28.5 watched 60 min E 5.88e-06  41s
+60 2 12 1 true 23 A 10 300 : dies first E<.1 63.0 watched 110 min E 2.49e-06  81s
+90 2 16 1 13 13 A 10 100 : lives first E<.1 None watched 100 min E 4.69 2nd half E mean 9.59 sd 2.14 122s
+90 2 8 4 13 13 A 10 300 2 4 .01 : lives first E<.1 None watched 300 min E 4.59 2nd half E mean 5.83 sd 0.461 348s
+90 2 8 4 13 13 A 10 300 .5 1 .01 : lives first E<.1 None watched 300 min E 10.2 2nd half E mean 14.7 sd 1.67 186s
+90 2 8 4 14 14 A .3 300 : lives first E<.1 None watched 300 min E 5.18 2nd half E mean 8.92 sd 0.776 159s
+K4 M=16 signs 3 T=600 h=0.02: E 14.1049 +- 0.0624 (2s; Wulfhild 14.0842)   int abs <uv> 0.31861 (Wulfhild 0.31431)   6 half waves, d 7   42s
+down 4 11 11 60 40 200 : alive before True | after: first E<.1 at 88.5 watched 120 end E 4e-07
+90 2 8 4 12 12 A 10 300 : lives first E<.1 None watched 300 min E 6.31 2nd half E mean 8.87 sd 0.758 147s
+90 2 8 4 12 12 C 30 300 : lives first E<.1 None watched 300 min E 6.06 2nd half E mean 8.83 sd 0.871 132s
+60 2 16 1 true 31 A 10 180 : dies first E<.1 44.5 watched 90 min E 1.16e-06  158s
+60 2 16 1 true 32 A 10 180 : dies first E<.1 90.5 watched 140 min E 2.05e-06  250s
+60 2 16 4 31 31 C 30 60 : dies first E<.1 32.0 watched 60 min E 6.79e-05 2nd half E mean 0.0188 sd 0.0314 232s
+60 2 16 2 32 32 A 10 120 : lives first E<.1 None watched 120 min E 4.07 2nd half E mean 7.79 sd 1.66 282s
+90 2 16 1 true 33 A 10 300 : lives first E<.1 None watched 300 min E 4.37  442s
+90 2 16 1 true 34 C 30 300 : lives first E<.1 None watched 300 min E 4.3  448s
+down 4 12 12 60 40 200 : alive before True | after: first E<.1 at 14.0 watched 50 end E 6.8e-07
+45 2 8 4 22 22 B 3 300 : lives first E<.1 None watched 300 min E 1.65 2nd half E mean 4.5 sd 1.02 149s

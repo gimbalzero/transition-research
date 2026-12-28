@@ -1,0 +1,32 @@
+"""cell.py Re Mx nv M signseed startseed kind E T [a b h]"""
+import os,sys,time
+os.environ['CB_BUILD']='build'
+P='r/reports/turbmom_ops/push/walls-by-copies/'
+__file__=P+'cell.py'
+exec(open(P+'common.py.txt').read())
+import numpy as np
+from b1d_row_guard import RowGuard
+v=sys.argv[1:]; Re=float(v[0]);Mx,nv,M=map(int,v[1:4]);sg='true' if v[4]=='true' else int(v[4]);sd=int(v[5]);kind=v[6];E0=float(v[7]);T=float(v[8])
+a,b,h=[float(x) for x in v[9:12]] if len(v)>9 else (1.,2.,.01)
+assert Re<100
+case=cp.wall_case(Re,Mx,Mx,nv,nv,a=a,b=b);sim=cp.Sim(case,M,sg,seed=sd);K,d=case.K,case.d
+r=np.random.default_rng([4242,sd,'ABC'.index(kind)])
+x=(r.standard_normal((K,d,M))+1j*r.standard_normal((K,d,M)))*np.exp(-np.r_[np.arange(nv),np.arange(nv)]/3.)[None,:,None]
+if kind=='B':
+    z=.01*x
+    for k,(i,j) in enumerate(case.net.hv):
+        if i==0: z[k,:2]+=x[k,:2]
+    x=z
+x*=np.sqrt(E0/(2*(abs(x)**2).sum()/M));sim.set_a(x)
+cp.set_mean(sim,(lambda y:.3*Re/2*(1-y**8)) if kind=='C' else (lambda y:Re/2*(1-y*y)))
+g=RowGuard('audit',log=lambda *x:None);t0=time.time();S=[]
+with g.solve('plane',Re_tau=Re) as s:
+    while sim.t<T-1e-9:
+        S.append(sim.run(int(round(10/h)),h,int(round(.5/h))));e=S[-1][-1,0]
+        if not e<1e4 or e<1e-5: break
+    Q=np.vstack(S); H=Q[len(Q)//2:]
+    s.result(Re_tau=Re,Re_b=float(H[:,3].mean())*Re)
+g.close()
+E=Q[:,0];lo=np.where(E<.1)[0]
+word='GROWS' if not E[-1]<1e4 else 'lives' if not len(lo) else 'dies' if E[-1]<.01 and E[-1]<=E[-20] else 'neither'
+print(' '.join(v),':',word,'first E<.1',.5*(lo[0]+1) if len(lo) else None,'watched %g'%sim.t,'min E %.3g'%E.min(),'' if sg=='true' else '2nd half E mean %.3g sd %.3g'%(H[:,0].mean(),H[:,0].std()),'%.0fs'%(time.time()-t0),flush=True)

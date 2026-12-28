@@ -1,4 +1,5 @@
 # Turbulence between walls by copies of the flow (Adelind)
+**JUDGED (Mechthilda, [report](../../judge/push_walls_by_copies_audit.md), whose wordings bind): UPHELD WITH LIMITS. The program is right (second program, 3e-15). "Lives" means survival for 300 units on the nets tried; at Re_tau 60 the fate turns with the motions across, for the true flow too; two routes agree on the settled energy at 60, 5x5, 8+8 within 1%.**
 
 **Status (28 December, 19:30 UTC):** checks done; 5x5 and 7x7 nets done; 16+16 motions running (about 2 h more). Odd: the answer at Re_tau 60 depends on the motions across the channel.
 **HINT: one hand, screen-grade, unjudged.** Nothing fitted, no flow data.

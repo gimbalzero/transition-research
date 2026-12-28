@@ -1,0 +1,84 @@
+"""Ottilia/Mechthilda: own right-hand side in height space, convective form (u.grad)u, loops over ORDERED labels; signs read off the committed array and tested."""
+import os,sys
+os.environ['CB_BUILD']='build'
+P='r/reports/turbmom_ops/push/walls-by-copies/'
+__file__=P+'own.py'
+exec(open(P+'common.py.txt').read())
+import numpy as np, itertools
+from numpy.polynomial import legendre as leg
+from b1d_row_guard import RowGuard
+Re=60.;M=int(sys.argv[1]);Mx=int(sys.argv[2]);nv=int(sys.argv[3])
+case=cp.wall_case(Re,Mx,Mx,nv,nv);sim=cp.Sim(case,M,5);net=case.net;K,d,nm=case.K,case.d,case.nm
+W=lambda j: net.sig[j]
+# ---- signs: one per unordered trio of labels, same for conjugate, all legs
+sg=sim.keep['sg'];tab={};bad=0;uses={}
+def key(l):
+    x=tuple(sorted(l)); y=tuple(sorted(((-w[0],-w[1]),h) for w,h in l)); return min(x,y)
+for t,(k,jp,jq,_) in enumerate(case.trios):
+    n=(-W(k)[0],-W(k)[1])
+    for g,a,b in itertools.product(range(M),repeat=3):
+        q=key(((n,g),(W(jp),a),(W(jq),b))); v=sg[t,g,a*M+b]
+        if tab.setdefault(q,v)!=v: bad+=1
+        uses[q]=uses.get(q,0)+1
+S=np.array(list(tab.values()))
+print('trios stored',len(case.trios),'distinct signs',len(tab),'entries',sg.size,'inconsistent',bad,'values',set(S),'mean %.4f (1/sqrt n %.4f)'%(S.mean(),len(S)**-.5),'uses',sorted(set(uses.values())))
+# ---- own fields on own quadrature
+y,w=leg.leggauss(3*(nv+4))
+f=[];g=[]
+for k in range(K):
+    F,G=net.raw(k,y); f.append(np.einsum('ima,mn->ina',F,net.T[k])); g.append(np.einsum('ijma,mn->ijna',G,net.T[k]))
+f=np.array(f);g=np.array(g)
+gram=max(abs(np.einsum('ima,ina,a->mn',f[k].conj(),f[k],w)-np.eye(d)).max() for k in range(K))
+div=abs(np.einsum('kiina->kna',g)).max()/abs(g).max()
+ends=max(abs(net.raw(k,np.array([-1.,1.]))[0]).max() for k in range(K))
+print('gram-1 %.1e  div %.1e  velocity on walls %.1e'%(gram,div,ends))
+F=np.concatenate([f,f.conj()]);G=np.concatenate([g,g.conj()])
+at={x:i for i,x in enumerate(net.sig)}
+from turbmom.chdns import Basis
+B=Basis(nm+2,2*(3*(nm+2)//2+4)); Z=B.at(y); chi,dchi=Z[3][:,:nm],Z[4][:,:nm]
+MM=np.linalg.inv((chi*w[:,None]).T@chi)
+pairs=[]
+for k in range(K):
+    n=(-W(k)[0],-W(k)[1])
+    for jp in range(2*K):
+        jq=at.get((W(k)[0]-W(jp)[0],W(k)[1]-W(jp)[1]))
+        if jq is None: continue
+        s=np.array([tab[key(((n,gg),(W(jp),a),(W(jq),b)))] for gg in range(M) for a in range(M) for b in range(M)]).reshape(M,M,M)
+        pairs.append((k,jp,jq,s))
+print('ordered trios',len(pairs))
+def own(a,c,cw,nu=1/Re):
+    A=np.concatenate([a,a.conj()])                       # [2K,d,M]
+    u=np.einsum('kina,kng->kiga',F,A);gu=np.einsum('kijna,kng->kijga',G,A)      # velocity, gradient [i dir j]
+    o=np.zeros_like(a);U=chi@c;dU=dchi@c;V=chi@cw;dV=dchi@cw
+    for k,jp,jq,s in pairs:
+        # advecting copy a of p, carried copy b of q
+        x=np.einsum('gab,jay,ijby->igy',s,u[jp],gu[jq],optimize=True)/M
+        o[k]-=np.einsum('iny,igy,y->ng',f[k].conj(),x,w,optimize=True)
+    uv=np.zeros(len(y));wv=uv.copy()
+    for k in range(K):
+        kx,kz=net.kx[k],net.kz[k]
+        x=1j*(kx*U+kz*V)*u[k]; x[0]=x[0]+dU*u[k][1]; x[2]=x[2]+dV*u[k][1]
+        o[k]-=np.einsum('iny,igy,y->ng',f[k].conj(),x,w)+nu*np.einsum('ijny,ijgy,y->ng',g[k].conj(),gu[k],w)
+        uv+=2*np.real(u[k][0]*u[k][1].conj()).mean(0);wv+=2*np.real(u[k][2]*u[k][1].conj()).mean(0)
+    dc=MM@(w@chi-nu*(dchi.T@(w*dU))+dchi.T@(w*uv)); dw=MM@(-nu*(dchi.T@(w*dV))+dchi.T@(w*wv))
+    return o,dc,dw
+r=np.random.default_rng(77)
+a0=(r.standard_normal((K,d,M))+1j*r.standard_normal((K,d,M)))*np.exp(-np.r_[np.arange(nv),np.arange(nv)]/3)[None,:,None]
+a0*=np.sqrt(10/(2*(abs(a0)**2).sum()/M))
+sim.set_a(a0);cp.set_mean(sim,lambda y:Re/2*(1-y*y)); sim.cw[:]=.3*r.standard_normal(nm)
+c0,w0=sim.c.copy(),sim.cw.copy()
+o=sim.rhs();da=(o[:sim.sz]+1j*o[sim.sz:2*sim.sz]).reshape(K,d,M)
+m=own(a0,c0,w0)
+print('rate, mine/theirs: swirls %.1e  U %.1e  W %.1e'%(abs(m[0]-da).max()/abs(da).max(),abs(m[1]-o[2*sim.sz:2*sim.sz+nm]).max()/abs(m[1]).max(),abs(m[2]-o[2*sim.sz+nm:]).max()/abs(m[2]).max()))
+gd=RowGuard('audit',log=lambda *x:None)
+h=.01;N=int(sys.argv[4])
+with gd.solve('plane',Re_tau=Re) as s:
+    sim.run(N,h,N)
+    a,c,cw=a0,c0,w0
+    for n in range(N):
+        k1=own(a,c,cw);k2=own(*[x+h/2*q for x,q in zip((a,c,cw),k1)]);k3=own(*[x+h/2*q for x,q in zip((a,c,cw),k2)]);k4=own(*[x+h*q for x,q in zip((a,c,cw),k3)])
+        a,c,cw=[x+h/6*(p+2*q+2*u+v) for x,p,q,u,v in zip((a,c,cw),k1,k2,k3,k4)]
+        if n==0: a1=a
+    s.result(Re_tau=Re,Re_b=float(.5*(w@chi)@c)*Re)
+gd.close()
+print('after %d steps: swirls %.1e  U %.1e  W %.1e ; energy kept of start %.2f'%(N,abs(a-sim.a).max()/abs(a).max(),abs(c-sim.c).max()/abs(c).max(),abs(cw-sim.cw).max()/abs(cw).max(),(abs(a)**2).sum()/(abs(a0)**2).sum()))
