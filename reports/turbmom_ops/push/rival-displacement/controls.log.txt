@@ -1,0 +1,26 @@
+X rms push 0.5931013018244465 miss 0.009222785003018277 expected noise 0.00924711715679898 slope 1.0006591914497975
+  worst trio miss/noise 1.3726949913325566 median 1.0172041182036655
+Y rms push 0.6506269611410608 miss 0.0106377595530969 expected noise 0.010520810972167094 slope 0.9995857477277783
+  worst trio miss/noise 2.0569180984881834 median 1.0145598663379365
+ t   30.0 uv -0.01381 E 0.2066 leak -2.1e-25 mineig/max +1.45e-01 eta(real) -0.000..0.000 cond(F) 2.0e+01 max 2.0e+01 ride N_F 0.0e+00
+ t   60.0 uv -0.01381 E 0.2066 leak -2.3e-25 mineig/max +1.45e-01 eta(real) -0.000..0.000 cond(F) 2.0e+01 max 2.0e+01 ride N_F 0.0e+00
+ worst min-eig/max 1.451e-01 at t=0.04
+unstirred wave -1 all 108 trios: |X-Xlin|/|Xlin| = 0.00000, share X on Xlin = 1.00000
+ t   30.0 uv -0.01200 E 0.1919 leak -2.1e-25 mineig/max +7.82e-09 eta(real) -0.275..0.893 cond(F) 7.4e+01 max 1.5e+03 ride N_F 0.0e+00
+ BLEW UP t=31.88 worst min-eig -7.611e-02 at 31.84
+unstirred wave 0 trios with it 19 trios: |X-Xlin|/|Xlin| = 1.00194, share X on Xlin = -0.00192
+unstirred wave 0 others 89 trios: |X-Xlin|/|Xlin| = 1.00000, share X on Xlin = 0.00000
+eta of the fed wave (eigenvalues) [-155243.0415-7009.087j -155243.0415+7009.087j -122786.9148   +0.j   ]  own loss -L [0.32+0.j 0.34+0.j 0.34+0.j]
+energy of the fed wave over exact -1.65326194343571e-09
+ BLEW UP t=1.24 worst min-eig -1.084e-03 at 1.20
+unstirred wave 7 trios with it 13 trios: |X-Xlin|/|Xlin| = 12986.11097, share X on Xlin = 1616.46306
+unstirred wave 7 others 95 trios: |X-Xlin|/|Xlin| = 1.00000, share X on Xlin = 0.00000
+eta of the fed wave (eigenvalues) [-72684742.9316-1.43058000e+01j   -123606.0448+5.35261479e+04j
+   -123626.4678-5.35118243e+04j]  own loss -L [0.375+0.9003j 0.375-0.9003j 0.385+0.j    ]
+energy of the fed wave over exact -0.0001423498528007168
+wave 0 extra loss 0.0 | own loss [0.32+0.j 0.34+0.j 0.34+0.j] | eta asked by the exact weak F [-0.068+0.j -0.507+0.j -0.265-0.j] | det(FJ)/(|R|/own)^3 9.31
+  with c=1: energy of the fed wave over exact -1.3118037831738718e+35  share of exact X on its trios -5.8834968272370175e+43  worst min-eig/max (np.float64(-1.3750670176211457), 18.86)
+  eta then [-7.43096006e+07+0.j    -1.95212100e+12+0.002j -2.47910095e+12-0.j   ]
+wave 0 extra loss 5.0 | own loss [5.32+0.j 5.34+0.j 5.34+0.j] | eta asked by the exact weak F [-5.192+0.j -5.38 -0.j -5.301-0.j] | det(FJ)/(|R|/own)^3 1.58e+06
+  with c=1: energy of the fed wave over exact 6.663749545446577  share of exact X on its trios 6.558012247764139  worst min-eig/max (np.float64(1.2948675079084777e-10), 0.02)
+  eta then [-5.127+0.j -5.347+0.j -5.252-0.j]

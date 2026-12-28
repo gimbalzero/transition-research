@@ -1,0 +1,27 @@
+"""pushX, pushY against Gaussian draws (random R, F) with the maps already checked by a draw"""
+import mw,rd,numpy as np
+n,cc=mw.cell('S',4);s=rd.Rd(n,cc,Vx2=1.,Vz2=.5);K=s.K;rng=np.random.default_rng(3)
+B=rng.normal(size=(K,8,8))+1j*rng.normal(size=(K,8,8));B/=4
+Cv=B@B.conj().transpose(0,2,1)
+R=np.zeros((s.N,3,3),complex);F=np.zeros((s.N,3,5),complex);R[:K]=Cv[:,:3,:3];F[:K]=Cv[:,:3,3:];R[K:2*K]=R[:K].conj();F[K:2*K]=F[:K].conj()
+B0=rng.normal(size=(7,7))/2.6;B0[2]=0;C0=B0@B0.T;C0=C0;R[-1,:2,:2]=C0[:2,:2];keep=[0,2];
+F[-1,0,0]=C0[0,3];F[-1,0,2]=C0[0,4];F[-1,1,0]=C0[1,3];F[-1,1,2]=C0[1,4]
+px=s.pushX(R);py=s.pushY(R,F);ax=np.zeros((2,)+px.shape,complex);ay=np.zeros((2,)+py.shape,complex)
+for h in range(2):
+  for r in range(15):
+    M=20000;g=(rng.normal(size=(K,8,M))+1j*rng.normal(size=(K,8,M)))/2**.5;z=B@g
+    u=np.zeros((s.N,3,M),complex);x=np.zeros((s.N,5,M),complex);u[:K]=z[:,:3];x[:K]=z[:,3:];u[K:2*K]=u[:K].conj();x[K:2*K]=x[:K].conj()
+    z0=B0@rng.normal(size=(7,M));u[-1,0],u[-1,1],x[-1,0],x[-1,2]=z0[0],z0[1],z0[3],z0[4]
+    nl=np.zeros_like(u);m=np.zeros_like(x)
+    for (k,p,q),A in s.A.items():
+        for a in range(3): nl[k,a]+=np.einsum('bi,bi->i',np.tensordot(A[a],u[q],(1,0)),u[p])
+    for (k,p,q),Z in s.Z.items():
+        for j in range(5): m[k,j]+=np.einsum('bi,bi->i',np.tensordot(Z[j],x[q],(1,0)),u[p])
+    T3=lambda a,b,c:np.einsum('ai,bi,ci->abc',a,b,c,optimize=True)/M
+    for i,(a,b,c) in enumerate(s.T): ax[h,i]+=(T3(nl[a],u[b],u[c])+T3(u[a],nl[b],u[c])+T3(u[a],u[b],nl[c]))/15
+    for i,(a,b,c) in enumerate(s.Yl): ay[h,i]+=(T3(nl[a],u[b],x[c])+T3(u[a],nl[b],x[c])+T3(u[a],u[b],m[c]))/15
+for nm,p,a in (('X',px,ax),('Y',py,ay)):
+    r=lambda z:np.sqrt((abs(z)**2).mean());e=a.mean(0)
+    print(nm,'rms push',r(p),'miss',r(e-p),'expected noise',r(a[0]-a[1])/2,'slope',np.vdot(p,e).real/np.vdot(p,p).real)
+    d=np.sqrt((abs(e-p)**2).mean(axis=(1,2,3)))/ (np.sqrt((abs(a[0]-a[1])**2).mean(axis=(1,2,3)))/2)
+    print('  worst trio miss/noise',d.max(),'median',np.median(d))

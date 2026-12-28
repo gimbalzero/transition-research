@@ -1,5 +1,5 @@
 # Route 7: a trio's memory from <u xi> (Ludgard, 28 December 2026)
-**HINT, one hand, unjudged. Paper only; no program was run when this was first pushed.**
+**HINT, one hand, unjudged. Sections 1 to 6 were pushed before any program ran (e363010). Runs under way: settled stress 2.2 to 2.35 times the exact one in S, U, U unstirred without ride, so out by line 4 unless a check finds a program error.**
 
 ## 1. The displacement, and what is exact
 Marked fluid: xi(x,t) = time integral of the swirl velocity along the path that arrives at x at t. With D = d/dt + (U+u).grad:

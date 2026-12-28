@@ -1,0 +1,61 @@
+"""Exact truncated flow with its displacement (draws), numpy. ex1.py start: Gaussian start, short time, against the closure (c=0 and c=1).
+ex1.py steady CELL seed: true F, eta = -N_F J (F J)^-1, R (F J)^-1 in the settled flow."""
+import sys,mw,rd,numpy as np,scipy.sparse as sp
+class Ex:
+    def __init__(s,n,cc):
+        r=s.r=rd.Rd(n,cc);N=2*r.K;s.K=r.K
+        def quad(D,nb,no,nc):
+            rows=[];pi=[];qi=[];v=[]
+            for (k,p,q),A in D.items():
+                if max(k,p,q)>=N or k>=r.K: continue
+                for a,b,c in zip(*np.nonzero(abs(A)>1e-13)): rows.append(k*no+a);pi.append(p*nb+b);qi.append(q*nc+c);v.append(A[a,b,c])
+            u,inv=np.unique(np.array(pi)*10000+np.array(qi),return_inverse=True)
+            return sp.csr_matrix((v,(rows,inv)),(r.K*no,len(u))),u//10000,u%10000
+        s.Aq=quad(r.A,3,3,3);s.Zq=quad(r.Z,3,5,5)
+        K=r.K;s.Ls=sp.csr_matrix(sp.block_diag([r.L[k] for k in range(K)]));s.Lcs=sp.csr_matrix(sp.block_diag([r.Lc[k] for k in range(K)]));s.Js=sp.csr_matrix(sp.block_diag([r.J[k] for k in range(K)]))
+        s.q=np.array([np.diag(r.Q[k]).real for k in range(K)]).ravel()
+    def nl(s,u,x):
+        U=np.concatenate([u,u.conj()]);X=np.concatenate([x,x.conj()])
+        M,p,q=s.Aq;a=M@(U[p]*U[q]);M,p,q=s.Zq;return a,M@(U[p]*X[q])
+    def rhs(s,u,x):
+        a,b=s.nl(u,x);return s.Ls@u+a,s.Lcs@x+s.Js@u+b
+    def step(s,u,x,h,rng):
+        no=lambda:np.sqrt(s.q*h/4)[:,None]*(rng.normal(size=u.shape)+1j*rng.normal(size=u.shape)) if s.q.any() else 0
+        u=u+no();a=s.rhs(u,x);b=s.rhs(u+h/2*a[0],x+h/2*a[1]);c=s.rhs(u+h/2*b[0],x+h/2*b[1]);d=s.rhs(u+h*c[0],x+h*c[1])
+        return u+h/6*(a[0]+2*b[0]+2*c[0]+d[0])+no(),x+h/6*(a[1]+2*b[1]+2*c[1]+d[1])
+    def av(s,u,x):
+        K=s.K;M=u.shape[1];a,b=s.nl(u,x);t=lambda p,q,m,n:np.einsum('kai,kbi->kab',p.reshape(K,m,M),q.reshape(K,n,M).conj(),optimize=True)/M
+        return t(u,u,3,3),t(u,x,3,5),t(a,x,3,5)+t(u,b,3,5)
+if __name__=='__main__':
+    if sys.argv[1]=='start':
+        n,cc=mw.cell('S',4);e=Ex(n,cc);r=e.r;K=r.K;R0=.36;h=.02;res={}
+        nf=[[],[]]
+        for half in range(2):
+            rng=np.random.default_rng(5+half);tot={}
+            for rep in range(5):
+                M=2000;u=np.sqrt(R0/2)*(rng.normal(size=(3*K,M))+1j*rng.normal(size=(3*K,M)));x=np.zeros((5*K,M),complex)
+                for i in range(1,31):
+                    u,x=e.step(u,x,h,rng)
+                    if i%10==0: _,F,N=e.av(u,x);tot[i]=tot.get(i,0)+np.array([np.concatenate([F.ravel(),N.ravel()])])/5
+            nf[half]=tot
+        for c in (0.,1.):
+            r.c=c;S=r.start(np.tile(R0*np.eye(3,dtype=complex),(K,1,1)),t0=1e-9)
+            for i in range(1,31):
+                S=r.step(S,h)
+                if i%10==0:
+                    m=np.concatenate([S[1][:K].ravel(),r.NF(S[3])[:K].ravel()]);a,b=nf[0][i][0],nf[1][i][0];d=(a+b)/2;L=K*15
+                    for nm,z in (('F',slice(0,L)),('N_F',slice(L,None))): print('c',c,'t %.1f'%(i*h),nm,'draws on closure %.4f'%(np.vdot(m[z],d[z]).real/np.vdot(m[z],m[z]).real),'miss/size %.4f'%(np.linalg.norm(d[z]-m[z])/np.linalg.norm(d[z])),'noise %.4f'%(np.linalg.norm(a[z]-b[z])/2/np.linalg.norm(d[z])),flush=True)
+    else:
+        name=sys.argv[2];seed=int(sys.argv[3]);n,cc=mw.cell(name,4);e=Ex(n,cc);r=e.r;K=r.K;rng=np.random.default_rng(seed);h=.03;M=300
+        u=.45*(rng.normal(size=(3*K,M))+1j*rng.normal(size=(3*K,M)));x=np.zeros((5*K,M),complex)
+        for i in range(1000): u,_=e.step(u,x*0,h,rng)
+        x=x*0;A=[0,0,0];c=0
+        for i in range(1,1601):
+            u,x=e.step(u,x,h,rng)
+            if i>400 and i%10==0: A=[a+b for a,b in zip(A,e.av(u,x))];c+=1
+            if i%400==0 and c:
+                R,F,N=[a/c for a in A];ix=list(range(K))+[2*K];pad=lambda z:np.concatenate([z,np.zeros((1,)+z.shape[1:])])
+                et=r.eta(pad(F),pad(N))[:K];FJ=F@r.J[:K];w=np.trace(R,axis1=1,axis2=2).real
+                res=r.L[:K]@F+F@r.Lc[:K].conj().transpose(0,2,1)+R@r.J[:K].conj().transpose(0,2,1)+N
+                print(name,'seed',seed,'t %.0f'%(i*h),'uv %.4f E %.3f'%(mw.uv_of(n,R),mw.E_of(R).sum()),'F time tr(FJ)/tr R %.4f'%(np.trace(FJ,axis1=1,axis2=2).real.sum()/w.sum()),'eta: energy mean of trace/3 %.4f, range %.3f..%.3f'%((np.trace(et,axis1=1,axis2=2).real/3*w).sum()/w.sum(),np.linalg.eigvals(et).real.min(),np.linalg.eigvals(et).real.max()),'F balance residual/|N_F| %.3f'%(np.linalg.norm(res)/np.linalg.norm(N)),flush=True)
+        np.savez('exF_%s_%d.npz'%(name,seed),R=R,F=F,N=N)
