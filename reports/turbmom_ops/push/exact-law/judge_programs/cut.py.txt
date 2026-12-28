@@ -1,0 +1,11 @@
+# a lasting push (Phi/R=x, constant) with the memory integral of (1) cut at age A: does c stay within 1?
+import numpy as np
+for A in (1.5,2.,3.,5.):
+    for da in (.01,.005):
+        n=int(60/da); m=int(round(A/da)); c=np.ones(n+1); S=np.zeros(n+2); S[1]=1.; f=0.
+        for j in range(1,n+1):
+            y=c[j-1]+da*f; lo=max(0,j-m)
+            for _ in range(3):
+                s=da*((S[j]-S[lo])-.5*c[lo]+.5*y); g=-s; y=c[j-1]+da/2*(f+g)
+            c[j]=y; f=g; S[j+1]=S[j]+y
+        print('cut at',A,'da',da,'largest |c| ages 0-20 %.3f, 40-60 %.3g'%(abs(c[:int(20/da)]).max(),abs(c[int(40/da):]).max()))

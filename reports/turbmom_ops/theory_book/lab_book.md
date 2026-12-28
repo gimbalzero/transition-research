@@ -2027,3 +2027,11 @@ so couplings commute, up to the damage, for any number of copies. A common speed
 **What broke.** "Copies that share their large swirls keep the exact first slope."
 **What it taught.** An exact term may not be removed to make a system close. A no-go is worth its scope, no more.
 (`judge/push_followed_swirls_derivation.md`)
+
+## Ruling on the exact law of memory (Ermgard, judge, 28 December 2026)
+**Question.** Is the two-time law exact between walls, and is form P usable?
+**Reasoning.** Re-derived: dC/da = Om C - int K C is an identity in any steady state with R > 0. For P, pushers with memory exp(-a/tau) give a swirl at most 2/tau of gain per energy, while the exact flow has a steady state at any damping.
+**Outcome.** *Judged.* Law: sound with limits, evidence for nothing, leaves energy and stress open. P: keeps C possible, energy per trio and second order, but starves strongly damped swirls; two lasting pushers feed them nothing, though in the exact flow they do. The same algebra that lets held trios exchange nothing does this. Cutting P's memory at a last age voids its proof. Seven choices nothing forces. Carrying harms C's equation too, not the exchange alone.
+**What broke.** "Held trios exchange nothing" as a virtue. "The fault sits in the exchange, not in C."
+**What it taught.** New exam question for every form: does a strongly damped swirl still get fed by lasting pushers? An identity can't be wrong and can't be a result.
+(`judge/push_exact_law_derivation.md`)

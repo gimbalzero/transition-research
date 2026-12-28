@@ -1,0 +1,14 @@
+dye 0 left by wave,motion [[0.631, 0.005, 0.04], [0.01, 0.078, 0.074], [1.0, 0.014, 0.014]] coupling of q motion 0:  0.0 energy sum 1.4723818485926476e-16
+dye 1 left by wave,motion [[0.135, 0.256, 0.266], [0.901, 0.0, 0.0], [1.0, 0.0, 0.0]] coupling of q motion 0:  0.0 energy sum 1.5125208527840692e-16
+dye 2 left by wave,motion [[0.653, 0.189, 0.202], [0.0, 0.0, 0.0], [1.0, 0.118, 0.08]] coupling of q motion 0:  0.0 energy sum 2.0536826390280826e-16
+dye 3 left by wave,motion [[0.0, 0.0, 0.0], [0.912, 0.0, 0.0], [1.0, 0.0, 0.0]] coupling of q motion 0:  0.0 energy sum 1.488674577736908e-16
+detune 0 da 0.02 |c| ages 20-25 [0. 0. 0.] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.730 0.730 0.730 swing after 80 0.000
+detune 0 da 0.01 |c| ages 20-25 [0. 0. 0.] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.725 0.725 0.725 swing after 80 0.000
+detune 1 da 0.02 |c| ages 20-25 [0. 0. 0.] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.528 0.528 0.528 swing after 80 0.000
+detune 1 da 0.01 |c| ages 20-25 [0. 0. 0.] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.523 0.523 0.523 swing after 80 0.000
+detune 2 da 0.02 |c| ages 20-25 [0.002 0.002 0.002] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.382 0.382 0.382 swing after 80 0.000
+detune 2 da 0.01 |c| ages 20-25 [0.002 0.002 0.002] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.377 0.377 0.377 swing after 80 0.000
+detune 4 da 0.02 |c| ages 20-25 [0.022 0.022 0.022] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.262 0.262 0.262 swing after 80 0.000
+detune 4 da 0.01 |c| ages 20-25 [0.022 0.022 0.022] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.257 0.257 0.257 swing after 80 0.000
+detune 8 da 0.02 |c| ages 20-25 [0.133 0.131 0.131] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.154 0.154 0.154 swing after 80 0.000
+detune 8 da 0.01 |c| ages 20-25 [0.132 0.131 0.131] 90-100 [0. 0. 0.] integral Re at 25,50,100 0.149 0.149 0.149 swing after 80 0.000

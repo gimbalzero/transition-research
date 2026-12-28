@@ -1,5 +1,6 @@
 # Swirls and memory kept whole: the exact two-time law and what it leaves open (Volkrun, 28 December 2026)
-**HINT: one hand, unjudged, screen-grade.** Read at b7e14fbb. Nothing fitted, no scored flow, no measured number. u = swirls, no slip; U = steady mean; R = <u u^H>; C(a) = <u(t) u(t-a)^H>; L = exact linear motion about U; n = swirl on swirl less its mean; W = <n u^H>.
+**JUDGED (Ermgard, [report](../../judge/push_exact_law_derivation.md), whose wordings bind): the exact law is sound with limits; the page is unsound as worded; form P is not ready to freeze. New there: P can't keep alive a swirl that viscosity damps faster than about twice the rate at which its pushers forget. "The fault is in W, not in C" is wrong.**
+**Before the ruling: one hand, screen-grade.** Read at b7e14fbb. Nothing fitted, no scored flow, no measured number. u = swirls, no slip; U = steady mean; R = <u u^H>; C(a) = <u(t) u(t-a)^H>; L = exact linear motion about U; n = swirl on swirl less its mean; W = <n u^H>.
 
 **In four lines**
 1. The exact law holds in *any* steady state, driven, viscous, between walls. "Needs equilibrium" is wrong for it.

@@ -1,0 +1,8 @@
+cut at 1.5 da 0.01 largest |c| ages 0-20 1.000, 40-60 7.09e-08
+cut at 1.5 da 0.005 largest |c| ages 0-20 1.000, 40-60 7.09e-08
+cut at 2.0 da 0.01 largest |c| ages 0-20 1.000, 40-60 0.0303
+cut at 2.0 da 0.005 largest |c| ages 0-20 1.000, 40-60 0.0303
+cut at 3.0 da 0.01 largest |c| ages 0-20 9.484, 40-60 3.29e+03
+cut at 3.0 da 0.005 largest |c| ages 0-20 9.540, 40-60 3.29e+03
+cut at 5.0 da 0.01 largest |c| ages 0-20 20.674, 40-60 3.47e+04
+cut at 5.0 da 0.005 largest |c| ages 0-20 20.675, 40-60 3.47e+04

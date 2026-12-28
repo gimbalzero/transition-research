@@ -1,0 +1,2 @@
+toy.py steady law P da 0.1 uu 2.0566 vv 1.3315 uv 0.7080 its 249 left 6e-05
+toy.py steady law P da 0.0667 uu 2.0985 vv 1.3590 uv 0.7225 its 249 left 7e-05

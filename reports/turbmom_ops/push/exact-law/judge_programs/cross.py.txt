@@ -1,0 +1,4 @@
+import sys; sys.argv=['x','2','.3','.6']; sys.path.insert(0,'rep')
+from toy import ruleP,fm
+for da in (.1,.0667):
+    R,C,W,it,e=ruleP(da,6,its=250,tol=1e-6); print('toy.py steady law P da',da,fm(R),'its',it,'left %.0e'%e,flush=True)

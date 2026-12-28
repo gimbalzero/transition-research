@@ -1,0 +1,24 @@
+# (i) which motions stay in held.py's dye nets, and are they coupled at all; energy sum. (ii) one motion per wave, turning detuned
+import sys; sys.path.insert(0,'rep')
+import numpy as np, io, contextlib
+src=open('rep/held.py').read().split("for kind,turn in")[0]; ns={}; exec(src,ns)
+for s in range(4):
+    ns['rng']=np.random.default_rng(100+s); v,R,O=ns['net']('dye',1); C,W,ov=ns['solve'](v,R,O,.04,1000)
+    fr=[[abs(C[i,900:,m,m]).max()/C[i,0,m,m] for m in range(3)] for i in range(3)]
+    print('dye',s,'left by wave,motion',np.round(fr,3).tolist(),'coupling of q motion 0: ',max(abs(x[:,:,0]).max() for x in v),'energy sum',abs(W.sum(0)).max()/abs(W).max())
+def one(Om,x,da,N):
+    c=np.ones((3,N+1),complex); ph=np.ones((3,N+1),complex)
+    fr=lambda c:np.array([c[1]*c[2],c[0]*c[2].conj(),c[0]*c[1].conj()])
+    fo=1j*Om
+    for j in range(1,N+1):
+        z=np.array([(ph[i,1:j]*c[i,j-1:0:-1]).sum() for i in range(3)])
+        y=c[:,j-1]+da*fo
+        for _ in range(4):
+            p=fr(y); f=1j*Om*y-x*da*(z+.5*y+.5*p); y=c[:,j-1]+da/2*(fo+f)
+        c[:,j]=y; ph[:,j]=p; fo=f
+    return c
+for det in (0,1,2,4,8):
+    for da,N in ((.02,5000),(.01,10000)):
+        c=one(np.array([float(det),0,0]),np.array([1.,1.,1.]),da,N); t=c[1]*c[2]*c[0].conj(); I=np.cumsum(t)*da
+        g=lambda a,b:(abs(c[:,int(a/da):int(b/da)]).max(1)).round(3)
+        q=I[int(80/da):].real; print('detune',det,'da',da,'|c| ages 20-25',g(20,25),'90-100',g(90,100),'integral Re at 25,50,100 %.3f %.3f %.3f'%tuple(I[int(u/da)-1].real for u in (25,50,100)),'swing after 80 %.3f'%(q.max()-q.min()),flush=True)
