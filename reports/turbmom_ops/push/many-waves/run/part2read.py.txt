@@ -1,0 +1,54 @@
+"""readings of part two. Every accepted answer is listed (lines.md, which solution counts). The one read is the base
+answer of the highest level that passed both checks; if none passed, another accepted one is shown and the cell carries
+no word. r = uv(pairs)/uv(draws) - 1. de, ds, beta against the flow and twin 1; ring^2 = d2(flow) - mean d2(twins)."""
+import num, part2, numpy as np, json
+def cell(name,size,q):
+    tag=part2.tagof(name,size,q);acc={};chosen=None;passed=False
+    for L in range(num.MAXDOUBLE+1):
+        for k in ('base','start2','start3','step','window'):
+            a=part2.answer(tag,k,L)
+            if a is not None and a['info']['ok']: acc[f'{k}_L{L}']=a
+        if part2.passed(tag,L): chosen=part2.answer(tag,'base',L);passed=True
+    import job,os
+    fn=os.path.join(job.RES,tag+'_ref.npz')
+    if os.path.exists(fn):
+        z=np.load(fn);i=json.loads(str(z['info']))
+        if i['ok']: acc['ref']=dict(info=i,H=z['H'],P=z['P'])
+    flow=part2.draws(name,size,0)
+    o=dict(tag=tag,passed=passed,r_all={k:v['info']['uv']/flow['uv'][0]-1 for k,v in acc.items()})
+    if not acc: o['word']='no accepted answer';return o
+    if chosen is None: chosen=next(iter(acc.values()))
+    vals=list(o['r_all'].values());o['spread']=float(max(vals)-min(vals));o['one_answer']=o['spread']<=.02
+    o['flow']=part2.compare(name,size,chosen,0)
+    tw=[part2.compare(name,size,chosen,k) for k in range(1,num.NTWIN[size]+1)];o['twin1']=tw[0]
+    o['twins_mean']={k:float(np.mean([t[k] for t in tw])) for k in ('r','d2e','d2s','beta','beta_P')}
+    for key in ('e','s'):
+        x=np.array([t['d2'+key] for t in tw]);r2=o['flow']['d2'+key]-x.mean()
+        s=np.sqrt(o['flow']['s2'+key]**2+np.mean([t['s2'+key]**2 for t in tw])/len(tw)+x.var(ddof=1)/len(tw))
+        o['ring2'+key]=(float(r2),float(s));o['ring'+key]=part2.sq(r2)
+    return o
+if __name__=="__main__":
+    out={}
+    for name in ('S','U'):
+        for size in (4,40):
+            for q in part2.STIR[name]:
+                o=cell(name,size,q);out[o['tag']]=o
+                print(o['tag'],'passed',o['passed'],'| r of every accepted',{k:round(float(v),4) for k,v in o['r_all'].items()})
+                if 'flow' in o:
+                    for w in ('flow','twin1','twins_mean'): print('   %-10s '%w+' '.join(f'{k} {v:+.4f}' for k,v in o[w].items() if not k.startswith('s') or k=='sr'))
+                    print('   ring(H) %+.4f (ring2 %+.5f s %.5f)  ring(P) %+.4f (ring2 %+.5f s %.5f)'%(o['ringe'],*o['ring2e'],o['rings'],*o['ring2s']),flush=True)
+    w={}
+    for name,q4,q40 in (('S',None,None),('U',.00005,.00005)):
+        a=out[part2.tagof(name,4,q4)];b=out[part2.tagof(name,40,q40)];ok=a['passed'] and b['passed'] and a.get('one_answer') and b.get('one_answer')
+        if name=='U':
+            for size,x in ((4,a),(40,b)):
+                c=out[part2.tagof('U',size,.0002)]
+                ok=ok and c['passed'] and abs(c['flow']['r']-x['flow']['r'])<.01
+        if not ok: w[name]='no accepted answer by the rules';continue
+        r,sr=b['flow']['r'],b['flow']['sr'];de4,de40=a['flow']['d2e'],b['flow']['d2e']
+        s=np.hypot(b['flow']['s2e'],.25*a['flow']['s2e'])
+        w[name]=dict(r4=a['flow']['r'],r40=r,s_r40=sr,r_word='r fades' if abs(r)+2*sr<=.03 else 'r not faded (|r40|>.03)' if abs(r)-2*sr>.03 else 'no decision',
+                     de4=a['flow']['de'],de40=b['flow']['de'],de_over_half=bool(max(de40,0)-.25*max(de4,0)>=2*s),
+                     twin_nearer=dict(r=bool(abs(b['twin1']['r'])<abs(r)),de=bool(b['twin1']['d2e']<de40)))
+    out['words']=w;print(json.dumps(w,indent=1,default=float))
+    json.dump(out,open('part2.json','w'),indent=1,default=float)

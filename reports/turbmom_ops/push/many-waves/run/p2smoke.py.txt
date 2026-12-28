@@ -1,0 +1,10 @@
+"""part two's chain on the control cell S6 only."""
+import num,job,part2,part1read,exact,os
+job.RES=os.path.join(job.D,'res_smoke2')
+for h in 'ab': exact.run('S6',1,0,num.seed('S6',1,0,h),.02,10000)
+num.HSTEP=lambda name:.02
+part2.STIR['S6']=[None]
+import mw
+part2.solve('S6',1)
+a=part2.answer('S6_1_closed','base',0)
+print({k:round(v,5) for k,v in part2.compare('S6',1,a,0).items()},'passed',part2.passed('S6_1_closed',0))

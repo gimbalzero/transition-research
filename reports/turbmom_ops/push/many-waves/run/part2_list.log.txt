@@ -1,0 +1,41 @@
+S size  4 stirring q=.004: base                 step 0.05 products 25.6 transform 8192 about 0.1 min
+S size  4 stirring q=.004: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 0.1 min
+S size  4 stirring q=.004: start 2R             step 0.05 products 25.6 transform 8192 about 0.2 min
+S size  4 stirring q=.004: step                 step 0.025 products 25.6 transform 16384 about 0.1 min
+S size  4 stirring q=.004: window               step 0.05 products 51.2 transform 16384 about 0.1 min
+S size 40 stirring q=.004: base                 step 0.05 products 25.6 transform 8192 about 5.5 min
+S size 40 stirring q=.004: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 5.5 min
+S size 40 stirring q=.004: start 2R             step 0.05 products 25.6 transform 8192 about 6.4 min
+S size 40 stirring q=.004: step                 step 0.025 products 25.6 transform 16384 about 2.8 min
+S size 40 stirring q=.004: window               step 0.05 products 51.2 transform 16384 about 1.8 min
+U size  4 stirring 0.0002: base                 step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 0.0002: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 0.0002: start 2R             step 0.05 products 25.6 transform 8192 about 0.2 min
+U size  4 stirring 0.0002: step                 step 0.025 products 25.6 transform 16384 about 0.1 min
+U size  4 stirring 0.0002: window               step 0.05 products 51.2 transform 16384 about 0.1 min
+U size  4 stirring 5e-05: base                 step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 5e-05: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 5e-05: start 2R             step 0.05 products 25.6 transform 8192 about 0.2 min
+U size  4 stirring 5e-05: step                 step 0.025 products 25.6 transform 16384 about 0.1 min
+U size  4 stirring 5e-05: window               step 0.05 products 51.2 transform 16384 about 0.1 min
+U size  4 stirring 0.0: base                 step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 0.0: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 0.1 min
+U size  4 stirring 0.0: start 2R             step 0.05 products 25.6 transform 8192 about 0.2 min
+U size  4 stirring 0.0: step                 step 0.025 products 25.6 transform 16384 about 0.1 min
+U size  4 stirring 0.0: window               step 0.05 products 51.2 transform 16384 about 0.1 min
+U size 40 stirring 0.0002: base                 step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 0.0002: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 0.0002: start 2R             step 0.05 products 25.6 transform 8192 about 6.4 min
+U size 40 stirring 0.0002: step                 step 0.025 products 25.6 transform 16384 about 2.8 min
+U size 40 stirring 0.0002: window               step 0.05 products 51.2 transform 16384 about 1.8 min
+U size 40 stirring 5e-05: base                 step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 5e-05: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 5e-05: start 2R             step 0.05 products 25.6 transform 8192 about 6.4 min
+U size 40 stirring 5e-05: step                 step 0.025 products 25.6 transform 16384 about 2.8 min
+U size 40 stirring 5e-05: window               step 0.05 products 51.2 transform 16384 about 1.8 min
+U size 40 stirring 0.0: base                 step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 0.0: start C=R e^-2Om a   step 0.05 products 25.6 transform 8192 about 5.5 min
+U size 40 stirring 0.0: start 2R             step 0.05 products 25.6 transform 8192 about 6.4 min
+U size 40 stirring 0.0: step                 step 0.025 products 25.6 transform 16384 about 2.8 min
+U size 40 stirring 0.0: window               step 0.05 products 51.2 transform 16384 about 1.8 min
+references: S and U size 4, .05/102.4/32768, under 2 min each. Doubling again (only if refused): 2 to 4 times the step and window cost.

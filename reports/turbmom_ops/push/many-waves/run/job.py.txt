@@ -22,7 +22,7 @@ def solve(P,tri,G,C,tag,R=None,Q=None):
     ck=fn+'.ck.npz';t=time.time()
     G1,C1,Qo,info=P.solve(G,C,R=R,Q=Q,tol=num.TOL,itmax=num.ITMAX,save=ck)
     info['sec']=time.time()-t
-    info['ok']=bool(G1 is not None and info['d']<num.TOL and info['early']<=.01)
+    info['ok']=bool(G1 is not None and info['d']<num.TOL and info['early']<num.EARLY)
     if G1 is None: save(fn,info=json.dumps(info))
     else:
         r=C1[:,0];r=(r+r.conj().transpose(0,2,1))/2
@@ -33,8 +33,8 @@ def solve(P,tri,G,C,tag,R=None,Q=None):
             W=P.W(G1,C1);lin=2*np.real(np.einsum('kab,kba->',P.L,r));stir=float(np.einsum('kaa->',Q).real)
             res=lin+2*np.real(np.einsum('kaa->',W))+stir
             vis=sum(tri.n.K2[k]@np.real(np.diag(r[k])) for k in range(P.K))*float(P.nu)
-            info['balance']=float(res/(stir+max(lin+2*vis,0)))
-        big=dict(G=G1,C=C1) if tag.endswith('base') else {}
+            info['balance']=float(res/(stir+max(lin+2*vis,0)));info['ok']=bool(info['ok'] and abs(info['balance'])<=.01)
+        big=dict(G=G1,C=C1) if 'base' in tag else {}
         save(fn,info=json.dumps(info),H=H,P=Pp,**big)
     if os.path.exists(ck): os.remove(ck)
     return G1,C1,info
