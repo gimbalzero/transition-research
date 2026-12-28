@@ -1,6 +1,6 @@
 # Result 106, configuration R1: machine-class reference (nightly run 52283528278, job replay (R1))
 
-**Status (2026-12-28 18:04 UTC):** 16 of 18 jobs finished and saved (emulated AVX2); two left; nothing odd.
+**Status (2026-12-28 18:33 UTC):** 17 of 18 jobs finished and saved; the last one has run 90 min; nothing odd.
 
 ## The four lines
 `ratio:wake_jet`, `ratio:round_plane` and the two `spread_at_cap` values all come from two solves: S-A self-similar round
