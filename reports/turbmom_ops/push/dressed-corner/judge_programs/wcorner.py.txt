@@ -1,0 +1,56 @@
+"""own check of the solved-corner loop on a tiny frequency grid (J=5): triangle, second turn and self-energy by plain sums over labels,
+from own dictionary Gam[(l1,l2,l3)] for every ordered, signed trio; no symmetry or storage trick. Flow (mirror) and twin 1."""
+import sys,numpy as np,base,mw,cflow
+from wring import Ring
+J=5;m=40;K=2*J+1;ix=np.arange(K)-J
+for name,sg in (('S',0),('S',1)):
+    n,tri,P,Q,nt,_=cflow.setup(name,sg,J,m);G,C=base.pair(name);N=tri.neg;dw=nt.dw
+    G,C=G.astype(complex),C.astype(complex)
+    rg=np.random.default_rng(3)
+    # lines: own transform of the pair equations' loss and push plus an extra loss dS, dD on the ages
+    Df0,_=cflow.lines(tri,P,Q,nt,m,G,C)
+    lab=range(2*tri.K);sig=tri.sig;co=Ring.cor;R=type('o',(),{'tri':tri})()
+    tr=[(a,b,c) for a in lab for b in lab for c in lab if (sig[a][0]+sig[b][0]+sig[c][0],sig[a][1]+sig[b][1]+sig[c][1])==(0,0) and co(R,(a,b,c)) is not None]
+    bare={t:co(R,t) for t in tr};by={}
+    for t in tr:by.setdefault(t[0],[]).append(t)
+    pick=[t for i,t in enumerate(tr) if i%(len(tr)//4)==1]
+    def tri_own(t,Gm,Df):            # Gm(t)-> array [w1,w2,a,b,c] (0 outside)
+        o=np.zeros((K,K,6,6,6),complex);l1,l2,l3=t
+        for (_,x,y) in by[l1]:
+            for (_,mx,z) in by[l2]:
+                if mx!=N(x):continue
+                if (l3,N(y),N(z)) not in bare:continue
+                A=Gm((l1,x,y));B=Gm((l2,N(x),z));Cc=Gm((l3,N(y),N(z)))
+                for i in range(K):
+                    for j in range(K):
+                        w1,w2=ix[i],ix[j];w3=-w1-w2
+                        if abs(w3)>J:continue
+                        for v in range(-J,J+1):
+                            a=-w1-v;b=v-w2
+                            if abs(a)>J or abs(b)>J:continue
+                            o[i,j]+=np.einsum('axy,xX,yY,bXz,zZ,cYZ->abc',A[i,v+J],Df[x][v+J],Df[y][a+J],B[j,J-v],Df[z][b+J],Cc[w3+J,J-a],optimize='greedy')*dw/2/np.pi
+        o[:,:,:3,:3,:3]=0;return o
+    ok=np.array([[abs(a+b)<=J for b in ix] for a in ix])[:,:,None,None,None]
+    full=lambda t:bare[t][None,None]*ok
+    D1=nt.vertex(nt.zero(),Df0);sz=abs(D1).max()
+    for t in pick[:3]:
+        print(name,sg,t,'first turn miss/size %.1e'%(abs(tri_own(t,full,Df0)-nt.view(D1,t,False)).max()/sz),flush=True)
+    # self-energy with first corner, one wave, one frequency; then lines carrying that loss
+    S,F=nt.selfenergy(D1,Df0)
+    def pi_own(k,D1,Df):
+        o=np.zeros((K,6,6),complex)
+        for (_,p,q) in by[N(k)]:
+            V=nt.view(D1,(N(p),N(q),k),False)
+            for w in range(-J,J+1):
+                for v in range(-J,J+1):
+                    if abs(w-v)>J:continue
+                    o[w+J]+=.5*dw/2/np.pi*np.einsum('imn,ma,nb,abc->ic',bare[(N(k),p,q)],Df[p][v+J],Df[q][w-v+J],V[J-v,J+v-w],optimize='greedy')
+        return o
+    k=nt.reps_out[3];o=pi_own(k,D1,Df0);print(name,sg,'self-energy miss/size: loss %.1e push %.1e'%(abs(o[:,3:,:3]-S[k]).max()/abs(S[k]).max(),abs(o[:,3:,3:]-F[k]).max()/abs(F[k]).max()))
+    dS,dD=cflow.ages(tri,P,nt,S,F,nt.reps_out,n.hv);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,dS,dD)
+    # own lines: g=(-iw-L-Sig_pairs-Sig4)^-1 with Sig4 transformed from ages by direct sum
+    Sg,Dp=P.sums(G,C);wt=np.full(P.na,P.da);wt[0]/=2;w=ix*dw;E=np.exp(1j*np.outer(w,P.a))*wt
+    Sh=np.einsum('wa,aij->wij',E,Sg[k]+dS[k]);Dh=np.einsum('wa,aij->wij',E,Dp[k]+dD[k]);g=np.linalg.inv(-1j*w[:,None,None]*np.eye(3)-P.L[k]-Sh);c=g@(Q[k]+Dh+Dh.conj().transpose(0,2,1))@g.conj().transpose(0,2,1)
+    print(name,sg,'lines with the corner loss inside: miss g %.1e C %.1e; change it makes in g %.1e'%(abs(g-Df[k][:,:3,3:]).max()/abs(g).max(),abs(c-Df[k][:,:3,:3]).max()/abs(c).max(),abs(Df[k]-Df0[k]).max()/abs(Df0[k]).max()))
+    D2=nt.vertex(D1,Df);G2=lambda t:full(t)+nt.view(D1,t,False);sz=abs(D2).max()
+    t=pick[1];print(name,sg,t,'second turn miss/size %.1e'%(abs(tri_own(t,G2,Df)-nt.view(D2,t,False)).max()/sz),'change by it %.2f'%(abs(D2-D1).max()/abs(D2).max()),flush=True)

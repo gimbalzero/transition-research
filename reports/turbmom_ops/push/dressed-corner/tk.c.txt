@@ -1,0 +1,53 @@
+/* one triangle. GA[w1][v][a al be], GB[w2][v][b al' ga] (already ordered so that index v is B's own second frequency),
+   GC[w3][v][c be' ga'] ; D: [v][n][n].  Frequencies index i <-> i-J.
+   out[w1][w2][a b c] += pref * sum_v GA(w1,v) GB(w2,-v) GC(w3,w1+v) Dx(v) Dy(-w1-v) Dz(v-w2)  */
+#include <string.h>
+#include <stdlib.h>
+#ifndef N
+#define N 6
+#endif
+#define N3 (N*N*N)
+typedef float v8 __attribute__((vector_size(32),aligned(32)));
+typedef struct{float r,i;} cf;
+static inline v8 set1(float x){return (v8){x,x,x,x,x,x,x,x};}
+void tri(int J,const cf*GA,const cf*GB,const cf*GC,const cf*Dx,const cf*Dy,const cf*Dz,float pref,cf*out){
+ const int K=2*J+1;
+ cf*WA=aligned_alloc(64,sizeof(cf)*(size_t)K*K*N3),*WB=aligned_alloc(64,sizeof(cf)*(size_t)K*K*N3);
+ v8*Cr=aligned_alloc(64,sizeof(v8)*(size_t)K*K*N*N),*Ci=aligned_alloc(64,sizeof(v8)*(size_t)K*K*N*N); /* [w][v][ga'][be'] vec c */
+ #pragma omp parallel
+ {
+ #pragma omp for
+ for(int i=0;i<K;i++)for(int v=0;v<K;v++){int w=i-J,q=v-J,r=-w-q; if(r<-J||r>J)continue;
+  const cf*g=GA+(size_t)(i*K+v)*N3,*X=Dx+(size_t)v*N*N,*Y=Dy+(size_t)(r+J)*N*N; cf*o=WA+(size_t)(i*K+v)*N3; cf t[N3];
+  for(int a=0;a<N;a++)for(int al=0;al<N;al++)for(int B=0;B<N;B++){float sr=0,si=0;for(int be=0;be<N;be++){cf p=g[(a*N+al)*N+be],d=Y[be*N+B];sr+=p.r*d.r-p.i*d.i;si+=p.r*d.i+p.i*d.r;}t[(a*N+al)*N+B]=(cf){sr,si};}
+  for(int a=0;a<N;a++)for(int A=0;A<N;A++)for(int B=0;B<N;B++){float sr=0,si=0;for(int al=0;al<N;al++){cf p=t[(a*N+al)*N+B],d=X[al*N+A];sr+=p.r*d.r-p.i*d.i;si+=p.r*d.i+p.i*d.r;}o[(a*N+A)*N+B]=(cf){sr,si};}}
+ /* B: legs (l2,-x,z) at (w2,-v, v-w2); dress z with Dz(v-w2) */
+ #pragma omp for
+ for(int j=0;j<K;j++)for(int v=0;v<K;v++){int w=j-J,q=v-J,r=q-w; if(r<-J||r>J)continue;
+  const cf*g=GB+(size_t)(j*K+(J-q))*N3,*Z=Dz+(size_t)(r+J)*N*N; cf*o=WB+(size_t)(j*K+v)*N3;
+  for(int b=0;b<N;b++)for(int A=0;A<N;A++)for(int G=0;G<N;G++){float sr=0,si=0;for(int ga=0;ga<N;ga++){cf p=g[(b*N+A)*N+ga],d=Z[ga*N+G];sr+=p.r*d.r-p.i*d.i;si+=p.r*d.i+p.i*d.r;}o[(b*N+A)*N+G]=(cf){sr,si};}}
+ /* C by (w3, its third index) as split vectors over c */
+ #pragma omp for
+ for(int e=0;e<K;e++)for(int u=0;u<K;u++){const cf*g=GC+(size_t)(e*K+u)*N3; v8*r=Cr+(size_t)(e*K+u)*N*N,*im=Ci+(size_t)(e*K+u)*N*N;
+  for(int c=0;c<N;c++)for(int B=0;B<N;B++)for(int G=0;G<N;G++){cf p=g[(c*N+B)*N+G];r[G*N+B][c]=p.r;im[G*N+B][c]=p.i;}
+  for(int k=0;k<N*N;k++)for(int c=N;c<8;c++){r[k][c]=0;im[k][c]=0;}}
+ #pragma omp for schedule(dynamic,1)
+ for(int i=0;i<K;i++)for(int j=0;j<K;j++){int a=i-J,b=j-J,e=-a-b; if(e<-J||e>J)continue;
+  v8 sr[N3],si[N3]; memset(sr,0,sizeof sr);memset(si,0,sizeof si);
+  int lo=-J,hi=J; if(-J-a>lo)lo=-J-a; if(J-a<hi)hi=J-a; if(b-J>lo)lo=b-J; if(b+J<hi)hi=b+J;
+  for(int q=lo;q<=hi;q++){const cf*A=WA+(size_t)(i*K+q+J)*N3,*B=WB+(size_t)(j*K+q+J)*N3; const v8*cr=Cr+(size_t)((e+J)*K+(a+q+J))*N*N,*ci=Ci+(size_t)((e+J)*K+(a+q+J))*N*N;
+   /* M[A'][B'][b] (vec c) = sum_G WB[b A' G] GC[c B' G] */
+   v8 Mr[N3],Mi[N3];
+   for(int Ap=0;Ap<N;Ap++)for(int Bp=0;Bp<N;Bp++)for(int bb=0;bb<N;bb++){v8 xr={0},xi={0};const cf*w=B+(bb*N+Ap)*N;
+     for(int G=0;G<N;G++){v8 pr=set1(w[G].r),pi=set1(w[G].i);xr+=pr*cr[G*N+Bp]-pi*ci[G*N+Bp];xi+=pr*ci[G*N+Bp]+pi*cr[G*N+Bp];}
+     Mr[(Ap*N+Bp)*N+bb]=xr;Mi[(Ap*N+Bp)*N+bb]=xi;}
+   for(int aa=0;aa<N;aa++)for(int bb=0;bb<N;bb++){v8 xr={0},xi={0};
+     for(int AB=0;AB<N*N;AB++){cf p=A[aa*N*N+AB];v8 pr=set1(p.r),pi=set1(p.i);xr+=pr*Mr[AB*N+bb]-pi*Mi[AB*N+bb];xi+=pr*Mi[AB*N+bb]+pi*Mr[AB*N+bb];}
+     for(int c=0;c<1;c++){sr[(aa*N+bb)*N+c]+=xr;si[(aa*N+bb)*N+c]+=xi;}}
+  }
+  cf*o=out+(size_t)(i*K+j)*N3;
+  for(int aa=0;aa<N;aa++)for(int bb=0;bb<N;bb++)for(int c=0;c<N;c++){o[(aa*N+bb)*N+c].r+=pref*sr[(aa*N+bb)*N][c];o[(aa*N+bb)*N+c].i+=pref*si[(aa*N+bb)*N][c];}
+ }
+ }
+ free(WA);free(WB);free(Cr);free(Ci);
+}

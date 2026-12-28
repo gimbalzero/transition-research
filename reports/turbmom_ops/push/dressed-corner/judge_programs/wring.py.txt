@@ -1,0 +1,77 @@
+"""Wendelgard: bare ring at full weight, own operator and own Newton.
+Doubled fields X=(u,h): line <X_p(t) X_-p(t')^T>; corners symmetric over all legs and types. No list of placings.
+Pi(t1-t4)[h;.] = 1/2 sum gam(-k;p,q) D_p(1-2) D_q(1-3) gam(-p;-r',..)...: graph = four corners all joined, lines 12,13,24,34,23."""
+import base,mw,numpy as np,sys,time,os
+from scipy.interpolate import CubicSpline
+from scipy.sparse.linalg import gmres,LinearOperator
+from concurrent.futures import ThreadPoolExecutor
+class Ring:
+    def __init__(s,tri):
+        s.tri=tri;K=s.K=tri.K;s.sig=tri.sig;s.ix={w:i for i,w in enumerate(tri.sig)};s.g=[]
+        ad=lambda a,b:s.ix.get((s.sig[a][0]+s.sig[b][0],s.sig[a][1]+s.sig[b][1]));n=tri.neg
+        s.reps=[k for k in range(K) if tri.sig[k][1]>=0]
+        for k in s.reps:
+            L=[]
+            for p in range(2*K):
+                q=ad(k,n(p))
+                if q is None: continue
+                for r in range(2*K):                     # line 24 carries r from 4 to 2, line 34 carries s=k-r, line 23 carries m=p-r from 3 to 2
+                    u=ad(k,n(r));m=ad(p,n(r))
+                    if u is None or m is None: continue
+                    c=[s.cor(t) for t in ((n(k),p,q),(n(p),r,m),(n(q),n(m),u),(k,n(r),n(u)))]
+                    if any(x is None for x in c): continue
+                    L.append((p,q,r,u,m,c))
+            s.g.append(L)
+    def cor(s,l):
+        A=s.tri.A;n=s.tri.neg;g=np.zeros((6,6,6),complex);ok=0
+        for i in range(3):
+            j,h=[x for x in range(3) if x!=i];a=A.get((n(l[i]),l[j],l[h]))
+            if a is None: continue
+            ok=1
+            for x in range(3):
+                e=[None]*3;e[i]=3+x;e[j]=slice(0,3);e[h]=slice(0,3)
+                g[tuple(e)]=2*a[x]                        # remaining axes in order j<h
+        return g if ok else None
+    def run(s,G,C,st,T,pool=None):
+        h=.05*st;N=int(round(T/h));K=s.K;n=s.tri.neg
+        g=np.concatenate([G,G.conj()])[:,::st];c=np.concatenate([C,C.conj()])[:,::st]
+        def pad(x):
+            y=np.zeros((2*K,2*N+1,3,3),complex);m=min(2*N+1,x.shape[1]);y[:,:m]=x[:,:m];return y
+        g=pad(g);c=pad(c);g[:,0]*=.5;Z=2*N;D=np.zeros((2*K,2*Z+1,6,6),complex)
+        for p in range(2*K):
+            for j in range(Z+1):
+                D[p,Z+j,:3,:3]=c[p,j]
+                if j: D[p,Z-j,:3,:3]=c[n(p),j].T
+            D[p,Z:,:3,3:]=g[p];D[p,Z::-1,3:,:3]=g[n(p)].transpose(0,2,1)
+        # absolute times: corner 4 at 0, inner i-N, i=0..2N; corner 1 at a>=0
+        i=np.arange(2*N+1);big={}
+        for m in {x[4] for L in s.g for x in L}: big[m]=D[m][i[:,None]-i[None]+Z].transpose(0,2,1,3).reshape(6*len(i),-1).astype(np.complex64)
+        def one(L):
+            S=np.zeros((N+1,3,3),complex);F=S.copy()
+            for p,q,r,u,m,(g1,g2,g3,g4) in L:
+                # corner 2 legs (-p, r, m): D_p(1-2)[x1,x2] , D_r(2-4)[x2',x4], D_m(2-3)
+                B2=np.einsum('axm,txd->tamd',g2,D[r][i-N+Z]);B3=np.einsum('bmy,tye->tbme',g3,D[u][i-N+Z])
+                B4=np.einsum('jde->jde',g4)
+                for a in range(N+1):
+                    M=N+a+1;t=a+N-i[:M]+Z                  # t1-t2 in steps
+                    A2=np.einsum('txa,tamd->xdtm',D[p][t][:,:3],B2[:M]).reshape(18,-1).astype(np.complex64)
+                    A3=np.einsum('tyb,tbme->yetm',D[q][t][:,:3],B3[:M]).reshape(18,-1).astype(np.complex64)
+                    R=(A2@big[m][:6*M,:6*M]@A3.T).reshape(3,6,3,6)
+                    o=.5*h*h*np.einsum('ixy,xdye,jde->ij',g1[3:,:3,:3],R,B4,optimize=True)
+                    S[a]+=o[:,:3];F[a]+=o[:,3:]
+            return S,F
+        r=list(pool.map(one,s.g)) if pool else [one(L) for L in s.g]
+        M_=np.diag([-1.,-1.,1.]);S=np.zeros((K,N+1,3,3),complex);F=S.copy()
+        for k in range(K):
+            a,b=s.sig[k]
+            if b>=0: j=s.reps.index(k);S[k],F[k]=r[j]
+            else: j=s.reps.index(s.ix[(a,-b)]);S[k],F[k]=[M_@X@M_ for X in r[j]]
+        return np.arange(N+1)*h,S,F
+if __name__=='__main__':
+    name=sys.argv[1];n,tri,P,Q=base.setup(name,0);G,C=base.pair(name);R=Ring(tri);pool=ThreadPoolExecutor(2)
+    print('graphs',sum(map(len,R.g)),flush=True)
+    import nk
+    for st in (8,4):
+        t=time.time();ta,S,F=R.run(G,C,st,6.,pool);t1=time.time()-t
+        t=time.time();tb,S2,F2=nk.ring(n,tri,G,C,st,6.,range(tri.K))
+        print(f'step {st*.05:.1f}: mine {t1:.0f}s theirs {time.time()-t:.0f}s; largest difference/size: loss {abs(S-S2).max()/abs(S2).max():.1e}, push {abs(F-F2).max()/abs(F2).max():.1e}; away from age 0: {abs(S-S2)[:,1:].max()/abs(S2).max():.1e} {abs(F-F2)[:,1:].max()/abs(F2).max():.1e}',flush=True)

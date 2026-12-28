@@ -2438,3 +2438,11 @@ Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local 
 
 ## Copies between walls: the last runs (Adelind, 28 December 2026)
 At Re_tau 90 on 5x5 waves with 16+16 motions the copies (M = 4) survive 1000 h/u_tau from all three starts, the true flow 300 from all three. At 60 with 16+16 both die from all three. A death can come after t = 200, so the watch must be long. Not checked: motions beyond 16+16, waves beyond 7x7, box and sign draws by the author. HINT, added after the audit (`push/walls-by-copies/page.md`).
+
+## Does the next full order close the gap? (Hildelith, with the judge's changes, 28 December 2026)
+**Question.** Pairs miss the size 4 flows' stress by 8 to 12%. Does the ring with solved corners supply it?
+**Reasoning.** One functional gives corner and loss: Gam = bare + triangle of three full corners; loss and push = bare times two full lines times Gam. Real waves, the gradient in the linear motion, 44 trios, the whole corner stored.
+**Outcome.** Bare ring at full weight: settled, closes .08 and .14 (two hands). Solved corners: settled, .30 and .32 on the flows, .33 to .49 on four twins, so the twins gain as much as the flows. No decision: the exchange line of 1e-3 is missed.
+**Label.** COMPUTED, judged with limits (`judge/push_dressed_corner_audit.md`).
+**What broke.** At size 4: "the full-weight ring may have no answer".
+**What it taught.** Solving the corner moves the stress by .020 and .026, the bare ring by .005 and .011. What sets the flow apart from its twins isn't supplied. A root finder answers what turn-by-turn iteration left open. Lines inside a corner must carry the corner's own loss.

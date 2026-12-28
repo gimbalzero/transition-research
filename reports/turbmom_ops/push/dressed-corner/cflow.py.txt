@@ -1,0 +1,39 @@
+"""The corner code on the size 4 flows: net, lines from the pair solution, self-energy put back on the ages."""
+import base,mw,resp,corners,numpy as np,time,os
+MIR=np.array([-1.,-1.,1.])
+def setup(name,sg,J,m):
+    n,tri,P,Q=base.setup(name,sg);K=tri.K;sig=tri.sig;ix={w:i for i,w in enumerate(sig)}
+    dw=m*2*np.pi/(P.N*P.da);mirror=None
+    if not sg and not os.environ.get("NOMIRROR"):
+        perm=[ix[(a,-g)] for a,g in sig];sgn=np.array([MIR if a else np.ones(3) for a,g in sig]);mirror=(perm,sgn)
+        for (o,p,q),A in tri.A.items():
+            B=tri.A[(perm[o],perm[p],perm[q])];C=A*sgn[o][:,None,None]*sgn[p][None,:,None]*sgn[q][None,None,:]
+            assert np.abs(B-C).max()<1e-9,'mirror'
+    reps=[i for i,(a,g) in enumerate(n.hv) if g>=0] if mirror else list(range(K))
+    nt=corners.Net(3,[tri.neg(i) for i in range(2*K)],tri.A,J,dw,mirror=mirror,reps_out=reps)
+    return n,tri,P,Q,nt,m
+def lines(tri,P,Q,nt,m,G,C,dS=None,dD=None):
+    """D[label][v] on the corner grid from G,C on the ages (pairs' own formula; dS,dD on ages added to the memory)"""
+    Sg,D=P.sums(G,C)
+    if dS is not None: Sg=Sg+dS;D=D+dD
+    K=tri.K;J=nt.J;idx=(np.arange(-J,J+1)*m)%P.N;w=np.arange(-J,J+1)*nt.dw
+    g=np.zeros((2*K,nt.K,3,3),complex);c=g.copy()
+    for k in range(K):
+        gg=np.linalg.inv(-1j*w[:,None,None]*np.eye(3)-P.L[k]-P.ft(Sg[k])[idx]);Dh=P.ft(D[k])[idx];Dh=Dh+Dh.conj().transpose(0,2,1)
+        g[k]=gg;c[k]=gg@(Q[k]+Dh)@gg.conj().transpose(0,2,1)
+    g[K:]=g[:K,::-1].conj();c[K:]=c[:K,::-1].conj()
+    return corners.lines(c,g,nt.neg),c
+def ages(tri,P,nt,S,N,reps,hv,amax=9.0):
+    """self-energy on the corner grid (rep waves) -> per half-plane wave on the pairs' ages"""
+    K=tri.K;J=nt.J;w=np.arange(-J,J+1)*nt.dw;am=min(amax,np.pi/nt.dw);msk=P.a<=am+1e-9
+    E=np.exp(-1j*np.outer(P.a[msk],w))*(nt.dw/(2*np.pi));out=[]
+    for X in (S,N):
+        Y=np.zeros((K,P.na,3,3),complex)
+        for k in reps: Y[k][msk]=np.einsum('aw,wij->aij',E,X[k])
+        if len(reps)<K:
+            for k,(a,g) in enumerate(hv):
+                if g<0:
+                    r=hv.index((a,-g));M=MIR if a else np.ones(3);Y[k]=Y[r]*M[:,None]*M[None,:]
+                elif a==0: Y[k]=Y[k].real
+        out.append(Y)
+    return out

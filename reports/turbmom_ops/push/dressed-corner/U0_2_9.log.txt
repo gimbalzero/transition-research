@@ -1,0 +1,4 @@
+    newton 0 lam 1.00000 residual 1.99e-06 constraint 0.0e+00  [214s]
+    gmres matvecs 7 info 0 step max 1.99e-06 dlam 0.00e+00  [261s]
+    newton 1 lam 1.00000 residual 4.82e-08 constraint 0.0e+00  [482s]
+POINT U0_2_9 lam 1.00000 stress 0.76862 E 13.2844 residual 4.8e-08 least energy 0.439 negspec 2.8e-08  [680s]

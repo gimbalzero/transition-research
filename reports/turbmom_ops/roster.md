@@ -304,7 +304,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wiborgis** | judge comparing the four rivals | judge | neutral | done |
 | **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | done |
 | **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
-| **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done; judge at work |
+| **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |

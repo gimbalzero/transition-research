@@ -1,0 +1,125 @@
+"""Solved corners for any net: labels with a conjugation map neg, nc components a label, couplings A[(o,p,q)] (ordered,
+symmetric) with du_o = sum A u_p u_q.  Field types 0 = u, 1 = answer field; n = 2 nc.
+Vertex of a trio (l1,l2,l3), l1+l2+l3 = 0, on a frequency grid w = dw*(-J..J): Gam[w1,w2,a,b,c], w3 = -w1-w2.
+Stored: D = Gam - bare, one array per representative trio (conjugation and the net's mirror used).
+  Gam(l1,l2,l3) = bare + sum_x int dv/2pi Gam(l1,x,y)(w1,v) Gam(l2,-x,z)(w2,-v) Gam(l3,-y,-z)(w3,w1+v) Dx(v) Dy(-w1-v) Dz(v-w2)
+  Pi(k,w) = 1/2 sum_{p+q=k} int dv/2pi bare(-k,p,q) D_p(v) D_q(w-v) Gam(-p,-q,k)(-v,v-w,w)
+Pi[h,u] is the memory's loss, Pi[h,h] the feeding.  All frequencies outside the range are cut."""
+import numpy as np, ctypes as ct, itertools, os, time
+_d=os.path.dirname(os.path.abspath(__file__))
+
+class Net:
+    def __init__(s,nc,neg,A,J,dw,mirror=None,reps_out=None):
+        """neg: list; A: dict; mirror: None or (perm list, [nl,nc] signs); reps_out: labels whose self-energy is wanted"""
+        s.nc=nc;s.n=2*nc;s.neg=list(neg);s.nl=len(neg);s.A=A;s.J=J;s.K=2*J+1;s.dw=dw
+        s.lib=ct.CDLL(os.path.join(_d,f'libtk{s.n}.so'))
+        T=set()
+        for (o,p,q) in A: T.add(s.canon((s.neg[o],p,q)))
+        s.trios=sorted(T)
+        ops=[(list(range(s.nl)),np.ones((s.nl,nc)))]
+        if mirror is not None: ops.append(mirror)
+        s.ops=ops;s.where={};s.reps=[]
+        for t in s.trios:
+            if t in s.where: continue
+            s.where[t]=(len(s.reps),0)
+            for o,(perm,_) in enumerate(ops[1:],1):
+                u=s.canon(tuple(perm[l] for l in t))
+                assert u in T,'mirror'
+                if u not in s.where: s.where[u]=(len(s.reps),o)
+            s.reps.append(t)
+        s.reps_out=list(range(s.nl)) if reps_out is None else reps_out
+        J_,K=s.J,s.K
+        w=np.arange(-J,J+1);W1,W2=np.meshgrid(w,w,indexing='ij');s.W=(W1,W2,-W1-W2);s.ok=np.abs(W1+W2)<=J
+        s._vc={};s.tri_list=s.triangles()
+    def canon(s,t): return min(tuple(sorted(t)),tuple(sorted(s.neg[l] for l in t)))
+    def has(s,t): return s.canon(t) in s._set
+    def triangles(s):
+        st=set(s.trios);pairs={}
+        for t in st:
+            for u in (t,tuple(s.neg[l] for l in t)):
+                for p in itertools.permutations(u): pairs.setdefault(p[0],set()).add((p[1],p[2]))
+        s.pairs=pairs;out=[]
+        for e,(l1,l2,l3) in enumerate(s.reps):
+            for x,y in sorted(pairs.get(l1,())):
+                for mx,z in sorted(pairs.get(l2,())):
+                    if mx!=s.neg[x]: continue
+                    if (s.neg[y],s.neg[z]) in pairs.get(l3,()): out.append((e,(l1,x,y),(l2,s.neg[x],z),(l3,s.neg[y],s.neg[z])))
+        return out
+    def _view(s,m):
+        """how to read ordered legs m from the stored arrays: (rep, flat index, valid, conj, perm, signs)"""
+        if m in s._vc: return s._vc[m]
+        e,o=s.where[s.canon(m)];r=s.reps[e];perm,sg=s.ops[o];img=tuple(perm[l] for l in r)
+        for cj in (0,1):
+            base=tuple(s.neg[l] for l in img) if cj else img
+            for pi in itertools.permutations(range(3)):        # m[i] = base[pi[i]]
+                if all(m[i]==base[pi[i]] for i in range(3)):
+                    f=[None]*3
+                    for i in range(3): f[pi[i]]=(-s.W[i] if cj else s.W[i])
+                    J,K=s.J,s.K;valid=(np.abs(s.W[2])<=J)
+                    idx=(np.clip(f[0],-J,J)+J)*K+np.clip(f[1],-J,J)+J
+                    sign=np.ones((s.n,s.n,s.n),np.float32)
+                    ss=[np.tile(sg[r[pi[i]]],2) for i in range(3)]
+                    sign=(ss[0][:,None,None]*ss[1][None,:,None]*ss[2][None,None,:]).astype(np.float32)
+                    v=(e,idx[valid].astype(np.int64),np.flatnonzero(valid.ravel()),cj,pi,sign);s._vc[m]=v;return v
+        raise KeyError(m)
+    def bare(s,m):
+        """bare corner of ordered legs m: the answer-field leg i carries 2 A(neg m_i; others)"""
+        nc,n=s.nc,s.n;g=np.zeros((n,n,n),complex)
+        for i in range(3):
+            o=[j for j in range(3) if j!=i];a=s.A.get((s.neg[m[i]],m[o[0]],m[o[1]]))
+            if a is None: continue
+            sl=[slice(0,nc)]*3;sl[i]=slice(nc,n);g[tuple(sl)]=np.transpose(2*a,np.argsort((i,o[0],o[1])))
+        return g
+    def view(s,D,m,with_bare=True):
+        e,idx,pos,cj,pi,sign=s._view(m);n=s.n;K=s.K
+        X=D[e].reshape(K*K,n,n,n)[idx]
+        inv=np.argsort(pi)                       # X axes are rep legs; leg i of m is rep leg pi[i]
+        X=np.ascontiguousarray(X.transpose(0,1+pi[0],1+pi[1],1+pi[2]))
+        if cj: X=X.conj()
+        X*=sign
+        out=np.zeros((K*K,n,n,n),np.complex64);out[pos]=X
+        if with_bare: out[pos]+=s.bare(m).astype(np.complex64)
+        return out.reshape(K,K,n,n,n)
+    def zero(s): return np.zeros((len(s.reps),s.K,s.K,s.n,s.n,s.n),np.complex64)
+    def vertex(s,D,Df):
+        """new D = triangles built from bare + D and the lines Df[label][v] (n x n)"""
+        out=s.zero();p=lambda a:a.ctypes.data_as(ct.c_void_p);Dc=np.ascontiguousarray(Df,np.complex64)
+        for e,a,b,c in s.tri_list:
+            GA=s.view(D,a);GB=s.view(D,b);GC=s.view(D,c)
+            s.lib.tri(ct.c_int(s.J),p(GA),p(GB),p(GC),p(Dc[a[1]]),p(Dc[a[2]]),p(Dc[b[2]]),ct.c_float(s.dw/(2*np.pi)),p(out[e]))
+        nc=s.nc;out[:,:,:,:nc,:nc,:nc]=0
+        return out
+    def selfenergy(s,D,Df):
+        """S[label][w][i][j], N likewise, for labels in reps_out, from the corners' correction D alone"""
+        J,K,n,nc=s.J,s.K,s.n,s.nc;S=np.zeros((s.nl,K,nc,nc),complex);N=S.copy()
+        iw=np.arange(K);v=iw[None,:]-iw[:,None]           # placeholder
+        for k in s.reps_out:
+            for p,q in sorted(s.pairs.get(s.neg[k],())):
+                g=s.bare((s.neg[k],p,q))[nc:]                     # [i,mu,nu]
+                if not g.any(): continue
+                V=s.view(D,(s.neg[p],s.neg[q],k),with_bare=False)  # (w1,w2), w3 = -w1-w2
+                for iv in range(K):                                # v = dw*(iv-J)
+                    W=np.arange(K);u=W-iv+J;ok=(u>=0)&(u<K)        # index of w-v
+                    T=np.einsum('imn,ma->ian',g,Df[p][iv],optimize=True)
+                    T=np.einsum('ian,wnb->wiab',T,Df[q][u[ok]],optimize=True)
+                    X=V[K-1-iv,(iv-W[ok]+J)]                       # (-v, v-w)
+                    Pi=np.einsum('wiab,wabc->wic',T,X,optimize=True)*(.5*s.dw/(2*np.pi))
+                    S[k][ok]+=Pi[:,:,:nc];N[k][ok]+=Pi[:,:,nc:]
+        return S,N
+    def third(s,D,Df,m,with_bare=False):
+        """<u_m1,a u_m2,b u_m3,c> from the corner (m = the fields' labels)"""
+        nc=s.nc;ng=tuple(s.neg[l] for l in m);V=s.view(D,ng,with_bare=with_bare)[::-1,::-1]   # at (-w1,-w2)
+        K=s.K;ix=np.arange(K);J=s.J
+        W1,W2=np.meshgrid(ix-J,ix-J,indexing='ij');ok=np.abs(W1+W2)<=J;i3=np.clip(-W1-W2,-J,J)+J
+        X=np.einsum('xyabg,xad->xydbg',V[...],Df[m[0]][:,:nc,:],optimize=True) if False else None
+        X=np.einsum('xyabg,xda->xydbg',V,Df[m[0]][:,:nc,:],optimize=True)
+        X=np.einsum('xydbg,yeb->xydeg',X,Df[m[1]][:,:nc,:],optimize=True)
+        X=np.einsum('xydeg,xyfg->def',X*ok[...,None,None,None],Df[m[2]][i3][:,:,:nc,:],optimize=True)
+        return X*(s.dw/(2*np.pi))**2
+
+def lines(C,g,neg):
+    """D[label][v] from two-time spectra C[label][v] and answers g[label][v] (both labels of a pair given)"""
+    nl,K,nc,_=C.shape;D=np.zeros((nl,K,2*nc,2*nc),complex)
+    for p in range(nl):
+        D[p,:,:nc,:nc]=C[p];D[p,:,:nc,nc:]=g[p];D[p,:,nc:,:nc]=g[p].conj().transpose(0,2,1)
+    return D

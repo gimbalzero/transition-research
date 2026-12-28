@@ -1,0 +1,4 @@
+seed 9001 c/c0 0.3: their solve ok True; triangles 8 turns 5; corner max 1.580e-02 miss 4.5e-07; loss miss 1.8e-07; feeding miss 1.3e-07; third-moment part miss 1.2e-08; 0s
+seed 9001 c/c0 0.6: their solve ok True; triangles 8 turns 8; corner max 6.638e-02 miss 4.3e-07; loss miss 1.4e-07; feeding miss 8.1e-08; third-moment part miss 6.4e-08; 0s
+seed 9002 c/c0 0.3: their solve ok True; triangles 8 turns 9; corner max 8.595e-02 miss 5.7e-07; loss miss 1.8e-07; feeding miss 6.5e-07; third-moment part miss 6.0e-07; 0s
+seed 9002 c/c0 0.6: their solve ok True; triangles 8 turns 22; corner max 4.117e-01 miss 4.9e-07; loss miss 4.9e-07; feeding miss 1.0e-06; third-moment part miss 1.1e-06; 1s

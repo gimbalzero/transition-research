@@ -1,0 +1,34 @@
+"""the corner code on the made-up real nets of three-swirl-answer, against that page's own program (same grid)."""
+import sys,os,time;sys.path.insert(0,'tsw');import numpy as np,itertools
+from ring import Net as RNet
+from net import *
+import corners
+for seed in (9001,9002):
+    A,n,F=net(seed);c0=1/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    for f in (.3,.6):
+        c=f*c0;S=RNet(TR,A,n,F,Om=10.,P=20.);r=S.solve(c,1,tol=1e-9,maxit=200,m=10)
+        G,C,Gt,Ct=S.curves(r['S'],r['N'])
+        Ad={}
+        for t,q in enumerate(S.TR):
+            for i in range(3):
+                o=[q[j] for j in range(3) if j!=i];v=np.full((1,1,1),c*S.A[t,i]/2)
+                Ad[(q[i],o[0],o[1])]=v;Ad[(q[i],o[1],o[0])]=v
+        nt=corners.Net(1,list(range(6)),Ad,S.J,S.dw)
+        g=G[:,S.ix][...,None,None];cc=C[:,S.ix][...,None,None].astype(complex)
+        Df=corners.lines(cc,g,nt.neg)
+        D=nt.zero();t0=time.time()
+        for it in range(60):
+            Dn=nt.vertex(D,Df);d=np.abs(Dn-D).max();D=Dn
+            if d<1e-6*np.abs(D).max(): break
+        err=0;big=0
+        for t,q in enumerate(S.TR):
+            V=nt.view(D,q,with_bare=False).reshape(S.K,S.K,8)
+            err=max(err,np.abs(V-r['De'][t][::-1,::-1]).max());big=max(big,np.abs(r['De'][t]).max())
+        Sm,Nm=nt.selfenergy(D,Df);a,b,Tr=S.ringself(c,r['De'],G,C)
+        es=max(np.abs(Sm[k][:,0,0]-a[k,S.ix]).max() for k in range(6))/np.abs(a).max()
+        en=max(np.abs(Nm[k][:,0,0].real-b[k,S.ix]).max() for k in range(6))/np.abs(b).max()
+        # their frequencies have the other sign, so their corner is read at (-w1,-w2)
+        dT=0
+        for t,q in enumerate(S.TR):
+            X=nt.third(D,Df,q)[0,0,0].real;dT=max(dT,abs(X-Tr[t]) )
+        print(f'seed {seed} c/c0 {f}: their solve ok {r["ok"]}; triangles {len(nt.tri_list)} turns {it}; corner max {big:.3e} miss {err/big:.1e}; loss miss {es:.1e}; feeding miss {en:.1e}; third-moment part miss {dT/np.abs(Tr).max():.1e}; {time.time()-t0:.0f}s',flush=True)

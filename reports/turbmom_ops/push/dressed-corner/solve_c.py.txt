@@ -1,0 +1,71 @@
+"""Part 2: pairs with SOLVED corners, size 4.  Unknowns y=(G,C) and the corners' correction D on a frequency grid.
+One step: D <- lam * triangles(bare+D, lines of y); loss and push from D; then one Newton step for y whose Jacobian is
+that of the bare-ring system (cheap, ring step .4) - it only sets the speed, the fixed point is the equations above.
+python solve_c.py NAME TWIN J m lam[,lam...] START.npz(y from nk.py)      resumes from sc_<tag>.npz"""
+import sys,os,time,numpy as np,cflow,base,mw,nk,resp,corners
+from scipy.sparse.linalg import gmres,LinearOperator
+name,sg,J,m=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);LAMS=[float(x) for x in sys.argv[5].split(',')];start=sys.argv[6]
+tag=f'{name}{sg}_{J}_{m}';t0=time.time()
+def log(s_): print(f'{s_}  [{time.time()-t0:.0f}s]',flush=True)
+n,tri,P,Q,nt,_=cflow.setup(name,sg,J,m);s=nk.Sys(name,sg,4,6.)
+ck=f'sc_{tag}.npz'
+dS=dD=0
+if os.path.exists(ck):
+    z=np.load(ck);y=z['y'];D=z['D'];lam0=float(z['lam']);dS=z['dS'];dD=z['dD'];log(f'resumed at lam {lam0}');LAMS=[l for l in LAMS if l>=lam0-1e-9]
+else:
+    z=np.load(start);y=z['ys'][-1] if 'ys' in z else z['y'];D=z['D'] if 'D' in z else nt.zero()
+    if 'D' in z and D.shape[1]<nt.K:    # a narrower range at the same spacing: carry it over, zero outside
+        a=(nt.K-D.shape[1])//2;D0=D;D=nt.zero();D[:,a:nt.K-a,a:nt.K-a]=D0;del D0
+    if 'D' in z:                       # loss and push of the start's corners, iterated once with their own lines
+        for _ in range(3):
+            G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,*((dS,dD) if np.ndim(dS) else (None,None)));S_,N_=nt.selfenergy(D,Df);dS,dD=cflow.ages(tri,P,nt,S_,N_,nt.reps_out,n.hv)
+    else: dS=dD=np.zeros((tri.K,P.na,3,3),complex)
+def corner_part(y,D,lam,dS,dD):
+    G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,dS,dD)        # lines carry the corners' own loss and push
+    Dn=nt.vertex(D,Df)*np.float32(lam)
+    return Df,Dn
+def loss_push(D,Df):
+    S,N=nt.selfenergy(D,Df);return cflow.ages(tri,P,nt,S,N,nt.reps_out,n.hv)
+def turn_held(y,dS,dD):
+    G,C=s.unpack(y)
+    P2=s.P;P2.sums=lambda g,c:tuple(a+b for a,b in zip(s.base_sums(P2,g,c),(dS,dD)))
+    Gn,Cn,_,_=P2.turn(G,C,Q=s.Q);del P2.sums
+    return s.pack(Gn,Cn)
+def pre(y,lam,f):
+    """solve J_ring d = -f"""
+    def ring(y_):
+        G,C=s.unpack(y_);return s.ringpart(G,C,nk.JST)
+    x=ring(y);bt=s.turn(y,(x[0],lam*x[1],lam*x[2]));cnt=[0]
+    def Jv(v):
+        cnt[0]+=1;nv=np.linalg.norm(v)
+        if nv==0: return 0*v
+        e=1e-6*(1+np.linalg.norm(y))/nv;x2=ring(y+e*v)
+        return (s.turn(y+e*v,(x2[0],lam*x2[1],lam*x2[2]))-bt)/e-v
+    d,info=gmres(LinearOperator((len(y),)*2,matvec=Jv),-f,rtol=5e-2,restart=150,maxiter=1)
+    return d,cnt[0],info
+def numbers(y,D,Df,dS,dD):
+    G,C=s.unpack(y);uv,E,ev,neg=s.stats(y)
+    a=P.da;w=np.full(P.na,a);w[0]/=2
+    W=np.einsum('a,kaij,kalj->kil',w,dD,G.conj())+np.einsum('a,kaij,kalj->kil',w,dS,C.conj())
+    X=np.zeros((len(tri.trios),3,3,3),complex);assert [tuple(t) for t in tri.trios]==[tuple(t) for t in nt.trios]
+    for e,t in enumerate(tri.trios): X[e]=nt.third(D,Df,t)
+    H,_,W2=tri.HP(X)
+    eS=2*np.trace(W,axis1=1,axis2=2).real;e3=2*np.trace(W2,axis1=1,axis2=2).real
+    return uv,E,ev,neg,float(eS.sum()/np.abs(eS).sum()),float(H.sum()/np.abs(H).sum()),float(np.abs(eS-e3).max()/np.abs(e3).max())
+for lam in LAMS:
+    hist=[];last=1e9
+    for it in range(40):
+        Df,Dn=corner_part(y,D,lam,dS,dD)
+        dD_=float(np.abs(Dn-D).max()/max(np.abs(Dn).max(),1e-30));D=Dn
+        old_=dS;dS,dD=loss_push(D,Df);dS_=float(np.abs(dS-old_).max()/max(np.abs(dS).max(),1e-30))
+        f=turn_held(y,dS,dD)-y;r=s.size(f)
+        uv,E,ev,neg=s.stats(y)
+        log(f'{tag} lam {lam} step {it}: corner change {dD_:.2e} loss change {dS_:.2e} residual {r:.2e} stress {uv:.5f} E {E:.4f}')
+        np.savez(ck+'.tmp.npz',y=y,D=D,lam=lam,dS=dS,dD=dD);os.replace(ck+'.tmp.npz',ck)
+        if r<2e-5 and dD_<1e-3 and dS_<2e-3: break
+        if not np.isfinite(r) or r>1: log('runs away');sys.exit()
+        d,cnt,info=pre(y,lam,f);y=y+d;log(f'    y step {s.size(d):.2e} matvecs {cnt} info {info}')
+    else: log(f'NOT SETTLED at lam {lam}');sys.exit()
+    Df,_=cflow.lines(tri,P,Q,nt,m,*s.unpack(y),dS,dD);nb=numbers(y,D,Df,dS,dD)
+    log(f'POINT {tag} lam {lam} stress {nb[0]:.5f} E {nb[1]:.4f} least energy {nb[2]:.3f} negspec {nb[3]:.1e}; exchange left over: loss/push {nb[4]:+.1e}, third moments {nb[5]:+.1e}; the two differ by {nb[6]:.1e}')
+    np.savez(f'ans_{tag}_{lam:g}.npz',y=y,D=D,lam=lam)

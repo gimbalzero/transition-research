@@ -1,0 +1,19 @@
+import numpy as np,sys,cflow,base,nk,resp
+J,m=int(sys.argv[1]),int(sys.argv[2]);name=sys.argv[3]
+n,tri,P,Q,nt,_=cflow.setup(name,0,J,m);s=nk.Sys(name,0,4,6.)
+z=np.load(f'ans_{name}0_{J}_{m}_1.npz');y=z['y'];D=z['D'];G,C=s.unpack(y)
+S,N=nt.selfenergy(D,cflow.lines(tri,P,Q,nt,m,G,C)[0]);dS,dD=cflow.ages(tri,P,nt,S,N,nt.reps_out,n.hv)
+Df,c=cflow.lines(tri,P,Q,nt,m,G,C,dS,dD)
+X=np.zeros((len(tri.trios),3,3,3),complex)
+for e,t in enumerate(tri.trios): X[e]=nt.third(D,Df,t)
+H,_,W3=tri.HP(X);e3=2*np.trace(W3,axis1=1,axis2=2).real
+reps=nt.reps_out
+def freq(S,N):
+    return np.array([2*np.trace((S[k]@Df[k][:,:3,:3]+N[k]@Df[k][:,:3,3:].conj().transpose(0,2,1)).sum(0)*nt.dw/2/np.pi).real for k in reps])
+w=np.full(P.na,P.da);w[0]/=2
+W=np.einsum('a,kaij,kalj->kil',w,dD,G.conj())+np.einsum('a,kaij,kalj->kil',w,dS,C.conj());eS=2*np.trace(W,axis1=1,axis2=2).real
+ef=freq(S,N)
+S2,N2=nt.selfenergy(D,Df);ef2=freq(S2,N2)
+big=np.abs(e3[reps]).max()
+for lab,x in (('ages',eS[reps]),('frequency, lines of y',ef),('frequency, same lines twice',ef2)): print(lab,'max miss from third',np.abs(x-e3[reps]).max()/big)
+print(np.round(e3[reps],4));print(np.round(eS[reps],4));print(np.round(ef2,4))

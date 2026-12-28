@@ -1,0 +1,48 @@
+"""X4, the one crossed ring on given pair answers, by direct sum over loops of waves and three times (no draws).
+Patterns and the count 8 as in fields.Ring. h: age step, T: last age (numerical limits)."""
+import sys;sys.path.insert(0,'theirs')
+import numpy as np,ctypes as ct,itertools
+_l=ct.CDLL('./libring.so');_p=lambda a:a.ctypes.data_as(ct.c_void_p)
+def x4(n,tri,G,C,da,step=2,T=6.,which=None):
+    K=tri.K;h=da*step;nt=int(round(T/h))+1;s=nt-1;w=np.full(nt,h);w[0]=w[-1]=h/2
+    G=np.concatenate([G,G.conj()])[:,::step][:,:nt].astype(complex);C=np.concatenate([C,C.conj()])[:,::step][:,:nt].astype(complex)
+    two=np.concatenate([C[:,:0:-1].conj().transpose(0,1,3,2),C],axis=1)                     # <u(t) u^H(t')>, tau=t-t'
+    nud=np.concatenate([np.zeros((2*K,s,3,3)),G],axis=1).astype(complex);nud[:,s]*=.5
+    A=tri.A;neg=tri.neg;idx=n.idx;sig=tri.sig
+    def wave(k,p): return idx.get((sig[k][0]-sig[p][0],sig[k][1]-sig[p][1]))
+    tT=lambda L:np.ascontiguousarray(L.transpose(0,2,1));rev=lambda L:np.ascontiguousarray(L[::-1])
+    W=w[:,None,None,None];X=np.zeros((len(tri.trios),3,3,3),complex);cnt=0
+    def ring(V1,V2,V3,L12,L23,L31):
+        nonlocal cnt;cnt+=1;o=np.zeros((3,3,3),complex);V=[np.ascontiguousarray(W*v) for v in (V1,V2,V3)];L=[np.ascontiguousarray(x) for x in (L12,L23,L31)]
+        _l.ring(ct.c_int(nt),*[_p(v) for v in V],*[_p(x) for x in L],_p(o));return o
+    # outer nudge on output: g(t)_{i i'} A_{i' p q};   outer stranger on input: C(t)_{k c'}
+    og=lambda r,a:np.einsum('tix,xpq->tipq',G[r],a)
+    for e,tr in enumerate(tri.trios):
+        for perm in itertools.permutations(range(3)):
+            r1,r2,r3=[tr[x] for x in perm];x=np.zeros((3,3,3),complex)
+            for m in range(2*K):
+                q=wave(r1,m)
+                if q is None: continue
+                a1=A.get((r1,m,q))
+                if a1 is None: continue
+                V1=og(r1,a1)                                                    # [i,a,b]
+                if perm==(0,1,2):
+                    q2=wave(r2,neg(q))
+                    a2=A.get((r2,neg(q),q2)) if q2 is not None else None;a3=A.get((r3,neg(q2),neg(m))) if q2 is not None else None
+                    if a2 is not None and a3 is not None:                       # tau of <u(-t1)u*(-t2)> is t2-t1
+                        x+=ring(V1,og(r2,a2),og(r3,a3),two[q],two[q2],two[m])
+                sw=wave(r2,neg(m));a2=A.get((r2,neg(m),sw)) if sw is not None else None;a3=A.get((sw,neg(q),neg(r3))) if sw is not None else None
+                if a2 is not None and a3 is not None:                           # vertex2 [j,a',d], vertex3 [d',b',c'] with C_r3(t3)_{k c'}
+                    V3=np.einsum('dbc,tkc->tkdb',a3,C[r3])                      # [k,d',b']
+                    x+=ring(V1.transpose(0,1,3,2),og(r2,a2),V3,two[m],nud[sw],two[q])
+                if r1 is not None:
+                    xw=wave(m,neg(r2));a2=A.get((m,xw,neg(r2))) if xw is not None else None;a3=A.get((q,neg(xw),neg(r3))) if xw is not None else None
+                    if a2 is not None and a3 is not None:                       # vertex2 output a', input x, outer
+                        V2=np.einsum('axj,tkj->tkax',a2,C[r2]);V3=np.einsum('bxj,tkj->tkxb',a3,C[r3])
+                        x+=.5*ring(V1.transpose(0,1,3,2),V2,V3,nud[m],two[xw],nud[q])
+                    sw=wave(q,neg(r2));a2=A.get((q,neg(r2),sw)) if sw is not None else None;a3=A.get((sw,neg(m),neg(r3))) if sw is not None else None
+                    if a2 is not None and a3 is not None:
+                        V2=np.einsum('bjd,tkj->tkbd',a2,C[r2]);V3=np.einsum('dac,tkc->tkda',a3,C[r3])
+                        x+=ring(V1,V2,V3,nud[q],nud[sw],two[m])
+            X[e]+=8*np.transpose(x,np.argsort(perm))
+    return X,cnt

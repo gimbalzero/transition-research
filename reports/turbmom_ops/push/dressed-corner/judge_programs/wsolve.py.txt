@@ -1,0 +1,28 @@
+"""own Newton on pairs + own ring at full weight, started from the pairs' answer directly at weight 1 (no path)."""
+from wring import *
+name=sys.argv[1];sts=[int(x) for x in sys.argv[2].split(',')];T=6.
+n,tri,P,Q=base.setup(name,0);G0,C0=base.pair(name);R=Ring(tri);pool=ThreadPoolExecutor(2);old=P.sums;sc=np.abs(C0[:,0]).max((1,2))[:,None,None,None]
+pk=lambda G,C:np.concatenate([G.ravel(),(C/sc).ravel()]).view(float)
+def un(y):
+    z=y.view(complex);m=z.size//2;return z[:m].reshape(G0.shape),z[m:].reshape(G0.shape)*sc
+def fine(ta,X):
+    Y=np.zeros_like(G0,dtype=complex);m=P.a<=ta[-1]+1e-9;Y[:,m]=CubicSpline(ta,X,axis=1)(P.a[m]);return Y
+def rg(y,st):
+    ta,S,F=R.run(*un(y),st,T,pool);return fine(ta,S),fine(ta,F)
+def turn(y,x):
+    P.sums=lambda g,c:tuple(a+b for a,b in zip(old(g,c),x));g,c,_,_=P.turn(*un(y),Q=Q);P.sums=old;return pk(g,c)
+y=pk(G0.astype(complex),C0.astype(complex));t0=time.time();res={}
+for st in sts:
+    for it in range(12):
+        x=rg(y,st);f=turn(y,x)-y;r=abs(f).max();R0=un(y)[1][:,0];uv=mw.uv_of(n,(R0+R0.conj().transpose(0,2,1))/2)
+        print(f'{name} step {st*.05:.2f} newton {it} residual {r:.1e} stress {uv:.5f} E {mw.E_of(R0).sum():.3f} [{time.time()-t0:.0f}s]',flush=True)
+        if r<1e-6: break
+        xj=rg(y,8);b=turn(y,xj)
+        def Jv(v):
+            nv=np.linalg.norm(v)
+            if nv==0:return 0*v
+            e=1e-6*(1+np.linalg.norm(y))/nv;return (turn(y+e*v,rg(y+e*v,8))-b)/e-v
+        d,_=gmres(LinearOperator((len(y),)*2,matvec=Jv),-f,rtol=3e-2,restart=60,maxiter=1);y=y+d
+    res[st]=uv
+ss=sorted(res)
+if len(ss)>1: a,b=ss[:2];print(f'{name} limit from steps {a*.05:.2f},{b*.05:.2f}: {(4*res[a]-res[b])/3:.5f}')

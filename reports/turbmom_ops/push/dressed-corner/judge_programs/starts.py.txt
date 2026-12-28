@@ -1,0 +1,9 @@
+"""their corner solver (solve_c.py text, only the saves removed), coarse grid, from starts of mine."""
+import sys,numpy as np,nk,re,base
+name,kind,lams=sys.argv[1:4];s=nk.Sys(name,0,4,6.)
+G,C=s.G0.astype(complex),s.C0.astype(complex)
+if kind=='strong': C=1.5*C
+if kind=='weak': C=.6*C
+y=s.pack(G,C);fn=f'st_{name}_{kind}.npz';np.savez(fn,y=y)
+src=open('solve_c.py').read();src=re.sub(r"np\.savez\([^\n;]*(;os\.replace\([^\n;]*\))?","pass",src)
+sys.argv=['solve_c.py',name,'0','16','30',lams,fn];exec(compile(src,'solve_c','exec'),{'__name__':'__main__','__file__':'solve_c.py'})

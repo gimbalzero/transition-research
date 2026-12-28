@@ -1,0 +1,13 @@
+S step 0.20 newton 0 residual 8.9e-02 stress -0.87743 E 16.122 [7s]
+S step 0.20 newton 1 residual 2.3e-03 stress -0.87629 E 16.118 [27s]
+S step 0.20 newton 2 residual 2.1e-04 stress -0.87205 E 15.988 [62s]
+S step 0.20 newton 3 residual 3.4e-05 stress -0.87117 E 15.964 [93s]
+S step 0.20 newton 4 residual 3.7e-06 stress -0.87107 E 15.962 [127s]
+S step 0.20 newton 5 residual 4.2e-07 stress -0.87106 E 15.961 [158s]
+S step 0.10 newton 0 residual 2.9e-03 stress -0.87106 E 15.961 [184s]
+S step 0.10 newton 1 residual 1.2e-04 stress -0.87021 E 15.968 [222s]
+S step 0.10 newton 2 residual 1.0e-04 stress -0.87251 E 16.028 [274s]
+S step 0.10 newton 3 residual 6.3e-06 stress -0.87264 E 16.032 [324s]
+S step 0.10 newton 4 residual 1.4e-06 stress -0.87267 E 16.033 [371s]
+S step 0.10 newton 5 residual 1.7e-07 stress -0.87267 E 16.033 [423s]
+S limit from steps 0.10,0.20: -0.87321

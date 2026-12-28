@@ -6,7 +6,17 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-27, 09:15 UTC; holds over everything below)
+## State now (2026-12-28, 21:30 UTC; holds over everything below)
+
+- **There is no candidate equation for version 2.** Read the [theory book](theory_book/README.md) first; its blackboard has what holds and what is closed.
+- **The simple approach (the pair closure, "pairs")** has nothing fitted and is a real process, so its averages are possible. It holds a living state between two walls [on small nets](judge/push_walls_by_copies_audit.md). It is a yardstick at low speed, not version 2: a common ride [changes its answer](judge/push_pairs_ride_tests_audit.md), and it misses the stress by 5 to 12% in small model flows.
+- **Eight repairs in three rounds, all handed in and judged; none is an equation:** [round one](judge/push_rivals_comparison.md), [one partner](judge/push_one_partner_derivation.md), [next full order](judge/push_dressed_corner_audit.md), [real process](judge/push_rival_process_derivation.md), [displacement](judge/push_rival_displacement_derivation.md). The exam was never opened. One rate can't stand both for what a trio loses and for what is handed to it.
+- **Next: the exact equations against their scrambled twin between walls at Re_tau 120** ([lines](push/first-wall-test/twin_lines.md)). It says how much the thing pairs can't see matters there. Not started: the [third gate](judge/push_first_wall_test_gate_3.md) asked five changes; Adalheid makes them (`claude/wall-twin`), then a short check and the coordinator's release.
+- **Cost:** no judged form is shown both to ride and to cost under 30 core hours at Re_tau 180; the benchmark goes up to 165,700.
+- On hold: the wall test of the old capped form; the distributed simulation system. Research rule 11 holds: nothing is locked.
+- Remaining routes: [routes-left](push/routes-left/page.md) (unjudged).
+
+## Earlier state (2026-12-27, 09:15 UTC, with entries to 28 December, morning)
 
 - **Read the [theory book](theory_book/README.md) first** (owner, 2026-12-25): the blackboard has what we believe, what is closed and the next step; the lab book has the reasoning.
 - **Working candidate for version 2: the next form with form 1c's cap.** Written out for a plane channel in [push/candidate](push/candidate/page.md). Judged right at second order between walls; [not ready to freeze or to program](judge/push_candidate_walls_derivation.md) (eight gaps, six unspoken assumptions). Nothing fitted. Not solved in any flow, compared with none.

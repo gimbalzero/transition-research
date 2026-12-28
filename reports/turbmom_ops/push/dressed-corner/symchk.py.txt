@@ -1,0 +1,7 @@
+import nk,numpy as np
+for nm in 'SU':
+    s=nk.Sys(nm,0,4,6.)
+    ta,S,D=nk.ring(s.n,s.tri,s.G0,s.C0,4,6.,range(s.K))
+    for lab,X in (('S',S),('D',D)):
+        print(nm,lab,'ring symmetry miss',np.abs(X-s.expand(X[s.reps])).max()/np.abs(X).max())
+    W1=s.P.W(s.G0,s.C0)

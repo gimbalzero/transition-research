@@ -1,0 +1,179 @@
+"""Route 6 part 1: pairs + bare ring solved as ONE system y=(G,C) by Newton-Krylov, followed in the ring's weight lam
+by pseudo-arclength.  Ring step st*.05, last age T.  Jacobian uses the ring at step .4 (speed only; the residual is exact).
+python nk.py NAME[:twinseed] ST T [startfile]     state saved after every point (resume by rerunning)."""
+import base,mw,resp,numpy as np,ctypes as ct,sys,time,os
+from concurrent.futures import ThreadPoolExecutor
+from scipy.sparse.linalg import gmres,LinearOperator
+import two_time as TT
+_l=ct.CDLL('./libopen.so');_p=lambda a:a.ctypes.data_as(ct.c_void_p)
+NTH=int(os.environ.get('NTH','2'));pool=ThreadPoolExecutor(NTH)
+
+def ring(n,tri,G,C,st,T,ks):
+    """two_time.py's graphs for outer waves ks only, one thread a wave"""
+    K=tri.K;h=.05*st;nt=int(round(T/h))+1;s=nt-1;w=np.full(nt,h);w[0]=w[-1]=h/2
+    G=np.concatenate([G,G.conj()])[:,::st][:,:nt].astype(complex);C=np.concatenate([C,C.conj()])[:,::st][:,:nt].astype(complex)
+    two=np.concatenate([C[:,:0:-1].conj().transpose(0,1,3,2),C],axis=1).copy();nud=np.concatenate([np.zeros((2*K,s,3,3)),G],axis=1).astype(complex);full=nud.copy();nud[:,s]*=.5
+    back=np.ascontiguousarray(nud[:,::-1].transpose(0,1,3,2))
+    two=[np.ascontiguousarray(x) for x in two];nud=[np.ascontiguousarray(x) for x in nud];full=[np.ascontiguousarray(x) for x in full];back=[np.ascontiguousarray(x) for x in back]
+    A=tri.A;neg=tri.neg;sig=tri.sig;idx=n.idx
+    dif=lambda a,b:idx.get((sig[a][0]-sig[b][0],sig[a][1]-sig[b][1]))
+    def corner(slots):
+        i=[e for e in range(3) if slots[e][1]][0];r=[e for e in range(3) if e!=i];a=A.get((neg(slots[i][0]),slots[r[0]][0],slots[r[1]][0]))
+        return None if a is None else np.ascontiguousarray(np.transpose(a,np.argsort([i]+r)))
+    def one(k):
+        o={x:np.zeros((nt,3,3),complex) for x in 'SD'}
+        for p in range(2*K):
+            q=dif(k,p)
+            if q is None or (k,p,q) not in A: continue
+            for r in range(2*K):
+                f24=dif(p,r);f34=dif(k,f24) if f24 is not None else None
+                if f34 is None: continue
+                fl={'12':p,'13':q,'23':r,'24':f24,'34':f34}
+                for key,L in (('S',TT.SIG),('D',TT.PUSH)):
+                    for pat,fac in L:
+                        out=lambda c,l:pat.get(l,'')[-2:]=='<%d'%c
+                        a1=np.ascontiguousarray(A[(k,p,q)])
+                        a2=corner([(neg(p),out(2,'12')),(f24,out(2,'24')),(r,out(2,'23'))])
+                        a3=corner([(neg(q),out(3,'13')),(f34,out(3,'34')),(neg(r),out(3,'23'))])
+                        a4=corner([(neg(f24),out(4,'24')),(neg(f34),out(4,'34')),(k,key=='D')])
+                        if a2 is None or a3 is None or a4 is None: continue
+                        ln=[]
+                        for l in ('12','13','23','24','34'):
+                            t=pat.get(l)
+                            ln.append(two[fl[l]] if t is None else (full if l in('12','13') else nud)[fl[l]] if t[0]==l[0] else back[neg(fl[l])])
+                        F=np.zeros((nt,3,3),complex);_l.openring(ct.c_int(nt),_p(w),_p(a1),_p(a2),_p(a3),_p(a4),*[_p(x) for x in ln],_p(F))
+                        o[key]+=fac*F
+        return o['S'],o['D']
+    r=list(pool.map(one,ks))
+    return np.arange(nt)*h,np.array([a for a,b in r]),np.array([b for a,b in r])
+
+class Sys:
+    M=np.diag([-1.,-1.,1.]).astype(complex)
+    def __init__(s,name,twin,st,T):
+        s.G0,s.C0=base.pair(name);s.n,s.tri,s.P,s.Q=base.setup(name,twin);s.st=st;s.T=T;K=s.K=s.tri.K;hv=s.n.hv
+        s.sym=not twin
+        if s.sym:
+            s.reps=[i for i,(a,g) in enumerate(hv) if g>=0]
+            im=[]
+            for i,(a,g) in enumerate(hv):
+                r=hv.index((a,abs(g))) if a>0 else i
+                im.append((r,g<0))
+            s.im=im
+        else: s.reps=list(range(K));s.im=[(i,False) for i in range(K)]
+        s.sc=np.array([np.abs(s.C0[k,0]).max() for k in s.reps])[:,None,None,None]
+        s.base_sums=type(s.P).sums;s.nr=len(s.reps)
+        if s.sym: s.check(s.G0);s.check(s.C0)
+    def check(s,X):
+        d=np.abs(X-s.expand(s.restrict(X))).max()/np.abs(X).max()
+        assert d<1e-6,('not symmetric',d)
+    def restrict(s,X):
+        Y=X[s.reps].copy()
+        if s.sym:
+            for j,k in enumerate(s.reps):
+                a,g=s.n.hv[k]
+                if g==0: Y[j]=(Y[j]+s.M@Y[j]@s.M)/2                  # (a,0) is its own image
+                if a==0: Y[j]=Y[j].real                              # image of (0,g) is its conjugate partner, basis with it
+        return Y
+    def expand(s,Y):
+        pos={k:j for j,k in enumerate(s.reps)}
+        return np.array([s.M@Y[pos[r]]@s.M if m else Y[pos[r]] for r,m in s.im])
+    def pack(s,G,C): return np.concatenate([s.restrict(G).ravel(),(s.restrict(C)/s.sc).ravel()]).view(float)
+    def unpack(s,y):
+        z=np.ascontiguousarray(y).view(complex);sh=(s.nr,s.P.na,3,3);m=np.prod(sh)
+        return s.expand(z[:m].reshape(sh)),s.expand(z[m:].reshape(sh)*s.sc)
+    def ringpart(s,G,C,st):
+        ta,S,D=ring(s.n,s.tri,G,C,st,s.T,s.reps)
+        return ta,S,D
+    def turn(s,y,x):
+        """one turn of the pair equations with the ring part x=(ta,S,D) held"""
+        G,C=s.unpack(y);ta,S,D=x
+        S2=resp.fine(s.P,ta,s.expand(S));D2=resp.fine(s.P,ta,s.expand(D));P=s.P
+        P.sums=lambda g,c:tuple(a+b for a,b in zip(s.base_sums(P,g,c),(S2,D2)))
+        Gn,Cn,_,_=P.turn(G,C,Q=s.Q);del P.sums
+        return s.pack(Gn,Cn)
+    def F(s,y,lam,st=None):
+        G,C=s.unpack(y);ta,S,D=s.ringpart(G,C,st or s.st)
+        return s.turn(y,(ta,lam*S,lam*D))-y,(ta,S,D)
+    def size(s,f):
+        z=np.ascontiguousarray(f).view(complex);return float(np.abs(z).max())
+    def stats(s,y):
+        G,C=s.unpack(y);R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
+        ev=min(np.linalg.eigvalsh(R[k]).min()/np.abs(R[k]).max() for k in range(s.K))
+        neg=pos=0.
+        for k in range(s.K):
+            f=s.P.ft(C[k]);e=np.linalg.eigvalsh(f+f.conj().transpose(0,2,1));neg-=e[e<0].sum();pos+=e[e>0].sum()
+        return -mw.uv_of(s.n,R),float(mw.E_of(R).sum()),float(ev),float(neg/pos)
+
+JST=8
+def newton(s,y,lam,log,tan=None,pred=None,tol=1e-6,maxit=20):
+    """tan=None: lam fixed. else bordered with tan=(ty,tl) through pred=(yp,lp)"""
+    W=1e-3
+    for it in range(maxit):
+        f,x=s.F(y,lam);r=s.size(f)
+        con=0. if tan is None else W*tan[0]@(y-pred[0])+tan[1]*(lam-pred[1])
+        log(f'    newton {it} lam {lam:.5f} residual {r:.2e} constraint {con:.1e}')
+        np.savez(f'nwt_{sys.argv[1].replace(":","")}_{sys.argv[2]}_{int(float(sys.argv[3]))}.tmp.npz',y=y,lam=lam)
+        if r<tol and abs(con)<1e-6: return y,lam,True,it
+        if not np.isfinite(r) or r>30 or (it>8 and r>1e-2): break
+        G,C=s.unpack(y);xj=s.ringpart(G,C,JST);base_t=s.turn(y,(x[0],lam*x[1],lam*x[2]))
+        count=[0]
+        def J(v,dl=0.):
+            count[0]+=1
+            nv=np.linalg.norm(v)
+            if nv==0 and dl==0: return 0*v
+            e=1e-6*(1+np.linalg.norm(y))/max(nv,abs(dl)*1e3,1e-30)
+            y2=y+e*v;G2,C2=s.unpack(y2);x2=s.ringpart(G2,C2,JST)
+            S=resp.fine(s.P,x2[0],x2[1])-resp.fine(s.P,xj[0],xj[1]);D=resp.fine(s.P,x2[0],x2[2])-resp.fine(s.P,xj[0],xj[2])
+            a=s.P.a;m=np.arange(len(a))
+            coarse=(x[0],lam*x[1]+lam*resp_on(x[0],x2[0],x2[1]-xj[1])+e*dl*x[1],lam*x[2]+lam*resp_on(x[0],x2[0],x2[2]-xj[2])+e*dl*x[2])
+            return (s.turn(y2,coarse)-base_t)/e-v
+        if tan is None:
+            d,info=gmres(LinearOperator((len(y),)*2,matvec=J),-f,rtol=3e-2,restart=150,maxiter=1);dl=0.
+        else:
+            def Jb(z):
+                v,l=z[:-1],z[-1]
+                return np.concatenate([J(v,l),[W*tan[0]@v+tan[1]*l]])
+            z,info=gmres(LinearOperator((len(y)+1,)*2,matvec=Jb),np.concatenate([-f,[-con]]),rtol=3e-2,restart=150,maxiter=1);d,dl=z[:-1],z[-1]
+        log(f'    gmres matvecs {count[0]} info {info} step max {s.size(d):.2e} dlam {dl:.2e}')
+        y=y+d;lam=lam+dl
+    return y,lam,False,maxit
+def resp_on(ta,tb,X):
+    from scipy.interpolate import CubicSpline
+    return CubicSpline(tb,X,axis=1)(ta)
+
+if __name__=='__main__':
+    nm=sys.argv[1].split(':');name=nm[0];twin=int(nm[1]) if len(nm)>1 else 0;st=int(sys.argv[2]);T=float(sys.argv[3])
+    tag=f'{name}{twin}_{st}_{int(T)}';s=Sys(name,twin,st,T);t0=time.time()
+    def log(m): print(f'{m}  [{time.time()-t0:.0f}s]',flush=True)
+    ck=f'nk_{tag}.npz';W=1e-3
+    if os.path.exists(ck):
+        z=np.load(ck);pts=list(zip(z['ys'],z['lams']));ds=float(z['ds']);log(f'resumed at lam {pts[-1][1]}')
+    else: pts=[];ds=None
+    def save(): np.savez(ck+'.tmp.npz',ys=np.array([p[0] for p in pts[-2:]]),lams=np.array([p[1] for p in pts[-2:]]),ds=ds or 0);os.replace(ck+'.tmp.npz',ck)
+    def report(y,l):
+        uv,E,ev,neg=s.stats(y);f,_=s.F(y,l)
+        log(f'POINT {tag} lam {l:.5f} stress {uv:.5f} E {E:.4f} residual {s.size(f):.1e} least energy {ev:.3f} negspec {neg:.1e}')
+    if len(sys.argv)>4:               # start at weight 1 from another resolution's answer
+        z=np.load(sys.argv[4]);y,l,ok,_=newton(s,z['ys'][-1],1.0,log)
+        if ok: report(y,l);np.savez(ck,ys=np.array([y]),lams=np.array([l]),ds=0)
+        else: log(f'NO SETTLE from {sys.argv[4]}')
+        sys.exit()
+    if not pts:
+        y0=s.pack(s.G0,s.C0);y,l,ok,_=newton(s,y0,0.0,log);assert ok;pts=[(y,0.)];report(y,0.);save()
+        y,l,ok,_=newton(s,y,.2,log);assert ok;pts.append((y,.2));report(y,.2);ds=None;save()
+    while pts[-1][1]<1-1e-9:
+        (ya,la),(yb,lb)=pts[-2],pts[-1]
+        dy,dl=yb-ya,lb-la;nrm=np.sqrt(W*dy@dy+dl*dl);ty,tl=dy/nrm,dl/nrm
+        if not ds: ds=nrm
+        yp,lp=yb+ds*ty,lb+ds*tl
+        if lp>=1 and tl>0:            # last step: land on weight 1
+            a=(1-lb)/tl;y,l,ok,it=newton(s,yb+a*ty,1.0,log)
+        else: y,l,ok,it=newton(s,yp,lp,log,tan=(ty,tl),pred=(yp,lp))
+        if ok and np.sqrt(W*(y-yb)@(y-yb)+(l-lb)**2)<3*ds:
+            pts.append((y,float(l)));report(y,l)
+            if l<lb: log('LAMBDA DECREASING (fold passed)')
+            ds*=1.6 if it<=3 else 1.0;save()
+            if l<-.05 or len(pts)>60: break
+        else:
+            ds/=2;log(f'step refused, ds -> {ds:.3f}')
+            if ds<1e-3: log('STUCK');break
