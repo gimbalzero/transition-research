@@ -33,4 +33,6 @@ Lines: [twin_lines.md](twin_lines.md). Hashes: [hashes.txt](hashes.txt). Check l
 ## To know before the word
 - **The step will likely be below .005** (dry runs at other speeds, made-up short states: .0025 to .000625). Cost then about 4 to 8 times `twin_lines.md`'s step; the signed term in C is about 20 times faster than its estimate, so wall time is still hours.
 - **The check against the copies** passes at h = .000125 (1e-5 to 9e-4). At h = .001 the gap is .44 in the whole state and .04 in the mean: the step error of `chdns` over one time unit, falling at least 8 times a halving.
+- **Dry run of the whole chain** (Re_tau 75, durations cut to 1/50, its numbers unopened): every phase and the reading ran; no crash. In its 34-unit production some runs died on every small net, exact ones too. The real pilot is 300 units and production up to 1700, so a net can pass the pilot and still be lost to one exact death in production; the lines then give counts only.
+- **Cost if the step comes out as in the dry run:** about 70 core hours (my estimate from single timings), against 40 in `twin_lines.md`; on 4 cores about 18 hours.
 - The pilot runs 6 twins on N (21x21), as the lines say, though no line uses them; they are its dearest runs.
