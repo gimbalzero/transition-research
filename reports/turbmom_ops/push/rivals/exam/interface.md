@@ -18,11 +18,14 @@ K half-plane waves, three swirls each. Signed index s = 0..2K-1; s + K (mod 2K) 
 | `L` (K,3,3) | linear rate: du_k/dt = L_k u_k + coupling + noise. All own losses are already in it |
 | `A_idx` (n,3), `A` (n,3,3,3) | every ordered coupling (k, p, q), wave p + wave q = wave k: du_k,a/dt += sum_bc A_abc u_p,b u_q,c (signed indices; -k entries included) |
 | `q` (K,3) | noise: it adds diag(q_k) per unit time to <u_k u_k^H> |
-| `alive` (K,3) | a swirl that is False is not there: no coupling, no average |
+| `alive` (K,3) | a swirl that is False is not there: no coupling, no average; its rows in `R`, `C`, `X` are zero |
 | `K2` (K,3), `uvw` (K,3,3) | squared wavenumber of each swirl; <uv> = sum_k 2 Re sum_ab uvw_ab <u_a u_b*> |
 | `trios` (T,3) | signed indices s1, s2, s3 of each wave trio, waves summing to zero |
 | `lags` | ages at which two-time averages are wanted |
 | `y`, `wt`, `F`, `dF` (2K,3,3,16) | quadrature points and weights on 0..pi; each swirl's shape [swirl, component x y z, y] and its y derivative |
+
+**`A` rules.** The couplings are what `A` says, also where the shapes `F`, `dF` would give another coupling. A net may have dead swirls and changed signs.
+File names are neutral; nothing may be read from them.
 
 ## OUT.npz (write to a temporary name, then rename)
 | key | meaning |
@@ -35,6 +38,7 @@ K half-plane waves, three swirls each. Signed index s = 0..2K-1; s + K (mod 2K) 
 The examiner gets <uv>, each trio's handovers and the energy balance from `R` and `X`; an answer whose balance is off by over 1% of the supply is not accepted.
 
 ## Practice
-`practice_S4.npz` is made by `sh practice/make.sh OUTDIR` from the public programs of `../../many-waves` (size 4, cell S: 20 waves). Published there: the draws'
+`sh practice/make.sh OUTDIR` makes three nets from the public programs of `../../many-waves`: `practice_S4.npz` (size 4, cell S: 20 waves),
+`practice_signs.npz` (the same with every trio's sign drawn at random: `A` no longer matches `F`), `practice_dead.npz` (cell R1, size 4: a wave with dead swirls). Published there for the first: the draws'
 <uv> = -.8104, the plain pair closure's -.8774. `practice/pairs_form.py.txt` is that pair closure behind this interface (with `mw.py`, `pairs.py`, `pk.c`
 of many-waves beside it); it returns -.87742. It takes about 2 minutes on one core.

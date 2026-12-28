@@ -1,0 +1,19 @@
+"""The two controls' solves (start 0): ride on P at both sizes, three levels; flat factor on all ten nets, base level. python controls.py NPROC"""
+import subprocess,sys,os,time
+import flows,score
+def jobs():
+    J=[]
+    for s in flows.SIZES:
+        J+=[(f'ride/P_{s}_L{l}_s0.npz',f'P_{s}',l,['--ride']) for l in (0,1,2)]
+        for k in score.FACTORS: J+=[(f'factor/{k:g}/{n}_{s}_L0_s0.npz',f'{n}_{s}',0,['--factor',f'{k:g}']) for n in flows.NAMES]
+    return J
+if __name__=="__main__":
+    J=[j for j in jobs() if not os.path.exists(j[0])];run={};t0=time.time()
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+    while J or run:
+        while J and len(run)<int(sys.argv[1]):
+            o,c,l,extra=J.pop(0);os.makedirs(os.path.dirname(o),exist_ok=True)
+            run[o]=subprocess.Popen([sys.executable,'pairs_form.py',f'nets/{c}.npz',o,str(l),'0']+extra,stdout=open(o+'.log','a'),stderr=subprocess.STDOUT,env=env)
+        for k,p in list(run.items()):
+            if p.poll() is not None: del run[k];print('%6.0fs'%(time.time()-t0),k,'exit',p.returncode,flush=True)
+        time.sleep(1)

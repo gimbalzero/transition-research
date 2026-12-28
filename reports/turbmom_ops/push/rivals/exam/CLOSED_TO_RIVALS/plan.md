@@ -1,5 +1,5 @@
 # The exam: flows and programs (Osburga, examiner). CLOSED TO THE RIVALS: don't open
-Status: pilot done (`pilot.log`: all six piloted flows settled, control fails as it must, resume bit-identical); draws running (over half done at 16:25 UTC), yardstick after them, expected end by 20:00 UTC, 28 December. Odd: the yardstick's solve needed a path (below).
+Status: gate cleared with conditions; `amendment_1.md` answers them and holds over this page. Draws in their half-step runs, yardstick then controls after; expected end by 23:00 UTC, 28 December. No value opened.
 Lines and words: `lines.md`. Programs: `programs/` (stored as `.txt`; `FROZEN.sha256`).
 
 ## Flows

@@ -1,6 +1,7 @@
 """The plain pair closure on its own two-time average (many-waves pairs.py, unchanged), behind the exam's interface.
 Reads only the net. Use: python pairs_form.py NET.npz OUT.npz LEVEL START [--ride]
   LEVEL 0 base, 1 age step halved, 2 ages and window doubled.  START 0, 1, 2.  Exit 3: no such start.
+  --factor f: second control: every exchange times f.
   --ride: the control that must fail: every swirl is also told it forgets by a uniform ride, V^2 = S^2/mean(kx^2)."""
 import os,sys,json,time
 for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
@@ -20,7 +21,7 @@ def refine(X,a0,a1):
             for j in range(3): o[k,inside,i,j]=np.interp(a1[inside],a0,X[k,:,i,j].real)+1j*np.interp(a1[inside],a0,X[k,:,i,j].imag)
     return o
 
-def main(net,out,level,start,ride=False):
+def main(net,out,level,start,ride=False,factor=1.0):
     z=np.load(net);t0=time.time()
     if start not in (0,1,2): sys.exit(3)
     tri=tri_of(z);n=tri.n;S=float(z['S'])
@@ -31,7 +32,7 @@ def main(net,out,level,start,ride=False):
     R0=np.array([sl.solve_continuous_lyapunov(n.L[k]-(S if start==1 else S/2)*np.eye(3),-Q[k]) for k in range(tri.K)])
     # first on a coarse age grid (start 2 on another one), then on the level's grid from there: the path, not the answer
     cg=(.1,512,4096) if start==2 else (.1,256,4096)
-    make=lambda d,a,f,v:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v)
+    make=lambda d,a,f,v:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v,eps=np.sqrt(factor))
     g=None;c=None
     for part in ((0.,.25,.5,.75,1.) if ride else (1.,)):          # the control is reached by turning its ride up in steps
         P0=make(*cg,part*V2)
@@ -49,11 +50,13 @@ def main(net,out,level,start,ride=False):
     if G is not None:
         R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
         step=int(round(.25/da));lag=np.arange(len(z['lags']))*step
-        kw.update(R=R,X=P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
+        kw.update(R=R,X=np.sqrt(factor)*P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
     np.savez(out+'.tmp.npz',**kw);os.replace(out+'.tmp.npz',out)
     for mix in (.5,.2):
         if os.path.exists(out+f'.ck{mix:g}.npz'): os.remove(out+f'.ck{mix:g}.npz')
 
 if __name__=="__main__":
-    a=[x for x in sys.argv[1:] if x!='--ride']
-    main(a[0],a[1],int(a[2]),int(a[3]),'--ride' in sys.argv)
+    a=sys.argv[1:];f=1.0
+    if '--factor' in a: i=a.index('--factor');f=float(a[i+1]);del a[i:i+2]
+    r='--ride' in a;a=[x for x in a if x!='--ride']
+    main(a[0],a[1],int(a[2]),int(a[3]),r,f)

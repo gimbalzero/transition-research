@@ -1,24 +1,38 @@
 """Run one form on every exam net: python runform.py NETDIR OUTDIR NPROC -- program [args]
-program is called as:  program NET.npz OUT.npz LEVEL START [args after]. Done answers are skipped."""
-import sys,os,subprocess,time
+The program is called as  program NET.npz OUT.npz LEVEL START [args]  and sees only neutral names (n00.npz ...).
+Order: start 0: size 2 (levels 0, 1, 2), then size 8; then starts 1 and 2 the same way. 4 core hours an answer (killed: no answer),
+48 core hours a form (what is not started then is marked .notrun). Done answers are skipped."""
+import sys,os,subprocess,time,hashlib,shutil,tempfile
 import flows
+EACH=4*3600.;TOTAL=48*3600.
+def jobs():
+    return [(f'{n}_{s}',l,st) for st in (0,1,2) for s in flows.SIZES for l in (0,1,2) for n in flows.NAMES]
 def main():
     i=sys.argv.index('--');nets,outd,np_=sys.argv[1:i];prog=sys.argv[i+1:];os.makedirs(outd,exist_ok=True)
-    J=[(f'{n}_{s}',l,st) for st in (0,1,2) for l in (0,1,2) for s in flows.SIZES for n in flows.NAMES]
-    run={};t0=time.time();bad=[]
+    cells=sorted({c for c,_,_ in jobs()},key=lambda c:hashlib.sha256(c.encode()).hexdigest());work=tempfile.mkdtemp()
+    name={c:f'n{k:02d}' for k,c in enumerate(cells)}
+    for c in cells: shutil.copy(os.path.join(nets,c+'.npz'),os.path.join(work,name[c]+'.npz'))
+    prog=[os.path.abspath(a) if os.path.exists(a) else a for a in prog]
+    spent_file=os.path.join(outd,'spent.txt');spent=float(open(spent_file).read()) if os.path.exists(spent_file) else 0.
+    J=jobs();run={};t0=time.time();status=[]
     env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
     while J or run:
         while J and len(run)<int(np_):
             c,l,st=J.pop(0);o=os.path.join(outd,f'{c}_L{l}_s{st}.npz')
             if os.path.exists(o): continue
-            log=open(o+'.log','a');args=prog[:2] if prog[0].startswith('python') else prog[:1]
-            extra=prog[len(args):]
-            run[(c,l,st)]=(subprocess.Popen(args+[os.path.join(nets,c+'.npz'),o,str(l),str(st)]+extra,stdout=log,stderr=log,env=env),log)
-        for k,(p,f) in list(run.items()):
+            if spent>=TOTAL: open(o[:-4]+'.notrun','w').close();status.append((c,l,st,'not run'));continue
+            args=prog[:2] if os.path.basename(prog[0]).startswith('python') else prog[:1]
+            wo=os.path.join(work,f'{name[c]}_L{l}_s{st}.npz');log=open(o+'.log','a')
+            p=subprocess.Popen(args+[os.path.join(work,name[c]+'.npz'),wo,str(l),str(st)]+prog[len(args):],stdout=log,stderr=log,env=env,cwd=work)
+            run[(c,l,st)]=(p,log,time.time(),wo,o)
+        for k,(p,f,t,wo,o) in list(run.items()):
+            late=time.time()-t>EACH
+            if late and p.poll() is None: p.kill();p.wait()
             if p.poll() is not None:
-                f.close();del run[k]
-                if p.returncode not in (0,3): bad.append(k)
+                f.close();del run[k];spent+=time.time()-t;open(spent_file,'w').write(str(spent))
+                if os.path.exists(wo) and not late: shutil.move(wo,o)
+                elif p.returncode!=3: status.append(k+('no answer',))
                 print('%6.0fs'%(time.time()-t0),k,'exit',p.returncode,flush=True)
         time.sleep(1)
-    print('failed jobs:',bad)
+    print('not answered:',status,'core hours spent: %.1f'%(spent/3600))
 if __name__=="__main__": main()

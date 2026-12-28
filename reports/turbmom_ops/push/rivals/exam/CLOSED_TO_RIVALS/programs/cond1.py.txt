@@ -1,0 +1,22 @@
+"""Condition 1: does the plain pair yardstick meet every acceptance line of lines.md on all ten flows? Needs no draw; prints no stress."""
+import os,json
+import numpy as np
+import flows,score,pairs_form
+allok=True;done=0
+for s in flows.SIZES:
+    for n in flows.NAMES:
+        c=f'{n}_{s}';z=np.load(f'nets/{c}.npz');f=score.Flow.__new__(score.Flow);f.z=z;f.t=pairs_form.tri_of(z);f.shell=np.sqrt(z['K2'][:,0])>1-1e-9
+        got=[];
+        for st in (0,1,2):
+            fn=[f'pairs/{c}_L{l}_s{st}.npz' for l in (0,1,2)]
+            if not all(map(os.path.exists,fn)): continue
+            o=[np.load(x) for x in fn];i=[json.loads(str(a['info'])) for a in o]
+            if not all(x['ok'] for x in i): got.append((st,'solve not settled',False));continue
+            bal=[abs(score.balance(f,a['R'],a['X']))<=.01 for a in o];uv=[score.uvof(f.t,a['R']) for a in o]
+            mv=max(abs(uv[l]-uv[0]) for l in (1,2))/abs(uv[0])<.009
+            got.append((st,f"balance within 1% at levels 0,1,2: {['yes' if b else 'NO' for b in bal]}; stress moves under .009 of itself: {'yes' if mv else 'NO'}",all(bal) and mv))
+        if not got: print(c,'not solved yet');allok=False;continue
+        done+=1
+        for st,t,ok in got: print(f'{c} start {st}: {t}')
+        if not any(ok for _,_,ok in got): allok=False
+print('flows solved',done,'of 10; every flow has an accepted answer:',allok)
