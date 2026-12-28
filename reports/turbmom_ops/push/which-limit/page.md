@@ -1,4 +1,9 @@
 # Does anything force one way of applying the limit? (Hadumod, 28 December 2026)
+**JUDGED (Reglind, `judge/push_which_limit_derivation.md`, 28 December 2026): UNSOUND as worded in four places, the core survives.** These words replace the text below:
+- "If change is measured by a quadratic ruler Q on the present side, the limit in small steps is dG/dt = (L - h - QΛ)G. None of the demands tried forces Q. Using only W and R, relabelling with independent systems gives the R-measure; so does 'only takes'. Such a limit can't also let a motion that empties, but still remembers, fade from the others. That is a clash between demands on the repair, not in the fluid. Scaling a whole net by one factor breaks the independence of unrelated systems. What depends on the ruler should be shown for several."
+- Strike "every least-change limit"; "the same trace for every ruler" (the ruler also chooses the direction cut); the entropy argument as a reason for 4A; and "call the spread the closure's own uncertainty": several rulers are a check of sensitivity, no error bar (Q = F lay outside the range of α = 0, ½, 1 in 71 of 80 random states).
+- One factor per unrelated block isn't excluded, only one factor for a whole net.
+
 **HINT: one hand, unjudged. Candidates, no evidence.** Read at 6713a372. No flow solved; no solved cell, experiment or simulation is used as a reason.
 
 1. **Nothing I tried forces one limit, and two natural demands exclude each other** (No-go I). *"Relabelling motions changes nothing"* selects nearest in the R-measure; *"a motion without energy can't matter"* forbids it.

@@ -1,0 +1,59 @@
+import numpy as np
+from numpy.linalg import svd,eigh,norm,inv
+rng=np.random.default_rng(77)
+def f(A,g): w,v=eigh((A+A.T)/2); return (v*g(np.maximum(w,0)))@v.T
+def pw(A,p): w,v=eigh((A+A.T)/2); return (v*np.maximum(w,1e-300)**p)@v.T
+def clip(b): u,s,v=svd(b,full_matrices=False); return (u*np.minimum(s,1))@v
+def pos(n,e=.05): X=rng.normal(size=(n,n)); return X@X.T/n+e*np.eye(n)
+low=lambda A:eigh((A+A.T)/2)[0][0]
+def lcp(Q,R,Z,n=40000):   # min tr(LQLR)+tr(LZ), L>=0 ; D=Z+QLR+RLQ>=0, L D=0
+    L=np.zeros_like(R);Y=L;t=1;c=2*norm(Q,2)*norm(R,2)
+    for i in range(n):
+        N=f(Y-(Z+Q@Y@R+R@Y@Q)/c,lambda w:w);tn=(1+np.sqrt(1+4*t*t))/2
+        if np.vdot(Y-N,N-L)>0: tn=1;Y=N
+        else: Y=N+(t-1)/tn*(N-L)
+        d=norm(N-L);L,t=N,tn
+        if d<1e-15*(1+norm(L)) and i>50:break
+    return L,Z+Q@L@R+R@L@Q
+def near(W,R,Q,n=60000):   # nearest allowed point in |Q^-1/2 dW|
+    B=pw(Q,-.5)@pw(R,.5);T=pw(Q,-.5)@W;c=norm(B,2)**2;K=clip(pw(R,-.5)@W);Y=K;t=1
+    for i in range(n):
+        N=clip(Y-B.T@(B@Y-T)/c);tn=(1+np.sqrt(1+4*t*t))/2
+        if np.vdot(Y-N,N-K)>0: tn=1;Y=N
+        else: Y=N+(t-1)/tn*(N-K)
+        d=norm(N-K);K,t=N,tn
+        if d<1e-14:break
+    return pw(R,.5)@K
+print('A. one small step from the edge: nearest point against -Q L W dt (relative miss), Q=1, R^.5, R, random')
+for dt in (1e-2,1e-3,1e-4):
+    r=np.random.default_rng(5);o=[]
+    rng=r;R=pos(3);U=np.linalg.qr(rng.normal(size=(3,3)))[0];W=pw(R,.5)@U;A=rng.normal(size=(3,3));Qr=pos(3)
+    for Q in (np.eye(3),pw(R,.5),R,Qr):
+        W1=W+dt*A@W;P=near(W1,R,Q);L,D=lcp(Q,R,-(A@R+R@A.T))
+        L,D=lcp(Q,R,-(A@R+R@A.T)); o.append(norm((P-W1)/dt+Q@L@W)/norm(Q@L@W))
+    print(dt,*['%.1e'%x for x in o])
+print('A2. least change in the ANSWER |dG|^2 (R(s) not 1): is -dG G^-1 = Q L with one L>=0 on the cut direction?')
+rng=np.random.default_rng(6);R=pos(2);Rs=pos(2);b=np.diag([1.,.5]);W=pw(R,.5)@b;G=W@pw(Rs,-.5);v=pw(R,-.5)[:,[0]]  # (R-WW')v=0
+print('   check edge',norm((R-W@W.T)@v)); dG=-v@v.T@G@Rs; m=-dG@inv(G)   # stationarity: dG = -L G R(s)
+print('   m acts from the right on v only? |m(1-vv+)|/|m| = %.3f (0 for every ruler Q)'%(norm(m@(np.eye(2)-v@v.T/(v.T@v)))/norm(m)))
+print('A3. scaling is also a least change: |b-b/s1|_2 against |b-clip|_2')
+b=rng.normal(size=(3,3))*1.5;s=svd(b)[1][0];print('   %.6f %.6f'%(norm(b-b/s,2),norm(b-clip(b),2)))
+print('B. both cut directions ARE axes of R=diag(1,4): m for Q=1 and Q=R, N=[[1,.8],[.8,1]]')
+R=np.diag([1.,4.]);Z=-np.array([[1,.8],[.8,1.]])
+for Q in (np.eye(2),R): L,D=lcp(Q,R,Z);print('  ',np.round(Q@L,4).tolist(),'tr %.4f'%np.trace(Q@L),'|D| %.1e'%norm(D))
+print('C. first slope at age zero: tr m by ruler over tr m of the R-measure; X+F=Z with a negative direction')
+rng=np.random.default_rng(8)
+for n in (2,3):
+    T=[];res=[];one=0
+    for _ in range(60):
+        R=pos(n);Z=rng.normal(size=(n,n));Z=(Z+Z.T)/2;w=eigh(Z)[0]
+        if w[0]>0 or w[-1]<0: continue
+        t=[]
+        for Q in (R,pw(R,.5),np.eye(n),pos(n)):
+            L,D=lcp(Q,R,Z);t.append(np.trace(Q@L));res.append(max(-low(D),abs(np.trace(L@D)))/norm(Z))
+        T.append(np.array(t[1:])/t[0])
+    T=np.array(T);print('  n',n,'cases',len(T),'R^.5, energy, random: median',np.round(np.median(T,0),3),'min',np.round(T.min(0),4),'max',np.round(T.max(0),2),' worst residual %.0e'%max(res))
+print('   simple: R=[[1,.6],[.6,.5]], Z=diag(1,-1)')
+R=np.array([[1,.6],[.6,.5]]);Z=np.diag([1.,-1])
+for nm,Q in (('energy',np.eye(2)),('R^.5',pw(R,.5)),('R',R)):
+    L,D=lcp(Q,R,Z);w,V=eigh(L);v=V[:,-1];print('  ',nm,'tr m %.4f'%np.trace(Q@L),'v',np.round(v*np.sign(v[1]),3),'ranks',np.round(w,5),'page formula with own v %.4f'%(-(v@Z@v)/(2*v@R@v)))

@@ -1939,3 +1939,11 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **What it taught.** (1) A limiter's late rate is its own floor, so a late-age limiter puts an assumption where the answer should be. (2) Compare program and page before quoting a cost: +18% belonged to a factor the page didn't print. (3) The only candidate whose end has a physical payer is viscosity on wrinkles, and it needs a factor that knows how long the partner lasts.
 **Consequence.** With the cap's ruler unforced as well (previous entry), every limiter tried so far carries a free choice. What doesn't move with the choice is what we may believe.
 (`judge/push_who_pays_derivation.md`.)
+
+## Which way of applying the limit, judged (Reglind, 28 December 2026)
+**Question.** Is it earned that nothing forces one ruler, and that two demands exclude each other?
+**Reasoning.** What selects the R-measure is the assumption that the repair uses only the answer and R; with energy carried along as a tensor its ruler is covariant too. The two-motion clash is right with that assumption stated, and only for a motion that still remembers as it empties. The ruler also chooses which direction is cut, so the damage to the first slope isn't common to all.
+**Outcome.** JUDGED: core survives, four sentences replaced on the page. "None of the demands tried forces a ruler" stands; "none can" doesn't. Independence of unrelated systems is exact and rules out one factor for a whole net.
+**What broke.** The spread over a few rulers as the closure's own uncertainty: a further ruler lies outside it most of the time. Ada had told the owner this as the way on; corrected.
+**What it taught.** The clash is between demands on a repair, not in the fluid: it speaks against needing a repair. Showing several rulers can prove that a result depends on the choice, never that it is right.
+(`judge/push_which_limit_derivation.md`.)

@@ -1,0 +1,19 @@
+A. one small step from the edge: nearest point against -Q L W dt (relative miss), Q=1, R^.5, R, random
+0.01 5.9e-02 6.1e-02 6.9e-02 5.5e-02
+0.001 5.9e-03 6.0e-03 6.8e-03 5.5e-03
+0.0001 5.9e-04 6.0e-04 6.8e-04 5.5e-04
+A2. least change in the ANSWER |dG|^2 (R(s) not 1): is -dG G^-1 = Q L with one L>=0 on the cut direction?
+   check edge 2.199600631187254e-16
+   m acts from the right on v only? |m(1-vv+)|/|m| = 0.565 (0 for every ruler Q)
+A3. scaling is also a least change: |b-b/s1|_2 against |b-clip|_2
+   1.926063 1.926063
+B. both cut directions ARE axes of R=diag(1,4): m for Q=1 and Q=R, N=[[1,.8],[.8,1]]
+   [[0.5, 0.16], [0.16, 0.125]] tr 0.6250 |D| 6.2e-15
+   [[0.5, 0.1], [0.4, 0.125]] tr 0.6250 |D| 3.9e-14
+C. first slope at age zero: tr m by ruler over tr m of the R-measure; X+F=Z with a negative direction
+  n 2 cases 41 R^.5, energy, random: median [0.996 0.98  0.959] min [0.9018 0.6857 0.7057] max [1. 1. 1.]  worst residual 9e-11
+  n 3 cases 57 R^.5, energy, random: median [0.995 0.971 0.949] min [0.8744 0.5353 0.5514] max [1. 1. 1.]  worst residual 1e-09
+   simple: R=[[1,.6],[.6,.5]], Z=diag(1,-1)
+   energy tr m 2.2425 v [-0.348  0.937] ranks [0.      2.24249] page formula with own v 2.2425
+   R^.5 tr m 2.4047 v [-0.392  0.92 ] ranks [0.      6.95977] page formula with own v 2.4047
+   R tr m 2.5000 v [-0.447  0.894] ranks [ 0.      20.83333] page formula with own v 2.5000

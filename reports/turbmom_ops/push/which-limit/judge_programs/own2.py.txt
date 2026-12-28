@@ -1,0 +1,81 @@
+import numpy as np
+src=open('own.py').read().split("print('A. one")[0];exec(src)
+def ex(a,K,r,q1,q2):  # edge scan: min (a-c)^2/q1 + r(sqrtK-s)^2/q2
+    lo,hi=0,np.pi/2
+    for _ in range(4):
+        th=np.linspace(lo,hi,400001);g=(a-np.cos(th))**2/q1+r*(np.sqrt(K)-np.sin(th))**2/q2;i=g.argmin();h=(hi-lo)/4000;lo,hi=max(0,th[i]-h),min(np.pi/2,th[i]+h)
+    return np.cos(th[i])
+print('D. first component, a=.8; r=1e-2,1e-4,1e-6,1e-8,1e-12')
+rs=(1e-2,1e-4,1e-6,1e-8,1e-12)
+for nm,K,q in (('K=.9 F=diag(1,.3) kept',lambda r:.9,lambda r:(1,.3)),('K=.9 F2 ~ r',lambda r:.9,lambda r:(1,r)),
+  ('K=r^-.6, W2->0, energy',lambda r:r**-.6,lambda r:(1,1)),('K=r^-.6, R^.5',lambda r:r**-.6,lambda r:(1,r**.5)),('K=r^-.6, R^.8',lambda r:r**-.6,lambda r:(1,r**.8)),
+  ('K=.1 (all allowed after a2+K<1) R',lambda r:.1,lambda r:(1,r))):
+    print('  %-36s'%nm,*['%.4f'%(ex(.8,K(r),r,*q(r)) if .64+K(r)>1 else .8) for r in rs])
+print('   F ruler covariant? T random:')
+R=pos(3);F=pos(3);W=rng.normal(size=(3,3));T=rng.normal(size=(3,3))+2*np.eye(3)
+P=near(W,R,F);P2=near(T@W,T@R@T.T,T@F@T.T);E=near(W,R,np.eye(3));E2=near(T@W,T@R@T.T,T@T.T)
+print('   F carried along: off %.1e ; energy tensor carried along: off %.1e'%(norm(P2-T@P)/norm(P2),norm(E2-T@E)/norm(E2)))
+print('E. No-go I in small steps: one past direction, W=(x, y sqrt r), x,y grow at rate .5,.5 alone, limit x2+y2<=1, to t=.4 from .6,.7')
+for nm,al in (('energy',0),('R^.5',.5),('R',1)):
+    o=[]
+    for r in (1e-1,1e-2,1e-4,1e-6):
+        x,y=.6,.7;n=20000;dt=.4/n
+        for _ in range(n):
+            x+=dt*.5*x;y+=dt*.5*y;e=(x*x+y*y-1)/2
+            if e>0: q=r**(al-1);l=e/(x*x+q*y*y);x-=l*x;y-=l*q*y
+        o.append(x)
+    print('  ',nm,np.round(o,4),'alone %.4f'%(.6*np.exp(.2)))
+print('F. bounded b, random axes tilting, 3 motions one emptying: |W\'-W0| (kept part) as r falls')
+r0=np.random.default_rng(4);V=np.linalg.qr(r0.normal(size=(3,3)))[0];b=r0.normal(size=(3,3));M=r0.normal(size=(3,3));M=M-M.T
+b[:2]*=.8/norm(b[:2],2);b[2]*=1.5/norm(b[2]);lam=[1,.4]
+from numpy.linalg import solve
+for al in (0,.5,.8,1):
+    o=[]
+    for r in (1e-2,1e-4,1e-6):
+        S=np.sqrt(r)*M/2;O=solve(np.eye(3)-S,np.eye(3)+S);R=O@np.diag(lam+[r])@O.T
+        A=O@np.diag(np.sqrt(np.array(lam+[r])));W=A@b;W0=np.diag(np.sqrt(lam+[0]))@b
+        q=np.array(lam+[r])**((1-al)/2);K=clip(b);Y=K;t=1
+        for i in range(60000):
+            N=clip(Y-q[:,None]*(q[:,None]*(Y-b)));tn=(1+np.sqrt(1+4*t*t))/2
+            if np.vdot(Y-N,N-K)>0:tn=1;Y=N
+            else:Y=N+(t-1)/tn*(N-K)
+            d=norm(N-K);K,t=N,tn
+            if d<1e-13:break
+        o.append(norm(A@K-W0))
+    print('   alpha',al,*['%.4f'%x for x in o])
+print('G. small steps with phi=1-sqrt(s-1) (continuous, no slope) and with a JUMP phi=.9 above 1; distance to clip')
+R=pos(3);B=pw(R,-.5)@(rng.normal(size=(3,3))*.7)@pw(R,.5)
+def march(n,p):
+    b=np.eye(3);E=np.eye(3)+B*3/n+(B*3/n)@(B*3/n)/2
+    for _ in range(n): u,s,v=svd(E@b);b=(u*np.where(s<=1,s,p(np.maximum(s,1))))@v
+    return b
+ref=march(60000,lambda s:0*s+1)
+for n in (300,1200,4800,19200):print('  ',n,*['%.1e'%(norm(march(n,p)-ref)/norm(ref)) for p in (lambda s:0*s+1,lambda s:np.maximum(0,1-np.sqrt(s-1)),lambda s:0*s+.9)])
+print('H. entropy: m=F L minimises tr(m^T F^-1 m R) at given mR+Rm^T? worst change over 2000 allowed variations; page 4B balance')
+F=pos(3);N=pos(3)-pos(3);I=np.eye(3)
+Kr=np.kron(F,R)+np.kron(R,F);L=np.linalg.solve(Kr,N.reshape(-1)).reshape(3,3);m=F@L;J=lambda m:np.trace(m.T@inv(F)@m@R)
+w=9
+for _ in range(2000):
+    X=rng.normal(size=(3,3));d=(X-X.T)@inv(R)*rng.choice([1e-3,.1,1]);assert norm(d@R+R@d.T)<1e-9*max(1,norm(d));w=min(w,J(m+d)-J(m))
+print('   sym L %.0e, constraint %.0e, smallest J change %.2e (>=0)'%(norm(L-L.T),norm(m@R+R@m.T-N),w))
+print('I. do alpha=0,.5,1 bracket the others? worst case over entries of W\'W\'^T, 3x3, cut states')
+c={k:0 for k in('R^.25','R^.75','F')};mx=dict(c);n=0
+for _ in range(80):
+    R=pos(3,.1);W=rng.normal(size=(3,3))*.7;F=pos(3,.1);g=lambda Q:(lambda P:P@P.T)(near(W,R,Q,20000))
+    A=np.array([g(np.eye(3)),g(pw(R,.5)),clip(pw(R,-.5)@W)]);A[2]=(lambda P:P@P.T)(pw(R,.5)@A[2]) if 0 else A[2]
+    P=pw(R,.5)@clip(pw(R,-.5)@W);A[2]=P@P.T;hi,lo=A.max(0),A.min(0);sp=norm(hi-lo);n+=1
+    for k,Q in(('R^.25',pw(R,.25)),('R^.75',pw(R,.75)),('F',F)):
+        G=g(Q);ex_=norm(np.maximum(0,G-hi)+np.maximum(0,lo-G))/sp;c[k]+=ex_>.05;mx[k]=max(mx[k],ex_)
+print('   cases',n,'outside by over 5% of the spread:',c,'worst',{k:round(float(v),2) for k,v in mx.items()})
+print('J. energy ruler: nearest in squares against nearest in largest singular value (subgradient-free search)')
+g_=[]
+for _ in range(5):
+    R=pos(2);W=rng.normal(size=(2,2))*3;A=pw(R,.5);K0=inv(A)@near(W,R,np.eye(2));o=[]
+    for od in (2,'nuc'):
+        best=d0=norm(W-A@K0,od);k0=K0
+        for i in range(8000):
+            k=clip(k0+.3*.999**i*rng.normal(size=(2,2)));d=norm(W-A@k,od)
+            if d<best:best=d;k0=k
+        o.append(1-best/d0)
+    g_.append(o)
+print('  ',np.round(g_,4).tolist())
