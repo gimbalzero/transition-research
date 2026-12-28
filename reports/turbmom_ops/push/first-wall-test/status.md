@@ -5,3 +5,4 @@
 - 28 December, 22:46 UTC: production 48 of 84 runs done, no death, stop or blow-up; going. Expected end about 23:45 UTC (estimate). Odd: nothing.
 - 28 December, 23:17 UTC: production 78 of 84 runs done, the six fine-net (N) runs going or queued; no death, stop or blow-up. Expected end about 23:50 UTC (estimate). Odd: nothing.
 - 28 December, 23:40 UTC: production 84 of 84 done, no death, stop, blow-up or net out; sealed files hashed ([list](sealed_hashes.txt)). The one reading next.
+- 28 December, 23:41 UTC: the one reading is done and written up ([results.md](results.md)). Finished; nothing running.

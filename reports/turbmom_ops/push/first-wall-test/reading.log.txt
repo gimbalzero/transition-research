@@ -1,0 +1,85 @@
+--- lived time
+WORD 7 lived time: can't tell
+WORD 9 lived time: can't tell
+WORD D lived time: can't tell
+--- net 5
+deaths: E1 0/6, E2 0/6
+5 E2-E1 (must pass): d +0.090%, A 0.108%, Au 0.144%, Av 0.268%, Aw 0.386%
+5 E2-E1 (must pass): V 0.374%, 0.388%, 0.493%, 0.568%, 0.598%; true split largest: d=no A=no Au=no Av=no Aw=no
+--- net 7
+deaths: E1 0/6, E2 0/6, T 0/6, F5 0/6
+7 E2-E1 (must pass): d -0.073%, A 0.149%, Au 0.171%, Av 0.144%, Aw 0.326%
+7 E2-E1 (must pass): V 0.141%, 0.243%, 0.376%, 0.440%, 0.474%; true split largest: d=no A=no Au=no Av=no Aw=no
+7 F5-E1 (must fail): d -0.569%, A 1.098%, Au 3.197%, Av 2.477%, Aw 1.708%
+7 F5-E1 (must fail): V 0.362%, 0.728%, 2.157%, 1.593%, 1.153%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+7 T-E1: d -0.724%, A 1.578%, Au 4.886%, Av 2.492%, Aw 3.674%
+7 T-E1: V 0.462%, 1.055%, 3.044%, 1.575%, 2.409%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD 7 d: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 7 A: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 7 Au: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 7 Av: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 7 Aw: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+--- net 9
+deaths: E1 0/6, E2 0/6, T 0/6, F5 0/6
+9 E2-E1 (must pass): d -0.109%, A 0.137%, Au 0.177%, Av 0.151%, Aw 0.189%
+9 E2-E1 (must pass): V 0.129%, 0.182%, 0.502%, 0.431%, 0.482%; true split largest: d=no A=no Au=no Av=no Aw=no
+9 F5-E1 (must fail): d -0.494%, A 1.285%, Au 4.182%, Av 2.493%, Aw 1.523%
+9 F5-E1 (must fail): V 0.311%, 0.850%, 2.698%, 1.631%, 0.993%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+9 T-E1: d -0.496%, A 1.096%, Au 8.637%, Av 3.121%, Aw 3.134%
+9 T-E1: V 0.355%, 0.732%, 5.796%, 2.109%, 2.012%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD 9 d: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 9 A: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 9 Au: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 9 Av: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD 9 Aw: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+--- net D
+deaths: E1 0/6, T 0/6
+D T-E1: d -0.895%, A 1.487%, Au 5.148%, Av 4.227%, Aw 6.144%
+D T-E1: V 0.775%, 0.981%, 3.417%, 2.672%, 3.975%; true split largest: d=no A=yes Au=yes Av=yes Aw=yes
+WORD D d: can't tell (never 'no difference'), V 0.775%
+WORD D A: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD D Au: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD D Av: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+WORD D Aw: differs on this net (false in .2% of cases; any of 5 measures on 3 nets up to 3.2%)
+--- the twin, over 7x7, 9x9 and D
+WORD d: can't tell
+WORD A: twin differs
+WORD Au: twin differs
+WORD Av: twin differs
+WORD Aw: twin differs
+--- n: each net's E1 against the fine exact run N
+5 E1-N: d -6.157%, A 8.855%, Au 14.712%, Av 12.009%, Aw 29.903%
+5 E1-N: V 4.062%, 5.850%, 9.728%, 7.934%, 19.823%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD n 5: on this net
+7 E1-N: d -8.102%, A 13.100%, Au 28.565%, Av 15.692%, Aw 29.920%
+7 E1-N: V 5.377%, 8.659%, 18.949%, 10.373%, 19.828%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD n 7: on this net
+9 E1-N: d -7.292%, A 15.782%, Au 32.173%, Av 17.411%, Aw 28.147%
+9 E1-N: V 4.838%, 10.448%, 21.346%, 11.570%, 18.652%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD n 9: on this net
+--- motions, box
+D-7 E1 (motions): d +3.984%, A 5.755%, Au 15.462%, Av 6.813%, Aw 11.356%
+D-7 E1 (motions): V 2.645%, 3.808%, 10.245%, 4.477%, 7.519%; true split largest: d=yes A=yes Au=yes Av=yes Aw=yes
+WORD motions: d moves with the motions
+B-7 E1 (box): d -0.065%, A 1.114%, Au 7.110%, Av 3.541%, Aw 8.919%
+B-7 E1 (box): V 0.116%, 0.711%, 4.701%, 2.305%, 5.854%; true split largest: d=no A=yes Au=yes Av=yes Aw=yes
+WORD box: d holds at twice the width (.5%)
+7 T-E1 parts of d: y+ 0-5 -0.176%  5-15 -0.908%  15-30 +0.247%  30-60 +0.062%  60-middle +0.050%
+7 T-E1 change of uu: y+ 0-5 +0.191%  5-15 +0.579%  15-30 +0.629%  30-60 +1.934%  60-middle +1.552%
+7 T-E1 change of vv: y+ 0-5 +0.005%  5-15 +0.190%  15-30 -0.015%  30-60 -0.852%  60-middle -1.192%
+7 T-E1 change of ww: y+ 0-5 +0.250%  5-15 +1.151%  15-30 +0.973%  30-60 +0.198%  60-middle -1.002%
+7 E1 share of -<uv> by kx index 0..: 0.267 0.392 0.223 0.119
+7 T share of -<uv> by kx index 0..: 0.272 0.417 0.208 0.102
+9 T-E1 parts of d: y+ 0-5 -0.160%  5-15 -0.446%  15-30 +0.179%  30-60 -0.172%  60-middle +0.102%
+9 T-E1 change of uu: y+ 0-5 +0.212%  5-15 +1.122%  15-30 +1.644%  30-60 +3.049%  60-middle +2.610%
+9 T-E1 change of vv: y+ 0-5 +0.005%  5-15 +0.067%  15-30 -0.345%  30-60 -1.185%  60-middle -1.516%
+9 T-E1 change of ww: y+ 0-5 +0.202%  5-15 +0.861%  15-30 +0.672%  30-60 -0.002%  60-middle -1.174%
+9 E1 share of -<uv> by kx index 0..: 0.265 0.359 0.204 0.109 0.064
+9 T share of -<uv> by kx index 0..: 0.285 0.383 0.189 0.092 0.051
+D T-E1 parts of d: y+ 0-5 -0.136%  5-15 -1.008%  15-30 +0.065%  30-60 +0.030%  60-middle +0.153%
+D T-E1 change of uu: y+ 0-5 +0.144%  5-15 +0.157%  15-30 +0.468%  30-60 +2.406%  60-middle +1.623%
+D T-E1 change of vv: y+ 0-5 +0.005%  5-15 +0.242%  15-30 +0.258%  30-60 -1.171%  60-middle -2.492%
+D T-E1 change of ww: y+ 0-5 +0.277%  5-15 +1.647%  15-30 +1.712%  30-60 +0.036%  60-middle -1.827%
+D E1 share of -<uv> by kx index 0..: 0.386 0.364 0.173 0.076
+D T share of -<uv> by kx index 0..: 0.377 0.394 0.166 0.064
+
