@@ -1,0 +1,28 @@
+/* real waves, n copies; every wave triad g ties copies through its own random matching per wave. perm==0: copies apart = exact draws.
+   x[i*n+e]; entries (triad g; i,p,q,coef) sorted by g; swirl i belongs to wave wv[i]; P[g*nw+w] matching of wave w in triad g. */
+#include <math.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+static uint64_t s0,s1; static inline uint64_t nx(){uint64_t a=s0,b=s1;s0=b;a^=a<<23;s1=a^b^(a>>17)^(b>>26);return s1+b;}
+static inline double un(){return (nx()>>12)*0x1.0p-52+0x1.0p-53;}
+static void nor(double*a,int m){for(int i=0;i<m;i+=2){double r=sqrt(-2*log(un())),t=6.283185307179586*un();a[i]=r*cos(t);if(i+1<m)a[i+1]=r*sin(t);}}
+static int n,N,ng,nw;static const int*wv,*gs,*I,*Pp,*Qq;static const double*co,*L;static int*perm;static double*gx,*go;
+static void nl(const double*x,double*o){memset(o,0,sizeof(double)*N*n);
+ for(int g=0;g<ng;g++){char us[256]={0};for(int k=gs[g];k<gs[g+1];k++)us[I[k]]=us[Pp[k]]=us[Qq[k]]=1;
+  for(int i=0;i<N;i++)if(us[i]){const int*p=perm+(long)(g*nw+wv[i])*n;for(int e=0;e<n;e++)gx[i*n+e]=x[i*n+p[e]];memset(go+i*n,0,8*n);}
+  for(int k=gs[g];k<gs[g+1];k++){double c=co[k],*y=go+I[k]*n;const double*a=gx+Pp[k]*n,*b=gx+Qq[k]*n;for(int e=0;e<n;e++)y[e]+=c*a[e]*b[e];}
+  for(int i=0;i<N;i++)if(us[i]){const int*p=perm+(long)(g*nw+wv[i])*n;for(int e=0;e<n;e++)o[i*n+p[e]]+=go[i*n+e];}}}
+static void rhs(const double*x,double*o){nl(x,o);for(int i=0;i<N;i++)for(int j=0;j<N;j++){double c=L[i*N+j];if(c==0)continue;for(int e=0;e<n;e++)o[i*n+e]+=c*x[j*n+e];}}
+int run(int n_,int N_,int ng_,int nw_,const int*wv_,const int*gs_,const int*I_,const int*P_,const int*Q_,const double*co_,const double*L_,const double*q,const double*x0,int lift,double h,long burn,long per,int nb,int ev,uint64_t seed,double*out){
+ n=n_;N=N_;ng=ng_;nw=nw_;wv=wv_;gs=gs_;I=I_;Pp=P_;Qq=Q_;co=co_;L=L_;s0=seed*0x9E3779B97F4A7C15ULL+1;s1=seed*0xBF58476D1CE4E5B9ULL+7;for(int i=0;i<50;i++)nx();
+ long m=(long)N*n;double*w=malloc(9*(m+2)*8),*x=w,*k1=w+m+2,*k2=k1+m+2,*k3=k2+m+2,*k4=k3+m+2,*y=k4+m+2,*gn=y+m+2;gx=gn+m+2;go=gx+m+2;
+ perm=malloc((long)ng*nw*n*sizeof(int));for(int g=0;g<ng*nw;g++){int*p=perm+(long)g*n;for(int e=0;e<n;e++)p[e]=e;if(lift)for(int e=n-1;e>0;e--){int j=nx()%(e+1),t=p[e];p[e]=p[j];p[j]=t;}}
+ nor(x,m);for(int i=0;i<N;i++)for(int e=0;e<n;e++)x[i*n+e]*=sqrt(x0[i]);memset(out,0,8L*nb*2*N*N);int any=0;for(int i=0;i<N;i++)if(q[i]>0)any=1;
+ for(long s=-burn;s<per*nb;s++){
+  #define NO if(any){nor(gn,m);for(int i=0;i<N;i++){double a=sqrt(q[i]*h/2);for(int e=0;e<n;e++)x[i*n+e]+=a*gn[i*n+e];}}
+  #define F for(long i=0;i<m;i++)
+  NO rhs(x,k1);F y[i]=x[i]+h/2*k1[i];rhs(y,k2);F y[i]=x[i]+h/2*k2[i];rhs(y,k3);F y[i]=x[i]+h*k3[i];rhs(y,k4);F x[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]); NO
+  if(!(fabs(x[0])<1e6))return 1;
+  if(s>=0&&s%ev==0){nl(x,k1);double*o=out+2L*N*N*(s/per);for(int i=0;i<N;i++)for(int j=0;j<N;j++){double t=0,v=0;for(int e=0;e<n;e++){t+=x[i*n+e]*x[j*n+e];v+=k1[i*n+e]*x[j*n+e];}o[i*N+j]+=t/n*ev/per;o[N*N+i*N+j]+=v/n*ev/per;}}}
+ free(w);free(perm);return 0;}

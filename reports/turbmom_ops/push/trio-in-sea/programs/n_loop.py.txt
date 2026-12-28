@@ -1,0 +1,12 @@
+"""form N with its own energies: E = F + c A^T T / n, T from the sea with C = E x answer; averages of turns"""
+from threads import *
+from truth import truth
+np.set_printoptions(precision=4,suppress=True,linewidth=170)
+c=1.
+for s in (12,13,14):
+    A,n,F=case(s);T0,se,E0=truth(s,c);E=F.copy();nt,h=140,.05;w=np.sqrt((A**2).sum(1));mi=lambda q:100*(w*abs(q-T0)).sum()/(w*abs(T0)).sum();t0=time.time();Eh=[]
+    for it in range(14):
+        rng=np.random.default_rng(100*s+(it if it<9 else 50+it));C,_=selfsea(A,n,c,E,nt,h,rng,turns=5,nb=1000);U,_=sea(C,6000 if it<9 else 15000,rng);K0,K1,G,_,sk=march(A,n,c,U,nt,h);J=march.J
+        tr=lambda K:h*((K[1:]+K[:-1])/2).sum(0);T=np.linalg.solve(np.eye(4)+c*tr(J)@A.T,c*tr(K1)@strengths(A,E));Q=np.maximum(F+c*(A.T@T)/n,.02*F);E=(E+Q)/2 if it<9 else (3*E+Q)/4
+        if it>=9: Eh.append((E,T))
+    Em=np.mean([e for e,_ in Eh],0);Tm=np.mean([t for _,t in Eh],0);print('net',s,'own energies',Em,'off %.1f%%'%(100*abs(Em-E0).sum()/E0.sum()),'T',Tm,'miss %.1f%%'%mi(Tm),'spread of last turns %.1f%%'%(100*np.std([e for e,_ in Eh],0).sum()/E0.sum()),'%.0fs'%(time.time()-t0),flush=True)

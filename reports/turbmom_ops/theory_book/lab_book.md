@@ -2209,3 +2209,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Every term", means included. "Slaving links no orders."
 **What it taught.** (1) A short equation can't be singled out by exact demands alone; it needs a physical statement. (2) In a channel the mean fed by the stress has its own equation and must be given separately. (3) A power series is a restriction, not physics.
 (`judge/push_between_nets_derivation.md`)
+
+## One trio whole in a passive sea (Swintha, 28 December 2026)
+**Question.** If what disturbs a trio is passive for it, can that random problem be solved whole, and what is the sea's answer?
+**Reasoning.** T = int [S <three nudges> + D <two nudges>] from a start as strangers. The answer is what nudges do to one another: u v_ij v_k and u u v_ijk. Put in a Gaussian sea (N), or let copies meet as strangers but answer (T).
+**Outcome.** N: T within .6% at weak exchange, 1.5 to 4% at c = 1 on four of five nets, no answer at c = 3. T: always an answer, 4 to 14% at given energies; stress within about 3% on two wave nets, 35 to 37% off on the smallest; no slow ride.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "The sea is passive": right for the ride, wrong for the account. "The sea is a stranger": right for the account, wrong for the ride.
+**What it taught.** (1) The answer needs no new choice and is as large as the push. (2) On the sets tried, commuting copies that keep a trio's ride are the exact flow. (3) Missing is a shared sea that tires.
+(`push/trio-in-sea/page.md`; its exact formula goes to a judge.)

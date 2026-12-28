@@ -1,0 +1,32 @@
+import os
+for v in('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS'): os.environ[v]='1'
+import ctypes,numpy as np,sys,time
+import core
+l=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/clift.so');D=np.ctypeslib.ndpointer(float);J=np.ctypeslib.ndpointer(np.int32);ci,cl=ctypes.c_int,ctypes.c_long
+l.run.argtypes=[ci]*4+[J]*5+[D]*4+[ci,ctypes.c_double,cl,cl,ci,ci,ctypes.c_uint64,D]
+w4=[(1,0),(0,1),(1,1),(1,-1)];w6=w4+[(2,0),(0,2)];CELLS=dict(S2=(w4,1,.03,.02),S6=(w6,1,.03,.002),U1=(w6,1,.015,0),S3=(w6,1,.03,.02))
+def setup(name):
+    hv,nm,nu,q=CELLS[name];net=core.wavenet(hv,nm,1.0,nu,sym=False);N=net.N;M=np.zeros((N,N),complex)     # u=M x
+    for I in range(0,N,2): M[I,I]=M[I+1,I]=1/np.sqrt(2);M[I,I+1]=1j/np.sqrt(2);M[I+1,I+1]=-1j/np.sqrt(2)
+    Lr=(M.conj().T@net.L@M);Ar=np.einsum('Ii,IPQ,Pp,Qq->ipq',M.conj(),net.A,M,M,optimize=True);assert abs(Lr.imag).max()<1e-12 and abs(Ar.imag).max()<1e-12
+    Lr=np.ascontiguousarray(Lr.real);Ar=Ar.real;half=list(hv);wv=np.array([half.index(net.w[i-i%2]) for i in range(N)],np.int32)
+    g={}
+    for i,p,k in zip(*np.nonzero(abs(Ar)>1e-12)): g.setdefault(tuple(sorted((wv[i],wv[p],wv[k]))),[]).append((i,p,k,Ar[i,p,k]))
+    gs=np.array([0]+list(np.cumsum([len(x) for x in g.values()])),np.int32);en=[e for x in g.values() for e in x]
+    uvr=np.real(np.einsum('IJ,Ii,Jj->ij',net.uv,M,M.conj()))
+    return dict(net=net,N=N,L=Lr,gs=gs,I=np.array([e[0] for e in en],np.int32),P=np.array([e[1] for e in en],np.int32),Q=np.array([e[2] for e in en],np.int32),co=np.array([e[3] for e in en]),wv=wv,nw=len(half),q=np.full(N,float(q)),uv=uvr,g=list(g),half=half)
+def go(s,lift,n,h=.02,burn=100,run=600,nb=16,seed=1,x0=.3):
+    N=s['N'];out=np.zeros((nb,2,N,N));per=int(run/h/nb)
+    bad=l.run(n,N,len(s['g']),s['nw'],s['wv'],s['gs'],s['I'],s['P'],s['Q'],s['co'],s['L'],s['q'],np.full(N,x0),lift,h,int(burn/h),per,nb,5,seed,out)
+    if bad: return None
+    uv=(out[:,0]*s['uv']).sum((1,2));E=np.array([[np.trace(o[0][np.ix_(s['wv']==w,s['wv']==w)]) for w in range(s['nw'])] for o in out]);W=np.array([[2*np.trace(o[1][np.ix_(s['wv']==w,s['wv']==w)]) for w in range(s['nw'])] for o in out])
+    f=lambda a:(a.mean(0),a.std(0,ddof=1)/np.sqrt(nb));return f(uv),f(E),f(W)
+if __name__=='__main__':
+    np.set_printoptions(precision=4,suppress=True,linewidth=170)
+    s=setup(sys.argv[1]);print(sys.argv[1],'waves',s['half'],'triads',len(s['g']),'entries',len(s['I']),flush=True);ex=None
+    for lift,n,sd in ((0,256,1),(1,64,2),(1,256,3),(1,256,4)):
+        t=time.time();r=go(s,lift,n,seed=sd,run=float(sys.argv[2]),nb=12)
+        if r is None: print('lift',lift,'n',n,'RUNS AWAY');continue
+        (u,su),(E,sE),(Wk,sW)=r
+        if ex is None: ex=(u,E,Wk)
+        print('tree' if lift else 'exact','n',n,'stress %.4f +- %.4f'%(u,su),'E',E,'handed',Wk,'| stress %+.1f%% energy %.1f%% handed over %.1f%%'%(100*(u/ex[0]-1),100*abs(E-ex[1]).sum()/ex[1].sum(),100*abs(Wk-ex[2]).sum()/abs(ex[2]).sum()),'%.0fs'%(time.time()-t),flush=True)

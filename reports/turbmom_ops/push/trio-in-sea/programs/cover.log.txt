@@ -1,0 +1,7 @@
+S2 with one rider for a whole trio: free loops [0, 0, 0] | waves 4 trios 2 meeting pairs 5 free loops (mod 2, 3, 10007) [0, 0, 0]
+S6 with one rider for a whole trio: free loops [0, 0, 0] | waves 6 trios 6 meeting pairs 12 free loops (mod 2, 3, 10007) [3, 3, 3]
+2-D, to 2 with one rider for a whole trio: free loops [0, 0, 0] | waves 12 trios 26 meeting pairs 57 free loops (mod 2, 3, 10007) [24, 24, 24]
+2-D, to 3 with one rider for a whole trio: free loops [0, 0, 0] | waves 24 trios 104 meeting pairs 240 free loops (mod 2, 3, 10007) [117, 117, 117]
+2-D, to 4 with one rider for a whole trio: free loops [0, 0, 0] | waves 40 trios 296 meeting pairs 680 free loops (mod 2, 3, 10007) [357, 357, 357]
+3-D, to 1 with one rider for a whole trio: free loops [0, 0, 0] | waves 13 trios 22 meeting pairs 57 free loops (mod 2, 3, 10007) [23, 23, 23]
+3-D, to 2 with one rider for a whole trio: free loops not run | waves 62 trios 547 meeting pairs 1378 free loops (mod 2, 3, 10007) [783, 783, 783]

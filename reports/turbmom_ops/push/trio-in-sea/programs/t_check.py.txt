@@ -1,0 +1,6 @@
+from threads import *
+A,n,F=case(11); rng=np.random.default_rng(1); E=F; c=1.; nt,h=60,.05; tot=0
+U=np.zeros((200000,2*nt+1,6)); U[:,0]=rng.normal(size=(200000,6))*np.sqrt(E)
+K0,K1,G,Q,se=march(A,n,c,U,nt,h,1); R3=np.array([np.prod(E[list(t)]) for t in TR])
+np.set_printoptions(precision=4,suppress=True,linewidth=150)
+for s in(0,10,20,40,60): print('age',s*h,'\n nudges',K1[s].ravel(),'\n pairs of X',(Q[s]/R3).ravel(),'\n threads only',K0[s].ravel(),'\n se',se[s].ravel())

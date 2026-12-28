@@ -1,0 +1,14 @@
+from threads import *
+np.set_printoptions(precision=4,suppress=True,linewidth=170)
+c=float(sys.argv[1])
+from truth import truth
+for s in (11,12,13,14,15):
+    A,n,F=case(s); T,se,E=truth(s,c); rng=np.random.default_rng(s); nt,h=(200,.05) if c<=1 else (160,.04)
+    w=np.sqrt((A**2).sum(1)); mi=lambda q:100*(w*abs(q-T)).sum()/(w*abs(T)).sum(); S=strengths(A,E)
+    C,neg=selfsea(A,n,c,E,nt,h,rng); print('net',s,'c',c,'T',T)
+    if C is None: print('   sea has no settled memory: answer to a nudge runs away'); continue
+    U,_=sea(C,30000,rng); K0,K1,G,_,sk=march(A,n,c,U,nt,h)
+    I=lambda K:c*h*(np.einsum('stz,z->st',K,S)[1:]/2+np.einsum('stz,z->st',K,S)[:-1]/2).cumsum(0)
+    a0,a1=I(K0),I(K1); JJ=march.J; Jc=c*h*((JJ[1:]+JJ[:-1])/2).cumsum(0); a2=np.array([np.linalg.solve(np.eye(4)+j@A.T,x) for j,x in zip(Jc,a1)])
+    print('   neg spectrum',neg.max().round(4),'left of single memories at end',(abs(G[-1]).max()).round(4))
+    for f in (.25,.375,.5,.75,1.): j=int(f*nt)-1; print('   to age %5.2f'%((j+1)*h),'threads miss %6.1f%%'%mi(a0[j]),'| with answer %6.1f%%'%mi(a1[j]),'| and pair source %6.1f%%'%mi(a2[j]),a2[j],'| sizes K0 %.2g K1 %.2g se %.1g'%(abs(K0[j+1]).max(),abs(K1[j+1]).max(),sk[j+1].max()),flush=True)

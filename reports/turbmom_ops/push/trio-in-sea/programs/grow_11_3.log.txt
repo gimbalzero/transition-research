@@ -1,0 +1,5 @@
+net 11 c 3.0 correlation times [0.436 1.824 0.446 0.337 0.463 1.76 ]
+  Hermite degree 4 size of mean threads at eighths of age 4.0: 1 0.25 0.16 0.11 0.066 0.077 0.18 0.4 0.91 5s
+  Hermite degree 6 size of mean threads at eighths of age 4.0: 1 0.25 0.17 0.12 0.079 0.19 0.68 2.3 7.9 26s
+  Hermite degree 8 size of mean threads at eighths of age 4.0: 1 0.25 0.17 0.12 0.09 0.27 1.1 4.3 17 90s
+  Hermite degree 10 size of mean threads at eighths of age 4.0: 1 0.25 0.17 131s

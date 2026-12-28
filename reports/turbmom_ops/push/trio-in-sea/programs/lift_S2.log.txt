@@ -1,0 +1,5 @@
+S2 waves [(1, 0), (0, 1), (1, 1), (1, -1)] triads 2 entries 480
+exact n 256 stress -0.5346 +- 0.0035 E [3.1714 3.3077 2.87   2.8763] handed [ 0.1924 -0.3565  0.0824  0.0817] | stress +0.0% energy 0.0% handed over 0.0% 32s
+tree n 64 stress -0.7343 +- 0.0102 E [3.7981 3.9985 3.6963 3.711 ] handed [ 0.2544 -0.4126  0.0777  0.0806] | stress +37.4% energy 24.4% handed over 17.4% 7s
+tree n 256 stress -0.7340 +- 0.0059 E [3.7713 3.9831 3.7142 3.7107] handed [ 0.2528 -0.4129  0.0806  0.0795] | stress +37.3% energy 24.2% handed over 16.9% 35s
+tree n 256 stress -0.7228 +- 0.0041 E [3.7546 3.9478 3.6585 3.666 ] handed [ 0.2509 -0.4083  0.0786  0.0788] | stress +35.2% energy 22.9% handed over 16.4% 35s

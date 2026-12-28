@@ -1,0 +1,30 @@
+/* nudged equations on six swirls, sea U(t) given. 6 single nudges, 12 pairs, 4 triples: 6 twice-nudged: 28 six-vectors.
+   L v = -d v + c B(U,v);  v12' = L v12 + c B(v1,v2);  v123' = L v123 + c [B(v12,v3)+B(v13,v2)+B(v23,v1)].
+   exact=1: U is not read but moved by its own exact equations from the first value (no noise): a check of the formula. */
+#include <string.h>
+static const int TR[4][3]={{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static double A[4][3],d[6],c;
+static inline void B(const double*u,const double*v,double*o){for(int t=0;t<4;t++){int i=TR[t][0],j=TR[t][1],k=TR[t][2];
+ o[i]+=c*A[t][0]*(u[j]*v[k]+v[j]*u[k]);o[j]+=c*A[t][1]*(u[i]*v[k]+v[i]*u[k]);o[k]+=c*A[t][2]*(u[i]*v[j]+v[i]*u[j]);}}
+static void rhs(const double*U,const double*x,double*o,int ex){memset(o,0,29*6*sizeof(double));
+ for(int v=0;v<28;v++){B(U,x+6*v,o+6*v);} 
+ for(int t=0;t<4;t++){const double*v1=x+6*TR[t][0],*v2=x+6*TR[t][1],*v3=x+6*TR[t][2],*v12=x+6*(6+3*t),*v13=x+6*(7+3*t),*v23=x+6*(8+3*t);
+  B(v1,v2,o+6*(6+3*t));B(v1,v3,o+6*(7+3*t));B(v2,v3,o+6*(8+3*t));double*w=o+6*(18+t);B(v12,v3,w);B(v13,v2,w);B(v23,v1,w);}
+ for(int i=0;i<6;i++)B(x+6*i,x+6*i,o+6*(22+i));
+ if(ex){double q[6]={0};B(U,U,q);for(int i=0;i<6;i++)o[168+i]=q[i]/2;}
+ for(int v=0;v<29;v++)for(int i=0;i<6;i++)o[6*v+i]-=d[i]*x[6*v+i];}
+/* U[b][2nt+1][6]; K0,K1: [nt+1][4][4] sums; G [nt+1][6]; Q [nt+1][4][4]: exact only, X_t(a) X_t'(0) */
+void run(int nb,int nt,double h,double cc,const double*AA,const double*dd,const double*U,int ex,double*K0,double*K1,double*G,double*Q,double*K0s,double*J,double*J0){
+ c=cc;memcpy(A,AA,sizeof A);memcpy(d,dd,sizeof d);
+ for(int b=0;b<nb;b++){const double*u=U+(long)b*(2*nt+1)*6;double x[174],k1[174],k2[174],k3[174],k4[174],y[174];memset(x,0,sizeof x);for(int i=0;i<6;i++){x[7*i]=1;x[168+i]=u[i];}double X0[4];for(int t=0;t<4;t++)X0[t]=u[TR[t][0]]*u[TR[t][1]]*u[TR[t][2]];
+  for(int s=0;s<=nt;s++){const double*V=ex?x+168:u+12*s;for(int i=0;i<6;i++)G[6*s+i]+=x[7*i];
+   for(int t=0;t<4;t++){int i=TR[t][0],j=TR[t][1],k=TR[t][2];for(int z=0;z<4;z++){const double*a=x+6*TR[z][0],*e=x+6*TR[z][1],*g=x+6*TR[z][2],*ae=x+6*(6+3*z),*ag=x+6*(7+3*z),*eg=x+6*(8+3*z),*w=x+6*(18+z);
+     double p=a[i]*(e[j]*g[k]+g[j]*e[k])+e[i]*(a[j]*g[k]+g[j]*a[k])+g[i]*(a[j]*e[k]+e[j]*a[k]);
+     #define PR(m,n_) (V[i]*(m[j]*n_[k]+n_[j]*m[k])+V[j]*(m[i]*n_[k]+n_[i]*m[k])+V[k]*(m[i]*n_[j]+n_[i]*m[j]))
+     double r=PR(ae,g)+PR(ag,e)+PR(eg,a)+V[i]*V[j]*w[k]+V[i]*V[k]*w[j]+V[j]*V[k]*w[i];
+     int o=16*s+4*t+z;K0[o]+=p;K1[o]+=p+r;K0s[o]+=(p+r)*(p+r);if(ex)Q[o]+=V[i]*V[j]*V[k]*X0[z];}
+    for(int z=0;z<6;z++){const double*a=x+6*z,*w=x+6*(22+z);double q=2*(V[i]*a[j]*a[k]+V[j]*a[i]*a[k]+V[k]*a[i]*a[j]);J0[24*s+6*t+z]+=q;J[24*s+6*t+z]+=q+V[i]*V[j]*w[k]+V[i]*V[k]*w[j]+V[j]*V[k]*w[i];}}
+   if(s==nt)break;const double*Um=ex?0:u+12*s+6,*Ue=ex?0:u+12*s+12;
+   #define F(l) for(int m=0;m<174;m++)
+   rhs(V,x,k1,ex);F()y[m]=x[m]+h/2*k1[m];rhs(ex?y+168:Um,y,k2,ex);F()y[m]=x[m]+h/2*k2[m];rhs(ex?y+168:Um,y,k3,ex);F()y[m]=x[m]+h*k3[m];rhs(ex?y+168:Ue,y,k4,ex);F()x[m]+=h/6*(k1[m]+2*k2[m]+2*k3[m]+k4[m]);
+  }}}

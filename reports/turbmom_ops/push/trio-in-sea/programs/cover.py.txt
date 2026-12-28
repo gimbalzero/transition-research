@@ -1,0 +1,30 @@
+"""Rule K ('two swirls that meet, meet the same copies in every trio they share'). Waves = points, meeting pairs = lines, trios = filled triangles.
+Freedom left for strangers = loops that no trios fill. H1 rank (rational and mod 2,3) = number of independent free matchings, at least."""
+import numpy as np,itertools,sys
+def rank(M,p):
+    M=M.copy()%p;r=0
+    for c in range(M.shape[1]):
+        q=np.nonzero(M[r:,c])[0]
+        if len(q)==0: continue
+        q=q[0]+r;M[[r,q]]=M[[q,r]];M[r]=M[r]*pow(int(M[r,c]),-1,p)%p;o=np.nonzero(M[:,c])[0];o=o[o!=r];M[o]=(M[o]-np.outer(M[o,c],M[r]))%p;r+=1
+        if r==len(M): break
+    return r
+def free(half,ride=False):
+    H=[tuple(h) for h in half];ix={h:i for i,h in enumerate(H)};neg=lambda a:tuple(-x for x in a);can=lambda a:ix.get(a,ix.get(neg(a)))
+    ed={};tri=set();selfp=0
+    for a,b in itertools.combinations_with_replacement(range(len(H)),2):
+        for s in (1,-1):
+            k=tuple(x+s*y for x,y in zip(H[a],H[b]));c=can(k)
+            if c is None or not any(k): continue
+            t=tuple(sorted((a,b,c)));tri.add(t)
+    for t in tri:
+        for e in itertools.combinations(sorted(set(t)),2): ed.setdefault(e,len(ed))
+    F=[t for t in tri if len(set(t))==3]
+    if ride: F=list(set(F)|{tuple(sorted((a,b,r))) for t in F for a,b in itertools.combinations(t,2) for r in range(len(H)) if r not in t and tuple(sorted((a,r))) in ed and tuple(sorted((b,r))) in ed})
+    D2=np.zeros((len(F),len(ed)),np.int64);D1=np.zeros((len(ed),len(H)),np.int64)
+    for i,(a,b,c) in enumerate(F): D2[i,ed[a,b]]=1;D2[i,ed[b,c]]=1;D2[i,ed[a,c]]=-1
+    for (a,b),e in ed.items(): D1[e,a]=-1;D1[e,b]=1
+    return len(H),len(tri),len(ed),[len(ed)-rank(D1,p)-rank(D2,p) for p in (2,3,10007)]
+w4=[(1,0),(0,1),(1,1),(1,-1)];w6=w4+[(2,0),(0,2)]
+box=lambda m,d:[k for k in itertools.product(range(-m,m+1),repeat=d) if k>tuple([0]*d)]
+for n,h in (('S2',w4),('S6',w6),('2-D, to 2',box(2,2)),('2-D, to 3',box(3,2)),('2-D, to 4',box(4,2)),('3-D, to 1',box(1,3)),('3-D, to 2',box(2,3))): print(n,'with one rider for a whole trio: free loops',free(h,True)[3] if len(h)<41 else 'not run','| waves %d trios %d meeting pairs %d free loops (mod 2, 3, 10007)'%free(h)[:3],free(h)[3],flush=True)

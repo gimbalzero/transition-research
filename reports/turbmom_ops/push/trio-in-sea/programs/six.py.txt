@@ -1,0 +1,26 @@
+import os
+for v in('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS'): os.environ[v]='1'
+import ctypes,numpy as np,sys,time
+from lib import case,TR
+l=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/six.so'); D=np.ctypeslib.ndpointer(float)
+l.run.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_double,D,D,D,ctypes.c_double,ctypes.c_long,ctypes.c_long,ctypes.c_int,ctypes.c_uint64,D]
+def draw(A,n,F,c,lift=0,nc=512,h=.02,burn=40.,run=400.,nb=20,seed=1):
+    a=np.array([[A[t,i] for i in T] for t,T in enumerate(TR)]).ravel().copy(); out=np.zeros((nb,10))
+    l.run(nc,lift,c,a,np.array(n,float),np.array(F,float),h,int(burn/h),int(run/h/nb),nb,seed,out)
+    m=out.mean(0); s=out.std(0,ddof=1)/np.sqrt(nb); return m[:6],m[6:],s[:6],s[6:]
+def wT(A): return np.sqrt((A**2).sum(1))
+def missT(A,T,X): w=wT(A); return 100*(w*abs(T-X)).sum()/(w*abs(X)).sum()
+if __name__=='__main__':
+    np.set_printoptions(precision=4,suppress=True,linewidth=160)
+    for c in [float(x) for x in sys.argv[1:2]]:
+        for s in [int(x) for x in sys.argv[2:]]:
+            A,n,F=case(s); t0=time.time(); f=lambda **k:draw(A,n,F,c,run=150./n.min(),burn=10/n.min(),**k)
+            E,T,sE,sT=f(seed=s); e,q,se,sq=f(lift=1,seed=s+50)
+            print('net',s,'c',c,'exact E',E,'T',T,'se',sT,'balance %.1e'%abs(n*(E-F)-c*A.T@T).max())
+            # tree at the exact flow's energies: stirring moved until energies agree
+            F2=F.copy()
+            for it in range(6):
+                e2,q2,_,sq2=f(lift=1,seed=s+60+it) if it==0 and 0 else draw(A,n,F2,c,lift=1,run=(100. if it<5 else 150)/n.min(),burn=10/n.min(),seed=s+60+it)
+                if it<5: F2=np.maximum(F2*(E/e2)**1.0,1e-6)
+            print('   tree own energies: miss T %.1f%%  E %.1f%% T'%(missT(A,q,T),100*abs(e-E).sum()/E.sum()),q)
+            print('   tree at exact energies: miss T %.1f%% (E off %.1f%%) T'%(missT(A,q2,T),100*abs(e2-E).sum()/E.sum()),q2,'%.0fs'%(time.time()-t0),flush=True)

@@ -1,0 +1,3 @@
+net 12 own energies [0.334  0.3626 0.6485 0.7804 0.7006 2.1832] off 0.1% T [-0.0128  0.0064 -0.1031  0.0153] miss 2.5% spread of last turns 0.1% 115s
+net 13 own energies [0.3294 0.5767 1.4736 0.5828 0.7754 0.5836] off 0.2% T [ 0.0388 -0.0334 -0.0051 -0.1478] miss 3.1% spread of last turns 0.1% 149s
+net 14 own energies [1.0158 1.3429 0.6452 0.8005 0.5967 1.1598] off 0.1% T [-0.0697  0.0631  0.0461  0.0559] miss 1.8% spread of last turns 0.2% 138s

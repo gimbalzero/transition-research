@@ -1,0 +1,28 @@
+/* six swirls, four trios, n copies. du_i^a = -n_i u_i^a + c sum_t A_ti u_j^{b} u_k^{b'} + noise(2 n_i F_i).
+   lift=0: copies apart = exact draws.  lift=1: every trio ties copies through its own random matching (tree in the limit n->inf). */
+#include <math.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+static uint64_t s0,s1; static inline uint64_t nx(){uint64_t a=s0,b=s1;s0=b;a^=a<<23;s1=a^b^(a>>17)^(b>>26);return s1+b;}
+static inline double un(){return (nx()>>12)*0x1.0p-52+0x1.0p-53;}
+static void nor(double*a,int m){for(int i=0;i<m;i+=2){double r=sqrt(-2*log(un())),t=6.283185307179586*un();a[i]=r*cos(t);if(i+1<m)a[i+1]=r*sin(t);}}
+static const int TR[4][3]={{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static void nl(int n,double c,const double*A,int**P,const double*u,double*o){memset(o,0,6*n*sizeof(double));
+ for(int t=0;t<4;t++){const double*x=u+TR[t][0]*n,*y=u+TR[t][1]*n,*z=u+TR[t][2]*n;double*X=o+TR[t][0]*n,*Y=o+TR[t][1]*n,*Z=o+TR[t][2]*n;double a=c*A[3*t],b=c*A[3*t+1],g=c*A[3*t+2];const int*p=P[2*t],*q=P[2*t+1];
+  if(p)for(int e=0;e<n;e++){double xx=x[e],yy=y[p[e]],zz=z[q[e]];X[e]+=a*yy*zz;Y[p[e]]+=b*xx*zz;Z[q[e]]+=g*xx*yy;}
+  else for(int e=0;e<n;e++){double xx=x[e],yy=y[e],zz=z[e];X[e]+=a*yy*zz;Y[e]+=b*xx*zz;Z[e]+=g*xx*yy;}}}
+/* out: nb batches of (6 energies, 4 T) */
+void run(int n,int lift,double c,const double*A,const double*d,const double*F,double h,long burn,long per,int nb,uint64_t seed,double*out){
+ s0=seed*0x9E3779B97F4A7C15ULL+1;s1=seed*0xBF58476D1CE4E5B9ULL+7;for(int i=0;i<50;i++)nx();
+ int m=6*n;double*w=malloc(6*(m+2)*sizeof(double)),*u=w,*k1=w+m+2,*k2=k1+m+2,*k3=k2+m+2,*k4=k3+m+2,*y=k4+m+2;double*g=malloc((m+2)*sizeof(double));
+ int*P[8]={0};if(lift)for(int k=0;k<8;k++){P[k]=malloc(n*sizeof(int));for(int i=0;i<n;i++)P[k][i]=i;for(int i=n-1;i>0;i--){int j=nx()%(i+1);int t=P[k][i];P[k][i]=P[k][j];P[k][j]=t;}}
+ nor(u,m);for(int i=0;i<6;i++)for(int e=0;e<n;e++)u[i*n+e]*=sqrt(F[i]);
+ memset(out,0,10*nb*sizeof(double));
+ for(long s=-burn;s<per*nb;s++){
+  #define OU nor(g,m);for(int i=0;i<6;i++){double r=exp(-d[i]*h/2),q=sqrt(F[i]*(1-r*r));for(int e=0;e<n;e++)u[i*n+e]=r*u[i*n+e]+q*g[i*n+e];}
+  OU nl(n,c,A,P,u,k1);for(int i=0;i<m;i++)y[i]=u[i]+h/2*k1[i];nl(n,c,A,P,y,k2);for(int i=0;i<m;i++)y[i]=u[i]+h/2*k2[i];nl(n,c,A,P,y,k3);for(int i=0;i<m;i++)y[i]=u[i]+h*k3[i];nl(n,c,A,P,y,k4);for(int i=0;i<m;i++)u[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+  OU
+  if(s>=0){double*o=out+10*(s/per);for(int i=0;i<6;i++){double t=0;for(int e=0;e<n;e++)t+=u[i*n+e]*u[i*n+e];o[i]+=t/n/per;}
+   for(int t=0;t<4;t++){const double*x=u+TR[t][0]*n,*y=u+TR[t][1]*n,*z=u+TR[t][2]*n;double q=0;const int*p=P[2*t],*r=P[2*t+1];if(p)for(int e=0;e<n;e++)q+=x[e]*y[p[e]]*z[r[e]];else for(int e=0;e<n;e++)q+=x[e]*y[e]*z[e];o[6+t]+=q/n/per;}}}
+ free(w);free(g);for(int k=0;k<8;k++)free(P[k]);}

@@ -1,0 +1,34 @@
+"""Does the MEAN of three nudged threads grow in a passive Gaussian sea?  No draws: sea taken as six OU processes (a stand-in for this check only)
+with the self-consistent sea's energies and correlation times; mean of v x v x v x Hermite(U) up to degree K marched."""
+from threads import *
+import scipy.sparse as sp,itertools
+from truth import truth
+s,c=int(sys.argv[1]),float(sys.argv[2]);A,n,F=case(s);T,se,E=truth(s,c);rng=np.random.default_rng(3);nt,h=(200,.05) if c<=1 else (160,.04)
+C,_=selfsea(A,n,c,E,nt,h,rng);tau=((C[1:]+C[:-1])/2).sum(0)*h/2/E;print('net',s,'c',c,'correlation times',tau.round(3),flush=True)
+m=np.zeros((6,6,6))      # dv_i = c sum_l U_l m[l,i,j] v_j
+for t,tr in enumerate(TR):
+    for r in range(3):
+        i,j,k=tr[r],tr[(r+1)%3],tr[(r+2)%3]; m[j,i,k]+=A[t,i]; m[k,i,j]+=A[t,i]
+for K in (4,6,8,10):
+    al=[a for a in itertools.product(range(K+1),repeat=6) if sum(a)<=K];ix={a:i for i,a in enumerate(al)};Up=[]
+    for l in range(6):
+        r=[];q=[];v=[]
+        for i,a in enumerate(al):
+            b=list(a);b[l]+=1;j=ix.get(tuple(b))
+            if j is not None: r+=[i,j];q+=[j,i];v+=[np.sqrt(b[l]*E[l])]*2
+        Up.append(sp.csr_matrix((v,(r,q)),shape=(len(al),)*2))
+    dec=np.array([sum(x/t for x,t in zip(a,tau)) for a in al])[:,None,None,None]+(n[:,None,None]+n[None,:,None]+n[None,None,:])[None]
+    X=np.zeros((len(al),6,6,6));i,j,k=TR[0]
+    X[0,i,j,k]=1.
+    def rhs(X):
+        o=-dec*X
+        for l in range(6):
+            Y=(Up[l]@X.reshape(len(al),-1)).reshape(X.shape)*c;M=m[l];nz=np.argwhere(M)
+            for a,b in nz: o[:,a]+=M[a,b]*Y[:,b];o[:,:,a]+=M[a,b]*Y[:,:,b];o[:,:,:,a]+=M[a,b]*Y[:,:,:,b]
+        return o
+    hh=.02 if c<=1 else .0075;out=[];t0=time.time();N=int((10 if c<=1 else 4)/hh)
+    for st in range(N+1):
+        if st%(N//8)==0: out.append(np.linalg.norm(X[0]))
+        k1=rhs(X);k2=rhs(X+hh/2*k1);k3=rhs(X+hh/2*k2);k4=rhs(X+hh*k3);X=X+hh/6*(k1+2*k2+2*k3+k4)
+        if time.time()-t0>130: break
+    print('  Hermite degree',K,'size of mean threads at eighths of age %.1f:'%(N*hh),' '.join('%.2g'%x for x in out),'%.0fs'%(time.time()-t0),flush=True)

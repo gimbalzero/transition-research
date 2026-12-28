@@ -1,0 +1,35 @@
+net 11 c 3.0 T [ 0.0755 -0.0327  0.0284 -0.0882]
+   neg spectrum 0.0695 left of single memories at end 0.161
+   to age  1.60 threads miss  275.0% | with answer  407.5% | and pair source 1124.5% [-0.7607 -0.2762  0.1881 -1.3767] | sizes K0 2 K1 5.5 se 5
+   to age  2.40 threads miss 21383.6% | with answer 45981.2% | and pair source 52880.1% [ -2.1432  54.0284  -1.2695 -61.3847] | sizes K0 2e+02 K1 7.3e+02 se 6e+02
+   to age  3.20 threads miss 45800.8% | with answer 122434.1% | and pair source 266544.3% [ 25.7733 461.947   33.3655  78.0889] | sizes K0 6.2e+02 K1 2e+03 se 2e+03
+   to age  4.80 threads miss 4339591.9% | with answer 16343203.3% | and pair source 516495.2% [-220.0124 -562.1547 -112.9071 -266.0237] | sizes K0 2.2e+04 K1 1.1e+05 se 1e+05
+   to age  6.40 threads miss 90508154.7% | with answer 185451913.6% | and pair source 32773345.5% [ 28390.4759  15608.1752 -28804.5313   -871.4008] | sizes K0 3.3e+05 K1 1.7e+06 se 1e+06
+net 12 c 3.0 T [-0.0051 -0.0022 -0.0864  0.0096]
+   neg spectrum 0.0027 left of single memories at end 0.0259
+   to age  1.60 threads miss   78.9% | with answer   78.9% | and pair source  263.6% [-0.0652  0.0315 -0.221  -0.0345] | sizes K0 0.7 K1 4 se 4
+   to age  2.40 threads miss  105.9% | with answer  578.8% | and pair source 2310.2% [ 0.3111 -0.6772  0.8783  0.441 ] | sizes K0 6.3 K1 4.2 se 6
+   to age  3.20 threads miss  719.1% | with answer 3235.6% | and pair source 12069.2% [-1.4312  2.4263 -7.7127  1.0011] | sizes K0 5.2 K1 13 se 1e+01
+   to age  4.80 threads miss 5254.7% | with answer 20010.7% | and pair source 200323.2% [ 21.8821  46.2857 -92.7689  46.1662] | sizes K0 53 K1 1.7e+02 se 2e+02
+   to age  6.40 threads miss 107582.9% | with answer 407121.0% | and pair source 179498.2% [-34.4112  12.5814 -27.0832 111.5167] | sizes K0 3.9e+02 K1 1.6e+03 se 2e+03
+net 13 c 3.0 T [ 0.028  -0.0209  0.0139 -0.0867]
+   neg spectrum 0.0 left of single memories at end 0.02
+   to age  1.60 threads miss   28.3% | with answer  119.2% | and pair source  226.2% [-0.0729 -0.0175  0.1695 -0.0085] | sizes K0 0.16 K1 0.38 se 0.3
+   to age  2.40 threads miss  160.1% | with answer  657.5% | and pair source 1103.3% [-0.4245  0.3911 -0.7058 -0.0216] | sizes K0 0.68 K1 3.3 se 4
+   to age  3.20 threads miss 1657.2% | with answer 3811.7% | and pair source 6788.0% [-6.096   0.7626 -0.3112  2.8275] | sizes K0 3.6 K1 6.4 se 7
+   to age  4.80 threads miss 10027.8% | with answer 51515.7% | and pair source 32910.6% [ -0.8326 -23.3209  16.1641  -8.9705] | sizes K0 15 K1 28 se 9e+01
+   to age  6.40 threads miss 46295.6% | with answer 259766.2% | and pair source 457634.9% [  51.1661 -221.7791 -261.2704 -149.9788] | sizes K0 27 K1 3.3e+02 se 4e+02
+net 14 c 3.0 T [-0.0441  0.037   0.0299  0.0362]
+   neg spectrum 0.0 left of single memories at end 0.0142
+   to age  1.60 threads miss   24.7% | with answer   71.1% | and pair source   44.0% [-0.0347  0.0526 -0.0099  0.0361] | sizes K0 0.19 K1 0.6 se 0.5
+   to age  2.40 threads miss  507.0% | with answer  913.8% | and pair source 3251.4% [ 1.6362  0.0052 -2.715   0.3655] | sizes K0 1.6 K1 11 se 6
+   to age  3.20 threads miss  486.8% | with answer  989.5% | and pair source 73423.6% [-30.861   18.8131  46.7243  11.8357] | sizes K0 2.8 K1 16 se 2e+01
+   to age  4.80 threads miss 1659.1% | with answer 3778.2% | and pair source 2375.5% [-0.4836 -0.0309  3.006   0.0495] | sizes K0 22 K1 79 se 7e+01
+   to age  6.40 threads miss 19600.5% | with answer 112598.0% | and pair source 17023.0% [ -7.2613  -1.4267 -16.1828  -0.1296] | sizes K0 1.6e+02 K1 1.8e+03 se 1e+03
+net 15 c 3.0 T [-0.0636 -0.0226  0.2507  0.1509]
+   neg spectrum 0.0001 left of single memories at end 0.0496
+   to age  1.60 threads miss   68.1% | with answer  158.2% | and pair source  279.5% [-0.2714 -0.4412 -0.3466  0.2908] | sizes K0 0.19 K1 0.6 se 0.6
+   to age  2.40 threads miss 3878.2% | with answer 7731.0% | and pair source 227646.7% [-555.1309 -324.8884  -66.7123 -163.5731] | sizes K0 13 K1 61 se 6e+01
+   to age  3.20 threads miss 4915.1% | with answer 37453.2% | and pair source 80014.3% [-105.9615  -68.6685  107.6619 -108.2599] | sizes K0 10 K1 3.7e+02 se 3e+02
+   to age  4.80 threads miss 43924.2% | with answer 231335.7% | and pair source 855950.2% [-2155.484    569.4902  -394.3867  1056.5043] | sizes K0 4.4e+02 K1 2e+03 se 2e+03
+   to age  6.40 threads miss 1414330.3% | with answer 3352260.6% | and pair source 306181.9% [ 297.3516 -578.1059  127.538  -490.8331] | sizes K0 3.1e+03 K1 3.2e+04 se 3e+04
