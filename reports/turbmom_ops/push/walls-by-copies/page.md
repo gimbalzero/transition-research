@@ -1,11 +1,12 @@
 # Turbulence between walls by copies of the flow (Adelind)
 
-**Status (28 December, 20:30 UTC):** still running: true flow 90 (16+16) starts B, C; watches to 1000 of 90 (12+12, A) and then 90 (16+16); about 3 h. Odd: the answer at Re_tau 60 turns with the motions across.
+**Status (28 December, 21:15 UTC):** finished; nothing running. Odd: the answer at Re_tau 60 turns with the motions across.
 **HINT: one hand; audited, upheld with limits (`judge/push_walls_by_copies_audit.md`).** Nothing fitted, no flow data.
 
 ## Answer
 - On 5x5 and 7x7 waves, copies with random trio signs keep swirls alive for 300 h/u_tau at Re_tau 90 and lose them at 40, from every start tried
   (finer nets: M = 4 only).
+- At 90 on 5x5 waves with 16+16 motions the copies (M = 4, all three starts) are still alive at 1000, and the true flow at 300.
 - At 60 on 5x5 waves with 8+8 motions the pair closure holds a living state; Wulfhild's march of the pair equations agrees on its energy within
   1% (as reported by the judge).
 - At 60 the answer turns with the motions: at 16+16 the copies die from all three starts, and so does the true flow. That is the net, not a mark
@@ -70,11 +71,11 @@ phase 1 was known.
 | | 60 | 1 | | 2 (C dies) | | |
 | | 90 | 3 | | 3 | | |
 | 5x5, 16+16 | 60 | 0 | | 0 | | |
-| | 90 | 1 of 1 (B, C running) | | 3 | | |
+| | 90 | 3 | | 3 | | |
 
 - **First E < .1:** at 40, 8+8: true flow 14 to 16, M = 1 14 to 20, M = 4 15 to 127, M = 8 15 to 76, M = 16 17 to 73; no clear rise with M.
-  At 60, 16+16, M = 4: 39, 229, 290. Deaths that late mean that "lives to 300" can't be told from a long transient, at 90 either.
-- **Longer watch (written down first), M = 4, to 1000:** still alive: 8+8 at 45 (A), 50, 60, 90 (A, B, C); 12+12 at 60 (A, B); 90 (12+12, A) running.
+  At 60, 16+16, M = 4: 39, 229, 290. Deaths that late mean that "lives to 300" can't be told from a long transient; hence the watches to 1000.
+- **Longer watch (written down first), M = 4, to 1000:** still alive: 8+8 at 45 (A), 50, 60, 90 (A, B, C); 12+12 at 60 (A, B) and 90 (A); 16+16 at 90 (A, B, C).
 - **The edge, 45:** one-sided. A and B: the true flow dies, the copies at M = 4 and 8 live in 3 of 4 runs.
 - **Living runs** with random signs forget their starts and reach one energy level (seen at 60 and 90); its swing narrows about as 1/sqrt(M).
 - **Half step** (M = 4, start A): 40 dies, 60 and 90 live, as at the full step.
@@ -93,10 +94,10 @@ numbers of these 12-wave runs. Both are out of the present files.
 - **Reasoning.** It is the large-M limit of M copies with random trio signs (equations in section 1): a real process, so averages are possible,
   energy is kept in the exchange, and one can watch.
 - **Outcome. HINT.** It is the large-M limit at fixed time; long times not shown. On 5x5 and 7x7 waves the copies survive 300 at Re_tau 90 and die
-  at 40 (finer nets: M = 4). At 60, 8+8 motions, a living state, found by a second route too. At 45 the start decides, and there the copies live
+  at 40 (finer nets: M = 4); at 90 on 5x5, 16+16, they survive 1000. At 60, 8+8 motions, a living state, found by a second route too. At 45 the start decides, and there the copies live
   where the truncated true flow dies.
 - **What broke.** "Alive from 50": at 16+16 motions copies and true flow both die at 60.
 - **What it taught.** A verdict on a small net says little until the motions across are converged, and a death can come after t = 200: the watch
   must be long.
 
-Files here: programs (`*.py.txt`, `copies.c.txt`; `walls.py.txt` is Wulfhild's at their commit 6b48d56, unchanged), `jobs*.txt`, logs; `guard.log.txt` has bulk numbers blanked.
+Files here: programs (`*.py.txt`, `copies.c.txt`; `walls.py.txt` is Wulfhild's at their commit 6b48d56, unchanged), `jobs*.txt`, logs (`runs3.log.txt`: 16+16 and the watches to 1000); `guard*.log.txt` have bulk numbers blanked.
