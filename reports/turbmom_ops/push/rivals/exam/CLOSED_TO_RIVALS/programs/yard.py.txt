@@ -3,9 +3,8 @@ import subprocess,sys,os,time
 import flows
 def jobs():
     J=[]
-    for s in flows.SIZES: J+=[(f'{n}_{s}',l,0) for n in flows.NAMES for l in (0,1,2)]
+    for s in flows.SIZES: J+=[(f'{n}_{s}',l,0) for n in flows.NAMES if not (s==8 and n[0]=='X') for l in (0,1,2)]   # twins at size 8: derive.py
     J+=[(f'{n}_{s}',l,st) for st in (1,2) for s in flows.SIZES for n in ('P','W') for l in (0,1,2)]
-    J.sort(key=lambda j:not(j[0]=='W_2' and j[2]>0))          # W_2: start 0 failed at level 0, so its other starts go first
     return J
 if __name__=="__main__":
     J=[j for j in jobs() if not os.path.exists('pairs/%s_L%d_s%d.npz'%j)];run={};t0=time.time();bad=[]

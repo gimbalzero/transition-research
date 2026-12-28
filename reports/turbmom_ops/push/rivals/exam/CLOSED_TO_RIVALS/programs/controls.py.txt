@@ -5,7 +5,7 @@ def jobs():
     J=[]
     for s in flows.SIZES:
         J+=[(f'ride/P_{s}_L{l}_s0.npz',f'P_{s}',l,['--ride']) for l in (0,1,2)]
-        for k in score.FACTORS: J+=[(f'factor/{k:g}/{n}_{s}_L0_s0.npz',f'{n}_{s}',0,['--factor',f'{k:g}']) for n in flows.NAMES]
+        for k in score.FACTORS: J+=[(f'factor/{k:g}/{n}_{s}_L0_s0.npz',f'{n}_{s}',0,['--factor',f'{k:g}']) for n in flows.NAMES if not (s==8 and n[0]=='X')]
     return J
 if __name__=="__main__":
     J=[j for j in jobs() if not os.path.exists(j[0])];run={};t0=time.time()

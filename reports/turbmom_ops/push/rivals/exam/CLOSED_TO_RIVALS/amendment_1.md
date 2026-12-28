@@ -49,3 +49,9 @@ r, de and gain are not set side by side in the comparison. Also: a form chosen w
 **Also changed in `score.py`** (the gate's minor finding): a negative square of de, ds or dm is noise and now counts as 0, not as a miss.
 **Not changed:** the fix line, its b and e; "one size is enough" for a pass (a fail at either size still fails).
 **Left open for the judge:** nu = .02 equals the earlier S and U cells (S/nu is new); scatter between twins enters the new ring line but not the fix line.
+
+## Added 28 December, about 18:40 UTC: two changes of path in the yardstick and controls. No value opened
+1. Where a solve on a level's grid does not settle, it is first settled on doubled ages, cut to the level's ages and solved there. The same equations on
+   the same grid; only the start differs. Needed for W at size 2: each start settled at some levels, none at all three.
+2. At size 8 the twins' pair answers are derived from the plain flow's (`derive.py`): the pair equations hold each trio's sign squared, so R and C are the
+   same and each trio's third moments carry its sign. Checked at size 2, all three twins and levels, against separate solves: equal to the last bit.

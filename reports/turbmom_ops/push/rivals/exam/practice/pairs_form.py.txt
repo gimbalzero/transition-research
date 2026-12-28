@@ -45,6 +45,12 @@ def main(net,out,level,start,ride=False,factor=1.0):
     for mix in (.5,.2):                          # a solve that runs off is tried again with smaller steps
         G,C,Qo,info=P.solve(G0,C0,Q=Q,tol=1e-6,itmax=600,mix=mix,save=out+f'.ck{mix:g}.npz');info['mix']=mix;info['coarse']=i0.get('why') or 'settled'
         if G is not None and info['d']<1e-6: break
+    if not (G is not None and info['d']<1e-6):     # still not settled: settle on doubled ages first, then on this level's grid
+        P2=make(da,2*na,2*nf,V2)
+        G2,C2=(P2.start(R0,'decay',S) if g is None else (refine(g,P0.a,P2.a),refine(c,P0.a,P2.a)))
+        G2,C2,_,i2=P2.solve(G2,C2,Q=Q,tol=1e-6,itmax=600,save=out+'.ck_long.npz')
+        if G2 is not None and i2['d']<1e-6:
+            G,C,Qo,info=P.solve(refine(G2,P2.a,P.a),refine(C2,P2.a,P.a),Q=Q,tol=1e-6,itmax=600,save=out+'.ck_back.npz');info['via']='doubled ages'
     info['ok']=bool(G is not None and info['d']<1e-6 and info['early']<.005);info['sec']=time.time()-t0
     kw=dict(info=json.dumps(info))
     if G is not None:
@@ -52,8 +58,8 @@ def main(net,out,level,start,ride=False,factor=1.0):
         step=int(round(.25/da));lag=np.arange(len(z['lags']))*step
         kw.update(R=R,X=np.sqrt(factor)*P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
     np.savez(out+'.tmp.npz',**kw);os.replace(out+'.tmp.npz',out)
-    for mix in (.5,.2):
-        if os.path.exists(out+f'.ck{mix:g}.npz'): os.remove(out+f'.ck{mix:g}.npz')
+    for tail in ('.ck0.5.npz','.ck0.2.npz','.ck_long.npz','.ck_back.npz'):
+        if os.path.exists(out+tail): os.remove(out+tail)
 
 if __name__=="__main__":
     a=sys.argv[1:];f=1.0

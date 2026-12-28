@@ -1,0 +1,9 @@
+"""Size 8 twins from the plain flow: plain pairs (all levels, starts present) and the flat-factor control (base level). python derive_all.py"""
+import os,glob
+import derive
+for d,pat in [('pairs','P_8_L*_s*.npz')]+[(f,'P_8_L0_s0.npz') for f in sorted(glob.glob('factor/*'))]:
+    for src in sorted(glob.glob(os.path.join(d,pat))):
+        if '.ck' in src or '.tmp' in src: continue
+        for i in (1,2,3):
+            out=src.replace('P_8',f'X{i}_8')
+            derive.derive(src,'nets/P_8.npz',f'nets/X{i}_8.npz',out);print(out)

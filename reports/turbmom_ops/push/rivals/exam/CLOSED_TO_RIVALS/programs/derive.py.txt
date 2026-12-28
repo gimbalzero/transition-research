@@ -1,0 +1,22 @@
+"""A twin's pair answer from the plain flow's: the pair equations hold each trio's sign squared, so R and C are the same
+and each trio's third moments carry that trio's sign.  python derive.py SRC.npz PLAIN.npz TWIN.npz OUT.npz (nets PLAIN, TWIN)"""
+import sys,os,json
+import numpy as np
+import pairs_form
+def signs(netP,netX):
+    p=pairs_form.tri_of(np.load(netP));x=pairs_form.tri_of(np.load(netX));assert p.trios==x.trios and set(p.A)==set(x.A)
+    sg=[]
+    for t in p.trios:
+        s=set()
+        for l in range(3):
+            m,n=[i for i in range(3) if i!=l];key=(t[l],p.neg(t[m]),p.neg(t[n]))
+            if key not in p.A or not np.abs(p.A[key]).max()>0: continue
+            for v in (1,-1):
+                if np.allclose(x.A[key],v*p.A[key],atol=1e-14,rtol=0): s.add(v)
+        assert len(s)==1,(t,s);sg.append(s.pop())
+    return np.array(sg)
+def derive(src,netP,netX,out):
+    o=dict(np.load(src));i=json.loads(str(o['info']));i['derived_from']='plain flow, trio signs';o['info']=json.dumps(i)
+    if 'X' in o: o['X']=o['X']*signs(netP,netX)[:,None,None,None]
+    np.savez(out+'.tmp.npz',**o);os.replace(out+'.tmp.npz',out)
+if __name__=="__main__": derive(*sys.argv[1:])
