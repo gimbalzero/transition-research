@@ -1,0 +1,40 @@
+"""All the solves still missing (plain pairs and both controls), 4 at a time. python path.py NPROC
+Size 8 and the factor on W: first on the long grid (level 2), keeping G and C, then the other grids started from it."""
+import subprocess,sys,os,time,json
+import numpy as np
+import score
+def ok(f): return os.path.exists(f) and bool(json.loads(str(np.load(f)['info'])).get('ok'))
+def jobs():
+    """(out, net, level, extra args, needs)"""
+    J=[]
+    def chain(pat,net,extra,levels):
+        long=pat%2;gc=long+'.gc'
+        J.append((long,net,2,extra+['--keep'],None,gc))
+        for l in levels: J.append((pat%l,net,l,extra+['--from',gc],long,None))
+    for c in ('P_8','W_8'): chain(f'pairs/{c}_L%d_s0.npz',c,[],(0,1))
+    chain('ride/P_8_L%d_s0.npz','P_8',['--ride'],(0,1))
+    for k in score.FACTORS:
+        for c in ('P_8','W_8','W_2'): chain(f'factor/{k:g}/{c}_L%d_s0.npz',c,['--factor',f'{k:g}'],(0,))
+        for c in ('P_2','X1_2','X2_2','X3_2'): J.append((f'factor/{k:g}/{c}_L0_s0.npz',c,0,['--factor',f'{k:g}'],None,None))
+    for l in (0,1,2): J.append((f'ride/P_2_L{l}_s0.npz','P_2',l,['--ride'],None,None))
+    return J
+if __name__=="__main__":
+    J=jobs();run={};t0=time.time();finished=set()
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+    while J or run:
+        for j in list(J):
+            out,net,l,extra,need,gc=j
+            have=ok(out)                                          # done already
+            if have and gc and not os.path.exists(gc):            # a long-grid answer whose G, C weren't kept
+                have=all(ok(x[0]) for x in jobs() if x[4]==out)
+            if have: J.remove(j);continue
+            if need and not (os.path.exists(need+'.gc')):
+                if need in finished and not ok(need): J.remove(j);print('skipped, long grid not settled:',out,flush=True)
+                continue
+            if len(run)>=int(sys.argv[1]): continue
+            J.remove(j);os.makedirs(os.path.dirname(out),exist_ok=True)
+            run[out]=subprocess.Popen([sys.executable,'pairs_form.py',f'nets/{net}.npz',out,str(l),'0']+extra,stdout=open(out+'.log','a'),stderr=subprocess.STDOUT,env=env)
+        for k,p in list(run.items()):
+            if p.poll() is not None: del run[k];finished.add(k);print('%6.0fs'%(time.time()-t0),k,'exit',p.returncode,'settled' if ok(k) else 'NOT SETTLED',flush=True)
+        time.sleep(2)
+    print('all done')

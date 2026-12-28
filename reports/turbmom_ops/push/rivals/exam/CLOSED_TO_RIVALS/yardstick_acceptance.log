@@ -1,0 +1,13 @@
+P_2 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X1_2 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X2_2 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X3_2 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+W_2 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+W_2 start 1: solve not settled
+W_2 start 2: solve not settled
+P_8 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X1_8 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X2_8 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+X3_8 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+W_8 start 0: balance within 1% at levels 0,1,2: ['yes', 'yes', 'yes']; stress moves under .009 of itself: yes
+flows solved 10 of 10; every flow has an accepted answer: True

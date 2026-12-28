@@ -21,7 +21,7 @@ def refine(X,a0,a1):
             for j in range(3): o[k,inside,i,j]=np.interp(a1[inside],a0,X[k,:,i,j].real)+1j*np.interp(a1[inside],a0,X[k,:,i,j].imag)
     return o
 
-def main(net,out,level,start,ride=False,factor=1.0):
+def main(net,out,level,start,ride=False,factor=1.0,keep=False,frm=None):
     z=np.load(net);t0=time.time()
     if start not in (0,1,2): sys.exit(3)
     tri=tri_of(z);n=tri.n;S=float(z['S'])
@@ -34,13 +34,15 @@ def main(net,out,level,start,ride=False,factor=1.0):
     cg=(.1,512,4096) if start==2 else (.1,256,4096)
     make=lambda d,a,f,v:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v,eps=np.sqrt(factor))
     g=None;c=None
-    for part in ((0.,.25,.5,.75,1.) if ride else (1.,)):          # the control is reached by turning its ride up in steps
+    for part in () if frm else ((0.,.25,.5,.75,1.) if ride else (1.,)):          # the control is reached by turning its ride up in steps
         P0=make(*cg,part*V2)
         if g is None: g,c=P0.start(R0,'decay',S)
         g,c,_,i0=P0.solve(g,c,Q=Q,tol=1e-6,itmax=600)
         if g is None: break
     P=make(da,na,nf,V2)
-    if g is None: G0,C0=P.start(R0,'decay',S)
+    if frm:                                      # start from a kept answer on another grid
+        k=np.load(frm);G0,C0=refine(k['G'],k['a'],P.a),refine(k['C'],k['a'],P.a);i0={'why':'started from a kept answer'}
+    elif g is None: G0,C0=P.start(R0,'decay',S)
     else: G0,C0=refine(g,P0.a,P.a),refine(c,P0.a,P.a)
     for mix in (.5,.2):                          # a solve that runs off is tried again with smaller steps
         G,C,Qo,info=P.solve(G0,C0,Q=Q,tol=1e-6,itmax=600,mix=mix,save=out+f'.ck{mix:g}.npz');info['mix']=mix;info['coarse']=i0.get('why') or 'settled'
@@ -57,6 +59,8 @@ def main(net,out,level,start,ride=False,factor=1.0):
         R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
         step=int(round(.25/da));lag=np.arange(len(z['lags']))*step
         kw.update(R=R,X=np.sqrt(factor)*P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
+    if keep and info['ok']:
+        with open(out+'.gc','wb') as fh: np.savez(fh,G=G,C=C,a=P.a)
     np.savez(out+'.tmp.npz',**kw);os.replace(out+'.tmp.npz',out)
     for tail in ('.ck0.5.npz','.ck0.2.npz','.ck_long.npz','.ck_back.npz'):
         if os.path.exists(out+tail): os.remove(out+tail)
@@ -65,4 +69,6 @@ if __name__=="__main__":
     a=sys.argv[1:];f=1.0
     if '--factor' in a: i=a.index('--factor');f=float(a[i+1]);del a[i:i+2]
     r='--ride' in a;a=[x for x in a if x!='--ride']
-    main(a[0],a[1],int(a[2]),int(a[3]),r,f)
+    k='--keep' in a;a=[x for x in a if x!='--keep'];fr=None
+    if '--from' in a: i=a.index('--from');fr=a[i+1];del a[i:i+2]
+    main(a[0],a[1],int(a[2]),int(a[3]),r,f,k,fr)

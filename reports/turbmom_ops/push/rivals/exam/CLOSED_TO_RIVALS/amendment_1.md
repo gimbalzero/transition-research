@@ -55,3 +55,9 @@ r, de and gain are not set side by side in the comparison. Also: a form chosen w
    the same grid; only the start differs. Needed for W at size 2: each start settled at some levels, none at all three.
 2. At size 8 the twins' pair answers are derived from the plain flow's (`derive.py`): the pair equations hold each trio's sign squared, so R and C are the
    same and each trio's third moments carry its sign. Checked at size 2, all three twins and levels, against separate solves: equal to the last bit.
+
+## Added 28 December, about 20:00 UTC: the yardstick's path at size 8, and condition 1. No value opened
+3. At size 8 the base grid (ages 51.2) runs off from a cold start while doubled ages settle. So `path.py` settles the doubled-ages grid first and starts
+   the base and half-step grids from that answer (controls alike; the factor control on W at size 2 too). Same grids and equations.
+4. At size 8 the yardstick has one start. W at size 2 is accepted from start 0 only; its starts 1 and 2 did not settle at every level.
+**Condition 1 is met:** `yardstick_acceptance.log`, all ten flows.
