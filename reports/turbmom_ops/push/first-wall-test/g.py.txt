@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0,'/home/user/transition-research/tools')
+sys.dont_write_bytecode=True
+from b1d_row_guard import RowGuard
+import b1d_row_guard as g
+for Re in (100,109,120,130,150):
+    out=[]
+    guard=RowGuard("herlinde-paper-check",log=lambda *a: out.append(' '.join(map(str,a))))
+    r=[(f,guard.check("plane",Re_tau=Re,Re_b=f*Re*Re/3)) for f in (1,.9,.8,.7,.6,.5,.4,.3,.2)]
+    print(Re,guard.check("plane",Re_tau=Re),r)
+    try: guard.close()
+    except Exception as e: print(type(e).__name__)

@@ -2329,3 +2329,14 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 **What broke.** "The wall supplies the dividing line": only up to a free number.
 **What it taught.** (1) Good answers at low speed can't vouch for pairs. (2) The claim includes "independent disturbers"; a ride refutes it exactly. (3) Check the false stress on a slip by height, its sign and size; the net force is always zero.
 (`push/pairs-high-speed/page.md`; judged by Liutgard, `judge/push_pairs_high_speed_derivation.md`: sound with limits, entry changed as asked before use.)
+
+## Turbulence between walls by copies of the flow (Adelind, 28 December 2026)
+- **Question.** Does the plain pair closure keep turbulence alive between two no-slip walls, unstirred, with the mean answering, and from
+  which speed?
+- **Reasoning.** It is the large-M limit of M copies with random trio signs (equations in section 1): a real process, so averages are possible,
+  energy is kept in the exchange, and one can watch.
+- **Outcome. HINT.** Alive at Re_tau 90 and dead at 40 on all nets tried (5x5 and 7x7; up to 12+12 motions); at 45 to 60 it depends on start and
+  resolution. The truncated true flow on the same nets mostly lives or dies the same way; at the edge the copies hold on a little more often.
+- **What broke.** The reading "alive from 50" at 8+8 motions: at 12+12 Re_tau 60 is no longer sure.
+- **What it taught.** A living state with no stirring is there at 90; the resolution across the channel moves where it begins.
+(`push/walls-by-copies/page.md`; goes to a judge.)

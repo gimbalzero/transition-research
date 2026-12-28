@@ -1,0 +1,7 @@
+# collect.sh.txt SCRATCH : the runs' logs into runs2.log.txt, the guard's lines (bulk Reynolds numbers blanked) into guard.log.txt
+S=$1
+{ echo "# phase 2: every run's own log.  Truncated true flow: lives/dies only.  Guard lines: guard.log.txt"
+  for f in $S/st2/*.log; do echo "== $(basename $f .log)"; grep -v '^row guard' $f | awk -v t="$f" '{ if (t ~ /_true_/) { if ($1=="trace") next; sub(/; over the second half.*/, "") } print }'; done; } > runs2.log.txt
+{ echo "# the row guard's lines of the wall runs, as printed except that each run's bulk Reynolds number is blanked (--).  Phase 1 lines from the run logs, phase 2 from the .guard files."
+  cat $S/st1/*.log $S/st2/*.guard $S/st2/*.log 2>/dev/null | grep '^row guard' | sed -E 's/Re_b [0-9.eE+-]+,/Re_b --,/'
+  cat k4.log.txt | grep '^row guard' | sed -E 's/Re_b [0-9.eE+-]+,/Re_b --,/'; } > guard.log.txt

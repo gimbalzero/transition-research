@@ -1,0 +1,8 @@
+K4 M=1 signs true T=1000 h=0.02: E 13.3105 +- 0.2048 (2s; Wulfhild 14.0842)   int abs <uv> 0.30664 (Wulfhild 0.31431)   6 half waves, d 7   3s
+K4 M=4 signs 1 T=1000 h=0.02: E 13.9128 +- 0.0860 (2s; Wulfhild 14.0842)   int abs <uv> 0.31915 (Wulfhild 0.31431)   6 half waves, d 7   8s
+K4 M=8 signs 1 T=1000 h=0.02: E 13.9995 +- 0.0534 (2s; Wulfhild 14.0842)   int abs <uv> 0.31333 (Wulfhild 0.31431)   6 half waves, d 7   21s
+K4 M=16 signs 1 T=600 h=0.02: E 14.0888 +- 0.0629 (2s; Wulfhild 14.0842)   int abs <uv> 0.31640 (Wulfhild 0.31431)   6 half waves, d 7   58s
+
+real	0m58.752s
+user	1m31.594s
+sys	0m0.064s

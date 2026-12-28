@@ -1,0 +1,11 @@
+"""table.py.txt LOG... : one line per (Re, net, motions, M, signs) with the verdict of each start"""
+import sys, re, collections
+T = collections.defaultdict(dict)
+for f in sys.argv[1:]:
+    for l in open(f):
+        m = re.match(r'RESULT Re(\d+)_(\S+?)_d(\d+)_M(\d+)_(\w+?)_([ABC])_h(\S+?)_s(\d+): (\w+)[^;]*; watched to t = (\S+) of \S+; first E < 0.1 at (\S+?)(;|$)', l.strip())
+        if not m: continue
+        Re, net, d, M, sg, st, h, seed, v, t, first = m.groups()[:11]
+        T[(int(Re), net, int(d) // 2, int(M), 'true flow' if sg == 'true' else 'random', h, int(seed))][st] = 'lives' if v == 'lives' else 'dies %s' % first.rstrip(';') if v == 'dies' else v
+for k in sorted(T, key=lambda k: (k[1], k[2], k[5], k[6], k[0], k[4] != 'true flow', k[3])):
+    print("Re_tau %d net %s motions %d+%d M %d %-9s h %s seed %d : " % (k[0], k[1], k[2], k[2], k[3], k[4], k[5], k[6]) + " | ".join("%s %s" % (s, T[k][s]) for s in sorted(T[k])))

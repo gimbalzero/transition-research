@@ -1,0 +1,94 @@
+"""K1-K4 of lines.md.  checks.py.txt k1 | k2 | k3 CELL M SEED T | k4 M SEED T"""
+import sys, time, copy
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+from b1d_row_guard import RowGuard
+
+
+def k1():
+    base = cp.wall_case(40, 2, 2, 8, 8)
+    c = copy.copy(base)                       # viscosity and push off: what is left only hands energy over
+    c.L0 = 0 * base.L0; c.nu = 0.; c.f = 0 * base.f
+    Mm = np.linalg.inv(base.Minv)
+    for M, s in ((1, 'true'), (1, 1), (4, 1), (8, 2)):
+        sim = cp.Sim(c, M, s); r = np.random.default_rng(3)
+        sim.set_a(r.standard_normal((c.K, c.d, M)) + 1j * r.standard_normal((c.K, c.d, M)))
+        a = sim.a
+        N = sim.rhs(exchange=True); N = (N[:sim.sz] + 1j * N[sim.sz:2 * sim.sz]).reshape(a.shape)
+        t = a.conj() * N
+        print("K1 M=%d signs %s: swirls among themselves %.1e of the sum of absolute terms" % (M, s, abs(t.real.sum()) / np.abs(t).sum()))
+        sim.c[:] = r.standard_normal(c.nm); sim.cw[:] = r.standard_normal(c.nm)
+        o = sim.rhs(); da = (o[:sim.sz] + 1j * o[sim.sz:2 * sim.sz]).reshape(a.shape)
+        fl = 2 * (a.conj() * da).real.sum() / M
+        mn = sim.c @ Mm @ o[2 * sim.sz:2 * sim.sz + c.nm] + sim.cw @ Mm @ o[2 * sim.sz + c.nm:]
+        print("     with the mean: swirls %+.6e  mean %+.6e  sum %.1e of either" % (fl, mn, abs(fl + mn) / abs(mn)))
+
+
+def k2():
+    from turbmom import chdns
+    Re, T = 40., 1.0
+    case = cp.wall_case(Re, 2, 2, 8, 9, nm=9)
+    net = case.net
+    r = np.random.default_rng(5)
+    a0 = 0.25 * (r.standard_normal((case.K, case.d, 1)) + 1j * r.standard_normal((case.K, case.d, 1))) * np.exp(-np.r_[np.arange(8), np.arange(9)] / 3)[None, :, None]
+    mean = lambda y: 8 * (1 - y * y)
+    guard = RowGuard("walls-by-copies-checks")
+    with guard.solve("plane", Re_tau=Re) as s:
+        for dt in (.005, .0025):
+            sim = cp.Sim(case, 1, 'true'); sim.set_a(a0); cp.set_mean(sim, mean)
+            out = sim.run(int(round(T / dt)), dt, int(round(T / dt)))
+            ch = chdns.Channel(Re, 2 * np.pi, np.pi, 2, 2, 11)
+            assert (ch.nv, ch.ne) == (8, 9)
+            ch.set_mean(mean)
+            for k, (i, j) in enumerate(net.hv):
+                co = net.T[k] @ a0[k, :, 0]
+                ch.a[:, j % ch.nz, i] = co[:8]; ch.b[:, j % ch.nz, i] = co[8:]
+                if i == 0: ch.a[:, -j % ch.nz, 0] = co[:8].conj(); ch.b[:, -j % ch.nz, 0] = co[8:].conj()
+            e0 = 4 * ch.summary()['k']
+            E0 = 2 * (np.abs(a0) ** 2).sum()
+            for n in range(int(round(T / dt))): ch.step(dt=dt)
+            e1 = 4 * ch.summary()['k']
+            E1 = out[-1, 0]
+            print("K2 dt %g: E(0) %.10f / %.10f   E(1) copies %.7f  chdns %.7f  gap %.1e   mean U gap %.1e  W gap %.1e" %
+                  (dt, E0, e0, E1, e1, abs(E1 / e1 - 1), np.abs(sim.c - ch.U).max() / np.abs(ch.U).max(), np.abs(sim.cw - ch.W).max() / np.abs(ch.U).max()), flush=True)
+        s.result(Re_tau=Re, Re_b=0.5 * case.ub @ sim.c * 2 * Re)
+    guard.close()
+
+
+def stats(x):
+    b = np.array([y.mean() for y in np.array_split(x, 16)])
+    return b.mean(), 2 * b.std(ddof=1) / 4
+
+
+def k3(cell, M, seed, T):
+    case = cp.box_case(cell)
+    signs = 'true' if seed == 'true' else int(seed)
+    sim = cp.Sim(case, int(M), signs, seed=7)
+    h = .02; t = time.time()
+    r = np.random.default_rng(1); sim.set_a(.05 * (r.standard_normal((case.K, 3, sim.M)) + 1j * r.standard_normal((case.K, 3, sim.M))))
+    sim.run(int(100 / h), h, 1000); sim.reset_averages()
+    out = sim.run(int(float(T) / h), h, 25)
+    uv, E = stats(out[:, 2]), stats(out[:, 0])
+    print("K3 %s M=%s signs %s T=%s h=%g: uv %.5f +- %.5f (2s)   E %.4f +- %.4f   %.0fs" % (cell, M, seed, T, h, *uv, *E, time.time() - t), flush=True)
+
+
+def k4(M, seed, T, h='0.02'):
+    case = cp.wall_case(10, 2, 2, 3, 4, cut=1.0, stir=1.0)
+    signs = 'true' if seed == 'true' else int(seed)
+    sim = cp.Sim(case, int(M), signs, seed=7); h = float(h)
+    cp.set_mean(sim, lambda y: 5 * (1 - y * y))
+    guard = RowGuard("walls-by-copies-checks")
+    with guard.solve("plane", Re_tau=10) as s:
+        t = time.time()
+        sim.run(int(100 / h), h, 1000); sim.reset_averages()
+        out = sim.run(int(float(T) / h), h, 25)
+        R, c = sim.averages()
+        s.result(Re_tau=10, Re_b=float(case.ub @ c) * 10)
+    uv = case.net.uv(R)
+    E = stats(out[:, 0])
+    print("K4 M=%s signs %s T=%s h=%g: E %.4f +- %.4f (2s; Wulfhild 14.0842)   int abs <uv> %.5f (Wulfhild 0.31431)   %d half waves, d %d   %.0fs"
+          % (M, seed, T, h, *E, case.net.wL @ np.abs(uv), case.K, case.d, time.time() - t), flush=True)
+    guard.close()
+
+
+dict(k1=k1, k2=k2, k3=k3, k4=k4)[sys.argv[1]](*sys.argv[2:])

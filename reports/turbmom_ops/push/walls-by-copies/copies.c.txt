@@ -1,0 +1,156 @@
+/* M copies of the flow sharing one mean, trio couplings with an independent sign for every (wave,copy) trio (Adelind).
+   State ar,ai [K][d][M]: half-plane wave k, motion n, copy.  Signed wave j >= K is the conjugate of j-K.
+   dA_k/dt = (L0_k - i sum_j (c_j kx_k + cw_j kz_k) Adv_kj - sum_j (c_j Lx_kj + cw_j Lz_kj)) A_k + N_k      (+ white noise)
+   N_k^g = (1/M) sum over unordered partner pairs (p,q) of k, sum over copies a,b, s_t[g][a][b] C_t[n,u,v] A_p[u][a] A_q[v][b]
+   dc/dt  = Minv (f - nu c + gx),  dcw/dt = Minv (-nu cw + gz),  g_j = sum_k mult 2 Re sum_mn R_mn conj(L*_kj,mn), R = copy mean of a a^H.
+   No mean at all if nm = 0.  Time: RK4; noise half before and half after. */
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+typedef struct { int M, K, d, nt, nm; const int *tk, *tp, *tq; const double *Cr, *Ci, *sg, *L0r, *L0i,
+  *Ar, *Ai, *Xr, *Xi, *Zr, *Zi, *kx, *kz, *mult, *Minv, *f; double nu; const double *Nr, *Ni; } P;
+
+static inline void axpy(int n, double sr, double si, const double *restrict xr, const double *restrict xi, double *restrict yr, double *restrict yi) {
+  for (int i = 0; i < n; i++) { yr[i] += sr * xr[i] - si * xi[i]; yi[i] += sr * xi[i] + si * xr[i]; }
+}
+
+/* the exchange alone: or,oi [K][d][M] */
+static void exchange(const P *p, const double *ar, const double *ai, double *or_, double *oi, double *w) {
+  int M = p->M, K = p->K, d = p->d, dd = d * d, M2 = M * M, sz = K * d * M;
+  double *Xr = w, *Xi = Xr + (size_t)M * dd, *Tr = Xi + (size_t)M * dd, *Ti = Tr + (size_t)d * M2, *qr = Ti + (size_t)d * M2, *qi = qr + d * M;
+  memset(or_, 0, sz * sizeof(double)); memset(oi, 0, sz * sizeof(double));
+  for (int t = 0; t < p->nt; t++) {
+    int k = p->tk[t], jp = p->tp[t], jq = p->tq[t];
+    int kp = jp % K, kq = jq % K; double cp = jp < K ? 1 : -1, cq = jq < K ? 1 : -1;
+    const double *Pr = ar + (size_t)kp * d * M, *Pi = ai + (size_t)kp * d * M, *Qr = ar + (size_t)kq * d * M, *Qi = ai + (size_t)kq * d * M;
+    for (int i = 0; i < d * M; i++) { qr[i] = Qr[i]; qi[i] = cq * Qi[i]; }
+    memset(Xr, 0, (size_t)M * dd * sizeof(double)); memset(Xi, 0, (size_t)M * dd * sizeof(double));
+    for (int u = 0; u < d; u++) {
+      const double *Cr = p->Cr + ((size_t)t * d + u) * dd, *Ci = p->Ci + ((size_t)t * d + u) * dd;   /* C[t][u][n][v] */
+      for (int a = 0; a < M; a++) axpy(dd, Pr[u * M + a], cp * Pi[u * M + a], Cr, Ci, Xr + (size_t)a * dd, Xi + (size_t)a * dd);
+    }
+    memset(Tr, 0, (size_t)d * M2 * sizeof(double)); memset(Ti, 0, (size_t)d * M2 * sizeof(double));
+    for (int n = 0; n < d; n++)
+      for (int a = 0; a < M; a++)
+        for (int v = 0; v < d; v++)
+          axpy(M, Xr[(size_t)a * dd + n * d + v], Xi[(size_t)a * dd + n * d + v], qr + v * M, qi + v * M, Tr + (size_t)n * M2 + a * M, Ti + (size_t)n * M2 + a * M);
+    const double *s = p->sg + (size_t)t * M * M2;
+    for (int n = 0; n < d; n++)
+      for (int g = 0; g < M; g++) {
+        const double *sg = s + (size_t)g * M2, *xr = Tr + (size_t)n * M2, *xi = Ti + (size_t)n * M2;
+        double yr = 0, yi = 0;
+        for (int m = 0; m < M2; m++) { yr += sg[m] * xr[m]; yi += sg[m] * xi[m]; }
+        or_[((size_t)k * d + n) * M + g] += yr / M; oi[((size_t)k * d + n) * M + g] += yi / M;
+      }
+  }
+}
+
+static void cov(const P *p, const double *ar, const double *ai, int k, double *Rr, double *Ri) {
+  int M = p->M, d = p->d;
+  for (int m = 0; m < d; m++)
+    for (int n = 0; n < d; n++) {
+      const double *xr = ar + ((size_t)k * d + m) * M, *xi = ai + ((size_t)k * d + m) * M, *yr = ar + ((size_t)k * d + n) * M, *yi = ai + ((size_t)k * d + n) * M;
+      double r = 0, i = 0;
+      for (int a = 0; a < M; a++) { r += xr[a] * yr[a] + xi[a] * yi[a]; i += xi[a] * yr[a] - xr[a] * yi[a]; }
+      Rr[m * d + n] = r / M; Ri[m * d + n] = i / M;
+    }
+}
+
+/* full right-hand side; state y = [ar (K d M), ai, c (nm), cw (nm)] */
+static void rhs(const P *p, const double *y, double *o, double *w) {
+  int M = p->M, K = p->K, d = p->d, nm = p->nm, dd = d * d; size_t sz = (size_t)K * d * M;
+  const double *ar = y, *ai = y + sz, *c = y + 2 * sz, *cw = c + nm;
+  double *or_ = o, *oi = o + sz, *Lr = w, *Li = Lr + dd, *Rr = Li + dd, *Ri = Rr + dd, *gx = Ri + dd, *gz = gx + nm, *work = gz + nm;
+  exchange(p, ar, ai, or_, oi, work);
+  memset(gx, 0, 2 * nm * sizeof(double));
+  for (int k = 0; k < K; k++) {
+    memcpy(Lr, p->L0r + (size_t)k * dd, dd * sizeof(double)); memcpy(Li, p->L0i + (size_t)k * dd, dd * sizeof(double));
+    for (int j = 0; j < nm; j++) {
+      size_t at = ((size_t)k * nm + j) * dd;
+      double s = c[j] * p->kx[k] + cw[j] * p->kz[k];
+      axpy(dd, 0, -s, p->Ar + at, p->Ai + at, Lr, Li);
+      axpy(dd, -c[j], 0, p->Xr + at, p->Xi + at, Lr, Li);
+      axpy(dd, -cw[j], 0, p->Zr + at, p->Zi + at, Lr, Li);
+    }
+    for (int n = 0; n < d; n++)
+      for (int m = 0; m < d; m++)
+        axpy(M, Lr[n * d + m], Li[n * d + m], ar + ((size_t)k * d + m) * M, ai + ((size_t)k * d + m) * M, or_ + ((size_t)k * d + n) * M, oi + ((size_t)k * d + n) * M);
+    if (nm) {
+      cov(p, ar, ai, k, Rr, Ri);
+      for (int j = 0; j < nm; j++) {
+        size_t at = ((size_t)k * nm + j) * dd; double x = 0, z = 0;
+        for (int m = 0; m < dd; m++) { x += Rr[m] * p->Xr[at + m] + Ri[m] * p->Xi[at + m]; z += Rr[m] * p->Zr[at + m] + Ri[m] * p->Zi[at + m]; }
+        gx[j] += 2 * p->mult[k] * x; gz[j] += 2 * p->mult[k] * z;
+      }
+    }
+  }
+  double *dc = o + 2 * sz, *dw = dc + nm;
+  for (int i = 0; i < nm; i++) {
+    double a = 0, b = 0;
+    for (int j = 0; j < nm; j++) { a += p->Minv[i * nm + j] * (p->f[j] - p->nu * c[j] + gx[j]); b += p->Minv[i * nm + j] * (-p->nu * cw[j] + gz[j]); }
+    dc[i] = a; dw[i] = b;
+  }
+}
+
+size_t worksize(const P *p) { size_t M = p->M, d = p->d; return 4 * d * d + 2 * p->nm + 2 * M * d * d + 2 * d * M * M + 2 * d * M + 16; }
+
+void one_rhs(const P *p, const double *y, double *o) { double *w = malloc(worksize(p) * sizeof(double)); rhs(p, y, o, w); free(w); }
+void one_exchange(const P *p, const double *y, double *o) {
+  double *w = malloc(worksize(p) * sizeof(double)); size_t sz = (size_t)p->K * p->d * p->M; exchange(p, y, y + sz, o, o + sz, w); free(w); }
+
+/* random numbers: xoshiro256++, Box-Muller, no cache: the whole state is s[4] */
+static inline uint64_t rot(uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
+static inline uint64_t next(uint64_t *s) {
+  uint64_t r = rot(s[0] + s[3], 23) + s[0], t = s[1] << 17;
+  s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3]; s[2] ^= t; s[3] = rot(s[3], 45); return r;
+}
+static inline double uni(uint64_t *s) { return (next(s) >> 11) * 0x1.0p-53 + 0x1.0p-54; }
+static void kick(const P *p, double *y, double h, uint64_t *s, double *z) {
+  int M = p->M, K = p->K, d = p->d; size_t sz = (size_t)K * d * M;
+  for (int k = 0; k < K; k++)
+    for (int g = 0; g < M; g++) {
+      for (int n = 0; n < d; n++) { double r = sqrt(-log(uni(s)) * h / 2), t = 6.283185307179586 * uni(s); z[n] = r * cos(t); z[d + n] = r * sin(t); }
+      for (int n = 0; n < d; n++) {
+        double a = 0, b = 0; const double *Nr = p->Nr + ((size_t)k * d + n) * d, *Ni = p->Ni + ((size_t)k * d + n) * d;
+        for (int m = 0; m < d; m++) { a += Nr[m] * z[m] - Ni[m] * z[d + m]; b += Nr[m] * z[d + m] + Ni[m] * z[m]; }
+        y[((size_t)k * d + n) * M + g] += a; y[sz + ((size_t)k * d + n) * M + g] += b;
+      }
+    }
+}
+
+/* nsteps steps of h.  Every `every` steps one row of out: E, E of the kx=0 waves, stress (weights Sr,Si), bulk (ub . c).
+   acc [K d d] x2 + [2 nm]: sums of R and of the mean at those samples.  Returns the number of rows; stops if E > 1e8 or not finite. */
+long run(const P *p, double *y, uint64_t *s, long nsteps, double h, long every, int noisy, const double *Sr, const double *Si,
+         const double *ub, double *out, double *accR, double *accI, double *accc) {
+  int K = p->K, d = p->d, M = p->M, nm = p->nm, dd = d * d; size_t sz = (size_t)K * d * M, n = 2 * sz + 2 * nm;
+  double *k1 = malloc(n * 8), *k2 = malloc(n * 8), *k3 = malloc(n * 8), *k4 = malloc(n * 8), *x = malloc(n * 8), *w = malloc(worksize(p) * 8),
+         *Rr = malloc(dd * 8), *Ri = malloc(dd * 8), *z = malloc(2 * d * 8);
+  long rows = 0;
+  for (long it = 1; it <= nsteps; it++) {
+    if (noisy) kick(p, y, h, s, z);
+    rhs(p, y, k1, w);
+    for (size_t i = 0; i < n; i++) x[i] = y[i] + h / 2 * k1[i];
+    rhs(p, x, k2, w);
+    for (size_t i = 0; i < n; i++) x[i] = y[i] + h / 2 * k2[i];
+    rhs(p, x, k3, w);
+    for (size_t i = 0; i < n; i++) x[i] = y[i] + h * k3[i];
+    rhs(p, x, k4, w);
+    for (size_t i = 0; i < n; i++) y[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+    if (noisy) kick(p, y, h, s, z);
+    if (it % every == 0) {
+      double E = 0, E0 = 0, uv = 0, U = 0;
+      for (int k = 0; k < K; k++) {
+        cov(p, y, y + sz, k, Rr, Ri);
+        double e = 0; for (int m = 0; m < d; m++) e += Rr[m * d + m];
+        E += 2 * p->mult[k] * e; if (p->kx[k] == 0) E0 += 2 * p->mult[k] * e;
+        for (int m = 0; m < dd; m++) { uv += 2 * p->mult[k] * (Sr[(size_t)k * dd + m] * Rr[m] - Si[(size_t)k * dd + m] * Ri[m]); accR[(size_t)k * dd + m] += Rr[m]; accI[(size_t)k * dd + m] += Ri[m]; }
+      }
+      for (int j = 0; j < nm; j++) { U += ub[j] * y[2 * sz + j]; accc[j] += y[2 * sz + j]; accc[nm + j] += y[2 * sz + nm + j]; }
+      out[4 * rows] = E; out[4 * rows + 1] = E0; out[4 * rows + 2] = uv; out[4 * rows + 3] = U; rows++;
+      if (!(E < 1e8)) break;
+    }
+  }
+  free(k1); free(k2); free(k3); free(k4); free(x); free(w); free(Rr); free(Ri); free(z);
+  return rows;
+}

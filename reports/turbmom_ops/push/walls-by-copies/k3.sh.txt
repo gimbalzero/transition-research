@@ -1,0 +1,2 @@
+# K3, run as: bash k3.sh.txt   (4 processes; lines of K3 want 2s below 1.5%)
+for j in "S 1 true 20000" "U 1 true 20000" "S 2 1 20000" "S 4 1 20000" "S 8 1 8000" "U 8 1 8000" "S 8 2 8000" "U 8 2 8000" "S 16 1 1500" "U 16 1 1500"; do echo $j; done | xargs -P 4 -n 4 sh -c 'python checks.py.txt k3 "$0" "$1" "$2" "$3"'

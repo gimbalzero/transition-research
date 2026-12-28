@@ -1,0 +1,37 @@
+import numpy as np, numpy.polynomial.legendre as Le
+def nets(Mx,Mz):
+    s=[(i,j) for i in range(-Mx,Mx+1) for j in range(-Mz,Mz+1) if (i,j)!=(0,0)]
+    half=[w for w in s if w[0]>0 or (w[0]==0 and w[1]>0)]
+    S=set(s); n=0
+    for k in half:
+        c=sum((k[0]-p[0],k[1]-p[1]) in S for p in s); n+=(c+1)//2
+    quarter=(Mx+1)*(Mz+1)-1
+    return len(half),n,quarter
+def rate(n,k,Re):
+    x,w=Le.leggauss(3*n+10); E=np.eye(n)
+    # v motions
+    def ders(f): # poly in legendre
+        return [Le.legval(x,f),Le.legval(x,Le.legder(f)),Le.legval(x,Le.legder(f,2))]
+    b2=Le.poly2leg([1,0,-2,0,1]); b1=Le.poly2leg([1,0,-1])
+    A=[ders(Le.legmul(b2,e)) for e in E]; B=[ders(Le.legmul(b1,e)) for e in E]
+    q=lambda X,i,j: np.array([[np.sum(w*a[i]*b[j]) for b in X] for a in X])
+    import scipy.linalg as sl
+    v=sl.eigvalsh((q(A,2,2)+2*k*k*q(A,1,1)+k**4*q(A,0,0))/k**2,q(A,0,0)+q(A,1,1)/k**2)[-1]
+    e=sl.eigvalsh(q(B,1,1)+k*k*q(B,0,0),q(B,0,0))[-1]
+    return v/Re,e/Re
+ref=nets(3,3)
+print('half-plane waves, trios, quarter')
+for M in (2,3,4,5,6):
+    K,n,qu=nets(M,M); print(2*M+1,K,n,qu, 'kz+ shortest wave (Re120, box pi/2)',round(2*np.pi*120/(4*M)),' (box pi)',round(2*np.pi*120/(2*M)))
+    for nv in (8,12,16,24,32):
+        d=2*nv; h=700/3600*n/ref[1]*(d/16)**3*4/3
+        print('   d',d,'copies M4 T400 h.01: %.2f h'%h,'M8 %.1f'%(2.3*h),'M16 %.1f'%(6.3*h),'tensor GB %.1f'%(n*d**3*16/1e9))
+for nv in (8,12,16,20,24,32): 
+    r=rate(nv,4.,120); print('nv',nv,'fastest viscous rates %.0f %.0f'%r,'RK4 step below %.4f'%(2.78/max(r)))
+for K,n,Tm,dt in ((8,8,20,.05),(24,16,20,.05),(60,32,20,.05)):
+    W=Tm/dt; print('march memory GB',K,n,W*W*K*n*n*2*2*16/1e9)
+import sys; sys.path.insert(0,'/home/user/transition-research/tools'); sys.dont_write_bytecode=True
+from b1d_row_guard import RowGuard
+for Re in (109,120,150):
+    g=RowGuard("x",log=lambda *a:None); bad=[round(f,2) for f in np.arange(.15,1.001,.01) if g.check("plane",Re_tau=Re,Re_b=f*Re*Re/3) is False]
+    print('guard stops at bulk speed / laminar bulk speed =',Re,bad)
