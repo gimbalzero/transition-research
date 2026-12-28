@@ -1,10 +1,10 @@
 # The term pairs leave out, on the pair solution (Herrad, rival 2, 28 December 2026)
 
-**Status:** hand set, counting and size 4 (first correction) done; self-consistent solve and size 10 running; expected end by 19:00 UTC. Odd: the first correction has the wrong sign for the gap.
+**Status:** finished, 28 December, 17:00 UTC. Size 10 dropped (Ada). Odd: the first correction has the wrong sign for the gap, and the self-consistent solve didn't finish on the flow.
 
-## Answer so far
+## Answer
 - Complete and counted. It is the known one-crossing ("vertex") correction; our record held it on small nets as "inner vertices bare" (`push/three-swirl-answer`).
-- **It does not supply the gap.** At size 4 its first-order effect moves the flow's stress away from the exact value and moves the sign-scrambled twins' the other way.
+- **It does not supply the gap.** At size 4 it moves the flow's stress away from exact, and the sign-scrambled twins' the other way.
 - It does remove most of the harm of a uniform slow ride (order V² cancels).
 - In my reading this route can't pass as a final equation; a judge decides. More below.
 
@@ -43,7 +43,7 @@ The doubled-line part equals the pair terms with a dressed line: standard, and c
 |---|---|---|---|
 | Energy trio by trio | **no** (old inner lines, new outer: second-order leak) | yes | yes (proof above) |
 | First slope; second derivative of G at 0 | kept: the term's S starts at 0 | same | same |
-| Possible averages | no proof | no proof; a first-order change can't be vouched for | no proof: feeding is not a square |
+| Possible averages | no proof | no proof; a first-order change can't be vouched for | no proof: feeding is not a square; the S flow iteration ran into negative energies |
 | Equal energies | not tested | not tested | yes (one-temperature argument; net of six: off by 5·10⁻⁴, grid) |
 | Uniform ride | not tested | order V² cancels; V⁴ doesn't | same at weak ride |
 | Slow large carrier with strain | exact at fourth order in all couplings, carrier's included; nothing beyond | same | same |
@@ -56,7 +56,7 @@ The doubled-line part equals the pair terms with a dressed line: standard, and c
 | with the term, first order | 0.998 | 0.986 | 0.924 | 0.772 |
 | with the term, solved | 0.998 | 0.989 | no solution found | no solution found |
 
-**Frozen-and-put-back is not one answer.** Followed in small steps of the term's weight, S4 flow goes to stress −0.985 (pairs −0.877); a coarse step jumps to another solution at −0.844 (`scan.py.txt`). I quote no number from it. Only first order and (b) are kept.
+**Frozen-and-put-back is not one answer:** followed in small weight steps, S4 flow goes to stress −0.985; a coarse step jumps to another solution at −0.844 (`scan.py.txt`). Dropped.
 
 ## 4. Size 4 (first correction; grid 0.2 and 0.1 extrapolated; trio energy left over 0.1%)
 Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
@@ -70,10 +70,20 @@ Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
 | U twin 1 | −0.713 | −0.779 | −0.761 | −0.018 |
 | U twin 2 | −0.724 | −0.779 | −0.776 | −0.003 |
 
-- The draws want flow minus twin to be **smaller** in size by 0.015 to 0.03; the term makes it **larger** by 0.01 to 0.025.
-- **It does not vanish for the twin by itself.** Random signs cancel four-different-trio rings only on average; the same-trio and two-trio members have squared signs and stay.
-- Size of the term: 3 to 9% of the pairs' loss S; 8 to 16% of their exchange (gross). Energy: flow 16.12 → 16.30 (exact 14.99).
+- - The draws want flow minus twin to be smaller in size by 0.015 to 0.03; the term makes it larger by 0.01 to 0.025.
+- **It does not vanish for the twin by itself:** random signs cancel four-different-trio rings only on average.
+- Size: 3 to 9% of the pairs' S, 8 to 16% of their exchange. Energy: flow 16.12 → 16.30 (exact 14.99).
 - On the coarse grid alone the flow's change is +0.005, not +0.010 (`lin_raw.log.txt`): grid error matters at this level.
+
+**(b), solved together** (`solved_*.log.txt`; grid 0.2 plus the fixed grid correction; term's weight raised in steps, each step stopped at a change of 5·10⁻³):
+
+| | weight 0.65 | full weight | pairs |
+|---|---|---|---|
+| S flow | −0.879 | **not finished** | −0.877 |
+| S twin 1 | −0.867 | −0.861 | −0.877 |
+| U flow | −0.778 | **not finished** | −0.779 |
+
+At weight 0.8 the flow iterations run away (S into negative energies): my iteration failing, not a proof of no solution. The twin finishes and moves towards its exact −0.825. The flow hardly moves up to 0.65.
 
 **What a cheaper form would have to imitate** (`split.log.txt`). Members split by what random trio signs do to them. *Squared:* every trio an even number of times (1296 of 8208; the same in flow and twins). *Ring:* the rest. Change in the size of the stress:
 
@@ -86,7 +96,7 @@ Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
 | U twin 1 | −0.0182 | −0.0024 | −0.0157 |
 | U twin 2 | −0.0032 | −0.0024 | −0.0008 |
 
-The squared members are small; the answer is in the rings. Over random signs the ring part averages to zero, and the flow's own ring part (+0.012 in S, +0.010 in U) is no larger than one twin draw's (−0.014), with the opposite sign to what is wanted.
+Rings carry it. Over random signs they average to zero; the flow's own (+0.012 S, +0.010 U) is no larger than one twin draw's, with the unwanted sign.
 
 ## 5. Is the series settling?
 Small nets with exact answers (six swirls, four trios; `small.log.txt`; the older program; error in ln of the hand-down, twin/twin):
@@ -100,7 +110,7 @@ Small nets with exact answers (six swirls, four trios; `small.log.txt`; the olde
 | 9003, ½ | +0.037 / +0.078 | −0.066 / −0.070 | −0.132 / −0.149 |
 | 9003, ⅓ | +0.021 / +0.115 | −0.027 / −0.056 | none / −0.379 |
 
-It overshoots: at weak coupling it is exact through fourth order, but at these strengths the correction is 1 to 2 times the pair error, and the next orders (the dressed corner, which the older page solved and found much nearer) have the opposite sign. **The series is not settling term by term.** On the flow the next order was not computed.
+It overshoots: exact through fourth order when weak, but here the correction is 1 to 2 times the pair error, and the higher orders (the dressed corner, much nearer in the older page) have the opposite sign. **The series is not settling term by term.** Next order on the flow: not computed.
 
 ## 6. Cost between walls (Re_tau 180)
 Measured in the box: 64 ms per wave assignment at step 0.1 (8208 assignments, 525 s, one core). Between walls (counts): about 224 waves × 2.4 × 150² partners = 1·10⁷ assignments, each dearer by (64 heights)⁴ = 2·10⁷: **about 4·10⁹ core hours per evaluation; line 30.**
@@ -119,6 +129,14 @@ No cheap exact route found: the graph is not a chain of products, so no fast wav
 | U's stirring 5·10⁻⁵ | taken over from the many-waves test |
 
 ## 8. Verdict on the route
-**In my reading this route can't (a judge decides), because** the first term pairs leave out has, on this flow at size 4, the wrong sign for the gap; it doesn't vanish for the twin; it overshoots wherever it can be held against exact answers; and between walls it is about eight powers of ten over the line. What it is good for: it suggests the missing stress is not a matter of the next order, and that a slow ride's harm is partly repaired at fourth order.
+**In my reading this route can't (a judge decides):** on this flow at size 4 the term has the wrong sign for the gap, doesn't vanish for the twin, overshoots where exact answers exist, and between walls is about eight powers of ten over the line. It does partly repair a slow ride's harm.
 
 Not said: nothing about dressed corners (rival 1's matter or a joined one), other shears, walls, or sizes beyond those run.
+
+## Lab book entry (for the coordinator)
+**12-28, is the next order after pairs what the gap is made of? (Herrad, rival 2)**
+*Question.* Does the complete next order of the skeleton expansion, with nothing chosen, give the flow's extra miss over its sign-scrambled twins?
+*Reasoning.* With three-leg corners the only new two-line-irreducible graph has four corners, all joined: S gets 4 placings, D 5. Feeding an outer line back gives x times a triangle, one number T per trio, and the three couplings add to zero, so energy is kept trio by trio if all lines are the same function. Exact through fourth order (contractions, moment equations, two programs).
+*Outcome.* `COMPUTED`, one hand, not judged, screen-grade grids. At size 4 the first-order correction raises the flow's stress by 0.010 (S), 0.007 (U) and lowers the twins' by 0.003 to 0.018; the draws want the opposite. The ring members carry it; squared-sign members give −0.001 to −0.002. The self-consistent flow solves stopped unfinished at weight 0.65. A uniform ride's harm at order V² is removed. Between walls about 4·10⁹ core hours per evaluation.
+*What broke.* "The gap is the first dropped term." Also "the term goes away for the twin by itself": repeated-trio members stay, and one draw's rings don't average out at this size.
+*Taught.* At these strengths the series overshoots: on six-swirl nets the term is 1 to 2 times the pair error. A term frozen on old lines and put back keeps no energy and has more than one answer; only the linear response or the full solve may be quoted. In my reading the gap needs the dressed corner or a resummation, not one more order; not tested.

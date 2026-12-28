@@ -1,0 +1,26 @@
+lam 0.25 round 0 change 1.42e-02 uv -0.78131 E 13.505 balance -0.0175 trio 0.0025 negspec 0.0e+00 mineig 0.436
+lam 0.25 round 1 change 8.40e-03 uv -0.78053 E 13.488 balance 0.2518 trio 0.0022 negspec 0.0e+00 mineig 0.436
+lam 0.25 round 2 change 5.03e-03 uv -0.78015 E 13.481 balance 0.3520 trio 0.0021 negspec 0.0e+00 mineig 0.436
+lam 0.25 round 3 change 3.05e-03 uv -0.77997 E 13.478 balance 0.3847 trio 0.0020 negspec 0.0e+00 mineig 0.436
+lam 0.5 round 0 change 1.64e-02 uv -0.78199 E 13.519 balance -0.3371 trio 0.0041 negspec 0.0e+00 mineig 0.439
+lam 0.5 round 1 change 9.56e-03 uv -0.77938 E 13.463 balance 0.7595 trio 0.0031 negspec 0.0e+00 mineig 0.438
+lam 0.5 round 2 change 6.06e-03 uv -0.77899 E 13.458 balance 0.6639 trio 0.0030 negspec 0.0e+00 mineig 0.438
+lam 0.5 round 3 change 3.99e-03 uv -0.77881 E 13.456 balance 0.5661 trio 0.0030 negspec 0.0e+00 mineig 0.438
+lam 0.65 round 0 change 1.10e-02 uv -0.77891 E 13.460 balance 0.3531 trio 0.0039 negspec 1.0e-09 mineig 0.440
+lam 0.65 round 1 change 1.04e-02 uv -0.77657 E 13.411 balance 1.3006 trio 0.0039 negspec 1.0e-09 mineig 0.439
+lam 0.65 round 2 change 4.55e-03 uv -0.77765 E 13.440 balance 0.3341 trio 0.0036 negspec 9.6e-10 mineig 0.439
+lam 0.8 round 0 change 2.92e-02 uv -0.77020 E 13.270 balance 4.3209 trio 0.0063 negspec 7.3e-09 mineig 0.439
+lam 0.8 round 1 change 6.66e-02 uv -0.79378 E 13.835 balance -10.7659 trio 0.0102 negspec 6.3e-09 mineig 0.445
+lam 0.8 round 2 change 4.99e-02 uv -0.79828 E 13.897 balance -9.9344 trio 0.0113 negspec 8.0e-09 mineig 0.444
+lam 0.8 round 3 change 4.11e-01 uv -0.70092 E 11.603 balance 49.0543 trio 0.0353 negspec 1.7e-06 mineig 0.416
+lam 0.8 round 4 change 4.70e-01 uv -0.65597 E 10.750 balance 58.8282 trio 0.0547 negspec 3.4e-09 mineig 0.406
+lam 0.8 round 5 change 9.40e-01 uv -0.55694 E 8.768 balance 88.6843 trio 0.1059 negspec 1.9e-07 mineig 0.370
+lam 0.8 round 6 change 1.54e+00 uv -0.45238 E 6.868 balance 103.5815 trio 0.1620 negspec 1.1e-05 mineig 0.329
+lam 0.8 round 7 change 2.10e+00 uv -0.35189 E 5.216 balance 102.8775 trio 0.2187 negspec 4.3e-05 mineig 0.285
+lam 0.8 round 8 change 2.45e+00 uv -0.26232 E 3.878 balance 90.4544 trio 0.2657 negspec 9.6e-05 mineig 0.240
+lam 0.8 round 9 change 2.87e+00 uv -0.18791 E 2.858 balance 71.9350 trio 0.3131 negspec 2.4e-04 mineig 0.195
+lam 0.8 round 10 change 2.49e+00 uv -0.13001 E 2.117 balance 52.5410 trio 0.3601 negspec 1.2e-03 mineig 0.154
+lam 0.8 round 11 change 1.98e+00 uv -0.08746 E 1.594 balance 35.7274 trio 0.4055 negspec 5.6e-03 mineig 0.125
+lam 0.8 round 12 change 1.50e+00 uv -0.05745 E 1.227 balance 23.0410 trio 0.4499 negspec 1.9e-02 mineig 0.101
+lam 0.8 round 13 change 1.09e+00 uv -0.03632 E 0.960 balance 14.3802 trio 0.4884 negspec 4.9e-02 mineig -1.329
+lam 0.8 no pair solution {'it': 159, 'd': 65.78988042258746, 'early': 1.5580413958370638, 'why': 'given up: change above 1 after 150 turns'}
