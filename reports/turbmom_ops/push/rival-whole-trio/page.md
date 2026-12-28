@@ -1,5 +1,5 @@
 # Route 9: the trio kept whole (Adelruna, 28 December 2026)
-**JUDGED (Berthild, [report](../../judge/push_rival_whole_trio_derivation.md), whose wordings bind): SOUND WITH LIMITS; Q and Q0 are out. UNSOUND as worded: "from its parts: impossible" (it excludes only continuous rules made of open parts' memories at fixed places) and "the one door". Q0 is rival 10's set.**
+**JUDGED (Berthild, [report](../../judge/push_rival_whole_trio_derivation.md), whose wordings bind): SOUND WITH LIMITS; Q and Q0 are out. UNSOUND as worded: "from its parts: impossible" (it excludes only continuous rules made of open parts' memories at fixed places) and "the one door". Q0 is rival 10's set.** **The settled runs with more viscosity (section 7) and the last counts of check 4 came after the ruling: unjudged.**
 **HINT, one hand, unjudged.** Read at 7e43758. Sections 1 to 5 were pushed before any program of mine ran (commit "derivation and lines before any run"); section 5 is unchanged since. Nothing fitted, no measured number, no scored flow.
 
 **In six lines**
@@ -114,9 +114,10 @@ By rule 11 Q isn't a final equation as it stands. The question here is whether t
 | **3a** fed, unstirred, nets 11 to 14 | error falls as c^4 (powers 3.97 to 3.99 at the smallest c) | the same | not run |
 | **3b** slaved swirl, nine cells | **.95 to 1.00** of exact | 1.00 to 1.02 in six, **no answer in three** | F: .25 to .28 |
 | **4** equal energies, energy per trio | 0; 1e-17 | 0; 1e-17 | |
-| 4, negative energies, two swirls unstirred, c = 1 / 3 (first 10 of the 40 nets; the rest still running) | 0 / 1 (just below zero) | 0 / 0; no answer in 1 / 2 | |
+| 4, negative energies, two swirls unstirred, c = 1 / 3 (40 nets) | 0 / 1 (-1e-4 of the largest); no answer in 0 / 1 | 0 / 0; no answer in 5 / 10 | |
 
 *3b in full* (Q0 over exact; loss 5, 25, 125): net 0: 1.00, 1.00, 1.00; net 1: .985, .972, .963; net 2: .978, .960, .952. Draws' error .2 to .5% on nets 1 and 2, about 1% on net 0. The last one is within the 5% line by .2 points, after more draws were added because the first ones (1.6% apart) couldn't tell. The miss grows with the exchange *among the pushers* (c over their loss: 2, 5, 11), not with the damping by itself.
+*In 4* "no answer" means that following it up in c in ten steps stopped; I didn't look into each case.
 *In 2 the test is weak:* the ride cancels while the matrices are put together, as section 5 says; what is tested is the program and the splitting. *3a:* the control named in section 5 wasn't run there. *1b, 3a:* the smaller c (.0125, .025) in 3a were added after the first run, to read the power.
 
 **Q's failure in 3b, and why** (`why`, `why2`). It isn't my solver: the memory M_4 grows. For one kind of group (5) has an answer only while its feeding g (what fork and merge return, over loss²) is below 1/4.
@@ -140,7 +141,14 @@ Size 4, committed cells and exact stresses; marched in time from R = .1, T = k4 
 
 - **Out by the brief's line, three cells of three.** The ride can't change that: it drops out of (1), (2) identically, so rides 1 and 4 weren't marched.
 - Not a slip of the program: its five operators agree with the separate code of section 6 to 1e-15 on the smallest wave set with random R; the exchange makes no energy (3e-16). Against the exact flow from the same Gaussian start: at t = 1 stress .675, exact .671 +- .005; at t = 2 .866, exact .717 +- .005. **So by t = 2 (shear 1) the fives already matter by a fifth.**
-- With more viscosity it settles: nu = .12, .08, .05 yes; .035 no (negative at 16.3); the cell has .02.
+- With more viscosity it settles: nu = .12, .08, .05 yes; .035 no (negative at 16.3); the cell has .02. Against settled exact draws (one run each, step .1 only, so screen-grade):
+
+| viscosity | stress, Q0 | exact | miss | energy, Q0 | exact | miss |
+|---|---|---|---|---|---|---|
+| .08 | .0291 | .0297 +- .0001 | -2% | .453 | .463 +- .001 | -2% |
+| .05 | .0731 | .0784 +- .0001 | -7% | 1.039 | 1.091 +- .002 | -5% |
+
+  Close where exchange is weak, and worse as it grows: as a series cut short should be.
 - *Not claimed:* that Q0 has no steady answer there. I marched, I didn't search for one. An answer that the form's own motion doesn't reach would need a reason to count.
 
 ## 8. Many weak independent partners (`legs`)
