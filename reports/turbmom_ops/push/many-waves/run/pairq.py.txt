@@ -1,0 +1,36 @@
+"""scheduling only: runs the frozen solves four at a time, smallest first; a done job is skipped on restart."""
+import subprocess, sys, os, time, num
+D=os.path.dirname(os.path.abspath(__file__))
+def p2(name,size,q): return (f'p2_{name}_{size}_{q}',f"import part2;part2.STIR['{name}']=[{q}];part2.solve('{name}',{size})",[])
+def ref(name): return (f'ref_{name}',f"import part2;part2.ref('{name}')",[])
+def one(name,size,tw,h,ride=False,need=()): return (f'p3_{name}_{size}_x{tw}_{h}'+('_ride' if ride else ''),f"import p3,os;os.makedirs(p3.RES,exist_ok=True);p3.one('{name}',{size},{tw},'{h}',ride={ride})",list(need))
+J=[p2('S',4,None),p2('U',4,.0002),p2('U',4,.00005),p2('U',4,0.),ref('S'),ref('U'),
+   p2('S',40,None),p2('U',40,.00005),p2('U',40,.0002)]
+def family(name,size):
+    o=[]
+    for h in 'ab':
+        flow=one(name,size,0,h);o.append(flow)
+        for tw in range(1,num.NTWIN[size]+1): o.append(one(name,size,tw,h,need=() if tw==1 else (flow[0],)))
+        if size in(4,40): o.append(one(name,size,0,h,ride=True))
+    return o
+for size in (4,10): J+=family('S',size)+family('U',size)
+J+=[p2('S',10,None),p2('U',10,.0002),p2('U',10,.00005),p2('U',10,0.)]
+for size in (20,): J+=family('S',size)+family('U',size)
+J+=[p2('S',20,None),p2('U',20,.00005),p2('U',20,.0002)]
+J+=family('S',40)+family('U',40)+[p2('U',40,0.),p2('U',20,0.)]
+if __name__=="__main__":
+    os.makedirs(os.path.join(D,'qdone'),exist_ok=True);os.makedirs(os.path.join(D,'qlogs'),exist_ok=True)
+    done=lambda k:os.path.exists(os.path.join(D,'qdone',k));run={};fail=set();t0=time.time()
+    while True:
+        for k,(p,f) in list(run.items()):
+            if p.poll() is not None:
+                f.close();del run[k]
+                if p.returncode==0: open(os.path.join(D,'qdone',k),'w').close();print('%6.0fs done %s'%(time.time()-t0,k),flush=True)
+                else: fail.add(k);print('FAILED',k,p.returncode,flush=True)
+        for k,code,need in J:
+            if len(run)>=4: break
+            if done(k) or k in run or k in fail or not all(done(x) for x in need): continue
+            f=open(os.path.join(D,'qlogs',k+'.log'),'a');run[k]=(subprocess.Popen([sys.executable,'-c',code],cwd=D,stdout=f,stderr=subprocess.STDOUT),f)
+        if not run: break
+        time.sleep(2)
+    print('end; not done',[k for k,_,_ in J if not done(k)],flush=True)

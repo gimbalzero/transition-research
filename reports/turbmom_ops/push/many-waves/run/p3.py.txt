@@ -26,14 +26,14 @@ def extras(P,G,C,R,tag,nq):
     _,_,Q,_=P.turn(G,C,R=R);ev=np.linalg.eigvalsh(Q)
     job.save(fn,Qmin=ev[:,0],Qmax=ev[:,-1],q=nq,neg=spectrum(P,G,C,Q))
 def passed(tag,L,full):
-    v={k:part2.answer(tag,k,L) for k in ('base','step','window')}
-    if v['base'] is None or not v['base']['info']['ok']: return False
+    v={k:part2.answer(tag,k,L) for k in ('step','window')}
+    if part2.main(tag,L) is None: return False
     if not full: return True
     if any(v[k] is None or not v[k]['info']['ok'] for k in ('step','window')): return False
     return True     # the move of de, ds under each check is tested in p3read
 def moved(tag,L,hp):
     """largest move of de, ds when one half's answer is replaced by its check, against that half's draws alone"""
-    b=part2.answer(tag,'base',L);m=0.
+    b=part2.main(tag,L);m=0.
     for k in ('step','window'):
         a=part2.answer(tag,k,L)
         for J,key in zip(hp,('H','P')):
@@ -47,26 +47,35 @@ def one(name,size,tw,h,ride=False):
         E=mw.E_of(R);kx=np.array([w[0]*n.al for w in n.hv]);V2=Om**2/(np.sum(E*kx**2)/E.sum())
     X=exact.read(name,size,tw,num.seed(name,size,tw,h),num.HSTEP(name))[6]
     J=[np.array(z) for z in tri.HP(X.mean(0))[:2]]
+    prev=None
     for L in range(num.MAXDOUBLE+1):
-        da,na,nf=num.DA,num.NAGE*2**L,num.NFFT*2**L;P=job.make(tri,c['nu'],da,na,nf,V2)
-        G0,C0=P.start(R,'GR')
-        if not full:
-            fb=os.path.join(RES,f'{tagof(name,size,0,h,mode)}_base_L{L}.npz')
-            if os.path.exists(fb):
-                z=np.load(fb)
-                if 'G' in z: G0,C0=z['G'],z['C']
-        G,C,i=job.solve(P,tri,G0,C0,f'{tag}_base_L{L}',R=R);out={'base':i}
-        if full:
-            if L==0 and not ride:
-                e=P.start(R,'GR')[0];out['start2']=job.solve(P,tri,e,P.start(R,'decay',Om)[1],f'{tag}_start2_L{L}',R=R)[2]
+        da,na,nf=num.DA,num.NAGE*2**L,num.NFFT*2**L;P=job.make(tri,c['nu'],da,na,nf,V2);out={}
+        def run(nm,g,cc):
+            nonlocal prev
+            G,C,i=job.solve(P,tri,g,cc,f'{tag}_{nm}_L{L}',R=R);out[nm]=i
+            if i['ok'] and (prev is None or prev[3]<L): prev=(G,C,P.a,L)
+        if prev is not None: run('base',job.refine(prev[0],prev[2],P.a),job.refine(prev[1],prev[2],P.a))
+        else:
+            fb=None
+            if not full:
+                for k in ('base','start2'):
+                    f=os.path.join(RES,f'{tagof(name,size,0,h,mode)}_{k}_L{L}.npz')
+                    if fb is None and os.path.exists(f):
+                        z=np.load(f)
+                        if 'G' in z and json.loads(str(z['info']))['ok']: fb=(z['G'],z['C'])
+            G0,C0=P.start(R,'GR')
+            if fb is not None: run('base',*fb)
+            else:
+                run('base',G0,C0)
+                if full or prev is None: run('start2',G0,P.start(R,'decay',Om)[1])
+        if full and prev is not None:
             for nm,d2,n2,f2 in (('step',da/2,na*2,nf*2),('window',da,na*2,nf*2)):
                 P2=job.make(tri,c['nu'],d2,n2,f2,V2)
-                g,cc=(job.refine(G,P.a,P2.a),job.refine(C,P.a,P2.a)) if G is not None else P2.start(R,'GR')
-                out[nm]=job.solve(P2,tri,g,cc,f'{tag}_{nm}_L{L}',R=R)[2]
-        if i['ok']: extras(P,G,C,R,tag,(n.q*n.keep)[:,0])
+                out[nm]=job.solve(P2,tri,job.refine(prev[0],prev[2],P2.a),job.refine(prev[1],prev[2],P2.a),f'{tag}_{nm}_L{L}',R=R)[2]
+        if prev is not None: extras(P,*( (prev[0],prev[1]) if prev[3]==L else (None,None)),R,tag,(n.q*n.keep)[:,0])
         ok=passed(tag,L,full);mv=moved(tag,L,J) if ok and full else None
         print(tag,'level',L,' | '.join(f"{k}: turns {v.get('it')} {'ok' if v.get('ok') else 'REFUSED '+v.get('why','')} {v.get('sec',0):.0f}s" for k,v in out.items()),'' if mv is None else 'checks move %.4f'%mv,flush=True)
-        if ok and (not full or mv<.01): break
+        if prev is None or (ok and (not full or mv<.01)): break
 def cell(name,size):
     ntw=num.NTWIN[size]
     for h in 'ab': one(name,size,0,h)

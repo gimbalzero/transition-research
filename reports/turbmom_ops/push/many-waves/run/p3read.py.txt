@@ -12,7 +12,7 @@ def pick(tag,full):
         for k in ('base','start2','step','window'):
             a=part2.answer(tag,k,L)
             if a is not None and a['info']['ok']: acc.append((k,L,a))
-        if p3.passed(tag,L,full): chosen=(L,part2.answer(tag,'base',L));good=True
+        if p3.passed(tag,L,full): chosen=(L,part2.main(tag,L));good=True
     if chosen is None: return (acc[0][2] if acc else None),False,acc,None
     return chosen[1],good,acc,chosen[0]
 def cell(name,size,tw,mode='given'):

@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 11:23 UTC by this machine): part two's solves running (size 4 now, size 40 next, about 1.5 h); part three (S, U) frozen, not started; nothing of part two read yet. Odd: nothing.
+Status (Amalswind, 2026-12-28 11:31 UTC by this machine): part two restarted after a program fault (amendment_1.md), part three queued behind it; expected end about 4 h. Nothing of the pairs' misses read yet.

@@ -34,7 +34,7 @@ def solve(P,tri,G,C,tag,R=None,Q=None):
             res=lin+2*np.real(np.einsum('kaa->',W))+stir
             vis=sum(tri.n.K2[k]@np.real(np.diag(r[k])) for k in range(P.K))*float(P.nu)
             info['balance']=float(res/(stir+max(lin+2*vis,0)));info['ok']=bool(info['ok'] and abs(info['balance'])<=.01)
-        big=dict(G=G1,C=C1) if 'base' in tag else {}
+        big=dict(G=G1,C=C1) if ('base' in tag or 'start' in tag) else {}
         save(fn,info=json.dumps(info),H=H,P=Pp,**big)
     if os.path.exists(ck): os.remove(ck)
     return G1,C1,info

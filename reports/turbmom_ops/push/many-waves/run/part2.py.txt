@@ -19,18 +19,23 @@ def solve(name,size):
     os.makedirs(job.RES,exist_ok=True);n,c,tri,R,Om=inputs(name,size)
     for q in STIR[name]:
         Q=stirring(n,c,tri,q);tag=tagof(name,size,q)
+        prev=None
         for L in range(num.MAXDOUBLE+1):
-            da,na,nf=num.DA,num.NAGE*2**L,num.NFFT*2**L;P=job.make(tri,c['nu'],da,na,nf)
-            G0,C0=P.start(R,'GR');G,C,i=job.solve(P,tri,G0,C0,f'{tag}_base_L{L}',Q=Q);out={'base':i}
-            s2=lambda:(G0,P.start(R,'decay',Om)[1]);s3=lambda:P.start(2*R,'GR')
-            for nm,f in (('start2',s2),('start3',s3)):
-                if L==0: out[nm]=job.solve(P,tri,*f(),f'{tag}_{nm}_L{L}',Q=Q)[2]
-            for nm,d2,n2,f2 in (('step',da/2,na*2,nf*2),('window',da,na*2,nf*2)):
-                P2=job.make(tri,c['nu'],d2,n2,f2)
-                g,cc=(job.refine(G,P.a,P2.a),job.refine(C,P.a,P2.a)) if G is not None else P2.start(R,'GR')
-                out[nm]=job.solve(P2,tri,g,cc,f'{tag}_{nm}_L{L}',Q=Q)[2]
+            da,na,nf=num.DA,num.NAGE*2**L,num.NFFT*2**L;P=job.make(tri,c['nu'],da,na,nf);out={}
+            if L==0:
+                G0,C0=P.start(R,'GR')
+                for nm,f in (('base',lambda:(G0,C0)),('start2',lambda:(G0,P.start(R,'decay',Om)[1])),('start3',lambda:P.start(2*R,'GR'))):
+                    G,C,i=job.solve(P,tri,*f(),f'{tag}_{nm}_L0',Q=Q);out[nm]=i
+                    if i['ok'] and prev is None: prev=(G,C,P.a)
+            else:
+                G,C,i=job.solve(P,tri,job.refine(prev[0],prev[2],P.a),job.refine(prev[1],prev[2],P.a),f'{tag}_base_L{L}',Q=Q);out['base']=i
+                if i['ok']: prev=(G,C,P.a)
+            if prev is not None:
+                for nm,d2,n2,f2 in (('step',da/2,na*2,nf*2),('window',da,na*2,nf*2)):
+                    P2=job.make(tri,c['nu'],d2,n2,f2)
+                    out[nm]=job.solve(P2,tri,job.refine(prev[0],prev[2],P2.a),job.refine(prev[1],prev[2],P2.a),f'{tag}_{nm}_L{L}',Q=Q)[2]
             print(tag,'level',L,' | '.join(f"{k}: turns {v.get('it')} d {v.get('d'):.0e} early {v.get('early'):.0e} bal {v.get('balance',9):.0e} {'ok' if v.get('ok') else 'REFUSED '+v.get('why','')} {v.get('sec',0):.0f}s" for k,v in out.items()),flush=True)
-            if passed(tag,L): break
+            if prev is None or passed(tag,L): break
 def answer(tag,k,L):
     fn=os.path.join(job.RES,f'{tag}_{k}_L{L}.npz')
     if not os.path.exists(fn): return None
@@ -40,9 +45,15 @@ def moves(tag,L,a,b):
     name,size=tag.split('_')[0],int(tag.split('_')[1])
     o=compare(name,size,a,0);p=compare(name,size,b,0)
     return max(abs(o[k]-p[k]) for k in ('r','de','ds'))
+def main(tag,L):
+    """the answer read at a level: the first accepted of the frozen starts (lines: every accepted one counts)"""
+    for k in ('base','start2','start3'):
+        v=answer(tag,k,L)
+        if v is not None and v['info']['ok']: return v
+    return None
 def passed(tag,L):
-    v={k:answer(tag,k,L) for k in ('base','step','window')}
-    return all(x is not None and x['info']['ok'] for x in v.values()) and max(moves(tag,L,v['base'],v[k]) for k in ('step','window'))<.01
+    m=main(tag,L);v={k:answer(tag,k,L) for k in ('step','window')}
+    return m is not None and all(x is not None and x['info']['ok'] for x in v.values()) and max(moves(tag,L,m,v[k]) for k in v)<.01
 _cache={}
 def draws(name,size,tw):
     if (name,size,tw) not in _cache: _cache[(name,size,tw)]=part1read.flow(name,size,tw)

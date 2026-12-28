@@ -8,7 +8,7 @@ def cell(name,size,q):
         for k in ('base','start2','start3','step','window'):
             a=part2.answer(tag,k,L)
             if a is not None and a['info']['ok']: acc[f'{k}_L{L}']=a
-        if part2.passed(tag,L): chosen=part2.answer(tag,'base',L);passed=True
+        if part2.passed(tag,L): chosen=part2.main(tag,L);passed=True
     import job,os
     fn=os.path.join(job.RES,tag+'_ref.npz')
     if os.path.exists(fn):
