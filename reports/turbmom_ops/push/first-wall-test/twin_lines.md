@@ -1,4 +1,5 @@
 # Lines for the twin run and step 1 (Herlinde, 28 December 2026)
+**Amended by Ada on 28 December 2026 to the second gate's changes ([report](../../judge/push_first_wall_test_gate_2.md)), before any output at Re_tau 120. Nothing is opened until a judge has checked these lines and the program's hash.**
 Written before any output at Re_tau 120; a judge confirms them; somebody else programs, runs and reads. Screen-grade.
 
 ## Runs
@@ -15,26 +16,29 @@ Re_tau 120, box pi x pi/2, nets 5x5, 7x7, 9x9, 16+16 motions, frame speed 10 (an
 **Program:** `chdns.py` for all; T through its `nonlinear` hook, summing signed trios at each height. My trial with all signs +1 equals the built-in term to 3e-16. Checks: exchange among swirls below 1e-12; a 5x5 twin equals the copies program (M = 1, same signs) to 1e-3 at t = 1.
 
 ## Measures (group averages X, Y; halves folded)
-- d = U_b(X)/U_b(Y) - 1.
-- A = (1/2) int |y| |U'_X - U'_Y| dy / U_b(Y). It covers the stress too.
-- A_u, A_v, A_w = int |<u_i²>_X - <u_i²>_Y| dy / int <u_i²>_Y.
+Every measure is divided by the mean over all 12 runs of the pair of groups (the pooled mean, written P), never by one group alone.
+- d = (U_b(X) - U_b(Y)) / U_b(P).
+- A = (1/2) int |y| |U'_X - U'_Y| dy / U_b(P). It covers the stress too.
+- A_u, A_v, A_w = int |<u_i²>_X - <u_i²>_Y| dy / int <u_i²>_P.
 - Reported, no words: signed changes in y+ 0-5, 5-15, 15-30, 30-60, 60-120; share of -<uv> by k_x.
 
 ## Test
-Pool the 12 runs, form all 462 splits into 6 + 6. **V** = 95th percentile of the measure (of abs(d)) over splits. No noise is subtracted.
+Pool the 12 runs, form all 462 unordered splits into 6 + 6. **V** = 95th percentile of the measure (of abs(d)) over splits. No noise is subtracted.
 
 | Word | Line, per measure |
 |---|---|
 | **Differs on a net** | the true split is the largest of 462 |
 | **Twin differs** | so on 7x7, 9x9 and D; d with one sign |
 | **Can't tell** | all else; quote V. V over 1% in d or A: "too blunt" |
-| **Must pass** (E1, E2) | not above V, else that measure is void on that net |
-| **Must fail** (F5, E1) | "differs", else that measure carries no word there. F5 is the size of the known excess (4 to 6%); F10 checks that the shift about doubles |
+| **Must pass** (E1, E2) | the true split is not the largest of 462, else that measure is void on that net |
+| **Must fail** (F5, E1) | "differs", else that measure carries no word there. F5 is the size of the recorded excess in exchange (4 to 6%), not of the excess in stress. Its shift may have the other sign than the twin's: compare sizes only. F10 is reported and carries no word |
 | **n** (E1 against N) | abs(d) <= 1%, A <= 2%, energies <= 10%: "net adequate". Else "on this net" |
 | **Motions** (exact D, E1) | d within .25%, or within V |
 | **Box** (B, E1) | d over .5%: "in this box only" |
 
-A run whose energy falls below .1 is dead: counted, not replaced. Two dead in a group: only the count is given.
+A run whose energy falls below .1 is dead: counted, not replaced. **d, A and the energies carry words only if every run of both groups lives to the end;** one death and only the counts are given. If the exact flow dies on a net, that net is out.
+
+**Chance.** One measure on one net gives a false "differs" in .2% of cases, any of 5 measures on 3 nets in up to 3.2%, with D 4.3%: quoted with every single-net "differs". "Can't tell" never means "no difference".
 
 **For pairs, frozen now because the twin forecasts them:** pass needs abs(e) + 2s <= the smaller of .5% and half of F5's abs(d); Stop needs abs(e) - 2s > 1% on 7x7 and 9x9. Noise counts once; "falls by a third" is dropped.
 
@@ -42,8 +46,8 @@ A run whose energy falls below .1 is dead: counted, not replaced. Two dead in a 
 
 ## What is opened when
 1. Lines, program, hashes pushed; judge confirms.
-2. **Step, per net:** a settled exact and a twin state go on for .5 time units at h and h/2, from h = .005. Only relative changes are printed. Accept h if total energy moves <= .1%, the outermost waves' <= 1%; else halve.
-3. **Pilot,** thrown away: 6 exact runs a net, 300 units. Prints scatter in per cent, and yes/no: do the kinds of start agree (F test, p > .05) after dropping 50, 100, 200? First yes is the settling time; none: 200, said so.
+2. **Step, per net (N, B and D included):** a settled exact and a twin state go on for .5 time units at h and h/2, from h = .005. Only relative changes are printed. Accept h if total energy moves <= .1%, the outermost waves' <= 1%; else halve.
+3. **Pilot,** thrown away: 6 exact and 6 twin runs (own sign draws) on every net, N, B and D included, 300 units. No twin is compared with an exact run; deaths are counted; the later of the two settling times counts. Prints scatter in per cent, and yes/no: do the kinds of start agree (F test, p > .05) after dropping 50, 100, 200? First yes is the settling time; none: 200, said so.
 4. **Length:** one T per net for all groups, for a noise 2s in d of .25%, within 500 to 1500. Pushed.
 5. Production, sealed, hashes pushed. Then one reading of everything. No added runs, windows or draws.
 
