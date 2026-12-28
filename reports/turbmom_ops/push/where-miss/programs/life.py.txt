@@ -1,0 +1,42 @@
+# Step 3c: the flow's own two-time averages of X~ and Y (both less their part along pairs).  usage: life.py c s [s ..]
+import numpy as np, sys
+from lib import *; from draws import *
+from scipy.fft import rfft, irfft, next_fast_len
+DT=.05; G=16; PER=200; LAG=600
+def life(rho):                     # area up to the first |rho|<.01, and the age of 1/e
+    small=np.where(np.abs(rho)<.01)[0]; k=small[0] if len(small) else len(rho)-1
+    a=np.trapezoid(rho[:k+1],dx=DT); i=int(np.argmax(rho<np.exp(-1)))
+    e=DT*(i-1+(rho[i-1]-np.exp(-1))/(rho[i-1]-rho[i])); return a,e
+def measure(s,c):
+    A,n,F=case(s); NQ=len(QI)+1
+    def chunk(g): # group g: (PER, nsamp, 6)
+        raw=run(5,A,n,F,c,.01,40,200,PER,50000+1000*s+10*int(10*c)+g); u=np.frombuffer(raw,np.float32).astype(float).reshape(PER,-1,6); return u
+    Gm=np.zeros((NQ,NQ)); H=np.zeros((NQ,8)); S=[]
+    def feats(u):
+        v=u.reshape(-1,6); q=np.stack([np.ones(len(v))]+[v[:,i]*v[:,j] for i,j in QI],1)
+        return q, np.concatenate([Xf(v),c*Yf(A,v)],1)
+    cache=[chunk(g).astype(np.float32) for g in range(G)]
+    for g in range(G):
+        q,z=feats(cache[g].astype(float)); Gm+=q.T@q; H+=q.T@z
+    beta=np.linalg.solve(Gm,H); ac=[]
+    for g in range(G):
+        u=cache[g].astype(float); q,z=feats(u); r=(z-q@beta).reshape(PER,-1,8); ns=r.shape[1]; L=next_fast_len(ns+LAG)
+        acc=np.zeros((LAG,8))
+        for k in range(8):
+            f=rfft(r[:,:,k],L,axis=1); acc[:,k]=irfft((np.abs(f)**2).sum(0),L)[:LAG]/(ns-np.arange(LAG))/PER
+        ac.append(acc)
+    ac=np.array(ac)
+    def all_(m):
+        rho=m/m[0]; v=np.array([life(rho[:,k]) for k in range(8)]) # (8,2)
+        return np.concatenate([v[:4],v[4:],v[:4]/v[4:]])
+    v=all_(ac.mean(0)); jk=np.array([all_((ac.sum(0)-ac[i])/(G-1)) for i in range(G)])
+    se=np.sqrt((G-1)/G*((jk-jk.mean(0))**2).sum(0))
+    rho=ac.mean(0)/ac.mean(0)[0]
+    return v,se,n,rho
+if __name__=="__main__":
+    c=float(sys.argv[1])
+    for s in map(int,sys.argv[2:]):
+        v,se,n,rho=measure(s,c)
+        r=v[8:]; rs=se[8:]
+        print("net %d c %g | 1/N_t %s | life X area %s e-fold %s | life Y area %s e-fold %s"%(s,c,np.round(1/N3(n),3),np.round(v[:4,0],3),np.round(v[:4,1],3),np.round(v[4:8,0],3),np.round(v[4:8,1],3)))
+        print("   r=X/Y by trio: area %s se %s | e-fold %s se %s | most negative rho X %.3f Y %.3f"%(np.round(r[:,0],3),np.round(rs[:,0],3),np.round(r[:,1],3),np.round(rs[:,1],3),rho[:,:4].min(),rho[:,4:].min()),flush=True)

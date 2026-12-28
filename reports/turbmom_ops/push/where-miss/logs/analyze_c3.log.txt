@@ -1,0 +1,117 @@
+
+== net 0 c 3 | h 0.14932 se 0.11% | T [ 0.0025   0.05504 -0.0063  -0.00263] se [8.e-05 5.e-05 9.e-05 1.e-04] | E [2.0622 0.2711 0.3226 0.7304 0.4946 0.3192]
+MISS dh -1.17% se 0.11 (resolved) | trio error eT 4.74% se 0.36 | max|dE/E| 0.64% se 0.04
+  by trio dT/|T| % [27.78 -0.88 12.8  48.2 ] se [4.08 0.09 1.21 1.97] | share of exchange [0.04 0.83 0.1  0.04] | dE/E % [-0.05 -0.02 -0.64  0.48 -0.38  0.47]
+  cancelling, own energies: cancelling
+GIVEN R dh -5.96% se 0.47 | eT 8.23% se 0.51 | by trio [-5.31 -5.41 10.89 69.1 ] se [4.9  0.41 1.58 2.09]
+  cancelling, given R: not cancelling
+  feedback through R +4.79% (total -1.17): matters
+TRIOS ALONE N T [ 0.0037  0.0826 -0.0095 -0.004 ] | pairs part cS [ 0.0208  0.4714 -0.0403  0.0049] | rest [-0.0171 -0.3888  0.0308 -0.0088] | rest/|cS| % [ -82.01  -82.49   76.51 -180.9 ] se [0.97 0.07 0.43 4.5 ] | B's rest/|cS| % [ -82.97  -83.43   79.06 -125.  ]
+RATIO largest |dT|/se at r=1: 15.3 | best one r 1.301: 14.4 -> doesn't | dT/|T| % at best [ 6.61  6.53  0.17 66.64]
+  r making each trio exact by itself: [1.13 1.13 1.31 none] differ
+  control r=2: at r=1 366.9, best r 1.997: 1.1 -> explains
+  control r=1,2,1,2: at r=1 367.6, best r 1.933: 21.5 -> doesn't
+
+== net 1 c 3 | h 0.33880 se 0.10% | T [-0.00706  0.14451 -0.04923  0.02198] se [1.2e-04 1.7e-04 1.8e-04 8.0e-05] | E [1.3224 0.5025 0.3197 1.311  0.4323 0.312 ]
+MISS dh +5.59% se 0.11 (resolved) | trio error eT 8.53% se 0.11 | max|dE/E| 4.01% se 0.09
+  by trio dT/|T| % [56.22  4.12 16.72 -2.88] se [0.74 0.12 0.3  0.36] | share of exchange [0.03 0.65 0.22 0.09] | dE/E % [-2.86 -4.01 -3.22  3.48  2.78  3.45]
+  cancelling, own energies: no decision
+GIVEN R dh +19.21% se 0.35 | eT 22.33% se 0.25 | by trio [39.07 17.82 41.04 -2.27] se [2.55 0.32 0.47 0.56]
+  cancelling, given R: not cancelling
+  feedback through R -13.62% (total +5.59): matters
+TRIOS ALONE N T [-0.0106  0.2168 -0.0738  0.033 ] | pairs part cS [-0.0039  0.9216 -0.1976  0.0821] | rest [-0.0067 -0.7049  0.1238 -0.0492] | rest/|cS| % [-171.72  -76.48   62.63  -59.85] se [8.667e+01 6.000e-02 2.900e-01 2.500e-01] | B's rest/|cS| % [-65.55 -72.29  77.97 -60.76]
+RATIO largest |dT|/se at r=1: 67.9 | best one r 1.045: 65.5 -> doesn't | dT/|T| % at best [38.02 20.02 39.89 -0.57]
+  r making each trio exact by itself: [4.45 0.68 3.58 1.06] differ
+  control r=2: at r=1 318.8, best r 1.996: 1.0 -> explains
+  control r=1,2,1,2: at r=1 321.2, best r 1.815: 49.2 -> doesn't
+
+== net 2 c 3 | h 0.44589 se 0.07% | T [-0.09282  0.09113 -0.03737 -0.00684] se [2.2e-04 2.6e-04 2.1e-04 7.0e-05] | E [1.1082 0.7451 0.4895 1.1236 0.4323 0.3013]
+MISS dh +4.63% se 0.08 (resolved) | trio error eT 7.82% se 0.24 | max|dE/E| 3.86% se 0.06
+  by trio dT/|T| % [-10.63  -1.49  17.84  -4.56] se [0.26 0.28 0.46 1.06] | share of exchange [0.41 0.41 0.15 0.03] | dE/E % [-3.73  0.09  3.86  2.07 -0.93  0.86]
+  cancelling, own energies: no decision
+GIVEN R dh +17.79% se 0.30 | eT 20.35% se 0.28 | by trio [-24.55  10.91  28.85 -47.24] se [0.39 0.51 0.8  1.66]
+  cancelling, given R: not cancelling
+  feedback through R -13.16% (total +4.63): matters
+TRIOS ALONE N T [-0.1392  0.1367 -0.0561 -0.0103] | pairs part cS [-0.6882  0.6791 -0.1601 -0.0313] | rest [ 0.549  -0.5424  0.104   0.021 ] | rest/|cS| % [ 79.77 -79.87  64.98  67.23] se [0.06 0.09 0.34 0.4 ] | B's rest/|cS| % [ 74.81 -77.67  75.08  51.75]
+RATIO largest |dT|/se at r=1: 72.6 | best one r 0.795: 39.5 -> doesn't | dT/|T| % at best [-12.83   0.21  35.54 -34.88]
+  r making each trio exact by itself: [0.60 0.79 2.30 0.38] differ
+  control r=2: at r=1 172.5, best r 2.006: 1.5 -> explains
+  control r=1,2,1,2: at r=1 136.7, best r 1.387: 76.5 -> doesn't
+
+== net 11 c 3 | h 0.43770 se 0.15% | T [ 0.07554 -0.03266  0.02844 -0.08816] se [0.0002  0.00024 0.00022 0.00011] | E [0.963  0.733  0.5902 0.9811 0.8777 0.9135]
+MISS dh +1.59% se 0.15 (resolved) | trio error eT 6.73% se 0.24 | max|dE/E| 2.71% se 0.10
+  by trio dT/|T| % [ 0.55 14.69 20.59  4.38] se [0.26 0.62 0.94 0.11] | share of exchange [0.35 0.15 0.13 0.36] | dE/E % [-0.9   1.55 -1.37 -1.    0.42  2.71]
+  cancelling, own energies: cancelling
+GIVEN R dh +6.44% se 0.51 | eT 13.43% se 0.48 | by trio [ 5.74  8.87 51.11  9.28] se [0.64 1.65 2.24 0.31]
+  cancelling, given R: cancelling
+  feedback through R -4.85% (total +1.59): matters
+TRIOS ALONE N T [ 0.1609 -0.0459  0.0307 -0.1595] | pairs part cS [ 0.4718 -0.1529  0.2518 -0.5626] | rest [-0.3109  0.107  -0.2211  0.4031] | rest/|cS| % [-65.9   69.98 -87.83  71.65] se [0.19 0.73 0.18 0.1 ] | B's rest/|cS| % [-63.94  72.64 -81.6   74.28]
+RATIO largest |dT|/se at r=1: 29.0 | best one r 1.014: 27.2 -> doesn't | dT/|T| % at best [ 6.31  8.36 52.01  8.75]
+  r making each trio exact by itself: [0.87 1.26 0.40 1.26] differ
+  control r=2: at r=1 254.0, best r 2.004: 0.7 -> explains
+  control r=1,2,1,2: at r=1 252.5, best r 1.624: 81.2 -> doesn't
+
+== net 12 c 3 | h 0.21590 se 0.16% | T [-0.00509 -0.00217 -0.08644  0.00964] se [3.0e-05 1.7e-04 1.7e-04 9.0e-05] | E [0.3327 0.3107 0.6643 0.9    0.7014 2.0521]
+MISS dh +2.77% se 0.16 (resolved) | trio error eT 3.44% se 0.16 | max|dE/E| 0.85% se 0.08
+  by trio dT/|T| % [ 8.68 95.52 -1.03  0.13] se [0.53 0.35 0.2  0.92] | share of exchange [0.05 0.02 0.84 0.09] | dE/E % [ 0.02  0.85  0.06  0.7  -0.8  -0.11]
+  cancelling, own energies: not cancelling
+GIVEN R dh +6.43% se 0.40 | eT 8.00% se 0.36 | by trio [ 20.94 165.22  -1.07  26.36] se [1.92 2.22 0.39 2.96]
+  cancelling, given R: not cancelling
+  feedback through R -3.66% (total +2.77): matters
+TRIOS ALONE N T [-0.0053 -0.0044 -0.1682  0.0215] | pairs part cS [-0.0337  0.0478 -0.4751  0.142 ] | rest [ 0.0284 -0.0522  0.3069 -0.1205] | rest/|cS| % [  84.17 -109.28   64.59  -84.86] se [0.3  0.63 0.14 0.32] | B's rest/|cS| % [ 87.49 -93.95  64.21 -80.87]
+RATIO largest |dT|/se at r=1: 13.5 | best one r 0.885: 13.2 -> doesn't | dT/|T| % at best [ 25.57 158.75   3.63  19.55]
+  r making each trio exact by itself: [1.61 none 0.97 0.60] differ
+  control r=2: at r=1 152.0, best r 2.012: 0.9 -> explains
+  control r=1,2,1,2: at r=1 49.8, best r 1.205: 37.7 -> doesn't
+
+== net 13 c 3 | h 0.26623 se 0.13% | T [ 0.02802 -0.02089  0.01386 -0.08671] se [0.00015 0.00013 0.00018 0.00015] | E [0.385  0.5821 1.3048 0.5308 0.7478 0.7281]
+MISS dh +1.68% se 0.13 (resolved) | trio error eT 3.47% se 0.18 | max|dE/E| 2.36% se 0.08
+  by trio dT/|T| % [-4.47  3.13  0.76 -3.65] se [0.52 0.61 1.29 0.18] | share of exchange [0.19 0.14 0.09 0.58] | dE/E % [-1.11  1.37 -1.74  0.42 -0.46  2.36]
+  cancelling, own energies: cancelling
+GIVEN R dh +7.17% se 0.47 | eT 13.29% se 0.35 | by trio [-18.87   9.05  -0.66 -14.48] se [0.87 1.1  1.8  0.54]
+  cancelling, given R: no decision
+  feedback through R -5.49% (total +1.68): matters
+TRIOS ALONE N T [ 0.0386 -0.0491  0.0209 -0.1437] | pairs part cS [ 0.1631 -0.1297  0.1024 -0.6803] | rest [-0.1244  0.0806 -0.0814  0.5366] | rest/|cS| % [-76.31  62.17 -79.56  78.88] se [0.26 0.45 0.36 0.11] | B's rest/|cS| % [-80.78  65.59 -79.7   75.82]
+RATIO largest |dT|/se at r=1: 27.8 | best one r 0.940: 22.5 -> doesn't | dT/|T| % at best [-21.06  11.23  -3.41 -11.48]
+  r making each trio exact by itself: [1.61 1.28 1.01 0.73] differ
+  control r=2: at r=1 226.8, best r 2.014: 1.0 -> explains
+  control r=1,2,1,2: at r=1 224.1, best r 1.777: 41.4 -> doesn't
+
+== net 14 c 3 | h 0.22247 se 0.15% | T [-0.04409  0.03705  0.02989  0.03618] se [0.00019 0.00016 0.00014 0.00018] | E [0.9257 1.2853 0.6876 0.8059 0.7551 1.1894]
+MISS dh -2.18% se 0.15 (resolved) | trio error eT 3.04% se 0.25 | max|dE/E| 1.38% se 0.08
+  by trio dT/|T| % [ 3.06 -0.13 -3.91 -5.14] se [0.41 0.44 0.45 0.47] | share of exchange [0.31 0.25 0.19 0.26] | dE/E % [ 0.4   0.4  -0.04  0.01 -1.38 -0.01]
+  cancelling, own energies: not cancelling
+GIVEN R dh -7.38% se 0.59 | eT 8.64% se 0.49 | by trio [  5.19  -7.66  -9.67 -12.89] se [1.   0.53 1.53 1.18]
+  cancelling, given R: not cancelling
+  feedback through R +5.20% (total -2.18): matters
+TRIOS ALONE N T [-0.0711  0.0822  0.0436  0.0427] | pairs part cS [-0.3659  0.2961  0.139   0.2663] | rest [ 0.2948 -0.2139 -0.0954 -0.2237] | rest/|cS| % [ 80.56 -72.24 -68.64 -83.98] se [0.19 0.15 0.61 0.2 ] | B's rest/|cS| % [ 81.57 -74.37 -71.68 -86.05]
+RATIO largest |dT|/se at r=1: 13.8 | best one r 1.220: 3.4 -> no decision | dT/|T| % at best [-3.65  0.24 -1.86 -4.4 ]
+  r making each trio exact by itself: [1.13 1.21 1.28 1.34] do not differ by 1.5
+  control r=2: at r=1 81.3, best r 2.000: 0.9 -> explains
+  control r=1,2,1,2: at r=1 68.2, best r 1.397: 37.4 -> doesn't
+
+== net 15 c 3 | h 0.89872 se 0.13% | T [-0.06364 -0.02264  0.25072  0.15087] se [0.00031 0.00015 0.00035 0.0004 ] | E [0.7835 1.5542 1.0438 0.9924 0.7803 1.7403]
+MISS dh -0.15% se 0.13 (not resolved) | trio error eT 2.18% se 0.21 | max|dE/E| 1.91% se 0.11
+  by trio dT/|T| % [  4.08 -16.63  -1.14  -0.74] se [0.46 0.77 0.14 0.27] | share of exchange [0.14 0.05 0.52 0.29] | dE/E % [ 1.91  0.29  0.93 -1.01 -1.19  0.31]
+  cancelling, own energies: cancelling
+GIVEN R dh +0.24% se 0.41 | eT 4.88% se 0.25 | by trio [  2.94 -46.94  -3.49   1.19] se [0.95 1.12 0.42 0.55]
+  cancelling, given R: cancelling
+  feedback through R -0.39% (total -0.15): does not by the line
+TRIOS ALONE N T [-0.0975 -0.043   0.6188  0.2587] | pairs part cS [-0.4524 -0.121   2.3326  1.1143] | rest [ 0.3549  0.0781 -1.7137 -0.8556] | rest/|cS| % [ 78.45  64.51 -73.47 -76.79] se [0.24 0.46 0.12 0.12] | B's rest/|cS| % [ 79.09  47.86 -74.4  -76.51]
+RATIO largest |dT|/se at r=1: 50.2 | best one r 0.760: 36.7 -> doesn't | dT/|T| % at best [ 14.11 -31.86 -14.28 -10.27]
+  r making each trio exact by itself: [1.07 0.39 1.09 0.97] differ
+  control r=2: at r=1 226.6, best r 2.005: 1.7 -> explains
+  control r=1,2,1,2: at r=1 127.4, best r 1.306: 81.7 -> doesn't
+
+== net 16 c 3 | h 0.60217 se 0.10% | T [ 0.16653  0.08197 -0.17025  0.10747] se [0.00023 0.00017 0.00017 0.0002 ] | E [2.0574 1.7752 1.605  0.7345 0.9314 1.0445]
+MISS dh +1.13% se 0.10 (resolved) | trio error eT 3.12% se 0.09 | max|dE/E| 4.02% se 0.11
+  by trio dT/|T| % [ 3.42 -6.68  1.37 -2.57] se [0.14 0.19 0.1  0.18] | share of exchange [0.33 0.16 0.31 0.21] | dE/E % [-0.81  1.76  1.65 -4.02  2.98 -0.2 ]
+  cancelling, own energies: cancelling
+GIVEN R dh +7.08% se 0.35 | eT 13.62% se 0.24 | by trio [ 15.97 -36.65   4.12   6.86] se [0.47 0.78 0.35 0.64]
+  cancelling, given R: no decision
+  feedback through R -5.95% (total +1.13): matters
+TRIOS ALONE N T [ 0.2765  0.1213 -0.1631  0.1071] | pairs part cS [ 1.6716  0.4378 -1.0503  0.8536] | rest [-1.3951 -0.3165  0.8873 -0.7466] | rest/|cS| % [-83.46 -72.3   84.47 -87.46] se [0.07 0.4  0.06 0.09] | B's rest/|cS| % [-80.82 -82.45  85.11 -86.6 ]
+RATIO largest |dT|/se at r=1: 43.9 | best one r 1.058: 41.0 -> doesn't | dT/|T| % at best [ 18.92 -35.     1.61   9.67]
+  r making each trio exact by itself: [0.72 2.80 1.10 0.87] differ
+  control r=2: at r=1 349.7, best r 1.994: 0.7 -> explains
+  control r=1,2,1,2: at r=1 214.1, best r 1.330: 133.0 -> doesn't

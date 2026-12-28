@@ -1,0 +1,99 @@
+# Nets of six, form B (equation (6)) with a ratio r, and the exact series/Galerkin route in Hermite moments.
+import numpy as np, itertools, scipy.sparse as sp
+from scipy.sparse.linalg import spsolve
+from scipy.optimize import root
+TR=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+gx,gw=np.polynomial.hermite_e.hermegauss(6); gw=gw/gw.sum()
+Z=np.array(list(itertools.product(gx,repeat=6))); W=np.prod(np.array(list(itertools.product(gw,repeat=6))),1)
+QI=[(i,j) for i in range(6) for j in range(i,6)]
+Q=np.stack([np.ones(len(Z))]+[Z[:,i]*Z[:,j] for i,j in QI],1); PROJ=np.linalg.solve((Q*W[:,None]).T@Q,(Q*W[:,None]).T)
+def net(seed):
+    r=np.random.default_rng(seed); A=np.zeros((4,6))
+    for t,a in enumerate(TR):
+        v=r.normal(size=3); v-=v.mean(); v/=np.sqrt((v**2).sum()); A[t,list(a)]=v
+    return A,r
+def case(s):                       # nets 0-2: the page's; 11-16: the judge's
+    A,r=net(s)
+    if s<10: return A,np.ones(6)*.5,np.array([2.,.3,.3,1.,.3,.3])
+    F=np.exp(r.uniform(-1.5,1,6)); n=np.exp(r.uniform(-1.8,0,6)); return A,n,F
+def push(A,u):
+    o=np.zeros_like(u)
+    for t,(a,b,c) in enumerate(TR):
+        o[:,a]+=A[t,a]*u[:,b]*u[:,c]; o[:,b]+=A[t,b]*u[:,a]*u[:,c]; o[:,c]+=A[t,c]*u[:,a]*u[:,b]
+    return o
+def Xf(u): return np.stack([u[:,a]*u[:,b]*u[:,c] for a,b,c in TR],1)
+def Yf(A,u):
+    n=push(A,u); return np.stack([n[:,a]*u[:,b]*u[:,c]+u[:,a]*n[:,b]*u[:,c]+u[:,a]*u[:,b]*n[:,c] for a,b,c in TR],1)
+def parts(A,E):                    # R3, S = <Y>, Phi = <Y (Y - X b.X)>, Y less its part along pairs
+    u=Z*np.sqrt(E); x=Xf(u); Y=Yf(A,u); S=W@Y; Y=Y-Q@(PROJ@Y)
+    R3=np.array([E[a]*E[b]*E[c] for a,b,c in TR]); b=S/R3
+    return R3,S,((Y*W[:,None]).T)@(Y-x*(x@b)[:,None])
+def N3(n): return np.array([n[list(t)].sum() for t in TR])
+def theta(M,N,steps=1):            # M Th^2 + N Th = 1, followed up from M=0 by Newton
+    Th=np.diag(1/N); I=np.eye(4); lam=0.; dl=1./steps; Nm=np.diag(N)
+    while lam<1-1e-12:
+        l=min(1,lam+dl); T=Th.copy(); ok=False
+        for it in range(30):
+            G=l*M@T@T+Nm@T-I
+            if np.abs(G).max()<1e-12: ok=True; break
+            J=l*(np.kron(M,T.T)+np.kron(M@T,I))+np.kron(Nm,I)
+            T=T-np.linalg.solve(J,G.ravel()).reshape(4,4)
+        if ok and np.abs(T-Th).max()<.25*np.abs(Th).max(): Th=T; lam=l; dl*=1.6
+        else:
+            dl/=2
+            if dl<1e-5: return None
+    return Th
+def TB(A,E,n,c,r=1.):              # form B's trio averages at energies E, ratio r
+    R3,S,Phi=parts(A,E); q=np.sqrt(R3); Th=theta(c*c*Phi/np.outer(q,q)/r,N3(n))
+    return None if Th is None else c*q*(Th@(S/q))
+def solveB(A,n,F,c,r=1.):          # own energies: n(E-F) = c A^T T_B(E), followed up in c
+    y=np.log(F)
+    for cc in np.linspace(c/8,c,8):
+        def g(y):
+            T=TB(A,np.exp(y),n,cc,r)
+            return np.ones(6)*1e3 if T is None else (n*(np.exp(y)-F)-cc*A.T@T)
+        so=root(g,y,options=dict(xtol=1e-12)); y=so.x
+        if not np.abs(so.fun).max()<1e-7: return None,None
+    E=np.exp(y); return E,TB(A,E,n,c,r)
+def hand(A,T,c): return np.abs(c*A.T@T).sum()/2
+# ---- exact route: stationary Hermite moments m_al = <prod He_al(u/sqrt F)>
+def basis(Nmax):
+    span={tuple((sum(np.array([1 if i in t else 0 for i in range(6)])*k for t,k in zip(TR,ks)))%2) for ks in itertools.product((0,1),repeat=4)}
+    al=[a for a in itertools.product(range(Nmax+1),repeat=6) if 0<sum(a)<=Nmax and tuple(np.array(a)%2) in span] if Nmax<=12 else list(gen(Nmax,span))
+    return al
+def gen(Nmax,span):
+    def rec(pre,left,k):
+        if k==6:
+            if sum(pre) and tuple(x%2 for x in pre) in span: yield tuple(pre)
+            return
+        for v in range(left+1): yield from rec(pre+[v],left-v,k+1)
+    yield from rec([],Nmax,0)
+def system(A,n,F,Nmax):            # (n.al) m = c (M m + m1)
+    al=basis(Nmax); ix={a:i for i,a in enumerate(al)}; s=np.sqrt(F); rows=[];cols=[];vals=[]; m1=np.zeros(len(al))
+    D=np.array([np.dot(n,a) for a in al])
+    for i,a in enumerate(al):
+        for t,tr in enumerate(TR):
+            for p in tr:
+                if a[p]==0: continue
+                q,w=[x for x in tr if x!=p]; base=a[p]*A[t,p]*s[q]*s[w]/s[p]
+                b0=list(a); b0[p]-=1
+                for dq,cq in((1,1.),(-1,b0[q])):
+                    for dw,cw in((1,1.),(-1,b0[w])):
+                        if cq==0 or cw==0: continue
+                        b=b0.copy(); b[q]+=dq; b[w]+=dw
+                        if sum(b)==0: m1[i]+=base*cq*cw
+                        else:
+                            j=ix.get(tuple(b))
+                            if j is not None: rows.append(i);cols.append(j);vals.append(base*cq*cw)
+    M=sp.csr_matrix((vals,(rows,cols)),shape=(len(al),)*2)
+    pick=[ix[tuple(1 if i in t else 0 for i in range(6))] for t in TR], [ix[tuple(2 if i==a else 0 for i in range(6))] for a in range(6)]
+    return M,m1,D,pick
+def series(sys_,F,K):              # coefficients of T and E up to c^K
+    M,m1,D,(pt,pe)=sys_; m=m1/D; co=[m]
+    for k in range(2,K+1): m=(M@m)/D; co.append(m)
+    co=np.array(co); s=np.sqrt(F)
+    Tc=co[:,pt]*np.array([s[a]*s[b]*s[c] for a,b,c in TR]); Ec=co[:,pe]*F
+    return Tc,Ec
+def galerkin(sys_,F,c):
+    M,m1,D,(pt,pe)=sys_; m=spsolve((sp.diags(D)-c*M).tocsc(),c*m1); s=np.sqrt(F)
+    return m[pt]*np.array([s[a]*s[b]*s[c] for a,b,c in TR]), F*(1+m[pe])

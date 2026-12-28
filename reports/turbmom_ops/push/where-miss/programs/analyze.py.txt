@@ -1,0 +1,80 @@
+# Steps 1, 2, 3a, 3b, 3d and the must-fail controls, from the saved draws.  usage: analyze.py c
+import numpy as np, sys
+from scipy.optimize import minimize_scalar, brentq
+from lib import *
+NETS=(0,1,2,11,12,13,14,15,16); c=float(sys.argv[1])
+def jack(x): k=len(x); return np.sqrt((k-1)/k*((x-x.mean(0))**2).sum(0))
+def err(f,fine,coarse):            # value at the finer step; se = jackknife over groups + half step difference
+    v=f(fine.mean(0)); g=len(fine)
+    jk=np.array([f((fine.sum(0)-fine[i])/(g-1)) for i in range(g)])
+    return v,np.sqrt(jack(jk)**2+(.5*(v-f(coarse.mean(0))))**2)
+def best_r(diff,se):               # least largest |d|/se over one r
+    def m(lr):
+        d=diff(np.exp(lr)); return 1e9 if d is None else np.max(np.abs(d)/se)
+    g=np.linspace(np.log(.2),np.log(10),50); v=[m(x) for x in g]; i=int(np.argmin(v))
+    o=minimize_scalar(m,bounds=(g[max(i-1,0)],g[min(i+1,49)]),method='bounded',options=dict(xatol=1e-6))
+    return np.exp(o.x),o.fun
+def each_r(tb,T):
+    out=[]; grid=np.exp(np.linspace(np.log(.1),np.log(20),50)); vals=[tb(r) for r in grid]
+    for t in range(4):
+        d=np.array([np.nan if v is None else v[t]-T[t] for v in vals]); ro=[]
+        for i in range(len(grid)-1):
+            if d[i]*d[i+1]<0: ro.append(brentq(lambda r:tb(r)[t]-T[t],grid[i],grid[i+1],xtol=1e-5))
+        out.append(ro)
+    return out
+def rtxt(rs): return "["+" ".join("none" if not r else "/".join("%.2f"%x for x in r) for r in rs)+"]"
+def verdict(m0,mbest):
+    if m0<=2: return "nothing to explain"
+    return "explains" if mbest<=2 else "doesn't" if mbest>4 else "no decision"
+for s in NETS:
+    A,n,F=case(s); z=np.load('truth_%d_%g.npz'%(s,c)); fine,coarse=z['fine'],z['coarse']
+    T=lambda m:m[:4]; E=lambda m:m[4:]; hE=lambda m:np.abs(n*(F-m[4:])).sum()/2; w=c*np.abs(A).sum(1)/2
+    (Tv,Tse),(Ev,Ese),(h,hse)=err(T,fine,coarse),err(E,fine,coarse),err(hE,fine,coarse)
+    print("\n== net %d c %g | h %.5f se %.2f%% | T %s se %s | E %s"%(s,c,h,100*hse/h,np.round(Tv,5),np.round(Tse,5),np.round(Ev,4)))
+    EB,TBo=solveB(A,n,F,c)
+    if EB is None: print("B: no answer at its own energies")
+    else:
+        dh,dhse=err(lambda m:np.abs(n*(F-EB)).sum()/2/hE(m)-1,fine,coarse)
+        eT,eTse=err(lambda m:w@np.abs(TBo-m[:4])/(w@np.abs(m[:4])),fine,coarse)
+        dE,dEse=err(lambda m:np.abs(EB/m[4:]-1).max(),fine,coarse)
+        print("MISS dh %+.2f%% se %.2f (%s) | trio error eT %.2f%% se %.2f | max|dE/E| %.2f%% se %.2f"%(100*dh,100*dhse,"resolved" if abs(dh)>=4*dhse else "not resolved",100*eT,100*eTse,100*dE,100*dEse))
+        r_,rse=err(lambda m:(TBo-m[:4])/np.abs(m[:4]),fine,coarse)
+        print("  by trio dT/|T| %", np.round(100*r_,2),"se",np.round(100*rse,2),"| share of exchange",np.round(w*np.abs(Tv)/(w@np.abs(Tv)),2),"| dE/E %",np.round(100*(EB/Ev-1),2))
+        cl=lambda dh,eT,se: "cancelling" if eT>=.02 and eT>=2*abs(dh) and eT-abs(dh)>=4*se else "not cancelling" if eT<=1.5*abs(dh) or eT<.02 else "no decision"
+        print("  cancelling, own energies:",cl(dh,eT,eTse))
+    # at given R (jackknife: B recomputed at each group's energies)
+    def atR(m,key):
+        Tb=TB(A,m[4:],n,c); hT=hand(A,m[:4],c)
+        if key=='dh': return hand(A,Tb,c)/hT-1
+        if key=='eT': return w@np.abs(Tb-m[:4])/(w@np.abs(m[:4]))
+        if key=='tr': return (Tb-m[:4])/np.abs(m[:4])
+        if key=='d': return Tb-m[:4]
+    dhR,dhRse=err(lambda m:atR(m,'dh'),fine,coarse); eR,eRse=err(lambda m:atR(m,'eT'),fine,coarse); tr,trse=err(lambda m:atR(m,'tr'),fine,coarse)
+    print("GIVEN R dh %+.2f%% se %.2f | eT %.2f%% se %.2f | by trio %s se %s"%(100*dhR,100*dhRse,100*eR,100*eRse,np.round(100*tr,2),np.round(100*trse,2)))
+    cl=lambda dh,eT,se: "cancelling" if eT>=.02 and eT>=2*abs(dh) and eT-abs(dh)>=4*se else "not cancelling" if eT<=1.5*abs(dh) or eT<.02 else "no decision"
+    print("  cancelling, given R:",cl(dhR,eR,eRse))
+    if EB is not None:
+        fb=dh-dhR; print("  feedback through R %+.2f%% (total %+.2f): %s"%(100*fb,100*dh,"matters" if abs(fb)>=.5*abs(dh) and abs(fb)>=4*np.hypot(dhse,dhRse) else "does not by the line"))
+    # trios alone
+    def rest(m,key):
+        S=parts(A,m[4:])[1]; rs=N3(n)*m[:4]-c*S
+        return rs/np.abs(c*S) if key=='rel' else rs
+    rv,rse=err(lambda m:rest(m,'rel'),fine,coarse); S=parts(A,Ev)[1]; TbR=TB(A,Ev,n,c)
+    print("TRIOS ALONE N T %s | pairs part cS %s | rest %s | rest/|cS| %% %s se %s | B's rest/|cS| %% %s"%(np.round(N3(n)*Tv,4),np.round(c*S,4),np.round(N3(n)*Tv-c*S,4),np.round(100*rv,2),np.round(100*rse,2),np.round(100*(N3(n)*TbR-c*S)/np.abs(c*S),2)))
+    # ratio r at given R
+    def dv(m,r):
+        Tb=TB(A,m[4:],n,c,r); return None if Tb is None else Tb-m[:4]
+    d1,d1se=err(lambda m:dv(m,1.),fine,coarse)
+    rb,mb=best_r(lambda r:dv(fine.mean(0),r),d1se)
+    db,dbse=err(lambda m:dv(m,rb),fine,coarse); rb,mb=best_r(lambda r:dv(fine.mean(0),r),dbse); db,dbse=err(lambda m:dv(m,rb),fine,coarse)
+    m0=np.max(np.abs(d1)/d1se); mb=np.max(np.abs(db)/dbse)
+    print("RATIO largest |dT|/se at r=1: %.1f | best one r %.3f: %.1f -> %s | dT/|T| %% at best %s"%(m0,rb,mb,verdict(m0,mb),np.round(100*db/np.abs(Tv),2)))
+    er=each_r(lambda r:TB(A,Ev,n,c,r),Tv); firsts=[r[0] for r in er if r]
+    print("  r making each trio exact by itself:",rtxt(er),"differ" if len(firsts)<4 or max(firsts)/min(firsts)>=1.5 else "do not differ by 1.5")
+    # controls on this net
+    rng=np.random.default_rng(100+s)
+    for name,rt in (("control r=2",[2,2,2,2]),("control r=1,2,1,2",[1,2,1,2])):
+        Ts=np.array([TB(A,Ev,n,c,r)[t] for t,r in enumerate(rt)])+rng.normal(0,Tse)
+        rb,mb=best_r(lambda r:None if (x:=TB(A,Ev,n,c,r)) is None else x-Ts,Tse)
+        m0=np.max(np.abs(TB(A,Ev,n,c)-Ts)/Tse)
+        print("  %s: at r=1 %.1f, best r %.3f: %.1f -> %s"%(name,m0,rb,mb,verdict(m0,mb)))

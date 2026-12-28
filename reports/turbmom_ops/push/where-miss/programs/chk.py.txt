@@ -1,0 +1,8 @@
+import numpy as np, time
+from lib import *; from draws import *
+A,n,F=case(12)
+for seed,t0 in ((777,120),):
+    t=time.time(); out,_=truth(12,1,dt=.006,M=4000,groups=16,t0=t0,t1=t0+160,seed=seed)
+    f=out['fine'][:,4:]; h=np.array([np.abs(n*(e-F)).sum()/2 for e in f]); print("seed",seed,"t0",t0,"h %.5f se %.2f%%"%(np.abs(n*(f.mean(0)-F)).sum()/2,100*h.std(ddof=1)/4/h.mean()),np.round(f.mean(0),4),time.time()-t)
+for N in (10,12,14,16):
+    T,E=galerkin(system(A,n,F,N),F,1); print("galerkin N",N,"h %.5f"%(np.abs(n*(E-F)).sum()/2),np.round(E,4),np.round(T,5),flush=True)

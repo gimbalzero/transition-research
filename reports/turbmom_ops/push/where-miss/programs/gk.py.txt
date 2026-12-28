@@ -1,0 +1,8 @@
+import numpy as np
+from lib import *
+for c in (1,):
+  for s in (0,1,2,11,13,14,15,16):
+    A,n,F=case(s); z=np.load('truth_%d_%g.npz'%(s,c)); E=z['fine'][:,4:].mean(0); hd=np.abs(n*(E-F)).sum()/2; o=[]
+    for N in (12,14):
+        T,Eg=galerkin(system(A,n,F,N),F,c); o.append(np.abs(n*(Eg-F)).sum()/2)
+    print(s,c,"draws %.5f | moments N12 %.5f N14 %.5f"%(hd,*o),flush=True)

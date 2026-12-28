@@ -1,0 +1,6 @@
+# Control 3: draws' route at c = 0: T within 4 se of zero
+import numpy as np
+from lib import *; from draws import *
+for s in (0,1,2,11,12,13,14,15,16):
+    out,_=truth(s,0,dt=.006,M=8000,groups=16,t0=40,t1=200,seed=9000+s); g=out['fine'][:,:4]
+    T=g.mean(0); se=g.std(0,ddof=1)/4; print(s,"T/se",np.round(T/se,2),"se",se.max())

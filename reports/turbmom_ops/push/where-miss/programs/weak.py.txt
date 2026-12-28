@@ -1,0 +1,28 @@
+# Step 4 and a weak-coupling look at r: the exact series (moments, no draws) against B.
+import numpy as np
+from lib import *
+from scipy.optimize import brentq
+def per_trio_r(A,n,E,c,T):
+    out=[]; grid=np.exp(np.linspace(np.log(.2),np.log(8),40))
+    vals=[TB(A,E,n,c,r) for r in grid]
+    for t in range(4):
+        d=np.array([np.nan if v is None else v[t]-T[t] for v in vals]); roots=[]
+        for i in range(len(grid)-1):
+            if d[i]*d[i+1]<0: roots.append(brentq(lambda r:TB(A,E,n,c,r)[t]-T[t],grid[i],grid[i+1],xtol=1e-6))
+        out.append(np.round(roots,4).tolist())
+    return out
+for s in (0,1,2,11,12,13,14,15,16):
+    A,n,F=case(s); sy=system(A,n,F,15)
+    Tc,Ec=series(sy,F,13); res={}
+    w0=np.abs(A).sum(1)/2
+    for c in (.025,.05,.1,.2):
+        p=c**np.arange(1,14); T=p@Tc; E=F+p@Ec
+        err=[np.abs(p[k]*Tc[k]).max()/np.abs(T).max() for k in (10,12)]
+        h=np.abs(n*(E-F)).sum()/2
+        EB,TBo=solveB(A,n,F,c); TR_=TB(A,E,n,c)
+        hR=hand(A,TR_,c); hT=hand(A,T,c); w=c*w0
+        res[c]=(np.abs(n*(EB-F)).sum()/2/h-1, hR/hT-1, w@np.abs(TR_-T)/(w@np.abs(T)), np.abs(EB/E-1).max())
+        print(s,c,"tail %.0e | dh %+.2e | at given R: dh %+.2e eT %.2e | max|dE/E| %.1e"%((max(err),)+res[c]),flush=True)
+    for a,b in ((.025,.05),(.05,.1),(.1,.2)):
+        print(s,"power",a,b,np.round([np.log2(abs(res[b][k]/res[a][k])) for k in range(4)],3))
+    c=.025; p=c**np.arange(1,14); print(s,"n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025:",per_trio_r(A,n,F+p@Ec,c,p@Tc),flush=True)

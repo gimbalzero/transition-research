@@ -1,0 +1,63 @@
+# Draws of the exact flow, two steps driven by the same noise (C, compiled on first use). Value: finer step.
+import numpy as np, subprocess, os, sys
+from lib import *
+CSRC=r'''
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+static uint64_t s[4];
+static inline uint64_t rotl(const uint64_t x,int k){return (x<<k)|(x>>(64-k));}
+static uint64_t next(void){uint64_t r=rotl(s[0]+s[3],23)+s[0],t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rotl(s[3],45);return r;}
+static inline double unif(void){return (next()>>11)*0x1.0p-53;}
+static void normals(double*z,int m){for(int i=0;i<m;i+=2){double a,b,r;do{a=2*unif()-1;b=2*unif()-1;r=a*a+b*b;}while(r>=1||r==0);double f=sqrt(-2*log(r)/r);z[i]=a*f;z[i+1]=b*f;}}
+static const int TR[4][3]={{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static double A[4][6],c,n[6],F[6];
+static inline void g(const double*u,double*o){for(int a=0;a<6;a++)o[a]=0;
+ for(int t=0;t<4;t++){int i=TR[t][0],j=TR[t][1],k=TR[t][2];o[i]+=c*A[t][i]*u[j]*u[k];o[j]+=c*A[t][j]*u[i]*u[k];o[k]+=c*A[t][k]*u[i]*u[j];}}
+static inline void step(double*u,double dt,const double*e,const double*dW){double k[6],v[6],k2[6];g(u,k);for(int a=0;a<6;a++)v[a]=(u[a]+dt*k[a])*e[a];g(v,k2);for(int a=0;a<6;a++)u[a]=u[a]*e[a]+dt/2*(k[a]*e[a]+k2[a])+dW[a];}
+/* stats per group: 4 trios, 6 squares; controls: martingales of X_t and u_a^2 */
+int main(int argc,char**argv){
+ /* mode dt t0 t1 M seed c A(24) n(6) F(6) */
+ int mode=atoi(argv[1]);double dt=atof(argv[2]),t0=atof(argv[3]),t1=atof(argv[4]);int M=atoi(argv[5]);uint64_t seed=strtoull(argv[6],0,10);c=atof(argv[7]);
+ int p=8;for(int t=0;t<4;t++)for(int a=0;a<6;a++)A[t][a]=atof(argv[p++]);for(int a=0;a<6;a++)n[a]=atof(argv[p++]);for(int a=0;a<6;a++)F[a]=atof(argv[p++]);
+ uint64_t z=seed*0x9E3779B97F4A7C15ULL+12345;for(int i=0;i<4;i++){z+=0x9E3779B97F4A7C15ULL;uint64_t y=z;y=(y^(y>>30))*0xBF58476D1CE4E5B9ULL;y=(y^(y>>27))*0x94D049BB133111EBULL;s[i]=y^(y>>31);}
+ double eh[6],qh[6],e2[6],h=dt/2;for(int a=0;a<6;a++){eh[a]=exp(-n[a]*h);qh[a]=sqrt(F[a]*(1-eh[a]*eh[a]));e2[a]=eh[a]*eh[a];}
+ long n0=lround(t0/dt),n1=lround(t1/dt);
+ for(int m=0;m<M;m++){
+  double uf[6],uc[6],z1[12],acc[2][20]={{0}};
+  normals(z1,6);for(int a=0;a<6;a++)uf[a]=uc[a]=sqrt(F[a])*z1[a];
+  for(long st=0;st<n1;st++){
+   normals(z1,12);double w1[6],w2[6],wc[6];for(int a=0;a<6;a++){w1[a]=qh[a]*z1[a];w2[a]=qh[a]*z1[a+6];wc[a]=eh[a]*w1[a]+w2[a];}
+   if(mode>0){ /* series: fine step only, write u every mode*dt after t0 */
+     step(uf,h,eh,w1);step(uf,h,eh,w2);if(st>=n0&&(st-n0)%mode==0){float o[6];for(int a=0;a<6;a++)o[a]=uf[a];fwrite(o,4,6,stdout);}continue;}
+   int on=st>=n0;
+   for(int lev=0;lev<3;lev++){
+     double*u=lev<2?uf:uc;const double*w=lev==0?w1:lev==1?w2:wc;double*S=acc[lev<2?0:1];double wt=lev<2?.5:1.;
+     if(on){ /* statistics and controls at the start of the step */
+      for(int t=0;t<4;t++){int i=TR[t][0],j=TR[t][1],k=TR[t][2];S[t]+=wt*u[i]*u[j]*u[k];S[10+t]+=u[j]*u[k]*w[i]+u[i]*u[k]*w[j]+u[i]*u[j]*w[k];}
+      for(int a=0;a<6;a++){S[4+a]+=wt*u[a]*u[a];S[14+a]+=2*u[a]*w[a];}}
+     step(u,lev<2?h:dt,lev<2?eh:e2,w);
+   }
+  }
+  if(mode==0){for(int l=0;l<2;l++){for(int i=0;i<20;i++)acc[l][i]/=(i<10?(double)(n1-n0):1.);fwrite(acc[l],8,20,stdout);}}
+ }
+ return 0;}
+'''
+def exe():
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),os.environ.get("DBIN","draws_bin"))
+    if not os.path.exists(p):
+        open(p+'.c','w').write(CSRC); subprocess.check_call(['gcc','-O3','-march=native','-o',p+str(os.getpid()),p+'.c','-lm']); os.replace(p+str(os.getpid()),p)
+    return p
+def run(mode,A,n,F,c,dt,t0,t1,M,seed):
+    args=[exe(),str(mode),repr(dt),repr(t0),repr(t1),str(M),str(seed),repr(float(c))]+[repr(float(x)) for x in list(A.ravel())+list(n)+list(F)]
+    return subprocess.run(args,capture_output=True,check=True).stdout
+def control(D):                    # D: (M,20). Remove the best combination of the zero-mean martingales, per quantity
+    y=D[:,:10]; z=D[:,10:]; zc=z-z.mean(0); beta=np.linalg.lstsq(zc,y-y.mean(0),rcond=None)[0]; return y-z@beta
+def truth(s,c,dt=None,t0=40,t1=240,M=4000,groups=16,seed=None):
+    A,n,F=case(s); dt=dt or (.02 if c<2 else .01)
+    D=np.frombuffer(run(0,A,n,F,c,dt,t0,t1,M,seed if seed is not None else 1000*s+int(10*c)+1)).reshape(M,2,20)
+    out={}
+    for l,key in enumerate(('fine','coarse')):
+        Y=control(D[:,l]); g=Y.reshape(groups,-1,10).mean(1); out[key]=g
+    return out,control(D[:,0]).std(0)/D[:,0,:10].std(0)

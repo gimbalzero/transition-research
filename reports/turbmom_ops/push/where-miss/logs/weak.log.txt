@@ -1,0 +1,72 @@
+0 0.025 tail 4e-13 | dh -4.80e-04 | at given R: dh -4.81e-04 eT 4.98e-04 | max|dE/E| 5.9e-07
+0 0.05 tail 4e-10 | dh -1.88e-03 | at given R: dh -1.89e-03 eT 1.96e-03 | max|dE/E| 9.1e-06
+0 0.1 tail 5e-07 | dh -6.89e-03 | at given R: dh -7.05e-03 eT 7.29e-03 | max|dE/E| 1.3e-04
+0 0.2 tail 5e-04 | dh -2.05e-02 | at given R: dh -2.24e-02 eT 2.30e-02 | max|dE/E| 1.3e-03
+0 power 0.025 0.05 [1.967 1.974 1.973 3.95 ]
+0 power 0.05 0.1 [1.875 1.901 1.899 3.807]
+0 power 0.1 0.2 [1.575 1.666 1.659 3.347]
+0 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.3331], [1.3328], [1.3341], [1.3341]]
+1 0.025 tail 5e-13 | dh -2.14e-04 | at given R: dh -2.14e-04 eT 2.26e-04 | max|dE/E| 3.4e-07
+1 0.05 tail 5e-10 | dh -8.36e-04 | at given R: dh -8.40e-04 eT 8.88e-04 | max|dE/E| 5.2e-06
+1 0.1 tail 5e-07 | dh -3.07e-03 | at given R: dh -3.12e-03 eT 3.30e-03 | max|dE/E| 7.4e-05
+1 0.2 tail 5e-04 | dh -8.85e-03 | at given R: dh -9.62e-03 eT 1.02e-02 | max|dE/E| 7.8e-04
+1 power 0.025 0.05 [1.967 1.972 1.973 3.956]
+1 power 0.05 0.1 [1.874 1.893 1.895 3.831]
+1 power 0.1 0.2 [1.53  1.623 1.632 3.395]
+1 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.3333], [1.3317], [1.333], [1.3343]]
+2 0.025 tail 1e-14 | dh -7.60e-05 | at given R: dh -7.60e-05 eT 8.26e-05 | max|dE/E| 6.1e-08
+2 0.05 tail 1e-11 | dh -3.00e-04 | at given R: dh -3.00e-04 eT 3.27e-04 | max|dE/E| 9.7e-07
+2 0.1 tail 1e-08 | dh -1.14e-03 | at given R: dh -1.15e-03 eT 1.25e-03 | max|dE/E| 1.5e-05
+2 0.2 tail 1e-05 | dh -3.62e-03 | at given R: dh -3.69e-03 eT 4.15e-03 | max|dE/E| 1.8e-04
+2 power 0.025 0.05 [1.982 1.983 1.984 3.98 ]
+2 power 0.05 0.1 [1.926 1.931 1.936 3.917]
+2 power 0.1 0.2 [1.667 1.688 1.73  3.634]
+2 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.3299], [1.3317], [1.3329], [1.3169]]
+11 0.025 tail 4e-13 | dh -3.37e-04 | at given R: dh -3.38e-04 eT 5.05e-04 | max|dE/E| 5.7e-07
+11 0.05 tail 4e-10 | dh -1.32e-03 | at given R: dh -1.33e-03 eT 1.98e-03 | max|dE/E| 8.9e-06
+11 0.1 tail 4e-07 | dh -4.83e-03 | at given R: dh -4.99e-03 eT 7.32e-03 | max|dE/E| 1.3e-04
+11 0.2 tail 4e-04 | dh -4.76e-03 | at given R: dh -5.63e-03 eT 2.20e-02 | max|dE/E| 1.3e-03
+11 power 0.025 0.05 [1.967 1.977 1.971 3.956]
+11 power 0.05 0.1 [1.873 1.91  1.887 3.829]
+11 power 0.1 0.2 [-0.019  0.174  1.585  3.385]
+11 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.858], [1.6456], [1.7265], [0.5835]]
+12 0.025 tail 4e-13 | dh -4.06e-04 | at given R: dh -4.06e-04 eT 4.29e-04 | max|dE/E| 4.4e-07
+12 0.05 tail 4e-10 | dh -1.58e-03 | at given R: dh -1.59e-03 eT 1.68e-03 | max|dE/E| 6.9e-06
+12 0.1 tail 4e-07 | dh -5.77e-03 | at given R: dh -5.89e-03 eT 6.24e-03 | max|dE/E| 9.7e-05
+12 0.2 tail 4e-04 | dh -1.68e-02 | at given R: dh -1.82e-02 eT 1.92e-02 | max|dE/E| 9.9e-04
+12 power 0.025 0.05 [1.965 1.971 1.971 3.952]
+12 power 0.05 0.1 [1.866 1.889 1.889 3.817]
+12 power 0.1 0.2 [1.54  1.625 1.625 3.354]
+12 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.6058], [1.7501], [1.3542], [1.41]]
+13 0.025 tail 8e-13 | dh -2.59e-04 | at given R: dh -2.60e-04 eT 2.59e-04 | max|dE/E| 5.8e-07
+13 0.05 tail 8e-10 | dh -1.03e-03 | at given R: dh -1.03e-03 eT 1.03e-03 | max|dE/E| 9.1e-06
+13 0.1 tail 9e-07 | dh -3.94e-03 | at given R: dh -4.02e-03 eT 4.01e-03 | max|dE/E| 1.3e-04
+13 0.2 tail 1e-03 | dh -1.32e-02 | at given R: dh -1.47e-02 eT 1.46e-02 | max|dE/E| 1.5e-03
+13 power 0.025 0.05 [1.985 1.991 1.99  3.968]
+13 power 0.05 0.1 [1.94  1.964 1.961 3.874]
+13 power 0.1 0.2 [1.746 1.87  1.865 3.512]
+13 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.2076], [1.2719], [1.6527], [1.2598]]
+14 0.025 tail 3e-12 | dh -3.17e-04 | at given R: dh -3.17e-04 eT 3.40e-04 | max|dE/E| 5.7e-07
+14 0.05 tail 3e-09 | dh -1.24e-03 | at given R: dh -1.24e-03 eT 1.34e-03 | max|dE/E| 8.8e-06
+14 0.1 tail 3e-06 | dh -4.55e-03 | at given R: dh -4.62e-03 eT 5.00e-03 | max|dE/E| 1.2e-04
+14 0.2 tail 4e-03 | dh -1.33e-02 | at given R: dh -1.47e-02 eT 1.63e-02 | max|dE/E| 1.2e-03
+14 power 0.025 0.05 [1.967 1.972 1.974 3.951]
+14 power 0.05 0.1 [1.876 1.893 1.904 3.814]
+14 power 0.1 0.2 [1.55  1.671 1.707 3.315]
+14 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.0743], [1.3478], [3.1491], [1.3387]]
+15 0.025 tail 1e-12 | dh -2.38e-04 | at given R: dh -2.39e-04 eT 3.04e-04 | max|dE/E| 4.3e-07
+15 0.05 tail 1e-09 | dh -9.42e-04 | at given R: dh -9.45e-04 eT 1.20e-03 | max|dE/E| 6.7e-06
+15 0.1 tail 1e-06 | dh -3.59e-03 | at given R: dh -3.63e-03 eT 4.58e-03 | max|dE/E| 9.9e-05
+15 0.2 tail 1e-03 | dh -1.19e-02 | at given R: dh -1.26e-02 eT 1.53e-02 | max|dE/E| 1.1e-03
+15 power 0.025 0.05 [1.982 1.985 1.982 3.968]
+15 power 0.05 0.1 [1.93  1.943 1.931 3.875]
+15 power 0.1 0.2 [1.732 1.799 1.745 3.538]
+15 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[2.1619], [1.2444], [1.2845], [1.3149]]
+16 0.025 tail 8e-12 | dh -6.58e-04 | at given R: dh -6.60e-04 eT 5.78e-04 | max|dE/E| 2.2e-06
+16 0.05 tail 8e-09 | dh -2.50e-03 | at given R: dh -2.54e-03 eT 2.22e-03 | max|dE/E| 3.3e-05
+16 0.1 tail 9e-06 | dh -8.36e-03 | at given R: dh -8.79e-03 eT 7.69e-03 | max|dE/E| 3.8e-04
+16 0.2 tail 1e-02 | dh -2.59e-02 | at given R: dh -2.09e-02 eT 1.73e-02 | max|dE/E| 4.3e-03
+16 power 0.025 0.05 [1.929 1.943 1.943 3.885]
+16 power 0.05 0.1 [1.739 1.792 1.791 3.56 ]
+16 power 0.1 0.2 [1.634 1.25  1.166 3.498]
+16 n4/n3 per trio for eq losses 4/3; r making each trio exact at c=.025: [[1.0702], [1.4761], [1.6583], [2.1378]]
