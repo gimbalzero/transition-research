@@ -1,0 +1,53 @@
+"""Step 2 of page.md: total swirl energy E held, the stirring strength q found.  No flow data.
+sustain.py Re_tau outdir [--net Mx Mz nv] [--ages da nage nfft nodes] [--q0 frac] E1 E2 ...     (warm start from one E to the next)"""
+import sys, time, os, argparse
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+ap = argparse.ArgumentParser()
+ap.add_argument('Re', type=float); ap.add_argument('out'); ap.add_argument('E', type=float, nargs='+')
+ap.add_argument('--net', type=int, nargs=3, default=[2, 3, 7])
+ap.add_argument('--ages', type=float, nargs=4, default=[.02, 3000, 16383, 100])
+ap.add_argument('--itmax', type=int, default=120)
+a = ap.parse_args()
+Re, nu = a.Re, 1 / a.Re; assert Re < 100
+Mx, Mz, nv = a.net; da, nage, nfft, nodes = a.ages[0], int(a.ages[1]), int(a.ages[2]), int(a.ages[3])
+os.makedirs(a.out, exist_ok=True)
+tag = "Re%g_%dx%dx%d_da%g_n%d_m%d" % (Re, Mx, Mz, nv, da, nage, nodes)
+guard = RowGuard("pairs-between-walls-sustain")
+net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv, quarter=True); net.drop()
+ex = cp.Compact(net, rows=12)
+Q = np.array([np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+print("Re_tau %g: net %d x %d, %d rows, %d motions; ages %d x %g, %d nodes, transform %d" % (Re, Mx, Mz, net.K, net.d, nage, da, nodes, nfft), flush=True)
+G = C = None; U = .5 * Re * (1 - net.yL ** 2); dU = -Re * net.yL; q = 1.0
+for E in a.E:
+    done = os.path.join(a.out, tag + "_E%g.npz" % E)
+    if os.path.exists(done):
+        z = np.load(done); G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; U, dU, q = z['U'], z['dU'], float(z['q']); print(z['line'], flush=True); continue
+    t = time.time()
+    with guard.solve("plane", Re_tau=Re) as s:
+        R = cp.Wall(net, ex, nu, U, dU, da=da, nage=nage, nfft=nfft, Q=Q, q=q, nodes=nodes, energy=E)
+        if C is not None:                                   # warm start: the last state, its energy rescaled
+            f = E / R.E(C); C = [x * f for x in C]
+        g, c, info = R.solve(G, C, tol=2e-4, itmax=a.itmax, mix=.4, mean_mix=.3, nut=.1, save=os.path.join(a.out, tag + "_E%g.part.npz" % E),
+                             keep_every=600., work=a.out)
+        ub = .5 * np.sum(net.wL * R.U)
+        if g is None: s.failed(info['why'])
+        else: s.result(Re_tau=Re, Re_b=ub * Re)
+    if g is None:
+        print("E %g: NOT FOUND (%s) after %d turns, last q %.3g  %.0fs" % (E, info['why'], info['it'], info['q'], time.time() - t), flush=True); break
+    # the stirring that would hold the same E with no exchange, on the same mean
+    import scipy.linalg as sl
+    lin = sum(2 * net.mult[k] * np.trace(sl.solve_continuous_lyapunov(R.Lb[k][b], -R.Q[k][b])).real for k in range(net.K) for b in (0, 1))
+    line = ("E %g: %s q %.4g  (without exchange, same mean: %.4g; ratio %.3f)  U_bulk %.3f  int|uv| %.3f  lowest eigenvalue %.1e  early %.1e  "
+            "C at last age %.1e  turns %d, last change %.1e  %.0fs") % (E, "settled" if not info['why'] else "NOT SETTLED", R.q, E / lin, R.q * lin / E,
+            ub, np.sum(net.wL * np.abs(R.uv(c))), R.lowest(c), info['early'], max(np.abs(x[:, -1]).max() for x in c) / max(np.abs(x[:, 0]).max() for x in c),
+            info['it'], info['d'], time.time() - t)
+    print(line, flush=True)
+    G, C, U, dU, q = g, c, R.U, R.dU, R.q
+    np.savez(done, G0=G[0], G1=G[1], C0=C[0], C1=C[1], U=U, dU=dU, q=q, line=line)
+    if os.path.exists(os.path.join(a.out, tag + "_E%g.part.npz" % E)): os.remove(os.path.join(a.out, tag + "_E%g.part.npz" % E))
+    if info['why']: break
+guard.close()

@@ -1,0 +1,9 @@
+net 10 x 10, 120 waves, 64 motions, 53 heights, 80 node ages of 801: setup 3s  exchange 0.82 s an age  per-wave turn 2.75 s
+   a turn: exchange 65 s + waves 329 s = 0.11 h;  30 turns: 3.3 core hours
+   unknowns 0.6 GB; peak so far 2.2 GB (holds G, C, Sig, D at the nodes)
+net 13 x 13, 195 waves, 64 motions, 53 heights, 80 node ages of 801: setup 4s  exchange 1.38 s an age  per-wave turn 2.71 s
+   a turn: exchange 111 s + waves 529 s = 0.18 h;  30 turns: 5.3 core hours
+   unknowns 1.0 GB; peak so far 3.1 GB (holds G, C, Sig, D at the nodes)
+net 16 x 16, 288 waves, 64 motions, 53 heights, 80 node ages of 801: setup 7s  exchange 1.87 s an age  per-wave turn 2.74 s
+   a turn: exchange 150 s + waves 789 s = 0.26 h;  30 turns: 7.8 core hours
+   unknowns 1.5 GB; peak so far 4.3 GB (holds G, C, Sig, D at the nodes)

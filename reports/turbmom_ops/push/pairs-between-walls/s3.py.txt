@@ -1,0 +1,33 @@
+"""S3 of page.md: uneven ages against all ages, made-up stirred solves with the mean free.  s3.py Re_tau [node counts..]"""
+import sys, time, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+Re = float(sys.argv[1]); nu = 1 / Re
+case = {10: dict(da=.0125, nage=800, q=1.0, nut=0.0), 60: dict(da=.02, nage=4000, q=1e-4, nut=.1)}[int(Re)]
+counts = [None] + [int(a) for a in sys.argv[2:]]
+guard = RowGuard("pairs-between-walls-s3")
+net = walls.Net(1.0, 2.0, 2, 2, 6, 6, cut=1.0, quarter=True); net.drop()
+Q = np.array([case['q'] * np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+print("Re_tau %g: %d waves, %d motions, ages %d x %g, stirring %g" % (Re, net.K, net.d, case['nage'], case['da'], case['q']), flush=True)
+base = None
+for m in counts:
+    t = time.time()
+    with guard.solve("plane", Re_tau=Re) as s:
+        R = cp.Wall(net, cp.Compact(net, rows=12), nu, .5 * Re * (1 - net.yL ** 2), -Re * net.yL, da=case['da'], nage=case['nage'], nfft=2047 if Re < 20 else 16383,
+                    Q=Q, q=1.0, nodes=m)
+        G, C, info = R.solve(tol=1e-7, itmax=150, mean_mix=.5, nut=case['nut'])
+        if G is None or info['why']:
+            s.failed(info['why']); print("   nodes", R.M, info, flush=True); continue
+        ub = .5 * np.sum(net.wL * R.U); s.result(Re_tau=Re, Re_b=ub * Re)
+    got = dict(E=R.E(C), uv=np.sum(net.wL * np.abs(R.uv(C))), Ub=ub, U=R.U)
+    if base is None:
+        base = got
+        print("   all %d ages: %d turns, E %.6f  int|uv| %.6f  U_bulk %.5f (laminar %.4f)  exchange/linear: share of stress in U_bulk %.3f;  early %.1e; lowest eigenvalue %.1e  %.0fs"
+              % (R.M, info['it'], got['E'], got['uv'], ub, Re / 3, 1 - ub / (Re / 3), info['early'], R.lowest(C), time.time() - t), flush=True)
+    else:
+        print("   %3d node ages: %d turns  E %+.2e  uv %+.2e  U_bulk %+.2e  U(y) %.2e   %.0fs" % (R.M, info['it'], got['E'] / base['E'] - 1,
+              got['uv'] / base['uv'] - 1, got['Ub'] / base['Ub'] - 1, np.abs(got['U'] - base['U']).max() / np.abs(base['U']).max(), time.time() - t), flush=True)
+guard.close()

@@ -1,0 +1,6 @@
+Re_tau 10: 5 waves, 12 motions, ages 800 x 0.0125, stirring 1
+   all 801 ages: 20 turns, E 15.779967  int|uv| 0.310430  U_bulk 2.58248 (laminar 3.3333)  exchange/linear: share of stress in U_bulk 0.225;  early 1.8e-04; lowest eigenvalue 4.4e-03  31s
+    40 node ages: 20 turns  E +6.40e-07  uv +4.36e-07  U_bulk -1.25e-07  U(y) 1.98e-07   7s
+    60 node ages: 20 turns  E -4.11e-07  uv -2.37e-07  U_bulk +8.65e-08  U(y) 1.32e-07   6s
+    80 node ages: 20 turns  E -1.28e-07  uv -2.17e-07  U_bulk +9.91e-09  U(y) 2.14e-08   8s
+   120 node ages: 21 turns  E -5.44e-08  uv +1.04e-08  U_bulk +3.23e-08  U(y) 5.32e-08   9s

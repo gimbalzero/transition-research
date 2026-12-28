@@ -1,0 +1,22 @@
+Re_tau 60: 5 waves, 12 motions, ages 800 x 0.01, stirring 0.01
+   nodes 801 {'it': 4, 'd': 9734532034.344393, 'early': 7.748508136596437, 'E': 455.7118410357389, 'q': 1.0, 'why': 'runs away'}
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:153: RuntimeWarning: overflow encountered in matmul
+  for j in range(1, s.na): top[j] = top[j - 1] @ E
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:153: RuntimeWarning: invalid value encountered in matmul
+  for j in range(1, s.na): top[j] = top[j - 1] @ E
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:237: RuntimeWarning: overflow encountered in cast
+  keep = lambda name, i, v: v.astype(np.float32).tofile(tmp / f'{name}{i}')          # read back in pieces, not held in memory
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:87: RuntimeWarning: invalid value encountered in matmul
+  A = (s.Zf[s.sout[n]] @ out[n]).reshape(Mz + 1, Px, np_).transpose(1, 0, 2).reshape(Px, -1)
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:88: RuntimeWarning: invalid value encountered in matmul
+  B = (s.Xf @ A).reshape(2, Mx + 1, Mz + 1, np_)
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:71: RuntimeWarning: overflow encountered in matmul
+  g = g + (Fy @ G[b][k, a]) @ s.E[k][b]
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:71: RuntimeWarning: invalid value encountered in matmul
+  g = g + (Fy @ G[b][k, a]) @ s.E[k][b]
+/home/user/transition-research/reports/turbmom_ops/push/pairs-between-walls/compact.py.txt:79: RuntimeWarning: overflow encountered in matmul
+  X = (s.Xi @ h).reshape(Px, Mz + 1, np_)
+   nodes 40 {'it': 3, 'd': nan, 'early': 0.0, 'E': nan, 'q': 1.0, 'why': 'runs away'}
+   nodes 60 {'it': 4, 'd': 1.2469557370750062e+26, 'early': 7.362395546883662, 'E': 695.4353643899476, 'q': 1.0, 'why': 'runs away'}
+   nodes 80 {'it': 4, 'd': 1.7513999470911696e+62, 'early': 2.3020567866109336, 'E': 576.4449696505419, 'q': 1.0, 'why': 'runs away'}
+   nodes 120 {'it': 8, 'd': 2.5651838258028086e+72, 'early': 4.829060548668927, 'E': -25710.398884097587, 'q': 1.0, 'why': 'runs away'}

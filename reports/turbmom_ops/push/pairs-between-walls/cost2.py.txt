@@ -1,0 +1,31 @@
+"""One core.  Exchange of one node age, one wave's share of a turn, and peak memory, on filled-in arrays (no solve).
+cost2.py Mx Mz nv [rows]"""
+import sys, time, resource
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+Mx, Mz, nv = map(int, sys.argv[1:4]); rows = int(sys.argv[4]) if len(sys.argv) > 4 else 6
+nodes = 80
+t = time.time()
+net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv, quarter=True); net.drop()
+ex = cp.Compact(net, rows=rows)
+U = 0.5 * (1 - net.yL ** 2); dU = -net.yL
+R = cp.Wall(net, ex, 0.1, U, dU, da=.005, nage=800, nfft=4095, nodes=nodes)
+setup = time.time() - t
+rng = np.random.default_rng(0)
+def made(na):
+    return [(rng.standard_normal((net.K, na, len(ib), len(ib))) + 0j) / net.d / 50 for ib in R.blocks]
+g = made(1); t = time.time(); ex.sums(g, g); tex = time.time() - t
+# the unknowns at the node ages, as a solve holds them, and one wave's turn
+G, C, S, D = made(R.M), made(R.M), made(R.M), made(R.M)
+class Given:
+    def sums(s, a, b): return S, D
+full_K = net.K; R.ex = Given(); net.K = 3
+t = time.time(); R.turn(G, C); tw = (time.time() - t) / 3
+net.K = full_K
+print("net %d x %d, %d waves, %d motions, %d heights, %d node ages of %d: setup %.0fs  exchange %.2f s an age  per-wave turn %.2f s" % (
+      Mx, Mz, net.K, net.d, len(net.wq), R.M, R.na, setup, tex, tw))
+turn = R.M * tex + net.K * tw
+print("   a turn: exchange %.0f s + waves %.0f s = %.2f h;  30 turns: %.1f core hours" % (R.M * tex, net.K * tw, turn / 3600, 30 * turn / 3600))
+u = 2 * sum(x.nbytes for x in G) / 1e9
+print("   unknowns %.1f GB; peak so far %.1f GB (holds G, C, Sig, D at the nodes)" % (u, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6))

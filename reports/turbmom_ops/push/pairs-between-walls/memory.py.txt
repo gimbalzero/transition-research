@@ -1,0 +1,28 @@
+"""peak memory of the solver's own arrays and mixing at full size, with the turn and the reference stood in for.
+memory.py Mx Mz nv scratchdir"""
+import sys, resource
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+Mx, Mz, nv = map(int, sys.argv[1:4])
+net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv, quarter=True); net.drop()
+ex = cp.Compact(net)
+U = .5 * (1 - net.yL ** 2)
+R = cp.Wall(net, ex, .1, U, -net.yL, da=.005, nage=800, nodes=80)
+rng = np.random.default_rng(0)
+
+
+def turn(G, C):
+    R.early = 0.
+    S, D = [np.ones_like(x) for x in G], [np.ones_like(x) for x in C]        # as large as Sig and D
+    Gn, Cn = [x * .5 for x in G], [x * .5 for x in C]
+    for x in Cn: x += 1e-3 * rng.random()
+    return Gn, Cn
+
+
+R.turn = turn
+made = [(np.ones((net.K, R.M, len(ib), len(ib))) + 0j) for ib in R.blocks]
+again = [x.copy() for x in made]
+start = (made, again); del made, again
+R.solve(*start, tol=0, itmax=7, free_mean=False, work=sys.argv[4], save=None)
+print("net %d x %d, %d motions, %d node ages: peak %.1f GB" % (Mx, Mz, net.d, R.M, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6))

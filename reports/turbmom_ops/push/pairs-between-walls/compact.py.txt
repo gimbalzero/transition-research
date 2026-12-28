@@ -224,7 +224,7 @@ class Wall:
         return G, C
 
     def solve(s, G=None, C=None, tol=1e-6, itmax=200, mix=.5, mean_mix=.5, depth=4, free_mean=True, verbose=False,
-              save=None, keep_every=900., work=None):
+              save=None, keep_every=900., work=None, nut=0.0):
         """Anderson mixing as before, its memory in single precision on disk (numerical; the fixed point is the same)."""
         if G is None: G, C = s.start()
         K, M = s.net.K, s.M
@@ -234,11 +234,18 @@ class Wall:
         tmp = Path(tempfile.mkdtemp(prefix='mix', dir=work))
         nU = len(s.net.yL) if free_mean else 0
         size = 2 * sum(sizes) + nU
-        hx = np.memmap(tmp / 'x', np.float32, 'w+', shape=(depth + 1, size)); hf = np.memmap(tmp / 'f', np.float32, 'w+', shape=(depth + 1, size))
+        keep = lambda name, i, v: v.astype(np.float32).tofile(tmp / f'{name}{i}')          # read back in pieces, not held in memory
+        take = lambda name, i, z: np.fromfile(tmp / f'{name}{i}', np.float32, z.stop - z.start, offset=4 * z.start).astype(float)
         used = []                                    # slots, oldest first
 
         def pack(G, C, U):
-            return np.concatenate([x.view(float).ravel() for x in G] + [x.view(float).ravel() / sc for x in C] + ([U] if free_mean else []))
+            v = np.empty(size); o = 0
+            for i, x in enumerate(list(G) + list(C)):
+                n = 2 * x.size; v[o:o + n] = x.view(float).ravel()
+                if i >= 2: v[o:o + n] /= sc
+                o += n
+            if free_mean: v[o:] = U
+            return v
 
         def unpack(v):
             out = []; o = 0
@@ -250,15 +257,15 @@ class Wall:
             z = np.load(save)
             G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; sc = float(z['sc']); it0 = int(z['it']); s.q = float(z['q'])
             if free_mean: s.setU(z['U'], z['dU'])
-            used = list(z['used']); n = len(used)
-            if n: hx[used] = z['hx']; hf[used] = z['hf']
+            used = [int(i) for i in z['used']]
+            for n, i in enumerate(used): keep('x', i, z['hx'][n]); keep('f', i, z['hf'][n])
         info = dict(why='turns do not settle', it=it0)
         for it in range(it0, itmax):
             qo = s.q
             Gn, Cn = s.turn(G, C)
             dm = 0.
             if free_mean:
-                Un, dUn = s.net.mean(s.uv(Cn), s.nu, s.U, s.dU)
+                Un, dUn = s.net.mean(s.uv(Cn), s.nu, s.U, s.dU, nut * (1 - s.net.yL ** 2) if nut else None)
                 dm = float(np.abs(Un - s.U).max() / max(np.abs(s.U).max(), 1e-30))
             d = max(max(np.abs(a - b).max() for a, b in zip(Cn, C)) / sc, max(np.abs(a - b).max() for a, b in zip(Gn, G)), dm)
             E = s.E(Cn)
@@ -266,31 +273,33 @@ class Wall:
             info = dict(it=it + 1, d=float(d), early=float(s.early), E=E, q=float(s.q), why='turns do not settle')
             if not np.isfinite(d) or d > 1e8: info['why'] = 'runs away'; G = C = None; break
             if d < tol and (s.energy is None or abs(s.q - qo) <= 10 * tol * max(abs(s.q), 1e-3)): G, C = Gn, Cn; info['why'] = ''; break
-            x = pack(G, C, s.U); f = pack(Gn, Cn, Un if free_mean else None) - x
+            x = pack(G, C, s.U); G = C = None
+            f = pack(Gn, Cn, Un if free_mean else None); f -= x; Gn = Cn = None
             slot = next(i for i in range(depth + 1) if i not in used)
-            hx[slot] = x; hf[slot] = f; used.append(slot)
+            keep('x', slot, x); keep('f', slot, f); used.append(slot)
             if len(used) > depth: used.pop(0)
-            beta = mix * np.ones(1)
-            step = beta * f
-            if free_mean: step[-nU:] = mean_mix * f[-nU:]
-            xn = x + step
+            xn = x + mix * f                                  # in pieces from here: no second copy of the memory
+            if free_mean: xn[size - nU:] = x[size - nU:] + mean_mix * f[size - nU:]
             if len(used) > 1 and it > 3:
-                cur = used[-1]; prev = used[:-1]
-                dF = [hf[cur].astype(float) - hf[i] for i in prev]; dX = [hx[cur].astype(float) - hx[i] for i in prev]
-                A = np.array([[a @ b for b in dF] for a in dF]); r = np.array([a @ f for a in dF])
-                gm = np.linalg.solve(A + 1e-10 * np.trace(A) * np.eye(len(A)), r)
-                for g_, a, b in zip(gm, dX, dF):
-                    xn -= g_ * a
-                    xn[:size - nU] -= g_ * mix * b[:size - nU]
-                    if free_mean: xn[-nU:] -= g_ * mean_mix * b[-nU:]
-                del dF, dX
-            G, C, U = unpack(xn)
+                cur = used[-1]; prev = used[:-1]; m = len(prev); A = np.zeros((m, m)); r = np.zeros(m)
+                pieces = [slice(o, min(o + (1 << 21), size)) for o in range(0, size, 1 << 21)]
+                for z in pieces:
+                    last_ = take('f', cur, z); dF = np.array([last_ - take('f', i, z) for i in prev])
+                    A += dF @ dF.T; r += dF @ f[z]
+                gm = np.linalg.solve(A + 1e-10 * np.trace(A) * np.eye(m), r)
+                for z in pieces:
+                    beta = np.where(np.arange(z.start, z.stop) < size - nU, mix, mean_mix)
+                    xc, fc = take('x', cur, z), take('f', cur, z)
+                    for g_, i in zip(gm, prev):
+                        xn[z] -= g_ * ((xc - take('x', i, z)) + beta * (fc - take('f', i, z)))
+            G, C, U = unpack(xn); x = f = None
             if free_mean:
                 co = np.polynomial.legendre.legfit(s.net.yL, U, nU - 1)
                 s.setU(U.copy(), np.polynomial.legendre.legval(s.net.yL, np.polynomial.legendre.legder(co)))
             if save and (time.time() - last > keep_every or it + 1 == itmax):
+                whole = lambda name: np.array([np.fromfile(tmp / f'{name}{i}', np.float32) for i in used])
                 np.savez(save + '.tmp.npz', G0=G[0], G1=G[1], C0=C[0], C1=C[1], sc=sc, it=it + 1, q=s.q, U=s.U, dU=s.dU,
-                         used=np.array(used, int), hx=hx[used], hf=hf[used])
+                         used=np.array(used, int), hx=whole('x'), hf=whole('f'))
                 os.replace(save + '.tmp.npz', save); last = time.time()
-        del hx, hf; shutil.rmtree(tmp)
+        shutil.rmtree(tmp)
         return G, C, info
