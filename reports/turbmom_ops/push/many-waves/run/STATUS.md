@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 11:31 UTC by this machine): part two restarted after a program fault (amendment_1.md), part three queued behind it; expected end about 4 h. Nothing of the pairs' misses read yet.
+Status (Amalswind, 2026-12-28 11:59 UTC by this machine): pair solves running, 27 of 130 jobs done, none failed; size 40 of part two in progress; expected end about 15:00 to 16:00. Odd: at sizes 4 and 10 the G R start often runs away where the other frozen start settles. No miss read yet.
