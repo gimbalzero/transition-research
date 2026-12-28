@@ -1,5 +1,111 @@
-# The term pairs leave out, on the pair solution (Herrad, rival 2)
+# The term pairs leave out, on the pair solution (Herrad, rival 2, 28 December 2026)
 
-**Status, 28 December, first push:** hand set written and counting check passed; size-4 numbers running; expected end about four hours from now. Odd: none yet.
+**Status:** hand set, counting and size 4 (first correction) done; self-consistent solve and size 10 running; expected end by 19:00 UTC. Odd: the first correction has the wrong sign for the gap.
 
-(draft; numbers follow)
+## Answer so far
+- The term is complete and counted. It is the known one-crossing correction of this expansion (Kraichnan's "vertex correction"), and our record already held it on small nets: "all inner vertices bare" (`push/three-swirl-answer`).
+- **It does not supply the gap.** At size 4 its first-order effect moves the flow's stress away from the exact value and moves the sign-scrambled twins' the other way.
+- It does remove most of the harm of a uniform slow ride (order V² cancels). That is a real gain over pairs.
+- As a final equation this route can't pass, on present evidence: more below.
+
+## 1. The set
+Lines: C(a), the two-time average; G(a), the answer. Corners: the coupling, one answered leg each. The pair closure is the memory's loss S = M G C M and the feeding D = ½ M C C M.
+The next order: **four corners x, y, z, w, every two joined by a line except x–y** (the outer legs). Each of y, z, w (for S), or z, w (for D, where x and y are both answered outside), has its answered leg on one of its lines: that line is G from it to the neighbour; every other line is C. No closed loop of answers.
+
+| | answered leg of | weight |
+|---|---|---|
+| S | y→z, z→x, w→x / w→y / w→z; y→z, z→w, w→x | 1 each (4 placings) |
+| D | z→x, w→x and z→y, w→y | ½ each |
+| D | z→x, w→y; z→x, w→z; z→y, w→z | 1 each |
+
+(z, w are unnamed; `diag.py.txt`.) Each corner carries M; times of z, w and y are integrated over.
+
+**Why this is all.** With Gaussian feeding and start, the self-energies are all two-line-irreducible graphs in full lines. With three-leg corners there is one with two corners (pairs) and one with four (the four corners all joined, one line cut). The other four-corner graph has doubled lines: it is a line inside a pair term, already there.
+
+**Energy, trio by trio (proof).** Feed the observed wave k with these: W = ∫(D G† + S C†). The graph is then: a corner x whose three lines are all unanswered toward it, and a triangle y, z, w. Every placing of answers in the triangle and on its three lines occurs exactly once, so what multiplies x's coupling is one number T for the trio, whichever of its three legs was "observed". The three couplings add to zero, so the exchange does.
+- The placings fall into four shapes of the answer tree into x (1, 3, 6, 6 members). Each shape keeps energy by itself (the lone star: D with z→x, w→x). So **energy alone does not force every member; the counting does.** Leaving out any other one breaks energy (`drop.log.txt`).
+- It holds only if every line, outer and inner, is the same function.
+
+## 2. Counting
+Made-up net of four swirls and four trios, unlike losses and feeding; exchange at fourth order in the coupling (`ex.py.txt`, `count.log.txt`).
+1. **All Wick contractions against the exact moment equations:** agree to 2·10⁻¹⁶. Only two graph shapes occur: the four-joined one (768 contractions) and the doubled-line one (864).
+2. **My placings against the four-joined part:** agree to 9·10⁻¹⁷, all four swirls. Leaving out any one placing shows at 10⁻².
+3. **The grid program** (`kern.c.txt`) goes to the same numbers as step² (`t_g2.py.txt`).
+4. **Real waves** (complex, three swirls) equal the same net in real swirls to 10⁻¹³ (`map.log.txt`).
+5. **A second, older program** (`ring.py`, frequency grid, other author) gives the same S and D: 10⁻⁴ at the finest step (`x.log.txt`).
+
+The doubled-line part equals the pair terms with a dressed line: standard, and checked to 10⁻⁶ by the judge of the three-swirl page.
+
+## 3. Exact demands
+(a) = evaluated on the solved pairs; (b) = in the equations, solved together.
+
+| Demand | (a) frozen and put back | (a) first order (linear response) | (b) |
+|---|---|---|---|
+| Energy trio by trio | **no** (old inner lines, new outer: second-order leak) | yes | yes (proof above) |
+| First slope; second derivative of G at 0 | kept: the term's S starts at 0 | same | same |
+| Possible averages | no proof | no proof; a first-order change can't be vouched for | no proof: feeding is not a square |
+| Equal energies | not tested | not tested | yes (one-temperature argument; net of six: off by 5·10⁻⁴, grid) |
+| Uniform ride | not tested | order V² cancels; V⁴ doesn't | same at weak ride |
+| Slow large carrier with strain | exact at fourth order in all couplings, carrier's included; nothing beyond | same | same |
+
+**Uniform ride, one trio, coupling 0.5** (`ride.log.txt`; exact exchange doesn't depend on V):
+
+| rms V | 0.25 | 0.5 | 1 | 2 |
+|---|---|---|---|---|
+| pairs | 0.970 | 0.900 | 0.744 | 0.539 |
+| with the term, first order | 0.998 | 0.986 | 0.924 | 0.772 |
+| with the term, solved | 0.998 | 0.989 | no solution found | no solution found |
+
+**Frozen-and-put-back is not one answer.** Followed in small steps of the term's weight, S4 flow goes to stress −0.985 (pairs −0.877); a coarse step jumps to another solution at −0.844 (`scan.py.txt`). I quote no number from it. Only first order and (b) are kept.
+
+## 4. Size 4 (first correction; grid 0.2 and 0.1 extrapolated; trio energy left over 0.1%)
+Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
+
+| | exact | pairs | pairs + first correction | change of its size |
+|---|---|---|---|---|
+| S flow | −0.810 | −0.877 | −0.888 | +0.010 (wrong way) |
+| S twin 1 | −0.825 | −0.877 | −0.862 | −0.016 |
+| S twin 2 | −0.832 | −0.877 | −0.875 | −0.003 |
+| U flow | −0.698 | −0.779 | −0.786 | +0.007 (wrong way) |
+| U twin 1 | −0.713 | −0.779 | −0.761 | −0.018 |
+| U twin 2 | −0.724 | −0.779 | −0.776 | −0.003 |
+
+- The draws want flow minus twin to be **smaller** in size by 0.015 to 0.03; the term makes it **larger** by 0.01 to 0.025.
+- **It does not vanish for the twin by itself.** Random signs cancel four-different-trio rings only on average; the same-trio and two-trio members have squared signs and stay.
+- Size of the term: 3 to 9% of the pairs' loss S; 8 to 16% of their exchange (gross). Energy: flow 16.12 → 16.30 (exact 14.99).
+- On the coarse grid alone the flow's change is +0.005, not +0.010 (`lin_raw.log.txt`): grid error matters at this level.
+
+## 5. Is the series settling?
+Small nets with exact answers (six swirls, four trios; `small.log.txt`; the older program; error in ln of the hand-down, twin/twin):
+
+| net, memory left | pairs | (a) frozen | (b) solved |
+|---|---|---|---|
+| 9001, ½ | +0.079 / +0.083 | −0.016 / −0.024 | −0.038 / −0.070 |
+| 9001, ⅓ | +0.104 / +0.105 | −0.062 / −0.046 | −0.093 / −0.136 |
+| 9002, ½ | +0.116 / +0.250 | none / −0.289 | none |
+| 9002, ⅓ | +0.145 / +0.264 | none | none |
+| 9003, ½ | +0.037 / +0.078 | −0.066 / −0.070 | −0.132 / −0.149 |
+| 9003, ⅓ | +0.021 / +0.115 | −0.027 / −0.056 | none / −0.379 |
+
+It overshoots: at weak coupling it is exact through fourth order, but at these strengths the correction is 1 to 2 times the pair error, and the next orders (the dressed corner, which the older page solved and found much nearer) have the opposite sign. **The series is not settling term by term.** On the flow the next order was not computed.
+
+## 6. Cost between walls (Re_tau 180)
+Measured in the box: 64 ms per wave assignment at step 0.1 (8208 assignments, 525 s, one core). Between walls (counts): about 224 waves × 2.4 × 150² partners = 1·10⁷ assignments, each dearer by (64 heights)⁴ = 2·10⁷: **about 4·10⁹ core hours per evaluation; line 30.**
+No cheap exact route found. The crossed graph is not a chain of products, so no fast wave sum. Sums of exponentials in age are a refinable limit but save less than 10. Low rank in height saves nothing at the ranks that would be exact. Sampling the wave sums is refinable, at most a few powers. Not shown closable.
+
+## 7. Choices
+| Choice | What forces it |
+|---|---|
+| This set of placings | the counting (section 2) |
+| Feeding and start Gaussian | **not forced** |
+| Stop after this order | **not forced**; section 5 says it is a bad place to stop |
+| (a) or (b) | **not forced**; (b) is the only one with both energy and a system of equations |
+| Which solution (frozen variant) | nothing: variant dropped |
+| First order as linear response, weight ±0.05 to 0.1 | definition of first order; weights checked for symmetry |
+| Age grid 0.2/0.1, last age 8 | numerical limits |
+| U's stirring 5·10⁻⁵ | taken over from the many-waves test |
+
+## 8. Verdict on the route
+**This route can't, because** the first term pairs leave out has, on this flow at size 4, the wrong sign for the gap; it doesn't vanish for the twin; it overshoots wherever it can be held against exact answers; and between walls it is about eight powers of ten over the line. What it is good for: it says the missing stress is not a matter of the next order, and that a slow ride's harm is partly repaired at fourth order.
+
+Not said: nothing about dressed corners (rival 1's matter or a joined one), other shears, walls, or sizes beyond those run.

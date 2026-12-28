@@ -1,0 +1,14 @@
+"""use (a) in the strict sense: first-order response of the solved pair equations to the crossed terms (conserving)."""
+import flow,mw,numpy as np,sys,json
+name,sg=sys.argv[1],int(sys.argv[2]);size=int(sys.argv[3]) if len(sys.argv)>3 else 4;raw=len(sys.argv)>4
+n,info,tri,P,Q,G,C=flow.base(name,size,0)
+if sg: n,info,tri,_,_=flow.setup(name,size,sg)
+z=np.load(f'once_{name}{size}_x{sg}.npz') if not raw else dict(np.load(f'out_{name}{size}_x{sg}_h0.2_T8.0.npz'),h=.2,T=8.);cr=flow.Crossed(tri,P,float(z['h']),float(z['T']));o={'S':z['S'],'D':z['D']};S2,D2=cr.total(o)
+W2,Ht,bad=flow.exchange(tri,P,cr,o,G,C);S1,D1=P.sums(G,C)
+r={}
+for lam in (0,.05,-.05):
+    n2,i2,t2,P2,Q2=flow.setup(name,size,sg);flow.with_extra(P2,S2,D2,lam)
+    g,c,_,i=P2.solve(G,C,Q=Q,tol=1e-8);x=flow.numbers(n,tri,P2,c,P2.W(g,c),Q);r[lam]=x
+d={k:(r[.05][k]-r[-.05][k])/.1 for k in ('uv','E')}
+print(f'{name}{size} x{sg}{" (h=.2 only)" if raw else ""} pairs uv {r[0]["uv"]:.5f} E {r[0]["E"]:.3f} | first correction uv {d["uv"]:+.5f} E {d["E"]:+.3f} | pairs+first uv {r[0]["uv"]+d["uv"]:.5f} E {r[0]["E"]+d["E"]:.3f}'
+ f' | trio energy sum {bad:.4f} | size: S2/S1 {np.abs(S2).max()/np.abs(S1).max():.3f}, exchange gross crossed/pairs {sum(abs(2*np.trace(W2[k]).real) for k in range(tri.K))/sum(abs(2*np.trace(P.W(G,C)[k]).real) for k in range(tri.K)):.3f}',flush=True)

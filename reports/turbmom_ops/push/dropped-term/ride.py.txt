@@ -1,0 +1,73 @@
+"""Exact demand, uniform slow ride: one trio (k1+k2+k3=0, complex, white stirring) carried by one Gaussian V, constant in time.
+Exact: the energies do not depend on rms(V) at all.  Closure: V is a 'wave' with a given average and no answer;
+its coupling is i k V, and it enters the crossed terms like any corner."""
+import numpy as np, cross
+kk=np.array([1.,.6,-1.6]);a=np.array([2.,-1.,-1.]);nu=np.ones(3);F=np.array([1.,.1,.1])
+neg=lambda w:6 if w==6 else (w+3)%6
+def couplings(c,v):
+    A={}
+    for k in range(3):
+        p,q=[x for x in range(3) if x!=k]
+        for s in (0,3):
+            A[(k+s,(p+3+s)%6,(q+3+s)%6)]=A[(k+s,(q+3+s)%6,(p+3+s)%6)]=np.full((1,1,1),c*a[k]/2+0j)
+            if v:
+                X=np.full((1,1,1),.5j*kk[k]*(-1 if s else 1));A[(k+s,6,k+s)]=A[(k+s,k+s,6)]=X
+    return A
+def solve(c,v,mode,h=.05,T=14.,verbose=False):
+    A=couplings(c,v);Nt=int(round(T/h));na=2*Nt+1;t=np.arange(na)*h;NF=2**int(np.ceil(np.log2(8*na)))
+    om=2*np.pi*np.fft.fftfreq(NF,h);g0=1/(-1j*om[:,None]+nu);G0=np.exp(-np.outer(t,nu));C0=G0*F
+    B={kd:cross.build(A,neg,kd,range(3),lambda k,p,q,num:k) for kd in 'SD'} if mode!='pairs' else None
+    def extra(G,C):
+        g=[G[:Nt+1+Nt,k].astype(complex)[:,None,None] for k in range(3)];g=g+[x.conj() for x in g]
+        cc=[C[:,k].astype(complex)[:,None,None] for k in range(3)];cc=cc+[x.conj() for x in cc]
+        g.append(np.zeros((na,1,1),complex));cc.append(np.full((na,1,1),v*v+0j))
+        out=[]
+        for kd in 'SD':
+            y=np.zeros((na,3))
+            if not len(B[kd]["wt"]): out.append(y);continue
+            o=cross.run(B[kd],g,cc,neg,h,Nt,Nt)
+            for i,k in enumerate(B[kd]['slots']): y[:Nt+1,k]+=o[i,:,0,0].real
+            if kd=='S': y[0]=0
+            out.append(y)
+        return out
+    def ft(f): return (np.fft.ifft(f,n=NF,axis=0)*NF-.5*f[0])*h
+    def inv(X): return np.fft.fft(X,axis=0)/(NF*h)
+    w=np.ones(na)*h;w[0]/=2;w[-1]/=2
+    def turn(G,C,ex):
+        S=np.zeros_like(G);D=np.zeros_like(G)
+        for k in range(3):
+            p,q=[x for x in range(3) if x!=k]
+            S[:,k]=c*c*a[k]*(a[p]*G[:,p]*C[:,q]+a[q]*G[:,q]*C[:,p]) - (v*kk[k])**2*G[:,k]
+            D[:,k]=c*c*a[k]**2*C[:,p]*C[:,q] + (v*kk[k])**2*C[:,k]
+        if ex is not None: S=S+ex[0];D=D+ex[1]
+        Sh=ft(S);Dh=ft(D);g=1/(-1j*om[:,None]+nu-Sh);Ch=np.abs(g)**2*(2*nu*F+2*Dh.real)
+        Gn=G0+inv(g-g0)[:na].real;ref=2*nu*F/(om[:,None]**2+nu**2);Cn=C0+inv(Ch-ref)[:na].real
+        Gn[0]=1
+        return Gn,Cn,S,D
+    def iterate(ex,G,C,mix=.5):
+        for it in range(600):
+            Gn,Cn,S,D=turn(G,C,ex);d=max(abs(Gn-G).max(),abs(Cn-C).max());G=G+mix*(Gn-G);C=C+mix*(Cn-C)
+            if not np.isfinite(d) or d>1e3: return None
+            if d<1e-8: return G,C,S,D
+        return None
+    r=iterate(None,G0.copy(),C0.copy())
+    if r is None: return None
+    if mode=='once': r=iterate(extra(r[0],r[1]),r[0],r[1])
+    if mode=='linear':
+        ex=extra(r[0],r[1]);lam=.02
+        ap=iterate([lam*e for e in ex],r[0],r[1]);b=iterate([-lam*e for e in ex],r[0],r[1])
+        if ap is None or b is None: return None
+        E=r[1][0]+(ap[1][0]-b[1][0])/(2*lam);return nu*(E-F),E
+    if mode=='solved':
+        G,C=r[0],r[1];ex=extra(G,C)
+        for it in range(150):
+            q=iterate(ex,G,C)
+            if q is None: return None
+            new=extra(q[0],q[1]);d=max(abs(new[0]-ex[0]).max(),abs(new[1]-ex[1]).max())/(c*c);G,C=q[0],q[1]
+            ex=[.7*e+.3*n for e,n in zip(ex,new)];r=q
+            if verbose: print(it,d)
+            if d<1e-5: break
+            if not d<1e3: return None
+        else: return None
+    if r is None: return None
+    E=r[1][0];return nu*(E-F),E

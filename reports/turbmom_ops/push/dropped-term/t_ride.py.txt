@@ -1,0 +1,10 @@
+import ride,numpy as np,sys
+c=.5
+print('one trio, coupling',c,'; exact exchange T of swirl 1 does not depend on rms V.  h=.05, T=14')
+for mode in ('pairs','linear','solved'):
+    base=None
+    for v in (0,.25,.5,1,2):
+        r=ride.solve(c,v,mode,h=.05,T=14)
+        if r is None: print(mode,v,'no solution',flush=True);continue
+        if base is None: base=r[0][0]
+        print(f'{mode:7s} rms V {v:4}: T = {r[0][0]:+.5f} {r[0][1]:+.5f} {r[0][2]:+.5f}  sum {r[0].sum():+.1e}  T1/T1(V=0) {r[0][0]/base:.3f}  energies {r[1].round(4)}',flush=True)

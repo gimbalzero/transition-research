@@ -1,0 +1,9 @@
+"""equal feeding (one temperature) and a made-up shear-free tetrahedron: pairs vs pairs+crossed, solved."""
+import sys; sys.path.insert(0,'.')
+from ring import *; from net import *
+A,n,_=net(9001);F=np.full(6,.5)
+S=Net(TR,A,n,F,Om=10.)
+c=2/np.sqrt(np.abs(A).max()*np.abs(Bt(A,np.array([.1,1,1,.1,.1,.1]))).max()/n.mean()**2)
+for ring,nm in ((0,'pairs'),(2,'crossed')):
+    r=S.solve(c,ring)
+    print(nm,'energies with equal feeding .5:',r['E'].round(4),'| max |C - .5 G| over ages %.1e'%max(abs(r['Ct'][:,:1500]-.5*r['Gt'][:,:1500]).max(1)),'converged',r['ok'],flush=True)

@@ -74,4 +74,4 @@ def numbers(n,tri,P,C,W,Q):
     neg=0.;pos=0.
     for k in range(P.K):
         f=P.ft(C[k]);S=f+f.conj().transpose(0,2,1);e=np.linalg.eigvalsh(S);neg+=-e[e<0].sum();pos+=e[e>0].sum()
-    return dict(uv=mw.uv_of(n,r),E=float(mw.E_of(r)),balance=float((lin+2*np.real(np.einsum('kaa->',W))+stir)/stir),min_eig_energy=float(ev),neg_spectrum=float(neg/pos))
+    return dict(uv=mw.uv_of(n,r),E=float(np.sum(mw.E_of(r))),balance=float((lin+2*np.real(np.einsum('kaa->',W))+stir)/stir),min_eig_energy=float(ev),neg_spectrum=float(neg/pos))

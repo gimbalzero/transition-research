@@ -1,0 +1,12 @@
+S4_x0 h 0.2 sec 65 trio energy sum, worst/largest 0.0620
+S4_x0 h 0.1 sec 526 trio energy sum, worst/largest 0.0118
+S4_x1 h 0.2 sec 64 trio energy sum, worst/largest 0.0853
+S4_x1 h 0.1 sec 518 trio energy sum, worst/largest 0.0161
+S4_x2 h 0.2 sec 74 trio energy sum, worst/largest 0.0644
+S4_x2 h 0.1 sec 537 trio energy sum, worst/largest 0.0121
+U4_x0 h 0.2 sec 62 trio energy sum, worst/largest 0.0441
+U4_x0 h 0.1 sec 606 trio energy sum, worst/largest 0.0090
+U4_x1 h 0.2 sec 65 trio energy sum, worst/largest 0.0676
+U4_x1 h 0.1 sec 586 trio energy sum, worst/largest 0.0138
+U4_x2 h 0.2 sec 63 trio energy sum, worst/largest 0.0464
+U4_x2 h 0.1 sec 582 trio energy sum, worst/largest 0.0091

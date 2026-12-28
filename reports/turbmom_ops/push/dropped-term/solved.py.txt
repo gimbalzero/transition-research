@@ -1,0 +1,25 @@
+"""use (b): crossed terms from the lines themselves, solved together with the pair terms. lam scales them (followed 0->1).
+Grid h=.2 each round plus the fixed difference (h=.1 extrapolated) - (h=.2) taken on the pair solution.  Saved each round."""
+import flow,mw,numpy as np,sys,json,os,time
+name,sg=sys.argv[1],int(sys.argv[2])
+n,info,tri,P,Q,G,C=flow.base(name,4,0)
+if sg: n,info,tri,_,_=flow.setup(name,4,sg)
+cr=flow.Crossed(tri,P,.2,8.0);z=np.load(f'once_{name}4_x{sg}.npz');raw=np.load(f'out_{name}4_x{sg}_h0.2_T8.0.npz')
+corr={k:z[k]-raw[k] for k in 'SD'}
+base=type(P).sums
+ck=f'solved_{name}4_x{sg}.npz';lam=0.;g,c=G,C;ex={k:raw[k]+corr[k] for k in 'SD'}
+for lam in (.25,.5,.65,.8,.9,1.0):
+    for it in range(30):
+        S2,D2=cr.total(ex);n2,i2,t2,P2,Q2=flow.setup(name,4,sg);flow.with_extra(P2,S2,D2,lam)
+        g1,c1,_,i=P2.solve(g,c,Q=Q,tol=1e-7,itmax=300)
+        if g1 is None: print('lam',lam,'no pair solution',i,flush=True);sys.exit()
+        g,c=g1,c1
+        new=cr(g,c);new={k:new[k]+corr[k] for k in 'SD'}
+        d=max(np.abs(new[k]-ex[k]).max()/np.abs(new[k]).max() for k in 'SD')
+        W=P.W(g,c)            # pair part alone
+        W2,Ht,bad=flow.exchange(tri,P,cr,new,g,c)
+        x=flow.numbers(n,tri,P,c,W+W2,Q)
+        print(f'lam {lam} round {it} change {d:.2e} uv {x["uv"]:.5f} E {x["E"]:.3f} balance {x["balance"]:.4f} trio {bad:.4f} negspec {x["neg_spectrum"]:.1e} mineig {x["min_eig_energy"]:.3f}',flush=True)
+        ex={k:(.6*ex[k]+.4*new[k]) for k in "SD"};np.savez(ck,lam=lam,it=it,G=g,C=c,**ex)
+        if d<5e-3: break
+        if not np.isfinite(d) or d>50: print('runs away');sys.exit()

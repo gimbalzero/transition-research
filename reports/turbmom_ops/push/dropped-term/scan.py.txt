@@ -1,0 +1,13 @@
+import flow,mw,numpy as np,sys,json
+name,sg=sys.argv[1],int(sys.argv[2])
+n,info,tri,P,Q,G,C=flow.base(name,4,0)
+if sg: n,info,tri,_,_=flow.setup(name,4,sg)
+z=np.load(f'once_{name}4_x{sg}.npz');cr=flow.Crossed(tri,P,float(z['h']),float(z['T']));S2,D2=cr.total({'S':z['S'],'D':z['D']})
+g,c=G,C
+for lam in ([float(x) for x in sys.argv[3:]] or (0,.1,.25,.5,.75,1.0)):
+    n2,i2,t2,P2,Q2=flow.setup(name,4,sg);flow.with_extra(P2,S2,D2,lam)
+    g,c,_,i=P2.solve(g,c,Q=Q,tol=1e-8)
+    if g is None: print(lam,i);break
+    W=P2.W(g,c);x=flow.numbers(n,tri,P2,c,W,Q)
+    lin=2*np.real(np.einsum('kab,kba->k',P2.L,c[:,0]))
+    print('lambda',lam,'uv %.5f E %.4f balance %.4f turns %d'%(x['uv'],x['E'],x['balance'],i['it']),flush=True)

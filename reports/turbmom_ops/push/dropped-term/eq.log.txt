@@ -1,0 +1,2 @@
+pairs energies with equal feeding .5: [0.5 0.5 0.5 0.5 0.5 0.5] | max |C - .5 G| over ages 3.2e-06 converged True
+crossed energies with equal feeding .5: [0.5001 0.4999 0.4995 0.4999 0.5001 0.5   ] | max |C - .5 G| over ages 5.1e-04 converged True

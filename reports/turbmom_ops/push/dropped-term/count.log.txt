@@ -1,0 +1,18 @@
+swirl 0: hierarchy W4=+8.435401205803113e-02  all Wick=+8.435401205803132e-02  diff 1.9e-16
+   Wick K4 part=+1.762462573039055e-02  placings=+1.762462573039050e-02  diff 4.5e-17;  ladder +6.672939e-02, other shapes 0; contractions {'K4': 768, 'ladder': 864, 'other': 0}  125s
+swirl 1: hierarchy W4=-5.929397942830477e-02  all Wick=-5.929397942830463e-02  diff 1.4e-16
+   Wick K4 part=-1.428852274777821e-02  placings=-1.428852274777812e-02  diff 9.0e-17;  ladder -4.500546e-02, other shapes 0; contractions {'K4': 768, 'ladder': 864, 'other': 0}  144s
+swirl 2: hierarchy W4=-4.625187870742564e-04  all Wick=-4.625187870742826e-04  diff 2.6e-17
+   Wick K4 part=+1.149245510030665e-03  placings=+1.149245510030678e-03  diff 1.2e-17;  ladder -1.611764e-03, other shapes 0; contractions {'K4': 768, 'ladder': 864, 'other': 0}  138s
+swirl 3: hierarchy W4=-2.459751384265211e-02  all Wick=-2.459751384265214e-02  diff 3.5e-17
+   Wick K4 part=-4.485348492643051e-03  placings=-4.485348492643043e-03  diff 8.7e-18;  ladder -2.011217e-02, other shapes 0; contractions {'K4': 768, 'ladder': 864, 'other': 0}  159s
+one placing left out (swirl 0), error of W4:
+  drop S 0 +2.156e-02
+  drop S 1 +6.835e-03
+  drop S 2 -2.016e-02
+  drop S 3 -1.524e-02
+  drop D 0 -2.712e-02
+  drop D 1 -3.771e-02
+  drop D 2 +4.823e-02
+  drop D 3 -8.117e-03
+  drop D 4 +1.410e-02
