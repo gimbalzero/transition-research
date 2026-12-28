@@ -1,0 +1,10 @@
+"""By hand: viscous part of S + Z in (6)-(8) of next-form, lasting partners, first order in nu, no main flow, over the ink's (nu q^2 kappa a^2). Compare p2.log, nu .005."""
+import numpy as np
+x,w=np.polynomial.legendre.leggauss(60);w=w/2
+for q in(.01,.3,.7,1.,1.5,3.,6.,50.):
+    m2=1+q*q+2*q*x;s=1-x*x
+    S=(q*q+2*q*x)*s*(1-q*x/2-q*q*s/m2);Z=-.5*(q*q-1)*(-q*x*s/2)*(1-2*(q*q+q*x)/m2)
+    print(q,'S %.3f  S+Z %.3f'%((w*S).sum()/(2*q*q/3),(w*(S+Z)).sum()/(2*q*q/3)))
+print('same with partners held (no decay of their own: q^2-1 -> -1 in Z)')
+for q in(.3,.7,1.,1.5,3.,6.):
+    m2=1+q*q+2*q*x;s=1-x*x;S=(q*q+2*q*x)*s*(1-q*x/2-q*q*s/m2);Z=.5*(-q*x*s/2)*(1-2*(q*q+q*x)/m2);print(q,'%.3f'%((w*(S+Z)).sum()/(2*q*q/3)))

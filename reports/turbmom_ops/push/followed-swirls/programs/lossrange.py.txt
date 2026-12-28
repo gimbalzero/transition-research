@@ -1,0 +1,22 @@
+# Form B, first slope of forgetting of a wave |k|=1 from ALL round partners with E(p)=p^(-5/3): trace over directions, role rule "the largest swirl of a trio doesn't carry"
+import numpy as np
+def P(k): return np.eye(3)-np.outer(k,k)/(k@k)
+xk,wk=np.polynomial.legendre.leggauss(64); k=np.array([0,0,1.])
+C=lambda x,y,e:(x@e)*P(x)@P(y); S=lambda x,y,e:np.outer(P(x)@e,x)@P(y)
+def f(p0,rule):
+    s=0
+    for c,w in zip(xk,wk):
+        d=np.array([np.sqrt(1-c*c),0,c]); p=p0*d; q=k-p; nq=np.linalg.norm(q)
+        e1=np.array([0,1.,0]); e2=np.cross(d,e1)
+        sz={'p':p0,'k':1.,'q':nq}; big=min(sz,key=sz.get) if rule else None
+        for e in (e1,e2):
+            A=(0 if big=='p' else C(k,q,e))+(0 if big=='q' else S(k,q,e))
+            B=(0 if big=='p' else C(q,k,e))+(0 if big=='k' else S(q,k,e))
+            if np.ndim(A) and np.ndim(B): s+=w/2*np.trace(A@B)/2*.5*2   # <|u_e|^2> = E/2 *2 per component of a shell of energy E = u^2/2
+    return s
+lp=np.linspace(np.log(1e-3),np.log(1e3),1201); h=lp[1]-lp[0]
+val=np.array([[f(np.exp(l),r)*np.exp(l)**(-2/3) for r in (False,True)] for l in lp])
+p=np.exp(lp)
+print("share of the first slope of forgetting, E=p^-5/3, |k|=1: partners p<1/2, 1/2..2, >2, all")
+for r,n in ((0,"all roles (grows with the largest size)"),(1,"form B")):
+    v=val[:,r]*h; print(n,["%.4f"%x for x in (v[p<.5].sum(),v[(p>=.5)&(p<=2)].sum(),v[p>2].sum(),v.sum())])

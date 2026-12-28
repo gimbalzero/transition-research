@@ -1,0 +1,9 @@
+p/k ~ 0.1 {('y', 'p'): np.float64(-0.3977), ('x', 'p'): np.float64(0.0983), ('y', 'y'): np.float64(0.6023), ('x', 'y'): np.float64(0.0983)}
+   drain slope in units u'^2 p^2: all roles 0.4011 (known: 0.4) | large swirl doesn't carry 0.7006 | ratio 1.7464
+p/k ~ 0.03 {('y', 'p'): np.float64(-0.3998), ('x', 'p'): np.float64(0.0998), ('y', 'y'): np.float64(0.6002), ('x', 'y'): np.float64(0.0998)}
+   drain slope in units u'^2 p^2: all roles 0.4001 (known: 0.4) | large swirl doesn't carry 0.7001 | ratio 1.7497
+loss of a small wave (|k|=1) to large round swirls of <V_i^2>=1, first slope: p/k, all roles, large swirl doesn't carry, latter/p^2
+0.3 0.9141  -8.002e-03  -0.0889
+0.1 0.9822  -1.000e-03  -0.1000
+0.03 1.0088  -8.928e-05  -0.0992
+0.01 1.0097  -9.822e-06  -0.0982

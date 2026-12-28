@@ -1,0 +1,56 @@
+"""(a) (6) written for the box (its inner leg = viscosity alone, F(rho') outside), eight partners A=.05, two dimensions, no flow. (b) form 1, own march with (1-a)(1+b).
+(c) can form 1's D leave the possible range when a partner's memory swings?"""
+import numpy as np
+Q=np.array([(1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)])
+def six(nu,T,K,a,n,A=.05):
+    g=np.arange(-K,K+1);k=np.stack(np.meshgrid(g,g,indexing='ij'),-1);k2=(k**2).sum(-1).astype(float);h=a/n;l=0 if np.isinf(T) else 1/T
+    kap=[(k[...,0]*q[1]-k[...,1]*q[0])**2*A for q in Q];m2=[((k+q)**2).sum(-1) for q in Q]
+    def sh(F,q):
+        G=np.zeros_like(F);n_=2*K+1;x,y=q;G[max(0,-x):n_-max(0,x),max(0,-y):n_-max(0,y)]=F[max(0,x):n_-max(0,-x),max(0,y):n_-max(0,-y)];return G
+    # Y=[F, a_q..., b_q...]
+    def f(Y):
+        F=Y[0];O=np.empty_like(Y);O[0]=-nu*k2*F
+        for i,q in enumerate(Q):
+            O[0]-=kap[i]*(Y[1+i]+Y[9+i]);O[1+i]=-(l+nu*k2)*Y[1+i]+F-sh(F,-q);O[9+i]=-(l+nu*m2[i])*Y[9+i]+F-sh(F,q)
+        return O
+    Y=np.zeros((17,)+k2.shape);Y[0]=1;o=[]
+    for j in range(n):
+        a1=f(Y);a2=f(Y+h/2*a1);a3=f(Y+h/2*a2);a4=f(Y+h*a3);Y=Y+h/6*(a1+2*a2+2*a3+a4)
+        if (j+1)%(n//8)==0:o.append(Y[0,K+1,K])
+    return o,Y[0].min(),Y[0].max()
+print('(6) in the box, nu .02, F(1,0) at ages 1..8 (walkers at 4, 8: T .2 .89 .74; 1 .83 .53; lasting .78 .48)')
+for T in(.2,1.,np.inf):
+    for K,n in((6,800),(9,1600)):
+        o,lo,hi=six(.02,T,K,8.,n);print(T,K,' '.join('%.3g'%v for v in o),'| net min max %.3g %.3g'%(lo,hi),flush=True)
+def one(nu,T,a,n,A=.05):   # round: D scalar; waves (4 of q2=1, 4 of q2=2); per direction sum p p^T: q2=1 -> 2, q2=2 -> 4
+    h=a/n;D=np.zeros(n+1);r=np.arange(n+1)*h
+    def R(m):
+        if m==0:return 2*nu
+        c=np.exp(-(r[m]-r[:m+1])/T);s=2*nu
+        for q2,w in((1,2.),(2,4.)): s+=2*A*w*np.trapezoid(c*(1-np.exp(-q2*D[:m+1]/2))*(1+np.exp(-q2*(D[m]-D[:m+1])/2)),dx=h)
+        return s
+    r0=R(0)
+    for m in range(n):
+        D[m+1]=D[m]+h*r0;r1=R(m+1);D[m+1]=D[m]+h/2*(r0+r1);r0=R(m+1)
+    return np.interp(2*np.log(2),D,r)
+print('form 1 half age, own:',[round(one(nu,1.,a,600),2) for nu,a in((.05,8),(.01,12),(.002,15),(.0004,18))])
+w=np.array([5.80,10.48,15.84,21.80]);f=np.array([4.61,7.34,10.01,12.63]);print('steps per factor 5: walkers',np.diff(w),'form 1',np.diff(f),'ratio of ages',w/f)
+r=np.random.default_rng(2);bad=0;worst=9
+for t in range(300):
+    S=r.uniform(0,3);nu=10**r.uniform(-3,-.5);a=4.;n=120;h=a/n;rho=np.arange(n+1)*h;pq=r.integers(-3,4,(2,2)).astype(float);om=r.uniform(0,6,2);A=10**r.uniform(-2,.3,2)
+    V=[np.array([[1+(S*(a-x))**2,-S*(a-x)],[-S*(a-x),1]]) for x in rho];D=np.zeros((n+1,2,2))
+    def R(m):
+        s=2*nu*V[m]
+        if m==0:return s
+        for q,o,AA in zip(pq,om,A):
+            p=np.array([q[1],-q[0]]);x=np.einsum('i,mij,j->m',q,D[:m+1],q);c=np.cos(o*(rho[m]-rho[:m+1]))
+            with np.errstate(all='ignore'): s=s+4*AA*np.outer(p,p)*np.trapezoid(c*(1-np.exp(-x/2))*(1+np.exp(-(x[-1]-x)/2)),dx=h)
+        return s
+    r0=R(0);lo=9
+    for m in range(n):
+        D[m+1]=D[m]+h*r0;D[m+1]=D[m]+h/2*(r0+R(m+1));r0=R(m+1)
+        if not np.isfinite(D[m+1]).all():break
+        e=np.linalg.eigvalsh(D[m+1]);lo=min(lo,e[0]/abs(e[1]))
+    bad+=lo<-1e-3
+    if lo<worst: worst=lo;arg=(S,nu,pq.tolist(),om.tolist(),A.tolist())
+print('form 1 with swinging partners, 300 random cases: impossible D (F above 1 for some wave) in',bad,'worst smallest/largest %.3g'%worst,arg)

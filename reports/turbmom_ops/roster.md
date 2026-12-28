@@ -276,8 +276,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadumod** | does anything force one way of applying the limit? (on the current Opus: hard) | convex analysis, optimal transport | distrusts convenient choices | done: judged, core survives |
 | **Reglind** | judge of Hadumod's page on the limit | judge | neutral | done: core survives, four sentences replaced |
 | **Roswin** | repairs the form in which viscosity on wrinkles ends memory (candidate 3; on the current Opus: hard) | mixing and transport of ink | asks who really pays | done: hint filed |
-| **Ermintrud** | judge of Roswin's page on wrinkles | judge | neutral | at work |
-| **Hildrun** | derives a system whose swirls are followed whole, so that memory is never cut (on the current Opus: hard) | statistical field theory, random couplings | wants a real system behind every average | at work |
+| **Ermintrud** | judge of Roswin's page on wrinkles | judge | neutral | done |
+| **Hildrun** | derives a system whose swirls are followed whole, so that memory is never cut (on the current Opus: hard) | statistical field theory, random couplings | wants a real system behind every average | done: hint filed |
+| **Ermlind** | judge of Hildrun's page on followed swirls | judge | neutral | at work |
 | **Volkrun** | derives the exact law of memory from the fluid's equations and looks for the single place where one must assume (on the current Opus: hard) | projection methods, non-equilibrium steady states | keeps the exact part exact | at work |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |

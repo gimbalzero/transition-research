@@ -1983,3 +1983,30 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **What broke.** Any fixed factor. Gaussian parting in shear at thick viscosity. "Wrinkles only take". "No flux" at a wall. The hope that wrinkles surely beat a feeding h.
 **What it taught.** Ask what the parting was at the meeting. A net without small partners can't show an end at high speed.
 (`push/wrinkles/page.md`; not judged. Next: Ermintrud, judge; then the held wave between walls by somebody else, line first.)
+
+## Ruling on viscosity on the wrinkles (Ermintrud, judge, 28 December 2026)
+**Question.** Does the wrinkle equation hold for a swirl, or only for ink?
+**Reasoning.** The exact linearised equations at second order, lasting partners, round box: the swirl's true viscous part over the one G = F Ĝ gives.
+
+| partner's wave / swirl's | .3 | 1 | 1.5 | 3 |
+|---|---|---|---|---|
+| ratio | .86 | .50 | .27 | .08 |
+
+**Outcome.** *Judged.* Ink's equation (1) is right. For a swirl (5) is unsound, worst for the small partners that were to bring the end. Between walls partners that vary across the span make the sign itself turn. The wall test isn't run.
+**What broke.** "Pressure and wrinkling work independently." Pressure has already removed most of the bent piece that viscosity was to wear out.
+**What it taught.** A swirl isn't ink. "No choice needed" and "right" are two things. The swirl's viscous part sits in S and Z of the next form, not in a factor beside h.
+(`judge/push_wrinkles_derivation.md`)
+
+## Swirls followed instead of averaged (Hildrun, 28 December 2026)
+**Question.** Is there a system of followed swirls that keeps all memory, needs no cap, and isn't disturbed by large slow swirls?
+**Reasoning.** Harmless carrying asks
+
+    M_k phi = M_p phi = M_q phi,        nearly:  [M^d,M^e] phi = (D'^d D^e - D^e D'^d) phi
+
+so couplings commute, up to the damage, for any number of copies. A common speed is random and must be followed; paying for coherent stretching then forces one family per large swirl. Or split each trio by who carries, and drop the largest as carrier.
+**Outcome.** HINT, one hand. Families: dearer than a simulation, with a chosen border. Largest doesn't carry: closes on pairs, no cap, no fitted number, but a very large swirl's drain starts at .7 instead of .4 u'² p². Memory is bounded in both, its end unproved.
+**Broke on.** "A large swirl's carrying can be dropped at no cost." Its cross term with stretching is part of the exact slope.
+**Taught.** (1) More copies don't cure carrying. (2) Pairs alone, harmless carrying, exact first slope: two of three. (3) Pressure takes .6 off the bare 1.0; carrying supplies half of that (.3), and it is lost with it. (4) A restart is a cut. (5) Existence bounds memory; it doesn't end it.
+**Unsure.** Couplings that vary in time; whether B settles; a law for a shared gradient.
+**Files.** `page.md`, four programs, logs.
+(`push/followed-swirls/page.md`; goes to a judge.)

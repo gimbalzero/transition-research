@@ -1,0 +1,56 @@
+# One very large swirl u_p against small round swirls. First slope of its drain, and loss of a small wave to it, role by role.
+# roles in a trio p+q'=k' : who carries.  N_x^(carrier y) = -i P_x (x.u_y) u_z
+import numpy as np
+rng=np.random.default_rng(2)
+def P(k): return np.eye(3)-np.outer(k,k)/(k@k)
+def drain(eps,n=4000):
+    # u_p unit along x, p along y, |p|=eps.  small swirls round, energy per wave P(k)*F(|k|); only the direction sum at |k|=1 plus slope is needed:
+    # sum over k in a shell cloud: smooth F(k)=k^4 exp(-2k^2) sampled by quadrature
+    xk,wk=np.polynomial.legendre.leggauss(24); r=(xk+1)*2.2; wr=wk*2.2
+    xc,wc=np.polynomial.legendre.leggauss(12); ph=np.arange(24)*2*np.pi/24
+    p=eps*np.array([0,1.,0]); up=np.array([1.,0,0])
+    F=lambda k:(k@k)**2*np.exp(-2*(k@k))/(k@k)
+    Dr={}; tot=0
+    for a,wa in zip(r,wr):
+        for c,wcc in zip(xc,wc):
+            for f in ph:
+                s=np.sqrt(1-c*c); k=a*np.array([s*np.cos(f),c,s*np.sin(f)]); q=p-k     # p = k + q (both small)
+                w=wa*a*a*wcc*2*np.pi/24
+                tot+=w*2*F(k)               # sum of |u|^2
+                # N_p.u_p* = -i[(p.u_q)(u_k.up) + (p.u_k)(u_q.up)]  (each unordered pair counted twice -> 1/2)
+                # u_k <- N_k from (p, -q): carrier p: -i P_k (k.up) u_{-q}; carrier -q: -i P_k (k.u_{-q}) up ; likewise u_q
+                for (x,y) in ((k,q),(q,k)):              # x answers, y stays; <u_y u_-y> = F(y) P(y)
+                    Ry=F(y)*P(y)
+                    resp={'p':(x@up)*P(x)@Ry, 'y':np.outer(P(x)@up, x@Ry)}   # [i,j]: u_x,i  with u_-y -> paired with u_y,j ; factor -i
+                    # in N_p.up : role carrier y carries x : (p.u_y)(u_x.up); role carrier x carries y : (p.u_x)(u_y.up)
+                    for r2,Q in resp.items():
+                        t1=up@Q@p; t2=p@Q@up
+                        for nm,t in (('y',t1),('x',t2)):
+                            Dr[(nm,r2)]=Dr.get((nm,r2),0)+w*0.5*(-1)*t       # (-i)(-i)=-1
+    u2=tot/3
+    return {k:-v/(eps**2*u2) for k,v in Dr.items()}
+for eps in (.1,.03):
+    d=drain(eps); full=sum(d.values()); kept=d[('y','y')]+d[('x','y')]
+    print("p/k ~",eps,{k:round(v,4) for k,v in d.items()})
+    print("   drain slope in units u'^2 p^2: all roles %.4f (known: 0.4) | large swirl doesn't carry %.4f | ratio %.4f"%(full,kept,kept/full))
+# first slope of the loss of one small wave k to a round large partner p, traced, averaged over directions of p
+print("loss of a small wave (|k|=1) to large round swirls of <V_i^2>=1, first slope: p/k, all roles, large swirl doesn't carry, latter/p^2")
+def loss(p0,n=20000):
+    A=B=0
+    k=np.array([0,0,1.])
+    v=rng.normal(size=(n,3)); v/=np.linalg.norm(v,axis=1)[:,None]
+    for d in v:
+        p=p0*d; q=k-p; Rp=P(p)*1.5   # so that direction average is 1 per component
+        # k -> q with u_-p, back with u_p. matrices for given e: C(e,x,y)[i,j]: y->x with partner e, roles: partner carries (x.e) P_x P_y ; y carries: P_x e (x)^T P_y
+        ev,U=np.linalg.eigh(Rp)
+        a=b=0
+        for l in range(3):
+            if ev[l]<1e-9: continue
+            e=U[:,l]*np.sqrt(ev[l])
+            carr=lambda x,y:(x@e)*P(x)@P(y); st=lambda x,y:np.outer(P(x)@e,x)@P(y)
+            f=(carr(k,q)+st(k,q))@(carr(q,k)+st(q,k)); g=st(k,q)@st(q,k)
+            a+=np.trace(f)/2; b+=np.trace(g)/2
+        A+=a/n; B+=b/n
+    return A,B
+for p0 in (.3,.1,.03,.01):
+    a,b=loss(p0,4000); print(p0,"%.4f  %.3e  %.4f"%(a,b,b/p0**2))

@@ -1,0 +1,16 @@
+(6) in the box, nu .02, F(1,0) at ages 1..8 (walkers at 4, 8: T .2 .89 .74; 1 .83 .53; lasting .78 .48)
+0.2 6 0.979 0.954 0.926 0.894 0.86 0.823 0.784 0.745 | net min max 2.21e-05 1
+0.2 9 0.979 0.954 0.926 0.895 0.86 0.823 0.785 0.746 | net min max 9.73e-08 1
+1.0 6 0.978 0.942 0.885 0.795 0.674 0.538 0.409 0.299 | net min max 3.37e-05 1
+1.0 9 0.978 0.943 0.886 0.802 0.692 0.567 0.443 0.334 | net min max 1.02e-06 1
+inf 6 0.977 0.932 0.827 0.593 0.164 -0.419 -0.964 -1.23 | net min max -1.23 1
+inf 9 0.977 0.932 0.832 0.628 0.279 -0.192 -0.665 -0.966 | net min max -0.966 1
+form 1 half age, own: [np.float64(4.62), np.float64(7.35), np.float64(10.02), np.float64(12.64)]
+steps per factor 5: walkers [4.68 5.36 5.96] form 1 [2.73 2.67 2.62] ratio of ages [1.25813449 1.42779292 1.58241758 1.72604909]
+p3.py:53: RuntimeWarning: divide by zero encountered in scalar divide
+  e=np.linalg.eigvalsh(D[m+1]);lo=min(lo,e[0]/abs(e[1]))
+form 1 with swinging partners, 300 random cases: impossible D (F above 1 for some wave) in 14 worst smallest/largest -inf (2.4728490895017945, 0.015798776902662317, [[-1.0, 3.0], [-3.0, -3.0]], [2.7462005251008708, 2.210499588945173], [0.8610349378227772, 0.3907751981530215])
+
+real	0m11.570s
+user	0m11.537s
+sys	0m0.012s

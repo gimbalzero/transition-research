@@ -1,5 +1,6 @@
 # Viscosity on the wrinkles of a carried swirl (Roswin, 28 December 2026)
-**HINT: one hand, unjudged, candidates and no evidence.** Read at 7ec19e60. Made-up averages, screen-grade, no line fixed beforehand, no flow solved.
+**JUDGED (Ermintrud, [report](../../judge/push_wrinkles_derivation.md), whose wordings bind): right for ink; equation (5), G = F Ĝ, is UNSOUND for a swirl, and the wall test of section 6 can't be run as written.**
+**Before the ruling: one hand, candidates and no evidence.** Read at 7ec19e60. Made-up averages, screen-grade, no line fixed beforehand, no flow solved.
 
 1. **The factor 2 or 4 was a symptom.** A partner stretches the parting two walkers had *when it was met*, not the one they have now. One equation then gives 2 for lasting partners, 4 for short-lived ones, and all between.
 2. Shear is exact in labels of the mean flow, **k being the wave at birth**: 12, 6, 24 come out.

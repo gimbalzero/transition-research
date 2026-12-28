@@ -1,0 +1,97 @@
+# Forms A (families, two sizes) and B (the largest doesn't carry) between two no-slip walls, mean flow solved together. Made-up small net.
+import numpy as np, itertools
+rng=np.random.default_rng(3)
+Y,W=np.polynomial.legendre.leggauss(40); nu=.02; M=3; a0,c0=1.3,2.1
+Leg=[np.polynomial.legendre.Legendre.basis(n) for n in range(6)]
+one=np.polynomial.Polynomial([1,0,-1])
+def pol(n,m): return (one**m)*Leg[n].convert(kind=np.polynomial.Polynomial)
+waves=[(i,j) for i in (-1,0,1) for j in (-1,0,1) if (i,j)!=(0,0)]
+size={k:np.hypot(a0*k[0],c0*k[1]) for k in waves}
+B={}; dB={}; ddB={}
+for k in waves:
+    a,c=a0*k[0],c0*k[1]; k2=a*a+c*c; F=[]
+    for n in range(M):
+        v=pol(n,2); F.append([1j*a/k2*v.deriv(),v,1j*c/k2*v.deriv()])
+    for n in range(M):
+        e=pol(n,1); F.append([-1j*c/k2*e,0*e,1j*a/k2*e])
+    ev=lambda q,d: (q.deriv(d) if d else q)(Y)
+    B[k]=np.array([[ev(q,0) for q in f] for f in F]); dB[k]=np.array([[ev(q,1) for q in f] for f in F]); ddB[k]=np.array([[ev(q,2) for q in f] for f in F])
+m=2*M
+Mi={}; Ma={}; Vis={}
+for k in waves:
+    k2=size[k]**2; Ma[k]=np.einsum('icy,jcy,y->ij',B[k].conj(),B[k],W); Mi[k]=np.linalg.inv(Ma[k])
+    Vis[k]=nu*np.einsum('icy,jcy,y->ij',B[k].conj(),ddB[k]-k2*B[k],W)
+UB=np.array([pol(2*n,1)(Y) for n in range(3)]); dUB=np.array([pol(2*n,1).deriv()(Y) for n in range(3)]); UM=np.einsum('iy,jy,y->ij',UB,UB,W)
+# T[(k,p,q)][i,j,l] = - int phi_k,i* . (u_p,j . grad) u_q,l   (p carries)
+T={}
+for p in waves:
+    for q in waves:
+        k=(p[0]+q[0],p[1]+q[1])
+        if k in size:
+            A=B[p]; g=1j*a0*q[0]*A[:,0]+1j*c0*q[1]*A[:,2]
+            T[k,p,q]=-(np.einsum('icy,jy,lcy,y->ijl',B[k].conj(),g,B[q],W)+np.einsum('icy,jy,lcy,y->ijl',B[k].conj(),A[:,1],dB[q],W))
+sk=max(np.abs(T[k,p,q]-0+np.transpose(T[q,(-p[0],-p[1]),k],(2,1,0)).conj()*1).max() for (k,p,q) in T) # basis of -p is the conjugate of p
+print("each role alone keeps energy of the two carried swirls, walls: largest miss",sk)
+def largest_carries(k,p,q): return size[p]<min(size[k],size[q])-1e-9
+def sym(N):
+    f=rng.normal(size=(N,N,N)); f=sum(f.transpose(s) for s in itertools.permutations(range(3)))
+    return f/np.sqrt((f**2).sum()/N)
+def real(N):
+    a={}
+    for k in waves:
+        if k>(0,0):
+            z=(rng.normal(size=(N,m))+1j*rng.normal(size=(N,m)))*.35; a[k]=z; a[-k[0],-k[1]]=z.conj()
+    return a
+class Sys:
+    def __init__(s,form,N,shared=()):
+        s.form,s.N,s.sh=form,N,set(shared); s.phi=sym(N) if N>1 else np.ones((1,1,1))
+        s.w={k:(1. if k in s.sh else 1./N) for k in waves}
+        s.u=real(N)
+        for k in s.sh: s.u[k]=s.u[k][:1]
+        s.U=np.array([.8,.1,-.05])
+    def nl(s,u):
+        d={k:np.zeros_like(u[k]) for k in waves}
+        for (k,p,q),t in T.items():
+            if s.form=='B':
+                if largest_carries(k,p,q): continue
+                d[k]+=np.einsum('abc,ijl,bj,cl->ai',s.phi,t,u[p],u[q],optimize=True)
+            else:
+                n=sum(x in s.sh for x in (k,p,q))
+                if n==0: d[k]+=np.einsum('abc,ijl,bj,cl->ai',s.phi,t,u[p],u[q],optimize=True)
+                else:
+                    r=np.einsum('ijl,aj,al->ai',t,np.broadcast_to(u[p],(s.N,m)),np.broadcast_to(u[q],(s.N,m)),optimize=True)
+                    d[k]+=r.mean(0,keepdims=True) if k in s.sh else r
+        return d
+    def rhs(s,u,U,parts=False):
+        d=s.nl(u); Uy=U@UB; dUy=U@dUB; st=0; out={}; e_nl=e_v=0
+        for k in waves:
+            lin=-np.einsum('icy,jcy,y->ij',B[k].conj(),1j*a0*k[0]*Uy*B[k],W)-np.einsum('iy,jy,y->ij',B[k][:,0].conj(),B[k][:,1]*dUy,W)+Vis[k]
+            f=d[k]+u[k]@lin.T; out[k]=f@Mi[k].T
+            uu=np.einsum('ai,aj->ij',u[k],u[k].conj())*s.w[k]
+            st=st+np.einsum('ij,iy,jy->y',uu,B[k][:,0],B[k][:,1].conj()).real
+            e_nl+=s.w[k]*np.sum(u[k].conj()*d[k]).real; e_v+=s.w[k]*np.sum(u[k].conj()*(u[k]@Vis[k].T)).real
+        dU=np.linalg.solve(UM,UB@W-nu*np.einsum('iy,jy,y,j->i',dUB,dUB,W,U)+dUB@(W*st))
+        if parts: return e_nl, (Uy@W)-nu*(dUy**2@W)+e_v
+        return out,dU
+    def E(s,u,U): return .5*U@UM@U+.5*sum(s.w[k]*np.einsum('ai,ij,aj->',u[k].conj(),Ma[k],u[k]).real for k in waves)
+def run(S,tend,n):
+    u,U=S.u,S.U; h=tend/n; bud=0
+    ad=lambda u,d,c:{k:u[k]+c*d[k] for k in waves}
+    E0=S.E(u,U)
+    for _ in range(n):
+        k1,K1=S.rhs(u,U); u2=ad(u,k1,h/2); U2=U+h/2*K1; k2,K2=S.rhs(u2,U2); u3=ad(u,k2,h/2); U3=U+h/2*K2; k3,K3=S.rhs(u3,U3); u4=ad(u,k3,h); U4=U+h*K3; k4,K4=S.rhs(u4,U4)
+        bud+=h/6*(S.rhs(u,U,1)[1]+2*S.rhs(u2,U2,1)[1]+2*S.rhs(u3,U3,1)[1]+S.rhs(u4,U4,1)[1])
+        u={k:u[k]+h/6*(k1[k]+2*k2[k]+2*k3[k]+k4[k]) for k in waves}; U=U+h/6*(K1+2*K2+2*K3+K4)
+    return E0,S.E(u,U),bud,u,U
+big=[k for k in waves if size[k]<1.5]
+for name,S in (("A: families, 4 small copies on 1 shared large",Sys('A',4,big)),("B: largest doesn't carry, 4 copies",Sys('B',4)),("true equations, 1 copy",Sys('A',1,()))):
+    print(name,"| net power of swirl on swirl",S.rhs(S.u,S.U,True)[0])
+    for n in (50,100,200):
+        E0,E1,b,u,U=run(S,1.,n); print("   steps",n,"energy %.5f -> %.5f, budget miss %.1e"%(E0,E1,E1-E0-b))
+    # uniform slip c added to U: only a phase per wave may change
+    c=5.; Y1=S.rhs(S.u,S.U)[0]
+    Uy0=S.U@UB
+    x=0
+    for k in waves:
+        x=max(x,np.abs((-1j*a0*k[0]*c*S.u[k]@np.einsum('icy,jcy,y->ij',B[k].conj(),B[k],W).T)@Mi[k].T+1j*a0*k[0]*c*S.u[k]).max())
+    print("   uniform speed is a pure phase per wave, miss %.1e"%x)
