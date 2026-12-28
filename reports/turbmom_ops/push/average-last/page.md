@@ -1,5 +1,5 @@
 # Average last: pairs inside each course of the larger motion (Theodrada, rival 3)
-Status 28 Dec 17:05 UTC: handed in; nothing running; nothing closed or sealed opened. **HINT: one hand, screen-grade, unjudged.** Nothing fitted.
+Status 28 Dec 16:58 UTC: handed in; nothing running; nothing closed or sealed opened. **HINT: one hand, screen-grade, unjudged.** Nothing fitted.
 
 ## Verdict
 **This route can't give a final equation.** The course must be *given* while the smaller swirls are averaged, and the equations don't say
