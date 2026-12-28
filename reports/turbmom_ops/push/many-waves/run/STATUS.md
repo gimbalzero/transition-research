@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 13:33 UTC by this machine): 125 of 130 jobs done. The queue was stopped once by the 2 h background limit and resumed; one size-40 ride solve was killed for lack of memory and will be rerun with fewer beside it. Expected end about 15:00. No miss read yet.
+Status (Amalswind, 2026-12-28 13:35 UTC by this machine): 126 of 130 jobs done; four solves running (two size-40 rides, U at zero stirring); expected end about 14:45. Odd: nothing new. No miss read yet.
