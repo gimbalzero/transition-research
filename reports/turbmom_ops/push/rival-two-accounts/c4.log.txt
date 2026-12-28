@@ -1,0 +1,66 @@
+equal energies, net 0 largest rate of change 5.0e-16 | exchange summed, random T -4.1e-16
+equal energies, net 1 largest rate of change 5.6e-16 | exchange summed, random T -3.2e-16
+equal energies, net 2 largest rate of change 8.9e-16 | exchange summed, random T -2.9e-16
+trio 0 start [0.932 1.152 0.916] | set: least/largest 0.795 at t=2.06 ends [None, None] | draws: least energy over largest 0.817 
+trio 1 start [1.677 0.741 0.581] | set: least/largest 0.347 at t=2.42 ends [None, None] | draws: least energy over largest 0.345 
+trio 2 start [0.298 2.01  0.692] | set: least/largest 0.148 at t=3.54 ends [None, None] | draws: least energy over largest 0.151 
+trio 3 start [1.978 0.639 0.383] | set: least/largest 0.194 at t=1.54 ends [None, None] | draws: least energy over largest 0.199 
+trio 4 start [0.424 1.353 1.224] | set: least/largest 0.306 at t=4.21 ends [None, None] | draws: least energy over largest 0.308 
+trio 5 start [0.824 0.232 1.944] | set: least/largest 0.120 at t=4.09 ends [None, None] | draws: least energy over largest 0.123 
+trio 6 start [1.606 0.15  1.244] | set: least/largest 0.093 at t=1.68 ends [None, None] | draws: least energy over largest 0.092 
+trio 7 start [1.253 0.62  1.127] | set: least/largest 0.495 at t=1.87 ends [None, None] | draws: least energy over largest 0.498 
+trio 8 start [2.086 0.072 0.841] | set: least/largest 0.035 at t=5.74 ends [None, None] | draws: least energy over largest 0.034 
+trio 9 start [2.389 0.131 0.48 ] | set: least/largest 0.055 at t=5.93 ends [None, None] | draws: least energy over largest 0.055 
+trio 10 start [0.722 1.734 0.544] | set: least/largest 0.314 at t=2.28 ends [None, None] | draws: least energy over largest 0.308 
+trio 11 start [1.328 0.89  0.782] | set: least/largest 0.589 at t=1.60 ends [None, None] | draws: least energy over largest 0.591 
+trio 12 start [0.464 2.246 0.29 ] | set: least/largest 0.129 at t=5.08 ends [None, None] | draws: least energy over largest 0.129 
+trio 13 start [1.807 0.434 0.759] | set: least/largest 0.240 at t=2.77 ends [None, None] | draws: least energy over largest 0.241 
+trio 14 start [2.392 0.203 0.404] | set: least/largest 0.085 at t=1.30 ends [None, None] | draws: least energy over largest 0.086 
+trio 15 start [1.996 0.645 0.359] | set: least/largest 0.176 at t=1.25 ends [None, None] | draws: least energy over largest 0.169 
+trio 16 start [1.195 0.245 1.56 ] | set: least/largest 0.155 at t=5.21 ends [None, None] | draws: least energy over largest 0.154 
+trio 17 start [0.381 1.116 1.503] | set: least/largest 0.253 at t=4.98 ends [None, None] | draws: least energy over largest 0.256 
+trio 18 start [1.58  0.295 1.125] | set: least/largest 0.187 at t=4.32 ends [None, None] | draws: least energy over largest 0.190 
+trio 19 start [1.324 1.059 0.617] | set: least/largest 0.466 at t=1.67 ends [None, None] | draws: least energy over largest 0.468 
+trio 20 start [1.197 0.177 1.626] | set: least/largest 0.109 at t=1.56 ends [None, None] | draws: least energy over largest 0.111 
+trio 21 start [0.23  0.287 2.483] | set: least/largest 0.083 at t=5.69 ends [None, None] | draws: least energy over largest 0.080 
+trio 22 start [1.356 1.447 0.197] | set: least/largest 0.136 at t=2.34 ends [None, None] | draws: least energy over largest 0.135 
+trio 23 start [1.009 0.635 1.356] | set: least/largest 0.468 at t=5.70 ends [None, None] | draws: least energy over largest 0.458 
+trio ['0'] counterexamples: 0 of 24
+trio 0 start [1.503 0.343 1.154] | set: least/largest 0.229 at t=0.01 ends [None, None] | draws: least energy over largest 0.225 
+trio 1 start [1.578 0.726 0.696] | set: least/largest 0.079 at t=6.00 ends [None, None] | draws: least energy over largest 0.099 
+trio 2 start [0.154 1.214 1.632] | set: least/largest 0.006 at t=5.57 ends [None, None] | draws: least energy over largest 0.023 
+trio 3 start [0.579 0.502 1.919] | set: least/largest 0.209 at t=6.00 ends [None, None] | draws: least energy over largest 0.231 
+trio 4 start [0.196 0.608 2.196] | set: least/largest 0.090 at t=0.01 ends [None, None] | draws: least energy over largest 0.089 
+trio 5 start [0.648 0.255 2.097] | set: least/largest 0.046 at t=6.00 ends [None, None] | draws: least energy over largest 0.048 
+trio 6 start [0.335 1.965 0.699] | set: least/largest 0.072 at t=5.96 ends [None, None] | draws: least energy over largest 0.172 
+trio 7 start [0.849 0.43  1.721] | set: least/largest 0.076 at t=6.00 ends [None, None] | draws: least energy over largest 0.084 
+trio 8 start [1.179 0.635 1.186] | set: least/largest 0.005 at t=6.00 ends [None, None] | draws: least energy over largest 0.012 
+trio 9 start [1.12  0.385 1.495] | set: least/largest 0.080 at t=6.00 ends [None, None] | draws: least energy over largest 0.256 
+trio 10 start [1.256 0.657 1.087] | set: least/largest 0.031 at t=6.00 ends [None, None] | draws: least energy over largest 0.034 
+trio 11 start [0.178 2.753 0.07 ] | set: least/largest 0.018 at t=5.11 ends [None, None] | draws: least energy over largest 0.025 
+trio 12 start [0.197 2.233 0.569] | set: least/largest 0.088 at t=0.01 ends [None, None] | draws: least energy over largest 0.087 
+trio 13 start [1.232 1.183 0.585] | set: least/largest 0.220 at t=6.00 ends [None, None] | draws: least energy over largest 0.476 
+trio 14 start [1.403 1.072 0.525] | set: least/largest 0.027 at t=6.00 ends [None, None] | draws: least energy over largest 0.036 
+trio 15 start [0.465 1.641 0.893] | set: least/largest 0.284 at t=0.01 ends [None, None] | draws: least energy over largest 0.291 
+trio 16 start [2.723 0.205 0.073] | set: least/largest 0.027 at t=0.01 ends [None, None] | draws: least energy over largest 0.027 
+trio 17 start [1.295 0.53  1.174] | set: least/largest 0.046 at t=6.00 ends [None, None] | draws: least energy over largest 0.135 
+trio 18 start [0.253 0.243 2.504] | set: least/largest 0.097 at t=0.01 ends [None, None] | draws: least energy over largest 0.101 
+trio 19 start [1.133 1.62  0.247] | set: least/largest 0.080 at t=6.00 ends [None, None] | draws: least energy over largest 0.109 
+trio 20 start [1.286 0.511 1.203] | set: least/largest 0.047 at t=6.00 ends [None, None] | draws: least energy over largest 0.085 
+trio 21 start [1.098 0.601 1.301] | set: least/largest 0.024 at t=6.00 ends [None, None] | draws: least energy over largest 0.032 
+trio 22 start [1.697 0.875 0.427] | set: least/largest 0.136 at t=6.00 ends [None, None] | draws: least energy over largest 0.172 
+trio 23 start [0.422 2.055 0.522] | set: least/largest 0.098 at t=4.25 ends [None, None] | draws: least energy over largest 0.204 
+trio ['.3'] counterexamples: 0 of 24
+six 0 start [0.982 0.205 0.366 0.914 3.41  0.122] | set: least/largest 0.033 at t=4.00 ends [None, None] | draws: least energy over largest 0.036 
+six 1 start [0.275 1.081 0.63  0.646 1.746 1.621] | set: least/largest 0.158 at t=0.01 ends [None, None] | draws: least energy over largest 0.155 
+six 2 start [1.828 1.547 1.018 0.544 0.859 0.204] | set: least/largest 0.111 at t=0.01 ends [None, None] | draws: least energy over largest 0.109 
+six 3 start [1.84  0.213 0.455 1.165 1.246 1.081] | set: least/largest 0.116 at t=0.01 ends [None, None] | draws: least energy over largest 0.116 
+six 4 start [0.582 0.412 3.029 0.215 0.957 0.805] | set: least/largest 0.062 at t=4.23 ends [None, None] | draws: least energy over largest 0.072 
+six 5 start [2.98  0.239 1.274 0.164 0.658 0.685] | set: least/largest 0.040 at t=1.50 ends [None, None] | draws: least energy over largest 0.055 
+six 6 start [1.009 0.599 1.517 0.42  1.432 1.022] | set: least/largest 0.277 at t=0.01 ends [None, None] | draws: least energy over largest 0.275 
+six 7 start [0.15  1.055 0.906 2.339 0.177 1.372] | set: least/largest 0.064 at t=0.01 ends [None, None] | draws: least energy over largest 0.065 
+six 8 start [1.976 0.159 1.218 0.905 1.368 0.374] | set: least/largest 0.080 at t=0.01 ends [None, None] | draws: least energy over largest 0.082 
+six 9 start [0.832 2.665 0.856 0.983 0.343 0.322] | set: least/largest 0.015 at t=3.56 ends [None, None] | draws: least energy over largest 0.119 
+six 10 start [2.056 0.468 0.48  0.62  1.353 1.023] | set: least/largest 0.198 at t=3.79 ends [None, None] | draws: least energy over largest 0.228 
+six 11 start [0.838 0.757 1.715 1.323 0.436 0.931] | set: least/largest 0.254 at t=0.01 ends [None, None] | draws: least energy over largest 0.255 
+six [] counterexamples: 0 of 12

@@ -1,0 +1,5 @@
+no ride: energies [1.9162 2.2042 1.2323 1.5743] largest T 0.042 half step changes 2.0e-13
+loss account alone, no ride: differs from the set by 0.21
+ride V2/energy 1.0 whole 9.8e-16 two parts 1.1e-15 three 9.8e-16 tempo 1 8.2e-16
+ride V2/energy 16.0 whole 9.8e-16 two parts 1.5e-15 three 1.1e-15 tempo 1 8.2e-16
+CONTROL loss account alone, ride 1.0 : moves by 0.41

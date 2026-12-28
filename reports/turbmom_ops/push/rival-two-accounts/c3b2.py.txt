@@ -1,0 +1,33 @@
+"""Check 3b, solver put right: T solved whole at given R (it is linear), R by Newton followed up in c; then marched in time from there and from a Gaussian.
+Nets of six only (R diagonal, four trios). Writes the same quantity against the same draws."""
+import sys;from nets import *;import exact
+from scipy.optimize import root
+def TR(N,E,c):
+    I=Inv(N);R=np.diag(E);b=I(birthT(N,R,c))
+    def op(t):
+        T=np.zeros((6,)*3)
+        for i,tr in enumerate(EDGE):
+            for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)): T[tuple(tr[j] for j in p)]=t[i]
+        return T
+    M=np.zeros((4,4))
+    for i in range(4):
+        o=I(pushT(N,I(birthQ(N,R,op(np.eye(4)[i]),c)),c));M[:,i]=[o[t] for t in EDGE]
+    K=np.eye(4)-M;return op(np.linalg.solve(K,[b[t] for t in EDGE])),np.linalg.eigvals(K)
+def newton(N,c,steps=12):
+    n=-np.diag(N.L);S=np.diag(N.S);y=np.maximum(S/n,1e-7);y[0]=S[0]/n[0];ev=None
+    for cc in np.linspace(c/steps,c,steps):
+        f=lambda y:(n*y-S-np.diag(exch(N,TR(N,y,cc)[0],cc)))/S[1]
+        s=root(f,y,tol=1e-13)
+        if abs(s.fun).max()>1e-9: return None,cc
+        y=s.x
+    return y,TR(N,y,c)[1]
+if __name__=='__main__':
+    d=float(sys.argv[1])
+    for s in range(3):
+        N=six(s,[d,.1,.1,.1,.1,.1],np.array([1e-6,1,1,1,1,1.]));c=.3;y,ev=newton(N,c)
+        x,e=exact.draws(N,c,40,240,3000,.02,s)
+        if y is None: print('slaved',d,'net',s,'Newton lost at c = %.3f'%ev);continue
+        print('slaved, loss',d,'net',s,'draws %.4e +- %.1f%% | set %.4e ratio %.4f | others over draws'%(x[0],100*e[0]/x[0],y[0],y[0]/x[0]),(y[1:]/x[1:]).round(3),flush=True)
+        if d<=5:
+            for nm,R0 in (('10% off that answer',np.diag(y*np.array([1.1,.9,1.1,.9,1.1,.9]))),('Gaussian start',np.diag(np.array([1e-3,1,1,1,1,1.])))):
+                X,low,end=march(N,R0,c,120.,.05,stop=-1e-3);print('   marched from',nm,': energy over settled',(np.diag(X[0])/y).round(4),'least/largest %.1e'%low[0],end,flush=True)

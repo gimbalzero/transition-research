@@ -1,0 +1,42 @@
+"""The nets of lines.md."""
+import numpy as np
+from acc import *
+def tet(seed): # coupling table of the committed nets
+    r=np.random.default_rng(seed);A=np.zeros((4,6))
+    for t,a in enumerate(EDGE):
+        v=r.normal(size=3);v-=v.mean();v/=np.sqrt((v**2).sum());A[t,list(a)]=v
+    return A,r
+def six(seed,n,F):
+    A,r=tet(seed);n=np.asarray(n,float);return Net(-np.diag(n),couple(6,[(t,A[i,list(t)]) for i,t in enumerate(EDGE)]),np.diag(n*F))
+def eight(seed):
+    """six waves; waves 0 and 3 hold two motions each. L lopsided inside them (shear-like), R correlated."""
+    r=np.random.default_rng(100+seed);mot=[[0,1],[2],[3],[4,5],[6],[7]];trs=[]
+    for a,b,c in EDGE:
+        for x in mot[a]:
+            for y in mot[b]:
+                for z in mot[c]:
+                    v=r.normal(size=3);v-=v.mean();trs.append(((x,y,z),v))
+    L=-np.diag(np.exp(r.uniform(-1,.7,8)));L[0,1]=1.3;L[1,0]=-.2;L[4,5]=-.9;S=np.diag(np.exp(r.uniform(-1.5,.5,8)));S[0,1]=S[1,0]=.05
+    return Net(L,couple(8,trs),S)
+def zeropush(seed):
+    r=np.random.default_rng(200+seed);n=np.exp(r.uniform(-1,.7,6));F=np.exp(r.uniform(-1.5,.7,6));F[1]=F[2]=F[0]
+    return six(seed,n,F)
+def waves(ride=(),seed=0,c=1.):
+    """exact 2-D Euler on four half waves, u = vorticity over |k|, real cos and sin parts; ride: list of (vx var, vz var, loss) steady or OU speeds"""
+    K=np.array([(1,0),(0,1),(1,1),(1,-1)],float);m=len(K);n=2*m+2*len(ride);r=np.random.default_rng(seed)
+    sg=np.vstack([K,-K])
+    def cplx(u): z=(u[:m]+1j*u[m:2*m])/2;return np.concatenate([z,z.conj()])
+    def push(u):
+        z=cplx(u);o=np.zeros(m,complex)
+        for k in range(m):
+            for p in range(2*m):
+                for q in range(2*m):
+                    if np.allclose(sg[p]+sg[q],K[k]):
+                        P,Q=sg[p],sg[q];o[k]+=(P[0]*Q[1]-P[1]*Q[0])/np.hypot(*P)/np.hypot(*K[k])*np.hypot(*Q)*z[p]*z[q]
+            for j in range(len(ride)): o[k]+=-1j*(K[k]@u[2*m+2*j:2*m+2*j+2])*z[k]
+        return np.concatenate([2*o.real,2*o.imag,np.zeros(2*len(ride))])
+    I=np.eye(n);A=np.zeros((n,n,n))
+    for j in range(n):
+        for k in range(n): A[:,j,k]=(push(I[j]+I[k])-push(I[j]-I[k]))/4
+    l=np.exp(r.uniform(-1.5,0,m));F=np.exp(r.uniform(-1,1,m));L=np.concatenate([l,l]+[np.array([g,g]) for _,_,g in ride]);E=np.concatenate([F,F]+[np.array([a,b]) for a,b,_ in ride])
+    return Net(-np.diag(L),A,np.diag(L*E)),E

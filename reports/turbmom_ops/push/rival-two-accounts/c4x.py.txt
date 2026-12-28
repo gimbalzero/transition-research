@@ -1,0 +1,12 @@
+"""Extra, written after check 4b passed its line: harder starts, to find a counterexample. Wider energies (ln energy spread 2, or 1.5 on six), longer (t = 12)."""
+import sys;from nets import *
+kind,seed,num=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);r=np.random.default_rng(9000+seed);bad=0;ne=0
+for k in range(num):
+    if kind=='trio':
+        A=r.normal(size=3);A-=A.mean();A/=abs(A).max();E=np.exp(2*r.normal(size=3));E*=3/E.sum();N=Net(np.zeros((3,3)),couple(3,[((0,1,2),A)]),np.zeros((3,3)))
+    else: E=np.exp(1.5*r.normal(size=6));E*=6/E.sum();N=six(5000+100*seed+k,np.zeros(6),np.zeros(6))
+    a=march(N,np.diag(E),1.,12.,.02,stop=-1e-3)
+    if a[2]:
+        b=[march(N,np.diag(E),1.,a[2][1]+1,h,stop=-1e-3) for h in (.01,.005)];ok=all(x[2] for x in b) and abs(b[0][2][1]-b[1][2][1])<=.01*b[1][2][1]+1e-9;bad+=ok
+        print(kind,seed,k,'start',E.round(4),'least/largest',[x[1] for x in b],'confirmed' if ok else 'NOT confirmed',flush=True)
+print(kind,seed,'confirmed counterexamples',bad,'of',num)

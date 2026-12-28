@@ -1,0 +1,28 @@
+fives, net 0 c 0.02 T against exact through c^5: with fives 1.3e-10, without 4.4e-08
+fives, net 0 c 0.04 T against exact through c^5: with fives 8.5e-09, without 7.0e-07
+fives, net 1 c 0.02 T against exact through c^5: with fives 2.1e-10, without 6.0e-08
+fives, net 1 c 0.04 T against exact through c^5: with fives 1.4e-08, without 9.7e-07
+six 0 0 | fours least/largest -0.0046 at 4.70 (to t=6) | fives least/largest -0.0036 at 4.00 (to t=6) | draws 0.0016
+six 0 1 | fours least/largest -0.0096 at 2.64 (to t=6) | fives least/largest -0.5449 at 5.04 (RAN OFF t=5.1) | draws 0.0118
+six 0 2 | fours least/largest -0.0467 at 3.89 (to t=6) | fives least/largest -0.6088 at 3.46 (RAN OFF t=3.5) | draws 0.0228
+six 0 3 | fours least/largest -0.0669 at 1.89 (to t=6) | fives least/largest -0.0662 at 4.92 (to t=6) | draws 0.0207
+six 0 4 | fours least/largest -1.2662 at 4.98 (RAN OFF t=5.2) | fives least/largest -0.4974 at 2.52 (RAN OFF t=2.5) | draws 0.0020
+six 0 5 | fours least/largest -0.4687 at 3.75 (RAN OFF t=3.8) | fives least/largest -0.4828 at 2.14 (RAN OFF t=2.2) | draws 0.0005
+six 0 6 | fours least/largest +0.0155 at 0.01 (to t=6) | fives least/largest +0.0156 at 0.02 (to t=6) | draws 0.0154
+six 0 7 | fours least/largest +0.0953 at 0.01 (to t=6) | fives least/largest +0.0955 at 0.02 (to t=6) | draws 0.0965
+six 0 8 | fours least/largest +0.0046 at 4.66 (to t=6) | fives least/largest -0.0033 at 5.60 (to t=6) | draws 0.0049
+six 0 9 | fours least/largest -0.1138 at 6.00 (to t=6) | fives least/largest -0.5011 at 4.68 (RAN OFF t=4.7) | draws 0.0089
+six 0 10 | fours least/largest -0.4864 at 6.00 (to t=6) | fives least/largest -0.5372 at 3.40 (RAN OFF t=3.4) | draws 0.0259
+six 0 11 | fours least/largest -0.6741 at 4.87 (RAN OFF t=4.9) | fives least/largest -0.6919 at 3.64 (RAN OFF t=3.7) | draws 0.0500
+six 1 0 | fours least/largest -0.7184 at 5.92 (RAN OFF t=5.9) | fives least/largest -0.7202 at 3.12 (RAN OFF t=3.1) | draws 0.0053
+six 1 1 | fours least/largest +0.0247 at 0.01 (to t=6) | fives least/largest -0.5922 at 5.34 (RAN OFF t=5.4) | draws 0.0240
+six 1 2 | fours least/largest -0.0053 at 1.63 (to t=6) | fives least/largest -0.6228 at 4.38 (RAN OFF t=4.4) | draws 0.0052
+six 1 3 | fours least/largest -0.0913 at 5.70 (to t=6) | fives least/largest -0.5995 at 4.00 (RAN OFF t=4.0) | draws 0.0014
+six 1 4 | fours least/largest +0.1203 at 0.01 (to t=6) | fives least/largest -0.6689 at 3.18 (RAN OFF t=3.2) | draws 0.1207
+six 1 5 | fours least/largest +0.0192 at 0.01 (to t=6) | fives least/largest -0.2763 at 5.14 (to t=6) | draws 0.0192
+six 1 6 | fours least/largest +0.0064 at 3.95 (to t=6) | fives least/largest +0.0026 at 4.12 (to t=6) | draws 0.0093
+six 1 7 | fours least/largest +0.0974 at 1.69 (to t=6) | fives least/largest -0.5819 at 3.12 (RAN OFF t=3.1) | draws 0.1912
+six 1 8 | fours least/largest +0.0787 at 0.01 (to t=6) | fives least/largest +0.0787 at 0.02 (to t=6) | draws 0.0792
+six 1 9 | fours least/largest -0.1016 at 5.24 (to t=6) | fives least/largest -0.5798 at 5.26 (RAN OFF t=5.3) | draws 0.0803
+six 1 10 | fours least/largest -0.4679 at 5.27 (RAN OFF t=5.3) | fives least/largest -0.3864 at 3.08 (RAN OFF t=3.2) | draws 0.0181
+six 1 11 | fours least/largest +0.0156 at 3.18 (to t=6) | fives least/largest -0.9558 at 3.78 (RAN OFF t=4.0) | draws 0.0254

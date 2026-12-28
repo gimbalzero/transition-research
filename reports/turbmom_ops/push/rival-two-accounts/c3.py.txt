@@ -1,0 +1,19 @@
+"""Check 3: fed, slaved and lastingly pushed swirls."""
+import sys;from nets import *;import exact
+w=sys.argv[1]
+if w=='a':
+    for l in (.1,1.,10.):
+        for s in range(3):
+            n=np.array([l,.5,.8,.6,.4,.7]);F=np.array([0,1.,.7,.5,.9,.6]);N=six(s,n,F);G=exact.series(N,4);c=.02;R,T,Q=settle(N,c)
+            Rx=sum(c**k*G(k,2) for k in (0,2,4));Tx=c*G(1,3)+c**3*G(3,3);i=EDGE[0]
+            print('fed swirl, own loss',l,'net',s,'energy set %.6e exact %.6e ratio %.6f | T ratio %.6f'%(R[0,0],Rx[0,0],R[0,0]/Rx[0,0],T[i]/Tx[i]),flush=True)
+elif w=='b':
+    d=float(sys.argv[2])
+    for s in range(3):
+        N=six(s,[d,.1,.1,.1,.1,.1],np.array([1e-6,1,1,1,1,1.]));c=.3;o=settle(N,c,mix=.3)
+        h=.02;x,e=exact.draws(N,c,40,240,3000,h,s)
+        print('slaved, loss',d,'net',s,'draws %.6f +- %.6f'%(x[0],e[0]),'| set','no settled answer' if o is None else '%.6f ratio %.4f; pushers\' energies over draws %s'%(o[0][0,0],o[0][0,0]/x[0],(np.diag(o[0])[1:]/x[1:]).round(3)),flush=True)
+else:
+    for d in (1.,10.,100.):
+        m=1e-3;A=np.zeros((3,3,3));A[0,1,2]=A[0,2,1]=.5;N=Net(-np.diag([d,m,m]),A,np.diag([0,m,m*2.]));R,T,Q=settle(N,1.,mix=1.)
+        print('lasting pushers, loss',d,'energy over exact - 1: %.1e'%(R[0,0]/(2./(d*(d+2*m)))-1))

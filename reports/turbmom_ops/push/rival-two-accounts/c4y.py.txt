@@ -1,0 +1,41 @@
+"""Extra to check 4b. The starts of c4x (six swirls, no loss): the set carried past zero, exact draws beside it, and the set with fives followed (sixes left out).
+usage: c4y.py test | run SEED FROM TO"""
+import sys;from nets import *;import exact,itertools
+def leg5(X): return sum(np.moveaxis(X,0,i) for i in range(5))
+def birthP(N,R,T,Q,c):
+    n=N.n;B=2*c*ein('akj,jb->abk',N.A,R).reshape(n*n,n);Y=(B@Q.reshape(n,-1)).reshape((n,)*5)     # a with b, k with c,d,e
+    X=Y+Y.transpose(0,2,1,3,4)+Y.transpose(0,2,3,1,4)+Y.transpose(0,2,3,4,1)
+    Z=c*ein('ajcd,jbe->abecd',ein('ajk,kcd->ajcd',N.A,T),T)                                       # j with b,e; k with c,d; 6 ways
+    for p in itertools.combinations(range(4),2):
+        q=[i for i in range(4) if i not in p];o=[0]*4
+        for s,i in enumerate(p): o[i]=1+s
+        for s,i in enumerate(q): o[i]=3+s
+        X=X+Z.transpose([0]+o)
+    return leg5(X)
+def rhs5(N,X,c):
+    R,T,Q,P=X;n=N.n;d=rhs(N,[R,T,Q],c);d[2]=d[2]+leg4(c*(N.At@P.reshape(n*n,-1)).reshape((n,)*4))
+    return d+[(leg5((N.L@P.reshape(n,-1)).reshape(P.shape)) if N.L.any() else 0)+birthP(N,R,T,Q,c)]
+if sys.argv[1]=='test':
+    for s in range(2):
+        N=zeropush(s);G=exact.series(N,6);I=Inv(N);sy=lambda w:w+w.T
+        for c in (.02,.04):
+            R=I(2*N.S);T=np.zeros((6,)*3);Q=np.zeros((6,)*4)
+            for _ in range(60):
+                P=I(birthP(N,R,T,Q,c));Q=I(birthQ(N,R,T,c)+leg4(c*(N.At@P.reshape(36,-1)).reshape((6,)*4)));T=I(birthT(N,R,c)+pushT(N,Q,c));R=I(2*N.S+sy(exch(N,T,c)))
+            R4,T4,_=settle(N,c);x=sum(c**k*G(k,3) for k in (1,3,5))
+            print('fives, net',s,'c',c,'T against exact through c^5: with fives %.1e, without %.1e'%(abs(T-x).max()/abs(x).max(),abs(T4-x).max()/abs(x).max()),flush=True)
+    sys.exit()
+seed,lo,hi=map(int,sys.argv[2:]);r=np.random.default_rng(9000+seed)
+for k in range(hi):
+    E=np.exp(1.5*r.normal(size=6));E*=6/E.sum();N=six(5000+100*seed+k,np.zeros(6),np.zeros(6))
+    if k<lo: continue
+    out=[]
+    for nm,f,h in (('fours',rhs,.01),('fives',rhs5,.02)):
+        X=[np.diag(E),np.zeros((6,)*3),np.zeros((6,)*4)]+([np.zeros((6,)*5)] if f is rhs5 else []);low=(9,0);end='to t=6'
+        for i in range(int(6/h)):
+            X,_,_=march(N,None,1.,h,h,f,X=X);e=np.diag(X[0])
+            if not np.isfinite(e).all() or abs(e).max()>60: end='RAN OFF t=%.1f'%((i+1)*h);break
+            if e.min()/e.max()<low[0]: low=(e.min()/e.max(),(i+1)*h)
+        out.append('%s least/largest %+.4f at %.2f (%s)'%(nm,*low,end))
+    x=exact.draws(N,1.,0,6.,20000,.01,k,Rstart=np.diag(E),course=True)
+    print('six',seed,k,'|',' | '.join(out),'| draws %.4f'%(x.min(1)/x.max(1)).min(),flush=True)

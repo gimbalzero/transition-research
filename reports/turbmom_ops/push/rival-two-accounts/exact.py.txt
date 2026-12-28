@@ -1,0 +1,72 @@
+"""Exact answers for the nets of acc.py. (a) settled weak series from the full equations for all products of u (no closure): order c^k of a product of
+degree d needs only degree d+1 at order c^(k-1). Written apart from acc.py: products, not connected averages. (b) random draws."""
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sla
+def comps(n,d):
+    if n==1: yield (d,);return
+    for i in range(d+1):
+        for r in comps(n-1,d-i): yield (i,)+r
+def series(N,K):
+    """moments up to order c^K: returns dict order -> function(tuple of indices) for degrees 2,3,4"""
+    n=N.n;D={};ix={}
+    top=K+3 if K%2 else K+2
+    for d in range(top+2): D[d]=list(comps(n,d));ix[d]={a:i for i,a in enumerate(D[d])}
+    LI=[(i,j,N.L[i,j]) for i in range(n) for j in range(n) if N.L[i,j]]
+    SI=[(i,j,N.S[i,j]) for i in range(n) for j in range(n) if N.S[i,j]]
+    AI=[(i,j,k,N.A[i,j,k]) for i in range(n) for j in range(n) for k in range(n) if N.A[i,j,k]]
+    lu={};SM={};AM={}
+    def build(d):
+        r=[];c=[];v=[];r2=[];c2=[];v2=[];r3=[];c3=[];v3=[]
+        for q,a in enumerate(D[d]):
+            for i,j,x in LI:
+                if a[i]:
+                    b=list(a);b[i]-=1;b[j]+=1;r.append(q);c.append(ix[d][tuple(b)]);v.append(a[i]*x)
+            for i,j,x in SI:                                  # noise: S_ij d_i d_j
+                b=list(a);m=b[i];b[i]-=1
+                if m<=0: continue
+                m2=b[j];b[j]-=1
+                if m2<=0: continue
+                r2.append(q);c2.append(ix[d-2][tuple(b)]);v2.append(m*m2*x)
+            for i,j,k,x in AI:
+                if a[i]:
+                    b=list(a);b[i]-=1;b[j]+=1;b[k]+=1;r3.append(q);c3.append(ix[d+1][tuple(b)]);v3.append(a[i]*x)
+        m=len(D[d]);lu[d]=sla.splu(sp.csc_matrix((v,(r,c)),shape=(m,m)))
+        SM[d]=sp.csr_matrix((v2,(r2,c2)),shape=(m,len(D[d-2]) if d>1 else 1));AM[d]=sp.csr_matrix((v3,(r3,c3)),shape=(m,len(D[d+1])))
+    M={}
+    for k in range(K+1):
+        for d in range(0,top+1):
+            if d>K-k+3+1: continue                            # not needed
+            if d==0: M[k,0]=np.array([1. if k==0 else 0.]);continue
+            if d not in lu: build(d)
+            b=np.zeros(len(D[d]))
+            if d>1: b=b+SM[d]@M[k,d-2]
+            if k>0:
+                if (k-1,d+1) not in M: continue
+                b=b+AM[d]@M[k-1,d+1]
+            M[k,d]=lu[d].solve(-b)
+    def get(k,d):
+        X=np.zeros((n,)*d)
+        for t in itertools.product(range(n),repeat=d):
+            a=[0]*n
+            for i in t: a[i]+=1
+            X[t]=M[k,d][ix[d][tuple(a)]]
+        return X
+    return get
+def draws(N,c,t0,t1,M,h,seed,every=5,Rstart=None,course=False):
+    """second-order exponential step with exact linear part and noise; diagonal L, S only. Settled <uu>, or R(t) if course."""
+    r=np.random.default_rng(seed);l=np.diag(N.L);S=np.diag(N.S);assert abs(N.L-np.diag(l)).max()==0
+    z=l*h;e=np.exp(z);p1=np.where(abs(z)>1e-8,np.expm1(z)/np.where(z==0,1,z),1.);p2=np.where(abs(z)>1e-4,(np.expm1(z)-z)/np.where(z==0,1,z)**2,.5+z/6)
+    s=np.sqrt(np.where(l<0,S*np.expm1(2*z)/np.where(l==0,1,l),2*S*h))
+    F=np.where(l<0,-S/np.where(l==0,1,l),0) if Rstart is None else np.diag(Rstart)
+    u=r.normal(size=(M,N.n))*np.sqrt(F)
+    ab=[(a,j,k,N.A[a,j,k]*(1 if j==k else 2)*c) for a in range(N.n) for j in range(N.n) for k in range(j,N.n) if N.A[a,j,k]]
+    def f(u):
+        o=np.zeros_like(u)
+        for a,j,k,x in ab: o[:,a]+=x*u[:,j]*u[:,k]
+        return o
+    acc=[];tr=[(u*u).mean(0)]
+    for i in range(int(round(t1/h))):
+        k=f(u);v=e*u+h*p1*k;u=v+h*p2*(f(v)-k)+s*r.normal(size=u.shape)
+        if course: tr.append((u*u).mean(0))
+        elif i*h>=t0 and i%every==0: acc.append((u*u).mean(0))
+    if course: return np.array(tr)
+    acc=np.array(acc);b=acc[:len(acc)//10*10].reshape(10,-1,N.n).mean(1);return acc.mean(0),b.std(0)/np.sqrt(10)
