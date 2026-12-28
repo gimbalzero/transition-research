@@ -1,0 +1,97 @@
+"""C1, C2, C3, C4 of page.md.  argument: a scratch directory to build the committed program in"""
+import sys, itertools
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, ex, sv = load('walls'), load('exchange'), load('solve')
+rng = np.random.default_rng(1)
+rnd = lambda *s: rng.standard_normal(s) + 1j * rng.standard_normal(s)
+
+
+def made(net, na):
+    d, K = net.d, net.K
+    G = rnd(K, na, d, d) / d; B = rnd(K, d, d) / d; C = np.einsum('kab,kcb->kac', B, B.conj())[:, None] * rnd(1, na, 1, 1)
+    C[:, 0] = np.einsum('kab,kcb->kac', B, B.conj())
+    return G, C
+
+
+print("C1 coupling on a net of 12 waves, d = 6")
+net = walls.Net(1.3, 2.1, 2, 2, 3, 3)
+A = net.couplings()
+tri = WallTri(net, A, None); K = net.K
+scale = max(np.abs(a).max() for a in A.values())
+worst = 0
+for t in tri.trios:
+    S = 0
+    for l in range(3):
+        m, n = [x for x in range(3) if x != l]
+        a = A.get((t[l], tri.neg(t[m]), tri.neg(t[n])))
+        if a is None: continue
+        S = S + np.transpose(a, np.argsort((l, m, n)))
+    worst = max(worst, np.abs(S).max() / scale)
+sym = max(np.abs(a - A[(k, q, p)].transpose(0, 2, 1)).max() for (k, p, q), a in A.items()) / scale
+print("   %d waves, %d ordered couplings, %d trios: cyclic sum %.1e, swap of the partners %.1e" % (K, len(A), len(tri.trios), worst, sym))
+
+G, C = made(net, 6); da = .1; wt = np.full(6, da); wt[0] *= .5; wt[-1] *= .5
+Gs, Cs = net.signed(G), net.signed(C)
+big = worstH = 0
+for t in tri.trios:
+    X = 0
+    for l in range(3):
+        m, n = [x for x in range(3) if x != l]
+        a = A.get((t[l], tri.neg(t[m]), tri.neg(t[n])))
+        if a is None: continue
+        Y = 2 * np.einsum('g,gxa,abc,gyb,gzc->xyz', wt, Gs[t[l]], a, Cs[t[m]], Cs[t[n]], optimize=True)
+        X = X + np.transpose(Y, np.argsort((l, m, n)))
+    H = []; seen = set()
+    for l in range(3):
+        if t[l] in seen: continue
+        seen.add(t[l]); m, n = [x for x in range(3) if x != l]
+        a = A.get((t[l], tri.neg(t[m]), tri.neg(t[n])))
+        if a is None: continue
+        H.append((1 if t[m] == t[n] else 2) * 2 * np.real(np.sum(a * np.transpose(X, (l, m, n)).conj())))
+    big = max(big, max(map(abs, H), default=0)); worstH = max(worstH, abs(sum(H)))
+print("   energy handed over, trio by trio, made-up G, C: worst sum %.1e of the largest leg %.1e: %.1e" % (worstH, big, worstH / big))
+
+print("C2 transforms against the sum over mode tensors")
+for Mx, Mz, nv, ne, cut, na in ((2, 2, 3, 3, 2.0, 5), (3, 2, 4, 5, 1.0, 3), (1, 3, 5, 4, 2.0, 3)):
+    net = walls.Net(.9, 1.7, Mx, Mz, nv, ne, cut=cut)
+    G, C = made(net, na)
+    S1, D1 = ex.Direct(net).sums(G, C); S2, D2 = ex.Fast(net, batch=2).sums(G, C)
+    print("   net %d x %d, %d waves, d = %d: Sig %.1e  D %.1e" % (Mx, Mz, net.K, net.d, np.abs(S2 - S1).max() / np.abs(S1).max(), np.abs(D2 - D1).max() / np.abs(D1).max()))
+
+print("C3 against the committed pairs.py (+pk.c), 4 waves, d = 3")
+old = committed(sys.argv[1])
+net = walls.Net(1.0, 2.0, 1, 1, 2, 1)
+nu = .1; U = 1.0 * (1 - net.yL ** 2); dU = -2.0 * net.yL
+L = net.linear(U, dU, nu); A = net.couplings()
+tri = WallTri(net, A, L)
+Q = np.array([0.4 * np.eye(3)] * net.K, complex)
+opts = dict(da=.05, nage=128, nfft=1024)
+P0 = old.Pairs(tri, **opts)
+for name, E in (('direct', ex.Direct(net, A)), ('fast', ex.Fast(net))):
+    P = sv.Pairs(net, E, L=L, Q=Q, **opts)
+    G, C = P.start()
+    S0, D0 = P0.sums(G, C); S1, D1 = E.sums(G, C)
+    G0, C0, _, _ = P0.turn(G, C, Q=Q); G1, C1, _ = P.turn(G, C)
+    print("   %-6s Sig %.1e  D %.1e  one turn: G %.1e  C %.1e   (size of exchange against linear: C moved %.2f)" % (name,
+          np.abs(S1 - S0).max() / np.abs(S0).max(), np.abs(D1 - D0).max() / np.abs(D0).max(),
+          np.abs(G1 - G0).max(), np.abs(C1 - C0).max() / np.abs(C0).max(), np.abs(C1 - C).max() / np.abs(C).max()))
+G, C = P.start()
+Ga, Ca, _, ia = P0.solve(G, C, Q=Q, tol=1e-9)
+Gb, Cb, ib = P.solve(G, C, tol=1e-9)
+print("   solved: turns %d and %d, G %.1e  C %.1e; change from linear motion %.2f" % (ia['it'], ib['it'], np.abs(Ga - Gb).max(),
+      np.abs(Ca - Cb).max() / np.abs(Ca).max(), np.abs(Cb - C).max() / np.abs(C).max()))
+
+print("C4 exact savings on against off, 3 x 2 net, U even")
+net = walls.Net(1.0, 2.0, 2, 2, 3, 4)
+nu = .1; U = 1 - net.yL ** 2; dU = -2 * net.yL
+Q = np.array([0.4 * np.eye(net.d)] * net.K, complex)
+for nfft in (1024, 1023):          # 1024 is the line's first run; an odd length has no unpaired end frequency
+    opts['nfft'] = nfft
+    out = []
+    for saving in (False, True):
+        P = sv.Pairs(net, ex.Fast(net), nu=nu, U=U, dU=dU, Q=Q, saving=saving, **opts)
+        G, C = P.start()
+        for it in range(3): G, C, _ = P.turn(G, C)
+        out.append((G, C))
+    print("   transform length %d, three turns: G %.1e  C %.1e" % (nfft, np.abs(out[0][0] - out[1][0]).max(), np.abs(out[0][1] - out[1][1]).max() / np.abs(out[0][1]).max()))

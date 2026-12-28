@@ -1,0 +1,18 @@
+L3 coupling off, stirred, U = 2(1-y^2), nu .1, 3 x 2 net: the solver against expm and Lyapunov
+   da 0.0500: G 7.8e-06   <uu> 1.2e-06
+   da 0.0250: G 9.9e-07   <uu> 1.5e-07
+   da 0.0125: G 1.2e-07   <uu> 1.9e-08
+C5, C6: small stirred solve, mean free, nu .1 (Re_tau 10), 4 x 2 net of 14 waves, d = 7
+row guard, pairs-between-walls-checks: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-checks: after plane Re_b 25.7549, Re_tau 10: clear; nearest channel row 0, 94.6% off
+   base: 23 turns, last change 7.4e-10, part of answers before time zero 1.0e-04, C at last age 1.3e-03
+   E 14.084206   int|uv| 0.314307   U_bulk 2.575491 (laminar 3.333333)
+   size of the exchange: largest |int Sig| / |L| = 0.36
+C6 balance nu U' - <uv> + y - c: 9.8e-11
+row guard, pairs-between-walls-checks: after plane Re_b 25.7503, Re_tau 10: clear; nearest channel row 0, 94.6% off
+C5 age step halved    E +0.122%   uv +0.054%   U_bulk -0.0181%
+row guard, pairs-between-walls-checks: after plane Re_b 25.7549, Re_tau 10: clear; nearest channel row 0, 94.6% off
+C5 last age doubled   E +0.000%   uv +0.000%   U_bulk -0.0000%
+row guard, pairs-between-walls-checks: after plane Re_b 25.8451, Re_tau 10: clear; nearest channel row 0, 94.6% off
+   modes 3,4 -> 5,6 (not part of the line)  E +9.928%   uv -1.581%
+row guard, pairs-between-walls-checks: 4 solves compared, 0 of them without a result; declared twins met: none

@@ -1,0 +1,129 @@
+"""Wulfhild: waves, basis across the layer, linear operator and coupling tensors between two no-slip walls.
+
+Units: half gap 1, friction velocity 1, nu = 1/Re_tau, push 1.  u(x,y,z) = sum over waves k of e^{i k x} sum_n a_kn phi_kn(y).
+The polynomials psi (psi = psi' = 0 on the walls) and chi (chi = 0) are those of src/turbmom/chdns.py (Basis); here they are
+made orthonormal in the energy, wave by wave, so that energy = trace of <a a^H> and the Galerkin mass matrix is 1.
+phi_{-k} = conj(phi_k)."""
+import os, sys
+for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(v, "1")
+import numpy as np
+from numpy.polynomial import legendre as leg
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "src"))
+from turbmom.chdns import Basis          # only the polynomials; nothing is compiled or run
+
+SYM = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))       # six symmetric components
+MULT = np.array([1., 1., 1., 2., 2., 2.])
+
+
+def gauss(n):
+    y, w = leg.leggauss(n)
+    return 0.5 * (y - y[::-1]), 0.5 * (w + w[::-1])
+
+
+class Net:
+    """waves (ix a, iz b) with |ix| <= Mx, |iz| <= Mz, not both 0, and (ix/Mx)^2+(iz/Mz)^2 <= cut; one of each +-k kept.
+    nv modes with wall-normal motion and ne without, per wave; d = nv + ne.  nq points for the triple products."""
+
+    def __init__(s, a, b, Mx, Mz, nv, ne, cut=2.0, nq=None, nqL=None):
+        s.a, s.b, s.Mx, s.Mz, s.nv, s.ne, s.d = a, b, Mx, Mz, nv, ne, nv + ne
+        hv = [(i, j) for i in range(Mx + 1) for j in range(-Mz, Mz + 1)
+              if (i > 0 or j > 0) and (i / max(Mx, 1)) ** 2 + (j / max(Mz, 1)) ** 2 <= cut + 1e-12]
+        s.hv = hv; K = s.K = len(hv)
+        s.sig = hv + [(-i, -j) for i, j in hv]
+        s.at = {w: n for n, w in enumerate(s.sig)}
+        s.kx = np.array([a * i for i, j in hv]); s.kz = np.array([b * j for i, j in hv])
+        s.N = N = max(nv + 3, ne + 2, 8)
+        s.deg = max(nv + 3, ne + 1)
+        s.B = Basis(N + (N % 2), 2 * (3 * N // 2 + 4))
+        s.yq, s.wq = gauss(nq or (3 * s.deg) // 2 + 1)      # exact for degree 3 deg
+        s.yL, s.wL = gauss(nqL or 2 * s.deg + 3)            # exact for degree 4 deg + 5: mean flow and linear operator
+        s.par = np.array([(-1) ** (j + 1) for j in range(nv)] + [(-1) ** i for i in range(ne)])   # under y -> -y
+        s.mir = np.array([1.] * nv + [-1.] * ne)                                                  # under z -> -z
+        s.T = [s.orth(k) for k in range(K)]
+        s.phi, s.grad = s.fields(s.yq)                   # [K,3,d,nq], [K,3 comp,3 dir,d,nq]
+        s.phiL, s.gradL = s.fields(s.yL)
+        g = s.grad
+        s.S = np.stack([(g[:, i, j] + g[:, j, i]) / 2 for i, j in SYM], 1)      # [K,6,d,nq] strain of each mode
+
+    def raw(s, k, y):
+        """velocity [3,d,n] and gradient [3,3,d,n] of the unnormalised modes of half-plane wave k"""
+        kx, kz = s.kx[k], s.kz[k]; k2 = kx * kx + kz * kz
+        psi, dpsi, ddpsi, chi, dchi = (f[:, :m].T for f, m in zip(s.B.at(y), (s.nv,) * 3 + (s.ne,) * 2))
+        f = np.zeros((3, s.d, len(y)), complex); dy = f.copy(); v, e = slice(0, s.nv), slice(s.nv, s.d)
+        f[0, v] = 1j * kx / k2 * dpsi; f[1, v] = psi; f[2, v] = 1j * kz / k2 * dpsi
+        dy[0, v] = 1j * kx / k2 * ddpsi; dy[1, v] = dpsi; dy[2, v] = 1j * kz / k2 * ddpsi
+        f[0, e] = -1j * kz / k2 * chi; f[2, e] = 1j * kx / k2 * chi
+        dy[0, e] = -1j * kz / k2 * dchi; dy[2, e] = 1j * kx / k2 * dchi
+        g = np.stack([1j * kx * f, dy, 1j * kz * f], 1)          # [comp, direction, d, n]
+        return f, g
+
+    def orth(s, k):
+        y, w = s.yL, s.wL
+        f = s.raw(k, y)[0]
+        M = np.einsum('ima,ina,a->mn', f.conj(), f, w)
+        assert np.abs(M.imag).max() < 1e-10 * np.abs(M).max()
+        M = M.real; M[np.not_equal.outer(s.par, s.par)] = 0; M[np.not_equal.outer(s.mir, s.mir)] = 0
+        return np.linalg.inv(np.linalg.cholesky(M)).T              # M = L L^T, T = L^-T (upper: keeps parity)
+
+    def fields(s, y):
+        P = []; G = []
+        for k in range(s.K):
+            f, g = s.raw(k, y)
+            P.append(np.einsum('ima,mn->ina', f, s.T[k])); G.append(np.einsum('ijma,mn->ijna', g, s.T[k]))
+        return np.array(P), np.array(G)
+
+    # ---- signed waves
+    def signed(s, X): return np.concatenate([X, X.conj()], 0)
+
+    # ---- linear operator about the mean U (values of U and U' at yL)
+    def linear(s, U, dU, nu):
+        K, d = s.K, s.d; L = np.empty((K, d, d), complex); w = s.wL
+        for k in range(K):
+            f, g = s.phiL[k], s.gradL[k]; c = f.conj()
+            adv = 1j * s.kx[k] * np.einsum('ima,ina,a->mn', c, f, w * U)
+            lift = np.einsum('ma,na,a->mn', c[0], f[1], w * dU)
+            visc = np.einsum('ijma,ijna,a->mn', g.conj(), g, w)
+            L[k] = -adv - lift - nu * visc
+        return L
+
+    def uv(s, C0):
+        """<uv>(y) at yL from the equal-time averages C0 [K,d,d] of the half-plane waves"""
+        return 2 * np.real(sum(np.einsum('ma,mn,na->a', s.phiL[k, 0], C0[k], s.phiL[k, 1].conj()) for k in range(s.K)))
+
+    def mean(s, uv, nu, U=None, dU=None, nut=None):
+        """nu U' = -y + <uv> + c,  U(+-1) = 0.  nut >= 0 (at yL): a purely numerical preconditioner; the fixed point is the
+        same: (nu+nut) U'_new = -y + <uv> + c + nut U'."""
+        y, w = s.yL, s.wL
+        nt = 0 * y if nut is None else nut
+        r = -y + uv + (0 if dU is None else nt * dU)
+        c = -np.sum(w * r / (nu + nt)) / np.sum(w / (nu + nt))
+        d = (r + c) / (nu + nt)
+        n = len(y); V = leg.legvander(y, n - 1)
+        co = (V * w[:, None]).T @ d * (2 * np.arange(n) + 1) / 2
+        U = leg.legval(y, leg.legint(co, lbnd=-1))
+        return U, d
+
+    # ---- coupling tensors: N_kn = sum over ordered p+q=k of A[(k,p,q)][n,b,c] a_pb a_qc
+    def tensor(s, k, p, q):
+        """signed wave numbers; A_nbc = int conj(S_k,ij n) phi_p,i b phi_q,j c dy"""
+        K = s.K
+        get = lambda X, w: X[w] if w < K else X[w - K].conj()
+        Sk, fp, fq = get(s.S, k), get(s.phi, p), get(s.phi, q)
+        A = 0
+        for m, (i, j) in enumerate(SYM):
+            x = np.einsum('ba,ca->bca', fp[i], fq[j])
+            if i != j: x = x + np.einsum('ba,ca->bca', fp[j], fq[i])
+            A = A + np.einsum('na,bca->nbc', Sk[m].conj() * s.wq, x)
+        return A
+
+    def couplings(s):
+        """every ordered (k,p,q) with p + q = k inside the net; signed k (for tiny nets)"""
+        A = {}
+        for k, (i, j) in enumerate(s.sig):
+            for p, (i1, j1) in enumerate(s.sig):
+                q = s.at.get((i - i1, j - j1))
+                if q is not None: A[(k, p, q)] = s.tensor(k, p, q)
+        return A

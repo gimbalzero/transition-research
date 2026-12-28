@@ -1,0 +1,63 @@
+"""L3, C5, C6 of page.md.  Made-up stirred solves at very low speed: not a flow."""
+import sys
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np, scipy.linalg as sl
+walls, ex, sv = load('walls'), load('exchange'), load('solve')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+
+
+class Off:
+    def sums(s, G, C, U=None): return 0 * G, 0 * C
+
+
+def stir(net, q):
+    return np.array([q * np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+
+
+nu = .1
+print("L3 coupling off, stirred, U = 2(1-y^2), nu .1, 3 x 2 net: the solver against expm and Lyapunov")
+net = walls.Net(1.0, 2.0, 1, 1, 3, 4)
+U = 2 * (1 - net.yL ** 2); dU = -4 * net.yL
+for da, nage, nfft in ((.05, 200, 1023), (.025, 400, 2047), (.0125, 800, 4095)):
+    P = sv.Pairs(net, Off(), nu=nu, U=U, dU=dU, Q=stir(net, .4), da=da, nage=nage, nfft=nfft)
+    G0 = np.zeros((net.K, P.na, net.d, net.d), complex)
+    G, C, _ = P.turn(G0, G0)
+    eg = max(np.abs(G[k][j] - sl.expm(P.L[k] * P.a[j])).max() for k in range(net.K) for j in range(0, nage + 1, nage // 20))
+    ec = max(np.abs(C[k, 0] - sl.solve_continuous_lyapunov(P.L[k], -P.Q[k])).max() / np.abs(C[k, 0]).max() for k in range(net.K))
+    print("   da %.4f: G %.1e   <uu> %.1e" % (da, eg, ec))
+
+print("C5, C6: small stirred solve, mean free, nu .1 (Re_tau 10), 4 x 2 net of 14 waves, d = 7")
+guard = RowGuard("pairs-between-walls-checks")
+
+
+def one(nv, ne, da, nage, nfft, q=1.0):
+    net = walls.Net(1.0, 2.0, 2, 2, nv, ne, cut=1.0)
+    lam_U = 0.5 / nu * (1 - net.yL ** 2); lam_dU = -net.yL / nu
+    with guard.solve("plane", Re_tau=1 / nu) as s:
+        P = sv.Pairs(net, ex.Fast(net), nu=nu, U=lam_U, dU=lam_dU, Q=stir(net, q), da=da, nage=nage, nfft=nfft, saving=True)
+        G, C, info = P.solve(tol=1e-9, free_mean=True, mix=.5, mean_mix=.5)
+        if G is None: s.failed(info['why']); raise SystemExit(str(info))
+        uv = net.uv(C[:, 0])
+        ub = 0.5 * np.sum(net.wL * P.U)
+        s.result(Re_tau=1 / nu, Re_b=ub / nu)
+    E = 2 * np.real(sum(np.trace(C[k, 0]) for k in range(net.K)))
+    res = nu * P.dU - uv + net.yL; res = np.abs(res - np.sum(net.wL * res) / 2).max()
+    Glin = P.start()
+    return dict(E=E, uv=np.sum(net.wL * np.abs(uv)), Ub=ub, res=res, info=info, net=net, P=P, C=C, G=G, lin=Glin)
+
+
+base = one(3, 4, .05, 200, 1023)
+i = base['info']
+print("   base: %d turns, last change %.1e, part of answers before time zero %.1e, C at last age %.1e" % (i['it'], i['d'], i['early'], i['end']))
+print("   E %.6f   int|uv| %.6f   U_bulk %.6f (laminar %.6f)" % (base['E'], base['uv'], base['Ub'], 1 / (3 * nu)))
+P = base['P']; Sg, D = P.ex.sums(base['G'], base['C'])
+print("   size of the exchange: largest |int Sig| / |L| = %.2f" % max(np.abs(P.ft(Sg[k])[0]).max() / np.abs(P.L[k]).max() for k in P.solved))
+print("C6 balance nu U' - <uv> + y - c: %.1e" % base['res'])
+for name, args in (("age step halved", (3, 4, .025, 400, 2047)), ("last age doubled", (3, 4, .05, 400, 1023))):
+    r = one(*args)
+    print("C5 %-18s E %+.3f%%   uv %+.3f%%   U_bulk %+.4f%%" % (name, 100 * (r['E'] / base['E'] - 1), 100 * (r['uv'] / base['uv'] - 1), 100 * (r['Ub'] / base['Ub'] - 1)))
+for name, args in (("modes 3,4 -> 5,6 (not part of the line)", (5, 6, .05, 200, 1023)),):
+    r = one(*args)
+    print("   %-40s E %+.3f%%   uv %+.3f%%" % (name, 100 * (r['E'] / base['E'] - 1), 100 * (r['uv'] / base['uv'] - 1)))
+guard.close()
