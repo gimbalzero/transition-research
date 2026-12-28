@@ -1,10 +1,12 @@
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/966081974381/scratchpad/w/solve_c.py", line 19, in <module>
-    G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,*((dS,dD) if np.ndim(dS) else (None,None)));S_,N_=nt.selfenergy(D,Df);dS,dD=cflow.ages(tri,P,nt,S_,N_,nt.reps_out,n.hv)
-                                                                                                        ~~~~~~~~~~~~~^^^^^^
-  File "/tmp/claude-0/s/966081974381/scratchpad/w/corners.py", line 100, in selfenergy
-    V=s.view(D,(s.neg[p],s.neg[q],k),with_bare=False)  # (w1,w2), w3 = -w1-w2
-  File "/tmp/claude-0/s/966081974381/scratchpad/w/corners.py", line 75, in view
-    X=D[e].reshape(K*K,n,n,n)[idx]
-      ~~~~~~~~~~~~^^^^^^^^^^^
-ValueError: cannot reshape array of size 2032344 into shape (16641,6,6,6)
+S0_64_20 lam 1.0 step 0: corner change 1.13e-01 loss change 8.37e-03 residual 4.30e-05 stress 0.85760 E 15.7952  [365s]
+    y step 7.89e-04 matvecs 10 info 0  [383s]
+S0_64_20 lam 1.0 step 1: corner change 2.66e-03 loss change 1.28e-03 residual 4.93e-05 stress 0.85718 E 15.7837  [693s]
+    y step 4.80e-05 matvecs 5 info 0  [703s]
+S0_64_20 lam 1.0 step 2: corner change 2.14e-04 loss change 6.49e-04 residual 5.27e-05 stress 0.85715 E 15.7837  [1010s]
+    y step 5.15e-05 matvecs 5 info 0  [1020s]
+S0_64_20 lam 1.0 step 3: corner change 1.75e-04 loss change 3.08e-04 residual 2.15e-05 stress 0.85719 E 15.7837  [1347s]
+    y step 2.21e-05 matvecs 5 info 0  [1357s]
+S0_64_20 lam 1.0 step 4: corner change 6.48e-05 loss change 1.17e-04 residual 9.15e-06 stress 0.85720 E 15.7838  [1668s]
+POINT S0_64_20 lam 1.0 stress 0.85720 E 15.7838 least energy 0.473 negspec 0.0e+00; exchange left over: loss/push +2.3e-03, third moments -5.7e-10; the two differ by 1.5e-03  [1672s]
+S0_64_20 lam 1.0 step 1: corner change 6.14e-05 loss change 1.16e-04 residual 8.94e-06 stress 0.85719 E 15.7837  [633s]
+POINT S0_64_20 lam 1.0 stress 0.85719 E 15.7837 least energy 0.473 negspec 0.0e+00; exchange left over: loss/push +2.3e-03, third moments -3.0e-09; the two differ by 1.5e-03  [637s]

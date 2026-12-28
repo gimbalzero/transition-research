@@ -14,6 +14,8 @@ if os.path.exists(ck):
     z=np.load(ck);y=z['y'];D=z['D'];lam0=float(z['lam']);dS=z['dS'];dD=z['dD'];log(f'resumed at lam {lam0}');LAMS=[l for l in LAMS if l>=lam0-1e-9]
 else:
     z=np.load(start);y=z['ys'][-1] if 'ys' in z else z['y'];D=z['D'] if 'D' in z else nt.zero()
+    if 'D' in z and D.shape[1]<nt.K:    # a narrower range at the same spacing: carry it over, zero outside
+        a=(nt.K-D.shape[1])//2;D0=D;D=nt.zero();D[:,a:nt.K-a,a:nt.K-a]=D0;del D0
     if 'D' in z:                       # loss and push of the start's corners, iterated once with their own lines
         for _ in range(3):
             G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,*((dS,dD) if np.ndim(dS) else (None,None)));S_,N_=nt.selfenergy(D,Df);dS,dD=cflow.ages(tri,P,nt,S_,N_,nt.reps_out,n.hv)
