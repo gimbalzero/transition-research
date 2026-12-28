@@ -4,3 +4,4 @@
 - 28 December, 22:25 UTC: pilot done (54 of 54), no death, stop or blow-up; lengths written ([log](pilot.log.txt), `length.json`): settle 50 on every net, T 500 to 1490. Sealed production (84 runs) starting; expected end about 00:30 UTC on the 29th (estimate). Odd: nothing.
 - 28 December, 22:46 UTC: production 48 of 84 runs done, no death, stop or blow-up; going. Expected end about 23:45 UTC (estimate). Odd: nothing.
 - 28 December, 23:17 UTC: production 78 of 84 runs done, the six fine-net (N) runs going or queued; no death, stop or blow-up. Expected end about 23:50 UTC (estimate). Odd: nothing.
+- 28 December, 23:40 UTC: production 84 of 84 done, no death, stop, blow-up or net out; sealed files hashed ([list](sealed_hashes.txt)). The one reading next.
