@@ -1,0 +1,152 @@
+"""Crossed term of fourth order (T at third order), exact, against the least coupling. Lines: C=e^{La}R (given R, white stirring that holds it).
+All in the eigenbasis of L, so every time integral is a denominator; no quadrature.
+Legs of a trio are signed waves with sum zero; <a_k a_-k>=P_k."""
+import mw,build,numpy as np,itertools,sys
+from collections import defaultdict
+E=np.einsum
+class Net4:
+    def __init__(s,n,R):
+        s.n=n;t=s.t=mw.Tri(n);K=s.K=t.K;s.sig=t.sig
+        s.lam=np.zeros((2*K,3),complex);s.V=np.zeros((2*K,3,3),complex);s.P=np.zeros((2*K,3,3),complex)
+        for k in range(K):
+            l,v=np.linalg.eig(n.L[k]);s.lam[k]=l;s.V[k]=v;s.lam[K+k]=l.conj();s.V[K+k]=v.conj()
+            vi=np.linalg.inv(v);p=vi@R[k]@vi.conj().T      # <a_k a_-k^T>
+            s.P[k]=p;s.P[K+k]=p.conj()
+        s.Vi=np.linalg.inv(s.V)
+        s.A={}                                             # doubled: dn_k = B u_p u_q /2 summed over ordered pairs ; B=2A
+        for (k,p,q),A in t.A.items(): s.A[(k,p,q)]=E('ai,ijk,jb,kc->abc',s.Vi[k],2*A,s.V[p],s.V[q])
+        # carrying part: q carries p on k
+        al,ga=n.al,n.ga;F=n.F;D=[]
+        for a,g in n.hv: f,d=build.shapes(a*al,g*ga);D.append(d)
+        D=D+[d.conj() for d in D]
+        s.B={}
+        sg={}
+        for (k,p,q) in t.A:
+            kp=(s.sig[p][0]*al,s.sig[p][1]*ga);fc,fq=F[q],F[p]
+            g_=1j*(kp[0]*fc[:,0]+kp[1]*fc[:,2])
+            c=-E('y,acy,by,ecy->aeb',build.WT,F[k].conj(),g_,fq)-E('y,acy,by,ecy->aeb',build.WT,F[k].conj(),fc[:,1],D[p])
+            s.B[(k,p,q)]=c
+        # signs of a twin, read off: 2A = +-(B(k,p,q)+B(k,q,p)^T)
+        s.keep=np.ones((2*K,3)) if n.slow is None else np.concatenate([n.keep,n.keep])
+        for key in list(s.B):
+            k,p,q=key;s.B[key]=s.B[key]*s.keep[k][:,None,None]*s.keep[p][None,:,None]*s.keep[q][None,None,:]
+        for (k,p,q),A in t.A.items():
+            w=s.B[(k,p,q)]+s.B[(k,q,p)].transpose(0,2,1)
+            i=np.unravel_index(abs(w).argmax(),w.shape);sg[(k,p,q)]=np.sign((2*A[i]/w[i]).real) if abs(w[i])>1e-9 else 1.
+            assert abs(2*A-sg[(k,p,q)]*w).max()<1e-9
+        s.split=max(abs(2*A-sg[k]*(s.B[k]+s.B[(k[0],k[2],k[1])].transpose(0,2,1))).max() for k,A in t.A.items())
+        for (k,p,q) in s.B: s.B[(k,p,q)]=sg[(k,p,q)]*E('ai,ijk,jb,kc->abc',s.Vi[k],s.B[(k,p,q)],s.V[p],s.V[q])
+        s.nb=defaultdict(list)
+        for (k,p,q) in s.A: s.nb[k].append((p,q))
+        s.T1={}
+    def neg(s,w): return (w+s.K)%(2*s.K)
+    def den(s,*w):
+        l=0
+        for i,x in enumerate(w): l=l+s.lam[x].reshape([-1 if j==i else 1 for j in range(len(w))])
+        return -1/l
+    def t1(s,a,b,c):
+        if (a,b,c) in s.T1: return s.T1[(a,b,c)]
+        o=np.zeros((3,3,3),complex);N=s.neg
+        A=s.A.get((a,N(b),N(c)))
+        if A is not None:
+            o+=E('aij,ib,jc->abc',A,s.P[N(b)],s.P[N(c)])
+            o+=E('bij,ia,jc->abc',s.A[(b,N(a),N(c))],s.P[N(a)],s.P[N(c)])
+            o+=E('cij,ia,jb->abc',s.A[(c,N(a),N(b))],s.P[N(a)],s.P[N(b)])
+            o*=s.den(a,b,c)
+        s.T1[(a,b,c)]=o;return o
+    def k4src(s,W):
+        """sources of the joined four: list of ((x,y),array in leg order W, trio of T1, trio of coupling)"""
+        o=[]
+        for x in range(4):
+            for y in range(4):
+                if y==x: continue
+                z,w=[i for i in range(4) if i not in(x,y)]
+                kx=s.sig[W[x]];ky=s.sig[W[y]];d=s.idx.get((kx[0]+ky[0],kx[1]+ky[1]))
+                if d is None: continue
+                A=s.A.get((W[x],s.neg(W[y]),d))
+                if A is None: continue
+                T=s.t1(d,W[z],W[w])
+                S=E('xij,iy,jzw->xyzw',A,s.P[s.neg(W[y])],T)
+                o.append((x,y,S.transpose(np.argsort((x,y,z,w))),s.t.canon((d,W[z],W[w])),s.t.canon((s.neg(W[x]),s.neg(W[y]),d))))
+        return o
+    def exact(s):
+        """T at third order for every trio: uncrossed (what pairs hold), crossed blind to signs, ring"""
+        s.idx={w:i for i,w in enumerate(s.sig)};N=s.neg;tr=s.t.trios
+        U=np.zeros((len(tr),3,3,3),complex);X=U.copy();Rg=U.copy()
+        for e,t in enumerate(tr):
+            for l in range(3):
+                m,n_=[x for x in range(3) if x!=l]
+                for c,d in s.nb[t[l]]:            # ordered pairs, A/2 each
+                    A=s.A[(t[l],c,d)]/2;t0=s.t.canon((N(t[l]),c,d));D4=s.den(c,d,t[m],t[n_])
+                    for x,y,S,ta,tb in s.k4src((c,d,t[m],t[n_])):
+                        v=E('acd,cdmn->amn',A,S*D4)*s.den(t[l],t[m],t[n_])
+                        v=v.transpose(np.argsort((l,m,n_)))
+                        if (x<2)==(y<2): U[e]+=v
+                        else:
+                            cnt=defaultdict(int)
+                            for q in (t0,ta,tb): cnt[q]+=1
+                            odd=[q for q in cnt if cnt[q]%2]
+                            if odd==[t]: X[e]+=v
+                            else: Rg[e]+=v
+        return U,X,Rg
+    # least coupling -------------------------------------------------------------
+    def least(s,order='mid',whole=False,noise=True,carriers=None):
+        """legs (1,2) with carrier 3: 1 answers at t1, block of memory (inner pair a,b) from s to t1, carrier met at tau in between."""
+        N=s.neg;tr=s.t.trios;O=np.zeros((len(tr),3,3,3),complex);wl,wr=dict(mid=(.5,.5),left=(1,0),right=(0,1))[order]
+        Bq=s.A if whole else s.B
+        for e,t in enumerate(tr):
+            for i1,i2,i3 in itertools.permutations(range(3)):
+                k1,k2,k3=t[i1],t[i2],t[i3]
+                if carriers is not None and not carriers(s.sig[k1],s.sig[k2],s.sig[k3]): continue
+                H=Bq.get((k1,N(k2),N(k3)))
+                if H is None: continue
+                H=E('ijk,kc->ijc',H,s.P[N(k3)])                    # [k1, -k2, leg k3]
+                D3=s.den(k1,k2,k3);o=np.zeros((3,3,3),complex)
+                # answer type: memory block Sig(t1-s), then C_{k2}
+                for side,w,kk in (('l',wl,N(k2)),('r',wr,k1)):
+                    if w==0: continue
+                    for a,b in s.nb[kk]:
+                        A=s.A[(kk,a,b)];Pb=s.P[b]                  # n_kk=A/2 u_a u_b over ordered; lin: A u_a u_b ; nudge a, b average
+                        Ab=s.A.get((a,N(b),kk))                    # a pushed by u_-b on kk
+                        if Ab is None: continue
+                        # at s: [a, b(line to -b), kk'] = Ab[a,-b,kk] P_b[b,-b]
+                        Ss=E('axk,bx->abk',Ab,Pb)
+                        if side=='l':                              # H . Sig_{-k2}
+                            # times: block s..tau..t1: states (a,b,k2) then (a,b,k2,k3)
+                            Y=E('abk,k m->abm',Ss,s.P[N(k2)])      # [a,b,leg k2]
+                            Y=Y*s.den(a,b,k2);Y=E('abm,ab,kab->km',Y[...],np.ones((3,3)),A) if False else Y
+                            Z=E('abm,abmc->abmc',Y,s.den(a,b,k2,k3))
+                            o+=w*E('pjc,jab,abmc->pmc',H,A,Z)
+                        else:                                      # Sig_{k1} . H : H sits at s in space, carrier still met at tau
+                            Y=E('jqc,qm->jmc',H,s.P[N(k2)])        # [k1,leg k2,leg k3]
+                            Y=E('abj,jmc->abmc',Ss,Y)
+                            Y=Y*s.den(a,b,k2)[:,:,:,None]*s.den(a,b,k2,k3)
+                            o+=w*E('pab,abmc->pmc',A,Y)
+                if noise:                                          # pushes n_1(t1), n_2(s), s<tau<t1, both answered
+                    # left: H N_{-k2,k2}
+                    if wl:
+                        for a,b in s.nb[N(k2)]:
+                            A=s.A[(N(k2),a,b)];A2=s.A.get((k2,N(a),N(b)))
+                            if A2 is None: continue
+                            Y=E('mxy,ax,by->abm',A2,s.P[a],s.P[b])/2
+                            Z=(Y*s.den(a,b,k2))[...,None]*s.den(a,b,k2,k3)
+                            o+=wl*E('pjc,jab,abmc->pmc',H,A,Z)
+                    if wr:                                         # - N_{k1,-k1} H'^T, H' = carrying of -k1 on k2
+                        H2=Bq[(k2,N(k1),N(k3))];H2=E('ijk,kc->ijc',H2,s.P[N(k3)])
+                        for a,b in s.nb[k1]:
+                            A=s.A[(k1,a,b)];A2=s.A.get((N(k1),N(a),N(b)))
+                            if A2 is None: continue
+                            Y=E('jxy,ax,by->abj',A2,s.P[a],s.P[b])/2
+                            Y=-E('abj,mjc->abmc',Y,H2)
+                            Z=Y*s.den(a,b,k2)[...,None]*s.den(a,b,k2,k3)
+                            o+=wr*E('pab,abmc->pmc',A,Z)
+                O[e]+=(o*D3).transpose(np.argsort((i1,i2,i3)))
+        return O
+    def phys(s,T): return np.array([E('ai,bj,ck,ijk->abc',s.V[t[0]],s.V[t[1]],s.V[t[2]],T[e]) for e,t in enumerate(s.t.trios)])
+    def lead(s): return np.array([s.t1(*t) for t in s.t.trios])
+def lyap(n,q=None):
+    import scipy.linalg as sl
+    K=len(n.hv);return np.array([sl.solve_continuous_lyapunov(n.L[k],-np.diag(n.q[k]*n.keep[k] if q is None else q*np.ones(3)).astype(complex)) for k in range(K)])
+def cmpv(x,y):
+    """size of y over x, slope of y on x, correlation"""
+    x=x.ravel();y=y.ravel();return np.linalg.norm(y)/np.linalg.norm(x),x@y/(x@x),x@y/np.linalg.norm(x)/max(np.linalg.norm(y),1e-300)

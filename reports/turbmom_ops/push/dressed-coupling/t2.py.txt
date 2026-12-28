@@ -1,0 +1,10 @@
+from ord4 import *
+def split(n,eps):
+    for k,(a,g) in enumerate(n.hv):
+        if a==0: n.L[k]=n.L[k]*1.; n.L[k][2,2]*=1+eps
+    return n
+if __name__=="__main__":
+    for eps in(1e-2,1e-3,1e-4):
+        for sd in(None,1,2,3,4):
+            n=split(build.make(4,4,.02,1.,.004,sgn=sd),eps);R=lyap(n);s=Net4(n,R);u,x,r=[s.t.HP(s.phys(z)) for z in s.exact()];l=s.t.HP(s.phys(s.lead()))
+            print(eps,sd,*['%.6e'%np.linalg.norm(z[i]) for i in(0,1) for z in(l,u,x,r)],'cond',max(np.linalg.cond(v) for v in s.V))

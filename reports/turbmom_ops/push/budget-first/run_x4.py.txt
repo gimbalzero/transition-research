@@ -1,0 +1,7 @@
+"""python run_x4.py CELL TWIN draws seed : block means of the crossed ring X4 on the pair answer pair_CELL.npz -> x4_*.npy"""
+import fields,psolve,numpy as np,sys,time
+name,tw,nd,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);z=np.load(f'pair_{name}.npz')
+n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None)
+f=fields.Ring(n,tri,P,z['G'].astype(complex),z['C'].astype(complex));rng=np.random.default_rng(1000*seed+tw);t=time.time();o=[]
+for b in range(8): o.append(sum(f.draw(rng) for _ in range(nd//8))/(nd//8))
+np.save(f'x4_{name}_{tw}_{seed}.npy',np.array(o));np.save(f'x2_{name}_{tw}.npy',f.X2);print(name,tw,seed,'draws',nd,'%.0fs'%(time.time()-t),flush=True)

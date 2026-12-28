@@ -1,0 +1,77 @@
+"""Flow cells of push/many-waves: pairs loop closed, the crossed terms on a coarser age grid, and both uses.
+  python flow.py NAME SIZE SIGNSEED H T MODE      MODE: once | solved"""
+import mw, pairs, num, cross, numpy as np, sys, os, time, json
+from scipy.interpolate import CubicSpline
+def setup(name,size,sg):
+    n,info=mw.cell(name,size,sgn=sg or None);tri=mw.Tri(n)
+    P=pairs.Pairs(tri,da=num.DA,nage=num.NAGE,nfft=num.NFFT,gam=num.GAM)
+    Q=(n.q[:,:,None]*np.eye(3)).astype(complex)
+    if name=='U': Q=Q+np.eye(3)*5e-5/np.sqrt(info['mx2']*info['mz2'])
+    return n,info,tri,P,Q
+def base(name,size,sg,tag='',start=None):
+    fn=f'pair_{name}{size}_{sg}{tag}.npz'
+    n,info,tri,P,Q=setup(name,size,sg)
+    if os.path.exists(fn):
+        z=np.load(fn);return n,info,tri,P,Q,z['G'],z['C']
+    G,C=P.start(np.array([np.eye(3)*.01]*tri.K),'GR') if start is None else start
+    G,C,Qo,i=P.solve(G,C,Q=Q);assert not i['why'],i
+    np.savez(fn,G=G,C=C);return n,info,tri,P,Q,G,C
+class Crossed:
+    def __init__(s,tri,P,h,T,ks=None):
+        s.tri=tri;s.P=P;s.h=h;s.st=int(round(h/P.da));s.Nt=int(round(T/h));s.K=tri.K
+        assert abs(s.st*P.da-h)<1e-12 and s.Nt*s.st<P.na
+        slot=lambda k,p,q,num_:(k,)+tuple(sorted((p,q)))
+        s.B={kd:cross.build(tri.A,tri.neg,kd,range(tri.K) if ks is None else ks,slot) for kd in 'SD'}
+    def __call__(s,G,C):
+        """G,C on the pairs' grid -> per slot S,D on the coarse grid"""
+        K=s.K;st=s.st;top=min(s.P.na,(2*s.Nt)*st+1)
+        g=[G[k,:top:st] for k in range(K)];g=g+[x.conj() for x in g]
+        c=[C[k,:top:st] for k in range(K)];c=c+[x.conj() for x in c]
+        out={}
+        for kd in 'SD':
+            o=cross.run(s.B[kd],g,c,s.tri.neg,s.h,s.Nt,s.Nt)
+            if kd=='S': o[:,0]=0
+            out[kd]=o
+        return out
+    def fine(s,o):
+        """slot arrays on the pairs' ages: cubic in age to T, zero after"""
+        a=s.P.a;tc=np.arange(s.Nt+1)*s.h;m=a<=tc[-1]+1e-9
+        y=np.zeros((len(o),len(a))+o.shape[2:],complex)
+        y[:,m]=CubicSpline(tc,o,axis=1)(a[m]);return y
+    def total(s,out):
+        """per wave S,D on the pairs' ages"""
+        r={}
+        for kd in 'SD':
+            t=np.zeros((s.K,s.Nt+1,3,3),complex)
+            for i,sl in enumerate(s.B[kd]['slots']): t[sl[0]]+=out[kd][i]
+            r[kd]=s.fine(t)
+        return r['S'],r['D']
+class Dressed(pairs.Pairs):
+    pass
+def with_extra(P,S2,D2,lam=1.0):
+    old=type(P).sums
+    def sums(G,C):
+        Sg,D=old(P,G,C);return Sg+lam*S2,D+lam*D2
+    P.sums=sums
+def exchange(tri,P,cr,out,G,C):
+    """crossed part of <n u^H>, split by the trio of the wave's own corner; returns W per wave, H per trio, worst trio sum"""
+    a=P.a;wt=np.full(P.na,P.da);wt[0]*=.5;wt[-1]*=.5
+    W=np.zeros((tri.K,3,3),complex);Ht={}
+    for kd in 'SD':
+        for i,(k,p,q) in enumerate(cr.B[kd]['slots']):
+            y=cr.fine(out[kd][i:i+1])[0]
+            w=np.einsum('a,aij,alj->il',wt,y,(C[k] if kd=='S' else G[k]).conj())
+            W[k]+=w;t=tri.canon((tri.neg(k),p,q));Ht.setdefault(t,{}).setdefault(k,0.)
+            Ht[t][k]+=2*np.trace(w).real
+    big=max(abs(v) for d in Ht.values() for v in d.values())
+    bad=max(abs(sum(d.values())) for d in Ht.values())
+    return W,Ht,bad/big
+def numbers(n,tri,P,C,W,Q):
+    r=C[:,0];r=(r+r.conj().transpose(0,2,1))/2
+    lin=2*np.real(np.einsum('kab,kba->',P.L,r));stir=float(np.einsum('kaa->',Q).real)
+    ev=min(np.linalg.eigvalsh(r[k]).min()/np.abs(r[k]).max() for k in range(P.K))
+    # spectrum of C in frequency: C(a), C(-a)=C(a)^H
+    neg=0.;pos=0.
+    for k in range(P.K):
+        f=P.ft(C[k]);S=f+f.conj().transpose(0,2,1);e=np.linalg.eigvalsh(S);neg+=-e[e<0].sum();pos+=e[e>0].sum()
+    return dict(uv=mw.uv_of(n,r),E=float(np.sum(mw.E_of(r))),balance=float((lin+2*np.real(np.einsum('kaa->',W))+stir)/stir),min_eig_energy=float(ev),neg_spectrum=float(neg/pos))

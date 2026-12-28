@@ -1,0 +1,10 @@
+/* O_i += 1/2 v (U_p V_q + V_p U_q), entries (i,p,q,v); fields [M][N] complex, index>=M means conjugate of index-M */
+#include <complex.h>
+#include <string.h>
+typedef double complex Z;
+void prod(int M,int N,int nE,const int*e,const Z*v,const Z*U,const Z*V,Z*O){memset(O,0,sizeof(Z)*(long)M*N);
+ for(int j=0;j<nE;j++){int p=e[3*j+1],q=e[3*j+2],cp=p>=M,cq=q>=M;p%=M;q%=M;Z c=.5*v[j];double cr=creal(c),ci=cimag(c),sp=cp?-1:1,sq=cq?-1:1;
+  double*o=(double*)(O+(long)e[3*j]*N);const double*a=(const double*)(U+(long)p*N),*b=(const double*)(V+(long)q*N),*a2=(const double*)(V+(long)p*N),*b2=(const double*)(U+(long)q*N);
+  #pragma GCC ivdep
+  for(int t=0;t<N;t++){double ar=a[2*t],ai=sp*a[2*t+1],br=b[2*t],bi=sq*b[2*t+1],cr2=a2[2*t],ci2=sp*a2[2*t+1],dr=b2[2*t],di=sq*b2[2*t+1];
+   double x=ar*br-ai*bi+cr2*dr-ci2*di,y=ar*bi+ai*br+cr2*di+ci2*dr;o[2*t]+=cr*x-ci*y;o[2*t+1]+=cr*y+ci*x;}}}

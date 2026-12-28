@@ -1,0 +1,14 @@
+from ord4 import *
+import time
+# equal energies, no gradient: exact total must vanish
+n=build.make(4,4,.02,0.,.004);K=len(n.hv);R=np.array([np.eye(3,dtype=complex)]*K)
+t0=time.time();s=Net4(n,R);U,X,Rg=s.exact();print('equal energies: T1',abs(s.lead()).max(),'unc',abs(U).max(),'cross blind',abs(X).max(),'ring',abs(Rg).max(),'sum',abs(U+X+Rg).max(),'cross sum',abs(X+Rg).max(),time.time()-t0)
+for o in('mid','left','right'):
+    for w in(False,True): print(' least',o,'whole' if w else 'carry',abs(s.least(o,w)).max(),'without noise type',abs(s.least(o,w,noise=False)).max())
+# twin mean = blind part
+n=build.make(4,4,.02,1.,.004);R=lyap(n);s=Net4(n,R);U,X,Rg=s.exact();
+m=0;M=0
+for sd in range(1,6):
+    nt=build.make(4,4,.02,1.,.004,sgn=sd);st=Net4(nt,R);u,x,r=st.exact()
+    eu=np.array([ (abs(abs(u[e])-abs(U[e]))).max() for e in range(len(u))]).max();print('twin',sd,'unc same size',eu/abs(U).max(),'blind same',max(abs(abs(x[e])-abs(X[e])).max() for e in range(len(x)))/abs(X).max(),'ring size',np.linalg.norm(r)/np.linalg.norm(Rg))
+print('energy leak: ',[abs(s.t.HP(s.phys(z))[0].sum(1)).max()/abs(s.t.HP(s.phys(z))[0]).max() for z in(U,X,Rg,s.least())])

@@ -296,9 +296,12 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | done: run finished |
 | **Wiborada** | judge (audit) of the test of many waves | judge | neutral | done |
 | **Ingrith** | a coupling built from pairs alone that rides exactly and supplies what the scrambled twin lacks (on the current Opus: hard) | symmetry identities in field theory | lets the symmetry write as much of the answer as it can | done: handed in, closed to the rivals until all are in |
-| **Aldith** | takes rival 1's place: a fix that costs at most a few times the plain pairs (on the current Opus: hard) | what a computation can afford and still be exact | begins with the budget | at work |
-| **Herrad** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | at work |
-| **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | at work |
+| **Aldith** | takes rival 1's place: a fix that costs at most a few times the plain pairs (on the current Opus: hard) | what a computation can afford and still be exact | begins with the budget | done: handed in |
+| **Herrad** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | done: handed in |
+| **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | done: handed in |
+| **Gunnhild** | judge (gate) of the rivals' exam | judge | neutral | done: cleared with 8 conditions |
+| **Richenza** | machine-class reference for Result 106 R1 (own session) | reproducible runs | patient and exact | at work |
+| **Wiborgis** | judge comparing the four rivals | judge | neutral | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | at work |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |

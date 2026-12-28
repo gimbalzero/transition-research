@@ -1,0 +1,17 @@
+"""is the match of least and gap in stress more than overall size? take out the flow's own transfer first"""
+from ord4 import *;from t2 import split;import exact
+def off(x,b): return x-b*(x@b)/(b@b)
+for nm in('S','U'):
+    H=[]
+    for tw in range(4):
+        n,c,tri,Rb,W,N2,X=exact.read(nm,4,tw,1,.02);H.append([a for a in tri.HP(X.mean(0))[:2]])
+        if tw==0: R0=Rb.mean(0)
+    R0=(R0+R0.conj().transpose(0,2,1))/2;g=[(H[0][i]-np.mean([h[i] for h in H[1:]],axis=0)).ravel() for i in(0,1)];gt=[[ (H[0][i]-h[i]).ravel() for h in H[1:]] for i in(0,1)]
+    for mu in(.5,1.5):
+        n=split(mw.cell(nm,4)[0],1e-4)
+        for k in range(len(n.hv)): n.L[k]-=mu*np.eye(3)
+        s=Net4(n,R0);f=lambda T:[z.ravel() for z in s.t.HP(s.phys(T))[:2]];T1=f(s.lead());U,X,Rg=map(f,s.exact());L=f(s.least())
+        cc=lambda a,b:a@b/np.linalg.norm(a)/np.linalg.norm(b)
+        for i,q in((0,'energy'),(1,'stress')):
+            b=H[0][i].ravel()
+            print(nm,'loss',mu,q,'corr with the flow: gap %+.2f least %+.2f ring %+.2f T1 %+.2f'%tuple(cc(b,z) for z in(g[i],L[i],Rg[i],T1[i])),'| flow taken out: least-gap %+.2f ring-gap %+.2f'%(cc(off(g[i],b),off(L[i],b)),cc(off(g[i],b),off(Rg[i],b))),'| each twin apart: least',['%+.2f'%cc(z,L[i]) for z in gt[i]],'size of least on T1 %+.2f'%(np.linalg.norm(L[i])/np.linalg.norm(T1[i])),'top trios of gap',np.argsort(-abs(g[i]))[:4],'of least',np.argsort(-abs(L[i]))[:4])

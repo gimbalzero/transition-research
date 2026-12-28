@@ -1,0 +1,17 @@
+from ord4 import *;from t2 import split
+import sys
+mus=[0.,.5,1.5]
+def go(name,n,R,mus):
+    for mu in mus:
+        for k in range(len(n.hv)): n.L[k]=n.L[k]-mu*np.eye(3)
+        s=Net4(n,R);hp=lambda T:s.t.HP(s.phys(T))[:2]
+        U,X,Rg=map(hp,s.exact());T=hp(s.lead())
+        print(f'{name} extra loss {mu}: |T1|,|uncrossed|,|crossed blind|,|ring| energy',*['%.3g'%np.linalg.norm(z[0]) for z in(T,U,X,Rg)],'stress',*['%.3g'%np.linalg.norm(z[1]) for z in(T,U,X,Rg)])
+        for o,w in(('mid',0),('left',0),('right',0),('mid',1),('left',1),('right',1)):
+            L=hp(s.least(o,bool(w)))
+            for i,nm in((0,'energy'),(1,'stress')):
+                f=lambda y:'size %.2f slope %+.2f corr %+.2f'%cmpv(y[i],L[i])
+                print('   ',o,'whole' if w else 'carry',nm,'| to crossed',f((X[0]+Rg[0],X[1]+Rg[1])),'| to blind',f(X),'| to ring',f(Rg),'| ring share seen (slope less blind)')
+        for k in range(len(n.hv)): n.L[k]=n.L[k]+mu*np.eye(3)
+if __name__=="__main__":
+    n=split(build.make(4,4,.02,1.,.004),1e-4);go('S=U weak',n,lyap(n),mus)

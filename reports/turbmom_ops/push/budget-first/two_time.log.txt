@@ -1,0 +1,3 @@
+S 0 step 0.20: graphs 8208; exchange from Sig4, D4 against exchange from X4: largest miss 1.02e-14; energy total +4.8e-16; 17s
+S 0 step 0.10: graphs 8208; exchange from Sig4, D4 against exchange from X4: largest miss 2.59e-14; energy total +5.9e-16; 136s
+S 1 step 0.20: graphs 8208; exchange from Sig4, D4 against exchange from X4: largest miss 2.56e-14; energy total -1.7e-15; 23s

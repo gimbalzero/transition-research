@@ -1,0 +1,18 @@
+"""plain pairs at size 4, loop closed, with the many-waves programs. python psolve.py CELL q_small out  [saves G,C]"""
+import sys;sys.path.insert(0,'theirs')
+import mw,pairs,numpy as np,time
+def setup(name,qs=None,da=.05,nage=512,nfft=8192,sgn=None,ride=0.):
+    n,c=mw.cell(name,4,sgn=sgn);tri=mw.Tri(n);P=pairs.Pairs(tri,da,nage,nfft,1.0,ride=ride)
+    v=n.q*n.keep if qs is None else np.full((tri.K,3),qs/4.)
+    return n,tri,P,v[:,:,None]*np.eye(3,dtype=complex)
+if __name__=='__main__':
+    for name,qs in (('S',None),('U',.00005)):
+        t=time.time();n,tri,P,Q=setup(name,qs)
+        R0=np.zeros((tri.K,3,3),complex);d=np.load(f'{name}_0_3_1.npy') if name=='S' else None
+        if d is not None: R0=(d[:,:18*tri.K:2]+1j*d[:,1:18*tri.K:2]).mean(0).reshape(tri.K,3,3);np.save('R0.npy',R0)
+        else: R0=np.load('R0.npy')*.85
+        R0=(R0+R0.conj().transpose(0,2,1))/2
+        G,C=P.start(R0,'decay',1.4);G,C,_,i=P.solve(G,C,Q=Q)
+        if G is None: print(name,i);continue
+        W=P.W(G,C);print(name,'pairs loop closed: uv %.5f'%mw.uv_of(n,C[:,0]),'E %.4f'%mw.E_of(C[:,0]).sum(),i,'%.0fs'%(time.time()-t),flush=True)
+        np.savez(f'pair_{name}.npz',G=G.astype('c8'),C=C.astype('c8'))

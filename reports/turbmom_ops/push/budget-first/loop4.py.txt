@@ -1,0 +1,21 @@
+"""pairs + crossed ring, loop closed. One-time balance: L R + R L^H + Q + (W2+W2^H) + lam (W4+W4^H) = 0, W4 = <push u^H> of X4.
+How X4 enters two-time averages isn't fixed by that balance; two bookings, both reported:
+  N (as a stirring): Q -> Q + lam (W4+W4^H)      M (as a motion): L -> L + lam W4 R^-1
+python loop4.py CELL TWIN BOOKING lam"""
+import rings,psolve,mw,numpy as np,sys,time
+name,tw,bk,lam=sys.argv[1],int(sys.argv[2]),sys.argv[3],float(sys.argv[4]);z=np.load(f'pair_{name}.npz')
+n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None);G,C=z['G'].astype(complex),z['C'].astype(complex)
+uv0=mw.uv_of(n,C[:,0]);E0=mw.E_of(C[:,0]).sum();L0=P.L.copy();W=np.zeros((tri.K,3,3),complex);last=0;t=time.time()
+for it in range(14):
+    X4,_=rings.x4(n,tri,G,C,.05,4,6.);Wn=tri.HP(X4)[2];W=Wn
+    if bk=='N': Qe=Q+lam*(W+W.conj().transpose(0,2,1));P.L=L0
+    else:
+        Qe=Q;P.L=L0+lam*np.array([W[k]@np.linalg.inv(C[k,0]) for k in range(tri.K)]);P.ref()
+    G2,C2,_,i=P.solve(G,C,Q=Qe)
+    if G2 is None: print(name,tw,bk,lam,'turn',it,'no answer:',i);break
+    G,C=G2,C2;uv=mw.uv_of(n,C[:,0]);R=C[:,0]
+    if it==0: first=uv
+    print(f"   {it} uv {uv:+.5f} E {mw.E_of(R).sum():.4f} turns {i['it']} least energy {min(np.linalg.eigvalsh((r+r.conj().T)/2)[0] for r in R):.3f} least Q {min(np.linalg.eigvalsh(q)[0] for q in Qe):+.4f} {time.time()-t:.0f}s",flush=True)
+    if abs(uv-last)<2e-4: break
+    last=uv
+if G2 is not None: np.savez(f'loop_{name}_{tw}_{bk}_{lam:g}.npz',R=C[:,0]);print(f"{name} {'twin%d'%tw if tw else 'flow'} booking {bk} weight {lam:g}: pairs uv {uv0:+.5f} E {E0:.4f}; with ring, first turn {first:+.5f}, settled {uv:+.5f} E {mw.E_of(C[:,0]).sum():.4f}",flush=True)

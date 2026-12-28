@@ -1,0 +1,17 @@
+"""flow less twins from the draws (S, U size 4), per trio, against the exact ring term and the least coupling on the flow's own averages"""
+from ord4 import *;from t2 import split;import exact
+for nm in('S','U'):
+    H=[];P=[];sH=[]
+    for tw in range(4):
+        n,c,tri,Rb,W,N2,X=exact.read(nm,4,tw,1,.02);hp=[tri.HP(x)[:2] for x in X];h=np.array([a for a,b in hp]);p=np.array([b for a,b in hp]);H.append(h);P.append(p)
+        if tw==0: R0=Rb.mean(0);n0=n
+        print(nm,tw,'stress %.4f +- %.4f'%(np.mean([mw.uv_of(n,r) for r in Rb]),np.std([mw.uv_of(n,r) for r in Rb],ddof=1)/8**.5))
+    R0=(R0+R0.conj().transpose(0,2,1))/2;g=[z[0].mean(0)-np.mean([x.mean(0) for x in z[1:]],axis=0) for z in(H,P)]
+    ns=[np.linalg.norm(np.sqrt(z[0].var(0,ddof=1)/8+sum(x.var(0,ddof=1)/8 for x in z[1:])/9)) for z in(H,P)]
+    tw=[np.linalg.norm(np.std([x.mean(0) for x in z[1:]],axis=0,ddof=1)/3**.5) for z in(H,P)]
+    print(nm,'gap flow less twins: energy %.3f of flow, noise %.3f, twin scatter %.3f; stress %.3f, %.3f, %.3f'%(*[x/np.linalg.norm(H[0].mean(0)) for x in(np.linalg.norm(g[0]),ns[0],tw[0])],*[x/np.linalg.norm(P[0].mean(0)) for x in(np.linalg.norm(g[1]),ns[1],tw[1])]))
+    for mu in(0.,.5,1.5):
+        n=split(mw.cell(nm,4)[0],1e-4)
+        for k in range(len(n.hv)): n.L[k]-=mu*np.eye(3)
+        s=Net4(n,R0);f=lambda T:s.t.HP(s.phys(T))[:2];U,X,Rg=map(f,s.exact());L=f(s.least())
+        for i,q in((0,'energy'),(1,'stress')): print('  loss',mu,q,'corr of gap with ring %+.2f, with least %+.2f; least on ring: size %.2f slope %+.2f corr %+.2f'%(cmpv(Rg[i],g[i])[2],cmpv(L[i],g[i])[2],*cmpv(Rg[i],L[i])))

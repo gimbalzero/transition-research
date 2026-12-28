@@ -1,0 +1,6 @@
+S pairs  stress over flow +0.0825 | energy: beta 0.923 miss +0.114 left +0.078 | stress transfer: beta 0.907 miss +0.107 left +0.031
+S q=3    stress over flow +0.0394 | energy: beta 0.961 miss +0.089 left +0.079 | stress transfer: beta 0.945 miss +0.065 left +0.030
+S q=4    stress over flow +0.0601 | energy: beta 0.945 miss +0.075 left +0.048 | stress transfer: beta 0.934 miss +0.072 left +0.016
+U pairs  stress over flow +0.1182 | energy: beta 0.896 miss +0.139 left +0.077 | stress transfer: beta 0.862 miss +0.162 left +0.031
+U q=3    stress over flow +0.0629 | energy: beta 0.943 miss +0.097 left +0.076 | stress transfer: beta 0.914 miss +0.098 left +0.030
+U q=4    stress over flow +0.0871 | energy: beta 0.925 miss +0.091 left +0.040 | stress transfer: beta 0.899 miss +0.114 left +0.017

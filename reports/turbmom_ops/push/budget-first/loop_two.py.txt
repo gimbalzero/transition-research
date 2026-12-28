@@ -1,0 +1,21 @@
+"""pairs + one ring, both from one functional: Sig = Sig2+Sig4, D = D2+D4 at two times, loop closed. python loop_two.py CELL TWIN step"""
+import two_time,rings,psolve,mw,numpy as np,sys,time
+from scipy.interpolate import CubicSpline
+name,tw,st=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);src=sys.argv[4] if len(sys.argv)>4 else f'pair_{name}.npz';z=np.load(src)
+n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None);G,C=z['G'].astype(complex),z['C'].astype(complex)
+plain=P.sums;add=[0,0];P.sums=lambda G,C:tuple(x+y for x,y in zip(plain(G,C),add));t=time.time();last=0
+for it in range(16):
+    S4,D4,w,_=two_time.two_time(n,tri,G,C,.05,st,6.);ta=np.arange(len(w))*st*.05;m=P.a<=6.0001
+    for j,X in enumerate((S4,D4)):
+        Y=np.zeros((tri.K,P.na,3,3),complex);Y[:,m]=CubicSpline(ta,X,axis=1)(np.minimum(P.a[m],6.));add[j]=Y
+    G2,C2,_,i=P.solve(G,C,Q=Q)
+    if G2 is None: print(f"{name} {tw} step {st*.05}: turn {it} no answer {i}",flush=True);sys.exit()
+    G,C=G2,C2;R=C[:,0];uv=mw.uv_of(n,R);Sg,D=P.sums(G,C);lo=0
+    for k in range(tri.K):
+        Dh=P.ft(D[k]);N=Q[k]+Dh+Dh.conj().transpose(0,2,1);e=np.linalg.eigvalsh(N);lo=min(lo,e.min()/e.max())
+    print(f"   {it} uv {uv:+.5f} E {mw.E_of(R).sum():.4f} turns {i['it']} least push spectrum/largest {lo:+.1e}  {time.time()-t:.0f}s",flush=True)
+    if abs(uv-last)<1.5e-4: break
+    last=uv
+W=P.W(G,C);bal=max(abs(2*np.trace(n.L[k]@R[k]+W[k]+Q[k]/2).real) for k in range(tri.K))
+np.savez(f'two_{name}_{tw}_{st}.npz',G=G.astype('c8'),C=C.astype('c8'))
+print(f"{name} {'twin%d'%tw if tw else 'flow'} forced two-time form, ring step {st*.05:.2f}: settled uv {uv:+.5f} E {mw.E_of(R).sum():.4f} worst wave balance {bal:.1e}",flush=True)

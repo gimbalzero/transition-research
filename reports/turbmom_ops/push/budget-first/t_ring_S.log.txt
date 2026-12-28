@@ -1,0 +1,4 @@
+S flow  step 0.20 last 6.0: rings 3040; X4 along X2: energy -0.1311 stress -0.0046; size energy 0.2063 stress 0.0331; leak 3e-16  9s
+S flow  step 0.10 last 6.0: rings 3040; X4 along X2: energy -0.1313 stress -0.0040; size energy 0.2061 stress 0.0335; leak 8e-16  37s
+S flow  step 0.20 last 9.0: rings 3040; X4 along X2: energy -0.1311 stress -0.0046; size energy 0.2063 stress 0.0331; leak 1e-15  18s
+S twin1 step 0.10 last 6.0: rings 3040; X4 along X2: energy -0.0147 stress +0.0045; size energy 0.1122 stress 0.0314; leak 8e-16  34s

@@ -1,0 +1,17 @@
+"""weight of whole ring graphs in 'q flows less their mean' (flow: 1 for all; scrambled signs, many waves: 0 for all).
+f_abc = c sum_x e_xa e_xb e_xc, so a graph is a Potts sum: c^V sum over x at every trio of prod over lines P(x,x'), P = delta - 1/q; divided by q-1."""
+import numpy as np,itertools
+K4=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+K33=[(a,b) for a in (0,1,2) for b in (3,4,5)]
+prism=[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(0,3),(1,4),(2,5)]
+cube=[(a,b) for a in range(8) for b in range(a+1,8) if bin(a^b).count('1')==1]
+theta=[(0,1)]*3
+def w(q,E,V):
+    P=np.eye(q)-1/q;g2=(q-1)/(q-2)*q/(q-1);s=0.
+    for x in itertools.product(range(q),repeat=V-1):            # first label fixed by symmetry
+        x=(0,)+x;p=1.
+        for a,b in E: p*=P[x[a],x[b]]
+        s+=p
+    return s*q*g2**(V/2)/(q-1)
+print(' q   two trios  one ring(K4)  prism   K33(6 trios)  cube(8 trios)')
+for q in (3,4,5,6): print(f"{q:2d}   {w(q,theta,2):.6f}  {w(q,K4,4):+.6f}   {w(q,prism,6):+.6f}  {w(q,K33,6):+.6f}   "+(f"{w(q,cube,8):+.6f}" if q<6 else '  (1.7e6 terms, not run)'))

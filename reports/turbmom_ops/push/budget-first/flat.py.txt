@@ -1,0 +1,14 @@
+"""trio by trio, loop closed, after the overall transfer is taken out: best single factor beta, and what is left (rms, noise removed by halves)"""
+import psolve,mw,numpy as np
+for name in 'SU':
+    n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005);K,T=tri.K,len(tri.trios)
+    def rd(q,s):
+        d=np.load(f'{name}_0_{q}_{s}.npy').mean(0);return tri.HP((d[18*K::2]+1j*d[18*K+1::2]).reshape(T,3,3,3))[:2],mw.uv_of(n,(d[:18*K:2]+1j*d[1:18*K:2]).reshape(K,3,3))
+    s=(11,21) if name=='S' else (12,22);z=np.load(f'pair_{name}.npz');Xp=tri.HP(P.trio_X(z['G'].astype(complex),z['C'].astype(complex)))[:2]
+    F=[rd(1,a) for a in s];ref=np.mean([f[1] for f in F])
+    for lab,M in [('pairs',[(Xp,mw.uv_of(n,z['C'][:,0]))]*2)]+[(f'q={q}',[rd(q,a) for a in s]) for q in (3,4)]:
+        o=[]
+        for j in (0,1):
+            a,b=F[0][0][j].ravel(),F[1][0][j].ravel();x,y=M[0][0][j].ravel(),M[1][0][j].ravel()
+            be=(a@y+b@x)/(2*(x@y));raw=((a-x)@(b-y))/(a@b);left=((a-be*x)@(b-be*y))/(a@b);o+=[be,np.sign(raw)*abs(raw)**.5,np.sign(left)*abs(left)**.5]
+        print(f"{name} {lab:6s} stress over flow {np.mean([m[1] for m in M])/ref-1:+.4f} | energy: beta {o[0]:.3f} miss {o[1]:+.3f} left {o[2]:+.3f} | stress transfer: beta {o[3]:.3f} miss {o[4]:+.3f} left {o[5]:+.3f}")

@@ -1,0 +1,96 @@
+"""Crossed terms of S and D for any net given as couplings A[(o,p,q)] (nc,nc,nc), du_o = sum_{p,q} A u_p u_q,
+neg(wave) = its conjugate partner, and pair functions G,C on an age grid."""
+import numpy as np, ctypes as ct, os, subprocess
+from itertools import product
+import diag
+_d=os.path.dirname(os.path.abspath(__file__))
+def lib(nc):
+    so=os.path.join(_d,f'libkern{nc}.so')
+    if not os.path.exists(so):
+        subprocess.check_call(['gcc','-O3','-march=native','-ffast-math','-fopenmp',f'-DNC={nc}','-shared','-fPIC',os.path.join(_d,'kern.c'),'-o',so,'-lm'])
+    return ct.CDLL(so)
+LEGS={'x':('o','z','w'),'y':('o','z','w'),'z':('x','y','w'),'w':('x','y','z')}
+def enum(A,neg,kind,k,placings=None):
+    """all wave assignments for outer wave k. yields (placing number, weight, labels, hats)"""
+    P=placings or diag.placings(kind)
+    by={}                                   # (position,label) lists of couplings
+    for (o,p,q) in A: by.setdefault(o,[]).append((p,q))
+    keys=list(A)
+    for num,(ch,wt) in enumerate(P):
+        hats={'x':'o'}
+        if kind=='D': hats['y']='o'
+        hats.update(ch)
+        def propagate(lab,v,nb,val):
+            lab[(v,nb)]=val
+            if nb=='o': return
+            isG=hats[v]==nb or hats[nb]==v
+            lab[(nb,v)]=val if isG else neg(val)
+        def rec(i,lab):
+            if i==4: yield dict(lab);return
+            v='xyzw'[i];legs=LEGS[v];h=hats[v]
+            others=[l for l in legs if l!=h]
+            known=[(l,lab.get((v,l))) for l in legs]
+            if lab.get((v,h)) is not None: cand=[(lab[(v,h)],p,q) for p,q in by.get(lab[(v,h)],[])]
+            else: cand=keys
+            for o,p,q in cand:
+                val={h:o,others[0]:p,others[1]:q}
+                if any(x is not None and val[l]!=x for l,x in known): continue
+                new=dict(lab)
+                for l,x in known:
+                    if x is None: propagate(new,v,l,val[l])
+                yield from rec(i+1,new)
+        lab0={}
+        propagate(lab0,'x','o',k)
+        propagate(lab0,'y','o',k if kind=='S' else neg(k))
+        for lab in rec(0,lab0): yield num,wt,lab,hats
+def tensor(A,v,lab,hats):
+    legs=LEGS[v];h=hats[v];others=[l for l in legs if l!=h]
+    T=2*A[(lab[(v,h)],lab[(v,others[0])],lab[(v,others[1])])]       # axes hat,others
+    cur=[h]+others
+    return T.transpose([cur.index(l) for l in legs])
+LINES=[('x','z'),('x','w'),('y','z'),('y','w'),('z','w')]
+def build(A,neg,kind,ks,slot_of,placings=None):
+    slots={};rows=[];T=[];Tid={};Ek={}
+    for k in ks:
+        for num,wt,lab,hats in enum(A,neg,kind,k,placings):
+            s=slot_of(k,lab[('x','z')],lab[('x','w')],num)
+            sid=slots.setdefault(s,len(slots))
+            tv=[]
+            for v in 'xyzw':
+                legs=LEGS[v];key=(hats[v]==legs[0],legs.index(hats[v]),)+tuple(lab[(v,l)] for l in legs)+(v in 'xy',)
+                if key not in Tid: Tid[key]=len(T);T.append(tensor(A,v,lab,hats))
+                tv.append(Tid[key])
+            ev=[]
+            for P,Q in LINES:
+                if hats[P]==Q: key=('out',lab[(P,Q)])        # answered leg at P, G runs P->Q
+                elif hats[Q]==P: key=('in',lab[(P,Q)])
+                else: key=('C',lab[(P,Q)])
+                ev.append(Ek.setdefault(key,len(Ek)))
+            rows.append((sid,tv,ev,wt))
+    rows.sort(key=lambda r:r[0])
+    st=np.searchsorted([r[0] for r in rows],np.arange(len(slots)+1)).astype(np.int32)
+    return dict(slots=list(slots),start=st,tv=np.array([r[1] for r in rows],np.int32),ev=np.array([r[2] for r in rows],np.int32),
+                wt=np.array([r[3] for r in rows]),T=np.ascontiguousarray(np.array(T,complex)),Ek=list(Ek))
+def lines(Ek,G,C,neg,L,Nt_fill=None):
+    """G(w), C(w): arrays [n,nc,nc] of values at ages 0..n-1 (step h). E[(tP-tQ)/h+L][cP][cQ]"""
+    nc=G[0].shape[1]
+    E=np.zeros((len(Ek),2*L+1,nc,nc),complex)
+    for e,(typ,w) in enumerate(Ek):
+        if typ=='C':
+            c=C[w];n=min(L+1,len(c))
+            E[e,L:L+n]=c[:n];E[e,L-n+1:L+1]=c[:n][::-1].conj().transpose(0,2,1)
+            E[e,L]=(c[0]+c[0].conj().T)/2
+        else:
+            g=G[w][:L+1].copy();n=len(g);g[0]=g[0]/2
+            if typ=='out':        # G_{Q P}(tQ-tP): E[cP][cQ](tau=tP-tQ)=g(-tau)[cQ][cP]
+                E[e,L-n+1:L+1]=g[::-1].transpose(0,2,1)
+            else:                 # G_{P Q}(tP-tQ)
+                E[e,L:L+n]=g
+    return E
+def run(B,G,C,neg,h,Nt,Nb):
+    nc=B['T'].shape[1];L=Nt+Nb
+    E=lines(B['Ek'],G,C,neg,L)
+    ns=len(B['slots']);out=np.zeros((ns,Nt+1,nc,nc),complex)
+    p=lambda a:a.ctypes.data_as(ct.c_void_p)
+    lib(nc).crossed(ct.c_int(ns),p(B['start']),p(B['tv']),p(B['ev']),p(B['wt']),p(B['T']),p(E),ct.c_int(L),ct.c_int(Nt),ct.c_int(Nb),ct.c_double(h),p(out))
+    return out

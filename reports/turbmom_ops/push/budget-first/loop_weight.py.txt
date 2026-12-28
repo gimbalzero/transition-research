@@ -1,0 +1,20 @@
+"""forced two-time form with the ring at weight lam (0 pairs, 1 the form itself), followed up from the pairs. python loop_weight.py CELL TWIN lam,lam,..  theta"""
+import two_time,psolve,mw,numpy as np,sys,time
+from scipy.interpolate import CubicSpline
+name,tw=sys.argv[1],int(sys.argv[2]);th=float(sys.argv[4]);z=np.load(f'pair_{name}.npz');n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None)
+G,C=z['G'].astype(complex),z['C'].astype(complex);plain=P.sums;add=[0,0];P.sums=lambda G,C:tuple(x+y for x,y in zip(plain(G,C),add));t=time.time()
+def ring(G,C):
+    S4,D4,w,_=two_time.two_time(n,tri,G,C,.05,4,6.);ta=np.arange(len(w))*.2;m=P.a<=6.0001;o=[]
+    for X in (S4,D4):
+        Y=np.zeros((tri.K,P.na,3,3),complex);Y[:,m]=CubicSpline(ta,X,axis=1)(np.minimum(P.a[m],6.));o.append(Y)
+    return o
+base=ring(G,C)
+for lam in map(float,sys.argv[3].split(',')):
+    last=9;tr=[]
+    for it in range(12):
+        add=[lam*y for y in base];G2,C2,_,i=P.solve(G,C,Q=Q,itmax=120)
+        if G2 is None or i['why']: print(f"{name} {tw} weight {lam}: turn {it}, held ring gives no settled answer: {i}; path {tr}",flush=True);sys.exit()
+        G,C=G2,C2;uv=mw.uv_of(n,C[:,0]);tr.append(round(uv,4));new=ring(G,C);base=[b+th*(y-b) for b,y in zip(base,new)]
+        if abs(uv-last)<3e-4: break
+        last=uv
+    print(f"{name} {'twin%d'%tw if tw else 'flow'} ring weight {lam}: uv {uv:+.5f} E {mw.E_of(C[:,0]).sum():.3f} path {tr} {time.time()-t:.0f}s",flush=True)

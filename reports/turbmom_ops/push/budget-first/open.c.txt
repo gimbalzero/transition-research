@@ -1,0 +1,24 @@
+/* two-time ring: F_ij(a) = sum_{b,c} w_b w_c A1[i,x,y] L12(b)[x,x'] A2[x',u,z] L23(c-b)[z,z'] A3[y',v,z'] L13(c)[y,y'] L24(a-b)[u,u'] L34(a-c)[v,v'] A4[u',v',j] */
+#include <complex.h>
+#include <string.h>
+#include <stdlib.h>
+typedef double complex Z;
+void openring(int nt,const double*w,const Z*A1,const Z*A2,const Z*A3,const Z*A4,const Z*L12,const Z*L13,const Z*L23,const Z*L24,const Z*L34,Z*F){
+ int s=nt-1;double*Br=malloc(8*27L*nt*nt),*Bi=malloc(8*27L*nt*nt);                    /* B[b][iuv][c] */
+ Z*Y=malloc(sizeof(Z)*27*nt);                                                          /* Y(c)[y,v,z'] = L13[y,y']A3[y',v,z'] w_c */
+ for(int c=0;c<nt;c++)for(int y=0;y<3;y++)for(int m=0;m<9;m++){Z z=0;for(int d=0;d<3;d++)z+=L13[9*(c+s)+3*y+d]*A3[9*d+m];Y[27*c+9*y+m]=z*w[c];}
+ for(int b=0;b<nt;b++){Z M[27],N[81];                                                  /* N[i,y,u,z] */
+  for(int x=0;x<3;x++)for(int m=0;m<9;m++){Z z=0;for(int d=0;d<3;d++)z+=L12[9*(b+s)+3*x+d]*A2[9*d+m];M[9*x+m]=z*w[b];}
+  for(int i=0;i<3;i++)for(int y=0;y<3;y++)for(int m=0;m<9;m++){Z z=0;for(int x=0;x<3;x++)z+=A1[9*i+3*x+y]*M[9*x+m];N[27*i+9*y+m]=z;}
+  for(int c=0;c<nt;c++){const Z*l=L23+9*(c-b+s);Z R[27];                               /* R[y,v,z]=Y[y,v,z'] l[z,z'] */
+   for(int y=0;y<3;y++)for(int v=0;v<3;v++)for(int z=0;z<3;z++){Z q=0;for(int d=0;d<3;d++)q+=Y[27*c+9*y+3*v+d]*l[3*z+d];R[9*y+3*v+z]=q;}
+   for(int i=0;i<3;i++)for(int u=0;u<3;u++)for(int v=0;v<3;v++){Z q=0;for(int y=0;y<3;y++)for(int z=0;z<3;z++)q+=N[27*i+9*y+3*u+z]*R[9*y+3*v+z];long p=((long)b*27+9*i+3*u+v)*nt+c;Br[p]=creal(q);Bi[p]=cimag(q);}}}
+ double*lr=malloc(8*9L*nt),*li=malloc(8*9L*nt);
+ for(int a=0;a<nt;a++){for(int m=0;m<9;m++)for(int c=0;c<nt;c++){lr[m*nt+c]=creal(L34[9*(a-c+s)+m]);li[m*nt+c]=cimag(L34[9*(a-c+s)+m]);}
+  Z S[27];memset(S,0,sizeof S);                                                        /* S[i,u',v'] */
+  for(int b=0;b<nt;b++){Z U[27];
+   for(int iu=0;iu<9;iu++)for(int vp=0;vp<3;vp++){double x=0,y=0;for(int v=0;v<3;v++){const double*p=Br+((long)b*27+3*iu+v)*nt,*q=Bi+((long)b*27+3*iu+v)*nt,*e=lr+(3*v+vp)*nt,*f=li+(3*v+vp)*nt;
+      for(int c=0;c<nt;c++){x+=p[c]*e[c]-q[c]*f[c];y+=p[c]*f[c]+q[c]*e[c];}}U[3*iu+vp]=x+I*y;}
+   const Z*l=L24+9*(a-b+s);for(int i=0;i<3;i++)for(int up=0;up<3;up++)for(int vp=0;vp<3;vp++)for(int u=0;u<3;u++)S[9*i+3*up+vp]+=l[3*u+up]*U[9*i+3*u+vp];}
+  for(int i=0;i<3;i++)for(int j=0;j<3;j++){Z q=0;for(int m=0;m<9;m++)q+=S[9*i+m]*A4[3*m+j];F[9*a+3*i+j]+=q;}}
+ free(Br);free(Bi);free(Y);free(lr);free(li);}

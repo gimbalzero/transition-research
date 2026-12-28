@@ -1,0 +1,10 @@
+import fields,psolve,mw,numpy as np,time,sys
+name=sys.argv[1];nd=int(sys.argv[2]);z=np.load(f'pair_{name}.npz');G,C=z['G'].astype(complex),z['C'].astype(complex)
+for tw in map(int,sys.argv[3].split(',')):
+    n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None)
+    f=fields.Ring(n,tri,P,G,C);H2,P2,W2=tri.HP(f.X2);rng=np.random.default_rng(5);X=[];t=time.time()
+    for i in range(nd): X.append(f.draw(rng))
+    X=np.array(X);Xb=X.reshape(8,-1,*X.shape[1:]).mean(1);h=np.array([tri.HP(x)[0] for x in Xb]);p=np.array([tri.HP(x)[1] for x in Xb])
+    H4,P4=h.mean(0),p.mean(0);b=[np.sum(x*H2)/np.sum(H2*H2) for x in h];bp=[np.sum(x*P2)/np.sum(P2*P2) for x in p]
+    noise=np.sqrt((h.var(0,ddof=1)/8).sum()/np.sum(H2**2))
+    print(f"{name} {'twin%d'%tw if tw else 'flow '} draws {nd}: X4 along X2, energy {np.mean(b):+.4f} s {np.std(b,ddof=1)/8**.5:.4f}, stress {np.mean(bp):+.4f} s {np.std(bp,ddof=1)/8**.5:.4f}; size |H4|/|H2| {np.sqrt(np.sum(H4**2)/np.sum(H2**2)):.4f} (noise {noise:.4f}); leak {abs(H4.sum(1)).max()/abs(H2).max():.1e}; neg C {f.neg:.1e}; {(time.time()-t)/nd:.2f}s a draw",flush=True)

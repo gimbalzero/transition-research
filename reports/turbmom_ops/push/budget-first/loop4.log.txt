@@ -1,0 +1,42 @@
+   0 uv -0.86904 E 15.9785 turns 20 least energy 0.077 least Q -0.0112 18s
+   1 uv -0.86138 E 15.8477 turns 18 least energy 0.076 least Q -0.0125 37s
+   2 uv -0.85939 E 15.8135 turns 15 least energy 0.076 least Q -0.0127 53s
+   3 uv -0.85901 E 15.8069 turns 14 least energy 0.076 least Q -0.0127 67s
+   4 uv -0.85897 E 15.8064 turns 10 least energy 0.076 least Q -0.0127 76s
+S flow booking N weight 1: pairs uv -0.87742 E 16.1219; with ring, first turn -0.86904, settled -0.85897 E 15.8064
+   0 uv -0.87120 E 16.1397 turns 20 least energy 0.078 least Q +0.0010 17s
+   1 uv -0.85310 E 15.7318 turns 18 least energy 0.076 least Q +0.0010 29s
+   2 uv -0.84805 E 15.6260 turns 16 least energy 0.075 least Q +0.0010 42s
+   3 uv -0.84689 E 15.6023 turns 14 least energy 0.075 least Q +0.0010 55s
+   4 uv -0.84667 E 15.5979 turns 12 least energy 0.075 least Q +0.0010 67s
+   5 uv -0.84662 E 15.5971 turns 10 least energy 0.075 least Q +0.0010 81s
+S flow booking M weight 1: pairs uv -0.87742 E 16.1219; with ring, first turn -0.87120, settled -0.84662 E 15.5971
+   0 uv -0.86036 E 15.8419 turns 19 least energy 0.074 least Q -0.0054 19s
+   1 uv -0.86034 E 15.8415 turns 11 least energy 0.074 least Q -0.0053 32s
+S twin1 booking N weight 1: pairs uv -0.87742 E 16.1219; with ring, first turn -0.86036, settled -0.86034 E 15.8415
+   0 uv -0.86115 E 15.8817 turns 19 least energy 0.074 least Q +0.0010 17s
+   1 uv -0.85836 E 15.8084 turns 16 least energy 0.074 least Q +0.0010 30s
+   2 uv -0.85813 E 15.8035 turns 13 least energy 0.074 least Q +0.0010 42s
+   3 uv -0.85810 E 15.8029 turns 10 least energy 0.074 least Q +0.0010 56s
+S twin1 booking M weight 1: pairs uv -0.87742 E 16.1219; with ring, first turn -0.86115, settled -0.85810 E 15.8029
+   0 uv -0.76101 E 13.1539 turns 20 least energy 0.061 least Q -0.0107 19s
+   1 uv -0.75086 E 12.9805 turns 19 least energy 0.060 least Q -0.0118 34s
+   2 uv -0.74854 E 12.9409 turns 16 least energy 0.060 least Q -0.0119 47s
+   3 uv -0.74819 E 12.9347 turns 14 least energy 0.060 least Q -0.0119 62s
+   4 uv -0.74817 E 12.9347 turns 8 least energy 0.060 least Q -0.0119 75s
+U flow booking N weight 1: pairs uv -0.77892 E 13.4599; with ring, first turn -0.76101, settled -0.74817 E 12.9347
+   0 uv -0.76526 E 13.3502 turns 20 least energy 0.062 least Q +0.0000 21s
+   1 uv -0.74230 E 12.8607 turns 18 least energy 0.059 least Q +0.0000 40s
+   2 uv -0.73569 E 12.7286 turns 17 least energy 0.059 least Q +0.0000 58s
+   3 uv -0.73413 E 12.6978 turns 15 least energy 0.058 least Q +0.0000 76s
+   4 uv -0.73382 E 12.6917 turns 13 least energy 0.058 least Q +0.0000 88s
+   5 uv -0.73377 E 12.6909 turns 10 least energy 0.058 least Q +0.0000 98s
+U flow booking M weight 1: pairs uv -0.77892 E 13.4599; with ring, first turn -0.76526, settled -0.73377 E 12.6909
+   0 uv -0.75882 E 13.1276 turns 19 least energy 0.059 least Q -0.0052 16s
+   1 uv -0.75882 E 13.1273 turns 11 least energy 0.059 least Q -0.0051 27s
+U twin1 booking N weight 1: pairs uv -0.77892 E 13.4599; with ring, first turn -0.75882, settled -0.75882 E 13.1273
+   0 uv -0.76001 E 13.1734 turns 19 least energy 0.059 least Q +0.0000 16s
+   1 uv -0.75634 E 13.0859 turns 17 least energy 0.058 least Q +0.0000 32s
+   2 uv -0.75604 E 13.0795 turns 14 least energy 0.058 least Q +0.0000 48s
+   3 uv -0.75600 E 13.0787 turns 11 least energy 0.058 least Q +0.0000 62s
+U twin1 booking M weight 1: pairs uv -0.77892 E 13.4599; with ring, first turn -0.76001, settled -0.75600 E 13.0787

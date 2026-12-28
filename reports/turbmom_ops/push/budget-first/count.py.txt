@@ -1,0 +1,21 @@
+"""Counts for a wall solve at Re_tau 180. 1 core does 1e9 useful operations a second (the project's convention). Nothing here is timed
+except the first block, taken from push/fast-sum/report.md section 4."""
+h=3600.;K,N=224,64
+print("BUDGET, line 30 core hours a solve")
+for J in (24,60):
+    r=(308+(939+1297)/2)*J/24/h;print(f"  plain pairs, {J} ages: one round {r:.2f} h, ten rounds {10*r:.1f} h; left {30-10*r:.0f} h = {(30-10*r)/10/r:.1f} times the pairs' own round, each round")
+print("  numbers held: C and G, 2 x %d waves x 2 x %d^2 heights x ages: %.1e (24 ages), %.1e (60)"%(K,N,2*K*2*N*N*24,2*K*2*N*N*60))
+sim=(14,21,31);print("  one true simulation, 50 h/u_tau (few-and-rest, same convention): %d to %d h, middle %d"%(sim[0],sim[2],sim[1]))
+print("RING, summed over trios with all ages")
+trios=2e6;ages=60**3/6;loops=5e3
+s=trios*loops*ages*N**3*30;print(f"  trios {trios:.0e} x third waves {loops:.0e} x ages {ages:.0e} x heights^3 x 30: {s/1e9/h:.0e} h a round (even net of waves, as riding-pairs)")
+s=K*K*K*1.*ages*N**3*30;print(f"  same on the 224 uneven waves, if the couplings' overlap were smooth in all three: {s/1e9/h:.0e} h a round")
+print("RING, by random fields (fields.py form): even net, transforms")
+prod=10;d=21/50;print(f"  a simulation spends {d:.2f} h per h/u_tau with 3 to 4 products a step; the ring form needs {prod} products and brackets a step: about {3*d:.1f} h per h/u_tau of fields")
+print("  size 4, 80 draws (32800 units): error of the stress part .049 (flow), .027 (twin), of the energy part .15, .12 of the pairs' own; so .02 needs about 200 000 (stress) and 1 800 000 units (energy). Channel units differ, so this doesn't carry over as a count")
+print("RING, by random loops: draw (k,p,m), three ages, a point on one line; the rest is matrix products over heights")
+mats=50;one=mats*N**3*8*2;print(f"  one sample {one:.1e} operations = {one/1e9:.2f} s; 20 h buys {20*h/(one/1e9):.1e} samples, {20*h/(one/1e9)/10:.0e} a round")
+for f in (10,30,100,165): print(f"  if one sample scatters {f} times the ring itself: the ring is known to {f/(20*h/(one/1e9)/10)**.5:.0%} a round, {f/(20*h/(one/1e9))**.5:.0%} over ten rounds with means kept")
+print("Q FLOWS LESS THEIR MEAN: q simulations: q=3 %d h, q=4 %d h, q=6 %d h (middle)"%(63,84,126))
+print("  measured at size 4 (scatter.log): one sample scatters 3.3 times the summed ring sizes, and the rings add up to .020 of those: factor 165. 10%% then needs %.0f h, 20%% %.0f h, before heights add scatter"%((165/.1)**2*one/1e9/h,(165/.2)**2*one/1e9/h))
+one=3*3*60*N**3*8*3*3;print(f"ONE PARTNER WHOLE: one sample (k,p,m, one history of m) = 3 legs x 3 hops x 60 ages of matrix products: {one:.1e} operations; 20 h buys {20*h/(one/1e9):.1e} samples")

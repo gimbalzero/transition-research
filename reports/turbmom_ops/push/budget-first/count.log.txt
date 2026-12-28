@@ -1,0 +1,20 @@
+BUDGET, line 30 core hours a solve
+  plain pairs, 24 ages: one round 0.40 h, ten rounds 4.0 h; left 26 h = 6.6 times the pairs' own round, each round
+  plain pairs, 60 ages: one round 0.99 h, ten rounds 9.9 h; left 20 h = 2.0 times the pairs' own round, each round
+  numbers held: C and G, 2 x 224 waves x 2 x 64^2 heights x ages: 8.8e+07 (24 ages), 2.2e+08 (60)
+  one true simulation, 50 h/u_tau (few-and-rest, same convention): 14 to 31 h, middle 21
+RING, summed over trios with all ages
+  trios 2e+06 x third waves 5e+03 x ages 4e+04 x heights^3 x 30: 8e+08 h a round (even net of waves, as riding-pairs)
+  same on the 224 uneven waves, if the couplings' overlap were smooth in all three: 9e+05 h a round
+RING, by random fields (fields.py form): even net, transforms
+  a simulation spends 0.42 h per h/u_tau with 3 to 4 products a step; the ring form needs 10 products and brackets a step: about 1.3 h per h/u_tau of fields
+  size 4, 80 draws (32800 units): error of the stress part .049 (flow), .027 (twin), of the energy part .15, .12 of the pairs' own; so .02 needs about 200 000 (stress) and 1 800 000 units (energy). Channel units differ, so this doesn't carry over as a count
+RING, by random loops: draw (k,p,m), three ages, a point on one line; the rest is matrix products over heights
+  one sample 2.1e+08 operations = 0.21 s; 20 h buys 3.4e+05 samples, 3e+04 a round
+  if one sample scatters 10 times the ring itself: the ring is known to 5% a round, 2% over ten rounds with means kept
+  if one sample scatters 30 times the ring itself: the ring is known to 16% a round, 5% over ten rounds with means kept
+  if one sample scatters 100 times the ring itself: the ring is known to 54% a round, 17% over ten rounds with means kept
+  if one sample scatters 165 times the ring itself: the ring is known to 89% a round, 28% over ten rounds with means kept
+Q FLOWS LESS THEIR MEAN: q simulations: q=3 63 h, q=4 84 h, q=6 126 h (middle)
+  measured at size 4 (scatter.log): one sample scatters 3.3 times the summed ring sizes, and the rings add up to .020 of those: factor 165. 10% then needs 159 h, 20% 40 h, before heights add scatter
+ONE PARTNER WHOLE: one sample (k,p,m, one history of m) = 3 legs x 3 hops x 60 ages of matrix products: 1.0e+10 operations; 20 h buys 7.1e+03 samples

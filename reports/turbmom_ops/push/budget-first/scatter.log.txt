@@ -1,0 +1,3 @@
+S rings 3040 exact sum over the grid -0.1311
+sum of ring sizes 5.1394e-01; by 200000 samples 5.0677e-01 s 3.8e-03; one sample scatters 3.3 times that sum
+rings add up to 0.02 of the sum of their sizes (rms over trios 1.330e-03, summed sizes per trio rms 0.000e+00)

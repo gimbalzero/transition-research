@@ -1,0 +1,13 @@
+equal energies: T1 7.401486830834377e-15 unc 1.8815123977338055e-11 cross blind 2.168139068793742e-12 ring 2.6730968157225448e-12 sum 2.1304108909534604e-11 cross sum 2.6730968157225448e-12 0.5583493709564209
+ least mid carry 4.976574707882265e-12 without noise type 2735.0885660933263
+ least mid whole 2141.304390372594 without noise type 5047.517594557847
+ least left carry 7.253793525437273e-12 without noise type 3520.5203503135454
+ least left whole 1.0658141036401504e-11 without noise type 3697.0250225135946
+ least right carry 5.3790305543088834e-12 without noise type 5373.270739390926
+ least right whole 4282.60878074518 without noise type 10281.672793048037
+twin 1 unc same size 0.0 blind same 0.0 ring size 1.0396738368672216
+twin 2 unc same size 0.0 blind same 0.0 ring size 1.0397603095542145
+twin 3 unc same size 0.0 blind same 0.0 ring size 1.004897773336081
+twin 4 unc same size 0.0 blind same 0.0 ring size 58.82229275586183
+twin 5 unc same size 0.0 blind same 0.0 ring size 0.9754259547233516
+energy leak:  [np.float64(2.5307310990281043e-16), np.float64(2.4071219196318703e-16), np.float64(2.664733310324918e-16), np.float64(3.912182740642994e-16)]

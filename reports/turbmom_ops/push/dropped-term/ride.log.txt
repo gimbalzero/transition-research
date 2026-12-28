@@ -1,0 +1,16 @@
+one trio, coupling 0.5 ; exact exchange T of swirl 1 does not depend on rms V.  h=.05, T=14
+pairs   rms V    0: T = -0.03455 +0.01727 +0.01727  sum -1.5e-05  T1/T1(V=0) 1.000  energies [0.9655 0.1173 0.1173]
+pairs   rms V 0.25: T = -0.03352 +0.01675 +0.01674  sum -3.2e-05  T1/T1(V=0) 0.970  energies [0.9665 0.1167 0.1167]
+pairs   rms V  0.5: T = -0.03110 +0.01552 +0.01550  sum -8.3e-05  T1/T1(V=0) 0.900  energies [0.9689 0.1155 0.1155]
+pairs   rms V    1: T = -0.02569 +0.01273 +0.01267  sum -2.9e-04  T1/T1(V=0) 0.744  energies [0.9743 0.1127 0.1127]
+pairs   rms V    2: T = -0.01861 +0.00881 +0.00856  sum -1.2e-03  T1/T1(V=0) 0.539  energies [0.9814 0.1088 0.1086]
+linear  rms V    0: T = -0.03455 +0.01727 +0.01727  sum -1.5e-05  T1/T1(V=0) 1.000  energies [0.9655 0.1173 0.1173]
+linear  rms V 0.25: T = -0.03448 +0.01723 +0.01722  sum -3.2e-05  T1/T1(V=0) 0.998  energies [0.9655 0.1172 0.1172]
+linear  rms V  0.5: T = -0.03407 +0.01700 +0.01698  sum -8.5e-05  T1/T1(V=0) 0.986  energies [0.9659 0.117  0.117 ]
+linear  rms V    1: T = -0.03191 +0.01583 +0.01576  sum -3.2e-04  T1/T1(V=0) 0.924  energies [0.9681 0.1158 0.1158]
+linear  rms V    2: T = -0.02668 +0.01273 +0.01229  sum -1.7e-03  T1/T1(V=0) 0.772  energies [0.9733 0.1127 0.1123]
+solved  rms V    0: T = -0.03455 +0.01727 +0.01727  sum -1.5e-05  T1/T1(V=0) 1.000  energies [0.9655 0.1173 0.1173]
+solved  rms V 0.25: T = -0.03449 +0.01723 +0.01723  sum -3.2e-05  T1/T1(V=0) 0.998  energies [0.9655 0.1172 0.1172]
+solved  rms V  0.5: T = -0.03416 +0.01705 +0.01703  sum -8.6e-05  T1/T1(V=0) 0.989  energies [0.9658 0.117  0.117 ]
+solved 1 no solution
+solved 2 no solution

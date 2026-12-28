@@ -1,0 +1,4 @@
+S flow : energy beta 0.923 left +0.078 stress beta 0.907 left +0.031 | ring weight .5: energy beta 0.984 left +0.082 stress beta 0.909 left +0.021 | weight 1: energy beta 1.035 left +0.157 stress beta 0.910 left +0.023
+U flow : energy beta 0.896 left +0.077 stress beta 0.862 left +0.031 | ring weight .5: energy beta 0.952 left +0.082 stress beta 0.863 left +0.023 | weight 1: energy beta 0.999 left +0.155 stress beta 0.864 left +0.025
+S twin1: energy beta 0.940 left +0.089 stress beta 0.932 left +0.036 | ring weight .5: energy beta 0.947 left +0.068 stress beta 0.930 left +0.023 | weight 1: energy beta 0.948 left +0.088 stress beta 0.928 left +0.016
+U twin1: energy beta 0.922 left +0.086 stress beta 0.902 left +0.038 | ring weight .5: energy beta 0.929 left +0.067 stress beta 0.900 left +0.024 | weight 1: energy beta 0.930 left +0.088 stress beta 0.898 left +0.016

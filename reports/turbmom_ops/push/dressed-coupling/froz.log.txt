@@ -1,0 +1,4 @@
+carrier (0, 3) strength*coupling 1.67 least | rms gap to exact 0.080 max 0.323 step error 0.0004 | largest answer past 0: 0.772, at the end 0.617 (exact 0.646) | lowest spectrum 0.001 of top 8.27 (exact 0.001) leak 6e-16
+carrier (0, 3) strength*coupling 1.67 pairs | rms gap to exact 0.055 max 0.254 step error 0.0005 | largest answer past 0: 0.759, at the end 0.603 (exact 0.646) | lowest spectrum 0.001 of top 7.85 (exact 0.001) leak 6e-16
+carrier (2, 0) strength*coupling 1.91 least | rms gap to exact 0.063 max 0.328 step error 0.0014 | largest answer past 0: 0.658, at the end 0.633 (exact 0.647) | lowest spectrum 0.001 of top 8.34 (exact 0.001) leak 1e-15
+carrier (2, 0) strength*coupling 1.91 pairs | rms gap to exact 0.061 max 0.348 step error 0.0009 | largest answer past 0: 0.608, at the end 0.576 (exact 0.647) | lowest spectrum 0.001 of top 7.86 (exact 0.001) leak 1e-15

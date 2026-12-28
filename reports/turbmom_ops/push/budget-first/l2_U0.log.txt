@@ -1,0 +1,5 @@
+   0 uv -0.75085 E 12.7462 turns 32 least push spectrum/largest -2.9e-04  48s
+   1 uv -0.67219 E 11.1141 turns 29 least push spectrum/largest -3.1e-04  91s
+   2 uv -0.52188 E 8.1267 turns 46 least push spectrum/largest -3.5e-04  144s
+   3 uv -0.93414 E 17.4341 turns 30 least push spectrum/largest -3.2e-05  190s
+U 0 step 0.2: turn 4 no answer {'it': 141, 'd': 2489917456.7112513, 'early': 1763.1739729917394, 'why': 'runs away'}

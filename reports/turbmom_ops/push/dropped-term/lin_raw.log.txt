@@ -1,0 +1,2 @@
+S4 x0 (h=.2 only) pairs uv -0.87743 E 16.122 | first correction uv -0.00528 E -0.013 | pairs+first uv -0.88271 E 16.109 | trio energy sum 0.0620 | size: S2/S1 0.086, exchange gross crossed/pairs 0.165
+S4 x1 (h=.2 only) pairs uv -0.87743 E 16.122 | first correction uv +0.01694 E -0.290 | pairs+first uv -0.86049 E 15.832 | trio energy sum 0.0853 | size: S2/S1 0.031, exchange gross crossed/pairs 0.076

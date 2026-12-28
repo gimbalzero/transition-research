@@ -2269,3 +2269,47 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Small nets don't exaggerate": they do, from about 8 and 12% down to 5 and 7.5%. "Energies come out right": only with the flow's own averages put in.
 **What it taught.** The twin is a control and a target at once: what a correction to pairs must supply is exactly the difference between flow and twin.
 (`judge/push_many_waves_audit.md`)
+
+## Can the rule "carried does no harm" write the coupling? (Ingrith, 28 December 2026)
+**Question.** Does the symmetry of a moving frame give the dressed three-swirl coupling from pairs alone, and does that mend the ride and tell flow from twin?
+**Reasoning.** A ride multiplies a memory by a phase, so the coupling to a slow carrier is H_d Sig between the memory's two ends. In the exact equation for one frozen ride:
+
+    1 = (z+nu) G - k²V² dG/dz     ->     G = exp(-nu t - k²V²t²/2)
+
+Exchange is a product of three legs: exact share 1, by single legs exp(-(k²+p²+q²)V²a²/2).
+**Outcome.** Slow carriers: the block is right to .13, .06, .04 at d = 1/4, 1/8, 1/16. Exchange under a ride: no gain over pairs. Like-sized: no information; the ring's stress is missed with the wrong sign.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Being carried harmlessly fixes the three-swirl coupling." It fixes the zero-wave edge of it, and the exchange needs the rule one coupling higher.
+**What it taught.** (1) Harmless n-swirl averages need the identity for n+1 legs. (2) One T for three legs keeps energy, whatever the dressing. (3) Leaving out the noise types breaks equal energies. (4) A sign-blind cut can look like the flow-twin gap: take out the overall transfer before believing a correlation. (5) Strain isn't a symmetry; its identity asks how pairs respond to the mean.
+**Files.** `ord4.py`, `t1` to `t6`, `froz.py`, `gap.py`, `gap2.py`, `ride.py`, `chain.py`, logs.
+(`push/dressed-coupling/page.md`; rivals for one gap, goes to one judge.)
+
+## 12-28, is the next order after pairs what the gap is made of? (Herrad, rival 2)
+*Question.* Does the complete next order of the skeleton expansion, with nothing chosen, give the flow's extra miss over its sign-scrambled twins?
+*Reasoning.* With three-leg corners the only new two-line-irreducible graph has four corners, all joined: S gets 4 placings, D 5. Feeding an outer line back gives x times a triangle, one number T per trio, and the three couplings add to zero, so energy is kept trio by trio if all lines are the same function. Exact through fourth order (contractions, moment equations, two programs).
+*Outcome.* `COMPUTED`, one hand, not judged, screen-grade grids. At size 4 the first-order correction raises the flow's stress by 0.010 (S), 0.007 (U) and lowers the twins' by 0.003 to 0.018; the draws want the opposite. The ring members carry it; squared-sign members give −0.001 to −0.002. The self-consistent flow solves stopped unfinished at weight 0.65. A uniform ride's harm at order V² is removed. Between walls about 4·10⁹ core hours per evaluation.
+*What broke.* "The gap is the first dropped term." Also "the term goes away for the twin by itself": repeated-trio members stay, and one draw's rings don't average out at this size.
+*Taught.* At these strengths the series overshoots: on six-swirl nets the term is 1 to 2 times the pair error. A term frozen on old lines and put back keeps no energy and has more than one answer; only the linear response or the full solve may be quoted. In my reading the gap needs the dressed corner or a resummation, not one more order; not tested.
+(`push/dropped-term/page.md`; rivals for one gap, goes to one judge.)
+
+## Average last (Theodrada, 28 December 2026)
+**Question.** Can the small swirls be solved by pairs inside each course of the larger motion, and averaged over courses afterwards?
+**Reasoning.** Given a course V, passengers obey du = L u + A[V,V] + 2A[V,u] + pair terms; V obeys its equation with <uu|V>. The drain is
+the passengers' answer to V, so it shares no memory integral with the ride. But "given" needs a rule for who is the course, and passengers
+can't push at random a course they were given.
+**Outcome.** No size-free form. One level: possible averages by proof, ride exact, unstirred course never fed, equal energies not at rest,
+cost out of reach. Model flow: at most a third of pairs' 10% miss.
+**Label.** HINT, one hand, screen-grade, unjudged.
+**What broke.** "Averaging last needs no dividing size." "Booking the ride right removes most of the miss with a large wave in."
+**What it taught.** (1) Following the large swirl escapes the ride-drain clash, but following is a role no equation hands out. (2) The
+passengers' random push on what is given must stay a pair term. (3) Copies with one shared random tensor approach pairs very slowly.
+(`push/average-last/page.md`; rivals for one gap, goes to one judge.)
+
+## What fits the budget? (Aldith, 28 December 2026)
+**Question.** Is there a form at a few times the pairs' cost that supplies the ring signs or the ride?
+**Reasoning.** For copies with one table f, sum fff = lam f, the harm of a shared ride is exactly 1 - lam. q flows less their mean have lam = (q-3)/(q-2). The first dropped ring gives loss and push from one graph.
+**Outcome.** None found. Three flows less their mean halve the stress miss for three simulations, all of it in the overall factor. The bare ring closes .3 of the twin's gap, leaves the flow's stress at the pairs' value up to weight .6, and has no answer found at full weight.
+**Label.** HINT, one hand, unjudged, size 4.
+**What broke.** "What pairs miss is one trio ring at a time", with bare corners. "Random sampling makes the ring cheap": its patterns nearly cancel.
+**What it taught.** (1) In this class of copies, ring signs and rides are one gap. (2) A one-time balance leaves the ring's place in time open, and that freedom alone moves the stress by 1.5 to 2%. (3) How strongly trios exchange and which ones exchange go with different rings (hint).
+(`push/budget-first/page.md`; rivals for one gap, goes to one judge.)

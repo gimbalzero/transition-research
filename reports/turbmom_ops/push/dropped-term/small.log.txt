@@ -1,0 +1,6 @@
+net 9001 share 0.50 | ln err of h, twin/twin | pairs +0.079 +0.083 | once -0.016 -0.024 | solved -0.038 -0.070
+net 9001 share 0.33 | ln err of h, twin/twin | pairs +0.104 +0.105 | once -0.062 -0.046 | solved -0.093 -0.136
+net 9002 share 0.50 | ln err of h, twin/twin | pairs +0.116 +0.250 | once   none  -0.289 | solved   none    none 
+net 9002 share 0.33 | ln err of h, twin/twin | pairs +0.145 +0.264 | once   none    none  | solved   none    none 
+net 9003 share 0.50 | ln err of h, twin/twin | pairs +0.037 +0.078 | once -0.066 -0.070 | solved -0.132 -0.149
+net 9003 share 0.33 | ln err of h, twin/twin | pairs +0.021 +0.115 | once -0.027 -0.056 | solved   none  -0.379

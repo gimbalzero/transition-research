@@ -1,0 +1,6 @@
+"""direct ring sum (matrix lines) against the scalar loop sum of known.py; same random energies"""
+import sys;sys.argv=['known.py','8','unequal']
+exec(open('known.py').read().split("rng=np.random.default_rng(3)")[0].replace(';rng',''))
+import rings
+for st,T in ((4,8.),(2,8.),(1,8.)):
+    Y,c=rings.x4(n,tri,G,C,.05,st,T);print('step',st*.05,'rings',c,'miss of the direct sum %.2e'%(np.abs(Y-X).max()/np.abs(X).max()),flush=True)

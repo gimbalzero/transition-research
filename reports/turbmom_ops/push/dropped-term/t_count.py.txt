@@ -1,0 +1,11 @@
+import numpy as np, ex, diag, time
+cache={}
+for a in range(4):
+    t=time.time()
+    w,c=ex.wick(a);p=ex.placed(a);h=ex.Hw(4,a);cache[a]=w
+    tot=sum(w.values())
+    print(f'swirl {a}: hierarchy W4={h:+.15e}  all Wick={tot:+.15e}  diff {abs(tot-h):.1e}')
+    print(f'   Wick K4 part={w["K4"]:+.15e}  placings={p:+.15e}  diff {abs(p-w["K4"]):.1e};  ladder {w["ladder"]:+.6e}, other shapes {c["other"]}; contractions {c}  {time.time()-t:.0f}s',flush=True)
+print('one placing left out (swirl 0), error of W4:')
+for k in 'SD':
+    for num in range(len(diag.placings(k))): print('  drop',k,num,'%+.3e'%(ex.placed(0,(k,num))-cache[0]['K4']),flush=True)

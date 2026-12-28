@@ -1,0 +1,5 @@
+   0 uv -0.88393 E 16.2508 turns 19 least push spectrum/largest +0.0e+00  20s
+   1 uv -0.88598 E 16.2907 turns 19 least push spectrum/largest +0.0e+00  44s
+   2 uv -0.88307 E 16.2168 turns 21 least push spectrum/largest +0.0e+00  68s
+   3 uv -0.88208 E 16.1995 turns 25 least push spectrum/largest +0.0e+00  101s
+   4 uv -0.89078 E 16.4319 turns 600 least push spectrum/largest +0.0e+00  423s

@@ -1,0 +1,11 @@
+one placing left out: the four swirls' coupling^4 exchange must add to zero
+  none left out: sum +1.6e-17  (swirls ['+0.0176', '-0.0143', '+0.0011', '-0.0045'] )
+  without S 0 : sum +0.0146
+  without S 1 : sum +0.0063
+  without S 2 : sum -0.0025
+  without S 3 : sum -0.0268
+  without D 0 : sum +0.0000
+  without D 1 : sum -0.0805
+  without D 2 : sum +0.0658
+  without D 3 : sum +0.0025
+  without D 4 : sum +0.0205

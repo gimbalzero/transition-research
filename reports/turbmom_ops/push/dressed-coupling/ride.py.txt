@@ -1,0 +1,21 @@
+"""uniform ride along x, Gaussian, frozen, V^2 = Om^2/<kx^2> as in the run; first exchange on the flow's own averages; lines e^{(L-mu)a} times what the ride leaves of each swirl.
+exact: 1. least: each swirl's answer right, exp(-kx^2V^2a^2/2); pairs: J1(2x)/x, x=kx V a. three legs averaged apart."""
+from ord4 import *;from t2 import split;import exact;from scipy.special import j1
+for nm in('S','U'):
+    n,c,tri,Rb,W,N2,X=exact.read(nm,4,0,1,.02);R=Rb.mean(0);R=(R+R.conj().transpose(0,2,1))/2;Om=exact.stats(n,c,Rb,W,N2)['Om']
+    e=mw.E_of(R);kx=np.array([w[0]*n.al for w in n.hv]);V2=Om**2/(np.sum(e*kx**2)/e.sum())
+    for mu in(.5,1.5):
+        s=Net4(split(mw.cell(nm,4)[0],1e-4),R);N=s.neg;lam=s.lam-mu;a=np.arange(0,16,.02)+.01;kk=np.array([w[0]*n.al for w in s.sig]);out={}
+        for form in('exact, and four legs by the identity','least','pairs'):
+            f=np.ones((len(kk),len(a)))
+            if form=='least': f=np.exp(-.5*np.outer(kk**2*V2,a**2))
+            if form=='pairs': x=np.outer(abs(kk)*V2**.5,a)+1e-12;f=j1(2*x)/x
+            T=np.zeros((len(s.t.trios),3,3,3),complex);ex=np.exp(lam[:,:,None]*a)*f[:,None,:]
+            for i,t in enumerate(s.t.trios):
+                for l in range(3):
+                    m,q=[x for x in range(3) if x!=l];A=s.A.get((t[l],N(t[m]),N(t[q])))
+                    if A is None: continue
+                    o=E('aij,ib,jc->abc',A,s.P[N(t[m])],s.P[N(t[q])])*E('at,bt,ct->abc',ex[t[l]],ex[t[m]],ex[t[q]])*.02
+                    T[i]+=o.transpose(np.argsort((l,m,q)))
+            out[form]=s.t.HP(s.phys(T))[:2]
+        z=list(out.values());print(nm,'V %.2f loss %.1f'%(V2**.5,mu),*['| %s: energy kept %.2f, stress kept %.2f'%(k,cmpv(z[0][0],v[0])[1],cmpv(z[0][1],v[1])[1]) for k,v in out.items()])

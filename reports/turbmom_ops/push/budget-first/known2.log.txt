@@ -1,0 +1,3 @@
+unequal exact ring sum, size 1.125e+01
+step 0.2 rings 3040 miss of the direct sum 4.52e-02
+step 0.1 rings 3040 miss of the direct sum 3.34e-09

@@ -1,0 +1,17 @@
+   0 uv -0.75226 E 12.9612 turns 22 least push spectrum/largest -1.3e-04  22s
+   1 uv -0.76619 E 13.2916 turns 19 least push spectrum/largest -1.1e-04  46s
+   2 uv -0.75519 E 13.0301 turns 18 least push spectrum/largest -1.3e-04  72s
+   3 uv -0.76391 E 13.2368 turns 18 least push spectrum/largest -1.2e-04  97s
+   4 uv -0.75711 E 13.0754 turns 17 least push spectrum/largest -1.2e-04  120s
+   5 uv -0.76248 E 13.2028 turns 17 least push spectrum/largest -1.2e-04  146s
+   6 uv -0.75829 E 13.1034 turns 16 least push spectrum/largest -1.2e-04  172s
+   7 uv -0.76159 E 13.1817 turns 16 least push spectrum/largest -1.2e-04  197s
+   8 uv -0.75900 E 13.1203 turns 16 least push spectrum/largest -1.2e-04  222s
+   9 uv -0.76103 E 13.1685 turns 15 least push spectrum/largest -1.2e-04  247s
+   10 uv -0.75945 E 13.1308 turns 15 least push spectrum/largest -1.2e-04  272s
+   11 uv -0.76069 E 13.1604 turns 15 least push spectrum/largest -1.2e-04  295s
+   12 uv -0.75972 E 13.1372 turns 14 least push spectrum/largest -1.2e-04  319s
+   13 uv -0.76048 E 13.1553 turns 14 least push spectrum/largest -1.2e-04  342s
+   14 uv -0.75988 E 13.1412 turns 14 least push spectrum/largest -1.2e-04  367s
+   15 uv -0.76034 E 13.1522 turns 13 least push spectrum/largest -1.2e-04  391s
+U twin1 forced two-time form, ring step 0.20: settled uv -0.76034 E 13.1522 worst wave balance 2.8e-05

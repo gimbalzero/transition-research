@@ -1,0 +1,18 @@
+"""the exact third-order program against draws: loss 1.5 added, stirring so that exchange is weak"""
+from ord4 import *;from t2 import split;import subprocess,exact
+def cellx(sd,q,mu=1.5):
+    n=split(build.make(4,4,.02,1.,.004,sgn=sd),1e-4);K=len(n.hv)
+    for k in range(K): n.L[k]-=mu*np.eye(3)
+    n.q[:]=q;return n
+if __name__=="__main__":
+  hp={}
+  for sd in(None,2):
+    n=cellx(sd,float(sys.argv[1]));t=mw.Tri(n);p=f'raw/w{sd}';t.write(p+'.in')
+    subprocess.run(['./ex',p+'.in','.01','10',sys.argv[2],'8','77','25',p+'.out','.1','8'],check=True,stdout=subprocess.DEVNULL)
+    K=t.K;T=len(t.trios);z=np.fromfile(p+'.out').reshape(-1,36*K+3*K+54*T);m=z[:,:36*K].reshape(8,K,3,3,2,2);R=m[...,0,0]+1j*m[...,0,1];x=z[:,39*K:].reshape(8,T,3,3,3,2);X=x[...,0]+1j*x[...,1]
+    r=R.mean(0);r=(r+r.conj().transpose(0,2,1))/2;s=Net4(n,r);f=lambda T:t.HP(T)[:2]
+    T1=f(s.phys(s.lead()));e=[f(s.phys(a)) for a in s.exact()];ds=[f(a) for a in X];d=f(X.mean(0))
+    for i,nm in((0,'energy'),(1,'stress')):
+        miss=d[i]-T1[i];th=sum(a[i] for a in e);sc=np.std([a[i] for a in ds],axis=0,ddof=1)/8**.5
+        print('flow' if sd is None else 'twin',nm,'|T1| %.3e |T-T1| %.3e noise %.1e |third order| %.3e'%(np.linalg.norm(T1[i]),np.linalg.norm(miss),np.linalg.norm(sc),np.linalg.norm(th)),'T-T1 on third order: size %.2f slope %.2f corr %.2f'%cmpv(th,miss),'| uncrossed alone slope %.2f corr %.2f'%cmpv(e[0][i],miss)[1:])
+    hp[sd]=(d,T1,e)

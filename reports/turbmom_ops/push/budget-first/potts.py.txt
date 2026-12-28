@@ -1,0 +1,24 @@
+"""Algebra of 'q flows less their mean' (no flow). Copies u^a with sum_a u^a = 0, push g [A(u^a,u^a) - mean].
+In an orthonormal basis of the zero-sum space the coupling is a symmetric tensor f_abc. Printed:
+ norm : sum_bc f_abc f_a'bc = norm * delta  (1 = first slope of push and drain exact)
+ lam  : sum f_ade f_bef f_cfd = lam f_abc   (weight of one crossed trio ring; flow 1, scrambled signs 0)
+ com  : |[M_b,M_c]|^2 / (2 |M_b M_c|^2) summed (1 = a shared ride counts wholly as forgetting, 0 = harmless)"""
+import numpy as np
+def tensor(q):
+    P=np.eye(q)-1/q;w,v=np.linalg.eigh(P);e=v[:,w>.5]                 # e[alpha,a]
+    g=np.sqrt((q-1)/(q-2));s=np.sqrt(q/(q-1))                          # u^alpha = s sum_a e[alpha,a] v_a has <u^alpha^2>=<v_a^2>
+    return g*s*np.einsum('xa,xb,xc->abc',e,e,e)                        # dv_a = sum f_abc A(v_b,v_c)
+def read(f):
+    n=np.einsum('abc,dbc->ad',f,f);t=np.einsum('ade,bef,cfd->abc',f,f,f)
+    lam=np.sum(t*f)/np.sum(f*f);res=np.abs(t-lam*f).max();MM=np.einsum('bxy,cyz->bcxz',f,f)
+    K=MM-MM.transpose(1,0,2,3)
+    return np.diag(n).min(),np.abs(n-n[0,0]*np.eye(len(n))).max(),lam,res,np.sum(K*K)/(2*np.sum(MM*MM))
+for q in (3,4,5,6,10,100 if False else 20):
+    a=read(tensor(q));print(f"q={q:3d} norm {a[0]:.12f} (off {a[1]:.1e})  lam {a[2]:+.12f} (q-3)/(q-2) {(q-3)/(q-2):.12f} (off {a[3]:.1e})  com {a[4]:.12f}")
+rng=np.random.default_rng(1)
+print("random symmetric tensors, normalised to norm 1 by iteration: lam + com = 1?")
+for n in (2,3,5):
+    f=rng.normal(size=(n,n,n));f=sum(f.transpose(p) for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)))
+    for _ in range(4000):
+        N=np.einsum('abc,dbc->ad',f,f);w,v=np.linalg.eigh(N);h=v@np.diag(w**(-1/6))@v.T;f=np.einsum('ax,by,cz,xyz->abc',h,h,h,f)
+    a=read(f);print(f"n={n} norm {a[0]:.9f} (off {a[1]:.1e}) lam(mean) {a[2]:+.9f} com {a[4]:.9f} sum {a[2]+a[4]:.9f}")

@@ -1,0 +1,41 @@
+"""How much one random sample of the ring scatters, size 4 (no heights: 3 swirls a wave). A sample: one ring of waves out of all,
+three ages from e^{-t}, one line cut and replaced by a random shape z z^H. Reading: weakening of the energy handed over, X4 along X2."""
+import rings,psolve,numpy as np,sys
+name,ns=sys.argv[1],int(sys.argv[2]);z=np.load(f'pair_{name}.npz');G,C=z['G'].astype(complex),z['C'].astype(complex)
+n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005);X2=P.trio_X(G,C);H2=tri.HP(X2)[0];T=len(tri.trios)
+Y=np.zeros((T,27),complex)
+for c in range(27):
+    for u in (1,1j):
+        X=np.zeros((T,27),complex);X[:,c]=u;Y[:,c]+=np.conj(u) *0 + (np.sum(tri.HP(X.reshape(T,3,3,3))[0]*H2,1))*(1 if u==1 else -1j)
+Y/=np.sum(H2*H2);rec=[];orig=rings._l.ring
+class Rec:                                                         # catches the arguments of every ring
+    def ring(s,nt,V1,V2,V3,L12,L23,L31,o):
+        import ctypes as ct;nt=nt.value;g=lambda p,k:np.ctypeslib.as_array(ct.cast(p,ct.POINTER(ct.c_double)),(2*k,)).copy().view(complex).astype('c8')
+        rec.append([g(x,27*nt).reshape(nt,3,3,3) for x in (V1,V2,V3)]+[g(x,9*(2*nt-1)).reshape(-1,3,3) for x in (L12,L23,L31)]);orig(ct.c_int(nt),V1,V2,V3,L12,L23,L31,o)
+import itertools
+tag=[];rings._l=Rec();step=4;Tm=6.
+one=[t for t in tri.trios];alltr=tri.trios
+b=0.;Xs=[];who=[]
+for e in range(T):
+    k0=len(rec);tri.trios=[alltr[e]];Xe,_=rings.x4(n,tri,G,C,.05,step,Tm);who+=[e]*(len(rec)-k0);Xs.append(Xe[0])
+tri.trios=alltr;exact=np.real(np.sum(np.array(Xs).reshape(T,27)*Y))
+print(name,'rings',len(rec),'exact sum over the grid %.4f'%exact)
+# the order of legs inside each ring is lost in rec; full contraction with Y needs it, so contributions are formed per ring by brute sum:
+# scatter over rings alone, and over rings, ages and shape, for the quadratic size sum |X_ring|, is read from the ring tensors themselves.
+import ctypes as ct
+_p=lambda a:a.ctypes.data_as(ct.c_void_p);val=[]
+for r in rec:
+    o=np.zeros((3,3,3),complex);A=[np.ascontiguousarray(x.astype(complex)) for x in r];orig(ct.c_int(31),*[_p(x) for x in A],_p(o));val.append(o)
+val=np.array(val);pr=np.argsort(-np.sum(abs(val)**2,(1,2,3)))
+# each ring read against the size-weighted leg pattern of its own trio (fixed unit tensor D_e = conj of the trio's summed ring)
+Xs=np.array(Xs);w=[]
+rng=np.random.default_rng(4);nt=31;t=np.arange(nt)*.2;p=np.exp(-t);p/=p.sum();M=len(rec)
+D=[np.conj(val[i])/np.sqrt(np.sum(abs(val[i])**2)+1e-30) for i in range(M)]
+sizes=np.array([np.sqrt(np.sum(abs(v)**2)) for v in val]);tot=sizes.sum();s=[]
+for _ in range(ns):
+    i=rng.integers(M);a,b_,c=rng.choice(nt,3,p=p);V1,V2,V3,L12,L23,L31=rec[i];ph=np.exp(2j*np.pi*rng.random(3))
+    l=(L31[c-a+nt-1]@np.conj(ph));r=ph                              # L31[a,a'] = E l_a r_a'
+    m=np.einsum('iab,a->ib',V1[a],l)@L12[b_-a+nt-1];m=np.einsum('ib,jbc->ijc',m,V2[b_])@L23[c-b_+nt-1];x=np.einsum('ijc,kca,a->ijk',m,V3[c],r)
+    s.append(np.real(np.sum(x*D[i]))*M/(p[a]*p[b_]*p[c]))
+s=np.array(s);print('sum of ring sizes %.4e; by %d samples %.4e s %.1e; one sample scatters %.1f times that sum'%(tot,ns,s.mean(),s.std()/ns**.5,s.std()/tot))
+net=np.sqrt(np.sum(abs(Xs/8)**2));print('rings add up to %.2f of the sum of their sizes (rms over trios %.3e, summed sizes per trio rms %.3e)'%(np.sum([np.sqrt(np.sum(abs(x/8)**2)) for x in Xs])/tot,net,0))

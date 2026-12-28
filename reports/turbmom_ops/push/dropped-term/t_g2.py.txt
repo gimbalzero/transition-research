@@ -1,0 +1,5 @@
+from t_grid import *
+import time
+want=np.array([ex.placed(a) for a in range(4)]);print('exact',want,'sum',want.sum(),flush=True)
+for h,T in ((.2,12),(.1,12),(.05,12)):
+    t=time.time();v,_=W(h,T);print(h,T,v,'error',v-want,time.time()-t,flush=True)

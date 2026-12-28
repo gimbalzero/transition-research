@@ -1,0 +1,14 @@
+"""does the computed ring X4 (forced count, on the pairs' answer, loop not closed) have the pattern the pairs miss? factor beta taken out"""
+import psolve,rings,mw,numpy as np
+for name,tw,s in (('S',0,(11,21)),('U',0,(12,22)),('S',1,(13,)),('U',1,(14,))):
+    n,tri,P,Q=psolve.setup(name,None if name=='S' else .00005,sgn=tw or None);K,T=tri.K,len(tri.trios);z=np.load(f'pair_{name}.npz');G,C=z['G'].astype(complex),z['C'].astype(complex)
+    d=[np.load(f'{name}_{tw}_1_{a}.npy') for a in s];d=np.concatenate(d);h=len(d)//2;F=[tri.HP((x[18*K::2]+1j*x[18*K+1::2]).reshape(T,3,3,3))[:2] for x in (d[:h].mean(0),d[h:].mean(0))]
+    X2=P.trio_X(G,C);X4,_=rings.x4(n,tri,G,C,.05,2,6.);o=f"{name} {'twin%d'%tw if tw else 'flow '}:"
+    for lam in (0,.5,1.):
+        M=tri.HP(X2+lam*X4)[:2]
+        for j,l in ((0,'energy'),(1,'stress')):
+            a,b,m=F[0][j].ravel(),F[1][j].ravel(),M[j].ravel();be=(a+b)@m/2/(m@m);v=((a-be*m)@(b-be*m))/(a@b);o+=f" {l} beta {be:.3f} left {np.sign(v)*abs(v)**.5:+.3f}"
+        o+=" |" if lam<1 else ""
+        if lam==0: o+=" ring weight .5:"
+        elif lam==.5: o+=" weight 1:"
+    print(o,flush=True)

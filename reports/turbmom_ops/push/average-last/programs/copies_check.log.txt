@@ -1,0 +1,18 @@
+S_0_all_M1_p1_s5_h0.02 course/pass waves (20, 0) uv -0.80010+-0.00969 E 14.79231+-0.17280 T=4000 12s
+S_0_none_M2_p1_s2_h0.02 course/pass waves (0, 20) uv -0.98470+-0.01264 E 17.98836+-0.19344 T=1000 29s
+S_0_none_M4_p1_s4_h0.02 course/pass waves (0, 20) uv -0.96004+-0.00629 E 17.56921+-0.10737 T=1000 77s
+S_0_none_M8_p1_s2_h0.02 course/pass waves (0, 20) uv -0.99448+-0.00648 E 18.15613+-0.10623 T=400 110s
+S_0_none_M4_p2_s6_h0.02 course/pass waves (0, 20) uv -0.89731+-0.00606 E 16.45986+-0.09876 T=1000 74s
+S_0_none_M16_p1_s3_h0.02 course/pass waves (0, 20) uv -0.94695+-0.00352 E 17.32204+-0.07626 T=400 411s
+S_0_none_M4_p1_s41_h0.02 course/pass waves (0, 20) uv -1.00849+-0.00932 E 18.41867+-0.16006 T=400 35s
+S_0_none_M4_p2_s42_h0.02 course/pass waves (0, 20) uv -1.02143+-0.01028 E 18.65396+-0.17775 T=400 36s
+S_0_none_M8_p2_s82_h0.02 course/pass waves (0, 20) uv -0.99407+-0.00544 E 18.13892+-0.07699 T=400 124s
+S_0_none_M8_p1_s81_h0.02 course/pass waves (0, 20) uv -1.02356+-0.01341 E 18.65481+-0.23521 T=400 131s
+sg3_S_0_none_M1_p1_s5_h0.02 course/pass waves (0, 20) uv -0.85066+-0.00838 E 15.66175+-0.16828 T=2000 6s
+sg3_S_0_none_M4_p1_s6_h0.02 course/pass waves (0, 20) uv -0.97047+-0.01057 E 17.74351+-0.17914 T=400 39s
+sg5_S_0_none_M4_p2_s8_h0.02 course/pass waves (0, 20) uv -0.90108+-0.00670 E 16.52938+-0.10767 T=400 37s
+sg4_S_0_none_M8_p1_s7_h0.02 course/pass waves (0, 20) uv -1.02015+-0.01160 E 18.58468+-0.16725 T=400 122s
+FULL M 2 uv -0.87989+-0.01214 E 16.1885
+FULL M 4 uv -0.87433+-0.00852 E 16.1125
+FULL M 4 uv -0.87384+-0.01119 E 16.0722
+FULL M 6 uv -0.89248+-0.00927 E 16.3403

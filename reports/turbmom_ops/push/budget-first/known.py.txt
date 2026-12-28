@@ -1,0 +1,67 @@
+"""Known answer for the ring program: one self-made net where the ring can be summed without draws. White limit is not used:
+three-line check on the same code path, all swirls with G=e^{-a}, C=e^{-a} (scalars, L=-1), couplings of size 4 replaced by random
+numbers. The triangle is then a sum over loops of (couplings) x (time integral), both done exactly here by quadrature."""
+import sys;sys.path.insert(0,'theirs')
+import numpy as np,fields,psolve,itertools
+n,tri,P,Q=psolve.setup('S',None,nage=256,nfft=1024)
+K=tri.K;na=P.na;a=P.a
+G=np.zeros((K,na,3,3),complex);G[:]=np.exp(-a)[:,None,None]*np.eye(3);C=G.copy()
+r=np.random.default_rng(9).uniform(.2,2.,(K,3)) if sys.argv[2]=='unequal' else np.ones((K,3));C=C*r[:,None,:,None];r=np.concatenate([r,r])
+f=fields.Ring(n,tri,P,G,C)
+# time integrals: X4 = 8 * sum_loops coupling product * J(arrangement). Vertices 1,2,3 with outer legs to time 0.
+h=.1;t=np.arange(0,14+h/2,h);w=np.full(len(t),h);w[0]=w[-1]=h/2
+t1,t2,t3=np.meshgrid(t,t,t,indexing='ij');W=w[:,None,None]*w[None,:,None]*w[None,None,:]
+e=lambda x:np.exp(-np.abs(x));out=e(t1)*e(t2)*e(t3)       # outer legs: g or C, same value here
+step=lambda x:np.where(x>0,1.,np.where(x==0,.5,0.))        # nudge travels from the older (larger t) to the younger
+J111=np.sum(W*out*e(t1-t2)*e(t2-t3)*e(t3-t1))
+# outer c on vertex 3, which sits anywhere (its outer line is C, both signs of time): integrate t3 over all past of vertex 2
+def outC(t3): return e(t3)
+J012=np.sum(W*out*e(t1-t2)*e(t1-t3)*e(t2-t3)*step(t3-t2))
+J003a=np.sum(W*out*e(t2-t1)*step(t2-t1)*e(t3-t1)*step(t3-t1)*e(t2-t3))
+J003b=np.sum(W*out*e(t2-t1)*step(t2-t1)*e(t3-t2)*step(t3-t2)*e(t1-t3))
+A=tri.A;neg=tri.neg;pw={}
+for (k,p,q),c in A.items(): pw.setdefault(k,[]).append((p,q,c))
+def loops(tr):
+    """sum over loop waves of the coupling product for each pattern of which vertices emit along the ring"""
+    T1,T2,T3=tr;z=np.zeros((3,3,3),complex);S={x:z.copy() for x in ('111','012','003a','003b')}
+    # vertex i has outer wave Ti (as output or, if its outer line is C, as input) and ring lines. A(k;p,q) output k, inputs p,q
+    # lines: a real field contraction joins input wave w at one vertex to input wave -w at the other; nudge joins output w to input w
+    Bk=lambda k,p,q:A.get((k,p,q))
+    for m in range(2*K):
+        for perm in itertools.permutations(range(3)):
+            Ti=[tr[x] for x in perm];r1,r2,r3=Ti
+            # 111: outputs r1,r2,r3 ; ring waves m: vertex1 inputs (m, r1-m), vertex2 inputs (-(r1-m), r2+r1-m = -(r3+m)...), vertex3 (..)
+            def wave(k,p):                                       # q with k=p+q
+                u,v=tri.sig[k],tri.sig[p];return n.idx.get((u[0]-v[0],u[1]-v[1]))
+            if perm==(0,1,2):                                    # one labelled ring per loop wave (both senses are met as m runs)
+                q=wave(r1,m)
+                if q is not None:
+                    p2=neg(q);q2=wave(r2,p2)
+                    if q2 is not None and wave(r3,neg(q2)) == neg(m):
+                        a1,a2,a3=Bk(r1,m,q),Bk(r2,p2,q2),Bk(r3,neg(q2),neg(m))
+                        if a1 is not None and a2 is not None and a3 is not None: S['111']+=np.einsum('iab,jbc,kca,a,b,c->ijk',a1,a2,a3,r[m],r[q],r[q2])
+            back=lambda x:np.transpose(x,np.argsort(perm))
+            # 012: vertex1 output r1 inputs (m,q); vertex2 output r2 inputs (-m, s); s output of vertex3 with inputs (-q, -r3)
+            q=wave(r1,m)
+            if q is not None:
+                s=wave(r2,neg(m))
+                if s is not None:
+                    a1,a2,a3=Bk(r1,m,q),Bk(r2,neg(m),s),Bk(s,neg(q),neg(r3))
+                    if a1 is not None and a2 is not None and a3 is not None: S['012']+=back(np.einsum('iab,jac,cbk,a,b,k->ijk',a1,a2,a3,r[m],r[q],r[r3]))
+                # 003a: vertex1 output r1 inputs m,q ; m from vertex2 inputs (x,-r2); q from vertex3 inputs (-x,-r3)
+                x=wave(m,neg(r2))
+                if x is not None:
+                    a1,a2,a3=Bk(r1,m,q),Bk(m,x,neg(r2)),Bk(q,neg(x),neg(r3))
+                    if a1 is not None and a2 is not None and a3 is not None: S['003a']+=back(np.einsum('iab,axj,bxk,x,j,k->ijk',a1,a2,a3,r[x],r[r2],r[r3]))
+                # 003b: vertex1 inputs (m, q); q from vertex2 inputs (-r2, s); s from vertex3 inputs (-m,-r3)
+                s=wave(q,neg(r2))
+                if s is not None:
+                    a1,a2,a3=Bk(r1,m,q),Bk(q,neg(r2),s),Bk(s,neg(m),neg(r3))
+                    if a1 is not None and a2 is not None and a3 is not None: S['003b']+=back(np.einsum('iab,bjc,cak,a,j,k->ijk',a1,a2,a3,r[m],r[r2],r[r3]))
+    return S
+X=[]
+for tr in tri.trios:
+    S=loops(tr);X.append(8*(S['111']*J111+S['012']*J012+(S['003a']/2)*J003a*1+S['003b']*J003b))
+X=np.array(X);one=8*np.array([J111,J012,J003a,J003b]);print(sys.argv[2],'exact ring sum, size %.3e'%np.sqrt(np.sum(abs(X)**2)));rng=np.random.default_rng(3);nd=int(sys.argv[1]);d=np.array([f.draw(rng) for _ in range(nd)]);m=d.mean(0)
+b=[np.real(np.sum(x*X.conj())/np.sum(abs(X)**2)) for x in d.reshape(8,-1,*m.shape).mean(1)]
+print('J',J111,J012,J003a,J003b);print('draws along exact sum: %.4f s %.4f ; size draws/exact %.4f'%(np.mean(b),np.std(b,ddof=1)/8**.5,np.sqrt(np.sum(abs(m)**2)/np.sum(abs(X)**2))))

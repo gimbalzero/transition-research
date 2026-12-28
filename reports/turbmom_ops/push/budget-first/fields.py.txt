@@ -1,0 +1,69 @@
+"""The first term pairs leave out (one crossed ring), as an average over random fields. No trio sum over pairs of ages.
+Given pair answers G(a), C(a) on the grid of ages:
+  x  : Gaussian field with two-time average C          (a stranger sea)
+  u1 = G*[A(x,x)]
+  u2 = G*[2A(x,u1) - Sig*x]
+  u3 = G*[2A(x,u2) + A(u1,u1) - Sig*u1]
+  X4 = < sum_{i+j+l=3} u_i u_j u_l > - (X2[C+d]-X2[C]-X2[d]),   d = <u1 u1^H>(a)
+Sig, d and the last bracket take out what the pair answers already hold; what is left is the crossed ring with the true signs."""
+import sys;sys.path.insert(0,'theirs')
+import numpy as np,ctypes as ct,mw,pairs
+_l=ct.CDLL('./libprod.so');_p=lambda a:a.ctypes.data_as(ct.c_void_p)
+class Fields:
+    def __init__(s,n,tri,P,G,C):
+        s.n,s.tri,s.P=n,tri,P;K=s.K=tri.K;N=s.N=P.N;s.M=3*K;ft=P.ft
+        e=[];v=[]
+        for (k,p,q),c in zip(n.P,n.C):
+            for a,b,d in zip(*np.nonzero(c)): e.append((3*k+a,3*p+b,3*q+d));v.append(c[a,b,d])
+        s.e=np.array(e,np.int32);s.v=np.array(v,complex)
+        Sg,D=P.sums(G,C);s.g=np.array([ft(G[k]) for k in range(K)]);s.S=np.array([ft(Sg[k]) for k in range(K)])
+        c=np.array([ft(C[k]) for k in range(K)]);c=c+c.conj().transpose(0,1,3,2)
+        w,V=np.linalg.eigh(c);s.neg=float(-w[w<0].sum()/w.sum());s.h=V*np.sqrt(np.maximum(w,0))[:,:,None,:]
+        Dh=np.array([ft(D[k]) for k in range(K)]);Dh=Dh+Dh.conj().transpose(0,1,3,2)
+        d=s.g@Dh@s.g.conj().transpose(0,1,3,2);d=np.array([P.inv(d[k])[:P.na] for k in range(K)])
+        s.X2=P.trio_X(G,C);s.cnt=P.trio_X(G,C+d)-s.X2-P.trio_X(G,d);s.share=mw.E_of(d[:,0]).sum()/mw.E_of(C[:,0]).sum()
+    def B(s,u,v):
+        o=np.empty((s.M,s.N),complex);_l.prod(ct.c_int(s.M),ct.c_int(s.N),ct.c_int(len(s.e)),_p(s.e),_p(s.v),_p(u),_p(v),_p(o));return o
+    def F(s,u): return (np.fft.ifft(u,axis=1)*s.N*s.P.da).reshape(s.K,3,s.N).transpose(0,2,1)[...,None]
+    def I(s,f): return np.fft.fft(np.ascontiguousarray(f[...,0].transpose(0,2,1).reshape(s.M,s.N)),axis=1)/(s.N*s.P.da)
+    def draw(s,rng):
+        z=(rng.normal(size=(s.K,s.N,3,1))+1j*rng.normal(size=(s.K,s.N,3,1)))/np.sqrt(2)
+        f0=s.h@z*np.sqrt(s.N*s.P.da);x=s.I(f0)
+        u1f=s.g@s.F(s.B(x,x));u1=s.I(u1f)
+        u2f=s.g@(2*s.F(s.B(x,u1))-s.S@f0);u2=s.I(u2f)
+        u3=s.I(s.g@(s.F(2*s.B(x,u2)+s.B(u1,u1))-s.S@u1f))
+        T=len(s.tri.trios);X=np.zeros((T,3,3,3),complex);u=[np.concatenate([a,a.conj()]).reshape(2*s.K,3,s.N) for a in (x,u1,u2,u3)]
+        for e,(a,b,c) in enumerate(s.tri.trios):
+            for i,jl in ((0,((0,3),(3,0),(1,2),(2,1))),(1,((0,2),(2,0),(1,1))),(2,((0,1),(1,0))),(3,((0,0),))):
+                m=sum((u[j][b][:,None]*u[l][c][None] for j,l in jl))
+                X[e]+=(u[i][a]@m.reshape(9,s.N).T).reshape(3,3,3)/s.N
+        return X-s.cnt
+class Ring(Fields):
+    """Same X4, each line of the ring its own independent stranger field a,b,c,d (law: Gaussian, two-time average C), [p,q] = G*A(p,q):
+      X4 = 8 { <[a,b][b,c][c,a]>  +  sum over 6 orders of legs <c [a,b] [a,[b,c]]>
+               +  sum over 3 legs <c d ( [[a,c],[a,d]] + [a,[c,[a,d]]] + [a,[d,[a,c]]] )> }
+    No loss, no counterterm: pairs' own part never enters."""
+    def __init__(s,n,tri,P,G,C):
+        s.n,s.tri,s.P=n,tri,P;K=s.K=tri.K;N=s.N=P.N;s.M=3*K;ft=P.ft;e=[];v=[]
+        for (k,p,q),c in zip(n.P,n.C):
+            for a,b,d in zip(*np.nonzero(c)): e.append((3*k+a,3*p+b,3*q+d));v.append(c[a,b,d])
+        s.e=np.array(e,np.int32);s.v=np.array(v,complex);s.g=np.array([ft(G[k]) for k in range(K)])
+        c=np.array([ft(C[k]) for k in range(K)]);c=c+c.conj().transpose(0,1,3,2)
+        w,V=np.linalg.eigh(c);s.neg=float(-w[w<0].sum()/w.sum());s.h=V*np.sqrt(np.maximum(w,0))[:,:,None,:];s.X2=P.trio_X(G,C)
+    def field(s,rng):
+        z=(rng.normal(size=(s.K,s.N,3,1))+1j*rng.normal(size=(s.K,s.N,3,1)))/np.sqrt(2);return s.I(s.h@z*np.sqrt(s.N*s.P.da))
+    def br(s,u,v): return s.I(s.g@s.F(s.B(u,v)))
+    def draw(s,rng):
+        a,b,c,d=[s.field(rng) for _ in range(4)];br=s.br
+        ab,bc,ca,ad=br(a,b),br(b,c),br(c,a),br(a,d);v=br(ca,ad)+br(a,br(c,ad)+br(d,ca));w=br(a,bc)
+        full=lambda u:np.concatenate([u,u.conj()]).reshape(2*s.K,3,s.N)
+        a,b,c,d,ab,bc,ca,v,w=map(full,(a,b,c,d,ab,bc,ca,v,w));X=np.zeros((len(s.tri.trios),3,3,3),complex)
+        ex=lambda p,q,r:(p@(q[:,None]*r[None]).reshape(9,s.N).T).reshape(3,3,3)/s.N
+        for e,(i,j,l) in enumerate(s.tri.trios):
+            x=(ex(ab[i],bc[j],ca[l])+ex(ab[i],ca[j],bc[l]))/2
+            x=x+ex(c[i],ab[j],w[l])+ex(c[i],w[j],ab[l])+ex(ab[i],c[j],w[l])+ex(w[i],c[j],ab[l])+ex(ab[i],w[j],c[l])+ex(w[i],ab[j],c[l])
+            x=x+.5*(ex(c[i],d[j],v[l])+ex(d[i],c[j],v[l])+ex(c[i],v[j],d[l])+ex(d[i],v[j],c[l])+ex(v[i],c[j],d[l])+ex(v[i],d[j],c[l]))
+            if i==j: x=(x+x.transpose(1,0,2))/2          # a repeated wave: same leg twice
+            if j==l: x=(x+x.transpose(0,2,1))/2
+            X[e]=8*x
+        return X

@@ -1,0 +1,6 @@
+h 0.2 S largest 3.7968e-02, difference 3.25e-03 (ages .5,1,2); swirl 1 at age 1: mine 3.60478e-02 theirs 3.56100e-02
+h 0.2 D largest 6.3850e-02, difference 1.02e-02 (ages .5,1,2); swirl 1 at age 1: mine 3.85858e-03 theirs 3.38784e-03
+h 0.1 S largest 3.7968e-02, difference 8.69e-04 (ages .5,1,2); swirl 1 at age 1: mine 3.57151e-02 theirs 3.56100e-02
+h 0.1 D largest 6.3850e-02, difference 7.56e-04 (ages .5,1,2); swirl 1 at age 1: mine 3.50935e-03 theirs 3.38784e-03
+h 0.05 S largest 3.7968e-02, difference 3.37e-04 (ages .5,1,2); swirl 1 at age 1: mine 3.56323e-02 theirs 3.56100e-02
+h 0.05 D largest 6.3850e-02, difference 1.51e-04 (ages .5,1,2); swirl 1 at age 1: mine 3.42338e-03 theirs 3.38784e-03

@@ -1,0 +1,48 @@
+/* crossed terms on an age grid. Compile with -DNC=n (swirls a wave).
+   Corners x(age t) y(age 0) z w. Legs: x (outer,z,w) y (outer,z,w) z (x,y,w) w (x,y,z).
+   Lines in order xz,xw,yz,yw,zw; E[e][(tP-tQ)/h + L][cP][cQ].
+   out[slot][it][i][j] += wt h^2 sum over z,w in [-Nb,it] */
+#include <stdlib.h>
+#include <string.h>
+#include <complex.h>
+typedef double complex C;
+void crossed(int ns,const int*start,const int*tv,const int*ev,const double*wt,const C*T,const C*E,int L,int Nt,int Nb,double h,C*out){
+ const int n3=NC*NC*NC; const long ne=(2L*L+1)*NC*NC;
+ #pragma omp parallel for schedule(dynamic,1)
+ for(int s=0;s<ns;s++){
+  int nm=Nb+Nt+1;
+  C*Z1=malloc(sizeof(C)*(long)nm*n3),*W1=malloc(sizeof(C)*(long)nm*n3),*Q=malloc(sizeof(C)*(long)nm*n3);
+  for(int a=start[s];a<start[s+1];a++){
+   const C*Tx=T+(long)tv[4*a]*n3,*Ty=T+(long)tv[4*a+1]*n3,*Tz=T+(long)tv[4*a+2]*n3,*Tw=T+(long)tv[4*a+3]*n3;
+   const C*xz=E+(long)ev[5*a]*ne,*xw=E+(long)ev[5*a+1]*ne,*yz=E+(long)ev[5*a+2]*ne,*yw=E+(long)ev[5*a+3]*ne,*zw=E+(long)ev[5*a+4]*ne;
+   for(int it=0;it<=Nt;it++){
+    int n=Nb+it+1;
+    for(int side=0;side<2;side++){
+     const C*tz=side?Tw:Tz,*ex=side?xw:xz,*ey=side?yw:yz; C*o=side?W1:Z1;
+     for(int m=0;m<n;m++){int z=m-Nb; const C*X=ex+(long)(it-z+L)*NC*NC,*Y=ey+(long)(-z+L)*NC*NC; C tmp[NC*NC*NC];
+      /* tmp[al][gp][ep] = X[al][ap] tz[ap][gp][ep] */
+      for(int al=0;al<NC;al++)for(int r=0;r<NC*NC;r++){C v=0;for(int ap=0;ap<NC;ap++)v+=X[al*NC+ap]*tz[ap*NC*NC+r];tmp[al*NC*NC+r]=v;}
+      C*om=o+(long)m*n3;
+      for(int al=0;al<NC;al++)for(int ga=0;ga<NC;ga++)for(int ep=0;ep<NC;ep++){C v=0;for(int gp=0;gp<NC;gp++)v+=Y[ga*NC+gp]*tmp[al*NC*NC+gp*NC+ep];om[al*NC*NC+ga*NC+ep]=v;}
+     }
+    }
+    /* Q[z][be,de,ep] = sum_w zw[ep][ep'](z-w) W1[w][be,de,ep'] */
+    memset(Q,0,sizeof(C)*(long)n*n3);
+    for(int m=0;m<n;m++){C*q=Q+(long)m*n3;
+     for(int l=0;l<n;l++){const C*Y=zw+(long)(m-l+L)*NC*NC,*w=W1+(long)l*n3;
+      for(int p=0;p<NC*NC;p++)for(int ep=0;ep<NC;ep++){C v=q[p*NC+ep];for(int e2=0;e2<NC;e2++)v+=Y[ep*NC+e2]*w[p*NC+e2];q[p*NC+ep]=v;}}}
+    C*R=malloc(sizeof(C)*NC*NC*NC*NC);
+    memset(R,0,sizeof(C)*NC*NC*NC*NC);
+    for(int m=0;m<n;m++){const C*z1=Z1+(long)m*n3,*q=Q+(long)m*n3;
+     for(int ag=0;ag<NC*NC;ag++)for(int bd=0;bd<NC*NC;bd++){C v=0;for(int ep=0;ep<NC;ep++)v+=z1[ag*NC+ep]*q[bd*NC+ep];R[ag*NC*NC+bd]+=v;}}
+    C*o=out+((long)s*(Nt+1)+it)*NC*NC;
+    for(int i=0;i<NC;i++)for(int j=0;j<NC;j++){C v=0;
+     for(int al=0;al<NC;al++)for(int be=0;be<NC;be++)for(int ga=0;ga<NC;ga++)for(int de=0;de<NC;de++)
+      v+=Tx[i*NC*NC+al*NC+be]*Ty[j*NC*NC+ga*NC+de]*R[((al*NC+ga)*NC+be)*NC+de];
+     o[i*NC+j]+=wt[a]*h*h*v;}
+    free(R);
+   }
+  }
+  free(Z1);free(W1);free(Q);
+ }
+}

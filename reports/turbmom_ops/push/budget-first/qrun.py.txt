@@ -1,0 +1,12 @@
+"""runs qdraw on size 4. python qrun.py CELL TWIN(0=flow) q time seed"""
+import sys;sys.path.insert(0,'theirs')
+import mw,numpy as np,subprocess,os,time
+name,tw,q,T,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5])
+n,c=mw.cell(name,4,sgn=tw or None);tri=mw.Tri(n);tag=f'{name}_{tw}_{q}_{seed}'
+tri.write(tag+'.in');t=time.time();subprocess.check_call(['./qdraw',tag+'.in','.02','200',str(T),'8',str(seed),'25',tag+'.bin','.4',str(q)])
+K=tri.K;nt=len(tri.trios);d=np.fromfile(tag+'.bin').reshape(8,-1);R=(d[:,:18*K:2]+1j*d[:,1:18*K:2]).reshape(8,K,3,3)
+os.remove(tag+'.in');np.save(tag+'.npy',d);os.remove(tag+'.bin')
+uv=np.array([mw.uv_of(n,r) for r in R]);E=np.array([mw.E_of(r).sum() for r in R])
+X=(d[:,18*K::2]+1j*d[:,18*K+1::2]).reshape(8,nt,3,3,3).mean(0);H,P,W=tri.HP(X);Rm=R.mean(0)
+bal=max(abs(2*np.trace(n.L[k]@Rm[k]+W[k]).real+n.q[k].sum()) for k in range(K))
+print(f"{name} {'twin%d'%tw if tw else 'flow '} q={q if q>1 else 'flow':>4} seed {seed}: uv {uv.mean():+.5f} s {uv.std(ddof=1)/8**.5:.5f}  E {E.mean():.4f} s {E.std(ddof=1)/8**.5:.4f}  worst wave balance {bal:.1e}  leak {abs(H.sum(1)).max():.0e}  {time.time()-t:.0f}s",flush=True)

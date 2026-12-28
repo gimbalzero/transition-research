@@ -1,0 +1,6 @@
+import ex,diag
+print('one placing left out: the four swirls\' coupling^4 exchange must add to zero')
+full=[ex.placed(a) for a in range(4)];print('  none left out: sum %+.1e  (swirls'%sum(full),['%+.4f'%x for x in full],')',flush=True)
+for k in 'SD':
+    for num in range(len(diag.placings(k))):
+        print('  without',k,num,': sum %+.4f'%sum(ex.placed(a,(k,num)) for a in range(4)),flush=True)

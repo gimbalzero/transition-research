@@ -1,0 +1,28 @@
+"""made-up nets of six swirls of push/three-swirl-answer (its solver, unchanged): pairs; crossed term once; crossed term solved.
+exact h: that page's long random runs (t2.log), same nets, same c."""
+from ring import *; from net import *; import re,sys
+log=open('/home/user/transition-research/reports/turbmom_ops/push/three-swirl-answer/programs/t2.log.txt').read()
+def once(S,c):
+    p=None
+    for f in (.4,.6,.75,.85,.93,1.):
+        p=S.solve(f*c,0,x0=p,maxit=80)
+        if not p['ok']: break
+    if not p['ok']: return p,None
+    G,C,Gt,Ct=S.curves(p['S'],p['N']); S.im=0
+    De=S.vertex(S.bare(c),G,C); a,b,Tr=S.ringself(c,De,G,C)
+    old=S.pair
+    S.pair=lambda c,Gt,Ct:(lambda r:(r[0]+a,r[1]+b,r[2]))(old(c,Gt,Ct))
+    q=S.solve(c,0,maxit=80); S.pair=old
+    return p,q
+for m in re.finditer(r'NET (\d+) theta target ([\d.]+) c/c0 ([\d.]+) theta [\d.]+ exact h ([\d.]+)\([\d.]+\) ([\d.]+)',log):
+    seed=int(m[1]);tg=float(m[2]);A,n,F=net(seed);nt=np.array([n[list(t)].sum() for t in TR])
+    t0=int((np.abs(Bt(A,F))*np.abs(A).max(1)/nt).argmax());c=float(m[3])/np.sqrt(np.abs(A).max()*np.abs(Bt(A,F)).max()/n.mean()**2)
+    out={}
+    for tw,(X,h) in enumerate(zip((A,flip(A,t0)),(float(m[4]),float(m[5])))):
+        S=Net(TR,X,n,F,Om=10.);p,q=once(S,c);b=None
+        for f in (.4,.6,.75,.85,.93,1.):
+            b=S.solve(f*c,2,x0=b,maxit=80)
+            if not b['ok']: b=None;break
+        out[tw]=[(np.log(r['h']/h) if r is not None and r['ok'] and r['Cmin']>-1e-3 and r['h']>0 and r['Cmin']>-1e-3 else None) for r in (p,q,b)]
+    f=lambda x:'  none ' if x is None else '%+.3f'%x
+    print('net %d share %.2f | ln err of h, twin/twin | pairs %s %s | once %s %s | solved %s %s'%(seed,tg,*[f(out[t][i]) for i in range(3) for t in (0,1)]),flush=True)

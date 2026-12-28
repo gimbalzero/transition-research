@@ -1,0 +1,55 @@
+"""one memory block with the carrier met inside it: exact (carrier hits an inner swirl) against the identity's form. Answer type, C=e^{La}R."""
+from ord4 import *;from t2 import split
+def blocks(s,k1,k2,k3):
+    """k1+k2+k3=0, carrier k3. returns exact, dict of forms; legs [k1; k2 leg; k3 leg], states as in ord4 (den k1k2k3 left out)"""
+    N=s.neg;ex=np.zeros((3,3,3),complex)
+    for a1,b in s.nb[k1]:                                   # at t1: a1 (carried from a) and b
+        A=s.A[(k1,a1,b)]
+        ka,kc=s.sig[a1],s.sig[k3];a=s.idx.get((ka[0]+kc[0],ka[1]+kc[1]))
+        if a is None: continue
+        # a carried onto a1 by -k3 ; either a is the nudged one or b is
+        H=s.A.get((a1,a,N(k3)))
+        if H is None: continue
+        H=E('ijk,kc->ijc',H,s.P[N(k3)])
+        o=0
+        Ab=s.A.get((a,N(b),N(k2)))                          # a nudged at s by u_-b
+        if Ab is not None: o=o+E('axk,bx->abk',Ab,s.P[b])
+        Ab=s.A.get((b,N(a),N(k2)))                          # b nudged at s by u_-a
+        if Ab is not None: o=o+E('bxk,ax->abk',Ab,s.P[a])
+        Y=E('abk,km->abm',o,s.P[N(k2)])*s.den(a,b,k2)
+        Z=Y[...,None]*s.den(a,b,k2,k3)                      # state while the carrier has not hit yet, seen from t: ages past tau hold k3
+        # exact order of time: s..tau: a,b with k2 ; tau..t1: a1,b with k2,k3
+        W=E('iac,abm->ibmc',H,Y)*s.den(a1,b,k2,k3)
+        ex+=E('pib,ibmc->pmc',A,W)
+    f={}
+    for nm,Bq in(('carry',s.B),('whole',s.A)):
+        H=E('ijk,kc->ijc',Bq[(k1,N(k2),N(k3))],s.P[N(k3)]);L=0;R=0
+        for a,b in s.nb[N(k2)]:
+            Ab=s.A.get((a,N(b),N(k2)))
+            if Ab is None: continue
+            Y=E('axk,bx,km->abm',Ab,s.P[b],s.P[N(k2)])*s.den(a,b,k2);L=L+E('pjc,jab,abmc->pmc',H,s.A[(N(k2),a,b)],Y[...,None]*s.den(a,b,k2,k3))
+        for a,b in s.nb[k1]:
+            Ab=s.A.get((a,N(b),k1))
+            if Ab is None: continue
+            Y=E('axj,bx,jqc,qm->abmc',Ab,s.P[b],H,s.P[N(k2)]);R=R+E('pab,abmc->pmc',s.A[(k1,a,b)],Y*s.den(a,b,k2)[...,None]*s.den(a,b,k2,k3))
+        f[nm]=((L+R)/2,L,R)
+    return ex,f
+if __name__=="__main__":
+    print('slow streak d, waves 1..2; miss of the identity block / exact block; slope on exact')
+    for mz2 in(16,64,256):
+        n=split(build.make(4,mz2,.02,0.,.004,slow=(0,1,.1)),1e-4)
+        for mu,edge in((.5,2.),(.5,1.45)):
+            m=build.make(4,mz2,.02,0.,.004,slow=(0,1,.1));K=len(m.hv)
+            for k in range(K): m.L[k]=m.L[k]-mu*np.eye(3)
+            R=np.array([np.eye(3,dtype=complex)*(max(m.K2[k,0],.01)**-1.) for k in range(K)]);s=Net4(m,R);s.idx={w:i for i,w in enumerate(s.sig)}
+            num=defaultdict(float);dn=0;sl=defaultdict(complex)
+            sw=m.slow
+            for k1 in range(2*K):
+                w=s.sig[k1];kk=(w[0]*m.al)**2+(w[1]*m.ga)**2
+                if k1%K==sw or w[0]==0 or (edge<2 and not 1.25**2<kk<1.75**2): continue
+                k2=s.idx.get((-w[0],-w[1]-1))
+                if k2 is None or (k1,s.neg(k2),s.neg(sw)) not in s.A: continue
+                ex,f=blocks(s,k1,k2,sw);dn+=np.sum(abs(ex)**2)
+                for nm in f:
+                    for o,x in zip(('mid','left','right'),f[nm]): num[nm,o]+=np.sum(abs(x-ex)**2);sl[nm,o]+=np.vdot(ex,x)
+            print('d=%.4f'%m.ga,'inner waves only' if edge<2 else 'all waves',{k:'%.3f (%.2f)'%((v/dn)**.5,(sl[k]/dn).real) for k,v in num.items()},flush=True)

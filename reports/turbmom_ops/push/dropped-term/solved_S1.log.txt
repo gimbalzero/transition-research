@@ -1,0 +1,13 @@
+lam 0.25 round 0 change 8.38e-03 uv -0.87336 E 16.054 balance 0.0104 trio 0.0034 negspec 0.0e+00 mineig 0.464
+lam 0.25 round 1 change 4.93e-03 uv -0.87344 E 16.056 balance 0.0097 trio 0.0034 negspec 0.0e+00 mineig 0.464
+lam 0.5 round 0 change 1.20e-02 uv -0.86907 E 15.980 balance 0.0137 trio 0.0063 negspec 0.0e+00 mineig 0.464
+lam 0.5 round 1 change 6.80e-03 uv -0.86933 E 15.987 balance 0.0112 trio 0.0062 negspec 0.0e+00 mineig 0.464
+lam 0.5 round 2 change 3.90e-03 uv -0.86946 E 15.990 balance 0.0100 trio 0.0061 negspec 0.0e+00 mineig 0.464
+lam 0.65 round 0 change 7.96e-03 uv -0.86675 E 15.943 balance 0.0128 trio 0.0079 negspec 0.0e+00 mineig 0.463
+lam 0.65 round 1 change 4.41e-03 uv -0.86701 E 15.950 balance 0.0105 trio 0.0078 negspec 0.0e+00 mineig 0.463
+lam 0.8 round 0 change 8.53e-03 uv -0.86418 E 15.900 balance 0.0142 trio 0.0096 negspec 0.0e+00 mineig 0.463
+lam 0.8 round 1 change 4.52e-03 uv -0.86457 E 15.910 balance 0.0106 trio 0.0094 negspec 0.0e+00 mineig 0.463
+lam 0.9 round 0 change 6.70e-03 uv -0.86268 E 15.876 balance 0.0131 trio 0.0106 negspec 0.0e+00 mineig 0.463
+lam 0.9 round 1 change 3.48e-03 uv -0.86303 E 15.886 balance 0.0098 trio 0.0104 negspec 0.0e+00 mineig 0.463
+lam 1.0 round 0 change 6.30e-03 uv -0.86102 E 15.849 balance 0.0133 trio 0.0117 negspec 0.0e+00 mineig 0.463
+lam 1.0 round 1 change 3.13e-03 uv -0.86144 E 15.860 balance 0.0094 trio 0.0115 negspec 0.0e+00 mineig 0.463

@@ -1,0 +1,35 @@
+"""use (a): crossed terms evaluated once on the solved pairs.  python once.py NAME SIZE SIGNSEED T H1 [H2]
+H2 = H1/2: the two grids are extrapolated (error goes as h^2)."""
+import flow,mw,numpy as np,time,sys,json,os
+name,size,sg,T=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]);hs=[float(x) for x in sys.argv[5:]]
+tag=f'{name}{size}_x{sg}'
+n,info,tri,P,Q,G,C=flow.base(name,size,0)          # pair equations are the same for flow and twins
+if sg: n,info,tri,_,_=flow.setup(name,size,sg)
+crs={};outs={}
+for h in hs:
+    cr=crs[h]=flow.Crossed(tri,P,h,T);fn=f'out_{tag}_h{h}_T{T}.npz';t=time.time()
+    if os.path.exists(fn): z=np.load(fn);o={'S':z['S'],'D':z['D']}
+    else: o=cr(G,C);np.savez(fn,**o)
+    outs[h]=o
+    W,Ht,bad=flow.exchange(tri,P,cr,o,G,C)
+    print(tag,'h',h,'sec %.0f'%(time.time()-t),'trio energy sum, worst/largest %.4f'%bad,flush=True)
+cr=crs[hs[0]];o=outs[hs[0]]
+if len(hs)>1: o={k:(4*outs[hs[1]][k][:,::2]-outs[hs[0]][k])/3 for k in 'SD'}
+np.savez(f'once_{tag}.npz',**o,T=T,h=hs[0])
+W2,Ht,bad=flow.exchange(tri,P,cr,o,G,C)
+S2,D2=cr.total(o)
+def stress(W): return float(sum(2*np.real(np.sum(n.uv[k]*0)) for k in range(tri.K)))
+W1=P.W(G,C);H1,P1,_=tri.HP(P.trio_X(G,C))
+base=flow.numbers(n,tri,P,C,W1,Q)
+res={'pairs':base,'trio_sum_crossed':bad,'crossed_over_pairs_S':float(np.abs(S2).max()/np.abs(P.sums(G,C)[0]).max()),
+     'crossed_exchange_gross_over_pairs':float(sum(abs(2*np.trace(W2[k]).real) for k in range(tri.K))/sum(abs(2*np.trace(W1[k]).real) for k in range(tri.K)))}
+# added to the pair equations, held fixed, at full and small weight
+for lam in (1.0,.1,-.1):
+    n2,info2,tri2,P2,Q2=flow.setup(name,size,sg);flow.with_extra(P2,S2,D2,lam)
+    G2,C2,_,i=P2.solve(G,C,Q=Q)
+    if G2 is None: res[f'lam{lam}']=i;continue
+    W=P2.W(G2,C2) if lam!=0 else None
+    res[f'lam{lam}']=flow.numbers(n,tri,P2,C2,W,Q);res[f'lam{lam}']['turns']=i['it']
+if 'uv' in res['lam0.1'] and 'uv' in res['lam-0.1']:
+    res['first_order']={k:base[k]+(res['lam0.1'][k]-res['lam-0.1'][k])/.2 for k in ('uv','E')}
+print(tag,'RESULT',json.dumps(res),flush=True)

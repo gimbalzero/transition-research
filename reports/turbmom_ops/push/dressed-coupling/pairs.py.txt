@@ -1,0 +1,144 @@
+"""Amalswind: pairs on their own two-time average, at fixed places, by turns in frequency.
+dG/da = L G + int Sig G ; g=(-iw-L-Sig^)^-1 ; C^=g(Q+D^+D^H)g^H.  given R: Q_k solved each turn so that C_k(0)=R_k.
+reference subtracted before transforms: G_ref=(1+gam a)e^{(L-gam)a}; gam=0 is the uncoupled G, C of the plan."""
+import mw
+import numpy as np, ctypes as ct, scipy.linalg as sl, time, os
+_d=os.path.dirname(os.path.abspath(__file__))
+_lib=ct.CDLL(os.path.join(_d,'libpk.so'))
+_p=lambda a:a.ctypes.data_as(ct.c_void_p)
+
+class Pairs:
+    def __init__(s,tri,da=.05,nage=256,nfft=4096,gam=1.0,eps=1.0,ride=0.0):
+        n=tri.n;K=s.K=tri.K;s.tri=tri;s.da=da;s.na=nage+1;s.N=nfft;s.gam=gam;s.eps=eps
+        s.a=np.arange(s.na)*da;s.om=2*np.pi*np.fft.fftfreq(nfft,da)
+        # ride: V^2 kx^2 per half-plane wave
+        s.ride=np.array([ride*(w[0]*n.al)**2 for w in n.hv])
+        k_=[];p_=[];q_=[];A_=[];B_=[]
+        for (k,p,q),A in tri.A.items():
+            if k>=K: continue
+            B=tri.A.get((p,tri.neg(q),k))
+            if B is None: B=np.zeros((3,3,3),complex)
+            k_.append(k);p_.append(p);q_.append(q);A_.append(eps*A);B_.append(eps*B)
+        o=np.argsort(k_,kind='stable')
+        s.k=np.array(k_,np.int32)[o];s.p=np.array(p_,np.int32)[o];s.q=np.array(q_,np.int32)[o]
+        A_=np.array(A_)[o].reshape(len(o),27);B_=np.array(B_)[o].reshape(len(o),27)
+        s.Ar,s.Ai,s.Br,s.Bi=[np.ascontiguousarray(z) for z in (A_.real,A_.imag,B_.real,B_.imag)]
+        # dead swirls (slow streak): no coupling, no average; given a unit loss so that nothing is singular
+        s.L=n.L.copy()
+        for k in range(K):
+            for i in range(3):
+                if not n.keep[k,i]: s.L[k,i,i]=-1.0
+        s.ref()
+    def ref(s):
+        K,na,g=s.K,s.na,s.gam;I=np.eye(3)
+        s.Gref=np.zeros((K,na,3,3),complex);s.gref=np.zeros((K,s.N,3,3),complex);s.P11=np.zeros((K,9,9),complex);s.Cb=np.zeros((K,na,9,9),complex)
+        w=-1j*s.om[:,None,None]*I
+        for k in range(K):
+            L=s.L[k];M=L-g*I;A2=np.block([[M,g*I],[0*I,M]]);E=sl.expm(A2*s.da);top=np.zeros((na,3,6),complex);top[0,:3,:3]=I
+            for j in range(1,na): top[j]=top[j-1]@E
+            s.Gref[k]=top[:,:,:3]+top[:,:,3:]
+            gr=np.linalg.inv(w-M);s.gref[k]=gr+g*(gr@gr)
+            Bm=np.vstack([I,I])
+            for j in range(9):
+                Q=np.zeros((3,3));Q[j//3,j%3]=1
+                P=sl.solve_sylvester(A2,A2.conj().T,-(Bm@Q@Bm.T).astype(complex))
+                s.P11[k,:,j]=P[:3,:3].ravel();s.Cb[k,:,:,j]=(top@P[:,:3]).reshape(na,9)
+    def neg_fill(s,H):
+        return np.concatenate([H,H.conj()],axis=0)
+    def sums(s,G,C):
+        """G,C [K,na,3,3] -> Sig, D [K,na,3,3]"""
+        def pack(X):
+            F=s.neg_fill(X).transpose(0,2,3,1).reshape(2*s.K,9,s.na)
+            return np.ascontiguousarray(F.real),np.ascontiguousarray(F.imag)
+        Gr,Gi=pack(G);Cr,Ci=pack(C);o=[np.zeros((s.K,9,s.na)) for _ in range(4)]
+        _lib.pairsum(ct.c_int(len(s.k)),ct.c_int(s.na),_p(s.k),_p(s.p),_p(s.q),_p(s.Ar),_p(s.Ai),_p(s.Br),_p(s.Bi),_p(Gr),_p(Gi),_p(Cr),_p(Ci),*[_p(z) for z in o])
+        f=lambda r,i:(r+1j*i).reshape(s.K,3,3,s.na).transpose(0,3,1,2)
+        Sg=f(o[0],o[1]);D=f(o[2],o[3])
+        if s.ride.any():
+            Sg=Sg-s.ride[:,None,None,None]*G;D=D+s.ride[:,None,None,None]*C
+        return Sg,D
+    def ft(s,f):   # int_0^inf e^{i om a} f(a), trapezoid
+        return (np.fft.ifft(f,n=s.N,axis=0)*s.N-.5*f[0])*s.da
+    def inv(s,F):  # back to ages; index j is age j*da, negative ages at the end
+        return np.fft.fft(F,axis=0)/(s.N*s.da)
+    def turn(s,G,C,Q=None,R=None,keep=False):
+        """one turn. Q [K,3,3] stirring (loop closed) or R [K,3,3] given. returns G,C,Q,early"""
+        Sg,D=s.sums(G,C);K,na=s.K,s.na;Gn=np.empty_like(G);Cn=np.empty_like(C);Qo=np.zeros((K,3,3),complex);early=0.
+        w=-1j*s.om[:,None,None]*np.eye(3)
+        for k in range(K):
+            g=np.linalg.inv(w-s.L[k]-s.ft(Sg[k]));Dh=s.ft(D[k]);Dh=Dh+Dh.conj().transpose(0,2,1)
+            x=s.inv(g-s.gref[k]);Gn[k]=s.Gref[k]+x[:na]
+            early=max(early,np.abs(x[s.N//2:]).max())      # part of g before the nudge
+            gD=g@Dh@g.conj().transpose(0,2,1);gr=s.gref[k]
+            if R is None: q=Q[k]
+            else:
+                gg=g.reshape(s.N,9);h=gr.reshape(s.N,9)
+                T=(gg.T@gg.conj()-h.T@h.conj())/(s.N*s.da)           # [ij,lm] = sum g_ij g*_lm
+                T=T.reshape(3,3,3,3).transpose(0,2,1,3).reshape(9,9)+s.P11[k]
+                rhs=R[k]-s.inv(gD)[0]
+                dead=~s.tri.n.keep[k].astype(bool)
+                q=np.linalg.solve(T,rhs.ravel()).reshape(3,3);q=(q+q.conj().T)/2
+            Qo[k]=q
+            c=gD+g@q@g.conj().transpose(0,2,1)-gr@q@gr.conj().transpose(0,2,1)
+            Cn[k]=(s.Cb[k]@q.ravel()).reshape(na,3,3)+s.inv(c)[:na]
+        if keep: s.Sg,s.D=Sg,D
+        return Gn,Cn,Qo,early
+    def start(s,R,kind='GR',om=None):
+        G=np.zeros((s.K,s.na,3,3),complex);C=G.copy()
+        for k in range(s.K):
+            E=sl.expm(s.L[k]*s.da);G[k,0]=np.eye(3)
+            for j in range(1,s.na): G[k,j]=G[k,j-1]@E
+            C[k]=G[k]@R[k] if kind=='GR' else R[k]*np.exp(-2*om*s.a)[:,None,None]
+        return G,C
+    def solve(s,G,C,Q=None,R=None,tol=1e-6,itmax=600,mix=.5,verbose=False,save=None,maxsec=None,keep_every=300.):
+        """turns with Anderson mixing over the last turns (same fixed points). save: npz for resume."""
+        t0=time.time();K=s.K
+        sc=np.array([max(np.abs((R if R is not None else C[:,0])[k]).max(),1e-9) for k in range(K)])[:,None,None,None]
+        pack=lambda G,C:np.concatenate([G.ravel(),(C/sc).ravel()])
+        hist=[];it0=0
+        if save and os.path.exists(save):
+            z=np.load(save);G,C,sc=z['G'],z['C'],z['sc'];it0=int(z['it']);hist=[(z['hx'][i],z['hf'][i]) for i in range(len(z['hx']))]
+        d=np.inf;info={};last=time.time()
+        dump=lambda it:(np.savez(save+'.tmp.npz',G=G,C=C,sc=sc,it=it,hx=np.array([h[0] for h in hist]),hf=np.array([h[1] for h in hist])),os.replace(save+'.tmp.npz',save))
+        for it in range(it0,itmax):
+            Gn,Cn,Qo,early=s.turn(G,C,Q=Q,R=R)
+            d=max(max(np.abs(Cn[k]-C[k]).max()/max(np.abs(C[k,0]).max(),1e-30) for k in range(K)),np.abs(Gn-G).max())
+            if verbose and it%5==0: print('   turn',it,'change %.2e'%d,'%.1fs'%(time.time()-t0),flush=True)
+            info=dict(it=it+1,d=float(d),early=float(early))
+            if not np.isfinite(d) or d>1e8: info['why']='runs away';return None,None,None,info
+            if d<tol: G,C=Gn,Cn;break
+            if it>=150 and d>1: info['why']='given up: change above 1 after 150 turns';return None,None,None,info
+            x=pack(G,C);fr=pack(Gn,Cn)-x;hist.append((x,fr));hist[:]=hist[-8:]
+            if len(hist)>1 and it>5:
+                dF=np.array([fr-h[1] for h in hist[:-1]]);dX=np.array([x-h[0] for h in hist[:-1]])
+                Mx=np.real(dF.conj()@dF.T);rh=np.real(dF.conj()@fr);gm=np.linalg.solve(Mx+1e-12*np.trace(Mx)*np.eye(len(Mx)),rh)
+                xn=x+mix*fr-gm@(dX+mix*dF)
+            else: xn=x+mix*fr
+            G=xn[:G.size].reshape(G.shape);C=xn[G.size:].reshape(C.shape)*sc
+            if save:
+                stop=maxsec and time.time()-t0>maxsec
+                if stop or time.time()-last>keep_every: dump(it+1);last=time.time()
+                if stop: info['why']='paused';return None,None,None,info
+        info['why']='' if d<tol else 'turns do not settle'
+        info['end']=float(max(np.abs(C[k,-1]).max()/max(np.abs(C[k,0]).max(),1e-30) for k in range(K)))
+        return G,C,Qo,info
+    def trio_X(s,G,C):
+        """third moments of every trio from pairs: 2 int da [G1 A C2 C3 + two cyclic]"""
+        tri=s.tri;T=len(tri.trios);X=np.zeros((T,3,3,3),complex);Gf=s.neg_fill(G);Cf=s.neg_fill(C)
+        wt=np.full(s.na,s.da);wt[0]*=.5;wt[-1]*=.5
+        for e,t in enumerate(tri.trios):
+            for l in range(3):
+                m,n_=[x for x in range(3) if x!=l]
+                A=tri.A.get((t[l],tri.neg(t[m]),tri.neg(t[n_])))
+                if A is None: continue
+                na=s.na
+                U=(Gf[t[l]].reshape(na*3,3)@(s.eps*A).reshape(3,9)).reshape(na,3,3,3)          # [age,a,b',c']
+                V=(Cf[t[m]]@U.transpose(0,2,1,3).reshape(na,3,9)).reshape(na,3,3,3)           # [age,b,a,c']
+                Vv=V.transpose(0,2,1,3).reshape(na,9,3)                                        # [age,ab,c']
+                Y=((Vv*wt[:,None,None]).transpose(1,0,2).reshape(9,na*3)@Cf[t[n_]].transpose(0,2,1).reshape(na*3,3)).reshape(3,3,3)
+                X[e]+=2*np.transpose(Y,np.argsort((l,m,n_)))
+        return X
+    def W(s,G,C):
+        """<n u^H> of the closure: int (D G^H + Sig C^H) da"""
+        Sg,D=s.sums(G,C);wt=np.full(s.na,s.da);wt[0]*=.5;wt[-1]*=.5
+        return np.einsum('a,kaij,kalj->kil',wt,D,G.conj())+np.einsum('a,kaij,kalj->kil',wt,Sg,C.conj())

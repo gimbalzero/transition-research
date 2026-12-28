@@ -1,0 +1,76 @@
+"""Average last on the model flow.  usage: form.py cell slow course M variant T seed
+course: none | d | lt<c> (waves with |k|<c, the slow wave among them) | all(=exact)
+passengers: M copies; a trio with no course leg couples copies with a random sign over sqrt-weight 1/M
+  variant A: one sign per trio of (wave,copy)         -> passengers keep only same-wave pair averages
+  variant B: one sign per trio of (stream number,copy)-> signs blind to the span number, so pair averages
+                                                          between waves k and k+-d inside a course are kept
+a trio with a course leg is the true coupling, one copy; course waves get the average over copies."""
+import sys,numpy as np,subprocess,time,run
+def expand(n,course,M,variant,seed):
+    K=len(n.hv);kk=np.sqrt(n.K2[:,0])
+    if course=='none': S=set()
+    elif course=='d': S={n.slow}
+    elif course=='all': S=set(range(K))
+    else: S={k for k in range(K) if kk[k]<float(course[2:])}
+    if course=='all': M=1
+    Pw=[k for k in range(K) if k not in S];Sw=sorted(S)
+    waves=[(k,0) for k in Sw]+[(k,i) for i in range(M) for k in Pw];Kn=len(waves);nid={w:i for i,w in enumerate(waves)}
+    def new(j,i):        # signed old wave j in copy i -> signed new wave
+        k=j%K;b=nid[(k,0 if k in S else i)];return b+Kn*(j//K)
+    sig=list(n.hv)+[(-a,-g) for a,g in n.hv]
+    rng=np.random.default_rng(seed);sg={}
+    def sign(legs):      # legs: (signed old wave, copy), the three with zero sum
+        lab=lambda j,i,z:((sig[(j+z*K)%(2*K)] if variant[0]=='A' else sig[(j+z*K)%(2*K)][0]),i)
+        t=min(tuple(sorted(lab(j,i,0) for j,i in legs)),tuple(sorted(lab(j,i,1) for j,i in legs)))
+        if t not in sg: sg[t]=rng.choice([-1.,1.])
+        return sg[t]
+    P=[];C=[]
+    for (i,jp,jq),c in zip(n.P,n.C):
+        i,jp,jq=int(i),int(jp),int(jq);mk=(i+K)%(2*K)
+        inS=[i in S,jp%K in S,jq%K in S]
+        if any(inS):
+            if i in S:
+                if inS[1] and inS[2]: P.append((new(i,0),new(jp,0),new(jq,0)));C.append(c)
+                else:
+                    if variant.endswith('n'): P.append((new(i,0),new(jp,0),new(jq,0)));C.append(c)
+                    else:
+                        for a in range(M): P.append((new(i,0),new(jp,a),new(jq,a)));C.append(c/M)
+            else:
+                for a in range(M): P.append((new(i,a),new(jp,a),new(jq,a)));C.append(c)
+        else:
+            for a in range(M):
+                for b in range(M):
+                    for d in range(M):
+                        P.append((new(i,a),new(jp,b),new(jq,d)));C.append(c*(sign([(mk,a),(jp,b),(jq,d)])/M))
+    class N: pass
+    m=N();old=[w[0] for w in waves];m.hv=[n.hv[k] for k in old];m.P=np.array(P);m.C=np.array(C)
+    for a in ('L','uv','q','keep','K2'): setattr(m,a,getattr(n,a)[old])
+    m.slow=None if n.slow is None else (nid[(n.slow,0)] if (n.slow,0) in nid else None)
+    wt=np.array([1. if k in S else 1./M for k in old]);m.uv=m.uv*wt[:,None,None]
+    return m,wt,len(Sw),len(Pw),M
+def go(cell,slow,course,M,variant,T,seed,h=None):
+    n=run.net(cell,1 if slow else 0)
+    if slow==2: n.q[n.slow]=0
+    if slow==3: n.q[n.slow]*=4
+    h=h or (.01 if slow else .02)
+    m,wt,ns,npw,M=expand(n,course,M,variant,seed)
+    tag=f"f_{cell}{slow}_{course}_M{M}{variant}_s{seed}_h{h}"
+    # energy weights go into the observables' list
+    run.write(m,'all',tag+'.in')
+    f=bytearray(open(tag+'.in','rb').read())
+    nobs=None
+    import struct
+    raw=np.frombuffer(bytes(f),np.uint8)
+    # rewrite the observable weights of E (obs 1) with the copy weight
+    no=0
+    for k in range(len(m.hv)): no+=1 if m.slow==k else 3+int((np.abs(2*m.uv[k])>1e-12).sum())
+    head=len(f)-4-16*no-16*no
+    oi=np.frombuffer(bytes(f[head+4:head+4+16*no]),'i4').reshape(no,4);ow=np.frombuffer(bytes(f[head+4+16*no:]),'f8').reshape(no,2).copy()
+    E=oi[:,0]==1;ow[E]*=wt[oi[E,2]//3][:,None]
+    f[head+4+16*no:]=ow.tobytes();open(tag+'.in','wb').write(bytes(f))
+    t=time.time()
+    r=subprocess.run(['./cp',tag+'.in','1','1',str(h),'100',str(T),'8',str(seed),str(int(round(.5/h))),'x'],capture_output=True,text=True,check=True)
+    a=np.array([[float(z) for z in l.split()] for l in r.stdout.split('\n') if l]);mn=a.mean(0);e=a.std(0,ddof=1)/np.sqrt(len(a))
+    print(tag,f"course/pass {ns}/{npw}",' '.join(f"{nm} {mn[i]:.5f}+-{e[i]:.5f}" for i,nm in enumerate(['uv','E','Ed'][:len(mn)])),f"T={T} {time.time()-t:.0f}s",flush=True)
+if __name__=="__main__":
+    a=sys.argv[1:];go(a[0],int(a[1]),a[2],int(a[3]),a[4],float(a[5]),int(a[6]),float(a[7]) if len(a)>7 else None)
