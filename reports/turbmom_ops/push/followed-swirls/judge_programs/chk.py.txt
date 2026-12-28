@@ -1,0 +1,67 @@
+import numpy as np
+r=np.random.default_rng(7)
+# 1. T2 bound, own draws + optimiser towards X=0 not needed; also check identity
+def h(n): a=r.normal(size=(n,n))+1j*r.normal(size=(n,n)); return a+a.conj().T
+w=0;idm=0;lossmin=9
+for _ in range(600):
+    n=r.integers(2,6);nd=r.integers(2,6);e=r.random()
+    c=r.normal(size=nd)
+    M=[[c[d]*np.eye(n)+e*h(n) for d in range(nd)] for l in range(3)]
+    f=r.normal(size=(n,)*3)+1j*r.normal(size=(n,)*3); f/=np.linalg.norm(f)
+    s=['ax,xbc->abc','bx,axc->abc','cx,abx->abc']; A=lambda l,m,g:np.einsum(s[l],m,g)
+    D=lambda d,g:A(0,M[0][d],g)-A(1,M[1][d],g); Dp=lambda d,g:A(0,M[0][d],g)-A(2,M[2][d],g)
+    U=0
+    for d in range(nd):
+        for q in range(nd):
+            L=A(0,M[0][d]@M[0][q]-M[0][q]@M[0][d],f); idm=max(idm,np.linalg.norm(L-(Dp(d,D(q,f))-D(q,Dp(d,f))))/(1+np.linalg.norm(L))); U+=.5*np.linalg.norm(L)**2
+    k=max(np.linalg.eigvalsh(sum(m@m for m in M[l]))[-1] for l in range(3))
+    d1=sum(np.linalg.norm(D(d,f))**2 for d in range(nd));d2=sum(np.linalg.norm(Dp(d,f))**2 for d in range(nd))
+    w=max(w,U/(2*k*(d1**.5+d2**.5)**2))
+print("T2 identity miss %.1e, worst left/right %.3f"%(idm,w))
+# 2. direction-dependent couplings: H_k(V)=V.J ; phi = invariant of three spins 1 (epsilon)
+eps=np.zeros((3,3,3))
+for a,b,c,s_ in ((0,1,2,1),(1,2,0,1),(2,0,1,1),(0,2,1,-1),(2,1,0,-1),(1,0,2,-1)): eps[a,b,c]=s_
+J=[-1j*eps[i] for i in range(3)]; f=eps/6**.5
+s=['ax,xbc->abc','bx,axc->abc','cx,abx->abc']
+tot=max(np.linalg.norm(sum(np.einsum(s[l],J[i],f) for l in range(3))) for i in range(3))
+K=sum(j@j for j in J); X=sum(a@b@a@b for a in J for b in J)
+print("spin copies: total turning of phi %.1e; |[J1,J2]| %.2f; loss matrix equal in copies"%(tot,np.linalg.norm(J[0]@J[1]-J[1]@J[0])),np.allclose(K,2*np.eye(3)),"X/U %.3f"%(np.trace(X).real/np.trace(K@K).real))
+# 3. angular averages for .4/.7
+z,wz=np.polynomial.legendre.leggauss(20);ph=np.arange(40)*2*np.pi/40
+av=lambda g:sum(wz[i]/2*np.mean(g(np.sqrt(1-z[i]**2)*np.cos(ph),z[i],np.sqrt(1-z[i]**2)*np.sin(ph))) for i in range(20))
+a=1.5*av(lambda x,y,t:(1-y*y)*x*x);b=1.5*av(lambda x,y,t:-x*x*y*y)
+print("drain: bare 1, half of pressure %.4f -> no carrying %.4f, all %.4f"%(a+b,1-a-b,1-2*(a+b)))
+# 4. form A, one trio, V shared by n passengers. second derivative of energies at t=0, Gaussian start (quadrature-free: finite sums by draws)
+def second(n,N=400000):
+    A_,B_,C_=1.,-.3,-.7; sV,sx,sy=1.,.8,1.3
+    V=r.normal(size=N)*sV;x=r.normal(size=(N,n))*sx;y=r.normal(size=(N,n))*sy
+    dV=A_*(x*y).mean(1);dx=B_*V[:,None]*y;dy=C_*V[:,None]*x
+    ddV=A_*(dx*y+x*dy).mean(1);ddx=B_*(dV[:,None]*y+V[:,None]*dy)
+    return np.mean(dV**2),np.mean(V*ddV),np.mean(dx**2+x*ddx)
+print("form A one trio, exact push into V: %.4f"%(.64*1.69))
+for n in (1,2,4,8): print(" n",n,"push into shared V %.4f | drain of V %.4f | slope of a passenger %.4f"%second(n))
+# 5. frame: 3 groups on 2 large copies
+t=np.arange(3)*2*np.pi/3;Cc=np.c_[np.cos(t),np.sin(t)]
+print("3 groups on 2 large: strength",np.diag(Cc@Cc.T).round(12),"mean payment (2/3)C^T C",(2/3*Cc.T@Cc).round(12).tolist(),"C C^T offdiag %.2f"%(Cc@Cc.T)[0,1])
+# 6. pair equation F, one trio, two readings
+N=400000;x,y,x2,y2=[r.normal(size=N) for _ in range(4)]
+print("F: exact push 1; different copies in N_s %.3f; same copy %.3f"%(2*np.mean(((x*y2+x2*y)/2)**2),2*np.mean((x*y)**2)))
+# 7. sum_bc phi^2 per copy for walls.py normalisation
+import itertools
+g=np.random.default_rng(3).normal(size=(4,4,4));g=sum(g.transpose(q) for q in itertools.permutations(range(3)));g/=np.sqrt((g**2).sum()/4);print("sum phi^2 per copy, one sample of walls.py rule",(g**2).sum((1,2)).round(2))
+# 8. form B loss by partner, own code: helicity-free, matrices from trilinear form
+def loss(p0,rule,m=48,pw=1):
+    zz,ww=np.polynomial.legendre.leggauss(m);k=np.array([0,0,1.]);T=0;P=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+    for c,wc in zip(zz,ww):
+        p=p0*np.array([np.sqrt(1-c*c),0,c]);q=k-p;S=dict(p=p0,k=1.,q=np.linalg.norm(q))
+        on=lambda who:0. if rule and S[who]<min(S[o] for o in S if o!=who) else 1.
+        E1=np.linalg.svd(p[None])[2][1:]
+        for e in E1:
+            Mkq=on('p')*(e@k)*P(k)@P(q)+on('q')*P(k)@np.outer(e,k)@P(q)
+            Mqk=on('p')*(e@q)*P(q)@P(k)+on('k')*P(q)@np.outer(e,q)@P(k)
+            T+=wc/2*np.trace(Mkq@Mqk)/2
+    return T
+for lo in (1e-3,1e-4):
+  l=np.linspace(np.log(lo),np.log(1e3),901);q=np.exp(l);H=l[1]-l[0]
+  for rule in (0,1):
+    v=np.array([loss(a,rule)*a**(-2/3) for a in q])*H;print("largest size 1/%g rule %d: <1/2 %.4f  1/2..2 %.4f  >2 %.4f"%(lo,rule,v[q<.5].sum(),v[(q>=.5)&(q<=2)].sum(),v[q>2].sum()))

@@ -2019,3 +2019,11 @@ so couplings commute, up to the damage, for any number of copies. A common speed
 **What broke.** "The projected law needs equilibrium." "Om equals L." The hope that whole memory also fixes the exchange. Still broken: carrying, now located in the exchange.
 **What it taught.** (1) In P no limiter and no last age for held trios are needed, because forgetting isn't written as a rate. (2) At fixed places C may forget by carrying and be right; the trio may not. (3) Marked fluid keeps the law exact and moves the price to "the same at every place".
 (`push/exact-law/page.md`; goes to a judge.)
+
+## Ruling on the followed swirls (Ermlind, judge, 28 December 2026)
+**Question.** Is "any two, not three" earned, and is either form usable?
+**Reasoning.** Re-derived by a second hand: with one frozen scalar coupling per trio, harmless carrying makes the couplings commute; the bound holds without the number of copies. In form A the push of the small swirls on a shared large one is 1/n of the exact first slope (1.08, .54, .27, .13 for n = 1, 2, 4, 8).
+**Outcome.** *Judged.* The no-go stands for this class only: couplings that vary in time, and processes that aren't copies, aren't covered. Form A loses the exact slope and its tree isn't forced. Form B's rule "the largest doesn't carry" is a free choice that removes an exact term, so it can't be the final equation. Its cost isn't shown.
+**What broke.** "Copies that share their large swirls keep the exact first slope."
+**What it taught.** An exact term may not be removed to make a system close. A no-go is worth its scope, no more.
+(`judge/push_followed_swirls_derivation.md`)

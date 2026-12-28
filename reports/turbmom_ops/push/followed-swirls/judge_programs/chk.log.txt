@@ -1,0 +1,15 @@
+T2 identity miss 1.2e-14, worst left/right 0.041
+spin copies: total turning of phi 0.0e+00; |[J1,J2]| 1.41; loss matrix equal in copies True X/U 0.500
+drain: bare 1, half of pressure 0.3000 -> no carrying 0.7000, all 0.4000
+form A one trio, exact push into V: 1.0816
+ n 1 push into shared V 1.0803 | drain of V -0.9504 | slope of a passenger -0.0390
+ n 2 push into shared V 0.5428 | drain of V -0.9566 | slope of a passenger 0.1241
+ n 4 push into shared V 0.2716 | drain of V -0.9572 | slope of a passenger 0.2057
+ n 8 push into shared V 0.1346 | drain of V -0.9548 | slope of a passenger 0.2461
+3 groups on 2 large: strength [1. 1. 1.] mean payment (2/3)C^T C [[1.0, 0.0], [0.0, 1.0]] C C^T offdiag -0.50
+F: exact push 1; different copies in N_s 1.002; same copy 2.004
+sum phi^2 per copy, one sample of walls.py rule [1.26 1.22 0.63 0.89]
+largest size 1/0.001 rule 0: <1/2 98.7340  1/2..2 0.5554  >2 0.2505
+largest size 1/0.001 rule 1: <1/2 -0.0173  1/2..2 0.2839  >2 0.4341
+largest size 1/0.0001 rule 0: <1/2 465.1599  1/2..2 0.5497  >2 0.2530
+largest size 1/0.0001 rule 1: <1/2 -0.0173  1/2..2 0.2770  >2 0.4384

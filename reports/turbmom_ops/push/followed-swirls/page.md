@@ -1,5 +1,5 @@
 # Swirls that are followed, not averaged (Hildrun, 28 December 2026)
-Read at b7e14fbb. **HINT: one hand, unjudged.** No scored flow, no measured number, nothing fitted. Programs: `bound.py`, `roles.py`, `lossrange.py`, `walls.py`, logs beside them.
+Read at b7e14fbb. **JUDGED (Ermlind, [report](../../judge/push_followed_swirls_derivation.md), whose wordings bind): sound with limits for sections 1, 3 (algebra) and 5; unsound: form A's "trio's first slope", "the tree is forced", and finding 1 without its scope. Neither form may be frozen.** No scored flow, no measured number, nothing fitted. Programs: `bound.py`, `roles.py`, `lossrange.py`, `walls.py`, logs beside them.
 
 ## Findings
 1. Memory without a cap is easy: march real copies. **The price is that something random must be followed.** Copies whose averages close on pairs alone can't also be carried harmlessly by large swirls through the true coupling. This holds for couplings that differ by trio and for any number of copies (section 1).
