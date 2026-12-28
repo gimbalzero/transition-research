@@ -118,3 +118,21 @@ All on made-up nets or exact linear problems. No flow data.
 - **Outcome. HINT.** Built and checked against exact linear answers and the committed `many-waves` program. Cost by counts: 31, 60, 90 core hours at Re_tau 109, 150, 180 and 23 to 57 GB, over the line and the machine. No solve of a flow.
 - **What broke.** The mirror saving missed its line by the unpaired end frequency of an even transform; a first version took the wrong reference spectrum off the stirring (found by C3, fixed before any number was used).
 - **What it taught.** The age axis, not the sum over trios, is what to cut next. Unstirred solutions need a method of their own: the turn loop can't find them.
+
+# Second round (asked by Ada, 28 December)
+
+## Lines for step 1 (savings), written before the runs
+| # | Check | Line |
+|---|---|---|
+| S1 | compact exchange (quarter of the waves, half the plane, parity blocks, compiled products) against `Fast`, same mirror-even G, C | 1e-11 relative |
+| S2 | compact solver with every age as a node against `solve.Pairs(saving=True)` | 1e-8 after three turns |
+| S3 | uneven ages: two made-up stirred solves (Re_tau 10 and 60, mean free) with fewer node ages against all ages: energy, stress, bulk speed, U | 1e-3 relative at the node count used for the cost; fewer and more shown |
+| S4 | stopped and resumed | bit-identical |
+| S5 | cost: measured per exchange and per wave at the 16 x 16 net | Re_tau 180 under 30 core hours (30 turns assumed) and 12 GB peak |
+
+## Lines for step 2 (does it sustain itself?), written before the runs
+Question: does the plain pair closure, unstirred, hold swirls between walls, and from which speed? Re_tau below 100 only, through the row guard. No flow data is looked at.
+- **Method.** Hold the total swirl energy E and let the solve find the strength q of a fixed made-up stirring shape that holds it. A sustained state is q(E) = 0 with E > 0. Folds are passed because E is what is set.
+- **Found** only if: q crosses or reaches 0 at E > 0 (|q| below 1e-3 of its value for the same E without exchange), AND a solve started there with q = 0 keeps E within 1% over 30 further turns, AND it survives one refinement (more waves, more motions, halved age step) with E within 20%. Without the refinement it is "seen on one net".
+- **Not found** if q stays positive over the E tried: said with the range of E, Re_tau and the nets. A stalled or unsettled solve is "not found", never "none".
+- A settled state with negative averages (an eigenvalue of some C_k(0) below -1e-6 of the largest) is not a state.
