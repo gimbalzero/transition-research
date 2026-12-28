@@ -1,0 +1,75 @@
+# Settled net of six with white stirring: du_a=-n_a u_a dt + c B_a dt + sqrt(2 n_a F_a)dW.  Exact (many draws) against three laws for T.
+#  whole : Th=(N3+mu^.5 Th mu^.5)^-1 in units of R3^.5 (likeness), all trios together;  diag: the same trio by trio
+#  pairs : product of three swirls' own memories, form: rates from G'=-(n+int Sigma)G solved with C=G R (whole memories in age)
+import numpy as np, sys, time
+from fresh import *
+def root(M):
+    e,U=np.linalg.eigh((M+M.T)/2); return (U*np.sqrt(np.maximum(e,0)))@U.T
+def transfer(A,E,n,c,kind):
+    R3,S,P=stat(A,E); n3=np.array([sum(n[i] for i in t) for t in TR])
+    if kind=='none': return c*S/n3
+    r=np.sqrt(R3); mu=c*c*P/np.outer(r,r)
+    if kind=='diag': m=np.diag(mu); return c*S*(-n3+np.sqrt(n3**2+4*m))/(2*m)
+    m=root(mu); Th=np.diag(1/n3)
+    for _ in range(400):
+        Tn=np.linalg.inv(np.diag(n3)+m@Th@m); 
+        if abs(Tn-Th).max()<1e-12: break
+        Th=(Tn+Th)/2
+    return c*r*(Th@(S/r))
+def other(A,E,n,c,pw,h=.02,na=600):
+    """trio by trio; the four swirls that push remember e^(-n4 a) eps^pw, eps=eddy part of the trio's own memory (pw=2: two trios as strangers)"""
+    R3,S,P=stat(A,E); m=c*c*np.diag(P)/R3; n3=np.array([sum(n[i] for i in t) for t in TR]); n4=4*n.mean(); a=np.arange(na)*h
+    K=np.ones((4,na)); w=np.exp(n3[:,None]*a*pw-n4*a)
+    for j in range(1,na):
+        for it in range(2):
+            if it==0: K[:,j]=K[:,j-1]
+            D=[]
+            for i in(j-1,j):
+                v=m[:,None]*w[:,:i+1]*np.sign(K[:,:i+1])**pw*np.abs(K[:,:i+1])**pw*K[:,i::-1]
+                D.append(-n3*K[:,i]-h*(v.sum(1)-.5*(v[:,0]+v[:,-1]) if i else 0))
+            K[:,j]=K[:,j-1]+h/2*(D[0]+D[1])
+    return c*S*np.trapezoid(K,dx=h,axis=1)
+def pairsT(A,E,n,c,h=.02,na=400):
+    G=np.ones((6,na)); a=np.arange(na)*h
+    lamt=[(t,x,[y for y in tr if y!=x]) for t,tr in enumerate(TR) for x in tr]
+    for j in range(1,na):                 # G'=-nG-int Sig(b)G(a-b); Sig=c^2 sum (loss weight) G_b G_c ; trapezoid, two passes
+        for it in range(2):
+            if it==0: G[:,j]=G[:,j-1]
+            D=[]
+            for m in(j-1,j):
+                I=np.zeros(6)
+                for t,x,(y,z) in lamt:
+                    sg=-c*c*A[t,x]*(A[t,y]*E[z]+A[t,z]*E[y])*G[y,:m+1]*G[z,:m+1]
+                    v=sg*G[x,m::-1]; I[x]+=h*(v.sum()-.5*(v[0]+v[-1])) if m else 0
+                D.append(-n*G[:,m]-I)
+            G[:,j]=G[:,j-1]+h/2*(D[0]+D[1])
+    S=stat(A,E)[1]
+    return c*S*np.array([np.trapezoid(G[i]*G[j]*G[k],dx=h) for i,j,k in TR]),G
+def settle(A,n,F,c,f):
+    E=F.copy()
+    for _ in range(300):
+        T=f(A,E,n,c); En=F+c*np.array([sum(A[t,a]*T[t] for t in range(4) if a in TR[t]) for a in range(6)])/n
+        En=np.maximum(En,E/3)
+        if abs(En-E).max()<1e-7: break
+        E=(E+En)/2
+    return E,abs(En-E).max()
+def exact(A,n,F,c,seed,M=6000,dt=.01,t0=8,t1=30):
+    r=np.random.default_rng(seed); u=r.normal(size=(M,6))*np.sqrt(F); e=np.exp(-n*dt); q=np.sqrt(F*(1-e*e)); acc=[];
+    g=lambda u:c*bil(A,u,u)
+    for s in range(int(t1/dt)):
+        k=g(u); v=(u+dt*k)*1.; u=(u+dt/2*(k+g(v)))*e+q*r.normal(size=u.shape)
+        if s*dt>t0 and s%20==0: acc.append((u*u).mean(0))
+    a=np.array(acc); return a.mean(0),a.std(0)/np.sqrt(len(a)/5)
+if __name__=="__main__":
+    c=float(sys.argv[1]); seeds=[int(x) for x in sys.argv[2:]]
+    for s in seeds:
+        A,r=net(s); n=np.ones(6)*.5; F=np.array([2.,.3,.3,1.,.3,.3]); t=time.time()
+        ex=np.array([exact(A,n,F,c,100*s+j,M=1500,t1=48,dt=.01/max(1,c/2))[0] for j in range(4 if c<3 else 2)])
+        hh=n*(F-ex); h=lambda E:np.abs(n*(F-E)).sum()/2; hs=np.array([h(x) for x in ex]); x=h(ex.mean(0))
+        fs=dict(whole=lambda *x:transfer(*x,'whole'),diag=lambda *x:transfer(*x,'diag'),likeown=lambda *x:other(*x,1,h=.04/c**.5,na=200),twotrios=lambda *x:other(*x,2,h=.04/c**.5,na=200),pairs=lambda *x:pairsT(*x,h=.05/c**.5,na=140),none=lambda *x:transfer(*x,'none'))
+        fs['pairs']=lambda *x:pairsT(*x,h=.05/c**.5,na=140)[0]
+        out=[]
+        for k,f in fs.items():
+            E,d=settle(A,n,F,c,f); out.append("%s %+.1f%%%s"%(k,100*(h(E)/x-1),"" if d<1e-6 else " (unsettled %.0e)"%d))
+        R3,S,P=stat(A,ex.mean(0)); sh=1.5*(-1.5+np.sqrt(2.25+4*c*c*np.diag(P)/R3))/(2*c*c*np.diag(P)/R3)
+        print("net",s,"c",c,"memory left",np.round(sh,2),"exact h %.4f, draws' spread of mean %.1f%% |"%(x,100*hs.std(ddof=1)/np.sqrt(len(hs))/x),", ".join(out),"%.0fs"%(time.time()-t),flush=True)

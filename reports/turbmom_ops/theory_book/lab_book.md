@@ -2035,3 +2035,12 @@ so couplings commute, up to the damage, for any number of copies. A common speed
 **What broke.** "Held trios exchange nothing" as a virtue. "The fault sits in the exchange, not in C."
 **What it taught.** New exam question for every form: does a strongly damped swirl still get fed by lasting pushers? An identity can't be wrong and can't be a result.
 (`judge/push_exact_law_derivation.md`)
+
+## A memory of whole trios (Walthild, 28 December 2026)
+**Question.** Can the exchange have a memory that ignores being carried, keeps energy and possible averages, and cuts nothing?
+**Reasoning.** From a start as strangers T = int K b, b = V^H R^-1 on each leg, K the memory of whole trios. The ride cancels in X = u_k^* u_p u_q. Since d(½ ln det R)/dt = tr L + b.T, K of positive type keeps R possible. Its first forgetting is <Y [Y - X (b.X)]>, Y the push on a trio.
+**Outcome.** The exact start is confirmed on nets. Closed with "the disturbers stay as long as the trio", the energy handed over is within 7% on six settled nets; whole-memory pairs miss by 15 to 22% on the four compared.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Pairs alone, harmless carrying, exact first slope: two of three" holds for frozen copies, not for averages with a trio memory. "Forgetting is a force's average with itself": a slaved swirl then gets a third.
+**What it taught.** (1) Possible R needs a sign on the trio's memory, not a system behind it. (2) Slow riding cancels only among neighbouring trios. (3) The proof and the slaved swirl pull at one term, X(b.X).
+(`push/trio-memory/page.md`; goes to a judge.)

@@ -1,0 +1,16 @@
+gauss 0 possible to t=4.0 least eigenvalue 1.98e-01, least ln det gain 4.18e-04, energy made by trio 3e-16
+gauss 1 possible to t=4.0 least eigenvalue 1.81e-01, least ln det gain 1.71e-03, energy made by trio 8e-16
+gauss 2 possible to t=4.0 least eigenvalue 6.19e-02, least ln det gain 2.15e-02, energy made by trio 9e-16
+gauss 3 possible to t=4.0 least eigenvalue 2.25e-01, least ln det gain 2.17e-03, energy made by trio 6e-16
+cos 0 possible to t=4.0 least eigenvalue 7.71e-02, least ln det gain 4.18e-04, energy made by trio 3e-16
+cos 1 possible to t=4.0 least eigenvalue 5.08e-02, least ln det gain 1.71e-03, energy made by trio 9e-16
+cos 2 possible to t=4.0 least eigenvalue 1.26e-02, least ln det gain 2.15e-02, energy made by trio 3e-15
+cos 3 possible to t=4.0 least eigenvalue 4.94e-02, least ln det gain 2.17e-03, energy made by trio 9e-16
+last 0 possible to t=4.0 least eigenvalue 2.24e-01, least ln det gain 4.18e-04, energy made by trio 4e-16
+last 1 possible to t=4.0 least eigenvalue 1.89e-01, least ln det gain 1.71e-03, energy made by trio 9e-16
+last 2 possible to t=4.0 least eigenvalue 4.54e-02, least ln det gain 2.15e-02, energy made by trio 9e-16
+last 3 possible to t=4.0 least eigenvalue 1.17e-01, least ln det gain 2.17e-03, energy made by trio 8e-16
+step 0 EMPTY at t=3.44 0.0021869182967868294
+step 1 EMPTY at t=3.28 0.004110586936435237
+step 2 EMPTY at t=2.20 0.0016233012515092446
+step 3 EMPTY at t=3.25 0.0013354499835204758

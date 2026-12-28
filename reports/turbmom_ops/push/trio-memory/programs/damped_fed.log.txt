@@ -1,0 +1,9 @@
+damping 1.0 net 0 c 0.10 exact E0 0.0005 | E0 over exact: force 0.29, start 0.99, none 1.00
+damping 1.0 net 1 c 0.10 exact E0 0.0059 | E0 over exact: force 0.29, start 1.02, none 1.06
+damping 1.0 net 2 c 0.10 exact E0 0.0095 | E0 over exact: force no solution at c=0.03, start 1.02, none 1.07
+damping 5.0 net 0 c 0.22 exact E0 0.0001 | E0 over exact: force no solution at c=0.15, start 0.99, none 1.00
+damping 5.0 net 1 c 0.22 exact E0 0.0014 | E0 over exact: force no solution at c=0.15, start 1.03, none 1.04
+damping 5.0 net 2 c 0.22 exact E0 0.0022 | E0 over exact: force no solution at c=0.15, start 1.04, none 1.06
+damping 25.0 net 0 c 0.50 exact E0 0.0000 | E0 over exact: force 0.32, start 0.99, none 0.99
+damping 25.0 net 1 c 0.50 exact E0 0.0003 | E0 over exact: force 0.25, start 1.02, none 1.03
+damping 25.0 net 2 c 0.50 exact E0 0.0005 | E0 over exact: force no solution at c=0.17, start 1.02, none 1.03

@@ -1,0 +1,56 @@
+# Three laws for T on a net of six: force (forgetting = force's average with itself, Phi0), start (exact start: Phi0 less the out-of-balance part), whole matrices.
+# (i) settled nets as in settle.py; (ii) swirl 0 damped ten to fifty times faster than its pushers and not stirred: do slow pushers feed it?
+import sys
+from settle import *
+from scipy.optimize import root as rf
+def parts(A,E):
+    u=Z*np.sqrt(E); n=bil(A,u,u); x=X(u)
+    Y=np.stack([n[:,a]*u[:,b]*u[:,c]+u[:,a]*n[:,b]*u[:,c]+u[:,a]*u[:,b]*n[:,c] for a,b,c in TR],1)
+    q=np.stack([np.ones(len(u))]+[u[:,i]*u[:,j] for i in range(6) for j in range(i,6)],1); g=(q*Wt[:,None]).T
+    S=Wt@Y; Yq=Y-q@np.linalg.solve(g@q,g@Y); R3=np.array([E[a]*E[b]*E[c] for a,b,c in TR]); w=Wt[:,None]
+    return R3,S,(Yq*w).T@Yq,(Yq*w*(x@(S/R3))[:,None]).T@x
+def law(A,E,n,c,kind):
+    R3,S,P,Ex=parts(A,E); r=np.sqrt(R3); N=np.diag([sum(n[i] for i in t) for t in TR]); M=c*c*(P-(Ex if kind=='start' else 0))/np.outer(r,r)
+    Th=np.linalg.inv(N)
+    m=root(M) if kind=='force' else None
+    for _ in range(400):
+        Tn=np.linalg.inv(N+(m@Th@m if kind=='force' else M@Th))
+        if abs(Tn-Th).max()<1e-11: break
+        Th=.7*Th+.3*Tn
+    else: return S*np.nan
+    return c*r*(Th@(S/r))
+def solve(A,n,F0,Q,c,f):          # Q=stirring strength/2 per swirl: n E = Q + c sum A T
+    y=np.log(F0)
+    for cc in np.linspace(c/6,c,6):
+        def g(y):
+            T=f(A,np.exp(y),n,cc); return n*np.exp(y)-Q-cc*np.array([sum(A[t,a]*T[t] for t in range(4) if a in TR[t]) for a in range(6)])
+        try: so=rf(g,y,options=dict(xtol=1e-7))
+        except Exception as e: return None,cc
+        y=so.x
+        if not np.all(np.isfinite(so.fun)) or abs(so.fun).max()>1e-5: return None,cc
+    return np.exp(y),c
+def sim(A,n,Q,c,seed,M=2000,dt=.01,t0=10,t1=40):
+    r=np.random.default_rng(seed); F=Q/n; u=r.normal(size=(M,6))*np.sqrt(F); e=np.exp(-n*dt); q=np.sqrt(F*(1-e*e)); acc=[]; g=lambda u:c*bil(A,u,u)
+    for s in range(int(t1/dt)):
+        k=g(u); v=(u+dt*k)*e; u=u*e+dt/2*(k*e+g(v))+q*r.normal(size=u.shape)
+        if s*dt>t0 and s%20==0: acc.append((u*u).mean(0))
+    return np.mean(acc,0)
+if __name__=="__main__":
+    fs={k:(lambda *x,k=k:law(*x,k)) for k in('force','start')}; fs['none']=lambda *x:transfer(*x,'none')
+    if sys.argv[1]=='nets':
+        for c in(1.,3.):
+            for s in range(3):
+                A,r=net(s); n=np.ones(6)*.5; F=np.array([2.,.3,.3,1.,.3,.3]); hf=lambda E:np.abs(n*(F-E)).sum()/2
+                x=hf(sim(A,n,n*F,c,s,t1=40 if c<2 else 30)); o=[]
+                for k,f in fs.items():
+                    E,cc=solve(A,n,F,n*F,c,f); o.append("%s %+.0f%%"%(k,100*(hf(E)/x-1)) if E is not None else "%s no solution at c=%.1f"%(k,cc))
+                print("net",s,"c",c,"exact h %.3f"%x,"|",", ".join(o),flush=True)
+    else:
+        for d in(float(sys.argv[2]),):
+            for s in range(3):
+                A,r=net(s); n=np.array([d,.1,.1,.1,.1,.1]); F=np.array([1e-6,1,1,1,1,1.]); Q=n*F; c=.1*d**.5
+                ex=sim(A,n,Q,c,s,M=1500,t0=20,t1=60); o=[]
+                F0=F.copy(); F0[0]=.01
+                for k,f in fs.items():
+                    E,cc=solve(A,n,F0,Q,c,f); o.append("%s %.2f"%(k,E[0]/ex[0]) if E is not None else "%s no solution at c=%.2f"%(k,cc))
+                print("damping",d,"net",s,"c %.2f"%c,"exact E0 %.4f"%ex[0],"| E0 over exact:",", ".join(o),flush=True)

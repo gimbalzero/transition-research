@@ -1,0 +1,6 @@
+net 0 c 1.0 exact h 0.098 | force -3%, start -2%, none +36%
+net 1 c 1.0 exact h 0.182 | force -6%, start +2%, none +35%
+net 2 c 1.0 exact h 0.256 | force -6%, start +3%, none +37%
+net 0 c 3.0 exact h 0.147 | force +0%, start +0%, none +21%
+net 1 c 3.0 exact h 0.335 | force +5%, start +7%, none +49%
+net 2 c 3.0 exact h 0.441 | force +5%, start +6%, none +32%

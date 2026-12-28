@@ -1,0 +1,54 @@
+# Checks the exact start of the exchange on a net of six (4 trios, tetrahedron): T=<X> from a Gaussian start.
+# X_t=u_a u_b u_c.  du_a/dt=-n_a u_a + c sum_t A^t_a u_b u_c, sum_a A^t_a=0 (no stirring in this file).
+import numpy as np, itertools
+TR=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+gx,gw=np.polynomial.hermite_e.hermegauss(6); gw=gw/gw.sum()
+Z=np.array(list(itertools.product(gx,repeat=6))); Wt=np.prod(np.array(list(itertools.product(gw,repeat=6))),1)
+def net(seed):
+    r=np.random.default_rng(seed); A=np.zeros((4,6))
+    for t,a in enumerate(TR):
+        v=r.normal(size=3); v-=v.mean(); v/=np.sqrt((v**2).sum()); A[t,list(a)]=v
+    return A,r
+def bil(A,u,v):                      # symmetric quadratic part, B(u,u)=swirl on swirl
+    o=np.zeros_like(u)
+    for t,(a,b,c) in enumerate(TR):
+        for i,j,k in((a,b,c),(b,a,c),(c,a,b)): o[:,i]+=A[t,i]*.5*(u[:,j]*v[:,k]+v[:,j]*u[:,k])
+    return o
+def X(u): return np.stack([u[:,a]*u[:,b]*u[:,c] for a,b,c in TR],1)
+def stat(A,E):                       # R3, source S=R3 b, and Phi0=<Xdot Q Xdot> (swirl part), by exact quadrature
+    u=Z*np.sqrt(E); n=bil(A,u,u)
+    Y=np.stack([n[:,a]*u[:,b]*u[:,c]+u[:,a]*n[:,b]*u[:,c]+u[:,a]*u[:,b]*n[:,c] for a,b,c in TR],1)
+    S=Wt@Y
+    q=[np.ones(len(u))]+[u[:,i]*u[:,j] for i in range(6) for j in range(i,6)]
+    q=np.stack(q,1); g=(q*Wt[:,None]).T
+    Yq=Y-q@np.linalg.solve(g@q,g@Y)
+    R3=np.array([E[a]*E[b]*E[c] for a,b,c in TR])
+    return R3,S,(Yq*Wt[:,None]).T@Yq
+if __name__=="__main__":
+    from math import factorial as f
+    print("third time derivative of T at a Gaussian start, no loss; exact | exact kernel | force with itself, all trios | same, diagonal only | pairs (DIA loss)")
+    for s in range(3):
+        A,r=net(s); E=r.uniform(.5,2,6)
+        d=[Z*np.sqrt(E)]             # Taylor coefficients of u
+        for m in range(3): d.append(sum(bil(A,d[i],d[m-i]) for i in range(m+1))/(m+1))
+        ex=np.zeros(4)
+        for i,j in itertools.product(range(4),repeat=2):
+            k=3-i-j
+            if k>=0: ex+=6*(Wt@np.stack([d[i][:,a]*d[j][:,b]*d[k][:,c] for a,b,c in TR],1))
+        R3,S,P=stat(A,E); b=S/R3
+        # T(t)=int_0^t K(t,s)b(s)ds; K=R3(s)-(t-s)^2/2 Phi0; S[R(s)] to second order in s
+        R2=np.array([sum(2*A[t,a]*S[t] for t in range(4) if a in TR[t]) for a in range(6)])  # R''(0)
+        def src(E): return np.array([A[t,a]*E[b_]*E[c]+A[t,b_]*E[a]*E[c]+A[t,c]*E[a]*E[b_] for t,(a,b_,c) in enumerate(TR)])
+        h=1e-4; dS=(src(E+h*R2)-src(E-h*R2))/(2*h)
+        # pair closure: each leg's answer starts as 1-lam_a a^2/2, lam_a=-(sum over trios of A_a(A_b E_c+A_c E_b))
+        lam=np.zeros(6)
+        for t,tr in enumerate(TR):
+            for a in tr:
+                b_,c=[x for x in tr if x!=a]; lam[a]-=A[t,a]*(A[t,b_]*E[c]+A[t,c]*E[b_])
+        # C=G R(s) for the legs: every leg carries its own loss
+        di=dS-np.array([sum(lam[a] for a in tr) for tr in TR])*S
+        u=Z*np.sqrt(E); n=bil(A,u,u); x=X(u)      # out-of-balance part: <(Q Xdot_t)(b.X)^2>
+        Y=np.stack([n[:,a]*u[:,b_]*u[:,c]+u[:,a]*n[:,b_]*u[:,c]+u[:,a]*u[:,b_]*n[:,c] for a,b_,c in TR],1)
+        q=np.stack([np.ones(len(u))]+[u[:,i]*u[:,j] for i in range(6) for j in range(i,6)],1); g=(q*Wt[:,None]).T
+        Yq=Y-q@np.linalg.solve(g@q,g@Y); extra=(Wt*(x@b)**2)@Yq
+        for n,v in(("exact",ex),("kernel",dS-P@b+extra),("whole",dS-P@b),("diag",dS-np.diag(P)*b),("pairs",di)): print(s,n,np.round(v,5))

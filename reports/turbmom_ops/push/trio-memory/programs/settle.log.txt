@@ -1,0 +1,6 @@
+net 0 c 1.0 memory left [0.4  0.41 0.49 0.5 ] exact h 0.0987, draws' spread of mean 3.1% | whole -4.0%, diag -4.0%, likeown -2.3%, twotrios +1.5%, pairs +19.5%, none +34.8% (unsettled 2e-04) 21s
+net 1 c 1.0 memory left [0.46 0.58 0.52 0.63] exact h 0.1824, draws' spread of mean 1.1% | whole -6.5%, diag -4.8%, likeown -1.9%, twotrios +1.6%, pairs +22.1%, none +35.0% 10s
+net 2 c 1.0 memory left [0.58 0.56 0.63 0.65] exact h 0.2574, draws' spread of mean 0.4% | whole -6.5%, diag -2.8%, likeown +0.1%, twotrios +3.5%, pairs +19.0%, none +35.9% 10s
+net 0 c 3.0 memory left [0.16 0.17 0.21 0.21] exact h 0.1469, draws' spread of mean 4.2% | whole -20.3% (unsettled 3e-01), diag -31.2% (unsettled 3e-01), likeown -23.9% (unsettled 3e-01), twotrios +29.0% (unsettled 4e-01), pairs +nan% (unsettled nan), none +nan% (unsettled nan) 72s
+net 1 c 3.0 memory left [0.21 0.26 0.23 0.29] exact h 0.3377, draws' spread of mean 0.1% | whole +4.1% (unsettled 1e-05), diag -3.9% (unsettled 2e-01), likeown -3.0% (unsettled 2e-01), twotrios -0.7% (unsettled 3e-01), pairs +nan% (unsettled nan), none +nan% (unsettled nan) 70s
+net 2 c 3.0 memory left [0.26 0.24 0.31 0.31] exact h 0.4459, draws' spread of mean 0.2% | whole +4.1%, diag +23.1% (unsettled 3e-01), likeown +30.3% (unsettled 4e-01), twotrios +37.8% (unsettled 4e-01), pairs +84.6% (unsettled 5e-01), none +nan% (unsettled nan) 71s

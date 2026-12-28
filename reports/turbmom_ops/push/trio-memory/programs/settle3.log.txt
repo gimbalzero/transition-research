@@ -1,0 +1,5 @@
+net 0 c 3 exact h 0.1428 spread 4.2% | whole +3.3% 12s
+net 0 c 3 exact h 0.1428 spread 4.2% | diag +3.2% 15s
+net 0 c 3 exact h 0.1428 spread 4.2% | twotrios +6.0% 17s
+net 0 c 3 exact h 0.1428 spread 4.2% | none +25.0% 19s
+net 0 c 3 exact h 0.1428 spread 4.2% | pairs +14.9% 22s

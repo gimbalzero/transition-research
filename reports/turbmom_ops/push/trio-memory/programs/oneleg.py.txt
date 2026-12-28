@@ -1,0 +1,9 @@
+# By hand, checked by quadrature: swirl u, u'=-d u+g v w (many lasting pushers: n=g sum v w taken Gaussian, strength F).
+# exact R=F/d^2 ; force law: 1/th=d+mu th, mu=2F/R ; start law: mu=2F/R-2F/R=0
+import numpy as np
+for d in(.1,1,10,100):
+    F=1.; lo,hi=1e-12,1e12                       # balance d R=F th(R)
+    th=lambda R:(-d+np.sqrt(d*d+8*F/R))/(4*F/R)
+    for _ in range(200):
+        m=np.sqrt(lo*hi); lo,hi=(m,hi) if F*th(m)>d*m else (lo,m)
+    print("d",d,"force law R/exact %.4f"%(lo*d*d/F))

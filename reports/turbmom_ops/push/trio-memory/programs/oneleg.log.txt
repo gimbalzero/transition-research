@@ -1,0 +1,4 @@
+d 0.1 force law R/exact 0.3333
+d 1 force law R/exact 0.3333
+d 10 force law R/exact 0.3333
+d 100 force law R/exact 0.3333

@@ -1,0 +1,17 @@
+# settle.py's laws at stronger exchange, the energy balance solved by a root finder followed up in c
+import sys
+from settle import *
+from scipy.optimize import root as rf
+s=int(sys.argv[1]); cs=[1,1.5,2,2.5,3]
+A,r=net(s); n=np.ones(6)*.5; F=np.array([2.,.3,.3,1.,.3,.3]); t=time.time(); hf=lambda E:np.abs(n*(F-E)).sum()/2
+ex=np.array([exact(A,n,F,3.,100*s+j,M=1000,t1=38,dt=.005)[0] for j in range(3)]); x=hf(ex.mean(0)); sp=np.std([hf(e) for e in ex],ddof=1)/np.sqrt(3)/x
+fs=dict(whole=lambda *x:transfer(*x,'whole'),diag=lambda *x:transfer(*x,'diag'),twotrios=lambda *x:other(*x,2,h=.03,na=130),none=lambda *x:transfer(*x,'none'),pairs=lambda *x:pairsT(*x,h=.04,na=90)[0])
+out=[]
+for k,f in fs.items():
+    y=np.log(F)
+    for c in cs:
+        g=lambda y:n*(F-np.exp(y))+c*np.array([sum(A[t,a]*T[t] for t in range(4) if a in TR[t]) for a in range(6)]) if (T:=f(A,np.exp(y),n,c)) is not None else 0
+        so=rf(g,y,options=dict(xtol=1e-6)); y=so.x
+        if abs(so.fun).max()>1e-4: break
+    out.append("%s %+.1f%%"%(k,100*(hf(np.exp(y))/x-1)) if abs(so.fun).max()<1e-4 else k+" no solution found, c=%g"%c)
+    print("net",s,"c 3 exact h %.4f spread %.1f%% |"%(x,100*sp),out[-1],"%.0fs"%(time.time()-t),flush=True)
