@@ -1,0 +1,30 @@
+"""energy conservation of the exchange, and a check of the C lists, in numpy"""
+import numpy as np,sys,itertools
+import run
+n=run.net('S',True)
+for course,M in (('none',4),('d',4),('lt1.2',3)):
+    run.write(n,course,'chk.in');f=open('chk.in','rb');hd=np.fromfile(f,'i4',10);ns,np_,nl,n0,n1,n2,n3,n4,n5,npp=hd
+    q=np.fromfile(f,'f8',ns+np_)
+    T3=np.dtype([('t','i4'),('a','i4'),('b','i4'),('pad','i4'),('cr','f8'),('ci','f8')]);T2=np.dtype([('t','i4'),('a','i4'),('cr','f8'),('ci','f8')])
+    np.fromfile(f,T2,nl);L=[np.fromfile(f,T3,m) for m in (n0,n1,n2,n3,n4,n5)];pa=np.fromfile(f,'i4',npp);pb=np.fromfile(f,'i4',npp)
+    rng=np.random.default_rng(1)
+    phi=np.zeros((M,M,M))
+    for i,j,k in itertools.combinations_with_replacement(range(M),3):
+        s=rng.choice([-1,1])/M
+        for p in set(itertools.permutations((i,j,k))): phi[p]=s
+    S=rng.standard_normal(ns)+1j*rng.standard_normal(ns);P=rng.standard_normal((M,np_))+1j*rng.standard_normal((M,np_))
+    S2=np.r_[S,S.conj()];P2=np.concatenate([P,P.conj()],1)
+    oS=np.zeros(ns,complex);oP=np.zeros((M,np_),complex);c=lambda e:e['cr']+1j*e['ci']
+    ss_s,pp_s,sp_s,ss_p,sp_p,pp_p=L
+    np.add.at(oS,ss_s['t'],c(ss_s)*S2[ss_s['a']]*S2[ss_s['b']])
+    for i in range(M):
+        np.add.at(oS,pp_s['t'],c(pp_s)*P2[i,pp_s['a']]*P2[i,pp_s['b']]/M)
+        np.add.at(oS,sp_s['t'],c(sp_s)*S2[sp_s['a']]*P2[i,sp_s['b']]/M)
+        np.add.at(oP[i],ss_p['t'],c(ss_p)*S2[ss_p['a']]*S2[ss_p['b']])
+        np.add.at(oP[i],sp_p['t'],c(sp_p)*S2[sp_p['a']]*P2[i,sp_p['b']])
+        PR=np.einsum('ijk,ja,ka->a',phi[i:i+1].repeat(1,0),P2[:,pa[pp_p['a']]],P2[:,pb[pp_p['a']]]) if False else None
+        v=np.einsum('jk,je,ke->e',phi[i],P2[:,pa[pp_p['a']]],P2[:,pb[pp_p['a']]])
+        np.add.at(oP[i],pp_p['t'],c(pp_p)*v)
+    rate=np.real(np.vdot(S,oS))+np.real(np.vdot(P,oP))/M
+    size=np.abs(S*oS).sum()+np.abs(P*oP).sum()/M
+    print(course,M,'ns',ns,'np',np_,'energy rate/size %.1e'%(rate/size))

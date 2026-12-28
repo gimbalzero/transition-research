@@ -1,0 +1,11 @@
+import re,glob,numpy as np,collections
+d=collections.defaultdict(list)
+for f in sorted(glob.glob('runs*.log')):
+    for l in open(f):
+        m=re.match(r'f_([SU]\d)_(\S+?)_M(\d+)(A|B|An)_s(\d+)_h(\S+) .*?uv (\S+?)\+-\S+ E (\S+?)\+-\S+(?: Ed (\S+?)\+-)?',l)
+        if not m: continue
+        c,course,M,v,s,h,uv,E,Ed=m.groups()
+        d[(c,course,int(M),v)].append((float(uv),float(E),float(Ed or 0)))
+for k in sorted(d):
+    a=np.array(d[k]);n=len(a)
+    print(k,n,'uv %.3f'%a[:,0].mean(),('+-%.3f'%(a[:,0].std(ddof=1)/n**.5) if n>1 else ''),'E %.2f Ed %.3f'%(a[:,1].mean(),a[:,2].mean()))

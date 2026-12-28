@@ -1,0 +1,71 @@
+/* Draws of a course (shared swirls S) with passengers P held in M copies.  M=1: the exact flow.
+   M>1: passenger-passenger exchange through a random symmetric sign tensor phi_ijl/M (independent of wave numbers);
+   S is pushed by the copy average. args: in M phiseed h burn run nbatch seed every out */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+#define LN 8
+typedef double V[LN] __attribute__((aligned(64)));
+typedef struct{V r,i;}Z;
+static int ns,np,M;static double*phi;
+typedef struct{int t,a,b;double cr,ci;}T3;typedef struct{int t,a;double cr,ci;}T2;
+static int nl,n0,n1,n2,n3,n4,n5,nq,no;static T2*lin;static T3*ss_s,*pp_s,*sp_s,*ss_p,*sp_p;
+static int*pa,*pb;static int npp;static T3*pp_p;   /* t = passenger mode, a = pair index */
+static uint64_t s0[LN],s1[LN];
+static void uni(double*r){for(int l=0;l<LN;l++){uint64_t a=s0[l],b=s1[l];s0[l]=b;a^=a<<23;s1[l]=a^b^(a>>17)^(b>>26);r[l]=((s1[l]+b)>>12)*0x1.0p-52+0x1.0p-53;}}
+static void nor(double*a,double*b){V u,v;uni(u);uni(v);for(int l=0;l<LN;l++){double r=sqrt(-2*log(u[l])),t=6.283185307179586*v[l];a[l]=r*cos(t);b[l]=r*sin(t);}}
+#define FL for(int l=0;l<LN;l++)
+static inline void mac(Z*restrict y,const Z*a,const Z*b,double cr,double ci){FL{double pr=a->r[l]*b->r[l]-a->i[l]*b->i[l],pi=a->r[l]*b->i[l]+a->i[l]*b->r[l];y->r[l]+=cr*pr-ci*pi;y->i[l]+=cr*pi+ci*pr;}}
+static Z*S2,*P2,*Fm,*PR;static char*need;
+static void rhs(const Z*x,Z*o,int ntot){
+ memset(o,0,ntot*sizeof(Z));
+ for(int i=0;i<ns;i++){S2[i]=x[i];FL{S2[ns+i].r[l]=x[i].r[l];S2[ns+i].i[l]=-x[i].i[l];}}
+ for(int c=0;c<M;c++)for(int m=0;m<np;m++){const Z*s=x+ns+c*np+m;P2[c*2*np+m]=*s;Z*d=P2+c*2*np+np+m;FL{d->r[l]=s->r[l];d->i[l]=-s->i[l];}}
+ for(int e=0;e<nl;e++){Z*y=o+lin[e].t;const Z*a=x+lin[e].a;double cr=lin[e].cr,ci=lin[e].ci;FL{y->r[l]+=cr*a->r[l]-ci*a->i[l];y->i[l]+=cr*a->i[l]+ci*a->r[l];}}
+ for(int e=0;e<n0;e++)mac(o+ss_s[e].t,S2+ss_s[e].a,S2+ss_s[e].b,ss_s[e].cr,ss_s[e].ci);
+ for(int c=0;c<M;c++){const Z*P=P2+c*2*np;Z*Y=o+ns+c*np;
+  for(int e=0;e<n1;e++)mac(o+pp_s[e].t,P+pp_s[e].a,P+pp_s[e].b,pp_s[e].cr/M,pp_s[e].ci/M);
+  for(int e=0;e<n2;e++)mac(o+sp_s[e].t,S2+sp_s[e].a,P+sp_s[e].b,sp_s[e].cr/M,sp_s[e].ci/M);
+  for(int e=0;e<n3;e++)mac(Y+ss_p[e].t,S2+ss_p[e].a,S2+ss_p[e].b,ss_p[e].cr,ss_p[e].ci);
+  for(int e=0;e<n4;e++)mac(Y+sp_p[e].t,S2+sp_p[e].a,P+sp_p[e].b,sp_p[e].cr,sp_p[e].ci);}
+ if(!n5)return;
+ if(M==1){for(int e=0;e<n5;e++){int p=pp_p[e].a;mac(o+ns+pp_p[e].t,P2+pa[p],P2+pb[p],pp_p[e].cr,pp_p[e].ci);}return;}
+ /* Fm[a][i][l'] = sum_j phi_ijl' u^j_a */
+ for(int a=0;a<2*np;a++){if(!need[a])continue;Z*F=Fm+(size_t)a*M*M;memset(F,0,sizeof(Z)*M*M);
+  for(int i=0;i<M;i++)for(int k=0;k<M;k++){Z*y=F+i*M+k;for(int j=0;j<M;j++){double f=phi[(i*M+j)*M+k];const Z*u=P2+j*2*np+a;FL{y->r[l]+=f*u->r[l];y->i[l]+=f*u->i[l];}}}}
+ for(int p=0;p<npp;p++){const Z*F=Fm+(size_t)pa[p]*M*M;for(int i=0;i<M;i++){Z*y=PR+(size_t)p*M+i;memset(y,0,sizeof(Z));for(int k=0;k<M;k++)mac(y,F+i*M+k,P2+k*2*np+pb[p],1,0);}}
+ for(int e=0;e<n5;e++){const Z*P=PR+(size_t)pp_p[e].a*M;double cr=pp_p[e].cr,ci=pp_p[e].ci;for(int i=0;i<M;i++){Z*y=o+ns+i*np+pp_p[e].t;const Z*a=P+i;FL{y->r[l]+=cr*a->r[l]-ci*a->i[l];y->i[l]+=cr*a->i[l]+ci*a->r[l];}}}
+}
+int main(int argc,char**v){
+ FILE*f=fopen(v[1],"rb");M=atoi(v[2]);uint64_t ps=atol(v[3]);double h=atof(v[4]);long burn=llround(atof(v[5])/h),run=llround(atof(v[6])/h);int nb=atoi(v[7]);uint64_t sd=atol(v[8]);int every=atoi(v[9]);
+ int hd[10];if(fread(hd,4,10,f)!=10)return 1;ns=hd[0];np=hd[1];nl=hd[2];n0=hd[3];n1=hd[4];n2=hd[5];n3=hd[6];n4=hd[7];n5=hd[8];npp=hd[9];
+ double*q=malloc(8*(ns+np));if(fread(q,8,ns+np,f)!=ns+np)return 2;
+ #define RD(p,T,n) p=malloc(sizeof(T)*((n)+1));if(fread(p,sizeof(T),n,f)!=(size_t)(n))return 3;
+ T2*lin0;RD(lin0,T2,nl) RD(ss_s,T3,n0) RD(pp_s,T3,n1) RD(sp_s,T3,n2) RD(ss_p,T3,n3) RD(sp_p,T3,n4) RD(pp_p,T3,n5) RD(pa,int,npp) RD(pb,int,npp)
+ if(fread(&no,4,1,f)!=1)return 4;int*oi=malloc(16L*no);double*ow=malloc(16L*no);if(fread(oi,16,no,f)!=no||fread(ow,16,no,f)!=no)return 5; /* oi: obs,isP,a,b */
+ int ntot=ns+M*np;
+ /* linear list in global modes */
+ lin=malloc(sizeof(T2)*(size_t)nl*M+1);{int m=0;for(int e=0;e<nl;e++){if(lin0[e].t<ns)lin[m++]=lin0[e];else for(int c=0;c<M;c++){T2 z=lin0[e];z.t+=c*np;z.a+=c*np;lin[m++]=z;}}nl=m;}
+ phi=malloc(8L*M*M*M);{uint64_t z=ps*0x9E3779B97F4A7C15ULL+7;for(int i=0;i<M;i++)for(int j=i;j<M;j++)for(int k=j;k<M;k++){z+=0x9E3779B97F4A7C15ULL;uint64_t y=z;y=(y^(y>>30))*0xBF58476D1CE4E5B9ULL;y=(y^(y>>27))*0x94D049BB133111EBULL;y^=y>>31;double s=(y&1)?1.0/M:-1.0/M;int id[6][3]={{i,j,k},{i,k,j},{j,i,k},{j,k,i},{k,i,j},{k,j,i}};for(int t=0;t<6;t++)phi[(id[t][0]*M+id[t][1])*M+id[t][2]]=s;}}
+ if(getenv("DIST")){for(int i=0;i<M;i++)for(int j=0;j<M;j++)for(int k=0;k<M;k++){double*f=phi+(i*M+j)*M+k;if(i==j||j==k||i==k)*f=0;else *f*=M/sqrt((double)(M-1)*(M-2));}}
+ if(getenv("DIAG")){memset(phi,0,8L*M*M*M);for(int i=0;i<M;i++)phi[(i*M+i)*M+i]=1;}
+ need=calloc(2*np+1,1);for(int p=0;p<npp;p++)need[pa[p]]=1;
+ #define AL(n) aligned_alloc(64,((size_t)(n)+1)*sizeof(Z))
+ Z*x=AL(ntot),*k1=AL(ntot),*k2=AL(ntot),*k3=AL(ntot),*k4=AL(ntot),*y=AL(ntot);S2=AL(2*ns);P2=AL((size_t)M*2*np);Fm=AL((size_t)2*np*M*M);PR=AL((size_t)npp*M);
+ {uint64_t z=sd*0x9E3779B97F4A7C15ULL+12345;for(int l=0;l<LN;l++)for(int k=0;k<2;k++){z+=0x9E3779B97F4A7C15ULL;uint64_t u=z;u=(u^(u>>30))*0xBF58476D1CE4E5B9ULL;u=(u^(u>>27))*0x94D049BB133111EBULL;u^=u>>31;if(k)s1[l]=u;else s0[l]=u;}}
+ for(int i=0;i<ntot;i++){nor(x[i].r,x[i].i);FL{x[i].r[l]*=getenv("AMP")?atof(getenv("AMP")):.05;x[i].i[l]*=getenv("AMP")?atof(getenv("AMP")):.05;}}
+ int nobs=0;for(int e=0;e<no;e++)if(oi[4*e]+1>nobs)nobs=oi[4*e]+1;double*m=calloc(nobs,8);long cnt=0,per=run/nb;
+ for(long s=-burn;s<per*nb;s++){
+  #define NOISE for(int i=0;i<ntot;i++){double qq=q[i<ns?i:ns+(i-ns)%np];if(qq>0){V a,b;nor(a,b);double u=sqrt(qq*h/4);FL{x[i].r[l]+=u*a[l];x[i].i[l]+=u*b[l];}}}
+  #define ST(d,k,c) for(int i=0;i<ntot;i++)FL{d[i].r[l]=x[i].r[l]+(c)*k[i].r[l];d[i].i[l]=x[i].i[l]+(c)*k[i].i[l];}
+  NOISE rhs(x,k1,ntot);ST(y,k1,h/2);rhs(y,k2,ntot);ST(y,k2,h/2);rhs(y,k3,ntot);ST(y,k3,h);rhs(y,k4,ntot);
+  for(int i=0;i<ntot;i++)FL{x[i].r[l]+=h/6*(k1[i].r[l]+2*k2[i].r[l]+2*k3[i].r[l]+k4[i].r[l]);x[i].i[l]+=h/6*(k1[i].i[l]+2*k2[i].i[l]+2*k3[i].i[l]+k4[i].i[l]);} NOISE
+  if(s>=0){
+   if(s%every==0){cnt++;for(int e=0;e<no;e++){int o=oi[4*e],isp=oi[4*e+1],a=oi[4*e+2],b=oi[4*e+3];double wr=ow[2*e],wi=ow[2*e+1],t=0;
+      for(int c=0;c<(isp?M:1);c++){const Z*p=x+(isp?ns+c*np+a:a),*r=x+(isp?ns+c*np+b:b);double u=0;FL{double pr=p->r[l]*r->r[l]+p->i[l]*r->i[l],pi=p->i[l]*r->r[l]-p->r[l]*r->i[l];u+=wr*pr-wi*pi;}t+=u/(isp?M:1);}
+      m[o]+=t/LN;}}
+   if((s+1)%per==0){for(int i=0;i<nobs;i++){printf("%.9g ",m[i]/cnt);m[i]=0;}printf("\n");fflush(stdout);cnt=0;}}
+ }
+ return 0;}

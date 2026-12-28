@@ -1,0 +1,6 @@
+import numpy as np,subprocess,run,sys
+n=run.net('S',False);n.L[:]=0;n.q[:]=0
+for course,M in (('all',1),('none',4),('lt1.2',3)):
+    run.write(n,course,'chk2.in')
+    r=subprocess.run(['./cp','chk2.in',str(M),'1','0.01','0','40','8','1','500','x'],capture_output=True,text=True,check=True)
+    print(course,M,[l.split()[1] for l in r.stdout.strip().split('\n')])
