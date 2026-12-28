@@ -1,5 +1,8 @@
-"""march_run.py Re_tau dt T_memory T_end E0 Ubulk_start outfile [nv]   (Ubulk_start 0: the laminar mean)
-Start: Gaussian swirls, the same shape for every run, scaled to E0; no past.  Resumes from outfile.npz."""
+"""march_run.py Re_tau dt T_memory T_end E0 Ubulk_start outfile [nv [A|B|C]]   (Ubulk_start 0: the laminar mean)
+Start: Gaussian swirls scaled to E0; no past.  Resumes from outfile.npz.  A, B, C: the three starts of
+push/walls-by-copies/lines.md, given here as averages (E0 and the mean as there; E0, Ubulk_start arguments not used):
+A every motion of every wave alike, E 10, laminar mean;  B the k_x = 0 wall-normal motions, E 3, with 1% of it spread over the
+rest (the 1% is mine), laminar mean;  C as A with E 30 and mean 0.3 (Re/2)(1 - y^8)."""
 import sys, time, os
 exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
 import numpy as np
@@ -8,18 +11,28 @@ sys.path.insert(0, str(walls.ROOT / 'tools'))
 from b1d_row_guard import RowGuard
 Re, dt, Tm, T, E0, Ub0 = map(float, sys.argv[1:7]); file = sys.argv[7]; nv = int(sys.argv[8]) if len(sys.argv) > 8 else 6
 assert Re < 100
+start = sys.argv[9] if len(sys.argv) > 9 else None
+if start: E0 = dict(A=10., B=3., C=30.)[start]
 nu = 1 / Re
 net = walls.Net(1.0, 2.0, 2, 2, nv, nv, quarter=True); net.drop()
 blocks = [np.where(net.par == p)[0] for p in (1, -1)]
 C0 = [np.array([np.diag(np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.exp(-.02 * (ib % nv))) for k in range(net.K)]) + 0j for ib in blocks]
 f = E0 / sum(2 * np.real(np.einsum('k,kaa->', net.mult, c)) for c in C0); C0 = [c * f for c in C0]
+if start:
+    C0 = [np.array([np.eye(len(ib)) for k in range(net.K)]) + 0j for ib in blocks]
+    if start == 'B':
+        rolls = [np.array([np.diag((ib < nv).astype(float)) if net.hv[k][0] == 0 else 0 * np.eye(len(ib)) for k in range(net.K)]) + 0j for ib in blocks]
+        tot = lambda X: sum(2 * np.real(np.einsum('k,kaa->', net.mult, c)) for c in X)
+        C0 = [2.97 * r / tot(rolls) + .03 * (c - r) / tot([c_ - r_ for c_, r_ in zip(C0, rolls)]) for c, r in zip(C0, rolls)]
+    f = E0 / sum(2 * np.real(np.einsum('k,kaa->', net.mult, c)) for c in C0); C0 = [c * f for c in C0]
 mean = mc.Mean(net, nu, dt)
-if Ub0 == 0: U0 = .5 * Re * (1 - net.yL ** 2)
+if start: U0 = (.3 if start == 'C' else 1.0) * .5 * Re * (1 - net.yL ** (8 if start == 'C' else 2))
+elif Ub0 == 0: U0 = .5 * Re * (1 - net.yL ** 2)
 else: U0 = Ub0 * 9 / 8 * (1 - net.yL ** 8)             # a made-up flat profile with that bulk speed
 m = ma.March(net, cp.Compact(net, rows=12), nu, dt, int(round(Tm / dt)), mean=mean, U=mean.project(U0), C0=C0)
 log = file + '.txt'
 if os.path.exists(file + '.npz'): m.load(file + '.npz')
-else: open(log, 'w').write("Re_tau %g dt %g memory %g E0 %g start U_bulk %g net 2x2 nv %d (%d waves, %d motions)\n" % (Re, dt, Tm, E0, Ub0, nv, net.K, net.d))
+else: open(log, 'w').write("Re_tau %g dt %g memory %g E0 %g start %s net 2x2 nv %d (%d waves, %d motions)\n" % (Re, dt, Tm, E0, start or 'U_bulk %g' % Ub0, nv, net.K, net.d))
 guard = RowGuard("pairs-between-walls-march")
 every = int(round(1 / dt)); t0 = time.time(); last = t0
 with guard.solve("plane", Re_tau=Re) as s:

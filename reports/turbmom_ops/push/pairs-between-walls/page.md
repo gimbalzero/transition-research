@@ -1,5 +1,5 @@
 # Pairs between two walls: the program (Wulfhild)
-**Status (28 December, 18:45 UTC):** march in real time built and checked (M1, M2, M4). At Re_tau 60 four starts hold turbulence (all heading to the same state by t = 25). Running to t = 60, then halved step and doubled memory (M5): expected by about 20:30 UTC.
+**Status (28 December, 19:45 UTC):** all runs ended. **Marched in real time, the plain pair closure holds turbulence at Re_tau 60** (one small net). This replaces the "not found" of step 2 below, which was a failure of the search.
 
 **HINT: one hand, unjudged. A tool: no physics claim, no comparison with any flow.** Branch `claude/pairs-between-walls`.
 
@@ -168,7 +168,7 @@ Peak memory 8.1 GB in the mixing step (`memory.log`, turn stood in for), 5 to 6 
 ## Step 2: does it sustain itself?
 Re_tau 60 only, net 8 rows (waves 0 to 2 by -2 to 2), 12 motions, stirring shape exp(-k^2/8). Every solve through the row guard. No comparison with any flow.
 
-**Verdict: not found.** Not "none". Re_tau 30 and 90, other nets and boxes, and the refinement weren't tried.
+**Verdict of the steady search: not found** (found later by marching, last section). Not "none". Re_tau 30 and 90, other nets and boxes, and the refinement weren't tried.
 
 | What | Seen |
 |---|---|
@@ -200,3 +200,39 @@ Same pair closure, same waves and exchange; both times kept; no steady state ass
 
 **Words.** *Lives:* swirl energy at the end above 10% of its value at a quarter of the run, not falling over the last third, and U_bulk below laminar by more than 1%. *Dies:* energy below 1e-3 of E0 and falling. Anything else: *open*.
 **Control:** a death says something about the closure only if the exact equations **on the same net** live from the same starts. So they are marched too (random starts, no closure, same waves and motions). If they die as well, the word is "net too small".
+
+## The march: results
+`march.py`, `march_run.py`; control `exact_march.py`; logs `march_checks`, `march_runs`, `exact_march`, `exact_march_starts`, `steady_from_march`. **HINT: one hand, unjudged.** One Reynolds number for the closure, one box (2 pi x pi), one small set of waves. No comparison with any flow.
+
+| # | Result | Line |
+|---|---|---|
+| M1 | exchange off, held mean: 8e-16; free mean: second order (error ratios 4.0, 4.0) | holds; my line named 1e-6 for the held mean only |
+| M2 | stirred: march settles on the steady solver's answer, +1.7% at step .1, +.5% at .05 | holds at .05 |
+| M3 | smallest eigenvalue of C_k(t,t) stayed positive in every run (lowest 1.6e-5) | holds |
+| M4 | resume bit-identical | holds |
+| M5 | memory 8 against 16: the same to five digits to t = 23. Step .1, .05, .025 at t = 30: E 6.828, 6.736, 6.716 | same word; holds |
+
+**Re_tau 60, no stirring, the mean answering** (laminar U_bulk 20):
+
+| Starts | motions a wave | watched to | E at the end | U_bulk | word |
+|---|---|---|---|---|---|
+| four of mine (E 1, 6, 30 from a laminar mean; 6 from a flat one) | 12 | 60 | 6.709 (all four to 1e-4) | 10.71 | **lives** |
+| A, B, C of `walls-by-copies` (as averages) | 16 | 60 | 6.426, 6.427, 6.424 | 11.22 | **lives** |
+| exact equations, same waves: mine, two draws (12 and 16 motions, 17 waves too) | 12, 16 | 300 to 600 | 5.5 to 6.7 (mean over last third) | 11.0 to 11.4 | live |
+| exact equations, starts A, B, C, one draw each | 16 | 300 | 5.8 to 6.3 (mean), never below 2.3 | 11.3 to 11.5 | live |
+
+The closure settles to a steady state; the exact equations keep fluctuating. At Re_tau 40 the exact equations on the smallest net die from my starts, so 60 was used; **the closure wasn't marched at 40 or 90.**
+
+**Against the other route's page** (`walls-by-copies/lines.md`; I read the lines only, no program): same box, same "5 x 5" waves, its starts and energies. Different: 8+8 motions there and here but no 12+12 here; **watched to 60, not 300**; no 7 x 7; Re_tau 60 only; my start B puts 1% of its energy outside the rolls (my number). The closure's start is the average of theirs, not one field.
+
+**The state also solves the steady equations.** Put into the steady solver (no stirring), one turn moves G and C by under 1% and later turns by about .1%; with the mean held, E then drifts by .06% a turn (`steady_from_march`, eight turns). So the steady search stalled because it stayed beside laminar (energy .01) and never reached this state; whether plain turns hold it for good isn't shown.
+
+**Not shown:** that 5 x 5 waves and 8 + 8 motions are enough (6+6 to 8+8 moves E by 4% and U_bulk by 5%); any larger box; any other Re_tau; anything about how good the closure is.
+**Cost of a march** (one core): t = 60 took 20 min at 12 motions, 52 min at 16, with memory 8 (160 steps). Memory 4 was used once (step .025) and agreed at second order. **A march on the cost table's nets hasn't been counted.**
+
+## Lab book entry, the march
+- **Question.** Marched in time from possible starts, does the plain pair closure keep swirls between walls?
+- **Reasoning.** Both times kept, no steady state assumed, so no guess about which solution counts. The exact equations on the same waves say whether the net could hold turbulence at all.
+- **Outcome. HINT.** At Re_tau 60, 5 x 5 waves: it does, from every start, and all starts reach one state. A shorter memory than 8 wasn't needed to be ruled out: 8 and 16 agree.
+- **What broke.** The reading of the steady search ("nothing near a self-sustained state"): it was true of where it looked. The mean flow's basis first had more polynomials than quadrature points (singular); found by M1.
+- **What it taught.** Find the state by marching, then use the steady solver from it. A steady solve started beside rest says nothing about turbulence.
