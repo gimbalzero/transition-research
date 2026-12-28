@@ -66,6 +66,9 @@ These keep the results believable. They bind every session, and speed is never a
 6. **After a failure, name the assumption that broke** before proposing anything new. No rescue by an extra constant.
    **Whoever makes or grows an idea never declares it dead** (owner, 2026-12-23): a different agent tests it, and a failed test kills the
    equation, not the physical claim behind it. New ideas go through an [idea round](reports/turbmom_ops/idea_rounds.md).
+   **Rivals for a fix** (owner, 2026-12-28): when something fails and a fix is wanted, two or three sessions or agents work on rival fixes at once, by different routes, without reading each other's pages. What the
+   gap is and how they are compared is committed before any has a result; one judge, who grew none of them, compares them: exact demands, unforced choices, cost, then one exam on a flow none has seen.
+   The exam can fail a form; nearness to data never picks one. All are reported. Small checks need no rivals.
 7. **Every reported number is converged** (two resolutions within 2%; 1-D rows use the tighter limit in `b1d/SPEC.md`), comes from a fresh run, and is in a committed
    `.log` that `tools/verify_logs.py` reproduces. "Not run", "cannot run" and "unconverged" are different statuses.
 8. **Error limits come from the sources.** The band is the largest of the source's own stated uncertainty, the
