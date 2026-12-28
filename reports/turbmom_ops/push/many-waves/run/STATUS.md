@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 09:27 UTC by this machine): controls 1-3 hold; part one draws running, 16 of 108 jobs done, expected end in about 2 h; part two frozen, no pair solve on the table's cells yet. Odd: nothing.
+Status (Amalswind, 2026-12-28 09:57 UTC by this machine): part one draws running, 72 of 108 jobs done, none failed; part two frozen, no pair solve on the table's cells yet. Odd: nothing.
