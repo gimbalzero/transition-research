@@ -1,0 +1,9 @@
+printf '%s\n' "python -W ignore ex1.py steady S 1 > exF_S1.log" "python -W ignore ex1.py steady S 2 > exF_S2.log" "python -W ignore ex1.py steady U 1 > exF_U1.log" "python -W ignore ex1.py steady U 2 > exF_U2.log" "python run.py S .25 .02 100 1 1 > r_sweep_S.log" "python run.py U0 .25 .02 100 1 1 > r_sweep_U0.log" | xargs -P3 -d '\n' -I{} sh -c "{} 2>&1"
+while pgrep -f "run.py R|exact.py" >/dev/null; do sleep 3; done
+python diag.py > diag.log 2>&1
+cat r_sweep* r_R*.log exF*.log diag.log exR.log
+python - <<'P'
+import exact,numpy as np
+for c,sd in (('R0',71),('R1',72)):
+    n,cc,t,R,W,N2,X=exact.read(c,4,0,sd,.01);s=exact.stats(n,cc,R,W,N2);u=s['uv'];print(c,'exact uv %.4f +- %.4f'%(u.mean(),u.std(ddof=1)/len(u)**.5),'E %.3f'%s['E'].mean(),'balance %.1e'%s['bal'])
+P

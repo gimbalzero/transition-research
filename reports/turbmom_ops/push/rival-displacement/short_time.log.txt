@@ -1,0 +1,12 @@
+c 0.0 t 0.2 F draws on closure 1.0041 miss/size 0.0134 noise 0.0129
+c 0.0 t 0.2 N_F draws on closure 0.9265 miss/size 0.0974 noise 0.0543
+c 0.0 t 0.4 F draws on closure 1.0377 miss/size 0.0540 noise 0.0147
+c 0.0 t 0.4 N_F draws on closure 0.7799 miss/size 0.2908 noise 0.0346
+c 0.0 t 0.6 F draws on closure 1.1380 miss/size 0.2012 noise 0.0166
+c 0.0 t 0.6 N_F draws on closure 0.6652 miss/size 0.5095 noise 0.0325
+c 1.0 t 0.2 F draws on closure 0.9993 miss/size 0.0129 noise 0.0129
+c 1.0 t 0.2 N_F draws on closure 1.0495 miss/size 0.0725 noise 0.0543
+c 1.0 t 0.4 F draws on closure 0.9792 miss/size 0.0291 noise 0.0147
+c 1.0 t 0.4 N_F draws on closure 1.1387 miss/size 0.1381 noise 0.0346
+c 1.0 t 0.6 F draws on closure 0.9341 miss/size 0.0827 noise 0.0166
+c 1.0 t 0.6 N_F draws on closure 1.1796 miss/size 0.1817 noise 0.0325

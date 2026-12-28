@@ -47,8 +47,8 @@ if __name__=='__main__':
                     for nm,z in (('F',slice(0,L)),('N_F',slice(L,None))): print('c',c,'t %.1f'%(i*h),nm,'draws on closure %.4f'%(np.vdot(m[z],d[z]).real/np.vdot(m[z],m[z]).real),'miss/size %.4f'%(np.linalg.norm(d[z]-m[z])/np.linalg.norm(d[z])),'noise %.4f'%(np.linalg.norm(a[z]-b[z])/2/np.linalg.norm(d[z])),flush=True)
     else:
         name=sys.argv[2];seed=int(sys.argv[3]);n,cc=mw.cell(name,4);e=Ex(n,cc);r=e.r;K=r.K;rng=np.random.default_rng(seed);h=.03;M=300
-        u=.45*(rng.normal(size=(3*K,M))+1j*rng.normal(size=(3*K,M)));x=np.zeros((5*K,M),complex)
-        for i in range(1000): u,_=e.step(u,x*0,h,rng)
+        u=.25*(rng.normal(size=(3*K,M))+1j*rng.normal(size=(3*K,M)));x=np.zeros((5*K,M),complex)
+        for i in range(2000): u,_=e.step(u,x*0,h,rng)
         x=x*0;A=[0,0,0];c=0
         for i in range(1,1601):
             u,x=e.step(u,x,h,rng)
