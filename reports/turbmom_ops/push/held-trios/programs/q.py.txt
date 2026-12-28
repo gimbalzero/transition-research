@@ -1,0 +1,15 @@
+"""queue: two slots at most (SLOTS file), one thread each; lines of queue.txt: log name | arguments"""
+import subprocess,time,os,sys
+os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['PYTHONDONTWRITEBYTECODE']='1';run={};done=set()
+while True:
+    for k in [k for k,(p,_) in run.items() if p.poll() is not None]:run.pop(k)
+    L=[l.strip() for l in open('queue.txt') if l.strip()];sl=int(open('SLOTS').read())
+    for l in L:
+        if len(run)>=sl:break
+        n,a=l.split('|')
+        if n in done:continue
+        if a.strip()=='END':
+            if run:break
+            sys.exit()
+        done.add(n);f=open(f'logs/{n}.log','w');run[n]=(subprocess.Popen(['python']+a.split(),stdout=f,stderr=subprocess.STDOUT),f);open('started.txt','a').write(f"{time.strftime('%H:%M:%S')} {n} {run[n][0].pid}\n")
+    time.sleep(2)

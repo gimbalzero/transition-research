@@ -1,0 +1,7 @@
+from mine import *
+s=My('S1',4,.005);print('phase at small age',abs(s.ph(1.5,2.)-np.exp(3j*s.net.U)).max())
+R=s.start('II');b=My('S1',4,.005,M=192);G=s.run(R,2.,20)['G'];s.big=b.big=1
+bp=b.ph
+for a in (1.,10.,40.,60.,120.,400.):
+    x=s.K(a,G@R);b.ph=bp;y=b.K(a,G@R);b.ph=lambda k,a:np.exp(1j*k*b.net.U*a);z=b.K(a,G@R);print('age',a,'h rate',abs(x).max(),'48 projected against 192 projected',abs(x-y).max()/abs(y).max(),'against 192 plain',abs(x-z).max()/abs(z).max())
+My.MF=2400;c=My('S1',4,.005,M=64);c.big=1;x=s.K(400.,G@R);print('64 heights, 2400 fine at 400:',abs(c.K(400.,G@R)-x).max()/abs(x).max())

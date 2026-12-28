@@ -1,0 +1,1 @@
+  look 0 T 12 res 7.4e-01 rounds or time used up lifetimes 3 2.2 3.4 2.8 2.1 2 1.4 held [(3, 0)] sec 327

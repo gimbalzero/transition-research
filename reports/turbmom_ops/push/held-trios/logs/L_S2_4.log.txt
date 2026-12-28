@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/adelgard.vu3CmP/prog/look.py", line 4, in <module>
+    z=np.load(fn);R=z['R'];T=float(z['T']);dt=float(z['dt'])/sd;J=int(round(T/dt/2))*2;s=My(nm,N,nu,P=P,M=M);q=s.run(R,4,1)if 0 else None
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/S2_4_0.005_0.3_0.npz'

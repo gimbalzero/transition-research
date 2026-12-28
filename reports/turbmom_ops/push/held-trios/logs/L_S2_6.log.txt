@@ -1,0 +1,17 @@
+S2 N6 nu 0.005 P 0.3 heights 60 step 0.114 T 93.6 to 8T | residual at T 1.1e-03 at 8T 3.1e-03
+  waves [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (3, 0)]
+  held [(1, 0), (2, 0), (3, 0)] trios [((1, 0), (1, 0), (2, 0)), ((1, 0), (2, 0), (3, 0))]
+  e at 1T 9.8e-16 7.5e-18 0.047 3.5e-12 9.2e-25 0.19 0.25
+  e at 2T 2.9e-27 8.9e-34 0.17 3e-17 3.7e-42 0.2 0.28
+  e at 4T 3.6e-25 9.4e-66 0.17 0.047 7.3e-61 0.17 0.057
+  e at 8T 2.1e-58 3e-129 0.17 4.4e-25 1.6e-117 0.18 0.056
+  over 1T-2T: Y departs 1.7e-02, worst wave 5.5e-02 (2, 0); by wave 0 0 0.048 0 0 0.055 0.018; end against mean of the stretch 9.6e-03 | h departs by wave 0.19 0.12 0.23 0.2 0.14 0.19 0.18; |h| 2.6 4.6 2.8 3.1 4.9 4.9 7.6; part from along-stream waves 0.67 1.3 1 0.93 1.5 1.5 2.3
+  over 2T-4T: Y departs 1.6e-02, worst wave 5.9e-02 (2, 0); by wave 0 0 0.045 8.1e-16 0 0.059 0.033; end against mean of the stretch 8.1e-03 | h departs by wave 0.17 0.11 0.29 0.3 0.26 0.39 0.56; |h| 2.7 4.8 3.2 3.4 5.5 5.4 8.8; part from along-stream waves 0.82 1.4 1.2 1.1 1.6 1.7 2.5
+  over 4T-8T: Y departs 6.6e-03, worst wave 6.5e-02 (3, 0); by wave 0 0 0.019 8.9e-17 0 0.009 0.065; end against mean of the stretch 2.7e-03 | h departs by wave 0.059 0.042 0.091 0.1 0.079 0.13 0.18; |h| 2.6 4.8 3.3 3.3 5.4 5.5 8.7; part from along-stream waves 0.9 1.5 1.4 1.3 1.7 2.2 3.4
+  growth of L-h at end -0.087 -0.19 0.58 -0.045 -0.16 1.5 3
+  integrand by wave: early 0.073 0.07 0.042 0.055 0.069 0.031 0.014; mean over last T 0 0 2.8e-05 0 0 4.9e-05 6e-05; smallest, largest in last T 0 0 1.4e-05 0 0 4.2e-05 3.9e-05; 0 0 3.9e-05 0 0 5.5e-05 7.8e-05
+  fastest growing motion, rate and frequency: (0, 1): -0.0868-1.48e-14i (0, 2): -0.186-5.66e-15i (1, 0): +0.585-1i (1, 1): -0.0448-1.16i (1, 2): -0.156-0.933i (2, 0): +1.47-2.05i (3, 0): +2.99-2.9i
+  (1, 0) exchange rate swings at -0.063 (resolution 0.034), amplitude over |Y_k| 2.8e-04
+  (2, 0) exchange rate swings at -0.336 (resolution 0.034), amplitude over |Y_k| 7.5e-04
+  (3, 0) exchange rate swings at +0.336 (resolution 0.034), amplitude over |Y_k| 3.3e-03
+  sec 339

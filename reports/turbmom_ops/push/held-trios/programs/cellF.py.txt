@@ -1,0 +1,28 @@
+"""cellF.py net N nu P stepdiv [start] [tol]: as cellA, but the state is found at 24..(5 longest lifetimes) first, then checked (and if needed solved on) at T, 2T, 4T by the residual of one long march; kinds of held legs, blocks' growth, exchange left"""
+from mine import *
+age.NETS['S5']=([(0,1),(0,2),(1,0),(2,0),(1,1),(1,-1),(2,1),(2,-1),(1,2),(1,-2)],(.25,1.5))
+t0=time.time();a=sys.argv;nm,N,nu,P,sd=a[1],int(a[2]),float(a[3]),float(a[4]),float(a[5]);st=a[6] if len(a)>6 else 'I';fn=f"out/F_{nm}_{N}_{nu:g}_{P:g}_{st}_{{}}.npz"
+s=My(nm,N,nu,P=P);n=0
+if sd==1:
+    R=s.start(st);T=12.;dt=.125
+    for r in range(4):
+        i=s.iterate(R,T,int(round(T/dt)),tol=1e-3,itmax=40,tmax=200);n+=i['n'];R=i['R'];o=s.run(R,2*T,2*int(round(T/dt)));e=o['e'];l=s.life(o);J=len(e)//2;held=(e[-1]>.01)&(e[-1]>=.5*e[J]);fl=l[~held&np.isfinite(l)]
+        print(f"  look {r} T {T:.3g} res {i['res']:.1e} {i.get('why')} lifetimes {f2(l)} held {[k for k,x in zip(s.nud,held) if x]} sec {time.time()-t0:.0f}",flush=True)
+        if i['ok'] and T>=4.5*fl.max() and dt<=1.15*l[np.isfinite(l)].min()/12:break
+        T=max(12.,5*fl.max());dt=min(.125,l[np.isfinite(l)].min()/12)
+    TL=(16 if held.any() else 8)*fl.max()
+else:z=np.load(fn.format(1));R=z['R'];T=float(z['Ts']);TL=float(z['T']);dt=float(z['dt0'])/sd
+i=s.iterate(R,T,int(round(T/dt)),tol=1e-5,itmax=60,tmax=500,tau=20.);n+=i['n'];R=i['R'];J=int(round(TL/dt/2))*2
+o=s.run(R,4*TL,4*J,hist=True)
+if o['broken']:print('broken');sys.exit()
+Y=o['Y'];e=o['e'];res=[s.resid(R,Y[m*J]) for m in (1,2,4)]
+np.savez(fn.format(f'{sd:g}'),R=R,T=TL,Ts=T,dt=TL/J,dt0=dt)
+held,ht,best=s.trios(e,J);r=s.read(Y,2*J,4*J,4*J);r1=s.read(Y,J,2*J,2*J);mf,ms=s.mainflow(R);tr=np.einsum('kii->k',R).real;A=np.linalg.cholesky(R);hh=o['hh'];hz=s.wn(hh);y=s.wn(np.diff(Y[-J:],axis=0)/o['dt'])
+print(f"{nm} N{N} nu {nu:g} P {P:g} start {st} step {TL/J:.3g} | solved at {T:.3g}: {i['res']:.1e} {i.get('why')}; same R at T={TL:.3g},2T,4T: {f2(res)} | least eig {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in R):.1e} energy sum {s.esum(Y[J]):.0e} | main flow larger {[int(x) for x in mf]} {ms}")
+print(f"  Y departs over T-2T {r1[0]:.1e} {r1[1]:.1e}; 2T-4T cT {r[0]:.1e} cW {r[1]:.1e} {r[2]} | rate left by wave over |Y|, last T: {f2(y.max(0)/s.wn(Y[-1]))} | h departs 2T-4T {f2(s.wn(hh[2*J:]-hh[4*J]).max(0)/hz[4*J])}, |h| T,4T {f2(hz[J])}; {f2(hz[4*J])}")
+print(f"  held trios {ht}")
+for j,k in enumerate(s.nud):
+    x=o['G'][j]@A[j];X=s.L[j]+o['h'][j];w=lambda M:(lambda v:v[v.real.argmax()])(np.linalg.eigvals(M));g=[w(X)] if k[1] else [w(X[:N,:N]),w(X[N:,N:])]
+    print(f"   {k}: e at T {e[J,j]:.1e} 4T {e[4*J,j]:.1e} (first kind {(abs(x[:N])**2).sum()/tr[j]:.1e} spanwise kind {(abs(x[N:])**2).sum()/tr[j]:.1e}) {'HELD' if held[j] else ''} growth {' | '.join(f'{v.real:+.3f}{v.imag:+.2f}i' for v in g)}")
+if sd!=1:R0=np.load(fn.format(1))['R'];print(f"  R moved by step {s.sz(R-R0)/s.sz(R0):.4f}")
+print('  marches',n,'sec',round(time.time()-t0))

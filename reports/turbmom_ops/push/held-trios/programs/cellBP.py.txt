@@ -1,0 +1,30 @@
+"""cellB.py net N nu base.npz FL T-factor stepdiv tmax: 1B solved anew inside the steady energy equation, then read"""
+from mine import *
+os.environ["PRINTED"]="1"
+t0=time.time();a=sys.argv;nm,N,nu,base,FL,sd,lim=a[1],int(a[2]),float(a[3]),a[4],float(a[5]),float(a[6]),float(a[7])
+s=My(nm,N,nu);z=np.load(base);Rc=z['R'];s.kind='B';s.FL=FL;out=f"out/BP_{nm}_{N}_{nu:g}_{FL:g}_{sd:g}.npz";R=Rc
+st=f"out/BP_{nm}_{N}_{nu:g}_1_1.npz"
+if os.path.exists(st) and not (FL==1 and sd==1):R=np.load(st)['R']
+T=float(z['T']);dt=float(z['dt'])/sd;n=0
+if FL!=1 or sd!=1:T=float(np.load(st)['T']) if os.path.exists(st) else T
+else:
+    for r in range(4):
+        i=s.iterate(R,T,int(round(T/dt)),tol=1e-3,itmax=40,tmax=lim/4);n+=i['n'];R=i['R'];o=s.run(R,2*T,2*int(round(T/dt)),kind='B',FL=FL)
+        if o['broken']:print('outer answer past 1e8 at',o['broken']);break
+        l=s.life(o);print(f"  look {r}: T {T:.3g} solved {i['ok']} res {i['res']:.1e} {i.get('why')} lifetimes {f2(l)}",flush=True)
+        T1=8*l.max() if np.isfinite(l).all() else 2*T
+        if i['ok'] and abs(T1/T-1)<.08:break
+        T=T1
+J=int(round(T/dt/2))*2;i=s.iterate(R,T,J,tol=1e-5,itmax=60,tmax=lim/2,tau=20.);n+=i['n'];R=i['R'];r0=s.resid(R,(lambda o:o['Yg']+o['Yl'])(s.run(R,T,J,kind='B',FL=FL)))
+o=s.run(R,4*T,4*J,kind='B',FL=FL,hist=True)
+np.savez(out,R=R,T=T,dt=dt)
+if o['broken']:print('blow-up at',o['broken']);sys.exit()
+Y=o['Y'];r=s.read(Y,J,4*J,4*J);X=Y[J]+H(Y[J]);mf,ms=s.mainflow(R)
+print(f"{nm} N{N} nu {nu:g} 1B AS PRINTED floor x {FL:g} step {T/J:.3g} T {T:.3g} | residual {r0:.1e} {i.get('why')} | Y departs T-4T {r[0]:.1e} worst wave {r[1]:.1e} | outer e at T {f2(o['e'][J])}, 4T {f2(o['e'][4*J])} | inner at 4T {f2(o['ei'][4*J])} | growth L-h {f2(s.growth(o['h']))}; L-h-m {f2([np.linalg.eigvals(s.L[j]+o['h'][j]+o['m'][j]).real.max() for j in range(s.nk)])} | main flow larger {[int(x) for x in mf]} {ms} | lifetimes {f2(s.life(o))}")
+E=lambda R:np.einsum('kii->k',R).real;w=lambda A,B:f"all {s.sz(A-B)/s.sz(B):.4f} by wave {f2(s.wn(A-B)/s.wn(B))}"
+Xc=-s.rate0(Rc)-s.F;print(f"  against the cap's state: exchange {w(X,Xc)} | R {w(R,Rc)} | energy ratio by wave {f2(E(R)/E(Rc))}")
+if os.path.exists(st) and not(FL==1 and sd==1):
+    R1=np.load(st)['R'];print(f"  against 1B x 1: exchange {w(X,-s.rate0(R1)-s.F)} | R {w(R,R1)} | energy ratio {f2(E(R)/E(R1))}")
+    # same R, floor moved: what the exchange does before R answers
+    A=s.run(R1,T,J,kind='B',FL=FL);B=s.run(R1,T,J,kind='B',FL=1.);YA=A['Yg']+A['Yl'];YB=B['Yg']+B['Yl'];print(f"  R of x 1 held: exchange moves {w(YA+H(YA),YB+H(YB))}")
+print('  marches',n,'sec',round(time.time()-t0))

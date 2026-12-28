@@ -1,0 +1,31 @@
+"""cellA.py net N nu P half tmax: find T, solve at T, 2T, 4T, read the whole stretch"""
+from mine import *
+t00=time.time();a=sys.argv;nm,N,nu,P,hv,lim=a[1],int(a[2]),float(a[3]),float(a[4]),int(a[5]),float(a[6]);MM=int(a[7]) if len(a)>7 else None
+s=My(nm,N,nu,P=P,M=MM);tag=f"{nm} N{N} nu {nu:g} P {P:g} half {hv} M {2*s.net.M}";fn=f"out/{nm}_{N}_{nu:g}_{P:g}_{{}}.npz";R=s.start('I');T=12.;dt=.125;n=0;ok=False
+if hv:z=np.load(fn.format(0));R=z['R'];T=float(z['T']);dt=float(z['dt'])/2
+else:
+    for r in range(8):
+        J=max(48,int(round(T/dt)));i=s.iterate(R,T,J,tol=1e-3,itmax=40,tmax=lim/4);n+=i['n'];R=i['R'];o=s.run(R,4*T,4*J);n+=1
+        if o['broken']:print('blow-up',o['broken']);break
+        e=o['e'];l=s.life(o);held=(e[4*J]>.01)&(e[4*J]>=.5*e[2*J]);fin=l[~held&np.isfinite(l)];T1=(16 if held.any() else 8)*fin.max();d1=min(.125,l[np.isfinite(l)].min()/16)
+        print(f"  look {r}: T {T:.3g} dt {dt:.3g} solved {i['ok']} res {i['res']:.1e} ({i.get('why')}) lifetimes {f2(l)} held {[k for k,x in zip(s.nud,held) if x]}",flush=True)
+        if i['ok'] and abs(T1/T-1)<.08 and abs(d1/dt-1)<.15:break
+        T=T1;dt=d1
+        if time.time()-t00>lim*.7:print('  time for finding T used up');break
+J=int(round(T/dt/4))*4;Rs=[];q=[]
+for m in (1,2,4):
+    i=s.iterate(R,m*T,m*J,tol=1e-5,itmax=60,tmax=lim/3,tau=20.);n+=i['n'];R=i['R'];Rs.append(R);q.append(i['res'])
+    if i['res']>1e-3:print('  not solved at',m,'T',i['res'],i.get('why'));break
+np.savez(fn.format(hv),R=Rs[0],R4=Rs[-1],T=T,dt=T/J)
+R=Rs[0];o=s.run(R,4*T,4*J,hist=True);Y=o['Y'];e=o['e'];r=s.read(Y,2*J,4*J,4*J);held,ht,best=s.trios(e,J);ga=o['Yg']+o['Yl'];dR=Rs[-1]-Rs[min(1,len(Rs)-1)];late=Y[2*J:].mean(0)
+Y1=Y[J];mf,ms=s.mainflow(R);z=s.wn(o['hh'])
+print(f"{tag} | T {T:.3g} dt {T/J:.3g} | residuals {f2(q)} | least eigenvalue of R {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in R):.1e} energy sum {s.esum(Y1):.0e} | main flow larger {[int(x) for x in mf]} sum {ms}")
+print(f"  waves {s.nud}\n  lifetimes {f2(s.life(o))} | e at T {f2(e[J])}; 2T {f2(e[2*J])}; 4T {f2(e[4*J])}\n  held {[k for k,x in zip(s.nud,held) if x]} held trios {ht} largest trio product at 4T {best:.1e} | growth of L-h {f2(s.growth(o['h']))}")
+print(f"  cT {r[0]:.1e} cW {r[1]:.1e} {r[2]} cR {s.sz(dR)/s.sz(R):.1e} cRw {(s.wn(dR)/s.wn(R)).max():.1e} | mean of Y over 2T-4T against 4T {s.sz(late-Y[-1])/s.sz(Y[-1]):.1e} | |h| T,2T,4T {f2(z[J])}; {f2(z[2*J])}; {f2(z[4*J])}")
+c='INDEPENDENT' if r[0]<=.01 and r[1]<=.02 and s.sz(dR)/s.sz(R)<=.01 and (s.wn(dR)/s.wn(R)).max()<=.02 else 'DEPENDS (8T open)' if r[0]>.05 or r[1]>.1 or s.sz(dR)/s.sz(R)>.05 or (s.wn(dR)/s.wn(R)).max()>.1 else 'between'
+sh=s.mult*np.einsum('kii->k',R).real;print(f"  READING {c if len(Rs)==3 and max(q)<=1e-3 else 'not solved'} | share of energy by wave {f2(sh/sh.sum())} | marches {n} sec {time.time()-t00:.0f}")
+if hv:R0=np.load(fn.format(0))['R'];print(f"  R moved by half step {s.sz(Rs[0]-R0)/s.sz(R0):.4f}")
+# must pass: same R, memory and cap off
+s.mem=False;lv=-s.growth(0*s.L);o=s.run(R,14/lv.min(),1500,kind='none');l0=s.life(o)
+if np.isfinite(l0).all():
+    T0=8*l0.max();o=s.run(R,4*T0,3200,kind='none',hist=True);x=s.read(o['Y'],1600,3200,3200);print(f"  control memory off: cT {x[0]:.1e} cW {x[1]:.1e}")

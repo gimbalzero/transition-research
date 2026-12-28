@@ -1,0 +1,11 @@
+"""tables of mine.py against solved.py, then the controls F1, F2"""
+from mine import *
+s=My('N1',3,.002,M=32);o=Sys('N1',3,.002);R=s.start('II');s.big=1
+C=(np.random.default_rng(1).normal(size=R.shape)+0j)*s.mask
+print('h rate',abs(s.K(1.7,C@R)-o.Kint(np.array([1.7]),(C@R)[:,None])[:,0]).max());s.run(R,.1,1)
+a=s.Ex(C,R);b=o.exch(C[:,None],R[:,None]);print('exchange',[abs(x-y[:,0]).max()/abs(x).max() for x,y in zip(a,b)])
+t0=time.time();q=s.run(R,48.,384,hist=True);Y=q['Y'];n=s.sz(Y[-1]);f=lambda a,b:s.sz(Y[a]-Y[b])/n
+print('F2 changes 6-12,12-24,24-48 over Y(48):',f(96,48),f(192,96),f(384,192),'over Y(24):',s.sz(Y[96]-Y[48])/s.sz(Y[192]),s.sz(Y[192]-Y[96])/s.sz(Y[192]),'sec',time.time()-t0,flush=True)
+for hv in (1,2):
+    t0=time.time();s=My('S1',4,.005);R=s.start('II');g=[1. if k[1]==0 else 0 for k in s.nud];T,J=16.,160*hv;o=s.run(R,8*T,8*J,hist=True,gfree=g);Y=o['Y']
+    print('F1 waves',s.nud,'step',T/J,'| 2T-4T',s.read(Y,2*J,4*J,4*J),'4T-8T',s.read(Y,4*J,8*J,8*J),'| e at 2T',f2(o['e'][2*J]),'4T',f2(o['e'][4*J]),'8T',f2(o['e'][8*J]),'held trios',s.trios(o['e'],J)[1],'sec',round(time.time()-t0),flush=True)

@@ -1,0 +1,2 @@
+  look 0: T 12 dt 0.125 solved True res 7.6e-04 (None) lifetimes 5.9 4.5 2.9 4.1 3.9 2 1.4 held [(1, 0), (2, 0), (3, 0)]
+  look 1: T 94 dt 0.0859 solved False res 1.0e-03 (rounds or time used up) lifetimes 5.8 4.6 2.9 4 3.9 2 1.4 held [(0, 1)]

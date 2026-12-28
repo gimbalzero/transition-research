@@ -1,0 +1,92 @@
+"""Adelgard, second program, written from the equations; shares no code with age.py/solved.py/mine.py except that it reads their basis to carry R over.
+All waves k > 0 (no mirror used), full heights, derivatives of polynomials taken exactly, pressure by Chebyshev collocation, cap by ADMM, (G,h) stepped by RK4.
+  dG/da = (L + h) G,  h' = sum_q < f_k | conj(eta_q) . grad grad phi[u_q, g] >,  lap phi = div(u.grad g + g.grad u), dphi/dy = 0 at walls
+own.py file.npz net N nu times step [M]"""
+import sys,os,time,numpy as np
+from numpy.polynomial import legendre as Lg, chebyshev as Ch
+cj=np.conj
+class Own:
+    def __init__(s,ids,unit,N,nu,M):
+        s.n=2*N;s.N=N;s.ids=sorted(set(ids)|{(-a,-b) for a,b in ids});s.pos=[k for k in s.ids if k>(0,0)];s.K=lambda i:(unit[0]*i[0],unit[1]*i[1])
+        y,w=Lg.leggauss(M);s.y=y;s.w=w;P=np.polynomial.Polynomial;U=P([3,0,-3])*P([1,0,.3]);s.U=U(y);s.U1=U.deriv()(y)
+        W=P([1,0,-1]);leg=[Lg.Legendre.basis(j).convert(kind=P) for j in range(N)];s.f={};s.d={};s.d2={};s.L={};s.Lv={}
+        for i in s.ids:
+            kx,kz=s.K(i);k2=kx*kx+kz*kz;A=[]
+            z=P([0.])
+            for j in range(N):v=W*W*leg[j];A.append([1j*kx/k2*v.deriv(),v*(1+0j),1j*kz/k2*v.deriv()])
+            for j in range(N):e=W*leg[j];A.append([-1j*kz*e,z*0j,1j*kx*e])
+            ev=lambda m:np.array([[ (c.deriv(m) if m else c)(y)*np.ones(M) for c in a] for a in A]).astype(complex)      # (a,i,y)
+            f,d,d2=ev(0),ev(1),ev(2);g=np.einsum('aiy,biy,y->ab',cj(f),f,w);C=np.linalg.inv(np.linalg.cholesky(cj(g)))       # rows: new functions
+            f,d,d2=[np.tensordot(C,x,1) for x in (f,d,d2)];s.f[i],s.d[i]=f,d
+            vis=nu*(d2-k2*f);r=vis-1j*kx*s.U*f;r[:,0]-=s.U1*f[:,1];s.L[i]=np.einsum('aiy,biy,y->ab',cj(f),r,w)
+        # Chebyshev collocation for the pressure, evaluated at the Gauss heights
+        Q=M+8;x=np.cos(np.pi*np.arange(Q)/(Q-1));T0=Ch.chebvander(x,Q-1);T1,T2=[np.stack([Ch.chebval(x,Ch.chebder(np.eye(Q)[j],m)) for j in range(Q)],1) for m in (1,2)]
+        E=[np.stack([Ch.chebval(y,Ch.chebder(np.eye(Q)[j],m) if m else np.eye(Q)[j]) for j in range(Q)],1) for m in (0,1,2)]
+        toC=np.linalg.pinv(Ch.chebvander(y,M-1));Tx=Ch.chebvander(x,M-1);s.Pt={}
+        def phi(k2):                                               # maps div at Gauss heights to phi, phi', phi''
+            if k2 not in s.Pt:
+                A=T2-k2*T0;A[0]=T1[0];A[-1]=T1[-1];B=Tx@toC;B[0]=0;B[-1]=0;c=np.linalg.solve(A,B);s.Pt[k2]=[e@c for e in E]
+            return s.Pt[k2]
+        yf,wf=Lg.leggauss(1600);Vf=Lg.legvander(yf,M-1);Vn=Lg.legvander(y,M-1);nrm=np.arange(M)+.5;Uf=U(yf)                       # phases as polynomials of degree < M
+        s.ph=lambda k,a:Vn@(nrm*((wf*np.exp(1j*k*Uf*a))@Vf)) if k else np.ones(M)
+        s.H={}
+        for k in s.pos:
+            kk=s.K(k)
+            for q in s.ids:
+                qq=s.K(q);m=(kk[0]+qq[0],kk[1]+qq[1]);k2=m[0]**2+m[1]**2;fq,dq,fk,dk=s.f[q],s.d[q],s.f[k],s.d[k]
+                # div(u.grad g + g.grad u) = 2 d_i u_j d_j g_i  for divergence-free u, g
+                gu=np.stack([1j*qq[0]*fq,dq,1j*qq[1]*fq],1);gg=np.stack([1j*kk[0]*fk,dk,1j*kk[1]*fk],1)                          # (c,i,j,y)
+                S=2*np.einsum('cijy,bjiy->cby',gu,gg)
+                if k2<1e-14:                                       # phi'' = S, phi' = int
+                    # phi'=X_y = 2 (u_y g_y)' primitive: d/dy(u.grad g+g.grad u)_y ; X_y = u.grad g_y + g.grad u_y
+                    Xy=np.einsum('ciy,biy->cby',fq,gg[:,:,1])+np.einsum('biy,ciy->cby',fk,gu[:,:,1]);p0=0*S;p1=Xy;p2=S
+                else:p0,p1,p2=[S@a.T for a in phi(k2)]
+                a,b=1j*m[0],1j*m[1];HH=[[a*a*p0,a*p1,a*b*p0],[a*p1,p2,b*p1],[a*b*p0,b*p1,b*b*p0]]                                # d_i d_j phi
+                h=np.stack([sum(np.einsum('ay,cby->acby',cj(fk[:,j])*w,HH[i][j]) for j in range(3)) for i in range(3)],2)         # (a,c,i,b,y)
+                s.H[k,q]=h.transpose(0,3,1,2,4).reshape(s.n*s.n,-1)                                                           # (a b, c i y)
+        s.tr=[]
+        for k in s.pos:
+            for p in s.ids:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in s.f:s.tr.append((k,p,q,s.cpl(k,p,q),s.cpl(p,k,(-q[0],-q[1]))))
+    def cpl(s,k,p,q):
+        """< f_k | f_p.grad f_q + f_q.grad f_p >   (a,p,q)"""
+        o=0
+        for A,B,sw in ((p,q,0),(q,p,1)):
+            kb=s.K(B);g=np.stack([1j*kb[0]*s.f[B],s.d[B],1j*kb[1]*s.f[B]],1);x=np.einsum('aiy,pjy,qjiy,y->apq',cj(s.f[k]),s.f[A],g,s.w,optimize=True);o=o+(x.transpose(0,2,1) if sw else x)
+        return o
+    def rate(s,a,C,big):
+        o={k:np.zeros((s.n,s.n),complex) for k in s.pos}
+        for q in s.ids:
+            p=q if q>(0,0) else (-q[0],-q[1]);c=C[p]
+            if abs(c).max()<1e-13*big:continue
+            c=c if q==p else cj(c);kx=s.K(q)[0];fc=cj(s.f[q])*s.ph(kx,a)
+            if q!=p and np.abs(s.f[q]-cj(s.f[p])).max()>1e-9:raise ValueError('basis of -q is not the conjugate')
+            e=fc.copy();e[:,0]+=a*s.U1*fc[:,1];g=np.einsum('cd,diy->ciy',c,e).ravel()                                      # <u_q(a)_c conj eta_q,i>
+            for k in s.pos:o[k]+=(s.H[k,q]@g).reshape(s.n,s.n)
+        return o
+    def exch(s,G,R):
+        o={k:np.zeros((s.n,s.n),complex) for k in s.pos};g=lambda D,q:D[q] if q>(0,0) else cj(D[-q[0],-q[1]]);C={k:G[k]@R[k] for k in s.pos}
+        for k,p,q,Nk,Np in s.tr:
+            x=np.einsum('apq,qd->apd',Nk,g(C,q));y=np.einsum('apd,pc,bcd->ab',x,g(C,p),cj(Nk),optimize=True)@cj(G[k]).T
+            o[k]+=.5*y+np.einsum('apd,pe,ecd->ac',x,g(G,p),Np,optimize=True)@cj(C[k]).T
+        return o
+def capadmm(g,R,st):
+    """nearest X to g R^1/2 with X X^H <= R"""
+    e,v=np.linalg.eigh(R);S=(v*np.sqrt(e))@cj(v).T;A=np.linalg.cholesky(R);B=g@A;K=np.linalg.solve(S,B)
+    if np.linalg.norm(K,2)<=1+1e-10:return g,st
+    rho=np.sqrt(e[0]*e[-1]);M=(v/(e+rho))@cj(v).T;SB=S@B;Z,D=st if st else (K,0*K)
+    for i in range(20000):
+        K=M@(SB+rho*(Z-D));u,l,w=np.linalg.svd(K+D);Zn=(u*np.minimum(l,1))@w;D=D+K-Zn;r=abs(K-Zn).max();dz=abs(Zn-Z).max();Z=Zn
+        if r<1e-7 and dz<1e-7:break
+    return np.linalg.solve(A.T,(S@Z).T).T,(Z,D)
+def march(s,R,T,J,say=8):
+    dt=T/J;I=np.eye(s.n)+0j;G={k:I for k in s.pos};h={k:0*I for k in s.pos};big=max(abs(R[k]).max() for k in R);st={};y0=s.exch(G,R);Y={k:0*I for k in s.pos};Ys=[Y];e=[{k:1. for k in s.pos}];hs=[]
+    F=lambda a,G,h:({k:(s.L[k]+h[k])@G[k] for k in G},s.rate(a,{k:G[k]@R[k] for k in G},big));ad=lambda A,B,c:{k:A[k]+c*B[k] for k in A};k1=None
+    for t in range(1,J+1):
+        a=(t-1)*dt;g1,d1=F(a,G,h);g2,d2=F(a+dt/2,ad(G,g1,dt/2),ad(h,d1,dt/2));g3,d3=F(a+dt/2,ad(G,g2,dt/2),ad(h,d2,dt/2));g4,d4=F(a+dt,ad(G,g3,dt),ad(h,d3,dt))
+        for k in s.pos:
+            g=G[k]+dt/6*(g1[k]+2*g2[k]+2*g3[k]+g4[k]);h[k]=h[k]+dt/6*(d1[k]+2*d2[k]+2*d3[k]+d4[k]);G[k],st[k]=capadmm(g,R[k],st.get(k))
+        if t%(J//10)==0:print("     second at",round(t*dt,1),time.strftime("%H:%M:%S"),{k:f"{np.trace(G[k]@R[k]@cj(G[k]).T).real/np.trace(R[k]).real:.2g}" for k in s.pos},flush=True)
+        y=s.exch(G,R);Y={k:Y[k]+.5*dt*(y0[k]+y[k]) for k in Y};y0=y;Ys.append(Y);e.append({k:np.trace(G[k]@R[k]@cj(G[k]).T).real/np.trace(R[k]).real for k in s.pos});hs.append({k:np.linalg.norm(h[k]) for k in s.pos})
+    return dict(G=G,h=h,Y=Ys,e=e,hs=hs,dt=dt)

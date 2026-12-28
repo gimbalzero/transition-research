@@ -1,0 +1,123 @@
+"""Adelgard. Settled marches on nets with whole trios along the stream. Coefficient tables: Net of age.py + true pressure (known, checked against own.py).
+Own here: the march, live partners only, batched exchange, whole reading of Y(a), candidate 1B inside the solved state, iteration driver."""
+import sys,os,time,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import age,solved
+from solved import Sys,bexpm,cap,H,herm,neg,ct
+W=lambda *a:list(a)
+age.NETS['S1']=(W((0,1),(0,2),(1,0),(2,0),(3,0),(1,1),(1,-1),(2,1),(2,-1)),(.5,1.))
+age.NETS['S2']=(W((0,1),(0,2),(1,0),(2,0),(3,0),(1,1),(1,-1),(1,2),(1,-2)),(.3,1.2))
+age.NETS['S3']=(age.NETS['S1'][0],(.25,1.))
+def roots(R):
+    e,v=np.linalg.eigh(R);return (v*np.sqrt(e)[:,None])@H(v),(v/np.sqrt(e)[:,None])@H(v)
+def pos(X):
+    e,v=np.linalg.eigh(herm(X));return (v*np.maximum(e,0)[:,None])@H(v)
+class My(Sys):
+    def __init__(s,name,N,nu,P=.3,M=None):
+        Sys.__init__(s,name,N,nu,M=M or {2:40,3:48,4:48,5:56,6:60,7:64,8:68}[N],P=P)
+        n=s.n;s.rows=np.where(s.mask.ravel())[0];b=3*s.net.M*n;s.A_=[np.ascontiguousarray(s.HA[s.rows,j*b:(j+1)*b]) for j in range(len(s.qh))];s.B_=[np.ascontiguousarray(s.HB[s.rows,j*b:(j+1)*b]) for j in range(len(s.qh))];s.HA=s.HB=None
+        # where each wave comes from: index, mirror, conjugate
+        def src(q):
+            for j,k in enumerate(s.nud):
+                for mz in (0,1):
+                    a=(k[0],-k[1]) if mz else k
+                    if a==q:return j,mz,0
+                    if neg(a)==q:return j,mz,1
+            return None
+        s.src=src;s.sq=[src(q) for q in s.qh];s.lab=[]
+        t=s.ex;s.tj=np.array([x[0] for x in t]);s.tp=[src(x[1]) for x in t];s.tq=[src(x[2]) for x in t]
+        s.Nk=np.array([x[3] for x in t]);s.Np=np.array([x[4] for x in t]);nt=len(t)
+        s.NkA=s.Nk.reshape(nt,n*n,n);s.NkC=ct(s.Nk).reshape(nt,n,n*n).swapaxes(1,2);s.NpC=s.Np.transpose(0,1,3,2).reshape(nt,n*n,n)
+        s.phase()
+        s.sg=np.r_[np.ones(s.N),-np.ones(s.N)];s.SS=s.sg[:,None]*s.sg[None]
+    MF=int(os.environ.get('MF','1200'))
+    def phase(s):
+        """exp(i kx U a) projected exactly onto the polynomials the height grid carries: the grid alone fails once the swings are finer than its points"""
+        y,w=np.polynomial.legendre.leggauss(2*s.MF);y=y[s.MF:];w=2*w[s.MF:];m=s.net.M;c=np.sqrt(np.arange(0,2*m,2)+.5)
+        s.Vf=np.polynomial.legendre.legvander(y,2*m-1)[:,::2]*c*w[:,None];s.Vn=np.polynomial.legendre.legvander(s.net.y,2*m-1)[:,::2]*c;s.Uf=3*(1-y*y)*(1+.3*y*y);s.uk=np.unique(abs(s.kx));s.uo=s.Uf[0]*0
+        s.off=(s.net.U-3*(1-s.net.y**2)*(1+.3*s.net.y**2)).mean()
+    def ph(s,k,a):
+        return s.Vn@(np.exp(1j*k*(s.Uf+s.off)*a)@s.Vf) if k else np.ones(s.net.M)
+    def pick(s,A,L):
+        i=np.array([x[0] for x in L]);o=A[i].copy()
+        for a,x in enumerate(L):
+            if x[1]:o[a]*=s.SS
+            if x[2]:o[a]=ct(o[a])
+        return o
+    def K(s,a,C,only=None):
+        """rate of h at age a from partners' C=G R"""
+        n=s.n;r=np.zeros(len(s.rows),complex)
+        if s.mem:
+            for j in range(len(s.qh)):
+                if s.sq[j] is None:raise ValueError
+                w=s.sq[j]
+                if only is not None and w[0] not in only:continue
+                c=C[w[0]]
+                if abs(c).max()<1e-13*s.big:continue
+                if w[1]:c=c*s.SS
+                if w[2]:c=ct(c)
+                f=s.cf[j]*s.ph(s.kx[j],a)[None,:,None];f[0]+=a*s.net.U1[:,None]*f[1]
+                g=(f.reshape(-1,n)@c.T).ravel();r+=s.A_[j]@g+s.B_[j]@ct(g)
+        o=np.zeros(s.nk*n*n,complex);o[s.rows]=r;return o.reshape(s.nk,n,n)
+    def Ex(s,G,R,trio=False):
+        n=s.n;C=G@R;nt=len(s.tj);cq=s.pick(C,s.tq);A=(s.NkA@cq).reshape(nt,n,n,n)                    # (a,p,d)
+        At=A.transpose(0,1,3,2).reshape(nt,n*n,n)                                                      # (a d, p)
+        B=(At@s.pick(C,s.tp)).reshape(nt,n,n,n).transpose(0,1,3,2).reshape(nt,n,n*n)                  # (a, c d)
+        g=.5*(B@s.NkC)@H(G)[s.tj]
+        B=(At@s.pick(G,s.tp)).reshape(nt,n,n*n)                                                        # (a, d e)
+        l=(B@s.NpD)@H(C)[s.tj]
+        if trio:return g+l
+        ga=np.zeros((s.nk,n,n),complex);lo=ga.copy();np.add.at(ga,s.tj,g);np.add.at(lo,s.tj,l);return ga,lo
+    def run(s,R,T,J,kind='cap',FL=1.,hist=False,parts=None,gfree=None):
+        """kind cap | none | B. gfree: extra growth per wave (control). hist: keep y(a). parts: waves whose own share of h is followed"""
+        n=s.n;nk=s.nk;dt=T/J;I=np.broadcast_to(np.eye(n)+0j,(nk,n,n));s.big=abs(R).max()
+        if not hasattr(s,'NpD'):s.NpD=s.Np.transpose(0,3,1,2).reshape(len(s.tj),n*n,n)
+        L=s.L if gfree is None else s.L+np.eye(n)*np.asarray(gfree)[:,None,None]
+        A=np.linalg.cholesky(R);iA=np.linalg.inv(A);trR=np.einsum('kii->k',R).real;Kc=None
+        G=I.copy();Gi=G;h=0*I;kk=s.K(0.,R);yg,yl=s.Ex(G,R);Yg=0*I;Yl=0*I;e=np.ones((J+1,nk));ei=np.ones((J+1,nk));acts=np.zeros((J+1,nk),bool);hn=np.zeros((J+1,nk))
+        ys=np.zeros((J+1,nk,n,n),np.complex64 if J>6000 else complex) if hist else None;hp=np.zeros((J+1,nk)) if parts is not None else None
+        if hist:Yh=ys;hh=np.zeros((J+1,nk,n,n),complex)
+        if parts is not None:p0=s.K(0.,R,parts);pp=0*I;hP=np.zeros((J+1,nk,n,n),complex)
+        if kind=='B':
+            S,Si=roots(R);D=I.copy();Q=I.copy();PR=bool(int(os.environ.get('PRINTED','0')));hq=0*I;sq=lambda D:-s.K(0.,D@R@H(D));kq=sq(D);mm=0.
+        for t in range(1,J+1):
+            h1=h+dt*kk
+            if kind=='B':hq1=hq+dt*kq;Db=D;Qb=Q
+            for it in range(2):
+                hm=.5*(h+h1);X=L+hm
+                if kind=='B':
+                    qm=.5*(hq+hq1);D=bexpm(-(1. if PR else .5)*dt*qm)@Db;Q=bexpm(.5*dt*(s.Lv-qm))@Qb if PR else D;chi=1-np.einsum('kij,kjl,kil->k',D,R,ct(D)).real/trR
+                    lam,V=np.linalg.eig(X);Vi=np.linalg.inv(V);r=np.einsum('kia,kab,kib->ki',Vi,R,ct(Vi)).real;f=np.einsum('kia,kab,kib->ki',Vi,FL*S@pos(qm)@S,ct(Vi)).real/r
+                    X=X-(V*np.maximum(0,lam.real+f)[:,None])@Vi*chi[:,None,None]
+                g=bexpm(dt*X)@G;gi=g;c=np.zeros(nk,bool)
+                if kind!='none':
+                    x,Kx,c=cap(g@A,R,Kc)
+                    if c.any():gi=g.copy();gi[c]=(x[c]@iA[c])*s.mask[c]
+                kn=s.K(t*dt,gi@R);h1=h+.5*dt*(kk+kn)
+                if kind=='B':k2=sq(Q);hq1=hq+.5*dt*(kq+k2)
+            h=h1;kk=kn;G=g if kind=='B' else gi;Gi=gi
+            if kind!='none':Kc=Kx
+            if kind=='B':hq=hq1;kq=k2
+            if not np.isfinite(G).all() or abs(G).max()>1e8:return dict(broken=t*dt)
+            a,b=s.Ex(Gi,R);Yg+=.5*dt*(yg+a);Yl+=.5*dt*(yl+b);yg=a;yl=b
+            e[t]=np.einsum('kij,kjl,kil->k',G,R,ct(G)).real/trR;ei[t]=np.einsum('kij,kjl,kil->k',Gi,R,ct(Gi)).real/trR;acts[t]=c
+            if hist:Yh[t]=Yg+Yl;hh[t]=h
+            if parts is not None:p1=s.K(t*dt,Gi@R,parts);pp=pp+.5*dt*(p0+p1);p0=p1;hP[t]=pp
+        o=dict(Yg=Yg,Yl=Yl,h=h,e=e,ei=ei,acts=acts,dt=dt,J=J,T=T,G=G,Gi=Gi,broken=0,snap={},m=X-L-hm)
+        if hist:o['Y']=Yh;o['hh']=hh
+        if parts is not None:o['hP']=hP
+        return o
+    kind='cap';FL=1.
+    def march(s,R,T,J,rec=False,inner=False,capped=True,**k):return s.run(R,T,J,s.kind if capped else 'none',s.FL)
+    def wn(s,Y):return np.sqrt((abs(Y)**2).sum((-1,-2)))                                             # per wave
+    def read(s,Y,a,b,ref):
+        """largest departure from Y[ref] over [a,b]: total, worst wave, the wave"""
+        d=Y[a:b+1]-Y[ref];t=np.sqrt((s.mult*(abs(d)**2).sum((-1,-2))).sum(-1)).max()/s.sz(Y[ref]);w=s.wn(d).max(0)/s.wn(Y[ref]);return t,w.max(),s.nud[int(w.argmax())]
+    def trios(s,e,J,m=4):
+        """held legs, held trios; largest product of the three legs' amplitudes at the last age"""
+        held=[bool(e[m*J,j]>.01 and e[m*J,j]>=.5*e[m//2*J,j]) for j in range(s.nk)];ht=set();best=0
+        for j,p,q in zip(s.tj,s.tp,s.tq):
+            v=np.sqrt(e[m*J,j]*e[m*J,p[0]]*e[m*J,q[0]]);best=max(best,v)
+            if held[j] and held[p[0]] and held[q[0]]:ht.add(tuple(sorted((s.nud[j],s.nud[p[0]],s.nud[q[0]]))))
+        return held,sorted(ht),best
+f2=lambda v:' '.join(f'{x:.2g}' for x in np.atleast_1d(v))

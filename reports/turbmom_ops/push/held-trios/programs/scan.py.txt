@@ -1,0 +1,21 @@
+"""extra, no line: quick look for held legs over many states. solve at T = 6 to 8 longest lifetimes (residual <= 1e-3), march to 4T, list held waves by kind and the growth of each block"""
+from mine import *
+age.NETS['S4']=([(0,1),(1,0),(2,0),(3,0),(1,1),(1,-1),(2,1),(2,-1),(3,1),(3,-1)],(.3,.8))
+age.NETS['S5']=([(0,1),(0,2),(1,0),(2,0),(1,1),(1,-1),(2,1),(2,-1),(1,2),(1,-2)],(.25,1.5))
+for c in sys.argv[1:]:
+    nm,N,nu,P=c.split(',');N=int(N);nu=float(nu);P=float(P);t0=time.time();s=My(nm,N,nu,P=P);R=s.start('I');T=12.;dt=.125
+    for r in range(3):
+        J=int(round(T/dt));i=s.iterate(R,T,J,tol=1e-3,itmax=40,tmax=150);R=i['R'];o=s.run(R,4*T,4*J)
+        if o['broken']:break
+        e=o['e'];held,ht,best=s.trios(e,J);l=s.life(o);l=l[np.isfinite(l)&~np.array(held)]
+        if len(l)==0 or T>=6*l.max():break
+        T=8*l.max();dt=min(.125,l.min()/12)
+    if o['broken']:print(c,'broken');continue
+    n=s.N;gr=[(np.linalg.eigvals((s.L[j]+o['h'][j])).real.max()) for j in range(s.nk)];tx=[]
+    for j,k in enumerate(s.nud):
+        X=s.L[j]+o['h'][j]
+        if k[1]==0:tx.append(f"{k} plane {np.linalg.eigvals(X[:n,:n]).real.max():+.2f} span {np.linalg.eigvals(X[n:,n:]).real.max():+.2f}")
+        else:tx.append(f"{k} {gr[j]:+.2f}")
+    kd=[f"{k}:"+('in-plane' if (abs((o['G'][j]@R[j])[:n,:n])**2).sum()>(abs((o['G'][j]@R[j])[n:,n:])**2).sum() else 'spanwise') if k[1]==0 else str(k) for j,k in enumerate(s.nud) if held[j]]
+    print(f"{c} T {T:.3g} solved {i['ok']} {i['res']:.0e} | held {kd} trios {ht} product {best:.0e} | {'; '.join(tx)} | sec {time.time()-t0:.0f}",flush=True)
+    np.savez(f"out/scan_{nm}_{N}_{nu:g}_{P:g}.npz",R=R,T=T,dt=dt)

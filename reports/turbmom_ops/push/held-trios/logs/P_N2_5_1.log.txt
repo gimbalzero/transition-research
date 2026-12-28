@@ -1,0 +1,5 @@
+  look 0: T 54 solved True res 4.1e-04 None lifetimes 3.1 2.3 1.6 1.9 1.8
+  look 1: T 24.6 solved True res 4.1e-04 None lifetimes 3.1 2.3 1.6 1.9 1.8
+N2 N5 nu 0.005 1B AS PRINTED floor x 1 step 0.11 T 24.6 | residual 7.8e-06 None | Y departs T-4T 4.9e-16 worst wave 1.7e-15 | outer e at T 7.5e-09 7.5e-11 1.4e-18 1.4e-23 1.3e-20, 4T 1.2e-32 5.2e-40 3.1e-72 5.8e-94 6.1e-81 | inner at 4T 1.2e-32 5.2e-40 3.1e-72 5.8e-94 6.1e-81 | growth L-h -0.3 -0.46 -0.16 -0.69 -0.74; L-h-m -0.37 -0.46 -0.83 -1.1 -0.94 | main flow larger [1, 1, 0, 1, 1] True | lifetimes 3.1 2.3 1.6 1.9 1.8
+  against the cap's state: exchange all 0.0260 by wave 0.017 0.026 0.027 0.022 0.029 | R all 0.0247 by wave 0.022 0.023 0.023 0.023 0.028 | energy ratio by wave 0.98 0.98 0.98 0.98 0.97
+  marches 20 sec 175

@@ -1,0 +1,8 @@
+"""anew.py net N nu P file stepdiv tmax: the state solved anew with last age T, 2T, 4T (T from the file); how far it moves; is it steady; what the exchange does if marched to twice its last age"""
+from mine import *
+t0=time.time();a=sys.argv;nm,N,nu,P,fn,sd,lim=a[1],int(a[2]),float(a[3]),float(a[4]),a[5],float(a[6]),float(a[7]);s=My(nm,N,nu,P=P);z=np.load(fn);R=R0=z['R'];T=float(z['T']);dt=float(z['dt'])/sd;J=int(round(T/dt));old=R;ins=[j for j,k in enumerate(s.nud)]
+for m in (1,2,4):
+    i=s.iterate(R,m*T,m*J,tol=1e-4,itmax=60,tmax=lim,tau=20.);Rn=i['R'];np.savez(fn.replace('.npz',f'_anew{m}_{sd:g}.npz'),R=Rn,T=T*m,dt=dt)
+    o=s.run(Rn,m*T,m*J);e=o['e'][-1]
+    print(f"{nm} N{N} nu {nu:g} step {dt:.3g} last age {m*T:.4g}: residual {i['res']:.1e} rounds {i['n']} {i.get('why')} | moved from the state before: all {s.sz(Rn-old)/s.sz(Rn):.1e}, by wave {f2(s.wn(Rn-old)/s.wn(Rn))}; from the first {s.sz(Rn-R0)/s.sz(R0):.1e} worst {(s.wn(Rn-R0)/s.wn(R0)).max():.1e} | e at last age {f2(e)} | least eig {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in Rn):.1e} | main {s.mainflow(Rn)[1]} | sec {time.time()-t0:.0f}",flush=True)
+    old=R=Rn

@@ -1,0 +1,21 @@
+"""look.py net N nu P file M stepdiv ages(xT): the solved R held, long march, heights M; frequencies of held legs, what the held trios give, h from held partners"""
+from mine import *
+a=sys.argv;nm,N,nu,P,fn,M,sd,ag=a[1],int(a[2]),float(a[3]),float(a[4]),a[5],int(a[6]),float(a[7]),int(a[8]);t0=time.time()
+z=np.load(fn);R=z['R'];T=float(z['T']);dt=float(z['dt'])/sd;J=int(round(T/dt/2))*2;s=My(nm,N,nu,P=P,M=M);q=s.run(R,4,1)if 0 else None
+# which waves are held: from a quick look with few heights is not trusted; decided on this march itself, parts for k_x>0,k_z=0 waves
+ins=[j for j,k in enumerate(s.nud) if k[1]==0];o=s.run(R,ag*T,ag*J,hist=True,parts=ins);Y=o['Y'];e=o['e'];m=ag//2;A=[1,2,4,8,16];A=[x for x in A if x<=ag]
+held,ht,best=s.trios(e,J,ag);print(f"{nm} N{N} nu {nu:g} P {P:g} heights {M} step {T/J:.3g} T {T:.3g} to {ag}T | residual at T {s.resid(R,Y[J]):.1e} at {ag}T {s.resid(R,Y[-1]):.1e}\n  waves {s.nud}\n  held {[k for k,x in zip(s.nud,held) if x]} trios {ht}")
+for x in A:print(f"  e at {x}T {f2(e[x*J])}")
+for x in A[:-1]:
+    r=s.read(Y,x*J,2*x*J,2*x*J);av=Y[x*J:2*x*J+1].mean(0);hh=o['hh'];hP=o['hP'];hz=s.wn(hh)
+    print(f"  over {x}T-{2*x}T: Y departs {r[0]:.1e}, worst wave {r[1]:.1e} {r[2]}; by wave {f2(s.wn(Y[x*J:2*x*J+1]-Y[2*x*J]).max(0)/s.wn(Y[2*x*J]))}; end against mean of the stretch {s.sz(av-Y[2*x*J])/s.sz(av):.1e} | h departs by wave {f2(s.wn(hh[x*J:2*x*J+1]-hh[2*x*J]).max(0)/hz[2*x*J])}; |h| {f2(hz[2*x*J])}; part from along-stream waves {f2(s.wn(hP[2*x*J]))}")
+print(f"  growth of L-h at end {f2(s.growth(o['h']))}")
+# frequencies of the held legs from the last two instants of a short continuation: phase of tr(G(a+dt) R G(a)^H)
+y=s.wn(np.diff(Y,axis=0)/o['dt']);print(f"  integrand by wave: early {f2(y[:3].mean(0))}; mean over last T {f2(y[-J:].mean(0))}; smallest, largest in last T {f2(y[-J:].min(0))}; {f2(y[-J:].max(0))}")
+lam=[np.linalg.eigvals(s.L[j]+o['h'][j]) for j in range(s.nk)];w=[l[l.real.argmax()] for l in lam];print('  fastest growing motion, rate and frequency:',' '.join(f"{k}: {x.real:+.3g}{x.imag:+.3g}i" for k,x in zip(s.nud,w)))
+# swing of the integrand's largest element per along-stream wave
+for j in ins:
+    v=np.diff(Y[-2*J:,j],axis=0).reshape(2*J-1,-1);c=v[:,abs(v).mean(0).argmax()]
+    if abs(c).max()>0:
+        F=abs(np.fft.fft(c*np.hanning(len(c)),8*len(c)));fr=np.fft.fftfreq(8*len(c),o['dt'])*2*np.pi;print(f"  {s.nud[j]} exchange rate swings at {fr[F.argmax()]:+.3f} (resolution {np.pi/T:.3f}), amplitude over |Y_k| {abs(c).mean()/o['dt']/s.wn(Y[-1])[j]:.1e}")
+np.savez(fn.replace('.npz',f'_look{M}_{sd:g}.npz'),y=y[::4].astype(np.float32),e=e[::4].astype(np.float32));print('  sec',round(time.time()-t0))

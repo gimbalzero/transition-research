@@ -1,0 +1,16 @@
+"""ownrun.py net N nu P file M step upto(xT): the same solved R (or 'II') through the second program; survivors, exchange against mine.py"""
+from own import *
+import mine
+a=sys.argv;nm,N,nu,P,fn,M,dt,up=a[1],int(a[2]),float(a[3]),float(a[4]),a[5],int(a[6]),float(a[7]),float(a[8]);t0=time.time()
+s=mine.My(nm,N,nu,P=P)
+if fn=='II':R=s.start('II');T=4.
+else:z=np.load(fn);R=z['R'];T=float(z['T'])
+ix,un=mine.age.NETS[nm];o=Own(ix,un,N,nu,M);b=mine.age.Net(ix,un,N,M,nu,lambda y:3*(1-y*y)*(1+.3*y*y),False,half=False);full=s.full(R)
+Q={k:np.einsum('aiy,iyc,y->ac',cj(o.f[k]),b.f[k],o.w) for k in o.pos};print('bases span the same:',max(abs(Q[k]@cj(Q[k]).T-np.eye(2*N)).max() for k in Q),'L',max(abs(Q[k]@b.L[k]@cj(Q[k]).T-o.L[k]).max() for k in Q),'build sec',round(time.time()-t0),flush=True)
+Ro={k:Q[k]@full[k]@cj(Q[k]).T for k in Q};T2=T*up;J=int(round(T2/dt/4))*4;t0=time.time();x=march(o,Ro,T2,J);t1=time.time();m=s.run(R,T2,J,hist=True);t2=time.time()
+f=mine.f2
+for q in (J//4,J//2,J):
+    Y=np.array([cj(Q[k]).T@x['Y'][q][k]@Q[k] for k in s.nud])
+    print(f"  age {q*T2/J:.3g}: survivors second {f([x['e'][q][k] for k in s.nud])} | mine {f(m['e'][q])} | exchange differs {s.sz(Y-m['Y'][q])/s.sz(Y):.1e} by wave {f(s.wn(Y-m['Y'][q])/s.wn(Y))}")
+A=[np.array([cj(Q[k]).T@x['Y'][j][k]@Q[k] for k in s.nud]) for j in range(J//2,J+1,max(1,J//200))];d=max(s.sz(y-A[-1]) for y in A)/s.sz(A[-1]);dw=max((s.wn(y-A[-1])/s.wn(A[-1])).max() for y in A);r=s.read(m['Y'],J//2,J,J)
+g=[np.linalg.eigvals(o.L[k]+x['h'][k]).real.max() for k in s.nud];print(f"  departs over the last half: second {d:.1e} {dw:.1e} | mine {r[0]:.1e} {r[1]:.1e} | growth second {f(g)} | mine {f(s.growth(m['h']))} | sec {t1-t0:.0f} {t2-t1:.0f}")

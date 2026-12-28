@@ -269,10 +269,13 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Heilwig** | examiner: does the memory end when the averages solve the equation? | distrusts made-up states | | done |
 | **Kordula** | judge: the end of memory with solved averages | neutral | | done |
 | **Notgard** | inventor: a memory whose end follows from the energy balance | asks first who pays, and to whom | | done |
-| **Adelgard** | examiner: can a whole trio be held, and does the floor show? | reads the exchange, not the memory | | at work |
+| **Adelgard** | examiner: can a whole trio be held, and does the floor show? | reads the exchange, not the memory | | done: readings; own control went wrong |
+| **Ortlind** | audits Adelgard's report on held trios | judge | neutral | at work |
+| **Wunhild** | own session, branch `claude/push-ruler-check`: does the solved exchange depend on the cap's ruler? (on the current Opus: solves and a new cap map) | numerical optimisation | makes the control fail first | at work |
 | **Gerswind** | judge of Notgard's five ways to a memory that ends | judge | neutral | done: nothing ready to freeze |
 | **Hadumod** | does anything force one way of applying the limit? (on the current Opus: hard) | convex analysis, optimal transport | distrusts convenient choices | done: judged, core survives |
 | **Reglind** | judge of Hadumod's page on the limit | judge | neutral | done: core survives, four sentences replaced |
+| **Roswin** | repairs the form in which viscosity on wrinkles ends memory (candidate 3; on the current Opus: hard) | mixing and transport of ink | asks who really pays | at work |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |

@@ -1,0 +1,10 @@
+S2 N4 nu 0.005 T 82.0
+  (0, 1): survivor at 4T in-plane 5.9e-68 spanwise 7.4e-66 | share of R 0.12 0.88 | growth of each block -1.114 -0.159 | coupling blocks of L+h 2e-01 2e+00
+  (0, 2): survivor at 4T in-plane 8.7e-91 spanwise 1.6e-88 | share of R 0.12 0.88 | growth of each block -2.165 -0.206 | coupling blocks of L+h 3e-01 3e+00
+  (1, 0): survivor at 4T in-plane 2.0e-31 spanwise 2.9e-02 | share of R 0.88 0.12 | growth of each block -0.435 +0.130 | coupling blocks of L+h 1e-16 1e-16
+  (1, 1): survivor at 4T in-plane 1.3e-108 spanwise 1.7e-107 | share of R 0.13 0.87 | growth of each block -0.879 -0.239 | coupling blocks of L+h 5e-01 2e+00
+  (1, 2): survivor at 4T in-plane 1.9e-102 spanwise 1.6e-100 | share of R 0.11 0.89 | growth of each block -2.006 -0.246 | coupling blocks of L+h 5e-01 3e+00
+  (2, 0): survivor at 4T in-plane 4.7e-31 spanwise 4.3e-02 | share of R 0.89 0.11 | growth of each block -0.600 +0.685 | coupling blocks of L+h 7e-16 4e-16
+  (3, 0): survivor at 4T in-plane 6.0e-31 spanwise 5.8e-02 | share of R 0.82 0.18 | growth of each block -0.948 +1.375 | coupling blocks of L+h 2e-15 8e-16
+  coefficients (www, w from in-plane x w, in-plane x3, in-plane from ww): {((1, 0), (2, 0), (3, 0)): '0 0.91 1.5 0', ((1, 0), (1, 0), (2, 0)): '0 0.54 1.1 0', ((1, 0), (2, 0), (1, 0)): '0 0.66 1.1 0', ((1, 0), (3, 0), (2, 0)): '0 0.99 1.5 0', ((2, 0), (1, 0), (3, 0)): '0 0.67 1.5 0', ((2, 0), (1, 0), (1, 0)): '0 0.54 0.71 0', ((2, 0), (3, 0), (1, 0)): '0 0.99 1.5 0', ((3, 0), (1, 0), (2, 0)): '0 0.67 1.2 0', ((3, 0), (2, 0), (1, 0)): '0 0.91 1.2 0'}
+  largest exchange rates left at 4T over |Y|: [(((1, 0), (2, 0), (3, 0)), '1.5e-21'), (((1, 0), (1, 0), (2, 0)), '2.4e-26'), (((0, 1), (1, 0), (1, 1)), '1.1e-92'), (((0, 2), (1, 0), (1, 2)), '3.3e-100')] sec 55

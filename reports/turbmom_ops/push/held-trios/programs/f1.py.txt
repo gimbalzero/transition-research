@@ -1,0 +1,12 @@
+"""the control that went wrong: heights, phases, size of the in-stream trios' share; and the same with nothing swinging (no main flow, memory off)"""
+from mine import *
+M=int(sys.argv[1]);T,J=16.,160
+s=My('S1',4,.005,M=M);R=s.start('II');g=[1. if k[1]==0 else 0 for k in s.nud]
+def show(tag,o):
+    Y=o['Y'];e=o['e'];r=lambda a,b,c:'%.4f %.4f %s'%s.read(Y,a,b,c)
+    y=np.diff(Y,axis=0)/o['dt'];late=Y[2*J:4*J+1].mean(0);lt=Y[4*J:].mean(0)
+    print(f"{tag} | 2T-4T {r(2*J,4*J,4*J)} | 4T-8T {r(4*J,8*J,8*J)} | mean over 2T-4T against 4T-8T {s.sz(late-lt)/s.sz(lt):.4f}, worst wave {(s.wn(late-lt)/s.wn(lt)).max():.4f} | integrand late/first (3,0) {s.wn(y[-J:])[:,s.nud.index((3,0))].mean()/s.wn(y[:3])[:,s.nud.index((3,0))].mean():.3f} | e 4T {f2(e[4*J])} 8T {f2(e[8*J])} | trios {s.trios(e,J)[1]}")
+    hh=o['hh'];hz=s.wn(hh);print('     |h| by wave at T',f2(hz[J]),'2T',f2(hz[2*J]),'4T',f2(hz[4*J]),'8T',f2(hz[8*J]),'| spread 2T-4T',f2([(s.wn(hh[2*J:4*J+1,j]-hh[4*J,j]).max()/hz[4*J,j]) for j in range(s.nk)]),'4T-8T',f2([(s.wn(hh[4*J:,j]-hh[8*J,j]).max()/hz[8*J,j]) for j in range(s.nk)]),'| growth',f2(s.growth(o['h'])),flush=True)
+t0=time.time();show(f'M {M}',s.run(R,8*T,8*J,hist=True,gfree=g));print('sec',round(time.time()-t0))
+if M<60:
+    s.mem=False;s.L=s.Lv.copy();show('no main flow, memory off, same growth',s.run(R,8*T,8*J,hist=True,gfree=g))

@@ -1,0 +1,9 @@
+  look 0: T 12 dt 0.125 solved True res 7.1e-04 (None) lifetimes 4.5 3.8 2.1 2.6 held [(1, 0)]
+  look 1: T 72 dt 0.125 solved True res 7.1e-04 (None) lifetimes 4.5 3.8 2.1 2.6 held [(1, 0)]
+N1 N5 nu 0.005 P 0.3 half 0 M 56 | T 72 dt 0.125 | residuals 5.3e-06 5.3e-06 5.3e-06 | least eigenvalue of R 1.7e-02 energy sum 1e-15 | main flow larger [1, 1, 0, 1] sum True
+  waves [(0, 1), (0, 2), (1, 0), (1, 1)]
+  lifetimes 4.5 3.8 2.1 2.6 | e at T 1e-17 4.4e-16 0.069 1.1e-14; 2T 3.7e-34 1.3e-30 0.069 5.1e-26; 4T 4.9e-67 1.1e-59 0.069 1.2e-48
+  held [(1, 0)] held trios [] largest trio product at 4T 2.0e-58 | growth of L-h -0.26 -0.23 0.42 -0.18
+  cT 0.0e+00 cW 0.0e+00 (0, 1) cR 0.0e+00 cRw 0.0e+00 | mean of Y over 2T-4T against 4T 1.2e-14 | |h| T,2T,4T 2.3 5 2.9 3.4; 2.3 5 2.9 3.4; 2.3 5 2.9 3.4
+  READING INDEPENDENT | share of energy by wave 0.21 0.2 0.16 0.43 | marches 33 sec 276
+  control memory off: cT 0.0e+00 cW 0.0e+00

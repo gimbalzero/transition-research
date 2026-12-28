@@ -1947,3 +1947,30 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **What broke.** The spread over a few rulers as the closure's own uncertainty: a further ruler lies outside it most of the time. Ada had told the owner this as the way on; corrected.
 **What it taught.** The clash is between demands on a repair, not in the fluid: it speaks against needing a repair. Showing several rulers can prove that a result depends on the choice, never that it is right.
 (`judge/push_which_limit_derivation.md`.)
+
+## Whole trios held along the stream, and the floor of 1B (Adelgard, 28 December 2026)
+**Question.** On nets with one held wave the exchange needed no last age, because two legs of every trio were dead. Is that still so where all three legs can be held? What does h do with a held partner? And does the late-births rule 1B rest on its assumed floor?
+
+**Reasoning.** Steady energy equation 0 = L R + R L^H + X + F, with X = Y + Y^H, Y(T) = int_0^T (trio terms) da, dG/da = (L - h)G, cap G R G^H <= R.
+1. A held leg is a swinging motion x exp(-i w a). Three of them give dY/da ~ exp(-i(w_k - w_p - w_q)a). With a mismatch O, Y(T) swings by rate/O for ever: it has a mean and no limit. Without one it grows as T.
+2. Waves without variation across the span (k_z = 0): spanwise velocity is a dye. (0,0,w).grad w' = w d/dz w' = 0, and it pushes nothing into the plane. Three spanwise legs exchange exactly nothing; an in-plane leg is needed. L takes from spanwise motion only, so h alone can hold it.
+3. Partner in h: int dr int dy f(y) (1, r U') exp(i(k_x U - w)r). Since r U' exp(ik_x U r) = (1/ik_x) d/dy exp(ik_x U r), the factor r can be moved onto smooth functions. Heights then mix, with a tail r^-1/2 from the centre line. For k_x = 0 nothing mixes and h grows without end.
+
+**Outcome.**
+- Held whole trios (1,0), (2,0), (3,0) in solved states: spanwise only with 4 and 5 motions, exchange independent of the last age to 7e-9.
+- With 6 motions, nu .005, on two nets in-plane motions are held as well, and the exchange keeps swinging with the last age: .1% (worst wave .5%) on one net at two steps; 1 to 2% (4 to 7%) on the other, by two programs, its late course not converged. At .002 with 5 motions nothing is held.
+- h settles with a held partner of k_x not 0; made-up, it grows without end with one of k_x = 0.
+- 1B (as in its author's programs, not as printed) has a steady state in four cells and ends the memory in all, also where the cap leaves an exchanging trio held. State 3 to 4% from the cap's. Floor halved: exchange moves .4 to 1.3%. Doubled: 3 to 5%, at the line of 5%. As printed: halved .6 to 1.6%, doubled 4.4 to 6.6%, over the line in one cell.
+
+**Label.** READING, not a verdict, for question A: my must-fail control was built wrongly and voids the lined verdict. Question B: by lines fixed first; no decision for the programs' form. One hand, small nets, made-up mean shear, unjudged.
+
+**What broke.** "A trio always has a dead leg", and with it the exact sentence "the solved exchange needs no last age". Not broken: that the change is small. In my control: "held means it matters".
+
+**What it taught.**
+(1) Ask which *kind* of motion is held before asking whether a trio is held.
+(2) The bad direction is more motions a wave: in-plane growth of (3,0) goes -.95, -.02, then held, for 4, 5, 6.
+(3) A must-fail control has to be shown to fail before it is written into a line.
+(4) A height grid can't carry exp(ik_x U a) at late age: h gets a false wobble. Projecting the swing on the grid's polynomials costs nothing and is exact.
+(5) An exchange that only swings has a mean. Whether many waves cancel the swing is a question no small net answers.
+(6) A program can differ from its page: 1B did, in the clock and in the floor's partners.
+(`push/held-trios/report.md`; not judged. Next: Ortlind audits; Wunhild tests whether the solved exchange depends on the ruler of the cap.)

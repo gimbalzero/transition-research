@@ -1,0 +1,12 @@
+"""floor x2 (or .5) against x1, both at the same step; programs' form (B) and printed form (BP)"""
+from mine import *
+for nm,N,nu in (('N1',5,.005),('N1',6,.002),('N2',5,.005)):
+    s=My(nm,N,nu);X=lambda R:-s.rate0(R)-s.F
+    for K in ('B','BP'):
+        for sd in ('1','2'):
+            g=lambda f:f'out/{K}_{nm}_{N}_{nu:g}_{f}_{sd}.npz'
+            for f in ('0.5','2'):
+                if os.path.exists(g('1')) and os.path.exists(g(f)):
+                    a,b=X(np.load(g('1'))['R']),X(np.load(g(f))['R']);print(nm,N,nu,K,'step/'+sd,'floor x',f,'exchange moves %.4f worst wave %.4f'%(s.sz(b-a)/s.sz(a),(s.wn(b-a)/s.wn(a)).max()))
+    if all(os.path.exists(f'out/{K}_{nm}_{N}_{nu:g}_1_1.npz') for K in ('B','BP')):
+        a,b=[X(np.load(f'out/{K}_{nm}_{N}_{nu:g}_1_1.npz')['R']) for K in ('B','BP')];print(nm,N,nu,'printed against programs, floor x 1: exchange differs %.4f'%(s.sz(b-a)/s.sz(a)))

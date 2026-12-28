@@ -1,0 +1,8 @@
+"""extra, no line: made-up state II on S1, waves held by an added growth. (a) all along-stream motions, in-plane ones too, growth 3: a whole trio that exchanges is held. (b) (0,1) held: a partner without phase mixing."""
+from mine import *
+T,J=16.,320
+for tag,sel,gg in (('F3 along-stream waves +3',lambda k:k[1]==0,3.),('F4 (0,1) +2',lambda k:k==(0,1),2.)):
+    t0=time.time();s=My('S1',4,.005);R=s.start('II');N=s.N;g=[gg if sel(k) else 0. for k in s.nud];o=s.run(R,8*T,8*J,hist=True,gfree=g);Y=o['Y'];e=o['e'];tr=np.einsum('kii->k',R).real;A=np.linalg.cholesky(R)
+    pl=[(abs((o['G'][j]@A[j])[:N])**2).sum()/tr[j] for j in range(s.nk)];hz=s.wn(o['hh']);y=np.diff(Y,axis=0)/o['dt']
+    print(tag,s.nud,'e at 4T',f2(e[4*J]),'8T',f2(e[8*J]),'| in-plane or roll part at 8T',f2(pl),'| 2T-4T %.1e %.1e %s'%s.read(Y,2*J,4*J,4*J),'| 4T-8T %.1e %.1e %s'%s.read(Y,4*J,8*J,8*J))
+    print('   |h| by wave at T,2T,4T,8T:',' ; '.join(f2(hz[x*J]) for x in (1,2,4,8)),'| rate left at 8T over |Y|',f"{s.sz(y[-1])/s.sz(Y[-1]):.1e}",'sec',round(time.time()-t0),flush=True)

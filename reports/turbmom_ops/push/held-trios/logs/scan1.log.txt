@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/755704392552/scratchpad/adelgard.vu3CmP/prog/scan.py", line 19, in <module>
+    x=np.einsum('kij,kj->ki',o['G']@np.linalg.cholesky(R),np.ones(s.n))
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+ValueError: einstein sum subscripts string contains too many subscripts for operand 1

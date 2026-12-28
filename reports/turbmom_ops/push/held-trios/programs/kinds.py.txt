@@ -1,0 +1,24 @@
+"""which kind of motion is held: in-plane (rolls' kind, first N) or spanwise (last N); integrand of the exchange split by whether all three legs of an along-stream trio are spanwise.
+kinds.py f1 | net N nu P file   [ages xT]"""
+from mine import *
+a=sys.argv;t0=time.time();g=None
+if a[1]=='f1':s=My('S1',4,.005);R=s.start('II');T,J=16.,160;g=[1. if k[1]==0 else 0 for k in s.nud];tag='F1'
+else:
+    nm,N,nu,P,fn=a[1],int(a[2]),float(a[3]),float(a[4]),a[5];z=np.load(fn);R=z['R'];T=float(z['T']);J=int(round(T/float(z['dt'])));s=My(nm,N,nu,P=P);tag=f'{nm} N{N} nu {nu:g}'
+o=s.run(R,4*T,4*J,gfree=g);N=s.N;G=o['G'];ins=[j for j,k in enumerate(s.nud) if k[1]==0];tr=np.einsum('kii->k',R).real
+b=lambda X:np.r_[(abs(X[:N,:N])**2).sum(),(abs(X[N:,:N])**2).sum(),(abs(X[:N,N:])**2).sum(),(abs(X[N:,N:])**2).sum()]
+print(tag,'T',round(T,2));A=np.linalg.cholesky(R)
+for j in range(s.nk):
+    x=G[j]@A[j];e=[(abs(x[:N])**2).sum()/tr[j],(abs(x[N:])**2).sum()/tr[j]];L=s.L[j]+o['h'][j]+(np.eye(s.n)*g[j] if g else 0);gr=[np.linalg.eigvals(L[:N,:N]).real.max(),np.linalg.eigvals(L[N:,N:]).real.max()]
+    er=[np.trace(R[j][:N,:N]).real/tr[j],np.trace(R[j][N:,N:]).real/tr[j]]
+    print(f"  {s.nud[j]}: survivor at 4T in-plane {e[0]:.1e} spanwise {e[1]:.1e} | share of R {er[0]:.2f} {er[1]:.2f} | growth of each block {gr[0]:+.3f} {gr[1]:+.3f} | coupling blocks of L+h {np.linalg.norm(L[:N,N:]):.0e} {np.linalg.norm(L[N:,:N]):.0e}")
+if a[1]=='f1' or True:
+    mx={}
+    for x,(j,p,q) in enumerate(zip(s.tj,s.tp,s.tq)):
+        if j in ins and p[0] in ins and q[0] in ins:
+            Nk=s.Nk[x];key=tuple(s.nud[i] for i in (j,p[0],q[0]));mx[key]=[abs(Nk[N:,N:,N:]).max(),abs(Nk[N:,:N,N:]).max(),abs(Nk[:N,:N,:N]).max(),abs(Nk[:N,N:,N:]).max()]
+    print('  coefficients (www, w from in-plane x w, in-plane x3, in-plane from ww):',{k:f2(v) for k,v in mx.items()})
+    t=s.Ex(o['Gi'],R,trio=True);v={}
+    for x,(j,p,q) in enumerate(zip(s.tj,s.tp,s.tq)):
+        key=tuple(sorted((s.nud[i] for i in (j,p[0],q[0]))));v[key]=v.get(key,0)+(abs(t[x])**2).sum()
+    top=sorted(v.items(),key=lambda u:-u[1])[:4];print('  largest exchange rates left at 4T over |Y|:',[(k,f"{np.sqrt(u)/s.sz(o['Yg']+o['Yl']):.1e}") for k,u in top],'sec',round(time.time()-t0))

@@ -1,0 +1,5 @@
+N2 N5 nu 0.005 1B floor x 2 step 0.11 T 25.5 | residual 4.9e-06 None | Y departs T-4T 0.0e+00 worst wave 0.0e+00 | outer e at T 1.2e-16 1.1e-21 1.8e-41 4e-52 4e-42, 4T 9.7e-68 1.3e-87 6.1e-171 1.9e-217 3.6e-173 | inner at 4T 9.7e-68 1.3e-87 6.1e-171 1.9e-217 3.6e-173 | growth L-h -0.27 -0.41 -0.46 -0.73 -0.75; L-h-m -0.76 -0.99 -2 -2.5 -2 | main flow larger [1, 1, 0, 1, 1] True | lifetimes 2.5 1.9 1.5 1.5 1.4
+  against the cap's state: exchange all 0.0134 by wave 0.0084 0.012 0.0097 0.016 0.014 | R all 0.0170 by wave 0.011 0.016 0.0088 0.016 0.022 | energy ratio by wave 1 1 1 1 1
+  against 1B x 1: exchange all 0.0308 by wave 0.025 0.039 0.034 0.021 0.031 | R all 0.0412 by wave 0.033 0.039 0.031 0.038 0.051 | energy ratio 1 1 1 1 1
+  R of x 1 held: exchange moves all 0.0515 by wave 0.028 0.049 0.055 0.051 0.054
+  marches 16 sec 93

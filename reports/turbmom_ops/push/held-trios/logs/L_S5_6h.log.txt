@@ -1,0 +1,14 @@
+S5 N6 nu 0.005 P 0.3 heights 60 step 0.0625 T 88 to 4T | residual at T 2.6e-03 at 4T 2.5e-03
+  waves [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+  held [(1, 0), (2, 0), (2, 1)] trios [((1, 0), (1, 0), (2, 0))]
+  e at 1T 1.9e-16 8.5e-15 0.053 0.00088 4.8e-19 0.19 0.19
+  e at 2T 1.6e-31 4.9e-28 0.046 0.00026 2e-36 0.19 0.14
+  e at 4T 1.2e-61 1.8e-54 0.045 3.4e-06 6.3e-71 0.18 0.14
+  over 1T-2T: Y departs 1.2e-03, worst wave 5.1e-03 (1, 0); by wave 2.1e-10 1.3e-08 0.0051 0.00071 4e-12 0.00086 0.00064; end against mean of the stretch 5.2e-04 | h departs by wave 0.064 0.12 0.088 0.071 0.12 0.084 0.093; |h| 3.6 6.3 3.2 4 6.5 5 5.2; part from along-stream waves 0.47 1.8 0.36 0.56 1.9 0.72 0.88
+  over 2T-4T: Y departs 1.2e-03, worst wave 5.3e-03 (1, 0); by wave 2.9e-28 3.1e-15 0.0053 0.00029 0 0.00058 0.00026; end against mean of the stretch 5.5e-04 | h departs by wave 0.042 0.062 0.076 0.049 0.062 0.065 0.064; |h| 3.6 6.3 3.3 4.1 6.4 5.1 5.2; part from along-stream waves 0.45 1.7 0.35 0.55 1.8 0.71 0.86
+  growth of L-h at end -0.2 -0.17 0.5 -0.0081 -0.22 1.6 0.56
+  integrand by wave: early 0.084 0.063 0.049 0.071 0.059 0.041 0.072; mean over last T 0 0 2.5e-05 6.7e-07 0 5.2e-07 6.2e-07; smallest, largest in last T 0 0 2.4e-05 1.3e-07 0 4e-07 2.9e-07; 0 0 2.6e-05 1.4e-06 0 6.7e-07 1.2e-06
+  fastest growing motion, rate and frequency: (0, 1): -0.196+5.09e-16i (0, 2): -0.172-4.87e-16i (1, 0): +0.498-0.671i (1, 1): -0.00814-0.389i (1, 2): -0.223-0.732i (2, 0): +1.56-1.38i (2, 1): +0.563-1.03i
+  (1, 0) exchange rate swings at +0.304 (resolution 0.036), amplitude over |Y_k| 3.3e-04
+  (2, 0) exchange rate swings at +0.580 (resolution 0.036), amplitude over |Y_k| 1.5e-05
+  sec 390

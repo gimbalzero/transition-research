@@ -1,0 +1,5 @@
+bases span the same: 2.4868995751603507e-14 L 2.3838087864542075e-13 build sec 6
+  age 46.8: survivors second 1.4e-08 9.4e-10 0.047 3.8e-08 3.7e-13 0.047 0.26 | mine 1.7e-08 8.6e-10 0.047 2.3e-08 3.1e-13 0.047 0.28 | exchange differs 1.5e-03 by wave 0.00094 0.0012 0.0032 0.00098 0.0011 0.0032 0.00086
+  age 93.6: survivors second 7.4e-16 8.8e-18 0.047 7e-10 1.1e-24 0.2 0.27 | mine 9.1e-16 6.6e-18 0.047 4.2e-12 7.8e-25 0.19 0.25 | exchange differs 2.0e-02 by wave 0.00094 0.0012 0.066 0.00098 0.0011 0.053 0.013
+  age 187: survivors second 3.2e-25 1.1e-33 0.17 1.2e-06 3.3e-44 0.2 0.27 | mine 3.3e-26 6.3e-34 0.17 6e-13 2.2e-40 0.2 0.27 | exchange differs 3.1e-02 by wave 0.00094 0.0012 0.095 0.00098 0.0011 0.094 0.019
+  departs over the last half: second 2.0e-02 7.0e-02 | mine 1.6e-02 4.9e-02 | growth second 0.0026 -0.19 0.46 0.11 -0.12 1.7 3.4 | mine 0.063 -0.19 0.46 0.15 -0.11 1.7 3.4 | sec 727 85

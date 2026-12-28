@@ -1,0 +1,20 @@
+2026-12-28T01:23:32Z lines.md finished; nothing has been run
+bc597ba393a82a4e9bc1d7bcb5b10ca75e1d2c34669da189fb944706e62632ff  lines.md
+2026-12-28T01:23:32Z row guard asked
+2026-12-28T01:24:31Z first march (controls)
+2026-12-28T01:26:29Z CONTROL F1 WENT WRONG: made-up state with two whole held trios reads .0034/.016 (2T-4T), .005/.026 (4T-8T), not DEPENDS. F2 right (.1607, .3119). By lines.md: "one wrong: stop, void". No line is moved. So question A gets no lined verdict from me; what follows are readings. F1 is looked at closer (heights, phases) because it is the asked case itself.
+2026-12-28T01:28:30Z cells of question A started
+2026-12-28T01:30:38Z for about 3 minutes four of my processes ran instead of two (a call went to the background); the two cells stopped, restarted through a queue of two
+2026-12-28T01:33:46Z f1 runs had been started without the one-thread setting; stopped (own process ids), all further runs go through q.py (one thread, two slots)
+2026-12-28T01:40:28Z found: the height grid fails at late age (false h). Phase now projected exactly on the grid's polynomials (chkph.log); S2 4 .005 and S1 5 .005 restarted with it. S1 4 .005 was done with the plain grid (no held wave there)
+2026-12-28T01:47:32Z learned from Ada (an audit by another): held along-stream waves are pure spanwise velocity; three such legs exchange exactly nothing; held (1,0),(2,0),(3,0) seen elsewhere with a settled exchange. My S2 4 .005 had shown held (1,0),(2,0),(3,0) at 01:41 before that; its exchange reading not yet seen. No line moves. Added reading: which kind is held in each cell, F1 included
+2026-12-28T02:10:32Z S2 6 .005: first driver stopped after its second look (at age 376 another set of waves held, (0,1) among them); redone with cellF.py: state found at 5 lifetimes, then T, 2T, 4T by the residual (same rule, faster)
+2026-12-28T02:19:41Z S2 6 .005: state solved at age 29 isn't steady at T=94, 2T, 4T; in-plane motions of (1,0),(2,0) held. Followed up: 8T, half step, second program, other motions
+2026-12-28T02:32:39Z half step of S2 6 .005: late course differs in detail (in-plane legs gone again by 4T), size of the late change alike (1%, worst wave 4%)
+2026-12-28T02:45:26Z second program on S2 6 stopped after 14 minutes unfinished; again to one T with progress marks and tolerance 1e-7, and on S2 4
+2026-12-28T02:46:48Z correction: it had just finished by itself, nothing was stopped
+2026-12-28T02:55:56Z solving anew at 4T stopped by me (2T hadn't gone below 1.3e-3 in 10 rounds)
+2026-12-28T03:11:40Z S2 7 .005 stopped by me: residual .74 after 327 s, no state, no statement
+2026-12-28T03:19:13Z a short comparison ran as a third process beside two for some seconds
+2026-12-28T03:28:42Z learned from Ada: Notgard's programs differ from the printed 1B (clock -hq/2 instead of -hq; no viscosity in the floor's partners). Mine copied the programs. No line moves; printed form added as a separate reading
+2026-12-28T03:40:36Z report and book entry written
