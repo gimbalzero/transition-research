@@ -1,0 +1,17 @@
+# does "nearest in energy" depend on which norm of the change is used? both directions cut, 2x2 real
+import numpy as np
+from numpy.linalg import svd,norm,inv
+exec(open('/tmp/claude-0/s/755704392552/scratchpad/hadumod.XaM4/rulers.py').read().split("print('1 allowed")[0])
+rng=np.random.default_rng(3)
+for _ in range(6):
+    R=pos(2).real;W=rnd(2).real*3;A=rt(R);E=energy(W,R).real;K0=inv(A)@E
+    b=inv(A)@W;c=clip1(b);res=[]
+    for T0,mk in ((K0,lambda k:norm_(W-A@k)),(c,lambda k:norm_(b-k))):
+        for o in (2,'nuc'):
+            norm_=lambda X:norm(X,o)
+            d0=mk(T0);best=d0;k0=T0
+            for i in range(8000):
+                k=clip1(k0+.3*.999**i*rng.normal(size=(2,2)));d=mk(k)
+                if d<best:best=d;k0=k
+            res.append(1-best/d0)
+    print('cut directions',int((svd(b)[1]>1).sum()),' energy ruler gain (largest, trace) %.4f %.4f   R ruler %.4f %.4f'%tuple(res))

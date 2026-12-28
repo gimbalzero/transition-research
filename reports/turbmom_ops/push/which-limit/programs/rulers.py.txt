@@ -1,0 +1,74 @@
+# made-up matrices only; W = G R(s)^1/2, limit W W^H <= R
+import numpy as np
+from numpy.linalg import svd,eigh,norm,inv
+rng=np.random.default_rng(1)
+H=lambda A:A.conj().T
+def fun(A,f):
+    w,v=eigh((A+H(A))/2); return (v*f(np.maximum(w,0)))@H(v)
+rt=lambda A:fun(A,np.sqrt)
+def clip1(b):
+    u,s,v=svd(b,full_matrices=False); return (u*np.minimum(s,1))@v
+def energy(W,R,n=60000,tol=1e-13):      # nearest point A K, |K|<=1, FISTA
+    A=rt(R); L=norm(A,2)**2; K=clip1(inv(A+1e-300*np.eye(len(A)))@W); Y=K; t=1
+    for i in range(n):
+        N=clip1(Y-H(A)@(A@Y-W)/L); tn=(1+np.sqrt(1+4*t*t))/2
+        if np.vdot(Y-N,N-K).real>0: tn=1; Y=N
+        else: Y=N+(t-1)/tn*(N-K)
+        d=norm(N-K); K,t=N,tn
+        if d<tol: break
+    return A@K
+def ruler(W,R,Q): q=rt(Q); qi=inv(q); return q@energy(qi@W,qi@R@qi)
+def rclip(W,R): A=rt(R); return A@clip1(inv(A)@W)
+def scale(W,R): return W/max(1,norm(inv(rt(R))@W,2))
+def rnd(n): return rng.normal(size=(n,n))+1j*rng.normal(size=(n,n))
+def pos(n): X=rnd(n); return X@H(X)/n+.05*np.eye(n)
+caps=dict(energy=energy,half=lambda W,R:ruler(W,R,rt(R)),Rclip=rclip,scale=scale)
+low=lambda A:eigh((A+H(A))/2)[0][0]
+print('1 allowed / only loses / covariance / joining; worst (or share) of 60 random 3x3')
+for nm,c in caps.items():
+    al=[];lo=[];co=[];jo=[]
+    for _ in range(60):
+        n=3;R=pos(n);W=rnd(n)*.7;Wp=c(W,R);T=rnd(n);V=np.linalg.qr(rnd(n))[0]
+        al.append(low(R-Wp@H(Wp))); lo.append(low(W@H(W)-Wp@H(Wp)))
+        co.append(norm(c(T@W@V,T@R@H(T))-T@Wp@V)/norm(T@Wp))
+        R2=pos(2);W2=rnd(2)*.7;Z=np.zeros((3,2))
+        J=c(np.block([[W,Z],[Z.T,W2]]),np.block([[R,Z],[Z.T,R2]]))
+        jo.append(norm(J[:3,:3]-Wp)/norm(Wp))
+    print(f'{nm:7s} allowed>={min(al):9.1e}  raises somewhere in {np.mean(np.array(lo)<-1e-6):.2f}  covariance off {max(co):8.1e}  joining off {max(jo):8.1e}')
+print('2 emptying motion: R=diag(1,r), W=(a, sqrt(K r)), a=.8 K=.9; first component after the limit, should go to .8')
+a,K=.8,.9
+for r in (1e-1,1e-2,1e-4,1e-6):
+    R=np.diag([1.,r]);W=np.array([[a],[np.sqrt(K*r)]]); out=[]
+    for al in (0,.5,.8,.95):                # ruler R^al: scan the edge of the allowed set (rank one: a'^2+d'^2<=1)
+        th=np.linspace(0,np.pi/2,2000001); f=(a-np.cos(th))**2+r**(1-al)*(np.sqrt(K)-np.sin(th))**2
+        out.append(np.cos(th[f.argmin()]))
+    print(f'r={r:7.0e}  R^0(energy) {out[0]:.4f}  R^.5 {out[1]:.4f}  R^.8 {out[2]:.4f}  R^.95 {out[3]:.4f}  R {rclip(W,R)[0,0].real:.4f}  scale {scale(W,R)[0,0].real:.4f}')
+print('3 lowest eigenvalue of loss Q L R + R L Q over |loss|, L=vv^H, 2000 draws; trace of m for the same need')
+for nm,q in dict(energy=lambda R:np.eye(3),half=rt,R=lambda R:R,other=lambda R:pos(3)).items():
+    m=[];tr=[]
+    for _ in range(2000):
+        R=pos(3);v=rnd(3)[:,:1];Q=q(R);D=Q@v@H(v)@R;D=D+H(D);m.append(low(D)/norm(D,2))
+        lam=1/(2*(H(v)@Q@v)*(H(v)@R@v))[0,0].real; tr.append((np.trace(lam*Q@v@H(v))*2*(H(v)@R@v)[0,0]).real)
+    print(f'{nm:7s} worst {min(m):.3f} median {np.median(m):.3f}   2 tr(m) v.Rv / need: {min(tr):.6f} to {max(tr):.6f}')
+print('4 small steps: any phi, continuous at 1, gives the clip. 3x3 random A,R fixed, age 3')
+A=rnd(3)*.5;R=pos(3);r=rt(R);ri=inv(r);B=ri@A@r
+def march(n,phi):
+    b=np.eye(3)+0j;E=np.eye(3)+B*3/n+(B*3/n)@(B*3/n)/2
+    for _ in range(n):
+        u,s,v=svd(E@b);b=(u*np.where(s<=1,s,phi(s)))@v
+    return b
+ref=march(48000,lambda s:1+0*s)
+for n in (300,1200,4800):
+    print(n,*[f'{norm(march(n,p)-ref)/norm(ref):.1e}' for p in (lambda s:1+0*s,lambda s:1/s,lambda s:s**-3)])
+print('5 norm: with the energy ruler, is the least-squares point also nearest in largest-singular-value or trace norm? 2x2 real')
+for _ in range(4):
+    R=pos(2).real;W=rnd(2).real*1.2;A=rt(R);E=energy(W,R).real;K0=inv(A)@E;best=[norm(W-E,2),norm(W-E,'nuc')];st=list(best)
+    ks=[K0,K0];h=.3
+    for i in range(6000):
+        h=.3*.999**i
+        for j,o in enumerate((2,'nuc')):
+            k=clip1(ks[j]+h*rng.normal(size=(2,2)));d=norm(W-A@k,o)
+            if d<best[j]:best[j]=d;ks[j]=k
+    b=inv(A)@W;c=clip1(b);bb=[norm(b-c,o) for o in(2,'nuc','fro')]
+    g=[min(norm(b-clip1(c+s*rng.normal(size=(2,2))),o) for s in (.3,.1,.03,.01) for _ in range(500)) for o in (2,'nuc','fro')]
+    print('energy ruler: gain found',[f'{1-x/y:.3f}' for x,y in zip(best,st)],'  R ruler: gain found',[f'{max(0,1-x/y):.3f}' if y>1e-12 else '-' for x,y in zip(g,bb)])

@@ -1,0 +1,6 @@
+cut directions 1  energy ruler gain (largest, trace) 0.0000 0.0000   R ruler 0.0000 0.0000
+cut directions 2  energy ruler gain (largest, trace) 0.0071 0.0024   R ruler 0.0000 0.0000
+cut directions 2  energy ruler gain (largest, trace) 0.0033 0.0033   R ruler 0.0000 0.0000
+cut directions 1  energy ruler gain (largest, trace) 0.0000 0.0000   R ruler 0.0000 0.0000
+cut directions 1  energy ruler gain (largest, trace) 0.0001 0.0237   R ruler 0.0000 0.0000
+cut directions 1  energy ruler gain (largest, trace) 0.0000 0.0000   R ruler 0.0000 0.0000
