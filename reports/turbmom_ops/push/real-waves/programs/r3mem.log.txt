@@ -1,0 +1,1 @@
+R3 da*rate 0.7 to age 40 left 1.1e-03 integral against Theta 6.96e-03 35s

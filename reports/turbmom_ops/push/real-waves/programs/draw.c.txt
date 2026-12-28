@@ -1,0 +1,31 @@
+/* exact draws: dx=Lx+A(x,x)+noise; Strang: half noise, RK4, half noise. LN lanes. output: per batch <x x^T>, <n x^T> */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+#define LN 16
+typedef double V[LN] __attribute__((aligned(64)));
+static int N,nL,nA,*Li,*Lj,*Ai,*Ap,*Aq; static double *Lv,*Av,*q;
+static uint64_t s0[LN],s1[LN];
+static void uni(double*r){for(int l=0;l<LN;l++){uint64_t a=s0[l],b=s1[l];s0[l]=b;a^=a<<23;s1[l]=a^b^(a>>17)^(b>>26);r[l]=((s1[l]+b)>>12)*0x1.0p-52+0x1.0p-53;}}
+static void nor(double*a,double*b){V u,v;uni(u);uni(v);for(int l=0;l<LN;l++){double r=sqrt(-2*log(u[l])),t=6.283185307179586*v[l];a[l]=r*cos(t);b[l]=r*sin(t);}}
+static void nl(const V*x,V*o){memset(o,0,N*sizeof(V));for(int e=0;e<nA;e++){double c=Av[e];double*y=o[Ai[e]];const double*a=x[Ap[e]],*b=x[Aq[e]];for(int l=0;l<LN;l++)y[l]+=c*a[l]*b[l];}}
+static void rhs(const V*x,V*o){nl(x,o);for(int e=0;e<nL;e++){double c=Lv[e];double*y=o[Li[e]];const double*a=x[Lj[e]];for(int l=0;l<LN;l++)y[l]+=c*a[l];}}
+int main(int c,char**v){FILE*f=fopen(v[1],"rb");double h=atof(v[2]);long burn=atof(v[3])/h,run=atof(v[4])/h;int nb=atoi(v[5]);uint64_t sd=atol(v[6]);int every=atoi(v[8]);
+ int hd[3];if(fread(hd,4,3,f)!=3)return 1;N=hd[0];nL=hd[1];nA=hd[2];
+ #define RD(p,n,t) p=malloc((n)*sizeof(t)+8);if(fread(p,sizeof(t),n,f)!=(size_t)(n))return 1;
+ RD(Li,nL,int)RD(Lj,nL,int)RD(Lv,nL,double)RD(Ai,nA,int)RD(Ap,nA,int)RD(Aq,nA,int)RD(Av,nA,double)RD(q,N,double) double*x0;RD(x0,N,double)
+ uint64_t z=sd*0x9E3779B97F4A7C15ULL+12345;for(int l=0;l<LN;l++){for(int k=0;k<2;k++){z+=0x9E3779B97F4A7C15ULL;uint64_t y=z;y=(y^(y>>30))*0xBF58476D1CE4E5B9ULL;y=(y^(y>>27))*0x94D049BB133111EBULL;y^=y>>31;if(k)s1[l]=y;else s0[l]=y;}}
+ V*x=aligned_alloc(64,N*sizeof(V)),*k1=aligned_alloc(64,N*sizeof(V)),*k2=aligned_alloc(64,N*sizeof(V)),*k3=aligned_alloc(64,N*sizeof(V)),*k4=aligned_alloc(64,N*sizeof(V)),*y=aligned_alloc(64,N*sizeof(V));
+ V a,b;for(int i=0;i<N;i++){nor(a,b);for(int l=0;l<LN;l++)x[i][l]=sqrt(x0[i])*a[l];}
+ double*m=calloc(2*N*N,8);FILE*o=fopen(v[7],"wb");long per=run/nb;long cnt=0;int any=0;for(int i=0;i<N;i++)if(q[i]>0)any=1;
+ for(long s=-burn;s<per*nb;s++){
+  #define NOISE if(any)for(int i=0;i<N;i+=2){nor(a,b);double u=sqrt(q[i]*h/2),w=i+1<N?sqrt(q[i+1]*h/2):0;for(int l=0;l<LN;l++)x[i][l]+=u*a[l];if(i+1<N)for(int l=0;l<LN;l++)x[i+1][l]+=w*b[l];}
+  NOISE
+  #define FE for(int i=0;i<N;i++)for(int l=0;l<LN;l++)
+  rhs(x,k1);FE y[i][l]=x[i][l]+h/2*k1[i][l];rhs(y,k2);FE y[i][l]=x[i][l]+h/2*k2[i][l];rhs(y,k3);FE y[i][l]=x[i][l]+h*k3[i][l];rhs(y,k4);FE x[i][l]+=h/6*(k1[i][l]+2*k2[i][l]+2*k3[i][l]+k4[i][l]);
+  NOISE
+  if(s>=0){ if(s%every==0){nl(x,k1);cnt++;for(int i=0;i<N;i++)for(int j=0;j<N;j++){double t=0,w=0;for(int l=0;l<LN;l++){t+=x[i][l]*x[j][l];w+=k1[i][l]*x[j][l];}m[i*N+j]+=t;m[N*N+i*N+j]+=w;}}
+   if((s+1)%per==0){for(int i=0;i<2*N*N;i++)m[i]/=(double)cnt*LN;fwrite(m,8,2*N*N,o);memset(m,0,16*N*N);cnt=0;}}
+ }fclose(o);return 0;}

@@ -1,0 +1,9 @@
+== R4 V2 1.0 qs 0.02 swirls 20 trio entries 82: exact P 0.05085+-0.00023, half step 0.05062+-0.00059, long-wave energy 1.0246 51s
+none P 0.12042 ratio to exact 2.373 long 1.0830 least eig 1.4e-02 2s
+4f P 0.03088 ratio to exact 0.609 long 1.0027 least eig 6.0e-03 3s
+B P 0.05527 ratio to exact 1.089 long 1.0168 least eig 7.8e-03 4s
+B memory: to age 16.2 left 1.4e-02 largest 1.00 integral against Theta 1.7e-02 Schur neither Schur nor turns
+pairs da 0.04 P 0.04596 ratio 0.906 end 3e-02 turns 193 17s
+pairs da 0.02 P 0.04772 ratio 0.941 end 3e-02 turns 176 19s
+at draws R: B feeding of q,r 0.05706, balance needs 0.05062
+at draws R: none feeding of q,r 1.47525, balance needs 0.05062

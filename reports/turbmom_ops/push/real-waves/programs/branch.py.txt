@@ -1,0 +1,46 @@
+"""arclength trace of B's steady solutions in the coupling (diagnosis, no line). both ends: from weak coupling, and down from the full-coupling solution"""
+from run import *
+def trace(net,Q,kind,R,e,dirn,ds0=.05,nmax=250,emin=.004):
+    N=net.N;toR=lambda x:(net.RB.T@x).reshape(N,N);s0=np.linalg.norm(np.real(net.RB.conj()@R.ravel()))
+    x=np.real(net.RB.conj()@R.ravel());le=np.log(e)
+    def F(z): 
+        r,i=resid(net,toR(z[:-1]*s0),Q,np.exp(z[-1]),kind,{});return r
+    def jac(z,f):
+        J=np.zeros((len(f),len(z)))
+        for j in range(len(z)):
+            h=1e-6; y=z.copy();y[j]+=h;g=F(y)
+            if g is None: y=z.copy();y[j]-=h;h=-h;g=F(y)
+            if g is None: return None
+            J[:,j]=(g-f)/h
+        return J
+    z=np.append(x/s0,le);f=F(z);J=jac(z,f);t=np.linalg.svd(J)[2][-1];t*=np.sign(t[-1])*dirn;ds=ds0;out=[(np.exp(z[-1]),np.trace(toR(z[:-1]*s0)).real)];sc=np.linalg.norm(Q)
+    why='count'
+    while len(out)<nmax:
+        y=z+ds*t;ok=False
+        f=F(y);J=None if f is None else jac(y,f)
+        if J is not None:
+            for it in range(8):
+                M=np.vstack([J,t]);dy=np.linalg.solve(M,-np.append(f,t@(y-z)-ds));y=y+dy;f=F(y)
+                if f is None: break
+                if np.linalg.norm(f)<1e-8*np.linalg.norm(net.L@toR(y[:-1]*s0)): ok=True;break
+        if not ok:
+            ds/=2
+            if ds<1e-5: 
+                g=F(z+1e-5*t);R=toR(z[:-1]*s0);_,i=closure(net,toR((z+1e-3*t)[:-1]*s0),np.exp((z+1e-3*t)[-1]),kind);why='stops: '+('step' if g is not None else 'no F')+'; just beyond: '+str(i.get('why','fine'));break
+            continue
+        J=jac(y,f)
+        if J is None: why='edge';break
+        n=np.linalg.svd(J)[2][-1];n*=np.sign(n@t);z=y;t=n;ds=min(ds*1.5,ds0*6);out.append((np.exp(z[-1]),np.trace(toR(z[:-1]*s0)).real))
+        if z[-1]>0 or np.exp(z[-1])<emin or out[-1][1]>2000: why='end of range';break
+    return out,why,toR(z[:-1]*s0)
+if __name__=="__main__":
+    for n in sys.argv[2:]:
+        net,Q,q=cell(n);I=np.eye(net.N,dtype=complex);kind=sys.argv[1]
+        R,i=newton(net,lyap(net,Q),Q,.004,kind)
+        for nm,e,d,R0 in (('up from weak',.004,1,R),('down from full',1.,-1,None)):
+            if R0 is None:
+                ex=pickle.load(open(f'ex_{n}.pkl','rb'));ex=np.mean([v[0].mean(0) for v in ex.values()],0);R0,i=newton(net,ex,Q,1.,kind)
+                if R0 is None: print('no full-coupling solution');continue
+            if R0 is None: continue
+            t=time.time();o,why,Rl=trace(net,Q,kind,R0,e,d);o=np.array(o);tp=[k for k in range(1,len(o)-1) if (o[k+1,0]-o[k,0])*(o[k,0]-o[k-1,0])<0]
+            print(n,kind,nm,'points',len(o),why,'turning at coupling (energy)',[(round(o[k,0],4),round(o[k,1],2)) for k in tp],'last',np.round(o[-1],4),'%.0fs'%(time.time()-t));print('   ',' '.join('%.3f:%.2f'%tuple(x) for x in o[::max(1,len(o)//14)]),flush=True)

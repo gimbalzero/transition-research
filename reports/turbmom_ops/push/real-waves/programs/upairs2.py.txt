@@ -1,0 +1,7 @@
+from run import *
+from test import loadex
+n=sys.argv[1];d=float(sys.argv[2]);net,Q,q=cell(n);ex=loadex(net,n);st=None;I=np.eye(net.N,dtype=complex);t=time.time()
+for q in (.02,.005,.001,.0002,0.):
+    r,i,s=pairs(net,I*q,d,int(200/d),start=st,tol=1e-6 if q==0 else 1e-3,itmax=600 if q==0 else 200)
+    if s is None: print(n,d,'q',q,'runs away %.0fs'%(time.time()-t),flush=True);break
+    st=s;R=i['R'];X=net.L@R;W=-(X+X.conj().T+I*q)/2;print(n,'da',d,'q',q,'change %.1e turns %d end %.0e'%(i['d'],i['it'],i['end']),'E',np.round(summary(net,R)['E'],3),'against the unstirred draws: e_E %.1f%% stress %+.2f%% e_W %.1f%% %.0fs'%(*miss(net,R,W,ex),time.time()-t),flush=True)

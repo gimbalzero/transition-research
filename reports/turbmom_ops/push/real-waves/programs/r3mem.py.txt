@@ -1,0 +1,4 @@
+from run import *
+net,Q=ridenet(1.,qs=.002);r,i=follow(net,Q,'B',8);g=ingredients(net,r);Th,h,dd=theta(g['f'],g['L3']);nr=max(np.linalg.norm(g['L3'],2),np.linalg.norm(g['f'],2)**.5);I0=np.eye(len(Th));o=[]
+for c in (.7,.35):
+    da=c/nr;N=int(40/da);t=time.time();a,nm,I,G=age_march(g['f'],g['L3'],da,N);o.append(I);print('R3 da*rate',c,'to age %.0f left %.1e integral against Theta %.2e %.0fs'%(a[-1],nm[-1]/nm[0],np.linalg.norm(I-Th)/np.linalg.norm(Th),time.time()-t),flush=True)

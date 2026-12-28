@@ -1,0 +1,10 @@
+from run import *
+for n in sys.argv[1:]:
+    net,Q,q=cell(n);t=time.time();h0=.01 if (n in('S5','U3') or n[0]=='U') else .02;T=dict(U1=12000,U2=9000,U3=9000,S4=20000,S5=10000).get(n,40000 if len(net.w)<30 else 20000)
+    o={}
+    for h,sd in ((h0,11),(h0/2,12)):
+        R,W=draws(net,Q,h=h,burn=400,run=T,nb=16,seed=sd,every=int(.2/h),x0=1. if q==0 else .1,tag='ex'+n)
+        s=[summary(net,r) for r in R];o[h]=(R,W);uv=np.array([z['uv'] for z in s]);E=np.array([z['E'] for z in s])
+        r=R.mean(0);w=W.mean(0);X=net.L@r;res=X+X.conj().T+w+w.conj().T+Q
+        print(n,'h',h,'E',np.round(E.mean(0),4),'s',np.round(E.std(0)/4,4),'uv %.5f s %.5f'%(uv.mean(),uv.std(ddof=1)/4),'balance %.1e'%(np.abs(res).max()/np.abs(X).max()),'%.0fs'%(time.time()-t),flush=True)
+    pickle.dump(o,open(f'ex_{n}.pkl','wb'))

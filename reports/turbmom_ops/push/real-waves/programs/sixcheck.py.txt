@@ -1,0 +1,11 @@
+from tools_ import *;from pairs import pairs
+import time
+for s in range(3):
+    net,Q,F=six(s);t=time.time()
+    R,W=draws(net,Q,h=.02,burn=40,run=20000,nb=16,seed=5+s,tag='six',x0=.5); d=np.real(np.einsum('bii->bi',R)); ex=d.mean(0);er=d.std(0)/4
+    h=lambda E:np.abs(.5*(F-E)).sum()/2; hs=np.array([h(x) for x in d]);x=h(ex);o=[]
+    for k in ('B','none','4f'):
+        r,i=follow(net,Q,k); o.append('%s %s'%(k,'%+.1f%%'%(100*(h(np.real(np.diag(r)))/x-1)) if r is not None else i['why']))
+    for da,n in ((.05,512),(.025,1024)):
+        r,i,_=pairs(net,Q,da,n);o.append('pairs own C %+.2f%%'%(100*(h(np.real(np.diag(r)))/x-1)) if r is not None else str(i['why']))
+    print('six',s,'exact h %.4f +- %.1f%%'%(x,100*hs.std()/4/x),'trios',net.D,'; '.join(o),'%.0fs'%(time.time()-t),flush=True)

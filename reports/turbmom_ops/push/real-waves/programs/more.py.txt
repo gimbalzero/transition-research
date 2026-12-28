@@ -1,0 +1,18 @@
+from run import *
+from test import loadex
+rng=np.random.default_rng(4)
+for n in ('U1','S6','U3'):
+    net,Q,q=cell(n);ex=loadex(net,n);sol=[]
+    for k in range(10):
+        N=net.N;X=np.zeros((N,N),complex)
+        for b in net.blocks.values():
+            m=len(b);x=rng.normal(size=(m,m))+1j*rng.normal(size=(m,m));X[np.ix_(b,b)]=x@x.conj().T/m/2
+        X=X*np.outer(np.exp(rng.normal(size=N)*0+.0),1);X=X+X[np.ix_(net.bar,net.bar)].conj();X=sum([X]+[G@X@G.conj().T for G in net.G])/8
+        R0=ex['R']*[.3,3,.6,2][k] if k<4 else X*np.trace(ex['R']).real/np.trace(X).real*np.exp(rng.uniform(-1,1.5))
+        r,i=newton(net,R0,Q,1.,'B')
+        if r is not None: sol.append((round(np.trace(r).real,4),round(summary(net,r)['uv'],4)))
+        else: sol.append(i['why'][:12])
+    print(n,'draws',round(np.trace(ex['R']).real,3),'B from ten other starts',sol,flush=True)
+    if n=='S6':
+        r,i=newton(net,ex['R'],Q,1.,'B');from run import CELLS
+        hv,nm,nu,qq=CELLS[n];n2=wavenet(hv,nm,1.0,nu,sym=False);W,j=closure(n2,r);X=net.L@r;X=X+X.conj().T+W+W.conj().T+Q;print('no symmetry used: sector',n2.m,'balance left',np.abs(X).max()/np.abs(net.L@r).max(),flush=True)

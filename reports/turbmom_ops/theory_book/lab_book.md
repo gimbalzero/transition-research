@@ -2149,3 +2149,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Four single swirls": a fifth of the exact term. "One more exact order helps at strong exchange": O5 is worse than O4 on all five nets at c = 3. A loss that belongs to the birth: it notices a slow rider.
 **What it taught.** (1) Exact at weak exchange says little about strong. (2) One loss per foursome is forced by the slow ride. (3) A trio's own rate counts the ride as forgetting; that is the next thing to mend.
 (`push/foursomes/page.md`)
+
+## Trio memory (6) on real waves with a gradient (Gundrada, 28 December 2026)
+**Question.** Does form B, exact at the start and good on made-up six-swirl nets, give stress and energy on real waves fed by a mean gradient?
+**Reasoning.** Same truncated equations three ways: exact draws, B solved steady, pairs with their own two-time average. Lines first. dG/da = L3 G - f int G G marched in age, to refuse a growing memory.
+**Outcome.** Stress too high by 11 to 48% in eight cells where memory matters; pairs nearer in seven. With the draws' own R the exchange is already off by a quarter to a third in most. Followed from weak coupling, B's answer often turns back.
+**Label.** FORM DEAD by the line "no nearer than pairs"; core untouched; one hand, screen-grade until judged.
+**What broke.** "The disturbers stay as long as the trio."
+**What it taught.** (1) Agreement on six made-up swirls doesn't carry over to real waves with a gradient. (2) An exact third derivative doesn't fix the settled exchange. (3) Some truncated flows jump as coupling grows; following from weak coupling can't choose the answer.
+(`push/real-waves/report.md`, lines in `lines.md`; goes to a judge.)

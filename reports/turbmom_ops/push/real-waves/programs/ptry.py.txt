@@ -1,0 +1,4 @@
+from run import *
+net,Q,q=cell(sys.argv[1])
+for T,d in ((300,.15),(600,.15),(300,.075)):
+    t=time.time();r,i,_=pairs(net,Q,d,int(T/d),tol=1e-7,itmax=300);r=i['R'];s=summary(net,r);print(T,d,i['why'],i['d'],i['it'],'end',i['end'],np.round(s['E'],4),s['uv'],'%.0fs'%(time.time()-t),flush=True)

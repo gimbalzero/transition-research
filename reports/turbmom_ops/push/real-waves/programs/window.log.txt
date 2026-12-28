@@ -1,0 +1,8 @@
+S3 T 200 stress +0.28% end 3e-01
+S3 T 400 stress +0.38% end 6e-04
+S6 T 200 stress +1.92% end 5e-02
+S6 T 400 stress +1.95% end 1e-04
+S4 T 200 stress +9.80% end 4e-01
+S4 T 400 stress +9.94% end 1e-03
+S5 T 200 stress +14.27% end 2e-01
+S5 T 400 stress +14.41% end 6e-04

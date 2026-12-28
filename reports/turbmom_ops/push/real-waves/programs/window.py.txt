@@ -1,0 +1,6 @@
+from run import *
+from test import loadex
+for n,d in (('S3',.064),('S6',.095),('S4',.082),('S5',.06)):
+    net,Q,q=cell(n);ex=loadex(net,n)
+    for T in (200,400):
+        r,i,_=pairs(net,Q,d,int(T/d),tol=1e-7,itmax=300);s=summary(net,r);print(n,'T',T,'stress %+.2f%% end %.0e'%(100*(s['uv']/ex['uv']-1),i['end']),flush=True)

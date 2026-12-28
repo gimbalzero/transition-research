@@ -1,0 +1,11 @@
+== U3 exact E [10.6712 10.8431 10.7279 10.7279] uv -2.17982 2s 0.99% 2sE 1.00% steps differ 1.4 s
+none steps 8 NO ANSWER on path: stops at 0.0000, R impossible next; newton stalls, |F|/sc=4.3e-01; E there [  2.498 423.305   2.987   2.987] 17s
+   none from draws R : none, R impossible next; newton stalls, |F|/sc=2.9e+00
+4f steps 8 NO ANSWER on path: stops at 0.0000, R impossible next; newton stalls, |F|/sc=2.8e-01; E there [  2.498 423.305   2.987   2.987] 58s
+B steps 8 NO ANSWER on path: stops at 0.0000, no Theta: neither Schur nor turns; E there [  2.498 423.305   2.987   2.987] 36s
+B steps 20 NO ANSWER on path: stops at 0.0000, no Theta: neither Schur nor turns; E there [  2.498 423.305   2.987   2.987] 24s
+   B from draws R : answer, differs from followed by nan; e_E 27.5% stress +27.61% e_W 34.4%
+B off path memory: to age 6.5, left 4.8e-03 of start, largest 1.00, integral against Theta 4.2e-03, Schur against averaged turns neither Schur nor turns da*rate 0.25 f sym part least/most eig 5.10 59.14 3s
+at draws R: B exchange by wave off 74.5%, whole blocks off 20.0%
+at draws R: none exchange by wave off 40590.2%, whole blocks off 6898.0%
+at draws R: 4f exchange by wave off 43.1%, whole blocks off 51.9%

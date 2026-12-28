@@ -1,0 +1,2 @@
+== S2 exact E [3.1837 3.3097 2.88   2.88  ] uv -0.53530 2s 0.70% 2sE 0.53% steps differ 0.4 s
+pairs no answer turns do not settle last change 1.5e-04 end 0.01872000804087565

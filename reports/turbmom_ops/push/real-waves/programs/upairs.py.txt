@@ -1,0 +1,12 @@
+from run import *
+from test import loadex
+for n in [x for x in sys.argv[1:] if x!='-v']:
+    net,Q,q=cell(n);ex=loadex(net,n);d0=.1/np.sqrt(ex['E'].max());t=time.time()
+    def out(r,i,d,T): X=net.L@r;W=-(X+X.conj().T)/2;print(n,'pairs da %.3f T %d e_E %.1f%% stress %+.2f%% e_W %.1f%%'%(d,T,*miss(net,r,W,ex)),'end %.0e turns %d %.0fs'%(i['end'],i['it'],time.time()-t),flush=True)
+    for c in (1,.5):
+        d=c*d0;T=60;a=np.arange(int(T/d))*d;t=time.time();lam=np.sqrt(ex['E'].max())*.7
+        ks=[k for k in net.blocks if k>tuple(-x for x in k)];dec=np.exp(-lam*a)[:,None,None]
+        st=({k:dec*np.eye(len(net.blocks[k]),dtype=complex) for k in ks},{k:dec*ex['R'][np.ix_(net.blocks[k],net.blocks[k])] for k in ks})
+        r,i,s2=pairs(net,Q,d,len(a),start=st,tol=1e-6,itmax=400,mix=.3,calm=True,verbose='-v' in sys.argv)
+        if r is None: print(n,'da',d,'none:',i['why'],i.get('d'),'%.0fs'%(time.time()-t),flush=True);continue
+        out(r,i,d,T)

@@ -1,0 +1,65 @@
+"""rival 1: pairs with their own two-time average (own C, own answer G), steady, by turns in frequency"""
+from core import *
+def pairs(net,Q,da=.05,n=2048,eps=1.0,start=None,tol=1e-8,itmax=400,mix=.5,verbose=False,calm=False):
+    byw=net.blocks;bar=net.bar;md=getattr(net,'mod',0); M=2*n; a=np.arange(n)*da; om=2*np.pi*np.fft.fftfreq(M,da)
+    add=lambda x,y:tuple((p+q)%md if md else p+q for p,q in zip(x,y)); neg=lambda x:tuple((-p)%md if md else -p for p in x)
+    ks=[k for k in byw if k>=neg(k)]; L={};Qk={};Gr={};Gh={};Cr={};Ch={};Gp={}
+    sig=np.where(np.arange(M)<n,1.,0.)
+    ftp=lambda f:(np.fft.ifft(np.concatenate([f,np.zeros_like(f)]),axis=0)*M-.5*f[0])*da   # int_0^inf e^{i om a} f, trapezoid
+    inv=lambda F:np.fft.fft(F,axis=0)/(M*da)       # back to ages -> index j is age j*da (negative ones at the end)
+    for k in ks:
+        b=byw[k];ii=np.ix_(b,b);L[k]=net.L[ii];Qk[k]=Q[ii];m=len(b);I=np.eye(m)
+        e,Vv=np.linalg.eig(L[k]);Vi=np.linalg.inv(Vv)
+        Gr[k]=np.einsum('ij,aj,jk->aik',Vv,np.exp(np.outer(a,e)),Vi); Gh[k]=np.linalg.inv(-1j*om[:,None,None]*I-L[k])
+        R0=sl.solve_continuous_lyapunov(L[k],-Qk[k]);Cr[k]=Gr[k]@R0;Ch[k]=Gh[k]@Qk[k]@Gh[k].conj().transpose(0,2,1)
+    G=dict(Gr);C=dict(Cr)
+    if start is not None: G,C=dict(start[0]),dict(start[1])
+    get=lambda X,k:X[k] if k in X else X[neg(k)].conj()
+    # index order inside block -k follows conj partners
+    pos={k:{I:i for i,I in enumerate(byw[k])} for k in byw}
+    def Ablk(k,p,q): return eps*net.A[np.ix_(byw[k],byw[p],byw[q])]
+    bmap=lambda q:[pos[q][bar[I]] for I in byw[neg(q)]]
+    for k in ks: assert all(bar[byw[k][i]]==byw[neg(k)][i] for i in range(len(byw[k])))
+    hist=[];sc={k:max(np.abs(Cr[k][0]).max() if Q[np.ix_(byw[k],byw[k])].any() else 0,1e-9) for k in ks}
+    if start is not None: sc={k:max(np.abs(C[k][0]).max(),1e-9) for k in ks}
+    for it in range(itmax):
+        Gn={};Cn={};d=0
+        for k in ks:
+            Sg=0;Dd=0
+            for p in byw:
+                q=add(k,neg(p))
+                if q not in byw: continue
+                A1=Ablk(k,p,q)
+                if not A1.any(): continue
+                Cp,Cq,Gp_=get(C,p),get(C,q),get(G,p)
+                X=np.einsum('ipq,apr->airq',A1,Cp,optimize=True);X=np.einsum('airq,aqs->airs',X,Cq,optimize=True)
+                Dd=Dd+2*np.einsum('airs,jrs->aij',X,A1.conj(),optimize=True)
+                A2=Ablk(p,neg(q),k)        # A_{P';Q'' J}, Q''=bar(Q3)
+                X=np.einsum('ipq,apr->airq',A1,Gp_,optimize=True);X=np.einsum('airq,aqs->airs',X,Cq,optimize=True)
+                Sg=Sg+4*np.einsum('airs,rsj->aij',X,A2,optimize=True)
+            m=len(byw[k]);I=np.eye(m)
+            if np.isscalar(Sg): Sg=np.zeros((n,m,m),complex);Dd=Sg
+            Sh=ftp(Sg);Dh=ftp(Dd);Dh=Dh+Dh.conj().transpose(0,2,1)
+            g=np.linalg.inv(-1j*om[:,None,None]*I-L[k]-Sh);c=g@(Qk[k]+Dh)@g.conj().transpose(0,2,1)
+            Gn[k]=Gr[k]+inv(g-Gh[k])[:n];Cn[k]=Cr[k]+inv(c-Ch[k])[:n]
+            d=max(d,np.abs(Cn[k]-C[k]).max()/np.abs(C[k][0]).max(),np.abs(Gn[k]-G[k]).max())
+        # numerical help only: Anderson mixing over the last turns (same fixed points)
+        x=np.concatenate([np.concatenate([G[k].ravel(),C[k].ravel()/sc[k]]) for k in ks]);y=np.concatenate([np.concatenate([Gn[k].ravel(),Cn[k].ravel()/sc[k]]) for k in ks]);fr=y-x
+        hist.append((x,fr));hist[:]=hist[-8:]
+        if calm and d>.03: hist[:]=[]
+        if len(hist)>1 and it>5:
+            dF=np.array([fr-h[1] for h in hist[:-1]]);dX=np.array([x-h[0] for h in hist[:-1]])
+            Mx=np.real(dF.conj()@dF.T);rh=np.real(dF.conj()@fr);gm=np.linalg.solve(Mx+1e-12*np.trace(Mx)*np.eye(len(Mx)),rh)
+            xn=x+mix*fr-gm@(dX+mix*dF)
+        else: xn=x+mix*fr
+        o=0
+        for k in ks:
+            z=G[k].size;G[k]=xn[o:o+z].reshape(G[k].shape);o+=z;C[k]=xn[o:o+z].reshape(C[k].shape)*sc[k];o+=z
+        if verbose and it%20==0: print(it,d,flush=True)
+        if not np.isfinite(d) or d>1e6: return None,dict(why='runs away'),None
+        if d<tol: break
+    R=np.zeros((net.N,net.N),complex)
+    for k in ks:
+        c=(C[k][0]+C[k][0].conj().T)/2;R[np.ix_(byw[k],byw[k])]=c;R[np.ix_(byw[neg(k)],byw[neg(k)])]=c.conj() if neg(k)!=k else c
+    end=max(np.abs(C[k][-1]).max()/np.abs(C[k][0]).max() for k in ks)
+    return (R if d<1e-5 else None),dict(why='turns do not settle' if d>=1e-5 else '',d=d,it=it,end=end,R=R),(G,C)

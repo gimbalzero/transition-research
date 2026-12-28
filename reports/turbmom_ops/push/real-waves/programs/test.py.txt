@@ -1,0 +1,40 @@
+from run import *
+import core
+def bigconv(G,i,m): return np.tensordot(G[i:0:-1],G[1:i+1],axes=([0,2],[0,1]))
+def loadex(net,n):
+    o=pickle.load(open(f'ex_{n}.pkl','rb'));hs=sorted(o,reverse=True);u=[np.array([summary(net,r)['uv'] for r in o[h][0]]) for h in hs]
+    R=np.concatenate([o[h][0] for h in hs]);W=np.concatenate([o[h][1] for h in hs]);ex=summary(net,R.mean(0));ex['tw']=tw(net,W.mean(0));ex['R']=R.mean(0);ex['W']=W.mean(0)
+    uv=np.concatenate(u);ex['s']=100*uv.std(ddof=1)/len(uv)**.5/abs(uv.mean());E=np.array([summary(net,r)['E'] for r in R]);ex['sE']=100*(E.std(0,ddof=1)/len(E)**.5).sum()/E.mean(0).sum()
+    ex['dh']=abs(u[0].mean()-u[1].mean())/np.hypot(u[0].std(ddof=1)/4,u[1].std(ddof=1)/4);return ex
+if __name__=="__main__":
+  for n in sys.argv[1:]:
+    net,Q,q=cell(n);ex=loadex(net,n);t=time.time()
+    print(f"== {n} exact E",np.round(ex['E'],4),'uv %.5f 2s %.2f%% 2sE %.2f%% steps differ %.1f s'%(ex['uv'],2*ex['s'],2*ex['sE'],ex['dh']),flush=True)
+    sols={}
+    # pairs
+    da=min(.1,.1/np.sqrt(ex['E'].max()));Tm=min(200,6/(-net.L.real.diagonal().max()));pr=None
+    for d in (da,da/2):
+        nn=int(Tm/d);r,i,_=pairs(net,Q+(1e-12*np.eye(net.N) if q==0 else 0),d,nn,tol=1e-7,itmax=600,start=None) if q>0 else pairsU(net,d,nn)
+        if r is None: print('pairs no answer',i['why'],'last change %.1e'%i.get('d',np.nan),'end',i.get('end'),flush=True);continue
+        X=net.L@r;W=-(X+X.conj().T+Q)/2;m=miss(net,r,W,ex);pr=r;print('pairs da %.3f ages %d: e_E %.1f%% stress %+.2f%% e_W %.1f%% (turns %d, left at end %.0e) %.0fs'%(d,nn,*m,i['it'],i['end'],time.time()-t),flush=True)
+    for kind in ('none','4f','B'):
+        for st in ((8,20) if kind=='B' else (8,)):
+            t=time.time();r,i=solve(net,q,kind,st)
+            if r is None: print(kind,'steps',st,'NO ANSWER on path: stops at %.4f, %s; E there'%(i.get('stop',0),i['why']),np.round(summary(net,i['R'])['E'],3),'%.0fs'%(time.time()-t),flush=True);continue
+            W,_=closure(net,r,1.0,kind);m=miss(net,r,W,ex);s=summary(net,r);sols[kind]=(r,i)
+            print(kind,'steps',st,'E',np.round(s['E'],4),'uv %.5f'%s['uv'],': e_E %.1f%% stress %+.2f%% e_W %.1f%% least eigenvalue %.1e of mean, %.0fs'%(*m,root(net,r)[2]*net.N/np.trace(r).real,time.time()-t),flush=True)
+        for nm,r0 in (('draws R',ex['R']),('pairs R',pr)):
+            if r0 is None or kind=='4f': continue
+            r,i=newton(net,r0,Q,1.0,kind)
+            if r is None: print('  ',kind,'from',nm,': none,',i['why'],flush=True)
+            else:
+                d=np.abs(r-sols[kind][0]).max()/np.abs(r).max() if kind in sols else np.nan
+                if kind not in sols: sols[kind+' off path']=(r,i)
+                W,_=closure(net,r,1.0,kind);print('  ',kind,'from',nm,': answer, differs from followed by %.1e;'%d,'e_E %.1f%% stress %+.2f%% e_W %.1f%%'%miss(net,r,W,ex),flush=True)
+    for k in ('B','B off path'):
+        if k in sols:
+            r,i=sols[k];g=ingredients(net,r);Th,how,d=theta(g['f'],g['L3']);t=time.time();(a,le,mx,di,dn),ds=memory(g,Th)
+            print(k,'memory: to age %.1f, left %.1e of start, largest %.2f, integral against Theta %.1e, Schur against averaged turns'%(a,le,mx,di),ds,'da*rate %.2f'%dn,'f sym part least/most eig %.2f %.2f'%tuple(np.linalg.eigvalsh((g['f']+g['f'].T)/2)[[0,-1]]),'%.0fs'%(time.time()-t),flush=True)
+    for kind in ('B','none','4f'):
+        W,i=closure(net,ex['R'],1.0,kind)
+        print('at draws R:',kind,i['why'] if W is None else 'exchange by wave off %.1f%%, whole blocks off %.1f%%'%(100*abs(tw(net,W)-ex['tw']).sum()/abs(ex['tw']).sum(),100*np.linalg.norm(W+W.conj().T-ex['W']-ex['W'].conj().T)/np.linalg.norm(ex['W']+ex['W'].conj().T)),flush=True)

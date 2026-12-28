@@ -1,0 +1,12 @@
+from tools_ import *;import time
+# controls ONLY against exact draws on a pilot net that is not a test cell; B is not run here
+w4=[(1,0),(0,1),(1,1),(1,-1)]
+for nu,q in ((.1,.05),(.05,.02)):
+    net=wavenet(w4,1,1.0,nu,1.2,.9);Q=np.eye(net.N,dtype=complex)*q
+    R,W=draws(net,Q,h=.02,burn=300,run=20000,nb=16,seed=7,tag='pil');e=summary(net,R.mean(0));sd=np.array([summary(net,r)['uv'] for r in R]).std()/4
+    print('exact',np.round(e['E'],4),'uv %.4f+-%.4f'%(e['uv'],sd),flush=True)
+    for k in ('none','4f'):
+        t=time.time();r,i=follow(net,Q,k)
+        if r is None: print(k,'no answer beyond coupling %.3f: %s'%(i['stop'],i['why']))
+        else:
+            s=summary(net,r);print(k,np.round(s['E'],4),'uv %.4f'%s['uv'],'energy miss %.1f%% stress miss %+.1f%%'%(100*abs(s['E']-e['E']).sum()/e['E'].sum(),100*(s['uv']/e['uv']-1)),'%.0fs'%(time.time()-t),flush=True)

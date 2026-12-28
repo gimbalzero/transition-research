@@ -1,0 +1,6 @@
+== S3 exact E [2.0969 2.4651 2.0456 2.0456 1.6257 2.1381] uv -0.70656 2s 0.54% 2sE 0.42% steps differ 0.5 s
+pairs da 0.064 ages 3140: e_E 2.1% stress +0.28% e_W 5.4% (turns 55, left at end 3e-01) 31s
+pairs da 0.032 ages 6280: e_E 2.1% stress +0.26% e_W 5.4% (turns 53, left at end 3e-01) 106s
+none steps 8 NO ANSWER on path: stops at 0.0215, newton stalls, |F|/sc=8.8e-03; E there [ 5.186 40.086  1.522  1.522  0.431  3.099] 48s
+   none from draws R : answer, differs from followed by nan; e_E 52.0% stress -78.36% e_W 82.7%
+   none from pairs R : answer, differs from followed by nan; e_E 52.0% stress -78.36% e_W 82.7%

@@ -1,0 +1,18 @@
+from tools_ import *;import time
+# exact draws only, no closure
+w4=[(1,0),(0,1),(1,1),(1,-1)];w6=w4+[(2,0),(0,2)];w8=w6+[(1,2),(1,-2)]
+def go(nm,hv,n,nu,q,al,ga,S=1.0,run=4000,h=.02,x0=.1,burn=300):
+    t=time.time();net=wavenet(hv,n,S,nu,al,ga);Q=np.eye(net.N,dtype=complex)*q
+    lin=summary(net,lyap(net,Q)) if q>0 else None
+    R,W=draws(net,Q,h=h,burn=burn,run=run,nb=16,seed=3,tag='scan',x0=x0)
+    s=[summary(net,r) for r in R];E=np.array([z['E'] for z in s]);uv=np.array([z['uv'] for z in s])
+    r=R.mean(0);dis=2*nu*np.sum(net.k2*np.diag(r).real)
+    tau=np.trace(r).real/dis
+    print(nm,'sw',net.N//2,'nu',nu,'q',q,'al,ga',al,ga,'E',np.round(E.mean(0),3),'+-',np.round(E.std(0)/4,3),'uv %.4f+-%.4f'%(uv.mean(),uv.std()/4),'feeding share %.2f'%(-2*S*uv.mean()/dis),'linear E',None if lin is None else np.round(lin['E'],2),'%.0fs'%(time.time()-t),flush=True)
+import sys
+for nu in (.1,.03):
+  for q in (.02,.002,0):
+    go('A4',w4,1,nu,q,1,1);
+for nu in (.03,):
+  for q in (.02,0): go('A6',w6,1,nu,q,1,1);go('A4n2',w4,2,nu,q,1,1);
+  for q in (.02,0): go('A4 .5',w4,1,nu,q,.5,1)

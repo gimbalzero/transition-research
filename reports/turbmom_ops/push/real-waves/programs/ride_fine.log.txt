@@ -1,0 +1,8 @@
+R3 pairs da 0.02 P 0.00058 turns 148 end 5e-02 15s
+R3 pairs da 0.01 P 0.00058 turns 148 end 5e-02 28s
+R3 pairs da 0.005 P -0.00010 turns 147 end 3e-01 48s
+R3 B P 0.00064 memory da*rate 0.20 to age 15.4 left 5.2e-03 largest 1.00 integral against Theta 7.0e-02
+R3 B P 0.00064 memory da*rate 0.10 to age 7.7 left 5.7e-02 largest 1.00 integral against Theta 2.4e-01
+R4 pairs da 0.02 P 0.04769 turns 124 end 3e-02 13s
+R4 pairs da 0.01 P 0.04794 turns 179 end 3e-02 40s
+R4 pairs da 0.005 P 0.04563 turns 191 end 8e-02 63s

@@ -1,0 +1,15 @@
+== S1 exact E [0.4913 0.6066 0.3391 0.3391] uv -0.10591 2s 0.44% 2sE 0.25% steps differ 0.8 s
+pairs da 0.100 ages 600: e_E 1.5% stress +0.13% e_W 5.4% (turns 34, left at end 2e-02) 1s
+pairs da 0.050 ages 1200: e_E 1.5% stress +0.14% e_W 5.4% (turns 35, left at end 2e-02) 2s
+none steps 8 E [0.5363 0.4816 0.3326 0.3326] uv -0.09774 : e_E 10.3% stress -7.72% e_W 16.2% least eigenvalue 4.2e-01 of mean, 0s
+   none from draws R : answer, differs from followed by 7.1e-10; e_E 10.3% stress -7.72% e_W 16.2%
+   none from pairs R : answer, differs from followed by 3.8e-10; e_E 10.3% stress -7.72% e_W 16.2%
+4f steps 8 E [0.4722 0.7983 0.3448 0.3448] uv -0.12398 : e_E 12.5% stress +17.05% e_W 9.0% least eigenvalue 3.8e-01 of mean, 1s
+B steps 8 E [0.4804 0.6245 0.3438 0.3438] uv -0.10820 : e_E 2.1% stress +2.16% e_W 5.6% least eigenvalue 4.1e-01 of mean, 0s
+B steps 20 E [0.4804 0.6245 0.3438 0.3438] uv -0.10820 : e_E 2.1% stress +2.16% e_W 5.6% least eigenvalue 4.1e-01 of mean, 1s
+   B from draws R : answer, differs from followed by 6.1e-10; e_E 2.1% stress +2.16% e_W 5.6%
+   B from pairs R : answer, differs from followed by 5.9e-10; e_E 2.1% stress +2.16% e_W 5.6%
+B memory: to age 23.1, left 4.5e-05 of start, largest 1.00, integral against Theta 2.2e-03, Schur against averaged turns 2.438344000919237e-12 da*rate 0.25 f sym part least/most eig -0.03 2.51 0s
+at draws R: B exchange by wave off 15.6%, whole blocks off 10.0%
+at draws R: none exchange by wave off 165.8%, whole blocks off 141.1%
+at draws R: 4f exchange by wave off 50.2%, whole blocks off 47.0%

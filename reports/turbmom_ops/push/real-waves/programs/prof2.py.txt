@@ -1,0 +1,9 @@
+from run import *
+import cProfile,pstats,signal
+net,Q,q=cell('S3');p=cProfile.Profile()
+class TO(Exception):pass
+def h(*a): raise TO
+signal.signal(signal.SIGALRM,h);signal.alarm(75);p.enable()
+try: follow(net,Q,'4f',8,verbose=True)
+except TO: pass
+p.disable();pstats.Stats(p).sort_stats('tottime').print_stats(9)

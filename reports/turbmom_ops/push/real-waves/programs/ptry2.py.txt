@@ -1,0 +1,4 @@
+from run import *
+net,Q,q=cell('S2');t=time.time()
+for k in ('B',):
+    r,i=follow(net,Q,k,20,verbose=True,minstep=1e-5);print(k,'done' if r is not None else i['why'],'%.0fs'%(time.time()-t))

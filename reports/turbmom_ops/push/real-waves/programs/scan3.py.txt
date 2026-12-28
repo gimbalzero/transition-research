@@ -1,0 +1,6 @@
+from tools_ import *;import time
+for V2 in (0,.01,.1,1.):
+  for qs in (.002,.02):
+    t=time.time();net,Q=ridenet(V2,qs=qs)
+    R,W=draws(net,Q,h=.01,burn=100,run=2000,nb=16,seed=3,tag='sc3');o=ridesum(net,R.mean(0)); Pi=np.array([ridesum(net,r)['loss_q']+ridesum(net,r)['loss_r'] for r in R]);inp=2*10*.1*qs*1.4
+    print('V2',V2,'qs',qs,'sw',net.N//2,'D',net.D,'m',net.m,{k:np.round(v,4) for k,v in o.items()},'into q,r beyond stirring %.4f+-%.4f of stirring p %.4f'%(Pi.mean()-2*14*.1*qs,Pi.std()/4,2*5*qs),'%.0fs'%(time.time()-t),flush=True)

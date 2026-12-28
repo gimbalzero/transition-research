@@ -1,0 +1,42 @@
+import sys,time,pickle,os
+from tools_ import *;from pairs import pairs
+w4=[(1,0),(0,1),(1,1),(1,-1)];w6=w4+[(2,0),(0,2)];w8=w6+[(1,2),(1,-2)]
+CELLS=dict(S1=(w4,1,.1,.02),S2=(w4,1,.03,.02),S3=(w6,1,.03,.02),S4=(w8,1,.03,.02),S5=(w4,2,.03,.02),S6=(w6,1,.03,.002),U1=(w6,1,.015,0),U2=(w8,1,.015,0),U3=(w4,2,.015,0))
+def cell(n):
+    hv,nm,nu,q=CELLS[n];net=wavenet(hv,nm,1.0,nu);return net,np.eye(net.N,dtype=complex)*q,q
+PATHQ=[.02,.01,.005,.002,.001,.0005,0.]
+def solve(net,q,kind,steps):
+    I=np.eye(net.N,dtype=complex)
+    R,i=follow(net,I*(q if q>0 else .02),kind,steps)
+    if R is None or q>0: return R,i
+    lq=.02;Rp=None;mem={'Th':i.get('Th')}
+    todo=PATHQ[1:]
+    while todo:
+        qn=todo[0];Rn,i2=newton(net,R,I*qn,1.0,kind,mem=dict(mem))
+        if Rn is None or np.trace(Rn).real<1e-3:
+            if lq-qn<1e-5: return None,dict(why='stirring path stops: '+str(i2.get('why','empties')),stop=1+lq,R=R)
+            todo.insert(0,(lq+qn)/2); 
+            if len(todo)>14: return None,dict(why='stirring path stops at q=%.5f: %s'%(lq,i2.get('why','empties')),stop=1,R=R)
+            continue
+        R=Rn;i=i2;lq=qn;mem['Th']=i.get('Th');todo.pop(0)
+    return R,i
+def tw(net,W): return np.array([4*np.trace(W[np.ix_(net.blocks[k],net.blocks[k])]).real for k in net.blocks if k>tuple(-x for x in k)])
+def miss(net,R,W,ex):
+    s=summary(net,R);return 100*abs(s['E']-ex['E']).sum()/ex['E'].sum(),100*(s['uv']/ex['uv']-1),100*abs(tw(net,W)-ex['tw']).sum()/abs(ex['tw']).sum()
+def memory(g,Th,f=None):
+    f=g['f'];L3=g['L3'];nrm=max(np.linalg.norm(L3,2),np.sqrt(np.linalg.norm(f,2)));out=[]
+    slow=np.abs(np.linalg.eigvals(Th)).max()
+    for da,n in ((.25/nrm,None),):
+        n=int(min(800,max(200,12*slow/da)))
+        if 12*slow/da>800: da=min(12*slow/800,.7/nrm)
+        a,nm,I,G=age_march(f,L3,da,n);out=(a[-1],nm[-1]/nm[0],nm.max()/nm[0],np.linalg.norm(I-Th)/np.linalg.norm(Th),da*nrm)
+    Ts,h,d=theta_it(f,L3); ds=np.linalg.norm(Ts-Th)/np.linalg.norm(Th) if Ts is not None else h
+    return out,ds
+
+def pairsU(net,d,nn):
+    I=np.eye(net.N,dtype=complex);st=None
+    for q in (.02,.005,.001,.0002,0.):
+        last=q==0;r,i,s=pairs(net,I*q,d,nn,start=st,tol=1e-6 if last else 1e-3,itmax=1500 if last else 200)
+        if s is None: return None,i,None
+        st=s
+    return r,i,st

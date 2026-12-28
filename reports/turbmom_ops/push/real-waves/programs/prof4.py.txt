@@ -1,0 +1,3 @@
+from run import *
+import cProfile,pstats
+net,Q,q=cell('S1');p=cProfile.Profile();p.enable();solve(net,q,'B',8);p.disable();pstats.Stats(p).sort_stats('tottime').print_stats(8)

@@ -1,0 +1,303 @@
+"""Gundrada: own code. Real waves between free-slip planes (y in 0..pi), fixed gradient U=S(y-pi/2),
+or any net given as (waves, A, L).  Index I runs over signed swirls; bar[I] is the conjugate."""
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS","1"); os.environ.setdefault("OMP_NUM_THREADS","1")
+import numpy as np, scipy.sparse as sp, scipy.linalg as sl
+from math import factorial, pi
+from collections import Counter
+from itertools import combinations_with_replacement as cwr
+
+class Net: pass
+
+def finish(net):
+    """bases and patterns from net.w (signed wave labels), net.A[I,P,Q], net.L[I,J], net.bar, net.G (symmetries)"""
+    N=net.N; w=net.w; bar=net.bar
+    net.blocks={}
+    for I in range(N): net.blocks.setdefault(w[I],[]).append(I)
+    byw=net.blocks
+    md=getattr(net,'mod',0)
+    add=(lambda a,b:tuple((x+y)%md for x,y in zip(a,b))) if md else (lambda a,b:tuple(x+y for x,y in zip(a,b))); neg=(lambda a:tuple((-x)%md for x in a)) if md else (lambda a:tuple(-x for x in a))
+    waves=list(byw)
+    # cubic basis: every trio of waves summing to zero (couplings zero or not)
+    cub={}
+    for I in range(N):
+        for J in range(I,N):
+            t=neg(add(w[I],w[J]))
+            for K in byw.get(t,[]):
+                if K>=J: cub[(I,J,K)]=len(cub)
+    net.cub=cub; D=len(cub); net.D=D
+    mu=lambda t:float(np.prod([factorial(c) for c in Counter(t).values()]))
+    net.keys=np.array(list(cub)); net.mu3=np.array([mu(t) for t in cub])
+    qua={}; r=[];c=[];v=[];ix=[]; lr=[];lc=[];lv=[];lix=[]
+    for a,(t,ia) in enumerate(cub.items()):
+        for leg in range(3):
+            I=t[leg]; o=[t[m] for m in range(3) if m!=leg]
+            for wp in waves:
+                wq=add(w[I],neg(wp))
+                if wq not in byw: continue
+                for P in byw[wp]:
+                    for Q in byw[wq]:
+                        q=tuple(sorted(o+[P,Q])); j=qua.setdefault(q,len(qua))
+                        r.append(a);c.append(j);v.append(np.sqrt(mu(q)/net.mu3[a]));ix.append((I*N+P)*N+Q)
+            for P in byw[w[I]]:
+                b=cub[tuple(sorted(o+[P]))]
+                lr.append(a);lc.append(b);lv.append(np.sqrt(net.mu3[b]/net.mu3[a]));lix.append(I*N+P)
+    net.nq=len(qua); net.pat=[np.array(z) for z in (r,c,v,ix)]; net.lpat=[np.array(z) for z in (lr,lc,lv,lix)]
+    # real, symmetric sector: T = Z c, c real
+    cj=np.array([cub[tuple(sorted(bar[list(t)]))] for t in cub])
+    Ps=[sp.identity(D,format='csr',dtype=complex)]
+    for G in net.G:   # a_J -> sum_I G[J,I] a_I, one entry per row
+        rows=[];cols=[];vals=[]
+        src=np.argmax(abs(G),axis=1)
+        for a,t in enumerate(cub):
+            s=[src[i] for i in t]; ph=np.prod([G[i,src[i]] for i in t])
+            rows.append(a);cols.append(cub[tuple(sorted(s))]);vals.append(ph)
+        Ps.append(sp.csr_matrix((vals,(rows,cols)),shape=(D,D)))
+    P=sum(Ps)/len(Ps)
+    J=sp.csr_matrix((np.ones(D),(np.arange(D),cj)),shape=(D,D))
+    cols=[];seen=set()
+    P=P.tocsc()
+    for a in range(D):
+        if a in seen: continue
+        e=np.asarray(P[:,a].todense()).ravel(); s=np.nonzero(abs(e)>1e-12)[0]
+        seen.update(s); seen.update(cj[s]); loc=[]
+        for z in (1,1j):
+            x=z*e; x=x+np.conj(J@x)
+            for y in loc: x=x-y*np.real(np.vdot(y,x))
+            n=np.linalg.norm(x)
+            if n>1e-10: loc.append(x/n)
+        cols+=loc
+    net.Z=np.array(cols).T; net.m=net.Z.shape[1]; net.Zs=sp.csr_matrix(net.Z.conj().T)
+    # basis of possible R perturbations (hermitian blocks, R[-k]=conj, symmetric)
+    B=[]
+    for wv,b in byw.items():
+        for i in b:
+            for j in b:
+                for z in (1,1j):
+                    E=np.zeros((N,N),complex);E[i,j]+=z;E=E+E.conj().T
+                    E=E+np.conj(E[np.ix_(bar,bar)]); E=sum([E]+[G@E@G.conj().T for G in net.G])/(1+len(net.G))
+                    x=E.ravel()
+                    for y in B: x=x-y*np.real(np.vdot(y,x))
+                    n=np.linalg.norm(x)
+                    if n>1e-9: B.append(x/n)
+    net.RB=np.array(B); net.nr=len(B)
+    return net
+
+def wavenet(pairs, nmax, S, nu, al=1.0, ga=1.0, U0=0.0, tor0only=False, sym=True):
+    """pairs: half-plane list of integer horizontal waves; swirls (toroidal n=0..nmax, poloidal n=1..nmax)"""
+    net=Net(); x,wt=np.polynomial.legendre.leggauss(48); y=(x+1)*pi/2; wt=wt/2
+    w=[];phi=[];dphi=[];k2=[];lab=[]
+    for (a,g) in pairs:
+        A_,G_=a*al,g*ga; kk=A_**2+G_**2; k=np.sqrt(kk)
+        md=[('t',n) for n in range(0,(0 if tor0only else nmax)+1)]+([] if tor0only else [('p',n) for n in range(1,nmax+1)])
+        for (ty,n) in md:
+            f=np.zeros((3,48),complex); d=f.copy(); c,s=np.cos(n*y),np.sin(n*y)
+            if ty=='t':
+                f[0]=G_/k*c;f[2]=-A_/k*c;d[0]=-n*G_/k*s;d[2]=n*A_/k*s
+            else:
+                f[1]=s;d[1]=n*c;q=1j*n/kk
+                f[0]=q*A_*c;f[2]=q*G_*c;d[0]=-q*A_*n*s;d[2]=-q*G_*n*s
+            nn=np.sqrt(np.sum(wt*abs(f)**2)); f/=nn;d/=nn
+            for sg in (1,-1):
+                w.append((sg*a,sg*g)); phi.append(f if sg==1 else f.conj()); dphi.append(d if sg==1 else d.conj()); k2.append(kk+n*n); lab.append((ty,n))
+    N=len(w); net.N=N; net.w=w; net.lab=lab; net.k2=np.array(k2); net.bar=np.array([i^1 for i in range(N)])
+    phi=np.array(phi);dphi=np.array(dphi); kx=np.array([a*al for a,g in w]);kz=np.array([g*ga for a,g in w])
+    U=S*(y-pi/2)+U0; L=np.zeros((N,N),complex)
+    for I in range(N):
+        for J in range(N):
+            if w[I]==w[J]:
+                adv=1j*kx[J]*U*phi[J]; adv=adv.copy(); adv[0]+=S*phi[J][1]
+                L[I,J]=-np.sum(wt*np.conj(phi[I])*adv)-(nu*net.k2[I] if I==J else 0)
+    A=np.zeros((N,N,N),complex)
+    for P in range(N):
+        for Q in range(N):
+            ws=(w[P][0]+w[Q][0],w[P][1]+w[Q][1])
+            t=1j*(kx[Q]*phi[P][0]+kz[Q]*phi[P][2])*phi[Q]+phi[P][1]*dphi[Q]
+            for I in range(N):
+                if w[I]==ws: A[I,P,Q]=-np.sum(wt*np.conj(phi[I])*t)
+    A=(A+A.transpose(0,2,1))/2; A[abs(A)<1e-13]=0; L[abs(L)<1e-14]=0
+    net.A=A; net.L=L; net.S=S
+    # stress <u v>, averaged over y : uv = sum R_IJ V_IJ
+    net.uv=np.array([[np.sum(wt*phi[I][0]*np.conj(phi[J][1])) if w[I]==w[J] else 0 for J in range(N)] for I in range(N)])
+    net.G=[]
+    if sym:
+        def act(comp,flip,kmap):
+            G=np.zeros((N,N),complex)
+            for I in range(N):
+                f=np.array(comp)[:,None]*(phi[I][:,::-1] if flip else phi[I]); kw=kmap(w[I])
+                for J in range(N):
+                    if w[J]==kw: G[J,I]=np.sum(wt*np.conj(phi[J])*f)
+            return G
+        g1=act((1,1,-1),False,lambda k:(k[0],-k[1])); g2=act((-1,-1,1),True,lambda k:(-k[0],k[1]))
+        if U0==0: net.G=[g1,g2,g1@g2]
+        else: net.G=[g1]
+    return finish(net)
+
+def root(net,R):
+    H=np.zeros_like(R); Hi=np.zeros_like(R); lo=np.inf
+    for b in net.blocks.values():
+        ii=np.ix_(b,b); e,v=np.linalg.eigh((R[ii]+R[ii].conj().T)/2); lo=min(lo,e.min())
+        if e.min()<=0: return None,None,lo
+        H[ii]=(v*np.sqrt(e))@v.conj().T; Hi[ii]=(v/np.sqrt(e))@v.conj().T
+    return H,Hi,lo
+
+def ingredients(net,R,eps=1.0):
+    """whitened couplings; f, L3 in the real symmetric sector; S"""
+    H,Hi,lo=root(net,R)
+    if H is None: return None
+    N=net.N;bar=net.bar
+    Hb=H  # u_P = H_PP' a_P'
+    B=eps*np.einsum('ij,jpq->ipq',Hi,np.einsum('jpq,pr->jrq',net.A,H,optimize=True)@H,optimize=True)
+    # B'_{I;PQ} = -(B_{Pbar;Ibar Q}+B_{Qbar;Ibar P})
+    X=B[np.ix_(bar,bar,np.arange(N))].transpose(1,0,2)     # X[I,P,Q]=B[Pbar,Ibar,Q]
+    B2=-(X+X.transpose(0,2,1))
+    r,c,v,ix=net.pat
+    mk=lambda T: net.Zs@sp.csr_matrix((v*T.ravel()[ix],(r,c)),shape=(net.D,net.nq))
+    M1=mk(B);M2=mk(B2)
+    f=np.real((M1@M2.conj().T).toarray()); f0=None
+    Lw=Hi@net.L@H; r,c,v,ix=net.lpat
+    L3=np.real((net.Zs@sp.csr_matrix((v*Lw.ravel()[ix],(r,c)),shape=(net.D,net.D))@net.Z))
+    # S_a=<X_a b.X>: legs, sum 2 B_{I;Jbar Kbar}
+    k=net.keys; s=sum(2*B[k[:,l],bar[k[:,(l+1)%3]],bar[k[:,(l+2)%3]]] for l in range(3))/np.sqrt(net.mu3)
+    s=np.real(net.Zs@s)
+    return dict(B=B,H=H,Hi=Hi,f=f,L3=L3,s=s,M1=M1,M2=M2,lo=lo)
+
+def exch(net,g,c):
+    """W_IJ=<n_I u_J^*> from the trio averages c (sector)"""
+    N=net.N; T=(net.Z@c)*np.sqrt(net.mu3); T3=np.zeros((N,N,N),complex); k=net.keys
+    from itertools import permutations
+    for p in permutations(range(3)): T3[k[:,p[0]],k[:,p[1]],k[:,p[2]]]=T
+    w=np.einsum('ipq,pqj->ij',g['B'],T3[:,:,net.bar],optimize=True)
+    return g['H']@w@g['H']
+
+def theta(f,L3,Th=None,tol=1e-11):
+    a=theta_eig(f,L3)
+    return a if a[0] is not None else theta_it(f,L3,Th,tol,60)
+def theta_it(f,L3,Th=None,tol=1e-11,it=400):
+    """(6): averaged iteration, then ordered Schur if it stalls. returns Theta, how, residual"""
+    m=len(f); I=np.eye(m)
+    if Th is None:
+        Th=np.linalg.inv(-L3+np.eye(m)*np.sqrt(np.linalg.norm(f,2)))
+    old=np.inf
+    for n in range(it):
+        try: New=np.linalg.inv(-L3+f@Th)
+        except np.linalg.LinAlgError: break
+        d=np.linalg.norm(New-Th)/np.linalg.norm(New); Th=(Th+New)/2
+        if d<tol: return New,'iter',d
+        if n>60 and d>.5: break
+    return None,'neither Schur nor turns',d
+
+def theta_eig(f,L3):
+    m=len(f);w,V=np.linalg.eig(np.block([[np.zeros((m,m)),np.eye(m)],[f,-L3]]));o=np.argsort(-w.real);gap=w.real[o[m-1]]-w.real[o[m]]
+    if gap<1e-10*abs(w).max(): return None,'pair across the cut',gap
+    X=V[:m,o[:m]]
+    try: Th=np.real((X/w[o[:m]])@np.linalg.inv(X)); r=np.linalg.norm(Th@(-L3+f@Th)-np.eye(m))
+    except np.linalg.LinAlgError: r=np.inf
+    if not r<1e-8: return theta_schur(f,L3)
+    return Th,'eig',r
+def theta_schur(f,L3):
+    m=len(f); C=np.block([[np.zeros((m,m)),np.eye(m)],[f,-L3]])
+    ev=np.sort(np.linalg.eigvals(C).real)[::-1]; cut=(ev[m-1]+ev[m])/2; gap=ev[m-1]-ev[m]
+    if gap<1e-10*abs(ev).max(): return None,'schur: pair across the cut',gap
+    T,Z,sd=sl.schur(C,output='real',sort=lambda re,im:re>cut)
+    if sd!=m: return None,'schur count',gap
+    V=Z[:m,:m]; OmV=Z[m:,:m]      # Omega V = OmV
+    if np.linalg.cond(OmV)>1e13: return None,'schur singular',gap
+    Th=V@np.linalg.inv(OmV); return Th,'schur',np.linalg.norm(Th@(-L3+f@Th)-np.eye(m))
+
+def age_march(f,L3,da,n):
+    """memory G(a): dG/da = L3 G - f int G(a-s) G(s) ds, G(0)=1.  implicit-explicit 2nd order; returns ages, |G|, int G"""
+    m=len(f); G=np.zeros((n+1,m,m)); G[0]=np.eye(m); E=sl.expm(L3*da); nm=[np.sqrt(m)]; cum=[np.zeros((m,m))]
+    Cprev=np.zeros((m,m))
+    for i in range(n):
+        # conv at i+1 needs G[i+1] at the end points (weight 1/2 each): predictor, corrector
+        mid=np.zeros((m,m))
+        if i>0: 
+            mid=np.tensordot(G[i:0:-1],G[1:i+1],axes=([0,2],[0,1])) 
+        P=E@(G[i]-da/2*f@Cprev)
+        g=E@(G[i]-da*f@Cprev)
+        for _ in range(3):
+            Cn=da*(mid+g); g=P-da/2*f@Cn
+        G[i+1]=g; Cprev=da*(mid+g); nm.append(np.linalg.norm(g)); cum.append(cum[-1]+da/2*(G[i]+G[i+1]))
+        if nm[-1]>1e4*nm[0]: break
+    return np.arange(len(nm))*da,np.array(nm),cum[-1],G
+
+def closure(net,R,eps=1.0,kind='B',mem=None):
+    """returns W, info"""
+    g=ingredients(net,R,eps)
+    if g is None: return None,dict(why='R impossible')
+    f=g['f']
+    if kind=='none': Th=np.linalg.inv(-g['L3']); how='';d=0
+    else:
+        fac={'B':1.0,'4f':4.0,'f/4':.25}[kind] if isinstance(kind,str) else kind
+        Th,how,d=theta(fac*f,g['L3'],None if mem is None else mem.get('Th'))
+        if Th is None: return None,dict(why='no Theta: '+how,g=g)
+        if mem is not None: mem['Th']=Th
+    c=Th@g['s']; return exch(net,g,c),dict(g=g,Th=Th,c=c,how=how,d=d)
+
+def lyap(net,Q):
+    N=net.N;R=np.zeros((N,N),complex)
+    for b in net.blocks.values():
+        ii=np.ix_(b,b); R[ii]=sl.solve_continuous_lyapunov(net.L[ii],-Q[ii])
+    return R
+
+def resid(net,R,Q,eps,kind,mem=None):
+    W,i=closure(net,R,eps,kind,mem)
+    if W is None: return None,i
+    X=net.L@R; X=X+X.conj().T+W+W.conj().T+Q
+    return np.real(net.RB.conj()@X.ravel()),i
+
+def newton(net,R,Q,eps,kind,tol=1e-9,itmax=40,mem=None,verbose=False):
+    N=net.N; x=np.real(net.RB.conj()@R.ravel()); toR=lambda x:(net.RB.T@x).reshape(N,N)
+    mem={} if mem is None else mem; F,i=resid(net,R,Q,eps,kind,mem)
+    if F is None: return None,i
+    sc=np.linalg.norm(Q)+np.linalg.norm(net.L@R); J=mem.get('J'); own=False
+    for it in range(itmax):
+        if np.linalg.norm(F)<tol*sc: i['it']=it; mem['J']=J; i['J']=J; return toR(x),i
+        if J is None:
+            J=np.zeros((net.nr,net.nr)); h=1e-6*np.linalg.norm(x); own=True
+            for j in range(net.nr):
+                for hh in (h,-h,h/30,-h/30):
+                    y=x.copy();y[j]+=hh; Fy,_=resid(net,toR(y),Q,eps,kind,{'Th':mem.get('Th')})
+                    if Fy is not None: J[:,j]=(Fy-F)/hh; break
+                else: return None,dict(why='jacobian')
+        try: dx=np.linalg.solve(J,-F)
+        except np.linalg.LinAlgError: return None,dict(why='singular jacobian')
+        lam=1.0;good=False
+        while lam>(1e-3 if own else .9):
+            y=x+lam*dx; Fy,iy=resid(net,toR(y),Q,eps,kind,{'Th':mem.get('Th')})
+            if Fy is not None and np.linalg.norm(Fy)<(1-.1*lam if own else .4)*np.linalg.norm(F): good=True;break
+            lam/=2
+        if not good:
+            if own: return None,dict(why=('R impossible next; ' if Fy is None and 'R imp' in iy.get('why','') else '')+'newton stalls, |F|/sc=%.1e'%(np.linalg.norm(F)/sc))
+            J=None; continue
+        slow=np.linalg.norm(Fy)>.3*np.linalg.norm(F); s_=y-x; J=J+np.outer(Fy-F-J@s_,s_)/(s_@s_)
+        x=y;F=Fy;i=iy;mem['Th']=iy.get('Th'); own=False
+        if slow: J=None
+        if verbose: print('  it',it,lam,np.linalg.norm(F)/sc,flush=True)
+    return None,dict(why='newton count')
+
+def follow(net,Q,kind,steps=8,verbose=False,R0=None,e0=0.0,minstep=.004):
+    """coupling followed 0 -> 1 from the uncoupled steady state"""
+    R=lyap(net,Q) if R0 is None else R0; e=e0; de=1/steps; mem={}; info={}; path=[]; Rp=None; ep=None
+    while e<1-1e-12:
+        en=min(1,e+de); g=R
+        if Rp is not None:
+            g=R+(R-Rp)*(en-e)/(e-ep)
+            if root(net,g)[0] is None: g=R
+        Rn,i=newton(net,g,Q,en,kind,mem=dict(mem))
+        if Rn is None:
+            de/=2; info=i
+            if verbose: print('  back at',en,i.get('why'),flush=True)
+            if de<minstep: return None,dict(why=i.get('why'),stop=e,R=R,path=path)
+            continue
+        Rp,ep=R,e; R,e=Rn,en; mem['Th']=i.get('Th'); info=i; path.append((e,np.trace(R).real,root(net,R)[2])); de=min(1.5*de,1/steps)
+        if verbose: print('  eps %.3f E %.5f'%(e,np.trace(R).real),flush=True)
+    info['path']=path; return R,info
+
+def summary(net,R):
+    E={wv:float(np.trace(R[np.ix_(b,b)]).real) for wv,b in net.blocks.items()}
+    half=[wv for wv in E if wv>tuple(-x for x in wv)]
+    o=dict(E=np.array([2*E[h] for h in half]),half=half)
+    if hasattr(net,'uv'): o['uv']=float(np.real(np.sum(net.uv*R)))
+    return o

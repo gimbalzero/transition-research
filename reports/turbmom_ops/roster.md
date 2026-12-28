@@ -283,7 +283,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermgard** | judge of Volkrun's page on the exact law of memory | judge | neutral | done |
 | **Walthild** | looks for a memory of whole trios that large passing swirls don't disturb (on the current Opus: hard) | symmetry under moving frames, statistical theory of trios | asks which quantity doesn't notice the ride | done: hint filed |
 | **Ermenhild** | judge of Walthild's page on a memory of whole trios | judge | neutral | done |
-| **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | at work |
+| **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | done: form B dead by one line, audit pending |
+| **Adelgunde** | judge of Gundrada's test on real waves | judge | neutral | at work |
+| **Friedrun** | what must hold when exchange is strong and friction hardly matters (on the current Opus: hard) | scale and symmetry arguments in statistical physics | asks what may not depend on where we stop looking | at work |
 | **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | done: hint filed |
 | **Adelswind** | judge of Irmtrud's page on a trio's disturbers | judge | neutral | done |
 | **Gerlind** | writes the next rung for swirls that do exchange energy, so that it can be tested (on the current Opus: hard) | moment hierarchies and their convergence | wants to see the answer stop moving | done: hint filed |

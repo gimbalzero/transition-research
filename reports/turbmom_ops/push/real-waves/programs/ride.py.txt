@@ -1,0 +1,28 @@
+from run import *
+RC=dict(R1=(0,.002),R2=(.1,.002),R3=(1.,.002),R4=(1.,.02))
+def Pof(net,R,qs): o=ridesum(net,R);return o['loss_q']+o['loss_r']-2*14*.1*qs
+which=sys.argv[1:]
+if __name__=="__main__":
+  pass
+for n in (which if __name__=="__main__" else []):
+    V2,qs=RC[n];net,Q=ridenet(V2,qs=qs);t=time.time();P=[]
+    for h,sd in ((.01,21),(.005,22)):
+        R,W=draws(net,Q,h=h,burn=150,run=12000 if h==.01 else 6000,nb=16,seed=sd,every=int(.2/h),x0=.01,tag='ex'+n);P.append(np.array([Pof(net,r,qs) for r in R]));Re=R.mean(0)
+    a,b=[p.mean() for p in P];s=[p.std(ddof=1)/4 for p in P];ex=np.concatenate(P).mean()
+    print(f'== {n} V2 {V2} qs {qs} swirls {net.N//2} trio entries {net.D}: exact P %.5f+-%.5f, half step %.5f+-%.5f, long-wave energy %.4f %.0fs'%(a,s[0],b,s[1],ridesum(net,Re)['long'],time.time()-t),flush=True)
+    pr=None
+    for kind in ('none','4f','B'):
+        t=time.time();r,i=follow(net,Q,kind,8)
+        if r is None: 
+            print(kind,'NO ANSWER on path: stops at %.4f, %s'%(i['stop'],i['why']),'%.0fs'%(time.time()-t),flush=True)
+            r,i=newton(net,Re,Q,1.0,kind); print('   from draws R:',None if r is None else 'answer P %.5f ratio %.3f'%(Pof(net,r,qs),Pof(net,r,qs)/ex),i.get('why'),flush=True)
+            if r is None: continue
+        g=ingredients(net,r);print(kind,'P %.5f ratio to exact %.3f long %.4f least eig %.1e %.0fs'%(Pof(net,r,qs),Pof(net,r,qs)/ex,ridesum(net,r)['long'],root(net,r)[2],time.time()-t),flush=True)
+        if kind=='B':
+            Th,how,d=theta(g['f'],g['L3']);(age,le,mx,di,dn),ds=memory(g,Th);print('B memory: to age %.1f left %.1e largest %.2f integral against Theta %.1e'%(age,le,mx,di),'Schur',ds,flush=True)
+    for d,nn in ((.04,2048),(.02,4096)):
+        t=time.time();r,i,_=pairs(net,Q,d,nn,tol=1e-6,itmax=300)
+        print('pairs da',d,'no answer '+i['why']+' %.1e'%i.get('d',np.nan) if r is None else 'P %.5f ratio %.3f end %.0e turns %d'%(Pof(net,r,qs),Pof(net,r,qs)/ex,i['end'],i['it']),'%.0fs'%(time.time()-t),flush=True)
+    for kind in ('B','none'):
+        W,_=closure(net,Re,1.0,kind);w=lambda W:sum(4*W[I,I].real/2 for I in range(net.N) if net.w[I] in net.fam['q']+net.fam['r'])
+        print('at draws R:',kind,'feeding of q,r %.5f, balance needs %.5f'%(2*w(W)*1.0,Pof(net,Re,qs)),flush=True)

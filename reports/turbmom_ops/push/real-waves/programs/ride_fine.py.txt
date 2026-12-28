@@ -1,0 +1,10 @@
+from run import *
+from ride import Pof
+import ride
+for n,ex in (('R3',.00070),('R4',.0508),('R2',.0022)):
+    V2,qs=ride.RC[n];net,Q=ridenet(V2,qs=qs)
+    for d,T in ((.02,80),(.01,80),(.005,60)):
+        t=time.time();r,i,_=pairs(net,Q,d,int(T/d),tol=1e-6,itmax=400);print(n,'pairs da',d,'none '+i['why'] if r is None else 'P %.5f turns %d end %.0e'%(Pof(net,r,qs),i['it'],i['end']),'%.0fs'%(time.time()-t),flush=True)
+    r,i=follow(net,Q,'B',20);g=ingredients(net,r);Th,h,dd=theta(g['f'],g['L3']);nr=max(np.linalg.norm(g['L3'],2),np.linalg.norm(g['f'],2)**.5);s=abs(np.linalg.eigvals(Th)).max()
+    for c in (.2,.1):
+        da=c/nr;N=min(1600,int(8*s/da));a,nm,I,G=age_march(g['f'],g['L3'],da,N);print(n,'B P %.5f memory da*rate %.2f to age %.1f left %.1e largest %.2f integral against Theta %.1e'%(Pof(net,r,qs),c,a[-1],nm[-1]/nm[0],nm.max()/nm[0],np.linalg.norm(I-Th)/np.linalg.norm(Th)),flush=True)

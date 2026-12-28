@@ -1,0 +1,7 @@
+from run import *
+import cProfile,pstats
+for n in ('S3','S4','S5'):
+    net,Q,q=cell(n);R=lyap(net,Q);t=time.time()
+    for _ in range(10): g=ingredients(net,R,.1)
+    t1=time.time();Th,h,d=theta(g['f'],g['L3']);t2=time.time();T2,h2,d2=theta_schur(g['f'],g['L3']);t3=time.time();g=ingredients(net,R,1.);t4=time.time();Th,h4,d4=theta(g['f'],g['L3']);t5=time.time();T2,h5,d5=theta_schur(g['f'],g['L3']);
+    print(n,net.D,net.m,net.nr,net.nq,'ingr %.4f theta %.4f %s schur %.4f %s; eps1 theta %.4f %s schur %.4f %s'%((t1-t)/10,t2-t1,h,t3-t2,h2,t5-t4,h4,time.time()-t5,h5),flush=True)

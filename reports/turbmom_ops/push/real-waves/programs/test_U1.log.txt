@@ -1,0 +1,2 @@
+== U1 exact E [4.1631 4.6314 4.1904 4.1904 3.7308 4.4961] uv -1.12058 2s 0.89% 2sE 0.92% steps differ 0.4 s
+pairs da 0.046 ages 4304: e_E 10.5% stress +9.18% e_W 11.4% (turns 27, left at end 4e-09) 279s

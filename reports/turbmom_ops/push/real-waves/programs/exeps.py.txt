@@ -1,0 +1,19 @@
+from run import *
+for n,L in (('S2',(.08,.12,.14,.2,.4)),('S3',(.06,.09,.15,.4))):
+    net,Q,q=cell(n);ex=pickle.load(open(f'ex_{n}.pkl','rb'));ex=np.mean([v[0].mean(0) for v in ex.values()],0);Rf,_=newton(net,ex,Q,1.,'B');low={};hi={}
+    es=sorted(L);R=Rf
+    for e in np.geomspace(1,es[0],40)[1:].tolist()+[]:
+        r,i=newton(net,R*(1.0),Q,e,'B')
+        if r is None: break
+        R=r
+        for x in es:
+            if abs(np.log(e/x))<.04: rr,_=newton(net,R,Q,x,'B');hi[x]=rr
+    for x in es:
+        r,i=follow(net,Q*x*x,'B',10) if False else (None,None)
+        R0=lyap(net,Q);e=.004;ok=True
+        while e<x and ok:
+            e=min(e*1.15,x);r,i=newton(net,R0,Q,e,'B');ok=r is not None;R0=r if ok else R0
+        low[x]=R0 if ok else None
+    for x in es:
+        m,W=draws(net,Q,h=.02,burn=600,run=20000,nb=16,seed=9,every=20,x0=1.,eps=x,tag='exeps');E=[np.trace(r).real for r in m];s=[summary(net,r)['uv'] for r in m]
+        f=lambda R:None if R is None else (round(np.trace(R).real,2),round(summary(net,R)['uv'],3));print(n,'coupling',x,'exact energy %.2f+-%.2f uv %.3f+-%.3f'%(np.mean(E),np.std(E)/4,np.mean(s),np.std(s)/4),'B lower (energy, uv)',f(low[x]),'B upper',f(hi.get(x)),flush=True)

@@ -1,0 +1,87 @@
+import numpy as np, time
+from core import *
+rng=np.random.default_rng(1)
+def rndR(net,sym=True):
+    N=net.N;R=np.zeros((N,N),complex)
+    for b in net.blocks.values():
+        n=len(b);X=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n));R[np.ix_(b,b)]=X@X.conj().T/n+.3*np.eye(n)
+    R=R+np.conj(R[np.ix_(net.bar,net.bar)]); R=sum([R]+[G@R@G.conj().T for G in net.G])/(1+len(net.G)); return R/2
+# 1 trios found / expected, energy per trio, symmetry
+from itertools import product
+def expected(net,nm):
+    wv=list(net.blocks); s=set()
+    for a in wv:
+        for b in wv:
+            c=(-a[0]-b[0],-a[1]-b[1])
+            if c in net.blocks: s.add(tuple(sorted((a,b,c))))
+    t=0
+    for tr in s:
+        k=len(set(tr)); t+= nm**3 if k==3 else (nm*(nm+1)//2*nm if k==2 else nm*(nm+1)*(nm+2)//6)
+    return len(s),t
+for name,hv,nm in (('A4',[(1,0),(0,1),(1,1),(1,-1)],1),('A6',[(1,0),(0,1),(1,1),(1,-1),(2,0),(0,2)],1),('A4n2',[(1,0),(0,1),(1,1),(1,-1)],2)):
+    t0=time.time();net=wavenet(hv,nm,1.0,.05); w=expected(net,2*nm+1)
+    A=net.A;b=net.bar; Eb=A[b] ; tot=Eb+Eb.transpose(1,0,2)+Eb.transpose(2,1,0)   # u_I(bar) legs
+    # energy: u_Ibar A_I;PQ u_P u_Q summed over legs of each trio
+    e=np.abs(tot).max()
+    sy=max(np.abs(np.einsum('ij,jpq->ipq',G,A)-np.einsum('ijk,jp,kq->ipq',A,G,G,optimize=True)).max() for G in net.G); sl_=max(np.abs(G@net.L-net.L@G).max() for G in net.G)
+    lam=np.linalg.eigvals(net.L).real.max()
+    print(name,'swirls',net.N//2,'wave trios %d entries expected %d found %d'%(w[0],w[1],net.D),'sector',net.m,'R dims',net.nr,'quartic',net.nq,'max|A| %.2f energy per trio %.1e sym %.1e %.1e  max Re L %.4f'%(np.abs(A).max(),e,sy,sl_,lam),'%.1fs'%(time.time()-t0),flush=True)
+# 2 third derivative with linear motion and stirring, by the exact generator on polynomials
+net=wavenet([(1,0),(0,1),(1,1)],1,.9,.07,al=.8,ga=1.3,sym=False); N=net.N;R=rndR(net); Q=0*R; Q[np.arange(N),np.arange(N)]=.2
+def gen(p):
+    o={}
+    for t,c in p.items():
+        for l in range(len(t)):
+            I=t[l];r=t[:l]+t[l+1:]
+            for J in np.nonzero(net.L[I])[0]:
+                k=tuple(sorted(r+(int(J),)));o[k]=o.get(k,0)+c*net.L[I,J]
+            for P,Qq in zip(*np.nonzero(net.A[I])):
+                k=tuple(sorted(r+(int(P),int(Qq))));o[k]=o.get(k,0)+c*net.A[I,P,Qq]
+        for i in range(len(t)):
+            for j in range(i+1,len(t)):
+                q=Q[t[i],net.bar[t[j]]]
+                if q!=0:
+                    k=t[:i]+t[i+1:j]+t[j+1:];o[k]=o.get(k,0)+c*q
+    return o
+Cm=R[:,net.bar]
+from functools import lru_cache
+@lru_cache(None)
+def wick(t):
+    if len(t)==0:return 1.0
+    if len(t)%2:return 0.0
+    return sum(Cm[t[0],t[j]]*wick(t[1:j]+t[j+1:]) for j in range(1,len(t)) if Cm[t[0],t[j]]!=0)
+av=lambda p:sum(c*wick(t) for t,c in p.items())
+def Smom(R):
+    C=R[:,net.bar];k=net.keys;o=0
+    X=2*np.einsum('ipq,pj,qk->ijk',net.A,C,C,optimize=True)
+    return X[k[:,0],k[:,1],k[:,2]]+X[k[:,1],k[:,0],k[:,2]]+X[k[:,2],k[:,0],k[:,1]]
+def Wof(T):
+    T3=np.zeros((N,N,N),complex);k=net.keys
+    from itertools import permutations
+    for p in permutations(range(3)):T3[k[:,p[0]],k[:,p[1]],k[:,p[2]]]=T
+    return np.einsum('ipq,pqj->ij',net.A,T3[:,:,net.bar],optimize=True)
+g=ingredients(net,R); H=g['H']
+# full (non sector) operators in raw variables: X_u = H3 X_a
+D=net.D;k=net.keys;H3=np.zeros((D,D),complex)
+from itertools import permutations
+for a in range(D):
+    for b in range(D):
+        s=0
+        for p in set(permutations(k[b])): s+=H[k[a,0],p[0]]*H[k[a,1],p[1]]*H[k[a,2],p[2]]
+        H3[a,b]=s*np.sqrt(net.mu3[b])
+Zf=net.Z; F=H3@Zf@g['f']@Zf.conj().T@np.linalg.inv(H3); L3=H3@Zf@g['L3']@Zf.conj().T@np.linalg.inv(H3)
+print('S two ways',np.abs(H3@(Zf@g['s'])-Smom(R)).max())
+dR=net.L@R;dR=dR+dR.conj().T+Q; W1=Wof(Smom(R)); d2=net.L@dR;d2=d2+d2.conj().T+W1+W1.conj().T
+h=1e-3; Rt=lambda t:R+dR*t+d2*t*t/2
+S0=Smom(R);S1=(Smom(Rt(h))-Smom(Rt(-h)))/2/h;S2=(Smom(Rt(h))-2*S0+Smom(Rt(-h)))/h**2
+T1=S0;T2=S1+L3@S0;T3=S2+L3@T2-F@S0
+idx=rng.choice(D,14,replace=False)
+print('trio   exact T3der              form B                  no f                    [T1, T2 errors]')
+for a in idx:
+    p={tuple(int(z) for z in k[a]):1.0};p1=gen(p);p2=gen(p1);p3=gen(p2)
+    e=[av(p1),av(p2),av(p3)]
+    print(tuple(k[a]),np.round(e[2],6),np.round(T3[a],6),np.round((S2+L3@T2)[a],6),'%.1e %.1e'%(abs(e[0]-T1[a]),abs(e[1]-T2[a])),'rel %.1e'%(abs(e[2]-T3[a])/abs(e[2])),flush=True)
+# 4 ride
+a=wavenet([(1,0),(0,1),(1,1),(1,-1)],1,1.0,.05,sym=False);b=wavenet([(1,0),(0,1),(1,1),(1,-1)],1,1.0,.05,sym=False,U0=37.0)
+R=rndR(a);Wa,_=closure(a,R);Wb,_=closure(b,R);print('ride 37: change of exchange',np.abs(Wa-Wb).max()/np.abs(Wa).max())
+Wq,_=closure(a,R,kind='none');print('size of memory effect',np.abs(Wa-Wq).max()/np.abs(Wa).max(), 'energy total of W',np.trace(Wa).real/np.abs(np.diag(Wa)).max())

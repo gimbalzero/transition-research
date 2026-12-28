@@ -1,0 +1,4 @@
+U3 da 0.035 q 0.02 change 1.6e-02 turns 199 end 1e+00 E [148.757 146.278 151.396 151.396] against the unstirred draws: e_E 1291.3% stress +297.17% e_W 3954.0% 181s
+U3 da 0.035 q 0.005 change 2.3e-01 turns 199 end 6e-01 E [75.656 75.07  73.821 73.821] against the unstirred draws: e_E 594.4% stress +179.18% e_W 1638.0% 367s
+U3 da 0.035 q 0.001 change 6.9e-04 turns 190 end 1e+00 E [6.919 7.06  7.092 7.092] against the unstirred draws: e_E 34.5% stress -21.14% e_W 54.7% 545s
+U3 da 0.035 q 0.0002 change 5.6e-04 turns 24 end 2e-01 E [11.09  11.325 10.889 10.889] against the unstirred draws: e_E 2.8% stress +1.75% e_W 3.0% 568s

@@ -1,0 +1,15 @@
+== S3 exact E [2.0969 2.4651 2.0456 2.0456 1.6257 2.1381] uv -0.70656 2s 0.54% 2sE 0.42% steps differ 0.5 s
+pairs da 0.064 ages 3140: e_E 2.1% stress +0.28% e_W 5.4% (turns 55, left at end 3e-01) 15s
+pairs da 0.032 ages 6280: e_E 2.1% stress +0.26% e_W 5.4% (turns 53, left at end 3e-01) 47s
+none steps 8 NO ANSWER on path: stops at 0.0215, newton stalls, |F|/sc=8.8e-03; E there [ 5.186 40.086  1.522  1.522  0.431  3.099] 7s
+   none from draws R : answer, differs from followed by nan; e_E 52.0% stress -78.36% e_W 82.7%
+   none from pairs R : answer, differs from followed by nan; e_E 52.0% stress -78.36% e_W 82.7%
+4f steps 8 NO ANSWER on path: stops at 0.0544, newton stalls, |F|/sc=2.5e-02; E there [ 4.926 33.075  2.876  2.876  0.563  3.406] 14s
+B steps 8 NO ANSWER on path: stops at 0.0858, newton stalls, |F|/sc=6.5e-03; E there [ 7.608 12.122  2.906  2.906  0.626  3.197] 20s
+B steps 20 NO ANSWER on path: stops at 0.0844, newton stalls, |F|/sc=5.2e-03; E there [ 7.426 11.818  2.759  2.759  0.599  3.133] 18s
+   B from draws R : answer, differs from followed by nan; e_E 13.8% stress +20.24% e_W 26.3%
+   B from pairs R : answer, differs from followed by nan; e_E 13.8% stress +20.24% e_W 26.3%
+B off path memory: to age 12.1, left 6.7e-03 of start, largest 1.00, integral against Theta 4.2e-03, Schur against averaged turns 6.1154961479111405e-12 da*rate 0.25 f sym part least/most eig 1.50 16.89 0s
+at draws R: B exchange by wave off 24.2%, whole blocks off 14.7%
+at draws R: none exchange by wave off 2506.4%, whole blocks off 1790.3%
+at draws R: 4f exchange by wave off 51.7%, whole blocks off 55.5%

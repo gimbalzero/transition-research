@@ -1,0 +1,5 @@
+from run import *
+for n in ('S1','S3'):
+    net,Q,q=cell(n)
+    for k in ('4f','B'):
+        t=time.time();r,i=solve(net,q,k,8);print(n,k,i.get('stop'),i.get('why'),None if r is None else summary(net,r),'%.0fs'%(time.time()-t),flush=True)
