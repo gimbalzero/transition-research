@@ -1,0 +1,119 @@
+ | python cell.py N1 5 .005 .3 1 1 | N1_5_0.005_1_1.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 1.0 1 | N1_5_0.005_1.0_1.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 .5 1 | N1_5_0.005_.5_1.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 F 1 | N1_5_0.005_F_1.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 1 2 | N1_5_0.005_1_2.log
+N1_5_0.005_1.0_1.npz | python cell.py N1 5 .005 .3 1.0 2 | N1_5_0.005_1.0_2.log
+N1_5_0.005_.5_1.npz | python cell.py N1 5 .005 .3 .5 2 | N1_5_0.005_.5_2.log
+N1_5_0.005_F_1.npz | python cell.py N1 5 .005 .3 F 2 | N1_5_0.005_F_2.log
+ | python cell.py N1 4 .002 .3 1 1 | N1_4_0.002_1_1.log
+N1_4_0.002_1_1.npz | python cell.py N1 4 .002 .3 1.0 1 | N1_4_0.002_1.0_1.log
+N1_4_0.002_1_1.npz | python cell.py N1 4 .002 .3 .5 1 | N1_4_0.002_.5_1.log
+N1_4_0.002_1_1.npz | python cell.py N1 4 .002 .3 F 1 | N1_4_0.002_F_1.log
+N1_4_0.002_1_1.npz | python cell.py N1 4 .002 .3 1 2 | N1_4_0.002_1_2.log
+N1_4_0.002_1.0_1.npz | python cell.py N1 4 .002 .3 1.0 2 | N1_4_0.002_1.0_2.log
+N1_4_0.002_.5_1.npz | python cell.py N1 4 .002 .3 .5 2 | N1_4_0.002_.5_2.log
+N1_4_0.002_F_1.npz | python cell.py N1 4 .002 .3 F 2 | N1_4_0.002_F_2.log
+ | python cell.py N1 4 .005 .3 1 1 | N1_4_0.005_1_1.log
+N1_4_0.005_1_1.npz | python cell.py N1 4 .005 .3 1.0 1 | N1_4_0.005_1.0_1.log
+N1_4_0.005_1_1.npz | python cell.py N1 4 .005 .3 .5 1 | N1_4_0.005_.5_1.log
+N1_4_0.005_1_1.npz | python cell.py N1 4 .005 .3 F 1 | N1_4_0.005_F_1.log
+N1_4_0.005_1_1.npz | python cell.py N1 4 .005 .3 1 2 | N1_4_0.005_1_2.log
+N1_4_0.005_1.0_1.npz | python cell.py N1 4 .005 .3 1.0 2 | N1_4_0.005_1.0_2.log
+N1_4_0.005_.5_1.npz | python cell.py N1 4 .005 .3 .5 2 | N1_4_0.005_.5_2.log
+N1_4_0.005_F_1.npz | python cell.py N1 4 .005 .3 F 2 | N1_4_0.005_F_2.log
+ | python cell.py N2 4 .002 .3 1 1 | N2_4_0.002_1_1.log
+N2_4_0.002_1_1.npz | python cell.py N2 4 .002 .3 1.0 1 | N2_4_0.002_1.0_1.log
+N2_4_0.002_1_1.npz | python cell.py N2 4 .002 .3 .5 1 | N2_4_0.002_.5_1.log
+N2_4_0.002_1_1.npz | python cell.py N2 4 .002 .3 F 1 | N2_4_0.002_F_1.log
+N2_4_0.002_1_1.npz | python cell.py N2 4 .002 .3 1 2 | N2_4_0.002_1_2.log
+N2_4_0.002_1.0_1.npz | python cell.py N2 4 .002 .3 1.0 2 | N2_4_0.002_1.0_2.log
+N2_4_0.002_.5_1.npz | python cell.py N2 4 .002 .3 .5 2 | N2_4_0.002_.5_2.log
+N2_4_0.002_F_1.npz | python cell.py N2 4 .002 .3 F 2 | N2_4_0.002_F_2.log
+ | python cell.py N1 5 .002 .3 1 1 | N1_5_0.002_1_1.log
+N1_5_0.002_1_1.npz | python cell.py N1 5 .002 .3 1.0 1 | N1_5_0.002_1.0_1.log
+N1_5_0.002_1_1.npz | python cell.py N1 5 .002 .3 .5 1 | N1_5_0.002_.5_1.log
+N1_5_0.002_1_1.npz | python cell.py N1 5 .002 .3 F 1 | N1_5_0.002_F_1.log
+N1_5_0.002_1_1.npz | python cell.py N1 5 .002 .3 1 2 | N1_5_0.002_1_2.log
+N1_5_0.002_1.0_1.npz | python cell.py N1 5 .002 .3 1.0 2 | N1_5_0.002_1.0_2.log
+N1_5_0.002_.5_1.npz | python cell.py N1 5 .002 .3 .5 2 | N1_5_0.002_.5_2.log
+N1_5_0.002_F_1.npz | python cell.py N1 5 .002 .3 F 2 | N1_5_0.002_F_2.log
+ | python cell.py N2 5 .005 .3 1 1 | N2_5_0.005_1_1.log
+N2_5_0.005_1_1.npz | python cell.py N2 5 .005 .3 1.0 1 | N2_5_0.005_1.0_1.log
+N2_5_0.005_1_1.npz | python cell.py N2 5 .005 .3 .5 1 | N2_5_0.005_.5_1.log
+N2_5_0.005_1_1.npz | python cell.py N2 5 .005 .3 F 1 | N2_5_0.005_F_1.log
+N2_5_0.005_1_1.npz | python cell.py N2 5 .005 .3 1 2 | N2_5_0.005_1_2.log
+N2_5_0.005_1.0_1.npz | python cell.py N2 5 .005 .3 1.0 2 | N2_5_0.005_1.0_2.log
+N2_5_0.005_.5_1.npz | python cell.py N2 5 .005 .3 .5 2 | N2_5_0.005_.5_2.log
+N2_5_0.005_F_1.npz | python cell.py N2 5 .005 .3 F 2 | N2_5_0.005_F_2.log
+ | python cell.py N2 4 .005 .3 1 1 | N2_4_0.005_1_1.log
+N2_4_0.005_1_1.npz | python cell.py N2 4 .005 .3 1.0 1 | N2_4_0.005_1.0_1.log
+N2_4_0.005_1_1.npz | python cell.py N2 4 .005 .3 .5 1 | N2_4_0.005_.5_1.log
+N2_4_0.005_1_1.npz | python cell.py N2 4 .005 .3 F 1 | N2_4_0.005_F_1.log
+N2_4_0.005_1_1.npz | python cell.py N2 4 .005 .3 1 2 | N2_4_0.005_1_2.log
+N2_4_0.005_1.0_1.npz | python cell.py N2 4 .005 .3 1.0 2 | N2_4_0.005_1.0_2.log
+N2_4_0.005_.5_1.npz | python cell.py N2 4 .005 .3 .5 2 | N2_4_0.005_.5_2.log
+N2_4_0.005_F_1.npz | python cell.py N2 4 .005 .3 F 2 | N2_4_0.005_F_2.log
+ | python cell.py N1 6 .002 .3 1 1 | N1_6_0.002_1_1.log
+N1_6_0.002_1_1.npz | python cell.py N1 6 .002 .3 1.0 1 | N1_6_0.002_1.0_1.log
+N1_6_0.002_1_1.npz | python cell.py N1 6 .002 .3 .5 1 | N1_6_0.002_.5_1.log
+N1_6_0.002_1_1.npz | python cell.py N1 6 .002 .3 F 1 | N1_6_0.002_F_1.log
+N1_6_0.002_1_1.npz | python cell.py N1 6 .002 .3 1 2 | N1_6_0.002_1_2.log
+N1_6_0.002_1.0_1.npz | python cell.py N1 6 .002 .3 1.0 2 | N1_6_0.002_1.0_2.log
+N1_6_0.002_.5_1.npz | python cell.py N1 6 .002 .3 .5 2 | N1_6_0.002_.5_2.log
+N1_6_0.002_F_1.npz | python cell.py N1 6 .002 .3 F 2 | N1_6_0.002_F_2.log
+ | python cell.py N2 5 .002 .3 1 1 | N2_5_0.002_1_1.log
+N2_5_0.002_1_1.npz | python cell.py N2 5 .002 .3 1.0 1 | N2_5_0.002_1.0_1.log
+N2_5_0.002_1_1.npz | python cell.py N2 5 .002 .3 .5 1 | N2_5_0.002_.5_1.log
+N2_5_0.002_1_1.npz | python cell.py N2 5 .002 .3 F 1 | N2_5_0.002_F_1.log
+N2_5_0.002_1_1.npz | python cell.py N2 5 .002 .3 1 2 | N2_5_0.002_1_2.log
+N2_5_0.002_1.0_1.npz | python cell.py N2 5 .002 .3 1.0 2 | N2_5_0.002_1.0_2.log
+N2_5_0.002_.5_1.npz | python cell.py N2 5 .002 .3 .5 2 | N2_5_0.002_.5_2.log
+N2_5_0.002_F_1.npz | python cell.py N2 5 .002 .3 F 2 | N2_5_0.002_F_2.log
+ | python cell.py S2 4 .005 .3 1 1 | S2_4_0.005_1_1.log
+S2_4_0.005_1_1.npz | python cell.py S2 4 .005 .3 1.0 1 | S2_4_0.005_1.0_1.log
+S2_4_0.005_1_1.npz | python cell.py S2 4 .005 .3 .5 1 | S2_4_0.005_.5_1.log
+S2_4_0.005_1_1.npz | python cell.py S2 4 .005 .3 F 1 | S2_4_0.005_F_1.log
+S2_4_0.005_1_1.npz | python cell.py S2 4 .005 .3 1 2 | S2_4_0.005_1_2.log
+S2_4_0.005_1.0_1.npz | python cell.py S2 4 .005 .3 1.0 2 | S2_4_0.005_1.0_2.log
+S2_4_0.005_.5_1.npz | python cell.py S2 4 .005 .3 .5 2 | S2_4_0.005_.5_2.log
+S2_4_0.005_F_1.npz | python cell.py S2 4 .005 .3 F 2 | S2_4_0.005_F_2.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 1 1 II _II | C2_N1_5_0.005_II.log
+N1_4_0.002_1_1.npz | python cell.py N1 4 .002 .3 1 1 II _II | C2_N1_4_0.002_II.log
+N1_4_0.005_1.0_1.npz | python cell.py N1 4 .005 .3 1.0 1 I _I | S_N1_4_0.005_R_I.log
+N1_5_0.005_1.0_1.npz | python cell.py N1 5 .005 .3 1.0 1 I _I | S_N1_5_0.005_R_I.log
+ | python ctrl.py | C1_final.log
+N1_4_0.005_.5_1.npz | python cell.py N1 4 .005 .3 .5 1 - _second second | D_N1_4_0.005_.5.log
+N1_4_0.005_1.0_1.npz | python cell.py N1 4 .005 .3 1.0 1 - _second second | D_N1_4_0.005_R.log
+N1_4_0.005_1_1.npz | python cell.py N1 4 .005 .3 1 1 I _second second | D_N1_4_0.005_1.log
+N1_4_0.005_F_1.npz | python cell.py N1 4 .005 .3 F 1 - _second second | D_N1_4_0.005_F.log
+N1_5_0.005_1.0_1.npz | python cell.py N1 5 .005 .3 1.0 1 - _second second | D_N1_5_0.005_R.log
+N1_5_0.005_1_1.npz | python cell.py N1 5 .005 .3 1 1 - _second second | D_N1_5_0.005_1.log
+ | python cell.py S1 4 .005 .3 1 1 | S1_4_0.005_1_1.log
+S1_4_0.005_1_1.npz | python cell.py S1 4 .005 .3 1.0 1 | S1_4_0.005_1.0_1.log
+S1_4_0.005_1_1.npz | python cell.py S1 4 .005 .3 1 2 | S1_4_0.005_1_2.log
+S1_4_0.005_1.0_1.npz | python cell.py S1 4 .005 .3 1.0 2 | S1_4_0.005_1.0_2.log
+ | python cell.py S1 5 .005 .3 1 1 | S1_5_0.005_1_1.log
+S1_5_0.005_1_1.npz | python cell.py S1 5 .005 .3 1.0 1 | S1_5_0.005_1.0_1.log
+S1_5_0.005_1_1.npz | python cell.py S1 5 .005 .3 1 2 | S1_5_0.005_1_2.log
+S1_5_0.005_1.0_1.npz | python cell.py S1 5 .005 .3 1.0 2 | S1_5_0.005_1.0_2.log
+N1_5_0.005_1_1.npz | python fixed.py N1,5,.005 1 | H_N1_5_0.005_1.log
+N1_5_0.005_1_2.npz | python fixed.py N1,5,.005 2 | H_N1_5_0.005_2.log
+N1_4_0.002_1_1.npz | python fixed.py N1,4,.002 1 | H_N1_4_0.002_1.log
+N1_4_0.002_1_2.npz | python fixed.py N1,4,.002 2 | H_N1_4_0.002_2.log
+N1_4_0.005_1_1.npz | python fixed.py N1,4,.005 1 | H_N1_4_0.005_1.log
+N1_4_0.005_1_2.npz | python fixed.py N1,4,.005 2 | H_N1_4_0.005_2.log
+N2_4_0.002_1_1.npz | python fixed.py N2,4,.002 1 | H_N2_4_0.002_1.log
+N2_4_0.002_1_2.npz | python fixed.py N2,4,.002 2 | H_N2_4_0.002_2.log
+N1_5_0.002_1_1.npz | python fixed.py N1,5,.002 1 | H_N1_5_0.002_1.log
+N1_5_0.002_1_2.npz | python fixed.py N1,5,.002 2 | H_N1_5_0.002_2.log
+N2_5_0.005_1_1.npz | python fixed.py N2,5,.005 1 | H_N2_5_0.005_1.log
+N2_5_0.005_1_2.npz | python fixed.py N2,5,.005 2 | H_N2_5_0.005_2.log
+N2_4_0.005_1_1.npz | python fixed.py N2,4,.005 1 | H_N2_4_0.005_1.log
+N2_4_0.005_1_2.npz | python fixed.py N2,4,.005 2 | H_N2_4_0.005_2.log
+N1_6_0.002_1_1.npz | python fixed.py N1,6,.002 1 | H_N1_6_0.002_1.log
+N1_6_0.002_1_2.npz | python fixed.py N1,6,.002 2 | H_N1_6_0.002_2.log
+N2_5_0.002_1_1.npz | python fixed.py N2,5,.002 1 | H_N2_5_0.002_1.log
+N2_5_0.002_1_2.npz | python fixed.py N2,5,.002 2 | H_N2_5_0.002_2.log
+S2_4_0.005_1_1.npz | python fixed.py S2,4,.005 1 | H_S2_4_0.005_1.log
+S2_4_0.005_1_2.npz | python fixed.py S2,4,.005 2 | H_S2_4_0.005_2.log
