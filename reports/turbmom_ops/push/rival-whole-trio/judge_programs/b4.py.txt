@@ -1,0 +1,16 @@
+"""Groups without the damped swirl have equal losses N: M is a function of G alone and grows iff Re sqrt(eig G) > N/2, complex eigenvalues included."""
+src=open('b2.py').read();exec(src.split("print('(c)")[0])
+for loss in (5.,25.,125.):
+    o=[];k=k5=kr=0
+    for s in range(40):
+        r=np.random.default_rng(31000+s);A=[]
+        for _ in range(4): v=r.normal(size=3);v-=v.mean();A.append(v/np.sqrt(v@v))
+        n=np.array([loss]+[.1]*5);E=np.exp(r.normal(size=6)*.5);c=.1*loss**.5
+        E[0]=c*c/loss*sum(A[t][0]**2*E[EDGE[t][1]]*E[EDGE[t][2]] for t in (0,1))/(loss+.2)
+        g4,g5,V,P,N4,N5=ops(A,E,n);w=[i for i,g in enumerate(g4) if 0 not in g];ix_=np.ix_(w,w);N=N4[w][0]
+        f=lambda G:2*np.sqrt(np.linalg.eigvals(G)+0j).real.max()/N
+        a=f((c*c*V@P)[ix_]);ev=np.linalg.eigvals((c*c*V@P)[ix_])/N**2;kr+=ev.real[abs(ev.imag)<1e-9].max(initial=-1)>.25
+        # split of G by whether the five holds the damped swirl
+        d=np.array([0 in g for g in g5]);b=f((c*c*(V*~d)@P)[ix_]);k+=a>1;k5+=b>1
+        if s<6: o.append('%.2f(%.2f)'%(a,b))
+    print('loss',loss,'growth measure (>1 grows); in brackets fives with the damped swirl taken out:',*o,'| grows in',k,'of 40; by a real eigenvalue',kr,'; without those fives',k5)

@@ -1,0 +1,36 @@
+fed swirl, own loss 0.1 net 0 energy set 1.100307e-04 exact 1.100306e-04 ratio 1.000000 | T ratio 1.000000
+fed swirl, own loss 0.1 net 1 energy set 1.346842e-03 exact 1.346827e-03 ratio 1.000011 | T ratio 1.000002
+fed swirl, own loss 0.1 net 2 energy set 2.363340e-03 exact 2.363284e-03 ratio 1.000024 | T ratio 1.000019
+fed swirl, own loss 1.0 net 0 energy set 6.333485e-06 exact 6.333485e-06 ratio 1.000000 | T ratio 1.000000
+fed swirl, own loss 1.0 net 1 energy set 7.604262e-05 exact 7.604259e-05 ratio 1.000000 | T ratio 1.000000
+fed swirl, own loss 1.0 net 2 energy set 1.381517e-04 exact 1.381516e-04 ratio 1.000001 | T ratio 1.000001
+fed swirl, own loss 10.0 net 0 energy set 1.214343e-07 exact 1.214343e-07 ratio 1.000000 | T ratio 1.000000
+fed swirl, own loss 10.0 net 1 energy set 1.423299e-06 exact 1.423299e-06 ratio 1.000000 | T ratio 1.000000
+fed swirl, own loss 10.0 net 2 energy set 2.686260e-06 exact 2.686260e-06 ratio 1.000000 | T ratio 1.000000
+slaved, loss 100.0 net 0 draws 0.000002 +- 0.000000 | set no settled answer
+slaved, loss 100.0 net 1 draws 0.000008 +- 0.000000 | set no settled answer
+slaved, loss 100.0 net 2 draws 0.000013 +- 0.000000 | set no settled answer
+slaved, loss 25.0 net 0 draws 0.000010 +- 0.000000 | set no settled answer
+slaved, loss 25.0 net 1 draws 0.000110 +- 0.000001 | set no settled answer
+slaved, loss 25.0 net 2 draws 0.000180 +- 0.000001 | set no settled answer
+slaved, loss 5.0 net 0 draws 0.000211 +- 0.000001 | set no settled answer
+slaved, loss 5.0 net 1 draws 0.002362 +- 0.000016 | set no settled answer
+slaved, loss 5.0 net 2 draws 0.003731 +- 0.000017 | set no settled answer
+slaved, loss 100.0 net 0 draws 1.5512e-06 +- 0.2% | set 1.5568e-06 ratio 1.0036 | others over draws [0.999 1.004 0.998 1.001 0.999]
+slaved, loss 100.0 net 1 draws 8.0499e-06 +- 0.6% | set 8.0401e-06 ratio 0.9988 | others over draws [1.001 0.996 1.002 0.996 0.988]
+slaved, loss 100.0 net 2 draws 1.2611e-05 +- 0.4% | set 1.2562e-05 ratio 0.9961 | others over draws [0.999 1.002 0.992 0.999 0.99 ]
+slaved, loss 25.0 net 0 draws 9.7461e-06 +- 0.4% | set 9.8390e-06 ratio 1.0095 | others over draws [0.999 1.004 0.998 1.001 0.999]
+slaved, loss 25.0 net 1 draws 1.1045e-04 +- 0.7% | set 1.0958e-04 ratio 0.9921 | others over draws [1.002 0.996 1.001 0.996 0.988]
+slaved, loss 25.0 net 2 draws 1.7981e-04 +- 0.5% | set 1.7732e-04 ratio 0.9861 | others over draws [1.    1.002 0.992 0.999 0.99 ]
+slaved, loss 5.0 net 0 draws 2.1059e-04 +- 0.5% | set 2.1251e-04 ratio 1.0091 | others over draws [0.999 1.002 0.998 1.001 0.999]
+   marched from 10% off that answer : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 1.0e-04 None
+   marched from Gaussian start : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 1.8e-04 None
+slaved, loss 5.0 net 1 draws 2.3624e-03 +- 0.7% | set 2.2698e-03 ratio 0.9608 | others over draws [1.007 0.995 1.001 0.995 0.987]
+   marched from 10% off that answer : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 1.1e-03 None
+   marched from Gaussian start : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 7.5e-04 None
+slaved, loss 5.0 net 2 draws 3.7308e-03 +- 0.4% | set 3.5155e-03 ratio 0.9423 | others over draws [1.005 1.003 0.993 1.002 0.99 ]
+   marched from 10% off that answer : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 1.9e-03 None
+   marched from Gaussian start : energy over settled [1. 1. 1. 1. 1. 1.] least/largest 8.4e-04 None
+lasting pushers, loss 1.0 energy over exact - 1: 0.0e+00
+lasting pushers, loss 10.0 energy over exact - 1: 0.0e+00
+lasting pushers, loss 100.0 energy over exact - 1: -1.1e-16

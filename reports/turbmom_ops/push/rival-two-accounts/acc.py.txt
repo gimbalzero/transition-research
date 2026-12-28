@@ -1,0 +1,81 @@
+"""The closed set (1)-(3) of page.md on a real net: R, T, Q (connected averages of 2, 3, 4 at one time), P5 left out. Mildred.
+du/dt = L u + c A(u,u) + white stirring, <stirring^2>/2 = S (matrix). A[a,j,k] symmetric in j,k, sum of u_a A_ajk u_j u_k = 0."""
+import numpy as np
+ein=np.einsum
+EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]             # tetrahedron of `trio-memory`
+class Net:
+    def __init__(s,L,A,S): s.L=np.asarray(L,float);s.A=np.asarray(A,float);s.S=np.asarray(S,float);s.n=len(s.L);s.At=s.A.reshape(s.n,-1)
+def couple(n,trs):
+    """trs: list of ((a,b,c),(Aa,Ab,Ac)): du_a = Aa u_b u_c, ..."""
+    A=np.zeros((n,n,n))
+    for (a,b,c),v in trs:
+        for x,y,z,w in ((a,b,c,v[0]),(b,a,c,v[1]),(c,a,b,v[2])): A[x,y,z]+=w/2;A[x,z,y]+=w/2
+    return A
+def leg3(X): return X+X.transpose(1,0,2)+X.transpose(1,2,0)          # X[a|bc], symmetric in bc -> sum over which leg
+def leg4(X): return X+X.transpose(1,0,2,3)+X.transpose(1,2,0,3)+X.transpose(1,2,3,0)   # X[a|bcd], symmetric in bcd
+def birthT(N,R,c): return leg3(2*c*ein('ajc,jb->abc',N.A@R,R))       # 2A R R
+def birthQ(N,R,T,c):
+    B=2*c*(ein('akj,jb->akb',N.A,R).transpose(0,2,1)).reshape(N.n**2,N.n)          # [a b|k]
+    Y=(B@T.reshape(N.n,-1)).reshape((N.n,)*4)                                       # a paired with b, k goes on with c,d
+    return leg4(Y+Y.transpose(0,2,1,3)+Y.transpose(0,2,3,1))
+def pushT(N,Q,c): return leg3(c*(N.At@Q.reshape(N.n**2,-1)).reshape((N.n,)*3))
+def exch(N,T,c): return c*N.At@T.reshape(N.n**2,-1)
+def lin3(N,T): return leg3((N.L@T.reshape(N.n,-1)).reshape(T.shape))
+def lin4(N,Q): return leg4((N.L@Q.reshape(N.n,-1)).reshape(Q.shape))
+def rhs(N,X,c):
+    R,T,Q=X;w=N.L@R+exch(N,T,c)
+    return [w+w.T+2*N.S, lin3(N,T)+birthT(N,R,c)+pushT(N,Q,c), lin4(N,Q)+birthQ(N,R,T,c)]
+# ---- the loss account alone: fours born from leg a's own two parts, bystanders b,c only looking on.  O[jk|bc]
+def rhs_loss(N,X,c):
+    R,T,O=X;w=N.L@R+exch(N,T,c);n=N.n
+    P=leg3(c*(N.At@O.reshape(n*n,-1)).reshape((n,)*3))
+    l=(N.L@O.reshape(n,-1)).reshape(O.shape);l=l+l.transpose(1,0,2,3)
+    o=O.transpose(2,3,0,1);m=(N.L@o.reshape(n,-1)).reshape(o.shape);m=m+m.transpose(1,0,2,3);l=l+m.transpose(2,3,0,1)
+    B=2*c*(ein('jyx,xk->jyk',N.A,R).transpose(0,2,1)).reshape(n*n,n);Y=(B@T.reshape(n,-1)).reshape((n,)*4)
+    return [w+w.T+2*N.S, lin3(N,T)+birthT(N,R,c)+P, l+Y+Y.transpose(1,0,2,3)]
+def march(N,R0,c,t,h,f=rhs,stop=None,X=None):
+    n=N.n;X=[R0.copy(),np.zeros((n,)*3),np.zeros((n,)*4)] if X is None else X
+    low=(9.,0.)
+    for i in range(int(round(t/h))):
+        a=lambda K,q:[x+q*k for x,k in zip(X,K)]
+        k1=f(N,X,c);k2=f(N,a(k1,h/2),c);k3=f(N,a(k2,h/2),c);k4=f(N,a(k3,h),c)
+        X=[x+h/6*(p+2*q+2*r+s) for x,p,q,r,s in zip(X,k1,k2,k3,k4)]
+        if stop is not None:
+            if not np.isfinite(X[0]).all() or abs(X[0]).max()>1e6: return X,low,('off',(i+1)*h)
+            e=np.linalg.eigvalsh(X[0]);m=e[0]/abs(e).max()
+            if m<low[0]: low=(m,(i+1)*h)
+            if m<stop: return X,low,('neg',(i+1)*h)
+    return X,low,None
+# ---- settled: linear inverses in L's own motions
+class Inv:
+    def __init__(s,N):
+        s.l,s.V=np.linalg.eig(N.L);s.W=np.linalg.inv(s.V)
+    def __call__(s,B):
+        """X with sum over legs L X = -B"""
+        d=B.ndim;Y=B.astype(complex);k=0
+        for i in range(d): Y=np.moveaxis(np.tensordot(s.W,Y,(1,i)),0,i)
+        for i in range(d): k=k+s.l.reshape((-1,)+(1,)*(d-1-i))
+        Y=-Y/k
+        for i in range(d): Y=np.moveaxis(np.tensordot(s.V,Y,(1,i)),0,i)
+        return Y.real
+def fours_wrong(N,R,T,inv):
+    """control: each birth over the losses of the trio it came from (that is, T replaced by T/loss3)"""
+    return birthQ(N,R,inv(T),1.)
+def series(N,wrong=False):
+    """weak series of the settled set: T1, R2, T3, R4 (c = 1 inside)"""
+    I=Inv(N);sy=lambda w:w+w.T
+    R0=I(2*N.S);T1=I(birthT(N,R0,1.));R2=I(sy(exch(N,T1,1.)))
+    Q2=fours_wrong(N,R0,T1,I) if wrong else I(birthQ(N,R0,T1,1.))
+    bi=birthT(N,R0+R2,1.)-birthT(N,R0,1.)-birthT(N,R2,1.)
+    T3=I(bi+pushT(N,Q2,1.));R4=I(sy(exch(N,T3,1.)));return R0,T1,R2,Q2,T3,R4
+def settle(N,c,tol=1e-13,steps=6,mx=4000,mix=.5):
+    """settled set by repeated solving, followed up in c"""
+    I=Inv(N);sy=lambda w:w+w.T;R=I(2*N.S);T=np.zeros((N.n,)*3)
+    for cc in np.linspace(c/steps,c,steps):
+        for it in range(mx):
+            Q=I(birthQ(N,R,T,cc));Tn=I(birthT(N,R,cc)+pushT(N,Q,cc));Rn=I(2*N.S+sy(exch(N,Tn,cc)))
+            e=max(abs(Tn-T).max(),abs(Rn-R).max());T=T+mix*(Tn-T);R=R+mix*(Rn-R)
+            if not np.isfinite(e) or e>1e3: return None
+            if e<tol: break
+        else: return None
+    return R,T,Q

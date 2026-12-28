@@ -1,0 +1,36 @@
+"""flow.py's operators against the multiset code of q.py, on the smallest wave set S6 (12 signed waves), random R"""
+import sys; sys.path.insert(0,'many-waves')
+from flow import *; import q as Q
+n,cc=mw.cell('S6',1); f=Flow(n); K=f.K; N=6*K; r=np.random.default_rng(1)
+R=np.array([(lambda m:m@m.conj().T/3)(r.normal(size=(3,3))+1j*r.normal(size=(3,3))) for _ in range(K)])
+L=np.zeros((N,N),complex); V=np.zeros((N,)*3,complex); RR=np.zeros((N,N),complex)
+for w in range(2*K):
+    L[3*w:3*w+3,3*w:3*w+3]=f.L[w]
+    m=R[w] if w<K else R[w-K].conj(); v=f.neg(w); RR[3*w:3*w+3,3*v:3*v+3]=m
+for (k,p,q),v in f.A.items(): V[3*k:3*k+3,3*p:3*p+3,3*q:3*q+3]+=v
+print('symmetric R %.0e, symmetric V %.0e'%(abs(RR-RR.T).max(),abs(V-V.transpose(0,2,1)).max()))
+z=object.__new__(Q.Net); z.n=N; z.fork=[[(d,e,V[a,d,e]) for d,e in zip(*np.nonzero(abs(V[a])>1e-13))] for a in range(N)]
+Wp=2*np.einsum('ade,dq->aqe',V,RR); z.pay=[[[(e,Wp[a,q,e]) for e in np.nonzero(abs(Wp[a,q])>1e-13)[0]] for q in range(N)] for a in range(N)]; z.lin=[[(b,L[a,b]) for b in range(N) if abs(L[a,b])>1e-14] for a in range(N)]
+wv=np.array(f.t.sig+[]); 
+def groups(ws,m): 
+    o=set()
+    for w in ws:
+        for a in itertools.product(range(3),repeat=m): o.add(tuple(sorted(3*x+y for x,y in zip(w,a))))
+    return sorted(o)
+g3,g4=groups(f.trw,3),groups(f.fw,4); i3={g:i for i,g in enumerate(g3)}; i4={g:i for i,g in enumerate(g4)}; print('threes',len(g3),'fours',len(g4))
+def full(g,ws,m,x):          # multiset vector -> flow storage
+    o=[]
+    for w in ws:
+        for a in itertools.product(range(3),repeat=m): o.append(x[g[tuple(sorted(3*u+y for u,y in zip(w,a)))]])
+    return np.array(o)
+x3=r.normal(size=len(g3))+1j*r.normal(size=len(g3)); x4=r.normal(size=len(g4))+1j*r.normal(size=len(g4)); F3=full(i3,f.trw,3,x3); F4=full(i4,f.fw,4,x4)
+rel=lambda a,b:abs(a-b).max()/abs(b).max()
+print('L3 %.0e L4 %.0e'%(rel(f.L3@F3,full(i3,f.trw,3,z.Lm(g3,i3)@x3)),rel(f.L4@F4,full(i4,f.fw,4,z.Lm(g4,i4)@x4))))
+print('V k4 %.0e'%rel(f.V34@F4,full(i3,f.trw,3,z.merge(g3,i4)@x4))); print('P T %.0e'%rel(f.setP(R)@F3,full(i4,f.fw,4,z.split(g4,i3)@x3)))
+SS=2*np.einsum('ade,db,ec->abc',V,RR,RR); SS=SS+SS.transpose(1,0,2)+SS.transpose(2,1,0); print('S %.0e'%rel(f.S(R),full(i3,f.trw,3,np.array([SS[g] for g in g3]))))
+X=np.zeros((N,)*3,complex)
+for g,v in zip(g3,x3):
+    for p in set(itertools.permutations(g)): X[p]=v
+WW=np.einsum('ade,deb->ab',V,X); mine=f.W(F3); them=np.array([WW[3*k:3*k+3,3*(k+K):3*(k+K)+3] for k in range(K)]); print('W %.0e'%rel(mine,them))
+# T of a real field: x[-g]=conj; energy of the exchange
+T=np.linalg.solve(-(f.L3.toarray()),f.S(R)); w=f.W(T); print('energy made by exchange %.0e of %.0e'%(sum(np.trace(x).real for x in w),abs(w).max()))

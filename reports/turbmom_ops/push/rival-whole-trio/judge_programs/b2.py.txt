@@ -1,0 +1,79 @@
+"""(c) Q on own nets of six with one strongly damped, unstirred swirl. Own operators on multisets. Is (5) answered? Theta built from X=0 by X <- (N - G X)^-1 (all fives nested deeper and deeper).
+(e) section 8's table by own count, to floor 10."""
+import numpy as np, itertools, warnings; warnings.filterwarnings('ignore')
+EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+def ops(A,E,n):
+    q={a:[] for a in range(6)}
+    for t,v in zip(EDGE,A):
+        for i in range(3): q[t[i]].append((t[(i+1)%3],t[(i+2)%3],v[i]))
+    st=lambda *l:tuple(sorted(l))
+    def forks(m): return [(st(j,k,*(m[:p]+m[p+1:])),x) for p,a in enumerate(m) for j,k,x in q[a]]                      # V k_{m+1}: rate of m reads these
+    def pays(m):                                                                                                      # P k_{m-1}: leg a -> j,k ; j paired with another leg equal to it
+        o=[]
+        for p,a in enumerate(m):
+            r=m[:p]+m[p+1:]
+            for j,k,x in q[a]:
+                for z,b in enumerate(r):
+                    s=r[:z]+r[z+1:]
+                    if b==j: o.append((st(k,*s),x*E[j]))
+                    if b==k: o.append((st(j,*s),x*E[k]))
+        return o
+    g4={g for t in EDGE for g,_ in forks(t)}
+    while True:
+        g5={f for g in g4 for f,_ in forks(g)}; new={h for f in g5 for h,_ in pays(f)}|g4
+        if new==g4: break
+        g4=new
+    g4=sorted(g4);g5=sorted(g5);i4={g:i for i,g in enumerate(g4)};i5={g:i for i,g in enumerate(g5)}
+    V=np.zeros((len(g4),len(g5)));P=np.zeros((len(g5),len(g4)))
+    for g in g4:
+        for f,x in forks(g): V[i4[g],i5[f]]+=x
+    for f in g5:
+        for h,x in pays(f): P[i5[f],i4[h]]+=x
+    return g4,g5,V,P,np.array([sum(n[a] for a in g) for g in g4]),np.array([sum(n[a] for a in g) for g in g5])
+def nested(N,G,it=3000):
+    X=np.zeros_like(G)
+    for i in range(it):
+        Y=np.linalg.inv(np.diag(N)-G@X)
+        if not np.isfinite(Y).all() or abs(Y).max()>1e8: return None
+        if abs(Y-X).max()<1e-10*abs(Y).max(): return Y
+        X=Y
+    return None
+print('(c) nets with the nested answer; feeding = largest eigenvalue of N^-1/2 V P N^-3/2.. for groups without the damped swirl, limit .25')
+for loss in (5.,25.,125.):
+    ok=0;f=[];f5=[];N_=20
+    for s in range(N_):
+        r=np.random.default_rng(31000+s);A=[]
+        for _ in range(4): v=r.normal(size=3);v-=v.mean();A.append(v/np.sqrt(v@v))
+        n=np.array([loss]+[.1]*5);E=np.exp(r.normal(size=6)*.5);c=.1*loss**.5;v=A
+        E[0]=c*c/loss*sum(A[t][0]*A[t][0]*E[EDGE[t][1]]*E[EDGE[t][2]] for t in (0,1))/(loss+.2)
+        g4,g5,V,P,N4,N5=ops(A,E,n);G=c*c*V@P;ok+=nested(N4,G) is not None
+        w=[i for i,g in enumerate(g4) if 0 not in g];f.append(np.linalg.eigvals((G/N4/N4[:,None])[np.ix_(w,w)]).real.max());H=c*c*(V/N5)@P;f5.append(np.linalg.eigvals((H/N4[:,None])[np.ix_(w,w)]).real.max())
+    print('   loss',loss,'answer in',ok,'of',N_,'| feeding, middle %.3f largest %.3f; with the fives\' own losses, largest %.4f'%(np.median(f),max(f),max(f5)))
+print('(e) floors')
+L=0
+fk=lambda t:[(L,L)] if t==L else [(x,t[1]) for x in fk(t[0])]+[(t[0],x) for x in fk(t[1])]
+def leaves(t): return 1 if t==L else leaves(t[0])+leaves(t[1])
+lev=[(L,L,L)];D=[];a=[]
+for M in range(3,11):
+    if M>3:
+        d={};
+        for j,f in enumerate(lev):
+            for i in range(3):
+                for x in fk(f[i]): d.setdefault(f[:i]+(x,)+f[i+1:],{}); d[f[:i]+(x,)+f[i+1:]][j]=d[f[:i]+(x,)+f[i+1:]].get(j,0)+1
+        new=list(d);U=np.zeros((len(new),len(lev)))
+        for i,f in enumerate(new):
+            for j,x in d[f].items(): U[i,j]=x
+        D.append(U);lev=new
+    # last floor: merge.fork = U_next^T U_next ; every fork undone by one merge
+    n=len(lev);ix={f:i for i,f in enumerate(lev)};K=np.zeros((n,n))
+    for j,f in enumerate(lev):
+        for i in range(3):
+            for x in fk(f[i]):
+                g=f[:i]+(x,)+f[i+1:]
+                for i2 in range(3):
+                    def mg(t): return [] if t==L else [L] if t==(L,L) else [(y,t[1]) for y in mg(t[0])]+[(t[0],y) for y in mg(t[1])]
+                    for y in mg(g[i2]): K[ix[g[:i2]+(y,)+g[i2+1:]],j]+=1
+    w,X=np.linalg.eigh(K);Th=(X/np.sqrt(w))@X.T
+    for U in D[::-1]: Th=np.linalg.inv(U.T@Th@U)
+    a.append(Th[0,0]);print('   floor',M,'%.4f'%a[-1],'mean with the floor before %.4f'%((a[-1]+a[-2])/2) if len(a)>1 else '',flush=True)
+    if M==9: break

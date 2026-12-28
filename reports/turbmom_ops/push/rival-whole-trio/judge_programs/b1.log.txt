@@ -1,0 +1,8 @@
+t 3.0 largest difference over largest rate: R 3e-04, T 6e-05, fours 9e-05
+t 14.0 largest difference over largest rate: R 1e-04, T 1e-05, fours 1e-04
+   t 14 lowest/largest 0.0205 stress -1.4816
+first negative energy t = 14.6
+   t 15 lowest/largest -0.0168 stress -1.5197
+   t 16 lowest/largest 0.0307 stress -1.3191
+   t 17 lowest/largest -0.0535 stress -1.5633
+   t 18 lowest/largest -0.1541 stress -0.9641

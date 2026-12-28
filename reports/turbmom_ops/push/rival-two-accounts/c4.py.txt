@@ -1,0 +1,25 @@
+"""Check 4: equal energies, energy kept, possible averages from possible (Gaussian) starts."""
+import sys;from nets import *;import exact
+w=sys.argv[1]
+if w=='a':
+    r=np.random.default_rng(3)
+    for s in range(3):
+        N=six(s,np.exp(r.uniform(-1,1,6)),np.full(6,1.7));X=[1.7*np.eye(6),np.zeros((6,)*3),np.zeros((6,)*4)];k=rhs(N,X,1.);print('equal energies, net',s,'largest rate of change %.1e'%max(abs(x).max() for x in k),end=' ')
+        B=r.normal(size=(6,6));T=sum(np.transpose(q,p) for q in [r.normal(size=(6,)*3)] for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)));print('| exchange summed, random T %.1e'%(2*np.trace(exch(N,T,1.))/abs(exch(N,T,1.)).max()))
+    sys.exit()
+def case(kind,k):
+    if kind=='trio':
+        r=np.random.default_rng(11);loss=float(sys.argv[2])
+        if loss>0:                                          # same stream as marchB.py: loss 0 first, then .3
+            for _ in range(24): r.normal(size=3);r.normal(size=3);r.uniform(0,2,3)
+        for _ in range(k+1):
+            A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E=np.exp(r.normal(size=3));E*=3/E.sum();d=loss*r.uniform(0,2,3)
+        return Net(-np.diag(d),couple(3,[((0,1,2),A)]),np.zeros((3,3))),E
+    r=np.random.default_rng(500+k);E=np.exp(r.normal(size=6));E*=6/E.sum();N=six(k,np.zeros(6),np.zeros(6));return N,E
+kind='trio' if w=='trio' else 'six';bad=0;tot=24 if kind=='trio' else 12
+for k in range(tot):
+    N,E=case(kind,k);o=[march(N,np.diag(E),1.,6.,h,stop=-1e-3)[1:] for h in (.01,.005)]
+    f=[x[1] for x in o];fail=all(f) and f[0][0]==f[1][0] and abs(f[0][1]-f[1][1])<=.01*f[1][1]+1e-9;bad+=fail
+    t=f[1][1] if f[1] else 6.;x=exact.draws(N,1.,0,min(t,6.),20000,.01,k,Rstart=np.diag(E),course=True)
+    print(kind,k,'start',E.round(3),'| set: least/largest %.3f at t=%.2f'%o[1][0],'ends',f,'| draws: least energy over largest %.3f'%(x.min(1)/x.max(1)).min(),'FAILS' if fail else '',flush=True)
+print(kind,sys.argv[2:] ,'counterexamples:',bad,'of',tot)

@@ -1,0 +1,23 @@
+"""(c) The page's own test, directly: march M' = -N M + int V P M(a-s) M(s) ds in age (exponential step on N) and see whether the memory dies. Own nets, own operators.
+Second column: the same with the fives' own losses in place of 'as long as the foursome': X = int e^{-N5 (a-s)} between split and merge."""
+src=open('b2.py').read();exec(src.split("print('(c)")[0])
+def dies(N,G,T,h=.04):
+    n=len(N);m=int(T/h);M=np.zeros((m+1,n,n));M[0]=np.eye(n);e=np.exp(-N*h);p=np.where(N*h>1e-9,(1-e)/N,h);F=np.zeros((n,n));top=0
+    for i in range(1,m+1):
+        A=e[:,None]*M[i-1]+p[:,None]*F
+        for _ in range(2):
+            M[i]=A;C=np.matmul(M[i::-1],M[:i+1]);K=G@(h*(C.sum(0)-.5*(C[0]+C[-1])));A=e[:,None]*M[i-1]+p[:,None]*(F+K)/2
+        M[i]=A;F=K;s=abs(A).max()
+        if s>30: return False,i*h
+    return abs(M[m]).max()<.02,abs(M[m]).max()
+for loss in (5.,25.,125.):
+    o=[]
+    for s in range(6):
+        r=np.random.default_rng(31000+s);A=[]
+        for _ in range(4): v=r.normal(size=3);v-=v.mean();A.append(v/np.sqrt(v@v))
+        n=np.array([loss]+[.1]*5);E=np.exp(r.normal(size=6)*.5);c=.1*loss**.5
+        E[0]=c*c/loss*sum(A[t][0]**2*E[EDGE[t][1]]*E[EDGE[t][2]] for t in (0,1))/(loss+.2)
+        g4,g5,V,P,N4,N5=ops(A,E,n);w=[i for i,g in enumerate(g4) if 0 not in g];ix_=np.ix_(w,w)
+        G=(c*c*V@P)[ix_];g=np.linalg.eigvals(G/N4[w]/N4[w][:,None]).real.max();H=(c*c*(V/N5)@P)[ix_];g5_=np.linalg.eigvals(H/N4[w][:,None]).real.max()
+        d,x=dies(N4[w],G,24.);o.append('%.3f %s (%.3f)'%(g,'dies' if d else 'GROWS %.3g'%x,g5_))
+    print('loss',loss,'net: feeding, memory (feeding with fives\' own losses):',' | '.join(o),flush=True)

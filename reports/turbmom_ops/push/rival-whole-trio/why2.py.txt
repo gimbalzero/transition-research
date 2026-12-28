@@ -1,0 +1,12 @@
+"""Where Q0's own energies are put in, does Q's foursome memory exist? c raised at those energies; also with fives given their own legs' losses at lowest order (exact next order, no closure)."""
+import warnings; warnings.filterwarnings('ignore')
+from own import *; from lib import net
+for d,s in [(d,s) for d in (5.,25.,125.) for s in (0,1,2)]:
+    A,_=net(s); n=np.array([d]+[.1]*5); F=np.array([0.]+[1.]*5); c1=.1*d**.5; o=[]
+    E,_c=solve(A,n,F,c1,tform('Q0'),steps=6)
+    for c in np.array([.5,1.])*c1:
+        N_=six(A,n,E); fr=[i for i,m in enumerate(N_.g4)]; N=-N_.L4.toarray(); G=c*c*(N_.V45@N_.P54).toarray(); X,z=solvent(N,G,info=True)
+        N5=-N_.L5 if hasattr(N_,'L5') else np.array([sum(n[i] for i in m) for m in N_.g5]); G5=c*c*(N_.V45@sp.diags(1/N5)@N_.P54).toarray()
+        w=np.linalg.eigvals(np.linalg.solve(N,G)@np.diag(1/np.diag(N))).real.max(); w5=np.linalg.eigvals(np.linalg.solve(N,G5)).real.max()
+        o.append('c %.2f %s feed %.2f (fives with own losses %.3f)'%(c,'ok' if X is not None else 'none from z=%.2g'%z,w,w5))
+    print('loss %g net %d:'%(d,s),'; '.join(o),flush=True)

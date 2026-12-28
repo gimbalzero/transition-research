@@ -1,0 +1,12 @@
+"""Check 2: a uniform ride of the whole net, whole or in parts, steady or with a tempo. Largest change of R and T of the swirls, over their largest entry."""
+from nets import *
+def go(ride,f=rhs,h=.01,t=10.,c=.5):
+    N,E=waves(ride);R0=np.diag(E)*1.;R0[:8,:8]*=.5;X,_,_=march(N,R0,c,t,h,f);return X[0][:8,:8],X[1][:8,:8,:8]
+E8=waves()[1][:8].mean();d=lambda a,b:max(abs(a[0]-b[0]).max()/abs(b[0]).max(),abs(a[1]-b[1]).max()/abs(b[1]).max())
+b=go(());b2=go((),h=.005);print('no ride: energies',np.diag(b[0])[:4].round(4),'largest T %.3f'%abs(b[1]).max(),'half step changes %.1e'%d(b2,b),flush=True)
+bl=go((),rhs_loss);print('loss account alone, no ride: differs from the set by %.2f'%d(bl,b),flush=True)
+for v in (1.,16.):
+    V=v*E8;w=[(V,V,0.)];two=[(.3*V,.3*V,0.),(.7*V,.7*V,0.)];three=[(.2*V,.5*V,0.),(.3*V,.1*V,0.),(.5*V,.4*V,0.)]
+    print('ride V2/energy',v,'whole %.1e'%d(go(w),b),'two parts %.1e'%d(go(two),b),'three %.1e'%d(go(three),b),'tempo 1 %.1e'%d(go([(V,V,1.)]),b),flush=True)
+for v in (1.,): 
+    V=v*E8;x=go([(V,V,0.)],rhs_loss);print('CONTROL loss account alone, ride',v,': moves by %.2f'%d(x,bl),flush=True)

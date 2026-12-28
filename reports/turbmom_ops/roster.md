@@ -316,8 +316,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Waldburg** | rival 8: a random process whose trios forget by relative motion (on the current Opus: hard) | stochastic processes, realizable closures | wants the proof before the program | done: no form stands; judge at work |
 | **Berthild** | judge of rival 8 | judge | neutral | done |
 | **Kunigard** | judge of the routes-left page | judge | neutral | done |
-| **Adelruna** | rival 9: the trio kept whole (on the current Opus: hard derivation) | few-body and many-body theory | draws every process before writing it; distrusts any line that can't be cut in two | at work |
-| **Mildred** | rival 10: gain apart from loss (on the current Opus: hard derivation) | kinetic theory, balance equations | keeps books: every gain has a giver, every loss a taker | at work |
+| **Adelruna** | rival 9: the trio kept whole (on the current Opus: hard derivation) | few-body and many-body theory | draws every process before writing it; distrusts any line that can't be cut in two | done |
+| **Mildred** | rival 10: gain apart from loss (on the current Opus: hard derivation) | kinetic theory, balance equations | keeps books: every gain has a giver, every loss a taker | done |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

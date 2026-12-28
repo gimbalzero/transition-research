@@ -1,0 +1,13 @@
+import warnings; warnings.filterwarnings('ignore')
+from exist import *; from q import solvent; import time
+def scan2(net,cs,name):
+    N=-net.L4.toarray(); G0=(net.V45@net.P54).toarray(); o=[]
+    for c in cs:
+        X,z=solvent(N,c*c*G0,info=True); y=roots(N,c*c*G0); n=len(N); rp=int((y.real>0).sum())
+        o.append('%.2g:%s(%d/%d)'%(c,'none, stops at z=%.2g'%z if X is None else 'ok, |Th| %.2g'%abs(X).max(),rp,n))
+    print(name,' '.join(o),flush=True)
+if __name__=="__main__":
+    print('answer followed in z; in brackets: roots with positive real part / groups')
+    scan2(wnet([],0,0)[0],[.1,.2,.3,.5,1],'waves of check 2:')
+    for s in (0,1,2,11,12,13,14,15,16):
+        A,n,F=case(s); scan2(six(A,n,F),[.3,.5,.7,1,2,3],'net %d:'%s)

@@ -1,0 +1,13 @@
+equal energies: largest T, and energy made trio by trio at unequal ones
+ net 11 Q0 largest push S 0e+00 (then T = 0) energy per trio 4e-17
+ net 11 Q largest push S 0e+00 (then T = 0) energy per trio 3e-17
+ net 12 Q0 largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ net 12 Q largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ net 13 Q0 largest push S 0e+00 (then T = 0) energy per trio 4e-17
+ net 13 Q largest push S 0e+00 (then T = 0) energy per trio 4e-17
+ net 14 Q0 largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ net 14 Q largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ net 15 Q0 largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ net 15 Q largest push S 0e+00 (then T = 0) energy per trio 1e-17
+ full L Q0 source at R = 1: 0 entries total energy made, correlated R: 3e-17 of 3e-01
+ full L Q source at R = 1: 0 entries total energy made, correlated R: 3e-17 of 3e-01

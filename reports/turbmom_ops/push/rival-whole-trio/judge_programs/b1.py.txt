@@ -1,0 +1,45 @@
+"""March Q0 with the page's flow.py (cell S, step .1), and at t = 3 and t = 14 compare its rates with my own couplings and rival 10's equations (2), (3), entry by entry at random groups."""
+import numpy as np, itertools, flow, mw
+exec(open('couple.py').read())          # own A[nu3,nu3,nu3], L
+fl=flow.Flow(mw.cell('S',4)[0]); K_=fl.K; NW=2*K_; r=np.random.default_rng(0)
+A4=A; LL=np.zeros((nu3,nu3),complex)
+for i in range(NW): LL[3*i:3*i+3,3*i:3*i+3]=L[i]
+def dense3(T): 
+    o=np.zeros((nu3,)*3,complex); T=T.reshape(-1,3,3,3)
+    for g,t in zip(fl.trw,T):
+        for p in itertools.permutations(range(3)):
+            a=[slice(3*g[x],3*g[x]+3) for x in p]; o[a[0],a[1],a[2]]=t.transpose(p)
+    return o
+i4={g:i for i,g in enumerate(fl.fw)}
+def Q4(k,m):       # k4 at four motions
+    o=sorted(range(4),key=lambda x:m[x]//3); g=tuple(m[x]//3 for x in o); i=i4.get(g)
+    return 0. if i is None else k[i][tuple(m[x]%3 for x in o)]
+def compare(y,t):
+    R_,T_,k_=y; T=dense3(T_); k=k_.reshape(-1,3,3,3,3); RR=np.zeros((nu3,nu3),complex)
+    for i in range(K_): v=i+K_; RR[3*i:3*i+3,3*v:3*v+3]=R_[i]; RR[3*v:3*v+3,3*i:3*i+3]=R_[i].T
+    dR,dT,dk=fl.rhs(y); dT=dT.reshape(-1,3,3,3); dk=dk.reshape(-1,3,3,3,3)
+    w=np.einsum('amn,mnb->ab',A4,T,optimize=True); miss=max(abs(dR[i]-(L[i]@R_[i]+R_[i]@L[i].conj().T+np.diag(mw.cell('S',4)[0].q[i])+w[3*i:3*i+3,3*(i+K_):3*(i+K_)+3]+w[3*(i+K_):3*(i+K_)+3,3*i:3*i+3].T)).max() for i in range(K_))/abs(dR).max()
+    B=2*np.einsum('amn,mb->abn',A4,RR,optimize=True); m3=[];m4=[]
+    for _ in range(60):
+        gi=r.integers(len(fl.trw));a=tuple(r.integers(0,3,3)); m=[3*w_+x for w_,x in zip(fl.trw[gi],a)]; s=0
+        for p in range(3):
+            q=m[:p]+m[p+1:]; s+=LL[m[p]]@T[:,q[0],q[1]]+2*RR[:,q[0]]@A4[m[p]]@RR[:,q[1]]
+            for j,l in zip(*np.nonzero(abs(A4[m[p]])>1e-13)): s+=A4[m[p],j,l]*Q4(k,[j,l]+q)
+        m3.append(abs(s-dT[gi][a]))
+    for _ in range(300):
+        gi=r.integers(len(fl.fw));a=tuple(r.integers(0,3,4)); m=[3*w_+x for w_,x in zip(fl.fw[gi],a)]; s=0
+        for p in range(4):
+            q=m[:p]+m[p+1:]
+            for b in np.nonzero(LL[m[p]])[0]: s+=LL[m[p],b]*Q4(k,[b]+q)
+            for z in range(3): o=q[:z]+q[z+1:]; s+=B[m[p],q[z]]@T[:,o[0],o[1]]
+        m4.append(abs(s-dk[gi][a]))
+    print('t %.1f'%t,'largest difference over largest rate: R %.0e, T %.0e, fours %.0e'%(miss,max(m3)/abs(dT).max(),max(m4)/abs(dk).max()),flush=True)
+y=[np.tile(.1*np.eye(3,dtype=complex),(K_,1,1)),np.zeros(fl.n3*27,complex),np.zeros(fl.n4*81,complex)]; h=.1; first=None
+add=lambda y,k,c:[u+c*v for u,v in zip(y,k)]
+for i in range(1,142):
+    k1=fl.rhs(y);k2=fl.rhs(add(y,k1,h/2));k3=fl.rhs(add(y,k2,h/2));k4=fl.rhs(add(y,k3,h));y=[u+h/6*(p+2*q+2*s+z) for u,p,q,s,z in zip(y,k1,k2,k3,k4)]
+    e=np.linalg.eigvalsh(y[0])
+    if i in (30,140): compare(y,i*h)
+    if e.min()<0 and first is None: first=i*h; print('first negative energy t = %.1f'%first)
+    if i in (140,150,160,170,180): print('   t %.0f lowest/largest %.4f stress %.4f'%(i*h,e.min()/e.max(),mw.uv_of(fl.n,y[0])))
+    if e.max()>1e4: print('runs away by t = %.1f'%(i*h)); break

@@ -1,0 +1,19 @@
+"""own energies: n (E-F) = c A^T T(E), followed up in c. form(net-of-six, c) -> T by TR"""
+from q import *; from lib import TR
+from scipy.optimize import root
+def tform(form):
+    def f(A,E,n,c):
+        net=six(A,n,E); T=trios(net,c,form)[0]
+        if T is None: return None
+        return np.array([T[net.i3[tuple(t)]] if tuple(t) in net.i3 else 0. for t in TR])
+    return f
+def solve(A,n,F,c,f,start=None,steps=8,w=None):
+    """E scaled by w so that weakly fed swirls are well resolved; returns E or None, last c"""
+    w=np.maximum(F,1e-3) if w is None else w; x=np.where(F>0,F,0.)/w if start is None else start/w
+    for cc in np.linspace(c/steps,c,steps):
+        def g(x):
+            T=f(A,x*w,n,cc); return 1e3*np.ones(6) if T is None else (n*(x*w-F)-cc*A.T@T)/(n*w)
+        so=root(g,x,options=dict(xtol=1e-13)); 
+        if abs(so.fun).max()>1e-8: return None,cc
+        x=so.x
+    return x*w,c

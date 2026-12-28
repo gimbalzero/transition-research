@@ -1,0 +1,18 @@
+import sys; from own import *; from lib import net; from damped import law,TR as T2
+import damped
+def sim(A,n,Q,c,seed,M=3000,dt=.01,t0=20,t1=70):
+    r=np.random.default_rng(seed); u=r.normal(size=(M,6))*np.sqrt(np.where(Q>0,Q/n,1e-4)); e=np.exp(-n*dt); q=np.sqrt(Q/n*(1-e*e)); ph=-np.expm1(-n*dt)/n; f2=(ph-dt*e)/(n*dt); ac=[]
+    g=lambda u:c*damped.bil(A,u,u)
+    for s in range(int(t1/dt)):                    # exponential Runge-Kutta of second order: a strongly damped swirl is slaved exactly
+        k=g(u); z=q*r.normal(size=u.shape); v=u*e+ph*k+z; k2=g(v); u=v+(ph-(-np.expm1(-n*dt)-n*dt*e)/(n*n*dt))*(k2-k)
+        if s*dt>t0 and s%20==0: ac.append((u*u).mean(0))
+    a=np.array(ac); b=np.array_split(a,5); return a.mean(0),np.std([x.mean(0) for x in b],0,ddof=1)/5**.5
+d,s=float(sys.argv[1]),int(sys.argv[2])
+A,_=net(s); n=np.array([d]+[.1]*5); F=np.array([0.]+[1.]*5); Q=n*F; c=.1*d**.5
+e1,s1=sim(A,n,Q,c,s); e2,s2=sim(A,n,Q,c,s+50,dt=.02); ex=e1[0]; o=[]
+for nm,f in (('Q0',tform('Q0')),('Q',tform('Q')),('control F',lambda A,E,n,c:(lambda T:None if not np.isfinite(T).all() else T)(law(A,np.maximum(E,1e-9),n,c,'force')))):
+    st=F.copy(); st[0]=.01
+    try: E,cc=solve(A,n,F,c,f,start=st,steps=6)
+    except Exception as x: E,cc=None,-1
+    o.append('%s none (stops at c=%.2f)'%(nm,cc) if E is None else '%s %.3f'%(nm,E[0]/ex))
+print('loss',d,'net',s,'c %.2f'%c,'exact E0 %.5f +- %.5f, half step apart %.1f%%'%(ex,s1[0],100*(e2[0]/ex-1)),'| over exact:',', '.join(o),flush=True)

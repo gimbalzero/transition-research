@@ -63,3 +63,7 @@ The terms of comparison and the three additions of round three hold. **First on 
 4. Equal energies stay put; energy is kept trio by trio; averages stay possible, by proof or said to be open.
 
 Then the kill test of round three, unchanged (stress miss above the plain pairs' in two of the three cells, a stress that moves by more than 1% with the ride, or a negative energy: out). Then a cost count between walls at Re_tau 180, to be recounted by the judge. *Nothing in a form is chosen because of how a flow came out.* Passing isn't evidence that a form is right.
+
+**Round four closed (28 December, 22:20 UTC): neither form goes on** (`../../judge/push_rival_two_accounts_derivation.md`, `../../judge/push_rival_whole_trio_derivation.md`).
+
+**Added for every later round, before any new form exists: strong exchange on tiny nets, before a flow.** At least 100 nets of six swirls, starting energies spread by ln 1 and ln 1.5, exchange up to the strongest the exact draws can follow, half of them with unstirred swirls, marched and settled, at two steps. A negative energy beyond the step's error where the draws have none puts the form out; "open" no longer passes.

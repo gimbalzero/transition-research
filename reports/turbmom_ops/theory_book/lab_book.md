@@ -2449,3 +2449,19 @@ At Re_tau 90 on 5x5 waves with 16+16 motions the copies (M = 4) survive 1000 h/u
 
 ## Correction to "What a closure must carry to get a ride right" (Ada, after Kunigard's ruling, 28 December 2026)
 The algebra stands: a uniform ride drops out of one-time averages; strain isn't covered. Taken back: its map of routes (three of four are closed or finished), its odds (a feeling), and 290 core hours a step for whole trios between walls (2e6 trios belong to about 5000 waves, not 288; recount .4 to 24 hours, not measured). Ranking broken demands by size, ride first, is no way to choose: a form that rides exactly was far worse than pairs. *Taught:* a cost that closes a route is counted by a second hand before it closes it (`judge/push_routes_left_audit.md`).
+
+## Gain kept apart from loss (Mildred, with the judge's changes, 28 December 2026)
+**Question.** Can what a trio forgets and what other trios hand it be two separate accounts, both blind to a common ride, closed without a number?
+**Reasoning.** dT = L T + 2ARR + A Q. Sort the fours by birth: leg a out and back is loss, the rest is handed over. For a uniform V the loss is -Th sum (k_a.V)² T and the handed part cancels it, with one memory Th per foursome. Closed by leaving out averages of five.
+**Outcome.** Weak exchange right to rounding, zero-push trio included; ride, split ride, fed, slaved and lastingly pushed swirls right. Averages aren't possible: 14 of 24 strong starts on six swirls give a negative energy, 20 of 24 with fives followed; also in settled states with unstirred swirls (judge: 10 of 40 nets).
+**Label.** HINT, judged with limits (`judge/push_rival_two_accounts_derivation.md`).
+**What broke.** "What five swirls share never acts back on four."
+**What it taught.** (1) The sum of gain and loss is forced at weak exchange, the split isn't. (2) How a foursome forgets is open; whether forgetting alone causes the negative energies isn't shown. (3) Twelve mild starts say little (they passed with odds near 8%): widen the starts before believing a check.
+
+## The trio kept whole (Adelruna, with the judge's changes, 28 December 2026)
+**Question.** Can the memory of a whole trio, with the memory of its foursomes solved for, be a closed set that rides, feeds and keeps energy?
+**Reasoning.** 0 = L_3 T + S + V k4, 0 = L_4 k4 + P_4 T + V k5 are exact; loss and gain are both in V k4. All hangs on V k5. (a) A foursome's memory from its open parts: a ride of growing strength sends every part's memory at a fixed place to zero and leaves the whole at 1, so a continuous rule must be constant. (b) Fives live as long as their foursome: Theta_4 = (-L_4 - V P_5 Theta_4)^-1. (c) Fives dropped.
+**Outcome.** (b) has no answer beside a strongly damped swirl. (c) is rival 10's set (judge); it passes the checks on paper and tiny nets, then gives negative energies on the size 4 flow in all three cells.
+**Label.** HINT, judged with limits, two hands on (c) (`judge/push_rival_whole_trio_derivation.md`).
+**What broke.** "A disturbance lasts as long as the group it came from": wrong as soon as the new group holds a swirl that dies faster; strong exchange among the pushers breaks it too. "Right at weak exchange, rides, feeds: ready for a flow."
+**What it taught.** (1) A group's memory can't be put together continuously from its open parts' memories at fixed places if a uniform ride is harmless. Not excluded: rules that divide, averages at one time, memories read moving with the fluid, averaging over the ride last, whole neighbours. (2) Own legs' losses must be exact at every floor, the last included. (3) Check strong exchange on tiny nets before a flow. (4) In this flow the fives matter by a fifth of the stress at t = 2 from a Gaussian start.

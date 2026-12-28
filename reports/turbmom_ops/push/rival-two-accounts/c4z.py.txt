@@ -1,0 +1,12 @@
+"""Extra: the 24 starts of c4x with the same loss put on every swirl, unstirred: does an outside loss save the set? c4z.py LOSS. Two steps."""
+import sys;from nets import *
+l=float(sys.argv[1]);bad=0;tot=0
+for seed in (0,1):
+    r=np.random.default_rng(9000+seed)
+    for k in range(12):
+        E=np.exp(1.5*r.normal(size=6));E*=6/E.sum();N=six(5000+100*seed+k,np.full(6,l),np.zeros(6))
+        # energies all fall; the ratio least/largest is what is read
+        o=[march(N,np.diag(E),1.,8.,h,stop=-1e-3)[2] for h in (.02,.01)];tot+=1
+        ok=all(o) and abs(o[0][1]-o[1][1])<=.01*o[1][1]+1e-9;bad+=ok
+        if any(o): print('loss',l,seed,k,o,'confirmed' if ok else 'NOT confirmed',flush=True)
+print('loss',l,'confirmed',bad,'of',tot)

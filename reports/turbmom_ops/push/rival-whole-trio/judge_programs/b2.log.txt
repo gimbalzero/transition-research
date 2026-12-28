@@ -1,0 +1,12 @@
+(c) nets with the nested answer; feeding = largest eigenvalue of N^-1/2 V P N^-3/2.. for groups without the damped swirl, limit .25
+   loss 5.0 answer in 3 of 20 | feeding, middle 0.007 largest 0.168; with the fives' own losses, largest 0.0704
+   loss 25.0 answer in 0 of 20 | feeding, middle 0.037 largest 0.844; with the fives' own losses, largest 0.3776
+   loss 125.0 answer in 0 of 20 | feeding, middle 0.187 largest 4.223; with the fives' own losses, largest 1.9081
+(e) floors
+   floor 3 0.5774 
+   floor 4 0.8165 mean with the floor before 0.6969
+   floor 5 0.6560 mean with the floor before 0.7362
+   floor 6 0.7781 mean with the floor before 0.7170
+   floor 7 0.6736 mean with the floor before 0.7258
+   floor 8 0.7637 mean with the floor before 0.7186
+   floor 9 0.6832 mean with the floor before 0.7234

@@ -1,0 +1,126 @@
+"""flow.py CELL [h] [T] [amp] [form]: form Q0 (fours whole, fives dropped), or Q3 (threes only, fours dropped), or W1-like cut; marched from R=amp, T=k4=0 on the size 4 flow (many-waves' mw, build).
+d T = L3 T + S(R) + V k4 ; d k4 = L4 k4 + P(R) T ; d R = L R + R L^H + q + W + W^H. Modes: signed wave*3 + motion."""
+import os,sys
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ.setdefault(v,"1")
+sys.path.insert(0,'many-waves')
+import numpy as np, itertools, scipy.sparse as sp, mw, time
+class Flow:
+    def __init__(s,n,eps=1.):
+        t=mw.Tri(n); K=s.K=t.K; s.n=n; s.t=t; N=2*K; neg=lambda w:(w+K)%N
+        A={k:eps*v for k,v in t.A.items()}; s.A=A
+        by={}                                     # target wave -> ordered pairs
+        for (k,p,q),v in A.items(): by.setdefault(k,[]).append((p,q,v))
+        L=[n.L[w] if w<K else n.L[w-K].conj() for w in range(N)]; s.L=L
+        W=[tuple(x) for x in t.sig]; ix={w:i for i,w in enumerate(W)}
+        trw=sorted({tuple(sorted((neg(k),p,q))) for (k,p,q) in A}); s.trw=trw
+        fw=set()
+        for tr in trw:
+            for j in range(3):
+                r=tr[:j]+tr[j+1:]
+                for p,q,_ in by[tr[j]]: fw.add(tuple(sorted((p,q)+r)))
+        # any foursome a leg pair of T can make has this shape too (four waves with sum zero); keep all of them
+        for a in itertools.combinations_with_replacement(range(N),3):
+            q=ix.get(tuple(-sum(W[i][c] for i in a) for c in (0,1)))
+            if q is not None and q>=a[2]: fw.add(a+(q,))
+        # a foursome {k,-k,p,-p} etc. included; those that nothing reaches stay zero
+        s.fw=sorted(fw); I3={w:i for i,w in enumerate(trw)}; I4={w:i for i,w in enumerate(s.fw)}
+        s.n3,s.n4=len(trw),len(s.fw)
+        # tensors stored whole, [group,3,3,3(,3)], symmetric under exchange of equal waves
+        import numpy as np_
+        def perm(ws):                              # sorted order and the axes that bring a tensor given in order ws into it
+            o=sorted(range(len(ws)),key=lambda i:ws[i]); return tuple(ws[i] for i in o),o
+        s.perm=perm
+        # V k4 on T: T[tr] += A_leg(p,q) k4(p,q,rest)
+        s.op34=[]
+        for i,tr in enumerate(trw):
+            for j in range(3):
+                r=tr[:j]+tr[j+1:]
+                for p,q,v in by[tr[j]]:
+                    g,o=perm((p,q)+r); s.op34.append((i,j,I4[g],tuple(o),v))
+        # P(R)T on k4: leg j forks into d (paired with leg q) and e: 2 A(d,e) R[d,q] T(e, others)
+        s.op43=[]
+        for i,fo in enumerate(s.fw):
+            for j in range(4):
+                for l in range(4):
+                    if l==j: continue
+                    d=neg(fo[l]); r=[fo[x] for x in range(4) if x not in (j,l)]
+                    for e in range(N):
+                        v=A.get((fo[j],d,e))
+                        if v is None: continue
+                        g,o=perm((e,)+tuple(r)); s.op43.append((i,j,l,I3.get(g),tuple(o),2*v,fo[l]))
+        s.op43=[x for x in s.op43 if x[3] is not None]
+        s.neg=neg; s.by=by
+        s.Lg3=[[L[w] for w in tr] for tr in trw]; s.Lg4=[[L[w] for w in fo] for fo in s.fw]
+        s.compile()
+    def compile(s):
+        import string; E=np.einsum
+        n3,n4=s.n3,s.n4
+        # one sparse matrix for L3, L4, V34; for P the list is kept as index arrays with the factor (A x R) refreshed
+        ax3=np.array(list(itertools.product(range(3),repeat=3))); ax4=np.array(list(itertools.product(range(3),repeat=4)))
+        f3=lambda a:a[...,0]*9+a[...,1]*3+a[...,2]; f4=lambda a:a[...,0]*27+a[...,1]*9+a[...,2]*3+a[...,3]
+        def lin(LG,ax,f,m):
+            LA=np.array(LG); I=[];J=[];D=[]; g=np.arange(len(LA))
+            for j in range(m):
+                for b in range(3):
+                    ay=ax.copy(); ay[:,j]=b
+                    I.append((g[:,None]*3**m+f(ax)).ravel()); J.append((g[:,None]*3**m+f(ay)).ravel()); D.append(LA[:,j][:,ax[:,j],b].ravel())
+            M=sp.csr_matrix((np.concatenate(D),(np.concatenate(I),np.concatenate(J))),shape=(len(LA)*3**m,)*2); M.eliminate_zeros(); return M
+        s.L3=lin(s.Lg3,ax3,f3,3); s.L4=lin(s.Lg4,ax4,f4,4)
+        gi=np.array([x[0] for x in s.op34]); jj=np.array([x[1] for x in s.op34]); g4=np.array([x[2] for x in s.op34]); oo=np.array([x[3] for x in s.op34]); vv=np.array([x[4] for x in s.op34])
+        I=[];J=[];D=[]; rest=np.array([[1,2],[0,2],[0,1]])[jj]; e_=np.arange(len(gi))
+        for a in ax3:
+            for b,c in itertools.product(range(3),repeat=2):
+                full=np.zeros((len(gi),4),int); full[:,0]=b; full[:,1]=c; full[:,2]=a[rest[:,0]]; full[:,3]=a[rest[:,1]]
+                I.append(gi*27+a@[9,3,1]); J.append(g4*81+f4(np.take_along_axis(full,oo,1))); D.append(vv[e_,a[jj],b,c])
+        s.V34=sp.csr_matrix((np.concatenate(D),(np.concatenate(I),np.concatenate(J))),shape=(n3*27,n4*81)); s.V34.eliminate_zeros()
+        # P: entries value = 2 A[a_j,d,e] R_wave(l)[ <u_{-w} d , u_w a_l> ] : contract d first -> W[entry; a_j,a_l,e]
+        o=s.op43; s.pA=np.array([x[5] for x in o]); s.pl=np.array([x[6] for x in o]); gi=np.array([x[0] for x in o]); j=np.array([x[1] for x in o]); l=np.array([x[2] for x in o]); g3=np.array([x[3] for x in o]); oo=np.array([x[4] for x in o])
+        rest=np.array([[y for y in range(4) if y not in (a,b)] for a,b in zip(j,l)]); m=len(o); I=[];J=[];W=[]; e_=np.arange(m)
+        for a in ax4:
+            for e in range(3):
+                full=np.stack([np.full(m,e),a[rest[:,0]],a[rest[:,1]]],1)
+                I.append(gi*81+a@[27,9,3,1]); J.append(g3*27+f3(np.take_along_axis(full,oo,1))); W.append(e_*27+a[j]*9+a[l]*3+e)
+        I,J,W=[np.concatenate(x) for x in (I,J,W)]
+        nz=(np.abs(s.pA).sum(2)>0); keep=nz[W//27,(W%27)//9,W%3]; I,J,W=I[keep],J[keep],W[keep]     # target, coupling zero whatever d
+        order=np.lexsort((J,I)); s.pI,s.pJ,s.pW=I[order],J[order],W[order]; ptr=np.searchsorted(s.pI,np.arange(n4*81+1)); s.P=sp.csr_matrix((np.zeros(len(s.pI),complex),s.pJ,ptr),shape=(n4*81,n3*27))
+        s.tr=np.array(s.trw); T=s.tr; ng=lambda w:(w+s.K)%(2*s.K); z=np.zeros((3,3,3),complex); g=lambda k,p,q:s.A.get((k,p,q),z)
+        s.B=[np.array([g(a,ng(b),ng(c)) for a,b,c in T]),np.array([g(b,ng(a),ng(c)) for a,b,c in T]),np.array([g(c,ng(a),ng(b)) for a,b,c in T])]
+    def Rb(s,R):                                   # Rb[w][d,a] = <u_{-w,d} u_{w,a}>
+        K=s.K; o=np.zeros((2*K,3,3),complex); o[:K]=R.conj()   # <conj(u_d) u_a> = conj R[d,a]
+        o[K:]=R; return o
+    def setP(s,R):
+        W=np.einsum('eade,edb->eabe' if 0 else 'xade,xdb->xabe',s.pA,s.Rb(R)[s.pl]).ravel(); s.P.data=W[s.pW]; return s.P
+    def S(s,R):
+        r=s.Rb(R); a,b,c=s.tr.T
+        return (2*np.einsum('xide,xdj,xek->xijk',s.B[0],r[b],r[c])+2*np.einsum('xjde,xdi,xek->xijk',s.B[1],r[a],r[c])+2*np.einsum('xkde,xdi,xej->xijk',s.B[2],r[a],r[b])).ravel()
+    def W(s,T):
+        T=T.reshape(-1,3,3,3); o=np.zeros((s.K,3,3),complex)
+        for i,tr in enumerate(s.trw):               # <n_k u_k^*> : trio (-k? ) holds conj: need T(p,q,-k) with A_k(p,q)
+            for j in range(3):
+                k=s.neg(tr[j])
+                if k>=s.K or (j and tr[j]==tr[j-1]): continue
+                m,l=[x for x in range(3) if x!=j]; v=s.A[(k,tr[m],tr[l])]; X=np.transpose(T[i],(m,l,j)); f=1. if tr[m]==tr[l] else 2.
+                o[k]+=f*np.einsum('ade,deb->ab',v,X)
+        return o
+    def dR(s,R,T): 
+        W=s.W(T); L=s.n.L; return np.einsum('kab,kbc->kac',L,R)+np.einsum('kab,kcb->kac',R,L.conj())+np.array([np.diag(q) for q in s.n.q])+W+W.conj().transpose(0,2,1)
+    def rhs(s,y,form='Q0'):
+        R,T,k=y; r=s.dR(R,T); t=s.L3@T+s.S(R)
+        if form=='Q3': return r,t,0*k
+        return r,t+s.V34@k,s.L4@k+s.setP(R)@T
+if __name__=="__main__":
+    a=sys.argv[1:]+['']*6; name=a[0]; h=float(a[1] or .1); Tm=float(a[2] or 200); amp=float(a[3] or .1); form=a[4] or 'Q0'; eps=float(a[5] or 1)
+    n,cc=mw.cell(name[0],4)
+    if a[6]: n=__import__('build').make(4,4,float(a[6]),1.,cc['q'])
+    if name[0]=='U': n.q[:]=.00005 if name=='U5' else 0.
+    ex={'S':-.81043,'U0':-.69766,'U5':-.69766}[name]; t0=time.time(); f=Flow(n,eps); print(name,'trios of signed waves',f.n3,'foursomes',f.n4,'entries',len(f.pI),'built %.0f s'%(time.time()-t0),flush=True)
+    y=[np.tile(amp*np.eye(3,dtype=complex),(f.K,1,1)),np.zeros(f.n3*27,complex),np.zeros(f.n4*81,complex)]; t=0; low=9; nx=0; first=None
+    add=lambda y,k,c:[u+c*v for u,v in zip(y,k)]
+    while t<Tm-1e-9:
+        k1=f.rhs(y,form); k2=f.rhs(add(y,k1,h/2),form); k3=f.rhs(add(y,k2,h/2),form); k4=f.rhs(add(y,k3,h),form)
+        y=[u+h/6*(p+2*q+2*r+s_) for u,p,q,r,s_ in zip(y,k1,k2,k3,k4)]; t+=h
+        e=np.linalg.eigvalsh(y[0]); low=min(low,e.min()/e.max())
+        if first is None and e.min()<0: first=t; print('FIRST NEGATIVE ENERGY at t = %.3f'%t,flush=True)
+        if t>=nx-1e-9 or not np.isfinite(e).all() or e.max()>1e4:
+            print('%s t %.1f uv %.5f over exact %.4f E %.4f lowest/largest now %.4f ever %.4f |T| %.3g |k4| %.3g (%.0f s)'%(form,t,mw.uv_of(n,y[0]),mw.uv_of(n,y[0])/ex,mw.E_of(y[0]).sum(),e.min()/e.max(),low,abs(y[1]).max(),abs(y[2]).max(),time.time()-t0),flush=True); nx=t+(Tm/20 if t>5 else 1.)
+            if not np.isfinite(e).all() or e.max()>1e4: print('RUNS AWAY'); break
