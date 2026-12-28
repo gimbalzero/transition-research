@@ -1,0 +1,42 @@
+"""Exam flows (CLOSED TO RIVALS). Writes each flow's net as one .npz, the only thing a form's program reads.
+python flows.py DIR            all exam nets      |  python flows.py DIR --practice   size 4 of push/many-waves (public)"""
+import os,sys
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
+import numpy as np
+from math import pi
+import build,mw
+
+S,NU,Q=1.5,.02,.01          # gradient, viscosity, stirring per area
+MZ2=9                       # box: kz spacing 1/3 (the slow wave's wavenumber)
+SIZES=(2,8)                 # mx^2: 19 and 41 shell waves
+TWINS=(71,72,73)            # sign draws of the scrambled twins
+LOSS,V2=.05,5.0             # slow wave: own loss rate, mean square velocity its stirring alone would give
+LAGS=np.arange(33)*.25
+NAMES=['P','X1','X2','X3','W']
+
+def net(name,size):
+    if name=='P': return build.make(size,MZ2,NU,S,Q),dict(S=S,nu=NU)
+    if name[0]=='X': return build.make(size,MZ2,NU,S,Q,sgn=TWINS[int(name[1])-1]),dict(S=S,nu=NU)
+    n=build.make(size,MZ2,NU,S,Q,slow=(0,1,LOSS*2*V2/2))     # q0 = .1*V2/2, as written in the plan
+    n.L[n.slow][0,0]=-LOSS
+    return n,dict(S=S,nu=NU)
+
+def save(fn,n,S_,nu):
+    tri=mw.Tri(n);K=tri.K
+    idx=np.array(sorted(tri.A),dtype=np.int32);A=np.array([tri.A[tuple(i)] for i in idx])
+    waves=np.array([(a*n.al,g*n.ga) for a,g in n.hv])
+    shp=[build.shapes(kx,kz) for kx,kz in waves];F=np.array([f for f,d in shp]);dF=np.array([d for f,d in shp])
+    np.savez(fn+'.tmp.npz',K=K,waves=waves,S=S_,nu=nu,L=n.L,uvw=n.uv,K2=n.K2,alive=n.keep.astype(bool),
+             q=(n.q*n.keep),A_idx=idx,A=A,trios=np.array(tri.trios,dtype=np.int32),lags=LAGS,
+             y=build.Y,wt=build.WT,F=np.concatenate([F,F.conj()]),dF=np.concatenate([dF,dF.conj()]))
+    os.replace(fn+'.tmp.npz',fn)
+
+if __name__=="__main__":
+    d=sys.argv[1];os.makedirs(d,exist_ok=True)
+    if '--practice' in sys.argv:
+        n,c=mw.cell('S',4);save(os.path.join(d,'practice_S4.npz'),n,c['S'],c['nu'])
+    else:
+        for s in SIZES:
+            for nm in NAMES:
+                n,c=net(nm,s);save(os.path.join(d,f'{nm}_{s}.npz'),n,c['S'],c['nu'])
+                print(nm,s,'waves',len(n.hv),'trios',len(mw.Tri(n).trios))

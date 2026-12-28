@@ -1,0 +1,24 @@
+"""Run one form on every exam net: python runform.py NETDIR OUTDIR NPROC -- program [args]
+program is called as:  program NET.npz OUT.npz LEVEL START [args after]. Done answers are skipped."""
+import sys,os,subprocess,time
+import flows
+def main():
+    i=sys.argv.index('--');nets,outd,np_=sys.argv[1:i];prog=sys.argv[i+1:];os.makedirs(outd,exist_ok=True)
+    J=[(f'{n}_{s}',l,st) for st in (0,1,2) for l in (0,1,2) for s in flows.SIZES for n in flows.NAMES]
+    run={};t0=time.time();bad=[]
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+    while J or run:
+        while J and len(run)<int(np_):
+            c,l,st=J.pop(0);o=os.path.join(outd,f'{c}_L{l}_s{st}.npz')
+            if os.path.exists(o): continue
+            log=open(o+'.log','a');args=prog[:2] if prog[0].startswith('python') else prog[:1]
+            extra=prog[len(args):]
+            run[(c,l,st)]=(subprocess.Popen(args+[os.path.join(nets,c+'.npz'),o,str(l),str(st)]+extra,stdout=log,stderr=log,env=env),log)
+        for k,(p,f) in list(run.items()):
+            if p.poll() is not None:
+                f.close();del run[k]
+                if p.returncode not in (0,3): bad.append(k)
+                print('%6.0fs'%(time.time()-t0),k,'exit',p.returncode,flush=True)
+        time.sleep(1)
+    print('failed jobs:',bad)
+if __name__=="__main__": main()

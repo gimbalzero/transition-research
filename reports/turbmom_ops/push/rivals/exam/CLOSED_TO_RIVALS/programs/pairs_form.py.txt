@@ -1,0 +1,41 @@
+"""The plain pair closure on its own two-time average (many-waves pairs.py, unchanged), behind the exam's interface.
+Reads only the net. Use: python pairs_form.py NET.npz OUT.npz LEVEL START [--ride]
+  LEVEL 0 base, 1 age step halved, 2 ages and window doubled.  START 0, 1, 2.  Exit 3: no such start.
+  --ride: the control that must fail: every swirl is also told it forgets by a uniform ride, V^2 = S^2/mean(kx^2)."""
+import os,sys,json,time
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
+import numpy as np,types
+import mw,pairs
+
+def tri_of(z):
+    K=int(z['K']);n=types.SimpleNamespace(L=z['L'],keep=z['alive'].astype(float),hv=[tuple(w) for w in z['waves']],al=1.0,K2=z['K2'],uv=z['uvw'],q=z['q'])
+    t=mw.Tri.__new__(mw.Tri);t.K=K;t.n=n;t.A={tuple(int(x) for x in i):a for i,a in zip(z['A_idx'],z['A'])};t.trios=[tuple(int(x) for x in r) for r in z['trios']]
+    return t
+
+def main(net,out,level,start,ride=False):
+    z=np.load(net);t0=time.time()
+    if start not in (0,1,2): sys.exit(3)
+    tri=tri_of(z);n=tri.n;S=float(z['S']);nu=float(z['nu'])
+    da,na,nf=[(.05,2048,32768),(.025,4096,65536),(.05,4096,65536)][level]
+    V2=S*S/np.mean(z['waves'][:,0]**2) if ride else 0.
+    P=pairs.Pairs(tri,da=da,nage=na,nfft=nf,gam=1.0,ride=V2)
+    Q=n.q[:,:,None]*np.eye(3,dtype=complex)
+    rate=nu*z['K2']+np.where((np.sqrt(z['K2'][:,0])<1-1e-9)[:,None],0.,S)        # a first guess only
+    rate=np.where((np.sqrt(z['K2'][:,0])<1-1e-9)[:,None],np.abs(np.real(np.einsum('kaa->ka',n.L))),rate)
+    R0=(n.q/(2*np.maximum(rate,1e-3)))[:,:,None]*np.eye(3,dtype=complex)
+    if start==0: G,C=P.start(R0,'decay',S)
+    elif start==1: G,C=P.start(R0,'GR')
+    else: G,C=P.start(4*R0,'decay',S)
+    G,C,Qo,info=P.solve(G,C,Q=Q,tol=1e-6,itmax=600,save=out+'.ck.npz')
+    info['ok']=bool(G is not None and info['d']<1e-6 and info['early']<.005);info['sec']=time.time()-t0
+    kw=dict(info=json.dumps(info))
+    if G is not None:
+        R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
+        step=int(round(.25/da));lag=np.arange(len(z['lags']))*step
+        kw.update(R=R,X=P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
+    np.savez(out+'.tmp.npz',**kw);os.replace(out+'.tmp.npz',out)
+    if os.path.exists(out+'.ck.npz'): os.remove(out+'.ck.npz')
+
+if __name__=="__main__":
+    a=[x for x in sys.argv[1:] if x!='--ride']
+    main(a[0],a[1],int(a[2]),int(a[3]),'--ride' in sys.argv)

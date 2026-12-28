@@ -1,0 +1,40 @@
+"""Exact side. python draws.py NETDIR RAWDIR NAME SIZE HALF STEPNO [--pilot] [maxbatch].  HALF a|b, STEPNO 1 (base step) or 2 (halved).
+Raw results stay in RAWDIR, outside the repository."""
+import numpy as np,sys,os,subprocess,time
+D=os.path.dirname(os.path.abspath(__file__))
+H={'P':.02,'X':.02,'W':.01}; T={'P':30000.,'X':20000.,'W':40000.}; BURN={'P':100,'X':100,'W':300}; NB=16; EVERY=.5
+def seed(name,size,half,stepno,pilot=False):
+    """its own for every draw; pilot seeds (9......) are never used again"""
+    return (900000 if pilot else 700000)+1000*size+10*['P','X1','X2','X3','W'].index(name)+{'a':1,'b':2}[half]+2*(stepno-1)
+def write(net,fn):
+    z=np.load(net);K=int(z['K']);L=z['L'];A=z['A'];I=z['A_idx']
+    l=[(i*3+a,i*3+b,L[i,a,b]) for i in range(K) for a,b in zip(*np.nonzero(L[i]))]
+    # unordered pairs: p<=q, coefficient doubled when p!=q
+    e=[]
+    for (k,p,q),C in zip(I,A):
+        if k>=K or p>q: continue
+        C=C if p==q else 2*C
+        e+=[(k*3+a,p*3+b,q*3+c,C[a,b,c]) for a,b,c in zip(*np.nonzero(C))]
+    with open(fn,'wb') as f:
+        np.array([3*K,len(l),len(e)],'i4').tofile(f)
+        for t in (l,e):
+            m=len(t[0])-1
+            np.array([u[:m] for u in t],'i4').tofile(f);np.array([(u[m].real,u[m].imag) for u in t],'f8').tofile(f)
+        z['q'].ravel().astype('f8').tofile(f)
+        np.array([len(z['trios'])],'i4').tofile(f);z['trios'].astype('i4').tofile(f)
+def run(netdir,rawdir,name,size,half,stepno,pilot=False,T_=None,maxb=None):
+    os.makedirs(rawdir,exist_ok=True);kind=name[0];h=H[kind]/stepno;sd=seed(name,size,half,stepno,pilot)
+    p=os.path.join(rawdir,f'{name}_{size}_{half}{stepno}');net=os.path.join(netdir,f'{name}_{size}.npz');write(net,p+'.in')
+    z=np.load(net);amp=.3*(S_:=float(z['S']))/(int(z['K'])/19)**.5
+    subprocess.run([os.path.join(D,'exact'),p+'.in',str(h),str(BURN[kind]),str(T_ or T[kind]),str(NB),str(sd),str(int(round(EVERY/h))),p+'.out',str(amp),str(maxb or NB)],check=True,stdout=subprocess.DEVNULL)
+def read(netfile,out):
+    """per batch: R[nb,K,3,3], T2, N2[nb,K,3], X[nb,T,3,3,3], C[nb,33,K,3,3]"""
+    z=np.load(netfile);K=int(z['K']);nT=len(z['trios'])
+    base=36*K+3*K+54*nT;d=np.fromfile(out).reshape(-1,base+33*K*18);nb=len(d)
+    m=d[:,:36*K].reshape(nb,K,3,3,2,2);R=m[...,0,0]+1j*m[...,0,1];W=m[...,1,0]+1j*m[...,1,1]
+    N2=d[:,36*K:39*K].reshape(nb,K,3);x=d[:,39*K:base].reshape(nb,nT,3,3,3,2);X=x[...,0]+1j*x[...,1]
+    c=d[:,base:].reshape(nb,33,K,3,3,2);return R,W,N2,X,c[...,0]+1j*c[...,1]
+if __name__=="__main__":
+    a=[x for x in sys.argv[1:] if x!='--pilot'];t=time.time()
+    run(a[0],a[1],a[2],int(a[3]),a[4],int(a[5]),pilot='--pilot' in sys.argv,maxb=int(a[6]) if len(a)>6 else None)
+    print(' '.join(a[2:]),'done %.0fs'%(time.time()-t),flush=True)

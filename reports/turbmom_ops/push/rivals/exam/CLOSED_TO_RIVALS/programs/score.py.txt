@@ -1,0 +1,155 @@
+"""Numbers and words of lines.md. python score.py NETDIR RAWDIR PAIRSDIR FORMDIR OUT.json
+Writes values: OUT.json is never committed until the judge's comparison asks."""
+import sys,os,json
+import numpy as np
+import flows,draws,mw,pairs_form
+FLOOR=.01; NUM_OK=.01
+def uvof(t,R): return float(2*np.real(np.einsum('kab,kab->',t.n.uv,R)))
+
+class Flow:
+    def __init__(s,nets,raw,cell):
+        net=os.path.join(nets,cell+'.npz');z=np.load(net);s.z=z;s.t=pairs_form.tri_of(z)
+        s.shell=np.sqrt(z['K2'][:,0])>1-1e-9
+        s.h={}
+        for half in 'ab':
+            R,W,N2,X,C=draws.read(net,os.path.join(raw,f'{cell}_{half}1.out'))
+            hp=[s.t.HP(x)[:2] for x in X]
+            s.h[half]=dict(R=R,H=np.array([a for a,b in hp]),P=np.array([b for a,b in hp]),C=C,uv=np.array([uvof(s.t,r) for r in R]))
+    def means(s,drop=None):
+        """averages of each half, leaving out batch drop=(half,i)"""
+        o={}
+        for half,d in s.h.items():
+            m={}
+            for k,v in d.items():
+                n=len(v);m[k]=(v.sum(0)-v[drop[1]])/(n-1) if drop and drop[0]==half else v.mean(0)
+            o[half]=m
+        return o
+    def drops(s): return [(half,i) for half in 'ab' for i in range(len(s.h[half]['uv']))]
+    def numbers(s,ans,m):
+        """r, de, ds, dm, rE of one closure answer against the averages m"""
+        a,b=m['a'],m['b'];uv=(a['uv']+b['uv'])/2
+        o=dict(r=uvof(s.t,ans['R'])/uv-1)
+        E=lambda R:float(np.real(np.einsum('kaa->',R[s.shell])))
+        o['rE']=E(ans['R'])/((E(a['R'])+E(b['R']))/2)-1
+        for key,J in (('de','H'),('ds','P')):
+            M=ans[J];x=np.sum((a[J]-M)*(b[J]-M))/np.sum(a[J]*b[J]);o[key]=float(np.sign(x)*np.sqrt(abs(x)))
+        if ans.get('C') is not None:
+            sh=s.shell
+            norm=lambda C:(lambda c:c[1:]/c[0].real)(np.einsum('jkaa->jk',C[:,sh]))
+            ca,cb=norm(a['C']),norm(b['C'])
+            cm=(lambda c:c[1:]/c[0].real)(np.einsum('kjaa->jk',ans['C'][sh]))
+            w=(np.real(np.einsum('kaa->k',a['C'][0][sh]))+np.real(np.einsum('kaa->k',b['C'][0][sh])))/2
+            x=np.real(np.sum(w*(ca-cm)*np.conj(cb-cm)))/np.real(np.sum(w*ca*np.conj(cb)))
+            o['dm']=float(np.sign(x)*np.sqrt(abs(x)))
+        return o
+    def accept(s,raw,cell):
+        z=s.z;m=s.means();uv=np.concatenate([s.h['a']['uv'],s.h['b']['uv']]);R=(m['a']['R']+m['b']['R'])/2
+        sd=uv.std(ddof=1)/len(uv)**.5;o=dict(uv=float(uv.mean()),two_s=float(abs(2*sd/uv.mean())))
+        o['balance']=balance(s,R,None)
+        ha,hb=s.h['a']['uv'],s.h['b']['uv'];o['halves_s']=float((ha.mean()-hb.mean())/np.hypot(ha.std(ddof=1),hb.std(ddof=1))*len(ha)**.5)
+        ok=o['two_s']<=.01 and abs(o['balance'])<=.01 and abs(o['halves_s'])<=4
+        f2=[os.path.join(raw,f'{cell}_{h}2.out') for h in 'ab']
+        if cell[0] in 'PW':
+            if not all(os.path.exists(f) for f in f2): o['ok']=False;o['why']='half step not run';return o
+            net=None;R2=np.concatenate([draws.read(os.path.join(s.netdir,cell+'.npz'),f)[0] for f in f2])
+            for key,fun in (('step_uv_s',lambda r:uvof(s.t,r)),('step_E_s',lambda r:float(np.real(np.einsum('kaa->',r))))):
+                x=np.array([fun(r) for r in R2]);y=np.array([fun(r) for h in 'ab' for r in s.h[h]['R']])
+                o[key]=float((x.mean()-y.mean())/np.hypot(x.std(ddof=1)/len(x)**.5,y.std(ddof=1)/len(y)**.5));ok=ok and abs(o[key])<=3
+        o['ok']=bool(ok);return o
+
+def balance(f,R,X):
+    """energy balance over the supply; X None: the draws (their trios hand over without loss)"""
+    z=f.z;L=z['L'];q=z['q'];lin=2*np.real(np.einsum('kab,kba->',L,R));stir=float(q.sum())
+    kv=np.real(np.einsum('kaa->ka',R))
+    loss=np.where(f.shell[:,None],float(z['nu'])*z['K2'],np.abs(np.real(np.einsum('kaa->ka',L))))
+    prod=lin+2*np.sum(loss*kv);res=lin+stir
+    if X is not None: res+=2*np.real(np.einsum('kaa->',f.t.HP(X)[2]))
+    return float(res/(stir+max(prod,0)))
+
+def load(flow,d,cell,start):
+    """the three levels of one start; None if it has no accepted answer"""
+    out=[];why=[]
+    for l in (0,1,2):
+        fn=os.path.join(d,f'{cell}_L{l}_s{start}.npz')
+        if not os.path.exists(fn): return None,f'level {l} missing'
+        z=np.load(fn);i=json.loads(str(z['info']))
+        if not i.get('ok') or 'X' not in z: return None,f'level {l}: {i.get("why","not accepted")}'
+        a=dict(R=z['R'],X=z['X'],C=z['C'] if 'C' in z else None)
+        a['H'],a['P'],_=flow.t.HP(a['X']);b=balance(flow,a['R'],a['X'])
+        if abs(b)>.01: return None,f'level {l}: balance {b:.3f}'
+        ev=np.linalg.eigvalsh(a['R']);a['negative']=float(-ev[ev<0].sum()/np.abs(ev).sum())
+        out.append(a)
+    m=flow.means();v=[flow.numbers(a,m) for a in out]
+    moved=max(abs(v[l]['r']-v[0]['r']) for l in (1,2))
+    if moved>=NUM_OK: return None,f'checks move r by {moved:.3f}'
+    return dict(base=out[0],v=v[0],num={k:max(abs(v[l][k]-v[0][k]) for l in (1,2)) for k in v[0]},negative=max(a['negative'] for a in out)),''
+
+def jk(flows_,fun):
+    """value and jackknife error of fun(dict cell->means) over the batches of every flow it uses"""
+    base={c:f.means() for c,f in flows_.items()};val=fun(base);var=0.
+    for c,f in flows_.items():
+        for half in 'ab':
+            n=len(f.h[half]['uv']);t=[]
+            for i in range(n):
+                m=dict(base);m[c]=f.means((half,i));t.append(fun(m))
+            var+=(n-1)/n*np.sum((np.array(t)-np.mean(t))**2)
+    return float(val),float(np.sqrt(var))
+
+def main(nets,raw,pdir,fdir,out):
+    Flow.netdir=nets;F={};res=dict(exact={},pairs={},form={},lines={},words={})
+    for s in flows.SIZES:
+        for n in flows.NAMES:
+            c=f'{n}_{s}';F[c]=Flow(nets,raw,c);res['exact'][c]=F[c].accept(raw,c)
+    for c,f in F.items():
+        for d,key in ((pdir,'pairs'),(fdir,'form')):
+            got={};why={}
+            for st in (0,1,2):
+                a,w=load(f,d,c,st)
+                if a: got[st]=a
+                else: why[st]=w
+            res[key][c]=dict(accepted={st:dict(a['v'],num=a['num'],negative=a['negative']) for st,a in got.items()},refused=why)
+            F[c].__dict__[key]=got
+    judged=[]
+    for s in flows.SIZES:
+        tw=[f'X{i}_{s}' for i in (1,2,3)]
+        for kind,cells in (('P',[f'P_{s}']),('X',tw),('W',[f'W_{s}'])):
+            name=f'{kind}_{s}';use=cells+(tw if kind!='X' else [])
+            if not all(res['exact'][c]['ok'] for c in use): res['words'][name]='NO DECISION (exact side not accepted)';continue
+            if not all(F[c].pairs for c in use): res['words'][name]='NO DECISION (no accepted pair answer)';continue
+            if not all(F[c].form for c in cells): res['words'][name]='NO DECISION (form has no accepted answer)';continue
+            P={c:F[c].pairs[min(F[c].pairs)] for c in use}
+            starts=sorted(set.intersection(*[set(F[c].form) for c in cells]))
+            if not starts: starts=[None]
+            per=[]
+            for st in starts:
+                A={c:F[c].form[st if st is not None else min(F[c].form)] for c in cells};row={}
+                FL={c:F[c] for c in use}
+                for key in ('r','de','ds','dm'):
+                    if not all(key in A[c]['v'] and key in P[c]['v'] for c in cells): row[key]='not given';continue
+                    mag=lambda a,c,m:abs(F[c].numbers(a,m[c])[key])
+                    harm,sh=jk({c:F[c] for c in cells},lambda m:np.mean([mag(A[c]['base'],c,m)-mag(P[c]['base'],c,m) for c in cells]))
+                    num=np.mean([A[c]['num'][key]+P[c]['num'][key] for c in cells]);e=2*sh+num
+                    row[key]=dict(form_minus_pairs=harm,e=float(e),harm=bool(harm-e>FLOOR))
+                if kind!='X':
+                    c=cells[0]
+                    bar=lambda m:np.mean([abs(F[t].numbers(P[t]['base'],m[t])['r']) for t in tw])
+                    gap=lambda m:abs(F[c].numbers(P[c]['base'],m[c])['r'])-bar(m)
+                    gain=lambda m:abs(F[c].numbers(P[c]['base'],m[c])['r'])-abs(F[c].numbers(A[c]['base'],m[c])['r'])
+                    g,sg=jk(FL,gap);num_g=P[c]['num']['r']+np.mean([P[t]['num']['r'] for t in tw])
+                    y,sy=jk(FL,lambda m:gain(m)-gap(m)/2);ey=2*sy+A[c]['num']['r']+num_g
+                    has=g-2*sg-num_g>FLOOR
+                    row['fix']=dict(gap=g,e_gap=float(2*sg+num_g),gain_minus_half_gap=y,e=float(ey),has_gap=bool(has),
+                                    word=('PASS' if y-ey>=0 else 'FAIL' if y+ey<0 else 'NO DECISION') if has else 'NO GAP')
+                per.append(dict(start=st,**row))
+            res['lines'][name]=per
+            fails=[any(isinstance(p.get(k),dict) and p[k]['harm'] for k in ('r','de','ds','dm')) or p.get('fix',{}).get('word')=='FAIL' for p in per]
+            passes=[not f and (kind=='X' or p['fix']['word']=='PASS') for f,p in zip(fails,per)]
+            res['words'][name]='FAIL' if all(fails) else ('PASS' if kind!='X' else 'no harm') if all(passes) else 'NO DECISION'
+            judged.append(name)
+    W=res['words'];kinds=lambda k:[W[f'{k}_{s}'] for s in flows.SIZES]
+    res['rings']='FAILS' if 'FAIL' in kinds('P')+kinds('X') else 'PASSES' if 'PASS' in kinds('P') else 'NO DECISION'
+    res['carrying']='FAILS' if 'FAIL' in kinds('W') else 'PASSES' if 'PASS' in kinds('W') else 'NO DECISION'
+    res['exam']='FAILS' if 'FAILS' in (res['rings'],res['carrying']) else 'PASSES' if res['rings']==res['carrying']=='PASSES' else 'NO DECISION'
+    json.dump(res,open(out,'w'),indent=1,default=float)
+    print('written',out)
+if __name__=="__main__": main(*sys.argv[1:])
