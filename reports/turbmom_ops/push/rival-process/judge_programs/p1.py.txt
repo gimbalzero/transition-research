@@ -1,0 +1,43 @@
+"""r demanded by exact cases, from eq.(3): X=1/theta-m, theta_f=X/S, r=(1/theta_f-m_f)/X"""
+import numpy as np
+from math import pi
+rng=np.random.default_rng(3)
+def rof(w,l,m):            # frozen disturbers: m_f=m. density as nodes l, weights w
+    S=(w*l*l).sum(); th=(w*m/(m*m+l*l)).sum(); X=1/th-m; return (S/X-m)/X
+N=2000001
+x=np.linspace(-12,12,N); g=np.exp(-x*x/2); g/=g.sum()
+h2=np.exp(-x*x)*(1+2*x*x); h2/=h2.sum()
+t=(np.arange(N)+.5)/N*pi; sc=2*np.cos(t); ws=np.sin(t)**2; ws/=ws.sum()
+u=np.linspace(-1,1,N); wu=np.ones(N)/N
+# three swirls, rates a real random turning (energy kept, one frozen partner per pair): eigenvalues 0,+-|W|
+rr=np.linspace(0,12,N); wm=rr**2*np.exp(-rr*rr/2); wm/=wm.sum()
+l3=np.concatenate([[0.],rr]); w3=np.concatenate([[1/3],wm*2/3])
+print('(1) frozen disturbers, rms rate 1: r wanted by exact answer at loss m')
+print('   m           ', *[f'{m:8g}' for m in (30,10,3,1,.3,.1,.03)])
+for nm,w,l in (('one Gaussian rate',g,x),('2x2 matrix',h2,x),('endless',ws,sc),('even spread',wu,u*3**.5),('two values',np.ones(2)/2,np.array([1.,-1.])),('three swirls turned',w3,l3)):
+    l=l/np.sqrt((w*l*l).sum()); m4=(w*l**4).sum()
+    print(f'   {nm:20s}',*[f'{rof(w,l,m):8.4f}' for m in (30,10,3,1,.3,.1,.03)],f'  <l^4>-1 = {m4-1:.4f}')
+print('(2) exact limit of the direct-interaction theory: random couplings, endless copies, equal energies, no loss')
+def dia(A,h,T):
+    n=int(T/h); s=np.array(A,float)**2; e=np.ones((n+1,3)); K=np.zeros((n+1,3))
+    ker=lambda i:s*np.array([e[i,1]*e[i,2],e[i,0]*e[i,2],e[i,0]*e[i,1]])
+    K[0]=ker(0)
+    def conv(i): 
+        c=K[:i+1]*e[i::-1]; return h*(c.sum(0)-.5*(c[0]+c[-1]))
+    f=np.zeros(3)
+    for i in range(n):
+        e[i+1]=e[i]-h*f; K[i+1]=ker(i+1)
+        for _ in range(3):
+            f1=conv(i+1); e[i+1]=e[i]-.5*h*(f+f1); K[i+1]=ker(i+1)
+        f=conv(i+1)
+    p=e.prod(1); return p,h
+for A in ((1,-.5,-.5),(1,-.8,-.2),(1,-.95,-.05),(1,-1,0)):
+    out=[]
+    for h,T in ((.02,30.),(.01,30.),(.02,60.)):
+        p,h=dia(A,h,T); th=h*(p.sum()-.5*(p[0]+p[-1])); out.append((np.array(A)**2).sum()*th**2)
+    print('   couplings',A,' r = S theta^2:',*[f'{o:.4f}' for o in out],' (h .02, .01, twice the last age)')
+print('   three equal rates:',end=' ')
+for h,T in ((.02,30.),(.01,30.)):
+    n=1
+    p,h=dia((1,1,1),h,T); th=h*(p.sum()-.5*(p[0]+p[-1])); print(f'{3*th*th:.4f}',end=' ')
+print('(round shell; not a trio with zero sum, by symmetry of many shapes)')

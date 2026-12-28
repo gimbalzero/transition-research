@@ -1,0 +1,4 @@
+E (1, 1, 1, 1, 1, 1)  first slope 0  third derivative 0  from R alone 0  left: disturbers push the trio 0
+E (1, 1, 1, 2, 1, 1)  first slope 0  third derivative 26  from R alone 22  left: disturbers push the trio 4
+E (1, 1, 1, 1, 1, 3)  first slope 0  third derivative -44  from R alone -40  left: disturbers push the trio -4
+E (1, 1, 1, 2, 3, 5)  first slope 0  third derivative -268  from R alone -98  left: disturbers push the trio -170

@@ -1,0 +1,26 @@
+"""Is the exact weak gain, summed over partners, positive? More motions of a, more stirred motions of b, c; single wave trio and a sum of trios feeding one wave a."""
+import numpy as np, io, contextlib
+with contextlib.redirect_stdout(io.StringIO()): 
+    exec(open('p2.py').read())
+def gain(p,q,Nst,keep):
+    k=(p[0]+q[0],p[1]+q[1]); ma,Ua,_=modes(*k,keep=keep);mb,Ub,dUb=modes(*p,keep=Nst);mc,Uc,dUc=modes(*q,keep=Nst)
+    G=np.zeros((keep,keep),complex)
+    for m in range(Nst):
+        for n in range(Nst):
+            b,c=Ub[m],Uc[n]
+            adv=1j*(b[0]*q[0]+b[2]*q[1])*c+b[1]*dUc[n]+1j*(c[0]*p[0]+c[2]*p[1])*b+c[1]*dUb[m]
+            f=-(Ua.conj()*adv*wq).sum((1,2)); th=1/(ma+mb[m]+mc[n]); G+=np.outer(f,f.conj())*(th[:,None]+th)
+    return ma,(G+G.conj().T)/2
+def rep(ma,G,nm):
+    d=np.sqrt(np.diag(G).real); e=np.linalg.eigvalsh(G); c=np.linalg.eigvalsh(G/np.outer(d,d)); R=G/(ma[:,None]+ma); r=np.linalg.eigvalsh(R)
+    print(f'  {nm}: gain lowest eig/trace {e[0]/e.sum():+.2e}, as correlations {c[0]:+.4f}; R lowest/trace {r[0]/r.sum():+.1e}')
+for keep in (8,12,16,20):
+    for N in (3,6,10): rep(*gain((1.,2.),(1.5,-.5),N,keep),f'one wave trio, motions of a {keep}, stirred {N}x{N}')
+print('wave a=(2.5,1.5) fed by several wave trios, 3x3 stirred each')
+ps=[(1.,2.),(.5,-1.),(3.,1.),(-1.,2.5),(2.,-2.),(4.,3.)]
+for keep in (12,20):
+    for J in (1,2,4,6):
+        G=0
+        for p in ps[:J]: ma,g=gain(p,(2.5-p[0],1.5-p[1]),3,keep); G=G+g
+        rep(ma,G,f'motions of a {keep}, {J} wave trios')
+print('one frozen Gaussian rate u couples x,y (energy kept: x\'=u y, y\'=-u x; third leg z frozen): trio memory int <cos(ua)> e^{-ma} da is p1.py line 1')

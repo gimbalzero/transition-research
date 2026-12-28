@@ -1,0 +1,7 @@
+delta (1, 0, 0, 0, 0, 0)  push, change by disturbers, strength S_t: (-1.0, 70.000048, 70.000048)
+delta (0, 1, 0, 0, 0, 0)  push, change by disturbers, strength S_t: (3.0, -185.999952, 61.999984)
+delta (1, 0, 0, 1, 0, 0)  push, change by disturbers, strength S_t: (-1.0, 74.000079, 74.000079)
+delta (1, 0, 0, 8, 0, 0)  push, change by disturbers, strength S_t: (-1.0, 102.000296, 102.000296)
+delta (1, 0, 0, 40, 0, 0)  push, change by disturbers, strength S_t: (-1.0, 230.001288, 230.001288)
+delta (1, 0, 0, 0, 0, 40)  push, change by disturbers, strength S_t: (-1.0, -10.000432, -10.000432)
+delta (1, 1, 1, 40, 0, 0)  push, change by disturbers, strength S_t: (0.0, 169.00119700056, None)
