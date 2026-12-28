@@ -1,0 +1,4 @@
+"""U size 20 twin 4 missed '2s of <uv> at most 1%' (1.003%): both halves continued from their saved states,
+two more batches of the same length (8 -> 10 x 312.5 time units)."""
+import exact, num, subprocess, sys
+for h in 'ab': exact.run('U',20,4,num.seed('U',20,4,h),.02,3125,nb=10)

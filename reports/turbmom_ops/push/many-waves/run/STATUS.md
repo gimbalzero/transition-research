@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 10:59 UTC by this machine): part one draws running, 100 of 108 jobs done, none failed; part two frozen, no pair solve on the table's cells yet. Odd: nothing.
+Status (Amalswind, 2026-12-28 11:13 UTC by this machine): part one done. Its line is met in neither S nor U, so section D brings part three in. Now: part two's solves running, part three's programs being brought to the addendum and frozen before anything of part two is read. Expected end about 4 h.
