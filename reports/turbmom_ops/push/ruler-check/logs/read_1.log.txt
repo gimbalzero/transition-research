@@ -1,0 +1,192 @@
+== N1 4 motions nu 0.002
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0049 worst wave 0.0059 | dR 0.0042 worst wave 0.0044 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0033 0.0039 dR 0.0029 0.0030
+     1     against R    : dX 0.0049 0.0059 dR 0.0042 0.0044
+     1     against F    : dX 0.0027 0.0033 dR 0.0023 0.0024
+     R^1/2 against R    : dX 0.0016 0.0020 dR 0.0013 0.0014
+     R^1/2 against F    : dX 0.0008 0.0010 dR 0.0007 0.0011
+     R     against F    : dX 0.0024 0.0029 dR 0.0020 0.0023
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 1e-32 2.5e-34 8.5e-83 5.4e-80 | held [] | growth -1 -1.1 -2.6 -2.5 | residuals 7e-06 7e-06
+     R^1/2 energy by wave against ruler 1 +0.003 +0.003 +0.003 +0.003 | e at 4T 1.4e-30 4.4e-32 3.1e-77 1.2e-74 | held [] | growth -1 -1.1 -2.6 -2.5 | residuals 9.9e-06 9.9e-06
+     R     energy by wave against ruler 1 +0.004 +0.004 +0.004 +0.004 | e at 4T 1.3e-30 4.2e-32 2.8e-77 1.1e-74 | held [] | growth -1 -1.1 -2.6 -2.5 | residuals 1e-05 1e-05
+     F     energy by wave against ruler 1 +0.002 +0.002 +0.002 +0.002 | e at 4T 1.4e-30 4.5e-32 3.3e-77 1.3e-74 | held [] | growth -1 -1.1 -2.6 -2.5 | residuals 9.8e-06 9.8e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0033 worst wave 0.0041 | dR 0.0027 worst wave 0.0029 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0021 0.0026 dR 0.0018 0.0019
+     1     against R    : dX 0.0033 0.0041 dR 0.0027 0.0029
+     1     against F    : dX 0.0008 0.0012 dR 0.0006 0.0009
+     R^1/2 against R    : dX 0.0012 0.0015 dR 0.0010 0.0010
+     R^1/2 against F    : dX 0.0015 0.0018 dR 0.0013 0.0016
+     R     against F    : dX 0.0027 0.0032 dR 0.0023 0.0026
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 7.6e-33 2e-34 4.7e-83 2.4e-80 | held [] | growth -1 -1.1 -2.6 -2.6 | residuals 6.8e-06 6.8e-06
+     R^1/2 energy by wave against ruler 1 +0.002 +0.002 +0.002 +0.002 | e at 4T 1.1e-30 3.8e-32 1.9e-77 6.6e-75 | held [] | growth -1 -1.1 -2.6 -2.6 | residuals 7e-06 7e-06
+     R     energy by wave against ruler 1 +0.003 +0.003 +0.003 +0.003 | e at 4T 1.1e-30 3.6e-32 1.8e-77 6e-75 | held [] | growth -1 -1.1 -2.6 -2.6 | residuals 1e-05 1e-05
+     F     energy by wave against ruler 1 +0.000 +0.000 +0.001 +0.001 | e at 4T 1.1e-30 3.9e-32 2.2e-77 7e-75 | held [] | growth -1 -1.1 -2.6 -2.6 | residuals 5.3e-06 5.3e-06
+  change of the four numbers with the step: -0.0016 -0.0018 -0.0015 -0.0015 | CELL: DOESN'T SHOW
+== N2 4 motions nu 0.002
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0001 worst wave 0.0001 | dR 0.0000 worst wave 0.0000 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0000 0.0000 dR 0.0000 0.0000
+     1     against R    : dX 0.0001 0.0001 dR 0.0000 0.0000
+     1     against F    : dX 0.0000 0.0000 dR 0.0000 0.0000
+     R^1/2 against R    : dX 0.0000 0.0000 dR 0.0000 0.0000
+     R^1/2 against F    : dX 0.0000 0.0000 dR 0.0000 0.0000
+     R     against F    : dX 0.0000 0.0001 dR 0.0000 0.0000
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 1.8e-33 7.4e-58 2.1e-100 3.1e-114 4.1e-108 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 5.2e-06 5.2e-06
+     R^1/2 energy by wave against ruler 1 -0.000 +0.000 -0.000 +0.000 +0.000 | e at 4T 5.2e-24 3.8e-41 4e-71 1.1e-80 1.7e-76 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 8.9e-06 8.9e-06
+     R     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 5.2e-24 3.8e-41 4e-71 1.1e-80 1.7e-76 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 9.8e-06 9.8e-06
+     F     energy by wave against ruler 1 -0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 5.2e-24 3.8e-41 4e-71 1.1e-80 1.7e-76 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 7.4e-06 7.4e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0004 worst wave 0.0004 | dR 0.0004 worst wave 0.0004 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0001 0.0001 dR 0.0001 0.0001
+     1     against R    : dX 0.0001 0.0001 dR 0.0001 0.0001
+     1     against F    : dX 0.0003 0.0003 dR 0.0002 0.0003
+     R^1/2 against R    : dX 0.0000 0.0000 dR 0.0000 0.0000
+     R^1/2 against F    : dX 0.0004 0.0004 dR 0.0003 0.0004
+     R     against F    : dX 0.0004 0.0004 dR 0.0004 0.0004
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 1.3e-33 4.3e-58 8.4e-101 8.2e-115 1.3e-108 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 9.5e-06 9.5e-06
+     R^1/2 energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 4.1e-24 2.6e-41 2.1e-71 4.2e-81 7.6e-77 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 7.3e-06 7.3e-06
+     R     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 4.1e-24 2.6e-41 2.1e-71 4.2e-81 7.6e-77 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 9e-06 9e-06
+     F     energy by wave against ruler 1 -0.000 -0.000 -0.000 -0.000 -0.000 | e at 4T 4.1e-24 2.6e-41 2.1e-71 4.3e-81 7.8e-77 | held [] | growth -1.5 -2.7 -4.8 -5.5 -5.2 | residuals 9e-06 9e-06
+  change of the four numbers with the step: 0.00036 0.00037 0.00033 0.00033 | CELL: DOESN'T SHOW
+== N1 4 motions nu 0.005
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.1531 worst wave 0.2063 | dR 0.1164 worst wave 0.1592 -> SHOWS
+     1     against R^1/2: dX 0.0721 0.0957 dR 0.0563 0.0744
+     1     against R    : dX 0.1531 0.2063 dR 0.1164 0.1592
+     1     against F    : dX 0.1034 0.1378 dR 0.0794 0.1068
+     R^1/2 against R    : dX 0.0813 0.1111 dR 0.0603 0.0852
+     R^1/2 against F    : dX 0.0319 0.0429 dR 0.0250 0.0370
+     R     against F    : dX 0.0500 0.0687 dR 0.0396 0.0592
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 1e-38 1.1e-36 1.9e-08 4.2e-49 | held [] | growth -0.36 -0.34 -0.017 -0.45 | residuals 7.4e-06 7.4e-06
+     R^1/2 energy by wave against ruler 1 +0.048 +0.064 +0.050 +0.046 | e at 4T 9.3e-39 2.9e-36 9.8e-16 2.7e-52 | held [] | growth -0.38 -0.35 -0.094 -0.5 | residuals 5.1e-06 5.1e-06
+     R     energy by wave against ruler 1 +0.096 +0.134 +0.101 +0.093 | e at 4T 1.6e-38 9.7e-36 5.1e-20 4.1e-54 | held [] | growth -0.39 -0.35 -0.14 -0.54 | residuals 7.8e-06 7.8e-06
+     F     energy by wave against ruler 1 +0.066 +0.091 +0.071 +0.065 | e at 4T 3.8e-39 1.4e-36 2.6e-20 3.9e-55 | held [] | growth -0.38 -0.35 -0.15 -0.53 | residuals 6.4e-06 6.4e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.1502 worst wave 0.2025 | dR 0.1141 worst wave 0.1559 -> SHOWS
+     1     against R^1/2: dX 0.0724 0.0962 dR 0.0564 0.0748
+     1     against R    : dX 0.1502 0.2025 dR 0.1141 0.1559
+     1     against F    : dX 0.1020 0.1359 dR 0.0784 0.1054
+     R^1/2 against R    : dX 0.0781 0.1068 dR 0.0578 0.0815
+     R^1/2 against F    : dX 0.0302 0.0405 dR 0.0239 0.0355
+     R     against F    : dX 0.0486 0.0667 dR 0.0384 0.0574
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 7.7e-39 9.7e-37 9.2e-09 1.9e-49 | held [] | growth -0.37 -0.34 -0.02 -0.45 | residuals 7.9e-06 7.9e-06
+     R^1/2 energy by wave against ruler 1 +0.048 +0.064 +0.050 +0.046 | e at 4T 7.2e-39 2.5e-36 4.8e-16 1.2e-52 | held [] | growth -0.38 -0.35 -0.098 -0.5 | residuals 5.9e-06 5.9e-06
+     R     energy by wave against ruler 1 +0.094 +0.131 +0.099 +0.092 | e at 4T 1.4e-38 9.2e-36 5.1e-20 3e-54 | held [] | growth -0.39 -0.35 -0.14 -0.54 | residuals 5.2e-06 5.2e-06
+     F     energy by wave against ruler 1 +0.065 +0.090 +0.070 +0.064 | e at 4T 3.2e-39 1.3e-36 1.3e-20 2e-55 | held [] | growth -0.38 -0.35 -0.15 -0.53 | residuals 5.6e-06 5.6e-06
+  change of the four numbers with the step: -0.0028 -0.0038 -0.0023 -0.0034 | CELL: SHOWS
+== N2 4 motions nu 0.005
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0426 worst wave 0.0529 | dR 0.0351 worst wave 0.0380 -> between
+     1     against R^1/2: dX 0.0241 0.0296 dR 0.0201 0.0217
+     1     against R    : dX 0.0426 0.0529 dR 0.0351 0.0380
+     1     against F    : dX 0.0276 0.0343 dR 0.0228 0.0249
+     R^1/2 against R    : dX 0.0186 0.0233 dR 0.0150 0.0163
+     R^1/2 against F    : dX 0.0037 0.0050 dR 0.0031 0.0040
+     R     against F    : dX 0.0151 0.0187 dR 0.0124 0.0134
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 7.6e-30 1.3e-47 2.7e-75 1.4e-77 2.1e-78 | held [] | growth -0.44 -0.71 -1.1 -1.2 -1.2 | residuals 9.6e-06 9.6e-06
+     R^1/2 energy by wave against ruler 1 +0.018 +0.019 +0.020 +0.019 +0.021 | e at 4T 2.8e-29 1.4e-46 2.3e-74 2.6e-76 1.2e-76 | held [] | growth -0.44 -0.71 -1.1 -1.2 -1.2 | residuals 7.1e-06 7.1e-06
+     R     energy by wave against ruler 1 +0.031 +0.033 +0.035 +0.034 +0.037 | e at 4T 1.3e-28 1.9e-45 5.2e-73 1.2e-74 1.2e-74 | held [] | growth -0.44 -0.72 -1.2 -1.2 -1.2 | residuals 7.3e-06 7.3e-06
+     F     energy by wave against ruler 1 +0.021 +0.022 +0.023 +0.022 +0.024 | e at 4T 1.8e-28 3e-45 1.9e-72 2.8e-74 1.3e-74 | held [] | growth -0.44 -0.71 -1.2 -1.2 -1.2 | residuals 5.7e-06 5.7e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0402 worst wave 0.0500 | dR 0.0331 worst wave 0.0359 -> between
+     1     against R^1/2: dX 0.0233 0.0287 dR 0.0194 0.0210
+     1     against R    : dX 0.0402 0.0500 dR 0.0331 0.0359
+     1     against F    : dX 0.0249 0.0312 dR 0.0207 0.0228
+     R^1/2 against R    : dX 0.0170 0.0214 dR 0.0137 0.0149
+     R^1/2 against F    : dX 0.0022 0.0031 dR 0.0021 0.0032
+     R     against F    : dX 0.0154 0.0190 dR 0.0126 0.0135
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 6.2e-30 9.6e-48 1e-75 6.1e-78 1.1e-78 | held [] | growth -0.44 -0.71 -1.1 -1.2 -1.2 | residuals 9.9e-06 9.9e-06
+     R^1/2 energy by wave against ruler 1 +0.017 +0.018 +0.019 +0.019 +0.021 | e at 4T 2.3e-29 1.1e-46 1e-74 1.2e-76 7.1e-77 | held [] | growth -0.44 -0.71 -1.2 -1.2 -1.2 | residuals 5.7e-06 5.7e-06
+     R     energy by wave against ruler 1 +0.030 +0.031 +0.033 +0.032 +0.035 | e at 4T 1.1e-28 1.6e-45 2.7e-73 6.4e-75 8.1e-75 | held [] | growth -0.44 -0.72 -1.2 -1.2 -1.2 | residuals 5.7e-06 5.7e-06
+     F     energy by wave against ruler 1 +0.019 +0.020 +0.020 +0.020 +0.022 | e at 4T 1.6e-28 2.5e-45 9.8e-73 1.4e-74 8.3e-75 | held [] | growth -0.44 -0.71 -1.2 -1.2 -1.2 | residuals 4.2e-06 4.2e-06
+  change of the four numbers with the step: -0.0024 -0.0029 -0.0019 -0.0021 | CELL: between
+== N1 5 motions nu 0.002
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0332 worst wave 0.0465 | dR 0.0260 worst wave 0.0282 -> between
+     1     against R^1/2: dX 0.0199 0.0277 dR 0.0158 0.0171
+     1     against R    : dX 0.0332 0.0465 dR 0.0260 0.0282
+     1     against F    : dX 0.0254 0.0359 dR 0.0200 0.0215
+     R^1/2 against R    : dX 0.0133 0.0189 dR 0.0102 0.0111
+     R^1/2 against F    : dX 0.0056 0.0085 dR 0.0043 0.0048
+     R     against F    : dX 0.0079 0.0108 dR 0.0061 0.0070
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 4.5e-33 2e-32 3.9e-24 8.7e-57 | held [] | growth -0.44 -0.43 -0.26 -0.75 | residuals 8.1e-06 8.1e-06
+     R^1/2 energy by wave against ruler 1 +0.015 +0.016 +0.016 +0.015 | e at 4T 7.3e-33 3.7e-32 8.6e-26 6.3e-57 | held [] | growth -0.44 -0.43 -0.29 -0.77 | residuals 5.8e-06 5.8e-06
+     R     energy by wave against ruler 1 +0.025 +0.027 +0.026 +0.025 | e at 4T 4.6e-33 2.6e-32 6e-27 1.6e-57 | held [] | growth -0.45 -0.43 -0.3 -0.78 | residuals 9.4e-06 9.4e-06
+     F     energy by wave against ruler 1 +0.019 +0.021 +0.020 +0.020 | e at 4T 6e-33 3e-32 7.2e-27 1.8e-57 | held [] | growth -0.44 -0.43 -0.3 -0.78 | residuals 9.7e-06 9.7e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0301 worst wave 0.0423 | dR 0.0236 worst wave 0.0255 -> between
+     1     against R^1/2: dX 0.0183 0.0256 dR 0.0144 0.0157
+     1     against R    : dX 0.0301 0.0423 dR 0.0236 0.0255
+     1     against F    : dX 0.0222 0.0317 dR 0.0175 0.0189
+     R^1/2 against R    : dX 0.0118 0.0168 dR 0.0091 0.0099
+     R^1/2 against F    : dX 0.0041 0.0064 dR 0.0032 0.0037
+     R     against F    : dX 0.0081 0.0109 dR 0.0062 0.0071
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 3.4e-33 1.7e-32 1.2e-24 3.5e-57 | held [] | growth -0.44 -0.43 -0.27 -0.76 | residuals 9.6e-06 9.6e-06
+     R^1/2 energy by wave against ruler 1 +0.014 +0.015 +0.014 +0.014 | e at 4T 5.8e-33 3.3e-32 3.4e-26 3e-57 | held [] | growth -0.44 -0.43 -0.29 -0.77 | residuals 7.2e-06 7.2e-06
+     R     energy by wave against ruler 1 +0.023 +0.024 +0.024 +0.023 | e at 4T 3.8e-33 2.4e-32 2.9e-27 8.4e-58 | held [] | growth -0.45 -0.43 -0.31 -0.78 | residuals 9.2e-06 9.2e-06
+     F     energy by wave against ruler 1 +0.017 +0.018 +0.017 +0.017 | e at 4T 5e-33 2.8e-32 3.1e-27 9.2e-58 | held [] | growth -0.45 -0.43 -0.31 -0.78 | residuals 6.2e-06 6.2e-06
+  change of the four numbers with the step: -0.0031 -0.0042 -0.0025 -0.0027 | CELL: between
+== N2 5 motions nu 0.002
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0060 worst wave 0.0073 | dR 0.0046 worst wave 0.0049 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0036 0.0044 dR 0.0028 0.0029
+     1     against R    : dX 0.0060 0.0073 dR 0.0046 0.0049
+     1     against F    : dX 0.0030 0.0038 dR 0.0022 0.0024
+     R^1/2 against R    : dX 0.0024 0.0029 dR 0.0018 0.0019
+     R^1/2 against F    : dX 0.0007 0.0007 dR 0.0006 0.0007
+     R     against F    : dX 0.0030 0.0036 dR 0.0024 0.0025
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 5.8e-27 3.2e-46 9.2e-90 2.6e-86 1.7e-85 | held [] | growth -0.61 -1.1 -2.1 -2.1 -2 | residuals 6.5e-06 6.5e-06
+     R^1/2 energy by wave against ruler 1 +0.003 +0.003 +0.003 +0.003 +0.003 | e at 4T 1.5e-24 6.6e-42 2.4e-81 2.9e-78 1.7e-77 | held [] | growth -0.62 -1.1 -2.1 -2.1 -2 | residuals 6.1e-06 6.1e-06
+     R     energy by wave against ruler 1 +0.005 +0.005 +0.005 +0.005 +0.005 | e at 4T 1.5e-24 6.3e-42 1.9e-81 2.4e-78 1.4e-77 | held [] | growth -0.62 -1.1 -2.1 -2.1 -2 | residuals 9.5e-06 9.5e-06
+     F     energy by wave against ruler 1 +0.002 +0.002 +0.002 +0.002 +0.002 | e at 4T 1.5e-24 6.9e-42 2.5e-81 3.2e-78 1.8e-77 | held [] | growth -0.62 -1.1 -2.1 -2.1 -2 | residuals 8.5e-06 8.5e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.0050 worst wave 0.0062 | dR 0.0038 worst wave 0.0040 -> DOESN'T SHOW
+     1     against R^1/2: dX 0.0030 0.0037 dR 0.0023 0.0024
+     1     against R    : dX 0.0050 0.0062 dR 0.0038 0.0040
+     1     against F    : dX 0.0014 0.0019 dR 0.0009 0.0010
+     R^1/2 against R    : dX 0.0020 0.0025 dR 0.0015 0.0016
+     R^1/2 against F    : dX 0.0019 0.0020 dR 0.0016 0.0016
+     R     against F    : dX 0.0038 0.0044 dR 0.0031 0.0031
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 4.4e-27 2e-46 3.3e-90 7.1e-87 5.7e-86 | held [] | growth -0.62 -1.1 -2.1 -2.1 -2 | residuals 7.6e-06 7.6e-06
+     R^1/2 energy by wave against ruler 1 +0.002 +0.002 +0.002 +0.002 +0.002 | e at 4T 1.2e-24 4.5e-42 9.8e-82 9.6e-79 6.8e-78 | held [] | growth -0.62 -1.1 -2.2 -2.1 -2 | residuals 6.9e-06 6.9e-06
+     R     energy by wave against ruler 1 +0.004 +0.004 +0.004 +0.004 +0.004 | e at 4T 1.2e-24 4.3e-42 8.3e-82 8e-79 5.9e-78 | held [] | growth -0.62 -1.1 -2.2 -2.1 -2 | residuals 8.9e-06 8.9e-06
+     F     energy by wave against ruler 1 +0.001 +0.001 +0.001 +0.001 +0.001 | e at 4T 1.3e-24 4.8e-42 1.1e-81 1.1e-78 7.6e-78 | held [] | growth -0.62 -1.1 -2.2 -2.1 -2 | residuals 8.3e-06 8.3e-06
+  change of the four numbers with the step: -0.001 -0.0012 -0.00077 -0.0008 | CELL: DOESN'T SHOW
+== N1 5 motions nu 0.005
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.2599 worst wave 0.3450 | dR 0.2014 worst wave 0.3092 -> SHOWS
+     1     against R^1/2: dX 0.1039 0.1367 dR 0.0806 0.1197
+     1     against R    : dX 0.2599 0.3450 dR 0.2014 0.3092
+     1     against F    : dX 0.1609 0.2127 dR 0.1238 0.1914
+     R^1/2 against R    : dX 0.1569 0.2096 dR 0.1217 0.1912
+     R^1/2 against F    : dX 0.0587 0.0777 dR 0.0451 0.0747
+     R     against F    : dX 0.1016 0.1345 dR 0.0815 0.1255
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 4.9e-67 1.1e-59 0.069 1.2e-48 | held [(1, 0)] | growth -0.26 -0.23 0.42 -0.18 | residuals 5.3e-06 5.3e-06
+     R^1/2 energy by wave against ruler 1 +0.059 +0.096 +0.060 +0.058 | e at 4T 1.1e-66 6.5e-60 0.062 1e-62 | held [(1, 0)] | growth -0.28 -0.25 0.31 -0.25 | residuals 6.9e-06 6.9e-06
+     R     energy by wave against ruler 1 +0.141 +0.237 +0.146 +0.135 | e at 4T 1.8e-70 4.5e-65 0.027 1.2e-77 | held [(1, 0)] | growth -0.31 -0.28 0.19 -0.33 | residuals 9.7e-06 9.7e-06
+     F     energy by wave against ruler 1 +0.086 +0.148 +0.091 +0.084 | e at 4T 3.1e-68 3.6e-62 0.031 2.7e-76 | held [(1, 0)] | growth -0.29 -0.26 0.23 -0.31 | residuals 5.3e-06 5.3e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.2550 worst wave 0.3381 | dR 0.1968 worst wave 0.3000 -> SHOWS
+     1     against R^1/2: dX 0.1056 0.1389 dR 0.0818 0.1214
+     1     against R    : dX 0.2550 0.3381 dR 0.1968 0.3000
+     1     against F    : dX 0.1597 0.2110 dR 0.1229 0.1896
+     R^1/2 against R    : dX 0.1503 0.2005 dR 0.1159 0.1803
+     R^1/2 against F    : dX 0.0558 0.0737 dR 0.0431 0.0714
+     R     against F    : dX 0.0981 0.1296 dR 0.0782 0.1186
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 | e at 4T 3.4e-67 9.4e-60 0.068 3.4e-49 | held [(1, 0)] | growth -0.26 -0.23 0.42 -0.18 | residuals 7.3e-06 7.3e-06
+     R^1/2 energy by wave against ruler 1 +0.060 +0.098 +0.061 +0.058 | e at 4T 6.5e-67 4.4e-60 0.061 1.5e-63 | held [(1, 0)] | growth -0.28 -0.25 0.3 -0.26 | residuals 9.5e-06 9.5e-06
+     R     energy by wave against ruler 1 +0.139 +0.230 +0.143 +0.133 | e at 4T 1.4e-70 3.5e-65 0.027 6.4e-78 | held [(1, 0)] | growth -0.31 -0.28 0.19 -0.33 | residuals 9.7e-06 9.7e-06
+     F     energy by wave against ruler 1 +0.086 +0.147 +0.090 +0.083 | e at 4T 1.9e-68 2.4e-62 0.03 6.1e-77 | held [(1, 0)] | growth -0.29 -0.27 0.23 -0.31 | residuals 7.3e-06 7.3e-06
+  change of the four numbers with the step: -0.0049 -0.0069 -0.0046 -0.0092 | CELL: SHOWS
+== N2 5 motions nu 0.005
+  step x 1/1: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.1172 worst wave 0.1532 | dR 0.1000 worst wave 0.1232 -> SHOWS
+     1     against R^1/2: dX 0.0564 0.0712 dR 0.0496 0.0600
+     1     against R    : dX 0.1172 0.1532 dR 0.1000 0.1232
+     1     against F    : dX 0.0766 0.0986 dR 0.0674 0.0837
+     R^1/2 against R    : dX 0.0612 0.0823 dR 0.0505 0.0634
+     R^1/2 against F    : dX 0.0210 0.0283 dR 0.0185 0.0248
+     R     against F    : dX 0.0417 0.0558 dR 0.0337 0.0414
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 3.5e-58 3.3e-80 0.027 1.1e-101 3.2e-132 | held [(1, 0)] | growth -0.3 -0.41 0.23 -0.53 -0.7 | residuals 6.2e-06 6.2e-06
+     R^1/2 energy by wave against ruler 1 +0.037 +0.040 +0.046 +0.043 +0.054 | e at 4T 2.1e-59 1.8e-82 0.025 4.8e-107 1.2e-131 | held [(1, 0)] | growth -0.31 -0.44 0.16 -0.57 -0.71 | residuals 9.9e-06 9.9e-06
+     R     energy by wave against ruler 1 +0.072 +0.074 +0.093 +0.087 +0.108 | e at 4T 1.1e-62 1.6e-86 0.025 1e-112 1.8e-133 | held [(1, 0)] | growth -0.34 -0.48 0.12 -0.6 -0.72 | residuals 5.2e-06 5.2e-06
+     F     energy by wave against ruler 1 +0.050 +0.055 +0.062 +0.057 +0.074 | e at 4T 6.5e-62 3.9e-86 0.026 6.4e-113 1.3e-133 | held [(1, 0)] | growth -0.33 -0.46 0.12 -0.61 -0.72 | residuals 7.8e-06 7.8e-06
+  step x 1/2: rulers ['1', 'R^1/2', 'R', 'F'] | largest over pairs: dX 0.1144 worst wave 0.1502 | dR 0.0971 worst wave 0.1193 -> SHOWS
+     1     against R^1/2: dX 0.0562 0.0713 dR 0.0493 0.0597
+     1     against R    : dX 0.1144 0.1502 dR 0.0971 0.1193
+     1     against F    : dX 0.0740 0.0957 dR 0.0652 0.0813
+     R^1/2 against R    : dX 0.0587 0.0792 dR 0.0479 0.0598
+     R^1/2 against F    : dX 0.0187 0.0255 dR 0.0167 0.0229
+     R     against F    : dX 0.0416 0.0556 dR 0.0330 0.0400
+     1     energy by wave against ruler 1 +0.000 +0.000 +0.000 +0.000 +0.000 | e at 4T 2.1e-58 2.1e-80 0.027 1.8e-102 6.9e-133 | held [(1, 0)] | growth -0.31 -0.42 0.22 -0.54 -0.7 | residuals 6e-06 6e-06
+     R^1/2 energy by wave against ruler 1 +0.037 +0.039 +0.046 +0.043 +0.053 | e at 4T 1.1e-59 9.1e-83 0.025 1e-107 4.1e-132 | held [(1, 0)] | growth -0.31 -0.44 0.16 -0.58 -0.71 | residuals 5.8e-06 5.8e-06
+     R     energy by wave against ruler 1 +0.070 +0.072 +0.090 +0.085 +0.105 | e at 4T 8.7e-63 1.4e-86 0.024 5.8e-113 1.3e-133 | held [(1, 0)] | growth -0.35 -0.48 0.12 -0.6 -0.72 | residuals 6e-06 6e-06
+     F     energy by wave against ruler 1 +0.048 +0.053 +0.060 +0.055 +0.071 | e at 4T 3.5e-62 2.2e-86 0.026 1.6e-113 5.7e-134 | held [(1, 0)] | growth -0.34 -0.47 0.12 -0.61 -0.73 | residuals 7.9e-06 7.9e-06
+  change of the four numbers with the step: -0.0028 -0.003 -0.0029 -0.0039 | CELL: SHOWS

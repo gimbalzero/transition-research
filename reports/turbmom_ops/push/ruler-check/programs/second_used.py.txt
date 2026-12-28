@@ -1,0 +1,11 @@
+"""is the second cap routine really the one used in the second-routine runs? count its calls, and compare one march of the two at full digits"""
+import rulers_solve as r
+from rulers_solve import *
+n=[0,0];d=r.cap_dual;c0=solved.cap
+def dd(*a,**k):n[0]+=1;return d(*a,**k)
+def cc(*a,**k):n[1]+=1;return c0(*a,**k)
+r.cap_dual=dd;solved.cap=cc
+for N,ru in ((4,'1'),(4,'.5'),(4,'1.0'),(5,'1')):
+    z=np.load(f'out/N1_{N}_0.005_{ru}_1.npz');s=Rul('N1',N,.005);s.ruler=ru;R=z['R'];T=float(z['T'])/2;J=int(round(T/float(z['dt'])));o={}
+    for q in (False,True):n[:]=[0,0];s.second=q;o[q]=s.run(R,T,J);print(N,ru,'second' if q else 'first','calls: dual',n[0],'primal',n[1],end=' | ')
+    print('exchange differs by %.2e, worst wave %.2e; answers at last age %.2e'%(*rel(s,Xof(o[True]),Xof(o[False])),abs(o[True]['G']-o[False]['G']).max()/abs(o[False]['G']).max()),flush=True)

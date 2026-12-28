@@ -1,0 +1,10 @@
+"""second start and second routine against the first"""
+from rulers_solve import *
+for c,r,t in (('N1_5_0.005','1','_II'),('N1_4_0.002','1','_II'),('N1_4_0.005','1.0','_I'),('N1_5_0.005','1.0','_I'),('N1_4_0.005','1','_second'),('N1_4_0.005','.5','_second'),('N1_4_0.005','1.0','_second'),('N1_4_0.005','F','_second'),('N1_5_0.005','1','_second'),('N1_5_0.005','1.0','_second')):
+    f=f'out/{c}_{r}_1{t}.npz'
+    if not os.path.exists(f):print(c,r,t,'missing');continue
+    a,b=np.load(f),np.load(f'out/{c}_{r}_1.npz');nm,N,nu=c.split('_');s=Rul.__new__(Rul);n0=age.made(nm,N=int(N),guests=False);s.nud=n0.nud;s.mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(n0.ids)) for k in s.nud])
+    print(c,'ruler',r,t,'dX %.5f %.5f dR %.5f %.5f'%(*rel(s,a['X'],b['X']),*rel(s,a['R'],b['R'])),'e at 4T',f2(a['e'][2]),'growth',f2(a['growth']))
+for c in ('N1_4_0.005','N1_5_0.005'):
+    try:a,b=[np.load(f'out/{c}_{r}_1_second.npz') for r in ('1.0','1')];print(c,'R against 1, both with the second routine: dX %.4f %.4f dR %.4f %.4f'%(*rel(s,a['X'],b['X']),*rel(s,a['R'],b['R'])))
+    except FileNotFoundError:pass
