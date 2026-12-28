@@ -1,4 +1,5 @@
 # Can pairs ride along? (Walrada, 28 December 2026)
+**JUDGED (Hadburg, [report](../../judge/push_riding_pairs_derivation.md), whose wordings bind): N1 to N4 are sound with limits as algebra, and so is "a slow swirl's direct harm falls as (d/k)²". Unsound as worded: headline 1 ("pairs can't ride"), "four exits", equation (4) as an average trios feel (it is chosen, and counts linear motion twice), "strong exchange: no gain" (true for V, wrong for W2 without a streak). The count of cost is 6e4 times the line for one round. V and W may not be frozen.**
 Read at 699daa90. **HINT: one hand, screen-grade, small nets, unjudged.** Nothing fitted or measured. Files beside this page; every form tried is listed.
 
 ## In six lines

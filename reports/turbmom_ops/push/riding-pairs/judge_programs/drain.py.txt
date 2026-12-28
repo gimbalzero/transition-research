@@ -1,0 +1,19 @@
+# own: drain of a slow d by round small swirls, second order, lifetime th(k)=k^-s of the pair; coefficient c in c u'^2 d^2 <th>
+import numpy as np
+xs,wx=np.polynomial.legendre.leggauss(40);ks=np.exp(np.linspace(np.log(.02),np.log(60),700));lw=np.log(ks[1]/ks[0])
+E=lambda k2:k2/(1+k2)**3.5
+D=.004;d=np.array([0,0,D]);e=np.array([1.,0,0])
+for s in (0,2/3,1.):
+    for nm,th in (('symmetric',lambda k,m:((k**-s+m**-s)/2)),):
+        tot=0;up=0;tb=0
+        for ph in np.arange(8)*np.pi/4+.1:
+            C,Kk=np.meshgrid(xs,ks);W=wx[None,:]*(ks**3)[:,None]*lw*np.pi/4;Sn=np.sqrt(1-C*C)
+            k=np.stack([Kk*Sn*np.cos(ph),Kk*Sn*np.sin(ph),Kk*C],-1)+d/2;m=k-d
+            k2=(k**2).sum(-1);m2=(m**2).sum(-1);Em=E(m2)
+            # delta u_k = -i P_k[(k.u_m) e + (k.e) u_m]; then n_d=-i P_d[(d.u_-m) du_k + (d.du_k) u_-m] ; project on e (perp d): 
+            Pm=np.eye(3)-m[...,:,None]*m[...,None,:]/m2[...,None,None];Pk=np.eye(3)-k[...,:,None]*k[...,None,:]/k2[...,None,None];Rm=Em[...,None,None]*Pm
+            ke=k@e
+            # (d.u*)(k.u) Pk_ee + (d.u*)(k.e) (Pk u)_e + (d.Pk e)(k.u)u*_e + (k.e) (d Pk u) u*_e
+            t1=np.einsum('i,...ij,...j->...',d,Rm,k)*Pk[...,0,0]+ke*np.einsum('i,...ij,...jl,l->...',d,Rm,Pk,e)+np.einsum('i,...ij,j->...',d,Pk,e)*np.einsum('i,...ij,...j->...',e,Rm,k)+ke*np.einsum('i,...ij,...jl,l->...',d,Pk,Rm,e)
+            T=th(np.sqrt(k2),np.sqrt(m2));tot+=(W*t1*T).sum();up+=(W*2*Em/3).sum();tb+=(W*2*Em/3*T).sum()
+        print('lifetime ~ k^-%.2f: coefficient %.4f'%(s,tot/D**2/tb), 'textbook .4(1+s/4)=%.4f'%(.4*(1+s/4)))

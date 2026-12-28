@@ -1,0 +1,40 @@
+# own: 3-D round waves, no net. S made from R=E(k)P(k). apply La(u_d) then La(u_-d), project on b=R^-1 S. 
+import numpy as np
+rng=np.random.default_rng(1)
+P=lambda k:np.eye(3)-np.outer(k,k)/(k@k)
+E=lambda k:(k@k)/(1+(k@k))**3.5          # smooth
+R=lambda k:E(k)*P(k)
+def op(k,d,ud,part='both'):   # matrix on v at wave k-d -> wave k : -(i)P_k[(k.u)v + (k.v)u]
+    m=np.zeros((3,3),complex)
+    if part!='strain': m+=(k@ud)*np.eye(3)
+    if part!='carry': m+=np.outer(ud,k)
+    return -1j*P(k)@m
+def S(k,p,q):
+    def leg(k,p,q): # <n_k u_p u_q>, k+p+q=0 : n_k=-iP_k (k.u_-p)u_-q +..
+        A=-1j*np.einsum('ab,c->abc',P(k),k); A=A+A.transpose(0,2,1)
+        return np.einsum('abc,bx,cy->axy',A,R(p),R(q))
+    return leg(k,p,q)+leg(p,k,q).transpose(1,0,2)+leg(q,k,p).transpose(1,2,0)
+app=lambda m,l,x:np.moveaxis(np.tensordot(m,x,(1,l)),0,l)
+legf=lambda k,a,kap,sw:np.exp(-a*(.7*(k@k)**(1/3))-sw*a*a*(k@k)/2) 
+def ratio(D,part='both',a=0.,sw=0.):
+    num=np.zeros(2);den=0
+    for s in range(60):
+        k=np.array([1.,0,0]);th=rng.uniform(.8,1.3);p=-k/2+np.array([0,np.sin(th),np.cos(th)])*.9+rng.normal(size=3)*.1;q=-k-p;T0=[k,p,q]
+        d=rng.normal(size=3);d*=D/np.linalg.norm(d);Rd=P(d)
+        S0=S(*T0);b=S0/(E(k)*E(p)*E(q));w0=np.vdot(b,S0).real;out=[0,0]
+        w,V=np.linalg.eigh(Rd)
+        for z in V[:,1:].T:
+            for j in range(3):                 # last act on leg j with u_-d: from T0[j]+d
+                K=[x.copy() for x in T0];K[j]=K[j]+d;self=0;tot=0
+                for i in range(3):
+                    s_=[x.copy() for x in K];s_[i]=s_[i]-d
+                    y=app(op(K[i],d,z,part),i,S(*s_));tot=tot+y
+                    if i==j:self=y
+                m=op(T0[j],-d,z,part);g=np.prod([legf(x,a,1,sw) for x in K])
+                out[0]=out[0]+app(m,j,self)*g;out[1]=out[1]+app(m,j,tot)*g
+        num+=np.array([-np.vdot(b,x).real for x in out]);den+=w0
+    return num/den
+for lab,kw in (('birth',{}),('carry only',dict(part='carry')),('legs age 1',dict(a=1.)),('legs age1, legs themselves swept',dict(a=1.,sw=1.))):
+    print(lab)
+    for D in (.5,.25,.125,.0625,.03125):
+        rng=np.random.default_rng(1);x=ratio(D,**kw);print('  d',D,'self %.4f whole %.5f ratio %.5f  ratio/d^2 %.3f'%(x[0],x[1],x[1]/x[0],x[1]/x[0]/D**2))

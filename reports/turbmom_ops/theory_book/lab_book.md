@@ -2244,3 +2244,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Strangers are the worst start for the ride": not for a uniform one. "A coupling that remembers could help." "Take the ride off, and pairs get better": only where the ride is the main fault.
 **What it taught.** (1) Harm is averaging three legs apart. (2) The border between carrying and disturbing is an output: how smooth the exchange is from trio to neighbouring trio. (3) A wave can't ride, only a trio or a place can. (4) Disturbers must ride too, or the harm returns one floor up.
 (`push/riding-pairs/page.md`; its no-go goes to a judge. The page counts the cost once as 6e4 and once as at least 1e5 times the line.)
+
+## Ruling on pairs that ride (Hadburg, judge, 28 December 2026)
+**Question.** Are a large swirl's drain and the harm of its ride tied together in every closure on pairs?
+**Reasoning.** Only where a trio's whole coupling carries one random factor, with a correlation that is never negative and 1 at the start. A coupling split by carrier breaks the tie, and our record held one. A coupling that changes sign lowers the ratio to .03. The whole-trio fading as (d/k)² repeats in a program without a net: .371, .104, .027, .0068, .0017 for d = 1/2 to 1/32.
+**Outcome.** *Judged.* Algebra sound with limits; the headline and the list of exits unsound.
+**What broke.** "Pairs can't ride." The search of our own pages had missed form B of `push/followed-swirls/`.
+**What it taught.** (1) The tie rests on the exact first slope. (2) Whoever claims a no-go checks it against every form in our record first. (3) The part of a large swirl's strain is of the same order as what is kept, and nobody has it.
+(`judge/push_riding_pairs_derivation.md`)

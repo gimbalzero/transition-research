@@ -1,0 +1,11 @@
+import numpy as np
+a=np.linspace(0,60,600001);T=lambda y:np.trapezoid(y,a)
+def c12(k,e,V,w):  # leg with ride k.V=k*V ; own rate w
+    x=k*V*a;c1=np.exp(-(w*a)**2/2);return c1,np.exp(-(w*w-e*k*k*V*V)*a*a/2)*np.cos(e**.5*x)
+for e in (.5,.9):
+    c1,c2=c12(1,e,1,1);lam=.2;G=np.exp(-lam*a);one=(T(G*c1*c1),T(G*c2*c2))
+    # other legs' terms: triangle with k.V=0 for the answered leg => third leg has no ride, its c is the same
+    oth=(T(G*c1*c1),T(G*c2*c1));h=T(G*np.exp(-a*a))
+    print('e',e,'k-leg term',one,'other two legs',oth,'by hand term1',h)
+    # generic orientation (1,-1/2,-1/2)
+    d1,d2=c12(.5,e,1,1);print('   orientation (1,-1/2,-1/2): legs',(T(G*c1*c1),T(G*d2*d2)),(T(G*c1*c1),T(G*c2*d2)))
