@@ -1,0 +1,11 @@
+== alg
+1 motions, 131 growing cases: identity off 0e+00 | growth largest: none 2.15; least change to births>=0 8.9e-16 (median 0); with floor, growth+least floor 8.9e-16; motion by motion -2.2e-02 | median size of change 0.92 0.92, worst condition 1
+2 motions, 212 growing cases: identity off 3e-15 | growth largest: none 2.52; least change to births>=0 -1.7e-16 (median -0.85); with floor, growth+least floor -1.3e-02; motion by motion -2.8e-02 | median size of change 2.16 1.22, worst condition 4
+3 motions, 305 growing cases: identity off 9e-15 | growth largest: none 2.97; least change to births>=0 -4.8e-03 (median -0.78); with floor, growth+least floor -1.1e-01; motion by motion -4.4e-02 | median size of change 3.82 1.45, worst condition 6
+5 motions, 376 growing cases: identity off 2e-14 | growth largest: none 3.94; least change to births>=0 -2.8e-02 (median -0.92); with floor, growth+least floor -2.2e-01; motion by motion -7.3e-02 | median size of change 8.36 2.30, worst condition 23
+== order
+strength 0.1: departure over strength, all directions 5.43e-02, motion by motion 1.47e-02 (fastest growth of L alone -1.60)
+strength 0.03: departure over strength, all directions 1.70e-02, motion by motion 5.10e-03 (fastest growth of L alone -1.60)
+strength 0.01: departure over strength, all directions 5.71e-03, motion by motion 1.76e-03 (fastest growth of L alone -1.60)
+strength 0.003: departure over strength, all directions 1.72e-03, motion by motion 5.35e-04 (fastest growth of L alone -1.60)
+strength 0.001: departure over strength, all directions 5.73e-04, motion by motion 1.79e-04 (fastest growth of L alone -1.60)

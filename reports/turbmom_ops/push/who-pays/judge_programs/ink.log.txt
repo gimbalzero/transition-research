@@ -1,0 +1,4 @@
+0.15 0.01 largest 1.06 at age 1; age 40: 0.000
+0.15 0.0001 largest 1.31 at age 2; age 40: 0.000
+0.15 1e-06 largest 1.70 at age 5; age 40: 0.000
+0.6 0.0001 largest 49.07 at age 23; age 40: 0.000

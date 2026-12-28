@@ -1,0 +1,14 @@
+identity off 1.6217523709443154e-14
+changing flow dR/dt=-B+..: median miss 1.0477564282613234  =+B+..: max miss 1.9551125098061263e-14
+1A changing flow, excess over -2low(hq): max 1.3334888748772755e-12
+1B largest growth + min q: max 5.88418203051333e-15
+motions, growing, rule acts, acts though births>=0 [9058, np.int64(1993), np.int64(3366), np.int64(1373)]
+one motion feed 0.5 visc 0.1 h 0.3 hq 0.3: births/2R -0.10; late rate free +0.10, rule1 -0.30, 4A +0.10
+one motion feed 0.35 visc 0.1 h 0.3 hq 0.3: births/2R +0.05; late rate free -0.05, rule1 -0.30, 4A -0.05
+one motion feed 0.2 visc 0.1 h 0.5 hq 0.45: births/2R +0.40; late rate free -0.40, rule1 -0.45, 4A -0.35
+one motion feed 0.05 visc 0.1 h 0.3 hq 0.3: births/2R +0.35; late rate free -0.35, rule1 -0.35, 4A -0.35
+3A wave (1, 0) exact exponent/e 12.0 | printed, k held 12.0 | printed, k(t) drifting 3.0
+3A wave (1, 1) exact exponent/e 6.0 | printed, k held 24.0 | printed, k(t) drifting 6.0
+3A wave (1, -1) exact exponent/e 24.0 | printed, k held 6.0 | printed, k(t) drifting 6.0
+frozen partner: exact 2nd-order dW/da 0.0008  printed (2) 0.0008  program (4) 0.0016
+white partner: exact W 7.997999999999507e-06  printed (2) W 4.000000000000001e-06  program (4) 8.000000000000001e-06

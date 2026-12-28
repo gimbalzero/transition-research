@@ -1,4 +1,11 @@
 # Who pays when a swirl forgets? Five ways to a memory that ends (Notgard, 28 December 2026)
+**JUDGED (Gerswind, `judge/push_who_pays_derivation.md`, 28 December 2026): hints only, nothing ready to freeze; candidate 3 UNSOUND as printed, the rest sound with limits or incomplete.** These words replace the text below where they differ:
+- Section 1: in a changing flow dR/dt = **+B** + (L-h)R + mirror. The identity is algebra. "A held wave is a fault in the books" holds only for "for ever", in a settled flow that mixes.
+- 1A ends memory if a solution exists, R stays bounded and the floor grips every motion. 1B's end is conditional on h settling. Strike "acts only where the books are proved wrong": on the two nets it acts on about three quarters of the motions, and its late rate there *is* the assumed floor.
+- The net programs aren't the printed form (half the clock rate, no viscosity in the floor). Printed: floor halved or doubled moves the exchange by 9 to 14%.
+- 2B's end is shown under 1A's conditions, 2A's isn't. The test named for 2 can't fail.
+- 3: the page prints a factor 2, the program uses 4. Printed: Kaneda's constant 1.84 (+7%), not +18%. Neither factor is right throughout, and the form mistreats shear. The idea behind it isn't refuted.
+
 **HINT: one hand, unjudged. Candidates, no evidence.** Read at e57b0ac5. No flow solved, no form run on a solved state, no line fixed beforehand.
 
 **In five lines**

@@ -1,0 +1,18 @@
+# ceiling G J^-1 G^H <= Q for a noisy triad with feeding, non-Gaussian law; score taken from a 1-D gradient system and from start laws known exactly
+import numpy as np
+r=np.random.default_rng(5);N=400000;dt=.004
+# start law: two-humped product law p~exp(-(x^2-1)^2/ (2s) ) in each of 3 motions (sampled exactly by rejection); score known
+s=.6;x=[]
+while sum(map(len,x))<3*N:
+    y=r.uniform(-3,3,4*N);x.append(y[r.random(4*N)<np.exp(-(y*y-1)**2/(2*s))])
+u=np.concatenate(x)[:3*N].reshape(3,N);sc=-(2*u*(u*u-1))/s;J=(sc**2).mean(1);R=(u*u).mean(1)
+print('J R (>=1)',J*R)
+T=np.tile(np.eye(3)[:,:,None],(1,1,N));c=np.array([2.,-1.,-1.]);mu=np.array([.3,-.8,-.8]);u0=u.copy()
+f=lambda u:np.stack([c[0]*u[1]*u[2],c[1]*u[0]*u[2],c[2]*u[0]*u[1]])+mu[:,None]*u
+for i in range(1,501):
+    um=u+.5*dt*f(u)
+    Jm=np.zeros((3,3,N));Jm[0,1]=c[0]*um[2];Jm[0,2]=c[0]*um[1];Jm[1,0]=c[1]*um[2];Jm[1,2]=c[1]*um[0];Jm[2,0]=c[2]*um[1];Jm[2,1]=c[2]*um[0]
+    for d in range(3):Jm[d,d]=mu[d]
+    T=T+dt*np.einsum('abn,bcn->acn',Jm,T+.5*dt*np.einsum('abn,bcn->acn',Jm,T));u=u+dt*f(um)+(.1*dt)**.5*r.normal(size=u.shape)
+    if i in(25,100,250,500):
+        G=T.mean(2);Gs=-(u@sc.T)/N;Q=u@u.T/N;print(f't {i*dt:.1f} tangent-vs-score {abs(G-Gs).max():.3f}  lowest of Q-GJ^-1G^T {np.linalg.eigvalsh(Q-G/J@G.T)[0]:+.3f}  lowest of Q-G R G^T {np.linalg.eigvalsh(Q-G*R@G.T)[0]:+.3f}')

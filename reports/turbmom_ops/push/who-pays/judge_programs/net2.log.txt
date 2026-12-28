@@ -1,0 +1,21 @@
+N1 motions, growing, acted on, least chi, fastest growth of L-h by wave, identity (24, 1, 18, np.float64(0.9833592424899368), array([-0.11, -0.14,  0.94, -0.02]), np.float64(1.7763568394002505e-15))
+ program vs printed clock+floor: exchange differs 0.029
+ floor x 0.5 printed form 0.137  program form 0.118
+ floor x 2.0 printed form 0.135  program form 0.114
+ sec 8
+N2 motions, growing, acted on, least chi, fastest growth of L-h by wave, identity (30, 1, 23, np.float64(0.9960429250793631), array([-0.17, -0.22,  0.45, -0.19, -0.31]), np.float64(5.773159728050814e-15))
+ program vs printed clock+floor: exchange differs 0.019
+ floor x 0.5 printed form 0.087  program form 0.073
+ floor x 2.0 printed form 0.11  program form 0.088
+ sec 13
+
+N1 motions, growing, acted on, least chi, fastest growth of L-h by wave, identity (24, 1, 18, np.float64(0.9834105862289138), array([-0.11, -0.14,  0.94, -0.01]), np.float64(3.9968028886505635e-15))
+ program vs printed clock+floor: exchange differs 0.029
+ floor x 0.5 printed form 0.138  program form 0.118
+ floor x 2.0 printed form 0.135  program form 0.115
+ sec 16
+N2 motions, growing, acted on, least chi, fastest growth of L-h by wave, identity (30, 1, 23, np.float64(0.996060667856811), array([-0.17, -0.22,  0.46, -0.19, -0.31]), np.float64(3.9968028886505635e-15))
+ program vs printed clock+floor: exchange differs 0.019
+ floor x 0.5 printed form 0.087  program form 0.073
+ floor x 2.0 printed form 0.111  program form 0.088
+ sec 25

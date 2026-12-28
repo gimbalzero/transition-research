@@ -1,0 +1,8 @@
+trio energy sum 3.8877240338202485e-16
+F 0: constant 1.721 memory 1.1882
+F 2: constant 1.842 (+7.0%) memory -20.0% spread per direction/(eps a^3) 0.395
+F 4: constant 2.035 (+18.2%) memory -38.0% spread per direction/(eps a^3) 1.650
+trio energy sum 4.739226661907375e-16
+F 0: constant 1.722 memory 1.1871
+F 2: constant 1.843 (+7.0%) memory -20.0% spread per direction/(eps a^3) 0.395
+F 4: constant 2.036 (+18.2%) memory -38.0% spread per direction/(eps a^3) 1.652

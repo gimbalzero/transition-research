@@ -1,0 +1,48 @@
+# own check of 1(a), 1A, 1B, 2B, 3A coefficients. B := X+F+hR+R h^H is built forward (never from the identity)
+import numpy as np
+from scipy.linalg import solve_continuous_lyapunov as ly, expm, eigh
+r=np.random.default_rng(77);H=lambda a:a.conj().T
+c=lambda n:(r.normal(size=(n,n))+1j*r.normal(size=(n,n)))/2**.5
+def sq(R):w,v=eigh(R);return (v*w**.5)@H(v),(v*w**-.5)@H(v)
+def pos(a):w,v=eigh((a+H(a))/2);return (v*np.maximum(w,0))@H(v)
+low=lambda a:np.linalg.eigvalsh((a+H(a))/2)[0];mx=lambda K:np.linalg.eigvals(K).real.max()
+off=[];signp=[];signm=[];chg=[];A1=[];B1=[];act=[0,0,0,0]
+for _ in range(3000):
+    n=r.integers(1,6);L=c(n)-1.0*np.eye(n);h=.6*c(n);a=c(n);R=a@H(a)+.05*np.eye(n);S,Si=sq(R)
+    XF=-(L@R+H(L@R));B=XF+h@R+H(h@R);K=L-h;w,V=np.linalg.eig(H(K));j=r.integers(n);l=V[:,j]
+    off.append(abs(2*w[j].real*(l.conj()@R@l).real+(l.conj()@B@l).real)/(l.conj()@R@l).real)
+    # changing flow: free X+F
+    y=c(n);XF2=y+H(y);dR=L@R+H(L@R)+XF2;B2=XF2+h@R+H(h@R);M=K@R+H(K@R);z=np.linalg.norm(dR)
+    signm.append(np.linalg.norm(dR-(-B2+M))/z);signp.append(np.linalg.norm(dR-(B2+M))/z)
+    q=c(n);hq=.15*q@H(q)+.02*np.eye(n)
+    # 1A in a changing flow: d/dt G^H R^-1 G at G=1, needs <= -2 low(hq) R^-1
+    b=Si@B2@Si;m=S@(.5*pos(2*hq-b))@Si;Ri=np.linalg.inv(R);K2=K-m;D=-Ri@dR@Ri+Ri@K2+H(K2)@Ri
+    A1.append(-low(-S@D@S)+2*low(hq))   # largest of S D S +2low(hq)  should be <=0
+    # 1B settled
+    lam,X=np.linalg.eig(K);Y=np.linalg.inv(X);m=0;qi=[]
+    for i in range(n):
+        y=Y[i];rr=(y@R@y.conj()).real;be=(y@B@y.conj()).real/2/rr;qq=(y@S@hq@S@y.conj()).real/rr;qi.append(qq);m=m+max(0,qq-be)*np.outer(X[:,i],y)
+        act[0]+=1;act[1]+=be<0;act[2]+=qq>be;act[3]+=(qq>be)and(be>=0)
+    nl=np.linalg.eigvals(K-m).real;B1.append(nl.max()+min(qi))
+print('identity off',max(off));print('changing flow dR/dt=-B+..: median miss',np.median(signm),' =+B+..: max miss',max(signp))
+print('1A changing flow, excess over -2low(hq): max',max(A1));print('1B largest growth + min q: max',max(B1));print('motions, growing, rule acts, acts though births>=0',act)
+# scalar fed swirl: late growth under 1A=1B vs 4A
+for p,nu,h,q in ((.5,.1,.3,.3),(.35,.1,.3,.3),(.2,.1,.5,.45),(.05,.1,.3,.3)):
+    be=-(p-nu-h);print(f'one motion feed {p} visc {nu} h {h} hq {q}: births/2R {be:+.2f}; late rate free {-be:+.2f}, rule1 {-max(be,q):+.2f}, 4A {p-nu-q:+.2f}')
+# 3A: spread, shear S=1, white partner of extra diffusivity e: exact exponent vs printed readings
+S=1.;e=.01
+for k in ((1,0),(1,1),(1,-1)):
+    a=np.linspace(0,3,3001);kx,ky=k;ex=np.trapezoid(e*(kx**2+(ky-S*a*kx)**2),a)
+    Wd=lambda t:2*e*np.array([[1+S*S*t*t,S*t],[S*t,1]])
+    fx=np.trapezoid([.5*np.array(k)@Wd(t)@np.array(k) for t in a],a);dr=np.trapezoid([.5*np.array([kx,ky-S*t*kx])@Wd(t)@np.array([kx,ky-S*t*kx]) for t in a],a)
+    print('3A wave',k,'exact exponent/e',round(ex/e,3),'| printed, k held',round(fx/e,3),'| printed, k(t) drifting',round(dr/e,3))
+# partner term: random linear gradient, no mean. exact 2nd order dW/da against c*sum C(1-e^{-qDq/2}) memory
+# frozen gradient variance g: exact dW/da=2nu*g*a^2 ; white with int over age tau*g: exact 4nu*tau*g*a
+N=200000;nu=1.;g=.0004;a=1.
+A=np.zeros((N,2,2));z=r.normal(size=(N,))*g**.5;w=0
+# shear-only partner u_x=z*y : D_xx=2nu(a+z^2a^3/3) -> d/da = 2nu z^2 a^2
+print('frozen partner: exact 2nd-order dW/da',2*nu*g*a*a,' printed (2)',2*(.5*2*nu*a)*g*a,' program (4)',4*(.5*2*nu*a)*g*a)
+tau=.01;st=4000;dt=a/st;D=np.zeros((3,));Dxx=Dxy=0.;Dyy=0.
+# white shear z(t), <z z>=2 tau g delta : d<Dxx>=2nu dt+2 tau g Dyy dt
+for i in range(st):Dxx+=2*tau*g*Dyy*dt;Dyy+=2*nu*dt
+print('white partner: exact W',Dxx,' printed (2) W',2*tau*g*nu*a*a/1*.5*1,' program (4)',4*tau*g*nu*a*a*.5)

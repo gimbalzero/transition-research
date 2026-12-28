@@ -1,0 +1,5 @@
+J R (>=1) [4.27384756 4.26353504 4.25070402]
+t 0.1 tangent-vs-score 0.006  lowest of Q-GJ^-1G^T +0.557  lowest of Q-G R G^T +0.013
+t 0.4 tangent-vs-score 0.007  lowest of Q-GJ^-1G^T +0.392  lowest of Q-G R G^T +0.079
+t 1.0 tangent-vs-score 0.006  lowest of Q-GJ^-1G^T +0.264  lowest of Q-G R G^T +0.137
+t 2.0 tangent-vs-score 0.006  lowest of Q-GJ^-1G^T +0.337  lowest of Q-G R G^T +0.274

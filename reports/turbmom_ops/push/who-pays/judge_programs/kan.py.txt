@@ -1,0 +1,43 @@
+# own settled round range: h by hand (2<(u.k)(u*.k)>(g.q)P_k q/p^2), standard energy-transfer triads, optional 3A factor with coefficient F
+import numpy as np,sys
+nt=int(sys.argv[1]);m=int(sys.argv[2])
+s=np.r_[0,np.geomspace(1e-3,60,nt)];cum=lambda f:np.r_[0,np.cumsum((f[1:]+f[:-1])/2*np.diff(s))]
+x,w=np.polynomial.legendre.leggauss(48);lq=np.linspace(np.log(1e-4),np.log(1e4),400);q=np.exp(lq);dl=lq[1]-lq[0]
+ker=np.array([.5*Q**2*Q**(-5/3)*Q*np.sum(w*(1-x*x)**2/(1+Q*Q+2*Q*x)) for Q in q])*dl
+def rate(g):
+    I=cum(g);h=np.zeros(len(s))
+    for a,Q in zip(ker,q**(2/3)):h+=a*np.interp(s*Q,s,I)/Q
+    return cum(h)
+z=np.exp(np.linspace(np.log(1e-6),np.log(1e5),3000));dz=np.log(z[1]/z[0])*z
+def spread(g,F):
+    I=np.interp(z**(2/3),s,cum(g));c=1.
+    for _ in range(300):
+        n=F*(2/9)*np.sum(dz*z**(-7/3)*(1-np.exp(-z*z*c/2))*I)
+        if abs(n/c-1)<1e-9:break
+        c=n
+    return c
+# flux: triads with the largest leg 1, others v<=1,w<=1, v+w>1.  v=y^3 handles small legs
+y,wy=np.polynomial.legendre.leggauss(m);y=(y+1)/2;wy=wy/2
+v=y[:,None]**3*np.ones(m);  # smaller leg v, larger leg w in [max(v,1-v),1]
+lo=np.maximum(v,1-v);ww=lo+(1-lo)*y[None]**1;jac=3*y[:,None]**2*wy[:,None]*(1-lo)*wy[None]
+E=lambda p:p**(-5/3)
+def S(k,p,q):
+    X=(p*p+q*q-k*k)/(2*p*q);Y=(k*k+q*q-p*p)/(2*k*q);Z=(k*k+p*p-q*q)/(2*k*p)
+    b=(p/k)*(X*Y+Z**3);b2=(q/k)*(X*Z+Y**3)
+    return k/(p*q)*(b*(k*k*E(p)*E(q)-p*p*E(k)*E(q))+b2*(k*k*E(p)*E(q)-q*q*E(k)*E(p)))
+S1=S(1.,v,ww);Sv=S(v,1.,ww);Sw=S(ww,1.,v)
+print('trio energy sum',abs(S1+Sv+Sw).max()/abs(S1).max())
+Fx=(Sv*np.log(v)+Sw*np.log(ww))*jac       # unordered shapes: v<w counted once
+def K(g):
+    G=lambda a:np.interp(np.outer(s,(a**(2/3)).ravel()),s,g,right=0)
+    f=G(v)*G(ww)*g[:,None];th=((f[1:]+f[:-1])/2*np.diff(s)[:,None]).sum(0).reshape(v.shape);return (Fx*th).sum()
+def solve(F):
+    g=np.exp(-s*s/2);c=0
+    for it in range(150):
+        gn=np.exp(-np.minimum(rate(g),600))
+        if F:c=spread(g,F);gn=gn*np.exp(-np.minimum(.5*c*s**3,600))
+        d=abs(gn-g).max();g=.4*g+.6*gn
+        if d<1e-6:break
+    k=abs(K(g))**(-2/3);return k,np.trapezoid(g,s)/k**.5,c*k**1.5
+a=solve(0);print('F 0: constant %.3f memory %.4f'%a[:2])
+for F in(2,4):b=solve(F);print('F %d: constant %.3f (%+.1f%%) memory %+.1f%% spread per direction/(eps a^3) %.3f'%(F,b[0],100*(b[0]/a[0]-1),100*(b[1]/a[1]-1),b[2]))
