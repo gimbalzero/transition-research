@@ -1,0 +1,20 @@
+c 1 net 0 r=1.00 (1): eT 8.1% dh -7.7% | r=1.46 (e-fold mean): eT 6.1% dh +5.4%
+c 1 net 1 r=1.00 (1): eT 6.0% dh +2.2% | r=1.43 (e-fold mean): eT 11.5% dh +11.6%
+c 1 net 2 r=1.00 (1): eT 3.7% dh +2.9% | r=1.42 (e-fold mean): eT 11.1% dh +12.7%
+c 1 net 11 r=1.00 (1): eT 4.1% dh -0.9% | r=1.38 (e-fold mean): eT 7.3% dh +7.6%
+c 1 net 12 r=1.00 (1): eT 4.4% dh -4.2% | r=1.41 (e-fold mean): eT 4.7% dh +4.8%
+c 1 net 13 r=1.00 (1): eT 8.4% dh -7.8% | r=1.40 (e-fold mean): eT 4.3% dh +1.6%
+c 1 net 14 r=1.00 (1): eT 6.4% dh -5.5% | r=1.39 (e-fold mean): eT 4.9% dh +4.1%
+c 1 net 15 r=1.00 (1): eT 5.9% dh -5.3% | r=1.46 (e-fold mean): eT 6.1% dh +5.6%
+c 1 net 16 r=1.00 (1): eT 9.6% dh -4.4% | r=1.49 (e-fold mean): eT 9.2% dh +9.8%
+c 1 trios by the line: {'one': 0, 'isnt': 31, 'nd': 5} e-fold ratio above 1.1: 36 of 36
+c 3 net 0 r=1.00 (1): eT 8.2% dh -6.0% | r=1.54 (e-fold mean): eT 15.8% dh +13.9%
+c 3 net 1 r=1.00 (1): eT 22.3% dh +19.2% | r=1.50 (e-fold mean): eT 34.4% dh +40.6%
+c 3 net 2 r=1.00 (1): eT 20.4% dh +17.8% | r=1.45 (e-fold mean): eT 35.9% dh +38.1%
+c 3 net 11 r=1.00 (1): eT 13.4% dh +6.4% | r=1.41 (e-fold mean): eT 19.6% dh +22.4%
+c 3 net 12 r=1.00 (1): eT 8.0% dh +6.4% | r=1.45 (e-fold mean): eT 22.6% dh +23.4%
+c 3 net 13 r=1.00 (1): eT 13.3% dh +7.2% | r=1.38 (e-fold mean): eT 21.1% dh +22.5%
+c 3 net 14 r=1.00 (1): eT 8.6% dh -7.4% | r=1.41 (e-fold mean): eT 6.1% dh +7.0%
+c 3 net 15 r=1.00 (1): eT 4.9% dh +0.2% | r=1.44 (e-fold mean): eT 17.1% dh +16.8%
+c 3 net 16 r=1.00 (1): eT 13.6% dh +7.1% | r=1.45 (e-fold mean): eT 25.7% dh +26.6%
+c 3 trios by the line: {'one': 0, 'isnt': 12, 'nd': 24} e-fold ratio above 1.1: 36 of 36

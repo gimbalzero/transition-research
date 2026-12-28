@@ -1,0 +1,17 @@
+# 3c by the line, and (diagnosis only) the measured ratio put into B at given R.
+import numpy as np, re
+from lib import *
+def arr(s): return np.array([float(x) for x in s.split()])
+for c,files in (('1',['life_c1.log']),('3',['life_c3a.log','life_c3b.log'])):
+    cnt=dict(one=0,isnt=0,nd=0); n_above=0
+    t="".join(open(f).read() for f in files)
+    for m in re.finditer(r"net (\d+) c .*?\n.*?area \[(.*?)\] se \[.*?\] \| e-fold \[(.*?)\] se",t):
+        s=int(m.group(1)); a=arr(m.group(2)); e=arr(m.group(3))
+        for x,y in zip(a,e):
+            k='one' if .9<=x<=1.1 and .9<=y<=1.1 else 'isnt' if (x>1.1 and y>1.1) or (x<.9 and y<.9) else 'nd'; cnt[k]+=1
+        n_above+=(e>1.1).sum()
+        A,n,F=case(s); z=np.load('truth_%d_%s.npz'%(s,c)); v=z['fine'].mean(0); T=v[:4]; E=v[4:]; w=np.abs(A).sum(1)/2; o=[]
+        for name,r in (('1',1.),('e-fold mean',e.mean())):
+            Tb=TB(A,E,n,float(c),r); o.append("r=%.2f (%s): eT %.1f%% dh %+.1f%%"%(r,name,100*w@np.abs(Tb-T)/(w@np.abs(T)),100*(hand(A,Tb,float(c))/hand(A,T,float(c))-1)))
+        print("c",c,"net",s," | ".join(o))
+    print("c",c,"trios by the line:",cnt,"e-fold ratio above 1.1:",n_above,"of 36")
