@@ -295,6 +295,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alberada** | designs the test of many: does what pairs get wrong fade as each wave belongs to more trios (on the current Opus: hard design) | discriminating experiments | writes the lines before any number | done: plan and lines frozen |
 | **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | at work |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |
+| **Walrada** | pairs that ride along with large swirls, without a cap, from a start that already rides (on the current Opus: hard) | waves in moving media | asks what an observer carried along would see | at work |
 | **Rikarda** | judge of Swintha's page on a trio in a passive sea | judge | neutral | done |
 | **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | done: hint filed |
 | **Adelswind** | judge of Irmtrud's page on a trio's disturbers | judge | neutral | done |
