@@ -6,6 +6,7 @@
   driving forces alone: one governing equation with no fitted or tuned number (owner, 2026-12-24), one code
   path, no per-flow switch, no validity window. A failing row is evidence of missing physics.
   **Success (owner, 2026-12-24):** nothing fitted or tuned, and every benchmark row right; the first milestone is more rows than version 1.
+  **Everything rests on physics: no shortcuts, no hidden tuning** (owner, 2026-12-28; research rule 11).
   Goal and tiers: [goal.md](reports/turbmom_ops/goal.md).
 - **hyptran (paused).** Hypersonic transition. See `README.md` and `reports/Hypersonic resume notes.md`.
 
@@ -73,6 +74,13 @@ These keep the results believable. They bind every session, and speed is never a
 9. **Results are PROVISIONAL** until `verification.md` says PASS. Negative results are reported as negative, and only
    for what was tested.
 10. **Defaults do not change.** New ingredients go behind options, with the option-off path bit-identical.
+11. **Everything rests on physics; no shortcuts, no hidden tuning** (owner, 2026-12-28).
+   - *Physics first.* Every term, form and number in a rule names what it rests on: an exact consequence of the equations, or a physical claim stated in words that could be wrong. "It works", "it is stable" and "it is convenient" are not reasons.
+   - *No shortcuts.* Keep the whole of what the equations hold, a swirl's full memory first of all. A cutoff, cap, floor, limiter or assumed end is never put in to get round a difficulty: find what the fluid does there, or say
+     plainly that it isn't known. If one has to stand in for a while, it is named as a gap in the theory, stays out of any final equation, and has somebody working on its removal.
+   - *No hidden tuning.* A free choice counts as tuning even when no number was fitted: a form, measure, clock, weight, order of steps, or which solution counts. Every page lists its choices and says what forces each one; what nothing
+     forces is an open gap. Judges check that list. A choice is never made, kept or changed because of how a result came out.
+   - *Numerical limits* (grid, step, last age) are not physics: they are refined until the answer stops moving.
 
 ## Working rules
 
