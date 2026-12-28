@@ -1,4 +1,5 @@
 # First steady wall flow for the pair closure: a test design (Herlinde, 28 December 2026)
+**GATE (Solveiga, [report](../../judge/push_first_wall_test_gate.md)): step 0, the twin run and step 1 CLEARED WITH CONDITIONS 1 to 7; steps 2 to 4 NOT CLEARED. Time step .01 is too coarse, the 1% control line and the noise demand don't hold.**
 Paper and counts only; unjudged. Costs marked * are scaled from Adelind's timings, not measured.
 
 ## In plain words

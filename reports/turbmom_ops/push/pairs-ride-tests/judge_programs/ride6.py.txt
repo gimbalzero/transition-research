@@ -1,0 +1,65 @@
+"""Liutgard: test A by a second hand. Couplings, sums, basis: Wiborada's net.py/pr.py. New here: the ride is solved inside each turn,
+G by marching G'=LG+int Sig G - r int G(a-s)G(s)ds in age (no resolvent), C from its own linear equation per frequency.
+Also the false stress of a uniform slip against mixing, and c = ratio * V^2/|uv|.   usage: name nu q V:h:N ..."""
+import sys,time,numpy as np,net,pr
+H=pr.H
+name,nu,q=sys.argv[1],float(sys.argv[2]),float(sys.argv[3])
+n=net.Net(4,nu,q);K=n.K;kx=n.kx;kz=np.array([b/n.m for a,b in n.hv]);y,w=net.y,net.w;F=[net.fld(kx[i],kz[i])[0] for i in range(K)]
+Q=np.repeat(np.eye(3)[None]*q/4,K,0)+0j;I=np.eye(3)
+rs=lambda v:(1+(1.9*v)**2)**.5
+class T(pr.P):
+    def volt(s,S):   # per frequency: g=(A+r g)^-1 by matrix sign route: r g^2 + A g = 1, decaying root through a square root of A^2+4r
+        import scipy.linalg as sl
+        M=s.M;s.om=2*np.pi*np.fft.fftfreq(M,s.h);a=s.a;G=np.empty((K,s.N+1,3,3),complex);s.g=np.empty((K,M,3,3),complex)
+        ft=lambda X:(np.fft.ifft(X,n=M,axis=1)*M-.5*X[:,:1])*s.h
+        Sh=ft(S);w=-1j*s.om[:,None,None]*I
+        for k in range(K):
+            A=w-n.L[k]-Sh[k];r=s.r[k]
+            if r:
+                # cyclic reduction for the solvent of least size (|g| sqrt r < 1); no eigenvectors
+                c=r**.5;X0=-c*I+0*A;X2=c*I+0*A;X1=A+0;Y1=A+0   # g=h/c : c h^2 + A h - c = 0
+                for it in range(60):
+                    V_=np.linalg.inv(X1);u=X0@V_@X2;v_=X2@V_@X0;Y1=Y1-v_;X1n=X1-u-v_;X0,X2=-X0@V_@X0,-X2@V_@X2;X1=X1n
+                    if min(abs(X0).max(),abs(X2).max())<1e-14: break
+                g=np.linalg.inv(Y1)
+                s.e=max(getattr(s,'e',0),abs(r*g@g+A@g-I).max())
+            else: g=np.linalg.inv(A)
+            s.g[k]=g;ref=1/(1-1j*s.om)[:,None,None]*I
+            G[k]=(np.fft.fft(g-ref,axis=0)/(M*s.h))[:s.N+1]+np.exp(-a)[:,None,None]*I
+        return G
+    def corr(s,G,D,Qq=None,R=None):
+        M=s.M;dh=(np.fft.ifft(D,n=M,axis=1)*M-.5*D[:,:1])*s.h;rhs=s.g@(Qq[:,None]+dh+H(dh))@H(s.g);C=np.empty_like(rhs)
+        for k in range(K):
+            A=np.eye(9)-s.r[k]*np.einsum('fij,flm->filjm',s.g[k],s.g[k].conj()).reshape(M,9,9)
+            C[k]=np.linalg.solve(A,rhs[k].reshape(M,9,1)).reshape(M,3,3)
+        ref=1/(1+s.om**2)[None,:,None,None]*Qq[:,None]
+        return (np.fft.fft(C-ref,axis=1)/(M*s.h))[:,:s.N+1]+Qq[:,None]*(np.exp(-s.a)/2)[None,:,None,None],Qq
+def drag(s,G,C):
+    o=[]
+    for c,kc in((0,kx),(2,kz)):
+        f=lambda i:F[i][:,c]
+        X=lambda B:(lambda x:x+H(x))(np.einsum('a,kaij,kjl,kanl->kin',s.w,G,B,C.conj(),optimize=True))
+        p2,d2=2**.5*np.cos(2*y),-2*2**.5*np.sin(2*y)
+        B0=np.array([-1j*kc[i]*np.eye(3) for i in range(K)]);B0=np.array([-(1j*kc[i]*np.einsum('y,acy,bcy->ab',w,F[i].conj(),F[i])) for i in range(K)])
+        B2=np.array([-(1j*kc[i]*np.einsum('y,acy,bcy->ab',w*p2,F[i].conj(),F[i])+np.einsum('y,ay,by->ab',w*d2,f(i).conj(),F[i][:,1])) for i in range(K)])
+        Tt=np.array([np.einsum('y,ay,by->ab',w*d2,f(i),F[i][:,1].conj()) for i in range(K)])
+        o+=[2*np.real(np.einsum('kab,kab->',Tt,X(B))) for B in(B0,B2)]
+    return o
+E0=float(sys.argv[4]);R=None;last=None;Vp=None
+for a in sys.argv[5:]:
+    V,h,N=a.split(':');V=float(V);h=float(h);N=int(N);s=T(n,h,N);t=time.time()
+    r2=0. if V==0 else V*V*E0/2;s.r=r2*(kx**2+kz**2)
+    if R is None: G,C=s.start(np.repeat(I[None]*.125,K,0)+0j,1.4)
+    else:
+        aa=s.a[None,:,None,None];g=np.exp(-aa-.5*s.r[:,None,None,None]*aa**2);G=I*g+0j;C=(R*(rs(V)/rs(Vp)))[:,None]*g
+    if last is not None and Vp==V and last[0]==2*h and last[1].shape[1]*2-1>=N+1:
+        z=[]
+        for A in last[1:]:
+            B=np.empty((K,2*A.shape[1]-1,3,3),complex);B[:,::2]=A;B[:,1::2]=(A[:,1:]+A[:,:-1])/2;z.append(B[:,:N+1])
+        G,C=z
+    G,C,_,it=s.solve(G,C,Q=Q,tol=2e-5,itmax=200,mix=.35)
+    if G is None or it[1]>1e-4: print(name,V,h,'not settled',it,flush=True);continue
+    R=(C[:,0]+H(C[:,0]))/2;Vp=V;last=(h,G,C);uv=2*np.real(np.einsum('kab,kab->',n.uv,R));E=2*np.real(np.einsum('kaa->',R))
+
+    d=drag(s,G,C);W=r2/abs(uv)
+    print(name,f"V {V:g} h {h:g} turns {it[0]} root {getattr(s,'e',0):.0e} ch {it[1]:.0e} uv {uv:.4f} E {E:.3f} min eig/max {np.linalg.eigvalsh(R).min()/np.linalg.eigvalsh(R).max():.3f} | x: F20 {d[0]:+.5f} F22 {d[1]:+.4f} ratio {d[0]/d[1]:+.5f} | z: {d[2]:+.5f} {d[3]:+.4f} {d[2]/d[3]:+.5f} bal {(-uv+q/4*3*K*2/2*1.-2*nu*np.real(np.einsum("ka,kaa->",n.K2,R)))/(-uv):+.1e} | W=Vx2/|uv| {W:.2f} ratio*W {d[0]/d[1]*W:.4f}  {time.time()-t:.0f}s",flush=True)

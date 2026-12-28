@@ -309,7 +309,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
 | **Herlinde** | design of the first wall test of the pair closure (on the current Opus: hard test design) | experiments that mean the same to friend and foe | says what a pass would not teach | done: handed in |
-| **Solveiga** | judge (gate) of the first wall test | judge | neutral | at work |
+| **Solveiga** | judge (gate) of the first wall test | judge | neutral | done |
 | **Mechthilda** | judge of the copies between walls | judge | neutral | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

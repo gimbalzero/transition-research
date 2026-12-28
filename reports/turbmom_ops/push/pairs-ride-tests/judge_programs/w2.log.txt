@@ -1,0 +1,3 @@
+U V 0 h 0.05 turns 29 root 0e+00 ch 2e-05 uv -0.7736 E 13.328 min eig/max 0.306 | x: F20 -0.06601 F22 -1.4334 ratio +0.04605 | z: +0.06601 -1.2623 -0.05229 bal +3.7e-03 | W=Vx2/|uv| 0.00 ratio*W 0.0000  26s
+U V 1 h 0.05 turns 19 root 3e-14 ch 2e-05 uv -2.0182 E 34.325 min eig/max 0.291 | x: F20 -0.03352 F22 -1.3171 ratio +0.02545 | z: +0.03352 -1.3297 -0.02521 bal +9.8e-03 | W=Vx2/|uv| 3.33 ratio*W 0.0849  55s
+U V 4 h 0.0125 turns 20 root 5e-13 ch 2e-05 uv -6.8344 E 116.759 min eig/max 0.283 | x: F20 -0.02591 F22 -1.2668 ratio +0.02045 | z: +0.02591 -1.3257 -0.01954 bal +2.6e-03 | W=Vx2/|uv| 15.76 ratio*W 0.3222  104s

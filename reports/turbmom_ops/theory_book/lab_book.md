@@ -2373,3 +2373,18 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 - **What broke.** The reading of the steady search ("nothing near a self-sustained state"): it was true of where it looked. The mean flow's basis first had more polynomials than quadrature points (singular); found by M1.
 - **What it taught.** Find the state by marching, then use the steady solver from it. A steady solve started beside rest says nothing about turbulence.
 (`push/pairs-between-walls/page.md`; unjudged.)
+
+## Ride and slip in the pair closure: what the judge adds (Liutgard, entered by Ada, 28 December 2026)
+Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local force ∝ cos 2y.
+- The growth V^.96 belongs to the branch continued from no ride. A second, nearly linear answer is admissible too.
+- The local force on a slip falls to about 2% of mixing and stays there under strong ride. So a strong ride doesn't pull C to G R, and Liutgard's own earlier rule, which rested on that, is withdrawn.
+- Too much stress at a given gradient is too little gradient at a given stress, where swirls carry the stress. By rescaling, a ride equal to the rms leaves about .45 of the shear: an estimate.
+- For a wall run at low speed: rings and ride both lean towards too low a bulk speed. No size follows.
+(`judge/push_pairs_ride_tests_audit.md`)
+
+## Designing a first wall test: what the gate broke (Herlinde and Solveiga, entered by Ada, 28 December 2026)
+**Question.** How is the pair closure compared with the exact equations between walls when each is averaged over a finite time?
+**Reasoning.** On one net, with the exact equations on the same waves as partner, the net's own error drops out. A >= |e| (height by height against bulk) when both are divided by the same exact bulk speed.
+**Outcome.** Sound question, plan not ready. The time step's false loss would have exceeded viscosity's on the finest net; noise alone would have failed a perfect closure.
+**What it taught.** Check the scheme's loss against viscosity at the real carrying speed. Tie a must-fail control to the size of fault one wants to see: friction feels a stress fault only weakly. Do the cheap forecast (exact against its random-sign twin) first.
+(`judge/push_first_wall_test_gate.md`)

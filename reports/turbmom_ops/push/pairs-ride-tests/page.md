@@ -1,4 +1,5 @@
 # Two tests of Waldrada's ride argument (Frauke, 28 December 2026)
+**JUDGED (Liutgard, [report](../../judge/push_pairs_ride_tests_audit.md), whose wordings bind): test A UPHELD WITH LIMITS, second hand agrees (p = .959, factor 2.55); test 0 has no word, no line was set. The record's trio has legs 1, .6, 1.6: neither share is wrong.**
 **Status: both tests run and finished. A: p = .96 (stress), .95 to .96 (energy): "as scaled" by the frozen line. 0: no net force, but a false local force. Unjudged, one hand, PROVISIONAL.**
 Test B not run. No judge's amendment reached me. I pushed only once at the end, not every 30 minutes.
 

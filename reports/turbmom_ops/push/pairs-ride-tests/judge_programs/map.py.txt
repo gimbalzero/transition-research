@@ -1,0 +1,15 @@
+# Liutgard: (1) one-number model with the page's trio 1,.6,1.6 set to give 2.564 at V=1: what p follows?  (2) fixed stress instead of fixed gradient, from Frauke's table
+import numpy as np
+from scipy.special import j1
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def share(V):
+    # substitute z=V x, so large V is easy
+    f=lambda z: np.prod([j1(2*k*z)/(k*z) if z>0 else 1. for k in (1.,.6,1.6)])
+    return 3/V*quad(lambda z:f(z)*np.exp(-3*z/V),0,min(200,14*V),limit=3000)[0]
+R=lambda V:brentq(lambda R:np.sqrt(R)*share(V/np.sqrt(R))-1,.5,2000)
+s=brentq(lambda s:R(s)-2.2499/.87744,1,8)
+v=[R(s*V) for V in (1,2,4,8,16)];print('scale',s,'model ratios',np.round(v,2),'local p',np.round(np.diff(np.log2(v)),3),' Frauke',np.round(np.array([2.2499,3.988,7.5147,14.596,28.772])/.87744,2))
+x=np.array([0,1,2,4,8,16.]);t=np.array([.87744,2.2499,3.988,7.5147,14.596,28.772])/.87744
+f=lambda X:np.interp(X,x,t)
+for V in (.5,1,2,4): print('fixed stress, ride',V,'x rms(no ride): gradient over that without ride %.2f'%brentq(lambda S:S*S*f(V/S)-1,.27 if V==4 else .15 if V<4 else .1,1.01))
