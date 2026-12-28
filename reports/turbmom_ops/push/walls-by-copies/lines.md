@@ -19,6 +19,6 @@ blunted made-up mean 0.3 (Re_tau/2)(1 - y^8).
 - Per (Re_tau, net, M): "lives" or "dies" if all three starts agree, else "mixed". Reported for M = 1 random, 4, 8 (16 if cheap) and, beside
   them, the truncated true flow (M = 1, true coupling) as lives/dies only. Nothing is chosen by the outcome.
 
-## Added 28 December 19:35 UTC, before the longer watch (after Wulfhild's finding that memory near rest reaches about 80 h/u_tau)
+## Added 28 December 19:29 UTC, before the longer watch (after Wulfhild's finding that memory near rest reaches about 80 h/u_tau)
 Survivors at M = 4 go on from their saved states to **T = 1000** h/u_tau (about twelve such memory times): 5x5 8+8, Re_tau 45 (A), 50, 60, 90 (A, B, C); 5x5 12+12,
 Re_tau 60 (A, B) and 90 (A). Same words and thresholds; "lives" now means E > 0.1 at all times to 1000. All are reported.
