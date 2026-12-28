@@ -1,0 +1,18 @@
+Q0 threes 4 fours 14 moved from weak by 0.95
+  ride^2 1.0 loss 1e-06 | 1 part(s) 0.0e+00, 1 part(s) 0.0e+00, 2 part(s) 1.3e-16
+  ride^2 1.0 loss 5.0 | 1 part(s) 0.0e+00, 1 part(s) 0.0e+00, 2 part(s) 1.3e-16
+  ride^2 16.0 loss 1e-06 | 1 part(s) 0.0e+00, 1 part(s) 0.0e+00, 2 part(s) 1.3e-16
+  ride^2 16.0 loss 5.0 | 1 part(s) 0.0e+00, 1 part(s) 0.0e+00, 2 part(s) 1.3e-16
+Q threes 4 fours 14 moved from weak by 0.78
+  ride^2 1.0 loss 1e-06 | 1 part(s) 2.5e-16, 1 part(s) 2.5e-16, 2 part(s) 1.3e-16
+  ride^2 1.0 loss 5.0 | 1 part(s) 2.4e-15, 1 part(s) 2.4e-15, 2 part(s) 2.3e-15
+  ride^2 16.0 loss 1e-06 | 1 part(s) 2.5e-16, 1 part(s) 2.5e-16, 2 part(s) 1.3e-16
+  ride^2 16.0 loss 5.0 | 1 part(s) 2.4e-15, 1 part(s) 2.4e-15, 2 part(s) 2.3e-15
+control, one swirl alone
+  ride^2 0 moves T by 0.00
+  ride^2 1.0 moves T by 0.72
+  ride^2 16.0 moves T by 0.93
+
+real	0m4.363s
+user	0m4.298s
+sys	0m0.070s

@@ -1,0 +1,146 @@
+"""Forms Q and Q0 of rival-whole-trio/page.md for any net: modes 0..n-1, L[a,b], V[a,b,c] (symmetric in b,c), R[a,b]=<u_a u_b> (no conjugate).
+Averages are symmetric tensors kept on multisets; only groups that S can reach are kept, so a wave sum stays zero by itself."""
+import os
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ.setdefault(v,"1")
+import numpy as np, itertools, scipy.sparse as sp
+from math import factorial
+srt=lambda l:tuple(sorted(l))
+class Net:
+    def __init__(s,L,V,R,tol=1e-14):
+        n=s.n=len(L); s.L,s.V,s.R=L,V,R; s.cx=np.iscomplexobj(V) or np.iscomplexobj(L) or np.iscomplexobj(R)
+        s.fork=[[(d,e,V[a,d,e]) for d in range(n) for e in range(n) if abs(V[a,d,e])>tol] for a in range(n)]
+        W=2*np.einsum('ade,dq->aqe',V,R); s.pay=[[[(e,W[a,q,e]) for e in range(n) if abs(W[a,q,e])>tol] for q in range(n)] for a in range(n)]
+        s.lin=[[(b,L[a,b]) for b in range(n) if abs(L[a,b])>tol] for a in range(n)]
+        S={}
+        SS=2*np.einsum('ade,db,ec->abc',V,R,R); SS=SS+SS.transpose(1,0,2)+SS.transpose(2,1,0)
+        for m in itertools.combinations_with_replacement(range(n),3):
+            if abs(SS[m])>tol: S[m]=SS[m]
+        s.Sd=S
+        # groups reachable: threes and fours closed under L, split, merge (needed both ways: rows that read them)
+        s.g3=s.close3(S)
+        s.i3={m:i for i,m in enumerate(s.g3)}; s.i4={m:i for i,m in enumerate(s.g4)}
+        ty=complex if s.cx else float
+        s.S=np.zeros(len(s.g3),ty)
+        for m,v in S.items(): s.S[s.i3[m]]=v
+        s.L3=s.Lm(s.g3,s.i3); s.L4=s.Lm(s.g4,s.i4)
+        s.V34=s.merge(s.g3,s.i4); s.P43=s.split(s.g4,s.i3)
+        f=set()
+        for m in s.g4:
+            for p,a in enumerate(m):
+                r=m[:p]+m[p+1:]
+                for d,e,_ in s.fork[a]: f.add(srt((d,e)+r))
+        s.g5=sorted(f); s.i5={m:i for i,m in enumerate(s.g5)}
+        s.V45=s.merge(s.g4,s.i5); s.P54=s.split(s.g5,s.i4)
+    def sectors(s):
+        """conserved label of a mode, if given (wave), else None"""
+        return None
+    def close3(s,S):
+        # label groups by connectivity of the undirected graph of all threes and fours
+        n=s.n; G3=list(itertools.combinations_with_replacement(range(n),3)); G4=list(itertools.combinations_with_replacement(range(n),4))
+        ix={m:i for i,m in enumerate(G3+G4)}; I=[];J=[]
+        def ed(a,b): I.append(ix[a]);J.append(ix[b])
+        for m in G3+G4:
+            for p,a in enumerate(m):
+                r=m[:p]+m[p+1:]
+                for b,_ in s.lin[a]: ed(m,srt((b,)+r))
+                if len(m)==3:
+                    for d,e,_ in s.fork[a]: ed(m,srt((d,e)+r))
+                else:
+                    for q in range(len(r)):
+                        for e,_ in s.pay[a][r[q]]: ed(m,srt((e,)+r[:q]+r[q+1:]))
+        # fours tied through fives: same conserved labels as fours tied through threes and L; add merge-split ties directly
+        for m in G4:
+            for p,a in enumerate(m):
+                r=m[:p]+m[p+1:]
+                for d,e,_ in s.fork[a]:
+                    f=(d,e)+r
+                    for p2,a2 in enumerate(f):
+                        r2=f[:p2]+f[p2+1:]
+                        for q in range(4):
+                            for e2,_ in s.pay[a2][r2[q]]: ed(m,srt((e2,)+r2[:q]+r2[q+1:]))
+        k,lab=sp.csgraph.connected_components(sp.csr_matrix((np.ones(len(I)),(I,J)),shape=(len(ix),)*2),directed=False)
+        ok={lab[ix[m]] for m in S}
+        s.g4=[m for m in G4 if lab[ix[m]] in ok]
+        return [m for m in G3 if lab[ix[m]] in ok]
+    def mat(s,E,a,b): 
+        if not E: return sp.csr_matrix((a,b))
+        r,c,v=zip(*E); return sp.csr_matrix((v,(r,c)),shape=(a,b))
+    def Lm(s,g,ix):
+        return s.mat([(i,ix[srt((b,)+m[:p]+m[p+1:])],v) for i,m in enumerate(g) for p,a in enumerate(m) for b,v in s.lin[a]],len(g),len(g))
+    def merge(s,g,ix):
+        return s.mat([(i,ix[srt((d,e)+m[:p]+m[p+1:])],v) for i,m in enumerate(g) for p,a in enumerate(m) for d,e,v in s.fork[a]],len(g),len(ix))
+    def split(s,g,ix,skip=False):
+        E=[]
+        for i,m in enumerate(g):
+            for p,a in enumerate(m):
+                r=m[:p]+m[p+1:]
+                for q in range(len(r)):
+                    for e,v in s.pay[a][r[q]]:
+                        j=ix.get(srt((e,)+r[:q]+r[q+1:]))
+                        if j is not None: E.append((i,j,v))
+                        elif skip: s.lost=1
+        return s.mat(E,len(g),len(ix))
+def trios(net,c=1.,form='Q',info=False):
+    """T of the form at the net's R; c scales V. Theta_4 is solved on the groups that P_4 T really excites: a group whose summed entry is zero (a uniform ride's) stays out."""
+    N3=-net.L3.toarray(); N4=-net.L4.toarray(); G=c*c*(net.V45@net.P54).toarray(); P=net.P43.toarray()
+    big=abs(P).max(); P[abs(P)<1e-12*big]=0; G[abs(G)<1e-12*abs(G).max()]=0
+    on=abs(P).sum(1)>0; J=(abs(G)+abs(N4))>0
+    while True:
+        o2=on|(J[:,on].any(1))
+        if (o2==on).all(): break
+        on=o2
+    ii=np.nonzero(on)[0]; N=N4[np.ix_(ii,ii)]; g=G[np.ix_(ii,ii)]
+    if form=='Q0': Th,z=np.linalg.inv(N),0.
+    else: Th,z=solvent(N,g,info=True)
+    if Th is None: return (None,None,z) if info else (None,None,None)
+    k=c*c*(net.V34.toarray()[:,ii]@Th@P[ii])
+    T=np.linalg.solve(N3-k,c*net.S); k4=np.zeros(len(net.g4),complex if net.cx else float); k4[ii]=c*Th@(P[ii]@T); return T,k4,(ii if not info else z)
+def flux(net,T,c=1.):
+    """W+W^T: exchange in dR/dt"""
+    n=net.n; X=np.zeros((n,)*3,T.dtype)
+    for m,v in zip(net.g3,T):
+        for p in set(itertools.permutations(m)): X[p]=v
+    W=c*np.einsum('ade,deb->ab',net.V,X); return W+W.T
+def six(A,n,E):
+    """the project's nets of six: four trios, one number per swirl"""
+    from lib import TR
+    V=np.zeros((6,6,6))
+    for t,tr in enumerate(TR):
+        for p in range(3):
+            a,b,c=tr[p],tr[(p+1)%3],tr[(p+2)%3]; V[a,b,c]+=A[t,a]/2; V[a,c,b]+=A[t,a]/2
+    return Net(-np.diag(n),V,np.diag(E))
+def solvent(N,G,zs=None,info=False):
+    """Theta(z)=(N+z-G Theta(z))^-1 followed from large z to 0. Roots y of y^2-(N+z)y+G; the wanted n start at y ~ N+z. Tracked root by root; None if the
+    wanted set meets the rest or if the invariant subspace is lost."""
+    if abs(G).max()<1e-300: return (np.linalg.inv(N),0.) if info else np.linalg.inv(N)
+    n=len(N); big=20*(np.abs(N).max()+np.sqrt(np.abs(G).max())); zs=np.concatenate([np.geomspace(big,big*1e-5,160),[0.]]) if zs is None else zs
+    I=np.eye(n)
+    X=np.linalg.inv(N+zs[0]*I)
+    for _ in range(60): X=np.linalg.inv(N+zs[0]*I-G@X)
+    def newton(z,X):
+        # one Newton step solved in the eigenframe: (N+z-G X)D - G D X = -(res) ; Sylvester after dividing by the left factor
+        for it in range(12):
+            F=N+z*I-G@X; r=I-F@X; e=np.abs(r).max()
+            if e<1e-11: return X
+            K=np.linalg.inv(F); D=stein(K@G,X,K@r)   # (F-G D)(X+D)=1 to first order: D - K G D X = K r
+            if D is None or not np.isfinite(D).all(): return None
+            X=X+D
+        return X if e<1e-8 else None
+    def stein(A,B,C):               # D - A D B = C
+        a,U=np.linalg.eig(A); b,W=np.linalg.eig(B); M=1-np.outer(a,b)
+        if np.abs(M).min()<1e-9: return None
+        D=U@((np.linalg.solve(U,C)@W)/M)@np.linalg.inv(W); return D.real if np.isrealobj(C) and np.isrealobj(A) and np.isrealobj(B) else D
+    z=zs[0]; k=1
+    while k<len(zs):
+        zt=zs[k]; h=1.; ok=False
+        while h>1e-4:
+            Y=newton(z+h*(zt-z),X)
+            if Y is not None and np.abs(Y-X).max()<.3*np.abs(X).max()+1e-14:
+                X=Y; z=z+h*(zt-z); ok=True; 
+                if z==zt or abs(z-zt)<1e-15*big: break
+                h=1.; continue
+            h/=2
+        if not ok or abs(z-zt)>1e-12*big: return (None,z) if info else None
+        k+=1
+    if np.abs((N-G@X)@X-I).max()>1e-7: return (None,0.) if info else None
+    return (X,0.) if info else X

@@ -1,0 +1,61 @@
+import numpy as np, itertools, scipy.sparse as sp
+from q import *; from lib import case,TR,TB,N3 as n3; import exact
+def coef3(net): # c^3 coefficient of both forms at given R
+    I=lambda M:np.linalg.inv(-M.toarray())
+    T1=I(net.L3)@net.S; return T1,I(net.L3)@(net.V34@(I(net.L4)@(net.P43@T1)))
+def pickT(net,x): return np.array([x[net.i3[tuple(t)]] for t in TR])
+print('1a. c^3 coefficient of T at given energies: worst miss over largest entry; B the same (control)')
+for s in range(11,16):
+    A,n,F=case(s)
+    for kind in ('own','S0=0'):
+        E=F.copy()
+        if kind!='own':
+            a=np.array([A[0,i] for i in TR[0]]); l=[i for i in range(3) if np.sum(np.sign(a)==np.sign(a[i]))==1][0]
+            o=[i for i in range(3) if i!=l]; E[TR[0][l]]=-a[l]/sum(a[i]/E[TR[0][i]] for i in o)
+        net=six(A,n,E); T1,T3=coef3(net); ex=[exact.given(A,n,E,3,N) for N in (6,8)]
+        t3=pickT(net,T3); big=abs(ex[1][3]).max()
+        h=.004; f=lambda c:TB(A,E,n,c)/c; b=(4*(f(h/2)-ex[1][1])/(h/2)**2-(f(h)-ex[1][1])/h**2)/3
+        # finite c, form Q: the same coefficient
+        g=lambda c:pickT(net,trios(net,c)[0])/c; q3=(4*(g(h/2)-ex[1][1])/(h/2)**2-(g(h)-ex[1][1])/h**2)/3
+        print(s,'%-5s'%kind,'cuts %.0e'%(abs(ex[0][3]-ex[1][3]).max()/big),'form %.1e'%(abs(t3-ex[1][3]).max()/big),'Q at small c %.1e'%(abs(q3-ex[1][3]).max()/big),'B %.2e'%(abs(b-ex[1][3]).max()/big),'trio 0: S %.1e exact c^3 %+.4f form %+.4f'%(ex[1][1][0],ex[1][3][0],t3[0]))
+print('1b. three waves with two motions each, full L, correlated R; exact from raw moments order by order')
+for s in range(3):
+    r=np.random.default_rng(100+s); n=6; w=[0,0,1,1,2,2]
+    V=np.zeros((6,)*3)
+    for a,b,c in itertools.product((0,1),(2,3),(4,5)):
+        v=r.normal(size=3); v-=v.mean()
+        for x,(i,j,k) in zip(v,((a,b,c),(b,a,c),(c,a,b))): V[i,j,k]+=x/2; V[i,k,j]+=x/2
+    L=np.zeros((6,6)); Q=L.copy()
+    for k in range(3):
+        L[2*k:2*k+2,2*k:2*k+2]=-np.diag(r.uniform(.3,2,2))+np.array([[0,r.uniform(1,2)],[r.uniform(-.3,.1),0]])
+        q=r.normal(size=(2,2)); Q[2*k:2*k+2,2*k:2*k+2]=q@q.T/2+.1*np.eye(2)
+    # raw moments <u^m> on multisets; 0 = L_m M + sum_pairs 2Q M_{m-2} + V M_{m+1}
+    G={m:list(itertools.combinations_with_replacement(range(n),m)) for m in range(0,8)}; X={m:{g:i for i,g in enumerate(G[m])} for m in G}
+    Z=np.zeros((6,6)); dum=Net(L,V,np.eye(6)); 
+    LL={m:dum.Lm(G[m],X[m]).toarray() for m in range(1,7)}; VV={m:dum.merge(G[m],X[m+1]) for m in range(2,6)}
+    QQ={}
+    for m in range(2,7):
+        E=[(i,X[m-2][tuple(x for y,x in enumerate(g) if y not in(p,q))],2*Q[g[p],g[q]]) for i,g in enumerate(G[m]) for p in range(m) for q in range(p+1,m)]
+        QQ[m]=dum.mat(E,len(G[m]),len(G[m-2]))
+    M={(0,0):np.ones(1)}
+    for j in range(4):
+        for m in range(0,7):
+            if (m,j) in M: continue
+            if m==0: M[m,j]=np.zeros(1); continue
+            if m+j>6: continue
+            rhs=np.zeros(len(G[m]))
+            if m>=2: rhs+=QQ[m]@M[m-2,j]
+            if j and m>=2: rhs+=VV[m]@M[m+1,j-1]
+            if j and m==1: rhs+=dum.merge(G[1],X[2])@M[2,j-1]
+            M[m,j]=np.linalg.solve(-LL[m],rhs)
+    full=lambda v:np.array([[v[X[2][srt((a,b))]] for b in range(6)] for a in range(6)])
+    R0=full(M[2,0]); R2=full(M[2,2])
+    def T13(R):
+        net=Net(L,V,R); a,b=coef3(net); return net,a,b
+    net,T1,T3=T13(R0); h=1e-3; up=T13(R0+h*R2); dn=T13(R0-h*R2)
+    get=lambda net,x:np.array([x[net.i3[g]] if g in net.i3 else 0. for g in G[3]])
+    d=(get(up[0],up[1])-get(dn[0],dn[1]))/2/h
+    ex=M[3,3]; mine=d+get(net,T3); big=abs(ex).max()
+    keep=net.L4; dg=sp.diags(net.L4.diagonal()); I=np.linalg.inv
+    bad=I(-net.L3.toarray())@(net.V34@(I(-dg.toarray())@(net.P43@T1)))
+    print(s,'order c %.1e'%(abs(get(net,T1)-M[3,1]).max()/abs(M[3,1]).max()),'order c^3 %.1e'%(abs(mine-ex).max()/big),'diagonal L_4 %.2e'%(abs(d+get(net,bad)-ex).max()/big),'mean flow of swirls %.0e'%abs(M[1,1]).max(),'share of R shift %.2f'%(abs(d).max()/big))

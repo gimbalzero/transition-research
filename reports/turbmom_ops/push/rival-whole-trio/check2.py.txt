@@ -1,0 +1,51 @@
+"""ride. 2-D Navier-Stokes waves (a_k = |k| times streamfunction amplitude), plus ride modes r with wave 0: da_k = -i k.e_r u_r a_k, u_r real, loss n_r."""
+import numpy as np, itertools, sys
+from q import *
+H=[(1,0),(0,1),(1,1),(1,-1)]; 
+def wnet(parts,V2,nr,nu=.05,c=1.):
+    W=H+[(-a,-b) for a,b in H]; K=len(W); ix={w:i for i,w in enumerate(W)}; n=K+len(parts)
+    V=np.zeros((n,)*3,complex)
+    for i,k in enumerate(W):
+        for p in W:
+            q=(k[0]-p[0],k[1]-p[1])
+            if q in ix:
+                P=p[0]**2+p[1]**2; Q_=q[0]**2+q[1]**2; kk=k[0]**2+k[1]**2
+                V[i,ix[p],ix[q]]=c*(p[0]*q[1]-p[1]*q[0])*(Q_-P)/2/np.sqrt(P*Q_*kk)
+    for j,(e,sh) in enumerate(parts):
+        for i,k in enumerate(W):
+            v=-1j*(k[0]*e[0]+k[1]*e[1]); V[i,K+j,i]=v/2; V[i,i,K+j]=v/2
+    R=np.zeros((n,n),complex); E=[1.,.3,.5,.2]
+    for i in range(4): R[i,i+4]=R[i+4,i]=E[i]
+    rms2=2*sum(E)
+    for j,(e,sh) in enumerate(parts): R[K+j,K+j]=V2*rms2*sh
+    L=np.diag([-nu*(k[0]**2+k[1]**2)*(1+.3*k[0]) for k in H]*2+[-nr]*len(parts)).astype(complex)
+    return Net(L,V,R),W
+def alone(net):
+    """control: foursome changes only where a swirl forks and the same two halves merge again (one swirl alone)"""
+    n=net.n; M=2*2*np.einsum('ade,dbf,eb->af',net.V,net.V,net.R); s=net; keep=s.lin
+    s.lin=[[(b,M[a,b]) for b in range(n) if abs(M[a,b])>1e-14] for a in range(n)]
+    o=s.Lm(s.g3,s.i3),s.Lm(s.g4,s.i4); s.lin=keep; return o
+def pick(net,T): return np.array([T[net.i3[m]] for m in net.g3 if max(m)<8])
+if __name__!="__main__": sys.argv=["x","stop"]
+base,_=wnet([],0,0); lin=np.linalg.solve(-base.L3.toarray(),base.S)
+P1=[((1,0),1.)]; P2=[((.6,.8),.5),((.6,.8),.5)]; P3=[((.6,.8),.2),((.6,.8),.3),((.6,.8),.5)]; Px=[((.6,.8),1.)]
+for form in () if sys.argv[1:]==["stop"] else ('Q0','Q'):
+    T0=trios(base,1.,form)[0]; print(form,'threes',len(base.g3),'fours',len(base.g4),'moved from weak by %.2f'%(abs(T0-lin).max()/abs(lin).max()),flush=True)
+    t0=pick(base,T0)
+    for V2 in (1.,16.):
+        for nr in (1e-6,5.):
+            o=[]
+            for P in ((Px,P1,P2) if sys.argv[1:]==[] else (P3,)):
+                if form=='Q0' and nr==0 and 0: continue
+                net,_=wnet(P,V2,nr); T=trios(net,1.,form)[0]
+                o.append('none' if T is None else '%d part(s) %.1e'%(len(P),abs(pick(net,T)-t0).max()/abs(t0).max()))
+            print('  ride^2',V2,'loss',nr,'|',', '.join(o),flush=True)
+if sys.argv[1:]==[]:
+    print('control, one swirl alone')
+    ref=None
+    for V2 in (0,1.,16.):
+        net,_=wnet(Px,V2,1e-6); a3,a4=alone(net); Th=solvent(-net.L4.toarray(),a4.toarray())   # foursome's further loss, legs apart
+        # trio's loss: a single leg forks and merges, the foursome dying at Th's mean rate per trio: take a3 with the foursome's area read on its own diagonal
+        ar=np.array([(lambda v:np.mean(v) if v else 0.)([Th[net.i4[f],net.i4[f]].real for f in {srt((d,e)+m[:p]+m[p+1:]) for p,a in enumerate(m) for d,e,_ in net.fork[a]} if f in net.i4]) for m in net.g3])
+        T=np.linalg.solve(-net.L3.toarray()-ar[:,None]*a3.toarray(),net.S); t=pick(net,T); ref=t if ref is None else ref
+        print('  ride^2',V2,'moves T by %.2f'%(abs(t-ref).max()/abs(ref).max()),flush=True)

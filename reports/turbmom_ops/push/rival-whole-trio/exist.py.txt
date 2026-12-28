@@ -1,0 +1,21 @@
+"""Does (5) have an answer? Theta = X solves -G X^2 + N X - 1 = 0. Its candidates come from the 2n roots x of det(x^2 G - x N + 1) = 0.
+The answer followed from large z (N -> N+z) holds the n smallest |x| there; it can be followed to z = 0 as long as the set stays apart from the rest:
+if two roots of the two sets meet on the way (complex pair leaves the real line for a real problem), the memory's transform has a branch point at z > 0: the memory grows."""
+import numpy as np, scipy.linalg as sl, warnings
+warnings.filterwarnings('ignore')
+from q import *; from lib import case; from check2 import wnet
+def roots(N,G):   # 1/x = y: y^2 - N y + G = 0 ; wanted set: large y (y -> N+z)
+    n=len(N); return np.linalg.eigvals(np.block([[N,-G],[np.eye(n),np.zeros((n,n))]]))
+def gap(N,G):
+    y=roots(N,G); a=np.sort(abs(y))[::-1]; n=len(N); return a[n-1]/max(a[n],1e-300)
+def scan(net,cs,name):
+    N=-net.L4.toarray(); G0=(net.V45@net.P54).toarray(); o=[]
+    for c in cs:
+        X=solvent(N,c*c*G0); o.append('%.2g:%s'%(c,'none' if X is None else 'ok(%.2f)'%gap(N,c*c*G0)))
+    print(name,'fours',len(N),'c ->',' '.join(o),flush=True)
+    ev=np.linalg.eigvals(G0/np.sqrt(np.outer(np.diag(N),np.diag(N)))); print('   scaled fork-merge matrix: most feeding %.3f, most losing %.3f (feeding must stay under 1/4c^2 for one kind of group)'%(ev.real.max(),ev.real.min()))
+if __name__=="__main__":
+    cs=[.05,.1,.2,.3,.4,.5,.7,1,1.5,2,3]
+    scan(wnet([],0,0)[0],[.02,.05,.1,.15,.2,.3,.5,.7,1],'waves of check 2')
+    for s in (0,1,2,11,12,13,14,15,16):
+        A,n,F=case(s); scan(six(A,n,F),cs,'net %d at the energies of the stirring alone'%s)
