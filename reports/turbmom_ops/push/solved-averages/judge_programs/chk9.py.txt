@@ -1,0 +1,12 @@
+"""three waves of one trio held together (own state, T2 6 motions .005): what the rests are made of; finer step and heights; exchange of the trio at late age"""
+from own import *
+f=lambda v:' '.join(f'{x:.2g}' for x in v);z=np.load('st_T2_6_0.005_0.3.npz');R=z['R'];s=Net('T2',6,.005,M=80);N=6;J=900
+o=march(s,R,90,J,'nearest',keep=(300,450,600,900));Y=o['sn'][900][0]
+for a in (300,450,600,900):
+    X=o['sn'][a][2];w=np.einsum('kij,kjl,kil->ki',X,R,ct(X)).real;ga,lo=s.trio(X,R)
+    print('age',a*.1,'Y less Y(90)',f"{size(s,o['sn'][a][0]-Y)/size(s,Y):.1e}",'e',f(o['e'][a]),'spanwise share of the rest',f(w[:,N:].sum(1)/w.sum(1)),'size of trio terms now over at age 0',f"{size(s,ga+lo)/size(s,sum(s.trio(np.broadcast_to(np.eye(12)+0j,X.shape),R))):.1e}",flush=True)
+h=o['h']
+for j,k in enumerate(s.nud):
+    A=s.L[k]-h[j];print(k,'growth in plane / spanwise block' if k[1]==0 else 'growth',f([np.linalg.eigvals(A[q,q]).real.max() for q in ((slice(0,N),slice(N,None)) if k[1]==0 else (slice(None),))]))
+T=np.einsum('kii->k',Y).real;print('residual here',f"{resid(s,R,Y,s.F(.3)):.1e}",'energy sum',f"{abs((s.mult*T).sum())/(s.mult*abs(T)).sum():.0e}",'smallest eigenvalue/trace',f([np.linalg.eigvalsh(r)[0]/np.trace(r).real for r in R]))
+P=2*np.array([np.trace((s.L[k]-s.Lv[k])@R[j]).real for j,k in enumerate(s.nud)]);F=np.einsum('kii->k',s.F(.3)).real;print('main flow larger in sum',bool((s.mult*P).sum()>(s.mult*F).sum()),'waves',list(P>F),'counted with mirrors',int((s.mult*(P>F)).sum()),'of',int(s.mult.sum()))

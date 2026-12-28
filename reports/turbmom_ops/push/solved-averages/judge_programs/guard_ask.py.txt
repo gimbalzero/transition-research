@@ -1,0 +1,5 @@
+import sys,numpy as np;sys.path.insert(0,sys.argv[1])
+from b1d_row_guard import RowGuard
+g=RowGuard("heilwig solved states, small nets")
+for nu in (.02,.005,.002,.0002):print(nu,g.check("plane",Re_tau=np.sqrt(3*2*1.3/nu),Re_b=2.12/nu))
+g.close()

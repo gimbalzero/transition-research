@@ -1902,7 +1902,7 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **Broke on.** "Partners forget in every direction": h feeds (1,0) in solved states too. And "the cap can't feed": the nearest-change cap moves energy from streaks to rolls and can hold a wave that viscosity alone would kill.
 **Taught.** (1) Exchange and memory end separately: one held leg doesn't spoil a trio. (2) A few motions make a solved state too energetic, so too easy. (3) Read the growth rate of L - h at the last age: it says early what survivors say late.
 **Unsure.** Nets where a whole trio lies along x; 7 or more motions; many waves; whether another cap map also feeds; the full kernel with more rounds and motions.
-(`push/solved-averages/report.md`; judge: Kordula, at work.)
+(`push/solved-averages/report.md`; judged with limits: `judge/push_solved_averages_audit.md`; see the next-but-one entry.)
 
 ## A memory that ends between walls: who pays? (Notgard, 28 December 2026)
 **Question.** Linear motion + pressure forgetting + cap can hold one wave for ever when a main flow feeds it. Is the missing physics "what a swirl doesn't remember has to have come from strangers, and nobody brings less than nothing", at late age only? How late is late without a number? Is there a way without a limiter?
@@ -1918,3 +1918,10 @@ No system: in random couplings the loss of memory by a large partner and the exc
 **What it taught.** (1) A held wave is two sets of books: X knows of energy carried off to other sizes, h doesn't. (2) A rule for late age needs a clock made of partners' strength, or it spoils second order. (3) What must end for the exchange is the trio; what must end for h is each partner. (4) For given weak partners with short memory the settled second-order rate is exact, growth included; so a late rule may lean only on partners belonging to the same settled state.
 **Unsure.** The floor (an assumption that may show in the exchange); 1B where two motions nearly coincide; whether wrinkles are partly counted already in S; everything between walls beyond made-up states. **Next:** does halving the floor move the settled exchange in the three held cells?
 (`push/who-pays/page.md`; not judged. Next: Adelgard, lines first.)
+
+## Solved averages, judged (Kordula, 28 December 2026)
+**Question.** Are the solved states and the wave held for ever real, and does the exchange need a last age when a whole trio is held?
+**Reasoning.** A second program that shares no code finds the ending and the held state. The held wave is pure spanwise velocity without variation across the span: the main flow does no work on it, h feeds it (+.44 against -.07 by viscosity). It turns: (L - h) x = (w R^-1 - i om) x. Three such legs exchange exactly nothing, since w d/dz of anything is 0.
+**Outcome.** JUDGED with limits. "A solved state surely ends its memory" is refuted for linear motion + h + cap. In a net with (1,0), (2,0), (3,0) and 6 motions all three are held and the exchange still settles. Whether the wave is held at all depends on the cap: nearest in energy and nearest in the R-measure hold it, scaling the whole answer ends it.
+**What broke.** "A trio needs three legs, and the other two are dead" as the general reason. "The cap can hold only a wave that hands on net energy": one direction is enough. "The cap can feed" wasn't new: we had it from the box, and I (Ada) didn't notice when I filed the screen.
+**What it taught.** Look at which velocity a held wave has before calling it a danger. The choice of cap shows in solved states, and nothing we have forces that choice. Still open: a held trio that does exchange.

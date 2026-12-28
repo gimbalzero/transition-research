@@ -1,0 +1,160 @@
+"""Kordula. Own program: linear motion + h + a cap, steady equation, from the printed equations (4),(6),(9) and the trio average.
+Nothing imported from the item. All waves of the net written out; no wall-mirror mask; derivatives from Legendre coefficients;
+RK4 in age; several caps. The orthonormal motions are built in the same order (B-Cholesky), so saved R can be read in."""
+import numpy as np
+from numpy.polynomial import legendre as Lg
+ct=np.conj; neg=lambda k:(-k[0],-k[1])
+UN={'N1':([(0,1),(0,2),(1,0),(1,1),(1,-1)],(.5,1.)),'N2':([(0,1),(0,2),(1,0),(1,1),(1,-1),(1,2),(1,-2)],(.6,1.2)),
+    'T1':([(0,1),(1,0),(2,0),(3,0),(1,1),(1,-1)],(.5,1.)),'T2':([(0,1),(0,2),(1,0),(2,0),(3,0),(1,1),(1,-1)],(.5,1.)),
+    'T3':([(0,1),(0,2),(1,0),(2,0),(3,0),(1,1),(1,-1),(2,1),(2,-1)],(.5,1.))}
+class Net:
+    def __init__(s,name,N,nu,M=72,LP=None,h=True):
+        idx,un=UN[name];s.nu=nu;s.N=N;s.n=n=2*N;y,w=Lg.leggauss(M);s.y=y;s.w=w;s.M=M
+        s.U=3*(1-y*y)*(1+.3*y*y);s.Uy=3*(-2*y*(1+.3*y*y)+(1-y*y)*.6*y);LP=LP or 2*N+18
+        s.ids=sorted(set(idx)|{neg(i) for i in idx});al={(a[0]+b[0],a[1]+b[1]) for a in s.ids for b in s.ids}
+        s.k={i:(un[0]*i[0],un[1]*i[1]) for i in set(s.ids)|al};s.f={};s.fy={};s.fyy={}
+        for i in s.ids:s.motions(i)
+        s.nud=[i for i in s.ids if i>(0,0) and i[1]>=0];s.L={};s.Lv={}
+        for i in s.ids:
+            kx,kz=s.k[i];f,fy,fyy=s.f[i],s.fy[i],s.fyy[i];v=nu*(fyy-(kx*kx+kz*kz)*f);g=v-1j*kx*s.U[None,:,None]*f;g[0]=g[0]-s.Uy[:,None]*f[1]
+            s.L[i]=s.dot(i,g);s.Lv[i]=s.dot(i,v)
+        P=Lg.legvander(y,LP);Py=np.stack([Lg.legval(y,Lg.legder(np.eye(LP+1)[j])) for j in range(LP+1)],1);Pyy=np.stack([Lg.legval(y,Lg.legder(np.eye(LP+1)[j],2)) for j in range(LP+1)],1)
+        s.H={}
+        s.N3={}
+        for k in s.ids:
+            for p in s.ids:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in s.ids:s.N3[(k,p,q)]=s.dot(k,s.adv(p,q))
+        if h:
+          for k in s.nud:                                         # forgetting: -P (conj eta . grad) grad phi,  lap phi = div [u_q, g_k]
+            for q in s.ids:
+                m=(k[0]+q[0],k[1]+q[1]);kx,kz=s.k[m];X=s.adv(q,k)
+                A=Py.T@(w[:,None]*Py)+(kx*kx+kz*kz)*P.T@(w[:,None]*P)
+                r=np.tensordot((Py*w[:,None]).T,X[1],(1,0))+np.tensordot((P*w[:,None]).T,-1j*kx*X[0]-1j*kz*X[2],(1,0))
+                c=np.linalg.lstsq(A,r.reshape(LP+1,-1),rcond=1e-13)[0].reshape(r.shape)
+                p0,p1,p2=[np.tensordot(Z,c,(1,0)) for Z in (P,Py,Pyy)]
+                g=[1j*kx*p0,p1,1j*kz*p0];gy=[1j*kx*p1,p2,1j*kz*p1]
+                hs=np.stack([np.stack([1j*kx*z for z in g]),np.stack(gy),np.stack([1j*kz*z for z in g])])        # d_i of component a: (i,a,y,c,b)
+                s.H[(q,k)]=-np.einsum('ayd,iaycb->dbiyc',ct(s.f[k])*w[None,:,None],hs)                         # (d,b | i,y,c): h itself, dG = (L-h)G
+        s.S=np.diag([1.]*N+[-1.]*N)
+        s.mult=np.array([len({k,neg(k),(k[0],-k[1]),(-k[0],k[1])}&set(s.ids)) for k in s.nud])
+    def motions(s,i):
+        kx,kz=s.k[i];k2=kx*kx+kz*kz;y=s.y;A=[];B=[];b=np.array([1,0,-1.]);pol=lambda c:Lg.legval(y,c);e=Lg.poly2leg([1,0,-1.]);z=np.zeros(1)
+        for j in range(s.N):
+            p=np.eye(j+1)[j];E=Lg.legmul(e,p);V=Lg.legmul(e,E);d=lambda c,m:Lg.legder(c,m) if len(c)>m else z
+            trip=lambda c:[c,d(c,1),d(c,2)]
+            A.append([[1j*kx/k2*d(V,1+m),d(V,m)+0j,1j*kz/k2*d(V,1+m)] for m in range(3)]);B.append([[-1j*kz*d(E,m),z+0j,1j*kx*d(E,m)] for m in range(3)])
+        def on(F):
+            v=np.array([[[Lg.legval(y,c) for c in fm] for fm in f] for f in F]);g=np.einsum('jay,lay,y->jl',ct(v[:,0]),v[:,0],s.w).real
+            return np.tensordot(np.linalg.inv(np.linalg.cholesky(g)),v,(1,0))
+        v=np.concatenate([on(A),on(B)]);v=np.moveaxis(v,0,-1);s.f[i],s.fy[i],s.fyy[i]=v[0],v[1],v[2]
+    def dot(s,i,g):return np.tensordot(ct(s.f[i])*s.w[None,:,None],g,((0,1),(0,1)))
+    def adv(s,p,q):                                                  # (u_p.grad)u_q + (u_q.grad)u_p : (a,y,b_p,b_q)
+        def one(a,b):
+            kx,kz=s.k[b];return np.einsum('yp,ayq->aypq',1j*kx*s.f[a][0]+1j*kz*s.f[a][2],s.f[b])+np.einsum('yp,ayq->aypq',s.f[a][1],s.fy[b])
+        return one(p,q)+one(q,p).swapaxes(2,3)
+    def fill(s,A):
+        o={k:A[j] for j,k in enumerate(s.nud)}
+        for k in s.nud:
+            m=(k[0],-k[1])
+            if m not in o and m in s.ids:o[m]=s.S@o[k]@s.S
+        for k in list(o):o.setdefault(neg(k),ct(o[k]))
+        return o
+    def hrate(s,a,C):
+        """d h/d age, partners' averages C = G R at age a, displaced by the main flow: J f = exp(-i kx U a)(f + a U' f_y e_x)"""
+        Cf=s.fill(C);o=np.zeros_like(C)
+        if not s.H:return o
+        if not hasattr(s,'HH'):s.HH=np.concatenate([np.concatenate([s.H[(q,k)].reshape(s.n**2,-1) for q in s.ids],1) for k in s.nud],0)
+        z=[]
+        for q in s.ids:
+            Jf=s.f[q].copy();Jf[0]=Jf[0]+a*s.Uy[:,None]*s.f[q][1];Jf=Jf*np.exp(-1j*s.k[q][0]*s.U*a)[None,:,None]
+            E=np.einsum('iyd,cd->iyc',ct(Jf),Cf[q])                      # <u_q(t)_c conj eta_q(t)_i>
+            z.append(E.ravel())
+        return (s.HH@np.concatenate(z)).reshape(o.shape)
+    def trio(s,G,R):
+        """gain, loss of the pair average at one age: -1/2 N <u_p u_q u_k^H>, each leg answering once"""
+        Gf=s.fill(G);Rf=s.fill(R);C={k:Gf[k]@Rf[k] for k in Gf};ga=np.zeros_like(G);lo=ga.copy()
+        for (k,p,q),N in s.N3.items():
+            if k not in s.nud:continue
+            j=s.nud.index(k);NC=np.einsum('apq,qd->apd',N,C[q])
+            ga[j]+=.5*np.einsum('apd,pc,ecd->ae',NC,C[p],ct(N))@ct(Gf[k]).T
+            Np=s.N3[(p,k,neg(q))];lo[j]+=np.einsum('apd,pe,ecd->ac',NC,Gf[p],Np)@ct(C[k]).T
+        return ga,lo
+    def F(s,P):
+        r=[]
+        for k in s.nud:
+            k2=s.k[k][0]**2+s.k[k][1]**2;Lp=s.Lv[k]/s.nu;Lp=(Lp+ct(Lp).T)/2;e,v=np.linalg.eigh(Lp);r.append(k2*np.exp(-k2/2)*(v*np.exp(.05*e))@ct(v).T)
+        r=np.array(r);return r*P/(s.mult*np.einsum('kii->k',r).real).sum()
+def H(a):return ct(a).swapaxes(-1,-2)
+def capper(kind,R):
+    n=R.shape[-1];e,v=np.linalg.eigh(R);A=(v*np.sqrt(e)[:,None])@H(v);Ai=(v/np.sqrt(e)[:,None])@H(v);mem={}
+    def clip(K):
+        u,g,w=np.linalg.svd(K);return (u*np.minimum(g,1))@w
+    def f(G):
+        out=G.copy();act=np.zeros(len(G),bool)
+        for j in range(len(G)):
+            K=Ai[j]@G[j]@A[j];g=np.linalg.norm(K,2)
+            if g<=1+1e-12:continue
+            act[j]=True
+            if kind=='shrink':X=K/g                                   # whole answer scaled
+            elif kind=='clip':X=clip(K)                               # nearest in the R-measure
+            elif kind=='nearest':                                     # nearest in energy, by ADMM (theirs: accelerated projection)
+                B=ct(v[j]).T@(G[j]@A[j]);d=e[j];sd=np.sqrt(d);rho=np.sqrt(d.max()*d.min());Z=clip(ct(v[j]).T@K@v[j]);BB=B@v[j]
+                Z,W=mem.get(j,(Z,0*Z))
+                for it in range(4000):
+                    Y=(sd[:,None]*BB+rho*(Z-W))/(d+rho)[:,None];Zn=clip(Y+W);W=W+Y-Zn;ch=np.linalg.norm(Zn-Z)+np.linalg.norm(Y-Zn);Z=Zn
+                    if ch<1e-9:break
+                mem[j]=(Z,W);X=v[j]@Z@ct(v[j]).T
+            elif kind=='page':                                        # page (9): G -> M G, least tr(E M)+tr(R M^-1), 0<M<=1, E=G R G^H
+                E=G[j]@R[j]@ct(G[j]).T;I=np.eye(n);M=mem.get(j,.5*I+0j);t=mem.get(-1-j,1.);sc=np.trace(R[j]).real;fo=lambda M:(np.trace(E@M)+np.trace(R[j]@np.linalg.inv(M))).real/sc;c=fo(M)
+                for it in range(3000):
+                    Mi=np.linalg.inv(M);g=(E-Mi@R[j]@Mi)/sc
+                    l,q=np.linalg.eigh(M);S=(q*np.sqrt(l))@ct(q).T;Si=(q/np.sqrt(l))@ct(q).T
+                    while True:                                         # projected step
+                        l1,q1=np.linalg.eigh(M-t*g);Mn=(q1*np.clip(l1,1e-9,1))@ct(q1).T;cn=fo(Mn)
+                        if cn<=c-1e-4*np.linalg.norm(Mn-M)**2/t or t<1e-14:break
+                        t*=.5
+                    d=np.linalg.norm(Mn-M);M=Mn;c=cn;t*=1.6
+                    if d<1e-9*max(1,t):break
+                mem[j]=M;mem[-1-j]=t;out[j]=M@G[j];continue
+            out[j]=A[j]@X@Ai[j]
+        return out,act
+    return f
+def march(s,R,T,J,cap='nearest',keep=(),h=True):
+    dt=T/J;L=np.array([s.L[k] for k in s.nud]);nk=len(L);n=s.n;G=np.broadcast_to(np.eye(n)+0j,(nk,n,n)).copy();h_=np.zeros_like(G);tr=np.einsum('kii->k',R).real
+    hr=(lambda a,G:s.hrate(a,G@R)) if h else (lambda a,G:0*G)
+    C=capper(cap,R) if cap else None;gl=s.trio(G,R);Yg=0*G;Yl=0*G;e=np.ones((J+1,nk));act=np.zeros((J+1,nk),bool);sn={};Gs={}
+    for t in range(1,J+1):
+        a=(t-1)*dt;f=lambda a,G,x:((L-x)@G,hr(a,G))
+        k1=f(a,G,h_);k2=f(a+dt/2,G+dt/2*k1[0],h_+dt/2*k1[1]);k3=f(a+dt/2,G+dt/2*k2[0],h_+dt/2*k2[1]);k4=f(a+dt,G+dt*k3[0],h_+dt*k3[1])
+        G=G+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);h_=h_+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])
+        if not np.isfinite(G).all() or abs(G).max()>1e8:return dict(broken=t*dt,e=e[:t],dt=dt)
+        if C:G,act[t]=C(G)
+        g=s.trio(G,R);Yg+=dt/2*(gl[0]+g[0]);Yl+=dt/2*(gl[1]+g[1]);gl=g;e[t]=np.einsum('kij,kjl,kil->k',G,R,ct(G)).real/tr
+        if t in keep:sn[t]=(Yg+Yl,h_.copy(),G.copy())
+    return dict(broken=0,Yg=Yg,Yl=Yl,h=h_,G=G,e=e,act=act,sn=sn,dt=dt)
+def lin(s,R):
+    a=np.array([s.L[k] for k in s.nud])@R;return a+H(a)
+def size(s,Y):return np.sqrt((s.mult*(abs(Y)**2).sum((1,2))).sum())
+def resid(s,R,Y,F):
+    l=lin(s,R);X=Y+H(Y);z=lambda A:(s.mult*np.sqrt((abs(A)**2).sum((1,2)))).sum();return z(l+X+F)/(z(l)+z(X)+z(F))
+def growth(s,h):return np.array([np.linalg.eigvals(s.L[k]-h[j]).real.max() for j,k in enumerate(s.nud)])
+def solve(s,R,F,T,J,cap='nearest',tol=1e-4,itmax=60,tau=2.,say=False,h=True):
+    from scipy.linalg import solve_sylvester
+    last=9
+    for i in range(itmax):
+        o=march(s,R,T,J,cap,h=h)
+        if o['broken']:return R,dict(ok=0,why='broken',**o)
+        r=resid(s,R,o['Yg']+o['Yl'],F)
+        if say:print('   round',i,f'{r:.2e} tau {tau:.2g}',flush=True)
+        if r<tol:return R,dict(ok=1,res=r,n=i+1,**o)
+        tau=tau*.5 if r>1.5*last else min(tau*1.6,1e3);last=r
+        while True:
+            Rn=[]
+            for j,k in enumerate(s.nud):
+                D=o['Yl'][j]@np.linalg.inv(R[j]);A=s.L[k]+D-np.eye(s.n)/2/tau;Q=o['Yg'][j]+ct(o['Yg'][j]).T+F[j]+R[j]/tau;Rn.append(solve_sylvester(A,ct(A).T,-Q))
+            Rn=np.array(Rn);Rn=(Rn+H(Rn))/2
+            if np.linalg.eigvalsh(Rn).min()>0:break
+            tau*=.5
+        R=Rn
+    return R,dict(ok=0,why='rounds',res=r,**o)

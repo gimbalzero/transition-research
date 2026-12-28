@@ -1,0 +1,8 @@
+['T1', '5', '.005', '.3', '30', '.15', '60', '44'] waves [(0, 1), (1, 0), (1, 1), (2, 0), (3, 0)] heights 44
+ solved 1 None residual 0.00028367449682286153 rounds 38 511 s
+  age 15: Y less Y(4T) 2.27e-10 | e 4.1e-06 0.00017 3.9e-09 2.4e-08 7.1e-11 | growth -0.45 -0.15 -0.68 -0.42 -0.61
+  age 30: Y less Y(4T) 0.00e+00 | e 6.6e-12 1.8e-06 5.6e-18 8.3e-14 8e-19 | growth -0.44 -0.15 -0.68 -0.42 -0.61
+  age 60: Y less Y(4T) 0.00e+00 | e 1.8e-23 2e-10 1.1e-35 1.1e-24 1.1e-34 | growth -0.44 -0.15 -0.68 -0.42 -0.61
+  age 90: Y less Y(4T) 0.00e+00 | e 4.7e-35 2.3e-14 2.1e-53 1.4e-35 1.4e-50 | growth -0.44 -0.15 -0.68 -0.42 -0.61
+  age 120: Y less Y(4T) 0.00e+00 | e 1.2e-46 2.6e-18 4.1e-71 1.8e-46 1.9e-66 | growth -0.44 -0.15 -0.68 -0.42 -0.61
+  main flow larger [True, False, True, False, False] residual at T,4T 2.8e-04 2.8e-04 cap acts in last quarter 0 0 0 0 0 572 s

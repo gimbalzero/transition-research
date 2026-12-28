@@ -1,0 +1,12 @@
+"""nets where a whole trio could be held.  trio.py net N nu T0 : own solve from state I-like start, then readings at T,2T"""
+import sys,time;from own import *
+f=lambda v:' '.join(f'{x:.2g}' for x in v)
+nm,N,nu,P,T,dt=sys.argv[1],int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6]);mr=int(sys.argv[7]) if len(sys.argv)>7 else 45
+s=Net(nm,N,nu,M=int(sys.argv[8]) if len(sys.argv)>8 else 60);F=s.F(P);t0=time.time();R=s.F(6.);J=int(round(T/dt))
+print(sys.argv[1:],'waves',s.nud,'heights',s.M)
+R,o=solve(s,R,F,T,J,'nearest',tol=3e-4,itmax=mr,tau=2.);print(' solved',o['ok'],o.get('why'),'residual',o.get('res'),'rounds',o.get('n'),round(time.time()-t0),'s',flush=True)
+np.savez(f'st_{nm}_{N}_{nu}_{P}.npz',R=R,T=T,dt=dt)
+if o['broken']:sys.exit()
+o=march(s,R,4*T,4*J,'nearest',keep=(J//2,J,2*J,3*J,4*J));q=o['sn'];Y=q[4*J][0]
+for a in (J//2,J,2*J,3*J,4*J):print(f"  age {a*dt:.4g}: Y less Y(4T) {size(s,q[a][0]-Y)/size(s,Y):.2e} | e",f(o['e'][a]),'| growth',f(growth(s,q[a][1])),flush=True)
+P_=2*np.array([np.trace((s.L[k]-s.Lv[k])@R[j]).real for j,k in enumerate(s.nud)]);print('  main flow larger',[bool(x) for x in P_>np.einsum('kii->k',F).real],'residual at T,4T',f"{resid(s,R,q[J][0],F):.1e} {resid(s,R,Y,F):.1e}",'cap acts in last quarter',f(o['act'][3*J:].mean(0)),round(time.time()-t0),'s')

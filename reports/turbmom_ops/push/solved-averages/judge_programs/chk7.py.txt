@@ -1,0 +1,18 @@
+"""nets with (1,0),(2,0),(3,0): (a) which motions exchange at all among waves along the stream; (b) made-up sheared state, R given"""
+from own import *
+from scipy.linalg import expm
+f=lambda v:' '.join(f'{x:.2g}' for x in v)
+s=Net('T1',5,.002,M=48);N=5;A=s.N3[((3,0),(1,0),(2,0))];nm='ps'
+for a in (0,1):
+  for b in (0,1):
+    for c in (0,1):print('trio (3,0)=(1,0)+(2,0), motions',nm[a]+nm[b]+nm[c],'(p in plane, s spanwise): size of N',f"{np.linalg.norm(A[a*N:a*N+N,b*N:b*N+N,c*N:c*N+N]):.1e}")
+def II(s,E=6.):
+    R=[]
+    for k in s.nud:
+        k2=s.k[k][0]**2+s.k[k][1]**2;Lp=s.Lv[k]/s.nu;r=k2*np.exp(-k2/2)*expm(.025*(Lp+H(Lp)));r=r*(3 if s.k[k][0]==0 else 1);S=expm(.8*(s.L[k]-s.Lv[k]));r=S@r@H(S);R.append((r+H(r))/2)
+    R=np.array(R);return R*E/(s.mult*np.einsum('kii->k',R).real).sum()
+R=II(s);J=640;o=march(s,R,96,J,'nearest',keep=(80,160,320,480,640));Y=o['sn'][640][0]
+print('waves',s.nud)
+for a in (80,160,320,480,640):
+    X=o['sn'][a][2];w=np.einsum('kij,kjl,kil->ki',X,R,ct(X)).real
+    print('made-up sheared state, nu .002, age',a*96/J,'Y less Y(96)',f"{size(s,o['sn'][a][0]-Y)/size(s,Y):.2e}",'e',f(o['e'][a]),'spanwise share',f(w[:,N:].sum(1)/w.sum(1)),'growth',f(growth(s,o['sn'][a][1])),flush=True)

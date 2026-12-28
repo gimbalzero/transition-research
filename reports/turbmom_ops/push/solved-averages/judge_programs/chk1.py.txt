@@ -1,0 +1,8 @@
+import sys,time;from own import *
+H0='/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/out/'
+f=lambda v:' '.join(f'{x:.2g}' for x in v)
+for a,T,J in (('N1_4_0.002_I_0.3_00',18,360),('N1_4_0.002_I_0.3_00',18,720),('N1_5_0.005_I_0.3_00',72,720),('N1_5_0.005_I_0.3_00',72,1440)):
+    b=a.split('_');z=np.load(H0+a+'.npz');R=z['R'];t0=time.time();s=Net(b[0],int(b[1]),float(b[2]));F=s.F(float(b[4]));tb=time.time()-t0
+    o=march(s,R,T,J,'nearest',keep=(J//2,J));Y=o['Yg']+o['Yl'];t=np.einsum('kii->k',Y).real
+    print(a,'dt',T/J,'build',round(tb,1),'sec',round(time.time()-t0,1),'| residual of their R in my program',f'{resid(s,R,Y,F):.1e}','energy sum',f'{abs((s.mult*t).sum())/(s.mult*abs(t)).sum():.0e}','smallest eig/trace',f([np.linalg.eigvalsh(r)[0]/np.trace(r).real for r in R]),'waves of nud',s.nud)
+    print('   e at end',f(o['e'][-1]),'at half',f(o['e'][J//2]),'growth',f(growth(s,o['h'])),'L alone',f(growth(s,0*o['h'])),'cY',f"{size(s,o['sn'][J//2][0]-Y)/size(s,Y):.1e}",'cap acts',f(o['act'][J//2:].mean(0)),flush=True)

@@ -1,0 +1,12 @@
+age 30.0 Y less Y(90) 1.1e-14 e 9e-09 7.2e-13 0.039 1.1e-15 0.0016 0.0018 spanwise share of the rest 0.97 0.97 1 0.72 1 1 size of trio terms now over at age 0 8.2e-15
+age 45.0 Y less Y(90) 1.4e-30 e 7.6e-13 5.2e-19 0.039 1.9e-22 0.025 0.01 spanwise share of the rest 0.97 0.98 1 0.72 1 1 size of trio terms now over at age 0 9.7e-21
+age 60.0 Y less Y(90) 1.2e-30 e 6.8e-17 3.9e-25 0.039 4e-29 0.042 0.025 spanwise share of the rest 0.97 0.98 1 0.72 1 1 size of trio terms now over at age 0 7.2e-26
+age 90.0 Y less Y(90) 0.0e+00 e 1.3e-24 7.1e-37 0.039 5.7e-42 0.042 0.025 spanwise share of the rest 0.96 0.95 1 0.72 1 1 size of trio terms now over at age 0 1.1e-30
+(0, 1) growth -0.29
+(0, 2) growth -0.45
+(1, 0) growth in plane / spanwise block -0.86 0.089
+(1, 1) growth -0.49
+(2, 0) growth in plane / spanwise block -1.4 0.14
+(3, 0) growth in plane / spanwise block -2.2 0.24
+residual here 1.0e-03 energy sum 1e-16 smallest eigenvalue/trace 0.0019 0.002 0.0082 0.0047 0.0046 0.0026
+main flow larger in sum True waves [np.True_, np.True_, np.False_, np.True_, np.False_, np.False_] counted with mirrors 8 of 14

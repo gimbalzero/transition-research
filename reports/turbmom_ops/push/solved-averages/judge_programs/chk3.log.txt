@@ -1,0 +1,26 @@
+wave (0, 2) trace of L R + mirror over 2tr R 0.071282643810659 its eigenvalues over tr R -0.197 -0.175 -0.0146 -0.0129 0.222 0.32 | X+F eigenvalues -0.32 -0.222 0.0129 0.0146 0.175 0.197
+   (0, 1) top eigenvalue of L R + mirror over tr R 0.16 trace -0.029
+   (0, 2) top eigenvalue of L R + mirror over tr R 0.32 trace 0.14
+   (1, 0) top eigenvalue of L R + mirror over tr R 0.068 trace -0.078
+   (1, 1) top eigenvalue of L R + mirror over tr R 0.17 trace -0.019
+memory off, cap nearest dt 0.5 survivors of (0,2) at 100,200,300,400: [np.float64(0.3845), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844)]
+memory off, cap nearest dt 0.125 survivors of (0,2) at 100,200,300,400: [np.float64(0.3845), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844)]
+memory off, cap clip dt 0.5 survivors of (0,2) at 100,200,300,400: [np.float64(0.1767), np.float64(0.0105), np.float64(0.0005), np.float64(0.0)]
+memory off, cap clip dt 0.125 survivors of (0,2) at 100,200,300,400: [np.float64(0.1762), np.float64(0.0104), np.float64(0.0005), np.float64(0.0)]
+memory off, cap shrink dt 0.5 survivors of (0,2) at 100,200,300,400: [np.float64(0.0838), np.float64(0.0043), np.float64(0.0002), np.float64(0.0)]
+memory off, cap shrink dt 0.125 survivors of (0,2) at 100,200,300,400: [np.float64(0.0838), np.float64(0.0043), np.float64(0.0002), np.float64(0.0)]
+memory off, cap page dt 0.5 survivors of (0,2) at 100,200,300,400: [np.float64(0.244), np.float64(0.2054), np.float64(0.1721), np.float64(0.1289)]
+memory off, cap page dt 0.125 survivors of (0,2) at 100,200,300,400: [np.float64(0.245), np.float64(0.1875), np.float64(0.1834), np.float64(0.1781)]
+memory off, cap None dt 0.5 survivors of (0,2) at 100,200,300,400: [np.float64(21.4547), np.float64(1.1062), np.float64(0.059), np.float64(0.0039)]
+memory off, cap None dt 0.125 survivors of (0,2) at 100,200,300,400: [np.float64(21.4547), np.float64(1.1062), np.float64(0.059), np.float64(0.0039)]
+start I against II N1_3_0.02 1.5e-06
+start I against II N1_4_0.02 7.8e-07
+start I against II N1_3_0.00 9.3e-04
+start I against II N1_4_0.00 1.3e-03
+start I against II N2_3_0.02 1.6e-06
+start I against II N2_4_0.02 7.9e-06
+N1_4_0.002_I_0.3_00 its own dt 0.039473684210526314 residual in my program ['dt 0.0197: 2.2e-03', 'dt 0.0395: 1.8e-03']
+N1_4_0.002_I_0.3_10 its own dt 0.019736842105263157 residual in my program ['dt 0.0197: 4.8e-04', 'dt 0.0395: 2.3e-04']
+N1_4_0.0002_I_0.3_00 its own dt 0.0031646501509544405 residual in my program ['dt 0.00158: 2.7e-03', 'dt 0.00316: 2.7e-03']
+N1_4_0.0002_I_0.3_10 its own dt 0.0015823250754772203 residual in my program ['dt 0.00158: 6.8e-04', 'dt 0.00316: 6.4e-04']
+N1_5_0.005_I_0.3_10 its own dt 0.0625 residual in my program ['dt 0.0625: 1.2e-04', 'dt 0.125: 1.4e-03']

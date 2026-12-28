@@ -1,0 +1,22 @@
+"""(a) memory off, cap on, N1 3 motions .002, wave (0,2): held with other caps too?  (b) saved states compared (c) residual of the half-step states, own program, step to 0"""
+from own import *
+H0='/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/out/';f=lambda v:' '.join(f'{x:.3g}' for x in v);g=lambda a:np.load(H0+a+'.npz')
+R=g('N1_3_0.002_I_0.3_00')['R'];s=Net('N1',3,.002,h=False);F=s.F(.3)
+X=-(lin(s,R)+F);j=1;print('wave',s.nud[j],'trace of L R + mirror over 2tr R',np.trace(lin(s,R)[j]).real/2/np.trace(R[j]).real,'its eigenvalues over tr R',f(np.linalg.eigvalsh(lin(s,R)[j])/np.trace(R[j]).real),'| X+F eigenvalues',f(np.linalg.eigvalsh((X+F)[j])/np.trace(R[j]).real),flush=True)
+for k,i in enumerate(s.nud):print('  ',i,'top eigenvalue of L R + mirror over tr R',f"{np.linalg.eigvalsh(lin(s,R)[k])[-1]/np.trace(R[k]).real:.2g}",'trace',f"{np.trace(lin(s,R)[k]).real/np.trace(R[k]).real:.2g}")
+from scipy.linalg import expm
+for cap in ('nearest','clip','shrink','page',None):
+  for dt in (.5,.125):
+    T=400.;C=capper(cap,R) if cap else None;P=np.array([expm(dt*s.L[k]) for k in s.nud]);G=np.broadcast_to(np.eye(6)+0j,P.shape).copy();out=[]
+    for t in range(1,int(T/dt)+1):
+        G=P@G
+        if C:G,_=C(G)
+        if t%int(100/dt)==0:out.append(round((np.einsum('ij,jl,il->',G[j],R[j],ct(G[j]))/np.trace(R[j])).real,4))
+    print('memory off, cap',cap,'dt',dt,'survivors of (0,2) at 100,200,300,400:',out,flush=True)
+d=lambda a,b,m:np.sqrt((m*(abs(a-b)**2).sum((1,2))).sum()/(m*(abs(b)**2).sum((1,2))).sum())
+for a,b in (('N1_3_0.02_I_0.03_00','N1_3_0.02_II_0.03_00'),('N1_4_0.02_I_0.03_00','N1_4_0.02_II_0.03_00'),('N1_3_0.002_I_0.3_00','N1_3_0.002_II_0.3_00'),('N1_4_0.002_I_0.3_00','N1_4_0.002_II_0.3_00'),('N2_3_0.02_I_0.03_00','N2_3_0.02_II_0.03_00'),('N2_4_0.02_I_0.03_00','N2_4_0.02_II_0.03_00')):
+    m=Net(a[:2],3,.02,h=False).mult;print('start I against II',a[:9],f'{d(g(a)["R"],g(b)["R"],m):.1e}')
+for a in ('N1_4_0.002_I_0.3_00','N1_4_0.002_I_0.3_10','N1_4_0.0002_I_0.3_00','N1_4_0.0002_I_0.3_10','N1_5_0.005_I_0.3_10'):
+    z=g(a);b=a.split('_');s=Net(b[0],int(b[1]),float(b[2]),M=48);T=float(z['T']);r=[];
+    for q in (1,.5):o=march(s,z['R'],T,int(round(T/float(z['dt'])*q)) if a[-2]=='1' else int(round(T/float(z['dt'])*2*q)),'nearest');r.append(f"dt {o['dt']:.3g}: {resid(s,z['R'],o['Yg']+o['Yl'],s.F(.3)):.1e}")
+    print(a,'its own dt',float(z['dt']),'residual in my program',r,flush=True)

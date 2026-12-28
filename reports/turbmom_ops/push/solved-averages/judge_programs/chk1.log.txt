@@ -1,0 +1,8 @@
+N1_4_0.002_I_0.3_00 dt 0.05 build 0.2 sec 22.0 | residual of their R in my program 1.6e-03 energy sum 3e-15 smallest eig/trace 0.075 0.063 0.082 0.07 waves of nud [(0, 1), (0, 2), (1, 0), (1, 1)]
+   e at end 6.5e-17 1.2e-17 1.2e-41 3.9e-40 at half 5.7e-09 2.8e-09 3.9e-21 3.6e-20 growth -1 -1.1 -2.6 -2.5 L alone -0.0069 -0.013 -0.012 -0.014 cY 3.1e-16 cap acts 0 0 0 0
+N1_4_0.002_I_0.3_00 dt 0.025 build 0.1 sec 47.5 | residual of their R in my program 2.1e-03 energy sum 1e-14 smallest eig/trace 0.075 0.063 0.082 0.07 waves of nud [(0, 1), (0, 2), (1, 0), (1, 1)]
+   e at end 6.6e-17 1.2e-17 1.2e-41 3.8e-40 at half 5.7e-09 2.8e-09 3.9e-21 3.5e-20 growth -1 -1.1 -2.6 -2.5 L alone -0.0069 -0.013 -0.012 -0.014 cY 2.8e-16 cap acts 0 0 0 0
+N1_5_0.005_I_0.3_00 dt 0.1 build 0.3 sec 88.5 | residual of their R in my program 8.1e-04 energy sum 1e-15 smallest eig/trace 0.0058 0.0058 0.012 0.0094 waves of nud [(0, 1), (0, 2), (1, 0), (1, 1)]
+   e at end 9.5e-18 5.2e-16 0.069 1.7e-14 at half 1.5e-09 8.6e-09 0.069 6e-09 growth -0.27 -0.24 0.42 -0.18 L alone -0.017 -0.032 -0.045 -0.05 cY 3.2e-11 cap acts 0 0 1 0
+N1_5_0.005_I_0.3_00 dt 0.05 build 0.3 sec 244.3 | residual of their R in my program 1.9e-03 energy sum 3e-15 smallest eig/trace 0.0058 0.0058 0.012 0.0094 waves of nud [(0, 1), (0, 2), (1, 0), (1, 1)]
+   e at end 9.4e-18 4.8e-16 0.069 1.5e-14 at half 1.5e-09 8.3e-09 0.069 5.7e-09 growth -0.27 -0.24 0.42 -0.18 L alone -0.017 -0.032 -0.045 -0.05 cY 3.0e-11 cap acts 0 0 1 0

@@ -1,0 +1,21 @@
+"""held cell: the hand condition with turning; other caps, R given and R solved anew; h or L that feeds"""
+import sys,time;from own import *
+H0='/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/out/';f=lambda v:' '.join(f'{x:.2g}' for x in v)
+def held(s,R,o,j):
+    e,v=np.linalg.eigh(R[j]);A=(v*np.sqrt(e))@H(v);X=o['G'][j]@A;u,g,w=np.linalg.svd(X);x=u[:,0]*g[0];Ri=np.linalg.inv(R[j]);M=s.L[s.nud[j]]-o['h'][j]
+    a=np.stack([Ri@x,-1j*x],1);y=M@x;c=np.linalg.lstsq(np.concatenate([a.real,a.imag]),np.concatenate([y.real,y.imag]),rcond=None)[0]
+    print('    held answer: singular values',f(g[:3]/g[0]),'x^H R^-1 x',round(ct(x)@Ri@x and (ct(x)@Ri@x).real,4),'level',round((ct(x)@x).real/e.sum(),4),f'| (L-h)x = (w/R - i om)x with w/tr R {c[0]/e.sum():.4g} om {c[1]:.4g}, miss {np.linalg.norm(a@c-y)/np.linalg.norm(y):.1e}; without om miss {np.linalg.norm(a[:,0]*c[0]-y)/np.linalg.norm(y):.2f}')
+    q=lambda B:(ct(x)@B@x).real/(ct(x)@x).real;print('    rate of |x|^2/2 from viscosity, main flow, h:',f([q(s.Lv[s.nud[j]]),q(s.L[s.nud[j]]-s.Lv[s.nud[j]]),-q(o['h'][j])]))
+    MR=M@R[j];l=np.linalg.eigvals(MR);print('    eigenvalues of (L-h)R/tr R with positive real part',np.round(l[l.real>0]/e.sum(),4),'top of its mirror sum',f'{np.linalg.eigvalsh(MR+H(MR))[-1]/e.sum():.2g}')
+if __name__=='__main__':
+    for a,T,J in (('N1_5_0.005_I_0.3_10',72,720),('N2_5_0.005_I_0.3_10',54,540)):
+        b=a.split('_');z=np.load(H0+a+'.npz');R0=z['R'];s=Net(b[0],5,.005);F=s.F(.3)
+        for cap in ('nearest','clip','shrink','page'):
+            t0=time.time();o=march(s,R0,T,J,cap,keep=(J//2,));Y=o['Yg']+o['Yl']
+            print(a,cap,'R given: e at T/2, T',f(o['e'][J//2]),';',f(o['e'][-1]),'growth',f(growth(s,o['h'])),'cY',f"{size(s,o['sn'][J//2][0]-Y)/size(s,Y):.1e}",'residual',f'{resid(s,R0,Y,F):.1e}',round(time.time()-t0),'s',flush=True)
+            if cap!='page':held(s,R0,o,2)
+        o=march(s,R0,40,400,None);print(a,'no cap:','broken at' if o['broken'] else 'e',o['broken'] or f(o['e'][-1]),flush=True)
+        for cap in ('clip','shrink','page'):
+            t0=time.time();R,o=solve(s,R0,F,T/2,J//4,cap,tol=1e-3,itmax=14,tau=20.)
+            if not o['ok']:print('  solved anew',cap,'no:',o['why'],o.get('res'));continue
+            o2=march(s,R,T,J//2,cap,keep=(J//4,));Y=o2['Yg']+o2['Yl'];print('  solved anew with',cap,'rounds',o['n'],'R moved',f'{size(s,R-R0)/size(s,R0):.3f}','e',f(o2['e'][-1]),'growth',f(growth(s,o2['h'])),'cY',f"{size(s,o2['sn'][J//4][0]-Y)/size(s,Y):.1e}",'residual',f'{resid(s,R,Y,F):.1e}',round(time.time()-t0),'s',flush=True)

@@ -1,0 +1,15 @@
+N1_5_0.005_I_0.3_10 nearest R given: e at T/2, T 1.5e-09 8.4e-09 0.068 5e-09 ; 8.9e-18 5e-16 0.068 1.2e-14 growth -0.27 -0.24 0.42 -0.18 cY 2.8e-11 residual 8.3e-04 41 s
+    held answer: singular values 1 0.99 2.4e-11 x^H R^-1 x 1.0 level 0.0347 | (L-h)x = (w/R - i om)x with w/tr R 0.01299 om 1.19, miss 9.7e-03; without om miss 0.94
+    rate of |x|^2/2 from viscosity, main flow, h: -0.07 -3.9e-17 0.44
+    eigenvalues of (L-h)R/tr R with positive real part [0.0079-0.0464j] top of its mirror sum 0.047
+N1_5_0.005_I_0.3_10 clip R given: e at T/2, T 7.2e-10 3e-09 0.029 3.5e-10 ; 1.9e-18 5.7e-17 0.061 1.8e-17 growth -0.28 -0.25 0.27 -0.23 cY 1.9e-12 residual 4.9e-02 38 s
+    held answer: singular values 1 0.93 9.3e-12 x^H R^-1 x 1.0 level 0.0327 | (L-h)x = (w/R - i om)x with w/tr R 0.002042 om 1.619, miss 1.7e-02; without om miss 1.00
+    rate of |x|^2/2 from viscosity, main flow, h: -0.09 4.8e-17 0.16
+    eigenvalues of (L-h)R/tr R with positive real part [0.0008-0.0466j] top of its mirror sum 0.032
+N1_5_0.005_I_0.3_10 shrink R given: e at T/2, T 2.3e-10 1.9e-10 0.031 6.2e-11 ; 1.6e-19 3.7e-19 0.031 3.1e-19 growth -0.3 -0.29 0.16 -0.27 cY 4.7e-13 residual 1.3e-01 37 s
+    held answer: singular values 1 9.6e-08 1.7e-15 x^H R^-1 x 1.0 level 0.0309 | (L-h)x = (w/R - i om)x with w/tr R 0.003492 om 1.189, miss 7.5e-02; without om miss 0.99
+    rate of |x|^2/2 from viscosity, main flow, h: -0.079 -2.5e-17 0.24
+    eigenvalues of (L-h)R/tr R with positive real part [] top of its mirror sum 0.022
+N1_5_0.005_I_0.3_10 page R given: e at T/2, T 2.8e-09 1.3e-08 0.036 6.4e-09 ; 5.2e-17 1.6e-15 0.053 2.1e-14 growth -0.25 -0.23 0.44 -0.18 cY 1.1e-11 residual 8.5e-03 44 s
+N1_5_0.005_I_0.3_10 no cap: broken at 21.6
+  solved anew clip no: rounds 0.004723911060931739

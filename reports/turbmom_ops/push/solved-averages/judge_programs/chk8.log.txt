@@ -1,0 +1,1 @@
+shrink, step .1: ok 1 res 4.4e-04 e at 30,60,90 ['5.5e-10 4.7e-10 2.3e-05 1.2e-15', '7.2e-19 4.9e-18 1.3e-06 2e-29', '9.6e-28 5.1e-26 7.6e-08 3.3e-43'] growth -0.34 -0.31 -0.047 -0.53 smallest eigenvalue of R > 0 True 527 s

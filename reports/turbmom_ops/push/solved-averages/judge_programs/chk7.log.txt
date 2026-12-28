@@ -1,0 +1,14 @@
+trio (3,0)=(1,0)+(2,0), motions ppp (p in plane, s spanwise): size of N 7.0e+00
+trio (3,0)=(1,0)+(2,0), motions pps (p in plane, s spanwise): size of N 0.0e+00
+trio (3,0)=(1,0)+(2,0), motions psp (p in plane, s spanwise): size of N 0.0e+00
+trio (3,0)=(1,0)+(2,0), motions pss (p in plane, s spanwise): size of N 0.0e+00
+trio (3,0)=(1,0)+(2,0), motions spp (p in plane, s spanwise): size of N 0.0e+00
+trio (3,0)=(1,0)+(2,0), motions sps (p in plane, s spanwise): size of N 4.2e+00
+trio (3,0)=(1,0)+(2,0), motions ssp (p in plane, s spanwise): size of N 4.6e+00
+trio (3,0)=(1,0)+(2,0), motions sss (p in plane, s spanwise): size of N 0.0e+00
+waves [(0, 1), (1, 0), (1, 1), (2, 0), (3, 0)]
+made-up sheared state, nu .002, age 12.0 Y less Y(96) 7.54e-09 e 3.7e-06 0.0013 2.9e-06 9e-06 8.1e-07 spanwise share 0.91 1 0.81 1 1 growth -0.47 -0.19 -0.4 -0.32 -0.38
+made-up sheared state, nu .002, age 24.0 Y less Y(96) 1.20e-14 e 1.3e-11 1.4e-05 1.4e-10 1.9e-09 2.8e-11 spanwise share 0.57 1 0.82 1 1 growth -0.47 -0.19 -0.4 -0.32 -0.39
+made-up sheared state, nu .002, age 48.0 Y less Y(96) 0.00e+00 e 3.8e-21 1.6e-09 5.1e-19 2.8e-16 2.3e-19 spanwise share 0.96 1 0.82 1 1 growth -0.47 -0.19 -0.4 -0.32 -0.39
+made-up sheared state, nu .002, age 72.0 Y less Y(96) 0.00e+00 e 2.5e-31 1.9e-13 1.9e-27 5.5e-23 1.9e-27 spanwise share 0.9 1 0.82 1 1 growth -0.47 -0.19 -0.4 -0.32 -0.39
+made-up sheared state, nu .002, age 96.0 Y less Y(96) 0.00e+00 e 1.6e-41 2.2e-17 7.1e-36 1e-29 1.7e-35 spanwise share 0.26 1 0.82 1 1 growth -0.47 -0.19 -0.4 -0.32 -0.39

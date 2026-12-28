@@ -1,5 +1,11 @@
 EXAMINER REPORT  mode=EXAMINE (after LINE)  commit=4550e14714dfb2dd144052e441ab85c37282fc7c
 # Does the memory end when the averages solve the closure's own steady energy equation? (Heilwig, 28 December 2026)
+**JUDGED (Kordula, `judge/push_solved_averages_audit.md`, 28 December 2026): UPHELD WITH LIMITS.** The solved states and the held wave are real, found by a second program. These words replace the text below, which stays as written:
+- Result: "The memory ends with 3 and 4 motions, and with 5 at .002. It doesn't with 5 at .005 (both nets) and 6 at .002 (N1): there h feeds a wave of pure spanwise velocity, and the cap holds it. 'A solved state surely ends its memory' is refuted for this closure. By the letter, for 3 and 4 motions, form 1 is ALIVE."
+- Section 1: "In these nets at most one wave is held, and it forms no trio with itself." The state's own change at 2T and 4T wasn't measured.
+- Section 3: "The cap can feed (known: `judge/memory_under_the_cap_derivation.md`; here seen between walls). Only with caps that measure change in energy; in the R-measure the same wave dies." "(L - h) x = (w R^-1 - i om) x, w > 0, om the turning of the wave." "The cap alone can hold only a wave that hands on energy in some direction; the wave as a whole may be fed."
+- Section 6: row 2 "refuted; three cells, two nets, two steps; the end depends on the cap too"; row 3 "holds in every solved cell, not in general". "Nets with (1,0), (2,0), (3,0): a judge's solve with 6 motions holds all three, and the exchange still settles, since three spanwise legs exchange nothing."
+
 **Closure on small nets, mean shear held fixed; no flow of the benchmark. Lines hashed 22:36:46 UTC (4d1323bd...), first march after that, no line changed.**
 
 **Result.** Steady states exist, and **their exchange needs no last age**: beyond 8 lifetimes it changes by less than 1e-9, the state not at all. The memory itself ends in every cell with 3 and 4 motions, **but not surely**: with 5 motions at nu .005 (both nets) and 6 at .002 (N1) one wave, (1,0), is held up by the cap for ever. By the letter of my lines form 1 is ALIVE. **That letter must not be quoted alone**: the lines ask for 3 and 4 motions, and the failure comes with more.

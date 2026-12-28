@@ -1,0 +1,4 @@
+solved anew with clip ok 1 res 8.6e-04 rounds 23 R moved 0.205 e at 30, 60 6.4e-09 1.8e-08 0.027 2.9e-11 ; 7.2e-17 8.4e-16 0.027 6.5e-20 growth -0.3 -0.28 0.19 -0.33 change of Y 1.9e-12 449 s
+solved anew with shrink ok 1 res 8.8e-04 rounds 34 R moved 0.513 e at 30, 60 5.7e-10 5e-10 2.1e-05 1.1e-15 ; 7.8e-19 5.4e-18 1.2e-06 1.7e-29 growth -0.34 -0.31 -0.048 -0.53 change of Y 1.1e-15 601 s
+solved anew with page ok 0 res 2.2e-02 rounds None R moved 0.010 e at 30, 60 6.6e-08 2.4e-07 0.12 3.5e-08 ; 1.7e-13 5.3e-12 0.068 4.2e-13 growth -0.2 -0.16 0.42 -0.19 change of Y 7.3e-10 675 s
+own solve from start I, nearest: ok 1 res 2.8e-04 distance from the saved state 0.0074 e 4e-08 1.5e-07 0.069 5.8e-08 growth -0.28 -0.25 0.43 -0.17 713 s

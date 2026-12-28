@@ -1,0 +1,7 @@
+page map, second solver, memory off, dt 0.5 [0.3889, 0.3845, 0.3844, 0.3844, 0.3844, 0.3844, 0.3844, 0.3844] top of G R G^H - R over tr R -6e-17 steps 0
+page map, second solver, memory off, dt 0.25 [0.389, 0.3845, 0.3844, 0.3844, 0.3844, 0.3844, 0.3844, 0.3844] top of G R G^H - R over tr R 3e-16 steps 0
+N1_4_0.002_I_0.3_00 memory off, nearest cap, age 800: survivors [0.1643 0.37   0.     0.    ] | net handed on (trace of L R + mirror over tr R) [-0.036   0.1908 -0.1234 -0.0197] without stirring counted; top eigenvalue [0.101 0.215 0.062 0.133]
+N1_5_0.002_I_0.3_00 memory off, nearest cap, age 800: survivors [0.3309 0.4002 0.     0.1261] | net handed on (trace of L R + mirror over tr R) [-0.0415  0.2138 -0.1765 -0.0191] without stirring counted; top eigenvalue [0.074 0.181 0.065 0.115]
+N1_5_0.005_I_0.3_00 memory off, nearest cap, age 800: survivors [0.4564 0.6657 0.     0.    ] | net handed on (trace of L R + mirror over tr R) [-0.0565  0.3414 -0.4278 -0.0754] without stirring counted; top eigenvalue [ 0.12   0.296 -0.002  0.093]
+N1_6_0.002_I_0.3_00 memory off, nearest cap, age 800: survivors [0.3311 0.4152 0.     0.    ] | net handed on (trace of L R + mirror over tr R) [-0.0541  0.2112 -0.2189 -0.0124] without stirring counted; top eigenvalue [0.077 0.18  0.061 0.119]
+N2_5_0.005_I_0.3_00 memory off, nearest cap, age 800: survivors [0.1877 0.4589 0.     0.     0.2437] | net handed on (trace of L R + mirror over tr R) [-0.1668  0.2049 -0.4869 -0.1142  0.2603] without stirring counted; top eigenvalue [0.094 0.244 0.026 0.098 0.25 ]

@@ -1,0 +1,6 @@
+"""'whole answer scaled' cap solved anew at a finer step, N1 5 motions .005"""
+import time;from own import *
+f=lambda v:' '.join(f'{x:.2g}' for x in v);H0='/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/out/'
+R0=np.load(H0+'N1_5_0.005_I_0.3_10.npz')['R'];s=Net('N1',5,.005,M=48);F=s.F(.3);t0=time.time()
+R,o=solve(s,R0,F,30,300,'shrink',tol=5e-4,itmax=45,tau=10.);o2=march(s,R,90,900,'shrink',keep=(300,600));Y=o2['Yg']+o2['Yl']
+print('shrink, step .1: ok',o['ok'],f"res {o['res']:.1e}",'e at 30,60,90',[f(o2['e'][i]) for i in (300,600,900)],'growth',f(growth(s,o2['h'])),'smallest eigenvalue of R > 0',bool(np.linalg.eigvalsh(R).min()>0),round(time.time()-t0),'s')

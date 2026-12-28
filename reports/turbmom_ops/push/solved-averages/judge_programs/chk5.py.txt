@@ -1,0 +1,7 @@
+"""what the held answer is made of; other start and own solve on N1 5 .005; readings by heights"""
+from own import *
+H0='/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/out/'
+for a in ('N1_5_0.005_I_0.3_10','N1_6_0.002_I_0.3_10','N2_5_0.005_I_0.3_10'):
+    b=a.split('_');z=np.load(H0+a+'.npz');R=z['R'];s=Net(b[0],int(b[1]),float(b[2]),M=96 if b[1]=='5' else 80);T=float(z['T']);o=march(s,R,T,int(T/.1));j=2;N=s.N
+    X=o['G'][j]@R[j]@ct(o['G'][j]).T;print(a,'heights',s.M,'e',np.round(o['e'][-1],4),'growth',np.round(growth(s,o['h']),3),'residual',f"{resid(s,R,o['Yg']+o['Yl'],s.F(.3)):.1e}",'| share of spanwise-velocity motions in the held rest',round(np.trace(X[N:,N:]).real/np.trace(X).real,6),
+      'growth of L-h on the spanwise block, on the other',[round(np.linalg.eigvals((s.L[(1,0)]-o['h'][j])[q,q]).real.max(),3) for q in (slice(N,None),slice(0,N))],'coupling of blocks in h',f"{np.linalg.norm(o['h'][j][:N,N:])/np.linalg.norm(o['h'][j]):.1e}",flush=True)
