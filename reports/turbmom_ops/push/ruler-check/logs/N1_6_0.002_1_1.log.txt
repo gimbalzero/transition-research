@@ -1,2 +1,4 @@
   look 0: T 12 step 0.125 res 6.9e-04 None lifetimes 3.8 3.5 1.9 2.2 held [(1, 0)] sec 64
   look 1: T 60 step 0.117 res 9.7e-06 None lifetimes 3.8 3.5 1.9 2.2 held [(1, 0)] sec 183
+N1 N6 nu 0.002 ruler 1  step 0.1172 T 60 | residual T 9.7e-06 4T 9.7e-06 | least eig R 6.1e-02 energy sum 8e-15 | main flow larger in sum True
+  waves [(0, 1), (0, 2), (1, 0), (1, 1)] | e at 4T 1.5e-68 2.8e-45 0.061 3.4e-45 | held [(1, 0)] | growth -0.32 -0.21 0.58 -0.2 | share of ages with the limit at work, by wave 0.018 0.027 0.8 0.018, last such age in lifetimes 0.28, 0.47, 32, 0.47 | marches 45 sec 191

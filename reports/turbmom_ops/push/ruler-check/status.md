@@ -1,1 +1,1 @@
-Status 04:05 UTC: 40 of 80 states solved, queue running. Expected end about 05:30. Odd: one cell where the memory ends by itself already moves more than guessed; nothing final.
+Status 04:35 UTC: all 80 lined states solved; controls and second routine done; extra net S1 and averages-held runs going. Expected end 05:30. Odd: nothing.

@@ -1,0 +1,4 @@
+4 1 first calls: dual 0 primal 256 | 4 1 second calls: dual 256 primal 0 | exchange differs by 1.74e-07, worst wave 2.04e-07; answers at last age 9.33e-07
+4 .5 first calls: dual 0 primal 264 | 4 .5 second calls: dual 264 primal 0 | exchange differs by 1.38e-08, worst wave 1.93e-08; answers at last age 2.45e-08
+4 1.0 first calls: dual 0 primal 0 | 4 1.0 second calls: dual 256 primal 0 | exchange differs by 3.68e-13, worst wave 4.83e-13; answers at last age 1.66e-12
+5 1 first calls: dual 0 primal 576 | 5 1 second calls: dual 576 primal 0 | exchange differs by 1.73e-07, worst wave 2.05e-07; answers at last age 4.36e-04

@@ -1,2 +1,4 @@
 2026-12-28T03:51:55Z lines.md finished; no state solved with another ruler yet
 2816ff90a75525558ca497dc320ba0e77e02cb34699be64b9b9569604fb53ba1  lines.md
+2026-12-28T03:52:35Z first solve
+2026-12-28T04:27:49Z correction: commit aef28dc says 'unread', but six cells had been read when it was made. No line moved. 04:28: all but the half steps of S2 read. Extra cells S1 4 and S1 5 .005 (memory ends with the energy ruler, known) added AFTER that look, rulers 1 and R only: readings, they can't complete a lined verdict
