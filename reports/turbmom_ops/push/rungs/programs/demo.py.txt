@@ -1,0 +1,20 @@
+import sys,time
+from ladder import *
+which=sys.argv[1]; cs=(.5,1,2,4)
+for nm,net in NETS.items():
+    if (net.n==3)!=(which=='3'): continue
+    top=48 if net.n==3 else (18 if net.n==5 else 12)
+    ref=[equal(net,c,top,1.5 if False else 1.)[:2] for c in cs]
+    def miss(r,i):
+        if r is None:return '   none     '
+        R,T=ref[i]; return '%+.4f/%.4f'%(np.linalg.norm(r[1])/np.linalg.norm(T)*(1 if r[1]@T>0 else -1)-1,np.abs(r[0]/R-1).max())
+    print('\n##',nm,' entries: |T| over reference less 1 / largest miss of a swirl\'s energy; columns c =',cs)
+    print('reference R:',*[np.round(r[0],4) for r in ref])
+    Ms=(3,4,5,6,8,10,12,16,20,24) if net.n==3 else ((3,4,5,6,7,8,9,10) if net.n==5 else (3,4,5,6,7,8))
+    for M in Ms:
+        t=time.time();o,l=own(net,cs,M); print('own R, drop    M=%2d'%M,*[miss(r,i) for i,r in enumerate(o)],l or '','%.0fs'%(time.time()-t),flush=True)
+    for M in (3,4,5,6):
+        if net.n>5 and M>5: continue
+        t=time.time();o,l=own(net,cs,M,'last'); print('own R, last    M=%2d'%M,*[miss(r,i) for i,r in enumerate(o)],l or '','%.0fs'%(time.time()-t),flush=True)
+    for M in Ms+((32,) if net.n==3 else ()):
+        print('equal T, drop  M=%2d'%M,*[miss(equal(net,c,M,1.)[:2],i) for i,c in enumerate(cs)],flush=True)

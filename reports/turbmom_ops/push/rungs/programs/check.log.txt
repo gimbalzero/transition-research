@@ -1,0 +1,16 @@
+trio, mild feeding c 0.5 R [1.45961 0.82423 0.71615] T [-0.08077] move with M 4.4e-16, with Tref 2.0e-15 energy sum 1.1e-16 5225 0.6s
+trio, mild feeding c 1 R [1.38326 0.87005 0.7467 ] T [-0.11674] move with M 4.2e-10, with Tref 2.7e-09 energy sum 0.0e+00 5225 0.6s
+trio, mild feeding c 2 R [1.27587 0.93448 0.78965] T [-0.11207] move with M 1.0e-06, with Tref 5.1e-06 energy sum 1.1e-16 5225 0.6s
+trio, mild feeding c 4 R [1.19483 0.9831  0.82207] T [-0.07629] move with M 6.2e-05, with Tref 2.3e-04 energy sum 0.0e+00 5225 0.6s
+trio, one weak swirl c 0.5 R [1.42956 0.30062 1.26981] T [0.20125] move with M 0.0e+00, with Tref 6.7e-16 energy sum 1.7e-16 5225 0.6s
+trio, one weak swirl c 1 R [1.33349 0.43787 1.22864] T [0.23787] move with M 7.3e-15, with Tref 1.8e-14 energy sum 3.9e-16 5225 0.6s
+trio, one weak swirl c 2 R [1.21906 0.60135 1.1796 ] T [0.20067] move with M 1.1e-11, with Tref 1.3e-10 energy sum 5.6e-17 5225 0.7s
+trio, one weak swirl c 4 R [1.13047 0.72789 1.14163] T [0.13197] move with M 1.2e-08, with Tref 7.8e-08 energy sum 2.2e-16 5225 0.6s
+five swirls, two trios c 0.5 R [1.51285 0.73137 0.90847 0.71222 0.99533] T [-0.10458 -0.03111] move with M 2.2e-07, with Tref 1.7e-07 energy sum 2.1e-17 4378 1.3s
+five swirls, two trios c 1 R [1.38243 0.77832 0.91555 0.73601 0.98625] T [-0.13054 -0.04583] move with M 5.0e-05, with Tref 6.6e-05 energy sum 4.5e-16 4378 1.4s
+five swirls, two trios c 2 R [1.23231 0.83237 0.91259 0.77431 0.97163] T [-0.11031 -0.04729] move with M 1.0e-03, with Tref 1.6e-03 energy sum 1.1e-15 4378 1.5s
+five swirls, two trios c 4 R [1.12528 0.8709  0.90151 0.81041 0.95784] T [-0.07121 -0.03513] move with M 4.6e-03, with Tref 7.8e-03 energy sum 1.9e-15 4378 1.5s
+six swirls, four trios c 0.5 R [1.5344  0.72541 1.01262 0.66086 1.15656 0.80296] T [-0.09575  0.11818  0.00708  0.02264] move with M 1.1e-06, with Tref 2.7e-06 energy sum 5.0e-16 2394 0.7s
+six swirls, four trios c 1 R [1.43364 0.76462 1.02451 0.73114 1.10758 0.8193 ] T [-0.12735  0.13001  0.00227  0.03917] move with M 1.5e-04, with Tref 3.5e-04 energy sum 2.8e-16 2394 0.7s
+six swirls, four trios c 2 R [1.30205 0.81555 1.02691 0.80799 1.05659 0.85349] T [-0.11744  0.10513 -0.00226  0.04526] move with M 2.3e-03, with Tref 5.5e-03 energy sum 5.2e-16 2394 0.8s
+six swirls, four trios c 4 R [1.19932 0.8547  1.01506 0.86839 1.01904 0.8886 ] T [-0.07963  0.06847 -0.00274  0.03605] move with M 9.2e-03, with Tref 2.1e-02 energy sum 2.2e-15 2394 0.8s

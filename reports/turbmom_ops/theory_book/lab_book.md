@@ -2114,3 +2114,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "The disturbers stay together as long as the trio", already at first order beyond pairs; and "B's small miss on energies" as a sign of its accuracy.
 **What it taught.** (1) Second order in time is not second order in exchange. (2) The sum of energies handed over is a blunt test: the balance feeds back. Test T at given R, trio by trio, and at weak exchange. (3) One lifetime ratio is not the whole fault at finite exchange.
 (`push/where-miss/report.md`; goes to a judge.)
+
+## Rungs with energy exchange (Gerlind, 28 December 2026)
+**Question.** If fours, fives and more are followed, does the closing guess stop mattering when energy is exchanged?
+**Reasoning.** With C_m = <H_m(u;R)>: up one (V), down one (2VR), down two (-(W+W^H), from dR/dt), down three (VRR), L on each leg. The exchange leaves the factor beta = u.R^-1 n, without a sign, growing as m^1.5 against loss m. About equal energies beta = 0.
+**Outcome.** Equations checked as identities. Dropping settles about equal energies on the damped, stirred nets tried, with an odd-even swing. About the flow's own R it settles only while energies differ by less than about two; beyond that it has a best rung and then gets worse. B's guess moved up doesn't improve on B at rung 3.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Close higher up about the flow's own R, and M is only a numerical limit." "Form B is good because its sentence is good": the same sentence one to three rungs higher is no better.
+**What it taught.** (1) The reference Gaussian is a choice that decides whether there is a limit at all. (2) Exchange ties rungs two and three down. (3) No rung-4 form fits between walls; the ladder is a yardstick.
+(`push/rungs/page.md`)

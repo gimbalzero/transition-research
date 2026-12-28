@@ -1,0 +1,2 @@
+energy squared under drop at M=4: 1.4e-14
+left by the closing: f Theta 4.5e-15, Theta f 7.9e+00

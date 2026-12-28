@@ -1,0 +1,5 @@
+rung 2 miss 3.1e-15 of 4.0e+00
+rung 3 miss 4.4e-15 of 6.3e+00
+rung 4 miss 4.6e-14 of 3.1e+01
+rung 5 miss 2.8e-14 of 4.8e+01
+rung 6 miss 1.8e-13 of 4.3e+01

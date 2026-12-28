@@ -1,0 +1,11 @@
+n, rung: all products | closed (all / number of waves)
+6e+00 3: 6e+01 | 9e+00  4: 1e+02 | 2e+01  5: 3e+02 | 4e+01  6: 5e+02 | 8e+01  7: 8e+02 | 1e+02  8: 1e+03 | 2e+02
+3e+01 3: 4e+03 | 1e+02  4: 3e+04 | 1e+03  5: 2e+05 | 7e+03  6: 1e+06 | 4e+04  7: 5e+06 | 2e+05  8: 2e+07 | 8e+05
+3e+02 3: 4e+06 | 1e+04  4: 2e+08 | 9e+05  5: 1e+10 | 5e+07  6: 6e+11 | 2e+09  7: 3e+13 | 9e+10  8: 9e+14 | 3e+12
+1e+04 3: 2e+11 | 2e+07  4: 4e+14 | 4e+10  5: 8e+17 | 8e+13  6: 1e+21 | 1e+17  7: 2e+24 | 2e+20  8: 2e+27 | 2e+23
+1e+06 3: 2e+17 | 2e+11  4: 4e+22 | 4e+16  5: 8e+27 | 8e+21  6: 1e+33 | 1e+27  7: 2e+38 | 2e+32  8: 2e+43 | 2e+37
+4e+07 3: 1e+22 | 3e+14  4: 1e+29 | 3e+21  5: 9e+35 | 2e+28  6: 6e+42 | 1e+35  7: 3e+49 | 8e+41  8: 2e+56 | 4e+48
+channel rung 3 plane-wave groups closed ~ 3e+04, numbers with 96 heights a leg 3e+10, with 20 shapes a leg 3e+08
+channel rung 4 plane-wave groups closed ~ 4e+06, numbers with 96 heights a leg 3e+14, with 20 shapes a leg 6e+11
+channel rung 5 plane-wave groups closed ~ 3e+08, numbers with 96 heights a leg 3e+18, with 20 shapes a leg 1e+15
+channel rung 6 plane-wave groups closed ~ 3e+10, numbers with 96 heights a leg 2e+22, with 20 shapes a leg 2e+18

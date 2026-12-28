@@ -1,0 +1,53 @@
+import sys,time
+from ladder import *
+import scipy.sparse.linalg as sl
+part=sys.argv[1]
+tr=NETS['trio, mild feeding']
+if part=='laws':
+    # degree-M laws under 'drop' and 'last': row vector q with q.X=0 for swirl-on-swirl alone; q = energy^2 (degree 4), M=4, own R unequal
+    R=np.array([1.4,.8,.7]);L=Lad(tr,5);net=Net(3,tr.tr,tr.A,[0,0,0],tr.F);X=L.op(1.,R).toarray();L.b
+    x,wt=np.polynomial.hermite_e.hermegauss(12);wt=wt/wt.sum();G=np.array(np.meshgrid(x,x,x,indexing='ij')).reshape(3,-1);w=np.einsum('i,j,k',wt,wt,wt).ravel()
+    from numpy.polynomial.hermite_e import hermeval; from math import factorial
+    h=lambda k,z:hermeval(z,[0]*k+[1])/np.sqrt(factorial(k))
+    E2=((R[:,None]*G**2).sum(0))**2; q=np.array([(w*E2*h(a[0],G[0])*h(a[1],G[1])*h(a[2],G[2])).sum() for a in L.b])
+    X0=L.op(1.,R)-Lad.op(L,0.,R);X0=X0.toarray();lo=L.deg<=4;i4=L.deg==4;i5=L.deg==5
+    print('energy squared under drop at M=4: %.1e'%np.abs(q[lo]@X0[np.ix_(lo,lo)]).max())
+    f=X0[np.ix_(i4,i5)]@X0[np.ix_(i5,i4)];th=np.linalg.inv(np.diag(np.arange(1,f.shape[0]+1.)))
+    print('left by the closing: f Theta %.1e, Theta f %.1e'%(np.abs(q[i4]@f@th).max(),np.abs(q[i4]@th@f).max()))
+if part=='march':
+    # from strangers, changing R: own frame with the two-down tie against the fixed equal frame
+    M=14;L=Lad(tr,M);c=1.;S=np.ones(3);X=L.op(c,S);R0=np.array([.4,1.6,1.]);from math import factorial
+    co=np.array([np.prod([np.sqrt(float(factorial(k)))/(2**(k//2)*factorial(k//2))*(r-1)**(k//2) if k%2==0 else 0 for k,r in zip(a,R0)]) for a in L.b])
+    dt=.005
+    def rk(f,y):
+        k1=f(y);k2=f(y+dt/2*k1);k3=f(y+dt/2*k2);k4=f(y+dt*k3);return y+dt/6*(k1+2*k2+2*k3+k4)
+    def g(y,Mk,Lk):
+        R=y[:3];cc=y[3:];T=Lk.T(cc,R);W=exch(tr,c,T);w=W/R
+        Y=Lk.op(c,R)@cc
+        for a in range(3): Y=Y-(tr.l[a]*(tr.F[a]/R[a]-1)+w[a])*(Lk.num[:,a]*cc+Lk.two[a]@cc)
+        return np.concatenate([2*tr.l*(tr.F-R)+2*W,Y])
+    Ls={m:Lad(tr,m) for m in (3,4,6,10,14)};ys={m:np.concatenate([R0,(Ls[m].deg==0)*1.]) for m in Ls}
+    for s in range(1,601):
+        co=rk(lambda y:X@y,co)
+        for m in ys: ys[m]=rk(lambda y:g(y,m,Ls[m]),ys[m])
+        if s in(40,100,200,600):
+            Re=[1+np.sqrt(2)*co[L.ix[tuple(2*int(i==a) for i in range(3))]] for a in range(3)]
+            print('t=%.1f equal frame M=14'%(s*dt),np.round(Re,5),np.round(L.T(co,S),5));[print('   own frame M=%2d'%m,np.round(ys[m][:3],5),np.round(Ls[m].T(ys[m][3:],ys[m][:3]),5),'rungs1,2 %.0e'%np.abs(ys[m][3:][(Ls[m].deg>0)&(Ls[m].deg<3)]).max()) for m in ys]
+if part=='wide':
+    cases={'fed 3, .03, .03':Net(3,tr.tr,[(1,-.6,-.4)],[1,1,1],[3,.03,.03]),'fed .1, 1, .1':Net(3,tr.tr,[(1,-.6,-.4)],[1,1,1],[.1,1,.1]),
+           'viscous swirl: losses 1, 1, 20':Net(3,tr.tr,[(.5,.5,-1)],[1,1,20],[1,1,.01])}
+    for nm,net in cases.items():
+        cs=(.1,.3,1,3);print('##',nm)
+        L=Lad(net,56);L4=Lad(net,44)
+        for c in cs:
+            r=[equal(net,c,0,T,l) for T,l in((.7*net.F.max(),L4),(.7*net.F.max(),L),(1.*net.F.max(),L))]
+            print('  c',c,'ref R',np.round(r[1][0],5),'T %.6f'%r[1][1][0],'move: M %.0e Tref %.0e'%(np.abs(r[1][0]/r[0][0]-1).max(),np.abs(r[2][0]/r[1][0]-1).max()))
+            R=r[1][0]; print('     own R given exactly, drop, T/ref-1, M=3..40:',end=' ')
+            for M in(3,4,5,6,8,10,14,18,22,26,30,36,40):
+                l=Lad(net,M);t=own_T(net,c,l,R,'drop');print('%d:%+.1e'%(M,t[0]/r[1][1][0]-1),end=' ')
+            print(flush=True)
+if part=='need':
+    top=80;L={M:Lad(tr,M) for M in(3,4,5,6,8,10,12,14,16,20,24,28,32,40,48,56,64,80)}
+    for c in(1,2,4,8,16):
+        ref=equal(tr,c,0,1.,L[80])[1][0];alt=equal(tr,c,0,1.,L[64])[1][0]
+        print('c',c,'T',round(ref,6),'80 vs 64 %.0e'%(alt/ref-1),' '.join('%d:%+.4f'%(M,equal(tr,c,0,1.,l)[1][0]/ref-1) for M,l in L.items() if M<64),flush=True)

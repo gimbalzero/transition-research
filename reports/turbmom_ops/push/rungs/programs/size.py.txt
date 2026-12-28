@@ -1,0 +1,15 @@
+from math import comb
+# products of m swirls: no sum rule comb(n+m-1,m); with waves on a grid of n modes (n/2 waves +-k) about 1/n of them close.
+print('n, rung: all products | closed (all / number of waves)')
+for n in(6,28,276,1e4,1e6,4e7):
+    row=[]
+    for m in range(3,9):
+        p=1.
+        for q in range(m):p*=(n+m-1-q)/(m-q)
+        row.append('%d: %.0e | %.0e'%(m,p,p/n))
+    print('%.0e'%n,'  '.join(row))
+# channel Re_tau 180: 224 plane waves, 3e2 = 3 x 96 numbers per wave (as push/trio-memory counts 2e5 plane trios x 96^3)
+for m in range(3,7):
+    W=448;g=1.
+    for q in range(m-1): g*=W/(q+1)
+    print('channel rung',m,'plane-wave groups closed ~ %.0e, numbers with 96 heights a leg %.0e, with 20 shapes a leg %.0e'%(g/m,g/m*96**m,g/m*20**m))

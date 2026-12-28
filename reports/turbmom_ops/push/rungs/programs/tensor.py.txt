@@ -1,0 +1,34 @@
+"""Checks the ladder with general L (shear), correlated R, changing R, as an identity in u (3 motions, random numbers).
+H_m(u;R): H_0=1, H_1=u, H_m+1 = u H_m - sum R H_m-1.   Vijk: n_i = Vijk u_j u_k.  Rdot = L R+R L'+2Q+W+W'."""
+import numpy as np, itertools
+g=np.random.default_rng(1);n=3
+L=g.normal(size=(n,n));a=g.normal(size=(n,n));R=a@a.T+np.eye(n);b=g.normal(size=(n,n));Q=b@b.T;W=g.normal(size=(n,n))
+V=g.normal(size=(n,)*3);V=(V+V.transpose(0,2,1))/2;u=g.normal(size=n)
+def H(u,R,top):
+    memo={():1.}
+    def h(ix):
+        if ix in memo:return memo[ix]
+        i,r=ix[0],ix[1:]; v=u[i]*h(r)-sum(R[i,r[q]]*h(r[:q]+r[q+1:]) for q in range(len(r))); memo[ix]=v;return v
+    return h
+h=H(u,R,8); Rd=L@R+R@L.T+2*Q+W+W.T; nl=np.einsum('ijk,j,k',V,u,u); w=W+W.T; mean=np.einsum('ijk,jk',V,R)
+for m in range(2,7):
+    err=0;big=0
+    for ix in list(itertools.product(range(n),repeat=m))[::max(1,3**m//40)]:
+        rest=lambda *q:tuple(ix[z] for z in range(m) if z not in q)
+        # left: motion + noise + change of R, from d/du_i H = sum over legs, d/dR H = -(1/2) second derivative
+        left=sum((L@u+nl)[ix[p]]*h(rest(p)) for p in range(m))
+        left+=sum((2*Q-Rd)[ix[p],ix[q]]*h(rest(p,q)) for p in range(m) for q in range(p))
+        # right: the rungs
+        r=0
+        for p in range(m):
+            i=ix[p]
+            r+=sum(L[i,j]*h(ix[:p]+(j,)+ix[p+1:]) for j in range(n))                                          # own rung
+            r+=sum(V[i,j,k]*h((j,k)+rest(p)) for j in range(n) for k in range(n))                             # one up
+            r+=mean[i]*h(rest(p))                                                                             # mean push, 0 if waves sum to zero
+            for q in range(m):
+                if q!=p: r+=2*sum(V[i,j,k]*R[j,ix[q]]*h((k,)+rest(p,q)) for j in range(n) for k in range(n))   # one down
+                for s in range(m):
+                    if len({p,q,s})==3: r+=sum(V[i,j,k]*R[j,ix[q]]*R[k,ix[s]] for j in range(n) for k in range(n))*h(rest(p,q,s)) # three down
+        r-=sum(w[ix[p],ix[q]]*h(rest(p,q)) for p in range(m) for q in range(p))                               # two down
+        err=max(err,abs(left-r));big=max(big,abs(left))
+    print('rung',m,'miss %.1e of %.1e'%(err,big))

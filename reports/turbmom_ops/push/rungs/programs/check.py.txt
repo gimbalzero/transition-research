@@ -1,0 +1,11 @@
+import numpy as np,time
+from ladder import *
+# 1 kept laws, 2 equal-energies ladder converges in M and does not care for Tref, 3 random draws
+for nm,net in list(NETS.items()):
+    top=(40,48) if net.n==3 else ((14,18) if net.n==5 else (10,12))
+    for c in (.5,1,2,4):
+        t=time.time();r=[]
+        for M in top:
+            for Tr in ((1.,1.5) if M==top[1] else (1.,)):
+                R,T,co,L=equal(net,c,M,Tr); r.append((R,T))
+        print(nm,'c',c,'R',np.round(r[1][0],5),'T',np.round(r[1][1],5),'move with M %.1e, with Tref %.1e'%(abs(r[1][0]-r[0][0]).max(),abs(r[2][0]-r[1][0]).max()),'energy sum %.1e'%abs((net.l*(r[1][0]-net.F)).sum()),len(L.b),'%.1fs'%(time.time()-t),flush=True)

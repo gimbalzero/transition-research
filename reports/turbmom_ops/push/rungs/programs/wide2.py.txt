@@ -1,0 +1,19 @@
+"""Where the own-energies ladder stops closing in: one swirl fed far more than the others."""
+from ladder import *
+A=[(1,-.6,-.4)]; tr=[(0,1,2)]
+def fine(l,c,R,rounding=False):
+    K=np.where(l.deg>=3)[0];X=l.op(c,R);A_=X[K][:,K].tocsc();b=-X[K][:,0].toarray().ravel();lu=sl.splu(A_);x=lu.solve(b)
+    for _ in range(3): x=x+lu.solve((b.astype(np.longdouble)-(A_.astype(np.longdouble)@x.astype(np.longdouble))).astype(float))
+    co=np.zeros(len(l.b));co[0]=1;co[K]=x;return l.T(co,R)[0],np.linalg.norm(x)
+Ls={}
+def lad(M,net):
+    if M not in Ls: Ls[M]=Lad(net,M)
+    Ls[M].net=net; return Ls[M]
+for F in ((1.5,.8,.7),(1.5,.5,.5),(1.5,.3,.3),(1.5,.15,.15),(1.5,.05,.05)):
+    net=Net(3,tr,A,[1,1,1],F)
+    for c in (1.,2.):
+        r=[equal(net,c,0,T,lad(M,net)) for M,T in((72,.75*1.5),(60,.75*1.5),(72,1.5))]
+        R=r[0][0];T=r[0][1][0]
+        print('F',F,'c',c,'R',np.round(R,4),'least/largest %.2f'%(R.min()/R.max()),'ref moves %.0e %.0e'%(r[1][1][0]/T-1,r[2][1][0]/T-1))
+        print('   T/ref-1 | size of all rungs:',' '.join('%d:%+.0e|%.1e'%((M,)+(lambda z:(z[0]/T-1,z[1]))(fine(lad(M,net),c,R))) for M in(4,6,8,12,16,20,28,36,44,52,60)),flush=True)
+    o,l=own(net,(1.,2.),8);print('   own R solved, M=8:',[None if x is None else np.round(x[0],4) for x in o],l)
