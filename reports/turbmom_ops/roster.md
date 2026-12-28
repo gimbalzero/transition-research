@@ -296,6 +296,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | done: run finished |
 | **Wiborada** | judge (audit) of the test of many waves | judge | neutral | done |
 | **Ingrith** | a coupling built from pairs alone that rides exactly and supplies what the scrambled twin lacks (on the current Opus: hard) | symmetry identities in field theory | lets the symmetry write as much of the answer as it can | at work |
+| **Radegund** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | at work |
+| **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | at work |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |
 | **Walrada** | pairs that ride along with large swirls, without a cap, from a start that already rides (on the current Opus: hard) | waves in moving media | asks what an observer carried along would see | done: hint filed |
 | **Hadburg** | judge of Walrada's no-go on the ride | judge | neutral | done |

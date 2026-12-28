@@ -130,3 +130,7 @@ update what applies: `AGENTS.md`, [lines.md](lines.md), this file, the skills an
 One copy of each skill in `.claude/skills/<name>/`, with a symlink in `.agents/skills/`; one source per agent in
 `.claude/agents/`. `python tools/sync_agents.py`, then `python tools/check_agent_setup.py`. Add a rule only for a failure
 that has happened or a decision the owner made, and delete it when the reason is gone.
+
+## Rivals for a fix (owner, 2026-12-28)
+When something fails and a fix is wanted, start two or three rival fixes at once, each in its own session or agent, by different routes. Before any has a result, commit one page that says what the gap is, who takes which route, and how one judge will compare them:
+exact demands first, then unforced choices, then cost, then one exam on a flow none of them has seen. The exam can fail a form; nearness to data never picks one (research rule 11). They don't read each other's pages before all are in. All are reported.

@@ -1,0 +1,23 @@
+# Three rivals for one gap (coordinator, 28 December 2026)
+Owner's proposal of the same day: when something fails, two or three people work on rival fixes at once, and one judge compares them. Written before any of the three has a result.
+
+## The gap
+The pair closure on its own two-time average, with nothing fitted, (1) gives 5 to 7.5% too much stress in a model shear flow at 192 waves, but about 1% or less for a twin with scrambled trio signs (`../../judge/push_many_waves_audit.md`), and (2) counts being carried by a large slow swirl as forgetting; the strain that comes with the carrying is missing in every form we have (`../../judge/push_riding_pairs_derivation.md`).
+
+## The rivals
+| | Route | Who |
+|---|---|---|
+| 1 | **Dressed coupling:** the rule "being carried does no harm" writes the three-swirl coupling from pairs alone | Ingrith |
+| 2 | **The dropped term:** the first term pairs leave out (crossed, ring), worked out on the pair solution with nothing chosen | Radegund |
+| 3 | **Average last:** solve the pairs inside each ride *and stretch* the larger swirls can give, then average over them, their law taken from the solution itself | Theodrada |
+
+They don't read each other's pages before all three are handed in. Each may refuse its route with a reason; a clean "it can't, because" counts as a result.
+
+## How they are compared, fixed now
+One judge, who grew none of them, in this order. **Nearness to a computed flow never picks a form.**
+1. *Exact demands,* one by one, same list for all: energy trio by trio (or in total); possible averages (proof, hope, counterexample); uniform ride of any time course; slow ride of finite size with its strain; first slope; weak exchange with each foursome's own losses; slaved and unstirred swirls; equal energies; covariance; linear motion, no slip.
+2. *Free choices:* listed, each with what forces it. An unforced choice is a gap. A cutoff, cap or dividing size bars a form as a final equation (research rule 11).
+3. *Cost between walls* at Re_tau 180, by counts of the same operations; line 30 core hours.
+4. *One exam,* same for all, set and run by an examiner on a flow **none of the three has seen** (other viscosity, other gradient, a slow large wave), lines committed first. It can fail a form. It doesn't rank those that pass.
+
+All three are reported, whatever comes out. If two pass, both go on. If parts of two fit together, a fourth person joins them, and the joined form is judged as a new one.
