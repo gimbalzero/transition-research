@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28): gate merged; part one's draws programs frozen and running (about 1.5 to 2 h). Pairs: no solve on the plan's table yet.
+Status (Amalswind, 2026-12-28 09:27 UTC by this machine): controls 1-3 hold; part one draws running, 16 of 108 jobs done, expected end in about 2 h; part two frozen, no pair solve on the table's cells yet. Odd: nothing.
