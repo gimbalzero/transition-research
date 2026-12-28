@@ -1,0 +1,261 @@
+== p2_S_10_None.log
+S_10_closed level 0 base: turns 151 d 7e+01 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 160s | start2: turns 30 d 6e-07 early 4e-05 bal 4e-04 ok 30s | start3: turns 151 d 2e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 157s | step: turns 17 d 8e-07 early 1e-05 bal 8e-05 ok 34s | window: turns 1 d 5e-07 early 4e-05 bal 4e-04 ok 2s
+== p2_S_20_None.log
+S_20_closed level 0 base: turns 151 d 1e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 328s | start2: turns 29 d 1e-06 early 4e-05 bal 3e-04 ok 73s | start3: turns 151 d 3e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 355s | step: turns 11 d 8e-07 early 1e-05 bal 6e-05 ok 48s | window: turns 1 d 6e-07 early 4e-05 bal 3e-04 ok 4s
+== p2_S_40_None.log
+S_40_closed level 0 base: turns 151 d 8e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 904s | start2: turns 29 d 5e-07 early 4e-05 bal 4e-04 ok 163s | start3: turns 151 d 1e+03 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 944s | step: turns 17 d 8e-07 early 1e-05 bal 7e-05 ok 222s | window: turns 1 d 2e-07 early 4e-05 bal 4e-04 ok 11s
+== p2_S_4_None.log
+S_4_closed level 0 base: turns 151 d 1e+03 early 9e-02 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | start2: turns 31 d 1e-06 early 4e-05 bal 5e-04 ok 11s | start3: turns 151 d 1e+01 early 9e-02 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | step: turns 20 d 8e-07 early 1e-05 bal 1e-04 ok 14s | window: turns 1 d 8e-07 early 4e-05 bal 5e-04 ok 1s
+== p2_U_10_0.0.log
+U_10_closed_q0 level 0 base: turns 151 d 2e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 156s | start2: turns 33 d 2e-07 early 4e-05 bal 3e-04 ok 32s | start3: turns 58 d 6e-07 early 4e-05 bal 3e-04 ok 58s | step: turns 17 d 7e-07 early 1e-05 bal 6e-05 ok 35s | window: turns 2 d 5e-07 early 4e-05 bal 3e-04 ok 4s
+== p2_U_10_0.0002.log
+U_10_closed_q0.0002 level 0 base: turns 151 d 3e+04 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 160s | start2: turns 33 d 5e-07 early 4e-05 bal 3e-04 ok 33s | start3: turns 75 d 9e-07 early 4e-05 bal 3e-04 ok 77s | step: turns 17 d 7e-07 early 1e-05 bal 6e-05 ok 34s | window: turns 1 d 1e-06 early 4e-05 bal 3e-04 ok 2s
+== p2_U_10_5e-05.log
+U_10_closed_q5e-05 level 0 base: turns 151 d 5e+01 early 9e-02 bal 9e+00 REFUSED given up: change above 1 after 150 turns 158s | start2: turns 33 d 2e-07 early 4e-05 bal 3e-04 ok 33s | start3: turns 69 d 9e-07 early 4e-05 bal 3e-04 ok 71s | step: turns 17 d 7e-07 early 1e-05 bal 6e-05 ok 34s | window: turns 2 d 5e-07 early 4e-05 bal 3e-04 ok 4s
+== p2_U_20_0.0.log
+U_20_closed_q0 level 0 base: turns 151 d 1e+03 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 358s | start2: turns 33 d 5e-07 early 3e-05 bal 2e-04 ok 84s | start3: turns 151 d 3e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 371s | step: turns 21 d 9e-07 early 8e-06 bal 5e-05 ok 108s | window: turns 1 d 4e-07 early 3e-05 bal 2e-04 ok 4s
+== p2_U_20_0.0002.log
+U_20_closed_q0.0002 level 0 base: turns 50 d 5e-07 early 3e-05 bal 2e-04 ok 105s | start2: turns 35 d 4e-07 early 3e-05 bal 2e-04 ok 94s | start3: turns 151 d 4e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 348s | step: turns 19 d 7e-07 early 8e-06 bal 5e-05 ok 86s | window: turns 1 d 3e-07 early 3e-05 bal 2e-04 ok 4s
+== p2_U_20_5e-05.log
+U_20_closed_q5e-05 level 0 base: turns 61 d 3e-07 early 3e-05 bal 2e-04 ok 130s | start2: turns 32 d 8e-07 early 3e-05 bal 2e-04 ok 81s | start3: turns 151 d 2e+03 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 355s | step: turns 20 d 6e-07 early 8e-06 bal 5e-05 ok 91s | window: turns 1 d 2e-07 early 3e-05 bal 2e-04 ok 7s
+== p2_U_40_0.0.log
+U_40_closed_q0 level 0 base: turns 151 d 3e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 646s | start2: turns 33 d 8e-07 early 3e-05 bal 3e-04 ok 220s | start3: turns 151 d 1e+03 early 9e-02 bal 9e+00 REFUSED given up: change above 1 after 150 turns 985s | step: turns 17 d 6e-07 early 9e-06 bal 6e-05 ok 237s | window: turns 1 d 7e-07 early 3e-05 bal 3e-04 ok 11s
+== p2_U_40_0.0002.log
+U_40_closed_q0.0002 level 0 base: turns 151 d 1e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 896s | start2: turns 31 d 8e-07 early 3e-05 bal 3e-04 ok 176s | start3: turns 151 d 2e+03 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 944s | step: turns 17 d 6e-07 early 9e-06 bal 6e-05 ok 205s | window: turns 1 d 5e-07 early 3e-05 bal 3e-04 ok 11s
+== p2_U_40_5e-05.log
+U_40_closed_q5e-05 level 0 base: turns 151 d 4e+04 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 897s | start2: turns 33 d 5e-07 early 3e-05 bal 3e-04 ok 185s | start3: turns 151 d 4e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 939s | step: turns 17 d 7e-07 early 9e-06 bal 5e-05 ok 216s | window: turns 1 d 4e-07 early 3e-05 bal 3e-04 ok 11s
+== p2_U_4_0.0.log
+U_4_closed_q0 level 0 base: turns 151 d 7e+01 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | start2: turns 32 d 8e-07 early 4e-05 bal 4e-04 ok 11s | start3: turns 151 d 2e+03 early 9e-02 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | step: turns 14 d 1e-06 early 1e-05 bal 7e-05 ok 11s | window: turns 1 d 5e-07 early 4e-05 bal 4e-04 ok 1s
+== p2_U_4_0.0002.log
+U_4_closed_q0.0002 level 0 base: turns 151 d 8e+00 early 2e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | start2: turns 33 d 8e-07 early 4e-05 bal 4e-04 ok 12s | start3: turns 151 d 2e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | step: turns 10 d 1e-06 early 1e-05 bal 8e-05 ok 7s | window: turns 1 d 6e-07 early 4e-05 bal 4e-04 ok 1s
+== p2_U_4_5e-05.log
+U_4_closed_q5e-05 level 0 base: turns 151 d 1e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | start2: turns 32 d 7e-07 early 4e-05 bal 4e-04 ok 11s | start3: turns 151 d 4e+02 early 1e-01 bal 9e+00 REFUSED given up: change above 1 after 150 turns 54s | step: turns 14 d 1e-06 early 1e-05 bal 7e-05 ok 10s | window: turns 1 d 5e-07 early 4e-05 bal 4e-04 ok 1s
+== p3_S_10_x0_a.log
+S_10_x0_given_a level 0 base: turns 53 REFUSED runs away 63s | start2: turns 16 ok 18s | step: turns 8 ok 18s | window: turns 1 ok 2s checks move 0.0001
+== p3_S_10_x0_b.log
+S_10_x0_given_b level 0 base: turns 38 REFUSED runs away 43s | start2: turns 16 ok 18s | step: turns 8 ok 21s | window: turns 1 ok 2s checks move 0.0000
+== p3_S_10_x1_a.log
+S_10_x1_given_a level 0 base: turns 53 REFUSED runs away 64s | start2: turns 16 ok 17s | step: turns 8 ok 21s | window: turns 1 ok 3s checks move 0.0000
+== p3_S_10_x1_b.log
+S_10_x1_given_b level 0 base: turns 26 ok 30s | start2: turns 16 ok 18s | step: turns 8 ok 18s | window: turns 1 ok 2s checks move 0.0000
+== p3_S_10_x2_a.log
+S_10_x2_given_a level 0 base: turns 12 ok 15s 
+== p3_S_10_x2_b.log
+S_10_x2_given_b level 0 base: turns 12 ok 13s 
+== p3_S_10_x3_a.log
+S_10_x3_given_a level 0 base: turns 12 ok 13s 
+== p3_S_10_x3_b.log
+S_10_x3_given_b level 0 base: turns 12 ok 14s 
+== p3_S_20_x0_a.log
+S_20_x0_given_a level 0 base: turns 33 REFUSED runs away 75s | start2: turns 16 ok 36s | step: turns 8 ok 36s | window: turns 1 ok 4s checks move 0.0000
+== p3_S_20_x0_b.log
+S_20_x0_given_b level 0 base: turns 42 REFUSED runs away 97s | start2: turns 16 ok 36s | step: turns 8 ok 41s | window: turns 1 ok 4s checks move 0.0000
+== p3_S_20_x1_a.log
+S_20_x1_given_a level 0 base: turns 36 REFUSED runs away 82s | start2: turns 16 ok 36s | step: turns 8 ok 36s | window: turns 1 ok 4s checks move 0.0000
+== p3_S_20_x1_b.log
+S_20_x1_given_b level 0 base: turns 47 REFUSED runs away 116s | start2: turns 16 ok 37s | step: turns 8 ok 36s | window: turns 1 ok 4s checks move 0.0000
+== p3_S_20_x2_a.log
+S_20_x2_given_a level 0 base: turns 13 ok 33s 
+== p3_S_20_x2_b.log
+S_20_x2_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x3_a.log
+S_20_x3_given_a level 0 base: turns 12 ok 32s 
+== p3_S_20_x3_b.log
+S_20_x3_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x4_a.log
+S_20_x4_given_a level 0 base: turns 12 ok 27s 
+== p3_S_20_x4_b.log
+S_20_x4_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x5_a.log
+S_20_x5_given_a level 0 base: turns 13 ok 30s 
+== p3_S_20_x5_b.log
+S_20_x5_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x6_a.log
+S_20_x6_given_a level 0 base: turns 13 ok 30s 
+== p3_S_20_x6_b.log
+S_20_x6_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x7_a.log
+S_20_x7_given_a level 0 base: turns 12 ok 26s 
+== p3_S_20_x7_b.log
+S_20_x7_given_b level 0 base: turns 12 ok 26s 
+== p3_S_20_x8_a.log
+S_20_x8_given_a level 0 base: turns 13 ok 29s 
+== p3_S_20_x8_b.log
+S_20_x8_given_b level 0 base: turns 12 ok 26s 
+== p3_S_40_x0_a.log
+S_40_x0_given_a level 0 base: turns 40 REFUSED runs away 251s | start2: turns 16 ok 100s | step: turns 8 ok 100s | window: turns 1 ok 12s checks move 0.0000
+== p3_S_40_x0_a_ride.log
+S_40_x0_ride_a level 0 base: turns 35 REFUSED runs away 224s | start2: turns 69 ok 484s | step: turns 29 ok 484s | window: turns 14 ok 206s checks move 0.0010
+== p3_S_40_x0_b.log
+S_40_x0_given_b level 0 base: turns 26 REFUSED runs away 160s | start2: turns 16 ok 101s | step: turns 8 ok 116s | window: turns 1 ok 12s checks move 0.0000
+== p3_S_40_x0_b_ride.log
+S_40_x0_ride_b level 0 base: turns 82 ok 536s | start2: turns 266 ok 1818s | step: turns 29 ok 398s | window: turns 14 ok 183s checks move 0.0010
+== p3_S_40_x1_a.log
+S_40_x1_given_a level 0 base: turns 17 ok 102s | start2: turns 16 ok 109s | step: turns 8 ok 102s | window: turns 1 ok 11s checks move 0.0000
+== p3_S_40_x1_b.log
+S_40_x1_given_b level 0 base: turns 42 REFUSED runs away 262s | start2: turns 16 ok 113s | step: turns 8 ok 101s | window: turns 1 ok 15s checks move 0.0000
+== p3_S_40_x2_a.log
+S_40_x2_given_a level 0 base: turns 13 ok 83s 
+== p3_S_40_x2_b.log
+S_40_x2_given_b level 0 base: turns 13 ok 87s 
+== p3_S_40_x3_a.log
+S_40_x3_given_a level 0 base: turns 13 ok 95s 
+== p3_S_40_x3_b.log
+S_40_x3_given_b level 0 base: turns 13 ok 81s 
+== p3_S_40_x4_a.log
+S_40_x4_given_a level 0 base: turns 13 ok 86s 
+== p3_S_40_x4_b.log
+S_40_x4_given_b level 0 base: turns 13 ok 88s 
+== p3_S_40_x5_a.log
+S_40_x5_given_a level 0 base: turns 13 ok 87s 
+== p3_S_40_x5_b.log
+S_40_x5_given_b level 0 base: turns 13 ok 85s 
+== p3_S_40_x6_a.log
+S_40_x6_given_a level 0 base: turns 13 ok 78s 
+== p3_S_40_x6_b.log
+S_40_x6_given_b level 0 base: turns 13 ok 88s 
+== p3_S_40_x7_a.log
+S_40_x7_given_a level 0 base: turns 13 ok 76s 
+== p3_S_40_x7_b.log
+S_40_x7_given_b level 0 base: turns 13 ok 89s 
+== p3_S_40_x8_a.log
+S_40_x8_given_a level 0 base: turns 13 ok 76s 
+== p3_S_40_x8_b.log
+S_40_x8_given_b level 0 base: turns 13 ok 105s 
+== p3_S_4_x0_a.log
+S_4_x0_given_a level 0 base: turns 39 REFUSED runs away 16s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_S_4_x0_a_ride.log
+S_4_x0_ride_a level 0 base: turns 600 REFUSED turns do not settle 266s | start2: turns 82 ok 34s | step: turns 34 ok 30s | window: turns 13 ok 11s checks move 0.0018
+== p3_S_4_x0_b.log
+S_4_x0_given_b level 0 base: turns 46 REFUSED runs away 18s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_S_4_x0_b_ride.log
+S_4_x0_ride_b level 0 base: turns 105 ok 44s | start2: turns 85 ok 34s | step: turns 34 ok 30s | window: turns 13 ok 11s checks move 0.0018
+== p3_S_4_x1_a.log
+S_4_x1_given_a level 0 base: turns 19 ok 8s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_S_4_x1_b.log
+S_4_x1_given_b level 0 base: turns 32 ok 12s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_S_4_x2_a.log
+S_4_x2_given_a level 0 base: turns 11 ok 5s 
+== p3_S_4_x2_b.log
+S_4_x2_given_b level 0 base: turns 11 ok 6s 
+== p3_S_4_x3_a.log
+S_4_x3_given_a level 0 base: turns 12 ok 5s 
+== p3_S_4_x3_b.log
+S_4_x3_given_b level 0 base: turns 12 ok 5s 
+== p3_U_10_x0_a.log
+U_10_x0_given_a level 0 base: turns 41 REFUSED runs away 48s | start2: turns 16 ok 17s | step: turns 8 ok 17s | window: turns 2 ok 4s checks move 0.0000
+== p3_U_10_x0_b.log
+U_10_x0_given_b level 0 base: turns 19 ok 23s | start2: turns 16 ok 20s | step: turns 8 ok 20s | window: turns 2 ok 4s checks move 0.0000
+== p3_U_10_x1_a.log
+U_10_x1_given_a level 0 base: turns 54 REFUSED runs away 60s | start2: turns 16 ok 17s | step: turns 8 ok 18s | window: turns 2 ok 4s checks move 0.0000
+== p3_U_10_x1_b.log
+U_10_x1_given_b level 0 base: turns 34 ok 43s | start2: turns 16 ok 23s | step: turns 8 ok 17s | window: turns 2 ok 4s checks move 0.0000
+== p3_U_10_x2_a.log
+U_10_x2_given_a level 0 base: turns 12 ok 13s 
+== p3_U_10_x2_b.log
+U_10_x2_given_b level 0 base: turns 12 ok 13s 
+== p3_U_10_x3_a.log
+U_10_x3_given_a level 0 base: turns 12 ok 16s 
+== p3_U_10_x3_b.log
+U_10_x3_given_b level 0 base: turns 12 ok 13s 
+== p3_U_20_x0_a.log
+U_20_x0_given_a level 0 base: turns 17 ok 38s | start2: turns 15 ok 34s | step: turns 8 ok 35s | window: turns 1 ok 4s checks move 0.0000
+== p3_U_20_x0_b.log
+U_20_x0_given_b level 0 base: turns 27 ok 61s | start2: turns 15 ok 33s | step: turns 8 ok 35s | window: turns 1 ok 4s checks move 0.0000
+== p3_U_20_x1_a.log
+U_20_x1_given_a level 0 base: turns 7 REFUSED runs away 15s | start2: turns 15 ok 34s | step: turns 8 ok 35s | window: turns 1 ok 4s checks move 0.0000
+== p3_U_20_x1_b.log
+U_20_x1_given_b level 0 base: turns 51 REFUSED runs away 118s | start2: turns 15 ok 32s | step: turns 8 ok 36s | window: turns 1 ok 5s checks move 0.0000
+== p3_U_20_x2_a.log
+U_20_x2_given_a level 0 base: turns 12 ok 27s 
+== p3_U_20_x2_b.log
+U_20_x2_given_b level 0 base: turns 13 ok 29s 
+== p3_U_20_x3_a.log
+U_20_x3_given_a level 0 base: turns 13 ok 28s 
+== p3_U_20_x3_b.log
+U_20_x3_given_b level 0 base: turns 13 ok 29s 
+== p3_U_20_x4_a.log
+U_20_x4_given_a level 0 base: turns 13 ok 29s 
+== p3_U_20_x4_b.log
+U_20_x4_given_b level 0 base: turns 13 ok 29s 
+== p3_U_20_x5_a.log
+U_20_x5_given_a level 0 base: turns 13 ok 29s 
+== p3_U_20_x5_b.log
+U_20_x5_given_b level 0 base: turns 13 ok 29s 
+== p3_U_20_x6_a.log
+U_20_x6_given_a level 0 base: turns 13 ok 29s 
+== p3_U_20_x6_b.log
+U_20_x6_given_b level 0 base: turns 12 ok 26s 
+== p3_U_20_x7_a.log
+U_20_x7_given_a level 0 base: turns 13 ok 29s 
+== p3_U_20_x7_b.log
+U_20_x7_given_b level 0 base: turns 13 ok 29s 
+== p3_U_20_x8_a.log
+U_20_x8_given_a level 0 base: turns 13 ok 29s 
+== p3_U_20_x8_b.log
+U_20_x8_given_b level 0 base: turns 13 ok 29s 
+== p3_U_40_x0_a.log
+U_40_x0_given_a level 0 base: turns 33 REFUSED runs away 236s | start2: turns 16 ok 128s | step: turns 8 ok 104s | window: turns 1 ok 12s checks move 0.0000
+== p3_U_40_x0_a_ride.log
+U_40_x0_ride_a level 0 base: turns 85 ok 540s | start2: turns 58 ok 364s | step: turns 28 ok 73s | window: turns 15 ok 213s checks move 0.0007
+== p3_U_40_x0_b.log
+U_40_x0_given_b level 0 base: turns 35 REFUSED runs away 219s | start2: turns 16 ok 96s | step: turns 8 ok 93s | window: turns 1 ok 11s checks move 0.0000
+== p3_U_40_x0_b_ride.log
+U_40_x0_ride_b level 0 base: turns 50 REFUSED runs away 322s | start2: turns 62 ok 416s | step: turns 28 ok 392s | window: turns 15 ok 218s checks move 0.0007
+== p3_U_40_x1_a.log
+U_40_x1_given_a level 0 base: turns 40 REFUSED runs away 309s | start2: turns 15 ok 103s | step: turns 8 ok 101s | window: turns 1 ok 12s checks move 0.0000
+== p3_U_40_x1_b.log
+U_40_x1_given_b level 0 base: turns 42 REFUSED runs away 264s | start2: turns 15 ok 89s | step: turns 8 ok 92s | window: turns 1 ok 12s checks move 0.0000
+== p3_U_40_x2_a.log
+U_40_x2_given_a level 0 base: turns 13 ok 87s 
+== p3_U_40_x2_b.log
+U_40_x2_given_b level 0 base: turns 13 ok 75s 
+== p3_U_40_x3_a.log
+U_40_x3_given_a level 0 base: turns 13 ok 82s 
+== p3_U_40_x3_b.log
+U_40_x3_given_b level 0 base: turns 13 ok 75s 
+== p3_U_40_x4_a.log
+U_40_x4_given_a level 0 base: turns 13 ok 79s 
+== p3_U_40_x4_b.log
+U_40_x4_given_b level 0 base: turns 13 ok 75s 
+== p3_U_40_x5_a.log
+U_40_x5_given_a level 0 base: turns 13 ok 78s 
+== p3_U_40_x5_b.log
+U_40_x5_given_b level 0 base: turns 13 ok 76s 
+== p3_U_40_x6_a.log
+U_40_x6_given_a level 0 base: turns 13 ok 77s 
+== p3_U_40_x6_b.log
+U_40_x6_given_b level 0 base: turns 13 ok 75s 
+== p3_U_40_x7_a.log
+U_40_x7_given_a level 0 base: turns 13 ok 79s 
+== p3_U_40_x7_b.log
+U_40_x7_given_b level 0 base: turns 13 ok 77s 
+== p3_U_40_x8_a.log
+U_40_x8_given_a level 0 base: turns 13 ok 83s 
+== p3_U_40_x8_b.log
+U_40_x8_given_b level 0 base: turns 13 ok 77s 
+== p3_U_4_x0_a.log
+U_4_x0_given_a level 0 base: turns 66 REFUSED runs away 26s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_U_4_x0_a_ride.log
+U_4_x0_ride_a level 0 base: turns 78 ok 32s | start2: turns 74 ok 30s | step: turns 33 ok 29s | window: turns 14 ok 12s checks move 0.0013
+== p3_U_4_x0_b.log
+U_4_x0_given_b level 0 base: turns 21 ok 8s | start2: turns 16 ok 9s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_U_4_x0_b_ride.log
+U_4_x0_ride_b level 0 base: turns 50 REFUSED runs away 22s | start2: turns 73 ok 36s | step: turns 33 ok 31s | window: turns 14 ok 15s checks move 0.0013
+== p3_U_4_x1_a.log
+U_4_x1_given_a level 0 base: turns 54 REFUSED runs away 21s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_U_4_x1_b.log
+U_4_x1_given_b level 0 base: turns 38 REFUSED runs away 16s | start2: turns 16 ok 6s | step: turns 8 ok 6s | window: turns 1 ok 1s checks move 0.0001
+== p3_U_4_x2_a.log
+U_4_x2_given_a level 0 base: turns 11 ok 4s 
+== p3_U_4_x2_b.log
+U_4_x2_given_b level 0 base: turns 12 ok 6s 
+== p3_U_4_x3_a.log
+U_4_x3_given_a level 0 base: turns 13 ok 5s 
+== p3_U_4_x3_b.log
+U_4_x3_given_b level 0 base: turns 13 ok 5s 
+== ref_S.log
+S_4_closed reference {'it': 80, 'd': 9.318728219583015e-07, 'early': 4.490376452346312e-05, 'why': '', 'end': 7.708807275627457e-13, 'sec': 131.9630799293518, 'ok': True, 'uv': -0.8774246786345403, 'minQ': 0.001, 'maxQ': 0.001, 'balance': 0.0005145649415531234}
+== ref_U.log
+U_4_closed_q0.0002 reference {'it': 120, 'd': 8.608157392290178e-07, 'early': 4.0301449077903e-05, 'why': '', 'end': 3.548496697397178e-14, 'sec': 197.6345977783203, 'ok': True, 'uv': -0.7831983783293684, 'minQ': 5e-05, 'maxQ': 5e-05, 'balance': 0.00038797046835597034}
+U_4_closed_q5e-05 reference {'it': 100, 'd': 8.139259884768182e-07, 'early': 4.010321430687239e-05, 'why': '', 'end': 8.829823548489841e-15, 'sec': 164.00385880470276, 'ok': True, 'uv': -0.7789397634805242, 'minQ': 1.25e-05, 'maxQ': 1.25e-05, 'balance': 0.00038227611395652214}

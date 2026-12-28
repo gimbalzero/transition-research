@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 13:35 UTC by this machine): 126 of 130 jobs done; four solves running (two size-40 rides, U at zero stirring); expected end about 14:45. Odd: nothing new. No miss read yet.
+Status (Amalswind, 2026-12-28 14:28 UTC by this machine): done. report.md has the words of the lines; parts one, two and three (S, U) run; A, R, G, S+ not run.
