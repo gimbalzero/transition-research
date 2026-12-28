@@ -285,6 +285,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermenhild** | judge of Walthild's page on a memory of whole trios | judge | neutral | done |
 | **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | at work |
 | **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | at work |
+| **Hiltgund** | own session, branch `claude/push-where-miss`: takes form B's miss on six swirls apart, trio by trio | numerical experiments | distrusts the first explanation | at work |
 | **Irmlind** | own session: how many swirls must be followed (foundation F4), branch `claude/push-free-swirls` (on the current Opus: solver written from scratch) | dynamical systems | writes the line before looking | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
