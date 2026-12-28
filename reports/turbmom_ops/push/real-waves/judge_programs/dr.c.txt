@@ -1,0 +1,30 @@
+/* own draws: complex amplitudes of half the waves, RK4, noise halves around the sampling point; 16 independent groups of lanes */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include <stdint.h>
+#define G 8
+typedef double V[G];
+static int H,nl,na,*li,*lj,*ai,*ap,*as;static double *lr,*lm,*ar,*am;
+static uint64_t st;static double U(){st+=0x9E3779B97F4A7C15ULL;uint64_t z=st;z=(z^(z>>30))*0xBF58476D1CE4E5B9ULL;z=(z^(z>>27))*0x94D049BB133111EBULL;z^=z>>31;return ((z>>11)+.5)*0x1p-53;}
+static void non(V*x,V*o){/* x[2i],x[2i+1]; i>=H conj */
+ for(int e=0;e<na;e++){int p=ap[e],s=as[e];double sp=p<H?1:-1,ss=s<H?1:-1;p%=H;s%=H;double*a=x[2*p],*b=x[2*p+1],*c=x[2*s],*d=x[2*s+1],*r=o[2*ai[e]],*m=o[2*ai[e]+1],cr=ar[e],ci=am[e];
+  for(int l=0;l<G;l++){double re=a[l]*c[l]-sp*ss*b[l]*d[l],im=ss*a[l]*d[l]+sp*b[l]*c[l];r[l]+=cr*re-ci*im;m[l]+=cr*im+ci*re;}}}
+static void rhs(V*x,V*o){memset(o,0,2*H*sizeof(V));non(x,o);for(int e=0;e<nl;e++){double*a=x[2*lj[e]],*b=x[2*lj[e]+1],*r=o[2*li[e]],*m=o[2*li[e]+1];for(int l=0;l<G;l++){r[l]+=lr[e]*a[l]-lm[e]*b[l];m[l]+=lr[e]*b[l]+lm[e]*a[l];}}}
+int main(int c,char**v){FILE*f=fopen(v[1],"r");double h=atof(v[2]),burn=atof(v[3]),T=atof(v[4]);int lanes=atoi(v[5]);st=atol(v[6])*7919ULL;double q=atof(v[7]);
+ if(fscanf(f,"%d%d%d",&H,&nl,&na)!=3)return 1;li=malloc(4*nl);lj=malloc(4*nl);lr=malloc(8*nl);lm=malloc(8*nl);ai=malloc(4*na);ap=malloc(4*na);as=malloc(4*na);ar=malloc(8*na);am=malloc(8*na);
+ for(int i=0;i<nl;i++)if(fscanf(f,"%d%d%lf%lf",li+i,lj+i,lr+i,lm+i)!=4)return 1;for(int i=0;i<na;i++)if(fscanf(f,"%d%d%d%lf%lf",ai+i,ap+i,as+i,ar+i,am+i)!=5)return 1;
+ int n=2*H;V x[128],a[128],b[128],d[128],e[128],y[128];int gr=lanes/G;double*m=calloc(4*H*H,8);long nb=burn/h,nt=T/h;double sg=sqrt(q*h/4);
+ for(int g=0;g<16;g++){memset(m,0,32*H*H);long cnt=0;
+ for(int r=0;r<gr;r++){for(int i=0;i<n;i++)for(int l=0;l<G;l++)x[i][l]=.4*(U()+U()+U()-1.5);
+  for(long s=0;s<nb+nt;s++){
+   #define NO if(q>0)for(int i=0;i<n;i++)for(int l=0;l<G;l+=2){double R=sg*sqrt(-2*log(U())),t=2*M_PI*U();x[i][l]+=R*cos(t);x[i][l+1]+=R*sin(t);}
+   NO
+   if(s>=nb&&s%10==0){memset(a,0,sizeof a);non(x,a);cnt++;for(int i=0;i<H;i++)for(int j=0;j<H;j++){double p=0,w=0,u=0,z=0;for(int l=0;l<G;l++){p+=x[2*i][l]*x[2*j][l]+x[2*i+1][l]*x[2*j+1][l];w+=x[2*i+1][l]*x[2*j][l]-x[2*i][l]*x[2*j+1][l];u+=a[2*i][l]*x[2*j][l]+a[2*i+1][l]*x[2*j+1][l];z+=a[2*i+1][l]*x[2*j][l]-a[2*i][l]*x[2*j+1][l];}
+     m[2*(i*H+j)]+=p;m[2*(i*H+j)+1]+=w;m[2*(H*H+i*H+j)]+=u;m[2*(H*H+i*H+j)+1]+=z;}}
+   NO
+   #define FE for(int i=0;i<n;i++)for(int l=0;l<G;l++)
+   rhs(x,a);FE y[i][l]=x[i][l]+h/2*a[i][l];rhs(y,b);FE y[i][l]=x[i][l]+h/2*b[i][l];rhs(y,d);FE y[i][l]=x[i][l]+h*d[i][l];rhs(y,e);FE x[i][l]+=h/6*(a[i][l]+2*b[i][l]+2*d[i][l]+e[i][l]);}}
+ for(int i=0;i<4*H*H;i++)m[i]/=(double)cnt*G;fwrite(m,8,4*H*H,stdout);}
+ return 0;}

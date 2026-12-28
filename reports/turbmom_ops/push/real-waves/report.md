@@ -1,5 +1,7 @@
 EXAMINER REPORT  mode=LINE+EXAMINE  commit=c3aaf3c14f7d06de6160f174b7a12fc7ea104314  (Gundrada, 28 December 2026)
 
+**JUDGED (Adelgunde, [audit](../../judge/push_real_waves_audit.md), whose wordings bind): upheld with limits. B's miss is real (three cells by a second program), and FORM DEAD follows from the letter of the form line; if answers found off the path have no standing there, the word is no decision. Not upheld: the pairs' numbers in the unstirred cells U1 to U3 (not a valid answer; about +4% in U1), any single part of the assumption as the one that broke, "speaks mildly for B", and that the exact flow jumps.**
+
 # FORM DEAD for B, equation (6), by one line: its stress isn't nearer than the pairs' in 7 of 8 counting cells (line: two thirds)
 **Core: not touched. Ride cells: NO DECISION.** Read this with the word:
 - No cell is dead by itself, none that counts is alive. R never became impossible at full coupling, and no memory there grew.

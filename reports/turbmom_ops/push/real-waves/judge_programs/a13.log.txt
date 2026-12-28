@@ -1,0 +1,16 @@
+   0 1.6e+00 uv/draws 1.0000 0s
+   31 7.9e-07 uv/draws 1.5404 5s
+S2 pairs da 0.08 ages 2500 E [4.0736 4.2964 4.053  4.053 ] uv -0.82135 stress +54.04% energy by wave 34.9% left at end 1e-06
+   total energy balance left over: 1.50e-03 of the loss
+   wave (np.int64(1), np.int64(0)) negative-age part of G 6.5e-05 marched |G| at ages [(0.0, 1.7), (10.0, 1.5e-05), (20.0, 2.5e-10), (40.0, 1e-19), (60.0, 8.3e-21), (79.9, 1.2e-21)]
+   wave (np.int64(0), np.int64(1)) negative-age part of G 1.3e-04 marched |G| at ages [(0.0, 1.7), (10.0, 0.00061), (20.0, 7.1e-07), (40.0, 6e-13), (60.0, 4.9e-19), (79.9, 2e-21)]
+   wave (np.int64(1), np.int64(1)) negative-age part of G 4.1e-05 marched |G| at ages [(0.0, 1.7), (10.0, 0.0025), (20.0, 3.1e-06), (40.0, 4.4e-12), (60.0, 6.2e-18), (79.9, 2.2e-21)]
+   wave (np.int64(1), np.int64(-1)) negative-age part of G 4.1e-05 marched |G| at ages [(0.0, 1.7), (10.0, 0.0025), (20.0, 3.1e-06), (40.0, 4.4e-12), (60.0, 6.2e-18), (79.9, 2.2e-21)]
+   0 1.6e+00 uv/draws 1.0000 1s
+   31 7.9e-07 uv/draws 1.5404 16s
+S2 pairs da 0.08 ages 7500 E [4.0736 4.2964 4.053  4.053 ] uv -0.82135 stress +54.04% energy by wave 34.9% left at end 3e-12
+   total energy balance left over: 1.50e-03 of the loss
+   wave (np.int64(1), np.int64(0)) negative-age part of G 6.5e-05 marched |G| at ages [(0.0, 1.7), (10.0, 1.5e-05), (20.0, 2.5e-10), (40.0, 7e-20), (60.0, 2.3e-21), (79.9, 1.3e-21)]
+   wave (np.int64(0), np.int64(1)) negative-age part of G 7.0e-05 marched |G| at ages [(0.0, 1.7), (10.0, 0.00061), (20.0, 7.1e-07), (40.0, 6e-13), (60.0, 4.9e-19), (79.9, 1.9e-21)]
+   wave (np.int64(1), np.int64(1)) negative-age part of G 4.1e-05 marched |G| at ages [(0.0, 1.7), (10.0, 0.0025), (20.0, 3.1e-06), (40.0, 4.4e-12), (60.0, 6.2e-18), (79.9, 2.1e-21)]
+   wave (np.int64(1), np.int64(-1)) negative-age part of G 4.1e-05 marched |G| at ages [(0.0, 1.7), (10.0, 0.0025), (20.0, 3.1e-06), (40.0, 4.4e-12), (60.0, 6.2e-18), (79.9, 2.1e-21)]

@@ -1,0 +1,12 @@
+from net import *
+c=sys.argv[1];T=float(sys.argv[2]);h=float(sys.argv[3]);n,q=cell(c);t=time.time()
+A=n.A;en=A[np.ix_(n.bar,range(n.N),range(n.N))];en=en+en.transpose(1,2,0)+en.transpose(2,0,1)
+print(c,'N',n.N,'D',n.D,'quartic',n.nq,'energy',abs(en).max(),'maxA',abs(A).max(),'%.0fs'%(time.time()-t),flush=True)
+m=draws(n,q,'d_'+c,h,300,T,16,int(sys.argv[4]) if len(sys.argv)>4 else 11);H=n.H
+mask=(n.k[:H,None]==n.k[None,:H]).all(-1)
+def lift(z):
+    # impose the two reflections by averaging is NOT done here; blocks only
+    Z=np.zeros((n.N,n.N),complex);Z[:H,:H]=z*mask;Z[H:,H:]=(z*mask).conj();return Z
+g=[info(n,lift(z)) for z in m[:,0]];uv=np.array([x[1] for x in g]);E=np.array([x[0] for x in g]);R=lift(m[:,0].mean(0));W=lift(m[:,1].mean(0))
+X=n.L@R+W;print(' draws h',h,'E',E.mean(0).round(4),'uv %.5f +- %.5f'%(uv.mean(),uv.std(ddof=1)/4),'balance %.1e'%(abs(X+X.conj().T+q*np.eye(n.N)).max()/abs(n.L@R).max()),'%.0fs'%(time.time()-t),flush=True)
+np.save('ex_'+c+'.npy',np.array([R,W]))

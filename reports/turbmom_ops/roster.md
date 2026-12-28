@@ -283,8 +283,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermgard** | judge of Volkrun's page on the exact law of memory | judge | neutral | done |
 | **Walthild** | looks for a memory of whole trios that large passing swirls don't disturb (on the current Opus: hard) | symmetry under moving frames, statistical theory of trios | asks which quantity doesn't notice the ride | done: hint filed |
 | **Ermenhild** | judge of Walthild's page on a memory of whole trios | judge | neutral | done |
-| **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | done: form B dead by one line, audit pending |
-| **Adelgunde** | judge of Gundrada's test on real waves | judge | neutral | at work |
+| **Gundrada** | tests form B of the trio memory on real waves in shear, lines first (on the current Opus: the design is the hard part) | examiner | asks what would fool the test | done: form B dead by one line, upheld with limits |
+| **Adelgunde** | judge of Gundrada's test on real waves | judge | neutral | done |
 | **Friedrun** | what must hold when exchange is strong and friction hardly matters (on the current Opus: hard) | scale and symmetry arguments in statistical physics | asks what may not depend on where we stop looking | done: hint filed |
 | **Theudelinde** | judge of Friedrun's page on the demands | judge | neutral | at work |
 | **Rotraud** | follow the few swirls that carry, average only what they settle: does it close, and what does it cost (on the current Opus: hard) | dynamical systems with many scales | counts before believing | at work |

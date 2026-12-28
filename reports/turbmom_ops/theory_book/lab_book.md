@@ -2167,3 +2167,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Strong exchange on a small net stands for turbulence." "Independence of the stopping place selects." "T = Theta(R) S" for a lone trio.
 **What it taught.** (1) Demands sieve, they don't build. (2) What is left out acts one by one only if it is small and fast. (3) A closure can be tested at equal energies without friction or stirring.
 (`push/strong-side/page.md`; goes to a judge.)
+
+## Ruling on form B on real waves (Adelgunde, judge, 28 December 2026)
+**Question.** Is form B's miss on real waves real, and does the word "dead" follow?
+**Reasoning.** Own program for exact draws, B and pairs on three cells: B +49, +28 and +39%, as reported. In the unstirred cell the pairs' answer is not valid: the response to a nudge has a part before the nudge, and energy doesn't balance.
+**Outcome.** *Audited.* Upheld with limits. Dead by the letter of the line; no decision if answers found off the path don't count. B's exchange is wrong already on the exact flow's own averages.
+**What broke.** B's rule for how a trio's disturbance is remembered, as a whole. My reading "the exact flow itself can jump": only a steep rise is shown.
+**What it taught.** (1) A rival has to be checked as hard as the form it judges. (2) The form line must say beforehand what an answer found off the path counts for.
+(`judge/push_real_waves_audit.md`)

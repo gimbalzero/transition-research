@@ -1,0 +1,6 @@
+U1 N 36 D 288 quartic 2124 energy 3.2751579226442118e-15 maxA 0.7071067811865488 0s
+ draws h 0.01 E [4.1661 4.6275 4.1954 4.1958 3.7344 4.4993] uv -1.12104 +- 0.00369 balance 7.7e-05 32s
+U1 B at draws R: exchange by wave off 30.2%, blocks 15.4%, production-weighted trace [ 0.1258 -0.124  -0.0269 -0.0262  0.2832 -0.2318] [ 0.1036 -0.1905 -0.0055 -0.0051  0.2615 -0.164 ] 1.0s
+4f at draws R theta 4.3e-08
+U1 B from draws R: E [5.9033 6.5013 5.749  5.749  5.3923 6.1202] uv -1.56293 stress +39.42% energy by wave 39.3% 34s
+  quasi-steady growth rates, largest real parts [-0.6746 -0.5941 -0.3377 -0.0383] 58s

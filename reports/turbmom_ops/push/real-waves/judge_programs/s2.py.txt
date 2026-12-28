@@ -1,0 +1,35 @@
+# S2, S5: Theta by the roots of the pencil; memory marched in age; several starts
+from net import *
+import net
+def theta_e(f,L3,T0=None,tol=0):
+    m=len(f);w,V=np.linalg.eig(np.block([[np.zeros((m,m)),np.eye(m)],[f,-L3]]));o=np.argsort(-w.real);gap=w.real[o[m-1]]-w.real[o[m]]
+    X=V[:m,o[:m]];T=(X/w[o[:m]])@np.linalg.inv(X);r=np.linalg.norm(T@(-L3+f@T)-np.eye(m));net.gap=gap
+    if not r<1e-6: return None,r,0
+    return T,r,0
+def march(f,L3,da,na):
+    m=len(f);G=np.zeros((na+1,m,m),complex);G[0]=np.eye(m);A=np.linalg.inv(np.eye(m)-da/2*L3+da*da/4*f);co=np.zeros((m,m),complex);S=G[0]/2
+    for i in range(na):   # trapezoid, fully implicit in the end points
+        mid=np.tensordot(G[i:0:-1],G[1:i+1],axes=([0,2],[0,1])) if i else 0*co
+        rhs=G[i]+da/2*(L3@G[i]-f@co)-da/2*f@(da*(mid+G[i+1]*0)) 
+        G[i+1]=np.linalg.inv(np.eye(m)-da/2*L3+da*da/2*f)@rhs;co=da*(mid+G[i+1])
+        S=S+G[i+1]
+        if np.linalg.norm(G[i+1])>1e3*m: return 'grows',i*da,None
+    return np.array([np.linalg.norm(z) for z in G])/m**.5,na*da,(S-G[-1]/2)*da
+if __name__=='__main__':
+  net.theta=theta_e
+  for c in sys.argv[1:]:
+    n,q=cell(c);R,W=np.load('ex_'+c+'.npy');E0,u0=info(n,R);t=time.time()
+    # average over the two reflections (z -> -z; turn by pi about z): through wave exchange, applied by symmetrizing energies only when asked
+    for nm,X in (('draws R',R),):
+        for fac in (1.,4.):
+            try: w,T,f,L3=B_W(n,X,fac)
+            except ValueError as e: print(c,nm,fac,e,'gap',net.gap,flush=True);continue
+            tr=lambda W:info(n,W)[0]
+            print(c,nm,'f x',fac,'by wave off %.1f%% blocks %.1f%%'%(100*abs(tr(w)-tr(W)).sum()/abs(tr(W)).sum(),100*np.linalg.norm(w+w.conj().T-W-W.conj().T)/np.linalg.norm(W+W.conj().T)),'gap %.3f'%net.gap,'stress-weighted W: B %.5f draws %.5f'%((n.uv*w).sum().real,(n.uv*W).sum().real),flush=True)
+            if fac==1 and n.D<120:
+                z,am,S=march(f,L3,.02,900);print('   memory',z if isinstance(z,str) else ('left %.1e'%z[-1],'largest %.2f'%z.max()),'integral vs Theta', None if S is None else '%.1e'%(np.linalg.norm(S-T)/np.linalg.norm(T)),'%.0fs'%(time.time()-t),flush=True)
+    for fac in (1.,4.,0.):
+        try: r,J,mem=solveB(n,R,q,fac,verb=False) if fac else (None,'skip',None)
+        except (ValueError,np.linalg.LinAlgError) as e: r,J=None,str(e)
+        if r is None: print(c,'f x',fac,'none',J);continue
+        E,u=info(n,r);print(c,'f x',fac,'solved from draws R: E',E.round(4),'uv %.5f stress %+.2f%% energy by wave %.1f%%'%(u,100*(u/u0-1),100*abs(E-E0).sum()/E0.sum()),'%.0fs'%(time.time()-t),flush=True)

@@ -1,0 +1,143 @@
+# Adelgunde: own derivation. complex modes, u x omega form; f from ladder operators on Hermite monomials, no symmetry used
+import numpy as np, scipy.sparse as sp, itertools as it, sys, time, subprocess, os
+from collections import defaultdict
+class O: pass
+def build(waves,nmax,nu,S=1.0):
+    n=O(); y,w=np.polynomial.legendre.leggauss(40); y=(y+1)*np.pi/2; w=w/2
+    M=[]
+    for s in (1,-1):
+        for (a,g) in waves:
+            a_,g_=s*a,s*g; k2=a*a+g*g
+            for m in range(nmax+1): M.append((a_,g_,'z',m))
+            for m in range(1,nmax+1): M.append((a_,g_,'v',m))
+    N=len(M); u=np.zeros((N,3,len(y)),complex); om=u.copy()
+    for i,(a,g,t,m) in enumerate(M):
+        k2=a*a+g*g; c,s=np.cos(m*y),np.sin(m*y)
+        if t=='z':  # from stream function i(g,-a): conj partner = mode with -k
+            f=[1j*g*c,0*y,-1j*a*c]; df=[-1j*g*m*s,0*y,1j*a*m*s]
+        else:
+            f=[1j*a*m*c/k2,s,1j*g*m*c/k2]; df=[-1j*a*m*m*s/k2,m*c,-1j*g*m*m*s/k2]
+        f=np.array(f,complex);df=np.array(df,complex); nn=np.sqrt((w*abs(f)**2).sum()); f/=nn; df/=nn
+        u[i]=f; om[i]=[df[2]-1j*g*f[1], 1j*g*f[0]-1j*a*f[2], 1j*a*f[1]-df[0]]
+    k=np.array([(a,g) for a,g,_,_ in M]); H=N//2; bar=(np.arange(N)+H)%N
+    assert np.allclose(u[bar],u.conj())
+    A=np.zeros((N,N,N),complex)
+    for p in range(N):
+        for q in range(N):
+            ks=k[p]+k[q]; I=[i for i in range(N) if (k[i]==ks).all()]
+            if I:
+                x=.5*(np.cross(u[p],om[q],axis=0)+np.cross(u[q],om[p],axis=0))
+                for i in I: A[i,p,q]=(w*(u[i].conj()*x)).sum()
+    A[abs(A)<1e-13]=0
+    U=np.zeros((3,len(y)));U[0]=S*(y-np.pi/2); Om=np.zeros((3,len(y)));Om[2]=-S
+    L=np.zeros((N,N),complex)
+    for j in range(N):
+        x=np.cross(U,om[j],axis=0)+np.cross(u[j],Om,axis=0)
+        for i in range(N):
+            if (k[i]==k[j]).all(): L[i,j]=(w*(u[i].conj()*x)).sum()
+        L[j,j]-=nu*(k[j]@k[j]+M[j][3]**2)
+    n.uv=np.array([[(w*u[i,0]*u[j,1].conj()).sum() if (k[i]==k[j]).all() else 0 for j in range(N)] for i in range(N)])
+    n.N=N;n.H=H;n.bar=bar;n.k=k;n.A=A;n.L=L;n.S=S;n.nw=len(waves);n.b=H//n.nw;n.waves=waves
+    n.blk=[np.arange(n.b)+n.b*j for j in range(2*n.nw)]
+    # patterns
+    cub=[t for t in it.combinations_with_replacement(range(N),3) if not (k[list(t)].sum(0)).any()]
+    ic={t:i for i,t in enumerate(cub)}; n.D=len(cub)
+    byk=defaultdict(list)
+    for i in range(N): byk[tuple(k[i])].append(i)
+    prs={i:[(p,q) for p in range(N) for q in byk.get(tuple(k[i]-k[p]),[])] for i in range(N)}
+    qi={}; r1=[];c1=[];x1=[]; r2=[];c2=[];x2=[]; rl=[];cl=[];xl=[]; si=[]
+    for a,t in enumerate(cub):
+        for l in range(3):
+            o=[t[m] for m in range(3) if m!=l]
+            for p,q in prs[t[l]]:
+                z=tuple(sorted(o+[p,q])); j=qi.setdefault(z,len(qi)); r1.append(a);c1.append(j);x1.append((t[l]*N+p)*N+q)
+            for p in byk[tuple(k[t[l]])]: rl.append(a);cl.append(ic[tuple(sorted(o+[p]))]);xl.append(t[l]*N+p)
+            si.append((t[l]*N+bar[o[0]])*N+bar[o[1]])
+    for z,j in qi.items():   # quartic monomial -> cubic, one contraction
+        for l in range(4):
+            rest=[z[m] for m in range(4) if m!=l]
+            for m in range(3):
+                P=bar[rest[m]]; o=[rest[mm] for mm in range(3) if mm!=m]
+                for q in byk.get(tuple(k[z[l]]-k[P]),[]):
+                    r2.append(j);c2.append(ic[tuple(sorted(o+[q]))]);x2.append((z[l]*N+P)*N+q)
+    n.p1=tuple(map(np.array,(r1,c1,x1)));n.p2=tuple(map(np.array,(r2,c2,x2)));n.pl=tuple(map(np.array,(rl,cl,xl)));n.si=np.array(si).reshape(-1,3);n.nq=len(qi)
+    n.cub=np.array(cub);n.ic=ic
+    return n
+def full(n,h): # h: list of nw hermitian blocks -> R
+    R=np.zeros((n.N,n.N),complex)
+    for j in range(n.nw): R[np.ix_(n.blk[j],n.blk[j])]=h[j];R[np.ix_(n.blk[j+n.nw],n.blk[j+n.nw])]=h[j].conj()
+    return R
+def pack(n,R):
+    o=[];iu=np.triu_indices(n.b,1)
+    for j in range(n.nw):
+        h=R[np.ix_(n.blk[j],n.blk[j])];o+=[np.diag(h).real,h[iu].real,h[iu].imag]
+    return np.concatenate(o)
+def unpack(n,x):
+    iu=np.triu_indices(n.b,1);m=n.b**2;H=[]
+    for j in range(n.nw):
+        z=x[j*m:(j+1)*m];h=np.zeros((n.b,n.b),complex);e=len(iu[0]);h[iu]=z[n.b:n.b+e]+1j*z[n.b+e:];h=h+h.conj().T+np.diag(z[:n.b]);H.append(h)
+    return full(n,H)
+def parts(n,R,fac=1.0):
+    e,v=np.linalg.eigh(R)
+    # block-wise lower Cholesky as whitening (differs from the symmetric root)
+    C=np.zeros_like(R)
+    for j in range(n.nw):
+        ii=np.ix_(n.blk[j],n.blk[j]);c=np.linalg.cholesky(R[ii]);C[ii]=c;jj=np.ix_(n.blk[j+n.nw],n.blk[j+n.nw]);C[jj]=c.conj()
+    Ci=np.linalg.inv(C); B=np.einsum('ij,jpq,pr,qs->irs',Ci,n.A,C,C,optimize=True); b=B.ravel()
+    P=sp.csr_matrix((b[n.p1[2]],n.p1[:2]),shape=(n.D,n.nq)); Qm=sp.csr_matrix((2*b[n.p2[2]],n.p2[:2]),shape=(n.nq,n.D))
+    f=-(P@Qm).toarray()*fac; Lw=(Ci@n.L@C).ravel(); L3=sp.csr_matrix((Lw[n.pl[2]],n.pl[:2]),shape=(n.D,n.D)).toarray()
+    s=2*b[n.si].sum(1); return C,B,f,L3,s
+def theta(f,L3,T0=None,tol=1e-9):
+    I=np.eye(len(f));T=T0
+    if T is None: T=np.linalg.inv(np.sqrt(np.linalg.norm(f,2))*I-L3)
+    for k in range(300):
+        New=np.linalg.inv(-L3+f@T);d=np.linalg.norm(New-T)/np.linalg.norm(New);T=(T+New)/2
+        if d<tol: return New,d,k
+    return None,d,k
+def exchange(n,C,B,T):  # W_ij=<n_i u_j^*>
+    X=np.zeros((n.N,)*3,complex)
+    for p in it.permutations(range(3)): X[tuple(n.cub[:,p].T)]=T
+    return C@np.einsum('ipq,pqj->ij',B,X[:,:,n.bar],optimize=True)@C.conj().T
+def B_W(n,R,fac=1.0,mem=None,th=None):
+    C,B,f,L3,s=parts(n,R,fac);T,d,k=theta(f,L3,None if mem is None else mem.get('T'))
+    if T is None: raise ValueError('theta %.1e'%d)
+    if mem is not None: mem['T']=T
+    return exchange(n,C,B,T@s),T,f,L3
+def solveB(n,R,q,fac=1.0,tol=1e-8,verb=True):
+    Q=q*np.eye(n.N);mem={}
+    def F(x,m):
+        R=unpack(n,x);W=B_W(n,R,fac,m)[0];X=n.L@R+W;return pack(n,X+X.conj().T+Q)
+    x=pack(n,R);g=F(x,mem);sc=np.linalg.norm(pack(n,n.L@R+(n.L@R).conj().T))+1e-30;J=None
+    for k in range(40):
+        r=np.linalg.norm(g)/sc
+        if verb: print('   newton',k,'%.1e'%r,flush=True)
+        if r<tol: return unpack(n,x),J,mem
+        fresh=J is None
+        if fresh:
+            J=np.zeros((len(x),)*2);h=1e-5*abs(x).max()
+            for j in range(len(x)): z=x.copy();z[j]+=h;J[:,j]=(F(z,dict(mem))-g)/h
+        dx=-np.linalg.lstsq(J,g,rcond=1e-10)[0];l=1.0;ok=False
+        while l>1e-3:
+            try:
+                m=dict(mem);z=x+l*dx;gn=F(z,m)
+                if np.linalg.norm(gn)<(1-.1*l if fresh else .3)*np.linalg.norm(g): ok=True;break
+            except (np.linalg.LinAlgError,ValueError): pass
+            if not fresh: break
+            l/=2
+        if not ok:
+            if fresh: return None,'stall %.1e'%r,mem
+            J=None;continue
+        s_=z-x;J=J+np.outer(gn-g-J@s_,s_)/(s_@s_);x=z;g=gn;mem=m
+    return None,'count',mem
+def info(n,R): return np.array([2*np.trace(R[np.ix_(b,b)]).real for b in n.blk[:n.nw]]),float((n.uv*R).sum().real)
+w4=[(1,0),(0,1),(1,1),(1,-1)];w6=w4+[(2,0),(0,2)];w8=w6+[(1,2),(1,-2)]
+CELL=dict(S1=(w4,1,.1,.02),S2=(w4,1,.03,.02),S3=(w6,1,.03,.02),S4=(w8,1,.03,.02),S5=(w4,2,.03,.02),S6=(w6,1,.03,.002),U1=(w6,1,.015,0),U2=(w8,1,.015,0),U3=(w4,2,.015,0))
+def cell(c): a=CELL[c];return build(*a[:3]),a[3]
+def draws(n,q,tag,h=.01,burn=300,T=2500,lanes=64,seed=11,eps=1.):
+    # complex half-plane variables; C program; dz=Lz+A z z + noise (E|dW|^2 = q dt)
+    H=n.H;e=[(i,p,s,eps*n.A[i,p,s]*(1 if p==s else 2)) for i in range(H) for p in range(n.N) for s in range(p,n.N) if n.A[i,p,s]!=0]
+    l=[(i,j,n.L[i,j]) for i in range(H) for j in range(H) if abs(n.L[i,j])>1e-14]
+    with open(tag+'.txt','w') as f:
+        f.write(f'{H} {len(l)} {len(e)}\n');[f.write('%d %d %.17g %.17g\n'%(i,j,c.real,c.imag)) for i,j,c in l];[f.write('%d %d %d %.17g %.17g\n'%(i,p,s,c.real,c.imag)) for i,p,s,c in e]
+    out=subprocess.run(['./dr',tag+'.txt',str(h),str(burn),str(T),str(lanes),str(seed),str(q)],capture_output=True,check=True).stdout
+    m=np.frombuffer(out,complex).reshape(16,2,H,H);os.remove(tag+'.txt');return m

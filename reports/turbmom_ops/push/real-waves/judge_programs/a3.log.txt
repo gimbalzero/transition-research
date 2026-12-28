@@ -1,0 +1,11 @@
+S2 draws R f x 1.0 by wave off 4.3% blocks 39.8% gap 1.950 stress-weighted W: B 0.15306 draws 0.09067
+   memory ('left 3.7e-02', 'largest 1.00') integral vs Theta 2.0e-02 94s
+S2 draws R f x 4.0 by wave off 52.2% blocks 47.6% gap 3.929 stress-weighted W: B 0.07955 draws 0.09067
+S2 f x 1.0 solved from draws R: E [3.9548 4.1858 3.952  3.952 ] uv -0.79392 stress +48.90% energy by wave 31.4% 97s
+S2 f x 4.0 solved from draws R: E [7.128  7.8868 6.6641 6.6641] uv -1.55783 stress +192.17% energy by wave 132.1% 101s
+S2 f x 0.0 none skip
+S6 draws R f x 1.0 by wave off 24.5% blocks 16.7% gap 0.435 stress-weighted W: B 0.10027 draws 0.12138
+S6 draws R f x 4.0 by wave off 58.3% blocks 56.6% gap 3.025 stress-weighted W: B 0.05443 draws 0.12138
+S6 f x 1.0 solved from draws R: E [1.0121 1.414  0.9449 0.9449 0.6698 1.0567] uv -0.46346 stress +28.49% energy by wave 25.4% 38s
+S6 f x 4.0 none stall 4.7e-01
+S6 f x 0.0 none skip

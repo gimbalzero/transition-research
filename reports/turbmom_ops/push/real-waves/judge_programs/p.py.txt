@@ -1,0 +1,41 @@
+# pairs with their own two-time average C and own answer G; own program. real-lag arrays, spectra by FFT, start from the draws' R
+from net import *
+import scipy.linalg as sl
+c=sys.argv[1];da=float(sys.argv[2]);na=int(sys.argv[3]);tau=float(sys.argv[4]);n,q=cell(c);R,Wx=np.load('ex_'+c+'.npy');E0,u0=info(n,R);t0=time.time()
+if len(sys.argv)>5: q=float(sys.argv[5])
+b=n.b;K=2*n.nw;Q=q*np.eye(b);ks=[tuple(n.k[z[0]]) for z in n.blk];ix={k:i for i,k in enumerate(ks)};cj=[(i+n.nw)%K for i in range(K)]
+Lb=[n.L[np.ix_(z,z)] for z in n.blk];Ab=lambda i,p,s:n.A[np.ix_(n.blk[i],n.blk[p],n.blk[s])]
+tri={i:[(p,ix[(ks[i][0]-ks[p][0],ks[i][1]-ks[p][1])]) for p in range(K) if (ks[i][0]-ks[p][0],ks[i][1]-ks[p][1]) in ix] for i in range(n.nw)}
+M=4*na;om=2*np.pi*np.fft.fftfreq(M,da);a=np.arange(na)*da
+def ft(f): # int_0^inf e^{-i om a} f da, trapezoid
+    return (np.fft.fft(f,n=M,axis=0)-.5*f[0])*da
+def back(F): return (np.fft.ifft(F,axis=0)/da)[:na]
+G0=[];C0=[];g0=[];c0=[];I=np.eye(b)
+for i in range(n.nw):
+    P=np.array([sl.expm(Lb[i]*da)]);e,V=np.linalg.eig(Lb[i]);Vi=np.linalg.inv(V);Gi=np.einsum('ij,aj,jk->aik',V,np.exp(np.outer(a,e)),Vi);G0.append(Gi)
+    g=np.linalg.inv(1j*om[:,None,None]*I-Lb[i]);g0.append(g);r0=sl.solve_continuous_lyapunov(Lb[i],-Q);C0.append(Gi@r0);c0.append(g@Q@g.conj().transpose(0,2,1))
+gs=np.exp(-(a/tau)**2/2)[:,None,None]
+G=[G0[i]*gs for i in range(n.nw)];C=[(G0[i]*gs)@R[np.ix_(n.blk[i],n.blk[i])] for i in range(n.nw)]
+hist=[];sc=[abs(c[0]).max() for c in C]
+for k in range(400):
+    Gf=G+[g.conj() for g in G];Cf=C+[g.conj() for g in C];Gn=[];Cn=[]
+    for i in range(n.nw):
+        S=np.zeros((na,b,b),complex);D=S.copy()
+        for p,s in tri[i]:
+            A1=Ab(i,p,s);A2=Ab(p,cj[s],i)
+            X=np.einsum('ipq,apr->airq',A1,Cf[p],optimize=True);Y=np.einsum('airq,aqs->airs',X,Cf[s],optimize=True);D+=2*np.einsum('airs,jrs->aij',Y,A1.conj(),optimize=True)
+            X=np.einsum('ipq,apr->airq',A1,Gf[p],optimize=True);Y=np.einsum('airq,aqs->airs',X,Cf[s],optimize=True);S+=4*np.einsum('airs,rsj->aij',Y,A2,optimize=True)
+        Dw=ft(D);Dw=Dw+Dw.conj().transpose(0,2,1);g=np.linalg.inv(1j*om[:,None,None]*I-Lb[i]-ft(S));cc=g@(Q+Dw)@g.conj().transpose(0,2,1)
+        Gn.append(G0[i]+back(g-g0[i]));Cn.append(C0[i]+back(cc-c0[i]))
+    x=np.concatenate([np.concatenate([G[i].ravel(),C[i].ravel()/sc[i]]) for i in range(n.nw)]);y=np.concatenate([np.concatenate([Gn[i].ravel(),Cn[i].ravel()/sc[i]]) for i in range(n.nw)])
+    r=y-x;d=abs(r).max();hist.append((x,r));hist=hist[-7:]
+    if k%25==0 or d<1e-6: print('  ',k,'%.1e'%d,'uv/draws %.4f'%(sum(2*(n.uv[np.ix_(n.blk[i],n.blk[i])]*C[i][0]).sum().real for i in range(n.nw))/u0),'%.0fs'%(time.time()-t0),flush=True)
+    if d<1e-6 or not np.isfinite(d): break
+    if len(hist)>1 and k>3:
+        dF=np.array([r-z[1] for z in hist[:-1]]);dX=np.array([x-z[0] for z in hist[:-1]]);m=(dF.conj()@dF.T).real;gm=np.linalg.solve(m+1e-11*np.trace(m)*np.eye(len(m)),(dF.conj()@r).real);x=x+.5*r-gm@(dX+.5*dF)
+    else: x=x+.5*r
+    o=0
+    for i in range(n.nw):
+        z=G[i].size;G[i]=x[o:o+z].reshape(G[i].shape);C[i]=x[o+z:o+2*z].reshape(C[i].shape)*sc[i];o+=2*z
+RR=full(n,[(z[0]+z[0].conj().T)/2 for z in C]);E,u=info(n,RR)
+print(c,'pairs da',da,'ages',na,'E',E.round(4),'uv %.5f stress %+.2f%% energy by wave %.1f%% left at end %.0e'%(u,100*(u/u0-1),100*abs(E-E0).sum()/E0.sum(),max(abs(z[-1]).max()/abs(z[0]).max() for z in C)),flush=True)

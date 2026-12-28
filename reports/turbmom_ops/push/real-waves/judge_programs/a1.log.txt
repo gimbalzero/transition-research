@@ -1,0 +1,24 @@
+S6 N 36 D 288 quartic 2124 energy 3.2751579226442118e-15 maxA 0.7071067811865488 0s
+ draws h 0.02 E [0.8501 1.1063 0.7624 0.7636 0.4995 0.837 ] uv -0.36070 +- 0.00147 balance 8.8e-04 21s
+S6 B at draws R: exchange by wave off 24.5%, blocks 16.7%, production-weighted trace [ 0.0154 -0.0634  0.0009  0.0001  0.0712 -0.0241] [ 0.0362 -0.0796 -0.0001 -0.0002  0.064  -0.0203] 1.5s
+S6 4f at draws R: exchange by wave off 58.3%, blocks 56.6%, production-weighted trace [ 0.0052 -0.0334 -0.0007 -0.0011  0.0381 -0.0081] [ 0.0362 -0.0796 -0.0001 -0.0002  0.064  -0.0203] 2.1s
+S6 B from draws R: E [1.0121 1.414  0.9449 0.9449 0.6698 1.0567] uv -0.46346 stress +28.49% energy by wave 25.4% 29s
+  quasi-steady growth rates, largest real parts [-0.5126 -0.3963 -0.2919 -0.05  ] 47s
+S2 N 24 D 108 quartic 621 energy 5.551115123125783e-17 maxA 0.4999999999999991 0s
+ draws h 0.02 E [3.1691 3.2981 2.8653 2.8766] uv -0.53319 +- 0.00196 balance 8.6e-04 12s
+B at draws R theta 8.2e-01
+4f at draws R theta 1.5e+00
+Traceback (most recent call last):
+  File "b.py", line 8, in <module>
+    r,J,mem=solveB(n,R,q,verb=False)
+            ~~~~~~^^^^^^^^^^^^^^^^^^
+  File "net.py", line 110, in solveB
+    x=pack(n,R);g=F(x,mem);sc=np.linalg.norm(pack(n,n.L@R+(n.L@R).conj().T))+1e-30;J=None
+                  ~^^^^^^^
+  File "net.py", line 109, in F
+    R=unpack(n,x);W=B_W(n,R,fac,m)[0];X=n.L@R+W;return pack(n,X+X.conj().T+Q)
+                    ~~~^^^^^^^^^^^
+  File "net.py", line 103, in B_W
+    if T is None: raise ValueError('theta %.1e'%d)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: theta 8.2e-01

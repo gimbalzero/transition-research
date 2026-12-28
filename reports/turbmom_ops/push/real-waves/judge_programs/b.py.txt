@@ -1,0 +1,17 @@
+from net import *
+c=sys.argv[1];n,q=cell(c);R,W=np.load('ex_'+c+'.npy');E0,u0=info(n,R);t=time.time()
+tr=lambda W:info(n,W)[0]
+for nm,f in (('B',1.),('4f',4.)):
+    try:
+        w,Th,f_,L3=B_W(n,R,f);print(c,nm,'at draws R: exchange by wave off %.1f%%, blocks %.1f%%, production-weighted trace'%(100*abs(tr(w)-tr(W)).sum()/abs(tr(W)).sum(),100*np.linalg.norm(w+w.conj().T-W-W.conj().T)/np.linalg.norm(W+W.conj().T)),tr(w).round(4),tr(W).round(4),'%.1fs'%(time.time()-t),flush=True)
+    except ValueError as e: print(nm,'at draws R',e)
+r,J,mem=solveB(n,R,q,verb=False)
+if r is None: print('B none',J)
+else:
+    E,u=info(n,r);print(c,'B from draws R: E',E.round(4),'uv %.5f stress %+.2f%% energy by wave %.1f%%'%(u,100*(u/u0-1),100*abs(E-E0).sum()/E0.sum()),'%.0fs'%(time.time()-t),flush=True)
+    np.save('B_'+c+'.npy',r)
+    # fresh Jacobian: quasi-steady relaxation dR/dt = balance
+    x=pack(n,r);Q=q*np.eye(n.N)
+    def F(x):
+        R=unpack(n,x);X=n.L@R+B_W(n,R,1.,dict(mem))[0];return pack(n,X+X.conj().T+Q)
+    g=F(x);h=1e-5*abs(x).max();J=np.array([(F(x+h*e)-g)/h for e in np.eye(len(x))]).T;ev=np.linalg.eigvals(J);print('  quasi-steady growth rates, largest real parts',np.sort(ev.real)[-4:].round(4),'%.0fs'%(time.time()-t),flush=True)

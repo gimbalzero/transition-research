@@ -1,0 +1,12 @@
+   0 8.2e-02 uv/draws 1.0406 0s
+U1 pairs da 0.025 ages 4000 E [4.2901 4.6851 4.2984 4.2984 3.8207 4.3527] uv -1.16439 stress +3.87% energy by wave 2.4% left at end 6e-02
+   total energy balance left over: 3.11e-02 of the loss
+   0 3.8e-01 uv/draws 1.0387 0s
+   50 3.0e-06 uv/draws 1.5410 14s
+   55 8.9e-07 uv/draws 1.5409 16s
+U1 pairs da 0.025 ages 3000 E [7.7869 8.136  7.5339 7.5339 7.109  7.629 ] uv -1.72740 stress +54.09% energy by wave 79.9% left at end 5e-17
+   total energy balance left over: -1.70e-01 of the loss
+   0 4.5e-01 uv/draws 5.6789 0s
+   5 5.4e-08 uv/draws 5.6789 0s
+U1 pairs da 0.08 ages 800 E [55.7965 54.2646 49.9928 49.9928 51.8414 53.8085] uv -6.36620 stress +467.89% energy by wave 1142.0% left at end 2e-09
+   total energy balance left over: -1.22e+00 of the loss
