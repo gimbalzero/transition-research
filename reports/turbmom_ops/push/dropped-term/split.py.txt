@@ -1,0 +1,37 @@
+"""size 4: the crossed term split by what the twin's random trio signs do to a member.
+'squared': every trio enters an even number of times (same in flow and every twin). 'ring': the rest = whole - squared."""
+import flow,mw,cross,numpy as np,sys
+name=sys.argv[1]
+n,info,tri,P,Q,G,C=flow.base(name,4,0)
+full=cross.enum
+count={'squared':0,'all':0}
+def only_squared(A,neg,kind,k,placings=None):
+    for num,wt,lab,hats in full(A,neg,kind,k,placings):
+        T=[]
+        for v in 'xyzw':
+            h=hats[v];o=lab[(v,h)];p,q=[lab[(v,l)] for l in cross.LEGS[v] if l!=h];T.append(tri.canon((neg(o),p,q)))
+        count['all']+=1
+        if all(T.count(t)%2==0 for t in T): count['squared']+=1;yield num,wt,lab,hats
+cross.enum=only_squared
+out={}
+for h in (.2,.1):
+    cr=flow.Crossed(tri,P,h,8.0);out[h]=cr(G,C)
+    if h==.2: print(name,'members',count,flush=True);cr0=cr
+o={k:(4*out[.1][k][:,::2]-out[.2][k])/3 for k in 'SD'}
+cr=cr0;S2,D2=cr.total(o);W,Ht,bad=flow.exchange(tri,P,cr,o,G,C)
+def lin(S2,D2):
+    r={}
+    for lam in (.05,-.05):
+        n2,i2,t2,P2,Q2=flow.setup(name,4,0);flow.with_extra(P2,S2,D2,lam)
+        g,c,_,i=P2.solve(G,C,Q=Q,tol=1e-8);x=flow.numbers(n,tri,P2,c,P2.W(g,c),Q);r[lam]=x
+    return {k:(r[.05][k]-r[-.05][k])/.1 for k in ('uv','E')}
+sq=lin(S2,D2)
+base_uv=flow.numbers(n,tri,P,C,P.W(G,C),Q)['uv']
+print(f'{name}4 squared-sign members: first correction uv {sq["uv"]:+.5f} E {sq["E"]:+.3f}  (size of stress {-sq["uv"]:+.5f}); trio energy sum {bad:.4f}',flush=True)
+for sg in (0,1,2):
+    z=np.load(f'once_{name}4_x{sg}.npz')
+    whole={k:z[k] for k in 'SD'}
+    n3,i3,tri3,_,_=flow.setup(name,4,sg);crw=flow.Crossed(tri3,P,.2,8.0)
+    cross.enum=full;crw=flow.Crossed(tri3,P,.2,8.0);cross.enum=only_squared
+    Sw,Dw=crw.total(whole);t=lin(Sw,Dw)
+    print(f'{name}4 x{sg}: |stress| change: whole {-t["uv"]:+.5f} = squared {-sq["uv"]:+.5f} + ring {-(t["uv"]-sq["uv"]):+.5f} ; energy whole {t["E"]:+.3f} = {sq["E"]:+.3f} + {t["E"]-sq["E"]:+.3f}',flush=True)

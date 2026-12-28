@@ -6,7 +6,7 @@
 - Complete and counted. It is the known one-crossing ("vertex") correction; our record held it on small nets as "inner vertices bare" (`push/three-swirl-answer`).
 - **It does not supply the gap.** At size 4 its first-order effect moves the flow's stress away from the exact value and moves the sign-scrambled twins' the other way.
 - It does remove most of the harm of a uniform slow ride (order V² cancels).
-- As a final equation this route can't pass, on present evidence: more below.
+- In my reading this route can't pass as a final equation; a judge decides. More below.
 
 ## 1. The set
 Lines: C(a), the two-time average; G(a), the answer. Corners: the coupling, one answered leg each. The pair closure is the memory's loss S = M G C M and the feeding D = ½ M C C M.
@@ -75,6 +75,17 @@ Stress (`lin_S.log.txt`, `lin_U.log.txt`). Exact from the committed draws.
 - Size of the term: 3 to 9% of the pairs' loss S; 8 to 16% of their exchange (gross). Energy: flow 16.12 → 16.30 (exact 14.99).
 - On the coarse grid alone the flow's change is +0.005, not +0.010 (`lin_raw.log.txt`): grid error matters at this level.
 
+**What a cheaper form would have to imitate** (`split.log.txt`). Members split by what random trio signs do to them. *Squared:* every trio an even number of times (1296 of 8208; the same in flow and twins). *Ring:* the rest. Change in the size of the stress:
+
+| | whole | squared | ring |
+|---|---|---|---|
+| S flow | +0.0104 | −0.0013 | +0.0116 |
+| S twin 1 | −0.0156 | −0.0013 | −0.0143 |
+| S twin 2 | −0.0025 | −0.0013 | −0.0012 |
+| U | running | | |
+
+The squared members are small; the answer is in the rings. Over random signs the ring part averages to zero, and the flow's own ring part (+0.012 in S) is no larger than one twin draw's (−0.014), with the opposite sign to what is wanted.
+
 ## 5. Is the series settling?
 Small nets with exact answers (six swirls, four trios; `small.log.txt`; the older program; error in ln of the hand-down, twin/twin):
 
@@ -106,6 +117,6 @@ No cheap exact route found: the graph is not a chain of products, so no fast wav
 | U's stirring 5·10⁻⁵ | taken over from the many-waves test |
 
 ## 8. Verdict on the route
-**This route can't, because** the first term pairs leave out has, on this flow at size 4, the wrong sign for the gap; it doesn't vanish for the twin; it overshoots wherever it can be held against exact answers; and between walls it is about eight powers of ten over the line. What it is good for: it says the missing stress is not a matter of the next order, and that a slow ride's harm is partly repaired at fourth order.
+**In my reading this route can't (a judge decides), because** the first term pairs leave out has, on this flow at size 4, the wrong sign for the gap; it doesn't vanish for the twin; it overshoots wherever it can be held against exact answers; and between walls it is about eight powers of ten over the line. What it is good for: it suggests the missing stress is not a matter of the next order, and that a slow ride's harm is partly repaired at fourth order.
 
 Not said: nothing about dressed corners (rival 1's matter or a joined one), other shears, walls, or sizes beyond those run.

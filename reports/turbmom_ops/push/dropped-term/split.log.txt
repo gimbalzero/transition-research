@@ -1,0 +1,5 @@
+S members {'squared': 1296, 'all': 8208}
+S4 squared-sign members: first correction uv +0.00128 E -0.019  (size of stress -0.00128); trio energy sum 0.0011
+S4 x0: |stress| change: whole +0.01037 = squared -0.00128 + ring +0.01164 ; energy whole +0.178 = -0.019 + +0.197
+S4 x1: |stress| change: whole -0.01557 = squared -0.00128 + ring -0.01429 ; energy whole -0.257 = -0.019 + -0.238
+S4 x2: |stress| change: whole -0.00252 = squared -0.00128 + ring -0.00124 ; energy whole -0.041 = -0.019 + -0.022

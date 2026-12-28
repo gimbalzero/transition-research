@@ -8,7 +8,10 @@ cr=flow.Crossed(tri,P,.2,8.0);z=np.load(f'once_{name}4_x{sg}.npz');raw=np.load(f
 corr={k:z[k]-raw[k] for k in 'SD'}
 base=type(P).sums
 ck=f'solved_{name}4_x{sg}.npz';lam=0.;g,c=G,C;ex={k:raw[k]+corr[k] for k in 'SD'}
-for lam in (.25,.5,.65,.8,.9,1.0):
+start=.25
+if os.path.exists(ck) and len(sys.argv)>3:
+    z=np.load(ck);g,c=z['G'],z['C'];ex={k:z[k] for k in 'SD'};start=float(z['lam']);print('resumed at lam',start,flush=True)
+for lam in [x for x in (.25,.5,.65,.8,.9,1.0) if x>=start-1e-9]:
     for it in range(30):
         S2,D2=cr.total(ex);n2,i2,t2,P2,Q2=flow.setup(name,4,sg);flow.with_extra(P2,S2,D2,lam)
         g1,c1,_,i=P2.solve(g,c,Q=Q,tol=1e-7,itmax=300)
