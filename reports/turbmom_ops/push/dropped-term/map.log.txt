@@ -1,0 +1,6 @@
+waves 4 trios 2
+S wave assignments 96
+D wave assignments 120
+imaginary parts: A 2.731840309377788e-17 G 2.3865159442326766e-17 C 8.563367943899476e-17
+S largest 20.118392979350514 difference complex-wave vs real-swirl 3.3307578055631796e-14
+D largest 56.17831828012577 difference complex-wave vs real-swirl 9.954586789306208e-14

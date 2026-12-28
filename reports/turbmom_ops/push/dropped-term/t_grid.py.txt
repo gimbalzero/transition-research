@@ -1,0 +1,8 @@
+import numpy as np, ex, cross
+A={(0,0,0):ex.M/2};neg=lambda w:0
+def W(h,T):
+    Nt=int(round(T/h));t=np.arange(2*Nt+1)*h
+    G=[np.array([np.diag(np.exp(-ex.n*x)) for x in t],complex)];C=[G[0]*ex.F[None,None,:]]
+    o={kd:cross.run(cross.build(A,neg,kd,[0],lambda k,p,q,num:0),G,C,neg,h,Nt,Nt)[0] for kd in 'SD'}
+    wt=np.full(Nt+1,h);wt[0]/=2;wt[-1]/=2
+    return np.real(np.einsum('a,aij,aij->i',wt,o['D'],G[0][:Nt+1])+np.einsum('a,aij,aij->i',wt,o['S'],C[0][:Nt+1])),o

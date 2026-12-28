@@ -1,0 +1,68 @@
+"""three-wave made-up complex net (waves +-1,+-2,+-3 with k1+k2+k3=0, 2 swirls) against the same net written in real swirls"""
+import numpy as np, cross
+rng=np.random.default_rng(3);nc=2
+W=[(1,0),(0,1),(1,1),(1,-1)];K=len(W);sig=W+[(-a,-b) for a,b in W];neg=lambda w:(w+K)%(2*K)
+def cplx(*s): return rng.normal(size=s)+1j*rng.normal(size=s)
+A={}
+def put(o,p,q,C):
+    A[(o,p,q)]=C;A[(o,q,p)]=C.transpose(0,2,1)
+    A[(neg(o),neg(p),neg(q))]=C.conj();A[(neg(o),neg(q),neg(p))]=C.conj().transpose(0,2,1)
+T=set()
+for i in range(2*K):
+    for j in range(2*K):
+        for l in range(2*K):
+            if all(sig[i][d]+sig[j][d]+sig[l][d]==0 for d in (0,1)):
+                t=min(tuple(sorted((i,j,l))),tuple(sorted(map(neg,(i,j,l)))))
+                T.add(t)
+for t in sorted(T):
+    for m in range(3):
+        o,p,q=t[m],t[(m+1)%3],t[(m+2)%3]
+        put(o,neg(p),neg(q),cplx(2,2,2)*.4)
+print('waves',K,'trios',len(T))
+h=.25;n=41;t=np.arange(n)*h
+def fun():
+    a,b=cplx(2,2)*.3,cplx(2,2)*.3
+    return np.array([np.exp(-(1.1+.4j)*x)*(np.eye(2)+a*x+b*x*x) for x in t])
+G=[fun() for k in range(K)];G=G+[g.conj() for g in G]
+C=[]
+for k in range(K):
+    X=cplx(2,2);P=X@X.conj().T/2;C.append(G[k]@P)
+C=C+[c.conj() for c in C]
+for k in range(K):
+    G[k][0]=np.eye(2)
+M=2*K*nc
+def block(kind):
+    B=cross.build(A,neg,kind,range(2*K),lambda k,p,q,num:k)
+    o=cross.run(B,G,C,neg,h,12,24);print(kind,'wave assignments',len(B['wt']));S=np.zeros((13,M,M),complex)
+    for s,k in enumerate(B['slots']):
+        j=k
+        S[:,2*k:2*k+2,2*j:2*j+2]+=o[s]
+    return S
+Sc=block('S');Dc=block('D')
+# real swirls r: z = U r, z the 12 complex ones
+U=np.zeros((M,M),complex);s2=2**-.5
+for w in range(K):
+    for a in range(2):
+        i=2*w+a;j=2*neg(w)+a;U[i,i]=s2;U[i,j]=1j*s2;U[j,i]=s2;U[j,j]=-1j*s2
+V=np.linalg.inv(U)
+Ac=np.zeros((M,M,M),complex)
+for (o,p,q),X in A.items(): Ac[2*o:2*o+2,2*p:2*p+2,2*q:2*q+2]=X
+Ar=np.einsum('io,opq,pj,qk->ijk',V,Ac,U,U,optimize=True)
+def full(F,kind):
+    out=[]
+    for x in range(n):
+        Mx=np.zeros((M,M),complex)
+        for w in range(2*K):
+            j=w
+            Mx[nc*w:nc*w+nc,nc*j:2*j+2]=F[w][x]
+        if kind=='G': out.append(V@Mx@U)
+        else:                                   # <z z^H>
+            out.append(V@Mx@V.conj().T)
+    return np.array(out)
+B={(0,0,0):Ar};Gr=[full(G,'G')];Cr=[full(C,'C')]
+print('imaginary parts: A',abs(Ar.imag).max(),'G',abs(Gr[0].imag).max(),'C',abs(Cr[0].imag).max())
+for kind,Xc in (('S',Sc),('D',Dc)):
+    b=cross.build(B,lambda w:0,kind,[0],lambda k,p,q,num:0)
+    o=cross.run(b,Gr,Cr,lambda w:0,h,12,24)[0]
+    want=np.array([V@Xc[i]@(U if kind=='S' else V.conj().T) for i in range(13)])
+    print(kind,'largest',abs(want).max(),'difference complex-wave vs real-swirl',abs(o-want).max())
