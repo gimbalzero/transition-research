@@ -1,0 +1,18 @@
+no answer 1.0 0.05 256 {'it': 329, 'd': 100708659.23103371, 'early': 106573149.75754318, 'why': 'runs away'}
+S6 pairs gam 0.0 da 0.05 ages 12.8 nfft 4096: uv 70524.402325 miss -19608518.865% turns 600 d 1.9e+01 g early 9.4e-01 left at end 1.9e+00 | balance by trace -1.70e+06 of stirring, largest entry 1.61e+11 33s turns do not settle
+S6 pairs gam 1.0 da 0.05 ages 12.8 nfft 16384: uv 10687789.535108 miss -2971604920.974% turns 600 d 4.2e+06 g early 2.7e+01 left at end 4.7e-01 | balance by trace +1.38e+15 of stirring, largest entry 1.32e+16 133s turns do not settle
+no answer 0.0 0.05 256 {'it': 355, 'd': 125278836.52353907, 'early': 77019943.59114546, 'why': 'runs away'}
+S6 pairs gam 1.0 da 0.05 ages 19.2 nfft 4096: uv -0.368657 miss +2.500% turns 78 d 8.8e-07 g early 2.7e-05 left at end 9.1e-04 | balance by trace +1.42e-03 of stirring, largest entry 1.26e-02 5s 
+S6 pairs gam 0.0 da 0.05 ages 19.2 nfft 4096: uv -0.328880 miss -8.559% turns 49 d 2.6e-07 g early 9.4e-01 left at end 1.2e-01 | balance by trace +5.70e-01 of stirring, largest entry 1.01e+01 3s 
+S6 pairs gam 1.0 da 0.05 ages 25.6 nfft 4096: uv -0.368655 miss +2.500% turns 54 d 4.4e-07 g early 2.7e-05 left at end 1.1e-04 | balance by trace +1.44e-03 of stirring, largest entry 1.26e-02 3s 
+S6 pairs gam 0.0 da 0.05 ages 25.6 nfft 4096: uv -0.328879 miss -8.559% turns 46 d 6.2e-07 g early 9.4e-01 left at end 1.4e-01 | balance by trace +5.70e-01 of stirring, largest entry 1.01e+01 4s 
+S6 pairs gam 1.0 da 0.05 ages 25.6 nfft 8192: uv -0.368656 miss +2.500% turns 47 d 8.7e-07 g early 2.7e-05 left at end 1.1e-04 | balance by trace +1.43e-03 of stirring, largest entry 1.26e-02 8s 
+S6 pairs gam 0.0 da 0.05 ages 25.6 nfft 8192: uv -0.368571 miss +2.477% turns 50 d 6.0e-07 g early 4.5e-02 left at end 2.4e-04 | balance by trace +2.77e-03 of stirring, largest entry 2.14e-02 6s 
+S6 pairs gam 1.0 da 0.05 ages 51.2 nfft 4096: uv -0.368657 miss +2.500% turns 52 d 6.9e-07 g early 2.7e-05 left at end 9.8e-09 | balance by trace +1.43e-03 of stirring, largest entry 1.26e-02 5s 
+S6 pairs gam 0.0 da 0.05 ages 51.2 nfft 4096: uv -0.328879 miss -8.559% turns 51 d 8.8e-07 g early 9.4e-01 left at end 2.6e-01 | balance by trace +5.70e-01 of stirring, largest entry 1.01e+01 5s 
+S6 pairs gam 1.0 da 0.05 ages 51.2 nfft 8192: uv -0.368653 miss +2.499% turns 49 d 9.9e-07 g early 2.7e-05 left at end 9.8e-09 | balance by trace +1.47e-03 of stirring, largest entry 1.25e-02 8s 
+S6 pairs gam 0.0 da 0.05 ages 51.2 nfft 8192: uv -0.368568 miss +2.476% turns 50 d 9.6e-07 g early 4.5e-02 left at end 4.5e-04 | balance by trace +2.80e-03 of stirring, largest entry 2.15e-02 8s 
+S6 pairs gam 1.0 da 0.025 ages 25.6 nfft 8192: uv -0.368558 miss +2.473% turns 46 d 3.4e-07 g early 6.7e-06 left at end 1.1e-04 | balance by trace +3.41e-04 of stirring, largest entry 3.15e-03 6s 
+S6 pairs gam 0.0 da 0.025 ages 25.6 nfft 8192: uv -0.328790 miss -8.584% turns 51 d 7.4e-07 g early 9.4e-01 left at end 1.4e-01 | balance by trace +5.70e-01 of stirring, largest entry 1.01e+01 8s 
+S6 pairs gam 1.0 da 0.025 ages 51.2 nfft 16384: uv -0.368558 miss +2.473% turns 48 d 4.2e-07 g early 6.7e-06 left at end 9.7e-09 | balance by trace +3.39e-04 of stirring, largest entry 3.14e-03 19s 
+S6 pairs gam 0.0 da 0.025 ages 51.2 nfft 16384: uv -0.368480 miss +2.451% turns 48 d 4.5e-07 g early 4.5e-02 left at end 4.5e-04 | balance by trace +1.60e-03 of stirring, largest entry 2.23e-02 15s 

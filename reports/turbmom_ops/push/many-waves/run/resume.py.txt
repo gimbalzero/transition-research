@@ -1,0 +1,18 @@
+"""resumed part bit-identical: draws cut after 3 of 8 batches and continued; pairs cut after a time and continued."""
+import exact, mw, pairs, numpy as np, hashlib, os, glob
+h=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]
+for f in glob.glob('raw/resume*'): os.remove(f)
+exact.run('S',4,0,5,.02,40,tag='raw/resumeA')
+exact.run('S',4,0,5,.02,40,tag='raw/resumeB',maxb=3); print('after cut, bytes',os.path.getsize('raw/resumeB.out'))
+exact.run('S',4,0,5,.02,40,tag='raw/resumeB')
+print('draws straight',h('raw/resumeA.out'),h('raw/resumeA.out.state'),'| cut and resumed',h('raw/resumeB.out'),h('raw/resumeB.out.state'))
+n,c=mw.cell('S6',1);tri=mw.Tri(n);P=pairs.Pairs(tri)
+R=np.array([np.eye(3)*.1]*tri.K);Q=n.q[:,:,None]*np.eye(3)
+G,C=P.start(R);a=P.solve(G,C,Q=Q,tol=1e-6,itmax=40)
+cuts=0
+while True:
+    b=P.solve(G,C,Q=Q,tol=1e-6,itmax=40,save='raw/resume_pairs.npz',maxsec=.3)
+    if b[3].get('why')!='paused': break
+    cuts+=1
+# 40 turns both ways: compare the last iterate through the saved turn count and the change
+print('pairs cut',cuts,'times | straight d %.17g turns %d | resumed d %.17g turns %d'%(a[3]['d'],a[3]['it'],b[3]['d'],b[3]['it']))

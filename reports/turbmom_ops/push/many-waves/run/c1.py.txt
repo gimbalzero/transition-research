@@ -1,0 +1,67 @@
+"""control 1: energy leak per trio; trio list against brute force; ordered/doubled A against -(u.grad)u formed on a grid."""
+import mw, numpy as np, itertools, sys
+from math import pi
+rng=np.random.default_rng(7)
+def rand(tri):
+    u=rng.normal(size=(tri.K,3))+1j*rng.normal(size=(tri.K,3));u*=tri.n.keep;return np.concatenate([u,u.conj()])
+def brute(tri):
+    w=tri.sig;idx={x:i for i,x in enumerate(w)};o=set()
+    for i in range(len(w)):
+        for j in range(i,len(w)):
+            r=(-w[i][0]-w[j][0],-w[i][1]-w[j][1])
+            if r in idx: o.add(tri.canon((i,j,idx[r])))
+    return o
+def leak(tri,u):
+    worst=0.
+    for t in tri.trios:
+        e=0.;sc=0.
+        for l,m,n_,f in tri.legs(t):
+            A=tri.A.get((t[l],tri.neg(t[m]),tri.neg(t[n_])))
+            if A is None: continue
+            N=f*np.einsum('abc,b,c->a',A,u[tri.neg(t[m])],u[tri.neg(t[n_])])
+            x=np.real(np.vdot(u[t[l]],N));e+=x;sc+=np.linalg.norm(u[t[l]])*np.linalg.norm(N)
+        if sc>0: worst=max(worst,abs(e)/sc)
+    return worst
+# own shapes on a finer quadrature
+g,gw=np.polynomial.legendre.leggauss(40);y=(g+1)*pi/2;gw=gw/2     # mean over y
+def shapes(kx,kz):
+    kk=kx*kx+kz*kz;k=kk**.5;o=np.zeros((3,3,40),complex);d=o.copy()
+    for a in (0,1):
+        o[a,0]=kz/k*np.cos(a*y);o[a,2]=-kx/k*np.cos(a*y);d[a,0]=-a*kz/k*np.sin(a*y);d[a,2]=a*kx/k*np.sin(a*y)
+    o[2]=[1j*kx/kk*np.cos(y),np.sin(y),1j*kz/kk*np.cos(y)];d[2]=[-1j*kx/kk*np.sin(y),np.cos(y),-1j*kz/kk*np.sin(y)]
+    z=np.sqrt((abs(o)**2).sum(1)@gw);return o/z[:,None,None],d/z[:,None,None]
+def direct(tri,u):
+    """projection of -(u.grad)u on each half-plane swirl, horizontal average taken on a grid"""
+    n=tri.n;hm=max(abs(a) for a,b in n.hv);hn=max(abs(b) for a,b in n.hv);Nx,Nz=3*hm+2,3*hn+2
+    F=np.zeros((3,Nx,Nz,40),complex);G=np.zeros((3,3,Nx,Nz,40),complex)   # field, gradient [dir,comp]
+    px=np.exp(2j*pi*np.outer(np.arange(Nx),np.arange(Nx))/Nx);pz=np.exp(2j*pi*np.outer(np.arange(Nz),np.arange(Nz))/Nz)
+    sh={}
+    for w,(a,b) in enumerate(tri.sig):
+        kx,kz=a*n.al,b*n.ga
+        if w<tri.K: f,d=shapes(kx,kz)
+        else: f,d=[z.conj() for z in shapes(-kx,-kz)]
+        sh[w]=f
+        v=np.einsum('s,scy->cy',u[w],f);dv=np.einsum('s,scy->cy',u[w],d);ph=np.outer(px[:,a%Nx],pz[:,b%Nz])
+        F+=v[:,None,None,:]*ph[None,:,:,None]
+        G[0]+=1j*kx*v[:,None,None,:]*ph[None,:,:,None];G[1]+=dv[:,None,None,:]*ph[None,:,:,None];G[2]+=1j*kz*v[:,None,None,:]*ph[None,:,:,None]
+    N=-np.einsum('dxzy,dcxzy->cxzy',F,G)
+    o=np.zeros((tri.K,3),complex)
+    for k,(a,b) in enumerate(n.hv):
+        ph=np.outer(px[:,a%Nx],pz[:,b%Nz]).conj();nk=np.einsum('cxzy,xz->cy',N,ph)/(Nx*Nz)
+        o[k]=np.einsum('scy,cy,y->s',sh[k].conj(),nk,gw)*n.keep[k]
+    return o
+def fromA(tri,u):
+    o=np.zeros((tri.K,3),complex)
+    for (k,p,q),A in tri.A.items():
+        if k<tri.K: o[k]+=np.einsum('abc,b,c->a',A,u[p],u[q])
+    return o
+for name,size,sg in (('S6',1,None),('S',4,None),('S',4,1),('S',10,None),('S',10,1),('S',20,None),('S',40,None),('S',40,1),('A',0,None),('R1',4,None),('R1',36,None),('G',4,None)):
+    n,_=mw.cell(name,size,sg);tri=mw.Tri(n);u=rand(tri)
+    b=brute(tri)
+    # trios with a nonzero coupling must be among the brute-force ones; trios without any coupling are listed apart
+    miss=b-set(tri.trios);extra=set(tri.trios)-b
+    sym=max(np.abs(A-tri.A[(k,q,p)].transpose(0,2,1)).max() for (k,p,q),A in tri.A.items())
+    o=dict(waves=tri.K,ordered=sum(1 for k in tri.A if k[0]<tri.K),trios=len(tri.trios),brute=len(b),missing=len(miss),extra=len(extra),
+      repeated=sum(1 for t in tri.trios if len(set(t))<3),leak=leak(tri,u),sym=sym)
+    if sg is None and tri.K<=50: d=direct(tri,u);a=fromA(tri,u);o['A_vs_grid']=np.abs(d-a).max()/np.abs(d).max()
+    print(name,size,'sgn',sg,' '.join(f'{k} {v:.1e}' if isinstance(v,float) else f'{k} {v}' for k,v in o.items()),flush=True)

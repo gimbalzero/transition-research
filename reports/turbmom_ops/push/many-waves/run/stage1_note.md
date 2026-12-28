@@ -1,0 +1,22 @@
+# Stage 1: two points for the gate (Amalswind)
+
+Pair equations: derived again from the equations of motion (mean answer and two-time average, one order of the couplings). They agree with plan section 3, factors 4, 2 and the two orderings of the third moment included.
+
+The points are numerical. All numbers are on the control cell S6 (six waves, known answer), loop closed (`c2p.log.txt`, `c2q.log.txt`). No pair solve has been made on any cell of the plan's table.
+
+| age step / products to / transform length | plan's subtraction (uncoupled G, C) | damped reference |
+|---|---|---|
+| .05 / 12.8 / 4096 (the plan's) | no answer, turns run away | no answer, turns run away |
+| .05 / 25.6 / 4096 | settles at -8.6%, g before the nudge 94% | +2.50% |
+| .05 / 25.6 / 8192 | +2.48%, g before the nudge 4.5% (over the 1% line) | +2.50% |
+| .05 / 102.4 / 32768 | +2.50% | +2.50% |
+| .025 / 25.6 / 8192 | -8.6% | +2.47% |
+
+`pairs.py` of real-waves gives +2.48% on the same draws.
+
+1. **Products to 12.8 are too short** for S6. It may or may not be for the table's cells, which decorrelate a little faster.
+2. **The plain subtraction wraps round.** The uncoupled G0 grows by lift-up and decays only by viscosity, so at period 204.8 it folds back. The turns can still settle, on a wrong value.
+
+**Proposed, before anything is frozen:** (a) subtract `(1 + a) e^{(L-1)a}` and the average it makes from the same stirring: same value and slope at age 0 as G, same equations, same answer as the plain form at a long transform; (b) products to 25.6, transform 8192; the two checks then are step .025 and ages 51.2; (c) a cell that fails a check at 25.6 is doubled again.
+
+Also open in the plan, my choice unless told otherwise: "time per flow" is taken as the time of *each* half (more time, about 4 to 5 core hours for draws).
