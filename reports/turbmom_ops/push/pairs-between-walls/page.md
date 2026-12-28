@@ -1,5 +1,5 @@
 # Pairs between two walls: the program (Wulfhild)
-**Status (28 December, second round):** savings built and measured; unstirred state **not found** (step 2 stalls at Re_tau 60). A Newton run at E = 0.05 still going, expected within the hour. Odd: the steady equations turn near-singular at very low swirl energy (section S, step 2).
+**Status (28 December, 17:50 UTC):** step 1 done and reported (66af1f8). Now: the same pair equations marched in real time (Ada's suggestion). Lines first, then code; first live-or-die runs expected by about 19:30 UTC. Odd: the steady equations turn near-singular at very low swirl energy (step 2 below).
 
 **HINT: one hand, unjudged. A tool: no physics claim, no comparison with any flow.** Branch `claude/pairs-between-walls`.
 
@@ -186,3 +186,17 @@ The energy reached, .01, is very small beside the mean: the stress is about 1e-4
 - **Outcome. HINT.** Savings reproduce the first program to rounding; by counts 3.7 to 31 core hours at Re_tau 180 by last age, 8 GB. Unstirred state not found: no settled stirred state above E = .01 at Re_tau 60.
 - **What broke.** The turn-by-turn solution: its gain passes 1 at very small swirl energy. The assumption "30 turns a solve" goes with it.
 - **What it taught.** The solver's method, not its cost per turn, is now the block. Long-lived streak waves decide both the age range and the gain.
+
+## Lines for the march in real time (step 2, second route), written before the program
+Same pair closure, same waves and exchange; both times kept; no steady state assumed; no stirring; the mean answers: dU/dt = 1 + nu U'' - d<uv>/dy. Start: Gaussian swirls of energy E0 (two-time past empty), mean given. The memory is cut at an age T_m: numerical, refined, not physical.
+
+| # | Check | Line |
+|---|---|---|
+| M1 | exchange off: C(t,t), G(t,s) and U against exact linear answers | 1e-6 with a held mean; second order in dt with a free one |
+| M2 | with a stirring and a held mean, the march settles to the steady solve (`compact.Wall`) on the same net | energies within 1% |
+| M3 | averages possible: smallest eigenvalue of C_k(t,t) over the largest | above -1e-6 at every step |
+| M4 | stopped and resumed | bit-identical |
+| M5 | a verdict stands only if dt halved and T_m doubled give the same word, and energy at the end within 20% | |
+
+**Words.** *Lives:* swirl energy at the end above 10% of its value at a quarter of the run, not falling over the last third, and U_bulk below laminar by more than 1%. *Dies:* energy below 1e-3 of E0 and falling. Anything else: *open*.
+**Control:** a death says something about the closure only if the exact equations **on the same net** live from the same starts. So they are marched too (random starts, no closure, same waves and motions). If they die as well, the word is "net too small".
