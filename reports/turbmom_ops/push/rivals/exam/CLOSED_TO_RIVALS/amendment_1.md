@@ -61,3 +61,7 @@ r, de and gain are not set side by side in the comparison. Also: a form chosen w
    the base and half-step grids from that answer (controls alike; the factor control on W at size 2 too). Same grids and equations.
 4. At size 8 the yardstick has one start. W at size 2 is accepted from start 0 only; its starts 1 and 2 did not settle at every level.
 **Condition 1 is met:** `yardstick_acceptance.log`, all ten flows.
+
+## Added 28 December, about 20:45 UTC: the controls' path. No value opened
+5. Larger factors run off from a cold start. Controls at size 8 and the factor on W at size 2 are reached from the plain pair answer on the long grid, the
+   ride or factor turned on in quarters (`--ramp`), then cut to the other grids. All 40 factor nets and 6 ride answers settled (hashes pushed).

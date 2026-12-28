@@ -21,7 +21,7 @@ def refine(X,a0,a1):
             for j in range(3): o[k,inside,i,j]=np.interp(a1[inside],a0,X[k,:,i,j].real)+1j*np.interp(a1[inside],a0,X[k,:,i,j].imag)
     return o
 
-def main(net,out,level,start,ride=False,factor=1.0,keep=False,frm=None):
+def main(net,out,level,start,ride=False,factor=1.0,keep=False,frm=None,ramp=False):
     z=np.load(net);t0=time.time()
     if start not in (0,1,2): sys.exit(3)
     tri=tri_of(z);n=tri.n;S=float(z['S'])
@@ -32,7 +32,7 @@ def main(net,out,level,start,ride=False,factor=1.0,keep=False,frm=None):
     R0=np.array([sl.solve_continuous_lyapunov(n.L[k]-(S if start==1 else S/2)*np.eye(3),-Q[k]) for k in range(tri.K)])
     # first on a coarse age grid (start 2 on another one), then on the level's grid from there: the path, not the answer
     cg=(.1,512,4096) if start==2 else (.1,256,4096)
-    make=lambda d,a,f,v:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v,eps=np.sqrt(factor))
+    make=lambda d,a,f,v,x=factor:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v,eps=np.sqrt(x))
     g=None;c=None
     for part in () if frm else ((0.,.25,.5,.75,1.) if ride else (1.,)):          # the control is reached by turning its ride up in steps
         P0=make(*cg,part*V2)
@@ -44,10 +44,15 @@ def main(net,out,level,start,ride=False,factor=1.0,keep=False,frm=None):
         k=np.load(frm);G0,C0=refine(k['G'],k['a'],P.a),refine(k['C'],k['a'],P.a);i0={'why':'started from a kept answer'}
     elif g is None: G0,C0=P.start(R0,'decay',S)
     else: G0,C0=refine(g,P0.a,P.a),refine(c,P0.a,P.a)
+    if ramp:                                     # --ramp: from the plain answer, ride or factor turned on in steps
+        for part in (.25,.5,.75):
+            g1,c1,_,i1=make(da,na,nf,part*V2,1+part*(factor-1)).solve(G0,C0,Q=Q,tol=1e-6,itmax=600)
+            if g1 is None: break
+            G0,C0=g1,c1
     for mix in (.5,.2):                          # a solve that runs off is tried again with smaller steps
         G,C,Qo,info=P.solve(G0,C0,Q=Q,tol=1e-6,itmax=600,mix=mix,save=out+f'.ck{mix:g}.npz');info['mix']=mix;info['coarse']=i0.get('why') or 'settled'
         if G is not None and info['d']<1e-6: break
-    if not (G is not None and info['d']<1e-6):     # still not settled: settle on doubled ages first, then on this level's grid
+    if not (G is not None and info['d']<1e-6) and not frm:   # still not settled: settle on doubled ages first, then on this level's grid
         P2=make(da,2*na,2*nf,V2)
         G2,C2=(P2.start(R0,'decay',S) if g is None else (refine(g,P0.a,P2.a),refine(c,P0.a,P2.a)))
         G2,C2,_,i2=P2.solve(G2,C2,Q=Q,tol=1e-6,itmax=600,save=out+'.ck_long.npz')
@@ -70,5 +75,6 @@ if __name__=="__main__":
     if '--factor' in a: i=a.index('--factor');f=float(a[i+1]);del a[i:i+2]
     r='--ride' in a;a=[x for x in a if x!='--ride']
     k='--keep' in a;a=[x for x in a if x!='--keep'];fr=None
+    rp='--ramp' in a;a=[x for x in a if x!='--ramp']
     if '--from' in a: i=a.index('--from');fr=a[i+1];del a[i:i+2]
-    main(a[0],a[1],int(a[2]),int(a[3]),r,f,k,fr)
+    main(a[0],a[1],int(a[2]),int(a[3]),r,f,k,fr,rp)

@@ -5,17 +5,17 @@ import numpy as np
 import score
 def ok(f): return os.path.exists(f) and bool(json.loads(str(np.load(f)['info'])).get('ok'))
 def jobs():
-    """(out, net, level, extra args, needs)"""
-    J=[]
-    def chain(pat,net,extra,levels):
-        long=pat%2;gc=long+'.gc'
-        J.append((long,net,2,extra+['--keep'],None,gc))
-        for l in levels: J.append((pat%l,net,l,extra+['--from',gc],long,None))
-    for c in ('P_8','W_8'): chain(f'pairs/{c}_L%d_s0.npz',c,[],(0,1))
-    chain('ride/P_8_L%d_s0.npz','P_8',['--ride'],(0,1))
+    """(out, net, level, extra args, needs, keeps)"""
+    J=[];PL=lambda c:f'pairs/{c}_L2_s0.npz'
+    def chain(pat,c,extra,levels,plain):
+        long=pat%2
+        J.append((long,c,2,extra+['--from',plain+'.gc','--ramp','--keep'],plain,long+'.gc'))
+        for l in levels: J.append((pat%l,c,l,extra+['--from',long+'.gc'],long,None))
+    J.append(('aux/W_2_L2_s0.npz','W_2',2,['--keep'],None,'aux/W_2_L2_s0.npz.gc'))
     for k in score.FACTORS:
-        for c in ('P_8','W_8','W_2'): chain(f'factor/{k:g}/{c}_L%d_s0.npz',c,['--factor',f'{k:g}'],(0,))
+        for c in ('P_8','W_8','W_2'): chain(f'factor/{k:g}/{c}_L%d_s0.npz',c,['--factor',f'{k:g}'],(0,),'aux/W_2_L2_s0.npz' if c=='W_2' else PL(c))
         for c in ('P_2','X1_2','X2_2','X3_2'): J.append((f'factor/{k:g}/{c}_L0_s0.npz',c,0,['--factor',f'{k:g}'],None,None))
+    chain('ride/P_8_L%d_s0.npz','P_8',['--ride'],(0,1),PL('P_8'))
     for l in (0,1,2): J.append((f'ride/P_2_L{l}_s0.npz','P_2',l,['--ride'],None,None))
     return J
 if __name__=="__main__":
