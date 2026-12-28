@@ -10,7 +10,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('Re', type=float); ap.add_argument('out'); ap.add_argument('E', type=float, nargs='+')
 ap.add_argument('--net', type=int, nargs=3, default=[2, 3, 7])
 ap.add_argument('--ages', type=float, nargs=4, default=[.02, 3000, 16383, 100])
-ap.add_argument('--itmax', type=int, default=120)
+ap.add_argument('--itmax', type=int, default=120); ap.add_argument('--verbose', action='store_true'); ap.add_argument('--fixq', type=float)
+ap.add_argument('--mix', type=float, default=.4); ap.add_argument('--depth', type=int, default=4)
 a = ap.parse_args()
 Re, nu = a.Re, 1 / a.Re; assert Re < 100
 Mx, Mz, nv = a.net; da, nage, nfft, nodes = a.ages[0], int(a.ages[1]), int(a.ages[2]), int(a.ages[3])
@@ -28,10 +29,10 @@ for E in a.E:
         z = np.load(done); G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; U, dU, q = z['U'], z['dU'], float(z['q']); print(z['line'], flush=True); continue
     t = time.time()
     with guard.solve("plane", Re_tau=Re) as s:
-        R = cp.Wall(net, ex, nu, U, dU, da=da, nage=nage, nfft=nfft, Q=Q, q=q, nodes=nodes, energy=E)
-        if C is not None:                                   # warm start: the last state, its energy rescaled
+        R = cp.Wall(net, ex, nu, U, dU, da=da, nage=nage, nfft=nfft, Q=Q, q=a.fixq or q, nodes=nodes, energy=None if a.fixq else E)
+        if C is not None and not a.fixq:                    # warm start: the last state, its energy rescaled
             f = E / R.E(C); C = [x * f for x in C]
-        g, c, info = R.solve(G, C, tol=2e-4, itmax=a.itmax, mix=.4, mean_mix=.3, nut=.1, save=os.path.join(a.out, tag + "_E%g.part.npz" % E),
+        g, c, info = R.solve(G, C, tol=2e-4, itmax=a.itmax, mix=a.mix, mean_mix=.3, nut=.1, depth=a.depth, verbose=a.verbose, save=os.path.join(a.out, tag + "_E%g.part.npz" % E),
                              keep_every=600., work=a.out)
         ub = .5 * np.sum(net.wL * R.U)
         if g is None: s.failed(info['why'])

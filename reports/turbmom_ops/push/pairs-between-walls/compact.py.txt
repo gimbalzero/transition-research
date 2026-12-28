@@ -231,6 +231,8 @@ class Wall:
         shapes = [x.shape for x in G]; sizes = [x.size for x in G] * 2
         t0 = time.time(); it0 = 0; last = t0
         sc = max(max(np.abs(x[:, 0]).max() for x in C), 1e-30)
+        gs = max(max(np.abs(x).max() for x in G), 1.0)             # sizes of the three kinds of unknowns: they weigh them in the
+        us = max(np.abs(s.U).max(), 1.0)                           # mixing and in the change (numerical; the fixed point is the same)
         tmp = Path(tempfile.mkdtemp(prefix='mix', dir=work))
         nU = len(s.net.yL) if free_mean else 0
         size = 2 * sum(sizes) + nU
@@ -242,20 +244,20 @@ class Wall:
             v = np.empty(size); o = 0
             for i, x in enumerate(list(G) + list(C)):
                 n = 2 * x.size; v[o:o + n] = x.view(float).ravel()
-                if i >= 2: v[o:o + n] /= sc
+                v[o:o + n] /= sc if i >= 2 else gs
                 o += n
-            if free_mean: v[o:] = U
+            if free_mean: v[o:] = U / us
             return v
 
         def unpack(v):
             out = []; o = 0
             for i, sh in enumerate(shapes * 2):
-                n = 2 * int(np.prod(sh)); out.append(v[o:o + n].view(complex).reshape(sh) * (sc if i >= 2 else 1.0)); o += n
-            return out[:2], out[2:], (v[o:] if free_mean else None)
+                n = 2 * int(np.prod(sh)); y = v[o:o + n].view(complex).reshape(sh); y *= sc if i >= 2 else gs; out.append(y); o += n
+            return out[:2], out[2:], (v[o:] * us if free_mean else None)
 
         if save and os.path.exists(save):
             z = np.load(save)
-            G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; sc = float(z['sc']); it0 = int(z['it']); s.q = float(z['q'])
+            G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; sc = float(z['sc']); gs = float(z['gs']); us = float(z['us']); it0 = int(z['it']); s.q = float(z['q'])
             if free_mean: s.setU(z['U'], z['dU'])
             used = [int(i) for i in z['used']]
             for n, i in enumerate(used): keep('x', i, z['hx'][n]); keep('f', i, z['hf'][n])
@@ -267,9 +269,10 @@ class Wall:
             if free_mean:
                 Un, dUn = s.net.mean(s.uv(Cn), s.nu, s.U, s.dU, nut * (1 - s.net.yL ** 2) if nut else None)
                 dm = float(np.abs(Un - s.U).max() / max(np.abs(s.U).max(), 1e-30))
-            d = max(max(np.abs(a - b).max() for a, b in zip(Cn, C)) / sc, max(np.abs(a - b).max() for a, b in zip(Gn, G)), dm)
+            d = max(max(np.abs(a - b).max() for a, b in zip(Cn, C)) / sc, max(np.abs(a - b).max() for a, b in zip(Gn, G)) / gs, dm)
             E = s.E(Cn)
-            if verbose: print('   turn %d change %.2e E %.6g q %.6g %.0fs' % (it, d, E, s.q, time.time() - t0), flush=True)
+            if verbose: print('   turn %d change %.2e (G %.1e C %.1e U %.1e) E %.6g q %.6g %.0fs' % (it, d, max(np.abs(a - b).max() for a, b in zip(Gn, G)) / gs,
+                               max(np.abs(a - b).max() for a, b in zip(Cn, C)) / sc, dm, E, s.q, time.time() - t0), flush=True)
             info = dict(it=it + 1, d=float(d), early=float(s.early), E=E, q=float(s.q), why='turns do not settle')
             if not np.isfinite(d) or d > 1e8: info['why'] = 'runs away'; G = C = None; break
             if d < tol and (s.energy is None or abs(s.q - qo) <= 10 * tol * max(abs(s.q), 1e-3)): G, C = Gn, Cn; info['why'] = ''; break
@@ -298,7 +301,7 @@ class Wall:
                 s.setU(U.copy(), np.polynomial.legendre.legval(s.net.yL, np.polynomial.legendre.legder(co)))
             if save and (time.time() - last > keep_every or it + 1 == itmax):
                 whole = lambda name: np.array([np.fromfile(tmp / f'{name}{i}', np.float32) for i in used])
-                np.savez(save + '.tmp.npz', G0=G[0], G1=G[1], C0=C[0], C1=C[1], sc=sc, it=it + 1, q=s.q, U=s.U, dU=s.dU,
+                np.savez(save + '.tmp.npz', G0=G[0], G1=G[1], C0=C[0], C1=C[1], sc=sc, gs=gs, us=us, it=it + 1, q=s.q, U=s.U, dU=s.dU,
                          used=np.array(used, int), hx=whole('x'), hf=whole('f'))
                 os.replace(save + '.tmp.npz', save); last = time.time()
         shutil.rmtree(tmp)

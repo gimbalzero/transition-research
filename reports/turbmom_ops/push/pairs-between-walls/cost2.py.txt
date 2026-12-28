@@ -3,14 +3,17 @@ cost2.py Mx Mz nv [rows]"""
 import sys, time, resource
 exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
 import numpy as np
+from scipy.fft import next_fast_len
+_good = lambda n: next(m for m in range(n, 10 * n) if m % 2 and next_fast_len(m) == m)
 walls, cp = load('walls'), load('compact')
 Mx, Mz, nv = map(int, sys.argv[1:4]); rows = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 nodes = 80
+NAGE = int(sys.argv[5]) if len(sys.argv) > 5 else 800
 t = time.time()
 net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv, quarter=True); net.drop()
 ex = cp.Compact(net, rows=rows)
 U = 0.5 * (1 - net.yL ** 2); dU = -net.yL
-R = cp.Wall(net, ex, 0.1, U, dU, da=.005, nage=800, nfft=4095, nodes=nodes)
+R = cp.Wall(net, ex, 0.1, U, dU, da=.005, nage=NAGE, nfft=_good(2 * NAGE + 200), nodes=nodes)
 setup = time.time() - t
 rng = np.random.default_rng(0)
 def made(na):

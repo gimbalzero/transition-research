@@ -1,1 +1,1 @@
-net 16 x 16, 64 motions, 80 node ages: peak 11.1 GB
+net 16 x 16, 64 motions, 80 node ages: peak 8.1 GB

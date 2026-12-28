@@ -1,0 +1,30 @@
+== nodes 5000
+Re_tau 60: net 2 x 2, 8 rows, 12 motions; ages 4000 x 0.02, 5000 nodes, transform 16383
+row guard, pairs-between-walls-sustain: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-sustain: after plane Re_b 1199.89, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+E 0.01: settled q 6.279e-07  (without exchange, same mean: 6.983e-07; ratio 0.899)  U_bulk 19.998  int|uv| 0.000  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 1.0e-04  turns 13, last change 1.3e-04  166s
+row guard, pairs-between-walls-sustain: 1 solves compared, 0 of them without a result; declared twins met: none
+== nodes 60
+Re_tau 60: net 2 x 2, 8 rows, 12 motions; ages 4000 x 0.02, 60 nodes, transform 16383
+row guard, pairs-between-walls-sustain: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-sustain: after plane Re_b 1199.89, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+E 0.01: settled q 6.288e-07  (without exchange, same mean: 6.982e-07; ratio 0.901)  U_bulk 19.998  int|uv| 0.000  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 9.9e-05  turns 12, last change 1.3e-04  65s
+row guard, pairs-between-walls-sustain: 1 solves compared, 0 of them without a result; declared twins met: none
+== nodes 80
+Re_tau 60: net 2 x 2, 8 rows, 12 motions; ages 4000 x 0.02, 80 nodes, transform 16383
+row guard, pairs-between-walls-sustain: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-sustain: after plane Re_b 1199.89, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+E 0.01: settled q 6.284e-07  (without exchange, same mean: 6.982e-07; ratio 0.900)  U_bulk 19.998  int|uv| 0.000  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 9.9e-05  turns 12, last change 1.5e-04  65s
+row guard, pairs-between-walls-sustain: 1 solves compared, 0 of them without a result; declared twins met: none
+== nodes 120
+Re_tau 60: net 2 x 2, 8 rows, 12 motions; ages 4000 x 0.02, 120 nodes, transform 16383
+row guard, pairs-between-walls-sustain: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-sustain: after plane Re_b 1199.89, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+E 0.01: settled q 6.28e-07  (without exchange, same mean: 6.982e-07; ratio 0.899)  U_bulk 19.998  int|uv| 0.000  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 1.0e-04  turns 12, last change 1.7e-04  71s
+row guard, pairs-between-walls-sustain: 1 solves compared, 0 of them without a result; declared twins met: none
+== nodes 480
+Re_tau 60: net 2 x 2, 8 rows, 12 motions; ages 4000 x 0.02, 480 nodes, transform 16383
+row guard, pairs-between-walls-sustain: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-sustain: after plane Re_b 1199.89, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+E 0.01: settled q 6.281e-07  (without exchange, same mean: 6.983e-07; ratio 0.900)  U_bulk 19.998  int|uv| 0.000  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 1.0e-04  turns 13, last change 7.9e-05  78s
+row guard, pairs-between-walls-sustain: 1 solves compared, 0 of them without a result; declared twins met: none

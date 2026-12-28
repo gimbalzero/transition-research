@@ -10,7 +10,7 @@ S2 compact solver with every age a node against solve.Pairs(saving=True), 3 x 2 
 S4 resume
 row guard, pairs-between-walls-compact: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
 row guard, pairs-between-walls-compact: after plane Re_b 28.9197, Re_tau 10: clear; nearest channel row 0, 94.6% off
-row guard, pairs-between-walls-compact: after plane Re_b 28.9259, Re_tau 10: clear; nearest channel row 0, 94.6% off
+row guard, pairs-between-walls-compact: after plane Re_b 28.9257, Re_tau 10: clear; nearest channel row 0, 94.6% off
 row guard, pairs-between-walls-compact: after plane Re_b 28.9197, Re_tau 10: clear; nearest channel row 0, 94.6% off
    57 node ages: through against resumed bit-identical
 row guard, pairs-between-walls-compact: 3 solves compared, 0 of them without a result; declared twins met: none

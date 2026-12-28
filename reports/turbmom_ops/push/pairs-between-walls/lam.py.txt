@@ -1,0 +1,45 @@
+"""how a small departure from a settled state grows from turn to turn (stirring and mean held): power iteration on the turn.
+lam.py Re_tau state.npz factor [turns]     factor: the stirring strength over that of the state"""
+import sys, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+Re = float(sys.argv[1]); nu = 1 / Re; z = np.load(sys.argv[2]); factor = float(sys.argv[3]); n = int(sys.argv[4]) if len(sys.argv) > 4 else 14
+guard = RowGuard("pairs-between-walls-lam")
+net = walls.Net(1.0, 2.0, 2, 2, 6, 6, quarter=True); net.drop()
+Q = np.array([np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]
+rng = np.random.default_rng(3)
+with guard.solve("plane", Re_tau=Re) as s:
+    R = cp.Wall(net, cp.Compact(net, rows=12), nu, z['U'], z['dU'], da=.02, nage=4000, nfft=16383, Q=Q, q=float(z['q']) * factor, nodes=120)
+    for it in range(6 if factor != 1 else 2): G, C = R.turn(G, C)          # towards the new state first
+    T0 = R.turn(G, C)
+    gs = max(np.abs(x).max() for x in G); sc = max(np.abs(x[:, 0]).max() for x in C)
+    norm = lambda a, b: np.sqrt(sum(np.sum(np.abs(x) ** 2) for x in a) / gs ** 2 + sum(np.sum(np.abs(x) ** 2) for x in b) / sc ** 2)
+    start = [R.turn(T0[0], T0[1])]
+    base = T0; image = start[0]
+    v = [(a - b) for a, b in zip(image[0], base[0])], [(a - b) for a, b in zip(image[1], base[1])]
+    size = norm(base[0], base[1]); eps = 1e-6 * size
+    for it in range(n):
+        m = norm(*v); v = [x / m for x in v[0]], [x / m for x in v[1]]
+        P = R.turn([a + eps * b for a, b in zip(base[0], v[0])], [a + eps * b for a, b in zip(base[1], v[1])])
+        w = [(a - b) / eps for a, b in zip(P[0], image[0])], [(a - b) / eps for a, b in zip(P[1], image[1])]
+        lam = norm(*w)
+        cos = (sum(np.vdot(a, b).real for a, b in zip(v[0], w[0])) / gs ** 2 + sum(np.vdot(a, b).real for a, b in zip(v[1], w[1])) / sc ** 2) / lam
+        print("   stirring x %g, turn %d: growth %.3f  along itself %+.2f" % (factor, it, lam, cos), flush=True)
+        v = w
+    part = lambda x, sc_: [np.sum(np.abs(x[0][k]) ** 2 + 0) + np.sum(np.abs(x[1][k]) ** 2) for k in range(net.K)]
+    g2 = np.array(part(v[0], gs)) / gs ** 2; c2 = np.array(part(v[1], sc)) / sc ** 2; tot = g2.sum() + c2.sum()
+    print('   where: in G %.2f, in C %.2f;  by wave (kx, kz): %s' % (g2.sum() / tot, c2.sum() / tot, ' '.join('%s %.2f' % (net.hv[k], (g2[k] + c2[k]) / tot) for k in range(net.K) if g2[k] + c2[k] > .02 * tot)))
+    age = sum(np.sum(np.abs(x) ** 2, axis=(0, 2, 3)) for x in v[0]); age /= age.sum()
+    print('   by age: 0-2 %.2f, 2-10 %.2f, 10-30 %.2f, 30-80 %.2f' % tuple(age[(R.a[R.nodes] >= a) & (R.a[R.nodes] < b)].sum() for a, b in ((0, 2), (2, 10), (10, 30), (30, 81))))
+    for name, x in (('G', G), ('C', C), ('G step', v[0]), ('C step', v[1])):
+        for k, (i, j) in enumerate(net.hv):
+            if i == 0:
+                bad = sum(np.sum(np.abs(x[b][k] - x[b][k].conj() * np.outer(net.mir[ib], net.mir[ib])) ** 2) for b, ib in enumerate(R.blocks))
+                tot = sum(np.sum(np.abs(2 * x[b][k]) ** 2) for b in (0, 1))
+                if tot > 0: print('   %-7s wave (0, %d): part that breaks the mirror symmetry %.2e' % (name, j, np.sqrt(bad / tot)))
+    s.failed('a diagnosis, not a solve')
+guard.close()

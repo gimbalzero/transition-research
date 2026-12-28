@@ -1,5 +1,5 @@
 # Pairs between two walls: the program (Wulfhild)
-**Status (28 December):** equations, program and checks done; cost measured. **Over the 30 core hour line as built, and too big for this machine's memory at Re_tau 109 to 180.** Nothing odd pending.
+**Status (28 December, second round):** savings built and measured; unstirred state **not found** (step 2 stalls at Re_tau 60). A Newton run at E = 0.05 still going, expected within the hour. Odd: the steady equations turn near-singular at very low swirl energy (section S, step 2).
 
 **HINT: one hand, unjudged. A tool: no physics claim, no comparison with any flow.** Branch `claude/pairs-between-walls`.
 
@@ -121,7 +121,7 @@ All on made-up nets or exact linear problems. No flow data.
 
 # Second round (asked by Ada, 28 December)
 
-## Lines for step 1 (savings), written before the runs
+## Lines for step 1 (savings), written before the runs (results after the lines)
 | # | Check | Line |
 |---|---|---|
 | S1 | compact exchange (quarter of the waves, half the plane, parity blocks, compiled products) against `Fast`, same mirror-even G, C | 1e-11 relative |
@@ -136,3 +136,53 @@ Question: does the plain pair closure, unstirred, hold swirls between walls, and
 - **Found** only if: q crosses or reaches 0 at E > 0 (|q| below 1e-3 of its value for the same E without exchange), AND a solve started there with q = 0 keeps E within 1% over 30 further turns, AND it survives one refinement (more waves, more motions, halved age step) with E within 20%. Without the refinement it is "seen on one net".
 - **Not found** if q stays positive over the E tried: said with the range of E, Re_tau and the nets. A stalled or unsettled solve is "not found", never "none".
 - A settled state with negative averages (an eigenvalue of some C_k(0) below -1e-6 of the largest) is not a state.
+
+## Step 1: what was built
+`compact.py.txt`, `kernel.c.txt`; the first round's programs are unchanged and are the reference. For statistics even in y and z:
+- **Ages.** G, C, Sig, D are held at node ages (every index near 0, spaced like sinh further out). For the transforms Sig and D are read onto the even age grid wave by wave, with the carrying phase e^{-i k_x c a} (c: mean of U) taken out first. With every age a node it is the first solver.
+- **Storage.** Parity blocks only, and only waves k_x >= 0, k_z >= 0.
+- **Exchange.** Mirror symmetry in z turns the plane transforms into real cosine and sine sums on half of it; transforms are matrix products, the pointwise products compiled.
+- **Mixing** history on disk in single precision (moves the path, not the fixed point). Change and mixing now weigh G, C and U each by its own size.
+
+| # | Result | Line |
+|---|---|---|
+| S1 | against `Fast`: 1.3e-15 or less | holds |
+| S2 | against `solve.Pairs`: 3e-16 | holds |
+| S3 | Re_tau 10: 40 to 120 nodes of 801 within 6e-7. Re_tau 60, energy held at .01: 80 nodes of 4001 within 9e-4 (60 nodes: 1.4e-3); differences don't fall steadily, as at the solve's own tolerance | **holds at 80, on weak exchange only** (below) |
+| S4 | resume bit-identical | holds |
+| S5 | see the table | holds **on the counts' assumptions, two of which step 2 puts in doubt** |
+
+**S3 at 60, first tries failed** (`s3_Re60_first_try`, `_short_ages`, `s3_Re60`): from linear motion with a given stirring the loop ran away with every age kept too. Cause: the start (and, in the first, ages too short). With strong exchange at Re_tau 60 S3 is **not tested**, because nothing settles there.
+
+**Cost at Re_tau 180** (16 x 16, 288 waves, 64 motions, 80 nodes; one core; `cost2_ages.log`):
+
+| last age (step .005) | hours a turn | core hours, 30 turns |
+|---|---|---|
+| 4 | .12 | 3.7 |
+| 20 | .61 | 18 |
+| 40 | 1.0 | 31 |
+
+Peak memory 8.1 GB in the mixing step (`memory.log`, turn stood in for), 5 to 6 GB in a turn. At 109 and 150 (`cost2.log`, transform length 4095, so dearer per wave): 3.3 and 5.3 core hours at last age 4.
+**Not to be leaned on:** (a) the last age needed at 180 isn't known; round numbers above; at Re_tau 60 near rest it was about 80. (b) **30 turns is no longer supported:** near the trouble below, Newton took hundreds of turns without arriving. (c) 80 nodes are shown only where the exchange is weak. (d) 96 motions not remeasured.
+
+## Step 2: does it sustain itself?
+Re_tau 60 only, net 8 rows (waves 0 to 2 by -2 to 2), 12 motions, stirring shape exp(-k^2/8). Every solve through the row guard. No comparison with any flow.
+
+**Verdict: not found.** Not "none". Re_tau 30 and 90, other nets and boxes, and the refinement weren't tried.
+
+| What | Seen |
+|---|---|
+| E = .01 held | settles; stirring needed is .90 of that without exchange (the exchange helps a little) |
+| E = .012 held | no settling: turns, mixing with memory 40, q held instead, every age, 960 nodes, half age step (`stall_variants.log`) |
+| Newton-Krylov, E = .012, .02 | linear part solved, no step lowers the residual (`newton.log`) |
+| growth of a small departure per turn, about the E = .01 state (`lam.log`) | **.001, .059, 1.0** at .001, .1, 1 times the stirring; about 1.1 per turn, swinging, at 1.2 |
+
+Where the growing departure lives: the streak wave (0, 2) and (1, 1), ages 2 to 30. It keeps the mirror symmetry. **Reading (HINT):** the steady pair equations come close to singular there: a fold, a second branch, or a state that stops being steady. Which, isn't known. A pseudo-arclength continuation would tell a fold; a march in real time (not built) would tell the last.
+The energy reached, .01, is very small beside the mean: the stress is about 1e-4 of the push and U is laminar to 1e-4. **So nothing here is near a self-sustained state.**
+
+## Lab book entry, second round
+- **Question.** Can the wall solve be brought under 30 core hours and 12 GB, and does the plain pair closure hold swirls without stirring?
+- **Reasoning.** Mirror symmetry makes the plane transforms real and quarter-sized; the sums are smooth enough in age to be taken at few ages; energy held with q free passes folds in q.
+- **Outcome. HINT.** Savings reproduce the first program to rounding; by counts 3.7 to 31 core hours at Re_tau 180 by last age, 8 GB. Unstirred state not found: no settled stirred state above E = .01 at Re_tau 60.
+- **What broke.** The turn-by-turn solution: its gain passes 1 at very small swirl energy. The assumption "30 turns a solve" goes with it.
+- **What it taught.** The solver's method, not its cost per turn, is now the block. Long-lived streak waves decide both the age range and the gain.

@@ -1,0 +1,5 @@
+all ages: q 6.27888e-07  int|uv| 0.000127888  U_bulk 19.9982
+60     nodes: q +1.4e-03  stress -7.2e-04  U_bulk +3.1e-06  U(y) 4.1e-06   (energy held at 0.01)
+80     nodes: q +8.5e-04  stress -7.0e-04  U_bulk +2.7e-06  U(y) 3.6e-06   (energy held at 0.01)
+120    nodes: q +1.9e-04  stress -9.8e-05  U_bulk +2.3e-06  U(y) 3.1e-06   (energy held at 0.01)
+480    nodes: q +3.9e-04  stress -2.9e-04  U_bulk +5.2e-07  U(y) 6.6e-07   (energy held at 0.01)
