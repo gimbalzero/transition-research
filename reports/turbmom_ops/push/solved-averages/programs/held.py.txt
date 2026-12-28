@@ -1,0 +1,12 @@
+"""outside the lines: memory off, cap on, wave held for ever? steps and tolerance; the cap's own work on each kind"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import solved;from solved import *
+s=Sys('N1',3,.002,P=.3,mem=False);R=np.load('out/N1_3_0.002_I_0.3_00.npz')['R'];j=1;L=s.L[j:j+1];Q=R[j:j+1];A=np.linalg.cholesky(Q);tr=np.trace(Q[0]).real
+def go(dt,T,tol,cutonly=False):
+    E=bexpm(dt*L);X=A.copy();K=None;out=[];nxt=0;up=0;dn=0
+    for t in range(int(round(T/dt))):
+        B=E@X;X1,K,c=cap(B,Q,K,tol=tol)
+        d=(abs(X1[0])**2).sum(1)-(abs(B[0])**2).sum(1);up+=d[:s.N].sum();dn+=d[s.N:].sum();X=X1*s.mask[j]
+        if t*dt>=nxt:out.append(round((abs(X)**2).sum()/tr,4));nxt+=T/6
+    return out,'cap work on rolls',f'{up/tr:.2e}','on streaks',f'{dn/tr:.2e}','largest eig of XX^H-Q',f"{np.linalg.eigvalsh(X[0]@H(X[0])-Q[0]).max()/tr:.0e}"
+print('growth rate of the wave without cap',np.linalg.eigvals(L[0]).real.max(),'|h| zero')
+for dt,T,tol in ((.5,1500,1e-8),(.125,900,1e-8),(.03,300,1e-10)):print('dt',dt,'T',T,'tol',tol,go(dt,T,tol),flush=True)

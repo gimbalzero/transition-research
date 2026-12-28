@@ -1,0 +1,10 @@
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+"""control that must pass: solved R, memory off, NO cap, own lifetimes"""
+for a in sys.argv[1:]:
+    b=os.path.basename(a)[:-4].split('_');s=Sys(b[0],int(b[1]),float(b[2]),P=float(b[4]),mem=False);R=np.load(a)['R']
+    lv=-np.array([np.linalg.eigvals(x).real.max() for x in s.L]);
+    for c in (False,True):
+        o=s.march(R,12/lv.min(),3000,rec=False,capped=c);l=s.life(o)
+        if not np.isfinite(l).all():print(b[:3],'cap',c,'not fallen',l,o['e'][::500],o['acts'].mean(0));continue
+        T=8*l.max();o=s.march(R,4*T,8000,keep=(2000,4000,8000),rec=False,capped=c);Y=[o['snap'][m][0]+o['snap'][m][1] for m in (2000,4000,8000)]
+        print(b[:3],'cap',c,'lifetimes',l,'cY',s.sz(Y[1]-Y[0])/s.sz(Y[2]),s.sz(Y[2]-Y[1])/s.sz(Y[2]),'e T,2T,4T',[f"{o['e'][m].max():.1e}" for m in (2000,4000,8000)],flush=True)

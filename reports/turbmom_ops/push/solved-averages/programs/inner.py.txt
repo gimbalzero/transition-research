@@ -1,0 +1,9 @@
+"""extra, form 3 in the simple closure only: limit on inner legs (h, exchange), outer answer free; nearest-change cap, not the page's map"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+for a in sys.argv[1:]:
+    b=os.path.basename(a)[:-4].split('_');z=np.load(a);s=Sys(b[0],int(b[1]),float(b[2]),P=float(b[4]));T=float(z['T']);J=int(round(T/float(z['dt'])/4))*4
+    i=s.iterate(z['R'],T,J,tol=1e-4,itmax=40,tau=20.,inner=True,tmax=250);R=i['R'];o=s.march(R,2*T,2*J,keep=(J//2,J,2*J),inner=True)
+    print(b[:3],'solved',i['ok'],f"res {i['res']:.1e} rounds {i['n']} R moved from cap-on-both {s.sz(R-z['R'])/s.sz(R):.1e}",i.get('why'),flush=True)
+    if o['broken']:print('   outer answer past 1e8 at',o['broken'],'of',2*T);o=s.march(R,T,J,keep=(J//4,J//2,J),inner=True)
+    if o['broken']:print('   and at T',o['broken']);continue
+    v=list(o['snap'].values());Y=[x[0]+x[1] for x in v];print('   last age',o['T'],'cY',f"{s.sz(Y[1]-Y[0])/s.sz(Y[2]):.1e} {s.sz(Y[2]-Y[1])/s.sz(Y[2]):.1e}",'outer e at end',[f'{x:.1e}' for x in o['e'][-1]],'growth',np.round(s.growth(o['h']),2),flush=True)

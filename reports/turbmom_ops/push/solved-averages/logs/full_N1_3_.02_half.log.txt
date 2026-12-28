@@ -1,0 +1,7 @@
+full ['N1', '3', '.02', '.3', 'out/full_N1_3_.02_.3_96_.5.npz', '192', '1', '1000']
+  R of linear + h: T 23.5 J 192 sec 82 residual 9.9e-03 | change of Y T/4-T/2, T/2-T 0.0369 0.0594 | e at T/8 0.18 0.082 0.24 0.15; T/4 0.3 0.24 0.17 0.11; T/2 0.26 0.083 0.0075 0.0097; T 0.023 0.26 0.55 0.34 | lifetimes 16 2.3 6.4 5.6 | capped steps 348 of 768 k_x eta_x at T/8, T 0.87 16 | main flow larger (array([ True,  True, False, False]), True)
+   round 1 residual before 9.88e-03 R moved 0.012
+   round 2 residual before 2.38e-03 R moved 0.002
+   round 3 residual before 1.17e-03 R moved 0.001
+  solved: T 23.5 J 192 sec 73 residual 3.1e-04 | change of Y T/4-T/2, T/2-T 0.0366 0.0584 | e at T/8 0.17 0.083 0.24 0.15; T/4 0.3 0.24 0.17 0.11; T/2 0.26 0.082 0.0073 0.0098; T 0.023 0.25 0.56 0.34 | lifetimes 16 2.3 6.4 5.6 | capped steps 350 of 768 k_x eta_x at T/8, T 0.87 16 | main flow larger (array([ True,  True, False, False]), True)
+distance from R of linear + h 0.013 sec 308

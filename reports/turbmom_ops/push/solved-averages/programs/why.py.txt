@@ -1,0 +1,9 @@
+"""outside the lines: is it solving, or the energy level?  why.py npz net N nu : same march for (a) solved R, (b) made-up II at the solved energy, (c) solved R scaled to energy 6, (d) II at 6"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+for a in sys.argv[1:]:
+    b=os.path.basename(a)[:-4].split('_');s=Sys(b[0],int(b[1]),float(b[2]),P=float(b[4]));z=np.load(a);R=z['R'];E=lambda R:(s.mult*np.einsum('kii->k',R).real).sum();II=s.start('II')
+    share=np.einsum('kii->k',R).real;print(b[:3],'energy over 6:',f'{E(R)/6:.3g}','| least/most eigenvalue over all waves',f"{min(np.linalg.eigvalsh(x)[0] for x in R)/max(np.linalg.eigvalsh(x)[-1] for x in R):.2g}")
+    for nm,Q in (('solved',R),('II at solved energy',II*E(R)/6),('solved shape at energy 6',R*6/E(R)),('II at 6',II)):
+        sc=np.sqrt(E(Q)/6);T=24/max(sc,.5);J=int(480*max(1,1));o=s.march(Q,T,J,keep=(J//4,J//2,J))
+        if o['broken']:print('  ',nm,'broken');continue
+        Y=[o['snap'][m][0]+o['snap'][m][1] for m in (J//4,J//2,J)];print(f"   {nm:26s} T {T:.3g} cY {s.sz(Y[1]-Y[0])/s.sz(Y[2]):.1e} {s.sz(Y[2]-Y[1])/s.sz(Y[2]):.1e} largest e at T {o['e'][-1].max():.1e} growth {s.growth(o['h']).max():.2g} residual {s.resid(Q,o['Yg']+o['Yl']):.1e}",flush=True)

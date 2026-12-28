@@ -1,0 +1,38 @@
+"""Swantje. 1 - P taken as the net's leftover (age.py: whatever 6 to 12 motions a wave can't hold) against the true pressure gradient (Neumann, polynomials up to M-1).
+For motions without variation along x the true pressure can't touch u. Then: does the memory of the simple form still end?"""
+import sys,numpy as np,time; sys.path.insert(0,'prog'); import age,two_h
+from numpy.polynomial import legendre as Lg
+from scipy.linalg import expm
+ct=np.conj;H=age.H;s=np.linalg.norm
+def true(name,N,M,nu,U0=3.):
+    ix,un=age.NETS[name];Uf=lambda y:U0*(1-y*y)*(1+.3*y*y)
+    a=age.Net(ix,un,N,M,nu,Uf,True);b=age.Net(ix,un,N,M,nu,Uf,True,half=False);V=Lg.legvander(b.y,M-1);w=b.w;h=slice(M//2,M);DV=b.D@V
+    for (q,k) in a.Hk:
+        m=(k[0]+q[0],k[1]+q[1]);kx,kz=b.k[m];k2=kx*kx+kz*kz;X=b.pair(q,k);n=b.n           # (a,y,c,b)
+        rhs=np.tensordot((DV*w[:,None]).T,X[1],(1,0))+np.tensordot((V*w[:,None]).T,-1j*kx*X[0]-1j*kz*X[2],(1,0))
+        A=DV.T@(w[:,None]*DV)+k2*V.T@(w[:,None]*V)
+        if k2==0:A[0,0]=1
+        ph=np.tensordot(V,np.linalg.solve(A,rhs.reshape(M,-1)).reshape(rhs.shape),(1,0));g=np.stack([1j*kx*ph,np.tensordot(b.D,ph,(1,0)),1j*kz*ph])
+        gg=np.stack([1j*kx*g,np.tensordot(b.D,g,(1,1)).swapaxes(0,1),1j*kz*g])            # (i,a,y,c,b)
+        hk=np.einsum('ayd,iaycb->dbiyc',ct(b.f[k])*w[None,:,None],gg);a.Hk[(q,k)]=2*hk[:,:,:,h].copy()
+    return a
+if __name__=='__main__':
+    print('|h| at age 2 on wave (0,1), state II, sum over partners with k_x=0 only: on rolls, on streaks, first streak motion alone')
+    for N,M in ((3,32),(6,40)):
+        for nm,mk in (('leftover',lambda:age.made('N1',N=N,M=M)),('true',lambda:true('N1',N,M,.02))):
+            net=mk();R=age.state(net,'II');o=two_h.march(net,R,2.,16,'simple',False);k=(0,1)
+            z=sum(np.tensordot(net.Hk[(q,k)],o['E'][q],3) for q,_ in net.tri[k] if q[0]==0)*net.mask[k]
+            print(f"  {N}+{N} motions, {nm:8s}: {s(z[:N,:N]):.3f} {s(z[N:,N:]):.1e} {abs(z[N,N]):.1e}")
+    print('does it end? simple form, cap on; Y change at doublings 3-6, 6-12, 12-24 over |Y(24)|; what is left of energy at 6, 12, 24; of streaks (0,1) alone')
+    for nu in (.02,.002,.0002):
+        for nm in ('N1','N2'):
+            for st in ('I','II'):
+                for lab in ('leftover','true'):
+                    net=age.made(nm,nu=nu) if lab=='leftover' else true(nm,3,32,nu)
+                    R=age.state(age.made(nm,nu=.02,guests=False),st);m=None;o=None;Ys=[]
+                    for T,J in ((3,24),(6,48),(12,96),(24,192)):
+                        if T<24:continue
+                        o=two_h.march(net,R,24.,192,'simple',True,keep=(24,48,96))
+                    f=lambda a,b:two_h.sz(a-b,o['mult'])/two_h.sz(o['Y'],o['mult']);Y=o['snap']+[o['Y']]
+                    G=o['G'];k=(0,1);Rk=o['R'][k];el=lambda i:np.trace(G[i][k]@Rk@H(G[i][k])).real/np.trace(Rk).real
+                    print(f"  nu {nu:g} {nm} {st:2s} {lab:8s}: {f(Y[1],Y[0]):.4f} {f(Y[2],Y[1]):.4f} {f(Y[3],Y[2]):.4f} | {o['e'][48]:.1e} {o['e'][96]:.1e} {o['e'][192]:.1e} | {el(48):.1e} {el(96):.1e} {el(192):.1e}",flush=True)

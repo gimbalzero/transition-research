@@ -1,0 +1,6 @@
+built 0.1
+CONTROL must fail, made-up II N1 .002: change 6-12 0.1607 12-24 0.3119 (printed .161 .312) e [0.01147347 0.0090867  0.62553426 0.59707458] (1e-2 9e-3 6e-1 6e-1) energy sum 1.1996489959907752e-15 sec 1.1
+   wave (0, 1) draws against program, relative miss 0.0032
+   wave (0, 2) draws against program, relative miss 0.0039
+   wave (1, 0) draws against program, relative miss 0.0028
+   wave (1, 1) draws against program, relative miss 0.0059

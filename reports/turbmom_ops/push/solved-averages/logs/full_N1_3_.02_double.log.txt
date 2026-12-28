@@ -1,0 +1,4 @@
+full ['N1', '3', '.02', '.3', 'out/full_N1_3_.02_.3_96_.5.npz', '192', '2', '1000']
+  R of linear + h march broke at 30.354 of 47.0 too fast sec 42
+  NOT solved march broke at 30.354 of 47.0 too fast sec 42
+distance from R of linear + h 0.0 sec 42

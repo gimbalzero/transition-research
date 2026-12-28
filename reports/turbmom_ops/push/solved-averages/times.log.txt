@@ -1,0 +1,13 @@
+2026-12-27T22:36:46Z start of work, files read, programs copied (none run)
+4d1323bdaa1b7cc9929ab223efa4b592d40ed57217477dc09828e6e1376e9253  lines.md
+2026-12-27T22:36:46Z lines.md finished (hash above); nothing has been run
+2026-12-27T22:36:46Z row guard asked, before the first march
+2026-12-27T22:38:15Z first march (controls)
+2026-12-27T22:42:05Z cells of form 1 started (N1, N2; two processes)
+2026-12-27T22:54:05Z control 'memory off' in cell.py had the cap on by mistake; now off as the lines say (viscosity and main flow only). Earlier logs keep the capped one
+2026-12-27T22:54:20Z held.py: cap alone holds a linear wave (outside the lines)
+2026-12-27T23:15:23Z queue rearranged: second start at .0002 dropped, warm starts there; 5, 6 motions, real time, full kernel queued
+2026-12-27T23:33:33Z N1, 6 motions, .002 reads DOES NOT END; second ways, 7-8 motions queued
+2026-12-27T23:49:55Z second program, height count and step confirm the held wave; queue rearranged (N2 at .005, real time on N1 5 .005)
+2026-12-28T00:16:35Z full kernel N1 3 .02: state found at one last age; doubled last age and half step started
+2026-12-28T00:29:00Z report written

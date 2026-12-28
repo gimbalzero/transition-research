@@ -1,0 +1,27 @@
+"""full.py net N nu P base J tmult maxsec : full second-order kernel + cap (march: age.py, true pressure in h only), R solved for it, starting from the settled R of linear + h."""
+import sys,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+nm,N,nu,P,base,J,tm,mx=sys.argv[1:9];N=int(N);J=int(J);mx=float(mx);s=Sys(nm,N,float(nu),P=float(P));z=np.load(base);R=z['R'];T=float(z['T'])*float(tm);t0=time.time()
+def march(R,T,J):
+    o=age.march(s.net,{k:R[j] for j,k in enumerate(s.nud)},T,J,'full',True,tmax=mx)
+    if o['broken']:return dict(broken=abs(o['broken'])*T/J,sec=o['sec'],by='time' if o['broken']<0 else 'too fast',e=np.array([o['log']['ek'][k] for k in s.nud]).T)
+    G=np.array([o['G'][k] for k in s.nud]);b=np.broadcast_to(R[:,None],G.shape);a,l=s.exch(G,b);w=np.full(J+1,T/J);w[0]*=.5;w[-1]*=.5;tr=lambda y,m:np.einsum('kaij,a->kij',y[:,:m+1],np.r_[w[:m],T/J/2])
+    e=np.array([o['log']['ek'][k] for k in s.nud]).T
+    return dict(broken=0,Yg=tr(a,J),Yl=tr(l,J),Y=[tr(a+l,J//4),tr(a+l,J//2),tr(a+l,J)],e=e,dt=T/J,sec=o['sec'],cap=o['log']['capped'],gap=o['log']['gap'],h=np.array([o['Hl'][k] for k in s.nud]),wx=o['log']['wx'])
+f=lambda v:' '.join(f'{x:.2g}' for x in np.atleast_1d(v))
+def show(tag,o):
+    if o['broken']:print(tag,'march broke at',round(o['broken'],3),'of',round(T,3),o['by'],'sec',round(o['sec']));return
+    Y=o['Y'];n=s.sz(Y[2]);print(f"{tag}: T {T:.3g} J {J} sec {o['sec']:.0f} residual {s.resid(R,o['Yg']+o['Yl']):.1e} | change of Y T/4-T/2, T/2-T {s.sz(Y[1]-Y[0])/n:.4f} {s.sz(Y[2]-Y[1])/n:.4f} | e at T/8 {f(o['e'][J//8])}; T/4 {f(o['e'][J//4])}; T/2 {f(o['e'][J//2])}; T {f(o['e'][J])} | lifetimes {f(s.life(o))} | capped steps {o['cap']} of {J*s.nk} k_x eta_x at T/8, T {o['wx'][J//8]*s.net.k[(1,0)][0]:.2g} {o['wx'][J]*s.net.k[(1,0)][0]:.2g} | main flow larger {s.mainflow(R)}",flush=True)
+if __name__=='__main__':
+    print('full',sys.argv[1:]);o=march(R,T,J);show('  R of linear + h',o);res=9;tau=float(os.environ.get('TAU','1'))*T
+    for i in range(int(os.environ.get('IT','40'))):
+        if o['broken'] or time.time()-t0>mx:break
+        r=s.resid(R,o['Yg']+o['Yl'])
+        if r<1e-3:break
+        tau=tau*.5 if r>1.3*res else min(tau*1.4,200*T);res=r
+        while True:
+            Rn=s.newR(R,o,tau)
+            if np.linalg.eigvalsh(Rn).min()>0 or tau<1e-5:break
+            tau*=.5
+        ch=s.sz(Rn-R)/s.sz(R);R=Rn;o=march(R,T,J);print(f"   round {i+1} residual before {r:.2e} R moved {ch:.3f}",flush=True)
+    show('  solved' if not o['broken'] and s.resid(R,o['Yg']+o['Yl'])<1e-3 else '  NOT solved',o);np.savez(f"out/full_{nm}_{N}_{nu}_{P}_{J}_{tm}.npz",R=R,T=T)
+    print('distance from R of linear + h',round(s.sz(R-z['R'])/s.sz(z['R']),3),'sec',round(time.time()-t0))

@@ -1,0 +1,13 @@
+"""outside the lines. By hand: an answer the cap holds up for ever, G R^.5 = x v^H, obeys (L - h) x = w R^-1 x with w > 0: R (L - h) has a real positive eigenvalue; then e = |x|^2/tr R with x^H R^-1 x = 1.
+And: if the hermitian part of L - h is negative, |G R^.5| falls for certain, cap or not."""
+import sys,os,glob;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+def pts(M,Q):
+    w,v=np.linalg.eig(Q@M);o=[]
+    for i in range(len(w)):
+        if w[i].real>1e-9 and abs(w[i].imag)<1e-6*abs(w).max():
+            x=v[:,i]/np.sqrt((v[:,i].conj()@np.linalg.solve(Q,v[:,i])).real);o.append(round(float((abs(x)**2).sum()/np.trace(Q).real),4))
+    return w.real.max(),o
+for a in sorted(glob.glob('out/N*_*_*0.npz')):
+    b=os.path.basename(a)[:-4].split('_');s=Sys(b[0],int(b[1]),float(b[2]),P=float(b[4]));z=np.load(a);R=z['R'];T=float(z['T']);o=s.march(R,T,int(round(T/float(z['dt']))),rec=False);h=o['h']
+    f=lambda v:' '.join(f'{x:.2g}' for x in v)
+    print(b[:5],'with h: largest Re eig of R(L-h)/tr R',f([pts(s.L[j]+h[j],R[j])[0]/np.trace(R[j]).real for j in range(s.nk)]),'held levels',[pts(s.L[j]+h[j],R[j])[1] for j in range(s.nk)],'top of herm part',f([np.linalg.eigvalsh(herm(s.L[j]+h[j]))[-1] for j in range(s.nk)]),'| memory off: held levels',[pts(s.L[j],R[j])[1] for j in range(s.nk)],flush=True)

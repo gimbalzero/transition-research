@@ -1,0 +1,18 @@
+  look 0: T 12 dt 0.125 solved False res 1.3e-01 lifetimes 1.5 1.5 0.88 0.88
+  look 1: T 12 dt 0.0547 solved False res 9.4e-02 lifetimes 1 0.99 0.6 0.6
+  look 2: T 8.33 dt 0.0377 solved False res 7.7e-02 lifetimes 0.79 0.75 0.49 0.49
+  look 3: T 6.33 dt 0.0306 solved False res 6.6e-02 lifetimes 0.67 0.64 0.43 0.43
+  look 4: T 5.38 dt 0.0268 solved False res 5.9e-02 lifetimes 0.62 0.56 0.37 0.37
+  look 5: T 4.93 dt 0.0234 solved False res 5.4e-02 lifetimes 0.54 0.49 0.35 0.35
+  look 6: T 4.32 dt 0.022 solved False res 3.9e-02 lifetimes 0.15 0.13 0.11 0.11
+  look 7: T 1.23 dt 0.00688 solved False res 7.8e-03 lifetimes 0.12 0.11 0.083 0.083
+  look 8: T 0.992 dt 0.00517 solved False res 1.9e-03 lifetimes 0.093 0.083 0.062 0.062
+  look 9: T 0.744 dt 0.00388 solved True res 9.0e-05 lifetimes 0.078 0.07 0.05 0.05
+  look 10: T 0.62 dt 0.00315 solved True res 9.3e-05 lifetimes 0.079 0.069 0.05 0.05
+  solved at 1T: residual 4.2e-06 rounds 42  smallest/largest eigenvalue of R 9.2e-01
+  solved at 2T: residual 4.2e-06 rounds 1  smallest/largest eigenvalue of R 9.2e-01
+  solved at 4T: residual 4.2e-06 rounds 1  smallest/largest eigenvalue of R 9.2e-01
+N1 N4 nu 0.0002 start I P 0.3 | T 0.62 = 8.2 longest lifetimes, dt 0.00316; lifetimes 0.076 0.066 0.051 0.051 | found True res 4e-06 energy sum 2e-12 | main flow larger: waves [True, True, True, True] sum True -> True
+   cY 5.8e-18 0 cR 0 0 | e at T 4.8e-08 1.6e-08 1.6e-16 5.4e-17; 2T 4e-15 5.8e-16 3.8e-32 7.8e-34; 4T 4.2e-29 1.1e-30 2.1e-63 2e-67; largest after T 4.8e-08 | R-measure at T 0.00053 0.0003 3.6e-08 2e-08; 4T 1.8e-14 2.9e-15 1.3e-31 1.2e-33 | growth -13 -14 -29 -31
+   cap acts: share of ages to T 0 0 0 0, T to 4T 0 0 0 0 | READING ENDS | marches 356 sec 403
+   control memory off: cY 0 0 e at T 1.8e-31, 4T 7.4e-134 growth -6.9e-04 lifetimes on/off 1.1e-05

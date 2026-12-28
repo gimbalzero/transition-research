@@ -1887,3 +1887,19 @@ No system: in random couplings the loss of memory by a large partner and the exc
 - B2: add "where kap > h: larger partners; not for partners of like size or smaller."
 - D1: "- (k.Y)(k.Y')^H, Y' = <shift W'>."
 **Broke on.** (1) An inner leg whose outer answer grows is sqrt(R(t)/R(s)) for ever: memory doesn't end, and the inner memory is never shorter than with the cap on the answer. (2) A net program dropped trios because rounded waves didn't add up. Checked by reading: earlier programs with the same line ran on whole-number or one-decimal waves, where it does no harm. **Taught.** Possible averages and an end of memory are two problems, and only the first is solved. Count the trios a program really uses.
+
+*Note to the entry above (coordinator, 27 December).* One earlier program did use random waves with rounded look-ups (`push/paths-to-places/programs/turning.py.txt`); I counted its 16 nets: all trios are there, since it rounds the sum, not the parts. `tries.py.txt` there builds its nets the same way and wasn't counted.
+
+## Solved averages: does the memory end? (Heilwig, examiner, 28 December 2026)
+**Question.** All "it doesn't end" results used averages R that solve no equation. If R solves 0 = L R + R L^H + X[R, G] + F, does the memory end, and does the exchange exist without a last age?
+**Reasoning.**
+- dG/da = (L - h) G, h(a) = sum over partners of int_0^a K[C_q], cap G R G^H <= R, X = Y + Y^H, Y = int (trio terms) da. Solved by iteration at a last age T, then 2T, 4T; also in real time with the whole history.
+- Scaling on a fixed net: the few waves share the energy, viscosity alone drains it, so energy goes like 1/nu² and lifetimes like nu. Lower viscosity is then the *easier* case; more motions the harder one.
+- A held answer x v^H at the cap's edge: (L - h) x = w R^-1 x, w > 0. Memory off: L R + R L^H = -(X + F), so the cap alone can hold only a wave that hands on net energy.
+- If (L - h) R + h.c. < 0, the end is certain. h has no sign, so this isn't guaranteed.
+**Outcome.** Linear motion + h + cap, two nets: steady states exist; exchange and state don't depend on the last age (< 1e-9). With 3 and 4 motions the memory ends at nu .02 to .0002. With 5 motions at .005 (both nets) and 6 at .002 (one net) wave (1,0) is held at .03 to .07 for ever; without cap it blows up. Full kernel + cap: a state only for a given last age at .02, none found at .002; no decision.
+**Label.** SCREEN on small nets, lines fixed first; form 1 alive by the letter of the lines, "surely ends" contradicted outside the lined number of motions; unjudged.
+**Broke on.** "Partners forget in every direction": h feeds (1,0) in solved states too. And "the cap can't feed": the nearest-change cap moves energy from streaks to rolls and can hold a wave that viscosity alone would kill.
+**Taught.** (1) Exchange and memory end separately: one held leg doesn't spoil a trio. (2) A few motions make a solved state too energetic, so too easy. (3) Read the growth rate of L - h at the last age: it says early what survivors say late.
+**Unsure.** Nets where a whole trio lies along x; 7 or more motions; many waves; whether another cap map also feeds; the full kernel with more rounds and motions.
+(`push/solved-averages/report.md`; judge: Kordula, at work.)

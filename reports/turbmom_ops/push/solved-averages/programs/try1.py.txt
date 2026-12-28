@@ -1,0 +1,3 @@
+import sys,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+nm,N,nu,st,P,T,J=sys.argv[1:8];s=Sys(nm,int(N),float(nu),P=float(P));R=s.start(st);T=float(T);J=int(J)
+r=s.iterate(R,T,J,verbose=True,tmax=100);print(r['ok'],r['res'],r['n'],r.get('why'));o=s.march(r['R'],T,J);l=s.life(o);print('life',l,'size vs start',s.sz(r['R'])/s.sz(R),'e end',o['e'][-1],'growth',s.growth(o['h']),'main',s.mainflow(r['R']))

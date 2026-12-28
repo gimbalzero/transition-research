@@ -1,0 +1,15 @@
+['N1', '3', '0.002'] energy over 6: 105 | least/most eigenvalue over all waves 0.54
+   solved                     T 2.34 cY 4.7e-05 5.1e-09 largest e at T 8.7e-07 growth -2.9 residual 2.2e-03
+   II at solved energy        T 2.34 cY 3.6e-03 2.0e-04 largest e at T 4.6e-04 growth -1.2 residual 9.0e-01
+   solved shape at energy 6   T 24 cY 4.6e-02 1.4e-02 largest e at T 4.9e-01 growth 1.4 residual 7.7e-01
+   II at 6                    T 24 cY 1.6e-01 3.0e-01 largest e at T 6.2e-01 growth 6.9 residual 5.0e-01
+['N2', '3', '0.002'] energy over 6: 227 | least/most eigenvalue over all waves 0.69
+   solved                     T 1.59 cY 1.9e-06 2.7e-10 largest e at T 2.6e-06 growth -3.7 residual 2.3e-03
+   II at solved energy        T 1.59 cY 4.5e-04 4.8e-06 largest e at T 3.3e-05 growth -2.8 residual 9.6e-01
+   solved shape at energy 6   T 24 cY 3.9e-02 6.0e-03 largest e at T 4.9e-01 growth 1.4 residual 8.2e-01
+   II at 6                    T 24 cY 7.0e-02 7.9e-02 largest e at T 5.1e-01 growth 3.6 residual 5.4e-01
+['N1', '5', '0.005'] energy over 6: 1.18 | least/most eigenvalue over all waves 0.017
+   solved                     T 22.1 cY 9.6e-04 1.5e-05 largest e at T 3.7e-02 growth 0.42 residual 1.9e-03
+   II at solved energy        T 22.1 cY 2.2e-02 2.5e-01 largest e at T 5.8e-01 growth 7.9 residual 5.8e-01
+   solved shape at energy 6   T 24 cY 1.0e-03 3.6e-05 largest e at T 7.3e-02 growth 0.49 residual 5.1e-02
+   II at 6                    T 24 cY 4.7e-02 2.3e-01 largest e at T 5.9e-01 growth 8.4 residual 5.5e-01

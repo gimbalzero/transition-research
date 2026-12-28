@@ -1,0 +1,10 @@
+"""rt.py net N nu P dt t start|settled file factor : march in real time, whole history kept, against the settled iteration"""
+import sys,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+nm,N,nu,P,dt,T,st,base=sys.argv[1:9];fac=float(sys.argv[9]) if len(sys.argv)>9 else 1.;s=Sys(nm,int(N),float(nu),P=float(P));z=np.load(base);Rs=z['R'];dt=float(dt);nt=int(round(float(T)/dt))
+R0=s.start(st) if st in('I','II') else Rs*fac
+o=s.realtime(R0,dt,nt,tmax=1080)
+if o['broken']:print(sys.argv[1:],'broken',o['broken'],o['why']);sys.exit()
+R=o['R'];h=o['hist'];m=h.shape[1]-1;d=lambda a,b:s.sz(a-b)/s.sz(b);e=o['e'].T      # e[k,j]: start age j
+print(f"{nm} N{N} nu {nu} P {P} real time from {st} x {fac:g}: dt {dt} to t {o['t']:.1f} sec {o['sec']:.0f} | distance from settled R at 0,1/4,1/2,3/4,1 of the march: {[round(float(d(h[:,j],Rs)),4) for j in (0,m//4,m//2,3*m//4,m)]}")
+print(f"   change over last quarter {d(h[:,3*m//4],R):.4f}, last half {d(h[:,m//2],R):.4f} | residual now {s.sz(s.rate0(R)+o['x']+s.F)/(s.sz(s.rate0(R))+s.sz(o['x'])+s.sz(s.F)):.1e} | main flow larger {s.mainflow(R)}")
+A=o['t'];T0=float(z['T']);print('   survivors at ages',[(round(a*float(o['dt']),2),f"{e[:,-1-a].max():.1e}") for a in (m//16,m//8,m//4,m//2,m)],'memory T of the settled state',round(T0,2),'largest e at any age beyond T',f"{e[:,:max(1,m-int(T0/o['dt']))].max():.1e}" if A>T0 else 'march shorter','growth of oldest',np.round(s.growth(o['h'][:,0]),3))

@@ -1,0 +1,8 @@
+  solved at 1T: residual 7.3e-06 rounds 13  smallest/largest eigenvalue of R 1.6e-02
+  solved at 2T: residual 7.3e-06 rounds 1  smallest/largest eigenvalue of R 1.6e-02
+  solved at 4T: residual 7.3e-06 rounds 1  smallest/largest eigenvalue of R 1.6e-02
+N1 N5 nu 0.005 start I P 0.3 half step | T 36 = 8.1 longest lifetimes, dt 0.0625; lifetimes 4.4 3.7 2.1 2.5 | found True res 7e-06 energy sum 5e-16 | main flow larger: waves [True, True, False, True] sum True -> True
+   cY 2.4e-11 3.8e-19 cR 0 0 | e at T 1.5e-09 7.9e-09 0.068 4.2e-09; 2T 9.5e-18 3.8e-16 0.068 9.6e-15; 4T 1.9e-33 2e-32 0.068 1.7e-25; largest after T 6.8e-02 | R-measure at T 9.4e-05 0.00027 1 0.00037; 4T 1.2e-16 4.1e-16 1 2.3e-12 | growth -0.23 -0.22 0.42 -0.16
+   cap acts: share of ages to T 0.064 0.083 0.71 0.026, T to 4T 0 0 1 0 | READING DOES NOT END | marches 16 sec 171
+   control memory off: cY 0 0 e at T 4.2e-11, 4T 3.3e-43 growth -1.7e-02 lifetimes on/off 0.05
+   R moved by half step: 0.0048

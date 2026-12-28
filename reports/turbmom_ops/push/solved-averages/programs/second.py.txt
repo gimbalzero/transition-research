@@ -1,0 +1,10 @@
+"""second way for a held wave: the same solved R through Isentraud's march (age.py: own recursion, own cap minimiser), my march with cap off, more height points, half step.  second.py npz [times T]"""
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+a=sys.argv[1];m=float(sys.argv[2]) if len(sys.argv)>2 else 2;b=os.path.basename(a)[:-4].split('_');z=np.load(a);R=z['R'];T=float(z['T'])*m;J=int(round(T/float(z['dt'])));N=int(b[1]);nu=float(b[2]);P=float(b[4]);f=lambda v:' '.join(f'{x:.2g}' for x in v)
+s=Sys(b[0],N,nu,P=P);print(b,'T',T,'J',J)
+def show(t,o):print(f"  {t:26s}"+(f" blew up at {o['broken']:.3g}" if o['broken'] else f" e at T/4 {f(o['e'][o['J']//4])}; T/2 {f(o['e'][o['J']//2])}; T {f(o['e'][-1])} growth {f(s.growth(o['h']))}"),flush=True)
+o=s.march(R,T,J,keep=range(0,J+1,max(1,J//8)),rec=False);show('mine, cap on',o)
+print('     growth of L-h per wave at ages',[(round(t*o['dt'],1),f(s.growth(v[2]))) for t,v in o['snap'].items()])
+p=s.march(R,T,J,rec=False,capped=False);show('mine, cap off',p)
+q=age.march(s.net,{k:R[j] for j,k in enumerate(s.nud)},T,J,'linh',True);e=np.array([q['log']['ek'][k] for k in s.nud]).T;show('age.py, cap on',dict(broken=0,e=e,J=J,h=np.array([q['Hl'][k] for k in s.nud])))
+s2=Sys(b[0],N,nu,P=P,M=56);show('56 heights instead of '+str(2*s.net.M),s2.march(R,T,J,rec=False));show('half step',s.march(R,T,2*J,rec=False))

@@ -266,7 +266,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kunegund** | judge: the label ceiling, and when a system stands behind an answer | neutral | | done |
 | **Adelinde** | inventor: one system behind the answer and the energy, so that no cap is needed | does the energy budget first | | done |
 | **Wiltrud** | judge: the limit on inner legs, its proof and the two nets against it | neutral | | done |
-| **Heilwig** | examiner: does the memory end when the averages solve the equation? | distrusts made-up states | | at work |
+| **Heilwig** | examiner: does the memory end when the averages solve the equation? | distrusts made-up states | | done |
+| **Kordula** | judge: the end of memory with solved averages | neutral | | at work |
+| **Notgard** | inventor: a memory whose end follows from the energy balance | asks first who pays, and to whom | | at work |
 | **Ingeburg** | examiner: the falling ceiling in place of the cap | writes the line down, then looks | | done |
 | **Gisela** | prior art: closures with a sure end of memory in shear and between walls | reads before believing it is new | | done |
 | **Waldtraut** | helper: two old logs that differ in the nightly replay | patient with machines | | done |

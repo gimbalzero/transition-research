@@ -1,0 +1,7 @@
+['N1', '4', '0.002'] solved True res 9.1e-05 rounds 19 R moved from cap-on-both 4.4e-03 None
+   last age 18.0 cY 8.7e-10 2.8e-16 outer e at end ['7.0e-17', '1.3e-17', '1.3e-41', '4.2e-40'] growth [-1.01 -1.06 -2.62 -2.53]
+['N1', '5', '0.005'] solved True res 8.3e-05 rounds 13 R moved from cap-on-both 4.8e-02 None
+   outer answer past 1e8 at 51.0 of 72.0
+   last age 36.0 cY 6.1e-05 6.6e-07 outer e at end ['4.4e-09', '1.9e-08', '8.8e+08', '6.4e-08'] growth [-0.25 -0.22  0.48 -0.14]
+['N2', '5', '0.005'] solved True res 6.4e-05 rounds 12 R moved from cap-on-both 3.2e-02 None
+   last age 54.0 cY 2.5e-08 1.3e-13 outer e at end ['6.3e-15', '3.5e-20', '1.8e+09', '3.4e-25', '1.0e-33'] growth [-0.26 -0.37  0.3  -0.48 -0.7 ]

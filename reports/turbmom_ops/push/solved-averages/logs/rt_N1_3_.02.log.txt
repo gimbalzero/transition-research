@@ -1,0 +1,3 @@
+N1 N3 nu .02 P .3 real time from II x 1: dt 0.125 to t 60.0 sec 151 | distance from settled R at 0,1/4,1/2,3/4,1 of the march: [3.3631, 0.0457, 0.0009, 0.0004, 0.0004]
+   change over last quarter 0.0000, last half 0.0006 | residual now 8.2e-04 | main flow larger (array([ True,  True, False, False]), True)
+   survivors at ages [(3.75, '3.3e-01'), (7.5, '6.5e-02'), (15.0, '2.4e-03'), (30.0, '4.8e-06'), (60.0, '1.4e-09')] memory T of the settled state 47.0 largest e at any age beyond T 2.6e-08 growth of oldest [-0.205 -0.402 -0.148 -0.308]

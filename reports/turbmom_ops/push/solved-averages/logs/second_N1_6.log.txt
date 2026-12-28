@@ -1,0 +1,11 @@
+['N1', '6', '0.002', 'I', '0.3', '00'] T 60.0 J 512
+  mine, cap on               e at T/4 8.1e-05 8e-05 0.046 1.4e-05; T/2 1.5e-09 1.2e-07 0.061 3.6e-08; T 1.1e-17 1.3e-12 0.061 1.1e-13 growth -0.32 -0.22 0.58 -0.2
+     growth of L-h per wave at ages [(7.5, '-0.34 -0.29 0.19 -0.32'), (15.0, '-0.35 -0.25 0.54 -0.2'), (22.5, '-0.33 -0.2 0.58 -0.2'), (30.0, '-0.31 -0.18 0.58 -0.21'), (37.5, '-0.3 -0.17 0.58 -0.22'), (45.0, '-0.3 -0.18 0.58 -0.22'), (52.5, '-0.3 -0.2 0.58 -0.2'), (60.0, '-0.32 -0.22 0.58 -0.2')]
+/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/prog/solved.py:15: RuntimeWarning: overflow encountered in matmul
+  for _ in range(m):X=X@X
+/tmp/claude-0/s/755704392552/scratchpad/heilwig.WIZehp/prog/solved.py:15: RuntimeWarning: invalid value encountered in matmul
+  for _ in range(m):X=X@X
+  mine, cap off              blew up at 19.6
+  age.py, cap on             e at T/4 8.1e-05 7.9e-05 0.041 1.3e-05; T/2 1.4e-09 1.1e-07 0.061 3e-08; T 8.9e-18 9.1e-13 0.061 8.9e-14 growth -0.32 -0.23 0.57 -0.2
+  56 heights instead of 40   e at T/4 8.1e-05 8e-05 0.046 1.4e-05; T/2 1.5e-09 1.2e-07 0.061 3.6e-08; T 1.1e-17 1.3e-12 0.061 1.2e-13 growth -0.32 -0.22 0.58 -0.19
+  half step                  e at T/4 8e-05 8.1e-05 0.047 1.4e-05; T/2 1.5e-09 1.2e-07 0.061 3.7e-08; T 1.1e-17 1.3e-12 0.061 1.2e-13 growth -0.32 -0.22 0.58 -0.2

@@ -1,0 +1,4 @@
+growth rate of the wave without cap -0.01293487481065848 |h| zero
+dt 0.5 T 1500 tol 1e-08 ([np.float64(0.8569), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844)], 'cap work on rolls', '1.54e+00', 'on streaks', '-2.62e+02', 'largest eig of XX^H-Q', '-2e-16')
+dt 0.125 T 900 tol 1e-08 ([np.float64(0.9543), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844)], 'cap work on rolls', '8.47e-01', 'on streaks', '-1.53e+02', 'largest eig of XX^H-Q', '-3e-16')
+dt 0.03 T 300 tol 1e-10 ([np.float64(0.9883), np.float64(0.389), np.float64(0.3845), np.float64(0.3844), np.float64(0.3844), np.float64(0.3844)], 'cap work on rolls', '1.03e-01', 'on streaks', '-5.13e+01', 'largest eig of XX^H-Q', '-7e-17')

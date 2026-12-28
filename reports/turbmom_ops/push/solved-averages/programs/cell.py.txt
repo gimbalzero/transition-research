@@ -1,0 +1,49 @@
+"""cell.py net N nu start P [halve 0/1] [inner 0/1]: solve the settled state by the lines' rule for T, double twice, read, classify"""
+import sys,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from solved import *
+t00=time.time();a=sys.argv[1:];nm,N,nu,st,P=a[0],int(a[1]),float(a[2]),a[3],float(a[4]);hv=int(a[5]) if len(a)>5 else 0;inner=bool(int(a[6])) if len(a)>6 else False;dmax=float(a[7]) if len(a)>7 else .125
+tag=f"{nm} N{N} nu {nu:g} start {st} P {P:g}"+(' half step' if hv else '')+(' INNER' if inner else '');s=Sys(nm,N,nu,P=P);LIM=float(os.environ.get('LIM','1000'))
+f=lambda v:' '.join(f'{x:.2g}' for x in np.atleast_1d(v));fn=f"out/{nm}_{N}_{nu:g}_{st}_{P:g}_{hv}{int(inner)}.npz";os.makedirs('out',exist_ok=True);nsol=0
+def rule(o):
+    l=s.life(o);fin=l[np.isfinite(l)]
+    if not len(fin):return None,None,l
+    held=~np.isfinite(l)
+    return (8*fin.max() if not held.any() else 16*fin.max()),min(dmax,fin.min()/16),l
+T=12.;dt=dmax
+if st.startswith('W'):                                      # warm: solved state at 10 x this viscosity, energy x 100 (W10)
+    z=np.load(f"out/{nm}_{N}_{nu*10:g}_I_{P:g}_00.npz");R=z['R']*100;T=float(z['T'])/10;dt=float(z['dt'])/10
+else:R=s.start(st)
+base=fn.replace(f'_{hv}{int(inner)}.npz',f'_0{int(inner)}.npz')
+if hv:
+    z=np.load(base);R=z['R'];T=float(z['T']);dt=float(z['dt'])/2
+else:
+    for r in range(14):
+        J=max(48,int(round(T/dt)));i=s.iterate(R,T,J,tol=1e-3 if r<9 else 1e-4,itmax=25 if r<9 else 60,tmax=LIM/5,inner=inner);nsol+=i['n']
+        if 'o' not in i and not i['ok'] and i['why']=='memory blew up' and r>6:break
+        R=i['R'];o=s.march(R,4*T if r<3 else 2*T,(4 if r<3 else 2)*J,rec=False,inner=inner);nsol+=1
+        if o['broken']:print(tag,'memory blows up at',o['broken']);break
+        T1,d1,l=rule(o);print(f"  look {r}: T {T:.3g} dt {dt:.3g} solved {i['ok']} res {i['res']:.1e} lifetimes {f(l)}",flush=True)
+        if T1 is None:break
+        if i['ok'] and abs(T1/T-1)<.06 and abs(d1/dt-1)<.15:break
+        T=T1;dt=d1
+        if time.time()-t00>LIM*.6:print('  time for finding T used up');break
+Rs=[];ok=[];J=int(round(T/dt/4))*4
+for m in (1,2,4):
+    i=s.iterate(R,m*T,m*J,tol=1e-5,itmax=60,tmax=LIM/3,inner=inner,tau=20.);nsol+=i['n'];R=i['R'];Rs.append(R);ok.append((i['ok'] or i['res']<1e-3,i['res'],i['n'],i.get('why')))
+    print(f"  solved at {m}T: residual {i['res']:.1e} rounds {i['n']} {i.get('why') or ''} smallest/largest eigenvalue of R {min(np.linalg.eigvalsh(x)[0]/np.linalg.eigvalsh(x)[-1] for x in R):.1e}",flush=True)
+R=Rs[0];o=s.march(R,4*T,4*J,keep=(J,2*J,4*J),inner=inner);nsol+=1;l=s.life(o);e=o['e']
+Y=[o['snap'][m*J][0]+o['snap'][m*J][1] for m in (1,2,4)];cY=[s.sz(Y[1]-Y[0])/s.sz(Y[2]),s.sz(Y[2]-Y[1])/s.sz(Y[2])];cR=[s.sz(Rs[1]-Rs[0])/s.sz(Rs[1]),s.sz(Rs[2]-Rs[1])/s.sz(Rs[2])]
+gr=s.growth(o['h']);mf,ms=s.mainflow(R);wm=(s.mult*mf).sum()/s.mult.sum();main=mf.sum()>len(mf)/2 and wm>.5 and ms
+late=e[J:].max();e1,e2,e4=e[J],e[2*J],e[4*J];found=all(x[0] for x in ok) and s.esum(Y[0])<1e-10
+ends=max(cY)<=.02 and max(cR)<=.02 and late<=.01 and e4.max()<=1e-4 and gr.max()<0
+noend=cY[1]>.05 or cR[1]>.05 or ((e4>.01)&(e4>=e2/2)).any() or gr.max()>0
+print(f"{tag} | T {T:.3g} = {T/l.max():.1f} longest lifetimes, dt {T/J:.3g}; lifetimes {f(l)} | found {found} res {ok[0][1]:.0e} energy sum {s.esum(Y[0]):.0e} | main flow larger: waves {[bool(x) for x in mf]} sum {ms} -> {bool(main)}")
+print(f"   cY {f(cY)} cR {f(cR)} | e at T {f(e1)}; 2T {f(e2)}; 4T {f(e4)}; largest after T {late:.1e} | R-measure at T {f(o['top'][J])}; 4T {f(o['top'][4*J])} | growth {f(gr)}")
+print(f"   cap acts: share of ages to T {f(o['acts'][1:J+1].mean(0))}, T to 4T {f(o['acts'][J+1:].mean(0))} | READING {'ENDS' if ends else 'DOES NOT END' if noend else 'NO DECISION'} | marches {nsol} sec {time.time()-t00:.0f}")
+# control: same R, memory off
+s.mem=False;lv=-np.array([np.linalg.eigvals(x).real.max() for x in s.L]);o=s.march(R,12/lv.min(),3000,rec=False,capped=False);l0=s.life(o)
+if np.isfinite(l0).all():
+    T0=8*l0.max();J0=1200;s.exch;o=s.march(R,4*T0,4*J0,keep=(J0,2*J0,4*J0),rec=False,capped=False);Y0=[o['snap'][m*J0][0]+o['snap'][m*J0][1] for m in (1,2,4)];g0=s.growth(0*o['h'])
+    print(f"   control memory off: cY {f([s.sz(Y0[1]-Y0[0])/s.sz(Y0[2]),s.sz(Y0[2]-Y0[1])/s.sz(Y0[2])])} e at T {o['e'][J0].max():.1e}, 4T {o['e'][4*J0].max():.1e} growth {g0.max():.1e} lifetimes on/off {l.max()/l0.max():.2g}")
+else:print('   control memory off: a wave has not fallen by',12/lv.min(),f(l0))
+if hv:print(f"   R moved by half step: {s.sz(Rs[0]-np.load(base)['R'])/s.sz(Rs[0]):.4f}")
+np.savez(fn,R=Rs[0],R4=Rs[2],T=T,dt=T/J)
