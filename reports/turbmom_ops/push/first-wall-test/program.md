@@ -48,3 +48,6 @@ Lines: [twin_lines.md](twin_lines.md). Hashes: [hashes.txt](hashes.txt). Check l
 - **Dry run of the whole chain** (Re_tau 75, durations cut to 1/50, its numbers unopened): every phase and the reading ran; no crash. In its 34-unit production some runs died on every small net, exact ones too. The real pilot is 300 units and production up to 1700, so a net can pass the pilot and still be lost to one exact death in production; the lines then give counts only.
 - **Dry run of the changed chain** (same settings, numbers unopened): spin, step, pilot, length, production and reading all ran; no crash, no blow-up, no guard stop.
 - **Cost** is well under the first estimate of 70 core hours with the N twins gone; not re-timed.
+
+## Released (28 December, on the coordinator's word)
+`cleared.txt` holds the sha256 of `hashes.txt` (commit 2d1ee0f). Status: [status.md](status.md). On the failing check line: a death that depends on the sign draw (judge: two of four draws die at 90, the exact flow lives); no start blows up.
