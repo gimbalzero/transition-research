@@ -1,0 +1,80 @@
+"""second hand (Wiborada): waves, couplings (integrated-by-parts form), own basis code"""
+import os
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ[v]="1"
+import numpy as np
+xg,wg=np.polynomial.legendre.leggauss(12); y=(xg+1)*np.pi/2; w=wg/2
+def fld(kx,kz):
+    k2=kx*kx+kz*kz; k=k2**.5; f=np.zeros((3,3,12),complex); d=f.copy()
+    for m,n in((0,0),(1,1)):
+        N=1. if n==0 else 2**.5
+        f[m,0]=N*kz/k*np.cos(n*y); f[m,2]=-N*kx/k*np.cos(n*y); d[m,0]=-N*n*kz/k*np.sin(n*y); d[m,2]=N*n*kx/k*np.sin(n*y)
+    N=1/np.sqrt(.5+.5/k2)
+    f[2,1]=N*np.sin(y); d[2,1]=N*np.cos(y)
+    for c,kk in((0,kx),(2,kz)): f[2,c]=1j*N*kk/k2*np.cos(y); d[2,c]=-1j*N*kk/k2*np.sin(y)
+    return f,d
+class Net:
+    def __init__(s,m2,nu,q,sign=None):
+        m=m2**.5; s.m=m; R=int(2*m)+1
+        s.hv=[(a,b) for a in range(-R,R+1) for b in range(-R,R+1) if m2-1e-9<=a*a+b*b<=4*m2+1e-9 and (a>0 or(a==0 and b>0))]
+        K=s.K=len(s.hv); s.sig=s.hv+[(-a,-b) for a,b in s.hv]; ix={t:i for i,t in enumerate(s.sig)}; s.ix=ix
+        F=[fld(a/m,b/m) for a,b in s.hv]; F=F+[(f.conj(),d.conj()) for f,d in F]   # u_-k = u_k*
+        U=y-np.pi/2
+        s.L=np.zeros((K,3,3),complex); s.uv=np.zeros((K,3,3),complex); s.kx=np.array([a/m for a,b in s.hv]); s.K2=np.zeros((K,3))
+        for i,(a,b) in enumerate(s.hv):
+            f=F[i][0]; k2=(a*a+b*b)/m2; s.K2[i]=[k2,k2+1,k2+1]
+            for A in range(3):
+                for B in range(3):
+                    s.L[i,A,B]=-np.sum(w*(1j*a/m*U*(f[A].conj()*f[B]).sum(0)+f[A,0].conj()*f[B,1]))
+                    s.uv[i,A,B]=np.sum(w*f[A,0]*f[B,1].conj())
+                s.L[i,A,A]-=nu*s.K2[i,A]
+        def half(k,p,qq):  # -<f_k,(u_p.grad)u_q> = +<(u_p.grad)f_k , u_q>  (by parts)
+            fk,dk=F[k];kv=s.sig[k];fp=F[p][0];fq=F[qq][0]
+            g=-1j*(kv[0]/m*fp[:,0]+kv[1]/m*fp[:,2])   # u_p.grad on conj(f_k), horizontal
+            return np.einsum('y,acy,by,ecy->abe',w,fk.conj(),g,fq)+np.einsum('y,acy,by,ecy->abe',w,dk.conj(),fp[:,1],fq)
+        s.A={}
+        for k in range(2*K):
+            for p in range(2*K):
+                t=(s.sig[k][0]-s.sig[p][0],s.sig[k][1]-s.sig[p][1])
+                if t in ix:
+                    j=ix[t]; s.A[k,p,j]=(half(k,p,j)+half(k,j,p).transpose(0,2,1))/2
+        neg=lambda v:(v+K)%(2*K); s.neg=neg
+        def tid(k,p,q):
+            t=tuple(sorted((neg(k),p,q)));u=tuple(sorted(neg(v) for v in t));return min(t,u)
+        s.tid=tid
+        if sign is not None:
+            for key in s.A: s.A[key]=s.A[key]*sign[tid(*key)]
+        s.E=[(k,p,q) for (k,p,q) in s.A if k<K and p<=q]       # leg entries: half-plane wave, unordered pair
+        ids=sorted({tid(*e) for e in s.E}); s.ids=ids; d={t:i for i,t in enumerate(ids)}; s.et=np.array([d[tid(*e)] for e in s.E])
+        s.q=q/m2; s.nu=nu
+    def HP(s,W):
+        "W[...,entry,3,3]=<n_a u_b*> of each leg"
+        k=np.array([e[0] for e in s.E]); H=2*np.trace(W,axis1=-2,axis2=-1).real
+        p=2*np.real(np.einsum('eab,...eab->...e',s.uv[k],W+W.conj().swapaxes(-1,-2)))
+        P=np.zeros(p.shape[:-1]+(len(s.ids),))
+        for i,t in enumerate(s.et): P[...,t]+=p[...,i]
+        return H,P
+def signs(m2,seed):
+    """the author's signs of twin `seed`, read off build.py by comparing with its unsigned couplings"""
+    import build
+    a=build.make(m2,m2,.02,1.,0.);b=build.make(m2,m2,.02,1.,0.,sgn=seed);K=len(a.hv);sig=list(a.hv)+[(-x,-z) for x,z in a.hv];o={}
+    for (i,p,q),C,D in zip(a.P,a.C,b.C):
+        j=np.argmax(abs(C)); 
+        if abs(C).max()<1e-10: continue
+        t=(tuple(-v for v in sig[i]),sig[p],sig[q]);u=tuple(sorted(t));v=tuple(sorted((-x,-z) for x,z in t))
+        o[min(u,v)]=np.sign((D.flat[j]/C.flat[j]).real)
+    return o
+def sign_by_id(net,o):
+    r={}
+    for t in net.ids:
+        a=tuple(sorted(net.sig[v] for v in t));b=tuple(sorted((-x,-z) for x,z in a)); r[t]=o.get(min(a,b),1.)
+    return r
+def make(name,m2,tw=0):
+    nu,q=.02,(.004 if name=='S' else 0.); n=Net(m2,nu,q)
+    if tw>=100:   # own twin: signs shared by a trio and its mirror image (z -> -z), so both mirrors of the flow survive
+        rng=np.random.default_rng(tw);r={};
+        for t in n.ids:
+            a=[n.sig[v] for v in t];o=[tuple(sorted((x*e,z*f) for x,z in a)) for e in(1,-1) for f in(1,-1)];c=min(o)
+            if c not in r: r[c]=rng.choice([-1.,1.])
+        g={t:r[min(tuple(sorted((x*e,z*f) for x,z in [n.sig[v] for v in t])) for e in(1,-1) for f in(1,-1))] for t in n.ids}
+        return Net(m2,nu,q,g)
+    return n if not tw else Net(m2,nu,q,sign_by_id(n,signs(m2,tw)))

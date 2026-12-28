@@ -1,4 +1,5 @@
 # Does the pairs' miss fade with many weak trios? Run (Amalswind, 28 December 2026)
+**JUDGED (Wiborada, [report](../../../judge/push_many_waves_audit.md), whose wordings bind): UPHELD WITH LIMITS; a second hand agrees at sizes 4 and 10. "Settles" means only "hasn't faded by 192 waves": r falls unevenly with size, and no limit for endless waves may be quoted. In the lab entry below, .087 and .089 are ring, not ring², "7%" is 7.5%, and small nets do exaggerate the miss. Still PROVISIONAL.**
 Frozen: `plan.md`, `lines.md`; `addendum.md` holds over them. "Pairs" = pair closure on its own two-time average, at fixed places. Size = mx².
 
 ## By the lines

@@ -1,0 +1,9 @@
+import net,build,numpy as np
+for m2 in(4,10):
+  for tw in(0,1):
+    n=net.make('S',m2,tw); b=build.make(m2,m2,.02,1.,.004,sgn=tw or None); K=n.K
+    assert list(map(tuple,b.hv))==n.hv
+    e=0;c=0
+    for (i,p,q),C in zip(b.P,b.C):
+        A=n.A[int(i),int(p),int(q)]*(1 if p==q else 2); e=max(e,abs(A-C).max());c+=1
+    print(m2,tw,K,len(n.ids),len(n.E),c,'coupling diff',e,'L',abs(n.L-b.L).max(),'uv',abs(n.uv-b.uv).max())

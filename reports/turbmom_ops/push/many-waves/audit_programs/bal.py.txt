@@ -1,0 +1,4 @@
+import net,exact,numpy as np,sys
+n=net.make('S',4);R,W=exact.read(n,sys.argv[1]);r=R.mean(0)
+lin=2*np.real(np.einsum('kab,kba->k',n.L,r));H,P=n.HP(W.mean(0));k=np.array([e[0] for e in n.E]);nl=np.bincount(k,H,n.K)
+print('sum',lin.sum(),3*n.K*n.q,nl.sum());print(np.round(lin+3*n.q+nl,4)[:10],np.round(lin,3)[:10]);print(2*np.real(np.einsum('kab,tkab->t',n.uv,R)))

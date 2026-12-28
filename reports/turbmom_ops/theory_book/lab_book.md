@@ -2261,3 +2261,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Small nets exaggerate the pairs' miss, which fades with many weak trios", on this family.
 **What it taught.** A miss per trio stayed that the twin does not have, while energies and each trio's mean stress transfer came close.
 (`push/many-waves/run/report.md`; goes to a judge.)
+
+## Ruling on the test of many waves (Wiborada, judge, 28 December 2026)
+**Question.** Does the pair closure's miss settle, and is it rings of trios?
+**Reasoning.** Own draws and an own pair program marched in age repeat stress and misses at sizes 4 and 10. Eight unlike starts a family lead to one answer at size 4. Strength, waves without a stream component, box shape and broken mirrors don't explain the gap between flow and twin.
+**Outcome.** *Judged,* upheld with limits: not faded by 192 waves; no limit for endless waves.
+**What broke.** "Small nets don't exaggerate": they do, from about 8 and 12% down to 5 and 7.5%. "Energies come out right": only with the flow's own averages put in.
+**What it taught.** The twin is a control and a target at once: what a correction to pairs must supply is exactly the difference between flow and twin.
+(`judge/push_many_waves_audit.md`)

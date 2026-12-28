@@ -1,0 +1,7 @@
+import net,pr,numpy as np
+n=net.make('S',4);Q=np.repeat(np.eye(3)[None]*.001,n.K,0)+0j
+for h,N in((.05,256),(.05,512),(.025,1024)):
+    s=pr.P(n,h,N);R=np.repeat(np.eye(3)[None],n.K,0)*2.+0j
+    G,C,_,i=s.solve(*s.start(R,4.,4.),Q=Q,itmax=70 if h==.05 else 40)
+    if G is None: print(h,N,'no',i);continue
+    o=s.out(G,C);print(h,N,i,'uv %.4f E %.2f bal %.2e tail G %.1e'%(o['uv'],o['E'],o['bal']+.06,o['tail']),'C end/C0 %.2e'%(abs(C[:,-1]).max()/abs(C[:,0]).max()),'E by wave type kx=0 share %.2f'%(2*np.einsum('kaa->k',C[:,0]).real[s.n.kx==0].sum()/o['E']),'|G| at ages 1,2,5',[round(float(abs(G[:,int(a/h)]).max()),4) for a in(1,2,5)],flush=True)

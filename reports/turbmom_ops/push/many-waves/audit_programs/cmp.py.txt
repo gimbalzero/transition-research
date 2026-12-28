@@ -1,0 +1,29 @@
+"""compare: loop closed and given R, own draws and own pairs. args: name size q [twins...]"""
+import net,pr,exact,numpy as np,sys,os,glob
+nm,m2,q=sys.argv[1],int(sys.argv[2]),float(sys.argv[3]);S={('S',4):{0:(1,2),1:(5,6)},('U',4):{0:(3,4),1:(7,8)},('S',10):{0:(11,12),1:(13,14)}}[nm,m2]
+L=np.load(f'loop_{nm}{m2}_{q:g}.npz');res={}
+def d2(Ja,Ma,Jb,Mb): return np.sum((Ja-Ma)*(Jb-Mb))/np.sum(Ja*Jb)
+for tw,sd in S.items():
+    n=net.make(nm,m2,tw);J=[];U=[];Rs=[];En=[]
+    for x in sd:
+        R,W=exact.read(n,f'{nm}{m2}x{tw}s{x}.out');J.append([n.HP(w) for w in W]);U+=list(2*np.real(np.einsum('kab,tkab->t',n.uv,R)));En+=list(2*np.real(np.einsum('tkaa->t',R)));r=R.mean(0);Rs.append((r+pr.H(r))/2)
+    U=np.array(U);uv=U.mean();s=U.std(ddof=1)/len(U)**.5;m=[[np.mean([b[i] for b in j],0) for i in(0,1)] for j in J]
+    o=['r %.4f+-%.4f E off %.3f'%(L['uv']/uv-1,s/abs(uv),L['E']/np.mean(En)-1)]
+    for i,k in((0,'H'),(1,'P')):
+        M=L[k];v=d2(m[0][i],M,m[1][i],M);o.append('d%s %.4f beta %.4f'%('e' if i==0 else 's',np.sign(v)*abs(v)**.5,np.sum((m[0][i]+m[1][i])/2*M)/np.sum(M*M)))
+    print(nm,m2,'twin',tw,'uv %.5f+-%.5f'%(uv,s),'LOOP',' '.join(o),flush=True)
+    A=[]
+    for R in Rs:                                   # given R, h=.05,.025 extrapolated
+        v=[];prev=None
+        for h,N in((.05,256),(.025,512)):
+            p=pr.P(n,h,N)
+            if prev is None: G,C=p.start(R,2.)
+            else:
+                G=np.empty((n.K,N+1,3,3),complex);C=G.copy()
+                for a,b in((G,prev[0]),(C,prev[1])): a[:,::2]=b;a[:,1::2]=(b[:,1:]+b[:,:-1])/2
+            G,C,Q,i=p.solve(G,C,R=R);o=p.out(G,C);v.append(o);prev=(G,C)
+        ev=np.linalg.eigvalsh(Q);A.append([(4*v[1][k]-v[0][k])/3 for k in 'HP']);last=(i,ev.min(),ev.max())
+    o=[]
+    for i,k in((0,'e'),(1,'s')):
+        v=d2(m[0][i],A[0][i],m[1][i],A[1][i]);o.append('d%s %.4f (d2 %.5f) beta %.4f'%(k,np.sign(v)*abs(v)**.5,v,np.sum(m[0][i]*A[1][i])/np.sum(A[0][i]*A[1][i])))
+    print('    GIVEN R',' '.join(o),'solve',last,flush=True)

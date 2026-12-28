@@ -1,0 +1,9 @@
+S 10 twin 0 uv -0.80355+-0.00138 LOOP r 0.0537+-0.0017 E off 0.049 de 0.0833 beta 0.9506 ds 0.0779 beta 0.9309
+    GIVEN R de 0.1026 (d2 0.01053) beta 0.9750 ds 0.0323 (d2 0.00104) beta 1.0200 solve ((7, np.float64(9.115563255173874e-07)), np.float64(-0.0030172976702231382), np.float64(0.0026296939378463277))
+Traceback (most recent call last):
+  File "cmp.py", line 9, in <module>
+    R,W=exact.read(n,f'{nm}{m2}x{tw}s{x}.out');J.append([n.HP(w) for w in W]);U+=list(2*np.real(np.einsum('kab,tkab->t',n.uv,R)));En+=list(2*np.real(np.einsum('tkaa->t',R)));r=R.mean(0);Rs.append((r+pr.H(r))/2)
+        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "exact.py", line 7, in read
+    z=np.fromfile(fn).reshape(-1,(n.K+len(n.E))*18);z=z.reshape(len(z),-1,3,3,2);z=z[...,0]+1j*z[...,1];return z[:,:n.K],z[:,n.K:]
+ValueError: cannot reshape array of size 53760 into shape (13464)

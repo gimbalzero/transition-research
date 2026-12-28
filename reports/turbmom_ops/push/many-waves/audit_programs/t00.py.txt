@@ -1,0 +1,5 @@
+import net,build,numpy as np
+np.set_printoptions(precision=3,suppress=True,linewidth=150)
+n=net.make('S',4);b=build.make(4,4,.02,1.,.004)
+for x in range(0,130,16):
+    i,p,q=map(int,b.P[x]);C=b.C[x];A=n.A[i,p,q]*(1 if p==q else 2);print(n.sig[i],n.sig[p],n.sig[q]);print(np.hstack([C.reshape(3,9)]));print(A.reshape(3,9))

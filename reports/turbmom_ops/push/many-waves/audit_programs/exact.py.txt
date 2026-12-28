@@ -1,0 +1,11 @@
+import net,numpy as np,subprocess,sys,os,json
+def write(n,fn):
+    with open(fn,'wb') as f:
+        np.array([n.K,len(n.E)],'i4').tofile(f);np.array(n.E,'i4').tofile(f)
+        np.array([n.A[x]*(1 if x[1]==x[2] else 2) for x in n.E],complex).tofile(f);n.L.tofile(f);np.array([n.q]).tofile(f)
+def read(n,fn):
+    z=np.fromfile(fn).reshape(-1,(n.K+len(n.E))*18);z=z.reshape(len(z),-1,3,3,2);z=z[...,0]+1j*z[...,1];return z[:,:n.K],z[:,n.K:]
+if __name__=="__main__":
+    name,m2,tw,T,h,seed=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),int(sys.argv[6])
+    n=net.make(name,m2,tw);b=f'{name}{m2}x{tw}s{seed}';write(n,b+'.in');subprocess.run(['./dr',b+'.in',str(h),'150',str(T),'8',str(seed),b+'.out'],check=True)
+    R,W=read(n,b+'.out');uv=2*np.real(np.einsum('kab,tkab->t',n.uv,R));E=2*np.real(np.einsum('tkaa->t',R));print(b,'uv %.5f 2s %.5f E %.4f'%(uv.mean(),2*uv.std(ddof=1)/8**.5,E.mean()),flush=True)

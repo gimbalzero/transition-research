@@ -1,0 +1,7 @@
+import net,pr,numpy as np,time,scipy.linalg as sl
+for nm,q in(('S',.004),('U',.00005)):
+  n=net.make(nm,4);s=pr.P(n,.05,256);Q=np.repeat(np.eye(3)[None]*q/4,n.K,0)+0j;rng=np.random.default_rng(5)
+  for amp,rate,g in((.12,1.,1.),(.03,1.,1.),(.012,.5,.5),(.4,3.,3.),(.4,1.,1.),(1.,4.,4.),(.12,.3,.3),(.12,2.,.5)):
+    B=rng.normal(size=(n.K,3,3))+1j*rng.normal(size=(n.K,3,3));R=B@pr.H(B);R=R/np.einsum('kaa->k',R).real[:,None,None]*3*amp*rng.uniform(.3,2,n.K)[:,None,None]
+    G,C,_,i=s.solve(*s.start(R,rate,g),Q=Q,itmax=120)
+    print(nm,amp,rate,g,i[0],'%.1e'%i[1],'none' if G is None or i[1]>1e-6 else 'uv %.6f'%s.out(G,C)['uv'],flush=True)

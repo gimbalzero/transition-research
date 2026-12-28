@@ -1,0 +1,34 @@
+/* own draws: exponential-free RK4, L flows at once; noise as two halves; averages W per leg entry, R per wave, in nb batches */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include <stdint.h>
+#define F 16
+typedef float dummy; typedef double v[F];
+static int K,NE,(*e)[3];static double (*A)[54],(*L)[18],q;static uint64_t s[4][F];
+#define rot(x,k) (((x)<<(k))|((x)>>(64-(k))))
+static inline void un(double*r){for(int l=0;l<F;l++){uint64_t a=s[0][l]+s[3][l],t=s[1][l]<<17;s[2][l]^=s[0][l];s[3][l]^=s[1][l];s[1][l]^=s[2][l];s[0][l]^=s[3][l];s[2][l]^=t;s[3][l]=rot(s[3][l],45);r[l]=((a>>11)+.5)*0x1p-53;}}
+static void ga(double*a,double*b){double u[F],w[F];un(u);un(w);for(int l=0;l<F;l++){double r=sqrt(-2*log(u[l])),t=2*M_PI*w[l];a[l]=r*cos(t);b[l]=r*sin(t);}}
+/* x[wave][comp][re/im][F]; signed waves via conj */
+typedef double X[3][2][F];
+static X*full;
+static void setf(const X*x){memcpy(full,x,K*sizeof(X));for(int k=0;k<K;k++)for(int c=0;c<3;c++)for(int l=0;l<F;l++){full[K+k][c][0][l]=x[k][c][0][l];full[K+k][c][1][l]=-x[k][c][1][l];}}
+static void one(int i,X o){memset(o,0,sizeof(X));int p=e[i][1],r=e[i][2];for(int b=0;b<3;b++)for(int c=0;c<3;c++){double pr[F],pi[F];int done=0;for(int a=0;a<3;a++){double ar=A[i][2*(a*9+b*3+c)],ai=A[i][2*(a*9+b*3+c)+1];if(fabs(ar)+fabs(ai)<1e-12)continue;
+ if(!done){for(int l=0;l<F;l++){pr[l]=full[p][b][0][l]*full[r][c][0][l]-full[p][b][1][l]*full[r][c][1][l];pi[l]=full[p][b][0][l]*full[r][c][1][l]+full[p][b][1][l]*full[r][c][0][l];}done=1;}
+ for(int l=0;l<F;l++){o[a][0][l]+=ar*pr[l]-ai*pi[l];o[a][1][l]+=ar*pi[l]+ai*pr[l];}}}}
+static void rhs(const X*x,X*o){setf(x);memset(o,0,K*sizeof(X));X t;for(int i=0;i<NE;i++){one(i,t);double*d=(double*)o[e[i][0]],*g=(double*)t;for(int j=0;j<6*F;j++)d[j]+=g[j];}
+ for(int k=0;k<K;k++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){double r=L[k][2*(a*3+b)],m=L[k][2*(a*3+b)+1];if(fabs(r)+fabs(m)<1e-14)continue;for(int l=0;l<F;l++){o[k][a][0][l]+=r*x[k][b][0][l]-m*x[k][b][1][l];o[k][a][1][l]+=r*x[k][b][1][l]+m*x[k][b][0][l];}}}
+static void noise(X*x,double h){if(q<=0)return;double u=sqrt(q*h/2);for(int k=0;k<K;k++)for(int a=0;a<3;a++){double r[F],m[F];ga(r,m);for(int l=0;l<F;l++){x[k][a][0][l]+=u*r[l];x[k][a][1][l]+=u*m[l];}}}
+int main(int c,char**v){FILE*f=fopen(v[1],"rb");double h=atof(v[2]),burn=atof(v[3]),T=atof(v[4]);int nb=atoi(v[5]);uint64_t z=atol(v[6]);
+ int hd[2];fread(hd,4,2,f);K=hd[0];NE=hd[1];e=malloc(12*NE);A=malloc(NE*sizeof*A);L=malloc(K*sizeof*L);fread(e,12,NE,f);fread(A,sizeof*A,NE,f);fread(L,sizeof*L,K,f);fread(&q,8,1,f);fclose(f);
+ for(int j=0;j<4;j++)for(int l=0;l<F;l++){z+=0x9E3779B97F4A7C15ULL;uint64_t y=z;y=(y^(y>>30))*0xBF58476D1CE4E5B9ULL;y=(y^(y>>27))*0x94D049BB133111EBULL;s[j][l]=y^(y>>31);}
+ int n=K*6*F;X*x=malloc(K*sizeof(X)),*y=malloc(K*sizeof(X)),*k1=malloc(K*sizeof(X)),*k2=malloc(K*sizeof(X)),*k3=malloc(K*sizeof(X)),*k4=malloc(K*sizeof(X));full=malloc(2*K*sizeof(X));
+ for(int k=0;k<K;k++)for(int a=0;a<3;a++){ga(x[k][a][0],x[k][a][1]);for(int l=0;l<F;l++){x[k][a][0][l]*=.25;x[k][a][1][l]*=.25;}}
+ long nburn=lround(burn/h),per=lround(T/h/nb),ev=lround(.4/h);double*R=calloc(K*18+NE*18,8);long rec=K*18+NE*18;FILE*o=fopen(v[7],"wb");
+ double*X0=(double*)x,*Y=(double*)y,*a1=(double*)k1,*a2=(double*)k2,*a3=(double*)k3,*a4=(double*)k4;long cnt=0;
+ for(long t=-nburn;t<per*nb;t++){noise(x,h/2);rhs(x,k1);for(int i=0;i<n;i++)Y[i]=X0[i]+h/2*a1[i];rhs(y,k2);for(int i=0;i<n;i++)Y[i]=X0[i]+h/2*a2[i];rhs(y,k3);for(int i=0;i<n;i++)Y[i]=X0[i]+h*a3[i];rhs(y,k4);for(int i=0;i<n;i++)X0[i]+=h/6*(a1[i]+2*a2[i]+2*a3[i]+a4[i]);noise(x,h/2);
+  if(t<0)continue; if(t%ev==0){cnt++;setf(x);for(int j=0;j<K+NE;j++){X w;int k;const double(*p)[2][F];if(j<K){p=x[j];k=j;}else{one(j-K,w);p=(const double(*)[2][F])w;k=e[j-K][0];}
+    for(int a=0;a<3;a++)for(int b=0;b<3;b++){double r=0,m=0;for(int l=0;l<F;l++){r+=p[a][0][l]*x[k][b][0][l]+p[a][1][l]*x[k][b][1][l];m+=p[a][1][l]*x[k][b][0][l]-p[a][0][l]*x[k][b][1][l];}R[j*18+a*6+b*2]+=r;R[j*18+a*6+b*2+1]+=m;}}}
+  if((t+1)%per==0){for(long i=0;i<rec;i++)R[i]/=cnt*(double)F;fwrite(R,8,rec,o);memset(R,0,8*rec);cnt=0;}}
+ fclose(o);return 0;}

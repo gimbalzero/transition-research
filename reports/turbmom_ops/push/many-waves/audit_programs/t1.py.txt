@@ -1,0 +1,7 @@
+import net,pr,numpy as np,time
+for nm,q in(('S',.004),('U',.00005)):
+  n=net.make(nm,4)
+  for h,N in((.05,512),(.025,1024)):
+    s=pr.P(n,h,N);R=np.broadcast_to(np.eye(3)*.12,(n.K,3,3))+0j;t=time.time()
+    G,C,Q,i=s.solve(*s.start(R,2.),Q=np.broadcast_to(np.eye(3)*q/4,(n.K,3,3)))
+    o=s.out(G,C);print(nm,h,i,'uv %.6f E %.4f'%(o['uv'],o['E']),'balance',o['bal']+3*n.K*q/4,'tail',o['tail'],'%.0fs'%(time.time()-t),flush=True)
