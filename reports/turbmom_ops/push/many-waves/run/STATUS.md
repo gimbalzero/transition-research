@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 11:13 UTC by this machine): part one done. Its line is met in neither S nor U, so section D brings part three in. Now: part two's solves running, part three's programs being brought to the addendum and frozen before anything of part two is read. Expected end about 4 h.
+Status (Amalswind, 2026-12-28 11:23 UTC by this machine): part two's solves running (size 4 now, size 40 next, about 1.5 h); part three (S, U) frozen, not started; nothing of part two read yet. Odd: nothing.

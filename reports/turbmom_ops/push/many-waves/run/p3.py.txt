@@ -1,0 +1,82 @@
+"""part three, as far as S and U (addendum D): pairs on the flow's R with made-up stirring Q_k, sizes 4,10,20,40;
+uniform ride (flow, sizes 4 and 40); loop closed at sizes 10 and 20 (part2.py, unchanged).
+Twins with pair solves: 3 at sizes 4 and 10, 8 at sizes 20 and 40 (condition 5 needs them at 40).
+Flow and twin 1: second start, step halved, window doubled (condition 9). Other twins: base only, started from the
+flow's answer of the same half. A refused solve or a failed check is doubled again (num.MAXDOUBLE).
+A, R, G, S+ are not run (condition 9's order of dropping).
+  python p3.py NAME SIZE            python p3.py list"""
+import mw, pairs, exact, num, job, part2, numpy as np, os, sys, json
+RES=job.RES
+def inputs(name,size,tw,h):
+    n,c=mw.cell(name,size,tw or None);tri=mw.Tri(n)
+    _,_,_,Rb,W,N2,X=exact.read(name,size,tw,num.seed(name,size,tw,h),num.HSTEP(name))
+    R=Rb.mean(0);return n,c,tri,(R+R.conj().transpose(0,2,1))/2,exact.stats(n,c,Rb,W,N2)['Om']
+def tagof(name,size,tw,h,mode): return f'{name}_{size}_x{tw}_{mode}_{h}'
+def spectrum(P,G,C,Q):
+    """per wave: share of the spectrum of C that is negative (condition 3)"""
+    Sg,D=P.sums(G,C);o=[];w=-1j*P.om[:,None,None]*np.eye(3)
+    for k in range(P.K):
+        g=np.linalg.inv(w-P.L[k]-P.ft(Sg[k]));Dh=P.ft(D[k]);c=g@(Q[k]+Dh+Dh.conj().transpose(0,2,1))@g.conj().transpose(0,2,1)
+        ev=np.linalg.eigvalsh((c+c.conj().transpose(0,2,1))/2);o.append(-np.minimum(ev,0).sum()/abs(ev).sum())
+    return np.array(o)
+def extras(P,G,C,R,tag,nq):
+    """condition 3: Q_k's smallest and largest eigenvalue per wave beside the true q; negative share of C"""
+    fn=os.path.join(RES,tag+'_extra.npz')
+    if os.path.exists(fn) or G is None: return
+    _,_,Q,_=P.turn(G,C,R=R);ev=np.linalg.eigvalsh(Q)
+    job.save(fn,Qmin=ev[:,0],Qmax=ev[:,-1],q=nq,neg=spectrum(P,G,C,Q))
+def passed(tag,L,full):
+    v={k:part2.answer(tag,k,L) for k in ('base','step','window')}
+    if v['base'] is None or not v['base']['info']['ok']: return False
+    if not full: return True
+    if any(v[k] is None or not v[k]['info']['ok'] for k in ('step','window')): return False
+    return True     # the move of de, ds under each check is tested in p3read
+def moved(tag,L,hp):
+    """largest move of de, ds when one half's answer is replaced by its check, against that half's draws alone"""
+    b=part2.answer(tag,'base',L);m=0.
+    for k in ('step','window'):
+        a=part2.answer(tag,k,L)
+        for J,key in zip(hp,('H','P')):
+            f=lambda M:np.sqrt(np.sum((J-M)**2)/np.sum(J**2))
+            m=max(m,abs(f(a[key])-f(b[key])))
+    return m
+def one(name,size,tw,h,ride=False):
+    n,c,tri,R,Om=inputs(name,size,tw,h);full=tw<=1
+    mode='ride' if ride else 'given';tag=tagof(name,size,tw,h,mode);V2=0.
+    if ride:
+        E=mw.E_of(R);kx=np.array([w[0]*n.al for w in n.hv]);V2=Om**2/(np.sum(E*kx**2)/E.sum())
+    X=exact.read(name,size,tw,num.seed(name,size,tw,h),num.HSTEP(name))[6]
+    J=[np.array(z) for z in tri.HP(X.mean(0))[:2]]
+    for L in range(num.MAXDOUBLE+1):
+        da,na,nf=num.DA,num.NAGE*2**L,num.NFFT*2**L;P=job.make(tri,c['nu'],da,na,nf,V2)
+        G0,C0=P.start(R,'GR')
+        if not full:
+            fb=os.path.join(RES,f'{tagof(name,size,0,h,mode)}_base_L{L}.npz')
+            if os.path.exists(fb):
+                z=np.load(fb)
+                if 'G' in z: G0,C0=z['G'],z['C']
+        G,C,i=job.solve(P,tri,G0,C0,f'{tag}_base_L{L}',R=R);out={'base':i}
+        if full:
+            if L==0 and not ride:
+                e=P.start(R,'GR')[0];out['start2']=job.solve(P,tri,e,P.start(R,'decay',Om)[1],f'{tag}_start2_L{L}',R=R)[2]
+            for nm,d2,n2,f2 in (('step',da/2,na*2,nf*2),('window',da,na*2,nf*2)):
+                P2=job.make(tri,c['nu'],d2,n2,f2,V2)
+                g,cc=(job.refine(G,P.a,P2.a),job.refine(C,P.a,P2.a)) if G is not None else P2.start(R,'GR')
+                out[nm]=job.solve(P2,tri,g,cc,f'{tag}_{nm}_L{L}',R=R)[2]
+        if i['ok']: extras(P,G,C,R,tag,(n.q*n.keep)[:,0])
+        ok=passed(tag,L,full);mv=moved(tag,L,J) if ok and full else None
+        print(tag,'level',L,' | '.join(f"{k}: turns {v.get('it')} {'ok' if v.get('ok') else 'REFUSED '+v.get('why','')} {v.get('sec',0):.0f}s" for k,v in out.items()),'' if mv is None else 'checks move %.4f'%mv,flush=True)
+        if ok and (not full or mv<.01): break
+def cell(name,size):
+    ntw=num.NTWIN[size]
+    for h in 'ab': one(name,size,0,h)
+    for tw in range(1,ntw+1):
+        for h in 'ab': one(name,size,tw,h)
+    if size in(4,40):
+        for h in 'ab': one(name,size,0,h,ride=True)
+    if size in(10,20): part2.solve(name,size)
+if __name__=="__main__":
+    if sys.argv[1]=='list':
+        for name in 'SU':
+            for size in (4,10,20,40): print(name,size,'given R: flow and twins 1..%d, halves a,b'%num.NTWIN[size],'; ride' if size in(4,40) else '; loop closed (part2.solve)')
+    else: os.makedirs(RES,exist_ok=True);cell(sys.argv[1],int(sys.argv[2]))
