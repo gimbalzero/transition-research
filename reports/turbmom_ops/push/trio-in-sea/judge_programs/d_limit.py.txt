@@ -1,0 +1,51 @@
+# T on a fully homogeneous case: three kinds of swirl, z trios on every swirl, coupling/sqrt(z), random matchings; against the pair closure with own C and G
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+import numpy as np,time
+a=np.array([1.,-.35,-.65])*1.5;d=np.array([.4,.3,.6]);F=np.array([2.,.5,.3])
+def pairs(h=.05,N=500):
+    # dG_i(t,s)=-d G + int Q_i(t,r)G_i(r,s); Q_i=a_i[a_j G_j C_k+a_k G_k C_j]; C with force a_i^2 C_j C_k ; heun, Gaussian start
+    C=np.zeros((3,N+1,N+1));G=np.zeros((3,N+1,N+1));C[:,0,0]=F;G[:,0,0]=1
+    J=[1,2,0];K=[2,0,1]
+    def tr(x): return h*(x.sum(-1)-.5*x[...,0]-.5*x[...,-1]) if x.shape[-1]>1 else 0*x[...,0]
+    def rate(m):  # derivatives at time m for all s<=m ; row m known
+        dG=np.zeros((3,m+1));dC=np.zeros((3,m+1))
+        for i in range(3):
+            j,k=J[i],K[i];Q=a[i]*(a[j]*G[j,m,:m+1]*C[k,m,:m+1]+a[k]*G[k,m,:m+1]*C[j,m,:m+1]);S=a[i]**2*C[j,m,:m+1]*C[k,m,:m+1]
+            w=np.full(m+1,h);w[0]=w[-1]=h/2
+            if m==0: w[:]=0
+            Gm=np.tril(G[i,:m+1,:m+1]);
+            # int_s^m Q(m,r)G(r,s)dr, trapezoid from s
+            I=(Q*w)@Gm; I-=Q*np.diag(Gm)*np.where(np.arange(m+1)>0,h/2,0); 
+            if m>0: I[m]=0
+            dG[i]=-d[i]*G[i,m,:m+1]+I
+            Cm=C[i,:m+1,:m+1];I2=(Q*w)@Cm; I3=Gm@(S*w); I3-=S*np.diag(Gm)*np.where(np.arange(m+1)<m,h/2,0)*(np.arange(m+1)>0); I3[0]=0
+            dC[i]=-d[i]*C[i,m,:m+1]+I2+I3
+        return dG,dC
+    for m in range(N):
+        g1,c1=rate(m);old=C[:,m,m].copy()
+        def put(gx,cx,rx):
+            G[:,m+1,:m+1]=gx;G[:,m+1,m+1]=1;C[:,m+1,:m+1]=cx;C[:,:m+1,m+1]=cx;C[:,m+1,m+1]=rx
+        r1=2*c1[:,m]+2*d*F
+        put(G[:,m,:m+1]+h*g1,C[:,m,:m+1]+h*c1,old+h*r1)
+        g2,c2=rate(m+1);r2=2*c2[:,m+1]+2*d*F
+        put(G[:,m,:m+1]+h/2*(g1+g2[:,:m+1]),C[:,m,:m+1]+h/2*(c1+c2[:,:m+1]),old+h/2*(r1+r2))
+    return C[:,N,N],np.array([C[:,m,m] for m in range(N-60,N,20)])
+def lift(z,n=4096,h=.02,burn=25,run=150,seed=1,own=True):
+    r=np.random.default_rng(seed);P=[r.permutation(n) for _ in range(z)];Q=[r.permutation(n) for _ in range(z)];c=a/np.sqrt(z);u=r.normal(size=(3,n))*np.sqrt(F)[:,None]
+    e=np.exp(-d*h/2)[:,None];q=np.sqrt(F[:,None]*(1-e**2))
+    def nl(u):
+        o=np.zeros_like(u)
+        for p,s in zip(P,Q):
+            y=u[1][p];w=u[2][s];o[0]+=c[0]*y*w;o[1][p]+=c[1]*u[0]*w;o[2][s]+=c[2]*u[0]*y
+        return o
+    acc=[];nst=int((burn+run)/h)
+    for i in range(nst):
+        u=e*u+q*r.normal(size=u.shape);k=nl(u);k2=nl(u+h/2*k);k3=nl(u+h/2*k2);k4=nl(u+h*k3);u=u+h/6*(k+2*k2+2*k3+k4);u=e*u+q*r.normal(size=u.shape)
+        if i*h>burn and i%10==0: acc.append(np.r_[(u**2).mean(1),(u[0]**4).mean()/(u[0]**2).mean()**2])
+    acc=np.array(acc);b=np.array_split(acc,10);b=np.array([x.mean(0) for x in b]);return b.mean(0),b.std(0,ddof=1)/np.sqrt(10)
+t=time.time()
+for h,N in((.1,200),(.05,400)):
+    E,l=pairs(h,N);print('pairs h',h,'E',E.round(4),'handed by swirl 1: %.4f'%(d[0]*(F[0]-E[0])),'late',l[:,0].round(4),'%.0fs'%(time.time()-t),flush=True)
+for z,n,run in((1,4096,150),(2,4096,150),(4,4096,100),(16,4096,40)):
+    m,s=lift(z,n=n,run=run);print('T, trios per swirl',z,'E',m[:3].round(4),'+-',s[:3].round(4),'handed %.4f +- %.4f'%(d[0]*(F[0]-m[0]),d[0]*s[0]),'flatness swirl 1 %.3f'%m[3],'%.0fs'%(time.time()-t),flush=True)

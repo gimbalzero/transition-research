@@ -2227,3 +2227,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Small nets exaggerate" as a fresh question for like sizes without a gradient.
 **What it taught.** Two flows with the same pair equations and different answers bound any pair closure from below, without solving one.
 (`push/many-waves/plan.md`, `lines.md`)
+
+## Ruling on a trio in a passive sea (Rikarda, judge, 28 December 2026)
+**Question.** Is the exchange exactly the later effect of the first instant's push from a Gaussian start, and does the sea's answer then need no choice?
+**Reasoning.** Factors re-derived by hand; the settled state checked without draws on five nets, to about four decimals at c = .25 and within .4 to 3% at c = 1. Leaving out the push on pairs D makes the exchange worse than leaving out the sea's answer.
+**Outcome.** *Judged.* The formula is sound with limits. The forms are hints. N's runaway is N's own, not sampling. T turns into the pair closure with many weak trios: sound, and seen in one made-up case.
+**What broke.** "No new choice." "A passive swirl never pays" as the reason for the runaway.
+**What it taught.** The formula holds for any start; so the start is free, and a better one than strangers would leave less for the nudges to do.
+(`judge/push_trio_in_sea_derivation.md`)

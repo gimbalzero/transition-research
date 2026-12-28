@@ -1,0 +1,9 @@
+# form N without draws, in the exponential stand-in sea, given energies: T and miss; pair balance imposed as the page does
+from sea import *
+from truth import truth
+from threads import selfsea
+s,c,K,h,nt=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]);A,n,F=case(s);T,se,E=truth(s,c);w=np.sqrt((A**2).sum(1));mi=lambda q:100*(w*abs(q-T)).sum()/(w*abs(T)).sum()
+C,neg=selfsea(A,n,c,E,200,.05,np.random.default_rng(3));r=1/(((C[1:]+C[:-1])/2).sum(0)*.025/E)
+KT,KP,f,g=formula(K,0,c,A,n,E,F,r,h,nt)
+J=h*(KP[1:,:,1]+KP[:-1,:,1]).sum(0)/2;Tn=np.linalg.solve(np.eye(4)+c*J@A.T,f[-1,:,1])
+print('net',s,'c',c,'K',K,'to age',h*nt,'miss: threads %.1f, S part whole %.1f, with D %.1f%%'%(mi(f[-1,:,0]),mi(f[-1,:,1]),mi(Tn)),Tn,'left %.1e'%abs(KT[-1,:,1]).max(),flush=True)

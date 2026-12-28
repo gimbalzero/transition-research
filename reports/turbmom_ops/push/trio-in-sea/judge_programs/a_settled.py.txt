@@ -1,0 +1,7 @@
+from sea import *
+s,c,K,nt=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);h=float(sys.argv[5]) if len(sys.argv)>5 else .05
+A,n,F=case(s);T,E=galerkin(system(A,n,F,12),F,c);T2,_=galerkin(system(A,n,F,10),F,c);t0=time.time()
+KT,KP,f,g=formula(K,1,c,A,n,E,F,n,h,nt)
+print('net',s,'c',c,'K',K,'settled T (moments 12)',T,'(10)',T2)
+for j in [nt//4,nt//2,3*nt//4,nt]: print(' age %.1f'%(j*h),'S threads',f[j,:,0],'| S whole',f[j,:,1],'| +D',f[j,:,1]+g[j,:,1])
+print(' left: |X_ijk| %.1e |threads alone| %.1e'%(abs(KT[-1,:,1]).max(),abs(KT[-1,:,0]).max()),'%.0fs'%(time.time()-t0),flush=True)

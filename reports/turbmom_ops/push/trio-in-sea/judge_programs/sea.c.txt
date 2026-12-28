@@ -1,0 +1,68 @@
+/* Rikarda: averages of nudged equations in a random sea, no draws. phi[alpha][slot], slot=product of nudges; He_alpha(u/sqrt E).
+ mode 0: sea = six OU processes, rate r[i], energy E. mode 1: sea = the flow itself (nonlinear, stirred), started Gaussian with E. */
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdio.h>
+static const int TR[4][3]={{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static int nm,K;static int *al,*up,*dn;static double d[6],A[4][3],c,E[6],F[6],r[6],s[6];static int mode,ns;static double*W;
+/* M entries: dv_a += c*w*u_l*v_b */
+static int Ma[24],Mb[24],Ml[24],nM;static double Mw[24];
+static long key(const int*a){long k=0;for(int i=0;i<6;i++)k=k*32+a[i];return k;}
+typedef struct{long k;int i;}KI;static int cmp(const void*a,const void*b){long x=((KI*)a)->k,y=((KI*)b)->k;return x<y?-1:x>y;}
+static KI*tab;static int find(const int*a){KI q={key(a),0},*p=bsearch(&q,tab,nm,sizeof(KI),cmp);return p?p->i:-1;}
+/* layout trio source: 0..215 v1v2v3; 216.. v12v3(36), 252 v13v2, 288 v23v1, 324 v123.  pair source (kind 1): 0..35 v1v2, 36.. v12 */
+static void lin(int kind,const double*Y,int a,int b,double g,double*o){ /* apply on every leg: out leg a from leg b */
+ if(kind==0){for(int j=0;j<36;j++)o[36*a+j]+=g*Y[36*b+j];
+  for(int i=0;i<6;i++)for(int k=0;k<6;k++)o[36*i+6*a+k]+=g*Y[36*i+6*b+k];
+  for(int i=0;i<36;i++)o[6*i+a]+=g*Y[6*i+b];
+  for(int m=0;m<3;m++){double*O=o+216+36*m;const double*y=Y+216+36*m;for(int j=0;j<6;j++)O[6*a+j]+=g*y[6*b+j];for(int j=0;j<6;j++)O[6*j+a]+=g*y[6*j+b];}
+  o[324+a]+=g*Y[324+b];
+ }else{for(int j=0;j<6;j++)o[6*a+j]+=g*Y[6*b+j];for(int j=0;j<6;j++)o[6*j+a]+=g*Y[6*j+b];o[36+a]+=g*Y[36+b];}}
+static void rhs(int kind,const double*x,double*o,int first,int parity){
+ double Y[6][330];
+ for(int n=0;n<nm;n++){const int*a=al+6*n;double*O=o+(long)n*ns;const double*X=x+(long)n*ns;memset(O,0,ns*8);double dg=0;
+  for(int i=0;i<6;i++)dg+=(mode?d[i]:r[i])*a[i];
+  /* own losses of legs */
+  if(kind==0){for(int i=0;i<6;i++)for(int j=0;j<6;j++)for(int k=0;k<6;k++)O[36*i+6*j+k]=-(dg+d[i]+d[j]+d[k])*X[36*i+6*j+k];
+   for(int m=0;m<3;m++)for(int i=0;i<6;i++)for(int j=0;j<6;j++)O[216+36*m+6*i+j]=-(dg+d[i]+d[j])*X[216+36*m+6*i+j];
+   for(int i=0;i<6;i++)O[324+i]=-(dg+d[i])*X[324+i];}
+  else{for(int i=0;i<6;i++)for(int j=0;j<6;j++)O[6*i+j]=-(dg+d[i]+d[j])*X[6*i+j];for(int i=0;i<6;i++)O[36+i]=-(dg+d[i])*X[36+i];}
+  for(int l=0;l<6;l++){int u=up[6*n+l],w=dn[6*n+l];const double*p=u>=0?x+(long)u*ns:0,*q=w>=0?x+(long)w*ns:0;double sl=s[l],al_=s[l]*a[l];
+   for(int z=0;z<ns;z++)Y[l][z]=(p?sl*p[z]:0)+(q?al_*q[z]:0);}
+  for(int m=0;m<nM;m++)lin(kind,Y[Ml[m]],Ma[m],Mb[m],c*Mw[m],O);
+  /* nudge on nudge: 2A(v_a,v_b)_i = sum over (l,b) with u_l replaced by v_a */
+  if(kind==0){for(int m=0;m<nM;m++){int i=Ma[m],l=Ml[m],b=Mb[m];double g=c*Mw[m];
+    for(int k=0;k<6;k++){O[216+6*i+k]+=g*X[36*l+6*b+k];   /* v12 v3 <- v1_l v2_b v3_k */
+     O[252+6*i+k]+=g*X[36*l+6*k+b];                        /* v13 v2 */
+     O[288+6*i+k]+=g*X[36*k+6*l+b];}                       /* v23 v1 */
+    O[324+i]+=g*(X[216+6*l+b]+X[252+6*l+b]+X[288+6*l+b]);}}
+  else for(int m=0;m<nM;m++)O[36+Ma[m]]+=c*Mw[m]*X[6*Ml[m]+Mb[m]];
+  if(mode){ for(int i=0;i<6;i++){ if(a[i]>1){int j=dn[6*n+i];int jj=j>=0?dn[6*j+i]:-1;if(jj>=0){double g=d[i]*(F[i]/E[i]-1)*a[i]*(a[i]-1);const double*q=x+(long)jj*ns;for(int z=0;z<ns;z++)O[z]+=g*q[z];}}}
+   for(int t=0;t<4;t++)for(int e=0;e<3;e++){int i=TR[t][e],j=TR[t][(e+1)%3],k=TR[t][(e+2)%3];if(!a[i])continue;int b0=dn[6*n+i];double g=c*A[t][e]*a[i]*s[j]*s[k]/s[i];
+     for(int p=0;p<2;p++){int b1=p?dn[6*b0+j]:up[6*b0+j];if(b1<0)continue;double g1=g*(p?a[j]:1);for(int q=0;q<2;q++){int b2=q?dn[6*b1+k]:up[6*b1+k];if(b2<0)continue;double g2=g1*(q?a[k]:1);const double*y=x+(long)b2*ns;for(int z=0;z<ns;z++)O[z]+=g2*y[z];}}}}
+ }}
+/* out[step][4 targets][2: threads, whole] */
+int march(int K_,int mode_,int kind,int s1,int s2,int s3,double c_,const double*A_,const double*d_,const double*E_,const double*F_,const double*r_,double h,int nt,double*out){
+ K=K_;mode=mode_;c=c_;memcpy(A,A_,sizeof A);for(int i=0;i<6;i++){d[i]=d_[i];E[i]=E_[i];F[i]=F_[i];r[i]=r_[i];s[i]=sqrt(E[i]);}
+ nM=0;for(int t=0;t<4;t++)for(int e=0;e<3;e++){int i=TR[t][e],j=TR[t][(e+1)%3],k=TR[t][(e+2)%3];Ma[nM]=i;Ml[nM]=j;Mb[nM]=k;Mw[nM++]=A[t][e];Ma[nM]=i;Ml[nM]=k;Mb[nM]=j;Mw[nM++]=A[t][e];}
+ nm=0;int a[6];al=malloc(sizeof(int)*6*2000000);for(a[0]=0;a[0]<=K;a[0]++)for(a[1]=0;a[0]+a[1]<=K;a[1]++)for(a[2]=0;a[0]+a[1]+a[2]<=K;a[2]++)for(a[3]=0;a[0]+a[1]+a[2]+a[3]<=K;a[3]++)for(a[4]=0;a[0]+a[1]+a[2]+a[3]+a[4]<=K;a[4]++)for(a[5]=0;a[0]+a[1]+a[2]+a[3]+a[4]+a[5]<=K;a[5]++){memcpy(al+6*nm,a,24);nm++;}
+ tab=malloc(nm*sizeof(KI));for(int n=0;n<nm;n++){tab[n].k=key(al+6*n);tab[n].i=n;}qsort(tab,nm,sizeof(KI),cmp);
+ up=malloc(24L*nm);dn=malloc(24L*nm);for(int n=0;n<nm;n++)for(int l=0;l<6;l++){int b[6];memcpy(b,al+6*n,24);b[l]++;up[6*n+l]=find(b);b[l]-=2;dn[6*n+l]=b[l]>=0?find(b):-1;}
+ ns=kind?42:330;long N=(long)nm*ns;double*x=calloc(N,8),*k=malloc(N*8),*y=malloc(N*8),*z=malloc(N*8);
+ int o0[6]={0};int n0=find(o0);if(kind)x[(long)n0*ns+6*s1+s2]=1;else x[(long)n0*ns+36*s1+6*s2+s3]=1;
+ for(int st=0;st<=nt;st++){
+  for(int t=0;t<4;t++){const int*T=TR[t];double th=0,an=0;const double*X=x+(long)n0*ns;
+   static const int pm[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+   if(!kind)for(int p=0;p<6;p++)th+=X[36*T[pm[p][0]]+6*T[pm[p][1]]+T[pm[p][2]]];
+   for(int e=0;e<3;e++){int l=T[e],i=T[(e+1)%3],j=T[(e+2)%3];int q[6]={0};q[l]=1;const double*Z=x+(long)find(q)*ns;
+     if(!kind)for(int m=0;m<3;m++)an+=s[l]*(Z[216+36*m+6*i+j]+Z[216+36*m+6*j+i]);else th+=s[l]*(Z[6*i+j]+Z[6*j+i]);
+     q[l]=0;q[i]++;q[j]++;const double*V=x+(long)find(q)*ns;an+=s[i]*s[j]*V[(kind?36:324)+l];}
+   out[(st*4+t)*2]=th;out[(st*4+t)*2+1]=th+an;}
+  if(st==nt)break;
+  /* RK4, low storage */
+  rhs(kind,x,k,0,0);for(long i=0;i<N;i++){z[i]=x[i]+h/6*k[i];y[i]=x[i]+h/2*k[i];}
+  rhs(kind,y,k,0,0);for(long i=0;i<N;i++){z[i]+=h/3*k[i];y[i]=x[i]+h/2*k[i];}
+  rhs(kind,y,k,0,0);for(long i=0;i<N;i++){z[i]+=h/3*k[i];y[i]=x[i]+h*k[i];}
+  rhs(kind,y,k,0,0);for(long i=0;i<N;i++)x[i]=z[i]+h/6*k[i];}
+ free(x);free(k);free(y);free(z);free(al);free(tab);free(up);free(dn);return nm;}

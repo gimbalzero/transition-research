@@ -1,0 +1,20 @@
+import os,sys,time
+os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
+import ctypes,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/rep')
+from lib import case,TR,system,galerkin
+np.set_printoptions(precision=5,suppress=True,linewidth=170)
+l=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/libsea.so');D=np.ctypeslib.ndpointer(float);ci=ctypes.c_int;cd=ctypes.c_double
+l.march.argtypes=[ci]*6+[cd]+[D]*5+[cd,ci,D]
+def march(K,mode,src,c,A,n,E,F,r,h,nt):
+    a=np.array([[A[t,i] for i in T] for t,T in enumerate(TR)]).ravel().copy();out=np.zeros((nt+1,4,2))
+    kind=int(len(src)==2);s=tuple(src)+(0,)*(3-len(src))
+    l.march(K,mode,kind,*s,c,a,np.array(n,float),np.array(E,float),np.array(F,float),np.array(r,float),h,nt,out);return out
+def formula(K,mode,c,A,n,E,F,r,h,nt,w=None):
+    S=np.array([2*c*sum(A[t,T[i]]*E[T[(i+1)%3]]*E[T[(i+2)%3]] for i in range(3)) for t,T in enumerate(TR)])
+    # (1/6) sum over ordered ijk = one term per trio. A_i(u,u)=c A[t,i] u_j u_k -> 2A(R,R)_{ijk}=c A E_j E_k
+    S=S/2; Dg=2*n*(F-E)
+    KT=np.stack([march(K,mode,T,c,A,n,E,F,r,h,nt) for T in TR],-1); KP=np.stack([march(K,mode,(i,i),c,A,n,E,F,r,h,nt) for i in range(6)],-1)
+    f=np.einsum('stkz,z->stk',KT,S);g=np.einsum('stkz,z->stk',KP,Dg/2)
+    I=lambda q:h*(q[:1]*0+np.concatenate([q[:1]*0,((q[1:]+q[:-1])/2)]).cumsum(0))
+    return KT,KP,I(f),I(g)
