@@ -21,3 +21,6 @@ One judge, who grew none of them, in this order. **Nearness to a computed flow n
 4. *One exam,* same for all, set and run by an examiner on a flow **none of the three has seen** (other viscosity, other gradient, a slow large wave), lines committed first. It can fail a form. It doesn't rank those that pass.
 
 All three are reported, whatever comes out. If two pass, both go on. If parts of two fit together, a fourth person joins them, and the joined form is judged as a new one.
+
+## Added 28 December, 15:40 UTC
+Rival 1 has handed in (branch `claude/rival-dressed-coupling`, d9a612c7; closed to the other rivals until all are in). A fourth route starts in its place: **budget first** (Aldith), forms that cost at most a few times the plain pairs between walls. The terms of comparison above don't change. For the judge: rival 1 had computed boxes with a slow large wave before this page reached them.

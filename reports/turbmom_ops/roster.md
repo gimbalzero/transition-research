@@ -295,7 +295,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alberada** | designs the test of many: does what pairs get wrong fade as each wave belongs to more trios (on the current Opus: hard design) | discriminating experiments | writes the lines before any number | done: plan and lines frozen |
 | **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | done: run finished |
 | **Wiborada** | judge (audit) of the test of many waves | judge | neutral | done |
-| **Ingrith** | a coupling built from pairs alone that rides exactly and supplies what the scrambled twin lacks (on the current Opus: hard) | symmetry identities in field theory | lets the symmetry write as much of the answer as it can | at work |
+| **Ingrith** | a coupling built from pairs alone that rides exactly and supplies what the scrambled twin lacks (on the current Opus: hard) | symmetry identities in field theory | lets the symmetry write as much of the answer as it can | done: handed in, closed to the rivals until all are in |
+| **Aldith** | takes rival 1's place: a fix that costs at most a few times the plain pairs (on the current Opus: hard) | what a computation can afford and still be exact | begins with the budget | at work |
 | **Herrad** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | at work |
 | **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
