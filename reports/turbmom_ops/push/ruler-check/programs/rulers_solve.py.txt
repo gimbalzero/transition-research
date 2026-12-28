@@ -1,0 +1,59 @@
+"""Wunhild. The solved states of push/held-trios (mine.py: march, exchange, iteration; its author's) with the limit applied by another ruler Q.
+Own here: cap in ruler Q (two routines), Q = 1, R^1/2, R, F, driver, readings."""
+import os
+for v_ in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):os.environ[v_]="1"
+import mine
+from mine import *
+def pw(R,p):
+    e,v=np.linalg.eigh(herm(R));return (v*e[:,None]**p)@H(v)
+def cap_primal(B,R,Q,K0=None):
+    """nearest X to B with X X^H <= R, distance |Q^-1/2 (X-B)|: with X' = Q^-1/2 X it is the energy cap for R' = Q^-1/2 R Q^-1/2"""
+    a,b=pw(Q,.5),pw(Q,-.5);X,K,c=solved.cap(b@B,herm(b@R@b),K0);return a@X,K,c
+def cap_dual(B,R,Q,l0=None,tol=1e-11,itmax=20000):
+    """second routine, shares nothing with the first: X = (1 + Q Lam)^-1 B, Lam >= 0 found by accelerated ascent of the dual, in l = R^1/2 Lam R^1/2 (gradient K K^H - 1)"""
+    n=B.shape[-1];S,Si=pw(R,.5),pw(R,-.5);K=Si@B;c=np.linalg.norm(K,2,axis=(1,2))>1+1e-10;X=B.copy();l=np.zeros_like(R) if l0 is None else l0.copy()
+    for j in np.where(c)[0]:
+        q=herm(Si[j]@Q[j]@Si[j]);k=K[j];st=1/(2*np.linalg.norm(q,2)*np.linalg.norm(k,2)**2);x=z=l[j];t=1.;I=np.eye(n)
+        for it in range(itmax):
+            y=np.linalg.solve(I+q@z,k);g=y@ct(y).T-I;e,v=np.linalg.eigh(herm(z+st*g));xn=(v*np.maximum(e,0))@ct(v).T
+            if np.vdot(z-xn,xn-x).real>0:t=1.
+            tn=(1+np.sqrt(1+4*t*t))/2;z=xn+(t-1)/tn*(xn-x);d=np.linalg.norm(xn-x);x=xn;t=tn
+            if d<tol*(1+np.linalg.norm(x)) and it>5:break
+        l[j]=x;X[j]=S[j]@np.linalg.solve(I+q@x,k)
+    return X,l,c
+class Rul(My):
+    ruler='1';second=False;gain=None
+    def Q(s,R):
+        r=s.ruler
+        if r=='1':return np.broadcast_to(np.eye(s.n)+0j,R.shape)
+        if r=='F':
+            q=s.F+2*herm(s.gain);e=np.linalg.eigvalsh(q)
+            if e.min()<=0:raise ValueError('F ruler not positive')
+            return q
+        return pw(R,float(r))
+    def run(s,R,T,J,kind='cap',**k):
+        if kind=='cap':
+            if s.ruler=='F' and s.gain is None:s.gain=0*R
+            Q=s.Q(R)
+            if s.second:mine.cap=lambda B,q,K0:cap_dual(B,R,Q,K0)
+            elif s.ruler=='1':mine.cap=solved.cap
+            elif s.ruler=='1.0':                                                              # clip: exact
+                S,Si=pw(R,.5),pw(R,-.5)
+                def f(B,q,K0):
+                    u,g,w=np.linalg.svd(Si@B);c=g[:,0]>1+1e-10;X=B.copy()
+                    if c.any():X[c]=(S@((u*np.minimum(g,1)[:,None])@w))[c]
+                    return X,Si@X,c
+                mine.cap=f
+            else:
+                a,b=pw(Q,.5),pw(Q,-.5);Rq=herm(b@R@b)
+                def f(B,q,K0):X,K,c=solved.cap(b@B,Rq,K0);Y=B.copy();Y[c]=(a@X)[c];return Y,K,c
+                mine.cap=f
+        o=My.run(s,R,T,J,kind,**k);return o
+    def march(s,R,T,J,**k):
+        o=s.run(R,T,J)
+        if s.ruler=='F' and not o['broken']:s.lag=s.sz(2*herm(o['Yg']-s.gain))/s.sz(s.F+2*herm(o['Yg']));s.gain=o['Yg']
+        return o
+def rel(s,A,B):
+    """change of A against B: all waves, worst wave"""
+    return s.sz(A-B)/s.sz(B),(s.wn(A-B)/s.wn(B)).max()
+def Xof(o):Y=o['Yg']+o['Yl'];return Y+H(Y)

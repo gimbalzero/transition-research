@@ -1,0 +1,5 @@
+0.02 True
+0.005 True
+0.002 True
+0.0002 True
+row guard, wunhild rulers, small nets: 0 solves compared, 0 of them without a result; declared twins met: none; NOTHING was compared by this guard
