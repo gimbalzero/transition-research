@@ -1,0 +1,7 @@
+import sys; from own import *; from lib import case; import net as mom; mom.TR[:]=TR
+s=int(sys.argv[1]); A,n,F=case(s); F=F.copy(); F[0]=0.; B=mom.Basis(8); A3=np.array([[A[t,i] for i in TR[t]] for t in range(4)]); p={}
+for c in (.0125,.025,.05):
+    ex=B.solve(A3,n,F,c,np.maximum(F,.02))[0]
+    for form in ('Q0','Q'):
+        E,_=solve(A,n,F,c,tform(form),steps=1); p[form,c]=E[0]/ex[0]-1
+for form in ('Q0','Q'): print('net',s,form,'fed swirl off by',*['%.2e'%p[form,c] for c in (.0125,.025,.05)],'power %.2f %.2f'%tuple(np.log2(abs(p[form,b]/p[form,a])) for a,b in ((.0125,.025),(.025,.05))))

@@ -1,0 +1,20 @@
+step 0.02 exact area of 3,4,5,6 legs [0.7201 0.625  0.5596 0.5111] smallest G -0.044
+step 0.01 exact area of 3,4,5,6 legs [0.7201 0.625  0.5596 0.5111] smallest G -0.044
+B: area of 3 = 1/sqrt3 = 0.5774
+closed at 3 legs by "as long as itself": area of 3 = 0.5774
+closed at 4 legs by "as long as itself": area of 3 = 0.6667
+closed at 5 legs by "as long as itself": area of 3 = 0.5963
+closed at 6 legs by "as long as itself": area of 3 = 0.6532
+closed at 7 legs by "as long as itself": area of 3 = 0.6047
+closed at 8 legs by "as long as itself": area of 3 = 0.6465
+closed at 9 legs by "as long as itself": area of 3 = 0.6095
+closed at 10 legs by "as long as itself": area of 3 = 0.6425
+closed at 11 legs by "as long as itself": area of 3 = 0.6126
+closed at 12 legs by "as long as itself": area of 3 = 0.6398
+CORRECT COUNT, forests: closing at M legs, Theta_M = (merge fork)^(-1/2)
+  M = 3 forests 1 area of 3 = 0.5774
+  M = 4 forests 3 area of 3 = 0.8165
+  M = 5 forests 9 area of 3 = 0.6560
+  M = 6 forests 28 area of 3 = 0.7781
+  M = 7 forests 90 area of 3 = 0.6736
+  M = 8 forests 297 area of 3 = 0.7637

@@ -1,0 +1,19 @@
+"""exact flow, draws from the same Gaussian start R=.1, against form Q0 for short times (size 4, S)"""
+import sys; from flow import *
+n,cc=mw.cell('S',4); f=Flow(n); K=f.K; M=3000; seed=int(sys.argv[1]); r=np.random.default_rng(seed); amp=.1; h=.04
+I=[[] for _ in range(4)]
+for (k,p,q),v in f.A.items():
+    if k<K:
+        for a,b,c in zip(*np.nonzero(abs(v)>1e-13)): I[0].append(3*k+a);I[1].append(3*p+b);I[2].append(3*q+c);I[3].append(v[a,b,c])
+i,p,q,v=[np.array(x) for x in I]; Mx=sp.csr_matrix((v,(i,np.arange(len(i)))),shape=(3*K,len(i))); LL=sp.block_diag([n.L[k] for k in range(K)]).tocsr(); sq=np.sqrt(n.q.ravel()/2)
+def rhs(u):
+    U=np.concatenate([u,u.conj()]); return LL@u+Mx@(U[p]*U[q])
+u=(r.normal(size=(3*K,M))+1j*r.normal(size=(3*K,M)))*np.sqrt(amp/2); out=[]
+u0=u.copy()
+def uv(u): X=u.reshape(K,3,M); return 2*np.real(np.einsum('kab,kam,kbm->m',n.uv,X,X.conj())),2*np.sum(abs(X)**2,(0,1))
+ul=u.copy(); from scipy.linalg import expm
+for s in range(int(3/h)+1):
+    if s%25==0:
+        a,b=uv(u); print('seed',seed,'t %.1f exact uv %.5f +- %.5f E %.4f +- %.4f'%(s*h,a.mean(),a.std()/M**.5,b.mean(),b.std()/M**.5),flush=True)
+    z=(r.normal(size=u.shape)+1j*r.normal(size=u.shape))*(sq*np.sqrt(h))[:,None]
+    k1=rhs(u);k2=rhs(u+h/2*k1);k3=rhs(u+h/2*k2);k4=rhs(u+h*k3); u=u+h/6*(k1+2*k2+2*k3+k4)+z

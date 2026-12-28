@@ -1,0 +1,8 @@
+net 11 Q fed swirl off by 2.49e-08 3.98e-07 6.26e-06 power 3.99 3.98
+net 11 Q0 fed swirl off by 9.16e-09 1.43e-07 2.10e-06 power 3.97 3.87
+net 12 Q fed swirl off by 3.92e-08 6.22e-07 9.63e-06 power 3.99 3.95
+net 12 Q0 fed swirl off by -1.33e-07 -2.11e-06 -3.31e-05 power 3.99 3.97
+net 13 Q fed swirl off by 5.06e-08 8.01e-07 1.22e-05 power 3.98 3.93
+net 13 Q0 fed swirl off by -1.25e-07 -1.98e-06 -3.12e-05 power 3.99 3.98
+net 14 Q fed swirl off by 4.11e-08 6.50e-07 9.98e-06 power 3.98 3.94
+net 14 Q0 fed swirl off by -1.57e-07 -2.50e-06 -3.90e-05 power 3.99 3.97

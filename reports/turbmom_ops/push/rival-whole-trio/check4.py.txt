@@ -1,0 +1,29 @@
+import sys; part=int(sys.argv[1]); from own import *; from lib import case; import warnings; warnings.filterwarnings('ignore')
+from check2 import wnet
+
+if part==0:
+    print('equal energies: largest T, and energy made trio by trio at unequal ones')
+    for s in range(11,16):
+        A,n,F=case(s)
+        for form in ('Q0','Q'):
+            N0=six(A,n,np.ones(6)*.7); U=tform(form)(A,F,n,.5); print(' net',s,form,'largest push S %.0e (then T = 0)'%max([abs(v) for v in N0.Sd.values()],default=0.),'energy per trio %.0e'%(abs(A.sum(1)*U).max()))
+    r=np.random.default_rng(5); V=np.zeros((6,)*3)            # full L, two motions a wave, R = theta 1
+    for a in (0,1):
+        for b in (2,3):
+            for c in (4,5):
+                v=r.normal(size=3); v-=v.mean()
+                for x,(i,j,k) in zip(v,((a,b,c),(b,a,c),(c,a,b))): V[i,j,k]+=x/2; V[i,k,j]+=x/2
+    L=-np.diag(r.uniform(.3,2,6)); L[0,1]=2; L[2,3]=1; q=r.normal(size=(6,6)); mask=np.kron(np.eye(3),np.ones((2,2))); Rr=(q@q.T/6)*mask+.2*np.eye(6)
+    for form in ('Q0','Q'):
+        net=Net(L,V,Rr); T=trios(net,.5,form)[0]; print(' full L',form,'source at R = 1: %d entries'%len(Net(L,V,np.eye(6)).Sd),'total energy made, correlated R: %.0e of %.0e'%(np.trace(flux(net,T,.5)),abs(flux(net,T,.5)).max()))
+else:
+    neg={}; none={}; low={}
+    for s in range(1000+10*(part-1),1000+10*part):
+        A,n,F=case(s); r=np.random.default_rng(s+7); F=F.copy(); F[r.permutation(6)[:2]]=0.     # two swirls unstirred
+        for form in ('Q0','Q'):
+            st=F
+            for c in (1.,3.):
+                E,cc=solve(A,n,F,c,tform(form),steps=10); k=(form,c)
+                if E is None: none[k]=none.get(k,0)+1
+                else: neg[k]=neg.get(k,0)+int(E.min()<0); low[k]=min(low.get(k,9),E.min()/E.max())
+    print('nets',1000+10*(part-1),'to',999+10*part,'| no answer',none,'| negative',neg,'| lowest over largest',{k:round(float(v),4) for k,v in low.items()})

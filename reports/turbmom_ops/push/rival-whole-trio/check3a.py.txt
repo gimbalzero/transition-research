@@ -1,0 +1,10 @@
+import sys; from own import *; from lib import case; import net as mom; mom.TR[:]=TR; Basis=mom.Basis
+s=int(sys.argv[1]); A,n,F=case(s); F=F.copy(); d=0; F[d]=0.
+B={N:Basis(N) for N in (8,10)}
+
+A3=np.array([[A[t,i] for i in TR[t]] for t in range(4)])
+for c in (.05,.1,.2):
+    w=np.maximum(F,.02); ex=[B[N].solve(A3,n,F,c,w)[0] for N in (8,10)]; o=[]
+    for form in ('Q0','Q'):
+        E,cc=solve(A,n,F,c,tform(form),steps=2); o.append('%s: none'%form if E is None else '%s: fed swirl %+.1e others %.1e'%(form,E[d]/ex[1][d]-1,abs(E/ex[1]-1)[1:].max()))
+    print('net',s,'c',c,'fed energy %.3e'%ex[1][d],'cuts %.0e'%abs(ex[0]/ex[1]-1).max(),'|',' | '.join(o),flush=True)

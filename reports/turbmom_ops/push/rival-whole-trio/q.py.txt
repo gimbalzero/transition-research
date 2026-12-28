@@ -113,7 +113,7 @@ def solvent(N,G,zs=None,info=False):
     """Theta(z)=(N+z-G Theta(z))^-1 followed from large z to 0. Roots y of y^2-(N+z)y+G; the wanted n start at y ~ N+z. Tracked root by root; None if the
     wanted set meets the rest or if the invariant subspace is lost."""
     if abs(G).max()<1e-300: return (np.linalg.inv(N),0.) if info else np.linalg.inv(N)
-    n=len(N); big=20*(np.abs(N).max()+np.sqrt(np.abs(G).max())); zs=np.concatenate([np.geomspace(big,big*1e-5,160),[0.]]) if zs is None else zs
+    n=len(N); big=20*(np.abs(N).max()+np.sqrt(np.abs(G).max())); zs=np.concatenate([np.geomspace(big,big*1e-5,40),[0.]]) if zs is None else zs
     I=np.eye(n)
     X=np.linalg.inv(N+zs[0]*I)
     for _ in range(60): X=np.linalg.inv(N+zs[0]*I-G@X)

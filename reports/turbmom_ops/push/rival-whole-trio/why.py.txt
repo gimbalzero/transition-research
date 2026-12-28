@@ -1,0 +1,15 @@
+import warnings; warnings.filterwarnings('ignore')
+from own import *; from lib import net; from exist import roots; import scipy.linalg as sl
+A,_=net(1); d=125.
+n=np.array([d]+[.1]*5); 
+E=np.array([1e-5,.9955,1.0023,.99406,.99817,.99898])
+for c in (.3,.4,.43,.6,1.118):
+    N_=six(A,n,E); N=-N_.L4.toarray(); G=c*c*(N_.V45@N_.P54).toarray(); n4=len(N)
+    X,z=solvent(N,G,info=True)
+    # split: groups without the slaved swirl
+    fr=[i for i,m in enumerate(N_.g4) if 0 not in m]; sl0=[i for i,m in enumerate(N_.g4) if 0 in m]
+    a=G[np.ix_(fr,fr)]; Xf,zf=solvent(N[np.ix_(fr,fr)],a,info=True)
+    ev=np.linalg.eigvals(a); w=np.argsort(-ev.real)[:3]
+    print('c',c,'whole: %s z=%.3g'%('ok' if X is not None else 'none',z),'| groups without swirl 0 alone (%d): %s z=%.3g'%(len(fr),'ok' if Xf is not None else 'none',zf),'most feeding eigenvalues of their fork-merge',np.round(ev[w],4),'against n4^2/4 = %.4f'%((.4)**2/4))
+    if c==.43:
+        l,v=np.linalg.eig(a); k=np.argmax(l.real); vv=v[:,k].real; vv/=abs(vv).max(); print('   its groups',[(N_.g4[fr[i]],round(x,2)) for i,x in enumerate(vv) if abs(x)>.1])

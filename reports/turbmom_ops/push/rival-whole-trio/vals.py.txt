@@ -1,0 +1,4 @@
+import sys; from own import *; from lib import net
+d,s=float(sys.argv[1]),int(sys.argv[2]); A,_=net(s); n=np.array([d]+[.1]*5); F=np.array([0.]+[1.]*5); c=.1*d**.5
+E,_=solve(A,n,F,c,tform('Q0'),steps=6); print(d,s,'Q0',None if E is None else ('E0 %.4e'%E[0],np.round(E[1:],3)))
+N=np.array([2*n[0],0]); 

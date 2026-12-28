@@ -1,0 +1,34 @@
+"""Endless weak partners, all alike, no loss: G' = -int G^2(a-b) G(b) db (unit strength). The exact trio memory is G^3. What do whole-group forms give for its area?"""
+import numpy as np
+for h in (.02,.01):
+    n=int(40/h); G=np.ones(n+1); g2=np.ones(n+1); D=np.zeros(n+1)
+    for i in range(1,n+1):
+        G[i]=G[i-1]+h*D[i-1]
+        for _ in range(3):
+            g2[i]=G[i]**2; x=g2[i::-1]*G[:i+1]; D[i]=-h*(x.sum()-.5*(x[0]+x[-1])); G[i]=G[i-1]+h/2*(D[i-1]+D[i])
+        g2[i]=G[i]**2
+    A=[np.sum((G**m)[1:]+(G**m)[:-1])*h/2 for m in (3,4,5,6)]; print('step',h,'exact area of 3,4,5,6 legs',np.round(A,4),'smallest G %.3f'%G.min())
+print('B: area of 3 = 1/sqrt3 = %.4f'%3**-.5)
+for M in range(3,13):   # own further disturbance solved at floor M: A_M = 1/sqrt(M), below A_m = 1/(m A_{m+1})
+    a=M**-.5
+    for m in range(M-1,2,-1): a=1/(m*a)
+    print('closed at %d legs by "as long as itself": area of 3 = %.4f'%(M,a))
+# The row above counts only a fork that re-merges at once. In a group, leg B may fork and an older pair merge first. Exact bookkeeping: forests of three binary trees.
+print('CORRECT COUNT, forests: closing at M legs, Theta_M = (merge fork)^(-1/2)')
+L=0
+def forks(t): return [(L,L)] if t==L else [(x,t[1]) for x in forks(t[0])]+[(t[0],x) for x in forks(t[1])]
+def merges(t): return [] if t==L else [L] if t==(L,L) else [(x,t[1]) for x in merges(t[0])]+[(t[0],x) for x in merges(t[1])]
+lev={3:[(L,L,L)]}; U={}; D={}
+for m in range(3,10):
+    nx=sorted({f[:i]+(x,)+f[i+1:] for f in lev[m] for i in range(3) for x in forks(f[i])},key=str); lev[m+1]=nx; ix={f:i for i,f in enumerate(nx)}; iy={f:i for i,f in enumerate(lev[m])}
+    U[m]=np.zeros((len(nx),len(lev[m]))); D[m]=np.zeros((len(lev[m]),len(nx)))
+    for j,f in enumerate(lev[m]):
+        for i in range(3):
+            for x in forks(f[i]): U[m][ix[f[:i]+(x,)+f[i+1:]],j]+=1
+    for j,f in enumerate(nx):
+        for i in range(3):
+            for x in merges(f[i]): D[m][iy[f[:i]+(x,)+f[i+1:]],j]+=1
+for M in range(3,9):
+    w,X=np.linalg.eig(D[M]@U[M]); Th=((X/np.sqrt(w+0j))@np.linalg.inv(X)).real
+    for m in range(M-1,2,-1): Th=np.linalg.inv(D[m]@Th@U[m])
+    print('  M =',M,'forests',len(lev[M]),'area of 3 = %.4f'%Th[0,0])

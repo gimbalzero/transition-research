@@ -1,0 +1,8 @@
+symmetric R 2e-16, symmetric V 0e+00
+threes 288 fours 2511
+L3 7e-17 L4 8e-17
+V k4 2e-16
+P T 4e-16
+S 2e-16
+W 3e-16
+energy made by exchange 3e-14 of 1e+02

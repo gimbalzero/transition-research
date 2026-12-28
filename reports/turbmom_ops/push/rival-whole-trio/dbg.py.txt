@@ -1,0 +1,15 @@
+import sys; from own import *; from lib import net; import warnings; warnings.filterwarnings('ignore')
+d,s=float(sys.argv[1]),int(sys.argv[2]); A,_=net(s); n=np.array([d]+[.1]*5); F=np.array([0.]+[1.]*5); c1=.1*d**.5
+f=tform('Q'); E=F.copy(); E[0]=0.; cc=0; h=c1/24; last=None
+w=np.maximum(F,1e-3)
+while cc<c1-1e-12 and h>c1/4000:
+    ct=min(c1,cc+h)
+    def g(x):
+        T=f(A,x*w,n,ct); return 1e3*np.ones(6) if T is None else (n*(x*w-F)-ct*A.T@T)/(n*w)
+    so=root(g,E/w,options=dict(xtol=1e-13))
+    if abs(so.fun).max()<1e-8 and abs(so.x-E/w).max()<.5*max(1,abs(E/w).max()): E=so.x*w; cc=ct; h*=1.3
+    else: h/=2
+net_=six(A,n,E); T,k,z=trios(net_,cc*1.02,'Q',info=True)
+from exist import roots
+N=-net_.L4.toarray(); G=cc*cc*(net_.V45@net_.P54).toarray()
+print('loss',d,'net',s,'reached c %.4f of %.4f'%(cc,c1),'E',np.round(E,5),'at 2%% more c, same E: answer %s, follow stops at z=%.3g'%('there' if T is not None else 'none',z),flush=True)

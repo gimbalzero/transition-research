@@ -1,0 +1,21 @@
+loss 125.0 net 0 c 1.12 exact E0 0.00000 +- 0.00000, half step apart 1.6% | over exact: Q0 0.993, Q none (stops at c=1.12), control F 0.270
+loss 125.0 net 1 c 1.12 exact E0 0.00006 +- 0.00000, half step apart 1.2% | over exact: Q0 0.980, Q none (stops at c=0.56), control F 0.249
+loss 125.0 net 2 c 1.12 exact E0 0.00010 +- 0.00000, half step apart 0.2% | over exact: Q0 0.938, Q 1.005, control F 0.268
+loss 25.0 net 0 c 0.50 exact E0 0.00002 +- 0.00000, half step apart 0.4% | over exact: Q0 0.997, Q 1.000, control F 0.269
+loss 25.0 net 1 c 0.50 exact E0 0.00029 +- 0.00000, half step apart -0.2% | over exact: Q0 0.968, Q none (stops at c=0.50), control F 0.248
+loss 25.0 net 2 c 0.50 exact E0 0.00047 +- 0.00000, half step apart -1.2% | over exact: Q0 0.950, Q 1.007, control F 0.273
+loss 5.0 net 0 c 0.22 exact E0 0.00012 +- 0.00000, half step apart 2.2% | over exact: Q0 0.997, Q 0.998, control F 0.269
+loss 5.0 net 1 c 0.22 exact E0 0.00139 +- 0.00002, half step apart 1.3% | over exact: Q0 0.979, Q 1.006, control F 0.259
+loss 5.0 net 2 c 0.22 exact E0 0.00224 +- 0.00003, half step apart 0.6% | over exact: Q0 0.965, Q 1.006, control F 0.284
+net 11 c 0.05 fed energy 7.580e-04 cuts 4e-10 | Q0: fed swirl +2.1e-06 others 3.2e-08 | Q: fed swirl +6.3e-06 others 2.9e-08
+net 11 c 0.1 fed energy 2.974e-03 cuts 8e-08 | Q0: fed swirl +2.2e-05 others 1.8e-06 | Q: fed swirl +9.4e-05 others 1.7e-06
+net 11 c 0.2 fed energy 1.104e-02 cuts 7e-06 | Q0: fed swirl -2.0e-04 others 5.7e-05 | Q: fed swirl +1.1e-03 others 8.0e-05
+net 12 c 0.05 fed energy 1.544e-03 cuts 6e-11 | Q0: fed swirl -3.3e-05 others 1.0e-07 | Q: fed swirl +9.6e-06 others 2.9e-08
+net 12 c 0.1 fed energy 5.961e-03 cuts 6e-10 | Q0: fed swirl -4.8e-04 others 5.9e-06 | Q: fed swirl +1.4e-04 others 1.6e-06
+net 12 c 0.2 fed energy 2.103e-02 cuts 3e-06 | Q0: fed swirl -5.7e-03 others 2.5e-04 | Q: fed swirl +1.4e-03 others 6.1e-05
+net 13 c 0.05 fed energy 1.019e-03 cuts 1e-10 | Q0: fed swirl -3.1e-05 others 1.4e-07 | Q: fed swirl +1.2e-05 others 5.1e-08
+net 13 c 0.1 fed energy 3.954e-03 cuts 3e-08 | Q0: fed swirl -4.7e-04 others 8.2e-06 | Q: fed swirl +1.6e-04 others 2.7e-06
+net 13 c 0.2 fed energy 1.420e-02 cuts 7e-06 | Q0: fed swirl -5.8e-03 others 3.5e-04 | Q: fed swirl +1.5e-03 others 8.9e-05
+net 14 c 0.05 fed energy 1.066e-03 cuts 6e-11 | Q0: fed swirl -3.9e-05 others 1.5e-07 | Q: fed swirl +1.0e-05 others 3.4e-08
+net 14 c 0.1 fed energy 4.138e-03 cuts 6e-09 | Q0: fed swirl -5.7e-04 others 8.5e-06 | Q: fed swirl +1.4e-04 others 1.8e-06
+net 14 c 0.2 fed energy 1.488e-02 cuts 6e-06 | Q0: fed swirl -6.7e-03 others 3.6e-04 | Q: fed swirl +1.3e-03 others 6.7e-05

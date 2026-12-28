@@ -1,5 +1,13 @@
 # Route 9: the trio kept whole (Adelruna, 28 December 2026)
-**HINT, one hand, unjudged.** Read at 7e43758. Sections 1 to 5 were pushed before any program of mine ran. Nothing fitted, no measured number, no scored flow.
+**HINT, one hand, unjudged.** Read at 7e43758. Sections 1 to 5 were pushed before any program of mine ran (commit "derivation and lines before any run"); section 5 is unchanged since. Nothing fitted, no measured number, no scored flow.
+
+**In six lines**
+1. **Neither form is an equation.** Q fails check 3. Q0 passes 1 to 3 and the exact part of 4, and fails the kill test in all three cells: energies go negative, then it runs away.
+2. A trio's loss and what neighbours hand it do come out of one exact term, V k4. That part of the wish is met: first correction right for any L, also for a trio whose own push is zero; a ride costs nothing.
+3. What can't be had here is **the memory of the last group kept.** Three ways to close it were looked at; each fails, for a reason that can be named:
+4. *from its parts:* impossible if a ride is harmless and the rule is continuous (section 2, by hand);
+5. *"as long as the group it came from"* (B, Q): a group that has taken in a strongly damped swirl is given a long life it doesn't have, and then feeds. Moving up one floor moves the fault up one floor;
+6. *left out* (Q0): right at weak exchange, nothing ends the foursome's memory at strong exchange.
 
 ## 0. The gap, and what broke before
 What a trio loses, and what other trios hand to it, both from the equations, with a common ride harmless and no number put in.
@@ -93,3 +101,74 @@ By rule 11 Q isn't a final equation as it stands. The question here is whether t
 **My expectation, before any run:** 1 to 4 pass for both. Q0 fails the kill test (exchange too weak or no settled answer). Q: I don't know.
 
 **A limit seen beforehand.** Many weak, independent partners, no loss: then legs do forget separately and the memory is int G³. Any form that closes at a finite floor can only be near that. Numbers in section 6.
+
+## 6. Results, in the order fixed
+
+| Check | Q0 (fives dropped) | Q (fives last as long as the foursome) | Control |
+|---|---|---|---|
+| **1a** ten cases, c³ of T | 2e-15 | 4e-9 (read at small c) | B's rule off by .24 to .65 |
+| **1b** full L, correlated R, three systems | 1e-13 | same term | diagonal L_4 off by .05 to .47 |
+| trio with S = 0 | right in all five | right | |
+| **2** ride² 1, 16; 1, 2, 3 parts; own loss 0 (1e-6), 5 | moves 1e-16 | moves 3e-15 | one swirl alone: .72, .93 |
+| **3a** fed, unstirred, nets 11 to 14 | error falls as c^4 (powers 3.97 to 3.99 at the smallest c) | the same | not run |
+| **3b** slaved swirl, nine cells | **.95 to 1.00** of exact | 1.00 to 1.02 in six, **no answer in three** | F: .25 to .28 |
+| **4** equal energies, energy per trio | 0; 1e-17 | 0; 1e-17 | |
+| 4, negative energies, two swirls unstirred, c = 1 / 3 (first 10 of the 40 nets; the rest still running) | 0 / 1 (just below zero) | 0 / 0; no answer in 1 / 2 | |
+
+*3b in full* (Q0 over exact; loss 5, 25, 125): net 0: 1.00, 1.00, 1.00; net 1: .985, .972, .963; net 2: .978, .960, .952. Draws' error .2 to .5% on nets 1 and 2, about 1% on net 0. The last one is within the 5% line by .2 points, after more draws were added because the first ones (1.6% apart) couldn't tell. The miss grows with the exchange *among the pushers* (c over their loss: 2, 5, 11), not with the damping by itself.
+*In 2 the test is weak:* the ride cancels while the matrices are put together, as section 5 says; what is tested is the program and the splitting. *3a:* the control named in section 5 wasn't run there. *1b, 3a:* the smaller c (.0125, .025) in 3a were added after the first run, to read the power.
+
+**Q's failure in 3b, and why** (`why`, `why2`). It isn't my solver: the memory M_4 grows. For one kind of group (5) has an answer only while its feeding g (what fork and merge return, over loss²) is below 1/4.
+
+| loss, net | 125, 1 | 25, 1 | 125, 0 | the six with an answer |
+|---|---|---|---|---|
+| g in Q, at full c | 1.71 | .34 | .27 | 0 to .07 |
+| the same with the fives' own losses | .008 | .007 | .002 | .000 to .005 |
+
+The foursomes concerned hold *no* damped swirl. A pusher forks into the damped swirl; that five dies at once (loss 125), but Q lets it live as long as its foursome (loss .4). So Q overrates it by about 125/.4, and what should be a trifle feeds. With the damped swirl's pull on its pushers held fixed, c² grows as its damping, so g does too. (That M_4 grows was tested by following Theta_4(z) along real z only.) **The same sentence at any floor M gives groups of M+1 the losses of M: the fault moves up, it doesn't go** (argument, shown for M = 4).
+*A repair that follows from the equations?* Fives must carry their own legs, L_5, exactly. Then *their* further disturbance needs the sentence again, or is dropped. That is the ladder, which the record finds without a limit at the flow's own energies (`rungs/`). To say "own legs of the five times the further disturbance of the foursome" one must divide by the foursome's bare motion: section 2's trouble again. I stop Q here.
+
+## 7. Kill test, Q0 (`flow`)
+Size 4, committed cells and exact stresses; marched in time from R = .1, T = k4 = 0; 88 trios and 942 foursomes of signed waves with three motions each, nothing left out.
+
+| | S | U .00005 | U unstirred |
+|---|---|---|---|
+| first negative energy at t =, step .1 / .05 | 14.60 / 14.55 | 14.70 / 14.70 | 14.70 / 14.70 |
+| from ten times the energy, step .05 | 7.20 | not run | 7.20 |
+| then | runs away by t = 21 | same | same |
+
+- **Out by the brief's line, three cells of three.** The ride can't change that: it drops out of (1), (2) identically, so rides 1 and 4 weren't marched.
+- Not a slip of the program: its five operators agree with the separate code of section 6 to 1e-15 on the smallest wave set with random R; the exchange makes no energy (3e-16). Against the exact flow from the same Gaussian start: at t = 1 stress .675, exact .671 +- .005; at t = 2 .866, exact .717 +- .005. **So by t = 2 (shear 1) the fives already matter by a fifth.**
+- With more viscosity it settles: nu = .12, .08, .05 yes; .035 no (negative at 16.3); the cell has .02.
+- *Not claimed:* that Q0 has no steady answer there. I marched, I didn't search for one. An answer that the form's own motion doesn't reach would need a reason to count.
+
+## 8. Many weak independent partners (`legs`)
+No loss, every leg alike, strength 1. Exact memory of a trio: area .7201. Closed by "as long as itself" at M legs, all orders of forking and merging counted:
+
+| M | 3 (B) | 4 (Q) | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| area | .577 | .817 | .656 | .778 | .674 | .764 |
+
+Too short, too long, in turn, closing in slowly from both sides. So the sentence *is* a numerical limit where legs are alike and damping plays no part; the slaved swirl is what breaks it.
+
+## 9. What is left of the route
+- **Kept:** (1), (2) and L_4 in full. Any later form that closes above foursomes can take them as they are: loss and gain apart from each other, exact at weak exchange for any L, harmless to a uniform ride.
+- **Demand that fails:** none of checks 1, 2 and 4 stands in the way. Check 3 (the slaved swirl) excludes borrowed lifetimes; a flow's strong exchange excludes no lifetime; the ride excludes lifetimes made of parts.
+- **The one door I see:** a group's further forgetting read from whole neighbours whose waves sum to zero, *added to its own legs' losses*. `foursomes/` has such a rule (glue). It isn't defined between walls, it counts a slow ride of finite size as forgetting, and it has unforced choices. I haven't tested it on this flow and don't recommend it.
+- **Disagreement with the brief:** the ordered checks don't touch strong exchange. Q0, which passes them, is a cut series; the brief should ask for something at strong exchange before a flow is run, for instance the table of section 8 or the first negative energy on tiny nets.
+
+**Cost.** Not counted afresh, since both forms are out. From the record (`foursomes/`, 20 motions a leg): 3e8 numbers for trios, 6e11 foursomes; a march would store them. Out of reach on that count, not recounted.
+
+## 10. Not checked
+A second hand; slow rides of finite size; walls; strain; a steady search for Q0; Q on the flow; the proof of section 2 for non-Gaussian rides; novelty of section 2 (no search made); `verify_logs.py` (it can't take .txt programs). Two programs of mine were wrong on the way: the first solver for (5) found only the answer smallest in size and reported "none" too often, and the first count in `legs` missed forks that merge out of order (its lines are still in the log, marked). Nothing refused, no closed file opened.
+
+**Files:** `q` (forms), `check1`, `check2`, `check2b` (three parts), `own`, `check3a`, `c3a2`, `check3b`, `sharp`, `vals`, `why`, `why2`, `exist`, `exist2`, `check4`, `legs`, `flow`, `flowcheck`, `shortex`, `steadyex`; logs beside them. To run: drop `.txt`, put them beside `foursomes/programs/` (`lib`, `net`, `exact`), `trio-memory/programs/` (`damped`, `settle`, `fresh`) and, for `flow`, `many-waves`' `build` and `mw` in a folder `many-waves`.
+
+---
+## Lab book entry
+### The trio kept whole (Adelruna, 28 December 2026)
+**Question.** Can the memory of a whole trio, with the memory of its foursomes solved for, be a closed set that rides, feeds and keeps energy?
+**Reasoning.** 0 = L_3 T + S + V k4, 0 = L_4 k4 + P_4 T + V k5 are exact; loss and gain are both in V k4. All hangs on V k5. (a) A foursome's memory from its open parts: a ride of growing strength sends every part's memory to zero and leaves the whole at 1, so a continuous rule must be constant. (b) Fives live as long as their foursome: Theta_4 = (-L_4 - V P_5 Theta_4)^-1. (c) Fives dropped.
+**Outcome.** HINT, one hand. (b) has no answer beside a strongly damped swirl. (c) passes the checks on paper and tiny nets, then gives negative energies on the size 4 flow in all three cells.
+**What broke.** "A disturbance lasts as long as the group it came from": wrong as soon as the new group holds a swirl that dies faster. "Right at weak exchange, rides, feeds: ready for a flow."
+**What it taught.** (1) A group's lifetime can't be put together from parts that ride. (2) Own legs' losses must be exact at every floor, the last included. (3) Check strong exchange on tiny nets before a flow. (4) In this flow the fives matter by a fifth of the stress at t = 2 from a Gaussian start.
