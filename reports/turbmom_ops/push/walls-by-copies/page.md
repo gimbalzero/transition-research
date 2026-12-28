@@ -1,12 +1,16 @@
 # Turbulence between walls by copies of the flow (Adelind)
 
-**Status (28 December, 19:30 UTC):** checks done; 5x5 and 7x7 nets done; 16+16 motions running (about 2 h more). Odd: the answer at Re_tau 60 depends on the motions across the channel.
-**HINT: one hand, screen-grade, unjudged.** Nothing fitted, no flow data.
+**Status (28 December, 20:30 UTC):** still running: true flow 90 (16+16) starts B, C; watches to 1000 of 90 (12+12, A) and then 90 (16+16); about 3 h. Odd: the answer at Re_tau 60 turns with the motions across.
+**HINT: one hand; audited, upheld with limits (`judge/push_walls_by_copies_audit.md`).** Nothing fitted, no flow data.
 
 ## Answer
-On every net tried the plain pair closure with the mean answering, simulated by M copies, **keeps turbulence alive by itself at Re_tau 90**
-(all three starts, watched 300 h/u_tau) and **loses it at Re_tau 40** (all starts, all M up to 16). Between, at 45 to 60, it depends on the
-start and on the motions across the channel. So no speed is settled: "somewhere between 40 and 90 on these nets". It never grew without bound, and can't (section 3).
+- On 5x5 and 7x7 waves, copies with random trio signs keep swirls alive for 300 h/u_tau at Re_tau 90 and lose them at 40, from every start tried
+  (finer nets: M = 4 only).
+- At 60 on 5x5 waves with 8+8 motions the pair closure holds a living state; Wulfhild's march of the pair equations agrees on its energy within
+  1% (as reported by the judge).
+- At 60 the answer turns with the motions: at 16+16 the copies die from all three starts, and so does the true flow. That is the net, not a mark
+  against the closure.
+- So no threshold speed is known, and no net is converged. Growth without bound is impossible (section 3).
 
 ## 1. The process
 Waves k between no-slip walls, Wulfhild's basis (divergence-free, energy = sum abs(a)^2), M copies a^g, one mean U, W.
@@ -32,7 +36,7 @@ times and large M can be taken in either order.
 - Sliding along the walls is kept (signs don't see phase). Mirror symmetry isn't, draw by draw.
 
 ## 4. Numbers and choices
-**Numerical:** M; which waves (box 2 pi x pi; 5x5 and 7x7 index nets); motions a wave (8+8, 12+12, 16+16) and mean modes; step (0.01, RK4);
+**Numerical (box and sign draw not varied; one sign draw per net and M):** M; which waves (box 2 pi x pi; 5x5 and 7x7 index nets); motions a wave (8+8, 12+12, 16+16) and mean modes; step (0.01, RK4);
 watch time; sign draw.
 **Choices, none physical:** one sign for all motions of a wave trio (forced: pairs keep the full matrix across the channel); the mean steps in
 time by its exact equation (same steady state as the balance); the three starts and the two thresholds (made up, fixed before the runs). **Open,
@@ -49,14 +53,15 @@ as before:** which solution counts, since rest solves the equations too.
 
 ## 6. The question
 Starts: A random, E = 10; B rolls (k_x = 0), E = 3; C random, E = 30, on a blunted made-up mean. E = integral of <u.u>. Dies: E < .01 and
-falling. Lives: E > .1 throughout. Entries: how many of A, B, C **live**.
+falling. Lives: E > .1 throughout. Watch 300. Entries: how many of A, B, C **live**. Re_tau 45 and 50, M = 16 and the half step were added after
+phase 1 was known.
 
 | net, motions | Re_tau | truncated true flow | M = 1 random | M = 4 | M = 8 | M = 16 |
 |---|---|---|---|---|---|---|
-| 5x5, 8+8 | 40 | 0 | 0 | 0 (two draws) | 0 | 0 |
+| 5x5, 8+8 | 40 | 0 | 0 | 0 (again with other starts: 0) | 0 | 0 |
 | | 45 | 0 | | 1 | 2 | |
 | | 50 | 3 | | 3 | 3 | |
-| | 60 | 3 | 3 | 3 (two draws) | 3 | |
+| | 60 | 3 | 3 | 3 (again with other starts: 3) | 3 | |
 | | 90 | 3 | 3 | 3 | 3 | |
 | 7x7, 8+8 | 40 | 0 | | 0 | | |
 | | 60 | 2 (C dips to .003, recovers) | | 3 | | |
@@ -64,33 +69,34 @@ falling. Lives: E > .1 throughout. Entries: how many of A, B, C **live**.
 | 5x5, 12+12 | 40 | 0 | | 0 | | |
 | | 60 | 1 | | 2 (C dies) | | |
 | | 90 | 3 | | 3 | | |
+| 5x5, 16+16 | 60 | 0 | | 0 | | |
+| | 90 | 1 of 1 (B, C running) | | 3 | | |
 
-- **Lifetimes** (first E < .1) at Re_tau 40, 8+8: true flow 14 to 16; M = 1 random 14 to 20; M = 4 15 to 127; M = 8 15 to 76; M = 16
-  17 to 73. Scattered, with no clear rise with M.
-- **Living runs:** A, B and C forget their starts and settle to the same energy level (seen at 60 and 90 with random signs). The swing in E
-  narrows about as 1/sqrt(M), as a steady pair state requires.
-- **M:** matters only at the edge (45), where more copies live longer.
+- **First E < .1:** at 40, 8+8: true flow 14 to 16, M = 1 14 to 20, M = 4 15 to 127, M = 8 15 to 76, M = 16 17 to 73; no clear rise with M.
+  At 60, 16+16, M = 4: 39, 229, 290. Deaths that late mean that "lives to 300" can't be told from a long transient, at 90 either.
+- **Longer watch (written down first), M = 4, to 1000:** still alive: 8+8 at 45 (A), 50, 60, 90 (A, B, C); 12+12 at 60 (A, B); 90 (12+12, A) running.
+- **The edge, 45:** one-sided. A and B: the true flow dies, the copies at M = 4 and 8 live in 3 of 4 runs.
+- **Living runs** with random signs forget their starts and reach one energy level (seen at 60 and 90); its swing narrows about as 1/sqrt(M).
 - **Half step** (M = 4, start A): 40 dies, 60 and 90 live, as at the full step.
 - A death is final: no noise, and rest is linearly stable (runs stopped at E = 1e-5).
 
 ## 7. Not checked
-A second hand. Box lengths. Convergence in motions (8+8 to 12+12 moves the edge; 16+16 running) and in waves. Whether a living state exists
-that these starts miss at 40 and 45. Which pair state the copies sit on, if there are several. Watches beyond 300 (the 1000 of the
-lines wasn't done). No unstirred solve by turns to compare with.
+Box lengths; other sign draws. Convergence in motions (beyond 16+16) and in waves. Long times and large M in the other order. Whether a living state exists
+that these starts miss at 40 and 45. Which pair state the copies sit on, if there are several. Watches beyond 1000.
 
 **Slip:** the first committed `runs1.log.txt` (commit 342cd89) also holds the true flow's energies and the row guard's lines with bulk Reynolds
 numbers of these 12-wave runs. Both are out of the present files.
-
-**For Wulfhild:** a living run at Re_tau 90 gives a state to start the loop from.
 
 ## Lab book entry (for the coordinator to enter)
 - **Question.** Does the plain pair closure keep turbulence alive between two no-slip walls, unstirred, with the mean answering, and from
   which speed?
 - **Reasoning.** It is the large-M limit of M copies with random trio signs (equations in section 1): a real process, so averages are possible,
   energy is kept in the exchange, and one can watch.
-- **Outcome. HINT.** Alive at Re_tau 90 and dead at 40 on all nets tried (5x5 and 7x7; up to 12+12 motions); at 45 to 60 it depends on start and
-  resolution. The truncated true flow on the same nets mostly lives or dies the same way; at the edge the copies hold on a little more often.
-- **What broke.** The reading "alive from 50" at 8+8 motions: at 12+12 Re_tau 60 is no longer sure.
-- **What it taught.** A living state with no stirring is there at 90; the resolution across the channel moves where it begins.
+- **Outcome. HINT.** It is the large-M limit at fixed time; long times not shown. On 5x5 and 7x7 waves the copies survive 300 at Re_tau 90 and die
+  at 40 (finer nets: M = 4). At 60, 8+8 motions, a living state, found by a second route too. At 45 the start decides, and there the copies live
+  where the truncated true flow dies.
+- **What broke.** "Alive from 50": at 16+16 motions copies and true flow both die at 60.
+- **What it taught.** A verdict on a small net says little until the motions across are converged, and a death can come after t = 200: the watch
+  must be long.
 
-Files here: programs (`*.py.txt`, `copies.c.txt`; `walls.py.txt` is Wulfhild's, unchanged), `jobs*.txt`, logs; `guard.log.txt` has bulk numbers blanked.
+Files here: programs (`*.py.txt`, `copies.c.txt`; `walls.py.txt` is Wulfhild's at their commit 6b48d56, unchanged), `jobs*.txt`, logs; `guard.log.txt` has bulk numbers blanked.
