@@ -1,0 +1,23 @@
+"""One trio, exchange c, two kept quantities. Settled balance d_i R_i = q_i + A_i y, y = c T, exactly.
+Does S(y) = sum_i A_i R_j R_k go to zero as c grows?  If not, T/S -> 0 like 1/c at fixed R: a rule
+T = Theta(R) S that knows only shapes of R would give y ~ c, which is impossible."""
+import numpy as np
+from scipy.optimize import brentq
+rg=np.random.default_rng(3); A=np.array([1.,.6,-1.6])
+d=np.array([.6,1.7,1.]); q=np.array([2.,.3,.7])
+Rof=lambda y:(q+A*y)/d
+def S(y): R=Rof(y); return A[0]*R[1]*R[2]+A[1]*R[0]*R[2]+A[2]*R[0]*R[1]
+y0=brentq(S,0,.43); print("S=0 would need y = %.4f, R ="%y0,np.round(Rof(y0),3),"  S at y=0: %.3f"%S(0))
+f=lambda u: A[:,None]*np.array([u[1]*u[2],u[0]*u[2],u[0]*u[1]])
+def rk(u,h):
+    k1=f(u);k2=f(u+h/2*k1);k3=f(u+h/2*k2);k4=f(u+h*k3); return u+h/6*(k1+2*k2+2*k3+k4)
+for c,h in ((2,.03),(8,.03),(32,.03),(32,.015),(128,.04)):
+    N=10000; dt=h/c; u=rg.normal(size=(3,N))*Rof(y0)[:,None]**.5
+    dec=np.exp(-d*dt/2)[:,None]; sg=np.sqrt(q/d*(1-np.exp(-d*dt)))[:,None]
+    R=np.zeros((3,20)); k=0; st=int(4/dt); en=int(9/dt)
+    for m in range(en):
+        u=dec*u+sg*rg.normal(size=u.shape); u=rk(u,h); u=dec*u+sg*rg.normal(size=u.shape)
+        if m>=st and m%10==0: R+=(u**2).reshape(3,20,-1).mean(2); k+=1
+    R/=k; y=((d[:,None]*R-q[:,None])/A[:,None])[1:].mean(0)     # legs 2 and 3, the least noisy
+    m,e=y.mean(),y.std(1 and 0)/20**.5
+    print("c=%d h=%.3f y=%.4f +- %.4f  S=%.4f +- %.4f  T/S=%.4f  c*T/S=%.2f"%(c,h,m,e,S(m),abs(S(m+e)-S(m-e))/2,m/c/S(m),m/S(m)),flush=True)

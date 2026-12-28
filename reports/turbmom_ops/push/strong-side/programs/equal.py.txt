@@ -1,0 +1,54 @@
+"""Strong exchange on a small net. du_i/dt = c n_i(u) - d_i u_i + noise (2 q_i).
+th = sum q/sum d, a_i = d_i - q_i/th.  Claim (page, eq 3): R_i - th = -(1/(c th)) sum_j X_ij a_j + s/c, one s for all, set by sum d_i R_i = sum q_i,
+X_ij = int_0^inf <[u_i^2(s)-mean][u_j^2(0)-mean]> ds, undisturbed motion (c=1,no loss), Gaussian start, all energies th=1.
+Also form B at equal energies: Theta = f^(-1/2), M_B = A^T Theta A."""
+import numpy as np, itertools, time, sys
+t0=time.time(); n=5; seed=int(sys.argv[1]); rg=np.random.default_rng(seed)
+tr=list(itertools.combinations(range(n),3))
+A=np.zeros((len(tr),n))
+for t,(i,j,k) in enumerate(tr):
+    v=rg.normal(size=3); v-=v.mean(); A[t,[i,j,k]]=v/np.linalg.norm(v)
+C=np.zeros((n,n,n))                      # n_i = sum_jk C_ijk u_j u_k
+for t,(i,j,k) in enumerate(tr):
+    for a,b,e in ((i,j,k),(j,i,k),(k,i,j)): C[a,b,e]=A[t,a]
+pairs=list(itertools.combinations(range(n),2))
+G=np.array([[C[i,b,e] for b,e in pairs] for i in range(n)])
+I=[p[0] for p in pairs]; J=[p[1] for p in pairs]
+f=lambda u: G@(u[I]*u[J])
+def rk(u,h):
+    k1=f(u);k2=f(u+h/2*k1);k3=f(u+h/2*k2);k4=f(u+h*k3); return u+h/6*(k1+2*k2+2*k3+k4)
+# --- X from undisturbed motion
+N=40000; h=.05; u=rg.normal(size=(n,N)); E0=(u**2).sum(0)
+e0=u**2-E0/n; S=.5*e0; marks={}
+for m in range(1,801):
+    u=rk(u,h); e=u**2-(u**2).sum(0)/n; S+=e
+    if m in(200,400,800): marks[m*h]=h*(S-.5*e)@e0.T/N
+drift=np.abs((u**2).sum(0)/E0-1).max()
+X=marks[40.]; asym=np.abs(X-X.T).max()/np.abs(X).max(); X=(X+X.T)/2
+print("seed",seed,"energy drift %.1e"%drift,"asymmetry of X %.3f"%asym)
+print("X diag at age 10,20,40:",*[np.round(np.diag(v),3) for v in marks.values()])
+# --- driven, damped draws
+d=np.array([.2,1.8,1.,.6,1.4]); q=np.array([1.9,.3,1.2,.9,.7]); a=d-q/ (q.sum()/d.sum()); th=q.sum()/d.sum()
+assert abs(th-1)<1e-12
+pred=-X@a; pred-=(pred@d)/d.sum()   # solvability one order on: sum d_i (R_i-th)=0 exactly
+# --- form B
+x,w=np.polynomial.hermite_e.hermegauss(6); w=w/w.sum()
+g=np.array(list(itertools.product(x,repeat=n))).T; W=np.prod(np.array(list(itertools.product(w,repeat=n))),axis=1)
+nn=f(g); Y=np.array([nn[i]*g[j]*g[k]+g[i]*nn[j]*g[k]+g[i]*g[j]*nn[k] for i,j,k in tr])
+Y-= (Y@W)[:,None]
+for i in range(n):
+    he=(g[i]**2-1)/np.sqrt(2); Y-= np.outer((Y*he)@W,he)
+F=(Y*W)@Y.T; ev,V=np.linalg.eigh(F); Th=V@np.diag(ev**-.5)@V.T
+# dE_i/dt=2(q-dE+c<u n>); <u_i n_i>=sum_t A_ti T_t; T=Th S; S=-A dR (th=1)
+MB=A.T@Th@A; predB=-np.linalg.pinv(MB)@a; predB-=(predB@d)/d.sum()
+print("prediction c*(R-1), exact :",np.round(pred,3)); print("form B's answer for it   :",np.round(predB,3))
+P=np.eye(n)-1/n; M=np.linalg.pinv(P@X@P)
+print("exchange matrix size, B/exact, along its own directions:",np.round(np.sort(np.linalg.eigvals(np.linalg.pinv(M)@MB).real)[1:],3))
+for c,Nn,hh,Tm in ((8,20000,.05,6.),(16,20000,.05,4.),(32,20000,.04,2.)):
+    u=rg.normal(size=(n,Nn)); dt=hh/c; dec=np.exp(-d*dt/2)[:,None]; sg=np.sqrt(q/d*(1-np.exp(-d*dt)))[:,None]
+    st=int(2./dt); tot=st+int(Tm/dt); acc=np.zeros((n,20)); k=0
+    for m in range(tot):
+        u=dec*u+sg*rg.normal(size=u.shape); u=rk(u,hh); u=dec*u+sg*rg.normal(size=u.shape)
+        if m>=st and m%10==0: acc+=(u**2).reshape(n,20,-1).mean(2); k+=1
+    R=acc/k; R=R-(d@R-q.sum())/d.sum()   # noise of the exact budget sum d R = sum q removed
+    y=c*(R-1); print("draws c=%d: c*(R-1) ="%c,np.round(y.mean(1),3),"+-",np.round(y.std(1)/20**.5,3),"  secs %.0f"%(time.time()-t0),flush=True)

@@ -2158,3 +2158,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "The disturbers stay as long as the trio."
 **What it taught.** (1) Agreement on six made-up swirls doesn't carry over to real waves with a gradient. (2) An exact third derivative doesn't fix the settled exchange. (3) Some truncated flows jump as coupling grows; following from weak coupling can't choose the answer.
 (`push/real-waves/report.md`, lines in `lines.md`; goes to a judge.)
+
+## Demands at strong exchange (Friedrun, 28 December 2026)
+**Question.** Do the exact demands at strong exchange, with "the rule may not depend on where we stop", fix how foursomes disturb a trio?
+**Reasoning.** Finite net, c large: equal energies, response X = int <e e>. Leaving out swirls is a Schur complement, met by every ladder. T(1 + g(x)), x = T²/R3, keeps every demand listed.
+**Outcome.** No: at least one function stays free. B fails beside small fast swirls without bound; single losses fail beside slow large ones.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Strong exchange on a small net stands for turbulence." "Independence of the stopping place selects." "T = Theta(R) S" for a lone trio.
+**What it taught.** (1) Demands sieve, they don't build. (2) What is left out acts one by one only if it is small and fast. (3) A closure can be tested at equal energies without friction or stirring.
+(`push/strong-side/page.md`; goes to a judge.)
