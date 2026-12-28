@@ -1,5 +1,5 @@
 # A real process whose trios forget by drifting apart: is its one number free? (Waldburg, 28 December 2026)
-**HINT, one hand, unjudged.** Rival 8 of `push/rivals/brief.md`, read at 2e7a3b7.
+**HINT, one hand, unjudged.** Rival 8, `push/rivals/brief.md`, read at 2e7a3b7.
 
 ## In five lines
 1. **The number is free** under every demand in section 2: one process for each r > 0, possible averages by proof. Without shear in the trio's memory kappa ~ r^(-1/2).
@@ -99,7 +99,7 @@ For losses 1 and 16, partners 2 together: .70.
 ## 6. Checks
 `checks.py.txt`, `checks.log.txt`; lines pushed first (40514be). Section 3's table within 2%, both fractions' ends within 1%, (7), one root, positive energies, trio sums, sqrt(r) law: met. **Missed:** slaved swirl within 1%, .27 to .70 (`checks_first.*`). My page had claimed it for any S; "S bounded" and the energy ruler (then .999) came after the miss.
 
-**Not checked:** the process by draws; real waves; shear or walls in a program; Kraichnan's papers (our prior-art page only); novelty.
+**Not checked:** the process by draws; real waves; shear or walls in a program; Kraichnan's papers; novelty. **Added:** [no exact limit fixes his number](number.md).
 
 ---
 ## Lab book entry
