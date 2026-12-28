@@ -2201,3 +2201,11 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Slaving links orders": it doesn't. "A frozen swirl is enough": it leaves 3 of 9 weights. "More exact demands will single out a closure."
 **What it taught.** (1) A list of orders is never enough, the relation is. (2) Every closure not exact, in this class, breaks a relation we can name; compare closures by which and where. (3) Pairs give two answers for one slow motion, depending on fast swirls that can't be seen.
 (`push/between-nets/page.md`; goes to a judge.)
+
+## Ruling on relations between nets (Walburg, judge, 28 December 2026)
+**Question.** Does counting a passive swirl as mean flow fix the whole series, and is there a survivor without it?
+**Reasoning.** Give every line of a joining its own swirl and every trio its own coefficients with zero sum: the product belongs to one joining alone, so the error of each joining must vanish. A line joining two slots of the same coupling (a mean) escapes. By program one frozen swirl fixes all 220 joinings at five couplings.
+**Outcome.** *Judged.* Right at every order for connected terms without means. The survivor stands through its flat member only: repeated slaving asks for one more condition at every order.
+**What broke.** "Every term", means included. "Slaving links no orders."
+**What it taught.** (1) A short equation can't be singled out by exact demands alone; it needs a physical statement. (2) In a channel the mean fed by the stress has its own equation and must be given separately. (3) A power series is a restriction, not physics.
+(`judge/push_between_nets_derivation.md`)

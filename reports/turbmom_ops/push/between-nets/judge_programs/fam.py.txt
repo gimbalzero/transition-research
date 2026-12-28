@@ -1,0 +1,99 @@
+"""(a) family (2) on small nets, exact settled averages by Hermite expansion of the settled density."""
+import os
+os.environ["OMP_NUM_THREADS"]="1";os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sl
+S=np.array([.8,.88,.95,1.,1.06,1.13]); ks=[-1,0,2,4,6]
+V=np.array([S**k for k in ks]); z=np.linalg.svd(V)[2][-1]; z/=abs(z).max(); W=np.where(S==1.,1.,0.)+.5*z
+if W[0]>0: W=np.where(S==1.,1.,0.)-.5*z
+print("w",np.round(W,4),"moments -2,8,10,12:",[round(float((W*S**k).sum()),7) for k in(-2,8,10,12)])
+def settled(L,A,Q,sig,deg):
+    """du=Lu+A(u,u)+noise(2Q); x=u/sig. returns R,T"""
+    n=len(L); idx=[a for a in itertools.product(range(deg+1),repeat=n) if sum(a)<=deg] if n<5 else None
+    if idx is None:
+        idx=[]
+        def rec(p,left):
+            if len(p)==n: idx.append(tuple(p)); return
+            for k in range(left+1): rec(p+[k],left-k)
+        rec([],deg)
+    pos={a:i for i,a in enumerate(idx)}
+    r=[];c=[];v=[]
+    D=len(idx)
+    def up(d,i):  # x_i h
+        o={}
+        for a,x in d.items():
+            b=list(a);b[i]+=1;b=tuple(b);o[b]=o.get(b,0)+x*np.sqrt(b[i])
+            if a[i]: b=list(a);b[i]-=1;b=tuple(b);o[b]=o.get(b,0)+x*np.sqrt(a[i])
+        return o
+    def dn(a,i): b=list(a);b[i]-=1;return tuple(b),np.sqrt(a[i])
+    terms=[[(j,None,L[i,j]*sig[j]/sig[i]) for j in range(n) if L[i,j]]+[(j,k,A[i,j,k]*sig[j]*sig[k]/sig[i]) for j in range(n) for k in range(n) if A[i,j,k]] for i in range(n)]
+    for a in idx:
+        row={}
+        for i in range(n):
+            if a[i]==0: continue
+            b,f=dn(a,i)
+            for (j,k,co) in terms[i]:
+                d=up({b:f},j)
+                if k is not None: d=up(d,k)
+                for q,x in d.items(): row[q]=row.get(q,0)+co*x
+            for j in range(n):
+                if Q[i,j] and b[j]:
+                    e,g=dn(b,j); row[e]=row.get(e,0)+Q[i,j]/sig[i]/sig[j]*f*g
+        for q,x in row.items():
+            if q in pos: r.append(pos[a]);c.append(pos[q]);v.append(x)
+    G=sp.csr_matrix((v,(r,c)),shape=(D,D)); z0=pos[(0,)*n]; keep=[i for i in range(D) if i!=z0]
+    G=G[keep]; rhs=-np.asarray(G[:,[z0]].todense()).ravel(); x=sl.spsolve(G[:,keep].tocsc(),rhs)
+    C=np.zeros(D);C[z0]=1;C[keep]=x
+    def mom(ids):
+        d={(0,)*n:1.}
+        for i in ids: d=up(d,i)
+        return sum(x*C[pos[a]] for a,x in d.items())*np.prod([sig[i] for i in ids])
+    R=np.array([[mom((i,j)) for j in range(n)] for i in range(n)])
+    T=np.zeros((n,)*3)
+    for t in itertools.combinations_with_replacement(range(n),3):
+        m=mom(t)
+        for p in itertools.permutations(t): T[p]=m
+    return R,T
+def fam(L,A,Q,sig,deg):
+    R=0;T=0
+    for w,s in zip(W,S):
+        r,t=settled(L,s*A,Q,sig,deg); R=R+w*r;T=T+w*s*t
+    return R,T
+def trio(n,l,a):
+    A=np.zeros((n,)*3)
+    for (i,j,k),(x,y,zz) in zip(l,a):
+        for (o,p,q),v in (((i,j,k),x),((j,i,k),y),((k,i,j),zz)): A[o,p,q]+=v/2;A[o,q,p]+=v/2
+    return A
+if __name__=="__main__":
+    c=.5; A=trio(3,[(0,1,2)],[(c,.6*c,-1.6*c)]); d=np.array([1.,.7,1.3]); e=np.array([1.,.8,.3]); L=-np.diag(d);Q=np.diag(d*e)
+    for deg in (12,18): 
+        R,T=settled(L,A,Q,np.sqrt(e),deg); print("trio exact deg",deg,np.diag(R),T[0,1,2])
+    R1,T1=fam(L,A,Q,np.sqrt(e),18); print("family            ",np.diag(R1),T1[0,1,2])
+    B=L@R1+R1@L.T+2*Q+np.einsum('ijk,ljk->il',A,T1)+np.einsum('ijk,ljk->il',A,T1).T; print("pair balance of family, largest miss",abs(B).max())
+    # rule? Jacobian of diag R' by Q
+    J=[];h=1e-3
+    for i in range(3):
+        q=Q.copy();q[i,i]+=h;p=Q.copy();p[i,i]-=h
+        J.append((np.diag(fam(L,A,q,np.sqrt(e),14)[0])-np.diag(fam(L,A,p,np.sqrt(e),14)[0]))/2/h)
+    print("dR'/dQ singular values",np.linalg.svd(np.array(J))[1])
+    # turned copies
+    n=6;A6=np.zeros((6,)*3);A6[:3,:3,:3]=A;A6[3:,3:,3:]=A;O=np.eye(6);s=np.sqrt(.5)
+    for i in range(3): O[i,i]=s;O[i,i+3]=s;O[i+3,i]=-s;O[i+3,i+3]=s
+    At=np.einsum('ia,jb,kc,abc->ijk',O,O,O,A6);L6=np.kron(np.eye(2),L);Q6=np.kron(np.eye(2),Q)
+    sg=np.tile(np.sqrt(e),2)
+    r,t=fam(L6,At,Q6,sg,7); r0,t0=fam(L,A,Q,np.sqrt(e),7)
+    t6=np.zeros((6,)*3);t6[:3,:3,:3]=t0;t6[3:,3:,3:]=t0; print("turned copies: net has",len({tuple(sorted(x)) for x in np.argwhere(abs(At)>1e-12)}),"trios; largest T' mismatch after turning back",abs(t-np.einsum('ia,jb,kc,abc->ijk',O,O,O,t6)).max(),"R'",abs(np.diag(r)[:3]-np.diag(r0)).max(), " T'",t0[0,1,2])
+    # unstirred third swirl, weak
+    for cc in (.2,.05):
+        A=trio(3,[(0,1,2)],[(cc,.6*cc,-1.6*cc)]);q=Q.copy();q[2,2]=0;sg=np.sqrt([1,.8,cc*cc]);x=-1.6*cc
+        Re,Te=settled(L,A,q,sg,14);R2,T2=fam(L,A,q,sg,14)
+        print(f"unstirred, c={cc}: T'/(c A RpRq/sum d) = {T2[0,1,2]/(x*R2[0,0]*R2[1,1]/d.sum()):.6f} exact {Te[0,1,2]/(x*Re[0,0]*Re[1,1]/d.sum()):.6f};  R'_k d/(cA T')={R2[2,2]*d[2]/(x*T2[0,1,2]):.6f}")
+    # fast swirl, stirring varied
+    dd=np.array([1.,.7,200.]);L2=-np.diag(dd);A=trio(3,[(0,1,2)],[(.8,.4,-1.2)])
+    for f in (0,.01,.1,1.):   # own stirring energy
+        q=np.diag([1.,.56,200*f*.01]);sg=np.sqrt([1,.8,max(f*.01,1e-5)])
+        Re,Te=settled(L2,A,q,sg,14);R2,T2=fam(L2,A,q,sg,14);print(f"fast swirl own energy {Re[2,2]:.2e}: T exact {Te[0,1,2]:.5e} family {T2[0,1,2]:.5e}")
+    # chain of slaved one-way swirls: p,q,r stirred, m1<-p q, m2<-m1 r, energy kept, feedback eps^2
+    ep=.02
+    A=trio(5,[(3,0,1),(4,3,2)],[(ep,-.5*ep,-.5*ep),(ep,-.5*ep,-.5*ep)]);dd=np.array([1,1,1,30.,30.]);q=np.diag([1.,1,1,0,0]);sg=np.array([1,1,1,ep/30,ep*ep/900])
+    base=settled(-np.diag(dd),A,q,sg,8)[0]
+    print("chain R_m2(s)/R_m2(1)/s^4:",[round(settled(-np.diag(dd),s*A,q,sg,8)[0][4,4]/base[4,4]/s**4,6) for s in (.8,1.13,2.)]," R_m2 d1^2 d2^2/ep^4",base[4,4]*30**4/ep**4)

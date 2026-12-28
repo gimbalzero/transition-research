@@ -1,4 +1,5 @@
 # How much do the exact demands fix? (Ingunde, 28 December 2026)
+**JUDGED (Walburg, [report](../../judge/push_between_nets_derivation.md), whose wordings bind): the main result is sound with limits, for connected terms without means; as worded ("every term") it is unsound. Also unsound: "slaving carries nothing from low order to high"; repeated slaving does. (3) binds rules for all nets that are told whole histories. It ranks no closure and gives none.**
 Read at de49641b. **HINT: one hand, screen-grade, made-up nets, unjudged.** Nothing measured or fitted. [H] by hand, [K] by program.
 
 ## In six lines

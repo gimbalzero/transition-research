@@ -1,0 +1,62 @@
+"""(d) five couplings: are the joinings (connected, no mean) all reached by a passive line on energy-keeping nets?
+For each joining G0: every line gets its 
+Trios with U: arbitrary M, U unpushed; other trios: three coefficients with zero sum. Rank of the part linear in R_U."""
+import os,sys
+os.environ["OMP_NUM_THREADS"]="1";os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, itertools, time
+nA=int(sys.argv[1]); nL=int(sys.argv[2]); nsamp=int(sys.argv[3]); nR=(nA+3)//2; rng=np.random.default_rng(5)
+nV=nA+nL; nU=nV+2*nR; nl=2*nA+nL
+own=lambda u: u if u<nV else nV+(u-nV)//2
+low=lambda l: l//2 if l<2*nA else nA+l-2*nA
+def comps(edges,n):
+    p=list(range(n))
+    def f(a):
+        while p[a]!=a:p[a]=p[p[a]];a=p[a]
+        return a
+    for a,b in edges:p[f(a)]=f(b)
+    return [f(i) for i in range(n)]
+def good(c):
+    n=nV+nR;E=[(low(l),own(u)) for l,u in enumerate(c)]
+    if len(set(comps(E,n)))>1:return False
+    s=set(c);op=[own(u) for u in range(nU) if u not in s]
+    for k in range(len(E)):
+        r=comps(E[:k]+E[k+1:],n)
+        if set(r)-{r[o] for o in op}:return False
+    return True
+let="abcdefghijklmnopqrstuvwxyzABCDEFGHIJ"
+S3=list(itertools.permutations(range(3))); paths={}
+def val(c,A,R,L,comp=None):
+    s=set(c)
+    lo=[let[u] for u in c];op="".join(let[u] for u in range(nU) if u not in s)
+    sp=[let[i]+lo[2*i]+lo[2*i+1] for i in range(nA)]+[let[nA+i]+lo[2*nA+i] for i in range(nL)]+[let[nV+2*r]+let[nV+2*r+1] for r in range(nR)]
+    e=",".join(sp)+"->"+op; ops=[A]*nA+[L]*nL+[R]*nR
+    if (c) not in paths: paths[c]=np.einsum_path(e,*ops,optimize="greedy")[0]
+    X=np.einsum(e,*ops,optimize=paths[c])
+    if comp is None: return sum(X.transpose(p) for p in S3)
+    return sum(X[tuple(comp[i] for i in p)] for p in S3)
+N=3;A0=rng.normal(size=(N,)*3);A0=A0+A0.transpose(0,2,1);X=rng.normal(size=(N,N));R0=X@X.T/3+.2*np.eye(N);L0=rng.normal(size=(N,N))
+t0=time.time();found={};last=0
+for it in range(nsamp):
+    c=tuple(int(x) for x in rng.permutation(nU)[:nl])
+    if not good(c):continue
+    v=val(c,A0,R0,L0);k=tuple(float("%.8g"%x) for x in (v[0,1,2],v[0,0,1]));paths.pop(c,None)
+    if k not in found: found[k]=c;last=it
+    if time.time()-t0>1e9:break
+cl=list(found.values());K=len(cl);print(f"A^{nA} R^{nR} L^{nL}: joinings found {K}, last new one at sample {last} of {it+1}, {time.time()-t0:.0f}s",flush=True)
+
+# dense random nets: N swirls with energy-keeping A, plus ONE passive swirl U (arbitrary M, frozen when nL=0)
+N=int(sys.argv[4]);rows=[];J=list(itertools.combinations_with_replacement(range(N+1),3));S=[]
+nn=int(1.35*K/len(J))+3
+for it in range(nn):
+    a=rng.normal(size=(N,)*3);a=(a+a.transpose(0,2,1))/2;a=a-(a+a.transpose(1,2,0)+a.transpose(2,0,1))/3
+    A=np.zeros((N+1,)*3);A[:N,:N,:N]=a;m=rng.normal(size=(N,N));A[:N,:N,N]=m;A[:N,N,:N]=m
+    X=rng.normal(size=(N,N));R=np.zeros((N+1,N+1));R[:N,:N]=X@X.T/N+.3*np.eye(N);L=np.zeros((N+1,N+1))
+    pts=np.arange(5.);w=np.linalg.inv(np.vander(pts,increasing=True))[1];B=np.zeros((K,len(J)))
+    for x,ww in zip(pts,w):
+        Q=R.copy();Q[N,N]=x
+        for g,c in enumerate(cl):
+            v=val(c,A,Q,L);B[g]+=ww*np.array([v[t] for t in J])
+    rows.append(B.T);print(it+1,"of",nn,f"{time.time()-t0:.0f}s",flush=True)
+    if time.time()-t0>160:break
+M=np.concatenate(rows);M/=np.linalg.norm(M,axis=0);q=np.linalg.norm(M,axis=1);M=M[q>1e-9*q.max()];M/=np.linalg.norm(M,axis=1,keepdims=True)
+s=np.linalg.svd(M,compute_uv=False);r=(s>1e-10*s[0]).sum();print(f"N={N}+U: equations {len(M)}, rank {r} of {K}; last values",s[-3:]/s[0])

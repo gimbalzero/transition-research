@@ -1,0 +1,29 @@
+"""(f) pairs with their own two-time memory (direct interaction), fast swirls kept at finite loss D, own solver.
+Set 4: z' = -D z + 2l ac ... one trio each; set 2: z1' = -D z1 + 2l(ac-bd), z2 with ad+bc. a' = -a - l(c z1 + d z2)+f. k=2l^2/D."""
+import os
+os.environ["OMP_NUM_THREADS"]="1"
+import numpy as np,sys
+def solve(k,D,m,T=30.,n=2**17):
+    l=np.sqrt(k*D/2);dt=T/n;w=2*np.pi*np.fft.fftfreq(n,dt);t=np.arange(n)*dt;t[n//2:]-=T
+    F=lambda f:np.fft.ifft(f)*n*dt; I=lambda f:np.fft.fft(f).real/(n*dt)
+    pos=(t>0)*1.;pos[0]=.5
+    C=np.exp(-abs(t));G=pos*C;Z=1e-3*np.exp(-D*abs(t));H=pos*np.exp(-D*abs(t))
+    def resp(n0,S): # G(w)=1/(-iw+n0+S); subtract known part to keep the jump right
+        g=1/(-1j*w+n0+S); b=1/(-1j*w+n0)
+        x=I(g-b)+pos*np.exp(-n0*np.maximum(t,0)); x=np.where(t>=0,x,0.);x[0]=.5;return g,x
+    mz=1 if m==4 else 2
+    for it in range(600):
+        # slow: two trios (c,z1),(d,z2). push -l c z. nudge on c returns through z: z' has +2l a c ; through c: c' has -l a z
+        Sa=2*l*F(2*l*C*H-l*G*Z); Na=2*l*l*F(C*Z)
+        Sz=mz*2*l*F(2*l*G*C); Nz=mz*4*l*l*F(C*C)
+        ga,Gn=resp(1.,Sa); gz,Hn=resp(D,Sz)
+        Cn=I(abs(ga)**2*(2+Na.real)); Zn=I(abs(gz)**2*Nz.real)
+        d=max(abs(Cn-C).max(),abs(Gn-G).max(),abs(Zn-Z).max()/max(Zn[0],1e-9))
+        C=.5*(C+Cn);G=.5*(G+Gn);Z=.5*(Z+Zn);H=.5*(H+Hn)
+        if d<1e-8:break
+    return C[0],Z[0],d,it
+if __name__=="__main__":
+  for k in (.3,1.):
+    for D in (25,50,100,200):
+        a=solve(k,D,2);b=solve(k,D,4);print(f"k={k} D={D}: pairs set 2 {a[0]:.5f} set 4 {b[0]:.5f}  (fast energy {a[1]:.1e} {b[1]:.1e}; left {a[2]:.0e} {b[2]:.0e})",flush=True)
+    a=solve(k,100,2,n=2**18);b=solve(k,100,4,n=2**18);print(f"   half step D=100: {a[0]:.5f} {b[0]:.5f}",flush=True)

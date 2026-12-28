@@ -1,0 +1,19 @@
+"""(f) the true flow of both sets at finite fast loss, by random runs (exponential-Heun), energy of the four slow swirls."""
+import os
+os.environ["OMP_NUM_THREADS"]="1"
+import numpy as np
+rng=np.random.default_rng(3)
+def run(k,D,m,n=100000,T=7.):
+    l=np.sqrt(k*D/2);dt=.1/D;u=rng.normal(size=(4,n))*.8;z=np.zeros((4 if m==4 else 2,n));acc=[]
+    def f(u,z):
+        a,b,c,d=u
+        if m==4: n_=np.array([-l*(c*z[0]+d*z[1]),-l*(c*z[2]+d*z[3]),-l*(a*z[0]+b*z[2]),-l*(a*z[1]+b*z[3])]);q=2*l*np.array([a*c,a*d,b*c,b*d])
+        else: n_=np.array([-l*(c*z[0]+d*z[1]),-l*(-d*z[0]+c*z[1]),-l*(a*z[0]+b*z[1]),-l*(-b*z[0]+a*z[1])]);q=2*l*np.array([a*c-b*d,a*d+b*c])
+        return n_-u,q-D*z
+    N=int(T/dt)
+    for i in range(N):
+        w=np.sqrt(2*dt)*rng.normal(size=u.shape);p,q=f(u,z);p2,q2=f(u+dt*p+w,z+dt*q);u=u+dt/2*(p+p2)+w;z=z+dt/2*(q+q2)
+        if i*dt>4 and i%int(.5/dt)==0: acc.append((u*u).mean())
+    return np.mean(acc),np.std(acc)/len(acc)**.5
+for D in (25,100):
+    for m in (2,4): print(f"k=1 D={D} set {m}: energy %.4f +- %.4f"%run(1.,D,m,n=100000 if D<50 else 40000),flush=True)

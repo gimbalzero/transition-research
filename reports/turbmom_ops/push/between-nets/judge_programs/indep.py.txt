@@ -1,0 +1,88 @@
+"""(d) five couplings: are the joinings (connected, no mean) all reached by a passive line on energy-keeping nets?
+For each joining G0: every line gets its own swirl; one R line between two different A's (or A and an open leg) is U.
+Trios with U: arbitrary M, U unpushed; other trios: three coefficients with zero sum. Rank of the part linear in R_U."""
+import os,sys
+os.environ["OMP_NUM_THREADS"]="1";os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, itertools, time
+nA=int(sys.argv[1]); nL=int(sys.argv[2]); nsamp=int(sys.argv[3]); nR=(nA+3)//2; rng=np.random.default_rng(5)
+nV=nA+nL; nU=nV+2*nR; nl=2*nA+nL
+own=lambda u: u if u<nV else nV+(u-nV)//2
+low=lambda l: l//2 if l<2*nA else nA+l-2*nA
+def comps(edges,n):
+    p=list(range(n))
+    def f(a):
+        while p[a]!=a:p[a]=p[p[a]];a=p[a]
+        return a
+    for a,b in edges:p[f(a)]=f(b)
+    return [f(i) for i in range(n)]
+def good(c):
+    n=nV+nR;E=[(low(l),own(u)) for l,u in enumerate(c)]
+    if len(set(comps(E,n)))>1:return False
+    s=set(c);op=[own(u) for u in range(nU) if u not in s]
+    for k in range(len(E)):
+        r=comps(E[:k]+E[k+1:],n)
+        if set(r)-{r[o] for o in op}:return False
+    return True
+let="abcdefghijklmnopqrstuvwxyzABCDEFGHIJ"
+S3=list(itertools.permutations(range(3))); paths={}
+def val(c,A,R,L,comp=None):
+    s=set(c)
+    lo=[let[u] for u in c];op="".join(let[u] for u in range(nU) if u not in s)
+    sp=[let[i]+lo[2*i]+lo[2*i+1] for i in range(nA)]+[let[nA+i]+lo[2*nA+i] for i in range(nL)]+[let[nV+2*r]+let[nV+2*r+1] for r in range(nR)]
+    e=",".join(sp)+"->"+op; ops=[A]*nA+[L]*nL+[R]*nR
+    if (c) not in paths: paths[c]=np.einsum_path(e,*ops,optimize="greedy")[0]
+    X=np.einsum(e,*ops,optimize=paths[c])
+    if comp is None: return sum(X.transpose(p) for p in S3)
+    return sum(X[tuple(comp[i] for i in p)] for p in S3)
+N=3;A0=rng.normal(size=(N,)*3);A0=A0+A0.transpose(0,2,1);X=rng.normal(size=(N,N));R0=X@X.T/3+.2*np.eye(N);L0=rng.normal(size=(N,N))
+t0=time.time();found={};last=0
+for it in range(nsamp):
+    c=tuple(int(x) for x in rng.permutation(nU)[:nl])
+    if not good(c):continue
+    v=val(c,A0,R0,L0);k=tuple(float("%.8g"%x) for x in (v[0,1,2],v[0,0,1]));paths.pop(c,None)
+    if k not in found: found[k]=c;last=it
+    if time.time()-t0>60:break
+cl=list(found.values());K=len(cl);print(f"A^{nA} R^{nR} L^{nL}: joinings found {K}, last new one at sample {last} of {it+1}, {time.time()-t0:.0f}s",flush=True)
+rows=[]
+for c in cl:
+    # swirl labels: each lower slot and each upper index gets the swirl of its line; R line = one swirl
+    swU={};nxt=0
+    for u in range(nU):
+        if u<nV: swU[u]=nxt;nxt+=1
+        elif (u-nV)%2==0: swU[u]=swU[u+1]=nxt;nxt+=1
+    n=nxt; op=[u for u in range(nU) if u not in set(c)]
+    att={} 
+    for l,u in enumerate(c): att.setdefault(u,l)
+    # walk from an R line out through L's to an A slot or an open leg on both ends
+    done=False
+    for r in rng.permutation(nR):
+        lab={swU[nV+2*r]};ends=[]
+        for u in (nV+2*r,nV+2*r+1):
+            while True:
+                l=att.get(u)
+                if l is None: ends.append(("open",u));break
+                if l<2*nA: ends.append(("A",l//2));break
+                u=nA+l-2*nA;lab.add(swU[u])
+        if ends[0]!=ends[1] and not(ends[0][0]=="open"==ends[1][0]): done=True;break
+    assert done
+    A=np.zeros((n,)*3);L=np.zeros((n,n));Rn=np.diag(rng.uniform(.5,1.5,n)*rng.choice([1,1],n))
+    for i in range(nA):
+        t=(swU[i],swU[c[2*i]],swU[c[2*i+1]]);a=rng.normal(size=3)
+        if not (set(t)&lab): a[2]=-a[0]-a[1]
+        assert len(set(t))==3 and t[0] not in lab
+        for (o,p,q),x in (((t[0],t[1],t[2]),a[0]),((t[1],t[0],t[2]),a[1]),((t[2],t[0],t[1]),a[2])):
+            if o in lab: continue
+            A[o,p,q]+=x;A[o,q,p]+=x
+    for i in range(nL):
+        a,b=swU[nA+i],swU[c[2*nA+i]];L[a,b]+=rng.normal();L[b,a]+=rng.normal()
+    comp=[swU[u] for u in op];lab=list(lab)
+    # part linear in R_U
+    pts=np.arange(4.);w=np.linalg.inv(np.vander(pts,increasing=True))[1]
+    vals=np.zeros(K)
+    for x,ww in zip(pts,w):
+        Q=Rn.copy();Q[np.ix_(lab,lab)]*=x; vals+=ww*np.array([val(g,A,Q,L,comp) for g in cl])
+    rows.append(vals)
+    if time.time()-t0>165: print("stopped at row",len(rows));break
+M=np.array(rows);nz=abs(M)>1e-9*abs(M).max(axis=1,keepdims=True)
+Mn=M/np.linalg.norm(M,axis=1,keepdims=True);s=np.linalg.svd(Mn,compute_uv=False)
+print(f"rows {len(rows)}: rank {(s>1e-9*s[0]).sum()} of {K}; smallest kept/next {s[-1]/s[0]:.1e}; own joining nonzero in every row: {all(nz[i,i] for i in range(len(rows)))}; mean other joinings per row {nz.sum()/len(rows)-1:.1f}  {time.time()-t0:.0f}s")
