@@ -1,0 +1,37 @@
+"""march_run.py Re_tau dt T_memory T_end E0 Ubulk_start outfile [nv]   (Ubulk_start 0: the laminar mean)
+Start: Gaussian swirls, the same shape for every run, scaled to E0; no past.  Resumes from outfile.npz."""
+import sys, time, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp, mc, ma = load('walls'), load('compact'), load('march_common'), load('march')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+Re, dt, Tm, T, E0, Ub0 = map(float, sys.argv[1:7]); file = sys.argv[7]; nv = int(sys.argv[8]) if len(sys.argv) > 8 else 6
+assert Re < 100
+nu = 1 / Re
+net = walls.Net(1.0, 2.0, 2, 2, nv, nv, quarter=True); net.drop()
+blocks = [np.where(net.par == p)[0] for p in (1, -1)]
+C0 = [np.array([np.diag(np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.exp(-.02 * (ib % nv))) for k in range(net.K)]) + 0j for ib in blocks]
+f = E0 / sum(2 * np.real(np.einsum('k,kaa->', net.mult, c)) for c in C0); C0 = [c * f for c in C0]
+mean = mc.Mean(net, nu, dt)
+if Ub0 == 0: U0 = .5 * Re * (1 - net.yL ** 2)
+else: U0 = Ub0 * 9 / 8 * (1 - net.yL ** 8)             # a made-up flat profile with that bulk speed
+m = ma.March(net, cp.Compact(net, rows=12), nu, dt, int(round(Tm / dt)), mean=mean, U=mean.project(U0), C0=C0)
+log = file + '.txt'
+if os.path.exists(file + '.npz'): m.load(file + '.npz')
+else: open(log, 'w').write("Re_tau %g dt %g memory %g E0 %g start U_bulk %g net 2x2 nv %d (%d waves, %d motions)\n" % (Re, dt, Tm, E0, Ub0, nv, net.K, net.d))
+guard = RowGuard("pairs-between-walls-march")
+every = int(round(1 / dt)); t0 = time.time(); last = t0
+with guard.solve("plane", Re_tau=Re) as s:
+    ub = lambda: .5 * np.sum(net.wL * mean.values(m.Um)[0])
+    while m.n < int(round(T / dt)):
+        m.step()
+        if m.n % every == 0:
+            E = m.E(); low = m.lowest()
+            open(log, 'a').write("t %7.2f  E %.5g  U_bulk %.4f  lowest eigenvalue %.1e  %.0fs\n" % (m.n * dt, E, ub(), low, time.time() - t0))
+            if not np.isfinite(E) or E > 1e5: open(log, 'a').write("runs away\n"); break
+            if E < 1e-3 * E0: open(log, 'a').write("died: below a thousandth of the start\n"); break
+        if time.time() - last > 600: m.save(file + '.npz'); last = time.time()
+    m.save(file + '.npz')
+    s.result(Re_tau=Re, Re_b=ub() * Re)
+guard.close()

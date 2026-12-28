@@ -1,0 +1,81 @@
+"""M1 to M4 of page.md.  argument: a scratch directory"""
+import sys, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np, scipy.linalg as sl
+walls, cp, mc, ma = load('walls'), load('compact'), load('march_common'), load('march')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+scratch = sys.argv[1]
+
+
+class Off:
+    def sums(s, G, C): return [0 * x for x in G], [0 * x for x in C]
+
+
+net = walls.Net(1.0, 2.0, 1, 1, 4, 4, quarter=True)
+blocks = [np.where(net.par == p)[0] for p in (1, -1)]
+rng = np.random.default_rng(5)
+X = [rng.standard_normal((net.K, len(b), len(b))) / 4 for b in blocks]
+C0 = [np.einsum('kab,kcb->kac', x, x) + 0j for x in X]
+print("M1 exchange off.  held mean U = 3(1-y^2), nu .05: C(t,t), G(t,0) at t = 1 against expm")
+nu = .05; U = 3 * (1 - net.yL ** 2); dU = -6 * net.yL
+L = net.linear(U, dU, nu)
+m = ma.March(net, Off(), nu, .05, 40, U=(U, dU), C0=C0)
+for n in range(20): m.step()
+eg = max(np.abs(m.G[b][m.n % m.W, 0, k] - sl.expm(L[k][np.ix_(ib, ib)])).max() for b, ib in enumerate(blocks) for k in range(net.K))
+ec = max(np.abs(m.now()[b][k] - sl.expm(L[k][np.ix_(ib, ib)]) @ C0[b][k] @ sl.expm(L[k][np.ix_(ib, ib)]).conj().T).max() for b, ib in enumerate(blocks) for k in range(net.K))
+print("   G %.1e  C %.1e" % (eg, ec))
+print("   free mean: against the same equations by a very small step (Runge-Kutta), t = 1")
+
+
+def exact(dt):
+    a = [c.copy() for c in C0]; mean = mc.Mean(net, nu, dt); Um = mean.project(3 * (1 - net.yL ** 2))
+
+    def rates(C, Um):
+        U, dU = mean.values(Um); L = net.linear(U, dU, nu)
+        uv = 2 * np.real(sum(np.einsum('k,kma,kmn,kna->a', net.mult, net.phiL[:, 0][:, ib], c, net.phiL[:, 1][:, ib].conj(), optimize=True) for c, ib in zip(C, blocks)))
+        dC = [np.array([L[k][np.ix_(ib, ib)] @ c[k] + c[k] @ L[k][np.ix_(ib, ib)].conj().T for k in range(net.K)]) for c, ib in zip(C, blocks)]
+        K_ = (mean.dchi * net.wL[:, None]).T @ mean.dchi
+        return dC, np.linalg.solve(mean.M, mean.chi.T @ net.wL + mean.dchi.T @ (net.wL * uv) - nu * K_ @ Um)
+    for n in range(int(round(1 / dt))):
+        k1 = rates(a, Um); k2 = rates([x + .5 * dt * y for x, y in zip(a, k1[0])], Um + .5 * dt * k1[1])
+        k3 = rates([x + .5 * dt * y for x, y in zip(a, k2[0])], Um + .5 * dt * k2[1]); k4 = rates([x + dt * y for x, y in zip(a, k3[0])], Um + dt * k3[1])
+        a = [x + dt / 6 * (p + 2 * q + 2 * r + w) for x, p, q, r, w in zip(a, k1[0], k2[0], k3[0], k4[0])]
+        Um = Um + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+    return a, mean.values(Um)[0]
+
+
+ref = exact(.0002)
+last = None
+for dt in (.05, .025, .0125):
+    mean = mc.Mean(net, nu, dt)
+    m = ma.March(net, Off(), nu, dt, 4, mean=mean, U=mean.project(3 * (1 - net.yL ** 2)), C0=C0)
+    for n in range(int(round(1 / dt))): m.step()
+    e = max(np.abs(x - y).max() for x, y in zip(m.now(), ref[0])) / max(np.abs(y).max() for y in ref[0]), np.abs(mean.values(m.Um)[0] - ref[1]).max() / np.abs(ref[1]).max()
+    print("   dt %.4f: C %.1e  U %.1e" % ((dt,) + e) + ("   ratios %.1f %.1f" % (last[0] / e[0], last[1] / e[1]) if last else "")); last = e
+
+print("M2 stirred, held mean: march against the steady solve, same net and ages")
+nu = .1; U = 1.0 * (1 - net.yL ** 2); dU = -2 * net.yL
+Q = np.array([.4 * np.eye(net.d)] * net.K, complex)
+R = cp.Wall(net, cp.Compact(net), nu, U, dU, da=.05, nage=200, nfft=1023, Q=Q, q=1.0)
+g, c, info = R.solve(tol=1e-8, itmax=200, free_mean=False)
+print("   steady: %d turns, E %.6f, exchange raises or lowers E from the linear %.6f" % (info['it'], R.E(c), R.E(R.start()[1])))
+zero = [0 * x for x in C0]
+for dt, M in ((.1, 60), (.05, 120), (.05, 200)):
+    m = ma.March(net, cp.Compact(net), nu, dt, M, U=(U, dU), C0=zero, Q=Q)
+    for n in range(int(round(20 / dt))): m.step()
+    print("   dt %.3f, memory %4.1f: E at t = 20: %.6f  (%+.2e from steady)  lowest eigenvalue %.1e" % (dt, dt * M, m.E(), m.E() / R.E(c) - 1, m.lowest()))
+
+print("M4 resume")
+file = os.path.join(scratch, 'march_resume.npz')
+nu = .1
+out = []
+for plan in ((30,), (17, 30)):
+    for stop in plan:
+        mean = mc.Mean(net, nu, .05)
+        m = ma.March(net, cp.Compact(net), nu, .05, 12, mean=mean, U=mean.project(1 - net.yL ** 2), C0=C0)
+        if len(plan) > 1 and stop == 30: m.load(file)
+        while m.n < stop: m.step()
+        if stop < 30: m.save(file)
+    out.append((m.G[0], m.C[0], m.C[1], m.Um))
+print("   through against resumed: %s" % ("bit-identical" if all(np.array_equal(a, b) for a, b in zip(*out)) else "DIFFER"))

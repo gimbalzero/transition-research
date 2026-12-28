@@ -1,5 +1,5 @@
 # Pairs between two walls: the program (Wulfhild)
-**Status (28 December, 17:50 UTC):** step 1 done and reported (66af1f8). Now: the same pair equations marched in real time (Ada's suggestion). Lines first, then code; first live-or-die runs expected by about 19:30 UTC. Odd: the steady equations turn near-singular at very low swirl energy (step 2 below).
+**Status (28 December, 18:45 UTC):** march in real time built and checked (M1, M2, M4). At Re_tau 60 four starts hold turbulence (all heading to the same state by t = 25). Running to t = 60, then halved step and doubled memory (M5): expected by about 20:30 UTC.
 
 **HINT: one hand, unjudged. A tool: no physics claim, no comparison with any flow.** Branch `claude/pairs-between-walls`.
 

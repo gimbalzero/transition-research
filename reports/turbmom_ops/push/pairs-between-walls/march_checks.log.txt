@@ -1,0 +1,13 @@
+M1 exchange off.  held mean U = 3(1-y^2), nu .05: C(t,t), G(t,0) at t = 1 against expm
+   G 7.8e-16  C 3.3e-16
+   free mean: against the same equations by a very small step (Runge-Kutta), t = 1
+   dt 0.0500: C 6.9e-04  U 2.2e-04
+   dt 0.0250: C 1.7e-04  U 5.6e-05   ratios 4.0 4.0
+   dt 0.0125: C 4.3e-05  U 1.4e-05   ratios 4.0 4.0
+M2 stirred, held mean: march against the steady solve, same net and ages
+   steady: 59 turns, E 7.305669, exchange raises or lowers E from the linear 7.782350
+   dt 0.100, memory  6.0: E at t = 20: 7.428421  (+1.68e-02 from steady)  lowest eigenvalue 6.5e-02
+   dt 0.050, memory  6.0: E at t = 20: 7.341697  (+4.93e-03 from steady)  lowest eigenvalue 5.7e-02
+   dt 0.050, memory 10.0: E at t = 20: 7.341697  (+4.93e-03 from steady)  lowest eigenvalue 5.7e-02
+M4 resume
+   through against resumed: bit-identical

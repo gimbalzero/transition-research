@@ -1,0 +1,11 @@
+   died
+Re 40 net 2x2 nv 6 seed 1: 12 half-plane waves; last third: E mean 0 (min 0)  U_bulk 0.000, laminar 13.333   5s
+   died
+Re 40 net 2x2 nv 6 seed 2: 12 half-plane waves; last third: E mean 0 (min 0)  U_bulk 0.000, laminar 13.333   30s
+   runs away
+   runs away
+Re 90 net 2x2 nv 8 seed 1: 12 half-plane waves; last third: E mean 0 (min 0)  U_bulk 0.000, laminar 30.000   0s
+Re 60 net 2x2 nv 6 seed 1: 12 half-plane waves; last third: E mean 6.45 (min 4.17)  U_bulk 11.029, laminar 20.000   60s
+Re 60 net 2x2 nv 6 seed 2: 12 half-plane waves; last third: E mean 6.73 (min 3.11)  U_bulk 11.012, laminar 20.000   68s
+Re 60 net 2x2 nv 8 seed 1: 12 half-plane waves; last third: E mean 6.08 (min 4.14)  U_bulk 11.420, laminar 20.000   63s
+Re 60 net 2x3 nv 8 seed 1: 17 half-plane waves; last third: E mean 5.52 (min 3.9)  U_bulk 10.955, laminar 20.000   75s

@@ -1,0 +1,59 @@
+"""CONTROL: the exact equations on the same waves and motions (truncated, no closure), marched with the mean answering.
+No statistics assumed; one realisation a start.  exact_march.py Re_tau Mx Mz nv T seed [E0]"""
+import sys, time
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np, scipy.linalg as sl
+walls, mc = load('walls'), load('march_common')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+Re = float(sys.argv[1]); Mx, Mz, nv = map(int, sys.argv[2:5]); T = float(sys.argv[5]); seed = int(sys.argv[6])
+E0 = float(sys.argv[7]) if len(sys.argv) > 7 else 10.0
+nu = 1 / Re; dt = .01; assert Re < 100
+net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv)
+K, d = net.K, net.d
+# all couplings as one list of (k, p, q) over signed waves, k in the half plane
+A = []
+for k in range(K):
+    i, j = net.hv[k]
+    for p, (i1, j1) in enumerate(net.sig):
+        q = net.at.get((i - i1, j - j1))
+        if q is not None: A.append((k, p, q, net.tensor(k, p, q)))
+ks = np.array([x[0] for x in A]); ps = np.array([x[1] for x in A]); qs = np.array([x[2] for x in A]); At = np.array([x[3] for x in A])
+start_of = np.searchsorted(ks, np.arange(K))
+
+
+def nonlinear(a):
+    s = np.concatenate([a, a.conj()])
+    X = np.einsum('mnbc,mc->mnb', At, s[qs], optimize=True)
+    return np.add.reduceat(np.einsum('mnb,mb->mn', X, s[ps], optimize=True), start_of)
+
+
+mean = mc.Mean(net, nu, dt)
+phi = net.phiL
+uv_of = lambda a: 2 * np.real(np.einsum('kma,km,kna,kn->a', phi[:, 0], a, phi[:, 1].conj(), a.conj(), optimize=True))
+rng = np.random.default_rng(seed)
+a = (rng.standard_normal((K, d)) + 1j * rng.standard_normal((K, d))) * np.exp(-.02 * np.arange(d) % nv)[None]
+a *= np.sqrt(E0 / (2 * np.sum(np.abs(a) ** 2)))
+Um = mean.project(.5 * Re * (1 - net.yL ** 2))
+guard = RowGuard("pairs-between-walls-march-exact")
+t0 = time.time(); out = []
+with guard.solve("plane", Re_tau=Re) as s:
+    for n in range(int(round(T / dt)) + 1):
+        U, dU = mean.values(Um)
+        if n % 10 == 0:                                         # the linear operator follows the mean (every 0.1)
+            E_ = [sl.expm(L * dt) for L in net.linear(U, dU, nu)]; Ex = np.array(E_)
+        E = 2 * np.sum(np.abs(a) ** 2); uv = uv_of(a)
+        if n % 500 == 0:
+            ub = .5 * np.sum(net.wL * U); out.append((n * dt, E, ub))
+            print("   t %6.1f  E %.4g  U_bulk %.3f" % (n * dt, E, ub), flush=True)
+        if not np.isfinite(E) or E > 1e5: print("   runs away"); break
+        if E < 1e-6 * E0: print("   died"); break
+        N0 = nonlinear(a); Ea = np.einsum('kij,kj->ki', Ex, a)
+        a1 = Ea + dt * np.einsum('kij,kj->ki', Ex, N0)
+        a = Ea + .5 * dt * (np.einsum('kij,kj->ki', Ex, N0) + nonlinear(a1))
+        Um = mean.step(Um, uv, uv_of(a))
+    ub = .5 * np.sum(net.wL * mean.values(Um)[0]); s.result(Re_tau=Re, Re_b=ub * Re)
+tail = [e for t, e, u in out if t > 2 * T / 3]; ubs = [u for t, e, u in out if t > 2 * T / 3]
+print("Re %g net %dx%d nv %d seed %d: %d half-plane waves; last third: E mean %.3g (min %.3g)  U_bulk %.3f, laminar %.3f   %.0fs" % (
+      Re, Mx, Mz, nv, seed, K, np.mean(tail) if tail else 0, min(tail) if tail else 0, np.mean(ubs) if ubs else 0, Re / 3, time.time() - t0))
+guard.close()
