@@ -8,7 +8,7 @@ The pair closure on its own two-time average, with nothing fitted, (1) gives 5 t
 | | Route | Who |
 |---|---|---|
 | 1 | **Dressed coupling:** the rule "being carried does no harm" writes the three-swirl coupling from pairs alone | Ingrith |
-| 2 | **The dropped term:** the first term pairs leave out (crossed, ring), worked out on the pair solution with nothing chosen | Radegund |
+| 2 | **The dropped term:** the first term pairs leave out (crossed, ring), worked out on the pair solution with nothing chosen | Herrad |
 | 3 | **Average last:** solve the pairs inside each ride *and stretch* the larger swirls can give, then average over them, their law taken from the solution itself | Theodrada |
 
 They don't read each other's pages before all three are handed in. Each may refuse its route with a reason; a clean "it can't, because" counts as a result.
