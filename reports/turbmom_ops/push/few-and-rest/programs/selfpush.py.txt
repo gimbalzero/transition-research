@@ -1,0 +1,27 @@
+"""Rotraud: on the TRUE model flow (free-slip, Irmlind's net), how strong is the rest's push on itself against its viscosity, border by border?
+Line written before running: if self push / viscosity < 0.3 at the settling border N_q, 'settled' and 'small' coincide and my objection falls; > 1: they don't.
+No candidate is solved here. Screen-grade, one start."""
+import sys,time,numpy as np
+sys.argv=['run.py','none']+sys.argv[1:]
+exec(open('run.py').read().split("if __name__=='__main__' and mode=='rank'")[0])
+cuts=[int(x) for x in sys.argv[7:]]
+t0=time.time();a=spin();assert alive(a)
+fo=[followed({}, 'B%d'%c) for c in cuts];A=np.zeros((len(cuts),9));m=0
+ip=lambda x,y:(s.wt*(x.conj()*y).real.sum(-4)).sum()
+uv=lambda x:(s.wt*(x[0].conj()*1j*0+0)).sum()
+for i in range(int(T)*per):
+    a=s.step(a,h)
+    if (i+1)%(2*per)==0:
+        m+=1;tot=None
+        for j,f in enumerate(fo):
+            p=a*~f;q=a*f;Pp=s.phys(p);Pq=s.phys(q)
+            S=s.back(s.cross(Pp,Pp))*~f;D=s.back(s.cross(Pq,Pq))*~f
+            X=s.back([u+v for u,v in zip(s.cross(Pp,Pq),s.cross(Pq,Pp))])*~f
+            V=s.nu*s.k2*p
+            A[j]+=[s.norm2(S),s.norm2(X),s.norm2(D),s.norm2(V),ip(p,S),ip(p,X),ip(p,D),ip(p,V),s.norm2(p*swirl)/s.norm2(a*swirl)]
+A/=m
+print('# Re %g K %g seed %d T %g dt %g, all numbers %d, wall %.0f s'%(Re,K,seed,T,h,s.ndof,time.time()-t0))
+print('# N followed | border |k| | rms self push/viscosity | rms cross push/visc | rms drive/visc | energy to rest: self, cross, drive, per rest viscous loss | rest share of swirl energy | number share')
+for j,f in enumerate(fo):
+    r=A[j];n=int((f*s.dof).sum())
+    print('%6d %6.2f  %7.2f %7.2f %7.2f   %+.3f %+.3f %+.3f   %.3f  %.3f'%(n,np.sqrt((s.k2*f).max()),*np.sqrt(r[:3]/r[3]),*(r[4:7]/r[7]),r[8],n/s.ndof))

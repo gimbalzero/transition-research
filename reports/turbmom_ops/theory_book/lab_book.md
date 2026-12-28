@@ -2175,3 +2175,20 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** B's rule for how a trio's disturbance is remembered, as a whole. My reading "the exact flow itself can jump": only a steep rise is shown.
 **What it taught.** (1) A rival has to be checked as hard as the form it judges. (2) The form line must say beforehand what an answer found off the path counts for.
 (`judge/push_real_waves_audit.md`)
+
+## Ruling on the demands at strong exchange (Theudelinde, judge, 28 December 2026)
+**Question.** Does T(1 + g(x)), x = T²/R3, keep every exact demand, so that a function stays free?
+**Reasoning.** Two copies of a trio, each pair of twins turned by 45 degrees, are again a net of the same kind, with x halved: one flow, two answers, unless g = 0. For an unstirred swirl x stays of order one at weak exchange, so T is wrong at leading order. A fast swirl hung on any trio, with its stirring varied, forces g = 0 on the whole reachable range.
+**Outcome.** *Judged.* The counterexample is dead. Whether the demands fix the closure is open. (1) to (5) sound with limits.
+**What broke.** "Demands sieve, they don't build", as a finding. My own report of it to the owner as an answer.
+**What it taught.** A closure is one rule for all nets. The strongest demands are relations between nets: copies, turned bases, an added swirl. Nobody had used them together.
+(`judge/push_strong_side_derivation.md`)
+
+## Follow the few, average the settled (Rotraud, 28 December 2026)
+**Question.** Can the swirls that carry be followed whole, and what they settle be treated by averages given their history, with the border as a numerical limit?
+**Reasoning.** Given q's history and lambda < 0, dC/dt = L C + C L^H + ... leaves C = 0. The mean of the rest then obeys the rest's full equation. A drain and a random force need part of the history forgotten.
+**Outcome.** No joint that saves work without becoming LES. In the true model flow the rest's self-push over viscosity is .95 to 1.5 at the settling border, and falls to about .3 at twice the wave number.
+**Label.** HINT, one hand, unjudged; numbers screen-grade.
+**What broke.** "Settled, so averages will do." Also "a limit makes the choices harmless, so the theory is sound": any stand-in has the same limit.
+**What it taught.** (1) Settled and small are two borders. (2) Averages given the whole history cost more than the motion itself. (3) A border that must follow the smallest swirls grows with speed almost like a full simulation.
+(`push/few-and-rest/page.md`)

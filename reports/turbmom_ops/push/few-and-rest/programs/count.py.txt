@@ -1,0 +1,17 @@
+"""Counts for a channel, plane 2 pi x pi half-gaps, 50 h/u_tau, Severin's operation count (530 per point and stage, 3 stages, .25 wall units, 1e9/s). Cost only; eta+ = max(1.5,(.4 y+)^.25) is a textbook size estimate, enters no equation."""
+import numpy as np
+def pts(Re,c):   # waves with k eta < c, per velocity component: V k^3/(6 pi^2)
+    y=np.linspace(0,Re,400001);eta=np.maximum(1.5,(.4*np.maximum(y,1e-9))**.25)
+    return 2*np.pi*Re*np.pi*Re*2*np.trapezoid((c/eta)**3,y)/(6*np.pi**2)
+def hours(N,Re,dt=.25): return N*50*Re/dt*3*530/1e9/3600
+print("Re  what                            numbers per component   core h (same step .25)   core h (step 1)")
+for Re in(180,1000,5000):
+    n={'full, k eta<1.5':pts(Re,1.5),'followed, k eta<.2 (settled)':pts(Re,.2),'  border x1.5':pts(Re,.3),'  border x2.25':pts(Re,.45),'followed, k eta<1 (small)':pts(Re,1.)}
+    n['followed, along-stream cut 130+']=pts(Re,1.5)*min(1,2*(2*np.pi/130)/(2*1.5/1.5))
+    for k,v in n.items():print('%5d %-34s %.2e   %9.3g   %9.3g'%(Re,k,v,hours(v,Re),hours(v,Re,1.)))
+    f=pts(Re,1.5);print('      pair averages of the rest given q: %.1e numbers, %.1e TB'%((2*f)**2/2,(2*f)**2/2*8/1e12))
+    print('      rest numbers per followed number: %.0f'%(f/pts(Re,.2)))
+for a in(180,1000):print('growth power of full cost from %d to 5000: %.2f'%(a,np.log(hours(pts(5000,1.5),5000)/hours(pts(a,1.5),a))/np.log(5000/a)))
+print("Irmlind's counts, Re 400 to 900: followed ~Re^%.2f, N_99 ~Re^%.2f"%(np.log(122/58)/np.log(2.25),np.log(12010/3770)/np.log(2.25)))
+print("local Reynolds number of a swirl, (k eta)^(-4/3), at k eta = .2, .5, 1, 1.5:",[round(k**(-4/3),2) for k in(.2,.5,1,1.5)])
+print("time for the rest's start to fade to 1%% at lambda=-.0121,-.0166,-.0147: %s units"%[round(np.log(100)/x) for x in(.0121,.0166,.0147)])

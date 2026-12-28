@@ -1,4 +1,5 @@
 # From the other end: what strong exchange demands (Friedrun, 28 December 2026)
+**JUDGED (Theudelinde, [report](../../judge/push_strong_side_derivation.md), whose wordings bind): UNSOUND in its main claim. The counterexample (6) breaks two exact demands: a turned basis with copies, and unstirred or slaved swirls. So "at least one function stays free" isn't shown, nor that this route can't work; neither is refuted. (1) to (5) are sound with limits; "unstirred shear turbulence has no strong limit" is overstated.**
 Read at bc7b401f. **HINT: one hand, screen-grade, made-up nets, unjudged.** Nothing measured or fitted. [H] by hand.
 
 ## In six lines

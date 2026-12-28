@@ -1,0 +1,45 @@
+"""Does T(1+g(x)) keep the demands? Exact settled moments of one trio (linear ladder, cut at degree M), du_i=c A_i u_j u_k - d_i u_i + noise 2q_i."""
+import numpy as np, itertools
+from scipy.sparse import lil_matrix
+from scipy.sparse.linalg import spsolve
+A=np.array([1.,.6,-1.6])
+def trio(c,d,q,M=14):
+    # parity: moments with exponents all of the same parity only
+    ms=[m for m in itertools.product(range(M+1),repeat=3) if 0<sum(m)<=M and len({k%2 for k in m})==1]
+    ix={m:i for i,m in enumerate(ms)}; B=lil_matrix((len(ms),)*2); s=np.zeros(len(ms))
+    for m,r in ix.items():
+        for i in range(3):
+            if not m[i]: continue
+            B[r,r]+=d[i]*m[i]
+            t=list(m); t[i]-=1; t[(i+1)%3]+=1; t[(i+2)%3]+=1; t=tuple(t)
+            if t in ix: B[r,ix[t]]-=c*A[i]*m[i]
+            if m[i]>1:
+                t=list(m); t[i]-=2; t=tuple(t)
+                if sum(t)==0: s[r]+=q[i]*m[i]*(m[i]-1)
+                else: B[r,ix[t]]-=q[i]*m[i]*(m[i]-1)
+    y=spsolve(B.tocsc(),s); return np.array([y[ix[(2,0,0)]],y[ix[(0,2,0)]],y[ix[(0,0,2)]]]),y[ix[(1,1,1)]]
+print("1. unstirred swirl 1, weak exchange: x against d1/(d1+d2+d3)")
+for d in ([1.,1.,1.],[4.,1.,1.],[.3,1.,2.]):
+    for c in (.1,.02,.005):
+        R,T=trio(c,d,[0,1.,1.]); print(d,c,"x=%.5f"%(T*T/R.prod()),"limit %.5f"%(d[0]/sum(d)),"T d-sum/(cA R2R3)=%.5f"%(T*sum(d)/(c*A[0]*R[1]*R[2])))
+print("   stirred, same c: ",[ "%.2e"%(lambda r:r[1]**2/r[0].prod())(trio(c,[1.,1,1],[1.,1,1])) for c in (.1,.02,.005)])
+print("2. swirl 1 fast (d=200), stirring of it varied, c=.3: T stays, x moves")
+for q in (0,1e-4,1e-3,1e-2,.1):
+    R,T=trio(.3,[200.,1.,1.5],[q,1.,1.5]); print("q1=%.0e T=%.6e x=%.5f R1=%.3e"%(q,T,T*T/R.prod(),R[0]))
+print("3. two copies of a trio, each pair of twins turned by 45 deg")
+R,T=trio(.6,[1.,.7,1.4],[2.,.3,1.]); x=T*T/R.prod()
+N=400000; rg=np.random.default_rng(1)
+# field check: rotated field has four trios, coupling A/sqrt2, legs distinct, sum zero
+u=rg.normal(size=(6,5)); r=2**-.5; O=np.array([[r,r],[r,-r]])
+tr=lambda v:np.array([v[i]*1 for i in range(6)])
+def n0(u): k,p,q,K,P,Q=u; return np.array([A[0]*p*q,A[1]*k*q,A[2]*k*p,A[0]*P*Q,A[1]*K*Q,A[2]*K*P])
+def rot(u): return np.concatenate([r*(u[:3]+u[3:]),r*(u[:3]-u[3:])])
+def n1(v):
+    o=np.zeros_like(v)
+    for a,b,c in ((0,1,2),(0,4,5),(3,1,5),(3,4,2)):
+        o[a]+=r*A[0]*v[b]*v[c]; o[b]+=r*A[1]*v[a]*v[c]; o[c]+=r*A[2]*v[a]*v[b]
+    return o
+print("field in turned basis = four trios of A/sqrt2: err %.1e"%np.abs(rot(n0(u))-n1(rot(u))).max())
+for n in (1,3):
+    g=lambda x:x**n
+    print("g=x^%d x=%.4f; exchange into swirl 1 of T^g: own basis %.6f, turned basis %.6f, exact %.6f"%(n,x,A[0]*T*(1+g(x)),2*r*A[0]*r*T*(1+g(x/2)),A[0]*T))

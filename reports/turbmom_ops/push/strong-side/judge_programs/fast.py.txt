@@ -1,0 +1,48 @@
+"""Form B for a kept trio (0,1,2) whose legs each feel a pair of fast stirred swirls; against elimination. B: N Theta + f Theta^2 =1 (matrix, trios), T=c Theta S in units of R3^1/2."""
+import numpy as np, itertools
+from scipy.linalg import sqrtm
+def run(D,F,n0=1e-3,cs=.01):
+    # losses: kept n0, fast D; coupling fast strength so that loss F each
+    n=9; tr=[(0,1,2),(0,3,4),(1,5,6),(2,7,8)]
+    al=np.sqrt(F*2*D/2.)  # leg loss: g*(gs+gs')/(2D) R=1 with g=-(gs+gs'); g^2/(2D)=F/..; computed below
+    A=[np.array([1,.6,-1.6])*cs]+[np.array([1.,-.5,-.5])*al]*3
+    d=np.array([n0]*3+[D]*6); R=np.array([1.,1.3,.8]+[1.]*6)
+    x,w=np.polynomial.hermite_e.hermegauss(5)
+    # Gaussian averages by Wick: polynomials as dict of exponents
+    def nl(i):
+        o=[]
+        for t,a in zip(tr,A):
+            if i in t: j=t.index(i); o.append((a[j],[t[(j+1)%3],t[(j+2)%3]]))
+        return o
+    def av(l):
+        r=1.
+        for i in set(l):
+            m=l.count(i)
+            if m%2: return 0.
+            r*=R[i]**(m//2)*{2:1,4:3,6:15}[m]
+        return r
+    Y=[[(a,p+[k for k in t if k!=i]) for i in t for a,p in nl(i)] for t in tr]
+    m=len(tr); Phi=np.zeros((m,m))
+    # subtract part along pairs: he_i=(u_i^2/R_i-1)/sqrt2 and mean
+    def dot(P,Q): return sum(a*b*av(p+q) for a,p in P for b,q in Q)
+    def pr(P,i): return sum(a*(av(p+[i,i])/R[i]-av(p)) for a,p in P)/2**.5
+    def me(P): return sum(a*av(p) for a,p in P)
+    X=[[(1.,list(t))] for t in tr]; R3=np.array([R[list(t)].prod() for t in tr])
+    b=np.array([sum(a[j]/R[t[j]] for j in range(3)) for t,a in zip(tr,A)])
+    for s in range(m):
+        for t in range(m):
+            v=dot(Y[s],Y[t])-me(Y[s])*me(Y[t])-sum(pr(Y[s],i)*pr(Y[t],i) for i in range(n))
+            # less <Y_s X_t (b.X)>
+            v-=sum(a*b[k]*av(p+list(tr[t])+list(tr[k])) for a,p in Y[s] for k in range(m))
+            Phi[s,t]=v
+    f=Phi/np.sqrt(np.outer(R3,R3)); N=np.diag([d[list(t)].sum() for t in tr])
+    Th=np.eye(m)/np.diag(N)
+    for _ in range(20000):
+        new=np.linalg.inv(N+f@Th); 
+        if np.abs(new-Th).max()<1e-13*np.abs(new).max(): break
+        Th=.5*(Th+new)
+    S=R3*b; TB=(np.sqrt(R3)*(Th@(S/np.sqrt(R3))))[0]
+    loss=sum(-a[0]*(a[1]*R[t[2]]+a[2]*R[t[1]])/(2*D+n0) for t,a in zip(tr[1:],A[1:])) # sum over legs
+    return S[0]/TB, 3*n0+loss, f[0,0]
+for D in (1,10,100,1000):
+    rB,rE,f=run(float(D),.1); print("fast loss D=%5d  B's rate %.4f  exact(eliminated) %.4f  B/exact %.2f   1/(tau sqrt f)=%.2f"%(D,rB,rE,rB/rE,2*D/np.sqrt(f)))

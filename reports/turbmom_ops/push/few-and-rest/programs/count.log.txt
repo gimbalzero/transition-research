@@ -1,0 +1,30 @@
+Re  what                            numbers per component   core h (same step .25)   core h (step 1)
+  180 full, k eta<1.5                    1.30e+06        20.7        5.18
+  180 followed, k eta<.2 (settled)       3.09e+03      0.0491      0.0123
+  180   border x1.5                      1.04e+04       0.166      0.0414
+  180   border x2.25                     3.52e+04        0.56        0.14
+  180 followed, k eta<1 (small)          3.86e+05        6.14        1.54
+  180 followed, along-stream cut 130+    6.30e+04           1        0.25
+      pair averages of the rest given q: 3.4e+12 numbers, 2.7e+01 TB
+      rest numbers per followed number: 422
+ 1000 full, k eta<1.5                    7.53e+07    6.65e+03    1.66e+03
+ 1000 followed, k eta<.2 (settled)       1.79e+05        15.8        3.94
+ 1000   border x1.5                      6.02e+05        53.2        13.3
+ 1000   border x2.25                     2.03e+06         180        44.9
+ 1000 followed, k eta<1 (small)          2.23e+07    1.97e+03         493
+ 1000 followed, along-stream cut 130+    3.64e+06         322        80.4
+      pair averages of the rest given q: 1.1e+16 numbers, 9.1e+04 TB
+      rest numbers per followed number: 422
+ 5000 full, k eta<1.5                    3.13e+09    1.38e+06    3.45e+05
+ 5000 followed, k eta<.2 (settled)       7.42e+06    3.28e+03         819
+ 5000   border x1.5                      2.50e+07    1.11e+04    2.76e+03
+ 5000   border x2.25                     8.45e+07    3.73e+04    9.33e+03
+ 5000 followed, k eta<1 (small)          9.27e+08    4.09e+05    1.02e+05
+ 5000 followed, along-stream cut 130+    1.51e+08    6.68e+04    1.67e+04
+      pair averages of the rest given q: 2.0e+19 numbers, 1.6e+08 TB
+      rest numbers per followed number: 422
+growth power of full cost from 180 to 5000: 3.34
+growth power of full cost from 1000 to 5000: 3.32
+Irmlind's counts, Re 400 to 900: followed ~Re^0.92, N_99 ~Re^1.43
+local Reynolds number of a swirl, (k eta)^(-4/3), at k eta = .2, .5, 1, 1.5: [8.55, 2.52, 1.0, 0.58]
+time for the rest's start to fade to 1% at lambda=-.0121,-.0166,-.0147: [381, 277, 313] units
