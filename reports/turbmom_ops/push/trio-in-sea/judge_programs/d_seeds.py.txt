@@ -1,0 +1,8 @@
+import sys,numpy as np
+exec(open('six.py').read().split("if __name__")[0])
+from truth import truth
+np.set_printoptions(precision=4,suppress=True,linewidth=160)
+s,c=int(sys.argv[1]),float(sys.argv[2]);A,n,F=case(s);T,se,E=truth(s,c)
+R=[draw(A,n,F,c,lift=1,run=150/n.min(),burn=10/n.min(),seed=100+k,nc=nc) for nc in (512,2048) for k in range(3 if nc==512 else 1)]
+print('net',s,'c',c,'exact',T)
+for r,l in zip(R,('512','512','512','2048')): print('  copies',l,'T',r[1],'+-',r[3],'miss %.1f%%'%missT(A,r[1],T),'E %.1f%%'%(100*abs(r[0]-E).sum()/E.sum()))

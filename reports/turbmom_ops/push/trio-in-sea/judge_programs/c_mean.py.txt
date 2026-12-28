@@ -1,0 +1,11 @@
+# mean of three nudged threads and of the whole X_ijk, source trio 0, at strong exchange: in the flow itself (mode 1), in N's kind of sea (mode 0)
+from sea import *
+s,c,mode,h,nt=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]);A,n,F=case(s)
+from truth import truth
+T,se,E=truth(s,c);r=n
+if mode==0:
+    from threads import selfsea
+    C,neg=selfsea(A,n,c,E,160,.04,np.random.default_rng(3));r=1/(((C[1:]+C[:-1])/2).sum(0)*.02/E);print('clipped share of sea spectrum',neg.round(4),'times',(1/r).round(3))
+for K in [int(x) for x in sys.argv[6:]]:
+    t0=time.time();o=march(K,mode,TR[0],c,A,n,E,F,r,h,nt);j=np.arange(0,nt+1,nt//8)
+    print('net',s,'c',c,['N sea','flow itself'][mode],'K',K,'to age',h*nt,'| threads',' '.join('%.2g'%x for x in np.linalg.norm(o[j,:,0],axis=1)),'| whole',' '.join('%.2g'%x for x in np.linalg.norm(o[j,:,1],axis=1)),'%.0fs'%(time.time()-t0),flush=True)

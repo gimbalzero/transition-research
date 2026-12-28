@@ -1,0 +1,20 @@
+from pr import *
+from pilot import run
+import time,sys
+def rd(o): r=o.mean(0);return (r+r.conj().transpose(0,2,1))/2
+def cell(name,nu,q,Om,N,starts=(1,2),da=.05):
+    n=make(1,1,nu,1.,q);o=run(n,.01 if q==0 else .02,200,12000,2,5,.2,'q%g'%nu);Rx=rd(o[0]);We=o[1].mean(0)
+    hx=0
+    for V in (0.,Om):
+     for st in (starts if V==0 else (1,)):
+        s=Pr(n,da=da,nk=256,N=N,V=V);t=time.time()
+        dec=np.exp(-(1. if st==1 else 2.)*Om*s.t)[None,:,None,None]
+        G=s.Gr*dec;C=np.einsum('kaij,kjl->kail',G,Rx) if st==1 else Rx[:,None]*dec
+        for mix in (.2,.4):
+            G,C,Qo=s.solve(R=Rx,G=G,C=C,it=60 if mix==.2 else 60,mix=mix,tol=1e-6)
+            if not s.d<1: break
+        h=s.rows(G,C);bw=np.zeros(6);np.add.at(bw,n.P[:,0],h);we=2*np.einsum('kaa->k',We).real
+        ev=np.array([np.linalg.eigvalsh(x) for x in Qo])
+        print(name,'V',round(V,2),'start',st,'d %.1e it %d early %.1e'%(s.d,s.it,s.early),'C(0)-R %.0e'%abs(C[:,0]-Rx).max(),'\n  Q_out eig min',np.round(ev[:,0],4),'max',np.round(ev[:,2],4),'true q',q,'\n  negative share of C spectrum by wave',np.round(s.negarea,4),'\n  exchange pairs',np.round(bw,4),'exact',np.round(we,4),'uv',round(uv(n,Rx),3),'%.0fs'%(time.time()-t),flush=True)
+if sys.argv[1]=='S6': cell('S6',.03,.002,.89,4096)
+else: cell('U1',.015,0.,2.02,8192,starts=(1,))

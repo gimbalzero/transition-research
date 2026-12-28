@@ -1,4 +1,5 @@
 # One trio whole, in a passive sea (Swintha, 28 December 2026)
+**JUDGED (Rikarda, [report](../../judge/push_trio_in_sea_derivation.md), whose wordings bind): (1) to (5) are sound with limits, checked without draws up to c = 1. N, T and K are hints, not ready to freeze. Unsound as worded: "the answer needs no new choice" (the Gaussian start is one, and N adds three), the reason given for N's runaway, "energy kept in every copy" (it is kept in each tied trio and in the sum over copies). T is no better than form B on the made-up nets and no better than pairs on the sets with six wave trios.**
 Read at 83e8e8a5. **HINT: one hand, screen-grade, small nets, unjudged.** Nothing measured or fitted; every form tried is here.
 
 ## In six lines

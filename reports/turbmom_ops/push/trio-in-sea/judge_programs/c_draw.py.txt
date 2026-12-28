@@ -1,0 +1,31 @@
+# draws: mean threads and whole in the FLOW ITSELF (stirred, started Gaussian), source trio 0, target entries; own code
+from sea import *
+from truth import truth
+s,c,nb=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]);A,n,F=case(s);T,se,E=truth(s,c);h=.02;rng=np.random.default_rng(5);nm=n
+def B(u,v):
+    o=np.zeros_like(u)
+    for t,tr in enumerate(TR):
+        for r in range(3):
+            i,j,k=tr[r],tr[(r+1)%3],tr[(r+2)%3];o[...,i]+=c*A[t,i]*(u[...,j]*v[...,k]+u[...,k]*v[...,j])
+    return o
+def rhs(x):
+    u,a,b,g,ab,ag,bg,w=x;L=lambda v:B(u,v)-n*v
+    return np.stack([.5*B(u,u)-n*u,L(a),L(b),L(g),L(ab)+B(a,b),L(ag)+B(a,g),L(bg)+B(b,g),L(w)+B(ab,g)+B(ag,b)+B(bg,a)])
+acc=[]
+for bt in range(20):
+    x=np.zeros((8,nb,6));x[0]=rng.normal(size=(nb,6))*np.sqrt(E)
+    for q in range(3): x[1+q,:,TR[0][q]]=1
+    out=[]
+    for st in range(126):
+        if st%25==0:
+            u,a,b,g,ab,ag,bg,w=x;th=[];wh=[]
+            P=lambda p,q,r,t:sum(p[:,t[i]]*q[:,t[j]]*r[:,t[k]] for i,j,k in((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)))
+            for t in TR:
+                y=P(a,b,g,t);z=y+P(u,ab,g,t)+P(u,ag,b,t)+P(u,bg,a,t)+P(u,u,w,t)/2;th.append(y.mean());wh.append(z.mean())
+            out.append([th,wh])
+        x[0]=x[0]+np.sqrt(n*F*h)*rng.normal(size=(nb,6))
+        k1=rhs(x);k2=rhs(x+h/2*k1);k3=rhs(x+h/2*k2);k4=rhs(x+h*k3);x=x+h/6*(k1+2*k2+2*k3+k4)
+        x[0]=x[0]+np.sqrt(n*F*h)*rng.normal(size=(nb,6))
+    acc.append(out)
+acc=np.array(acc);m=acc.mean(0);e=acc.std(0,ddof=1)/np.sqrt(20)
+for i in range(6): print('net',s,'c',c,'age %.1f'%(i*.5),'threads',m[i,0],'+-',e[i,0],'| whole',m[i,1],'+-',e[i,1])

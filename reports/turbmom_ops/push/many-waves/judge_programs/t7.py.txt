@@ -1,0 +1,10 @@
+import re
+src=open('t6.py').read().split("s,G,C=go(256")[0].replace("z=np.load('S6.npz')","z=np.load('S6c.npz')");exec(src)
+s,G,C=go(256,4096,.05,z['G'],z['C'],it=200,tol=3e-6);np.savez('S6c.npz',G=G,C=C)
+R=C[:,0];bal=[2*np.real(np.trace(n.L[k]@R[k]))+np.trace(Q[k]).real for k in range(6)];h=s.rows(G,C);bw=np.zeros(6);np.add.at(bw,n.P[:,0],h)
+print('exchange by X formula',np.round(bw,5));print('needed by balance    ',np.round(-np.array(bal),5),'legs sum %.1e'%h.sum(),'energy balance',sum(bal)/(6*3*.002),'negative part of C spectrum',s.negarea.max())
+# half step
+G=np.stack([np.stack([np.interp(np.arange(8192)*.025,s.t,G[k,:,i,j]) for i in range(3) for j in range(3)],-1).reshape(8192,3,3) for k in range(6)]) if 0 else None
+a=np.arange(8192)*.025
+def up(F): return np.stack([np.stack([np.interp(a,s.t,F[k,:,i,j]) for i in range(3) for j in range(3)],-1).reshape(8192,3,3) for k in range(6)])
+s2,G2,C2=go(512,8192,.025,up(z['G']),up(C),it=60,tol=1e-5)

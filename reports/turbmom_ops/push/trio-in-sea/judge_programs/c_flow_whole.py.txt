@@ -1,0 +1,7 @@
+# in the flow itself, c=1, all nets: how large are threads and the nudges' answers? S-part and D-part apart
+from sea import *
+from truth import truth
+for s in (11,12,14,15):
+    A,n,F=case(s);T,se,E=truth(s,1.);w=np.sqrt((A**2).sum(1));mi=lambda q:100*(w*abs(q-T)).sum()/(w*abs(T)).sum()
+    KT,KP,f,g=formula(6,1,1.,A,n,E,F,n,.05,200)
+    print('net',s,'flow itself: miss threads %.1f, S whole %.1f, S+D %.1f%%'%(mi(f[-1,:,0]),mi(f[-1,:,1]),mi(f[-1,:,1]+g[-1,:,1])),'T',f[-1,:,1]+g[-1,:,1],'exact',T,flush=True)
