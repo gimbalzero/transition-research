@@ -2192,3 +2192,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "Settled, so averages will do." Also "a limit makes the choices harmless, so the theory is sound": any stand-in has the same limit.
 **What it taught.** (1) Settled and small are two borders. (2) Averages given the whole history cost more than the motion itself. (3) A border that must follow the smallest swirls grows with speed almost like a full simulation.
 (`push/few-and-rest/page.md`)
+
+## How much do the exact demands fix? (Ingunde, 28 December 2026)
+**Question.** Do the relations between nets (covariance, copies, slaving, added swirls) fix how foursomes disturb a trio?
+**Reasoning.** Averaging exact answers over the coupling's strength, sum w(s) s T_s, keeps every demand listed, slaving and copies included. But a swirl that nobody can change is also mean flow, and there (2) contradicts itself. Used on any R line, that relation lowers the order by two.
+**Outcome.** Listed demands: a function stays free. With passive groups of any tempo: every order is fixed, from linear motion up; what comes out is the exact series, not a closure.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Slaving links orders": it doesn't. "A frozen swirl is enough": it leaves 3 of 9 weights. "More exact demands will single out a closure."
+**What it taught.** (1) A list of orders is never enough, the relation is. (2) Every closure not exact, in this class, breaks a relation we can name; compare closures by which and where. (3) Pairs give two answers for one slow motion, depending on fast swirls that can't be seen.
+(`push/between-nets/page.md`; goes to a judge.)

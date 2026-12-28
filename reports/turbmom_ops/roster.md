@@ -288,7 +288,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Friedrun** | what must hold when exchange is strong and friction hardly matters (on the current Opus: hard) | scale and symmetry arguments in statistical physics | asks what may not depend on where we stop looking | done: hint filed |
 | **Theudelinde** | judge of Friedrun's page on the demands | judge | neutral | done |
 | **Rotraud** | follow the few swirls that carry, average only what they settle: does it close, and what does it cost (on the current Opus: hard) | dynamical systems with many scales | counts before believing | done: hint filed |
-| **Ingunde** | how much do the relations between nets fix: copies, turned bases, an added swirl (on the current Opus: hard) | invariant theory and diagram methods | looks for the counterexample first | at work |
+| **Ingunde** | how much do the relations between nets fix: copies, turned bases, an added swirl (on the current Opus: hard) | invariant theory and diagram methods | looks for the counterexample first | done: hint filed |
+| **Walburg** | judge of Ingunde's page on relations between nets | judge | neutral | at work |
+| **Hiltrun** | is Ingunde's statement already in print? | literature | reads the source before naming it | at work |
 | **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | done: hint filed |
 | **Adelswind** | judge of Irmtrud's page on a trio's disturbers | judge | neutral | done |
 | **Gerlind** | writes the next rung for swirls that do exchange energy, so that it can be tested (on the current Opus: hard) | moment hierarchies and their convergence | wants to see the answer stop moving | done: hint filed |

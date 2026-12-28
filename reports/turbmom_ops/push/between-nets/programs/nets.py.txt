@@ -1,0 +1,105 @@
+"""How many covariant rules survive which demands?  (page section 2, eq. 4-6)
+Start: Gaussian, zero mean, pair averages R.  du/dt = L u + A(u,u).  Third moment T(t) = sum t^m T_m.
+Class: T_m = sum_G x_G G, G = every way to join m_A tensors A^i_jk, (m_A+3)/2 tensors R^ab, m_L tensors L^i_j
+leaving three upper indices open (all GL-invariant polynomials).  Unknown: x_G.
+Demand (passive swirl): add U with row A_U=0, energy R_U, own rate -eta, entering others by a matrix M.
+Truth there = rule for the net without U, with L(t)=L+v exp(-eta t) M, averaged over v (variance R_U).
+A deviation at its lowest order must vanish in the part linear in R_U."""
+import os
+os.environ["OMP_NUM_THREADS"]="1"; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, itertools, sys, math, time
+rng=np.random.default_rng(1)
+def orbits(nA,nR,nL):
+    # uppers: A outputs 0..nA-1, L outputs, R ends ; lowers: A slots 2*i,2*i+1, L inputs
+    nU=nA+nL+2*nR; nl=2*nA+nL
+    gens=[]
+    def g(lp=None,up=None):
+        l=list(range(nl)); u=list(range(nU))
+        for a,b in (lp or []): l[a],l[b]=l[b],l[a]
+        for a,b in (up or []): u[a],u[b]=u[b],u[a]
+        gens.append((l,u))
+    for i in range(nA): g([(2*i,2*i+1)])
+    for i in range(nA-1): g([(2*i,2*i+2),(2*i+1,2*i+3)],[(i,i+1)])
+    b=nA+nL
+    for r in range(nR): g(None,[(b+2*r,b+2*r+1)])
+    for r in range(nR-1): g(None,[(b+2*r,b+2*r+2),(b+2*r+1,b+2*r+3)])
+    for i in range(nL-1): g([(2*nA+i,2*nA+i+1)],[(nA+i,nA+i+1)])
+    seen=set(); reps=[]
+    for c in itertools.permutations(range(nU),nl):
+        if c in seen: continue
+        reps.append(c); seen.add(c); st=[c]
+        while st:
+            x=st.pop()
+            for l,u in gens:
+                y=tuple(u[x[l[k]]] for k in range(nl))
+                if y not in seen: seen.add(y); st.append(y)
+    return reps
+def props(c,nA,nR,nL):
+    """connected (three open legs in one piece, nothing else) and without a swirl pair fed back alone (tadpole)"""
+    nU=nA+nL+2*nR; n=nA+nL+nR; p=list(range(n))
+    def f(a):
+        while p[a]!=a: a=p[a]
+        return a
+    own=lambda u: u if u<nA+nL else nA+nL+(u-nA-nL)//2
+    for l,u in enumerate(c):
+        i=l//2 if l<2*nA else nA+l-2*nA
+        p[f(i)]=f(own(u))
+    conn=len({f(i) for i in range(n)})==1
+    # tadpole: cutting one line leaves a piece without open leg
+    openu=[u for u in range(nU) if u not in c]; tad=False
+    edges=[(l//2 if l<2*nA else nA+l-2*nA, own(u)) for l,u in enumerate(c)]
+    for k in range(len(edges)):
+        p=list(range(n))
+        for j,(a,b) in enumerate(edges):
+            if j!=k: p[f(a)]=f(b)
+        have={f(own(u)) for u in openu}
+        if any(f(i) not in have for i in range(n)): tad=True
+    return conn and not tad
+S3=list(itertools.permutations(range(3)))
+def val(c,nA,nR,nL,A,R,L):
+    nU=nA+nL+2*nR; let="abcdefghijklmnopqrstuvwxyz"
+    lo=[let[u] for u in c]; op="".join(let[u] for u in range(nU) if u not in c)
+    s=[let[i]+lo[2*i]+lo[2*i+1] for i in range(nA)]+[let[nA+i]+lo[2*nA+i] for i in range(nL)]
+    s+=[let[nA+nL+2*r]+let[nA+nL+2*r+1] for r in range(nR)]
+    X=np.einsum(",".join(s)+"->"+op,*([A]*nA+[L]*nL+[R]*nR),optimize="greedy")
+    return sum(X.transpose(p) for p in S3)/6
+def cons(N,metric=True):
+    A=rng.normal(size=(N,)*3); A=(A+A.transpose(0,2,1))/2
+    if metric: A=A-(A+A.transpose(1,2,0)+A.transpose(2,0,1))/3
+    return A
+def spd(N):
+    X=rng.normal(size=(N,N)); return X@X.T/N+.3*np.eye(N)
+def passive(N):
+    A=np.zeros((N+1,)*3); A[:N,:N,:N]=cons(N); M=rng.normal(size=(N,N)); A[:N,:N,N]=M/2; A[:N,N,:N]=M/2
+    R=np.zeros((N+1,N+1)); R[:N,:N]=spd(N); return A,R,M
+def lin(c,nA,nR,nL,A,R,L):
+    pts=np.arange(nR+1.); V=[]
+    for x in pts:
+        Q=R.copy(); Q[-1,-1]=x; V.append(val(c,nA,nR,nL,A,Q,L))
+    W=np.linalg.inv(np.vander(pts,increasing=True))[1]
+    return sum(w*v for w,v in zip(W,V))
+iu=lambda N:[t for t in itertools.combinations_with_replacement(range(N),3)]
+def rank(M):
+    q=np.linalg.norm(M,axis=1,keepdims=True); M=M[q[:,0]>1e-10*q.max()]; M=M/q[q[:,0]>1e-10*q.max()]   # rounding rows dropped
+    s=np.linalg.svd(M,compute_uv=False); r=int((s>1e-9*s[0]).sum())
+    return r,(s[r-1]/s[0], s[r]/s[0] if r<len(s) else 0)
+if __name__=="__main__":
+    for nA,nL in [(1,0),(1,1),(3,0),(3,1)]:
+        t0=time.time(); nR=(nA+3)//2; reps=orbits(nA,nR,nL); good=[c for c in reps if props(c,nA,nR,nL)]
+        for name,cl in (("all",reps),("connected",good)):
+            K=len(cl); N=4 if nA==3 else 3; nn=max(4,int(1.6*K/20)+3) if nA==3 else 6
+            if name=="all" and K>400: print(nA,nL,name,K,"(rank not run)"); continue
+            I=iu(N); J=iu(N+1)
+            raw=[];fr=[];an=[];ii=[]
+            for _ in range(nn):
+                A=cons(N);R=spd(N);L=rng.normal(size=(N,N))
+                raw.append(np.array([[val(c,nA,nR,nL,A,R,L)[t] for t in I] for c in cl]).T)
+                A,R,M=passive(N); 
+                for eta,store in ((0.,fr),(rng.uniform(.5,2),an)):
+                    L=np.zeros((N+1,N+1)); L[:N,:N]=rng.normal(size=(N,N)); L[N,N]=-eta
+                    B=np.array([lin(c,nA,nR,nL,A,R,L) for c in cl])
+                    store.append(np.array([[B[k][t] for t in J] for k in range(K)]).T)
+                    if store is an: ii.append(np.array([[B[k][t] for t in I] for k in range(K)]).T)
+            f=lambda X:rank(np.concatenate(X))
+            a,b,c_,d=f(raw),f(fr),f(an),f(ii)
+            print(f"A^{nA} R^{nR} L^{nL} {name:9s} joinings {K:4d} | independent on energy-keeping nets {a[0]:4d} | left after frozen swirl {K-b[0]:3d} | left after passive swirl of any tempo {K-c_[0]:3d} (inner lines only {K-d[0]:3d}) | gap {c_[1][0]:.1e}/{c_[1][1]:.1e}  {time.time()-t0:.0f}s",flush=True)

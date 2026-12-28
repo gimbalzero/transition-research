@@ -1,0 +1,26 @@
+"""One frozen Gaussian swirl turns the thing carried at rate v; x=<v^2>/N^2.  Answer as a series in x (page section 4)."""
+from fractions import Fraction as F
+n=5
+def mul(a,b): return [sum(a[i]*b[k-i] for i in range(k+1)) for k in range(n)]
+def inv(a):
+    r=[F(1)/a[0]]
+    for k in range(1,n): r.append(-sum(a[i]*r[k-i] for i in range(1,k+1))/a[0])
+    return r
+one=[F(1)]+[F(0)]*(n-1); X=[F(0),F(1)]+[F(0)]*(n-2)
+sc=lambda c,a:[c*z for z in a]; ad=lambda a,b,s=1:[p+s*q for p,q in zip(a,b)]
+def ladder(m,keep):  # 1/(1+1x/(1+2x/(1+3x...))) kept to 'keep' rungs
+    r=one
+    for j in range(keep,0,-1): r=ad(one,sc(j,mul(X,inv(r))))
+    return inv(r)
+def fix(f):
+    g=one
+    for _ in range(3*n): g=f(g)
+    return g
+B=fix(lambda t:inv(ad(one,mul(X,t))))
+G=one;V=one
+for _ in range(5*n):
+    G=inv(ad(one,sc(-1,mul(X,mul(G,V))))); V=ad(one,mul(X,mul(mul(G,G),mul(V,mul(V,V)))))
+P=fix(lambda g:inv(ad(one,sc(-1,mul(X,g)))))
+s=lambda a:" ".join(str(z) for z in a)
+print("whole trio carried, loss N:  exact",s(ladder(1,9)),"| fours with own losses",s(ladder(1,1)),"| fives",s(ladder(1,2)),"| B",s(B))
+print("one swirl's answer (sizes):  exact 1 1 3 15 105 | pairs",s(P),"| full vertex, one loop",s(G))

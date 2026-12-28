@@ -1,0 +1,34 @@
+"""The surviving family (page eq. 2-3).  Rule' = sum_j w_j (exact answer with every coupling times s_j).
+Weights: sum w s^k = 1 for k=-1,0,2,4,6 (known weak orders, strong end).  Tests on nets where the exact answer
+is a linear or a quadrature problem."""
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import solve_continuous_lyapunov as lyap
+s=np.array([.8,.88,.95,1.,1.06,1.13]); ks=[-1,0,2,4,6]
+V=np.array([s**k for k in ks]); z=np.linalg.svd(V)[2][-1]; z/=abs(z).max(); w=np.where(s==1.,1.,0.)+.5*z
+print("s",s,"\nw",np.round(w,4)); print("moments k=-1,0,2,4,6,8,10:",[round(float((w*s**k).sum()),10) for k in (-1,0,2,4,6,8,10)])
+q0=np.array([2.,.4]); d=np.array([1.,.3])
+def Rlin(v): # p'=-d1 p+v q+f, q'=-d2 q-v p+f
+    return lyap(np.array([[-d[0],v],[-v,-d[1]]]),-np.diag(q0))
+def Ev(f): return quad(lambda x:f(x)*np.exp(-x*x/2)/np.sqrt(2*np.pi),-12,12,limit=400,epsabs=1e-13)[0]
+print("passive swirl of size V turning p into q:  E_p counted as mean flow (exact) | counted as a swirl, family")
+for Vv in (.03,.1,.3,1.,3.):
+    A=Ev(lambda x:Rlin(Vv*x)[0,0]); B=sum(a*Ev(lambda x:Rlin(b*Vv*x)[0,0]) for a,b in zip(w,s))
+    print(f"  V={Vv:4.2f}  {A:.8f} | {B:.8f}   difference {B-A:+.1e}")
+# all orders alike: weight nu(s)=exp(-ln(s)^2) sin(2 pi ln s): every whole power has zero moment
+nu=lambda y:np.exp(-y*y)*np.sin(2*np.pi*y)
+f=lambda k:quad(lambda y:nu(y)*np.exp((k+1)*y),-9,14,limit=2000,epsabs=1e-12)[0]
+g=lambda k:quad(lambda y:abs(nu(y))*np.exp((k+1)*y),-9,14,limit=2000)[0]
+print("flat weight, moment/size for k=-2..6:",["%.0e"%(f(k)/g(k)) for k in range(-2,7)])
+for Vv in (.03,.1,.3,1.,3.):
+    out=[]
+    for n in (1201,2401):
+        ys=np.linspace(-6,6,n); x,wx=np.polynomial.hermite_e.hermegauss(120); wx=wx/np.sqrt(2*np.pi)
+        # closed form of Rlin: E_p = q1/d1 + v^2 (..)/(..), taken by solving the pair balance on the grid
+        v=np.exp(ys)[:,None]*Vv*x[None,:]; X=(q0[1]/d[1]-q0[0]/d[0])/((d[0]+d[1])+v*v*(1/d[0]+1/d[1])); Ep=q0[0]/d[0]/1.+v*v*X/d[0]
+        y=.1*nu(ys)*np.exp(ys)*(Ep@wx)/2; out.append(np.trapezoid(y,ys))
+    assert abs(q0[0]/d[0]/2+ (1.7**2*((q0[1]/d[1]-q0[0]/d[0])/((d[0]+d[1])+1.7**2*(1/d[0]+1/d[1])))/d[0])/2-Rlin(1.7)[0,0])<1e-12
+    print(f"  V={Vv:4.2f} family with flat weight .1: difference {out[0]:+.2e} (half the grid step {out[1]:+.2e})")
+# hidden fast swirls and the exact quartic law: obeyed by every member, since only s^2 k enters
+from hidden import exact
+print("two sets of fast swirls, k=.3: family gives",sum(a*exact(b*b*.3) for a,b in zip(w,s)),"for both; exact",exact(.3))

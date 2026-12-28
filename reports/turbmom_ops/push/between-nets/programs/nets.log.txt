@@ -1,0 +1,8 @@
+A^1 R^2 L^0 all       joinings    3 | independent on energy-keeping nets    3 | left after frozen swirl   0 | left after passive swirl of any tempo   0 (inner lines only   0) | gap 6.7e-01/0.0e+00  0s
+A^1 R^2 L^0 connected joinings    1 | independent on energy-keeping nets    1 | left after frozen swirl   0 | left after passive swirl of any tempo   0 (inner lines only   0) | gap 1.0e+00/0.0e+00  0s
+A^1 R^2 L^1 all       joinings   13 | independent on energy-keeping nets   13 | left after frozen swirl   1 | left after passive swirl of any tempo   0 (inner lines only   0) | gap 2.0e-01/0.0e+00  0s
+A^1 R^2 L^1 connected joinings    3 | independent on energy-keeping nets    3 | left after frozen swirl   0 | left after passive swirl of any tempo   0 (inner lines only   0) | gap 4.5e-01/0.0e+00  0s
+A^3 R^3 L^0 all       joinings   60 | independent on energy-keeping nets   60 | left after frozen swirl   1 | left after passive swirl of any tempo   1 (inner lines only  21) | gap 2.2e-02/2.3e-15  1s
+A^3 R^3 L^0 connected joinings   11 | independent on energy-keeping nets   11 | left after frozen swirl   0 | left after passive swirl of any tempo   0 (inner lines only   2) | gap 2.3e-01/0.0e+00  2s
+3 1 all 455 (rank not run)
+A^3 R^3 L^1 connected joinings   76 | independent on energy-keeping nets   76 | left after frozen swirl   0 | left after passive swirl of any tempo   0 (inner lines only  14) | gap 7.0e-02/0.0e+00  6s

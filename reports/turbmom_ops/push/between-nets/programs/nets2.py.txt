@@ -1,0 +1,96 @@
+"""Follow-up of nets.py.  (a) how much is left when the passive thing is one frozen swirl, one swirl of any
+tempo, or a small passive GROUP with its own full L_U, R_U.  (b) third order worked out from first order only,
+then tested on fresh nets (page eq. 6)."""
+import os
+os.environ["OMP_NUM_THREADS"]="1"; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np, itertools, math, time
+import nets as n
+from nets import *
+def setup(N,g,kind):
+    D=N+g; A=np.zeros((D,)*3); A[:N,:N,:N]=cons(N); M=rng.normal(size=(g,N,N))
+    for a in range(g): A[:N,:N,N+a]=M[a]/2; A[:N,N+a,:N]=M[a]/2
+    R=np.zeros((D,D)); R[:N,:N]=spd(N); R[N:,N:]=spd(g) if g>1 else 1.
+    L=np.zeros((D,D)); L[:N,:N]=rng.normal(size=(N,N))
+    if kind!="frozen": L[N:,N:]=rng.normal(size=(g,g))
+    return A,R,L,M
+def lin(c,k,A,R,L,N):
+    pts=np.arange(k[1]+1.); V=[]
+    for x in pts:
+        Q=R.copy(); Q[N:,N:]*=x; V.append(val(c,*k,A,Q,L))
+    W=np.linalg.inv(np.vander(pts,increasing=True))[1]
+    return sum(w*v for w,v in zip(W,V))
+print("(a) weights left free, connected joinings")
+for nA,nL in [(1,0),(1,1),(1,2),(1,3),(3,0),(3,1)]:
+    k=(nA,(nA+3)//2,nL); cl=[c for c in orbits(*k) if props(c,*k)]; K=len(cl); N=4 if nA==3 or nL>2 else 3
+    out=[]
+    for kind,g in (("frozen",1),("tempo",1),("group",2)):
+        J=iu(N+g); X=[]
+        for _ in range(12 if nA==3 else 10):
+            A,R,L,M=setup(N,g,kind); B=[lin(c,k,A,R,L,N) for c in cl]
+            X.append(np.array([[b[t] for t in J] for b in B]).T)
+        r=rank(np.concatenate(X)); out.append(f"{kind} {K-r[0]:2d} (gap {r[1][0]:.0e}/{r[1][1]:.0e})")
+    print(f"A^{nA} R^{k[1]} L^{nL}: joinings {K:3d} | left: "+" | ".join(out),flush=True)
+# (b) ---------------------------------------------------------------------------------------------
+def add(p,q):
+    for a,b in q.items(): p[a]=p.get(a,0)+b
+def step(p,F):            # p: {(exponents, nA, nM): coef};  F[i] = list of (coef, exponents, dA, dM)
+    q={}
+    for (e,a,m),x in p.items():
+        for i,ei in enumerate(e):
+            if ei:
+                for (c,f,da,dm) in F[i]:
+                    if a+da<=3 and m+dm<=2:
+                        h=list(e); h[i]-=1
+                        for j,z in enumerate(f): h[j]+=z
+                        key=(tuple(h),a+da,m+dm); q[key]=q.get(key,0)+x*ei*c
+    return q
+def gauss(R):
+    N=len(R); memo={}
+    def f(e):
+        if sum(e)==0: return 1.
+        if sum(e)%2: return 0.
+        if e in memo: return memo[e]
+        i=next(j for j in range(N) if e[j]); h=list(e); h[i]-=1; s=0.
+        for j in range(N):
+            if h[j]: w=h[j]; h[j]-=1; s+=w*R[i,j]*f(tuple(h)); h[j]+=1
+        memo[e]=s; return s
+    return f
+def field(A,M=None):
+    N=len(A); F=[]
+    ex=lambda *j: tuple(sum(1 for a in j if a==b) for b in range(N))
+    for i in range(N):
+        r=[(A[i,j,k],ex(j,k),1,0) for j in range(N) for k in range(N)]
+        if M is not None: r+=[(M[i,j],ex(j),0,1) for j in range(N)]
+        F.append(r)
+    return F
+def moment(idx,F,R,nA,nM,t=3):
+    N=len(R); p={(tuple(idx.count(b) for b in range(N)),0,0):1.}
+    for _ in range(t): p=step(p,F)
+    g=gauss(R); return sum(x*g(e) for (e,a,m),x in p.items() if a==nA and m==nM)/math.factorial(t)
+k=(3,3,0); cl=[c for c in orbits(*k)]; K=len(cl); X=[];Y=[]; N=4
+for _ in range(7):
+    A,R,L,M=setup(N,1,"frozen"); L[:]=0
+    B=[lin(c,k,A,R,L,N) for c in cl]; F=field(A[:N,:N,:N],M[0]); Rw=R[:N,:N]
+    for t in iu(N+1):
+        u=t.count(N)
+        if u>1: continue
+        X.append([b[t] for b in B]); w=[a for a in t if a<N]
+        # no U among the three: rule at first order in A, with L=vM to second order;  one U: pair average of the net without U
+        Y.append(moment(w,F,Rw,1,2) if u==0 else moment(w,F,Rw,2,1))
+X=np.array(X);Y=np.array(Y); x,res,r,s=np.linalg.lstsq(X,Y,rcond=1e-10)
+nul=np.linalg.svd(X)[2][r:]; g=[j for j,c in enumerate(cl) if props(c,*k)]
+print(f"(b) unknown {K}, fixed {r}, misfit {np.abs(X@x-Y).max():.1e}; largest share of a connected joining in what isn't fixed: {abs(nul[:,g]).max():.0e} (the rest contain a mean)")
+for _ in range(3):
+    A=cons(N);R=spd(N)
+    # remove means: least change of A that keeps energy and has A:R=0
+    P=[]; idx=[(i,j,l) for i in range(N) for j in range(N) for l in range(N)]
+    rows=[]
+    for i,j,l in iu(N):
+        v=np.zeros((N,)*3)
+        for a,b,c in S3: q=(i,j,l); v[q[a],q[b],q[c]]+=1
+        rows.append(v.ravel())
+    for i in range(N): v=np.zeros((N,)*3); v[i]=R; rows.append(v.ravel())
+    C=np.array(rows); A=(A.ravel()-np.linalg.pinv(C)@(C@A.ravel())).reshape((N,)*3); A=(A+A.transpose(0,2,1))/2
+    F=field(A); T=[iu(N)[j] for j in (1,5,8,12)]
+    pre=sum(w*val(c,*k,A,R,np.zeros((N,N))) for w,c in zip(x,cl))
+    print("   fresh net, t^3 A^3 part of T: from the relation",*["%.8f"%pre[t] for t in T]," direct",*["%.8f"%moment(list(t),F,R,3,0) for t in T])

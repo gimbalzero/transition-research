@@ -1,0 +1,22 @@
+s [0.8  0.88 0.95 1.   1.06 1.13] 
+w [-0.0233  0.1581 -0.4551  1.5    -0.213   0.0333]
+moments k=-1,0,2,4,6,8,10: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0001230022, 1.0007157561]
+passive swirl of size V turning p into q:  E_p counted as mean flow (exact) | counted as a swirl, family
+  V=0.03  0.99977128 | 0.99977128   difference +6.9e-14
+  V=0.10  0.99765733 | 0.99765733   difference +3.2e-10
+  V=0.30  0.98634440 | 0.98634443   difference +3.1e-08
+  V=1.00  0.95889867 | 0.95889876   difference +8.3e-08
+  V=3.00  0.93838172 | 0.93838174   difference +2.8e-08
+flat weight, moment/size for k=-2..6: ['1e-18', '7e-17', '7e-17', '1e-16', '-4e-18', '7e-17', '1e-15', '-4e-17', '-1e-16']
+  V=0.03 family with flat weight .1: difference +6.74e-08 (half the grid step +6.74e-08)
+  V=0.10 family with flat weight .1: difference -1.46e-06 (half the grid step -1.46e-06)
+  V=0.30 family with flat weight .1: difference +3.29e-06 (half the grid step +3.29e-06)
+  V=1.00 family with flat weight .1: difference -1.48e-06 (half the grid step -1.48e-06)
+  V=3.00 family with flat weight .1: difference +2.61e-06 (half the grid step +2.61e-06)
+k     exact    pairs, set 2   pairs, set 4   (half the step: set 2, set 4)  not settled by
+0.02  0.96411  0.96397       0.96336       0.96406 0.96345   8e-12
+0.05  0.92140  0.92153       0.91880       0.92161 0.91889   7e-12
+0.10  0.86778  0.86867       0.86158       0.86875 0.86167   1e-11
+0.30  0.74451  0.74832       0.72643       0.74838 0.72650   7e-12
+1.00  0.58353  0.58969       0.54359       0.58972 0.54364   9e-12
+two sets of fast swirls, k=.3: family gives 0.7445090703981218 for both; exact 0.7445082787032473

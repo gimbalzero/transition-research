@@ -1,0 +1,11 @@
+(a) weights left free, connected joinings
+A^1 R^2 L^0: joinings   1 | left: frozen  0 (gap 1e+00/0e+00) | tempo  0 (gap 1e+00/0e+00) | group  0 (gap 1e+00/0e+00)
+A^1 R^2 L^1: joinings   3 | left: frozen  0 (gap 5e-01/0e+00) | tempo  0 (gap 5e-01/0e+00) | group  0 (gap 7e-01/0e+00)
+A^1 R^2 L^2: joinings   9 | left: frozen  3 (gap 5e-01/2e-17) | tempo  1 (gap 3e-01/8e-17) | group  0 (gap 3e-01/0e+00)
+A^1 R^2 L^3: joinings  19 | left: frozen  9 (gap 3e-01/7e-17) | tempo  3 (gap 2e-01/1e-16) | group  0 (gap 2e-01/0e+00)
+A^3 R^3 L^0: joinings  11 | left: frozen  0 (gap 3e-01/0e+00) | tempo  0 (gap 3e-01/0e+00) | group  0 (gap 3e-01/0e+00)
+A^3 R^3 L^1: joinings  76 | left: frozen  0 (gap 7e-02/0e+00) | tempo  0 (gap 7e-02/0e+00) | group  0 (gap 1e-01/0e+00)
+(b) unknown 60, fixed 57, misfit 2.2e-12; largest share of a connected joining in what isn't fixed: 5e-15 (the rest contain a mean)
+   fresh net, t^3 A^3 part of T: from the relation -6.95819007 5.82555227 -7.90796503 -30.55767043  direct -6.95819007 5.82555227 -7.90796503 -30.55767043
+   fresh net, t^3 A^3 part of T: from the relation -60.34397734 -17.45836844 -36.49376238 -27.66563918  direct -60.34397734 -17.45836844 -36.49376238 -27.66563918
+   fresh net, t^3 A^3 part of T: from the relation 55.37953995 16.27006993 -15.59953298 -25.97137422  direct 55.37953995 16.27006993 -15.59953298 -25.97137422
