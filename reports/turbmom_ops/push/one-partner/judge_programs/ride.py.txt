@@ -1,0 +1,45 @@
+"""Own hand on net 1, marched in age (no transforms). Legs g' = -nu g - i k v g - k^2 (V^2 - w) int G(s) g(t-s) ds, w = this partner's share.
+G: w=0,v=0. T(w)=<prod g>_v ~ N(0,w). form = Tp + sum_j [T(w_j)-Tp]. limit = Tp + V^2 dT/dw|0 (from small w).
+Unequal shares: does the excess over the limit follow sum w^2 / (sum w)^2 ?"""
+import numpy as np,sys
+k=np.array([1.,.6,-1.6]);nu=1.
+x,wx=np.polynomial.hermite_e.hermegauss(40);wx=wx/wx.sum()
+def legs(V,w,h,n,G=None):
+    m=1 if w==0 else len(x);v=np.zeros(1) if w==0 else x*w**.5
+    a=nu+1j*np.outer(k,v);c=(k**2*(V*V-w))[:,None]
+    g=np.zeros((n,3,m),complex);g[0]=1
+    self=G is None
+    H=g if self else G[:,:,None]
+    def I(j,gj):   # trapezoid of G(s) g(tj-s)
+        if j==0:return np.zeros((3,m),complex)
+        s=(H[1:j]*g[j-1:0:-1]).sum(0) if j>1 else 0
+        Hj=gj if self else H[j]
+        return h*(s+.5*(H[0]*gj+Hj*g[0]))
+    f0=-c*0*g[0]
+    for j in range(n-1):
+        f=-a*g[j]-c*I(j,g[j]);p=g[j]+h*f
+        for _ in range(4): p=g[j]+h/2*(f-a*p-c*I(j+1,p))
+        g[j+1]=p
+    return g
+def T(V,w,h,n,G=None):
+    g=legs(V,w,h,n,G);q=g.prod(1);q=q@(wx if w else np.ones(1))
+    s=q[0]+q[-1]+4*q[1:-1:2].sum()+2*q[2:-1:2].sum()
+    return (s*h/3).real*3*nu,g
+h0=float(sys.argv[1]) if len(sys.argv)>1 else .02
+for V in (.5,1.,2.,4.,8.):
+    r=[]
+    for h in (h0/max(1,V),h0/2/max(1,V)):
+        n=int(7/h)//2*2+1;n=min(n,2401 if h<h0*.75/max(1,V) else 1201)
+        Tp,g=T(V,0,h,n);G=g[:,:,0]
+        t=lambda w:T(V,w,h,n,G)[0]
+        e=1e-3*V*V;d1=(t(e)-Tp)/e;d2=(t(2*e)-Tp)/(2*e);lim=Tp+V*V*(2*d1-d2)
+        o=[Tp,lim]+[Tp+N*(t(V*V/N)-Tp) for N in (1,2,4,16,64)]
+        if V==1.:
+            for nm,sh in (('two waves hold 60%, 98 the rest',[.3,.3]+[.4/98]*98),('one holds 30%, 70 the rest',[.3]+[.01]*70),('one holds 30%, 7000 the rest',[.3]+[1e-4]*7000)):
+                u={s:t(s) for s in set(sh)};f=Tp+sum(u[s]-Tp for s in sh);o.append(f)
+        r.append(np.array(o))
+    e=(4*r[1]-r[0])/3
+    print(f"V {V}: pairs {e[0]:.4f} | limit {e[1]:.4f} | N=1 {e[2]:.4f} 2 {e[3]:.4f} 4 {e[4]:.4f} 16 {e[5]:.4f} 64 {e[6]:.4f} | step change {abs(e-r[1]).max():.4f}",flush=True)
+    if V==1.:
+        b=(e[6]-e[1])*64
+        print("  unequal shares: 2x30pc+98", round(e[7],4), "Sw2", round(.18+98*(.4/98)**2,4), "| 30pc+70", round(e[8],4), .097, "| 30pc+7000", round(e[9],4), .0901, "| slope per 1/N (N=64)", round(b,4), "N=2", round((e[3]-e[1])*2,4))
