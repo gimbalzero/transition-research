@@ -1,0 +1,2 @@
+for h in .05 .025; do for R in 1200 600 300; do for b in 0 1; do echo $b $R $h; done; done; done | xargs -P2 -L1 sh -c './nine $0 $1 $2 100000 1 1 > nine_$0_$1_$2.log'
+echo done > nine_done

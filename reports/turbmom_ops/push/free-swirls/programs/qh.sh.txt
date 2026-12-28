@@ -1,0 +1,2 @@
+while [ ! -f nine_done ]; do sleep 3; done
+bash coarse.sh 400 16 1000 .05 h "Z0 B30 B60 C60 C120 D60 D120"

@@ -1,1 +1,1 @@
-**Status, 28 December, 05:02 UTC:** nine waves done; net done at the first cuts for Re 400, 600, 900; finer cuts, half steps and the copy test at 600 running. Expected end about 05:45. Odd: at Re 400 one cut with lambda > 0 (28 numbers) differs between the two time steps by just over two standard errors.
+**Status, 28 December, 05:45 UTC:** done. See [report.md](report.md). About 9.5 core hours.

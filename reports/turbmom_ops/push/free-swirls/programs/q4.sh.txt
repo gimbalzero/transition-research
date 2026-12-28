@@ -1,0 +1,4 @@
+while pgrep -f "run.py lam 900 26 1 1000 .1" >/dev/null; do sleep 5; done
+bash live.sh r_1 900 26 1000 .1 B84 C170 D170 &
+bash live.sh h_1 900 26 1000 .05 B60 B120 &
+wait; echo done > all_done

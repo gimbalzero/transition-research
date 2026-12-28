@@ -1,0 +1,5 @@
+while pgrep -f live.sh >/dev/null; do sleep 5; done
+bash live.sh r_1 600 20 1000 .1 B84 C84 D84 &
+bash live.sh h_1 600 20 1000 .05 Z0 B60 B120 &
+wait
+python run.py sync 600 20 3 500 .1 rank_600_20.npz sync_600_20.txt Z0 B30 B120 > sync_600.out 2>&1

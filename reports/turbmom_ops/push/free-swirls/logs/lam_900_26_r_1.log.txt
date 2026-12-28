@@ -1,0 +1,5 @@
+# Re 900 K 26 dt 0.1 T 1000 seed 21 real numbers 24590
+# cut N_q lambda se first_half share_swirl_energy
+B84 82 0.00309 0.00184 0.00455 0.709
+C170 168 -0.01217 0.00178 -0.01242 0.843
+D170 168 -0.00954 0.00339 -0.00476 0.842
