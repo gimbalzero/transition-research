@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28 11:59 UTC by this machine): pair solves running, 27 of 130 jobs done, none failed; size 40 of part two in progress; expected end about 15:00 to 16:00. Odd: at sizes 4 and 10 the G R start often runs away where the other frozen start settles. No miss read yet.
+Status (Amalswind, 2026-12-28 12:30 UTC by this machine): pair solves running, 85 of 130 jobs done, none failed; expected end about 15:00 to 16:00. Odd: nothing new. No miss read yet.
