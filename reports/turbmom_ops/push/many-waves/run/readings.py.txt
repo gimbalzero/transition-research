@@ -1,0 +1,160 @@
+"""the readings of plan section 4 and the words of lines.md, from what job.py saved. No number is chosen here.
+Errors: jackknife over the exact batches (the pairs' M held fixed); twins: their scatter added.
+'At least' / 'at most' are tested on squares where the line is on de, ds or ring, with two errors against the word."""
+import mw, num, job, exact, numpy as np, json, os, sys
+R_=job.RES
+def load(tag):
+    fn=os.path.join(R_,tag+'.npz')
+    if not os.path.exists(fn): return None
+    z=np.load(fn);i=json.loads(str(z['info']));return dict(info=i,H=z['H'] if 'H' in z else None,P=z['P'] if 'P' in z else None)
+def answer(prefix):
+    """every accepted answer counts, however found: the base one if accepted, else another, said in the flags.
+    A missing or refused base, step or ages check is a flag too and the cell then carries no word."""
+    v={k:load(f'{prefix}_{k}') for k in ('base','start2','start3','step','ages')}
+    ok=[k for k in ('base','start2','ages','step') if v[k] is not None and v[k]['info']['ok']]
+    if not ok: return None,['no accepted answer'],v
+    return v[ok[0]],([] if ok[0]=='base' else [f'base not accepted, answer of {ok[0]} used']),v
+def d2(Ja,Ma,Jb,Mb): return float(np.sum((Ja-Ma)*(Jb-Mb))/np.sum(Ja*Jb))
+def beta(Ja,Mb,Ma): return float(np.sum(Ja*Mb)/np.sum(Ma*Mb))
+def jk(fun,Ja,Jb):
+    """Ja, Jb: per batch arrays. value on the means and jackknife error"""
+    val=fun(Ja.mean(0),Jb.mean(0));var=0.
+    for h,J in enumerate((Ja,Jb)):
+        n=len(J);t=[]
+        for i in range(n):
+            m=(J.sum(0)-J[i])/(n-1);t.append(fun(m,Jb.mean(0)) if h==0 else fun(Ja.mean(0),m))
+        var+=(n-1)/n*np.sum((np.array(t)-np.mean(t))**2)
+    return val,float(np.sqrt(var))
+def cellread(name,size,twin,mode='given'):
+    cid=job.cellid(name,size,twin);J={};M={};o=dict(cell=cid);uv=[];Om=[];bal=[];flags=[];moves={}
+    for h in 'ab':
+        n,c,tri,Rb,X,s=job.half(name,size,twin,h)
+        hp=[tri.HP(x)[:2] for x in X];J[h]=(np.array([a for a,b in hp]),np.array([b for a,b in hp]))
+        uv+=list(s['uv']);Om.append(s['Om']);bal.append(s['bal'])
+        M[h],f,v=answer(f'{cid}_{mode}_{h}');flags+=[f'{h}: {x}' for x in f]
+        for k in ('start2','step','ages'):
+            if v[k] is not None: moves[(h,k)]=v[k]
+    uv=np.array(uv);o.update(Om=float(np.mean(Om)),balance=bal,uv=float(uv.mean()),uv_s=float(uv.std(ddof=1)/len(uv)**.5))
+    if M['a'] is None or M['b'] is None: o['flags']=flags;return o
+    for q,key,m in ((0,'e','H'),(1,'s','P')):
+        Ma,Mb=M['a'][m],M['b'][m]
+        o['d2'+key],o['s2'+key]=jk(lambda x,y:d2(x,Ma,y,Mb),J['a'][q],J['b'][q])
+        o['beta'+('' if q==0 else '_P')],o['sbeta'+('' if q==0 else '_P')]=jk(lambda x,y:beta(x,Mb,Ma),J['a'][q],J['b'][q])
+    # how far the checks move de, ds (one half replaced at a time)
+    Ja=[J['a'][q].mean(0) for q in (0,1)];Jb=[J['b'][q].mean(0) for q in (0,1)]
+    sq=lambda x:np.sign(x)*np.sqrt(abs(x))
+    for (h,k),v in moves.items():
+        if not v['info']['ok']: flags.append(f'{h} {k}: not accepted ({v["info"].get("why","")}, early {v["info"].get("early")})');continue
+        for q,key,m in ((0,'e','H'),(1,'s','P')):
+            Ma,Mb=M['a'][m],M['b'][m]
+            if h=='a': Ma=v[m]
+            else: Mb=v[m]
+            dd=abs(sq(d2(Ja[q],Ma,Jb[q],Mb))-sq(d2(Ja[q],M['a'][m],Jb[q],M['b'][m])))
+            o.setdefault('move_'+k,0.);o['move_'+k]=max(o['move_'+k],float(dd))
+            if dd>(.01 if k!='start2' else .02): flags.append(f'{h} {k} moves d{key} by {dd:.3f}')
+    o['flags']=flags
+    o['valid']=not any(('moves d' in f) or ('base not accepted' in f) or (' step: not' in f) or (' ages: not' in f) for f in flags);return o
+def closed(name,size):
+    cid=job.cellid(name,size,0);o={}
+    uv=[];
+    for h in 'ab': uv+=list(job.half(name,size,0,h)[5]['uv'])
+    uv=np.array(uv);ex=uv.mean();s=uv.std(ddof=1)/len(uv)**.5
+    suf='_q0' if name=='U' else ''
+    got={}
+    for k in ('base','start2','start3','step','ages'):
+        v=load(f'{cid}_closed{suf}_{k}')
+        if v is not None and v['info']['ok'] and abs(v['info'].get('balance',9))<=.01: got[k]=v['info']['uv']/ex-1
+    o['all']=got;o['minQ']=None
+    if not got: o['r']=None;o['flags']=['no accepted answer'];return o
+    o['r']=got.get('base',next(iter(got.values())));o['sr']=float(abs(1+o['r'])*s/abs(ex));vals=list(got.values())
+    o['flags']=[] if max(vals)-min(vals)<=.02 else ['accepted answers differ by over .02: no decision']
+    if 'base' in got:
+        for k in ('step','ages'):
+            if k in got and abs(got[k]-got['base'])>=.01: o['flags'].append(f'{k} moves r by {got[k]-got["base"]:.3f}')
+    return o
+def words(T,X,C,extra):
+    """T[size]: cellread of the family; X[size]: list over twins; C[size]: closed. returns dict of line results"""
+    w={}
+    need=all(k in T.get(s,{}) for s in (4,20,40) for k in ('d2e',))
+    if not need: return dict(word='NO DECISION (missing answers)')
+    if not all(x.get('valid') for s_ in (4,20,40) for x in [T[s_]]+X[s_]): return dict(word='NO DECISION (a cell failed an acceptance check)')
+    mx=lambda s:(np.mean([x['d2e'] for x in X[s]]),np.sqrt(np.mean([x['s2e']**2 for x in X[s]])/len(X[s])+(np.var([x['d2e'] for x in X[s]],ddof=1)/len(X[s]) if len(X[s])>1 else 0)))
+    ring={s:(T[s]['d2e']-mx(s)[0],np.hypot(T[s]['s2e'],mx(s)[1])) for s in (4,20,40)}
+    t4,t40=T[4],T[40];dX4,sX4=mx(4);dX40,sX40=mx(40)
+    w['1 scaling']=abs(T[40]['Om']/T[4]['Om']-1)<=.25
+    w['2 known answer']=bool(.25*dX4-dX40>=2*np.hypot(sX40,.25*sX4) or dX40+2*sX40<=.03**2)
+    w['4 de(4)>=.05']=bool(t4['d2e']-2*t4['s2e']>=.05**2)
+    fades=(.25*t4['d2e']-t40['d2e']>=2*np.hypot(t40['s2e'],.25*t4['s2e']) and t40['d2e']+2*t40['s2e']<=.10**2
+           and t40['d2s']+2*t40['s2s']<=.15**2 and ring[40][0]+2*ring[40][1]<=.05**2)
+    grows=t40['d2e']-1.69*t4['d2e']>=2*np.hypot(t40['s2e'],1.69*t4['s2e'])
+    settles=(ring[40][0]-2*ring[40][1]>=.05**2 and ring[40][0]-.49*ring[20][0]>=2*np.hypot(ring[40][1],.49*ring[20][1]))
+    energ=abs(t40['beta']-1)<=.03 and (t40['d2s']-2*t40['s2s']>.15**2 or (C.get(40,{}).get('r') is not None and abs(C[40]['r'])-2*C[40]['sr']>.05))
+    hold=w['1 scaling'] and w['2 known answer'] and w['4 de(4)>=.05'] and extra.get('controls_1_3',False) and extra.get('line6',False)
+    word='NO DECISION'
+    if hold: word='GROWS' if grows else 'SETTLES' if settles else 'FADES' if fades else 'NO DECISION'
+    w.update(word=word,raw=dict(fades=bool(fades),grows=bool(grows),settles=bool(settles),energies_only=bool(energ)),
+             ring2={s:[float(a),float(b)] for s,(a,b) in ring.items()},ring={s:float(np.sign(a)*np.sqrt(abs(a))) for s,(a,b) in ring.items()})
+    r=lambda s:C.get(s,{}).get('r')
+    if r(40) is not None:
+        s40=C[40]['sr']
+        if C[40]['flags']: w['loop closed']='no decision (flags)'
+        elif abs(r(40))+2*s40<=.03: w['loop closed']='r fades'
+        elif r(20) is not None and abs(r(40))-2*s40>=.05 and r(40)*r(20)>0 and abs(r(40))-.7*abs(r(20))>=2*np.hypot(s40,.7*C[20]['sr']): w['loop closed']='r stays'
+        else: w['loop closed']='no decision'
+    else: w['loop closed']='no accepted answer'
+    Dx={s:(np.mean([x['uv'] for x in X[s]])/T[s]['uv']-1) for s in (20,40)}
+    sD={s:float(np.hypot(np.sqrt(np.mean([x['uv_s']**2 for x in X[s]])/len(X[s])),T[s]['uv_s'])/abs(T[s]['uv'])) for s in (20,40)}
+    w['Dx']={s:[float(Dx[s]),sD[s]] for s in Dx}
+    w['rings matter for the stress']=bool(abs(Dx[40])-2*sD[40]>=.06 and Dx[40]*Dx[20]>0 and abs(Dx[40])-.7*abs(Dx[20])>=2*np.hypot(sD[40],.7*sD[20]))
+    return w
+if __name__=="__main__":
+    ctl='--controls-met' in sys.argv      # controls 1-3 as judged met: stated on the command line, recorded in the output
+    out={'controls 1-3 met (stated)':ctl};F={}
+    for name in ('S','U','G','S+','A','R0','R1'):
+        F[name]={}
+        for size in num.SIZES[name]:
+            F[name][size]=[cellread(name,size,t) for t in range(num.TWINS[name]+1)]
+    out['cells']=F;rides={};cl={}
+    for name in ('S','U'):
+        rides[name]={s:cellread(name,s,0,'ride') for s in num.SIZES[name]};cl[name]={s:closed(name,s) for s in num.SIZES[name]}
+    out['ride']=rides;out['closed']=cl;fam={}
+    for name in ('S','U'):
+        rd=rides[name]
+        line6=all('beta' in rd[s] and rd[s]['beta']-2*rd[s]['sbeta']>=1.10 for s in num.SIZES[name])
+        fam[name]=words({s:F[name][s][0] for s in F[name]},{s:F[name][s][1:] for s in F[name]},cl[name],dict(controls_1_3=ctl,line6=line6))
+        fam[name]['6 must fail']=line6
+        if all('beta' in rd[s] for s in (4,40)):
+            a,b=rd[40]['beta']-1,rd[4]['beta']-1;fam[name]['7 ride does not fade']=bool(a-.7*b>=2*np.hypot(rd[40]['sbeta'],.7*rd[4]['sbeta']))
+    out['families']=fam
+    out['flags']={x['cell']:x['flags'] for n in F for s in F[n] for x in F[n][s] if x['flags']}
+    c=lambda n,s,t=0:F[n][s][t]
+    sq=lambda x:float(np.sign(x)*np.sqrt(abs(x)))
+    other={}
+    if 'd2e' in c('S+',40) and 'd2e' in c('S',4):
+        other['5 scaling undone']=bool(.25*c('S',4)['d2e']-c('S+',40)['d2e']>=2*np.hypot(c('S+',40)['s2e'],.25*c('S',4)['s2e']) and c('S+',40)['Om']>=1.2*c('S',40)['Om'])
+    e={}
+    for mx2 in (4,36):
+        a,b=c('R0',mx2),c('R1',mx2)
+        if 'd2e' in a and 'd2e' in b:
+            e[mx2]=(sq(b['d2e'])-sq(a['d2e']),float(np.hypot(a['s2e']/max(2*abs(sq(a['d2e'])),1e-3),b['s2e']/max(2*abs(sq(b['d2e'])),1e-3))))
+    if len(e)==2:
+        (e4,s4),(e36,s36)=e[4],e[36]
+        other['8 slow wave']=dict(e=e,word='stays' if e36-2*s36>=.05 and e36-.7*e4>=2*np.hypot(s36,.7*s4) else 'fades' if .5*e4-e36>=2*np.hypot(s36,.5*s4) and e36+2*s36<=.03 else 'no decision')
+    if 'ring2' in fam['S'] and 'd2e' in c('G',40) and 'd2e' in c('G',40,1):
+        rg2=c('G',40)['d2e']-c('G',40,1)['d2e'];sg=np.hypot(c('G',40)['s2e'],c('G',40,1)['s2e']);rs2,ss=fam['S']['ring2'][40]
+        rs,rg=sq(rs2),sq(rg2);s=np.hypot(ss/max(2*abs(rs),1e-3),sg/max(2*abs(rg),1e-3))
+        other['9 gradient differs']=dict(ring_S=rs,ring_G=rg,s=float(s),differs=bool(abs(rs-rg)-2*s>.05))
+    if all('d2e' in x for x in F['A'][10]+F['S'][10][:2]):
+        da=sq(c('A',10)['d2e'])-sq(c('S',10)['d2e']);ra=sq(c('A',10)['d2e']-c('A',10,1)['d2e']);rs=sq(c('S',10)['d2e']-np.mean([x['d2e'] for x in F['S'][10][1:]]))
+        other['10 aspect']=dict(de_diff=da,ring_diff=ra-rs,within=bool(abs(da)<=.05 and abs(ra-rs)<=.05))
+    for n in ('S','U'):
+        h=job.half(n,10,0,'a',step=num.HSTEP(n)/2);H=job.half(n,10,0,'b',step=num.HSTEP(n)/2)
+        u2=np.concatenate([h[5]['uv'],H[5]['uv']]);a=c(n,10)
+        other[f'two time steps {n}10 (joint s)']=float((u2.mean()-a['uv'])/np.hypot(u2.std(ddof=1)/len(u2)**.5,a['uv_s']))
+    other['draws accepted']={f'{x["cell"]}':dict(balance=max(map(abs,x['balance'])),two_s=abs(2*x['uv_s']/x['uv'])) for n in F for s in F[n] for x in F[n][s] if n!='G'}
+    out['other']=other
+    if 'word' in fam['S'] and 'word' in fam['U']:
+        S,U=fam['S'],fam['U'];rf=all(x.get('loop closed')=='r fades' for x in (S,U))
+        out['claim']='dead as worded' if any(x['word'] in('SETTLES','GROWS') for x in (S,U)) else 'holds' if S['word']==U['word']=='FADES' and rf and other.get('5 scaling undone') else 'no decision'
+    json.dump(out,open('readings.json','w'),indent=1,default=float)
+    print(json.dumps(dict(families=out['families'],other={k:v for k,v in other.items() if k!='draws accepted'},claim=out.get('claim')),indent=1,default=float))

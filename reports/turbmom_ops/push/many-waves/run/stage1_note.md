@@ -32,3 +32,12 @@ Also open in the plan, my choice unless told otherwise: "time per flow" is taken
    How large it is at x .01 depends on the size of R, which the plan doesn't fix. **Proposed:** run control 3 at x .0003 (ages to 800, transform 65536).
 
 Timing, one thread, size 40, made-up averages: one turn 2.6 s with products to 12.8, 5.5 s with 25.6 (under the plan's 10 s); peak memory .7 GB. Draws with third moments: 18600, 4300, 1400, 350 steps a second at sizes 4, 10, 20, 40. Cut-and-resume is bit-identical for draws and pairs (`resume.log.txt`).
+
+## Driver and readings (written before the gate, tried on S6 only, `smoke.log.txt`)
+
+`drive.py` runs 152 jobs in the plan's order on 4 cores; `readings.py` gives the numbers and the words. Under the uniform ride S6 runs away at ages 25.6 and settles at 51.2; point 1(c), doubling again when a check fails, is not yet in the programs.
+
+Choices the plan leaves open, as programmed: time per flow is per half; streak cells run 15000 at (4,16) and 5000 at (36,16); U's small stirring is divided by mx mz like the cells' q; sign seeds of the twins 1, 2, 3; a repeated wave in a trio counts once, with its full rate; all sampling every .5; in the jackknife the pairs' answer is held fixed.
+
+## Run it
+In a copy of `run/` with the `.txt` endings removed and `programs/build.py.txt` beside them: `gcc -O3 -march=native -ffast-math -mprefer-vector-width=512 -shared -fPIC -o libpk.so pk.c`, the same without `-shared -fPIC` for `ex` from `ex.c` (add `-lm`), then `python drive.py`, then `python readings.py --controls-met`.

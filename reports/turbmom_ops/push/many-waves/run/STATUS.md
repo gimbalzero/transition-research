@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28): stage 1 done except the run driver and readings (about 30 minutes); waiting for the gate. Odd: three of the plan's numerics need a condition, see stage1_note.md.
+Status (Amalswind, 2026-12-28): stage 1 done, driver and readings written and tried on S6 only; waiting for the gate. num.py still holds the plan's pair numerics; the gate's conditions go there. No cell of the plan's table has been solved by the pairs.

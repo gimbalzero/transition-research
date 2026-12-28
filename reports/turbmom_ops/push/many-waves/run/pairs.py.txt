@@ -90,7 +90,7 @@ class Pairs:
             for j in range(1,s.na): G[k,j]=G[k,j-1]@E
             C[k]=G[k]@R[k] if kind=='GR' else R[k]*np.exp(-2*om*s.a)[:,None,None]
         return G,C
-    def solve(s,G,C,Q=None,R=None,tol=1e-6,itmax=600,mix=.5,verbose=False,save=None,maxsec=None):
+    def solve(s,G,C,Q=None,R=None,tol=1e-6,itmax=600,mix=.5,verbose=False,save=None,maxsec=None,keep_every=300.):
         """turns with Anderson mixing over the last turns (same fixed points). save: npz for resume."""
         t0=time.time();K=s.K
         sc=np.array([max(np.abs((R if R is not None else C[:,0])[k]).max(),1e-9) for k in range(K)])[:,None,None,None]
@@ -98,7 +98,8 @@ class Pairs:
         hist=[];it0=0
         if save and os.path.exists(save):
             z=np.load(save);G,C,sc=z['G'],z['C'],z['sc'];it0=int(z['it']);hist=[(z['hx'][i],z['hf'][i]) for i in range(len(z['hx']))]
-        d=np.inf;info={}
+        d=np.inf;info={};last=time.time()
+        dump=lambda it:(np.savez(save+'.tmp.npz',G=G,C=C,sc=sc,it=it,hx=np.array([h[0] for h in hist]),hf=np.array([h[1] for h in hist])),os.replace(save+'.tmp.npz',save))
         for it in range(it0,itmax):
             Gn,Cn,Qo,early=s.turn(G,C,Q=Q,R=R)
             d=max(max(np.abs(Cn[k]-C[k]).max()/max(np.abs(C[k,0]).max(),1e-30) for k in range(K)),np.abs(Gn-G).max())
@@ -113,9 +114,10 @@ class Pairs:
                 xn=x+mix*fr-gm@(dX+mix*dF)
             else: xn=x+mix*fr
             G=xn[:G.size].reshape(G.shape);C=xn[G.size:].reshape(C.shape)*sc
-            if maxsec and time.time()-t0>maxsec and save:
-                np.savez(save,G=G,C=C,sc=sc,it=it+1,hx=np.array([h[0] for h in hist]),hf=np.array([h[1] for h in hist]))
-                info['why']='paused';return None,None,None,info
+            if save:
+                stop=maxsec and time.time()-t0>maxsec
+                if stop or time.time()-last>keep_every: dump(it+1);last=time.time()
+                if stop: info['why']='paused';return None,None,None,info
         info['why']='' if d<tol else 'turns do not settle'
         info['end']=float(max(np.abs(C[k,-1]).max()/max(np.abs(C[k,0]).max(),1e-30) for k in range(K)))
         return G,C,Qo,info

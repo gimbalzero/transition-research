@@ -1,0 +1,14 @@
+"""numbers of the run. The pair numerics are the plan's until the gate's conditions say otherwise."""
+DA=.05; NAGE=256; NFFT=4096; GAM=0.0          # products to age DA*NAGE; GAM=0: uncoupled G, C subtracted
+TOL=1e-6; ITMAX=600
+TIME={4:40000,10:15000,20:5000,40:2000}       # time units per half; twins half
+RTIME={4:15000,36:5000}                       # streak cells (mx2,16): not in the plan, by wave count
+NB=8
+C3EPS=.01
+SIZES={'S':(4,10,20,40),'U':(4,10,20,40),'G':(4,40),'S+':(40,),'A':(10,),'R0':(4,36),'R1':(4,36)}
+TWINS={'S':3,'U':3,'G':1,'S+':1,'A':1,'R0':0,'R1':0}
+HSTEP=lambda name:.01 if name in('R0','R1','S+') else .02
+def T(name,size,twin):
+    t=RTIME[size] if name in('R0','R1') else TIME[size]
+    return t/2 if twin else t
+ORDER=('S','U','ride','G','S+','R0','R1','A')

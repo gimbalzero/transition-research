@@ -1,0 +1,12 @@
+"""the chain of jobs and readings end to end on the control cell S6 only (no cell of the plan's table)."""
+import num, sys
+num.GAM=1.0; num.NAGE=512; num.NFFT=8192
+import job, readings, numpy as np, time
+job.RES=job.os.path.join(job.D,'res_smoke'); readings.R_=job.RES
+t=time.time()
+job.pairs_job('S6',1,0,'given'); job.pairs_job('S6',1,0,'ride'); job.pairs_job('S6',1,0,'closed')
+for mode in ('given','ride'):
+    o=readings.cellread('S6',1,0,mode)
+    print(mode,{k:(float('%.4g'%v) if isinstance(v,float) else v) for k,v in o.items() if k!='balance'})
+o=readings.closed('S6',1);print('closed',o)
+print('%.0fs'%(time.time()-t))
