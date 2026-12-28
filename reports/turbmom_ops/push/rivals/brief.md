@@ -73,7 +73,7 @@ Then the kill test of round three, unchanged (stress miss above the plain pairs'
 
 | | Route | Who |
 |---|---|---|
-| 11 | **Whole groups, read moving with the fluid.** Our record tried paths with one memory per swirl, and whole groups at fixed places, never both ([record](../ends-of-memory/record.md)). A group forgets as its members' paths are strained and pulled apart. Does that end a foursome's memory with no cap and no number, also between walls, where a path can change height? | Gotelind |
+| 11 | **Whole groups, read moving with the fluid.** Our record tried paths with one memory per swirl, and whole groups at fixed places, never both ([record](../ends-of-memory/record.md)). A group forgets as its members' paths are strained and pulled apart. Does that end a foursome's memory with no cap and no number, also between walls, where a path can change height? | Radmila |
 | 12 | **Possible by construction.** Write what the fives give back so that the whole return is a square, or comes from a real process: energies then can't go negative. F1 (`../rings/inventor/card.md`, unjudged) has the square, but only outside losses, and its proof stops in shear. Can the foursome's own end come from inside, with the square kept and shear allowed? | Thyra |
 
 Terms, additions and ordered checks as in round four, with **strong exchange on tiny nets (above) directly after check 1.** Each page first says, by hand, what the form does in three cases: a foursome with one strongly damped member; a foursome all of whose members are slaved; a ride that is slow but not uniform. A cap, floor, last age or chosen ratio isn't an answer: it is reported as the gap. *Nothing in a form is chosen because of how a net or a flow came out.*
