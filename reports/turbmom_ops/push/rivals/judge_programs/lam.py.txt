@@ -1,0 +1,40 @@
+import numpy as np
+E=np.einsum
+def norm(f):
+    for _ in range(6000):
+        N=E('abc,dbc->ad',f,f);w,v=np.linalg.eigh(N);h=v@np.diag(w**(-1/6))@v.T;f=E('ax,by,cz,xyz->abc',h,h,h,f)
+    return f
+def sym(f): return sum(f.transpose(p) for p in((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)))/6
+def lam(f): return E('ade,bef,cfd,abc',f,f,f,f)/np.sum(f*f)
+def com(f):
+    M=E('bxy,cyz->bcxz',f,f);K=M-M.transpose(1,0,2,3);return np.sum(K*K)/2/np.sum(M*M)
+def potts(q):
+    P=np.eye(q)-1/q;w,v=np.linalg.eigh(P);e=v[:,w>.5];return norm(E('xa,xb,xc->abc',e,e,e))
+kk=np.array([1.,.6,-1.6])
+def moments(f,k=kk):
+    """2nd and 4th moments of the phase of a trio under one shared frozen Gaussian ride, against single legs averaged apart... exact in g by Gauss-Hermite"""
+    n=len(f);x,w=np.polynomial.hermite_e.hermegauss(5);w=w/w.sum();m2=m4=0
+    import itertools
+    for i in itertools.product(range(5),repeat=n):
+        M=E('b,bxy->xy',x[list(i)],f);W=np.prod(w[list(i)])
+        O=lambda T:k[0]*E('ax,xbc->abc',M,T)+k[1]*E('bx,axc->abc',M,T)+k[2]*E('cx,abx->abc',M,T)
+        a=O(f);b=O(a);m2+=W*np.sum(a*a);m4+=W*np.sum(b*b)
+    return m2/np.sum(f*f)/np.sum(k*k),m4/np.sum(f*f)/np.sum(k*k)**2
+print('q   lam        com   1-lam-com   ride: 2nd moment/pairs   4th')
+for q in(3,4,5,6):
+    f=potts(q);print(q,'%.6f %.6f %.1e'%(lam(f),com(f),1-lam(f)-com(f)),'%.6f %.6f'%moments(f))
+rng=np.random.default_rng(3)
+print('other tables, lam tuned to .5 by mixing towards the diagonal table')
+for n in(3,4,5):
+    r=sym(rng.normal(size=(n,)*3));r/=np.linalg.norm(r);d=np.zeros((n,)*3)
+    for i in range(n): d[i,i,i]=1/np.sqrt(n)
+    lo,hi=0.,1.
+    if lam(norm(r))>.5: print(n,'start above');continue
+    for _ in range(30):
+        m=(lo+hi)/2;f=norm((1-m)*r+m*d)
+        if lam(f)<.5: lo=m
+        else: hi=m
+    t=E('ade,bef,cfd->abc',f,f,f);print(n,'%.6f %.6f %.1e'%(lam(f),com(f),1-lam(f)-com(f)),'%.6f %.6f'%moments(f),'proportional? off %.2f'%(abs(t-lam(f)*f).max()/abs(t).max()))
+# not fully symmetric table (who carries matters)
+f=rng.normal(size=(4,4,4));f=(f+f.transpose(0,2,1))/2;N=E('abc,dbc->ad',f,f);w,v=np.linalg.eigh(N);f=E('ax,xbc->abc',v@np.diag(w**-.5)@v.T,f)
+print('table symmetric only in the two partners: lam+com = %.3f'%(E('ade,bef,cfd,abc',f,f,f,f)/np.sum(f*f)+com(f)))

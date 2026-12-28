@@ -24,3 +24,12 @@ All three are reported, whatever comes out. If two pass, both go on. If parts of
 
 ## Added 28 December, 15:40 UTC
 Rival 1 has handed in (branch `claude/rival-dressed-coupling`, d9a612c7; closed to the other rivals until all are in). A fourth route starts in its place: **budget first** (Aldith), forms that cost at most a few times the plain pairs between walls. The terms of comparison above don't change. For the judge: rival 1 had computed boxes with a slow large wave before this page reached them.
+
+## Second round (28 December, 17:45 UTC, before any result of it)
+The judge found none of the four a candidate and named doors not gone through. Two go on at once, compared on the same terms:
+| | Route | Who |
+|---|---|---|
+| 5 | **One partner met any number of times,** each partner taking its turn, no roles and no dividing size (Aldith's parked C) | Isburga |
+| 6 | **The dressed corner** (`push/three-swirl-answer`) solved on the size 4 flow and its twins: does the next full order close the gap at all? | Hildelith |
+
+Route 6 asks what must be imitated; its cost bars it as it stands. The exam's folder stays closed to both.

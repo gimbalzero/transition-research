@@ -1,0 +1,53 @@
+"""The ring's loss Sig4(a) and push D4(a), both from the one graph with four trios (corners 1..4, line 1-4 opened).
+One corner has one outgoing line. '1<2' : a nudge runs from corner 2 to corner 1; '12' : strangers' line C.
+Every corner carries a factor 2 (its two partners); D4's pattern with corners 2 and 3 alike counts half."""
+import sys;sys.path.insert(0,'theirs')
+import numpy as np,ctypes as ct
+_l=ct.CDLL('./libopen.so');_p=lambda a:a.ctypes.data_as(ct.c_void_p)
+SIG=[({'24':'2<4','12':'1<2','34':'4<3'},16.),({'24':'2<4','12':'1<2','13':'1<3'},16.),({'24':'2<4','12':'1<2','23':'2<3'},16.),({'24':'2<4','23':'3<2','13':'1<3'},16.)]
+PUSH=[({'12':'1<2','13':'1<3'},8.),({'24':'4<2','34':'4<3'},8.),({'12':'1<2','34':'4<3'},16.),({'12':'1<2','23':'2<3'},16.),({'24':'4<2','23':'2<3'},16.)]
+def two_time(n,tri,G,C,da,step=4,T=6.):
+    K=tri.K;h=da*step;nt=int(round(T/h))+1;s=nt-1;w=np.full(nt,h);w[0]=w[-1]=h/2
+    G=np.concatenate([G,G.conj()])[:,::step][:,:nt].astype(complex);C=np.concatenate([C,C.conj()])[:,::step][:,:nt].astype(complex)
+    two=np.concatenate([C[:,:0:-1].conj().transpose(0,1,3,2),C],axis=1).copy();nud=np.concatenate([np.zeros((2*K,s,3,3)),G],axis=1).astype(complex);full=nud.copy();nud[:,s]*=.5            # half weight at lag 0 where the edge lies inside the sum; the lags b, c start at 0 and carry it in w
+    back=np.ascontiguousarray(nud[:,::-1].transpose(0,1,3,2))                         # nudge seen from its source
+    A=tri.A;neg=tri.neg;sig=tri.sig;idx=n.idx;o={x:np.zeros((K,nt,3,3),complex) for x in 'SD'};cnt=0
+    dif=lambda a,b:idx.get((sig[a][0]-sig[b][0],sig[a][1]-sig[b][1]))
+    def corner(slots):
+        """slots: three (flow in, is_out); returns coupling with axes in slot order"""
+        i=[e for e in range(3) if slots[e][1]]
+        if len(i)!=1: raise ValueError
+        i=i[0];r=[e for e in range(3) if e!=i];a=A.get((neg(slots[i][0]),slots[r[0]][0],slots[r[1]][0]))
+        return None if a is None else np.ascontiguousarray(np.transpose(a,np.argsort([i]+r)))
+    for k in range(K):
+        for p in range(2*K):
+            q=dif(k,p)
+            if q is None or (k,p,q) not in A: continue
+            for r in range(2*K):
+                f24=dif(p,r);f34=dif(k,f24) if f24 is not None else None
+                if f34 is None: continue
+                fl={'12':p,'13':q,'23':r,'24':f24,'34':f34}                            # flow into the first corner named
+                for key,L in (('S',SIG),('D',PUSH)):
+                    for pat,fac in L:
+                        out=lambda c,l:pat.get(l,'')[-2:]=='<%d'%c
+                        a1=A[(k,p,q)]
+                        a2=corner([(neg(p),out(2,'12')),(f24,out(2,'24')),(r,out(2,'23'))])
+                        a3=corner([(neg(q),out(3,'13')),(f34,out(3,'34')),(neg(r),out(3,'23'))])
+                        a4=corner([(neg(f24),out(4,'24')),(neg(f34),out(4,'34')),(k,key=='D')])
+                        if a2 is None or a3 is None or a4 is None: continue
+                        ln={}
+                        for l in fl:
+                            t=pat.get(l)
+                            ln[l]=two[fl[l]] if t is None else (full if l in('12','13') else nud)[fl[l]] if t[0]==l[0] else back[neg(fl[l])]
+                        F=np.zeros((nt,3,3),complex);_l.openring(ct.c_int(nt),_p(w),*[_p(np.ascontiguousarray(x)) for x in (a1,a2,a3,a4)],*[_p(np.ascontiguousarray(ln[l])) for l in ('12','13','23','24','34')],_p(F))
+                        o[key][k]+=fac*F;cnt+=1
+    return o['S'],o['D'],w,cnt
+if __name__=='__main__':
+    import rings,psolve,time
+    for name,tw in (('S',0),('S',1)):
+        z=np.load('pair_S.npz');G,C=z['G'].astype(complex),z['C'].astype(complex);n,tri,P,Q=psolve.setup(name,None,sgn=tw or None)
+        for st in (4,2) if tw==0 else (4,):
+            t=time.time();S4,D4,w,c=two_time(n,tri,G,C,.05,st,6.);g,cc=G[:,::st][:,:len(w)],C[:,::st][:,:len(w)]
+            W=np.einsum('a,kaij,kalj->kil',w,D4,g.conj())+np.einsum('a,kaij,kalj->kil',w,S4,cc.conj())
+            W1=tri.HP(rings.x4(n,tri,G,C,.05,st,6.)[0])[2]
+            print(f"{name} {tw} step {st*.05:.2f}: graphs {c}; exchange from Sig4, D4 against exchange from X4: largest miss {abs(W-W1).max()/abs(W1).max():.2e}; energy total {2*np.trace(W.sum(0)).real/abs(np.trace(W,axis1=1,axis2=2)).sum():+.1e}; {time.time()-t:.0f}s",flush=True)

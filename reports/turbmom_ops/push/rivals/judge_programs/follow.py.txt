@@ -1,0 +1,24 @@
+"""rival 4 form B (= rival 2 (b)) on the flow, followed in weight with Anderson mixing of the ring part. resumable. step .2, last age 6"""
+import base,resp,two_time,mw,numpy as np,sys,time,os
+name=sys.argv[1];LS=list(map(float,sys.argv[2].split(',')));lim=float(sys.argv[3]);t0=time.time();ck=f'fo_{name}.npz'
+G,C=base.pair(name);n,tri,P,Q=base.setup(name,0);old=P.sums;ta=np.arange(31)*.2
+def ring(G,C):
+    S,D,w,_=two_time.two_time(n,tri,G,C,.05,4,6.);return np.array([S,D])
+def pairs_with(x,lam,G,C):
+    e=(lam*resp.fine(P,ta,x[0]),lam*resp.fine(P,ta,x[1]));P.sums=lambda g,c:tuple(a+b for a,b in zip(old(g,c),e));r=P.solve(G,C,Q=Q,tol=2e-5,itmax=500);P.sums=old;return r
+if os.path.exists(ck): z=np.load(ck);G,C,x=z['G'],z['C'],z['x'];LS=[l for l in LS if l>z['lam']+1e-9]
+else: x=ring(G,C)
+for lam in LS:
+    h=[]
+    for it in range(25):
+        g,c,_,i=pairs_with(x,lam,G,C)
+        if g is None or i['why']: print(name,lam,it,'pairs with held ring fail',i,flush=True);sys.exit()
+        y=ring(g,c);f=y-x;d=abs(f).max()/abs(y).max();print(f'{name} weight {lam} turn {it} change {d:.1e} stress {-mw.uv_of(n,c[:,0]):.5f} E {mw.E_of(c[:,0]).sum():.3f} {time.time()-t0:.0f}s',flush=True)
+        G,C=g,c
+        if d<2e-3: np.savez(ck,G=G,C=C,x=y,lam=lam);x=y;break
+        h=(h+[(x.ravel(),f.ravel())])[-6:];x=x+.5*f
+        if len(h)>1:
+            X=np.array([h[-1][0]-a for a,b in h[:-1]]);Y=np.array([h[-1][1]-b for a,b in h[:-1]])
+            gm=np.linalg.lstsq(np.concatenate([Y.real,Y.imag],1).T,np.concatenate([h[-1][1].real,h[-1][1].imag]),rcond=1e-6)[0];x=x-(gm@(X+.5*Y)).reshape(x.shape)
+        if time.time()-t0>lim: sys.exit()
+    else: print('not settled',lam);sys.exit()

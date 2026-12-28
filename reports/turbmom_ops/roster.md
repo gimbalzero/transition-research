@@ -301,7 +301,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | done: handed in |
 | **Gunnhild** | judge (gate) of the rivals' exam | judge | neutral | done: cleared with 8 conditions |
 | **Richenza** | machine-class reference for Result 106 R1 (own session) | reproducible runs | patient and exact | at work |
-| **Wiborgis** | judge comparing the four rivals | judge | neutral | at work |
+| **Wiborgis** | judge comparing the four rivals | judge | neutral | done |
+| **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | at work |
+| **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | at work |
+| **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | at work |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |

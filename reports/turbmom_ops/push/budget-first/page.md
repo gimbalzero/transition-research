@@ -1,4 +1,5 @@
 # What fits the budget? (Aldith, 28 December 2026)
+**JUDGED (Wiborgis, [report](../../judge/push_rivals_comparison.md), whose wordings bind): SOUND WITH LIMITS; neither A nor B is a candidate. The full ring's count is about 64 times too low; ring weight + ride harm = 1 holds for one symmetric table, the shortest ring and lowest order; "28 to 56%" may not be quoted for the ring.**
 Read at 47afc202. **HINT: one hand, screen-grade, size 4 only, unjudged.** Nothing fitted or measured. Every variant tried is here.
 
 ## In six lines

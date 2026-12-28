@@ -1,4 +1,5 @@
 # Average last: pairs inside each course of the larger motion (Theodrada, rival 3)
+**JUDGED (Wiborgis, [report](../../judge/push_rivals_comparison.md), whose wordings bind): SOUND WITH LIMITS for one fixed set of courses; UNSOUND as "this route can't", which is a list of cases and not a proof. "At most a third" holds only at the first stirring.**
 Status 28 Dec 16:58 UTC: handed in; nothing running; nothing closed or sealed opened. **HINT: one hand, screen-grade, unjudged.** Nothing fitted.
 
 ## Verdict

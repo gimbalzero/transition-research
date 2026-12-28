@@ -1,4 +1,5 @@
 # What "being carried does no harm" can write, and where it stops (Ingrith, rival 1, 28 December 2026)
+**JUDGED (Wiborgis, [report](../../judge/push_rivals_comparison.md), whose wordings bind): SOUND WITH LIMITS; form (2) is no candidate. The streak table has no log and may not be quoted; the ring's "wrong sign" holds with a made-up loss; the cost isn't a floor (about 16 to 200 core hours a round with products taken first, counted, not run).**
 Read at f0565c91. **HINT: one hand, screen-grade, unjudged.** No number from an experiment or simulation enters an equation. Programs and logs beside this page.
 
 ## Findings

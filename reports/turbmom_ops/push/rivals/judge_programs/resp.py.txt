@@ -1,0 +1,36 @@
+import base,mw,numpy as np,sys,glob
+from scipy.interpolate import CubicSpline
+def load(tag):
+    S=D=None
+    for f in sorted(glob.glob(f'r_{tag}_?.npz')):
+        z=np.load(f)
+        if S is None: S=np.zeros((20,)+z['S'].shape[1:],complex);D=S.copy()
+        S[z['ks']]=z['S'];D[z['ks']]=z['D']
+    return z['ta'],S,D
+def fine(P,ta,X):
+    Y=np.zeros((X.shape[0],P.na,3,3),complex);m=P.a<=ta[-1]+1e-9;Y[:,m]=CubicSpline(ta,X,axis=1)(P.a[m]);return Y
+def response(name,ta,S,D,eps=.05):
+    G,C=base.pair(name);n,tri,P,Q=base.setup(name);S2,D2=fine(P,ta,S),fine(P,ta,D);old=P.sums;r=[]
+    w=np.full(P.na,P.da);w[0]/=2
+    W=np.einsum('a,kaij,kalj->kil',w,D2,G.conj())+np.einsum('a,kaij,kalj->kil',w,S2,C.conj());e=2*np.trace(W,axis1=1,axis2=2).real
+    for l in(eps,-eps):
+        P.sums=lambda g,c:tuple(x+l*y for x,y in zip(old(g,c),(S2,D2)));g,c,_,i=P.solve(G,C,Q=Q,tol=1e-8)
+        r.append((mw.uv_of(n,c[:,0]),mw.E_of(c[:,0]).sum()))
+    P.sums=old;d=[(a-b)/(2*eps) for a,b in zip(*r)]
+    return d,e.sum()/abs(e).sum()
+def out(lab,name,ta,S,D):
+    d,l=response(name,ta,S,D);print(f'{lab}: size of stress change {-d[0]:+.5f}  E {d[1]:+.4f}  energy left over/gross {l:+.1e}',flush=True)
+if __name__=='__main__':
+    import two_time
+    name,sg=sys.argv[1],sys.argv[2];G,C=base.pair(name);n,tri,P,Q=base.setup(name,int(sg));T={}
+    for st in map(int,sys.argv[3].split(',')):
+        T[st]=load(f'{name}{sg}_{st}');out(f'{name} {sg} mine step {st*.05:.2f}',name,*T[st])
+    ss=sorted(T)
+    for a,b in zip(ss[:-1],ss[1:]):
+        ta,S,D=T[b];s=round((ta[1]-ta[0])/(T[a][0][1]-T[a][0][0]));m=lambda j:(4*T[a][j][:,::s][:,:len(ta)]-T[b][j])/3
+        out(f'{name} {sg} mine extrapolated {a*.05:.2f},{b*.05:.2f}',name,ta,m(1),m(2))
+    if len(sys.argv)>4:
+        for st in map(int,sys.argv[4].split(',')):
+            S,D,w,c=two_time.two_time(n,tri,G,C,.05,st,6.);ta=np.arange(len(w))*st*.05;out(f'{name} {sg} rival 4 program step {st*.05:.2f}',name,ta,S,D)
+            if st in T:
+                a=T[st];k=a[1][:,1:len(ta)];print('   same ages, S diff/size %.1e, D %.1e'%(abs(a[1][:,1:]-S[:,1:]).max()/abs(S).max(),abs(a[2]-D).max()/abs(D).max()),'S(0) mine',abs(a[1][:,0]).max()/abs(S).max(),'his',abs(S[:,0]).max()/abs(S).max())

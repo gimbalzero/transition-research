@@ -1,0 +1,35 @@
+"""is the summed form (2) of rival 1 a product that a wave transform can take? scalar swirls, local corners, periodic waves.
+three ways the slow leg can sit; direct sum over trios, three ages, three heights against transform + running integral."""
+import numpy as np
+rng=np.random.default_rng(0);K,N,J=8,5,6;E=np.einsum;c=lambda:rng.normal(size=(K,J,N,N))+1j*rng.normal(size=(K,J,N,N))
+D,Dd,S=c(),c(),c()      # lines and memory [wave, age, y, y']
+F=lambda x:np.fft.fft(x,axis=0);I=lambda x:np.fft.ifft(x,axis=0)*1.
+def direct(kind):
+    o=np.zeros((K,J,N,N),complex);n=0
+    for k in range(K):
+        for p in range(K):
+            d=(k-p)%K
+            for a in range(J):                      # t1 = t-a
+                if kind==0:                         # Sig_p(t1,t2), carrier met at t2<tau<t1 at place y1
+                    for a2 in range(a,J):
+                        for b in range(a,a2+1): o[k,a]+=E('yz,xz,yx->yx',D[p,a2],S[p,a2-a],Dd[d,b]);n+=1
+                if kind==1:                         # Sig_k: memory of the outer wave, carrier at y2
+                    for a2 in range(0,a+1):
+                        for b in range(a2,a+1): o[k,a]+=E('yz,yz,zx->yx',D[p,a2],Dd[d,b],S[k,a-a2]);n+=1
+                if kind==2:                         # outer leg is the carrier, met at t1 inside the memory of d
+                    for a2 in range(0,a+1):
+                        for b in range(a,J): o[k,a]+=E('yx,yz,xz->yx',D[p,a2],Dd[d,b],S[d,b-a2]);n+=1
+    return o,n
+def fast(kind):
+    o=np.zeros((K,J,N,N),complex);cum=np.concatenate([np.zeros((K,1,N,N)),np.cumsum(Dd,1)],1);n=0
+    for a in range(J):
+        if kind==0:
+            for a2 in range(a,J): o[:,a]+=I(F(D[:,a2]@S[:,a2-a].transpose(0,2,1))*F(cum[:,a2+1]-cum[:,a]));n+=1
+        if kind==1:
+            for a2 in range(a+1): o[:,a]+=I(F(D[:,a2])*F(cum[:,a+1]-cum[:,a2]))@S[:,a-a2];n+=1
+        if kind==2:
+            for a2 in range(a+1):
+                M=sum(Dd[:,b]@S[:,b-a2].transpose(0,2,1) for b in range(a,J)) ;o[:,a]+=I(F(D[:,a2])*F(M));n+=1
+    return o,n
+for k in range(3):
+    a,n=direct(k);b,m=fast(k);print('way',k,'direct (trio, ages) terms',n,'transform terms',m,'difference %.1e'%(abs(a-b).max()/abs(a).max()))

@@ -1,0 +1,13 @@
+S weight 0.4 turn 0 change 1.5e-02 stress 0.88538 E 16.282 46s
+S weight 0.4 turn 1 change 7.1e-03 stress 0.88179 E 16.199 74s
+S weight 0.4 turn 2 change 2.2e-03 stress 0.88074 E 16.179 91s
+S weight 0.4 turn 3 change 2.4e-04 stress 0.88068 E 16.180 112s
+S weight 0.6 turn 0 change 8.0e-03 stress 0.88460 E 16.268 137s
+S weight 0.6 turn 1 change 7.0e-03 stress 0.87973 E 16.149 165s
+S weight 0.6 turn 2 change 2.2e-03 stress 0.88117 E 16.190 192s
+S weight 0.6 turn 3 change 5.9e-04 stress 0.88051 E 16.178 220s
+S weight 0.7 turn 0 change 4.6e-03 stress 0.88285 E 16.234 248s
+S weight 0.7 turn 1 change 9.2e-03 stress 0.87752 E 16.101 271s
+S weight 0.7 turn 2 change 1.5e-03 stress 0.88022 E 16.172 299s
+S weight 0.8 turn 0 change 6.7e-03 stress 0.88371 E 16.263 321s
+S 0.8 1 pairs with held ring fail {'it': 140, 'd': 0.00011955662442217352, 'early': 4.387482534260295e-05, 'why': 'turns do not settle', 'end': 2.1084591159085324e-11}

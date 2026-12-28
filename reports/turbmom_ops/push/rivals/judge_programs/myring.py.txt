@@ -1,0 +1,61 @@
+"""Wiborgis: crossed graph with doubled fields (u,h), no list of placings: S4,D4 = 1/2 sum over both inner labels, all index types,
+of four fully symmetric corners. Line D_p(tau): uu=C, uh=G(tau>=0), hu, hh=0. G halved at tau=0. trapezoid."""
+import base,mw,numpy as np,sys,time
+def corner(A,neg,l):
+    """gamma[a,b,c] for labels l (sum zero), index = 3*type+comp, type 0 u, 1 h"""
+    g=np.zeros((6,6,6),complex);ok=False
+    for i in range(3):
+        o=[j for j in range(3) if j!=i];a=A.get((neg(l[i]),l[o[0]],l[o[1]]))
+        if a is None: continue
+        ok=True;s=[slice(0,3)]*3;s[i]=slice(3,6);g[tuple(s)]=np.transpose(2*a,np.argsort((i,o[0],o[1])))
+    return g if ok else None
+def ring(tri,G,C,st,T,ks,astep=1,sq=None):
+    K=tri.K;neg=tri.neg;sig=tri.sig;ix={w:i for i,w in enumerate(sig)};h=.05*st;N=int(round(T/h))
+    Gf=np.concatenate([G,G.conj()])[:,::st][:,:2*N+1];Cf=np.concatenate([C,C.conj()])[:,::st][:,:2*N+1]
+    if Gf.shape[1]<2*N+1: raise SystemExit('short')
+    L=2*N;D=np.zeros((2*K,2*L+1,6,6),complex)       # D[p][tau+L]: <X_p(t) Y_-p(t-tau)^T>
+    for p in range(2*K):
+        m=neg(p);D[p,L:,:3,:3]=Cf[p];D[p,:L,:3,:3]=Cf[m][:0:-1].transpose(0,2,1)
+        g=Gf[p].copy();g[0]*=.5;D[p,L:,:3,3:]=g;g=Gf[m].copy();g[0]*=.5;D[p,:L+1,3:,:3]=g[::-1].transpose(0,2,1)
+    M=2*N+1;cc={}
+    def cor(*l):
+        if l not in cc: cc[l]=corner(tri.A,neg,l)
+        return cc[l]
+    Dm={}
+    def big(m):
+        if m not in Dm:
+            i=np.arange(M);t=i[:,None]-i[None]+L;Dm[m]=D[m][t].transpose(0,2,1,3).reshape(6*M,6*M).copy()
+        return Dm[m]
+    ats=np.arange(0,N+1,astep);S=np.zeros((len(ks),len(ats),3,3),complex);Dd=S.copy();cnt=0
+    zz=np.arange(M)-N                                # z,w times in steps
+    f=lambda a,b:ix.get((sig[a][0]+sig[b][0],sig[a][1]+sig[b][1]))
+    for ik,k in enumerate(ks):
+        for r in range(2*K):
+            s_=f(k,r); 
+            if s_ is None: continue
+            s=neg(s_);gy=cor(k,r,s)
+            if gy is None: continue
+            for p in range(2*K):
+                q=f(k,neg(p));m=f(p,r)
+                if q is None or m is None: continue
+                gx=cor(neg(k),p,q);gz=cor(neg(p),neg(r),m);gw=cor(neg(q),neg(s),neg(m))
+                if gx is None or gz is None or gw is None: continue
+                if sq is not None:                    # keep only members where every trio appears an even number of times
+                    c=[tri.canon(x) for x in((neg(k),p,q),(k,r,s),(neg(p),neg(r),m),(neg(q),neg(s),neg(m)))]
+                    if any(c.count(x)%2 for x in c)==(sq=='sq'): continue
+                cnt+=1
+                Yz=np.einsum('zcd,ade->zcae',D[r][L-zz],gz.transpose(0,1,2))   # [z, gam, al', ep]
+                Yw=np.einsum('zcd,ade->zcae',D[s][L-zz],gw)
+                for ia,a in enumerate(ats):
+                    n=N+a+1;t=a-zz[:n]+L
+                    Xz=np.einsum('zab,zcbe->acze',D[p][t][:,:3],Yz[:n]).reshape(18,6*n)
+                    Xw=np.einsum('zab,zcbe->acze',D[q][t][:,:3],Yw[:n]).reshape(18,6*n)
+                    R=((Xz@big(m)[:6*n,:6*n])@Xw.T).reshape(3,6,3,6)
+                    U=np.einsum('iab,acbd->icd',gx[3:,:3,:3],R)
+                    o=.5*h*h*np.einsum('icd,jcd->ij',U,gy)       # j: 0-2 u (S), 3-5 h (D)
+                    S[ik,ia]+=o[:,:3];Dd[ik,ia]+=o[:,3:]
+    return ats*h,S,Dd,cnt
+if __name__=='__main__':
+    name,sg,st,T,astep,part,np_=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]),int(sys.argv[7])
+    G,C=base.pair(name);n,tri,P,Q=base.setup(name,sg);ks=list(range(tri.K))[part::np_];t=time.time()
+    ta,S,D,c=ring(tri,G,C,st,T,ks,astep);np.savez(f'r_{name}{sg}_{st}_{part}.npz',ta=ta,S=S,D=D,ks=ks);print(name,sg,st,part,'graphs',c,'%.0fs'%(time.time()-t))

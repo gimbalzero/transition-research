@@ -1,0 +1,15 @@
+U weight 0.3 turn 0 change 1.1e-02 stress 0.78277 E 13.533 31s
+U weight 0.3 turn 1 change 5.9e-03 stress 0.78148 E 13.507 45s
+U weight 0.3 turn 2 change 1.6e-03 stress 0.78067 E 13.492 59s
+U weight 0.6 turn 0 change 1.1e-02 stress 0.78464 E 13.577 78s
+U weight 0.6 turn 1 change 1.2e-02 stress 0.77808 E 13.432 92s
+U weight 0.6 turn 2 change 4.0e-03 stress 0.77924 E 13.463 110s
+U weight 0.6 turn 3 change 3.3e-04 stress 0.77900 E 13.464 128s
+U weight 0.7 turn 0 change 4.0e-03 stress 0.77896 E 13.464 149s
+U weight 0.7 turn 1 change 2.1e-03 stress 0.77873 E 13.462 169s
+U weight 0.7 turn 2 change 6.7e-03 stress 0.77577 E 13.397 192s
+U weight 0.7 turn 3 change 6.9e-03 stress 0.77577 E 13.397 209s
+U weight 0.7 turn 4 change 1.9e-02 stress 0.78405 E 13.593 227s
+U weight 0.7 turn 5 change 9.5e-03 stress 0.78116 E 13.524 248s
+U weight 0.7 turn 6 change 1.9e-03 stress 0.77718 E 13.430 271s
+U weight 0.8 turn 0 change 1.3e-02 stress 0.78292 E 13.568 307s

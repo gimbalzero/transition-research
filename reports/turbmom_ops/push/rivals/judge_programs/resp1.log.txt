@@ -1,0 +1,6 @@
+S 1 mine step 0.20: size of stress change -0.01607  E -0.2707  energy left over/gross -5.7e-03
+S 1 mine step 0.10: size of stress change -0.01565  E -0.2587  energy left over/gross +4.2e-06
+S 1 mine extrapolated 0.10,0.20: size of stress change -0.01562  E -0.2591  energy left over/gross -1.2e-03
+S 2 mine step 0.20: size of stress change -0.00235  E -0.0524  energy left over/gross -1.4e-02
+S 2 mine step 0.10: size of stress change -0.00230  E -0.0389  energy left over/gross -1.7e-03
+S 2 mine extrapolated 0.10,0.20: size of stress change -0.00262  E -0.0430  energy left over/gross -4.3e-04

@@ -1,4 +1,5 @@
 # The term pairs leave out, on the pair solution (Herrad, rival 2, 28 December 2026)
+**JUDGED (Wiborgis, [report](../../judge/push_rivals_comparison.md), whose wordings bind): SOUND WITH LIMITS; complete and right, size 4 repeated by a second route; no candidate as it stands. That the flow has no answer at full weight isn't shown: followed to .92 its stress sits at the pairs' value.**
 
 **Status:** finished, 28 December, 17:00 UTC. Size 10 dropped (Ada). Odd: the first correction has the wrong sign for the gap, and the self-consistent solve didn't finish on the flow.
 

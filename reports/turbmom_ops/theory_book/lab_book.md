@@ -2313,3 +2313,10 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 **What broke.** "What pairs miss is one trio ring at a time", with bare corners. "Random sampling makes the ring cheap": its patterns nearly cancel.
 **What it taught.** (1) In this class of copies, ring signs and rides are one gap. (2) A one-time balance leaves the ring's place in time open, and that freedom alone moves the stress by 1.5 to 2%. (3) How strongly trios exchange and which ones exchange go with different rings (hint).
 (`push/budget-first/page.md`; rivals for one gap, goes to one judge.)
+
+## One judge on the four rivals (Wiborgis, 28 December 2026)
+**Question.** Is one of the four fixes a candidate, and was one thrown away too early?
+**Outcome.** *Judged.* None is a candidate. The first dropped term's size 4 numbers are repeated by a second route. Corrections to the four entries above: Ingrith's streak numbers have no log, and the ring's wrong sign there holds with a made-up loss; Theodrada's "no size-free form" means none among those tried, "at most a third" holds at the first stirring only; Aldith's "exactly 1 - lam" is at lowest order, for one symmetric table and the shortest ring.
+**What broke.** "Dressing each trio costs thousands of core hours": that was one way of summing. "The flow has no answer at full weight": both searches stopped by their own iteration.
+**What it taught.** Before a route is given up for its cost, take the products first and count again.
+(`judge/push_rivals_comparison.md`)

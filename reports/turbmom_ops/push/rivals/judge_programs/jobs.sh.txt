@@ -1,0 +1,2 @@
+for c in "S 1" "S 2" "U 0" "U 1"; do for st in 4 2; do for p in 0 1; do timeout 470 /home/user/transition-research/.venv/bin/python myring.py $c $st 6 1 $p 2 & done; wait; done; done
+for p in 0 1 2 3 4 5; do echo $p; done | xargs -P2 -I{} timeout 475 /home/user/transition-research/.venv/bin/python myring.py S 0 1 6 2 {} 6

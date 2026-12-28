@@ -1,0 +1,14 @@
+import os
+for v in("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ[v]="1"
+import mw,pairs,numpy as np,sys
+def setup(name,sg=0):
+    n,info=mw.cell(name,4,sgn=sg or None);tri=mw.Tri(n);P=pairs.Pairs(tri,.05,512,8192,1.0)
+    Q=(n.q*n.keep if name=='S' else np.full((tri.K,3),.00005/4))[:,:,None]*np.eye(3,dtype=complex)
+    return n,tri,P,Q
+def pair(name):
+    fn=f'p_{name}.npz'
+    if os.path.exists(fn): z=np.load(fn);return z['G'],z['C']
+    n,tri,P,Q=setup(name);G,C=P.start(np.array([np.eye(3)*.1+0j]*tri.K),'decay',1.4);G,C,_,i=P.solve(G,C,Q=Q,tol=1e-8)
+    print(name,i,mw.uv_of(n,C[:,0]),mw.E_of(C[:,0]).sum());np.savez(fn,G=G,C=C);return G,C
+if __name__=='__main__':
+    for nm in 'SU': pair(nm)
