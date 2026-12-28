@@ -240,4 +240,6 @@ Q0 t 0.1 uv -0.05413 over exact 0.0668 E 11.9371 lowest/largest now 0.9221 ever 
 Q0 t 1.1 uv -0.68761 over exact 0.8485 E 11.5748 lowest/largest now 0.3175 ever 0.3175 |T| 0.00296 |k4| 0.000411 (2 s)
 Q0 t 2.1 uv -0.87243 over exact 1.0765 E 11.9037 lowest/largest now 0.1988 ever 0.1988 |T| 0.00311 |k4| 0.00164 (4 s)
 ### st_.05.log
+exact, settled, nu 0.05 seed 1 uv -0.07836 +- 0.00012 E 1.0913 +- 0.0018
 ### st_.08.log
+exact, settled, nu 0.08 seed 1 uv -0.02968 +- 0.00014 E 0.4632 +- 0.0011
