@@ -1,0 +1,2 @@
+resume check (Re_tau 60, 5x5, M=4, start A): one run to t = 40, and one stopped at t = 20 and called again: state, random-number state
+and series are bit-identical (np.array_equal on y, rng, series: True).

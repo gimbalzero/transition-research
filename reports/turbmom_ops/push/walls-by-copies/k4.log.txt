@@ -1,0 +1,20 @@
+row guard, walls-by-copies-checks: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, walls-by-copies-checks: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, walls-by-copies-checks: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, walls-by-copies-checks: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, walls-by-copies-checks: after plane Re_b 26.0064, Re_tau 10: clear; nearest channel row 0, 94.6% off
+K4 M=1 signs true T=1000 h=0.02: E 13.3105 +- 0.2048 (2s; Wulfhild 14.0842)   int abs <uv> 0.30664 (Wulfhild 0.31431)   6 half waves, d 7   3s
+row guard, walls-by-copies-checks: 1 solves compared, 0 of them without a result; declared twins met: none
+row guard, walls-by-copies-checks: after plane Re_b 25.7899, Re_tau 10: clear; nearest channel row 0, 94.6% off
+K4 M=4 signs 1 T=1000 h=0.02: E 13.9128 +- 0.0860 (2s; Wulfhild 14.0842)   int abs <uv> 0.31915 (Wulfhild 0.31431)   6 half waves, d 7   8s
+row guard, walls-by-copies-checks: 1 solves compared, 0 of them without a result; declared twins met: none
+row guard, walls-by-copies-checks: after plane Re_b 25.7977, Re_tau 10: clear; nearest channel row 0, 94.6% off
+K4 M=8 signs 1 T=1000 h=0.02: E 13.9995 +- 0.0534 (2s; Wulfhild 14.0842)   int abs <uv> 0.31333 (Wulfhild 0.31431)   6 half waves, d 7   21s
+row guard, walls-by-copies-checks: 1 solves compared, 0 of them without a result; declared twins met: none
+row guard, walls-by-copies-checks: after plane Re_b 25.7635, Re_tau 10: clear; nearest channel row 0, 94.6% off
+K4 M=16 signs 1 T=600 h=0.02: E 14.0888 +- 0.0629 (2s; Wulfhild 14.0842)   int abs <uv> 0.31640 (Wulfhild 0.31431)   6 half waves, d 7   58s
+row guard, walls-by-copies-checks: 1 solves compared, 0 of them without a result; declared twins met: none
+
+real	0m58.752s
+user	1m31.594s
+sys	0m0.064s
