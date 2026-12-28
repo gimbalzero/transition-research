@@ -1,0 +1,12 @@
+#!/bin/sh
+# part two in the order of the list: size 4 and its references first, then size 40 (S and U side by side)
+python part2.py solve S 4 >> p2_S4.log 2>&1 &
+python part2.py solve U 4 >> p2_U4.log 2>&1 &
+wait
+python part2.py ref S >> p2_refS.log 2>&1 &
+python part2.py ref U >> p2_refU.log 2>&1 &
+wait
+python part2.py solve S 40 >> p2_S40.log 2>&1 &
+python part2.py solve U 40 >> p2_U40.log 2>&1 &
+wait
+echo part two solves end
