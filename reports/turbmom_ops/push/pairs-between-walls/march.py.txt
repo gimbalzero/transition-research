@@ -1,0 +1,129 @@
+"""Wulfhild: the plain pair closure marched in real time.  Both times kept, no steady state assumed, the mean answering.
+
+    d_t G(t,s) = L(t) G(t,s) + int_s^t Sig(t,r) G(r,s) dr ,                              G(s,s) = 1
+    d_t C(t,s) = L(t) C(t,s) + int_0^t Sig(t,r) C(r,s) dr + int_0^s D(t,r) G(s,r)^H dr
+    d_t C(t,t) = L C + C L^H + F + F^H + Q ,   F = int_0^t [ Sig(t,r) C(r,t) + D(t,r) G(t,r)^H ] dr
+Sig(t,r), D(t,r) are the exchange's sums at (G(t,r), C(t,r)): the replaceable part, as in the steady solvers.
+Time: the linear part by its exact exponential over a step (L at the middle of it), memory integrals by the trapezoid,
+predictor and corrector with one exchange a step.  Memory is kept for M steps (numerical: to be refined)."""
+import os, time
+import numpy as np, scipy.linalg as sl
+
+
+class March:
+    def __init__(s, net, ex, nu, dt, M, mean=None, U=None, C0=None, Q=None):
+        """mean: march_common.Mean (mean answers) or None (held).  U: mean coefficients (mean) or (U, dU) at yL (held).
+        C0 = [even, odd] each [wave, n, n]: the start."""
+        s.net, s.ex, s.nu, s.dt, s.M, s.mean = net, ex, nu, dt, M, mean
+        s.W = M + 1; s.K = net.K
+        s.blocks = [np.where(net.par == 1)[0], np.where(net.par == -1)[0]]
+        s.nb = [len(b) for b in s.blocks]
+        W, K = s.W, s.K
+        s.G = [np.zeros((W, W, K, n, n), complex) for n in s.nb]        # [t slot, s slot, wave]
+        s.C = [np.zeros((W, W, K, n, n), complex) for n in s.nb]
+        s.Q = [np.zeros((K, n, n), complex) for n in s.nb] if Q is None else [np.array([Q[k][np.ix_(b, b)] for k in range(K)]) for b in s.blocks]
+        s.Um = U; s.n = 0
+        if mean is None: s.UdU = U
+        for b in (0, 1):
+            s.G[b][0, 0] = np.eye(s.nb[b]); s.C[b][0, 0] = C0[b]
+        S, D = s.exchange(1)
+        s.S, s.D = S, D                                                # the row of the present time, in time order
+
+    def slots(s, m):
+        """slots of the last m times, oldest first"""
+        return np.arange(s.n - m + 1, s.n + 1) % s.W
+
+    def exchange(s, m):
+        I = s.slots(m); i = s.n % s.W
+        G = [np.moveaxis(s.G[b][i, I], 0, 1) for b in (0, 1)]           # [wave, time, n, n]
+        C = [np.moveaxis(s.C[b][i, I], 0, 1) for b in (0, 1)]
+        return s.ex.sums(G, C)
+
+    def operators(s, U, dU):
+        L = s.net.linear(U, dU, s.nu)
+        return [np.array([sl.expm(L[k][np.ix_(b, b)] * s.dt) for k in range(s.K)]) for b in s.blocks]
+
+    def memory(s, b, m, S, D):
+        """I_G(n,j), I_C(n,j) for the m last times j, with the rows S, D [wave, time, n, n] of time n (the last one)"""
+        I = s.slots(m); n = s.nb[b]; dt = s.dt
+        IG = np.empty((m, s.K, n, n), complex); IC = np.empty_like(IG)
+        ix = np.ix_(I, I)
+        for k in range(s.K):
+            G = s.G[b][ix[0], ix[1], k]; C = s.C[b][ix[0], ix[1], k]          # [r, j, n, n]
+            big = lambda X: X.transpose(0, 2, 1, 3).reshape(m * n, m * n)
+            Sr = S[b][k].transpose(1, 0, 2).reshape(n, m * n); Dr = D[b][k].transpose(1, 0, 2).reshape(n, m * n)
+            out = lambda X: X.reshape(n, m, n).transpose(1, 0, 2)
+            j = np.arange(m)
+            # int_{t_j}^{t_n} Sig G: G(r,j) is zero for r < j
+            x = out(Sr @ big(G)) - .5 * S[b][k] @ G[j, j] - .5 * S[b][k][-1] @ G[-1]
+            IG[:, k] = dt * x
+            x = out(Sr @ big(C)) - .5 * (S[b][k][0] @ C[0] + S[b][k][-1] @ C[-1])
+            GH = G.transpose(1, 0, 3, 2).conj()                                # [r, j] = G(j,r)^H, zero for r > j
+            y = out(Dr @ big(GH)) - .5 * D[b][k][0] @ GH[0] - .5 * D[b][k] @ GH[j, j]
+            IC[:, k] = dt * (x + y)
+        return IG, IC
+
+    def step(s):
+        W, dt = s.W, s.dt
+        m = min(s.n + 1, s.M + 1)                     # times up to n that are kept
+        keep = min(m, s.M)                            # of them, those still kept at n+1
+        net = s.net
+        if s.mean is None: U, dU = s.UdU
+        else:
+            uv0 = s.uv()
+            U, dU = s.mean.values(s.Um)
+            U2, dU2 = s.mean.values(s.mean.step(s.Um, uv0, uv0))
+            U, dU = .5 * (U + U2), .5 * (dU + dU2)
+        E = s.operators(U, dU)
+        I = s.slots(m); i0 = s.n % W; new = (s.n + 1) % W
+        old = I[m - keep:]
+        P = [s.memory(b, m, s.S, s.D) for b in (0, 1)]
+        Fn = [P[b][1][-1] + P[b][1][-1].conj().transpose(0, 2, 1) + s.Q[b] for b in (0, 1)]
+        base = []
+        for b in (0, 1):
+            IG, IC = P[b][0][m - keep:], P[b][1][m - keep:]
+            Gp = E[b][None] @ (s.G[b][i0, old] + dt * IG); Cp = E[b][None] @ (s.C[b][i0, old] + dt * IC)
+            EH = E[b].conj().transpose(0, 2, 1)
+            Ctt = E[b] @ s.C[b][i0, i0] @ EH + dt * (E[b] @ Fn[b] @ EH)
+            base.append((E[b] @ (s.G[b][i0, old] + .5 * dt * IG), E[b] @ (s.C[b][i0, old] + .5 * dt * IC),
+                         E[b] @ s.C[b][i0, i0] @ EH + .5 * dt * (E[b] @ Fn[b] @ EH)))
+            s.put(b, new, old, Gp, Cp, Ctt)
+        s.n += 1
+        S, D = s.exchange(keep + 1)
+        for b in (0, 1):
+            IG, IC = s.memory(b, keep + 1, S, D)
+            F = IC[-1] + IC[-1].conj().transpose(0, 2, 1) + s.Q[b]
+            G = base[b][0] + .5 * dt * IG[:-1]; C = base[b][1] + .5 * dt * IC[:-1]
+            Ctt = base[b][2] + .5 * dt * F
+            s.put(b, new, old, G, C, (Ctt + Ctt.conj().transpose(0, 2, 1)) / 2)
+        s.S, s.D = S, D
+        if s.mean is not None: s.Um = s.mean.step(s.Um, uv0, s.uv())
+
+    def put(s, b, new, old, G, C, Ctt):
+        s.G[b][new, old] = G; s.G[b][old, new] = 0; s.G[b][new, new] = np.eye(s.nb[b])
+        s.C[b][new, old] = C; s.C[b][old, new] = C.conj().transpose(0, 1, 3, 2); s.C[b][new, new] = Ctt
+
+    # ---- readings
+    def now(s): return [s.C[b][s.n % s.W, s.n % s.W] for b in (0, 1)]
+
+    def E(s):
+        return float(sum(2 * np.real(np.einsum('k,kaa->', s.net.mult, c)) for c in s.now()))
+
+    def uv(s):
+        net = s.net
+        return 2 * np.real(sum(np.einsum('k,kma,kmn,kna->a', net.mult, net.phiL[:, 0][:, ib], c, net.phiL[:, 1][:, ib].conj(), optimize=True)
+                               for c, ib in zip(s.now(), s.blocks)))
+
+    def lowest(s):
+        ev = [np.linalg.eigvalsh((c + c.conj().transpose(0, 2, 1)) / 2) for c in s.now()]
+        return float(min(e.min() for e in ev) / max(max(e.max() for e in ev), 1e-300))
+
+    def save(s, file):
+        np.savez(file + '.tmp.npz', n=s.n, Um=s.Um if s.mean is not None else 0, G0=s.G[0], G1=s.G[1], C0=s.C[0], C1=s.C[1],
+                 S0=s.S[0], S1=s.S[1], D0=s.D[0], D1=s.D[1])
+        os.replace(file + '.tmp.npz', file)
+
+    def load(s, file):
+        z = np.load(file)
+        s.n = int(z['n']); s.G = [z['G0'], z['G1']]; s.C = [z['C0'], z['C1']]; s.S = [z['S0'], z['S1']]; s.D = [z['D0'], z['D1']]
+        if s.mean is not None: s.Um = z['Um']

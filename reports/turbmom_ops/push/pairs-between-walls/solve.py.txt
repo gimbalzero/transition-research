@@ -1,0 +1,139 @@
+"""Wulfhild: pairs on their own two-time average, at fixed places, between walls.  The loop is that of
+push/many-waves/run/pairs.py.txt (stirring given), for d modes a wave, with the exchange a plug-in and the mean flow answering.
+A turn: exchange from (G,C); wave by wave g = (-iw - L - Sig^)^-1, C^ = g (Q + D^ + D^H) g^H, a reference
+G_ref = (1+gam a) e^{(L-gam)a} taken off before transforms; then, if the mean is free, U from the momentum balance."""
+import os, time
+import numpy as np, scipy.linalg as sl
+
+
+class Pairs:
+    """net: walls.Net (or anything with K, d, par, mir, hv, linear, uv, mean); ex: exchange object; nu.
+    U, dU: mean at net.yL (or L given directly).  Q [K,d,d]: made-up stirring (checks and continuation only).
+    saving: split every wave into its even and odd motions (needs U even), and solve one of each mirror pair (kx, +-kz)."""
+
+    def __init__(s, net, ex, nu=None, U=None, dU=None, L=None, da=.05, nage=256, nfft=4095, gam=1.0, Q=None, saving=False):
+        s.net, s.ex, s.nu, s.da, s.na, s.N, s.gam = net, ex, nu, da, nage + 1, nfft, gam
+        assert s.N >= 2 * s.na
+        K, d = s.K, s.d = net.K, net.d
+        s.a = np.arange(s.na) * da; s.om = 2 * np.pi * np.fft.fftfreq(nfft, da)
+        s.Q = np.zeros((K, d, d), complex) if Q is None else Q
+        if saving:
+            s.blocks = [np.where(net.par == 1)[0], np.where(net.par == -1)[0]]
+            at = {w: k for k, w in enumerate(net.hv)}
+            s.image = {k: at[(i, -j)] for k, (i, j) in enumerate(net.hv) if i > 0 and j < 0}
+            if hasattr(ex, 'only'): ex.only = [k for k in range(K) if k not in s.image]; ex.even = True
+        else:
+            s.blocks = [np.arange(d)]; s.image = {}
+        s.solved = [k for k in range(K) if k not in s.image]
+        s.U, s.dU = U, dU
+        s.setL(L if L is not None else net.linear(U, dU, nu))
+
+    def setL(s, L):
+        s.L = L; s.ref = {}
+        g = s.gam
+        for k in s.solved:
+            for b, ix in enumerate(s.blocks):
+                n = len(ix); I = np.eye(n); Lk = L[k][np.ix_(ix, ix)]; M = Lk - g * I
+                A2 = np.block([[M, g * I], [0 * I, M]]); E = sl.expm(A2 * s.da)
+                top = np.zeros((s.na, n, 2 * n), complex); top[0, :, :n] = I
+                for j in range(1, s.na): top[j] = top[j - 1] @ E
+                Q = s.Q[k][np.ix_(ix, ix)]
+                if np.abs(Q).max() > 0:
+                    Bm = np.vstack([I, I])
+                    P = sl.solve_sylvester(A2, A2.conj().T, -(Bm @ Q @ Bm.T).astype(complex))
+                    Cr = top @ P[:, :n]
+                else: Cr = 0
+                s.ref[k, b] = (top[:, :, :n] + top[:, :, n:], Cr, M)
+
+    def ft(s, f):                                    # int_0^inf e^{i w a} f(a), trapezoid to the last age
+        return (np.fft.ifft(f, n=s.N, axis=0) * s.N - .5 * f[0]) * s.da
+
+    def inv(s, F):                                   # back to ages; index j is age j da, negative ages at the end
+        return np.fft.fft(F, axis=0) / (s.N * s.da)
+
+    def fill(s, X):
+        P = s.net.mir
+        for k, k0 in s.image.items(): X[k] = X[k0] * np.outer(P, P)
+        return X
+
+    def turn(s, G, C):
+        Sg, D = s.ex.sums(G, C, s.U)
+        Gn = np.zeros_like(G); Cn = np.zeros_like(C); early = 0.
+        for k in s.solved:
+            for b, ix in enumerate(s.blocks):
+                I = np.ix_(ix, ix); n = len(ix); Gref, Cref, M = s.ref[k, b]; J = np.eye(n)
+                w = -1j * s.om[:, None, None] * J
+                g = np.linalg.inv(w - s.L[k][I] - s.ft(Sg[k][(slice(None),) + I]))
+                gr = np.linalg.inv(w - M); gref = gr + s.gam * (gr @ gr)
+                Dh = s.ft(D[k][(slice(None),) + I]); Dh = Dh + Dh.conj().transpose(0, 2, 1)
+                x = s.inv(g - gref); Gn[k][(slice(None),) + I] = Gref + x[:s.na]
+                early = max(early, np.abs(x[s.N // 2:]).max())
+                c = g @ Dh @ g.conj().transpose(0, 2, 1)
+                Q = s.Q[k][I]
+                if np.abs(Q).max() > 0: c = c + g @ Q @ g.conj().transpose(0, 2, 1) - gref @ Q @ gref.conj().transpose(0, 2, 1)
+                Cn[k][(slice(None),) + I] = Cref + s.inv(c)[:s.na]
+        s.Sg, s.D = Sg, D
+        return s.fill(Gn), s.fill(Cn), early
+
+    def start(s):
+        """linear motion, with the stirring's own averages"""
+        K, na, d = s.K, s.na, s.d
+        G = np.zeros((K, na, d, d), complex); C = G.copy()
+        for k in s.solved:
+            E = sl.expm(s.L[k] * s.da); G[k, 0] = np.eye(d)
+            for j in range(1, na): G[k, j] = G[k, j - 1] @ E
+            P = sl.solve_continuous_lyapunov(s.L[k], -s.Q[k]) if np.abs(s.Q[k]).max() > 0 else 0 * s.Q[k]
+            C[k] = G[k] @ P
+        return s.fill(G), s.fill(C)
+
+    def solve(s, G=None, C=None, tol=1e-6, itmax=300, mix=.5, free_mean=False, mean_mix=.5, nut=None, verbose=False,
+              save=None, keep_every=300.):
+        """turns with Anderson mixing over the last turns (same fixed points, as in pairs.py).  free_mean: after each turn
+        U from the momentum balance.  nut: numerical preconditioner of the mean, a function of y (does not move the answer)."""
+        if G is None: G, C = s.start()
+        t0 = time.time(); hist = []; it0 = 0; last = t0
+        sc = max(np.abs(C[:, 0]).max(), 1e-30)
+        U, dU = s.U, s.dU
+        if save and os.path.exists(save):
+            z = np.load(save); G, C, U, dU, sc, it0 = z['G'], z['C'], z['U'], z['dU'], float(z['sc']), int(z['it'])
+            hist = [(z['hx'][i], z['hf'][i]) for i in range(len(z['hx']))]
+            if free_mean: s.U, s.dU = U, dU; s.setL(s.net.linear(U, dU, s.nu))
+        ng = G.size
+        info = dict(why='turns do not settle', it=it0)
+        for it in range(it0, itmax):
+            Gn, Cn, early = s.turn(G, C)
+            dm = 0.
+            if free_mean:
+                uv = s.net.uv(Cn[:, 0])
+                nt = None if nut is None else nut(s.net.yL)
+                Un, dUn = s.net.mean(uv, s.nu, s.U, s.dU, nt)
+                dm = float(np.abs(Un - s.U).max() / max(np.abs(s.U).max(), 1e-30))
+            d = max(np.abs(Cn - C).max() / sc, np.abs(Gn - G).max(), dm)
+            if verbose: print('   turn', it, 'change %.2e' % d, 'mean %.1e' % dm, '%.1fs' % (time.time() - t0), flush=True)
+            info = dict(it=it + 1, d=float(d), early=float(early), why='turns do not settle')
+            if not np.isfinite(d) or d > 1e8: info['why'] = 'runs away'; return None, None, info
+            if d < tol: G, C = Gn, Cn; info['why'] = ''; break
+            nU = len(s.net.yL) if free_mean else 0
+            x = np.concatenate([G.ravel(), C.ravel() / sc] + ([s.U] if free_mean else []))
+            f = np.concatenate([Gn.ravel(), Cn.ravel() / sc] + ([Un] if free_mean else [])) - x
+            hist.append((x, f)); hist[:] = hist[-6:]
+            beta = np.full(x.size, mix)
+            if free_mean: beta[-nU:] = mean_mix
+            if len(hist) > 1 and it > 3:
+                dF = np.array([f - h[1] for h in hist[:-1]]); dX = np.array([x - h[0] for h in hist[:-1]])
+                M = np.real(dF.conj() @ dF.T); r = np.real(dF.conj() @ f)
+                gm = np.linalg.solve(M + 1e-12 * np.trace(M) * np.eye(len(M)), r)
+                xn = x + beta * f - gm @ (dX + beta * dF)
+            else: xn = x + beta * f
+            G = xn[:ng].reshape(G.shape); C = xn[ng:2 * ng].reshape(C.shape) * sc
+            if free_mean:
+                s.U = xn[-nU:].real
+                co = np.polynomial.legendre.legfit(s.net.yL, s.U, nU - 1)
+                s.dU = np.polynomial.legendre.legval(s.net.yL, np.polynomial.legendre.legder(co))
+                s.setL(s.net.linear(s.U, s.dU, s.nu))
+            if save and time.time() - last > keep_every:
+                np.savez(save + '.tmp.npz', G=G, C=C, U=s.U if s.U is not None else 0, dU=s.dU if s.dU is not None else 0,
+                         sc=sc, it=it + 1, hx=np.array([h[0] for h in hist]), hf=np.array([h[1] for h in hist]))
+                os.replace(save + '.tmp.npz', save); last = time.time()
+        info['end'] = float(np.abs(C[:, -1]).max() / max(np.abs(C[:, 0]).max(), 1e-30))
+        return G, C, info

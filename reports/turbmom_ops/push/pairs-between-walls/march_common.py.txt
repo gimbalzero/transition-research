@@ -1,0 +1,20 @@
+"""Wulfhild: the mean flow marched with the swirls, dU/dt = 1 + nu U'' - d<uv>/dy, U(+-1) = 0 (Crank-Nicolson,
+Galerkin in the polynomials chi of the channel simulation's basis).  Shared by the march of the pairs and of the exact equations."""
+import numpy as np
+
+
+class Mean:
+    def __init__(s, net, nu, dt):
+        m = min(2 * net.deg + 1, len(net.yL) - 1)          # <uv> has degree 2 deg at most: more chi would not feel it, and the points could not tell them apart
+        y, w = net.yL, net.wL
+        B = net.B.__class__(m + 2 + (m % 2), 2 * len(y))
+        t = B.at(y); s.chi, s.dchi = t[3][:, :m], t[4][:, :m]
+        M = (s.chi * w[:, None]).T @ s.chi; K = (s.dchi * w[:, None]).T @ s.dchi
+        s.A = np.linalg.inv(M + .5 * dt * nu * K); s.Bm = M - .5 * dt * nu * K
+        s.f = dt * s.chi.T @ w; s.D = dt * (s.dchi * w[:, None]).T; s.M = M; s.w = w
+
+    def project(s, U): return np.linalg.solve(s.M, (s.chi * s.w[:, None]).T @ U)
+
+    def step(s, a, uv0, uv1): return s.A @ (s.Bm @ a + s.f + s.D @ (.5 * (uv0 + uv1)))
+
+    def values(s, a): return s.chi @ a, s.dchi @ a

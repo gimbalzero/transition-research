@@ -1,0 +1,48 @@
+"""Measured time of one turn's two parts, one core, on filled-in arrays (no solve, no flow).  cost.py [small|big]"""
+import sys, time, resource
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, ex, sv = load('walls'), load('exchange'), load('solve')
+rng = np.random.default_rng(0)
+
+
+def exchange(Mx, Mz, nv, na=2, rows=8, direct=False):
+    net = walls.Net(1.0, 2.0, Mx, Mz, nv, nv)
+    half = [k for k, (i, j) in enumerate(net.hv) if not (i > 0 and j < 0)]
+    G = (rng.standard_normal((net.K, na, net.d, net.d)) + 0j) / net.d
+    E = ex.Fast(net, only=half, batch=1, rows=rows, even=True)
+    t = time.time(); E.sums(G, G); t = (time.time() - t) / na
+    out = [net, len(half), t]
+    if direct:
+        D = ex.Direct(net); t = time.time(); D.sums(G, G); out.append((time.time() - t) / na)
+    return out
+
+
+def wave(n, na, nfft):
+    """one wave, one block of n motions: transforms and the inversion at every frequency; then the reference"""
+    class N0: K = 1; d = n; par = np.ones(n); mir = np.ones(n); hv = [(1, 0)]
+
+    class E0:
+        def sums(s, G, C, U=None): return G * 0.01, C * 0.01
+    L = -np.diag(np.arange(1, n + 1.)) + 1j * (rng.standard_normal((n, n)))
+    L = L.astype(complex)[None]
+    t = time.time(); P = sv.Pairs(N0(), E0(), L=L, da=.01, nage=na, nfft=nfft); tr = time.time() - t
+    G = (rng.standard_normal((1, P.na, n, n)) + 0j) / n / 50
+    t = time.time(); P.turn(G, G); return time.time() - t, tr
+
+
+print("exchange, one age, seconds (waves solved = one of each mirror pair)")
+print("  net     waves  solved  motions d  heights  seconds   mode-tensor sum")
+small = [(2, 2, 8, True), (4, 4, 8, True), (4, 4, 16, False), (8, 8, 8, False), (8, 8, 16, False)]
+big = [(10, 10, 32, False), (13, 13, 32, False), (16, 16, 32, False), (16, 16, 48, False)]
+for Mx, Mz, nv, direct in (big if sys.argv[1:] == ['big'] else small):
+    o = exchange(Mx, Mz, nv, na=1 if nv >= 32 else 2, rows=4 if nv >= 32 else 8, direct=direct)
+    net = o[0]
+    print("  %2d x %-2d %5d %6d %8d %9d %9.3f %s" % (Mx, Mz, net.K, o[1], net.d, len(net.wq), o[2], "%9.3f" % o[3] if direct else ""), flush=True)
+print("peak memory %.1f GB" % (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6))
+if sys.argv[1:] != ['big']:
+    print("one wave: one parity block of n motions, seconds per turn (turn) and per new mean (reference)")
+    for n in (8, 16, 32):
+        for na, nfft in ((256, 1023), (1024, 4095)):
+            a, b = wave(n, na, nfft)
+            print("  n %2d  ages %4d  frequencies %4d   turn %7.3f   reference %7.3f" % (n, na, nfft, a, b), flush=True)

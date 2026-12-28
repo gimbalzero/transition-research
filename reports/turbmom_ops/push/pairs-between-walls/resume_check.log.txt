@@ -1,0 +1,6 @@
+row guard, pairs-between-walls-resume: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-resume: after plane Re_b 23.6084, Re_tau 10: clear; nearest channel row 0, 94.6% off
+row guard, pairs-between-walls-resume: after plane Re_b 23.4798, Re_tau 10: clear; nearest channel row 0, 94.6% off
+row guard, pairs-between-walls-resume: after plane Re_b 23.6084, Re_tau 10: clear; nearest channel row 0, 94.6% off
+through against resumed: G bit-identical  C bit-identical  U bit-identical
+row guard, pairs-between-walls-resume: 3 solves compared, 0 of them without a result; declared twins met: none

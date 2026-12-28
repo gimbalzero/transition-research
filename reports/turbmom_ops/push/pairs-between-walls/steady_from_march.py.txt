@@ -1,0 +1,31 @@
+"""the end state of a march (no stirring) put into the steady solver (compact.Wall, Q = 0, mean free): how far does a turn move it,
+and do the turns stay there?  steady_from_march.py Re_tau march_state.npz dt nv [turns]"""
+import sys
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp, mc = load('walls'), load('compact'), load('march_common')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+Re = float(sys.argv[1]); nu = 1 / Re; z = np.load(sys.argv[2]); dt = float(sys.argv[3]); nv = int(sys.argv[4]); turns = int(sys.argv[5]) if len(sys.argv) > 5 else 10
+net = walls.Net(1.0, 2.0, 2, 2, nv, nv, quarter=True); net.drop()
+W = z['G0'].shape[0]; M = W - 1; n = int(z['n']); slot = (n - np.arange(W)) % W
+G = [np.moveaxis(z['G%d' % b][n % W, slot], 0, 1) for b in (0, 1)]        # by age
+C = [np.moveaxis(z['C%d' % b][n % W, slot], 0, 1) for b in (0, 1)]
+mean = mc.Mean(net, nu, dt); U, dU = mean.values(z['Um'])
+guard = RowGuard("pairs-between-walls-steady")
+with guard.solve("plane", Re_tau=Re) as s:
+    R = cp.Wall(net, cp.Compact(net, rows=12), nu, U, dU, da=dt, nage=M, nfft=4095)
+    E0 = R.E(C); ub0 = .5 * np.sum(net.wL * U)
+    print("march state: E %.5f  U_bulk %.4f; answers and averages at the last age %.1e, %.1e of age zero" % (E0, ub0,
+          max(np.abs(g[:, -1]).max() for g in G), max(np.abs(c[:, -1]).max() for c in C) / max(np.abs(c[:, 0]).max() for c in C)), flush=True)
+    for it in range(turns):
+        Gn, Cn = R.turn(G, C)
+        dC = max(np.abs(a - b).max() for a, b in zip(Cn, C)) / max(np.abs(c[:, 0]).max() for c in C)
+        dG = max(np.abs(a - b).max() for a, b in zip(Gn, G)) / max(np.abs(g).max() for g in G)
+        Un, dUn = net.mean(R.uv(Cn), nu, R.U, R.dU)
+        print("   turn %d: moves G %.1e  C %.1e  U %.1e;  E %.5f  U_bulk %.4f  early %.1e  lowest eigenvalue %.1e" % (it + 1, dG, dC,
+              np.abs(Un - R.U).max() / np.abs(R.U).max(), R.E(Cn), .5 * np.sum(net.wL * Un), R.early, R.lowest(Cn)), flush=True)
+        if not np.isfinite(dC) or dC > 10: break
+        G, C = Gn, Cn                       # plain turns; the mean held at the march's
+    s.result(Re_tau=Re, Re_b=ub0 * Re)
+guard.close()

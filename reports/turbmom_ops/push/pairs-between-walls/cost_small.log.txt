@@ -1,0 +1,15 @@
+exchange, one age, seconds (waves solved = one of each mirror pair)
+  net     waves  solved  motions d  heights  seconds   mode-tensor sum
+   2 x 2     12      8       16        17     0.014     0.024
+   4 x 4     40     24       16        17     0.041     0.321
+   4 x 4     40     24       32        29     0.142 
+   8 x 8    144     80       16        17     0.191 
+   8 x 8    144     80       32        29     0.512 
+peak memory 0.5 GB
+one wave: one parity block of n motions, seconds per turn (turn) and per new mean (reference)
+  n  8  ages  256  frequencies 1023   turn   0.013   reference   0.001
+  n  8  ages 1024  frequencies 4095   turn   0.063   reference   0.005
+  n 16  ages  256  frequencies 1023   turn   0.074   reference   0.003
+  n 16  ages 1024  frequencies 4095   turn   0.323   reference   0.011
+  n 32  ages  256  frequencies 1023   turn   0.367   reference   0.012
+  n 32  ages 1024  frequencies 4095   turn   1.557   reference   0.041

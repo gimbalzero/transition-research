@@ -1,0 +1,96 @@
+   stirring x 0.001, turn 0: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 1: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 2: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 3: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 4: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 5: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 6: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 7: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 8: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 9: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 10: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 11: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 12: growth 0.001  along itself +1.00
+   stirring x 0.001, turn 13: growth 0.001  along itself +1.00
+   where: in G 0.87, in C 0.13;  by wave (kx, kz): (0, 2) 0.86 (1, 1) 0.11
+   by age: 0-2 0.00, 2-10 0.61, 10-30 0.39, 30-80 0.00
+   G       wave (0, 1): part that breaks the mirror symmetry 6.61e-17
+   G       wave (0, 2): part that breaks the mirror symmetry 4.11e-17
+   C       wave (0, 1): part that breaks the mirror symmetry 3.84e-17
+   C       wave (0, 2): part that breaks the mirror symmetry 4.43e-17
+   G step  wave (0, 1): part that breaks the mirror symmetry 6.91e-07
+   G step  wave (0, 2): part that breaks the mirror symmetry 1.84e-08
+   C step  wave (0, 1): part that breaks the mirror symmetry 1.42e-07
+   C step  wave (0, 2): part that breaks the mirror symmetry 8.13e-09
+   stirring x 0.1, turn 0: growth 0.060  along itself +1.00
+   stirring x 0.1, turn 1: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 2: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 3: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 4: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 5: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 6: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 7: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 8: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 9: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 10: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 11: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 12: growth 0.059  along itself +1.00
+   stirring x 0.1, turn 13: growth 0.059  along itself +1.00
+   where: in G 0.85, in C 0.15;  by wave (kx, kz): (0, 1) 0.02 (0, 2) 0.85 (1, 1) 0.13
+   by age: 0-2 0.00, 2-10 0.67, 10-30 0.33, 30-80 0.00
+   G       wave (0, 1): part that breaks the mirror symmetry 6.36e-17
+   G       wave (0, 2): part that breaks the mirror symmetry 4.44e-17
+   C       wave (0, 1): part that breaks the mirror symmetry 3.72e-17
+   C       wave (0, 2): part that breaks the mirror symmetry 4.62e-17
+   G step  wave (0, 1): part that breaks the mirror symmetry 8.75e-09
+   G step  wave (0, 2): part that breaks the mirror symmetry 2.69e-10
+   C step  wave (0, 1): part that breaks the mirror symmetry 2.42e-09
+   C step  wave (0, 2): part that breaks the mirror symmetry 9.26e-11
+   stirring x 1, turn 0: growth 1.125  along itself +0.96
+   stirring x 1, turn 1: growth 0.902  along itself +0.97
+   stirring x 1, turn 2: growth 1.100  along itself +0.98
+   stirring x 1, turn 3: growth 0.931  along itself +0.99
+   stirring x 1, turn 4: growth 1.071  along itself +0.99
+   stirring x 1, turn 5: growth 0.954  along itself +0.99
+   stirring x 1, turn 6: growth 1.050  along itself +1.00
+   stirring x 1, turn 7: growth 0.971  along itself +1.00
+   stirring x 1, turn 8: growth 1.035  along itself +1.00
+   stirring x 1, turn 9: growth 0.983  along itself +1.00
+   stirring x 1, turn 10: growth 1.025  along itself +1.00
+   stirring x 1, turn 11: growth 0.991  along itself +1.00
+   stirring x 1, turn 12: growth 1.018  along itself +1.00
+   stirring x 1, turn 13: growth 0.996  along itself +1.00
+   where: in G 0.47, in C 0.53;  by wave (kx, kz): (0, 1) 0.03 (0, 2) 0.55 (1, 1) 0.42
+   by age: 0-2 0.00, 2-10 0.68, 10-30 0.32, 30-80 0.00
+   G       wave (0, 1): part that breaks the mirror symmetry 6.78e-17
+   G       wave (0, 2): part that breaks the mirror symmetry 5.20e-17
+   C       wave (0, 1): part that breaks the mirror symmetry 4.06e-17
+   C       wave (0, 2): part that breaks the mirror symmetry 6.52e-17
+   G step  wave (0, 1): part that breaks the mirror symmetry 5.70e-10
+   G step  wave (0, 2): part that breaks the mirror symmetry 2.85e-11
+   C step  wave (0, 1): part that breaks the mirror symmetry 1.65e-10
+   C step  wave (0, 2): part that breaks the mirror symmetry 1.24e-11
+   stirring x 1.2, turn 0: growth 0.205  along itself -0.59
+   stirring x 1.2, turn 1: growth 0.690  along itself -0.31
+   stirring x 1.2, turn 2: growth 0.255  along itself +0.49
+   stirring x 1.2, turn 3: growth 1.206  along itself +0.45
+   stirring x 1.2, turn 4: growth 0.324  along itself +0.42
+   stirring x 1.2, turn 5: growth 2.529  along itself -0.00
+   stirring x 1.2, turn 6: growth 0.230  along itself -0.31
+   stirring x 1.2, turn 7: growth 5.458  along itself -0.41
+   stirring x 1.2, turn 8: growth 0.206  along itself -0.44
+   stirring x 1.2, turn 9: growth 6.335  along itself -0.43
+   stirring x 1.2, turn 10: growth 0.213  along itself -0.34
+   stirring x 1.2, turn 11: growth 6.161  along itself -0.33
+   stirring x 1.2, turn 12: growth 0.216  along itself -0.24
+   stirring x 1.2, turn 13: growth 6.065  along itself -0.23
+   where: in G 0.00, in C 1.00;  by wave (kx, kz): (2, 0) 1.00
+   by age: 0-2 0.01, 2-10 0.12, 10-30 0.45, 30-80 0.42
+   G       wave (0, 1): part that breaks the mirror symmetry 6.25e-17
+   G       wave (0, 2): part that breaks the mirror symmetry 1.09e-16
+   C       wave (0, 1): part that breaks the mirror symmetry 5.39e-17
+   C       wave (0, 2): part that breaks the mirror symmetry 2.23e-16
+   G step  wave (0, 1): part that breaks the mirror symmetry 2.14e-10
+   G step  wave (0, 2): part that breaks the mirror symmetry 1.67e-10
+   C step  wave (0, 1): part that breaks the mirror symmetry 8.67e-11
+   C step  wave (0, 2): part that breaks the mirror symmetry 7.10e-11

@@ -1,0 +1,79 @@
+"""Wulfhild: Newton-Krylov on the same steady equations (turn(x) - x = 0, energy E held, q and the mean answering).
+A method only: the equations and their solutions are those of compact.Wall.  GMRES with differences of turns, backtracking.
+newton.py Re_tau start.npz outdir E [--krylov n] [--steps n] [--nodes m]"""
+import sys, os, time, argparse
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, cp = load('walls'), load('compact')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+ap = argparse.ArgumentParser()
+ap.add_argument('Re', type=float); ap.add_argument('start'); ap.add_argument('out'); ap.add_argument('E', type=float)
+ap.add_argument('--krylov', type=int, default=60); ap.add_argument('--steps', type=int, default=12); ap.add_argument('--nodes', type=int, default=120)
+ap.add_argument('--net', type=int, nargs=3, default=[2, 2, 6]); ap.add_argument('--ages', type=float, nargs=3, default=[.02, 4000, 16383])
+a = ap.parse_args()
+Re, nu = a.Re, 1 / a.Re; assert Re < 100
+os.makedirs(a.out, exist_ok=True); out = os.path.join(a.out, "Re%g_E%g.npz" % (Re, a.E))
+guard = RowGuard("pairs-between-walls-newton")
+net = walls.Net(1.0, 2.0, a.net[0], a.net[1], a.net[2], a.net[2], quarter=True); net.drop()
+Q = np.array([np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+z = np.load(out if os.path.exists(out) else a.start)                     # resumes from its own last step
+G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]
+with guard.solve("plane", Re_tau=Re) as s:
+    R = cp.Wall(net, cp.Compact(net, rows=12), nu, z['U'], z['dU'], da=a.ages[0], nage=int(a.ages[1]), nfft=int(a.ages[2]), Q=Q, q=float(z['q']), nodes=a.nodes, energy=a.E)
+    f = a.E / R.E(C); C = [x * f for x in C]
+    gs = max(np.abs(x).max() for x in G); sc = max(np.abs(x[:, 0]).max() for x in C); us = max(np.abs(R.U).max(), 1.0)
+    shapes = [x.shape for x in G]; V = R.net.yL
+
+    def pack(G, C, U): return np.concatenate([x.view(float).ravel() / gs for x in G] + [x.view(float).ravel() / sc for x in C] + [U / us])
+
+    def unpack(v):
+        o = 0; got = []
+        for i, sh in enumerate(shapes * 2):
+            n = 2 * int(np.prod(sh)); got.append(v[o:o + n].view(complex).reshape(sh) * (sc if i >= 2 else gs)); o += n
+        return got[:2], got[2:], v[o:] * us
+
+    def turn(v):
+        G, C, U = unpack(v.copy())
+        co = np.polynomial.legendre.legfit(V, U, len(V) - 1)
+        R.setU(U, np.polynomial.legendre.legval(V, np.polynomial.legendre.legder(co)))
+        Gn, Cn = R.turn(G, C)
+        Un, _ = R.net.mean(R.uv(Cn), nu, R.U, R.dU)
+        return pack(Gn, Cn, Un) - v
+
+    x = pack(G, C, R.U); Fx = turn(x); t0 = time.time(); count = 1
+    state = 'not found'
+    for step in range(a.steps):
+        big = np.abs(Fx[:-len(V)]).max(); r0 = np.linalg.norm(Fx)
+        print("   step %d: largest change %.2e  norm %.3e  q %.6g  U_bulk %.4f  turns so far %d  %.0fs" % (step, np.abs(Fx).max(), r0, R.q, .5 * np.sum(net.wL * unpack(x)[2]), count, time.time() - t0), flush=True)
+        if np.abs(Fx).max() < 3e-4: state = 'settled'; break
+        # GMRES on J dx = -F, J v by differences
+        m = a.krylov; B = np.zeros((m + 1, x.size), np.float32); H = np.zeros((m + 1, m))
+        B[0] = -Fx / r0
+        for j in range(m):
+            v = B[j].astype(float); eps = 1e-6 * max(np.linalg.norm(x), 1.0) / np.linalg.norm(v)
+            xq = R.q; w = (turn(x + eps * v) - Fx) / eps; count += 1
+            for i in range(j + 1): H[i, j] = B[i].astype(float) @ w; w -= H[i, j] * B[i]
+            H[j + 1, j] = np.linalg.norm(w); B[j + 1] = w / H[j + 1, j]
+            e = np.zeros(j + 2); e[0] = r0
+            y = np.linalg.lstsq(H[:j + 2, :j + 1], e, rcond=None)[0]; res = np.linalg.norm(H[:j + 2, :j + 1] @ y - e) / r0
+            if res < .1: break
+        dx = y @ B[:j + 1].astype(float); del B
+        print("     Krylov %d vectors, linear residual %.2f, step size %.2e" % (j + 1, res, np.abs(dx).max()), flush=True)
+        for lam in (1, .5, .25, .1, .03):
+            Fn = turn(x + lam * dx); count += 1
+            if np.isfinite(Fn).all() and np.linalg.norm(Fn) < (1 - .1 * lam) * r0: break
+        else:
+            state = 'not found: no step along the direction lowers the residual'; break
+        print("     taken %.2f of it" % lam, flush=True)
+        x = x + lam * dx; Fx = Fn
+        G, C, U = unpack(x.copy())
+        Fx = turn(x); count += 1                               # sets the mean, q and the averages of this x
+        np.savez(out, G0=G[0], G1=G[1], C0=C[0], C1=C[1], U=R.U, dU=R.dU, q=R.q)
+    Fx = turn(x); G, C, U = unpack(x.copy()); ub = .5 * np.sum(net.wL * U)
+    s.result(Re_tau=Re, Re_b=ub * Re)
+import scipy.linalg as sl
+lin = sum(2 * net.mult[k] * np.trace(sl.solve_continuous_lyapunov(R.Lb[k][b], -R.Q[k][b])).real for k in range(net.K) for b in (0, 1))
+print("Re %g E %g: %s  q %.6g  (without exchange %.6g, ratio %.3f)  U_bulk %.4f  lowest eigenvalue %.1e  early %.1e  C at last age %.1e  turns %d" % (
+      Re, a.E, state, R.q, a.E / lin, R.q * lin / a.E, ub, R.lowest(C), R.early, max(np.abs(x_[:, -1]).max() for x_ in C) / max(np.abs(x_[:, 0]).max() for x_ in C), count))
+guard.close()

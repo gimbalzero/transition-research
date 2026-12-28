@@ -312,7 +312,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solveiga** | judge (gate) of the first wall test | judge | neutral | at work |
 | **Mechthilda** | judge of the copies between walls | judge | neutral | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
-| **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | at work |
+| **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |
 | **Gisa** | judge (gate) of the plan for many waves | judge | neutral | done |
 | **Walrada** | pairs that ride along with large swirls, without a cap, from a start that already rides (on the current Opus: hard) | waves in moving media | asks what an observer carried along would see | done: hint filed |
 | **Hadburg** | judge of Walrada's no-go on the ride | judge | neutral | done |

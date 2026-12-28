@@ -1,0 +1,57 @@
+== newton E 0.012
+row guard, pairs-between-walls-newton: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+   step 0: largest change 7.92e-02  norm 5.350e-01  q 7.33348e-07  U_bulk 19.9982  turns so far 1  0s
+     Krylov 5 vectors, linear residual 0.08, step size 4.51e-01
+     taken 0.10 of it
+   step 1: largest change 7.07e-02  norm 5.091e-01  q 7.62947e-07  U_bulk 19.9983  turns so far 11  42s
+     Krylov 4 vectors, linear residual 0.08, step size 4.31e-01
+     taken 0.25 of it
+   step 2: largest change 4.97e-02  norm 4.870e-01  q 7.06311e-07  U_bulk 19.9978  turns so far 19  79s
+     Krylov 4 vectors, linear residual 0.05, step size 1.75e-01
+     taken 0.50 of it
+   step 3: largest change 4.29e-02  norm 4.250e-01  q 7.6745e-07  U_bulk 19.9979  turns so far 26  110s
+     Krylov 5 vectors, linear residual 0.02, step size 3.54e-01
+     taken 0.10 of it
+   step 4: largest change 4.13e-02  norm 3.998e-01  q 7.4968e-07  U_bulk 19.9978  turns so far 36  156s
+     Krylov 6 vectors, linear residual 0.06, step size 2.45e+00
+row guard, pairs-between-walls-newton: after plane Re_b 1199.87, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+Re 60 E 0.012: not found: no step along the direction lowers the residual  q 7.4968e-07  (without exchange 8.38015e-07, ratio 0.895)  U_bulk 19.9978  lowest eigenvalue 2.5e-06  early 4.4e-06  C at last age 1.4e-04  turns 47
+row guard, pairs-between-walls-newton: 1 solves compared, 0 of them without a result; declared twins met: none
+== newton E 0.02
+row guard, pairs-between-walls-newton: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+   step 0: largest change 4.24e-01  norm 3.576e+00  q 9.88623e-07  U_bulk 19.9982  turns so far 1  0s
+     Krylov 3 vectors, linear residual 0.10, step size 2.80e-01
+     taken 1.00 of it
+   step 1: largest change 2.32e-01  norm 1.752e+00  q 1.2484e-06  U_bulk 19.9961  turns so far 6  28s
+     Krylov 6 vectors, linear residual 0.09, step size 5.70e-01
+     taken 0.50 of it
+   step 2: largest change 1.89e-01  norm 1.546e+00  q 1.36705e-06  U_bulk 19.9967  turns so far 15  71s
+     Krylov 8 vectors, linear residual 0.07, step size 3.75e-01
+     taken 0.50 of it
+   step 3: largest change 8.51e-02  norm 1.056e+00  q 1.33035e-06  U_bulk 19.9964  turns so far 26  112s
+     Krylov 10 vectors, linear residual 0.03, step size 1.46e+01
+row guard, pairs-between-walls-newton: after plane Re_b 1199.78, Re_tau 60: clear; nearest annulus_axial row 28, 51.9% off
+Re 60 E 0.02: not found: no step along the direction lowers the residual  q 1.33035e-06  (without exchange 1.39741e-06, ratio 0.952)  U_bulk 19.9964  lowest eigenvalue -2.0e-04  early 3.3e-05  C at last age 1.1e-02  turns 41
+row guard, pairs-between-walls-newton: 1 solves compared, 0 of them without a result; declared twins met: none
+== newton E 0.05
+row guard, pairs-between-walls-newton: before plane Re_tau 60: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+   step 0: largest change 2.06e+00  norm 2.703e+01  q -4.0174e-06  U_bulk 19.9982  turns so far 1  0s
+     Krylov 8 vectors, linear residual 0.09, step size 6.32e-01
+     taken 1.00 of it
+   step 1: largest change 1.39e+00  norm 8.120e+00  q 4.47234e-06  U_bulk 19.9920  turns so far 11  52s
+     Krylov 60 vectors, linear residual 0.19, step size 1.84e+00
+     taken 0.10 of it
+   step 2: largest change 1.09e+00  norm 7.094e+00  q 4.97534e-06  U_bulk 19.9922  turns so far 76  337s
+     Krylov 60 vectors, linear residual 0.25, step size 2.45e+00
+     taken 0.10 of it
+   step 3: largest change 9.76e-01  norm 6.438e+00  q 4.63992e-06  U_bulk 19.9920  turns so far 141  590s
+     Krylov 60 vectors, linear residual 0.25, step size 6.93e-01
+     taken 0.25 of it
+   step 4: largest change 5.40e-01  norm 4.081e+00  q 3.94544e-06  U_bulk 19.9919  turns so far 205  862s
+     Krylov 60 vectors, linear residual 0.30, step size 5.04e-01
+     taken 0.25 of it
+   step 5: largest change 4.44e-01  norm 3.963e+00  q 3.40902e-06  U_bulk 19.9921  turns so far 269  1156s
+     Krylov 60 vectors, linear residual 0.27, step size 9.50e-01
+     taken 0.10 of it
+   step 6: largest change 3.96e-01  norm 3.686e+00  q 3.43041e-06  U_bulk 19.9921  turns so far 334  1392s
+(stopped by hand after step 6: not found)

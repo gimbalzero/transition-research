@@ -1,0 +1,9 @@
+march state: E 6.70937  U_bulk 10.7083; answers and averages at the last age 8.1e-03, 3.2e-03 of age zero
+   turn 1: moves G 8.2e-03  C 7.2e-03  U 4.7e-03;  E 6.69749  U_bulk 10.6710  early 1.0e-04  lowest eigenvalue 5.2e-03
+   turn 2: moves G 2.8e-03  C 2.1e-03  U 4.0e-03;  E 6.69365  U_bulk 10.6784  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 3: moves G 1.3e-03  C 7.5e-04  U 4.4e-03;  E 6.69442  U_bulk 10.6753  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 4: moves G 5.8e-04  C 9.0e-04  U 5.0e-03;  E 6.69676  U_bulk 10.6704  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 5: moves G 2.7e-04  C 5.8e-04  U 5.6e-03;  E 6.69998  U_bulk 10.6652  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 6: moves G 4.2e-04  C 4.3e-04  U 6.2e-03;  E 6.70364  U_bulk 10.6596  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 7: moves G 4.6e-04  C 4.3e-04  U 6.9e-03;  E 6.70764  U_bulk 10.6537  early 1.0e-04  lowest eigenvalue 5.1e-03
+   turn 8: moves G 5.1e-04  C 4.1e-04  U 7.6e-03;  E 6.71188  U_bulk 10.6475  early 1.0e-04  lowest eigenvalue 5.1e-03

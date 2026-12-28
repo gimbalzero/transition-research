@@ -1,0 +1,22 @@
+"""a solve stopped after 6 turns and resumed from its saved state against the same solve run through: bit for bit"""
+import sys, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, ex, sv = load('walls'), load('exchange'), load('solve')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+guard = RowGuard("pairs-between-walls-resume")
+net = walls.Net(1.0, 2.0, 1, 1, 3, 4); nu = .1
+Q = np.array([np.eye(net.d)] * net.K, complex)
+out = []; f = sys.argv[1]
+if os.path.exists(f): os.remove(f)
+for plan in ((12,), (6, 12)):
+    for itmax in plan:
+        with guard.solve("plane", Re_tau=1 / nu) as s:
+            P = sv.Pairs(net, ex.Fast(net), nu=nu, U=.5 / nu * (1 - net.yL ** 2), dU=-net.yL / nu, Q=Q, nage=100, nfft=511, saving=True)
+            G, C, info = P.solve(tol=0, itmax=itmax, free_mean=True, save=f if len(plan) > 1 else None, keep_every=0.)
+            s.result(Re_tau=1 / nu, Re_b=.5 * np.sum(net.wL * P.U) / nu)
+    out.append((G, C, P.U))
+    if os.path.exists(f): os.remove(f)
+print("through against resumed: G %s  C %s  U %s" % tuple("bit-identical" if np.array_equal(a, b) else "DIFFER %.1e" % np.abs(a - b).max() for a, b in zip(*out)))
+guard.close()

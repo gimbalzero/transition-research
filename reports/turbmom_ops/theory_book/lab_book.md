@@ -2349,3 +2349,27 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 **What broke.** "A given ride may leave this model's answers nearly alone."
 **What it taught.** (1) The balance's stress ∝ V holds, with fixed viscosity. (2) The closure has a second, near-linear answer in stirred flow, so "which solution" is a live choice. (3) Momentum protects the total force, not the local one.
 (`push/pairs-ride-tests/page.md`; goes back to the judge of `push/pairs-high-speed/`.)
+
+## Pairs between two walls: the program (Wulfhild, 28 December 2026)
+- **Question.** Can the plain pair closure be solved between two no-slip walls, at what cost, with the coupling replaceable?
+- **Reasoning.** A Galerkin basis without divergence and without slip makes pressure vanish and keeps trio-by-trio energy at any truncation. With G and C written at pairs of heights, the sum over partners p+q=k is a product in the plane: the same numbers as the mode tensors, by transforms.
+- **Outcome. HINT.** Built and checked against exact linear answers and the committed `many-waves` program. Cost by counts: 31, 60, 90 core hours at Re_tau 109, 150, 180 and 23 to 57 GB, over the line and the machine. No solve of a flow.
+- **What broke.** The mirror saving missed its line by the unpaired end frequency of an even transform; a first version took the wrong reference spectrum off the stirring (found by C3, fixed before any number was used).
+- **What it taught.** The age axis, not the sum over trios, is what to cut next. Unstirred solutions need a method of their own: the turn loop can't find them.
+(`push/pairs-between-walls/page.md`; unjudged.)
+
+## Pairs between two walls: savings, and a search that looked in the wrong place (Wulfhild, 28 December 2026)
+- **Question.** Can the wall solve be brought under 30 core hours and 12 GB, and does the plain pair closure hold swirls without stirring?
+- **Reasoning.** Mirror symmetry makes the plane transforms real and quarter-sized; the sums are smooth enough in age to be taken at few ages; energy held with q free passes folds in q.
+- **Outcome. HINT.** Savings reproduce the first program to rounding; by counts 3.7 to 31 core hours at Re_tau 180 by last age, 8 GB. Unstirred state not found: no settled stirred state above E = .01 at Re_tau 60.
+- **What broke.** The turn-by-turn solution: its gain passes 1 at very small swirl energy. The assumption "30 turns a solve" goes with it.
+- **What it taught.** The solver's method, not its cost per turn, is now the block. Long-lived streak waves decide both the age range and the gain.
+(`push/pairs-between-walls/page.md`; unjudged.)
+
+## Pairs between two walls: marched in time (Wulfhild, 28 December 2026)
+- **Question.** Marched in time from possible starts, does the plain pair closure keep swirls between walls?
+- **Reasoning.** Both times kept, no steady state assumed, so no guess about which solution counts. The exact equations on the same waves say whether the net could hold turbulence at all.
+- **Outcome. HINT.** At Re_tau 60, 5 x 5 waves: it does, from every start, and all starts reach one state. A shorter memory than 8 wasn't needed to be ruled out: 8 and 16 agree.
+- **What broke.** The reading of the steady search ("nothing near a self-sustained state"): it was true of where it looked. The mean flow's basis first had more polynomials than quadrature points (singular); found by M1.
+- **What it taught.** Find the state by marching, then use the steady solver from it. A steady solve started beside rest says nothing about turbulence.
+(`push/pairs-between-walls/page.md`; unjudged.)

@@ -1,0 +1,16 @@
+S1 compact exchange against Fast
+   net 2 x 2, 8 of 12 waves, d = 6: Sig 6.3e-16  D 4.3e-16
+   net 3 x 2, 7 of 9 waves, d = 9: Sig 5.4e-16  D 7.5e-16
+   net 4 x 5, 29 of 49 waves, d = 8: Sig 1.3e-15  D 4.5e-16
+S2 compact solver with every age a node against solve.Pairs(saving=True), 3 x 2 net
+   turn 1: G 2.8e-16  C 2.4e-16
+   turn 2: G 1.7e-16  C 1.8e-16
+   turn 3: G 1.1e-16  C 1.2e-16
+   <uv> 2.8e-16  energy 2.2e-16
+S4 resume
+row guard, pairs-between-walls-compact: before plane Re_tau 10: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
+row guard, pairs-between-walls-compact: after plane Re_b 28.9197, Re_tau 10: clear; nearest channel row 0, 94.6% off
+row guard, pairs-between-walls-compact: after plane Re_b 28.9257, Re_tau 10: clear; nearest channel row 0, 94.6% off
+row guard, pairs-between-walls-compact: after plane Re_b 28.9197, Re_tau 10: clear; nearest channel row 0, 94.6% off
+   57 node ages: through against resumed bit-identical
+row guard, pairs-between-walls-compact: 3 solves compared, 0 of them without a result; declared twins met: none

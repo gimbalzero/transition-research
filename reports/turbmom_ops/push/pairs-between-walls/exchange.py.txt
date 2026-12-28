@@ -1,0 +1,112 @@
+"""Wulfhild: the exchange.  THE REPLACEABLE PART.
+
+Interface: an object with  sums(G, C, U=None) -> (Sig, D), all [K, nage, d, d] on the half-plane waves of the net:
+  dG_k/da = L_k G_k + int_0^a Sig_k(a-s) G_k(s) ds,   C^ = g (Q + D^ + D^H) g^H.
+A rival coupling is another object with the same method; the solver knows nothing else about the closure.
+Here: the plain pair closure, twice.
+  Direct: sum over ordered pairs p+q=k of mode tensors (straightforward, slow; the reference).
+  Fast:   the same numbers, written at pairs of heights, where the sum over pairs is a product in the plane.
+Sig_k,nm = 4 sum A^k_n,bc(p,q) G_p,bb' C_q,cc' A^p_b',c'm(-q,k);  D_k,nm = 2 sum A^k_n,bc C_p,bb' C_q,cc' conj(A^k_m,b'c')."""
+import numpy as np
+from scipy import fft as sfft
+SYM = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))
+MULT = np.array([1., 1., 1., 2., 2., 2.])
+
+
+class Direct:
+    def __init__(s, net, A=None):
+        s.net = net; s.A = A if A is not None else net.couplings()
+
+    def sums(s, G, C, U=None):
+        n = s.net; K = n.K; Gs, Cs = n.signed(G), n.signed(C)
+        Sg = np.zeros_like(G); D = np.zeros_like(C)
+        neg = lambda w: (w + K) % (2 * K)
+        for (k, p, q), A in s.A.items():
+            if k >= K: continue
+            B = s.A.get((p, neg(q), k))
+            if B is not None:
+                X = np.einsum('ibc,abd->aidc', A, Gs[p], optimize=True)          # [age,i,b',c]
+                X = np.einsum('aidc,ace->aide', X, Cs[q], optimize=True)
+                Sg[k] += 4 * np.einsum('aide,dej->aij', X, B, optimize=True)
+            X = np.einsum('ibc,abd->aidc', A, Cs[p], optimize=True)
+            X = np.einsum('aidc,ace->aide', X, Cs[q], optimize=True)
+            D[k] += 2 * np.einsum('aide,jde->aij', X, A.conj(), optimize=True)
+        return Sg, D
+
+
+class Fast:
+    """only: waves whose sums are wanted (default all).  batch: ages done together; rows: first heights done together
+    (both memory and speed only).  even: statistics even under y -> -y (an exact saving): half the first heights, and
+    only elements between motions of the same parity, which are the ones that don't vanish."""
+    def __init__(s, net, only=None, batch=4, rows=None, even=False):
+        s.net = net; s.only = range(net.K) if only is None else only; s.batch = batch; s.rows = rows or len(net.wq); s.even = even
+        K, d, nq = net.K, net.d, len(net.yq)
+        # padded plane: products of two waves must not fold back onto a kept one
+        s.Px = sfft.next_fast_len(3 * net.Mx + 1, real=True); s.Pz = sfft.next_fast_len(3 * net.Mz + 1, real=True)
+        # where each signed wave with second index >= 0 sits in the half array [Px, Pz//2+1]
+        sel = [(w, i % s.Px, j) for w, (i, j) in enumerate(net.sig) if j >= 0]
+        s.w, s.ix, s.iz = (np.array(x) for x in zip(*sel))
+        half = lambda X: np.concatenate([X, X.conj()], 0)
+        phi, S = half(net.phi), half(net.S)                                 # [2K,3,d,nq], [2K,6,d,nq]
+        s.F = phi.transpose(0, 1, 3, 2).reshape(2 * K, 3 * nq, d)           # (comp,height) x mode
+        s.E = S.transpose(0, 2, 1, 3).reshape(2 * K, d, 6 * nq)             # mode x (sym,height)
+        W = np.repeat(net.wq[None], 6, 0) * 1.0
+        s.L6 = [(net.S[k].conj() * (MULT[:, None, None] * net.wq)).transpose(1, 0, 2).reshape(d, 6 * nq) for k in range(K)]
+        s.R3 = [(net.phi[k] * net.wq).transpose(1, 0, 2).reshape(d, 3 * nq).T for k in range(K)]
+
+    def plane(s, X):
+        """values on the signed waves s.w [nw, ...] -> real field on the plane [Px, Pz, ...]"""
+        H = np.zeros((s.Px, s.Pz // 2 + 1) + X.shape[1:], complex)
+        H[s.ix, s.iz] = X
+        return sfft.irfft2(H, s=(s.Px, s.Pz), axes=(0, 1), norm='forward')
+
+    def sums(s, G, C, U=None):
+        net = s.net; K, d, nq = net.K, net.d, len(net.yq)
+        na = G.shape[1]; Sg = np.zeros_like(G); D = np.zeros_like(C)
+        Gs = np.concatenate([G, G.conj()], 0); Cs = np.concatenate([C, C.conj()], 0)
+        ws = s.w; Fw, Ew = s.F[ws], s.E[ws].conj(); FwH = Fw.conj().transpose(0, 2, 1)
+        ny = s.rows
+        first = (nq + 1) // 2 if s.even else nq
+        wy = np.ones(nq)
+        if s.even and nq % 2: wy[first - 1] = .5
+        for a0 in range(0, na, s.batch):
+            ag = slice(a0, min(a0 + s.batch, na)); nb = ag.stop - a0
+            for y0 in range(0, first, ny):
+                yy = np.arange(y0, min(y0 + ny, first)); n1 = len(yy)
+                r3 = (np.arange(3)[:, None] * nq + yy[None]).ravel()          # rows (comp, first height)
+                r6 = (np.arange(6)[:, None] * nq + yy[None]).ravel()
+                Fy = Fw[:, r3]
+                # pair averages C_il(y,y') and answers to a stress forcing Gam_i,lr(y,y')
+                Cq = (Fy[:, None] @ Cs[ws, ag] @ FwH[:, None]).reshape(len(ws), nb, 3, n1, 3, nq)
+                Gm = (Fy[:, None] @ Gs[ws, ag] @ Ew[:, None]).reshape(len(ws), nb, 3, n1, 6, nq)
+                c = s.plane(Cq.transpose(2, 4, 0, 1, 3, 5).reshape(9, len(ws), nb, n1, nq).transpose(1, 0, 2, 3, 4)); del Cq
+                g = s.plane(Gm.transpose(2, 4, 0, 1, 3, 5).reshape(18, len(ws), nb, n1, nq).transpose(1, 0, 2, 3, 4)); del Gm
+                C3 = lambda i, l: c[:, :, 3 * i + l]
+                idx = {p: m for m, p in enumerate(SYM)}
+                G3 = lambda i, l, r: g[:, :, 6 * i + idx[(min(l, r), max(l, r))]]
+                P = np.empty((s.Px, s.Pz, 6, 3, nb, n1, nq))                  # Pi_(ij),r, symmetric in ij
+                for m, (i, j) in enumerate(SYM):
+                    for r in range(3):
+                        x = sum(G3(i, l, r) * C3(j, l) for l in range(3))
+                        if i != j: x = 0.5 * (x + sum(G3(j, l, r) * C3(i, l) for l in range(3)))
+                        P[:, :, m, r] = x
+                Ph = sfft.rfft2(P, axes=(0, 1), norm='forward'); del P, g
+                T = np.empty((s.Px, s.Pz, 6, 6, nb, n1, nq))                  # T_(ij),(lr)
+                for m, (i, j) in enumerate(SYM):
+                    for n, (l, r) in enumerate(SYM):
+                        T[:, :, m, n] = 0.5 * (C3(i, l) * C3(j, r) + C3(i, r) * C3(j, l))
+                Th = sfft.rfft2(T, axes=(0, 1), norm='forward'); del T, c
+                for k in s.only:
+                    i, j = net.hv[k]; flip = j < 0
+                    if flip: i, j = -i, -j
+                    pk, tk = Ph[i % s.Px, j], Th[i % s.Px, j]
+                    if flip: pk, tk = pk.conj(), tk.conj()
+                    p = pk.transpose(2, 0, 3, 1, 4).reshape(nb, 6 * n1, 3 * nq)   # [age, (s,y), (r,y')]
+                    t = tk.transpose(2, 0, 3, 1, 4).reshape(nb, 6 * n1, 6 * nq)
+                    L = s.L6[k][:, r6] * np.tile(wy[yy], 6)
+                    Sg[k, ag] += 4 * (L @ p @ s.R3[k])
+                    D[k, ag] += 2 * (L @ t @ s.L6[k].conj().T)
+        if s.even:
+            keep = 2.0 * np.equal.outer(net.par, net.par)
+            Sg *= keep; D *= keep
+        return Sg, D

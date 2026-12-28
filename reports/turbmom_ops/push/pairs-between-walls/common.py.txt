@@ -1,0 +1,41 @@
+"""loads the sibling programs (kept as .py.txt)"""
+import os, sys
+for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = "1"
+from importlib.machinery import SourceFileLoader
+import importlib.util
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+
+
+def load(name, path=None):
+    path = str(path or HERE / (name + '.py.txt'))
+    loader = SourceFileLoader(name, path)
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
+    sys.modules[name] = m; loader.exec_module(m)
+    return m
+
+
+def committed(tmp):
+    """the committed program push/many-waves/run/pairs.py.txt with its pk.c.txt, built unchanged in tmp"""
+    import shutil, subprocess, types
+    run = HERE.parent / 'many-waves' / 'run'; tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
+    shutil.copy(run / 'pairs.py.txt', tmp / 'pairs.py')
+    shutil.copy(run / 'pk.c.txt', tmp / 'pk.c')
+    subprocess.run(['gcc', '-O3', '-march=native', '-shared', '-fPIC', 'pk.c', '-o', 'libpk.so'], cwd=tmp, check=True)
+    sys.modules.setdefault('mw', types.ModuleType('mw'))          # imported there, not used by Pairs
+    return load('committed_pairs', tmp / 'pairs.py')
+
+
+class WallTri:
+    """the wall net in the shape the committed program reads"""
+    def __init__(s, net, A, L):
+        import numpy as np, types
+        s.K = net.K; s.A = A
+        s.n = types.SimpleNamespace(hv=net.hv, al=net.a, L=L, keep=np.ones((net.K, net.d), bool))
+        T = set()
+        for (k, p, q) in A: T.add(s.canon((s.neg(k), p, q)))
+        s.trios = sorted(T)
+
+    def neg(s, w): return (w + s.K) % (2 * s.K)
+
+    def canon(s, t): return min(tuple(sorted(t)), tuple(sorted(s.neg(w) for w in t)))

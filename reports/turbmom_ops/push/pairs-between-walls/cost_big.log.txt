@@ -1,0 +1,7 @@
+exchange, one age, seconds (waves solved = one of each mirror pair)
+  net     waves  solved  motions d  heights  seconds   mode-tensor sum
+  10 x 10   220    120       64        53     4.191 
+  13 x 13   364    195       64        53     8.252 
+  16 x 16   544    288       64        53    12.404 
+  16 x 16   544    288       96        77    25.835 
+peak memory 7.3 GB
