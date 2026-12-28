@@ -318,6 +318,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kunigard** | judge of the routes-left page | judge | neutral | done |
 | **Adelruna** | rival 9: the trio kept whole (on the current Opus: hard derivation) | few-body and many-body theory | draws every process before writing it; distrusts any line that can't be cut in two | done |
 | **Mildred** | rival 10: gain apart from loss (on the current Opus: hard derivation) | kinetic theory, balance equations | keeps books: every gain has a giver, every loss a taker | done |
+| **Gerburg** | archive reader: memory read along paths | archive | facts only | done |
+| **Gotelind** | rival 11: whole groups read moving with the fluid (on the current Opus: hard derivation) | Lagrangian theory of turbulence, geometry of strain | follows one parcel before averaging over many | at work |
+| **Thyra** | rival 12: possible by construction (on the current Opus: hard derivation) | random processes, positivity, operator theory | asks for the process behind an average before trusting it | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

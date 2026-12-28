@@ -67,3 +67,13 @@ Then the kill test of round three, unchanged (stress miss above the plain pairs'
 **Round four closed (28 December, 22:20 UTC): neither form goes on** (`../../judge/push_rival_two_accounts_derivation.md`, `../../judge/push_rival_whole_trio_derivation.md`).
 
 **Added for every later round, before any new form exists: strong exchange on tiny nets, before a flow.** At least 100 nets of six swirls, starting energies spread by ln 1 and ln 1.5, exchange up to the strongest the exact draws can follow, half of them with unstirred swirls, marched and settled, at two steps. A negative energy beyond the step's error where the draws have none puts the form out; "open" no longer passes.
+
+## Fifth round (29 December, 00:10 UTC, before any result of it)
+**The gap:** what ends the memory of a foursome. Rounds one to four leave averages of two, three and four swirls right at weak exchange and harmless to a uniform ride, with negative energies at strong exchange. Leaving the fives out gives no end; borrowing the foursome's own life fails beside strongly damped swirls; no continuous rule can build it from open parts' memories at *fixed places*.
+
+| | Route | Who |
+|---|---|---|
+| 11 | **Whole groups, read moving with the fluid.** Our record tried paths with one memory per swirl, and whole groups at fixed places, never both ([record](../ends-of-memory/record.md)). A group forgets as its members' paths are strained and pulled apart. Does that end a foursome's memory with no cap and no number, also between walls, where a path can change height? | Gotelind |
+| 12 | **Possible by construction.** Write what the fives give back so that the whole return is a square, or comes from a real process: energies then can't go negative. F1 (`../rings/inventor/card.md`, unjudged) has the square, but only outside losses, and its proof stops in shear. Can the foursome's own end come from inside, with the square kept and shear allowed? | Thyra |
+
+Terms, additions and ordered checks as in round four, with **strong exchange on tiny nets (above) directly after check 1.** Each page first says, by hand, what the form does in three cases: a foursome with one strongly damped member; a foursome all of whose members are slaved; a ride that is slow but not uniform. A cap, floor, last age or chosen ratio isn't an answer: it is reported as the gap. *Nothing in a form is chosen because of how a net or a flow came out.*
