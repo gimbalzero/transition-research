@@ -1,0 +1,7 @@
+"""a resume is bit-identical: W_2, pilot seed, short run, whole against stopped after 5 batches and resumed"""
+import draws,shutil,os
+for d,st in (('rt_whole',[None]),('rt_parts',[5,None])):
+    shutil.rmtree(d,ignore_errors=True)
+    for m in st: draws.run('nets',d,'W',2,'a',1,pilot=True,T_=320,maxb=m)
+a=open('rt_whole/W_2_a1.out','rb').read();b=open('rt_parts/W_2_a1.out','rb').read()
+print('resume bit-identical:',a==b,len(a),'bytes')

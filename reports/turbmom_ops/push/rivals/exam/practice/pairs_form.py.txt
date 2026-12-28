@@ -1,0 +1,59 @@
+"""The plain pair closure on its own two-time average (many-waves pairs.py, unchanged), behind the exam's interface.
+Reads only the net. Use: python pairs_form.py NET.npz OUT.npz LEVEL START [--ride]
+  LEVEL 0 base, 1 age step halved, 2 ages and window doubled.  START 0, 1, 2.  Exit 3: no such start.
+  --ride: the control that must fail: every swirl is also told it forgets by a uniform ride, V^2 = S^2/mean(kx^2)."""
+import os,sys,json,time
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
+import numpy as np,types,scipy.linalg as sl
+import mw,pairs
+
+def tri_of(z):
+    K=int(z['K']);n=types.SimpleNamespace(L=z['L'],keep=z['alive'].astype(float),hv=[tuple(w) for w in z['waves']],al=1.0,K2=z['K2'],uv=z['uvw'],q=z['q'])
+    t=mw.Tri.__new__(mw.Tri);t.K=K;t.n=n;t.A={tuple(int(x) for x in i):a for i,a in zip(z['A_idx'],z['A'])};t.trios=[tuple(int(x) for x in r) for r in z['trios']]
+    return t
+
+def refine(X,a0,a1):
+    """carry an answer to other ages, as a start: linear in age, nothing beyond the old last age"""
+    o=np.zeros((X.shape[0],len(a1),3,3),complex);inside=a1<=a0[-1]+1e-9
+    for k in range(X.shape[0]):
+        for i in range(3):
+            for j in range(3): o[k,inside,i,j]=np.interp(a1[inside],a0,X[k,:,i,j].real)+1j*np.interp(a1[inside],a0,X[k,:,i,j].imag)
+    return o
+
+def main(net,out,level,start,ride=False):
+    z=np.load(net);t0=time.time()
+    if start not in (0,1,2): sys.exit(3)
+    tri=tri_of(z);n=tri.n;S=float(z['S'])
+    da,na,nf=[(.05,1024,16384),(.025,2048,32768),(.05,2048,32768)][level]
+    V2=S*S/np.mean(z['waves'][:,0]**2) if ride else 0.
+    Q=n.q[:,:,None]*np.eye(3,dtype=complex)
+    # starts: the linear answer with an added loss S/2 (starts 0, 2) or S (start 1); a start only, not part of the closure
+    R0=np.array([sl.solve_continuous_lyapunov(n.L[k]-(S if start==1 else S/2)*np.eye(3),-Q[k]) for k in range(tri.K)])
+    # first on a coarse age grid (start 2 on another one), then on the level's grid from there: the path, not the answer
+    cg=(.1,512,4096) if start==2 else (.1,256,4096)
+    make=lambda d,a,f,v:pairs.Pairs(tri,da=d,nage=a,nfft=f,gam=1.0,ride=v)
+    g=None;c=None
+    for part in ((0.,.25,.5,.75,1.) if ride else (1.,)):          # the control is reached by turning its ride up in steps
+        P0=make(*cg,part*V2)
+        if g is None: g,c=P0.start(R0,'decay',S)
+        g,c,_,i0=P0.solve(g,c,Q=Q,tol=1e-6,itmax=600)
+        if g is None: break
+    P=make(da,na,nf,V2)
+    if g is None: G0,C0=P.start(R0,'decay',S)
+    else: G0,C0=refine(g,P0.a,P.a),refine(c,P0.a,P.a)
+    for mix in (.5,.2):                          # a solve that runs off is tried again with smaller steps
+        G,C,Qo,info=P.solve(G0,C0,Q=Q,tol=1e-6,itmax=600,mix=mix,save=out+f'.ck{mix:g}.npz');info['mix']=mix;info['coarse']=i0.get('why') or 'settled'
+        if G is not None and info['d']<1e-6: break
+    info['ok']=bool(G is not None and info['d']<1e-6 and info['early']<.005);info['sec']=time.time()-t0
+    kw=dict(info=json.dumps(info))
+    if G is not None:
+        R=C[:,0];R=(R+R.conj().transpose(0,2,1))/2
+        step=int(round(.25/da));lag=np.arange(len(z['lags']))*step
+        kw.update(R=R,X=P.trio_X(G,C),C=C[:,lag].transpose(0,1,2,3))
+    np.savez(out+'.tmp.npz',**kw);os.replace(out+'.tmp.npz',out)
+    for mix in (.5,.2):
+        if os.path.exists(out+f'.ck{mix:g}.npz'): os.remove(out+f'.ck{mix:g}.npz')
+
+if __name__=="__main__":
+    a=[x for x in sys.argv[1:] if x!='--ride']
+    main(a[0],a[1],int(a[2]),int(a[3]),'--ride' in sys.argv)

@@ -1,0 +1,13 @@
+"""The practice net (public): cell S, size 4 of push/many-waves, in the exam's format. python net.py OUT.npz"""
+import sys,os
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ[v]="1"
+import numpy as np
+import build,mw
+n,c=mw.cell('S',4);tri=mw.Tri(n);K=tri.K
+idx=np.array(sorted(tri.A),dtype=np.int32);A=np.array([tri.A[tuple(i)] for i in idx])
+waves=np.array([(a*n.al,g*n.ga) for a,g in n.hv])
+shp=[build.shapes(kx,kz) for kx,kz in waves];F=np.array([f for f,d in shp]);dF=np.array([d for f,d in shp])
+out=sys.argv[1]
+np.savez(out if out.endswith('.npz') else out+'.npz',K=K,waves=waves,S=c['S'],nu=c['nu'],L=n.L,uvw=n.uv,K2=n.K2,alive=n.keep.astype(bool),
+         q=(n.q*n.keep),A_idx=idx,A=A,trios=np.array(tri.trios,dtype=np.int32),lags=np.arange(33)*.25,
+         y=build.Y,wt=build.WT,F=np.concatenate([F,F.conj()]),dF=np.concatenate([dF,dF.conj()]))

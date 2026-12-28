@@ -1,0 +1,25 @@
+"""All exact draws of the exam, resumable: python alldraws.py NPROC. A finished job is skipped; an unfinished one resumes from its saved batch."""
+import subprocess,sys,os,time
+import numpy as np
+import flows,draws
+def jobs():
+    J=[(n,s,h,1) for s in flows.SIZES for h in 'ab' for n in flows.NAMES]
+    J+=[(n,s,h,2) for s in flows.SIZES for h in 'ab' for n in ('P','W')]
+    return J
+def batches(n,s,h,st):
+    f=f'raw/{n}_{s}_{h}{st}.out.state'
+    return int(np.fromfile(f,'i8',1)[0]) if os.path.exists(f) else 0
+if __name__=="__main__":
+    np_=int(sys.argv[1]);J=[j for j in jobs() if batches(*j)<draws.NB];run={};t0=time.time();bad=[]
+    os.makedirs('raw',exist_ok=True)
+    while J or run:
+        while J and len(run)<np_:
+            j=J.pop(0)
+            run[j]=subprocess.Popen([sys.executable,'draws.py','nets','raw',j[0],str(j[1]),j[2],str(j[3])],stdout=subprocess.DEVNULL)
+        for j,p in list(run.items()):
+            if p.poll() is not None:
+                del run[j]
+                if p.returncode: bad.append(j)
+                print('%6.0fs'%(time.time()-t0),j,'exit',p.returncode,'left',len(J)+len(run),flush=True)
+        time.sleep(2)
+    print('failed:',bad)

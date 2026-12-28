@@ -1,0 +1,37 @@
+"""Pilot: settled state and the control, nothing else. Seeds 9....., never used again. Prints no value of a stress.
+python pilot.py draws NAME SIZE HALF | python pilot.py settled | python pilot.py control"""
+import sys,os,json,time
+for v in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"): os.environ[v]="1"
+import numpy as np
+import draws,flows,score
+T=3000.
+def settled():
+    for s in flows.SIZES:
+        for n in ('P','X1','W'):
+            net=f'nets/{n}_{s}.npz';R,W,N2,X,C=draws.read(net,f'pilot/{n}_{s}_a1.out');f=score.Flow.__new__(score.Flow)
+            z=np.load(net);f.z=z;f.shell=np.sqrt(z['K2'][:,0])>1-1e-9;f.t=score.pairs_form.tri_of(z)
+            E=np.array([np.real(np.einsum('kaa->',r)) for r in R]);a,b=E[:8],E[8:]
+            d=(a.mean()-b.mean())/np.hypot(a.std(ddof=1),b.std(ddof=1))*8**.5
+            bal=score.balance(f,R.mean(0),None)
+            print(f'{n}_{s}: batches {len(E)}, first half against second {abs(d):.1f} joint s, balance {bal:+.4f}, all finite {np.isfinite(E).all()}, ratio of smallest to largest batch energy {E.min()/E.max():.2f}')
+def control():
+    """harm line on P_2: does pairs with a uniform ride come out FAIL"""
+    net='nets/P_2.npz';f=score.Flow.__new__(score.Flow);z=np.load(net);f.z=z;f.shell=np.sqrt(z['K2'][:,0])>1-1e-9;f.t=score.pairs_form.tri_of(z)
+    R,W,N2,X,C=draws.read(net,'pilot/P_2_a1.out');uv=np.array([score.uvof(f.t,r) for r in R])
+    r={}
+    for k in ('pairs','ride'):
+        for l in (0,1,2):
+            o=np.load(f'pilot/{k}_L{l}.npz');i=json.loads(str(o['info']))
+            if not i['ok']: print(k,'level',l,'not accepted',i.get('why'));return
+            r[k,l]=score.uvof(f.t,o['R'])
+    e={k:max(abs(r[k,l]-r[k,0]) for l in (1,2))/abs(uv.mean()) for k in ('pairs','ride')}
+    m=lambda k,u:abs(r[k,0]/u-1)
+    n=len(uv);full=m('ride',uv.mean())-m('pairs',uv.mean())
+    t=np.array([m('ride',(uv.sum()-u)/(n-1))-m('pairs',(uv.sum()-u)/(n-1)) for u in uv]);sj=np.sqrt((n-1)/n*((t-t.mean())**2).sum())
+    fail=full-(2*sj+e['pairs']+e['ride'])>score.FLOOR
+    print('control (uniform ride) on P_2: harm line on stress says',('FAIL, as it must' if fail else 'NOT FAIL'),'; checks of both accepted')
+if __name__=="__main__":
+    a=sys.argv[1:]
+    if a[0]=='draws':
+        t=time.time();draws.run('nets','pilot',a[1],int(a[2]),a[3],1,pilot=True,T_=T);print(a[1:],'%.0fs'%(time.time()-t),flush=True)
+    else: dict(settled=settled,control=control)[a[0]]()

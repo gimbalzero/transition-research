@@ -1,5 +1,5 @@
 # The exam: flows and programs (Osburga, examiner). CLOSED TO THE RIVALS: don't open
-Status: flows chosen and written before anything was computed on them; pilot and draws to come; expected end about 4 hours from 15:30 UTC, 28 December; nothing odd.
+Status: pilot done (`pilot.log`: all six piloted flows settled, control fails as it must, resume bit-identical); draws next, expected end by 19:00 UTC, 28 December. Odd: the yardstick's solve needed a path (below).
 Lines and words: `lines.md`. Programs: `programs/` (stored as `.txt`; `FROZEN.sha256`).
 
 ## Flows
@@ -26,8 +26,11 @@ Raw results stay outside the repository; only their sha256 and counts are pushed
 
 ## Yardstick and control
 The plain pair closure on its own two-time average, loop closed (`pairs.py` of many-waves, unchanged, behind the exam's interface, `pairs_form.py`):
-stirring in, covariances out; nothing from the draws. Ages 102.4, step .05, transform 32768; step halved; ages and window doubled.
-Control that must fail: the same with a uniform ride told to every swirl (V^2 = S^2 / mean kx^2). A uniform ride changes no exact exchange.
+stirring in, covariances out; nothing from the draws. Ages 51.2, step .05, transform 16384; step halved; ages and window doubled.
+Solved first on a coarse age grid, then on the level's grid from there, because direct solves ran off from some starts: a path, not another equation.
+Changed after the lines were committed and before the pilot's control was read (first: ages 102.4, no coarse stage); the lines are unchanged.
+On the practice net it gives many-waves' number to the digits printed.
+Control that must fail: the same with a uniform ride told to every swirl (V^2 = S^2 / mean kx^2). A uniform ride changes no exact exchange. Its ride is turned up in steps on the coarse grid.
 
 ## Pilot (settled state and control only)
 Seeds 9.....; P, X1, W at both sizes, T = 3000, 16 batches: energy of the first half of the batches against the second, and the energy balance.

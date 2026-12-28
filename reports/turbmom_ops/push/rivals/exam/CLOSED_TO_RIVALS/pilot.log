@@ -1,0 +1,8 @@
+P_2: batches 16, first half against second 1.2 joint s, balance +0.0008, all finite True, ratio of smallest to largest batch energy 0.94
+X1_2: batches 16, first half against second 1.5 joint s, balance +0.0015, all finite True, ratio of smallest to largest batch energy 0.92
+W_2: batches 16, first half against second 0.4 joint s, balance +0.0001, all finite True, ratio of smallest to largest batch energy 0.91
+P_8: batches 16, first half against second 1.0 joint s, balance +0.0002, all finite True, ratio of smallest to largest batch energy 0.94
+X1_8: batches 16, first half against second 0.7 joint s, balance +0.0004, all finite True, ratio of smallest to largest batch energy 0.94
+W_8: batches 16, first half against second 1.1 joint s, balance -0.0002, all finite True, ratio of smallest to largest batch energy 0.95
+control (uniform ride) on P_2: harm line on stress says FAIL, as it must ; checks of both accepted
+resume bit-identical: True 1924608 bytes
