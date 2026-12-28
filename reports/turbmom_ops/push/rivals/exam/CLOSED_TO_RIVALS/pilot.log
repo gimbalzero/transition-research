@@ -6,3 +6,6 @@ X1_8: batches 16, first half against second 0.7 joint s, balance +0.0004, all fi
 W_8: batches 16, first half against second 1.1 joint s, balance -0.0002, all finite True, ratio of smallest to largest batch energy 0.95
 control (uniform ride) on P_2: harm line on stress says FAIL, as it must ; checks of both accepted
 resume bit-identical: True 1924608 bytes
+yardstick, pairs level 0: balance within 1%
+yardstick, pairs level 1: balance within 1%
+yardstick, pairs level 2: balance within 1%

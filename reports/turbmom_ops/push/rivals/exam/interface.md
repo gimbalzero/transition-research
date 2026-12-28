@@ -37,4 +37,4 @@ The examiner gets <uv>, each trio's handovers and the energy balance from `R` an
 ## Practice
 `practice_S4.npz` is made by `sh practice/make.sh OUTDIR` from the public programs of `../../many-waves` (size 4, cell S: 20 waves). Published there: the draws'
 <uv> = -.8104, the plain pair closure's -.8774. `practice/pairs_form.py.txt` is that pair closure behind this interface (with `mw.py`, `pairs.py`, `pk.c`
-of many-waves beside it); it returns -.87742. It takes about 40 s on one core.
+of many-waves beside it); it returns -.87742. It takes about 2 minutes on one core.

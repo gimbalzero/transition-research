@@ -24,7 +24,7 @@ def main(net,out,level,start,ride=False):
     z=np.load(net);t0=time.time()
     if start not in (0,1,2): sys.exit(3)
     tri=tri_of(z);n=tri.n;S=float(z['S'])
-    da,na,nf=[(.05,1024,16384),(.025,2048,32768),(.05,2048,32768)][level]
+    da,na,nf=[(.025,2048,32768),(.0125,4096,65536),(.025,4096,65536)][level]
     V2=S*S/np.mean(z['waves'][:,0]**2) if ride else 0.
     Q=n.q[:,:,None]*np.eye(3,dtype=complex)
     # starts: the linear answer with an added loss S/2 (starts 0, 2) or S (start 1); a start only, not part of the closure

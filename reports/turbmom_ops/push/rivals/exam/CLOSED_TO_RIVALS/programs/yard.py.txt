@@ -1,0 +1,22 @@
+"""The yardstick's solves: every flow from start 0; P and W also from starts 1 and 2 (base level first). python yard.py NPROC"""
+import subprocess,sys,os,time
+import flows
+def jobs():
+    J=[]
+    for s in flows.SIZES: J+=[(f'{n}_{s}',l,0) for n in flows.NAMES for l in (0,1,2)]
+    J+=[(f'{n}_{s}',l,st) for st in (1,2) for s in flows.SIZES for n in ('P','W') for l in (0,1,2)]
+    return J
+if __name__=="__main__":
+    J=[j for j in jobs() if not os.path.exists('pairs/%s_L%d_s%d.npz'%j)];run={};t0=time.time();bad=[]
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+    while J or run:
+        while J and len(run)<int(sys.argv[1]):
+            c,l,st=J.pop(0);o=f'pairs/{c}_L{l}_s{st}.npz'
+            run[(c,l,st)]=subprocess.Popen([sys.executable,'pairs_form.py',f'nets/{c}.npz',o,str(l),str(st)],stdout=open(o+'.log','a'),stderr=subprocess.STDOUT,env=env)
+        for k,p in list(run.items()):
+            if p.poll() is not None:
+                del run[k]
+                if p.returncode: bad.append(k)
+                print('%6.0fs'%(time.time()-t0),k,'exit',p.returncode,flush=True)
+        time.sleep(1)
+    print('failed:',bad)

@@ -1,5 +1,5 @@
 # The exam: flows and programs (Osburga, examiner). CLOSED TO THE RIVALS: don't open
-Status: pilot done (`pilot.log`: all six piloted flows settled, control fails as it must, resume bit-identical); draws next, expected end by 19:00 UTC, 28 December. Odd: the yardstick's solve needed a path (below).
+Status: pilot done (`pilot.log`: all six piloted flows settled, control fails as it must, resume bit-identical); draws running (over half done at 16:25 UTC), yardstick after them, expected end by 20:00 UTC, 28 December. Odd: the yardstick's solve needed a path (below).
 Lines and words: `lines.md`. Programs: `programs/` (stored as `.txt`; `FROZEN.sha256`).
 
 ## Flows
@@ -26,9 +26,10 @@ Raw results stay outside the repository; only their sha256 and counts are pushed
 
 ## Yardstick and control
 The plain pair closure on its own two-time average, loop closed (`pairs.py` of many-waves, unchanged, behind the exam's interface, `pairs_form.py`):
-stirring in, covariances out; nothing from the draws. Ages 51.2, step .05, transform 16384; step halved; ages and window doubled.
+stirring in, covariances out; nothing from the draws. Ages 51.2, step .025, transform 32768; step halved; ages and window doubled.
+Step .025, not .05: at .05 the closure's own third moments missed the energy balance by 1.1% (step error; .17% at .025), over the lines' 1%.
 Solved first on a coarse age grid, then on the level's grid from there, because direct solves ran off from some starts: a path, not another equation.
-Changed after the lines were committed and before the pilot's control was read (first: ages 102.4, no coarse stage); the lines are unchanged.
+Changed after the lines were committed and before the pilot's control was read (first: step .05, ages 102.4, no coarse stage); the control was run again with the final numerics; the lines are unchanged.
 On the practice net it gives many-waves' number to the digits printed.
 Control that must fail: the same with a uniform ride told to every swirl (V^2 = S^2 / mean kx^2). A uniform ride changes no exact exchange. Its ride is turned up in steps on the coarse grid.
 
