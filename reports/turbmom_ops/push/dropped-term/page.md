@@ -3,9 +3,9 @@
 **Status:** hand set, counting and size 4 (first correction) done; self-consistent solve and size 10 running; expected end by 19:00 UTC. Odd: the first correction has the wrong sign for the gap.
 
 ## Answer so far
-- The term is complete and counted. It is the known one-crossing correction of this expansion (Kraichnan's "vertex correction"), and our record already held it on small nets: "all inner vertices bare" (`push/three-swirl-answer`).
+- Complete and counted. It is the known one-crossing ("vertex") correction; our record held it on small nets as "inner vertices bare" (`push/three-swirl-answer`).
 - **It does not supply the gap.** At size 4 its first-order effect moves the flow's stress away from the exact value and moves the sign-scrambled twins' the other way.
-- It does remove most of the harm of a uniform slow ride (order V² cancels). That is a real gain over pairs.
+- It does remove most of the harm of a uniform slow ride (order V² cancels).
 - As a final equation this route can't pass, on present evidence: more below.
 
 ## 1. The set
@@ -91,7 +91,7 @@ It overshoots: at weak coupling it is exact through fourth order, but at these s
 
 ## 6. Cost between walls (Re_tau 180)
 Measured in the box: 64 ms per wave assignment at step 0.1 (8208 assignments, 525 s, one core). Between walls (counts): about 224 waves × 2.4 × 150² partners = 1·10⁷ assignments, each dearer by (64 heights)⁴ = 2·10⁷: **about 4·10⁹ core hours per evaluation; line 30.**
-No cheap exact route found. The crossed graph is not a chain of products, so no fast wave sum. Sums of exponentials in age are a refinable limit but save less than 10. Low rank in height saves nothing at the ranks that would be exact. Sampling the wave sums is refinable, at most a few powers. Not shown closable.
+No cheap exact route found: the graph is not a chain of products, so no fast wave sum. Exponentials in age, low rank in height and sampled wave sums are refinable limits, but together I see only a few powers (a judgement, not computed).
 
 ## 7. Choices
 | Choice | What forces it |
