@@ -1,0 +1,5 @@
+exact (all contractions)       +1.762463e-02 -1.428852e-02 +1.149246e-03 -4.485348e-03  sum -5.0e-17
+each graph once                          +1.762463e-02 -1.428852e-02 +1.149246e-03 -4.485348e-03  sum +1.6e-17  over exact 1.000 1.000 1.000 1.000
+partner GIVEN, turns added               +3.978786e-02 -3.234339e-02 +2.897699e-03 -1.034217e-02  sum -1.2e-17  over exact 2.258 2.264 2.521 2.306
+partner given or answered, turns added   +5.287388e-02 -4.286557e-02 +3.447737e-03 -1.345605e-02  sum -7.1e-17  over exact 3.000 3.000 3.000 3.000
+partner given, shared 1/free             +1.762463e-02 -1.428852e-02 +1.149246e-03 -4.485348e-03  sum +1.6e-17  over exact 1.000 1.000 1.000 1.000

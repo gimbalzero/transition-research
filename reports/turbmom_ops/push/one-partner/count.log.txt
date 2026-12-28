@@ -1,0 +1,4 @@
+pairs, judged: .4 to 1 core h a round; line 30
+limit form, products first: once-disturbed legs on 224x224 waves, 24x48 frequencies, 10 shapes per partner, 4 types: 1.1e+04 core h a round
+   then the partner sums by fast transforms on 150x150 waves, 16 components, 4 types: 9.5e+05 core h a round
+one partner whole, one sample (page 4's count): 1.0e+10 operations, 7064 samples in 20 h

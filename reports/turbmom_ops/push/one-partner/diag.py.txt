@@ -1,0 +1,31 @@
+"""The crossed (four-corner) terms of the memory's loss S and of the feeding D.
+Corners x,y,z,w, every pair joined except x-y (the two outer legs).  Each corner has exactly one answered
+leg ('hat'): choose[v]=the neighbour its hat line goes to; an outer corner of S (x) or D (x,y) has its hat outside.
+A line chosen by a corner is an answer G (from that corner to the other); an unchosen line is a two-time average C.
+No answer loop (causality).  z,w are unnamed: one of each swapped pair is kept, weight 1."""
+from itertools import product
+V='xyzw'
+EDGES=[('x','z'),('x','w'),('y','z'),('y','w'),('z','w')]
+NB={'x':'zw','y':'zw','z':'xyw','w':'xyz'}
+def acyclic(ch):
+    for v in ch:
+        seen=set();u=v
+        while u in ch:
+            if u in seen: return False
+            seen.add(u);u=ch[u]
+    return True
+def swap(ch):
+    m={'x':'x','y':'y','z':'w','w':'z'}
+    return {m[a]:m[b] for a,b in ch.items()}
+def placings(kind,keep_both=False):
+    inner='yzw' if kind=='S' else 'zw'
+    out=[]
+    for c in product(*[NB[v] for v in inner]):
+        ch=dict(zip(inner,c))
+        if not acyclic(ch): continue
+        if keep_both: out.append(ch);continue
+        if any(swap(ch)==o for o,_ in out if o!=ch): continue
+        out.append((ch,.5 if swap(ch)==ch else 1.))
+    return out
+if __name__=='__main__':
+    for k in 'SD': a=placings(k,True);b=placings(k);print(k,len(a),'named, weights sum',sum(w for _,w in b),b)

@@ -1,0 +1,8 @@
+box 4, foursome totals kept up to 1 hops, V 1.0: trio kept whole 0.9828 (turns 31, change 7e-08) 3s
+box 4, foursome totals kept up to 1 hops, V 2.0: trio kept whole 0.9481 (turns 47, change 1e-07) 4s
+box 4, foursome totals kept up to 2 hops, V 1.0: trio kept whole 0.9838 (turns 29, change 9e-08) 4s
+box 4, foursome totals kept up to 2 hops, V 2.0: trio kept whole 0.9519 (turns 47, change 9e-08) 9s
+box 4, foursome totals kept up to 3 hops, V 1.0: trio kept whole 0.9837 (turns 29, change 1e-07) 8s
+box 4, foursome totals kept up to 3 hops, V 2.0: trio kept whole 0.9522 (turns 45, change 8e-08) 12s
+box 8, foursome totals kept up to 1 hops, V 1.0: trio kept whole 1.0024 (turns 29, change 8e-08) 171s
+box 8, foursome totals kept up to 1 hops, V 2.0: trio kept whole 0.9944 (turns 43, change 9e-08) 247s

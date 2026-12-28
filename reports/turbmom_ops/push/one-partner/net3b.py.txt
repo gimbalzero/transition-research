@@ -1,0 +1,6 @@
+"""Net 3 at equal energies: every exchange must vanish."""
+import net3
+net3.F[:]=1.
+for nm,r in (('each graph once',lambda f:1),('partner given, turns added',lambda f:f)):
+    v=[net3.turned(a,r) for a in range(4)];print(nm,' '.join('%+.3e'%q for q in v),' sum %+.1e'%sum(v),flush=True)
+print('size to compare: energies unlike, each once (net3.log)')

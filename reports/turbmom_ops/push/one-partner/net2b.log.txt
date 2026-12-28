@@ -1,0 +1,7 @@
+one partner, V 1.0: exact 0.9764 +- 0.0001 (half step 0.9764) | pairs 0.7787 | form 0.9763 (half step 0.9763)
+one partner, V 2.0: exact 0.9303 +- 0.0004 (half step 0.9303) | pairs 0.5659 | form 0.9300 (half step 0.9300)
+three partners, V 1, half step, finer average: pairs 0.7610 form 0.9601 (full step .7611, .9601)
+uniform ride V 0.25: turns multiplied, limit of many partners 0.9997; added 0.9993; exact 1
+uniform ride V 0.5: turns multiplied, limit of many partners 0.9930; added 0.9897; exact 1
+uniform ride V 1.0: turns multiplied, limit of many partners 0.9499; added 0.9311; exact 1
+uniform ride V 2.0: turns multiplied, limit of many partners 0.8141; added 0.7658; exact 1

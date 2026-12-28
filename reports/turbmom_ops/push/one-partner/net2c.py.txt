@@ -1,0 +1,39 @@
+"""Net 2, the other booking: the TRIO is kept whole while all other partners act on it (its loss is a matrix over trios), each partner in turn.
+Large-net limit: P = [3nu + sum_d E_d (La_d P La_d^H + La_d^H P La_d)]^-1, La_d hops any one leg by d. Frozen partners: zero frequency suffices.
+A trio plus one partner on its way is a three-leg state of total wave D. Exact, pairs and form: net2 logs."""
+import net2,numpy as np,scipy.sparse as sp,scipy.linalg as sl,time
+def solve(M,V,R=2):
+    """States with nonzero total wave D: T_D. By shift symmetry of the net away from its edge, the foursome (trio+partner) is a three-leg state of total D=-d.
+    Its own memory P_D must be solved too; all D=sum of n_d d appear. Closure: P_D for D in 0, +-d,... up to R hops; reported against R."""
+    j,kk,ds,x=net2.setup(M);n=len(j);J=(n-1)//2;E=V*V/2/len(ds);s=np.exp(-kk**2/2);dl=[int(d) for d in ds]+[-int(d) for d in ds];out=[]
+    st={}
+    def states(D):
+        if D not in st:
+            L=[(a,b,3*J+D-a-b) for a in range(n) for b in range(n) if 0<=3*J+D-a-b<n];st[D]=(L,{t:i for i,t in enumerate(L)})
+        return st[D]
+    def hop(D,d):                              # from total D-d to D
+        A,ia=states(D);B,ib=states(D-d);r,c,v=[],[],[]
+        for t,i in ia.items():
+            for l in range(3):
+                q=list(t);q[l]-=d
+                if 0<=q[l]<n: r.append(i);c.append(ib[tuple(q)]);v.append(kk[t[l]]-d/M/2)
+        return sp.csr_matrix((v,(r,c)),shape=(len(A),len(B)))
+    Dm=max(dl);Ds=range(-R*Dm,R*Dm+1);hp={}
+    P={D:np.eye(len(states(D)[0]))/3 for D in Ds}
+    for it in range(60):
+        new={}
+        for D in Ds:
+            A=3*np.eye(len(states(D)[0]))
+            for d in dl:
+                if D-d not in P: continue
+                if (D,d) not in hp: hp[D,d]=hop(D,d)
+                h=hp[D,d];A+=E*(h@(h@P[D-d].T).T)
+            new[D]=sl.inv(A)
+        c=max(abs(new[D]-P[D]).max() for D in Ds);P={D:(P[D]+new[D])/2 for D in Ds}
+        if c<1e-7: break
+    A,ia=states(0);S=np.array([s[a]*s[b]*s[q] for a,b,q in A]);i=ia[tuple(x)]
+    return (P[0][i]@S)/(np.exp(-(kk[x]**2).sum()/2)/3),it,c
+if __name__=='__main__':
+    for M,R in ((4,1),(4,2),(4,3),(8,1)):
+        for V in (1.,2.):
+            t=time.time();o=solve(M,V,R);print(f"box {M}, foursome totals kept up to {R} hops, V {V}: trio kept whole {o[0]:.4f} (turns {o[1]}, change {o[2]:.0e}) {time.time()-t:.0f}s",flush=True)
