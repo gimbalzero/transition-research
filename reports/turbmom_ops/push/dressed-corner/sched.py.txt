@@ -1,0 +1,30 @@
+"""keeps at most 4 solver processes running; a job starts when the file it needs exists. a done job is skipped."""
+import subprocess,os,time,sys
+PY='/home/user/transition-research/.venv/bin/python'
+env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',NTH='1')
+J=[]
+def j(log,cmd,needs=None): J.append((log,cmd.split(),needs))
+def c(nm,sg,J_,m,start): j(f'c_{nm}{sg}_{J_}_{m}',f'solve_c.py {nm} {sg} {J_} {m} 1 {start}',start)
+def nkj(nm,sg,st,T,start=''): j(f'{nm}{sg}_{st}_{T}',f'nk.py {nm}:{sg} {st} {T} {start}'.strip(),start or None)
+c("S",0,48,20,"nk_S0_4_6.npz");c("U",0,48,20,"nk_U0_4_6.npz")
+nkj('U',0,2,6,'nk_U0_4_6.npz')
+nkj('U',0,4,9,'nk_U0_4_6.npz')
+for nm,sg in (('S',1),('U',1),('S',2),('U',2)):
+    nkj(nm,sg,4,6);c(nm,sg,48,20,f'nk_{nm}{sg}_4_6.npz')
+nkj('U',0,1,6,'nk_U0_2_6.npz')
+c('S',0,48,13,'nk_S0_4_6.npz');c('U',0,48,13,'nk_U0_4_6.npz')
+c('S',0,64,20,'nk_S0_4_6.npz');c('U',0,64,20,'nk_U0_4_6.npz')
+def running():
+    o=subprocess.run(['ps','-eo','args'],capture_output=True,text=True).stdout.split('\n')
+    return sum(1 for l in o if l.startswith(PY) and (' nk.py ' in l or ' solve_c.py ' in l or ' t_bare.py ' in l))
+left=list(J);procs=[]
+while left or any(p.poll() is None for p,_ in procs):
+    for job in list(left):
+        log,cmd,needs=job
+        if running()>=4: break
+        if needs and not os.path.exists(needs): continue
+        procs.append((subprocess.Popen([PY,'-u']+cmd,stdout=open(log+'.log','a'),stderr=subprocess.STDOUT,env=env),log));left.remove(job)
+        print(time.strftime('%T'),'start',log,flush=True);time.sleep(2)
+    for p,log in list(procs):
+        if p.poll() is not None: print(time.strftime('%T'),'done',log,p.returncode,flush=True);procs.remove((p,log))
+    time.sleep(10)

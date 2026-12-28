@@ -11,7 +11,8 @@ n,tri,P,Q,nt,_=cflow.setup(name,sg,J,m);s=nk.Sys(name,sg,4,6.)
 ck=f'sc_{tag}.npz'
 if os.path.exists(ck):
     z=np.load(ck);y=z['y'];D=z['D'];lam0=float(z['lam']);log(f'resumed at lam {lam0}');LAMS=[l for l in LAMS if l>=lam0-1e-9]
-else: y=np.load(start)['ys'][-1];D=nt.zero()
+else:
+    z=np.load(start);y=z['ys'][-1] if 'ys' in z else z['y'];D=nt.zero()
 def corner_part(y,D,lam):
     G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C)
     Dn=nt.vertex(D,Df)*np.float32(lam)

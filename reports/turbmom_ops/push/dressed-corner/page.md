@@ -1,5 +1,5 @@
 # The dressed corner on the size 4 flows (Hildelith, route 6, 28 December 2026)
-**Status:** 18:10 UTC. Part 1: S settled at full weight (ring steps .2, .1); U and step .05 running. Part 2: program built and checked on the made-up nets; expected numbers by 20:00. Odd: at step .1 the stress moves .0026 from step .2.
+**Status:** 18:25 UTC. Part 1: S settled at ring steps .2, .1; U at .2; finer steps running. Part 2: first solved-corner answers at the coarsest grid (fails check a); passing grid running, expected 19:30. Odd: my scheduler shadowed a library module once (killed, restarted; no result touched).
 
 ## Lines, written before any run of this page
 I know the exact, pairs and twin values from the rivals' pages. So this can refute or show promise; it chooses no form.
