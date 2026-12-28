@@ -1,0 +1,16 @@
+net 5 E1 h 0.005: energy moves 3.99e-05, outermost waves' 8.26e-05
+net 5: h = 0.005
+net 7 E1 h 0.005: energy moves 1.92e-04, outermost waves' 4.33e-04
+net 7 T  h 0.005: energy moves 2.56e-04, outermost waves' 5.67e-04
+net 7: h = 0.005
+net 9 E1 h 0.005: energy moves 3.20e-04, outermost waves' 9.34e-04
+net 9 T  h 0.005: energy moves 1.72e-04, outermost waves' 1.31e-03
+net 9: h = 0.005
+net D E1 h 0.005: energy moves 4.17e-04, outermost waves' 1.90e-03
+net D T  h 0.005: energy moves 3.25e-04, outermost waves' 1.02e-03
+net D: h = 0.005
+net N E1 h 0.005: energy moves 4.89e-04, outermost waves' 5.28e-02
+net N E1 h 0.0025: energy moves 6.38e-05, outermost waves' 7.81e-03
+net N: h = 0.0025
+net B E1 h 0.005: energy moves 1.58e-04, outermost waves' 4.28e-04
+net B: h = 0.005
