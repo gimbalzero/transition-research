@@ -1,0 +1,52 @@
+"""Form B marched from a Gaussian start, birth values throughout (exact averages are over the Gaussian at birth):
+ th(t,s): d/dt th = L3 th - int_s^t dr r^-1.. th(t,r) Fi(r) th(r,s),  Fi = Phi R3^-1,  T(t)=int th(t,s) S(s) ds
+One trio, scalars: Fi=f=4(sum be_i^2-(sum be_i)^2), be_i=A_i sqrt(P)/E_i, S=sum A_i E_j E_k, E_i'=-2d_iE_i+2A_iT (+2d_iF_i).
+Knob r: four-swirl disturbance lives 1/r as long: its memory th_4(a) = th(r a) is not used; instead extra loss: r>1 shortens by exp. Not used here (r=1).
+Records: smallest E over start, smallest I=int b.T, b=sum A_i/E_i; exact by draws."""
+import numpy as np
+def march(A,E0,d,T=6.,h=.02,F=None,mode='B'):
+    n=int(T/h); E=E0.copy(); D=d.sum(); F=np.zeros(3) if F is None else F
+    fi=np.zeros(n+1);S=np.zeros(n+1);th=np.zeros((n+1,n+1)); Es=[E.copy()];Ts=[0.];I=0;Is=[0.]
+    def src(E):
+        P=E.prod(); be2=(A/E)**2*P; b=(A/E).sum()
+        return 4*(be2.sum()-(b*b*P if mode=='B' else 0)), P*b, b
+    fi[0],S[0],b=src(E); th[0,0]=1; bT=0
+    conv=lambda th,i,s:h*(np.dot(th[i,s:i+1]*fi[s:i+1],th[s:i+1,s])-.5*(th[i,s]*fi[s]*th[s,s]+th[i,i]*fi[i]*th[i,s])) if i>s else 0.
+    for i in range(n):
+        # predictor-corrector
+        G0=np.array([conv(th,i,s) for s in range(i+1)])
+        new=th[i,:i+1]*np.exp(-D*h)-h*G0
+        En=E+h*(-2*d*(E-F)+2*A*Ts[-1])
+        for _ in range(2):
+            th[i+1,:i+1]=new; th[i+1,i+1]=1
+            if En.min()<=0 or not np.isfinite(En).all(): return np.array(Es),np.array(Ts),np.array(Is),i*h
+            fi[i+1],S[i+1],b1=src(En)
+            G1=np.array([conv(th,i+1,s) for s in range(i+1)])
+            new=th[i,:i+1]*np.exp(-D*h)-h/2*(G0*np.exp(-D*h)+G1)
+            Tn=h*(np.dot(new,S[:i+1])+.5*S[i+1]-.5*new[0]*S[0])
+            En=E+h/2*(-2*d*(E-F)+2*A*Ts[-1]-2*d*(En-F)+2*A*Tn)
+        th[i+1,:i+1]=new
+        if En.min()<=0 or not np.isfinite(En).all(): return np.array(Es),np.array(Ts),np.array(Is),(i+1)*h
+        fi[i+1],S[i+1],b1=src(En); E=En; bT1=b1*Tn; I+=h/2*(bT+bT1); bT=bT1
+        Es.append(E.copy());Ts.append(Tn);Is.append(I)
+    return np.array(Es),np.array(Ts),np.array(Is),None
+def draws(A,E0,d,T,h=.01,N=100000):
+    r=np.random.default_rng(5);u=r.normal(size=(3,N))*np.sqrt(E0)[:,None]; o=[(u*u).mean(1)]
+    f=lambda u:np.stack([A[0]*u[1]*u[2],A[1]*u[2]*u[0],A[2]*u[0]*u[1]])-d[:,None]*u
+    for i in range(int(round(T/h))):
+        k1=f(u);k2=f(u+h/2*k1);k3=f(u+h/2*k2);k4=f(u+h*k3);u=u+h/6*(k1+2*k2+2*k3+k4);o.append((u*u).mean(1))
+    return np.array(o)
+if __name__=='__main__':
+    import time; t0=time.time(); r=np.random.default_rng(11)
+    for loss in (0.,.3):
+        res=[];wor=None
+        for k in range(24):
+            A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E0=np.exp(r.normal(size=3));E0*=3/E0.sum(); d=loss*r.uniform(0,2,3)
+            o=march(A,E0,d,T=5.,h=.05); res.append((o[3] is not None, o[2].min(), o[0].min(), k))
+            if o[3] is not None and wor is None: wor=(A,E0,d,o[3])
+        f=sum(x[0] for x in res); print("one trio, loss",loss,": energies reach zero in",f,"of",len(res),"| int b.T < 0 in",sum(x[1]<-1e-3 for x in res),"| smallest int",min(x[1] for x in res), "%.0fs"%(time.time()-t0),flush=True)
+        if wor is not None:
+            A,E0,d,te=wor; print("  first case A",A,"E0",E0,"d",d)
+            for h in (.05,.025):
+                o=march(A,E0,d,T=min(5,te+.3),h=h); print("   step",h,"stops at",o[3],"last E",o[0][-1],"int b.T",o[2][-1])
+            print("   draws at that time",draws(A,E0,d,te)[-1])

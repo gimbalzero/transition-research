@@ -1,0 +1,8 @@
+loss 0.0 energy to zero (of 24): {'G': 0, 'G1': 0, 'QN': 0, 'B': 0} | median miss in E(t) over the change exchange makes: {'G': 0.641, 'G1': 0.66, 'QN': 0.924, 'B': 0.35} worst {'G': 0.77, 'G1': 0.77, 'QN': 1.54, 'B': 0.62} 4s
+loss 0.3 energy to zero (of 24): {'G': 1, 'G1': 0, 'QN': 0, 'B': 1} | median miss in E(t) over the change exchange makes: {'G': 0.557, 'G1': 0.609, 'QN': 0.613, 'B': 0.146} worst {'G': 0.89, 'G1': 0.89, 'QN': 1.22, 'B': 0.86} 7s
+B step 0.05 stops at 2.5500000000000003 smallest E 0.01676248198423309
+B step 0.025 stops at 2.575 smallest E 0.006369184600270956
+B step 0.0125 stops at 2.5875000000000004 smallest E 0.0020952600313830306
+B step 0.00625 stops at 2.59375 smallest E 0.00018366125004952677
+draws smallest E to 3.2 0.06755769434609367
+G there: 0.00987986276425681

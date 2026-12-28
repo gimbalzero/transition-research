@@ -1,0 +1,78 @@
+"""Form E on ONE stirred trio (a,b,c): u_i' = A_i u_j u_k - d_i u_i + white noise 2 d_i F_i, sum A=0.
+Least-told density p ~ exp(-lam.s), s = squares, -abc, squares of the pushes (rung four), no forgetting put in.
+lam' = -Cov(s)^-1 <ds/dt>_p : the pair and trio laws are then exact for p. a is integrated by hand, (b,c) on a net.
+Compare: random draws; B: Th=1/(D+f Th), F: Th=1/(D+m Th), z=beta Th."""
+import numpy as np, sys
+from scipy.integrate import solve_ivp
+from scipy.optimize import fsolve
+def mom(l,n=140,R=9.):
+    # a|b,c Gaussian, precision q, mean k b c/q
+    al,be,ga,k,n1,n2,n3=l
+    # scales: from marginal curvature guess
+    sb=1/np.sqrt(max(be,1e-9)); sc=1/np.sqrt(max(ga,1e-9))
+    x=(np.arange(n)+.5)*R/n; b=sb*x[:,None]; c=sc*x[None,:]
+    b2=b*b; c2=c*c; q=al+n2*c2+n3*b2; bc=b*c
+    e=-.5*(be*b2+ga*c2+n1*b2*c2)+.5*k*k*b2*c2/q-.5*np.log(q)
+    e0=e.max(); w=np.exp(e-e0); Z=w.sum(); w/=Z; edge=max(w[-1].sum(),w[:,-1].sum())
+    m=k*bc/q; v=1/q; a1=m; a2=m*m+v; a3=m**3+3*m*v; a4=m**4+6*m*m*v+3*v*v
+    # s = polynomials in a: coefficient list by power of a
+    S=[{2:.5},{0:.5*b2},{0:.5*c2},{1:-bc},{0:.5*b2*c2},{2:.5*c2},{2:.5*b2}]
+    am={0:1.,1:a1,2:a2,3:a3,4:a4}
+    es=np.array([sum((w*cf*am[p]).sum() for p,cf in s.items()) for s in S])
+    C=np.array([[sum((w*c1*c2_*am[p1+p2]).sum() for p1,c1 in S[i].items() for p2,c2_ in S[j].items()) for j in range(7)] for i in range(7)])-np.outer(es,es)
+    x3=dict(ab2=(w*a1*bc*b2).sum(),ac2=(w*a1*bc*c2).sum(),aa=(w*a3*bc).sum())
+    return es,C,x3,edge,np.log(Z*sb*sc)+e0
+def rate(es,x3,A,d,F):
+    E=2*es[:3]; T=-es[3]; Q=2*es[4:]     # Q=<b2c2>,<c2a2>,<a2b2>
+    r=np.zeros(7); r[:3]=A*T-d*E+d*F
+    r[3]=-(A@Q)+d.sum()*T
+    r[4]=A[1]*x3['ac2']+A[2]*x3['ab2']-(d[1]+d[2])*Q[0]+d[1]*F[1]*E[2]+d[2]*F[2]*E[1]
+    r[5]=A[2]*x3['aa']+A[0]*x3['ac2']-(d[2]+d[0])*Q[1]+d[2]*F[2]*E[0]+d[0]*F[0]*E[2]
+    r[6]=A[0]*x3['ab2']+A[1]*x3['aa']-(d[0]+d[1])*Q[2]+d[0]*F[0]*E[1]+d[1]*F[1]*E[0]
+    return r
+def run(A,d,F,E0,T,eps=1e-3,n=140,te=None):
+    l0=np.r_[1/E0,0,np.array([1/E0[1]/E0[2],1/E0[0]/E0[2],1/E0[0]/E0[1]])*eps]
+    worst=[0]
+    def rhs(t,l):
+        es,C,x3,ed,_=mom(l,n); worst[0]=max(worst[0],ed)
+        return -np.linalg.solve(C,rate(es,x3,A,d,F))
+    s=solve_ivp(rhs,(0,T),l0,method='LSODA',rtol=1e-6,atol=1e-8,t_eval=te)
+    return s,worst[0]
+def draws(A,d,F,E0,T,N=40000,h=.004,seed=1,te=None,burn=None):
+    r=np.random.default_rng(seed); u=r.normal(size=(3,N))*np.sqrt(E0)[:,None]; out=[];acc=np.zeros(4);na=0
+    g=np.sqrt(2*d*F*h)[:,None]; f=lambda u:np.stack([A[0]*u[1]*u[2],A[1]*u[2]*u[0],A[2]*u[0]*u[1]])-d[:,None]*u
+    K=int(round(T/h)); marks=set(np.round(np.array(te)/h).astype(int)) if te is not None else set()
+    for i in range(K+1):
+        if i in marks: out.append(np.r_[(u*u).mean(1),u.prod(0).mean()])
+        if burn is not None and i*h>burn and i%25==0: acc+=np.r_[(u*u).mean(1),u.prod(0).mean()];na+=1
+        w=g*r.normal(size=u.shape); k=f(u); u=u+.5*h*(k+f(u+h*k+w))+w
+    return np.array(out) if burn is None else acc/na
+def forms(A,d,F,kind):
+    D=d.sum()
+    def z(E):
+        P=E.prod(); be=A*np.sqrt(P)/E; m=4*(be@be); f=m-4*be.sum()**2
+        k={'F':m,'B':f}[kind]; disc=D*D+4*k
+        if disc<0: return np.nan,P
+        return be.sum()*2/(D+np.sqrt(disc)),P
+    E=F.copy()+1e-3; ok=True
+    for c in np.linspace(.02,1,50):
+        def eq(x):
+            e=np.exp(x); zz,P=z_c(e,c); return d*(e-F)-c*A*np.sqrt(P)*zz
+        def z_c(e,c):
+            P=e.prod(); be=c*A*np.sqrt(P)/e; m=4*(be@be); f=m-4*be.sum()**2; k={'F':m,'B':f}[kind]; disc=D*D+4*k
+            return (np.nan if disc<0 else be.sum()*2/(D+np.sqrt(disc))),P
+        s,_,ier,_=fsolve(eq,np.log(E),full_output=1); 
+        if ier!=1 or np.any(np.isnan(eq(s))): return None
+        E=np.exp(s)
+    zz,P=z_c(E,1.); return np.r_[E,np.sqrt(P)*zz]
+if __name__=='__main__':
+    np.set_printoptions(precision=4,suppress=True,linewidth=150)
+    A=np.array([1.,-.6,-.4])
+    print("I. settled, stirred: Ea Eb Ec <abc>")
+    for d,F in [((1,1,1),(.2,1,1)),((.3,.3,.3),(.2,1,1)),((5,.1,.1),(.01,1,1)),((25,.1,.1),(.01,1,1))]:
+        d=np.array(d,float);F=np.array(F,float)
+        tr=draws(A,d,F,F,60 if d[1]<.2 else 40,N=10000,h=.005 if d[0]<20 else .003,burn=25 if d[1]<.2 else 12)
+        print("losses",d,"stir",F); print("  draws ",tr)
+        for n in (100,140):
+            s,ed=run(A,d,F,F,60,n=n); l=s.y[:,-1]; es,C,x3,e,_=mom(l,n); print("  E n=%d"%n,np.r_[2*es[:3],-es[3]],"ok" if s.success else s.message,"t",s.t[-1],"edge %.0e"%ed, "lam",l)
+        for k in 'BF': print("  "+k+"     ",forms(A,d,F,k))

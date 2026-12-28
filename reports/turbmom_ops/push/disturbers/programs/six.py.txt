@@ -1,0 +1,39 @@
+"""Closed net of six, equal energies, no loss. Memory of one swirl on the sphere |u|^2=6:
+exact strengths f_j from Taylor coefficients (Gauss net, exact averages) against direct draws of the area."""
+import numpy as np, itertools, mpmath as mp
+from ladder import end,strengths
+TET=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+def rhs(x,A):
+    o=np.zeros_like(x)
+    for a,t in zip(A,TET):
+        for j in range(3): o[t[j]]+=a[j]*x[t[(j+1)%3]]*x[t[(j+2)%3]]
+    return o
+J=7
+g,w=np.polynomial.hermite_e.hermegauss(J+3); w/=w.sum()
+g2,w2=g[g>0],w[g>0]*2          # x0>=0 half: u->-u,t->-t
+P=np.array(list(itertools.product(range(len(g)),repeat=5)))
+def strength(A,a):
+    M=np.zeros(J+1)
+    for g0,w0 in zip(g2,w2):
+        x=[np.vstack([np.full(len(P),g0),g[P].T])]; W=w0*w[P].prod(1)
+        for n in range(J):
+            o=np.zeros_like(x[0])
+            for al,t in zip(A,TET):
+                for j in range(3):
+                    for i in range(n+1): o[t[j]]+=al[j]*x[i][t[(j+1)%3]]*x[n-i][t[(j+2)%3]]
+            x.append(o/(n+1))
+        for n in range(J+1): M[n]+=(W*x[n][a]**2).sum()*float(mp.factorial(n))**2
+    # Gaussian -> sphere r^2=6: divide by <|u|^(2n+2)>/6^(n+1)
+    for n in range(J+1): M[n]/= float(np.prod([6+2*i for i in range(n+1)]))/6.**(n+1)
+    return M/M[0]
+def area(A,a,N=20000,h=.02,T=30):
+    r=np.random.default_rng(3); x=r.normal(size=(6,N)); x*=np.sqrt(6/(x**2).sum(0)); x0=x.copy(); c=[1.]
+    n0=(x0**2).mean(1)
+    for i in range(int(T/h)):
+        k1=rhs(x,A);k2=rhs(x+h/2*k1,A);k3=rhs(x+h/2*k2,A);k4=rhs(x+h*k3,A); x=x+h/6*(k1+2*k2+2*k3+k4); c.append((x*x0).mean(1)[a]/n0[a])
+    c=np.array(c); s=h*(np.cumsum(c)-.5*c[0]); return s[[int(.33*len(c)),int(.66*len(c)),-1]],c[-1]
+for sd in (1,2,3):
+    r=np.random.default_rng(sd); A=[]
+    for t in TET: q=r.normal(size=3); q-=q.mean(); A.append(q)
+    M=strength(A,0); f=strengths([mp.mpf(m) for m in M]); ar,l=area(A,0)
+    print("net",sd,"strengths/f1",[float(mp.nstr(x/f[0],4)) for x in f],"| area by draws at t=10,20,30",ar,"| end after rung M, over it:",[float(mp.nstr(end(f,m)/ar[-1],4)) for m in range(1,len(f)+1)],"| pairs of rungs:",[float(mp.nstr(mp.sqrt(end(f,m)*end(f,m+1))/ar[-1],4)) for m in range(1,len(f))])

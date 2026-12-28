@@ -1,0 +1,1 @@
+nets 400 | b.M0.b<0: 0 smallest b.M0.b/b.m.b 0.17187684154595545 | M0 not positive: 58 | f not positive: 142

@@ -1,0 +1,37 @@
+"""One trio, no stirring, from a Gaussian start. z=T/sqrt(P), be=sum be_i, om=be z, m=4 sum be_i^2-2 be^2 (>=0 since sum A=0).
+G : z'=be-sqrt(m) y,  y'=sqrt(m) z - 2 om y          (G1: y' without the last term; proof, slaved gets a half)
+QN: z'=be-om z  (trio never forgets)    B: marchB.py.   E_i'=-2d_iE_i+2A_i T.  Truth: draws."""
+import numpy as np, time
+from scipy.integrate import solve_ivp
+from marchB import march,draws
+def run(A,E0,d,T,kind,te):
+    def rhs(t,v):
+        x,z,y=v[:3],v[3],v[4]; E=np.exp(np.clip(x,-60,60)); sP=np.exp(np.clip(x.sum()/2,-60,60)); bi=A*sP/E; be=bi.sum(); m=max(4*(bi@bi)-2*be*be,0)
+        dx=-2*d+2*bi*z
+        if kind=='QN': return np.r_[dx,be-be*z*z,0]
+        return np.r_[dx,be-np.sqrt(m)*y,np.sqrt(m)*z-(2*be*z*y if kind=='G' else 0)]
+    ev=lambda t,v:v[:3].min()+16; ev.terminal=True
+    s=solve_ivp(rhs,(0,T),np.r_[np.log(E0),0,0],method='LSODA',rtol=1e-7,atol=1e-9,t_eval=te,events=ev)
+    return np.exp(s.y[:3].T),s.y[3],s.y[4],(s.t[-1] if s.status==1 or s.status<0 else None)
+if __name__=='__main__':
+    t0=time.time(); r=np.random.default_rng(11); T=5.; te=np.linspace(0,T,101)
+    # slaved: a damped, b,c lasting and strong
+    A=np.array([1,-.5,-.5]); 
+    for loss in (0.,.3):
+        cnt={k:0 for k in('G','G1','QN','B')}; err={k:[] for k in cnt}; imin=9
+        for k in range(24):
+            A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E0=np.exp(r.normal(size=3));E0*=3/E0.sum();d=loss*r.uniform(0,2,3)
+            tr=draws(A,E0,d,T,N=20000,h=.05)
+            for kd in cnt:
+                if kd=='B': o=march(A,E0,d,T=T,h=.05); E=o[0]; dead=o[3] is not None
+                else: E,z,y,q=run(A,E0,d,T,kd,te); dead=q is not None
+                cnt[kd]+=dead
+                n=min(len(E),len(tr)); 
+                err[kd].append(np.sqrt(((E[:n]-tr[:n])**2).sum(1).mean()/((tr[:n]-E0*np.exp(-2*np.outer(te[:n],d)))**2).sum(1).mean()))
+        print("loss",loss,"energy to zero (of 24):",cnt,"| median miss in E(t) over the change exchange makes:",{k:round(float(np.median(v)),3) for k,v in err.items()},"worst",{k:round(float(np.max(v)),2) for k,v in err.items()},"%.0fs"%(time.time()-t0),flush=True)
+    # confirm B's failing start with finer steps
+    A=np.array([-0.25096018,1.,-0.74903982]);E0=np.array([0.17797541,2.75250668,0.06951791]);d=np.array([0.34681815,0.00129467,0.23089102])
+    for h in (.05,.025,.0125,.00625):
+        o=march(A,E0,d,T=3.2,h=h); print("B step",h,"stops at",o[3],"smallest E",o[0].min())
+    print("draws smallest E to 3.2",draws(A,E0,d,3.2,N=20000,h=.02).min())
+    print("G there:",run(A,E0,d,10,'G',np.linspace(0,10,51))[0].min())

@@ -1,0 +1,6 @@
+one trio, loss 0.0 : energies reach zero in 0 of 24 | int b.T < 0 in 0 | smallest int 0.0 1s
+one trio, loss 0.3 : energies reach zero in 1 of 24 | int b.T < 0 in 0 | smallest int -3.430360107619237e-08 2s
+  first case A [-0.25096018  1.         -0.74903982] E0 [0.17797541 2.75250668 0.06951791] d [0.34681815 0.00129467 0.23089102]
+   step 0.05 stops at 2.5500000000000003 last E [0.41166058 0.01676246 1.38655893] int b.T 0.7965063883404224
+   step 0.025 stops at 2.575 last E [0.4072136  0.00636916 1.37852705] int b.T 0.3056020758657523
+   draws at that time [0.21751489 1.26506687 0.71413286]

@@ -1,0 +1,8 @@
+"""Equal energies: f_m=m (strangers' simple ladder), loss lam*m at rung m. Theta_{M+1}=0 or largest allowed 1/(lam (M+1)): exact two-sided bounds."""
+def bot(lam,M,end,r3=3):
+    th=end
+    for m in range(M,r3-1,-1): th=1/(lam*m+m*th)
+    return th
+for lam in (1.,.3,.1,0.03):
+    ex=bot(lam,20000,0.)
+    print("loss",lam,"area",round(ex,5),"| bounds/exact with last rung M:",[(M,*sorted((round(bot(lam,M,0.)/ex,3),round(bot(lam,M,1/(lam*(M+1)))/ex,3)))) for M in (3,4,6,10,20)],"| as long as, M=3,4:",[round(__import__('scipy.optimize',fromlist=['brentq']).brentq(lambda t:bot(lam,M,t)-1 if 0 else 1/(lam*M+M*t)-t,1e-9,1e3) if M==3 else 0,5) for M in (3,)])

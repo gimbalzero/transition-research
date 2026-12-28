@@ -1,0 +1,10 @@
+"""Damped swirl, lasting Gaussian push n of strength Fn: u'=-d u+n; exact R=Fn/d^2. whitened: be=sqrt(Fn/R), z'=be-om z+zeta.
+G-type with first strength 2 be^2 and a disturbance living 1/r as long as the trio (z=be Th, Th*(2 be^2)*Th/r=1).  """
+import numpy as np
+print("r : energy over exact, form with a sign (whitened)");
+for r in (1,4/3,1.5555,2,3): print("  %.3f %.3f"%(r, r/2))
+# check by time march, G rule y'=sqrt(m)z-2 om y
+R,z,y=1e-2,0.,0.;d=3.;h=1e-4
+for i in range(200000):
+    be=1/np.sqrt(R);m=2*be*be;om=be*z; R,z,y=R+h*(-2*d*R+2*np.sqrt(R)*z),z+h*(be-np.sqrt(m)*y),y+h*(np.sqrt(m)*z-2*om*y)
+print("G marched: energy over exact",R*d*d,"z",z,"y",y)

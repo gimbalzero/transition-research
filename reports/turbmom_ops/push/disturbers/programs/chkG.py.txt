@@ -1,0 +1,14 @@
+"""G's one failing start in marchG's list, found again; G1's proof quantity; and f<0 count for one trio."""
+import numpy as np
+from marchG import run
+from marchB import draws,march
+r=np.random.default_rng(11);te=np.linspace(0,5,501)
+for loss in (0.,.3):
+    for k in range(24):
+        A=r.normal(size=3);A-=A.mean();A/=np.abs(A).max();E0=np.exp(r.normal(size=3));E0*=3/E0.sum();d=loss*r.uniform(0,2,3)
+        E,z,y,q=run(A,E0,d,5.,'G',te)
+        if q is not None: print("G fails: loss",loss,"case",k,"A",A,"E0",E0,"d",d,"t",q,"last E",E[-1],"z,y",z[-1],y[-1],"draws min",draws(A,E0,d,5.,N=20000,h=.02).min())
+        E1,z1,y1,q1=run(A,E0,d,5.,'G1',te); be=(A*np.sqrt(E1.prod(1))[:,None]/E1).sum(1); I=np.r_[0,np.cumsum((be*z1)[1:]+(be*z1)[:-1])*.5*(te[1]-te[0])]
+        if I.min()<-1e-3 or abs(I-(z1**2+y1**2)/2).max()>2e-3: print("G1 budget off",loss,k,I.min(),abs(I-(z1**2+y1**2)/2).max())
+rr=np.random.default_rng(2);A=rr.normal(size=(100000,3));A-=A.mean(1)[:,None];b=A/np.exp(rr.normal(size=(100000,3)))
+f=(b*b).sum(1)-b.sum(1)**2;m=4*(b*b).sum(1)-2*b.sum(1)**2;print("one trio, 1e5 draws: f<0 in",(f<0).mean(),"smallest 4sum b^2-2(sum b)^2 over 4 sum b^2",(m/(4*(b*b).sum(1))).min())

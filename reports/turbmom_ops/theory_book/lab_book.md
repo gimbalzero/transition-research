@@ -2088,3 +2088,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "A force's average with itself" as the road to possible energies: the exact memory isn't of that kind. "No number is hidden": "as long as the trio" sets a ratio of two lifetimes to 1.
 **What it taught.** (1) The exact flow keeps energies possible by an inequality on the whole integral, int b^H T >= 0, not by a sign of its memory. (2) Compare with a rival at its best: half of the first gap was the rival's shortcut C = G R. (3) A word like "as long as" can hide a number.
 (`judge/push_trio_memory_derivation.md`)
+
+## The disturbance's memory, and order as a budget (Irmtrud, 28 December 2026)
+**Question.** What fixes how long the four swirls that disturb a trio remember? Can possible R, exact first slope and a fed slaved swirl be had together?
+**Reasoning.** Theta_m = 1/(l_m + f_m Theta_{m+1}). Finite rungs leave the end free; loss gives two bounds; evenly growing strengths send the ratio to 1 high up. Possible R is a budget: D = int b^H T.
+**Outcome.** The ratio is 1.556, 2, unbounded or irrelevant in four exact cases. Close higher up (L). G1 has the proof but half the slaved energy; G has the slaved swirl but no proof; H has both but loses energy per trio. B marched empties a swirl.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "As long as the trio" as a law at rung three. "B probably keeps R possible." The least-told density at rung four, at once.
+**What it taught.** (1) The ratio is an output. (2) A slaved swirl belongs to a leg, energy to the trio; that is where the demands pull apart. (3) Energy keeping gives a weaker sign than positive type, and it is true for one trio.
+(`push/disturbers/page.md`; goes to a judge.)

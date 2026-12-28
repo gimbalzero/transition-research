@@ -1,0 +1,57 @@
+"""Rung ladder: Theta_m = 1/(d m + f_m Theta_{m+1}); end 'as long as' = Theta_{M+1}=Theta_M.
+(a) exact Gamma ladder f_m=m  (b) strangers: C'=-int C^2 C, trio memory C^3 (exact area by marching)."""
+import numpy as np, mpmath as mp
+mp.mp.dps=60
+def end(f,M,r=1):            # f[0] first strength; uses f[0..M-1]; end Theta_{next}=Theta/r
+    th=mp.sqrt(r/mp.mpf(f[M-1]))
+    for j in range(M-2,-1,-1): th=1/(f[j]*th)
+    return th
+def cut(f,M):                # rungs after M dropped, no loss: 0 or infinity
+    return 'inf' if M%2 else '0'
+print("(a) f_m=m from rung 3. exact Theta_3, ratio Theta_3/Theta_4")
+G=mp.gamma; T3=G(1.5)/G(2)/mp.sqrt(2); T4=G(2)/G(2.5)/mp.sqrt(2)
+print(" ",mp.nstr(T3,8),mp.nstr(T3/T4,8),"= 3pi/8 =",mp.nstr(3*mp.pi/8,8))
+f=[3+j for j in range(400)]
+for M in (1,2,3,4,8,16,64,256): print("  M",M,"r=1:",mp.nstr(end(f,M)/T3,6),"  r=4/3:",mp.nstr(end(f,M,mp.mpf(4)/3)/T3,6))
+# (b) moments of C (signs dropped): C=sum (-1)^j c_j t^{2j}/(2j)!
+N=24
+from math import comb
+c=[mp.mpf(1)]
+for n in range(N):       # C''-type recursion: C' = -int_0^t K(s)C(t-s)ds, K=C^2
+    k=[sum(comb(2*j,2*i)*c[i]*c[j-i] for i in range(j+1)) for j in range(n+1)]
+    # Laplace: s C -1 = -K C -> c_{n+1} = sum k_i c_{n-i}
+    c.append(sum(k[i]*c[n-i] for i in range(n+1)))
+def powm(c,p):
+    o=c
+    for _ in range(p-1): o=[sum(comb(2*j,2*i)*o[i]*c[j-i] for i in range(j+1)) for j in range(len(c))]
+    return o
+def strengths(m):        # even moments -> f_1,f_2.. (S-fraction, quotient-difference)
+    n=len(m); a=[mp.mpf(x) for x in m]; fs=[]
+    # use Hankel dets
+    H=lambda k,s: mp.det(mp.matrix(k,k,)+mp.matrix([[a[i+j+s] for j in range(k)] for i in range(k)])) if k else mp.mpf(1)
+    K=(n-1)//2
+    h0=[H(k,0) for k in range(K+1)]; h1=[H(k,1) for k in range(K+1)]
+    for k in range(1,K+1):
+        fs.append(h1[k]*h0[k-1]/(h0[k]*h1[k-1]))
+        if k<K: fs.append(h0[k+1]*h1[k-1]/(h0[k]*h1[k]))
+    return fs
+def march(h,n):
+    C=np.zeros(n+1);C[0]=1;Cd=0
+    for i in range(n):
+        def I(j):
+            if j==0: return 0.
+            v=C[:j+1]**2*C[j::-1]; return h*(v.sum()-.5*(v[0]+v[-1]))
+        a0=I(i); C[i+1]=C[i]-h*a0
+        for _ in range(3): C[i+1]=C[i]-h/2*(a0+I(i+1))
+    return C
+A={}
+for h in (.02,.01):
+    C=march(h,int(30/h)); A[h]=[h*((C**p).sum()-.5) for p in (3,4)]
+ex=[(4*A[.01][i]-A[.02][i])/3 for i in (0,1)]
+fs=strengths(powm(c,3))
+print("(b) strangers: strengths of trio memory C^3 over the first:",[float(mp.nstr(x/fs[0],5)) for x in fs[:9]])
+print("  exact area C^3",ex[0],"  ratio r = area^2 * f_1 =",ex[0]**2*float(fs[0]),"  areas C^3/C^4 =",ex[0]/ex[1])
+for M in range(1,len(fs)+1,2): print("  M",M,mp.nstr(end(fs,M)/ex[0],6), end="")
+print()
+for M in range(2,len(fs)+1,2): print("  M",M,mp.nstr(end(fs,M)/ex[0],6), end="")
+print()

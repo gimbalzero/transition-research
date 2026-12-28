@@ -1,0 +1,12 @@
+import numpy as np,time
+from told import *
+A=np.array([1.,-.6,-.4]);d=np.ones(3);F=np.array([.2,1,1]);E0=F
+t=time.time(); l=np.r_[1/E0,0,np.array([1/E0[1]/E0[2],1/E0[0]/E0[2],1/E0[0]/E0[1]])*1e-3]
+print(mom(l)[3],time.time()-t)
+h=.002
+for i in range(400):
+    def r(l):
+        es,C,x3,ed,_=mom(l); return -np.linalg.solve(C,rate(es,x3,A,d,F)),ed,es,C
+    k,ed,es,C=r(l); k2=r(l+h/2*k)[0]; l=l+h*k2
+    if i%40==0: print(i*h,l,"T",-es[3],"edge",ed, "cond",np.linalg.cond(C))
+    if not np.all(np.isfinite(l)): break

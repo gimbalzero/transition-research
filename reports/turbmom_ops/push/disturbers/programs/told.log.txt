@@ -1,0 +1,4 @@
+I. settled, stirred: Ea Eb Ec <abc>
+losses [1. 1. 1.] stir [0.2 1.  1. ]
+  draws  [0.334  0.9236 0.9496 0.1336]
+(stopped by hand after 115 s in the first case; the least-told march meets the edge seen in told_start.log)
