@@ -14,6 +14,8 @@ def spin():
     a=.6*s.lam()+.35*s.rand(rng)
     for i in range(SKIP*per):a=s.step(a,h)
     return a
+def real(d):  # keep kz=0 a real field: its round-off part decays only by viscosity and would hide faster decay
+    r=np.r_[0,np.arange(2*s.mx,0,-1)];d[...,0]=(d[...,0]+d[...,r,0].conj())/2;return d
 alive=lambda a:(sp(a)*(s.kx!=0)).sum()>1e-5
 def order(R,fam):
     if fam=='A':key=np.broadcast_to(abs(s.kx),s.mask.shape)
@@ -80,12 +82,12 @@ if __name__=='__main__' and mode=='lam':
         d=s.rand(rng,Q)*rest[:,None]
         for i in range(SKIP*per):
             a,d=s.step2(a,d,rest,h)
-            if (i+1)%per==0:d/=np.sqrt(s.norm2(d))[:,None,None,None,None]
+            if (i+1)%per==0:d=real(d);d/=np.sqrt(s.norm2(d))[:,None,None,None,None]
     for b in range(b0,NB):
         for i in range(TB*per):
             a,d=s.step2(a,d,rest,h)
             if (i+1)%per==0:
-                n=np.sqrt(s.norm2(d));acc[:,b]+=np.log(n);d/=n[:,None,None,None,None];Es=Es+sp(a)
+                d=real(d);n=np.sqrt(s.norm2(d));acc[:,b]+=np.log(n);d/=n[:,None,None,None,None];Es=Es+sp(a)
         if not alive(a):print('died in block',b);sys.exit(1)
         np.savez(ck+'.tmp.npz',a=a,d=d,acc=acc,Es=Es,b0=b+1,cuts=np.array(cuts));os.replace(ck+'.tmp.npz',ck)
         print('block',b+1,'of',NB,'wall %.0f'%(time.time()-t0),file=sys.stderr,flush=True)
