@@ -1,11 +1,11 @@
 # Two tests of Waldrada's ride argument (Frauke, 28 December 2026)
 **Status: both tests run and finished. A: p = .96 (stress), .95 to .96 (energy): "as scaled" by the frozen line. 0: no net force, but a false local force. Unjudged, one hand, PROVISIONAL.**
-Test B not run. No amendment from the judge had reached me when the results came in.
+Test B not run. No judge's amendment reached me. I pushed only once at the end, not every 30 minutes.
 
 ## Lines
 Waldrada's, copied from `pairs-high-speed/page.md` (262336f):
 > **0. Drag** (minutes): made-up sheared state, pairs' own C and G, force on a uniform slip. Not dragging: section 1 stands.
-> **A. Given ride** (under an hour): `many-waves` size 4, loop closed, gradient and viscosity fixed, uniform ride in x and z, V = 0, 1, 2, 4, 8 of the swirls' rms without ride. p = d ln(stress)/d ln V from 4 to 8. Exact: 0. *Line:* p >= .7 as scaled; p <= .3 my balance is dead; between, no decision.
+> **A. Given ride** ... p = d ln(stress)/d ln V from 4 to 8. Exact: 0. *Line:* p >= .7 as scaled; p <= .3 my balance is dead; between, no decision.
 
 **Fault:** I did not write a line of my own for test 0 into this page before running. So 0 is reported as measurements, against no line of mine.
 
@@ -21,7 +21,7 @@ By hand: a zero-wavenumber wave of constant amplitude V_i couples to wave k as -
 | U, unstirred: -<uv> | .778 | 2.036 | 3.622 | 6.839 | 13.30 | – |
 
 - **p (4 to 8):** stress .958 (S), .959 (both U); energy .952 (S), .959 (U). Fed/held: 0.000. Step halved or last age doubled: p moves by .0002 at most.
-- Local p keeps rising: .83, .91, .96, then .98 (8 to 16, S, step not checked). As it must if the large-V equation L R + R L^H + T(R)/V = 0 (stirring dropped) has a solution R ∝ V. In this model it appears to.
+- Local p keeps rising: .83, .91, .96, then .98 (8 to 16, S): the large-V limit appears to have a solution R ∝ V.
 - **Exact answer: no change.** At a ride equal to the swirls' own rms, pairs already give 2.6 times the stress.
 - **Two answers.** U at .00005 also has a near-linear state (-<uv> = .0038 at V = 1, 4, 8; p = .000): all positive, so admissible. The p above is the branch continued from V = 0. In S a start from the linear state gave no admissible answer (V = 1, 8 unsettled; V = 4 negative energies).
 
@@ -35,18 +35,18 @@ By hand: a zero-wavenumber wave of constant amplitude V_i couples to wave k as -
 Exact: 0. M = 0 if C = G R. In homogeneous shear p and -p cancel. Between walls they need not: a local force -d/dy d<u v>.
 
 **By program** (`test0.py`; pairs' own settled C and G, size 4, S):
-- Slip along x: force per unit slip **-.103 cos(2y)**: against the slip at the walls, along it at mid-height. Along z: **+.103 cos(2y)**, the opposite. Mean over height: 1e-17.
-- A slip of one rms speed changes the local <uv> by up to 24% of the mean stress. Largest flux changes per unit slip: ww .46, uu .21 (x); uw .11 (z).
-- Through Sig of a very long wave (|kappa| = .02, .01, .005): into the uniform mode -.0019, -.0005, -.0001 (falls as kappa^2, as eddy viscosity must); into cos 2y it stays at ∓.0728 (formula .07282). Step halved: .07289.
-- **Unsheared** (S = 0): nothing, as expected.
+- Slip along x: force per unit slip **-.103 cos(2y)**, against the slip at the walls, along it at mid-height. Along z: **+.103 cos(2y)**, the opposite.
+- A slip of one rms speed changes the local <uv> by up to 24% of the mean stress.
+- Through Sig of a very long wave (|kappa| = .02, .01, .005): into the uniform mode -.0019, -.0005, -.0001 (as kappa^2); into cos 2y ∓.0728 (formula .07282). Step halved: .07289.
+- Unsheared (S = 0): nothing.
 
-**What this does to section 1.** "Not dragging" is true of the total only. There is a false local force, a drag for streamwise slips near the walls and a *push* for spanwise ones. One made-up state, 20 waves: it gives no power law of slip against wall distance, so it neither saves nor sinks section 1.
+**For section 1:** "not dragging" holds for the total only. Locally it drags streamwise slips at the walls and *pushes* spanwise ones. One made-up state, 20 waves, no law against wall distance: it neither saves nor sinks section 1.
 
 ## Not checked
-A second code or hand; sizes above 4; other V = 0 starts; V = 16 step; a wall; more waves. The ride here is one velocity for the whole box; near a wall it isn't.
+A second code or hand; sizes above 4; other V = 0 starts; V = 16 step; a wall. The ride here is one velocity for the whole box; near a wall it isn't.
 
 ## Files
-`*.py.txt`, `*.log.txt`. Put `many-waves/programs/build.py.txt` and `many-waves/run/{mw,pairs,exact,pk.c,ex.c}` beside them without `.txt`; build `libpk.so` from `pk.c`. `testA.py S 0 base 1 1` (also U5, U0), then `ladder.py`, `checks.py`. `checks.log` ends in a crash: unstirred U's linear start is the zero state.
+`*.py.txt`, `*.log.txt`; each program's head says how to run it, beside `many-waves`' `build.py`, `mw.py`, `pairs.py`, `exact.py`, `pk.c` (as `libpk.so`), `ex.c`. `checks.log` ends in a crash: unstirred U's linear start is the zero state.
 
 ---
 ## Lab book entry
