@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/966081974381/scratchpad/w/solve_c.py", line 19, in <module>
+    G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,*((dS,dD) if np.ndim(dS) else (None,None)));S_,N_=nt.selfenergy(D,Df);dS,dD=cflow.ages(tri,P,nt,S_,N_,nt.reps_out,n.hv)
+                                                                                                        ~~~~~~~~~~~~~^^^^^^
+  File "/tmp/claude-0/s/966081974381/scratchpad/w/corners.py", line 100, in selfenergy
+    V=s.view(D,(s.neg[p],s.neg[q],k),with_bare=False)  # (w1,w2), w3 = -w1-w2
+  File "/tmp/claude-0/s/966081974381/scratchpad/w/corners.py", line 75, in view
+    X=D[e].reshape(K*K,n,n,n)[idx]
+      ~~~~~~~~~~~~^^^^^^^^^^^
+ValueError: cannot reshape array of size 2032344 into shape (16641,6,6,6)

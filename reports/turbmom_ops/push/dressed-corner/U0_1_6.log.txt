@@ -1,0 +1,6 @@
+    newton 0 lam 1.00000 residual 5.40e-04 constraint 0.0e+00  [488s]
+    gmres matvecs 7 info 0 step max 6.26e-04 dlam 0.00e+00  [508s]
+    newton 1 lam 1.00000 residual 1.88e-05 constraint 0.0e+00  [991s]
+    gmres matvecs 10 info 0 step max 8.36e-04 dlam 0.00e+00  [1010s]
+    newton 2 lam 1.00000 residual 1.38e-05 constraint 0.0e+00  [1391s]
+    gmres matvecs 11 info 0 step max 4.19e-05 dlam 0.00e+00  [1411s]

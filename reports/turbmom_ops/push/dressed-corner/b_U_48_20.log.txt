@@ -1,0 +1,5 @@
+U twin 0 J 48 dw 0.3068 range 14.73: trios 44 stored 28 triangles 107; stored corner 455 MB
+equal-time average from the grid, worst miss 0.000 0s
+triangles of bare corners done 213s
+self-energy done 218s
+first order: size of stress change +0.00759  E +0.1340  exchange left over/gross +2.8e-03  234s

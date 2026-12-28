@@ -1,0 +1,2 @@
+U0_48_13 lam 1.0 step 0: corner change 9.17e-01 loss change 4.76e-01 residual 1.18e-02 stress 0.75297 E 13.0247  [147s]
+    y step 1.23e-02 matvecs 5 info 0  [156s]
