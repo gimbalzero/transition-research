@@ -1,0 +1,36 @@
+Re_tau 40 net 5x5 motions 8+8 M 4 random    h 0.005 seed 1 : A dies 36.5
+Re_tau 60 net 5x5 motions 8+8 M 4 random    h 0.005 seed 1 : A lives
+Re_tau 90 net 5x5 motions 8+8 M 4 random    h 0.005 seed 1 : A lives
+Re_tau 40 net 5x5 motions 8+8 M 1 true flow h 0.01 seed 1 : A dies 14.5 | B dies 14.5 | C dies 16
+Re_tau 40 net 5x5 motions 8+8 M 1 random    h 0.01 seed 1 : A dies 15 | B dies 19.5 | C dies 14
+Re_tau 40 net 5x5 motions 8+8 M 4 random    h 0.01 seed 1 : A dies 69.5 | B dies 22 | C dies 15
+Re_tau 40 net 5x5 motions 8+8 M 8 random    h 0.01 seed 1 : A dies 30 | B dies 75.5 | C dies 14.5
+Re_tau 40 net 5x5 motions 8+8 M 16 random    h 0.01 seed 1 : A dies 31.5 | B dies 72.5 | C dies 16.5
+Re_tau 45 net 5x5 motions 8+8 M 1 true flow h 0.01 seed 1 : A dies 85 | B dies 42.5 | C dies 18.5
+Re_tau 45 net 5x5 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B dies 132.5 | C dies 16.5
+Re_tau 45 net 5x5 motions 8+8 M 8 random    h 0.01 seed 1 : A lives | B lives | C dies 17.5
+Re_tau 50 net 5x5 motions 8+8 M 1 true flow h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 50 net 5x5 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 50 net 5x5 motions 8+8 M 8 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 60 net 5x5 motions 8+8 M 1 true flow h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 60 net 5x5 motions 8+8 M 1 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 60 net 5x5 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 60 net 5x5 motions 8+8 M 8 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 5x5 motions 8+8 M 1 true flow h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 5x5 motions 8+8 M 1 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 5x5 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 5x5 motions 8+8 M 8 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 40 net 5x5 motions 8+8 M 4 random    h 0.01 seed 2 : A dies 126.5 | B dies 33.5 | C dies 15.5
+Re_tau 60 net 5x5 motions 8+8 M 4 random    h 0.01 seed 2 : A lives | B lives | C lives
+Re_tau 40 net 5x5 motions 12+12 M 1 true flow h 0.01 seed 1 : A dies 18 | B dies 19.5 | C dies 16.5
+Re_tau 40 net 5x5 motions 12+12 M 4 random    h 0.01 seed 1 : A dies 21.5 | B dies 23.5 | C dies 17
+Re_tau 60 net 5x5 motions 12+12 M 1 true flow h 0.01 seed 1 : A dies 247.5 | B lives | C dies 24.5
+Re_tau 60 net 5x5 motions 12+12 M 4 random    h 0.01 seed 1 : A lives | B lives | C dies 33
+Re_tau 90 net 5x5 motions 12+12 M 1 true flow h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 5x5 motions 12+12 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 40 net 7x7 motions 8+8 M 1 true flow h 0.01 seed 1 : A dies 16 | B dies 20 | C dies 14
+Re_tau 40 net 7x7 motions 8+8 M 4 random    h 0.01 seed 1 : A dies 15.5 | B dies 22 | C dies 13
+Re_tau 60 net 7x7 motions 8+8 M 1 true flow h 0.01 seed 1 : A lives | B lives | C neither
+Re_tau 60 net 7x7 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 7x7 motions 8+8 M 1 true flow h 0.01 seed 1 : A lives | B lives | C lives
+Re_tau 90 net 7x7 motions 8+8 M 4 random    h 0.01 seed 1 : A lives | B lives | C lives

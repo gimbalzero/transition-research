@@ -6,3 +6,4 @@ K3 S M=8 signs 1 T=8000 h=0.02: uv -0.88680 +- 0.01134 (2s)   E 16.2955 +- 0.193
 K3 U M=8 signs 1 T=8000 h=0.02: uv -0.77919 +- 0.01050 (2s)   E 13.4649 +- 0.1805   265s
 K3 S M=8 signs 2 T=8000 h=0.02: uv -0.87850 +- 0.01333 (2s)   E 16.1542 +- 0.2251   291s
 K3 U M=8 signs 2 T=8000 h=0.02: uv -0.78274 +- 0.00970 (2s)   E 13.5181 +- 0.1660   247s
+(M = 16 runs did not finish inside the time limit given to the batch and were stopped; no number from them.)

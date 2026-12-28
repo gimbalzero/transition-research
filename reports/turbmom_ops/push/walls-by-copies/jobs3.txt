@@ -1,0 +1,7 @@
+# phase 3: 16+16 motions, M = 4 (cut from the longer list for time)
+60 2 16 4 1 A 300
+60 2 16 4 1 B 300
+60 2 16 4 1 C 300
+90 2 16 4 1 A 300
+90 2 16 4 1 B 300
+90 2 16 4 1 C 300
