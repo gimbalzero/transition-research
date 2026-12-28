@@ -1,0 +1,296 @@
+"""Wulfhild: the savings.  Plain pair closure, statistics even in y and z, on a quarter net (walls.Net(..., quarter=True)).
+
+  Compact   the exchange: waves (kx >= 0, kz >= 0) only; real cosine and sine sums on half the plane; half the first heights;
+            parity blocks; pointwise products compiled (kernel.c.txt).  REPLACEABLE: sums(G, C) with G = [G_even, G_odd],
+            each [wave, age, n, n].
+  Wall      the solver: unknowns at node ages only; Sig and D read between the nodes onto the even age grid wave by wave.
+            With every age a node it is solve.Pairs."""
+import ctypes, hashlib, os, subprocess, tempfile, time, shutil
+from pathlib import Path
+import numpy as np, scipy.linalg as sl
+from scipy import fft as sfft
+SYM = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))
+MULT = np.array([1., 1., 1., 2., 2., 2.])
+HERE = Path(__file__).resolve().parent
+
+
+def kernel():
+    src = (HERE / 'kernel.c.txt').read_bytes()
+    out = Path(tempfile.gettempdir()) / ('pairs_walls_' + hashlib.sha256(src).hexdigest()[:12] + '.so')
+    if not out.exists():
+        r = subprocess.run(['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-x', 'c', '-', '-o', str(out) + str(os.getpid())], input=src, capture_output=True)
+        assert r.returncode == 0, r.stderr
+        os.replace(str(out) + str(os.getpid()), out)
+    f = ctypes.CDLL(str(out)).products
+    f.argtypes = [ctypes.c_long] + [ctypes.c_void_p] * 4; f.restype = None
+    return f
+
+
+class Compact:
+    def __init__(s, net, rows=6):
+        assert net.quarter
+        s.net = net; s.rows = rows; s.products = kernel()
+        K, nq, Mx, Mz = net.K, len(net.wq), net.Mx, net.Mz
+        s.blocks = [np.where(net.par == 1)[0], np.where(net.par == -1)[0]]
+        s.ix = np.array([i for i, j in net.hv]); s.iz = np.array([j for i, j in net.hv])
+        Px = s.Px = sfft.next_fast_len(3 * Mx + 1, real=True); Pz = s.Pz = sfft.next_fast_len(3 * Mz + 1, real=True)
+        x = 2 * np.pi * np.arange(Px) / Px; m = np.arange(Pz // 2 + 1); z = 2 * np.pi * m / Pz
+        arg = np.outer(x, np.arange(Mx + 1)); two = np.r_[1., 2 * np.ones(Mx)]
+        s.Xi = np.hstack([np.cos(arg) * two, -np.sin(arg) * two])                 # waves -> x
+        s.Xf = np.vstack([np.cos(arg).T, -np.sin(arg).T]) / Px                    # x -> waves (real part, then imaginary)
+        arg = np.outer(z, np.arange(Mz + 1)); two = np.r_[1., 2 * np.ones(Mz)]
+        wz = np.where((m == 0) | (2 * m == Pz), 1., 2.)
+        s.Zi = [np.cos(arg) * two, np.sin(arg) * two]                             # even, odd in z
+        s.Zf = [(np.cos(arg) * wz[:, None]).T / Pz, (np.sin(arg) * wz[:, None]).T / Pz]
+        odd = lambda *c: sum(v == 2 for v in c) % 2
+        s.sin = [odd(i, l) for i in range(3) for l in range(3)] + [odd(i, *SYM[v]) for i in range(3) for v in range(6)]
+        s.sout = [odd(*SYM[m], r) for m in range(6) for r in range(3)] + [odd(*SYM[m], *SYM[q]) for m in range(6) for q in range(6)]
+        s.F = [[net.phi[k][:, ib].transpose(0, 2, 1).reshape(3 * nq, len(ib)) for ib in s.blocks] for k in range(K)]
+        s.E = [[net.S[k][:, ib].conj().transpose(1, 0, 2).reshape(len(ib), 6 * nq) for ib in s.blocks] for k in range(K)]
+        W = MULT[:, None] * net.wq[None]
+        s.L = [[s.E[k][b] * W.ravel() for b in (0, 1)] for k in range(K)]          # conj S, weighted
+        s.R = [[s.F[k][b] * np.tile(net.wq, 3)[:, None] for b in (0, 1)] for k in range(K)]
+
+    def sums(s, G, C, U=None):
+        net = s.net; K, nq, Mx, Mz, Px = net.K, len(net.wq), net.Mx, net.Mz, s.Px
+        na = G[0].shape[1]
+        Sg = [np.zeros_like(x) for x in G]; D = [np.zeros_like(x) for x in C]
+        first = (nq + 1) // 2; wy = np.ones(first)
+        if nq % 2: wy[-1] = .5
+        Pz2 = len(s.Zi[0])
+        for a in range(na):
+            for y0 in range(0, first, s.rows):
+                yy = np.arange(y0, min(y0 + s.rows, first)); n1 = len(yy); np_ = n1 * nq
+                r3 = (np.arange(3)[:, None] * nq + yy[None]).ravel(); r6 = (np.arange(6)[:, None] * nq + yy[None]).ravel()
+                H = np.zeros((27, Mx + 1, Mz + 1, np_), complex)
+                for k in range(K):
+                    c = g = 0
+                    for b in (0, 1):
+                        Fy = s.F[k][b][r3]
+                        c = c + (Fy @ C[b][k, a]) @ s.F[k][b].conj().T
+                        g = g + (Fy @ G[b][k, a]) @ s.E[k][b]
+                    i, j = s.ix[k], s.iz[k]
+                    H[:9, i, j] = c.reshape(3, n1, 3, nq).transpose(0, 2, 1, 3).reshape(9, np_)
+                    H[9:, i, j] = g.reshape(3, n1, 6, nq).transpose(0, 2, 1, 3).reshape(18, np_)
+                f = np.empty((27, Pz2, Px * np_))
+                for n in range(27):
+                    h = H[n] * 1j if s.sin[n] else H[n]                     # i H is Hermitian in kx for the odd ones
+                    h = np.concatenate([h.real, h.imag], 0).reshape(2 * (Mx + 1), -1)
+                    X = (s.Xi @ h).reshape(Px, Mz + 1, np_)
+                    f[n] = s.Zi[s.sin[n]] @ X.transpose(1, 0, 2).reshape(Mz + 1, -1)
+                del H
+                out = np.empty((54, Pz2, Px * np_))
+                s.products(Pz2 * Px * np_, f[:9].ctypes.data, f[9:].ctypes.data, out[:18].ctypes.data, out[18:].ctypes.data)
+                del f
+                Hout = np.empty((54, Mx + 1, Mz + 1, np_), complex)
+                for n in range(54):
+                    A = (s.Zf[s.sout[n]] @ out[n]).reshape(Mz + 1, Px, np_).transpose(1, 0, 2).reshape(Px, -1)
+                    B = (s.Xf @ A).reshape(2, Mx + 1, Mz + 1, np_)
+                    h = B[0] + 1j * B[1]
+                    Hout[n] = -1j * h if s.sout[n] else h
+                del out
+                for k in range(K):
+                    i, j = s.ix[k], s.iz[k]
+                    p = Hout[:18, i, j].reshape(6, 3, n1, nq).transpose(0, 2, 1, 3).reshape(6 * n1, 3 * nq)
+                    t = Hout[18:, i, j].reshape(6, 6, n1, nq).transpose(0, 2, 1, 3).reshape(6 * n1, 6 * nq)
+                    w6 = np.tile(wy[yy], 6)
+                    for b in (0, 1):
+                        L = s.L[k][b][:, r6] * w6
+                        Sg[b][k, a] += 8 * ((L @ p) @ s.R[k][b])
+                        D[b][k, a] += 4 * ((L @ t) @ s.L[k][b].conj().T)
+        return Sg, D
+
+
+def age_nodes(nage, count, first=None):
+    """indices of the node ages on the grid 0..nage: every index near 0, spaced like sinh further out.  count >= nage+1: all."""
+    if count is None or count >= nage + 1: return np.arange(nage + 1)
+    a0 = first or max(count / 4.0, 4.0)
+    j = np.unique(np.rint(a0 * np.sinh(np.linspace(0, np.arcsinh(nage / a0), count))).astype(int))
+    return j
+
+
+def between(nodes, nage, order=6):
+    """matrix [nage+1, nodes]: values on every age from values at the nodes, by local polynomials in asinh(age)"""
+    t = np.arcsinh(nodes / 8.0); u = np.arcsinh(np.arange(nage + 1) / 8.0)
+    W = np.zeros((nage + 1, len(nodes))); p = min(order, len(nodes))
+    for j in range(nage + 1):
+        m = np.searchsorted(nodes, j)
+        if m < len(nodes) and nodes[m] == j: W[j, m] = 1; continue
+        lo = min(max(m - p // 2, 0), len(nodes) - p); I = np.arange(lo, lo + p)
+        for i in I:
+            o = I[I != i]; W[j, i] = np.prod((u[j] - t[o]) / (t[i] - t[o]))
+    return W
+
+
+class Wall:
+    """net: quarter net.  nodes: number of node ages (None: all).  Q(k): stirring shape, [K,d,d] or None.
+    energy: if set, the strength q of Q is found each turn so that the total swirl energy is this."""
+
+    def __init__(s, net, ex, nu, U, dU, da=.05, nage=256, nfft=4095, gam=1.0, Q=None, nodes=None, energy=None, q=1.0):
+        s.net, s.ex, s.nu, s.da, s.N, s.gam, s.energy, s.q = net, ex, nu, da, nfft, gam, energy, q
+        s.na = nage + 1; assert nfft >= 2 * s.na
+        s.nodes = age_nodes(nage, nodes); s.M = len(s.nodes)
+        s.W = None if s.M == s.na else between(s.nodes, nage)
+        s.a = np.arange(s.na) * da; s.om = 2 * np.pi * np.fft.fftfreq(nfft, da)
+        s.blocks = [np.where(net.par == 1)[0], np.where(net.par == -1)[0]]
+        s.Q = None if Q is None else [[Q[k][np.ix_(ib, ib)] for ib in s.blocks] for k in range(net.K)]
+        s.setU(U, dU)
+
+    def setU(s, U, dU):
+        s.U, s.dU = U, dU
+        L = s.net.linear(U, dU, s.nu)
+        s.Lb = [[L[k][np.ix_(ib, ib)] for ib in s.blocks] for k in range(s.net.K)]
+        s.c = float(np.sum(s.net.wL * U) / 2)          # carrying speed taken out before reading between ages (numerical)
+
+    def zeros(s):
+        return [np.zeros((s.net.K, s.M, len(ib), len(ib)), complex) for ib in s.blocks]
+
+    def reference(s, L, Q):
+        """G_ref = (1+gam a) e^{(L-gam) a} on every age, and its pair average for the stirring Q"""
+        n = len(L); I = np.eye(n); M = L - s.gam * I
+        A2 = np.block([[M, s.gam * I], [0 * I, M]]); E = sl.expm(A2 * s.da)
+        top = np.zeros((s.na, n, 2 * n), complex); top[0, :, :n] = I
+        for j in range(1, s.na): top[j] = top[j - 1] @ E
+        Cr = None
+        if Q is not None:
+            Bm = np.vstack([I, I])
+            Cr = top[s.nodes] @ sl.solve_sylvester(A2, A2.conj().T, -(Bm @ Q @ Bm.T).astype(complex))[:, :n]
+        return top[s.nodes, :, :n] + top[s.nodes, :, n:], Cr, M
+
+    def ft(s, f): return (np.fft.ifft(f, n=s.N, axis=0) * s.N - .5 * f[0]) * s.da
+
+    def inv(s, F): return np.fft.fft(F, axis=0) / (s.N * s.da)
+
+    def fine(s, k, X):
+        """X at the nodes -> every age"""
+        if s.W is None: return X
+        ph = 1j * s.net.kx[k] * s.c * s.a
+        Y = X * np.exp(ph[s.nodes])[:, None, None]
+        n = X.shape[1]
+        return (s.W @ Y.reshape(s.M, -1)).reshape(s.na, n, n) * np.exp(-ph)[:, None, None]
+
+    def turn(s, G, C):
+        Sg, D = s.ex.sums(G, C)
+        Gn = s.zeros(); Cn = s.zeros(); stir = s.zeros() if s.Q is not None else None; s.early = 0.
+        at = s.nodes
+        for k in range(s.net.K):
+            for b in (0, 1):
+                n = len(s.blocks[b]); J = np.eye(n)
+                Q = None if s.Q is None else s.Q[k][b]
+                Gref, Cref, M = s.reference(s.Lb[k][b], Q)
+                w = -1j * s.om[:, None, None] * J
+                g = np.linalg.inv(w - s.Lb[k][b] - s.ft(s.fine(k, Sg[b][k])))
+                gr = np.linalg.inv(w - M); gref = gr + s.gam * (gr @ gr)
+                x = s.inv(g - gref); Gn[b][k] = Gref + x[at]
+                s.early = max(s.early, np.abs(x[s.N // 2:]).max())
+                Dh = s.ft(s.fine(k, D[b][k])); Dh = Dh + Dh.conj().transpose(0, 2, 1)
+                gH = g.conj().transpose(0, 2, 1)
+                Cn[b][k] = s.inv(g @ Dh @ gH)[at]
+                if Q is not None: stir[b][k] = Cref + s.inv(g @ Q @ gH - gref @ Q @ gref.conj().transpose(0, 2, 1))[at]
+        if s.Q is not None:
+            if s.energy is not None:
+                Ed = s.E(Cn); Es = s.E(stir); s.q = (s.energy - Ed) / Es; s.Es = Es; s.Ed = Ed
+            for b in (0, 1): Cn[b] += s.q * stir[b]
+        return Gn, Cn
+
+    def E(s, C):
+        return float(sum(2 * np.real(np.einsum('k,kaa->', s.net.mult, C[b][:, 0])) for b in (0, 1)))
+
+    def uv(s, C):
+        net = s.net
+        return 2 * np.real(sum(net.mult[k] * np.einsum('ma,mn,na->a', net.phiL[k, 0][ib], C[b][k, 0], net.phiL[k, 1][ib].conj(), optimize=True)
+                               for k in range(net.K) for b, ib in enumerate(s.blocks)))
+
+    def lowest(s, C):
+        """smallest eigenvalue of any C_k(0) over the largest: below 0, not possible averages"""
+        ev = [np.linalg.eigvalsh((C[b][k, 0] + C[b][k, 0].conj().T) / 2) for b in (0, 1) for k in range(s.net.K)]
+        return float(min(e[0] for e in ev) / max(max(e[-1] for e in ev), 1e-300))
+
+    def start(s):
+        """linear motion, with the stirring's own averages at strength q (none: a made-up round state of energy 1 per wave)"""
+        G, C = s.zeros(), s.zeros()
+        for k in range(s.net.K):
+            for b in (0, 1):
+                L = s.Lb[k][b]; n = len(L); E = sl.expm(L * s.da); P = np.eye(n, dtype=complex)
+                R = sl.solve_continuous_lyapunov(L, -s.Q[k][b]) * s.q if s.Q is not None else np.eye(n) / (2 * n)
+                m = 0
+                for j in range(s.na):
+                    if m < s.M and s.nodes[m] == j: G[b][k, m] = P; C[b][k, m] = P @ R; m += 1
+                    P = P @ E
+        if s.energy is not None:
+            f = s.energy / s.E(C)
+            for b in (0, 1): C[b] *= f
+            s.q *= f
+        return G, C
+
+    def solve(s, G=None, C=None, tol=1e-6, itmax=200, mix=.5, mean_mix=.5, depth=4, free_mean=True, verbose=False,
+              save=None, keep_every=900., work=None):
+        """Anderson mixing as before, its memory in single precision on disk (numerical; the fixed point is the same)."""
+        if G is None: G, C = s.start()
+        K, M = s.net.K, s.M
+        shapes = [x.shape for x in G]; sizes = [x.size for x in G] * 2
+        t0 = time.time(); it0 = 0; last = t0
+        sc = max(max(np.abs(x[:, 0]).max() for x in C), 1e-30)
+        tmp = Path(tempfile.mkdtemp(prefix='mix', dir=work))
+        nU = len(s.net.yL) if free_mean else 0
+        size = 2 * sum(sizes) + nU
+        hx = np.memmap(tmp / 'x', np.float32, 'w+', shape=(depth + 1, size)); hf = np.memmap(tmp / 'f', np.float32, 'w+', shape=(depth + 1, size))
+        used = []                                    # slots, oldest first
+
+        def pack(G, C, U):
+            return np.concatenate([x.view(float).ravel() for x in G] + [x.view(float).ravel() / sc for x in C] + ([U] if free_mean else []))
+
+        def unpack(v):
+            out = []; o = 0
+            for i, sh in enumerate(shapes * 2):
+                n = 2 * int(np.prod(sh)); out.append(v[o:o + n].view(complex).reshape(sh) * (sc if i >= 2 else 1.0)); o += n
+            return out[:2], out[2:], (v[o:] if free_mean else None)
+
+        if save and os.path.exists(save):
+            z = np.load(save)
+            G = [z['G0'], z['G1']]; C = [z['C0'], z['C1']]; sc = float(z['sc']); it0 = int(z['it']); s.q = float(z['q'])
+            if free_mean: s.setU(z['U'], z['dU'])
+            used = list(z['used']); n = len(used)
+            if n: hx[used] = z['hx']; hf[used] = z['hf']
+        info = dict(why='turns do not settle', it=it0)
+        for it in range(it0, itmax):
+            qo = s.q
+            Gn, Cn = s.turn(G, C)
+            dm = 0.
+            if free_mean:
+                Un, dUn = s.net.mean(s.uv(Cn), s.nu, s.U, s.dU)
+                dm = float(np.abs(Un - s.U).max() / max(np.abs(s.U).max(), 1e-30))
+            d = max(max(np.abs(a - b).max() for a, b in zip(Cn, C)) / sc, max(np.abs(a - b).max() for a, b in zip(Gn, G)), dm)
+            E = s.E(Cn)
+            if verbose: print('   turn %d change %.2e E %.6g q %.6g %.0fs' % (it, d, E, s.q, time.time() - t0), flush=True)
+            info = dict(it=it + 1, d=float(d), early=float(s.early), E=E, q=float(s.q), why='turns do not settle')
+            if not np.isfinite(d) or d > 1e8: info['why'] = 'runs away'; G = C = None; break
+            if d < tol and (s.energy is None or abs(s.q - qo) <= 10 * tol * max(abs(s.q), 1e-3)): G, C = Gn, Cn; info['why'] = ''; break
+            x = pack(G, C, s.U); f = pack(Gn, Cn, Un if free_mean else None) - x
+            slot = next(i for i in range(depth + 1) if i not in used)
+            hx[slot] = x; hf[slot] = f; used.append(slot)
+            if len(used) > depth: used.pop(0)
+            beta = mix * np.ones(1)
+            step = beta * f
+            if free_mean: step[-nU:] = mean_mix * f[-nU:]
+            xn = x + step
+            if len(used) > 1 and it > 3:
+                cur = used[-1]; prev = used[:-1]
+                dF = [hf[cur].astype(float) - hf[i] for i in prev]; dX = [hx[cur].astype(float) - hx[i] for i in prev]
+                A = np.array([[a @ b for b in dF] for a in dF]); r = np.array([a @ f for a in dF])
+                gm = np.linalg.solve(A + 1e-10 * np.trace(A) * np.eye(len(A)), r)
+                for g_, a, b in zip(gm, dX, dF):
+                    xn -= g_ * a
+                    xn[:size - nU] -= g_ * mix * b[:size - nU]
+                    if free_mean: xn[-nU:] -= g_ * mean_mix * b[-nU:]
+                del dF, dX
+            G, C, U = unpack(xn)
+            if free_mean:
+                co = np.polynomial.legendre.legfit(s.net.yL, U, nU - 1)
+                s.setU(U.copy(), np.polynomial.legendre.legval(s.net.yL, np.polynomial.legendre.legder(co)))
+            if save and (time.time() - last > keep_every or it + 1 == itmax):
+                np.savez(save + '.tmp.npz', G0=G[0], G1=G[1], C0=C[0], C1=C[1], sc=sc, it=it + 1, q=s.q, U=s.U, dU=s.dU,
+                         used=np.array(used, int), hx=hx[used], hf=hf[used])
+                os.replace(save + '.tmp.npz', save); last = time.time()
+        del hx, hf; shutil.rmtree(tmp)
+        return G, C, info

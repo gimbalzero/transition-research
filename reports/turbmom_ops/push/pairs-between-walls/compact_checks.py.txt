@@ -1,0 +1,76 @@
+"""S1, S2, S4 of page.md"""
+import sys, os
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read().replace('__file__', repr(__file__)))
+import numpy as np
+walls, ex, sv, cp = load('walls'), load('exchange'), load('solve'), load('compact')
+sys.path.insert(0, str(walls.ROOT / 'tools'))
+from b1d_row_guard import RowGuard
+rng = np.random.default_rng(2)
+
+
+def spread(full, quarter, X):
+    """quarter parity blocks -> full mirror-even array on the half-plane waves of the full net"""
+    at = {w: k for k, w in enumerate(quarter.hv)}; blocks = [np.where(full.par == p)[0] for p in (1, -1)]
+    out = np.zeros((full.K, X[0].shape[1], full.d, full.d), complex)
+    for k, (i, j) in enumerate(full.hv):
+        q = at[(i, abs(j))]
+        for b, ib in enumerate(blocks):
+            M = np.outer(full.mir[ib], full.mir[ib]) if j < 0 else 1
+            out[k][(slice(None),) + np.ix_(ib, ib)] = X[b][q] * M
+    return out
+
+
+def cut(full, quarter, X):
+    at = {w: k for k, w in enumerate(full.hv)}
+    return [np.array([X[at[w]][(slice(None),) + np.ix_(ib, ib)] for w in quarter.hv]) for ib in (np.where(full.par == p)[0] for p in (1, -1))]
+
+
+print("S1 compact exchange against Fast")
+for Mx, Mz, nv, ne, c in ((2, 2, 3, 3, 2.0), (3, 2, 5, 4, 1.0), (4, 5, 4, 4, 2.0)):
+    f = walls.Net(.9, 1.7, Mx, Mz, nv, ne, cut=c); q = walls.Net(.9, 1.7, Mx, Mz, nv, ne, cut=c, quarter=True)
+    G = []; C = []
+    for ib in (np.where(q.par == p)[0] for p in (1, -1)):
+        n = len(ib); X = (rng.standard_normal((q.K, 2, n, n)) + 1j * rng.standard_normal((q.K, 2, n, n))) / n
+        Y = np.einsum('kaij,kalj->kail', X, X.conj())
+        for k, (i, j) in enumerate(q.hv):                        # mirror-even: a wave that is its own mirror has no mixed elements
+            m = q.mir[ib]; M = np.outer(m, m)
+            if j == 0: X[k] = X[k] * (M > 0); Y[k] = Y[k] * (M > 0)
+            if i == 0: X[k] = (X[k] + X[k].conj() * M) / 2; Y[k] = (Y[k] + Y[k].conj() * M) / 2
+        G.append(X); C.append(Y)
+    S1, D1 = ex.Fast(f).sums(spread(f, q, G), spread(f, q, C))
+    S2, D2 = cp.Compact(q, rows=3).sums(G, C)
+    a, b = cut(f, q, S1), cut(f, q, D1)
+    print("   net %d x %d, %d of %d waves, d = %d: Sig %.1e  D %.1e" % (Mx, Mz, q.K, f.K, q.d,
+          max(np.abs(x - y).max() for x, y in zip(a, S2)) / max(np.abs(x).max() for x in a),
+          max(np.abs(x - y).max() for x, y in zip(b, D2)) / max(np.abs(x).max() for x in b)))
+
+nu = .1
+stir = lambda net, q: np.array([q * np.exp(-(net.kx[k] ** 2 + net.kz[k] ** 2) / 8) * np.eye(net.d) for k in range(net.K)], complex)
+print("S2 compact solver with every age a node against solve.Pairs(saving=True), 3 x 2 net")
+f = walls.Net(1.0, 2.0, 2, 2, 3, 4); q = walls.Net(1.0, 2.0, 2, 2, 3, 4, quarter=True)
+U = .5 / nu * (1 - f.yL ** 2); dU = -f.yL / nu
+P = sv.Pairs(f, ex.Fast(f), nu=nu, U=U, dU=dU, Q=stir(f, .4), nage=128, nfft=1023, saving=True)
+R = cp.Wall(q, cp.Compact(q), nu, U, dU, nage=128, nfft=1023, Q=stir(q, .4), q=1.0)
+G, C = P.start(); g, c = R.start()
+for it in range(3):
+    G, C, _ = P.turn(G, C); g, c = R.turn(g, c)
+    print("   turn %d: G %.1e  C %.1e" % (it + 1, max(np.abs(a - b).max() for a, b in zip(cut(f, q, G), g)),
+          max(np.abs(a - b).max() for a, b in zip(cut(f, q, C), c)) / np.abs(C).max()))
+print("   <uv> %.1e  energy %.1e" % (np.abs(f.uv(C[:, 0]) - R.uv(c)).max() / np.abs(R.uv(c)).max(),
+      abs(2 * np.real(np.einsum('kaa->', C[:, 0])) / R.E(c) - 1)))
+
+print("S4 resume")
+guard = RowGuard("pairs-between-walls-compact")
+file = sys.argv[1]; out = []
+if os.path.exists(file): os.remove(file)
+for plan in ((10,), (5, 10)):
+    for itmax in plan:
+        with guard.solve("plane", Re_tau=1 / nu) as s:
+            R = cp.Wall(q, cp.Compact(q), nu, U, dU, nage=128, nfft=511, Q=stir(q, 1.0), nodes=60, energy=5.0)
+            G, C, info = R.solve(tol=0, itmax=itmax, save=file if len(plan) > 1 else None)
+            s.result(Re_tau=1 / nu, Re_b=.5 * np.sum(q.wL * R.U) / nu)
+    out.append((G + C, R.U, np.array(R.q)))
+    if os.path.exists(file): os.remove(file)
+same = all(np.array_equal(a, b) for a, b in zip(out[0][0], out[1][0])) and np.array_equal(out[0][1], out[1][1]) and out[0][2] == out[1][2]
+print("   %d node ages: through against resumed %s" % (R.M, "bit-identical" if same else "DIFFER"))
+guard.close()
