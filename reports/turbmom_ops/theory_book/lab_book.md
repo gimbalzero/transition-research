@@ -2388,3 +2388,10 @@ Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local 
 **Outcome.** Sound question, plan not ready. The time step's false loss would have exceeded viscosity's on the finest net; noise alone would have failed a perfect closure.
 **What it taught.** Check the scheme's loss against viscosity at the real carrying speed. Tie a must-fail control to the size of fault one wants to see: friction feels a stress fault only weakly. Do the cheap forecast (exact against its random-sign twin) first.
 (`judge/push_first_wall_test_gate.md`)
+
+## What a closure must carry to get a ride right (Ortrun, entered by Ada, 28 December 2026)
+**Question.** Must every closure on pair averages count being carried as forgetting?
+**Reasoning.** In an average at one time a uniform ride gives a trio the phase exp(-i(k+p+q).int V) = 1. So any rule on one-time averages passes a uniform ride without a choice. For given displacements xi of the three places, k.xi1 + p.xi2 + q.xi3 = k.(xi1-xi3) + p.(xi2-xi3): only drifting apart counts.
+**Outcome. HINT, one hand.** No: only rules that read a trio's own two-time averages must fail. The smallest extra object proposed is <u xi>, velocity with displacement. Strain, shear and walls aren't covered.
+**What it taught.** We ranked forms by the exact first slope after a sudden start and shut out the kind that rides. A steady channel has no sudden start; breaches should be ranked by their size in a flow, the ride first.
+(`push/routes-left/page.md`; third round in `push/rivals/brief.md`)

@@ -311,7 +311,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Herlinde** | design of the first wall test of the pair closure (on the current Opus: hard test design) | experiments that mean the same to friend and foe | says what a pass would not teach | done: handed in |
 | **Solveiga** | judge (gate) of the first wall test | judge | neutral | done |
 | **Mechthilda** | judge of the copies between walls | judge | neutral | at work |
-| **Ortrun** | outside reader: which routes are really left, which demands collide (on the current Opus: hard) | statistical theory of turbulence, many-body theory | asks what a theory must know before how to write it | at work |
+| **Ortrun** | outside reader: which routes are really left, which demands collide (on the current Opus: hard) | statistical theory of turbulence, many-body theory | asks what a theory must know before how to write it | done |
+| **Ludgard** | rival 7: trio memory from displacement (on the current Opus: hard) | motion of marked fluid, statistical closures | follows the particle first, writes the average last | at work |
+| **Waldburg** | rival 8: a random process whose trios forget by relative motion (on the current Opus: hard) | stochastic processes, realizable closures | wants the proof before the program | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

@@ -1,0 +1,13 @@
+joint, from two relative displacements: -2.030221046366896 -2.0302210463668966 with common ride: -2.030221046366896
+joint, from spreads only (right only if cross covariances are symmetric tensors): -2.030221046366896 -2.1565792355191085
+common ride added               : -2.0302210463668966 -2.156579235519108
+separate rides, same own averages: -6.370221046366896
+rider wave 1 harm/harm of separate legs 1.2745500760951223
+rider wave 0.5 harm/harm of separate legs 0.5023070733948658
+rider wave 0.25 harm/harm of separate legs 0.1402031632916559
+rider wave 0.125 harm/harm of separate legs 0.03602125015538003
+rider wave 0.0625 harm/harm of separate legs 0.009066876437160861
+R numbers (parity blocks) 589824.0 F (3 comps) 3538944 GB 0.066060288
+whole trio numbers 3.5e+13, hours a step at 30 ops, 1e9/s: 293
+three pair sums a turn, 30 turns, hours 10.799999999999999
+three pair sums a turn, 30 turns, hours 54.900000000000006

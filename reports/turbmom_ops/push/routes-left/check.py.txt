@@ -1,0 +1,28 @@
+# Own check, no flow data. Three legs carried by jointly Gaussian displacements xi_i (3-vectors).
+import numpy as np
+rng=np.random.default_rng(0)
+k=np.array([[1,.3,0],[-.2,.9,.4]]);k=np.vstack([k,-k.sum(0)])      # triangle
+def expo(D): return -.5*sum(k[i]@D[i,j]@k[j] for i in range(3) for j in range(3))
+A=rng.normal(size=(9,9));C=(A@A.T/9).reshape(3,3,3,3).transpose(0,2,1,3)   # C[i,j]=<xi_i xi_j^T>
+def rel(D):   # from relative displacements only: <(xi_i-xi_j)(xi_i-xi_j)^T>
+    S=lambda i,j:D[i,i]+D[j,j]-D[i,j]-D[j,i]
+    return .5*sum(k[i]@S(i,j)@k[j] for i in range(3) for j in range(i))
+def two(D):  # covariance of the two relative displacements xi_1-xi_3, xi_2-xi_3
+    R=lambda i,j:D[i,j]-D[i,2]-D[2,j]+D[2,2]
+    return -.5*sum(k[i]@R(i,j)@k[j] for i in range(2) for j in range(2))
+print("joint, from two relative displacements:",expo(C),two(C),"with common ride:",two(C+2*np.eye(3)[None,None]))
+print("joint, from spreads only (right only if cross covariances are symmetric tensors):",expo(C),rel(C))
+V=2*np.eye(3)
+print("common ride added               :",expo(C+V[None,None]),rel(C+V[None,None]))
+sep=C.copy()
+for i in range(3): sep[i,i]=sep[i,i]+V
+print("separate rides, same own averages:",expo(sep))
+# legs at places r_i, rider cos(d.x+phase): <xi_i xi_j>=V cos d.(r_i-r_j)
+r=rng.normal(size=(3,3))
+for d in (1,.5,.25,.125,.0625):
+    e=np.array([0,0,d]); D=np.array([[V*np.cos(e@(r[i]-r[j])) for j in range(3)] for i in range(3)])
+    print("rider wave",d,"harm/harm of separate legs",expo(D)/(-.5*sum(q@V@q for q in k)))
+w,m=288,64
+print("R numbers (parity blocks)",w*m*m/2,"F (3 comps)",w*m*3*m,"GB",(w*m*m/2+w*m*3*m)*16/1e9)
+T=2e6*260**3; print("whole trio numbers %.1e, hours a step at 30 ops, 1e9/s: %.0f"%(T,T*30/1e9/3600))
+for h in (.12,.61): print("three pair sums a turn, 30 turns, hours",3*h*30)

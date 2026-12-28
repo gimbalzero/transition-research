@@ -33,3 +33,15 @@ The judge found none of the four a candidate and named doors not gone through. T
 | 6 | **The dressed corner** (`push/three-swirl-answer`) solved on the size 4 flow and its twins: does the next full order close the gap at all? | Hildelith |
 
 Route 6 asks what must be imitated; its cost bars it as it stands. The exam's folder stays closed to both.
+
+## Third round (28 December, 20:25 UTC, before any result of it)
+From Ortrun's page ([routes-left](../routes-left/page.md), unjudged): an average at *one* time doesn't feel a uniform ride at all, so a closure whose trios forget only as their three places drift *apart* gets the uniform ride right by construction. Pairs fail there by a factor 2.6 in a small model flow (`../../judge/push_pairs_ride_tests_audit.md`).
+
+**The gap, sharper than before:** how long do three swirls remember each other, when a common ride must not count, a difference in ride must, shear and pressure act on them, and no number may be put in?
+
+| | Route | Who |
+|---|---|---|
+| 7 | **Displacement:** carry one more pair average, velocity with the displacement of the marked fluid, and get the trio's memory from it, in shear and between walls | Ludgard |
+| 8 | **Process first:** a real random process, so averages are possible by proof, whose trios forget by their own relative motion and pressure; the published kind matches one number, so find out whether that number can come out of the equations or is proved free | Waldburg |
+
+The terms of comparison don't change, with three additions. (a) *Full memory* (research rule 11): each page says what of a swirl's memory is kept, what is given up and what forces that. (b) *No number matched to anything, our own simulations included.* If a number is left over, the page says so and stops there; it isn't filled in. (c) *Same first kill test for both,* fixed here: the size 4 sheared model flow, with the streak and with a uniform random ride of 0, 1 and 4 times the swirls' rms. A form is out if an energy goes negative, if the stress moves by more than 1% with the uniform ride, or if its stress miss against the exact draws is above the plain pairs' without ride in two of the three cells S, U, U unstirred. Passing isn't evidence that it is right.
