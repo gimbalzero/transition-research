@@ -14,7 +14,8 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Next: the exact equations against their scrambled twin between walls at Re_tau 120** ([lines](push/first-wall-test/twin_lines.md)). It says how much the thing pairs can't see matters there. Not started: the [third gate](judge/push_first_wall_test_gate_3.md) asked five changes; Adalheid makes them (`claude/wall-twin`), then a short check and the coordinator's release.
 - **Cost:** no judged form is shown both to ride and to cost under 30 core hours at Re_tau 180; the benchmark goes up to 165,700.
 - On hold: the wall test of the old capped form; the distributed simulation system. Research rule 11 holds: nothing is locked.
-- Remaining routes: [routes-left](push/routes-left/page.md) (unjudged).
+- **Fourth round of rivals running** (28 December, 21:35 UTC; [brief](push/rivals/brief.md)): the trio kept whole (Adelruna, `claude/rival-whole-trio`) and gain apart from loss (Mildred, `claude/rival-two-accounts`).
+- [routes-left](push/routes-left/page.md) was [not upheld](judge/push_routes_left_audit.md) as a map; its odds and its 290 hours aren't quoted.
 
 ## Earlier state (2026-12-27, 09:15 UTC, with entries to 28 December, morning)
 

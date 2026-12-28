@@ -2446,3 +2446,6 @@ At Re_tau 90 on 5x5 waves with 16+16 motions the copies (M = 4) survive 1000 h/u
 **Label.** COMPUTED, judged with limits (`judge/push_dressed_corner_audit.md`).
 **What broke.** At size 4: "the full-weight ring may have no answer".
 **What it taught.** Solving the corner moves the stress by .020 and .026, the bare ring by .005 and .011. What sets the flow apart from its twins isn't supplied. A root finder answers what turn-by-turn iteration left open. Lines inside a corner must carry the corner's own loss.
+
+## Correction to "What a closure must carry to get a ride right" (Ada, after Kunigard's ruling, 28 December 2026)
+The algebra stands: a uniform ride drops out of one-time averages; strain isn't covered. Taken back: its map of routes (three of four are closed or finished), its odds (a feeling), and 290 core hours a step for whole trios between walls (2e6 trios belong to about 5000 waves, not 288; recount .4 to 24 hours, not measured). Ranking broken demands by size, ride first, is no way to choose: a form that rides exactly was far worse than pairs. *Taught:* a cost that closes a route is counted by a second hand before it closes it (`judge/push_routes_left_audit.md`).

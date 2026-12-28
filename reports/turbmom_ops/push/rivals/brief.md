@@ -45,3 +45,21 @@ From Ortrun's page ([routes-left](../routes-left/page.md), unjudged): an average
 | 8 | **Process first:** a real random process, so averages are possible by proof, whose trios forget by their own relative motion and pressure; the published kind matches one number, so find out whether that number can come out of the equations or is proved free | Waldburg |
 
 The terms of comparison don't change, with three additions. (a) *Full memory* (research rule 11): each page says what of a swirl's memory is kept, what is given up and what forces that. (b) *No number matched to anything, our own simulations included.* If a number is left over, the page says so and stops there; it isn't filled in. (c) *Same first kill test for both,* fixed here: the size 4 sheared model flow, with the streak and with a uniform random ride of 0, 1 and 4 times the swirls' rms. A form is out if an energy goes negative, if the stress moves by more than 1% with the uniform ride, or if its stress miss against the exact draws is above the plain pairs' without ride in two of the three cells S, U, U unstirred. Passing isn't evidence that it is right.
+
+## Fourth round (28 December, 21:35 UTC, before any result of it)
+From the judges' reports on rounds two and three. One rate can't stand both for what a trio loses and for what is handed to it: rival 7's single rate mistakes feeding for memory, rival 8 leaves the neighbours' push out. The exact law of a trio's memory (`../../judge/push_trio_memory_derivation.md`) keeps the two apart. Cost isn't a reason to leave a route unopened until two hands have counted it (`../../judge/push_routes_left_audit.md`).
+
+**The gap:** what a trio loses, and what other trios hand to it, as two separate things that both follow from the equations, with a common ride harmless, shear and pressure inside, and no number put in.
+
+| | Route | Who |
+|---|---|---|
+| 9 | **The trio kept whole.** All its partners act at once; what disturbs it (its foursomes) has a memory of its own that is solved, not assumed. W1, W2, V and form B were earlier tries (`../riding-pairs/`, `../trio-memory/`): say first what broke in each and what is different here | Adelruna |
+| 10 | **Gain apart from loss.** Trios hold two separate accounts, read from averages that don't feel a common ride: what they forget, and the push they are handed. Rival 7 (`../rival-displacement/`) had one account | Mildred |
+
+The terms of comparison and the three additions of round three hold. **First on paper and on tiny nets, before any flow, in this order; the first that fails is reported at once:**
+1. Weak exchange in a settled state: the first correction beyond pairs is right, also for a trio whose own push is zero.
+2. A uniform ride changes nothing, and splitting it into parts with the same total changes nothing.
+3. A fed swirl isn't mistaken for one that remembers; a slaved swirl gets the right energy; lasting pushers still feed a strongly damped swirl.
+4. Equal energies stay put; energy is kept trio by trio; averages stay possible, by proof or said to be open.
+
+Then the kill test of round three, unchanged (stress miss above the plain pairs' in two of the three cells, a stress that moves by more than 1% with the ride, or a negative energy: out). Then a cost count between walls at Re_tau 180, to be recounted by the judge. *Nothing in a form is chosen because of how a flow came out.* Passing isn't evidence that a form is right.

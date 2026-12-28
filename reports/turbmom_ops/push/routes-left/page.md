@@ -1,4 +1,5 @@
 # What would a theory of eddies have to know? (Ortrun, 28 December 2026)
+**JUDGED (Kunigard, [report](../../judge/push_routes_left_audit.md), whose wordings bind): NOT UPHELD as a map of open routes. The algebra of sections 1 and 2 stands, with limits. Routes 1, 2 and 4 are closed or finished. The odds are a feeling and aren't quoted; "290 hours" mixes two nets (recount: .4 to 24 a step, itself not measured).**
 **HINT, unjudged.** Coordinator's note on the question in section 4: until the owner says otherwise the stricter rule of 24 and 26 December holds: no number of our own simulations enters an equation.
 Read at f91d6053. **One hand, unjudged.** Judge reports are `judge/push_*`. Own check: `check.py`, `check.log`.
 

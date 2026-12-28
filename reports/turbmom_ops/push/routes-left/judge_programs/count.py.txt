@@ -1,0 +1,9 @@
+op=30/1e9/3600
+even=5e3**2/12; un_max=288*576            # distinct trios, even net of 5e3 waves; ordered pairs on 288 half-plane waves + conjugates (upper bound)
+part=288*28*28                            # each wave with the project's 28x28 partner points
+print("trios: even 5000-wave net %.1e; 288 waves, upper bound %.1e; 288 x 28^2 partner points %.1e"%(even,un_max,part))
+for n,t in(("2e6",2e6),("288 waves",un_max),("28^2 points",part)):
+  for m in(260,128,64): print("%-12s %3d^3: %.1e numbers %.2g TB, %.3g h a step at 30 ops; 24 steps %.3g h, 600 steps %.3g h"%(n,m,t*m**3,t*m**3*16/1e12,t*m**3*op,24*t*m**3*op,600*t*m**3*op))
+print("dense linear step, 3 legs, 8 flops: per number",[3*m*8 for m in(64,128,260)])
+for s in(3,20):print("leg by leg,",s,"sums x 30 turns:",s*30*.12,s*30*.61)
+print("border B 180:",.0491+.166+.56," 1000:",15.8+53.2+180," 5000:",3280+11100+37300)
