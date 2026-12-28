@@ -1,0 +1,13 @@
+"""one trio of equal legs, own loss 1, C = G R: share of the exchange pairs keep under a common ride of variance V^2 per leg
+(exact answer 1). Uses ride.resolvent, the routine the solves use."""
+import numpy as np, ride
+for da,N in ((.01,2**16),(.005,2**17)):
+    om=2*np.pi*np.fft.fftfreq(N,da);a=np.arange(N//2)*da
+    for V in (0.,.5,1.,2.,4.,8.):
+        lam=(1-1j*om)[:,None,None]*np.eye(1)
+        g=ride.resolvent(lam+0j,V*V) if V else 1/lam
+        ref=1/lam+(-V*V)/lam**3                                  # removed before the transform, added back exactly
+        x=np.fft.fft((g-ref)[:,0,0])/(N*da)
+        G=(np.exp(-a)*(1-V*V*a*a/2)+x[:N//2]).real
+        sh=3*(np.sum(G**3)-.5*G[0]**3)*da
+        print(f'da {da} V {V:3g}  G(0) {G[0]:.6f}  share {sh:.4f}  share*V {sh*V:.3f}')

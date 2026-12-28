@@ -1,0 +1,5 @@
+"""must-fail control: the exact flow (draws) with a given ride. ex.c + du_i/dt += -i (k.V_l) u_i, V_l Gaussian, fixed in each of 16 copies."""
+s=open('ex.c').read()
+s=s.replace('static void rhs(const Z*x,Z*o){nl(x,o);','static double*W_;static void rhs(const Z*x,Z*o){nl(x,o);for(int i=0;i<M;i++)for(int l=0;l<LN;l++){double w=W_[i*LN+l];o[i].r[l]+=w*x[i].i[l];o[i].i[l]-=w*x[i].r[l];}')
+s=s.replace('int B=M/3;','int B=M/3;W_=malloc(8L*M*LN);{FILE*wf=fopen(v[11],"rb");if(!wf||fread(W_,8,(long)M*LN,wf)!=(long)M*LN)return 7;fclose(wf);}')
+open('exride.c','w').write(s)

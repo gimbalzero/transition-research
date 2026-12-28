@@ -1,0 +1,37 @@
+"""The committed pair program (many-waves/run/pairs.py) with a ride term r_k per wave: Sig_k += -r_k G_k, D_k += r_k C_k.
+The ride part is solved exactly inside each turn (stiff when r is large): g = (A + r g)^-1, S = g (Q+D^+D^H + r S) g^H,
+A = -i om - L - Sig^(exchange only), S = the two-sided spectrum of C. r = 0 falls back to the committed turn."""
+import mw, pairs, numpy as np, scipy.linalg as sl
+
+def resolvent(A,r):
+    """g with r g^2 + A g = 1, the decaying root; A [N,3,3]"""
+    w,V=np.linalg.eig(A)
+    s=np.sqrt(w*w+4*r); s=np.where(np.real(np.conj(w)*s)<0,-s,s)
+    mu=2/(w+s)
+    return np.linalg.solve(V.transpose(0,2,1),(V*mu[:,None,:]).transpose(0,2,1)).transpose(0,2,1)
+
+class Ride(pairs.Pairs):
+    def __init__(s,tri,Vx2=0.,Vz2=0.,**kw):
+        pairs.Pairs.__init__(s,tri,**kw); n=tri.n
+        s.r=np.array([Vx2*(a*n.al)**2+Vz2*(g*n.ga)**2 for a,g in n.hv])
+    def turn(s,G,C,Q=None,R=None,keep=False):
+        if not s.r.any(): return pairs.Pairs.turn(s,G,C,Q=Q,keep=keep)
+        Sg,D=s.sums(G,C);K,na=s.K,s.na;Gn=np.empty_like(G);Cn=np.empty_like(C);Qo=np.zeros((K,3,3),complex);early=0.
+        w=-1j*s.om[:,None,None]*np.eye(3)
+        for k in range(K):
+            r=s.r[k];g=resolvent(w-s.L[k]-s.ft(Sg[k]),r)
+            x=s.inv(g-s.gref[k]);Gn[k]=s.Gref[k]+x[:na];early=max(early,np.abs(x[s.N//2:]).max())
+            Dh=s.ft(D[k]);q=Q[k];gh=g.conj().transpose(0,2,1);gr=s.gref[k]
+            rhs=g@(q+Dh+Dh.conj().transpose(0,2,1))@gh
+            M=np.eye(9)-r*(g[:,:,None,:,None]*g.conj()[:,None,:,None,:]).reshape(s.N,9,9)
+            S=np.linalg.solve(M,rhs.reshape(s.N,9,1)).reshape(s.N,3,3)
+            Cn[k]=(s.Cb[k]@q.ravel()).reshape(na,3,3)+s.inv(S-gr@q@gr.conj().transpose(0,2,1))[:na]
+            Qo[k]=q
+        return Gn,Cn,Qo,early
+    def start_from(s,R):
+        """G of the ride and L alone, C = G R"""
+        G=np.zeros((s.K,s.na,3,3),complex)
+        for k in range(s.K):
+            g=resolvent(-1j*s.om[:,None,None]*np.eye(3)-s.L[k],s.r[k]) if s.r[k] else s.gref[k]
+            G[k]=s.Gref[k]+s.inv(g-s.gref[k])[:s.na] if s.r[k] else np.array([sl.expm(s.L[k]*a) for a in s.a])
+        return G,G@R[:,None]

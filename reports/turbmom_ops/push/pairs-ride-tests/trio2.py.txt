@@ -1,0 +1,12 @@
+"""which legs give the recorded shares? legs with ride variance c_i V^2"""
+import numpy as np, ride
+da,N=.005,2**17; om=2*np.pi*np.fft.fftfreq(N,da);a=np.arange(N//2)*da
+def G(r):
+    lam=(1-1j*om)[:,None,None]*np.eye(1)
+    g=ride.resolvent(lam+0j,r) if r else 1/lam
+    x=np.fft.fft((g-1/lam+r/lam**3)[:,0,0])/(N*da); return (np.exp(-a)*(1-r*a*a/2)+x[:N//2]).real
+for c in ((1,1,1),(1,1,2),(1,1,0),(4/3,4/3,4/3)):
+    out=[]
+    for V in (.5,1,2,8,16):
+        g=[G(ci*V*V) for ci in c]; p=g[0]*g[1]*g[2]; s=3*(p.sum()-.5*p[0])*da; out.append((V,round(float(s),4),round(float(s*V),3)))
+    print(c,out)

@@ -1,0 +1,17 @@
+"""realisability of every accepted answer (smallest eigenvalue of R over the largest), and the powers"""
+import numpy as np,json,glob
+from math import log2
+d={}
+for f in sorted(glob.glob('res/*_V*.npz')):
+    if f.endswith('ck.npz'): continue
+    z=np.load(f);i=json.loads(str(z['info']));t=f[4:-4]
+    if 'R' not in z: print(t,'no answer:',i['why']);continue
+    ev=np.linalg.eigvalsh(z['R']);d[t]=i
+    print(f"{t:22s} V {i['V']:2g} da {i['da']:<9g} uv {i['uv']:.5f} E {i['E']:.4f} fed/held {i['fed_held']:.6f} balance {i['balance']:+.1e} exchange-sum {i['sumH']:.0e} min eig R/max {ev.min()/ev.max():+.4f}")
+for flow in ('S','U5','U0'):
+    for run in ('up_d1_a1','flat_d2_a1','flat_d1_a2'):
+        a=d[f'{flow}_V4_{run}'];b=d[f'{flow}_V8_{run}']
+        print(f"p 4->8 {flow} {run}: stress {log2(b['uv']/a['uv']):.4f} energy {log2(b['E']/a['E']):.4f} fed/held {log2(b['fed_held']/a['fed_held']):+.4f}")
+    u=[d[f'{flow}_V0_base_d1_a1']]+[d[f'{flow}_V{V}_up_d1_a1'] for V in (1,2,4,8)]
+    print(flow,'local p 1-2,2-4,4-8:',' '.join(f"{log2(u[j+1]['uv']/u[j]['uv']):.3f}" for j in (1,2,3)))
+if 'S_V16_up_d1_a1' in d: a=d['S_V8_up_d1_a1'];b=d['S_V16_up_d1_a1'];print(f"p 8->16 S: stress {log2(b['uv']/a['uv']):.4f} energy {log2(b['E']/a['E']):.4f}")

@@ -1,0 +1,12 @@
+S it 26 d 5.0457e-07 early 0.00044648 why  end 5.0461e-05 V 1 da 0.05 na 256 nfft 4096 sec 19.157 start up uv -2.2499 E 39.48 prod 2.2499 stir 0.06 balance 0.0027144 sumH 8.3196e-16 fed_held 0.058508
+S it 20 d 4.2024e-07 early 0.00046856 why  end 0.00011024 V 2 da 0.025 na 512 nfft 8192 sec 27.364 start up uv -3.988 E 69.222 prod 3.988 stir 0.06 balance 0.0014477 sumH 8.0499e-16 fed_held 0.058478
+S it 21 d 8.9199e-07 early 0.00047622 why  end 2.5911e-05 V 4 da 0.0125 na 1024 nfft 16384 sec 54.107 start up uv -7.5147 E 129.53 prod 7.5147 stir 0.06 balance 0.00097117 sumH 7.1906e-16 fed_held 0.058477
+S it 20 d 9.2582e-07 early 0.00047921 why  end 8.2329e-06 V 8 da 0.00625 na 2048 nfft 32768 sec 159.46 start up uv -14.596 E 250.6 prod 14.596 stir 0.06 balance 0.00076286 sumH 6.3783e-16 fed_held 0.058481
+U5 it 25 d 4.2606e-07 early 0.00036872 why  end 0.00011823 V 1 da 0.05 na 256 nfft 4096 sec 15.962 start up uv -2.0393 E 34.933 prod 2.0393 stir 0.00075 balance 0.0021632 sumH 6.1215e-16 fed_held 0.058399
+U5 it 20 d 3.8858e-07 early 0.0003894 why  end 0.00013596 V 2 da 0.025 na 512 nfft 8192 sec 26.962 start up uv -3.6268 E 62.097 prod 3.6268 stir 0.00075 balance 0.0011562 sumH 6.8172e-16 fed_held 0.058416
+U5 it 21 d 8.2716e-07 early 0.0003965 why  end 3.6764e-05 V 4 da 0.0125 na 1024 nfft 16384 sec 56.684 start up uv -6.8484 E 117.2 prod 6.8484 stir 0.00075 balance 0.00077031 sumH 6.4617e-16 fed_held 0.058442
+U5 it 20 d 8.8839e-07 early 0.00039925 why  end 1.7217e-05 V 8 da 0.00625 na 2048 nfft 32768 sec 136.23 start up uv -13.317 E 227.82 prod 13.317 stir 0.00075 balance 0.0005977 sumH 5.8902e-16 fed_held 0.058459
+U0 it 25 d 4.3496e-07 early 0.00036764 why  end 0.00017394 V 1 da 0.05 na 256 nfft 4096 sec 16.345 start up uv -2.0363 E 34.87 prod 2.0363 stir 0 balance 0.002156 sumH 7.3567e-16 fed_held 0.058397
+U0 it 20 d 3.8599e-07 early 0.0003883 why  end 0.00018209 V 2 da 0.025 na 512 nfft 8192 sec 24.257 start up uv -3.6216 E 61.997 prod 3.6216 stir 0 balance 0.0011523 sumH 6.1444e-16 fed_held 0.058415
+U0 it 21 d 8.2532e-07 early 0.0003954 why  end 3.3951e-05 V 4 da 0.0125 na 1024 nfft 16384 sec 58.695 start up uv -6.8388 E 117.02 prod 6.8388 stir 0 balance 0.00076762 sumH 7.5493e-16 fed_held 0.058441
+U0 it 20 d 8.8787e-07 early 0.00039814 why  end 3.5353e-05 V 8 da 0.00625 na 2048 nfft 32768 sec 169.39 start up uv -13.299 E 227.49 prod 13.299 stir 0 balance 0.0005955 sumH 6.6357e-16 fed_held 0.058459
