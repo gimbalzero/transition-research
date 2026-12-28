@@ -21,7 +21,7 @@ class Pairs:
             s.blocks = [np.where(net.par == 1)[0], np.where(net.par == -1)[0]]
             at = {w: k for k, w in enumerate(net.hv)}
             s.image = {k: at[(i, -j)] for k, (i, j) in enumerate(net.hv) if i > 0 and j < 0}
-            if hasattr(ex, 'only'): ex.only = [k for k in range(K) if k not in s.image]
+            if hasattr(ex, 'only'): ex.only = [k for k in range(K) if k not in s.image]; ex.even = True
         else:
             s.blocks = [np.arange(d)]; s.image = {}
         s.solved = [k for k in range(K) if k not in s.image]

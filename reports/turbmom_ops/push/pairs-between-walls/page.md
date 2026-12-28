@@ -1,5 +1,100 @@
 # Pairs between two walls: the program (Wulfhild)
-**Status:** check lines written, programs being written; linear part expected within 2 h, checked small solve and cost table within 5 h. Nothing odd yet.
+**Status (28 December):** equations, program and checks done; cost measured. **Over the 30 core hour line as built, and too big for this machine's memory at Re_tau 109 to 180.** Nothing odd pending.
+
+**HINT: one hand, unjudged. A tool: no physics claim, no comparison with any flow.** Branch `claude/pairs-between-walls`.
+
+## 1. Equations
+Half gap 1, friction velocity 1, nu = 1/Re_tau, push 1. Mean U(y). u = sum over waves k = (k_x, k_z) of e^{ik.x} sum_n a_kn(t) phi_kn(y).
+
+**Basis.** For each wave, v-motions (v = psi, u_w = i k psi'/k^2) and across-motions (eta = chi, u_w = i (-k_z, k_x) eta/k^2). psi, psi' and chi vanish on the walls (the polynomials of `src/turbmom/chdns.py`), made orthonormal in the energy. So: no divergence, no slip, energy = tr R_k, mass matrix 1, pressure gone on projection. phi_-k = conj phi_k.
+
+**Linear operator** (Galerkin, exact quadrature):
+
+    L_nm = - int conj(phi_n) . (i k_x U phi_m + U' phi_m,y e_x) dy - nu int conj(grad phi_n) : grad phi_m dy
+
+**Coupling,** with S_n = strain of phi_kn:
+
+    N_kn = sum over ordered p+q=k of A_nbc(k;p,q) a_pb a_qc ,   A_nbc = int conj(S_k,n,ij) phi_p,b,i phi_q,c,j dy
+
+The three legs of a trio sum to zero (integration by parts, no slip): no energy is made, trio by trio, in any truncated net. A trio counts only with all three waves inside. The plane average of the swirls (wave 0) isn't a swirl: the mean is U.
+
+**Pairs** (as `many-waves`, now with d motions a wave). C_k(a) = <a_k(t+a) a_k^H(t)>, G_k(a) the answer:
+
+    dG_k/da = L_k G_k + int_0^a Sig_k(a-s) G_k(s) ds ,   G_k(0) = 1
+    Sig_k,nm = 4 sum A_nbc(k;p,q) G_p,bb' C_q,cc' A_b'c'm(p;-q,k)
+    D_k,nm   = 2 sum A_nbc(k;p,q) C_p,bb' C_q,cc' conj A_mb'c'(k;p,q)
+    g = (-iw - L - Sig^)^-1 ,   C^ = g (Q + D^ + D^H) g^H ,   ^ = int_0^inf e^{iwa} da
+
+Q is a made-up stirring for checks and continuation; **0 in a flow**.
+
+**Mean.** nu U' - <uv> = -y + c, U(+-1) = 0, <uv> = 2 Re sum over half-plane waves of phi_u C_k(0) phi_v^*. c (the two walls' stress difference) follows from U(+-1) = 0.
+
+**The exchange by transforms** (the same numbers). With C_il(y,y') = sum_bc phi_b,i(y) C_bc conj phi_c,l(y') and Gam_i,lr(y,y') = sum phi_b,i(y) G_bb' conj S_b',lr(y'), the sum over p+q=k is a product in the plane: Pi_(ij),r = sym_ij sum_l Gam_i,lr C_jl and T_(ij),(lr) = sym C_il C_jr, then one transform (padded, so nothing folds back). Sig = 4 int int conj S_n,ij Pi_ij,r phi_m,r; D = 2 int int conj S_n,ij T_ij,lr S_m,lr.
+
+## 2. The replaceable part
+`exchange.py.txt`: any object with `sums(G, C, U=None) -> (Sig, D)`, arrays [wave, age, d, d] on half-plane waves. `Direct` (mode tensors, slow) and `Fast` (transforms) are the plain pair closure, the option-off path. A rival that changes more than Sig and D (another equation for G or C) must also replace `Pairs.turn` in `solve.py.txt`.
+
+## 3. Choices
+**Physical: none new.** What is taken over as it stands: the pair closure itself (the thing under test); steady statistics, alike at every point of a plane; no stirring in a flow. **Open:** which solution counts (laminar flow solves it too).
+
+**Numerical, to be refined until the answer stops moving:** box lengths; which waves (a rectangle or ellipse in the plane, evenly spaced); motions per wave; age step; last age (Sig and D are zero beyond it: an assumed end, to be shown not to matter); transform length (odd, see C4); reference decay gam = 1. **Numerical, can't move a settled answer:** quadrature (exact for these polynomials); Anderson mixing over 6 turns; mean-flow mixing and an optional preconditioner nu_t; blocks of heights and ages.
+
+**Exact savings built** (`saving=True`): even and odd motions across the layer solved apart; one of each mirror pair (k_x, +-k_z) solved; half the heights in the exchange. All need statistics even in y and z.
+
+## 4. Checks
+Lines written and pushed before the runs (section below). Logs beside this page.
+
+| # | Result | Line |
+|---|---|---|
+| B1 | walls 1.5e-16, divergence 2.2e-15, Gram 1.3e-15 | holds |
+| L1 | Stokes rates to 2e-13 at abs(k) = 1, 2.47, 10 | holds |
+| L2 | c = 0.23752649 + 0.00373967i, miss 1.3e-9 (56 v-motions; 2e-7 with 40) | holds |
+| L3 | G 7.8e-6, <uu> 1.2e-6 at step .05; each falls 8x per halving | holds |
+| C1 | cyclic sum 9e-16; energy trio by trio 9e-16 | holds |
+| C2 | transforms = mode tensors to 6e-16 (three nets) | holds |
+| C3 | committed `pairs.py`: exchange and a turn to 4e-16; solved to 4e-10 | holds |
+| C4 | **first run missed: 1.3e-9** (length 1024). Cause: an even transform has one end frequency without a partner, so real functions aren't kept exactly real. At 1023: 1.5e-15. Default now odd. The committed program has the same small asymmetry | missed, then holds |
+| C5 | age step halved: energy +.12%, stress +.05%, bulk -.02%; last age doubled: 0.000% | holds |
+| C6 | mean balance 1e-10 | holds |
+| resume | stopped and resumed, bit-identical (`resume_check`) | holds |
+
+C5's solve is made up: stirred, Re_tau 10, 14 waves, 7 motions, 23 turns. **It is not converged in motions:** going from 7 to 11 a wave moves energy by 10% and stress by 1.6% (not part of the line). Ran through `tools/b1d_row_guard.py`: clear.
+
+## 5. Cost
+One core of this machine. **Measured** (`cost_small`, `cost_big`): exchange per age; per wave per turn, 1.6 s for a parity block of 32 motions at 1024 ages. At 40 waves and 16 motions transforms take an eighth of the time of mode tensors (which did all waves, not only the solved ones).
+
+| net (waves kept) | motions | heights | exchange, s per age |
+|---|---|---|---|
+| 40 | 32 | 29 | 0.14 |
+| 144 | 32 | 29 | 0.51 |
+| 220 | 64 | 53 | 4.2 |
+| 364 | 64 | 53 | 8.3 |
+| 544 | 64 | 53 | 12.4 |
+| 544 | 96 | 77 | 25.8 |
+
+**By counts,** not solved. Assumed, not known: box 2 pi x pi; shortest waves about 70 and 35 wall units; 800 ages (step .005, last age 4: the step is set by carrying, k_x U); 30 turns (the small solves took 18 to 23; an unstirred turbulent one has never been found by this loop).
+
+| Re_tau | net | motions | hours a turn | **core hours a solve** | G and C in memory, full |
+|---|---|---|---|---|---|
+| 109 | 10 x 10, 220 | 64 | 1.0 | **31** | 23 GB |
+| 150 | 13 x 13, 364 | 64 | 2.0 | **60** | 38 GB |
+| 180 | 16 x 16, 544 | 64 | 3.0 | **90** | 57 GB |
+| 180 | 16 x 16, 544 | 96 | 6.6 | **about 200** | 128 GB |
+
+Line: 30. The machine has 15 GB, and Anderson keeps 12 more copies. **So it can't run these as built.**
+
+**Exact or numerical savings not built** (counts, untested):
+1. Exchange worked out at about 80 ages, spaced unevenly, and read between them: divides the exchange by about 10. At 180 (64 motions) about 16 core hours. Numerical: must be shown not to move the answer. The largest single saving.
+2. Store only the parity blocks and the solved waves: memory to about a quarter. Exact. Mixing history on disk, or shorter.
+3. A frame moving with the bulk (exact): perhaps a 2x longer age step.
+4. Compiled kernel for the pointwise products and transforms: perhaps 2x.
+5. Waves evenly spaced in logarithm: **not built**, and not simply a saving: the sum over pairs stops being a product in the plane and energy trio by trio is lost until refined.
+
+## 6. Not done, not checked
+- No solve of a real wall flow. **No unstirred turbulent solve:** with Q = 0 small C gives D of order C^2, so this loop falls to rest; it needs a continuation in Q (built) or Newton (not built). Which one, and whether a turbulent solution exists, isn't known.
+- The wave net, box and motions needed at any Re_tau aren't known.
+- Exchange with `saving` off uses all heights and isn't tied to any symmetry; a mean with W or uneven statistics needs `saving=False`.
+- No second writer of the program; C2 and C3 are second routes by the same hand (C3's partner is another's program).
 
 ## Check lines, written before any check runs
 All on made-up nets or exact linear problems. No flow data.
@@ -16,3 +111,10 @@ All on made-up nets or exact linear problems. No flow data.
 | C4 | exact savings (parity across the layer, mirror waves) on against off | 1e-10 |
 | C5 | small stirred solve: age step halved; last age doubled | stress and energies move < 2% |
 | C6 | same solve: mean momentum balance | 1e-8 |
+
+## Lab book entry (for the coordinator to enter)
+- **Question.** Can the plain pair closure be solved between two no-slip walls, at what cost, with the coupling replaceable?
+- **Reasoning.** A Galerkin basis without divergence and without slip makes pressure vanish and keeps trio-by-trio energy at any truncation. With G and C written at pairs of heights, the sum over partners p+q=k is a product in the plane: the same numbers as the mode tensors, by transforms.
+- **Outcome. HINT.** Built and checked against exact linear answers and the committed `many-waves` program. Cost by counts: 31, 60, 90 core hours at Re_tau 109, 150, 180 and 23 to 57 GB, over the line and the machine. No solve of a flow.
+- **What broke.** The mirror saving missed its line by the unpaired end frequency of an even transform; a first version took the wrong reference spectrum off the stirring (found by C3, fixed before any number was used).
+- **What it taught.** The age axis, not the sum over trios, is what to cut next. Unstirred solutions need a method of their own: the turn loop can't find them.

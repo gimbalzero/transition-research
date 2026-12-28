@@ -2,13 +2,13 @@ C1 coupling on a net of 12 waves, d = 6
    12 waves, 288 ordered couplings, 26 trios: cyclic sum 9.4e-16, swap of the partners 0.0e+00
    energy handed over, trio by trio, made-up G, C: worst sum 1.7e-15 of the largest leg 2.0e+00: 8.5e-16
 C2 transforms against the sum over mode tensors
-   net 2 x 2, 12 waves, d = 6: Sig 4.0e-16  D 4.9e-16
-   net 3 x 2, 9 waves, d = 9: Sig 4.8e-16  D 3.2e-16
-   net 1 x 3, 10 waves, d = 9: Sig 5.1e-16  D 3.2e-16
+   net 2 x 2, 12 waves, d = 6: Sig 5.4e-16  D 1.8e-16
+   net 3 x 2, 9 waves, d = 9: Sig 5.2e-16  D 4.6e-16
+   net 1 x 3, 10 waves, d = 9: Sig 5.7e-16  D 3.2e-16
 C3 against the committed pairs.py (+pk.c), 4 waves, d = 3
    direct Sig 4.4e-16  D 1.4e-16  one turn: G 1.1e-16  C 2.2e-16   (size of exchange against linear: C moved 0.29)
    fast   Sig 3.0e-16  D 2.9e-16  one turn: G 1.1e-16  C 2.2e-16   (size of exchange against linear: C moved 0.29)
    solved: turns 18 and 18, G 9.1e-11  C 3.6e-10; change from linear motion 0.25
 C4 exact savings on against off, 3 x 2 net, U even
    transform length 1024, three turns: G 1.3e-09  C 1.7e-10
-   transform length 1023, three turns: G 9.6e-16  C 1.5e-15
+   transform length 1023, three turns: G 9.7e-16  C 1.5e-15
