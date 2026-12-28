@@ -1,0 +1,33 @@
+"""Net 3: Herrad's four swirls, four trios (ex.py, theirs, unchanged). Fourth order, the graph whose four corners are all joined.
+Given trio x, the partner is one of the three lines among y,z,w. free = how many of these are unanswered (C)."""
+from ex import *
+def turned(a,rule):
+    """W from the closure's crossed S and D: join the observed u_a to corner y (answer y->x for D, average for S)"""
+    r=0.
+    for kind in 'SD':
+        for num,(ch,wt) in enumerate(diag.placings(kind)):
+            hats=dict(ch)
+            if kind=='D': hats['y']='x'
+            free=3-sum(hats[v]!='x' for v in 'yzw');wt=wt*rule(free)
+            for cy,cz,cw in it.product(nz,nz,nz):
+              for cx in [c for c in nz if c[0]==a]:
+                lab={('x','y'):a,('x','z'):cx[1],('x','w'):cx[2]};w=1.
+                for v,(o,p,q) in zip('yzw',(cy,cz,cw)):
+                    hat=hats[v];r1,r2=[u for u in V if u!=v and u!=hat]
+                    lab[(v,hat)]=o;lab[(v,r1)]=p;lab[(v,r2)]=q
+                lines=[];ok=True
+                for u,v in E6:
+                    s_=lab[(u,v)]
+                    if s_!=lab[(v,u)]: ok=False;break
+                    iu,iv=V.index(u),V.index(v)
+                    if hats.get(u)==v: lines.append((iu,iv,n[s_],True))
+                    elif hats.get(v)==u: lines.append((iv,iu,n[s_],True))
+                    else: w*=F[s_];lines.append((iu,iv,n[s_],False))
+                if ok: r+=wt*w*M[cx]*M[cy]*M[cz]*M[cw]*tint(4,lines)
+    return r
+
+if __name__=='__main__':
+    ex=[wick(a)[0]['K4'] for a in range(4)]
+    print('exact (all contractions)      ',' '.join('%+.6e'%v for v in ex),' sum %+.1e'%sum(ex))
+    for nm,r in (('each graph once',lambda f:1),('partner GIVEN, turns added',lambda f:f),('partner given or answered, turns added',lambda f:3),('partner given, shared 1/free',lambda f:1 if f else 0)):
+        v=[turned(a,r) for a in range(4)];print('%-40s'%nm,' '.join('%+.6e'%q for q in v),' sum %+.1e'%sum(v),' over exact',' '.join('%.3f'%(q/e) for q,e in zip(v,ex)),flush=True)

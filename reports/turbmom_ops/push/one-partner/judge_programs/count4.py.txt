@@ -1,0 +1,107 @@
+"""Own route to the counts on the four-swirl net. (1) 16 placings = trees on corners x,y,z,w rooted at x; free inner lines.
+(2) turn of a GIVEN partner by moment hierarchy: three replica legs, one common given Gaussian v, less v independent per leg.
+(3) exact fourth order by hierarchy: part odd in the sign of one trio, against once-each."""
+import numpy as np, itertools as I
+from functools import lru_cache
+from collections import Counter
+rng=np.random.default_rng(1)
+n=np.array([1.,1.7,.6,2.3]);F0=np.array([1.,.4,1.8,.7])
+def coup(flip=None):
+    r=np.random.default_rng(1);M=np.zeros((4,4,4))
+    for q,t in enumerate(I.combinations(range(4),3)):
+        s=r.normal(size=3);s-=s.mean()
+        if q==flip:s=-s
+        for i,a in enumerate(t):
+            b,c=[y for y in t if y!=a];M[a,b,c]=M[a,c,b]=s[i]
+    return M
+# (1)
+trees=[]
+for h in I.product('xzw','xyw','xyz'):
+    ch=dict(zip('yzw',h));ok=True
+    for v in 'yzw':
+        u=v;k=0
+        while u!='x' and k<4:u=ch[u];k+=1
+        ok&=u=='x'
+    if ok:trees.append(ch)
+free=lambda ch:3-len({frozenset((v,h)) for v,h in ch.items() if h!='x'})
+print('placings',len(trees),'free inner lines:',Counter(free(c) for c in trees), 'two inner answers, split by whether the corner next to x is the middle:',Counter(max(Counter(ch.values())[v] for v in 'yzw' if ch[v]=='x') for ch in trees if free(ch)==1))
+def tint(lines):
+    r=0.
+    for p in I.permutations(range(4)):            # p: earliest..latest; x (0) latest or not: x is observed at its own time
+        pos=[p.index(i) for i in range(4)]
+        if any(c and pos[i]<pos[j] for i,j,_,c in lines):continue   # i answers to j later: j must be later -> pos[j]>pos[i]; flipped below
+        v=1.
+        for k in range(1,4):v/=sum(g for i,j,g,_ in lines if (pos[i]<k)!=(pos[j]<k))
+        r+=v
+    return r
+def classes(a,M,F):
+    nz=[t for t in I.product(range(4),repeat=3) if M[t]];out={1:0.,2:0.,3:0.}
+    E=[('x','y'),('x','z'),('x','w'),('y','z'),('y','w'),('z','w')];V='xyzw'
+    for lab in I.product(range(4),repeat=6):
+        L={frozenset(e):s for e,s in zip(E,lab)};g=lambda u,v:L[frozenset((u,v))]
+        if a not in (g('x','y'),g('x','z'),g('x','w')):continue
+        for ch in trees:
+            w=1.
+            for v in 'yzw':
+                o=ch[v];r=[u for u in V if u not in (v,o)];w*=M[g(v,o),g(v,r[0]),g(v,r[1])]
+                if not w:break
+            if not w:continue
+            tot=0.
+            for leg in 'yzw':                      # which x-leg is the observed a
+                if g('x',leg)!=a:continue
+                r=[u for u in 'yzw' if u!=leg];tot+=M[a,g('x',r[0]),g('x',r[1])]
+            if not tot:continue
+            ln=[]
+            for (u,v),s in zip(E,lab):
+                if ch.get(v)==u:ln.append((V.index(v),V.index(u),n[s],True))
+                elif ch.get(u)==v:ln.append((V.index(u),V.index(v),n[s],True))
+                else:w*=F[s];ln.append((V.index(u),V.index(v),n[s],False))
+            # v answers toward u: v earlier than u
+            ln=[(j,i,g_,c) if c else (i,j,g_,c) for i,j,g_,c in ln]
+            out[free(ch)]+=w*tot*tint(ln)/6.       # x fixed; y,z,w named 3! ways
+    return out
+# hierarchy for polynomial systems: vars with loss, variance, and drift terms (coef,order tag)
+def hier(loss,var,terms,start,orders):
+    @lru_cache(None)
+    def mom(k,al):
+        if sum(al)==0:return 1. if not any(k) else 0.
+        r=0.
+        for i,m in enumerate(al):
+            if m>1:
+                b=list(al);b[i]-=2;r+=loss[i]*var[i]*m*(m-1)*mom(k,tuple(b))
+            if m:
+                for tag,c,fac in terms.get(i,()):
+                    if k[tag]==0:continue
+                    b=list(al);b[i]-=1
+                    for f in fac:b[f]+=1
+                    kk=list(k);kk[tag]-=1;r+=m*c*mom(tuple(kk),tuple(b))
+        return r/sum(l*m for l,m in zip(loss,al))
+    al=[0]*len(loss)
+    for s in start:al[s]+=1
+    return mom(tuple(orders),tuple(al))
+def turn(a,M,F):
+    """replicas r=0,1,2: u[r][s]=4r+s; common v: 12+s, or own v per replica: 12+4r+s"""
+    nz=[t for t in I.product(range(4),repeat=3) if M[t]];res=[]
+    for common in (1,0):
+        nv=1 if common else 3
+        loss=np.tile(n,3+nv).tolist();var=np.tile(F,3+nv).tolist();T={}
+        for r in range(3):
+            o1,o2=[q for q in range(3) if q!=r]
+            for s,b,c in nz:
+                T.setdefault(4*r+s,[]).append((0,M[s,b,c],(4*o1+b,4*o2+c)))
+                T[4*r+s].append((1,M[s,b,c],(4*r+b,12+(0 if common else 4*r)+c)))
+        T={k:tuple(v) for k,v in T.items()}
+        # full three-replica corner at x: a on replica 0, b,c on 1,2
+        res.append(sum(.5*M[a,b,c]*hier(loss,var,T,(a,4+b,8+c),(1,2)) for s,b,c in nz if s==a))
+    return res[0]-res[1]
+def exact4(a,M,F):
+    nz=[t for t in I.product(range(4),repeat=3) if M[t]];T={}
+    for s,b,c in nz:T.setdefault(s,[]).append((0,.5*M[s,b,c],(b,c)))
+    return sum(.5*M[a,b,c]*hier(n.tolist(),F.tolist(),T,(a,b,c),(3,)) for s,b,c in nz if s==a)
+if __name__=='__main__':
+    M=coup();Mf=coup(0)
+    for nm,F in (('unlike energies',F0),('equal energies',np.ones(4))):
+        print(nm)
+        for a in range(4):
+            c=classes(a,M,F);cf=classes(a,Mf,F);once=sum(c.values());oncef=sum(cf.values())
+            print(f" swirl {a}: free 3,2,1: {c[3]:+.6e} {c[2]:+.6e} {c[1]:+.6e} | once {once:+.6e} | 3A+2B+C {3*c[3]+2*c[2]+c[1]:+.6e} | given partner, hierarchy {turn(a,M,F):+.6e} | odd part: exact {(exact4(a,M,F)-exact4(a,Mf,F))/2:+.6e} once {(once-oncef)/2:+.6e}",flush=True)

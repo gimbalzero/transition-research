@@ -1,0 +1,39 @@
+columns: error of cross-averages (norm), of energy at a height (max/max), of <uv> at a height (max/max), largest relative energy error next to the wall
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 1x1 X=0 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0200, as correlations -1.000
+      square-root rule: 0.0335 0.0040 0.0264 -0.024   nearest possible: 0.0335 0.0040 0.0264 -0.024
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=0 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0010, as correlations -0.207
+      square-root rule: 0.0321 0.0031 0.0138 +0.022   nearest possible: 0.0443 0.0053 0.0052 +0.013
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 6x6 X=0 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace +0.0009, as correlations +0.085
+      square-root rule: 0.0286 0.0042 0.0129 +0.031   nearest possible: 0.0000 0.0000 0.0000 +0.000
+  p=(3.0, 1.0) q=(-2.0, 2.0) stirred 1x1 X=0 keep=12: losses a 12.5..32.2, b 12.5, c 10.5; lowest eig of gain/trace -0.0082, as correlations -0.653
+      square-root rule: 0.0214 0.0073 0.0130 -0.024   nearest possible: 0.0214 0.0073 0.0130 -0.024
+  p=(3.0, 1.0) q=(-2.0, 2.0) stirred 3x3 X=0 keep=12: losses a 12.5..32.2, b 12.5, c 10.5; lowest eig of gain/trace -0.0004, as correlations -0.141
+      square-root rule: 0.0257 0.0023 0.0092 +0.006   nearest possible: 0.0208 0.0027 0.0205 +0.002
+  p=(3.0, 1.0) q=(-2.0, 2.0) stirred 6x6 X=0 keep=12: losses a 12.5..32.2, b 12.5, c 10.5; lowest eig of gain/trace +0.0008, as correlations +0.046
+      square-root rule: 0.0254 0.0036 0.0141 +0.026   nearest possible: 0.0000 0.0000 0.0000 -0.000
+  p=(0.5, 4.0) q=(0.5, -3.0) stirred 1x1 X=0 keep=12: losses a 4.5..24.2, b 18.7, c 11.7; lowest eig of gain/trace -0.0079, as correlations -0.653
+      square-root rule: 0.0228 0.0017 0.0186 -0.002   nearest possible: 0.0228 0.0017 0.0186 -0.002
+  p=(0.5, 4.0) q=(0.5, -3.0) stirred 3x3 X=0 keep=12: losses a 4.5..24.2, b 18.7, c 11.7; lowest eig of gain/trace -0.0022, as correlations -0.169
+      square-root rule: 0.0125 0.0036 0.0151 +0.020   nearest possible: 0.0346 0.0109 0.0165 +0.018
+  p=(0.5, 4.0) q=(0.5, -3.0) stirred 6x6 X=0 keep=12: losses a 4.5..24.2, b 18.7, c 11.7; lowest eig of gain/trace +0.0008, as correlations +0.031
+      square-root rule: 0.0135 0.0050 0.0162 +0.022   nearest possible: 0.0000 0.0000 0.0000 -0.000
+  p=(6.0, 8.0) q=(5.0, -7.0) stirred 1x1 X=0 keep=12: losses a 124.5..144.2, b 102.5, c 76.5; lowest eig of gain/trace -0.0001, as correlations -0.027
+      square-root rule: 0.0006 0.0003 0.0013 -0.001   nearest possible: 0.0006 0.0003 0.0013 -0.001
+  p=(6.0, 8.0) q=(5.0, -7.0) stirred 3x3 X=0 keep=12: losses a 124.5..144.2, b 102.5, c 76.5; lowest eig of gain/trace -0.0000, as correlations -0.006
+      square-root rule: 0.0010 0.0002 0.0008 +0.001   nearest possible: 0.0011 0.0002 0.0006 +0.000
+  p=(6.0, 8.0) q=(5.0, -7.0) stirred 6x6 X=0 keep=12: losses a 124.5..144.2, b 102.5, c 76.5; lowest eig of gain/trace +0.0003, as correlations +0.138
+      square-root rule: 0.0036 0.0003 0.0011 +0.001   nearest possible: 0.0000 0.0000 0.0000 +0.000
+more motions of a
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=0 keep=8: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0007, as correlations -0.040
+      square-root rule: 0.0308 0.0038 0.0155 +0.020   nearest possible: 0.0135 0.0014 0.0016 +0.003
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=0 keep=16: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0011, as correlations -0.495
+      square-root rule: 0.0325 0.0032 0.0144 +0.019   nearest possible: 0.0735 0.0121 0.0106 +0.027
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=0 keep=20: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0012, as correlations -0.913
+      square-root rule: 0.0327 0.0032 0.0144 +0.013   nearest possible: 0.1535 0.0209 0.0341 +0.049
+exchange loss X beside viscosity
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=10 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0007, as correlations -0.153
+      square-root rule: 0.0217 0.0022 0.0099 +0.015   nearest possible: 0.0301 0.0038 0.0059 +0.009
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=100 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0001, as correlations -0.032
+      square-root rule: 0.0038 0.0004 0.0020 +0.002   nearest possible: 0.0042 0.0007 0.0021 +0.002
+  p=(1.0, 2.0) q=(1.5, -0.5) stirred 3x3 X=1000 keep=12: losses a 11.0..30.7, b 7.5, c 5.0; lowest eig of gain/trace -0.0000, as correlations -0.001
+      square-root rule: 0.0001 0.0000 0.0001 +0.000   nearest possible: 0.0001 0.0000 0.0001 +0.000

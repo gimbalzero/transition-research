@@ -1,0 +1,13 @@
+"""Isburga's net2, net2c (unchanged), read with: one partner; stronger V; uneven shares."""
+import sys,numpy as np,net2,net2c
+base=net2.setup
+def run(M,V,R,tag,one=False):
+    if one:net2.setup=lambda M:(lambda j,kk,ds,x:(j,kk,np.array([2]),x))(*base(M))
+    j,kk,ds,x=net2.setup(M);T0=np.exp(-(kk[x]**2).sum()/2)/3
+    e,s=net2.exact(M,V,8000,5,h=.1/max(1,V/2));p,f=net2.form(M,V,h=.05/max(1,V/2),NF=2048*(2 if V>2 else 1),nq=24)
+    _,l=net2.form(M,V,eps=.01,h=.05/max(1,V/2),NF=2048*(2 if V>2 else 1))
+    w=net2c.solve(M,V,R)
+    print(f"{tag} V {V} M {M} partners {len(ds)}: exact {e/T0:.4f} +- {s/T0:.4f} pairs {p/T0:.4f} form {f/T0:.4f} limit {l/T0:.4f} trio whole {w[0]:.4f} (R={R}, change {w[2]:.0e})",flush=True)
+    net2.setup=base
+for V in (1.,2.,4.,8.):run(4,V,3,'one',True)
+for V in (1.,2.,4.,8.):run(4,V,3,'two')

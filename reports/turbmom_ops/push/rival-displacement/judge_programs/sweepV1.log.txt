@@ -1,0 +1,1 @@
+S 1 .005 30 1 1 .36 BLEW UP t=1.19 worst min-eig -2.163e+00 at 0.82

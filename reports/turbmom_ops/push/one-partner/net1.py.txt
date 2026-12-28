@@ -1,0 +1,27 @@
+"""Net 1: one uniform frozen Gaussian ride shared by N partners. Exact share = 1 for any N, V.
+pairs: G(z)=1/(z+nu+k^2V^2 G).  Partner j whole: g=1/(z+nu+i k v+k^2V^2(1-1/N)G), averaged over v~N(0,V^2/N) for the product of three legs.
+form: T = Tp + N(Tj - Tp).  limit N->inf: Tp - V^2 sum_{i<l} k_i k_l int (G*G)_i (G*G)_l G_m."""
+import numpy as np
+k=np.array([1.,.6,-1.6]);nu=1.
+def run(V,h=.02,NF=2**14,n=48):
+    t=np.arange(NF//2)*h;w=2*np.pi*np.fft.fftfreq(NF,h);z=-1j*w
+    inv=lambda F:(np.fft.fft(F)/(NF*h))[:NF//2]
+    ref=1/(z+nu);rt=np.exp(-nu*t);W=np.full(len(t),h);W[0]/=2
+    b=z+nu;G=[2/(b+np.sqrt(b*b+4*(q*V)**2)) for q in k]          # branch: Re>0, ->1/z
+    f=lambda F:inv(F-ref)+rt
+    Gt=[f(g) for g in G];T0=1/(3*nu);Tp=(W*np.prod(Gt,0)).sum()
+    x,wx=np.polynomial.hermite_e.hermegauss(n);wx=wx/wx.sum();o={}
+    for N in (1,2,4,8,16,32,64):
+        s=0
+        for xi,wi in zip(x,wx):
+            v=xi*V/N**.5
+            s+=wi*(W*np.prod([f(1/(b+1j*q*v+(q*V)**2*(1-1/N)*g)) for q,g in zip(k,G)],0)).sum().real
+        o[N]=(Tp+N*(s-Tp))/T0
+    GG=[inv(g*g) for g in G]
+    c=sum(k[i]*k[l]*(W*GG[i]*GG[l]*Gt[3-i-l]).sum() for i,l in ((0,1),(0,2),(1,2)))
+    return Tp.real/T0,o,(Tp-V*V*c).real/T0
+if __name__=='__main__':
+    for h,NF,n in ((.02,2**14,48),(.01,2**15,64)):
+        print(f"step {h}, share of exact exchange (exact 1)")
+        for V in (.25,.5,1.,2.):
+            p,o,l=run(V,h,NF,n);print(f" V {V:4}: pairs {p:.4f} | "+"  ".join(f"N={N} {a:.4f}" for N,a in o.items())+f" | limit {l:.4f}",flush=True)

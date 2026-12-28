@@ -1,0 +1,19 @@
+"""Readings of the printed rate R/F, marched from the settled state of the page's form, cell S (exact stress .8104); step .04, to t=120."""
+import sys,mw,rd,numpy as np
+name,ex=sys.argv[1],float(sys.argv[2]); n,cc=mw.cell(name[0],4)
+if name=='U0': n.q[:]=0
+def go(tag,mk,T=120.):
+    s=rd.Rd(n,cc);K=s.K;ix=list(range(K))+[2*K]; base=s.eta; vis=np.zeros((K+1,3,3),complex); vis[:K]=-cc['nu']*np.array([np.diag(k) for k in n.K2])
+    def eta(F,NF):
+        e=base(F,NF); FJ=np.einsum('kaj,kjb->kab',F,s.J[ix]); FJ[K]=np.eye(3); rf=s.Rnow@np.linalg.inv(FJ); rf[K]=0
+        return mk(s,e,rf,s.L[ix],vis)
+    s.eta=eta; r0=s.rhs
+    def rhs(S): s.Rnow=S[0]; return r0(S)
+    s.rhs=rhs; S=s.start(np.tile(.36*np.eye(3,dtype=complex),(K,1,1)),t0=.2)
+    S,H,wst=s.march(S,.04,T,T/8,log=lambda *a:None)
+    if len(H)<8: print(name,tag,'no settled state, last t',H[-1][0] if H else 0,'lowest energy ratio %.2g at %.2f'%wst,flush=True);return
+    print(name,tag,'stress %.4f over exact %.3f, energy %.2f, change over last quarter %.1e, lowest energy ratio %.2g'%(H[-1][1],-H[-1][1]/ex,H[-1][2],abs(H[-1][1]/H[-3][1]-1),wst[0]),flush=True)
+go('page: L - eta          ',lambda s,e,rf,L,v:e)
+go('rate R/F alone, no L   ',lambda s,e,rf,L,v:L+rf)
+go('L without viscosity-R/F',lambda s,e,rf,L,v:v+rf)
+go('L - R/F                ',lambda s,e,rf,L,v:rf)

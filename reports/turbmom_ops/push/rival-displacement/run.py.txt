@@ -1,0 +1,16 @@
+"""run.py CELL V [h] [T] [c] [sweep] [amp]: march from a Gaussian start R = amp*1 (amp .1), t0 = 1e-3. CELL S, U5 (stirring .00005), U0, R0, R1."""
+import sys,mw,rd,numpy as np
+a=sys.argv[1:]+['']*9;name=a[0];V=float(a[1]);h=float(a[2] or .02);T=float(a[3] or 200);c=float(a[4] or 1);sw=float(a[5] or 0);amp=float(a[6] or .1)
+if name[0]=='U': n,cc=mw.cell('U',4);n.q[:]=.00005 if name=='U5' else 0.;E0=12.064;ex=-.69766
+elif name=='S': n,cc=mw.cell('S',4);E0=14.986;ex=-.81043
+else: n,cc=mw.cell(name,4);E0=14.986;ex=np.nan
+s=rd.Rd(n,cc,Vx2=0 if sw else V*V*E0/2,Vz2=0 if sw else V*V*E0/2,c=c,sweep=sw)
+if sw: s.k2V=V*V*E0/2*(s.kv**2).sum(1)
+R=np.tile(amp*np.eye(3,dtype=complex),(s.K,1,1))
+if n.slow is not None: R[n.slow]*=np.diag(n.keep[n.slow])
+tag=' '.join(x for x in a if x)
+S,H,w=s.march(s.start(R),h,T,every=T/10,tag=tag,log=lambda *x:print(*x,flush=True))
+H=np.array(H)
+if len(H)>3:
+    last=H[H[:,0]>=.75*T-1e-9];print(tag,'RESULT uv %.6f  over exact %.4f  E %.4f  drift last quarter %.2e  worst mineig/max %.2e at %.2f'%(H[-1,1],H[-1,1]/ex,H[-1,2],np.ptp(last[:,1])/abs(H[-1,1]),*w))
+np.savez('st_'+tag.replace(' ','_')+'.npz',**{k:v for k,v in zip('RFXY',S)})

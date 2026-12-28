@@ -1,0 +1,4 @@
+S page: L - eta           stress -1.7500 over exact 2.159, energy 31.14, change over last quarter 3.4e-03, lowest energy ratio 0.33
+S rate R/F alone, no L    stress -1.6697 over exact 2.060, energy 29.70, change over last quarter 3.6e-03, lowest energy ratio 0.33
+S L without viscosity-R/F stress -1.7830 over exact 2.200, energy 31.72, change over last quarter 2.6e-03, lowest energy ratio 0.33
+S L - R/F                 stress -1.8406 over exact 2.271, energy 32.70, change over last quarter 2.2e-03, lowest energy ratio 0.33

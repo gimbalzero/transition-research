@@ -1,0 +1,19 @@
+"""Controls 1, 2: weak coupling, S cell, all stirred / one wave unstirred: settled X against the linear trio solve."""
+import mw,rd,numpy as np,scipy.linalg as sl,sys
+n,cc=mw.cell('S',4);n.L=n.L-0.3*np.eye(3)        # made-up extra loss so that settling is quick
+un=int(sys.argv[1]);eps=1e-3
+if un>=0: n.q[un]=0
+s=rd.Rd(n,cc,eps=eps);K=s.K
+R=np.array([sl.solve_continuous_lyapunov(n.L[k],-np.diag(n.q[k]+0j)) for k in range(K)])
+if un>=0: R[un]=1e-12*np.eye(3)
+S=s.start(R);S,_,_=s.march(S,.04,60. if un<0 else 90.,30.)
+Rf=s.full(S[0]);P=s.pushX(Rf);I=np.eye(3);X=np.zeros_like(P)
+for i,(a,b,c) in enumerate(s.T):
+    M=np.kron(np.kron(s.L[a],I),I)+np.kron(np.kron(I,s.L[b]),I)+np.kron(np.kron(I,I),s.L[c]);X[i]=-np.linalg.solve(M,P[i].ravel()).reshape(3,3,3)
+sel=np.array([(un in t%K) if un>=0 else True for t in np.where(s.T==2*K,-1,s.T)])
+for nm,m in (('trios with it' if un>=0 else 'all',sel),('others',~sel)):
+    if m.any(): print('unstirred wave',un,nm,m.sum(),'trios: |X-Xlin|/|Xlin| = %.5f, share X on Xlin = %.5f'%(np.linalg.norm((S[2]-X)[m])/np.linalg.norm(X[m]),np.vdot(X[m],S[2][m]).real/np.vdot(X[m],X[m]).real))
+if un>=0:
+    print('eta of the fed wave (eigenvalues)',np.round(np.linalg.eigvals(s.et[un]),4),' own loss -L',np.round(-np.linalg.eigvals(n.L[un]),4))
+    # exact R of the fed wave from exact X
+    Wx=s.W(X)[un];Rx=sl.solve_continuous_lyapunov(n.L[un],-(Wx+Wx.conj().T));print('energy of the fed wave over exact',np.trace(S[0][un]).real/np.trace(Rx).real)

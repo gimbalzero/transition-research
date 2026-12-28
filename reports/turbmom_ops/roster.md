@@ -303,8 +303,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Richenza** | machine-class reference for Result 106 R1 (own session) | reproducible runs | patient and exact | at work |
 | **Wiborgis** | judge comparing the four rivals | judge | neutral | done |
 | **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | at work |
-| **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | at work |
-| **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | at work |
+| **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
+| **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done; judge at work |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
@@ -312,9 +312,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solveiga** | judge (gate) of the first wall test | judge | neutral | done |
 | **Mechthilda** | judge of the copies between walls | judge | neutral | done |
 | **Ortrun** | outside reader: which routes are really left, which demands collide (on the current Opus: hard) | statistical theory of turbulence, many-body theory | asks what a theory must know before how to write it | done |
-| **Ludgard** | rival 7: trio memory from displacement (on the current Opus: hard) | motion of marked fluid, statistical closures | follows the particle first, writes the average last | at work |
+| **Ludgard** | rival 7: trio memory from displacement (on the current Opus: hard) | motion of marked fluid, statistical closures | follows the particle first, writes the average last | done: out by the line |
 | **Waldburg** | rival 8: a random process whose trios forget by relative motion (on the current Opus: hard) | stochastic processes, realizable closures | wants the proof before the program | done: no form stands; judge at work |
-| **Berthild** | judge of rival 8 | judge | neutral | at work |
+| **Berthild** | judge of rival 8 | judge | neutral | done |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | at work |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

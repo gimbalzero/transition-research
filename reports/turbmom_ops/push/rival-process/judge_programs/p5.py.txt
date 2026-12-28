@@ -1,0 +1,10 @@
+"""Own check of number.md (B) on the exact net of p4.py: energies 1+eps*delta, first order in eps. S_t=-(T''' - R's shift)/T' for the trio (0,1,2)."""
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open('p4.py').read())
+eps=F(1,10**6)
+def st(dl):
+    E=[1+eps*x for x in dl]; p=one(0,1,2);d1=L(p);d3=L(L(d1)); r2=[mean(L(L(one(k,k))),E) for k in range(6)]; a=A[0]
+    shift=a[0]*(r2[1]*E[2]+E[1]*r2[2])+a[1]*(r2[0]*E[2]+E[0]*r2[2])+a[2]*(r2[0]*E[1]+E[0]*r2[1])
+    b=mean(d1,E); return float(b/eps),float((mean(d3,E)-shift)/eps),float(-(mean(d3,E)-shift)/b) if b else None
+for dl in ((1,0,0,0,0,0),(0,1,0,0,0,0),(1,0,0,1,0,0),(1,0,0,8,0,0),(1,0,0,40,0,0),(1,0,0,0,0,40),(1,1,1,40,0,0)):
+    print('delta',dl,' push, change by disturbers, strength S_t:',st(dl))

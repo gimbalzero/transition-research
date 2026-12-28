@@ -1,0 +1,48 @@
+"""Drop the partner's NAME: 'a trio whose three legs are met in any order by any partners'. Which graphs of the full series is that?
+A graph is in the class if two corners x,y exist joined by three paths (the legs) that together visit every corner;
+the remaining lines are then the partners. Tested on random 3-line graphs without a cut of one or two lines (2PI)."""
+import random,itertools as I
+random.seed(5)
+def conn(n,E):
+    s=[0];see={0}
+    while s:
+        u=s.pop()
+        for a,b in E:
+            for v,w in((a,b),(b,a)):
+                if v==u and w not in see: see.add(w);s.append(w)
+    return len(see)==n
+def twopi(n,E): return all(conn(n,[e for i,e in enumerate(E) if i not in c]) for c in I.combinations(range(len(E)),2))
+def theta(n,adj):
+    # spanning theta = drop a perfect matching on the other n-2 corners so that the rest is connected, x and y keep 3 lines
+    def match(free,used):
+        if not free: yield used;return
+        u=min(free)
+        for v in adj[u]&free: yield from match(free-{u,v},used+[(u,v)])
+    E={tuple(sorted((a,b))) for a in range(n) for b in adj[a]}
+    for x,y in I.combinations(range(n),2):
+        for m in match(frozenset(range(n))-{x,y},[]):
+            R=list(E-{tuple(sorted(e)) for e in m})
+            if conn(n,R) and all(conn(n,[f for f in R if f!=e]) for e in R): return True
+    return False
+def inv(n,adj):
+    def c(v):
+        d={v:0};q=[v]
+        for u in q:
+            for w in adj[u]:
+                if w not in d: d[w]=d[u]+1;q.append(w)
+        lay=lambda i:[u for u in d if d[u]==i]
+        return tuple((len(lay(i)),sum(b in lay(i) for a in lay(i) for b in adj[a])) for i in range(n))
+    tri=sum(1 for t in I.combinations(range(n),3) if all(b in adj[a] for a,b in I.combinations(t,2)))
+    sq=sum(len(adj[a]&adj[b])*(len(adj[a]&adj[b])-1)//2 for a,b in I.combinations(range(n),2))
+    return tuple(sorted(c(v) for v in range(n))),tri,sq
+for n,N in((4,200),(6,2000),(8,6000),(10,12000),(12,12000)):
+    kinds={};k=0
+    for _ in range(N):
+        s=[v for v in range(n) for _ in range(3)];random.shuffle(s);E=[tuple(sorted(s[i:i+2])) for i in range(0,3*n,2)]
+        if len(set(E))<len(E) or any(a==b for a,b in E): continue
+        adj=[set() for _ in range(n)]
+        for a,b in E: adj[a].add(b);adj[b].add(a)
+        i=inv(n,adj)
+        if i in kinds or not twopi(n,E): continue
+        kinds[i]=theta(n,adj)
+    print(n,'corners: kinds told apart',len(kinds),'in the class',sum(kinds.values()),flush=True)

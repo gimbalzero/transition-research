@@ -1,0 +1,7 @@
+"""plain pairs on the streak cells (committed pairs.py), start C = R e^(-2 Om a), R from the exact draws"""
+import exact,mw,pairs,numpy as np,sys
+c,sd=sys.argv[1],int(sys.argv[2]);n,cc,t,R,W,N2,X=exact.read(c,4,0,sd,.01);s=exact.stats(n,cc,R,W,N2);R=R.mean(0)
+P=pairs.Pairs(t,da=.05,nage=512,nfft=8192);Q=np.array([np.diag(q*k)+0j for q,k in zip(n.q,n.keep)])
+G,C=P.start(R,'x',om=s['Om'])
+G,C,_,i=P.solve(G,C,Q=Q,itmax=150,maxsec=600)
+print(c,i,'pairs uv',mw.uv_of(n,C[:,0]) if C is not None else None)

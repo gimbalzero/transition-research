@@ -1,0 +1,27 @@
+"""Six-corner graphs without cuts of <=2 lines: can one momentum assignment put TWO different waves d, d' each on two lines touching 4 corners?
+If yes, sum_d Phi_d (each 'each assignment once' inside Phi_d) holds it twice."""
+import itertools as I, numpy as np
+from numpy.linalg import matrix_rank as rk
+K33=[(a,b) for a in range(3) for b in range(3,6)]
+prism=[(0,1),(1,2),(0,2),(3,4),(4,5),(3,5),(0,3),(1,4),(2,5)]
+def null(A):
+    u,s,v=np.linalg.svd(A);r=(s>1e-9).sum();return v[r:]
+for nm,E in(('K33',K33),('prism',prism)):
+    B=np.zeros((6,9))
+    for i,(a,b) in enumerate(E):B[a,i]=1;B[b,i]=-1
+    mat=[m for m in I.combinations(range(9),2) if not set(E[m[0]])&set(E[m[1]])]
+    n=0;ex=None;one=0
+    for m in mat:
+        for s in(1,-1):
+            c=np.zeros(9);c[m[0]]=1;c[m[1]]=-s
+            if (abs(null(np.vstack([B,c]))).max(0)>1e-9).all():one+=1
+    for m,q in I.combinations(mat,2):
+        if set(m)&set(q):continue
+        for s,t in I.product((1,-1),(1,-1)):
+            c=np.zeros((2,9));c[0,m[0]]=1;c[0,m[1]]=-s;c[1,q[0]]=1;c[1,q[1]]=-t
+            N=null(np.vstack([B,c]))
+            if N.shape[0]<2 or not (abs(N).max(0)>1e-9).all():continue
+            # d and d' independent; no other forced coincidence with d or d'
+            if rk(N[:,[m[0],q[0]]])<2:continue
+            n+=1;ex=ex or ([E[i] for i in m],[E[i] for i in q],N.shape[0])
+    print(nm,'one wave on two lines:',one,'choices; two waves on two lines each:',n,'example',ex)

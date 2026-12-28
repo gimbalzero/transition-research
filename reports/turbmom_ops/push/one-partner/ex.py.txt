@@ -1,0 +1,113 @@
+"""Counting checks on a made-up tetrahedron: 4 real swirls, 4 trios, unlike losses and feeding.
+W_a = <N_a u_a> at order coupling^4, three ways:
+ H  exact moment hierarchy (no diagrams),
+ W  every Wick contraction of the plain perturbation series, sorted by the shape of its graph,
+ P  the closure's crossed placings (diag.py) joined to the outer line.
+All times are done exactly by summing over time orders."""
+import numpy as np, itertools as it
+from functools import lru_cache
+import diag
+rng=np.random.default_rng(1)
+n=np.array([1.,1.7,.6,2.3]);F=np.array([1.,.4,1.8,.7]);N=4
+M=np.zeros((4,4,4))                      # du_a = 1/2 M_abc u_b u_c
+for t in it.combinations(range(4),3):
+    s=rng.normal(size=3);s-=s.mean()
+    for i,a in enumerate(t):
+        b,c=[x for x in t if x!=a];M[a,b,c]=M[a,c,b]=s[i]
+nz=[(o,p,q) for o in range(4) for p in range(4) for q in range(4) if M[o,p,q]]
+# ---- H
+@lru_cache(None)
+def mom(k,al):
+    if sum(al)==0: return 1. if k==0 else 0.
+    r=0.
+    for a in range(N):
+        if al[a]>1:
+            b=list(al);b[a]-=2;r+=n[a]*F[a]*al[a]*(al[a]-1)*mom(k,tuple(b))
+        if al[a] and k:
+            for o,p,q in nz:
+                if o==a:
+                    b=list(al);b[a]-=1;b[p]+=1;b[q]+=1;r+=al[a]*.5*M[a,p,q]*mom(k-1,tuple(b))
+    return r/float(np.dot(n,al))
+def Hw(order,a):
+    r=0.
+    for o,p,q in nz:
+        if o==a:
+            al=[0]*4;al[a]+=1;al[p]+=1;al[q]+=1;r+=.5*M[a,p,q]*mom(order-1,tuple(al))
+    return r
+# ---- time orders
+def tint(nv,lines):
+    """lines (i,j,rate,causal): causal means t_i<t_j"""
+    r=0.
+    for perm in it.permutations(range(nv)):
+        pos={v:i for i,v in enumerate(perm)}
+        if any(c and pos[i]>pos[j] for i,j,_,c in lines): continue
+        v=1.
+        for k in range(1,nv):
+            v/=sum(rt for i,j,rt,_ in lines if (pos[i]<k)!=(pos[j]<k))
+        r+=v
+    return r
+# ---- W
+def wick(a):
+    """vertex 0 = N_a at time 0 (two u legs), leg 'obs' = u_a also at vertex 0; vertices 1..3 hat+two u"""
+    us=[(0,1),(0,2),(0,'obs')]+[(v,i) for v in (1,2,3) for i in (1,2)]
+    res={'K4':0.,'ladder':0.,'other':0.};count={'K4':0,'ladder':0,'other':0}
+    for tg in it.permutations(range(9),3):              # which u each hat 1,2,3 joins
+        rest=[i for i in range(9) if i not in tg]
+        def pairings(l):
+            if not l: yield [];return
+            for j in range(1,len(l)):
+                for r in pairings(l[1:j]+l[j+1:]): yield [(l[0],l[j])]+r
+        G=[(v,us[t][0],t) for v,t in zip((1,2,3),tg)]
+        if any(v==w for v,w,_ in G): continue
+        ch={v:w for v,w,_ in G}
+        if not diag.acyclic(ch): continue
+        for pr in pairings(rest):
+            if any(us[i][0]==us[j][0] for i,j in pr): continue     # a corner joined to itself: vanishes here
+            mult={}
+            for v,w,_ in G: mult[frozenset((v,w))]=mult.get(frozenset((v,w)),0)+1
+            for i,j in pr:
+                e=frozenset((us[i][0],us[j][0]));mult[e]=mult.get(e,0)+1
+            m=sorted(mult.values())
+            shape='K4' if m==[1]*6 else ('ladder' if m==[1,1,2,2] else 'other')
+            # sum over swirl labels
+            val=0.
+            for c1,c2,c3,c0 in it.product(nz,nz,nz,[z for z in nz if z[0]==a]):
+                lab={(0,1):c0[1],(0,2):c0[2],(0,'obs'):a}
+                cs={1:c1,2:c2,3:c3}
+                for v in (1,2,3): lab[(v,0)],lab[(v,1)],lab[(v,2)]=cs[v]
+                ok=all(cs[v][0]==lab[us[t]] for v,_,t in G) and all(lab[us[i]]==lab[us[j]] for i,j in pr)
+                if not ok: continue
+                w=M[c0]*M[c1]*M[c2]*M[c3];lines=[]
+                for v,u,t in G: lines.append((v,u,n[cs[v][0]],True))
+                for i,j in pr:
+                    s=lab[us[i]];w*=F[s];lines.append((us[i][0],us[j][0],n[s],False))
+                val+=w*tint(4,lines)
+            res[shape]+=val/6/8/2;count[shape]+=1
+    return res,count
+# ---- P
+V='xyzw'
+E6=[('x','y'),('x','z'),('x','w'),('y','z'),('y','w'),('z','w')]
+def placed(a,drop=None):
+    """W from the closure's crossed S and D: join the observed u_a to corner y (answer y->x for D, average for S)"""
+    r=0.
+    for kind in 'SD':
+        for num,(ch,wt) in enumerate(diag.placings(kind)):
+            if drop==(kind,num): continue
+            hats=dict(ch)
+            if kind=='D': hats['y']='x'
+            for cy,cz,cw in it.product(nz,nz,nz):
+              for cx in [c for c in nz if c[0]==a]:
+                lab={('x','y'):a,('x','z'):cx[1],('x','w'):cx[2]};w=1.
+                for v,(o,p,q) in zip('yzw',(cy,cz,cw)):
+                    hat=hats[v];r1,r2=[u for u in V if u!=v and u!=hat]
+                    lab[(v,hat)]=o;lab[(v,r1)]=p;lab[(v,r2)]=q
+                lines=[];ok=True
+                for u,v in E6:
+                    s_=lab[(u,v)]
+                    if s_!=lab[(v,u)]: ok=False;break
+                    iu,iv=V.index(u),V.index(v)
+                    if hats.get(u)==v: lines.append((iu,iv,n[s_],True))
+                    elif hats.get(v)==u: lines.append((iv,iu,n[s_],True))
+                    else: w*=F[s_];lines.append((iu,iv,n[s_],False))
+                if ok: r+=wt*w*M[cx]*M[cy]*M[cz]*M[cw]*tint(4,lines)
+    return r

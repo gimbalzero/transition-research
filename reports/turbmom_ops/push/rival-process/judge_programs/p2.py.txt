@@ -1,0 +1,61 @@
+"""Weak motion between no-slip walls y=-1..1, viscosity 1, no mean flow. Leg a (k=p+q) unstirred, legs b,c each stirred in their lowest motions.
+Exact gain G_ij = sum_mn Em En f_i f_j^* (th_i+th_j); white signs need G positive with the same diagonal."""
+import numpy as np
+from numpy.polynomial import legendre as Lg
+NQ=160; yq,wq=Lg.leggauss(NQ)
+def basis(n,shape):    # values, first, second derivative of (1-y^2)^s P_n
+    out=[]
+    for j in range(n):
+        c=np.zeros(j+1);c[j]=1; p=np.polynomial.Polynomial([1])
+        b=Lg.legmul(Lg.poly2leg([1,0,-1]) if shape==1 else Lg.poly2leg([1,0,-2,0,1]),c)
+        out.append([Lg.legval(yq,b),Lg.legval(yq,Lg.legder(b)),Lg.legval(yq,Lg.legder(b,2))])
+    return np.array(out).transpose(1,0,2)
+def modes(kx,kz,n=44,keep=20):
+    from scipy.linalg import eigh
+    k2=kx*kx+kz*kz;k=k2**.5
+    v,v1,v2=basis(n,2); s=1/np.sqrt((v*v*wq).sum(1)+(v1*v1*wq).sum(1)/k2); v,v1,v2=[s[:,None]*z for z in (v,v1,v2)]
+    ip=lambda f,g:(f*wq)@g.T
+    M=ip(v,v)+ip(v1,v1)/k2; D=(ip(v2,v2)+2*k2*ip(v1,v1)+k2*k2*ip(v,v))/k2
+    la,C=eigh(D,M); V=C.T@v;V1=C.T@v1;V2=C.T@v2
+    ml=[]
+    for i in range(keep):
+        ul=1j*V1[i]/k; dul=1j*V2[i]/k           # along the wave: i k ul + v' = 0
+        ml.append((la[i],np.array([ul*kx/k,V[i]+0j,ul*kz/k]),np.array([dul*kx/k,V1[i]+0j,dul*kz/k])))
+    for j in range(1,keep+1):
+        a=j*np.pi/2; w=np.sin(a*(yq+1));dw=a*np.cos(a*(yq+1))
+        ml.append((k2+a*a,np.array([-w*kz/k,0*w,w*kx/k])+0j,np.array([-dw*kz/k,0*w,dw*kx/k])+0j))
+    ml.sort(key=lambda z:z[0]); ml=ml[:keep]
+    return np.array([z[0] for z in ml]),np.array([z[1] for z in ml]),np.array([z[2] for z in ml])
+def nearest(G,it=4000):    # nearest positive matrix with the same diagonal, in units of the diagonal (Higham)
+    d=np.sqrt(np.diag(G).real); C=G/np.outer(d,d); Y=C.copy();dS=0
+    for _ in range(it):
+        R=Y-dS; e,U=np.linalg.eigh(R); X=(U*np.maximum(e,0))@U.conj().T; dS=X-R; Y=X.copy(); np.fill_diagonal(Y,1)
+    return Y*np.outer(d,d),C
+def run(p,q,Nst,Xe=0.,keep=12,pr=True):
+    k=(p[0]+q[0],p[1]+q[1])
+    ma,Ua,_=modes(*k,keep=keep);mb,Ub,dUb=modes(*p,keep=Nst);mc,Uc,dUc=modes(*q,keep=Nst)
+    G=0;W=0;F1=0;dis=[]
+    for m in range(Nst):
+        for n in range(Nst):
+            b,c=Ub[m],Uc[n]
+            adv=1j*(b[0]*q[0]+b[2]*q[1])*c+b[1]*dUc[n]+1j*(c[0]*p[0]+c[2]*p[1])*b+c[1]*dUb[m]
+            f=-(Ua.conj()*adv*wq).sum((1,2)); th=1/(ma+mb[m]+mc[n]+Xe); P=np.outer(f,f.conj())
+            G=G+P*(th[:,None]+th);W=W+2*P*np.sqrt(np.outer(th,th));F1=F1+P
+            q_=2*np.sqrt(np.outer(th,th))/(th[:,None]+th); w=abs(P)*(1-np.eye(keep)); dis.append((w*(1-q_)).sum()/w.sum())
+    G=(G+G.conj().T)/2; S=ma[:,None]+ma; R=G/S; Rw=W/S; B,C=nearest(G); Rb=B/S
+    e=np.linalg.eigvalsh(G); ec=np.linalg.eigvalsh(C)
+    prof=lambda R,a,b:np.einsum('iy,ij,jy->y',Ua[:,a],R,Ua[:,b].conj())
+    def off(Rx):
+        o=lambda z:z-np.diag(np.diag(z)); fro=np.linalg.norm(o(Rx-R))/np.linalg.norm(o(R))
+        en=sum(prof(R,a,a).real for a in range(3)); ex=sum(prof(Rx,a,a).real for a in range(3))
+        uv=[prof(z,0,1) for z in (R,Rx)]; m=abs(uv[0]).max()
+        near=slice(0,12); nw=(ex[near]/en[near]-1); 
+        return f'{fro:.4f} {abs(ex-en).max()/en.max():.4f} {(abs(uv[1]-uv[0]).max()/m if m>1e-14 else 0):.4f} {nw[abs(nw).argmax()]:+.3f}'
+    print(f'  p={p} q={q} stirred {Nst}x{Nst} X={Xe:g} keep={keep}: losses a {ma[0]:.1f}..{ma[4]:.1f}, b {mb[0]:.1f}, c {mc[0]:.1f}; lowest eig of gain/trace {e[0]/e.sum():+.4f}, as correlations {ec[0]:+.3f}\n      square-root rule: {off(Rw)}   nearest possible: {off(Rb)}')
+print('columns: error of cross-averages (norm), of energy at a height (max/max), of <uv> at a height (max/max), largest relative energy error next to the wall')
+for p,q in (((1.,2.),(1.5,-.5)),((3.,1.),(-2.,2.)),((.5,4.),(.5,-3.)),((6.,8.),(5.,-7.))):
+    for N in (1,3,6): run(p,q,N)
+print('more motions of a'); 
+for K in (8,16,20): run((1.,2.),(1.5,-.5),3,keep=K)
+print('exchange loss X beside viscosity')
+for X in (10.,100.,1000.): run((1.,2.),(1.5,-.5),3,Xe=X)

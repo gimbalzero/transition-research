@@ -1,0 +1,5 @@
+4 corners: kinds told apart 1 in the class 1
+6 corners: kinds told apart 2 in the class 2
+8 corners: kinds told apart 4 in the class 4
+10 corners: kinds told apart 14 in the class 14
+12 corners: kinds told apart 55 in the class 55

@@ -2403,3 +2403,35 @@ Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local 
 - **What broke, new:** the coarse net held the swirls up at 60. With 16+16 motions across, the copies die there, and so did the true flow in two runs of the judge's.
 - **What it taught.** A fate near the edge is a property of the net first. Always run the exact equations on the same net beside a closure. Finding a state by marching and by copies, and getting the same energy, is what earned the claim at 60.
 (`judge/push_walls_by_copies_audit.md`)
+
+## One partner met any number of times (Isburga, with the judge's changes, 28 December 2026)
+**Question.** If each disturber is a stranger to the others but may be met again and again, does solving the trio whole in one partner's field, each in turn, mend pairs?
+**Reasoning.** T = T(pairs) + sum_d [T^d - T(pairs)], each graph once. With N waves sharing the energy, m lines of one wave, summed over waves, weigh N^(1-m) (compare `push/endless-partners/`).
+**Outcome.** Exact for one partner. In a wide box this form turns into pairs plus the first dropped term; repeated meetings fade as 1/N on two net families. A uniform ride at V = 1 keeps 1 or .93 of the exchange depending on how many waves share it. Size 4 untested.
+**Label.** HINT, judged (`judge/push_one_partner_derivation.md`).
+**What broke.** "A wave is one stranger." Also "the partner's payment is missing": at fourth order it is there as another partner's turn, wrongly weighted.
+**What it taught.** (1) Exact: splitting a given uniform ride into parts with the same total changes nothing; for averages smooth in the wave, exchange per area has a finite limit. Ask both of every form. (2) Few-body thinking needs bodies; waves aren't. (3) Harm to a ride is much reduced on small nets with given partners by keeping the trio whole while *all* partners act. (4) At fourth order, adding turns breaks equal energies; that test finds double counting.
+
+## Is the test-field number free? (Waldburg, with the judge's changes, 28 December 2026)
+**Question.** Can the one number of a ride-blind real process come out of the equations?
+**Reasoning.** 1/theta = m + X, X = sum S_f/(m_f + r X). Any theta >= 0 has a process behind it. Frozen disturbers: r = pi² S p(0)².
+**Outcome.** Left open by the demands it meets; exact cases ask different values. Breaks weak exchange for any r: other trios' push is missing. White signs weaken cross-averages for one partner pair; summed over partners not shown, 0 to 3% on a few waves.
+**Label.** HINT, judged (`judge/push_rival_process_derivation.md`).
+**What broke.** "One number per trio's life"; "a slaved swirl is right for any strength".
+**What it taught.** (1) A proof of possible averages needs only a sign, so it can't choose a memory. (2) r hangs on how likely the disturbers leave a trio alone, which pairs don't know.
+
+## The test-field number against exact limits (Waldburg, with the judge's change, 28 December 2026)
+**Question.** Is the matched number an exact demand in disguise?
+**Reasoning.** Give each trio the strength the exact equations ask near equal energies, and divide by the helper field's.
+**Outcome.** g² from about -3 to 5 where resolved. The like-size, equal-energy match to direct interaction gives 1.069 (published 1.064), and 1 at strong loss.
+**Label.** HINT, judged with limits.
+**What broke.** "If it came from equal energies it may be exact": the case is exact, the partner in the comparison isn't.
+**What it taught.** A trio's exact strength has no sign and depends on what else is disturbed, so no positive *forgetting* rate per trio is exact. Such rules may still be useful.
+
+## A trio's memory from velocity with displacement (Ludgard, with the judge's changes, 28 December 2026)
+**Question.** Can <u xi> give three swirls their memory, in shear, without a number?
+**Reasoning.** F = <u xi> is the time integral of the average read on paths. Its own balance splits into linear motion and exchange; eta = -N_F F^-1 keeps linear motion exact and a uniform ride harmless. Rates of three legs add.
+**Outcome.** Ride exact, energies positive, stress 2.2 to 2.4 times too large in a small model flow: out by the line fixed before. Three readings of the printed rate fail too (judge).
+**Label.** PROVISIONAL, judged with limits, two hands (`judge/push_rival_displacement_derivation.md`).
+**What broke.** "Three legs forget independently, at one rate for all ages, and the answer fades like the average." Which of the three is open. And one rate mixing feeding with forgetting.
+**What it taught.** (1) No constant in print means a chosen age shape. (2) An average's memory isn't an answer's memory: fed swirls borrow their feeders'. (3) Riding rightly isn't enough: in this flow pairs, which don't ride, are far nearer without ride.

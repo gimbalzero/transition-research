@@ -1,0 +1,22 @@
+"""DIAGNOSIS ONLY (no form uses it): which assumption broke? Closure's own eta against the exact flow's; then R marched with the exact flow's eta put in."""
+import mw,rd,numpy as np
+import sys
+for name,ex in (('S',-.81043),('U0',-.69766)):
+    n,cc=mw.cell(name[0],4)
+    if name=='U0': n.q[:]=0
+    r=rd.Rd(n,cc);K=r.K;z=np.load('st_%s_0.npz'%name);S=[z[k] for k in 'RFXY'];r.rhs(S)
+    st=lambda R,F,et:'F time %.3f  eta trace/3 (energy mean) %.3f  range %.3f..%.3f'%(np.trace(F@r.J[:K],axis1=1,axis2=2).real.sum()/np.trace(R,axis1=1,axis2=2).real.sum(),(np.trace(et,axis1=1,axis2=2).real/3*np.trace(R,axis1=1,axis2=2).real).sum()/np.trace(R,axis1=1,axis2=2).real.sum(),np.linalg.eigvals(et).real.min(),np.linalg.eigvals(et).real.max())
+    print(name,'closure :',st(S[0][:K],S[1][:K],r.et[:K]),flush=True)
+    A=[np.load('exF_%s_%d.npz'%(name[0],s)) for s in (1,2)];R,F,N=[sum(a[k] for a in A)/2 for k in 'RFN']
+    pad=lambda q:np.concatenate([q,np.zeros((1,)+q.shape[1:])]);et=r.eta(pad(F),pad(N))
+    print(name,'exact   :',st(R,F,et[:K]),'uv %.4f'%mw.uv_of(n,R),flush=True)
+    # closure's N_F from exact R,F with exact eta: frozen R,F,eta, march X,Y
+    r.eta=lambda F_,N_:et
+    Q=[pad(R),pad(F),0*S[2],0*S[3]]
+    for i in range(1000):
+        Q=r.step(Q,.04);Q[0]=pad(R);Q[1]=pad(F)
+    Nc=r.NF(Q[3])[:K];W=r.W(Q[2]);P=lambda W:2*np.real(np.sum(r.n.uv*(W+W.conj().transpose(0,2,1))))
+    print(name,'exact R, F, eta put in: N_F of closure on exact N_F: share %.3f miss %.3f'%(np.vdot(N,Nc).real/np.vdot(N,N).real,np.linalg.norm(Nc-N)/np.linalg.norm(N)))
+    lin=n.L@R;lin=lin+lin.conj().transpose(0,2,1)+r.Q[:K];We=-lin;Wc=W+W.conj().transpose(0,2,1)
+    print(name,'   exchange on R: share %.3f miss %.3f'%(np.vdot(We,Wc).real/np.vdot(We,We).real,np.linalg.norm(Wc-We)/np.linalg.norm(We)),flush=True)
+    S2,H,w=r.march(r.start(np.tile(.36*np.eye(3,dtype=complex),(K,1,1))),.04,120.,40.,tag=name+' R marched with the exact eta')

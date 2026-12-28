@@ -1,0 +1,63 @@
+"""Net 2: three passengers in one frozen Gaussian speed v(x)=sum_d z_d e^{idx}+cc, waves 1/M apart, |k|<=K:
+du_k=-nu u_k - i sum_d v_d (k-d/2) u_{k-d}  (keeps energy). Fed at every trio y with s(k)s(p)s(q), s=exp(-k^2/2). Read trio (1,.6,-1.6)->nearest net waves.
+exact by draws; pairs; one partner whole, each in turn; its large-net limit (each partner's energy times eps, divided by eps)."""
+import os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np,sys
+nu=1.;K=3.
+def setup(M):
+    j=np.arange(-int(K*M),int(K*M)+1);kk=j/M;d=np.arange(M//4,M//2+1);x=(M,int(round(.6*M)));x=x+(-x[0]-x[1],)
+    return j,kk,d,[a+int(K*M) for a in x]
+def H(kk,M,ds,zs):
+    n=len(kk);A=np.zeros((n,n),complex)
+    for d,z in zip(ds,zs):
+        i=np.arange(d,n);A[i,i-d]+=z*(kk[i]-d/M/2);A[i-d,i]+=np.conj(z)*(kk[i]-d/M/2)
+    return A
+def join(R,s,n):          # R[3][...,n] rows; sum over y1,y2,y3=0-sum of product s
+    a,b,c=[r*s for r in R];L=2**int(np.ceil(np.log2(3*n)))
+    f=np.fft.fft(a,L)*np.fft.fft(b,L);ab=np.fft.ifft(f)                      # index i1+i2, need i1+i2+i3=3*o
+    o=(n-1)//2;i3=np.arange(n);return (ab[...,3*o-i3]*c).sum(-1)
+def exact(M,V,nd,seed,h=.1,T=8.):
+    j,kk,ds,x=setup(M);n=len(j);s=np.exp(-kk**2/2);N=len(ds);t=np.arange(int(T/h)+1)*h;w=np.full(len(t),h);w[0]/=2;w[-1]/=2;w=w*np.exp(-3*nu*t)
+    # end correction: Simpson
+    w=np.ones(len(t))*2;w[1::2]=4;w[0]=w[-1]=1;w=w*h/3*np.exp(-3*nu*t)
+    r=np.random.default_rng(seed);o=[]
+    for _ in range(nd):
+        z=(r.normal(size=N)+1j*r.normal(size=N))/2**.5*(V*V/2/N)**.5
+        e,Q=np.linalg.eigh(H(kk,M,ds,z));ph=np.exp(-1j*np.outer(t,e))
+        R=[(ph*Q[a])@Q.conj().T for a in x];o.append((w*join(R,s,n)).sum().real)
+    o=np.array(o);return o.mean(),o.std(ddof=1)/nd**.5
+def form(M,V,eps=1.,h=.05,NF=2048,nq=14):
+    j,kk,ds,x=setup(M);n=len(j);s=np.exp(-kk**2/2);N=len(ds);E=V*V/2/N;z=(nu-1j*2*np.pi*np.fft.fftfreq(NF,h))[:,None]
+    Gam=lambda ds_,G,E_:sum(E_*np.concatenate([np.zeros((NF,d)),(kk[d:]-d/M/2)**2*G[:,:n-d]],1)+E_*np.concatenate([(kk[d:]-d/M/2)**2*G[:,d:],np.zeros((NF,d))],1) for d in ds_)
+    G=1/z*np.ones(n)
+    for it in range(3000):
+        Gn=1/(z+Gam(ds,G,E));c=abs(Gn-G).max();G=(G+Gn)/2
+        if c<1e-11: break
+    t=np.arange(NF//2)*h;w=np.ones(len(t))*2;w[1::2]=4;w[0]=1;w=w*h/3
+    inv=lambda F:(np.fft.fft(F,axis=0)/(NF*h))[:NF//2]
+    rt=np.exp(-nu*t)[:,None]
+    def T(ch,Gm):                                  # rows of three legs as [w,n]
+        R=[]
+        for a,g in zip(x,Gm):
+            F=g.copy();F[:,a]-=1/z[:,0];r=inv(F);r[:,a]+=rt[:,0];R.append(r)
+        return (w*join(R,s,n)).sum().real
+    full=T(None,[np.where(np.arange(n)==a,G,0) for a in x])
+    xq,wq=np.polynomial.laguerre.laggauss(nq);tot=full;S=Gam(ds,G,E);parts=[]
+    for d in ds:
+        med=z+S-eps*Gam([d],G,E);m=0
+        for u,wu in zip(xq,wq):
+            h1=H(kk,M,[d],[(eps*E*u)**.5]);rows=[]
+            for a in x:
+                ch=np.arange(a%d,n,d);A=1j*h1[np.ix_(ch,ch)][None]+np.einsum('wi,ij->wij',med[:,ch],np.eye(len(ch)))
+                e=np.zeros((len(ch),1),complex);e[list(ch).index(a)]=1
+                y=np.linalg.solve(A.transpose(0,2,1),np.broadcast_to(e,(NF,)+e.shape))[:,:,0];F=np.zeros((NF,n),complex);F[:,ch]=y;rows.append(F)
+            m+=wu*T(None,rows)
+        parts.append((m-full)/eps)
+    return full,full+sum(parts)
+if __name__=='__main__':
+    V=float(sys.argv[1])
+    for M in (4,8,16,32):
+        j,kk,ds,x=setup(M);T0=np.exp(-(kk[x]**2).sum()/2)/3
+        e,se=exact(M,V,{4:6000,8:6000,16:4000,32:1500}[M],7+M);p,f=form(M,V);_,l=form(M,V,eps=.01)
+        print(f"V {V} box {M} partners {len(ds)}: exact {e/T0:.4f} +- {se/T0:.4f} | pairs {p/T0:.4f} | form {f/T0:.4f} | limit form {l/T0:.4f} | form-limit {(f-l)/T0:+.4f}",flush=True)

@@ -1,0 +1,14 @@
+(1) frozen disturbers, rms rate 1: r wanted by exact answer at loss m
+   m                  30       10        3        1      0.3      0.1     0.03
+   one Gaussian rate      1.9978   1.9816   1.8804   1.7220   1.6219   1.5883   1.5761   <l^4>-1 = 2.0000
+   2x2 matrix             1.2490   1.2417   1.1846   1.0472   0.9030   0.8314   0.8001   <l^4>-1 = 1.2500
+   endless                1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   <l^4>-1 = 1.0000
+   even spread            0.8000   0.8002   0.8021   0.8090   0.8171   0.8206   0.8219   <l^4>-1 = 0.8000
+   two values             0.0000   0.0000  -0.0000   0.0000  -0.0000   0.0000   0.0000   <l^4>-1 = 0.0000
+   three swirls turned    1.4997   1.4978   1.4981   1.7336   4.5258  27.1067 280.1331   <l^4>-1 = 1.5000
+(2) exact limit of the direct-interaction theory: random couplings, endless copies, equal energies, no loss
+   couplings (1, -0.5, -0.5)  r = S theta^2: 0.6689 0.6688 0.6689  (h .02, .01, twice the last age)
+   couplings (1, -0.8, -0.2)  r = S theta^2: 0.9838 0.9837 0.9838  (h .02, .01, twice the last age)
+   couplings (1, -0.95, -0.05)  r = S theta^2: 1.3092 1.3091 1.3110  (h .02, .01, twice the last age)
+   couplings (1, -1, 0)  r = S theta^2: 1.4409 1.4408 1.4411  (h .02, .01, twice the last age)
+   three equal rates: 1.5558 1.5556 (round shell; not a trio with zero sum, by symmetry of many shapes)

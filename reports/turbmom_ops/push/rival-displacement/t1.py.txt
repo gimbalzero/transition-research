@@ -1,0 +1,18 @@
+import mw,rd,numpy as np,time
+n,cc=mw.cell('S',4);s=rd.Rd(n,cc,Vx2=4.,Vz2=4.);print('trios',len(s.T),'Y',len(s.Yl),'z0',s.z0)
+# coupling checks against random fields: energy & exchange
+rng=np.random.default_rng(1)
+# draws check of all bilinear maps: <n_k xi*> etc by one random draw
+K=s.K;u=np.zeros((s.N,3),complex);x=np.zeros((s.N,5),complex)
+u[:K]=rng.normal(size=(K,3))+1j*rng.normal(size=(K,3));u[K:2*K]=u[:K].conj();x[:K]=rng.normal(size=(K,5))+1j*rng.normal(size=(K,5));x[K:2*K]=x[:K].conj();u[-1,:2]=[1.3,-.4];x[-1]=[.3,0,.7,0,0]
+nl=np.zeros_like(u);m=np.zeros_like(x)
+for (k,p,q),A in s.A.items(): nl[k]+=np.einsum('abc,b,c',A,u[p],u[q])
+for (k,p,q),Z in s.Z.items(): m[k]+=np.einsum('jbl,b,l',Z,u[p],x[q])
+print('energy leak draw',np.vdot(u,nl).real, 'nl max',abs(nl).max())
+X=np.einsum('ta,tb,tc->tabc',u[s.T[:,0]],u[s.T[:,1]],u[s.T[:,2]]);Y=np.einsum('ta,tb,tc->tabc',u[s.Yl[:,0]],u[s.Yl[:,1]],x[s.Yl[:,2]])
+print('W',abs(s.W(X)-np.einsum('ka,kb->kab',nl[:K],u[:K].conj())).max())
+ix=list(range(K))+[2*K]
+print('NF',abs(s.NF(Y)-np.einsum('ka,kj->kaj',nl[ix],x[ix].conj())-np.einsum('ka,kj->kaj',u[ix],m[ix].conj())).max(axis=(1,2)).max())
+t=time.time();S=s.start(np.tile(np.eye(3)*.1,(K,1,1)).astype(complex))
+for i in range(50): S=s.step(S,.02)
+print('time/step',(time.time()-t)/50)

@@ -1,0 +1,166 @@
+"""Route 7 (rival-displacement/page.md): R=<uu>, F=<u xi>, X=<uuu>, Y=<uu xi> marched in time. Ludgard.
+Signed waves 0..2K-1 as in mw.Tri, plus wave 2K = the ride (k=0; u = two uniform modes, given variance, no loss, no answer).
+xi modes per wave (5): x:{1,c}, z:{1,c}, y:{s}, c=sqrt2 cos y, s=sqrt2 sin y, in fixed axes, scaled to unit mean square."""
+import mw, numpy as np
+from build import Y as YY, WT
+c_=np.sqrt(2)*np.cos(YY);s_=np.sqrt(2)*np.sin(YY);o_=np.ones(16)
+H=np.zeros((5,3,16));H[0,0]=o_;H[1,0]=c_;H[2,2]=o_;H[3,2]=c_;H[4,1]=s_
+dH=np.zeros((5,3,16));dH[1,0]=-np.sqrt(2)*np.sin(YY);dH[3,2]=dH[1,0];dH[4,1]=np.sqrt(2)*np.cos(YY)
+ein=np.einsum
+class Rd:
+    def __init__(s,n,cc,eps=1.,Vx2=0.,Vz2=0.,c=1.,ridelegs=False,sweep=0.):
+        """eps scales couplings; c the weight of the losses; sweep: must-fail control, k^2V^2/|eta| added to each leg's loss"""
+        s.n=n;s.cc=cc;s.c=c;s.sweep=sweep;t=mw.Tri(n);K=s.K=t.K;s.t=t;N=2*K+1;s.N=N
+        s.kv=np.array([(a*n.al,g*n.ga) for a,g in t.sig]+[(0.,0.)])
+        s.neg=np.array([t.neg(w) for w in range(2*K)]+[2*K])
+        Fm=np.zeros((N,3,3,16),complex)
+        for w in range(2*K): Fm[w]=n.F[w]
+        for w in range(2*K):                        # swirls not kept (slow streak): no shape
+            Fm[w]*=n.keep[w%K][:,None,None]
+        Fm[2*K,0,0]=1;Fm[2*K,1,2]=1;s.Fm=Fm
+        L=np.zeros((N,3,3),complex);Lc=np.zeros((N,5,5),complex);J=np.zeros((N,5,3),complex)
+        U=cc['S']*(YY-np.pi/2);HH=ein('y,jcy,lcy,y->jl',WT,H,H,U)
+        for w in range(2*K):
+            L[w]=n.L[w] if w<K else n.L[w-K].conj()
+            Lc[w]=-1j*s.kv[w,0]*HH
+        for w in range(N): J[w]=ein('y,jcy,acy->ja',WT,H,Fm[w])
+        s.L,s.Lc,s.J=L,Lc,J
+        s.dead=np.array([[not n.keep[w%K][i] for i in range(3)] for w in range(2*K)]+[[False,False,True]])
+        # couplings
+        A={kk:eps*v for kk,v in t.A.items()}
+        for w in range(2*K):                        # carrying by the ride: -(i k.V) on every swirl, both orders halved
+            B=np.zeros((3,3,3),complex)
+            for m,ax in ((0,0),(1,1)): B[:,m,:]=-1j*s.kv[w,ax]*np.diag((~s.dead[w]).astype(float))/2
+            A[(w,2*K,w)]=eps*B;A[(w,w,2*K)]=eps*B.transpose(0,2,1)
+        pairs=list(A)
+        # pushes of the ride itself: zero exactly (mean over the box of -div(u u)); left out
+        Zk={}
+        for (k,p,q) in list(pairs)+[(2*K,w,s.neg[w]) for w in range(2*K)]:
+            g=1j*(s.kv[q,0]*Fm[p][:,0]+s.kv[q,1]*Fm[p][:,2])
+            Zk[(k,p,q)]=-eps*(ein('y,jcy,by,lcy->jbl',WT,H,g,H)+ein('y,jcy,by,lcy->jbl',WT,H,Fm[p][:,1],dH))
+        for w in range(2*K):                       # wave 0 as target: only its uniform modes
+            z=Zk[(2*K,w,s.neg[w])];s.z0=max(getattr(s,'z0',0),abs(z[[0,2]]).max());z[:]=0
+        s.A,s.Z=A,Zk
+        T=set()
+        for (k,p,q) in A: T.add(tuple(sorted((int(s.neg[k]),p,q))))
+        s.T=np.array(sorted(T));T=s.T;nT=len(T);idx={tuple(x):i for i,x in enumerate(T)}
+        z3=np.zeros((3,3,3),complex);z5=np.zeros((5,3,5),complex)
+        gA=lambda k,p,q:A.get((k,p,q),z3)
+        gZ=lambda k,p,q:Zk.get((k,p,q),z5)
+        ng=s.neg
+        s.A1=np.array([gA(a,ng[b],ng[c]) for a,b,c in T]);s.A2=np.array([gA(b,ng[a],ng[c]) for a,b,c in T]);s.A3=np.array([gA(c,ng[a],ng[b]) for a,b,c in T])
+        # Y(a,b|c): c each distinct member of each trio
+        Yl=[];tx=[];pm=[]
+        for i,(a,b,c) in enumerate(T):
+            seen=set()
+            for l in range(3):
+                x=(a,b,c)[l]
+                if x in seen: continue
+                seen.add(x);m,r=[j for j in range(3) if j!=l];Yl.append(((a,b,c)[m],(a,b,c)[r],x));tx.append(i);pm.append(l)
+        s.Yl=np.array(Yl);s.tx=np.array(tx);s.pm=np.array(pm)
+        s.B1=np.array([gA(a,ng[b],ng[c]) for a,b,c in Yl]);s.B2=np.array([gA(b,ng[a],ng[c]) for a,b,c in Yl])
+        s.Z1=np.array([gZ(c,ng[a],ng[b]) for a,b,c in Yl]);s.Z2=np.array([gZ(c,ng[b],ng[a]) for a,b,c in Yl])
+        # exchange on R: for half waves k, trio containing k... W_k = sum f A_k(-m,-n) X*
+        r=[]
+        for i,t3 in enumerate(T):
+            seen=set()
+            for l in range(3):
+                k=t3[l]
+                if k in seen: continue
+                seen.add(k)
+                if k>=K: continue
+                m,rr=[j for j in range(3) if j!=l];f=1. if t3[m]==t3[rr] else 2.
+                r.append((k,i,l,f,gA(k,ng[t3[m]],ng[t3[rr]])))
+        s.wk=np.array([x[0] for x in r]);s.wi=np.array([x[1] for x in r]);s.wl=np.array([x[2] for x in r]);s.wA=np.array([x[3]*x[4] for x in r])
+        # N_F(1): <n_k xi_-k>: k = -c, A_k(a,b) Y(a,b|c)
+        e=[(ng[c],i,(1. if a==b else 2.)*gA(ng[c],a,b)) for i,(a,b,c) in enumerate(Yl)]
+        e=[x for x in e if x[0]<K or x[0]==2*K]
+        s.fk=np.array([x[0] for x in e]);s.fi=np.array([x[1] for x in e]);s.fA=np.array([x[2] for x in e])
+        # N_F(2): <u_k m_k^*>: Y(k,b|c): p=-b,q=-c, conj Z_k(p,q); k in either velocity place
+        e=[]
+        for i,(a,b,c) in enumerate(Yl):
+            for sw,(k,o) in enumerate(((a,b),(b,a))):
+                if sw and a==b: continue
+                if k<K or k==2*K: e.append((k,i,sw,gZ(k,ng[o],ng[c]).conj()))
+        s.gk=np.array([x[0] for x in e]);s.gi=np.array([x[1] for x in e]);s.gs=np.array([x[2] for x in e]);s.gZ=np.array([x[3] for x in e])
+        s.Q=np.zeros((N,3,3),complex)
+        for w in range(2*K): s.Q[w]=np.diag(n.q[w%K]*n.keep[w%K])
+        s.V=np.diag([Vx2,Vz2,0.]);s.k2V=Vx2*s.kv[:,0]**2+Vz2*s.kv[:,1]**2
+    def full(s,h):
+        """half waves + ride -> all signed"""
+        K=s.K;return np.concatenate([h[:K],h[:K].conj(),h[K:K+1]])
+    def eta(s,F,NF):
+        """F, NF for K half waves + ride"""
+        K=s.K;ix=list(range(K))+[2*K];Js=s.J[ix].conj()                 # F J with J: xi->u part;  (F J)_ab=<u_a (J^H xi)_b^*> = F J
+        FJ=ein('kaj,kjb->kab',F,s.J[ix]);NJ=ein('kaj,kjb->kab',NF,s.J[ix]);d=s.dead[ix]
+        for i in range(3): FJ[:,i,i]+=d[:,i]
+        if not s.V.any(): FJ[K]=np.eye(3)
+        elif s.V.any():
+            for i in range(2):
+                if s.V[i,i]==0: FJ[K,i,i]=1
+        s.cond=np.linalg.cond(FJ).max()
+        return -np.linalg.solve(FJ.transpose(0,2,1),NJ.transpose(0,2,1)).transpose(0,2,1)
+    def NF(s,Y):
+        o=np.zeros((s.N,3,5),complex)
+        np.add.at(o,s.fk,(s.fA.reshape(-1,3,9)@Y[s.fi].reshape(-1,9,5)))
+        y=Y[s.gi];y=np.where((s.gs==1)[:,None,None,None],y.transpose(0,2,1,3),y)
+        np.add.at(o,s.gk,y.reshape(-1,3,15)@s.gZ.reshape(-1,5,15).transpose(0,2,1))
+        return o[list(range(s.K))+[2*s.K]]
+    def W(s,X):
+        o=np.zeros((s.K,3,3),complex);x=X[s.wi]
+        x=np.where((s.wl==1)[:,None,None,None],x.transpose(0,2,1,3),np.where((s.wl==2)[:,None,None,None],x.transpose(0,3,1,2),x))
+        np.add.at(o,s.wk,s.wA.reshape(-1,3,9)@x.conj().reshape(-1,3,9).transpose(0,2,1));return o
+    def pushX(s,R):
+        a,b,c=s.T.T
+        # 2[ A1 a,b'c' R2[b,b'] R3[c,c'] + ...]
+        t1=ein('tamn,tbm->tabn',s.A1,R[b]);t1=ein('tabn,tcn->tabc',t1,R[c])
+        t2=ein('tbmn,tam->tabn',s.A2,R[a]);t2=ein('tabn,tcn->tabc',t2,R[c])
+        t3=ein('tcmn,tam->tacn',s.A3,R[a]);t3=ein('tacn,tbn->tabc',t3,R[b])
+        return 2*(t1+t2+t3)
+    def pushY(s,R,F):
+        a,b,c=s.Yl.T;Fc=F[s.neg[c]]
+        t1=ein('tbm,tamn->tabn',R[b],s.B1);t2=ein('tam,tbmn->tabn',R[a],s.B2)
+        t=2*ein('tabn,tnl->tabl',t1+t2,Fc)
+        u=ein('tam,tlmr->talr',R[a],s.Z1);t+=ein('talr,tbr->tabl',u,F[b])
+        u=ein('tbm,tlmr->tblr',R[b],s.Z2);t+=ein('tblr,tar->tabl',u,F[a])
+        return t
+    def rhs(s,S):
+        R,F,X,Y=S;K=s.K;ix=list(range(K))+[2*K]
+        Rf=s.full(R);Ff=s.full(F);N=s.NF(Y);et=s.eta(F,N);s.et=et;s.N0=abs(N[K]).max()
+        lo=et.copy()
+        if s.sweep: lo=lo+(s.sweep*s.k2V[ix]/np.maximum(np.real(np.trace(et,axis1=1,axis2=2))/3,.1))[:,None,None]*np.eye(3)
+        M=s.L-s.c*s.full(lo)
+        LR=s.L[ix]@R;w=s.W(X)
+        dR=LR+LR.conj().transpose(0,2,1)+s.Q[ix];dR[:K]+=w+w.conj().transpose(0,2,1)
+        dF=s.L[ix]@F+F@s.Lc[ix].conj().transpose(0,2,1)+R@s.J[ix].conj().transpose(0,2,1)+N
+        a,b,c=s.T.T;n=len(X)
+        l=lambda M3,X:(M3@X.reshape(len(X),3,-1)).reshape(X.shape)
+        dX=l(M[a],X)+l(M[b],X.transpose(0,2,1,3)).transpose(0,2,1,3)+X@M[c].transpose(0,2,1)[:,None]+s.pushX(Rf)
+        a,b,c=s.Yl.T;x=X[s.tx]
+        x=np.where((s.pm==0)[:,None,None,None],x.transpose(0,2,3,1),np.where((s.pm==1)[:,None,None,None],x.transpose(0,1,3,2),x))
+        dY=l(M[a],Y)+l(M[b],Y.transpose(0,2,1,3)).transpose(0,2,1,3)+Y@s.Lc[c].transpose(0,2,1)[:,None]+x@s.J[c].transpose(0,2,1)[:,None]+s.pushY(Rf,Ff)
+        return dR,dF,dX,dY
+    def start(s,R,t0=1e-3):
+        K=s.K;ix=list(range(K))+[2*K]
+        R=np.concatenate([R,s.V[None].astype(complex)]);F=t0*R@s.J[ix].conj().transpose(0,2,1)
+        return [R,F,np.zeros((len(s.T),3,3,3),complex),np.zeros((len(s.Yl),3,3,5),complex)]
+    def step(s,S,h):
+        a=lambda S,k,f:[x+f*y for x,y in zip(S,k)]
+        k1=s.rhs(S);k2=s.rhs(a(S,k1,h/2));k3=s.rhs(a(S,k2,h/2));k4=s.rhs(a(S,k3,h))
+        return [x+h/6*(p+2*q+2*r+t) for x,p,q,r,t in zip(S,k1,k2,k3,k4)]
+    def obs(s,S):
+        K=s.K;R=S[0][:K];w=s.W(S[2]);E=mw.E_of(R).sum();ev=[np.linalg.eigvalsh((r+r.conj().T)/2) for r in R]
+        live=[e[s.dead[k].sum():] if s.dead[k].any() else e for k,e in enumerate(ev)]
+        return dict(uv=mw.uv_of(s.n,R),E=E,leak=2*np.trace(w,axis1=1,axis2=2).real.sum(),mn=min(e.min() for e in live)/max(e.max() for e in ev),eta=np.real(np.linalg.eigvals(s.et[:K])),cond=s.cond,N0=s.N0)
+    def march(s,S,h,Tend,every=10.,log=print,tag=''):
+        t=0.;worst=(9,0);hist=[];n=int(round(Tend/h));e=int(round(every/h));mxc=0
+        for i in range(n):
+            S=s.step(S,h);t=(i+1)*h
+            if not np.isfinite(S[0]).all() or abs(S[0]).max()>1e6: log(tag,'BLEW UP t=%.2f'%t,'worst min-eig %.3e at %.2f'%worst);return S,hist,worst
+            ev=np.linalg.eigvalsh(S[0][:s.K]);m=ev.min()/ev.max()
+            if m<worst[0]: worst=(m,t)
+            mxc=max(mxc,s.cond)
+            if (i+1)%e==0:
+                o=s.obs(S);hist.append((t,o['uv'],o['E']))
+                log(tag,'t %6.1f uv %+.5f E %.4f leak %.1e mineig/max %+.2e eta(real) %.3f..%.3f cond(F) %.1e max %.1e ride N_F %.1e'%(t,o['uv'],o['E'],o['leak'],m,o['eta'].min(),o['eta'].max(),o['cond'],mxc,o['N0']));mxc=0
+        log(tag,'worst min-eig/max %.3e at t=%.2f'%worst);return S,hist,worst

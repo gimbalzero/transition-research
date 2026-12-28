@@ -1,0 +1,15 @@
+"""Exact R, F from fresh draws (ex1.py steady S 1) put into own closure (own.py): exchange against exact as a function of the weight c on the losses, and with leg rates replaced."""
+import sys; sys.argv=['x','S','exF_S_1.npz']
+exec(open('own.py').read().split("if __name__")[0])
+H=lambda M:M.conj().transpose(0,2,1); nz=np.linalg.norm
+N=full(z['N']); FJi=np.linalg.inv(F@J); eta=-(N@J)@FJi
+lin=L@R+R@H(L)+q0*np.eye(3); ex=-lin
+print('exact state: stress',2*sum((np.einsum('ay,by,y->ab',f[i][:,0],f[i][:,1].conj(),w)*R[i]).sum().real for i in range(K)))
+def rep(nm,**k):
+    a,nf=close(R,F,**k); a=a+H(a); s=lambda x,y:np.vdot(y,x).real/np.vdot(y,y).real
+    dr=np.array([np.trace(a[i]).real for i in range(K)]); de=np.array([np.trace(ex[i]).real for i in range(K)])
+    print(f'  {nm}: exchange share {s(a,ex):.3f} miss {nz(a-ex)/nz(ex):.3f}; energy handed over (sum of sizes) {abs(dr).sum()/abs(de).sum():.3f}; N_F share {s(nf,N):.3f}')
+for c in (1,.8,.7,.57735,.5,.4,.3): rep(f'c = {c:.3f}',eta=c*eta)
+rep('R/F alone in place of L-eta',rate=-R@FJi)
+t=np.trace(eta,axis1=1,axis2=2).real/3
+rep('eta as one number a wave',eta=t[:,None,None]*np.eye(3)+0j)

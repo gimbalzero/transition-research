@@ -1,0 +1,11 @@
+"""number.py's strengths, other seeds and more points (same formulas: a rerun, not a second derivation)"""
+import sys;sys.path.insert(0,'n');import numpy as np,number as nb
+D=[('k^2',lambda q:q**2),('1/k',lambda q:1/q)]
+for Kc,sh,s in ((2.,(1,1,.5),(1,-1,1)),(2.,(1,1.3,.7),(1,1,-1)),(2.,(1,1.3,.7),(1,1,1)),(4.,(1,1,.5),(1,-1,1))):
+    k=nb.trio(*sh)
+    for nm,dl in D:
+        o=[]
+        for seed in (11,12,13):
+            rng=np.random.default_rng(seed);N=12000;x=rng.normal(size=(N,3));d=x/nb.nrm(x)[:,None]*(Kc*rng.uniform(size=N)**(1/3))[:,None]
+            w,_=nb.strengths(k,s,dl,Kc,d);o.append(w.mean()/nb.helper(k,Kc,d).mean())
+        print(Kc,sh,s,nm,*[f'{z:.3f}' for z in o],flush=True)

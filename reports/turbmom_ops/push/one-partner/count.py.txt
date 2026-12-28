@@ -1,0 +1,7 @@
+"""Counts at Re_tau 180, 1e9 operations a second; NOT floors, one way of summing each."""
+h=3.6e12;W=224;P=150**2;Y=64;w=48;om=24;r=10
+print(f"pairs, judged: .4 to 1 core h a round; line 30")
+m=8*(2*Y)**3                                  # complex product of 2-component height matrices
+a=W*W*om*w*r*m*4;print(f"limit form, products first: once-disturbed legs on {W}x{W} waves, {om}x{w} frequencies, {r} shapes per partner, 4 types: {a/h:.1e} core h a round")
+f=W*om*r*w*Y*Y*(3*5*P*15)*16*4;print(f"   then the partner sums by fast transforms on 150x150 waves, 16 components, 4 types: {f/h:.1e} core h a round")
+one=3*3*60*Y**3*8*9;print(f"one partner whole, one sample (page 4's count): {one:.1e} operations, {20*h/(one/1e9*1e9):.0f} samples in 20 h")

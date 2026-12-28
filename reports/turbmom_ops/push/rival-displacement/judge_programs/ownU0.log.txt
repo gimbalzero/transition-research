@@ -1,0 +1,3 @@
+st_U0_0_.05_180.npz waves 20  stress of state -1.6361598668261366
+  own exchange against own linear part: residual 0.00019467550595716137 ; own N_F against F balance: residual 3.0686325019183155e-05 ; energy sum 3.3306690738754696e-16
+  identity  -R(FJ)^-1 = (L-eta) + F Lc^H J (FJ)^-1 : miss 1.476430055780065e-15  size of the carrying part 0.46919904783431476

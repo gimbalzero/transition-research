@@ -1,0 +1,18 @@
+"""Checks of net2: (a) ONE partner wave only: the form must equal the exact answer, strain included, to all orders;
+(b) steps; (c) unweighted rebooking 'product of turns' in the large-net limit."""
+import net2,numpy as np
+base=net2.setup
+def one(M):
+    j,kk,ds,x=base(M);return j,kk,np.array([M//4 if M>4 else 2]),x
+net2.setup=one
+for V in (1.,2.):
+    M=4;j,kk,ds,x=one(M);T0=np.exp(-(kk[x]**2).sum()/2)/3
+    e,se=net2.exact(M,V,20000,3);e2,_=net2.exact(M,V,20000,3,h=.05)
+    p,f=net2.form(M,V,nq=24);p2,f2=net2.form(M,V,h=.025,NF=4096,nq=24)
+    print(f"one partner, V {V}: exact {e/T0:.4f} +- {se/T0:.4f} (half step {e2/T0:.4f}) | pairs {p/T0:.4f} | form {f/T0:.4f} (half step {f2/T0:.4f})",flush=True)
+net2.setup=base
+M=8;V=1.;j,kk,ds,x=base(M);T0=np.exp(-(kk[x]**2).sum()/2)/3
+p,f=net2.form(M,V,h=.025,NF=4096,nq=20);print(f"three partners, V 1, half step, finer average: pairs {p/T0:.4f} form {f/T0:.4f} (full step .7611, .9601)")
+import net1
+for V in (.25,.5,1.,2.):
+    p,o,l=net1.run(V);print(f"uniform ride V {V}: turns multiplied, limit of many partners {p*np.exp((l-p)/p):.4f}; added {l:.4f}; exact 1")

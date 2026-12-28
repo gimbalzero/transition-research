@@ -1,0 +1,10 @@
+exact state: stress -0.8010309557747357
+  c = 1.000: exchange share 0.573 miss 0.474; energy handed over (sum of sizes) 0.618; N_F share 0.676
+  c = 0.800: exchange share 0.716 miss 0.363; energy handed over (sum of sizes) 0.781; N_F share 0.836
+  c = 0.700: exchange share 0.815 miss 0.302; energy handed over (sum of sizes) 0.895; N_F share 0.945
+  c = 0.577: exchange share 0.973 miss 0.258; energy handed over (sum of sizes) 1.082; N_F share 1.119
+  c = 0.500: exchange share 1.102 miss 0.293; energy handed over (sum of sizes) 1.239; N_F share 1.261
+  c = 0.400: exchange share 1.317 miss 0.454; energy handed over (sum of sizes) 1.520; N_F share 1.503
+  c = 0.300: exchange share 1.607 miss 0.763; energy handed over (sum of sizes) 1.938; N_F share 1.855
+  R/F alone in place of L-eta: exchange share 0.509 miss 0.565; energy handed over (sum of sizes) 0.585; N_F share 0.599
+  eta as one number a wave: exchange share 0.566 miss 0.441; energy handed over (sum of sizes) 0.574; N_F share 0.786

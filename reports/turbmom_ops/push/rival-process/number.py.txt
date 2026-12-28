@@ -1,0 +1,123 @@
+"""Does an exact limit fix the test-field number g, and alike for every trio? Lines written and pushed before the first run.
+Run: cp number.py.txt number.py; python number.py A | check | 2 a | 2 b | 4 a | 4 b | self SEED | point (parts, logs joined).
+Sampling cut from 60000 to 8000 points after a first run was stopped for time, with only (A) seen.
+Helper field v (advected by u without pressure, only solenoidal <-> compressive exchange kept), by hand: a solenoidal leg k loses at first
+slope  g^2 sum_q (1/2) k^2 (1-y^2)(1-z^2) U_q,  y=cos(k,q), z=cos(k,p), p=k-q; a compressive one twice that.
+(A) Like-size waves, equal energies, no loss, direct interaction: G' = -b int G^2(s) G(t-s) ds, b=3/8 k^2 U (a=9/32 for the helper field).
+    Helper field settled: eta = g^2 a/(4 eta), theta = 1/(3 eta). Same theta: g = (2/3) sqrt(b/a)/int G^3 (in units of b).
+    LINE: within 2% of 1.064 = "this case reproduces the published number"; that is a match to a closure, no exact limit.
+(B) Exact: energies 1+eps*delta(|k|) in a ball |k|<Kc, first order in eps. The trio average's memory is K'' = (projected motion)^2, all
+    waves and both shapes. Strength S_exact(t) = -(K'' b)_t/b_t. Helper field S_TFM(t) = sum of its three legs. g^2(t) = S_exact/S_TFM.
+    Weak exchange with equal loss f on every swirl: X_exact = S/(4f), helper S/(3f): all g^2 times 3/4, spread unchanged.
+    LINE: spread (max-min)/mean of g^2 over trios and delta below 5% = "an exact limit fixes g"; above 20% = "it doesn't"; between: open.
+CHECKS (must hold, else no word): self part alone equals int k^2 b_kpq (2%); delta=const gives b=0; slow disturbers' whole strength falls
+as d^2 while the self part stays."""
+import sys,numpy as np
+E3=np.eye(3)
+def hel(k,s):
+    """h_s(k), k [...,3]; h_s(-k)=conj h_s(k); i k x h = s|k| h"""
+    n=np.linalg.norm(k,axis=-1,keepdims=True); kh=k/n
+    z=np.array([.3713,-.5571,.7428]); e=np.cross(z,kh); e/=np.linalg.norm(e,axis=-1,keepdims=True)   # odd in k
+    f=np.cross(kh,e)                                                                                  # even in k
+    return (f*1.-1j*s[...,None]*e*1.)/np.sqrt(2) if False else (f+1j*s[...,None]*(-e))/np.sqrt(2)
+def nrm(k): return np.linalg.norm(k,axis=-1)
+def C(k1,s1,k2,s2,k3,s3):
+    """k1+k2+k3=0: d a(-1) = sum over unordered {2,3} of C a2 a3"""
+    h1,h2,h3=hel(k1,s1),hel(k2,s2),hel(k3,s3)
+    return (h1*np.cross(h2,h3)).sum(-1)*(s3*nrm(k3)-s2*nrm(k2))
+def b(ks,ss,dl):
+    """<d(a1a2a3)> at first order in delta: -sum_i delta_i C_i(-1,-2,-3)"""
+    o=0
+    for i in range(3):
+        j,l=(i+1)%3,(i+2)%3
+        o=o-dl(nrm(ks[i]))*C(-ks[i],ss[i],-ks[j],ss[j],-ks[l],ss[l])
+    return o
+def strengths(k,s,dl,Kc,d):
+    """integrand over d [n,3]: whole and self part of -(K'' b)_t / b_t"""
+    n=len(d); one=np.ones(n); whole=np.zeros(n,complex); selfp=np.zeros(n,complex)
+    K=[np.broadcast_to(x,(n,3)) for x in k]; Sg=[x*one for x in s]
+    b0=b([x[None] for x in k],[np.array([float(x)]) for x in s],dl)[0]
+    for i in range(3):
+        j,l=(i+1)%3,(i+2)%3; k5=K[i]-d; ok=(nrm(d)<Kc)&(nrm(k5)<Kc)&(nrm(k5)>1e-9)
+        for s4 in (1,-1):
+            for s5 in (1,-1):
+                c1=C(-K[i],Sg[i],d,s4*one,k5,s5*one)*ok*.5
+                q=[(d,s4*one),(k5,s5*one),(K[j],Sg[j]),(K[l],Sg[l])]
+                for x,y,u,v in ((0,1,2,3),(0,2,1,3),(0,3,1,2),(1,2,0,3),(1,3,0,2),(2,3,0,1)):
+                    m=q[x][0]+q[y][0]; mm=nrm(m); good=(mm<Kc)&(mm>1e-9); m=np.where(good[:,None],m,1.)
+                    for sm in (1,-1):
+                        r=C(m,sm*one,-q[x][0],q[x][1],-q[y][0],q[y][1])*good      # merging two: minus this, d a_x and d a_y together
+                        t=c1*r*b([m,q[u][0],q[v][0]],[sm*one,q[u][1],q[v][1]],dl)/b0*np.where(good,1.,0.)
+                        whole+=t
+                        if (x,y)==(0,1): selfp+=t
+    return whole.real,selfp.real
+def helper(k,Kc,d):
+    o=0
+    for x in k:
+        p=x-d; ok=(nrm(d)<Kc)&(nrm(p)<Kc); y=(d@x)/nrm(d)/nrm(x); z=(p@x)/nrm(p)/nrm(x); o=o+.5*nrm(x)**2*(1-y*y)*(1-z*z)*ok
+    return o
+def trio(a,bb,c):
+    x=(c*c-a*a-bb*bb)/(2*a*bb); k1=np.array([a,0,0]);k2=np.array([bb*x,bb*np.sqrt(1-x*x),0])
+    Q=np.linalg.qr(np.random.default_rng(5).normal(size=(3,3)))[0]; return [Q@k1,Q@k2,Q@(-k1-k2)]
+if __name__=="__main__":
+    rng=np.random.default_rng(2);N=8000
+    def ball(K): x=rng.normal(size=(N,3)); return x/nrm(x)[:,None]*(K*rng.uniform(size=N)**(1/3))[:,None]
+    if sys.argv[1]=='A':
+        print('(A) like-size waves, equal energies, direct interaction')
+        for h in (.02,.01):
+            n=int(30/h);G=np.ones(n+1);f=np.zeros(n+1)
+            def conv(j): 
+                w=np.ones(j+1);w[0]=w[-1]=.5; return -h*(w*G[:j+1]**2*G[j::-1]).sum() if j else 0.
+            for j in range(n):
+                f[j]=conv(j);G[j+1]=G[j]+h*f[j]
+                for _ in range(2): G[j+1]=G[j]+h/2*(f[j]+conv(j+1))
+            c3=np.trapezoid(G**3,dx=h);print(f'   step {h}: int G^3 {c3:.5f}, g = {2/3*np.sqrt(4/3)/c3:.4f}')
+    elif sys.argv[1]=='self':          # added after 'check' read .966: is it sampling? 16000 points a seed, error printed
+        rng=np.random.default_rng(100+int(sys.argv[2]));N=16000;k=trio(1.,1.1,.9);d=ball(3.);o=0
+        av=np.mean([strengths(k,(s1,s2,s3),lambda q:q**2,3.,d)[1] for s1 in(1,-1) for s2 in(1,-1) for s3 in(1,-1)],axis=0)
+        for x in k:
+            K_=nrm(x);p=x-d;P=nrm(p);Q=nrm(d);cx=(P*P+Q*Q-K_*K_)/(2*P*Q);cy=(K_*K_+Q*Q-P*P)/(2*K_*Q);cz=(K_*K_+P*P-Q*Q)/(2*K_*P)
+            o=o+K_**2*.5*(P/K_*(cx*cy+cz**3)+Q/K_*(cx*cz+cy**3))*(P<3)
+        g=av.mean()/o.mean();print(f'   self part over int k^2 b, seed {sys.argv[2]}: {g:.4f} +- {2*(av-g*o).std()/np.sqrt(N)/o.mean():.4f}')
+    elif sys.argv[1]=='point':         # no sampling: self part of one leg, split and merged back. Same shape: equals k^2 b at every d.
+        N=2000;d=ball(3.);k=trio(1.,1.1,.9)[0];K=np.broadcast_to(k,(N,3));p=K-d;one=np.ones(N)   # Flipped shape: sums to zero over d turned by 90 degrees about k
+        def loss(d,si,sm):
+            p=K-d;return sum(C(-K,si*one,d,a*one,p,c*one)*C(K,sm*one,-d,a*one,-p,c*one) for a in(1,-1) for c in(1,-1))*.5
+        n=k/nrm(k);turn=np.cross(n,d)+n*(d@n)[:,None]
+        same=(loss(d,1,1)+loss(d,-1,-1))/2
+        K_=nrm(K);P=nrm(p);Q=nrm(d);cx=(P*P+Q*Q-K_*K_)/(2*P*Q);cy=(K_*K_+Q*Q-P*P)/(2*K_*Q);cz=(K_*K_+P*P-Q*Q)/(2*K_*P)
+        o=K_**2*.5*(P/K_*(cx*cy+cz**3)+Q/K_*(cx*cz+cy**3))
+        r=same/o;print(f'   same shape over k^2 b at 2000 points: {r.real.min():.8f} to {r.real.max():.8f}, imaginary {abs(r.imag).max():.1e}')
+        f1,f2=loss(d,1,-1),loss(turn,1,-1);print(f'   flipped shape: largest {abs(f1).max():.3f}; plus turned {abs(f1+f2).max():.1e}')
+    elif sys.argv[1]=='check':
+        print('(checks)')
+        k=trio(1.,1.1,.9);d=ball(3.);w,sf=strengths(k,(1,1,-1),lambda q:q**2,3.,d)
+        o=0
+        for x in k:
+            for s in (1,-1): pass
+        # shape-averaged self part of leg k: half of b_kpq+b_kqp, b=(p/k)(xy+z^3)
+        av=np.mean([strengths(k,(s1,s2,s3),lambda q:q**2,3.,d)[1] for s1 in(1,-1) for s2 in(1,-1) for s3 in(1,-1)],axis=0)
+        for x in k:
+            K_=nrm(x);p=x-d;P=nrm(p);Q=nrm(d);cx=(P*P+Q*Q-K_*K_)/(2*P*Q);cy=(K_*K_+Q*Q-P*P)/(2*K_*Q);cz=(K_*K_+P*P-Q*Q)/(2*K_*P)
+            o=o+K_**2*.5*(P/K_*(cx*cy+cz**3)+Q/K_*(cx*cz+cy**3))*(P<3)
+        print(f'   self part over int k^2 b: {av.mean()/o.mean():.4f}; b for constant delta: {abs(b([x[None] for x in k],[np.ones(1)]*3,lambda q:1+0*q)[0]):.1e}')
+        u=rng.normal(size=(3000,3));u/=nrm(u)[:,None];u=np.concatenate([u,-u])
+        for e in (.2,.1,.05,.025):
+            # the slow swirl may be either piece of a split leg: both d and k_i-d; count the d side twice by symmetry of the pieces
+            w,sf=strengths(k,(1,1,-1),lambda q:q**2,9.,u*e);print(f'   slow disturber d={e}: whole {2*w.mean():.5f}  self {2*sf.mean():.5f}')
+    else:
+        print('(B) g^2 needed, first slope (weak exchange with equal losses: times 3/4)')
+        allg=[]
+        for Kc in (float(sys.argv[1]),):
+            d=ball(Kc)
+            for sh in (((1,1,1.),(1,1,.5)) if sys.argv[2]=='a' else ((1,.8,.6),(1,1.3,.7))):
+                k=trio(*sh);hp=helper(k,Kc,d).mean()
+                for s in ((1,1,1),(1,1,-1),(1,-1,1)):
+                    row=[]
+                    for nm,dl in (('k^2',lambda q:q**2),('1/k',lambda q:1/q),('k^4',lambda q:q**4)):
+                        b0=abs(b([x[None] for x in k],[np.array([float(x)]) for x in s],dl)[0])
+                        if b0<1e-9: row.append('   none      ');continue
+                        w,sf=strengths(k,s,dl,Kc,d);g=w.mean()/hp;er=2*(w-g*helper(k,Kc,d)).std()/np.sqrt(N)/hp
+                        row.append(f'{g:6.3f}+-{er:.3f}');allg.append(g)
+                    print(f'   Kc {Kc:g} sides {sh} shapes {s}: '+'  '.join(row),flush=True)
+        a=np.array(allg);print(f'   all: {a.min():.3f} to {a.max():.3f}, mean {a.mean():.3f}, spread {(a.max()-a.min())/a.mean():.2f}')

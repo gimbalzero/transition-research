@@ -1,0 +1,22 @@
+  one wave trio, motions of a 8, stirred 3x3: gain lowest eig/trace -7.21e-04, as correlations -0.0403; R lowest/trace +3.0e-05
+  one wave trio, motions of a 8, stirred 6x6: gain lowest eig/trace +1.05e-02, as correlations +0.2254; R lowest/trace +5.3e-03
+  one wave trio, motions of a 8, stirred 10x10: gain lowest eig/trace +6.51e-02, as correlations +0.5840; R lowest/trace +2.7e-02
+  one wave trio, motions of a 12, stirred 3x3: gain lowest eig/trace -9.55e-04, as correlations -0.2072; R lowest/trace +6.0e-08
+  one wave trio, motions of a 12, stirred 6x6: gain lowest eig/trace +9.36e-04, as correlations +0.0850; R lowest/trace +2.4e-04
+  one wave trio, motions of a 12, stirred 10x10: gain lowest eig/trace +5.84e-03, as correlations +0.1438; R lowest/trace +2.2e-03
+  one wave trio, motions of a 16, stirred 3x3: gain lowest eig/trace -1.11e-03, as correlations -0.4950; R lowest/trace +3.1e-10
+  one wave trio, motions of a 16, stirred 6x6: gain lowest eig/trace -7.34e-05, as correlations -0.0349; R lowest/trace +4.3e-06
+  one wave trio, motions of a 16, stirred 10x10: gain lowest eig/trace +1.10e-03, as correlations +0.0589; R lowest/trace +3.2e-04
+  one wave trio, motions of a 20, stirred 3x3: gain lowest eig/trace -1.24e-03, as correlations -0.9134; R lowest/trace +3.4e-12
+  one wave trio, motions of a 20, stirred 6x6: gain lowest eig/trace -1.04e-04, as correlations -0.0896; R lowest/trace +9.1e-09
+  one wave trio, motions of a 20, stirred 10x10: gain lowest eig/trace +9.56e-05, as correlations +0.0293; R lowest/trace +1.3e-05
+wave a=(2.5,1.5) fed by several wave trios, 3x3 stirred each
+  motions of a 12, 1 wave trios: gain lowest eig/trace -9.55e-04, as correlations -0.2072; R lowest/trace +6.0e-08
+  motions of a 12, 2 wave trios: gain lowest eig/trace -7.14e-04, as correlations -0.1735; R lowest/trace +3.0e-07
+  motions of a 12, 4 wave trios: gain lowest eig/trace -5.50e-04, as correlations -0.1420; R lowest/trace +6.6e-07
+  motions of a 12, 6 wave trios: gain lowest eig/trace -4.37e-04, as correlations -0.1242; R lowest/trace +1.8e-06
+  motions of a 20, 1 wave trios: gain lowest eig/trace -1.24e-03, as correlations -0.9134; R lowest/trace +3.4e-12
+  motions of a 20, 2 wave trios: gain lowest eig/trace -8.27e-04, as correlations -0.7993; R lowest/trace +1.6e-11
+  motions of a 20, 4 wave trios: gain lowest eig/trace -5.62e-04, as correlations -0.5965; R lowest/trace +4.5e-11
+  motions of a 20, 6 wave trios: gain lowest eig/trace -4.63e-04, as correlations -0.5059; R lowest/trace +1.0e-10
+one frozen Gaussian rate u couples x,y (energy kept: x'=u y, y'=-u x; third leg z frozen): trio memory int <cos(ua)> e^{-ma} da is p1.py line 1

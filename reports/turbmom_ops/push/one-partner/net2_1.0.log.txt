@@ -1,0 +1,4 @@
+V 1.0 box 4 partners 2: exact 0.9845 +- 0.0002 | pairs 0.7801 | form 0.9609 | limit form 0.9441 | form-limit +0.0169
+V 1.0 box 8 partners 3: exact 1.0011 +- 0.0001 | pairs 0.7611 | form 0.9601 | limit form 0.9460 | form-limit +0.0141
+V 1.0 box 16 partners 5: exact 1.0014 +- 0.0000 | pairs 0.7611 | form 0.9542 | limit form 0.9461 | form-limit +0.0081
+V 1.0 box 32 partners 9: exact 0.9972 +- 0.0000 | pairs 0.7659 | form 0.9497 | limit form 0.9456 | form-limit +0.0041

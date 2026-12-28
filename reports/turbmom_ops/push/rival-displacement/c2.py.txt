@@ -1,0 +1,13 @@
+"""Control 2, second try (the first started the fed wave empty and eta ran away): first the exact weak answer (c=0: linear trios), read eta there, then c=1 from that state."""
+import mw,rd,numpy as np,sys
+un=int(sys.argv[1]);x=float(sys.argv[2]);n,cc=mw.cell('S',4);n.L=n.L-0.3*np.eye(3);n.q[un]=0
+n.L[un]-=x*np.eye(3)                       # x: further loss of the fed wave (slaved when large)
+s=rd.Rd(n,cc,eps=1e-3,c=0.);q=lambda *a:None
+R=np.tile(.004*np.eye(3,dtype=complex),(s.K,1,1));R[un]=1e-9*np.eye(3)
+S,_,_=s.march(s.start(R),.04 if x<5 else .02,60.,60.,log=q);s.rhs(S)
+R0=S[0][un].copy();X0=S[2].copy();FJ=S[1][un]@s.J[un]
+print('wave',un,'extra loss',x,'| own loss',np.round(np.linalg.eigvals(-n.L[un]),3),'| eta asked by the exact weak F',np.round(np.linalg.eigvals(s.et[un]),3),'| det(FJ)/(|R|/own)^3 %.3g'%(abs(np.linalg.det(FJ))/(np.trace(R0).real/3/np.linalg.eigvals(-n.L[un]).real.mean())**3),flush=True)
+s.c=1.;S,_,w=s.march(S,.02,30.,30.,log=q);s.rhs(S)
+m=np.array([(un in t%s.K) for t in np.where(s.T==2*s.K,-1,s.T)])
+print('  with c=1: energy of the fed wave over exact',np.trace(S[0][un]).real/np.trace(R0).real,' share of exact X on its trios',np.vdot(X0[m],S[2][m]).real/np.vdot(X0[m],X0[m]).real,' worst min-eig/max',w)
+print('  eta then',np.round(np.linalg.eigvals(s.et[un]),3) if np.isfinite(s.et).all() else 'infinite',flush=True)

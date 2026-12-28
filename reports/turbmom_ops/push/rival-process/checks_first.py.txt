@@ -1,0 +1,84 @@
+"""Checks (a) to (d) of page.md. Run: cp checks.py.txt checks.py; python checks.py > checks.log.txt"""
+import numpy as np
+from math import pi
+rng=np.random.default_rng(1)
+ok=lambda b:'ok' if b else 'MISS'
+print('(a) frozen disturbers: r = S theta^2, theta = int_0^inf <e^{iMa}> da; line 2%')
+def gue(n,N):
+    x=(rng.normal(size=(N,n,n))+1j*rng.normal(size=(N,n,n)))/2; return np.linalg.eigvalsh(x+x.conj().transpose(0,2,1))
+def rnum(ev):
+    """memory averaged over eigenvalues, integrated with a slow Gaussian window (width -> infinity)"""
+    ev=ev.ravel()/np.sqrt((ev**2).mean()); out=[]
+    for eps in (.1,.05):               # int cos(ea) exp(-eps^2 a^2/2) da = sqrt(pi/2)/eps exp(-e^2/2eps^2)
+        out.append((np.sqrt(pi/2)/eps*np.exp(-ev**2/(2*eps**2))).mean())
+    return ((4*out[1]-out[0])/3)**2
+u=rng.uniform(-1,1,(4000000,1))
+for nm,ev,ex in [('one Gaussian rate',gue(1,4000000),pi/2),('2x2',gue(2,2000000),pi/4),('3x3',gue(3,1000000),3*pi/8),
+                 ('200x200',gue(200,600),1.),('even spread',u,pi**2/12),('two values',np.array([[1.,-1.]]),0.)]:
+    r=rnum(ev); print(f'  {nm:18s} {r:.4f}  page {ex:.4f}  {ok(abs(r-ex)<=.02*max(ex,.05))}')
+print('(b) forgetting disturbers: r = (1/theta_f - 1/T)/X, X = 1/theta = S theta_f; line 1% at the ends')
+def frac(S,T,one,N=200000):
+    z=N/T
+    for j in range(N-1,0,-1): z=j/T+(j+1 if one else 1)*S/z
+    return z                            # = 1/theta_f
+for one,lo,hi in ((1,1.,pi/2),(0,.5,1.)):
+    v=[]
+    for s in (.01,.1,1,10,100):         # sqrt(S) T
+        f=frac(s*s,1.,one); v.append((f-1)/(s*s/f))
+    print('  ','one rate ' if one else 'very many',' '.join(f'{x:.4f}' for x in v),ok(abs(v[0]/lo-1)<.01 and abs(v[-1]/hi-1)<.01))
+print('    first fraction against int exp(-S T^2 (a/T-1+e^{-a/T})) da:')
+a=np.linspace(0,400,4000001)
+for s in (.3,1.,3.):
+    k=np.exp(-s*s*(a-1+np.exp(-a))); print(f'    {s}: {np.trapezoid(k,a):.6f} {frac(s*s,1.,1)/(s*s):.6f}')
+print('(c) six swirls, four trios, scalar couplings')
+tri=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+A=rng.normal(size=(4,3));A-=A.mean(1,keepdims=True)
+def foursomes(E):
+    """leg i of trio t is replaced by the two partners it has in trio t2: strength A^2 E E (made up, >= 0)"""
+    F=[]
+    for t,T in enumerate(tri):
+        for i in T:
+            for t2,T2 in enumerate(tri):
+                if t2!=t and i in T2:
+                    b=[j for j in T2 if j!=i]; F.append((t,[j for j in T if j!=i]+b,A[t2,T2.index(i)]**2*E[b[0]]*E[b[1]]/E[i]))
+    return F
+def X(t,E,m,r,x0=None):
+    F=[(s,m[q].sum()) for tt,q,s in foursomes(E) if tt==t]
+    g=lambda x:sum(s/(mf+r*x) for s,mf in F)-x
+    lo,hi=0.,1.
+    while g(hi)>0: hi*=2
+    if x0 is None:
+        for _ in range(200):
+            c=(lo+hi)/2; lo,hi=(c,hi) if g(c)>0 else (lo,c)
+        return (lo+hi)/2
+    x=x0
+    for _ in range(4000): x=.5*(x+sum(s/(mf+r*x) for s,mf in F))
+    return x
+def exch(E,m,r):
+    W=np.zeros(6);tot=0.
+    for t,T in enumerate(tri):
+        th=1/(m[list(T)].sum()+X(t,E,m,r)); e=E[list(T)]
+        s=2*th*A[t]*(A[t,0]*e[1]*e[2]+A[t,1]*e[0]*e[2]+A[t,2]*e[0]*e[1]); W[list(T)]+=s; tot=max(tot,abs(s.sum())/abs(s).max())
+    return W,tot
+m=np.array([.3,.5,.4,.6,.2,.7]);Q=np.array([2.,.1,.5,1.,.05,.3])
+E=rng.uniform(.2,2,6)
+for r in (.25,1.,4.):
+    sp=max(np.ptp([X(t,E,m,r,x0) for x0 in 10**rng.uniform(-4,4,50)])/X(t,E,m,r) for t in range(4))
+    e=np.ones(6);low=9.
+    for _ in range(40000):
+        W,tot=exch(e,m,r); e=e+.002*(Q-2*m*e+W); low=min(low,e.min())
+        if abs(Q-2*m*e+W).max()<1e-10: break
+    w0=exch(E,0*m,r)[0]/exch(E,0*m,1.)[0]/np.sqrt(r)-1
+    eq=abs(exch(np.ones(6),m,r)[0]).max()
+    print(f'  r {r}: roots differ {sp:.1e}; settled E {np.round(e,4)}, lowest on the way {low:.3f}; trio sum {tot:.1e}; equal energies {eq:.1e}; sqrt(r) law {abs(w0).max():.1e}',
+          ok(sp<1e-9 and low>0 and tot<1e-12 and eq<1e-12 and abs(w0).max()<1e-6))
+    ms=m.copy();ms[5]=1000.;es=E.copy();e5=1e-6       # slaved swirl 5: E5 = sum A^2 Eb Ec / m5^2, partners held
+    for _ in range(200): es[5]=e5; e5=exch(es,ms,r)[0][5]/(2*ms[5])
+    ex=sum(A[t,2]**2*E[tri[t][0]]*E[tri[t][1]] for t in (2,3))/ms[5]**2
+    print(f'     slaved swirl over exact {e5/ex:.5f}',ok(abs(e5/ex-1)<.01))
+print('(d) walls: cross-gain of white signs over exact, one unstirred leg pushed by f, <f f*> = e^{-(mb+mc)|s|}; line 1e-3')
+for mi,mj,mbc in ((1,4,2),(1,16,2),(1,64,2),(1,16,20)):
+    s=np.linspace(0,60/mbc,2000001); g=lambda q:np.trapezoid(np.exp(-(mbc+q)*s),s)
+    Gij,Gii,Gjj=g(mi)+g(mj),2*g(mi),2*g(mj); th=lambda q:1/(q+mbc)
+    x=np.sqrt(Gii*Gjj)/Gij; y=2*np.sqrt(th(mi)*th(mj))/(th(mi)+th(mj)); lo=np.linalg.eigvalsh([[Gii,Gij],[Gij,Gjj]])[0]
+    print(f'  losses {mi},{mj}; partners {mbc}: {x:.4f} page {y:.4f}; lowest eigenvalue of the exact gain {lo:.4f}',ok(abs(x-y)<1e-3 and lo<0))
