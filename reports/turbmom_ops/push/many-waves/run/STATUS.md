@@ -1,1 +1,1 @@
-Status (Amalswind, 2026-12-28): stage 1 done, driver and readings written and tried on S6 only; waiting for the gate. num.py still holds the plan's pair numerics; the gate's conditions go there. No cell of the plan's table has been solved by the pairs.
+Status (Amalswind, 2026-12-28): gate merged; part one's draws programs frozen and running (about 1.5 to 2 h). Pairs: no solve on the plan's table yet.

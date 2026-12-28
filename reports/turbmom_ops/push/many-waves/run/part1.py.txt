@@ -1,0 +1,38 @@
+"""part one: draws only (addendum D). S and U, sizes 4,10,20,40, flow and twins (3,3,8,8), halves a,b;
+half step at size 10 (flow). 4 at a time, saved per batch, done ones skipped; size 40 is extended by part1read.py's test.
+  python part1.py            run what is missing
+  python part1.py --more F   size 40: F times the batches (continues from the saved states)"""
+import num, exact, subprocess, sys, os, time
+D=os.path.dirname(os.path.abspath(__file__))
+def jobs(more=1.0):
+    J=[]
+    for size in (4,10,20,40):
+        for name in ('S','U'):
+            for tw in range(num.NTWIN[size]+1):
+                for h in 'ab':
+                    nb=num.NB(name,size,tw);t=num.T(name,size,tw)
+                    if size==40: nb=int(round(nb*more));t=nb*num.BATCH40
+                    J.append((name,size,tw,num.seed(name,size,tw,h),num.HSTEP(name),t,nb))
+        if size==10:
+            for name in ('S','U'):
+                for h in 'ab':
+                    st=num.HSTEP(name)/2;J.append((name,10,0,num.seed(name,10,0,h,st),st,num.T(name,10,0),8))
+    return J
+def key(j): return f'{j[0]}_{j[1]}_x{j[2]}_s{j[3]}_h{j[4]:g}_nb{j[6]}'
+if __name__=="__main__":
+    if sys.argv[1:2]==['one']:
+        a=sys.argv[2:];exact.run(a[0],int(a[1]),int(a[2]),int(a[3]),float(a[4]),float(a[5]),nb=int(a[6]));sys.exit()
+    more=float(sys.argv[2]) if '--more' in sys.argv else 1.0
+    os.makedirs(os.path.join(D,'done'),exist_ok=True)
+    todo=[j for j in jobs(more) if not os.path.exists(os.path.join(D,'done',key(j)))];run={};t0=time.time();n=len(todo);fail=[]
+    print(n,'jobs',flush=True)
+    while todo or run:
+        while todo and len(run)<4:
+            j=todo.pop(0);run[key(j)]=subprocess.Popen([sys.executable,os.path.abspath(__file__),'one']+[str(x) for x in j],cwd=D)
+        time.sleep(1)
+        for k,p in list(run.items()):
+            if p.poll() is not None:
+                del run[k]
+                if p.returncode==0: open(os.path.join(D,'done',k),'w').close();print('%6.0fs done %s (%d left)'%(time.time()-t0,k,len(todo)+len(run)),flush=True)
+                else: fail.append(k);print('FAILED',k,p.returncode,flush=True)
+    print('end; failed',fail,flush=True)

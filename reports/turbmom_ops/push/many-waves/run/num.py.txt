@@ -1,14 +1,28 @@
-"""numbers of the run. The pair numerics are the plan's until the gate's conditions say otherwise."""
-DA=.05; NAGE=256; NFFT=4096; GAM=0.0          # products to age DA*NAGE; GAM=0: uncoupled G, C subtracted
+"""Numbers of the run. Frozen with the programs. They follow plan.md, lines.md and addendum.md (the addendum holds).
+TIMES ARE PER SEED: each half a, b runs the whole time below on 16 flows.
+PAIR NUMERICS (addendum condition 1, its 'any method in age that needs no window'; accepted by the coordinator):
+reference (1+a)e^{(L-1)a} subtracted before transforms, products to age 25.6, transform 8192, part of g before the
+nudge below .5%; checks: step .025, and products and window both doubled; a cell that fails is doubled again."""
+DA=.05; NAGE=512; NFFT=8192; GAM=1.0; EARLY=.005; MAXDOUBLE=2
 TOL=1e-6; ITMAX=600
-TIME={4:40000,10:15000,20:5000,40:2000}       # time units per half; twins half
-RTIME={4:15000,36:5000}                       # streak cells (mx2,16): not in the plan, by wave count
-NB=8
-C3EPS=.01
+# part one, draws: time units per half (flow); twins half of it. size 40: condition 5, lengthened until the noise part
+# of s of ring^2 is at most .0005, in batches of 500 that can be added
+TIME={4:40000,10:15000,20:5000,40:6000}
+BATCH40=500
+NTWIN={4:3,10:3,20:8,40:8}
+NOISE_MAX=.0005
+C3EPS=1e-4
+# part three (only if section D says so)
+RTIME={4:15000,36:5000}                       # streak cells (mx2,16): not in the plan, chosen by wave count
 SIZES={'S':(4,10,20,40),'U':(4,10,20,40),'G':(4,40),'S+':(40,),'A':(10,),'R0':(4,36),'R1':(4,36)}
 TWINS={'S':3,'U':3,'G':1,'S+':1,'A':1,'R0':0,'R1':0}
 HSTEP=lambda name:.01 if name in('R0','R1','S+') else .02
+FAM={'S':1,'U':2,'G':3,'S+':4,'A':5,'R0':6,'R1':7,'S6':8,'U1':9}
+def seed(name,size,twin,half,step=None):
+    """noise seed: its own for every draw, so that flows, twins, halves and steps are independent"""
+    h={'a':1,'b':2}[half]+(2 if step and step!=HSTEP(name) else 0)
+    return 100000*FAM[name]+1000*size+10*twin+h
 def T(name,size,twin):
     t=RTIME[size] if name in('R0','R1') else TIME[size]
     return t/2 if twin else t
-ORDER=('S','U','ride','G','S+','R0','R1','A')
+def NB(name,size,twin): return int(round(T(name,size,twin)/BATCH40)) if size==40 else 8

@@ -6,9 +6,9 @@ def run(name,size,twin,seed,h,T,nb=8,every=.5,maxb=None,tag=None):
     n,c=mw.cell(name,size,twin or None);tri=mw.Tri(n);os.makedirs(os.path.join(D,'raw'),exist_ok=True);p=tag or paths(name,size,twin,seed,h)
     tri.write(p+'.in');burn=200 if name in('R0','R1') else 100;amp=.3/(c['mx2']*c['mz2'])**.25
     subprocess.run([os.path.join(D,'ex'),p+'.in',str(h),str(burn),str(T),str(nb),str(seed),str(int(round(every/h))),p+'.out',str(amp),str(maxb or nb)],check=True,stdout=subprocess.DEVNULL)
-def read(name,size,twin,seed,h,nb=8,tag=None):
+def read(name,size,twin,seed,h,tag=None):
     n,c=mw.cell(name,size,twin or None);tri=mw.Tri(n);p=tag or paths(name,size,twin,seed,h);K=tri.K;T=len(tri.trios)
-    z=np.fromfile(p+'.out').reshape(-1,36*K+3*K+54*T);assert len(z)==nb
+    z=np.fromfile(p+'.out').reshape(-1,36*K+3*K+54*T);nb=len(z)
     m=z[:,:36*K].reshape(nb,K,3,3,2,2);R=m[...,0,0]+1j*m[...,0,1];W=m[...,1,0]+1j*m[...,1,1]
     N2=z[:,36*K:39*K].reshape(nb,K,3);x=z[:,39*K:].reshape(nb,T,3,3,3,2);X=x[...,0]+1j*x[...,1]
     return n,c,tri,R,W,N2,X
