@@ -1,0 +1,21 @@
+# Liutgard: what tests A and B would show if section 1 were exactly right (author's own made-up trio / formulas). No closure is solved.
+import numpy as np
+from scipy.special import j1
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def share(V):
+    f=lambda x: np.prod([j1(2*k*V*x)/(k*V*x) if x>0 else 1. for k in (1.,.6,1.6)])
+    return 3*quad(lambda x:f(x)*np.exp(-3*x),0,12,limit=800)[0] if V>0 else 1.
+# energy R at fixed gradient: 1 = sqrt(R) share(V/sqrt R)  (own rate ~ sqrt R; viscosity share nu of losses)
+for nu in (0,.2,.4):
+    g=lambda R,V:nu+(1-nu)*np.sqrt(R)*share(V/np.sqrt(R))-1
+    v=[brentq(g,.5,400,args=(V,)) for V in (1,2,4,8)];print('A: viscous share',nu,'R',np.round(v,2),'p(4..8)=%.2f p(2..4)=%.2f'%(np.log2(v[3]/v[2]),np.log2(v[2]/v[1])))
+for r in (.1,.3,1,3):
+    K=[1/np.sqrt(1+r*np.log(h/2)) for h in(4,16,64)];print('B: r',r,'K64/K4 %.2f  K64/K16 %.2f'%(K[2]/K[0],K[2]/K[1]))
+# slip that is pushed: d ln a/dl=-c/W, W=V^2 : dW/dl=A-2c  (numerical check by layers)
+for c in (0,.25,.6):
+    n=4000;dl=.05;a2=np.zeros(n);o=[]
+    for i in range(n):
+        W=max(a2[:i].sum()*dl,1.);a2[:i]*=np.exp(-2*c/W*dl);a2[i]=1.
+        if i in(999,1999,3999): o.append(a2[:i].sum()*dl)
+    print('slip W at l=50,100,200, A=1, c=',c,np.round(o,2))

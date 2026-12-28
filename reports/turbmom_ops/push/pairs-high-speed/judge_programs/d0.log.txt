@@ -1,0 +1,11 @@
+S0 V0 V/rms 0.00 h0.1 it38 slip x: on slip F10 -0.00000 F20 -0.00000 F00 +0e+00 | on cos: F11 -0.49487 F22 -0.99991 | ratio +0.0000 +0.0000 | if C=GR: F20 -1e-17 F10 -3e-18 | |C-GR| 0.0155 tail 5e-04 4s
+S0 V0 V/rms 0.00 h0.1 it38 slip z: on slip F10 +0.00000 F20 +0.00000 F00 +0e+00 | on cos: F11 -0.49487 F22 -0.99991 | ratio -0.0000 -0.0000 | if C=GR: F20 +1e-17 F10 +3e-18 | |C-GR| 0.0155 tail 5e-04 4s
+S0 V0 V/rms 0.00 h0.05 it13 slip x: on slip F10 -0.00000 F20 -0.00000 F00 +0e+00 | on cos: F11 -0.48906 F22 -0.98826 | ratio +0.0000 +0.0000 | if C=GR: F20 -1e-17 F10 -3e-18 | |C-GR| 0.0159 tail 5e-04 2s
+S0 V0 V/rms 0.00 h0.05 it13 slip z: on slip F10 +0.00000 F20 +0.00000 F00 +0e+00 | on cos: F11 -0.48906 F22 -0.98826 | ratio -0.0000 -0.0000 | if C=GR: F20 +1e-17 F10 +3e-18 | |C-GR| 0.0159 tail 5e-04 2s
+S0 V1 V/rms 0.68 h0.1 it70 slip x: on slip F10 -0.00000 F20 -0.00000 F00 +0e+00 | on cos: F11 -0.33650 F22 -0.67793 | ratio +0.0000 +0.0000 | if C=GR: F20 -9e-18 F10 -2e-18 | |C-GR| 0.0291 tail 7e-04 5s
+S0 V1 V/rms 0.68 h0.1 it70 slip z: on slip F10 +0.00000 F20 +0.00000 F00 +0e+00 | on cos: F11 -0.33650 F22 -0.67793 | ratio -0.0000 -0.0000 | if C=GR: F20 +9e-18 F10 +2e-18 | |C-GR| 0.0291 tail 7e-04 5s
+S0 V1 V/rms 0.74 h0.05 it62 slip x: on slip F10 -0.00000 F20 -0.00000 F00 +0e+00 | on cos: F11 -0.28473 F22 -0.57248 | ratio +0.0000 +0.0000 | if C=GR: F20 -7e-18 F10 -1e-18 | |C-GR| 0.0204 tail 1e-03 13s
+S0 V1 V/rms 0.74 h0.05 it62 slip z: on slip F10 +0.00000 F20 +0.00000 F00 +0e+00 | on cos: F11 -0.28473 F22 -0.57248 | ratio -0.0000 -0.0000 | if C=GR: F20 +7e-18 F10 +1e-18 | |C-GR| 0.0204 tail 1e-03 13s
+V 2.0 not settled 0.1 (249, np.float64(0.029778484355419937))
+V 4.0 not settled 0.1 (249, np.float64(0.04586826074571307))
+V 8.0 not settled 0.1 (100, inf)

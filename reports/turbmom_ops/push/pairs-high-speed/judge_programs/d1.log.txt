@@ -1,0 +1,5 @@
+V 0.0 not settled 0.1 (249, np.float64(0.4113584805715885))
+V 1.0 not settled 0.1 (249, np.float64(0.01697672417911312))
+V 2.0 not settled 0.1 (249, np.float64(0.04916344588536681))
+V 4.0 not settled 0.1 (249, np.float64(0.22089406672663078))
+V 8.0 not settled 0.1 (249, np.float64(70.69870535565438))

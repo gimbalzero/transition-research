@@ -1,0 +1,15 @@
+S1 V0 V/rms 0.00 h0.1 it38 slip x: on slip F10 +0.00000 F20 -0.03295 F00 +0e+00 | on cos: F11 -0.32823 F22 -0.85241 | ratio -0.0000 +0.0386 | if C=GR: F20 +2e-17 F10 +2e-17 | |C-GR| 0.1444 tail 2e-04 5s
+S1 V0 V/rms 0.00 h0.1 it38 slip z: on slip F10 -0.00000 F20 +0.03295 F00 +0e+00 | on cos: F11 -0.44346 F22 -0.66293 | ratio +0.0000 -0.0497 | if C=GR: F20 -2e-17 F10 -2e-17 | |C-GR| 0.1444 tail 2e-04 5s
+S1 V0 V/rms 0.00 h0.05 it19 slip x: on slip F10 +0.00000 F20 -0.03182 F00 +0e+00 | on cos: F11 -0.31697 F22 -0.82808 | ratio -0.0000 +0.0384 | if C=GR: F20 +7e-17 F10 +2e-17 | |C-GR| 0.1461 tail 2e-04 6s
+S1 V0 V/rms 0.00 h0.05 it19 slip z: on slip F10 -0.00000 F20 +0.03182 F00 +0e+00 | on cos: F11 -0.43157 F22 -0.63890 | ratio +0.0000 -0.0498 | if C=GR: F20 -6e-17 F10 -2e-17 | |C-GR| 0.1461 tail 2e-04 6s
+S1 V0.5 V/rms 0.31 h0.1 it51 slip x: on slip F10 +0.00000 F20 -0.02189 F00 +0e+00 | on cos: F11 -0.31238 F22 -0.82392 | ratio -0.0000 +0.0266 | if C=GR: F20 +1e-16 F10 +2e-17 | |C-GR| 0.1158 tail 6e-04 7s
+S1 V0.5 V/rms 0.31 h0.1 it51 slip z: on slip F10 -0.00000 F20 +0.02189 F00 +0e+00 | on cos: F11 -0.46069 F22 -0.71604 | ratio +0.0000 -0.0306 | if C=GR: F20 -1e-16 F10 -2e-17 | |C-GR| 0.1158 tail 6e-04 7s
+S1 V0.5 V/rms 0.32 h0.05 it33 slip x: on slip F10 +0.00000 F20 -0.01944 F00 +0e+00 | on cos: F11 -0.28860 F22 -0.77195 | ratio -0.0000 +0.0252 | if C=GR: F20 +1e-16 F10 +2e-17 | |C-GR| 0.1174 tail 8e-04 6s
+S1 V0.5 V/rms 0.32 h0.05 it33 slip z: on slip F10 -0.00000 F20 +0.01944 F00 +0e+00 | on cos: F11 -0.43575 F22 -0.66750 | ratio +0.0000 -0.0291 | if C=GR: F20 -1e-16 F10 -2e-17 | |C-GR| 0.1174 tail 8e-04 6s
+S1 V1 V/rms 0.53 h0.1 it79 slip x: on slip F10 +0.00000 F20 -0.01734 F00 +0e+00 | on cos: F11 -0.31780 F22 -0.82592 | ratio -0.0000 +0.0210 | if C=GR: F20 -3e-17 F10 +2e-17 | |C-GR| 0.1004 tail 4e-04 6s
+S1 V1 V/rms 0.53 h0.1 it79 slip z: on slip F10 -0.00000 F20 +0.01734 F00 +0e+00 | on cos: F11 -0.48922 F22 -0.78751 | ratio +0.0000 -0.0220 | if C=GR: F20 +4e-17 F10 -2e-17 | |C-GR| 0.1004 tail 4e-04 6s
+S1 V1 V/rms 0.60 h0.05 it83 slip x: on slip F10 +0.00000 F20 -0.00987 F00 +0e+00 | on cos: F11 -0.23240 F22 -0.63620 | ratio -0.0000 +0.0155 | if C=GR: F20 -1e-17 F10 +2e-17 | |C-GR| 0.1041 tail 3e-04 21s
+S1 V1 V/rms 0.60 h0.05 it83 slip z: on slip F10 -0.00000 F20 +0.00987 F00 +0e+00 | on cos: F11 -0.39371 F22 -0.60872 | ratio +0.0000 -0.0162 | if C=GR: F20 +9e-18 F10 -2e-17 | |C-GR| 0.1041 tail 3e-04 21s
+V 2.0 not settled 0.1 (299, np.float64(0.028737533973280223))
+V 4.0 not settled 0.1 (299, np.float64(0.24606042120420235))
+V 8.0 not settled 0.1 (299, np.float64(5.104064489844932))

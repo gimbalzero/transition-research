@@ -1,0 +1,17 @@
+import re
+s=open('drag.py').read();i=s.index('prev=None;AMP')
+open('dragR.py','w').write(s[:i].replace("gr=[(.1,128),(.05,256)]","gr=None")+'''
+# energies held at those of the settled V=0 state (push solved for); ride V; step shrinks with V
+s=R(n,.05,256);s.ride=0*kx;Q=np.repeat(np.eye(3)[None]*q/4,K,0)+0j
+s1=R(n,.1,128);s1.ride=0*kx;G,C=s1.start(np.repeat(np.eye(3)[None]*.125,K,0)+0j,2.)
+G,C,_,it=s1.solve(G,C,Q=Q,tol=1e-6,itmax=300,mix=.3);R0=(C[:,0]+H(C[:,0]))/2;E=2*np.real(np.einsum('kaa->',R0));rms=(E/3)**.5;print('start',it,'rms',rms)
+for V in Vs:
+    for f in (1,2):
+        h=min(.05,.1/V if V else 1)/f;N=min(int(6/h),700);s=R(n,h,N);s.ride=V*V*(kx**2+kz**2)
+        a=s.a[None,:,None,None];kk=(kx**2+kz**2)[:,None,None,None]
+        g=np.exp(-1.*a-.5*kk*V*V*a*a);G=np.eye(3)[None,None]*g+0j;C=R0[:,None]*g;t=time.time()
+        G,C,_,it=s.solve(G,C,R=R0,tol=1e-5,itmax=80,mix=.5)
+        if G is None or it[1]>1e-4: print('V',V,'not settled',it,flush=True);break
+        m=M(s,G,C)
+        print(f"V/rms {V/rms:.2f} h{h:g} it{it[0]} "+' '.join(f"{'x-z'[c]}: F20 {m[c][2,0]:+.6f} F22 {m[c][2,2]:+.5f} ratio {m[c][2,0]/m[c][2,2]:+.5f} *(V/rms)^2 {m[c][2,0]/m[c][2,2]*(V/rms)**2:+.4f};" for c in O)+f" tail {abs(G[:,-1]).max():.0e} {time.time()-t:.0f}s",flush=True)
+''')

@@ -1,0 +1,69 @@
+"""own pairs: G by marching in age (implicit trapezoid Volterra), averages by zero-padded convolution (no window, no reference)"""
+import net,numpy as np
+H=lambda x:x.conj().swapaxes(-1,-2)
+class P:
+    def __init__(s,n,h=.05,N=512):
+        s.n=n;s.h=h;s.N=N;s.a=h*np.arange(N+1);s.w=np.full(N+1,h);s.w[0]=s.w[-1]=h/2
+        o=[(k,p,q) for (k,p,q) in n.A if k<n.K];o.sort();s.o=o
+        ed={x:i for i,x in enumerate(n.E)};s.ent=np.array([ed[k,min(p,q),max(p,q)] for k,p,q in o])
+        s.k=np.array([x[0] for x in o]);s.A=np.array([n.A[x] for x in o]);s.B=np.array([n.A[(p,n.neg(q),k)] for k,p,q in o])
+        s.M=2**int(np.ceil(np.log2(4*(N+1))))
+    def parts(s,G,C,leg=False):
+        """Sig, D [K,age,3,3]; with leg: W=int(Sig C^H + D G^H) of each leg entry"""
+        n=s.n;S=np.zeros_like(G);D=np.zeros_like(G);W=np.zeros((len(n.E),3,3),complex);Gf=np.concatenate([G,G.conj()]);Cf=np.concatenate([C,C.conj()])
+        for e,(k,p,q) in enumerate(s.o):
+            A=s.A[e];T=np.tensordot(Cf[q],A,(1,2))                      # age,c',i,b   (C_q cc' A_ibc)
+            T=np.moveaxis(T,1,3)                                        # age,i,b,c'
+            t=T.transpose(0,1,3,2).reshape(-1,9,3)                      # age,(i c'),b
+            Y=(t@Gf[p]).reshape(-1,3,3,3).transpose(0,1,3,2).reshape(-1,3,9)  # age,i,(b' c')
+            sg=4*Y@s.B[e].reshape(9,3)
+            Z=(t@Cf[p]).reshape(-1,3,3,3).transpose(0,1,3,2).reshape(-1,3,9)
+            d=2*Z@A.conj().reshape(3,9).T
+            S[k]+=sg;D[k]+=d
+            if leg: W[s.ent[e]]+=np.einsum('a,aij->ij',s.w,sg@H(C[k])+d@H(G[k]))
+        return (S,D,W) if leg else (S,D)
+    def volt(s,S):
+        n=s.n;h=s.h;I=np.eye(3);G=np.empty((n.K,s.N+1,3,3),complex);G[:,0]=I;iv=np.linalg.inv(I-h/2*n.L-h*h/4*S[:,0]);f=n.L+0j
+        Sr=S[:,::-1]                                                   # Sr[:,N-m]=S[:,m]
+        for j in range(s.N):
+            m=.5*S[:,j+1]
+            if j: m=m+np.matmul(Sr[:,s.N-j:s.N],G[:,1:j+1]).sum(1)     # m'=1..j : S[j+1-m']G[m']
+            m=m*h;G[:,j+1]=iv@(G[:,j]+h/2*(f+m));f=n.L@G[:,j+1]+m+h/2*S[:,0]@G[:,j+1]
+        return G
+    def corr(s,G,D,Q=None,R=None):
+        """C(a)=int int G(s)[Q delta + D](a-s+s')G^H(s') ; R given: Q solved so that C(0)=R"""
+        N=s.N;M=s.M;n=s.n;F=lambda x:np.fft.fft(x,n=M,axis=1);w=s.w[None,:,None,None]
+        g=F(G*w);dd=np.zeros((n.K,M,3,3),complex);dd[:,:N+1]=D;dd[:,M-N:]=H(D[:,1:])[:,::-1]
+        # value at age 0 is the hermitian average of both sides; the kink sits on a grid point
+        dd[:,0]=(D[:,0]+H(D[:,0]))/2
+        gh=H(g)                                                        # transform of G^H(-s) : conj transpose
+        C=np.fft.ifft(g@np.fft.fft(dd,axis=1)@gh,axis=1)[:,:N+1]
+        g2=F(G);  # single integral int G(a+s) Q G^H(s) ds with trapezoid weight on s
+        def lin(Q):
+            return np.fft.ifft(g2@Q[:,None]@gh,axis=1)[:,:N+1]
+        if Q is None:
+            r=R-C[:,0];T=np.einsum('a,kaij,kalm->kiljm',s.w,G,G.conj()).reshape(n.K,9,9);Q=np.linalg.solve(T,r.reshape(n.K,9,1)).reshape(n.K,3,3);Q=(Q+H(Q))/2
+        return C+lin(Q),Q
+    def solve(s,G,C,Q=None,R=None,tol=1e-6,itmax=150,mix=.5,verbose=0):
+        hist=[];sc=np.abs(C[:,0]).max((1,2))[:,None,None,None]
+        for it in range(itmax):
+            S,D=s.parts(G,C);
+            if not np.isfinite(S).all() or abs(S).max()>1e7: return None,None,None,(it,np.inf)
+            Gn=s.volt(S)
+            if not np.isfinite(Gn).all() or abs(Gn).max()>1e4: return None,None,None,(it,np.inf)
+            Cn,Qo=s.corr(Gn,D,Q,R);d=max(abs(Gn-G).max(),(abs(Cn-C)/sc).max())
+            if verbose and it%5==0: print(it,'%.1e'%d,flush=True)
+            if d<tol: return Gn,Cn,Qo,(it,d)
+            x=np.concatenate([G.ravel(),(C/sc).ravel()]);f=np.concatenate([Gn.ravel(),(Cn/sc).ravel()])-x;hist.append((x,f));hist=hist[-6:]
+            y=x+mix*f
+            if len(hist)>1 and it>4:
+                X=np.array([x-a for a,b in hist[:-1]]);Y=np.array([f-b for a,b in hist[:-1]]);g=np.linalg.lstsq(np.concatenate([Y.real,Y.imag],1).T,np.concatenate([f.real,f.imag]),rcond=1e-10)[0];y=y-g@(X+mix*Y)
+            m=G.size;G=y[:m].reshape(G.shape);C=y[m:].reshape(G.shape)*sc
+        return G,C,Qo,(it,d)
+    def start(s,R,rate,g=None):
+        e=np.exp(-rate*s.a)[None,:,None,None];ge=np.exp(-(rate if g is None else g)*s.a)[None,:,None,None]
+        return np.repeat(np.eye(3)[None,None]*ge+0j,s.n.K,0),R[:,None]*e
+    def out(s,G,C):
+        W=s.parts(G,C,True)[2];h,p=s.n.HP(W);r=(C[:,0]+H(C[:,0]))/2
+        k=np.array([e[0] for e in s.n.E]);bal=2*np.real(np.einsum('kab,kba->',s.n.L,r))+h.sum()
+        return dict(uv=float(2*np.real(np.einsum('kab,kab->',s.n.uv,r))),E=float(2*np.real(np.einsum('kaa->',r))),H=h,P=p,bal=bal,tail=float(abs(G[:,-1]).max()))

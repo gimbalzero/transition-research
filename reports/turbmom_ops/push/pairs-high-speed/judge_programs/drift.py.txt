@@ -1,0 +1,43 @@
+"""Waldrada. (1) made-up trio: share of the exchange pairs keep under a Gaussian uniform ride.
+(2) drift of the wall slope by scaling, C = 1, ride variance r per e-fold of size over own rate squared.
+No measured number. L = ln(h/y_v)."""
+import numpy as np
+# --- 1: G' = -G - k^2V^2 int G(a-s)G(s) ds (pairs, frozen uniform ride: C=G)
+def G(kv,nu,da,n):
+    g=np.zeros(n);g[0]=1.;I0=0.
+    def conv(j): 
+        f=g[:j+1]*g[j::-1]; return da*(f.sum()-.5*(f[0]+f[-1])) if j else 0.
+    for j in range(n-1):
+        f0=-nu*g[j]-kv**2*conv(j); g[j+1]=g[j]+da*f0
+        for _ in range(3):
+            f1=-nu*g[j+1]-kv**2*conv(j+1); g[j+1]=g[j]+.5*da*(f0+f1)
+    return g
+def share(V,ks=(1.,.6,1.6),nu=1.,da=.01,T=12.):
+    n=int(T/da)+1; p=np.ones(n)
+    for k in ks: p=p*G(k*V,nu,da,n)
+    return da*(p.sum()-.5*(p[0]+p[-1]))*sum([nu]*3)
+print("share kept; record: .913 .767 .550")
+for V in (.5,1,2,4,8): 
+    a=share(V); print(V,round(a,4),"half step",round(share(V,da=.005,T=8.),4) if V<=2 else round(share(V,da=.0025,T=4.),4),"share*V",round(a*V,3))
+# --- 2: dU/dl = 1/sqrt(1+r W), slip: W=L-l ; no slip, quasi-steady: W=U^2 int_l^L dl'/U^2
+def slip(L,r,n=4001):
+    l=np.linspace(0,L,n); s=1/np.sqrt(1+r*(L-l)); return l,s,np.trapezoid(s,l) if hasattr(np,'trapezoid') else np.trapz(s,l)
+def noslip(L,r,n=4001,U0=1.):
+    # at y_v the speed isn't 0 but U0 (made up: sublayer), iterate to fixed point
+    l=np.linspace(0,L,n);h=l[1]; s=np.ones(n)
+    for _ in range(400):
+        U=U0+np.concatenate([[0],np.cumsum(.5*h*(s[1:]+s[:-1]))]); f=1/U**2
+        J=np.concatenate([[0],np.cumsum(.5*h*(f[1:]+f[:-1]))]); W=U**2*(J[-1]-J)
+        s=.5*s+.5/np.sqrt(1+r*W)
+    return l,s,U[-1]-U0
+print("\nslope y dU/dy over its value without ride; at bottom l=0, l=2, middle; rise U(h)-U(y_v) over L; local power dln(rise)/dlnL")
+for name,f in (("slip",slip),("no slip",noslip)):
+  for r in (.3,1.,3.):
+    for Re in (180,1e3,1e4,1e5,1e6,1e8,1e12):
+        L=np.log(Re/10); l,s,d=f(L,r); d2=f(L*1.02,r)[2]
+        print(f"{name:8s} r={r:3.1f} Re={Re:8.0e} L={L:5.2f}  {s[0]:.3f} {np.interp(2.,l,s):.3f} {np.interp(L/2,l,s):.3f}  {d/L:.3f}  {np.log(d2/d)/np.log(1.02):.3f}")
+# --- 3: closed form of the no-slip case at strong ride: X=e^-q, l/L=(1+q)e^-q, Uc^2=8c^2 L
+q=np.linspace(0,30,300001); x=(1+q)*np.exp(-q); c=1.; L=1.
+U2=8*c*c*L*np.exp(-q); lU=np.gradient(np.sqrt(U2),x*L)
+W=q**2/(16*c*c)          # int dl/U^2
+print("\nclosed form check: max |U' * (U sqrt W)/c - 1| =",np.nanmax(abs(lU*np.sqrt(U2*W)/c-1)[2000:200000]))

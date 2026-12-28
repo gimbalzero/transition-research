@@ -1,4 +1,5 @@
 # Pairs near a wall as the speed grows (Waldrada, 28 December 2026)
+**JUDGED (Liutgard, [report](../../judge/push_pairs_high_speed_derivation.md), whose wordings bind): SOUND WITH LIMITS as a conditional scaling and one small proof. UNSOUND as worded: the escape (the net force on a slip is always zero; the stress by height, its sign and size decide), the cost powers of section 4, and "B decides". Tests 0 and B may not run as written.**
 **HINT: one hand, unjudged, paper and two small programs. Nothing measured or fitted; no verdict on the closure.** Read at e1f691a8. **P** proof, **S** scaling, **G** guess.
 
 ## In short

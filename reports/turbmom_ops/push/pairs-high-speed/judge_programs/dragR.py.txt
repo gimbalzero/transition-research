@@ -1,0 +1,45 @@
+"""Liutgard. Stress that small swirls put on a very long wave with profile phi_m(y) (uniform slip: m=0), from the pair closure's own C and G,
+size-4 net (free-slip planes). F_nm = int phi_n' <u_j v>, response to a steady disturbance; F_0m=0 always (momentum).
+usage: S nu q Vlist   -- prints no stress of the flow itself."""
+import sys,numpy as np,net,pr,time
+S,nu,q=map(float,sys.argv[1:4]);Vs=[float(v) for v in sys.argv[4].split(',')];gr=None
+y,w=net.y,net.w;H=pr.H
+n=net.Net(4,nu,q);K=n.K;kx=n.kx;kz=np.array([b/n.m for a,b in n.hv])
+F=[net.fld(kx[i],kz[i])[0] for i in range(K)]
+# rebuild L with gradient S
+Lv=np.array([-nu*np.diag(k) for k in n.K2])+0j;n.L=Lv+S*(n.L-Lv)
+ph=[np.ones(12)]+[2**.5*np.cos(m*y) for m in(1,2)];dp=[0*y]+[-2**.5*m*np.sin(m*y) for m in(1,2)]
+def ops(c):                                  # c=0 slip in x, 2 slip in z
+    kc=kx if c==0 else kz
+    B=np.array([[-(1j*kc[i]*np.einsum('y,acy,bcy->ab',w*ph[m],F[i].conj(),F[i])+np.einsum('y,ay,by->ab',w*dp[m],F[i][:,c].conj(),F[i][:,1])) for i in range(K)] for m in range(3)])
+    T=np.array([[np.einsum('y,ay,by->ab',w*dp[m],F[i][:,c],F[i][:,1].conj()) for i in range(K)] for m in range(3)])
+    return B,T
+O={0:ops(0),2:ops(2)}
+class R(pr.P):
+    ride=None
+    def parts(s,G,C,leg=False):
+        o=super().parts(G,C,leg);r=s.ride[:,None,None,None]
+        return (o[0]-r*G,o[1]+r*C)+tuple(o[2:])
+def M(s,G,C):
+    r={}
+    for c in O:
+        B,T=O[c]
+        X=np.einsum('a,kaij,mkjl,kanl->mkin',s.w,G,B,C.conj(),optimize=True);X=X+H(X)
+        r[c]=2*np.real(np.einsum('nkab,mkab->nm',T,X))
+    return r
+def anis(s,G,C):  # how far C is from G R
+    r=(C[:,0]+H(C[:,0]))/2;return abs(C-G@r[:,None]).max()/abs(r).max()
+
+# energies held at those of the settled V=0 state (push solved for); ride V; step shrinks with V
+s=R(n,.05,256);s.ride=0*kx;Q=np.repeat(np.eye(3)[None]*q/4,K,0)+0j
+s1=R(n,.1,128);s1.ride=0*kx;G,C=s1.start(np.repeat(np.eye(3)[None]*.125,K,0)+0j,2.)
+G,C,_,it=s1.solve(G,C,Q=Q,tol=1e-6,itmax=300,mix=.3);R0=(C[:,0]+H(C[:,0]))/2;E=2*np.real(np.einsum('kaa->',R0));rms=(E/3)**.5;print('start',it,'rms',rms)
+for V in Vs:
+    for f in (1,2):
+        h=min(.05,.1/V if V else 1)/f;N=min(int(6/h),700);s=R(n,h,N);s.ride=V*V*(kx**2+kz**2)
+        a=s.a[None,:,None,None];kk=(kx**2+kz**2)[:,None,None,None]
+        g=np.exp(-1.*a-.5*kk*V*V*a*a);G=np.eye(3)[None,None]*g+0j;C=R0[:,None]*g;t=time.time()
+        G,C,_,it=s.solve(G,C,R=R0,tol=1e-5,itmax=80,mix=.5)
+        if G is None or it[1]>1e-4: print('V',V,'not settled',it,flush=True);break
+        m=M(s,G,C)
+        print(f"V/rms {V/rms:.2f} h{h:g} it{it[0]} "+' '.join(f"{'x-z'[c]}: F20 {m[c][2,0]:+.6f} F22 {m[c][2,2]:+.5f} ratio {m[c][2,0]/m[c][2,2]:+.5f} *(V/rms)^2 {m[c][2,0]/m[c][2,2]*(V/rms)**2:+.4f};" for c in O)+f" tail {abs(G[:,-1]).max():.0e} {time.time()-t:.0f}s",flush=True)
