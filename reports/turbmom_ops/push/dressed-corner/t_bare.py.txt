@@ -1,0 +1,21 @@
+"""check (a): bare corners put into the loop give the ring; first-order change of stress against the time-domain programs.
+python t_bare.py NAME TWIN J m"""
+import sys,time,numpy as np,cflow,base,mw
+name,sg,J,m=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);t0=time.time()
+n,tri,P,Q,nt,m=cflow.setup(name,sg,J,m);G,C=base.pair(name)
+print(f'{name} twin {sg} J {J} dw {nt.dw:.4f} range {J*nt.dw:.2f}: trios {len(nt.trios)} stored {len(nt.reps)} triangles {len(nt.tri_list)}; stored corner {len(nt.reps)*nt.K**2*216*8/1e6:.0f} MB',flush=True)
+Df,c=cflow.lines(tri,P,Q,nt,m,G,C)
+# the frequency-grid lines against the pair solution at equal times
+e0=max(np.abs(c[k].sum(0)*nt.dw/2/np.pi-C[k,0]).max()/np.abs(C[k,0]).max() for k in range(tri.K))
+print('equal-time average from the grid, worst miss',f'{e0:.3f}',f'{time.time()-t0:.0f}s',flush=True)
+D=nt.vertex(nt.zero(),Df);print('triangles of bare corners done',f'{time.time()-t0:.0f}s',flush=True)
+np.save(f'D1_{name}{sg}_{J}_{m}.npy',D)
+S,N=nt.selfenergy(D,Df);print('self-energy done',f'{time.time()-t0:.0f}s',flush=True)
+dS,dD=cflow.ages(tri,P,nt,S,N,nt.reps_out,n.hv)
+old=P.sums;res=[]
+w=np.full(P.na,P.da);w[0]/=2
+W=np.einsum('a,kaij,kalj->kil',w,dD,G.conj())+np.einsum('a,kaij,kalj->kil',w,dS,C.conj());e=2*np.trace(W,axis1=1,axis2=2).real
+for l in(.05,-.05):
+    P.sums=lambda g,c,l=l:tuple(x+l*y for x,y in zip(old(g,c),(dS,dD)));g,c,_,i=P.solve(G,C,Q=Q,tol=1e-8);res.append((mw.uv_of(n,c[:,0]),mw.E_of(c[:,0]).sum()))
+P.sums=old;d=[(a-b)/.1 for a,b in zip(*res)]
+print(f'first order: size of stress change {-d[0]:+.5f}  E {d[1]:+.4f}  exchange left over/gross {e.sum()/np.abs(e).sum():+.1e}  {time.time()-t0:.0f}s',flush=True)

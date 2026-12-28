@@ -1,5 +1,5 @@
 # The dressed corner on the size 4 flows (Hildelith, route 6, 28 December 2026)
-**Status:** 18:10 UTC. Lines committed, nothing run yet beyond reproducing the pairs (.8774, .7789). Part 1 expected by 19:15, first word on part 2 by 21:30. Odd: nothing.
+**Status:** 18:10 UTC. Part 1: S settled at full weight (ring steps .2, .1); U and step .05 running. Part 2: program built and checked on the made-up nets; expected numbers by 20:00. Odd: at step .1 the stress moves .0026 from step .2.
 
 ## Lines, written before any run of this page
 I know the exact, pairs and twin values from the rivals' pages. So this can refute or show promise; it chooses no form.
