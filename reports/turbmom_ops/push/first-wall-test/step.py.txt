@@ -1,24 +1,26 @@
-"""The step, per net: the settled exact and twin states (phase spin) go on for .5 time units at h and h/2, from h = .005.  Accept h if the
-total swirl energy moves <= .1% and the outermost waves' <= 1% in both; else halve.  Prints relative changes only.  Writes step.json."""
+"""The step, per net: the settled exact and twin states (phase spin; 5x5, N, B: exact) go on for .5 time units at h and h/2, from h = .005.
+Accept h if the total swirl energy moves <= .1% and the outermost waves' <= 1% in all; else halve, not below .000625 (then the net is out,
+"no step").  Prints relative changes only.  Writes step.json."""
 import json
 exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
 from b1d_row_guard import RowGuard, NearRow, Incomplete
 
 
-def go(net, group, h, glog):
+def go(net, group, i, h, glog):
+    """.5 time units from the settled state at step h -> energy, outermost waves' energy"""
     sim = w.channel(net)
-    term = w.set_group(sim, group, w.seed("signs", "spin", net, 0))
-    sim.load((w.OUT / (w.tag("spin", net, group, 0) + ".npz")).as_posix())
+    term = w.set_group(sim, group, w.seed("signs", "spin", net, i))
+    sim.load((w.OUT / (w.tag("spin", net, group, i) + ".npz")).as_posix())
     guard = RowGuard("wall-twin-step", log=lambda *x: print(*x, file=glog, flush=True))
     try:
         with guard.solve("plane", Re_tau=w.RE) as s:
             for _ in range(int(round(.5 / h))):
                 sim.step(dt=h, nonlinear=term)
             k, o = w.energy(sim), w.outer(sim)
-            if np.isfinite(k):
+            if w.status(k) == "alive":
                 s.result(Re_tau=w.RE, Re_b=w.bulk(sim) * w.RE)
             else:
-                s.failed("blew up")
+                s.failed(w.status(k))
         guard.close()
     except (NearRow, Incomplete) as e:
         print(type(e).__name__, e, file=glog, flush=True)
@@ -27,40 +29,63 @@ def go(net, group, h, glog):
         except (NearRow, Incomplete) as again:
             print(type(again).__name__, again, file=glog, flush=True)
         raise
+    if w.status(k) == "BLEW UP":
+        with open(w.OUT / "blown", "a") as f:
+            f.write("step_%s_%s_h%g\n" % (net, group, h))
+        raise SystemExit("net %s %s at h %g: BLEW UP: the phase stops and goes to the judge" % (net, group, h))
     return k, o
+
+
+def settled(net, group):
+    """the first start whose spin-up lived, or None"""
+    for i in range(6):
+        f = w.OUT / (w.tag("spin", net, group, i) + ".done")
+        if not f.exists():
+            raise SystemExit("spin-up not finished: " + w.tag("spin", net, group, i))
+        word = f.read_text().strip()
+        if word == "done":
+            return i
+        if word != "died":
+            raise SystemExit("net %s %s: spin-up %s" % (net, group, word))
+    return None
+
+
+def out_of(net, why):
+    (w.OUT / ("out_" + net)).write_text(why + "\n")
+    print("net %s is out: %s" % (net, why), flush=True)
 
 
 def main():
     w.cleared()
+    if w.blown():
+        raise SystemExit("a run blew up: the phase waits for the judge")
     out = {}
     glog = open(w.OUT / "step.guard", "a")
     for net in w.NETS:
-        if (w.OUT / ("stop_" + net)).exists():
-            print("net", net, "is stopped"); continue
-        groups = [g for g in ("E1", "T") if (w.OUT / (w.tag("spin", net, g, 0) + ".done")).read_text().strip() == "done"]
-        if len(groups) < 2:
-            print("net", net, "spin states that died: %d; the step test uses the living ones (none: .0025)" % (2 - len(groups)))
-        if not groups:
-            out[net] = .0025; continue
-        h = .005
+        if w.gone(net):
+            print("net", net, "is", w.gone(net)); continue
+        states = {g: settled(net, g) for g in (("E1", "T") if net in w.TWIN else ("E1",))}
+        if None in states.values():
+            out_of(net, "no step (no settled state: every start died)"); continue
         try:
-            while True:
+            for h in w.STEPS:
                 ok = True
-                for g in groups:
-                    (k1, o1), (k2, o2) = go(net, g, h, glog), go(net, g, h / 2, glog)
+                for g, i in states.items():
+                    (k1, o1), (k2, o2) = go(net, g, i, h, glog), go(net, g, i, h / 2, glog)
+                    if "died" in (w.status(k1), w.status(k2)):
+                        ok = False; print("net %s %-2s h %.6g: died" % (net, g, h), flush=True); continue
                     dk, do = abs(k1 / k2 - 1), abs(o1 / o2 - 1)
                     print("net %s %-2s h %.6g: energy moves %.2e, outermost waves' %.2e" % (net, g, h, dk, do), flush=True)
                     ok &= bool(dk <= 1e-3 and do <= 1e-2)
                 if ok:
+                    out[net] = h
+                    print("net %s: h = %.6g" % (net, h), flush=True)
                     break
-                h /= 2
-                if h < .5 / 3200:
-                    raise SystemExit("net %s: no step down to %g passes" % (net, h))
+            else:
+                out_of(net, "no step (none down to %g passes)" % w.STEPS[-1])
         except (NearRow, Incomplete) as e:
             (w.OUT / ("stop_" + net)).write_text("step\n")
-            print("net %s: GUARD STOP (%s)" % (net, type(e).__name__)); continue
-        out[net] = h
-        print("net %s: h = %.6g" % (net, h), flush=True)
+            print("net %s: GUARD STOP (%s)" % (net, type(e).__name__))
     (w.jdir() / "step.json").write_text(json.dumps(out) + "\n")
 
 

@@ -1,5 +1,5 @@
 """Checks before anything at Re_tau 120; all made-up fields at Re_tau 90 and made-up numbers.  checks.py.txt [name ...]
-builtin, exchange, factor, profiles, copies, resume, reading"""
+builtin, exchange, factor, profiles, copies, resume, reading, lived, blowup, starts"""
 import os, sys, subprocess, tempfile, shutil, json
 os.environ["WT_RE"] = "90"; os.environ.pop("WT_SHORT", None)
 exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
@@ -62,9 +62,9 @@ def check_exchange():
 
 
 def check_factor():
-    """F by chdns' class weights equals the signed sum with factor 1.05, 1.1 on every trio of three swirls"""
+    """F by chdns' class weights equals the signed sum with factor 1.05 on every trio of three swirls"""
     for net in ("7", "9"):
-        for g in ("F5", "F10"):
+        for g in w.FACTOR:
             sim = made_up(net, 3)
             b = rhs(sim, w.hook(sim.Kx, sim.Kz, lambda k: w.FACTOR[g]))
             w.set_group(sim, g, 0)
@@ -221,9 +221,8 @@ def check_reading():
         data = {}
         for net in ("5", "7", "9", "D", "N", "B"):
             data[net] = {g: six() for g in w.GROUPS[net]}
-            for g in ("F5", "F10"):
-                if g in data[net]:
-                    data[net][g] = six(Ub=1.02 if g == "F5" else 1.04, ou=1.1, ov=1.1)
+            if "F5" in data[net]:
+                data[net]["F5"] = six(Ub=1.02, ou=1.1, ov=1.1)
             if "T" in data[net]:
                 data[net]["T"] = six(Ub=.98, ou=1.15)
         for (net, g), v in dict(over).items():
@@ -280,7 +279,119 @@ def check_reading():
     line("pilot, made up: length rule", abs(T - want) if s == 50 else 0, 1)
 
 
-ALL = dict(builtin=check_builtin, exchange=check_exchange, factor=check_factor, profiles=check_profiles, copies=check_copies, resume=check_resume, reading=check_reading)
+def load_mod(n):
+    from importlib.machinery import SourceFileLoader
+    import importlib.util
+    ldr = SourceFileLoader(n + "_mod", str(w.HERE / (n + ".py.txt")))
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader(n + "_mod", ldr)); ldr.exec_module(m)
+    return m
+
+
+def check_lived():
+    """the word on lived time (D) on made-up lifetimes; a line is met when the number of wrong words is below 1"""
+    R = load_mod("read")
+    full = [3400] * 6
+    short = [200, 250, 300, 350, 400, 450]
+
+    def words(**over):
+        lived = {n: {g: list(full) for g in w.GROUPS[n]} for n in ("5", "7", "9", "D")}
+        for k, v in over.items():
+            net, g = k.split("_")
+            lived[net[1:]][g] = v
+        return R.lived_words(lived, lambda s: None)
+    wrong = lambda ws, want: sum(not ws[n].startswith(x) for n, x in want.items())
+    every = lambda x: {"7": x, "9": x, "D": x}
+    line("made up: all live, can't tell (wrong words)", wrong(words(), every("can't tell")), 1)
+    line("made up: the twin dies sooner", wrong(words(n7_T=short, n9_T=short, nD_T=short), every("the twin dies sooner on this net, in this box")), 1)
+    line("made up: the twin lives longer", wrong(words(n7_E1=short, n9_E1=short, nD_E1=short, n7_E2=short, n9_E2=short), every("the twin lives longer on this net, in this box")), 1)
+    mixed = [200, 3400, 250, 3400, 300, 3400]
+    line("made up: the twin lives longer, E2 like E1", wrong(words(n7_E1=short, n7_E2=short[::-1], n7_T=full), {"7": "the twin lives longer"}), 1)
+    line("made up: E2 against E1 is the largest too: void, 7 and D", wrong(words(n7_E2=short, n7_T=short, nD_T=short), {"7": "can't tell (void", "D": "can't tell (void"}), 1)
+    line("made up: one twin death alone is can't tell", wrong(words(n9_T=[100] + full[1:]), {"9": "can't tell"}), 1)
+    line("made up: deaths in both, no clear side, can't tell", wrong(words(n9_T=mixed, n9_E1=mixed[::-1]), {"9": "can't tell"}), 1)
+    # given where a death puts the net out: the reading with a dead exact run still says the word
+    y, wy, _ = w.quadrature(90.0)
+    one = dict(Ub=15., dU=-45 * y, uu=1 + 0 * y, vv=1 + 0 * y, ww=1 + 0 * y)
+    data = {"7": {g: [one] * 6 for g in w.GROUPS["7"]}}
+    data["7"]["E1"] = [None] + [one] * 5
+    lived = {"7": {g: list(full) for g in w.GROUPS["7"]}}
+    lived["7"]["T"] = short
+    ws = R.read(data, y, wy, lived)[1]
+    line("made up: word given on a net that a death puts out (misses)", float(not ws.get(("7", "lived"), "").startswith("the twin dies sooner")) + float(("7", "d") in ws), 1)
+
+
+def check_blowup():
+    """a forced blow-up is "BLEW UP" and not a death, stops the phase; a forced death is one; a half-made save starts the run again"""
+    d = tempfile.mkdtemp()
+
+    def go(out, i, *more):
+        env = dict(os.environ, WT_DIR=out, WT_SHORT="0.04", WT_RE="90")
+        os.makedirs(os.path.join(out, "Re90"), exist_ok=True)
+        with open(os.path.join(out, "Re90", "step.json"), "w") as f:
+            json.dump({"7": .005}, f)
+        r = subprocess.run([sys.executable, "-B", str(w.HERE / "run.py.txt"), "pilot", "7", "E1", str(i), *more], env=env, check=True, capture_output=True, text=True)
+        return r.stdout.strip()
+
+    for how, factor, want in (("blow", 1e4, "BLEW UP"), ("die", 1e-6, "died")):
+        out = os.path.join(d, how)
+        go(out, 0, "--stop-at", "2.5")
+        p = os.path.join(out, "Re90", "pilot_7_E1_0.npz")
+        with np.load(p) as z:
+            st = {k: z[k].copy() for k in z.files}
+        st["a"] *= factor; st["b"] *= factor
+        np.savez(p, **st)
+        said = go(out, 0)
+        line("forced %s: the run says '%s' (misses)" % (how, want), float(not said.endswith(want)), 1)
+        marked = os.path.exists(os.path.join(out, "Re90", "blown"))
+        line("forced %s: phase marker %s (misses)" % (how, "set" if how == "blow" else "not set"), float(marked != (how == "blow")), 1)
+        nxt = go(out, 1)
+        line("forced %s: the next run is %s (misses)" % (how, "not started" if how == "blow" else "run"), float(("not run" in nxt) != (how == "blow")), 1)
+    out = os.path.join(d, "half")
+    go(out, 0, "--stop-at", "2.5")
+    os.unlink(os.path.join(out, "Re90", "pilot_7_E1_0.npz"))
+    line("half-made save: both deleted, run starts again and ends (misses)", float(not go(out, 0).endswith("done")), 1)
+    shutil.rmtree(d)
+
+
+# one step x carrying speed as at 120: the laminar mean at mid-channel less the frame is 60 - 10 = 50 there, 45 - 10 = 35 at 90
+SCALE = 50 / 35
+
+
+def one_start(job):
+    net, group, i, h = job
+    sim = w.channel(net)
+    term = w.set_group(sim, group, w.seed("signs", "check-starts", net, i))
+    w.start(sim, w.KIND[i], w.seed("start", "check-starts", net, group, i))
+    for n in range(int(w.WARM / .5)):
+        for _ in range(int(round(.5 / h))):
+            sim.step(dt=h, nonlinear=term)
+        word = w.status(w.energy(sim))
+        if word != "alive":
+            return word, (n + 1) * .5
+    return "alive", w.WARM
+
+
+def check_starts():
+    """every kind of start on every net and group lasts its first 50 units at Re_tau 90, step x carrying speed as at 120"""
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    w.library()
+    h = w.H_START * SCALE
+    jobs = [(n, g, i, h) for n in w.NETS for g in ("E1",) + (("T",) if n in w.TWIN else ()) + (("F5",) if "F5" in w.GROUPS[n] else ())
+            for i in (0, 2, 4)]
+    must_fail = [("N", "E1", 0, .005 * SCALE), ("9", "E1", 0, .005 * SCALE)]     # a laminar-mean start: the blunted one is carried slowly
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork")) as pool:
+        got = list(pool.map(one_start, jobs + must_fail))
+    for job, (word, t) in zip(jobs, got):
+        line("start survives: net %s %-2s %-7s h %.5g (%s at %g)" % (job[0], job[1], w.KIND[job[2]], job[3], word, t), float(word != "alive"), 1)
+        if word == "died":                                         # the step's doing, or the field's?
+            again = one_start(job[:3] + (job[3] / 2,))
+            print("  the same start at half the step: %s at %g" % again, flush=True)
+    for job, (word, t) in zip(must_fail, got[len(jobs):]):
+        line("must fail: net %s %-7s at h %.5g blows up (%s at %g)" % (job[0], w.KIND[job[2]], job[3], word, t), float(word == "BLEW UP"), .5, above=True)
+
+
+ALL = dict(lived=check_lived, blowup=check_blowup, starts=check_starts, builtin=check_builtin, exchange=check_exchange, factor=check_factor, profiles=check_profiles, copies=check_copies, resume=check_resume, reading=check_reading)
 print("guard, plane Re_tau 90 before anything:", RowGuard("wall-twin-checks", log=lambda *x: None).check("plane", Re_tau=90))
 for n in sys.argv[1:] or ALL:
     print("== " + n + ": " + ALL[n].__doc__.split(";")[0].strip(), flush=True)

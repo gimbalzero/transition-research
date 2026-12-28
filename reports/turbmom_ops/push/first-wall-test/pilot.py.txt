@@ -32,8 +32,9 @@ def settle_and_length(series, kinds, sample=.5, short=1.0):
         ub = [np.mean(x[int(round(settle * short / sample)):]) for x in runs if x is not None]
         var[g] = np.var(ub, ddof=1) / np.mean(ub) ** 2 if len(ub) > 1 else np.nan
         lines.append("  %s: scatter of one run over %d time units: %.3f%%" % (g, window, 100 * np.sqrt(var[g])))
-    # noise of d = 6 runs against 6: 2 sqrt((var_exact + var_twin)/6 * window/T) = .25%
-    T = window * sum(var.values()) / 6 * (2 / .0025) ** 2
+    # noise of d = 6 runs against 6: 2 sqrt((var_exact + var_twin)/6 * window/T) = .25%.  No twins (5x5, N, B): the exact scatter twice
+    both = sum(var.values()) if "T" in var else 2 * var["E1"]
+    T = window * both / 6 * (2 / .0025) ** 2
     T = 1500 if not np.isfinite(T) else int(min(1500, max(500, np.ceil(T / 10) * 10)))
     lines.append("  settle %d, T %d" % (settle, T))
     return settle, T, lines
@@ -41,21 +42,26 @@ def settle_and_length(series, kinds, sample=.5, short=1.0):
 
 def main():
     w.cleared()
+    if w.blown():
+        raise SystemExit("a run blew up: the phase waits for the judge")
     out = {}
     for net in w.NETS:
-        if (w.OUT / ("stop_" + net)).exists():
-            print("net", net, "is stopped"); continue
+        if w.gone(net):
+            print("net", net, "is", w.gone(net)); continue
         series = {}
-        for g in ("E1", "T"):
+        for g in (("E1", "T") if net in w.TWIN else ("E1",)):
             series[g] = []
             for i in range(6):
                 name = w.tag("pilot", net, g, i)
-                if (w.OUT / (name + ".done")).read_text().strip() == "died":
+                word = (w.OUT / (name + ".done")).read_text().strip()
+                if word == "died":
                     series[g].append(None); continue
+                if word != "done":
+                    raise SystemExit("%s: %s" % (name, word))
                 with np.load(w.OUT / (name + ".npz.sums.npz")) as z:
                     series[g].append(z["series"])
         settle, T, lines = settle_and_length(series, w.KIND, short=w.SHORT)
-        out[net] = dict(settle=settle, T=T, exact_deaths=sum(x is None for x in series["E1"]), twin_deaths=sum(x is None for x in series["T"]))
+        out[net] = dict(settle=settle, T=T, exact_deaths=sum(x is None for x in series["E1"]), twin_deaths=sum(x is None for x in series.get("T", [])))
         print("net", net); print("\n".join(lines))
         if out[net]["exact_deaths"]:
             print("  the exact flow dies on this net: the net is out")

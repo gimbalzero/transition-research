@@ -15,8 +15,12 @@ SHORT = float(os.environ.get("WT_SHORT", 1))                     # dry runs only
 FRAME = 10.0
 # name: Kx, Kz, N (v motions N-3 = 16 or 24, eta motions N-2), Lz/pi
 NETS = {"5": (2, 2, 19, .5), "7": (3, 3, 19, .5), "9": (4, 4, 19, .5), "D": (3, 3, 27, .5), "N": (10, 10, 27, .5), "B": (3, 6, 19, 1.)}
-GROUPS = {"5": ("E1", "E2", "T"), "7": ("E1", "E2", "T", "F5", "F10"), "9": ("E1", "E2", "T", "F5", "F10"), "D": ("E1", "T"), "N": ("E1",), "B": ("E1",)}
-FACTOR = {"F5": 1.05, "F10": 1.1}
+GROUPS = {"5": ("E1", "E2"), "7": ("E1", "E2", "T", "F5"), "9": ("E1", "E2", "T", "F5"), "D": ("E1", "T"), "N": ("E1",), "B": ("E1",)}
+FACTOR = {"F5": 1.05}
+TWIN = tuple(n for n, g in GROUPS.items() if "T" in g)          # 7, 9, D: the nets with twin runs
+STEPS = (.005, .0025, .00125, .000625)                          # the step test's; none below the last
+H_START = .00125                                                # spin-up, and the first 50 units of every run: this or the net's step, the smaller
+WARM = 50.0
 KIND = ("random", "random", "rolls", "rolls", "blunted", "blunted")
 PHASES = ("spin", "pilot", "prod")
 
@@ -224,6 +228,26 @@ def profiles(sim, U, R):
     a, b = out[1], out[-1]
     return dict(Ub=float(.5 * sim.basis.int_chi @ U), dU=(a[0] - b[0]) / 2, uu=(a[1] + b[1]) / 2, vv=(a[2] + b[2]) / 2,
                 ww=(a[3] + b[3]) / 2, uv=(a[4] - b[4]) / 2)
+
+
+def status(E):
+    """of a run's swirl energy at a sample: a blow-up is a failure of the arithmetic, never a death"""
+    if not np.isfinite(E) or E > 1e6:
+        return "BLEW UP"
+    return "died" if E < .1 else "alive"
+
+
+def gone(net):
+    """why a net gives no runs: stopped by the guard, or out (no step); else None.  (A pilot death: length.json.)"""
+    for word in ("stop", "out"):
+        if (OUT / (word + "_" + net)).exists():
+            return "stopped by the guard" if word == "stop" else "out: " + (OUT / (word + "_" + net)).read_text().strip()
+    return None
+
+
+def blown():
+    """a run that blew up stops the phase, and every later one, until a judge has seen it"""
+    return (OUT / "blown").exists()
 
 
 def tag(phase, net, group, i):
