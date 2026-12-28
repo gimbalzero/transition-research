@@ -55,7 +55,8 @@ def verdict():
     return "neither (dipped below 0.1, not dead at the end)", first
 
 
-guard = RowGuard("walls-by-copies")
+glog = open(os.path.join(os.environ.get('CB_STATE', '.'), tag + '.guard'), 'a')       # the guard's own lines (they carry Re_b): a file apart
+guard = RowGuard("walls-by-copies", log=lambda *x: print(*x, file=glog, flush=True))
 wall = time.time()
 with guard.solve("plane", Re_tau=a.Re) as s:
     while not status and sim.t < a.T - 1e-9:
@@ -73,6 +74,9 @@ with guard.solve("plane", Re_tau=a.Re) as s:
 guard.close()
 v, first = verdict()
 E = series[:, 0]
+if signs == 'true':                                          # the truncated true flow: lives / dies only
+    print("RESULT %s: %s; watched to t = %g of %g; first E < 0.1 at %s" % (tag, v, sim.t, a.T, 'never' if first is None else '%g' % first), flush=True)
+    sys.exit(0)
 step = max(1, len(E) // 20)
 print("trace %s: t E/E(0) share_of_E_in_kx0 | " % tag + " | ".join("%.0f %.3g %.2f" % (.5 * (i + 1), E[i] / E0, series[i, 1] / max(E[i], 1e-300)) for i in range(step - 1, len(E), step)))
 print("RESULT %s: %s; watched to t = %g of %g; first E < 0.1 at %s; over the second half E/E(0) mean %.3g min %.3g max %.3g; kx=0 share %.2f; %.0fs"

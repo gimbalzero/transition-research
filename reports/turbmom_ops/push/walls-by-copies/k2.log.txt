@@ -1,5 +1,2 @@
-row guard, walls-by-copies-checks: before plane Re_tau 40: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
 K2 dt 0.005: E(0) 11.3342514309 / 11.3342514309   E(1) copies 5.2899652  chdns 5.2894482  gap 9.8e-05   mean U gap 7.9e-06  W gap 1.1e-05
 K2 dt 0.0025: E(0) 11.3342514309 / 11.3342514309   E(1) copies 5.2899645  chdns 5.2898996  gap 1.2e-05   mean U gap 1.2e-06  W gap 1.3e-06
-row guard, walls-by-copies-checks: after plane Re_b 227.197, Re_tau 40: clear; nearest channel row 0, 78.5% off
-row guard, walls-by-copies-checks: 1 solves compared, 0 of them without a result; declared twins met: none
