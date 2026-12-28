@@ -2320,3 +2320,12 @@ passengers' random push on what is given must stay a pair term. (3) Copies with 
 **What broke.** "Dressing each trio costs thousands of core hours": that was one way of summing. "The flow has no answer at full weight": both searches stopped by their own iteration.
 **What it taught.** Before a route is given up for its cost, take the products first and count again.
 (`judge/push_rivals_comparison.md`)
+
+## Pairs near a wall as the speed grows (Waldrada, 28 December 2026)
+**Question.** Does the plain pair closure keep a wall layer that doesn't know the speed?
+**Reasoning.** Momentum fixes the stress. Larger swirls bring slip V² = A u_tau² ln(h/y); pairs count it as forgetting, memory 1/(kV). Feeding against exchange: y U' = C u_tau²/V.
+**Outcome.** No, if slips survive near the wall and pairs don't drag them: shear too weak, speed rise as sqrt(ln Re), with no slip too. All that grows is ride. No choice-free way to drop it found.
+**Label.** HINT, one hand, scaling.
+**What broke.** "The wall supplies the dividing line": only up to a free number.
+**What it taught.** (1) Good answers at low speed can't vouch for pairs. (2) The claim is "independent disturbers"; a ride refutes it exactly. (3) Check first whether pairs drag a uniform slip.
+(`push/pairs-high-speed/page.md`; goes to a judge, its tests 0 and A to somebody else.)

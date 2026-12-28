@@ -1,0 +1,7 @@
+# strong-ride limit of share*V for the same trio: 3*int prod J1(2kx)/(kx) dx ; and exact-law check
+import numpy as np
+from scipy.special import j1
+from scipy.integrate import quad
+f=lambda x: np.prod([j1(2*k*x)/(k*x) if x>0 else 1. for k in (1.,.6,1.6)])
+print("limit share*V =",3*quad(f,0,200,limit=2000)[0])
+for V in (.5,1,2): print(V, 3*quad(lambda x: f(V*x)*np.exp(-3*x),0,40,limit=500)[0])
