@@ -1,0 +1,11 @@
+"""The page's 12 mild starts in my program (their lowest ratio to t=6: .033 .158 .111 .116 .062 .040 .277 .064 .080 .015 .198 .254); and 100 own mild starts to t=6."""
+from mom import *
+src=open('a1.py').read();exec(src[src.index('def low('):src.index("for h in (.01,.005): print")])
+o=[]
+for k in range(12):
+    r=np.random.default_rng(500+k);E=np.exp(r.normal(size=6));E*=6/E.sum();A=tab(np.random.default_rng(k));o.append(round(float(low(A,E,.01,6.)[0][0]),3))
+print('theirs:',o)
+b=0
+for k in range(100):
+    r=np.random.default_rng(123000+k);A=tab(r);E=np.exp(r.normal(size=6));E*=6/E.sum();b+=low(A,E,.01,6.)[1] is not None
+print('own mild starts negative by t=6:',b,'of 100')

@@ -1,0 +1,28 @@
+"""Settled answers with three swirls unstirred: which energies are negative, how large, stable or not, reached from strangers; draws of the exact flow beside them."""
+from mom import *; import sys
+src=open('a2.py').read();exec(src.split("tot={c:")[0].replace("kind=sys.argv[1]; nn=int(sys.argv[2]);","kind='fed';"))
+def net(k,f=1.5):
+    r=np.random.default_rng(81000+k);A=tab(r);n=np.exp(r.uniform(-1,1,6))*.3;F=np.exp(1.5*r.normal(size=6));F[r.permutation(6)[:3]]=0.;S=n*F;S*=1.8/S.sum();return A,n,S
+def draws(A,n,S,c,T0,T1,M=3000,h=.01,seed=1):
+    r=np.random.default_rng(seed);u=np.sqrt(S/n)*r.normal(size=(M,6));acc=[]
+    def f(u):
+        o=-n*u
+        for t,v in zip(EDGE,A):
+            for i in range(3): o[:,t[i]]+=c*v[i]*u[:,t[(i+1)%3]]*u[:,t[(i+2)%3]]
+        return o
+    for i in range(int(T1/h)):
+        u=u+np.sqrt(S*h)*r.normal(size=u.shape); a=f(u);b=f(u+h/2*a);d=f(u+h/2*b);e=f(u+h*d);u=u+h/6*(a+2*b+2*d+e)+np.sqrt(S*h)*r.normal(size=u.shape)
+        if i*h>=T0 and i%10==0: acc.append((u*u).mean(0))
+    acc=np.array(acc);m=len(acc)//8;b=acc[:8*m].reshape(8,m,6).mean(1);return acc.mean(0),b.std(0)/8**.5
+for k in range(40):
+    A,n,S=net(k);s=Set(6,*six(A,n,S));cs=[.2,.5,1.,2.]
+    o,l=follow(s,n,S,2.);L=[]
+    for c in o:
+        e=o[c][s.e];g=np.linalg.eigvals(s.J(o[c],c)).real.max()
+        if e.min()<-1e-4*e.max(): L.append((c,int(e.argmin()),'%.1e'%(e.min()/e.max()),'grows' if g>1e-9 else 'stable'))
+    if L: print(k,'unstirred',[i for i in range(6) if S[i]==0],L,flush=True)
+A,n,S=net(13);s=Set(6,*six(A,n,S));cs=[1.];o,_=follow(s,n,S,1.)
+print('net 13, c=1: set',np.round(o[1.][s.e],5));d,e=draws(A,n,S,1.,30,60);print('   draws',np.round(d,5),'+-',np.round(e,5))
+x=s.gauss(S/n)
+for i in range(12000): x=s.step(x,1.,.01)
+print('   marched from strangers to t=120:',np.round(x[s.e],5),'loss rates',n.round(2),'stirring',S.round(3))

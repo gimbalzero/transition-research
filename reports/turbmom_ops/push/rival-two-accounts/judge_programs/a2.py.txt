@@ -1,0 +1,45 @@
+"""Settled states of the set, followed up from weak exchange; nets of six, own couplings. For each c: least/largest energy, least <ua^2 ub^2> over product, T^2 over Ra<ub^2uc^2>, fastest growth of a nudge.
+Then marched from strangers with the settled run's stirring."""
+from mom import *; import sys
+kind=sys.argv[1]; nn=int(sys.argv[2]); cs=[.1,.2,.3,.5,.7,1.,1.4,2.,3.,4.5,7.,10.]
+def follow(s,n,S,cmax):
+    x=s.gauss(np.maximum(S/n,1e-9));c=0.;dc=.02;out={};goal=list(cs)
+    while goal and goal[0]<=cmax:
+        t=min(c+dc,goal[0]);y=x.copy();ok=False
+        for _ in range(12):
+            d=np.linalg.solve(s.J(y,t),s.f(y,t));y=y-d
+            if not np.isfinite(y).all(): break
+            if abs(d).max()<1e-11*max(1,abs(y).max()): ok=True;break
+        if ok and abs(y-x).max()<.35*max(1.,abs(x).max()):
+            x=y;c=t;dc=min(dc*1.4,.25)
+            if t==goal[0]: out[t]=x.copy();goal.pop(0)
+        else:
+            dc/=2
+            if dc<1e-5: return out,c
+    return out,None
+tot={c:[0,0,0,0,0] for c in cs};lost=[]
+for k in range(nn):
+    r=np.random.default_rng(81000+k);A=tab(r);n=np.exp(r.uniform(-1,1,6))*.3;F=np.exp(1.5*r.normal(size=6)) if kind!='mild' else np.exp(r.uniform(-1,1,6))
+    if kind=='fed': F[r.permutation(6)[:3]]=0.
+    S=n*F;S*=6*.3/S.sum();s=Set(6,*six(A,n,S));o,l=follow(s,n,S,10.)
+    line=[]
+    for c in cs:
+        if c not in o: tot[c][4]+=1;continue
+        x=o[c];e=x[s.e];q=min(x[s.ix[(a,a,b,b)]]/max(e[a]*e[b],1e-30) for a in range(6) for b in range(a+1,6) if (a,a,b,b) in s.ix)
+        cs_=max(x[s.ix[t]]**2/(e[t[i]]*x[s.ix[tuple(sorted((t[(i+1)%3],)*2+(t[(i+2)%3],)*2))]]) for t in EDGE for i in range(3))
+        g=np.linalg.eigvals(s.J(x,c)).real.max()
+        tot[c][0]+=1;tot[c][1]+=e.min()<0;tot[c][2]+=(e.min()<0 or q<0 or cs_>1 or cs_<0);tot[c][3]+=g>1e-9
+        line.append(f'{c}:{e.min()/e.max():+.3f}/{cs_:.2f}/{g:+.2f}')
+    # march from strangers, energy S/n, exchange c=2
+    m=[]
+    for c in (1.,3.):
+        x=s.gauss(np.maximum(S/n,1e-3));lo=9;end='';h=.01 if c<2 else .005
+        for i in range(int(40/h)):
+            x=s.step(x,c,h);e=x[s.e]
+            if not np.isfinite(e).all() or abs(e).max()>500: end='OFF %.1f'%((i+1)*h);break
+            lo=min(lo,e.min()/e.max())
+        if not end: end='settles %.0e'%(abs(s.f(x,c)).max()/abs(x).max())
+        m.append(f'c={c}: low {lo:+.3f} {end}')
+        if len(sys.argv)<4: break
+    print(k,'Newton lost at c=%.3f'%l if l else 'followed to 10',' '.join(line[2::3]),'|',*m,flush=True)
+print('c: found, an energy<0, any impossible average, nudge grows, no answer');[print('  ',c,*v) for c,v in tot.items()]

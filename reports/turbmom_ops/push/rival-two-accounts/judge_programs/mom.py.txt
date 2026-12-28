@@ -1,0 +1,72 @@
+"""Own version of rival 10's set, written with plain products (moments) of degree 2,3,4 instead of connected averages, and only those reachable.
+Leaving out the connected average of five means  M5 = sum over the ten splits  M2 M3.  du_a = L_ab u_b + c sum coef u_j u_k + noise 2S."""
+import numpy as np, itertools
+EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+class Set:
+    def __init__(s,n,lin,quad,noise,top=4,close=True):
+        """lin: (a,b,x); quad: (a,j,k,x) du_a+=x u_j u_k; noise: (a,b,S_ab). top: highest degree kept; close: split rule, else zero above"""
+        s.ix={}; todo=[(a,b) for a in range(n) for b in range(a,n)] if n<=3 else [(a,a) for a in range(n)]
+        for a,b,_ in lin: 
+            if a!=b: todo.append(tuple(sorted((a,b))))
+        rows=[]; 
+        def idx(m):
+            if m not in s.ix: s.ix[m]=len(s.ix); todo.append(m)
+            return s.ix[m]
+        st=list(todo); todo.clear()
+        for m in st: idx(m)
+        s.l=[];s.q=[];s.c=[];s.n2=[];s.k=[]
+        for m in todo:                       # grows while running
+            r=s.ix[m]; d=len(m)
+            for i in range(d):
+                rest=m[:i]+m[i+1:]
+                for a,b,x in lin:
+                    if a==m[i]: s.l.append((r,idx(tuple(sorted(rest+(b,)))),x))
+                for a,j,k,x in quad:
+                    if a!=m[i]: continue
+                    w=tuple(sorted(rest+(j,k)))
+                    if len(w)<=top: s.q.append((r,idx(w),x))
+                    elif close:
+                        assert top==4
+                        for p in itertools.combinations(range(5),2):
+                            o=tuple(w[z] for z in range(5) if z not in p); s.c.append((r,idx((w[p[0]],w[p[1]])),idx(o),x))
+                for j in range(i+1,d):
+                    for a,b,x in noise:
+                        if (a,b)==(m[i],m[j]):
+                            rr=m[:i]+m[i+1:j]+m[j+1:]
+                            if rr: s.n2.append((r,idx(rr),2*x))
+                            else: s.k.append((r,2*x))
+        s.N=len(s.ix); import scipy.sparse as sp
+        M=lambda t:sp.csr_matrix(([z[2] for z in t],([z[0] for z in t],[z[1] for z in t])),shape=(s.N,s.N)) if t else sp.csr_matrix((s.N,s.N))
+        s.A=M(s.l)+M(s.n2); s.B=M(s.q); s.b=np.zeros(s.N)
+        for r,x in s.k: s.b[r]+=x
+        if s.c:
+            u={}
+            for r,i,j,x in s.c: u.setdefault((i,j),len(u))
+            s.pi=np.array([z[0] for z in u]);s.pj=np.array([z[1] for z in u])
+            s.C=sp.csr_matrix(([z[3] for z in s.c],([z[0] for z in s.c],[u[z[1],z[2]] for z in s.c])),shape=(s.N,len(u)))
+        else: s.pi=np.zeros(1,int);s.pj=s.pi;s.C=sp.csr_matrix((s.N,1))
+        s.e=np.array([s.ix[(a,a)] for a in range(n)])
+    def f(s,x,c): return s.A@x+s.b+c*(s.B@x+s.C@(x[s.pi]*x[s.pj]))
+    def J(s,x,c):
+        import scipy.sparse as sp
+        P=len(s.pi);r=np.arange(P);D=sp.csr_matrix((x[s.pj],(r,s.pi)),shape=(P,s.N))+sp.csr_matrix((x[s.pi],(r,s.pj)),shape=(P,s.N))
+        return (s.A+c*(s.B+s.C@D)).toarray()
+    def gauss(s,E):
+        x=np.zeros(s.N)
+        for m,i in s.ix.items():
+            v=1.
+            for a in set(m):
+                q=m.count(a); v*=0 if q%2 else E[a]**(q//2)*(1 if q<=2 else 3 if q==4 else 15)
+            x[i]=v
+        return x
+    def step(s,x,c,h):
+        a=s.f(x,c);b=s.f(x+h/2*a,c);d=s.f(x+h/2*b,c);e=s.f(x+h*d,c);return x+h/6*(a+2*b+2*d+e)
+def six(A,n,S): 
+    q=[]
+    for t,v in zip(EDGE,A):
+        for i in range(3): q.append((t[i],t[(i+1)%3],t[(i+2)%3],v[i]))
+    return [(a,a,-n[a]) for a in range(6)],q,[(a,a,S[a]) for a in range(6) if S[a]]
+def tab(r):
+    A=[]
+    for _ in range(4): v=r.normal(size=3);v-=v.mean();A.append(v/np.sqrt((v*v).sum()))
+    return A
