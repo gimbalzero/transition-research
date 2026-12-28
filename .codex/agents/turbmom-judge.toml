@@ -37,6 +37,9 @@ Input: a derivation entry DNN and its commit. Try to show the derivation is wron
    assumption must appear in the table with its physics justification and expected failure.
 3. Constants: list every coefficient and classify it as from the equations, from an exact limit, or calibrated (on
    what data, which commit). A calibrated constant presented as derived is a serious finding.
+   Then list every free choice that isn't a number (form, measure, clock, weight, cutoff, order of steps, which solution
+   counts) and say what physics forces each one. A choice that nothing forces is hidden tuning: name it as an open gap. A
+   choice the page doesn't own up to, or one made because of how a result came out, is a serious finding (rule 11).
 4. Limits: check the derived law's behaviour in each limit the entry claims (wall, edge, centreline, high Re,
    laminar) and in any obvious limit it omits.
 5. Prediction: is it a single number with an uncertainty that follows from the stated assumptions? Are the
