@@ -1,0 +1,22 @@
+from pilot import *
+import sys
+def slowloss(n,d0): n.L[n.slow][0,0]=-d0
+def go(name,a,b,nu,S,q,T,h,burn=60,amp=None,slow=None,low=None,seed=1):
+    t=time.time();n=make(a,b,nu,S,q,slow=slow)
+    if slow: slowloss(n,.05)
+    if low: n.q[n.K2[:,0]>low+1e-9]=0
+    show(name,n,run(n,h,burn,T,16,seed,amp or .3/(a*b)**.25,sys.argv[1]),t)
+if sys.argv[1]=='z':
+    go('slow V2=16 (4,16)',4,16,.02,1.,.004,400,.01,slow=(0,1,2*.05*16/2))
+    go('slow V2=16 (4,16) half step',4,16,.02,1.,.004,400,.005,slow=(0,1,2*.05*16/2),seed=2)
+    go('slow V2=16 (64,16)',64,16,.02,1.,.004,20,.01,burn=30,slow=(0,1,2*.05*16/2))
+    go('stirred nu.015 m2=40',40,40,.015,1.,.004,20,.02,burn=30)
+elif sys.argv[1]=='x':
+    for nu,q in ((.02,.004),(.05,.01)): go(f'stirred nu{nu} q{q} m2=4',4,4,nu,1.,q,1000,.02)
+    for nu in (.02,.03): go(f'unstirred nu{nu} m2=4',4,4,nu,1.,0.,1000,.01)
+    go('no gradient m2=4',4,4,.03,0.,.02,1500,.02,low=2.5)
+    for V2 in (0.,1.,4.): go(f'slow V2={V2} (4,16)',4,16,.02,1.,.004,400,.01,slow=(0,1,2*.05*V2/2))
+else:
+    go('stirred nu.02 m2=20',20,20,.02,1.,.004,60,.02)
+    go('stirred nu.02 m2=40',40,40,.02,1.,.004,40,.02,burn=40)
+    go('unstirred nu.02 m2=40',40,40,.02,1.,0.,40,.02,burn=40)

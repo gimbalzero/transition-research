@@ -1,0 +1,8 @@
+from pilot import *
+# energy kept, trio by trio, true and scrambled; counts
+for mx2,mz2,sg in ((1,1,None),(2,2,None),(4,4,None),(4,4,5),(10,10,None)):
+    n=make(mx2,mz2,.03,1.,.002,sgn=sg);r=np.random.default_rng(1);K=len(n.hv);u=r.normal(size=(K,3))+1j*r.normal(size=(K,3));U=np.concatenate([u,u.conj()])
+    N=np.zeros((K,3),complex);np.add.at(N,n.P[:,0],np.einsum('eabc,eb,ec->ea',n.C,U[n.P[:,1]],U[n.P[:,2]]))
+    print(mx2,mz2,sg,'waves',K,'pairs',len(n.P),'energy leak %.1e'%(abs(np.real(np.vdot(u,N)))/np.linalg.norm(u)/np.linalg.norm(N)))
+for name,nu,q,T,h in (('S6',.03,.002,3000,.02),('U1',.015,0.,3000,.01)):
+    t=time.time();n=make(1,1,nu,1.,q);show(name,n,run(n,h,300,T,16,1,.2),t)

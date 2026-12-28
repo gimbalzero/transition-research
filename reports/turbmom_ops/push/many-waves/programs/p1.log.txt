@@ -1,0 +1,2 @@
+S6: waves 6 pairs/wave 2.7 N_eff 2.3 entries 140 steps/s 92429 (16 flows) | E 4.8240 s 0.0663 halves +0.020 | uv -0.3608 s 0.0057 | Omega 0.888 visc rate 2.75nu | tau(1/e) 1.25 area 1.29 | balance 2.1e-03 | slow E 0.0000 | 2s
+U1: waves 6 pairs/wave 2.7 N_eff 2.3 entries 140 steps/s 147331 (16 flows) | E 26.1494 s 0.3249 halves -0.011 | uv -1.1562 s 0.0141 | Omega 2.060 visc rate 2.94nu | tau(1/e) 0.75 area 0.72 | balance 4.6e-04 | slow E 0.0000 | 2s

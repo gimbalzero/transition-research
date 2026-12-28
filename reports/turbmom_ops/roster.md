@@ -292,7 +292,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Walburg** | judge of Ingunde's page on relations between nets | judge | neutral | done |
 | **Hiltrun** | is Ingunde's statement already in print? | literature | reads the source before naming it | done |
 | **Swintha** | one trio followed whole in a random sea that doesn't answer, then the answer back (on the current Opus: hard) | embedding methods in disordered systems | solves the hard small problem fully before averaging | done: hint filed |
-| **Alberada** | designs the test of many: does what pairs get wrong fade as each wave belongs to more trios (on the current Opus: hard design) | discriminating experiments | writes the lines before any number | at work |
+| **Alberada** | designs the test of many: does what pairs get wrong fade as each wave belongs to more trios (on the current Opus: hard design) | discriminating experiments | writes the lines before any number | done: plan and lines frozen |
+| **Amalswind** | builds and runs the test of many waves (own session) | numerical experiments | trusts no number before its control has failed on purpose | at work |
+| **Gisa** | judge (gate) of the plan for many waves | judge | neutral | at work |
 | **Rikarda** | judge of Swintha's page on a trio in a passive sea | judge | neutral | at work |
 | **Irmtrud** | looks for what forces how long a trio's disturbers last, and for a closure that keeps the exact inequality (on the current Opus: hard) | statistical mechanics away from equilibrium | trusts an exact inequality more than a likeness | done: hint filed |
 | **Adelswind** | judge of Irmtrud's page on a trio's disturbers | judge | neutral | done |

@@ -1,0 +1,19 @@
+from build import *
+import subprocess,time
+def run(n,h,burn,T,nb,seed,amp,tag='p'):
+    e=write(n,tag+'.in');subprocess.run(['./ex',tag+'.in',str(h),str(burn),str(T),str(nb),str(seed),str(max(1,int(.2/h))),tag+'.out',str(amp)],check=True)
+    z=np.fromfile(tag+'.out');os.remove(tag+'.in');os.remove(tag+'.out');K=len(n.hv);s=36*K+3*K;sps=z[-1];ac=z[-81:-1];z=z[:-81].reshape(nb,s)
+    m=z[:,:36*K].reshape(nb,K,3,3,2,2);R=m[...,0,0]+1j*m[...,0,1];W=m[...,1,0]+1j*m[...,1,1];return R,W,z[:,36*K:].reshape(nb,K,3),ac,sps,e
+def show(name,n,o,t):
+    R,W,N2,ac,sps,e=o;nb=len(R)
+    uv=2*np.real(np.einsum('kab,tkab->t',n.uv,R));E=2*np.real(np.einsum('tkaa->tk',R));w=N2.sum((1,2))/(E.sum(1)/2)
+    r=R.mean(0);X=n.L@r;X=X+X.conj().transpose(0,2,1);we=W.mean(0);bal=X+we+we.conj().transpose(0,2,1)+np.array([np.diag(x) for x in n.q])
+    if n.slow is not None: bal[n.slow]*=np.outer(n.keep[-1],n.keep[-1])
+    visc=2*np.sum(n.K2*2*np.real(np.einsum('kaa->ka',r)))   # /nu
+    Eb=E.sum(1);half=Eb[:nb//2].mean()/Eb[nb//2:].mean()-1
+    # partner number, gaussian shares of <|n|^2>
+    dR=np.real(np.einsum('kaa->ka',r));dR=np.concatenate([dR,dR]);sh={}
+    for P,C in zip(n.P,n.C): sh.setdefault(P[0],[]).append(np.einsum('abc,b,c->',abs(C)**2,dR[P[1]],dR[P[2]]))
+    Np=np.mean([np.sum(x)**2/np.sum(np.square(x)) for x in sh.values()]);nt=np.mean([len(x) for x in sh.values()])
+    tc=.25*(ac.sum()-.5) ; i=np.argmax(ac<1/np.e)*.25
+    print(f"{name}: waves {len(n.hv)} pairs/wave {nt:.1f} N_eff {Np:.1f} entries {e} steps/s {sps:.0f} (16 flows) | E {Eb.mean():.4f} s {Eb.std(ddof=1)/nb**.5:.4f} halves {half:+.3f} | uv {uv.mean():.4f} s {uv.std(ddof=1)/nb**.5:.4f} | Omega {w.mean()**.5:.3f} visc rate {visc/Eb.mean()/2:.2f}nu | tau(1/e) {i:.2f} area {tc:.2f} | balance {abs(bal).max()/abs(X).max():.1e} | slow E {E[:,-1].mean() if n.slow is not None else 0:.4f} | {time.time()-t:.0f}s",flush=True)

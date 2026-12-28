@@ -2218,3 +2218,12 @@ With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so 
 **What broke.** "The sea is passive": right for the ride, wrong for the account. "The sea is a stranger": right for the account, wrong for the ride.
 **What it taught.** (1) The answer needs no new choice and is as large as the push. (2) On the sets tried, commuting copies that keep a trio's ride are the exact flow. (3) Missing is a shared sea that tires.
 (`push/trio-in-sea/page.md`; its exact formula goes to a judge.)
+
+## A test of many waves, designed (Alberada, 28 December 2026)
+**Question.** Does what pairs get wrong fade as each wave belongs to more and weaker trios?
+**Reasoning.** One sheared flow in ever wider boxes, 20 to 192 waves, nothing rescaled. Beside each flow a scrambled twin, one random sign per whole trio: the pair equations are the same for both, and pairs become exact for the twin as numbers grow. So the twin checks the program, and flow against twin shows what rings of trios do, without any closure.
+**Outcome.** Plan and lines fixed before any closure was run. Part was known here and overlooked: without a gradient a few per cent stay. In a pilot the twin's stress was 10 and 18% higher than the flow's at 20 and 50 waves (one sign draw each, other settings than the test's).
+**Label.** DESIGN; the pilot is a hint.
+**What broke.** "Small nets exaggerate" as a fresh question for like sizes without a gradient.
+**What it taught.** Two flows with the same pair equations and different answers bound any pair closure from below, without solving one.
+(`push/many-waves/plan.md`, `lines.md`)
