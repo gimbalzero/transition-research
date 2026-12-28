@@ -1,0 +1,6 @@
+U1_48_20 lam 1.0 step 0: corner change 1.00e+00 residual 3.04e-03 stress 0.76015 E 13.1474  [236s]
+    y step 3.04e-03 matvecs 5 info 0  [250s]
+U1_48_20 lam 1.0 step 1: corner change 1.55e-01 residual 2.79e-02 stress 0.76038 E 13.1488  [426s]
+    y step 2.82e-02 matvecs 4 info 0  [439s]
+U1_48_20 lam 1.0 step 2: corner change 1.03e-01 residual 7.38e-03 stress 0.75786 E 13.1429  [626s]
+    y step 7.45e-03 matvecs 5 info 0  [640s]

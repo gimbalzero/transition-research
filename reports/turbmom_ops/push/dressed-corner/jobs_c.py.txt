@@ -1,0 +1,8 @@
+c('S',0,48,20,'wrong/st/ans_S0_48_20_1.npz');c('U',0,48,20,'wrong/st/ans_U0_48_20_1.npz')
+c('S',0,32,20,'wrong/st/ans_S0_32_20_1.npz');c('U',0,32,20,'wrong/st/ans_U0_32_20_1.npz')
+for nm,sg in (('S',1),('U',1)): c(nm,sg,48,20,f'nk_{nm}{sg}_4_6.npz')
+c('S',0,64,20,'ans_S0_48_20_1.npz');c('U',0,64,20,'ans_U0_48_20_1.npz')
+nkj('U',0,1,6,'nk_U0_2_6.npz')
+for nm,sg in (('S',2),('U',2)):
+    nkj(nm,sg,4,6);c(nm,sg,48,20,f'nk_{nm}{sg}_4_6.npz')
+c('S',0,48,13,'ans_S0_48_20_1.npz');c('U',0,48,13,'ans_U0_48_20_1.npz')

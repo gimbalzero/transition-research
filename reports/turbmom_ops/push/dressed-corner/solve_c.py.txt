@@ -9,12 +9,17 @@ tag=f'{name}{sg}_{J}_{m}';t0=time.time()
 def log(s_): print(f'{s_}  [{time.time()-t0:.0f}s]',flush=True)
 n,tri,P,Q,nt,_=cflow.setup(name,sg,J,m);s=nk.Sys(name,sg,4,6.)
 ck=f'sc_{tag}.npz'
+dS=dD=0
 if os.path.exists(ck):
-    z=np.load(ck);y=z['y'];D=z['D'];lam0=float(z['lam']);log(f'resumed at lam {lam0}');LAMS=[l for l in LAMS if l>=lam0-1e-9]
+    z=np.load(ck);y=z['y'];D=z['D'];lam0=float(z['lam']);dS=z['dS'];dD=z['dD'];log(f'resumed at lam {lam0}');LAMS=[l for l in LAMS if l>=lam0-1e-9]
 else:
-    z=np.load(start);y=z['ys'][-1] if 'ys' in z else z['y'];D=nt.zero()
-def corner_part(y,D,lam):
-    G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C)
+    z=np.load(start);y=z['ys'][-1] if 'ys' in z else z['y'];D=z['D'] if 'D' in z else nt.zero()
+    if 'D' in z:                       # loss and push of the start's corners, iterated once with their own lines
+        for _ in range(3):
+            G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,*((dS,dD) if np.ndim(dS) else (None,None)));S_,N_=nt.selfenergy(D,Df);dS,dD=cflow.ages(tri,P,nt,S_,N_,nt.reps_out,n.hv)
+    else: dS=dD=np.zeros((tri.K,P.na,3,3),complex)
+def corner_part(y,D,lam,dS,dD):
+    G,C=s.unpack(y);Df,_=cflow.lines(tri,P,Q,nt,m,G,C,dS,dD)        # lines carry the corners' own loss and push
     Dn=nt.vertex(D,Df)*np.float32(lam)
     return Df,Dn
 def loss_push(D,Df):
@@ -48,17 +53,17 @@ def numbers(y,D,Df,dS,dD):
 for lam in LAMS:
     hist=[];last=1e9
     for it in range(40):
-        Df,Dn=corner_part(y,D,lam)
+        Df,Dn=corner_part(y,D,lam,dS,dD)
         dD_=float(np.abs(Dn-D).max()/max(np.abs(Dn).max(),1e-30));D=Dn
-        dS,dD=loss_push(D,Df)
+        old_=dS;dS,dD=loss_push(D,Df);dS_=float(np.abs(dS-old_).max()/max(np.abs(dS).max(),1e-30))
         f=turn_held(y,dS,dD)-y;r=s.size(f)
         uv,E,ev,neg=s.stats(y)
-        log(f'{tag} lam {lam} step {it}: corner change {dD_:.2e} residual {r:.2e} stress {uv:.5f} E {E:.4f}')
-        np.savez(ck+'.tmp.npz',y=y,D=D,lam=lam);os.replace(ck+'.tmp.npz',ck)
-        if r<2e-5 and dD_<1e-3: break
+        log(f'{tag} lam {lam} step {it}: corner change {dD_:.2e} loss change {dS_:.2e} residual {r:.2e} stress {uv:.5f} E {E:.4f}')
+        np.savez(ck+'.tmp.npz',y=y,D=D,lam=lam,dS=dS,dD=dD);os.replace(ck+'.tmp.npz',ck)
+        if r<2e-5 and dD_<1e-3 and dS_<2e-3: break
         if not np.isfinite(r) or r>1: log('runs away');sys.exit()
         d,cnt,info=pre(y,lam,f);y=y+d;log(f'    y step {s.size(d):.2e} matvecs {cnt} info {info}')
     else: log(f'NOT SETTLED at lam {lam}');sys.exit()
-    nb=numbers(y,D,Df,dS,dD)
+    Df,_=cflow.lines(tri,P,Q,nt,m,*s.unpack(y),dS,dD);nb=numbers(y,D,Df,dS,dD)
     log(f'POINT {tag} lam {lam} stress {nb[0]:.5f} E {nb[1]:.4f} least energy {nb[2]:.3f} negspec {nb[3]:.1e}; exchange left over: loss/push {nb[4]:+.1e}, third moments {nb[5]:+.1e}; the two differ by {nb[6]:.1e}')
     np.savez(f'ans_{tag}_{lam:g}.npz',y=y,D=D,lam=lam)

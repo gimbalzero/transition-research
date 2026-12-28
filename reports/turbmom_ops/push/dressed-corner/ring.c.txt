@@ -1,0 +1,21 @@
+/* one crossed ring, summed over its three times without draws.
+   X_ijk = sum_{t1,t2,t3} V1_i(t1)[a,b] L12(t2-t1)[b,b'] V2_j(t2)[b',c] L23(t3-t2)[c,c'] V3_k(t3)[c',a'] L31(t3-t1)[a,a']
+   V: outer leg already joined to the coupling. L two-sided, index (tau+nt-1). Weights inside V. */
+#include <complex.h>
+#include <string.h>
+#include <stdlib.h>
+typedef double complex Z;
+void ring(int nt,const Z*V1,const Z*V2,const Z*V3,const Z*L12,const Z*L23,const Z*L31,Z*X){
+ int s=nt-1;static double *Q=0;static int nq=0;if(nq<nt){free(Q);Q=malloc(sizeof(double)*2*27L*nt*nt);nq=nt;}
+ /* Q[t2][k][c][a'][re/im][t3] */
+ for(int t2=0;t2<nt;t2++)for(int k=0;k<3;k++)for(int c=0;c<3;c++)for(int a=0;a<3;a++){double*q=Q+(((long)t2*27+k*9+c*3+a)*2)*nt;
+  for(int t3=0;t3<nt;t3++){Z z=0;const Z*l=L23+9*(t3-t2+s)+3*c,*v=V3+27*t3+9*k;for(int d=0;d<3;d++)z+=l[d]*v[3*d+a];q[t3]=creal(z);q[nt+t3]=cimag(z);}}
+ double*l=malloc(sizeof(double)*18*nt);
+ for(int t1=0;t1<nt;t1++){for(int a=0;a<3;a++)for(int b=0;b<3;b++)for(int t3=0;t3<nt;t3++){Z z=L31[9*(t3-t1+s)+3*a+b];l[(a*3+b)*2*nt+t3]=creal(z);l[(a*3+b)*2*nt+nt+t3]=cimag(z);}
+  for(int t2=0;t2<nt;t2++){Z U[27];
+   for(int k=0;k<3;k++)for(int c=0;c<3;c++)for(int a=0;a<3;a++){double x=0,y=0;for(int b=0;b<3;b++){const double*q=Q+(((long)t2*27+k*9+c*3+b)*2)*nt,*p=l+(a*3+b)*2*nt;
+     for(int t3=0;t3<nt;t3++){x+=q[t3]*p[t3]-q[nt+t3]*p[nt+t3];y+=q[t3]*p[nt+t3]+q[nt+t3]*p[t3];}}U[k*9+c*3+a]=x+I*y;}
+   Z M[27];const Z*m=L12+9*(t2-t1+s);for(int j=0;j<3;j++)for(int b=0;b<3;b++)for(int c=0;c<3;c++){Z z=0;for(int d=0;d<3;d++)z+=m[3*b+d]*V2[27*t2+9*j+3*d+c];M[j*9+b*3+c]=z;}
+   for(int i=0;i<3;i++)for(int j=0;j<3;j++){Z P[9];for(int a=0;a<3;a++)for(int c=0;c<3;c++){Z z=0;for(int b=0;b<3;b++)z+=V1[27*t1+9*i+3*a+b]*M[j*9+b*3+c];P[3*a+c]=z;}
+    for(int k=0;k<3;k++){Z z=0;for(int a=0;a<3;a++)for(int c=0;c<3;c++)z+=P[3*a+c]*U[k*9+c*3+a];X[i*9+j*3+k]+=z;}}}}
+ free(l);}

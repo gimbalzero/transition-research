@@ -1,0 +1,10 @@
+S first order on pairs, committed ring program, step 0.20: size of stress change +0.01310
+S first order on pairs, committed ring program, step 0.10: size of stress change +0.01109
+S first order extrapolated +0.00978
+S settled answer step 0.20: exchange from loss/push against third moments, largest miss 7.7e-15; ring energy total over gross +2.6e-16
+S settled answer step 0.10: exchange from loss/push against third moments, largest miss 1.4e-14; ring energy total over gross +8.7e-16
+U first order on pairs, committed ring program, step 0.20: size of stress change +0.00961
+U first order on pairs, committed ring program, step 0.10: size of stress change +0.00778
+U first order extrapolated +0.00663
+U settled answer step 0.20: exchange from loss/push against third moments, largest miss 8.1e-15; ring energy total over gross -5.4e-16
+U settled answer step 0.10: exchange from loss/push against third moments, largest miss 2.0e-14; ring energy total over gross -4.3e-16

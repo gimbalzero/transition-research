@@ -1,0 +1,14 @@
+"""checks on the settled bare-ring answers, and the committed first-order numbers."""
+import numpy as np,base,mw,resp,two_time,rings,nk
+for name in 'SU':
+    G,C=base.pair(name);n,tri,P,Q=base.setup(name,0);T={}
+    for st in (4,2):
+        S,D,w,c=two_time.two_time(n,tri,G,C,.05,st,6.);ta=np.arange(len(w))*st*.05;T[st]=(ta,S,D)
+        d,l=resp.response(name,ta,S,D);print(f'{name} first order on pairs, committed ring program, step {st*.05:.2f}: size of stress change {-d[0]:+.5f}',flush=True)
+    a,b=T[4],T[2];d,l=resp.response(name,a[0],(4*b[1][:,::2]-a[1])/3,(4*b[2][:,::2]-a[2])/3);print(f'{name} first order extrapolated {-d[0]:+.5f}',flush=True)
+    for st,f in ((4,f'nk_{name}0_4_6.npz'),(2,f'nk_{name}0_2_6.npz')):
+        s=nk.Sys(name,0,st,6.);y=np.load(f)['ys'][-1];Gs,Cs=s.unpack(y)
+        S,D,w,c=two_time.two_time(n,tri,Gs,Cs,.05,st,6.);g,cc=Gs[:,::st][:,:len(w)],Cs[:,::st][:,:len(w)]
+        W=np.einsum('a,kaij,kalj->kil',w,D,g.conj())+np.einsum('a,kaij,kalj->kil',w,S,cc.conj())
+        W1=tri.HP(rings.x4(n,tri,Gs,Cs,.05,st,6.)[0])[2];e=np.trace(W,axis1=1,axis2=2)
+        print(f'{name} settled answer step {st*.05:.2f}: exchange from loss/push against third moments, largest miss {np.abs(W-W1).max()/np.abs(W1).max():.1e}; ring energy total over gross {e.real.sum()/np.abs(e.real).sum():+.1e}',flush=True)
