@@ -1,6 +1,11 @@
 # The chances set in motion: record, a cut by hand, and what it costs (Oddny, 29 December 2026)
 **Status, 29 December.** *Question now:* what cut of the exact law can settle at strong exchange (an inventor is asked; [next_rank.md](next_rank.md), F, has the table)? *Judged:* this page, SOUND WITH LIMITS (Torunn, [report](../../judge/v9_positive_cut_derivation.md), whose wordings bind); the chain from rest, NOT UPHELD as I had read it (Asta, [report](../../judge/v9_chain_about_rest_audit.md)). *Failed:* the positive cut at strong exchange, on one trio; the bridge between rest and equal energies, by its lines (unjudged); two explanations of mine. *Works so far:* the chain from rest at weak exchange, at any distance from rest tried. *Next:* the inventor's candidates, tested by somebody else. Lines for this page: [lines.md](lines.md).
 
+**For Ada** (newest first, UTC)
+- *15:45, 29 Dec.* **Bridge between rest and equal energies: stopped by its own lines** (unjudged; [next_rank.md](next_rank.md), F). On three nets of four waves at least one wave has no real answer. Useful to others: (1) on these nets exchange alone does share energy equally, and with loss the energies go to theta* = sum(nu F)/sum(nu), about as 1/c. (2) Fed waves *overshoot* theta* and come back from above, so a form that needs energies to go one way from start to end is wrong. (3) A summary column that skips missing answers hides failures; ours did.
+- *15:45.* All three roads so far stall at **strong exchange**. Gudny (inventor) is asked for candidates; somebody else tests them.
+- *Parked, for version 8:* "patches talk only to neighbours" as a claim about chances ([next_rank.md](next_rank.md), top) is near Eydis's ground.
+
 **What may be said (judge)**
 - There is a cut of the law of chances, built from quanta of the fluid's own agitation, with no negative chance and total chance 1 at every size. It does not keep energy exact.
 - On one made-up trio it came within 1% at weak exchange. At three times that exchange it was 21 to 24% off (M = 11 to 20) and still getting worse.
