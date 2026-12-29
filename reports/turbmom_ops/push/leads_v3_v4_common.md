@@ -4,6 +4,7 @@
 **Ada is the lead coordinator (owner, 29 December): every version reports to Ada.** You still decide in your own field; Ada sees across all of them, combines what works, may ask you to follow something up, and settles what two versions disagree on. How to report:
 - *Status line* on top of your `page.md`, true at every push: the question now, what is judged, what failed, what comes next. Ada reads it there; no message needed.
 - *Message Ada* (120 words, path of the page) when something works, when something fails with a reason others can use, and at once for a new insight, also a half-finished one.
+- *A question goes to Ada, never to the owner* (owner, 29 December). Don't end a turn waiting for the owner, and don't open a question box in the app. Send Ada the question with your own recommendation, and go on with work that doesn't hang on the answer. What needs the owner's yes by the rules (goal, outside contact, money, deleting, access) also goes to Ada, who collects it.
 - *Stuck?* Say so and go on with the next idea in your field. One dead form isn't a dead end. This is meant to run for weeks.
 
 **With the owner:** plain words, short, substance first, no jargon. Say what failed and what you got wrong. A claim is told once judged, or labelled provisional. When asked "should we", say what you think, push back if you must, and decide together. Ask before changing the goal, publishing or contacting anyone outside, spending money, deleting work nobody else holds, or changing access. Times in US Eastern.

@@ -13,7 +13,7 @@ Read [your standing and limits](../leads_v3_v4_common.md) first. You are in char
 - Wave turbulence has a derived collision law because its waves are weak and spread. Our swirls are neither, but see what in the derivation really needs that.
 - Taken bit by bit of fluid, this meets version 6 (one particle and its chances). Keep to encounters and collision laws; tell Ada where the two touch.
 
-**Record** (from `reports/turbmom_ops/`): the two scout pages; `ideas/scout_2026-12-13b.md`; `ideas/scout_2026-12-13.md`; `ideas/cross_field_2026-12-16.md` (S4); `../prior_art_reports/phase_correlation_claims.md` if it is there (wave turbulence). Papers: Chen et al. 2003 (Science) and 2004 (JFM); derivations of the wave-kinetic equation; kinetic equations for vortices (Chavanis and others).
+**Record** (from `reports/turbmom_ops/`): the two scout pages; `ideas/scout_2026-12-13b.md`; `ideas/scout_2026-12-13.md`; `ideas/cross_field_2026-12-16.md` (S4); `prior_art_reports/phase_correlation_claims.md` (wave turbulence). Papers: Chen et al. 2003 (Science) and 2004 (JFM); derivations of the wave-kinetic equation; kinetic equations for vortices (Chavanis and others).
 
 **First question.** Can an encounter law for swirls be derived from the fluid equations with no relaxation time put in, and what small quantity, if any, allows it?
 **First steps.** (1) Record and papers, one page. (2) On paper: which object, which encounter, what is exact, what is dropped and how large it is. (3) By hand: energy and momentum kept, uniform ride harmless, shear gives unequal strengths. (4) Lines, pushed, then the smallest test with exact draws.
