@@ -108,7 +108,7 @@ Lines for the bridge: a net on which exchange does reach the whole energy shell 
 # F. The bridge: stopped by its lines (29 December 2026; SCREEN, one hand, unjudged)
 Lines: [bridge_lines.md](bridge_lines.md), pushed at cb3a66c before the program. `bridge.py.txt`, logs `bridge*`.
 - **Controls met.** Exchange alone shares energy equally over the shell (three kinds of start, within 1%). With exchange up, the truth goes to theta* (net A, stirred wave less theta*: .94, .60, .36, .20 at R = 8, 32, 128, 512; 1/c would halve it each time, and the steps come nearer to that). All 18 cells count. The series keeps the energy balance at each order looked at.
-- **Verdict: STOPS.** At the highest order at least one wave has no real answer in every net, already at R = .5, and in net C another is off by 37% at R = 32.
+- **Verdict: STOPS.** At the highest order at least one wave has no real answer in every net: in A and B already at R = .5, in C from R = 8 on, where another is off by 40% (37% at R = 32). *(Corrected the same day: I had written "already at R = .5" for all three.)*
 - **Why, seen in the truth:** the waves fed by exchange start below theta*, overshoot it, and come down to it from above (net B, wave 3: 1, 2.6, 3.7, 4.2, 4.1, 3.7, 3.3 with theta* = 2.67). The bridge can't cross its own end value. That was listed as a weak point beforehand. *A root that allows a crossing would be a new form chosen after a result; not done.*
 - **Raising the order doesn't help:** answers don't settle from x^3 to x^9 where they exist. The plain ratio, without the strong end, is far worse at strong exchange (up to 74% in A at the highest order, no answer in others).
 - My guess (well in A, fails in C) was wrong for A.
