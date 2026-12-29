@@ -1,1 +1,2 @@
 **PARKED by its grower** (missing: a two-way coupling between heights that follows from the equations). Card 2A with 1B, stored as handed in by Leofrun, 29 December 2026; untested. The toy was repeated by Ealhswith, same output.
+Result 1 of the card ("exact repeat fights streamwise waves") was judged and holds only for a parent steady in one frame that repeats under stretching: `reports/turbmom_ops/judge/v3_side_results_derivation.md`.

@@ -342,7 +342,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Aelfwen** | version 3: grows 1A, the stirred-flat staircase | vortex dynamics at small viscosity | draws the streamlines first | done: card and second pass; parked |
 | **Eadric** | version 3: grows 2B, the uninvadable community | ecology of competing modes, Lyapunov exponents | asks who eats and who pays | done: card stored |
 | **Hrothwyn** | version 3: writes the lines for cards 2B, 3B, 4B and checks 1A's parking | examiner | neutral | done: lines for 2B, 3B, 4B, 4A |
-| **Eormengyth** | version 3: the floor of the renewed layer and the steady parent (derivation) | judge | neutral | at work |
+| **Eormengyth** | version 3: the floor of the renewed layer and the steady parent (derivation) | judge | neutral | done: floor sound with limits, steady parent unsound |
 | **Merefin** | version 3: form C with smaller relatives as its medium (derivation) | judge | neutral | at work |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
 | **Leofrun** | version 3: grows 2A with 1B, the pulled lineage | fronts, absolute and convective growth | asks in which frame, before anything else | done: card stored; parked |
