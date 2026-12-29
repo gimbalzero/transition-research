@@ -1,0 +1,13 @@
+"""Program checks: W0 against the committed set; march against settled; K skew, K u = 3/2 A(u,u) (F2)."""
+import time;from w import *;from nets import *
+N=six(5003,np.zeros(6),np.zeros(6));r=np.random.default_rng(1);u=r.normal(size=6);A=N.A
+K=np.einsum('ajk,j->ak',A-A.transpose(2,1,0),u);E=np.einsum('jak,j->ak',-A,u);M=2*np.einsum('ajk,j->ak',A,u)
+print('M=K+E %.0e, K skew %.0e, E symmetric %.0e, K u - 3/2 A(u,u) %.0e'%(abs(M-K-E).max(),abs(K+K.T).max(),abs(E-E.T).max(),abs(K@u-1.5*np.einsum('ajk,j,k->a',A,u,u)).max()))
+E0=np.exp(r.normal(size=6));E0*=6/E0.sum();t=time.time()
+for h in (.05,.025): f=Form(N,EDGE,np.zeros((1,6)));a=f.march(E0,1.,3.,h,stop=-9);print('W0 low',a[0],'(7) drift %.1e'%a[2])
+print('committed set low',march(N,np.diag(E0),1.,3.,.01,stop=-9)[1],'%.0fs'%(time.time()-t))
+r=np.random.default_rng(5);n=np.exp(r.uniform(-1,.7,6));F=np.exp(r.uniform(-1,1,6));N=six(3,n,F);x=seas(64,1);t=time.time()
+f0=Form(N,EDGE,np.zeros((1,6)));s=f0.settle([.5]);q=settle(N,.5);print('settled W0',s[.5][0],'committed',np.diag(q[0]))
+f=Form(N,EDGE,x);t=time.time();s=f.settle([1.]);print('settled Winf',s[1.][0],'%.1fs'%(time.time()-t));t=time.time()
+E=[];
+for h in (.1,.05): a=f.march(F,1.,12.,h,stop=-9);print('march low',a[0],'%.1fs'%(time.time()-t))

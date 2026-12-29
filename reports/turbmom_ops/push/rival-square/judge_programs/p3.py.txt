@@ -1,0 +1,16 @@
+"""Statement C, many swirls. Cut at M=3 on a ring of N swirls, trios (i,i+1,i+3), so every pair is in at most one trio, couplings a,b,-(a+b), equal energies.
+Even states: energies x_i (unit norm h2), odd: trios. dT/dt = sqrt2 * W x, dx/dt=-sqrt2*W' T, W circulant => exact K antisymmetric."""
+import numpy as np
+a,b=1.,-.3;g=-(a+b)
+for N in (7,31,101,1001,20001):
+    q=2*np.pi*np.arange(N)/N;s=np.sqrt(2)*abs(a+b*np.exp(1j*q)+g*np.exp(3j*q))
+    r=[np.sqrt(np.mean([np.mean(np.cos(s*t))**2 for t in np.linspace(*w,400)])) for w in ((25,50),(50,100),(200,400))]
+    ex=[np.mean(e/(e*e+s*s)) for e in (1e-1,1e-2,1e-3,1e-4)]
+    print('N',N,'one swirl departure rms at 25-50,50-100,200-400:',np.round(r,3),'| exchange per push, e=.1,.01,.001,.0001:',np.round(ex,3))
+print('by hand, N first: 1/(2*sqrt2*|b+3g|) =',1/(2*np.sqrt(2)*abs(b+3*g)), '+ other zeros of s if any')
+# brute check of W on N=13: from u'=A(u,u) by Gaussian averages: dT/dt=-(sum A_a dE_a) with E's shifted, dE_a/dt=2 A_a T
+import itertools
+N=13;x,w=np.polynomial.hermite_e.hermegauss(6);w=w/w.sum()
+X=np.array(list(itertools.product(x,repeat=3)));P=np.array([np.prod(v) for v in itertools.product(w,repeat=3)])
+de=np.array([.1,-.2,.3]);u=X*np.sqrt(1+de);A=np.array([a,b,g])
+print('dT/dt from Gaussian at shifted energies, sum A_a E_bE_c:',(P*(A[0]*(u[:,1]*u[:,2])**2+A[1]*(u[:,0]*u[:,2])**2+A[2]*(u[:,0]*u[:,1])**2)).sum(),' linear -A.dE',-(A@de))

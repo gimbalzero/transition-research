@@ -1,0 +1,35 @@
+# (7) and its reach: own couplings, own draws
+import numpy as np
+r=np.random.default_rng(1);n=6
+def net(dense):
+    A=np.zeros((n,)*3)
+    if dense:
+        B=r.normal(size=(n,)*3);B=(B+B.transpose(0,2,1))/2
+        S=(B+B.transpose(1,0,2)+B.transpose(2,1,0))/3   # fully symmetric part
+        return (B-S)*.35
+def cum4(u):
+    v=u-u.mean(0);R=v.T@v/len(v);w=v*v;return w.T@w/len(v)-np.outer(np.diag(R),np.diag(R))-2*R**2,R,v
+A=net(1);u=r.normal(size=6);print('energy kept',abs(np.einsum('a,ajk,j,k',u,A,u,u)))
+# algebra: trace of V k5 for an arbitrary symmetric k5
+k5=r.normal(size=(n,)*5);import itertools
+k5=sum(k5.transpose(p) for p in itertools.permutations(range(5)))/120
+V=np.einsum('ajk,jkbcd->abcd',A,k5);V4=V+V.transpose(1,0,2,3)+V.transpose(1,2,0,3)+V.transpose(1,2,3,0)
+print('sum_ab (V k5)_aabb = %.1e, size of V k5 %.2f'%(np.einsum('aabb->',V4),abs(V4).max()))
+def run(L,sig,u,T,h=.01):
+    f=lambda u:u@L.T+np.einsum('ajk,mj,mk->ma',A,u,u,optimize=True)
+    o=[]
+    for i in range(int(round(T/h))+1):
+        if i%int(round(T/h/6))==0:o.append(u.copy())
+        k1=f(u);k2=f(u+h/2*k1);k3=f(u+h/2*k2);k4=f(u+h*k3);u=u+h/6*(k1+2*k2+2*k3+k4)+np.sqrt(h)*sig*r.normal(size=u.shape)
+    return o
+s=np.sqrt(np.array([3,1.5,.7,.4,.3,.1]));M=60000
+print('no loss, Gaussian start: t, sum k4, 2 sum R^2, total, mean u, with zero-mean formula (raw)')
+for i,x in enumerate(run(np.zeros((n,n)),0.,r.normal(size=(M,n))*s,6.)):
+    K,R,v=cum4(x);q=(x**2);R0=x.T@x/M;raw=(q.sum(1)**2).mean()-np.trace(R0)**2
+    print(i,round(K.sum(),3),round(2*(R**2).sum(),3),round(K.sum()+2*(R**2).sum(),3),abs(x.mean(0)).max().round(3),round(raw,3))
+# loss free, non Gaussian start: do single foursomes/trios forget?
+print('no loss, start with trio 012 and foursome 3,4,5,0 tied: T012, k4_0345, sum k4')
+g=r.normal(size=(M,n));g[:,2]=np.sign(g[:,0]*g[:,1])*abs(g[:,2]);g[:,5]=np.sign(g[:,0]*g[:,3]*g[:,4])*abs(g[:,5])
+for i,x in enumerate(run(np.zeros((n,n)),0.,g,6.)):
+    K,R,v=cum4(x);k=(v[:,0]*v[:,3]*v[:,4]*v[:,5]).mean()-R[0,3]*R[4,5]-R[0,4]*R[3,5]-R[0,5]*R[3,4]
+    print(i,round((v[:,0]*v[:,1]*v[:,2]).mean(),3),round(k,3),round(K.sum(),3))

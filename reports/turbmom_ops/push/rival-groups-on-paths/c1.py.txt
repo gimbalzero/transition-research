@@ -1,0 +1,8 @@
+"""Check 1: settled T of Winf less the exact weak series through c^3; control: births over the source trio's losses."""
+import sys;from w import *;from nets import *;import exact
+for sd in map(int,sys.argv[1:]):
+    N=zeropush(sd);G=exact.series(N,4);T1,T3=G(1,3),G(3,3);R0,X1,_,_,W3,_=series(N,wrong=True);pick=lambda X:np.array([X[q] for q in EDGE])
+    f=Form(N,EDGE,seas(64,1));o=[]
+    for c in (.025,.05): t=f.settle([c])[c][1];o.append((abs(t-c*pick(T1)-c**3*pick(T3)).max(),abs(c**3*pick(W3-T3)).max(),abs(c**3*pick(T3)).max()))
+    a,b=o;tc=f.settle([.05])[.05][1]
+    print('net',sd,'miss %.2e %.2e power %.2f | c^3 term %.2e | control miss %.2e %.2e power %.2f | zero-push trio: Winf %.8f exact series %.8f'%(a[0],b[0],np.log2(b[0]/a[0]),b[2],a[1],b[1],np.log2(b[1]/a[1]),tc[0],.05*T1[EDGE[0]]+.05**3*T3[EDGE[0]]),flush=True)

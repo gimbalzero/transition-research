@@ -1,0 +1,9 @@
+# ride no longer a member (rows and columns struck): does the ride still move T through the sea that stands still?
+import sys;from ride import *
+c=1.6
+def go(m,sd):
+    z=np.random.default_rng(sd).normal(size=(m//2,14));z=np.concatenate([z,-z]);q,_,_=T(0,0,z[:2],c,'none');t0,_,r0=T(0,0,z,c,'struck');s=abs(t0).max();print('draws',m,'seed',sd,'no ride: sea on against off %.1f%%'%(100*abs(t0-q).max()/s),'resid %.0e'%r0,end=' ')
+    for e in (0,1,16,400):
+        t,_,r=T(1,e*base.mean(),z,c,'struck');print('| ride %g: moved %.2f%%, off sea-off answer %.1f%% (%.0e)'%(e,100*abs(t-t0).max()/s,100*abs(t-q).max()/s,r),end=' ',flush=True)
+    print()
+go(int(sys.argv[1]),int(sys.argv[2]))

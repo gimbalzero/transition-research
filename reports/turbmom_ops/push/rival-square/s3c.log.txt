@@ -1,0 +1,10 @@
+c 0.02 z 0.1 F1 over exact, feed 1e-9: 0.960754 (solved True) feed 1e-14: 0.960754 (solved True) | formula 0.966463
+c 0.02 z 1 F1 over exact, feed 1e-9: 0.523141 (solved True) feed 1e-14: 0.523129 (solved True) | formula 0.523571
+c 0.02 z 2.3 F1 over exact, feed 1e-9: 0.020258 (solved True) feed 1e-14: 0.019012 (solved True) | formula 0.019017
+c 0.02 z 2.5 F1 over exact, feed 1e-9: 0.000542 (solved True) feed 1e-14: 0.000000 (solved True) | formula none alive
+c 0.02 z 5 F1 over exact, feed 1e-9: 0.000181 (solved True) feed 1e-14: 0.000000 (solved True) | formula none alive
+c 0.005 z 0.1 F1 over exact, feed 1e-9: 0.966109 (solved True) feed 1e-14: 0.966104 (solved True) | formula 0.966463
+c 0.005 z 1 F1 over exact, feed 1e-9: 0.523727 (solved True) feed 1e-14: 0.523544 (solved True) | formula 0.523571
+c 0.005 z 2.3 F1 over exact, feed 1e-9: 0.031810 (solved True) feed 1e-14: 0.019017 (solved True) | formula 0.019017
+c 0.005 z 2.5 F1 over exact, feed 1e-9: 0.007724 (solved True) feed 1e-14: 0.000000 (solved True) | formula none alive
+c 0.005 z 5 F1 over exact, feed 1e-9: 0.002898 (solved True) feed 1e-14: 0.000000 (solved True) | formula none alive

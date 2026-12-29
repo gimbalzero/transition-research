@@ -1,0 +1,2 @@
+W0 c 1.0 T moved from weak by 72% | ride 0 in 1: 0.0e+00 | ride 0 in 3: 0.0e+00 | ride 1 in 1: 6.2e-16 | ride 1 in 2: 6.2e-16 | ride 1 in 3: 4.9e-16 | ride 16 in 1: 2.2e-14 | ride 16 in 3: 2.1e-14 
+W c 1.0 T moved from weak by 59% | ride 0 in 1: 9.1e-02 | ride 0 in 3: 1.9e-01 | ride 1 in 1: 6.2e-02 | ride 1 in 2: 1.3e-01 | ride 1 in 3: 1.6e-01 | ride 16 in 1: 1.1e-01 | ride 16 in 3: 2.1e-02 

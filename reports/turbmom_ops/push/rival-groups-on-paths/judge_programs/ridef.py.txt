@@ -1,0 +1,55 @@
+# own check of the ride failure: 2-D Euler, one triad family, own couplings; energies given; T by fixed point; memory of the four by step-free eigen sums
+import numpy as np
+def make(nr):
+    K=np.array([(1,0),(0,1),(1,1),(1,-1)],float);m=4;n=8+2*nr;kk=np.vstack([K,-K])
+    def f(u):  # u: velocity amplitude; vorticity om_k=|k| z_k ; d om/dt = -(v.grad) om - ride
+        z=np.concatenate([u[:4]+1j*u[4:8],u[:4]-1j*u[4:8]])/2;l=np.hypot(*kk.T);om=l*z;o=np.zeros(4,complex)
+        for a in range(4):
+            for p in range(8):
+                for q in range(8):
+                    if np.allclose(kk[p]+kk[q],K[a]):
+                        psi=om[p]/l[p]**2;v=np.array([1j*kk[p][1],-1j*kk[p][0]])*psi;o[a]-=1j*(v@kk[q])*om[q]
+            for j in range(nr):o[a]-=1j*(K[a]@u[8+2*j:10+2*j])*om[a]
+        o/=np.hypot(*K.T);return np.concatenate([2*o.real,2*o.imag,np.zeros(2*nr)])
+    I=np.eye(n);A=np.array([[(f(I[j]+I[k])-f(I[j]-I[k]))/4 for k in range(n)] for j in range(n)]).transpose(2,0,1);return A
+base=np.exp(np.random.default_rng(4).normal(size=4)*.6);los=np.array([.5,.8,.6,.9])
+def T(nr,e,xi,c,mode):
+    A=c*make(nr);n=8+2*nr;R=np.concatenate([base,base,np.full(2*nr,e/max(nr,1))]);L=-np.concatenate([los,los,np.full(2*nr,1e-6)])
+    P=[]   # shifts of the box
+    for i in range(4):
+        for j in range(4):
+            Q=np.eye(n)
+            for m,k in enumerate([(1,0),(0,1),(1,1),(1,-1)]):t=np.pi/2*(k[0]*i+k[1]*j);Q[m,m]=Q[m+4,m+4]=np.cos(t);Q[m,m+4]=-np.sin(t);Q[m+4,m]=np.sin(t)
+            P.append(Q)
+    hom=lambda X:sum(np.einsum('ai,bj,ck,ijk->abc',Q,Q,Q,X,optimize=True) for Q in P)/16
+    Kt=A-A.transpose(2,1,0)
+    if mode=='struck': Kt=Kt.copy();Kt[8:]=0;Kt[:,:,8:]=0
+    if mode=='full': Kt=2*A
+    if mode=='none': Kt=0*Kt
+    M=np.diag(L)+np.einsum('ajk,wj->wak',Kt,xi[:,:n]*np.sqrt(R));l,V=np.linalg.eig(M);Vi=np.linalg.inv(V)
+    r=l[:,:,None,None,None]+l[:,None,:,None,None]+l[:,None,None,:,None]+l[:,None,None,None,:];l0=L[:,None,None]+L[:,None]+L
+    def legs(U,Y):
+        for _ in range(4):Y=np.moveaxis(np.matmul(U,Y.reshape(len(U),n,-1)).reshape((-1,)+(n,)*4),1,4)
+        return Y
+    s3=lambda X:X+X.transpose(1,0,2)+X.transpose(2,1,0)
+    S=hom(s3(2*np.einsum('abc,b,c->abc',A,R,R)))/-l0
+    def step(t):
+        B=2*np.einsum('abk,b,kcd->abcd',A,R,t,optimize=True);B=B+B.transpose(0,2,1,3)+B.transpose(0,3,2,1);b=sum(np.moveaxis(B,0,i) for i in range(4))
+        k4=legs(V,legs(Vi,np.broadcast_to(b,(len(xi),)+b.shape).astype(complex))/-r).real.mean(0);return hom(s3(np.einsum('ajk,jkbc->abc',A,k4,optimize=True)))/-l0
+    # Krylov-free: small Anderson/lstsq on iterates
+    X=[S];
+    for _ in range(9):X.append(step(X[-1]))
+    X=np.array([x.ravel() for x in X]);# t = sum a_i X_i with t - step t = S
+    D=(X[:-1]-X[1:]).T;a,*_=np.linalg.lstsq(D,S.ravel(),rcond=1e-13);t=a@X[:-1];print('[slowest leg sum %.2f]'%r.real.max(),end=' ');res=abs(D@a-S.ravel()).max()/abs(S).max()
+    return t.reshape((n,)*3)[:8,:8,:8],S[:8,:8,:8],res
+g=np.random.default_rng(3)
+if __name__=='__main__':
+    A=make(1);w=g.normal(size=10);w[8:]=0;Kw=np.einsum('ajk,j->ak',A-A.transpose(2,1,0),w);Mw=2*np.einsum('ajk,j->ak',A,w)
+    print('given to ride by the full action %.1e, by K %.3f, by K taken from ride: half of the full %.1e'%(abs(Mw[8:]).max(),abs(Kw[8:]).max(),abs(Kw[:8,8:]-Mw[:8,8:]/2).max()))
+    for m,sd in ((16,1),(16,2)):
+        z=np.random.default_rng(sd).normal(size=(m//2,14));z=np.concatenate([z,-z])
+        for mode in ('none','K','struck'):
+            t0,S,q=T(0,0,z,.8,mode);print('draws',m,'seed',sd,mode,'moved from weak %.0f%% resid %.0e'%(100*abs(t0-S).max()/abs(S).max(),q),end=' ')
+            for nr,e in ((1,0.),(2,0.),(1,1.),(1,16.)):
+                t,_,q=T(nr,e*base.mean(),z,.8,mode);print('| parts %d energy %g: %.1e (%.0e)'%(nr,e,abs(t-t0).max()/abs(t0).max(),q),end=' ',flush=True)
+            print()

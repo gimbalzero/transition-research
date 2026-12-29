@@ -1,0 +1,1 @@
+draws 64 seed 3 no ride: sea on against off 30.0% resid 7e-15 | ride 0: moved 0.00%, off sea-off answer 30.0% (7e-15) | ride 1: moved 4.04%, off sea-off answer 25.9% (2e-13) | ride 16: moved 17.73%, off sea-off answer 12.3% (5e-10) | ride 400: moved 31.72%, off sea-off answer 5.8% (5e-02) 

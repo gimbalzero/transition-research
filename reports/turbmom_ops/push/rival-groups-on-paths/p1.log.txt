@@ -1,0 +1,8 @@
+seed 11 age 0.1 loss over (vort2/4)t2: places 82.29 | paths, fixed axes 1.018 +- 0.047 (by hand 1) | paths, turned 0.535 +- 0.025 (by hand .5) | vorticity on paths 0.0110 | turned/fixed 0.525
+seed 11 age 0.2 loss over (vort2/4)t2: places 64.44 | paths, fixed axes 1.010 +- 0.045 (by hand 1) | paths, turned 0.531 +- 0.024 (by hand .5) | vorticity on paths 0.0107 | turned/fixed 0.526
+seed 11 age 0.3 loss over (vort2/4)t2: places 43.55 | paths, fixed axes 0.996 +- 0.043 (by hand 1) | paths, turned 0.524 +- 0.023 (by hand .5) | vorticity on paths 0.0106 | turned/fixed 0.526
+seed 11 age 0.4 loss over (vort2/4)t2: places 26.51 | paths, fixed axes 0.977 +- 0.041 (by hand 1) | paths, turned 0.515 +- 0.022 (by hand .5) | vorticity on paths 0.0106 | turned/fixed 0.527
+seed 12 age 0.1 loss over (vort2/4)t2: places 90.48 | paths, fixed axes 1.047 +- 0.062 (by hand 1) | paths, turned 0.568 +- 0.042 (by hand .5) | vorticity on paths 0.0125 | turned/fixed 0.543
+seed 12 age 0.2 loss over (vort2/4)t2: places 69.52 | paths, fixed axes 1.035 +- 0.060 (by hand 1) | paths, turned 0.562 +- 0.041 (by hand .5) | vorticity on paths 0.0121 | turned/fixed 0.542
+seed 12 age 0.3 loss over (vort2/4)t2: places 45.52 | paths, fixed axes 1.017 +- 0.058 (by hand 1) | paths, turned 0.551 +- 0.039 (by hand .5) | vorticity on paths 0.0119 | turned/fixed 0.542
+seed 12 age 0.4 loss over (vort2/4)t2: places 26.67 | paths, fixed axes 0.994 +- 0.055 (by hand 1) | paths, turned 0.538 +- 0.037 (by hand .5) | vorticity on paths 0.0118 | turned/fixed 0.541

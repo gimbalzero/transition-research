@@ -1,0 +1,82 @@
+"""Form W of page.md, (8): fours born from all trios, then carried as a whole by a sea of partners, K_w = skew part of 2A(w,.), w Gaussian with <ww>=R.
+Winf: a partner stays for ever. W0: gone at once (= Q0). Nets of six swirls from `rival-two-accounts` (acc, nets). In the eigenmotions of L + cK_w the
+memory of a four is a sum of 126 exponentials, so no step error enters it. Radmila."""
+import numpy as np, itertools, math
+from scipy.stats import qmc, norm
+from acc import *
+IX=np.array(list(itertools.combinations_with_replacement(range(6),4)));MULT=np.array([math.factorial(4)/np.prod([math.factorial(list(i).count(k)) for k in set(i)]) for i in IX])
+def seas(m,seed): return norm.ppf(np.clip(qmc.Sobol(6,seed=seed).random(m),1e-9,1-1e-9))
+def sym4(X): return sum(np.transpose(X,p) for p in itertools.permutations(range(4)))/24
+class Form:
+    def __init__(s,N,trs,xi,carry=1.,strain=0.):
+        """trs: the trios (a,b,c) that can be non-zero"""
+        s.N=N;s.trs=trs;s.xi=xi;A=N.A;s.Kt=carry*(A-A.transpose(2,1,0))+strain*(-A.transpose(1,0,2))       # [a,j,k]: K_ak = (A_ajk - A_kja) w_j ; E_ak = -A_jak w_j
+        s.phi=[]                                                                       # push on trio (a,b,c): sum over legs A_a,jk k4_jkbc, as symmetric weights on k4
+        for a,b,c in trs:
+            f=np.zeros((6,)*4)
+            for x,y,z in ((a,b,c),(b,a,c),(c,a,b)): f[:,:,y,z]+=A[x]
+            s.phi.append(sym4(f))
+        s.phi=np.array(s.phi)
+    def T(s,t):
+        X=np.zeros((6,)*3)
+        for v,q in zip(t,s.trs):
+            for p in itertools.permutations(q): X[p]=v
+        return X
+    def eig(s,R,c):
+        w=s.xi*np.sqrt(np.maximum(R,0));M=s.N.L[None]+c*np.einsum('ajk,wj->wak',s.Kt,w)
+        l,V=np.linalg.eig(M);return l,V,np.linalg.inv(V)
+    @staticmethod
+    def legs(M,X):
+        """M[w,i,a], X[o,abcd] -> [w,o,126] in M's motions"""
+        m=len(M);o=len(X);Y=np.broadcast_to(X.reshape(1,o,6,216),(m,o,6,216)).astype(complex)
+        for _ in range(4): Y=np.matmul(M[:,None],Y);Y=np.moveaxis(Y.reshape(m,o,6,6,6,6),2,5).reshape(m,o,6,216)
+        return Y.reshape(m,o,6,6,6,6)[:,:,IX[:,0],IX[:,1],IX[:,2],IX[:,3]]
+    def split(s,l,V,Vi,b):
+        """coefficients C[w,out,birth,126] and rates: push on trio out at age a from birth b = sum C exp(rate a)"""
+        F=s.legs(V.transpose(0,2,1),s.phi);B=s.legs(Vi,b);r=l[:,IX].sum(2);return F*MULT,B,r
+    # ---- settled
+    def trio(s,R,c):
+        """T at given R: linear"""
+        N=s.N;k=len(s.trs);RR=np.diag(R);S=birthT(N,RR,c);n=-np.array([N.L[a,a]+N.L[b,b]+N.L[d,d] for a,b,d in s.trs])
+        b=np.array([birthQ(N,RR,s.T(np.eye(k)[i]),c) for i in range(k)]);l,V,Vi=s.eig(R,c);F,B,r=s.split(l,V,Vi,b)
+        G=c*np.einsum('woi,wbi,wi->ob',F,B,-1/r).real/len(s.xi);return np.linalg.solve(np.diag(n)-G,np.array([S[q] for q in s.trs]))
+    def res(s,R,c):
+        t=s.trio(R,c);return (np.diag(s.N.S)+np.diag(exch(s.N,s.T(t),c)))/(-np.diag(s.N.L))-R,t
+    def settle(s,cs,sub=.12):
+        n=-np.diag(s.N.L);R=np.diag(s.N.S)/n;out={};c=0.;sc=R.max()
+        for ct in cs:
+            m=max(1,int(np.ceil(np.log(ct/max(c,.05))/sub))) if ct>.05 else 1
+            for cc in np.geomspace(max(c,.05),ct,m+1)[1:] if ct>.05 else [ct]:
+                ok=False
+                for it in range(25):
+                    f,t=s.res(R,cc)
+                    if abs(f).max()<1e-10*sc: ok=True;break
+                    J=np.empty((6,6))
+                    for j in range(6): d=1e-6*sc;Q=R.copy();Q[j]+=d;J[:,j]=(s.res(Q,cc)[0]-f)/d
+                    x=np.linalg.solve(J,-f);R=R+x*min(1,.3*sc/abs(x).max())
+                    if not np.isfinite(R).all() or abs(R).max()>1e3*sc: break
+                if not ok: return out
+                c=cc
+            out[ct]=(R.copy(),t.copy())
+        return out
+    # ---- marched from strangers (trapezoid in births, exact in age)
+    def march(s,R0,c,t1,h,stop=-1e-3,hold=0.):
+        """hold: control, a loss number per foursome in place of the sea"""
+        N=s.N;k=len(s.trs);R=np.asarray(R0,float).copy();t=np.zeros(k);C=[];rt=[];n=np.diag(N.L);n3=np.array([n[list(q)].sum() for q in s.trs])
+        tr0=2*(R**2).sum();trb=0.;low=(9.,0.);drift=0.;W=1./len(s.xi);tb_old=0.
+        def f(R,t,P):
+            X=s.T(t);return 2*n*R+2*np.diag(N.S)+2*np.diag(exch(N,X,c)),n3*t+np.array([birthT(N,np.diag(R),c)[q] for q in s.trs])+P
+        P=np.zeros(k);Cs=np.zeros((0,k,126),complex);Rt=np.zeros((0,126),complex)
+        for i in range(int(round(t1/h))):
+            b=birthQ(N,np.diag(R),s.T(t),c);l,V,Vi=s.eig(R,c);F,B,r=s.split(l,V,Vi,b[None])
+            Cn=F*B*(h*W*c*(.5 if i==0 else 1.));Cs=np.concatenate([Cs,Cn]);Rt=np.concatenate([Rt,np.exp((r-hold)*h)])
+            Cs=Cs*Rt[:,None,:];Pn=Cs.sum((0,2)).real;tb=np.einsum('aabb->',b)
+            a=f(R,t,P);R1=R+h*a[0];t1_=t+h*a[1]
+            for _ in range(3):
+                bn=birthQ(N,np.diag(R1),s.T(t1_),c);Pq=Pn+c*h/2*np.tensordot(s.phi,bn,4);e=f(R1,t1_,Pq);R1=R+h/2*(a[0]+e[0]);t1_=t+h/2*(a[1]+e[1])
+            R,t,P=R1,t1_,Pq;trb=trb*math.exp(-hold*h)+h/2*(tb*math.exp(-hold*h)+np.einsum('aabb->',bn))
+            if not np.isfinite(R).all() or abs(R).max()>1e6: return low,('off',(i+1)*h),drift
+            drift=max(drift,abs(trb+2*(R**2).sum()-tr0)/tr0);m=R.min()/abs(R).max()
+            if m<low[0]: low=(m,(i+1)*h)
+            if m<stop: return low,('neg',(i+1)*h),drift
+        return low,None,drift

@@ -1,0 +1,9 @@
+net 85 start [0.0212 0.0664 0.4369 5.3698 0.0943 0.0114]
+swirl 3 t=.5 1 1.5 2 2.1 2.2 2.3 2.4
+exact [5.296 4.802 3.694 2.474 2.299 2.153 2.034 1.939]
+no sea step 0.05 [ 5.251  4.765  3.477  1.058  0.535  0.061 -0.329 -0.603] first below zero at 2.25 swirl 3 least/largest -0.2120
+birth step 0.1 [ 5.251  4.756  3.418  0.911  0.379 -0.098 -0.491 -0.771] first below zero at 2.2 swirl 3 least/largest -0.2627
+birth step 0.05 [ 5.251  4.759  3.426  0.905  0.367 -0.117 -0.513 -0.795] first below zero at 2.2 swirl 3 least/largest -0.2697
+now step 0.1 [ 5.251  4.756  3.444  1.132  0.674  0.274 -0.041 -0.253] first below zero at 2.3 swirl 3 least/largest -0.0944
+now step 0.05 [ 5.251  4.76   3.451  1.124  0.661  0.256 -0.062 -0.274] first below zero at 2.3 swirl 3 least/largest -0.1018
+now, other 400 draws step 0.05 [ 5.251  4.76   3.456  1.148  0.689  0.288 -0.028 -0.24 ] first below zero at 2.3 swirl 3 least/largest -0.0894

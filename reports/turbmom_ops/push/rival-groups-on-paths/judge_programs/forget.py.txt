@@ -1,0 +1,11 @@
+import numpy as np
+from m85 import *
+for k in (85,3):
+    A,E=net(k);r=np.random.default_rng(3);M=60000;u=r.normal(size=(M,6))
+    # start: energy equal, trio 012 tied, energies of swirls 3 and 4 tied (k4_3344>0)
+    u[:,2]=np.sign(u[:,0]*u[:,1])*abs(u[:,2]);q=np.sqrt(np.exp(r.normal(size=M))/np.exp(.5));u[:,3]*=q;u[:,4]*=q
+    f=lambda u:np.einsum('ajk,mj,mk->ma',A,u,u,optimize=True);h=.02;print('net',k)
+    for i in range(751):
+        if i%150==0:
+            R=np.diag((u*u).mean(0));K=(u*u).T@(u*u)/M-np.outer(np.diag(R),np.diag(R))-2*R**2;print(' t %.0f trio012 %.3f k4_3344 %.3f sum k4+2R2 %.3f'%(i*h,(u[:,0]*u[:,1]*u[:,2]).mean(),K[3,4],K.sum()+2*(R**2).sum()))
+        a=f(u);b=f(u+h/2*a);c=f(u+h/2*b);d=f(u+h*c);u=u+h/6*(a+2*b+2*c+d)

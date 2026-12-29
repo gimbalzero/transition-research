@@ -1,0 +1,16 @@
+# F3 by exact linear map; F2 frame; split under another measure; blob vortices own run to late time
+import numpy as np
+from scipy.linalg import expm
+r=np.random.default_rng(2);J=np.array([[0,-1],[1,0.]])
+for W,s in ((1,0),(0,1),(1,1)):
+    t=.05;th=np.linspace(0,2*np.pi,4001)[:-1];k0=np.stack([np.cos(th),np.sin(th)]);o=0
+    for sg in (1,-1):
+        G=s*np.diag([1,-1.])+sg*W*J   # grad w, u=Gx
+        k=expm(-G.T*t)@k0;u0=J@k0;u=J@k/(k**2).sum(0);o+=(u0*u).sum(0).mean()/2
+    print('W',W,'s',s,'loss/(t^2/2) on paths %.4f'%((1-o)/(t*t/2)))
+k=expm(-np.diag([1,-1.])*.7)@k0;print('<|u|^4> %.5f cosh(2st) %.5f'%(((k**2).sum(0)**-2).mean(),np.cosh(1.4)))
+# split under two conserved measures, 2-D waves: K from energy, K from enstrophy
+import ride
+A=ride.make(0);kn=np.hypot(*np.array([(1,0),(0,1),(1,1),(1,-1)]).T);d=np.concatenate([kn,kn]);w=r.normal(size=8);M=2*np.einsum('ajk,j->ak',A,w)
+u=r.normal(size=8);F=np.einsum('ajk,j,k',A,u,u);print('energy rate %.1e enstrophy rate %.1e'%(u@F,(u*d*d)@F))
+K1=(M-M.T)/2;N=np.diag(d)@M@np.diag(1/d);K2=np.diag(1/d)@((N-N.T)/2)@np.diag(d);print('size of K by energy %.3f, by enstrophy %.3f, difference %.3f'%(abs(K1).max(),abs(K2).max(),abs(K1-K2).max()))

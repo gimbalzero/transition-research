@@ -1,0 +1,12 @@
+import re,collections
+S=collections.defaultdict(lambda:collections.Counter());R=collections.defaultdict(lambda:[0,0,0,0,0])
+num=lambda s:[float(x) for x in s.split()]
+for l in open('s2.txt'):
+    m=re.match(r'SUM part \d c ([\d.]+) (.*)',l)
+    if m:
+        for k in('F1neg','F1none','F1starved','unst','plneg','plnone'): S[m[1]][k]+=int(re.search(k+r"': (\d+)",m[2])[1])
+    m=re.match(r'net (\d+) c ([\d.]+) unstirred: F1 \[(.*?)\] plain (?:\[(.*?)\]|none)',l)
+    if m and m[4]:
+        for a,b in zip(num(m[3]),num(m[4])):
+            r=R[m[2]];r[0]+=1;r[1]+=(b>.02 and a<.5*b);r[2]+=(a>.02 and b<.5*a);r[3]+=(b>.02);r[4]+=(b<-1e-5)
+for c in S: print(c,dict(S[c]),'compared, F1<half, F1>twice, plain>.02, plain<0:',R[c])

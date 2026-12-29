@@ -1,0 +1,17 @@
+N 7 M 4 energies held states 294 | trio memory: lasting part -0.000 rms 5-10,25-50,50-100,1000-2000 0.266 0.233 0.256 0.268 | exchange e=.3 .1 .03 .01 .001 .0001 [0.055 0.019 0.006 0.002 0.    0.   ] least s with weight 1.977
+N 7 M 4 energies free states 322 | trio memory: lasting part 0.000 rms 5-10,25-50,50-100,1000-2000 0.253 0.241 0.270 0.267 | exchange e=.3 .1 .03 .01 .001 .0001 [0.043 0.014 0.004 0.001 0.    0.   ] least s with weight 2.171
+MB 37
+N 7 M 5 energies held states 756 | trio memory: lasting part 0.358 rms 5-10,25-50,50-100,1000-2000 0.351 0.374 0.374 0.372 | exchange e=.3 .1 .03 .01 .001 .0001 [1.341000e+00 3.650000e+00 1.195900e+01 3.581900e+01 3.581170e+02
+ 3.581164e+03] least s with weight 0.197
+N 7 M 5 energies free states 784 | trio memory: lasting part 0.057 rms 5-10,25-50,50-100,1000-2000 0.093 0.138 0.143 0.146 | exchange e=.3 .1 .03 .01 .001 .0001 [5.26000e-01 8.70000e-01 2.03000e+00 5.73000e+00 5.68240e+01 5.68195e+02] least s with weight 0.090
+MB 45
+N 9 M 4 energies held states 660 | trio memory: lasting part -0.000 rms 5-10,25-50,50-100,1000-2000 0.116 0.030 0.039 0.067 | exchange e=.3 .1 .03 .01 .001 .0001 [0.067 0.023 0.007 0.002 0.    0.   ] least s with weight 0.449
+N 9 M 4 energies free states 705 | trio memory: lasting part 0.000 rms 5-10,25-50,50-100,1000-2000 0.105 0.051 0.068 0.076 | exchange e=.3 .1 .03 .01 .001 .0001 [0.054 0.018 0.006 0.002 0.    0.   ] least s with weight 0.493
+MB 40
+N 13 M 4 energies held states 2275 | trio memory: lasting part 0.000 rms 5-10,25-50,50-100,1000-2000 0.061 0.016 0.017 0.037 | exchange e=.3 .1 .03 .01 .001 .0001 [0.072 0.025 0.007 0.002 0.    0.   ] least s with weight 0.749
+N 13 M 4 energies free states 2366 | trio memory: lasting part 0.000 rms 5-10,25-50,50-100,1000-2000 0.082 0.021 0.023 0.041 | exchange e=.3 .1 .03 .01 .001 .0001 [0.063 0.021 0.006 0.002 0.    0.   ] least s with weight 0.752
+MB 57
+N 9 M 5 energies held states 1947 | trio memory: lasting part 0.512 rms 5-10,25-50,50-100,1000-2000 0.528 0.513 0.514 0.513 | exchange e=.3 .1 .03 .01 .001 .0001 [1.75400e+00 5.14000e+00 1.70820e+01 5.12340e+01 5.12318e+02 5.12318e+03] least s with weight 0.396
+N 9 M 5 energies free states 1992 | trio memory: lasting part 0.186 rms 5-10,25-50,50-100,1000-2000 0.163 0.183 0.196 0.191 | exchange e=.3 .1 .03 .01 .001 .0001 [8.130000e-01 1.962000e+00 6.247000e+00 1.865800e+01 1.864770e+02
+ 1.864763e+03] least s with weight 0.259
+MB 68

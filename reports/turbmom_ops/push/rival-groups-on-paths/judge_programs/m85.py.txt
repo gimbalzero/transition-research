@@ -1,0 +1,62 @@
+# Form W marched, own program (no import of theirs). variant 'birth': each birth carried by the sea of its birth hour; 'now': sea follows R(t)
+import numpy as np,sys
+from scipy.linalg import expm
+ED=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+def net(k,sp=1.5):
+    r=np.random.default_rng(770000+k);E=np.exp(sp*r.normal(size=6));E*=6/E.sum();r=np.random.default_rng(880000+k);A=np.zeros((6,)*3)
+    for a in ED:
+        v=r.normal(size=3);v-=v.mean();v/=np.sqrt(v@v)
+        for i in range(3):
+            x,y,z=a[i],a[(i+1)%3],a[(i+2)%3];A[x,y,z]+=v[i]/2;A[x,z,y]+=v[i]/2
+    return A,E
+def sy(X,d):
+    return sum(np.moveaxis(X,0,i) for i in range(d))
+def allegs(U,X):   # U[m,6,6], X[m,6,6,6,6]
+    m=len(X)
+    for _ in range(4): X=np.moveaxis(np.matmul(U,X.reshape(m,6,216)).reshape((m,)+(6,)*4),1,4)
+    return X
+def births(A,R,T):  # 4 legs, 3 pairings: 2 A_ajk <u_j u_b> <u_k u_c u_d>
+    B=2*np.einsum('ajk,jb,kcd->abcd',A,R,T,optimize=True)
+    B=B+B.transpose(0,2,1,3)+B.transpose(0,3,2,1);return sy(B,4)
+def march(A,E,xi,h,t1,var,strain=0.):
+    R=np.diag(E).astype(float);T=np.zeros((6,)*3);m=len(xi);K4=[];Us=[];o=[(0,np.diag(R).copy())]
+    Kt=A-A.transpose(2,1,0);X=np.zeros((m,)+(6,)*4)
+    U=lambda R:np.array([expm(h*np.einsum('ajk,j->ak',Kt,w)) for w in xi*np.sqrt(np.maximum(np.diag(R),0))])
+    def f(R,T,k4):
+        dR=np.einsum('ajk,jkb->ab',A,T);dT=sy(2*np.einsum('ajk,jb,kc->abc',A,R,R),3)+sy(np.einsum('ajk,jkbc->abc',A,k4),3);return dR+dR.T,dT
+    for i in range(int(round(t1/h))):
+        b=births(A,R,T);k4=(X.mean(0) if var=='now' else (sum(x.mean(0) for x in K4) if K4 else np.zeros((6,)*4)))
+        a=f(R,T,k4);R1,T1=R+h*a[0],T+h*a[1]
+        U0=U(R);
+        for _ in range(2):
+            if var=='now':
+                U1=U((R+R1)/2);Xn=allegs(U1,X+h/2*b);b1=births(A,R1,T1);kn=Xn.mean(0)+h/2*b1;save=Xn+h/2*b1
+            else:
+                if _==0:
+                    K4=[allegs(u,x) for u,x in zip(Us,K4)];Us.append(U0);K4.append(allegs(U0,np.broadcast_to(h/2*b,X.shape)))
+                    base=sum(x.mean(0) for x in K4)
+                b1=births(A,R1,T1);kn=base+h/2*b1
+            e=f(R1,T1,kn);R1,T1=R+h/2*(a[0]+e[0]),T+h/2*(a[1]+e[1])
+        if var=='now': X=Xn+h/2*births(A,R1,T1)
+        else:
+            Us.append(U(R1));K4.append(np.broadcast_to(h/2*births(A,R1,T1),X.shape).copy())
+        R,T=R1,T1;o.append(((i+1)*h,np.diag(R).copy()))
+    return o
+if __name__=='__main__':
+    k=int(sys.argv[1]);A,E=net(k);print('net',k,'start',E.round(4))
+    # exact flow, own draws
+    r=np.random.default_rng(5);M=40000;u=r.normal(size=(M,6))*np.sqrt(E);h=.01
+    tri=[(x,y,z,2*A[x,y,z]) for a in ED for x,y,z in (a,(a[1],a[2],a[0]),(a[2],a[0],a[1]))]
+    def g(u):
+        o=np.zeros_like(u)
+        for x,y,z,v in tri:o[:,x]+=v*u[:,y]*u[:,z]
+        return o
+    j=int(E.argmax());ex=[]
+    for i in range(241):
+        if i in (50,100,150,200,210,220,230,240):ex.append((u[:,j]**2).mean())
+        k1=g(u);k2=g(u+h/2*k1);k3=g(u+h/2*k2);k4=g(u+h*k3);u=u+h/6*(k1+2*k2+2*k3+k4)
+    print('swirl',j,'t=.5 1 1.5 2 2.1 2.2 2.3 2.4\nexact',np.round(ex,3))
+    z=np.random.default_rng(9).normal(size=(24,6));z=np.concatenate([z,-z]);z/=np.sqrt((z**2).mean(0))
+    for name,xi,h,v in (('no sea',np.zeros((1,6)),.05,'now'),('birth',z,.1,'birth'),('birth',z,.05,'birth'),('now',z,.1,'now'),('now',z,.05,'now'),('now, other 400 draws',np.random.default_rng(77).normal(size=(400,6)),.05,'now')):
+        o=march(A,E,xi,h,2.4,v);t=np.array([x[0] for x in o]);Y=np.array([x[1] for x in o]);q=Y.min(1)/Y.max(1);c=np.where(q<0)[0]
+        print(name,'step',h,np.array([np.interp(s,t,Y[:,j]) for s in (.5,1,1.5,2,2.1,2.2,2.3,2.4)]).round(3),'first below zero at',t[c[0]].round(3) if len(c) else None,'swirl',Y[c[0]].argmin() if len(c) else '','least/largest %.4f'%q.min(),flush=True)

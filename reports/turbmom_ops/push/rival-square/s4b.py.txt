@@ -1,0 +1,4 @@
+"""Added after check 4 missed its line: draws at smaller steps (the reused stepper leaves the last step's noise out of the push, so its error is first order)."""
+import sys;from nets import *;import exact
+z,h,seed=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]);A3=np.array([1.,-.4,-.6]);c=.02;n=np.array([z,.5,.5]);F=np.array([1e-9,1.,1.])
+N=Net(-np.diag(n),couple(3,[((0,1,2),A3)]),np.diag(n*F));x,e=exact.draws(N,c,20,420,4000,h,seed,every=int(.1/h));r=c*c/(n[0]*n.sum());print('draws z',z,'h',h,'energy over exact formula %.4f +- %.4f'%(x[0]/r,e[0]/r))

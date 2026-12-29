@@ -1,0 +1,9 @@
+"""The two marched failures of Winf: finer steps, other draws of the sea, the course of the least energy, and the exact flow beside it."""
+import sys;from w import *;from nets import *;import exact
+k=int(sys.argv[1]);r=np.random.default_rng(770000+k);E=np.exp(1.5*r.normal(size=6));E*=6/E.sum();N=six(880000+k,np.zeros(6),np.zeros(6));print('net',k,'start',E.round(4))
+x=exact.draws(N,1.,0,2.4,40000,.01,k,Rstart=np.diag(E),course=True)
+def course(m,seed,h):
+    f=Form(N,EDGE,seas(m,seed) if m else np.zeros((1,6)));o=[];g=f.eig;f.eig=lambda R,c:(o.append(R.copy()),g(R,c))[1];a=f.march(E,1.,2.4,h,stop=-.2);return a,np.array(o)
+for m,s,h in ((64,k,.05),(64,k,.025),(64,k,.0125),(64,777,.025),(0,0,.0125)):
+    a,o=course(m,s,h);j=int(o[-1].argmin());i=[int(round(t/h)) for t in (.5,1.,1.5,1.8,2.,2.1,2.2,2.3) if round(t/h)<len(o)];print('sea of',m,'seed',s,'step',h,'least/largest %.4f at %.3f'%a[0],a[1] or '','| swirl',j,'at t=.5 1 1.5 1.8 2 2.1 2.2 2.3:',o[i,j].round(4),flush=True)
+print('exact, same swirl:',x[[int(t*100) for t in (.5,1.,1.5,1.8,2.,2.1,2.2,2.3)],j].round(4))

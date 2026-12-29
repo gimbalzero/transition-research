@@ -1,0 +1,12 @@
+# net 85: exact flow, does (7) hold and what does form/no-sea give; settled driven flow: balance of the energy spread without fives
+import numpy as np
+from m85 import *
+A,E=net(85);r=np.random.default_rng(3);M=60000;L=np.array([.5,.3,.8,.4,.6,1.]);S=np.array([1.5,.2,.1,.8,.1,.4])
+u=r.normal(size=(M,6))*np.sqrt(S/L);h=.01;acc=[];D=[]
+f=lambda u:-L*u+np.einsum('ajk,mj,mk->ma',A,u,u,optimize=True)
+for i in range(1600):
+    k=f(u);v=u+h*k;s=np.sqrt(2*S*h)*r.normal(size=u.shape);u=u+h/2*(k+f(v))+s
+    if i>=800 and i%100==99:
+        R=np.diag((u*u).mean(0));K=(u*u).T@(u*u)/M-np.outer(np.diag(R),np.diag(R))-2*R**2;T=np.einsum('ma,mb,mc->abc',u,u,u,optimize=True)/M
+        acc.append((-4*(L@K).sum(),np.einsum('aabb->',births(A,R,T))))
+a=np.array(acc);print('settled driven flow, exact draws: loss of spread %.3f, births %.3f, sum %.3f +- %.3f'%(*a.mean(0),a.sum(1).mean(),a.sum(1).std()/8**.5))

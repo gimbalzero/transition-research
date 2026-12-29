@@ -1,0 +1,22 @@
+"""F1 and plain set on one trio, own code from the card/page formulas; d unstirred (1e-14)"""
+import numpy as np
+from scipy.optimize import fsolve
+def run(z,c,A=np.array([1.,-.4,-.6]),form='F1',fd=1e-14):
+    n=np.array([z,.5,.5]);F=np.array([fd,1,1.]);N3=n.sum()
+    def bal(le):
+        E=np.exp(le);sP=np.sqrt(E.prod());al=A*sP/E;be=al.sum()
+        # member i taken over: left x_j^2 x_k^2, f=2
+        th=np.array([1/(2*(n.sum()-n[i])) for i in range(3)]);W=2*(al-be/2);b=2*be*np.ones(3)
+        Gam=N3+c*c*(th*W*W).sum();G=c*c*(th*b*b).sum()/4
+        Lam=1/Gam+G/Gam**2 if form=='F1' else 1/(Gam-G)
+        T=sP*c*Lam*be
+        return n*(1-F/E)-c*A*T/E,G/Gam
+    ex=c*c*A[0]**2/(n[0]*N3)
+    best=None
+    for s in (0,-.5,-1,-2,-4,-8,-12):
+        x,i,ok,_=fsolve(lambda q:bal(q)[0],np.array([np.log(ex)+s,0,0]),full_output=True,xtol=1e-13)
+        if ok==1 and abs(i['fvec']).max()<1e-9: best=x if best is None else best if best[0]>x[0] else x
+    ng=n[0]*(1/(2*(n[1]+n[2]))+1/(2*(n[0]+n[1]))+1/(2*(n[0]+n[2])));y=(-1+np.sqrt(1+4*ng))/2
+    return (np.exp(best[0])/ex if best is not None else None),1-y*y
+for z in (.5,1,2,2.3,2.5):
+    print(z,'F1',run(z,.005),'plain',run(z,.005,form='pl')[0])

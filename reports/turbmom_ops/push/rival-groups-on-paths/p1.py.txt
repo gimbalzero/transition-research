@@ -1,0 +1,26 @@
+"""P1: weak small swirls (k 8-12) in steady slow ones (q=1), 2-D, no viscosity, true paths. Loss of the small swirl's memory at small age: velocity read at places, on paths in fixed
+axes, on paths turned with half the slow vorticity; vorticity on paths. By hand (F3): on paths (W2+s2)t2/2, turned s2 t2/2, W2=s2=<vort2>/4."""
+import sys,numpy as np
+sd,M=int(sys.argv[1]),int(sys.argv[2]);r=np.random.default_rng(sd);n=96;k=np.fft.fftfreq(n,1/n);KX,KY=np.meshgrid(k,k,indexing='ij');K2=KX**2+KY**2;K2i=np.where(K2>0,1/np.where(K2>0,K2,1),0);x=np.arange(n)*2*np.pi/n;X,Y=np.meshgrid(x,x,indexing='ij')
+ring=(K2>=64)&(K2<=144);dea=(abs(KX)<32)&(abs(KY)<32);ag=np.array([.1,.2,.3,.4]);S=np.zeros((4,4,2))
+def vel(w): return np.fft.ifft2(1j*KY*K2i*w).real,np.fft.ifft2(-1j*KX*K2i*w).real           # psi = w/k2, u = psi_y, v = -psi_x
+def at(w,P):                                                                                 # value at particles by the full sum
+    ix=np.where(abs(w)>1e-9*abs(w).max());ex=np.exp(1j*np.outer(P[0],np.arange(-32,33)));ey=np.exp(1j*np.outer(P[1],np.arange(-32,33)));W=np.zeros((65,65),complex);W[KX[ix].astype(int)+32,KY[ix].astype(int)+32]=w[ix]/n**2
+    return np.einsum('pi,pi->p',ex@W,ey).real
+for m in range(M):
+  a,b=r.normal(size=2);al,be=r.uniform(0,2*np.pi,2);rms=np.sqrt((a*a+b*b)/2);a/=rms;b/=rms;raw=r.normal(size=(n,n));zz=[]
+  for sign in (1,-1):                                                                        # both signs of the slow flow: terms linear in it cancel in the pair
+    a,b=sign*a if sign<0 else a,sign*b if sign<0 else b                      # slow vorticity a cos(x+al)+b cos(y+be), rms 1
+    U=lambda x,y:-b*np.sin(y+be);V=lambda x,y:a*np.sin(x+al);Om=lambda x,y:a*np.cos(x+al)+b*np.cos(y+be)           # steady: all waves of size 1
+    w=np.fft.fft2(raw)*ring;w0=w.copy();u0,v0=vel(w0);om0=np.fft.ifft2(w0).real;gx=-a*np.sin(X+al);gy=-b*np.sin(Y+be);Ug,Vg=U(X,Y),V(X,Y)
+    def f(w): u,v=vel(w);return -np.fft.fft2(Ug*np.fft.ifft2(1j*KX*w).real+Vg*np.fft.ifft2(1j*KY*w).real+u*gx+v*gy)*dea
+    s=slice(None,None,2);P=np.array([X[s,s].ravel(),Y[s,s].ravel(),np.zeros((n//2)**2)]);g=lambda P:np.array([U(P[0],P[1]),V(P[0],P[1]),Om(P[0],P[1])/2]);h=.02;j=0;E=(u0**2+v0**2)[s,s].mean();Z=(om0**2)[s,s].mean()
+    for i in range(20):
+        k1=f(w);k2=f(w+h/2*k1);k3=f(w+h/2*k2);k4=f(w+h*k3);w=w+h/6*(k1+2*k2+2*k3+k4);q1=g(P);q2=g(P+h/2*q1);q3=g(P+h/2*q2);q4=g(P+h*q3);P=P+h/6*(q1+2*q2+2*q3+q4)
+        if abs((i+1)*h-ag[j])<1e-9:
+            uu=at(1j*KY*K2i*w,P);vv=at(-1j*KX*K2i*w,P);oo=at(w,P);ue,ve=vel(w);A,B=u0[s,s].ravel(),v0[s,s].ravel();c,q=np.cos(P[2]),np.sin(P[2])
+            z=[(ue*u0+ve*v0).mean()/(u0**2+v0**2).mean(),(uu*A+vv*B).mean()/E,((c*uu+q*vv)*A+(-q*uu+c*vv)*B).mean()/E,(oo*om0[s,s].ravel()).mean()/Z];zz.append(z);j+=1
+            if j==4: break
+  z=(np.array(zz[:4])+np.array(zz[4:]))/2;S[:,:,0]+=z;S[:,:,1]+=z**2
+m=S[...,0]/M;e=np.sqrt(np.maximum(S[...,1]/M-m**2,0)/M)
+for i,t in enumerate(ag): print('seed',sd,'age %.1f'%t,'loss over (vort2/4)t2: places %.2f | paths, fixed axes %.3f +- %.3f (by hand 1) | paths, turned %.3f +- %.3f (by hand .5) | vorticity on paths %.4f | turned/fixed %.3f'%((1-m[i,0])/(t*t/4),(1-m[i,1])/(t*t/4),e[i,1]/(t*t/4),(1-m[i,2])/(t*t/4),e[i,2]/(t*t/4),(1-m[i,3])/(t*t/4),(1-m[i,2])/(1-m[i,1])),flush=True)

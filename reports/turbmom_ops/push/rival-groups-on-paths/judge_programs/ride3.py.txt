@@ -1,0 +1,6 @@
+# the full action (form WE) with a standing sea: is the ride harmless?
+import sys;from ridef import *
+for c in (.6,.9):
+    z=np.random.default_rng(5).normal(size=(16,14));z=np.concatenate([z,-z]);t0,_,r0=T(0,0,z,c,'full');q=T(0,0,z,c,'none')[0];s=abs(t0).max();print('\nc',c,'sea on against off %.2f%%'%(100*abs(t0-q).max()/s))
+    for e in (0,1,16):
+        t,_,r=T(1,e*base.mean(),z,c,'full');print('  ride %g moved %.3f%% (%.0e)'%(e,100*abs(t-t0).max()/s,r),flush=True)

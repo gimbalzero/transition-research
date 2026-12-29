@@ -1,0 +1,7 @@
+N 7 one swirl departure rms at 25-50,50-100,200-400: [0.409 0.386 0.38 ] | exchange per push, e=.1,.01,.001,.0001: [   1.47    14.29   142.858 1428.571]
+N 31 one swirl departure rms at 25-50,50-100,200-400: [0.162 0.171 0.186] | exchange per push, e=.1,.01,.001,.0001: [  0.385   3.232  32.259 322.581]
+N 101 one swirl departure rms at 25-50,50-100,200-400: [0.09  0.093 0.105] | exchange per push, e=.1,.01,.001,.0001: [ 0.204  1.002  9.902 99.01 ]
+N 1001 one swirl departure rms at 25-50,50-100,200-400: [0.049 0.036 0.029] | exchange per push, e=.1,.01,.001,.0001: [0.188 0.168 1.007 9.991]
+N 20001 one swirl departure rms at 25-50,50-100,200-400: [0.049 0.036 0.018] | exchange per push, e=.1,.01,.001,.0001: [0.188 0.151 0.149 0.514]
+by hand, N first: 1/(2*sqrt2*|b+3g|) = 0.14731391274719743 + other zeros of s if any
+dT/dt from Gaussian at shifted energies, sum A_a E_bE_c: -0.004999999999999911  linear -A.dE 0.049999999999999975

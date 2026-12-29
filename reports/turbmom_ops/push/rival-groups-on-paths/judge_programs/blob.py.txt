@@ -1,0 +1,19 @@
+import numpy as np,sys
+# own run: rigid-cored vortices in a box, late time; symplectic not needed at small step
+r=np.random.default_rng(int(sys.argv[1]));M=1500;h=.02;n=r.poisson(6,M).clip(0,18);G=np.where(r.random((M,18))<.5,1,-.5)*(np.arange(18)<n[:,None]);P=r.uniform(0,2*np.pi,(M,18,2))
+K=np.array([(i,j) for i in range(-4,5) for j in range(-4,5) if (i>0 or(i==0 and j>0)) and i*i+j*j<=16],float);q=(K**2).sum(1);co=2*np.exp(-.09*q)/q
+def f(P):
+    a=P@K.T;c=np.cos(a);s=np.sin(a);d=(c*np.einsum('mv,mvk->mk',G,s)[:,None]-s*np.einsum('mv,mvk->mk',G,c)[:,None])*co;return np.stack([d@K[:,1],-d@K[:,0]],-1)
+def z(P,k):return np.einsum('mv,mv->m',G,np.exp(-1j*P@np.array(k,float)))
+gr=[[(1,0),(0,1),(1,1),(-2,-2)],[(2,0),(0,1),(-1,1),(-1,-2)],[(2,1),(-1,2),(1,-1),(-2,-2)]]
+def m(P):
+    o=[]
+    for g in gr:
+        for R in ([[1,0],[0,1]],[[0,1],[-1,0]],[[1,0],[0,-1]],[[0,1],[1,0]]):
+            o.append(np.prod([z(P,np.array(R)@k) for k in g],0).real)
+    o=np.array(o).mean(0);return o.mean(),o.std()/M**.5
+print('want %.3f'%(6*(.5+.5/16)));t=0
+for T in (0,2,4,6):
+    while t<T-1e-9:
+        a=f(P);b=f(P+h/2*a);c=f(P+h/2*b);d=f(P+h*c);P=P+h/6*(a+2*b+2*c+d);t+=h
+    print('t',T,'k4 %.2f +- %.2f'%m(P),flush=True)

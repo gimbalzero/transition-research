@@ -1,0 +1,94 @@
+"""Check 5: can the lowest-order rule k5 = a*sum10 T R^-1 k4 + b*sum15 T R^-1 T R^-1 T hold at every edge? Exact averages (fractions)."""
+import itertools,numpy as np
+from fractions import Fraction as Q
+from functools import lru_cache
+def parts(l):
+    if not l: yield [];return
+    a=l[0]
+    for r in range(len(l)):
+        for s in itertools.combinations(l[1:],r):
+            rest=list(l[1:])
+            for x in s: rest.remove(x)
+            for p in parts(rest): yield [(a,)+s]+p
+P={k:list(parts(list(range(k)))) for k in range(1,6)};fac=[1,1,2,6,24,120]
+def law_gauss(polys,ng):
+    """swirls as polynomials {exponents: coefficient} of ng unit Gaussians"""
+    def mul(a,b):
+        o={}
+        for x,p in a.items():
+            for y,q in b.items(): k=tuple(i+j for i,j in zip(x,y));o[k]=o.get(k,0)+p*q
+        return o
+    def av(a):
+        t=Q(0)
+        for x,p in a.items():
+            if all(i%2==0 for i in x):
+                m=1
+                for i in x:
+                    for j in range(1,i,2): m*=j
+                t+=p*m
+        return t
+    @lru_cache(None)
+    def prod(ix): return {(0,)*ng:Q(1)} if not ix else mul(prod(ix[:-1]),polys[ix[-1]])
+    return lru_cache(None)(lambda ix:av(prod(tuple(sorted(ix)))))
+def study(name,mom,n):
+    @lru_cache(None)
+    def k(ix):
+        t=Q(0)
+        for p in P[len(ix)]:
+            v=Q((-1)**(len(p)-1)*fac[len(p)-1])
+            for b in p:
+                v*=mom(tuple(ix[i] for i in b))
+                if v==0: break
+            t+=v
+        return t
+    for i in range(n):
+        assert k((i,))==0
+        for j in range(i): assert k((j,i))==0
+    Ri=[1/k((i,i)) for i in range(n)];rows=[];K=lambda *i:k(tuple(sorted(i)))
+    for ix in itertools.combinations_with_replacement(range(n),5):
+        s1=s2=Q(0)
+        for c in itertools.combinations(range(5),2):
+            r=[ix[i] for i in range(5) if i not in c];s1+=sum(K(ix[c[0]],ix[c[1]],z)*Ri[z]*K(z,*r) for z in range(n))
+        for m in range(5):
+            o=[i for i in range(5) if i!=m]
+            for j in range(1,4):
+                q=[i for i in o[1:] if i!=o[j]];s2+=sum(K(ix[o[0]],ix[o[j]],z)*Ri[z]*K(z,ix[m],w)*Ri[w]*K(w,ix[q[0]],ix[q[1]]) for z in range(n) for w in range(n))
+        v=k(ix)
+        if s1 or s2 or v: rows.append((ix,s1,s2,v))
+    M=np.array([[float(r[1]),float(r[2])] for r in rows]);y=np.array([float(r[3]) for r in rows]);x,_,rk,_=np.linalg.lstsq(M,y,rcond=None);res=abs(M@x-y).max()
+    print(name,'| entries',len(rows),'| best a, b: %.4f %.4f (rank %d) | 10a %.3f 15b %.3f | largest miss %.3f of largest five %.2f'%(x[0],x[1],rk,10*x[0],15*x[1],res,abs(y).max()),flush=True)
+    return M,y
+g=lambda ng,*t:{tuple(sum(1 for x in t if x==i) for i in range(ng)):Q(1)}
+def add(*a):
+    o={}
+    for s,d in a:
+        for x,p in d.items(): o[x]=o.get(x,0)+s*p
+    return o
+# one swirl: two values, with s = 1/2 .. : x = sqrt(q/p) w.p. p, -sqrt(p/q) w.p. q ; choose p = 1/5: values 2, -1/2 (mean 0, square 1)
+two=lambda ix:Q(1,5)*Q(2)**len(ix)+Q(4,5)*Q(-1,2)**len(ix)
+two2=lambda ix:Q(1,10)*Q(3)**len(ix)+Q(9,10)*Q(-1,3)**len(ix)
+r=[study('two-value swirl p=1/5',two,1),study('two-value swirl p=1/10',two2,1)]
+a=[x for x in r];M=np.vstack([q[0] for q in a]);y=np.concatenate([q[1] for q in a]);x=np.linalg.lstsq(M,y,rcond=None)[0];print('two-value swirls together: 10a %.4f 15b %.4f, miss %.1e'%(10*x[0],15*x[1],abs(M@x-y).max()))
+# gamma laws, shape s: central averages from cumulants k_m = (m-1)!/s^(m/2-1)  (sizes chosen square: s = 4, 9)
+def gam(s):
+    q=Q(1,int(round(s**.5)))
+    def m(ix):
+        L=len(ix)
+        if L==0: return Q(1)
+        t=Q(0)
+        for p in P[L]:
+            v=Q(1)
+            for b in p: v*=0 if len(b)==1 else fac[len(b)-1]*q**(len(b)-2)
+            t+=v
+        return t
+    return m
+G=[study('CONTROL gamma, shape 4',gam(4),1),study('CONTROL gamma, shape 9',gam(9),1)];M=np.vstack([q[0] for q in G]);y=np.concatenate([q[1] for q in G]);print('CONTROL gamma with 10a=4, 15b=-3: miss %.1e'%abs(M@np.array([.4,-.2])-y).max())
+nets=[('d=pq',[g(2,0),g(2,1),g(2,0,1)],2),
+ ('d=pq+rs',[g(4,0),g(4,1),g(4,2),g(4,3),add((1,g(4,0,1)),(1,g(4,2,3)))],4),
+ ('d=pq+2rs',[g(4,0),g(4,1),g(4,2),g(4,3),add((1,g(4,0,1)),(2,g(4,2,3)))],4),
+ ('d=pq, e=pr',[g(3,0),g(3,1),g(3,2),g(3,0,1),g(3,0,2)],3),
+ ('d=pq, e=pr, f=qr',[g(3,0),g(3,1),g(3,2),g(3,0,1),g(3,0,2),g(3,1,2)],3),
+ ('d=pq, e=dr',[g(3,0),g(3,1),g(3,2),g(3,0,1),g(3,0,1,2)],3)]
+al=[study(nm,law_gauss(p,ng),len(p)) for nm,p,ng in nets]
+for nm,S in (('slaved nets',al),('slaved nets and two-value swirls',al+r)):
+    M=np.vstack([q[0] for q in S]);y=np.concatenate([q[1] for q in S]);x=np.linalg.lstsq(M,y,rcond=None)[0];print(nm,'together: a %.4f b %.4f, largest miss %.3f'%(x[0],x[1],abs(M@x-y).max()))

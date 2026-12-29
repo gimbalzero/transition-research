@@ -1,0 +1,15 @@
+z 0.1  n g 0.217 | F1 over exact: program 0.960754 (solved: True) formula 0.966463 | plain set 0.99374 | F4 0.9851 (solved: True)
+z 0.5  n g 0.750 | F1 over exact: program 0.748755 (solved: True) formula 0.750000 | plain set 0.99787 | F4 0.9634 (solved: True)
+z 1.0  n g 1.167 | F1 over exact: program 0.523141 (solved: True) formula 0.523571 | plain set 0.99874 | F4 0.9506 (solved: True)
+z 2.0  n g 1.800 | F1 over exact: program 0.131886 (solved: True) formula 0.131782 | plain set 0.99931 | F4 0.9357 (solved: True)
+z 2.3  n g 1.971 | F1 over exact: program 0.020258 (solved: True) formula 0.019017 | plain set 0.99940 | F4 0.9325 (solved: True)
+z 2.5  n g 2.083 | F1 over exact: program 0.000542 (solved: True) formula none alive | plain set 0.99944 | F4 0.9307 (solved: True)
+z 5.0  n g 3.409 | F1 over exact: program 0.000181 (solved: True) formula none alive | plain set 0.99977 | F4 0.9161 (solved: True)
+draws, z 1.0 energy over exact formula 0.9747 +- 0.0024
+draws, z 5.0 energy over exact formula 0.9886 +- 0.0023
+loss 5.0 net 0 plain 2.1251e-04 | F1 over plain 0.0059 (solved True) | F4 over plain 0.8726 (solved True)
+loss 5.0 net 1 plain 2.2698e-03 | F1 over plain 0.0005 (solved True) | F4 over plain 0.9358 (solved True)
+loss 5.0 net 2 plain 3.5155e-03 | F1 over plain 0.0004 (solved True) | F4 over plain 0.9919 (solved True)
+loss 25.0 net 0 plain 9.8390e-06 | F1 over plain 0.1061 (solved True) | F4 over plain 0.8714 (solved True)
+loss 25.0 net 1 plain 1.0958e-04 | F1 over plain 0.0095 (solved True) | F4 over plain 0.8784 (solved True)
+loss 25.0 net 2 plain 1.7732e-04 | F1 over plain 0.0059 (solved True) | F4 over plain 0.8748 (solved True)

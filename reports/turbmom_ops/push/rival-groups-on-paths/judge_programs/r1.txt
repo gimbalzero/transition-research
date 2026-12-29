@@ -1,0 +1,1 @@
+draws 32 seed 1 no ride: sea on against off 25.9% resid 4e-14 | ride 0: moved 0.00%, off sea-off answer 25.9% (3e-14) | ride 1: moved 2.04%, off sea-off answer 23.9% (1e-11) | ride 16: moved 12.54%, off sea-off answer 13.4% (5e-10) | ride 400: moved 27.14%, off sea-off answer 6.9% (5e-02) 
