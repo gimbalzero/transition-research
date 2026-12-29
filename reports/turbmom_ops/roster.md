@@ -395,3 +395,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ingunn** | seeds for version 10's idea round 2: repeated collisions | kinetic theory of dense gases | asks what two bodies remember of each other | done |
 | **Sigvor** | seeds for version 10's idea round 2: one body in a bath it helps to make | impurity and embedding methods | wants the part and the whole to agree | done |
 | **Bergdis** | drops repeats, picks two seeds, later lines and controls, version 10's idea round 2 | our own record on groups and memory | asks whether an old fault has a new name | at work |
+| **Hervor** | grows A, the third makes the flux, version 10's idea round 2 | kinetic theory, conservation laws, small exact systems | solves the smallest case before writing a law | at work |
+| **Kolfinna** | grows B, never strangers, version 10's idea round 2 | Lagrangian fluid mechanics, stochastic paths | says where the identity of material stops meaning anything | at work |
