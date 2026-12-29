@@ -26,3 +26,5 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 **Lifetime:** where the energy-weighted size of G has fallen to 1/e at S = 0. If it is off 1.5 by more than a factor 1.5, S stays and the true S x lifetime is quoted.
 
 **Change, before any comparison of form and draws was read:** the weak cell as set (viscosity .05, f .0005, S 1) isn't weak and doesn't settle by t = 40: its long streaks keep growing in the draws. Replaced by viscosity .3, f .003, S 1. Only this control changes; no line.
+
+**Added after S = 1 (first run only) was read; no line, for scale:** S = 1 without the scattered part (S and Z off: main flow only outside the loss); shear S = 2, form and draws. The draws for S = 2 run to t = 15 like the others.

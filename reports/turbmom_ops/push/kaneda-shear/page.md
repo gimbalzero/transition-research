@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status (29 December):** steps 1 to 3 written; R1 (fast partners) done; R2 (settled state in shear, small net) running, first cells about half way, whole set expected within hours; nothing odd but one control replaced (lines.md).
+**Status (29 December):** steps 1 to 3 written; R1 done; R2 (settled state in shear, small net) running: S = 1 settled at base numbers with no average below zero, not yet a word, since half step, longer memory and larger net are still running (expected end: about two hours); one control replaced (lines.md).
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
