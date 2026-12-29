@@ -2595,3 +2595,9 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Free choices.** Besides those in the lines: s as the only quantity; the residual rule. Nothing forces the 20% or the "twice".
 **Slips.** At first the only law of top degree was the energy's; control 1 showed it, and all combinations whose law stays within the degree were added before any nine-wave bracket. This entry first quoted the trio's ranges from before that repair; corrected against the log.
 **What it taught.** Up to degree six, in this toy, exact steady laws don't pin the turbulence down. Not earned: "exact steady laws alone can't give the equation". And test the explanation of a failure too, by one run, before writing it down.
+
+### The test kit's first ruling (entered by Ada, 29 December 2026)
+**Question.** May a small set of made-up nets stop an equation early, and what is a pass worth?
+**Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate.md`, whose wordings bind): cleared with conditions, not in use until they are met. A fail at some checks may stop an equation as programmed, never an idea. A deliberately spoilt equation got through checks 1 to 5 on the kit's own nets, so a pass is worth little.
+**What broke.** A helper of the kit drops averages that only the exchange makes and so failed a sound solve of rival 10 at 1a; the added table moved the energy line without saying so. Both to be mended.
+**What it taught.** Rival 10 (fives left out) does mishandle a slow, uneven ride: a fault of the form. Its size isn't known, since the exact ratio still moves with the number of side waves.
