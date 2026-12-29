@@ -1,4 +1,5 @@
-# How much does the longest streak get back in the exact flow? (plan, Ermengild, 29 December 2026; for a judge; nothing has been run)
+# How much does the longest streak get back in the exact flow? (plan, second version, Ermengild, 29 December 2026; nothing has been run by me)
+**Status: NOT CLEARED.** First version (75cc365) ruled not testable ([Roswin](../../judge/push_kaneda_return_gate.md)): the balance and the equation for w are right, the "settled" rule wasn't one rule, noise would have decided it, and one consequence had the wrong sign. Rewritten from section 2 on; needs a fresh judge. Roswin made exact returns of their own to size the errors, wrote none down and deleted them; I know the errors, not the values. So Roswin doesn't judge this again.
 **Why.** On the stirred flow at shear 1 (page 3f) the form keeps too much u2 in the streak k = (0,0,1), pairs too little. Page 3g sorts each closure's balance of u2² into gain, loss (with the streak's own C22) and return (with C21: the streak's u1 bends smaller waves, and they feed u2). Return over R22: form .25, pairs .13. Only the exact flow can say which is nearer (Ealhswith's candidate, `push/v3-motion/streak_miss_22.md`).
 **Known to me when writing:** all closure numbers of 3g; the draws' averages R; no return of the exact flow, in any form.
 
@@ -16,38 +17,44 @@ M(s) u' is the exchange of the streak with the other waves, both orders; s_j e_j
     return(a) = 2 Re < s2* 2 N2(u', w_1) > ,    loss(a) = - 2 Re < s2* 2 N2(u', w_2) > ,    gain(a) = X22 + loss(a) - return(a)
 
 **The closures are read the same way:** the same sums of page 3g with the memory integral over the last a only, from the settled state; gain again as what is left.
-**The parts add up by definition;** so X22 is printed twice, from the trios and as 2 nu K² R22 - f, and must agree within 3 standard errors.
+**The parts add up by definition;** so X22 is printed twice, from the trios and as 2 nu K² R22 - f, and must agree within 3 standard errors, those under 5% of 2 nu K² R22. If not: no word, the fault is looked for.
+2 N(u', w) means N(u',w) + N(w,u'); s_j e_j goes in with its conjugate.
 
-## 2. Is there a sharp answer? (fixed now)
-Ages a = .5, 1, 1.5, ... to 6. Rates: return / R22 and loss / R22. The two closures differ by .12 in the return's rate; a quarter of that, **.03**, is the size that matters.
-*Settled at age a\\*:* the smallest a from which both rates, at all later ages up to a* + 2, stay within .03 of their value at a*, **and** three standard errors are under .03 at each of these ages. The value is the one at a*.
-*No such a\\* up to 6:* **"the exact return has no sharp meaning on this flow."** That is a full result: nobody argues from the return again, for or against any form.
-The closures' own settling is printed beside; each is taken at the same a*.
+## 2. One age, fixed now, and one word
+**The word is read at the look-back age a = 2, and nowhere else.** Chosen from two things only: both closures are there within .005 of their last value (Roswin's runs, return/R22, form and pairs: a = .5: .204, .162; 1: .241, .150; 1.5: .244, .136; 2: .245, .131; 4.5: .245, .127), and the draws' error grows fast with age (one standard error with 2048 draws: .0089 at 1, .014 at 2, .020 at 3, .028 at 4, .084 at 6). Every sentence says "looking back 2 units of time".
+r = return / R22, a ratio of means over all windows and draws; its error from the spread over batches of 8 draws, each batch's windows averaged first (jackknife). **e = 3 standard errors + step change** (section 4). *Near* a closure: |r - closure| <= e + .03. The closures differ by .114; for **e > .027 there is no word** ("the run was too small or the step too long", which says nothing about the flow). Below that r can't be near both.
+*Beside, does it level off?* From the draws' own differences, D = rate(3) - rate(2) with its error: |D| + 3 errors < .03 "level from 2 to 3"; |D| - 3 errors > .03 "still moving at 2"; else "can't be told". The word at a = 2 stays in each case; with "still moving" it is added that the number belongs to this age and says nothing about longer memory. Ages .5 to 4 by .5 are printed with errors.
+**Which closure numbers:** form with reading A, and pairs, net 17.5, step .1, as scored in R5; memory cut at the last 2 units; read at whole times (the draws' windows start at whole times too), last period of the settled state. Beside: reading B (differs by about .004), and half a period later (form moves by about .012, pairs .003).
 
 ## 3. Known answers, before any run on the flow
-1. *Weak imposed streak:* s given and steady, small; u' stirred, no exchange among themselves. Then second order is exact: the parts equal the integral of linear answers, done by separate quadrature. Pass: within 3 standard errors, those under 2%; and the parts fall as the streak's square.
-2. *w is the derivative it claims to be:* two copies of one draw, the push of s_1 raised by 1e-4 in one from t0; difference over 1e-4 against w_1 at a = 2. Pass: 1e-3 of w.
-3. *The flow is untouched:* averages as in R5's draws, within 3 errors.
-4. *Closures:* at the largest age their parts equal page 3g's.
+1. *Weak streak that changes in time,* s_1 and s_2 different given functions, u' stirred without exchange among themselves. Second order is exact: return and loss equal an integral of linear answers, done by a separate program in another language. Ages 1, 2, 4. Pass: within 3 standard errors, those under 2%. (A streak read at the wrong time fails.)
+2. *w is the derivative,* with the full exchange among u': the streak's history recorded, the push of s_j raised by 1e-3 and by 5e-4 from t0. For j = 1 and 2, ages .5, 2, 4. Pass: difference over push equals w_j within 1%, and the miss halves with the push within 20%.
+3. *The contraction:* 2 N2(u',w) against [N2(u'+dw, u'+dw) - N2(u'-dw, u'-dw)]/(2d). Pass: 1e-6 of it.
+4. *The flow is untouched:* energy, stress and R22 as in R5's draws, within 3 errors.
+5. *Closures' cut:* at full age page 3g's numbers within .001; at .5, 1, 1.5, 2 Roswin's above within .003.
+**One fails: no run on the flow until the cause is found and written down.**
 
 ## 4. Runs
-Step .05, start .02, settling to t = 16 (steady there: gate of R5), then windows of 6 one after the other to t = 40, in each the fields start anew. 2000 draws; if three errors are over .03 at a = 3, once more with 20000. *Beside:* step .025 with 500 draws of the same seeds and stirring; net 26.5 isn't run. Cost: 12 core minutes, up to 2 hours.
-Step error: the change of the rates at a* must be under .03, else "not resolved", no word.
+- *Main:* step .05, start .02, settling to t = 16, then six windows of 4 to t = 40. **16 000 draws, once,** in 8 parts with seeds 1 to 8, each part's log saved and pushed; nothing is added afterwards. Expected standard error at a = 2: .005.
+- *Step:* 2000 more draws, seeds 9. From each window's start the same state is run at step .05 and at .1 under the same stirring (the coarse half kick is the sum of the two fine ones it covers). Step change = |r(.1) - r(.05)| at a = 2, taken whole, though the scheme is of second order and .05 should be about a third of it. If three errors of this change are over .015: no word. *Not covered:* the step's effect on the state at the window's start; known answer 4 bounds it.
+- Cost: about 2 core hours together. After the carrying exam.
 
-## 5. Outcomes
-r = the exact return rate at a*, e = 3 standard errors + step change.
+## 5. Outcomes, all with "looking back 2 units, this flow, this net"
 | Outcome | Word | What we do |
 |---|---|---|
-| Not settled | "no sharp meaning" | the return is dropped as an argument; the streak's miss needs another idea |
-| r within e + .03 of the form's, not of pairs' | "the form's return is about right; the candidate isn't borne out" | look at gain and loss, which are then too small in the form |
-| r within e + .03 of pairs', not of the form's | "the form gives back too much; the candidate has support" | by hand: what makes C21 and the bent waves' answer last too long together |
-| Within of both (possible only if e is large) | "can't tell" | nothing |
-| Between them, or outside, and near neither | "both returns are off", with sizes and sides | the candidate has support only if r is below the form's; said so |
+| X22 disagrees | no word | look for the fault |
+| e > .027, or the step change not resolved | "too noisy" or "step too long": nothing about the flow | return isn't used as an argument until a better way of measuring it is found |
+| r near the form's | "the form's return isn't seen to be off; the candidate isn't borne out here" | the form's excess of R22 = (f + gain)/(2 nu K² + loss - return, as rates) then sits in a loss too weak or a gain too large; which one needs a test of its own |
+| r near pairs' | "the form gives back more than the flow; the number agrees with what the candidate needs" | by hand: what makes C21 and the bent waves' answer last too long together |
+| near neither | "both are off", sizes and sides | r below the form's is on the candidate's side, and that is all that is said |
 
-The loss and the gain are printed with the same ages and errors, beside, without a word: the three parts of one closure can be off together and cancel.
+Loss and gain are printed with the same ages and errors, beside, without a word: three parts can be off together and cancel. *Return over the lean* also beside, without a word; if it points the other way than the rate, both are said.
 
 ## 6. What it can't show
-- *Cause.* A right or wrong return doesn't say why. More lean gives more return and the other way round; all three states (draws, form, pairs) have their own lean, -1.77, -2.04, -1.66. So the rate per R22 is also given **divided by the lean**, beside.
-- w_j is a small-change answer about the exact flow; the closures' memory is an average answer. For large pushes the two needn't be alike.
-- One wave, one flow at low speed, one net.
-**Choices, none forced by an equation:** holding the streak while its push is raised; both orders of the exchange in w; which waves count as "smaller" (all others); ages and .03; windows from a common start. No result enters any form.
+- *Cause,* and whether the candidate holds as a mechanism. All three states have their own lean (-1.77 draws, -2.04 form, -1.66 pairs), and more lean gives more return.
+- *"The exact return"* without its definition: streak held, push raised, looking back 2 units.
+- *The same thing in both.* The exact number keeps, draw by draw, the tie between the streak's history and the small waves' answer; a closure multiplies two averages. A difference may come from that.
+- That a mean answer doesn't exist at long ages: there it is only too noisy to see (few draws carry much of the sum).
+- Other nets (the next one moves energy and stress by about 3%), shears or flows. The stirring also feeds the streak itself, about half of its input.
+- *Converged* in the sense of research rule 7: the limit here is .03 on a rate of .1 to .3, not 2%. The number stays a description and enters no score.
+**Choices, none forced by an equation:** holding the streak; both orders of the exchange in w; which waves count as "smaller" (all others); age 2; .03 (a quarter of the closures' gap); windows from a common start; whole times. No result enters any form.
