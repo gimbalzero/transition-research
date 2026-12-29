@@ -56,6 +56,13 @@ A full set (basic, finer in size alone, finer in time alone, all finer once): **
 *Box against endless:* the draws have only whole-number waves of a box of 2 pi. With the start's peak at k = 3 that matters for the largest swirls. The exact linear answer on both (item 2 and "without swirl on swirl" in the draws) gives its size, before any comparison.
 **Two ways to run it:** (a) all by the form; (b) with the exact E(k,t) put in, so that only g and the first-order part are the form's own.
 
+**Agreed with Hallveig, 29 December (no value of the draws given or read):**
+- All four averages. Shells go by the wave at the time of reading. The draws' shells went by the label at the start and are converted: what crosses a border is t k E(k)/15 for each unit of S. By hand here too: dk = -t S k k^x k^y, R_xy = -U k^x k^y, mean of (k^x k^y)^2 = 1/15, E = 4 pi k² U.
+- Linear motion, two separate programs: .1314 .2180 .2744 .3100 (mine, endless), .1313 .2180 .2743 .3099 (version 10, box of 4 pi).
+- Changed in the flow: box 4 pi, shear 1e-5, 12 large draws.
+- **(a), all by the form, decides. (b), exact E(k,t) put in, is diagnosis only.**
+- *Order:* version 10 sends the draws' errors without values; I write the lines for section 7 and push the form's answer; only then are the draws' values named.
+
 ## 6. Choices
 The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in S and Z, no loss in B, three memories multiplied, trios at the start (here truly zero). **Gone: the reading at the edge.** New: none I see. Shells, steps and the largest wave are numerical and are refined.
 
