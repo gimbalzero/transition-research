@@ -1,0 +1,13 @@
+row1 homogeneous sum<v_i A_i>/scale 9.493065518247718e-18
+row2 max over all r of |sum<A_i g_i>|/scale 8.543758966422947e-17
+  control 0.3484527627191813
+row5 ride in rotating frame: change of mean pressure push needed = +2 Om x C = [0. 3. 0.]
+row12 h0 0.0 x3 mirror defect 0.0 min eig -2.7755575615628914e-16
+   one-place covariance diag [28.019 28.019 28.019] off 1.2392430831509316e-16
+   max |Cov(d_c p, u_a u_b)| 6.118196227422601e-14  rel 7.793419167015162e-17
+row12 h0 1.0 x3 mirror defect 0.0 min eig -1.8557898951278642e-16
+   one-place covariance diag [28.019 28.019 28.019] off 1.2392430831509316e-16
+   max |Cov(d_c p, u_a u_b)| 284.41426098113055  rel 0.3622897126064491
+row12 viscous d/d(nu t) of quadratic coefficient, max 7402.865751321315
+D strain K[0,1]/G[0,1] = 0.6000000000000033 K[1,0]/G[1,0]= 0.6000000000000034
+D rotation K[0,1]/G[0,1] = 1.0000000000000016 K[1,0]/G[1,0]= 1.0000000000000018

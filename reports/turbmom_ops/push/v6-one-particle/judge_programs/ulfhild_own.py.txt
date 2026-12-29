@@ -1,0 +1,92 @@
+import numpy as np, itertools
+rng=np.random.default_rng(7)
+# ---------- A: periodic box, actual pressure of random solenoidal fields, average over all translations
+N=32; k=np.fft.fftfreq(N,1/N); K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=(K**2).sum(0); K2[0,0,0]=1
+def field():
+    u=rng.standard_normal((3,N,N,N))
+    uh=np.fft.fftn(u,axes=(1,2,3))*np.exp(-K2/18)
+    uh[:, np.abs(K).max(0)>N//4]=0; uh[:,0,0,0]=0
+    uh-=K*(K*uh).sum(0)/K2
+    u=np.fft.ifftn(uh,axes=(1,2,3)).real
+    u[0]*=2.0; uh=np.fft.fftn(u,axes=(1,2,3)); uh-=K*(K*uh).sum(0)/K2   # anisotropic, still solenoidal
+    return np.fft.ifftn(uh,axes=(1,2,3)).real*40
+u=field()
+S=np.zeros((3,3)); S[0,1]=3.0                       # uniform mean shear
+Om=np.array([0.,0.,1.5])                            # rotation
+def pgrad(u,S,Om):
+    uh=np.fft.fftn(u,axes=(1,2,3))
+    src=np.zeros((N,N,N),complex)
+    for i in range(3):
+      for j in range(3):
+        src+= -K[i]*K[j]*np.fft.fftn(u[i]*u[j])                # d_i d_j (u_i u_j)
+        src+= 2*S[i,j]*1j*K[i]*uh[j] if S[i,j] else 0          # 2 d_j U_i d_i u_j
+    c=2*np.cross(Om,uh,axisb=0,axisc=0)
+    src+=1j*(K*c).sum(0)                                       # div(2 Om x u)
+    # lap p = -src
+    ph=src/K2; ph[0,0,0]=0
+    return np.array([np.fft.ifftn(1j*K[i]*ph).real for i in range(3)])
+A=-pgrad(u,S,Om)
+def corr(a,b):  # <a(x) b(x+r)>
+    return np.fft.ifftn(np.conj(np.fft.fftn(a))*np.fft.fftn(b)).real/N**3
+one=sum((u[i]*A[i]).mean() for i in range(3)); scale=np.sqrt((u**2).mean()*(A**2).mean())
+print('row1 homogeneous sum<v_i A_i>/scale',one/scale)
+# <(w-v)_i (A(y)-A(x))_i>, y=x+r
+tr=0; off={}
+for i in range(3):
+    tr=tr+2*(u[i]*A[i]).mean()-corr(u[i],A[i])-corr(A[i],u[i])
+print('row2 max over all r of |sum<A_i g_i>|/scale',np.abs(tr).max()/scale)
+# control: the same trace with a field that is not the pressure (a non-gradient part) must not vanish
+Bf=np.array([u[1]**2,u[2]*u[0],u[0]**2])
+tr=0
+for i in range(3): tr=tr+2*(u[i]*Bf[i]).mean()-corr(u[i],Bf[i])-corr(Bf[i],u[i])
+print('  control',np.abs(tr).max()/np.sqrt((u**2).mean()*(Bf**2).mean()))
+# ---------- row 5 with rotation: add a uniform ride C (mean pressure must then carry -2 Om x C)
+C=np.array([1.0,0,0])
+print('row5 ride in rotating frame: change of mean pressure push needed = +2 Om x C =',2*np.cross(Om,C))
+# ---------- row 12: Gaussian field with one mirror (x3) but no inversion symmetry; exact Wick sums
+M=3
+ks=[np.array(t,float) for t in itertools.product(range(-M,M+1),repeat=3) if any(t)]
+def eps():
+    e=np.zeros((3,3,3))
+    for p in itertools.permutations(range(3)): e[p]=np.linalg.det(np.eye(3)[list(p)])
+    return e
+E3=eps()
+def spec(h0,nu_t=0.0):
+    out=[]
+    for q in ks:
+        n=q/np.linalg.norm(q); en=np.exp(-q@q/4)*np.exp(-2*nu_t*(q@q))
+        h=h0*2*n[0]*n[2]
+        out.append(en*(np.eye(3)-np.outer(n,n)+1j*h*np.einsum('ijm,m->ij',E3,n)))
+    return np.array(out)
+def B(Phi):
+    Ks=np.array(ks); T=np.zeros((3,3,3),complex)
+    for i,q in enumerate(Ks):
+        Kt=q+Ks; k2=(Kt**2).sum(1); m=k2>0
+        W=np.einsum('nc,ni,nj,njb->cib',Kt[m]/k2[m,None],Kt[m],Kt[m],Phi[m])
+        T+=-2j*np.einsum('cib,ia->cab',W,Phi[i])
+    return (T+T.transpose(0,2,1))/2
+for h0 in (0.0,1.0):
+    P=spec(h0)
+    C1=P.sum(0).real
+    b=B(P)
+    Rm=np.diag([1,1,-1.])
+    mir=max(np.abs(Rm@P[i]@Rm - P[[tuple(x) for x in ks].index(tuple(Rm@ks[i]))]).max() for i in range(len(ks)))
+    print('row12 h0',h0,'x3 mirror defect',mir,'min eig',min(np.linalg.eigvalsh(x).min() for x in P))
+    print('   one-place covariance diag',np.diag(C1).round(3),'off',np.abs(C1-np.diag(np.diag(C1))).max())
+    print('   max |Cov(d_c p, u_a u_b)|',np.abs(b).max(),' rel',np.abs(b).max()/np.diag(C1).max()**2)
+# viscosity at first order in t: quadratic coefficient changes (no linear term arises)
+b0=B(spec(1.0)); b1=B(spec(1.0,1e-4)); print('row12 viscous d/d(nu t) of quadratic coefficient, max',np.abs(b1-b0).max()/1e-4)
+# ---------- section D: sudden mean gradient on round chances; A = K v
+P=spec(0.0)  # cubic-symmetric net, use exact continuum angle averages by quadrature instead
+x,wx=np.polynomial.legendre.leggauss(20); ph=2*np.pi*np.arange(40)/40
+def av(f):
+    s=0
+    for c,w in zip(x,wx):
+        for p in ph:
+            st=np.sqrt(1-c*c); n=np.array([st*np.cos(p),st*np.sin(p),c]); s=s+w/2/40*f(n)
+    return s
+for name,G in (('strain',np.array([[0,.5,0],[.5,0,0],[0,0,0]])),('rotation',np.array([[0,.5,0],[-.5,0,0],[0,0,0]]))):
+    # G_ij = dU_i/dx_j ; A_i = 2 n_i n_j G_mj u_m for each wave n
+    AV=av(lambda n: 2*np.outer(n, n@G@(np.eye(3)-np.outer(n,n))))*1.5
+    Kc=AV@np.linalg.inv(av(lambda n:np.eye(3)-np.outer(n,n))*1.5)
+    print('D',name,'K[0,1]/G[0,1] =',Kc[0,1]/G[0,1],'K[1,0]/G[1,0]=',Kc[1,0]/G[1,0])

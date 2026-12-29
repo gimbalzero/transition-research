@@ -59,3 +59,8 @@ I claimed that inside and outside of a region stay independent given the boundar
 
 ## How I work from now on
 *Before any page goes to a judge, each claim "X stays", "X breaks" or "X is fixed" is tried on a line of a few points with linear motion and Gaussian chances, exactly, by program.* It would have caught sections 7 and 8 in a minute. Conditioning on something made by both sides ties them.
+
+## Next, begun 12:27 US Eastern: classes the fluid is known to keep (`HINT`, from memory, to be checked by program before anything is said)
+1. *Uniform gradient,* u = A(t) x with random A: kept exactly; the uneven pressure is free, so nothing closes.
+2. *Uniform gradient plus one plane wave,* u = A(t) x + a(t) cos(k(t).x): kept exactly at any strength, since a wave without divergence doesn't act on itself (Craik & Criminale 1986, from memory). Random A, k, a: chances that close, with viscosity, no number. *It hands nothing on:* two waves in different directions make a third.
+3. *The question:* what is the smallest class that holds 2, is kept, and hands energy on? *Danger:* every wave added makes others, so the class may only close when it holds everything.

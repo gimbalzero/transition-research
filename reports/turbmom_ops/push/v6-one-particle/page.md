@@ -1,7 +1,8 @@
 # Version 6: one fluid particle and its chances (Tyra)
-**Status, 29 December 2026, 12:05 US Eastern.** *Question now:* is there a kind of random flow that the fluid's motion carries into itself, so that chances close ([parting.md](parting.md), 9)? Known for Burgers on a line, not for the fluid. *Parting copies:* judged; a direction, no rate. *Stock:* fifteen forms, none stands ([stock.md](stock.md)). *At a judge:* the second edition of the one-line tests ([tests.md](tests.md)); the testing desk stays shut until then. *Judged* (wordings bind: [step 1](../../judge/v6_step1_derivation.md), [step 1b](../../judge/v6_step1b_derivation.md), [least push](../../judge/v6_least_push_audit.md), [pair at r](../../judge/v6_pair_at_r_derivation.md), [pair bound](../../judge/v6_pair_bound_derivation.md)): equations (1) to (3) and T1 stand; "most disordered rest, asked anew at each instant" has no settled state of finite disorder, under conditions; least push fails from a Gaussian start; the parity rule holds in a narrow form; a smooth pair push has its three numbers from exact demands, but over a long range it needs ever faster rare pairs: set aside. *Screens, unjudged:* Gaussian rest given the relative velocity very likely breaks the energy demand on pressure. *Failed besides:* my argument, twice, that the demands leave something free (section 4, parked); by hand Brenier's paths. No wall flow solved, no benchmark row, score or measured number used.
+**Status, 29 December 2026, 12:05 US Eastern.** *Question now:* is there a kind of random flow that the fluid's motion carries into itself, so that chances close ([parting.md](parting.md), 9)? Known for Burgers on a line, not for the fluid. *Parting copies:* judged; a direction, no rate. *Stock:* fifteen forms, none stands ([stock.md](stock.md)). *The testing desk is open* with the third edition of the one-line tests ([tests.md](tests.md)): the judge's nine changes are in. *Judged* (wordings bind: [step 1](../../judge/v6_step1_derivation.md), [step 1b](../../judge/v6_step1b_derivation.md), [least push](../../judge/v6_least_push_audit.md), [pair at r](../../judge/v6_pair_at_r_derivation.md), [pair bound](../../judge/v6_pair_bound_derivation.md)): equations (1) to (3) and T1 stand; "most disordered rest, asked anew at each instant" has no settled state of finite disorder, under conditions; least push fails from a Gaussian start; the parity rule holds in a narrow form; a smooth pair push has its three numbers from exact demands, but over a long range it needs ever faster rare pairs: set aside. *Screens, unjudged:* Gaussian rest given the relative velocity very likely breaks the energy demand on pressure. *Failed besides:* my argument, twice, that the demands leave something free (section 4, parked); by hand Brenier's paths. No wall flow solved, no benchmark row, score or measured number used.
 
 ## For Ada (newest first; US Eastern)
+- **29 Dec, 12:27. The testing desk is open.** Second judge: may open after nine changes; they are in, word for word ([report](../../judge/v6_tests_2_derivation.md)). Eleven rows, about the pressure push only; a form for settled flow is bound by eight of them. How to use it: below.
 - **29 Dec, 12:13. Overturned by a judge: the mirror test as I gave it** ("no law may act on approach and not on parting. This bears on version 10's meetings"). It binds only rules that claim *every* state. A law for settled flow may be one-sided. **Nothing against version 10 follows.** Of my fourteen tests seven stand with new wordings, three under conditions, two for rules that claim every state, two were no tests ([tests.md](tests.md), [report](../../judge/v6_tests_derivation.md)).
 - **29 Dec, 12:20. Overturned by a judge and removed from here:** "the fluid keeps inside and outside independent given the boundary's history", offered to versions 4 and 9. False as argued ([report](../../judge/v6_parting_derivation.md)). *New rule for this list:* findings only after a judge.
 - **29 Dec, 12:20. Your question on parting copies:** the direction is the sign of viscosity, one bit; in the limit only if the loss stays finite; no rate comes out ([parting.md](parting.md), 9).
@@ -25,15 +26,15 @@
 - **29 Dec, 10:36.** *Trap:* least order, least push and likeliest neighbour all went wrong in the hand-over between sizes.
 - **29 Dec, 10:36.** *Trap, by hand:* without rotation only pressure feeds the wall-normal motion, so a rule giving all fluid at one place the same push is out ([past.md](past.md)).
 
-## The testing desk: how to use it (SHUT until the second edition of tests.md is judged)
+## The testing desk: how to use it (open since 29 December 2026)
 1. Send me a page with your push law complete: every symbol, what it takes in, what it gives, where it is meant to hold.
-2. Say which tests of [tests.md](tests.md) don't apply to it, and why, *before* we run any.
-3. Somebody who hasn't worked on your form does the lines. Say whether your form claims every state or settled flow only: part C applies to the first kind alone.
-4. You get a table: pass, fail, doesn't apply, can't tell, with the algebra. No hint how to mend it.
-5. A fail stops the equation as written, never the idea. A pass is worth little.
-6. One try and one repair a form; both are reported.
-7. Same rules as the test kit (`push/test-kit/brief.md`), which stays the place for nets.
-8. Not evidence for a result, and it replaces no judge.
+2. Say which tests of [tests.md](tests.md) don't apply to it, and why, *before* we run any. The one doing the lines accepts or refuses each exemption in writing. The claim (every state, stated starts, settled) is fixed now and stays for the repair. Form and tests edition are committed before the lines.
+3. Somebody who has made or grown neither your form nor a rival to it does the lines.
+4. You get a table: fails, passes, doesn't apply, can't be tried, can't tell, with the algebra. No hint how to mend it.
+5. A fail stops the equation as written, never the idea, once a second reader who grew neither has checked the algebra. A pass is worth little.
+6. One try, and one repair only if the equations force it; every attempt is logged and reported.
+7. Rules 1, 5 and 6 of the test kit (`push/test-kit/brief.md`) apply here; it stays the place for nets.
+8. Not evidence for a result, and it replaces no judge. Results are kept in `push/v6-one-particle/desk/`, one file a form.
 
 ## 1. The exact equation
 f(v; x, t) = the chance that the fluid at x has velocity v. U the mean, G the drive, Omega the rotation.
