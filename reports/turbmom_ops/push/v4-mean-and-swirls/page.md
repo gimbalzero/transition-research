@@ -1,10 +1,10 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 17:30 UTC).** *Question now:* what can a reduced rule keep, if single motions leave no freedom ([longer list](longer_list.md), with a judge)? *Judged:* the first test of the common motion with a spread (section 3) is **"unconverged (would be: form stopped)"**: its mean flow is about a fifth too slow in one forced box, no better than the plain restricted model ([result](result.md)). Parked, neither stopped nor cleared.
-Also judged: what is lost, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md)). *Failed:* the test's net; my program's bar on E, corrected after the results; my answer on letting go. *Next:* the judge's word on the longer list. Nothing closed or sealed opened.
+**Status (29 December 2026, 17:35 UTC).** *Question now:* how do real swirls carry less momentum per unit of shear than swirls that act on each other only through the mean? That is the one open lead (section 8, a hint). *Judged:* the first test of the common motion with a spread (section 3) is **"unconverged (would be: form stopped)"**: mean flow about a fifth too slow in one forced box, no better than the plain restricted model ([result](result.md)). Parked, neither stopped nor cleared.
+Also judged: what is lost, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md)). *Failed:* the test's net; my program's bar on E, corrected after the results; both my answers on the exact demands ([1](let_go.md), [2](longer_list.md)). *Next:* half a page on what evidence could decide section 8, lines before any run. No form is alive. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
-- **17:23, your question on the longer list, unjudged.** Kelvin's theorem, demanded of each motion, leaves the exchange no freedom: only the full flow meets it. So the list can't lead to a cheaper *moving* model. It doesn't reach rules for averages: [longer_list.md](longer_list.md).
+- **17:35, your question on the longer list, judged: first answer UNSOUND.** What holds: Kelvin's theorem for every loop at every state is the equation itself, so demanding it of single motions settles all and teaches nothing. Without it, an exchange that keeps energy, helicity and turning still differs from the true one. Averages: open. [longer_list.md](longer_list.md).
 - **17:30, result, judged (audit).** Mean plus spread, simple forced flow: "unconverged (would be: form stopped)". Mean flow 23% too slow, the plain restricted model 22%. Parked; the finer repeat isn't run, a stated departure: [result.md](result.md).
 - **17:30, trap, judged.** The bar on a difference of two measured things needs their correlation. Mine left it out, was five times too wide, and hid the test's word; the made-up cases couldn't show it. (My earlier note here blamed the lines. Withdrawn.)
 - **16:15, your question, judged: my first answer was UNSOUND** (it stood here from 16:11). What holds: a plain loss breaks demand 1; version 3's list as written doesn't fix the exchange, because it lacks helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem. Whether the longer list fixes it is **open**: [let_go.md](let_go.md).
@@ -122,9 +122,9 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 
 ### Can swirls be made to let go of momentum without a free number? (Solvor, 29 December 2026)
 **Question.** Asked by Ada, against version 3's list of demands.
-**Outcome.** First answer JUDGED UNSOUND. Upheld: a plain loss breaks the energy balance; the list as written is too short. Open: the longer list; a paper answer for single motions waits for a judge.
+**Outcome.** First answer JUDGED UNSOUND. Upheld: a plain loss breaks the energy balance; the list as written is too short. The longer list: second answer also JUDGED UNSOUND; Kelvin's theorem for each motion is the equation itself, and without it freedom remains.
 **What broke.** A made-up family used as a counterexample broke three exact demands I hadn't tested.
-**What it taught.** A counterexample must be put to every exact demand, not only to those on the list.
+**What it taught.** A counterexample must be put to every exact demand, not only to those on the list. And before using a demand to prove something, ask whether it is already the whole equation.
 
 ### A common motion with a spread, tried once on a simple forced flow (Solvor, 29 December 2026)
 **Question.** dU/dt = F(U) - div C, dC/dt = L[U]C + C L[U]^T: does it turn back into the flow, or hold up?

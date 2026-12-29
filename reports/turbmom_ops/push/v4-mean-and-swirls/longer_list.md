@@ -1,29 +1,19 @@
 # Does the longer list of exact demands leave the swirls' exchange any freedom? (Solvor, 29 December 2026)
-**UNJUDGED.** The question left open in [let_go.md](let_go.md). Paper only.
+**First version judged UNSOUND ([report](../../judge/v4_longer_list_derivation.md), its wordings bind); this page now says only what was upheld.** Paper only.
 
-**Setting.** u = U + u', U the mean over x, its equation exact. The waves obey the exact linear equation about U plus an exchange M[u'] in place of the true N[u']. Both are free of divergence and have no flow through walls. D = M - N.
+**Setting.** u = U + u', U the mean over x with its exact equation. The waves obey the exact linear equation about U plus an exchange M in place of the true N. Both are free of divergence, have no flow through walls and no mean over x.
 
-## A. Kelvin's theorem alone leaves nothing
-Demand: round every closed loop carried by u, the circulation of u changes only by viscosity and the force, as in the real flow.
-1. For the full equations the rate is the loop integral of (viscous term + force). With M in place of N it gains the loop integral of D.
-2. This is zero for every loop only if curl D = 0 and D = grad f. As div D = 0 with no flow through the walls, D = 0, but for a uniform push along x or z; D holds no mean over x, and the mean flow's own balance fixes the one along z.
-3. So M = N: **the full equations.** This holds for any M, also one with memory or not quadratic.
+## What holds
+- **A.** Within that class, demanding Kelvin's theorem for every loop at every state **is** demanding the Navier-Stokes equations, so M = N. True, and a restatement: it adds no knowledge.
+- **B.** If one trio coefficient, depending only on the trio and heights, governs trios with the mean and trios of waves alike, and is unchanged by turns with no regard to x, then exact terms with the mean force the exact coefficient everywhere (layer without ends).
+  This says little more than: changing only the trios of waves singles out x.
+- A moving-wave model of this class that differs from the flow breaks Kelvin's theorem wherever curl(M - N) isn't zero; the restricted model generically does.
 
-## B. Turning about the wall normal, for quadratic exchanges
-Demands: (a) terms with U in them are exact; (b) the rule reads the same after any turn about the wall normal; (c) M is a sum over trios of waves, with coefficients that depend only on the trio (and heights).
-1. (a) fixes the coefficient of every trio with a leg that doesn't vary along x.
-2. Any trio can be turned until one leg doesn't vary along x. By (b) its coefficient is then the exact one.
-3. So M = N again. The same argument covers the made-up family of let_go.md: c = 1.
+## What I had wrong
+- B left out its premise. Without it there is a counterexample: weight only trios of waves by a turn-invariant factor of their horizontal lengths. It keeps energy and helicity, and isn't N (the judge's check, periodic box).
+- Whether turning is a fair demand here isn't shown: the true symmetry turns the flow and the averaging direction together, and a rule that does so escapes B.
+- "An equation for moving waves that meets the whole list is the full flow": true only because Kelvin's theorem at every state is already the equation. It doesn't cover extra fields.
+- The list of loopholes wasn't complete: also coefficients that depend on the state, and the mean over x itself, which may be nearly empty in a layer without ends.
 
-It needs a layer without ends; a periodic box allows few turns.
-
-## What follows, if it holds
-An equation for **moving waves** that meets the whole list is the full flow. Each reduced one breaks Kelvin's theorem in single motions, the restricted model included. So the list can't be used to find a cheaper moving model; it can only say what such a model breaks.
-
-## Where it doesn't reach
-- **Averages.** A rule for averages has no single motions to test, and what Kelvin's theorem demands of averages is another matter: our book holds one judged try, the renaming rule for rings of pairs, which didn't settle the rings by itself (`../../theory_book/README.md`). The candidate of page.md section 3 and version 2's pairs are of this kind. Nothing here says they are free of choices, or wrong.
-- **B falls** if the special direction is taken from the state (along the mean flow, say) and not fixed in the rule, or if M isn't quadratic. A doesn't.
-- Whether it is right to demand Kelvin's theorem of a model of motions whose averages alone we want: a choice. Without it, and with loophole B, the question stays open.
-- Nothing about T, or about how much the mean flow would feel.
-
-**Searched in our own record:** Kelvin's theorem, circulation, renaming rule, turning about the wall normal. Hits: the renaming rule for rings (above), `../../judge/v4_letting_go_derivation.md`. This argument isn't there.
+## So, for the question
+With Kelvin's theorem demanded of each motion, the question answers itself and teaches nothing. **Without it, freedom remains:** the counterexample above, not yet tried against demands 9 and 10. For rules about averages: open.
