@@ -1,4 +1,4 @@
-"""Collects exam_run.sh's logs. python exam_collect.py checks|answer workdir [out.json]     answer writes the file that push/v3-motion/exam_22/score.py reads (V = 1; V = 3 and bare beside, under other names)"""
+"""Collects exam_run.sh's logs. python exam_collect.py checks|answer workdir [out.json]     answer writes the file that push/v3-motion/exam_22/score.py reads from a2adae40f on: raw band energies, V = 0 and 1; prints V = 3 and bare"""
 import json,re,sys
 what,w=sys.argv[1:3];T=("0.8000","1.2000")
 def band(n,t): return float(re.search(rf"^{re.escape(t)} u2 \S+ band (\S+)",open(f"{w}/{n}.log").read(),re.M).group(1))
@@ -8,12 +8,9 @@ if what=="checks":
     for n,(a,b) in(("|rho_form - 1|",f),("|rho_pairs - ride|",p)): g=b<=a/2 or b<.002;ok&=g;print(f"(ii) {n}: broad hump {a:.5f}, twice as long {b:.5f}, ratio {b/a:.3f} -> {'pass' if g else 'FAIL'}")
     print("ride with the second setting:",f"{s:.5f}","| check (ii):","PASS" if ok else "FAIL: stop, report")
 else:
-    out={"rho_ride":[band("ride_1",t)/band("ride_0",t) for t in T]}
-    def rho(r,c,V,t): return band(f"{r}_{c}_V{V}",t)/band(f"{'R0' if r=='R4' else r}_{c}_V0",t)
-    for V in(1,3):
-        for c in("form","pairs"):
-            R={r:[rho(r,c,V,t) for t in T] for r in("R0","R1","R2","R3","R4")};n=[(abs(R["R0"][i]-R["R1"][i])+abs(R["R1"][i]-R["R2"][i])+abs(R["R1"][i]-R["R3"][i])+abs(R["R0"][i]-R["R4"][i]))/R["R0"][i] for i in(0,1)]
-            out[c if V==1 else c+"_V3"]={"rho":R["R0"],"n":n,"E0":[band(f"R0_{c}_V0",t) for t in T],"E1":[band(f"R0_{c}_V{V}",t) for t in T],"runs":R}
-        out[f"bare_V{V}"]={"rho":[rho("R0","bare",V,t) for t in T]}
-    json.dump(out,open(sys.argv[3],"w"),indent=1)
-    for k,v in out.items(): print(k,v if k=="rho_ride" else {a:[round(x,5) for x in b] for a,b in v.items() if a!="runs"})
+    R=("R0","R1","R2","R3","R4");raw=lambda r,c,V:[band(f"{'R0' if r=='R4' and V==0 else r}_{c}_V{V}",t) for t in T]          # R4 has no carriers at V = 0: the same run as R0
+    out={c:{r:{f"V{V}":raw(r,c,V) for V in(0,1)} for r in R} for c in("form","pairs")};out["ride"]=[band("ride_1",t) for t in T]
+    json.dump(out,open(sys.argv[3],"w"),indent=1);print("beside, for the log only: band energy at t = .8, 1.2")
+    for c in("form","pairs"):
+        for r in R: print(c,r,"V = 3:",raw(r,c,3))
+    for V in(0,1,3): print(f"bare R0 V = {V}:",raw("R0","bare",V))
