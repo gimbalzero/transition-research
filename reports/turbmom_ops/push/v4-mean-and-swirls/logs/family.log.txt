@@ -1,0 +1,6 @@
+c = 1 equals the flow's own exchange: 2.8e-15
+c 0.0  energy 1.1e-16  helicity -6.8e-16  part even along x 1.1e-17  size of the change from c = 1: 0.83  payments by |kx|: [ 0.0018  0.0025 -0.0023 -0.0019 -0.0001 -0.      0.    ]
+c 0.5  energy -1.6e-15  helicity -5.7e-16  part even along x 2.3e-17  size of the change from c = 1: 0.42  payments by |kx|: [ 0.0086 -0.0016 -0.0054 -0.002   0.0004 -0.      0.    ]
+c 1.0  energy -2.6e-15  helicity -4.1e-16  part even along x 3.7e-17  size of the change from c = 1: 0.00  payments by |kx|: [ 0.0154 -0.0057 -0.0085 -0.0022  0.0009 -0.      0.    ]
+c 2.0  energy -2.8e-15  helicity -3.6e-16  part even along x 7.2e-17  size of the change from c = 1: 0.83  payments by |kx|: [ 0.0291 -0.0138 -0.0146 -0.0024  0.0018 -0.      0.    ]
+one length alone: drives itself 1.4e-16, twice itself 1.3e-01
