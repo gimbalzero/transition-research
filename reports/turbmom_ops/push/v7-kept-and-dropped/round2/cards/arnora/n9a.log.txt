@@ -1,0 +1,7 @@
+N=9 net 0 d=1.0 trio#0 (0, 2, 4) dt=0.05 samples 6.4e+05 S=6.0
+  T=0.266(0.000) B=1.221(0.001) Tnew_over_T=-1.043(0.005) theta=0.040(0.007) theta75=0.071(0.006) theta_own=0.167(0.013) ratio=0.185(0.031) ratio_own=0.765(0.060) half=0.688(0.001)
+  B from pairs 1.447; early slope/2 1.144; energies of trio 0.95 0.33 3.87; turn-round curve (T(s)-T)/(2T) at ages .25,.5,1,2,4: 0.773 0.997 1.022 1.026 1.029
+
+real	3m47.452s
+user	1m57.422s
+sys	1m49.405s

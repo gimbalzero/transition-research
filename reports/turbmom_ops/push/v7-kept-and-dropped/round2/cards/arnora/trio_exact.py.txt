@@ -1,0 +1,52 @@
+# One stirred, damped trio, solved without draws: Hermite moments of the Fokker-Planck equation; flip the coupling.
+# Gives T, B=-(dT/ds)/2 at 0+, theta = int (T(s)+T) ds/(2T) (one linear solve), B theta/T, and T/B vs theta.  usage: trio_exact.py
+import numpy as np, scipy.sparse as sp
+from scipy.sparse.linalg import spsolve, expm_multiply
+def basis(K):
+    idx = [(a,b,c) for n in range(K+1) for a in range(n+1) for b in range(n+1-a) for c in [n-a-b]]
+    return idx, {m:i for i,m in enumerate(idx)}
+def op(K, A, E, d):
+    idx, pos = basis(K); R, C, V = [], [], []
+    cc = [A[i]*np.sqrt(E[(i+1)%3]*E[(i+2)%3]/E[i]) for i in range(3)]
+    for row, n in enumerate(idx):
+        R.append(row); C.append(row); V.append(-sum(d[i]*n[i] for i in range(3)))
+        for i in range(3):
+            if n[i] == 0: continue
+            j, k = (i+1)%3, (i+2)%3
+            m = list(n); m[i] -= 1
+            for sj, wj in ((1, np.sqrt(m[j]+1)), (-1, np.sqrt(m[j]))):
+                for sk, wk in ((1, np.sqrt(m[k]+1)), (-1, np.sqrt(m[k]))):
+                    q = list(m); q[j] += sj; q[k] += sk
+                    w = cc[i]*np.sqrt(n[i])*wj*wk
+                    if w and tuple(q) in pos: R.append(row); C.append(pos[tuple(q)]); V.append(w)
+    return sp.csr_matrix((V,(R,C)), shape=(len(idx),)*2), idx, pos
+def solve(K, A, E, d, curve=False):
+    M, idx, pos = op(K, A, E, d); Mf, _, _ = op(K, -np.array(A), E, d)
+    def ss(M):
+        rhs = -np.asarray(M[1:,0].todense()).ravel(); return np.concatenate([[1.], spsolve(M[1:,1:].tocsc(), rhs)])
+    m0 = ss(M); mf = ss(Mf); it = pos[1,1,1]; s = np.sqrt(np.prod(E))
+    T = s*m0[it]; Tf = s*mf[it]; B = -(s*(Mf@m0)[it])/2
+    dm = m0 - mf; I = -s*np.concatenate([[0.], spsolve(Mf[1:,1:].tocsc(), dm[1:])])[it]
+    theta = I/(2*T)
+    out = dict(T=T, Tf=Tf/T, B=B, theta=theta, ratio=B*theta/T)
+    if curve:
+        ages = np.linspace(0, 3*T/B, 121)
+        Y = expm_multiply(Mf.tocsc(), m0, start=0, stop=ages[-1], num=len(ages), endpoint=True)
+        out["ages"] = ages*B/T; out["turned"] = (T - s*Y[:,it])/(2*T)
+    return out
+if __name__ == "__main__":
+    A = (1,-.3,-.7); E = np.array([1.,2.,.5])
+    Sp = A[1]*A[2]*E[0]+A[0]*A[2]*E[1]+A[0]*A[1]*E[2]
+    print(f"trio A={A} E={tuple(E)}: sum over pairs AAE = {Sp:.3f}")
+    print(" d    K  T  Tflip/T  B  theta  B*theta/T  1+4S/3d^2")
+    for d in (16, 8, 4, 3, 2, 1.5, 1., .7, .5):
+        for K in (16, 24, 32):
+            o = solve(K, A, E, (d,d,d))
+            print(f"{d:5} {K:3} {o['T']:.5f} {o['Tf']:.4f} {o['B']:.5f} {o['theta']:.5f} {o['ratio']:.5f} {1+4*Sp/(3*d*d):.5f}", flush=True)
+    for d in (4, 2, 1):
+        o = solve(28, A, E, (d,d,d), curve=True)
+        print(f"d={d} turned share at age*B/T = .25,.5,1,2,3:", " ".join(f"{np.interp(x, o['ages'], o['turned']):.4f}" for x in (.25,.5,1,2,3)), "max", f"{o['turned'].max():.4f}")
+    print("other shapes, d=(dk) unequal and equal energies")
+    for A, E, d in (((1,-.3,-.7),(1.,2.,.5),(1.,3.,9.)), ((-.3,1,-.7),(3.,1.,1.),(2.,2.,2.)), ((1,-.5,-.5),(3.,1.,1.),(2.,2.,2.)), ((-1,.5,.5),(.3,1.,1.),(2.,2.,2.))):
+        o = solve(28, A, np.array(E), d); o2 = solve(22, A, np.array(E), d)
+        print(f"A={A} E={E} d={d}: T {o['T']:.5f} Bth/T {o['ratio']:.5f} (K=22: {o2['ratio']:.5f})")

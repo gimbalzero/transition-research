@@ -1,0 +1,31 @@
+# Verdicts of the second round, opened (Yrsa, 29 December 2026, 23:59 UTC)
+Both reports were pushed before I opened the key and the list (sha256 of both agree with `grow.md`). Reports: `push/six-cards/exam_a` (Hildigunn, 1d4033f), `exam_b` (Salbjorg, 380bdf6); lines: `push/six-cards/lines.md`. Everything is screen-grade and unjudged.
+
+| Card | What it is | Forms (both examiners) | Claim (both) |
+|---|---|---|---|
+| A | O2, net separations (Valgerd) | A, B, C parked | **alive**, on one line only |
+| B | T2, answer to a reversal (Arnora) | all dead | **dead** |
+| C | A, only bending leaks (Hallbera; **I put this claim in myself**, after_choice.md) | F1 dead; F3, F4 parked | **parked** |
+| D | S2, loses as members give energy (Svala) | F1, F2, F3 dead | **parked** |
+| E | control that fails (rate read off the present gradient) | dead | dead |
+| F | control that holds (an exact identity) | parked | parked: predicts nothing |
+| V | V2, "the most ever pulled counts; folding back restores none" | none | **dead as worded** (exact fast bend-and-unbend) |
+
+**Controls.** Both examiners read both as the key asks: E breaks M5; F fails no row and its passes are worth nothing. No verdict is set aside. **But this check is weaker than planned:** the lines page already said both things in words, so the controls tested Jofrid, who wrote it, more than the two who applied it. Hildigunn and Salbjorg each worked the M5 step out again, but they had been told where to look. Next time the lines state the test and its number, never the outcome.
+
+**No form of any idea is alive.** What stands is one claim, and only against one line.
+
+## What the common test showed, in two separate codes
+Share of the exchange left (S = the carrier's gradient; Hildigunn / Salbjorg):
+| | lasting | turned back every .25 | new phases every .25 | half the size, same gradient |
+|---|---|---|---|---|
+| S=3 | -.00 / -.01 | .32 / .31 | .02 / .02 | .02 / .02 |
+| S=1 | .18 / .17 | .80 / .80 | .41 / .42 | .48 / .49 |
+1. **A carrier that turns back costs far less than one that lasts, at the same strength at every moment.** So a rule reading only the present gradient is wrong here.
+2. **The size of a carrier matters at equal gradient**, against O2's own "about the same", and in the opposite sense to claim A (bending). Neither line had a stop for that.
+3. **The number hangs on which swirls are kept.** Salbjorg's wider sets (4-10, 3-12) change sizes, and at S=1 even the sign of point 1 on this measure (+.63, then +.03 and -.18). Point 1 holds in all four sets only at S=3. Point 2 is not sturdy at S=1. The wider sets had few draws (2048, 512). No result here is converged in the kept set, so none may be passed on as one.
+
+## Faults in the lines, as the examiners report them
+A: "with places apart, a uniform sweep hurts" is wrong. C: no word for a reversed order. D: the root-of-departure route needs energies held (Hildigunn; the verdict stands by another route, Salbjorg kept the line's route). B: held as written.
+
+**Next:** one reply and one repair per idea, then the final word by the examiners. Nothing goes to a judge as a form.

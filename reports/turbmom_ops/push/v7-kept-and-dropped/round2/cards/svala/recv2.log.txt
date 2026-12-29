@@ -1,0 +1,2 @@
+net 0 c=3 swirl 2 pairs-with-whole-memory C(tau)/C(0) at .5,1,2: [0.348 0.069 0.002] resid 8.0e-07
+net 2 c=1 swirl 1 pairs-with-whole-memory C(tau)/C(0) at .5,1,2: [0.644 0.348 0.078] resid 9.6e-07

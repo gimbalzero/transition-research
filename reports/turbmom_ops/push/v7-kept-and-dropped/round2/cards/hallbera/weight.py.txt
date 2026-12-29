@@ -1,0 +1,31 @@
+# one link k -> k+d by a carrier wave d (amplitude v perp d), inviscid. B exact, R = B - local linear map at midpoint m=k+d/2.
+import numpy as np
+r = np.random.default_rng(1); N = 400000
+def unit(): x = r.normal(size=(N,3)); return x/np.linalg.norm(x,axis=1)[:,None]
+dot = lambda a,b: (a*b).sum(1)[:,None]
+def perp(n): x = r.normal(size=(N,3)); return x - n*dot(x,n)/dot(n,n)
+k = np.tile([1.,0,0],(N,1)); a = perp(k); err = 0
+P = lambda q,x: x - q*dot(q,x)/dot(q,q)
+print(" d/k    <|R|^2>/<|B|^2>   <|B|^2>/<|vk a|^2>   second difference w, |r|=1/k (exact mean over directions)")
+for x in [1/32,1/16,1/8,1/4,1/2,1,2,4,8,32]:
+    n = unit(); d = x*n; v = perp(n); q = k+d; m = k+d/2
+    B = P(q, dot(v,k)*a + dot(a,d)*v)
+    Ba = P(q, dot(v,k)*a + dot(a,d)*(v - 2*m*dot(m,v)/dot(m,m)))
+    R = B-Ba; R2 = -(-2)*P(q,dot(a,d)*m*dot(m,v)/dot(m,m)); err = np.abs(R-R2).max()
+    s = lambda z: np.sinc(z/np.pi); w = 1-2*s(x)+0.5*(1+s(2*x))   # mean of (1-cos(x mu))^2
+    print(f"{x:7.4f}  {(R**2).sum(1).mean()/(B**2).sum(1).mean():.3e}   {(B**2).sum()/(((dot(v,k)*a)**2).sum()):8.3f}   {w:.3e}   |R|^2/|vk a|^2 {(R**2).sum()/((dot(v,k)*a)**2).sum():.3e}")
+# share of the sum over carriers, spectrum d^-5/3, coming from d < cut*k (rate: E d^2 (d/k)^2 for bending; E d^2 for strain)
+for c in [0.5,0.25,0.125]: print("share from d<%.3f k (cut at d=k): bending %.3f   strain %.3f" % (c, c**(10/3), c**(4/3)))
+# random strain read as an average: Euler wave under the map F=expm(eps*A), A Gaussian traceless symmetric with <A:A>=1
+from scipy.linalg import expm
+M = 20000; 
+for eps in [0.1,0.2]:
+    num=0; nn=0
+    for _ in range(M):
+        g = r.normal(size=(3,3)); A=(g+g.T)/2; A-=np.trace(A)/3*np.eye(3); A/=np.sqrt(5)
+        k0 = r.normal(size=3); k0/=np.linalg.norm(k0); a0 = r.normal(size=3); a0-=k0*(a0@k0)
+        out=[]
+        for s in (1,-1):
+            F = expm(s*eps*A); kt = np.linalg.inv(F).T@k0; w = F@np.cross(k0,a0); u = np.cross(kt,w)/(kt@kt); out.append((a0@u)/(a0@a0))
+        num += sum(out)/2; nn+=1
+    print(f"eps {eps}: mean same-realisation reading of the answer {num/nn:.5f}  -> (1-mean)/eps^2 = {(1-num/nn)/eps**2:.3f}")

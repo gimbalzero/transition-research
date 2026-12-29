@@ -1,0 +1,5 @@
+import numpy as np, sys
+exec(open('bend.py').read().split('print(" d/|k|')[0])
+print("carriers finer than the wave: d/|k|, t, miss local linear map, miss moved not strained, miss of doing nothing (fixed wave, unstrained)")
+for d in [4,8,16]:
+    for t,a,b,f,tl in run(d,[1,4]): print(f"{d/np.sqrt(3):6.2f} {t:3.0f} {a:8.4f} {b:8.4f}   fixed-wave share {f:.4f}")

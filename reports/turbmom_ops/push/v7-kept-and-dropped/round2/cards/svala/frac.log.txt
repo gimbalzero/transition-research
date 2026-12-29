@@ -1,0 +1,6 @@
+share of loss rate from trios with smallest partner q<0.01 k: 0.243
+share of loss rate from trios with smallest partner q<0.1 k: 0.502
+share of loss rate from trios with smallest partner q<0.3 k: 0.678
+share from trios with a partner q>2 k: 0.088
+share from trios with a partner q>5 k: 0.022
+share from trios with a partner q>20 k: 0.003

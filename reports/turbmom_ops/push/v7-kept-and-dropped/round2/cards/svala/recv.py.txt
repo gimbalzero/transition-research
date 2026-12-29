@@ -1,0 +1,38 @@
+# (1) a swirl that only receives: S2-net says its leg is forgotten at d alone. (2) growth with the number of swirls.
+import numpy as np
+from nets import *
+print("receiver test: C_a(tau)/C_a(0) from exact draws against exp(-d tau)")
+done=0
+for c in (3.,1.):
+  for seed in range(8):
+    R,T,sig,err=markov(seed,c,'net'); N,tr,A,E,d=net(seed)
+    rec=[a for a in range(6) if sig[a]<1e-10]
+    if not rec or done>=5: continue
+    done+=1
+    Re,Te,sR,sT,C=draws(seed,c,dt=.02,paths=2000,T=60.,lags=30,lagdt=.1)
+    for a in rec:
+        pays=max(0,max(-c*A[t,list(tr[t]).index(a)]*Te[t] for t in range(20) if a in tr[t]))
+        tau=np.arange(31)*.1; rat=C[:,a]/C[0,a]
+        print("net %d c=%g swirl %d d=%.2f  largest payment in the exact draws %.4f | at tau=.5,1,2: exact %s | exp(-d tau) %s"%(seed,c,a,d[a],pays,
+             np.round(rat[[5,10,20]],3),np.round(np.exp(-d[a]*tau[[5,10,20]]),3)))
+print("loss rate against number of swirls N (median over swirls, c=1)")
+from itertools import combinations
+for N in (6,12,24,48):
+    r=np.random.default_rng([41,0]); tr=np.array(list(combinations(range(N),3)))
+    A=r.normal(size=(len(tr),3)); A-=A.mean(1,keepdims=True); A*=np.sqrt(2/((N-1)*(N-2)/2))
+    E=np.exp(.5*r.normal(size=N)); E/=E.mean(); d=np.ones(N)
+    S=A[:,0]*E[tr[:,1]]*E[tr[:,2]]+A[:,1]*E[tr[:,0]]*E[tr[:,2]]+A[:,2]*E[tr[:,0]]*E[tr[:,1]]
+    out={}
+    sig=np.zeros(N)
+    for it in range(300):
+        T=S/(d+sig)[tr].sum(1); new=np.zeros(N)
+        np.add.at(new,tr.ravel(),(np.maximum(-A*T[:,None],0)/E[tr]).ravel()); sig=.5*sig+.5*new
+    out['net']=np.median(sig)
+    own=np.zeros(len(tr))
+    for it in range(300):
+        T=S/(d[tr].sum(1)+own); own=.5*own+.5*(np.maximum(-A*T[:,None],0)/E[tr]).sum(1)
+    out['own trio']=np.median(own)
+    real=np.zeros(N); g=(2/np.pi)**1.5
+    np.add.at(real,tr.ravel(),(np.abs(A)*(np.sqrt(E[tr].prod(1))*g/2)[:,None]/E[tr]).ravel())
+    out['each realisation |X|']=np.median(real)
+    print(N,{k:float('%.3g'%v) for k,v in out.items()})

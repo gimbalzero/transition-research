@@ -1,0 +1,45 @@
+# Pair closure with whole memory (direct interaction) for the same stirred nets, marched to the settled state.  usage: pairs.py
+import numpy as np
+from flip import net
+def dia(N, seed, d, rank, h, Tend):
+    tr, A, E = net(N, seed); n = int(round(Tend/h))
+    Bm = np.zeros((N,N,N))
+    for (a,b,c), v in zip(tr, A):
+        for x,y,z,q in ((a,b,c,0),(b,a,c,1),(c,a,b,2)): Bm[x,y,z] = Bm[x,z,y] = v[q]/2
+    Be = 4*np.einsum("iab,aib->iab", Bm, Bm); Bf = 2*Bm*Bm; q = 2*d*E
+    C = np.zeros((n+1,n+1,N)); G = np.zeros((n+1,n+1,N)); C[0,0] = E; G[0,0] = 1
+    ETA = np.zeros((n+1,n+1,N)); F = np.zeros((n+1,n+1,N))
+    def kern(t):
+        ETA[t,:t+1] = np.einsum("iab,sa,sb->si", Be, G[t,:t+1], C[t,:t+1], optimize=True)
+        F[t,:t+1] = np.einsum("iab,sa,sb->si", Bf, C[t,:t+1], C[t,:t+1], optimize=True)
+    def trap(m):
+        w = np.full(m+1, h); w[0] -= h/2; w[-1] -= h/2; return w
+    def rhs(t):
+        dG = np.zeros((t+1,N)); dC = np.zeros((t+1,N))
+        for s in range(t+1):
+            if t > s: dG[s] = (trap(t-s)[:,None]*ETA[t,s:t+1]*G[s:t+1,s]).sum(0)
+            m = 0
+            if t > 0: m = (trap(t)[:,None]*ETA[t,:t+1]*C[:t+1,s]).sum(0)
+            if s > 0: m = m + (trap(s)[:,None]*F[t,:s+1]*G[s,:s+1]).sum(0)
+            dG[s] -= d*G[t,s]; dC[s] = m - d*C[t,s]
+        return dG, dC, 2*dC[t] + q
+    kern(0)
+    for t in range(n):
+        g0,c0,d0 = rhs(t)
+        G[t+1,:t+1] = G[t,:t+1]+h*g0; G[t+1,t+1] = 1
+        C[t+1,:t+1] = C[t,:t+1]+h*c0; C[:t+1,t+1] = C[t+1,:t+1]; C[t+1,t+1] = C[t,t]+h*d0
+        for it in range(2):
+            kern(t+1); g1,c1,d1 = rhs(t+1)
+            G[t+1,:t+1] = G[t,:t+1]+h/2*(g0+g1[:t+1])
+            C[t+1,:t+1] = C[t,:t+1]+h/2*(c0+c1[:t+1]); C[:t+1,t+1] = C[t+1,:t+1]; C[t+1,t+1] = C[t,t]+h/2*(d0+d1)
+        kern(t+1)
+    score = [abs(v[0]*E[b]*E[c]+v[1]*E[a]*E[c]+v[2]*E[a]*E[b]) for (a,b,c), v in zip(tr, A)]
+    t = int(np.argsort(score)[::-1][rank]); leg = tr[t]; v = A[t]; w = trap(n)
+    T = sum(v[i]*(w*G[n,:n+1,leg[i]]*C[n,:n+1,leg[(i+1)%3]]*C[n,:n+1,leg[(i+2)%3]]).sum() for i in range(3))
+    g = sum(v[i]*G[n,n::-1,leg[i]]*C[n,n::-1,leg[(i+1)%3]]*C[n,n::-1,leg[(i+2)%3]] for i in range(3)); s = np.arange(n+1)*h
+    return T, [C[n,n,i] for i in leg], np.trapezoid(s*g,s)/np.trapezoid(g,s)**2*g[0], abs(g[int(.8*n):]).max()/abs(g[0])
+for N, seed, d, rank in ((3,0,3,0),(3,0,2,0),(3,0,1,0),(9,0,1,0),(9,0,1,1),(9,1,1,0),(9,0,3,0),(9,0,.5,0),(6,0,1,0)):
+    Te = max(5/d, 4)
+    for n in (150, 300):
+        T, e, r, tail = dia(N, seed, d, rank, Te/n, Te)
+        print(f"N={N} net {seed} d={d} trio#{rank} steps {n}: pair-closure T {T:.4f} energies", " ".join(f"{x:.2f}" for x in e), f"| flip response inside the closure: theta*B/T = {r:.3f} (tail left {tail:.0e})", flush=True)

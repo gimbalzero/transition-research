@@ -1,0 +1,8 @@
+receiver test: C_a(tau)/C_a(0) from exact draws against exp(-d tau)
+net 0 c=3 swirl 2 d=1.14  largest payment in the exact draws 0.0032 | at tau=.5,1,2: exact [0.354 0.102 0.02 ] | exp(-d tau) [0.566 0.32  0.103]
+net 2 c=1 swirl 1 d=1.00  largest payment in the exact draws 0.0051 | at tau=.5,1,2: exact [0.634 0.346 0.098] | exp(-d tau) [0.606 0.367 0.135]
+loss rate against number of swirls N (median over swirls, c=1)
+6 {'net': 0.0516, 'own trio': 0.0181, 'each realisation |X|': 0.717}
+12 {'net': 0.0674, 'own trio': 0.00272, 'each realisation |X|': 1.86}
+24 {'net': 0.0826, 'own trio': 0.000553, 'each realisation |X|': 3.74}
+48 {'net': 0.0596, 'own trio': 0.000125, 'each realisation |X|': 7.96}

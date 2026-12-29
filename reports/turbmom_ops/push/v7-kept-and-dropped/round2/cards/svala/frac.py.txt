@@ -1,0 +1,5 @@
+from kolm import *
+v,w,W=grid(800); m=(v>1e-9)&(w>1e-9); v,w,W=v[m],w[m],W[m]
+T=np.maximum(-edq(np.ones_like(v),v,w),0); tot=np.sum(W*T); s=np.minimum(v,w); L=np.maximum(v,w)
+for x in (.01,.1,.3): print("share of loss rate from trios with smallest partner q<%g k: %.3f"%(x,np.sum(W*T*(s<x))/tot))
+for x in (2,5,20): print("share from trios with a partner q>%g k: %.3f"%(x,np.sum(W*T*(L>x))/tot))

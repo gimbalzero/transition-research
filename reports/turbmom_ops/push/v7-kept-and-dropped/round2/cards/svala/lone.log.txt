@@ -1,0 +1,33 @@
+P A [ 2. -1. -1.] E [1.  0.3 0.2]
+  quasi      rms error of energies over 0..10: 0.453   over 0..20: 0.456   min energy 0.128
+  net        rms error of energies over 0..10: 0.336   over 0..20: 0.336   min energy 0.200
+  inout      rms error of energies over 0..10: 0.325   over 0..20: 0.329   min energy 0.200
+  chan       rms error of energies over 0..10: 0.318   over 0..20: 0.326   min energy 0.200
+  pairs      rms error of energies over 0..10: 0.263   min energy 0.200
+  pairs h/2  rms error of energies over 0..10: 0.263   min energy 0.200
+  all-equal  rms error of energies over 0..10: 0.352   over 0..20: 0.346   min energy 0.500
+  exact mean energies over 10..20: [0.733 0.434 0.333]
+Q A [ 1.  1. -2.] E [1.  0.5 0.1]
+  quasi      rms error of energies over 0..10: 0.451   over 0..20: 0.457   min energy 0.092
+  net        rms error of energies over 0..10: 0.218   over 0..20: 0.202   min energy 0.100
+  inout      rms error of energies over 0..10: 0.186   over 0..20: 0.182   min energy 0.100
+  chan       rms error of energies over 0..10: 0.177   over 0..20: 0.175   min energy 0.100
+  pairs      rms error of energies over 0..10: 0.112   min energy 0.100
+  all-equal  rms error of energies over 0..10: 0.471   over 0..20: 0.470   min energy 0.533
+  exact mean energies over 10..20: [0.885 0.386 0.33 ]
+R A [ 1.  -0.2 -0.8] E [0.3 1.  0.6]
+  quasi      rms error of energies over 0..10: 0.174   over 0..20: 0.178   min energy 0.279
+  net        rms error of energies over 0..10: 0.110   over 0..20: 0.095   min energy 0.300
+  inout      rms error of energies over 0..10: 0.088   over 0..20: 0.077   min energy 0.300
+  chan       rms error of energies over 0..10: 0.058   over 0..20: 0.058   min energy 0.300
+  pairs      rms error of energies over 0..10: 0.041   min energy 0.300
+  all-equal  rms error of energies over 0..10: 0.380   over 0..20: 0.379   min energy 0.633
+  exact mean energies over 10..20: [0.447 0.971 0.482]
+S A [ 1.   0.5 -1.5] E [1.  1.  0.2]
+  quasi      rms error of energies over 0..10: 0.475   over 0..20: 0.468   min energy 0.200
+  net        rms error of energies over 0..10: 0.245   over 0..20: 0.219   min energy 0.200
+  inout      rms error of energies over 0..10: 0.206   over 0..20: 0.195   min energy 0.200
+  chan       rms error of energies over 0..10: 0.188   over 0..20: 0.186   min energy 0.200
+  pairs      rms error of energies over 0..10: 0.117   min energy 0.200
+  all-equal  rms error of energies over 0..10: 0.221   over 0..20: 0.217   min energy 0.733
+  exact mean energies over 10..20: [0.785 0.894 0.522]

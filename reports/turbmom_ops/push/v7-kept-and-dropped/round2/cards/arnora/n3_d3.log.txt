@@ -1,0 +1,8 @@
+N=3 net 0 d=3.0 trio#0 (0, 1, 2) dt=0.02 samples 1.3e+06 S=6.0
+  T=-0.051(0.000) B=-0.462(0.001) Tnew_over_T=-1.005(0.011) theta=0.087(0.023) theta75=0.091(0.017) theta_own=0.103(0.018) ratio=0.784(0.208) ratio_own=0.929(0.165) half=0.000(0.000)
+  B from pairs -0.505; early slope/2 -0.428; energies of trio 0.98 2.01 0.51; turn-round curve (T(s)-T)/(2T) at ages .25,.5,1,2,4: 0.923 0.995 1.006 0.994 0.996
+  isolated trio, weak-coupling prediction of B theta/T: 1+4*sum/(3 d^2) = 0.800
+
+real	1m39.488s
+user	1m16.049s
+sys	0m22.757s

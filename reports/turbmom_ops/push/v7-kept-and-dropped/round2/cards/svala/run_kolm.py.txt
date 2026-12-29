@@ -1,0 +1,6 @@
+from kolm import *
+for n in (100,200,400,800):
+    IPi,res=run(n); print(n,"I_Pi=%.5f"%IPi, {k:(np.round(v,5).tolist() if k!='zero-sum check' else float(np.round(v,5))) for k,v in res.items()})
+print("channel (one-way out terms) removal integral vs smallest partner kept:")
+for kmin in (1e-1,1e-2,1e-3,1e-4):
+    print(kmin, channel(400,kmin), channel(800,kmin))

@@ -1,0 +1,19 @@
+rms error: energies / trio averages  (noise of draws last)
+net 0 c=1 quasi-normal 0.046/0.397 | net 0.039/0.328 | inout 0.030/0.272 | chan 0.021/0.201 | own 0.045/0.388 | pairs-whole-memory 0.025/0.203 | all-equal 0.399/1.000 | noise 0.002/0.020
+net 1 c=1 quasi-normal 0.077/0.598 | net 0.061/0.461 | inout 0.049/0.350 | chan 0.040/0.302 | own 0.071/0.547 | pairs-whole-memory 0.037/0.296 | all-equal 0.828/1.000 | noise 0.002/0.009
+net 2 c=1 quasi-normal 0.051/0.303 | net 0.039/0.235 | inout 0.029/0.193 | chan 0.024/0.170 | own 0.049/0.289 | pairs-whole-memory 0.022/0.148 | all-equal 0.766/1.000 | noise 0.002/0.012
+net 3 c=1 quasi-normal 0.075/0.419 | net 0.058/0.320 | inout 0.047/0.266 | chan 0.035/0.213 | own 0.070/0.388 | pairs-whole-memory 0.033/0.200 | all-equal 0.522/1.000 | noise 0.002/0.015
+net 4 c=1 quasi-normal 0.021/0.382 | net 0.018/0.326 | inout 0.014/0.263 | chan 0.006/0.152 | own 0.020/0.366 | pairs-whole-memory 0.013/0.183 | all-equal 0.391/1.000 | noise 0.002/0.029
+net 5 c=1 quasi-normal 0.019/0.346 | net 0.017/0.307 | inout 0.015/0.263 | chan 0.009/0.180 | own 0.019/0.338 | pairs-whole-memory 0.013/0.190 | all-equal 0.293/1.000 | noise 0.002/0.030
+net 6 c=1 quasi-normal 0.048/0.443 | net 0.036/0.348 | inout 0.022/0.268 | chan 0.014/0.206 | own 0.046/0.429 | pairs-whole-memory 0.023/0.225 | all-equal 0.616/1.000 | noise 0.002/0.016
+net 7 c=1 quasi-normal 0.111/0.511 | net 0.089/0.421 | inout 0.063/0.312 | chan 0.062/0.316 | own 0.106/0.494 | pairs-whole-memory 0.065/0.338 | all-equal 0.838/1.000 | noise 0.002/0.008
+net 0 c=3 quasi-normal 0.125/0.521 | net 0.111/0.463 | inout 0.096/0.417 | chan 0.046/0.307 | own 0.123/0.511 | pairs-whole-memory 0.049/0.308 | all-equal 0.229/1.000 | noise 0.002/0.018
+net 1 c=3 quasi-normal 0.237/0.759 | net 0.158/0.548 | inout 0.105/0.446 | chan 0.052/0.349 | own 0.211/0.679 | pairs-whole-memory 0.055/0.359 | all-equal 0.644/1.000 | noise 0.002/0.009
+net 2 c=3 quasi-normal 0.236/0.615 | net 0.183/0.502 | inout 0.136/0.384 | chan 0.073/0.292 | own 0.223/0.582 | pairs-whole-memory 0.066/0.293 | all-equal 0.473/1.000 | noise 0.002/0.009
+net 3 c=3 quasi-normal 0.143/0.586 | net 0.108/0.432 | inout 0.082/0.342 | chan 0.031/0.237 | own 0.135/0.543 | pairs-whole-memory 0.035/0.232 | all-equal 0.325/1.000 | noise 0.001/0.012
+net 4 c=3 quasi-normal 0.131/0.942 | net 0.106/0.756 | inout 0.088/0.624 | chan 0.033/0.335 | own 0.124/0.883 | pairs-whole-memory 0.044/0.361 | all-equal 0.289/1.000 | noise 0.002/0.017
+net 5 c=3 quasi-normal 0.078/0.619 | net 0.067/0.553 | inout 0.057/0.488 | chan 0.018/0.328 | own 0.076/0.600 | pairs-whole-memory 0.022/0.333 | all-equal 0.196/1.000 | noise 0.002/0.020
+net 6 c=3 quasi-normal 0.230/0.903 | net 0.187/0.767 | inout 0.146/0.622 | chan 0.063/0.405 | own 0.220/0.868 | pairs-whole-memory 0.081/0.437 | all-equal 0.402/1.000 | noise 0.001/0.013
+net 7 c=3 quasi-normal 0.322/0.898 | net 0.256/0.745 | inout 0.194/0.585 | chan 0.117/0.434 | own 0.308/0.849 | pairs-whole-memory 0.134/0.482 | all-equal 0.533/1.000 | noise 0.002/0.009
+median c=1 quasi-normal 0.050/0.408 | net 0.039/0.327 | inout 0.030/0.267 | chan 0.023/0.204 | own 0.047/0.388 | pairs-whole-memory 0.024/0.201 | all-equal 0.569/1.000
+median c=3 quasi-normal 0.187/0.689 | net 0.134/0.550 | inout 0.101/0.467 | chan 0.049/0.332 | own 0.173/0.639 | pairs-whole-memory 0.052/0.346 | all-equal 0.364/1.000

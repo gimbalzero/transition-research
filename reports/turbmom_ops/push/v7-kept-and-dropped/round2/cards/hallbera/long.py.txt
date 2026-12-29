@@ -1,0 +1,5 @@
+import numpy as np, sys
+exec(open('bend.py').read().split('print(" d/|k|')[0])
+for d in [.25,.125,.0625]:
+    for t,a,b,f,tl in run(d,[4,8,16]):
+        print(f"{d/np.sqrt(3):7.4f} {t:5.1f} {a:9.5f}  miss/(St d/k)={a/(t*d/np.sqrt(3)):.3f}  tail {tl:.1e}",flush=True)

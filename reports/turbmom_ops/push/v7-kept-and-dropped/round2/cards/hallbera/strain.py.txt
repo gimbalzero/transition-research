@@ -1,0 +1,13 @@
+import numpy as np
+from scipy.linalg import expm
+r = np.random.default_rng(2); M=20000
+As=[]
+for _ in range(M):
+    g=r.normal(size=(3,3)); A=(g+g.T)/2; A-=np.trace(A)/3*np.eye(3); A/=np.sqrt(5)
+    k0=r.normal(size=3); k0/=np.linalg.norm(k0); a0=r.normal(size=3); a0-=k0*(a0@k0); As.append((A,k0,a0))
+for eps in [0.1,0.2]:
+    num=0
+    for A,k0,a0 in As:
+        for s in (1,-1):
+            F=expm(s*eps*A); kt=np.linalg.inv(F).T@k0; w=F@np.cross(k0,a0); u=-np.cross(kt,w)/(kt@kt); num+=(a0@u)/(a0@a0)/2
+    print(f"eps {eps}: (1-<a0.u/a0.a0>)/eps^2 = {(1-num/M)/eps**2:.4f}   (eps^2 = mean A:A times eps^2)")

@@ -1,0 +1,93 @@
+# Made-up stirred, damped nets of six. du_a = (-d_a u_a + c sum A u_j u_k) dt + sqrt(2 d_a E_a) dW. Screen grade.
+import numpy as np
+from itertools import combinations
+def net(seed,N=6):
+    r=np.random.default_rng([41,seed]); tr=np.array(list(combinations(range(N),3)))
+    A=r.normal(size=(len(tr),3)); A-=A.mean(1,keepdims=True); A*=np.sqrt(2/((N-1)*(N-2)/2))
+    E=np.exp(r.normal(size=N)); E/=E.mean(); d=np.exp(.5*r.normal(size=N))
+    return N,tr,A,E,d
+def draws(seed,c,dt=.01,paths=4000,T=150.,burn=20.,lags=0,lagdt=.1):
+    N,tr,A,E,d=net(seed); r=np.random.default_rng([43,seed,int(100*c)])
+    p,q=np.triu_indices(N,1); B=np.zeros((N,len(p)))
+    for t,(a,j,k) in enumerate(tr):
+        for x,y,z,m in ((a,j,k,0),(j,a,k,1),(k,a,j,2)):
+            B[x,np.where((p==y)&(q==z))[0][0]]+=c*A[t,m]
+    f=lambda u:(u[:,p]*u[:,q])@B.T
+    eh=np.exp(-d*dt/2); sd=np.sqrt(E*(1-np.exp(-d*dt)))
+    u=r.normal(size=(paths,N))*np.sqrt(E)
+    nb=8; R=np.zeros((nb,N)); Tm=np.zeros((nb,len(tr))); cnt=np.zeros(nb)
+    nt=int(T/dt); nbn=int(burn/dt); every=int(.1/dt)
+    hist=[]; C=np.zeros((lags+1,N)); nC=0
+    for s in range(nbn+nt):
+        u=u*eh+sd*r.normal(size=u.shape)
+        k1=f(u); k2=f(u+dt/2*k1); k3=f(u+dt/2*k2); k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+        u=u*eh+sd*r.normal(size=u.shape)
+        if s>=nbn and (s-nbn)%every==0:
+            b=int((s-nbn)*nb/nt); R[b]+=(u*u).mean(0); Tm[b]+=(u[:,tr[:,0]]*u[:,tr[:,1]]*u[:,tr[:,2]]).mean(0); cnt[b]+=1
+            if lags:
+                hist.append(u.copy())
+                if len(hist)>lags:
+                    old=hist.pop(0); C[0]+=(old*old).mean(0)
+                    for l in range(1,lags+1): C[l]+=(old*hist[l-1]).mean(0)
+                    nC+=1
+    R/=cnt[:,None]; Tm/=cnt[:,None]
+    return R.mean(0),Tm.mean(0),R.std(0,ddof=1)/np.sqrt(nb),Tm.std(0,ddof=1)/np.sqrt(nb),(C/max(nC,1))
+def markov(seed,c,form,it=20000):
+    N,tr,A,E,d=net(seed); R=E.copy(); sig=np.zeros(N); T=np.zeros(len(tr))
+    a,j,k=tr.T
+    for n in range(it):
+        L=(d+sig)[tr].sum(1)
+        S=c*(A[:,0]*R[j]*R[k]+A[:,1]*R[a]*R[k]+A[:,2]*R[a]*R[j]); Tn=S/L
+        snew=np.zeros(N)
+        for t in range(len(tr)):
+            for m in range(3):
+                x=tr[t,m]; y,z=[tr[t,i] for i in range(3) if i!=m]; my,mz=[i for i in range(3) if i!=m]
+                if form in('net','own','inout'):
+                    pay=c*A[t,m]*Tn[t]
+                    if form=='net': snew[x]+=max(-pay,0)/R[x]
+                    if form=='inout': snew[x]+=abs(pay)/R[x]
+                elif form=='chan':
+                    snew[x]+=c*c/L[t]*(max(-A[t,m]*A[t,my],0)*R[z]+max(-A[t,m]*A[t,mz],0)*R[y])
+        if form=='own':   # each trio loses only by its own payments
+            L2=d[tr].sum(1).astype(float)
+            own=np.zeros(len(tr))
+            for _ in range(200):
+                Tn=S/(L2+own); own=.5*own+.5*sum(np.maximum(-c*A[:,m]*Tn,0)/R[tr[:,m]] for m in range(3))
+            snew*=0
+        flux=np.zeros(N); np.add.at(flux,tr.ravel(),(c*A*Tn[:,None]).ravel())
+        Rn=np.maximum(E+flux/d,.05*R)
+        err=np.abs(Rn-R).max()+np.abs(snew-sig).max()
+        w=.05; R=R+w*(Rn-R); sig=sig+w*(snew-sig); T=Tn
+        if err<1e-9: break
+    return R,T,sig,err
+def dia(seed,c,L=2**15,dt=.02,iters=600):
+    N,tr,A,E,d=net(seed); M=2*L; w=2*np.pi*np.fft.fftfreq(M,dt)
+    tau=np.arange(L)*dt
+    G=np.exp(-np.outer(d,tau)); C=E[:,None]*G
+    def lagfull(Cp):  # even function on the periodic grid
+        out=np.zeros((N,M)); out[:,:L]=Cp; out[:,L+1:]=Cp[:,1:][:,::-1]; out[:,L]=Cp[:,-1]; return out
+    for n in range(iters):
+        eta=np.zeros((N,L)); F=np.zeros((N,L))
+        for t in range(len(tr)):
+            for m in range(3):
+                x=tr[t,m]; (y,my),(z,mz)=[(tr[t,i],i) for i in range(3) if i!=m]
+                eta[x]+=-c*c*A[t,m]*(A[t,my]*G[y]*C[z]+A[t,mz]*G[z]*C[y])
+                F[x]+=c*c*A[t,m]**2*C[y]*C[z]
+        e=eta*dt; e[:,0]*=.5
+        eh=np.fft.fft(e,M,axis=1)
+        Gh=1/(1j*w[None,:]+d[:,None]+eh)
+        Fh=np.fft.fft(lagfull(F),axis=1).real*dt
+        Ch=np.abs(Gh)**2*(2*(d*E)[:,None]+Fh)
+        Cn=np.fft.ifft(Ch,axis=1).real[:,:L]/dt
+        # response: subtract and add back the bare exponential so the jump at zero is exact
+        G0=1/(1j*w[None,:]+d[:,None])
+        Gn=np.fft.ifft(Gh-G0,axis=1).real[:,:L]/dt+np.exp(-np.outer(d,tau))
+        Gn[:,0]=1
+        err=np.abs(Cn-C).max()
+        G=.5*G+.5*Gn; C=.5*C+.5*Cn
+        if err<1e-6: break
+    T=np.zeros(len(tr)); wt=np.full(L,dt); wt[0]=dt/2
+    for t in range(len(tr)):
+        a,j,k=tr[t]
+        T[t]=c*np.sum(wt*(A[t,0]*G[a]*C[j]*C[k]+A[t,1]*G[j]*C[a]*C[k]+A[t,2]*G[k]*C[a]*C[j]))
+    return C[:,0],T,C,G,err

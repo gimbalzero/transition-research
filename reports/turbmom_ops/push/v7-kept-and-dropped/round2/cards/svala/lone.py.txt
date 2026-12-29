@@ -1,0 +1,78 @@
+# One unstirred, undamped trio from a Gaussian start of strangers. u_a' = A_a u_j u_k. Screen grade.
+import numpy as np
+def exact(A,E,T=20.,dt=.01,D=400000,seed=5):
+    r=np.random.default_rng(seed); u=r.normal(size=(D,3))*np.sqrt(E)
+    f=lambda u:np.stack([A[0]*u[:,1]*u[:,2],A[1]*u[:,0]*u[:,2],A[2]*u[:,0]*u[:,1]],1)
+    R=[];X=[]
+    for s in range(int(T/dt)+1):
+        R.append((u*u).mean(0)); X.append((u[:,0]*u[:,1]*u[:,2]).mean())
+        k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3);u=u+dt/6*(k1+2*k2+2*k3+k4)
+    return np.array(R),np.array(X)
+def S_(A,R): return A[0]*R[1]*R[2]+A[1]*R[0]*R[2]+A[2]*R[0]*R[1]
+def closure(A,E,kind,T=20.,dt=.001,every=10):
+    R=E.copy(); Tr=0.; th=0.; out=[R.copy()];X=[0.]
+    def rhs(y):
+        R=y[:3];Tr=y[3];th=y[4];S=S_(A,R)
+        if kind=='net': sig=np.maximum(-A*Tr,0)/R
+        elif kind=='inout': sig=np.abs(A*Tr)/R
+        elif kind=='quasi': sig=np.zeros(3)
+        else:
+            sig=np.array([th*sum(max(-A[x]*A[y],0)*R[z] for y,z in (((x+1)%3,(x+2)%3),((x+2)%3,(x+1)%3))) for x in range(3)])
+        L=sig.sum()
+        return np.array([*(2*A*Tr),S-L*Tr,1-L*th])
+    y=np.array([*E,0.,0.])
+    for s in range(1,int(T/dt)+1):
+        k1=rhs(y);k2=rhs(y+dt/2*k1);k3=rhs(y+dt/2*k2);k4=rhs(y+dt*k3);y=y+dt/6*(k1+2*k2+2*k3+k4)
+        if s%every==0: out.append(y[:3].copy());X.append(y[3])
+    return np.array(out),np.array(X)
+def dia(A,E,T=20.,h=.04):
+    n=int(T/h)+1; G=np.zeros((3,n,n)); C=np.zeros((3,n,n)); Tr=np.zeros(n)
+    for a in range(3): G[a,0,0]=1; C[a,0,0]=E[a]
+    o=[((1,2)),((0,2)),((0,1))]
+    def w(m):
+        v=np.full(m,h); 
+        if m>0: v[0]=v[-1]=h/2
+        if m==1: v[0]=0
+        return v
+    def step(G,C,i):   # from t_i to t_{i+1}
+        dC=np.zeros((3,i+1));dG=np.zeros((3,i+1));dR=np.zeros(3)
+        for a in range(3):
+            j,k=o[a]
+            eta=-A[a]*(A[j]*G[j,i,:i+1]*C[k,i,:i+1]+A[k]*G[k,i,:i+1]*C[j,i,:i+1])
+            F=A[a]**2*C[j,i,:i+1]*C[k,i,:i+1]
+            for s in range(i+1):
+                dG[a,s]=-np.sum(w(i-s+1)*eta[s:i+1]*G[a,s:i+1,s])
+                dC[a,s]=-np.sum(w(i+1)*eta*C[a,:i+1,s])+np.sum(w(s+1)*F[:s+1]*G[a,s,:s+1])
+            dR[a]=2*dC[a,i]
+        return dC,dG,dR
+    for i in range(n-1):
+        dC,dG,dR=step(G,C,i)
+        Cp=C.copy();Gp=G.copy()
+        def put(C,G,dC,dG,dR):
+            for a in range(3):
+                C[a,i+1,:i+1]=C[a,i,:i+1]+h*dC[a]; C[a,:i+1,i+1]=C[a,i+1,:i+1]
+                C[a,i+1,i+1]=C[a,i,i]+h*dR[a]
+                G[a,i+1,:i+1]=G[a,i,:i+1]+h*dG[a]; G[a,i+1,i+1]=1
+        put(Cp,Gp,dC,dG,dR)
+        dC2,dG2,dR2=step(Gp,Cp,i+1)
+        put(C,G,.5*(dC+dC2[:,:i+1]),.5*(dG+dG2[:,:i+1]),.5*(dR+dR2))
+    return np.array([np.diag(C[a]) for a in range(3)]).T
+cases={'P':(np.array([2.,-1,-1]),np.array([1.,.3,.2])),'Q':(np.array([1.,1,-2]),np.array([1.,.5,.1])),
+       'R':(np.array([1.,-.2,-.8]),np.array([.3,1.,.6])),'S':(np.array([1.,.5,-1.5]),np.array([1.,1.,.2]))}
+if __name__=="__main__":
+    for nm,(A,E) in cases.items():
+        Re,Xe=exact(A,E)
+        t=np.arange(len(Re))*.01
+        res={}
+        for kind in ('quasi','net','inout','chan'):
+            R,X=closure(A,E,kind); res[kind]=R
+        for h in (.04,.02) if nm=='P' else (.04,):
+            res['pairs' if h==.04 else 'pairs h/2']=np.array([np.interp(t[t<=10],np.arange(int(10/h)+1)*h,dia(A,E,T=10.,h=h)[:,a]) for a in range(3)]).T
+        res['all-equal']=np.full_like(Re,E.mean())
+        print(nm,"A",A,"E",E)
+        for k,R in res.items():
+            m=len(R[t[:len(R)]<=10])
+            line="  %-10s rms error of energies over 0..10: %.3f"%(k,np.sqrt(np.mean((R[:m]-Re[:m])**2))/E.mean())
+            if len(R)>1001: line+="   over 0..20: %.3f"%(np.sqrt(np.mean((R-Re)**2))/E.mean())
+            print(line+"   min energy %.3f"%R.min(),flush=True)
+        print("  exact mean energies over 10..20:",Re[1000:].mean(0).round(3))

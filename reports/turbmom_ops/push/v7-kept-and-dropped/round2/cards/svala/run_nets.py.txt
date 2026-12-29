@@ -1,0 +1,26 @@
+from nets import *
+import sys
+from multiprocessing import Pool
+forms=['quasi-normal','net','inout','chan','own']
+def score(R,T,Re,Te):
+    return np.sqrt(np.mean((R-Re)**2))/Re.mean(), np.sqrt(np.mean((T-Te)**2))/np.sqrt(np.mean(Te**2))
+def one(a):
+    seed,c=a
+    Re,Te,sR,sT,_=draws(seed,c,dt=.02,paths=2000,T=200.)
+    out={}
+    for f in forms:
+        R,T,sig,err=markov(seed,c,'none' if f=='quasi-normal' else f)
+        out[f]=score(R,T,Re,Te)+(err,)
+    R,T,C,G,err=dia(seed,c,L=4096,dt=.02)
+    out['pairs-whole-memory']=score(R,T,Re,Te)+(err,)
+    eq=np.full(6,Re.mean()); out['all-equal']=(score(eq,Te*0,Re,Te)[0],1.0,0)
+    noise=(np.sqrt(np.mean(sR**2))/Re.mean(), np.sqrt(np.mean(sT**2))/np.sqrt(np.mean(Te**2)))
+    return seed,c,out,noise
+if __name__=="__main__":
+    with Pool(1) as p: res=p.map(one,[(s,c) for c in (1.,3.) for s in range(8)])
+    keys=['quasi-normal','net','inout','chan','own','pairs-whole-memory','all-equal']
+    print("rms error: energies / trio averages  (noise of draws last)")
+    for s,c,o,n in res:
+        print("net %d c=%g "%(s,c)+" | ".join("%s %.3f/%.3f%s"%(k,o[k][0],o[k][1],"" if o[k][2]<1e-4 else "(unconv)") for k in keys)+" | noise %.3f/%.3f"%n)
+    for c in (1.,3.):
+        print("median c=%g "%c+" | ".join("%s %.3f/%.3f"%(k,np.median([o[k][0] for s,cc,o,n in res if cc==c]),np.median([o[k][1] for s,cc,o,n in res if cc==c])) for k in keys))

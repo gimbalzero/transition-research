@@ -1,0 +1,16 @@
+ d/k    <|R|^2>/<|B|^2>   <|B|^2>/<|vk a|^2>   second difference w, |r|=1/k (exact mean over directions)
+ 0.0312  3.299e-07      0.999   4.768e-08   |R|^2/|vk a|^2 3.297e-07
+ 0.0625  5.253e-06      0.997   7.626e-07   |R|^2/|vk a|^2 5.239e-06
+ 0.1250  8.385e-05      0.991   1.218e-05   |R|^2/|vk a|^2 8.311e-05
+ 0.2500  1.370e-03      0.965   1.939e-04   |R|^2/|vk a|^2 1.322e-03
+ 0.5000  2.240e-02      0.891   3.033e-03   |R|^2/|vk a|^2 1.996e-02
+ 1.0000  2.401e-01      0.993   4.438e-02   |R|^2/|vk a|^2 2.386e-01
+ 2.0000  2.153e-01      3.578   4.961e-01   |R|^2/|vk a|^2 7.702e-01
+ 4.0000  2.031e-02     15.372   1.940e+00   |R|^2/|vk a|^2 3.121e-01
+ 8.0000  1.322e-03     63.324   1.244e+00   |R|^2/|vk a|^2 8.368e-02
+32.0000  5.185e-06   1032.289   1.473e+00   |R|^2/|vk a|^2 5.353e-03
+share from d<0.500 k (cut at d=k): bending 0.099   strain 0.397
+share from d<0.250 k (cut at d=k): bending 0.010   strain 0.157
+share from d<0.125 k (cut at d=k): bending 0.001   strain 0.063
+eps 0.1: mean same-realisation reading of the answer -0.99968  -> (1-mean)/eps^2 = 199.968
+eps 0.2: mean same-realisation reading of the answer -0.99860  -> (1-mean)/eps^2 = 49.965

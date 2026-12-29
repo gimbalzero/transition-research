@@ -1,0 +1,52 @@
+import numpy as np, sys
+# Exact linear Euler waves in the steady carrier U=(S/d) sin(d y) x^, against the carried (local linear map) answer.
+# v-q (Rayleigh) and Squire, Fourier in y. kx=kz=1, ky0=1, S=1. usage: bend.py [fine]
+import numpy as np, sys
+fine = 'fine' in sys.argv
+def run(d, times, S=1.0, kx=1., kz=1., ky0=1.):
+    M = int((kx*S*max(times)+ky0+10)/d)+int(S*kx*max(times)/d)+30
+    if fine: M = int(1.5*M)
+    n = np.arange(-M, M+1); ky = ky0 + n*d; h2 = kx*kx+kz*kz; lap = -(h2+ky**2); Ny = 4*M+4
+    y = 2*np.pi/d*np.arange(Ny)/Ny
+    idx = (n % Ny)
+    def phys(c):   # coefficients of e^{i(ky0+nd)y}
+        a = np.zeros(Ny, complex); a[idx] = c; return np.fft.ifft(a)*Ny*np.exp(1j*ky0*y)
+    U = S/d*np.sin(d*y); Up = S*np.cos(d*y); Upp = -S*d*np.sin(d*y)
+    def coef(f): return (np.fft.fft(f*np.exp(-1j*ky0*y))/Ny)[idx]
+    def rhs(z):
+        q, e = z; v = q/lap; qp = phys(q); vp = phys(v); ep = phys(e)
+        return np.array([coef(-1j*kx*U*qp + 1j*kx*Upp*vp), coef(-1j*kx*U*ep - 1j*kz*Up*vp)])
+    q0, e0 = 1.0, 0.7    # fixed start: one wave
+    z = np.zeros((2, len(n)), complex); z[0, M] = q0; z[1, M] = e0
+    dt = 0.02/(1+kx*S/d/8) ; dt = min(dt, 0.5/(kx*S/d+kz*S+1))
+    if fine: dt /= 2
+    out = []; t = 0
+    for T in times:
+        ns = max(1, int(np.ceil((T-t)/dt))); h = (T-t)/ns
+        for _ in range(ns):
+            k1 = rhs(z); k2 = rhs(z+h/2*k1); k3 = rhs(z+h/2*k2); k4 = rhs(z+h*k3); z = z+h/6*(k1+2*k2+2*k3+k4)
+        t = T
+        v = phys(z[0]/lap); dv = phys(1j*ky*z[0]/lap); et = phys(z[1])
+        vel = lambda v, dv, et: np.array([1j*(kx*dv-kz*et)/h2, v, 1j*(kz*dv+kx*et)/h2])
+        u = vel(v, dv, et)
+        def carried(sig, adv, Uc):
+            ph = np.exp(1j*(ky0*y - kx*Uc*t))
+            if t == 0: integ = 0*sig
+            s = np.linspace(0, t, 801); w = np.ones(801); w[1:-1:2] = 4; w[2:-1:2] = 2; w *= (s[1]-s[0])/3
+            integ = sum(wi/(h2+(ky0-kx*sig*si)**2) for si, wi in zip(s, w))
+            kyl = ky0-kx*sig*t
+            vW = -q0/(h2+kyl**2)*ph; eW = (e0 + 1j*kz*sig*q0*integ)*ph
+            return vel(vW, 1j*kyl*vW, eW)
+        uW = carried(Up, t, U)                                  # local linear map at each place
+        uR = carried(0*Up, t, U)
+        am = u*np.exp(-1j*(ky0*y-kx*U*t)); uOne = am.mean(1)[:,None]*np.exp(1j*(ky0*y-kx*U*t))
+        one = np.sqrt((abs(u-uOne)**2).sum()/(abs(u)**2).sum())                                # carried but not strained (translation only)
+        err = lambda a: np.sqrt((abs(u-a)**2).sum()/(abs(a)**2).sum())
+        fixed = abs(z[0, M])/q0                                 # share of vorticity-Laplacian left on the same fixed wave
+        tail = (abs(z[0][:5])**2).sum()/(abs(z[0])**2).sum()
+        out.append((t, err(uW), one, fixed, tail))
+    return out
+
+print("d/|k|  t  miss local map at each place   miss of the BEST single amplitude for the whole box (own wave carried)")
+for d in [.25,.125,.0625,.03125]:
+    for t,a,b,f,tl in run(d,[1,2,4]): print(f"{d/3**.5:7.4f} {t:3.0f} {a:8.4f} {b:8.4f}")

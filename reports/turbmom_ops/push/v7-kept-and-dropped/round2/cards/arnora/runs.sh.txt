@@ -1,0 +1,7 @@
+export OMP_NUM_THREADS=1
+python flip.py 9 0 1 1 .05 80 > n9b.log 2>&1
+python flip.py 9 1 1 0 .05 80 > n9c.log 2>&1
+python flip.py 9 0 3 0 .02 48 > n9d3.log 2>&1
+python flip.py 9 0 0.5 0 .05 64 > n9d05.log 2>&1
+python flip.py 6 0 1 0 .05 80 > n6a.log 2>&1
+python flip.py 9 0 1 0 .025 40 > n9a_half.log 2>&1

@@ -1,0 +1,62 @@
+# Reverse one trio's coupling in a stirred made-up net; record that trio's X = u_a u_b u_c with the same noise as the unflipped copy.
+# usage: flip.py N seed d trio_rank [dt] [norig]     (N=3: fixed trio A=(1,-.3,-.7), E=(1,2,.5))
+import sys, numpy as np
+from itertools import combinations
+def net(N, seed):
+    if N == 3: return [(0,1,2)], np.array([[1.,-.3,-.7]]), np.array([1.,2.,.5])
+    r = np.random.default_rng([7, N, seed]); tr = list(combinations(range(N), 3))
+    A = r.normal(size=(len(tr), 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/((N-1)*(N-2)/2)); E = np.exp(r.normal(size=N)); E /= E.mean()
+    return tr, A, E
+def run(N, seed, d, rank, dt=.05, norig=80, M=8000, verbose=True):
+    tr, A, E = net(N, seed); p, q = np.triu_indices(N, 1); pix = {(a,b): n for n, (a,b) in enumerate(zip(p,q))}
+    W = np.zeros((len(p), N))
+    for (a,b,c), (x,y,z) in zip(tr, A): W[pix[b,c], a] += x; W[pix[a,c], b] += y; W[pix[a,b], c] += z
+    score = [abs(A[n,0]*E[b]*E[c]+A[n,1]*E[a]*E[c]+A[n,2]*E[a]*E[b]) for n,(a,b,c) in enumerate(tr)]
+    t = int(np.argsort(score)[::-1][rank]); a,b,c = tr[t]; At = A[t]
+    Wf = W.copy(); Wf[pix[b,c], a] -= 2*At[0]; Wf[pix[a,c], b] -= 2*At[1]; Wf[pix[a,b], c] -= 2*At[2]
+    r = np.random.default_rng([29, N, seed, rank, int(100*d)])
+    decay = np.exp(-d*dt/2); kick = np.sqrt(E*(1-np.exp(-d*dt)))
+    def rk(u, W):
+        f = lambda v: (v[:, p]*v[:, q]) @ W
+        k1 = f(u); k2 = f(u+dt/2*k1); k3 = f(u+dt/2*k2); k4 = f(u+dt*k3); return u+dt/6*(k1+2*k2+2*k3+k4)
+    def step(u, W, n1, n2): return rk(u*decay+kick*n1, W)*decay+kick*n2
+    noise = lambda: r.standard_normal((M, N), dtype=np.float32)
+    u = r.normal(size=(M, N))*np.sqrt(E)
+    for _ in range(int(max(8/d, 6)/dt)): u = step(u, W, noise(), noise())
+    S = 6/d if d >= .5 else 10.; ns = int(round(S/dt))
+    X = lambda v: v[:, a]*v[:, b]*v[:, c]
+    B4 = lambda v: (At[0]*(v[:, b]*v[:, c])**2 + At[1]*(v[:, a]*v[:, c])**2 + At[2]*(v[:, a]*v[:, b])**2)
+    blocks = 8; D = np.zeros((blocks, ns+1)); T = np.zeros(blocks); Bm = np.zeros(blocks); R = np.zeros(N); cnt = 0
+    per = norig//blocks
+    for k in range(per*blocks):
+        g = k % blocks; v = u.copy()
+        for s in range(ns+1):
+            D[g, s] += (X(v)-X(u)).mean()/per; T[g] += X(u).mean()/(per*(ns+1)); Bm[g] += B4(u).mean()/(per*(ns+1))
+            if s % 20 == 0: R += (u*u).mean(0); cnt += 1
+            if s < ns:
+                n1, n2 = noise(), noise(); u = step(u, W, n1, n2); v = step(v, Wf, n1, n2)
+    R /= cnt; s = np.arange(ns+1)*dt
+    def stats(D, T, B):
+        y = 2*T + D; I = np.concatenate([[0], np.cumsum((y[1:]+y[:-1])/2)*dt])
+        late = D[s > .8*S].mean(); Tnew = T+late
+        ylate = D - late                                           # T(s) - its own new settled value
+        th_seed = I[-1]/(2*T); th_75 = I[int(.75*ns)]/(2*T)
+        I2 = np.trapezoid(ylate, s); th_own = I2/(-late)          # mean age using the measured new value in place of -T
+        half = s[np.argmax(D < -T)] if (D < -T).any() else np.nan  # age at which the transfer crosses zero
+        return dict(T=T, B=B, Tnew_over_T=Tnew/T, theta=th_seed, theta75=th_75, theta_own=th_own, ratio=B*th_seed/T, ratio_own=B*th_own/T, tau1_times_B=T/B, half=half*B/T)
+    full = stats(D.mean(0), T.mean(), Bm.mean())
+    jk = [stats(np.delete(D,i,0).mean(0), np.delete(T,i).mean(), np.delete(Bm,i).mean()) for i in range(blocks)]
+    err = {k: np.sqrt((blocks-1)/blocks*sum((j[k]-np.mean([z[k] for z in jk]))**2 for j in jk)) for k in full}
+    a_,b_,c_ = a,b,c
+    Bp = At[0]*R[b]*R[c]+At[1]*R[a]*R[c]+At[2]*R[a]*R[b]
+    early = -(D.mean(0)[1])/dt/2
+    print(f"N={N} net {seed} d={d} trio#{rank} {tr[t]} dt={dt} samples {per*blocks*M:.1e} S={S}")
+    print("  " + " ".join(f"{k}={full[k]:.3f}({err[k]:.3f})" for k in ("T","B","Tnew_over_T","theta","theta75","theta_own","ratio","ratio_own","half")))
+    print(f"  B from pairs {Bp:.3f}; early slope/2 {early:.3f}; energies of trio {R[a]:.2f} {R[b]:.2f} {R[c]:.2f}; turn-round curve (T(s)-T)/(2T) at ages .25,.5,1,2,4:",
+          " ".join(f"{-D.mean(0)[int(round(x/dt))]/(2*full['T']):.3f}" for x in (.25,.5,1,2,4) if x <= S))
+    if N == 3:
+        A_=At; Sp = A_[1]*A_[2]*R[0]+A_[0]*A_[2]*R[1]+A_[0]*A_[1]*R[2]
+        print(f"  isolated trio, weak-coupling prediction of B theta/T: 1+4*sum/(3 d^2) = {1+4*Sp/(3*d*d):.3f}")
+    np.save(f"D_{N}_{seed}_{d}_{rank}_{dt}.npy", D)
+if __name__ == "__main__":
+    a = sys.argv[1:]; run(int(a[0]), int(a[1]), float(a[2]), int(a[3]), float(a[4]) if len(a) > 4 else .05, int(a[5]) if len(a) > 5 else 80)

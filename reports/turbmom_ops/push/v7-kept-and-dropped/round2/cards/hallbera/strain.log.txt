@@ -1,0 +1,2 @@
+eps 0.1: (1-<a0.u/a0.a0>)/eps^2 = 0.0326   (eps^2 = mean A:A times eps^2)
+eps 0.2: (1-<a0.u/a0.a0>)/eps^2 = 0.0321   (eps^2 = mean A:A times eps^2)

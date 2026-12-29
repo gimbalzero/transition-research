@@ -1,0 +1,5 @@
+import numpy as np
+from nets import *
+for seed,c,a in ((0,3.,2),(2,1.,1)):
+    R,T,C,G,err=dia(seed,c,L=4096,dt=.02)
+    print("net %d c=%g swirl %d pairs-with-whole-memory C(tau)/C(0) at .5,1,2:"%(seed,c,a),np.round(C[a,[25,50,100]]/C[a,0],3),"resid %.1e"%err)

@@ -1,0 +1,12 @@
+1 lasting rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.490; mean batch error 0.032; share at .4 0.593
+1 tc0.4 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.514; mean batch error 0.030; share at .4 0.625
+1 tc0.1 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.613; mean batch error 0.028; share at .4 0.694
+1 tc0.025 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.844; mean batch error 0.035; share at .4 0.887
+1 flip0.2 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.928; mean batch error 0.038; share at .4 0.943
+1 flip0.05 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.997; mean batch error 0.040; share at .4 0.996
+4 lasting rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.316; mean batch error 0.023; share at .4 0.129
+4 tc0.4 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.326; mean batch error 0.022; share at .4 0.173
+4 tc0.1 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.358; mean batch error 0.026; share at .4 0.298
+4 tc0.025 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.601; mean batch error 0.031; share at .4 0.657
+4 flip0.2 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.783; mean batch error 0.038; share at .4 0.808
+4 flip0.05 rms of exact share (miss of the all-energies-equal guess, zero exchange) 0.986; mean batch error 0.040; share at .4 0.985

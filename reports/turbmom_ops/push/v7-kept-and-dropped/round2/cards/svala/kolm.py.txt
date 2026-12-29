@@ -1,0 +1,69 @@
+# Inertial range of S2 forms: E = C k^-5/3, loss rate mu = kappa k^2/3 (eps=1). k=1, p=v, q=w. Screen grade.
+import numpy as np
+def nodes(n):
+    x,w=np.polynomial.legendre.leggauss(n); return (x+1)/2,w/2
+def grid(n,vmax_pts=None,kmin=0.):
+    # p+q=s>1, d=p-q in (-1,1); s=1/t ; s clustered to reach large and small legs
+    tx,tw=nodes(n); 
+    # d = sin map (clusters |d|->1, the far-partner corners); t = 1/s with cluster at both ends
+    u,uw=nodes(n)
+    d=np.sin(np.pi*(u-.5)); dw=uw*np.pi*np.cos(np.pi*(u-.5))
+    t=tx**3*(10-15*tx+6*tx**2); twt=tw*30*tx**2*(1-tx)**2
+    s=1/t; sw=twt/t**2
+    S,D=np.meshgrid(s,d,indexing='ij'); W=np.outer(sw,dw)*.5   # dp dq = ds dd/2
+    v=(S+D)/2; w=(S-D)/2
+    return v.ravel(),w.ravel(),W.ravel()
+def cos(k,p,q):
+    return ((p*p+q*q-k*k)/(2*p*q), (k*k+q*q-p*p)/(2*k*q), (k*k+p*p-q*q)/(2*k*p))
+E=lambda k:k**(-5/3); mu=lambda k:k**(2/3)
+def edq(k,p,q):   # symmetrised EDQNM transfer into k from (p,q), C=kappa=1
+    th=1/(mu(k)+mu(p)+mu(q))
+    def one(k,p,q):
+        x,y,z=cos(k,p,q); b=p/k*(x*y+z**3)
+        return k/(p*q)*b*E(q)*(k*k*E(p)-p*p*E(k))
+    return th*.5*(one(k,p,q)+one(k,q,p))
+def heli(k,p,q):  # four relative helicity classes; same total, shape W*c*S
+    th=1/(mu(k)+mu(p)+mu(q))
+    e=lambda x:E(x)/x**2
+    x,y,z=cos(k,p,q); out=[]
+    s2=np.clip(1-z*z,0,None)*(k*p)**2   # (2 area)^2
+    for sp in (1,-1):
+        for sq in (1,-1):
+            ck=sp*p-sq*q; cp=sq*q-k; cq=k-sp*p
+            W=(k+sp*p+sq*q)**2*s2/(k*p*q)**2
+            out.append(th*W*ck*(ck*e(p)*e(q)+cp*e(k)*e(q)+cq*e(k)*e(p)))
+    return out
+def norm():
+    r=np.random.default_rng(1); rat=[]
+    for _ in range(6):
+        p,q=r.uniform(.6,1.4,2)
+        rat.append(edq(1.,p,q)/sum(heli(1.,p,q)))
+    return np.array(rat)
+def norm_fit():
+    r=np.random.default_rng(1); rat=[]
+    for _ in range(6):
+        k,p,q=r.uniform(.8,1.2,3)
+        rat.append(edq(k,p,q)/sum(heli(k,p,q))/(k*p*q))
+    return np.array(rat),rat
+if __name__=="__main__":
+    print("heli/edq ratio check (k=1, 6 triads):",norm())
+
+def run(n):
+    v,w,W=grid(n); m=(v>1e-9)&(w>1e-9); v,w,W=v[m],w[m],W[m]; one=np.ones_like(v)
+    IPi=np.sum(W*(edq(v,w,one)*np.log(v)+edq(w,one,v)*np.log(w)))/3
+    # direct sum over helical classes agrees with edq exactly (factor kpq/16)
+    Ts=edq(one,v,w); hs=[h*v*w/16 for h in heli(one,v,w)]
+    out={}
+    out['shell-net']=np.sum(W*np.maximum(-Ts,0))
+    out['helical-net']=sum(np.sum(W*np.maximum(-h,0)) for h in hs)
+    out['zero-sum check']=np.sum(W*Ts)
+    res={k:(x if k=='zero-sum check' else (x, (x/(2*IPi**2))**(1/3))) for k,x in out.items()}
+    return IPi,res
+def channel(n,kmin):
+    v,w,W=grid(n); q=np.minimum(v,w); m=q>kmin; v,w,W=v[m],w[m],W[m]
+    th=1/(1+mu(v)+mu(w))
+    tot=0
+    for p,q in ((v,w),(w,v)):
+        x,y,z=cos(1.,p,q); b=p*(x*y+z**3)
+        tot=tot+.5*np.maximum(th/(p*q)*b*E(q)*p*p,0)
+    return np.sum(W*tot)

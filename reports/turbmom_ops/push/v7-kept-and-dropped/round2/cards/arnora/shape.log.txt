@@ -1,0 +1,14 @@
+exponential    1.0000
+Gaussian       0.6366
+(1+s)exp(-s)   0.7500
+sech           0.7425
+pair closure d=0 h=0.01: theta*B/T = 0.6326  (to 3/4 of range 0.6326)  min G -0.044
+pair closure d=0 h=0.005: theta*B/T = 0.6326  (to 3/4 of range 0.6326)  min G -0.044
+pair closure d=0.3 h=0.01: theta*B/T = 0.7448  (to 3/4 of range 0.7448)  min G -0.007
+pair closure d=0.3 h=0.005: theta*B/T = 0.7448  (to 3/4 of range 0.7448)  min G -0.007
+pair closure d=1 h=0.01: theta*B/T = 0.8940  (to 3/4 of range 0.8940)  min G -0.000
+pair closure d=1 h=0.005: theta*B/T = 0.8942  (to 3/4 of range 0.8942)  min G -0.000
+pair closure d=3 h=0.01: theta*B/T = 0.9789  (to 3/4 of range 0.9789)  min G 0.000
+pair closure d=3 h=0.005: theta*B/T = 0.9804  (to 3/4 of range 0.9804)  min G 0.000
+pair closure d=10 h=0.01: theta*B/T = 0.9760  (to 3/4 of range 0.9760)  min G 0.000
+pair closure d=10 h=0.005: theta*B/T = 0.9925  (to 3/4 of range 0.9925)  min G 0.000

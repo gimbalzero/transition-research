@@ -1,0 +1,14 @@
+# Equilibrium net: no stirring, no damping, equal energies: every T = 0, so S2-net says nothing is ever lost.
+import numpy as np
+from nets import *
+N,tr,A,E,d=net(0); r=np.random.default_rng(9); u=r.normal(size=(100000,N))
+def f(u):
+    out=np.zeros_like(u)
+    for t,(a,j,k) in enumerate(tr):
+        out[:,a]+=A[t,0]*u[:,j]*u[:,k]; out[:,j]+=A[t,1]*u[:,a]*u[:,k]; out[:,k]+=A[t,2]*u[:,a]*u[:,j]
+    return out
+X=lambda u:u[:,tr[:,0]]*u[:,tr[:,1]]*u[:,tr[:,2]]
+u0=u.copy(); X0=X(u); dt=.02
+for s in range(201):
+    if s%50==0: print("tau %.0f  C(tau) per swirl %s  <u_a u_j u_k(t) * same(0)>, mean over trios %.3f  largest |T| %.4f"%(s*dt,np.round((u*u0).mean(0),3),(X(u)*X0).mean(),np.abs(X(u).mean(0)).max()))
+    k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3);u=u+dt/6*(k1+2*k2+2*k3+k4)

@@ -1,0 +1,68 @@
+# Plane Euler waves 9<=k2<=32 (own couplings kept) carried by PRESCRIBED waves k2<=2. Exchange built from a Gaussian start.
+# Carriers have the same instantaneous variance, differ only in persistence / reversal.  usage: carry.py V2 dt samples seed
+import sys, numpy as np
+from multiprocessing import Pool
+K=[(a,b) for a in range(-6,7) for b in range(-6,7) if 0<a*a+b*b<=32 and (a*a+b*b<=2 or a*a+b*b>=9)]
+H=[k for k in K if k>(0,0)]; n=len(H); ix={k:i for i,k in enumerate(H)}; ix.update({(-a,-b):i+n for i,(a,b) in enumerate(H)})
+k2=np.array([a*a+b*b for a,b in H]); car=np.where(k2<=2)[0]; sm=np.where(k2>=9)[0]
+P,Q,T,W=[],[],[],[]
+for t in sm:
+    k=H[t]
+    for p in K:
+        q=(k[0]-p[0],k[1]-p[1])
+        if q in ix and p<q:
+            a,b=p[0]**2+p[1]**2,q[0]**2+q[1]**2
+            if a<=2 and b<=2: continue            # no carrier-carrier push on the small waves
+            w=(p[0]*q[1]-p[1]*q[0])*(b-a)/np.sqrt(a*b*k2[t])
+            if w: P.append(ix[p]); Q.append(ix[q]); T.append(t); W.append(w)
+M=np.zeros((len(W),n)); M[range(len(W)),T]=W
+S=set(sm); seen=set(); tri=[]
+for k in H:
+    for p in K:
+        q=(-k[0]-p[0],-k[1]-p[1])
+        if q in ix:
+            t=tuple(sorted((ix[k],ix[p],ix[q])))
+            if all(i%n in S for i in t) and len({i%n for i in t})==3 and t not in seen:
+                seen.add(t); seen.add(tuple(sorted((i+n)%(2*n) for i in t))); tri.append(t)
+tri=np.array(tri)
+CASES={"none":("none",0),"lasting":("tc",np.inf),"tc0.4":("tc",.4),"tc0.1":("tc",.1),"tc0.025":("tc",.025),"flip0.2":("flip",.2),"flip0.05":("flip",.05)}
+def job(arg):
+    name,V2,dt,B,seed=arg; kind,tc=CASES[name]; r=np.random.default_rng([5,seed]); rc=np.random.default_rng([9,seed]); m=16
+    e=np.zeros(n); e[sm]=k2[sm]**-2.0; e[sm]/=2*e[sm].sum()          # <|u_k|^2>, total (both conjugates) 1
+    u0=(r.normal(size=(B,n))+1j*r.normal(size=(B,n)))*np.sqrt(e/2)
+    g=(rc.normal(size=(m,B,len(car)))+1j*rc.normal(size=(m,B,len(car))))*np.sqrt(V2/(2*len(car))/2/m)
+    z=rc.normal(size=(m,B,len(car)))
+    om=z/tc if kind=="tc" else 0*z
+    def carrier(t,sgn):
+        if kind=="none": return 0
+        return sgn*(g*np.exp(1j*om*t)).sum(0)
+    out=[]; times=[]
+    u=np.concatenate([u0,-u0]); ns=round(1.2/dt)                     # u and -u: odd-moment noise cancels
+    def f(u,t,sgn):
+        if kind!="none":
+            c=carrier(t,sgn); u[:B,car]=c; u[B:,car]=c
+        else: u[:,car]=0
+        U=np.concatenate([u,u.conj()],1); return (U[:,P]*U[:,Q])@M
+    for s in range(ns+1):
+        t=s*dt
+        if s%round(.025/dt+1e-9)==0:
+            U=np.concatenate([u,u.conj()],1); out.append(U[:,tri].prod(2).real.mean(0)); times.append(t)
+        if s==ns: break
+        sgn=1 if kind!="flip" else (1 if int(t/tc+1e-9)%2==0 else -1)
+        a=f(u.copy(),t,sgn); b=f(u+dt/2*a,t+dt/2,sgn); c=f(u+dt/2*b,t+dt/2,sgn); d=f(u+dt*c,t+dt,sgn); u=u+dt/6*(a+2*b+2*c+d)
+    return name,seed,np.array(out),np.array(times)
+if __name__=="__main__":
+    V2,dt,B,nb=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
+    print(f"waves {n}, carriers {len(car)}, small {len(sm)}, closed small trios {len(tri)}, carrier energy {V2}, step {dt}, samples {B}x2x{nb}",flush=True)
+    with Pool(4) as p: res=p.map(job,[(nm,V2,dt,B,s) for nm in CASES for s in range(nb)],1)
+    A={nm:np.array([o for x,s,o,t in res if x==nm]) for nm in CASES}; t=res[0][3]
+    base=A["none"].mean(0)
+    np.savez(f"carry2_V{V2:g}.npz",t=t,**{k:v for k,v in A.items()})
+    print("share of the no-carrier exchange left: projection of trio pattern on the no-carrier one (+- batch spread)")
+    print("t     "+" ".join(f"{nm:>14s}" for nm in CASES if nm!="none")+"   |T0|")
+    for i in range(4,len(t),4):
+        row=[]
+        for nm in CASES:
+            if nm=="none": continue
+            r=(A[nm][:,i]@base[i])/(base[i]@base[i]); row.append(f"{r.mean():7.3f}+-{r.std()/np.sqrt(len(r)):.3f}")
+        print(f"{t[i]:.2f} "+" ".join(row)+f"   {np.linalg.norm(base[i]):.2e}")
