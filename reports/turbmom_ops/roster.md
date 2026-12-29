@@ -328,6 +328,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hemma** | judge (gate) of the twin at Re_tau 90 | judge | neutral | done |
 | **Wunna** | judge of the even ladder | judge | neutral | done |
 | **Ermengild** | Kaneda's theory with shear (own session; on the current Opus: hard derivation) | Lagrangian closure theory, tensors in shear | rides with the parcel, writes down what a step assumes before taking it | at work |
+| **Ealhswith** | lead of version 3: the motion itself (own session, stays open, owner 29 December; on the current Opus: lead) | exact solutions of the flow equations, dynamical systems | wants to see one motion close on itself before talking of many | at work |
+| **Solvor** | lead of version 4: mean flow and swirls followed together (own session, stays open, owner 29 December; on the current Opus: lead) | mean-flow and swirl interaction, stability theory | starts from what is known against an idea | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |
