@@ -1,5 +1,5 @@
-# One-line tests for a rule that says how groups of swirls forget (Yrsa, first edition, 29 December 2026, 22:06 UTC)
-**Status.** Unjudged. Second sheet of one desk: the first is Tyra's, on the pressure's push (`push/v6-one-particle/tests.md`, branch `claude/v6-one-particle`); same headings, same words. What Ada's kit already runs isn't repeated (`push/test-kit/`: weak exchange, 100 nets, damped and fed swirls, rides, equal energies): **run the kit too.** Anybody who thinks a row wrongs their form: say so, and the row is looked at before the form.
+# One-line tests for a rule that says how groups of swirls forget (Yrsa, first edition, two rows mended, 29 December 2026, 22:06 UTC)
+**Status.** Unjudged. *Mended before the ruling, on Tyra's word (both checked there with small random draws):* M2 needs averages that are the same everywhere or read at places that ride along; in M5 the added swirls must also be independent of each other, since two tied ones push old averages at once. Second sheet of one desk: the first is Tyra's, on the pressure's push (`push/v6-one-particle/tests.md`, branch `claude/v6-one-particle`); same headings, same words. What Ada's kit already runs isn't repeated (`push/test-kit/`: weak exchange, 100 nets, damped and fed swirls, rides, equal energies): **run the kit too.** Anybody who thinks a row wrongs their form: say so, and the row is looked at before the form.
 Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (viscosity, mean gradient, pressure, no slip). For a trio a, j, k: sum of the three A is 0, X = u_a u_j u_k, T = <X>, the **exchange**. R = pair averages. The *rule* gives T, or a memory from which T follows.
 **Three kinds of form.** *Every state.* *Stated starts.* *Settled.* A form says which it is before anything is run.
 **How a result reads.** *Fails:* the form as written breaks an identity on states it itself offers. *Can't be tried:* it doesn't give the object. *Doesn't apply:* the conditions exclude every state it offers. *Can't tell:* couldn't be finished. *Passes:* worth little. No row speaks about the idea behind a form.
@@ -8,14 +8,14 @@ Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (
 | # | Test | Conditions |
 |---|---|---|
 | M1 | **One expression for both sides.** What each swirl of a trio gains through it is 2 A T with one and the same T: the three gains add to zero, trio by trio, at every moment | none |
-| M2 | **A common ride of any law.** Give every realisation its own steady uniform speed, drawn from *any* law, lopsided ones too (2 one time in three, -1 otherwise). One-time averages and exchange don't change | no walls, or walls riding too; stirring white in time or riding; no rotation |
+| M2 | **A common ride of any law.** Give every realisation its own steady uniform speed, drawn from *any* law, lopsided ones too (2 one time in three, -1 otherwise). One-time averages and exchange don't change | averages the same everywhere, *or* read at places that ride along; no walls, or walls riding too; stirring white in time or riding; no rotation |
 | M3 | **Strength of the coupling.** Multiply all A by c: the same rule must give R/c² and T/c³, at the same times. Catches any time, size or strength put in by hand | stirring power divided by c² as well |
 
 ## B. Under conditions
 | # | Test | Conditions | Binds |
 |---|---|---|---|
 | M4 | **Bend and unbend.** Deform the fluid by a uniform gradient G(t), then run the same path backwards, G reversed and in reverse order, all much faster than swirls turn over and than viscosity acts on the squeezed waves. In that limit every average is back, exchange included, and goes on as if nothing had happened. An age made of accumulated strain says the memory is gone | no walls; homogeneous | every state |
-| M5 | **Strangers added at an instant.** Add swirls of zero mean, independent of those present. At that instant the rate of change of every average among the old swirls, T included, is unchanged | none | every state |
+| M5 | **Strangers added at an instant.** Add swirls of zero mean, independent of those present *and of each other*. At that instant the rate of change of every average among the old swirls, T included, is unchanged | none | every state |
 | M6 | **A trio by itself.** With one trio only, dT/dt = (L on the three legs) T + A_a <u_j² u_k²> + A_j <u_a² u_k²> + A_k <u_a² u_j²>. The trio's own members add no loss of T | one trio, means zero | every state |
 | M7 | **Weak swirls.** Scale all swirl velocities by e at fixed mean gradient, viscosity and finite time. The trio's memory goes to the linear one, and T/e⁴ to a finite value | start from strangers; no stirring | every state; stated starts if such starts are among them |
 | M8 | **The part that never fades.** Two-time average <X(t) X*(t-s)> of a trio with exchange: for late s it goes to \|T\|², not to zero | settled, mixing; form gives this two-time average | settled |
