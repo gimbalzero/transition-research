@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 20:45 UTC). First, plainly: on a stirred flow at shear 1 whose net is good enough, the ordinary pair closure is nearer to the exact draws than Kaneda's theory with shear** (R5, section 3f; PROVISIONAL, form not quite settled, being run on to t = 30): energy and stress of the form 13% and 23% too high, of pairs 6% and 13% too low. Both miss. *Judged:* section 2 and 3c sound with limits, section 3 upheld with limits, the endless box (`endless_box.md`) sound with limits; R5's plan cleared with conditions, all met before the runs; flow C's first lines not testable, rewritten (C2). *Not judged:* 3b, 3d, 3e, 3f. *Next:* R5 to its end; the endless box on version 10's flow, where there is no edge; which term of the form gives too much stress.
+**Status, version 2.2 (29 December, 22:10 UTC). First, plainly: on a stirred flow at shear 1 whose net is good enough, the ordinary pair closure is nearer to the exact draws than Kaneda's theory with shear** (R5, section 3f; result not audited): energy and stress of the form 14% and 25% too high, of pairs 6% and 13% too low. Both miss. *Judged:* section 2 and 3c sound with limits, section 3 upheld with limits, the endless box (`endless_box.md`) sound with limits; R5's plan cleared with conditions, all met before the runs; flow C's lines cleared at the second gate (C2). *Not judged:* 3b, 3d, 3e, 3f. *Next:* the endless box on version 10's flow (running); which term of the form gives too much stress.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -239,19 +239,26 @@ Spread is at most about .4 x in energy and .45 x in stress. Read off four cases,
 | shear alone, .02, net 60, to t = 60 | about 12 h | about 100 h | **over 100 h**; mirror symmetry would halve it |
 
 
-## 3f. R5: the form and the pair closure on a net good enough (PROVISIONAL, first reading; screen)
-Lines: `lines.md`, "R5 as it is run". Stirred, shear 1, viscosity .10, net 17.5, t 10 to 20, step .05. Draws: energy 2.411 +- .016, stress -.618 +- .007.
-| | Energy | Stress | Waves off by (noise .017) | Longest streak u1², u2² | Lowest/E |
-|---|---|---|---|---|---|
-| Form, A | **1.130** | **1.233** | .33 | 1.36, 1.24 | not below 0 |
-| Form, B | **1.126** | **1.239** | .34 | 1.37, 1.25 | not below 0 |
-| Pair closure | **.944** | **.869** | .13 | .86, .89 | not below 0 |
+## 3f. R5: the form and the pair closure on a net good enough (final for net 17.5; screen, one hand, plan gated, result not audited)
+Lines: `lines.md`, "R5 as it is run". Stirred, shear 1, viscosity .10. Draws, net 17.5: energy 2.411 +- .016, stress -.618 +- .007.
 
-- **Limits were 4% and 5.5%: both closures miss, to opposite sides, the form by about twice as much.** By the lines: *nothing earned over pairs.*
-- **A and B agree** within .4 and .5%, so this net speaks, and the edge isn't what does it. The guide x had foreseen 1.7 and 1.9%: off by more than a factor 2, too pessimistic. It isn't used again as a number.
-- The form's miss sits in the longest streak again, as in 3b: too much motion across the shear.
-- *Not settled by the line:* the form still rises by 2.0% between the halves. Its runs go on to t = 30; the miss can only be expected to grow a little. Pairs are settled.
-- Checks: step .1 against .05 moves the form by .2 and 0%, pairs by .4 and .5%; last age 1.5 times longer, nothing; start .2 for .02: 1% higher at t 10 to 20, before settling. Account: left over .12% or less at step .05, .3% at .1.
+**First: the ordinary pair closure is nearer to the exact draws than Kaneda's theory with shear.**
+| Net 17.5, step .05, settled | Energy | Stress | Waves off by (noise .017) | Longest streak u1², u2² |
+|---|---|---|---|---|
+| Form, A (t 20 to 30) | **1.145** | **1.249** | .35 | 1.38, 1.25 |
+| Form, B (t 20 to 30) | **1.141** | **1.256** | .36 | 1.39, 1.26 |
+| Pair closure (t 10 to 20) | **.944** | **.869** | .13 | .86, .89 |
+
+- **Limits 4% and 5.5%: both miss, to opposite sides, the form by about twice as much.** Word by the lines: *nothing earned over pairs.* Next work: the endless box.
+- **It isn't the edge.** A over B: .4% in energy, .6% in stress, so the net speaks. The guide x had foreseen 1.7 and 1.9%, off by more than a factor 2; it isn't used again as a number.
+- **Where it sits:** the longest streak, as in 3b: too much motion across the shear, which lifts too much main flow.
+- *No average below zero* (same-time, single waves) in any settled run. The two-time bound is broken by .03 of E, beside, without a line.
+- *Settled:* halves differ by .03%. At t = 20 it was 2.0%, just over the line, so the form was run on to t = 30; the miss grew by 1.5% in energy and stress. Pairs: .1%.
+- *Checks:* step .1 against .05: .2% or less. Last age 1.5 times longer: nothing. Start .2 for .02: the same to .02%. Account: left over .13% of gain and stirring at step .05, .35% at .1.
+
+**Net 26.5: no word.** Reading A ran off at t = 14 at step .1: its oldest answers grew about sixfold a unit of time. At step .0667 they stay flat (.054 at t = 12, against 2.1), so it was the step. *Beside, not a verdict:* B 1.14 and 1.27 of the draws, pairs .915 and .831. Same picture as on 17.5.
+
+**What may be said:** on one stirred flow at low speed, where stirring gives half of the input, this closure with its listed gaps misses by so much, and pairs by less. *Not:* which gap does it, that Kaneda's step itself is off, or anything on shear without stirring, walls, higher speed or strong carrying, where reading on paths is meant to pay.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*

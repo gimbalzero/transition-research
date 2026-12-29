@@ -1,0 +1,8 @@
+scored, net 17.5, step .05, t 20 to 30
+A_17_s05.bin           energy 2.7613 = 1.145  stress -0.7726 = 1.249 | halves +0.03% +0.03% | waves off 0.350 (noise 0.017) | unstirred 0.184 (draws 0.177) | streak u1² 1.381 u2² 1.247 | lowest/E 0.0e+00 at (2, 3, -2)
+B_17_s05.bin           energy 2.7502 = 1.141  stress -0.7768 = 1.256 | halves +0.03% +0.03% | waves off 0.358 (noise 0.017) | unstirred 0.182 (draws 0.177) | streak u1² 1.391 u2² 1.256 | lowest/E 0.0e+00 at (2, 3, -2)
+beside, step .1
+A_17_s1.bin            energy 2.7569 = 1.144  stress -0.7725 = 1.249 | halves +0.03% +0.03% | waves off 0.357 (noise 0.017) | unstirred 0.183 (draws 0.177) | streak u1² 1.388 u2² 1.254 | lowest/E 0.0e+00 at (1, 4, 0)
+B_17_s1.bin            energy 2.7457 = 1.139  stress -0.7766 = 1.256 | halves +0.03% +0.03% | waves off 0.366 (noise 0.017) | unstirred 0.181 (draws 0.177) | streak u1² 1.398 u2² 1.262 | lowest/E 0.0e+00 at (1, 4, 0)
+A_17_start.bin         energy 2.7574 = 1.144  stress -0.7726 = 1.249 | halves +0.01% +0.01% | waves off 0.358 (noise 0.017) | unstirred 0.183 (draws 0.177) | streak u1² 1.388 u2² 1.254 | lowest/E 0.0e+00 at (1, 4, 0)
+B_17_start.bin         energy 2.7461 = 1.139  stress -0.7767 = 1.256 | halves +0.01% +0.01% | waves off 0.366 (noise 0.017) | unstirred 0.181 (draws 0.177) | streak u1² 1.398 u2² 1.263 | lowest/E 0.0e+00 at (1, 4, 0)

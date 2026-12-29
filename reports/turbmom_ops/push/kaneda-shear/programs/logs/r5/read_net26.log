@@ -1,0 +1,2 @@
+B_26_s1.bin            energy 2.8676 = 1.142  stress -0.8302 = 1.265 | halves +0.11% +0.12% | waves off 0.377 (noise 0.032) | unstirred 0.174 (draws 0.172) | streak u1² 1.403 u2² 1.279 | lowest/E 0.0e+00 at (1, 3, -4)
+P_26_s05.bin           energy 2.2972 = 0.915  stress -0.5456 = 0.831 | halves -0.02% -0.08% | waves off 0.178 (noise 0.032) | unstirred 0.184 (draws 0.172) | streak u1² 0.808 u2² 0.852 | lowest/E 0.0e+00 at (1, 5, 0)
