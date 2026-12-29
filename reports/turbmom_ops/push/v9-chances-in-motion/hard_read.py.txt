@@ -1,0 +1,27 @@
+"""Reads the hard cases by hard_lines.md: every row, every cell. python -x hard_read.py.txt"""
+import re
+F={};P={};B={};W={}
+for l in open('hard_far.log.txt'):
+    m=re.match(r'(\w+) (\w+) R (\d+) draw (\d) Theta (\S+)F \| miss % M=7..12: (.*?) \| 11 to 12 moves (\S+)% \| worst wave (.*?) \| least energy (\S+)',l)
+    if m:F[m[1],m[2],int(m[3]),int(m[4]),m[5]]=([float(x) for x in m[6].split()],float(m[7]),m[8],float(m[9]))
+for l in open('hard_pairs.log.txt'):
+    m=re.match(r'(\w+) (?:(\w+) )?(?:n 10 )?R (\d+) draw (\d) .*?worst (\S+)% .*balance (\S+) \| all equal (\S+)',l)
+    if m:c,f=(m[1],m[2]) if m[2] else ('base',m[1]);P[c,f,int(m[3]),int(m[4])]=(float(m[5]),float(m[6]),float(m[7]))
+for l in open('hard_whole.log.txt'):
+    m=re.match(r'(\w+) (\w+) R (\d+) draw (\d) n 8 Theta (\S+)F .*?M 6, 7: (\S+) (\S+)',l)
+    if m:W[m[1],m[2],int(m[3]),int(m[4]),m[5]]=(float(m[6]),float(m[7]))
+base={}
+for l in open('partners_far.log.txt'):
+    m=re.match(r'(\w+) n 10 R (\d+) draw (\d) s 4 Theta (\S+)F \| miss % M=7..12: (.*?) \|',l)
+    if m:base['base',m[1],int(m[2]),int(m[3]),m[4]]=([float(x) for x in m[5].split()],)
+F.update(base);print(len(F),'cuts,',len(P),'pair closures,',len(W),'whole-ladder readings; worst pair balance %.0e'%max(abs(v[1]) for v in P.values()))
+for c in ('base','loss','unstirred','uneven','both'):
+    for f in ('ring','all'):
+        for R in (8,32):
+            w=[[max(F[c,f,R,d,t][0][k] for t in ('0.6','1.0')) for k in (4,5)] for d in (1,2,3)];s=[F[c,f,R,d,'0.6'][0][5] for d in (1,2,3)];p=[P[c,f,R,d][0] for d in (1,2,3)];q=[P[c,f,R,d][2] for d in (1,2,3)];v=[]
+            if all(max(x)<=5 for x in w):v.append('NEAR')
+            if sum(x[1]>10 for x in w)>=2:v.append('FAILS')
+            if c!='base' and min(F[c,f,R,d,t][3] for d in (1,2,3) for t in ('0.6','1.0'))<0:v.append('IMPOSSIBLE')
+            n=sum(x[1]<y for x,y in zip(w,p));b=[x for d in (1,2,3) for t in ('0.6','1.0') for x in W.get((c,f,R,d,t),())]
+            print('%-9s %-4s R %-2d | 11/12: %s | .6F at 12: %s | pairs %s | equal %s | %s | nearer than pairs %d of 3 | four v whole: %s'%(c,f,R,', '.join('%.1f/%.1f'%tuple(x) for x in w),' '.join('%.1f'%x for x in s),' '.join('%.1f'%x for x in p),' '.join('%.0f'%x for x in q),' '.join(v) or "can't tell",n,'%d of %d under 5, max %.1f'%(sum(x<5 for x in b),len(b),max(b)) if b else '-'))
+print('least energy in any cut: %.3f'%min(v[3] for v in F.values() if len(v)>1))
