@@ -1,0 +1,3 @@
+**Card 4A with 3A,** stored as handed in by Hygeburg, 29 December 2026; untested, screen-grade. **Hangs on the owner's word.**
+- The ceiling 0.6243 of form C' **isn't new:** D78 has the same number for the same kind of medium (0.6243, its operator L_ev0; 0.5643 with its other operator), judged sound with limits (`reports/turbmom_derivations.md`, D78, M8). The grower hadn't seen it and found it another way. D78 used it as a rule for the mean and closed that; here it is a ceiling.
+- `floor3.out` is what `floor.py` prints now (repeated by Ealhswith); `floor.out` and `floor2.out` come from earlier versions of it and aren't to be quoted. `ladder.py` repeats.

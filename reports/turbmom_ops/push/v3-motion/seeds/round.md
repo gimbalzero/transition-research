@@ -27,3 +27,22 @@ The question all four failed: *does the object know its distance from the wall, 
 - What is left per height, a streak whose ripples are just neutral, leaves its width free.
 
 **A piece in a mean that bends** (my own thought, page.md, "For Ada") is no shortcut, on paper: the length of the bend, U'/|U''|, *is* the height y in a logarithmic layer. The piece must be as large as its own distance from the wall, its top and bottom have no condition the equations give, and its fine motion grows with y+. It fails the first condition of the ruling (no choice left). Parked.
+
+**4A with 3A is back: [card](4A/card.md), Hygeburg (one hand, unjudged).** The strongest of the round, and the only one held up by its grower.
+- *Form C:* one eddy stands on the wall in a medium of finer motion whose viscosity grows with the height; the slope is the largest at which such an eddy exists. The slope is an output, with no box and no speed number put in.
+- *What it costs:* that the finer motion acts as a scalar viscosity in proportion to u* y is assumed. That is the oldest closure there is, with its constant defined by an eddy's existence. Free besides: who carries what share (C' or C''), existence instead of persistence, turbulent instead of laminar, the join to the wall layer.
+- *Fallen on the way:* rungs that are copies of one another can't carry the stress evenly (0.82 to 1.14 where 1 is needed); "least speed" and "branches merge" are different points.
+- *Two corrections to me:* the seed knew its height only through a uniform viscosity and a chosen reading height; and a piece may know the height through its medium, a third case beside reaching the wall and being told.
+
+## The round in one table
+| | Slope of the logarithm | State |
+|---|---|---|
+| 1A | none | parked by its grower |
+| 2A with 1B | free (width) | parked by its grower |
+| 2B | output, if a logarithm comes; published runs miss it | parked by the lines |
+| 3B | none | parked by the lines; its floor stands |
+| 4A with 3A | output, after a closure for finer motion | with the examiner for lines |
+| 4B | output only as coarse simulation | parked by the lines |
+
+**What I read from it (unjudged).** In all eight, the slope comes out only where finer motion is either computed down to its end (a simulation) or replaced by a rule (a closure). Solving the large motion exactly doesn't remove that unknown; it moves it to the finer motion, where it may be simpler.
+

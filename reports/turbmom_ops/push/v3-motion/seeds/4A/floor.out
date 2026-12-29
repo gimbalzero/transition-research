@@ -1,0 +1,10 @@
+angle of wavevector from stream  90 deg: Q=0.34623  lam_E=0.5884
+angle of wavevector from stream  75 deg: Q=0.33555  lam_E=0.5793
+angle of wavevector from stream  60 deg: Q=0.30449  lam_E=0.5518
+angle of wavevector from stream  45 deg: Q=0.25612  lam_E=0.5061
+angle of wavevector from stream  30 deg: Q=0.19653  lam_E=0.4433
+angle of wavevector from stream   0 deg: Q=0.11311  lam_E=0.3363
+conv 120 40 0.0001 True Q=0.346225 lam_E=0.58841
+conv 200 40 0.0001 True Q=0.346225 lam_E=0.58841
+conv 200 80 1e-06 True Q=0.359589 lam_E=0.59966
+conv 200 40 0.0001 False Q=0.316947 lam_E=0.56298

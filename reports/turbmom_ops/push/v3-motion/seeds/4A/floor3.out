@@ -1,0 +1,12 @@
+limits
+slip wall (v=0 only): the natural condition when nu->0
+angle  90 Q=0.389767 lam_E=0.62431
+angle  75 Q=0.377716 lam_E=0.61459
+angle  60 Q=0.342655 lam_E=0.58537
+angle  45 Q=0.288020 lam_E=0.53667
+angle  30 Q=0.220578 lam_E=0.46966
+angle   0 Q=0.125000 lam_E=0.35355
+conv 120 40 0.0001 Q=0.389767 lam_E=0.62431
+conv 160 40 1e-06 Q=0.389767 lam_E=0.62431
+conv 240 40 1e-09 Q=0.389767 lam_E=0.62431
+conv 240 80 1e-06 Q=0.389767 lam_E=0.62431

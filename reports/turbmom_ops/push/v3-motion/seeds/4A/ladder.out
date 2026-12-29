@@ -1,0 +1,15 @@
+r=1.3: finer copies 0.752  larger copies 2.108  needed 0.19
+r=1.6: finer copies 0.250  larger copies 0.988  needed 0.19
+r=1.9: finer copies 0.000  larger copies 0.623  needed 0.19
+r=2.5: finer copies 0.000  larger copies 0.343  needed 0.19
+r=3: finer copies 0.000  larger copies 0.227  needed 0.19
+int g dln y=0.947 -> ratio for mean sum 1: r=2.578
+sum of copies over one period: min 0.819 max 1.136
+read at y+=10: f=0.40  kappa=1/(y(1-f))=0.167
+read at y+=15: f=0.70  kappa=1/(y(1-f))=0.222
+read at y+=20: f=0.81  kappa=1/(y(1-f))=0.263
+read at y+=25: f=0.67  kappa=1/(y(1-f))=0.121
+read at y+=30: f=0.37  kappa=1/(y(1-f))=0.053
+peak f=0.79: kappa(limit)=0.238  kappa(finite Re_tau 268, S=1-20/268-f)=0.369
+peak f=0.81: kappa(limit)=0.263  kappa(finite Re_tau 268, S=1-20/268-f)=0.433
+peak f=0.83: kappa(limit)=0.294  kappa(finite Re_tau 268, S=1-20/268-f)=0.524
