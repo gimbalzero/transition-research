@@ -1,0 +1,10 @@
+# The edge of the possible (Ada, screen, unjudged)
+Lines: [lines.md](lines.md), written before the runs. Programs `edge`, `edge2` (same, for the nets left when the first run hit its time limit) beside `acc`, `nets` of rival 10; log: net, spread, time the table breaks, time an energy is negative, both at half step, then narrowest direction for strangers, for the true flow, and with a quarter of the draws.
+
+### Where averages of two, three and four become impossible (Ada, with the owner, 29 December 2026)
+**Question.** Energies go negative when fives are left out. Is that where the fault begins, and is the true flow near the edge there?
+**Reasoning.** Averages up to four fill one table: every product of {u_a, u_a u_b} with every other, scaled so that strangers give 1 in each direction. A real flow never has a negative direction. At a direction q that has shrunk to nothing, q = 0 always, so <q uuu> = 0: there, and only there, the fives are fixed.
+**Outcome.** 100 nets of six, no losses, from strangers (`push/edge-of-the-possible/`). The table becomes impossible in 85 nets, an energy in 47; the table goes first, at a fifth of the time (median 4.8 times earlier, never less than 1.7). In 38 nets the energies look healthy to the end and the averages are impossible all the same. At the moment the closed set breaks, the true flow's narrowest direction still has .25 of a stranger's freedom (median; quarter to three quarters .19 to .36; under .1 in 3 nets).
+**Label.** SCREEN, one hand, unjudged. By the line fixed before (.3 far, .1 near): open, nearer to "far".
+**What it taught.** (1) Negative energy is a late sign. The check on strong exchange should look at the whole table. (2) A rule that acts only at the edge steps in when the closed set is already wrong: at that point the true flow is mostly not there. (3) The narrow direction is one combination of swirls and products that has become nearly bound; what sets how far it narrows is the question left.
+**Not checked.** Losses, stirring, shear, real waves; which direction narrows; the time step of the table's crossing is one step coarse for the earliest nets (12%).
