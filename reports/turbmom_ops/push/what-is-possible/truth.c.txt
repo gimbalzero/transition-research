@@ -1,0 +1,21 @@
+/* truth Re theta h T seed start(0 smooth,1 disturbed): 256 copies, Heun with additive noise; prints s in eight stretches of the second half and first half */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include "nine.h"
+#define M 256
+static unsigned long long S[4][M];static double a[9][M],k1[9][M],b[9][M],k2[9][M],w[9][M];
+static inline unsigned long long rl(unsigned long long x,int k){return x<<k|x>>(64-k);}
+static void uni(double*o){for(int m=0;m<M;m++){unsigned long long r=S[0][m]+S[3][m],t=S[1][m]<<17;S[2][m]^=S[0][m];S[3][m]^=S[1][m];S[1][m]^=S[2][m];S[0][m]^=S[3][m];S[2][m]^=t;S[3][m]=rl(S[3][m],45);o[m]=(double)(long long)(r>>12)*0x1p-52;}}
+static void rhs(double x[9][M],double f[9][M],double nu){for(int i=0;i<9;i++){double v=nu*V0[i],g=i?0:nu*V0[0];for(int m=0;m<M;m++)f[i][m]=g-v*x[i][m];}
+ for(int t=0;t<NT0;t++){double*o=f[T0[t].i],*p=x[T0[t].j],*q=x[T0[t].k],c=T0[t].c;for(int m=0;m<M;m++)o[m]+=c*p[m]*q[m];}}
+int main(int c,char**v){double Re=atof(v[1]),th=atof(v[2]),h=atof(v[3]),T=atof(v[4]),nu=1/Re;unsigned long long z=atoi(v[5])*7919ULL+13;int st=atoi(v[6]);
+ for(int m=0;m<M;m++)for(int i=0;i<4;i++){z+=0x9e3779b97f4a7c15ULL;unsigned long long q=z;q=(q^q>>30)*0xbf58476d1ce4e5b9ULL;q=(q^q>>27)*0x94d049bb133111ebULL;S[i][m]=q^q>>31;}
+ double u[M],A[9];for(int i=0;i<9;i++){A[i]=sqrt(2*nu*V0[i]*th*h);uni(u);for(int m=0;m<M;m++)a[i][m]=st?(i?.4*(u[m]-.5):.4):(i?0:1);}
+ long N=T/h;double acc[16]={0},e[9]={0};long n[16]={0},ne=0;
+ for(long s=0;s<N;s++){rhs(a,k1,nu);
+  for(int i=0;i<9;i++){uni(u);double r3=A[i]*sqrt(3.);for(int m=0;m<M;m++)w[i][m]=u[m]<1./6?-r3:u[m]>5./6?r3:0;for(int m=0;m<M;m++)b[i][m]=a[i][m]+h*k1[i][m]+w[i][m];}
+  rhs(b,k2,nu);for(int i=0;i<9;i++)for(int m=0;m<M;m++)a[i][m]+=h/2*(k1[i][m]+k2[i][m])+w[i][m];
+  if(s%10==0){int q=s*16/N;double x=0;for(int m=0;m<M;m++)x+=1-a[0][m];acc[q]+=x/M;n[q]++;if(q>7){ne++;for(int i=0;i<9;i++)for(int m=0;m<M;m++)e[i]+=a[i][m]*a[i][m]/M;}}}
+ double mu=0,s2=0;for(int q=8;q<16;q++)mu+=acc[q]/n[q]/8;for(int q=8;q<16;q++){double d=acc[q]/n[q]-mu;s2+=d*d;}
+ printf("Re %g theta %g h %g T %g start %d | s %.5f +- %.5f | stretches 1-8:",Re,th,h,T,st,mu,sqrt(s2/7/8));for(int q=0;q<8;q++)printf(" %.4f",acc[q]/n[q]);printf(" | rms");for(int i=0;i<9;i++)printf(" %.4f",sqrt(e[i]/ne));printf("\n");}

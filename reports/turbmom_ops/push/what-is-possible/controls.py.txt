@@ -1,0 +1,18 @@
+from allow import *
+# 1a: swirl on swirl off (nine waves): s = 1-<a1> = 0 and <a4^2> = theta exactly
+F,B,Q,D=ninewave(100,1e-2,0.);sc=np.array([1.]+[.2]*8);p=Prob(F,B,Q,D,PAR9,2,sc);u=[0]*9;z=tuple(u);e=tuple([1]+[0]*8);q=tuple([0,0,0,2]+[0]*5)
+print('linear, s:',p.ends({z:1,e:-1},sc),' energy of wave 4 (exact .01):',p.ends({q:1},sc))
+# 2: stirred trio, losses 5 1 1, stirring 0 6 2, coupling -.3 1.3 -1, against draws
+c=np.array([-.3,1.3,-1]);Q=np.zeros((3,)*3)
+for i,j,k in ((0,1,2),(1,0,2),(2,0,1)):Q[i,j,k]=Q[i,k,j]=c[i]/2
+D=np.array([0,6.,2.]);l=np.array([5.,1,1]);r=np.random.default_rng(1);M=40000
+for h in (.01,.005):
+    x=np.zeros((M,3));acc=[];f=lambda x:np.stack([c[0]*x[:,1]*x[:,2],c[1]*x[:,0]*x[:,2],c[2]*x[:,0]*x[:,1]],1)-l*x
+    for i in range(int(14/h)):
+        w=r.normal(size=(M,3))*np.sqrt(2*D*h);k1=f(x);k2=f(x+h*k1+w);x=x+h/2*(k1+k2)+w
+        if i*h>6 and i%int(.2/h)==0:acc.append((x*x).mean(0))
+    a=np.array(acc);print('trio draws, step',h,a.mean(0).round(4),'+-',(a.std(0)/np.sqrt(len(a)/4)).round(4))
+sc=np.sqrt(a.mean(0))
+for deg in (2,4,6,8,10):
+    t=time.time();p=Prob(np.zeros(3),-np.diag(l),Q,D,[[1,-1,-1],[-1,1,-1]],deg,sc);o=[p.ends({tuple(2*(i==j) for j in range(3)):1},sc) for i in range(3)]
+    print('degree',deg,'unknown',p.m,'laws',p.rank,' '.join('[%.4f,%.4f | dual %.4f,%.4f]'%(a[0][0],a[1][0],a[0][1],a[1][1]) for a in o),'res %.0e'%max(max(v) for a in o for v in a[2]),'%.1fs'%(time.time()-t),flush=True)
