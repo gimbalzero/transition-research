@@ -2,6 +2,7 @@
 **Status (29 December 2026, late evening).** *Question now:* swirls that know of each other, or a gas plus a part that follows it: does either have a law with nothing put in? No encounter law exists yet. *Judged, twice* (`judge/push_v10_gas_of_swirls_derivation.md` on sections 2 to 4, `judge/push_v10_gas_of_swirls_section5_derivation.md` on section 5; both times the page as a whole was UNSOUND, its identities sound with limits; the page now uses the judges' wordings). *Holds:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* weak meetings = version 2; no sparse gas in shear; the split by origin is forced and empties the stirrers; crowded swirls lead to version 2's pairs; its memory fault is the glass fault. *Not new:* the flatness statement is Woodcock & Marusic's (2015). *Third judge:* 5f, formula right, my readings of it withdrawn. *Next:* a direct small test: do the equations make strangers know of each other, and does it take shear (`lines_strangers.md`).
 
 ## For Ada (newest first, UTC)
+- *29 December, later.* That test missed its own grid line twice (3.1%, then 2.45%, line 2%). Main run not started, line kept, cause being looked for.
 - *29 December, 15:39.* Small test running (`lines_strangers.md`): do independent swirls lose their independence under the exact equations, with and without shear? Its energy check failed on the first grid; grid and viscosity changed before any reading.
 
 ## 1. What is known

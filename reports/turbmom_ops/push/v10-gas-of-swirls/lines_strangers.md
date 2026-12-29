@@ -22,3 +22,6 @@ On 48³ points with nu = 0.01 the sheared case missed its energy balance by 5.4%
 ## Change 2 (29 December, before the main run)
 The check on F failed: between 64³ and 80³ the four draws moved by up to 3.1% (v, sheared) and 2.2% (w, unsheared); line 2%. Half the step moved them by 0.1%. **The main run goes to 80³ points, cut at 80/3; the check becomes 80³ against 96³, same line.** Nothing else changes. *Seen by now:* F at 5 T of these four draws, component by component (`strangers_check.log.txt`, 3.6 to 6.7). They play no part in the readings (other draws are used), and no line was touched after they were seen.
 If 80³ against 96³ fails as well, the main run isn't read.
+
+## Second grid check failed; main run not started (29 December)
+80³ against 96³: sheared within 0.8%; unsheared w moves by 2.45% (line 2%). By the sentence above the main run isn't read, so it isn't run. The line stays as it is. The way F is measured isn't the cause (own grid 6.5280, the same state on 160³ 6.5279). The cause is being looked for on the four check draws, one by one. No main draw has been made.
