@@ -1,0 +1,48 @@
+truth from 2 runs, steps and noise within 0.2% 
+both all R 32 draw 1 Theta 0.6F | miss % M=7..12: 7.3 6.91 3.87 4.26 2.12 3.01 | 11 to 12 moves 3.7% | worst wave 10 (F 1, loss 5) -3.0% | least energy 1.52 | all equal 41 | res 1e-07 47s
+truth from 2 runs, steps and noise within 0.2% 
+both all R 32 draw 1 Theta 1.0F | miss % M=7..12: 13 16.5 7.36 10.1 3.92 7.69 | 11 to 12 moves 10% | worst wave 10 (F 1, loss 5) -7.7% | least energy 1.4 | all equal 41 | res 1e-07 68s
+truth from 2 runs, steps and noise within 0.2% 
+both all R 32 draw 2 Theta 0.6F | miss % M=7..12: 7.42 6.2 3.95 3.46 2.18 2.47 | 11 to 12 moves 3.4% | worst wave 10 (F 1, loss 5) -2.5% | least energy 1.54 | all equal 41 | res 1e-07 49s
+truth from 2 runs, steps and noise within 0.2% 
+both all R 32 draw 2 Theta 1.0F | miss % M=7..12: 13.4 17.2 8.54 11 4.97 7.35 | 11 to 12 moves 12% | worst wave 8 (F 0, loss 1) -7.3% | least energy 1.43 | all equal 41 | res 1e-07 60s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 32 draw 3 Theta 0.6F | miss % M=7..12: 5.66 6.31 2.32 3.96 0.896 2.88 | 11 to 12 moves 2.8% | worst wave 6 (F 1, loss 1) -2.9% | least energy 1.54 | all equal 42 | res 1e-07 43s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 32 draw 3 Theta 1.0F | miss % M=7..12: 11.6 15.8 7.03 10.2 3.92 7.71 | 11 to 12 moves 10% | worst wave 6 (F 1, loss 1) -7.7% | least energy 1.44 | all equal 42 | res 1e-07 40s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 1 Theta 0.6F | miss % M=7..12: 6 3.68 2.77 1.87 1.43 1.48 | 11 to 12 moves 2.1% | worst wave 3 (F 0, loss 1) -1.5% | least energy 1.32 | all equal 71 | res 1e-07 33s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 1 Theta 1.0F | miss % M=7..12: 12.5 12.2 5.13 7.36 1.44 5.15 | 11 to 12 moves 6.4% | worst wave 6 (F 1, loss 1) -5.1% | least energy 1.27 | all equal 71 | res 1e-07 44s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 2 Theta 0.6F | miss % M=7..12: 4.52 3.09 1.56 1.65 0.711 1.25 | 11 to 12 moves 1.4% | worst wave 3 (F 0, loss 1) -1.3% | least energy 1.34 | all equal 70 | res 1e-07 34s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 2 Theta 1.0F | miss % M=7..12: 12.3 11.2 5.25 6.67 1.48 4.38 | 11 to 12 moves 5.8% | worst wave 6 (F 1, loss 1) -4.4% | least energy 1.25 | all equal 70 | res 1e-07 42s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 3 Theta 0.6F | miss % M=7..12: 3.76 3.32 0.794 2.16 0.922 1.73 | 11 to 12 moves 0.87% | worst wave 6 (F 1, loss 1) -1.7% | least energy 1.34 | all equal 69 | res 1e-07 32s
+truth from 2 runs, steps and noise within 0.3% 
+both all R 8 draw 3 Theta 1.0F | miss % M=7..12: 11.9 10.8 4.83 6.47 1.74 5.05 | 11 to 12 moves 5.3% | worst wave 6 (F 1, loss 1) -5.1% | least energy 1.31 | all equal 69 | res 1e-07 40s
+truth from 2 runs, steps and noise within 0.2% 
+both ring R 32 draw 1 Theta 0.6F | miss % M=7..12: 17 18.6 10.9 11.8 6.93 7.61 | 11 to 12 moves 14% | worst wave 3 (F 0, loss 1) -7.6% | least energy 0.927 | all equal 125 | res 1e-07 29s
+truth from 2 runs, steps and noise within 0.2% 
+both ring R 32 draw 1 Theta 1.0F | miss % M=7..12: 29.7 33.9 20.8 25.5 14.2 19.6 | 11 to 12 moves 30% | worst wave 3 (F 0, loss 1) -19.6% | least energy 0.818 | all equal 125 | res 1e-07 44s
+truth from 2 runs, steps and noise within 0.4% 
+both ring R 32 draw 2 Theta 0.6F | miss % M=7..12: 26.5 12.1 18.4 8.36 11.2 6.69 | 11 to 12 moves 13% | worst wave 8 (F 0, loss 1) -6.7% | least energy 0.373 | all equal 444 | res 1e-07 31s
+truth from 2 runs, steps and noise within 0.4% 
+both ring R 32 draw 2 Theta 1.0F | miss % M=7..12: 34 23 30.9 16.4 26.8 13 | 11 to 12 moves 25% | worst wave 8 (F 0, loss 1) -13.0% | least energy 0.326 | all equal 444 | res 1e-07 45s
+truth from 2 runs, steps and noise within 0.5% 
+both ring R 32 draw 3 Theta 0.6F | miss % M=7..12: 6.51 5.82 3.46 3 2.17 1.8 | 11 to 12 moves 3.5% | worst wave 3 (F 0, loss 1) -1.8% | least energy 1.03 | all equal 123 | res 1e-07 26s
+truth from 2 runs, steps and noise within 0.5% 
+both ring R 32 draw 3 Theta 1.0F | miss % M=7..12: 13.9 13.9 8.19 9.1 5.13 6.34 | 11 to 12 moves 9% | worst wave 6 (F 1, loss 1) -6.3% | least energy 1.03 | all equal 123 | res 1e-07 37s
+truth from 2 runs, steps and noise within 0.5% 
+both ring R 8 draw 1 Theta 0.6F | miss % M=7..12: 14.2 11.7 7.17 6.13 3.57 3.37 | 11 to 12 moves 6.7% | worst wave 3 (F 0, loss 1) -3.4% | least energy 0.863 | all equal 157 | res 1e-07 15s
+truth from 2 runs, steps and noise within 0.5% 
+both ring R 8 draw 1 Theta 1.0F | miss % M=7..12: 31.5 26.5 18.9 18.2 10.5 13 | 11 to 12 moves 21% | worst wave 3 (F 0, loss 1) -13.0% | least energy 0.806 | all equal 157 | res 1e-07 20s
+truth from 2 runs, steps and noise within 0.3% 
+both ring R 8 draw 2 Theta 0.6F | miss % M=7..12: 20.4 6.4 10.1 3.9 5.28 3.01 | 11 to 12 moves 5.4% | worst wave 8 (F 0, loss 1) -3.0% | least energy 0.306 | all equal 594 | res 1e-07 15s
+truth from 2 runs, steps and noise within 0.3% 
+both ring R 8 draw 2 Theta 1.0F | miss % M=7..12: 34.5 15 26.3 10.2 18.4 7.73 | 11 to 12 moves 16% | worst wave 8 (F 0, loss 1) -7.7% | least energy 0.282 | all equal 594 | res 1e-07 20s
+truth from 2 runs, steps and noise within 0.2% 
+both ring R 8 draw 3 Theta 0.6F | miss % M=7..12: 4.41 3.02 1.9 1.06 0.929 0.882 | 11 to 12 moves 1% | worst wave 2 (F 1, loss 1) +0.9% | least energy 0.969 | all equal 136 | res 1e-07 12s
+truth from 2 runs, steps and noise within 0.2% 
+both ring R 8 draw 3 Theta 1.0F | miss % M=7..12: 10.8 10.8 5.53 6.37 3.6 3.98 | 11 to 12 moves 6.2% | worst wave 6 (F 1, loss 1) -4.0% | least energy 0.964 | all equal 136 | res 1e-07 16s
