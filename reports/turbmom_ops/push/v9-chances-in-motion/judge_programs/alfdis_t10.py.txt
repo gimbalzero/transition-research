@@ -1,0 +1,15 @@
+from net import *
+import time,resource
+net=Net('S','holes',0,4.,'visc'); P={}
+for Mr in (8,10):
+    t=time.time();lad=Lad(net,Mr)
+    for f in (1.,):
+        m,res,it=solve(net,lad,f*1.0);R,Pi=averages(net,lad,m,f);P[Mr]=Pi
+        print('M',Mr,len(lad.A),'res %.0e it %d %.0fs GB %.1f'%(res,it,time.time()-t,resource.getrusage(0).ru_maxrss/1e6),flush=True)
+import pickle
+P9=pickle.load(open('ex_S_holes0_visc_R4_M9_1.pkl','rb'))[1]; P[9]=P9
+for a in (8,9):
+    w=[]
+    for t in net.tri:
+        nm=max(abs(P[10][(t,h)]) for h in t); w.append(max(abs(P[10][(t,h)]-P[a][(t,h)]) for h in t)/nm)
+    print('move %d to 10 per trio %%'%a,np.round(100*np.array(w),2))

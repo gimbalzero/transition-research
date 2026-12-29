@@ -1,0 +1,10 @@
+from cl import *
+import sys
+args=sys.argv[1:]
+shape,stir,i,Rn,loss,Mr,f=args[0],args[1],int(args[2]),float(args[3]),args[4],int(args[5]),float(args[6])
+net=Net(shape,stir,i,Rn,loss)
+Rm,Pie,nu,F=pickle.load(open('ex_%s_%s%d_%s_R%g_M%d_%g.pkl'%(shape,stir,i,loss,Rn,Mr,f),'rb'))
+print(shape,stir,i,loss,'R',Rn,'M',Mr)
+report(net,Rm,Pie)
+if len(args)>7:
+    print(' half step, twice range');report(net,Rm,Pie,dt_fac=.01,span=60.)

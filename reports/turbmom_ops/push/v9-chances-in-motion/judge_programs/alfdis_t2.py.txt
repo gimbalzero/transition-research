@@ -1,0 +1,18 @@
+from net import *
+import sys,pickle,resource
+shape,stir,i,R,loss=sys.argv[1],sys.argv[2],int(sys.argv[3]),float(sys.argv[4]),sys.argv[5]
+rungs=[int(a) for a in sys.argv[6].split(',')]
+net=Net(shape,stir,i,R,loss); old={}
+for Mr in rungs:
+    t=time.time();lad=Lad(net,Mr)
+    for f in (.6,1.):
+        sig=f*net.F.max();m,res,it=solve(net,lad,sig)
+        Rm,Pi=averages(net,lad,m,sig)
+        cnt=[t_ for t_ in net.tri if max(abs(Pi[(t_,h)]) for h in t_)>=.05*max(max(abs(Pi[(u,h)]) for h in u) for u in net.tri)]
+        def mv(P0): return max(max(abs(Pi[(t_,h)]-P0[(t_,h)]) for h in t_)/max(abs(Pi[(t_,h)]) for h in t_) for t_ in cnt)
+        print(shape,stir,i,loss,'R',R,'M',Mr,'ruler',f,'n',len(lad.A),'res %.0e it %d bud %.0e'%(res,it,budget(net,Rm,Pi)),'counted',len(cnt),
+          'move from prev rung %s'%('%.2f%%'%(100*mv(old[f])) if f in old else '-'),'ruler gap %s'%('%.2f%%'%(100*mv(old[.6, Mr])) if f==1. else ''),'%.0fs'%(time.time()-t),flush=True)
+        old[f]=Pi
+        if f==.6: old[.6,Mr]=Pi
+        pickle.dump((Rm,Pi,net.nu,net.F),open('ex_%s_%s%d_%s_R%g_M%d_%g.pkl'%(shape,stir,i,loss,R,Mr,f),'wb'))
+    print('  maxrss GB %.2f'%(resource.getrusage(0).ru_maxrss/1e6))

@@ -1,0 +1,129 @@
+import numpy as np, itertools, scipy.sparse as sp, scipy.sparse.linalg as sl, time
+V={'L':((0,0,0),(4,0,0),(1,4,0),(2,1,4)),'S':((0,0,0),(1,0,0),(1,2,0),(0,1,3))}
+E=list(itertools.combinations(range(4),2)); PAIR=[((0,1),(2,3)),((0,2),(1,3)),((0,3),(1,2))]
+class Net:
+    def __init__(s,shape,stir,i,R,loss='visc'):
+        v=np.array(V[shape],float); K=[v[b]-v[a] for a,b in E]
+        e=[]
+        for k in K:
+            a=np.array([0.,0,1]) if abs(k[2])/np.linalg.norm(k)<.9 else np.array([1.,0,0]); e1=np.cross(k,a);e1/=np.linalg.norm(e1);e.append([e1,np.cross(k,e1)/np.linalg.norm(k)])
+        s.K=K
+        F=np.ones(6)
+        for w in PAIR[i]: F[E.index(w)]=3. if stir=='uneven' else 0.
+        s.F=F
+        # signed waves 0..11 = (h,c); variables (h,c,a) = 4h+2c+a
+        kv=[K[h]*(1-2*c) for h in range(6) for c in (0,1)]; s.kv=kv
+        M={}  # M[w0][(w1,w2)] = 2x2x2 symmetric coupling B
+        for x in range(12):
+            for p in range(12):
+                for q in range(12):
+                    if np.abs(kv[p]+kv[q]-kv[x]).max()<1e-9:
+                        B=np.zeros((2,2,2),complex)
+                        for a in range(2):
+                            for b in range(2):
+                                for c in range(2):
+                                    ea,eb,ec=e[x//2][a],e[p//2][b],e[q//2][c]
+                                    B[a,b,c]=-1j*((kv[q]@eb)*(ea@ec)+(kv[p]@ec)*(ea@eb))
+                        M[(x,p,q)]=B
+        s.M=M
+        X=sum((abs(B)**2).sum()/4 for B in M.values())/12
+        k2=np.array([k@k for k in K])
+        prof=k2 if loss=='visc' else np.ones(6)
+        theta=(prof*F).sum()/prof.sum(); nubar0=prof.mean()
+        lam=np.sqrt(X*theta/R)/nubar0
+        s.nu=lam*prof; s.theta=theta; s.k2=k2
+        s.tri=sorted({tuple(sorted((x//2,p//2,q//2))) for x,p,q in M})
+def states(net,Mr):
+    mom=np.array([[ (net.K[v//4]*(1-2*((v//2)%2)))[j] for v in range(24)] for j in range(3)],int)
+    lev=[np.zeros((1,24),np.int8)]; last=np.array([0])
+    A=np.zeros((1,24),np.int8); last=np.zeros(1,int)
+    for m in range(1,Mr+1):
+        cnt=24-last; idx=np.repeat(np.arange(len(A)),cnt)
+        start=np.repeat(last,cnt); off=np.arange(len(idx))-np.repeat(np.cumsum(cnt)-cnt,cnt); var=start+off
+        A=A[idx]; A[np.arange(len(idx)),var]+=1; last=var
+        q=np.concatenate([(mom@A[i:i+500000].T.astype(np.int16)).astype(np.int16) for i in range(0,len(A),500000)],axis=1)
+        lev.append(A[np.abs(q).max(0)==0])
+        # prune states that cannot return to zero momentum
+        if m<Mr:
+            lim=np.abs(mom).max(1)*(Mr-m)
+            ok=(np.abs(q)<=lim[:,None]).all(0); A=A[ok]; last=last[ok]
+    return np.concatenate(lev)
+class Lad:
+    def __init__(s,net,Mr):
+        t=time.time()
+        A=states(net,Mr); s.A=A; s.rung=A.sum(1).astype(int)
+        r=np.random.default_rng(0).integers(1,2**62,24,dtype=np.uint64)*2+1; s.r=r
+        h=(A.astype(np.uint64)*r).sum(1); s.order=np.argsort(h); s.h=h; s.hs=h[s.order]
+    def find(s,keys):
+        j=np.searchsorted(s.hs,keys); j[j==len(s.hs)]=0
+        return np.where(s.hs[j]==keys,s.order[j],-1)
+    def build(s,net,sig):
+        A=s.A;h=s.h;r=s.r;n=len(A);rows=[];cols=[];val=[]
+        def add(i,keys,v):
+            j=s.find(keys);ok=j>=0;rows.append(i[ok]);cols.append(j[ok]);val.append(v[ok])
+        gam=np.array([net.nu[v//4] for v in range(24)])
+        allr=np.arange(n)
+        rows.append(allr);cols.append(allr);val.append(-(A@gam).astype(complex))
+        for hh in range(6):
+            for a in range(2):
+                u=4*hh+a;c=u+2
+                m=(A[:,u]>0)&(A[:,c]>0);i=allr[m]
+                add(i,h[m]-r[u]-r[c],(2*net.nu[hh]*(net.F[hh]-sig)*A[m,u].astype(float)*A[m,c]).astype(complex))
+        conj=lambda v:v^2
+        cp=[[] for _ in range(24)]
+        for (x,p,q),B in net.M.items():
+            for a in range(2):
+                for b in range(2):
+                    for c in range(2):
+                        z=B[a,b,c]/2   # sum over ordered p,q of B/2
+                        if abs(z)>1e-12:cp[2*x+a].append((2*p+b,2*q+c,z))
+        for v in range(24):
+            m=A[:,v]>0;i=allr[m];base=A[m];al=base[:,v].astype(float);bh=h[m]-r[v]
+            def cnt(var):return base[:,var].astype(float)-(var==v)
+            for w,x,z in cp[v]:
+                # u_w u_x H_base
+                for dx,fx,hx in ((None,np.ones(len(i)),bh+r[x]),('c',sig*cnt(conj(x)),bh-r[conj(x)])):
+                    cw=cnt(conj(w))+(0 if dx is None else -(conj(w)==conj(x)))
+                    if dx is None: cw=cnt(conj(w))+(1 if conj(w)==x else 0)
+                    k=fx!=0
+                    add(i[k],hx[k]+r[w],(al*z*fx)[k])
+                    k2=(fx!=0)&(cw>0)
+                    add(i[k2],hx[k2]-r[conj(w)],(al*z*fx*sig*cw)[k2])
+        return sp.csr_matrix((np.concatenate(val),(np.concatenate(rows),np.concatenate(cols))),shape=(n,n))
+def solve(net,lad,sig,x0=None,tol=1e-6,maxiter=40):
+    from math import lgamma
+    A=lad.A;n=len(A);L=lad.build(net,sig)
+    lg=np.array([lgamma(k+1) for k in range(20)])
+    scale=np.exp(.5*(lg[A.astype(int)].sum(1)+lad.rung*np.log(sig)))
+    z=int(np.where(lad.rung==0)[0][0]);keep=np.where(lad.rung>0)[0]
+    S=sp.diags(1/scale)
+    B=(S@L@sp.diags(scale)).tocsr()
+    Br=B[keep][:,keep];b=-B[keep][:,z].toarray().ravel()
+    d=-Br.diagonal(); d=np.sqrt(np.abs(d))
+    P=sp.diags(1/d);G=(P@Br@P).tocsr();its=[0]
+    def cb(_):its[0]+=1
+    y,info=sl.gmres(G,b/d,x0=None if x0 is None else x0,rtol=tol,restart=50,maxiter=maxiter,callback=cb,callback_type='pr_norm')
+    res=np.linalg.norm(G@y-b/d)/np.linalg.norm(b/d)
+    m=np.zeros(n,complex);m[z]=1;m[keep]=(y/d)*scale[keep]
+    return m,res,its[0]
+def moment(lad,m,vars_):
+    k=np.add.reduce(lad.r[list(vars_)]); j=lad.find(np.array([k],np.uint64))[0]; return m[j] if j>=0 else 0
+def averages(net,lad,m,sig):
+    R=np.zeros((6,2,2),complex)
+    for h in range(6):
+        for a in range(2):
+            for b in range(2):R[h,a,b]=moment(lad,m,[4*h+a,4*h+2+b])+(sig if a==b else 0)
+    Pi={}
+    for (x,p,q),B in net.M.items():
+        if x%2: continue
+        h=x//2; t=tuple(sorted((h,p//2,q//2)))
+        tot=0
+        for a in range(2):
+            for b in range(2):
+                for c in range(2):
+                    # <u_x,a^* u_p,b u_q,c> B/2 over ordered p,q
+                    tot+=B[a,b,c]/2*moment(lad,m,[4*h+2+a,2*p+b,2*q+c])
+        Pi[(t,h)]=Pi.get((t,h),0)+tot.real
+    return R,Pi
+def budget(net,R,Pi):
+    return max(abs(sum(v for (t,h),v in Pi.items() if h==w)-net.nu[w]*np.trace(R[w]).real+2*net.nu[w]*net.F[w]) for w in range(6))

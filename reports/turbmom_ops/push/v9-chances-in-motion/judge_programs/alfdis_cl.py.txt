@@ -1,0 +1,96 @@
+from net import *
+import sys,pickle,os
+VERB=int(os.environ.get("VERB","0"))
+def closure(net,R,dt_fac=.02,span=30.,mode='given',tol=1e-6,maxit=400,mix=.6):
+    nu=net.nu; rate=nu.max()
+    dt=dt_fac/rate; N=int(2**np.ceil(np.log2(span/nu.min()/dt))); half=N//2
+    w=2*np.pi*np.fft.fftfreq(N,dt); t=np.arange(N)*dt
+    I=np.eye(2)
+    g0=np.zeros((6,N,2,2),complex); c0=np.zeros((6,N,2,2),complex); G0w=np.zeros((6,N),complex)
+    for h in range(6):
+        e=np.exp(-nu[h]*t)*(np.arange(N)<half); e[0]=.5
+        g0[h]=e[:,None,None]*I
+    G=g0.copy()
+    C=np.zeros((6,N,2,2),complex)
+    ev=np.minimum(t,N*dt-t)
+    for h in range(6): C[h]=np.exp(-nu[h]*ev)[:,None,None]*R[h]
+    ks={}
+    for (x,p,q),B in net.M.items():
+        if x%2==0: ks.setdefault(x//2,[]).append((p,q,B))
+    def sig(X,v): return X[v//2] if v%2==0 else X[v//2].conj()
+    # B for k-equation and for p-response
+    wt=np.ones(N); wt[0]=.5; wt[half:]=0
+    Gfull=lambda: G
+    for it in range(maxit):
+        Gint=G.copy(); Gint[:,0]=I
+        K={};D=np.zeros((6,N,2,2),complex);Sg=np.zeros((6,N,2,2),complex)
+        terms={}
+        for h in range(6):
+            for p,q,B in ks[h]:
+                Bp=net.M[(p,2*h,q^1)]   # response of p to delta u_h, with u_{-q}
+                Gp=sig(Gint,p); Cq=sig(C,q); Cp=sig(C,p)
+                S=np.einsum('abc,nbd,nce,dfe->naf',B,Gp,Cq,Bp,optimize=True)
+                Dt=.5*np.einsum('abc,def,nbe,ncf->nad',B,B.conj(),Cp,Cq,optimize=True)
+                terms[(h,p,q)]=(S,Dt); Sg[h]+=S; D[h]+=Dt
+        Kw=np.fft.fft(Sg*wt[None,:,None,None],axis=1)*dt
+        Dw=np.fft.fft(D,axis=1)*dt
+        Gw=np.linalg.inv((1j*w[None,:]+nu[:,None])[:,:,None,None]*I-Kw)
+        fr=1/(1j*w[None,:]+nu[:,None])
+        Gn=np.fft.ifft(Gw-fr[:,:,None,None]*I,axis=1)/dt+g0
+        Gn[:,half:]=0
+        H=lambda M:np.conj(np.swapaxes(M,-1,-2))
+        CD=Gw@Dw@H(Gw)
+        base=CD.sum(1)/(N*dt)   # C_D(0)
+        Q=np.zeros((6,2,2),complex); Cn=np.zeros_like(C)
+        for h in range(6):
+            if mode=='given':
+                cols=[]
+                Es=[np.array([[1,0],[0,0]]),np.array([[0,0],[0,1]]),np.array([[0,1],[1,0]]),np.array([[0,-1j],[1j,0]])]
+                for Ei in Es:
+                    dC=(Gw[h]@Ei@H(Gw[h]) - (abs(fr[h])**2)[:,None,None]*Ei).sum(0)/(N*dt)+Ei/(2*nu[h])
+                    cols.append([dC[0,0].real,dC[1,1].real,dC[0,1].real,dC[0,1].imag])
+                tgt=R[h]-base[h]
+                co=np.linalg.solve(np.array(cols).T,[tgt[0,0].real,tgt[1,1].real,tgt[0,1].real,tgt[0,1].imag])
+                Q[h]=sum(c*Ei for c,Ei in zip(co,Es))
+            else: Q[h]=2*nu[h]*net.F[h]*I
+            S_=Gw[h]@Q[h]@H(Gw[h]) - (abs(fr[h])**2)[:,None,None]*Q[h]+CD[h]
+            Cn[h]=np.fft.ifft(S_,axis=0)/dt+np.exp(-nu[h]*ev)[:,None,None]*Q[h]/(2*nu[h])
+        err=max(abs(Cn[:,:half]-C[:,:half]).max(),abs(Gn[:,:half]-G[:,:half]).max())
+        G=(1-mix)*G+mix*Gn; C=(1-mix)*C+mix*Cn
+        if it%5==0 and VERB: print("    it",it,"err %.1e"%err,flush=True)
+        if not np.isfinite(err) or err>1e6: return None
+        if err<tol: break
+    # transfers
+    Pi={}
+    H=lambda M:np.conj(np.swapaxes(M,-1,-2))
+    Gint=G.copy();Gint[:,0]=I
+    for (h,p,q),(S,Dt) in terms.items():
+        tri=tuple(sorted((h,p//2,q//2)))
+        T=(S@H(C[h])+Dt@H(Gint[h]))
+        T=(T*wt[None:,None,None] if False else T*wt[:,None,None]).sum(0)*dt
+        Pi[(tri,h)]=Pi.get((tri,h),0)+np.trace(T).real
+    cmin=[]
+    for h in range(6):
+        Cw=Gw[h]@(Q[h]+Dw[h])@H(Gw[h]); ev_=np.linalg.eigvalsh((Cw+H(Cw))/2)
+        M_=Q[h]+Dw[h]; M_=(M_+H(M_))/2
+        cmin.append((ev_[:,0].min()/ev_[:,1].max(), ev_[:,0].min()/abs(np.trace(Cw,axis1=1,axis2=2)).max(), np.linalg.eigvalsh(Q[h]), float((np.linalg.eigvalsh(M_)[:,0]<0).mean())))
+    return Pi,Q,cmin,it,err
+def report(net,R,Pie,**kw):
+    out=closure(net,R,**kw)
+    if out is None: print('diverged');return
+    Pi,Q,cmin,it,err=out
+    for t in net.tri:
+        a=np.array([Pie[(t,h)] for h in t]); b=np.array([Pi[(t,h)] for h in t])
+        rho=a@b/(a@a); across=np.linalg.norm(b-rho*a)/np.linalg.norm(a)
+        print('  trio',t,'rho %.4f across %.4f'%(rho,across),'legs exact',a.round(4),'closure',b.round(4))
+    print('  iterations %d err %.0e'%(it,err))
+    for h in range(6):
+        T_ex=sum(v for (t,w),v in Pie.items() if w==h);T_cl=sum(v for (t,w),v in Pi.items() if w==h)
+        print('  wave',h,'F',net.F[h],'Q eig',cmin[h][2].round(5),'min C(w) eig/peak %.1e'%cmin[h][1],'trQ %.5f vs 4nuF+2(Pex-Pcl) %.5f'%(np.trace(Q[h]).real,4*net.nu[h]*net.F[h]+2*(T_ex-T_cl)))
+    return Pi
+if __name__=='__main__':
+    shape,stir,i,Rn,loss,Mr,f=sys.argv[1],sys.argv[2],int(sys.argv[3]),float(sys.argv[4]),sys.argv[5],int(sys.argv[6]),float(sys.argv[7])
+    net=Net(shape,stir,i,Rn,loss)
+    Rm,Pie,nu,F=pickle.load(open('ex_%s_%s%d_%s_R%g_M%d_%g.pkl'%(shape,stir,i,loss,Rn,Mr,f),'wb' if False else 'rb'))
+    print(shape,stir,i,loss,'R',Rn,'M',Mr)
+    report(net,Rm,Pie)

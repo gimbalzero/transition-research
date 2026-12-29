@@ -1,0 +1,35 @@
+# other way of holding the equal-time matrices: C(t)=G(t)R (no Q at all)
+from net import *
+import sys,pickle
+def run(shape,stir,i,Rn,loss,Mr,f):
+    net=Net(shape,stir,i,Rn,loss);R,Pie,nu,F=pickle.load(open('ex_%s_%s%d_%s_R%g_M%d_%g.pkl'%(shape,stir,i,loss,Rn,Mr,f),'rb'))
+    dt=.02/net.nu.max();n=int(25/net.nu.min()/dt);t=np.arange(n)*dt;I=np.eye(2)
+    N=int(2**np.ceil(np.log2(2*n)));w=2*np.pi*np.fft.fftfreq(N,dt);wt=np.ones(n);wt[0]=.5
+    G=np.zeros((6,n,2,2),complex)
+    for h in range(6):G[h]=np.exp(-net.nu[h]*t)[:,None,None]*I
+    sig=lambda X,v:X[v//2] if v%2==0 else X[v//2].conj()
+    for it in range(200):
+        C=G@R[:,None];Gn=np.zeros_like(G);S=np.zeros((6,n,2,2),complex);terms={}
+        for (x,p,q),B in net.M.items():
+            if x%2:continue
+            h=x//2;Bp=net.M[(p,x,q^1)]
+            s=np.einsum('abc,nbd,nce,dfe->naf',B,sig(G,p),sig(C,q),Bp,optimize=True)
+            D=.5*np.einsum('abc,def,nbe,ncf->nad',B,B.conj(),sig(C,p),sig(C,q),optimize=True)
+            S[h]+=s;terms[(h,p,q)]=(s,D)
+        for h in range(6):
+            Kw=np.fft.fft(S[h]*wt[:,None,None],N,axis=0)*dt
+            Gw=np.linalg.inv((1j*w+net.nu[h])[:,None,None]*I-Kw);fr=1/(1j*w+net.nu[h])
+            d=np.fft.ifft(Gw-fr[:,None,None]*I,axis=0)[:n]/dt
+            d-=d[0]
+            Gn[h]=d+np.exp(-net.nu[h]*t)[:,None,None]*I
+        err=abs(Gn-G).max();G=.4*G+.6*Gn
+        if err<1e-6:break
+    Pi={};H=lambda M:np.conj(np.swapaxes(M,-1,-2))
+    for (h,p,q),(s,D) in terms.items():
+        T=((s@H(C[h])+D@H(G[h]))*wt[:,None,None]).sum(0)*dt
+        k=(tuple(sorted((h,p//2,q//2))),h);Pi[k]=Pi.get(k,0)+np.trace(T).real
+    print(shape,stir,i,loss,'R',Rn,'C=GR: err %.0e it %d'%(err,it))
+    for tr in net.tri:
+        a=np.array([Pie[(tr,h)] for h in tr]);b=np.array([Pi[(tr,h)] for h in tr]);rho=a@b/(a@a)
+        print('  trio',tr,'rho %.4f across %.4f'%(rho,np.linalg.norm(b-rho*a)/np.linalg.norm(a)))
+run(sys.argv[1],sys.argv[2],int(sys.argv[3]),float(sys.argv[4]),sys.argv[5],int(sys.argv[6]),float(sys.argv[7]))

@@ -384,4 +384,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vilborg** | librarian: exact answers to a push, our record (version 9) | archive | | done |
 | **Ragnfrid** | judge: four waves at a time on hard cases, version 9 | neutral | | done: upheld with limits |
 | **Steinvor** | judge: gate of the examiner of memory, version 9 | neutral | | done: not ready |
-| **Alfdis** | judge: second gate of the examiner of memory, version 9 | neutral | | working |
+| **Alfdis** | judge: second gate of the examiner of memory, version 9 | neutral | | done: pass with changes |
