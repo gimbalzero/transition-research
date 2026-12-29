@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status (29 December):** steps 1 to 3 written; R1 done; R2 (settled state in shear, small net) running: S = 1 settled at base numbers with no average below zero, not yet a word, since half step, longer memory and larger net are still running (expected end: about two hours); one control replaced (lines.md).
+**Status, version 2.2 (29 December, 15:20 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *So far (screen, one hand, not judged):* yes at shear 1 on a small net; at shear 1/3 one check is open: the half-step run ended before it was settled and is being rerun (expected end about 16:15 UTC). *Failed:* no way of putting full answers in is forced (2.1); energy and stress are off by 3 to 16%. *Judged:* nothing on this page. *Next:* that rerun, then a judge, then the plan for one shear flow without walls.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -79,3 +79,43 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 
 ### 2.4 Is there a form without the gap?
 Kraichnan's pair equations written for the flow *as seen from one marked particle* contain (a) exactly, need no number, don't notice a uniform ride at any order, and have a real system behind them, so averages stay possible without a cap. That is known work (Belinicher and L'vov 1987, from memory, not looked up). **Price:** averages then depend on the distance from the marked particle, although the fluid's don't; which distance to believe is a choice again; each average carries two waves in place of one. I don't propose it here; it isn't Kaneda's theory. I name it because every gap in the table's middle rows closes there together.
+
+
+## 3. A settled state in shear, small net (R2; screen, one hand)
+Lines and numbers: `lines.md`. Every figure: `programs/logs/read_all.log`. Shear 1/3 and 1 are .4 and 1.1 of a swirl's lifetime.
+
+**Known answers**
+| | Result |
+|---|---|
+| Judged round-start program, sudden shear 1, 2, 4 | same lowest averages: -.00189, -.0054, -.0191 |
+| No exchange | energy .36% below my own linear integration, .09% at half the step |
+| No shear stays round | yes, stress 0 |
+| Weak exchange in shear, against draws | energy .990, stress 1.013: inside the line |
+| Exchange sum | 1e-11 of the energy or less |
+
+**Impossible averages: none in any settled state so far**
+| Shear | Base | Memory 1.5 times longer | Half step | Larger net | Settled |
+|---|---|---|---|---|---|
+| 0 | none | not run | not run | not run | yes |
+| 1/3 | none | none | none, **but not settled at t = 9** (5.3% a period); rerun to 15 under way | none | yes, but for the half step |
+| 1 | none | none | none | none | yes, all (half step: 1.0%) |
+
+So at shear 1 the line that stops the form isn't met. At 1/3 the line says "can't tell" until the rerun ends. The lowest averages belong to waves that have just come in, and are as small in the draws.
+**Shear 2 (added, no line, base numbers only):** below zero for a while *on the way* (t = 4.75 to 7), at worst -.0010 of the energy, in the longest streak; gone in the settled state. That agrees with the record: a sudden start is where it fails.
+
+**How far off** (form / draws; the draws' own error is .2 to .6% in energy, .6 to 1.9% in stress)
+| Shear, net | Energy | Stress | All averages off by |
+|---|---|---|---|
+| 0 | .972 | - | .06 |
+| 1/3 | .963 | .934 | .08 |
+| 1/3, larger net | .936 | .902 | .10 |
+| 1 | 1.069 | 1.110 | .19 |
+| 1, larger net | 1.089 | 1.160 | .35 |
+| 2 | 1.297 | 1.294 | .34 |
+
+- **Too little stress in weak shear, too much in stronger shear.** The miss doesn't shrink on the larger net; it grows.
+- **At shear 1 the longest streak carries it** (wave (0,0,1): u1² 23% too large, 42% on the larger net); waves that vary along the flow are within 5%.
+- **The shear's place in the memory hardly matters here.** At shear 1, bent swirls moving linearly change the energy by .3%, and so does leaving all scattered pieces out. So this miss isn't cured by choosing among the ways in 2.1; I read it as Kaneda's own step being off, as it already is without shear. That reading is not tested.
+- A definition does matter on so small a net: dropping partners that lead out of the net moves energy by 3 to 6% and stress by 8%. It lands nearer the draws at shear 1 and farther at 1/3. Nothing is chosen from that.
+
+**Not checked:** a second hand; time step of the draws (energy alone is kept to 1e-5); shear 0 and 2 beyond base numbers; nets larger than 17.5; any flow without stirring.
