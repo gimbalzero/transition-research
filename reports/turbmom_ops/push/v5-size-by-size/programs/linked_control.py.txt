@@ -4,7 +4,8 @@ h = os.path.dirname(os.path.abspath(__file__)) + '/'; v = lambda s: np.array(lis
 X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1.log.txt') if ' dt0.02 ' in l}
 P = {int(l.split()[0]): v(' '.join(l.split()[7:13])) for l in open(h + 'cut1_main.log.txt') if l.split()[1] == '1.0' and l.split()[6] == 'pairs'}
 O = {}; r = []
-for l in open(h + 'linked_O.log.txt'): a, e, *_ = l.split('|'); O.setdefault(int(a.split()[1]), {})[a.split()[3]] = v(e)
+for f in ('linked_O', 'linked_O_more'):      # nets 6 and 10 with 16 tables
+    for l in open(h + f + '.log.txt'): a, e, *_ = l.split('|'); O.setdefault(int(a.split()[1]), {})[a.split()[3]] = v(e)
 E3 = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5)]; mix = lambda w: sum(len({int(w[k]) == a for k in range(4) if a in E3[k]}) == 2 for a in range(6))
 for l in open(h + 'linked_T.log.txt'):
     a, e, se, *_ = l.split('|'); i = int(a.split()[1]); x = no(X[i]); g = np.median([no(q-X[i]) for w, q in O[i].items() if mix(w) == 2])/x; t = no(v(e)-X[i])/x; r.append((t, g, no(P[i]-X[i])/x))

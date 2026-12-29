@@ -4,10 +4,10 @@
  3  T miss 0.017 (s.e. 0.0042) | median of the 48 0.019 | ratio 0.90 | pairs 0.086
  4  T miss 0.035 (s.e. 0.0027) | median of the 48 0.035 | ratio 1.01 | pairs 0.100
  5  T miss 0.100 (s.e. 0.0029) | median of the 48 0.102 | ratio 0.98 | pairs 0.169
- 6  T miss 0.030 (s.e. 0.0062) | median of the 48 0.031 | ratio 0.95 | pairs 0.063
+ 6  T miss 0.030 (s.e. 0.0062) | median of the 48 0.032 | ratio 0.94 | pairs 0.063
  7  T miss 0.033 (s.e. 0.0022) | median of the 48 0.038 | ratio 0.88 | pairs 0.101
  8  T miss 0.025 (s.e. 0.0026) | median of the 48 0.026 | ratio 0.98 | pairs 0.092
  9  T miss 0.051 (s.e. 0.0029) | median of the 48 0.047 | ratio 1.08 | pairs 0.094
-10  T miss 0.037 (s.e. 0.0076) | median of the 48 0.037 | ratio 1.01 | pairs 0.047
+10  T miss 0.037 (s.e. 0.0076) | median of the 48 0.036 | ratio 1.02 | pairs 0.047
 11  T miss 0.040 (s.e. 0.0060) | median of the 48 0.039 | ratio 1.03 | pairs 0.081
 medians: T 0.034, the 48 0.036, pairs 0.097. ratio at most 1.25 on 12 of 12, above 2 on 0
