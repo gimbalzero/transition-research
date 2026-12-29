@@ -1,0 +1,18 @@
+I21 s=3: 1 solution(s) from 400 starts
+    E [0.8837 0.6124 0.3674] k [0.3674]
+I21 s=4: 0 solution(s) from 400 starts
+I312 s=3: 1 solution(s) from 400 starts
+    E [0.7398 0.4323 0.5187] k [-0.2594]
+I312 s=4: 0 solution(s) from 400 starts
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/wide_limit/forms.py.txt:8: RuntimeWarning: invalid value encountered in divide
+  TR,nu,F=nets(net); m=len(nu); nt=len(TR); E=np.exp(x[:m]); k=x[m:m+nt]; out=F-nu*E; r=F/E
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/wide_limit/forms.py.txt:12: RuntimeWarning: overflow encountered in scalar multiply
+  return np.r_[out,[sum(r[c[i]] for i in range(3))*k[t]-sum(a[i]*E[c[(i+1)%3]]*E[c[(i+2)%3]] for i in range(3)) for t,(c,a) in enumerate(TR)]]
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:527: RuntimeWarning: overflow encountered in dot
+  cost_new = 0.5 * np.dot(f_new, f_new)
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/wide_limit/forms.py.txt:8: RuntimeWarning: overflow encountered in exp
+  TR,nu,F=nets(net); m=len(nu); nt=len(TR); E=np.exp(x[:m]); k=x[m:m+nt]; out=F-nu*E; r=F/E
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/wide_limit/forms.py.txt:12: RuntimeWarning: invalid value encountered in scalar add
+  return np.r_[out,[sum(r[c[i]] for i in range(3))*k[t]-sum(a[i]*E[c[(i+1)%3]]*E[c[(i+2)%3]] for i in range(3)) for t,(c,a) in enumerate(TR)]]
+II s=3: 1 solution(s) from 400 starts
+    E [0.7602 2.1199 0.3028 0.9085 0.1817] k [0.4240 0.1817]

@@ -55,3 +55,23 @@ Classes of waves, all trios between three classes with random couplings (rings t
 | below 0.03 | my reading is wrong somewhere: back to paper, nothing sent |
 | Net I: (3)-(4) not nearer to the exact energies than (2) | rung four gains nothing even where stirring is in reach |
 A closeness in Net I supports nothing by itself. Both forms' *solutions* are reported as found, with "none found" where it is so.
+
+## 7. What came out (`draws.log.txt`, `forms.log.txt`, `follow.log.txt`)
+**Net II, the line that decides:** the sum that s = 3 forces to zero is **0.61** of its terms' sizes in the exact draws (0.612 and 0.606 at class size 10 with two steps, 0.614 at 20). Line 0.1. **s = 3 is out there.** Its solution: class 4 at 0.91, exact 0.49; class 2 at 2.12, exact 1.65; class 1 at 0.76, exact 1.67.
+**Net I, only class 1 stirred, energies**
+| | classes 1, 2, 3 for g ~ (-2,1,1) | for (3,-1,-2) |
+|---|---|---|
+| exact, class size 20 | 1.48, 0.466, 0.279 | 1.24, 0.351, 0.421 |
+| s = 3 | 0.88, 0.61, 0.37 | 0.74, 0.43, 0.52 |
+| s = 4 | **none with 2 and 3 alive** (400 starts) | **none** |
+
+*Where s = 4 goes* (followed step by step, `follow.py.txt`; not in the lines, added when no solution was found): with classes 2 and 3 stirred at 0.2 it has a solution at every strength of exchange. As that stirring is taken away, their energies go to **zero**: 0.73, 0.53, 0.19, 0.045, 0.002. *Why, by (4):* as a wave loses its stirring its clock stops, the births' time grows without end, and the loss they make in (3) with it. Partners then end a trio's memory at once instead of never.
+**By the line: rung four isn't nearer to the exact energies than (2); it has no living state at all where waves are unstirred.**
+**Controls.** Energy balance within 2%: met. Half the step within 1%: **not met by the letter**; at class size 10 the two steps differ by 1 to 4% in single energies, 1 to 3 standard errors, so scatter; the deciding number moves by 1%. Class sizes 10 and 20 differ by 1 to 4%.
+
+## 8. Answer
+1. **s = 3:** a trio's memory is ended by its own losses less what it is fed, i.e. stirring over energy; its partners never end it. **By the brief's line this stops it.**
+2. **s = 4:** partners do end it, but by a clock that is stirring over energy again. Waves that nothing stirs can't live. A fluid between walls has no stirring at all.
+3. *Expected, not shown:* the same at every s, one rung further. The likeliest state always takes the last average it doesn't follow as if new pushes from partners were growth of what is there, because one instant can't tell the two apart.
+**The assumption that broke:** "waves have no ties beyond those carried by groups of s", in the wide limit, for the ties through which partners make a trio forget. *Not touched:* small nets, where few partners act and s is near n; rings; nets where every wave is stirred.
+**Choices of mine:** trees only; Gaussian single waves at leading order; lowest average of each group in place of its whole law; random couplings, classes, losses. The first is the one to attack.

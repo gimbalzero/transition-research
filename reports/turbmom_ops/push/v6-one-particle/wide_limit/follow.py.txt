@@ -1,0 +1,22 @@
+"""(2) and (3)-(4) followed in two legs: couplings times q from 0 to 1 with F=(1,f,f), f=.2; then f from .2 to 0. Class nets I. Needs forms.py.txt as forms_mod.py on the path."""
+import numpy as np, forms_mod as f
+from scipy.optimize import fsolve
+base=f.nets
+for net in ('I21','I312'):
+    for s in (3,4):
+        TR,nu,F=base(net)
+        def go(x,p,p1,setp,tag):
+            sgn=np.sign(p1-p); dp=.005; rows=[(p,*np.exp(x[:3]),x[3])]
+            while abs(p1-p)>1e-12 and dp>1e-7:
+                p2=p+sgn*min(dp,abs(p1-p)); setp(p2); z,info,ok,_=fsolve(f.res,x,args=(net,s),full_output=True,xtol=1e-13)
+                if abs(z-x).max()<.1 and abs(info['fvec']).max()<1e-9: p=p2; x=z; dp=min(.005,dp*1.5); rows.append((p,*np.exp(x[:3]),x[3]))
+                else: dp/=2
+            print(f"{net} s={s} {tag}: reached {p:.5f}"); R=np.array(rows)
+            for i in np.unique(np.linspace(0,len(R)-1,6).astype(int)): print('     %.4f  E %.4f %.4f %.4f  k %.4f'%tuple(R[i]))
+            return x,abs(p1-p)<1e-9
+        def setq(q): f.nets=lambda n_:([(c,tuple(q*np.array(a))) for c,a in TR],nu,np.array([1,.2,.2]))
+        def setf(h): f.nets=lambda n_:(TR,nu,np.array([1,h,h]))
+        x=np.r_[np.log(np.array([1,.2,.2])/nu),0,np.zeros(3 if s==4 else 0)]
+        x,ok=go(x,0.,1.,setq,'exchange 0 -> 1, f=.2')
+        if ok: go(x,.2,0.,setf,'f .2 -> 0')
+        f.nets=base

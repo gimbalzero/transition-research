@@ -400,3 +400,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hallgerd** | version 6: the page of one-line tests | judge | neutral | done: unsound as a filter; wordings given |
 | **Sigfrid** | version 6: the page on parting copies | judge | neutral | done: unsound; corrected |
 | **Ulfhild** | version 6: second edition of the one-line tests | judge | neutral | done: open after nine changes, made |
+| **Steinunn** | version 6 for 8 and 9: wide limit of the likeliest state given small groups | judge | neutral | at work |

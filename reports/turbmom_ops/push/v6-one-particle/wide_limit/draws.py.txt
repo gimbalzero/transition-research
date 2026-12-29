@@ -1,0 +1,25 @@
+"""Exact draws for page.md, section 6. Use: net(I21|I312|II) n dt T seed batch"""
+import sys, numpy as np
+net,n,dt,T,seed,B = sys.argv[1],int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6])
+TR = {'I21':[((0,1,2),(-2,1,1))],'I312':[((0,1,2),(3,-1,-2))],'II':[((0,1,2),(-2,1,1)),((2,3,4),(-2,1,1))]}[net]
+nu = np.array([.2,.2,.2,.2,1.]) if net=='II' else np.array([.3,.6,1.]); m=len(nu); F=np.zeros(m); F[0]=1.
+rg=np.random.default_rng([11,n,TR.__len__()]); rng=np.random.default_rng([seed,n])      # same couplings for every dt
+G=[rg.normal(size=(n,n,n))/n for _ in TR]; G=[g/np.sqrt((g**2).mean())/n for g in G]
+GG=[[g.reshape(n,n*n), g.transpose(1,0,2).reshape(n,n*n), g.transpose(2,0,1).reshape(n,n*n)] for g in G]
+def rhs(u):
+    d=-nu[:,None,None]*u; D=np.zeros_like(u)
+    for (c,a),g in zip(TR,GG):
+        for i in range(3):
+            j,k=[x for x in range(3) if x!=i]
+            D[c[i]]+=a[i]*(g[i]@(u[c[j]][:,None,:]*u[c[k]][None,:,:]).reshape(n*n,B))
+    return d+D, D
+u=rng.normal(size=(m,n,B)); sp=int(.25*T/dt); N=int(T/dt); acc=[]; every=max(1,int(.1/dt)); s=np.sqrt(2*F*dt)[:,None,None]
+for it in range(N):
+    if it>=sp and it%every==0: D=rhs(u)[1]; acc.append(np.r_[(u**2).mean((1,2)),(u*D).mean((1,2))])
+    k1=rhs(u)[0]; k2=rhs(u+dt/2*k1)[0]; k3=rhs(u+dt/2*k2)[0]; k4=rhs(u+dt*k3)[0]; u=u+dt/6*(k1+2*k2+2*k3+k4)
+    u[0]+=s[0]*rng.normal(size=(n,B))
+A=np.array(acc); bl=np.array([x.mean(0) for x in np.array_split(A,8)]); M=A.mean(0); se=bl.std(0,ddof=1)/8**.5; E,Tr=M[:m],M[m:]
+f=lambda x:np.array2string(x,precision=4,floatmode='fixed')
+print(f"{net} n={n} dt={dt} T={T} B={B}: E {f(E)} +- {f(se[:m])}\n   fed by trios {f(Tr)}; balance nu E - F - T: {f(nu*E-F-Tr)}")
+if net=='II':
+    t=np.array([-2*E[3]*E[4],E[2]*E[4],E[2]*E[3]]); print(f"   forced-rest sum over sizes, trio (3,4,5): {t.sum()/abs(t).sum():+.3f}")
