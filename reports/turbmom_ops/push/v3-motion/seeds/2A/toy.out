@@ -1,0 +1,19 @@
+1. PULLED chain p=0.4 q=1.6: speed zero expected at d=2sqrt(pq)=1.6; neutral-uniform (no carrying) at d=p+q=2
+   d=1.20  v*=+0.476 (gamma=0.986)   marched front speed +0.438
+   d=1.40  v*=+0.258 (gamma=0.854)   marched front speed +0.215
+   d=1.60  v*=+0.000 (gamma=0.693)   marched front speed -0.057
+   d=1.80  v*=-0.341 (gamma=0.482)   marched front speed -0.437
+2. FINITE ladder of N rungs: largest growth zero needs d_N = 2sqrt(pq)cos(pi/(N+1))
+   N= 3  d_N/d_inf: plain ends 0.7071 (cos 0.7071)   wall rung +0.5: 0.8105   +1.5: 1.1920
+   N= 5  d_N/d_inf: plain ends 0.8660 (cos 0.8660)   wall rung +0.5: 0.9078   +1.5: 1.2033
+   N= 8  d_N/d_inf: plain ends 0.9397 (cos 0.9397)   wall rung +0.5: 0.9550   +1.5: 1.2041
+   N=16  d_N/d_inf: plain ends 0.9830 (cos 0.9830)   wall rung +0.5: 0.9857   +1.5: 1.2042
+   N=64  d_N/d_inf: plain ends 0.9988 (cos 0.9988)   wall rung +0.5: 0.9989   +1.5: 1.2042
+3. PUSHED chain (needs finite amplitude to spread): a'=D(a_{n+1}-2a_n+a_{n-1})+a(a-al)(1-a)
+   D=1: al=0.1 v=+0.5001; al=0.3 v=+0.2793; al=0.4 v=+0.1396; al=0.5 v=+0.0000; al=0.6 v=-0.1396; al=0.7 v=-0.2793
+   D=0.05: al=0.1 v=+0.1106; al=0.3 v=+0.0384; al=0.4 v=+0.0000; al=0.5 v=+0.0000; al=0.6 v=-0.0000; al=0.7 v=-0.0384
+4. Slope from the toy if drain d=d0*c (c = yU'/u*), p=P*A, q=Q*A: kappa=1/c
+   P=0.4 Q=1.6  kappa pulled=0.625   kappa neutral=0.500
+   P=0.2 Q=1.8  kappa pulled=0.833   kappa neutral=0.500
+   P=1.0 Q=1.0  kappa pulled=0.500   kappa neutral=0.500
+   P=0.1 Q=0.3  kappa pulled=2.887   kappa neutral=2.500

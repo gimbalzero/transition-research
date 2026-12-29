@@ -1,0 +1,1 @@
+**PARKED by its grower** (missing: a two-way coupling between heights that follows from the equations). Card 2A with 1B, stored as handed in by Leofrun, 29 December 2026; untested. The toy was repeated by Ealhswith, same output.

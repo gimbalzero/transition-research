@@ -21,4 +21,9 @@
 ## Second set of growers: chosen by one question
 The question all four failed: *does the object know its distance from the wall, so that the slope is an output?* It was found from the cards, not from how near any came to data. In the bank it is met on paper by **4A with 3A** (one motion standing on the wall, in the sheared layer it helps to make) and by **2A with 1B** (a lineage that repeats in the logarithm of the height). Both go to growers now.
 
+**2A with 1B is back: [card](2A/card.md), parked by its grower, Leofrun.** I was wrong that it meets the question on paper: the repeat in the logarithm of the height is assumed there, not found. Its use (one hand, unjudged):
+- *A steady parent that repeats under stretching can't pass its shear on to daughters.* On a logarithmic mean, stretching must come with a change of speed; a steady pattern that keeps both is even along the stream; then small motions about it keep their wave along the stream, so no daughter is shorter than its parent, and for waves without variation along the stream the shear drops out of every growth rate. The first step is the judged narrow part of [stretch_and_repeat.md](../stretch_and_repeat.md); the rest is new.
+- *A family that hands on in one direction only has no zero speed.* It takes handing up and handing down, and nobody has derived that pair.
+- What is left per height, a streak whose ripples are just neutral, leaves its width free.
+
 **A piece in a mean that bends** (my own thought, page.md, "For Ada") is no shortcut, on paper: the length of the bend, U'/|U''|, *is* the height y in a logarithmic layer. The piece must be as large as its own distance from the wall, its top and bottom have no condition the equations give, and its fine motion grows with y+. It fails the first condition of the ruling (no choice left). Parked.
