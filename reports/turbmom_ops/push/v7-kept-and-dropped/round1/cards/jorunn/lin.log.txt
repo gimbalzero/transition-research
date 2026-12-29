@@ -1,0 +1,10 @@
+Y 0.6 march of (g,s) vs march of the map: rel diff 2.1e-11 cond(G) 2.9e+01
+Y 1.0 march of (g,s) vs march of the map: rel diff 2.6e-11 cond(G) 3.8e+01
+Y 1.5 march of (g,s) vs march of the map: rel diff 1.8e-11 cond(G) 8.8e+01
+lowest power eigenvalue of the linear map (negative = the fluid below can give back energy)
+nu 0.2 S 0.0 min 0.1401 at (Y,kx,kz,om) (2.0, 0.25, 0.5, np.float64(-0.05))
+nu 0.2 S 1.0 min 0.0501 at (Y,kx,kz,om) (2.0, 0.25, 0.5, np.float64(0.25))
+nu 0.05 S 0.0 min 0.0398 at (Y,kx,kz,om) (2.0, 0.5, 0.5, np.float64(0.0))
+nu 0.05 S 1.0 min -0.1395 at (Y,kx,kz,om) (2.0, 0.25, 0.5, np.float64(0.25))
+nu 0.02 S 0.0 min 0.0159 at (Y,kx,kz,om) (2.0, 0.5, 0.5, np.float64(0.0))
+nu 0.02 S 1.0 min -0.1870 at (Y,kx,kz,om) (2.0, 0.5, 0.5, np.float64(0.5))

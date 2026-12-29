@@ -1,0 +1,30 @@
+# Made-up 1-variable layer: steady u u' = nu u'', u(0)=0, u(Y)=g, nu=Y=1. Exact map s(g)=u'(Y); ladder = its power series.
+import numpy as np
+from math import factorial
+# map equation (imbedding): dZ/dY + (dZ/dg) Z = g Z ; rungs Z = sum z_n g^n / Y^?  (z_1=1/Y)
+N=40
+# by scaling Z = (1/Y^2) F(gY):  -2F + G F' + F' F = G F,  F = sum f_n G^n, f_1=1
+f=np.zeros(N+1); f[1]=1.0
+for n in range(2,N+1):
+    rhs=f[n-1]                              # G F
+    conv=sum((k*f[k])*f[n+1-k] for k in range(2,n))   # F' F, inner terms
+    # linear terms in f_n: -2 f_n + n f_n + (f_n' * f_1 G) + (f_1' * f_n) = (n-2+n+1) f_n
+    f[n]=(rhs-conv)/(2*n-1)
+print("f1..f6",f[1:7])
+def exact(g):
+    lo,hi=0,np.pi-1e-12
+    for _ in range(200):
+        k=(lo+hi)/2
+        if k*np.tan(k/2)<g: lo=k
+        else: hi=k
+    return (g*g+k*k)/2
+for g in (0.5,1,2,3,4,5,6,8):
+    e=exact(g); tr=[sum(f[n]*g**n for n in range(1,m+1)) for m in (3,9,21,39)]
+    print("g",g,"exact %.6f"%e,"rel error at orders 3,9,21,39:",["%.1e"%abs(t/e-1) for t in tr], "power g*s trunc3 %.3f"%(g*tr[0]))
+for g in (-2.0,-4.0,-6.0):
+    tr=[sum(f[n]*g**n for n in range(1,m+1)) for m in (2,3,4)]
+    print("g",g,"power g*s truncated at 2,3,4:",["%.2f"%(g*t) for t in tr],"(exact power is >=0)")
+# radius: branch point where dg/dk=0, sin k + k = 0
+z=4.2+2.25j
+for _ in range(60): z-= (np.sin(z)+z)/(np.cos(z)+1)
+print("root",z,"radius |g|Y/nu",abs(z*np.tan(z/2)))

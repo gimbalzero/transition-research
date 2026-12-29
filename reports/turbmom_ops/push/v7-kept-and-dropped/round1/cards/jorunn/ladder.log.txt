@@ -1,0 +1,14 @@
+f1..f6 [ 1.00000000e+00  3.33333333e-01  2.22222222e-02 -2.11640212e-03
+  7.05467372e-05  2.13777992e-05]
+g 0.5 exact 0.585981 rel error at orders 3,9,21,39: ['2.2e-04', '2.6e-11', '4.4e-16', '4.4e-16'] power g*s trunc3 0.293
+g 1 exact 1.353526 rel error at orders 3,9,21,39: ['1.5e-03', '1.1e-08', '2.2e-16', '2.2e-16'] power g*s trunc3 1.356
+g 2 exact 3.480348 rel error at orders 3,9,21,39: ['8.8e-03', '3.6e-06', '8.7e-12', '1.1e-16'] power g*s trunc3 7.022
+g 3 exact 6.453239 rel error at orders 3,9,21,39: ['2.3e-02', '9.4e-05', '3.3e-08', '3.3e-13'] power g*s trunc3 19.800
+g 4 exact 10.319315 rel error at orders 3,9,21,39: ['4.2e-02', '8.9e-04', '1.1e-05', '2.0e-08'] power g*s trunc3 43.022
+g 5 exact 15.109364 rel error at orders 3,9,21,39: ['6.6e-02', '4.9e-03', '9.4e-04', '1.0e-04'] power g*s trunc3 80.556
+g 6 exact 20.843916 rel error at orders 3,9,21,39: ['9.4e-02', '1.9e-02', '3.5e-02', '1.0e-01'] power g*s trunc3 136.800
+g 8 exact 35.198384 rel error at orders 3,9,21,39: ['1.6e-01', '1.6e-01', '1.0e+01', '5.5e+03'] power g*s trunc3 325.689
+g -2.0 power g*s truncated at 2,3,4: ['1.33', '1.69', '1.76'] (exact power is >=0)
+g -4.0 power g*s truncated at 2,3,4: ['-5.33', '0.36', '2.52'] (exact power is >=0)
+g -6.0 power g*s truncated at 2,3,4: ['-36.00', '-7.20', '9.26'] (exact power is >=0)
+root (4.212392230490661+2.2507286116018608j) radius |g|Y/nu 5.279409529970555
