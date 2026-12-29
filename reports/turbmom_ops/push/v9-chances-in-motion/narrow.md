@@ -1,5 +1,12 @@
 # Does the narrow ladder reach the truth? (Oddny, 29 December 2026)
-**SCREEN, one hand, with a judge.** Lines: [narrow_lines.md](narrow_lines.md), pushed at 0c33d5f before the program. `narrow.py.txt`; `narrow.log.txt` (72 cuts, all count); truths `narrow_truth.log.txt`. *Four of the twelve truths (14/32/22, 14/8/21, 14/8/22, 20/32/22 as n/R/seed) were noisier than 1% at 6000 paths and were redone with 16000; the first set is kept.* Control: at n = 10 the old program's numbers to 2e-8 (`narrow_check`).
+**JUDGED: UPHELD WITH LIMITS (Gyda, [report](../../judge/v9_narrow_ladder_audit.md), whose wordings bind). The verdict stands: can't tell at R = 8 and at R = 32.**
+- **May be said.** On these two *nested* ring families, windows of 6 at rungs 11 and 12 are .9 to 5.5% from random-path energies at R = 8 and 4.4 to 11.1% at R = 32 on the 1 F ruler, against 41 to 85% for "all equal". Numbers near 1% are at the truth's own noise. At k = 6 the miss was still changing at the last rungs.
+- **Wrong here: "R = 8 missed by half a point".** It failed twice: *four* cells above 5% (n = 10 at M = 12, 14 at 11 and 12, 20 at 11; one wave of the first draw), and the lines' growth condition, which I overlooked: second draw, M = 12, .9 to 3.0 is 2.1 points where 1.5 was allowed.
+- **Wrong here: "each length is a new draw".** The program takes the couplings trio by trio from one seed, so the rings of 14 and 20 *contain* the ring of 10 but for the seam. They aren't three tests, and the change with length isn't luck. (The same holds for the rings in [local.md](local.md).)
+- **Struck: "part of what is left is rungs not yet taken".** A miss that falls from rung to rung doesn't show that. *The judge took the ring of 10 further (screen-grade):* k = 4 settles about 7% off at R = 8 and about 14% off at R = 32 in the second draw, and k = 5 seems to head for about 3.4% there. **Too narrow a window settles to a wrong answer.** Where k = 6 ends isn't known.
+- In the first draw at M = 11, k = 4 is nearer than k = 6 at both R.
+
+**SCREEN.** Lines: [narrow_lines.md](narrow_lines.md), pushed at 0c33d5f before the program. `narrow.py.txt`; `narrow.log.txt` (72 cuts, all count); truths `narrow_truth.log.txt`. *Four of the twelve truths (14/32/22, 14/8/21, 14/8/22, 20/32/22 as n/R/seed) were noisier than 1% at 6000 paths and were redone with 16000; the first set is kept.* Control: at n = 10 the old program's numbers to 2e-8 (`narrow_check`).
 
 **By the lines: can't tell, at R = 8 and at R = 32.** No other row applies.
 - *R = 8 misses "reaches the truth" narrowly:* 5.45% at n = 10, M = 12, and at n = 20, M = 11, first draw, where the line is 5%. The line stays.
