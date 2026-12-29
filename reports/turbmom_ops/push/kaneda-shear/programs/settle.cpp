@@ -58,6 +58,8 @@ int main(int c,char**v){
         M3 b=way==1?G3(s->GL.data(),r):G3(Gi,r),a=way==1?G3(s->N0.data(),r):G3(AT(s->G,9,i-1,0),r);     // N0 doubles as the old linear row when way==1 (set in the step)
         for(int p=0;p<3;p++){for(int q=0;q<3;q++)s->J[(3*p+q)*P+x]=s->J0[(3*p+q)*P+x]+dt/2*(a[3*q+p]+b[3*q+p]);s->J[(9+p)*P+x]=s->J0[(9+p)*P+x]+dt/2*((i-1)*dt*a[3+p]+t*b[3+p]);}}
     }};
+  // BAL set: balance of the longest streak (0,0,1), u2² (and u1u2, u1²) in parts, mean over the last shear period: gain, part of the loss that goes with C_k(.,1), with C_k(.,2). Changes nothing else.
+  bool bal=getenv("BAL");double bb[3][3]={{0}},bR[4]={0};int bn=0,bfrom=1<<30;
   vector<vector<double>> GLold;
   auto rates=[&](int i){ int s0=max(0,i-J); double t=i*dt; vector<int> kk;for(size_t u=0;u<sl.size();u++)if(sl[u]&&sl[u]->live)kk.push_back(u);
     vector<pair<int,L3>> ps;for(size_t u=0;u<sl.size();u++)if(sl[u]){ps.push_back({(int)u,sl[u]->n});ps.push_back({(int)u,neg(sl[u]->n)});}
@@ -106,7 +108,9 @@ int main(int c,char**v){
       if(way!=3)for(auto&pp:ps){Slot*p=sl[pp.first];if(!p->live)continue;L3 np=pp.second,nq={n[0]-np[0],n[1]-np[1],n[2]-np[2]};int uq=find(nq);if(uq<0||!sl[uq]->live)continue;Slot*q=sl[uq];
         for(int r=max(max(bk,p->b),q->b);r<=i;r++){double w=(r==s0||r==i)?dt/2:dt,tr=r*dt;V3 kr=wave(n,tr),pr=wave(np,tr);M3 Cp=G3(AT(p->C,9,i,0),r),Cq=G3(AT(q->C,9,i,0),r),Gp=G3(AT(p->G,9,i,0),r),Ck=G3(AT(s->C,9,i,0),r),Gk=G3(AT(s->G,9,i,0),r);
           V3 qk=mtv(Cq,k),pk=mtv(Cp,k);M3 g=Z9;add(g,dot(qk,kr),Cp);out(g,1,mv(Cp,kr),qk);out(g,1,mv(Cq,kr),pk);add(g,dot(pk,kr),Cq);add(Xa,.5*w,mulT(g,Gk));
-          V3 cp=mv(Cq,pr),ck=mv(Ck,pr);M3 l=mulT(Gp,Ck);V3 kl=mtv(l,k);M3 o=Z9;add(o,dot(k,cp),l);out(o,1,cp,kl);V3 a=mv(Gp,qk),b=mv(Cq,mtv(Gp,k));for(int e=0;e<3;e++)a[e]+=b[e];out(o,1,a,ck);add(Xa,-w,o);}}
+          V3 cp=mv(Cq,pr),ck=mv(Ck,pr);M3 l=mulT(Gp,Ck);V3 kl=mtv(l,k);M3 o=Z9;add(o,dot(k,cp),l);out(o,1,cp,kl);V3 a=mv(Gp,qk),b=mv(Cq,mtv(Gp,k));for(int e=0;e<3;e++)a[e]+=b[e];out(o,1,a,ck);add(Xa,-w,o);
+          if(bal&&i>=bfrom&&n[0]==0&&n[1]==0&&n[2]==1){const int ij[3][2]={{1,1},{0,1},{0,0}};M3 gg=mulT(g,Gk);for(int z=0;z<3;z++){int a=ij[z][0],b=ij[z][1];bb[z][0]+=.5*w*(gg[3*a+b]+gg[3*b+a]);
+              for(int j=0;j<2;j++){auto part=[&](int a,int b){double c=Ck[3*b+j],kg=k[0]*Gp[j]+k[1]*Gp[3+j]+k[2]*Gp[6+j];V3 ab=mv(Gp,qk);V3 b2=mv(Cq,mtv(Gp,k));return dot(k,cp)*Gp[3*a+j]*c+cp[a]*kg*c+(ab[a]+b2[a])*c*pr[j];};bb[z][1+j]-=w*(part(a,b)+part(b,a));}}}}}
       Xa=mul(Pk,Xa);for(int a=0;a<3;a++)for(int b=0;b<3;b++)s->X[3*a+b]=Xa[3*a+b]+Xa[3*b+a];
     } } };
   enter(0);for(auto s:sl)if(s){V3 k=wave(s->n,0);M3 p=proj(k);add(s->R[0],dot(k,k)<=3.2?start:0,p);for(int e=0;e<9;e++)s->R[0][e]-=0;put(AT(s->G,9,0,0),0,p);put(s->GL.data(),0,p);}
@@ -130,6 +134,7 @@ int main(int c,char**v){
     #pragma omp parallel for
     for(size_t z=0;z<kk.size();z++){Slot*s=sl[kk[z]];s->Y=s->b<i?prop(s->n,t0,dt):Id;No[kk[z]]=s->N;Eo[kk[z]]=s->E;s->X0=s->X;s->J0=s->J;
       if(way==1){vector<double> old=s->GL;for(int r=max(s0,s->b);r<i;r++)put(s->GL.data(),r,mul(s->Y,G3(old.data(),r)));put(s->GL.data(),i,proj(wave(s->n,t)));s->N0=old;}}
+    bfrom=bal&&i>nt-per?1<<30:1<<30;
     for(int ev=0;ev<3;ev++){                                  // predictor, two corrections
       #pragma omp parallel for
       for(size_t z=0;z<kk.size();z++){Slot*s=sl[kk[z]];V3 k=wave(s->n,t),k0=wave(s->n,t0);M3 p=proj(k);M3 R=Z9;double w=ev?dt/2:dt;
@@ -139,7 +144,8 @@ int main(int c,char**v){
           add(R,dt/2*Q(k),p);if(ev)add(R,dt/2,s->X);}
         put(AT(s->G,9,i,0),i,p);s->R[w_(i)]=R;}
       refresh(i);if(ev<2)rates(i);}
-    rates(i); flow(i,dt/2);
+    if(bal&&i>nt-per)bfrom=i;rates(i); flow(i,dt/2);
+    if(bal&&i>=bfrom){int u=find(L3{0,0,1});M3 R=sl[u]->R[w_(i)];bR[0]+=R[4];bR[1]+=R[1];bR[2]+=R[0];bR[3]+=sl[u]->X[4];bn++;}
     double E=0,uv=0,lo=1e9,xs=0;V3 kw={0,0,0};vector<double> gs(W,0.);for(int u:kk){Slot*s=sl[u];M3&R=s->R[w_(i)];V3 k=wave(s->n,t);double tr=R[0]+R[4]+R[8];E+=tr;uv+=2*R[1];xs+=s->X[0]+s->X[4]+s->X[8];if(s->b<i){double l=low(R,k);if(l<lo){lo=l;kw=k;}}
       for(int r=max(s0,s->b);r<=i;r++){M3 g=G3(AT(s->G,9,i,0),r);double a=0;for(double x:g)a+=x*x;gs[i-r]+=tr*sqrt(a/2);}}
     int a=1;while(a<=i-s0&&gs[a]>gs[0]*exp(-1.))a++;worst=min(worst,cube?lo/E0:lo/E);
@@ -149,4 +155,5 @@ int main(int c,char**v){
     if(per?i%per==0:i%lround(1/dt)==0){int nk=kk.size();double hd[2]={t,(double)nk};fwrite(hd,8,2,fo);for(int u:kk){V3 k=wave(sl[u]->n,t);fwrite(k.data(),8,3,fo);fwrite(sl[u]->R[w_(i)].data(),8,9,fo);}}
     if(i<nt&&difftime(time(0),last)>=cksec){fflush(fo);FILE*g=fopen((ck+".new").c_str(),"wb");int j=i;state(g,1,j);fclose(g);rename((ck+".new").c_str(),ck.c_str());last=time(0);if(getenv("STOPCK"))_exit(9);}
   } unlink(ck.c_str());if(c>13){FILE*fg=fopen(v[13],"wb");for(auto s:sl)if(s&&s->live&&s->b==0&&nt<=J){double h[3]={(double)s->n[0],(double)s->n[1],(double)s->n[2]};fwrite(h,8,3,fg);M3 g=G3(AT(s->G,9,nt,0),0);fwrite(g.data(),8,9,fg);}fclose(fg);}   // answers to a nudge at the start
-  fclose(fo);printf("lowest over the whole run %.3e\n",worst);return 0;}
+  fclose(fo);if(bal&&bn){const char*nm[3]={"u2u2","u1u2","u1u1"};for(int z=0;z<3;z++)printf("BAL %s: R %.6f gain %.6f with C_k(.,1) %.6f with C_k(.,2) %.6f sum %.6f\n",nm[z],bR[z]/bn,bb[z][0]/bn,bb[z][1]/bn,bb[z][2]/bn,(bb[z][0]+bb[z][1]+bb[z][2])/bn);printf("BAL X22 of the program %.6f\n",bR[3]/bn);}
+  printf("lowest over the whole run %.3e\n",worst);return 0;}
