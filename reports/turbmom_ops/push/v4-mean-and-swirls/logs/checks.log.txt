@@ -7,3 +7,4 @@ divergence 3.198672041575565e-17
 check 5: x-mean baseline, relative energy change -4.407380016502316e-10
 check 6: kx=0 part of the two models agrees 3.7367087251761353e-17 others differ 0.11356338206280757
 check 7: dropped term equals swirls on swirls 7.617490580139284e-17
+check 8: resumed run equal bit for bit: True
