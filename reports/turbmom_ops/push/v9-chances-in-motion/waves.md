@@ -1,5 +1,11 @@
 # More waves at strong exchange (Oddny, 29 December 2026)
-**SCREEN, one hand, with a judge.** Lines: [waves_lines.md](waves_lines.md), pushed at 3836c74 before the program. `waves.py.txt`; `waves.log.txt` (as the lines set), `waves_past_lines.log.txt` (n = 8 to rung 12, beyond them), `waves_check` (same ladder as the judged one to 5e-15). Method: D, the equal-energy ladder, alone.
+**JUDGED: NOT UPHELD as I wanted to use it (Solrun, [report](../../judge/v9_more_waves_audit.md), whose wordings bind).** Runs and table hold, by a second ladder and a second truth.
+- **May be said.** On these made-up nets, with each wave's average exchange held, the least rung for 10% is the same at 4, 6 and 8 waves on the ruler that counts (two draws, R = 8 and 32). With each trio's strength held it rises 7, 9, 11 at R = 8 and from 9 to at least 13 at R = 32, the last partly past the lines. That rise comes mostly from the *even* rungs and is smaller or absent on the .6 F ruler and on odd rungs. Felt exchange growing with n is a likely reason, untested. The ladder stays a yardstick for small nets.
+- **Struck.** "Ordered by what a wave feels, the rungs agree across n" (one usable cross-family point, and it fails on the other ruler). **The draft recommendation, points 2 and 3, is withdrawn.** Point 2 said six cuts were tried up to eight waves and none settles: only the ladder went to eight, one of the six is a ruler and not a cut, and the ladder does settle on some of these nets. Point 3 called locality the one idea whose cost isn't n^M: my own pages name others (low rank, the chain, a crowd of flows).
+- **Rows I left out.** Per trio at R = 8 "climbs" applied already as run (11% at rung 10). "Over 9" should read over 10, "over 11" over 12. M5, which the lines promised, isn't in the table; at 5% level isn't shown. Seven truths were redone with 14000 paths, which the page didn't say; no M10 changed.
+- At n = 8, R = 32 per trio the even rungs on 1 F are worse than "all equal": no yardstick there.
+
+**SCREEN.** Lines: [waves_lines.md](waves_lines.md), pushed at 3836c74 before the program. `waves.py.txt`; `waves.log.txt` (as the lines set), `waves_past_lines.log.txt` (n = 8 to rung 12, beyond them), `waves_check` (same ladder as the judged one to 5e-15). Method: D, the equal-energy ladder, alone.
 
 **M10,** least rung from which the worst energy stays within 10%. Worse ruler (1 F, which counts) / better ruler (.6 F); two draws each. *Italic: from the run past the lines.*
 
@@ -22,7 +28,7 @@
 
 **What it decides, by the lines.** Per trio climbs, so: *exact cuts of the law of chances stay a yardstick for small nets.* Rungs go on growing with the exchange a wave feels, and with M rungs and n waves the ladder has about n^M/M! unknowns: at n = 100 and M = 7 already about 2e10.
 
-## Draft recommendation to Ada (waits for the judge)
+## Draft recommendation to Ada: WITHDRAWN, see top (kept as judged)
 1. **Keep the equal-energy ladder as a yardstick.** Up to eight waves it gives answers without random noise and shows its own error by the next rung. Any closure of versions 2, 5 or 7 can be held against it on such nets.
 2. **Don't look for the equation in an exact cut of the whole law.** Tried here, on nets of three to eight waves: a positive cut, a chain for one average, a bridge between two ends, least departure, whole exchange, a ruler from the tail. None settles at strong exchange at a cost that could reach a wall flow. *None is proved impossible.*
 3. **What I'd do next in this field:** locality, Gudny's third candidate, on nets where a wave meets few partners. It is the one idea whose cost doesn't go as n^M, and it hasn't been tested.
