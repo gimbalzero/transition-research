@@ -379,3 +379,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bergljot** | version 6: smooth push between two followed particles; parity rule | judge | neutral | done: unsound as said; numbers stand |
 | **Valdis** | version 6: the bound on the smooth pair push, restated | judge | neutral | done: sound with limits |
 | **Ketil** | version 6: a particle and its surroundings under one law | many-particle probability, self-consistent environments | asks what the neighbour knows | done: three candidates, none has a length |
+| **Signy** | version 6, round two: exact ties between a pair's lopsidedness and its surroundings | tensor identities of incompressible flow | writes the identity first and the model last | at work |
+| **Leidulf** | version 6, round two: the velocity gradient of a followed particle, size by size along its path | random matrices, Lagrangian turbulence | asks which size a number belongs to | at work |

@@ -1,0 +1,27 @@
+"""Form H, pressure part: numbers of the quadratic push from a Gaussian field. Lines: lines_gauss_rest.md (pushed first). Use: n kmax"""
+import sys, numpy as np, scipy.fft as sf
+n, km = int(sys.argv[1]), float(sys.argv[2]); assert n/2 > 2*km
+F = lambda a: sf.rfftn(a, workers=2); I = lambda a: sf.irfftn(a, s=(n,)*3, workers=2)
+k = np.fft.fftfreq(n,1/n); K = np.meshgrid(k,k,np.arange(n//2+1.),indexing='ij'); k2 = K[0]**2+K[1]**2+K[2]**2; q = np.sqrt(k2); k2i = 1/np.where(k2==0,1,k2)
+E = np.where((q>=1)&(q<=km), np.where(q==0,1,q)**(-11/3)*np.exp(-(q/(0.6*km))**4), 0)
+Rh = {(a,b):E*((a==b)-K[a]*K[b]*k2i) for a in range(3) for b in range(a,3)}; g = lambda D,a,b: D[(min(a,b),max(a,b))]
+R = {ab:I(v) for ab,v in Rh.items()}; s0 = sum(R[a,a][0,0,0] for a in range(3))/3
+for D in (Rh,R):
+    for ab in D: D[ab] = D[ab]/s0
+Ks = lambda i,a,b: 1j*K[i]*K[a]*K[b]*k2i                             # a_i^ = Ks (u_a u_b)^
+def Fv(i,j,m):                                                       # <a_i(x)u_j(x)u_m(x+r)> = 2 sum_s Kr(-s)R_aj(s) R_bm(r-s)
+    o = 0
+    for b in range(3):
+        X = sum(I(np.conj(Ks(i,a,b)))*g(R,a,j) for a in range(3)); o = o + F(X)*g(Rh,b,m)
+    return 2*I(o)
+def G(i,j,m): return 2*I(sum(np.conj(Ks(i,a,b))*F(g(R,a,j)*g(R,b,m)) for a in range(3) for b in range(3)))
+M = lambda i,j,m: -2*(G(i,j,m)-Fv(i,j,m)-Fv(i,m,j))                  # <(a'-a)_i g_j g_m>, r along x read below
+Mnnn, Mntt, Mtnt = M(0,0,0)[:,0,0], M(0,1,1)[:,0,0], M(1,0,1)[:,0,0]
+DL, DN = 2*(1-R[0,0][:,0,0]), 2*(1-R[1,1][:,0,0]); r = np.arange(n)*2*np.pi/n
+odd = max(abs(x[1:]+x[1:][::-1]).max()/abs(x).max() for x in (Mnnn,Mntt,Mtnt))
+print(f"n={n} kmax={km}: odd in r to {odd:.1e}")
+print("   r      z    tie  | alpha   beta   gamma | gamma/beta alpha/beta | push/(<g_n^2>/r)")
+for i in range(1, n//4+1):
+    z = np.log(DL[i+1]/DL[i-1])/np.log(r[i+1]/r[i-1]); tie = DN[i]/(DL[i]*(1+z/2))
+    al = r[i]*Mtnt[i]/(DN[i]*DL[i]); be = r[i]*Mntt[i]/(2*DN[i]**2); ga = r[i]*Mnnn[i]/(2*DL[i]**2)-al-be   # Q_i=H_ab g_a g_b: <Q_i g_j g_m>_c = 2 D H D
+    if i <= 8 or i%4==0: print(f"  {r[i]:.3f} {z:5.2f} {tie:5.3f} | {al:+.3f} {be:+.3f} {ga:+.3f} | {ga/be:+.2f} {al/be:+.2f} | {np.sqrt(2)*abs(al+be+ga):.2f}")

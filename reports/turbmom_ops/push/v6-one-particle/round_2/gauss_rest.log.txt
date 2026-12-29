@@ -1,0 +1,32 @@
+n=64 kmax=15.5: odd in r to 4.6e-14
+   r      z    tie  | alpha   beta   gamma | gamma/beta alpha/beta | push/(<g_n^2>/r)
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/round_2/gauss_rest.py.txt:25: RuntimeWarning: divide by zero encountered in scalar divide
+  z = np.log(DL[i+1]/DL[i-1])/np.log(r[i+1]/r[i-1]); tie = DN[i]/(DL[i]*(1+z/2))
+  0.098  0.00 2.052 | +0.117 -0.222 +0.740 | -3.34 -0.53 | 0.90
+  0.196  1.91 1.032 | +0.115 -0.218 +0.717 | -3.29 -0.53 | 0.87
+  0.295  1.79 1.035 | +0.112 -0.212 +0.682 | -3.21 -0.53 | 0.82
+  0.393  1.65 1.039 | +0.110 -0.205 +0.637 | -3.11 -0.53 | 0.77
+  0.491  1.51 1.045 | +0.108 -0.197 +0.588 | -2.99 -0.55 | 0.71
+  0.589  1.36 1.053 | +0.108 -0.188 +0.538 | -2.86 -0.57 | 0.65
+  0.687  1.24 1.062 | +0.109 -0.179 +0.490 | -2.74 -0.61 | 0.59
+  0.785  1.13 1.072 | +0.111 -0.170 +0.446 | -2.62 -0.65 | 0.55
+  1.178  0.85 1.118 | +0.115 -0.140 +0.318 | -2.27 -0.82 | 0.41
+  1.571  0.68 1.172 | +0.109 -0.115 +0.238 | -2.07 -0.94 | 0.33
+n=96 kmax=23.5: odd in r to 2.0e-13
+   r      z    tie  | alpha   beta   gamma | gamma/beta alpha/beta | push/(<g_n^2>/r)
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/round_2/gauss_rest.py.txt:25: RuntimeWarning: divide by zero encountered in scalar divide
+  z = np.log(DL[i+1]/DL[i-1])/np.log(r[i+1]/r[i-1]); tie = DN[i]/(DL[i]*(1+z/2))
+/home/user/transition-research/reports/turbmom_ops/push/v6-one-particle/round_2/gauss_rest.py.txt:25: RuntimeWarning: invalid value encountered in scalar divide
+  z = np.log(DL[i+1]/DL[i-1])/np.log(r[i+1]/r[i-1]); tie = DN[i]/(DL[i]*(1+z/2))
+  0.065   nan   nan | +0.114 -0.227 +0.748 | -3.30 -0.50 | 0.90
+  0.131  1.91 1.017 | +0.113 -0.223 +0.725 | -3.25 -0.50 | 0.87
+  0.196  1.80 1.018 | +0.110 -0.218 +0.690 | -3.17 -0.51 | 0.82
+  0.262  1.66 1.021 | +0.108 -0.211 +0.647 | -3.06 -0.51 | 0.77
+  0.327  1.51 1.024 | +0.107 -0.204 +0.600 | -2.94 -0.53 | 0.71
+  0.393  1.38 1.028 | +0.108 -0.196 +0.552 | -2.82 -0.55 | 0.66
+  0.458  1.26 1.033 | +0.109 -0.188 +0.507 | -2.69 -0.58 | 0.61
+  0.524  1.16 1.039 | +0.112 -0.181 +0.466 | -2.58 -0.62 | 0.56
+  0.785  0.93 1.064 | +0.121 -0.157 +0.354 | -2.25 -0.77 | 0.45
+  1.047  0.79 1.092 | +0.121 -0.140 +0.288 | -2.06 -0.87 | 0.38
+  1.309  0.69 1.123 | +0.118 -0.124 +0.241 | -1.94 -0.95 | 0.33
+  1.571  0.61 1.158 | +0.111 -0.109 +0.202 | -1.85 -1.02 | 0.29
