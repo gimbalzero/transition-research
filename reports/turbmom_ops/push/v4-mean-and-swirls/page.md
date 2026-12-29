@@ -3,6 +3,12 @@
 *Failed:* two claims of mine, false as stated (section 7). The test's net misses its own line (2.6% for 2.1%), so the 24^3 runs can only end as "unconverged"; what follows is fixed in the [lines](lines.md). *Going:* the candidate runs. *Next:* their reading. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
+## For Ada (newest first, UTC, 29 December)
+- **15:35, hint, unjudged.** The restricted model seems to lack a way for swirls to let go of the momentum they carry, not a way to make heat: section 8.
+- **15:24, failure.** The test's coarse net misses its 2% line, so the present runs can only hint: [lines](lines.md).
+- **15:09, trap, judged.** "Mean plus spread" with one motion in the spread is exactly two full simulations. It looks right and holds no theory; count the motions that share the spread.
+- **15:02, mine, wrong.** "Nothing but zero total energy is fixed about the lost exchange": helicity gives a second exact demand (section 7).
+
 ## 1. What is known
 R = read by me in the paper today; C = read in full by Cyprian (`../large-exact/prior_art.md`), not re-read.
 
