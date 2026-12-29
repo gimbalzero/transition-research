@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status:** page 1 written, unjudged. No program has run. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
+**Status:** page 1 written, unjudged. First small check run: my line E1 failed at step 2; a stricter line stands in section 5. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
 **HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
 
 ## In six lines
@@ -93,6 +93,14 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - **E1 holds** if for every M: error below 1e-10 for l <= M, and some l > M leaves the range P_l can take ([min P_l, 1]) by more than .01. *Then:* phase patterns are no better a ladder than averages, and this split is handed to the judge as "no equation".
 - **E1 fails** if some M <= 6 stays inside for all l <= 12. *Then:* the ladder in phases can keep chances possible where averages can't, and the next job is one trio with losses 5, 1, 1.
 - Control: M = 12 must be exact for all l <= 12; M = 1 must give cos(sqrt(l(l+1)/2) phi).
+
+**Result (`onetrio.log.txt`): E1 FAILS as written.** Steps 1, 3, 4, 5 and 6 leave the range by .50 to .59, .54 to .59, .20 to .22, .50 to .58 and .28 to .31; step 2 doesn't, for any l <= 12. Up to l = M all are exact (1e-14); controls met; <x²> = -1/3 at step 1 confirmed.
+**A fault in my line:** each <P_l> inside its own range is needed for possible chances, but isn't enough. All of them together must come from one set of chances. So "step 2 stays inside" doesn't yet show that it is possible.
+
+**Second line, E1b (written after E1's result, before its run).** Table of averages <p_i p_j>, p_i = sqrt(2i+1) P_i(x), i, j = 0..6, products by exact quadrature, from the same <P_l>, l <= 12. Uniform x gives 1 in every direction; true chances never give a negative direction.
+- **E1b holds** if at every M = 1..6 the lowest direction falls below -.01 for some phi in 0..4 pi. *Then* every step gives impossible chances, and E1's consequence ("can keep chances possible") falls.
+- **E1b fails** if some M stays above -.01. *Then* E1's consequence stands: next is the trio with losses 5, 1, 1 at that step.
+- Control: M = 12 never below -1e-10.
 
 **What stops version 7's present form:** a judge upholds that every row of the table in section 2 ends in a measured curve, a chosen length, a chosen measure or the pair closure. What stays open then is written with it. I don't declare it dead myself.
 

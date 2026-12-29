@@ -1,0 +1,22 @@
+# Section 4A of page.md: trio with a frozen partner, ladder of phase patterns -M..M against the exact P_l(cos phi).
+# Row l: patterns e^{i m psi}, m = -M..M; a rotation by phi about a horizontal axis is tridiagonal in m. Start in m = 0.
+import numpy as np
+from numpy.polynomial.legendre import Legendre
+def a0(l, M, phi):
+    m = np.arange(-min(M, l), min(M, l)+1)
+    c = .5*np.sqrt(l*(l+1) - m[:-1]*(m[:-1]+1.))
+    w, v = np.linalg.eigh(np.diag(c, 1) + np.diag(c, -1))      # exp(-i phi Jx), entry (0,0)
+    return (np.cos(np.outer(phi, w)) * v[len(m)//2]**2).sum(1)
+for n in (4001, 16001):
+    phi = np.linspace(0, 4*np.pi, n); print("points in phi", n)
+    P = [Legendre.basis(l) for l in range(13)]
+    low = [P[l](np.linspace(-1, 1, 200001)).min() for l in range(13)]
+    # exact answer from the motion itself: x = cos(phi) x0 + sin(phi) sqrt(1-x0^2) cos(psi), x0 = .3, average over psi
+    psi = 2*np.pi*np.arange(64)/64; x = np.cos(phi[::50])[:, None]*.3 + np.sin(phi[::50])[:, None]*np.sqrt(1-.09)*np.cos(psi)
+    print(" exact by phases, largest error", max(abs(P[l](x).mean(1) - P[l](.3)*P[l](np.cos(phi[::50]))).max() for l in range(13)))
+    print(" control M=1", max(abs(a0(l, 1, phi) - np.cos(np.sqrt(l*(l+1)/2)*phi)).max() for l in range(1, 13)))
+    for M in (1, 2, 3, 4, 5, 6, 12):
+        e = [abs(a0(l, M, phi) - P[l](np.cos(phi))).max() for l in range(1, 13)]
+        out = [low[l] - a0(l, M, phi).min() for l in range(1, 13)]
+        print(f" M={M:2d} err l<=M {max(e[:M]):.1e} | below the lowest possible, l=1..12:", " ".join(f"{o:.3f}" for o in out))
+    x2 = (1 + 2*a0(2, 1, phi))/3; print(" M=1 lowest <x^2>", x2.min())
