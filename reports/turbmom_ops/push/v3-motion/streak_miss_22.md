@@ -1,61 +1,70 @@
 # Version 2.2's miss in the longest streak: a second hand (Ealhswith, 29 December 2026)
-**Status:** part A written and pushed before I read section 3f's explanation on `claude/kaneda-shear` (838669fd1). Paper, one small geometry calculation, no run of any form. Unjudged.
-**Corrected after the push (42f65fd2c):** the stirring stands as f, not 2 f, by their own balance (streak.log: f - 2 nu R22 + X22 = 0 to rounding); and the age up to which my check speaks. Nothing else in part A was changed.
-**Not fully blind:** this afternoon I had read their older section 3b, with its guess that a strong streak is itself a main flow for the waves on it. Of 3f I took the lines, the table and the data logs only.
+**Status:** paper, one small geometry calculation, no run of any form. Unjudged. **My first answer is withdrawn.** It was pushed (42f65fd2c) before I read section 3f on `claude/kaneda-shear` (838669fd1); Tetta then found that it left out the streak's own u1, and a wrong sign. This page is the second answer, written *after* reading 3f and 3b, so it isn't blind. 3f gives no cause; 3b has a guess (S below).
+**In short:** the likeliest place is the drain of the streak's u2 by smaller waves. Part of it runs backwards: the streak's u1 bends those waves too, and they feed u2. That part grows with memory and with the streak's lean. *Not shown* to be the cause.
 
-# A. My own answer
 ## 1. The exact balance
-Shear U = S x2 e1, wave k = (0,0,K) (the longest streak has K = 1), viscosity nu, stirring f. p + q = k, so p1 = -q1. For this wave u3 = 0 and pressure acts on u3 only:
+Shear U = S x2 e1, wave k = (0,0,K), viscosity nu, stirring f; p + q = k, so p1 = -q1. Here u3 = 0, and pressure acts on u3 only:
 
-    d u2(k)/dt = - i K sum_(p+q=k) u3(p) u2(q)  - nu K² u2(k)  + stirring
-    **0 = f - 2 nu K² R22 + X22,      X22 = 2 K sum_p Im < u2(k)* u3(p) u2(q) >**
+    0 = f - 2 nu K² R22 + X22,        X22 = 2 K sum_p Im < u2(k)* u3(p) u2(q) >
 
-- **S stands in no term.** Neither work of the shear nor pressure from it: both go with k1. For k = (0,k2,k3) the same holds for the whole cross-shear motion (u2,u3).
-- **The net exchange is no evidence of its own.** Settled, X22 = 2 nu K² R22 - f whatever the closure. "The streak is drained too slowly" and "R22 is too large" are one statement, said twice.
-- The trio average obeys (d/dt - L_k - L_p - L_q) < u2* u3 u2 > = products of two pair averages + fourth-order ties. The shear acts in L_p and L_q: that is the only way it reaches R22, together with the partners' own averages.
+- **S stands in no term**, for k = (0,k2,k3) neither in the balance of the whole cross-shear motion (u2,u3).
+- **X22 is no evidence of its own.** Settled, X22 = 2 nu K² R22 - f whatever the closure: "drained too slowly" and "u2² too large" are one statement.
+- Shear reaches R22 by two ways: through the partners, and through the streak's own u1, which S makes from u2 (lift-up, so R12 < 0).
 
-## 2. The two closures beside it
-X22 = gain - loss, term by term, ages r before now:
-| Term | Exact | Form (Kaneda's step, shear in full) | Pairs |
+## 2. The two closures beside it, term by term
+| Term of X22 | Exact | Form (Kaneda's step, shear in full) | Pairs |
 |---|---|---|---|
-| gain: partners beat into the streak | K² sum of C33(p) C22(q) - C32 C23, kept while the streak remembers, plus ties | the same products with C = G R, memory G_k G_p G_q | the same with its own C, memory G_k |
-| loss: the streak makes a ripple in q, p carries it back | the streak's C22(k), partners' C(p), answer of q, plus ties | the same, all three memories multiplied | the same with its own C |
-| three swirls forgetting *together* | in the ties | left out: each forgets alone | left out |
+| **gain** g: partners beat into the streak | K² sum C33(p) C22(q) + C32(p) C23(q), kept while the streak remembers, plus ties | the same products with C = G R, on paths | the same with its own C |
+| **loss** l R22: the streak's u2 makes a ripple in q, p carries it back | C22(k), C(p), answer of q, plus ties | the same, memories multiplied | the same with its own |
+| **return** b R22: the streak's *u1* makes a ripple in q, pressure and shear turn it into u2, p carries it back | C21(k), C(p), answer of q, plus ties | the same | the same with its own |
+| the three forgetting *together*; bending beyond second order | in the ties | left out | left out |
 | being carried along | cancels among the three | taken out by reading on paths | counted as forgetting |
 
-So with g and l the sums behind gain and loss: **R22 = (f + g)/(2 nu K² + l).**
+**R22 = (f + g) / (2 nu K² + l - b).** If only the bottom is at fault, the form's u2² (1.25 of the draws') has it one fifth too small, the pairs' (.89) one eighth too large. The averages can't say whether g is at fault instead.
 
-## 3. What it can't be
-1. **Not one memory that is too long or too short, with the same partners.** Scale all ages by one factor: g and l grow together, and R22 moves towards g/l. The streak loses on balance (X22 < 0), so g/l lies below it: a longer memory always lowers R22, a shorter one raises it. Pairs count carrying as forgetting, so theirs is the shorter memory; they should have too much u2, and they have too little (.89).
-2. **Not old ages handing motion back.** I had expected shear to turn the drain round at old ages, which would have fitted both signs. *Refuted by my own check* (`streak_22/kernel.py`: waves much smaller than the streak, pressure, turning and straining in full, no loss): the drain weakens with age, to 54 to 59% at S times age 3 and 33 to 51% at 4, and doesn't change sign up to there. (At 6, for waves sheared beforehand, the directions taken are too few to say.)
+## 3. The candidate: the return (L)
+**What geometry says** (`streak_22/kernel_both.py`). A weak gradient of the streak acts for a moment on waves much smaller than it; shear, pressure and turning in full, no loss. K22 is the later drain of u2 by du2/dx3, K21 by du1/dx3 (round start; for waves sheared beforehand K21 begins above zero):
 
-## 4. What is left, and why here and not in tilted waves
-**The loss l too small, or the gain g too large, by a moderate amount.** With loss alone at fault, R22 at 1.25 asks for 2 nu K² + l one fifth too small; .89 for pairs, one eighth too large. Two causes fit that:
-- **(P) the partners:** their spanwise motion u3, which does the draining (l goes as their R33), has the wrong strength or lean in the closure;
-- **(T) forgetting together:** p and q are nearly opposite waves and ride on the same larger motion. What bends both alike doesn't undo their product, but the closures multiply their losses. Then l is too small. *This fits the form and not pairs,* which leave it out too. So T alone can't be the whole story.
-**Why the streak.** A tilted wave has terms with S that set its level (pressure, turning of its wave), and it is swept through the net in a few 1/S, so an error of the exchange has little time. A wave with k1 = 0 stays, and only exchange, viscosity and stirring hold it. The error in l goes into R22 nearly in full, and then with a factor (S x lifetime)² into u1².
+| S x age | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| K22 | .27 | .24 | .19 | .16 | .14 |
+| K21 | 0 | .21 | .32 | .36 | .36 |
+
+With a forgetting exp(-age/m) **put in by hand** and a lean R12/R22 = -1.39 (the draws' on an older net), the drain K22 + (R12/R22) K21 summed over ages is:
+
+| waves sheared beforehand by | S m = .15 | .3 | .6 | 1 | 1.5 |
+|---|---|---|---|---|---|
+| 0 | .043 | .057 | .057 | .014 | -.060 |
+| 0.5 | .012 | .009 | -.018 | -.079 | -.161 |
+| 1 | -.022 | -.043 | -.098 | -.179 | -.275 |
+| *without lean: 0 / 1* | *.05 / .04* | *.08 / .06* | *.15 / .12* | *.24 / .19* | *.32 / .26* |
+
+So l and b are of one size here, and their difference moves by more than either. For memories of one turn of the shear or so, **a longer memory lowers the net drain, a shorter one raises it.** Without the lean it is the other way round.
+**It could fit both signs:** too long a memory in the form, too short in pairs, which count carrying as forgetting. *Neither is shown.* A hint for the form: its answers break the bound R(t) - G R G^T >= 0, which every true pair of memory and strength obeys, by 3% of the energy (last column of its R5 logs). At which wave isn't logged.
+**And it feeds itself:** more u2, more u1; if u1 grows faster than u2, more lean, more return.
+**Why the streak and not tilted waves.** A tilted wave has terms with S of its own (pressure, turning), which hold its level, and it leaves the net after a few 1/S. A wave with k1 = 0 stays, and its u2 has only stirring, viscosity and exchange. Among those the longest has the weakest viscosity and, on the older nets, the strongest lean.
+**Limits.** The real partners are about the streak's size, not much smaller; forgetting is by hand; one wave strength for all directions. The table shows a sign and a size that are possible, not the form's own.
+
+## 4. The rivals
+| | Says | For | Against |
+|---|---|---|---|
+| **S** (Ermengild, 3b) | a strong slow streak is itself a main flow for the waves on it; the closure has it to second order only | the miss rises with the streak | pairs share this lack and miss the other way |
+| **T** (mine, first page) | partners share their forgetting; closures multiply it, so l is too small | would lower l in the form | pairs share it too; needs a motion larger than the streak, and there is none on this net |
+| **P** (mine) | partners' u3 is wrong | nothing | all waves with k1 not 0 hold the right energy on the older nets (1.02, .99); their u3 alone wasn't read |
+
+L and S don't exclude each other.
 
 ## 5. The one number
-**The partners' spanwise energy: u3² summed over all waves with k1 not 0, form over draws and pairs over draws,** from the saved states of R5 (net 17.5, t 20 to 30; pairs t 10 to 20). *Written before I know it, or whether it has been read.*
+**The form's u2² of wave (0,1,1) over the draws', in R5's saved states** (net 17.5, t 20 to 30). It is slow like the streak, has the streak as a larger motion beside it, and leans less.
+
 | Result | Then |
 |---|---|
-| form at .90 or less, and pairs at 1.05 or more | P: the partners are wrong first, the streak follows |
-| both within .05 of 1 | not P; the fault is in the memory of the trio |
-| form 1.10 or more | P is refuted for the form: more draining partners and still too much u2 |
-| else | no word |
+| 1.05 or less | against T: a slow wave with a larger motion beside it isn't too strong. L stays |
+| 1.25 or more | against L as the lone cause: as much excess with less lean |
+| between | no word: L expects some excess there too |
 
-# B. Beside version 2.2's own pages (read after part A was pushed)
-**3f gives no cause:** "not: which gap does it". It says where the miss sits, and that neither edge, step, last age nor start makes it. Longer last age changes nothing there, which agrees with A3.2.
-**3b's guess, the rival (S):** a strong slow streak is itself a main flow for the oblique waves on it and bends them many times in one sense; the form takes the true main flow in full and the streak to second order only.
-| | We agree | We differ |
-|---|---|---|
-| where | the first fault is in u2 of k1 = 0 waves; u1 follows | - |
-| "the exchange drains it too slowly" | as a restatement of "u2² too large" | it is no finding of its own (A1), so the loss rates of 3b's table add nothing for u2; for u1 u2 likewise given R22, for u1² given both |
-| cause | something between the three swirls, not the shear's place | S blames the streak's own strength; T blames forgetting that p and q share, whatever larger motion causes it; P blames the partners' u3 |
-S and T are near: S is T's case where the shared larger motion is the streak itself. Neither explains why pairs miss the other way.
+*Not blind:* on the older nets, whose edge reading was later found wrong, it is .98 and .93 at shear 1, beside 1.13 and 1.24 for the streak; lean -.9 and -1.0 beside -1.6 and -1.8.
+**It doesn't part L from S, and I found no number in the existing runs that does.** Lean and strength of the streak rise together with shear, and the runs save R only, not its memory. What would do it is b beside l at (0,0,1), from the form's own sums: if b is less than a quarter of (2 nu K² + l - b), then even no return at all wouldn't repair the form's u2² with g as it is, and L alone is refuted. That needs the sums evaluated again, which is Ada's and Ermengild's to decide.
 
-**What existing numbers say already, on the older nets** (`streak.log`, runs whose edge reading was later found wrong, so a hint only): at shear 1 all waves with k1 not 0 together hold 1.02 of the draws' energy (.99 on the larger net), while the streak's u2² is 1.13 (1.24). So for P it would have to be the *share* of u3 in them that is wrong, not their energy.
-
-**The number of A5 stays:** it parts P from S and T, on R5's saved states, without a run. *It doesn't part S from T.* I know no number in the existing runs that does: streak strength and shear rise together in all of them.
-
-**Choices here:** one streak wave; reading gain and loss apart, which is a way of sorting terms and not something measured; the lines in A5 (5 and 10%), mine, set by the size of the miss (l off by a fifth or an eighth).
+**Withdrawn from the first page:** "old ages don't hand motion back" (true of K22 alone); "not one memory too long or too short"; "the shear reaches R22 only through the partners"; the sign in the gain; the u3² number, which can't decide; "u1 follows"; "S is a case of T"; and "their log confirms f, not 2 f" (it computes X from R, so it can't).
+**Choices:** one streak wave; sorting X22 into g, l and b, which is a way of reading and not a measurement; the lean of an older net; the forgetting; the lines in section 5, set by the size of the miss. No repair is proposed.
