@@ -1,6 +1,6 @@
 EXAMINER REPORT  round=v7-1  part=2  commit=a62edb7  (Oddlaug)
 
-STATUS 21:01 UTC: writing up; W 4x forcing at 36 unknowns still running (end about 21:15 UTC). Numbers screen-grade.
+STATUS 21:18 UTC: finished; nothing running. Numbers screen-grade.
 
 ## Verdict on S2's claim: CAN'T TELL
 - **As registered (reading 1 of the W clock), every sea cell has noise n of .13 to .75 against the line's .03.** No state count can be read (r3 = 48, "never"). CAN'T TELL.
@@ -41,14 +41,14 @@ Couplings alone: x.N(x) = 0 to 1e-16; energy drift over 5 units 5e-4 at step .05
 | R 16 (220000) | 16 [1.00, .028, .040] | not run | not run | 16 |
 | R 32 | not read (n .20, 10000) | not run | not run | - |
 | W 4x 20 | 29 [1.00, .024, .034] | 29 [1.00, .026, .037] | 31 [1.00, .027, .038] (over the cap) | 29 |
-| W 4x 36 | W436 | not run | not run | W436M |
-Draws per half: W 20 80000, W 36 150000, W 60 30000 to 50000. Halves exchanged gives the same r3 within 1.
-- **W flat:** 28 at 20 unknowns, 27.5 at 36 (ratio .98). The 4x uneven ride reads like the plain forcing at 20.
+| W 4x 36 | 32 [1.00, .028, .040] (over the cap) | not run | not run | 32 (over the cap) |
+Draws per half: W 20 80000, W 36 150000, W 60 30000 to 60000, W 4x 20 80000, W 4x 36 120000. Halves exchanged gives the same r3 within 1.
+- **W flat:** 28 at 20 unknowns, 27.5 at 36 (ratio .98). The 4x uneven ride: 29 at 20, 32 at 36 (ratio 1.1, one seed at 36).
 - **R:** at matched noise there is no visible growth: R 8 seed 0 also reads 16 at n .032, against 16 for R 16 at .028. At n .023-.028 the raw ratio is 1.4. One seed at 16.
-- **Second output set** (the four waves' own amplitudes in place of the ties), a sensitivity: r3 = 18, 17, 18 (20 unknowns) and 16, 17 (36). Also flat.
+- **Second output set** (the four waves' own amplitudes in place of the ties), a sensitivity: r3 = 18, 17, 18 (20 unknowns) and 16, 17 (36); 4x: 19, 18, 19 and 17. Also flat.
 
 ## Errors of 10% (not a line; readable where n < .1): states needed
-R: 8 swirls 7, 9, 6; 16 swirls 9. W reading 2: 20 unknowns 17, 18, 19; 36: 15, 18, 17; 60: 18, -, 17 (n .06-.07). Second output set: 11,11,12; 10,11,10; 11,-,9.
+R: 8 swirls 7, 9, 6; 16 swirls 9. W reading 2: 20 unknowns 17, 18, 19; 36: 15, 18, 17; 60: 17, -, 17 (n .06-.07). W 4x: 20: 18, 18, 19; 36: 16. Second output set: 11,11,12; 10,11,10; 11,-,9.
 
 ## Band claim
 Lines: error of the r3 largest-energy sea waves at 60. No r3 at 60, so not applied. Stand-in (reading 2, 60 unknowns, seed 0, sea cut to those waves and their couplings,
@@ -68,7 +68,7 @@ same draws, not re-settled): 17 of 30 waves (about the 10% count) error .67; 24 
 - Each output scaled by its rms over (H1+H2)/2. n and agreement as fractions of |H2|. C kernel, 32-bit, Heun; noise shared by prodded and unprodded runs.
 ## Added later (after noise or blow-ups were seen)
 W step refinements; reading 2 (declared 20:03 UTC with one cell seen: n .066, r10 19, r3 48); extra draws for R and W; reading 2 runs R's and W's kernel at .05 (W 36 seed 1 at .025).
-Extra draws are the lines' own remedy for CAN'T TELL. Not done: half step under reading 2; R at more clocks; W 60 to n .03 (would need about 250000 draws).
+Extra draws are the lines' own remedy for CAN'T TELL. Not done: half step under reading 2; W 4x at 60; W 36 at 4x for seeds 1, 2; R at more clocks; W 60 to n .03 (would need about 250000 draws).
 
 ## Files
 exam.py.txt, kernel.c.txt, check.py.txt, clock.py.txt, read.py.txt, bandclock.py.txt, noisy.py.txt, run*.sh.txt and the .log.txt files beside them.
