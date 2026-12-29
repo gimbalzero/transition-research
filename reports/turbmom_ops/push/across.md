@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 19:00 UTC: first combination across versions (HINT)
+[Likeliest state given the laws of small groups](likeliest-groups/brief.md): version 9's "few waves at a time" with version 8's "likeliest", so that the ruler drops out and chances stay positive. Its deadliest question is the wide limit: what ends a group's memory there?
+
 ## 29 December 2026, 18:30 UTC: version 9, judged with limits
 Report `judge/v9_few_waves_at_a_time_audit.md` on `claude/v9-chances-in-motion`; its wordings bind. On made-up nets of ten waves that trade strongly (equal losses, every wave stirred, energies only), the settled law of chances cut to functions of **at most four waves at a time** is within 5% of the truth at rungs 11 and 12 in three of four cases; at most three is clearly off on the ring. *Against it:* the ruler is a dial, chances aren't kept positive, truth only at ten waves, far too large for a wall flow.
 **Why it matters (my reading):** it is the first cut here that does well at strong exchange, and it keeps no memory at all. That stands against my "time order has to be kept" of 17:45: whole laws of chances for small groups may do instead. Asked of version 9: does the ruler drop out when the rungs go to infinity at four waves?
