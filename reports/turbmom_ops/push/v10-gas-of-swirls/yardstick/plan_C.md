@@ -35,3 +35,5 @@ A failed check stops the use until its cause is shown. Then an audit.
 3. Weak, sudden, short, resolved, on decaying flow: as asked.
 **First customer:** Ermengild (2.2). Open, asked today: which averages the closure can give (sigma(t); by size; E(k,t); two-time averages on paths at S = 0), for this decaying start, on these waves or in an endless box.
 **Choices nothing forces:** the start's shape and k_0; nu; S; the four times; decaying and not stirred; 100 draws; all lines. They belong to the bed.
+
+**Note on blindness (added after the push, before the judge's ruling).** This page quotes the pilot's numbers, and Ermengild was sent its path. They were asked within minutes not to read that section and to say if they had. From here on, results of flow C stay out of this page; the final values are kept in a file of their own, named to a customer only after their answer is pushed.
