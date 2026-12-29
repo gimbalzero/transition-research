@@ -1,0 +1,5 @@
+0.0000 u2 1.00000000 band 0.96252094 v(t)v(0) 1.00000000 exchange 0.0e+00 lowest U 9.9e-20
+0.4000 u2 0.73720112 band 0.69683792 v(t)v(0) 0.64380704 exchange -4.3e-16 lowest U 9.9e-08
+0.8000 u2 0.49214130 band 0.44966853 v(t)v(0) 0.30514146 exchange 1.2e-15 lowest U 3.3e-07
+1.2000 u2 0.32817713 band 0.29082148 v(t)v(0) 0.15297694 exchange 3.5e-16 lowest U 1.8e-07
+1.6000 u2 0.23176917 band 0.19884716 v(t)v(0) 0.08865303 exchange 6.5e-16 lowest U 5.5e-08

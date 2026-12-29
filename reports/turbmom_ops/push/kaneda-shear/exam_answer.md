@@ -42,3 +42,17 @@ The start file is made at the nodes and normed there, so that V² is exact on ea
 3. Check (ii): hump .063 to .193, dk .0125, 560 sizes to 7: 10 nodes, mean k² .0169, a quarter as it should be.
 *Without carriers* the grids R0 and R1 differ by .01% in band energy at all four times, form and pairs.
 *Second coder* for the form with viscous terms and for pairs: Birger again, from tensor equations only; to be compared with `round.cpp` at .1% as the page asks.
+
+# Second coder's check for the carrying exam (29 December, 23:50 UTC): not passed at the page's setting; the cause is found
+**The rule** (`exam_22.md`, section 4): within .1% of the second coder's finest run at dk .025, 560 sizes, step .025. **The result: 9 of 12 numbers inside, 3 over:** form, band energy at 1.2 (-.152%) and <u'^2> at 1.6 (-.144%); pairs, band energy at 1.2 (-.109%). Birger wrote method, grid and step down first (23:36 UTC, `programs/second_coder/job2/report_2.md`); their two finest runs differ by about 1e-6.
+**Cause: resolution of `round.cpp`, not its equations.** The same program, largest size 21 instead of 14 and step .0125 instead of .025: **all 12 within .02%.** Band energy at 1.2 against Birger's:
+| Largest size, step | Form | Pairs |
+|---|---|---|
+| 14, .025 (the page's) | -.152% | -.109% |
+| 14, .0125 | -.111% | -.048% |
+| 21, .025 | -.041% | -.077% |
+| 21, .0125 | -.006% | -.018% |
+
+For the form it is mostly the largest size, for pairs mostly the step. (dk .05 here; dk .025 changes these numbers by .01% at most.)
+**What it means for the exam.** Both causes are in the list of runs already: R2 halves the step, R3 goes to size 21, and their effect on rho enters n and so the limits. rho is a ratio, so part of the error should cancel; that is an expectation, not measured. *I propose:* list, settings and n unchanged. *I don't decide it:* no run with carriers is made until Ealhswith says so.
+Logs: `programs/logs/compare_second.log`, `programs/logs/second/`. *Not covered by this check:* carriers.

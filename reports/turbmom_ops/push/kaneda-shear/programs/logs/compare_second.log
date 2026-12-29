@@ -11,3 +11,36 @@ pairs 1.2000 u2   round 0.361355 second 0.361608 -0.070%
 pairs 1.2000 band round 0.325946 second 0.326303 -0.109% OVER
 pairs 1.6000 u2   round 0.262743 second 0.262985 -0.092% 
 NOT PASSED: 3 over .1%
+
+Refined: dk .05, 420 sizes (largest k 21), step .0125
+form 0.4000 u2   round 0.737159 second 0.737133 +0.004% 
+form 0.8000 u2   round 0.491933 second 0.491925 +0.002% 
+form 0.8000 band round 0.449749 second 0.449778 -0.006% 
+form 1.2000 u2   round 0.328255 second 0.328253 +0.000% 
+form 1.2000 band round 0.291126 second 0.291144 -0.006% 
+form 1.6000 u2   round 0.232005 second 0.232001 +0.002% 
+pairs 0.4000 u2   round 0.741387 second 0.741386 +0.000% 
+pairs 0.8000 u2   round 0.515934 second 0.515974 -0.008% 
+pairs 0.8000 band round 0.476936 second 0.477014 -0.016% 
+pairs 1.2000 u2   round 0.361570 second 0.361608 -0.011% 
+pairs 1.2000 band round 0.326244 second 0.326303 -0.018% 
+pairs 1.6000 u2   round 0.262960 second 0.262985 -0.009% 
+PASS
+-- 280_.025
+form 1.2000 band round 0.290718 second 0.291144 -0.146% OVER
+form 1.6000 u2   round 0.231692 second 0.232001 -0.133% OVER
+pairs 1.2000 band round 0.325952 second 0.326303 -0.107% OVER
+pairs 1.6000 u2   round 0.262760 second 0.262985 -0.086% 
+NOT PASSED: 3 over .1%
+-- 280_.0125
+form 1.2000 band round 0.290821 second 0.291144 -0.111% OVER
+form 1.6000 u2   round 0.231769 second 0.232001 -0.100% 
+pairs 1.2000 band round 0.326147 second 0.326303 -0.048% 
+pairs 1.6000 u2   round 0.262898 second 0.262985 -0.033% 
+NOT PASSED: 1 over .1%
+-- 420_.025
+form 1.2000 band round 0.291026 second 0.291144 -0.041% 
+form 1.6000 u2   round 0.231932 second 0.232001 -0.030% 
+pairs 1.2000 band round 0.326053 second 0.326303 -0.077% 
+pairs 1.6000 u2   round 0.262825 second 0.262985 -0.061% 
+PASS
