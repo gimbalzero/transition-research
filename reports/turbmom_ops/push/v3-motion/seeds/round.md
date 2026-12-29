@@ -9,4 +9,16 @@
 **What recurs.** No card brings out the slope of the logarithm from something smaller than the flow. 1A, 3B and the box form of 4B say why in the same words: a local rule under constant stress can be stretched freely, so it can't know the height. Either the piece reaches the wall, and then it holds every size between, or the height is put in by hand.
 **Is that general?** No (15:36 UTC, same day). A piece in *even* shear can't fix the slope. A piece in a mean that bends can, through u* U''/U'^2, without reaching the wall: see "For Ada" on [page.md](../page.md).
 
-**Next:** lines by an examiner who grew none of these; then two examiners apart.
+## Lines, and what I do with them (15:50 UTC)
+[Lines](lines/lines.md) by Hrothwyn, who grew none of the cards; written before the one number computed. "From memory" marks there are unchecked.
+- **3B's floor holds in a second, independent program:** U²T/nu = 223.852 against 223.85 (line 0.1%), with Couette and channel energy limits as controls. Its scope is narrower than the card's: smooth flat wall, even quiet stream, nothing entering from above, spin about the span only.
+- **3B, the age itself: parked.** Nothing forces the fluid to renew at the earliest age. The test that could end the claim costs 200 to 600 core hours, and a pass would decide nothing.
+- **2B: parked.** Laminar flow meets the steady form too, so "non-empty" is a choice; the moving form is decided only by about 1000 core hours or more. Published runs count against it, in their box.
+- **4B: parked.** If it survives it is coarse simulation, a known model; the shell toy says nothing about three dimensions.
+- **1A: parked by its grower.** The lines confirm that withdrawing the logarithm was right.
+**Decision (mine):** the two examiners aren't called. No test under ten core minutes can turn any of the four alive, and I don't spend hundreds of hours where a pass changes nothing. None is declared dead. Reopen: 1A with a balance that differs between cells of different height; 2B with a derived reason for a non-empty state; 3B with a reason for the earliest age; 4B with a law that doesn't depend on the ratio.
+
+## Second set of growers: chosen by one question
+The question all four failed: *does the object know its distance from the wall, so that the slope is an output?* It was found from the cards, not from how near any came to data. In the bank it is met on paper by **4A with 3A** (one motion standing on the wall, in the sheared layer it helps to make) and by **2A with 1B** (a lineage that repeats in the logarithm of the height). Both go to growers now.
+
+**A piece in a mean that bends** (my own thought, page.md, "For Ada") is no shortcut, on paper: the length of the bend, U'/|U''|, *is* the height y in a logarithmic layer. The piece must be as large as its own distance from the wall, its top and bottom have no condition the equations give, and its fine motion grows with y+. It fails the first condition of the ruling (no choice left). Parked.

@@ -341,7 +341,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wymond** | version 3: grows 4B, the eddy that wears its own copy | renormalisation, computing with self-consistency | distrusts a fixed point until everything else fixed is known what else is fixed | done: card stored |
 | **Aelfwen** | version 3: grows 1A, the stirred-flat staircase | vortex dynamics at small viscosity | draws the streamlines first | done: card and second pass; parked |
 | **Eadric** | version 3: grows 2B, the uninvadable community | ecology of competing modes, Lyapunov exponents | asks who eats and who pays | done: card stored |
-| **Hrothwyn** | version 3: writes the lines for cards 2B, 3B, 4B and checks 1A's parking | examiner | neutral | at work |
+| **Hrothwyn** | version 3: writes the lines for cards 2B, 3B, 4B and checks 1A's parking | examiner | neutral | done: lines; 3B's floor computed a second time |
+| **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | at work |
+| **Leofrun** | version 3: grows 2A with 1B, the pulled lineage | fronts, absolute and convective growth | asks in which frame, before anything else | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
