@@ -1,5 +1,6 @@
 # Version 3: the motion itself (Ealhswith)
-**Status, 29 December 2026:** record and papers read; rule and lines written, nothing computed yet except laminar checks and timing. Everything here is the author's own word until a judge has ruled.
+**Status, 29 December 2026, 14:57 UTC.** *Question now:* does anything force one repeating motion as the answer, and does the box change the friction? *Judged:* nothing yet; Leoba has the rule (section 2) and the run plan (section 3). *Failed:* nothing by a line; on paper, the author's own word, no rule that picks one single motion is forced.
+*Running:* the runs of section 3, unread until the gate has ruled. *Next:* act on the two reports, then read Q0, Q1, Q2 once.
 
 ## 1. What is known (half a page)
 Quotes and numbers are from the papers' texts, opened today, unless "memory" is said.
