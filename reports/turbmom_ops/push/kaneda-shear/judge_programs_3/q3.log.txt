@@ -1,0 +1,4 @@
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E | since the start: gain, viscous loss, carried out, stirred, left over
+10.000 2.982372 -0.665512 5.452e-05 (2.00,2.00,1.00) -1.3e-02 | 5.2287 7.3282 1.8839 6.6600 2.1e-01
+20.000 2.929830 -0.655854 5.268e-05 (2.00,2.00,1.00) -1.3e-02 | 11.8614 17.3896 4.7876 13.3200 5.9e-01
+lowest over the whole run 0.000e+00

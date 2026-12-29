@@ -1,0 +1,64 @@
+// Ingithora: own programs on the moving net. mode "draws": RK4 exact draws; mode "simple": one-time closures with a memory time theta put in by hand
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <map>
+#include <array>
+#include <random>
+#include <string>
+#include <algorithm>
+using namespace std; typedef array<int,3> I3; const int NB=8; double S,f,nu,K2;
+struct Net{vector<I3> n;vector<array<double,3>> k;vector<double> k2;struct T{int k,p,q,sp,sq;};vector<T> t;map<I3,int> id;};
+// n = integer labels valid within one shear period [0,1) : k = (n1, n2 - S t n1, n3)
+void build(Net&N,double tau,bool tri){N=Net();int B=ceil(sqrt(K2));for(int a=0;a<=B;a++)for(int b=-B-1;b<=2*B+2;b++)for(int c=-B;c<=B;c++){if(!(a>0||b>0||(b==0&&c>0)))continue;double y=b-S*tau*a,s=a*a+y*y+c*c;if(s>K2+1e-9||s<1e-9)continue;N.id[{a,b,c}]=N.n.size();N.n.push_back({a,b,c});N.k.push_back({(double)a,y,(double)c});N.k2.push_back(s);}
+ if(tri)for(size_t k=0;k<N.n.size();k++)for(size_t p=0;p<N.n.size();p++)for(int sp=1;sp>=-1;sp-=2){I3 q;for(int e=0;e<3;e++)q[e]=N.n[k][e]-sp*N.n[p][e];int sq=1;auto it=N.id.find(q);if(it==N.id.end()){for(int&x:q)x=-x;sq=-1;it=N.id.find(q);if(it==N.id.end())continue;}N.t.push_back({(int)k,(int)p,it->second,sp,sq});}}
+struct F{double r[3][NB],i[3][NB];};
+int main(int c,char**v){string m=v[1];S=atof(v[2]);f=atof(v[3]);nu=atof(v[4]);K2=atof(v[5]);double dt=atof(v[6]),T=atof(v[7]),T0=atof(v[8]);int per=lround(1/(S*dt)),nt=lround(T/dt);
+ vector<Net> A(per+1),M(per);for(int i=0;i<=per;i++)build(A[i],i*dt,m=="simple");for(int i=0;i<per;i++)build(M[i],(i+.5)*dt,m=="draws");
+ if(m=="draws"){int nb=atoi(v[9]),seed=atoi(v[10]);vector<double> Es,Us,Un;
+  for(int b=0;b<nb;b++){mt19937_64 g(777+1000*seed+b);normal_distribution<double> g0;vector<F> u(M[0].n.size(),F{});double E=0,U=0,X=0;int cnt=0;
+   auto kick=[&](vector<F>&u,const Net&N,double amp){double a=sqrt(amp/2);for(size_t k=0;k<N.n.size();k++)if(N.k2[k]<=3.2)for(int l=0;l<NB;l++)for(int z=0;z<2;z++){double x[3]={g0(g),g0(g),g0(g)},d=(x[0]*N.k[k][0]+x[1]*N.k[k][1]+x[2]*N.k[k][2])/N.k2[k];for(int e=0;e<3;e++)(z?u[k].i:u[k].r)[e][l]+=a*(x[e]-d*N.k[k][e]);}};
+   vector<F> w,d,s;
+   for(int i=0;i<nt;i++){const Net&N=M[i%per];double t0=(i%per)*dt;size_t n=N.n.size();
+    // u lives on net N here
+    kick(u,N,f*dt/2);
+    auto rhs=[&](const vector<F>&u,double t,vector<F>&o){o.assign(n,F{});vector<array<double,3>> K(n);for(size_t k=0;k<n;k++)K[k]={(double)N.n[k][0],N.n[k][1]-S*t*N.n[k][0],(double)N.n[k][2]};
+      for(auto&x:N.t){const double*k=K[x.k].data();const F&p=u[x.p],&q=u[x.q];F&d=o[x.k];double sp=x.sp,sq=x.sq;for(int l=0;l<NB;l++){double a=k[0]*q.r[0][l]+k[1]*q.r[1][l]+k[2]*q.r[2][l],b=sq*(k[0]*q.i[0][l]+k[1]*q.i[1][l]+k[2]*q.i[2][l]);for(int e=0;e<3;e++){double pr=p.r[e][l],pi=sp*p.i[e][l];d.r[e][l]+=a*pi+b*pr;d.i[e][l]-=a*pr-b*pi;}}}
+      for(size_t k=0;k<n;k++){const auto&q=K[k];double z=q[0]*q[0]+q[1]*q[1]+q[2]*q[2];for(int h=0;h<2;h++){auto&O=h?o[k].i:o[k].r;auto&W=h?u[k].i:u[k].r;for(int l=0;l<NB;l++){O[0][l]-=S*W[1][l];double dd=(q[0]*O[0][l]+q[1]*O[1][l]+q[2]*O[2][l])/z - S*q[0]*W[1][l]/z; // d(k.u)/dt=0: k.du = -kdot.u = S k1 u2
+         for(int e=0;e<3;e++)O[e][l]+=-dd*q[e]-nu*z*W[e][l];}}}};
+    vector<F> y=u;double co[4]={0,dt/2,dt/2,dt},we[4]={dt/6,dt/3,dt/3,dt/6};w=u;for(int st=0;st<4;st++){if(st){w=u;for(size_t k=0;k<n;k++)for(int j=0;j<6*NB;j++)((double*)&w[k])[j]+=co[st]*((double*)&d[k])[j];}rhs(w,t0+co[st],d);for(size_t k=0;k<n;k++)for(int j=0;j<6*NB;j++)((double*)&y[k])[j]+=we[st]*((double*)&d[k])[j];}
+    // to the next net
+    const Net&Q=M[(i+1)%per];bool wrap=(i+1)%per==0;Net End;const Net&EN=A[(i+1)%per];u.assign(Q.n.size(),F{});for(size_t k=0;k<Q.n.size();k++){I3 l=Q.n[k];if(wrap)l[1]+=l[0];auto it=N.id.find(l);if(it!=N.id.end())u[k]=y[it->second];}
+    {vector<F> z;kick(u,Q,0);}
+    // second half kick on the net at the new time (same modes)
+    kick(u,Q,f*dt/2);
+    if((i+1)*dt>=T0-1e-9&&(i+1)%2==0){cnt++;for(size_t k=0;k<Q.n.size();k++){double e2=0;for(int j=0;j<6*NB;j++)e2+=pow(((double*)&u[k])[j],2);E+=e2/NB;if(Q.k2[k]>3.2)X+=e2/NB;for(int l=0;l<NB;l++)U+=2*(u[k].r[0][l]*u[k].r[1][l]+u[k].i[0][l]*u[k].i[1][l])/NB;}}
+    (void)EN;}
+   Es.push_back(E/cnt);Us.push_back(U/cnt);Un.push_back(X/cnt);printf("block %d %.4f %.4f %.4f\n",b,Es.back(),Us.back(),Un.back());fflush(stdout);}
+  return 0;}
+ // simple closures: X_k = P sum theta[ D - loss ] + transpose, energy kept trio by trio
+ int kind=atoi(v[9]);double a=atof(v[10]);typedef array<double,9> M3;vector<M3> R(A[0].n.size());auto PR=[](const array<double,3>&k,double k2,int i,int j){return (i==j)-k[i]*k[j]/k2;};
+ for(size_t k=0;k<R.size();k++)for(int i=0;i<9;i++)R[k][i]=A[0].k2[k]<=3.2?.3*PR(A[0].k[k],A[0].k2[k],i/3,i%3):0;
+ double Ea=0,Ua=0,Xa=0,xs=0;int cnt=0;
+ auto rhs=[&](const vector<M3>&R,const Net&N,vector<M3>&o){size_t n=N.n.size();o.assign(n,M3{});double E=0;for(auto&r:R)E+=r[0]+r[4]+r[8];double up=sqrt(max(E,0.)*2/3);vector<double> mu(n);for(size_t k=0;k<n;k++)mu[k]=nu*N.k2[k]+a*sqrt(N.k2[k])*up;
+  if(kind==1||kind==2){for(size_t k=0;k<n;k++){double r=kind==1?a:a*up;for(int i=0;i<9;i++)o[k][i]+=r*(PR(N.k[k],N.k2[k],i/3,i%3)*E/2/n-R[k][i]);}}
+  if(kind>=3){ // X_k = sum_{p+q=k} th * 2Re<...>; trio T: <(-i)(k.u_q)u_p u_k*> second order with linear source
+   for(auto&t:N.t){const double*k=N.k[t.k].data();double p[3],q[3];for(int e=0;e<3;e++){p[e]=t.sp*N.k[t.p][e];q[e]=t.sq*N.k[t.q][e];}double p2=N.k2[t.p],q2=N.k2[t.q];const M3&P=R[t.p],&Q=R[t.q],&Rk=R[t.k];double th=kind==3?a:1/(mu[t.k]+mu[t.p]+mu[t.q]);
+    double Qk[3],Pk[3],Rp[3],Rq[3];for(int e=0;e<3;e++){Qk[e]=Q[3*e]*k[0]+Q[3*e+1]*k[1]+Q[3*e+2]*k[2];Pk[e]=P[3*e]*k[0]+P[3*e+1]*k[1]+P[3*e+2]*k[2];Rp[e]=Rk[3*e]*p[0]+Rk[3*e+1]*p[1]+Rk[3*e+2]*p[2];Rq[e]=Rk[3*e]*q[0]+Rk[3*e+1]*q[1]+Rk[3*e+2]*q[2];}
+    double kQk=k[0]*Qk[0]+k[1]*Qk[1]+k[2]*Qk[2];
+    // S_ij = -i<(k.u_q)u_p,i u_k,j*>.  source of u_k*: +i[(k.u_q*)u_p* + (k.u_p*)u_q*]; of u_p: -i[(p.u_k)u_q* + (p.u_q*)u_k] (k-q=p); of u_q: -i[(q.u_k)u_p* + (q.u_p*)u_k]
+    for(int i=0;i<3;i++)for(int j=0;j<3;j++){double s=kQk*P[3*i+j]+Pk[i]*Qk[j];
+      // u_p part, projected with P_p: -[ Qk_i' (R p)_j + (k Q p) R_i'j ]
+      double kQp=Qk[0]*p[0]+Qk[1]*p[1]+Qk[2]*p[2],kd=0,Rd=0;for(int e=0;e<3;e++){kd+=p[e]*Qk[e];Rd+=p[e]*Rk[3*e+j];}
+      s-=(Qk[i]-p[i]*kd/p2)*Rp[j]+kQp*(Rk[3*i+j]-p[i]*Rd/p2);
+      // u_q part: k.P_q[...] : -[ (k.P_q <u_p*..>)...]
+      double kq=(k[0]*q[0]+k[1]*q[1]+k[2]*q[2])/q2,kk[3];for(int e=0;e<3;e++)kk[e]=k[e]-kq*q[e];double a1=P[3*i]*kk[0]+P[3*i+1]*kk[1]+P[3*i+2]*kk[2],Pq=P[3*i]*q[0]+P[3*i+1]*q[1]+P[3*i+2]*q[2],kR=kk[0]*Rk[j]+kk[1]*Rk[3+j]+kk[2]*Rk[6+j];
+      s-=a1*Rq[j]+Pq*kR; o[t.k][3*i+j]+=th*s;}}
+   double x=0;for(size_t k=0;k<n;k++){M3 z=o[k];for(int i=0;i<3;i++)for(int j=0;j<3;j++){double y=0;for(int e=0;e<3;e++)y+=PR(N.k[k],N.k2[k],i,e)*z[3*e+j];o[k][3*i+j]=y;}z=o[k];for(int i=0;i<3;i++)for(int j=0;j<3;j++){double y=0;for(int e=0;e<3;e++)y+=z[3*i+e]*PR(N.k[k],N.k2[k],e,j);o[k][3*i+j]=y;}z=o[k];for(int i=0;i<3;i++)for(int j=0;j<3;j++)o[k][3*i+j]=z[3*i+j]+z[3*j+i];x+=o[k][0]+o[k][4]+o[k][8];}xs=x;}
+  for(size_t k=0;k<n;k++){const auto&q=N.k[k];double L[3][3];for(int i=0;i<3;i++)for(int j=0;j<3;j++)L[i][j]=(j==1?2*q[i]*q[0]*S/N.k2[k]:0)-(i==0&&j==1?S:0)-(i==j?nu*N.k2[k]:0);for(int i=0;i<3;i++)for(int j=0;j<3;j++){double z=N.k2[k]<=3.2?f*PR(q,N.k2[k],i,j):0;for(int e=0;e<3;e++)z+=L[i][e]*R[k][3*e+j]+L[j][e]*R[k][3*e+i];o[k][3*i+j]+=z;}}};
+ for(int i=0;i<nt;i++){const Net&N=A[i%per],&N1=A[i%per+1];vector<M3> d,d1;rhs(R,N,d);vector<M3> x(N1.n.size(),M3{}),y=x;vector<int> old(N1.n.size(),-1);for(size_t k=0;k<x.size();k++){auto it=N.id.find(N1.n[k]);if(it==N.id.end())continue;old[k]=it->second;for(int e=0;e<9;e++){x[k][e]=R[old[k]][e]+dt*d[old[k]][e];y[k][e]=R[old[k]][e]+dt/2*d[old[k]][e];}}
+  rhs(x,N1,d1);for(size_t k=0;k<x.size();k++)if(old[k]>=0)for(int e=0;e<9;e++)y[k][e]+=dt/2*d1[k][e];
+  if((i+1)%per==0){const Net&Z=A[0];R.assign(Z.n.size(),M3{});for(size_t k=0;k<R.size();k++){I3 l=Z.n[k];l[1]+=l[0];auto it=N1.id.find(l);if(it!=N1.id.end())R[k]=y[it->second];}}else R=y;
+  const Net&Z=A[(i+1)%per];double E=0,U=0,X=0;for(size_t k=0;k<R.size();k++){double e=R[k][0]+R[k][4]+R[k][8];E+=e;U+=2*R[k][1];if(Z.k2[k]>3.2)X+=e;}if(!isfinite(E)||E>1e4){printf("kind %d a %g blew up\n",kind,a);return 0;}if((i+1)*dt>T0&&(i+1)%per==0){Ea+=E;Ua+=U;Xa+=X;cnt++;}}
+ printf("kind %d a %.4g: energy %.4f stress %.4f unstirred share %.3f  exchange sum %.1e\n",kind,a,Ea/cnt,Ua/cnt,Xa/Ea,xs);}
