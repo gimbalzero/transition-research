@@ -1,0 +1,57 @@
+"""Flow C: E(k,t) and sigma by size for an endless box, from draws recorded by exact wave size (build_C.md). Prints errors and a hash, no value.
+  python3 sizes_C.py.txt FOLDER VALUES     FOLDER: L*.npz, s*.npz (first run), rings/L*rings.npz, rings/s*rings.npz, rings/flowC2.py"""
+import sys, glob, os, hashlib, numpy as np
+from multiprocessing import Pool
+from scipy.interpolate import CubicSpline
+D, OUT = sys.argv[1:3]; sys.path.insert(0, D + "/rings"); from flowC2 import Box, NU
+t = np.arange(81)*.02; m = [20, 40, 60, 80]; pc = lambda x: " ".join("%4.1f" % a for a in 100*np.asarray(x)); v = np.linspace(0, 21, 20001); C0 = 1.5/np.trapezoid(4*np.pi*v**4*np.exp(-2*v*v/9), v)
+p0 = lambda k: 4*np.pi*k**4*np.exp(-2*k*k/9)*C0; NS = 9; KF = np.arange(.5, 12.01, .25)
+def lin(a):                                                   # exact answer without swirl on swirl, by rings, mean of the three turns
+    N, q, seed = a; b = Box(N, q); u = b.start(seed); k, k2, _ = b.K(0.); kk = k[0]*k[1]; s = 0; e = (np.abs(u)**2).sum(0)/2
+    for j in range(3):
+        u = b.turn(u) if j else u; P2 = np.abs(u[1])**2; R = (np.conj(u[0])*u[1]).real; A, B = b.rings(P2*(1 - 2*k[0]**2/k2) - 2*R*kk/k2), b.rings(-2*NU*R*kk); s = s + np.array([(y*A + y*y*B) for y in t])/3
+    K2 = np.arange(b.nr)*q*q; d = np.exp(-2*NU*K2*t[:, None]); return s*d, b.rings(e)*d
+def bins(K, q):                                               # rings joined in windows of width .5 (box 4 pi) or 1 (box 2 pi)
+    w = .5 if q < 1 else 1.; return np.round(K/w).astype(int)
+NI = 12                                                       # rounds in which a window's own shape replaces the starting one (0: the first, biased reading)
+def smooth(E, X, q):                                          # E, X: times, rings, draw means. Returns ln[E/p0-shape](k, t) and h = X/E as splines in k
+    K = np.sqrt(np.arange(E.shape[1]))*q; B = bins(K, q); nb = int(14/(.5 if q < 1 else 1.)); S = lambda a: np.array([np.bincount(B, y, B.max() + 1)[1:nb] for y in a]); e, x = S(E), S(X); ke = S(E*K)/e
+    r0 = np.exp(-2*K**2/9)*K**2*S1[q]; G = []; use = (B >= 1) & (B < nb)
+    for i in range(len(E)):
+        g = np.log(e[i]/S(r0[None])[0])
+        for _ in range(NI): f = CubicSpline(ke[i], g); w = np.where(use, r0*np.exp(np.where(use, f(K), 0.)), 0.); a = S(w[None])[0]; kw = S((w*K)[None])[0]/a; g = g + np.log(e[i]/a) + f(kw) - f(ke[i])
+        G.append(CubicSpline(ke[i], g))
+    return G, [CubicSpline(ke[i], x[i]/e[i]) for i in range(len(E))]
+def pipe(E, X, q, times):                                     # shells n - .5 <= k < n + .5 of the endless box, n = 1..NS, and E at KF
+    G, H = smooth(E[times], X[times], q); y = np.linspace(-.5, .5, 21); out = [[], [], []]
+    for i, T in enumerate(times):
+        e = lambda k: p0(k)*np.exp(G[i](k)); n = np.arange(1, NS + 1)[:, None] + y; tt = t[T]; I = lambda f: np.trapezoid(f, dx=.05, axis=1); l = p0(n)*np.exp(-2*NU*n*n*tt)*(tt*4/15 + tt*tt*2*NU*n*n/15)
+        b = np.arange(.5, NS + 1); fl = tt*b*e(b)/15; out[0].append(I(e(n))); out[1].append(I(l + H[i](n)*e(n)) + np.diff(fl)); out[2].append(e(KF))
+    return [np.array(o) for o in out]
+if __name__ == "__main__":
+    S1 = {}; R = {}
+    for c, N, q in (("L", 128, .5), ("s", 64, 1.)):
+        old = sorted(glob.glob(D + "/%s*.npz" % c)); new = [D + "/rings/" + os.path.basename(f)[:-4] + "rings.npz" for f in old]; O, W = [np.load(f) for f in old], [np.load(f) for f in new]; big = lambda a, b: np.abs(a - b).max()/np.abs(a).max()
+        same = max(max(big(a["sigma"].sum(2), b["sigma"].sum(2)), big(a["E"].sum(1), b["E"].sum(1)), big(a["path"], b["path"])) for a, b in zip(O, W)); print("%s: %d draws; totals and memory against the first run, largest relative change %.0e   %s" % (c, len(W), same, "passed" if same < 1e-9 else "FAILED, STOP")); 
+        if same >= 1e-9: sys.exit(1)
+        b = Box(N, q); S1[q] = b.rings(np.where(b.ring > 0, 1., 0.)); K2 = np.arange(b.nr)*q*q; S1[q] = S1[q]*1.5/(S1[q]*K2*np.exp(-2*K2/9)*(K2 < 441)).sum()
+        with Pool(4) as p: Z = p.map(lin, [(N, q, int(os.path.basename(f)[1:-4])) for f in old], chunksize=1)
+        E = np.array([w["E"] for w in W]); X = np.array([w["sigma"].mean(0) for w in W]) - np.array([z[0] for z in Z]); V = np.array([z[1] for z in Z]); R[c] = (E, X, V, q)
+    fit = lambda c, w=None, visc=False, times=m: (lambda E, X, V, q: pipe((V if visc else E)[w].mean(0), 0*X[0] if visc else X[w].mean(0), q, times))(*R[c][:3], R[c][3]) if w is not None else fit(c, slice(None), visc, times)
+    ex = np.array([[np.trapezoid(p0(n := np.linspace(j - .5, j + .5, 201))*np.exp(-2*NU*n*n*t[T]), n) for j in range(1, NS + 1)] for T in m])
+    print("test on viscosity alone, shells 1 to %d, largest miss at the four times, per cent of the shell: large %s | small %s" % (NS, *[pc(np.abs(fit(c, None, True)[0]/ex - 1).max(0)) for c in "Ls"]))
+    tail = lambda k: 1 + .02*np.exp(-k)/(k*k*np.exp(-2*k*k/9))         # a known spectrum whose tail falls off gently, as a stirred one does; made up, nothing from the flow in it
+    xt = np.array([[np.trapezoid(p0(n := np.linspace(j - .5, j + .5, 201))*tail(n)*np.exp(-2*NU*n*n*t[T]), n) for j in range(1, NS + 1)] for T in m])
+    for NI in (0, 12):
+        print("test on a known spectrum with a gentle tail, %2d rounds, same: " % NI + " | ".join("%s %s" % (c, pc(np.abs(pipe((lambda V, q: V*tail(np.maximum(np.sqrt(np.arange(V.shape[1]))*q, .3)))(R[c][2].mean(0), R[c][3]), 0*R[c][1][0], R[c][3], m)[0]/xt - 1).max(0))) for c in "Ls"))
+    F, jk = {}, {}
+    for c in "Ls":
+        n = len(R[c][0]); F[c] = fit(c); J = [fit(c, np.arange(n) != i) for i in range(n)]; jk[c] = [np.sqrt((n - 1)/n*sum((j[k] - sum(x[k] for x in J)/n)**2 for j in J)) for k in range(3)]
+    tot = np.load(D + "/values_C2.npz")["sigma"][m]; err = [np.sqrt(jk["L"][k]**2 + (np.abs(F["s"][k] - F["L"][k]) + np.hypot(jk["L"][k], jk["s"][k]))**2) for k in range(3)]
+    print("sigma by size, shells 1 to %d, in per cent of total sigma" % NS)
+    for i, T in ((1, .8), (3, 1.6)): print("  t = %.1f  scatter %s | |d| %s | bed's error %s" % (T, pc(jk["L"][1][i]/tot[i]), pc(np.abs(F["s"][1][i] - F["L"][1][i])/tot[i]), pc(err[1][i]/tot[i])))
+    print("E(k,t), shells 1 to %d, in per cent of the shell" % NS)
+    for i, T in ((1, .8), (3, 1.6)): print("  t = %.1f  scatter %s | |d| %s | bed's error %s" % (T, pc(jk["L"][0][i]/F["L"][0][i]), pc(np.abs(F["s"][0][i]/F["L"][0][i] - 1)), pc(err[0][i]/F["L"][0][i])))
+    print("shells against total sigma (1 to %d; the rest lies outside), per cent: %s" % (NS, pc(np.abs(F["L"][1].sum(1)/tot - 1))))
+    full = fit("L", None, False, list(range(81))); val = dict(t=t, k=KF, shells=np.arange(1., NS + 1), E_of_k=full[2], E_shell=full[0], sigma_by_size=full[1], times_err=t[m], sigma_by_size_err=err[1], E_shell_err=err[0], E_of_k_err=err[2]); np.savez(OUT, **val)
+    print("hash of the values rounded to 5 places:", hashlib.sha256("".join("%s:%s;" % (j, ",".join("%.5f" % (z + 0.) for z in np.round(np.asarray(val[j]).ravel(), 5))) for j in sorted(val)).encode()).hexdigest())

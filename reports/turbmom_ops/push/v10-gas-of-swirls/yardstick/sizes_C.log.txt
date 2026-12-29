@@ -1,0 +1,13 @@
+L: 12 draws; totals and memory against the first run, largest relative change 8e-11   passed
+s: 40 draws; totals and memory against the first run, largest relative change 5e-11   passed
+test on viscosity alone, shells 1 to 9, largest miss at the four times, per cent of the shell: large  1.4  0.7  0.6  0.9  0.8  0.0  0.1  0.6  0.7 | small  3.2  0.9  2.3  0.3  1.8  0.8  0.1  0.6  0.2
+test on a known spectrum with a gentle tail,  0 rounds, same: L  1.5  1.2  0.9  0.6  1.8  1.3  1.5  0.8  1.9 | s  3.4  0.6  3.0  3.5  5.8  4.4  4.5  2.5  4.2
+test on a known spectrum with a gentle tail, 12 rounds, same: L  1.4  0.7  0.6  0.9  0.8  0.0  0.1  0.6  0.5 | s  3.3  0.9  2.3  0.3  1.8  0.7  0.1  0.7  0.3
+sigma by size, shells 1 to 9, in per cent of total sigma
+  t = 0.8  scatter  0.2  0.6  0.5  0.5  0.2  0.1  0.1  0.0  0.0 | |d|  0.2  2.5  0.6  1.7  0.1  0.0  0.2  0.0  0.0 | bed's error  0.8  3.6  1.9  2.5  0.5  0.2  0.3  0.1  0.1
+  t = 1.6  scatter  0.4  1.2  1.1  0.6  0.2  0.1  0.0  0.0  0.0 | |d|  0.8  1.3  1.8  1.1  0.1  0.0  0.0  0.0  0.0 | bed's error  2.4  3.6  3.9  2.1  0.4  0.2  0.1  0.1  0.1
+E(k,t), shells 1 to 9, in per cent of the shell
+  t = 0.8  scatter  2.4  1.8  1.3  0.4  0.4  0.6  0.6  0.5  0.5 | |d|  0.2  3.1  3.1  0.8  1.7  1.3  0.9  1.3  3.7 | bed's error  5.7  6.5  4.9  2.3  3.0  2.6  2.3  2.5  4.9
+  t = 1.6  scatter  2.9  1.7  1.3  0.9  0.6  0.8  0.8  0.8  0.6 | |d|  7.1  2.6  1.7  0.2  3.4  2.3  2.4  2.1  3.1 | bed's error 14.4  5.7  3.9  2.0  4.9  4.0  4.0  3.6  4.7
+shells against total sigma (1 to 9; the rest lies outside), per cent:  1.0  1.0  1.2  1.5
+hash of the values rounded to 5 places: e3d82ee1e3b87e762977fd1f62259906d42a575e032741282a1f368d9a951cdd

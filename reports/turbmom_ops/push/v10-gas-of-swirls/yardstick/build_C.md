@@ -47,3 +47,6 @@ Same program, seeds, boxes, step; only the filing changes: each wave under (k/q)
 
 ## What "the draws' value" is (20:40 UTC, asked by Ermengild's gate judge before any answer of theirs exists)
 Fixed in commit 32815fb by the hash in `bed_C2.log.txt` (b1a01966...8b60, over the whole values file, rounded to 5 places). The value of sigma is the mean over the 12 draws of the large box, each draw's known deviation in the exchange-free part taken out by regression, **not corrected for the box.** The repeat run by exact wave size may change sizes, E and their errors; the value and error of total sigma stay those of 32815fb whatever it gives, or the comparison is stopped and the reason told.
+
+## The repeated run, outcome (21:40 UTC)
+Passed its condition: totals and memory as before to 8e-11 (line 1e-9). The reading by size (`sizes_C.py.txt`) was mended once, after its errors but no value had been looked at; reason, test and both logs: `result_C.md`, last section. Values file: hash in `sizes_C.log.txt`. Total sigma stays that of 32815fb.
