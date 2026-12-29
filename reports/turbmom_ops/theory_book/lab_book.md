@@ -2660,3 +2660,12 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 - **Outcome.** The uniform ride is cured, by hand. In a small flat flow without a ride the unstirred sizes hold 28 to 30% too little energy, ordinary pairs 5 to 9% off. Stopping line crossed. PROVISIONAL.
 - **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it as forgetting (supported by the judge's two runs).
 - **What it taught.** For this closure, what the legs of a trio share must be known at trio level.
+
+### 2026-12-29 — Ten versions read side by side (Ada, HINT)
+[Page](../push/across.md).
+- **Question.** Do the first findings of versions 3 to 10 combine, and what do they say about version 2?
+- **Reasoning.** Compare where each clean split stops. Then one combination by hand: random trio signs, as in the pair closure, but as random as a harmless ride allows.
+- **Outcome.** Most stop at the same place: like-sized swirls at strong exchange. The combination is dropped: harmless for every carrier leaves only the exact flow; for endlessly slow ones only, the way the signs line up with size ratio is a dial.
+- **Label.** HINT, one hand, mostly unjudged pages.
+- **What broke.** Nothing new; no form was built.
+- **What it taught.** A split is tested early by moving its border twofold. Strong swirls remember their stirring more, so a sea common to all trios is the wrong picture (small nets, version 9).

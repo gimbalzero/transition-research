@@ -1,0 +1,32 @@
+# Across the versions: what fits together (Ada, newest first)
+My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
+
+## 29 December 2026, 16:15 UTC
+**The same wall from six sides.** A clean split is easy, and exact on each side. What fails is the border, where swirls are alike in size and trade strongly.
+
+| Version | Clean part | Where it stops |
+|---|---|---|
+| 2.1 | pairs from a moving particle: uniform ride harmless | the frame's own motion is paid for as forgetting (judged, small flat flow) |
+| 3 | one large motion solved exactly | every card needs a rule for the finer motion |
+| 4 | mean and streaks exact | what makes swirls let go of the momentum they carry (hint) |
+| 5 | exact change as sizes come in | answer moves with the filter's shape, 23 and 28% (provisional) |
+| 7 | shape and strength kept, phase dropped | the memory left over is out of reach by cost |
+| 9 | chain from rest works at weak exchange | strong exchange, four waves |
+
+**What this rules in.** The rule wanted acts between like-sized swirls at strong exchange. A split that only moves this border doesn't help, unless the answer stops moving with it. So every split gets one early test: move the border twofold.
+
+**Finds worth carrying over**
+1. *Strong swirls aren't well mixed* (9, small nets): the stronger the event, the more it remembers the stirring. This goes against forms C and D of version 2, which gave every trio one common sea, and against likeliest-state forms (8).
+2. *An averaged demand is met most cheaply by a rare strong part* (8). The same picture from the other end: form D failed through rare strong seas (judged).
+3. *Strength and exchange stay tied with many partners* (7; open by its lines, with a judge). Points the same way as 1.
+4. *No memory time at all* (6): exact laws tie down a push between two followed particles. Judged with limits; it needs a given power for the average squared push. It is the only road here that doesn't meet the clash of ride and forgetting.
+5. *Box length is a dial* (4): the part uniform along the stream holds a share near 2l/L of the energy, if the correlation along the stream has a finite length. So the split along the stream is a study, not an equation.
+
+**Tried in thought and dropped: random trio signs that respect rides.** Pairs are what is left when every trio's sign is random (8: the least tied choice). Ask instead for the most random signs that leave rides harmless. If the ride must be harmless for every carrying wave, no freedom is left and it is the exact flow (`trio-in-sea/page.md`, on six wave sets). If only for endlessly slow carriers, the signs at any finite size ratio stay free, and how fast they line up is a dial. Nothing in between is forced that I can see. One hand.
+
+**Decisions**
+- Version 3 doesn't take the split along the stream. It goes on with one eddy standing on the wall in a finer medium (card 4A, form C), where the slope is an output, and attacks the assumed medium.
+- Version 7's next kept set gets the driven trio 5, 1, 1 first.
+- Version 2.1 builds no fifth relative of forms C, D and R. It takes up again with a new ingredient: 3 if upheld, or 4.
+
+**Not checked.** Any of the unjudged items by a second hand; versions 5, 6 and 10 were read by status and "For Ada" only.
