@@ -1,0 +1,24 @@
+f11 f12 against b11 b12: blocks 40 and 40 of 50 units; bars are two standard errors
+  loss rate, full                      +- 0.162
+  loss rate, restricted                +- 0.079
+  gap                                  +- 0.180
+  gap / restricted                     +- 0.066
+  share: pressure, swirls on swirls    +- 0.053
+  share: handing on                    +- 0.005
+  share: indirect                      +- 0.054
+f11 f12 against b11 b12: blocks 20 and 20 of 100 units; bars are two standard errors
+  loss rate, full                      +- 0.161
+  loss rate, restricted                +- 0.063
+  gap                                  +- 0.172
+  gap / restricted                     +- 0.063
+  share: pressure, swirls on swirls    +- 0.050
+  share: handing on                    +- 0.005
+  share: indirect                      +- 0.051
+f11 f12 against b11 b12: blocks 10 and 10 of 200 units; bars are two standard errors
+  loss rate, full                      +- 0.154
+  loss rate, restricted                +- 0.075
+  gap                                  +- 0.171
+  gap / restricted                     +- 0.063
+  share: pressure, swirls on swirls    +- 0.049
+  share: handing on                    +- 0.006
+  share: indirect                      +- 0.049

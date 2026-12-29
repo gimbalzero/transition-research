@@ -1,0 +1,9 @@
+ok  PRESSURE | WORD: PRESSURE | p 0.15 on 0.02 of gap 0.15 | pressure, swirls on swirls    +0.981 +- 0.071  handing on                    +0.131 +- 0.009  indirect                      -0.112 +- 0.080
+ok  HANDING ON | WORD: HANDING ON | p 0.02 on 0.15 of gap 0.15 | pressure, swirls on swirls    +0.138 +- 0.010  handing on                    +1.037 +- 0.077  indirect                      -0.176 +- 0.087
+ok  INDIRECT | WORD: INDIRECT | p 0.01 on 0.02 of gap 0.15 | pressure, swirls on swirls    +0.065 +- 0.005  handing on                    +0.131 +- 0.010  indirect                      +0.804 +- 0.015
+ok  INDIRECT | WORD: INDIRECT | p 0.00 on 0.00 of gap 0.15 | pressure, swirls on swirls    -0.000 +- 0.000  handing on                    -0.000 +- 0.000  indirect                      +1.000 +- 0.000
+ok  NO MISSING LOSS | WORD: NO MISSING LOSS | p 0.10 on 0.00 of gap 0.00 | pressure, swirls on swirls    -9.856 +- 12.131  handing on                    +0.000 +- 0.000  indirect                      +10.856 +- 12.131
+ok  NO MISSING LOSS | WORD: NO MISSING LOSS | p 0.10 on 0.00 of gap -0.05 | pressure, swirls on swirls    -1.841 +- 0.472  handing on                    +0.000 +- 0.000  indirect                      +2.841 +- 0.472
+ok  MIXED | WORD: MIXED | p 0.08 on 0.07 of gap 0.15 | pressure, swirls on swirls    +0.568 +- 0.025  handing on                    +0.497 +- 0.022  indirect                      -0.065 +- 0.047
+BAD MIXED | WORD: UNCONVERGED (would be: MIXED): a share moves with the net | p 0.35 on -0.20 of gap 0.15 | pressure, swirls on swirls    +2.323 +- 0.097  handing on                    -1.327 +- 0.056  indirect                      +0.004 +- 0.042
+ok  WORD: UNCONVERGED (would be: PRESSURE): the finer net gives HANDING ON; a share moves with the net
