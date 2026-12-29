@@ -1,0 +1,6 @@
+/tmp/claude-0/s/486310496883/scratchpad/sunniva/own/own.py:15: RuntimeWarning: overflow encountered in square
+  return r, K_**2*np.exp(y)/em**2*2*y
+/tmp/claude-0/s/486310496883/scratchpad/sunniva/own/own.py:15: RuntimeWarning: overflow encountered in square
+  return r, K_**2*np.exp(y)/em**2*2*y
+/tmp/claude-0/s/486310496883/scratchpad/sunniva/own/own.py:15: RuntimeWarning: overflow encountered in square
+  return r, K_**2*np.exp(y)/em**2*2*y

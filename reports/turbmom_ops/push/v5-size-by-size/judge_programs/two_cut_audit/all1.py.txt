@@ -1,0 +1,10 @@
+import numpy as np, sys
+from multiprocessing import Pool
+from own import *
+def f(a):
+    i,h=a; z=Own(i,1.,h=h); p=z.closure(); return i,p,{s:z.cut1(s) for s in SH}
+if __name__=='__main__':
+    with Pool(4) as pool:
+        for i,p,d in pool.imap(f,[(i,.04) for i in range(12)]):
+            print(i,'pairs',*['%.6f'%x for x in p])
+            for s in SH: print(i,s,*['%.6f'%x for x in d[s]],flush=True)

@@ -1,0 +1,7 @@
+import numpy as np
+from own import Own
+for i in (0,6,7):
+    for c in (.05,.025,.0125):
+        for h in (.04,.02):
+            z=Own(i,c,h=h); p=z.closure(); L=z.leading(); s=z.cut1('smooth',rtol=1e-8) if h==.04 and c!=.0125 else None
+            print(i,c,h,'pairs %.5f'%(np.linalg.norm(p-L)/np.linalg.norm(L)), '' if s is None else 'cut1smooth %.5f'%(np.linalg.norm(s-L)/np.linalg.norm(L)),flush=True)

@@ -1,0 +1,13 @@
+import numpy as np, subprocess, sys, time
+from own import net
+P='/tmp/claude-0/s/486310496883/scratchpad/wt-sunniva/reports/turbmom_ops/push/v5-size-by-size/programs/'
+X={}
+for l in open(P+'exact_1.log.txt'):
+    p=l.split()
+    if p[2]=='dt0.02': X[int(p[0])]=np.array(list(map(float,p[4:10])))
+i=int(sys.argv[1]); c=1.; A,n,F=net(i); EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+s='%r\n'%c+'\n'.join('%r %r'%(float(x),float(y)) for x,y in zip(n,F))+'\n'+'\n'.join('%r %r %r'%tuple(float(A[t,a]) for a in e) for t,e in enumerate(EDGE))
+t0=time.time()
+o=np.array([list(map(float,r.split())) for r in subprocess.run(['./mc','.02',sys.argv[2],str(1234+i)],input=s,capture_output=True,text=True,check=True).stdout.splitlines()])
+e=n*(o-F); m=e.mean(0); sd=e.std(0,ddof=1)/20**.5
+print(i,'own',np.round(m,6),'se',np.linalg.norm(sd)/np.linalg.norm(X[i]),'diff/|x|',np.linalg.norm(m-X[i])/np.linalg.norm(X[i]),'sum',m.sum(),'t',time.time()-t0,flush=True)

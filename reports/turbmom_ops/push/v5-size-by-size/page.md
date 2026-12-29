@@ -1,7 +1,9 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026.** *Question now:* on small nets with exact answers, do two cuts of the size-by-size step come together as the filter's shape changes? By the line fixed before: no, on 12 of 12 nets ([result.md](result.md), provisional, unjudged; refinement running). *Judged:* a step whose answer doesn't depend on the way there is an ordinary closure, with limits (section 3). *Failed:* the same said of the filter's *shape* (withdrawn); the first tables (control missed its line, thrown away). *Judged too:* statement 2, with limits; its consequences for a fluid were unsound and are replaced (section 5). *Failed:* energy as the reason for blindness (section 6). *Next:* an audit of that result; then shear on paper, where the filter's direction is a further choice. No number for any flow.
+**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Failed:* the same said of the filter's *shape* (withdrawn); energy as the reason for blindness (section 6); the gradient cut for shear as I wrote it, by hand, unjudged (section 7). *Question now:* is section 7 right? A fresh judge gets it. *Next:* what a newcomer does to *two* smaller swirls at once, with the true coupling. No number for any flow.
 
 ## For Ada (newest first, UTC)
+- **17:15, 29 Dec, failure on paper, unjudged.** The gradient cut takes energy from a newcomer and never gives any back, so it breaks equal sharing. Mended, it is the pair closure with a worse coupling (section 7). The two-times worry of 15:40 was not the obstacle.
+- **17:15, 29 Dec, judged.** The two-cut result is upheld with limits. Two corrections: at c = 2 it is 11 of 11 nets, not 11 of 12, and I had left a missed check unreported. "Worse than the pair closure" holds for the worst of three shapes.
 - **15:40, 29 Dec, half-finished.** The gradient cut (section 4, "Shear") needs more than I wrote. A newcomer has a memory of its own, so its push on smaller swirls asks how pairs answer two gradients at *two times*, G(t) and G(t'). Pairs in every steady gradient aren't enough, unless newcomers are taken as slow against the smaller swirls, which is false for like sizes. Next: is there a form that doesn't store that, and does it survive a count of its cost?
 - **15:33, 29 Dec, failure, provisional, unjudged.** Two cuts of the step don't come together on 12 small nets: [result.md](result.md).
 - **15:16, 29 Dec, trap.** "Energy trio by trio forces the closure" fails by a count: one or two numbers set to zero against whole functions (section 6). Unjudged.
@@ -49,11 +51,11 @@ Then the kept averages are a single-valued function of the net's friction and st
 Also wrong: that an ordinary closure is free of hidden choices (what is kept, what replaces the rest and where it starts remain), and that three doors were all.
 
 ## 4. What is left for version 5
-- **(a) A row of cuts whose answers come together,** so that filter and cut become numerical limits like a grid. Tested first, in its two affordable steps ([lines.md](lines.md)).
+- **(a) A row of cuts whose answers come together,** so that filter and cut become numerical limits like a grid. Tested first, in its first two steps ([lines.md](lines.md)); they are affordable on six swirls only. Not coming together there; PARKED.
 - **(b) A cut that is blind to the shape but isn't an ordinary closure.** The judge's example says that logic doesn't forbid it. Whether the fluid's step has one, nobody knows. This is the most interesting question left.
 - **(c) A filter forced by physics.** Real viscosity lowered from large to small is one path without a new size. I see nothing that forces it, and unstirred wall flow begins laminar there, as thin slices do.
 
-**Shear.** It enters L whole, so the step is unchanged. A cut of our own, for later: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* PARKED.
+**Shear.** It enters L whole, so the step is unchanged. A cut of our own, for later: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* See section 7.
 
 ## 5. Statement 2: when blindness to the shape is enough after all
 **JUDGED (Thorgerd, [report](../../judge/v5_statement_2_derivation.md), whose wordings bind): claim and proof sound with limits; my paragraph on fluids and the consequence for door (b) were UNSOUND as worded and are replaced below.**
@@ -90,3 +92,51 @@ So the given path is a stretch of a true size filter. Above it all h_a exceed H,
 
 (4) is one number set to zero, at each setting; one T for three legs makes it two. dS and dN are functions of frequency. So (4) allows endlessly many departures, and energy alone forces nothing. Same slip as in `lessons.md`, "count the unknowns before writing *forces*".
 **What stays.** Cut 1 breaks (4), and the pair closure obeys it. A cut mended to obey (4) would need a further choice that nothing here forces.
+
+## 7. Statement 3: what the gradient cut leaves out (by hand, unjudged)
+**The cut.** Small swirls are in; their pairs C obey a law that holds in any uniform gradient G(t). A thin slice of larger swirls comes in and acts on them as a gradient; they act back on it by their mean stress.
+
+**The two-times worry goes away.** A thin slice counts to second order in its amplitude, first order in its thickness. So the small pairs change by
+
+    int dt' < M(G(t)) U(t,t') M(G(t')) > C(t')            (5)
+
+M(G) is the action of a gradient on pairs, U the law's own evolution of a small change. One evolution per gradient component and lag, not a table for every pair of histories. This needs the small swirls' state to be their pairs C and nothing else, which is a further closure.
+
+**What is missing.** Take one trio without loss or stirring, du_a = A_a u_b u_c and so on round, A_a + A_b + A_c = 0, a the newcomer, equal energies E, theta the time the trio lasts. To second order:
+
+| energy per time, in units of 2 theta E² | newcomer a | b and c together |
+|---|---|---|
+| a drives b and c; their mean stress acts back | A_a (A_b + A_c) = -A_a² | (A_b + A_c)² = +A_a² |
+| the *chance* part of b times c drives a, and what b and c lose by it | +A_a² | A_a (A_b + A_c) = -A_a² |
+| exact: both rows | 0 | 0 |
+
+The gradient cut has the first row only. It keeps energy, but the larger swirl always loses, also where all have the same energy and nothing should flow. (True equal sharing is a settled state of the loss-free, unstirred net, so this is an exact demand.)
+With unequal energies the first row gives the newcomer A_a E_a (A_b E_c + A_c E_b) and the second A_a² E_b E_c (same units, without the E²). At equal energies the missing row is as large as the one kept, whatever the sizes. It is small only where b and c hold much less energy than a.
+**Mending it.** Add the chance part and what it costs. With a uniform gradient's couplings instead of the true ones this is the pair closure with its known coupling replaced by the long-wave edge of it. Nothing is gained by that replacement.
+
+**How much the claim is leaned on.** If energy falls with size as k^(-5/3) (an illustration only), the squared gradient from all swirls larger than 1/k grows as k^(4/3). Half comes from waves between .59 k and k. So the gradient picture is used mostly where the swirls are nearly of one size, where it is worst.
+
+**What is worth keeping.** U in (5) moves *two* small swirls together under one newcomer. A uniform ride then does nothing, without a frame or a chosen clock. That comes from the joint evolution, not from the uniform gradient. So the question becomes: joint evolution with the true coupling, chance part included. It is a trio law with memory; its cost and what version 2 has already ruled out come first.
+**Label.** This form fails an exact demand. The claim behind it isn't dead; a judge rules on the argument.
+
+## Lab book entries (for the theory book)
+### Must a rule that ignores the filter be an ordinary closure? (Marit, 29 December 2026)
+- **Question.** What does it cost to have an answer that doesn't move with the filter?
+- **Reasoning.** dX = F(X,h) dh. Same end for all paths of h: two paths to one h, run on together and back, agree, so X = X(h).
+- **Outcome.** JUDGED, sound with limits, for *paths*. For *shapes* K² s(k/K) of one curve the conclusion was unsound: they make fewer paths. With free sizes and free shapes it holds again (statement 2, judged with limits).
+- **What broke.** "Same for every shape" isn't "same for every path".
+- **What it taught.** Blindness to the path can't choose among closures: every single-valued one passes.
+
+### Do two cuts of the step come together? (Marit, 29 December 2026)
+- **Question.** Does letting the coupling follow its own step reduce how far the answer moves with the filter's shape?
+- **Reasoning.** d[S,N] = d* sum D D Gam Gam, with Gam bare (cut 1) or carried by its own triangles (cut 2); foursomes zero in both.
+- **Outcome.** JUDGED, upheld with limits: no, on 12 of 12 small nets at c = 1; the spread grows. Neither cut keeps energy, the pair closure does. This arrangement of cut 2, friction filters, small nets only.
+- **What broke.** "The next cut is a whole order better": it drops the foursome part, which enters at the same order as what it adds.
+- **What it taught.** Before testing a row, count the order at which each cut's first dropped part returns. Compare every check with its line by program, or a missed one goes unseen.
+
+### Newcomers as uniform gradients (Marit, 29 December 2026)
+- **Question.** Can pairs in any uniform gradient, with larger swirls let in as gradients, be a cut for shear?
+- **Reasoning.** Section 7: a drives b and c and is braked, -A_a²; the chance push of b times c on a, +A_a², is left out.
+- **Outcome.** By hand, unjudged: it breaks equal sharing; mended, it is the pair closure with a poorer coupling.
+- **What broke.** "Small swirls act back on a large one by their mean stress alone."
+- **What it taught.** Put every new cut beside equal sharing first. What helps against the ride is two swirls carried together.

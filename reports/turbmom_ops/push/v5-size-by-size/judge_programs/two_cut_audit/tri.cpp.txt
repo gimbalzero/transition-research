@@ -1,0 +1,40 @@
+// generic contraction: fields (swirl, e=0:u 1:nudge); trios from table; no hand-listed diagrams, no mirror shortcuts
+#include <complex>
+#include <cstring>
+#include <cstdlib>
+typedef std::complex<float> Z;
+static const int T[4][3]={{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static int J,W; static float bare[4][3]; static int find[6][6][6], perm[6][6][6][3];
+static void init(){ memset(find,-1,sizeof(find)); for(int t=0;t<4;t++) for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++){ if(i==j||j==k||i==k)continue; int a=T[t][i],b=T[t][j],c=T[t][k]; find[a][b][c]=t; perm[a][b][c][0]=i; perm[a][b][c][1]=j; perm[a][b][c][2]=k; } }
+// full vertex for ordered triple (a,b,c) with frequencies f; g stored canonical [t][w0][w1][8], bit j = nudge on canonical leg j
+static inline void vert(const Z*g,int a,int b,int c,const int f[3],Z out[2][2][2]){ int t=find[a][b][c]; const int*p=perm[a][b][c]; int w[3]; for(int j=0;j<3;j++) w[p[j]]=f[j];
+  bool in=abs(w[0])<=J&&abs(w[1])<=J&&abs(w[2])<=J; const Z*q=in? g+8*(((size_t)t*W+w[0]+J)*W+w[1]+J):0;
+  for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){ int idx=(x<<p[0])|(y<<p[1])|(z<<p[2]); Z v=0; if(q) v=q[idx]; else if(x+y+z==1) v=bare[t][x?p[0]:y?p[1]:p[2]]; out[x][y][z]=v; } }
+static inline void prop(const Z*D,int s,int w,Z o[2][2]){ const Z*p=D+2*((size_t)s*W+w+J); o[0][0]=p[0]; o[0][1]=p[1]; o[1][0]=std::conj(p[1]); o[1][1]=0; }
+extern "C" void flow(int J_,float dv,const float*b,const Z*g,const Z*D,const Z*dD,Z*dg,Z*S,Z*N){
+  J=J_;W=2*J+1; memcpy(bare,b,sizeof(bare)); init(); float w0=dv/6.283185307179586f;
+  memset(dg,0,sizeof(Z)*4*W*W*8); memset(S,0,sizeof(Z)*6*W); memset(N,0,sizeof(Z)*6*W);
+  // coupling: triangle, derivative on one line at a time
+  for(int t=0;t<4;t++){ int a=T[t][0],bb=T[t][1],c=T[t][2];
+    for(int x=0;x<6;x++)for(int y=0;y<6;y++)for(int z=0;z<6;z++){ if(find[a][x][y]<0||find[bb][x][z]<0||find[c][y][z]<0)continue;
+      for(int wa=-J;wa<=J;wa++)for(int wb=-J;wb<=J;wb++){ int wc=-wa-wb; if(abs(wc)>J)continue; Z*o=dg+8*(((size_t)t*W+wa+J)*W+wb+J);
+        for(int p=-J;p<=J;p++){ int qy=-wa-p, qz=p-wb; if(abs(qy)>J||abs(qz)>J)continue;
+          int fa[3]={wa,p,qy}, fb[3]={wb,-p,qz}, fc[3]={wc,-qy,-qz}; Z A[2][2][2],B[2][2][2],C[2][2][2]; vert(g,a,x,y,fa,A); vert(g,bb,x,z,fb,B); vert(g,c,y,z,fc,C);
+          Z X[2][2],Y[2][2],V[2][2],dX[2][2],dY[2][2],dV[2][2]; prop(D,x,p,X);prop(dD,x,p,dX);prop(D,y,qy,Y);prop(dD,y,qy,dY);prop(D,z,qz,V);prop(dD,z,qz,dV);
+          for(int which=0;which<3;which++){ Z (*Lx)[2]=which==0?dX:X; Z (*Ly)[2]=which==1?dY:Y; Z (*Lz)[2]=which==2?dV:V;
+            // A[ea][i][j] Lx[i][k] Ly[j][m] B[eb][k][l] Lz[l][n] C[ec][m][n]
+            for(int ea=0;ea<2;ea++){ Z t1[2][2],t2[2][2]; for(int k=0;k<2;k++)for(int j=0;j<2;j++)t1[k][j]=A[ea][0][j]*Lx[0][k]+A[ea][1][j]*Lx[1][k];
+              for(int k=0;k<2;k++)for(int m=0;m<2;m++)t2[k][m]=t1[k][0]*Ly[0][m]+t1[k][1]*Ly[1][m];
+              for(int eb=0;eb<2;eb++){ Z u1[2][2],u2[2][2]; for(int k=0;k<2;k++)for(int n=0;n<2;n++)u1[k][n]=B[eb][k][0]*Lz[0][n]+B[eb][k][1]*Lz[1][n];
+                for(int m=0;m<2;m++)for(int n=0;n<2;n++)u2[m][n]=t2[0][m]*u1[0][n]+t2[1][m]*u1[1][n];
+                for(int ec=0;ec<2;ec++){ if(ea+eb+ec==0)continue; Z s=0; for(int m=0;m<2;m++)for(int n=0;n<2;n++)s+=u2[m][n]*C[ec][m][n]; o[ea|(eb<<1)|(ec<<2)]+=w0*s; } } } } } } } }
+  // pair part: (1/2) sum over ordered internal swirls; external legs (a,ea) at -w and (a,fa) at +w, minus the same with bare vertices
+  Z*zero=0; 
+  for(int a=0;a<6;a++)for(int x=0;x<6;x++)for(int y=0;y<6;y++){ if(find[a][x][y]<0)continue;
+    for(int w=-J;w<=J;w++)for(int v=-J;v<=J;v++){ int u=w-v; if(abs(u)>J)continue; int f[3]={-w,v,u}, h[3]={w,-v,-u}; Z L[2][2][2],R[2][2][2],L0[2][2][2]={},R0[2][2][2]={};
+      vert(g,a,x,y,f,L); vert(g,a,x,y,h,R); int t=find[a][x][y]; const int*p=perm[a][x][y];
+      for(int j=0;j<3;j++){ int i0=j==0,i1=j==1,i2=j==2; L0[i0][i1][i2]=bare[t][p[j]]; R0[i0][i1][i2]=bare[t][p[j]]; }
+      Z X[2][2],Y[2][2],dX[2][2],dY[2][2]; prop(D,x,v,X);prop(dD,x,v,dX);prop(D,y,u,Y);prop(dD,y,u,dY);
+      for(int i=0;i<2;i++)for(int k=0;k<2;k++)for(int j=0;j<2;j++)for(int l=0;l<2;l++){ Z d=dX[i][k]*Y[j][l]+X[i][k]*dY[j][l];
+        S[a*W+w+J]+=0.5f*w0*d*(L[1][i][j]*R[0][k][l]-L0[1][i][j]*R0[0][k][l]); N[a*W+w+J]+=0.5f*w0*d*(L[1][i][j]*R[1][k][l]-L0[1][i][j]*R0[1][k][l]); } } }
+}

@@ -1,0 +1,8 @@
+from multiprocessing import Pool
+from own import *
+def f(a):
+    i,s=a; z=Own(i,1.,h=.05,T=100.); z.coarse(22,.22); e,dg=z.cut2(s,du=.2); return i,s,e,dg
+if __name__=='__main__':
+    with Pool(3) as pool:
+        for i,s,e,dg in pool.imap(f,[(i,s) for i in range(12) for s in SH]):
+            print(i,s,*['%.6f'%x for x in e],'dg %.3f'%dg,flush=True)

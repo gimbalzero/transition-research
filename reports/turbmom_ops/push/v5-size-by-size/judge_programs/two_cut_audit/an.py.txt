@@ -1,0 +1,71 @@
+import numpy as np
+P='/tmp/claude-0/s/486310496883/scratchpad/wt-sunniva/reports/turbmom_ops/push/v5-size-by-size/programs/'
+n=np.linalg.norm; SH=('smooth','edge','even'); v=lambda q:None if q[0]=='none' else np.array(list(map(float,q[:6])))
+def L(f): return [l.split() for l in open(P+f+'.log.txt') if l.strip()]
+X={};E={}
+for c,f in ((1,'exact_1'),(.5,'exact_05'),(2,'exact_2')):
+    for p in L(f):
+        if p[2]=='dt0.02': X[c,int(p[0])]=v(p[4:])
+        E[c,int(p[0]),p[2]]=(v(p[4:]),np.array(list(map(float,p[11:17]))))
+a={};
+for p in L('cut1_main'): a[float(p[1]),int(p[0]),p[6]]=v(p[7:])
+b={}
+for p in L('cut2_main'): b[1.,int(p[0]),p[2]]=v(p[6:])
+for p in L('cut2_other'): b[float(p[1]),int(p[0]),p[2]]=v(p[6:])
+def DM(e,x,sh=SH):
+    X_=n(x); ee=[e[s] for s in sh]
+    return max(n(ee[i]-ee[j]) for i in range(len(ee)) for j in range(i))/X_, max(n(q-x) for q in ee)/X_
+get1=lambda c,i:{s:a[c,i,s+'_cut1'] for s in SH}
+get2=lambda c,i:{s:b[c,i,s] for s in SH}
+print('--- refine (line 3): change/own value, abs change')
+r1={}
+for p in L('cut1_refine'): r1[int(p[0]),p[2]+p[3]+p[4]+p[5],p[6]]=v(p[7:])
+def cmp(tag,base,new,i):
+    D0,M0=DM(base,X[1,i]); D1,M1=DM(new,X[1,i]); ok=lambda x,y: abs(x-y)<0.1*x or abs(x-y)<.002
+    print(tag,i,'D %.4f->%.4f M %.4f->%.4f'%(D0,D1,M0,M1),'OK' if ok(D0,D1) and ok(M0,M1) else 'MISS')
+for i in (0,5,9):
+    for f in ('(2,1,1,1)','(1,2,1,1)','(1,1,2,1)','(1,1,1,2)'):
+        cmp('cut1 '+f,get1(1,i),{s:r1[i,f,s+'_cut1'] for s in SH},i)
+    for tag in (('J16','m8','st2'),('J32','m8','st1'),('J32','m4','st1')):
+        new={p[2]:v(p[6:]) for p in L('cut2_refine') if int(p[0])==i and tuple(p[3:6])==tag}
+        cmp('cut2 '+''.join(tag),get2(1,i),new,i)
+    cmp('cut2 start',get2(1,i),{p[2]:v(p[7:]) for p in L('cut2_start') if int(p[0])==i},i)
+print('--- exact: max sd /max E, |dt diff|/maxE')
+from own import net
+for c in (1,):
+    for i in range(12):
+        F=net(i)[2]; x,sd=E[c,i,'dt0.02']; x4,_=E[c,i,'dt0.04']; A,nn,F=net(i); Ee=x/nn+F
+        print(i,'%.4f %.4f'%(sd.max()/Ee.max(), np.abs(x/nn-x4/nn).max()/Ee.max()), end='; ')
+print()
+print('--- pairs of shapes, c=1: D2/D1 and nets with D2>D1/2')
+for c in (1,.5,2):
+  for sh in (('smooth','edge'),('smooth','even'),('edge','even'),SH):
+    rat=[];vals1=[]
+    for i in range(12):
+        if any(b[c,i,s] is None for s in sh): continue
+        d1=DM(get1(c,i),X[c,i],sh)[0]; d2=DM(get2(c,i),X[c,i],sh)[0]; rat.append(d2/d1); vals1.append(d1)
+    print(c,sh,'ratios',np.round(sorted(rat),2),'>.5:',sum(r>.5 for r in rat),'of',len(rat),'D1 med',round(np.median(vals1),3),'D1<=.02:',sum(x<=.02 for x in vals1))
+print('--- each shape miss vs pairs, c=1')
+for t,g in ((1,get1),(2,get2)):
+    for s in SH:
+        m=[n(g(1,i)[s]-X[1,i])/n(X[1,i]) for i in range(12)]; pm=[n(a[1,i,'pairs']-X[1,i])/n(X[1,i]) for i in range(12)]
+        print('cut',t,s,'median',round(np.median(m),3),'better than pairs on nets',[i for i in range(12) if m[i]<pm[i]])
+print('pair miss median',np.median([n(a[1,i,'pairs']-X[1,i])/n(X[1,i]) for i in range(12)]))
+print('--- energy sums (max over shapes /|x|), c=1: exact, pairs')
+print(max(abs(X[1,i].sum())/n(X[1,i]) for i in range(12)), max(abs(a[1,i,'pairs'].sum())/n(X[1,i]) for i in range(12)))
+print('cut2 vs cut1 change |e2-e1|/|x| medians', {s:round(np.median([n(get2(1,i)[s]-get1(1,i)[s])/n(X[1,i]) for i in range(12)]),3) for s in SH})
+# miss difference cut2-cut1
+print('M ratio', np.round([DM(get2(1,i),X[1,i])[1]/DM(get1(1,i),X[1,i])[1] for i in range(12)],3))
+# own reruns
+import os
+for f,ref in (('cut2_own.log',2),):
+    if os.path.exists(f):
+        o={}
+        for l in open(f):
+            p=l.split(); o[int(p[0]),p[1]]=np.array(list(map(float,p[2:8])))
+        w=0
+        for (i,s),q in o.items(): d=n(q-b[1,i,s])/n(b[1,i,s]); w=max(w,d)
+        print('own cut2 rows',len(o),'worst rel diff',w)
+        for i in range(12):
+            if all((i,s) in o for s in SH):
+                d1=DM(get1(1,i),X[1,i]); d2=DM({s:o[i,s] for s in SH},X[1,i]); d3=DM(get2(1,i),X[1,i]); print(i,'own D2 %.3f M2 %.3f | theirs %.3f %.3f | cut1 %.3f %.3f ratio %.2f'%(*d2,*d3,*d1,d2[0]/d1[0]))

@@ -1,0 +1,5 @@
+import numpy as np
+exec(open('an.py').read().split("print('--- refine")[0])
+for l in open('cut2_own.log'):
+    p=l.split(); i,s=int(p[0]),p[1]; q=np.array(list(map(float,p[2:8]))); r=b[1,i,s]
+    print(i,s,'rel %.4f'%(n(q-r)/n(r)), p[-1], 'theirs cut2-cut1 %.3f'%(n(r-a[1,i,s+'_cut1'])/n(r)))

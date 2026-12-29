@@ -1,0 +1,9 @@
+import numpy as np
+from own import Own
+P='/tmp/claude-0/s/486310496883/scratchpad/wt-sunniva/reports/turbmom_ops/push/v5-size-by-size/programs/'
+W={}
+for l in open(P+'cut1_weak.log.txt'):
+    p=l.split(); W[int(p[0]),p[6]]=np.array(list(map(float,p[7:13])))
+for i in range(12):
+    z=Own(i,.05); L=z.leading()
+    print(i,' '.join('%s %.4f'%(k,np.linalg.norm(W[i,k]-L)/np.linalg.norm(L)) for k in ('pairs','smooth_cut1','edge_cut1','even_cut1')), 'maxabs print res', np.abs(L).max())

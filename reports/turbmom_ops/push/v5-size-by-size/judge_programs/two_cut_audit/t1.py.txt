@@ -1,0 +1,5 @@
+import numpy as np, sys, time
+from own import *
+z=Own(0,1.); t=time.time(); print(z.closure(), time.time()-t)
+for s in SH:
+    t=time.time(); print(s,z.cut1(s),time.time()-t,flush=True)

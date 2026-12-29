@@ -67,3 +67,8 @@ Start: S = N = 0, Gam = gam at K very large. No other part is kept, and none is 
 ## Third addition, 29 December: what happened on the way (no line moved)
 - **The first tables were read and thrown away.** The control for the edge shape missed its line (up to 12% for .2%): steps too coarse. They pointed to "not coming together". Steps are now finer for all shapes and all runs are made again; nothing else changed. First tables: `programs/first_run/`.
 - **Check (iii) missed as worded:** 9.7% at c = .1, line 1%. At c = .05, .025, .0125: 3.0, 1.1, .63%. With the grid's own .5% taken off it falls by 3.7, 3.9 and 4.0 for each halving, as a true next order must. So c = .1 isn't weak for swirls with losses down to .17. My line was wrong, not the program, as far as this shows.
+
+## Fourth addition, 29 December, after the audit (no line moved)
+- Line 2 of "before the answers count" was missed (up to 2.5% for 1%) and not reported; see [result.md](result.md).
+- The third addition says that only the step sizes changed after the first tables. The filter's end also moved, from K = .02 to .01.
+- The second addition says that only net 11 had been seen at c = .05. The rows for all twelve nets were already in the log committed a minute before.

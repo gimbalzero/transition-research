@@ -1,0 +1,18 @@
+import numpy as np
+P='/tmp/claude-0/s/486310496883/scratchpad/wt-sunniva/reports/turbmom_ops/push/v5-size-by-size/programs/'
+a={}
+for l in open(P+'cut1_main.log.txt'):
+    p=l.split()
+    if float(p[1])==1: a[int(p[0]),p[6]]=np.array(list(map(float,p[7:13])))
+b={}
+for l in open('cut1_own.log'):
+    p=l.split(); b[int(p[0]),p[1]]=np.array(list(map(float,p[2:])))
+worst=0
+for (i,k),v in b.items():
+    r=a[i,k if k=='pairs' else k+'_cut1']; d=np.linalg.norm(v-r)/np.linalg.norm(r); worst=max(worst,d)
+    if d>.003: print(i,k,d)
+print('n',len(b),'worst rel diff',worst)
+n=np.linalg.norm
+for i in range(12):
+    p=a[i,'pairs']
+    print(i,'control-vs-pairs',' '.join('%.2e'%(n(a[i,s+'_control']-p)/n(p)) for s in ('smooth','edge','even')))

@@ -1,0 +1,5 @@
+from own import *
+z=Own(5,2.)
+for s in SH:
+    try: print(s,z.cut1(s),flush=True)
+    except Exception as e: print(s,'fail',type(e),e)

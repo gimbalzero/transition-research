@@ -1,0 +1,151 @@
+import numpy as np, sys, ctypes, os
+from scipy.integrate import solve_ivp
+EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]; K_=np.array([1,1.3,1.6,2,2.5,3.2]); SH=('smooth','edge','even')
+def net(i):
+    r=np.random.default_rng(85000+i); A=np.zeros((4,6))
+    for t,e in enumerate(EDGE):
+        v=r.normal(size=3); v=v-v.mean(); v=v/np.linalg.norm(v); A[t,list(e)]=v
+    n=np.exp(r.uniform(-1.8,0,6)); F=np.exp(r.uniform(-1.5,1,6)); return A,n,F
+def filt(name,K):
+    """r_a and dr_a/dln K"""
+    if name=='even': return np.full(6,K*K), np.full(6,2*K*K)
+    if name=='edge': on=K_<K; return np.where(on,K*K-K_**2,0.), np.where(on,2*K*K,0.)
+    y=(K_/K)**2; y=np.minimum(y,600.); em=np.expm1(y)
+    r=K_**2/em
+    return r, K_**2*np.exp(y)/em**2*2*y
+class Own:
+    def __init__(s,i,c,h=.04,T=100.):
+        s.A,s.n,s.F=net(i); s.c=c; s.h=h; s.M=int(round(T/h)); s.L=1
+        while s.L<4*s.M: s.L*=2
+        s.t=np.arange(s.M)*h; s.q=2*s.n*s.F
+        s.rho=np.exp(-24./s.L); s.rn=s.rho**np.arange(s.L)
+    def pad(s,a):   # causal series with half weight at 0, padded
+        o=np.zeros((a.shape[0],s.L)); o[:,:s.M]=a; o[:,0]*=.5; return o
+    def even(s,a):
+        o=np.zeros((a.shape[0],s.L)); o[:,:s.M]=a; o[:,-s.M+1:]=a[:,:0:-1]; return o
+    def solveG(s,Sg,m):
+        G0=np.exp(-m[:,None]*s.t)
+        g0=np.zeros((6,s.L)); g0[:,:s.M]=G0
+        g0h=g0.copy(); g0h[:,0]*=.5
+        sh=s.pad(Sg)
+        k=np.fft.irfft(np.fft.rfft(g0h)*np.fft.rfft(sh),s.L)[:,:s.M]*s.h; k[:,0]=0
+        K=np.zeros((6,s.L)); K[:,:s.M]=k
+        Kz=np.fft.rfft(K*s.rn); Gz=np.fft.rfft(g0*s.rn)
+        G=np.fft.irfft((Gz-s.h*Kz/2)/(1-s.h*Kz),s.L)[:,:s.M]/s.rn[:s.M]
+        return G,G0
+    def lines(s,Sg,N,r,Sc=None,Nc=None):
+        m=s.n+r; G,G0=s.solveG(Sg,m); h=s.h
+        gh=np.fft.rfft(s.pad(G))*h; g0h=np.fft.rfft(s.pad(G0))*h; q=s.q[:,None]
+        Nh=np.fft.rfft(s.even(N))*h
+        # rfft uses e^{-iwt}; physics transform is its conjugate
+        gw=np.conj(gh); g0w=np.conj(g0h); Nw=Nh.real
+        if Sc is not None:
+            w=2*np.pi*np.arange(s.L//2+1)/(s.L*h)
+            S2=s.interp(Sc,w); N2=s.interp(Nc,w).real
+            g1=gw/(1-gw*S2); Gn=G+np.fft.irfft(np.conj(g1-gw),s.L)[:,:s.M]/h
+        else: g1=gw; N2=0; Gn=G
+        Cw=np.abs(g1)**2*(q+Nw+N2)
+        C0=q/(2*m[:,None])*np.exp(-m[:,None]*s.t)
+        C=C0+np.fft.irfft(Cw-np.abs(g0w)**2*q,s.L)[:,:s.M]/h
+        return Gn,G0,C,C0,m
+    def interp(s,z,w):
+        from scipy.interpolate import CubicSpline
+        o=np.zeros((6,len(w)),complex); sel=w<=s.J*s.dv
+        o[:,sel]=CubicSpline(np.arange(-s.J,s.J+1)*s.dv,z,axis=1)(w[sel]); return o
+    def deriv(s,G,G0,C,C0,m,dr):
+        h=s.h; d=dr[:,None]; t=s.t
+        def parts(G,C):
+            gh=np.fft.rfft(s.pad(G)); 
+            gg=np.fft.irfft(gh*gh,s.L)[:,:s.M]*h; gg[:,0]=0
+            ce=np.fft.rfft(s.even(C))
+            a=np.fft.irfft(gh*ce,s.L)[:,:s.M]*h           # int G(s) C(t-s)
+            b=np.fft.irfft(np.conj(gh)*ce,s.L)[:,:s.M]*h  # int G(s) C(t+s)
+            return gg,a+b
+        gg,cc=parts(G,C); gg0,cc0=parts(G0,C0)
+        e=np.exp(-m[:,None]*t)
+        dG=-d*(gg-gg0+t*e)
+        dC=-d*(cc-cc0+s.q[:,None]/(2*m[:,None])*e*(1/m[:,None]+t))
+        return dG,dC
+    def bub(s,X,Y):
+        """pair sums with X=(G,C) on first line, Y on the second"""
+        S=np.zeros((6,s.M)); N=np.zeros((6,s.M))
+        for tr,e in enumerate(EDGE):
+            for a in e:
+                for b in e:
+                    for d in e:
+                        if len({a,b,d})<3: continue
+                        # half sum over ordered internal pair (b,d): response on b, correlation on d, and the reverse
+                        S[a]+=.5*s.c**2*s.A[tr,a]*(s.A[tr,b]*X[0][b]*Y[1][d]+s.A[tr,d]*X[1][b]*Y[0][d]); N[a]+=.5*s.c**2*s.A[tr,a]**2*X[1][b]*Y[1][d]
+        return S,N
+    def rate1(s,Sg,N,r,dr,Sc=None,Nc=None):
+        G,G0,C,C0,m=s.lines(Sg,N,r,Sc,Nc); dG,dC=s.deriv(G,G0,C,C0,m,dr)
+        a=s.bub((dG,dC),(G,C)); b=s.bub((G,C),(dG,dC)); return a[0]+b[0],a[1]+b[1],G,C
+    def en(s,Sg,N,Sc=None,Nc=None): return s.n*(s.lines(Sg,N,0*s.n,Sc,Nc)[2][:,0]-s.F)
+    def closure(s):
+        Sg=np.zeros((6,s.M)); N=0*Sg
+        for it in range(3000):
+            G,G0,C,_,_=s.lines(Sg,N,0*s.n); S2,N2=s.bub((G,C),(G,C)); er=abs(S2-Sg).max()+abs(N2-N).max()
+            Sg=(Sg+S2)/2; N=(N+N2)/2
+            if er<1e-10: return s.en(Sg,N)
+        raise ArithmeticError('closure')
+    def cut1(s,name,K0=100.,K1=.005,rtol=3e-6):
+        M=s.M
+        def f(l,y):
+            K=np.exp(l); r,dr=filt(name,K) if name!='edge' else (np.where(K_<mid,K*K-K_**2,0.),np.where(K_<mid,2*K*K,0.))
+            a=s.rate1(y[:6*M].reshape(6,M),y[6*M:].reshape(6,M),r,dr); return np.concatenate([a[0].ravel(),a[1].ravel()])
+        kn=[K0]+([k for k in K_[::-1]] if name=='edge' else [])+[K1]; y=np.zeros(12*M)
+        for a,b in zip(kn[:-1],kn[1:]):
+            mid=np.sqrt(a*b)
+            sol=solve_ivp(f,(np.log(a),np.log(b)),y,method='RK23',rtol=rtol,atol=1e-7); assert sol.success; y=sol.y[:,-1]
+        return s.en(y[:6*M].reshape(6,M),y[6*M:].reshape(6,M))
+    def leading(s):
+        o=np.zeros(6)
+        for tr,e in enumerate(EDGE):
+            a,b,d=e; A=s.A[tr]; F=s.F; X=A[a]*F[b]*F[d]+A[b]*F[a]*F[d]+A[d]*F[a]*F[b]; th=1/(s.n[a]+s.n[b]+s.n[d])
+            for x in e: o[x]+=s.c**2*A[x]*X*th
+        return o
+    # ---- cut 2
+    def coarse(s,J,dv):
+        s.J,s.dv=J,dv; s.W=2*J+1; v=np.arange(-J,J+1)*dv; s.v=v
+        ph=np.exp(1j*np.outer(s.t,v))*s.h; ph[0]*=.5; s.ph=ph
+        lib=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/tri.so'); s.lib=lib
+    def cut2(s,name,du=.15,K0=30.,K1=.005,u0=.4):
+        M,W=s.M,s.W; b=(s.c*np.array([[s.A[t,a] for a in e] for t,e in enumerate(EDGE)])).astype('f4')
+        g=np.zeros((4,W,W,8),'c8')
+        for t in range(4):
+            for j in range(3): g[t,:,:,1<<j]=b[t,j]
+        state=[np.zeros((6,M)),np.zeros((6,M)),np.zeros((6,W),complex),np.zeros((6,W),complex),g.astype('c16')]
+        P=lambda a:a.ctypes.data_as(ctypes.c_void_p)
+        def f(K,X,mid):
+            Sg,N,Sc,Nc,g=X
+            if name=='edge': r=np.where(K_<mid,K*K-K_**2,0.); dr=np.where(K_<mid,2*K*K,0.)
+            else: r,dr=filt(name,K)
+            m=s.n+r; a0,a1,G,C=s.rate1(Sg,N,r,dr,Sc,Nc)
+            # coarse lines
+            Gv=G@s.ph
+            # correct G at coarse points from its defining relation rather than the time series
+            G_,G0=s.solveG(Sg,m); Gb=G_@s.ph; Gv=Gb/(1-Gb*Sc); Nv=((N@s.ph)*2).real; Cv=np.abs(Gv)**2*(s.q[:,None]+Nv+Nc.real)
+            d=dr[:,None]
+            D=np.stack([Cv,Gv],-1).astype('c8'); dD=np.stack([-2*d*Gv.real*Cv,-d*Gv**2],-1).astype('c8')
+            D=np.ascontiguousarray(D); dD=np.ascontiguousarray(dD); gg=np.ascontiguousarray(g,'c8')
+            dg=np.zeros((4,W,W,8),'c8'); S=np.zeros((6,W),'c8'); N2=S.copy()
+            s.lib.flow(s.J,ctypes.c_float(s.dv),P(b),P(gg),P(D),P(dD),P(dg),P(S),P(N2))
+            return [a0,a1,S.astype(complex),N2.astype(complex),dg.astype('c16')]
+        U=lambda K:np.log(K*K+u0); Ki=lambda u:np.sqrt(max(np.exp(u)-u0,0))
+        kn=[K0]+([k for k in K_[::-1]] if name=='edge' else [])+[K1]
+        X=state
+        add=lambda X,h,Y:[x+h*y for x,y in zip(X,Y)]
+        for A_,B_ in zip(kn[:-1],kn[1:]):
+            mid=np.sqrt(A_*B_); ua,ub=U(A_),U(B_); ns=max(2,int(np.ceil((ua-ub)/du))); us=np.linspace(ua,ub,ns+1)
+            def fu(u,X):
+                K=Ki(u); k=f(max(K,1e-6),X,mid); fac=np.exp(u)/(2*max(K,1e-6)**2)   # dlnK/du
+                return [fac*v for v in k]
+            for p,q in zip(us[:-1],us[1:]):
+                hh=q-p; k1=fu(p,X); k2=fu(p+hh/2,add(X,hh/2,k1)); k3=fu(p+hh/2,add(X,hh/2,k2)); k4=fu(q,add(X,hh,k3))
+                X=[x+hh/6*(a+2*b_+2*c_+d_) for x,a,b_,c_,d_ in zip(X,k1,k2,k3,k4)]
+        return s.en(X[0],X[1],X[2],X[3]), np.abs(X[4]-g_bare(b,W)).max()/np.abs(b).max()
+def g_bare(b,W):
+    g=np.zeros((4,W,W,8),'c16')
+    for t in range(4):
+        for j in range(3): g[t,:,:,1<<j]=b[t,j]
+    return g

@@ -1,0 +1,10 @@
+import numpy as np
+from multiprocessing import Pool
+from own import *
+exec(open('an.py').read().split("print('--- refine")[0])
+def f(a):
+    i,du=a; z=Own(i,1.,h=.05,T=100.); z.coarse(22,.22); return i,du,z.cut2('edge',du=du)[0]
+if __name__=='__main__':
+    with Pool(3) as p:
+        for i,du,e in p.imap(f,[(i,du) for du in (.04,) for i in range(6,12)]):
+            r=b[1,i,'edge']; print(i,du,'rel diff to theirs %.4f'%(n(e-r)/n(r)),e.round(6),flush=True)

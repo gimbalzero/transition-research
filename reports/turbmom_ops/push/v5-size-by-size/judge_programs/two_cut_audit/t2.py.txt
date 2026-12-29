@@ -1,0 +1,5 @@
+import numpy as np, time
+from own import *
+z=Own(0,1.,h=.08,T=80.)
+for J,dv,du in ((16,.25,.3),(16,.25,.15)):
+    z.coarse(J,dv); t=time.time(); e,dg=z.cut2('smooth',du=du); print(J,dv,du,e,dg,time.time()-t,flush=True)

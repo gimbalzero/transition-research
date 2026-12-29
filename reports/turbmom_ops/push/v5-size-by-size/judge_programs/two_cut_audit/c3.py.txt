@@ -1,0 +1,17 @@
+import numpy as np
+from multiprocessing import Pool
+from own import *
+exec(open('an.py').read().split("print('--- refine")[0])
+def f(a):
+    c,i=a; z=Own(i,c,h=.05); w={}
+    for s in SH:
+        try: q=z.cut1(s); r=a_[c,i,s+'_cut1']; w[s]=round(float(n(q-r)/n(r)),4)
+        except Exception: w[s]='FAIL'
+    return c,i,w
+a_=a
+if __name__=='__main__':
+    with Pool(4) as p:
+        for r in p.imap(f,[(c,i) for c in (2.,.5) for i in range(12)]): print(*r,flush=True)
+    for c in (2,):
+        ii=[i for i in range(12) if i!=5]
+        for t,g in ((1,get1),(2,get2)): print(t,'median D M without net5', np.median([DM(g(c,i),X[c,i]) for i in ii],0))
