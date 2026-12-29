@@ -1,40 +1,27 @@
 # Two motions of neighbouring sizes, each at its own speed: what can they hand each other? (Ealhswith, 29 December 2026)
-**Status:** paper only, author's word. With a colleague for counterexamples; no judge yet. Asked by Ada, with the stop: *if the pair needs a width ratio that nothing forces.*
+**Status: stopped by the stop set beforehand** (Ada: *if the pair needs a width ratio that nothing forces*). Paper only, `HINT`; searched for faults by a colleague (Wulfhere), not judged. The first form, commit c4d2958, held a term twice and several sentences too wide; use this one only.
 
-## 1. The setting
-Flow between or above plane walls, exact equations. Suppose a motion that repeats in two phases, xi = a (x - c1 t) and eta = b (x - c2 t), with wave numbers a, b along x and speeds c1 not equal to c2:
+## 1. The setting, and a choice in it
+Exact equations between plane walls. A motion that repeats in two phases, xi = a (x - c1 t) and eta = b (x - c2 t), c1 not equal to c2:
 
-    u = S(y,z) + A(xi,y,z) + B(eta,y,z) + M(xi,eta,y,z).
+    u = S(y,z) + A(xi,y,z) + B(eta,y,z) + M(xi,eta,y,z),
 
-Split by averages: [ ]_eta over eta at fixed xi, and the like. S is what is left when both are averaged: the mean, and streaks and rolls that don't move. A = [u]_eta - S moves with speed c1 only, B with c2 only; M averages to zero over either phase. Every such u splits so, in one way. At fixed place, a long time average is the average over both phases, because the speeds differ: this is the average over the slip.
+S = average over both phases, A = average over eta less S, B the like, M the rest. **The split belongs to the chosen pair of phases, not to the motion:** xi and eta - xi describe the same u with another B, another M and another "speed of B". A rule for the pair must be said, for example the pair that remains when the two motions are uncoupled.
+Averages are over both phases, which is x and time together. Time alone at a fixed place isn't enough when a c1/(b c2) is a ratio of whole numbers or one speed is zero. In a box a/b is always such a ratio, and M then holds parts with p a + q b = 0: even along x, moving in time.
 
-## 2. What the equations say (exact)
-Average over eta and take away the part that doesn't move:
+## 2. What the equations say (exact, for averages over both phases)
 
-    (S - c1 e_x + A).grad A + A.grad S + grad p_A - nu lap A  =  - { [ B.grad M + M.grad B + M.grad M ]_eta }  -  { A.grad A }   (moving parts only)
+    (S - c1 e_x).grad A + A.grad S + grad p_A - nu lap A = - moving part of { A.grad A + [ B.grad M + M.grad B + M.grad M ]_eta }
 
-- **A and B never meet directly.** [A.grad B]_eta = 0, and [B.grad B]_eta doesn't move, so it acts on S alone.
-- **They hand each other energy by two ways only:** through what doesn't move, S, which both feed on and both shape; and through the mixed motion M.
-- **M can't be left out.** Its own equation is driven by A.grad B + B.grad A, whose part with zero average over both phases is not zero (nor a pressure gradient) wherever A and B overlap, but for special shapes. Setting M = 0 is the restricted model, a claim and not a consequence.
-- **Books:** energy goes S to A, S to B, S to M, and among A, M and B, M in trios that hold at least one M. The sum of these is zero.
+- A and B never meet without M: [A.grad B]_eta has no moving part, [B.grad B]_eta acts on S only. So on average they hand each other energy through S or through M, in every case. At a single instant in a box that needn't hold.
+- M is driven by A.grad B + B.grad A. It can be zero only if that is a pressure gradient: both without rotation, both Beltrami with one and the same number, or both along one direction in which neither varies. No case between no-slip walls is known to us; that there is none isn't proved. Leaving M out is the restricted model, a claim.
+- What A, B, M and S hand each other cancels in the sum. Drive and heat aren't in that sum.
 
-## 3. What the slip averages away, and where it can't
-A piece of M with p waves of A and q of B is carried past the fluid at height y at the rate
-
-    p a (U(y) - c1) + q b (U(y) - c2).
-
-Where this is large against what drives M, M is about (A times B)/rate and a quarter wave out of step, and its average work on A and B nearly cancels.
-It vanishes where **U(y) = (p a c1 + q b c2)/(p a + q b)**. For p, q > 0 that is a height *between* those where the fluid moves with A and with B. There the beat stands still in the fluid, and slip averages nothing away. So what survives sits at the heights where beats stand still, one for each pair p, q. (That it stays finite as viscosity falls is the usual way of such layers; not shown here.)
-For neighbouring sizes the slip isn't fast: c2 - c1 is of the order (u*/kappa) ln(ratio), the turning rates are of the order u*/y, and both fall as 1/y. Their quotient depends on length over height and on the ratio, not on y+. So there is no small number to expand in, near the wall or far from it.
+## 3. The slip
+A beat with p waves of A and q of B is carried past the fluid at p a (U - c1) + q b (U - c2). It stands still where U = (p a c1 + q b c2)/(p a + q b): between c1 and c2 for p, q of one sign, *outside* them for opposite signs, nowhere if U doesn't take that value, and at no height if p a + q b = 0.
+For neighbouring sizes in a logarithmic layer the slip is of the order of the turning rates, whatever y+, so nothing nearly cancels and nothing need sit at those heights. **"Slip averages most of it out" doesn't hold for neighbours; it would for sizes far apart.** *Withdrawn:* "what survives sits at the heights where beats stand still".
 
 ## 4. Is the ratio forced?
-Count for a given flow: unknown are S, A, B, M, c1, c2. The two speeds are fixed by the freedom to shift the two phases. The wave numbers a and b, and the spans of A and B across the stream, aren't: like the box of a single motion, they can be varied and the motion followed. Nothing in the list above gives one more condition.
-What could look like one:
-- *Each must need the other.* The small motion is known to live alone in its own box. No demand arises.
-- *B is A enlarged.* In a pair, the small one has a neighbour above and none below, the large one the reverse; copies are asked for something the pair doesn't give.
-- *Ratio 2.* [Doohan and others 2022](https://eprints.whiterose.ac.uk/id/eprint/190217/) find small motions feeding large ones "through the subharmonic sinuous streak instability mode", in a box of twice the width. The box allows only that ratio.
-- *The disturbance of the small motion that grows first,* over all widths, would give a ratio as an output. "First" or "fastest" is again a rule somebody lays down, unless the flow is shown to sit where that growth is zero.
-**So by Ada's stop: stop.** The ratio stays free as far as this count goes. That isn't a proof that nothing forces it.
-
-## 5. What is worth keeping
-Section 2 for anybody who follows motions of several speeds: they talk through what stands still and through a mixed motion that can't be dropped. Section 3: look for the exchange at the heights where beats stand still. From print: in the same paper no exact motion of the two-scale box came near the turbulent path, and the one nearest in energy was the one that held an exchange between sizes.
+The two speeds are matched by the freedom to shift the two phases. Nothing found, by me or by Wulfhere, gives one condition more. Motions may exist only on certain stretches of ratio; phases that lock end a family; neither picks a value. In print the ratio 2 comes with a box of twice the width ([Doohan and others 2022](https://eprints.whiterose.ac.uk/id/eprint/190217/)).
+In a ladder of such motions without end, even stress gives the constant of the logarithm *once the ratio is given*. **So a free ratio is a free kappa.** That is why this stops here. It isn't a proof that nothing forces the ratio.
+**Reopen with** a condition from the equations that a pair, or a ladder, meets at one ratio only.
