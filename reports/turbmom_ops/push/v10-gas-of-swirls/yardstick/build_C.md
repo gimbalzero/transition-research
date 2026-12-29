@@ -44,3 +44,6 @@ It has the same expected value (up to a bias of order 1 over the number of draws
 
 ## The draws again with a clean record by size (20:35 UTC, before it is run)
 Same program, seeds, boxes, step; only the filing changes: each wave under (k/q)², a whole number, so no border has to be shared. *It must give:* total sigma, <u'²> and the memory curve of every draw as before, to 1e-9; if not, nothing is used. *Then:* E a wave as a smooth function of k from these rings, for the endless box; sigma by size with borders at n + .5 exactly; errors by the bed's own rule, scatter and |d| + e, for every shell, for E and for memory; the small box put through the same steps. The deciding quantity, total sigma, doesn't change.
+
+## What "the draws' value" is (20:40 UTC, asked by Ermengild's gate judge before any answer of theirs exists)
+Fixed in commit 32815fb by the hash in `bed_C2.log.txt` (b1a01966...8b60, over the whole values file, rounded to 5 places). The value of sigma is the mean over the 12 draws of the large box, each draw's known deviation in the exchange-free part taken out by regression, **not corrected for the box.** The repeat run by exact wave size may change sizes, E and their errors; the value and error of total sigma stay those of 32815fb whatever it gives, or the comparison is stopped and the reason told.
