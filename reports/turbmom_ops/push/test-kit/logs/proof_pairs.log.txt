@@ -1,4 +1,4 @@
-check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 6: warns only, run only with --only 6; the exact answer passes it (unjudged)
 check 1, form pairs (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
   1z strength 1: trios 1 in the net; least energy 3.10e-03, 3.09e-03 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.5e+02, pairs 1.2e-02]
   1z strength 0.3: trios 1 in the net; least energy 2.36e-04, 2.36e-04 (first negative at t = None, None) -> pass; fed energy off by 1.0e-02 [beside: all energies equal 1.9e+03, pairs 1.3e-02]
@@ -9,5 +9,6 @@ check 1, form pairs (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
   1a fed six 2: trios 4/4; fed energy off by 1.78e-04, 4.46e-05 -> pass [beside: all energies equal 1.3e+04, pairs 3.2e-04]
   1a wave net 0: trios not reported (96 in the net); fed energy off by 1.75e-04, 3.97e-05 -> pass [beside: all energies equal 2.1e+02, pairs 1.2e-01]
   1b zero-push 0: trios 4/4; leading off by 5.8e-04; first correction off by 2.48e-01, 2.50e-01 -> fail [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
-check 1: FAIL (54 s)
-2026-12-29T02:59Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=54
+check 1: FAIL (58 s)
+check 6 was not run
+2026-12-29T04:21Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=all first_failure=1 warned=none cant_tell=none check6=not_run seconds=58

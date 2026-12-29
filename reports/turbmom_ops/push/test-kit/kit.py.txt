@@ -22,13 +22,14 @@ if __name__ == '__main__':
     F = load(a.form); checks.FORM = F.form
     sha = hashlib.sha256(open(a.form, 'rb').read()).hexdigest()[:16]
     started = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); t0 = time.time()
-    results = []; first = 'none'
+    results = []; first = 'none'; cants = []
     todo = [c for c in checks.CHECKS if a.only in (None, c[0])]
     if a.only == '6':
         todo.append(('6', None))
     elif a.only is None:
         print('check 6: %s' % checks.STAND['6'])
     for name, fn in todo:
+        checks.HAD_CANT = False
         t = time.time(); print('check %s, form %s (%s)' % (name, F.NAME, checks.STAND[name]), flush=True)
         if name == '6':
             import check6
@@ -38,14 +39,20 @@ if __name__ == '__main__':
         except Exception as x:
             import traceback; traceback.print_exc(); v = "can't tell"
             print('  the program broke: %r' % x)
-        print('check %s: %s (%.0f s)' % (name, v.upper(), time.time() - t), flush=True)
+        cant = checks.HAD_CANT or v == "can't tell"
+        print('check %s: %s%s (%.0f s)' % (name, v.upper(), ", with can't tell" if cant and v != "can't tell" else '', time.time() - t), flush=True)
         results.append((name, v))
+        if cant:
+            cants.append(name)
         if v == 'fail':
             first = name
             break
     listed = lambda w: ','.join(n for n, v in results if v == w) or 'none'
-    line = '%s form=%s sha256=%s offset=%d checks=%s%s first_failure=%s warned=%s cant_tell=%s seconds=%.0f' % (
-        started, F.NAME, sha, a.offset, a.only or 'all', ' smaller' if a.smaller else '', first, listed('warn'), listed("can't tell"), time.time() - t0)
+    six = 'run' if any(n == '6' for n, v in results) else 'not run'
+    print('check 6 was %s' % six)
+    line = '%s form=%s sha256=%s offset=%d checks=%s%s first_failure=%s warned=%s cant_tell=%s check6=%s seconds=%.0f' % (
+        started, F.NAME, sha, a.offset, a.only or 'all', ' smaller' if a.smaller else '', first, listed('warn'), ','.join(cants) or 'none',
+        six.replace(' ', '_'), time.time() - t0)
     with open(a.log, 'a') as f:
         f.write(line + '\n')
     print(line)

@@ -1,0 +1,77 @@
+   settle_given_R needs the whole 6 x 6 x 6 array <u_a u_b u_c>, not dict: trio averages among modes with no coupling of their own drive the exchange too, and a dict over net.trios drops them
+MOCK helper, dict: got refused, want refused -> ok
+MOCK helper, whole array: got taken, want taken -> ok
+  1b zero-push 0: off mock run-off -> can't tell
+  1b zero-push 1: off mock run-off -> can't tell
+  1b zero-push 2: off mock run-off -> can't tell
+  1b lopsided 0: off mock run-off -> can't tell
+  1b lopsided 1: off mock run-off -> can't tell
+MOCK 1b run-off at steps (1,): got can't tell, want can't tell -> ok
+  3b lasting pushers loss 1: off at 1 of 2 steps -> can't tell
+  3b lasting pushers loss 10: off at 1 of 2 steps -> can't tell
+  3b lasting pushers loss 100: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 8.0e-15, 8.0e-15 -> pass [beside: all energies equal 1.4e+03, pairs none]
+MOCK 3b run-off at steps (1,): got can't tell, want can't tell -> ok
+  3b lasting pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 1.0e-10, 1.0e-10 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 10: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 100: off at 1 of 2 steps -> can't tell
+MOCK 3c run-off at steps (1,): got can't tell, want can't tell -> ok
+  1b zero-push 0: off mock run-off -> can't tell
+  1b zero-push 1: off mock run-off -> can't tell
+  1b zero-push 2: off mock run-off -> can't tell
+  1b lopsided 0: off mock run-off -> can't tell
+  1b lopsided 1: off mock run-off -> can't tell
+MOCK 1b run-off at steps (2,): got can't tell, want can't tell -> ok
+  3b lasting pushers loss 1: off at 1 of 2 steps -> can't tell
+  3b lasting pushers loss 10: off at 1 of 2 steps -> can't tell
+  3b lasting pushers loss 100: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 8.0e-15, 8.0e-15 -> pass [beside: all energies equal 1.4e+03, pairs none]
+MOCK 3b run-off at steps (2,): got can't tell, want can't tell -> ok
+  3b lasting pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 1.0e-10, 1.0e-10 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 10: off at 1 of 2 steps -> can't tell
+  3c 5 pairs of pushers loss 100: off at 1 of 2 steps -> can't tell
+MOCK 3c run-off at steps (2,): got can't tell, want can't tell -> ok
+  1b zero-push 0: off mock run-off -> fail
+MOCK 1b run-off at steps (1, 2): got fail, want fail -> ok
+  3b lasting pushers loss 1: off/off at 2 of 2 steps -> fail
+  3b lasting pushers loss 10: off/off at 2 of 2 steps -> fail
+  3b lasting pushers loss 100: off/off at 2 of 2 steps -> fail
+  3c 5 pairs of pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 8.0e-15, 8.0e-15 -> pass [beside: all energies equal 1.4e+03, pairs none]
+MOCK 3b run-off at steps (1, 2): got fail, want fail -> ok
+  3b lasting pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 1.0e-10, 1.0e-10 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off/off at 2 of 2 steps -> fail
+  3c 5 pairs of pushers loss 10: off/off at 2 of 2 steps -> fail
+  3c 5 pairs of pushers loss 100: off/off at 2 of 2 steps -> fail
+MOCK 3c run-off at steps (1, 2): got fail, want fail -> ok
+  1b zero-push 0: trios 4/4; leading off by 1.3e-07; first correction off by 6.73e-02, 6.73e-02 -> fail [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
+MOCK form B 1b: got fail, want fail -> ok
+MOCKS: all ok
+check 2, form mock-warn-and-cant (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march: can't tell {'cannot': 1}
+  2 settled (40 nets): warns (table crossed or no answer); no pass with nets unanswered
+  2 settled: warn {'none': 40}
+check 2: WARN, with can't tell (0 s)
+check 6 was not run
+2026-12-29T04:20Z form=mock-warn-and-cant sha256=a4b204c879d7d9a7 offset=0 checks=2 first_failure=none warned=2 cant_tell=2 check6=not_run seconds=0
+check 3, form mock-warn-and-cant (may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer')
+check 3: WARN, with can't tell (0 s)
+check 6 was not run
+2026-12-29T04:20Z form=mock-warn-and-cant sha256=a4b204c879d7d9a7 offset=0 checks=3 first_failure=none warned=3 cant_tell=3 check6=not_run seconds=0
+check 6, form mock-warn-and-cant (warns only, run only with --only 6; the exact answer passes it (unjudged))
+check 6: CAN'T TELL (0 s)
+check 6 was run
+2026-12-29T04:20Z form=mock-warn-and-cant sha256=a4b204c879d7d9a7 offset=0 checks=6 first_failure=none warned=none cant_tell=6 check6=run seconds=0

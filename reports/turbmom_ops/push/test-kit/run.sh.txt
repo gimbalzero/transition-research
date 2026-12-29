@@ -29,4 +29,5 @@ git -C "$HERE" show 28d49c8:reports/turbmom_ops/push/edge-of-the-possible/base.p
 export KIT_STORE=${KIT_STORE:-$HERE/truth.json.txt}
 FORM=$1; shift
 [ -f "$D/f_$FORM.py" ] && FORM=$D/f_$FORM.py
+if [ "$FORM" = mocks ]; then cp "$HERE/mocks.py.txt" "$D/mocks.py"; cd "$D" && exec python3 mocks.py; fi
 cd "$D" && python3 kit.py "$FORM" --log "$HERE/attempts.log.txt" "$@"

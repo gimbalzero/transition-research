@@ -1,0 +1,10 @@
+"""Mock, not a form: warns and can't tell in one check (no answer at 3a and settled; not defined on a march or at 3b)."""
+from door import Answer, CANNOT
+
+NAME = 'mock-warn-and-cant'
+
+
+def form(net, ask):
+    if ask.kind == 'march' or 'push' in net.name:
+        return CANNOT('mock')
+    return Answer('none', note='mock')

@@ -1,4 +1,5 @@
 """Form B: a foursome dies at the losses of the trio it came from. foursomes/programs/lib.TB, unchanged."""
+import itertools
 import numpy as np, lib
 from door import Answer, CANNOT, settle_given_R
 from acc import EDGE
@@ -18,5 +19,11 @@ def form(net, ask):
         if not (E > 0).all():
             E = np.maximum(E, 1e-12)
         T = lib.TB(A, E, n, g.c)
-        return None if T is None else dict(zip(EDGE, T))
+        if T is None:
+            return None
+        full = np.zeros((6,) * 3)        # six swirls, diagonal pairs: every other trio average is zero by parity
+        for t, v in zip(EDGE, T):
+            for p in itertools.permutations(t):
+                full[p] = v
+        return full
     return settle_given_R(net, given, steps=(3, 6)[ask.res - 1])

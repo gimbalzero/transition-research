@@ -84,3 +84,10 @@ No line's number moved. What a crossed line may do, and two rules of the table, 
 - A fail counts once somebody other than the form's author has rerun it; 1b also with `--smaller`.
 - Rival 7's plug reports its run-off (negative energies on the way) as that, not as "no answer".
 - Check 6: the exact answer passed it on the six-piece draws (4:11 UTC, `logs/proof_exact_check6.log.txt`). It stays warn-only.
+
+## After the second gate (29 December: `judge/push_test_kit_gate_2.md`, cleared with conditions)
+No line moved.
+- `door.settle_given_R` takes the whole array of trio averages and refuses anything else.
+- A run-off is a fail only at both steps (1b, 3b, 3c as elsewhere); at one step it is "can't tell".
+- Every "can't tell" is listed, also beside a warn, and the last line says whether check 6 was run. Check 6 stays warn-only, on request.
+- Mocks that must trip these: `mocks.py.txt` (`bash run.sh.txt mocks`, `logs/mocks.log.txt`).

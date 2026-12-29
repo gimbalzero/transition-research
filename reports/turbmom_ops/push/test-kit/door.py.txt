@@ -107,9 +107,19 @@ def anderson(f, x, tol, mx=60):
     return None
 
 
+def whole(g, T):
+    """the whole array of trio averages, or a clear refusal"""
+    if not isinstance(T, np.ndarray) or T.shape != (g.n,) * 3:
+        raise TypeError('settle_given_R needs the whole %d x %d x %d array <u_a u_b u_c>, not %s: trio averages among modes '
+                        'with no coupling of their own drive the exchange too, and a dict over net.trios drops them'
+                        % (g.n, g.n, g.n, type(T).__name__))
+    return T
+
+
 def settle_given_R(net, given, steps=4, tol=1e-10):
     """For a form written as 'T at given R': find R with L R + R L^T + Q + exchange(R) = 0, following the exchange up.
-    given(net_at_s, R) -> (the whole array <u_a u_b u_c>, a dict over net.trios where no other can be nonzero, or None). All pair averages among the swirls are unknowns. Returns Answer.
+    given(net_at_s, R) -> (the whole n x n x n array <u_a u_b u_c>, or None). A dict over net.trios is refused: it
+    drops the trio averages among modes with no coupling of their own, which the exchange needs. All pair averages among the swirls are unknowns. Returns Answer.
     No physics here: it is the same equation every form's settled R has to satisfy."""
     sw = [a for a in range(net.n) if a not in net.lasting]
     B = np.zeros((net.n,) * 2); B[np.ix_(sw, sw)] = 1
@@ -144,13 +154,7 @@ def settle_given_R(net, given, steps=4, tol=1e-10):
                 R = unpack(x); T = given(g, R)
                 if T is None:
                     return None
-                if isinstance(T, np.ndarray):      # every <u_a u_b u_c>: the exchange also needs ones with no coupling among
-                    Tf = T                          # their three modes (two motions of one wave), which net.trios leaves out
-                else:
-                    Tf = np.zeros((g.n,) * 3)
-                    for t, v in T.items():
-                        for p in set(itertools.permutations(t)):
-                            Tf[p] = v
+                Tf = whole(g, T)
                 W = np.einsum('ajk,jkb->ab', g.A, Tf)
                 Rn = lasting.copy()
                 Rn[S] = sl.solve_continuous_lyapunov(g.L[S], -(g.Q + W + W.T)[S])
@@ -164,13 +168,7 @@ def settle_given_R(net, given, steps=4, tol=1e-10):
                 x1 = so.x
             x = x1
         R = unpack(x); T = given(net, R)
-        if isinstance(T, np.ndarray):
-            Tf = T
-        else:
-            Tf = np.zeros((net.n,) * 3)
-            for t, v in T.items():
-                for p in set(itertools.permutations(t)):
-                    Tf[p] = v
+        Tf = whole(net, T)
         W = np.einsum('ajk,jkb->ab', net.A, Tf)
         Rn = lasting.copy()
         Rn[S] = sl.solve_continuous_lyapunov(net.L[S], -(net.Q + W + W.T)[S])

@@ -23,6 +23,7 @@ A form is plugged in as one function: given the linear part L, the couplings, th
 
 ## When it may be trusted
 - **It must fail what the judges failed:** pairs under a ride, rival 7, rival 10 (the same as Q0), form Q, form B, each at the check where the record says it breaks.
+  - *After the gate (29 December):* this no longer holds for form Q. Its recorded fault is "no answer", which the kit only warns of; form Q stays out by its earlier judged record.
 - **It must not fail the truth:** the exact draws, passed through the same door as a form, pass every check.
 - **It says how sure it is:** for each check, how often a sound form would fail by chance and how large a fault it would miss.
 - Exact answers are computed once and stored; each check has two resolutions. A judge rules on the kit before its word counts. A second set of nets, with seeds known to the judge alone, confirms any form that passes.
