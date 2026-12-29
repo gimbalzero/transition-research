@@ -1,0 +1,2 @@
+# form A restricted to cross-stream waves (the exact long-wave case)
+exec(open('t5.py').read().replace("D=np.vstack([dirs(48),Dc])","D=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,73)[:-1]])"))

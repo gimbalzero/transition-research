@@ -1,0 +1,33 @@
+# form A-x2: every cross-stream wave that is outside pushes, equal shares
+import sys,time
+from f1 import *
+A=np.zeros((3,3));A[0,1]=1
+D=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,37)[:-1]])
+def nrm(k): return k/np.linalg.norm(k,axis=1)[:,None]
+def allmu(k,u,W):
+    out=[]; q=W@np.sum(u*u,1)
+    for kap in D:
+        M,B=Kmat(k,u,W,kap); l,V=np.linalg.eig(M); i=np.argmin(l.real); a=(V[0,i]*B[0]+V[1,i]*B[1]).real
+        out.append((l[i].real/q,kap,a/np.linalg.norm(a)))
+    return out
+n,m,dt,T=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4])
+K,U,W=iso(n,m); N=len(W); rng=np.random.default_rng(3)
+k=np.vstack([K,K]);u=np.vstack([U,U]);W=np.r_[W,W]/2
+t=0;S=0;nxt=1;t0=time.time()
+while t<T-1e-9 and time.time()-t0<520:
+    k,u=rdt(k,u,A,dt,1);k=nrm(k);t+=dt;u=u/(W@np.sum(u*u,1))**.5
+    cur=allmu(k,u,W);it=0
+    while min(c[0] for c in cur)<-1e-3 and it<15:
+        O=[c for c in cur if c[0]<-5e-4]
+        chunk=min(0.004,max(0.0005,-min(c[0] for c in cur)/0.3))
+        s=(chunk/len(O))**.5
+        for (l,kap,a) in O:
+            sg=rng.choice([1,-1],N)
+            for g in (1,-1):
+                mm=np.r_[sg==g,sg==-g]
+                k[mm],u[mm]=rdt(k[mm],u[mm],g*np.outer(a,kap),s,1)
+            k=nrm(k)
+        S+=chunk;u=u/(W@np.sum(u*u,1))**.5;cur=allmu(k,u,W);it+=1
+    if t>=nxt-1e-9:
+        R=(u*W[:,None]).T@u
+        print(f"St={t:5.1f} R={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} mu={min(c[0] for c in cur):+.4f} outside={sum(c[0]<-1e-3 for c in cur)} S2={S:.2f}",flush=True);nxt+=1

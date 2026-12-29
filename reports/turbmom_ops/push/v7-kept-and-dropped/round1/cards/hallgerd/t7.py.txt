@@ -1,0 +1,23 @@
+# form B: a carried spanwise wave of finite strain g, two phase groups of swirls, whole history
+import sys
+from f1 import *
+A=np.zeros((3,3));A[0,1]=1
+def nrm(k): return k/np.linalg.norm(k,axis=1)[:,None]
+def run(nu,dt,T,g0=1e-3,n=36,m=72):
+    K,U,W=iso(n,m); G=[[K.copy(),U.copy()],[K.copy(),U.copy()]]
+    g=np.array([g0*.6,-g0*.8,0.]); ez=np.array([0,0,1.]); t=0; nxt=2
+    def stress(u): return (u*W[:,None]).T@u
+    while t<T-1e-9:
+        for i,sgn in enumerate((1,-1)):
+            G[i]=list(rdt(G[i][0],G[i][1],A+sgn*np.outer(g,ez),dt/2,1)); G[i][0]=nrm(G[i][0])
+        D=(stress(G[0][1])-stress(G[1][1]))[:,2]/2
+        g=g+dt*np.array([-g[1]+nu**2*D[0], nu**2*D[1], 0])
+        for i,sgn in enumerate((1,-1)):
+            G[i]=list(rdt(G[i][0],G[i][1],A+sgn*np.outer(g,ez),dt/2,1)); G[i][0]=nrm(G[i][0])
+        t+=dt
+        if np.abs(g).max()>30 or not np.isfinite(g).all(): print(f"  runaway at St={t:.2f}"); break
+        if t>=nxt-1e-9:
+            R=(stress(G[0][1])+stress(G[1][1]))/2; q=np.trace(R); R=R/q
+            print(f" nu={nu} St={t:5.1f} q2={q:.2f} R={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} strain g={np.round(g[:2],3)}",flush=True); nxt+=2
+for nu,dt in [(1,.05),(3,.03),(10,.01),(30,.004)]:
+    run(nu,dt,16)

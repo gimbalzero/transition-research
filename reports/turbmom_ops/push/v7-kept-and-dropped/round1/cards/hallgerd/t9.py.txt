@@ -1,0 +1,25 @@
+src=open('t5.py').read().replace("D=np.vstack([dirs(48),Dc])","D=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,73)[:-1]])")
+src=src.replace("n,m,dt,T,seed=int","'''x'''\nif 0: n,m,dt,T,seed=int").replace("run(n,m,dt,T,seed)","")
+src=src.replace("        if t>=nxt-1e-9:","        ST[round(t,2)]=(k.copy(),u.copy(),W)\n        if 0:")
+ST={}
+exec(src)
+run(40,80,0.1,8,0)
+for T in (3.0,5.0,8.0):
+    k,u,W=ST[T]; N=len(W)//2
+    def mus(k_,u_,W_,D_):
+        out=[]
+        for kap in D_:
+            M,B=Kmat(k_,u_,W_,kap); l,V=np.linalg.eig(M); i=np.argmin(l.real)
+            a=(V[0,i]*B[0]+V[1,i]*B[1]).real; out.append((l[i].real/(W_@np.sum(u_*u_,1)),kap,a/np.linalg.norm(a)))
+        return out
+    cur=mus(k,u,W,D); j=np.argmin([c[0] for c in cur]); kj=cur[j][1]
+    gains=[]
+    for (l,kap,a) in cur[::3]:
+        kk=[];uu=[]
+        for g in (1,-1):
+            k2,u2=rdt(k,u,g*np.outer(a,kap),0.03,1); kk.append(k2);uu.append(u2)
+        k2=nrm(np.vstack(kk));u2=np.vstack(uu);W2=np.r_[W,W]/2
+        low=min(c[0] for c in mus(k2,u2,W2,D))
+        gains.append(((low-cur[j][0])/0.0009, (mus(k2,u2,W2,[kj])[0][0]-cur[j][0])/0.0009))
+    g=np.array(gains); bad=sum(c[0]<-1e-3 for c in cur)
+    print(f"St={T} softest {cur[j][0]:+.4f}, directions outside {bad}/72; best rise of the softest over 24 trial pushes: fence min {g[:,0].max():+.3f}, that wave {g[:,1].max():+.3f}")

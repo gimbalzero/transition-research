@@ -1,0 +1,25 @@
+from f1 import *
+A=np.zeros((3,3));A[0,1]=1
+Dc=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,181)])
+D=np.vstack([dirs(300),Dc])
+K,U,W=iso(60,120); k,u=K,U; t=0
+def Kc(k,u,W,a,kap):
+    M,B=Kmat(k,u,W,kap); c=np.array([a@B[0],a@B[1]]); return c@M@c
+for beta in [1.8,2,3,4,6,10]:
+    k,u=rdt(k,u,A,beta-t,int(40*(beta-t))+1); t=beta
+    q=W@np.sum(u*u,1)
+    l,kap,a,_=soft(k,u,W,D); a=a/np.linalg.norm(a)
+    h=0.02
+    kk=[];uu=[]
+    for g in (1,-1):
+        k2,u2=rdt(k,u,g*np.outer(a,kap),h,2); kk.append(k2);uu.append(u2)
+    k2=np.vstack(kk);u2=np.vstack(uu);W2=np.r_[W,W]/2
+    q2=W2@np.sum(u2*u2,1)
+    l2=soft(k2,u2,W2,D)[0]
+    M,B=Kmat(k2,u2,W2,kap); M0,_=Kmat(k,u,W,kap)
+    # shape (normalised) derivative per s^2, same mode
+    dmode=(min(np.linalg.eigvals(M).real)/q2-min(np.linalg.eigvals(M0).real)/q)/h**2
+    dall=(l2/q2-l/q)/h**2
+    # drive: rate of fence per unit St
+    k3,u3=rdt(k,u,A,0.05,2); l3=soft(k3,u3,W,D)[0]
+    print(f"St={t} mu={l/q:+.5f} dmu/d(s2): same mode {dmode:+.4f}, softest {dall:+.4f}; dE/E per s2 {(q2/q-1)/h**2:+.4f} ; drive dmu/dSt={(l3/(W@np.sum(u3*u3,1))-l/q)/0.05:+.4f}; kap={np.round(kap,2)} a={np.round(a,2)}")

@@ -1,0 +1,64 @@
+import numpy as np
+def iso(n=120,m=240):
+    x,w=np.polynomial.legendre.leggauss(n)
+    ph=2*np.pi*(np.arange(m)+.5)/m
+    X,P=np.meshgrid(x,ph,indexing='ij'); W=np.repeat(w[:,None],m,1)/(2*m)
+    X,P,W=X.ravel(),P.ravel(),W.ravel(); s=np.sqrt(1-X*X)
+    k=np.stack([s*np.cos(P),s*np.sin(P),X],1)
+    e1=np.stack([X*np.cos(P),X*np.sin(P),-s],1); e2=np.stack([-np.sin(P),np.cos(P),0*P],1)
+    K=np.vstack([k,k]); U=np.vstack([e1,e2]); W=np.concatenate([W,W])/2
+    return K,U,W   # q2=<|u|^2>=1
+def distort(K,U,F):
+    G=np.linalg.inv(F).T
+    k=K@G.T; m=U@G.T; k/=np.linalg.norm(k,axis=1)[:,None]
+    return k, m-k*np.sum(k*m,1)[:,None]
+def basis(kap):
+    t=np.array([1.,0,0]) if abs(kap[0])<.9 else np.array([0,1.,0])
+    e=np.cross(kap,t); e/=np.linalg.norm(e); return e,np.cross(kap,e)
+def stiff(k,u,W,kap):
+    v=u@kap; bk=k@kap; e,f=basis(kap); B=[e,f]
+    ka=[k@e,k@f]; ua=[u@e,u@f]
+    M=np.empty((2,2))
+    for i in range(2):
+        for j in range(2):
+            M[i,j]=(W@(v*v))*(i==j)-2*W@(ka[i]*ka[j]*v*v)-W@(bk*v*(ka[i]*ua[j]+ka[j]*ua[i]))
+    return M,B
+def energy(k,u,W): return .5*W@np.sum(u*u,1)
+def moments(k,u,W):
+    R=(u*W[:,None]).T@u; return R
+# directions
+def dirs(n=400):
+    i=np.arange(n)+.5; z=i/n; ph=np.pi*(1+5**.5)*i; s=np.sqrt(1-z*z)
+    return np.stack([s*np.cos(ph),s*np.sin(ph),z],1)
+def softest(k,u,W,D):
+    best=(9,None,None)
+    for kap in D:
+        M,B=stiff(k,u,W,kap); l,v=np.linalg.eigh(M)
+        if l[0]<best[0]: best=(l[0],kap,v[0,0]*B[0]+v[1,0]*B[1])
+    return best
+
+# corrected: true RDT (velocity fluctuation), not a covector
+def rdt(k,u,A,T,n):
+    def f(k,u):
+        dk=-k@A; Au=u@A.T
+        return dk, -Au+2*k*(np.sum(k*Au,1)/np.sum(k*k,1))[:,None]
+    h=T/n
+    for _ in range(n):
+        a1,b1=f(k,u); a2,b2=f(k+h/2*a1,u+h/2*b1); a3,b3=f(k+h/2*a2,u+h/2*b2); a4,b4=f(k+h*a3,u+h*b3)
+        k=k+h/6*(a1+2*a2+2*a3+a4); u=u+h/6*(b1+2*b2+2*b3+b4)
+    return k,u
+def Kmat(k,u,W,kap):
+    kh=k/np.linalg.norm(k,axis=1)[:,None]
+    v=u@kap; bk=kh@kap; B=basis(kap); al=[kh@B[0],kh@B[1]]; ua=[u@B[0],u@B[1]]
+    M=np.empty((2,2))
+    for p in range(2):      # row a', column a
+        for q in range(2):
+            M[p,q]=(W@(v*v))*(p==q)-2*W@(al[p]*al[q]*v*v)-2*W@(bk*al[q]*v*ua[p])
+    return M,B
+def soft(k,u,W,D):
+    best=(9,None,None,0)
+    for kap in D:
+        M,B=Kmat(k,u,W,kap); l,V=np.linalg.eig(M)
+        i=np.argmin(l.real)
+        if l[i].real<best[0]: best=(l[i].real,kap,(V[0,i]*B[0]+V[1,i]*B[1]).real,0)
+    return best

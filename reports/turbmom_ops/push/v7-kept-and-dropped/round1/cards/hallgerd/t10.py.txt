@@ -1,0 +1,22 @@
+# other drives: irrotational RDT and isotropic; which leave the fence
+from f1 import *
+D=dirs(600)
+K,U,W=iso(60,120)
+def mu(k,u): 
+    return soft(k,u,W,D)[0]/(W@np.sum(u*u,1))
+for name,A in [("plane strain",np.diag([1.,-1,0])),("axisym stretch",np.diag([1.,-.5,-.5])),("axisym squash",np.diag([-1.,.5,.5]))]:
+    k,u,t=K,U,0; out=[]
+    for T in [.25,.5,1,1.5,2,3]:
+        k,u=rdt(k,u,A,T-t,int(60*(T-t))+1); t=T
+        q=W@np.sum(u*u,1); R=(u*W[:,None]).T@u/q
+        out.append(f"e={T}: mu={mu(k,u):+.4f} R={R[0,0]:.2f},{R[1,1]:.2f},{R[2,2]:.2f}")
+    print(name,"; ".join(out))
+# moment count: independent <khat khat u u>
+rng=np.random.default_rng(1); rows=[]
+for i in range(200):
+    k=rng.normal(size=3); k/=np.linalg.norm(k); u=np.cross(k,rng.normal(size=3))
+    rows.append(np.einsum('i,j,m,n->ijmn',k,k,u,u).ravel())
+print("independent moments <kk uu>:",np.linalg.matrix_rank(np.array(rows)))
+# same R, opposite sides
+k=np.eye(3); u=np.array([[0,1,0],[0,0,1],[1,0,0.]]); W3=np.ones(3)/3
+M,B=Kmat(k,u,W3,np.array([0,1.,0])); a=np.array([1.,0,0]); c=np.array([a@B[0],a@B[1]]); print("three waves stiffness a=x,kap=y:",c@M@c,"R=",np.diag((u*W3[:,None]).T@u))

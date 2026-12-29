@@ -1,0 +1,19 @@
+from f1 import *
+K,U,W=iso(60,120)
+M,B=stiff(K,U,W,np.array([0,0,1.])); print("iso stiffness",M,2/15)
+# formula vs energy 2nd derivative on a sheared state
+k,u=distort(K,U,np.array([[1,3,0],[0,1,0],[0,0,1.]]))
+kap=np.array([.3,.5,.8]); kap/=np.linalg.norm(kap); e,f=basis(kap); a=(e+2*f)/5**.5
+M,B=stiff(k,u,W,kap); c=np.array([a@B[0],a@B[1]])
+h=1e-3
+E=lambda s: energy(*distort(k,u,np.eye(3)+s*np.outer(a,kap)),W)
+print("formula",c@M@c,"energy d2",(E(h)-2*E(0)+E(-h))/h**2)
+# uniform shear path
+D=np.vstack([dirs(600),np.eye(3)])
+Dc=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,181)])
+K,U,W=iso(100,200)
+for beta in [0,.5,1,1.5,2,3,4,6,8,12]:
+    F=np.eye(3); F[0,1]=beta
+    k,u=distort(K,U,F); q2=2*energy(k,u,W); R=moments(k,u,W)/q2
+    l,kap,a=softest(k,u,W,D); lc,kc,ac=softest(k,u,W,Dc)
+    print(f"S t={beta:5.1f} q2={q2:7.3f} R11,22,33,12={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} min/q2={l/q2:+.4f} kap={np.round(kap,2)} a={np.round(a,2)} | cross-stream {lc/q2:+.4f} kap={np.round(kc,2)} a={np.round(ac,2)}")

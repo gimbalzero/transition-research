@@ -1,0 +1,41 @@
+import sys
+from f1 import *
+A=np.zeros((3,3));A[0,1]=1
+Dc=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,25)[:-1]])
+D=np.vstack([dirs(48),Dc])
+def nrm(k): return k/np.linalg.norm(k,axis=1)[:,None]
+def mu(k,u,W):
+    l,kap,a,_=soft(k,u,W,D); return l/(W@np.sum(u*u,1)),kap,a/np.linalg.norm(a)
+def run(n,m,dt,Tend,seed):
+    K,U,W=iso(n,m); N=len(W); rng=np.random.default_rng(seed)
+    k=np.vstack([K,K]);u=np.vstack([U,U]);W=np.r_[W,W]/2
+    t=0; S=0.; nxt=1; rows=[]
+    while t<Tend-1e-9:
+        k,u=rdt(k,u,A,dt,1); k=nrm(k); t+=dt
+        u=u/(W@np.sum(u*u,1))**.5
+        l,kap,a=mu(k,u,W); it=0
+        while l<-5e-4 and it<8:
+            An=np.outer(a,kap); h=0.03
+            # exact slope of this mode per s^2 (both signs on every sample)
+            kk=[];uu=[]
+            for g in (1,-1):
+                k2,u2=rdt(k,u,g*An,h,1); kk.append(k2);uu.append(u2)
+            k2=nrm(np.vstack(kk));u2=np.vstack(uu);W2=np.r_[W,W]/2
+            def f(k_,u_,W_):
+                M,_=Kmat(k_,u_,W_,kap); return min(np.linalg.eigvals(M).real)/(W_@np.sum(u_*u_,1))
+            d=(f(k2,u2,W2)-f(k,u,W))/h**2
+            if d<=0: print("   no rise at",t,l,d); break
+            s2=min(-l/d,0.03); s=s2**.5
+            sg=rng.choice([1,-1],N)
+            for g in (1,-1):
+                m_=np.r_[sg==g, sg==-g]
+                k[m_],u[m_]=rdt(k[m_],u[m_],g*An,s,1)
+            k=nrm(k); S+=s2; u=u/(W@np.sum(u*u,1))**.5
+            l,kap,a=mu(k,u,W); it+=1
+        if t>=nxt-1e-9:
+            R=(u*W[:,None]).T@u
+            # energy production and growth
+            print(f"St={t:5.1f} R={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} mu={l:+.4f} kap={np.round(kap,2)} a={np.round(a,2)} S2={S:.2f}",flush=True)
+            nxt+=1
+n,m,dt,T,seed=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5])
+run(n,m,dt,T,seed)

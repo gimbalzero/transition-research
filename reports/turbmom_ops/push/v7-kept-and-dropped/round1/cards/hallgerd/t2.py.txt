@@ -1,0 +1,11 @@
+from f1 import *
+D=np.vstack([dirs(500),np.eye(3)])
+Dc=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,181)])
+A=np.zeros((3,3));A[0,1]=1
+K,U,W=iso(60,120); k,u=K,U; t=0
+for beta in [0,.5,1,1.5,2,3,4,6,8,12]:
+    if beta>t: k,u=rdt(k,u,A,beta-t,int(40*(beta-t))+1); t=beta
+    q2=W@np.sum(u*u,1); R=(u*W[:,None]).T@u/q2
+    l,kap,a,_=soft(k,u,W,D); lc,kc,ac,_=soft(k,u,W,Dc)
+    M,B=Kmat(k,u,W,np.array([0,0,1.])); Mm,Bm=Kmat(k,u,W,np.array([0.6,.64,.48]))
+    print(f"St={beta:5.1f} q2={q2:8.3f} R={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} min/q2={l/q2:+.4f} kap={np.round(kap,2)} a={np.round(a,2)} | cross {lc/q2:+.4f} kap={np.round(kc,2)} a={np.round(ac,2)} asym={abs(Mm[0,1]-Mm[1,0])/q2:.3f}")

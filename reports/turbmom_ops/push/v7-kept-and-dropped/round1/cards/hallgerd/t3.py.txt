@@ -1,0 +1,37 @@
+from f1 import *
+A=np.zeros((3,3));A[0,1]=1
+# fence searched over cross-stream and all directions
+Dc=np.array([[0,np.cos(t),np.sin(t)] for t in np.linspace(0,np.pi,37)[:-1]])
+D=np.vstack([dirs(60),Dc])
+def stats(k,u,W):
+    q2=W@np.sum(u*u,1); R=(u*W[:,None]).T@u/q2; return q2,R
+def nrm(k): return k/np.linalg.norm(k,axis=1)[:,None]
+def push(k,u,a,kap,s,sg):
+    An=np.outer(a,kap); k2=k.copy(); u2=u.copy()
+    for g in (1,-1):
+        m=sg==g
+        k2[m],u2[m]=rdt(k[m],u[m],g*An,s,1)
+    return nrm(k2),u2
+def mu(k,u,W,D=D):
+    l,kap,a,_=soft(k,u,W,D); return l/(W@np.sum(u*u,1)),kap,a/np.linalg.norm(a)
+def run(n,m,dt,Tend,seed=0,mirror=True):
+    K,U,W=iso(n,m); rng=np.random.default_rng(seed)
+    k,u=K,U; t=0; pushed=0.; next_=1; loss=0.
+    while t<Tend-1e-9:
+        k,u=rdt(k,u,A,dt,1); k=nrm(k); t+=dt
+        c=(W@np.sum(u*u,1))**.5; u=u/c   # shape only
+        l,kap,a=mu(k,u,W)
+        it=0
+        while l<-1e-4 and it<20:
+            sg=rng.permutation(np.r_[np.ones(len(W)//2),-np.ones(len(W)-len(W)//2)])
+            s=0.08; k1,u1=push(k,u,a,kap,s,sg); l1,_,_=mu(k1,u1,W)
+            if l1<=l+1e-6: print("  push does not raise the fence",t,l,l1); break
+            s2=min(s*s*(0-l)/(l1-l),0.04); s=s2**.5
+            k,u=push(k,u,a,kap,s,sg); pushed+=s2; u=u/(W@np.sum(u*u,1))**.5
+            l,kap,a=mu(k,u,W); it+=1
+        if t>=next_-1e-9:
+            q2,R=stats(k,u,W)
+            print(f"St={t:5.1f} R11,22,33,12={R[0,0]:.3f},{R[1,1]:.3f},{R[2,2]:.3f},{R[0,1]:.3f} mu={l:+.4f} kap={np.round(kap,2)} a={np.round(a,2)} push s2 total={pushed:.2f}",flush=True)
+            next_+=1
+for n,m,dt in [(40,80,0.1),(56,112,0.05)]:
+    print("grid",n,m,dt); run(n,m,dt,14)
