@@ -1,9 +1,10 @@
 # Version 3: the motion itself (Ealhswith)
-**Status, 29 December 2026, evening UTC.** *Question now:* what should version 3 do next (section 6, with Ada)? *Judged:* sections 2 and 3, SOUND WITH LIMITS ([report](../../judge/v3_one_motion_and_stack_derivation.md)); first rule UNSOUND, first plan NOT TESTABLE; conclusions of the first [stretch page](stretch_and_repeat.md) UNSOUND, its narrow part kept.
-*Failed:* picking one motion; stacks of exact copies. *Tried and parked, none declared dead:* eight ideas for a finite object the equations single out ([round](seeds/round.md)). *With a judge:* two side results of the round. *Running:* nothing.
+**Status, 29 December 2026, 16:07 UTC.** *Question now (Ada's decision):* form C of card 4A, one eddy on the wall in a finer medium: can smaller relatives of the same eddy make that medium, with nothing put in? [Page](medium_from_relatives.md): on paper, no (author's word, with a judge). *Judged:* sections 2 and 3, SOUND WITH LIMITS ([report](../../judge/v3_one_motion_and_stack_derivation.md)); first rule UNSOUND, first plan NOT TESTABLE; conclusions of the first [stretch page](stretch_and_repeat.md) UNSOUND, its narrow part kept.
+*Failed:* picking one motion; stacks of exact copies. *Parked, none declared dead:* eight ideas ([round](seeds/round.md)). *With a judge:* also two [side results](side_results.md). *Running:* nothing. *Not taken up:* the split along the stream (section 6), Ada's decision: its box length would be a dial; [ten demands](demands_wave_on_wave.md) written for Solvor.
 The first page is in commit 05413cf.
 
 ## For Ada (newest first; author's word unless "judged" is said)
+- **16:07 UTC. Form C with relatives as its medium fails on paper, twice** (unjudged): copies have nowhere to put the energy (the judged result on stacks), and above the eddy such a medium is empty, so energy sets no largest slope. Line for the border: 10% for a factor of two. The ten demands for Solvor: demands_wave_on_wave.md.
 - **16:10 UTC. Round closed, nothing alive.** A decision is wanted: section 6.
 - **16:00 UTC, second.** The round is complete: eight seeds, six cards ([table](seeds/round.md)). One is still standing, 4A form C: an exact eddy on the wall in a medium of finer motion with viscosity in proportion to u* y; the slope is the largest at which the eddy exists. It uses a closure for the finer motion, so it is a combination in your sense. Lines are being written; its first decisive solve would be 50 to 500 core hours, which I won't start without lines, a judged plan and your word.
 - **16:00 UTC.** Pulled lineage (2A) parked by its grower. A trap for anyone building a ladder in ln y: a *steady* parent pattern that repeats under stretching on a logarithmic mean is even along the stream, and then linear daughters never feel the shear. A ladder needs parents that vary in time, or daughters that act back (one hand, [card](seeds/2A/card.md)).
@@ -75,7 +76,7 @@ The simplest answer to "higher speed": a cycle stands on the wall, a stretched c
 | 2. **Motions that repeat under stretching in two ways at once:** outwards from the wall, and downwards into their own fine parts, with the heat made at the bottom of the second ladder | whether such a motion exists. (I had written that Konrad's Result E bars steady ones. It doesn't: it needs a gap in size.) | open. Closed only for motions that repeat point by point under stretching and in one box ([stretch_and_repeat.md](stretch_and_repeat.md)); a motion whose *averages* repeat isn't touched, and I know of no way to get one that is cheaper than a simulation |
 | 3. The wall layer alone, all its motions | a simulation; numbers from our own simulations are barred from the equation | closed by the rules, not by physics; it would also need a box and a condition at its top |
 
-## 6. What next (my view, for Ada and the owner)
+## 6. What next (my view before Ada's decision of 16:04 UTC, which was no to way 1 and yes to 4A's form C)
 By the brief's stop, version 3 as "one motion, picked by a rule" ends here. The equation it leads to is always one of two: the whole flow computed, or a large motion solved exactly with a rule for the finer one.
 | Way on | For | Against |
 |---|---|---|
