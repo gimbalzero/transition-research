@@ -1,0 +1,7 @@
+# Archive answers, idea round 2 (Bergdis; named files only, "not found" means not there; paths from reports/turbmom_ops/; shortened by Hallveig)
+- **A1. Form G against "strangers that answer" (T):** not the same equations. T marches n copies of all swirls whose partners keep their own trios; G puts one drawn variable per member, dB/dt = -W² a. No carried field without a rate like G found. T was run with 1, 2, 4, 16 weak trios on each swirl, stirred and damped: .270, .284, .294, .303 against .306 for pairs (`judge/push_trio_in_sea_derivation.md` 35). Never with one shared wave and private partners.
+- **A2. (k² - W²) E = sum C S, and k² = W² at equal energies:** not found. Nearest: loss and hand-back are one foursome term (`round_2/what_failed.md`); one loss with nothing handed back is wrong for zero means (`theory_book/README.md` 117, judged).
+- **A3. A constant-rate ending excluded at t³:** not found. Nearest: "restarting is a cut" (`push/followed-swirls/page.md` 31).
+- **B1. Kaneda's theory on ride, positive energies and unequal losses together:** no judged run found. In a round steady flow it is "a special case, not a guarantee" of positivity (`theory_book/lab_book.md` 1233).
+- **B2. May cut nets test ideas about carried material?** No judged statement either way. Related: "a cut net spoils riding" (`push/riding-pairs/page.md` 88).
+- **B3. Weber's form split into means and a covariance:** not found; version 6's impulse page wasn't opened.
