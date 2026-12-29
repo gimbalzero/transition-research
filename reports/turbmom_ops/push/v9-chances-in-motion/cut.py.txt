@@ -1,0 +1,67 @@
+"""Positive cut (2) of the law of chances on one trio, against the lines in lines.md. Run: python -x cut.py.txt (rows 1, 4), or with c F M,M,.. for a trio."""
+import sys,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl,itertools,time
+from math import sqrt
+NU=np.array([5.,1,1]);CC=np.array([-.3,1.3,-1.]);PAIR=[(1,2),(0,2),(0,1)]
+def states(n,M,keep=lambda s:True):
+    return [s for s in itertools.product(range(M+1),repeat=n) if sum(s)<=M and keep(s)]
+def low(S,i):
+    ix={s:k for k,s in enumerate(S)};r=[];c=[];v=[]
+    for s,k in ix.items():
+        if s[i]:
+            t=s[:i]+(s[i]-1,)+s[i+1:]
+            if t in ix:r.append(ix[t]);c.append(k);v.append(sqrt(s[i]))
+    return sp.csr_matrix((v,(r,c)),shape=(len(S),)*2)
+class Trio:
+    def __init__(z,M,c,F,th=1.,ext=4):
+        S=states(3,M+ext);S.sort(key=sum);z.P=sum(sum(s)<=M for s in S);z.M=M;z.th=th;z.S=S
+        b=[low(S,i) for i in range(3)];u=[sqrt(th)*(x+x.T) for x in b];d=[(x-x.T)/(2*sqrt(th)) for x in b]
+        A=sum(c*CC[i]*(u[PAIR[i][0]]@u[PAIR[i][1]]@d[i]) for i in range(3))
+        p=z.P;z.big=(b,u,d,A);cut=lambda X:X.tocsr()[:p,:p]
+        s=(F-1)/2;z.s=np.array([0,s,0]);z.b=[cut(x) for x in b];z.u2=[cut(x@x) for x in u];z.uuu=cut(u[0]@u[1]@u[2])
+        z.A=cut(A);z.c=c;z.skew=abs(z.A+z.A.T).max()
+        z.J=[sqrt(2*NU[i]*(1+z.s[i]))*z.b[i] for i in range(3)]+[sqrt(2*NU[i]*z.s[i])*z.b[i].T.tocsr() for i in range(3) if z.s[i]]
+        z.K=(-z.A-.5*sum(j.T@j for j in z.J)).tocsr()
+    def rhs(z,r):
+        X=z.K@r;X=X+X.T
+        for j in z.J:X=X+(j@(j@r).T)
+        return X
+    def settle(z,T=9.):
+        G=abs(z.K).sum(1).max();h=.65/G;r=np.zeros((z.P,)*2);r[0,0]=1;n=int(T/h)+1 # both sides of r plus the jumps: up to 4G; the limit is 2.7/4G
+        for _ in range(n):
+            k1=z.rhs(r);k2=z.rhs(r+h/2*k1);k3=z.rhs(r+h/2*k2);k4=z.rhs(r+h*k3);r=r+h/6*(k1+2*k2+2*k3+k4);r=(r+r.T)/2 # rhs is right only for symmetric r: rounding left in r grows
+            if abs(k1).max()<1e-9:break
+        return r,abs(z.rhs(r)).max()
+def ladder(M,Th,c,F,th=1.):
+    S=states(3,M+3,lambda s:len({x%2 for x in s})==1);S.sort(key=sum);full=states(3,M+4);full.sort(key=sum);ix={s:k for k,s in enumerate(full)}
+    a=[low(full,i) for i in range(3)];u=[sqrt(Th)*(x+x.T) for x in a];D=NU*np.array([th,F*th,th])
+    G=sum(c*CC[i]*(u[PAIR[i][0]]@u[PAIR[i][1]]@a[i])/sqrt(Th)-NU[i]*(a[i].T@a[i]+a[i]@a[i])+D[i]/Th*(a[i]@a[i]) for i in range(3)).tocsr()
+    I=[ix[s] for s in S if sum(s)<=M];G=G[I][:,I].T.tocsc();x=sl.spsolve(G[1:,1:],-G[1:,0].toarray().ravel());C=np.zeros(len(full));C[I]=np.r_[1,x]
+    return np.array([Th*(1+sqrt(2)*C[ix[tuple(2*(i==j) for j in range(3))]]) for i in range(3)])
+if __name__=='__main__' and len(sys.argv)<2: # rows 1 and 4; with arguments c F: that trio
+    # row 1: law for g up to degree 2, against the plain one, low states only
+    z=Trio(10,1.,4.,ext=6);b,u,d,A=z.big;n=z.P;low4=sum(sum(s)<=6 for s in z.S);N=[z.c*CC[i]*u[PAIR[i][0]]@u[PAIR[i][1]] for i in range(3)];w=0;I=sp.identity(len(z.S))
+    J=[sqrt(2*NU[i]*(1+z.s[i]))*b[i] for i in range(3)]+[sqrt(2*NU[1]*z.s[1])*b[1].T]
+    for i in range(3):
+        for j in range(i,4):
+            g=u[i]@(u[j] if j<3 else I);X=A@g-g@A
+            for q in J:X=X+q.T@g@q-.5*(q.T@q@g+g@q.T@q)
+            D=NU*np.array([1,4.,1])
+            Y=(N[i]-NU[i]*u[i])@(u[j] if j<3 else I)+((N[j]-NU[j]*u[j])@u[i] if j<3 else 0*I)+(2*D[i]*I if i==j else 0*I)
+            w=max(w,abs((X-Y).tocsr()[:low4,:low4]).max())
+    print('row 1: worst miss of the law, products up to degree 2: %.1e   skew %.0e'%(w,z.skew),flush=True)
+    # row 4: one pushed wave
+    for X2 in (4.,16.,36.):
+        X=sqrt(X2);m=X2/4
+        for M in range(1,80):
+            S=states(1,M+1);bb=low(S,0).toarray();p=M+1;B=bb[:p,:p];Ac=(X*(bb-bb.T)/2)[:p,:p];K=-Ac-B.T@B;E=np.eye(p)
+            L=np.kron(K,E)+np.kron(E,K)+2*np.kron(B,B);L[0]=E.ravel();q=np.zeros(p*p);q[0]=1;r=np.linalg.solve(L,q).reshape(p,p);x=np.trace(r@(B+B.T))
+            if abs(x/X-1)<.01:break
+        print('row 4: X2 %4.0f quanta m %.0f, M for 1%%: %d, line %.1f'%(X2,m,M,m+3*sqrt(m)+3),flush=True)
+if len(sys.argv)>2:
+    for c,F in ((float(sys.argv[1]),float(sys.argv[2])),):
+        R=[ladder(M,T*F,c,F) for M,T in ((36,1.),(38,1.),(36,1.3),(38,1.3))];sp_=max(abs(r/R[1]-1).max() for r in R);T0=R[1]
+        print('trio c %.0f F %.0f reference'%(c,F),T0.round(4),'spread %.1e'%sp_,'counts' if sp_<.002 else 'DOES NOT COUNT',flush=True)
+        for M in map(int,sys.argv[3].split(',')):
+            t=time.time();z=Trio(M,c,F);r,res=z.settle();e=np.array([(q.multiply(r)).sum() for q in z.u2]);ev=np.linalg.eigvalsh(r)[0]
+            top=np.linalg.eigvalsh(sum(z.u2).toarray())[-1];E2=sum(z.u2);leak=((E2@z.A-z.A@E2).multiply(r.T)).sum()
+            print('  M %2d energies'%M,e.round(4),'worst miss %.2f%%'%(100*abs(e/T0-1).max()),'least ev %.0e trace-1 %.0e'%(ev,np.trace(r)-1),'max sum u2 %.1f bound %.0f'%(top,4*M+6),'leak %.1e'%leak,'res %.0e %.1fs'%(res,time.time()-t),flush=True)
