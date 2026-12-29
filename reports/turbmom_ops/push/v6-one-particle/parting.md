@@ -64,3 +64,14 @@ I claimed that inside and outside of a region stay independent given the boundar
 1. *Uniform gradient,* u = A(t) x with random A: kept exactly; the uneven pressure is free, so nothing closes.
 2. *Uniform gradient plus one plane wave,* u = A(t) x + a(t) cos(k(t).x): kept exactly at any strength, since a wave without divergence doesn't act on itself (Craik & Criminale 1986, from memory). Random A, k, a: chances that close, with viscosity, no number. *It hands nothing on:* two waves in different directions make a third.
 3. *The question:* what is the smallest class that holds 2, is kept, and hands energy on? *Danger:* every wave added makes others, so the class may only close when it holds everything.
+
+**Tried by program first** (`round_1/kept_waves.py.txt`, seconds; three examples, no proof; `HINT`): does the product of two waves vanish, and does a uniform gradient leave it so?
+| Two waves | at the start | after a plane shear | after a general gradient |
+|---|---|---|---|
+| any two | 0.74 | 0.42 | 0.13 |
+| parallel | 0 | 0 | 0 |
+| both swaying along the normal of their plane | 0 | 0 | **0.80** |
+
+So of these only parallel waves (one sheet of any profile) stay without action on each other in every gradient, and they hand nothing on.
+**And the simple wall behind the question, by hand:** a class with finitely many waves has a shortest one, so it can't hand energy on over an ever longer range, whatever it keeps. A class that does must hold endlessly many waves, and then "kept" has to come from a *law* that ties them (as "Markov with downward jumps" does on a line), not from a list.
+**Where I stop with this:** I know no candidate for such a law in three dimensions, and the search found none in print. I don't make one up to have something to test. *What would open it again:* a property of the surroundings of a particle that the exact motion keeps, tried first on a line of points and on one wave in a gradient.

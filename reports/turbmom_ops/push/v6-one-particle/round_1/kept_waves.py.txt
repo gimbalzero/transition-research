@@ -1,0 +1,22 @@
+"""parting.md, last section: which pairs of plane waves don't act on each other, and does a uniform gradient keep that?
+Pair p,q with amplitudes a.p=0, b.q=0: what they make at p+q is P[(a.q) b + (b.p) a], P takes off the part along p+q."""
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(7)
+def made(p,q,a,b):
+    s=p+q; v=(a@q)*b+(b@p)*a; v=v-s*(s@v)/(s@s); return np.linalg.norm(v)/(np.linalg.norm(a)*np.linalg.norm(b)*max(np.linalg.norm(p),np.linalg.norm(q)))
+perp=lambda v,k: v-k*(k@v)/(k@k)
+def carry(k,a,A,t):                       # Kelvin wave in u=Ax: dk=-A^T k, da=-A a+2k(k.Aa)/k^2 (no viscosity)
+    f=lambda t,y:np.r_[-A.T@y[:3],-A@y[3:]+2*y[:3]*(y[:3]@A@y[3:])/(y[:3]@y[:3])]
+    y=solve_ivp(f,(0,t),np.r_[k,a],rtol=1e-10,atol=1e-12).y[:,-1]; return y[:3],y[3:]
+gen=rng.normal(size=(3,3)); gen-=np.eye(3)*np.trace(gen)/3; pl=np.zeros((3,3)); pl[0,1]=1.
+p=rng.normal(size=3); q=rng.normal(size=3); a=perp(rng.normal(size=3),p); b=perp(rng.normal(size=3),q)
+q2=1.7*p; b2=perp(rng.normal(size=3),q2)
+pp=np.array([1.,.4,0]); qq=np.array([-.3,1.2,0]); ez=np.array([0,0,1.])
+k1=np.array([1.,0,0]); k2=np.array([0,1.,0]); bel=lambda k,e:(e,np.cross(k,e))
+cases={"any two":(p,q,a,b),"parallel waves":(p,q2,a,b2),"both along the normal of their plane":(pp,qq,ez,ez)}
+for n,(p_,q_,a_,b_) in cases.items():
+    r=[made(p_,q_,a_,b_)]
+    for A in (pl,gen):
+        P,a1=carry(p_,a_,A,.7); Q,b1=carry(q_,b_,A,.7); r.append(made(P,Q,a1,b1))
+    print(f"{n:40s} at start {r[0]:.1e}  after plane shear {r[1]:.1e}  after a general gradient {r[2]:.1e}")
