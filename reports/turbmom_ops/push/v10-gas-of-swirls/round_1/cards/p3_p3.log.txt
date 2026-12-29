@@ -1,0 +1,16 @@
+own A, own B: ['0.0e+00', '-6.8e-21']
+pair flux at y=0.2,0.5,0.8: ['1.689103e-03', '1.689103e-03', '1.689103e-03']
+formula -2 sum kx k e^-k Im(a b*): 1.689103e-03
+random relative place: mean/rms = 0.042 (4000 draws)
+largest k*d at which the two lock: 1.2784645427610737
+G=+6.28 Y0=0.5 -> exit X=-30 Y=-0.5000
+G=+6.28 Y0=1.5 -> exit X=-30 Y=-1.5000
+G=+6.28 Y0=3.0 -> exit X=+30 Y=+3.0000
+G=+6.28 Y0=5.0 -> exit X=+30 Y=+5.0000
+G=-6.28 Y0=0.5 -> exit X=+30 Y=+0.5000
+G=-6.28 Y0=1.5 -> exit X=+30 Y=+1.5000
+G=-6.28 Y0=3.0 -> exit X=+30 Y=+3.0000
+G=-6.28 Y0=5.0 -> exit X=+30 Y=+5.0000
+upstream start L=10: lane-swap half width 2.379
+upstream start L=100: lane-swap half width 3.196
+upstream start L=1000: lane-swap half width 3.849

@@ -1,0 +1,6 @@
+import numpy as np
+from scipy.optimize import brentq
+# z = Ys/Y*, Y*^2=G/(2 pi S), mu=n Y*^2, upstream length L = 1/(2 n Ys) (distance to the next partner; order-one choice)
+for mu in (0.001,0.01,0.1,0.3):
+    z=brentq(lambda z: z*z-1+2*np.log(2*mu*z),0.3,20)
+    print(mu,"z=%.3f  L/Y*=%.1f"%(z,1/(2*mu*z)))

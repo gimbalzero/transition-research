@@ -1,0 +1,39 @@
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+rng=np.random.default_rng(1)
+# A) two potential fields: A's vorticity below the gap, B's above. Plane periodic in x,z.
+N=32; k1=np.fft.fftfreq(N,1/N); KX,KZ=np.meshgrid(k1,k1,indexing='ij'); K=np.hypot(KX,KZ)
+def field():
+    a=np.fft.fft2(rng.standard_normal((N,N)))*np.exp(-0.3*K); a[K==0]=0; a[N//2,:]=0; a[:,N//2]=0; return a
+a,b=field(),field()
+def uv(y,cA,cB):
+    pa=cA*np.exp(-K*y); pb=cB*np.exp(K*(y-1.0))
+    u=np.fft.ifft2(1j*KX*(pa+pb)).real; v=np.fft.ifft2(-K*pa+K*pb).real
+    return (u*v).mean()
+print("own A, own B:",[f"{uv(.4,a,0*b):.1e}",f"{uv(.4,0*a,b):.1e}"])
+print("pair flux at y=0.2,0.5,0.8:",[f"{uv(y,a,b):.6e}" for y in (.2,.5,.8)])
+F=-2*np.sum(KX*K*np.exp(-K)*np.imag(a*np.conj(b)))/N**4
+print("formula -2 sum kx k e^-k Im(a b*):",f"{F:.6e}")
+# strangers: B shifted by random distance in x,z
+s=[uv(.5,a,b*np.exp(1j*(KX*p+KZ*q))) for p,q in rng.uniform(0,2*np.pi,(4000,2))]
+print("random relative place: mean/rms = %.3f (4000 draws)"%(np.mean(s)/np.std(s)))
+# B) two waves on two vorticity steps (Rayleigh): largest gap that binds
+g=brentq(lambda x:(1-x)**2-np.exp(-2*x),0.5,3)
+print("largest k*d at which the two lock:",g)
+# C) two point vortices in shear U=S y: relative motion, total circulation G
+def run(G,Y0,L,S=1.0):
+    def f(t,s):
+        X,Y=s; r=X*X+Y*Y; return [S*Y-G*Y/(2*np.pi*r), G*X/(2*np.pi*r)]
+    ev=lambda t,s: abs(s[0])-L*(1+1e-9); ev.terminal=True; ev.direction=1
+    sol=solve_ivp(f,(0,1e5),[-L,Y0],events=ev,rtol=1e-11,atol=1e-12)
+    return sol.y[0,-1],sol.y[1,-1]
+G=2*np.pi   # so the stagnation distance sqrt(G/2 pi S)=1
+for Gs in (G,-G):
+  for Y0 in (0.5,1.5,3.0,5.0):
+    X,Y=run(Gs,Y0,30.0); print("G=%+.2f Y0=%.1f -> exit X=%+.0f Y=%+.4f"%(Gs,Y0,X,Y))
+for L in (10,100,1000):
+    crit=np.sqrt(2*(np.log(np.hypot(L,0))+0.5))
+    # exact: orbit through (0,1) separatrix, Y^2-ln(X^2+Y^2)=1
+    Ys=brentq(lambda y:y*y-np.log(L*L+y*y)-1,1,20)
+    print("upstream start L=%d: lane-swap half width %.3f"%(L,Ys))
