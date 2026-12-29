@@ -375,4 +375,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torvald** (second of that name) | version 6, step 1: demands and what they leave free | judge | neutral | done: unsound as a set; T1 stands |
 | **Asgerd** | version 6, step 1b: the repaired free term, and why the first candidate can't settle | judge | neutral | done: unsound; conditions given |
 | **Hjordis** | version 6: what a number-free theory of paths must carry beyond one common pressure | variational principles, constrained dynamics | asks what the constraint really forces | done: least push on a pair, being tested |
+| **Ingunn** | version 6: audit of the test of the least-push rule | judge | neutral | at work |
 | **Ketil** | version 6: a particle and its surroundings under one law | many-particle probability, self-consistent environments | asks what the neighbour knows | done: three candidates, none has a length |
