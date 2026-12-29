@@ -1,0 +1,8 @@
+"""Design pilot, seeds outside any production: can large swirls (q <= |k| <= 2q) stay slow and large? One case per call: pilot.py N q V small dt. Saves E(k,t) by ring; prints time a step only."""
+import sys, time, numpy as np
+from flowC2 import Box
+N, q, V, sm, dt = int(sys.argv[1]), *map(float, sys.argv[2:6]); b = Box(N, q); k, k2, _ = b.K(0.); u = b.start(99001) if sm else np.zeros((3,) + k2.shape, complex)
+if V:
+    r = np.random.default_rng(99002); x = r.normal(size=(3, N, N, N)); import scipy.fft as sf; a = sf.rfftn(x, axes=(1, 2, 3))/N**1.5; d = sum(k[i]*a[i] for i in range(3))/k2
+    M = (b.ring >= 1) & (b.ring <= 4); a = np.stack([a[i] - k[i]*d for i in range(3)])*M; a *= (3*V*V/((np.abs(a)**2)*b.w).sum())**.5; u = u + a      # exactly V in this one draw
+t = time.time(); _, F, E, _ = b.go(u, 0., True, dt, 0., 0, b.rings); np.savez("p_%d_%g_%g_%g.npz" % (N, q, V, sm), E=E, dt=dt, q=q); print(sys.argv[1:], "%.2f s a step" % ((time.time() - t)/(len(E) - 1)))
