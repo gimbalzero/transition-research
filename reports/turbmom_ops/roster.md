@@ -331,6 +331,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ealhswith** | coordinator of version 3: the motion itself (own session, stays open; owner, 29 December) | exact solutions of the flow equations, dynamical systems | wants to see one motion close on itself before talking of many | at work |
 | **Solvor** | coordinator of version 4: mean flow and swirls followed together (own session, stays open; owner, 29 December) | mean-flow and swirl interaction, stability theory | starts from what is known against an idea | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
+| **Ragnfrid** | version 5, statement 1 (cuts that do not feel the filter) | judge | neutral | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
