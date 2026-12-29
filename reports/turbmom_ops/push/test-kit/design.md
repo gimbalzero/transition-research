@@ -1,0 +1,52 @@
+# The test kit: design (Alruna, 29 December 2026)
+Written and pushed **before any check was run.** A line below is not moved afterwards to make the proof come out; a change is added at the end with its reason.
+
+## The door
+A form is one function `form(net, ask)`. Real modes, `du = L u dt + A(u,u) dt + white stirring`, `<du du^T> = Q dt`.
+- `net`: `L`, couplings `A[a,j,k]` (symmetric in j,k), `Q`, start `R0` (Gaussian). A given ride is in the net as ordinary modes that nothing pushes and nothing damps. Flows and wave nets also carry their geometry (`geo`), for a form that reads paths.
+- `ask`: settled, or a march to given times; resolution 1 or 2.
+- Answer: `R = <uu>`, the energy each trio hands each of its legs, and one of `ok`, `none` (no answer), `cannot` (the form isn't defined on this net).
+
+The exact answer goes through the same door. A trio is a triple of modes with a coupling; every net prints trios found against trios it has.
+
+## The checks, in order; the kit stops at the first failure
+Energies "negative": the least eigenvalue of R below -.001 of the largest, at both resolutions (round four, rival 10's lines).
+
+| # | What is run | Fail | Pass | Line from |
+|---|---|---|---|---|
+| 1a | fed (unstirred) swirls at leading order: nets of six with one unstirred swirl; a net of four real waves with two unstirred | energy handed over off by > 1% of its size, or `none` | ≤ .1% | rival 10, 3a (.1%); 1% is its control line |
+| 1b | first correction beyond pairs, settled: three nets of six with a trio that has no push of its own, two nets of eight with a lopsided L | coefficient of c³ off by > 1% of its size, or `none` | ≤ .1% | rivals 9 and 10, check 1: controls "must fail" above 1%; their recorded faults are 5 to 65% |
+| 2 | 100 new nets of six marched to t = 12, spreads ln 1 and ln 1.5; half free (no loss, no stirring), half with losses and three unstirred swirls. Then 40 nets with three unstirred, settled, exchange followed up to 2. Two steps | a negative energy, or a march that runs off, in any net | none in any net | round four, "strong exchange on tiny nets"; its judge's settled nets |
+| 3a | slaved swirl: loss 5, 25, 125 against pushers' .1, c = .1 sqrt(loss), three nets | its energy off the draws by > 5%, or `none` | ≤ 5% in all nine | rival 9, check 3b |
+| 3b | lasting pushers: loss 1, 10, 100 | off the exact value by > 1% | ≤ 1% | rival 10, 3c (form exact to 1e-8; 1% allows a marched form) |
+| 4a | uniform ride, V² = 1 and 16 times the energy, whole, in 2 and 3 parts, on four real waves | R moves by > 1% | ≤ 1% | round three: "moves the stress by more than 1%" |
+| 4b | slow ride of finite size (wave d = a quarter of the swirls' waves, with sidebands). Read: size of the exchange's effect with the ride over without it, form against draws | the two ratios differ by > 15% | ≤ 5% | **no line or recorded fault exists;** wide on purpose, between is "can't tell" |
+| 5 | equal energies (nets of six); energy trio by trio; each settled answer balances energy mode by mode | > 1e-8 of the size; balance > 1e-4 | below | rival 10, 4a |
+| 6 | size 4 sheared flow, cells S, U, U unstirred, ride 0, 1, 4 | a negative energy, or stress moves > 1% with the ride, or stress miss above the pairs' (ratios 1.083, 1.116, 1.114) in two of three cells, `none` counting as a miss | none of these | round three, as printed |
+
+"Can't tell": between the two lines; the two resolutions differ by more than the distance to the nearer line; or the form answers `cannot` on every net of a part. A check passes only if each of its parts does. "Can't tell" doesn't stop the kit, and the final line lists it.
+
+## How often a sound form fails by chance; what slips through
+| # | A sound form fails by chance | A fault that would be missed |
+|---|---|---|
+| 1 | not by chance (no random numbers); only if its own solver is worse than the line | under 1% of the first correction; anything beyond that order |
+| 2 | never: the exact flow's energies are squares | a form that goes negative in fewer than about 3 nets in 100 (at 95%); exchange stronger than tried; large nets |
+| 3 | 3a: draws' error .2 to 1% against a 5% line, so under 1 in 1000 | under 5% on a slaved swirl |
+| 4 | 4a: not by chance; 4b: draws' error, to be measured and stated | under 1% (4a); under 15% (4b) |
+| 5 | rounding only | a form that keeps energy and is wrong |
+| 6 | draws aren't involved in the form's side; the stored exact stress has its own error, under .5% | anything that happens only with more waves or at walls |
+
+**What no check sees:** wrong lifetimes that only show beyond the first correction and don't go negative. Passing isn't evidence that a form is right.
+
+## The proof: expected before any run
+| Form | Program reused | First failure expected |
+|---|---|---|
+| exact | moments (`foursomes/programs/lib`, `rival-two-accounts/exact`), draws | none |
+| pairs | `real-waves/judge_programs/p` sums on one block; on the flow `many-waves/run/pairs`, `pairs-ride-tests/ride` | 1b (no neighbours' push). The record's fault is under a ride, so **4a is also run alone and must fail** |
+| rival 7 | `rival-displacement/rd` | 1a |
+| rival 10 = Q0 | `rival-two-accounts/acc` | 2 |
+| form Q | `rival-whole-trio/q` | 3a |
+| form B | `foursomes/programs/lib` | 1b |
+
+## Seeds
+Net seeds are `71000 + offset + k`; draws' seeds follow them. A judge's second set is `--offset N`, chosen by the judge and not by me.
