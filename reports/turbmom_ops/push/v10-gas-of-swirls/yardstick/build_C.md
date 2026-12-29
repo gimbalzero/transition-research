@@ -41,3 +41,6 @@ Grid .01%, scatter .9 to 1.3% for sigma: both lines passed. Box: |d| 2.3 to 3.0%
 
 It has the same expected value (up to a bias of order 1 over the number of draws in b) and less scatter. The same for <u'²> with the energy that viscosity alone would leave. Both boxes are treated alike. The rule |d| + e stays. The plain estimate stays in the log beside it; if the two differ by more than two of the plain one's standard errors, something is wrong and nothing is used.
 *For the shells:* energies as (shell at t)/(shell at 0) times the exact continuous shell at 0; sigma by size as the exact linear part of the continuous shell plus the part made by swirl on swirl, scaled by the ratio of continuous to counted energy.
+
+## The draws again with a clean record by size (20:35 UTC, before it is run)
+Same program, seeds, boxes, step; only the filing changes: each wave under (k/q)², a whole number, so no border has to be shared. *It must give:* total sigma, <u'²> and the memory curve of every draw as before, to 1e-9; if not, nothing is used. *Then:* E a wave as a smooth function of k from these rings, for the endless box; sigma by size with borders at n + .5 exactly; errors by the bed's own rule, scatter and |d| + e, for every shell, for E and for memory; the small box put through the same steps. The deciding quantity, total sigma, doesn't change.

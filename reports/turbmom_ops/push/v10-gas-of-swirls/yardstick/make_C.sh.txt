@@ -1,0 +1,4 @@
+# How the draws of flow C were made: bash make_C.sh.txt FOLDER [rings]   (flow_C2.py.txt copied there as flowC2.py). A draw that exists is skipped, so a stopped run goes on where it was.
+cd "$1" || exit 1; export OMP_NUM_THREADS=1; r=$2
+{ for s in $(seq 10001 10012); do echo "$s L$s$r.npz 128 .5"; done; for s in $(seq 20001 20040); do echo "$s s$s$r.npz 64 1."; done; } |
+  xargs -P 4 -L 1 sh -c '[ -e "$2" ] || { python3 flowC2.py draw $1 part_$2 $3 $4 .02 1e-5 0. 1 '"$r"' && mv part_$2 $2; }' _
