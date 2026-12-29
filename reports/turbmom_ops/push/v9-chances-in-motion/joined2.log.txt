@@ -1,0 +1,81 @@
+both R 8 draw 1 s 3 ruler .6 M 10 | 3.55793 1.34876 1.31818 1.15367 2.47649 1.29857 | 3.55793 1.34876 1.31818 1.15367 2.47649 1.29857 | unknown 3136 residual 1e-10 core seconds 5
+both R 8 draw 1 s 3 ruler .8 M 10 | 3.57556 1.33320 1.26175 1.15004 2.50702 1.26999 | 3.57556 1.33320 1.26175 1.15004 2.50702 1.26999 | unknown 3136 residual 9e-11 core seconds 6
+both R 8 draw 1 s 3 ruler .6 M 11 | 3.52719 1.38431 1.42936 1.16156 2.38244 1.36016 | 3.52719 1.38431 1.42936 1.16156 2.38244 1.36016 | unknown 4192 residual 1e-10 core seconds 7
+both R 8 draw 1 s 3 ruler .8 M 11 | 3.50973 1.40362 1.46271 1.16610 2.36779 1.38674 | 3.50973 1.40362 1.46271 1.16610 2.36779 1.38674 | unknown 4192 residual 1e-10 core seconds 8
+both R 8 draw 1 s 3 ruler .6 M 12 | 3.54962 1.35651 1.34685 1.15610 2.45851 1.30956 | 3.54962 1.35651 1.34685 1.15610 2.45851 1.30956 | unknown 5463 residual 1e-10 core seconds 9
+both R 8 draw 1 s 3 ruler .8 M 12 | 3.55975 1.34720 1.30995 1.15423 2.47811 1.29487 | 3.55975 1.34720 1.30995 1.15423 2.47811 1.29487 | unknown 5463 residual 1e-10 core seconds 12
+  both R 8 draw 1 s 3 rung 12: moves 11.66%, rulers apart 2.82%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 13 | 3.53449 1.37573 1.41319 1.15979 2.39181 1.34786 | 3.53449 1.37573 1.41319 1.15979 2.39181 1.34786 | unknown 6969 residual 1e-10 core seconds 12
+both R 8 draw 1 s 3 ruler .8 M 13 | 3.52418 1.38777 1.43696 1.16222 2.37877 1.36450 | 3.52418 1.38777 1.43696 1.16222 2.37877 1.36450 | unknown 6969 residual 1e-10 core seconds 19
+  both R 8 draw 1 s 3 rung 13: moves 8.84%, rulers apart 1.65%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 14 | 3.54598 1.36027 1.36097 1.15707 2.44912 1.31439 | 3.54598 1.36027 1.36097 1.15707 2.44912 1.31439 | unknown 8730 residual 1e-10 core seconds 14
+both R 8 draw 1 s 3 ruler .8 M 14 | 3.55206 1.35422 1.33687 1.15602 2.46266 1.30586 | 3.55206 1.35422 1.33687 1.15602 2.46266 1.30586 | unknown 8730 residual 1e-10 core seconds 18
+  both R 8 draw 1 s 3 rung 14: moves 7.49%, rulers apart 1.80%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 15 | 3.53800 1.37180 1.40379 1.15910 2.39802 1.34086 | 3.53800 1.37180 1.40379 1.15910 2.39802 1.34086 | unknown 10766 residual 1e-10 core seconds 18
+both R 8 draw 1 s 3 ruler .8 M 15 | 3.53169 1.37904 1.42086 1.16034 2.38700 1.35293 | 3.53169 1.37904 1.42086 1.16034 2.38700 1.35293 | unknown 10766 residual 1e-10 core seconds 23
+  both R 8 draw 1 s 3 rung 15: moves 5.91%, rulers apart 1.20%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 16 | 3.54420 1.36222 1.36863 1.15753 2.44347 1.31703 | 3.54420 1.36222 1.36863 1.15753 2.44347 1.31703 | unknown 13097 residual 1e-10 core seconds 24
+both R 8 draw 1 s 3 ruler .8 M 16 | 3.54807 1.35806 1.35235 1.15686 2.45359 1.31136 | 3.54807 1.35806 1.35235 1.15686 2.45359 1.31136 | unknown 13097 residual 1e-10 core seconds 31
+  both R 8 draw 1 s 3 rung 16: moves 5.07%, rulers apart 1.20%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 17 | 3.53987 1.36969 1.39805 1.15884 2.40235 1.33637 | 3.53987 1.36969 1.39805 1.15884 2.40235 1.33637 | unknown 15743 residual 1e-10 core seconds 29
+both R 8 draw 1 s 3 ruler .8 M 17 | 3.53580 1.37437 1.41057 1.15944 2.39303 1.34581 | 3.53580 1.37437 1.41057 1.15944 2.39303 1.34581 | unknown 15743 residual 1e-10 core seconds 40
+  both R 8 draw 1 s 3 rung 17: moves 4.13%, rulers apart 0.89%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 18 | 3.54324 1.36319 1.37322 1.15778 2.43975 1.31875 | 3.54324 1.36319 1.37322 1.15778 2.43975 1.31875 | unknown 18724 residual 1e-10 core seconds 36
+both R 8 draw 1 s 3 ruler .8 M 18 | 3.54582 1.36038 1.36166 1.15731 2.44775 1.31457 | 3.54582 1.36038 1.36166 1.15731 2.44775 1.31457 | unknown 18724 residual 1e-10 core seconds 48
+  both R 8 draw 1 s 3 rung 18: moves 3.59%, rulers apart 0.85%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 19 | 3.54096 1.36836 1.39434 1.15873 2.40550 1.33331 | 3.54096 1.36836 1.39434 1.15873 2.40550 1.33331 | unknown 22060 residual 1e-10 core seconds 47
+both R 8 draw 1 s 3 ruler .8 M 19 | 3.53818 1.37176 1.40381 1.15902 2.39754 1.34089 | 3.53818 1.37176 1.40381 1.15902 2.39754 1.34089 | unknown 22060 residual 1e-10 core seconds 59
+  both R 8 draw 1 s 3 rung 19: moves 3.00%, rulers apart 0.67%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 20 | 3.54268 1.36362 1.37620 1.15793 2.43714 1.31998 | 3.54268 1.36362 1.37620 1.15793 2.43714 1.31998 | unknown 25771 residual 1e-10 core seconds 59
+both R 8 draw 1 s 3 ruler .8 M 20 | 3.54447 1.36183 1.36759 1.15757 2.44370 1.31669 | 3.54447 1.36183 1.36759 1.15757 2.44370 1.31669 | unknown 25771 residual 1e-10 core seconds 85
+  both R 8 draw 1 s 3 rung 20: moves 2.65%, rulers apart 0.63%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 21 | 3.54166 1.36740 1.39182 1.15869 2.40784 1.33117 | 3.54166 1.36740 1.39182 1.15869 2.40784 1.33117 | unknown 29877 residual 1e-10 core seconds 78
+both R 8 draw 1 s 3 ruler .8 M 21 | 3.53964 1.37016 1.39922 1.15882 2.40100 1.33731 | 3.53964 1.37016 1.39922 1.15882 2.40100 1.33731 | unknown 29877 residual 1e-10 core seconds 95
+  both R 8 draw 1 s 3 rung 21: moves 2.26%, rulers apart 0.53%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 22 | 3.54235 1.36378 1.37825 1.15803 2.43521 1.32088 | 3.54235 1.36378 1.37825 1.15803 2.43521 1.32088 | unknown 34398 residual 1e-10 core seconds 100
+both R 8 draw 1 s 3 ruler .8 M 22 | 3.54360 1.36273 1.37159 1.15775 2.44072 1.31820 | 3.54360 1.36273 1.37159 1.15775 2.44072 1.31820 | unknown 34398 residual 1e-10 core seconds 124
+  both R 8 draw 1 s 3 rung 22: moves 2.01%, rulers apart 0.49%, starts apart 0.000%
+both R 8 draw 1 s 3 ruler .6 M 23 | 3.54213 1.36666 1.39003 1.15867 2.40964 1.32964 | 3.54213 1.36666 1.39003 1.15867 2.40964 1.32964 | unknown 39354 residual 1e-10 core seconds 112
+both R 8 draw 1 s 3 ruler .8 M 23 | 3.54059 1.36905 1.39597 1.15873 2.40371 1.33465 | 3.54059 1.36905 1.39597 1.15873 2.40371 1.33465 | unknown 39354 residual 1e-10 core seconds 145
+  both R 8 draw 1 s 3 rung 23: moves 1.75%, rulers apart 0.43%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 10 | 3.44179 1.62356 0.99657 1.22750 2.77500 1.25840 | 3.44179 1.62356 0.99657 1.22750 2.77500 1.25840 | unknown 3136 residual 1e-10 core seconds 5
+both R 8 draw 2 s 3 ruler .8 M 10 | 3.45674 1.62213 0.96020 1.22089 2.80642 1.22308 | 3.45674 1.62213 0.96020 1.22089 2.80642 1.22308 | unknown 3136 residual 9e-11 core seconds 6
+both R 8 draw 2 s 3 ruler .6 M 11 | 3.43552 1.61215 1.11029 1.26657 2.46225 1.30485 | 3.43552 1.61215 1.11029 1.26657 2.46225 1.30485 | unknown 4192 residual 9e-11 core seconds 6
+both R 8 draw 2 s 3 ruler .8 M 11 | 3.42160 1.62293 1.14799 1.28223 2.39523 1.31475 | 3.42160 1.62293 1.14799 1.28223 2.39523 1.31475 | unknown 4192 residual 1e-10 core seconds 8
+both R 8 draw 2 s 3 ruler .6 M 12 | 3.43588 1.62161 1.01469 1.23158 2.74684 1.27956 | 3.43588 1.62161 1.01469 1.23158 2.74684 1.27956 | unknown 5463 residual 1e-10 core seconds 8
+both R 8 draw 2 s 3 ruler .8 M 12 | 3.44336 1.62465 0.98988 1.22679 2.78141 1.25332 | 3.44336 1.62465 0.98988 1.22679 2.78141 1.25332 | unknown 5463 residual 1e-10 core seconds 10
+  both R 8 draw 2 s 3 rung 12: moves 15.97%, rulers apart 2.51%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 13 | 3.43925 1.60621 1.09529 1.25973 2.49955 1.30402 | 3.43925 1.60621 1.09529 1.25973 2.49955 1.30402 | unknown 6969 residual 1e-10 core seconds 11
+both R 8 draw 2 s 3 ruler .8 M 13 | 3.43385 1.61396 1.11814 1.27094 2.44009 1.30386 | 3.43385 1.61396 1.11814 1.27094 2.44009 1.30386 | unknown 6969 residual 1e-10 core seconds 15
+  both R 8 draw 2 s 3 rung 13: moves 13.99%, rulers apart 2.44%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 14 | 3.43397 1.61920 1.02485 1.23421 2.72384 1.29120 | 3.43397 1.61920 1.02485 1.23421 2.72384 1.29120 | unknown 8730 residual 1e-10 core seconds 17
+both R 8 draw 2 s 3 ruler .8 M 14 | 3.43730 1.62299 1.00742 1.23026 2.75933 1.27247 | 3.43730 1.62299 1.00742 1.23026 2.75933 1.27247 | unknown 8730 residual 1e-10 core seconds 16
+  both R 8 draw 2 s 3 rung 14: moves 11.57%, rulers apart 1.73%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 15 | 3.44000 1.60340 1.08709 1.25551 2.52601 1.30594 | 3.44000 1.60340 1.08709 1.25551 2.52601 1.30594 | unknown 10766 residual 1e-10 core seconds 16
+both R 8 draw 2 s 3 ruler .8 M 15 | 3.43834 1.60839 1.10276 1.26405 2.47513 1.30180 | 3.43834 1.60839 1.10276 1.26405 2.47513 1.30180 | unknown 10766 residual 1e-10 core seconds 21
+  both R 8 draw 2 s 3 rung 15: moves 11.48%, rulers apart 2.06%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 16 | 3.43351 1.61748 1.03104 1.23602 2.70610 1.29771 | 3.43351 1.61748 1.03104 1.23602 2.70610 1.29771 | unknown 13097 residual 9e-11 core seconds 21
+both R 8 draw 2 s 3 ruler .8 M 16 | 3.43474 1.62077 1.01824 1.23265 2.73958 1.28446 | 3.43474 1.62077 1.01824 1.23265 2.73958 1.28446 | unknown 13097 residual 1e-10 core seconds 27
+  both R 8 draw 2 s 3 rung 16: moves 9.65%, rulers apart 1.26%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 17 | 3.43996 1.60231 1.08175 1.25266 2.54488 1.30797 | 3.43996 1.60231 1.08175 1.25266 2.54488 1.30797 | unknown 15743 residual 1e-10 core seconds 27
+both R 8 draw 2 s 3 ruler .8 M 17 | 3.43976 1.60500 1.09366 1.25947 2.50222 1.30300 | 3.43976 1.60500 1.09366 1.25947 2.50222 1.30300 | unknown 15743 residual 1e-10 core seconds 33
+  both R 8 draw 2 s 3 rung 17: moves 9.49%, rulers apart 1.70%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 18 | 3.43355 1.61625 1.03507 1.23728 2.69306 1.30146 | 3.43355 1.61625 1.03507 1.23728 2.69306 1.30146 | unknown 18724 residual 1e-10 core seconds 36
+both R 8 draw 2 s 3 ruler .8 M 18 | 3.43376 1.61898 1.02527 1.23444 2.72268 1.29208 | 3.43376 1.61898 1.02527 1.23444 2.72268 1.29208 | unknown 18724 residual 1e-10 core seconds 43
+  both R 8 draw 2 s 3 rung 18: moves 8.10%, rulers apart 1.09%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 19 | 3.43974 1.60210 1.07796 1.25066 2.55850 1.30946 | 3.43974 1.60210 1.07796 1.25066 2.55850 1.30946 | unknown 22060 residual 1e-10 core seconds 42
+both R 8 draw 2 s 3 ruler .8 M 19 | 3.44008 1.60313 1.08756 1.25619 2.52296 1.30500 | 3.44008 1.60313 1.08756 1.25619 2.52296 1.30500 | unknown 22060 residual 1e-10 core seconds 53
+  both R 8 draw 2 s 3 rung 19: moves 7.92%, rulers apart 1.41%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 20 | 3.43375 1.61531 1.03788 1.23816 2.68355 1.30373 | 3.43375 1.61531 1.03788 1.23816 2.68355 1.30373 | unknown 25771 residual 1e-10 core seconds 55
+both R 8 draw 2 s 3 ruler .8 M 20 | 3.43347 1.61766 1.03009 1.23581 2.70888 1.29700 | 3.43347 1.61766 1.03009 1.23581 2.70888 1.29700 | unknown 25771 residual 1e-10 core seconds 77
+  both R 8 draw 2 s 3 rung 20: moves 6.86%, rulers apart 0.94%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 21 | 3.43950 1.60233 1.07514 1.24921 2.56860 1.31039 | 3.43950 1.60233 1.07514 1.24921 2.56860 1.31039 | unknown 29877 residual 1e-10 core seconds 78
+both R 8 draw 2 s 3 ruler .8 M 21 | 3.44004 1.60224 1.08314 1.25374 2.53881 1.30687 | 3.44004 1.60224 1.08314 1.25374 2.53881 1.30687 | unknown 29877 residual 1e-10 core seconds 83
+  both R 8 draw 2 s 3 rung 21: moves 6.70%, rulers apart 1.17%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 22 | 3.43400 1.61459 1.03995 1.23875 2.67652 1.30516 | 3.43400 1.61459 1.03995 1.23875 2.67652 1.30516 | unknown 34398 residual 1e-10 core seconds 103
+both R 8 draw 2 s 3 ruler .8 M 22 | 3.43346 1.61666 1.03354 1.23686 2.69796 1.30024 | 3.43346 1.61666 1.03354 1.23686 2.69796 1.30024 | unknown 34398 residual 1e-10 core seconds 120
+  both R 8 draw 2 s 3 rung 22: moves 5.90%, rulers apart 0.79%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 23 | 3.43927 1.60275 1.07296 1.24814 2.57632 1.31092 | 3.43927 1.60275 1.07296 1.24814 2.57632 1.31092 | unknown 39354 residual 1e-10 core seconds 123
+both R 8 draw 2 s 3 ruler .8 M 23 | 3.43990 1.60195 1.07979 1.25188 2.55100 1.30834 | 3.43990 1.60195 1.07979 1.25188 2.55100 1.30834 | unknown 39354 residual 1e-10 core seconds 134
+  both R 8 draw 2 s 3 rung 23: moves 5.76%, rulers apart 0.99%, starts apart 0.000%
+both R 8 draw 2 s 3 ruler .6 M 24 | 3.43427 1.61401 1.04154 1.23916 2.67118 1.30611 | 3.43427 1.61401 1.04154 1.23916 2.67118 1.30611 | unknown 44765 residual 1e-10 core seconds 149
