@@ -1,0 +1,54 @@
+import numpy as np, itertools, mw, collections, sys
+def net(size):
+    n,c=mw.cell('S',size);return n,mw.Tri(n)
+for size in [int(x) for x in sys.argv[1:]]:
+    n,tri=net(size);K=tri.K
+    k2=[a*a+g*g for a,g in n.hv]                      # integer |k|^2 * size
+    T=[tuple(w%K for w in t) for t in tri.trios]
+    nz=[any((tri.A.get((t[l],tri.neg(t[m]),tri.neg(t[x]))) is not None and np.abs(tri.A[(t[l],tri.neg(t[m]),tri.neg(t[x]))]).max()>0) for l,m,x,f in tri.legs(t)) for t in tri.trios]
+    T=[t for t,z in zip(T,nz) if z]
+    rep=sum(len(set(t))<3 for t in T)
+    tie_big=sum(1 for t in T if len(set(t))==3 and sorted(k2[w] for w in t)[0]==sorted(k2[w] for w in t)[1])
+    tie_sm=sum(1 for t in T if len(set(t))==3 and sorted(k2[w] for w in t)[-1]==sorted(k2[w] for w in t)[-2])
+    print(f'size {size}: waves {K} trios {len(T)} with a repeated wave {rep}; distinct-wave trios tied for largest wave {tie_big}, tied for smallest {tie_sm}; |k|^2 shells {sorted(collections.Counter(k2).items())}')
+    for form in ('L','Lr'):
+        res=[]
+        for seed in (1,2):
+            rng=np.random.default_rng(seed);tb=rng.random(K);S=[]
+            for t in T:
+                if len(set(t))<3: S.append(next(w for w in t if t.count(w)==1) if len(set(t))==2 else None);continue
+                s=1 if form=='L' else -1
+                S.append(min(t,key=lambda w:(s*k2[w],tb[w])))
+            roles=[{S[i]==w for i,t in enumerate(T) if w in t} for w in range(K)]
+            mixed=sum(len(r)==2 for r in roles);al=sum(r=={True} for r in roles);nv=sum(r=={False} for r in roles)
+            inc=collections.defaultdict(list)
+            for i,t in enumerate(T):
+                for w in set(t): inc[w].append(i)
+            share=collections.defaultdict(list)
+            for w in range(K):
+                for i,j in itertools.combinations(inc[w],2): share[i,j].append(w);share[j,i].append(w)
+            ok=lambda w,i,j:(S[i]==w)==(S[j]==w)
+            n2=k2c=0
+            for (i,j),ws in share.items():
+                if i<j:
+                    for a,b in itertools.combinations(ws,2): n2+=1;k2c+=ok(a,i,j) and ok(b,i,j)
+            # random 3- and 4-rings of trios through distinct waves
+            out=[]
+            for L in (3,4,6):
+                tot=kept=0
+                while tot<int(__import__("os").environ.get("NS",20000)):
+                    i0=int(rng.integers(len(T)));i=i0;path=[i0];ws=[]
+                    for step in range(L-1):
+                        w=int(rng.choice([w for w in set(T[i]) if w not in ws] or [-1]))
+                        if w<0: break
+                        cand=inc[w];j=int(cand[rng.integers(len(cand))])
+                        if j in path: break
+                        ws.append(w);path.append(j);i=j
+                    else:
+                        cl=[w for w in set(T[i])&set(T[i0]) if w not in ws]
+                        if cl:
+                            w=int(rng.choice(cl));ws2=ws+[w];tot+=1
+                            kept+=all(ok(ws2[q],path[q],path[(q+1)%L]) for q in range(L))
+                out.append(kept/tot)
+            res.append((al,nv,mixed,k2c/max(n2,1),*out))
+        for r in res: print(f'  {form}: waves always stranger {r[0]}, never {r[1]}, both roles {r[2]}; share of rings kept whole: of 2 trios {r[3]:.2f}, 3 {r[4]:.2f}, 4 {r[5]:.2f}, 6 {r[6]:.3f}')
