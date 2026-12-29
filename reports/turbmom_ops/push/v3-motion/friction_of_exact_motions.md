@@ -38,3 +38,15 @@ S = wall shear over its laminar value, so C_f ~ S/Re. Exponents worked out by Ti
 ## Second search (question and line before it, 16:32 UTC)
 Do published exact motions exist that hold a roll of the gap's size *and* ever smaller ones near the wall, in a box held fixed? Shear flow first; heated layers count as a relative, apart.
 **Line:** such a motion, exact for the unforced equations, followed over a factor of 10 or more with its box fixed, with p within 0.1 of the turbulent flow's own exponent in the same range (friction, or heat carried): a candidate, to be studied. *Fields that are optimised or driven by a made-up force don't count.* No number found shapes a form.
+
+### What the second search found (Tilburg; the first paper read by Ealhswith too, 16:35 UTC)
+**Shear flow:** no exact, unforced motion with a roll of the gap's size and much smaller ones near the wall in a fixed box was found. Near misses: [Song, Deguchi, Kawahara & Hwang 2026](https://arxiv.org/abs/2601.18023) (channel, wave-on-wave terms dropped); [McCormack and others 2024](https://arxiv.org/abs/2306.16944) (reduced model); [Motoki and others 2018](https://arxiv.org/abs/1702.03412) (Couette, optimised, needs a made-up force).
+**Heated layer, a relative:** [Motoki, Kawahara & Shimizu 2021](https://arxiv.org/abs/2004.06868), full equations, no added force, steady, unstable.
+- *Origin:* bifurcates from the resting layer at Ra about 1879; reached by them from an optimised, forced field, the force then replaced by buoyancy.
+- *Held fixed:* a square box L/H = pi/2, to Ra 2.6e7. The box itself comes from that optimum. Symmetries imposed only near 1e7; below that the motion keeps them by itself.
+- *Heat carried:* exponent "greater than 2/7 but less than 1/3", turbulent flow in the same box 2/7, then 0.31. Tilburg's reading over more than two decades: 0.30 against 0.29. A little more heat than turbulence.
+- *Box:* with L/H = 1 and 2.02 as well, effects of the box on heat carried at high Ra are called "insignificant"; at lower Ra a dependence is seen.
+- *Sizes:* "smaller thermal plume structures ... appear near the walls without affecting the already existing large-scale structures"; "the single 3D steady solution spontaneously reproduces the multi-scale coherent structures".
+- *Mean:* "reproduces the mean temperature of turbulent states in the whole region".
+- *Net:* the same as their turbulence runs (128³, 256³). So it is no smaller in unknowns; it is one state instead of a long average.
+**By the line:** a candidate, among the relatives. For shear flow: none found, open.
