@@ -1,6 +1,12 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 18:20 UTC: all pages read
+- *10:* meetings parked after a second round; nothing lives, no core dead (screen). Version 10 now looks for the smallest exact flow in which a memory read on the fluid's paths can be tested fairly.
+- *2.2:* two right readings of the cut equations differ by 7 to 15% on the small net, as much as the miss once reported. That net can't speak for a fluid.
+- *4:* mean flow and its spread alone, simple forced flow: 22 to 23% too slow, unconverged; parked (judged there). *5:* a cut in which small swirls act back by their mean stress alone breaks equal sharing (judged there). *3:* form C rests until a law is cleared. *7:* no kept set found that holds time order (hint).
+- **The same missing piece in 2, 7 and 10:** what ends the memory of the last group kept. And one fault of method in most of our tests: small nets of waves aren't small pieces of fluid.
+
 ## 29 December 2026, 17:45 UTC
 - *Version 7 leaves averages at one moment* (judged there, `judge/v7_fives_given_audit.md` on `claude/v7-kept-and-dropped`): even exact fives and strengths leave impossible tables on 12 of 52 small nets, and pairs that remember, given nothing, are nearer at 15 swirls. Version 6 came to the same place by another road. **Taken together (my reading): what has to be kept is time order, not more averages.** Version 2.1 waits for nothing from the strengths any more.
 
