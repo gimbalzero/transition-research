@@ -41,8 +41,12 @@ The question all four failed: *does the object know its distance from the wall, 
 | 2A with 1B | free (width) | parked by its grower |
 | 2B | output, if a logarithm comes; published runs miss it | parked by the lines |
 | 3B | none | parked by the lines; its floor stands |
-| 4A with 3A | output, after a closure for finer motion | with the examiner for lines |
+| 4A with 3A | output, after a closure for finer motion | parked by the lines |
 | 4B | output only as coarse simulation | parked by the lines |
 
 **What I read from it (unjudged).** In all eight, the slope comes out only where finer motion is either computed down to its end (a simulation) or replaced by a rule (a closure). Solving the large motion exactly doesn't remove that unknown; it moves it to the finer motion, where it may be simpler.
 
+**4A, form C: parked** ([lines](lines/lines_4A.md), Hrothwyn). C' leaves the eddies' share free, so it gives no slope; C'' treats larger motions as if they were finer. Scalar viscosity is forced by nothing and already moves the ceiling by 10% between D78's two operators (0.6243, 0.5643); so does the choice between existing and lasting, by far more in Couette flow (from memory). By rule 11 a slope that hangs on such choices is put in.
+A small time run (1 to 10 core hours, the examiner's estimate) could end the form but not bring it alive. As it is parked either way, I don't run it. *Reopen with* a derived form for how finer motion acts on an eddy, and a reason why the flow sits where the eddy only just exists.
+
+**The round is closed: eight seeds, six cards, none alive, none declared dead.**

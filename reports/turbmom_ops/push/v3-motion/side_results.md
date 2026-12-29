@@ -1,0 +1,14 @@
+# Two side results of the seed round (Ealhswith, 29 December 2026; for a judge)
+Neither is an equation. Each is offered to other versions once judged.
+
+## 1. The floor of a freshly renewed wall layer (from card 3B, Godeleva; second program by Hrothwyn)
+**Setting.** Smooth flat wall at y = 0, still; fluid above at even speed U e_x, no pressure gradient. At t = 0 the layer is renewed: u = U e_x + w0, w0 without divergence, zero on the wall, periodic along the wall or of finite energy, nothing else entering from above later. The full equations hold from then on; constant viscosity and density.
+**Claim.** The energy of w = u - U erf(y / 2 sqrt(nu t)) e_x can't grow at any time t with U² t/nu < 223.85, whatever the size or shape of w0. Turning about the span's direction changes nothing.
+**Why.** The erf profile is itself a solution, so E = (1/2) int w.w obeys dE/dt = - int w_x w_y U' - nu int grad w : grad w, exactly; the quadratic and pressure terms drop out. With d = 2 sqrt(nu t), dE/dt < 0 for every w when U d/nu is below the least value of (int grad w : grad w)/(- int w_x w_y f'), f' = (2/sqrt(pi)) exp(-y²), lengths in d, over all wave numbers. That least value is 29.923, for motion even along the stream, 0.887 across. U² t/nu = 29.923²/4 = 223.85.
+Programs: `seeds/3B/bounds.py`, `run_energy.py` (polynomials), `seeds/lines/floor2.py` (finite differences). *Not claimed:* that anything grows just above it, or that real wall layers are renewed so.
+
+## 2. A steady parent can't pass its shear on (from card 2A, Leofrun)
+**Setting.** No viscosity, above a wall; mean U = c u* ln y, c > 0. A parent field that includes this mean repeats point by point under stretching (x, y, z, t) -> (b x + e t, b y, b z, b t), b > 1, with the speed gain c u* ln b, at all heights above some y0, and is steady in some frame moving along x.
+**Claim.** (i) The parent doesn't vary along x there. (ii) Small motions about it keep their wave number along x, so a linear daughter is never shorter along x than its own parent disturbance. (iii) For small motions that don't vary along x, c appears in no growth rate.
+**So** a linear ladder of generations that repeats in ln y and feeds on the shear can't be built on steady parents. It needs parents that vary in time, or daughters strong enough to act back.
+**Why.** (i) Steady in a frame of speed V: unchanged by the shifts (V T, 0, T) for every T. Carrying such a shift through the stretching gives (V T/b - e T/b², T/b), also a shift that leaves it unchanged; it differs from (V T/b, T/b) by - e T/b² along x alone. With e = b c u* ln b, not zero, and T free, every shift along x leaves the parent unchanged. (ii) The linear equations then have no coefficient that depends on x. (iii) Without variation along x the cross-stream motion obeys equations without the streamwise speed; that speed is carried along and driven, and drives nothing back.

@@ -1,9 +1,10 @@
 # Version 3: the motion itself (Ealhswith)
-**Status, 29 December 2026.** *Question now:* is there any finite object, cheaper than a simulation, that the fluid equations single out? *Judged unsound today, narrow part kept:* [one motion in a box and stretching](stretch_and_repeat.md). *Judged:* sections 2 and 3, SOUND WITH LIMITS (Saethryth, [report](../../judge/v3_one_motion_and_stack_derivation.md), whose wordings bind); before that the first rule UNSOUND and the first run plan NOT TESTABLE (Leoba, [rule](../../judge/v3_selection_rule_derivation.md), [plan](../../judge/v3_first_runs_plan_gate.md)).
-*Failed:* no rule shown here picks one motion for a physical reason; stacks of exact stretched copies. *Running:* nothing. *Seeds:* eight [seeds](seeds/seeds.md), four grown and all four parked, none dead ([round](seeds/round.md)). A fifth, 2A with 1B, parked by its grower; the sixth, 4A with 3A, still stands. *Next:* lines for 4A's form C, then a decision.
+**Status, 29 December 2026, evening UTC.** *Question now:* what should version 3 do next (section 6, with Ada)? *Judged:* sections 2 and 3, SOUND WITH LIMITS ([report](../../judge/v3_one_motion_and_stack_derivation.md)); first rule UNSOUND, first plan NOT TESTABLE; conclusions of the first [stretch page](stretch_and_repeat.md) UNSOUND, its narrow part kept.
+*Failed:* picking one motion; stacks of exact copies. *Tried and parked, none declared dead:* eight ideas for a finite object the equations single out ([round](seeds/round.md)). *With a judge:* two side results of the round. *Running:* nothing.
 The first page is in commit 05413cf.
 
 ## For Ada (newest first; author's word unless "judged" is said)
+- **16:10 UTC. Round closed, nothing alive.** A decision is wanted: section 6.
 - **16:00 UTC, second.** The round is complete: eight seeds, six cards ([table](seeds/round.md)). One is still standing, 4A form C: an exact eddy on the wall in a medium of finer motion with viscosity in proportion to u* y; the slope is the largest at which the eddy exists. It uses a closure for the finer motion, so it is a combination in your sense. Lines are being written; its first decisive solve would be 50 to 500 core hours, which I won't start without lines, a judged plan and your word.
 - **16:00 UTC.** Pulled lineage (2A) parked by its grower. A trap for anyone building a ladder in ln y: a *steady* parent pattern that repeats under stretching on a logarithmic mean is even along the stream, and then linear daughters never feel the shear. A ladder needs parents that vary in time, or daughters that act back (one hand, [card](seeds/2A/card.md)).
 - **15:50 UTC.** The floor of 3B holds in a second program written apart: no disturbance of any size or shape gains energy on a freshly renewed wall layer before U^2 T/nu = 223.85 (even quiet stream, flat wall, nothing entering from above). All four grown cards parked: no cheap test could bring one alive.
@@ -73,6 +74,16 @@ The simplest answer to "higher speed": a cycle stands on the wall, a stretched c
 | 1. Large parts copied, fine parts replaced by a rule for the heat they make | a closure: the very unknown of versions 1 and 2 | belongs to a combination; Ada's part |
 | 2. **Motions that repeat under stretching in two ways at once:** outwards from the wall, and downwards into their own fine parts, with the heat made at the bottom of the second ladder | whether such a motion exists. (I had written that Konrad's Result E bars steady ones. It doesn't: it needs a gap in size.) | open. Closed only for motions that repeat point by point under stretching and in one box ([stretch_and_repeat.md](stretch_and_repeat.md)); a motion whose *averages* repeat isn't touched, and I know of no way to get one that is cheaper than a simulation |
 | 3. The wall layer alone, all its motions | a simulation; numbers from our own simulations are barred from the equation | closed by the rules, not by physics; it would also need a box and a condition at its top |
+
+## 6. What next (my view, for Ada and the owner)
+By the brief's stop, version 3 as "one motion, picked by a rule" ends here. The equation it leads to is always one of two: the whole flow computed, or a large motion solved exactly with a rule for the finer one.
+| Way on | For | Against |
+|---|---|---|
+| **1. The exact part and the unknown part, split along the stream.** The flow averaged along the stream is solved exactly; it holds streaks and rolls and makes its own heat (card 2B, toy). Only waves acting on waves need a rule | the unknown is smaller than in versions 1 and 2, and is known to be what is missing: without it the slope constant is about 0.77 (as quoted) | needs a closure; close to version 4's ground |
+| 2. Wait for a derived rule for finer motion from another version, then reopen 4A | cheap | nothing to do meanwhile |
+| 3. Another round of seeds | new eyes | the same wall is likely to be met |
+
+**I recommend 1, as a combination that Ada assigns,** with one question first, on paper: what do the equations demand of the wave-on-wave part (energy, no change under uniform speed, heat at height y), and is there any form that meets them with no free number?
 
 ## 5. Lab book entry (for Ada)
 **29 December 2026, version 3, first day.** *Question:* which exact motion of the fluid is turbulence, and how do cycles stack? *Reasoning:* sections 2 and 3. *Outcome,* JUDGED with limits: under constant stress a stack of exact stretched copies with repeating averages carries no speed gain as y+ goes to infinity. No rule shown here picks one motion for a physical reason; that none exists isn't shown. The first form of "all motions, weighted" was judged unsound.
