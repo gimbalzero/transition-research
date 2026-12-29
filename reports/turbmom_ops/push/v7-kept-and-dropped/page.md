@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Next:* act on Gudrid's audit; then a kept set in which other trios do end a trio's memory.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Next:* the diagnosis of section 10, lines pushed; then a kept set in which other trios do end a trio's memory.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 16:25.** *Strengths test audited (Gudrid, `judge/v7_strengths_audit.md`): upheld with limits, both runs open.* The judge's own finding matters more: summed over a swirl's trios, the missing fives k5(a,a;b,j,k) carry the rate at which *two different swirls' strengths* come to vary together, 1.2 to 2 times the whole rate, and this doesn't fall from 6 to 48 swirls (screen, three nets a size). On a single swirl's own strength their share falls. *Trap:* a small entry isn't a small effect; sum it with its couplings first. Next: do these fives, given exactly, mend the energies? (section 10)
 - **29 Dec 16:12.** *Your check on the next kept set (R and the joint spread of strengths): it doesn't pass; set aside at its first step* (section 9, by hand, unjudged). A trio in it forgets only by its own losses. Other trios never disturb it, with or without driving.
 - **29 Dec 15:38.** *Next kept set, half-finished (HINT, by hand):* pair averages R **and** the joint spread of strengths, C_ab = <u_a² u_b²> - R_a R_b (a, b different). The likeliest state given both isn't Gaussian. It holds the fives you found missing, k5(a,a;b,j,k), as soon as trios appear, and the spread is followed, not assumed. Size: one number for each pair of swirls, where the phase split kept whole laws of chances. *Trouble I see already:* that state's averages have no closed form; whether it exists for every R and C isn't clear; linear motion doesn't close on squares of single motions between walls, there the whole shapes have to go in; and foursomes with open phases are still missing. Taken up after Gudrid's audit, which says whether the strengths are worth following at all.
 - **29 Dec 15:32.** Strengths test open in two runs (section 8). *Trap:* six nets a size can't settle a slope to .2.
@@ -152,6 +153,8 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 **Back to section 3.** By 4B, strengths buy nothing where a wave has endless partners. But a *wave* fills the whole box, so its many partners are partly an effect of the description: swirls that sit somewhere meet few others. *Question:* is there a split into swirls with a place that commutes with the exact linear motion, as the phases do, and that nothing but the equations picks? If a size or shape of the pieces has to be chosen, that is a dial, and the answer is no. The moving and meeting of such pieces is version 10's; only the split and its exact consequences are looked at here.
 
 ## 8. Do strengths add anything with many partners? (HINT, by hand; lines before the run)
+**JUDGED (Gudrid, [audit](../../judge/v7_strengths_audit.md), whose wordings bind): UPHELD WITH LIMITS.** Both runs are OPEN. The count holds entry by entry only. **Struck out:** "with many partners step 2 is the set without fives after all", also if the ratio falls as counted; "fives with five open phases are as large as what is kept" (not measured, two measures mixed). The quantity called k5 isn't exactly the fifth cumulant on these nets. Members' .55 is at t = 2 (.45 at t = 1). Nothing here speaks for phases, waves, losses, stirring, shear, energies or stress.
+
 **What strengths would add.** The set without fives sets the joint average of a strength and an exchange, k5(a,a; b,j,k), to zero. Phase patterns keep it from step 1 on, because u_a² carries no phase. It is the piece found missing in `push/edge-of-the-possible/`.
 **Counting.** n trios a swirl, each coupling of order e = n^(-1/2), a finite time from strangers. A trio average is of order e. Linking swirl a's strength to a given trio b,j,k takes at least one further trio used twice: e² more. *So k5 relative to R T falls as 1/n when two swirls share one trio, as waves do.* In a net where every three swirls form a trio, two swirls share N - 2 of them and n is about N²/2, so it falls as 1/N. Fives with five open phases are as large as what is kept (many ways to make them), and phase patterns cut at step 2 drop those too.
 **If that is right:** with many partners step 2 is the set without fives after all. **If it is wrong,** strengths hold something that averages drop, and the split is worth growing.
@@ -189,6 +192,18 @@ Kept: R_a and <s_a s_b>, s_a = u_a². Dropped part averaged with the likeliest s
 
 **Saved only by loss, so by the line given it stops here, at this step.** I set it aside; I don't declare the claim behind it (strengths vary, and that matters) dead. Going one step further adds the foursomes, and then the set is "without fives, plus strengths": Ada's record already holds that the likeliest law gives no answer for fives next to a Gaussian (from memory there).
 
+## 10. Would the strength fives mend the energies? (lines before the run)
+**Question.** Give the averages up to four their missing fives *exactly*, from the true flow, but only those with a repeated swirl. Does that mend the energies? If even the exact ones don't, no rule for strengths can.
+**This is a diagnosis, not a form:** the fives come from draws of the same net. Nothing found here sets a number.
+**Run** (`givenfives.py.txt`). Section 8's nets (all threes couple, no losses, Gaussian strangers), 24 nets of 6 and 12 of 9, to t = 6. All averages up to four followed, means included. 40000 draws a net.
+- **A:** fifth cumulants zero (without fives). **B:** those with at least one repeated swirl exact, five different ones zero. **C:** all exact. *Control: it must follow the draws.* **D:** only the five different ones exact.
+- Read: number of nets with an energy below zero by t = 6; rms error of the energies at t = 2 and t = 4 (mean energy 1), median over nets, a net that ran off counted as the worst.
+- **MENDS:** at both sizes B has at most a quarter of A's negative nets, and at most half its median error at t = 2. *Then* a rule for strengths is worth deriving.
+- **DOESN'T:** at both sizes B has at least three quarters of A's negative nets, or an error at t = 2 no smaller than .8 of A's. *Then* I leave strengths, with a judge's look at the run.
+- Else OPEN.
+- *Valid only if* C has no negative net and a median error at t = 2 under .02. Step .1, half step on four nets of 6.
+- *Known weakness:* A may be unstable, so B could run off through small errors; C and D run beside it for that reason.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
@@ -221,3 +236,8 @@ Kept: R_a and <s_a s_b>, s_a = u_a². Dropped part averaged with the likeliest s
 **Label.** HINT, by hand, unjudged.
 **What broke.** "Following strengths supplies what the averages lack." Strengths change what makes an exchange, not how long it lasts.
 **What it taught.** First question to any kept set: through which kept thing does one trio act on another? If there is none, memory ends by loss alone.
+
+### The strengths test audited (Yrsa, 29 December 2026)
+**Outcome.** JUDGED (Gudrid, `judge/v7_strengths_audit.md`, whose wordings bind): upheld with limits. Open stays open. My conclusion from the count is struck: entries that fall as 1/N, summed over a swirl's trios with their couplings, carry as much as before.
+**What broke.** "Small entry by entry, so it may be dropped."
+**What it taught.** Before calling a dropped average small, put it where it acts and sum. The rate it feeds is the measure, not its size.
