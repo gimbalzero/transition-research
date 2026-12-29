@@ -1,0 +1,4 @@
+N=6: all energies equal, median error t=2, 4: 0.189 0.071
+N=9: all energies equal, median error t=2, 4: 0.138 0.036
+N=12: all energies equal, median error t=2, 4: 0.158 0.024
+N=15: all energies equal, median error t=2, 4: 0.085 0.014

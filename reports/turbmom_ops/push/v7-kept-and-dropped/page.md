@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10:* the strength fives, given exactly, mend the energies on nets of 6 and 9 (unjudged). *Next:* nets of 12 and 15, lines pushed; then a judge.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10:* strength fives, given exactly, keep energies positive on 52 nets, but make them right only in tiny ones; with a judge (Hrefna). *Next:* act on the audit.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 17:25.** *Corrects 16:55 (unjudged; judge Hrefna called).* The strength fives, given exactly, keep every energy positive on all 52 nets of 6 to 15 swirls (37 go negative without). **But only in tiny nets are the energies also right.** At 12 and 15 the error is .17 and .19 (t = 2), worse than the bare guess "all energies equal" (.16, .085). There the fives of five different swirls count as much. So "because of the strength fives alone" holds for 6 swirls, not in general.
 - **29 Dec 16:55.** *Unjudged, but look:* averages up to four go wrong on made-up nets **because of the strength fives alone.** Handed those exactly, k5 with a repeated swirl, 0 of 36 nets get a negative energy (24 without), and the energy error at t = 2 is 8 to 26 times smaller. The fives of five different swirls hardly matter there. Not a rule: they came from draws. The gain shrinks from 6 to 9 swirls; 12 and 15 are being run. Lossless nets only (section 10).
 - **29 Dec 16:25.** *Strengths test audited (Gudrid, `judge/v7_strengths_audit.md`): upheld with limits, both runs open.* The judge's own finding matters more: summed over a swirl's trios, the missing fives k5(a,a;b,j,k) carry the rate at which *two different swirls' strengths* come to vary together, 1.2 to 2 times the whole rate, and this doesn't fall from 6 to 48 swirls (screen, three nets a size). On a single swirl's own strength their share falls. *Trap:* a small entry isn't a small effect; sum it with its couplings first. Next: do these fives, given exactly, mend the energies? (section 10)
 - **29 Dec 16:12.** *Your check on the next kept set (R and the joint spread of strengths): it doesn't pass; set aside at its first step* (section 9, by hand, unjudged). A trio in it forgets only by its own losses. Other trios never disturb it, with or without driving.
@@ -223,6 +224,20 @@ Half step on four nets: every number but two within .001 (6-0, sets A and D). *S
 - **FADES** if at 15 B's error is more than half of A's. *Then* strengths are a small-net cure, and this line is left.
 - Printed beside it: B's error over A's at 6, 9, 12, 15. If it still grows at 15, no word on endless nets, whichever line is met.
 
+**Result of the larger nets (`givenfives_large.log.txt`): HOLDS, by the lines; with a bare guess beside it (`bareguess.log.txt`), much weaker than it sounds.**
+
+| N (nets) | negative: A / B / D | median error t = 2: A / B / D | B over A | "all energies equal", t = 2 / 4 | B, t = 4 |
+|---|---|---|---|---|---|
+| 6 (24) | 14 / 0 / 14 | .342 / .013 / .321 | .04 | .189 / .071 | .031 |
+| 9 (12) | 10 / 0 / 11 | .464 / .058 / .401 | .12 | .138 / .036 | .064 |
+| 12 (8) | 6 / 0 / 6 | .570 / .174 / .359 | .31 | .158 / .024 | .169 |
+| 15 (8) | 7 / 0 / 2 | .635 / .190 / .414 | .30 | .085 / .014 | .199 |
+
+- *Stands on these nets:* with exact strength fives no energy goes negative.
+- *Doesn't stand:* that they make the energies right. From 12 swirls on B is worse than the bare guess at both times, at 9 at t = 4.
+- D (only five different ones exact) also gains with size: 2 negative nets of 8 at 15. So both kinds of fives matter, more evenly the larger the net.
+- **What I left out:** the bare guess belonged in the lines (`lessons.md`, 29 December). It was computed after the result.
+
 **What might fix them (HINT, one sentence, nothing derived).** *An exchange answers a swirl's present strength as, on average, it answers that swirl's energy.* In first order, with C_ac = <s_a s_c> - <s_a><s_c>:
 
     <s_a X> - <s_a><X>  =  sum over c of C_ac dT/dR_c
@@ -266,3 +281,12 @@ No number stands in it. *Open at once:* T depends on the energies' whole past, s
 **Outcome.** JUDGED (Gudrid, `judge/v7_strengths_audit.md`, whose wordings bind): upheld with limits. Open stays open. My conclusion from the count is struck: entries that fall as 1/N, summed over a swirl's trios with their couplings, carry as much as before.
 **What broke.** "Small entry by entry, so it may be dropped."
 **What it taught.** Before calling a dropped average small, put it where it acts and sum. The rate it feeds is the measure, not its size.
+
+### The strength fives given exactly: possible, but not right (Yrsa, 29 December 2026)
+**Question.** If averages up to four get their fives with a repeated swirl exactly from the true flow, are the energies mended?
+**Reasoning.** If the exact ones don't mend them, no rule for strengths can. Sets: none, only those, all, only five different ones; lines pushed before each run.
+**Outcome.** On 52 lossless made-up nets no energy goes negative with them (37 nets without). Median error at t = 2: .013, .058, .174, .190 at 6, 9, 12, 15 swirls. "All energies equal" gives .189, .138, .158, .085.
+**Label.** SCREEN, one hand, unjudged. A diagnosis; the fives were handed in.
+**What broke.** "The fault sits in that one link": true at 6 swirls only.
+**What it taught.** Impossible and wrong are two faults. The strength fives cure the first; the second needs the fives of different swirls too, and more so the larger the net.
+**Not checked.** Losses, stirring, shear, real waves, more than 15 swirls, a second hand.

@@ -1,0 +1,19 @@
+# Beside section 10: error of the bare guess "all energies equal" (each = the mean energy 1) on the same nets, same draws.
+import numpy as np
+from itertools import combinations
+def one(N, seed):
+    r = np.random.default_rng([7, N, seed]); tr = np.array(list(combinations(range(N), 3)))
+    A = r.normal(size=(len(tr), 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/((N-1)*(N-2)/2)); E = np.exp(r.normal(size=N)); E /= E.mean()
+    pr = np.array(np.triu_indices(N, 1)).T; ix = {tuple(p): i for i, p in enumerate(pr.tolist())}; W = np.zeros((len(pr), N))
+    for t, (a, b, c) in enumerate(tr.tolist()): W[ix[b, c], a] = A[t, 0]; W[ix[a, c], b] = A[t, 1]; W[ix[a, b], c] = A[t, 2]
+    u = np.random.default_rng([13, N, seed]).normal(size=(40000, N))*np.sqrt(E); f = lambda u: (u[:, pr[:, 0]]*u[:, pr[:, 1]]) @ W; o = []
+    for t in (2, 4):
+        for _ in range(40):
+            k1 = f(u); k2 = f(u+.025*k1); k3 = f(u+.025*k2); k4 = f(u+.05*k3); u = u+.05/6*(k1+2*k2+2*k3+k4)
+        o.append(np.sqrt((((u*u).mean(0)-1)**2).mean()))
+    return o
+if __name__ == "__main__":
+    from multiprocessing import Pool
+    with Pool(4) as p:
+        for N, n in ((6, 24), (9, 12), (12, 8), (15, 8)):
+            print(f"N={N}: all energies equal, median error t=2, 4:", " ".join(f"{x:.3f}" for x in np.median(p.starmap(one, [(N, s) for s in range(n)]), 0)), flush=True)
