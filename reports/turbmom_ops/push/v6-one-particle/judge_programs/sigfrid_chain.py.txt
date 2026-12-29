@@ -1,0 +1,47 @@
+# Claims 8 and 7 on a line of nodes, exact Gaussian linear algebra (no sampling).
+import numpy as np
+from scipy.linalg import expm
+n,m=41,20                       # nodes, cut node
+rho=0.6
+C0=np.array([[rho**abs(i-j) for j in range(n)] for i in range(n)])  # Markov start (AR1)
+L=np.arange(m); R=np.arange(m+1,n); e=np.eye(n)
+def cond(C,A,B,Z):
+    # largest |conditional correlation| between rows A and rows B given rows Z (rows = linear functionals of u0)
+    Caz=A@C@Z.T; Cbz=B@C@Z.T; Czz=Z@C@Z.T
+    s,V=np.linalg.eigh(Czz); k=s>s.max()*1e-13; P=(V[:,k]/s[k])@V[:,k].T
+    X=A@C@B.T-Caz@P@Cbz.T
+    va=np.diag(A@C@A.T-Caz@P@Caz.T); vb=np.diag(B@C@B.T-Cbz@P@Cbz.T)
+    return X/np.sqrt(np.outer(va,vb))
+print("start, cut node value only:",np.abs(cond(C0,e[L],e[R],e[[m]])).max())
+# (8) heat equation u'=u_{i+1}-2u_i+u_{i-1}: motion on each side follows from its start and the cut node's history
+D=-2*np.eye(n)+np.eye(n,k=1)+np.eye(n,k=-1)
+for t in (0.1,0.5,1.0):
+    P=expm(t*D)
+    for K in (1,3,9):
+        times=[t] if K==1 else np.linspace(0,t,K)
+        Z=np.array([expm(s*D)[m] for s in times])
+        c=cond(C0,P[[m-1]],P[[m+1]],Z)[0,0]
+        print(f"heat t={t} history samples={K}: corr(u[m-1],u[m+1] | cut history) = {c:+.4f}")
+# (7a) a long-reach antisymmetric kernel (pressure-like, not A(x)B(z)) on a long ring, stationary Markov start
+N=512
+k=2*np.pi*np.fft.fftfreq(N); S=(1-rho**2)/(1-2*rho*np.cos(k)+rho**2)
+for t in (0.0,1.0,10.0):
+    mult=np.exp(-1j*t*np.pi*np.sign(np.sin(k)))     # Hilbert-type kernel
+    cov=np.fft.ifft(S*np.abs(mult)**2).real
+    x=np.array([-3,0,3]); C=np.array([[cov[(a-b)%N] for b in x] for a in x])
+    print(f"Hilbert kernel t={t}: cov(-3,+3 | 0) =",C[0,2]-C[0,1]*C[1,2]/C[1,1])
+# (7b) exponential kernel, u' = sum lam^|i-j| u_j: is (u, left pull, right pull) at the cut enough?
+n,m=61,30; lam=0.5
+K=np.array([[lam**abs(i-j) for j in range(n)] for i in range(n)])
+C0=np.array([[rho**abs(i-j) for j in range(n)] for i in range(n)]); e=np.eye(n)
+pl=np.where(np.arange(n)<m,K[m],0); pr=np.where(np.arange(n)>m,K[m],0)
+L=np.arange(10,m); R=np.arange(m+1,51)
+for t in (0.02,0.04,0.08):
+    P=expm(t*K)
+    bare=np.abs(cond(C0,P[L],P[R],P[[m]])).max()
+    aug=np.abs(cond(C0,P[L],P[R],np.array([P[m],pl@P,pr@P]))).max()
+    print(f"exp kernel t={t}: max corr given u only {bare:.3e} ; given u + both pulls {aug:.3e}")
+    for name,Z in (("u + left pull only",np.array([P[m],pl@P])),):
+        print("     given",name,f"{np.abs(cond(C0,P[L],P[R],Z)).max():.3e}")
+for t in (0.0,):
+    print("t=0 control, u + both pulls:",np.abs(cond(C0,np.eye(n)[L],np.eye(n)[R],np.array([np.eye(n)[m],pl,pr]))).max())

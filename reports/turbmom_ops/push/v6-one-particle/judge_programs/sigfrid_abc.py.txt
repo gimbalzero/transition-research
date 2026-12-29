@@ -1,0 +1,30 @@
+# Claim 3 on an exact steady Navier-Stokes solution (forced ABC flow, G = nu*u). Copies followed with jitter.
+import numpy as np
+rng=np.random.default_rng(1)
+def u(x):
+    X,Y,Z=x.T
+    return np.stack([np.sin(Z)+np.cos(Y),np.sin(X)+np.cos(Z),np.sin(Y)+np.cos(X)],1)
+def grad2(x):               # |grad u|^2
+    X,Y,Z=x.T
+    return np.cos(Z)**2+np.sin(Y)**2+np.cos(X)**2+np.sin(Z)**2+np.cos(Y)**2+np.sin(X)**2  # = 3
+def force(x,nu):            # -grad p + G, p=-|u|^2/2 ... from steady NS: u.grad u - nu lap u
+    X,Y,Z=x.T; h=1e-5
+    v=u(x); adv=np.zeros_like(v)
+    for j in range(3):
+        d=np.zeros(3); d[j]=h
+        adv+=v[:,j:j+1]*(u(x+d)-u(x-d))/(2*h)
+    return adv+nu*v         # equals -grad p + G, since lap u = -u
+x0=np.array([0.3,1.1,2.0]); N=20000
+print("local half-rate trace nu|grad u|^2 = 3 nu")
+for nu in (0.1,0.01):
+    for sign,label in ((-1,"back"),(+1,"forward")):
+        x=np.tile(x0,(N,1)); I=np.zeros((N,3)); dt=0.01; s=0.; F=force(x,nu)
+        for n in range(1,601):
+            dW=rng.standard_normal((N,3))*np.sqrt(2*nu*dt)
+            xp=x+sign*u(x)*dt+dW; xc=x+sign*0.5*(u(x)+u(xp))*dt+dW
+            Fn=force(xc,nu); I+=0.5*(F+Fn)*dt; x,F=xc,Fn; s+=dt
+            if n in (2,100,300,600):
+                v=u(x); M=v-sign*I if sign>0 else v+I   # back: u(then)+int force ; forward: u(later)-int force
+                me=M.mean(0)-u(x0[None])[0]
+                var=M.var(0).sum()
+                print(f"nu={nu} {label:7s} s={s:4.2f}  mean(M)-u = {np.abs(me).max():.4f}  Var/(2 s) = {var/(2*s):.4f}   (nu*3={3*nu})   var of u alone/(2s)={v.var(0).sum()/(2*s):.4f}")

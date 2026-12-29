@@ -1,0 +1,20 @@
+start, cut node value only: 3.7187827717939665e-17
+heat t=0.1 history samples=1: corr(u[m-1],u[m+1] | cut history) = -0.1298
+heat t=0.1 history samples=3: corr(u[m-1],u[m+1] | cut history) = -1.0000
+heat t=0.1 history samples=9: corr(u[m-1],u[m+1] | cut history) = -1.0000
+heat t=0.5 history samples=1: corr(u[m-1],u[m+1] | cut history) = -0.5924
+heat t=0.5 history samples=3: corr(u[m-1],u[m+1] | cut history) = -0.9996
+heat t=0.5 history samples=9: corr(u[m-1],u[m+1] | cut history) = -1.0000
+heat t=1.0 history samples=1: corr(u[m-1],u[m+1] | cut history) = -0.8032
+heat t=1.0 history samples=3: corr(u[m-1],u[m+1] | cut history) = -0.9981
+heat t=1.0 history samples=9: corr(u[m-1],u[m+1] | cut history) = -1.0000
+Hilbert kernel t=0.0: cov(-3,+3 | 0) = -3.469446951953614e-17
+Hilbert kernel t=1.0: cov(-3,+3 | 0) = -3.469446951953614e-17
+Hilbert kernel t=10.0: cov(-3,+3 | 0) = -3.469446951953614e-17
+exp kernel t=0.02: max corr given u only 3.158e-03 ; given u + both pulls 3.564e-07
+     given u + left pull only 4.076e-05
+exp kernel t=0.04: max corr given u only 6.921e-03 ; given u + both pulls 2.993e-06
+     given u + left pull only 1.737e-04
+exp kernel t=0.08: max corr given u only 1.628e-02 ; given u + both pulls 2.622e-05
+     given u + left pull only 7.809e-04
+t=0 control, u + both pulls: 6.938893903907256e-16
