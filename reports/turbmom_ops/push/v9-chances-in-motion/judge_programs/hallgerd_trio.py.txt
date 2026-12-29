@@ -1,0 +1,29 @@
+# one trio, own Hermite-Galerkin cut: functions of at most s waves, at most M quanta, about Gaussian of energy Th
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, itertools
+from math import sqrt
+F=np.array([4.,1.,1.]); nu=np.ones(3); k=np.array([2.,-1.,-1.])/sqrt(6)
+def solve(s,M,Th,c):
+    B=[a for a in itertools.product(range(M+1),repeat=3) if sum(a)<=M and sum(x>0 for x in a)<=s]
+    B.sort(key=sum); pos={a:n for n,a in enumerate(B)}; R=[];C=[];V=[]
+    for row,a in enumerate(B):
+        def put(t,v):
+            j=pos.get(tuple(t))
+            if j is not None and v: R.append(row);C.append(j);V.append(v)
+        put(a,-sum(nu[i]*a[i] for i in range(3)))
+        for i in range(3):
+            if a[i]>1:
+                t=list(a);t[i]-=2;put(t,nu[i]*(F[i]/Th-1)*sqrt(a[i]*(a[i]-1)))
+            if a[i]:
+                j,l=[x for x in range(3) if x!=i];base=list(a);base[i]-=1
+                for dj,cj in ((1,sqrt(a[j]+1)),(-1,sqrt(a[j]))):
+                    for dl,cl in ((1,sqrt(a[l]+1)),(-1,sqrt(a[l]))):
+                        t=list(base);t[j]+=dj;t[l]+=dl
+                        if cj and cl: put(t,c*k[i]*sqrt(Th)*sqrt(a[i])*cj*cl)
+    L=sp.csr_matrix((V,(R,C)),shape=(len(B),)*2).tocsc()
+    h=sl.spsolve(L[1:,1:],-L[1:,0].toarray().ravel()); h=np.r_[1,h]
+    return np.array([Th*(1+sqrt(2)*h[pos[tuple(2 if x==i else 0 for x in range(3))]]) for i in range(3)])
+for c in (1.,2.):
+    for s in (2,3):
+        for f in (.6,1.,1.5):
+            for M in ((20,30,40,41) if s==3 else (30,40,59,60)):
+                E=solve(s,M,4*f,c); print('c',c,'s',s,'Theta %.1fF'%f,'M',M,'E',E.round(5),flush=True)

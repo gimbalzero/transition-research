@@ -1,0 +1,53 @@
+# discrete checks of (4): marginals consistent; positivity; Kirkwood on independent groups; F1 zero with pairwise sharing
+import numpy as np, itertools
+r=np.random.default_rng(3); V=3
+def parts(s):
+    if not s: yield []; return
+    a,*b=s
+    for k in range(len(b)+1):
+        for c in itertools.combinations(b,k):
+            for q in parts([x for x in b if x not in c]): yield [(a,)+c]+q
+def emb(x,T,S): return x.reshape([V if i in T else 1 for i in S])
+def marg(p,S,T): return p.sum(axis=tuple(q for q,i in enumerate(S) if i not in T))
+def build4(p,n,s):
+    low={T:marg(p,range(n),T) for k in range(1,s+1) for T in itertools.combinations(range(n),k)}
+    for k in range(s+1,n+1):
+        for S in itertools.combinations(range(n),k):
+            o=0
+            for P in parts(list(S)):
+                if len(P)==1: continue
+                x=1.
+                for B in P: x=x*emb(low[B],B,S)
+                o=o-(-1)**(len(P)-1)*np.prod(range(1,len(P)))*x
+            low[S]=o
+    return low
+for n,s in ((6,3),(6,4)):
+    for amp in (.3,3.):
+        p=r.random((V,)*n)**(1 if amp<1 else 8); p/=p.sum(); low=build4(p,n,s); err=0; mn=0
+        for S,x in low.items():
+            mn=min(mn,x.min())
+            if len(S)>1:
+                for i in S:
+                    T=tuple(j for j in S if j!=i); err=max(err,abs(marg(x,S,T)-low[T]).max())
+        print('n',n,'s',s,'rough' if amp>1 else 'mild','worst marginal mismatch %.0e; least chance from (4) %.1e; total at full group %.6f'%(err,mn,low[tuple(range(n))].sum()))
+# Kirkwood superposition for 5 waves from fours, 2+3 independent
+a=r.random((V,V));a/=a.sum(); b=r.random((V,V,V));b/=b.sum(); p=a[:,:,None,None,None]*b[None,None]; S=range(5); x=1.
+for k in range(1,5):
+    for T in itertools.combinations(S,k): x=x*emb(marg(p,S,T),T,S)**((-1)**(4-k))
+print('Kirkwood product on independent 2+3: max error %.0e'%abs(x-p).max())
+# F1 on 3 waves with pairwise sharing but zero triple central part: waves 3,4,5
+u=np.full((V,V,V),1.); 
+def cen(M):
+    M=M-M.mean(0,keepdims=True); return M-M.mean(1,keepdims=True)
+g=cen(r.random((V,V)))
+b=(1+.3*g[:,:,None]+.3*g[None,:,:])/27.; p=a[:,:,None,None,None]*b[None,None]
+def F1(p):
+    own=[marg(p,S,(i,)) for i in S]; o=0
+    for k in range(6):
+        for T in itertools.combinations(S,k):
+            x=emb(marg(p,S,T),T,S) if T else 1.
+            for i in S:
+                if i not in T: x=x*emb(own[i],(i,),S)
+            o=o+(-1)**(5-k)*x
+    return o
+print('b min %.3g; b pairwise sharing %.1e; F1 on the 2+3 law %.0e'%(b.min(),abs(b.sum(2)-np.outer(b.sum((1,2)),b.sum((0,2)))).max(),abs(F1(p)).max()))

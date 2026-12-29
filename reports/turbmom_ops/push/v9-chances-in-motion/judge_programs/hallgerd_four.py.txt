@@ -1,0 +1,34 @@
+# four waves, four trios (bridge_lines.md couplings /10), cut at 3 waves (s<n), rulers .6/1/1.5 F_max
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, itertools, sys, time
+from math import sqrt
+n=4; F=np.array([1.,4.,1.,1.]); nu=np.array([5.,1.,1.,2.])
+tr=[((0,1,2),(3,-13,10)),((0,1,3),(7,4,-11)),((0,2,3),(-9,2,7)),((1,2,3),(5,-12,7))]
+def solve(s,M,Th,c):
+    B=[a for a in itertools.product(range(M+1),repeat=n) if sum(a)<=M and sum(x>0 for x in a)<=s]
+    B.sort(key=sum); pos={a:q for q,a in enumerate(B)}; R=[];C=[];V=[]
+    for row,a in enumerate(B):
+        def put(t,v):
+            j=pos.get(tuple(t))
+            if j is not None and v: R.append(row);C.append(j);V.append(v)
+        put(a,-sum(nu[i]*a[i] for i in range(n)))
+        for i in range(n):
+            if a[i]>1:
+                t=list(a);t[i]-=2;put(t,nu[i]*(F[i]/Th-1)*sqrt(a[i]*(a[i]-1)))
+        for w,k in tr:
+            for p in range(3):
+                i,j,l=w[p],w[(p+1)%3],w[(p+2)%3]
+                if a[i]:
+                    base=list(a);base[i]-=1
+                    for dj,cj in ((1,sqrt(a[j]+1)),(-1,sqrt(a[j]))):
+                        for dl,cl in ((1,sqrt(a[l]+1)),(-1,sqrt(a[l]))):
+                            t=list(base);t[j]+=dj;t[l]+=dl
+                            if cj and cl: put(t,c*k[p]/10*sqrt(Th)*sqrt(a[i])*cj*cl)
+    L=sp.csr_matrix((V,(R,C)),shape=(len(B),)*2)
+    rg=np.array([sum(a) for a in B]); d=1/np.sqrt(rg[1:]); P=sp.diags(d); G=(P@L[1:,1:]@P).tocsr(); b=-L[1:,0].toarray().ravel()*d
+    x,info=sl.gmres(G,b,rtol=1e-9,restart=100,maxiter=100); h=np.r_[1,x*d]
+    return np.array([Th*(1+sqrt(2)*h[pos[tuple(2 if q==i else 0 for q in range(n))]]) for i in range(n)]), np.linalg.norm(G@x-b)/np.linalg.norm(b), len(B)
+c=float(sys.argv[1])
+for s in (3,4):
+    for f in (.6,1.,1.5):
+        for M in ((12,13,18,19,24,25) if s==3 else (12,13,18,19)):
+            E,r,N=solve(s,M,4*f,c); print('c',c,'s',s,'Theta %.1fF'%f,'M',M,'E',E.round(4),'res %.0e N %d'%(r,N),flush=True)

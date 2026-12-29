@@ -1,5 +1,15 @@
 # Four swirls at a time: what is left when the rungs are gone? (Oddny, 29 December 2026)
-**HINT, one hand, on paper; with a derivation judge. Nothing is run on it before that.** Ada's question: take the rungs to infinity at s = 4. Is the limit an equation in its own right, free of the ruler? `ruler_limit_check` checks the two identities on five waves with three values each.
+**JUDGED: SOUND WITH LIMITS (Hallgerd, [report](../../judge/v9_limit_of_endless_rungs_derivation.md), whose wordings bind).**
+- **Ada's question is answered: no.** With rungs without end the old cut to s waves is (1) with (2). (2) holds the ruler, and the answers for s < n depend on it: *that form is a family of equations, not one.* (The judge's own cuts, four waves, s = 3, settled to four digits: wave 2 = 3.514, 3.533, 3.556 on rulers .6, 1, 1.5 F.)
+- **(1) with (4)** has no ruler, consistent marginals, keeps total chance, the energy law and independent groups, is exact at s = n, isn't linear, and doesn't guarantee positive chances (the judge shows (4) making negative ones from positive smaller groups). It keeps a uniform ride if a wave includes both phases. *It is an unrun HINT resting on one postulate, with s and the basis unforced.*
+- **By this page's own test it isn't one equation yet either.** What counts as one wave is a dial of the same standing as the ruler was. And s = 4 was picked after seeing that 3 was off and 4 near: *a choice made after results,* and a flow can't be taken to s = n.
+- **Not new, by the judge's memory:** (4) is the cluster (Ursell) truncation, known as cumulant neglect for random oscillators; F1 and F2 look like known interaction measures. At s = 3 it is the quasi-normal step on sets of four different waves. A search is under way.
+- **Struck.** "(4) holds exactly when": independence is enough, not needed. "F1 doesn't unless one group shares nothing inside": F1 vanishes if either group's own pure part does; F1 is still out. "Only groups that can meet": waves that can't meet still share through their strengths, so *every* group up to s is needed, and with both phases a foursome has at least eight variables. The one sentence in words doesn't single out (4): the product form (Kirkwood), which stays positive and has a formula, fits it too, as does the greatest disorder.
+- **The three predictions are withdrawn:** 1 tests the program, 2 has no numbers, 3 can't fail, since nets A, B and C have four waves and s = 4 is then exact.
+- More choices to list: the class of laws once the ruler is gone; how products in (4) are cut in a program.
+- F_i in (1) is the energy wave i would hold alone.
+
+**Written before the judge:** HINT, one hand, on paper. Ada's question: take the rungs to infinity at s = 4. Is the limit an equation in its own right, free of the ruler? `ruler_limit_check` checks the two identities on five waves with three values each.
 
 ## 1. The limit
 p(u) is the lasting law of chances of n waves, p_T its marginal on the waves T, q the ruler: a Gaussian with energy Theta for every wave, q_i its factor. The cut keeps p = q h with h a sum of functions of at most s waves, and asks <L g> = 0 for every g of at most s waves. With rungs without end (assuming h stays square-integrable about q and polynomials are enough: *not shown*), every function of s waves is allowed, so what defines the limit is:
