@@ -101,6 +101,42 @@ The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in 
 
 So a pass here is necessary for the form in shear, and by far not enough.
 
+## 8b. The answer for version 10's flow C (29 December, 22:20 UTC; pushed before any value of the draws was seen)
+Lines: `lines.md`, C2, cleared at the second gate. Logs: `programs/logs/c2/`. Scored run dk .25, 84 sizes, step .025.
+| | sigma(.4) | **sigma(.8)** | sigma(1.2) | **sigma(1.6)** | numerical error at .8, 1.6 |
+|---|---|---|---|---|---|
+| **form** | .1234 | **.17643** | .1816 | **.17104** | .02%, .05% |
+| **pair closure** | .1230 | **.17516** | .1850 | **.17908** | .01%, .09% |
+| linear motion | .1314 | .21804 | .2744 | .30998 | 0 |
+
+| <u'^2>, no shear | .4 | .8 | 1.2 | 1.6 |
+|---|---|---|---|---|
+| form | .7375 | .4927 | .3290 | .2327 |
+| pair closure | .7416 | .5163 | .3620 | .2634 |
+| linear motion | .7738 | .6133 | .4958 | .4075 |
+
+*To be said before the values are opened:* form and pairs differ by .7% at t = .8 and 4.5% at 1.6. The draws' error is 3.8 and 4.2%, so **this flow can hardly tell the two apart** in sigma. Lowest energy in any size: positive, all runs.
+
+**Memory on the paths, no shear: <v(1.6) v(1.6 - age)>** (pairs: at fixed places)
+| | age 0 | .4 | .8 | 1.2 | 1.6 |
+|---|---|---|---|---|---|
+| form | 0.2327 | 0.2547 | 0.2299 | 0.1669 | 0.0888 |
+| pairs | 0.2633 | 0.2759 | 0.2326 | 0.1659 | 0.1038 |
+
+**sigma by size at t = 0.8** (shell n: n - .5 to n + .5; first column below .5)
+| | <.5 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | rest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| form | 0.0002 | 0.0223 | 0.0756 | 0.0531 | 0.0239 | 0.0075 | 0.0008 | -0.0011 | -0.0016 | -0.0043 |
+| pairs | 0.0002 | 0.0221 | 0.0742 | 0.0533 | 0.0215 | 0.0066 | 0.0010 | -0.0007 | -0.0009 | -0.0021 |
+| linear | 0.0002 | 0.0230 | 0.1010 | 0.0879 | 0.0141 | -0.0059 | -0.0020 | -0.0002 | -0.0000 | 0.0000 |
+
+**sigma by size at t = 1.6** (shell n: n - .5 to n + .5; first column below .5)
+| | <.5 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | rest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| form | 0.0004 | 0.0369 | 0.0770 | 0.0369 | 0.0141 | 0.0052 | 0.0015 | 0.0002 | -0.0003 | -0.0009 |
+| pairs | 0.0004 | 0.0361 | 0.0771 | 0.0425 | 0.0169 | 0.0055 | 0.0013 | 0.0000 | -0.0003 | -0.0006 |
+| linear | 0.0003 | 0.0424 | 0.1596 | 0.1058 | 0.0080 | -0.0052 | -0.0010 | -0.0001 | -0.0000 | 0.0000 |
+
 ## 9. Our own work searched
 Words: "weak shear", "first order in the shear", "two functions / three functions", "endless box, homogeneous shear with LRA"; in results, derivations, assumptions, theory book, push, judge, first_principles.
 - `push/shear-exact/page.md` (judged with limits): the exact demand on a swirl's answer in weak shear at early age. (3) to (8) meet it (`push/next-form/page.md`, section 4), and this program is checked against the same kernel.

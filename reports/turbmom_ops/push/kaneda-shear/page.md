@@ -256,7 +256,7 @@ Lines: `lines.md`, "R5 as it is run". Stirred, shear 1, viscosity .10. Draws, ne
 - *Settled:* halves differ by .03%. At t = 20 it was 2.0%, just over the line, so the form was run on to t = 30; the miss grew by 1.5% in energy and stress. Pairs: .1%.
 - *Checks:* step .1 against .05: .2% or less. Last age 1.5 times longer: nothing. Start .2 for .02: the same to .02%. Account: left over .13% of gain and stirring at step .05, .35% at .1.
 
-**Net 26.5: no word.** Reading A ran off at t = 14 at step .1: its oldest answers grew about sixfold a unit of time. At step .0667 they stay flat (.054 at t = 12, against 2.1), so it was the step. *Beside, not a verdict:* B 1.14 and 1.27 of the draws, pairs .915 and .831. Same picture as on 17.5.
+**Net 26.5: no word.** Reading A ran off at t = 14 at step .1: its oldest answers grew about sixfold a unit of time. At step .0667 they stay flat to t = 16 (.054, against 2.1 at t = 12 before), so it was the step. *Beside, not a verdict:* B 1.14 and 1.27 of the draws, pairs .915 and .831. Same picture as on 17.5.
 
 **What may be said:** on one stirred flow at low speed, where stirring gives half of the input, this closure with its listed gaps misses by so much, and pairs by less. *Not:* which gap does it, that Kaneda's step itself is off, or anything on shear without stirring, walls, higher speed or strong carrying, where reading on paths is meant to pay.
 

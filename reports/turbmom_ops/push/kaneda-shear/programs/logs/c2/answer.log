@@ -1,0 +1,3 @@
+form    sigma(.8) 0.176431 sigma(1.6) 0.171037 | n 0.018 0.051 % | lowest U 7.1e-76
+pairs   sigma(.8) 0.175161 sigma(1.6) 0.179081 | n 0.011 0.086 % | lowest U 7.1e-76
+linear  sigma(.8) 0.218041 sigma(1.6) 0.309984 | n 0.000 0.000 % | lowest U 1.5e-108
