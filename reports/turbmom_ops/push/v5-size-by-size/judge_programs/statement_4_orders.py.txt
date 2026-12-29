@@ -1,0 +1,17 @@
+import numpy as np, itertools
+E=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+def asg(o):
+    pos={s:i for i,s in enumerate(o)}
+    return tuple(min(t,key=pos.get) for t in E)
+r=np.random.default_rng(86000)
+O=[list(range(6)),list(range(5,-1,-1))]+[list(r.permutation(6)) for _ in range(6)]
+for o in O: print([int(x) for x in o], asg(o))
+print('distinct among 8:',len({asg(o) for o in O}))
+allA={asg(o) for o in itertools.permutations(range(6))}
+print('all from orders:',len(allA),'of',3**4)
+for name,f in (('choice',lambda r,a: r.choice(6,6,replace=False)),('shuffle cumulative',None)):
+    r=np.random.default_rng(86000); a=np.arange(6); L=[list(range(6)),list(range(5,-1,-1))]
+    for _ in range(6):
+        if f: L.append(list(f(r,a)))
+        else: r.shuffle(a); L.append(list(a))
+    print(name,[asg(o) for o in L],'distinct',len({asg(o) for o in L}))

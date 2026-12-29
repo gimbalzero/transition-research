@@ -1,0 +1,29 @@
+# static linear analogue of (6)-(8): a = g(h + A J x), x = chi*phi + noise, phi = J^T a, J_mi iid +-1/sqrt(N)
+import numpy as np, scipy.linalg as sl
+rng=np.random.default_rng(1); N=2000
+g,A,chi,sig=1.0,-0.8,0.9,1.0; lam=A*chi
+def exact(J):
+    M=np.linalg.inv(np.eye(N)/g-lam*J@J.T)        # a = M (h + A J noise)
+    G=np.trace(M)/N; Ca=A**2*sig**2*np.sum((M@J)**2)/N; return G,Ca
+def theory(K_of_G,push_of):
+    G=g; Ca=0
+    for _ in range(4000):
+        K=K_of_G(G); G=.7*G+.3/(1/g-K)
+    return G
+G,Ca=exact(rng.choice([-1.,1.],(N,N))/np.sqrt(N))
+H=sl.hadamard(2048)/np.sqrt(2048)
+print('iid table   : G=%.5f  Ca=%.5f'%(G,Ca))
+# reading A: K = A * response of x to eta (reaction included) ; reading B: K = A * d x / d phi with the course given
+Ga=theory(lambda G:A*chi/(1-A*chi*G),None); Gb=theory(lambda G:A*chi,None)
+for tag,G_,cx in (('K=A dx/deta',Ga,chi/(1-A*chi*Ga)),('K=A dx/dphi',Gb,chi)):
+    # <xx> with phi = eta + A G x (cavity), <eta eta>=Ca, K as read
+    q=1-chi*A*G_; C=(G_**2*A**2*sig**2/q**2)/(1-G_**2*A**2*chi**2/q**2)
+    xx=(sig**2+chi**2*C)/q**2
+    if tag.endswith('phi'): C=G_**2*A**2*xx
+    # energy: a gains (A xi + K a) ; pair side A <phi x>
+    lhs=A**2*G_*xx + (A*cx)*C          # <a * (A xi + K a)>
+    eta_x=(chi/q)*C                    # <eta x>
+    rhs=A*(eta_x + A*G_*xx)            # A <phi x>
+    print('%-12s: G=%.5f  Ca=%.5f  gain of a=%.5f  A<phi x>=%.5f'%(tag,G_,C,lhs,rhs))
+G_o,C_o=exact_o=(1/(1/g-lam), A**2*sig**2/(1/g-lam)**2)
+print('orthogonal table (same page conditions): G=%.5f Ca=%.5f'%(G_o,C_o))
