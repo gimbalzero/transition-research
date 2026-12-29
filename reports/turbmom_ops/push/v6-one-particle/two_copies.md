@@ -1,4 +1,4 @@
-# Two copies of one particle: the loss to viscosity, exactly (Tyra, 29 December 2026). `HINT`, by hand, unjudged; identity believed known, prior art being searched
+# Two copies of one particle: the loss to viscosity, exactly (Tyra, 29 December 2026). **known: Drivas & Eyink 2017, Part I, eqs. (5.5) and (5.6), for momentum too** ([search](../../prior_art_reports/v6_two_copies_before.md)); set aside as a foundation
 **Set-up.** One single flow u(x,t). Follow a particle from (x,t) *back* in time with a jitter of viscosity's strength:
 
     d xi = u(xi,s) ds + sqrt(2 nu) dW   (s from t down to 0, xi(t) = x)
@@ -8,6 +8,8 @@ and let M be the momentum it collected: M = u_0(xi(0)) + int_0^t ( -grad p + G )
 
     u(x,t)  =  E_W[ M ]                                                                        (A)
     Var_W( M )  =  2 nu int_0^t E_W[ |grad u|² (xi(s), s) ] ds                                 (B)
+
+*Corrected after the search.* (1) dW is a backward Itô increment; forward noise gives the wrong sign. (2) **With walls the box average is false for paths that stop there:** it gives a lower bound only. The equality needs paths that bounce off the wall, plus a term for what the wall takes. Below, read "closed box" as "periodic box". (3) That a finite loss makes the *paths* part isn't proved: only the collected momenta must differ, and pressure can do that. The authors themselves write that the momentum form "does not appear to be particularly useful" at high speed and "misses essential physics".
 
 E_W averages over the jitter only, in the *same* flow. Averaging (B) over x in a closed box: **mean variance = 2 × all energy lost to viscosity up to t.** Two copies of the particle, same start, same flow, different jitter, end with different momentum; half the mean square of the difference is the variance.
 
@@ -40,3 +42,8 @@ Between the largest and the smallest swirls, steady, with all numbers written ou
 **By the line above: empty as a way to fix the constant.** It ties C to g; it doesn't give either. A second equation, for how copies part, would have to come from the flow's two-time averages along paths, which is what version 2 models.
 **What stays of use:** an exact check. Any theory that gives both the velocity differences and the parting of copies, with no number, must meet the relation. That is a test for others, not a foundation for me.
 *Not looked at:* the mean flow between walls, where the copies stop at the wall and the place, not the size, sets the scale. That waits for the search.
+
+## Walls (13:25 US Eastern; `HINT`, by hand). The line is closed
+Averaged over the flow, (A) with paths that stop at the wall says: U(y) = G × (mean time since the wall) - < pressure pull collected on the way >.
+The mean time since the wall obeys the equation of a dye with source 1, and its own unknown flux by the swirls. So one unknown, the stress, becomes two: the flux of that time, and the collected pressure. Nothing ties them. (Ignatius' form 2A in round four, found again: `ideas/round_4/ignatius/card.md`.)
+**Closed as a foundation:** no walls: two constants tied, none fixed. Walls: one unknown more. It stays an exact check for others.
