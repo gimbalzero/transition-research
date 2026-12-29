@@ -3,7 +3,7 @@ The kit was judged and cleared with conditions (`judge/push_test_kit_gate.md`); 
 
 | Form | Stopped at | Warned / can't tell | What was seen |
 |---|---|---|---|
-| exact | **not stopped** (none expected) | none / none | checks 1 to 5 pass; check 6 is closed, see below |
+| exact | **not stopped** (none expected) | none / none | checks 1 to 5 pass; 6 passes, run alone (below) |
 | pairs | **1b** (1b) | | first correction off by 25%, at smaller exchange too. Alone: 4a fails (R moves 1.6% under a ride); 6 (run before check 6 was closed): miss 8.3% as in the record, the ride raises the stress 156%, record 2.55 times |
 | rival 7 | **1a** (1a) | | its march on fed waves runs off into negative energies (-.5 of the largest); with every wave stirred the same plug matches the exact leading order to .02% |
 | rival 10 = Q0 | **2** (2) | | first net: energy negative (-.005 at t = 4), its table at t = 1.4. Alone: 3 passes; 4a passes (moves 4e-12); **4b warns** |
@@ -50,4 +50,6 @@ The kit was judged and cleared with conditions (`judge/push_test_kit_gate.md`); 
 **The aim of a few minutes for checks 1 to 5 is met only for forms that stop early.** Check 4 takes 8 to 22 minutes.
 
 ## Check 6, the exact answer
-**Closed until the exact answer passes it.** First run, one piece a seed set: "can't tell" (draws' error about 1% against the 1% line; `logs/`, in git). The six-piece run is still going.
+**It passes** with six pieces of 20 000 a seed set (the number fixed before the long run; `logs/proof_exact_check6.log.txt`). The ride moves the stress by at most .35%, draws' 2s .35 to .51%, against the 1% line. With one piece a set it was "can't tell".
+U .00005 now has its own draws without ride: .703 to .704, .8 to .9% above the unstirred value it had borrowed (the judge saw this). That only enters the line "further from the draws than pairs", where pairs are 11.6% off.
+Check 6 only warns and runs only when asked (`--only 6`). The long run and its opening are unjudged.

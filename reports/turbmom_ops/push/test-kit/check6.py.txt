@@ -2,7 +2,7 @@
 in units of the swirls' rms). A form enters with form_flow(cell, V, res) -> dict(status, stress, low, se): stress is
 -<uv>, low the least eigenvalue of R over the largest. Without form_flow the check can't tell."""
 CELLS = ('S', 'U5', 'U0')
-EXACT = {'S': .81043, 'U5': .69766, 'U0': .69766}          # committed draws of many-waves, run/part1read.log
+EXACT = {'S': .81043, 'U5': .69766, 'U0': .69766}          # committed draws of many-waves, run/part1read.log (U5: borrowed)
 PAIRS_MISS = {'S': .083, 'U5': .116, 'U0': .114}           # round three's line
 say = lambda *x: print(*x, flush=True)
 

@@ -1,0 +1,12 @@
+check 6, form exact (CLOSED until the exact answer passes it: warns only, not run unless asked for)
+  6 S: -<uv> 0.8104, 0.8104; exact 0.81043; miss 0.0%, 0.0% (pairs 8.3%)
+  6 S ride 1: stress 0.8101, 0.8112; moves 0.04%, 0.10% (draws 2s 0.41%)
+  6 S ride 4: stress 0.8097, 0.8122; moves 0.09%, 0.21% (draws 2s 0.35%)
+  6 U5: -<uv> 0.7032, 0.7041; exact 0.69766; miss 0.8%, 0.9% (pairs 11.6%)
+  6 U5 ride 1: stress 0.7048, 0.7034; moves 0.23%, 0.10% (draws 2s 0.46%)
+  6 U5 ride 4: stress 0.7056, 0.7044; moves 0.35%, 0.05% (draws 2s 0.47%)
+  6 U0: -<uv> 0.6977, 0.6977; exact 0.69766; miss 0.0%, 0.0% (pairs 11.4%)
+  6 U0 ride 1: stress 0.6969, 0.6997; moves 0.11%, 0.29% (draws 2s 0.51%)
+  6 U0 ride 4: stress 0.6964, 0.6981; moves 0.18%, 0.06% (draws 2s 0.42%)
+check 6: PASS (0 s)
+2026-12-29T04:11Z form=exact sha256=a9386c991d9e7981 offset=0 checks=6 first_failure=none warned=none cant_tell=none seconds=0

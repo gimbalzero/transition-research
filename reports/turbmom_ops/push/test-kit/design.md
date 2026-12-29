@@ -83,3 +83,4 @@ No line's number moved. What a crossed line may do, and two rules of the table, 
 - The helper `door.settle_given_R` dropped averages that only the exchange makes, twice over: pair averages neither L nor Q links, and trio averages among modes with no coupling of their own. Mended; rival 10 at 1a on the wave net through it: off by 7e-6.
 - A fail counts once somebody other than the form's author has rerun it; 1b also with `--smaller`.
 - Rival 7's plug reports its run-off (negative energies on the way) as that, not as "no answer".
+- Check 6: the exact answer passed it on the six-piece draws (4:11 UTC, `logs/proof_exact_check6.log.txt`). It stays warn-only.

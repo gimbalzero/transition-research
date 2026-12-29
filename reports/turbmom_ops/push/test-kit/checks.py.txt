@@ -11,7 +11,7 @@ STAND = {'1': "may stop: negative energy, 1a, 1b. Warns only: 'no answer'",
          '3': "may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer'",
          '4': "may stop: 4a (form without random numbers). Warns only: 4b, 'no answer'",
          '5': "may stop: 5. Warns only: 'no answer'",
-         '6': 'CLOSED until the exact answer passes it: warns only, not run unless asked for'}
+         '6': 'warns only, run only with --only 6; the exact answer passes it (unjudged)'}
 B_SCALE = 1.0        # --smaller: 1b at smaller exchange, for whoever reruns a fail there
 
 
