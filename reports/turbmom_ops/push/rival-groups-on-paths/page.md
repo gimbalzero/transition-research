@@ -91,4 +91,6 @@ Programs: coupling tables and Q0 from `rival-two-accounts/` (`acc`, `nets`, `exa
 - *P1:* small swirls (k 8 to 12) carried by steady slow ones (q = 1), true paths. Loss at small age, read turned over read in fixed axes: .50 +- .05. Vorticity on paths: loss below a tenth of the velocity's.
 - *P2:* the vortices of F4, full motion: k4 of closed foursomes at late time equals the start's within 3 sampling errors, while the same foursome's two-time average has fallen below a third.
 
+**Gap G, added after check 1 had passed and while S was running (partial logs seen: no failure of Winf yet), before any run of it: how much does the left-over function move the answer?** Partner redrawn at random moments, rate nu; nu = 0 is Winf, nu = infinity is W0. Settled, 12 nets (six of each kind of S), c = 1 (stirred) and .5 (unstirred), nu = 0, .3, 1, 3, 10, infinity times c sqrt(mean energy). Line: the function *matters* if any energy, or the exchange summed in size, moves by over 5% between nu = 0 and nu = 3 in more than half of the nets. Draws of the exact flow stand beside. **No value of nu is picked, whatever comes out:** picking one would be tuning.
+
 The rest of the brief's checks only if S passes. **I expect** check 1 and P to pass. For S I don't know; I lean to a failure, less often than Q0.
