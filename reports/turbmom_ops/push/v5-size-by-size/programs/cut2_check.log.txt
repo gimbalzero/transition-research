@@ -1,2 +1,4 @@
 pair law, coarse against fine: S 4.03e-03  N 1.54e-03
 (ii) step against bare triangle: 4.71e-03 of its largest
+(iii) c = .1, coupling against bare triangle: 9.70e-02
+(i) bare couplings [-0.09027069 -0.1294004   0.05218366  0.04895083 -0.0891703  -0.01388287] cut 1 [-0.09027069 -0.1294004   0.05218366  0.04895083 -0.0891703  -0.01388287]
