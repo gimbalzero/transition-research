@@ -87,7 +87,7 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 
 *Correction (18:25 UTC): that prediction isn't blind.* Status lines of both runs at t = 9.75 had been on my screen before I wrote it (energy 1.834 and 1.760, stress -.189 and -.178, so about 4 and 6%). I only noticed afterwards. It counts as a fit to three spreads and a check on none. A real check needs a flow whose spread nobody has seen.
 
-# R5. The form on the flow found in R4 (plan, 19:10 UTC; not started, Ada decides, judge first)
+# R5. The form on the flow found in R4 (plan, 19:02 UTC; not started, Ada decides, judge first)
 **Flow.** Shear 1, stirring f = .03, viscosity .10, net 17.5, checked with 26.5. **Both readings side by side,** always.
 **Runs, each with A and B:** step .1 to t = 20; start .2 for .02; step .05; last age 6.75 for 4.5; net 26.5. Read over t 10 to 20. Draws as in R4, read over 40 to 80 where they are steady.
 **Known answers first:** the energy account closes to 1%; both starts end at the same state within 1%.
@@ -99,7 +99,7 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 **Not decided by it:** anything on walls, on shear alone, or on high Reynolds number.
 **Cost:** 3 core hours. Used so far about 14 of 25.
 
-**R5, added after Ada's yes under one condition (19:25 UTC; nothing of the form has been run on this flow but timing runs to t = 7, whose results went unread).**
+**R5, added after Ada's yes under one condition (19:16 UTC; nothing of the form has been run on this flow but timing runs to t = 7, whose results went unread).**
 *Teeth, from exact draws* (`programs/teeth.py`, `logs/r5/teeth.log`; Ada's line: at least 20%). Settled on net 17.5: energy 2.41, stress -.618.
 | | Energy | Stress | Share of the energy in unstirred waves |
 |---|---|---|---|
