@@ -321,7 +321,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerburg** | archive reader: memory read along paths | archive | facts only | done |
 | **Radmila** | rival 11: whole groups read moving with the fluid (on the current Opus: hard derivation) | Lagrangian theory of turbulence, geometry of strain | follows one parcel before averaging over many | done |
 | **Thyra** | rival 12: possible by construction (on the current Opus: hard derivation) | random processes, positivity, operator theory | asks for the process behind an average before trusting it | done |
-| **Alruna** | the test kit | numerical testing, software | tries to fool their own test before anyone else does | at work |
+| **Alruna** | the test kit | numerical testing, software | tries to fool their own test before anyone else does | done |
+| **Eadburga** | judge of the test kit, twice | judge | neutral | done |
+| **Hildeburg** | judge of forms C and D | judge | neutral | done |
+| **Tordis** | judge of the exact-laws toy | judge | neutral | done |
+| **Hemma** | judge (gate) of the twin at Re_tau 90 | judge | neutral | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |

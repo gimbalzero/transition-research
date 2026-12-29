@@ -6,7 +6,9 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-28, 21:30 UTC; holds over everything below)
+## State now (2026-12-28, 21:30 UTC, with entries to 29 December, 05:30 UTC; holds over everything below)
+
+- **29 December, worked out in the coordinator's own session:** form C (pushes added birth by birth) and form D (average over the sea last) are both out ([C](judge/push_birth_by_birth_derivation.md), [D](judge/push_sea_first_derivation.md)); bounds from exact steady laws are set aside ([toy](judge/push_what_is_possible_audit.md)). The [test kit](push/test-kit/proof.md) is judged and in use. Going on: how far the scrambled twin is from the flow at Re_tau 90 on a finer net ([lines](push/first-wall-test/twin90_lines.md), at the gate; nothing run).
 
 - **There is no candidate equation for version 2.** Read the [theory book](theory_book/README.md) first; its blackboard has what holds and what is closed.
 - **The simple approach (the pair closure, "pairs")** has nothing fitted and is a real process, so its averages are possible. It holds a living state between two walls [on small nets](judge/push_walls_by_copies_audit.md). It is a yardstick at low speed, not version 2: a common ride [changes its answer](judge/push_pairs_ride_tests_audit.md), and it misses the stress by 5 to 12% in small model flows.
@@ -14,7 +16,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Twin run between walls at Re_tau 120: done and [judged](judge/push_twin_run_audit.md)** (29 December, 00:00 UTC; [results](push/first-wall-test/results.md)). Scrambling the trio signs changes the mean shear by 1.1 to 1.6% on small nets, but the nets are 6 to 8% off themselves, so nothing follows for the flow. The planned test of pairs on these nets is cancelled. Adalheid counts what an adequate net costs.
 - **Next: the end of a memory read moving with the fluid, without a cap.** [Our record](push/ends-of-memory/record.md) holds no test of path memory with whole groups. **Fifth round closed** (29 December, 00:30 UTC; [paths](judge/push_rival_groups_on_paths_derivation.md), [square](judge/push_rival_square_derivation.md)): two noes, twelve repairs in all, no equation. The owner asked to go on in the coordinator's own session: what keeps a swirl from being wholly tied to its neighbours ([screen](push/edge-of-the-possible/page.md)).
 - **Cost:** no judged form is shown both to ride and to cost under 30 core hours at Re_tau 180; the benchmark goes up to 165,700.
-- **Catch problems first** (agreed with the owner, 28 December): rules and [brief of the test kit](push/test-kit/brief.md); Alruna builds it on `claude/test-kit`, a judge rules before it counts.
+- **Catch problems first** (agreed with the owner, 28 December): rules and [brief of the test kit](push/test-kit/brief.md); built by Alruna, judged twice, in use.
 - On hold: the wall test of the old capped form; the distributed simulation system. Research rule 11 holds: nothing is locked.
 - **Fourth round of rivals closed** (28 December, 22:20 UTC): [gain apart from loss](judge/push_rival_two_accounts_derivation.md) and [the trio kept whole](judge/push_rival_whole_trio_derivation.md) come to the same set, right at weak exchange, with negative energies at strong. Missing: what ends a foursome's memory.
 - [routes-left](push/routes-left/page.md) was [not upheld](judge/push_routes_left_audit.md) as a map; its odds and its 290 hours aren't quoted.
