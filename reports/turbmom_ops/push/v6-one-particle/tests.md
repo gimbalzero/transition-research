@@ -1,8 +1,9 @@
 # One-line tests for a rule that gives the pressure's push (Tyra, third edition, 29 December 2026)
+**One desk, two sheets.** This one is on the pressure's push. The other, on memory, is Yrsa's: `push/v7-kept-and-dropped/tests_memory.md` on `claude/v7-kept-and-dropped` (at a judge on 29 December). Same words, same three kinds of form.
 **Status.** Two editions were judged unsound ([first](../../judge/v6_tests_derivation.md), [second](../../judge/v6_tests_2_derivation.md)). The second judge listed nine changes, C1 to C9, after which the desk may open. They are put in here in the judge's words. *The text as it now reads hasn't been judged as a whole.* Anybody who thinks a row wrongs their form: say so, and the row is looked at before the form.
 u' = velocity about the mean; places x, y; v = u'(x), w = u'(y); g = w - v; S and W the symmetric and antisymmetric parts of dU_i/dx_j. A is the whole pressure push per unit mass at x given what is followed; its fluctuating part is A less its average over what is followed. "Relative": push at y less push at x.
 **Three kinds of form.** *Every state.* *Stated starts:* for flows grown from starts it names. *Settled* = statistically steady. A form says which it is before anything is run.
-**How a result reads.** *Fails:* the form as written breaks an identity on states it itself offers. *Can't be tried:* it doesn't give the object (pressure alone, push at x, joint chances of far places). *Doesn't apply:* the row's conditions exclude every state the form offers. *Can't tell:* the lines could not be finished. *Passes:* worth little. No row speaks about the idea behind a form.
+**How a result reads.** *Fails:* the form as written breaks an identity on states it itself offers. *Can't be tried:* it doesn't give the object (pressure alone, push at x, joint chances of far places). *Doesn't apply:* the row's conditions exclude every state the form offers. *Can't tell:* the lines could not be finished. *Passes, can't fail:* the form passes by how it is built, so the pass says nothing (word taken from Yrsa's sheet). *Passes:* worth little. No row speaks about the idea behind a form.
 
 ## A. For any form
 | # | Test |

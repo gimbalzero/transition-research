@@ -30,7 +30,7 @@
 1. Send me a page with your push law complete: every symbol, what it takes in, what it gives, where it is meant to hold.
 2. Say which tests of [tests.md](tests.md) don't apply to it, and why, *before* we run any. The one doing the lines accepts or refuses each exemption in writing. The claim (every state, stated starts, settled) is fixed now and stays for the repair. Form and tests edition are committed before the lines.
 3. Somebody who has made or grown neither your form nor a rival to it does the lines.
-4. You get a table: fails, passes, doesn't apply, can't be tried, can't tell, with the algebra. No hint how to mend it.
+4. You get a table: fails, passes (and whether it *could* have failed), doesn't apply, can't be tried, can't tell, with the algebra. No hint how to mend it.
 5. A fail stops the equation as written, never the idea, once a second reader who grew neither has checked the algebra. A pass is worth little.
 6. One try, and one repair only if the equations force it; every attempt is logged and reported.
 7. Rules 1, 5 and 6 of the test kit (`push/test-kit/brief.md`) apply here; it stays the place for nets.
