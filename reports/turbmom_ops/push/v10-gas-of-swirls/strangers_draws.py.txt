@@ -1,0 +1,18 @@
+# Run next to a copy of strangers.py.txt named strangers.py
+import sys,numpy as np
+from strangers import *
+def one(a):
+    s,N,dt=a;f=Flow(N,0.,dt=dt);u=strangers(f,s);E0=f.energy(u);cfl=0;tail=0
+    def l(u):return 2*f.nu*.5*(f.w*f.K(0.)[1]*(np.abs(u)**2).sum(0)).sum()
+    p=l(u);w=0;out=[];k2=f.K(0.)[1]
+    for i in range(round(2/dt)):
+        u=f.step(u);q=l(u);w+=dt/2*(p+q);p=q
+        if (i+1)%round(.2/dt)==0:
+            x=f.phys(u);cfl=max(cfl,np.abs(x).sum(0).max()*f.kc*dt);e=f.w*(np.abs(u)**2).sum(0)
+            tail=max(tail,(e*k2)[k2>(.85*f.kc)**2].sum()/(e*k2).sum())
+            if (i+1)*dt in(.4,2.) or abs((i+1)*dt-.4)<1e-9 or abs((i+1)*dt-2)<1e-9:out+=[(x[2]**2).mean(),(x[2]**4).mean()]
+    return out+[cfl,tail,abs(E0-f.energy(u)-w)/E0]
+if __name__=="__main__":
+    J=[(s,N,dt) for N,dt in((64,.01),(80,.01),(80,.005),(96,.01)) for s in range(4)]
+    with Pool(4) as p:
+        for j,r in zip(J,p.imap(one,J)):print(j,"1T m2 %.6f m4 %.6f | 5T m2 %.6f m4 %.6f | cfl %.2f tail %.1e bal %.1e"%tuple(r),flush=True)

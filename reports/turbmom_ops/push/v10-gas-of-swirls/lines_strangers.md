@@ -25,3 +25,13 @@ If 80³ against 96³ fails as well, the main run isn't read.
 
 ## Second grid check failed; main run not started (29 December)
 80³ against 96³: sheared within 0.8%; unsheared w moves by 2.45% (line 2%). By the sentence above the main run isn't read, so it isn't run. The line stays as it is. The way F is measured isn't the cause (own grid 6.5280, the same state on 160³ 6.5279). The cause is being looked for on the four check draws, one by one. No main draw has been made.
+
+## Change 3: PROPOSED, for a judge; nothing runs before the ruling
+**Cause found** (`strangers_draws.py.txt`, `.log.txt`): half the step changes the fourth moment by 0.1% at most; each draw's energy balance is right to 3e-5. Between grids draws 1 and 3 agree within 1%, but draws 0 and 2, with strong swirls, move by up to 8% in the fourth moment at 5 T, up and down. My reading: strong swirls break up, and a single such flow is sensitive to any small change (the top 15% of waves hold 2 to 9% of the loss, less on finer grids). Four draws can't average that out.
+**Proposal.** The limit stays 2%, the number of draws in the check goes from 4 to all 64:
+1. Main run on 80³ as in change 2, both cases, 64 draws (seeds 100 to 163). The same 64 draws again on 64³.
+2. *Grid check, first of all:* for each reading that decides (O: three components together; S: u, v, w) at 5 T, F on 64³ and on 80³ over the same 64 draws differ by less than 2%, **and** by less than one sigma of F itself. If a reading fails, that reading is "not converged" and decides nothing.
+3. *Energy.* Each draw's balance miss is recorded. If any draw on 80³ misses by more than 1% of the energy handed over, that case isn't read: with shear such a miss comes from the grid (change 1), so it would need a finer one, and a new page. On 64³ misses over 1% are listed only; that grid serves the comparison. No draw is left out.
+4. The program prints the checks first, and the readings only for what passed. Lines, marks and decision table stay as they were.
+**What speaks against it:** it is my change to my own check after it failed twice, and I have seen F for the four check draws (3.6 to 6.7 at 5 T, all above 3). The four aren't among the 64. The check is now made with the main draws, so it no longer comes before them; the program keeps the order.
+**Cost:** about 4.5 core hours, 70 minutes on four cores, saved after every 16 draws.
