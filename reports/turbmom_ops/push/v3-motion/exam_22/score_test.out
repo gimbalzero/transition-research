@@ -6,7 +6,9 @@ ok  form alone misses -> The form misses where pairs don't, under the carrying i
 ok  edge, not told apart -> pairs lies outside its limit and form inside, but they aren't told apart.
 ok  pairs not converged -> Form not seen to miss; pairs can't be told.
 ok  ride too small to see (judge's a) -> Can't tell for the form; pairs: MISS
+ok  n not a number at .8 -> Can't tell for the form; pairs: MISS
 ok  pairs miss downwards -> Pairs miss, not by the amount lost to carrying.
+ok  rho, n, ride and energies made from the runs
 
 the whole print-out, made-up values:
 draws: rho - 1 +2.00 +5.00 | e +1.00 +1.00 | per cent, t = .8 1.2
