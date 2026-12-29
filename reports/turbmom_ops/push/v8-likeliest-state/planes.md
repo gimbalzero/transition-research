@@ -25,3 +25,8 @@ so the last term is fixed by what is given, and p = q is the only least one, *wh
 - Follows real motion, so it touches version 3; the counting by size touches version 5.
 
 **What would stop it:** a fault in 2 (what S must hold); or edges that never stop mattering. **Cheapest test:** a chain of swirls coupled to neighbours only, exact draws of the whole against a middle piece with likeliest edges, longer and longer pieces.
+
+## 5. What is published, and what I decide (29 December 2026)
+[Ingrith's search](../../prior_art_reports/v8_plane_histories_before.md): parts 1 and 2 are known (N1), and weights over histories have been computed on chains and graphs with few states a site. Not found for any fluid.
+**Decision: PARKED as an equation, kept as a yardstick.** Not declared dead. Reasons: (a) a plane of fluid has too many waves for such weights (Ingrith's count, untested); (b) a layer run with matched edges is a simulation, and the nearest one published had to be given the velocity difference, which is what we want to know; (c) a chain with neighbours only would work and tell us nothing on planes, so by our rule it isn't run.
+**Would reopen it:** a way to write the weight of a plane's history with few numbers that follows from the equations and isn't pairs again.
