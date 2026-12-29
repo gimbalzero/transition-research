@@ -400,3 +400,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragna** | checks the breaks on both cards, own code, version 10's idea round 2 | examiner | neutral | at work |
 | **Vigdis** | judge: the yardstick page, version 10 | neutral | | done |
 | **Hallgerd** | judge: audit of flow A, version 10 | neutral | | done |
+| **Steinvor** | judge: gate of flow C, version 10 | neutral | | at work |

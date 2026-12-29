@@ -1,0 +1,5 @@
+from flowC import *; from multiprocessing import Pool; import time
+def f(a):
+    N,nu=a; B=Box(N,nu); t=time.time(); u=B.start(9000,3.)*norm(3.); p,sh=B.go(u,.3,True,.8,.02 if N<96 else .0133333333,[20,40] if N<96 else [15,30,60]); return N,nu,sh,p[-1],time.time()-t
+with Pool(3) as p:
+    for r in p.imap(f,[(64,.03),(80,.03),(96,.03)]): print("%d^3 nu %.2f: edge share rms %.3f, -<uv> at .8 %.5f, %.0f s"%(r[0],r[1],r[2],r[3][0],r[4]),flush=True)

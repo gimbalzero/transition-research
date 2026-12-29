@@ -1,0 +1,34 @@
+"""Weak sudden shear +-S on a decaying round 3-D flow; answer = half the difference of the two runs over S, same draw. Exact and without swirl-on-swirl."""
+import sys, numpy as np, scipy.fft as sf
+PAIRS=((0,0),(0,1),(0,2),(1,1),(1,2),(2,2))
+class Box:
+    def __init__(s,N,nu):
+        s.N,s.nu,s.kc=N,nu,N/3; f=np.fft.fftfreq(N,1/N); s.kz,s.ky,s.kx=(q.astype(float) for q in np.meshgrid(f,f,np.arange(N//2+1),indexing="ij")); s.w=np.where((s.kx==0)|(s.kx==N//2),1.,2.)
+    def K(s,St):
+        ky=s.ky-St*s.kx; k2=s.kx**2+ky**2+s.kz**2; m=(k2<s.kc**2)&(k2>0); return (s.kx,ky,s.kz),np.where(k2>0,k2,1.),m
+    def start(s,seed,k0):                       # waves drawn in a fixed order, |k|<21, same on every grid
+        r=np.random.default_rng(seed); n=20; g=np.arange(-n,n+1); a=r.normal(size=(3,2*n+1,2*n+1,n+1))+1j*r.normal(size=(3,2*n+1,2*n+1,n+1))
+        a[:,:,:,0]=(a[:,:,:,0]+np.conj(a[:,::-1,::-1,0]))/2**.5
+        u=np.zeros((3,)+s.kx.shape,complex); iz,iy=np.meshgrid(g,g,indexing="ij"); u[:,iz,iy,:n+1]=a
+        k,k2,_=s.K(0.); q=np.sqrt(k2); d=sum(k[i]*u[i] for i in range(3))/k2; u=np.stack([u[i]-k[i]*d for i in range(3)])*np.where((k2<441),q*np.exp(-k2/k0**2),0); u[:,0,0,0]=0
+        return u
+    def rhs(s,u,St,S,on,share=False):
+        k,k2,m=s.K(St); r=np.zeros_like(u)
+        if on:
+            x=sf.irfftn(u*m,(s.N,)*3,axes=(1,2,3))*s.N**3
+            for i,j in PAIRS:
+                q=-1j*sf.rfftn(x[i]*x[j])/s.N**3; r[i]+=k[j]*q
+                if i!=j: r[j]+=k[i]*q
+            if share:
+                d=sum(k[i]*r[i] for i in range(3))/k2; p=np.stack([r[i]-k[i]*d for i in range(3)]); e=s.w*(np.abs(p)**2).sum(0); return (e*~m).sum()/e.sum()
+        d=sum(k[i]*r[i] for i in range(3))/k2-2*S*k[0]*u[1]/k2; r=np.stack([r[i]-k[i]*d for i in range(3)])-s.nu*k2*u; r[0]-=S*u[1]; return r*m
+    def go(s,u,S,on,T,dt,marks):
+        t=0.;out=[];sh=0
+        for i in range(int(round(T/dt))):
+            f=lambda v,a:s.rhs(v,S*(t+a),S,on); a=f(u,0);b=f(u+dt/2*a,dt/2);c=f(u+dt/2*b,dt/2);d=f(u+dt*c,dt); u=u+dt/6*(a+2*b+2*c+d); t+=dt
+            if (i+1) in marks: out.append([-(s.w*(np.conj(u[0])*u[1]).real).sum(),(s.w*(np.abs(u)**2).sum(0)).sum()/3]); sh=max(sh,s.rhs(u,S*t,S,True,True)**.5)
+        return np.array(out),sh
+def norm(k0): g=np.arange(-20,21.); a,b,c=np.meshgrid(g,g,g); k2=a*a+b*b+c*c; m=(k2>0)&(k2<441); return (3/(2*2*k2[m]*np.exp(-2*k2[m]/k0**2)).sum())**.5
+def draw(a):
+    seed,N,nu,k0,S,T,dt,lin=a; B=Box(N,nu); u=B.start(seed,k0)*norm(k0); marks=[int(round(T*q/4/dt)) for q in (1,2,3,4)]
+    e0=(B.w*(np.abs(u)**2).sum(0)).sum()/3; p,sh=B.go(u,S,not lin,T,dt,marks); m,_=B.go(u,-S,not lin,T,dt,marks); return (p[:,0]-m[:,0])/2/S,(p[:,0]+m[:,0])/2/S,p[:,1],sh,e0
