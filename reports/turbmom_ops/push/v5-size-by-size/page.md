@@ -1,6 +1,12 @@
 # Version 5: size by size (Marit)
 **Status, 29 December 2026.** *Question now:* on small nets with exact answers, do two cuts of the size-by-size step come together as the filter's shape changes? By the line fixed before: no, on 12 of 12 nets ([result.md](result.md), provisional, unjudged; refinement running). *Judged:* a step whose answer doesn't depend on the way there is an ordinary closure, with limits (section 3). *Failed:* the same said of the filter's *shape* (withdrawn); the first tables (control missed its line, thrown away). *Judged too:* statement 2, with limits; its consequences for a fluid were unsound and are replaced (section 5). *Failed:* energy as the reason for blindness (section 6). *Next:* an audit of that result; then shear on paper, where the filter's direction is a further choice. No number for any flow.
 
+## For Ada (newest first, UTC)
+- **15:40, 29 Dec, half-finished.** The gradient cut (section 4, "Shear") needs more than I wrote. A newcomer has a memory of its own, so its push on smaller swirls asks how pairs answer two gradients at *two times*, G(t) and G(t'). Pairs in every steady gradient aren't enough, unless newcomers are taken as slow against the smaller swirls, which is false for like sizes. Next: is there a form that doesn't store that, and does it survive a count of its cost?
+- **15:33, 29 Dec, failure, provisional, unjudged.** Two cuts of the step don't come together on 12 small nets: [result.md](result.md).
+- **15:16, 29 Dec, trap.** "Energy trio by trio forces the closure" fails by a count: one or two numbers set to zero against whole functions (section 6). Unjudged.
+- **14:58, 29 Dec, trap.** A filter with an edge needs steps fine in the friction itself, not in ln K. The control found it: an exact derivative run through the same program.
+
 ## 1. Record and papers, one page
 **The step.** Add friction R and stirring N, both depending on size, so that swirls larger than 1/kappa are held down. Lower kappa and let them in. The change of the law with kappa is exact and looks like one swirl meeting the rest; the law for n swirls needs those for n+1 and n+2.
 
