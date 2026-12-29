@@ -1,0 +1,21 @@
+q(1)-e 0  c*^2 3/5  q(c*) 3/2  1+beta 3*(2*z + 1)/(2*(3*z + 4))
+2e-z -(z - 2)*(3*z + 5)/(3*z + 4)  N 10*(2*z + 3)/(3*z + 4)  N-6e 5*z/(3*z + 4)
+
+(1) largest ln[ |g0| / (|g_L| (r0/L)^e) ] over starts (bound holds if <=0); r0=1e-3 L
+  z=0.000 e=1.2500: 315 starts, all reach L; worst 0.00e+00
+  z=0.667 e=1.1111: 315 starts, all reach L; worst -2.66e-15
+  z=2.000 e=1.0000: 315 starts, all reach L; worst 8.88e-16
+
+(2) beams on c=-+sqrt(3/5), speeds K r^1.5 (in), K r^1.5/2 (out), equal number flux
+  K=10: <g_n^3>/r=-0.8000; share of pairs reaches 1 at r=0.2411; claim-2 floor 0.0471; speed K r^1.5 <= K r^(10/9): True; beam <g2> at r=.5: 4.87e-01
+  K=100: <g_n^3>/r=-0.8000; share of pairs reaches 1 at r=0.0335; claim-2 floor 0.0024; speed K r^1.5 <= K r^(10/9): True; beam <g2> at r=.5: 4.87e-02
+  K=1000: <g_n^3>/r=-0.8000; share of pairs reaches 1 at r=0.0047; claim-2 floor 0.0001; speed K r^1.5 <= K r^(10/9): True; beam <g2> at r=.5: 4.87e-03
+  beam <A_n> r/<g^2> = 0.5 (not zero: beams alone miss <A>=0)
+
+(3) z=2/3, Gaussian bound at L: smallest r/L where the estimate still allows 4/5 eps r
+  sigma=0.5: floor r/L >= 0.3943655543853789
+  sigma=1: floor r/L >= 0.11162512043952592
+  sigma=2: floor r/L >= 0.03763950566082857
+  sigma=4: floor r/L >= 0.013413184023383654
+
+M=10 floor with 4/5: 0.04707093787300506  with partner 4/3: 0.05859099686197959

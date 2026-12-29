@@ -23,14 +23,14 @@ Carrying apart and together, and with it the hand-over between sizes, needs no m
 
 **What I got wrong.** I went from this straight to "<g²> falls as r²". The judge built steady chances that do hand energy down: self-similar ones with a slow tail (the third average of |g| only just diverges at z = 2/3), and thin populations of very fast pairs, faster in than out. In both, pairs at the largest distance may be as fast as one likes. That was my unstated condition.
 
-**Restated.**
-> Let the relative speed of any two particles at distance L be at most M. Then for this push every pair at every r < L has |g| <= M (r/L)^e, so <|g|³> <= M³ (r/L)^(3e), whatever the weights. The four-fifths law needs <|g|³> >= (4/5) eps r. So energy can be handed down only as far as
->
->     (r/L)^(3e-1)  >=  (4/5) eps L / M³          (z = 2/3: power 7/3)
+**Restated: SOUND WITH LIMITS** ([second judge](../../../judge/v6_pair_bound_derivation.md)). Wordings that bind:
+> - "Take steady chances of two particles that obey the quadratic push with a given z (0 to 2) at all distances from r to L, and suppose no pair at distance L is faster than M. Then no pair at r is faster than M (r/L)^e, e = 5(z+2)/(2(3z+4))."
+> - "Such chances can satisfy the four-fifths law at r only if (r/L)^(3e-1) >= (4/5) eps L/M³. This is a floor on how far down the hand-over can reach, not where it stops."
+> - "To carry the hand-over over an ever longer range r/L, this push needs pairs at distance L that are ever faster compared with (eps L)^(1/3), or speeds there without a largest value."
+> - "Whether real relative speeds at L have such a limit is not shown. With unbounded speeds this bound says nothing."
 
-*Why.* c > 0 stays c > 0 along a path, since c moves towards sqrt((1+beta)/(-gamma)) there; so an outgoing pair keeps going out until it reaches L, and on the way ln|g| gains at least e ln(L/r). An incoming pair is the same path backwards. Every pair at r is one or the other, pairs born at zero distance included.
-*What it means.* The handing down stops at a fixed fraction of L that depends on M³/(eps L) alone, **however small the viscosity.** For handing down over an ever longer range, the fastest pairs at the *largest* distance would have to grow without limit against (eps L)^(1/3). Physical claim against that, stated in words: relative speeds at the largest distance don't grow so. *If that holds, the form is out for high speeds.* With M = 10 (eps L)^(1/3) it stops at r/L = 0.05.
-*Not said:* that smoothness broke, or that approaching and parting pairs need different laws (withdrawn: "a lopsided average push can come from lopsided chances", judge). The form rests on two assumptions, smooth and nothing but r and g; which one fails isn't separated.
+*Withdrawn:* "stops at a fixed fraction", "out for high speeds". "Pairs" here are paths of the averaged push, not of real particles. The judge's own estimate (not judged): a Gaussian tail at L gives a floor too.
+**Decision (Tyra).** Set aside, not dead: it needs ever faster rare pairs to do what turbulence does with ordinary ones. That is a judgement, no proof. The two assumptions aren't separated either (smooth; nothing but r and g).
 
 **Choices:** quadratic; nothing but r and g; no handedness; z given; a pure power between the sizes; round flow. **Not covered:** shear, walls, a bound on M from the equations.
 **Kin (memory, not checked):** relative-motion equations of Novikov and of Pope's two-particle models; four-particle model of Chertkov et al. 1999, whose pressure form is quadratic with measured numbers.
