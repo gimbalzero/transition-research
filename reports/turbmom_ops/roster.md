@@ -335,6 +335,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Saethryth** | version 3: which solution counts, second form; cycles stacked as stretched copies (derivation) | judge | neutral | done: sound with limits |
 | **Cyneburh** | version 3: one motion that repeats along the wall and under stretching (derivation) | judge | neutral | done: proof right, conclusions unsound |
 | **Merewen** | version 3: eight seeds for a finite object the equations single out (own session, no repository) | pattern formation | likes the same idea in two far-apart fields | done: eight seeds |
+| **Hereswith** | version 3: chose four of eight seeds for difference | reader | neutral | done |
+| **Wynflaed** | version 3: the eight seeds in our record | archive reader | neutral | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
