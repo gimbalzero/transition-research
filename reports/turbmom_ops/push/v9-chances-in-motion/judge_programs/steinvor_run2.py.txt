@@ -1,0 +1,15 @@
+exec(open('run1.py').read().split("for R in (2.,8.):")[0])
+import sys
+Ms=[int(a) for a in sys.argv[1].split(',')];Rs=[float(a) for a in sys.argv[2].split(',')]
+for R in Rs:
+    nu=np.sqrt(S2/R)/np.mean(k2);old={}
+    for M in Ms:
+        t0=time.time();kicks=[]
+        for t in tri: kicks+= [[(t,1),(cj(t),1)],[(t,1j),(cj(t),-1j)]]
+        S,I,y,d=solve(net,M,nu,F,sig,kicks)
+        mom=lambda v,t: v[I[tuple(t.count(q) for q in range(12))]]
+        X=np.array([mom(d[2*n],t).real for n,t in enumerate(tri)]);Y=np.array([mom(d[2*n+1],t).imag for n,t in enumerate(tri)])
+        def dE(vec): return sum(2*nu*k2[h]*mom(vec,(ix(h,s,0),ix(h,s,1))).real for h in range(3) for s in (0,1)), max(abs(mom(vec,(ix(h,s,0),ix(h,s,1)))) for h in range(3) for s in (0,1))
+        print('R %g M %d size %d  real mean %.5f imag mean %.5f ratio %.3f | dE (sum nu k2 dE, largest dE): real kicks %.1e %.3f imag %.1e %.3f | bare 1/sum(loss) %.4f  %.0fs'%(R,M,len(S),X.mean(),Y.mean(),X.mean()/Y.mean(),*[max(dE(d[2*n+j])[i] for n in range(8)) for j in (0,1) for i in (0,1)],1/(nu*sum(k2)),time.time()-t0),flush=True)
+        if old: print('    entry moves from last rung: real up to %.1f%%, imag up to %.1f%%'%(100*abs(X/old['X']-1).max(),100*abs(Y/old['Y']-1).max()))
+        old={'X':X,'Y':Y}

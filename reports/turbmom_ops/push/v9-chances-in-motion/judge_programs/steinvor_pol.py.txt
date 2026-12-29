@@ -1,0 +1,21 @@
+# does a wave's 2x2 polarisation matrix stay proportional to the unit matrix on the net? second-order emission term, T1 and T2
+import numpy as np,itertools
+for name,v in (('T1',[(0,0,0),(1,0,0),(0,1,0),(0,0,1)]),('T2',[(0,0,0),(1,0,0),(1,2,0),(0,1,3)])):
+    v=np.array(v,float);K=[v[b]-v[a] for a,b in itertools.combinations(range(4),2)]
+    def ev(k):
+        k=k/np.linalg.norm(k);a=np.array([0.,0,1]) if abs(k[2])<.9 else np.array([1.,0,0]);e1=np.cross(k,a);e1/=np.linalg.norm(e1);return [e1,np.cross(k,e1)]
+    e=[ev(k) for k in K];W=[(h,c) for h in range(6) for c in (1,-1)];kv={w:K[w[0]]*w[1] for w in W}
+    holes=np.ones(6);holes[[0,5]]=0;srt=sorted(range(6),key=lambda i:np.linalg.norm(K[i]));
+    for stir,F in (('even',np.ones(6)),('holes(0,5)',holes)):
+        for h in range(6):
+            D=np.zeros((2,2))
+            for p in W:
+              for q in W:
+                if np.abs(kv[p]+kv[q]-K[h]).max()<1e-9:
+                  for r in range(2):
+                   for t in range(2):
+                    # symmetrised coupling of the pair (p r, q t) into wave h
+                    c=np.array([np.dot(kv[q],e[p[0]][r])*np.dot(e[q[0]][t],e[h][s])+np.dot(kv[p],e[q[0]][t])*np.dot(e[p[0]][r],e[h][s]) for s in (0,1)])
+                    D+=.5*np.outer(c,c)*F[p[0]]*F[q[0]]
+            ev_=np.linalg.eigvalsh(D)
+            print(name,stir,'wave',h,'emission eigenvalues',ev_.round(3),'ratio %.2f'%(ev_[1]/max(ev_[0],1e-12)))

@@ -1,0 +1,81 @@
+# one trio, both spins, exact Galerkin ladder in Wick polynomials of the Euler waves (own program)
+import numpy as np, itertools, sys, time
+import scipy.sparse as sp, scipy.sparse.linalg as sl
+def build(K):   # K: three wave vectors with K0+K1+K2=0 ; var = (h,pol,conj)
+    K=np.array(K,float)
+    def ev(k):
+        k=k/np.linalg.norm(k);a=np.array([0.,0,1]) if abs(k[2])<.9 else np.array([1.,0,0]);e1=np.cross(k,a);e1/=np.linalg.norm(e1);return [e1,np.cross(k,e1)]
+    e=[ev(k) for k in K]
+    V=[(h,s,c) for h in range(3) for s in (0,1) for c in (0,1)];ix={v:i for i,v in enumerate(V)}
+    kv=[K[h]*(1-2*c) for h,s,c in V];C=[[] for _ in V]
+    for v,(h,s,c) in enumerate(V):
+        for w,(h1,r,c1) in enumerate(V):
+            for x,(h2,t,c2) in enumerate(V):
+                if np.abs(kv[w]+kv[x]-kv[v]).max()<1e-9:
+                    z=-1j*np.dot(kv[x],e[h1][r])*np.dot(e[h2][t],e[h][s])
+                    if abs(z)>1e-12:C[v].append((w,x,z))
+    return K,e,V,kv,C
+conj=lambda v:v^1
+def check(K,e,V,kv,C):
+    rng=np.random.default_rng(1);z=np.zeros(12,complex)
+    for h in range(3):
+        for s in (0,1):
+            a=rng.normal()+1j*rng.normal();z[V.index((h,s,0))]=a;z[V.index((h,s,1))]=a.conjugate()
+    N=np.array([sum(c*z[w]*z[x] for w,x,c in C[v]) for v in range(12)])
+    reality=max(abs(N[v]-N[conj(v)].conjugate()) for v in range(12))
+    dE=sum(N[v]*z[conj(v)] for v in range(12))
+    U={v:sum(z[V.index((V[v][0],s,V[v][2]))]*e[V[v][0]][s] for s in (0,1)) for v in range(12)}
+    D={v:sum(N[V.index((V[v][0],s,V[v][2]))]*e[V[v][0]][s] for s in (0,1)) for v in range(12)}
+    dH=sum(np.dot(1j*np.cross(kv[v],D[v]),U[conj(v)])+np.dot(1j*np.cross(kv[v],U[v]),D[conj(v)]) for v in range(12))
+    print('reality %.0e  energy rate %.0e  helicity rate %.0e  (size of N %.1f)'%(reality,abs(dE),abs(dH),abs(N).max()))
+def states(K,M):
+    mom=[np.array(K[h])*(1-2*c) for h in range(3) for s in (0,1) for c in (0,1)]
+    out=[]
+    for m in range(M+1):
+        for comb in itertools.combinations_with_replacement(range(12),m):
+            t=[0]*12
+            for v in comb:t[v]+=1
+            q=sum((t[v]*mom[v] for v in range(12) if t[v]),np.zeros(3))
+            if np.abs(q).max()<1e-9:out.append(tuple(t))
+    return out
+def matrix(net,S,nu,F,sig):
+    K,e,V,kv,C=net;I={a:i for i,a in enumerate(S)};R=[];Cc=[];D=[]
+    def add(i,a,val):
+        j=I.get(tuple(a))
+        if j is not None:R.append(i);Cc.append(j);D.append(val)
+    g=[nu*np.dot(K[h],K[h]) for h,s,c in V]
+    for i,al in enumerate(S):
+        add(i,al,-sum(g[v]*al[v] for v in range(12)))
+        for v in range(0,12,2):
+            a,b=al[v],al[v+1]
+            if a and b:
+                t=list(al);t[v]-=1;t[v+1]-=1;add(i,t,2*g[v]*(F[V[v][0]]-sig)*a*b)
+        for v in range(12):
+            if not al[v]:continue
+            base=list(al);base[v]-=1
+            for w,x,c in C[v]:
+                # w * (x * H_base)
+                terms=[]
+                t=base.copy();t[x]+=1;terms.append((t,1))
+                if base[x^1]:
+                    t=base.copy();t[x^1]-=1;terms.append((t,sig*base[x^1]))
+                for t,f in terms:
+                    u=t.copy();u[w]+=1;add(i,u,al[v]*c*f)
+                    if t[w^1]:
+                        u=t.copy();u[w^1]-=1;add(i,u,al[v]*c*f*sig*t[w^1])
+    return sp.csr_matrix((D,(R,Cc)),shape=(len(S),)*2)
+def solve(net,M,nu,F,sig,kicks):
+    S=states(net[0],M);I={a:i for i,a in enumerate(S)};A=matrix(net,S,nu,F,sig);z=I[(0,)*12]
+    keep=np.array([i for i in range(len(S)) if i!=z]);Ar=A[keep][:,keep].tocsc();b=-A[keep][:,z].toarray().ravel()
+    lu=sl.splu(Ar);y=np.zeros(len(S),complex);y[z]=1;y[keep]=lu.solve(b.astype(complex))
+    out=[]
+    for kk in kicks:   # list of (triple,coef): L gains coef * d_i d_j d_k
+        f=np.zeros(len(S),complex)
+        for i,al in enumerate(S):
+            for tri,co in kk:
+                t=list(al);fac=1
+                for v in tri:
+                    fac*=t[v];t[v]-=1
+                if fac:f[i]+=co*fac*y[I[tuple(t)]]
+        d=np.zeros(len(S),complex);d[keep]=lu.solve(-f[keep]);out.append(d)
+    return S,I,y,out

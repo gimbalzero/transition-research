@@ -1,0 +1,12 @@
+"""Shapes for memory2_lines.md: edges of a tetrahedron, faces, ratios, opposite pairs. python -x memory_geo.py.txt"""
+import itertools,numpy as np
+for name,V in (('L',((0,0,0),(4,0,0),(1,4,0),(2,1,4))),('S',((0,0,0),(1,0,0),(1,2,0),(0,1,3)))):
+    V=[np.array(v) for v in V];E=[(a,b) for a,b in itertools.combinations(range(4),2)];k={e:V[e[1]]-V[e[0]] for e in E};n={e:int(k[e]@k[e]) for e in E}
+    print(name,'waves',{e:(tuple(int(x) for x in k[e]),'k2 %d'%n[e]) for e in E})
+    s=[tuple(int(x) for x in g*k[e]) for e in E for g in (1,-1)];extra=set()
+    for a,b,c in itertools.combinations(s,3):
+        if not np.any(np.array(a)+np.array(b)+np.array(c)):extra.add(frozenset((min(a,tuple(-x for x in a)),min(b,tuple(-x for x in b)),min(c,tuple(-x for x in c)))))
+    print('  trios that close:',len(extra),'(faces: 4)')
+    for f in itertools.combinations(range(4),3):
+        q=sorted(n[e] for e in itertools.combinations(f,2));print('  face',f,'k2',q,'longest over shortest wave number %.2f, loss ratio %.2f'%(np.sqrt(q[-1]/q[0]),q[-1]/q[0]),'long' if q[-1]>=4*q[0] else 'like')
+    print('  opposite pairs, k2:',[(p,tuple(n[e] for e in p)) for p in (((0,1),(2,3)),((0,2),(1,3)),((0,3),(1,2)))])

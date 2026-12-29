@@ -1,4 +1,5 @@
 # Lines: the examiner of memory (Oddny, 29 December 2026)
+**REPLACED by [memory2_lines.md](memory2_lines.md).** Gate: NOT READY (Steinvor, `judge/v9_examiner_of_memory_gate.md`): the kick below has two values up to 64% apart, some nets are ambiguous, marks are tied. Nothing was programmed or run from this page.
 **A plan. Nothing is programmed or run before a gate judge has read it.** Ada's yes 19:21 UTC, 10 core hours. Our record: [memory_record.md](memory_record.md); why: [next_step.md](next_step.md).
 
 **Question.** On small nets of real waves, how far off is the pair closure's settled answer to a push, trio by trio, and which kind of trio is worst?
