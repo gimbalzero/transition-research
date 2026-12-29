@@ -1,0 +1,9 @@
+K6_N35_2 died
+K6_N35_1 died
+K6_N35_0 done
+K6_N35_3 done
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+K12_N49_1 died
+K6_N35_0 died
+K6_N35_1 died
+K6_N35_2 died

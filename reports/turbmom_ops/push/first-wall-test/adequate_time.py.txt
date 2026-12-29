@@ -1,0 +1,20 @@
+"""Adalheid: seconds a step and peak memory, exact and twin, one core, by net.  adequate_time.py.txt K N  (waves 2K+1 by 2K+1, degree N)
+Made-up start at Re_tau 90, a few tiny steps; prints no flow number."""
+import os, sys, time, resource
+os.environ["WT_RE"] = "90"; os.environ["WT_DIR"] = "/home/user/wall-twin-adequate"
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+from turbmom.chdns import Channel
+K, N, what = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+t0 = time.time()
+s = Channel(w.RE, np.pi, np.pi / 2, K, K, N, frame=w.FRAME)
+w.start(s, "random", 1)
+term = w.hook(K, K, w.draw(1)) if what == "twin" else None
+s.step(dt=1e-5, nonlinear=term)
+build = time.time() - t0
+n, t0 = 0, time.time()
+while n < 40 and (n < 3 or time.time() - t0 < 15):
+    s.step(dt=1e-5, nonlinear=term); n += 1
+x = (time.time() - t0) / n
+# the sums a production run keeps
+t0 = time.time(); R = w.outer_products(s); R = R + R; y = time.time() - t0
+print("K %d N %d %s: s a step %.5f, peak memory %.0f MB, build %.0f s, sums a sample %.3f s" % (K, N, what, x, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, build, y), flush=True)

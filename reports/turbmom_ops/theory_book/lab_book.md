@@ -2563,3 +2563,11 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** No new form. The order can't be kept by a small change to form C; it leads back to the ladder.
 **Label.** HINT, by hand, one hand; rests on an unjudged page.
 **What it taught.** Before growing a repair, place it on the ladder: which rungs it keeps, and what it assumes about the waiting states. Unequal losses test exactly that.
+
+### What a good enough net between walls would cost (Adalheid; entered by Ada, 29 December 2026)
+**Question.** On which net is the exact flow itself settled well enough to compare a rule with it at the 1% level?
+**Reasoning.** Exact runs on finer waves and finer motions at Re_tau 90, against 25x25 waves with degree 49; then seconds a step, scaled to 120 (`push/first-wall-test/adequate_net.md`).
+**Outcome.** No net is shown adequate: the noise in bulk speed (1.4 to 1.9%) is wider than the 1% line, and the reference isn't shown converged in waves. Ruled out at 90: 16+16 motions, and 9x9 waves. Estimate at 120: 7 to 21 core hours for a candidate net with its reference, 43 to 123 for a safer one, twice that if steps must be halved.
+**Label.** SCREEN, a cost count, one hand, unjudged; the step to 120 is a scaling, not a run.
+**Decision (Ada).** Not run now. There is no form to test between walls, and a finer twin run would only size the effect of the trio signs. It is taken up again when a form has passed the small checks.
+**What it taught.** Near the edge of dying out, noise and not cost sets the limit: longer runs lost more flows.

@@ -1,0 +1,162 @@
+"""Adalheid: exact against exact at Re_tau 90, box pi x pi/2: how far each net is from a finer one.  A cost count, no result at 120.
+    adequate.py.txt run K N i [--stop-at t]   one run (waves 2K+1 by 2K+1, degree N; N = 19 is 16+16 motions); prints done / died / BLEW UP
+    adequate.py.txt drive                     all runs, four at once; finished ones skipped, unfinished go on
+    adequate.py.txt table                     exact-against-exact differences only, against the reference; never a profile or bulk speed
+Every run goes through the row guard; its lines stay in the run directory."""
+import os, sys, json, subprocess, itertools
+os.environ["WT_RE"] = "90"; os.environ["WT_DIR"] = "/home/user/wall-twin-adequate"; os.environ.pop("WT_SHORT", None)
+from pathlib import Path
+exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
+from b1d_row_guard import RowGuard, NearRow, Incomplete
+from turbmom.chdns import Channel
+
+DROP, T = 50.0, float(os.environ.get("WT_T", 200))  # thrown away, at h = .00125; averaged (WT_T: longer averaging, runs go on from their saved state)
+REF = (12, 49)
+NETS = [(12, 49), (12, 19), (4, 49), (6, 49), (8, 49), (10, 49), (16, 49), (12, 65), (12, 35), (10, 35), (8, 35), (6, 35)]     # in the order run; (6, 35) added after the first table
+RUNS = {(16, 49): 3}
+KINDS = ("random", "rolls", "blunted", "random")
+
+
+def step_of(K):
+    return .005 if K <= 8 else .004 if K <= 12 else .0025
+
+
+def name(K, N, i):
+    return "K%d_N%d_%d" % (K, N, i)
+
+
+def run(K, N, i, stop_at=None):
+    w.OUT.mkdir(parents=True, exist_ok=True)
+    tag = name(K, N, i)
+    state, sums, done = w.OUT / (tag + ".npz"), w.OUT / (tag + ".npz.sums.npz"), w.OUT / (tag + ".done")
+    if done.exists():
+        print(tag, done.read_text().strip()); return
+    sim = Channel(w.RE, np.pi, np.pi / 2, K, K, N, frame=w.FRAME)
+    series, n, Usum, Rsum, word, stepline = [], 0, np.zeros(sim.ne), 0, "alive", [np.nan, np.nan]
+    if state.exists() and sums.exists():
+        sim.load(state.as_posix())
+        with np.load(sums) as z:
+            assert int(z["steps"]) == sim.steps
+            series, n, Usum, Rsum, word = list(z["series"]), int(z["n"]), z["Usum"], z["Rsum"], str(z["word"])
+    else:
+        w.start(sim, KINDS[i], w.seed("adequate", K, N, i))
+
+    def save():
+        with open(str(sums) + ".tmp", "wb") as f:
+            np.savez(f, series=np.array(series), n=n, Usum=Usum, Rsum=Rsum, word=word, steps=sim.steps, stepline=np.array(stepline))
+        sim.save(str(state) + ".new")
+        os.replace(str(sums) + ".tmp", sums)
+        os.replace(str(state) + ".new", state)
+
+    h, total = step_of(K), int(round((DROP + T) / .5))
+    glog = open(w.OUT / (tag + ".guard"), "a")
+    guard = RowGuard("wall-twin-adequate", log=lambda *x: print(*x, file=glog, flush=True))
+    try:
+        with guard.solve("plane", Re_tau=w.RE) as s:
+            while word == "alive" and len(series) < total:
+                dt = w.H_START if len(series) < DROP / .5 else h
+                for _ in range(int(round(.5 / dt))):
+                    sim.step(dt=dt)
+                word = w.status(w.energy(sim))
+                series.append(w.bulk(sim))
+                if len(series) > DROP / .5 and word == "alive":
+                    n += 1; Usum = Usum + sim.U; Rsum = Rsum + w.outer_products(sim)
+                if len(series) % 40 == 0 or word != "alive" or len(series) == total:
+                    save()
+                if stop_at is not None and sim.t >= stop_at - 1e-9:
+                    save(); s.failed("stopped for the resume check"); guard.close(); return
+            if word == "alive":
+                s.result(Re_tau=w.RE, Re_b=float(np.mean(series[int(DROP / .5):])) * w.RE)
+            else:
+                s.failed(word)
+        guard.close()
+    except (NearRow, Incomplete) as e:
+        print(type(e).__name__, e, file=glog, flush=True)
+        try:
+            guard.close(dropped="this run gives no numbers")
+        except (NearRow, Incomplete) as again:
+            print(type(again).__name__, again, file=glog, flush=True)
+        state.unlink(missing_ok=True); sums.unlink(missing_ok=True)
+        done.write_text("GUARD STOP\n"); print(tag, "GUARD STOP"); return
+    # the step test's two numbers from the last state: .5 units at h and h/2
+    if word == "alive":
+        keep = (sim.a.copy(), sim.b.copy(), sim.U.copy(), sim.W.copy(), sim.t, sim.offset)
+        got = []
+        for dt in (h, h / 2):
+            sim.a[:], sim.b[:] = keep[0], keep[1]; sim.U, sim.W = keep[2].copy(), keep[3].copy(); sim.t, sim.offset = keep[4], keep[5]
+            for _ in range(int(round(.5 / dt))):
+                sim.step(dt=dt)
+            got.append((w.energy(sim), w.outer(sim)))
+        stepline = [abs(got[0][j] / got[1][j] - 1) for j in (0, 1)]
+        sim.a[:], sim.b[:] = keep[0], keep[1]; sim.U, sim.W = keep[2], keep[3]; sim.t, sim.offset = keep[4], keep[5]
+        save()
+    word = "done" if word == "alive" else word
+    done.write_text(word + "\n"); print(tag, word)
+
+
+def drive():
+    jobs = [(K, N, i) for K, N in NETS for i in range(RUNS.get((K, N), 4))]
+
+    def one(j):
+        r = subprocess.run([sys.executable, "-B", __file__, "run", *map(str, j)], capture_output=True, text=True)
+        if r.returncode:
+            (w.OUT / (name(*j) + ".err")).write_text(r.stdout + r.stderr); print(name(*j), "CRASHED", flush=True)
+        else:
+            print(r.stdout.strip().splitlines()[-1], flush=True)
+    from concurrent.futures import ThreadPoolExecutor
+    w.OUT.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(one, jobs))
+
+
+def table():
+    from importlib.machinery import SourceFileLoader
+    import importlib.util
+    ld = SourceFileLoader("rd", str(w.HERE / "read.py.txt")); R = importlib.util.module_from_spec(importlib.util.spec_from_loader("rd", ld)); ld.exec_module(R)
+    y, wy, _ = w.quadrature(w.RE)
+    got, words, steps = {}, {}, {}
+    for K, N in NETS:
+        sim = Channel(w.RE, np.pi, np.pi / 2, K, K, N, frame=w.FRAME)
+        runs, ws, st = [], [], []
+        for i in range(RUNS.get((K, N), 4)):
+            f = w.OUT / (name(K, N, i) + ".done")
+            word = f.read_text().strip() if f.exists() else "not finished"
+            ws.append(word)
+            if word == "done":
+                with np.load(w.OUT / (name(K, N, i) + ".npz.sums.npz")) as z:
+                    runs.append(w.profiles(sim, z["Usum"] / int(z["n"]), z["Rsum"] / int(z["n"])))
+                    st.append(z["stepline"])
+        got[K, N], words[K, N] = runs, ws
+        steps[K, N] = np.max(st, axis=0) if st else np.array([np.nan, np.nan])
+
+    def scatter(g):                                  # the measures between two halves of one net's runs, averaged over the splits
+        v = []
+        for s in itertools.combinations(range(len(g)), len(g) // 2):
+            a, b = R.mean([g[i] for i in s]), R.mean([g[i] for i in range(len(g)) if i not in s])
+            v.append(np.abs(R.measures(a, b, R.mean(g), y, wy)))
+        return np.mean(v, axis=0)
+
+    def line(label, X, Y):
+        gx, gy = got[X], got[Y]
+        if len(gx) < 2 or len(gy) < 2:
+            print("%s: not enough finished runs" % label); return
+        P = R.mean(gx + gy)
+        m = R.measures(R.mean(gx), R.mean(gy), P, y, wy)
+        d2s = 2 * np.sqrt(np.var([r["Ub"] for r in gx], ddof=1) / len(gx) + np.var([r["Ub"] for r in gy], ddof=1) / len(gy)) / P["Ub"]
+        noise = (scatter(gx) + scatter(gy)) / 2 / np.sqrt(2)
+        ok = abs(m[0]) <= .01 and m[1] <= .02 and max(m[2:]) <= .10
+        print("%s: d %+.2f%% (2s %.2f%%), A %.2f%% (noise %.2f%%), Au %.1f%% Av %.1f%% Aw %.1f%% (noise %.1f %.1f %.1f): %s"
+              % (label, 100 * m[0], 100 * d2s, 100 * m[1], 100 * noise[1], *(100 * m[2:]), *(100 * noise[2:]), "within the lines" if ok else "not within"))
+    for K, N in NETS:
+        print("K %d N %d: runs %s; h %g, step test energy %.1e outermost %.1e" % (K, N, ", ".join(words[K, N]), step_of(K), *steps[K, N]))
+    print("--- against the reference K %d N %d" % REF)
+    for n in NETS:
+        if n != REF:
+            line("K %d N %d" % n, n, REF)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        run(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[6]) if "--stop-at" in sys.argv else None)
+    else:
+        dict(drive=drive, table=table)[sys.argv[1]]()

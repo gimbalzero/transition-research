@@ -15,7 +15,8 @@
 | A_w | 3.7% | 3.1% | 6.1% | **twin differs** |
 
 **May be said:** on these nets, in this small box, scrambling the trio signs changes the mean shear by height by 1.1 to 1.6% and the three energies by height by 2.5 to 9%, beyond both scatters. Nothing on which rings, a real channel, or pairs.
-Bulk speed: no word over the three nets; on 7x7 and on 9x9 alone it differs (a single net: false in .2% of cases, up to 3.2% over measures and nets). The blind guess (.5 to 2% lower) has the sign and size seen, unconfirmed on 24+24.
+Bulk speed: on 7x7 (-0.72%) and 9x9 (-0.50%) the twin's differs (false in .2% of cases, up to 3.2% over measures and nets); on 7x7 with 24+24 motions it can't be told (-0.90% is beyond V but not the largest split), so no word over the three. The blind guess (.5 to 2% lower) has the sign; 9x9 lies just outside its range.
+*(Wording corrected after the [audit](../../judge/push_twin_run_audit.md): upheld with limits, still provisional.)*
 **Lived time:** can't tell on all three (nothing died).
 
 ## How far the nets are from converged
@@ -35,7 +36,7 @@ No judge or second reader of the printout; no replay of the runs; steps tested o
 
 ## For the lab book
 - **Question:** between walls, how much and where does the true flow differ from its twin with one random sign a trio?
-- **Reasoning:** the pair closure is exact for random signs; run both on the same waves (u_t = P[u x w], the twin with s_kpq = +-1 on every trio of swirls), compare with 6 runs against 6 and all 462 splits.
-- **Outcome (screen-grade):** mean shear and energies differ on 7x7, 9x9 and 24+24; bulk speed can't tell.
-- **What broke:** nothing tested was broken; the premise that these nets stand for the flow does not hold (d off by 6 to 8% from the fine run).
-- **What it taught:** a twin difference of about 1% in mean shear can't be carried over to the flow from nets this coarse.
+- **Reasoning:** the pair closure is expected to hold for random signs over many copies at a fixed time, and this twin is one copy; run both on the same waves (u_t = P[u x w], the twin with s_kpq = +-1 on every trio of swirls), compare with 6 runs against 6 and all 462 splits.
+- **Outcome (screen-grade), on these nets in this small box:** mean shear differs by 1.1 to 1.6% and energies by 2.5 to 9% on 7x7, 9x9 and 24+24; bulk speed differs on the first two and narrowly misses on the third.
+- **What broke:** nothing tested was broken; the premise that these nets stand for the flow does not hold (d off by 6 to 8% from the fine run, with no approach from 5x5 to 9x9).
+- **What it taught:** a twin difference of about 1% in mean shear can't be carried over to the flow from nets this coarse; the planned pair test on them would probably have decided nothing.
