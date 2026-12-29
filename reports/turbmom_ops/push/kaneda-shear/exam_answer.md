@@ -21,8 +21,8 @@ To `push/v3-motion/exam_22.md`, e723a9e56 on `claude/v3-motion`. **Nothing was r
 n = |R0-R1| + |R1-R2| + |R1-R3| + |R0-R4|, of rho, over rho at R0. At V = 2 the fastest loss in pairs is k V x step = .7 at k = 14, so R2 matters there.
 
 **2. Humps.** E ~ sin²(pi (k - a)/(b - a)) between a and b, mean k² (energy-weighted) .0577:
-- *broad:* a = .1056, b = .3656: 10 nodes at dk .025, 5 at .05.
-- *narrow:* a = .1689, b = .3089: 5 nodes at .025; not to be used at .05.
+- *broad:* a = .1056, b = .3656: 10 nodes at dk .025, 5 at .05 (mean k² .0577 and .0575).
+- *narrow:* a = .1689, b = .3089: 6 nodes at .025 (mean k² .0577 on them); not to be used at .05 (3 nodes, .0566).
 The start file is made at the nodes and normed there, so that V² is exact on each grid. The mean k² on the nodes should be printed.
 
 **3. Band energy and ride.** Both printed by the same program. Band: trapezoid from k = 1.5, half weight at the edge, which lies on every grid. Ride: a loss V² k² times the memory in the equations of G and C, and the matching source; in the form it is nothing, by the equations (the program has no such term there, so "1 within .2%" can't fail; check (ii) is the real one). *Tried in pairs, made-up flow, V = .7:* ride 1.0283; real slow band at .05 to .15 1.0290; at .1 to .3 1.0316. Check (ii) for the form: carriers at half the size need dk .0125 and 1120 sizes, about 50 core minutes, or a largest wave of 7 and 6 minutes. I'd take the second.
@@ -30,7 +30,7 @@ The start file is made at the nodes and normed there, so that V² is exact on ea
 **4. Fair to the form? Yes, with four remarks.**
 - *Which form is it?* Please name it: the page's equations with our viscous terms (`form`), scored; Kaneda's published step (`bare`) beside it, no verdict. They differ by 3% in the level on flow C.
 - *Its known fault isn't constant.* In a decaying flow the form feeds trios on past energies (`endless_box.md`, 8d; in part against print, a second coder is at work). Carriers change how fast the small swirls decay, so a little of it stays in rho. Your .4% may cover it. No change asked; it should be said beside a "-" or "+" of the form.
-- *A NONE SEEN for form and pairs both* would be likely if pairs' loss at t = .8 is only 5%: L is 2 e + n there. t = 1.2 carries the test. The rule |d| > L at both times, or > F at one, may let a true pairs' miss of 12% end as NO WORD if e is over 3%. Worth a look before the freeze, for both sides' sake.
+- *A NONE SEEN for form and pairs both* would be likely if pairs' loss at t = .8 is only 5%: L is 2 e + n there. t = 1.2 carries the test. The rule |d| > L at both times, or > F at one, may let a true pairs' miss of 12% end as NO WORD if e comes near 4% (F = 3 e + n), and one of 9% already at 3%. Worth a look before the freeze, for both sides' sake.
 - *Second coder.* Until the factor 2 in Kaneda's memory is confirmed by somebody else, "the form" is my typing of it. Ada holds all runs of the form until then.
 
 **SEEN by me:** flow C in full. Nothing of this flow.
