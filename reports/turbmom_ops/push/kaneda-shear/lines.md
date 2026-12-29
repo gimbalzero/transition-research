@@ -269,3 +269,10 @@ Teeth can take away a NONE SEEN, never a MISS: a flow that can't credit the exch
 - (2) inside twice the draws' error: our viscous terms do it.
 - In between: both, with shares given; (3) and (4) say which of the two terms.
 **No form is changed because of this.** Dropping an exact second-order term for being nearer would be tuning.
+
+**D1, result (22:45 UTC).** Kaneda's published step alone: .3, 4.8, 10.8, **14.3%** low; with our viscous terms: .3, 4.1, 8.8, **11.3%**. So the fault is in the step, and our terms make it smaller; that case wasn't among my outcomes. S does nearly all of it, Z little. Mode 0 repeats the scored numbers.
+
+# D2. The same fault on a published bed? (22:45 UTC, before the runs)
+**Bed:** Gotoh, Rogallo & Herring (1992), RIMS Kokyuroku 800, 129-146, open copy, table 1, run A: decaying round turbulence, E(k) = 32 (2/pi)^(1/2) k_p^-5 k^4 exp[-2 (k/k_p)²], k_p = 4.75, viscosity .01187. Their simulation and their *Markovianized* Kaneda theory (MLRA): sum of <u²> at t = .86: 3.0 at the start, then **1.23** and 1.19; enstrophy 84.9, then **58.9** and 57.1. Other runs: 2.8 and 4.6% low in energy. I have seen these numbers.
+**Runs:** `endless.cpp` modes 0 and 2, `endless_pairs.cpp`, 80 sizes of .75, step .02; and once more at 60 sizes of 1 with step .02 for the numerical error.
+**What it says.** Kaneda's step more than 3% low in energy with pairs within 3%: the fault is confirmed on a bed made elsewhere. Kaneda's step within 3%: it depends on the flow, and that is said. Pairs off by more than 3%: my programs or the bed are in doubt first. (3%: the table is given to three figures; its box and scatter aren't stated.) A simulation used as a check; nothing in any equation follows from it.
