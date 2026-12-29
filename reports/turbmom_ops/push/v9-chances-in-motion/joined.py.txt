@@ -1,0 +1,76 @@
+"""No joined part beyond s waves (joined_lines.md). python -x joined.py.txt check | truth CASE R draw step paths | solve CASE R draw s ruler truthfile"""
+import sys,time,itertools,numpy as np,scipy.linalg as la
+from math import sqrt,factorial
+z={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],z);q=z['q'];build=q['build'];few=q['few']
+pz={};exec(open('pairs.py.txt').read().split("\nif __name__",1)[0],pz)
+def net(case,R,draw,n=6):
+    F,nu,th,T,c=q['net']('all',n,1.,draw);F,nu=F.copy(),nu.copy()
+    if case=='both':nu[::3]=5.;F[[2,5]]=0.
+    th=float((nu*F).sum()/nu.sum());return F,nu,th,T,sqrt(R/th)*nu.mean()
+def parts(s):
+    if not s:yield [];return
+    a,*b=s
+    for k in range(len(b)+1):
+        for c in itertools.combinations(b,k):
+            for r in parts([x for x in b if x not in c]):yield [(a,)+c]+r
+class Form:
+    def __init__(y,N,s,Th,M):
+        F,nu,th,T,_=N;n=len(F);y.n,y.s,y.Th=n,s,Th;A,h,v=few(n,n,M);y.nw=(A>0).sum(1);pos={int(x):i for i,x in enumerate(h)}
+        y.L1=build(F,0*nu,T,1.,Th,A,h,v);y.L0=build(F,nu,[],0.,Th,A,h,v) if False else build(F,nu,T,0.,Th,A,h,v);y.low=np.nonzero(y.nw<=s)[0];y.e2=np.array([pos[int(v[i]+v[i])] for i in range(n)]);y.plan=[]
+        for k in range(s+1,min(s+2,n)+1):
+            for w in itertools.combinations(range(n),k):
+                I=np.nonzero((y.nw==k)&(A[:,w]>0).all(1))[0]
+                if not len(I):continue
+                H={}
+                for r in range(1,k):
+                    for B in itertools.combinations(w,r):H[B]=np.array([pos[int(x)] for x in (A[I][:,B].astype(np.uint64)*v[list(B)]).sum(1)])
+                y.plan.append((I,[((-1)**len(P)*factorial(len(P)-1),[H[B] for B in P]) for P in parts(list(w)) if len(P)>1]))
+        y.N=len(A);y.hi=np.nonzero((y.nw>s)&(y.nw<=s+2))[0]
+    def full(y,x): # low coefficients to all; higher groups from (4)
+        C=np.zeros(y.N);C[y.low]=x
+        for I,P in y.plan:
+            o=0
+            for f,Bs in P:
+                t=f*C[Bs[0]]
+                for b in Bs[1:]:t=t*C[b]
+                o=o+t
+            C[I]=o
+        return C
+    def prepare(y,c):
+        L=(y.L0+c*y.L1).tocsr();g=y.low[1:];y.A=la.lu_factor(L[y.low][:,g].toarray()[1:].T);y.b=-L[0,g].toarray().ravel();y.B=L[y.hi][:,g].T.tocsr() if len(y.hi) else None
+    def step(y,x):return np.r_[1.,la.lu_solve(y.A,y.b-(y.B@y.full(x)[y.hi] if y.B is not None else 0))]
+    def cut(y):return np.r_[1.,la.lu_solve(y.A,y.b)]
+    def solve(y,x,m=10,rounds=400,tol=1e-9):
+        X,G=[],[]
+        for k in range(rounds):
+            g=y.step(x);r=g-x;e=abs(r).max()
+            if not np.isfinite(e) or e>1e8:return None,k,e
+            if e<tol:return g,k,e
+            X.append(x);G.append(g);X,G=X[-m:],G[-m:]
+            if len(X)>1:
+                D=np.array([(G[i]-X[i])-(G[i-1]-X[i-1]) for i in range(1,len(X))]).T;a=np.linalg.lstsq(D,r,rcond=1e-10)[0];x=g-np.array([G[i]-G[i-1] for i in range(1,len(G))]).T@a
+            else:x=.5*x+.5*g
+        return None,rounds,e
+    def E(y,x):C=np.zeros(y.N);C[y.low]=x;return y.Th*(1+sqrt(2)*C[y.e2])
+def both_starts(N,s,Th,M,R):
+    y=Form(N,s,Th,M);c=N[4];out=[];x=np.zeros(len(y.low));x[0]=1.;ok=True
+    for r in [.25,.5,1,1.5,2,3,4,5,6,7,8]: # start 1: raise the exchange from rest
+        if r>R:break
+        y.prepare(c*sqrt(r/R));g,k,e=y.solve(x)
+        if g is None:ok=False;last=r;break
+        x=g
+    out.append((y.E(x),None) if ok else (None,'lost at R %.2g'%last));y.prepare(c);old=y.cut();g,k,e=y.solve(old);out.append((y.E(g),None) if g is not None else (None,'none'));return out,y.E(old)
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='check':
+        N=net('base',2.,1);y=Form(N,6,2.4,7);y.prepare(N[4]);w=q['z']['q']['w'];L,rg,e2=w['ladder'](N[0],N[1],N[3],N[4],2.4,7);print('s = 6 against the judged whole ladder %.0e'%abs(y.E(y.solve(y.cut())[0])-w['solve'](L,rg,e2,7,2.4)[1]).max())
+        F,nu,th,T,c=N;T2=[t for t in T if len({t[0]//3,t[1]//3,t[2]//3})==1]
+        for s in (3,4):
+            o=both_starts((F,nu,th,T2,c),s,2.4,7,2.)[0];y=Form((F,nu,th,T2,c),6,2.4,7);y.prepare(c);W=y.E(y.cut());print('two trios apart, s %d: starts differ from the whole by'%s,[('%.0e'%abs(E-W).max()) if E is not None else m for E,m in o])
+    elif a[1]=='truth':
+        case,R,d=a[2],float(a[3]),int(a[4]);E,e=q['truth'](*net(case,R,d),float(a[5]),int(a[6]));print('%s six R %s draw %d'%(case,a[3],d),'step',a[5],'E',*E.round(4),'+-',*e.round(4),'paths',a[6])
+    else:
+        case,R,d,s,f=a[2],float(a[3]),int(a[4]),int(a[5]),float(a[6]);N=net(case,R,d);tag='%s six R %s draw %d'%(case,a[3],d);t=time.time();E=q['p']['mean_truth']([l.split(' paths')[0] for l in open(a[7]) if l.startswith(tag+' ')],0);P,_,_=pz['solve'](N[0],N[1],N[3],N[4]);sc=N[1]@N[0]
+        w=lambda e:'%.1f%%'%(100*abs(e/E-1).max());print(tag,'truth',E.round(3),'pairs',w(P),'all equal',w(N[2]*np.ones(6)))
+        for M in range(6,11):
+            o,old=both_starts(N,s,f*max(N[0]),M,R);print('  ',tag,'s %d Theta %.1fF M %d:'%(s,f,M),' / '.join('%s %s least %.2f law %.0e'%(w(e),e.round(3),e.min(),abs(N[1]@(N[0]-e))/sc) if e is not None else m for e,m in o),'| old cut',w(old),'%.0fs'%(time.time()-t),flush=True)

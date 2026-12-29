@@ -1,0 +1,3 @@
+s = 6 against the judged whole ladder 2e-15
+two trios apart, s 3: starts differ from the whole by ['2e-16', '2e-16']
+two trios apart, s 4: starts differ from the whole by ['4e-16', '4e-16']
