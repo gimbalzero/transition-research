@@ -1,0 +1,12 @@
+# Seals of the exam, idea round 1 (29 December 2026, before any line was written)
+Six cards in drawn order, two of them controls. Hallveig hasn't opened the cards or the key.
+
+key: ef1ec625485228dec1363befb7217d6ebb3064ae9910c4879f1b1cac4ecd0a03
+card_1: d0fb04f014b128959967e3249fd62a2fb173bbf91b4e08230ae6ffe304fd04a7
+card_2: 9266dc36f0dabcc10578eb83c69b321fb4d4e80077495f334a505ae38350571d
+card_3: de4d949b3a959568eac59ae97e43936b908f27c065b864e091e4b35a1913cf04
+card_4: f036cfb9158ce708292c7e7fe16c5c71b716bfa8b86f2e66c34fd773084b16b7
+card_5: b66442e8b90c1cadd6d8d6330207b4d816b1a5dfc67aa2bfee19ef5d7c098363
+card_6: 8e784b4172097d95f85b6a3a82c63efe79c67d2880ada019b91c844f63fc6e9f
+
+Cards and key go into the repository after the verdicts.
