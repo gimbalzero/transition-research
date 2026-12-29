@@ -1,4 +1,4 @@
-"""Two identities of ruler_limit.md on five waves that take three values each (sums in place of integrals). python -x ruler_limit_check.py.txt"""
+"""Two identities of ruler_limit.md on five waves that take three values each (sums in place of integrals). python ruler_limit_check.py.txt"""
 import itertools,numpy as np
 r=np.random.default_rng(1);n=5;S=range(n)
 def marg(p,T):return p.sum(axis=tuple(i for i in S if i not in T),keepdims=True)

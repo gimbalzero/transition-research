@@ -1,0 +1,5 @@
+import sys
+exec(open('mine.py').read().replace("__name__=='__main__'","False"))
+P_={}   # use top-rung ladder (unsettled) instead of paths
+nets=sorted({c['net'] for c in C if c['src']=='paths'},key=lambda k:(k[4],k));i=int(sys.argv[1])
+for net in nets[i::2]:run(net,.08,9.,('W','A'))

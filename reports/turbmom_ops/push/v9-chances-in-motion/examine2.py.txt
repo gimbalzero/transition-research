@@ -1,4 +1,4 @@
-"""Examiner (memory2_lines.md): closure against exact on one net. python -x examine2.py.txt net SHAPE LOSS STIR PAIR R exactfile(s).. | small SHAPE | paths SHAPE LOSS STIR PAIR R step n seed"""
+"""Examiner (memory2_lines.md): closure against exact on one net. python examine2.py.txt net SHAPE LOSS STIR PAIR R exactfile(s).. | small SHAPE | paths SHAPE LOSS STIR PAIR R step n seed"""
 import sys,time,numpy as np
 from math import sqrt
 q={};exec(open('closure2.py.txt').read().split("\nif __name__",1)[0],q);z=q['z'];Net=z['Net']

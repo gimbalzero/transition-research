@@ -1,0 +1,46 @@
+import sys,itertools,time,numpy as np
+exec(open('mine.py').read().replace("__name__=='__main__'","False"))
+def go(net,step,Ns,seed,groups=20):
+    n=Net(net[0],net[1],net[2],int(net[3]),float(net[4]));K=n.K;e=n.e
+    sg=[K[w%6]*(1 if w<6 else -1) for w in range(12)]
+    T=[]  # (face, m, s, t, coupling[a,b,c]) from projected Euler, s<t
+    for f,ws in enumerate(FACES):
+        sw=[w for w in range(12) if w%6 in ws]
+        for m in ws:
+            for s,t in itertools.combinations(sw,2):
+                if np.abs(sg[s]+sg[t]-K[m]).max()<1e-9:
+                    k=K[m];P=np.eye(3)-np.outer(k,k)/(k@k)
+                    S=np.array([[[-1j*(e[m][a]@P@((k@e[s%6][b])*e[t%6][c]+(k@e[t%6][c])*e[s%6][b])) for c in (0,1)] for b in (0,1)] for a in (0,1)])
+                    T.append((f,m,s,t,S))
+    r=np.random.default_rng(seed);h=step/(n.nu.max()+3*np.sqrt(n.X*n.th));dec=np.exp(-n.nu*h)[:,None,None];amp=np.sqrt(n.F*(1-np.exp(-2*n.nu*h))/2)[:,None,None]
+    def parts(u):
+        U=np.concatenate([u,u.conj()]);o=[]
+        for f,m,s,t,S in T:
+            a,b=U[s],U[t]
+            o.append((f,m,np.stack([S[i,0,0]*a[0]*b[0]+S[i,0,1]*a[0]*b[1]+S[i,1,0]*a[1]*b[0]+S[i,1,1]*a[1]*b[1] for i in (0,1)])))
+        return o
+    def rhs(u):
+        o=np.zeros_like(u)
+        for f,m,x in parts(u):o[m]+=x
+        return o
+    u=np.sqrt(n.th/2)*(r.normal(size=(6,2,Ns))+1j*r.normal(size=(6,2,Ns)))
+    nm=n.nu.min();M=int(12/nm/h);k0=int(4/nm/h);ev=max(1,int(.1/n.nu.max()/h))
+    acc=np.zeros((4,6,Ns));ce=np.zeros((6,2,2,Ns));cnt=0
+    for k in range(M):
+        xi=amp*(r.normal(size=(6,2,Ns))+1j*r.normal(size=(6,2,Ns)))
+        N0=rhs(u);a=dec*(u+h*N0)+xi;u=dec*u+h/2*(dec*N0+rhs(a))+xi
+        if k>=k0 and k%ev==0:
+            for f,m,x in parts(u):acc[f,m]+=2*(u[m].conj()*x).real.sum(0)
+            ce+=np.einsum('wan,wbn->wabn',u,u.conj()).real;cnt+=1
+    acc/=cnt;ce/=cnt
+    g=np.array([acc[...,i::groups].mean(-1) for i in range(groups)]);cg=np.array([ce[...,i::groups].mean(-1) for i in range(groups)])
+    return g.mean(0),g.std(0,ddof=1)/np.sqrt(groups),cg.mean(0),np.einsum('gwaa->gw',cg).std(0,ddof=1)/np.sqrt(groups)
+if __name__=='__main__':
+    net=tuple(sys.argv[1:6]);step=float(sys.argv[6]);Ns=int(sys.argv[7]);seed=int(sys.argv[8]);t=time.time()
+    P,dP,Cm,dE=go(net,step,Ns,seed)
+    Ref,Cref=truth(net);E=np.trace(Cm,axis1=1,axis2=2);Er=np.trace(Cref,axis1=1,axis2=2)
+    l=np.linalg.norm(Ref,axis=1)
+    print(*net,'step',step,'N',Ns,'seed',seed,'E diff%',(100*(E/Er-1)).round(2),'SE%',(100*dE/Er).round(2))
+    print('  |Pdiff|/|Pi| %',(100*np.linalg.norm(P-Ref,axis=1)/l).round(2),'max comp %',(100*abs(P-Ref).max(1)/l).round(2),'2SE max comp %',(200*dP.max(1)/l).round(2),'along',(100*((P*Ref).sum(1)/l**2-1)).round(2),'%.0fs'%(time.time()-t),flush=True)
+    np.save('paths_%s_%g_%d.npy'%('_'.join(net),step,seed),np.array([P,dP]))
+    np.save('pathsC_%s_%g_%d.npy'%('_'.join(net),step,seed),Cm)

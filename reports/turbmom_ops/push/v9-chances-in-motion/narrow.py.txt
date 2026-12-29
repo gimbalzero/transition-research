@@ -1,5 +1,5 @@
 """Narrow ladder on a ring against the truth (narrow_lines.md).
-python -x narrow.py.txt truth n R seed step paths | check | cut n R seed k ruler truthfile"""
+python narrow.py.txt truth n R seed step paths | check | cut n R seed k ruler truthfile"""
 import sys,time,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
 from math import sqrt
 q={};exec(open('local.py.txt').read().rsplit("if __name__",1)[0],q);p=q['w']['p'];ring=q['ring']

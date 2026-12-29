@@ -1,4 +1,4 @@
-"""Does the width needed follow the rung? (local.md, follow-up lines). python -x local_rung.py.txt R seed ruler"""
+"""Does the width needed follow the rung? (local.md, follow-up lines). python local_rung.py.txt R seed ruler"""
 import sys,numpy as np
 q={};exec(open('local.py.txt').read().rsplit("if __name__",1)[0],q);w=q['w']
 n,Mm=10,9;R,s,f=float(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]);F,nu,th,T,c=q['ring'](n,R,s);Th=4*f;L,rg,e2=w['ladder'](F,nu,T,c,Th,Mm);W=q['width'](np.array(w['p']['basis'](n,Mm+1))[:L.shape[0]])

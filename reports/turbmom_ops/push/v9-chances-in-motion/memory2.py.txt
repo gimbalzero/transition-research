@@ -1,5 +1,5 @@
 """Examiner (memory2_lines.md): exact side. Six half waves of a tetrahedron, ladder on zero-sum states.
-python -x memory2.py.txt couplings | exact SHAPE LOSS STIR PAIR R ruler M0 M1"""
+python memory2.py.txt couplings | exact SHAPE LOSS STIR PAIR R ruler M0 M1"""
 import sys,itertools,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
 from math import sqrt
 V={'L':((0,0,0),(4,0,0),(1,4,0),(2,1,4)),'S':((0,0,0),(1,0,0),(1,2,0),(0,1,3))};ED=list(itertools.combinations(range(4),2));PAIRS=((0,5),(1,4),(2,3)) # opposite edges in the order of ED

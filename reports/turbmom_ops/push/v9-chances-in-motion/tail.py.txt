@@ -1,4 +1,4 @@
-"""Does the tail of the total energy forget F? python -x tail.py.txt NET R.  Local theta(E) from P(E) ~ E exp(-E/2theta) (four waves); theta < 2 theta* is needed for the ladder about theta*"""
+"""Does the tail of the total energy forget F? python tail.py.txt NET R.  Local theta(E) from P(E) ~ E exp(-E/2theta) (four waves); theta < 2 theta* is needed for the ladder about theta*"""
 import sys,numpy as np
 from math import sqrt
 p={};exec(open('pace.py.txt').read().rsplit("if __name__",1)[0],p)

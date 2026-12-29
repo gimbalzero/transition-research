@@ -1,0 +1,20 @@
+import re,numpy as np,itertools,collections
+D='/tmp/claude-0/s/982888984227/scratchpad/wt_jorunn/reports/turbmom_ops/push/v9-chances-in-motion/'
+# truths
+P=collections.defaultdict(dict)
+for l in open(D+'memory2_truth_paths.log.txt'):
+    w=l.split();s=l.split('|')
+    a,b=s[1].split('Pi')[1].split('+-')
+    E,dE=s[0].split(' E ')[1].split('+-')
+    P[tuple(w[1:5])+(w[5],)][w[6]]=(np.array(a.split(),float).reshape(4,3),np.array(b.split(),float).reshape(4,3),np.array(s[2].split()[1:],float).reshape(6,2,2),np.array(E.split(),float),np.array(dE.split(),float),int(w[7]),int(w[8]))
+EX={}
+for l in open(D+'memory2_exact.log.txt'):
+    w=l.split();s=l.split('|')
+    v=np.array(s[1].split()[1:],float);E=np.array(s[0].split(' E ')[1].split(),float)
+    EX[tuple(w[:4])+('%g'%float(w[5]),),w[7],int(w[9])]=(v,E)
+C=[]
+for l in open(D+'memory2_closure.log.txt'):
+    if 'NO ANSWER' in l:continue
+    w=l.split();i=w.index('step')
+    g=lambda a,b:np.array(l.split(' %s '%a)[1].split(' %s '%b)[0].split(),float)
+    C.append(dict(net=tuple(w[:4])+(w[5],),src=w[6],way=w[i-1],set=(w[i+1],w[i+3],w[i+5][:-1]),rho=g('rho','chi'),chi=g('chi','share'),share=g('share','|'),off=float(l.split('E off ')[1].split('%')[0]),Q=[float(x) for x in l.split('leastQ')[1].split()[:-1]]))

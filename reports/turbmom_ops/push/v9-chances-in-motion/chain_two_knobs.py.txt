@@ -1,4 +1,4 @@
-"""After the judge: exchange and distance from rest turned one at a time. python -x chain_two_knobs.py.txt 1/c F"""
+"""After the judge: exchange and distance from rest turned one at a time. python chain_two_knobs.py.txt 1/c F"""
 import sys;from fractions import Fraction as Fr
 a={};exec(open('chain.py.txt').read().rsplit("if __name__",1)[0],a);b={};exec(open('cut.py.txt').read().split("if __name__")[0],b)
 c=Fr(1)/Fr(sys.argv[1]);F=int(sys.argv[2]);R=[b['ladder'](M,t*F,float(c),float(F)) for M,t in ((56,.55),(58,.55),(56,.8),(58,.8))];sp=max(abs(r/R[1]-1).max() for r in R)

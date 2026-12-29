@@ -1,5 +1,5 @@
 """Climb the rungs until settled as joined2_lines.md defines it; misses against the truth aren't computed here.
-python -x joined2_climb.py.txt CASE R draw s Mfirst Mlast budgetfile"""
+python joined2_climb.py.txt CASE R draw s Mfirst Mlast budgetfile"""
 import sys,subprocess,os,numpy as np
 case,R,d,s,M0,M1,bud=sys.argv[1:8];X={};LIMIT=36000.
 def spent():return sum(float(l) for l in open(bud)) if os.path.exists(bud) else 0.

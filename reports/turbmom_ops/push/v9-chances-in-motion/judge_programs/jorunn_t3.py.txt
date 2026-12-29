@@ -1,0 +1,16 @@
+exec(open('t1.py').read().split("print('\\nSection2')")[0].replace("table(lambda x:not x['bad'],'ALL')","").replace("table(lambda x:not x['path'],'LADDER')","").replace("table(lambda x:True,'ALL incl failing net')",""))
+import glob
+new={}
+for f in glob.glob('lad28_*.log'):
+    for l in open(f):
+        w=l.split();r=np.array(l.split(' rho ')[1].split(' chi ')[0].split(),float);c=np.array(l.split(' chi ')[1].split(' Eoff ')[0].split(),float);new[tuple(w[:5]),w[5]]=(r,c)
+d={'W':[],'A':[]}
+for x in T:
+    if x['path']:
+        for w in 'WA':
+            r,c=new[x['net'],w];d[w].append(r[x['t']]-x[w][0]);x[w]=(r[x['t']],c[x['t']])
+for w in 'WA':print(w,'ladder-top minus paths: rho shift mean %.3f min %.3f max %.3f'%(np.mean(d[w]),min(d[w]),max(d[w])))
+table(lambda x:True,'TOP-RUNG LADDER instead of paths')
+for R in '124':
+    g=[x for x in T if x['R']==R]
+    for w in 'WA':print(R,w,'rho %.3f %.3f'%(min(x[w][0] for x in g),max(x[w][0] for x in g)),'right',sum(.9<=x[w][0]<=1.1 and x[w][1]<.1 for x in g))

@@ -1,0 +1,35 @@
+exec(open('rd.py').read())
+pl=[l for l in open(D+'memory2_paths.log.txt')]
+def pp(l):
+    w=l.split();s=l.split('|');a,b=s[1].split('Pi')[1].split('+-')
+    return tuple(w[1:6]),w[6],np.array(a.split(),float).reshape(4,3),np.array(s[0].split(' E ')[1].split('+-')[0].split(),float)
+Q=collections.defaultdict(list)
+for l in pl:
+    k,h,p,e=pp(l);Q[k].append((h,p,e))
+def cmp(k,p,e,ref,tag):
+    n=np.linalg.norm(ref[0],axis=1);c=n>=.05*n.max()
+    print(tag,k,'E diff max %.2f%%'%(100*abs(e/ref[1]-1).max()),'Pi diff by trio (vec/|Pi|, max comp) %',(100*np.linalg.norm(p-ref[0],axis=1)/n).round(2),(100*abs(p-ref[0]).max(1)/n).round(2))
+def lad(k,M,r):
+    v,e=EX[k,r,M];return (v.reshape(4,3),e)
+def mean(k,M):
+    a,b=lad(k,M,'.6'),lad(k,M,'1');return ((a[0]+b[0])/2,(a[1]+b[1])/2)
+for k,L in Q.items():
+    kk=k[:4]+('%g'%float(k[4]),);M=max(m for (n,r,m) in EX if n==kk)
+    p=np.mean([x[1] for x in L],0);e=np.mean([x[2] for x in L],0)
+    cmp(kk,p,e,mean(kk,M),'mean paths vs ladder M%d'%M)
+    for r in ('.6','1'):
+        for m in (M-2,M-1,M):cmp(kk,p,e,lad(kk,m,r),'  ruler %s M %d'%(r,m))
+# every unsettled net: distance ladder(top) -> paths
+S=set()
+for l in open(D+'settled2_rung10.log.txt'):
+    if 'NOT settled' in l:w=l.split();S.add(tuple(w[:4])+('%g'%float(w[4]),))
+print('\nunsettled nets: paths vs ladder, and whether ladder M->paths distance shrinks with M')
+shr=[];mx=[]
+for k,d in P.items():
+    M=max(m for (n,r,m) in EX if n==k);p=(d['.1'][0]+d['.2'][0])/2;E=(d['.1'][3]+d['.2'][3])/2
+    dist=[]
+    for m in (M-2,M-1,M):
+        ref=mean(k,m);n=np.linalg.norm(p,axis=1);c=n>=.05*n.max();dist.append((100*np.linalg.norm(p-ref[0],axis=1)/n)[c].max())
+    mx.append(dist[-1]);shr.append(dist[0]>dist[1]>dist[2])
+    print(k,M,'dist %.1f %.1f %.1f'%tuple(dist),'E %.2f%%'%(100*abs(E/mean(k,M)[1]-1).max()))
+print('monotone shrink',sum(shr),'of',len(shr),'max dist',max(mx))

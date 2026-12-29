@@ -1,4 +1,4 @@
-"""Chain for one average, reckoned from rest (chain_lines.md). Exact rational arithmetic. python -x chain.py.txt c F [Kmax]"""
+"""Chain for one average, reckoned from rest (chain_lines.md). Exact rational arithmetic. python chain.py.txt c F [Kmax]"""
 import sys,numpy as np
 from fractions import Fraction as Fr
 NU=(50,10,10);CC=(-3,13,-10);PAIR=((1,2),(0,2),(0,1)) # time in units of 1/10

@@ -1,4 +1,4 @@
-"""More waves at strong exchange (waves_lines.md). python -x waves.py.txt truth FAM n R seed step | cut FAM n R seed Mmax truthfile"""
+"""More waves at strong exchange (waves_lines.md). python waves.py.txt truth FAM n R seed step | cut FAM n R seed Mmax truthfile"""
 import sys,itertools,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
 from math import sqrt
 p={};exec(open('pace.py.txt').read().rsplit("if __name__",1)[0],p)

@@ -1,0 +1,12 @@
+"""Look inside the one trio off both ways: S, holes 1, trio 1 = (1,0,0) with k2 10 and 11. Energy each trio gives to the slow wave 0. python slow2.py.txt EXDIR"""
+import sys,numpy as np
+q={};exec(open('examine2.py.txt').read().split("\nif __name__",1)[0],q);c=q['q']
+for lo in ('viscous','equal'):
+    for R in '124':
+        n=q['Net']('S',lo,'holes',1,float(R))
+        if lo=='equal' and R=='4':P,C=q['frompaths']([l for l in open('memory2_truth_paths.log.txt') if l.startswith('paths S equal holes 1 4 ')],n)
+        else:
+            f=sys.argv[1]+'/S_%s_holes_1_%s_'%(lo,R);M,D=q['lastrung']([f+'.6',f+'1']);C=np.mean([d[1] for d in D],0);P=c['spread'](n,np.mean([d[2] for d in D],0))
+        h,N=c['grid'](n,.04,9.);print(lo,'R',R,'trio 1 exact',P[1].round(4),'| slow wave: from trio 0 %.4f, trio 1 %.4f'%(P[0,0],P[1,0]))
+        for w in ('W','A','own'):
+            y=c['Closure'](n,h,N);y.solve(w,C if w!='own' else None);p=y.Pi();print('  ',w,p[1].round(4),'ratio for the slow wave: trio 1 %.3f, trio 0 %.3f, both %.3f'%(p[1,0]/P[1,0],p[0,0]/P[0,0],p[:,0].sum()/P[:,0].sum()),flush=True)

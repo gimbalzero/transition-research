@@ -1,4 +1,4 @@
-"""Reference for chain.py at strong stirring: ladder about a larger Gaussian. python -x chain_ref.py.txt F M width"""
+"""Reference for chain.py at strong stirring: ladder about a larger Gaussian. python chain_ref.py.txt F M width"""
 import sys,time
 g={};exec(open('cut.py.txt').read().split("if __name__")[0],g)
 F,M,t=float(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]);a=time.time()

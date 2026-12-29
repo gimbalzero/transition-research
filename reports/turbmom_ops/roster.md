@@ -385,4 +385,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragnfrid** | judge: four waves at a time on hard cases, version 9 | neutral | | done: upheld with limits |
 | **Steinvor** | judge: gate of the examiner of memory, version 9 | neutral | | done: not ready |
 | **Alfdis** | judge: second gate of the examiner of memory, version 9 | neutral | | done: pass with changes |
-| **Jorunn** | judge: result of the examiner of memory, version 9 | neutral | | at work |
+| **Jorunn** | judge: result of the examiner of memory, version 9 | neutral | | done: upheld with limits |

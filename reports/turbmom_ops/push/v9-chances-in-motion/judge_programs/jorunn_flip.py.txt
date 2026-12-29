@@ -1,0 +1,21 @@
+exec(open('mine.py').read().replace("__name__=='__main__'","False"))
+net=('S','equal','uneven','2','1')
+def full(M):
+    o=np.zeros((4,6))
+    for f,ws in enumerate(FACES):o[f,ws]=M[f][ws] if M.shape[1]==6 else M[f]
+    return o
+theirsP,theirsC=truth(net)
+T={'their mean':(theirsP,theirsC)}
+for h in ('.1','.2'):
+    o=np.zeros((4,6))
+    for f,ws in enumerate(FACES):o[f,ws]=P[net][h][0][f]
+    C_=P[net][h][2];T['their step '+h]=(o,(C_+C_.swapaxes(-1,-2))/2)
+ms=[]
+for s,st in ((915,.15),(916,.08)):
+    a=np.load('paths_%s_%g_%d.npy'%('_'.join(net),st,s))[0];c=np.load('pathsC_%s_%g_%d.npy'%('_'.join(net),st,s));T['mine seed %d'%s]=(a,(c+c.swapaxes(-1,-2))/2)
+n=Net('S','equal','uneven',2,1.)
+for name,(E_,C_) in T.items():
+    for step in (.04,):
+        h=step/max(n.nu.max(),np.sqrt(n.X*n.th));N=int(9/n.nu.min()/h)+1
+        Pc=solve(n,'A',C_,h,N)[0];l=np.linalg.norm(E_,axis=1)
+        print(name,'step',step,'rho A',((Pc*E_).sum(1)/l**2).round(4),'exact |Pi| trio1',round(l[1],5),flush=True)

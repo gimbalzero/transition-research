@@ -1,4 +1,4 @@
-"""Share of chance by number of quanta in the settled cut. python -x top.py.txt c F M"""
+"""Share of chance by number of quanta in the settled cut. python top.py.txt c F M"""
 import sys,numpy as np
 g={};exec(open('cut.py.txt').read().split("if __name__")[0],g)
 c,F,M=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3])

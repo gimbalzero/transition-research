@@ -1,0 +1,12 @@
+exec(open('rd.py').read())
+import glob
+V={(c['net'],c['way']):c for c in C if c['set']==('0.04','9','1')}
+d=collections.defaultdict(float);n=collections.Counter();M=[]
+for f in glob.glob('r4_*.log'):
+    for l in open(f):
+        w=l.split();k=tuple(w[:5]);way=w[5]
+        r=np.array(l.split(' rho ')[1].split(' chi ')[0].split(),float);c=np.array(l.split(' chi ')[1].split(' Eoff ')[0].split(),float);e=float(l.split(' Eoff ')[1].split()[0])
+        dr=abs(r-V[k,way]['rho']).max();d[way,'rho']=max(d[way,'rho'],dr);d[way,'chi']=max(d[way,'chi'],abs(c-V[k,way]['chi']).max());n[way]+=1
+        if way=='own':d['own','E']=max(d['own','E'],abs(e-V[k,way]['off']))
+        M.append((dr,k,way))
+print(dict(n),dict(d));print(sorted(M)[-3:])

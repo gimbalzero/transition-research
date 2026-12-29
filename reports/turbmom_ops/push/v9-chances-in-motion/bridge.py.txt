@@ -1,5 +1,5 @@
 """Bridge between rest and equal energies (bridge_lines.md).
-python -x bridge.py.txt shell | truth NET R n step | read truthfile"""
+python bridge.py.txt shell | truth NET R n step | read truthfile"""
 import sys,numpy as np
 from fractions import Fraction as Fr
 from math import sqrt

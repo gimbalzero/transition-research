@@ -1,4 +1,4 @@
-"""Pair closure with whole memory (direct-interaction equations, steady) on a net of real waves. python -x pairs.py.txt check | CASE FAM R draw truthfile"""
+"""Pair closure with whole memory (direct-interaction equations, steady) on a net of real waves. python pairs.py.txt check | CASE FAM R draw truthfile"""
 import sys,numpy as np
 from math import sqrt
 def solve(F,nu,T,c,dt=.005,span=20.,tol=1e-8):

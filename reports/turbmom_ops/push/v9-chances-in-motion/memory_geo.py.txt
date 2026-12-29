@@ -1,4 +1,4 @@
-"""Shapes for memory2_lines.md: edges of a tetrahedron, faces, ratios, opposite pairs. python -x memory_geo.py.txt"""
+"""Shapes for memory2_lines.md: edges of a tetrahedron, faces, ratios, opposite pairs. python memory_geo.py.txt"""
 import itertools,numpy as np
 for name,V in (('L',((0,0,0),(4,0,0),(1,4,0),(2,1,4))),('S',((0,0,0),(1,0,0),(1,2,0),(0,1,3)))):
     V=[np.array(v) for v in V];E=[(a,b) for a,b in itertools.combinations(range(4),2)];k={e:V[e[1]]-V[e[0]] for e in E};n={e:int(k[e]@k[e]) for e in E}

@@ -1,4 +1,4 @@
-"""Ladder about theta* (ruler_lines.md). python -x ruler.py.txt NET R Mmax"""
+"""Ladder about theta* (ruler_lines.md). python ruler.py.txt NET R Mmax"""
 import sys,numpy as np
 p={};exec(open('pace.py.txt').read().rsplit("if __name__",1)[0],p)
 name,R,Mm=sys.argv[1],sys.argv[2],int(sys.argv[3])

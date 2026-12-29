@@ -1,4 +1,4 @@
-"""No joined part beyond s waves (joined_lines.md). python -x joined.py.txt check | truth CASE R draw step paths | solve CASE R draw s ruler truthfile"""
+"""No joined part beyond s waves (joined_lines.md). python joined.py.txt check | truth CASE R draw step paths | solve CASE R draw s ruler truthfile"""
 import sys,time,itertools,numpy as np,scipy.linalg as la
 from math import sqrt,factorial
 z={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],z);q=z['q'];build=q['build'];few=q['few']

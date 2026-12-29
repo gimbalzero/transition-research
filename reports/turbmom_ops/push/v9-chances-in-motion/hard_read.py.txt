@@ -1,4 +1,4 @@
-"""Reads the hard cases by hard_lines.md: every row, every cell. python -x hard_read.py.txt"""
+"""Reads the hard cases by hard_lines.md: every row, every cell. python hard_read.py.txt"""
 import re
 F={};P={};B={};W={}
 for l in open('hard_far.log.txt'):

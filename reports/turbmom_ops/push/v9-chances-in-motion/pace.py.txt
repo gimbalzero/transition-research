@@ -1,4 +1,4 @@
-"""How fast do cuts settle (pace_lines.md). python -x pace.py.txt truth n R seed step | cut n R seed Mmax truthfile | four NET R Mmax bridge_truth"""
+"""How fast do cuts settle (pace_lines.md). python pace.py.txt truth n R seed step | cut n R seed Mmax truthfile | four NET R Mmax bridge_truth"""
 import sys,itertools,numpy as np,scipy.sparse as sp,scipy.linalg as la
 from math import sqrt
 g={};exec(open('bridge.py.txt').read().split("if __name__")[0],g)

@@ -1,4 +1,4 @@
-"""Few waves at a time (partners_lines.md). python -x partners.py.txt check | ladder FAM n R draw | truth FAM n R draw step paths | far FAM n R draw s ruler truthfile"""
+"""Few waves at a time (partners_lines.md). python partners.py.txt check | ladder FAM n R draw | truth FAM n R draw step paths | far FAM n R draw s ruler truthfile"""
 import sys,time,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
 from math import sqrt
 z={};exec(open('narrow.py.txt').read().rsplit("if __name__",1)[0],z);p=z['p'];build=z['build']

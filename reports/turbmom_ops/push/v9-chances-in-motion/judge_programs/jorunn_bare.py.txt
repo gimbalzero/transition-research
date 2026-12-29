@@ -1,0 +1,23 @@
+exec(open('rd.py').read())
+exec(open('t1.py').read().split("def table")[0].replace("exec(open('rd.py').read())",""))
+B={}
+for l in open(D+'bare2.log.txt'):
+    w=l.split();r=np.array(l.split(' bare rho ')[1].split(' chi ')[0].split(),float);c=np.array(l.split(' chi ')[1].split(),float)
+    B[tuple(w[:4])+(w[5],)]=(r,c)
+for R in '124':
+    rr=np.concatenate([B[k][0] for k in B if k[4]==R]);cc=np.concatenate([B[k][1] for k in B if k[4]==R])
+    g=[x for x in T if x['R']==R and not x['bad']]
+    r2=[B[x['net']][0][x['t']] for x in g];c2=[B[x['net']][1][x['t']] for x in g]
+    print(R,len(rr),'rho %.3f %.3f chi max %.3f'%(rr.min(),rr.max(),cc.max()),'| 212-set %.3f %.3f'%(min(r2),max(r2)),'| within 1.1:',sum(a<=1.1 for a in rr),'right-passing trios',sum(.9<=a<=1.1 and b<.1 for a,b in zip(r2,c2)),'above1.25',sum(a>1.25 for a in r2),'of',len(g))
+    out=collections.Counter();d={}
+    for K in 'L-s L-h Se-s Se-h Sv-s Sv-h Ne-s Ne-h Nv-s Nv-h'.split():
+        gg=[x for x in g if x['k']==K]
+        r=np.array([B[x['net']][0][x['t']] for x in gg]);c=np.array([B[x['net']][1][x['t']] for x in gg])
+        v='right' if ((r>=.9)&(r<=1.1)&(c<.1)).all() else 'much' if (r>1.25).mean()>=.75 else 'little' if (r<.8).mean()>=.75 else 'share' if (c>.25).mean()>=.75 else 'cant'
+        out[v]+=1;d[K]=v
+    print('   bare by the rows:',dict(out),d)
+# A way vs bare: per trio
+for R in '124':
+    g=[x for x in T if x['R']==R and not x['bad']]
+    a=[x['A'][0]-1 for x in g];b=[B[x['net']][0][x['t']]-1 for x in g]
+    print(R,'median A-1 %.3f bare-1 %.3f'%(np.median(a),np.median(b)))

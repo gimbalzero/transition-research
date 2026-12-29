@@ -1,0 +1,4 @@
+import sys
+exec(open('mine.py').read().replace("__name__=='__main__'","False"))
+nets=sorted({c['net'] for c in C if c['net'][4]=='4'});i=int(sys.argv[1])
+for net in nets[i::2]:run(net,.06,9.)

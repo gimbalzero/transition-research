@@ -1,4 +1,4 @@
-"""Ladder cut in width on a ring (local_lines.md). python -x local.py.txt n R seed"""
+"""Ladder cut in width on a ring (local_lines.md). python local.py.txt n R seed"""
 import sys,time,numpy as np
 from math import sqrt
 w={};exec(open('waves.py.txt').read().rsplit("if __name__",1)[0],w)

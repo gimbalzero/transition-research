@@ -1,0 +1,4 @@
+exec(open('mine.py').read().replace("__name__=='__main__'","False"))
+for net in [('L','viscous','holes','1','1'),('S','equal','holes','1','1'),('L','viscous','uneven','1','1'),('S','equal','uneven','1','4')]:
+    for step,rng in ((.06,9.),(.06,18.),(.03,9.)):
+        print('step',step,'range',rng,end=' | ');run(net,step,rng,('W','A'))

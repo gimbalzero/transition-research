@@ -1,4 +1,4 @@
-"""Joined-part closure at high rungs (joined2_lines.md): same equations as joined.py, sparse. python -x joined2.py.txt check | time s M | run CASE R draw s ruler M"""
+"""Joined-part closure at high rungs (joined2_lines.md): same equations as joined.py, sparse. python joined2.py.txt check | time s M | run CASE R draw s ruler M"""
 import sys,time,resource,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
 from math import sqrt,factorial
 j={};exec(open('joined.py.txt').read().rsplit("if __name__=='__main__'",1)[0],j);net=j['net'];parts=j['parts'];build=j['build'];few=j['few']

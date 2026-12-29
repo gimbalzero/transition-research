@@ -1,0 +1,9 @@
+exec(open('t1.py').read().split("print('\\nSection2')")[0].replace("table(lambda x:not x['bad'],'ALL')","").replace("table(lambda x:not x['path'],'LADDER')","").replace("table(lambda x:True,'ALL incl failing net')",""))
+for R in '124':
+    for K in 'L-s L-h Se-s Se-h Sv-s Sv-h Ne-s Ne-h Nv-s Nv-h'.split():
+        g=[x for x in T if x['R']==R and x['k']==K and not x['bad']]
+        def fails(w,tol=0):return [(x['net'][1:4],x['t'],x[w][0],round(x[w][1],3),x['path']) for x in g if not(.9<=x[w][0]<=1.1 and x[w][1]<.1)]
+        for w in 'WA':
+            f=fails(w);
+            near=[x[w][0] for x in g if x['path'] and (abs(x[w][0]-1.1)<.02 or abs(x[w][0]-.9)<.02)]
+            if near and len(f)<=2:print(R,K,w,'verdict-row',row(g,w),'outside:',f,'path trios within .02 of a bound:',near)

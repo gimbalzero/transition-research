@@ -1,0 +1,10 @@
+import sys,re,numpy as np,glob
+def v(s):
+    p=s.split('|');return np.array(p[1].split()[1:],float),np.array(p[-1].split()[1:],float),np.array(p[0].split(' E ')[1].split(),float)
+old=open('memory2_exact.log.txt').read().splitlines()
+for f in sys.argv[1:]:
+    for l in open(f):
+        if ' M ' not in l:continue
+        w=l.split()
+        o=[x for x in old if x.split()[:8]==w[:8] and x.split()[9]==w[9]]
+        a,b=v(o[0]),v(l);print(' '.join(w[:10]),'max diff Pi %.1e C %.1e E %.1e'%tuple(abs(x-y).max() for x,y in zip(a,b)))

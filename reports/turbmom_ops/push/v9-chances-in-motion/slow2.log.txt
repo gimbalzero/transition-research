@@ -1,0 +1,24 @@
+viscous R 1 trio 1 exact [ 0.2008  0.     -0.2122  0.      0.0114  0.    ] | slow wave: from trio 0 0.3698, trio 1 0.2008
+   W [ 0.1979  0.     -0.1633  0.     -0.0346  0.    ] ratio for the slow wave: trio 1 0.985, trio 0 0.970, both 0.976
+   A [ 0.2117  0.     -0.1715  0.     -0.0403  0.    ] ratio for the slow wave: trio 1 1.054, trio 0 1.042, both 1.046
+   own [ 0.1991  0.     -0.1708  0.     -0.0283  0.    ] ratio for the slow wave: trio 1 0.991, trio 0 0.983, both 0.986
+viscous R 2 trio 1 exact [ 0.1869  0.     -0.2072  0.      0.0203  0.    ] | slow wave: from trio 0 0.3350, trio 1 0.1869
+   W [ 0.1855  0.     -0.1474  0.     -0.0381  0.    ] ratio for the slow wave: trio 1 0.993, trio 0 0.943, both 0.961
+   A [ 0.2034  0.     -0.1529  0.     -0.0505  0.    ] ratio for the slow wave: trio 1 1.088, trio 0 1.035, both 1.054
+   own [ 0.1873  0.     -0.162   0.     -0.0253  0.    ] ratio for the slow wave: trio 1 1.003, trio 0 0.973, both 0.984
+viscous R 4 trio 1 exact [ 0.1576  0.     -0.1868  0.      0.0292  0.    ] | slow wave: from trio 0 0.2775, trio 1 0.1576
+   W [ 0.1619  0.     -0.1258  0.     -0.0361  0.    ] ratio for the slow wave: trio 1 1.027, trio 0 0.960, both 0.984
+   A [ 0.1818  0.     -0.1254  0.     -0.0564  0.    ] ratio for the slow wave: trio 1 1.153, trio 0 1.071, both 1.101
+   own [ 0.161   0.     -0.1442  0.     -0.0169  0.    ] ratio for the slow wave: trio 1 1.022, trio 0 0.983, both 0.997
+equal R 1 trio 1 exact [ 0.2843  0.     -0.3118  0.      0.0275  0.    ] | slow wave: from trio 0 0.3682, trio 1 0.2843
+   W [ 0.2814  0.     -0.2543  0.     -0.0271  0.    ] ratio for the slow wave: trio 1 0.990, trio 0 0.988, both 0.989
+   A [ 0.3     0.     -0.2698  0.     -0.0302  0.    ] ratio for the slow wave: trio 1 1.055, trio 0 1.023, both 1.037
+   own [ 0.2827  0.     -0.2575  0.     -0.0252  0.    ] ratio for the slow wave: trio 1 0.994, trio 0 0.991, both 0.992
+equal R 2 trio 1 exact [ 0.3118  0.     -0.3619  0.      0.0501  0.    ] | slow wave: from trio 0 0.4428, trio 1 0.3118
+   W [ 0.3068  0.     -0.2781  0.     -0.0287  0.    ] ratio for the slow wave: trio 1 0.984, trio 0 0.980, both 0.982
+   A [ 0.3325  0.     -0.2982  0.     -0.0342  0.    ] ratio for the slow wave: trio 1 1.066, trio 0 1.032, both 1.046
+   own [ 0.3093  0.     -0.2872  0.     -0.0221  0.    ] ratio for the slow wave: trio 1 0.992, trio 0 0.985, both 0.988
+equal R 4 trio 1 exact [ 0.3162  0.     -0.3795  0.      0.0633  0.    ] | slow wave: from trio 0 0.4912, trio 1 0.3162
+   W [ 0.3128  0.     -0.2801  0.     -0.0327  0.    ] ratio for the slow wave: trio 1 0.989, trio 0 0.976, both 0.981
+   A [ 0.3431  0.     -0.3024  0.     -0.0407  0.    ] ratio for the slow wave: trio 1 1.085, trio 0 1.049, both 1.063
+   own [ 0.3166  0.     -0.2995  0.     -0.0171  0.    ] ratio for the slow wave: trio 1 1.001, trio 0 0.984, both 0.991
