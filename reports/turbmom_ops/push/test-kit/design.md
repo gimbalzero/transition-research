@@ -70,3 +70,16 @@ No line above moves. Sources on `claude/upbeat-ptolemy-prz23u` at 28d49c8: `push
 **Must fail, added:** form C (`birth-by-birth`, the judge's `loss.py`) at **1z**; the hand-made "a swirl's drain answers its present strength, the others' mean push" form at **3c** (it gives 5 times too much by its page's hand calculation; it has no program, so its plug is that formula on that net and `cannot` elsewhere: it tests the check, not the form).
 
 **Beside closeness figures**, where a guess says anything: the miss of "all energies equal" (the exact total shared equally) and of pairs. No line uses them.
+
+## After the judge's gate (29 December: `judge/push_test_kit_gate.md`, cleared with conditions)
+No line's number moved. What a crossed line may do, and two rules of the table, now written:
+
+| May stop the form as plugged in | May only warn |
+|---|---|
+| a negative energy or run-off at 1z or 2; 1a; 1b; 3b, 3c off by > 1% (not for a form that rests on energy balance: their couplings don't keep energy); 4a (form without random numbers); 5 | the table of averages; "no answer", until someone else's solver agrees; 3a's 5% (its margin is thinner than stated: one stored value is 1.9% above finer draws); 4b; 6, which is closed until the exact answer passes it |
+
+- `warn` is its own word: the kit goes on. No check passes while a net is unanswered.
+- **The table's cut and -9:** the table is scaled by the pair averages; a direction of those with energy at or below 1e-12 of the largest (but not below -.001 of it) has no scale and is left out; where an energy is below -.001 of the largest, the energy line itself, the table is recorded as -9.
+- The helper `door.settle_given_R` dropped averages that only the exchange makes, twice over: pair averages neither L nor Q links, and trio averages among modes with no coupling of their own. Mended; rival 10 at 1a on the wave net through it: off by 7e-6.
+- A fail counts once somebody other than the form's author has rerun it; 1b also with `--smaller`.
+- Rival 7's plug reports its run-off (negative energies on the way) as that, not as "no answer".

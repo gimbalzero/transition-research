@@ -1,4 +1,5 @@
 """Form Q: fives last as long as their foursome. rival-whole-trio/q.py, unchanged; R settled by door.settle_given_R."""
+import itertools
 import numpy as np, q
 from door import Answer, CANNOT, settle_given_R
 
@@ -7,12 +8,16 @@ NAME = 'formQ'
 
 def _given(g, R):
     net = q.Net(g.L, g.A, R)
+    full = np.zeros((g.n,) * 3)
     if not net.g3:                    # no trio is pushed: nothing to hand over
-        return {t: 0.0 for t in g.trios}
+        return full
     T = q.trios(net, 1.0, 'Q')[0]
     if T is None:
         return None
-    return {t: float(np.real(T[net.i3[t]])) if t in net.i3 else 0.0 for t in g.trios}
+    for m, v in zip(net.g3, np.real(T)):
+        for p in set(itertools.permutations(m)):
+            full[p] = v
+    return full
 
 
 def form(net, ask):

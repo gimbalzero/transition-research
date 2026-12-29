@@ -82,7 +82,7 @@ def ride_draws(cell, V, seed, T=TFLOW):
     rng = np.random.default_rng(77 + seed)
     vx, vz = rng.standard_normal((2, 16)) * V * np.sqrt(E0 / 2)
     w = np.repeat(np.array([a * n.al * vx + g * n.ga * vz for a, g in n.hv]), 3, axis=0)
-    h = {1.0: .005, 4.0: .0025}[V]
+    h = {0.0: .02, 1.0: .005, 4.0: .0025}[V]
     p = 'ride_%s_V%g_s%d' % (cell, V, seed)
     tri.write(p + '.in'); w.astype('f8').tofile(p + '.w')
     subprocess.run(['./exride', p + '.in', str(h), '100', str(T), '8', str(4711 + seed), str(int(round(.5 / h))), p + '.out',
@@ -94,7 +94,7 @@ def ride_draws(cell, V, seed, T=TFLOW):
 
 def form_flow(cell, V, res):
     stress, energy = FLOW[cell]
-    if V == 0:
+    if V == 0 and cell != 'U5':                    # U .00005 has no committed value of its own: it gets its own draws
         return dict(status='ok', stress=stress, se=.0027 * stress / 2, low=1.0)
     # the two "resolutions" of a draw are two sets of seeds, each NPIECE pieces of TFLOW, every piece stored when done
     o = np.array([piece(cell, V, res + 2 * i) for i in range(NPIECE)])

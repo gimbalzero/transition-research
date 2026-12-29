@@ -1,16 +1,23 @@
-check 1, form rival10-Q0
-  1a fed six 0: trios 4/4; fed energy off by 3.27e-06, 3.27e-06 -> pass
-  1a fed six 1: trios 4/4; fed energy off by 1.22e-07, 1.22e-07 -> pass
-  1a fed six 2: trios 4/4; fed energy off by 2.12e-07, 2.12e-07 -> pass
-  1a wave net 0: trios 96/96; fed energy off by 7.31e-06, 7.31e-06 -> pass
-  1b zero-push 0: trios 4/4; leading off by 1.2e-07; first correction off by 1.09e-04, 1.09e-04 -> pass
-  1b zero-push 1: trios 4/4; leading off by 4.9e-08; first correction off by 5.60e-05, 5.60e-05 -> pass
-  1b zero-push 2: trios 4/4; leading off by 1.0e-07; first correction off by 6.53e-05, 6.53e-05 -> pass
-  1b lopsided 0: trios 9/9; leading off by 5.6e-08; first correction off by 5.94e-05, 5.94e-05 -> pass
-  1b lopsided 1: trios 9/9; leading off by 1.6e-07; first correction off by 8.88e-05, 8.88e-05 -> pass
-check 1: PASS (39 s)
-check 2, form rival10-Q0
-  2 march (100 nets, 4 trios each): march free 0 spread 1: fail ([(np.float64(-0.005241778236512522), 4.0), (np.float64(-0.005241825103574054), 4.0)], 4)
+check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 1, form rival10-Q0 (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: trios 1 in the net; least energy 1.64e-03, 1.64e-03 (first negative at t = None, None) -> pass; fed energy off by 2.8e-02 [beside: all energies equal 1.5e+02, pairs 1.2e-02]
+  1z strength 0.3: trios 1 in the net; least energy 1.42e-04, 1.42e-04 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.9e+03, pairs 1.3e-02]
+  1z strength 0.1: trios 1 in the net; least energy 1.58e-05, 1.58e-05 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.8e+04, pairs 1.7e-02]
+  1z strength 0.03: trios 1 in the net; least energy 1.44e-06, 1.44e-06 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 2.0e+05, pairs 1.7e-02]
+  1a fed six 0: trios 4/4; fed energy off by 3.27e-06, 3.27e-06 -> pass [beside: all energies equal 2.4e+03, pairs 5.0e-04]
+  1a fed six 1: trios 4/4; fed energy off by 1.22e-07, 1.22e-07 -> pass [beside: all energies equal 6.2e+03, pairs 5.8e-04]
+  1a fed six 2: trios 4/4; fed energy off by 2.12e-07, 2.12e-07 -> pass [beside: all energies equal 1.3e+04, pairs 3.2e-04]
+  1a wave net 0: trios 96/96; fed energy off by 7.31e-06, 7.31e-06 -> pass [beside: all energies equal 2.1e+02, pairs 1.2e-01]
+  1b zero-push 0: trios 4/4; leading off by 1.2e-07; first correction off by 1.09e-04, 1.09e-04 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
+  1b zero-push 1: trios 4/4; leading off by 4.9e-08; first correction off by 5.60e-05, 5.60e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b zero-push 2: trios 4/4; leading off by 1.0e-07; first correction off by 6.53e-05, 6.53e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.2e-01]
+  1b lopsided 0: trios 9/9; leading off by 5.6e-08; first correction off by 5.94e-05, 5.94e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b lopsided 1: trios 9/9; leading off by 1.6e-07; first correction off by 8.88e-05, 8.88e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.6e-01]
+check 1: PASS (34 s)
+check 2, form rival10-Q0 (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march (100 nets, 4 trios each): march free 0 spread 1: fail energy (lowest, first time) at the two steps [(-0.005241778236512522, 4.0), (-0.005241825103574054, 4.0)] -> fail; table (lowest, first time) [(-32.771573167352976, 1.4), (-32.771793224398266, 1.4)] -> fail; trios 4/4
+  2 march (100 nets, 4 trios each): trios found 4 of 4, in the 1 nets that report them
+  2 march (100 nets, 4 trios each): tables judged in 1 of the 1 nets run
   2 march: fail {'fail': 1}
 check 2: FAIL (2 s)
-2026-12-29T01:15Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=all first_failure=2 cant_tell=none seconds=41
+2026-12-29T03:19Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=all first_failure=2 warned=none cant_tell=none seconds=35

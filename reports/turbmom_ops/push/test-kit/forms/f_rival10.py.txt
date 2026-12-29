@@ -24,7 +24,7 @@ def _given(g, R):
         return (T - I(acc.pushT(N, I(acc.birthQ(N, R, T, 1.0)), 1.0))).ravel()
     A = LinearOperator((b.size,) * 2, matvec=op, dtype=float)
     t, bad = gmres(A, b.ravel(), rtol=1e-12, atol=0.0, restart=min(b.size, 200), maxiter=3)
-    return None if bad else _T(g, t.reshape(b.shape))
+    return None if bad else t.reshape(b.shape)
 
 
 def form(net, ask):

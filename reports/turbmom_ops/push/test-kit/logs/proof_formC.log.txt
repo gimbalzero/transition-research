@@ -1,4 +1,5 @@
-check 1, form formC
+check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 1, form formC (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
   1z strength 1: trios 1 in the net; least energy -9.25e-01, -2.48e-01 (first negative at t = 1.5, 1.5) -> fail
 check 1: FAIL (0 s)
-2026-12-29T02:13Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=all first_failure=1 cant_tell=none seconds=0
+2026-12-29T03:00Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=0

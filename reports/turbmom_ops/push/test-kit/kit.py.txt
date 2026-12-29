@@ -14,21 +14,25 @@ def load(path):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('form'); ap.add_argument('--offset', type=int, default=0)
-    ap.add_argument('--only'); ap.add_argument('--log', default='attempts.log.txt'); a = ap.parse_args()
+    ap.add_argument('--only'); ap.add_argument('--log', default='attempts.log.txt')
+    ap.add_argument('--smaller', action='store_true', help='1b at half the exchange'); a = ap.parse_args()
     import nets, checks
     nets.OFFSET = a.offset
+    checks.B_SCALE = .5 if a.smaller else 1.0
     F = load(a.form); checks.FORM = F.form
     sha = hashlib.sha256(open(a.form, 'rb').read()).hexdigest()[:16]
     started = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); t0 = time.time()
     results = []; first = 'none'
     todo = [c for c in checks.CHECKS if a.only in (None, c[0])]
-    if a.only == '6' or a.only is None:
+    if a.only == '6':
         todo.append(('6', None))
+    elif a.only is None:
+        print('check 6: %s' % checks.STAND['6'])
     for name, fn in todo:
-        t = time.time(); print('check %s, form %s' % (name, F.NAME), flush=True)
+        t = time.time(); print('check %s, form %s (%s)' % (name, F.NAME, checks.STAND[name]), flush=True)
         if name == '6':
             import check6
-            fn = lambda: check6.check6(F)
+            fn = lambda: checks.soft(check6.check6(F))
         try:
             v = fn()
         except Exception as x:
@@ -39,8 +43,9 @@ if __name__ == '__main__':
         if v == 'fail':
             first = name
             break
-    line = '%s form=%s sha256=%s offset=%d checks=%s first_failure=%s cant_tell=%s seconds=%.0f' % (
-        started, F.NAME, sha, a.offset, a.only or 'all', first, ','.join(n for n, v in results if v == "can't tell") or 'none', time.time() - t0)
+    listed = lambda w: ','.join(n for n, v in results if v == w) or 'none'
+    line = '%s form=%s sha256=%s offset=%d checks=%s%s first_failure=%s warned=%s cant_tell=%s seconds=%.0f' % (
+        started, F.NAME, sha, a.offset, a.only or 'all', ' smaller' if a.smaller else '', first, listed('warn'), listed("can't tell"), time.time() - t0)
     with open(a.log, 'a') as f:
         f.write(line + '\n')
     print(line)

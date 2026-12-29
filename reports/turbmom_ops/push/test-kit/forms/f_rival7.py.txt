@@ -16,8 +16,10 @@ def form(net, ask):
     S = s.start(np.tile(.1 * np.eye(3, dtype=complex), (K, 1, 1)))
     out, hist, worst = s.march(S, h, T, every=T / 12, log=lambda *a: None)
     R = out[0][:K]
-    if not np.isfinite(R).all() or abs(R).max() > 1e6 or not hist:
-        return Answer('none', note='ran off')
+    if not np.isfinite(R).all() or abs(R).max() > 1e6 or worst[0] < -1e-3:
+        return Answer('off', note='its march ran off; least energy over largest %.2g at t = %.1f' % worst)
+    if not hist:
+        return Answer('none', note='no settled stretch')
     last = np.array([e for t, u, e in hist[-3:]])
     drift = np.ptp(last) / abs(last[-1])
     Rc = np.zeros((3 * K,) * 2, complex)

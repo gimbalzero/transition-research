@@ -1,0 +1,38 @@
+check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 1, form hand-present-strength (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  1z strength 0.3: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  1z strength 0.1: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  1z strength 0.03: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  1a fed six 0: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1a fed six 1: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1a fed six 2: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1a wave net 0: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1b zero-push 0: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1b zero-push 1: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1b zero-push 2: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1b lopsided 0: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  1b lopsided 1: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+check 1: CAN'T TELL (0 s)
+check 2, form hand-present-strength (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march (100 nets, 4 trios each): the form cannot: worked out by hand for a swirl fed by several pairs of pushers only
+  2 march: can't tell {'cannot': 1}
+  2 settled (40 nets): the form cannot: worked out by hand for a swirl fed by several pairs of pushers only
+  2 settled: can't tell {'cannot': 1}
+check 2: CAN'T TELL (0 s)
+check 3, form hand-present-strength (may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer')
+  3a slaved net 0 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 0 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 0 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 1 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 1 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 1 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 2 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 2 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3a slaved net 2 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only -> can't tell
+  3b lasting pushers loss 1: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3b lasting pushers loss 10: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3b lasting pushers loss 100: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3c 5 pairs of pushers loss 1: off by 4.0e+00, 4.0e+00 -> fail [beside: all energies equal 7.7e-01, pairs none]
+check 3: FAIL (0 s)
+2026-12-29T03:00Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=all first_failure=3 warned=none cant_tell=1,2 seconds=0

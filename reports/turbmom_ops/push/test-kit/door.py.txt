@@ -109,53 +109,72 @@ def anderson(f, x, tol, mx=60):
 
 def settle_given_R(net, given, steps=4, tol=1e-10):
     """For a form written as 'T at given R': find R with L R + R L^T + Q + exchange(R) = 0, following the exchange up.
-    given(net_at_s, R) -> (T dict, or None) . Only the entries of R that the linear answer or the couplings connect are
-    unknowns. Returns Answer. No physics here: it is the same equation every form's settled R has to satisfy."""
+    given(net_at_s, R) -> (the whole array <u_a u_b u_c>, a dict over net.trios where no other can be nonzero, or None). All pair averages among the swirls are unknowns. Returns Answer.
+    No physics here: it is the same equation every form's settled R has to satisfy."""
     sw = [a for a in range(net.n) if a not in net.lasting]
     B = np.zeros((net.n,) * 2); B[np.ix_(sw, sw)] = 1
-    pat = (np.abs(net.L) > 0) | (np.abs(net.Q) > 0) | np.eye(net.n, dtype=bool)
-    for _ in range(net.n):                     # block pattern of R
-        pat = pat | pat.T | ((pat.astype(int) @ pat.astype(int)) > 0)
-    iu = [(a, b) for a in sw for b in sw if b >= a and pat[a, b]]
-    lasting = np.zeros((net.n,) * 2)
-    for r in net.lasting:
-        lasting[r, r] = net.R0[r, r]
-    lossy = np.array([max(-net.L[a, a], 1e-3) for a in range(net.n)])
-    Rl = linear_R(net, lasting)
-    big = max(np.abs(np.diag(Rl)).max(), np.abs(np.diag(net.Q) / (2 * lossy)).max())
-    w = np.sqrt(np.maximum(np.diag(net.Q) / (2 * lossy), 1e-3 * big))
-    scale = np.array([w[a] * w[b] for a, b in iu])
+    # every pair average among the swirls can be an unknown: the exchange can make one that neither L nor Q links (the
+    # judge's finding). Those that linear motion and stirring link are solved first; any other that the exchange is then
+    # found to push is added and the solve repeated, so none is assumed to be zero.
+    every = [(a, b) for a in sw for b in sw if b >= a]
+    on = {(a, b) for a, b in every if a == b or net.L[a, b] or net.L[b, a] or net.Q[a, b]}
+    while True:
+        iu = [p for p in every if p in on]
+        lasting = np.zeros((net.n,) * 2)
+        for r in net.lasting:
+            lasting[r, r] = net.R0[r, r]
+        lossy = np.array([max(-net.L[a, a], 1e-3) for a in range(net.n)])
+        Rl = linear_R(net, lasting)
+        big = max(np.abs(np.diag(Rl)).max(), np.abs(np.diag(net.Q) / (2 * lossy)).max())
+        w = np.sqrt(np.maximum(np.diag(net.Q) / (2 * lossy), 1e-3 * big))
+        scale = np.array([w[a] * w[b] for a, b in iu])
 
-    def unpack(x):
-        R = lasting.copy()
-        for (a, b), v in zip(iu, x * scale):
-            R[a, b] = R[b, a] = v
-        return R
-    x = np.array([Rl[a, b] for a, b in iu]) / scale
-    S = np.ix_(sw, sw)
-    for s in np.linspace(1 / steps, 1, steps):
-        g = net.scaled(s)
+        def unpack(x):
+            R = lasting.copy()
+            for (a, b), v in zip(iu, x * scale):
+                R[a, b] = R[b, a] = v
+            return R
+        x = np.array([Rl[a, b] for a, b in iu]) / scale
+        S = np.ix_(sw, sw)
+        for s in np.linspace(1 / steps, 1, steps):
+            g = net.scaled(s)
 
-        def f(x, g=g):
-            """the R that the linear motion and the form's exchange at R(x) would settle to, less R(x)"""
-            R = unpack(x); T = given(g, R)
-            if T is None:
-                return None
-            Tf = np.zeros((g.n,) * 3)
+            def f(x, g=g):
+                """the R that the linear motion and the form's exchange at R(x) would settle to, less R(x)"""
+                R = unpack(x); T = given(g, R)
+                if T is None:
+                    return None
+                if isinstance(T, np.ndarray):      # every <u_a u_b u_c>: the exchange also needs ones with no coupling among
+                    Tf = T                          # their three modes (two motions of one wave), which net.trios leaves out
+                else:
+                    Tf = np.zeros((g.n,) * 3)
+                    for t, v in T.items():
+                        for p in set(itertools.permutations(t)):
+                            Tf[p] = v
+                W = np.einsum('ajk,jkb->ab', g.A, Tf)
+                Rn = lasting.copy()
+                Rn[S] = sl.solve_continuous_lyapunov(g.L[S], -(g.Q + W + W.T)[S])
+                return np.array([Rn[a, b] for a, b in iu]) / scale - x
+            x1 = anderson(f, x, tol)
+            if x1 is None:                 # simple repetition with mixing failed: Newton (hybr) from the last answer
+                so = root(lambda y: (lambda r: 1e3 * np.ones(len(y)) if r is None else r)(f(y)), x, method='hybr',
+                          options=dict(xtol=1e-12))
+                if not np.abs(so.fun).max() < 100 * tol:
+                    return Answer('none', note='no settled answer at %.2f of the exchange' % s)
+                x1 = so.x
+            x = x1
+        R = unpack(x); T = given(net, R)
+        if isinstance(T, np.ndarray):
+            Tf = T
+        else:
+            Tf = np.zeros((net.n,) * 3)
             for t, v in T.items():
                 for p in set(itertools.permutations(t)):
                     Tf[p] = v
-            W = np.einsum('ajk,jkb->ab', g.A, Tf)
-            Rn = lasting.copy()
-            Rn[S] = sl.solve_continuous_lyapunov(g.L[S], -(g.Q + W + W.T)[S])
-            return np.array([Rn[a, b] for a, b in iu]) / scale - x
-        x1 = anderson(f, x, tol)
-        if x1 is None:                 # simple repetition with mixing failed: Newton (hybr) from the last answer
-            so = root(lambda y: (lambda r: 1e3 * np.ones(len(y)) if r is None else r)(f(y)), x, method='hybr',
-                      options=dict(xtol=1e-12))
-            if not np.abs(so.fun).max() < 100 * tol:
-                return Answer('none', note='no settled answer at %.2f of the exchange' % s)
-            x1 = so.x
-        x = x1
-    R = unpack(x); T = given(net, R)
-    return Answer('ok', R, flux_of_T(net, T))
+        W = np.einsum('ajk,jkb->ab', net.A, Tf)
+        Rn = lasting.copy()
+        Rn[S] = sl.solve_continuous_lyapunov(net.L[S], -(net.Q + W + W.T)[S])
+        more = {(a, b) for a, b in every if (a, b) not in on and abs(Rn[a, b]) > 10 * tol * w[a] * w[b]}
+        if not more:
+            return Answer('ok', R, flux_of_T(net, T))
+        on |= more

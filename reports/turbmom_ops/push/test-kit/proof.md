@@ -12,7 +12,7 @@ One hand, unjudged. Lines: [design.md](design.md), pushed before any run. Seeds:
 | form C (added) | **1z** | see below |
 | hand-made (added) | **3c** | see below |
 
-**Rival 10 and the slow ride (4b).** With the ride, its exchange changes by .91 of the no-ride size; the draws give 1.12 (19% apart, line 15%). The difference is there before any exchange between swirls: with a wave of size a quarter of theirs carrying them, rival 10 leaves .74 and 1.05 in two swirls' waves where the exact flow leaves .51 and .77 (from 1.0 and 1.4). Its closure treats the carrying wave as one more swirl and cuts there. A uniform ride cancels exactly, so this did not show before. One net, sidebands cut at one step of the wave: a hint.
+**Rival 10 and the slow ride (4b).** The fault is real: with no exchange between swirls, a slow carrying wave leaves .74 in a swirl's wave under rival 10 where the exact flow leaves .51, because its closure treats the carrying wave as one more swirl. The check's own figure is not to be cited: the judge found the exact ratio it reads is 1.09 with side waves at one step of the wave (as here), .57 at two and .50 at three. 4b only warns.
 
 ## The coordinator's additions (lines written and pushed before running: design.md, last section)
 | Addition | Result |
