@@ -1,5 +1,13 @@
 # Possible by construction (Thyra, rival 12, 29 December 2026)
-**HINT, one hand, unjudged. Sections 1 to 6 are paper work, written and pushed before any program ran ([lines](lines.md)).** Nothing fitted, no measured number, no flow.
+**HINT, one hand, unjudged.** Sections 1 to 6 were pushed before any program ran (289fcf20; [lines](lines.md)) and are unchanged since; what the programs changed is in section 7. Nothing fitted, no measured number, no flow.
+
+**In six lines**
+1. **No equation comes out of this route.** Two wishes come apart: energies that can't go negative, and an end for the foursome from inside.
+2. *The square (F1) is out at check 3.* It keeps every energy positive by draining slaved swirls: .52 of the right energy at equal damping, none at all once the swirl is damped 2.35 times faster than its two pushers together.
+3. *No small repair:* a rule built from the square and the gain that feeds a slaved swirl rightly is the plain set again, which goes negative.
+4. *Possible averages can be had by proof, with shear and without a square:* take the fives from a real law that has the present averages. But nothing says which law, none is written down here, and the simplest rule for the fives fails.
+5. *No smooth closed set of one-time averages, of any size, ends a foursome's memory near equal energies.* If the couplings are let in, a pure number comes with them.
+6. My two tests of line 5 against draws missed their lines. It rests on its proof, not on a run.
 
 ## 0. The gap
 Averages of two, three and four swirls, fives left out ("the plain set"; `../rival-two-accounts/`, `../rival-whole-trio/`), are right at weak exchange and blind to a uniform ride. At strong exchange energies go negative. Asked: write what the fives give back so that the return is a square or comes from a real process, with the foursome's end from inside, shear allowed, no number.
@@ -77,3 +85,56 @@ The equations themselves say that such a trio dies at N3 and nothing else; loss 
 
 *Memory kept:* linear motion of two, three and four swirls whole. *Given up:* what fives remember.
 **Answer to the route's question, on paper: no.** Energies that can't go negative, with shear, can be had. The foursome's own end can't come with them from one-time averages, and with couplings it brings a number.
+
+## 7. Checks, in the brief's order
+| Check | Result | Control |
+|---|---|---|
+| **1. Weak exchange,** F1 | **passes:** rest falls with power 4.98 to 5.00, zero-push trio included | F1 without its gain: 2.8 to 3.0 |
+| **2. Strong exchange,** 100 nets of six, half with three swirls unstirred, c = 1, 3, 10 | **passes:** settled in all 300 cases, no negative energy, two tolerances agree. Marched, 20 nets to t = 12: none negative | plain set: negative in 4 nets at each c, no answer in 1, 2, 2 |
+| beside it | of 150 unstirred swirls F1 leaves 47, 35, 35 under 1% of the largest energy; most of them are low in the plain set too. Where that has over 2%, F1 gives less than half of it for 18 of 147, 19 of 144, 19 of 144. No draws here | |
+| Ride | by hand only: (sum of k).V = 0 in every foursome | |
+| **3a. Slaved swirl,** one trio, z = .1, .5, 1, 2, 2.3 | **fails:** .961, .749, .523, .132, .020 of the exact energy (line: within 5%) | plain set .994 to 1.000 |
+| 3a, z = 2.5 and 5 | no live answer: the energy only follows the trace of stirring (1e-9, 1e-14) to zero | |
+| 3b. Nets of six, loss 5 and 25 | F1 over plain .0004 to .11 | plain within 6% of draws (rival 10) |
+| 4. Draws for 3a's exact formula | missed its line at first (.975), .988, .995 at half and quarter step: a first-order step error of the reused stepper | |
+
+**F1 stops here.** Program and (7) meet as the slaved swirl gets weaker (.019017 against .019017 at z = 2.3; at z = .1 they are .6% apart at the first strength, over my line of .1%, and .04% at a quarter of it).
+*F4, run beside it without a line:* .985 to .916 on one trio, .87 to .99 on the nets. Its foursomes end, and it still underfeeds.
+
+**The statements**
+- **(8), check 5:** two-value swirls ask 10a = 4, 15b = -3 exactly, and so does the gamma law (control). A slaved trio asks a = 1/2, b = -1/2 exactly. *Stronger than I had by hand:* for three slaved nets (d = pq + 2rs; d = pq, e = pr, f = qr; d = pq, e = dr) **no a, b fit even the one net:** best misses 5.7 of 48, .67 of 6, 4.9 of 24. So the lowest-order rule isn't possible at slaved states, whatever its two numbers.
+- **C, algebra:** real parts of the rates 1e-15 at M = 4, 5, 6. Exchange per push at held energies follows e with power +1.00 for M = 4 and 6, -1.00 for M = 5: zero, endless, zero.
+- **C against draws, 6c: line missed.** Draws of the net of six level off at .41. It keeps two quantities; at least .11 of a departure is tied to those, the rest I can't explain.
+- **C against draws, 6d (new line, committed first): missed too.** Seven swirls, seven trios, only the energy kept, two nets:
+
+| ages | 25 to 50 | 50 to 100 | 1000 to 2000 |
+|---|---|---|---|
+| cut at 4 swirls | .75, .74 | .75, .75 | .75, .75 |
+| cut at 5 | .18, .21 | .19, .16 | .20, .20 |
+| draws | .17, .05 | .14, .03 | not run |
+
+  The draws keep falling and the cuts don't, but by age 100 they aren't below .02, and at these ages the cut at 5 is no further off than net 0's draws. I stopped here instead of looking for a net that obliges. So tiny nets themselves forget slowly, and C says less about them than about many swirls.
+
+## 8. What broke, and what is left
+- **F1's assumption that broke:** "the gain from unequal energies acts once". Beside a slaved swirl loss and gain are the same size and must cancel to all orders.
+- **Possible averages, shear and energy per trio go together** (statement B). That one rule also has weak exchange and independent groups right is not shown for many swirls: no such rule has been written down.
+- **Demand that fails:** the foursome's own end without a number, inside one-time averages.
+- **Gaps, named, not filled:** which law gives the fives; lam, how fast four swirls forget against the rate the couplings set.
+- **Disagreement with the brief.** Negative energies and the missing end are two faults, not one. The first is about the fives at the edge of the possible, the second about their memory. A square aims at both and hits neither. The strong-exchange check should also ask whether unstirred swirls keep the right energy: F1 passes it, and fails for the slaved swirl one check later.
+- **Doors not closed by this page:** averages at two times; memories read moving with the fluid; rules not smooth at equal energies; rules that steer by the antisymmetric part of (4).
+
+## 9. Not checked
+A second hand; statement B by program, and whether a rule mu(m) that is continuous, right for independent groups and right at weak exchange exists for many swirls; statement A where the antisymmetric part isn't zero; the slow ride by program; draws for check 2 (F1 is compared with the plain set there); the .3 left in 6c; walls, real waves; cost (F1's count is on its card, far over the line; nothing new to count). Junk's result is quoted from memory, no paper was opened, novelty not searched. B is known mathematics applied here. `verify_logs.py` can't take .txt. No kill test was run, since check 3 failed.
+The first explicit march in check 2 differed between steps on nets 3 and 15 and is replaced by `s2m`. Nothing was refused; no closed file, no page of rival 11 and no exam page was opened.
+
+**Programs reused, unchanged:** `rings/inventor/forms`, `forms2`; `rival-two-accounts/acc`, `exact`, `nets`, `c3b2`. **New:** `s1`, `s2`, `s2m`, `s3`, `s3c`, `s4b`, `s5`, `s6`, `s6d` with logs. Strip `.txt` and run beside the reused ones.
+
+---
+## Lab book entry
+### Possible by construction (Thyra, 29 December 2026)
+**Question.** Can what five swirls give back be written so that energies can't go negative, with shear allowed and the foursome's end coming from inside?
+**Reasoning.** With loss Gam = N3 + square and gain G from unequal energies, the plain set is (Gam - G)^-1; F1 lets G act once and is positive. Beside a slaved swirl the square equals G exactly, so Gam - G = N3: only (Gam - G)^-1 feeds it rightly. Otherwise: take the fives from any real law with the present averages; each step is then the motion of real swirls, so averages stay possible (Nagumo). Near equal energies any smooth closed set of one-time averages moves by P D P, antisymmetric: nothing dies, and settled exchange is zero or endless as losses vanish. With couplings let in, the end is lam times a coupling over a root of couplings, lam free.
+**Outcome.** No equation. F1 out: a slaved swirl gets .52 of its energy at equal damping and none beyond 2.35. Possible averages with shear: by proof, for any rule that takes the fives from a real law; no such rule is written down for many swirls. The foursome's end: not from one-time averages.
+**Label.** HINT, one hand, unjudged. Two tests of the last point against draws missed their lines (tiny nets forget slowly); it rests on its proof.
+**What broke.** "The gain acts once." Also my hope that a net of six would show equal energies returning.
+**What it taught.** (1) No negative energies isn't the same as right energies: a form can stay possible by starving a swirl. (2) Possible averages ask something of the fives only at the edge, and slaved swirls live there. (3) Being possible and forgetting are two demands; solving one says nothing on the other. (4) Before using a tiny net to show forgetting, count what it keeps.

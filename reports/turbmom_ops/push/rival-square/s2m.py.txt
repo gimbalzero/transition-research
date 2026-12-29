@@ -1,0 +1,10 @@
+"""Check 2, marched, again with an implicit solver at two tolerances: F1's rule in time, dE from the balance, dr = c beta - Lam^-1 r, c = 3, t = 12."""
+import sys;sys.argv=['s2.py','0'];src=open('s2.py').read().split('tot={c:')[0];exec(src)
+from scipy.integrate import solve_ivp
+for k in range(20):
+    A,n,F,dead=net(k);nt=forms.Net(A[np.arange(4)[:,None],np.array(EDGE)],EDGE);c=3.;y0=np.concatenate([np.log(np.maximum(F,1e-3))/2,np.zeros(4)])
+    def rhs(t,y):
+        E=np.exp(2*y[:6]);P,al,be,W,b,N4=nt.WbN(E,n);Wt=W.T/N4;X=Wt@b;L0=np.linalg.inv(np.diag(n[nt.TR].sum(1))+c*c*(Wt@W+(X.T-X)/2));La=L0+c*c*L0.T@((b.T/N4)@b/4)@L0
+        de=-n+n*F/E;np.add.at(de,nt.TR,c*al*y[6:,None]);return np.concatenate([de,c*be-np.linalg.solve(La,y[6:])])
+    o=[solve_ivp(rhs,(0,12),y0,method='BDF',rtol=q,atol=q*1e-2) for q in (1e-6,1e-8)]
+    print('net',k,'unstirred' if k%2 else 'all stirred','least energy: %.4e %.4e'%tuple(np.exp(2*s.y[:6].min()) for s in o),'reached t',[round(s.t[-1],2) for s in o],flush=True)
