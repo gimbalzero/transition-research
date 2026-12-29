@@ -1,5 +1,6 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026):** record, statement of the loss, one candidate and its [lines](lines.md) written before any program. Full runs of the test flow going; no run with copies yet. Nothing closed or sealed opened.
+**Status (29 December 2026, 14:57 UTC).** *Question now:* does the mean over copies (section 3) become the flow itself, or hold up as an equation of its own? *Judged:* nothing yet; a judge is reading sections 2 to 4 and the [lines](lines.md).
+*Failed:* no form yet; at viscosity .08 the test flow dies, and fixed time steps broke down (both in the lines). *Next:* the net check of the full runs, then the runs with copies if the judge clears them. Nothing closed or sealed opened.
 **HINT: one hand, unjudged.** Nothing fitted.
 
 ## 1. What is known
