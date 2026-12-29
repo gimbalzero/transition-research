@@ -1,0 +1,14 @@
+"""Where the second spectrum misses control 1: by size, and against an exact expectation of the CUT equation got another way (energy given by triads is summed on the net by draws with products cut or not). Run: files.."""
+import sys, numpy as np; exec(open('s1_t2.py.txt').read().split("if __name__=='__main__' and sys.argv[1]=='draw'")[0])
+from scipy.stats import t as st
+D=[np.load(f) for f in sys.argv[1:]]; got=2*np.mean([d['E2'][1] for d in D],0); se=2*np.std([d['E2'][1] for d in D],0,ddof=1)/len(D)**.5
+print("size: d2E/dt2 of the draws, standard error"); print("  ".join(f"{i}:{got[i]:+.3f}({se[i]:.3f})" for i in range(1,11))); print("sum over sizes (energy kept by the cut equation):",f"{got.sum():.1e}")
+print("chance that the largest of 72 ratios with 8 groups exceeds 3, 3.6:", [round(1-(1-2*st.sf(x*np.sqrt(7/8),7))**72,2) for x in (3,3.6)])
+exec(open('s1_t2.py.txt').read().split("def full(x)")[0].split("sw = [3,4,5")[1].join(["sw = [3,4,5",""]).split("if __name__")[0]); src=open('s1_t2.py.txt').read(); exec("def tens"+src.split("def tens")[1].split("def block")[0])
+e=E0(2); w=np.full(k2.shape,2.); w[...,0]=1; sh=np.rint(q).astype(int); R0=tens(e); r00=R0[:,:,0,0,0]
+Fv,G=Msym(R0,R0,99); dv=lambda T_: I(sum(1j*np.where(K[b]==n/2,0,K[b])*F(T_[b]) for b in range(3)))
+T1=lambda f:2*dv(np.einsum('bjjxyz->bxyz',f)+np.einsum('jbjxyz->bxyz',f)); prs=T1(Fv)-2*dv(np.einsum('jbjxyz->bxyz',G))
+A1=np.einsum('cb,jjxyz->cbxyz',r00,R0)+2*np.einsum('cj,bjxyz->cbxyz',r00,R0); A2=np.einsum('cb,xyz->cbxyz',r00@r00,np.ones((n,)*3))+np.einsum('bcxyz,jjxyz->cbxyz',R0,R0)+np.einsum('bjxyz,jcxyz->cbxyz',R0,R0)
+ex=2*dv(np.array([dv((A1-A2)[:,b]) for b in range(3)]))+prs; s=np.bincount(sh.ravel(),(w*F(ex).real/n**3).ravel(),40)
+print("formula for the uncut equation"); print("  ".join(f"{i}:{s[i]:+.3f}" for i in range(1,11)),f" beyond 10: {s[11:].sum():+.3f}")
+print("miss in standard errors:"," ".join(f"{i}:{(got[i]-s[i])/se[i]:+.1f}" for i in range(1,11)))

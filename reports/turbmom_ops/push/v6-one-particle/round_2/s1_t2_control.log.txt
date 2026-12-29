@@ -1,0 +1,7 @@
+size: d2E/dt2 of the draws, standard error
+1:-0.172(0.009)  2:-1.341(0.037)  3:-2.777(0.076)  4:-4.369(0.059)  5:-2.318(0.048)  6:+1.359(0.035)  7:+4.373(0.025)  8:+3.349(0.016)  9:+1.645(0.005)  10:+0.252(0.001)
+sum over sizes (energy kept by the cut equation): 0.0e+00
+chance that the largest of 72 ratios with 8 groups exceeds 3, 3.6: [np.float64(0.85), np.float64(0.58)]
+formula for the uncut equation
+1:-0.169  2:-1.388  3:-2.746  4:-4.381  5:-2.300  6:+1.136  7:+4.258  8:+3.336  9:+1.641  10:+0.464  beyond 10: +0.148
+miss in standard errors: 1:-0.4 2:+1.3 3:-0.4 4:+0.2 5:-0.4 6:+6.4 7:+4.5 8:+0.8 9:+0.7 10:-258.8

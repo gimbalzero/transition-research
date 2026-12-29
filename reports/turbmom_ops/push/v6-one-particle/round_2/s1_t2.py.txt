@@ -1,0 +1,123 @@
+"""S1 at order t^2 from a Gaussian start. Lines: lines_s1_t2.md, pushed first.
+Use: draw <spec 1|2> <group> <ndraws> <out.npz>   |   read <spec> <files..>"""
+import sys, numpy as np, scipy.fft as sf
+n, KC, K0, RS = 32, 10, 7, range(1,13)
+F = lambda a: sf.rfftn(a, axes=(-3,-2,-1)); I = lambda a: sf.irfftn(a, s=(n,)*3, axes=(-3,-2,-1))
+k = np.fft.fftfreq(n,1/n); K = np.array(np.meshgrid(k,k,np.arange(n//2+1.),indexing='ij')); k2 = (K**2).sum(0); q = np.sqrt(k2)
+k2i = 1/np.where(k2==0,1,k2); cut = (k2<=KC**2)&(k2>0); d3 = np.eye(3)
+IU = [(a,b) for a in range(6) for b in range(a,6)]; ia, ib = np.array(IU).T
+S3 = [(a,b) for a in range(3) for b in range(a,3)]
+def E0(sp):
+    e = np.where(k2>0, k2*np.exp(-2*k2/2.5**2) if sp==1 else np.exp(-k2/9.), 0)*(k2<=K0**2)   # per mode: E(k)~k^4.., k^2..
+    w = np.full(k2.shape,2.); w[...,0]=1; return e/( (2*e*w).sum()/3 )                       # <u_i u_i>=3
+def quad(u,w):
+    """symmetric in u,w: total rate N(u,w) and pressure push a(u,w), cut to KC; N(u,u) is the rate"""
+    N = np.zeros((3,)+k2.shape,complex); P = np.zeros(k2.shape,complex)
+    for a,b in S3:
+        T = F((u[a]*w[b]+u[b]*w[a])/2)*cut
+        N[a] -= 1j*K[b]*T; P -= (2 if a!=b else 1)*K[a]*K[b]*k2i*T
+        if a!=b: N[b] -= 1j*K[a]*T
+    A = -1j*K*P; return I(N+A), I(A)
+def frame(x,ax):                                            # vector field -> components (n,t1,t2) for axis ax
+    p = [ax,(ax+1)%3,(ax+2)%3]; return x[p]
+def draw(sp,grp,nd,out):
+    rng = np.random.default_rng([20261229,sp,grp]); e = E0(sp); nr = len(RS); N3 = n**3
+    aP = np.zeros((2,nr,3,21)); PP = np.zeros((2,nr,21,21)); VP = np.zeros((nr,6,21)); aV = np.zeros((nr,3,6)); E2 = np.zeros((2,40)); w = np.full(k2.shape,2.); w[...,0]=1
+    sh = np.rint(q).astype(int)
+    for _ in range(nd):
+        z = F(rng.normal(size=(3,n,n,n)))/n**1.5; z -= K*(K*z).sum(0)*k2i; u0 = I(z*np.sqrt(e))*n**3
+        r0,a0 = quad(u0,u0); u1 = r0; x,a1 = quad(u0,u1); u2 = x; a1 = 2*a1; a2 = 2*quad(u0,u2)[1]+quad(u1,u1)[1]     # u2 = N(u0,u1) (2N/2)
+        f0,f1,f2 = (F(u)/N3 for u in (u0,u1,u2))
+        E2[0] += np.bincount(sh.ravel(),(w*(abs(f0)**2).sum(0)).ravel(),40)[:40]; E2[1] += np.bincount(sh.ravel(),(w*((2*(f0*f2.conj()).real+abs(f1)**2).sum(0))).ravel(),40)[:40]
+        for ax in range(3):
+            U = [frame(u,ax) for u in (u0,u1,u2)]; A = [frame(a,ax).reshape(3,-1) for a in (a0,a1,a2)]
+            for j,r in enumerate(RS):
+                V = [np.concatenate([u, np.roll(u,-r,axis=1+ax)]).reshape(6,-1) for u in U]
+                Ab = [np.roll(a.reshape(3,n,n,n),-r,axis=1+ax).reshape(3,-1) for a in A]
+                P0 = V[0][ia]*V[0][ib]; P1 = V[0][ia]*V[1][ib]+V[1][ia]*V[0][ib]; P2 = V[0][ia]*V[2][ib]+V[2][ia]*V[0][ib]+V[1][ia]*V[1][ib]
+                aP[0,j] += A[0]@P0.T/N3; t2 = A[0]@P2.T+A[1]@P1.T+A[2]@P0.T
+                b0 = Ab[0]@P0.T; b2 = Ab[0]@P2.T+Ab[1]@P1.T+Ab[2]@P0.T
+                aP[0,j] -= b0[:,SW]/N3; aP[1,j] += (t2-b2[:,SW])/N3
+                PP[0,j] += P0@P0.T/N3; X = P0@P2.T; PP[1,j] += (X+X.T+P1@P1.T)/N3
+                VP[j] += (V[0]@P1.T+V[1]@P0.T)/N3; aV[j] += (A[0]@V[1].T+A[1]@V[0].T)/N3
+    c = nd*3; np.savez(out,aP=aP/(2*c),PP=PP/c,VP=VP/c,aV=aV/c,E2=E2/nd)
+sw = [3,4,5,0,1,2]; SW = np.array([IU.index(tuple(sorted((sw[a],sw[b])))) for a,b in IU])
+if __name__=='__main__' and sys.argv[1]=='draw': draw(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5])
+def tens(e): return I((d3[:,:,None,None,None]-K[:,None]*K[None]*k2i)*e*n**3)      # R_ab(r) from per-mode spectrum e
+def Msym(Ra,Rb,kc=KC):                                            # <a_i V V>, Gaussian, bilinear; F_ijm (v_j v'_m), G_ijm (v'_j v'_m); r = x'-x
+    S = 1j*K[:,None,None]*K[None,:,None]*K[None,None,:]*k2i*((k2<=kc**2)&(k2>0)); Sc = np.conj(S); fa, fb = F(Ra), F(Rb)
+    Kr = I(Sc)
+    Fv = I(np.einsum('ijbxyz,bmxyz->ijmxyz',F(np.einsum('iabxyz,ajxyz->ijbxyz',Kr,Ra)),fb)+np.einsum('ijbxyz,bmxyz->ijmxyz',F(np.einsum('iabxyz,ajxyz->ijbxyz',Kr,Rb)),fa))
+    G = I(np.einsum('iabxyz,abjmxyz->ijmxyz',Sc,F(np.einsum('ajxyz,bmxyz->abjmxyz',Ra,Rb)+np.einsum('ajxyz,bmxyz->abjmxyz',Rb,Ra))))
+    return Fv, G
+def block(Fv,G,j):                                                # 3 x 6 x 6 at r = j steps along x
+    m = np.zeros((3,6,6)); f = Fv[:,:,:,j,0,0]; m[:,:3,3:]=f; m[:,3:,:3]=f.transpose(0,2,1); m[:,3:,3:]=G[:,:,:,j,0,0]; return m
+def gam(R,j): o = np.zeros((6,6)); o[:3,:3]=o[3:,3:]=R[:,:,0,0,0]; o[:3,3:]=o[3:,:3]=R[:,:,j,0,0]; return o
+def sym(T,rank3):                                                 # average over turns/mirrors about n: keep even counts of t1, t2; t1<->t2
+    P = np.array([0,2,1]); ix = [np.array([0,2,1]) if s==3 else np.array([0,2,1,3,5,4]) for s in T.shape]
+    T = (T+T[np.ix_(*ix)])/2; m = np.zeros(T.shape,bool)
+    for id in np.ndindex(*T.shape): c = [i%3 for i in id]; m[id] = c.count(1)%2==0 and c.count(2)%2==0
+    return T*m
+def un(P2):                                                       # 21 -> 6x6 on last axis
+    o = np.zeros(P2.shape[:-1]+(6,6)); o[...,ia,ib]=P2; o[...,ib,ia]=P2; return o
+def wick(g0,g2): # order-t^2 part of <VaVbVcVd> Gaussian
+    f = lambda A,B: np.einsum('ab,cd->abcd',A,B)+np.einsum('ac,bd->abcd',A,B)+np.einsum('ad,bc->abcd',A,B); return f(g0,g2)+f(g2,g0)
+def read(sp,files):
+    D = [np.load(f) for f in files]; ng = len(D); e = E0(sp); w = np.full(k2.shape,2.); w[...,0]=1; sh = np.rint(q).astype(int)
+    cnt = np.bincount(sh.ravel(),(2*w*cut).ravel(),40); R0 = tens(e); M0 = Msym(R0,R0); M0 = tuple(x for x in M0)
+    e2 = lambda gs: np.where(cut,(np.mean([D[g]['E2'][1] for g in gs],0)/np.where(cnt==0,1,cnt))[sh],0)
+    # control: second derivative of R_jj, formula of c1.py (no cut)
+    Fv,G = Msym(R0,R0,99); dv = lambda T: I(sum(1j*np.where(K[b]==n/2,0,K[b])*F(T[b]) for b in range(3))); r00 = R0[:,:,0,0,0]
+    T1 = lambda f: 2*dv(np.einsum('bjjxyz->bxyz',f)+np.einsum('jbjxyz->bxyz',f)); prs = T1(Fv)-2*dv(np.einsum('jbjxyz->bxyz',G))
+    A1 = np.einsum('cb,jjxyz->cbxyz',r00,R0)+2*np.einsum('cj,bjxyz->cbxyz',r00,R0); A2 = np.einsum('cb,xyz->cbxyz',r00@r00,np.ones((n,)*3))+np.einsum('bcxyz,jjxyz->cbxyz',R0,R0)+np.einsum('bjxyz,jcxyz->cbxyz',R0,R0)
+    ex = 2*dv(np.array([dv((A1-A2)[:,b]) for b in range(3)]))+prs; exs = np.bincount(sh.ravel(),(w*F(ex).real/n**3).ravel(),40)[:40]; got = 2*np.mean([d['E2'][1] for d in D],0)
+    print(f"spectrum {sp}, {ng} groups. control d2R/dt2 by size, relative rms miss {np.linalg.norm((got-exs)[1:11])/np.linalg.norm(exs[1:11]):.4f}")
+    tot = np.zeros((ng,ng,3)); f_ = np.zeros((ng,ng,2)); rows=[]; dl=[]; ave=[]; c2=[]
+    for jj,j in enumerate(RS):
+        g0 = gam(R0,j); L = np.linalg.cholesky(g0); Li = np.linalg.inv(L); gi = np.linalg.inv(g0); m0 = block(*M0,j)
+        ave.append((np.mean([sym(d['aV'][jj],0) for d in D],0), np.std([sym(d['aV'][jj],0) for d in D],0)/ng**.5))
+        md = np.mean([sym(un(d['aP'][0,jj]),1) for d in D],0); c2.append((((md-m0)**2).sum(),(m0**2).sum()))
+        g_ = np.einsum('ab,ibc,cd->iad',gi,m0,gi)/2
+        k3 = [sym(un(d['VP'][jj]),1) for d in D]; Y=[];N=[]
+        bs = []
+        for o in (0,3):
+            for a in range(3):
+                for b in range(a,3):
+                    H = np.zeros((6,6)); H[a+o,b+o]=H[b+o,a+o]=1; bs.append((L.T@H@L).ravel())
+        Q,_ = np.linalg.qr(np.array(bs).T)
+        for g in range(ng):
+            oth = [h for h in range(ng) if h!=g]; R2 = tens(e2(oth)); m2 = MM[g][jj]
+            g2 = gam(R2,j); k4a = sym(un(D[g]['aP'][1,jj]),1)-m2
+            PP = D[g]['PP'][1,jj]; P4 = np.zeros((6,6,6,6)); 
+            for x,(a,b) in enumerate(IU):
+                r = un(PP[x]); P4[a,b]=r; P4[b,a]=r
+            k4 = sym(P4,1)-wick(g0,g2); l = -np.einsum('iab,abc,cd->id',g_,np.mean([k3[h] for h in oth],0).transpose(1,2,0),gi)
+            Ng = k4a-np.einsum('icd,cdab->iab',g_,k4)-np.einsum('ic,cab->iab',l,k3[g]); 
+            full4 = k4a; y = np.einsum('ab,ibc,dc->iad',Li,Ng,Li)/2; yf = y.reshape(3,36); dl_ = (yf-(yf@Q)@Q.T).reshape(3,6,6)
+            Y.append((y,dl_)); N.append((full4[:,:3,3:],2*np.einsum('ab,ibc,dc->iad',L,dl_,L)[:,:3,3:]))
+        off = ~np.eye(ng,dtype=bool); wt = (j*2*np.pi/n)**2
+        a = np.array([[[(Y[g][0]*Y[h][0]).sum(),(Y[g][1]*Y[h][1]).sum(),0] for h in range(ng)] for g in range(ng)])
+        b = np.array([[[(N[g][0]*N[h][0]).sum(),(N[g][1]*N[h][1]).sum()] for h in range(ng)] for g in range(ng)])
+        tot += wt*a; f_ += wt*b; rows.append((j,a[off].mean(0),b[off].mean(0)))
+        dl.append(np.mean([x[1] for x in N],0))
+    zz = max(float(np.nanmax(np.where(s>0,abs(m)/np.where(s>0,s,1),0))) for m,s in ave)
+    print(f"   control <aV> at order t: largest |mean|/standard error {zz:.1f} (of {sum((s>0).sum() for m,s in ave)} entries); Gaussian rule vs draws: relative miss {np.sqrt(sum(x for x,_ in c2)/sum(x for _,x in c2)):.4f}")
+    def jack(T,p,q_):
+        v=[]
+        for o in range(ng):
+            i = [h for h in range(ng) if h!=o]; S = T[np.ix_(i,i)]; of = ~np.eye(ng-1,dtype=bool); m = S[of].mean(0); v.append(m[p]/m[q_])
+        of = ~np.eye(ng,dtype=bool); m = T[of].mean(0); v=np.array(v); return m[p]/m[q_], np.sqrt((ng-1)/ng*((v-v.mean())**2).sum())
+    s,se = jack(tot,1,0); f2,fe = jack(f_,1,0)
+    print(f"   s = {s:.3f} +- {se:.3f};  f^2 = {f2:.3f} +- {fe:.3f}  (f = {np.sqrt(max(f2,0)):.3f})")
+    print("   step r: s(r), size of N^2 | f^2(r):  "+"  ".join(f"{j}:{a[1]/a[0]:.2f},{a[0]:.2g}|{b[1]/b[0]:.2f}" for j,a,b in rows))
+    H = np.random.default_rng(0).normal(size=(3,6,6)); H=(H+H.transpose(0,2,1)); H[:,:3,3:]=0; H[:,3:,:3]=0; y=np.einsum('ba,ibc,cd->iad',L,H,L).reshape(3,36); print(f"   control made-up sum: s = {((y-(y@Q)@Q.T)**2).sum()/(y**2).sum():.1e}")
+    # divergence at x' of the missed part: A n_i d_jk + B n_j d_ik + C n_k d_ij + D nnn ; t1 components
+    d = np.array(dl); A,B,C = d[:,0,1,1],d[:,1,0,1],d[:,1,1,0]; Dd = d[:,0,0,0]-A-B-C; r = np.array(RS)*2*np.pi/n; dr = lambda f: np.gradient(f,r)
+    t = [dr(A),-A/r,dr(B),-B/r,dr(Dd),2*Dd/r]; e1 = sum(t); u = [A/r,B/r,dr(C),2*C/r]; e2_ = sum(u)
+    print(f"   divergence at x' of the missed part, over the size of its terms: {np.sqrt((r**2*(e1**2+e2_**2)).sum()/(r**2*sum(x**2 for x in t+u)).sum()):.2f}")
+MM = {}
+if __name__=='__main__' and sys.argv[1]=='read':
+    sp, files = int(sys.argv[2]), sys.argv[3:]; D = [np.load(f) for f in files]; e=E0(sp); w=np.full(k2.shape,2.); w[...,0]=1; sh=np.rint(q).astype(int); cnt=np.bincount(sh.ravel(),(2*w*cut).ravel(),40); R0=tens(e)
+    for g in range(len(D)):
+        x = np.where(cut,(np.mean([D[h]['E2'][1] for h in range(len(D)) if h!=g],0)/np.where(cnt==0,1,cnt))[sh],0); Fv,G = Msym(R0,tens(x)); MM[g] = [2*block(Fv,G,j) for j in RS]
+    read(sp,files)

@@ -1,0 +1,12 @@
+spectrum 1, 8 groups. control d2R/dt2 by size, relative rms miss 0.0211
+   control <aV> at order t: largest |mean|/standard error 2.7 (of 72 entries); Gaussian rule vs draws: relative miss 0.0211
+   s = 0.818 +- 0.004;  f^2 = 1.278 +- 0.022  (f = 1.131)
+   step r: s(r), size of N^2 | f^2(r):  1:0.58,14|0.60  2:0.73,12|0.76  3:0.82,10|0.99  4:0.82,7|1.26  5:0.80,3.6|1.46  6:0.83,1.5|1.41  7:0.88,0.69|1.38  8:0.91,0.37|1.44  9:0.92,0.21|1.42  10:0.94,0.12|1.28  11:0.98,0.063|1.14  12:0.98,0.03|1.04
+   control made-up sum: s = 7.6e-32
+   divergence at x' of the missed part, over the size of its terms: 0.19
+spectrum 2, 8 groups. control d2R/dt2 by size, relative rms miss 0.0407
+   control <aV> at order t: largest |mean|/standard error 3.6 (of 72 entries); Gaussian rule vs draws: relative miss 0.0072
+   s = 0.829 +- 0.003;  f^2 = 1.200 +- 0.015  (f = 1.096)
+   step r: s(r), size of N^2 | f^2(r):  1:0.67,35|0.55  2:0.80,31|0.77  3:0.82,21|1.15  4:0.83,8.6|1.38  5:0.93,2.5|1.30  6:0.95,0.97|1.44  7:0.91,0.33|1.54  8:0.93,0.14|1.30  9:0.96,0.074|1.09  10:0.56,0.043|1.08  11:0.33,0.025|1.11  12:1.12,0.0076|0.98
+   control made-up sum: s = 5.0e-32
+   divergence at x' of the missed part, over the size of its terms: 0.19
