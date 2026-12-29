@@ -1,0 +1,7 @@
+n=16 kmax=3.9 narrow: control (iii) 5.2e-15, R0 [1. 1. 1.]
+   smallest eigenvalue of pair covariance 1.10e-01
+   control allowed shape: left over 5.0e-10 (108 steps)
+   A: share of the push outside the shapes 0.6449  (steps [93, 93, 93])
+   exact d2R_jj/dt2: rms 1.31543 (carrying 2.31011, pressure 1.01275); at r=0 -1.2e-15, box sum -3.9e-18
+   B: error of C1 1.0371 of the total, 1.3471 of the pressure part; error at r=0 7.7e-01
+   by size k (exact, error): 1:+2.06e+03,-2.2e+02 2:-1.86e+04,+2.9e+04 3:-3.51e+04,+3.3e+04 4:+2.7e+04,-1.4e+04 5:+2.14e+04,-1.2e+04 6:+3.06e+03,-2.1e+03 7:+105,-3.1e+03
