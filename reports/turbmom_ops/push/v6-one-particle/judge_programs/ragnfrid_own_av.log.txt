@@ -1,0 +1,2 @@
+spectrum 1: entries 72, above 2: 11, above 3: 2, max 3.56, mean square 1.90; largest |mean| 0.0083
+spectrum 2: entries 72, above 2: 4, above 3: 1, max 3.27, mean square 0.91; largest |mean| 0.0072

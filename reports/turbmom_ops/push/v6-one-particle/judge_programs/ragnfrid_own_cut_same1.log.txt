@@ -1,0 +1,12 @@
+spectrum 1, 8 groups, separations (2, 4, 6), weight r^2
+  order t   degree 1                     mean square 0.1552   share that is no sum 0.000 +- 0.000
+  order t   degree 3 (cubic)             mean square 1.854   share that is no sum 0.849 +- 0.010
+  order t^2 degree 2 (true quadratic)    mean square 16.67   share that is no sum 0.775 +- 0.002
+  order t^2 degree 4 (quartic)           mean square 13.53   share that is no sum 0.975 +- 0.005
+  author-type N = <XH2> - l.<VVV>        mean square 17.75   share that is no sum 0.808 +- 0.004
+  f^2, author's way (2G(1-P)N G)      = 1.235 +- 0.021  f=1.111
+  f^2, with S1's own additive cubic   = 1.200 +- 0.020  f=1.095
+  r:  [size, share] for c1 | c3 | c2 | c4 | N
+   2 0.063,0.00 | 2.09,0.94 | 20,0.56 | 24.2,1.00 | 24.9,0.72
+   4 0.114,0.00 | 1.38,0.91 | 13,0.79 | 9.44,0.98 | 14.6,0.82
+   6 0.0541,0.00 | 0.489,0.73 | 4.02,0.87 | 2.86,0.95 | 3.54,0.85

@@ -1,0 +1,222 @@
+"""Judge's own check: Hermite coefficients of E[X|V] (X = push at x minus its Gaussian rule) from a Gaussian start,
+order t (degrees 1,3) and t^2 (degrees 2,4), by finite differences in t on own random draws.
+use: draw spec group ndraws out.npz | read files..   (own code; nothing imported from the author)"""
+import sys, itertools as it, math, numpy as np
+import os
+n,KC,K0=int(os.environ.get('NET',32)),int(os.environ.get('CUT',10)),7; EPS=1e-3
+RS=tuple(int(x) for x in os.environ.get('SEP','1,2,3,4,6,8').split(','))
+kf=np.fft.fftfreq(n,1/n); K=np.stack(np.meshgrid(kf,kf,np.arange(n//2+1.),indexing='ij')); k2=(K**2).sum(0); ik2=1/np.where(k2==0,1,k2); cut=(k2>0)&(k2<=KC*KC)
+F=lambda a:np.fft.rfftn(a,axes=(-3,-2,-1)); I=lambda a:np.fft.irfftn(a,s=(n,)*3,axes=(-3,-2,-1))
+def spec(sp):
+    e=(k2*np.exp(-2*k2/6.25) if sp==1 else np.exp(-k2/9))*((k2>0)&(k2<=K0*K0)); w=np.full(k2.shape,2.); w[...,0]=1
+    return e*1.5/(e*w).sum()                      # per-mode spectrum, <u.u>=3
+def bil(u,w):                                     # rate and pressure push, symmetric bilinear, cut
+    T=np.array([[F((u[i]*w[j]+w[i]*u[j])/2)*cut for j in range(3)] for i in range(3)])
+    div=np.array([sum(1j*K[j]*T[i,j] for j in range(3)) for i in range(3)])
+    p=-sum(K[i]*K[j]*T[i,j] for i in range(3) for j in range(3))*ik2
+    a=-1j*K*p; return I(-div+a), I(a)
+def Rten(e):  return I(np.array([[((i==j)-K[i]*K[j]*ik2)*e for j in range(3)] for i in range(3)])*n**3)
+def gmat(R,r):
+    G=np.zeros((6,6)); G[:3,:3]=G[3:,3:]=R[:,:,0,0,0]; G[:3,3:]=R[:,:,r,0,0]; G[3:,:3]=G[:3,3:].T; return G
+def Mgauss(R1,R2,r):                              # <a_i(x) V V> part bilinear: -d_i p with u_l u_m -> R1 R2 pairs
+    M=np.zeros((3,6,6))
+    shift=lambda A,s: np.roll(A,s,axis=-3)        # R(y - z) as function of z: R(s - z)
+    def neg(A): return np.roll(A[...,::-1,::-1,::-1],1,axis=(-3,-2,-1))   # z -> -z
+    for ya,yb in itertools_places:
+        P=np.roll(neg(R1),(0 if ya==0 else r),axis=-3); Q=np.roll(neg(R2),(0 if yb==0 else r),axis=-3)
+        for j in range(3):
+            for k in range(3):
+                T=np.array([[F((P[l,j]*Q[m,k]+Q[l,k]*P[m,j])) for m in range(3)] for l in range(3)])*cut
+                S=sum(K[l]*K[m]*T[l,m] for l in range(3) for m in range(3))*ik2
+                for i in range(3): M[i,3*ya+j,3*yb+k]=I(1j*K[i]*S)[0,0,0]
+    return M
+itertools_places=list(it.product((0,1),(0,1)))
+# Hermite bookkeeping
+AL={d:[a for a in it.product(range(d+1),repeat=6) if sum(a)==d] for d in range(5)}
+ALL=[a for d in range(5) for a in AL[d]]; IX={a:i for i,a in enumerate(ALL)}; SL={}; o=0
+for d in range(5): SL[d]=slice(o,o+len(AL[d])); o+=len(AL[d])
+STEP=[None]
+for a in ALL[1:]:
+    d=next(i for i in range(6) if a[i]); b=list(a); b[d]-=1; c=None
+    if b[d]: c=list(b); c[d]-=1; c=IX[tuple(c)]
+    STEP.append((d,a[d],IX[tuple(b)],c))
+def herm(Z):                                      # normalised He_alpha/sqrt(alpha!)
+    H=np.empty((len(ALL),Z.shape[1])); H[0]=1
+    for i,s in enumerate(STEP[1:],1):
+        d,m,ib,ic=s; H[i]=Z[d]*H[ib]
+        if ic is not None: H[i]-=math.sqrt(m-1)*H[ic]
+        H[i]/=math.sqrt(m)
+    return H
+def sqm(G):
+    w,v=np.linalg.eigh(G); return (v*w**.5)@v.T, (v*w**-.5)@v.T
+def draw(sp,grp,nd,out):
+    rng=np.random.default_rng([987001,sp,grp]); e=spec(sp); R0=Rten(e); N3=n**3; sh=np.rint(np.sqrt(k2)).astype(int)
+    w=np.full(k2.shape,2.); w[...,0]=1
+    # fields first (their t^2 shell spectrum is needed for the Gaussian rule's own change)
+    fields=[]; E2=np.zeros(40)
+    for _ in range(nd):
+        z=F(rng.normal(size=(3,n,n,n)))/n**1.5; z-=K*(K*z).sum(0)*ik2; u0=I(z*np.sqrt(e))*N3
+        u1,a0=bil(u0,u0); u2,a1=bil(u0,u1); a1=2*a1; a2=2*bil(u0,u2)[1]+bil(u1,u1)[1]
+        f0,f1,f2=(F(u)/N3 for u in (u0,u1,u2))
+        E2+=np.bincount(sh.ravel(),(w*(2*(f0*f2.conj()).real+abs(f1)**2).sum(0)).ravel(),40)[:40]
+        fields.append(((u0,u1,u2),(a0,a1,a2)))
+    np.savez(out+'.e2.npz',E2=E2/nd)
+    E2/=nd; cnt=np.bincount(sh.ravel(),(2*w*cut).ravel(),40)[:40]
+    e2=np.where(cut,(E2/np.where(cnt==0,1,cnt))[np.minimum(sh,39)],0); R2=Rten(e2)
+    G0={r:gmat(R0,r) for r in RS}; G2={r:gmat(R2,r) for r in RS}; g={}
+    for r in RS:
+        Gi=np.linalg.inv(G0[r]); M0=Mgauss(R0,R0,r)            # Mgauss(R,R) = full Gaussian <aVV>
+        d=1e-3; M2=(Mgauss(R0+d*R2,R0+d*R2,r)-Mgauss(R0-d*R2,R0-d*R2,r))/(2*d)
+        g0=np.einsum('ab,ibc,cd->iad',Gi,M0,Gi)/2
+        Gi2=-Gi@G2[r]@Gi
+        g2=(np.einsum('ab,ibc,cd->iad',Gi2,M0,Gi)+np.einsum('ab,ibc,cd->iad',Gi,M2,Gi)+np.einsum('ab,ibc,cd->iad',Gi,M0,Gi2))/2
+        g[r]=(g0,g2,M0)
+    S=np.zeros((len(RS),3,2,3,len(ALL))); Hm=np.zeros((len(RS),3,len(ALL)))   # [r, eps, place, i, alpha]
+    for (U,A) in fields:
+        for ax in range(3):
+            perm=[ax,(ax+1)%3,(ax+2)%3]
+            for j,r in enumerate(RS):
+                Vs=[np.concatenate([u[perm],np.roll(u[perm],-r,axis=1+ax)]).reshape(6,-1) for u in U]
+                Aa=[a[perm].reshape(3,-1) for a in A]; Ab=[np.roll(a[perm],-r,axis=1+ax).reshape(3,-1) for a in A]
+                Gh,Wm=sqm(G0[r]); g0,g2,_=g[r]
+                for ie,eps in enumerate((-EPS,0,EPS)):
+                    V=Vs[0]+eps*Vs[1]+eps**2*Vs[2]; H=herm(Wm@V); ge=g0+eps**2*g2
+                    gV=np.einsum('iab,bx->iax',ge,V,optimize=True); quad=(gV*V[None]).sum(1)
+                    cst=-np.einsum('iab,ab->i',ge,G0[r]+eps**2*G2[r])[:,None]
+                    for pl,a in enumerate((Aa,Ab)):
+                        at=a[0]+eps*a[1]+eps**2*a[2]
+                        if pl==0: X=at-quad-cst
+                        else:                      # push at x' minus its Gaussian rule (mirror image of the one at x)
+                            sg=np.array([-1,1,1]); Vm=np.concatenate([V[3:]*sg[:,None],V[:3]*sg[:,None]])
+                            X=at-sg[:,None]*((np.einsum('iab,bx->iax',ge,Vm,optimize=True)*Vm[None]).sum(1)+cst)
+                        S[j,ie,pl]+=X@H.T/N3
+                    Hm[j,ie]+=H.sum(1)/N3
+    np.savez(out,S=S/(3*nd),Hm=Hm/(3*nd))
+# symmetries: signed permutations of (n,t1,t2,n',t1',t2') and of the push
+def gens():
+    base=[]
+    for s1,s2,sw,pl in it.product((1,-1),(1,-1),(0,1),(0,1)):
+        p=np.arange(6); s=np.array([1,s1,s2,1,s1,s2])
+        if sw: p=p[[0,2,1,3,5,4]]
+        if pl: p=p[[3,4,5,0,1,2]]; s=s*np.array([-1,1,1,-1,1,1])
+        base.append((p,s,pl))
+    return base
+def act(c,p,s):      # c[i,alpha] (i 0..2, alpha in ALL): coefficients of the transformed function a'(Z') with Z'_d = s_d Z_{p_d}
+    out=np.zeros_like(c)
+    for ia,a in enumerate(ALL):
+        b=[0]*6; sg=1
+        for d in range(6): b[p[d]]+=a[d]; sg*=s[d]**a[d]
+        jb=IX[tuple(b)]
+        for i in range(3): out[i,ia]=s[i]*sg*c[p[i]%3,jb]
+    return out
+def symm(S):         # S[place,i,alpha]
+    tot=0
+    for p,s,pl in gens():
+        if pl==0: tot=tot+act(S[0],p,s)
+    a=tot/8
+    # push at x' : <X' h_alpha(Z)> maps to push at x by the place swap
+    p=np.array([3,4,5,0,1,2]); s=np.array([-1,1,1,-1,1,1]); b=0
+    swapped=act(S[1],p,s)
+    for q,t,pl in gens():
+        if pl==0: b=b+act(swapped,q,t)
+    return (a+b/8)/2
+def triple(a,b,c):
+    v=1.
+    for x,y,z in zip(a,b,c):
+        s=x+y+z
+        if s%2 or max(x,y,z)>s//2: return 0.
+        s//=2; v*=math.sqrt(math.factorial(x)*math.factorial(y)*math.factorial(z))/(math.factorial(s-x)*math.factorial(s-y)*math.factorial(s-z))
+    return v
+TR={(d,m):np.array([[[triple(a,b,c) for c in AL[3]] for b in AL[m]] for a in AL[d]]) for d in (2,4) for m in (1,3)}
+def addbasis(G,d):
+    Gh,_=sqm(G); rows=[]
+    for off in (0,3):
+        B=Gh[off:off+3]; w,v=np.linalg.eigh(G[off:off+3,off:off+3]); A=(v*w**-.5)@v.T@B
+        for gam in [g for g in it.product(range(d+1),repeat=3) if sum(g)==d]:
+            poly={(0,)*6:1.}
+            for q in range(3):
+                for _ in range(gam[q]):
+                    new={}
+                    for al,c in poly.items():
+                        for k in range(6):
+                            b=list(al); b[k]+=1; b=tuple(b); new[b]=new.get(b,0)+c*A[q,k]
+                    poly=new
+            rows.append([poly.get(a,0)*math.sqrt(math.prod(map(math.factorial,a))) for a in AL[d]])
+    return np.linalg.qr(np.array(rows).T)[0]
+def read(files):
+    D=[np.load(f) for f in files]; ng=len(D); sp=int(files[0].split('own_')[1][0]); R0=Rten(spec(sp))
+    res={}; perr=[]
+    names=('c1','c3','c2','c4','N')
+    TOT={k:np.zeros((ng,ng,2)) for k in names}; MISS=np.zeros((ng,ng,3)); rows=[]; chk=[]
+    J0=[int(x) for x in os.environ.get('IDX',','.join(map(str,range(len(RS))))).split(',')]
+    for j,r in enumerate(RS):
+        G=gmat(R0,r); Gh,_=sqm(G)
+        jf=J0[j]
+        M=[[symm(d['S'][jf,ie]) for ie in range(3)] for d in D]
+        M1=[(m[2]-m[0])/(2*EPS) for m in M]; M2=[(m[2]+m[0]-2*m[1])/(2*EPS**2) for m in M]
+        k3=[((d['Hm'][jf,2]-d['Hm'][jf,0])/(2*EPS))[SL[3]] for d in D]
+        Q={d:addbasis(G,d) for d in (1,2,3,4)}
+        coef=[]
+        for g in range(ng):
+            kk=np.mean([k3[h] for h in range(ng) if h!=g],0)
+            c1=M1[g][:,SL[1]]; c3=M1[g][:,SL[3]]
+            C={'c1':c1,'c3':c3}
+            for d,nm in ((2,'c2'),(4,'c4')):
+                v=M2[g][:,SL[d]].copy()
+                for m,cm in ((1,c1),(3,c3)): v-=cm@(TR[(d,m)]@kk).T
+                C[nm]=v
+            C['N']=M2[g][:,SL[2]]-c1@(TR[(2,1)]@kk).T       # what the author's N holds
+            C['kk']=kk; coef.append(C)
+        wt=(r*2*np.pi/n)**2; row=[r]
+        for nm in names:
+            d={'c1':1,'c3':3,'c2':2,'c4':4,'N':2}[nm]
+            x=np.array([coef[g][nm] for g in range(ng)]); y=x-(x@Q[d])@Q[d].T
+            a=np.einsum('gia,hia->gh',x,x); b=np.einsum('gia,hia->gh',y,y)
+            TOT[nm][...,0]+=wt*a; TOT[nm][...,1]+=wt*b; off=~np.eye(ng,dtype=bool)
+            row+= [a[off].mean(), b[off].mean()/a[off].mean()]
+        rows.append(row)
+        # <a v v'> : h-vector of H_ab = v_a v'_b - G_ab
+        hv=np.zeros((9,len(AL[2])))
+        for a_,b_ in it.product(range(3),range(3)):
+            T=np.outer(Gh[a_],Gh[3+b_]); T=(T+T.T)/2
+            for ia,al in enumerate(AL[2]):
+                nz=[d for d in range(6) if al[d]]
+                hv[3*a_+b_,ia]=math.sqrt(2)*T[nz[0],nz[0]] if len(nz)==1 else 2*T[nz[0],nz[1]]
+        P2=Q[2]@Q[2].T; P3=Q[3]@Q[3].T
+        true_vec=[]; full_miss=[]; auth_miss=[]
+        T224=np.array([[[triple(a,b,c) for c in AL[4]] for b in AL[2]] for a in AL[2]])
+        M0=Mgauss(R0,R0,r); Qg=Gh@(np.einsum('ab,ibc,cd->iad',np.linalg.inv(G),M0,np.linalg.inv(G))/2)@Gh
+        cg=np.zeros((3,len(AL[2])))
+        for ia,al in enumerate(AL[2]):
+            nz=[d for d in range(6) if al[d]]
+            cg[:,ia]=math.sqrt(2)*Qg[:,nz[0],nz[0]] if len(nz)==1 else 2*Qg[:,nz[0],nz[1]]
+        K4=[]
+        for d in D:
+            h4=(d['Hm'][jf,2]+d['Hm'][jf,0]-2*d['Hm'][jf,1])[SL[4]]/(2*EPS**2); K4.append(T224@h4)
+        for g in range(ng):
+            C=coef[g]; kk=C['kk']; K23=TR[(2,3)]@kk
+            k4a=C['N']+C['c1']@(TR[(2,1)]@kk).T+cg@np.mean([K4[h] for h in range(ng) if h!=g],0).T
+            tv=k4a@hv.T
+            fm=(C['N']-(C['c3']@P3)@K23.T); fm=(fm-fm@P2)@hv.T
+            am=(C['N']-C['N']@P2)@hv.T
+            true_vec.append(tv); full_miss.append(fm); auth_miss.append(am)
+        for s_,vec in enumerate((true_vec,full_miss,auth_miss)):
+            v=np.array(vec); MISS[...,s_]+=wt*np.einsum('gia,hia->gh',v,v)
+    off=~np.eye(ng,dtype=bool)
+    def jk(T,p,q):
+        f=lambda T_: T_[~np.eye(len(T_),dtype=bool)].mean(0)
+        v=[]
+        for o in range(ng):
+            i=[h for h in range(ng) if h!=o]; m=f(T[np.ix_(i,i)]); v.append(m[p]/m[q])
+        m=f(T); v=np.array(v); return m[p]/m[q], math.sqrt((ng-1)/ng*((v-v.mean())**2).sum())
+    print(f"spectrum {sp}, {ng} groups, separations {RS}, weight r^2")
+    for nm,lab in (('c1','order t   degree 1'),('c3','order t   degree 3 (cubic)'),('c2','order t^2 degree 2 (true quadratic)'),('c4','order t^2 degree 4 (quartic)'),('N','author-type N = <XH2> - l.<VVV>')):
+        s,se=jk(TOT[nm],1,0); m=TOT[nm][off].mean(0)
+        print(f"  {lab:38s} mean square {m[0]:.4g}   share that is no sum {s:.3f} +- {se:.3f}")
+    s,se=jk(MISS,1,0); print(f"  f^2, author's way (2G(1-P)N G)      = {jk(MISS,2,0)[0]:.3f} +- {jk(MISS,2,0)[1]:.3f}  f={math.sqrt(max(jk(MISS,2,0)[0],0)):.3f}")
+    print(f"  f^2, with S1's own additive cubic   = {s:.3f} +- {se:.3f}  f={math.sqrt(max(s,0)):.3f}")
+    print("  r:  [size, share] for c1 | c3 | c2 | c4 | N")
+    for row in rows: print("  ",row[0]," | ".join(f"{row[i]:.3g},{row[i+1]:.2f}" for i in range(1,11,2)))
+if __name__=='__main__':
+    if sys.argv[1]=='draw': draw(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5])
+    else: read(sys.argv[2:])

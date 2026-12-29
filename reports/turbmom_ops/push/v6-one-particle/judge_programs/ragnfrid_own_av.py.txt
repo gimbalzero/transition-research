@@ -1,0 +1,23 @@
+"""<a V> at order t (zero by isotropy in an unbounded fluid) from my own draws: group mean over its standard error, per entry."""
+import sys, numpy as np
+exec(open(sys.argv[1]).read().split("if __name__=='__main__':")[0])
+for sp in (1,2):
+    D=[np.load(f'own_{sp}_{g}.npz') for g in range(8)]; R0=Rten(spec(sp)); zs=[]; size=[]
+    T123=np.array([[[triple(a,b,c) for c in AL[3]] for b in AL[1]] for a in AL[2]])
+    for j,r in enumerate(RS):
+        G=gmat(R0,r); Gh,Wm=sqm(G); M0=Mgauss(R0,R0,r); Qg=Gh@(np.einsum('ab,ibc,cd->iad',np.linalg.inv(G),M0,np.linalg.inv(G))/2)@Gh
+        cg=np.zeros((3,21))
+        for ia,al in enumerate(AL[2]):
+            nz=[d for d in range(6) if al[d]]
+            cg[:,ia]=np.sqrt(2)*Qg[:,nz[0],nz[0]] if len(nz)==1 else 2*Qg[:,nz[0],nz[1]]
+        v=[]
+        for d in D:
+            c1=((symm(d['S'][j,2])-symm(d['S'][j,0]))/(2*EPS))[:,SL[1]]
+            k3=((d['Hm'][j,2]-d['Hm'][j,0])/(2*EPS))[SL[3]]
+            av=c1+cg@(T123@k3); v.append(av@sqm(G)[0][:,:] if False else av)
+        v=np.array(v)   # [group, i, whitened V component in AL[1] order]
+        m=v.mean(0); se=v.std(0,ddof=1)/8**.5
+        for i in (0,1):
+            for a in range(6):
+                if se[i,a]>1e-9: zs.append(abs(m[i,a])/se[i,a]); size.append(abs(m[i,a]))
+    z=np.array(zs); print(f"spectrum {sp}: entries {len(z)}, above 2: {(z>2).sum()}, above 3: {(z>3).sum()}, max {z.max():.2f}, mean square {np.mean(z**2):.2f}; largest |mean| {max(size):.4f}")

@@ -1,5 +1,13 @@
 # S1, "the rest knows a pair only as a sum": at second order from a Gaussian start (Tyra, 29 December 2026)
-**Status: `HINT`, screen, at an audit.** Lines: [lines_s1_t2.md](lines_s1_t2.md). Program `s1_t2.py.txt`, numbers `s1_t2.log.txt`; 8 groups of 24 draws a spectrum, a trial of 4 times 8 draws before (s = 0.807, spectrum 1). No flow stepped.
+**Status: NOT UPHELD** ([audit](../../../judge/v6_s1_screen_audit.md), its wordings bind). The program is right, my hand derivation isn't. *What holds:*
+> - "The committed screen gives no answer by its own lines: two controls missed for spectrum 2. An audit traced both to the controls."
+> - "N, the second moment of the non-Gaussian push at t^2 less its linear leakage, is about 0.8 no sum (r^2 weight; 0.6 to 0.8 under other weights). N is not the quadratic part of the push."
+> - Found by the judge, after the fact, by one hand: "From a Gaussian start, S1's pressure push is already wrong at order t: the cubic part of the true push is 0.72 to 0.88 no sum. S1 as written is not exact there."
+
+**First wrong step:** "the odd part at order t is linear, so S1 is first tested at t²". The average velocity at a third place holds t times a *quadratic* in V; times the linear part that makes a cubic push at order t, with v and v' together.
+**Withdrawn:** "S1 is out by the lines"; "four fifths of what the rest knows is joint"; "no better than the Gaussian rest alone" (that depends on the weight r², which nothing forces). The verdict stays "no answer".
+**Decision (Tyra).** I don't rerun S1 with new lines. It breaks the demand "right at first from a Gaussian start" for its push, by the judge's number, and no line of mine can test it blind any more. Set aside, not dead; what it lacks is in [joint_part.md](joint_part.md).
+*Below: the text as it stood before the audit.*
 
 | Spectrum | s: share of the quadratic push at t² that is no sum | f: part of <a v v'> S1 misses, over its non-Gaussian part | Controls |
 |---|---|---|---|

@@ -1,0 +1,25 @@
+"""Controls redone: (1) like with like, uncut draws (48^3, cut 21, mine) against the author's uncut formula;
+(2) spread of <aV> ratios in the author's draws."""
+import sys, glob, numpy as np
+src=open(sys.argv[1]).read(); exec(src.split("if __name__=='__main__' and sys.argv[1]=='draw'")[0])
+body="def tens"+src.split("def tens")[1].split("def block")[0]; exec(body)
+for sp in (1,2):
+    R0=tens(E0(sp)); w=np.full(k2.shape,2.); w[...,0]=1; sh=np.rint(q).astype(int); r00=R0[:,:,0,0,0]
+    Fv,G=Msym(R0,R0,99); dv=lambda T_: I(sum(1j*np.where(K[b]==n/2,0,K[b])*F(T_[b]) for b in range(3)))
+    T1=lambda f:2*dv(np.einsum('bjjxyz->bxyz',f)+np.einsum('jbjxyz->bxyz',f)); prs=T1(Fv)-2*dv(np.einsum('jbjxyz->bxyz',G))
+    A1=np.einsum('cb,jjxyz->cbxyz',r00,R0)+2*np.einsum('cj,bjxyz->cbxyz',r00,R0); A2=np.einsum('cb,xyz->cbxyz',r00@r00,np.ones((n,)*3))+np.einsum('bcxyz,jjxyz->cbxyz',R0,R0)+np.einsum('bjxyz,jcxyz->cbxyz',R0,R0)
+    ex=2*dv(np.array([dv((A1-A2)[:,b]) for b in range(3)]))+prs; s=np.bincount(sh.ravel(),(w*F(ex).real/n**3).ravel(),40)[:40]
+    E=[2*np.load(f)['E2'] for f in sorted(glob.glob(sys.argv[2]+f'/own_{sp}_?.npz.e2.npz'))]
+    got=np.mean(E,0); se=np.std(E,0,ddof=1)/len(E)**.5
+    print(f"spectrum {sp}: uncut draws vs uncut formula, rel rms miss sizes 1-10: {np.linalg.norm((got-s)[1:11])/np.linalg.norm(s[1:11]):.4f}")
+    print("   miss in se:", " ".join(f"{i}:{(got[i]-s[i])/se[i]:+.1f}" for i in range(1,11)))
+for tag in 'ab':
+    D=[np.load(f'{sys.argv[3]}/{tag}{g}.npz') for g in range(1,9)]
+    exec("def sym"+src.split("def sym")[1].split("def un")[0])
+    z=[]
+    for j in range(12):
+        m=np.mean([sym(d['aV'][j],0) for d in D],0); e=np.std([sym(d['aV'][j],0) for d in D],0,ddof=1)/8**.5
+        for i in range(3):
+            for a in range(6):
+                if e[i,a]>0 and i<2: z.append(abs(m[i,a])/e[i,a])
+    z=np.array(z); print(tag, f"distinct entries {len(z)}: number above 2: {(z>2).sum()}, above 3: {(z>3).sum()}, max {z.max():.2f}, mean square {np.mean(z**2):.2f} (t with 7 dof: 1.4)")

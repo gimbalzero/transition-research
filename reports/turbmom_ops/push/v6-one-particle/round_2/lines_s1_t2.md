@@ -16,3 +16,5 @@
 | between | named fault, can't tell; the per-separation table is the finding |
 
 **Seen before:** in C1 70 to 78% of the *Gaussian* push was no sum; S1 takes that part exactly, so it isn't this s. **Choices nothing forces:** spectra, range and weight of r, 0.5 and 0.1. **Can't show:** later times, settled flow, viscosity, walls.
+
+**After the audit:** the hand part above is wrong where it says that S1 is first tested at t² ([result_s1.md](result_s1.md)). The lines are kept as they were.
