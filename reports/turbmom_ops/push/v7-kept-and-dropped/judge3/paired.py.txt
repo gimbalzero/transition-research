@@ -1,0 +1,16 @@
+# Judge Hrefna. Run from this folder, with checks.py beside it: python3 paired.py
+# per net: the author's B errors (large and main logs) against equal energies and the pair closure with memory
+import numpy as np
+from checks import diajob
+D = "../"
+B = {}
+for fn in ("givenfives.log.txt", "givenfives_large.log.txt"):
+    for l in open(D+fn):
+        p = l.split("|")
+        if len(p) == 6 and p[0].split()[0].isdigit():
+            N, s = map(int, p[0].split()); q = p[2].split(); B[N, s] = (float(q[2]), float(q[3]))
+for N, n in ((6,24),(9,12),(12,8),(15,8)):
+    r = [diajob((N, s, .05)) for s in range(n)]
+    for i, t in enumerate((2, 4)):
+        b = np.array([B[N, x[1]][i] for x in r]); d = np.array([x[2][i] for x in r]); e = np.array([x[3][i] for x in r])
+        print(f"N={N} t={t}: median B {np.median(b):.3f} pair closure {np.median(d):.3f} equal {np.median(e):.3f} | B worse than equal energies on {(b>e).sum()} of {n}; B worse than pair closure on {(b>d).sum()} of {n}", flush=True)

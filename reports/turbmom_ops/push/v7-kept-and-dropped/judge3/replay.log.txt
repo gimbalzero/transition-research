@@ -1,0 +1,11 @@
+# replays of the author's programs at 2bf5a34
+givenfives.log.txt: identical
+givenfives_large.log.txt: identical
+givenfives_half.log.txt: identical
+bareguess.log.txt: identical
+givenfives.py check (other way of forming the averages):
+N seed | per set: time of first negative energy (99 = none), rms error t=2, t=4 | how far energies moved by t=2, 4
+6 0 | A  1.9 1.308 inf | B 99.0 0.014 0.056 | C 99.0 0.000 0.000 | D  2.0 1.430 inf | 0.906 0.986
+9 0 | A  4.5 0.393 1.009 | B 99.0 0.087 0.115 | C 99.0 0.000 0.000 | D  5.2 0.334 0.732 | 1.184 1.304
+N=6 nets 1: A negative 1, median error 1.308 inf ; B negative 0, median error 0.014 0.056 ; C negative 0, median error 0.000 0.000 ; D negative 1, median error 1.430 inf
+N=9 nets 1: A negative 1, median error 0.393 1.009 ; B negative 0, median error 0.087 0.115 ; C negative 0, median error 0.000 0.000 ; D negative 1, median error 0.334 0.732

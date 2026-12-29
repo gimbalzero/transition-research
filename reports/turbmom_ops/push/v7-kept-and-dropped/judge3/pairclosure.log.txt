@@ -1,0 +1,19 @@
+# python3 checks.py dia .05, then .025; then python3 paired.py
+N=6 nets 24: pair closure with memory, median err t=2,4: 0.108 0.057; equal energies 0.189 0.071; beats equal energies on 23, 22 nets; lowest energy 0.068; mean energy drift 7.8e-16
+N=9 nets 12: pair closure with memory, median err t=2,4: 0.071 0.033; equal energies 0.138 0.036; beats equal energies on 12, 11 nets; lowest energy 0.069; mean energy drift 4.4e-16
+N=12 nets 8: pair closure with memory, median err t=2,4: 0.135 0.023; equal energies 0.158 0.024; beats equal energies on 8, 8 nets; lowest energy 0.050; mean energy drift 6.7e-16
+N=15 nets 8: pair closure with memory, median err t=2,4: 0.066 0.014; equal energies 0.085 0.014; beats equal energies on 7, 6 nets; lowest energy 0.048; mean energy drift 6.7e-16
+
+N=6 nets 24: pair closure with memory, median err t=2,4: 0.108 0.057; equal energies 0.189 0.071; beats equal energies on 23, 22 nets; lowest energy 0.068; mean energy drift 6.7e-16
+N=9 nets 12: pair closure with memory, median err t=2,4: 0.071 0.033; equal energies 0.138 0.036; beats equal energies on 12, 11 nets; lowest energy 0.069; mean energy drift 8.9e-16
+N=12 nets 8: pair closure with memory, median err t=2,4: 0.135 0.023; equal energies 0.158 0.024; beats equal energies on 8, 8 nets; lowest energy 0.050; mean energy drift 6.7e-16
+N=15 nets 8: pair closure with memory, median err t=2,4: 0.066 0.014; equal energies 0.085 0.014; beats equal energies on 7, 6 nets; lowest energy 0.048; mean energy drift 6.7e-16
+
+N=6 t=2: median B 0.013 pair closure 0.108 equal 0.189 | B worse than equal energies on 0 of 24; B worse than pair closure on 0 of 24
+N=6 t=4: median B 0.030 pair closure 0.057 equal 0.071 | B worse than equal energies on 6 of 24; B worse than pair closure on 7 of 24
+N=9 t=2: median B 0.058 pair closure 0.071 equal 0.138 | B worse than equal energies on 1 of 12; B worse than pair closure on 3 of 12
+N=9 t=4: median B 0.065 pair closure 0.033 equal 0.036 | B worse than equal energies on 10 of 12; B worse than pair closure on 10 of 12
+N=12 t=2: median B 0.174 pair closure 0.135 equal 0.158 | B worse than equal energies on 3 of 8; B worse than pair closure on 7 of 8
+N=12 t=4: median B 0.169 pair closure 0.023 equal 0.024 | B worse than equal energies on 8 of 8; B worse than pair closure on 8 of 8
+N=15 t=2: median B 0.190 pair closure 0.066 equal 0.085 | B worse than equal energies on 8 of 8; B worse than pair closure on 8 of 8
+N=15 t=4: median B 0.200 pair closure 0.014 equal 0.014 | B worse than equal energies on 8 of 8; B worse than pair closure on 8 of 8

@@ -1,0 +1,29 @@
+# python3 checks.py trio ; python3 checks.py net  (net at t=2: dR/dE near singular, large numbers there say only that)
+one trio t=0.05: left [-0.053 -0.106 -0.028]  right [-0.154 -0.078  0.043]  left-right [ 0.101 -0.028 -0.07 ]  2 t A E1E2E3 [ 0.1  -0.03 -0.07]
+one trio t=0.1: left [-0.104 -0.206 -0.055]  right [-0.305 -0.148  0.086]  left-right [ 0.202 -0.058 -0.141]  2 t A E1E2E3 [ 0.2  -0.06 -0.14]
+one trio t=0.5: left [-0.23  -0.183 -0.173]  right [-1.284  0.141  0.568]  left-right [ 1.055 -0.324 -0.741]  2 t A E1E2E3 [ 1.  -0.3 -0.7]
+one trio t=1.0: left [-0.04   0.241 -0.027]  right [-1.984  0.821  1.335]  left-right [ 1.944 -0.58  -1.363]  2 t A E1E2E3 [ 2.  -0.6 -1.4]
+N=6 net 0 t=0.5 members: rms left 0.694  rms (left-right) 0.757
+N=6 net 0 t=0.5 onlookers: rms left 0.111  rms (left-right) 0.205
+N=6 net 0 t=1.0 members: rms left 0.469  rms (left-right) 0.966
+N=6 net 0 t=1.0 onlookers: rms left 0.152  rms (left-right) 0.616
+N=6 net 0 t=2.0 members: rms left 0.202  rms (left-right) 0.820
+N=6 net 0 t=2.0 onlookers: rms left 0.080  rms (left-right) 0.823
+N=6 net 1 t=0.5 members: rms left 0.305  rms (left-right) 0.238
+N=6 net 1 t=0.5 onlookers: rms left 0.040  rms (left-right) 0.079
+N=6 net 1 t=1.0 members: rms left 0.192  rms (left-right) 0.237
+N=6 net 1 t=1.0 onlookers: rms left 0.052  rms (left-right) 0.144
+N=6 net 1 t=2.0 members: rms left 0.288  rms (left-right) 12.279
+N=6 net 1 t=2.0 onlookers: rms left 0.054  rms (left-right) 10.932
+N=6 net 2 t=0.5 members: rms left 0.336  rms (left-right) 0.332
+N=6 net 2 t=0.5 onlookers: rms left 0.041  rms (left-right) 0.055
+N=6 net 2 t=1.0 members: rms left 0.249  rms (left-right) 0.607
+N=6 net 2 t=1.0 onlookers: rms left 0.053  rms (left-right) 0.252
+N=6 net 2 t=2.0 members: rms left 0.095  rms (left-right) 1.853
+N=6 net 2 t=2.0 onlookers: rms left 0.036  rms (left-right) 2.401
+N=6 net 3 t=0.5 members: rms left 0.225  rms (left-right) 0.331
+N=6 net 3 t=0.5 onlookers: rms left 0.035  rms (left-right) 0.060
+N=6 net 3 t=1.0 members: rms left 0.206  rms (left-right) 0.828
+N=6 net 3 t=1.0 onlookers: rms left 0.041  rms (left-right) 0.665
+N=6 net 3 t=2.0 members: rms left 0.120  rms (left-right) 0.914
+N=6 net 3 t=2.0 onlookers: rms left 0.037  rms (left-right) 1.050
