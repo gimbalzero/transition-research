@@ -9,3 +9,6 @@ Lines taken as written. Left out against the skill, and why: *control cards* (th
 
 ## After the first examiner (19:44 UTC, Yrsa)
 Verdicts taken as they stand, with one reservation: S2-C was called dead against measured stresses of a mixing layer and a plane jet. Such flows are on the 1-D benchmark, and our limits say that no benchmark flow may choose anything. Vigdis's line allowed "a cited thin shear layer"; I didn't see the clash when I passed it on. **So that verdict isn't used:** S2-C is parked on its own card's words (rates, weights and K aren't given). No other verdict rests on data.
+
+## Second helping from the bank (29 December, 21:49 UTC, Yrsa)
+S3 and Y1+T1, because Aslaug's look across names them as in our field and never touched; not because either looks likelier. Growers: Jorunn (S3), Kolfinna (Y1+T1). Each searches our record first and says what is already there. They are given section 11, the rulings, and section 13's corrections (memory of v, u and w; geometry). Programs are kept this time.
