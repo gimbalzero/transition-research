@@ -1,0 +1,13 @@
+30 independent waves, 440 products, 82 closed trios, step 0.02
+s2=0 mean Theta 0.688 at age 0.64 | rms error: divide 0.0009, product 0.0393, mean guess 0.0461 | mean error +0.0000 -0.0334 | mean c 0.897, pair 0.792 | left out 0.00
+s2=0 mean Theta 0.488 at age 0.88 | rms error: divide 0.0014, product 0.0552, mean guess 0.0647 | mean error +0.0004 -0.0468 | mean c 0.812, pair 0.639 | left out 0.00
+s2=0 mean Theta 0.294 at age 1.14 | rms error: divide 0.0021, product 0.0607, mean guess 0.0708 | mean error +0.0011 -0.0507 | mean c 0.701, pair 0.465 | left out 0.00
+s2=0 energy error 7.3e-09
+s2=1 mean Theta 0.681 at age 0.28 | rms error: divide 0.0001, product 0.0067, mean guess 0.0547 | mean error -0.0003 -0.0020 | mean c 0.881, pair 0.775 | left out 0.00
+s2=1 mean Theta 0.468 at age 0.40 | rms error: divide 0.0010, product 0.0121, mean guess 0.0749 | mean error -0.0003 +0.0036 | mean c 0.774, pair 0.601 | left out 0.00
+s2=1 mean Theta 0.290 at age 0.52 | rms error: divide 0.0020, product 0.0192, mean guess 0.0759 | mean error -0.0004 +0.0119 | mean c 0.653, pair 0.432 | left out 0.00
+s2=1 energy error 8.7e-07
+s2=4 mean Theta 0.650 at age 0.16 | rms error: divide -0.0011, product 0.0081, mean guess 0.0715 | mean error -0.0002 +0.0046 | mean c 0.864, pair 0.749 | left out 0.00
+s2=4 mean Theta 0.456 at age 0.22 | rms error: divide -0.0010, product 0.0187, mean guess 0.0925 | mean error -0.0005 +0.0150 | mean c 0.761, pair 0.586 | left out 0.00
+s2=4 mean Theta 0.297 at age 0.28 | rms error: divide 0.0019, product 0.0295, mean guess 0.0939 | mean error -0.0012 +0.0260 | mean c 0.647, pair 0.432 | left out 0.00
+s2=4 energy error 1.1e-05

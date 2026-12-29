@@ -305,6 +305,24 @@ An inventor (Ingunn) is asked for candidates against this list; a different pers
 - **FAILS:** at .5, in any cell, (4) no nearer than the product, or off by more than .2. *Then* it is set aside.
 - Else OPEN. Checks: energy within 1e-3; half step in the cell s² = 4 moves errors by under .005.
 
+**Result (`dividing.log.txt`, `dividing_half.log.txt`): HOLDS by the lines.** Unjudged. 82 closed trios, none left out, energy within 1.1e-5; half step moves nothing in the fourth digit.
+
+| s² | mean Theta | error of (4) | error of c c c | mean guess |
+|---|---|---|---|---|
+| 0 | .69 / .49 / .29 | .001 / .001 / .002 | .039 / .055 / .061 | .046 / .065 / .071 |
+| 1 | .68 / .47 / .29 | < .001 / .001 / .002 | .007 / .012 / .019 | .055 / .075 / .076 |
+| 4 | .65 / .46 / .30 | .001 / .001 / .002 (at the noise) | .008 / .019 / .030 | .072 / .093 / .094 |
+
+**Why I don't trust it as a lead (by hand, after the result).**
+- *It has to be good at early ages.* The push on a trio is a sum over its legs, so to second order in the coupling only one leg or two legs at a time matter, and (4) has exactly those. Its first miss is of fourth order. The test never leaves Theta > .3.
+- *In a wide box it says nothing new.* Which second-order terms bring two legs (k, p) back to the *same* two waves? Only two: k and p merge into k + p and split again, or they swap. Each is one trio among n. So C_kp tends to c_k c_p as n grows, and (4) to the plain product. *A uniform ride is the exception, and it is one single wave, d = 0.*
+- An uneven ride moves (k, p) to (k-d, p+d): it sits between different pairs, where (4) doesn't look. Keep that, and a trio moves under the sum of its three pairs' laws less its three singles': a three-body problem with pair forces. That is form W of `push/riding-pairs/` with other pair laws, and its size between walls is out of reach (judged count there).
+
+**Check of the second point, lines before it** (`dividing.py.txt wide`): the same band of sizes on a net twice as fine (waves 16 <= |k|² <= 72 in new units, times as before by energy 1), s² = 0, 20000 draws a half. n grows about fourfold.
+- *Borne out* if at mean Theta = .5 the product's error has fallen from .055 to .028 or less. *Then* (4) for waves in place is set aside for wide flows, and no law for C_kp is written.
+- *Not borne out* if it is above .045. *Then* my count is wrong, and the law for C_kp is next.
+- Between: open.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)

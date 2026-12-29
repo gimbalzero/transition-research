@@ -1,0 +1,52 @@
+# Section 12 of page.md: memory of closed trios against C C C/(c c c) and against c c c, plane Euler flow on few waves.  usage: dividing.py [half|wide]
+import sys, numpy as np
+from multiprocessing import Pool
+wide = "wide" in sys.argv; R1, R2 = (16, 72) if wide else (1, 18); LO = 16 if wide else 4
+K = [(a, b) for a in range(-8, 9) for b in range(-8, 9) if R1 <= a*a+b*b <= R2]; H = [k for k in K if k > (0, 0)]      # half the waves; the rest are conjugates
+n = len(H); ix = {k: i for i, k in enumerate(H)}; ix.update({(-a, -b): i+n for i, (a, b) in enumerate(H)}); k2 = np.array([a*a+b*b for a, b in H])
+P, Q, T, W = [], [], [], []                                         # u_k: vorticity over |k|; each unordered pair p+q=k once
+for t, k in enumerate(H):
+    for p in K:
+        q = (k[0]-p[0], k[1]-p[1])
+        if q in ix and p < q:
+            c = (p[0]*q[1]-p[1]*q[0]); a, b = p[0]**2+p[1]**2, q[0]**2+q[1]**2
+            w = c*(b-a)/np.sqrt(a*b*k2[t])/(2 if wide else 1)      # wide: lengths doubled, same speeds
+            if w: P.append(ix[p]); Q.append(ix[q]); T.append(t); W.append(w)
+M = np.zeros((len(W), n)); M[range(len(W)), T] = W
+tri = [(ix[k], ix[p], ix[(-k[0]-p[0], -k[1]-p[1])]) for k in H for p in K if (-k[0]-p[0], -k[1]-p[1]) in ix]
+tri = np.array(sorted({tuple(sorted(t)) for t in tri if min(k2[i % n] for i in t) >= LO and len({i % n for i in t}) == 3}))
+con = {tuple(sorted((i+n) % (2*n) for i in t)) for t in map(tuple, tri)}; seen, keep = set(), []
+for t in map(tuple, tri):                                           # a trio and its mirror (conjugate) once
+    if tuple(sorted((i+n) % (2*n) for i in t)) not in seen: seen.add(t); keep.append(t)
+tri = np.array(keep); pairs = [(0, 1), (1, 2), (2, 0)]
+def job(arg):
+    s2, h, b, dt, every, ns = arg; B = 2500; r = np.random.default_rng([17, int(s2*10), h, b]); big = k2 >= LO
+    e = np.where(big, 1/(2*big.sum()), s2/(2*max(1, (~big).sum())))         # <|u_k|^2>, both conjugates counted: totals 1 and s2
+    u = (r.normal(size=(B, n))+1j*r.normal(size=(B, n)))*np.sqrt(e/2); full = lambda u: np.concatenate([u, u.conj()], 1)
+    def f(u): U = full(u); return (U[:, P]*U[:, Q]) @ M
+    U0 = full(u)[:, tri]; X0 = U0.prod(2); e0 = (abs(u)**2).sum(1); out = []
+    pr = lambda U: np.stack([U[:, :, i]*U[:, :, j] for i, j in pairs], 2); D0 = pr(U0)
+    for s in range(ns+1):
+        U = full(u)[:, tri]; out.append(np.concatenate([(U*U0.conj()).real.mean(0), (pr(U)*D0.conj()).real.mean(0), (U.prod(2)*X0.conj()).real.mean(0)[:, None]], 1))
+        for _ in range(every if s < ns else 0):
+            k1 = f(u); k2_ = f(u+dt/2*k1); k3 = f(u+dt/2*k2_); k4 = f(u+dt*k3); u = u+dt/6*(k1+2*k2_+2*k3+k4)
+    return s2, h, np.array(out), abs((abs(u)**2).sum(1)/e0-1).max()
+if __name__ == "__main__":
+    half = "half" in sys.argv; dt, every = (.01, 2) if half else (.02, 1); ns = 75; cells = (4,) if half else (0,) if wide else (0, 1, 4); nb = 8 if wide else 20
+    print(f"{n} independent waves, {len(W)} products, {len(tri)} closed trios, step {dt}")
+    acc = {}; err = {}
+    with Pool(4) as p:
+        for s2, h, o, e in p.imap_unordered(job, [(s, h, b, dt, every, ns) for s in cells for h in range(2) for b in range(nb)], 1):
+            acc[s2, h] = acc.get((s2, h), 0)+o/nb; err[s2] = max(err.get(s2, 0), e)
+    for s2 in cells:
+        A = [acc[s2, h]/acc[s2, h][:1] for h in range(2)]; mean = (A[0]+A[1]).mean(1)[:, 6]/2
+        for lev in (.7, .5, .3):
+            t = int(np.argmax(mean < lev)) if (mean < lev).any() else None
+            if t is None: print(f"s2={s2} level {lev}: not reached"); continue
+            ok = (abs((A[0][t, :, :3]+A[1][t, :, :3])/2) >= .1).all(1); E = []
+            for a in A:
+                c, C, th = a[t, :, :3].prod(1), a[t, :, 3:6].prod(1), a[t, :, 6]; E.append((th-C/c, th-c, th-th[ok].mean()))
+            v = [np.sign(m)*np.sqrt(abs(m)) for m in ((x[ok]*y[ok]).mean() for x, y in zip(*E))]; bias = [np.mean([e[j][ok].mean() for e in E]) for j in (0, 1)]
+            cc = (A[0][t]+A[1][t])/2
+            print(f"s2={s2} mean Theta {mean[t]:.3f} at age {t*dt*every:.2f} | rms error: divide {v[0]:.4f}, product {v[1]:.4f}, mean guess {v[2]:.4f} | mean error {bias[0]:+.4f} {bias[1]:+.4f} | mean c {cc[:, :3].mean():.3f}, pair {cc[:, 3:6].mean():.3f} | left out {(~ok).mean():.2f}")
+        print(f"s2={s2} energy error {err[s2]:.1e}")
