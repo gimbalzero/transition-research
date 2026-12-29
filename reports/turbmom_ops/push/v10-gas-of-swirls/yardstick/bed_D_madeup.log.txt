@@ -1,0 +1,24 @@
+== made-up files, spoiled: none
+V = 1, t = .8 1.2, per cent: H 0.000 0.000 | G 0.000 0.000   passed
+V = 3, t = .8 1.2, per cent: H 0.000 0.000 | G 0.000 0.000   passed
+V = 1: J 0.961 0.961 | e 0.961 0.961
+V = 3: J 0.699 0.699 | e 0.699 0.699
+hash of the values rounded to 5 places: 936b0b9b1faa31a4ae84bfc11342e2f8333af78a2a9a5451a7cc56ea9ee53d3e
+exit 0
+written; V = 3 in it: True
+== made-up files, spoiled: H1
+V = 1, t = .8 1.2, per cent: H 6.542 6.542 | G 0.000 0.000   NOT PASSED (line .5)
+V = 3, t = .8 1.2, per cent: H 0.000 0.000 | G 0.000 0.000   passed
+A check at V = 1 has failed: no values written, no hash
+exit 1
+nothing written
+== made-up files, spoiled: G3f
+V = 1, t = .8 1.2, per cent: H 0.000 0.000 | G 0.000 0.000   passed
+V = 3, t = .8 1.2, per cent: H 0.000 0.000 | G 6.542 6.542   NOT PASSED (line .5)
+V = 1: J 0.961 0.961 | e 0.961 0.961
+hash of the values rounded to 5 places: cdee27ece45453c7ee186d32e12dd3f60c7d4ded5f86ade0bc626a6b20c779b9
+exit 0
+written; V = 3 in it: False
+== a run of another step under a draw's name
+AssertionError: D40002_V1
+nothing written

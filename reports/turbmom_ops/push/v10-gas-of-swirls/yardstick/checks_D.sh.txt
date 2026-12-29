@@ -1,0 +1,12 @@
+# The table of checks in plan_D.md (seed 99001, small boxes): bash checks_D.sh.txt FOLDER   (flow_D.py.txt as flowD.py, flow_C2.py.txt as flowC2.py there). Prints relative changes only. About 1 core hour.
+cd "$1" || exit 1; export OMP_NUM_THREADS=1
+printf '%s\n' "0 c0 84 .5 .02 0 0" "0 c0f 128 .5 .02 0 0" "1 c1 84 .5 .02 0 0" "1 c1h 84 .5 .01 0 0" "3 c3 168 .25 .01 0 0" "3 c3h 168 .25 .005 0 0" "3 c3f 256 .25 .01 0 0" "1 r0 84 .5 .01 5000 0" "1 r2 84 .5 .01 5000 2" |
+  xargs -P 3 -L 1 sh -c '[ -e $2.npz ] || python3 flowD.py 99001 $1 $2.npz $3 $4 $5 1.2 1 $6 $7' _
+python3 - <<'P'
+import numpy as np; import flowC2; from flowC2 import Box
+L = lambda f: np.load(f + ".npz")
+def B(f): z = L(f); k = np.sqrt(np.arange(z["E"].shape[1]))*float(z["q"]); T = [int(round(t/float(z["dt"]))) for t in (.4, .8, 1.2)]; return np.array([[z["E"][t][(k >= a) & (k < b)].sum() for t in T] for a, b in ((1.5, 4), (4, 7), (7, 10), (1.5, 10))])
+for n, a, b in (("step .02/.01, V 1, 4 pi", "c1", "c1h"), ("step .01/.005, V 3, 8 pi", "c3", "c3h"), ("cut 14/21, V 0, 4 pi", "c0", "c0f"), ("cut 14/21, V 3, 8 pi", "c3", "c3f")): print(n, "| worst of t = .4 .8 1.2, per cent, bands 1.5-4 4-7 7-10 1.5-10:", " ".join("%.3f" % x for x in 100*np.abs(B(a)/B(b) - 1).max(1)))
+r = lambda k: np.abs(L("r2")[k] - L("r0")[k]).max()/np.abs(L("r0")[k]).max(); print("uniform ride of 2, largest relative change: E %.0e | small part on paths %.0e | small part at a fixed place %.2f" % (r("E"), r("path_small"), r("place_small")))
+flowC2.T = .4; b = Box(84, .5); E = b.go(b.start(99001), 0., True, .02, 0., 0, b.rings)[2]; e = L("c0")["E"][:21]; n = min(e.shape[1], E.shape[1]); print("against flow C's program to t = .4 (flow D's in single precision): %.0e" % (np.abs(e[:, :n] - E[:, :n]).max()/E.max()))
+P

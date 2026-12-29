@@ -63,3 +63,10 @@ Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-
 - Without large swirls it equals flow C's program to 1e-15. Single against double precision: 2e-7.
 - *Ride:* a uniform velocity of 2 added by hand changes E by 1e-7 and the small swirls' memory on paths by 3e-5, while their memory at a fixed place changes by 27%.
 **What I have seen:** the pilot (one draw, box 4 pi, V = 1 and 3) and these checks hold runs with large swirls in smaller boxes. So I know roughly what they do there. The lines aren't mine, and nobody has been told.
+
+## Second gate (Hildreth, `judge/v3_exam_22_gate_2.md` on claude/v3-motion): cleared with conditions, up to 15 core hours in all
+- *Met:* `bed_D.py.txt` writes no values and no hash if a check at V = 1 fails, and leaves V = 3 out if its own fails. Files carry grid and step in their names and inside, so a run at an old step or cut is refused. Shown on made-up files: `madeup_D.py.txt`, `bed_D_madeup.log.txt`. Ealhswith's `score.py` reads the output.
+- *While it runs:* the hash of every finished run is pushed, unopened (`HASHES.txt` of the run).
+- *If G fails at V = 1:* stop; a finer cut is out of reach in 12 pi. *If H fails:* all draws again at half the step, and the cost back to the judge.
+- **The start waits for Ealhswith's word:** second code, the closures' own checks, their answers pushed.
+- The table of checks above now has its script, `checks_D.sh.txt`; it is being made again from it for a log (trial seed, small boxes, not part of the exam).

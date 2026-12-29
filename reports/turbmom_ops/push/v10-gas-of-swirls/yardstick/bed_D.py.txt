@@ -9,8 +9,11 @@ def bands(z, lo, hi):                                         # energy of lo <= 
 def at(z, lo=1.5, hi=10.): e = bands(z, lo, hi); return np.array([e[int(round(t/float(z["dt"])))] for t in TS])
 def ratio(B, N):                                              # B, N: draws x times
     n = len(B); i = np.arange(n); r = B.sum(0)/N.sum(0); l = np.array([B[i != j].sum(0)/N[i != j].sum(0) for j in i]); return r, np.sqrt((n - 1)/n*((l - l.mean(0))**2).sum(0))/r
+RUN = dict(H0=(256, .01), H1=(256, .01), H3=(256, .005), G0c=(85, .02), G0f=(128, .02), G1c=(85, .02), G1f=(128, .02), G8c=(170, .01), G8f=(256, .01), G3c=(170, .01), G3f=(256, .01)); DRAW = {0: (256, .02), 1: (256, .02), 3: (256, .01)}
+def load(D, f):                                               # name_N_step: a run made at another step or cut has another name, and what is inside must agree
+    N, dt = RUN[f] if f in RUN else DRAW[int(f[-1])]; z = np.load("%s/%s_%d_%g.npz" % (D, f, N, dt)); assert int(z["N"]) == N and abs(float(z["dt"]) - dt) < 1e-12, f; return z
 def checks(D):
-    L = lambda f: at(np.load(D + "/" + f + ".npz")); H, G = {}, {}
+    L = lambda f: at(load(D, f)); H, G = {}, {}
     H[1] = np.abs(L("D40001_V1")/L("D40001_V0")/(L("H1")/L("H0")) - 1); H[3] = np.abs(L("D40001_V3")/L("D40001_V0")/(L("H3")/L("H0")) - 1)
     G[1] = np.abs(L("G1c")/L("G0c")/(L("G1f")/L("G0f")) - 1); G[3] = np.abs(L("G3c")/L("G8c")/(L("G3f")/L("G8f")) - 1); return H, G
 if __name__ == "__main__" and sys.argv[1] == "test":
@@ -19,12 +22,14 @@ if __name__ == "__main__" and sys.argv[1] == "test":
 elif __name__ == "__main__":
     H, G = checks(sys.argv[2]); ok = {V: (H[V] <= .005).all() and (G[V] <= .005).all() for V in H}
     for V in (1, 3): print("V = %d, t = .8 1.2, per cent: H %s | G %s   %s" % (V, pc(H[V]), pc(G[V]), "passed" if ok[V] else "NOT PASSED (line .5)"))
+    if sys.argv[1] == "bed" and not ok[1]: sys.exit("A check at V = 1 has failed: no values written, no hash")
     if sys.argv[1] == "bed":
-        Z = {V: [np.load(sys.argv[2] + "/D%d_V%d.npz" % (s, V)) for s in SEEDS] for V in (0, 1, 3)}; out = dict(times=list(TS))
-        for V in (1, 3):
+        show = (1, 3) if ok[3] else (1,)                      # V = 3 isn't shown if its own check fails
+        Z = {V: [load(sys.argv[2], "D%d_V%d" % (s, V)) for s in SEEDS] for V in (0,) + show}; out = dict(times=list(TS))
+        for V in show:
             r, J = ratio(np.array([at(z) for z in Z[V]]), np.array([at(z) for z in Z[0]])); e = np.sqrt(J**2 + H[V]**2 + G[V]**2); print("V = %d: J %s | e %s" % (V, pc(J), pc(e))); out["rho_V%d" % V], out["e_V%d" % V] = rnd(r), rnd(e)
         m = lambda V, f: np.mean([f(z)[::1 if V < 3 else 2] for z in Z[V]], 0)
-        for V in (0, 1, 3):
+        for V in (0,) + show:
             out["t"] = rnd(np.arange(61)*.02)
             for lo, hi in ((1/6, 1/3), (1/3, 1.5), (1.5, 4.), (4., 7.), (7., 10.), (1.5, 10.)): out["E_%.2f_%.2f_V%d" % (lo, hi, V)] = rnd(m(V, lambda z: bands(z, lo, hi)))
             for k in ("path", "path_small", "path_mixed", "place", "place_small"): x = np.array([z[k][::1 if V < 3 else 2] for z in Z[V]]); out[k + "_V%d" % V], out[k + "_se_V%d" % V] = rnd(x.mean(0)), rnd(x.std(0, ddof=1)/6**.5)
