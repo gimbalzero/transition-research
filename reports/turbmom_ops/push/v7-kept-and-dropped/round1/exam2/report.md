@@ -1,6 +1,6 @@
 EXAMINER REPORT  round=v7-1  part=2  commit=a62edb7  (Oddlaug)
 
-STATUS 19:09 UTC: control done and passed; no sea read yet. Expected end about 20:45 UTC. Odd: the trio counter check cannot be read (below).
+STATUS 19:30 UTC: grid running (W 10 and 18 moved to step .0125 after blow-ups at .025). Expected end about 20:45 UTC. Odd: noise in the seas is 5 to 14 times the .03 line.
 
 ## Set-up choices, written before any sea is read (not fixed by lines.md)
 - Start times of all prods: uniform on [-4,-.5] on a .05 grid, so a held operator ends by 0. Future times .25, .5, ..., 5. Overlapping operators add.
@@ -15,6 +15,9 @@ STATUS 19:09 UTC: control done and passed; no sea read yet. Expected end about 2
 - Each output scaled by its rms over (H1+H2)/2. Noise n and agreement |H1-H2|/|H2| as fractions of |H2|. "r3 swapped" = halves exchanged.
 - Band claim: the sea cut to the r3 waves of largest energy (their couplings, forcing and prods only; same noise), error against the full run; also half as many waves.
 - Kernel: C, 32-bit, Heun; noise drawn per block of 16 draws and shared by the prodded and unprodded runs.
+
+## Added after the first pilot sea cells (R N=8, 32; W 20), before the grid
+- W seas at 36 and 60 unknowns run at .0125 (all three 60-unknown seeds tried at .025 blew up). W seas run at Heun step .025, not .05: at .05 a few draws blow up to NaN under the held operators (20 real, seed 0). Half-step check on W 20 is at .0125. R stays at .05, checked at .025.
 
 ## Positive control (read first): PASSES
 Exact formula, checked by Heun steps (.001) of the same prods: difference under 4e-4, same r3. n = 0 (noise cancels).

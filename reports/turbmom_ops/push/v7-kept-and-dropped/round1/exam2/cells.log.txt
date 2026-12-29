@@ -1,0 +1,8 @@
+(a W cell at step .025 blew up to NaN: LinAlgError in the count)
+{"r3": 48, "r10": 48, "e0": 0.981, "n": 0.1935, "agree": 0.2736, "r3swap": 48, "family": "R", "N": 32, "seed": 0, "dt": 0.05, "horizon": 5.0, "ndraw": 10000, "energy_per_swirl": [[0.9885917901992798, 0.9917894601821899], [0.9881287217140198, 0.994313657283783]], "seconds": 531}
+{"r3": 48, "r10": 48, "e0": 0.973, "n": 0.232, "agree": 0.3282, "r3swap": 48, "family": "R", "N": 32, "seed": 2, "dt": 0.05, "horizon": 5.0, "ndraw": 10000, "energy_per_swirl": [[0.9954401254653931, 0.9934068322181702], [0.9878636598587036, 0.9897840619087219]], "seconds": 553}
+{"r3": 48, "r10": 48, "e0": 0.983, "n": 0.1843, "agree": 0.2606, "r3swap": 48, "family": "R", "N": 32, "seed": 1, "dt": 0.05, "horizon": 5.0, "ndraw": 10000, "energy_per_swirl": [[0.9912562370300293, 0.9932954907417297], [0.9906714558601379, 0.9927542805671692]], "seconds": 561}
+(a W cell at step .025 blew up to NaN: LinAlgError in the count)
+(a W cell at step .025 blew up to NaN: LinAlgError in the count)
+(a W cell at step .025 blew up to NaN: LinAlgError in the count)
+(a W cell at step .025 blew up to NaN: LinAlgError in the count)
