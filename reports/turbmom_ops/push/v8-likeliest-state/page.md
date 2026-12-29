@@ -38,6 +38,7 @@
 | **P3** histories against spreading | rate of new history | growth of small volumes | motion exact and steady | exactly, where the theorems hold | nothing; ties with stable laminar flow |
 | **T1** least misfit | - | - | trial family | yes, relaxing only | weight, family, equilibrium |
 | **T2** least misfit, weight from molecular agitation | histories | exact motion + agitation | Gaussian trial histories | no (4.4) | family |
+| **T3** least information lost along a path | histories | exact motion + agitation | trial family | half the exact loss (4.8) | family |
 | **M** most entropy made | - | - | mean balance | - | a hypothesis, not derived |
 | **K** few followed, likeliest push from the rest | the push | plain | symmetry between alike swirls | yes | which symmetries, how many followed |
 
@@ -63,6 +64,16 @@ If all laws together admit only p*, p_n goes to p* whatever r. *So the reference
     sum_i nu_i theta <(d ln p/du_i)²> = sum_i nu_i        (from <L ln p> = 0)
 
 A Gaussian with each energy R_i > theta gives sum nu_i theta/R_i < sum nu_i: *no uncorrelated Gaussian of living swirls can be settled.* The true density must be far thinner than thermal in some directions. *What I take from it:* this is the one law a list of averages can't hold, since it contains p itself. As an extra condition it seems to cost nothing (fine ripples of tiny height supply it; by hand, not shown), so it rules states out but picks none.
+
+**4.8 The weight that agitation forces, worked out: out by a factor of two** (HINT, after the judges' commit, not with them). The information by which a trial path of densities p(t) departs from the exact motion with agitation is, at least,
+
+    I = 1/4 ∫ dt || dp/dt - L^+ p ||²,     norm: inverse of -div(p D grad)
+
+so a misfit that agitation wipes out at rate n is priced 1/n, not at a weight W. *Nothing is chosen but the family.* Test: a swirl with own loss nu, turned at strength c by a disturber that forgets at rate n >> c, nu. Family: the swirl's average l only. Then I = 1/4 ∫ [(l' + nu l)²/nu + c² l²/n] dt, whose least path decays at
+
+    sqrt(nu² + nu c²/n) = nu + c²/(2n) - ...     exact: nu + c²/n
+
+Half the exact extra loss at weak exchange, and far too little at strong. With the swirl's own *full* loss as its price the answer is exact (g² = g c²/n), but that is a guess put in, and it is the pair closure again. *What broke:* "a forced weight mends least misfit". A family that also follows the pair (swirl x disturber) is exact here; that is a ladder of families, with its own error measured by I, and I grows like 1/theta for walls, so it says nothing there.
 
 ## 5. The pattern
 The strength of swirl on swirl must sit in the conditions or in the reference. In finitely many conditions: the reference fills the gap. In the reference: we have the exact motion, or somebody else's closure as reference. *Not a proof.* What would break it: a finite list of laws after which two honest references agree. That can be tested on three variables, cheaply.
