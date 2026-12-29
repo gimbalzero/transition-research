@@ -1430,3 +1430,10 @@ each is quoted from a compilation that was read.
 | KeefeMoinKim1992 | Keefe, L., Moin, P. & Kim, J. (1992). The dimension of attractors underlying periodic turbulent Poiseuille flow. J. Fluid Mech. 242, 1-29 | doi? (Cambridge page) | push/v9-chances-in-motion (cost count only); abstract only | wanted |
 | BereraClark2019 | Berera, A. & Clark, D. (2019). Information production in homogeneous isotropic turbulence | https://arxiv.org/abs/1909.03525 | push/v9-chances-in-motion (cost count only); abstract only | open |
 | RodgersVenturi2024 | Rodgers, A. & Venturi, D. (2024). Tensor approximation of functional differential equations | https://arxiv.org/abs/2403.04946 | push/v9-chances-in-motion; search summary only | open |
+| Montgomery1976 | Montgomery, D. (1976). A BBGKY framework for fluid turbulence. Phys. Fluids 19, 802 | https://doi.org/10.1063/1.861545 | push/v9-chances-in-motion prior art; abstract only | wanted |
+| Cho2016 | Cho, H., Venturi, D. & Karniadakis, G. E. (2016). J. Comput. Phys. 305, 817 | https://www.cfm.brown.edu/faculty/gk/PUBS/documents/Cho_JCP_Numerical.pdf | push/v9-chances-in-motion prior art; read in full | open |
+| Singer2004 | Singer, A. (2004). J. Chem. Phys. 121, 3657 | https://web.math.princeton.edu/~amits/publications/JCP121.pdf | push/v9-chances-in-motion prior art; read in full | open |
+| Morillo2013 | Morillo, M., Gómez-Ordóñez, J. & Casado, J. M. (2013) | https://arxiv.org/abs/1307.0543 | push/v9-chances-in-motion prior art; read in full | open |
+| Kuehn2015 | Kuehn, C. (2015). Moment closure: a brief review | https://arxiv.org/abs/1505.02190 | push/v9-chances-in-motion prior art; pp. 1-9 | open |
+| ErIu2011 | Er, G.-K. & Iu, V. P. (2011). Commun. Comput. Phys. | https://global-sci.org/intro/article_detail/cicp/7482.html | push/v9-chances-in-motion prior art; search summary only | wanted |
+| Kuo2010 | Kuo, F. Y., Sloan, I. H., Wasilkowski, G. W. & Woźniakowski, H. (2010). Math. Comp. 79, 953 | https://www.ams.org/journals/mcom/2010-79-270/S0025-5718-09-02319-9 | push/v9-chances-in-motion prior art; abstract only | wanted |
