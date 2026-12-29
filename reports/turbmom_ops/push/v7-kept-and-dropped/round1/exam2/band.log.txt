@@ -1,0 +1,2 @@
+{"family": "Wband", "N": 60, "seed": 0, "waves": 17, "of": 30, "error": 0.671, "noise_cut": 0.08, "full_draws": 30000}
+{"family": "Wband", "N": 60, "seed": 0, "waves": 24, "of": 30, "error": 0.38, "noise_cut": 0.088, "full_draws": 30000}
