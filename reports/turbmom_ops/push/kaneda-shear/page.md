@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 18:05 UTC).** *Question now:* is there an affordable flow in shear where the net's edge takes under 10% of the energy, so that a run of the form there would mean something? (exact draws only; lines.md, R4). *Judged:* section 2 sound with limits, section 3 upheld with limits (Aldona); 3c sound with limits (Osthild, `judge/push_kaneda_cut_net_derivation.md` on Ada's branch): two readings of the cut equations, A and B, are each exact for one swirl at second order, **neither is forced**, and the memory run in sections 3 and 3b is exact in neither. *Failed:* (c) as printed; my draws had 1% too much energy; my words "forced" and "the trio picks true paths". *Found (3d):* A and B differ by 7 to 15% on net 10.5, as much as the miss once reported, so that net can't speak for a fluid. *Running:* the larger net with both; the search for a flow whose edge takes little. *Off:* R3 as planned (Ada), since 44 to 66% drained at the edge decides nothing. *Not judged:* 3b.
+**Status, version 2.2 (29 December, 19:10 UTC).** *Question now:* may the form be run on a stirred flow at shear 1 whose net is good enough (lines.md, R5; 3 core hours)? Not started: Ada decides. *Judged:* section 2 sound with limits, section 3 upheld with limits (Aldona); 3c sound with limits (Osthild): two readings of the cut equations, A and B, neither forced; the memory run in sections 3 and 3b is exact in neither. *Found, not judged (3d, 3e):* on all nets used so far A and B differ by 4 to 15%, so those runs can't speak for a fluid; no wave below zero in any of them; a stirred flow with little edge exists and is cheap; one on shear alone exists and would cost over 100 core hours. *Failed:* (c) as printed; first draws 1% too high in energy; my words "forced" and "the trio picks true paths"; R3 as planned. *Next idea:* an endless box has no edge at all; version 10 plans a decaying round flow in weak shear that would suit it, but the program for it isn't written.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -205,7 +205,39 @@ Same cells as section 3, base numbers, t 9 to 15, corrected draws (their scatter
 - Which reading lies nearer the draws changes with the shear: B at 1, A at 1/3. Nothing is chosen from that.
 - Same-time averages of single waves: none below zero over the whole run, both readings, both shears. The two-time bound is broken as the judge found, -.013 to -.014 of E at shear 1, -.001 at 1/3.
 - Energy account: left over .002 to .01 of 19 (gain and stirring together) at shear 1.
-- Larger net: running.
+**Larger net, 17.5:**
+| Shear | | B | A | Spread |
+|---|---|---|---|---|
+| 1 | energy | 1.049 | 1.124 | 7% |
+| 1 | stress | 1.089 | 1.172 | 8% |
+| 1/3 | energy | .933 | .973 | 4% |
+| 1/3 | stress | .856 | .913 | 7% |
+
+The draws' scatter here: .4 to .7% in energy, 1.2 to 1.8% in stress. The spread shrinks with the net and is still over 2% everywhere. No wave below zero, in all eight runs. *What both readings share on this net:* stress too low at shear 1/3 (.86, .91), too high at shear 1 (1.09, 1.17), so the change of sign isn't the edge's alone. On net 10.5 that can't be said.
+
+## 3e. A flow whose net is good enough? (R4; exact draws only; screen)
+Demands in `lines.md`, R4. Tables: `programs/logs/r4/table.log`, `dropped.log`.
+
+**The edge's share of the energy isn't a safe measure.** At shear 1/3 on net 10.5 it is 7%, and the readings differ by 7 to 15%. Better: x, the carrying by partners that lead out against the pressure loss (mean squares, from draws alone).
+| Shear, net | x | Spread in energy, stress |
+|---|---|---|
+| 1, 10.5 | .36 | 12%, 14% |
+| 1/3, 10.5 | .35 | 7%, 15% |
+| 1, 17.5 | .19 | 7%, 8% |
+| 1/3, 17.5 | .15 | 4%, 7% |
+
+Spread is at most about .4 x in energy and .45 x in stress. Read off four cases, no blind check yet.
+
+**Stirred, shear 1: found.** Viscosity .10, net 17.5. Edge 3.6%; shear gives 47% of the input; next larger net: energy +2.7%, stress +3.4% (within 3 errors + 2%); half step 1.5%, 3%; steady from t = 40 to 80. x = .043, so a spread of 1.7% in energy and 1.9% in stress is expected: **just** under 2%. On net 26.5 x is .012. Net 10.5 fails: at .10 stress moves by 10% on the next net, at .15 x is .06, at .20 the shear gives 32% of the input, under a third.
+
+**On shear alone: exists, but not affordable.** Viscosity .03 and .035: energy keeps falling to t = 80, also on net 40, and two starts disagree: these flows die slowly. (Pilot of R3: .02 and .01 lived on small nets, with 44 and 66% over the edge.) Viscosity .02 on net 60: steady at 1.71 +- .06, edge 9.3%, x = .08, so a spread of 3 to 4% is expected. One start, 96 draws, no larger net.
+
+**Cost of the form** (timed on its program, one core; larger nets scaled with waves times partners):
+| Flow | One run, step .1 | step .05 | Full set |
+|---|---|---|---|
+| stirred, .10, net 17.5, to t = 20 | .09 h | .85 h | **3 h**, no symmetry needed |
+| shear alone, .02, net 60, to t = 60 | about 12 h | about 100 h | **over 100 h**; mirror symmetry would halve it |
+
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
