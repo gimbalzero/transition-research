@@ -13,7 +13,8 @@ number, not a re-tuned one. An **assumption test** names one ledger assumption a
 **Which benchmark?** 1-D rows: `reports/turbmom_ops/b1d/SPEC.md`, which fixes the solver, grids and bands. Our own rules
 are scored on it only after the three standard models, one judged and frozen version at a time (SPEC section 9). The in-house scorecard below is the older v7 reading.
 
-1. **Commit the rule before any held-out solve.** In `reports/turbmom_results/RNN.md`: the rule with every symbol
+1. **Search first.** Grep the results, derivations, ledger and `data/*/README*` for the quantity you will predict. If a committed file settles it, it is a reading, not a test.
+   Write the words and the hits in RNN.md. **Then commit the rule before any held-out solve.** In `reports/turbmom_results/RNN.md`: the rule with every symbol
    defined; each constant and what fixed it; the one decisive criterion with its bands and their source; the expected
    outcome per row; the rows that are not blind, and what you have already seen; the grids. Push, then tell the
    coordinator.

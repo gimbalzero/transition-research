@@ -24,7 +24,9 @@ stop at the first decisive failure.
    wake/plane wake about 0.8 (Results 36, 58, 61). Any rule that cannot move these is dead.
 3. **Similarity solve.** `unify.symmetric(kind=...)` for plane_jet, round_jet, plane_wake and round_wake: seconds
    to minutes each.
-4. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast", row_cache=True)`.
+4. **Closed loop before any fit.** If the law was checked with exact inputs, let it carry its own state on a case with a known exact answer, and write that error down before
+   a constant is fitted: good with exact inputs says nothing about this, and a fit can hide it (the entropy closure: 15 to 35% too much shear stress on its own state).
+5. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast", row_cache=True)`.
    Full mode is the slow path. With `row_cache=True`, rows the new option
    does not act on are reused from any earlier run of the same code, so a full-mode check of an option that acts
    on a few rows costs only those rows (see `reports/turbmom_ops/infra_speed.md` for measured times).

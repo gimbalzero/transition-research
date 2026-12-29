@@ -16,6 +16,11 @@ elsewhere, are in [lessons_history.md](lessons_history.md).
 - Before normalising by a maximum, check where in the data that maximum sits.
 - Two failed designs in a row: stop and close the question or re-derive. Do not adjust the tolerance.
 - An idea that looks good on data alone may be circular. Check that the screened quantity is not defined by the target.
+- **On a published flow, "blind" means that nobody looked at the numbers, never that nobody knew the result.** Three of three people asked about one paper remembered something of it, one from the
+  flow's conditions alone; a "no" shows only that nothing came to mind. Such a flow counts as seen: it can refute, a pass earns nothing. A pass needs a condition nobody published, or numbers
+  committed before the reading. Say "not blind" beside the verdict (2026-12-23).
+- **In-between points are runs too.** Search points, bracket ends and laws that lose their geometry term reached conditions near the rows on five occasions in one day. Give people a starter whose
+  only solving function asks the guard first, instead of telling them to remember it (2026-12-23).
 
 ## Numbers
 - A shared harness is not a convergence guarantee. Check two resolutions of every number you quote. The
@@ -112,3 +117,19 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Look through our own derivations before calling a class empty.** A study ended with "no form survives" while a length derived here earlier (D7) met all its lines; the judge found it. Search D1 to D90 and the ledger for forms of the same kind first, and put them in the same table.
 - **Check a reason against the current edition before a direction rests on it.** A law was dropped for a day because the coordinator quoted first-edition scores that no longer held.
 - **An idea goes to a judge only after a search of our own Results for the same idea in other words.** "Every wall limits the eddy" cost an inventor and a judge; Results 32 and 43 already held the answer, and the version statement it set out to change cites Result 32. Put the search terms and the hits in the brief, and ask the author for them.
+- **Never ask a session to search its own transcript (2026-12-23).** To list every number two idea growers had compared, a lead asked them to go through their session records. The app's safeguards
+  read that as asking for internal reasoning and stopped both, several times, harmless later turns included. The need was real, the way was wrong: comparisons are logged by the script as they
+  are made, and a list needed afterwards is drawn from committed files; what can't be shown counts as seen.
+- **Count what the program really uses (2026-12-27).** A net program looked waves up by rounded numbers; for random waves the rounded parts didn't add up to the rounded sum, and trios were dropped without a word: 27 of 40 test nets had no exchange at all. A program on a made-up net prints how many trios it found against how many it should.
+- **Show that the exact run is good enough on a net before planning a comparison there (2026-12-28).** A comparison of about 1% between walls passed four gates; then the exact equations on those nets turned out 6 to 8% off a finer run. The size of the net's own error comes first, on page one of the plan.
+- **Deadly checks first, flows last (2026-12-28).** Of ten repairs, those tried on tiny nets first were out within the hour. Order checks by cost and by how many earlier forms each one stopped: `push/test-kit/brief.md`.
+- **Unequal losses belong in the first check (2026-12-29).** A form did well on 130 nets without losses and broke on one trio with losses 5, 1, 1 at the weakest exchange. Put one such trio before any large set of nets. And put the bare guess "all energies equal" and pairs beside every closeness figure: relaxation makes many rules look good late.
+- **Push the lines before the run, also for a screen (2026-12-29).** Lines committed together with their results can't be shown to have come first.
+- **Put the exact energy beside every "pass" (2026-12-29).** A form kept every energy positive and was called mended; the fed swirl held three times too much, and the number stood in the log. Positive isn't right.
+- **Move the end of a numerical range, not only its step (2026-12-29).** An average over sea strengths looked converged in its step; its cut at 7 hid a swirl fed 45 times too much.
+- **Count the unknowns before writing "forces" (2026-12-29).** One equation for three numbers was read as fixing all three, and a proof was built on it. A judge found it with one example.
+- **Unstirred swirls belong in the first check too (2026-12-29).** A form gave no negative energy on three nets with at most one unstirred swirl, and one in 379 of 500 trios with two. Between walls nothing is stirred.
+- **Exact and without a number isn't the same as the only one** (version 10, judged, 29 December). A split of the flow by origin was exact and had no free number, so it was called forced; a second exact split behaved the other way. Before writing "forced", look for a second one.
+- **A program that uses a symmetry restores it at every step** (version 9 and our own ladder), or rounding grows into a result.
+- **Look at the whole table of averages, not at each one** (version 7): impossible chances hid behind averages that were each allowed.
+- **Check that the logs are in the commit** (`git show --stat`): a folder called `runs` is ignored.

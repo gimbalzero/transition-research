@@ -1670,3 +1670,993 @@ The cut is no error of M: form and exact equations live on the same waves, and a
 **Lessons of the gate** (Gundula, Osanna). A wave net that isn't settled is an error of the flow, not of the comparison, when form and exact flow are cut alike: test it on the distance itself. Write the repeat rule for a noisy check before the check. A closure's distance ruled by strong waves sets no limit on the momentum handed over. Print the rivals' words beside the candidate's: here they were the same.
 **Closed.** Nothing by my word. **Unsure.** Whether it holds with waves entering, later than 1.5 lifetimes, or at walls; whether S and Z help anywhere; at S tau0 = 2 h alone does as well.
 **Files.** `push/shear-averages/` (frozen, page, report, cells, logs).
+
+## 12-27, which test between walls would tell the forms apart? (Kunhild)
+
+**Question.** Between no-slip walls with a held, curved mean flow, what is the smallest exact flow in which the candidate and its rivals print different things?
+
+**Reasoning.** Exact swirls and closures live on the same modes f and share one product N_k(p,q) = <f_k, (f_p.grad)f_q + (f_q.grad)f_p>, so partners make no energy in either. Averages change by Y = R(T) - linear motion. Y mixes the source, common to all forms, with the memory. To see memory alone, restart half way as strangers:
+
+    K = R(T | going on) - R(T | new Gaussian swirls with the same R(T/2))
+
+K = 0 if nothing is remembered, and no path has to be followed. For a single trio m = k + q the path kernel needs its own share of the plane averages: T_ij = int <eta*_i u_j> in place of (1/2)<eta_i eta_j>, with matching shares in d, F and Z. The sum over q and -q is the judged kernel.
+
+**Outcome.** *HINT, one hand, closures only.* On small nets, one lifetime, distance from the full form: linear + h .05 to .09 in Y and .27 to .50 in K; fixed places the same; memory off with cap .22 to .30 and 1.2 to 2.0. A design with lines is in `design.md`; not gated, not run.
+**Broke on.** (a) "Drop a trio with a leg outside" can't be done with the kernel as printed: with half shares it misses by .38 to .78 on made-up cases; in time order by 1e-6. (b) The momentum reading doesn't see memory: with 6 modes memory off is hardly farther from the full form (.42) than linear + h (.33).
+**Taught.**
+- Averages after a sudden start are a weak witness of memory; the difference between going on and starting anew is a strong one, and favours no way of reading.
+- Cutting in height does no harm to the kernel, cutting in waves does.
+- On a small net the full candidate costs only about four times linear + h. Its price is a matter of the wall solve.
+- With few waves and low speed, fixed places do as well as paths. Such a test can't justify paths.
+
+**Unsure.** Whether the shares hold under a second hand; whether the box really hides them (by hand: averages there are real); how large ring errors are with 26 trios; whether anything seen in one lifetime carries over to a settled state.
+**Files.** `design.md`, `tiny.py`, `see.py`, `runs.py`, `dist.py`, `noise.py`, `early.py`, `one2.py`, `kcheck.py`, logs.
+
+## One trio alone: whose path is it? (Walburgis, 27 December 2026)
+**Question.** The kernel (5) to (8) was checked for q and -q together. What is the part of one trio k + q = m, when k - q is cut away?
+
+**Reasoning.** Write u = u_q, u* = u_-q, eta* the shift by u*. The cut equations give w1 = -int G P[u,g] and -P<[u*,w1]>. The terms with w1,
+<(eta*.grad)w1> + <(a.grad)u*>, are forced. The others hold only u, u*, g; the path makes them for both signs, and the cut equations don't
+say whose they are. Any part odd in q can be moved. Moving it costs a bare product in the rate, unless
+
+    D:  Dv E = <eta* u>,  Dv d = <(eta*.grad)u> + U'' E_yy e_x        (time order, not half and half)
+    Z:  Dv a = w1,  Dv b = (eta*.grad)g + (eta'.grad)u* + eta'_y eta*_y U'' e_x,   Z = <(a.grad)u*> + <(b.grad)u> + <eta'_i eta*_j d_i d_j u>
+    h:  -P<(eta*.grad)(1-P)[u,g]>,      F = <(u*.grad)u>
+
+The wall design puts (eta'.grad)u into a instead, with another F. That is exact as well.
+In a uniform gradient D and F drop, and Z's first term is - c_q(r,t) q^T. The printed + c_q(r,t)^* q^T is right only in the sum over both signs.
+
+**Outcome (hint, one hand, unjudged).** Design's formula exact for one trio (1e-8), but a choice; mine is another, .3 to .7 of the second-order part away
+in one-leg cases. Both sum to the judged kernel. The box test's Z was wrong for trios without their partner (70% of the kept ones, 4% by start energy);
+its averages move by .0002 to .007 at one lifetime or S tau0 = 2. At S tau0 = 4 and 1.5 lifetimes the corrected form isn't settled in steps.
+
+**Broke on.** The assumption that a formula right for a sum is right for each part of it. And, on my side, that asking for "no bare product" leaves one share.
+
+**Taught.**
+- On a cut set "read on nudged paths" is a definition; its freedom is of second order, not beyond.
+- Check a kernel on the smallest set it will be used on, against the exact equations of that set. Two programs typed from one page don't see an error of the page.
+- Real averages hide a difference of conjugates, not a difference of signs.
+
+**Unsure.** How much the choice weighs on a net with many partners; which share is nearer to exact averages; whether the corrected form stays bounded in nearly empty waves in strong shear.
+
+## 2026-12-27: Rings and memory corrections in one integral (Hiltrud, examiner)
+**Question.** Over a wide range of sizes, how far is a pair closure with memories read on paths from the exact answer, at the first order where rings enter? Is a cut between carrying and rings needed?
+**Reasoning.** With exact energies held, the exact fourth order is ring + corrections to the three memories at fixed places. The path closure's own fourth order is its legs, -G int h. The subtraction of the zeroth rate is common and drops out:
+
+    exact - M = RING + sum legs(places) - sum legs(paths),     exact - P = RING
+
+All sit on the same four points. A slow wave gives squares (legs) and cross terms (rings) of (k_a + k_b - k_c).V = 0, so carrying cancels when the three corners and ±d are added; what is left goes as d².
+**Outcome.** AUDITED by Richlind, upheld with limits. No cut is needed with exponential memory. For k^(-11/3): -0.183 ± .001 of the pair term, about an eighth of the closure's hand-over at this order (-11 to -17% for three placements of the rate); k^(-4): -.37; k^(-10/3): +.01. About two thirds come from outer trios within a factor 3. Exact runs in full boxes, the run's own energies put in: 23 to 36% less than the closure where spectra are steep, 9 to 17% in the one flatter box. Against the closure fed like the flow they are 1 to 15% lower (band 1..6, judge). By the lines the outcome is "can't tell", because the memory named to decide failed; the second reading is "matters" or "between", depending on what it is divided by.
+**Broke on.** (1) The assumption that any zeroth memory will do: only one exponential has G(t1+t2) = G(t1)G(t2), and only then does carrying cancel at this order. (2) Perhaps, in the closure: that what the path reading leaves out of a swirl's forgetting is harmless carrying. The split isn't unique, so this is a reading.
+**Taught.** The earlier "sign depends on the cut" came from leaving the legs out. The ring alone is the wrong quantity for a closure on paths; it is right only for one at fixed places, and there it has no finite value over endless sizes. A swirl's loss at a fixed label isn't finite either; the speed of extra energy towards small sizes is.
+**Unsure.** How much higher orders undo: this order alone would move the closure's constant from 1.72 to about 1.9, away from the measured one. Random-sign test in the boxes 3 to 4% off at the far cuts. The closure's viscous part in the boxes.
+
+## 12-27, what is linear motion + pressure forgetting + cap between walls? (Swantje)
+**Question.** The cheapest capped form is to go first between walls. Is it an equation of its own, on what sentence does it stand, what does it lose, and is it form 1c again?
+
+**Reasoning.** Its loss is a pairing of two pressure gradients, c[a,g] having divergence 2 d_i a_j d_j g_i and the wall's own slope condition:
+
+    <f, h g> = (1/2) sum_q < c[eta_q, f], c[u_q, g] >
+    simple form:  <eta u^H> = int_0^a J(b) R G(b)^H db          partners' whole answer, main flow included, one-sided
+    form 1c:      <eta u^H> = int_0^a A(b) R A(b)^H db          partners without main flow, two-sided: a square, so h only takes away
+
+In a steady flow between walls k is fixed and R is the same at all times, so this is the only difference. Setting the change of linear motion along a path shift to zero, [eta.grad, L] = 0, and the mean force uniform, removes S, Z, D and F and leaves h.
+
+**Outcome.** `HINT`, one hand, made-up averages, no line fixed beforehand.
+- Same averages: the two forms' exchanges are equal without main flow, 1 to 8% apart at nu .02, 3 to 15% at nu .002. In a box the simple form is core 1 of the shear page.
+- The sentence: "a carried swirl meets the pressure of its new place, but main flow, viscosity and mean force act as if it had stayed." Exact for round, inertial swirls; wrong by shear x lifetime. Against the exact second-order rate between walls, 24 partner pairs, the form misses .29 (no main flow, no viscosity: all of it F) to .94.
+- S t³: A too low by 14 to 41%, B by 22 to 24%, the turning part missing.
+- With the true pressure, h has no grip on u when neither wave varies along the stream. Lasting, lifted streaks then feed other waves through the one-sided h. In a sheared state at nu .002 the memory doesn't end by age 48, cap on; form 1c's does.
+
+**Broke on.** "Linear motion + h ends by itself" (memory-end) holds at nu .02. Its run at nu/100 took 1-P as whatever the net can't hold; that makes streaks forget, which pressure can't do. Broken assumption: that leaving out S, Z, D and F leaves a pure loss.
+**Taught.**
+- Ask of every loss term whether it is a square. If it isn't, it can feed.
+- On a net cut in height "1-P" has two meanings, right for two different problems. Test with motions uniform along the stream: pressure must leave u alone.
+- Two forms can agree in the exchange to a few per cent and differ in whether they have a steady equation at all.
+- Exactness at S t³ asks for a one-sided push of the partners, a sure end of memory for a two-sided one.
+
+**Unsure.** Whether solved averages show the feeding; more waves and motions; whether S, Z, D cancel it when kept; whether 1c's misses change with this one term.
+**Files.** `page.md`; `prog/two_h.py`, `true_pressure.py`, `who_lasts.py`, `near_wall.py`, `wall_left_out.py`, `many_partners.py`, logs beside them. `age.py` is Isentraud's, `wall_check.py` Dietlind's.
+
+## 12-27, correction to the entry on averages in shear (Osanna's addendum; entered by the coordinator)
+**Question.** Does "go on" stand after the wrong sign in Z? **Reasoning.** For a lone trio (k,q) the first term of Z must be -c_q(r,t) q^T: the bare rate (k.eta_-q)(q.v_k)u_q, which (k,-q) removes in the full sum, has to be removed by the trio itself. Checked against the cut equations of one trio: miss .60 as printed, 8e-8 turned. **Outcome.** JUDGED. The words stand for the printed form. The corrected form keeps six follows by inference, just the number needed; at S tau0 = 4, 1.5 lifetimes it isn't settled in steps and has no word. Forms without Z aren't touched. **Broke on.** "A formula right for a sum is right for its parts." **Taught.** Programs typed from one page share the page's faults: derive again for the exact set a test runs on.
+
+## 12-27, what is already known about a memory that surely ends (Gisela, prior art, before)
+**Question.** Who met the dilemma "one-sided push or a square"? **Outcome.** The general conflict is Kraichnan's (1961): more exact terms can blow up late; only closures that some model system obeys exactly stay bounded. DIA without mean flow is one-sided, right at second order, bounded and decaying, so the dilemma isn't a general law: it needs a mean flow that feeds swirls, or reading on paths. No closure was found with a proof that memory ends under a non-normal mean flow, none solved with two times between no-slip walls with shear, and no model system for closures that keep slow carrying harmless at two times. **Label.** Prior art, medium confidence, low for walls. **Taught.** Ask of every closure: which model system obeys it exactly? `prior_art_reports/memory_that_ends_before.md`.
+
+## 12-27, can a memory be made to end, and is that the fluid's demand? (Irmela)
+
+**Question.** Is there a memory that ends for any partners, is exact at second order and leaves carrying harmless?
+
+**Reasoning.** Try the demand on the exact equations. One lasting shear wave U sin(qy) as partner, long nudge across it: growth = -nu k² (1 - Re²/2), second order in U and exact as k -> 0. Then take the one-sided push in a steady state:
+
+    (L-K) R + R (L-K)^H + F = 0,  F > 0   =>   G R G^H = R - int_0^a G F G^H <= R,  G -> 0,  whatever the sign of K
+
+Then the exact loss on paths. Without viscosity marked fluid obeys dW/dt = [dPi/dt, Pi] W, Pi the projector at moved places: pressure only turns it.
+
+**Outcome.** *HINT, one hand, screen-grade.*
+- Given partners can feed a swirl for ever in the exact equations (Re 1.5: +.116 nu k², second order +.119). So "ends for any partners" and "exact at second order at all ages" exclude each other. The fluid ends because partners pay.
+- One-sided isn't the trouble; two bills are. Memory that pays what the energy pays ends in every steady state with births in all directions, with any main flow.
+- The exact second-order loss splits in two halves. The swirl riding on its partners holds the whole turning part; partners riding on the swirl hold none. Each is h/2 without main flow.
+- Three candidates: rides, one bill (a falling ceiling in place of the cap), a fresh crowd for each birth. None has all five demands.
+
+**Broke on.** Rides: the second half's strain part, up to .23 of the S t³ term, isn't yet a skew coupling; and in a toy with shear, partners that keep energy in every draw still let the average answer grow. One bill: as a rate it cancels viscosity in a steady state (the fault that decided against form A), has a free turning part and no exact start; as a ceiling it has none of these, but no proof. Fresh crowd: bounded, not ended.
+
+**Taught.**
+- Try a demand on the exact equations before asking a closure for it.
+- "Every draw is a real motion" bounds a swirl, not a nudge: a nudge in given partners may live on them.
+- A rate without sign can still gather a loss with one: over round partners in shear the gathered loss took in 30 of 30 cases to S t = 2, 28 of 30 at 4.
+- The cap lets old memory fill all energy held now; what strangers brought since should be taken off.
+
+**Unsure.** Section 1 A read on paths at late age; whether bounded by energy held, exact through S t³ and harmless carrying clash; everything at walls.
+**Files.** `page.md`, `rides.py`, `rest.py`, `crowd2.py`, `strong.py`, `nogo.py`, logs.
+
+## Does the memory end between walls? (Isentraud, examiner, 27 December 2026)
+**Question.** A steady flow needs Y = int_0^inf [G G G sigma(R)] da. Does it exist for the working candidate when partners last?
+**Reasoning.** With R and U held, G depends on age only and C(a) = G(a) R, so one march in age gives every last age. dG/da = L G - h G + B[S] + B[Z] + B[D] + P(eta'.grad)F, then G -> M G with M E M <= R, E = G R G^H. Three made-up states, two nets, every wave meeting q and -q together (bent swirls outside the net as linear answers), again with single shares. Line: Y changes by at most 5% at the last doubling (6 to 12) and at most half as much as before, at two steps. Kernel checked against real particles (1e-4).
+Two feeders by hand: spread, <eta_x²> as age⁴ then age³, in D; and the lasting shift, d eta'/da = g and dg/da containing (eta'.grad)F, F = <(u.grad)u>, which can feed each other without any spread.
+1-P was taken as what the net can't hold, not as the wall pressure.
+**Outcome.** *Linear motion + h:* Y settles by age 12 at nu .02, with and without cap. In the sheared state this isn't an end: h has no sign and feeds one wave; without cap the answer grows later, with cap it is held up. At nu .002, true wall pressure, Y doesn't settle by age 12 on either net. *Full form without cap:* doesn't end, mostly blow-up. *Full form with cap:* no decision by the lines at age 12; carried further (outside the lines) Y starts to change again in all four marches tried, by .08 to .67. Survivors stay at the cap's edge.
+A second program confirms the restart, not its size.
+**Label.** SCREEN on made-up averages; lines fixed first by the author's clock; judged (Edelburg), upheld with limits, the simple form's ending overturned.
+**Broke on.** The second-order rate used at all ages: k_x eta_x is 4 to 15 at age 12. The cap bounds the answer and doesn't end it (as the judges said it might).
+**Taught.** (1) A plateau of Y isn't an end: watch the survivors too, G R G^H against R. (2) In the case taken apart the main feeder was the mean force on a shifted path (F with eta'), not the spread; not so on the other net. (3) Trios with all k_x = 0 carry most of the late change in one cell only. (4) Where the cap holds an answer up for ever, the cap is the memory, and the last age is a hidden number. (5) A cut net's leftover isn't pressure. (6) A pass needs lifetimes, dying survivors and a second number of motions.
+**Unsure.** Solved R may behave otherwise; few waves and modes; late ages mostly at one step; what holds the level in the nearly empty state.
+
+## 12-27, correction to "can a memory be made to end" (Rosvita's ruling; entered by the coordinator)
+**Question.** Do Irmela's conclusions follow? **Outcome.** JUDGED: unsound as worded in three conclusions; the core survives.
+- Line 1: "At fixed places the exact answer to given lasting partners can grow, and for long waves the second-order rate follows it. So an end for any given partners is no fact of the fluid. Exactness at second order at each fixed age doesn't exclude an end; on paths the second-order rate ends in this example."
+- Line 2: "In a given steady state with one rate for all ages, the same in energy and memory, and births in all directions, memory ends whatever the sign of the loss. Our forms aren't of this kind."
+- 3.1: "The total velocity, or a vector only carried, keeps its size; the nudged answer doesn't." "Misses 5 to 23% for round partners, 7 to 26% for the lopsided set tried."
+- 2b: "Exact at fixed places if B is what the past doesn't explain; with counted births an assumption."
+- 3.3: "Bounded by the crowd's total energy, so weakly for weak swirls. A swirl with energy of its own makes partners pay; a nudge doesn't."
+**Broke on.** (1) "What the exact rate does, every second-order form must do": -nu k²/(1+Re²/2) is right at second order at every fixed age and always fades. (2) An example at fixed places was carried over to paths. (3) "Net births" needs a count; if births come as a rate, the falling ceiling bites from age zero in settled unsheared flow. **Taught.** Being right at second order leaves the late age free: a loss that remembers (an integral over past ages) and a rate are both right, and only one of them need end well. A nudge never makes partners pay.
+
+## 12-27, a loss that remembers, read on paths: which ones have a system behind them? (Mechthild)
+**Question.** Can a remembering loss on paths be exact at second order, right in turning, blind to slow carrying and obeyed by a made-up system, so that it stays bounded with a main flow?
+
+**Reasoning.** For a nudge at every moment s the second-order rate M(t,s) fixes the loss:
+
+    dG/dt = L G - int_s^t Sigma(t,r) G(r,s) dr,     Sigma(t,s) = [d/ds M(t,s)] E(t,s)
+
+A linear system with energy growth at most exp(2 lam a) has G as its average answer if and only if exp(-lam a) G is a possible two-time average. With main flow Sigma holds -2(t-s)N, N the scattered part: its turning half is allowed, its strain half passes for one sign of S only. Then the system first: rides (pressure turns marked fluid, main flow acts at moved places) plus strangers z with V V^T = H/2 and a strain l that makes S t³ exact. For averages: at age zero on paths C' = L R and Q' = L R + R L^H, Q the energy by label, but R' = L R + R L^H + X.
+
+**Outcome.** *HINT, one hand, screen-grade, made-up partners.*
+- Without main flow and viscosity: a tree of strangers obeys the loss exactly; |G| <= 1, and averages stay possible in steady round flow (proofs by hand). It isn't Kaneda's equation: the area of G is 4 to 22% smaller at all but the largest swirls of a made-up spectrum.
+- With main flow the exact loss as it stands isn't safe: largest answer 22 at S a = 5, strength 10, where the rate stays at 1.0 (lasting partners). It needs a feeding of 1.4 to 1.8 S (to S a = 2), a real swirl gets .5 S.
+- One system can be bounded at any strength and right in turning and strain at S t³ (round partners): rides plus strangers. The strangers are fed up to 2.28 times faster than the main flow can squeeze.
+- On paths the exact ceiling for C is the energy by label, not R(t). In an unstirred steady state every swirl fed by the main flow passes R(t) from age zero, by -X a. The cap forbids it.
+
+**Broke on.** (1) "What remembers is bounded": true if the loss is itself a possible average, and on paths with main flow or viscosity the exact one isn't. (2) A strain on the piece away within the real rate: not enough for S t³ in this family. (3) Strangers shared by all trios would be scrambled by the smallest swirls (by hand).
+
+**Taught.**
+- Ask of a loss: is it a possible average? That is the same question as "is there a system?"
+- Turning can be put into a system freely; strain can't.
+- The two bills are pressure and relabelling. Relabelling moves energy between sizes and forgets nothing.
+- A rate can be safer than the memory with the same second order.
+
+**Unsure.** Kaneda's constant for the tree; lopsided partners and later ages for the strangers' strain; viscosity in both; whether the label ceiling makes memory end; whether R stays possible; walls.
+**Files.** `page.md`; `window`, `crowd2`, `both`, `strength`, `more`, `fine`, `tree`, `shares` (.py, .log).
+
+## 12-27, what the cap is for, and what it isn't (Kunegund's ruling on Mechthild; entered by the coordinator)
+**Question.** Is R(t), the energy now found at a swirl's size, an exact limit for an answer read on paths? **Reasoning.** W_k the marked velocity by label: C' = L R and Q' = L R + R L^H at age zero for any start, but by place R' = L R + R L^H + X, with F more from strangers' white pushes. So C R^-1 C^H - R(t) = -(X + F) a + O(a²), while C R^-1 C^H <= Q always (Schwarz).
+**Outcome.** JUDGED, sound with limits. The exact answer passes R(t) from age zero wherever exchange plus pushes take energy: in fed swirls, and in decay without main flow. Exact draws in a small two-dimensional box: 1.012 +- .002 at age .04 fed, 1.011 +- .001 decaying, below 1 with white pushes; against Q never above 1. The label ceiling can't replace the cap in the exchange: at Sigrun's start it is met and the averages still go negative.
+- Line 1: "Taken bare, with linear answers inside, the one remembering loss that is right at second order grows with strong partners (11 to 33 at S a = 5, strength 10, by set-up)."
+- Line 4 and "It says of the cap": "The exact answer passes R(t) by -(X + F)a wherever exchange plus strangers' pushes take energy: in fed swirls, and in decay without any main flow."
+- Section 1: "Its strain half passes only where it takes in every direction; in simple shear it fails for both signs of S."
+- Section 1: "The system is a family of motions; an equation with finite coefficients needs more."
+- Form 2: "V must also turn in time; the exact turning fixes how."
+- Form 3: "The label ceiling doesn't keep averages by place possible, so it can't replace the cap in the exchange."
+**Broke on.** One sentence was made to do two jobs: to bound the answer (which follows marked fluid) and to keep averages possible in the exchange (which counts energy by place). **Taught.** Ask which energy, by label or by place, before writing an inequality. Keep the two jobs apart. A loss matched to a known series is algebra, not mechanism.
+
+## A ceiling in place of the cap: old memory plus what strangers brought (Ingeburg, examiner, 27 December 2026)
+**Question.** The cap G R(s) G^H <= R(t) lets old memory fill all of today's energy for ever. Does G R(s) G^H <= R(t) - B(t,s), B = energy born since s and still there, end it, and is it idle where the kernel is exact?
+
+**Reasoning.** With births F' and B(a) = int_0^a G F' G^H: B <= R always, so int G F' G^H da <= R. That is an end wherever F' > 0. At small age in a settled flow, G R G^H = R - aN on paths and the ceiling is R - aF', with N the wave's whole net gain. Counting partner by partner, F' = sum [X]_+ = N + sum [X]_- > N, so the ceiling bites from age zero. With all partners summed first, F' = [N]_+; without shear and stirring it is idle at every age, since d(g²)/da = -(2 nu k² + 2h) g² <= -F' g²/R. But then F' = 0 in every direction the main flow feeds. At a round start both sides go as t²; the ceiling bites if sum [X']_- > 2 sigma r. For slow partners that ratio grows as k/p.
+
+**Outcome.** *Settled inertial range:* per trio, Kaneda's constant moves by +35% (births as a rate) or +18% (trios since birth); q and -q first, +17% or +1.3% with the memory 14% shorter; whole wave, 0. *Round start, per trio:* idle at energy-carrying swirls, bites by 1.2 to 2.1 at those carrying the slopes. *Walls, whole wave, sheared made-up state:* ends at nu .02; at nu .0002 it doesn't on either net with 3 and 4 motions, nor on N2 with 5. Full kernel: marches break off, no decision.
+**Label:** SCREEN on made-up averages; lines hashed first; not judged. Form 2b dead for each count tried; idea parked; core not hit.
+
+**Broke on.** Fine counts: energy handed to and fro between neighbours was taken as new. Whole count: "strangers bring something in every direction" fails where the main flow feeds.
+
+**Taught.** (1) A ceiling or cap that works as a rate meets a memory loss that starts from zero slope; in settled flow it acts at once or it counts nothing. (2) By hand: the old cap too acts from age zero in settled sheared flow, where the main flow feeds a wave more than viscosity takes. (3) Waves down to 1e-7 can come back: a bound on the integral of memory isn't an end by any given age.
+
+**Unsure.** The q and -q death has a margin of 4 points. Sizes of the late restarts depend on the step. With 5 motions one net ends. No solved averages. The positive part in the measure R wasn't run.
+
+## 27 December 2026: which leg must the limit hold? (Adelinde; HINT, one hand)
+**Question.** Can the energy equation be written so that R can't become impossible, while the answer keeps its exact start, carrying stays harmless and each trio keeps its energy, with a main flow?
+
+**Reasoning.** On the edge of the possible, R(t)v = 0, the exact exchange pays nothing out of v, because it is <b u(t)^H> + h.c. and u has no part along v. In C = G(t,s)R(s) the leg remembers what the swirl was, so an empty direction goes on paying. Every term of the exchange has exactly one leg of swirl k at (t,s). Limit it: Ĝ = M G with Ĝ R(s) Ĝ^H <= R(t). Then w = Ĝ^H v has w^H R(s) w <= v^H R(t) v = 0, so R(s)^½ w = 0 (loss legs vanish) and w = 0 where R(s) > 0 (gain legs vanish). With v^H(LR + RL^H)v = 0 the rate never points out of the possible.
+The answer isn't in this argument. So G_k in (3) may stay free: first slope G' = L G. The limit acts where the exchange takes, M - 1 of order coupling², and stands inside terms already of order coupling²: second order, S t³ included, is untouched in answer and exchange while R > 0.
+No system: in random couplings the loss of memory by a large partner and the exchange with it are k²V²Theta and q²V²Theta with the same Theta, whatever the colour in time.
+
+**Outcome.** HINT. Possible by proof on finite nets, also for 1c's cap as used so far (assumed: a solution exists, R(s) > 0 but for single moments). Runs: Sigrun's start and one round start in shear 1, 2, 4 stay possible at the finest step; so do 62 of 64 random starts in shear 2; two go below zero after their outer answer has run away, not settled. Departure of the answer from second order falls with the strength (.012 to .0006), with the cap on the answer it stays at .15.
+
+**Broke on.** (1) Limiting averages only: negative from t = .25 on Sigrun's empty start, at every step size. The gain's answer leg pays too. (2) A second limit on the gain by the strangers' push: proof fine, but it lowers useful gain and drives R to the edge. (3) A free answer inside its own forgetting (A2): runs away at a finite time. (4) With A1 the outer answer still grows without bound in 2 of 24 sheared nets.
+
+**Taught.** Guard and answer are separate jobs and can be separated in the equation. The guard is about the leg that ends now. What is left is one question, the outer answer's own bound: energy by label.
+
+**Unsure.** The two starts left over: lost digits, or a hole in the proof? What the limit costs carrying among unequal waves, now only in the inner legs. Whether least change is right. Whether couplings drawn afresh with past shapes (possible by construction, stretching missing at first order in S) hand over enough.
+
+## 12-27, averages that stay possible, by proof (Wiltrud's ruling on Adelinde; entered by the coordinator)
+**Question.** Does the proof hold, and what does it cost to free the outer answer? **Reasoning.** With R(t)v = 0 every leg that ends on the swirl now obeys w^H R(s) w <= v^H R(t) v = 0, so v^H X v = 0. The root has infinite slope at the edge, so R may reach zero in finite time; what closes the proof is taking X at the nearest possible R: then l' = 2 l v^H L v for every l <= 0.
+**Outcome.** JUDGED, sound with limits: on finite nets, births whole, R(s) > 0 but for single moments, a solution assumed, averages stay possible, with the limit on inner legs alone and also with the cap as used until now. Time steps dip by about dt². The two nets against it were a program's fault. First slope and second order of the answer are kept at fixed R > 0, not uniformly in nearly empty directions.
+- Table, rows "40 closed trios" and "24 nets": "**Withdrawn: the program dropped most trios of random nets (27 of 40 nets had no exchange).** A judge's counts with all trios replace them." The same at `second.py`.
+- Line 4 and below the table: "The two nets are a fault of the program: births with slightly negative averages, multiplied by a runaway answer, and lost digits. With both mended the dips go to zero with the step."
+- "Price": add "An inner leg whose outer answer grows stays at the edge for ever; lost memory returns when a swirl is refilled; where the limit acts the exchange jumps when strangers are added."
+- B2: add "where kap > h: larger partners; not for partners of like size or smaller."
+- D1: "- (k.Y)(k.Y')^H, Y' = <shift W'>."
+**Broke on.** (1) An inner leg whose outer answer grows is sqrt(R(t)/R(s)) for ever: memory doesn't end, and the inner memory is never shorter than with the cap on the answer. (2) A net program dropped trios because rounded waves didn't add up. Checked by reading: earlier programs with the same line ran on whole-number or one-decimal waves, where it does no harm. **Taught.** Possible averages and an end of memory are two problems, and only the first is solved. Count the trios a program really uses.
+
+*Note to the entry above (coordinator, 27 December).* One earlier program did use random waves with rounded look-ups (`push/paths-to-places/programs/turning.py.txt`); I counted its 16 nets: all trios are there, since it rounds the sum, not the parts. `tries.py.txt` there builds its nets the same way and wasn't counted.
+
+## Solved averages: does the memory end? (Heilwig, examiner, 28 December 2026)
+**Question.** All "it doesn't end" results used averages R that solve no equation. If R solves 0 = L R + R L^H + X[R, G] + F, does the memory end, and does the exchange exist without a last age?
+**Reasoning.**
+- dG/da = (L - h) G, h(a) = sum over partners of int_0^a K[C_q], cap G R G^H <= R, X = Y + Y^H, Y = int (trio terms) da. Solved by iteration at a last age T, then 2T, 4T; also in real time with the whole history.
+- Scaling on a fixed net: the few waves share the energy, viscosity alone drains it, so energy goes like 1/nu² and lifetimes like nu. Lower viscosity is then the *easier* case; more motions the harder one.
+- A held answer x v^H at the cap's edge: (L - h) x = w R^-1 x, w > 0. Memory off: L R + R L^H = -(X + F), so the cap alone can hold only a wave that hands on net energy.
+- If (L - h) R + h.c. < 0, the end is certain. h has no sign, so this isn't guaranteed.
+**Outcome.** Linear motion + h + cap, two nets: steady states exist; exchange and state don't depend on the last age (< 1e-9). With 3 and 4 motions the memory ends at nu .02 to .0002. With 5 motions at .005 (both nets) and 6 at .002 (one net) wave (1,0) is held at .03 to .07 for ever; without cap it blows up. Full kernel + cap: a state only for a given last age at .02, none found at .002; no decision.
+**Label.** SCREEN on small nets, lines fixed first; form 1 alive by the letter of the lines, "surely ends" contradicted outside the lined number of motions; unjudged.
+**Broke on.** "Partners forget in every direction": h feeds (1,0) in solved states too. And "the cap can't feed": the nearest-change cap moves energy from streaks to rolls and can hold a wave that viscosity alone would kill.
+**Taught.** (1) Exchange and memory end separately: one held leg doesn't spoil a trio. (2) A few motions make a solved state too energetic, so too easy. (3) Read the growth rate of L - h at the last age: it says early what survivors say late.
+**Unsure.** Nets where a whole trio lies along x; 7 or more motions; many waves; whether another cap map also feeds; the full kernel with more rounds and motions.
+(`push/solved-averages/report.md`; judged with limits: `judge/push_solved_averages_audit.md`; see the next-but-one entry.)
+
+## A memory that ends between walls: who pays? (Notgard, 28 December 2026)
+**Question.** Linear motion + pressure forgetting + cap can hold one wave for ever when a main flow feeds it. Is the missing physics "what a swirl doesn't remember has to have come from strangers, and nobody brings less than nothing", at late age only? How late is late without a number? Is there a way without a limiter?
+**Reasoning.**
+- Settled: (L-h)R + mirror = -B, B = X + F + hR + R h^H. For a left motion l of L - h with growth Re λ: 2 Re λ (l^H R l) = -l^H B l. Growth in memory *is* negative births, motion by motion, whatever the sign of h.
+- Exact equations: the end is a fact of a settled flow that mixes. The answer is G = -<u(t)(d ln p/du)^H(s)>, hence G J^-1 G^H <= Q (J >= R^-1, Q energy by label). The gathered births at places are a square; their rate has no sign. On paths a wave may hold more than R until viscosity reaches its wrinkles. Ink fed at rate gam in a smooth flow: old part = e^(gam a) x (spread of the noisy way back), climbs, then dies, the later the smaller the diffusion. The payer is viscosity, late (compare Drivas & Eyink, dissipation = spread of noisy return paths).
+- Late: 1 - chi = share left after pressure forgetting without main flow (1c's square hq) has worked on the swirl alone. chi and the correction are each of the partners' strength, so second order at fixed age stands.
+- Least change to B >= 0 lands on the edge: one motion alone is then held for ever. With the floor B >= 2 R^½ hq R^½ the answer falls in the measure of R(t) at least at the rate lowest(hq), in changing flow too: dG/da = (L - h - chi m)G, m = R^½ ½(2hq - R^-½ B R^-½)_+ R^-½ (1A). Acting only on growing motions (1B) changes far less and ends it once h has settled.
+- Others: one factor per trio when its three late growths sum above zero, the answer untouched (2); relative spread of two walkers back from one point, (L - h)G - ½k.(dW/da).k G, no limiter (3); (1-chi)h + chi hq, no limiter (4); a held wave moved to the main flow's side (5).
+**Outcome.** Identity holds on 1000 made-up cases. On the small wall nets in the made-up sheared state, where the cap keeps .6 to .8 of a wave, 1A, 1B and 4 end the memory (1e-4 to 1e-10 at the last age; nu .002 and .0002, two nets, 3 and once 5 motions), as the algebra says they must (4: not proved). Halving or doubling the floor moves the exchange there by 8 to 12%. 2 and 5 weren't run, 3 only for ink and in the round range.
+**Label.** HINT, one hand, unjudged. Small algebra checks and made-up averages only; no line fixed beforehand.
+**What broke.** "Births can't be negative" as a condition on the rate, at any age, on paths. The least change without a floor. A clock made of partners' ages (viscosity spoils second order) or of |G| (a growing wave is never late). Gaussian walkers as a bounded *and* Kaneda-true form: Kaneda's constant goes from 1.72 to about 2.04.
+**What it taught.** (1) A held wave is two sets of books: X knows of energy carried off to other sizes, h doesn't. (2) A rule for late age needs a clock made of partners' strength, or it spoils second order. (3) What must end for the exchange is the trio; what must end for h is each partner. (4) For given weak partners with short memory the settled second-order rate is exact, growth included; so a late rule may lean only on partners belonging to the same settled state.
+**Unsure.** The floor (an assumption that may show in the exchange); 1B where two motions nearly coincide; whether wrinkles are partly counted already in S; everything between walls beyond made-up states. **Next:** does halving the floor move the settled exchange in the three held cells?
+(`push/who-pays/page.md`; not judged. Next: Adelgard, lines first.)
+
+## Solved averages, judged (Kordula, 28 December 2026)
+**Question.** Are the solved states and the wave held for ever real, and does the exchange need a last age when a whole trio is held?
+**Reasoning.** A second program that shares no code finds the ending and the held state. The held wave is pure spanwise velocity without variation across the span: the main flow does no work on it, h feeds it (+.44 against -.07 by viscosity). It turns: (L - h) x = (w R^-1 - i om) x. Three such legs exchange exactly nothing, since w d/dz of anything is 0.
+**Outcome.** JUDGED with limits. "A solved state surely ends its memory" is refuted for linear motion + h + cap. In a net with (1,0), (2,0), (3,0) and 6 motions all three are held and the exchange still settles. Whether the wave is held at all depends on the cap: nearest in energy and nearest in the R-measure hold it, scaling the whole answer ends it.
+**What broke.** "A trio needs three legs, and the other two are dead" as the general reason. "The cap can hold only a wave that hands on net energy": one direction is enough. "The cap can feed" wasn't new: we had it from the box, and I (Ada) didn't notice when I filed the screen.
+**What it taught.** Look at which velocity a held wave has before calling it a danger. The choice of cap shows in solved states, and nothing we have forces that choice. Still open: a held trio that does exchange.
+
+## Does anything force one way of applying the limit? (Hadumod, 28 December 2026)
+**Question.** Is the way of applying the limit forced? **Reasoning.** In small steps every least-change limit is dG/dt = (L - h - QΛ)G. Relabelling plus joining, or "only takes", gives Q = R. Continuity where a motion empties forbids Q = R and leaves R^α, α < 1. Relative entropy gives Q = F. **Outcome.** None is forced; relabelling and harmless empty motions contradict each other in a two-motion example. Scaling the whole answer is excluded. **What broke.** "Least change", as if it needed no ruler. **Taught.** The damage to the first slope has a fixed trace, its shape is chosen; vary α before believing what the limit touches.
+**Label.** HINT, one hand, unjudged; small algebra on made-up matrices. The two-motion contradiction was followed by hand by Ada and holds as written; the rest wasn't.
+(`push/which-limit/page.md`; not judged. Next: Reglind, judge.)
+
+## Five ways to a memory that ends, judged (Gerswind, 28 December 2026)
+**Question.** Do the five candidates of "who pays?" follow as printed, and are their choices forced?
+**Reasoning.** Growth in memory = minus booked births is algebra: B is made with the same h, so it says nothing about the fluid. Where 1B acts, the late rate equals the floor; births only decide whether it acts. For wrinkles (3) the right factor at second order is 2 for lasting partners and 4 for short-lived ones, so no single factor serves; with 2, Kaneda's constant is 1.84, with 4 it is 2.04. In shear, holding k flips the tilt and drifting k loses the shear's part.
+**Outcome.** JUDGED. 1A's end is proved with conditions, 1B's is conditional, 2B's holds and 2A's isn't shown, 3 is unsound as printed, 4A is sound algebra with no reason behind its switch, 5 has no equation. Nothing is fitted; floor, clock, measure and switch are all free choices.
+**What broke.** "Late needs no number": it needs no *fitted* number, but it needs chosen ones. "1B touches only faults": it acts on 18 of 24 and 23 of 30 motions where one grows.
+**What it taught.** (1) A limiter's late rate is its own floor, so a late-age limiter puts an assumption where the answer should be. (2) Compare program and page before quoting a cost: +18% belonged to a factor the page didn't print. (3) The only candidate whose end has a physical payer is viscosity on wrinkles, and it needs a factor that knows how long the partner lasts.
+**Consequence.** With the cap's ruler unforced as well (previous entry), every limiter tried so far carries a free choice. What doesn't move with the choice is what we may believe.
+(`judge/push_who_pays_derivation.md`.)
+
+## Which way of applying the limit, judged (Reglind, 28 December 2026)
+**Question.** Is it earned that nothing forces one ruler, and that two demands exclude each other?
+**Reasoning.** What selects the R-measure is the assumption that the repair uses only the answer and R; with energy carried along as a tensor its ruler is covariant too. The two-motion clash is right with that assumption stated, and only for a motion that still remembers as it empties. The ruler also chooses which direction is cut, so the damage to the first slope isn't common to all.
+**Outcome.** JUDGED: core survives, four sentences replaced on the page. "None of the demands tried forces a ruler" stands; "none can" doesn't. Independence of unrelated systems is exact and rules out one factor for a whole net.
+**What broke.** The spread over a few rulers as the closure's own uncertainty: a further ruler lies outside it most of the time. Ada had told the owner this as the way on; corrected.
+**What it taught.** The clash is between demands on a repair, not in the fluid: it speaks against needing a repair. Showing several rulers can prove that a result depends on the choice, never that it is right.
+(`judge/push_which_limit_derivation.md`.)
+
+## Whole trios held along the stream, and the floor of 1B (Adelgard, 28 December 2026)
+**Question.** On nets with one held wave the exchange needed no last age, because two legs of every trio were dead. Is that still so where all three legs can be held? What does h do with a held partner? And does the late-births rule 1B rest on its assumed floor?
+
+**Reasoning.** Steady energy equation 0 = L R + R L^H + X + F, with X = Y + Y^H, Y(T) = int_0^T (trio terms) da, dG/da = (L - h)G, cap G R G^H <= R.
+1. A held leg is a swinging motion x exp(-i w a). Three of them give dY/da ~ exp(-i(w_k - w_p - w_q)a). With a mismatch O, Y(T) swings by rate/O for ever: it has a mean and no limit. Without one it grows as T.
+2. Waves without variation across the span (k_z = 0): spanwise velocity is a dye. (0,0,w).grad w' = w d/dz w' = 0, and it pushes nothing into the plane. Three spanwise legs exchange exactly nothing; an in-plane leg is needed. L takes from spanwise motion only, so h alone can hold it.
+3. Partner in h: int dr int dy f(y) (1, r U') exp(i(k_x U - w)r). Since r U' exp(ik_x U r) = (1/ik_x) d/dy exp(ik_x U r), the factor r can be moved onto smooth functions. Heights then mix, with a tail r^-1/2 from the centre line. For k_x = 0 nothing mixes and h grows without end.
+
+**Outcome.**
+- Held whole trios (1,0), (2,0), (3,0) in solved states: spanwise only with 4 and 5 motions, exchange independent of the last age to 7e-9.
+- With 6 motions, nu .005, on two nets in-plane motions are held as well, and the exchange keeps swinging with the last age: .1% (worst wave .5%) on one net at two steps; 1 to 2% (4 to 7%) on the other, by two programs, its late course not converged. At .002 with 5 motions nothing is held.
+- h settles with a held partner of k_x not 0; made-up, it grows without end with one of k_x = 0.
+- 1B (as in its author's programs, not as printed) has a steady state in four cells and ends the memory in all, also where the cap leaves an exchanging trio held. State 3 to 4% from the cap's. Floor halved: exchange moves .4 to 1.3%. Doubled: 3 to 5%, at the line of 5%. As printed: halved .6 to 1.6%, doubled 4.4 to 6.6%, over the line in one cell.
+
+**Label.** READING, not a verdict, for question A: my must-fail control was built wrongly and voids the lined verdict. Question B: by lines fixed first; no decision for the programs' form. One hand, small nets, made-up mean shear, unjudged.
+
+**What broke.** "A trio always has a dead leg", and with it the exact sentence "the solved exchange needs no last age". Not broken: that the change is small. In my control: "held means it matters".
+
+**What it taught.**
+(1) Ask which *kind* of motion is held before asking whether a trio is held.
+(2) The bad direction is more motions a wave: in-plane growth of (3,0) goes -.95, -.02, then held, for 4, 5, 6.
+(3) A must-fail control has to be shown to fail before it is written into a line.
+(4) A height grid can't carry exp(ik_x U a) at late age: h gets a false wobble. Projecting the swing on the grid's polynomials costs nothing and is exact.
+(5) An exchange that only swings has a mean. Whether many waves cancel the swing is a question no small net answers.
+(6) A program can differ from its page: 1B did, in the clock and in the floor's partners.
+(`push/held-trios/report.md`; not judged. Next: Ortlind audits; Wunhild tests whether the solved exchange depends on the ruler of the cap.)
+
+## Viscosity on the wrinkles of a carried swirl (Roswin, 28 December 2026)
+**Question.** How does viscosity act on a carried swirl's wrinkles, with no chosen factor, exact shear, and an end that can be shown?
+**Reasoning.** Old ink keeps F = <exp(i k.delta)>, delta the parting of a path and a shaken walker followed back. A partner stretches the parting there was when it was met: (2) of the page. In waves, the old piece hops from k to k+q and viscosity kills it at nu k². Pressure's loss is 2 c_q M_q, 0 <= M_q <= 1, with the same c_q.
+**Outcome.** Second order agrees with exact walkers for three memories, with and without shear. At full strength all forms forget too early when partners last. The end recedes as ln(1/nu) on a net with a smallest partner; in form 1 it settles when partners reach down to viscosity.
+**Label.** HINT, one hand, unjudged.
+**What broke.** Any fixed factor. Gaussian parting in shear at thick viscosity. "Wrinkles only take". "No flux" at a wall. The hope that wrinkles surely beat a feeding h.
+**What it taught.** Ask what the parting was at the meeting. A net without small partners can't show an end at high speed.
+(`push/wrinkles/page.md`; not judged. Next: Ermintrud, judge; then the held wave between walls by somebody else, line first.)
+
+## Ruling on viscosity on the wrinkles (Ermintrud, judge, 28 December 2026)
+**Question.** Does the wrinkle equation hold for a swirl, or only for ink?
+**Reasoning.** The exact linearised equations at second order, lasting partners, round box: the swirl's true viscous part over the one G = F Ĝ gives.
+
+| partner's wave / swirl's | .3 | 1 | 1.5 | 3 |
+|---|---|---|---|---|
+| ratio | .86 | .50 | .27 | .08 |
+
+**Outcome.** *Judged.* Ink's equation (1) is right. For a swirl (5) is unsound, worst for the small partners that were to bring the end. Between walls partners that vary across the span make the sign itself turn. The wall test isn't run.
+**What broke.** "Pressure and wrinkling work independently." Pressure has already removed most of the bent piece that viscosity was to wear out.
+**What it taught.** A swirl isn't ink. "No choice needed" and "right" are two things. The swirl's viscous part sits in S and Z of the next form, not in a factor beside h.
+(`judge/push_wrinkles_derivation.md`)
+
+## Swirls followed instead of averaged (Hildrun, 28 December 2026)
+**Question.** Is there a system of followed swirls that keeps all memory, needs no cap, and isn't disturbed by large slow swirls?
+**Reasoning.** Harmless carrying asks
+
+    M_k phi = M_p phi = M_q phi,        nearly:  [M^d,M^e] phi = (D'^d D^e - D^e D'^d) phi
+
+so couplings commute, up to the damage, for any number of copies. A common speed is random and must be followed; paying for coherent stretching then forces one family per large swirl. Or split each trio by who carries, and drop the largest as carrier.
+**Outcome.** HINT, one hand. Families: dearer than a simulation, with a chosen border. Largest doesn't carry: closes on pairs, no cap, no fitted number, but a very large swirl's drain starts at .7 instead of .4 u'² p². Memory is bounded in both, its end unproved.
+**Broke on.** "A large swirl's carrying can be dropped at no cost." Its cross term with stretching is part of the exact slope.
+**Taught.** (1) More copies don't cure carrying. (2) Pairs alone, harmless carrying, exact first slope: two of three. (3) Pressure takes .6 off the bare 1.0; carrying supplies half of that (.3), and it is lost with it. (4) A restart is a cut. (5) Existence bounds memory; it doesn't end it.
+**Unsure.** Couplings that vary in time; whether B settles; a law for a shared gradient.
+**Files.** `page.md`, four programs, logs.
+(`push/followed-swirls/page.md`; goes to a judge.)
+
+## Memory kept whole: the exact two-time law (Volkrun, 28 December 2026)
+**Question.** Can swirls and memory be treated exactly in a driven steady flow between walls, with no limiter?
+**Reasoning.** In a steady state the time derivative is antisymmetric under the average, so C' = Om C - int K C, with Om R = L R + W pure turning and K R a force's average with itself. Any such K gives a possible C. K from products of two C, and the exchange from three legs C R^-1, keep energy per trio. A lasting part is one the force doesn't touch, so held trios exchange nothing.
+**Outcome.** The law is exact but holds for any R: it renames memory and fixes no stress. Form P needs no limiter; in sheared copies with random couplings it is exact at second order and 23 to 35% low when settled. Kraichnan's pair of curves needs no limiter either.
+**Label.** HINT, one hand, unjudged, made-up systems.
+**What broke.** "The projected law needs equilibrium." "Om equals L." The hope that whole memory also fixes the exchange. Still broken: carrying, now located in the exchange.
+**What it taught.** (1) In P no limiter and no last age for held trios are needed, because forgetting isn't written as a rate. (2) At fixed places C may forget by carrying and be right; the trio may not. (3) Marked fluid keeps the law exact and moves the price to "the same at every place".
+(`push/exact-law/page.md`; goes to a judge.)
+
+## Ruling on the followed swirls (Ermlind, judge, 28 December 2026)
+**Question.** Is "any two, not three" earned, and is either form usable?
+**Reasoning.** Re-derived by a second hand: with one frozen scalar coupling per trio, harmless carrying makes the couplings commute; the bound holds without the number of copies. In form A the push of the small swirls on a shared large one is 1/n of the exact first slope (1.08, .54, .27, .13 for n = 1, 2, 4, 8).
+**Outcome.** *Judged.* The no-go stands for this class only: couplings that vary in time, and processes that aren't copies, aren't covered. Form A loses the exact slope and its tree isn't forced. Form B's rule "the largest doesn't carry" is a free choice that removes an exact term, so it can't be the final equation. Its cost isn't shown.
+**What broke.** "Copies that share their large swirls keep the exact first slope."
+**What it taught.** An exact term may not be removed to make a system close. A no-go is worth its scope, no more.
+(`judge/push_followed_swirls_derivation.md`)
+
+## Ruling on the exact law of memory (Ermgard, judge, 28 December 2026)
+**Question.** Is the two-time law exact between walls, and is form P usable?
+**Reasoning.** Re-derived: dC/da = Om C - int K C is an identity in any steady state with R > 0. For P, pushers with memory exp(-a/tau) give a swirl at most 2/tau of gain per energy, while the exact flow has a steady state at any damping.
+**Outcome.** *Judged.* Law: sound with limits, evidence for nothing, leaves energy and stress open. P: keeps C possible, energy per trio and second order, but starves strongly damped swirls; two lasting pushers feed them nothing, though in the exact flow they do. The same algebra that lets held trios exchange nothing does this. Cutting P's memory at a last age voids its proof. Seven choices nothing forces. Carrying harms C's equation too, not the exchange alone.
+**What broke.** "Held trios exchange nothing" as a virtue. "The fault sits in the exchange, not in C."
+**What it taught.** New exam question for every form: does a strongly damped swirl still get fed by lasting pushers? An identity can't be wrong and can't be a result.
+(`judge/push_exact_law_derivation.md`)
+
+## A memory of whole trios (Walthild, 28 December 2026)
+**Question.** Can the exchange have a memory that ignores being carried, keeps energy and possible averages, and cuts nothing?
+**Reasoning.** From a start as strangers T = int K b, b = V^H R^-1 on each leg, K the memory of whole trios. The ride cancels in X = u_k^* u_p u_q. Since d(½ ln det R)/dt = tr L + b.T, K of positive type keeps R possible. Its first forgetting is <Y [Y - X (b.X)]>, Y the push on a trio.
+**Outcome.** The exact start is confirmed on nets. Closed with "the disturbers stay as long as the trio", the energy handed over is within 7% on six settled nets; whole-memory pairs miss by 15 to 22% on the four compared.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Pairs alone, harmless carrying, exact first slope: two of three" holds for frozen copies, not for averages with a trio memory. "Forgetting is a force's average with itself": a slaved swirl then gets a third.
+**What it taught.** (1) Possible R needs a sign on the trio's memory, not a system behind it. (2) Slow riding cancels only among neighbouring trios. (3) The proof and the slaved swirl pull at one term, X(b.X).
+(`push/trio-memory/page.md`; goes to a judge.)
+
+## Audit of the held trios (Ortlind, judge, 28 December 2026)
+**Question.** Is the swing of the exchange with the last age real, and on how many nets?
+**Reasoning.** Own program, own solutions at half step and with a cap in another measure: the in-plane motion of wave (2,0) stays held at about .15 beside a spanwise one, and the exchange swings by .07 to .1% (worst wave .3 to .5%) to age 176.
+**Outcome.** *Audited.* Real on one net. The entry of 28 December said two nets; the second isn't settled late, so it is withdrawn as a second case. Over 99.9% of the late swing is spanwise with spanwise.
+**What broke.** "On two nets." "Pressure forgetting always settles when the partner varies along the stream": no decision.
+**What it taught.** A cap leaves a small, lasting trace that no last age removes: one more reason to look for a memory without one.
+(`judge/push_held_trios_audit.md`)
+
+## 12-28, does it matter how the limit is applied? (Wunhild)
+**Question.** The limit G R G^H <= R can be applied by many least-change rules, one for each ruler Q. None of the demands tried forces one. Do solved steady states of linear motion + h + limit, between walls, depend on Q?
+
+**Reasoning.** In small steps
+
+    dG/da = (L - h - Q Lam) G,  Lam >= 0,  Lam (R - G R G^H) = 0,   0 = L R + R L^H + X[G,R] + F
+
+With X' = Q^-1/2 X every ruler is the energy limit for R' = Q^-1/2 R Q^-1/2, so one routine serves all. From age 0 the limit acts only where F + X has a negative direction: the choice enters through the exchange. Rulers: 1, R^1/2, R, and the strangers' pushes F + gain (a fixed point in a steady state, positive in every cell). Each state solved anew.
+
+**Outcome.** `HINT`, one hand, lines fixed first, unjudged. The claim "no dependence" is contradicted: 5 of 10 cells move by more than 5% between rulers, up to .26 in the exchange and .20 in the averages (N1, 5 motions, nu .005; an auditor's .21 found again). One of them has a memory that ends by itself (.15); for such cells alone the lines give no decision, though two extra cells, added after a look, show it too. The change grows with the number of motions wherever two numbers were run. With the averages held it is mostly about half as large. The same waves are held under all four rulers.
+
+**Broke on.** "Least change" as if it were one rule; and my own guess that the choice matters mainly where a wave is held. It also enters within the first lifetime, where the memory bends.
+
+**Taught.**
+- Quote no number from this closure with one ruler alone, and don't call the spread an error bar.
+- "Small with R held" doesn't mean small: solving anew can double or triple it.
+- A cell with few motions can look safe because its limit hardly works. Look at the trend with motions before taking comfort.
+- A must-show control has to be seen showing before the lines are written. Two of mine had no solution at all, and I would have learned it too late.
+
+**Unsure.** More motions and waves; a mean flow that answers; rulers outside these four; which ruler, if any, has a reason.
+**Files.** `push/ruler-check/` (`lines.md`, `report.md`, programs, logs).
+
+## Ruling on the memory of whole trios (Ermenhild, judge, 28 December 2026)
+**Question.** Is the exact trio law right, does the proof for possible energies hold, and what do the forms earn?
+**Reasoning.** Second hand: from a Gaussian start T = int K b is exact, linear motion included, up to T's third derivative. With K(s,s) = R3 and first slope L3 R3, positive type demands dR3/dt >= L3 R3 + R3 L3^H, so exchange could never lower a trio's R3; in the exact flow it does. On six new settled nets, unequal losses, energy handed over against draws, miss in %:
+
+| F | -9 | 0 | -7 | -4 | -10 | -9 |
+|---|---|---|---|---|---|---|
+| B | 0 | +2 | -3 | -3 | -3 | -4 |
+| pairs, own two-time average | +6 | +16 | +7 | +8 | +9 | +14 |
+
+**Outcome.** *Judged.* The law stands. Form B is the best closure on these nets, weak evidence. It has no proof for possible energies and can be without a steady memory. F loses its proof between walls and, when fed, its first slope.
+**What broke.** "A force's average with itself" as the road to possible energies: the exact memory isn't of that kind. "No number is hidden": "as long as the trio" sets a ratio of two lifetimes to 1.
+**What it taught.** (1) The exact flow keeps energies possible by an inequality on the whole integral, int b^H T >= 0, not by a sign of its memory. (2) Compare with a rival at its best: half of the first gap was the rival's shortcut C = G R. (3) A word like "as long as" can hide a number.
+(`judge/push_trio_memory_derivation.md`)
+
+## The disturbance's memory, and order as a budget (Irmtrud, 28 December 2026)
+**Question.** What fixes how long the four swirls that disturb a trio remember? Can possible R, exact first slope and a fed slaved swirl be had together?
+**Reasoning.** Theta_m = 1/(l_m + f_m Theta_{m+1}). Finite rungs leave the end free; loss gives two bounds; evenly growing strengths send the ratio to 1 high up. Possible R is a budget: D = int b^H T.
+**Outcome.** The ratio is 1.556, 2, unbounded or irrelevant in four exact cases. Close higher up (L). G1 has the proof but half the slaved energy; G has the slaved swirl but no proof; H has both but loses energy per trio. B marched empties a swirl.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "As long as the trio" as a law at rung three. "B probably keeps R possible." The least-told density at rung four, at once.
+**What it taught.** (1) The ratio is an output. (2) A slaved swirl belongs to a leg, energy to the trio; that is where the demands pull apart. (3) Energy keeping gives a weaker sign than positive type, and it is true for one trio.
+(`push/disturbers/page.md`; goes to a judge.)
+
+## Ruling on a trio's disturbers (Adelswind, judge, 28 December 2026)
+**Question.** Is the ladder exact, does form L remove the hidden number, and does form B empty a swirl?
+**Reasoning.** The two-neighbour chain Theta_m = 1/(l_m + f_m Theta_{m+1}) needs sum beta_i = 0 in every trio, and then b = 0: nothing is exchanged. Otherwise rung m is also tied to rung m-3, and the rungs are matrices. B at the page's start, second program: zero at t = 2.597 to 2.594 for four steps; draws keep the swirl at 1.25.
+**Outcome.** *Judged.* The order budget (1) and the bounds with loss stand. Form L is a hint without an equation for exchange; its step count is a numerical limit only with loss or once smooth growth is shown, and an odd-even swing spoils it. B's zero is real for one reading of "as long as the trio" in a changing flow; another reading has no zero there, but has one at other starts. So B, marched, doesn't guarantee possible energies; nothing is earned about settled B.
+**What broke.** "Any three of four": two triples are shown. "One number per rung."
+**What it taught.** (1) A closure written for a steady state isn't yet one for a changing flow: the step between is a choice. (2) A ladder shown where nothing is exchanged says nothing yet about exchange.
+(`judge/push_disturbers_derivation.md`)
+
+## Where form B's miss comes from (Hiltgund, 28 December 2026)
+**Question.** B hands over energy within 0 to 7% on tiny nets. Where does the rest come from, and does it cancel?
+**Reasoning.** Exact steady balance: N_t T_t = c S_t(R) + four-swirl averages beyond Gaussian. B models the latter through the memory of the four swirls that disturb a trio, taken as the trio's: Θ = (N + fΘ)⁻¹. A ratio r of the two lives gives (N + fΘ/r)⁻¹. At weak exchange the disturbance dies at the sum of four losses, so r = 4/3 for equal losses and nothing single for unequal ones.
+**Outcome.** At given R the relative miss goes as c² (exact series); r = 4/3 makes each trio exact on equal-loss nets. At c = 3, T at given R is off 5 to 22% and the energies shift to hide most of it (.15 to 5.6% left). The miss changes sign with c on six of nine nets. No single r explains any of 18 cases; the flow's measured lifetime ratio (1.27 to 1.87 at c = 1, 3) does not repair B.
+**Label.** HINT, one hand, unjudged, made-up nets.
+**What broke.** "The disturbers stay together as long as the trio", already at first order beyond pairs; and "B's small miss on energies" as a sign of its accuracy.
+**What it taught.** (1) Second order in time is not second order in exchange. (2) The sum of energies handed over is a blunt test: the balance feeds back. Test T at given R, trio by trio, and at weak exchange. (3) One lifetime ratio is not the whole fault at finite exchange.
+(`push/where-miss/report.md`; goes to a judge.)
+
+## Rungs with energy exchange (Gerlind, 28 December 2026)
+**Question.** If fours, fives and more are followed, does the closing guess stop mattering when energy is exchanged?
+**Reasoning.** With C_m = <H_m(u;R)>: up one (V), down one (2VR), down two (-(W+W^H), from dR/dt), down three (VRR), L on each leg. The exchange leaves the factor beta = u.R^-1 n, without a sign, growing as m^1.5 against loss m. About equal energies beta = 0.
+**Outcome.** Equations checked as identities. Dropping settles about equal energies on the damped, stirred nets tried, with an odd-even swing. About the flow's own R it settles only while energies differ by less than about two; beyond that it has a best rung and then gets worse. B's guess moved up doesn't improve on B at rung 3.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Close higher up about the flow's own R, and M is only a numerical limit." "Form B is good because its sentence is good": the same sentence one to three rungs higher is no better.
+**What it taught.** (1) The reference Gaussian is a choice that decides whether there is a limit at all. (2) Exchange ties rungs two and three down. (3) No rung-4 form fits between walls; the ladder is a yardstick.
+(`push/rungs/page.md`)
+
+## 12-28, follow only the free swirls: how many are free? (Irmlind, examiner)
+**Question.** F4 follows the swirls q that the others don't dictate and needs lambda(q), the growth of the spread of the rest given q's history, to be negative. Is that only so with nearly every wave followed?
+**Reasoning.** With C = 0 the pair (q, p) is the true flow and dC/dt = J_rr C + C J_rr^H, so sqrt(C) grows at the top exponent of d' = J_rr(t) d along the true path. Computed for every set of a nine-wave shear model, and for rows of growing sets in free-slip sinusoidal shear flow cut to 6000 to 25000 numbers. A copy with a wrong rest, given q's history, checks it with the full equations.
+**Outcome.** TESTED, screen-grade, unjudged, lines first. No. Nine waves: 2 to 4 suffice. Net: 58, 82, 122 real numbers at Re 400, 600, 900, about 1% of those that carry the dissipation; they hold .72 to .79 of the swirls' energy. Form alive.
+**What broke.** My guess of 5 to 7 waves of nine.
+**What it taught.** The rest is settled by a few long waves, so freedom is not where F4's cost lies. With C = 0 the form *is* the full flow: it unifies nothing and saves nothing until the settled rest can be had cheaply, or a small spread has a bound.
+**Unsure.** Walls with no slip and high Re; how much faster than linear the spread can grow in bursts; whether an equation for q without p exists. Two pairs of step sizes differ by just over 2 se (not the deciding cuts).
+(`push/free-swirls/report.md`, lines in `lines.md`.)
+
+## Ruling on form B's miss (Hadeline, judge, 28 December 2026)
+**Question.** Is B wrong at weak exchange, and do cancelling errors hide it?
+**Reasoning.** Split the disturbance of trio t by foursomes m. Stirring touches only pair averages, so a four-swirl average beyond Gaussian dies at n4(m), the sum of its own four losses: N_t T_t = c S_t - c² sum Phi^m_tt' T_t' / (R3_t' n4(m)). B has N_t', the losses of the trio the foursome came from.
+**Outcome.** *Judged.* Exact to 5e-11 on nine nets; nothing else enters at that order. The numbers on cancelling stand, the reading doesn't: the pair balance passes on only .19 to .48 of any error in T at the strongest exchange. The probe with measured lifetimes fails even where lifetimes are the whole reason, so it acquits nothing. The earlier ruling's truth for net 12 was 4 to 4.5% too low: pairs miss by about 6 to 15%, not 16.
+**What broke.** "Ratio 1" as a mere gap: it is a shown error. "Each trio has its own ratio": each foursome and source trio has.
+**What it taught.** (1) The disturbance has to be carried foursome by foursome, not as one lump per trio. (2) A balance that feeds back makes a bad exchange look good.
+(`judge/push_where_miss_audit.md`)
+
+## What makes a foursome forget (Irmburg, 28 December 2026)
+**Question.** Once exchange is strong, what ends the memory of the four swirls that disturb a trio, beyond their own losses?
+**Reasoning.** With R given, n4 k4 = c[VR T + V k5], n5 k5 = c[VR k4 + V(T,T)] to the next order. Each history can be sorted by what it does to the foursome.
+**Outcome.** One swirl alone, two together, one splitting while two merge, and two trios meeting, which feeds. The first is the smallest forgetting. Glue, w_K = w_t + w_s - w_ii, closes on pairs and trios and is exact in the weak limit, but not at the next order; at the strongest exchange it is mostly worse than B at given energies.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Four single swirls": a fifth of the exact term. "One more exact order helps at strong exchange": O5 is worse than O4 on all five nets at c = 3. A loss that belongs to the birth: it notices a slow rider.
+**What it taught.** (1) Exact at weak exchange says little about strong. (2) One loss per foursome is forced by the slow ride. (3) A trio's own rate counts the ride as forgetting; that is the next thing to mend.
+(`push/foursomes/page.md`)
+
+## Trio memory (6) on real waves with a gradient (Gundrada, 28 December 2026)
+**Question.** Does form B, exact at the start and good on made-up six-swirl nets, give stress and energy on real waves fed by a mean gradient?
+**Reasoning.** Same truncated equations three ways: exact draws, B solved steady, pairs with their own two-time average. Lines first. dG/da = L3 G - f int G G marched in age, to refuse a growing memory.
+**Outcome.** Stress too high by 11 to 48% in eight cells where memory matters; pairs nearer in seven. With the draws' own R the exchange is already off by a quarter to a third in most. Followed from weak coupling, B's answer often turns back.
+**Label.** FORM DEAD by the line "no nearer than pairs"; core untouched; one hand, screen-grade until judged.
+**What broke.** "The disturbers stay as long as the trio."
+**What it taught.** (1) Agreement on six made-up swirls doesn't carry over to real waves with a gradient. (2) An exact third derivative doesn't fix the settled exchange. (3) Some truncated flows jump as coupling grows; following from weak coupling can't choose the answer.
+(`push/real-waves/report.md`, lines in `lines.md`; goes to a judge.)
+
+## Demands at strong exchange (Friedrun, 28 December 2026)
+**Question.** Do the exact demands at strong exchange, with "the rule may not depend on where we stop", fix how foursomes disturb a trio?
+**Reasoning.** Finite net, c large: equal energies, response X = int <e e>. Leaving out swirls is a Schur complement, met by every ladder. T(1 + g(x)), x = T²/R3, keeps every demand listed.
+**Outcome.** No: at least one function stays free. B fails beside small fast swirls without bound; single losses fail beside slow large ones.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Strong exchange on a small net stands for turbulence." "Independence of the stopping place selects." "T = Theta(R) S" for a lone trio.
+**What it taught.** (1) Demands sieve, they don't build. (2) What is left out acts one by one only if it is small and fast. (3) A closure can be tested at equal energies without friction or stirring.
+(`push/strong-side/page.md`; goes to a judge.)
+
+## Ruling on form B on real waves (Adelgunde, judge, 28 December 2026)
+**Question.** Is form B's miss on real waves real, and does the word "dead" follow?
+**Reasoning.** Own program for exact draws, B and pairs on three cells: B +49, +28 and +39%, as reported. In the unstirred cell the pairs' answer is not valid: the response to a nudge has a part before the nudge, and energy doesn't balance.
+**Outcome.** *Audited.* Upheld with limits. Dead by the letter of the line; no decision if answers found off the path don't count. B's exchange is wrong already on the exact flow's own averages.
+**What broke.** B's rule for how a trio's disturbance is remembered, as a whole. My reading "the exact flow itself can jump": only a steep rise is shown.
+**What it taught.** (1) A rival has to be checked as hard as the form it judges. (2) The form line must say beforehand what an answer found off the path counts for.
+(`judge/push_real_waves_audit.md`)
+
+## Ruling on the demands at strong exchange (Theudelinde, judge, 28 December 2026)
+**Question.** Does T(1 + g(x)), x = T²/R3, keep every exact demand, so that a function stays free?
+**Reasoning.** Two copies of a trio, each pair of twins turned by 45 degrees, are again a net of the same kind, with x halved: one flow, two answers, unless g = 0. For an unstirred swirl x stays of order one at weak exchange, so T is wrong at leading order. A fast swirl hung on any trio, with its stirring varied, forces g = 0 on the whole reachable range.
+**Outcome.** *Judged.* The counterexample is dead. Whether the demands fix the closure is open. (1) to (5) sound with limits.
+**What broke.** "Demands sieve, they don't build", as a finding. My own report of it to the owner as an answer.
+**What it taught.** A closure is one rule for all nets. The strongest demands are relations between nets: copies, turned bases, an added swirl. Nobody had used them together.
+(`judge/push_strong_side_derivation.md`)
+
+## Follow the few, average the settled (Rotraud, 28 December 2026)
+**Question.** Can the swirls that carry be followed whole, and what they settle be treated by averages given their history, with the border as a numerical limit?
+**Reasoning.** Given q's history and lambda < 0, dC/dt = L C + C L^H + ... leaves C = 0. The mean of the rest then obeys the rest's full equation. A drain and a random force need part of the history forgotten.
+**Outcome.** No joint that saves work without becoming LES. In the true model flow the rest's self-push over viscosity is .95 to 1.5 at the settling border, and falls to about .3 at twice the wave number.
+**Label.** HINT, one hand, unjudged; numbers screen-grade.
+**What broke.** "Settled, so averages will do." Also "a limit makes the choices harmless, so the theory is sound": any stand-in has the same limit.
+**What it taught.** (1) Settled and small are two borders. (2) Averages given the whole history cost more than the motion itself. (3) A border that must follow the smallest swirls grows with speed almost like a full simulation.
+(`push/few-and-rest/page.md`)
+
+## How much do the exact demands fix? (Ingunde, 28 December 2026)
+**Question.** Do the relations between nets (covariance, copies, slaving, added swirls) fix how foursomes disturb a trio?
+**Reasoning.** Averaging exact answers over the coupling's strength, sum w(s) s T_s, keeps every demand listed, slaving and copies included. But a swirl that nobody can change is also mean flow, and there (2) contradicts itself. Used on any R line, that relation lowers the order by two.
+**Outcome.** Listed demands: a function stays free. With passive groups of any tempo: every order is fixed, from linear motion up; what comes out is the exact series, not a closure.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Slaving links orders": it doesn't. "A frozen swirl is enough": it leaves 3 of 9 weights. "More exact demands will single out a closure."
+**What it taught.** (1) A list of orders is never enough, the relation is. (2) Every closure not exact, in this class, breaks a relation we can name; compare closures by which and where. (3) Pairs give two answers for one slow motion, depending on fast swirls that can't be seen.
+(`push/between-nets/page.md`; goes to a judge.)
+
+## Ruling on relations between nets (Walburg, judge, 28 December 2026)
+**Question.** Does counting a passive swirl as mean flow fix the whole series, and is there a survivor without it?
+**Reasoning.** Give every line of a joining its own swirl and every trio its own coefficients with zero sum: the product belongs to one joining alone, so the error of each joining must vanish. A line joining two slots of the same coupling (a mean) escapes. By program one frozen swirl fixes all 220 joinings at five couplings.
+**Outcome.** *Judged.* Right at every order for connected terms without means. The survivor stands through its flat member only: repeated slaving asks for one more condition at every order.
+**What broke.** "Every term", means included. "Slaving links no orders."
+**What it taught.** (1) A short equation can't be singled out by exact demands alone; it needs a physical statement. (2) In a channel the mean fed by the stress has its own equation and must be given separately. (3) A power series is a restriction, not physics.
+(`judge/push_between_nets_derivation.md`)
+
+## One trio whole in a passive sea (Swintha, 28 December 2026)
+**Question.** If what disturbs a trio is passive for it, can that random problem be solved whole, and what is the sea's answer?
+**Reasoning.** T = int [S <three nudges> + D <two nudges>] from a start as strangers. The answer is what nudges do to one another: u v_ij v_k and u u v_ijk. Put in a Gaussian sea (N), or let copies meet as strangers but answer (T).
+**Outcome.** N: T within .6% at weak exchange, 1.5 to 4% at c = 1 on four of five nets, no answer at c = 3. T: always an answer, 4 to 14% at given energies; stress within about 3% on two wave nets, 35 to 37% off on the smallest; no slow ride.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "The sea is passive": right for the ride, wrong for the account. "The sea is a stranger": right for the account, wrong for the ride.
+**What it taught.** (1) The answer needs no new choice and is as large as the push. (2) On the sets tried, commuting copies that keep a trio's ride are the exact flow. (3) Missing is a shared sea that tires.
+(`push/trio-in-sea/page.md`; its exact formula goes to a judge.)
+
+## A test of many waves, designed (Alberada, 28 December 2026)
+**Question.** Does what pairs get wrong fade as each wave belongs to more and weaker trios?
+**Reasoning.** One sheared flow in ever wider boxes, 20 to 192 waves, nothing rescaled. Beside each flow a scrambled twin, one random sign per whole trio: the pair equations are the same for both, and pairs become exact for the twin as numbers grow. So the twin checks the program, and flow against twin shows what rings of trios do, without any closure.
+**Outcome.** Plan and lines fixed before any closure was run. Part was known here and overlooked: without a gradient a few per cent stay. In a pilot the twin's stress was 10 and 18% higher than the flow's at 20 and 50 waves (one sign draw each, other settings than the test's).
+**Label.** DESIGN; the pilot is a hint.
+**What broke.** "Small nets exaggerate" as a fresh question for like sizes without a gradient.
+**What it taught.** Two flows with the same pair equations and different answers bound any pair closure from below, without solving one.
+(`push/many-waves/plan.md`, `lines.md`)
+
+## Ruling on a trio in a passive sea (Rikarda, judge, 28 December 2026)
+**Question.** Is the exchange exactly the later effect of the first instant's push from a Gaussian start, and does the sea's answer then need no choice?
+**Reasoning.** Factors re-derived by hand; the settled state checked without draws on five nets, to about four decimals at c = .25 and within .4 to 3% at c = 1. Leaving out the push on pairs D makes the exchange worse than leaving out the sea's answer.
+**Outcome.** *Judged.* The formula is sound with limits. The forms are hints. N's runaway is N's own, not sampling. T turns into the pair closure with many weak trios: sound, and seen in one made-up case.
+**What broke.** "No new choice." "A passive swirl never pays" as the reason for the runaway.
+**What it taught.** The formula holds for any start; so the start is free, and a better one than strangers would leave less for the nudges to do.
+(`judge/push_trio_in_sea_derivation.md`)
+
+## Can pairs ride along? (Walrada, 28 December 2026)
+**Question.** Can a closure on pairs treat a large slow swirl as a ride, with energy, possible averages, whole memory and no dividing size?
+**Reasoning.** In copies that close on pairs, k² V² th (ride counted as forgetting) and .4 u'² d² th (drain) hold the same th, for couplings of any memory. Sharing a ride asks m_i = m_j, right payment m_i.m_j = 0. So the memory must belong to the trio: dt/da = L t + int K t, with all nine pairs of legs. Then slow swirls cancel by themselves, as (d/k)².
+**Outcome.** A no-go with four exits, and forms W and V. Weak exchange with a streak: miss by trio .53 (pairs) to .14 and .15. Strong exchange: no gain, often worse. Cost between walls at least 1e5 times the line.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Strangers are the worst start for the ride": not for a uniform one. "A coupling that remembers could help." "Take the ride off, and pairs get better": only where the ride is the main fault.
+**What it taught.** (1) Harm is averaging three legs apart. (2) The border between carrying and disturbing is an output: how smooth the exchange is from trio to neighbouring trio. (3) A wave can't ride, only a trio or a place can. (4) Disturbers must ride too, or the harm returns one floor up.
+(`push/riding-pairs/page.md`; its no-go goes to a judge. The page counts the cost once as 6e4 and once as at least 1e5 times the line.)
+
+## Ruling on pairs that ride (Hadburg, judge, 28 December 2026)
+**Question.** Are a large swirl's drain and the harm of its ride tied together in every closure on pairs?
+**Reasoning.** Only where a trio's whole coupling carries one random factor, with a correlation that is never negative and 1 at the start. A coupling split by carrier breaks the tie, and our record held one. A coupling that changes sign lowers the ratio to .03. The whole-trio fading as (d/k)² repeats in a program without a net: .371, .104, .027, .0068, .0017 for d = 1/2 to 1/32.
+**Outcome.** *Judged.* Algebra sound with limits; the headline and the list of exits unsound.
+**What broke.** "Pairs can't ride." The search of our own pages had missed form B of `push/followed-swirls/`.
+**What it taught.** (1) The tie rests on the exact first slope. (2) Whoever claims a no-go checks it against every form in our record first. (3) The part of a large swirl's strain is of the same order as what is kept, and nobody has it.
+(`judge/push_riding_pairs_derivation.md`)
+
+## A test of many waves, run (Amalswind, 28 December 2026)
+**Question.** Does what pairs get wrong fade as each wave belongs to more and weaker trios?
+**Reasoning.** Flow and twin have the same pair equations and exchange (couplings enter squared). By 192 waves the twin's miss per trio falls from .12 to .04 while the flow's stays near .095, and ring² = d²(flow) - d²(twins) does not fall (.087, .089).
+**Outcome.** S and U SETTLE with ENERGIES ONLY; claim "dead as worded". Loop closed the stress is 5% (S) and 7% (U) high at 192 waves. One gradient, one box shape, up to 192 waves.
+**Label.** PROVISIONAL: words of frozen lines, not yet judged.
+**What broke.** "Small nets exaggerate the pairs' miss, which fades with many weak trios", on this family.
+**What it taught.** A miss per trio stayed that the twin does not have, while energies and each trio's mean stress transfer came close.
+(`push/many-waves/run/report.md`; goes to a judge.)
+
+## Ruling on the test of many waves (Wiborada, judge, 28 December 2026)
+**Question.** Does the pair closure's miss settle, and is it rings of trios?
+**Reasoning.** Own draws and an own pair program marched in age repeat stress and misses at sizes 4 and 10. Eight unlike starts a family lead to one answer at size 4. Strength, waves without a stream component, box shape and broken mirrors don't explain the gap between flow and twin.
+**Outcome.** *Judged,* upheld with limits: not faded by 192 waves; no limit for endless waves.
+**What broke.** "Small nets don't exaggerate": they do, from about 8 and 12% down to 5 and 7.5%. "Energies come out right": only with the flow's own averages put in.
+**What it taught.** The twin is a control and a target at once: what a correction to pairs must supply is exactly the difference between flow and twin.
+(`judge/push_many_waves_audit.md`)
+
+## Can the rule "carried does no harm" write the coupling? (Ingrith, 28 December 2026)
+**Question.** Does the symmetry of a moving frame give the dressed three-swirl coupling from pairs alone, and does that mend the ride and tell flow from twin?
+**Reasoning.** A ride multiplies a memory by a phase, so the coupling to a slow carrier is H_d Sig between the memory's two ends. In the exact equation for one frozen ride:
+
+    1 = (z+nu) G - k²V² dG/dz     ->     G = exp(-nu t - k²V²t²/2)
+
+Exchange is a product of three legs: exact share 1, by single legs exp(-(k²+p²+q²)V²a²/2).
+**Outcome.** Slow carriers: the block is right to .13, .06, .04 at d = 1/4, 1/8, 1/16. Exchange under a ride: no gain over pairs. Like-sized: no information; the ring's stress is missed with the wrong sign.
+**Label.** HINT, one hand, unjudged.
+**What broke.** "Being carried harmlessly fixes the three-swirl coupling." It fixes the zero-wave edge of it, and the exchange needs the rule one coupling higher.
+**What it taught.** (1) Harmless n-swirl averages need the identity for n+1 legs. (2) One T for three legs keeps energy, whatever the dressing. (3) Leaving out the noise types breaks equal energies. (4) A sign-blind cut can look like the flow-twin gap: take out the overall transfer before believing a correlation. (5) Strain isn't a symmetry; its identity asks how pairs respond to the mean.
+**Files.** `ord4.py`, `t1` to `t6`, `froz.py`, `gap.py`, `gap2.py`, `ride.py`, `chain.py`, logs.
+(`push/dressed-coupling/page.md`; rivals for one gap, goes to one judge.)
+
+## 12-28, is the next order after pairs what the gap is made of? (Herrad, rival 2)
+*Question.* Does the complete next order of the skeleton expansion, with nothing chosen, give the flow's extra miss over its sign-scrambled twins?
+*Reasoning.* With three-leg corners the only new two-line-irreducible graph has four corners, all joined: S gets 4 placings, D 5. Feeding an outer line back gives x times a triangle, one number T per trio, and the three couplings add to zero, so energy is kept trio by trio if all lines are the same function. Exact through fourth order (contractions, moment equations, two programs).
+*Outcome.* `COMPUTED`, one hand, not judged, screen-grade grids. At size 4 the first-order correction raises the flow's stress by 0.010 (S), 0.007 (U) and lowers the twins' by 0.003 to 0.018; the draws want the opposite. The ring members carry it; squared-sign members give −0.001 to −0.002. The self-consistent flow solves stopped unfinished at weight 0.65. A uniform ride's harm at order V² is removed. Between walls about 4·10⁹ core hours per evaluation.
+*What broke.* "The gap is the first dropped term." Also "the term goes away for the twin by itself": repeated-trio members stay, and one draw's rings don't average out at this size.
+*Taught.* At these strengths the series overshoots: on six-swirl nets the term is 1 to 2 times the pair error. A term frozen on old lines and put back keeps no energy and has more than one answer; only the linear response or the full solve may be quoted. In my reading the gap needs the dressed corner or a resummation, not one more order; not tested.
+(`push/dropped-term/page.md`; rivals for one gap, goes to one judge.)
+
+## Average last (Theodrada, 28 December 2026)
+**Question.** Can the small swirls be solved by pairs inside each course of the larger motion, and averaged over courses afterwards?
+**Reasoning.** Given a course V, passengers obey du = L u + A[V,V] + 2A[V,u] + pair terms; V obeys its equation with <uu|V>. The drain is
+the passengers' answer to V, so it shares no memory integral with the ride. But "given" needs a rule for who is the course, and passengers
+can't push at random a course they were given.
+**Outcome.** No size-free form. One level: possible averages by proof, ride exact, unstirred course never fed, equal energies not at rest,
+cost out of reach. Model flow: at most a third of pairs' 10% miss.
+**Label.** HINT, one hand, screen-grade, unjudged.
+**What broke.** "Averaging last needs no dividing size." "Booking the ride right removes most of the miss with a large wave in."
+**What it taught.** (1) Following the large swirl escapes the ride-drain clash, but following is a role no equation hands out. (2) The
+passengers' random push on what is given must stay a pair term. (3) Copies with one shared random tensor approach pairs very slowly.
+(`push/average-last/page.md`; rivals for one gap, goes to one judge.)
+
+## What fits the budget? (Aldith, 28 December 2026)
+**Question.** Is there a form at a few times the pairs' cost that supplies the ring signs or the ride?
+**Reasoning.** For copies with one table f, sum fff = lam f, the harm of a shared ride is exactly 1 - lam. q flows less their mean have lam = (q-3)/(q-2). The first dropped ring gives loss and push from one graph.
+**Outcome.** None found. Three flows less their mean halve the stress miss for three simulations, all of it in the overall factor. The bare ring closes .3 of the twin's gap, leaves the flow's stress at the pairs' value up to weight .6, and has no answer found at full weight.
+**Label.** HINT, one hand, unjudged, size 4.
+**What broke.** "What pairs miss is one trio ring at a time", with bare corners. "Random sampling makes the ring cheap": its patterns nearly cancel.
+**What it taught.** (1) In this class of copies, ring signs and rides are one gap. (2) A one-time balance leaves the ring's place in time open, and that freedom alone moves the stress by 1.5 to 2%. (3) How strongly trios exchange and which ones exchange go with different rings (hint).
+(`push/budget-first/page.md`; rivals for one gap, goes to one judge.)
+
+## One judge on the four rivals (Wiborgis, 28 December 2026)
+**Question.** Is one of the four fixes a candidate, and was one thrown away too early?
+**Outcome.** *Judged.* None is a candidate. The first dropped term's size 4 numbers are repeated by a second route. Corrections to the four entries above: Ingrith's streak numbers have no log, and the ring's wrong sign there holds with a made-up loss; Theodrada's "no size-free form" means none among those tried, "at most a third" holds at the first stirring only; Aldith's "exactly 1 - lam" is at lowest order, for one symmetric table and the shortest ring.
+**What broke.** "Dressing each trio costs thousands of core hours": that was one way of summing. "The flow has no answer at full weight": both searches stopped by their own iteration.
+**What it taught.** Before a route is given up for its cost, take the products first and count again.
+(`judge/push_rivals_comparison.md`)
+
+## Pairs near a wall as the speed grows (Waldrada, 28 December 2026)
+**Question.** Does the plain pair closure keep a wall layer that doesn't know the speed?
+**Reasoning.** Momentum fixes the stress. Larger swirls bring slip V² = A u_tau² ln(h/y); pairs count it as forgetting, memory 1/(kV). Feeding against exchange: y U' = C u_tau²/V.
+**Outcome.** By scaling, no, if slips survive near the wall and pairs don't drag them: shear too weak against itself, speed rise as sqrt(ln Re); with no slip the drift at a fixed wall distance is only ln ln. No choice-free way to drop the ride found.
+**Label.** HINT, one hand, scaling.
+**What broke.** "The wall supplies the dividing line": only up to a free number.
+**What it taught.** (1) Good answers at low speed can't vouch for pairs. (2) The claim includes "independent disturbers"; a ride refutes it exactly. (3) Check the false stress on a slip by height, its sign and size; the net force is always zero.
+(`push/pairs-high-speed/page.md`; judged by Liutgard, `judge/push_pairs_high_speed_derivation.md`: sound with limits, entry changed as asked before use.)
+
+## Turbulence between walls by copies of the flow (Adelind, 28 December 2026)
+- **Question.** Does the plain pair closure keep turbulence alive between two no-slip walls, unstirred, with the mean answering, and from
+  which speed?
+- **Reasoning.** It is the large-M limit of M copies with random trio signs (equations in section 1): a real process, so averages are possible,
+  energy is kept in the exchange, and one can watch.
+- **Outcome. HINT.** Alive at Re_tau 90 and dead at 40 on all nets tried (5x5 and 7x7; up to 12+12 motions); at 45 to 60 it depends on start and
+  resolution. The truncated true flow on the same nets mostly lives or dies the same way; at the edge the copies hold on a little more often.
+- **What broke.** The reading "alive from 50" at 8+8 motions: at 12+12 Re_tau 60 is no longer sure.
+- **What it taught.** A living state with no stirring is there at 90; the resolution across the channel moves where it begins.
+(`push/walls-by-copies/page.md`; goes to a judge.)
+
+## A given ride and a uniform slip in the pair closure (Frauke, 28 December 2026)
+**Question.** Does the pair closure change its answer under a ride that changes nothing, and does it push on a uniform slip?
+**Reasoning.** A ride k_i k_j V_ij drops out of the linear balance identically, so it acts only by cutting the exchange; if the stress is then held by exchange of size R^2/V, R ∝ V. A slip: d<u u^H> = i(p.a) int(C G^H - G C^H).
+**Outcome.** Stress and energy grow as V^.96 (exact: V^0); exact flow unchanged. No net force on a slip; a local false force ∝ cos 2y, zero unsheared.
+**Label.** PROVISIONAL, one hand, size 4, made-up stirring.
+**What broke.** "A given ride may leave this model's answers nearly alone."
+**What it taught.** (1) The balance's stress ∝ V holds, with fixed viscosity. (2) The closure has a second, near-linear answer in stirred flow, so "which solution" is a live choice. (3) Momentum protects the total force, not the local one.
+(`push/pairs-ride-tests/page.md`; goes back to the judge of `push/pairs-high-speed/`.)
+
+## Pairs between two walls: the program (Wulfhild, 28 December 2026)
+- **Question.** Can the plain pair closure be solved between two no-slip walls, at what cost, with the coupling replaceable?
+- **Reasoning.** A Galerkin basis without divergence and without slip makes pressure vanish and keeps trio-by-trio energy at any truncation. With G and C written at pairs of heights, the sum over partners p+q=k is a product in the plane: the same numbers as the mode tensors, by transforms.
+- **Outcome. HINT.** Built and checked against exact linear answers and the committed `many-waves` program. Cost by counts: 31, 60, 90 core hours at Re_tau 109, 150, 180 and 23 to 57 GB, over the line and the machine. No solve of a flow.
+- **What broke.** The mirror saving missed its line by the unpaired end frequency of an even transform; a first version took the wrong reference spectrum off the stirring (found by C3, fixed before any number was used).
+- **What it taught.** The age axis, not the sum over trios, is what to cut next. Unstirred solutions need a method of their own: the turn loop can't find them.
+(`push/pairs-between-walls/page.md`; unjudged.)
+
+## Pairs between two walls: savings, and a search that looked in the wrong place (Wulfhild, 28 December 2026)
+- **Question.** Can the wall solve be brought under 30 core hours and 12 GB, and does the plain pair closure hold swirls without stirring?
+- **Reasoning.** Mirror symmetry makes the plane transforms real and quarter-sized; the sums are smooth enough in age to be taken at few ages; energy held with q free passes folds in q.
+- **Outcome. HINT.** Savings reproduce the first program to rounding; by counts 3.7 to 31 core hours at Re_tau 180 by last age, 8 GB. Unstirred state not found: no settled stirred state above E = .01 at Re_tau 60.
+- **What broke.** The turn-by-turn solution: its gain passes 1 at very small swirl energy. The assumption "30 turns a solve" goes with it.
+- **What it taught.** The solver's method, not its cost per turn, is now the block. Long-lived streak waves decide both the age range and the gain.
+(`push/pairs-between-walls/page.md`; unjudged.)
+
+## Pairs between two walls: marched in time (Wulfhild, 28 December 2026)
+- **Question.** Marched in time from possible starts, does the plain pair closure keep swirls between walls?
+- **Reasoning.** Both times kept, no steady state assumed, so no guess about which solution counts. The exact equations on the same waves say whether the net could hold turbulence at all.
+- **Outcome. HINT.** At Re_tau 60, 5 x 5 waves: it does, from every start, and all starts reach one state. A shorter memory than 8 wasn't needed to be ruled out: 8 and 16 agree.
+- **What broke.** The reading of the steady search ("nothing near a self-sustained state"): it was true of where it looked. The mean flow's basis first had more polynomials than quadrature points (singular); found by M1.
+- **What it taught.** Find the state by marching, then use the steady solver from it. A steady solve started beside rest says nothing about turbulence.
+(`push/pairs-between-walls/page.md`; unjudged.)
+
+## Ride and slip in the pair closure: what the judge adds (Liutgard, entered by Ada, 28 December 2026)
+Goes with Frauke's entry. PROVISIONAL; two hands for the ride and for the local force ∝ cos 2y.
+- The growth V^.96 belongs to the branch continued from no ride. A second, nearly linear answer is admissible too.
+- The local force on a slip falls to about 2% of mixing and stays there under strong ride. So a strong ride doesn't pull C to G R, and Liutgard's own earlier rule, which rested on that, is withdrawn.
+- Too much stress at a given gradient is too little gradient at a given stress, where swirls carry the stress. By rescaling, a ride equal to the rms leaves about .45 of the shear: an estimate.
+- For a wall run at low speed: rings and ride both lean towards too low a bulk speed. No size follows.
+(`judge/push_pairs_ride_tests_audit.md`)
+
+## Designing a first wall test: what the gate broke (Herlinde and Solveiga, entered by Ada, 28 December 2026)
+**Question.** How is the pair closure compared with the exact equations between walls when each is averaged over a finite time?
+**Reasoning.** On one net, with the exact equations on the same waves as partner, the net's own error drops out. A >= |e| (height by height against bulk) when both are divided by the same exact bulk speed.
+**Outcome.** Sound question, plan not ready. The time step's false loss would have exceeded viscosity's on the finest net; noise alone would have failed a perfect closure.
+**What it taught.** Check the scheme's loss against viscosity at the real carrying speed. Tie a must-fail control to the size of fault one wants to see: friction feels a stress fault only weakly. Do the cheap forecast (exact against its random-sign twin) first.
+(`judge/push_first_wall_test_gate.md`)
+
+## What a closure must carry to get a ride right (Ortrun, entered by Ada, 28 December 2026)
+**Question.** Must every closure on pair averages count being carried as forgetting?
+**Reasoning.** In an average at one time a uniform ride gives a trio the phase exp(-i(k+p+q).int V) = 1. So any rule on one-time averages passes a uniform ride without a choice. For given displacements xi of the three places, k.xi1 + p.xi2 + q.xi3 = k.(xi1-xi3) + p.(xi2-xi3): only drifting apart counts.
+**Outcome. HINT, one hand.** No: only rules that read a trio's own two-time averages must fail. The smallest extra object proposed is <u xi>, velocity with displacement. Strain, shear and walls aren't covered.
+**What it taught.** We ranked forms by the exact first slope after a sudden start and shut out the kind that rides. A steady channel has no sudden start; breaches should be ranked by their size in a flow, the ride first.
+(`push/routes-left/page.md`; third round in `push/rivals/brief.md`)
+
+## Copies between walls: corrections to Adelind's entry (Mechthilda, entered by Ada, 28 December 2026)
+- "All nets tried" holds for a watch of 300 h/u_tau, and for M = 4 on the finer nets. "Large-M limit" holds at a fixed time; the order of long times and many copies is open.
+- "Mostly the same way as the true flow" hides a one-sided gap: at Re_tau 45 the copies live from starts from which the true flow dies.
+- "A living state is there at 90" reads "survives 300 at 90".
+- **What broke, new:** the coarse net held the swirls up at 60. With 16+16 motions across, the copies die there, and so did the true flow in two runs of the judge's.
+- **What it taught.** A fate near the edge is a property of the net first. Always run the exact equations on the same net beside a closure. Finding a state by marching and by copies, and getting the same energy, is what earned the claim at 60.
+(`judge/push_walls_by_copies_audit.md`)
+
+## One partner met any number of times (Isburga, with the judge's changes, 28 December 2026)
+**Question.** If each disturber is a stranger to the others but may be met again and again, does solving the trio whole in one partner's field, each in turn, mend pairs?
+**Reasoning.** T = T(pairs) + sum_d [T^d - T(pairs)], each graph once. With N waves sharing the energy, m lines of one wave, summed over waves, weigh N^(1-m) (compare `push/endless-partners/`).
+**Outcome.** Exact for one partner. In a wide box this form turns into pairs plus the first dropped term; repeated meetings fade as 1/N on two net families. A uniform ride at V = 1 keeps 1 or .93 of the exchange depending on how many waves share it. Size 4 untested.
+**Label.** HINT, judged (`judge/push_one_partner_derivation.md`).
+**What broke.** "A wave is one stranger." Also "the partner's payment is missing": at fourth order it is there as another partner's turn, wrongly weighted.
+**What it taught.** (1) Exact: splitting a given uniform ride into parts with the same total changes nothing; for averages smooth in the wave, exchange per area has a finite limit. Ask both of every form. (2) Few-body thinking needs bodies; waves aren't. (3) Harm to a ride is much reduced on small nets with given partners by keeping the trio whole while *all* partners act. (4) At fourth order, adding turns breaks equal energies; that test finds double counting.
+
+## Is the test-field number free? (Waldburg, with the judge's changes, 28 December 2026)
+**Question.** Can the one number of a ride-blind real process come out of the equations?
+**Reasoning.** 1/theta = m + X, X = sum S_f/(m_f + r X). Any theta >= 0 has a process behind it. Frozen disturbers: r = pi² S p(0)².
+**Outcome.** Left open by the demands it meets; exact cases ask different values. Breaks weak exchange for any r: other trios' push is missing. White signs weaken cross-averages for one partner pair; summed over partners not shown, 0 to 3% on a few waves.
+**Label.** HINT, judged (`judge/push_rival_process_derivation.md`).
+**What broke.** "One number per trio's life"; "a slaved swirl is right for any strength".
+**What it taught.** (1) A proof of possible averages needs only a sign, so it can't choose a memory. (2) r hangs on how likely the disturbers leave a trio alone, which pairs don't know.
+
+## The test-field number against exact limits (Waldburg, with the judge's change, 28 December 2026)
+**Question.** Is the matched number an exact demand in disguise?
+**Reasoning.** Give each trio the strength the exact equations ask near equal energies, and divide by the helper field's.
+**Outcome.** g² from about -3 to 5 where resolved. The like-size, equal-energy match to direct interaction gives 1.069 (published 1.064), and 1 at strong loss.
+**Label.** HINT, judged with limits.
+**What broke.** "If it came from equal energies it may be exact": the case is exact, the partner in the comparison isn't.
+**What it taught.** A trio's exact strength has no sign and depends on what else is disturbed, so no positive *forgetting* rate per trio is exact. Such rules may still be useful.
+
+## A trio's memory from velocity with displacement (Ludgard, with the judge's changes, 28 December 2026)
+**Question.** Can <u xi> give three swirls their memory, in shear, without a number?
+**Reasoning.** F = <u xi> is the time integral of the average read on paths. Its own balance splits into linear motion and exchange; eta = -N_F F^-1 keeps linear motion exact and a uniform ride harmless. Rates of three legs add.
+**Outcome.** Ride exact, energies positive, stress 2.2 to 2.4 times too large in a small model flow: out by the line fixed before. Three readings of the printed rate fail too (judge).
+**Label.** PROVISIONAL, judged with limits, two hands (`judge/push_rival_displacement_derivation.md`).
+**What broke.** "Three legs forget independently, at one rate for all ages, and the answer fades like the average." Which of the three is open. And one rate mixing feeding with forgetting.
+**What it taught.** (1) No constant in print means a chosen age shape. (2) An average's memory isn't an answer's memory: fed swirls borrow their feeders'. (3) Riding rightly isn't enough: in this flow pairs, which don't ride, are far nearer without ride.
+
+## Copies between walls: the last runs (Adelind, 28 December 2026)
+At Re_tau 90 on 5x5 waves with 16+16 motions the copies (M = 4) survive 1000 h/u_tau from all three starts, the true flow 300 from all three. At 60 with 16+16 both die from all three. A death can come after t = 200, so the watch must be long. Not checked: motions beyond 16+16, waves beyond 7x7, box and sign draws by the author. HINT, added after the audit (`push/walls-by-copies/page.md`).
+
+## Does the next full order close the gap? (Hildelith, with the judge's changes, 28 December 2026)
+**Question.** Pairs miss the size 4 flows' stress by 8 to 12%. Does the ring with solved corners supply it?
+**Reasoning.** One functional gives corner and loss: Gam = bare + triangle of three full corners; loss and push = bare times two full lines times Gam. Real waves, the gradient in the linear motion, 44 trios, the whole corner stored.
+**Outcome.** Bare ring at full weight: settled, closes .08 and .14 (two hands). Solved corners: settled, .30 and .32 on the flows, .33 to .49 on four twins, so the twins gain as much as the flows. No decision: the exchange line of 1e-3 is missed.
+**Label.** COMPUTED, judged with limits (`judge/push_dressed_corner_audit.md`).
+**What broke.** At size 4: "the full-weight ring may have no answer".
+**What it taught.** Solving the corner moves the stress by .020 and .026, the bare ring by .005 and .011. What sets the flow apart from its twins isn't supplied. A root finder answers what turn-by-turn iteration left open. Lines inside a corner must carry the corner's own loss.
+
+## Correction to "What a closure must carry to get a ride right" (Ada, after Kunigard's ruling, 28 December 2026)
+The algebra stands: a uniform ride drops out of one-time averages; strain isn't covered. Taken back: its map of routes (three of four are closed or finished), its odds (a feeling), and 290 core hours a step for whole trios between walls (2e6 trios belong to about 5000 waves, not 288; recount .4 to 24 hours, not measured). Ranking broken demands by size, ride first, is no way to choose: a form that rides exactly was far worse than pairs. *Taught:* a cost that closes a route is counted by a second hand before it closes it (`judge/push_routes_left_audit.md`).
+
+## Gain kept apart from loss (Mildred, with the judge's changes, 28 December 2026)
+**Question.** Can what a trio forgets and what other trios hand it be two separate accounts, both blind to a common ride, closed without a number?
+**Reasoning.** dT = L T + 2ARR + A Q. Sort the fours by birth: leg a out and back is loss, the rest is handed over. For a uniform V the loss is -Th sum (k_a.V)² T and the handed part cancels it, with one memory Th per foursome. Closed by leaving out averages of five.
+**Outcome.** Weak exchange right to rounding, zero-push trio included; ride, split ride, fed, slaved and lastingly pushed swirls right. Averages aren't possible: 14 of 24 strong starts on six swirls give a negative energy, 20 of 24 with fives followed; also in settled states with unstirred swirls (judge: 10 of 40 nets).
+**Label.** HINT, judged with limits (`judge/push_rival_two_accounts_derivation.md`).
+**What broke.** "What five swirls share never acts back on four."
+**What it taught.** (1) The sum of gain and loss is forced at weak exchange, the split isn't. (2) How a foursome forgets is open; whether forgetting alone causes the negative energies isn't shown. (3) Twelve mild starts say little (they passed with odds near 8%): widen the starts before believing a check.
+
+## The trio kept whole (Adelruna, with the judge's changes, 28 December 2026)
+**Question.** Can the memory of a whole trio, with the memory of its foursomes solved for, be a closed set that rides, feeds and keeps energy?
+**Reasoning.** 0 = L_3 T + S + V k4, 0 = L_4 k4 + P_4 T + V k5 are exact; loss and gain are both in V k4. All hangs on V k5. (a) A foursome's memory from its open parts: a ride of growing strength sends every part's memory at a fixed place to zero and leaves the whole at 1, so a continuous rule must be constant. (b) Fives live as long as their foursome: Theta_4 = (-L_4 - V P_5 Theta_4)^-1. (c) Fives dropped.
+**Outcome.** (b) has no answer beside a strongly damped swirl. (c) is rival 10's set (judge); it passes the checks on paper and tiny nets, then gives negative energies on the size 4 flow in all three cells.
+**Label.** HINT, judged with limits, two hands on (c) (`judge/push_rival_whole_trio_derivation.md`).
+**What broke.** "A disturbance lasts as long as the group it came from": wrong as soon as the new group holds a swirl that dies faster; strong exchange among the pushers breaks it too. "Right at weak exchange, rides, feeds: ready for a flow."
+**What it taught.** (1) A group's memory can't be put together continuously from its open parts' memories at fixed places if a uniform ride is harmless. Not excluded: rules that divide, averages at one time, memories read moving with the fluid, averaging over the ride last, whole neighbours. (2) Own legs' losses must be exact at every floor, the last included. (3) Check strong exchange on tiny nets before a flow. (4) In this flow the fives matter by a fifth of the stress at t = 2 from a Gaussian start.
+
+## The exact flow against its scrambled twin between walls (Adalheid, with the judge's changes, 28 December 2026)
+**Question.** Between walls, how much does the true flow differ from its twin with one random sign a trio?
+**Reasoning.** Pairs are expected to be exact for many copies with random trio signs, at fixed time; this twin is one copy, so it is a forecast for pairs, not pairs. Both run on the same waves (u_t = P[u x w], the twin with a sign +-1 on every trio of swirls), 6 runs against 6, all 462 splits, lines fixed and gated four times before.
+**Outcome.** SCREEN-GRADE, judged with limits (`judge/push_twin_run_audit.md`). On nets 7x7, 9x9 and 7x7 with 24+24 motions, in a small box at Re_tau 120, scrambling changes the mean shear by height by 1.1 to 1.6% and the energies by height by 2.5 to 9%. Bulk speed differs on two nets (-.72, -.50%) and narrowly misses on the third (-.90%): can't tell. The exact flow on these nets is 6 to 8% in bulk speed and 9 to 16% in mean shear from a finer exact run, and going from 5x5 to 9x9 brings it no nearer.
+**What broke.** The premise that these nets stand for the flow.
+**What it taught.** Show that the exact run is converged in the net before planning a comparison of about 1% on it. The planned test of pairs on these nets would probably have ended in "no decision": cancelled.
+
+### Where averages of two, three and four become impossible (Ada, with the owner, 29 December 2026)
+**Question.** Energies go negative when fives are left out. Is that where the fault begins, and is the true flow near the edge there?
+**Reasoning.** Averages up to four fill one table: every product of {u_a, u_a u_b} with every other, scaled so that strangers give 1 in each direction. A real flow never has a negative direction. At a direction q that has shrunk to nothing, q = 0 always, so <q uuu> = 0: there, and only there, the fives are fixed.
+**Outcome.** 100 nets of six, no losses, from strangers (`push/edge-of-the-possible/`). The table becomes impossible in 85 nets, an energy in 47; the table goes first, at a fifth of the time (median 4.8 times earlier, never less than 1.7). In 38 nets the energies look healthy to the end and the averages are impossible all the same. At the moment the closed set breaks, the true flow's narrowest direction still has .25 of a stranger's freedom (median; quarter to three quarters .19 to .36; under .1 in 3 nets).
+**Label.** SCREEN, one hand, unjudged. By the line fixed before (.3 far, .1 near): open, nearer to "far".
+**What it taught.** (1) Negative energy is a late sign. The check on strong exchange should look at the whole table. (2) A rule that acts only at the edge steps in when the closed set is already wrong: at that point the true flow is mostly not there. (3) The narrow direction is one combination of swirls and products that has become nearly bound; what sets how far it narrows is the question left.
+**Not checked.** Losses, stirring, shear, real waves; which direction narrows; the time step of the table's crossing is one step coarse for the earliest nets (12%).
+
+### Whole groups, read moving with the fluid (Radmila, 29 December 2026)
+**Question.** Does a foursome's memory end because its members' paths are strained and pulled apart, with no cap and no number?
+**Reasoning.** 2A(w,f) = K_w f + E_w f, K skew (carried, turned by half the vorticity), E symmetric (strain). (a) A solid turn in plane motion multiplies a velocity's memory on paths by exp(-W²t²/2) and leaves closed groups alone, so no continuous rule from members on paths. (b) K[u]u = 3/2 A(u,u), so du/dt = 2/3 K[u]u: a frame in which a swirl never forgets. (c) Rigid-cored vortices thrown at random, a special state, keep every connected average for ever; for zero means, on any net without losses sum k4_aabb + 2 sum R² is constant. (d) What is left: the whole foursome carried by a random sea, k4 = int <Lam_4> P_4 T, dLam/dt = (L + cK_w)Lam.
+**Outcome.** JUDGED, sound with limits (`judge/push_rival_groups_on_paths_derivation.md`). (d) is right at weak exchange and fails at strong exchange: negative in 2 of 100 marched and 4 of 120 settled nets (47 and 10 without fives). It also notices an empty ride mode, by 9 to 19%. One of the two marched nets fails only if the sea keeps its strength at birth; the sea stands still, a second ride fault (judge).
+**What broke.** "Pulling paths apart makes a group forget": true of one marked group; for averages it depends on the state, only one sum is kept. "Carrying and turning alone can stand for what fives do": the partner has to answer.
+**What it taught.** (1) Paths move the trouble from the ride to the turn. (2) One loss for all foursomes, nothing handed back, breaks an exact law on every net without losses. (3) Energy kept needs carrying without strain, a harmless ride needs both: a partner that doesn't answer can't give the two together (argued, for energy kept leg by leg). (4) A made-up net does have a "moving with the fluid": the skew part of one swirl's action on another.
+
+### Possible by construction (Thyra, 29 December 2026)
+**Question.** Can what five swirls give back be written so that energies can't go negative, with shear allowed and the foursome's end coming from inside?
+**Reasoning.** With loss Gam = N3 + square and gain G from unequal energies, the plain set is (Gam - G)^-1; F1 lets G act once and is positive. Beside a slaved swirl the square equals G exactly, so Gam - G = N3: only (Gam - G)^-1 feeds it rightly. Otherwise: take the fives from any real law with the present averages; each step is then the motion of real swirls, so averages stay possible (Nagumo). In a finite net without loss or shear, near equal energies, any smooth closed set of one-time averages moves by P D P, antisymmetric: nothing dies, and settled exchange is zero or endless as losses vanish. With couplings let in, the end is lam times a coupling over a root of couplings, lam not fixed by the demands listed.
+**Outcome.** No equation. F1 out: a slaved swirl gets .52 of its energy at equal damping and none beyond 2.35. Possible averages with shear: by proof, for any rule that takes the fives from a real law; no such rule is written down for many swirls. The foursome's end: not near equal energies, by smooth rules blind to couplings; else open (judge). F1 was already dead.
+**Label.** JUDGED, sound with limits (`judge/push_rival_square_derivation.md`). Two tests of the last point against draws missed their lines (tiny nets forget slowly); it rests on its proof.
+**What broke.** "The gain acts once." Also my hope that a net of six would show equal energies returning.
+**What it taught.** (1) No negative energies isn't the same as right energies: a form can stay possible by starving a swirl. (2) Possible averages ask something of the fives only at the edge, and slaved swirls live there. (3) Being possible and forgetting are two demands; solving one says nothing on the other. (4) Before using a tiny net to show forgetting, count what it keeps. (5) Imaginary rates aren't lasting memory: many swirls can mix (judge).
+
+### Which tie tightens first, and what loosens it (Ada, with the owner, 29 December 2026)
+**Question.** "One swirl gets tied to its neighbours, and fresh pushes on the neighbours loosen the tie." Right?
+**Reasoning.** The signs of the couplings split the table of averages up to four into blocks that never mix: a swirl with the two products that push it (six), products of strangers (one), squares u_a² (one: how the strengths of the swirls vary together). In the true flow the rate of the narrowest direction of a block is a sum over trios, and over known averages plus fives.
+**Outcome.** The guess is wrong. In 77 of the 85 nets the squares break first, a swirl's own block in 7; in those 7 the neighbours' other trios loosen the tie in 1. So the closed set doesn't tie swirls too tightly: **it makes their strengths too steady**, until a spread of strengths would have to be negative. The fives loosen the breaking direction in all 85 nets (.8 of strangers' value, median). In the squares they enter only as k5(a,a,b,j,k), that is: *does an exchange change when a swirl is just now strong or weak?* The closed set answers no. Of this, the trio's own members carry .88 (median; .75 to .95 for the middle half). At least .8 in 50 of 77 nets: just short of the two thirds asked, so by the line "members and onlookers both".
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** My picture of a swirl bound to its pushers. In the true flow that is indeed the narrowest direction in 63 of 85 nets, but it isn't where the closed set fails.
+**What it taught.** A meaning for the missing piece: *what a swirl gives depends on how strong it is at that moment, not only on average.* A drained swirl can't go on giving. That is a statement on one trio and the strengths of its members.
+**Not checked.** A second hand; losses, stirring, shear, real waves; big nets, where a trio has far more onlookers. The squares are the largest block (six directions against three), which favours them somewhat. The balance of trios is off by .09 in one net (80), under .035 elsewhere. No form is proposed; whether our record holds one built on present strengths is to be searched first.
+
+### "What a swirl gives depends on its present strength": first form, and do tiny nets mislead? (Ada, with the owner, 29 December 2026)
+**Question.** Can that sentence be an equation without a number? And is the fault it cures only a fault of nets where a swirl has two trios?
+**Reasoning.** *One trio alone* closes on the strengths: with theta = u_a u_j u_k, ds_a/dt = 2A_a theta, dtheta/dt = A_a s_j s_k + A_j s_a s_k + A_k s_a s_j. *In a net* the law of one trio's three swirls obeys an exact equation in which every other trio enters by the mean push it gives, seen from this trio. Assume in words: **that push depends only on the present state of the swirl they share.** Then du_a = own push + sum over other trios of E'[A u_m u_n | u_a], E' read from their own laws. No number; a real process, so averages stay possible; energy kept; strangers of equal energy stay so; a uniform ride drops out, since E[ride | u_k] = 0.
+*It fails by hand on a fed swirl.* du = -n u + x_1 + ... + x_N, independent pushes of variance v, fast damping. Truth: n² <u²> = N v. The form: from trio i the others look like (1 - 1/N) n u, so u = N x_i / n and n² <u²> = N² v: **N times too much.** Two pushes that feed the same swirl are strangers, but once the swirl is given they lean against each other; the form forgets that the push is also fresh. It is also a rule that divides, and misses k4 at the first order beyond pairs.
+**Outcome.** The form is out by hand, by a must-pass case (its author's own calculation: a second hand should repeat it). *Size* (`push/edge-of-the-possible/size.log.txt`): every three swirls a trio, 24 nets a size, no losses.
+
+| swirls (trios a swirl) | table impossible | energy negative | median time, table | energy |
+|---|---|---|---|---|
+| 6 (10) | 24 | 24 | .83 | 4.4 |
+| 9 (28) | 23 | 23 | .55 | 3.5 |
+| 12 (55) | 24 | 24 | .53 | 2.9 |
+
+By the line fixed before (half or more at 12): **the fault is real for many partners too,** and not milder. Squares lead there as well (median weight .7).
+**Label.** SCREEN and hand calculation, one hand, unjudged.
+**What it taught.** (1) A swirl's drain has to answer to its present strength *and* the pushes have to stay fresh: mean push alone gives the first without the second. (2) Pairs have both (a random push, and a drain through the swirl's own answer), which is why they never go negative; what they get wrong is the shared ride. (3) So the piece wanted is: pairs' answering drain, on a whole trio, with the part of a push that all three members share not counted as forgetting. Routes with a standing sea lacked the answer; route 9 and fives in full are the neighbours in our record.
+**Not checked.** Steady, stirred nets with many partners; starts of nearly equal energies; whether the fault shows at the strength of exchange real flows have.
+
+### Does the clash of ride and drain carry over to a whole trio? (Ada, 29 December 2026)
+**Question.** For pairs built from copies, a slow swirl's drain and the forgetting its ride causes hold the same memory integral (`judge/push_riding_pairs_derivation.md`). Does that close "an answering drain on a whole trio" too?
+**Reasoning.** *The old clash doesn't carry over.* It uses each leg's own memory: harm to k is k²V² int g c_d c_m. If the trio's memory belongs to the trio, a uniform V enters with i(k1+k2+k3).V = 0, whatever g is. *Three demands take its place.* Let a partner w push the three legs.
+- **One draw for all three legs.** Pushes drawn afresh for each leg bring the ride back as forgetting; the mean push alone is harmless but isn't fresh (last entry: a swirl overfed by the number of its pushers).
+- **The partner answers, and its answer too goes to all three legs.** A leg kicks the ride by an amount along its own k; the three kicks sum to zero with the k's. Paid leg by leg they don't cancel, and the ride does harm again, now through the drain.
+- **All partners at once.** One partner at a time depends on how finely a ride is split (`push/one-partner/`, judged).
+*What our record tried:* whole trio, all partners in one draw, no answer (rides rightly, .984 against .985 exact, but the trio's energy isn't paid for; form W for foursomes: negative energies); one partner with its answer; all partners with answers, order by order (fives in full: worse at strong exchange). **The three together, summed and not order by order, I find in no page.**
+**Outcome.** Not closed, and not solved. The clash of N1 is a clash of legs that remember apart.
+**Label.** HINT: one hand, by hand, no program; the search of our record was by words, not by an archive reader.
+**What it taught.** The three demands are what an exact flow does by itself for a trio and its sea. So the open question is precise: is there a real process for one trio in a common sea that answers, whose own averages supply the sea, without a number? If the only such process is the whole flow, this route is closed.
+**Not checked.** All of it by a second hand; slow rides that aren't uniform; cost.
+
+### Pushes added up birth by birth: form C (Ada, 29 December 2026)
+**Question.** Is there a short rule that pushes a whole trio by one common sea, with the partners' answers, all partners at once, and doesn't go negative at strong exchange?
+**Reasoning.** The set without fives has all of this at second order: k4(t) = int ds B[R(s), T(s)], B the exact birth of foursomes. It adds the pushes up as a convolution. Instead, keep each birth of a trio apart: theta_s(t), born theta_s(s) = 2A R R on the legs at time s, T(t) = int ds theta_s(t), and
+
+    d theta_s/dt = V B[ rho(t) - rho(s), theta_s(t) ],    rho = int R dt,    dR/dt = A T + its transpose        (no losses: L = 0)
+
+*Assumption, in words:* the sea that pushes a trio stays the same during that trio's life, and what the pushes have done so far is spread like a Gaussian. Exact for one frozen amplitude outside the trio, not for a slow partner in general (judge). *Exact:* energy, trio by trio; a uniform ride (B gives zero for a closed trio; by hand, no run); same as the exact series through c³ (checked: differs from the set without fives as c^6). *At equal energies the memory of a trio ends by itself,* as a Gaussian in its age, and nothing was put in for that.
+**Outcome** (`push/birth-by-birth/`, lines before the runs; no losses, strangers at start, c = 1).
+
+| Nets | energy negative: form C | without fives | energies off at t = 4 (median rms, mean energy 1): form C | without fives |
+|---|---|---|---|---|
+| 100 of six swirls, 2 trios a swirl, to t = 12 | **3** | 47 | .14 | .31 |
+| 24 of six, 10 trios a swirl, to t = 6 | **1** | 24 | .054 | .43 |
+| 6 of nine, 28 trios a swirl, to t = 6 | 0 | 6 | .039 | .60 |
+
+By the line fixed before (one net is enough) **the form is out as it stands.** All four failures are nets where one swirl holds over 80% of all energy at the start (.81, .84, .90, .94), and no net below that failed; seen afterwards, not predicted. The whole table of averages goes impossible in 26 of the 100 (85 without fives).
+At t = 4 with many partners the bare guess "all energies equal" misses by .085 and pairs by .048 (judge), so that column shows little.
+**Label.** JUDGED: unsound as worded, not to be frozen; out (`judge/push_birth_by_birth_derivation.md`). Numbers of a screen; the lines were committed together with the runs, so their order can't be checked.
+**What broke.** *With losses that differ, the form breaks at weak exchange too:* pushes are carried back along linear motion, and where one member loses more than the two it splits into, the weight of old pushes grows without end (one trio with losses 5, 1, 1: negative at every strength tried). *Without losses:* a strong swirl that feeds both partners of a trio; its share alone doesn't decide (judge). Beside one very strong swirl the unequal energies feed a trio faster than the common sea takes from it, and "spread like a Gaussian" then grows without a brake. The strong swirl should tire while it does so; the sea of the form doesn't, except through R.
+**Free choices.** Birth by birth instead of a convolution: *not forced in general;* right for one frozen amplitude. Pushes counted by their total and not by their order; how losses enter; Gaussian start; zero means. The sea never changes during a trio's life: an assumption, wrong for quick partners. Gaussian spread: the same.
+**Slips.** The first stepper was unstable for old births and showed 65 false failures; the crossings moved with the step, so it was replaced and all 100 nets rerun (first log kept, marked not used). Nine swirls: 6 of 12 nets done when the time ran out.
+**Not checked.** Losses, stirring, shear, walls; strongly damped swirls and swirls that live on others (what broke earlier forms); a non-uniform ride; pairs beside it, which should also be good when every swirl has many random partners, so the last two rows of the table don't show that C beats pairs; what is in print (Tatsumi's modified cumulant expansion and van Kampen's cumulants are near); cost.
+
+### Keeping the pushes in order in time (Ada, 29 December 2026)
+**Question.** Form C broke because it lumps all pushes on a birth into one total. Is there a short rule that keeps their order?
+**Reasoning.** With order kept, a trio that has been pushed once is a foursome that lives by its own losses until the next push; pushed twice, a five; and so on. Each push goes up or down one rung. So "a common sea, pushes in order, partners answering" is the exact ladder of averages (`push/rungs/page.md`, (1)), and every short rule is a way of ending it. The two ends tried tonight sit on it: leaving fives out ends it after one push; form C keeps every push but forgets in which state the trio waited, which is harmless only if all waiting states lose alike. Gerlind's page (HINT, unjudged) already has what the ladder does: about the flow's own energies it settles only while no swirl has much less than half the energy of the strongest; about equal energies it settled on every net tried there, with many rungs, out of reach between walls.
+**Outcome.** No new form. The order can't be kept by a small change to form C; it leads back to the ladder.
+**Label.** HINT, by hand, one hand; rests on an unjudged page.
+**What it taught.** Before growing a repair, place it on the ladder: which rungs it keeps, and what it assumes about the waiting states. Unequal losses test exactly that.
+
+### What a good enough net between walls would cost (Adalheid; entered by Ada, 29 December 2026)
+**Question.** On which net is the exact flow itself settled well enough to compare a rule with it at the 1% level?
+**Reasoning.** Exact runs on finer waves and finer motions at Re_tau 90, against 25x25 waves with degree 49; then seconds a step, scaled to 120 (`push/first-wall-test/adequate_net.md`).
+**Outcome.** No net is shown adequate: the noise in bulk speed (1.4 to 1.9%) is wider than the 1% line, and the reference isn't shown converged in waves. Ruled out at 90: 16+16 motions, and 9x9 waves. Estimate at 120: 7 to 21 core hours for a candidate net with its reference, 43 to 123 for a safer one, twice that if steps must be halved.
+**Label.** SCREEN, a cost count, one hand, unjudged; the step to 120 is a scaling, not a run.
+**Decision (Ada).** Not run now. There is no form to test between walls, and a finer twin run would only size the effect of the trio signs. It is taken up again when a form has passed the small checks.
+**What it taught.** Near the edge of dying out, noise and not cost sets the limit: longer runs lost more flows.
+
+### What do the exact laws allow? A toy test (Ada, 29 December 2026)
+**Question.** Among all lists of averages that obey the exact steady laws, with no square averaging negative, which carry the least and the most momentum? Do the two ends close in as larger groups are included, and on the true flow?
+**Reasoning.** No closure, no memory, no number: laws <L phi> = 0 for every product phi of swirls up to a degree, moment matrix M(y) >= 0, least and greatest s = 1 - <a1>. Toy: nine waves of a sheared flow between walls, mean included, with molecular agitation that gives the fluid at rest energy theta a wave (`push/what-is-possible/`; lines pushed at 79375e12, before any program).
+**Outcome.** Averages up to six (degree 6); the run's own s beside them:
+
+| Re | theta | run | least, degree 2 / 4 / 6 | most, degree 2 / 4 / 6 |
+|---|---|---|---|---|
+| 100 | 1e-2 | .731 | -.137 / -.075 / .127 | .986 / .924 / .876 |
+| 100 | 1e-3 | .532 | -.015 / -.007 / .045 | .851 / .794 / .760 |
+| 100 | 1e-4 | .151 | -.002 / -.001 / .007* | .835 / .767 / .718* |
+| 400 | 1e-2 | .849 | -.143 / -.106 / -.053 | 1.030 / .997 / .979 |
+| 400 | 1e-3 | .811 | -.016 / -.011 / -.003 | .900 / .893 / .890 |
+| 400 | 1e-4 | .790 | -.002 / -.001 / **-.0002** | .885 / .878 / .875 |
+
+*\*Not counted: the solver left a residual of .5 there.*
+**By the line written before: EMPTY;** every counted cell is below the line, and Re 400, theta 1e-4 alone suffices. *Judge:* the form (this bracket, fixed degree up to six) is dead as a road to the equation; the claim behind it is parked, not dead. The starred cell was left out by a residual rule that isn't in the lines; the written rule would count it, with the same verdict.
+**Controls.** One stirred trio with losses 5, 1, 1: the draws lie inside at degrees 2, 4 and 6 and the ends close in on them from both sides (energy of the stirred leg: 0 to 6.00, 4.34 to 6.00, 4.86 to 5.53; draws 5.18 to 5.20). Degrees 8 and 10 broke the solver there and aren't used. Swirl on swirl off: the ends meet on the known answer. Every nine-wave run lies inside; two starts and two steps agree within about 1%.
+**Label.** SCREEN. JUDGED: upheld with limits (`judge/push_what_is_possible_audit.md`, whose wordings bind).
+**What broke.** The laws up to degree six allow lists with almost no swirls. These aren't a flow that lasts: at Re 400, theta 1e-4 smooth flow is gone within about two viscous times (judge). *The first explanation here, "smooth flow stands by itself and is rarely kicked out", was wrong for this cell.* The top end is 11% above the run at Re 400, but the mean flow it leaves is 40% too low, and at Re 100 it is 20% to nearly 400% too high.
+**Cost.** 100 waves, averages up to four: 4.6 million, about 84,000 once symmetry along the wall is used, not plainly out of reach; up to six: 21 million with symmetry. A resolved wall flow (5780 waves) needs 7e10 already at four: out of reach (judge's counts).
+**Free choices.** Besides those in the lines: s as the only quantity; the residual rule. Nothing forces the 20% or the "twice".
+**Slips.** At first the only law of top degree was the energy's; control 1 showed it, and all combinations whose law stays within the degree were added before any nine-wave bracket. This entry first quoted the trio's ranges from before that repair; corrected against the log.
+**What it taught.** Up to degree six, in this toy, exact steady laws don't pin the turbulence down. Not earned: "exact steady laws alone can't give the equation". And test the explanation of a failure too, by one run, before writing it down.
+
+### The test kit's first ruling (entered by Ada, 29 December 2026)
+**Question.** May a small set of made-up nets stop an equation early, and what is a pass worth?
+**Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate.md`, whose wordings bind): cleared with conditions, not in use until they are met. A fail at some checks may stop an equation as programmed, never an idea. A deliberately spoilt equation got through checks 1 to 5 on the kit's own nets, so a pass is worth little.
+**What broke.** A helper of the kit drops averages that only the exchange makes and so failed a sound solve of rival 10 at 1a; the added table moved the energy line without saying so. Both to be mended.
+**What it taught.** Rival 10 (fives left out) does mishandle a slow, uneven ride: a fault of the form. Its size isn't known, since the exact ratio still moves with the number of side waves.
+
+### The test kit, judged again after its mending (entered by Ada, 29 December 2026)
+**Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate_2.md`, whose wordings bind): cleared with conditions. A fail through the kit's helper counts only if the form hands over the whole array of trio averages; a run-off counts only at both steps; every "can't tell" is listed, and whether check 6 was run. Check 6 may be used, to warn only.
+**What broke.** The helper had a second fault, now mended. Form Q's recorded fault ("no settled answer") only warns now; form Q stays out by its own judged record.
+**What it taught.** A test tool needs its own judge: both faults of the helper would have failed a sound equation.
+
+### Average over the sea last: form D (Ada, 29 December 2026)
+**Question.** Can form C be mended for swirls that lose energy at different rates, without a number?
+**Reasoning.** Form C adds up a trio's pushes first and lets it answer afterwards; carried back along linear motion, old pushes then weigh without end when losses differ. Turn the order round: for one fixed strength z of the sea let the trio and its foursomes move exactly,
+
+    dx/dt = L3 x + 2A R R + z V y,   dy/dt = L4 y + z B[R, x],   T = E_z[x],   z Gaussian of variance 1
+
+*Assumption, in words:* one strength for all that pushes a trio, fixed for its life, spread like a Gaussian. Right through c³ with any losses; form C when nothing is lost and R is held; no birth needs to be kept apart, so it costs the set without fives once for each z.
+**Outcome** (`push/sea-first/`, lines pushed before the program). The friction fault is gone: the trio with losses 5, 1, 1 stays positive at all four strengths where form C fails. But in 100 nets without losses one energy still goes negative (form C 3, without fives 47), and in stirred nets with energies far apart a strong enough sea makes a trio grow for ever (2 of 20; 3 of 20 with an unstirred swirl). By the lines **out**.
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** The sea never tires. Energy that a trio gains from a strong sea isn't taken out of that sea.
+**What it taught.** Two faults that looked like one are now apart: *order and losses* (cured by averaging last) and *a sea that doesn't pay* (not cured). The second is the same finding as "a drained swirl can't go on giving". A sea strength that falls as the trio takes from it is the piece to look for; no rule for it is forced yet.
+**Slips.** The first growth count took in trios that nothing stirs; found because two "growing" nets settled calmly. 18 false failures came from a coarse grid in z.
+
+### Form D judged: friction isn't mended (entered by Ada, 29 December 2026)
+**Outcome.** JUDGED (Hildeburg, `judge/push_sea_first_derivation.md`, whose wordings bind): the equation holds, and it is out twice over by lines fixed beforehand. **The last entry's "the friction fault is gone" and "two faults are now apart" are wrong.**
+**What broke.** With unequal losses rare strong seas make a trio grow, at any strength of exchange: in the trio with losses 5, 1, 1 the fed swirl gets 3 times too much at strength 1, and at .3 some 45 times too much once the average over z isn't cut at 7. Right through c³ only for a time of order 1/c².
+**"The sea never tires".** Half supported. In the one net that fails without losses, ending the sea at 1.5 doesn't help; letting the strong swirl keep its strength in the draws as well makes the form right for longer, and it still overshoots later.
+**What it taught.** (1) Staying positive isn't being right: put the exact energy beside every "pass". (2) A cut in a numerical grid can hide the fault it should show: move the end of every range, not only its step. (3) A form that averages over sea strengths needs every strength to settle; so V B[R] must have no growing direction, which unequal energies break.
+
+### One forgetting number read off from exact cases? Closed before it began (Ada, 29 December 2026)
+**Question.** A rule that lets a foursome forget has to see the couplings, and the usual demands leave its strength r free. Can r be read off, case by case, from solvable cases?
+**Reasoning.** Read our own record first. Exact cases ask r = .67, .98, 1.44, 1.56 (random couplings, equal energies), pi/2 to no upper end for given disturbers. With the fluid's couplings the number needed per trio can be negative: neighbouring trios feed a disturbed trio back.
+**Outcome.** No positive number times a trio's present push is exact trio by trio, however the number is found (JUDGED before, `judge/push_rival_process_derivation.md`, (b)). So looking for "what sets r" among those cases can't give an exact rule. Two more ideas went the same way by reading: fives from the least biased law (no answer next to the Gaussian, from memory; and one-time rules forget nothing without losses, Statement C of `push/rival-square/page.md`), and fives as the simplest products (two exact edges ask a = .4 and .5).
+**Label.** Reading of judged pages; nothing computed.
+**What it taught.** What a trio loses to its neighbours partly comes back from them. A rule that ties trios together isn't barred by this; one number a trio is.
+
+### A coarser twin run between walls: planned, not run (Ada, 29 December 2026)
+**Question.** Would a 5% question about the scrambled twin at Re_tau 90 tell us whether the pair closure is worth building on?
+**Outcome.** No. Judge (`judge/push_twin90_gate.md`): cleared with conditions, but the line for "close" is so wide that an exchange 5% too strong passes it several times over, and one scrambled copy isn't shown to forecast pairs to 5% (they differ by 4.7 to 6.9% in stress at 20 waves, 1.4 to 2.4% at 94). The limits were written after the readings at 120, which would all have met them.
+**Label.** Decision; nothing run.
+**What it taught.** Before writing lines, say for each outcome what we would do differently. If it is the same for all, don't plan the run.
+
+### A ladder that isn't cut but goes on evenly (Ada, 29 December 2026)
+**Question.** About equal energies swirl on swirl is a pure swap between neighbouring rungs, but dropping the upper rungs needs 8 to 40 of them. Does it help to let the top rung forget as the one below it does?
+**Reasoning.** With X = W S^1/2 the swap from rung M up, take C_{M+1} = (L_{M+1} + Y)^-1 (X C_M + D C_{M-1}), Y = W Y' W^T, Y' = S^1/2 (L_M + Y')^-1 S^1/2. Every loss has the right sign, so the linear system always has an answer.
+**Outcome** (`push/even-ladder/`, lines pushed first). STOP by the lines: at four rungs the largest T is off by 20 to 41% on one trio (line 15%). Beside it, at every M it misses less than dropping; at three rungs and theta = largest energy alone it is within 4% in the energies and 5% in T for c <= 2. That was seen afterwards and is no result.
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** "Even growth holds already at rung four." The answer still leans on theta, the reference energy, which nothing picks.
+**What it taught.** (1) An ending with a loss of the right sign gave no negative energies and always an answer on these nets, unequal losses included, where forms C and D broke. (2) The open question is now a single one: does anything in the equations fix the reference energy? If not, this is a method with a dial, not an equation.
+
+### The even ladder judged: out, and the proof about its dial withdrawn (Ada, 29 December 2026)
+**Question.** Is the ending any good, and can anything in the equations fix its reference energy theta?
+**Outcome.** JUDGED (Wunna, `judge/push_even_ladder_derivation.md`, whose wordings bind). The stop is right, and the numbers hold by a second program and by draws. Worse than the lines showed: with two of three swirls unstirred form R gives a negative energy in 379 of 500 random trios (M = 4, theta = F); dropping gives none.
+**What broke.** (1) "An ending with a loss of the right sign keeps energies positive": it doesn't; the push two rungs up has no sign. (2) My proof that nothing can fix theta: a pure swap is one condition on three rulers, sum A_i/theta_i = 0, so each trio may have rulers of its own; and theta going to zero needs no scale. Withdrawn. Nobody knows what would fix theta either.
+**What it taught.** Swirl on swirl stays a pure swap about any Gaussian with sum A_i/theta_i = 0 in every trio, not only about equal energies. That was not on our record. On its own it cures nothing: the negative energies come from the push, not from the swap.
+
+### 2026-12-29 — Pairs seen from one particle (Ada; judged: stop upheld with limits)
+[Page](../push/from-one-particle/page.md).
+- **Question.** Do pair equations written for the flow seen from one fluid particle cure the ride without harm?
+- **Reasoning.** dw/dt = -(w - w(0)).grad w - grad p + nu lap w: a uniform V drops out before averaging; copies exist, so averages are possible; energy over the box is kept.
+- **Outcome.** The uniform ride is cured, by hand. In a small flat flow without a ride the unstirred sizes hold 28 to 30% too little energy, ordinary pairs 5 to 9% off. Stopping line crossed. PROVISIONAL.
+- **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it as forgetting (supported by the judge's two runs).
+- **What it taught.** For this closure, what the legs of a trio share must be known at trio level.
