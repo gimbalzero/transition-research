@@ -1,0 +1,17 @@
+spread evenly                       15 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: NO DIFFERENCE SEEN
+                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     2 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: not in all three cells
+streaks special, not enough alone   17 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: MORE
+                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+streak trios alone carry it         20 of 20  DO: GO ON: derive a form with the streak trios exact
+streaks less                        17 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: LESS
+                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+half and half                        9 of 20  DO: REPORT ONLY: word 1 open (PARTLY, NO DECISION)
+                                     8 of 20  DO: REPORT ONLY: word 1 open (PARTLY, PARTLY)
+                                     2 of 20  DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  DO: REPORT ONLY: word 1 open (NO DECISION, PARTLY)
+far trios                           15 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: NO DIFFERENCE SEEN
+                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     2 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: not in all three cells
+no gap at all                       20 of 20  DO: REPORT ONLY: a check failed
+flow off by 3%                      20 of 20  DO: REPORT ONLY: a check failed

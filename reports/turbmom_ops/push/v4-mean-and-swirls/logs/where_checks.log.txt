@@ -1,0 +1,14 @@
+size 20 all      774 of 774 trios, share of strength (equal energies) 1.000; energy paid 1e-17 of its size; signs outside the class changed: 0; minus signs in class 0.50
+size 20 streak   110 of 774 trios, share of strength (equal energies) 0.140; energy paid 0e+00 of its size; signs outside the class changed: 0; minus signs in class 0.47
+size 20 others   664 of 774 trios, share of strength (equal energies) 0.860; energy paid 4e-17 of its size; signs outside the class changed: 0; minus signs in class 0.51
+size 20 hub      124 of 774 trios, share of strength (equal energies) 0.152; energy paid 4e-17 of its size; signs outside the class changed: 0; minus signs in class 0.52
+size 20 random   113 of 774 trios, share of strength (equal energies) 0.141; energy paid 0e+00 of its size; signs outside the class changed: 0; minus signs in class 0.49
+size 20 far      104 of 774 trios, share of strength (equal energies) 0.142; energy paid 2e-17 of its size; signs outside the class changed: 0; minus signs in class 0.57
+size 20 near     116 of 774 trios, share of strength (equal energies) 0.141; energy paid 1e-17 of its size; signs outside the class changed: 0; minus signs in class 0.45
+size 40 all     3292 of 3292 trios, share of strength (equal energies) 1.000; energy paid 1e-17 of its size; signs outside the class changed: 0; minus signs in class 0.50
+size 40 streak   306 of 3292 trios, share of strength (equal energies) 0.091; energy paid 8e-18 of its size; signs outside the class changed: 0; minus signs in class 0.53
+size 40 others  2986 of 3292 trios, share of strength (equal energies) 0.909; energy paid 3e-17 of its size; signs outside the class changed: 0; minus signs in class 0.49
+size 40 hub      280 of 3292 trios, share of strength (equal energies) 0.089; energy paid 2e-17 of its size; signs outside the class changed: 0; minus signs in class 0.50
+size 40 random   302 of 3292 trios, share of strength (equal energies) 0.091; energy paid 1e-17 of its size; signs outside the class changed: 0; minus signs in class 0.49
+size 40 far      284 of 3292 trios, share of strength (equal energies) 0.091; energy paid 2e-17 of its size; signs outside the class changed: 0; minus signs in class 0.49
+size 40 near     315 of 3292 trios, share of strength (equal energies) 0.091; energy paid 1e-17 of its size; signs outside the class changed: 0; minus signs in class 0.56
