@@ -1,9 +1,9 @@
 """Memory kernel Sig and source D of the pair closure, all four functions: full tensors at finite shear in the P_iab form, with the judge's class for moving waves (judge_endless/full_tensors.py), against endless_pairs.cpp.
 python endless_pairs_check.py endless_pairs_test_binary"""
 import numpy as np,subprocess,sys,os
-exe=sys.argv[1];here=os.path.dirname(os.path.abspath(__file__));src=open(here+"/judge_endless/full_tensors.py").read()
+prog=sys.argv[1];here=os.path.dirname(os.path.abspath(__file__));src=open(here+"/judge_endless/full_tensors.py").read()
 sys.argv=['x','0.07','x','3'];exec(src.split("o=subprocess")[0]+"def fU"+src.split("def fU")[1].split("def rhs")[0])
-o=subprocess.run([exe,"0.07",str(N),str(dk),str(nt),str(dt)],capture_output=True,text=True,check=True).stdout.split("\n");print(o[0]);K={}
+o=subprocess.run([prog,"0.07",str(N),str(dk),str(nt),str(dt)],capture_output=True,text=True,check=True).stdout.split("\n");print(o[0]);K={}
 for l in o[1:]:
     w=l.split()
     if w: K[int(w[1]),int(w[2])]=np.array(list(map(float,w[3:])))
