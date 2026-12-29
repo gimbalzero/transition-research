@@ -1,6 +1,6 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
 **Status (29 December 2026, 15:15 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* **sound with limits, gate open** with named changes, now made ([second reading](../../judge/v4_loss_and_copies_derivation_2.md), its wordings bind; the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound, gate closed).
-*Failed:* two claims of mine, false as stated (section 7). *Next:* the runs in the [lines](lines.md). Nothing closed or sealed opened.
+*Failed:* two claims of mine, false as stated (section 7). The test's net misses its own line (2.6% for 2.1%), so the 24^3 runs can only end as "unconverged"; what follows is fixed in the [lines](lines.md). *Going:* the candidate runs. *Next:* their reading. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
 ## 1. What is known

@@ -1,0 +1,5 @@
+full 24                  A 2.866 +- 0.022  E 1.990 +- 0.047  blocks 26
+full 32                  A 2.792 +- 0.020  E 1.997 +- 0.041  blocks 26
+   full 32 / 24, A                -0.026 +- 0.014 against +0.000 +- 0.015: NOT PASSED
+   full 32 / 24, E                +0.004 +- 0.042 against +0.000 +- 0.047: agree (not converged to 2%)
+NO VERDICT, not run or unfinished: c8_1 c8_2 c16_1 c8_1_big c8_1_half c8_1_32 base_1 base_2

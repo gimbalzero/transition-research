@@ -46,6 +46,11 @@ Beside that, *settled:* A and the energies of U and C each vary by under .1% (dr
 **After the gate opened (15:25 UTC):** the first runs would have cost over 25 core hours. They were stopped at t = 30 or earlier and set aside; I had seen their first log lines. `copies.py` now stores only the waves that count; equations, starts and lines are unchanged,
 and it gives the first program's path to 1e-15 over 2 units (`programs/same_as_first.py`; the first program is `copies.py` at commit 4fd5cde). All candidate runs were started afresh with it. The full runs were made with the first program.
 
+**The net misses its line (15:50 UTC, candidate runs at t = 20 to 90 of 1000; I had seen their latest log lines, no averages).** Full flow, 32^3 against 24^3: A -2.6% (allowed 2.1%), E +0.4% (agrees within its bars). So the verdict on 24^3 can only be "unconverged".
+The line stays. The older check's "passed" (5%) doesn't count. Fixed now, whatever comes out:
+- If the word behind "unconverged" is *form stopped* or *lives here*, the comparison is made once more on 32^3, with the full flow on 48^3 as its net check, all other lines unchanged. A judge opens that gate first; with it the cost passes 15 core hours.
+- If it is *the flow itself*, *no single end* or *undecided*, no more is spent on this flow. It is reported as unconverged, with that word as a hint only.
+
 ---
 # First edition, replaced (pushed before the program was written)
 **Question.** Which of the ends (i) to (iii) of [page.md](page.md) does the mean over copies take, and is its mean flow right?

@@ -1,0 +1,4 @@
+full_24_.053333_1      t 100-1500 A 2.829 +- 0.024  E 1.983 +- 0.036  spread's energy 0.000 +- 0.000  live 0..0  swing of A in time 0.497, last fifth 0.471
+full_24_.053333_2      t 100-1500 A 2.907 +- 0.031  E 1.988 +- 0.051  spread's energy 0.000 +- 0.000  live 0..0  swing of A in time 0.541, last fifth 0.478
+full_32_.053333_1      t 100-1500 A 2.816 +- 0.036  E 2.000 +- 0.054  spread's energy 0.000 +- 0.000  live 0..0  swing of A in time 0.558, last fifth 0.523
+full_32_.053333_2      t 100-1500 A 2.780 +- 0.014  E 1.989 +- 0.023  spread's energy 0.000 +- 0.000  live 0..0  swing of A in time 0.518, last fifth 0.524

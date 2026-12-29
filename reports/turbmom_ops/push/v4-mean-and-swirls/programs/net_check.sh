@@ -1,5 +1,6 @@
 #!/bin/bash
 # after the four full runs: time means and line 4 (a missing or broken run fails; nets 24 and 32 within 5%). Starts nothing.
+# OLD 5% line of the first edition; verdict.py (2% rule) decides
 R=$1; cd "$(dirname "$0")/.."; while pgrep -f "copies.py.*full_" >/dev/null; do sleep 5; done
 python programs/read.py 100 $R/full_*053*.npz | tee logs/full.log.txt
 python - <<'P'
