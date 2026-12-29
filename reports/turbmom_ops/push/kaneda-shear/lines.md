@@ -159,7 +159,7 @@ At step .1 the stirring gives 2.2% less than at step 0, at .05 .9% (judge). That
 **Never, from any outcome:** shear without stirring (stirring gives 53% of the input), walls, higher speed, an endless fluid beyond the spread, or a choice between A and B.
 **What I know when writing this:** the draws; pairs and form on the R2 cell (pairs within 1% of the draws there, A 13 to 17% and B 2 to 3% off, net 10.5). Nothing of form or pairs on this flow.
 
-# C1. The form on version 10's flow C, endless box, weak shear (29 December 2026, 20:25 UTC; written before the form's answer is computed for it)
+# C1. SUPERSEDED BY C2 (gate: not testable as written, `judge/push_kaneda_flow_c_gate.md`). The form on version 10's flow C, endless box, weak shear (29 December 2026, 20:21 UTC; written before the form's answer is computed for it)
 **What I know when writing this.** The draws' errors, from version 10, and no value. A rough answer of the *form* to t = .4 from a first program test (page `endless_box.md`, top). Linear motion: sigma = .1314 .2180 .2744 .3100. Not read: version 10's plan (but for two sections), pilot, gate report, audit.
 **Flow.** Decaying round Gaussian start U ~ k² exp(-2k²/9), <u'^2> = 1, viscosity .03, uniform shear from t = 0, first order in the shear.
 **Compared:** (a) all by the form. (b), the exact E(k,t) put in, isn't in the program and decides nothing.
@@ -197,3 +197,51 @@ Memory on bare paths, now t = 1.6: 2.3 to 2.7% of its value at age 0. The shear 
 **Order.** These lines pushed; a judge; the runs; the answer pushed; the commit named to version 10; only then the draws' values.
 **Choices, none forced:** the two times (agreed with version 10); twice the error; the edge rule for one pass and one miss; the midpoint rule; pairs in fixed-place form as yardstick.
 **Cost:** about 1.5 core hours.
+
+# C2. The form on version 10's flow C, endless box (replaces C1; after the first gate; nothing run on the flow with exchange on since my first program test)
+**Known to me:** the draws' errors; no value. My first program test: a rough answer of the form to t = .4. Linear motion .2180 at t = .8, .3100 at 1.6. So the run is blind to the draws, not to the form's early course.
+**Flow and programs** as in C1: start U ~ k² exp(-2k²/9), viscosity .03; form `endless.cpp` mode 0, pairs `endless_pairs.cpp` mode 0, linear motion mode 1.
+
+**The draws' value, fixed before my answer is passed on:** commit __PIN__ of version 10, which I have not opened. *Which number:* __DEF__. Error: scatter and box added in quadrature; the box part is systematic, not random. "Together" E = 3.8% at t = .8, 4.2% at 1.6.
+
+**Runs, the same six for form and pairs**
+| | dk | number of sizes N | largest label | step |
+|---|---|---|---|---|
+| R0, scored | .25 | 84 | 21 | .025 |
+| R1 | .125 | 168 | 21 | .05 |
+| R2 | .25 | 84 | 21 | .05 |
+| R3 | .25 | 84 | 21 | .0125 |
+| R4 | .5 | 56 | 28 | .05 |
+| R5 | .5 | 42 | 21 | .05 |
+
+Numerical error at each time: n = ( |R1 - R2| + |R0 - R3| + |R4 - R5| ) / R0. **Nothing is refined afterwards.** n is added to the limits. If n is over 2% at either time, that program is "not converged" and gets NO WORD.
+
+**One verdict for each program.** d(t) = R0 / draws - 1 for total sigma. Limits: L = 2E + n (7.6% + n, 8.4% + n); far limit F = 3E + n (11.4% + n, 12.6% + n). Linear motion gets its own d and L with its own n.
+| In this order | Verdict |
+|---|---|
+| 1. |d| > L at both times (either side), or |d| > F at one | **MISS** |
+| 2. |d| > L at exactly one time, not over F | **NO WORD** (at the edge; the two times are nearly one test) |
+| 3. |d| <= L at both, and linear motion is outside its L at one time or both | **NONE SEEN**, for the times at which linear motion is outside |
+| 4. |d| <= L at both, and linear motion inside at both | **NO WORD** (no teeth) |
+
+Teeth can take away a NONE SEEN, never a MISS: a flow that can't credit the exchange can still convict it.
+
+**One consequence for each pair of verdicts**
+| Form | Pairs | What is said first | Next work |
+|---|---|---|---|
+| MISS | NONE SEEN | "The form misses where the plain pair closure doesn't." | Diagnosis on this flow: the ways in which the form differs from pairs, switched one at a time (scattered part; C = G R; where the shear enters) |
+| MISS | MISS | "Both miss", with sizes and sides | Diagnosis by hand of what they have in common first: one Gaussian trio source, a product of memories |
+| MISS | NO WORD | "The form misses; pairs can't be told." | As in the first row |
+| NONE SEEN | MISS | "No miss seen where pairs miss. One decaying flow." | A flow with strong carrying, new plan |
+| NONE SEEN | NONE SEEN or NO WORD | "No miss seen; nothing earned over pairs." | The same flow with strong carrying, since that is where reading on paths should pay; new plan |
+| NO WORD | any | "This flow can't tell for the form", and pairs' verdict | Nothing more on this flow; strong carrying, new plan |
+
+**Nearer or not** is one extra sentence and changes no verdict and no work. One closure is called nearer at a time if the draws' value lies on its side of the midpoint of the two by more than 2E of the draws' value plus both n. If pairs are nearer at both times, that is said right after the first sentence.
+
+**Beside it, without a verdict:** <u'^2> at four times; memory at ages .4 to 1.6; sigma by size when version 10 has it. They explain nothing away: a MISS stays a MISS whatever <u'^2> does.
+
+**Words.** *May:* "the form as coded, in total sigma at t = .8 and 1.6, on this one decaying flow, at first order in the shear, is (not) outside 7.6% + n and 8.4% + n". *May not:* right, confirmed; that reading on paths, Kaneda's step or any one term is right or to blame (form and pairs differ in more than one way); anything from sizes, memory or energy; strong shear, streaks, a settled state, walls, high speed, any other flow or viscosity; "blind" without the first paragraph.
+**Choices, none forced:** the two times; 2E and 3E; the edge row; 2% for n; the midpoint rule; pairs at fixed places as yardstick.
+**Order:** version 10's commit written in; second gate; the twelve runs and linear motion; answer pushed; version 10 told; values opened.
+**Pair closure, checked since C1:** its whole first-order rates dC/dt and dG/dt against full tensors at finite shear, 2e-10 (`logs/endless_pairs.log`); stepping on a made-up start: sigma(.8) .23932 .23926 .23925 .23924 at steps .1 to .0125.
+**Cost:** 2 to 3 core hours.
