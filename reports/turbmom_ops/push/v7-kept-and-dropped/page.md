@@ -1,0 +1,108 @@
+# Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
+**Status:** page 1 written, unjudged. No program has run. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
+**HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
+
+## In six lines
+1. The formula is exact for any kept set, any split and any start. **It moves the unknown into the memory, as the brief says.** It becomes an equation only when somebody evaluates that memory.
+2. The brief's question "which measure is forced?" has an answer for one split, and there no steady measure is needed: **keep each wave's whole shape and strength, drop only its phase.** What is averaged over is then the circle, uniformly.
+3. In that split shear, viscosity, pressure, no slip, the wave's work on the mean flow and any uniform ride are exact *without memory*. All memory is swirl on swirl.
+4. The memory itself still isn't given. Cut at its first step it gives a negative mean square on the simplest exact case (section 4).
+5. In a wide box, where a wave has very many partners, its first step is the old quasi-normal closure and its second the "set without fives". Both are already out. **So keeping strengths buys nothing there unless the strengths of many waves swing together.**
+6. My reading, for a judge: no split tried on this page yields an equation. What is missing is the same as in version 2: what ends the memory of a group of swirls.
+
+## 1. Record and papers
+**Ours** (searched: mori, zwanzig, projection, t-model, robertson, kawasaki, lanczos, random phase, fokker, prigogine, peierls, strengths, quasi-normal)
+
+| Where | What it settles for version 7 |
+|---|---|
+| `push/exact-law/`, judged | *Kept: the swirls themselves, linearly (Mori).* Exact in any steady state, and holds for any pair averages R: it renames memory, and gives no energy and no stress. Closing it by likeness (form P) starves strongly damped swirls |
+| `push/few-and-rest/`, hint | *Kept: few waves with their whole past.* The rest then has no spread; computing it is the full simulation. Throwing away part of the past is large-eddy simulation |
+| `push/trio-memory/`, `push/trio-in-sea/`, judged | *Kept: pair averages, Gaussian start.* Exact: exchange = integral of a projected memory of trios. No closure of it stands |
+| `push/rungs/`, hint; `push/even-ladder/`, judged | *The memory of the memory, step by step.* A yardstick; the reference energy is a dial |
+| `ideas/round_3/summed_ladder.md`, parked | the ladder summed is Mori's continued fraction; cut without loss it gives a time of zero or infinity |
+| `push/edge-of-the-possible/`, screen | without fives the *strengths* of swirls are made too steady. This is why section 3 keeps strengths |
+| `ideas/scout_2026-12-18.md` | t-model: rejected, from memory. Read now, below |
+
+**Papers**
+
+| Paper | Read | Says |
+|---|---|---|
+| Parish & Duraisamy, [1611.03311](https://arxiv.org/abs/1611.03311) | sections on kernel and models | the equation behind the memory "is a partial differential equation that has dimension N + M"; solving it so "is not tractable". The t-model is the first term of a Taylor series, t P L Q L phi. Their memory length was found "by solving an inverse problem" against full simulations |
+| Choi, Lvov & Nazarenko, [math-ph/0412046](https://arxiv.org/abs/math-ph/0412046) | opening pages | weak waves with random phases: a law for the chances of all strengths; phases stay random. In three-wave systems "phase randomisation cannot occur faster that [sic] the nonlinear evolution of the amplitudes" |
+| Eyink & Shi, [1201.4067](https://arxiv.org/abs/1201.4067) | abstract, opening | credit for that law: Peierls 1929, Brout & Prigogine 1956. In the large-box limit it reduces to an equation whose solutions factorise |
+| Tian, Lin, Anghel & Livescu, [record](https://www.osti.gov/pages/servlets/purl/1874192) | search summary only | memory measured from full simulations. Forbidden to us |
+| Piest, [physics/0310054](https://arxiv.org/abs/physics/0310054) | abstract | mean velocity by projection from molecules, as a power series in the mean velocity, "low Reynolds number" by its own words |
+| Chorin, Hald & Kupferman 2002; Zwanzig 1960, 1961; Robertson 1966; Ogura 1963 | **not read**, from memory | origin of the formula; averages as kept set; quasi-normal goes negative |
+
+So the split of section 3 is old for weak waves. Not found, after a short search: its use for a sheared flow with whole wall-normal shapes. No novelty claimed.
+
+## 2. The exact formula
+Finite net. f = chances of all states, df/dt = (L0 + N) f, N swirl on swirl. P any fixed averaging (P P = P), Q = 1 - P, and Q f = 0 at the start:
+
+    d(Pf)/dt = P(L0+N) Pf + int_0^t P(L0+N)Q exp[(t-s) Q(L0+N)Q] Q(L0+N)P  Pf(s) ds            (1)
+
+- **An identity.** No equilibrium, no steady measure. If the settled state is reached from every start, the start is harmless *as long as the whole memory is kept*. **Choosing P or a measure becomes physics only when (1) is cut.**
+- For kept *averages* P moves with the state (Robertson). Same shape, same remark.
+
+| Kept | Split | What stays unknown | Ways to close it, and what each chooses |
+|---|---|---|---|
+| mean flow U only | average over all swirls | the stress as a function of U's whole past: everything | none known without more kept |
+| U and swirl energy, whole or by height | likeliest state given these | same, and the state has equal energy in all waves: its answer moves with the net | a net |
+| u, linearly | Mori | R and the memory | likeness: form P, starved |
+| U and pair averages R | Gaussian of R (likeliest given R) | memory of trios | first step: quasi-normal. With the legs' own memories: **the pair closure**. Next steps: the ladder |
+| few waves | the rest zero at the start | the rest's memory | t-model: no number, but its factor t grows without end, so *no settled state*. Finite length: measured or chosen |
+| few waves, present state only | the settled state itself | averages given the few | measured, or the full flow |
+| **U and each wave up to its phase** | **uniform phase** | memory of phase patterns | section 4 |
+
+**Smallest set in which linear motion needs no memory:** shear and viscosity turn u u^H of a wave into u u^H of the same wave, and into nothing smaller, since one height feeds all others. So the kept thing must hold u u^H whole: either its average (R) or itself.
+
+## 3. Drop only the phases
+Wave k along the wall has the shape z_k(y), z_-k its conjugate. T turns each z_k by an angle of its own; P = average over all these angles. Kept: U(y), W(y) (plane means) and z_k z_k^H for every k.
+
+**By hand**
+- *a.* z_k' = L_k[U,W] z_k + N_k. L_k commutes with T; so does the force on the plane means, -d/dy sum_k (v u*). Hence P L0 = L0 P. **Mean flow and linear motion are exact and have no memory.**
+- *b.* Each trio changes three phases, so P N P = 0: no swirl-on-swirl term without memory.
+- *c.* With *b*: (1) becomes d(Pf)/dt = L0 Pf + int P N exp[(t-s)(L0 + QNQ)] N Pf(s) ds.
+- *d.* *Uniform ride.* It turns z_k by k.V t. Every pattern N can reach has wave numbers that add up to zero, so the ride drops out, for any V(t), **at every step of the ladder**, also when it differs from flow to flow. *A slow ride that isn't uniform isn't covered.*
+- *e.* The measure: the uniform one on the circle is the only one that T leaves alone. Losses and drive don't touch it.
+
+**What forces T?** It is the largest group that commutes with L_k[U,W] for every U and W and leaves the force on U and W alone, if no two waves share the same L. *With W = 0 it isn't:* a wave and its mirror image then share one L, and mixing them is allowed too. A box's plane mean W isn't zero, so I count T as forced there. For an endless box, where W vanishes, this is **an open choice**.
+**Assumed at the start:** uniform independent phases, any strengths. Weaker than a Gaussian start.
+
+## 4. The memory: worked out as far as it goes
+N leads from "no pattern" to the pattern of one trio, from there to two trios, and so on. *Step M* keeps patterns of up to M trios. This is a ladder again, with the strengths exact on each step.
+
+**A. The simplest exact case.** Trio with a frozen partner c: z1' = c z2, z2' = -c* z1. Let x = (|z1|² - |z2|²)/(|z1|² + |z2|²), start x = 1, phi = 2|c|t. Exact: <x> = cos phi, <P_l(x)> = P_l(cos phi) (P_l: Legendre). Step 1, by hand:
+
+    d²/dt² <P_l> = - |c|² 2 l(l+1) <P_l>      so      <P_l> = cos( sqrt(l(l+1)/2) phi )
+
+l = 1 is exact. For l = 2, at phi = pi/sqrt 3, step 1 gives <P_2> = -1, that is **<x²> = -1/3**. A mean square can't be negative. So step 1 is out as a law of chances, though its mean is right.
+**Expected (E1):** step M is exact here up to power M and gives impossible chances above it. If so, the steps are the ladder of averages again.
+
+**B. Many partners.** Take each wave's strength independent of its partners' (in print for weak waves in a large box; *assumed here*). Then step 1 gives, for R_k = <z_k z_k^H>,
+
+    dR_k/dt = L_k R_k + R_k L_k^H + sum over trios int ds (V-source from R_p R_q, R_k R_q, R_k R_p at s, carried on by L alone) + transpose
+
+This is the quasi-normal closure, whole memory, no forgetting. The spread of a single strength drops out. In step 2 a doubled wave enters as z z^H times a foursome, and its average is R times the foursome's: the set without fives. *By hand for steps 1 and 2; for higher steps a guess.*
+On our record that set breaks: 85 of 100 nets of six, and likewise with 55 trios a swirl (`push/edge-of-the-possible/`, screen).
+
+**C. What it would take.** Strengths help only if (i) partners are few, or (ii) many strengths swing together. In a channel (i) is false away from the smallest boxes, and (ii) can't come from the kept set by itself: it is an output.
+
+## 5. Lines (written before the check)
+Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 4 pi, against P_l(cos phi). Minutes, one core. Two steps in phi.
+- **E1 holds** if for every M: error below 1e-10 for l <= M, and some l > M leaves the range P_l can take ([min P_l, 1]) by more than .01. *Then:* phase patterns are no better a ladder than averages, and this split is handed to the judge as "no equation".
+- **E1 fails** if some M <= 6 stays inside for all l <= 12. *Then:* the ladder in phases can keep chances possible where averages can't, and the next job is one trio with losses 5, 1, 1.
+- Control: M = 12 must be exact for all l <= 12; M = 1 must give cos(sqrt(l(l+1)/2) phi).
+
+**What stops version 7's present form:** a judge upholds that every row of the table in section 2 ends in a measured curve, a chosen length, a chosen measure or the pair closure. What stays open then is written with it. I don't declare it dead myself.
+
+## 6. Choices on this page
+| Choice | Forced by |
+|---|---|
+| finite net | numerical limit |
+| T, not a larger group | W's swings in a finite box; **open** in an endless one |
+| uniform phases at the start | nothing; harmless only with whole memory and one settled state |
+| independent strengths in 4B | nothing; print has it for weak waves only |
+| steps counted in trios | nothing |
+
+**Not checked.** All of it by a second hand; whether a settled state is reached from every start; 4B with real waves; papers marked above.
