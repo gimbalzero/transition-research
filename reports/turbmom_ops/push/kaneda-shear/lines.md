@@ -45,3 +45,22 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 - *What that means for the word of R3:* the level is set partly by where the net ends. Form and draws share that edge, so they can be compared, but neither is a fluid at that viscosity. Viscosity .02 is the main cell; .01 is the harder one.
 
 **R2, one run extended (reported as such):** the half step at shear 1/3 was planned to t = 9 and wasn't settled there; run on to t = 15, same as before up to 9. No line moved.
+
+# R2 repeated and R3, as they will be run (29 December, 17:20 UTC; before any run of the form with the right memory)
+**Why repeated.** The memory run in R2 isn't that of the cut equations (page 3c). Deciding runs now use `net = 2`, forced at second order; chosen by derivation and not by nearness. What I knew when writing this: R2's old results for `net = 1` and `0`, and for `net = 2` single runs at shear 1 up to t = 6, looked at to test the program (nothing below zero).
+
+**For both.** *Total energy* means E, the kinetic energy on the net (what the program prints as energy). All lowest values are over E from now on, in line, program and page; the line stays at -.001, now over E, which is twice as strict as over 2E. *Word:* "same-time averages of single waves". Beside it, without a line: the two-time bound, lowest of R(t) - G R(s) G^T. The program prints gain, viscous loss, carried out and stirred since the start; what is left over must be below 1% of the gain plus stirring. Draws: half a kick before and after each step.
+
+**R2 repeated:** shear 1/3 and 1, nothing else moved: base, half step, last age 6.75, net 17.5, all to t = 15 (half step at shear 1 to 9). Lines of R2 as they stand.
+
+**R3, the seven conditions of the judge**
+1. *Question:* has the form, **on these nets**, a settled state that lives on shear alone, with possible same-time averages of single waves? Neither outcome says anything about walls, about a fluid at that viscosity, or about a flow without a net's edge. The sentence on walls in the plan above is withdrawn.
+2. Total energy: as above.
+3. *Fixed:* deciding runs `net = 2`. Beside them, no word hangs on them: `net = 1` and bent swirls moving linearly, base numbers only, to t = 40. Base runs and second start (.2) to t = 60; half step, last age 6.75 and net 17.5 to t = 40 and compared with the base over 30 to 40. A run that isn't settled at its end goes on once, by half its length; then it counts as unsettled.
+4. The program prints the account; this version is committed with this page, before R3.
+5. A stop or a pass is worded only if both nets agree. The share carried out stands beside each number.
+6. The word is as above; the two-time bound is printed beside it.
+7. Draws at step .05 and .025, 1000 each, from the same start, read over the same stretch as the form, with step error beside scatter.
+*Also:* that the form dies out or runs off while the draws settle, at both steps and both memories, is worded "no settled state on these nets".
+*Correction to the pilot:* "many draws die out" at .05 and .03 is my reading of falling averages; no log counts draws. The rule used only the settled energies.
+**Cost:** used so far about 7 core hours; R2 again 3; R3 about 12. Ada's limit is now 25; I stop and ask at 22.

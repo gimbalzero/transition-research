@@ -34,9 +34,9 @@ int main(int c,char**v){S=atof(v[1]);double f=atof(v[2]);nu=atof(v[3]);double K2
     auto acc=[&](const vector<Md>&u,const Step&s,double w){for(size_t k=0;k<s.n.size();k++){double e2=0,c=0;for(int l=0;l<NB;l++){for(int e=0;e<3;e++)e2+=u[k].r[e][l]*u[k].r[e][l]+u[k].i[e][l]*u[k].i[e][l];c+=u[k].r[0][l]*u[k].r[1][l]+u[k].i[0][l]*u[k].i[1][l];}BB[b][0]-=w*2*S*c/NB;BB[b][1]+=w*2*nu*dot(s.k[k],s.k[k])*e2/NB;}};
     auto en=[&](const vector<Md>&u,const vector<char>*out){double z=0;for(size_t k=0;k<u.size();k++)if(!out||(*out)[k])for(int e=0;e<3;e++)for(int l=0;l<NB;l++)z+=u[k].r[e][l]*u[k].r[e][l]+u[k].i[e][l]*u[k].i[e][l];return z/NB;};
     int i0=lround(T0/dt);
-    for(int i=0;i<nt;i++){if(i>=i0){vector<char> gone(st[i].n.size(),1);for(int j:st[i+1].old)if(j>=0)gone[j]=0;acc(u,st[i],i==i0?dt/2:dt);BB[b][2]+=en(u,&gone);if(i==i0)BB[b][3]-=en(u,0);}
+    for(int i=0;i<nt;i++){if(f>0)kick(u,st[i],f*dt/2);if(i>=i0){vector<char> gone(st[i].n.size(),1);for(int j:st[i+1].old)if(j>=0)gone[j]=0;acc(u,st[i],i==i0?dt/2:dt);BB[b][2]+=en(u,&gone);if(i==i0)BB[b][3]-=en(u,0);}
       nl(u,st[i],a1);mvto(u,dt,a1,st[i],st[i+1],x);vector<Md> y;mvto(u,dt/2,a1,st[i],st[i+1],y);nl(x,st[i+1],a2);u=y;for(size_t k=0;k<u.size();k++)for(int e=0;e<3;e++)for(int l=0;l<NB;l++){u[k].r[e][l]+=dt/2*a2[k].r[e][l];u[k].i[e][l]+=dt/2*a2[k].i[e][l];}
-      kick(u,st[i+1],f*dt);
+      if(f>0)kick(u,st[i+1],f*dt/2);             // half a kick before and after each step (a whole one after it gave 1% too much energy)
       if((i+1)%per==0){double E=0,uv=0;map<array<long,3>,int> id;const Step&s=st[i+1];bool av=(i+1)*dt>=T0-1e-9;if(av){ns++;for(size_t k=0;k<se.n.size();k++)id[{lround(se.k[k][0]),lround(se.k[k][1]),lround(se.k[k][2])}]=k;}
         for(size_t k=0;k<s.n.size();k++){int j=av?id.at({lround(s.k[k][0]),lround(s.k[k][1]),lround(s.k[k][2])}):-1;for(int e=0;e<3;e++)for(int h=0;h<3;h++){double z=0;for(int l=0;l<NB;l++)z+=u[k].r[e][l]*u[k].r[h][l]+u[k].i[e][l]*u[k].i[h][l];z/=NB;if(e==h)E+=z;if(e==0&&h==1)uv+=2*z;if(av)RB[b][9*j+3*e+h]+=z;}}
         EB[b][2*((i+1)/per)]=E;EB[b][2*((i+1)/per)+1]=uv;}}

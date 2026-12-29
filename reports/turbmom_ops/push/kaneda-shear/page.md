@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 16:25 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *Answer so far (screen, one hand, not judged):* yes, at shear 1/3 and 1 on small stirred nets, with half the step, longer memory and a larger net. *Failed:* no way of putting full answers in is forced (2.1), so the form still has gaps; its stress is 6 to 16% off, too low in weak shear and too high in stronger shear. *Judged:* nothing on this page. *New (3b):* the change of sign comes from the longest streak's cross-shear motion, which the exchange drains too slowly once shear is strong. *Next:* the judge has sections 2 and 3 and the plan for a shear flow without walls and without stirring (lines.md, R3; pilot with exact draws done, no run of the form).
+**Status, version 2.2 (29 December, 17:20 UTC).** *Question now:* does the form with the right memory for a cut net keep possible same-time averages, stirred (R2 repeated) and on shear alone (R3)? *Judged* (Aldona, `judge/push_kaneda_shear_derivation.md` on Ada's branch, at 2d5df3b; its wordings bind): section 2 sound with limits, section 3 upheld with limits, R3 cleared with seven conditions. *Failed:* (c) isn't exact as printed; my draws had 1% too much energy; **the memory I ran isn't the one of the cut equations (3c), so the numbers of section 3 belong to another closure and are being repeated.** *Not judged:* 3b, 3c. *Next:* R2 repeated and R3 (lines.md), about 20 core hours in all, end expected in the night of 29 to 30 December UTC.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -38,7 +38,9 @@ Drawn-anew partners look the same from any particle, since <u_j(0) d_j u_i(y)> =
         b_q^i takes w_m to m+q:  -i P_(m+q)[ m_i w_m + (w_m.q) e_i ],   and leaves  +i m_i w_m  at m
     (b) G_k(t,s) nudge = P_k sum_m w_m(t)
 
-The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A uniform ride (q -> 0) gives b = 0: harmless at every order. Nothing is assumed.
+The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A uniform ride (q -> 0) gives b = 0: harmless at every order. Assumed: the partners are as just said.
+
+**Corrected by the judge:** (c) is **not exact as printed**. The sum leaves a piece *along* m that the projected h_m drops: exactly, h_m has [m+q - 2m (m+q).q/m²] q^T where (5) has (P_m q)(P_m q)^T. On my 26 symmetric partners it is tiny, so my program didn't show it. (a) and (b) stand, for partners that are imposed, the same everywhere, Gaussian, and don't react to the nudge.
 
 **What it says.** Carrying cancels in the sum over m, so pressure and linear motion are all that is left:
 
@@ -57,7 +59,7 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 
 **So no way on the list is forced.** The only one exact here keeps every piece w_m of every nudge. And two demands exclude each other: *exact for fast partners* and *Kaneda's theory without shear*. Kaneda's step treats L at the piece's wave and the loss at the first wave; without shear and viscosity that shows only at fourth order.
 
-**Program** (`programs/fast.py`, lines R1). Known answers met: (c) holds; the second-order kernel's miss falls as d² (halving d divides it by 4); a uniform partner does nothing. At strengths where the answer falls to .7 and .3 of the linear one, **every way misses**, by .5 to 5% of the linear answer, Kaneda's own by 4 to 12%, with and without shear. Net error there .001 to .009 (the line asked .001: met only for the weaker cells). As the lines say, nearness chooses nothing. The slips are kept in `fast_first_wrong.log` and `fast_second_wrong.log`: step too long, f_m missing, two projections forgotten in my code.
+**Program** (`programs/fast.py`, lines R1). Known answers met: (c) holds up to the piece along m (see the correction); the second-order kernel's miss falls as d² (halving d divides it by 4); a uniform partner does nothing. At strengths where the answer falls to .7 and .3 of the linear one, **every way misses**, by .5 to 5% of the linear answer, Kaneda's own by 4 to 12%, with and without shear. Net error there .001 to .009 (the line asked .001: **missed** by both cells whose net was checked, .0012 and .0093; shear 2 and age 2 were dropped after they blew up). As the lines say, nearness chooses nothing. The slips are kept in `fast_first_wrong.log` and `fast_second_wrong.log`: step too long, f_m missing, two projections forgotten in my code.
 
 ### 2.2 Choices, and what forces them
 | Choice | Forced by | |
@@ -68,6 +70,8 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 | Full G_m, G_k inside S and Z | nothing (2.1) | **gap** |
 | No loss in B | only the wish to have Kaneda's theory back; the exact case says otherwise | **gap** |
 | Three legs' memories multiplied | nothing | **gap** (Kaneda's own) |
+| The rate at second order used at all ages, h acting on the present answer; trios at the start dropped; partners' full or linear answers in S and Z; label at the earlier time (added by the judge) | nothing | **gaps** |
+| Partners that lead out of the net | the cut equations, 3c | forced for a net; no such choice in a fluid |
 | Numbers | none | - |
 
 ### 2.3 By hand
@@ -78,10 +82,11 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 - **Possible averages:** shown at weak exchange (above); refuted in a sudden start (record); *in a settled state at strong exchange not shown:* step 4.
 
 ### 2.4 Is there a form without the gap?
-Kraichnan's pair equations written for the flow *as seen from one marked particle* contain (a) exactly, need no number, don't notice a uniform ride at any order, and have a real system behind them, so averages stay possible without a cap. That is known work (Belinicher and L'vov 1987, from memory, not looked up). **Price:** averages then depend on the distance from the marked particle, although the fluid's don't; which distance to believe is a choice again; each average carries two waves in place of one. I don't propose it here; it isn't Kaneda's theory. I name it because every gap in the table's middle rows closes there together. **Since then** (judged, `push/from-one-particle/page.md` on Ada's branch): in a small flat flow without a ride, pair equations seen from one particle leave the small swirls about 30% too little energy, because they count the particle's own speed as forgetting. So it isn't a cheap way out.
+Kraichnan's pair equations written for the flow *as seen from one marked particle* contain (a) exactly, need no number, don't notice a uniform ride at any order, and have a real system behind them, so averages stay possible without a cap. That is known work (Belinicher and L'vov 1987, from memory, not looked up). **Price:** averages then depend on the distance from the marked particle, although the fluid's don't; which distance to believe is a choice again; each average carries two waves in place of one. I don't propose it here; it isn't Kaneda's theory. I name it because (a) is exact there. *Judged not sound:* that every gap closes there; three memories multiplied stays. **Since then** (judged, `push/from-one-particle/page.md` on Ada's branch): in a small flat flow without a ride, pair equations seen from one particle leave the small swirls about 30% too little energy, because they count the particle's own speed as forgetting. So it isn't a cheap way out.
 
 
 ## 3. A settled state in shear, small net (R2; screen, one hand)
+**Read first (17:20 UTC).** *The memory used here isn't the one the cut equations force (3c);* being repeated. *Judged limits:* only same-time averages of single waves are shown possible. My draws added each kick after the step, so their energy is 1.0% too high (2% in the weak cell): energy ratios rise to about .98, .97, 1.07. The weak control has no teeth, since no exchange at all passes it too. "Kaneda's own step being off" is not upheld. -.0019, -.0054 and -.0191 are over 2E, "-.0010" at shear 2 over E.
 Lines and numbers: `lines.md`. Every figure: `programs/logs/read_all.log`. Shear 1/3 and 1 are .4 and 1.1 of a swirl's lifetime.
 
 **Known answers**
@@ -146,6 +151,33 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 
 **A guess at why, not tested:** a strong slow streak is itself a main flow for the oblique waves riding on it, and bends them many times over in the same sense. The form takes the true main flow in full, but a streak only to second order. If that is it, the drain comes right when the longest streak is handled like the main flow, on the same net. What would refute it: the drain of u2 stays too weak. That test needs its own lines first.
 
+## 3c. Which memory belongs to the cut equations? (Ada's question; paper and exact check, one hand, not judged)
+**Answer: neither of the two I ran. The cut equations force a third.**
+
+**Derivation.** On a net, waves k, q, m = k + q meet only while all three are in it:
+
+    du_k/dt = L_k u_k - i P_k sum_(q, m in net) (k.u_q) u_m
+
+1. *Reading.* The carrying part, K_km = -i k.u_(k-m) with all three waves in the net, is antihermitian (k.u_(k-m) = m.u_(k-m)). So d psi/dt = K psi only turns amplitudes into each other, and psi^-1 u is free of carrying **exactly, at every order**. This is what reading on paths does in a fluid. True particle paths don't do it here: for partners that lead out, the shift has no counterpart in the cut equations and stays as a false loss k.c.k.
+2. *Second order.* K, pressure and the bending of partners all consist of the same trios, so the steps to (3) to (8) go through word for word with one change: **every coupling at time r counts only if k, q and m are all in the net at r.** A partner that leads out gives nothing: no scattered part *and no loss h*. The wave m it would bend doesn't exist, so nothing comes back.
+3. *A wave that leaves* loses all it has at once. That is a linear loss of that wave alone, which is what B holds. So the answer of k jumps by -P_k S_q when the bent swirl leaves and by -P_k Z_q when the partner does. The partner's path keeps its shift after the bent swirl is gone.
+4. *What is forced by what.* 2 and 3 by second order alone, given the reading. The reading by one demand: carrying drops out exactly. Closeness to the draws played no part.
+
+**Checked against the cut equations themselves** (`programs/cut.py`, `cut.log`: a nudge, one partner pair, second order; nothing shared with the closure program). Miss over the size of the second-order answer, finest step:
+| | derived | loss kept for partners that lead out (sections 3, 3b) | such partners dropped |
+|---|---|---|---|
+| all in, no shear / shear | 4e-5 / 8e-5 | same | same |
+| one bent wave out | 2e-5, 3e-5 | **.33, .13** | exact |
+| partner leaves | 3e-4 | **.67** | **.28** |
+| bent wave leaves | 8e-5 | **.51** | **.38** |
+| bent wave comes in | 1e-4 | **.40** | **.40** |
+
+The first column falls about fourfold with each halving of the step (but for one case that is at 3e-5 from the start); the others stay.
+
+**What it means.** On a net, sections 3 and 3b tested a closure that is wrong at second order for the equations it was compared with. Their numbers stay as a record. **None of them says how far Kaneda's step is off,** and the streak's story (3b) may change. In a fluid nothing leaves, so (3) to (8) themselves are untouched.
+
+**The program** has it as `net = 2` in `settle.cpp`. Against `cut.py`'s kernel, very weak start, all partners at once: miss 3.1, 1.6, .8% at steps .1, .05, .025; the other two stay at 58 and 12%. First try had a slip: the partner's shift was forgotten once the bent swirl had left, which left a floor of 1.7%. Found by exciting one partner at a time.
+
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
 - **Question.** Where does a uniform shear enter the memory of a trio when full answers are put in, and does the result keep possible averages in a settled state?
@@ -154,3 +186,9 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 - **What broke.** The hope that an exact case picks the form. Not broken: possible averages, once settled; below zero only on the way there (shear 2).
 - **What it taught.** At shear 1 the open choice in the shear's place moves the energy by .3%, the total miss is 7 to 9%. So the next gain is probably not in that choice. On a net, waves that leave carry energy out; without stirring that is 44 to 66% of what the shear gives, so gain = viscous loss is the wrong check.
 - **Open.** A second hand; a flow that lives on shear alone; where the miss of Kaneda's own step comes from.
+
+**Second entry (29 December, evening). Which memory belongs to a cut net?** *Label: paper and exact check, one hand, not judged.*
+- **Question.** On a net, does the loss by partners that lead out belong in the memory or not?
+- **Reasoning and outcome.** The carrying part of the cut equations is antihermitian on the net, so it can be taken out exactly; what is left meets in trios that must be in the net together, and a wave that leaves is a loss at once. The kernel (3) to (8) with these two rules is exact at second order (miss 1e-4 or less); both versions run before miss by up to .67 and .40.
+- **What broke.** My comparison of closure and draws: they weren't the same system at second order.
+- **What it taught.** Before a closure is compared with draws on a net, check that it is exact at second order *for the cut equations*, waves coming in and leaving included. The difference is as large as the miss one wants to explain.
