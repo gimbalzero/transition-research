@@ -1,0 +1,21 @@
+from net import *
+tri=[(0,1,2,1.0,-2.0,1.0)]
+E0=[5,1,1];nu=np.zeros(3);f=np.zeros(3)
+# invariant check (one copy set)
+a=np.array([cg(2000,e) for e in E0]); inv=lambda a:((np.abs(a)**2).sum(0), (a[0]*a[1]*a[2]).imag, 2*np.abs(a[0])**2+np.abs(a[1])**2)
+i0=inv(a)
+for s in range(3000): a=rk(a,lambda x:rhs(x,tri,nu),0.005)
+print("check: max drift of energy, Im z, 2|a0|^2+|a1|^2:",[float(np.max(np.abs(x-y))) for x,y in zip(i0,inv(a))])
+for E0 in ([5,1,1],[1,5,1],[1,1,1]):
+    ts=[0,.5,1,2,4,8,16,32]
+    r=exact(tri,E0,nu,f,32,.01,20000,ts)
+    for t,e in zip(ts,r): print(E0,"t=%4.1f"%t,np.round(e,3))
+# fresh start at t=0 check of d2E/dt2 = 2 C S
+r=exact(tri,[5,1,1],nu,f,0.02,0.001,400000,[0,.02]); S=1*1*1-2*1*5+1*5*1
+print("check: E(.02)-E(0) MC",r[1]-r[0]," predicted C*S*t^2:",np.array([1,-2,1])*S*.02**2)
+# one start
+for seed in range(3):
+    a=np.array([cg(1,e) for e in [5,1,1]]);e0=np.abs(a[:,0])**2;acc=0*e0;n=0
+    for s in range(1,200001):
+        a=rk(a,lambda x:rhs(x,tri,nu),0.01);acc+=np.abs(a[:,0])**2;n+=1
+        if s in(2000,20000,200000):print("start",seed,"T=%d mean rate"%(s*.01),np.round((np.abs(a[:,0])**2-e0)/(s*.01),5),"mean displaced",np.round(acc/n-e0,3))

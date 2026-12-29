@@ -1,0 +1,16 @@
+from lib import *
+def third(g,m):
+    net=[(0,1,2,1,-2,1)]
+    for c in range(m): net.append((2,3+2*c,4+2*c,g/np.sqrt(m),g/np.sqrt(m),-2*g/np.sqrt(m)))
+    return net
+print("energy passed to wave 1, E(t)-1, at t=1,2,6")
+def go(g,m,M=20000,forms=True):
+    net=third(g,m); n=3+2*m; E0=[5,1,1]+[1]*(2*m); z=np.zeros(n); ts=[0,1,2,6]; dt=min(.01,.03/max(g,1))
+    ex=exact(net,E0,z,z,6,dt,M,ts)[1:,1]-1
+    s="g=%g m=%d exact %s"%(g,m,np.round(ex,3))
+    if forms:
+        r=renewal(net,E0,z,z,6,dt,4000,ts,'member')[0][1:,1]-1; p=pairs(net,E0,z,z,6,dt,ts,'member')[0][1:,1]-1
+        s+="  renew %s  pairs %s"%(np.round(r,3),np.round(p,3))
+    print(s,flush=True)
+for g in (0,.5,1,2,4,8): go(g,1,M=10000)
+for m in (2,4,8): go(2,m,M=8000,forms=(m<4))

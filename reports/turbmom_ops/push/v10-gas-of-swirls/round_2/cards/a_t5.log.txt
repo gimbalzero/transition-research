@@ -1,0 +1,11 @@
+g=0 m=1 t=.25,.5,1,2  exact [0.33  0.464 0.331 0.328]  renew [0.311 0.498 0.361 0.335]  pairs [ 0.41   0.783 -0.    -0.   ]
+g=2 m=1 t=.25,.5,1,2  exact [0.328 0.474 0.308 0.345]  renew [0.29  0.456 0.346 0.397]  pairs [0.35  0.629 0.336 0.426]
+g=8 m=1 t=.25,.5,1,2  exact [0.295 0.298 0.229]  renew [0.236 0.358 0.362]  pairs [0.238 0.412 0.423]
+g=24 m=1 t=.25,.5,1,2  exact [0.151 0.142 0.102 0.112]  renew [0.106 0.19  0.307 0.396]  pairs [0.122 0.22  0.326 0.396]
+g=8 m=8 t=.25,.5,1,2  exact [0.255 0.196 0.181]
+third trio alone: Re<a(t) conj a(0)>, t=4 : 0.266
+third trio alone: Re<a(t) conj a(0)>, t=8 : 0.103
+third trio alone: Re<a(t) conj a(0)>, t=12 : 0.050
+third trio alone: Re<a(t) conj a(0)>, t=16 : 0.027
+third trio alone: Re<a(t) conj a(0)>, t=20 : 0.022
+third trio alone: Re<a(t) conj a(0)>, t=24 : 0.009

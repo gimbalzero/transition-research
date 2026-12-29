@@ -1,0 +1,4 @@
+from lib import *
+# unequal losses 5,1,1 on the first trio, other waves unstirred; stirring on wave 0
+run("fano forced, losses",fano,[1,1,1,1,1,1,1],[.5,.1,.1,.1,.1,.1,.1],[6,0,0,0,0,0,0],[0,1,3,6,10],which=('mem','sym','jump','ps'))
+run("five forced, losses 5,1,1, unstirred",five,[1,1,1,1,1],[.5,.1,.1,.1,.1],[6,0,0,0,0],[0,1,3,6,10],which=('mem','sym','jump','ps'))

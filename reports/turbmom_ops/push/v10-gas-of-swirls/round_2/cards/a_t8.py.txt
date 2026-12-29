@@ -1,0 +1,20 @@
+from lib import *
+exec(open('t4.py').read().split('print(')[0])
+def giveback(g,T,dt,M,ts):  # trio0 whole; its shared member 2 carries B, Bdot=-W2 a2 ; W2=g^2, <|B|^2>=g^2 (E3=E4=1)
+    a=[cg(M,5),cg(M,1),cg(M,1),cg(M,g*g) if g else 0*cg(M,1)]
+    def f(y): return np.array([np.conj(y[1]*y[2]), -2*np.conj(y[2]*y[0]), np.conj(y[0]*y[1])+y[3], -g*g*y[2]])
+    y=np.array(a); res=[];io=0;inv=[]
+    for s in range(int(round(T/dt))+2):
+        if io<len(ts) and s*dt>=ts[io]-dt/2:
+            res.append((np.abs(y[1])**2).mean()-(1.0)); inv.append((np.abs(y[:3])**2).sum(0).mean()+((np.abs(y[3])**2).mean()/g**2 if g else 0)); io+=1
+        y=rk(y,f,dt)
+    return np.array(res[1:]),inv
+ts=[0,.25,.5,1,2]
+for g,m,M in ((2,1,20000),(2,8,6000),(2,64,1200),(8,1,8000),(8,8,4000),(8,64,1000)):
+    net=third(g,m); n=3+2*m; E0=[5,1,1]+[1]*(2*m); z=np.zeros(n); dt=min(.01,.04/g)
+    ex=exact(net,E0,z,z,2,dt,M,ts)[1:,1]-1
+    r,inv=giveback(g,2,dt,20000,ts)
+    print("g=%g m=%2d t=.25,.5,1,2 exact %s  giveback %s"%(g,m,np.round(ex,3),np.round(r,3)),flush=True)
+print("giveback invariant sum|a|^2+|B|^2/W^2 (g=8):",np.round(inv,2))
+for g in (8,24,100):
+    print("giveback g=%g"%g,np.round(giveback(g,2,.04/g,20000,ts)[0],3),flush=True)

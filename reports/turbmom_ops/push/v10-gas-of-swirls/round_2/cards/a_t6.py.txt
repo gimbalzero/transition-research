@@ -1,0 +1,31 @@
+from lib import *
+exec(open('t4.py').read().split('print(')[0])
+def aged(net,E0,T,dt,M,ts,shape):   # lossless; shape 'ray': hazard k^2*age ; 'exp': hazard k
+    E=np.array(E0,float);z=np.zeros(len(E)); cop=[np.array([cg(M,E[i]) for i in t[:3]]) for t in net]
+    age=[np.zeros(M) for t in net];res=[];io=0
+    for s in range(int(round(T/dt))+1):
+        if io<len(ts) and s*dt>=ts[io]-dt/2: res.append(E.copy());io+=1
+        ks=[kappa(net,E,m,'member') for m in range(len(net))];work=0*E
+        for m,(i,j,k,p,q,r) in enumerate(net):
+            a=cop[m]; z0=(a[0]*a[1]*a[2]).real.mean()
+            new=rk(a,lambda x:rhs(x,[(0,1,2,p,q,r)],z[:3]),dt); z1=(new[0]*new[1]*new[2]).real.mean()
+            for w,C in zip((i,j,k),(p,q,r)): work[w]+=C*(z0+z1)
+            age[m]+=dt
+            h=ks[m]**2*(age[m]-dt/2) if shape=='ray' else ks[m]
+            rm=rng.random(M)<1-np.exp(-h*dt); age[m][rm]=0
+            for u,w in enumerate((i,j,k)): new[u][rm]=cg(rm.sum(),max(E[w],0))
+            cop[m]=new
+        E=E+dt*work
+    return np.array(res)
+ts=[0,.25,.5,1,2]
+for g in (0,2,8,24):
+    net=third(g,1); r=aged(net,[5,1,1,1,1],2,min(.01,.03/max(g,1)),3000,ts,'ray')[1:,1]-1
+    print("blocking g=%g aged-hazard"%g,np.round(r,3),flush=True)
+# t^3 test on the single shared-wave net, g=2, small t: (E1(t)-1)/t^2
+for t in (.05,.1,.15):
+    ex=exact(third(2,1),[5,1,1,1,1],np.zeros(5),np.zeros(5),t,.005,600000,[0,t])[1,1]-1
+    a=aged(third(2,1),[5,1,1,1,1],t,.005,300000,[0,t],'ray')[1,1]-1; b=aged(third(2,1),[5,1,1,1,1],t,.005,300000,[0,t],'exp')[1,1]-1
+    print("t=%.2f (E1-1)/t^2 exact %.2f  aged %.2f  constant rate %.2f"%(t,ex/t**2,a/t**2,b/t**2),flush=True)
+ts=[0,.5,1,3,10]
+for name,net,E0 in (("five strong third",five,[5,1,1,6,6]),("fano 5,1",fano,[5,1,1,1,1,1,1])):
+    r=aged(net,E0,10,.02,3000,ts,'ray'); print(name,fm(r),flush=True)

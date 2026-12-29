@@ -1,0 +1,6 @@
+fano empty gives dt 0.01 M 4000 minE -0.884 t=6 [ 4.21  3.49 -0.87  0.39  2.73  1.37 -0.31]
+fano empty gives dt 0.02 M 12000 minE -0.799 t=6 [ 3.97  3.38 -0.78  0.54  2.77  1.48 -0.35]
+blocking t=.5 dt 0.02 g=2: 0.475  g=24: 0.165
+blocking t=.5 dt 0.01 g=2: 0.470  g=24: 0.123
+exact g=2 m=64 dt 0.01 [0.497 0.5  ]
+exact g=2 m=64 dt 0.005 [0.506 0.475]

@@ -1,0 +1,10 @@
+from lib import *
+# shared wave 0 under third trios only (the first trio switched off), m third trios, strength g=1
+for m in (1,8,64):
+    net=[(0,1+2*c,2+2*c,m**-.5,m**-.5,-2*m**-.5) for c in range(m)]; n=1+2*m; M=max(200,8000//m)
+    z=np.zeros(n); a=np.array([cg(M,1) for i in range(n)]); a0=a[0].copy(); I=0;out=[];prev=1
+    for s in range(1,401):
+        a=rk(a,lambda x:rhs(x,net,z),.02); c=(a[0]*np.conj(a0)).real.mean()/1.0; I+=.02*(c+prev)/2; prev=c
+        if s in(25,50,100,200,400): out.append((s*.02,round(float(c),3),round(float(I),3)))
+    print("m=%d (t, correlation, integral)"%m,out,flush=True)
+print("constant rate kappa=1 would give integral -> 1.0 ; correlation exp(-t)")

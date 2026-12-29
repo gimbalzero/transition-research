@@ -1,0 +1,16 @@
+from lib import *
+exec(open('t4.py').read().split('print(')[0])
+ts=[0,.25,.5,1,2]
+for g,m in ((0,1),(2,1),(8,1),(24,1),(8,8)):
+    net=third(g,m); n=3+2*m; E0=[5,1,1]+[1]*(2*m); z=np.zeros(n); dt=min(.01,.03/max(g,1)); M=8000 if m==1 else 4000
+    ex=exact(net,E0,z,z,2,dt,M,ts)[1:,1]-1
+    s="g=%g m=%d t=.25,.5,1,2  exact %s"%(g,m,np.round(ex,3))
+    if m==1:
+        r=renewal(net,E0,z,z,2,dt,3000,ts,'member')[0][1:,1]-1; p=pairs(net,E0,z,z,2,dt,ts,'member')[0][1:,1]-1
+        s+="  renew %s  pairs %s"%(np.round(r,3),np.round(p,3))
+    print(s,flush=True)
+# the third trio alone: what is left of its shared member's phase after long times
+tri=[(0,1,2,1,1,-2)]; z=np.zeros(3); a=np.array([cg(20000,1) for i in range(3)]); a0=a[0].copy()
+for s in range(1,1201):
+    a=rk(a,lambda x:rhs(x,tri,z),.02)
+    if s%200==0: print("third trio alone: Re<a(t) conj a(0)>, t=%g : %.3f"%(s*.02,(a[0]*np.conj(a0)).real.mean()),flush=True)

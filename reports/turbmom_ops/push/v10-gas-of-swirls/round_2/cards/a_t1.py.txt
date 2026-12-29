@@ -1,0 +1,16 @@
+import time
+from net import *
+def show(name,r,ex):
+    err=np.abs(r[0]-ex).max() 
+    print("  %-14s"%name, " | ".join(" ".join("%.2f"%x for x in row) for row in r[0][1:]), " maxerr %.2f minE %.3f"%(err,r[1]))
+def run(title,net,E0,nu,fs,ts,dt=.01,M=6000):
+    nu=np.array(nu,float);fs=np.array(fs,float)
+    ex=exact(net,E0,nu,fs,ts[-1],dt,20000,ts)
+    print(title,"E0",E0,"times",ts[1:]); print("  exact         "," | ".join(" ".join("%.2f"%x for x in row) for row in ex[1:]))
+    for mode in ['member','sym']:
+        show("renew "+mode,renewal(net,E0,nu,fs,ts[-1],dt,M,ts,mode),ex)
+        show("pairs "+mode,pairs(net,E0,nu,fs,ts[-1],dt,ts,mode),ex)
+    show("renew k=0",renewal(net,E0,nu,fs,ts[-1],dt,M,ts,'none'),ex)
+five=[(0,1,2,1,-2,1),(2,3,4,1,1,-2)]
+run("five A",five,[5,1,1,1,1],[0]*5,[0]*5,[0,.5,1,3,10])
+run("five strong third",five,[5,1,1,6,6],[0]*5,[0]*5,[0,.5,1,3,10])

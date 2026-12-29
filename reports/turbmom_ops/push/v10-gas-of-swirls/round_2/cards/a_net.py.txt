@@ -1,0 +1,76 @@
+import numpy as np
+rng=np.random.default_rng(1)
+def cg(M,E): return np.sqrt(E/2)*(rng.standard_normal(M)+1j*rng.standard_normal(M))
+# net: list of (i,j,k,Ci,Cj,Ck), sum C=0 ; da_i = Ci conj(a_j a_k)
+def rhs(a,net,nu):
+    d=-nu[:,None]*a
+    for i,j,k,p,q,r in net:
+        d[i]+=p*np.conj(a[j]*a[k]); d[j]+=q*np.conj(a[k]*a[i]); d[k]+=r*np.conj(a[i]*a[j])
+    return d
+def rk(a,f,dt):
+    k1=f(a);k2=f(a+dt/2*k1);k3=f(a+dt/2*k2);k4=f(a+dt*k3);return a+dt/6*(k1+2*k2+2*k3+k4)
+def exact(net,E0,nu,fs,T,dt,M,out):
+    n=len(E0); a=np.array([cg(M,e) for e in E0]); res=[];t=0;io=0
+    for s in range(int(round(T/dt))+1):
+        if io<len(out) and s*dt>=out[io]-1e-9: res.append((np.abs(a)**2).mean(1));io+=1
+        a=rk(a,lambda x:rhs(x,net,nu),dt)
+        if fs.any():
+            for i in range(n):
+                if fs[i]>0: a[i]+=cg(M,fs[i]*dt)
+    return np.array(res)
+def kappa(net,E,T,mode):
+    mem=net[T][:3]; num=0; per=0
+    for a in mem:
+        s=0
+        for T2,tr in enumerate(net):
+            if T2==T or a not in tr[:3]: continue
+            p=tr[:3].index(a); C=tr[3+p]; b,c=[tr[m] for m in range(3) if m!=p]
+            s+=C*C*max(E[b],0)*max(E[c],0)
+        num+=s; per+=s/max(E[a],1e-12)
+    if mode=='member': return np.sqrt(per)
+    if mode=='sym': return np.sqrt(num/max(sum(max(E[a],0) for a in mem),1e-12))
+    return 0.
+def renewal(net,E0,nu,fs,T,dt,M,out,mode,bymember=False):
+    E=np.array(E0,float); cop=[np.array([cg(M,E[i]) for i in t[:3]]) for t in net]
+    res=[];io=0;mn=E.min()
+    for s in range(int(round(T/dt))+1):
+        if io<len(out) and s*dt>=out[io]-1e-9: res.append(E.copy());io+=1
+        work=np.zeros(len(E)); ks=[kappa(net,E,m,mode) for m in range(len(net))]
+        for m,(i,j,k,p,q,r) in enumerate(net):
+            a=cop[m]; idx=[i,j,k]
+            z=(a[0]*a[1]*a[2]).real.mean()
+            loc=[(0,1,2,p,q,r)]
+            new=rk(a,lambda x:rhs(x,loc,nu[idx]),dt)
+            z2=(new[0]*new[1]*new[2]).real.mean()
+            for h,(w,C) in enumerate(zip(idx,(p,q,r))): work[w]+=2*C*(z+z2)/2
+            for h,w in enumerate(idx):
+                if fs[w]>0: new[h]+=cg(M,fs[w]*dt)
+            if bymember:
+                for h,w in enumerate(idx):
+                    ss=0
+                    for T2,tr in enumerate(net):
+                        if T2==m or w not in tr[:3]: continue
+                        pp=tr[:3].index(w); b,c=[tr[x] for x in range(3) if x!=pp]; ss+=tr[3+pp]**2*max(E[b],0)*max(E[c],0)
+                    kh=np.sqrt(ss/max(E[w],1e-12))
+                    rm=rng.random(M)<1-np.exp(-kh*dt); new[h][rm]=cg(rm.sum(),max(E[w],0))
+            else:
+                res_mask=rng.random(M)<1-np.exp(-ks[m]*dt); nres=res_mask.sum()
+                for h,w in enumerate(idx): new[h][res_mask]=cg(nres,max(E[w],0))
+            cop[m]=new
+        E=E+dt*(work-2*nu*E+fs); mn=min(mn,E.min())
+    return np.array(res),mn
+def pairs(net,E0,nu,fs,T,dt,out,mode):
+    E=np.array(E0,float);X=np.zeros(len(net));res=[];io=0;mn=E.min()
+    for s in range(int(round(T/dt))+1):
+        if io<len(out) and s*dt>=out[io]-1e-9: res.append(E.copy());io+=1
+        dE=-2*nu*E+fs; dX=np.zeros(len(net))
+        for m,(i,j,k,p,q,r) in enumerate(net):
+            S=p*E[j]*E[k]+q*E[k]*E[i]+r*E[i]*E[j]
+            dX[m]=S-(kappa(net,E,m,mode)+nu[i]+nu[j]+nu[k])*X[m]
+        kk=np.array([kappa(net,E,m,mode)+nu[t[0]]+nu[t[1]]+nu[t[2]] for m,t in enumerate(net)])
+        S=np.array([t[3]*E[t[1]]*E[t[2]]+t[4]*E[t[2]]*E[t[0]]+t[5]*E[t[0]]*E[t[1]] for t in net])
+        g=np.exp(-np.minimum(kk,1e12)*dt); Xn=np.where(kk>1e-12,g*X+(1-g)*S/np.maximum(kk,1e-12),X+dt*S)
+        for m,(i,j,k,p,q,r) in enumerate(net):
+            dE[i]+=2*p*Xn[m];dE[j]+=2*q*Xn[m];dE[k]+=2*r*Xn[m]
+        E=E+dt*dE;X=Xn;mn=min(mn,E.min())
+    return np.array(res),mn

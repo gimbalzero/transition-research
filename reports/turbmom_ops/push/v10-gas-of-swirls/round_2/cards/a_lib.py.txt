@@ -1,0 +1,17 @@
+from net import *
+def fm(r): return " | ".join(" ".join("%.2f"%x for x in row) for row in r[1:])
+def run(title,net,E0,nu,fs,ts,dt=.02,M=4000,M0=20000,which=('mem','sym','jump','pm','ps','k0')):
+    nu=np.array(nu,float);fs=np.array(fs,float)
+    ex=exact(net,E0,nu,fs,ts[-1],dt,M0,ts); print(title,"E0",E0,"t",ts[1:],flush=True); print("  exact      ",fm(ex),flush=True)
+    for w in which:
+        if w=='mem': r=renewal(net,E0,nu,fs,ts[-1],dt,M,ts,'member')
+        if w=='sym': r=renewal(net,E0,nu,fs,ts[-1],dt,M,ts,'sym')
+        if w=='jump': r=renewal(net,E0,nu,fs,ts[-1],dt,M,ts,'member',True)
+        if w=='pm': r=pairs(net,E0,nu,fs,ts[-1],dt,ts,'member')
+        if w=='ps': r=pairs(net,E0,nu,fs,ts[-1],dt,ts,'sym')
+        if w=='k0': r=renewal(net,E0,nu,fs,ts[-1],dt,M,ts,'none')
+        print("  %-5s"%w,fm(r[0]),"  maxerr %.2f minE %.3f"%(np.abs(r[0]-ex).max(),r[1]),flush=True)
+five=[(0,1,2,1,-2,1),(2,3,4,1,1,-2)]
+r2=np.random.default_rng(7); fano=[]
+for t in [(0,1,3),(1,2,4),(2,3,5),(3,4,6),(4,5,0),(5,6,1),(6,0,2)]:
+    p,q=r2.standard_normal(2); fano.append((*t,p/1.5,q/1.5,-(p+q)/1.5))
