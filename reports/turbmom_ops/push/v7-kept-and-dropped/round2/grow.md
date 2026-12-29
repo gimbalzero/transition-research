@@ -4,3 +4,5 @@
 **Grown, one advocate each, apart:** O2 (Valgerd), S2 (Svala), T2 (Arnora), A (Hallbera). Each gets the claim, its part of record.md, the memory sheet, and the list in section 11 of the page.
 **Two control cards** by a fresh agent (Ketilrid): laws whose fate on such checks is known, one that fails and one that holds. I see neither key nor which is which until the verdicts are in; the key's sha256 goes into this folder before the lines.
 **Then** Yrr lays all cards out alike, in a drawn order, no names.
+
+**Control cards written** (29 December, 22:20 UTC). sha256 of the key: `8e45d15daa031e3442efabac98158d55ce91f1b342998b38d656acb63240da78`. The key and both cards lie outside the repository, on one machine only; I haven't opened them. If that machine is lost before the verdicts, new controls are written and the examining starts again.
