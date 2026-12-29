@@ -1,6 +1,7 @@
 // Linked form (page.md section 9): N copies of a net; in each trio leg 0 comes from strangers through table J of that swirl, legs 1 and 2 are of one copy.
 // du = -n u + c trios + noise(2 n F). Exact loss+feeding, RK4 for the trios, symmetric splitting. N = 1 with J = 1 is the net itself.
-// stdin: m nt c ; n F ; trios (stranger first).  args: N dt time nbatch seed [R|O]: table of +-1/sqrt N, or random orthogonal.  prints per batch: energies, trio products (stranger's phi x b x c), largest |sum e|
+// stdin: m nt c ; n F ; trios (stranger first).  args: N dt time nbatch seed [R|O]: table of +-1/sqrt N, or random orthogonal.
+// T: orthogonal, and every swirl's legs go through its table from its second trio on (control of lines_2.md)  prints per batch: energies, trio products (stranger's phi x b x c), largest |sum e|
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -8,21 +9,21 @@
 #include <string.h>
 #define MM 6
 #define NM 256
-static int m,nt,N,T[8][3],st[MM]; static float A[8][3],J[MM][NM][NM]; static double n[MM],F[MM],c; typedef float X[MM][NM] __attribute__((aligned(64)));
+static int m,nt,N,T[8][3],st[MM],lf[8][3]; static float A[8][3],J[MM][NM][NM]; static double n[MM],F[MM],c; typedef float X[MM][NM] __attribute__((aligned(64)));
 static uint64_t s0,s1,z; static uint64_t sm(void){uint64_t x=(z+=0x9e3779b97f4a7c15ULL);x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
 static double uni(void){uint64_t a=s0,b=s1,r=a+b;s0=b;a^=a<<23;s1=a^b^(a>>18)^(b>>5);return ((r>>11)+.5)*1.1102230246251565e-16;}
 static void gau(float*g,int k){for(int i=0;i<k;i+=2){double r=sqrt(-2*log(uni())),p=6.283185307179586*uni();g[i]=r*cos(p);g[i+1]=r*sin(p);}}
 static void rhs(X x,X d,double*tr){ static X ph,q; memset(d,0,sizeof(X)); memset(ph,0,sizeof(X)); memset(q,0,sizeof(X));
   for(int a=0;a<m;a++)if(st[a])for(int k=0;k<N;k++){float v=x[a][k],*j=J[a][k],*p=ph[a];for(int i=0;i<N;i++)p[i]+=j[i]*v;}
-  for(int t=0;t<nt;t++){int a=T[t][0],b=T[t][1],g=T[t][2];float*p=ph[a],*y=x[b],*w=x[g],*Q=q[a],*Y=d[b],*Z=d[g],r=A[t][0],s=A[t][1],u=A[t][2];
+  for(int t=0;t<nt;t++){int a=T[t][0],b=T[t][1],g=T[t][2];float*p=lf[t][0]?ph[a]:x[a],*y=lf[t][1]?ph[b]:x[b],*w=lf[t][2]?ph[g]:x[g],*Q=lf[t][0]?q[a]:d[a],*Y=lf[t][1]?q[b]:d[b],*Z=lf[t][2]?q[g]:d[g],r=A[t][0],s=A[t][1],u=A[t][2];
     for(int i=0;i<N;i++){Q[i]+=r*y[i]*w[i];Y[i]+=s*p[i]*w[i];Z[i]+=u*p[i]*y[i];}
     if(tr){double e=0;for(int i=0;i<N;i++)e+=p[i]*y[i]*w[i];tr[t]+=e;}}
   for(int a=0;a<m;a++)if(st[a])for(int k=0;k<N;k++){float e=0,*j=J[a][k],*Q=q[a];for(int i=0;i<N;i++)e+=j[i]*Q[i];d[a][k]+=e;}}
 int main(int ac,char**av){N=atoi(av[1]);double dt=atof(av[2]),time=atof(av[3]);int nb=atoi(av[4]);z=atoll(av[5]);
   if(scanf("%d %d %lf",&m,&nt,&c)!=3||N>NM||m>MM)return 1; for(int a=0;a<m;a++)if(scanf("%lf %lf",n+a,F+a)!=2)return 1;
-  for(int t=0;t<nt;t++){if(scanf("%d %d %d %f %f %f",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;st[T[t][0]]=1;for(int k=0;k<3;k++)A[t][k]*=c;}
+  for(int t=0;t<nt;t++){if(scanf("%d %d %d %f %f %f",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;if(ac>6&&av[6][0]=='T'){for(int k=0;k<3;k++)for(int l=0;l<t;l++)for(int e=0;e<3;e++)if(T[l][e]==T[t][k])lf[t][k]=st[T[t][k]]=1;}else lf[t][0]=st[T[t][0]]=1;for(int k=0;k<3;k++)A[t][k]*=c;}
   s0=sm();s1=sm(); for(int a=0;a<m;a++)for(int i=0;i<N;i++)for(int k=0;k<N;k++)J[a][i][k]=N==1?1:(uni()<.5?-1:1)/sqrt(N);
-  if(ac>6&&av[6][0]=='O'&&N>1){static double q[NM][NM+2];for(int a=0;a<m;a++){for(int i=0;i<N;i++){for(int k=0;k<N;k+=2){double r=sqrt(-2*log(uni())),p=6.283185307179586*uni();q[i][k]=r*cos(p);q[i][k+1]=r*sin(p);}
+  if(ac>6&&av[6][0]!='R'&&N>1){static double q[NM][NM+2];for(int a=0;a<m;a++){for(int i=0;i<N;i++){for(int k=0;k<N;k+=2){double r=sqrt(-2*log(uni())),p=6.283185307179586*uni();q[i][k]=r*cos(p);q[i][k+1]=r*sin(p);}
     for(int w=0;w<2;w++)for(int l=0;l<i;l++){double e=0;for(int k=0;k<N;k++)e+=q[i][k]*q[l][k];for(int k=0;k<N;k++)q[i][k]-=e*q[l][k];}
     double e=0;for(int k=0;k<N;k++)e+=q[i][k]*q[i][k];for(int k=0;k<N;k++)J[a][i][k]=q[i][k]/=sqrt(e);}}}
   static X x,k1,k2,k3,k4,y; float g[NM+2]; for(int a=0;a<m;a++){gau(g,N);for(int i=0;i<N;i++)x[a][i]=sqrt(F[a])*g[i];}

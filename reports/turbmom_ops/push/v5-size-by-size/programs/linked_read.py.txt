@@ -8,7 +8,9 @@ def rd(f):
     for l in open(h + f + '.log.txt'):
         a, e, se, b, sb, _ = l.split('|'); d[int(a.split()[1]), a.split()[3]] = (v(e), v(se), v(b), v(sb))
     return d
-d = rd('linked_' + K); W = sorted({k[1] for k in d}); R = lambda d, i, ws: [d[i, w][0] if np.isfinite(d[i, w][0]).all() else np.full(6, np.inf) for w in ws]
+d = rd('linked_' + K)
+if os.path.exists(h + 'linked_' + K + '_more.log.txt'): d.update(rd('linked_' + K + '_more'))      # nets with too large an error, 16 tables (check 5)
+W = sorted({k[1] for k in d}); R = lambda d, i, ws: [d[i, w][0] if np.isfinite(d[i, w][0]).all() else np.full(6, np.inf) for w in ws]
 sp = lambda E, x: max(no(a-b) for a in E for b in E)/x; T = []
 print('net  p=pairs | spread | miss: best median worst | median s.e. | balance within 4 s.e.')
 for i in range(12):
@@ -21,3 +23,7 @@ for f in ('_N128', '_dt'):
     q = rd('linked_' + K + f); w = sorted({k[1] for k in q})
     for i in (0, 5, 9):
         x = no(X[i]); A, B = R(d, i, w), R(q, i, w); print(f, i, 'spread %.3f -> %.3f   median miss %.3f -> %.3f' % (sp(A, x), sp(B, x), np.median([no(e-X[i]) for e in A])/x, np.median([no(e-X[i]) for e in B])/x))
+# how much is built in: swirls that are the stranger in one trio and linked in another ('mixed'); without one the form is the exact flow under other names
+E3 = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5)]; mix = lambda w: sum(len({int(w[k]) == a for k in range(4) if a in E3[k]}) == 2 for a in range(6))
+for q in sorted({mix(w) for w in W}):
+    g = [w for w in W if mix(w) == q]; print('mixed swirls %d: %d assignments; median over nets of the median miss %.3f, of the largest %.3f' % (q, len(g), np.median([np.median([no(d[i, w][0]-X[i])/no(X[i]) for w in g]) for i in range(12)]), np.median([max(no(d[i, w][0]-X[i])/no(X[i]) for w in g) for i in range(12)])))

@@ -48,3 +48,9 @@ A failed check stops the reading: the cause is found, stated, and *all* runs are
 | anything else | no gain shown | parked, with the numbers |
 Median and best miss are printed and support no word. **Label: SCREEN**, one hand, until audited. It says nothing on the ride, a flow, shear or walls.
 *Choices nothing forces:* 6 and 9, c = 1, N, one table per swirl, copies of the whole net, strangers by one order for all trios.
+
+## Addition after the reading, 29 December (no line moved; what follows supports no word of the table above)
+**Seen:** tables O and R. By the count of roles, 3 of the 51 assignments are the exact flow under other names, and the other 48 all mix exactly two swirls.
+**Control T, written before it is run.** Every swirl goes through a table of its own between its two trios, so each trio is exact and all else is strangers. Nobody has to be called the stranger. T holds only "each trio exact". `one-partner` and `trio-in-sea` (judged) say that repeated meetings with one wave fade in a finer net, so by that T turns into the pair closure when trios are many and weak.
+**Read:** T's miss on the twelve nets against the median of the 48. *If T misses no more than 1.25 times the 48 on 9 of 12, the gain seen here is explained by exact trios alone, and these nets say nothing for many swirls.* If more than twice on 9 of 12, linking does more than that. Otherwise open.
+N = 64, step .04, 16 tables of 2000.
