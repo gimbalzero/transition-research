@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status:** steps 1 and 2 (record, paper) written; lines in [lines.md](lines.md) pushed before any program; nothing computed. HINT, one hand, unjudged.
+**Status (29 December):** steps 1 to 3 written; R1 (fast partners) done; R2 (settled state in shear, small net) running, first cells about half way, whole set expected within hours; nothing odd but one control replaced (lines.md).
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
