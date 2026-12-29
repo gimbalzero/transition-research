@@ -1,6 +1,7 @@
 """Applies where_lines.md. python where_read.py DIR ; reads only the .npz files (stress, energy, balance)"""
 import sys, os, numpy as np
 from scipy.stats import t as student
+ROW = {20: dict(streak=.30, others=.98, hub=.26, random=.45, far=.73, near=.13), 40: dict(streak=.18, hub=.16)}   # rings of four touched: logs/where_rings.log.txt
 D8 = range(1, 9); ALL40 = .0612                                                # size 40, all signs drawn: committed, judged (many-waves/run/part1read.log.txt)
 OLD = {("S", 20): (-.73241, .0551, .0026), ("U", 20): (-.60066, .0729, .0033), ("U", 40): (-.64514, .0612, .0015)}   # flow's stress, gap in ln, its error
 def load(d, n, s, a, k): return [np.load(os.path.join(d, "%s_%d_%s_%d_%d.npz" % (n, s, a, k, h))) for h in (1, 2)]
@@ -33,10 +34,14 @@ def main(d):
         if "all" in X: v = comb(F, X, {"all": 1}); c.append(abs(v[0] - o[1]) < 3*np.hypot(v[1]/2.36, o[2]))
         ok &= all(c) or s == 40; bad40 = s == 40 and not all(c); print("%s, size %d: flow's stress %.4f (committed %.4f); worst balance %.1e; checks %s" % (n, s, -np.exp(F[0]), o[0], b, "hold" if all(c) else "FAIL %s" % c))
         for a in arms: v, e = comb(F, X, {a: 1}); print("  %-7s signs drawn: gap in stress %+.4f +- %.4f, of the whole gap %.2f +- %.2f; draws scatter by %.4f" % (a, v, e, v/A, e/A, X[a].std(ddof=1)))
+        for a in arms:
+            if a == "all": continue
+            c = ROW[s][a]; v, e = comb(F, X, {a: 1, "all": -c}) if "all" in X else (comb(F, X, {a: 1})[0] - c*A, np.hypot(comb(F, X, {a: 1})[1], 2*c*o[2]))
+            print("  %-7s against its counted row %.2f: off by %+.2f +- %.2f of the gap, %s" % (a, c, v/A, e/A, "within the bar" if abs(v) <= e else "OUTSIDE the bar"))
         if "others" in X:
             W[n, 1] = word1(F, X); p = [comb(F, X, c) for c in ({"all": 1, "others": -1}, {"all": 1, "streak": -1}, {"streak": 1, "others": 1, "all": -1})]
             print("  exact split of the gap: streak trios alone %+.4f +- %.4f, others alone %+.4f +- %.4f, both together %+.4f +- %.4f\n  word 1, keeping streak trios exact: %s" % (*p[0], *p[1], *p[2], W[n, 1]))
         for a, b in (("streak", "hub"), ("streak", "random"), ("far", "near"), ("far", "random"), ("near", "random")):
-            if a in X and b in X: W[n, s, a, b] = more(F, X, a, b); print("  %s against %s: %s (%+.4f +- %.4f)" % ((a, b) + W[n, s, a, b]))
+            if a in X and b in X and not bad40: W[n, s, a, b] = more(F, X, a, b); print("  %s against %s: %s (%+.4f +- %.4f)" % ((a, b) + W[n, s, a, b]))
     k = ("streak", "hub"); print("WORD 1: U %s, S %s\nWORD 2: U20 %s, S20 %s, U40 %s\nWORD 3, far against near (U20): %s\nDO: %s" % (W["U", 1], W["S", 1], W[("U", 20) + k][0], W[("S", 20) + k][0], "NOT RUN" if no40 else "A CHECK FAILED" if bad40 else W[("U", 40) + k][0], W["U", 20, "far", "near"][0], do(ok, W["U", 1], W["S", 1])))
 if __name__ == "__main__": main(sys.argv[1])
