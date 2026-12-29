@@ -402,3 +402,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hallgerd** | judge: audit of flow A, version 10 | neutral | | done |
 | **Steinvor** | judge: gate of flow C, version 10 | neutral | | done |
 | **Asdis** | judge: audit of flow C, version 10 | neutral | | done |
+| **Jofrid** | judge: audit of flow C by size, version 10 | neutral | | done |

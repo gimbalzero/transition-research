@@ -25,7 +25,7 @@ Ermengild's page: `push/kaneda-shear/endless_box.md` on `claude/kaneda-shear` (2
 
        sigma of the shell k1 to k2, by present size  =  the same by label  +  t [ k E(k,t)/15 ] from k1 to k2
 
-   (the moving border; over all sizes it adds up to nothing, so sigma(t) is untouched). E at the shells' borders is taken as the start's exact E(k,0) times the ratio of shell energies at t and 0, interpolated in ln between shell centres. Both versions are kept in the values file.
+   (the moving border; over all sizes it adds up to nothing, so sigma(t) is untouched). E at the shells' borders is taken as the start's exact E(k,0) times the ratio of shell energies at t and 0, interpolated in ln between shell centres. Both versions are kept in the first values file; the one by exact size (`sizes_C.py.txt`) holds the present size only.
 2. E(k,t) without shear at every step .02 from 0, shells one wide: is saved.
 3. v now (1.6) with v at every earlier step on bare fluid paths: is saved.
 4. *Without swirl on swirl:* averaged over the start exactly, by the formula by hand, sigma is .1309 .2170 .2729 .3080 in a box of 2 pi and .1313 .2180 .2743 .3099 in the box used here (4 pi). **Their endless box has .1314 .2180 .2744 .3100:** two derivations agree, and the box used here is within .03% for this part. For the part made by swirls the check of the two boxes speaks.
