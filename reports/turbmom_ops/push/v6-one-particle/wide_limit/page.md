@@ -1,5 +1,5 @@
 # The likeliest state given the laws of small groups, with very many partners (Tyra for Eydis and Ada, 29 December 2026)
-**Status:** `HINT`, by hand, one hand, not judged. The numbers' lines in section 6 were pushed before the program. Question: step 1 of [the brief](../../likeliest-groups/brief.md).
+**Status: closed, NOT JUDGED** (`HINT`, one hand). Ada called the question off on 29 December: the form has no settled state in unstirred flow (Ealhswith, H1, `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`). The judge was stopped before a report, since no decision hangs on it. Pushed as it stands; comparison in section 9. The numbers' lines in section 6 were pushed before the program. Question: step 1 of [the brief](../../likeliest-groups/brief.md).
 
 ## 1. Set-up
 du_a/dt = sum over trios (g_abc u_b u_c) - nu_a u_a + noise of strength F_a (energy fed: d<u_a²>/2dt = F_a). In each trio g_a + g_b + g_c = 0. E_a = <u_a²>. Every wave has about N trios, each g ~ N^(-1/2), so what one wave exchanges with all others is of order one.
@@ -75,3 +75,14 @@ A closeness in Net I supports nothing by itself. Both forms' *solutions* are rep
 3. *Expected, not shown:* the same at every s, one rung further. The likeliest state always takes the last average it doesn't follow as if new pushes from partners were growth of what is there, because one instant can't tell the two apart.
 **The assumption that broke:** "waves have no ties beyond those carried by groups of s", in the wide limit, for the ties through which partners make a trio forget. *Not touched:* small nets, where few partners act and s is near n; rings; nets where every wave is stirred.
 **Choices of mine:** trees only; Gaussian single waves at leading order; lowest average of each group in place of its whole law; random couplings, classes, losses. The first is the one to attack.
+
+## 9. Beside Ealhswith's page (H1, H2)
+| | Ealhswith | here |
+|---|---|---|
+| Unstirred, any s | H1: ln p as test function; the losses must be paid by noise, so no such state | the same follows from section 5 of ../page.md (disorder falls at a fixed rate). *I had that judged result and didn't try it on this brief first* |
+| s = 3, many partners, single shared waves | H2: outside push cancels the loss; equal energies; trio strength free | the same, found apart: (1), (2) |
+| the same by numbers | - | exact draws: 0.61 where the form asks 0 |
+| s = 4 | "not covered" | (3), (4), and unstirred waves dying out: **new here, unjudged, one hand** |
+| trios that share two waves | open, "of the same order" in a fluid | dropped here as rings: the same gap |
+
+Two hands agree on s = 3 without having seen each other's pages. Neither is a judge's word.
