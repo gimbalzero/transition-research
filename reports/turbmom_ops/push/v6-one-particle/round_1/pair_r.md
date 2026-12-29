@@ -31,3 +31,5 @@ Every path comes from large distance or ends there. So |g(r)| <= |g(L)| r/L for 
 
 **Choices:** quadratic (nothing forces it; it is the claim); between the sizes only; round flow; no scatter of velocities at zero distance. **Not covered:** shear, walls.
 **Kin (memory, not checked):** relative-motion equations of Novikov and of Pope's two-particle models; four-particle model of Chertkov et al. 1999, whose pressure form is quadratic with measured numbers.
+
+**From version 10** (its page, 5f; formula judged sound with limits there): in unbounded space, with g = u(x) - u(x'), -grad p(x) = (1/4 pi) int d3x' [15 n (n.g)² - 6 g (n.g) - 3 n g²] / r^4. So the push can be written with velocity differences alone, without a length. *Trap to avoid here:* one place's share of that integral isn't a force from that place; other exact writings share it out with other signs. A, above, is an average over the whole flow given g and isn't read that way.

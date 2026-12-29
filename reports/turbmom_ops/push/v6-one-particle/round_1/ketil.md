@@ -14,6 +14,8 @@
 *Kills the form:* uv ~ y³ failing at the wall. *Kills the claim:* an exact case where return and loss don't share one rate.
 *Before (memory):* Curl 1963; Pope's particle models; inelastic Maxwell gases; Rotta. Near version 10.
 
+*Since then (version 10, 29 December, on `claude/v10-gas-of-swirls`):* the hand numbers above are right (a judge there). Not shown either way: that meetings which last a time end up sticky. Version 10 doesn't take K1 up; it stays here.
+
 ## K2. The neighbourhood, given my velocity
 *Claim:* the push on a particle moving with v is the pressure of the average flow around particles moving with v, and that flow is itself without divergence.
 *Exact:* div' <u(x')|v> = 0; <-grad p|v> = -grad' p_c, lap' p_c = -d'_j d'_k <u_j u_k(x')|v>, plus wall terms.
