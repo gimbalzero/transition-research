@@ -1,5 +1,12 @@
 # Do the equations fix the ruler? (Oddny, 29 December 2026)
-**SCREEN, one hand, with a judge.** Lines: [ruler_lines.md](ruler_lines.md), pushed at 353a020 before the run. `ruler`, `ruler.log.txt`; the reason tested afterwards with `tail`, `tail.log.txt` (no lines were written for that one).
+**JUDGED: UPHELD WITH LIMITS (Ingunn, [report](../../judge/v9_ruler_and_tail_audit.md), whose wordings bind).**
+- **May be said.** By the lines: stop; the tail row applies; "nothing gained" applies *as read at M = 14*. At theta* D is nearer than at .6F and 1F in every cell with R >= 8; on B and C it doesn't settle, nor on A at R = 128. On these three nets, up to about 37 theta* (29 in two cells), the stirred wave holds more than an equal share of strong motions; on B at R = 2 and 8 the local theta, taken with the even-shell factor, is above 2 theta*.
+- **Not:** that the tail is why D swings (at .6F, where the tail condition holds, D swings more); that the tail "grows hotter" without naming the shell factor I assumed; that every form taking strong events as well mixed gets its answers wrong; any limit as shown here.
+- **Rows I left out of the tail table:** net A at R = 8, 32, 128 and B at R = 128 stay below 2 theta*; C at R = 32 reaches 2.0. For P and W the old rulers aren't given; W is often farther off at theta* than at an old ruler (B, R = 8: 56 against 44).
+- *At M = 13* D is at least twice as near as "all equal" in every cell with R >= 8, so that row hangs on the rung.
+- **The judge's own argument (a sketch, one reader, unchecked):** in the limit the tail falls as exp(-E/2 Fmax), Fmax the largest F, at any exchange. One wave alone feels no exchange, so the cheapest way to a very strong motion is to drive the hardest-stirred wave by itself. If right, my averaging is false in the limit too, and Theta above Fmax/2, Gerlind's condition, is what the equations ask for: a lower bound, not a value.
+
+**SCREEN.** Lines: [ruler_lines.md](ruler_lines.md), pushed at 353a020 before the run. `ruler`, `ruler.log.txt`; the reason tested afterwards with `tail`, `tail.log.txt` (no lines were written for that one).
 
 **Every row of the lines that applies**
 - **Stops:** at Theta = theta* each of D, P and W has cells at R >= 8 without M5 up to 14.
