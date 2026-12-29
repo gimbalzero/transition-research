@@ -1,0 +1,114 @@
+# Osthild: second order in one partner pair, cut linearised equations, arbitrary windows for k+q and k-q, reading B (cut carrying) or A (true paths)
+import numpy as np
+I3=np.eye(3)
+def P(k): return I3-np.outer(k,k)/(k@k)
+class F:
+    def __init__(s,A,nu,k0,q0,a0,T):
+        s.A,s.nu,s.k0,s.q0,s.a0,s.T=A,nu,k0,q0,a0,T
+    def w(s,k,t): # dk/dt=-A^T k ; A nilpotent (A@A=0)
+        return k-t*s.A.T@k
+    def L(s,k): return -s.A+2*np.outer(k,k@s.A)/(k@k)-s.nu*(k@k)*I3
+def direct(f,win,e0,read,N,eps):
+    """win[j]=(t1,t2) window of wave k+jq (j=+-1), win['q'] window of the partner; j=+-2 out unless win has 2. state: a, v_j, phi_j (row k of psi^-1 on k+jq), dphi_l (on l q, l=+-1)"""
+    J=range(-3,4);h=f.T/N
+    v={j:np.zeros(3,complex) for j in J};v[0]=e0.astype(complex);ph={j:0j for j in J};ph[0]=1+0j;dp={l:0j for l in(-1,1)};a=f.a0*eps
+    def flag(j,t):
+        if j==0:return True
+        return j in win and win[j][0]<t<win[j][1]
+    def rhs(t,y,fl,qon):
+        a,v,ph,dp=y;k=f.w(f.k0,t);q=f.w(f.q0,t);u={1:a,-1:a.conj()}
+        dv={};dph={}
+        ok=lambda i,j:qon and fl[i] and fl[j]
+        for j in J:
+            m=k+j*q;s=np.zeros(3,complex);z=0j
+            for l in(1,-1):
+                if j-l in fl and ok(j,j-l): s+=-1j*((m@u[l])*v[j-l]+(m@v[j-l])*u[l])
+                # dphi_kn/dt=-sum_i phi_ki K_in, K_in=-i i.u_(i-n)
+                if j+l in fl and (read=='A' or ok(j,j+l)): z+=1j*ph[j+l]*((k+(j+l)*q)@u[l])
+            dv[j]=(f.L(m)@v[j]+P(m)@s) if fl[j] else 0*v[j]
+            dph[j]=z
+        ddp={}
+        for l in(1,-1): # -sum_i phi_ki dK_(i,lq), dK=-i i.v_(i-lq)
+            z=0j
+            for i in J:
+                if i-l in fl and (read=='A' or ok(i,i-l)): z+=1j*ph[i]*((k+i*q)@v[i-l])
+            ddp[l]=z
+        return (f.L(q)@a if qon else 0*a,dv,dph,ddp)
+    def add(y,d,c): return (y[0]+c*d[0],)+tuple({j:y[n][j]+c*d[n][j] for j in y[n]} for n in(1,2,3))
+    y=(a,v,ph,dp)
+    for i in range(N):
+        t=i*h;tm=t+h/2;fl={j:flag(j,tm) for j in J};qon=win['q'][0]<tm<win['q'][1]
+        y=(y[0]*qon,{j:y[1][j]*fl[j] for j in J},y[2],y[3])
+        d1=rhs(t,y,fl,qon);d2=rhs(tm,add(y,d1,h/2),fl,qon);d3=rhs(tm,add(y,d2,h/2),fl,qon);d4=rhs(t+h,add(y,d3,h),fl,qon)
+        for c,d in((1,d1),(2,d2),(2,d3),(1,d4)): y=add(y,d,c*h/6)
+    a,v,ph,dp=y
+    r=sum(ph[j]*v[j] for j in J)+dp[1]*a+dp[-1]*a.conj()
+    return P(f.w(f.k0,f.T))@r
+def second(f,win,e0,read,N=200):
+    g0=direct(f,win,e0,read,N,0.)
+    d=[(direct(f,win,e0,read,N,e)-g0)/e**2 for e in(.02,.01)]
+    return (4*d[1]-d[0])/3
+def lin(f,n0,N):
+    h=f.T/N;Y=[I3.copy()]
+    for i in range(N):
+        t=i*h;y=Y[-1];g=lambda t,y:f.L(f.w(n0,t))@y
+        b1=g(t,y);b2=g(t+h/2,y+h/2*b1);b3=g(t+h/2,y+h/2*b2);b4=g(t+h,y+h*b3);Y.append(y+h/6*(b1+2*b2+2*b3+b4))
+    return np.array(Y)
+def cum(x,h):
+    o=np.zeros_like(x);o[1:]=np.cumsum((x[1:]+x[:-1])/2*h,axis=0);return o
+def kern(f,sg,mw,qw,N,keep_h=False,only_h=False,oldsign=False):
+    """(3)-(8), partner wave sg*q, m=k+sg q alive in mw, partner in qw (starts at 0). returns 3x3 second-order answer at T"""
+    h=f.T/N;ts=np.arange(N+1)*h;q0=sg*f.q0;m0=f.k0+q0;k=np.array([f.w(f.k0,t) for t in ts]);q=np.array([f.w(q0,t) for t in ts]);m=k+q
+    Yk,Ym,Yq=lin(f,f.k0,N),lin(f,m0,N),lin(f,q0,N);a0=f.a0 if sg==1 else f.a0.conj();u=np.einsum('tij,j->ti',Yq,a0)
+    n=lambda t:int(np.clip(round(t/h),0,N));m1,m2,q2=n(mw[0]),n(mw[1]),n(qw[1]);lo,hi=m1,min(m2,q2)
+    if keep_h: lo,hi=0,q2
+    def mask(x):y=x.copy();y[:lo]=0;y[hi+1:]=0;return y
+    def ci(x): # integral from lo to min(t,hi)
+        y=np.zeros_like(x);
+        if hi>lo: y[lo:hi+1]=cum(x[lo:hi+1],h);y[hi+1:]=y[hi]
+        return y
+    ku=np.einsum('ti,ti->t',k,u);sh=ci(ku)
+    iYm=np.array([np.linalg.inv(Ym[i])@P(m[i]) for i in range(N+1)])
+    F1=ci(np.einsum('tij,tjk->tik',iYm,ku[:,None,None]*Yk+np.einsum('ti,tj,tjk->tik',u,q,Yk)))
+    # j: integral over r1 of Ym(r1)^T q(r1), from r to min(t,m2)
+    x=np.einsum('tji,tj->ti',Ym,q);Jc=np.zeros_like(x);Jc[m1:m2+1]=cum(x[m1:m2+1],h);Jc[m2+1:]=Jc[m2]
+    def B(w,k):return 2*np.outer(w,w@f.A)/(w@w)-f.nu*(w@w-k@k)*I3+(f.A.T-f.A)@np.outer(k,k)/(k@k)
+    def S(i): return np.conj(sh[i])*Ym[i]@F1[i] if m1<=i<=m2 else np.zeros((3,3))
+    def Z(i):
+        top=min(i,hi);o=np.zeros((3,3),complex)
+        if top<=lo:return o
+        r=np.arange(lo,top+1);wt=np.full(len(r),h);wt[0]=wt[-1]=h/2
+        jj=np.einsum('rji,rj->ri',iYm[r],Jc[min(i,m2)]-Jc[r])
+        # c_q(r,t)=u_q(t) conj(shift by r)
+        qY=np.einsum('ri,rij->rj',q[r],Yk[r]);kY=np.einsum('ri,rij->rj',jj,Yk[r])
+        # C_q(t,r)* k = u*(t) (u(r).k);   averages real -> keep page's star
+        uc=u[i]
+        if oldsign: o+=np.outer(uc.conj(),(wt*sh[r])@qY)
+        else: o-=np.outer(uc,(wt*np.conj(sh[r]))@qY)
+        Ck=ku[r];Cj=np.einsum('ri,ri->r',u[r],jj)
+        o-=np.outer(uc.conj(),(wt*Ck)@kY+(wt*Cj)@qY)
+        return o
+    X=np.zeros((N+1,2,3,3),complex);jump=np.zeros((3,3),complex)
+    iYk=np.linalg.inv(Yk)
+    for i in range(N+1):
+        Pk=P(k[i]);SS,ZZ=(np.zeros((3,3)),)*2 if keep_h and only_h else (S(i),Z(i))
+        for side in(0,1):
+            c=i if side else i-1
+            if c<0 or c>=N: continue
+            mon=m1<=c<m2;qon=c<q2;g=np.zeros((3,3),complex);pq=Pk@q[i]
+            if qon and (mon or keep_h): g-=2*(k[i]@u[i])*np.conj(sh[i])/(m[i]@m[i])*np.outer(pq,pq)@Yk[i]
+            if not only_h:
+                if mon:g+=Pk@B(m[i],k[i])@SS
+                if qon:g+=Pk@B(q[i],k[i])@ZZ
+            X[i,side]=iYk[i]@g
+        if not only_h and 0<i<N:
+            if i==m2: jump-=iYk[i]@Pk@SS
+            if i==q2: jump-=iYk[i]@Pk@ZZ
+    tot=sum((X[i,1]+X[i+1,0])*h/2 for i in range(N))+jump
+    return P(k[N])@Yk[N]@tot
+def ptdrop(f,sg,N):
+    """reading A, k+sg q never in the set: -<int (k.eta_q)*(k.u_q)> G_k - int c_q(r,t) q^T G_k(r,s)   and page 2's printed form"""
+    h=f.T/N;ts=np.arange(N+1)*h;q0=sg*f.q0;k=np.array([f.w(f.k0,t) for t in ts]);q=np.array([f.w(q0,t) for t in ts]);Yk=lin(f,f.k0,N);u=np.einsum('tij,j->ti',lin(f,q0,N),f.a0 if sg==1 else f.a0.conj())
+    ku=np.einsum('ti,ti->t',k,u);sh=cum(ku,h);qY=np.einsum('ri,rij->rj',q,Yk)
+    l=cum(np.conj(sh)*ku,h)[-1];Pk=P(k[-1])
+    return Pk@(-l*Yk[-1]-np.outer(u[-1],cum(np.conj(sh)[:,None]*qY,h)[-1])), Pk@(-.5*abs(sh[-1])**2*Yk[-1]+np.outer(u[-1].conj(),cum(sh[:,None]*qY,h)[-1]))

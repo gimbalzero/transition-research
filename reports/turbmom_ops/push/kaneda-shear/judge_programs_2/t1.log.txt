@@ -1,0 +1,25 @@
+all in                                       S0 nu0 T0.8 |d2| 0.321 B: trio 2.2e-11 +unpaired 2.2e-11 h kept 2.2e-11 uncorrected (7) 2.2e-11
+k+q kept, k-q dropped                        S0 nu0 T0.8 |d2| 0.168 B: trio 2.0e-10 +unpaired 1.6e-01 h kept 9.0e-01 uncorrected (7) 2.0e-10
+                                             reading A |d2| 0.393 own dropped term 3.9e-10 | page2 dropped term, no unpaired 6.8e-02, with 3.9e-10 | h kept 6.3e-01 | loss along e0: A 0.351 B 0.098 h kept 0.186
+k-q kept, k+q dropped                        S0 nu0 T0.8 |d2| 0.152 B: trio 1.1e-10 +unpaired 1.7e-01 h kept 1.1e+00 uncorrected (7) 1.1e-10
+                                             reading A |d2| 0.382 own dropped term 2.9e-10 | page2 dropped term, no unpaired 7.0e-02, with 2.9e-10 | h kept 6.0e-01 | loss along e0: A 0.334 B 0.088 h kept 0.186
+all in                                       S0 nu0.3 T1.0 |d2| 0.233 B: trio 2.2e-10 +unpaired 2.2e-10 h kept 2.2e-10 uncorrected (7) 2.2e-10
+k+q kept, k-q dropped                        S0 nu0.3 T1.0 |d2| 0.120 B: trio 3.8e-11 +unpaired 1.5e-01 h kept 8.7e-01 uncorrected (7) 5.0e-03
+                                             reading A |d2| 0.294 own dropped term 3.4e-10 | page2 dropped term, no unpaired 6.0e-02, with 2.0e-03 | h kept 5.7e-01 | loss along e0: A 0.269 B 0.095 h kept 0.155
+k-q kept, k+q dropped                        S0 nu0.3 T1.0 |d2| 0.114 B: trio 2.0e-10 +unpaired 1.6e-01 h kept 1.0e+00 uncorrected (7) 5.3e-03
+                                             reading A |d2| 0.293 own dropped term 3.1e-10 | page2 dropped term, no unpaired 6.0e-02, with 2.0e-03 | h kept 5.3e-01 | loss along e0: A 0.265 B 0.096 h kept 0.163
+all in                                       S1 nu0.1 T1.0 |d2| 0.372 B: trio 9.9e-11 +unpaired 9.9e-11 h kept 9.9e-11 uncorrected (7) 9.9e-11
+k+q kept, k-q dropped                        S1 nu0.1 T1.0 |d2| 0.134 B: trio 1.4e-10 +unpaired 1.1e+00 h kept 1.9e+00 uncorrected (7) 6.3e-01
+                                             reading A |d2| 0.429 own dropped term 3.3e-10 | page2 dropped term, no unpaired 5.5e-01, with 2.3e-01 | h kept 4.8e-01 | loss along e0: A 0.222 B 0.050 h kept 0.124
+k-q kept, k+q dropped                        S1 nu0.1 T1.0 |d2| 0.261 B: trio 2.2e-10 +unpaired 5.7e-01 h kept 4.9e-01 uncorrected (7) 3.3e-01
+                                             reading A |d2| 0.365 own dropped term 4.5e-10 | page2 dropped term, no unpaired 6.4e-01, with 2.7e-01 | h kept 5.4e-01 | loss along e0: A 0.122 B 0.084 h kept 0.119
+all in                                       S3 nu0.1 T1.0 |d2| 0.288 B: trio 5.4e-09 +unpaired 5.4e-09 h kept 5.4e-09 uncorrected (7) 5.4e-09
+k+q kept, k-q dropped                        S3 nu0.1 T1.0 |d2| 0.031 B: trio 1.2e-08 +unpaired 3.6e+00 h kept 4.9e+00 uncorrected (7) 2.4e+00
+                                             reading A |d2| 0.192 own dropped term 2.5e-09 | page2 dropped term, no unpaired 9.1e-01, with 4.3e-01 | h kept 4.9e-01 | loss along e0: A -0.008 B 0.005 h kept -0.023
+k-q kept, k+q dropped                        S3 nu0.1 T1.0 |d2| 0.282 B: trio 4.5e-09 +unpaired 4.1e-01 h kept 9.2e-02 uncorrected (7) 2.7e-01
+                                             reading A |d2| 0.322 own dropped term 5.2e-09 | page2 dropped term, no unpaired 5.4e-01, with 2.5e-01 | h kept 1.9e-01 | loss along e0: A -0.036 B -0.033 h kept -0.038
+k+q leaves at .6, k-q never                  S1 nu0.1 T1.0 |d2| 0.125 B: trio 2.3e-10 +unpaired 1.2e+00 h kept 2.1e+00 uncorrected (7) 4.5e-01
+k+q leaves at .6, k-q in                     S1 nu0.1 T1.0 |d2| 0.320 B: trio 1.5e-10 +unpaired 1.5e-10 h kept 1.5e-10 uncorrected (7) 9.2e-02
+k+q comes in at .3, k-q never                S1 nu0.1 T1.0 |d2| 0.050 B: trio 5.1e-10 +unpaired 3.0e+00 h kept 5.2e+00 uncorrected (7) 6.1e-01
+k+q .3-.8, k-q to .5, q to .7                S1 nu0.1 T1.0 |d2| 0.126 B: trio 3.1e-10 +unpaired 3.1e-10 h kept 3.1e-10 uncorrected (7) 8.4e-02
+q leaves at .6, k-q never                    S1 nu0.1 T1.0 |d2| 0.123 B: trio 2.7e-10 +unpaired 1.2e+00 h kept 7.8e-01 uncorrected (7) 2.9e-01

@@ -2,7 +2,7 @@
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
 ## 29 December 2026, 17:30 UTC
-- *2.2's numbers beside exact draws are withdrawn as a measure of Kaneda's theory* until repeated: the memory used wasn't the one of the cut equations (two derivations made apart agree on that; with a judge). The streak reading below falls with them until then.
+- *2.2's numbers beside exact draws are withdrawn as a measure of Kaneda's theory* until repeated: the memory used wasn't the one of the cut equations (judged). There are two right readings, and nothing forces one; the spread between them says how far a net is from speaking for a fluid. **Decision:** no more runs on nets where the edge drains much of the gain; first a flow where both readings agree. The streak reading below falls until then.
 
 ## 29 December 2026, 16:50 UTC: corrections
 - *Find 4 below (no memory time) no longer leads:* Tyra has closed the road of rules read at one instant; eleven forms tried, none stands (`push/v6-one-particle/stock.md` on `claude/v6-one-particle`). Judged there: a duration read from the followed pair gives the eddy-damped closure again, with a multiple of the damping free in a steady range.

@@ -2678,3 +2678,12 @@ Page `push/kaneda-shear/page.md` on `claude/kaneda-shear`; report `judge/push_ka
 - **What broke.** The summed equation (c) isn't exact as printed: a part along the bent wave is missing. "The miss sits in Kaneda's own step" isn't shown: whether partners that lead out of the net count moves the answer as much as the whole miss at shear 1. "Pairs from one particle close every gap" is wrong.
 - **What it taught.** A control that passes without any exchange has no teeth. When a form is held against equations cut to a net, first settle on paper which form belongs to the cut equations. A net's edge that drains half the gain lets a run say nothing about walls.
 - **Not checked.** Two-time averages (the bound of the capped form is broken at shear 1, which is no exact demand); larger net by a second hand.
+
+### 2026-12-29 — Which memory belongs to equations cut to a net? (Ermengild; second hand Ealhswith; judged: Osthild, limits)
+Pages `push/kaneda-shear/page.md` 3c, `push/v3-motion/second_hand_22.md`; report `judge/push_kaneda_cut_net_derivation.md`, whose wordings bind.
+- **Question.** The yardstick for version 2.2 is the fluid's equations cut to a finite set of waves. A partner can carry a swirl out of that set. What does the closure's memory do then?
+- **Reasoning.** The cut equations drop the product, the fluid's path still moves with the whole flow. Read on true paths, a dropped partner costs memory; read by the cut equations' own carrying, it costs nothing.
+- **Outcome.** Both readings are exact at second order for one swirl's answer; the memory run earlier is exact in neither. Nothing found forces one of them. Runs may be set beside exact draws as a test of the closure on these nets, and say nothing yet about Kaneda's step in a fluid.
+- **What broke.** Both authors' reason for taking one reading ("the trio forces it") holds for slow large partners only. Trios with two swirls at opposite edges are 37 to 89% of the couples on these nets (not weighted by energy).
+- **What it taught.** On a small net nearly everything touches the edge. The spread between the two readings measures how far a net is from speaking for a fluid. Two derivations made apart from one another caught what one author and one judge had not.
+- **Not checked.** Any settled run; the gap's weight in energy and stress.
