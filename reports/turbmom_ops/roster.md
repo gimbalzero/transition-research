@@ -346,6 +346,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Merefin** | version 3: form C with smaller relatives as its medium (derivation) | judge | neutral | done: exact copies excluded, the rest unsound |
 | **Tilburg** | version 3: published friction of exact motions against speed | finds sources | neutral | done: two searches |
 | **Wulfhere** | version 3: looks for counterexamples before a judge is called | mathematics of flows at small viscosity | believes a sentence only after trying to break it | done: six pages of ours broken before a judge saw them, a bound, and one attack on another version cut to size |
+| **Tetta** | version 3: looks for faults in the second hand on 2.2's streak before a judge is called | pair closures and shear flow | reads the balance before the words | at work |
 | **Wynthryth** | version 3: form C whole, one eddy and the slope (derivation) | judge | neutral | done: algebra right, page unsound |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
